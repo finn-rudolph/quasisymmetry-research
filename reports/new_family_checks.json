@@ -1,0 +1,8 @@
+{
+  "arbitrary_N_range_identity": "passed",
+  "range_amplitude_squared_over_4": "H*T - T**2 - 4*A*D*F**2, T=(A+D)**2",
+  "lopez_speed_squared_exp_4iphi_coefficient": "4*q**8*(q**4 + 3*q**2 + 3)/(q**2 + 1)**6",
+  "lopez_fft_coefficient_at_lambda_0p15": 0.0030400465928962,
+  "lopez_exact_coefficient_at_lambda_0p15": 0.003040046593025833,
+  "lopez_derivative_max_error": 3.1881164375438045e-12
+}
