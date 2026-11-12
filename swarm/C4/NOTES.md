@@ -50,6 +50,23 @@ to N = 8, SVD gaps 1e-5 vs 1e-15):
 So: strong quasisymmetry is infinitesimally rigid at generic Killing-symmetric fields even WITHOUT force
 balance. Non-Killing admissible u cannot be reached by first-order perturbation of a Killing one (C != 0).
 
+## Result R2 (SYMBOLIC, exact; file verify_families.py): explicit NON-KILLING strong quasisymmetries
+(admissible u in the sense of Burby et al. 2024; no force balance), |B| varying on the surfaces, arbitrary functions:
+  P1' : chi = x - Gam(y), psi = z - f(chi), B = k(psi)(Gam'(y),1,0), u = (1,0,f'(chi)).
+  P1  : chi = Phi(r) - theta, psi = z - f(chi), B = k(psi) zhat x grad chi, u = (-y, x, -f'(chi)).
+  P2  : eta = z - Lam(r), psi = theta - K(eta), B = F(psi)(e_r + Lam'(r) zhat)/r, u = zhat + K'(eta)(-y,x,0).
+All of div B, div u, [u,B], S_u B, u.grad psi, B.grad psi, u.grad|B|^2 vanish identically; S_u != 0.
+(The script prints "False" for the all-zero flag because of a Matrix type comparison; the printed residuals are 0.)
+Mechanism ("Killing shear"): Psi = exp(k zeta), zeta Killing, k zeta-invariant, preserves (volume, B0, B0^flat)
+iff zeta.B0 = 0 and B0.grad k = 0; apply to a xi-symmetric B0, u = Psi_* xi. Needs the DIRECTION field b0 invariant
+under two Killing fields xi, zeta with zeta perp b0: b0 = b0(r) (rotation+translation about one axis) or b0(x).
+Not toroidal: field lines are helices/spirals/planar translates; flux surfaces are graphs or helicoids.
+Force balance: P1' has (J x B) x grad psi = -k^2 Gam''(Gam',1,0): needs Gam''=0, straight lines. Dead for MHS.
+
+## Result R3 (numerical, in progress; lin_strongqs.py): linearised strong QS at P1' vs Killing control.
+N=7: Killing control has second differences 2 (two functions of two variables, as expected: psi(R,Z), C(R,Z)).
+P1' at N=7 not converged in N (first differences 10,12,12,11,9); rerun at N=9..11.
+
 ## Next
 - Certify R1 in exact arithmetic (rational seed, sympy/modular rank).
 - Characterise direction fields b with V(b) strictly larger than Killing (necessary for any non-Killing u,
