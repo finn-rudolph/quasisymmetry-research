@@ -120,6 +120,16 @@ These were not produced here, only measured. They satisfy the equations and the 
 \item[Both exact families of the reference paper.] Exact equilibria (force residual $10^{-15}$, \texttt{test\_landreman\_qs.py}) but not quasisymmetric: the residual of \eqref{eq:twoterm} grows
 linearly with the asymmetry $\epsilon$ ($10^{-2}$ at $\epsilon=0.01$, order one at $\epsilon=0.5$); in a scan of 729
 parameter triples of the sheared family the minimum sits at the smallest $\epsilon$.
+\item[Other recent exact non-symmetric fields.] The three families with an arbitrary number of field periods of arXiv:2611.07672 are exact (force residual
+$\le4\times10^{-14}$ for $N=1,\dots,5$) but not quasisymmetric: the residual of \eqref{eq:twoterm} stays between
+$0.6$ and $1$ over a scan of the axis parameter (\texttt{test\_nfp\_families\_qs.py}). The closed-line vacuum
+field of arXiv:2610.29921 is not quasisymmetric either, neither for the published surfaces (residual
+$0.97$--$0.99$) nor for any other family of surfaces through its closed field lines
+(\texttt{test\_vacuum\_\allowbreak closed\_line\_qs.py}).
+\item[Straight closed-line equilibria of Salat and Kaiser.] Field lines are ellipses around a straight axis on which $\B=0$, with eccentricity $s(z)$ and orientation $\alpha(z)$ free; these are the
+zero-curvature seeds of the toroidal existence proof arXiv:2609.24739. Here
+$\J\cdot\B=2\alpha'(p_0-p)-2\alpha'B^2+k^2s'\,\x^{T}m\,\x$ with three independent quadratic forms, so
+\eqref{eq:current} needs $s'=0$ and $\alpha'=\text{const}$: helical symmetry (\texttt{salat\_kaiser\_check.py}).
 \item[Generalising the sheared family, $B_x+iB_y=e^{-i\lambda z}W(\omega,\bar\omega)$.] Divergence-free for any $W$ (\texttt{sheared\_family\_check.py}). In the branch of the published family, force balance forces
 $W=\tfrac{i}{2K}\sin(K\omega+c)$ with $K^2=\alpha\bar\omega^2+2\beta\bar\omega+\epsilon$; the only freedom beyond the
 published family is a translation or a multivalued term.
@@ -213,6 +223,11 @@ statements are about solutions near symmetric ones.
 \item \textbf{Zero parallel current in a torus.} Near a regular axis $\J\cdot\B\equiv0$ forces quasi-poloidal
       symmetry, which is impossible there; in a toroidal shell, or with $B=0$ on the axis, it is not excluded.
       Apart from exception (i) nothing non-symmetric was found.
+\item \textbf{Fields vanishing on the axis, with closed poloidal field lines.} Smooth non-symmetric toroidal
+      equilibria of this kind exist (arXiv:2609.24739), and the near-axis obstruction for a regular axis does
+      not apply to them. Only their straight seeds were examined (Sec.~\ref{sec:nogo}).
+\item \textbf{Exact fields not yet tested:} the families without stellarator symmetry of arXiv:2610.07304 and
+      the sheared vacuum fields of arXiv:2610.28466.
 \item \textbf{Field strength constant along closed field lines} ($\iota=N/M$ everywhere, symmetry direction
       along $\B$) meets the Boozer-coordinate definition formally but confines nothing. Schief's reduction of this
       class to the Heisenberg spin equation was not pursued.
@@ -226,6 +241,8 @@ statements are about solutions near symmetric ones.
 \toprule
 \texttt{qsdiag.py}, \texttt{fields.py}, \texttt{test\_landreman\_qs.py}, \texttt{sheared\_family\_check.py} &
 pointwise diagnostics; the reference paper's families\\
+\texttt{test\_nfp\_families\_qs.py}, \texttt{test\_vacuum\_closed\_line\_qs.py}, \texttt{salat\_kaiser\_check.py} &
+other published exact fields\\
 \texttt{sheared\_pinch.py}, \texttt{helical\_derive.py}, \texttt{helical.py} & the two exact solutions\\
 \texttt{pjets.py}, \texttt{prigidity.py}, \texttt{prigidity\_ff.py}, \texttt{phelical.py}, \texttt{ppoloidal.py},
 \texttt{ppoloidal\_extra.py} & jet system and rigidity counts\\
