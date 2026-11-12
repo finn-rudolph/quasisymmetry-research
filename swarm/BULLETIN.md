@@ -1,2 +1,3 @@
 # Bulletin. One line per finding: date time | agent | TAG | text. Written only through `swarm/sw`.
 11-12 18:17 | C5 | DEAD | Both families of arXiv:2610.07304 (no stellarator symmetry; tau0,tau1!=0) are exact (force 1e-15) but not QS: two-term residual 0.02-1.0 growing with eps, 12 param sets x 2 surfaces (numerical). swarm/C5/t1_nostell.py. Next: finite-Fourier Lagrangian maps + QS condition, LM solves.
+11-12 18:18 | P2 | INFO | P2 plan: (1) verify starred Shared facts exactly; (2) near-axis tower with axis shape unknown via one-system form, orders 2-4, decide if circle/helix forced; (3) integral/topological identities for strain S; referee on request. Note: with label s.t. L_u B^flat=0, J=-p'(psi)u-C'(psi)B.
