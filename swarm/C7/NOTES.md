@@ -1,20 +1,47 @@
 # C7 NOTES (vacuum and force-free fields)
 
-Status (start): reading briefs; nothing computed yet.
-
-## Plan (from MISSION.md)
-1. Test `refs/vacuum_nested_surfaces.tex` fields off-axis numerically (qsdiag).
-2. Generalise Weierstrass-polynomial closed-line vacuum fields.
-3. Resonant vacuum: chi harmonic and infinity-harmonic -> minimal level sets; classify.
-4. Non-resonant vacuum: separable coordinates, Whittaker.
-5. Force-free superpositions (constant lambda).
-6. Expansion around B = grad(phi).
+Status: round 2. Item 1 done for reference members (not QS). Item 3 (resonant vacuum classification) in
+progress by moving-frame prolongation (`ph_frame.py`), going well. Parameter scan of item 1 running.
 
 ## Done
-(nothing yet)
+
+### Item 1: Sengupta et al. vacuum families (refs/vacuum_nested_surfaces.tex) are not QS off the axis
+- Files: `vns_jax.py` (JAX implementation in web coordinates (u,v,zeta); Jacobi functions by AGM),
+  `vns_test2.py` (test), `vns_scan.py` (parameter scan, output `vns_scan.txt/json`).
+  `vns_fields.py`/`vns_test.py` = sympy version, too slow (expression swell), abandoned.
+- Label-free trick: the label is conserved for any web metric, so grad psi || n = (bA, -eA, e^2-b^2) in
+  covariant (u,v,zeta) components (b = Im p1, e = Im p2, A = Re(p1+p2)); verified n || grad psi to 1e-12 for
+  undeformed profiles and Frobenius-integrable for Gardner-deformed ones.
+- Result (numerical, float64, 3000 random points within r<0.02,0.1,0.3 of the axis in (u,v), all zeta):
+  normalised triple product Tnorm = (n x grad F).grad G/(|n||grad F||grad G|), F=|B|^2, G=B.grad F:
+  rms 0.26-0.32 (paraboloidal reference, iota=1/sqrt5), 0.48 (ellipsoidal reference); Gardner eps=0.05, 0.1:
+  0.17-0.26 (parab), 0.43 (ellip). div B ~1e-13, B.grad psi ~1e-13. => NOT quasisymmetric.
+- Scan over (m, m_g, u0, v0, delta, N=1,2, eps): see `vns_scan.txt` when finished.
+
+### Item 3: resonant vacuum (B = grad chi, B.grad|B| = 0), in progress
+- Literature: such chi are "perfectly harmonic" (Hoppe-Tkachev arXiv:1708.05397: harmonic + infinity-harmonic
+  = p-harmonic for two p). In R^2 classified by Aronsson 1967 (affine or polar angle). In R^3 only the examples
+  x3, arctan(x2/x1), x3 - arctan(x2/x1) are listed there; no classification stated. 2D proof (mine, 3 lines):
+  chi = Re F, condition is Re((1/F')') = 0, so 1/F' = i c z + d.
+- Verified: div(grad chi/|grad chi|) = 0 (level sets minimal), |grad chi| const along field lines, field-line
+  curvature vector = grad ln B (tangent to the level sets).
+- Lapse w = 1/B is a Jacobi field on each leaf: Delta_M w + |A|^2 w = 0 (C1); and t-independence gives
+  (C2): h^{ij} nabla_i nabla_j w^{3/2} = 0  <=>  e3(k) = (b1^2 - b2^2)/4.
+- Moving frame: e3 = n, e1,e2 principal directions of the leaf (curvatures k,-k), (b1,b2) = grad ln B,
+  w_1^2 = p th1 + q th2 + r th3. Hand-derived structure equations are in the docstring of `ph_frame.py`;
+  the script re-derives (C2) from commutators, then
+  r1,r2,r3 = e_a(r) explicit; algebraic condition
+  (C3): -k(b1^2+b2^2) + 2 b1 b2 r - 4k(b1 q - b2 p) + 4k^3 - 8 k r^2 = 0,
+  and r-commutators give a = e1(p), c = e1(q) and one more condition. Next: close the system (Groebner),
+  compare with the helicoid family chi = c(phi + lambda z) (expected: 2-dim variety of invariants).
 
 ## Dead ends
-(none yet)
+- sympy symbolic differentiation of the Sengupta fields: too slow (>10 min); use JAX.
+- JAX compile of the third-order (psi-free) test det(grad F, grad G, grad H) needs > 3 GB; optional flag
+  `with_T3` in `vns_jax.diag`, not used.
 
 ## Next
-- read reports, bulletin; start item 3 (classification lemma) and item 1 in parallel.
+1. Finish `ph_frame.py` -> LEMMA (resonant vacuum QS => planes/helicoids => Euclidean symmetric), with the planar
+   case k = 0 treated separately. Write proof in `resonant_vacuum_lemma.md`.
+2. Item 6: weakly non-axisymmetric vacuum around grad(phi) (second-order averaging; QS count).
+3. Item 5: constant-lambda force-free superpositions.
