@@ -1,0 +1,243 @@
+\documentclass[11pt]{article}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{fullpage}
+\usepackage{url}
+
+\renewcommand{\vec}{\boldsymbol}
+\newcommand{\B}{\vec B}
+\newcommand{\J}{\vec J}
+\newcommand{\uu}{\vec u}
+\newcommand{\x}{\vec x}
+
+\title{Searching for an exact non-axisymmetric quasisymmetric MHD equilibrium:\\ what worked and what did not}
+\author{}
+\date{November 2026}
+
+\begin{document}
+\emergencystretch=2em
+\maketitle
+
+\section{Outcome}
+
+\textbf{No exact solution of $(\nabla\times\B)\times\B=\nabla p$, $\nabla\cdot\B=0$ that is quasisymmetric,
+not axisymmetric, has nested flux surfaces and is toroidal in $\mathbb R^3$ was found.}
+The problem is open in the literature (checked up to November 2026). What was found:
+
+\begin{itemize}
+\item \emph{Exact, no symmetry at all, but not toroidal and only trivially quasisymmetric:} the ``sheared
+      $\theta$-pinch'' (Sec.~\ref{sec:pinch}). $|\B|$ is constant on its nested flux surfaces, which are open tubes.
+\item \emph{Exact and genuinely quasisymmetric, but with a Euclidean symmetry:} a helical equilibrium in a
+      periodic cylinder (Sec.~\ref{sec:helical}). Classical.
+\item \emph{Toroidal, but approximate:} optimised numerical equilibria, quasisymmetric to $10^{-5}$--$10^{-3}$
+      (Sec.~\ref{sec:numerics}).
+\item \emph{Evidence that nothing exact lies near the symmetric solutions:} in formal power series every
+      first-order quasisymmetric deformation of an axisymmetric or helical equilibrium (with $|\B|$ varying on
+      the surfaces) is again Euclidean-symmetric, checked to 9th order; a nonlinear search from non-symmetric
+      starts returns symmetric solutions (Sec.~\ref{sec:jets}). Numerical evidence, not a proof.
+\item Several ansatz classes, including both families of the reference paper (Landreman's, in \texttt{refs/}), were excluded (Sec.~\ref{sec:nogo}).
+\end{itemize}
+
+\section{Reformulations used}\label{sec:reform}
+
+Let $\J=\nabla\times\B$, $B=|\B|$, and let $p$ label the flux surfaces ($\nabla p\neq0$).
+For an equilibrium the following are equivalent (each derivation is a few lines; the first three were checked
+numerically on exact solutions, the fourth follows from the third):
+\begin{align}
+&\text{(two-term form)} && (\B\times\nabla p)\cdot\nabla B = C(p)\,\B\cdot\nabla B, \label{eq:twoterm}\\
+&\text{(current form)}  && \J\cdot\B = -C(p) - D(p)\,B^2, \label{eq:current}\\
+&\text{(curl form)}     && \nabla\times\B = -\uu - D(p)\,\B,\qquad \uu=\frac{C(p)\,\B+\nabla p\times\B}{B^2}, \label{eq:curl}\\
+&\text{(Euler form)}    && (\J + D\,\B)\cdot\nabla\big(p+\tfrac12B^2\big)=0. \label{eq:euler}
+\end{align}
+$C$, $D$ are two free profile functions and $\uu$ is the symmetry generator
+($\nabla\cdot\uu=0$, $[\uu,\B]=0$, $\uu\cdot\nabla B=0$, $\B\times\uu=\nabla p$).
+Equation \eqref{eq:curl} with $\nabla\cdot\B=0$ and $\B\cdot\nabla p=0$ is the whole problem: five first-order
+equations for the four unknowns $(\B,p)$, overdetermined by the component of \eqref{eq:curl} along $\B$.
+In the steady-Euler picture ($\B$ = velocity, $Q=-(p+B^2/2)$ = fluid pressure), \eqref{eq:euler} says that $Q$ is
+constant along $\vec\omega+D\vec v$.
+Two consequences: an equilibrium with $\J\cdot\B\equiv0$ is quasisymmetric ($C=D=0$, $\uu\perp\B$); and if $B$
+is constant on flux surfaces (isodynamic), \eqref{eq:twoterm} holds trivially.
+
+\section{What worked}
+
+\subsection{Exact, no Euclidean symmetry, open field lines: sheared $\theta$-pinch}\label{sec:pinch}
+For any function $a(x)$ and any $f(x,w)>0$,
+\begin{equation}
+\B=f(x,w)\,\big(0,\ \sin a(x),\ \cos a(x)\big),\qquad w=y\cos a(x)-z\sin a(x),\qquad p=p_0-\tfrac12 f(x,w)^2
+\label{eq:pinch}
+\end{equation}
+is an exact equilibrium: field lines are straight, $f$ is constant along them (so $\nabla\cdot\B=0$), and
+$(\B\cdot\nabla)\B=0$, so force balance is $p+B^2/2=\text{const}$.
+If the level curves of $f$ in the $(x,w)$ plane are nested closed curves, the flux surfaces are nested twisted
+tubes around a straight axis (the field line through the maximum of $f$), and $B=f$ is constant on each of them.
+With linear shear $a=kx$ one has $\J\cdot\B=kB^2$, so \eqref{eq:current}--\eqref{eq:curl} hold exactly.
+For generic $f$ there is no continuous Euclidean symmetry.
+Checked in \texttt{src/sheared\_pinch.py}: residuals $\le4\times10^{-16}$; Taylor jets not invariant under any
+Killing field (defect $7\times10^{-2}$, against $10^{-12}$ for symmetric solutions).
+
+\emph{Why this is not the answer:} the tubes are open along the field (a $\theta$-pinch, not a torus), and the
+quasisymmetry is the degenerate isodynamic kind ($B$ does not vary on a surface at all).
+The solution is elementary and probably known in some form; it was found here because the nonlinear jet search
+of Sec.~\ref{sec:jets}, run on the isodynamic system, converged to a non-symmetric jet with straight field lines.
+
+\subsection{Exact and genuinely quasisymmetric, Euclidean-symmetric: helical equilibrium}\label{sec:helical}
+With $\uu_h=\vec e_z+kr\,\vec e_\theta$, $\xi=\theta-kz$, constants $k,C,P_1,\delta$ and $m\in\mathbb N$,
+\begin{equation}
+\B=\frac{\uu_h\times\nabla\psi+C\,\uu_h}{1+k^2r^2},\quad p=p_0+P_1\psi,\quad
+\psi=-\Big(\frac{Ck}{2}+\frac{P_1}{4}\Big)r^2-\frac{P_1k^2}{8}r^4+\delta\,r\,I_m'(mkr)\cos m\xi
+\end{equation}
+is an exact equilibrium ($I_m$: modified Bessel function); for $m=2$ and $|\delta k|<|Ck+P_1/2|$ the surfaces
+are nested rotating ellipses around the straight axis. $B$ varies on the surfaces (up to 15\% in the test) and is
+exactly helically symmetric: force residual $\le3\times10^{-14}$, quasisymmetry residuals $\le10^{-14}$
+(\texttt{src/helical\_derive.py}, \texttt{src/helical.py}).
+\emph{Why this is not the answer:} the symmetry is an isometry and the domain is periodic in $z$, not a torus.
+This is the classical straight stellarator.
+
+\subsection{Toroidal but approximate}\label{sec:numerics}
+Optimised equilibria shipped with the DESC code (\texttt{src/desc\_baseline.py}); ``breaking'' is the largest
+symmetry-breaking Boozer harmonic of $B$ over $B_{00}$:
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+configuration & $\beta$ & force error & breaking, mid-radius & breaking, edge\\
+\midrule
+precise QA (vacuum) & 0 & $1.0\times10^{-4}$ & $2.7\times10^{-5}$ & $2.1\times10^{-4}$\\
+precise QH (vacuum) & 0 & $3.5\times10^{-4}$ & $1.3\times10^{-4}$ & $8.5\times10^{-4}$\\
+reactor-scale QA & 2.5\% & $3.6\times10^{-3}$ & $1.8\times10^{-3}$ & $5.1\times10^{-3}$\\
+NCSX & 4.1\% & $1.7\times10^{-3}$ & $6.6\times10^{-3}$ & $2.7\times10^{-2}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These were not produced here, only measured. They satisfy the equations and the symmetry to the stated accuracy.
+
+\section{What did not work}\label{sec:nogo}
+
+\begin{description}[style=nextline, leftmargin=1.5em, itemsep=3pt]
+\item[Both exact families of the reference paper.] Exact equilibria (force residual $10^{-15}$, \texttt{test\_landreman\_qs.py}) but not quasisymmetric: the residual of \eqref{eq:twoterm} grows
+linearly with the asymmetry $\epsilon$ ($10^{-2}$ at $\epsilon=0.01$, order one at $\epsilon=0.5$); in a scan of 729
+parameter triples of the sheared family the minimum sits at the smallest $\epsilon$.
+\item[Generalising the sheared family, $B_x+iB_y=e^{-i\lambda z}W(\omega,\bar\omega)$.] Divergence-free for any $W$ (\texttt{sheared\_family\_check.py}). In the branch of the published family, force balance forces
+$W=\tfrac{i}{2K}\sin(K\omega+c)$ with $K^2=\alpha\bar\omega^2+2\beta\bar\omega+\epsilon$; the only freedom beyond the
+published family is a translation or a multivalued term.
+\item[Flows with $(\B\cdot\nabla)\B=-\mathrm{diag}(1,1,4)\,\x$ (the class of the $\iota=2$ family).] Field lines are $x+iy=\alpha e^{i\zeta}+\beta e^{-i\zeta}$, $z=\mathrm{Re}\,\gamma e^{2i\zeta}$. By \eqref{eq:euler},
+quasisymmetry makes $|\alpha|,|\beta|,|\gamma|$ and $\arg(\alpha\bar\beta\bar\gamma)$ flux functions, so the lines on
+a surface are rotations of one another about $z$: axisymmetric.
+\item[Spherically symmetric total pressure (field lines are central-force orbits).] Quasisymmetry makes the orbits on a surface congruent, $\x=R(p,\eta)\,\x_0(\theta;p)$, $R\in SO(3)$. Unless $R$
+rotates about a fixed axis, $\nabla\cdot\B=0$ forces $\partial_p r\propto1/\cos\vartheta$, singular for orbits
+encircling the origin (barring an accidental extra linear relation among the orbit shapes;
+\texttt{central\_force\_check.py}). For Kepler orbits even the axisymmetric case forces equal energies, i.e.\ no
+pressure gradient.
+\item[Affine symmetry generator $\uu=M\x$.] $\uu\cdot\nabla B=0$ needs $\B$ in the kernel of $M+M^{T}$: a uniform field unless $\uu$ is Killing.
+\item[Planar field lines in the normal planes of a space curve (moulding surfaces).] With flux surfaces swept along the orthogonal trajectories of the planes, this would be quasisymmetric for free ($\J\cdot\B=0$), but force balance needs $B\,h$ constant along the trajectories,
+$h=1-k_1(\eta)X-k_2(\eta)Y$; this forces constant curvatures $k_{1,2}$: circle or straight line.
+\item[Gluing pieces with different symmetry axes (racetrack).] At a smooth junction the jet is invariant under both Killing fields and hence under the group they generate;
+for a straight and a circular section only a uniform field survives.
+\item[Deforming an axisymmetric or helical equilibrium.] Formally rigid, Sec.~\ref{sec:jets}.
+\end{description}
+
+\section{Formal rigidity (main evidence)}\label{sec:jets}
+
+\paragraph{Method.} Expand $\B$ and $p$ in Taylor series of degree $N$ about a point $\x_0$ of a known
+equilibrium and impose \eqref{eq:curl}, $\nabla\cdot\B=0$, $\B\cdot\nabla p=0$ to degree $N-1$ (the equations with
+all their derivatives). Linearise at the seed and compute by SVD the dimension $d(K)$ of the space of $K$-jets of
+first-order deformations that extend to degree $N$, for three systems: plain equilibrium ($d_{\rm MHS}$),
+quasisymmetric equilibrium ($d_{\rm QS}$), and quasisymmetric equilibrium invariant under some Euclidean Killing
+field ($d_{\rm sym}$). $d_{\rm QS}=d_{\rm sym}$ means that every infinitesimal quasisymmetric deformation is a
+symmetric one. The analysis is local: no toroidal topology, boundary condition or flux coordinates enter.
+
+\paragraph{Result.} With $N=12$ (1845 unknowns, 1820 equations; \texttt{src/prigidity.py}, \texttt{src/phelical.py}):
+\begin{center}
+\begin{tabular}{lcccccccc}
+\toprule
+$K$ & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9\\
+\midrule
+$d_{\rm MHS}$ & 23 & 39 & 59 & 83 & 111 & 143 & 179 & 219\\
+$d_{\rm QS}$  & 16 & 20 & 24 & 28 & 32 & 36 & 40 & 44\\
+$d_{\rm sym}$ & 16 & 20 & 24 & 28 & 32 & 36 & 40 & 44\\
+\bottomrule
+\end{tabular}
+\end{center}
+identically for a generic Solov'ev tokamak seed, the $\iota=2$ seed of the reference paper and the helical
+equilibrium of Sec.~\ref{sec:helical}; singular-value gaps are clean ($\ge10^{-6}$ against $\le10^{-9}$).
+Plain equilibria have the freedom of functions of two variables (quadratic growth); quasisymmetric ones only
+$4K+8$, exactly the symmetric count.
+The agreement needs deep prolongation ($d_{\rm QS}(2)=20,\,18,\,16$ for $N=6,\,8,\,10$): the obstruction is a hidden
+compatibility condition of high order.
+For force-free and vacuum fields (\texttt{src/prigidity\_ff.py}) the same holds: $d_{\rm QS}=d_{\rm sym}=3K+9$ for
+$K\le8$ at $N=10$.
+
+\paragraph{Per toroidal mode.} For deformations $\propto e^{in\phi}$ of an axisymmetric seed
+(\texttt{src/jet2d\_scan.py}, five seeds, $N=12$) the space of formal quasisymmetric deformations has complex
+dimension 2 for $n=1$ (rigid tilt and shift of the axis) and 0 for $n=2,\dots,8$.
+
+\paragraph{Nonlinear search.} Levenberg--Marquardt on the prolonged system ($N=10$) from non-symmetric starts
+(\texttt{psearch.py}, \texttt{psearch\_far.py}): random perturbations of the seed's 3-jet of relative size
+$0.02$, $0.1$, $0.3$ (two each) and the jet of the reference paper's $\iota=2$ family with $\epsilon=0.1$.
+All 7 runs converge to residual $\le10^{-13}$ and every converged jet is invariant under a Killing field to
+$\le2\times10^{-11}$ (the starts violate invariance by $10^{-2}$--$0.16$), with $d_{\rm QS}=4K+8$.
+
+\paragraph{Two exceptions, both understood.}
+(i) \emph{Zero parallel current.} At a purely poloidal axisymmetric seed ($\J\cdot\B=0$) there is exactly one extra
+deformation: $d_{\rm QS}=d_{\rm sym}+1$ for $K=2,\dots,9$ at $N=12$ (\texttt{src/ppoloidal.py}). It stays within
+$\J\cdot\B=0$ and is quadratic in the toroidal angle, $\delta y=\phi^2\,\partial_Z y_0+\phi\,(\ldots)+\ldots$
+(\texttt{src/jet2d\_secular.py}), i.e.\ a displacement along the symmetry axis growing like $\phi^2$.
+It is not periodic in $\phi$, so it is irrelevant for a torus.
+(ii) \emph{Isodynamic seeds.} If $B$ is constant on flux surfaces the symmetry direction is not fixed at leading
+order and non-symmetric deformations abound: around a $\theta$-pinch with generic cross-section, $15,24,35,48$
+isodynamic deformations against $12,17,23,30$ symmetric ones for $K=2,\dots,5$ (\texttt{src/piso.py}).
+The nonlinear search on this system converged (residual $10^{-14}$, stable from $N=10$ to $N=12$) to a non-symmetric
+jet with straight field lines, which led to \eqref{eq:pinch} (\texttt{src/piso\_search.py}, \texttt{src/piso\_verify.py}).
+
+\paragraph{Limits of this evidence.} Numerical ranks in double precision; finite order; a handful of seeds;
+statements are about solutions near symmetric ones.
+
+\section{Open leads and unresolved points}\label{sec:leads}
+\begin{itemize}
+\item \textbf{Far from symmetry the search is inconclusive.} From the $\epsilon=0.4$ member of the reference
+      family and from a perturbed screw pinch the solver does not converge in 800 iterations
+      (\texttt{src/plong.py}). The residual keeps falling, but only algebraically and only together with the
+      distance $\delta$ from Killing symmetry, roughly $|F|\propto\delta^{\,p}$ with $p\approx8$ and $p\approx5$
+      ($|F|=6\times10^{-6}$ at $\delta=0.08$; $|F|=3\times10^{-10}$ at $\delta=2.4\times10^{-3}$).
+      This is what one expects if exact solutions are symmetric while very accurate non-symmetric approximations
+      exist (as in Sec.~\ref{sec:numerics}); it does not exclude an isolated non-symmetric solution.
+      Starts with order-one random perturbations fall into the degenerate set $\nabla p=0$.
+\item \textbf{Isodynamic branch in a torus.} Closed by a one-line argument and by the literature: on a regular
+      magnetic axis $\nabla_\perp B=B\vec\kappa\ne0$, so $B$ cannot be constant on the surrounding surfaces; and
+      Palumbo and Balzano state that toroidal isodynamic configurations are axisymmetric (not re-derived here).
+      Whether non-symmetric isodynamic equilibria with \emph{curved} field lines exist was not settled: three of
+      four searches crawled without converging.
+\item \textbf{Zero parallel current in a torus.} Near a regular axis $\J\cdot\B\equiv0$ forces quasi-poloidal
+      symmetry, which is impossible there; in a toroidal shell, or with $B=0$ on the axis, it is not excluded.
+      Apart from exception (i) nothing non-symmetric was found.
+\item \textbf{Field strength constant along closed field lines} ($\iota=N/M$ everywhere, symmetry direction
+      along $\B$) meets the Boozer-coordinate definition formally but confines nothing. Schief's reduction of this
+      class to the Heisenberg spin equation was not pursued.
+\item \textbf{Towards a proof.} Exact (modular) arithmetic on rational seeds would certify the ranks. A proof
+      needs the explicit high-order compatibility condition, which this computation does not give.
+\end{itemize}
+
+\section{Files}
+\begin{center}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.52\textwidth}>{\raggedright\arraybackslash}p{0.42\textwidth}}
+\toprule
+\texttt{qsdiag.py}, \texttt{fields.py}, \texttt{test\_landreman\_qs.py}, \texttt{sheared\_family\_check.py} &
+pointwise diagnostics; the reference paper's families\\
+\texttt{sheared\_pinch.py}, \texttt{helical\_derive.py}, \texttt{helical.py} & the two exact solutions\\
+\texttt{pjets.py}, \texttt{prigidity.py}, \texttt{prigidity\_ff.py}, \texttt{phelical.py}, \texttt{ppoloidal.py},
+\texttt{ppoloidal\_extra.py} & jet system and rigidity counts\\
+\texttt{psearch.py}, \texttt{psearch\_far.py}, \texttt{plong.py}, \texttt{pscrew.py} & nonlinear jet searches\\
+\texttt{piso.py}, \texttt{piso\_search.py}, \texttt{piso\_verify.py} & isodynamic system\\
+\texttt{jets2d.py}, \texttt{jet2d\_modes.py}, \texttt{jet2d\_scan.py}, \texttt{jet2d\_secular.py} & analysis per
+toroidal mode\\
+\texttt{central\_force\_check.py}, \texttt{desc\_baseline.py} & identity check; numerical baseline\\
+\bottomrule
+\end{tabular}
+\end{center}
+All scripts are in \texttt{src/} and run with the Python of \texttt{.venv} (JAX, SymPy), except
+\texttt{desc\_baseline.py}, which needs the one of \texttt{.venv-desc} (DESC).
+
+\end{document}
