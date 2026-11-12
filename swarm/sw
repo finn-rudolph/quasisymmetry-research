@@ -1,0 +1,158 @@
+#!/usr/bin/env bash
+# Helper for the agent swarm (protocol: swarm/README.md).
+#
+#   swarm/sw sync   <ID> <TAG> "<one line, <=400 chars>"   post to the bulletin, commit swarm/<ID>/, show others' news
+#   swarm/sw read   <ID>                                   show bulletin lines from other agents since your last read
+#   swarm/sw post   <ID> <TAG> "<one line>"                bulletin line only (no commit)
+#   swarm/sw commit <ID> "<message>"                       commit swarm/<ID>/ only (no bulletin line)
+#   swarm/sw run    <ID> script.py [args] | -c "code"      run the project Python on your 2 cores, 3 GB, 15 min
+#   swarm/sw status                                        one line per agent
+#
+# TAG is one of: FOUND CLAIM DEAD LEMMA ASK INFO TOOL
+# Environment for `run`: SW_TIMEOUT=<seconds> (default 900), SW_MEM_GB=<1..6> (default 3).
+set -u
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT" || exit 1
+BUL=swarm/BULLETIN.md
+STATE=swarm/.state
+LOCK="$ROOT/.git/swarm.lock"
+AGENTS="C1 C2 C3 C4 C5 C6 C7 C8 P1 P2"
+TAGS="FOUND CLAIM DEAD LEMMA ASK INFO TOOL"
+TRAILER="Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>"
+mkdir -p "$STATE"
+
+die() { echo "sw: $*" >&2; exit 2; }
+
+need_id() {
+  case " $AGENTS ORCH " in
+    *" ${1:-} "*) ;;
+    *) die "unknown agent id '${1:-}' (use one of: $AGENTS)" ;;
+  esac
+}
+
+remind() {
+  local f="$STATE/$1.last" age
+  [ -f "$f" ] || date +%s > "$f"
+  age=$(( ($(date +%s) - $(cat "$f")) / 60 ))
+  if [ "$age" -ge 20 ]; then
+    echo "[sw] $age min since your last sync: update swarm/$1/NOTES.md, then run  swarm/sw sync $1 <TAG> \"...\""
+  fi
+}
+
+do_post() {
+  local id=$1 tag=$2 text=$3
+  case " $TAGS " in
+    *" $tag "*) ;;
+    *) echo "[sw] unknown tag '$tag' (use one of: $TAGS); posted as INFO"; tag=INFO ;;
+  esac
+  text=$(printf '%s' "$text" | tr '\n\t' '  ')
+  [ -n "$text" ] || text="(empty)"
+  if [ "${#text}" -gt 400 ]; then
+    echo "[sw] bulletin text was ${#text} chars; cut to 400. Keep bulletin lines short, details go in NOTES.md."
+    text="${text:0:390} [cut]"
+  fi
+  ( flock 9; printf '%s | %s | %s | %s\n' "$(date '+%m-%d %H:%M')" "$id" "$tag" "$text" >> "$BUL" ) 9>"$LOCK"
+}
+
+do_read() {
+  local id=$1 f="$STATE/$1.cursor" cur total
+  total=$(wc -l < "$BUL")
+  if [ -f "$f" ]; then
+    cur=$(cat "$f")
+  else
+    cur=$(( total > 60 ? total - 60 : 0 ))
+    [ "$cur" -eq 0 ] || echo "(first read in this session: showing the last 60 lines; the full history is in $BUL)"
+  fi
+  if [ "$total" -gt "$cur" ]; then
+    tail -n +"$((cur + 1))" "$BUL" | grep -v "^[^|]*| $id |" || echo "(nothing new from other agents)"
+  else
+    echo "(nothing new from other agents)"
+  fi
+  echo "$total" > "$f"
+}
+
+do_commit() {
+  local id=$1 msg=$2 dir="swarm/$1" big
+  [ -d "$dir" ] || die "no directory $dir"
+  (
+    flock 9
+    git add -A -- "$dir" "$BUL" 2>&1 | grep -v '^warning: '
+    while IFS= read -r -d '' big; do
+      git reset -q -- "$big"
+      echo "[sw] NOT committed (larger than 2 MB): $big"
+    done < <(find "$dir" -type f -size +2M -print0)
+    if git diff --cached --quiet -- "$dir" "$BUL"; then
+      echo "[sw] nothing new to commit"
+    elif git commit -q -m "[$id] $msg" -m "$TRAILER" -- "$dir" "$BUL"; then
+      echo "[sw] committed $(git rev-parse --short HEAD): [$id] $msg"
+    else
+      echo "[sw] COMMIT FAILED. Your files are still on disk; keep working and say so in your next sync."
+    fi
+  ) 9>"$LOCK"
+  date +%s > "$STATE/$id.last"
+}
+
+do_run() {
+  local id=$1 n cores avail mem t rc
+  shift
+  [ $# -ge 1 ] || die "usage: swarm/sw run <ID> script.py [args]   (or: -c 'code')"
+  n=0
+  for a in $AGENTS; do [ "$a" = "$id" ] && break; n=$((n + 1)); done
+  n=$(( (2 * n) % $(nproc) ))
+  cores="$n,$(( (n + 1) % $(nproc) ))"
+  avail=$(awk '/MemAvailable/ {print int($2/1024)}' /proc/meminfo)
+  if [ "$avail" -lt 1000 ]; then
+    echo "[sw] only ${avail} MB of RAM available on this machine: not starting. Wait a minute and retry, or shrink the job."
+    exit 75
+  fi
+  mem=${SW_MEM_GB:-3}
+  [ "$mem" -le 6 ] || mem=6
+  t=${SW_TIMEOUT:-900}
+  ulimit -v $((mem * 1024 * 1024))
+  export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS=2 NUMEXPR_NUM_THREADS=2
+  export JAX_PLATFORMS=cpu PYTHONDONTWRITEBYTECODE=1 MPLBACKEND=Agg
+  export PYTHONPATH="$ROOT/src:$ROOT/swarm/$id${PYTHONPATH:+:$PYTHONPATH}"
+  taskset -c "$cores" timeout "$t" "$ROOT/.venv/bin/python" "$@"
+  rc=$?
+  [ "$rc" -ne 124 ] || echo "[sw] stopped after ${t}s (prefix the command with SW_TIMEOUT=<seconds> for a longer limit)"
+  remind "$id"
+  return $rc
+}
+
+do_status() {
+  local id last nc when
+  for id in $AGENTS; do
+    last=$(grep "^[^|]*| $id |" "$BUL" | tail -1)
+    nc=$(git log --oneline --fixed-strings --grep="[$id]" 2>/dev/null | wc -l)
+    when="-"
+    [ -f "$STATE/$id.last" ] && when="$(( ($(date +%s) - $(cat "$STATE/$id.last")) / 60 ))m ago"
+    printf '%-3s commits=%-3s sync=%-9s %s\n' "$id" "$nc" "$when" "${last:-(no bulletin line yet)}"
+  done
+}
+
+cmd=${1:-help}
+[ $# -gt 0 ] && shift
+case $cmd in
+  sync)
+    [ $# -eq 3 ] || die "usage: swarm/sw sync <ID> <TAG> \"<one line>\""
+    need_id "$1"
+    do_post "$1" "$2" "$3"
+    do_commit "$1" "$2: $(printf '%s' "$3" | tr '\n\t' '  ' | cut -c1-100)"
+    echo "--- bulletin: new lines from other agents ---"
+    do_read "$1"
+    ;;
+  post)
+    [ $# -eq 3 ] || die "usage: swarm/sw post <ID> <TAG> \"<one line>\""
+    need_id "$1"; do_post "$1" "$2" "$3" ;;
+  read)
+    [ $# -eq 1 ] || die "usage: swarm/sw read <ID>"
+    need_id "$1"; do_read "$1"; remind "$1" ;;
+  commit)
+    [ $# -eq 2 ] || die "usage: swarm/sw commit <ID> \"<message>\""
+    need_id "$1"; do_commit "$1" "$2" ;;
+  run)
+    [ $# -ge 1 ] || die "usage: swarm/sw run <ID> script.py [args]"
+    need_id "$1"; do_run "$@" ;;
+  status) do_status ;;
+  *) sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//' ;;
+esac

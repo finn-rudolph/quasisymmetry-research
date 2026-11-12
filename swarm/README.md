@@ -1,0 +1,122 @@
+# Swarm: ten agents for and against an exact quasisymmetric equilibrium
+
+Started 2026-11-12 on branch `swarm` (the union of branches `fable` and `codex`).
+The problem, the equations and the acceptance tests are in `SEARCH_INSTRUCTIONS.md`. What was already tried is in
+`reports/quasisymmetry.tex` and `reports/quasisymmetric_search.tex`. This file is the protocol every agent
+follows. The whole swarm can be killed at any moment without warning (usage limit), so everything that
+matters must be on disk and committed early and often.
+
+## Roster
+
+| ID | Lane | Aim |
+|---|---|---|
+| C1 | Zero-field axis, closed poloidal field lines | construct |
+| C2 | Zero parallel current, $\mathbf B=g\nabla h$ (quasisymmetric for free) | construct |
+| C3 | $\lvert\mathbf B\rvert$ constant along closed field lines (Schief / Gavrilov class) | construct |
+| C4 | Symmetry field $\mathbf u$ first (non-Killing $\mathbf u$ in $\mathbb R^3$) | construct |
+| C5 | Ansatz brute force (Lagrangian maps, superintegrable potentials, polynomial fields) | construct |
+| C6 | Flat metric first (unknown metric in adapted coordinates, zero curvature imposed) | construct |
+| C7 | Vacuum and force-free fields | construct |
+| C8 | Non-analytic, glued and weak solutions (loopholes) | construct |
+| P1 | Local rigidity by prolongation (Cartan–Kuranishi, exact arithmetic) | prove nonexistence |
+| P2 | Global nonexistence (near-axis tower, integral identities, topology) | prove nonexistence |
+
+Each agent has `swarm/<ID>/MISSION.md` (its brief) and keeps `swarm/<ID>/NOTES.md` (its memory).
+P1 and P2 also act as referees for every `FOUND` and `CLAIM` line.
+
+## Protocol
+
+1. **Own directory only.** Write only inside `swarm/<ID>/`. Read anything in the repository. Do not edit
+   `src/`, `reports/`, `refs/`, another agent's directory or `swarm/BULLETIN.md` (the orchestrator merges
+   results into the report). Do not run `git add`, `commit`, `checkout`, `switch`, `stash`, `reset`, `push`
+   or `pull`; use `swarm/sw` only. Do not install packages (it is blocked on this machine). Stay inside the
+   repository. If a tool call is denied, do not retry it in another form; work around it or note it.
+2. **`NOTES.md` is your memory.** Keep it current: a status line, what was done (result, evidence level,
+   file), dead ends with the reason, and the next steps. A fresh agent must be able to continue from
+   `MISSION.md` and `NOTES.md` alone. Update it before any long computation.
+3. **Work in rounds.** A round is one concrete sub-goal, at most about 20 minutes. At the end of each round:
+   update `NOTES.md`, then run
+
+   ```
+   swarm/sw sync <ID> <TAG> "<one line>"
+   ```
+
+   This appends your line to the bulletin, commits your directory, and prints what the other agents posted
+   since your last read. Skim it, act on it only if it changes your work (a lemma that kills or helps your
+   lane, a claim to check, a question you can answer), and start the next round. Sync at once after any
+   notable result, positive or negative, and never go more than 20 minutes without a sync.
+4. **Bulletin lines are compact.** One line, at most 300 characters, self-contained: the statement, the
+   evidence level (proved / symbolic / numerical to 1e-N / heuristic) and the file. Tags:
+   `FOUND` (candidate passes every acceptance test), `CLAIM` (result not yet checked independently),
+   `DEAD` (approach excluded, with the reason), `LEMMA` (proved statement others can use, hypotheses
+   included), `ASK` (question to the others), `INFO` (plan, pivot, literature), `TOOL` (script others can reuse).
+5. **Standards.** A `FOUND` needs all four conditions of `SEARCH_INSTRUCTIONS.md` (exact force balance,
+   compact nested tori in $\mathbb R^3$, quasisymmetry with $\lvert\mathbf B\rvert$ varying on the surfaces,
+   no Euclidean symmetry) and a script in your directory that reproduces the check: residuals at round-off
+   on several surfaces, and either a symbolic identity or an `mpmath` check at 40 digits, because float64
+   cannot tell an exact solution from one that is accurate to 1e-12. A `LEMMA` needs a complete written
+   proof in your directory. Anything resting on numerics is a `CLAIM` and says so. Report failures as plainly
+   as successes; a clean negative result is a result. If your construction meets the letter of the
+   conditions but is degenerate (resonant, isodynamic on part of the domain, field-free regions, finite
+   smoothness), say exactly which condition is strained.
+6. **Running code.** `swarm/sw run <ID> script.py [args]` runs the project Python (`numpy`, `scipy`,
+   `sympy`, `mpmath`, `jax`, `matplotlib`) with `src/` and your directory on the path, on your two cores,
+   with a 3 GB memory cap and a 15 minute limit (`SW_TIMEOUT=3600 swarm/sw run ...` for longer, in the
+   background). One heavy process at a time; the machine has 15 GB for ten agents. Save output as `.txt`
+   or `.json` (`*.log` and `*.out` are git-ignored), nothing larger than 2 MB.
+7. **Economy.** Your context is finite. Read references by line range (pointers are in
+   `SEARCH_INSTRUCTIONS.md`), never whole files; keep script output short; do not print large arrays or
+   long symbolic expressions.
+8. **Pivot.** When your approach is dead, post `DEAD` with the reason, then move to the most promising
+   untried variant in your lane, or to a new idea that is not on the roster (post it as `INFO`). Do not
+   repeat another agent's lane without a new angle.
+9. **Keep going.** Continue round after round. Return to the orchestrator only when (a) you have a verified
+   `FOUND` or a complete proof, (b) your context is nearly used up, or (c) every variant is dead and you have
+   no idea left. The final message is at most 12 lines: status, main results, files, suggested next steps.
+
+## Shared facts
+
+Notation as in `SEARCH_INSTRUCTIONS.md`: $\mathbf J=\nabla\times\mathbf B$, $B=\lvert\mathbf B\rvert$, and the
+one-system form $\mathbf J=-\mathbf u-D(p)\mathbf B$, $\mathbf u=(C(p)\mathbf B+\nabla p\times\mathbf B)/B^2$.
+Items marked (*) were derived by the orchestrator while writing the briefs and are not yet checked;
+whoever uses one first verifies it and posts a `LEMMA` or a correction.
+
+- $\mathbf u=-(\mathbf J+D\mathbf B)$, $\nabla\cdot\mathbf u=0$, $[\mathbf u,\mathbf B]=0$,
+  $\mathbf B\times\mathbf u=\nabla p$, $\mathbf u\cdot\mathbf B=C$, $\mathbf u\cdot\nabla B=0$.
+  Quasisymmetry of an equilibrium is the statement $(\mathbf J+D(p)\mathbf B)\cdot\nabla B=0$ for some $D$.
+- (*) With $S$ the symmetric part of $\nabla\mathbf u$: $L_{\mathbf u}\mathbf B^\flat=(C'-D)\,dp$, so
+  $S\mathbf B=\tfrac12(C'-D)\nabla p$.
+- (*) If the orbits of $\mathbf u$ are closed with period $T(p)$, then $D=(CT)'/T$. For
+  $\mathbf u=k(p)\boldsymbol\xi$ with $\boldsymbol\xi$ Killing this holds and $S\ne0$ unless $k'=0$, so
+  "Killing" must be read up to a flux-function factor. With the flux label $\psi$ chosen so that the
+  period is constant, $S\mathbf B=0$: the strain has eigenvalues $(\sigma,-\sigma,0)$ with $\mathbf B$ in
+  its kernel, and the solution is Euclidean-symmetric iff $\sigma\equiv0$.
+- (*) Adapted coordinates $(p,s,t)$ with $\mathbf u=\partial_s$, $\mathbf B=\partial_t$ have unit Jacobian,
+  and the metric is $g_{tt}=B^2(p,t)$, $g_{st}=C(p)$, $g_{pt}=(C'-D)s+W(p,t)$ with $\partial_tW=\partial_pB^2+1$
+  (signs depend on orientation), while $g_{ss},g_{ps},g_{pp}$ are free up to $\det g=1$. The whole problem
+  is: such a metric that is flat and depends on $s$ beyond the relabelling effect. See `swarm/C6/MISSION.md`.
+- An equilibrium with $\mathbf J\cdot\mathbf B\equiv0$ and $\nabla p\ne0$ satisfies the two-term form with
+  $C=D=0$ automatically ($\mathbf u=-\mathbf J$).
+- Resonant case: if all field lines are closed, $B=B(\psi,M\vartheta_B-N\varphi_B)$ with $\iota=N/M$ means
+  $\mathbf B\cdot\nabla B=0$; the two-term form does not apply ($C$ is infinite).
+- Known obstructions assume a regular axis ($\mathbf B\ne0$ there) or formal power series near a symmetric
+  solution. They say nothing about a zero-field axis, a toroidal shell, closed-line resonance, or solutions
+  that are smooth but not analytic.
+- Diagnostics: `from qsdiag import make_diag, force_residual, qs_surface_metrics`;
+  `d = make_diag(Bfun, psifun)(points)` with JAX functions of Cartesian `x`, points of shape `[N,3]` on one
+  flux surface. Templates: `src/test_landreman_qs.py`, `src/test_nfp_families_qs.py`,
+  `src/test_vacuum_closed_line_qs.py`. Euclidean symmetry test: `System.killing_defect` in `src/pjets.py`.
+
+## Restarting the swarm (for the orchestrating session)
+
+State lives in git on branch `swarm`: the bulletin, and per agent `MISSION.md`, `NOTES.md` and scripts.
+`swarm/sw status` shows the last line and commit count of each agent. To restart an agent, launch a
+general-purpose agent with:
+
+> You are agent `<ID>` of the research swarm in this repository (branch `swarm`). Read
+> `SEARCH_INSTRUCTIONS.md`, `swarm/README.md` (binding protocol), `swarm/<ID>/MISSION.md` and, if present,
+> `swarm/<ID>/NOTES.md` (your earlier progress: continue from it, do not redo it); skim
+> `reports/quasisymmetry.tex`, `reports/quasisymmetric_search.tex` and the last 60 lines of
+> `swarm/BULLETIN.md`. Then work in rounds as the protocol says.
+
+At the end the orchestrator merges the `FOUND`, `LEMMA` and `DEAD` lines into `reports/quasisymmetry.tex`.
