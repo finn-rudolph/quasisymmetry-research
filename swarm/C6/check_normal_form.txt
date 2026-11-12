@@ -1,0 +1,21 @@
+A. Solov'ev: C = -p'F, D = -F'(psi), dC/dp = -F'(psi)  (=> C' = D, W_s = 0)
+   div B                   : max |residual| at 3 points = 0.0
+   J x B - grad p          : max |residual| at 3 points = 2.14e-50
+   J + u + D B             : max |residual| at 3 points = 1.07e-50
+   div u                   : max |residual| at 3 points = 1.07e-50
+   [u,B]                   : max |residual| at 3 points = 8.02e-51
+   u.grad B^2              : max |residual| at 3 points = 1.13e-50
+   L_u Bflat - (C'-D)dp    : max |residual| at 3 points = 1.6e-50
+   L_B Bflat - d(p+B^2)    : max |residual| at 3 points = 1.14e-50
+   (1 s)
+helical: fitted D = 0.0  | u - P1*u_h = 0.0
+B. helical: C = P1*C_h (const, so C' = 0), D = 0
+   div B                   : max |residual| at 3 points = 4.18e-52
+   J x B - grad p          : max |residual| at 3 points = 1.0e-51
+   J + u + D B             : max |residual| at 3 points = 1.34e-51
+   div u                   : max |residual| at 3 points = 1.0e-51
+   [u,B]                   : max |residual| at 3 points = 5.01e-52
+   u.grad B^2              : max |residual| at 3 points = 1.72e-52
+   L_u Bflat - (C'-D)dp    : max |residual| at 3 points = 4.56e-51
+   L_B Bflat - d(p+B^2)    : max |residual| at 3 points = 1.34e-51
+   (2 s)
