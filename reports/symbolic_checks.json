@@ -1,0 +1,8 @@
+{
+  "cylinder_exact_checks": "passed",
+  "affine_metric_commutator": "Matrix([[0, 0, 3*g13], [0, 0, 3*g23], [-3*g13, -3*g23, 0]])",
+  "affine_axis_cos4_coefficient": "(a**4 - 2*a**2*b**2 + b**4)/(8*c**2)",
+  "integer_axis_strength_squared": "1 - e**2*sin(2*t)**2",
+  "sheared_axis_strength_squared_gap": "e/(4*S**2)",
+  "bent_cylinder_GS_operator": "b + R0*a/R"
+}

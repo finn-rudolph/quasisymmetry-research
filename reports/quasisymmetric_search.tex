@@ -1,0 +1,437 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,longtable,array}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\B}{\boldsymbol B}
+\newcommand{\J}{\boldsymbol J}
+\newcommand{\uvec}{\boldsymbol u}
+\newcommand{\x}{\boldsymbol x}
+\newcommand{\grad}{\nabla}
+\title{Search for an exact non-axisymmetric quasisymmetric toroidal equilibrium}
+\author{Research notes and reproducible checks}
+\date{12 November 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Outcome: no solution satisfying the toroidal target was found.}
+The work below gives exact obstructions for several construction classes,
+verified numerical diagnostics, and an exact cylindrical control.
+It does \emph{not} prove general nonexistence. The supplied equilibrium paper
+itself leaves exact non-axisymmetric quasisymmetric equilibrium open.
+A literature search found newer exact vacuum fields; these must not be
+confused with exact quasisymmetric fields.
+
+\section{Target, definitions, and reading}
+The equations in \texttt{equations.tex} are
+\begin{equation}\label{eq:mhd}
+ \J\times\B=\grad p,\qquad \J=\grad\times\B,\qquad\grad\cdot\B=0.
+\end{equation}
+The intended geometry, confirmed by the user, is a finite-volume toroidal
+domain in Euclidean space with continuously nested toroidal magnetic surfaces.
+Cylindrical examples are benchmarks only. No external force, pressure tensor,
+or replacement metric is allowed. Constant pressure is allowed by the equations
+and was included in the search. Most axis arguments below assume a smooth solid
+torus with a nonzero field on its regular magnetic axis. An annular domain or
+an axis on which the field vanishes must be treated separately; neither was
+silently ruled out.
+
+In regular Boozer coordinates the target is
+\begin{equation}\label{eq:qs}
+ |\B|=\mathcal B(\psi,M\theta_B-N\phi_B)
+\end{equation}
+with fixed integer helicity. A useful necessary test away from a resonant
+helicity is
+\begin{equation}\label{eq:two}
+ A=F(\psi)C,\quad
+ A=(\B\times\grad\psi)\cdot\grad |\B|^2,\quad
+ C=\B\cdot\grad |\B|^2.
+\end{equation}
+This is the coordinate-independent test in the supplied stellarator text,
+with $|\B|$ replaced by its square. No division by $C$ is needed. A nonzero
+residual disproves this condition. The resonant case $M\iota-N=0$ requires
+$C\equiv0$ instead and cannot be rejected merely by fitting a finite $F$.
+The sampled non-axisymmetric cases have $C\not\equiv0$.
+
+Weak QS can be expressed as $\B\times\uvec=\grad\psi$,
+$\grad\cdot\uvec=0$, $\uvec\cdot\grad|\B|=0$.
+Strong QS adds
+$\J\times\uvec+\grad(\uvec\cdot\B)=0$.
+The affine-generator argument below explicitly uses the stronger condition;
+it is not used to exclude all weak QS fields.
+
+Only relevant portions of \texttt{refs/stellarators.tex} were extracted using
+its table of contents: Sections 9.3 (Boozer coordinates), 10.3 (rational-surface
+solvability), 10.5 (near-axis expansion), and 12.1, especially 12.1.4
+(coordinate-independent QS). The supplied analytic paper's construction,
+axis, surface, and conclusion sections were examined for both families.
+
+\section{Broad search: what worked and what did not}
+The initial survey included independent equilibrium-first, symmetry-first,
+geometric, asymptotic, and numerical directions before selecting the exact
+families for detailed analysis. ``Survey'' below means assessed from the
+stated source or equations, not implemented as a numerical solver.
+
+\small
+\begin{longtable}{p{.28\linewidth}p{.17\linewidth}p{.47\linewidth}}
+\toprule Direction & Status & Brief reason \\\midrule
+\endhead
+Supplied integer-transform family & Excluded & Axis field strength varies for every nonzero deformation. \\
+General constant affine deformation of its seed & Excluded & A positive fourth harmonic survives unless the stretch is axisymmetric. \\
+Supplied sheared-transform family & Excluded & Two axis points have different field strengths for every $\epsilon>0$. \\
+Flux-dependent rescaling & Fails generically & Force balance requires the scale to be constant unless the seed is isodynamic. \\
+Field-line-dependent rescaling of oscillator fields & Fails & Solenoidality and conservative tension force the scale to be constant. \\
+Vertical corrugation of a circular-axis seed & Excluded in this ansatz & The axis speed acquires a nonconstant $h'(\phi)^2$ term. \\
+Arbitrary-field-period exact equilibria \cite{issan} & Excluded in their stated family & Closed-line field-strength ranges cannot be flux functions through a volume. \\
+New cubic vacuum field \cite{lopez} & Excluded for its cubic & Every possible labelled axis has nonconstant strength; a fourth Fourier coefficient is strictly positive. \\
+New paired elliptic vacuum fields \cite{senguptavac} & Excluded for the undeformed, nondegenerate families & Complex pole orders prevent constant axis strength. \\
+Non-Killing affine strong-QS generator & Excluded & Its strain kernel is a fixed line; the magnetic lines are straight. \\
+Isodynamic construction & Excluded for a nonzero regular closed axis & Force balance would give zero axis curvature. \\
+Circular poloidal tubes around a planar curve & Fails for noncircular axes & The longitudinal force requires constant curvature. \\
+Cylindrical / screw symmetry & Benchmark only & True translations and screws do not preserve a bounded toroidal domain. \\
+Metric deformation / small forcing \cite{forced} & Survey: outside target & A metric change or a residual body force does not solve \eqref{eq:mhd}. \\
+Weak-QS fields without force balance \cite{sato} & Survey: outside target & Their Lorentz force need not be a scalar-pressure gradient. \\
+Near-axis / near-surface series \cite{surface} & Survey: unresolved & Finite-order agreement or a single QS surface does not prove an exact volume. \\
+KdV/Gardner field-strength ansatz \cite{kdv} & Survey: unresolved & A scalar strength profile still needs compatible Euclidean geometry and force balance. \\
+Direct numerical optimization & Not pursued as an existence proof & Small residuals alone cannot certify exact QS or all nested surfaces. \\
+\bottomrule
+\end{longtable}
+\normalsize
+
+\section{Two useful necessary conditions}
+For $M\ne0$, continuity at a regular magnetic axis eliminates poloidal-angle
+dependence there. Equation \eqref{eq:qs} consequently requires
+\begin{equation}\label{eq:axis}
+ |\B|_{\rm axis}=\hbox{constant}.
+\end{equation}
+Quasi-poloidal symmetry ($M=0$) is not an escape for a smooth, nonzero axis:
+force balance gives $\grad_\perp |\B|=|\B|\boldsymbol\kappa$ there.
+A closed axis has nonzero curvature somewhere, requiring a first-order
+poloidal variation in strength. See \cite{axisnotes} and the explicit
+qualifications in \cite{qp}. This argument does not address a zero-field axis.
+
+A stronger finite-radius test is available when all field lines close.
+If $M\iota-N\ne0$, every closed line traverses the full periodic argument of
+$\mathcal B$. Thus both its maximum and its minimum strength must be the same
+on all lines on a given flux surface. If $M\iota-N=0$, strength must instead
+be constant along every individual line. These statements are independent
+of the parametrization of the line.
+
+\section{Exact results for the supplied families}
+\subsection{Integer transform and all constant affine stretches}
+For the supplied first family the axis is
+\[
+ \gamma(t)=\left(\sqrt{1-\epsilon^2}\cos t,
+ \sqrt{1-\epsilon^2}\sin t,\frac\epsilon2\sin2t\right),\qquad
+ \B(\gamma(t))=\gamma'(t).
+\]
+Consequently
+\begin{equation}
+ |\B|^2_{\rm axis}=1-\epsilon^2\sin^2 2t.
+\end{equation}
+This rejects every $0<\epsilon<1$, not just sampled parameter values.
+
+Consider the broader construction $\B_A(\x)=A\B_0(A^{-1}\x)$, where the seed
+obeys $(\B_0\cdot\grad)\B_0=-D\x$, $D=\operatorname{diag}(1,1,4)$.
+Solenoidality survives, but force balance requires $ADA^{-1}$ symmetric.
+Equivalently, $G=A^TA$ must commute with $D$. Thus $G$ has no $xz$ or $yz$
+entries. Up to rigid rotations and the seed's axial symmetry, every such
+stretch is $A=\operatorname{diag}(a,b,c)$, $a,b,c>0$.
+
+In the supplied seed's line labels $(u,v)$ the Bernoulli function becomes
+\[
+ H=\frac{a^2+b^2}{2}+(a^2-b^2)u+2c^2(u^2+v^2).
+\]
+Its minimum is $u_0=-(a^2-b^2)/(4c^2)$, $v_0=0$. A regular axis in the seed
+chart requires $|u_0|<1/2$. With
+$L^2=(1+\sqrt{1-4u_0^2})/2$, its image is
+\[
+ \gamma_A(t)=\big(a(L+u_0/L)\cos t,
+ b(L-u_0/L)\sin t,-cu_0\sin2t\big).
+\]
+The coefficient of $\cos4t$ in $|\gamma_A'|^2$ is
+\begin{equation}\label{eq:affine}
+ 2c^2u_0^2=\frac{(a^2-b^2)^2}{8c^2}.
+\end{equation}
+It vanishes only for $a=b$, the axisymmetric case. Hence this entire
+constant-affine, equilibrium-preserving class fails the solid-torus QS target.
+This is a restricted classification, not a statement about nonlinear maps.
+
+\subsection{Sheared transform}
+Use the supplied notation $h_0=\sqrt{4S^2+\epsilon^2}$,
+$\nu=(\epsilon/2)\sin2\zeta$. On the axis $z=0$, $\sigma=S$, so
+\begin{equation}
+ |\B|^2_{\rm axis}(\zeta)
+ =\frac{\cosh^2\nu}{2(h_0+\epsilon\cos2\zeta)}.
+\end{equation}
+In particular,
+\[
+ |\B|^2_{\rm axis}(\pi/2)-|\B|^2_{\rm axis}(0)
+ =\frac{\epsilon}{4S^2}>0.
+\]
+The vertical scale $\lambda$ cannot remove this discrepancy.
+
+\subsection{Rescalings and corrugations}
+For $\widetilde\B=f(\psi)\B$, direct calculation gives
+\begin{equation}
+ (\grad\times\widetilde\B)\times\widetilde\B
+ =\big[f^2p'-ff'|\B|^2\big]\grad\psi.
+\end{equation}
+When $|\B|^2$ varies on a surface, the coefficient cannot be a pressure
+flux function unless $f'=0$. A positive constant scale cannot repair QS.
+For oscillator fields one can allow even a line-dependent scale $f(u,v)$:
+solenoidality requires $\B\cdot\grad f=0$, and conservative acceleration
+requires $\grad(f^2)\times\grad Q=0$. Locally $f^2=g(Q)$, whence
+$g'(Q)\B\cdot\grad Q=0$. Since the latter factor is nonzero on a dense
+open subset of this family, a smooth nonzero scale is constant.
+
+A different volume-preserving map shifts $z\mapsto z+h(\phi)$.
+For a circular-axis seed with constant axial strength $B_a$, its pushforward
+has axis strength squared $B_a^2[1+h'(\phi)^2/R_a^2]$.
+A smooth periodic $h$ with constant $h'^2$ must be constant.
+This excludes the simple corrugation without solving all its off-axis forces.
+
+\section{New exact families found online}
+These sources postdate the supplied analytic paper. The following tests are
+calculations in this report, not claims that their authors proved QS
+nonexistence.
+
+\subsection{Arbitrary number of field periods: a volume obstruction}
+For the field-line map in \cite{issan}, write
+$A=m_1C_1$, $D=m_3C_3$, $F=m_2C_2$, $E=m_2\eta C_4$.
+Here $m_1=m_2-N$, $m_3=m_2+N$, $A,D>0$ on the stated branches,
+and $N^2C_5^2=4AD$. Directly squaring its field gives
+\begin{equation}\label{eq:N}
+ |\B|^2=H+2F(A-D)\cos N\zeta-2E(A+D)\sin N\zeta,
+ \qquad H=(A+D)^2+F^2+E^2.
+\end{equation}
+Pressure is $p=p_0-H+H_a$. Set $T=(A+D)^2$. The squared amplitude $K^2$
+of the oscillation in \eqref{eq:N} obeys
+\begin{equation}
+ K^2/4=HT-T^2-4ADF^2.
+\end{equation}
+QS over a volume would require this to depend only on $H$, since each line
+closes and its strength range must be a surface property. On any open patch
+with $\eta\ne0$, $(\rho,H)$ are independent coordinates. Differentiating
+first in $\rho$ at fixed $H$ and then in $H$ therefore requires $T'=0$.
+But the power laws of this family give
+\[
+ T'=\frac{2(A+D)}{\rho}(m_1A-m_3D),
+\]
+which cannot vanish identically: if $m_1<0$ its second factor is strictly
+negative; if $m_1>0$, its distinct powers of $\rho$ cannot cancel on an
+interval. The resonant possibility also fails, since the sine coefficient
+is nonzero for $\eta\ne0$. This excludes the stated three families through
+an open volume, including annular subdomains with these pressure surfaces.
+
+An instructive branch has $C_2=0$ and \emph{constant axis strength}.
+On one small surface, the lines at $\eta=0$ have constant strength, while
+lines at $\rho=\rho_a$, $\eta\ne0$ have oscillating strength. Thus passing
+the axis test was insufficient; the finite-radius test is essential.
+
+\subsection{Cubic vacuum construction}
+For the specific cubic and coordinate map $X(\lambda,\beta,\varphi)$ in
+\cite{lopez}, $\B=\grad\varphi$ and $(\lambda,\beta)$ label closed field
+lines. Therefore $|\B|=1/|X_\varphi|$. Put $q=\sqrt\lambda>0$.
+Expanding the explicit coordinate map as a Laurent polynomial in
+$t=e^{i\varphi}$ yields the following coefficient of $t^4$ in
+$|X_\varphi|^2$:
+\begin{equation}\label{eq:lopez}
+ c_4=\frac{4q^8(q^4+3q^2+3)}{(1+q^2)^6}>0.
+\end{equation}
+The coefficient is independent of $\beta$. The real cosine coefficient is
+$2c_4$. No labelled line in this cubic construction has constant strength,
+so none can serve as the nonzero axis of a regular QS solid torus, even if
+one changes the chosen nested-surface label. This does not exclude other
+Weierstrass polynomials or an axis-free annular QS foliation.
+The identity was checked symbolically and by independent Fourier quadrature.
+
+\subsection{Paired elliptic vacuum construction}
+For the undeformed profiles of \cite{senguptavac}, on its axis
+\[
+ A(\zeta)=\operatorname{sn}(K+i\tau_f\mid m)
+ +\operatorname{sn}(K+i(K'+\tau_f)\mid m),\qquad
+ |\B|^2=A^2/D.
+\]
+Here $\tau_f=\kappa\zeta+\delta$ and $0<m<1$.
+These real-axis expressions admit meromorphic continuation.
+Each summand has only simple poles; hence $A^2$ has poles of order at most
+two. In ellipsoidal geometry
+$D=(\lambda-\mu)(\mu-\nu)/4$, with $\lambda,\nu$ constant on the axis
+and $\mu=1-(1-m_g)\operatorname{sn}^2(\zeta/2+\mathrm{const}\mid1-m_g)$.
+For $0<m_g<1$, $D$ has fourth-order poles. Thus $A^2=B_a^2D$ is impossible
+for a nonzero constant $B_a$, by analytic continuation and pole orders.
+
+In paraboloidal geometry
+$D=P^2-(\sinh u_0\sinh v_0-\sin2\zeta)^2$ is entire in complex $\zeta$.
+Writing $f=\operatorname{sn}(K+i\tau_f\mid m)$, the imaginary half-period
+identity gives $A=f+1/(kf)$, $k=\sqrt m$.
+At a pole of $f$ the reciprocal term vanishes, so $A$ has genuine poles.
+Again $A^2=B_a^2D$ is impossible. These arguments exclude the stated
+nondegenerate paired families with their regular axes, not every algebraic
+vacuum construction, singular modulus limit, or alternative annular foliation.
+
+\section{Other analytic directions}
+\subsection{Symmetry first}
+For a strong-QS generator, $[\uvec,\B]=0$ and preservation of the magnetic
+one-form imply $S\B=0$, where $S=(\grad\uvec+\grad\uvec^T)/2$.
+For an affine non-Killing $\uvec=A\x+b$, the constant symmetric strain is
+traceless and must have a kernel. Its eigenvalues are $s,-s,0$ with $s\ne0$,
+so its kernel is a fixed line. Then $\B=f\,n$ with constant $n$ and
+$\grad\cdot\B=0$ gives $n\cdot\grad f=0$. Nonzero field lines are whole
+straight lines and cannot remain on a compact torus. Nonlinear generators
+remain possible; the admissibility results of \cite{burby} do not by
+themselves impose scalar-pressure force balance.
+
+\subsection{Isodynamic and zero-axis possibilities}
+If $|\B|^2=S(\psi)$ and $p=p(\psi)$, tension is
+$\grad[p+S/2]$. On a regular axis $\grad\psi=0$, so a nonzero field there
+would have zero curvature. A regular closed axis is impossible in this
+ansatz. A vanishing field on the axis is not covered.
+
+To test a zero-axis route explicitly, take circular poloidal field lines
+in a tube around a planar curve with arclength $s$ and curvature $\kappa(s)$.
+The orthogonal scale factors are $(1,r,h)$ with
+$h=1-\kappa(s)r\cos\theta$. A purely poloidal solenoidal field has
+$B_\theta=b(r,s)/h$. If its nested $r$ surfaces are pressure surfaces,
+the longitudinal force equation requires
+$\partial_s[b^2/h^2]=0$. At $\cos\theta=0$ this gives $b_s=0$, and
+then the other angles require $\kappa_s=0$ wherever the field is nonzero.
+A closed planar axis of constant nonzero curvature is a circle.
+Thus this particular tube construction cannot produce the target.
+More general zero-axis equilibria are not excluded.
+
+\subsection{An exact cylindrical benchmark, and why bending it fails}
+For $a,b>0$, $a\ne b$, and $B_0\ne0$, set
+\[
+ \psi=\tfrac12(ax^2+by^2),\quad
+ \B=(-by,ax,B_0),\quad p=p_0-(a+b)\psi,\quad\uvec=(0,0,1).
+\]
+Then $\grad\cdot\B=0$, $\J\times\B=\grad p$,
+$\B\cdot\grad\psi=0$, $\B\times\uvec=\grad\psi$, and both weak
+and strong QS conditions hold. Distinct transverse coefficients remove
+rotational symmetry. Surfaces are nested elliptic cylinders, not tori.
+Identifying $z$ periodically changes the ambient space and is not a solution
+to the requested Euclidean toroidal problem.
+
+Even the naive axisymmetric bending
+$\psi=[a(R-R_0)^2+bZ^2]/2$ does not preserve equilibrium. Its Grad--Shafranov
+operator is $\Delta^*\psi=b+aR_0/R$. On a fixed surface the GS equation would
+require $b+aR_0/R+II'(\psi)+R^2p'(\psi)=0$ on an interval of $R$,
+which is impossible for $aR_0>0$. The surface shape must change.
+
+\subsection{A remaining geometric route}
+For a volume-preserving diffeomorphism $\Phi$ and a seed $\B_0$, a sufficient
+condition to preserve its magnetic one-form as well as its volume form is
+\[
+ [D\Phi^TD\Phi-I]\B_0=0,\qquad\det D\Phi=1.
+\]
+Then the pushforward preserves the exterior-form force equation
+$i_{\B_0}d(\B_0^\flat)=dp$ and its field strength.
+Pushing forward a seed QS generator consequently preserves strong QS as well.
+This offers an exact \emph{sufficient system} for a new construction, but no
+nontrivial globally embedded toroidal solution of that nonlinear system was
+found. Prescribing a metric satisfying the algebraic conditions does not
+establish that it comes from a Euclidean embedding. A generic
+volume-preserving map alone is insufficient.
+
+\section{Numerical checks and reproducibility}
+\texttt{src/explore\_equilibria.py} evaluates both supplied fields in Cartesian
+coordinates on their explicit surfaces. It uses fourth-order centered
+finite differences, with steps $10^{-3},3\times10^{-4},10^{-4}$ and grids
+$16\times32$ and $32\times64$. Complex-step differentiation is deliberately
+avoided because the sheared field uses conjugation and real parts.
+The fitted QS error is
+\[
+ E_{\rm QS}=\frac{\|A-F_*C\|_2}{\|A\|_2},\qquad
+ F_*=\frac{\langle A,C\rangle}{\langle C,C\rangle}.
+\]
+This is a sampled, coordinate-uniform norm, not a volume- or area-weighted
+confinement metric. The force error is
+$\|\J\times\B-\grad p\|_2/\|\grad p\|_2$.
+The integer surfaces use $\sqrt\psi=0.15(1-\epsilon)$, safely inside the
+supplied nesting bound; sheared surfaces use $\sqrt{2\psi}=0.1$, $S=\lambda=1$.
+Representative values at the finer grid and step $3\times10^{-4}$ are:
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule Family & $\epsilon$ & Force error & $E_{\rm QS}$\\\midrule
+Integer & 0 & $1.09\,10^{-12}$ & $1.76\,10^{-12}$\\
+Integer & .1 & $1.33\,10^{-12}$ & .113454354\\
+Integer & .3 & $3.54\,10^{-12}$ & .455161513\\
+Integer & .6 & $1.93\,10^{-10}$ & .946447813\\
+Sheared & 0 & $1.86\,10^{-12}$ & $5.04\,10^{-12}$\\
+Sheared & .1 & $2.10\,10^{-12}$ & .444247337\\
+Sheared & .3 & $2.25\,10^{-12}$ & .823759340\\
+Sheared & .6 & $2.24\,10^{-12}$ & .934673494\\\bottomrule
+\end{tabular}
+\end{center}
+The axisymmetric controls pass. Non-axisymmetric errors persist under both
+step and angular refinement. These results corroborate the exact exclusions;
+they are not used as proofs of nonexistence outside the tested ansatzes.
+Full diagnostics, including divergence, tangency, flux-label spread, and
+all refinement cases, are in \texttt{reports/numerical\_checks.json}.
+
+From the project root, reproduce with:
+\begin{verbatim}
+.venv/bin/python src/verify_symbolic.py
+.venv/bin/python src/verify_new_families.py
+.venv/bin/python src/explore_equilibria.py
+pdflatex -output-directory=reports reports/quasisymmetric_search.tex
+\end{verbatim}
+The symbolic scripts assert identities, including the cylindrical equilibrium,
+\eqref{eq:affine}, the sheared-axis difference, \eqref{eq:N}, and
+\eqref{eq:lopez}. Dependencies are pinned in \texttt{src/requirements.txt};
+a project-local virtual environment was created. No VMEC/DESC optimization,
+interval-certified embedding search, or convergent all-orders QS expansion
+was performed. Those should not be inferred from this report.
+
+\section{What remains unresolved}
+No exact non-axisymmetric quasisymmetric toroidal equilibrium was constructed.
+The most concrete reusable results are the affine classification, the
+closed-line range obstruction, the vacuum-axis obstructions, and the checked
+Cartesian diagnostic code. A genuinely new nonlinear embedding or symmetry
+generator must evade these restrictions. Axis-free annuli, zero-field axes,
+and other algebraic vacuum families remain possible directions, not proven
+solutions. Near-axis overdetermination is evidence of difficulty, not a
+general impossibility theorem; this distinction is also explicit in
+\cite{burby}.
+
+\begin{thebibliography}{99}
+\bibitem{landreman} M. Landreman, \emph{Analytic toroidal 3D MHD equilibria and
+steady Euler flows with invariant surfaces} (2026). Supplied local source;
+\url{https://arxiv.org/abs/2609.26742}.
+\bibitem{issan} O. Issan et al., \emph{Non-axisymmetric MHD equilibria with an
+arbitrary number of field periods} (2026), especially Eqs. (3)--(8), (32).
+\url{https://arxiv.org/html/2611.07672v1}.
+\bibitem{lopez} O. E. L\'opez, \emph{Exact nonsymmetric vacuum magnetic field
+with nested toroidal flux surfaces and nonzero rotational transform} (2026),
+especially Eqs. (3), (13), (19).
+\url{https://arxiv.org/html/2610.29921v1}.
+\bibitem{senguptavac} W. Sengupta et al., \emph{Exact Nonsymmetric Vacuum
+Magnetic Fields with Nested Toroidal Surfaces} (2026), Appendix A.
+\url{https://arxiv.org/html/2610.28466v1}.
+\bibitem{burby} J. W. Burby et al., \emph{Characterization of admissible
+quasisymmetries}, J. Plasma Phys. 91, E33 (2025).
+\url{https://doi.org/10.1017/S0022377824001478}.
+\bibitem{axisnotes} M. Landreman, \emph{Introduction to quasisymmetry},
+near-axis discussion, especially Eq. (127).
+\url{https://terpconnect.umd.edu/~mattland/assets/notes/Introduction_to_quasisymmetry.pdf}.
+\bibitem{qp} \emph{The geometry of flux surfaces with quasi-poloidal symmetry},
+J. Plasma Phys. (2026), Appendix A.
+\href{https://www.cambridge.org/core/journals/journal-of-plasma-physics/article/geometry-of-flux-surfaces-with-quasipoloidal-symmetry/152204B7D6890038B26DAA407A3E2E49}{Publisher article}.
+\bibitem{forced} P. Constantin, T. D. Drivas and D. Ginsberg,
+\emph{On quasisymmetric plasma equilibria sustained by small force} (2021).
+\url{https://arxiv.org/abs/2009.08860}.
+\bibitem{sato} \emph{Existence of weakly quasisymmetric magnetic fields without
+rotational transform in asymmetric toroidal domains} (2022), discussion of
+isotropic force balance after Eq. (25).
+\url{https://pmc.ncbi.nlm.nih.gov/articles/PMC9256717/}.
+\bibitem{surface} W. Sengupta et al., \emph{Vacuum magnetic fields with exact
+quasisymmetry near a flux surface. Part 1. Solutions near an axisymmetric
+surface}, J. Plasma Phys. (2021).
+\href{https://www.cambridge.org/core/journals/journal-of-plasma-physics/article/abs/vacuum-magnetic-fields-with-exact-quasisymmetry-near-a-flux-surface-part-1-solutions-near-an-axisymmetric-surface/38B536164E580BE27319DB74AB327E24}{Publisher article}.
+\bibitem{kdv} W. Sengupta et al., \emph{Periodic Korteweg--de Vries soliton
+potentials generate quasisymmetric magnetic field strength in a finite
+plasma-beta equilibrium}, Phys. Plasmas 32, 102509 (2025).
+\url{https://doi.org/10.1063/5.0289641}.
+\end{thebibliography}
+\end{document}
