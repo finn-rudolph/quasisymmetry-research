@@ -251,3 +251,7 @@ ONE-SURFACE SYSTEM (necessary on each flux surface): x(s,t) with E = E(t), F = c
   (`j3v2_c2_K3_n3_lev{1,0}_pi+-1.txt`; best residuals 8e-5, 1e-4). Baseline hit rate only ~6%, so this is weaker
   evidence than for K=2. Contains the Fourier patterns of the N=2 field-period families and of 1:2:3, 1:1:3, 2:3
   oscillators.
+
+## 12:36 (11-13) update (machine suspended 08:27-12:34; queue4 survived and continues)
+- Class I harmonics {1,3} only, level 3, pi=+1: 0/40 (`j3v2_c1_h13_n3_lev3_pi+1.txt`). Remaining queue4 items
+  ({1,3} pi=-1, {2,3}, {1,2,3} level 3), then queue5 (polynomial d=2,3), queue6 (K=4, polynomial d=4).
