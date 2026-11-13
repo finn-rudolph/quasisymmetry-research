@@ -345,3 +345,17 @@ n+1; uses B_phi = O(r^2)), (4) (planar Killing field of degree >= 2 vanishes; in
 polynomials in P), the period normalisation oint c = 0, eq. (5), the reduction modulo Q = |grad P|^2 (two of the
 three entries are equivalent mod Q; the cubic y^2 (linear form) = 0 mod Q gives exactly (6)), the circular case, and
 the conclusion c' = k(phi) c, oint c = 0 => c = 0.  No gap found.
+
+## R27. More linear counts at isodynamic seeds (pinch_deform.py with env PINCH_F, PINCH_K; float64)
+Sheared pinch, k = 0.8, special cross-sections f (PINCH_F = ellipse: quadratic; circle; ellipse4: function of a
+quadratic form), N = 8: same as generic f, d_QS(K=1..5) = 7,10,14,19,25, non-isodynamic functional 1e-12: rigid.
+Unsheared theta-pinch (k = 0, B = f(x,y) e_z, generic or elliptic f), N = 10, K = 1..7:
+  C0 = 0:        d_QS = 9,15,22,30,39,49,60 = (K+1)(K+2)/2 + 3K + 3, non-isodynamic functional 3.5 (non-zero);
+  C0 = 0.3, 0.6: d_QS = 8,14,21,29,38,48,59 = (K+1)(K+2)/2 + 3K + 2, non-isodynamic functional 1e-12.
+So at the theta-pinch (where the symmetric z-invariant family and the sheared-pinch family meet) the kernel is larger
+(3 functions of one variable more than at k != 0), but for C != 0 every first-order QS deformation is still
+isodynamic to first order; the single non-isodynamic one exists only for C0 = 0 (the J.B = 0 class, the "+1" again,
+exactly one dimension for every K).  Not done: second-order (tangent cone) analysis at the theta-pinch, which would
+decide whether a mixed component (shear and in-plane field both non-zero, necessarily non-symmetric and non-isodynamic
+at second order) is attached there.  Away from k = 0 and away from in-plane field 0 such a component is excluded at
+first order by R21 and by Theorem A-type rigidity of translation-symmetric seeds (C4, not certified by P1).

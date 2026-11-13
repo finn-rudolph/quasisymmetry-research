@@ -11,7 +11,7 @@ Levenberg-Marquardt (minimum norm) on the prolonged system of degree N for the r
 Run: swarm/sw run P1 swarm/P1/pinch_deform.py N d1 d2 [iters] [c0]
 Float64 numerics: evidence only.
 """
-import sys, time
+import sys, time, os
 import numpy as np
 import jax
 jax.config.update("jax_enable_x64", True)
@@ -42,7 +42,16 @@ def pinch(S, x0, k, c0=0.0):
     ca = np.cos(a0) * cd - np.sin(a0) * sd
     w = A.mul(Y, ca) - A.mul(Z, sa)
     X2, w2 = A.mul(X, X), A.mul(w, w)
-    f = A.const(1.0) - 0.3 * X2 - 0.5 * w2 + 0.1 * A.mul(X2, X) + 0.07 * A.mul(X, w2) + 0.05 * A.mul(X2, w)
+    ft = os.environ.get('PINCH_F', 'generic')
+    if ft == 'generic':
+        f = A.const(1.0) - 0.3 * X2 - 0.5 * w2 + 0.1 * A.mul(X2, X) + 0.07 * A.mul(X, w2) + 0.05 * A.mul(X2, w)
+    elif ft == 'ellipse':            # quadratic f: similar concentric ellipses (special: f = F(A), Laplace A = const)
+        f = A.const(1.0) - 0.3 * X2 - 0.5 * w2
+    elif ft == 'circle':
+        f = A.const(1.0) - 0.4 * X2 - 0.4 * w2
+    elif ft == 'ellipse4':           # function of the same quadratic form, not quadratic
+        q = 0.3 * X2 + 0.5 * w2
+        f = A.const(1.0) - q + 0.35 * A.mul(q, q)
     B = [A.const(0.0), A.mul(f, sa), A.mul(f, ca)]
     f2 = A.mul(f, f)
     psi = (-0.5 * f2).at[0].set(0.0)
@@ -119,7 +128,7 @@ if __name__ == "__main__":
     N = int(sys.argv[1]); d1 = float(sys.argv[2]); d2 = float(sys.argv[3])
     iters = int(sys.argv[4]) if len(sys.argv) > 4 else 300
     c0 = float(sys.argv[5]) if len(sys.argv) > 5 else 0.0
-    x0, rho, k = (0.4, 0.25, 0.1), 0.3, 0.8
+    x0, rho, k = (0.4, 0.25, 0.1), 0.3, float(os.environ.get('PINCH_K', '0.8'))
     S = System(N, rho)
     A = S.A
     y0, b0 = pinch(S, x0, k, c0)
