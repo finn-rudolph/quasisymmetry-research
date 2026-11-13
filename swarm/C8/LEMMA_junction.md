@@ -71,8 +71,19 @@ So B = 0 on W: W is a (c)-shell. This contradicts the assumption that no (c)-she
 
 ## Remarks
 
-1. Regularity used: C^1. If B is only Lipschitz across the shell boundaries, Step 2 needs B = 0 on S, which
-   then has to be assumed or obtained otherwise; Steps 0, 1, 4 are unchanged.
+1. **Continuous, piecewise C^1 fields** (bounded current with jumps on the shell boundaries, e.g. the Lipschitz
+   pieces of torus_fb.py). Steps 0, 1, 4 are unchanged. Step 3 survives with a trace argument: let W be a
+   Beltrami shell adjacent to a xi-symmetric shell along the torus S, B continuous across S. S is xi-invariant
+   (Step 0), so xi is tangent to S and the trace on S of X = L_xi B = (xi.grad)B - (B.grad)xi involves only
+   tangential derivatives of the trace of B, which is the trace of the symmetric field: X = 0 on S, the
+   extension by zero is a weak Beltrami field, X = 0 in W. So W is xi-symmetric. Step 2 changes: adjacent
+   Beltrami shells with different constants are now allowed (J jumps), and the symmetry is handed from one
+   Beltrami shell to the next as long as their common boundary is xi-invariant. It is, unless the shell has
+   all field lines closed with constant rational transform (then a flux torus need not be a level set of the
+   stream function). Conclusion for continuous B: two differently symmetric (a)-shells are separated by a
+   (c)-shell, or by a chain containing a Beltrami/vacuum shell with B != 0 and NO Killing symmetry. Such a shell
+   is itself a non-symmetric force-free equilibrium with nested surfaces and would have to be quasisymmetric:
+   that is the force-free version of the main problem (lane C7), not a gluing loophole.
 2. **Weak solutions** (current sheets on shell boundaries, p + B^2/2 continuous): Step 1 survives, Steps 2-3 do
    not. The only extra configuration is (a_1) | Beltrami or vacuum shell W | (a_2) with current sheets on both
    boundaries; W is then a non-symmetric vacuum/Beltrami shell with B != 0, and whether W can be quasisymmetric
@@ -91,3 +102,15 @@ So B = 0 on W: W is a (c)-shell. This contradicts the assumption that no (c)-she
 5. Hypotheses a nonexistence theorem must therefore carry: "B != 0 on a dense set" (or connected support), in
    addition to regularity; without it the composites of `NOTES.md` (field-free gap) are counterexamples to
    "quasisymmetric => Euclidean-symmetric".
+6. **What is left outside the hypotheses** (connected support, B != 0 densely). (i) Shells with no Killing
+   symmetry: a non-symmetric quasisymmetric shell (general, force-free, vacuum or isodynamic) is the main open
+   problem itself; gluing adds nothing to it. (ii) Decompositions that are not shells: by LEMMA_propagation.md a
+   C^inf solution that is locally symmetric on a dense open set can change symmetry only across points whose
+   jet is invariant under two rotations about different axes, i.e. is the jet of a monopole field, of a uniform
+   field, or zero; the first two cannot occur on a flux torus nor on a transversal junction (Remark 4), so B
+   vanishes to infinite order on the interface, and an interface with B = 0 only on a surface is excluded
+   because the surface would be invariant under both rotations (or, if it is a spherical cap crossed by the
+   flux tori, the pressure surfaces would cut it in circles about two different axes). (iii) Non-toroidal
+   geometry: in a periodic cylinder a connected-support example with two helical pitches is plausible
+   (LEMMA_propagation.md, (iii)); it uses the cylindrically symmetric fields as doubly symmetric connectors,
+   which have no analogue in a torus. (iv) Regularity below continuity of B (current sheets): Remark 2.
