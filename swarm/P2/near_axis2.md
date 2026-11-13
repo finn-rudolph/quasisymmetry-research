@@ -53,3 +53,37 @@ one with O(1) constants: all drift to degenerate seeds (iota0 -> 0.005, coeffici
 vector concentrated in x_4 with zero axis part). One starting point only; not a proof that none exists.
 The same count at fourth and fifth order: 10 and 18 real conditions against 28 and 31 constants, so linear
 bifurcation is not excluded by counting before QS order 6 or 7.
+
+## 4. Fourth and fifth order: a floor in resolved harmonics (numerical)
+
+Start: the first instance's third-order near-solution (nfp 2, radial cos(2 phi) axis coefficient frozen at
+eps = 0.05, stellarator-symmetric, all coefficients O(1), third-order residual 1.25e-6 at nf = 5), padded to
+P_5 / P_6; G_0 and p'(0) = 0.143 frozen; scipy trust-region least squares with column scaling (`obs7.py`; the
+SVD-LM loop of `nae.py` crawls on these problems, the truncated tower being a high-index DAE in phi with
+singular values falling like n^-5, `kerdang.py`).
+
+    order (problem)      nf   min residual                          rms per toroidal harmonic j = 0, 1, 2, ...
+    3rd  (P_4)           5    <= 1.25e-6 (not converged, falling)    7e-9 4e-9 3e-8 2e-7 4e-7 8e-7 | 8e-7 2e-7 5e-9
+    3rd  (P_4)           9    <= 7.6e-7  (not converged, creeping)
+    4th  (P_5)           4    2.556e-4 (converged: 1.74e-3, 3.51e-4, 2.569e-4, 2.556e-4 per 40 evals)
+                                                                     1e-6 4e-5 2e-4 1e-4 3e-5 | 3e-5 8e-6 1e-6
+    4th  (P_5)           5    2.105e-4 (converged: same value after 30 and 60 evals)
+                                                                     1e-6 3e-5 2e-4 7e-5 7e-5 3e-5 | 2e-5 2e-5 7e-6
+    5th  (P_6)           3    6.7e-3 (7.13e-3, 6.93e-3, 6.70e-3 per 40 evals; still falling 3 % per segment)
+    ("|" separates resolved harmonics j <= nf from unresolved ones; `resmodes2.py`.)
+
+Reading:
+- Fourth order: the minimum is the same at nf = 4 and 5 within 20 %, and it sits in the resolved harmonic
+  j = 2 (toroidal mode 4), where the unknowns have full Fourier freedom and still cannot cancel it. Adding
+  modes does not help. This is an obstruction of the overdetermined system (cokernel 4 functions), not
+  truncation error. The constants stay where they were (iota0 0.253, etabar -0.73).
+- Third order: the residual climbs towards the truncation edge and is as large outside the resolved band as
+  inside, i.e. truncation error of an underdetermined problem; consistent with the count of section 2.
+- Fifth order: 30 times larger again.
+So the configuration that looked like evidence for existence satisfies quasisymmetry through second order
+genuinely, through third order to the accuracy that the free constants allow at nf <= 9, and fails at fourth
+order at the level 2e-4 (eps = 0.05). Local minimum of a least-squares problem on one branch, one amplitude:
+a numerical claim, not a proof, and it does not exclude other branches.
+
+Not done (jobs queued, see NOTES): scaling of the fourth-order floor with eps (expected: a power law, about
+eps^2..4), nf = 7, and the converged fifth-order value.

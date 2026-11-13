@@ -1,1 +1,3 @@
 sol_g_N6_nf3.pkl N6 nf3 f1 nfev 40: F 7.131e-03 (699s) eps 0.0500 kvar 0.105 iota 0.2588 eta -0.679 pp0 0.143 nonax 0.43 | by order 2e-03 3e-03 3e-03 3e-03 3e-03 3e-03 1e-03
+sol_g_N6_nf3.pkl N6 nf3 f1 nfev 80: F 6.929e-03 (1566s) eps 0.0500 kvar 0.105 iota 0.2557 eta -0.674 pp0 0.143 nonax 0.51 | by order 2e-03 3e-03 3e-03 3e-03 3e-03 3e-03 1e-03
+sol_g_N6_nf3.pkl N6 nf3 f1 nfev 120: F 6.696e-03 (1754s) eps 0.0500 kvar 0.105 iota 0.2555 eta -0.674 pp0 0.143 nonax 0.51 | by order 2e-03 3e-03 2e-03 3e-03 3e-03 3e-03 1e-03

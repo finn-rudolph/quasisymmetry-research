@@ -268,3 +268,27 @@ C2 step 1, P1 Theorem A (accepted; logic and Lemma S checked by hand, rigid_rank
   So: third-order QS with a non-circular axis is NOT obstructed at any resolution reached (and cannot be, by
   the count, below nf ~ 10); fourth-order QS is obstructed on this branch at the level 2.6e-4 for eps = 0.05
   (numerical; one branch, one eps, nf = 4; nf = 5 and the eps-scaling are running).
+
+## 13:32 RESULT (second instance): fourth-order floor confirmed at two resolutions
+- P_5, eps 0.05, nfp 2, G0 and p'(0) frozen, trf: nf=4: 2.556e-4 (converged); nf=5: 2.105e-4 (converged, same
+  value after 30 and 60 evals; `obs7_N5_nf5.txt`, `sol_f_N5_nf5.pkl`). Residual dominated by resolved harmonic
+  j=2 (2e-4) at both resolutions. P_6 nf=3: 7.13e-3, 6.93e-3, 6.70e-3 (`obs7_N6_nf3.txt`, not fully converged).
+  Table and reading: `near_axis2.md` section 4.
+- STATUS of the third-order question: third order itself cannot be decided by residuals at nf <= 9 (count,
+  section 2) and need not be: the same configurations fail at fourth order with a resolution-independent
+  residual in resolved modes. The near-axis tower gives no evidence for existence. Evidence level: numerical.
+- Jobs still running in the background when this instance stopped (they write to these files; last line =
+  latest value): `obs7_N6_nf3.txt` (P_6 nf=3, then `obs7_N6_nf3_f2.txt`, `_f05.txt`, `obs7_N6_nf4.txt`),
+  `obs7_N5_nf5.txt` (then `obs7_N5_nf4_f2.txt` eps 0.1 and `obs7_N5_nf4_f05.txt` eps 0.025),
+  `obs6_N5_nf5.txt` (old gn loop, superseded), `obs7_N5_nf4.txt` (converged, idle iterations), and the first
+  instance's queued reruns of N=4 nf=5, 7. Restart by hand:
+  `swarm/sw run P2 swarm/P2/obs7.py <in.pkl> <nfp> <nf> <N> <segments> <out.pkl> <f> 1 40`.
+## Next steps (for a third instance)
+1. Read the eps-scaling files: F_5(eps = 0.025, 0.05, 0.1) at nf=4 should follow a power law (obstruction);
+   check each minimum with `resmodes2.py` (residual in resolved harmonics) and that constants stay O(1).
+2. Other branches: repeat from different third-order near-solutions (nfp 3, eps 0.03: `sol_b_*`; non-symmetric
+   seeds) to see whether the fourth-order floor is generic; minimise the floor over the branch family.
+3. Analytic: the third-order bifurcation condition (4 real conditions on the axisymmetric seed) and its
+   fourth-order analogue (10 conditions) explicitly; decide whether bifurcation seeds exist (`bif3.py` ran
+   away to iota0 -> 0 from one start).
+4. A solver that eliminates order by order (pyQSC style) instead of least squares on the DAE, for nf >= 10.

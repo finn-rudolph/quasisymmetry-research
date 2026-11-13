@@ -2,3 +2,4 @@ sol_f_N5_nf4.pkl N5 nf4 f1 nfev 40: F 1.742e-03 (15294s) eps 0.0500 kvar 0.105 i
 sol_f_N5_nf4.pkl N5 nf4 f1 nfev 80: F 3.513e-04 (16007s) eps 0.0500 kvar 0.105 iota 0.2542 eta -0.720 pp0 0.143 nonax 0.50 | by order 8e-05 1e-04 2e-04 2e-04 1e-04 6e-05
 sol_f_N5_nf4.pkl N5 nf4 f1 nfev 120: F 2.569e-04 (16703s) eps 0.0500 kvar 0.105 iota 0.2538 eta -0.729 pp0 0.143 nonax 0.64 | by order 8e-05 1e-04 2e-04 1e-04 7e-05 2e-05
 sol_f_N5_nf4.pkl N5 nf4 f1 nfev 160: F 2.556e-04 (17211s) eps 0.0500 kvar 0.105 iota 0.2539 eta -0.729 pp0 0.143 nonax 1.06 | by order 8e-05 1e-04 2e-04 1e-04 7e-05 2e-05
+[sw] stopped after 3000s (prefix the command with SW_TIMEOUT=<seconds> for a longer limit)
