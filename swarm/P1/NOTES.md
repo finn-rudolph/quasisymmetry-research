@@ -69,3 +69,17 @@ A closed-form compatibility condition by brute force is out of reach by hand; ne
 2. Exact (rational / modular) rank certification of infinitesimal rigidity at a rational Solov'ev seed.
 3. Probe the nonlinear jet variety in the (E,F) formulation with E_s(0) != 0 imposed (far from symmetry).
 4. Sub-branches: C = 0 (field lines geodesic), E_s = 0 (u intrinsic isometry of flux surfaces).
+
+## R7. KEY IDEA (22:45): nonlinear local rigidity from one exact rank computation
+Normalised label (C != 0, lam = 0): the flatness system Phi[y; pi] = 0 for y = (E,F) has coefficients
+pi = (b, w, C, p') that do not depend on s, and no explicit s. Hence for ANY solution, v = d_s y solves the
+linearised system L_{y,pi} v = 0 with delta pi = 0 EXACTLY. Taylor-expand at a point: M_N(J) vhat = 0, with
+M_N polynomial in the jet J of (y, pi). "ker M_N(J) = 0" is an open condition on J. So:
+  Theorem A (scheme). If ker M_N(J0) = 0 at the jet J0 of a symmetric seed, every QS-MHS solution whose jet at
+  some point is close to J0 has d_s y = 0 near that point, i.e. u is Killing there. No analyticity needed.
+  Corollary: every non-symmetric solution (C != 0) has all its jets in the proper subvariety rank M_N < full.
+No junk problem: full column rank of the whole truncated matrix is itself open. A full-rank certificate mod a
+prime p is rigorous over Q (rank over Q >= rank mod p). There is no gauge kernel when C != 0 and b_t != 0
+(s -> s + alpha(psi) changes w by -C alpha'; t -> t + beta(psi) changes b).
+Plan: (a) exact seed series in adapted coordinates from a Solov'ev equilibrium (flow of B in power series,
+arithmetic mod p); (b) linearised Ricci operator from ricci_kk.pkl; (c) rank of M_N mod p.
