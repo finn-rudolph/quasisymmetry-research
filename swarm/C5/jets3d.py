@@ -4,7 +4,7 @@ x(r, s, t) = sum_{|k|<=K} c_k(r, t) e^{iks}:  u ~ x_s (closed orbits, u-time s),
   (4) W = x_r.x_t = W(r,t),  W_t = E_r + lam(r) E + pi(r)
 c_k are Taylor jets of total degree n in (r, t); equations imposed on all monomials of degree <= n-1 (n-2 for
 the last one). Options: fix |c_k(0,0)| for k = 1..K to given values (excludes Killing solutions when K >= 2).
-usage: jets3d.py K n nstarts [seed] [fix: 0|1] [class 1|2] [level: 1 strong | 2 Boozer (C(p), D per line) | 0 weak] [pinorm: 0 (off), +-1] [defl: 0 (off) or eps of Killing deflation] [isodefl: same for isodynamic solutions] [hset: harmonics present, e.g. 1,3]
+usage: jets3d.py K n nstarts [seed] [fix: 0|1] [class 1|2] [level: 1 strong | 2 Boozer (C(p), D per line) | 0 weak | 3 weak + Jacobian per line | 4 C(p) + Jacobian, D per line] [pinorm: 0 (off), +-1] [defl: 0 (off) or eps of Killing deflation] [isodefl: same for isodynamic solutions] [hset: harmonics present, e.g. 1,3]
 """
 import sys, time, numpy as np, jax, jax.numpy as jnp
 jax.config.update("jax_enable_x64", True)
@@ -82,7 +82,16 @@ class J3:
             lev = int(self.strong)
             if lev == 1: parts += [(W - Wb) * m1 * sc, Fb * m1 * b1]
             elif lev == 2: parts += [(W - Wb) * m1 * b1 * sc, Fb * m1 * b1]
-            else: parts[1] = F * m1 * b1 * sc; parts.append((W - Wb) * m1 * b1 * sc)
+            elif lev == 0: parts[1] = F * m1 * b1 * sc; parts.append((W - Wb) * m1 * b1 * sc)
+            else:
+                # levels 3, 4 (closed lines, finite Fourier in s cannot be kept under relabelling of lines):
+                # Jacobian per line, det = Jac(r,s) with s-mean 1.  3: C, D per line.  4: C(p) i.e. F = chat(r) Jac.
+                detb = jnp.mean(det, axis=0)
+                parts[0] = (det * b1 * m1) * sc
+                parts.append((detb - one) * m1)
+                parts.append((W - Wb) * m1 * b1 * sc)
+                if lev == 3: parts[1] = F * m1 * b1 * sc
+                else: parts[1] = (self.mul(F, detb[None]) - self.mul(Fb[None], det)) * m1 * sc; parts.append(F * m1 * b1 * sc)
             if self.pinorm != 0.0: parts.append(jnp.stack([G0[0, 0] - self.pinorm]))
         else:
             G = jnp.einsum("ij,jxy->ixy", self.Dw, W) - dr(E) - self.mul(lamS[None], E)

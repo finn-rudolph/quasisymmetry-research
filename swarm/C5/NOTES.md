@@ -97,3 +97,13 @@ ONE-SURFACE SYSTEM (necessary on each flux surface): x(s,t) with E = E(t), F = c
   (killr 1e-13). So low-order non-Killing jets are truncation artifacts; any candidate must survive to n >= 7.
   (Searches that find NO solution at n=3 are unaffected.)
 - queue1.sh running: weak K=1 n=4, weak K=2 n=3, strong K=3 n=3 (all class I).
+
+## 00:00 update
+- C3's ASK (closed lines: D, C and also the Jacobian of my (r,s,c) coordinates may vary from line to line):
+  * `dp_closed.py`: doubly periodic enumeration with tau0 = -P/Q fixed and all "per line" quantities allowed
+    (resonant modes k + tau0 j = 0 free in det, x_s.bh, W). Smoke-tested (tau0=-1/2 finds iota=2 Solov'ev). Not run in
+    bulk because the next item covers it more generally:
+  * jets3d class I levels 3 and 4: det = Jac(r,s) (t-independent, s-mean 1), F and W_1 per line (3) or
+    F = chat(r) Jac (4). Local in t, so it covers every rational tau0 and any c-content at once.
+- queue1 (weak K=2, strong K=3) still running; queue2.sh prepared: class I K=2 level 3; class II K=2 levels 1, 0
+  with Killing + isodynamic deflation; class I K=1 level 3 at n=6.
