@@ -244,3 +244,27 @@ C2 step 1, P1 Theorem A (accepted; logic and Lemma S checked by hand, rigid_rank
 - Started (chain, trf): P_6 nf=3 from the current P_5 iterate -> `obs7_N6_nf3.txt` / `sol_g_N6_nf3.pkl`; then
   the same with f = 2 and f = 0.5 (`obs7_N6_nf3_f2.txt`, `_f05.txt`), then nf = 4 (`obs7_N6_nf4.txt`).
   Any small residual must be checked for degeneracy (constants O(1), nonax, iota0 not -> 0).
+
+## 13:15 FIRST CONVERGED FOURTH-ORDER VALUE
+- P_5, nfp 2, eps = 0.05 (axis mode frozen), G0 and p'(0) = 0.143 frozen, nf = 4, scipy trf from the third-order
+  near-solution: F_5 = 1.74e-3, 3.51e-4, 2.569e-4, 2.556e-4 after 40, 80, 120, 160 evaluations: CONVERGED to a
+  local minimum 2.56e-4 with the constants where they were (iota0 0.254, eta -0.72, nonax 0.50); saved copy
+  `sol_f_N5_nf4_conv.pkl`. Third-order residual of the same configuration family: 1.25e-6 (nf=5, unconverged).
+  This is a local minimum of the least squares, at one resolution. To call it an obstruction it must (a) stay
+  near 2.5e-4 at nf = 5, 6 (if it drops by the factor ~10 per mode seen at second order it is truncation
+  error), (b) scale like a power of eps.
+- Started: (a) `obs7_N5_nf5.txt` (nf = 5 from the converged nf=4 point, segments of 30 evals), then
+  (b) `obs7_N5_nf4_f2.txt` (eps 0.1) and `obs7_N5_nf4_f05.txt` (eps 0.025). P_6 chain continues
+  (`obs7_N6_nf3.txt`: 7.1e-3 after 40 evals).
+
+## 13:22 where the residual lives (`resmodes2.py`): the separating diagnostic
+  rms residual per toroidal harmonic j (mode j*nfp), all equations, evaluated on a fine phi grid:
+    P_5 converged point, nf=4 (F 2.56e-4):  j=0..4: 1e-6 4e-5 2e-4 1e-4 3e-5 | j=5..: 3e-5 8e-6 1e-6 5e-8 2e-10
+    P_4 near-solution,  nf=5 (F 1.25e-6):  j=0..5: 7e-9 4e-9 3e-8 2e-7 4e-7 8e-7 | j=6..: 8e-7 2e-7 5e-9 6e-10
+  Fourth order: the residual sits in RESOLVED low harmonics (j = 2, 3), where the unknowns have Fourier freedom
+  and still cannot cancel it; the unresolved tail is 8x smaller. That is what an obstruction looks like.
+  Third order: the residual rises towards the truncation edge (j = 4..6) and is as large outside as inside:
+  truncation error of an underdetermined problem, as the count says.
+  So: third-order QS with a non-circular axis is NOT obstructed at any resolution reached (and cannot be, by
+  the count, below nf ~ 10); fourth-order QS is obstructed on this branch at the level 2.6e-4 for eps = 0.05
+  (numerical; one branch, one eps, nf = 4; nf = 5 and the eps-scaling are running).
