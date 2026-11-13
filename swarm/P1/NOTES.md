@@ -431,3 +431,21 @@ sigma, and QS requires u0.grad P2 = 0 for some profile C0(f).  A sigma with Lapl
 quadratic, for which this has a solution with grad P2 x grad f != 0 would give a second-order non-symmetric,
 non-isodynamic QS deformation.  Not computed.  (mixed_probe.py: LM from a twisted z-symmetric start at N=8 crawls at
 8e-8 with Killing defect 3e-2, i.e. undecided, like every N=8 run.)
+
+## R35. Second order at the theta-pinch reduced to a 2D problem (hand derivation, not machine-checked)
+Notation of R34, s := grad(sigma) x e_z, first order B1 = (f s, -z s.grad f) (the e(x,y) piece dropped), dP1 = 0.
+Order eps^2 of (B.grad)B = grad P with div B = 0 gives, for the second-order total pressure P2,
+    L[P2] := d_z^2 P2 + f^2 div_perp(f^-2 grad_perp P2) = S2[sigma],
+    S2 = f^2 div_perp(f^-2 N) - f s.grad(s.grad f) + (s.grad f)^2,   N = f (s.grad f) s + f^2 (s.grad) s,
+and S2 does not depend on z.  Check: shear sigma = -k x^2/2 gives S2 = 0 (sheared pinch, straight lines).
+Exact straight-line (P = const) fields near the theta-pinch are exactly those with det Hess(sigma) = 0 (flux
+conservation along the lines x0 + z (e_z + s(x0)) needs det(1 + z grad s) = 1); with Laplace sigma = H(f) and generic f
+this leaves only linear shear: consistent with the rigidity of the sheared pinch (R21).
+Second-order QS: u0.grad P2 = 0 for a profile C0(f).  For generic f the u0-invariant candidates are
+P2 = G0(f) + c1 (z - C0(f) tau), (e_z x grad f).grad tau = 1, so the condition is the single 2D equation
+    S2[sigma] = f^2 div_perp( f^-2 grad_perp [ G0(f) - c1 C0(f) tau ] ),   Laplace sigma = H(f),
+with unknowns sigma and the one-variable functions H, G0, C0 and the constant c1.  Non-isodynamic at second order
+iff c1 != 0.  On tubes with closed cross-sections tau is multivalued, so c1 C0 = 0: for C != 0 the deformation stays
+isodynamic through second order there; c1 != 0 is possible only on a local piece (open cross-section).  Whether the
+2D equation has solutions with c1 != 0 and sigma not a rank-one quadratic was not decided: a well-posed small problem
+(overdetermined: orders 2 and 3 in sigma) for symbolic prolongation in two variables.
