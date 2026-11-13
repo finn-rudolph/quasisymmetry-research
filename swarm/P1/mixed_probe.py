@@ -43,3 +43,9 @@ y, hist = lm_solve(S, ys, iters=iters)
 low = S.degy <= 3
 print(f"   LM {len(hist)-1} its ({time.time()-t0:.0f} s): |F| -> {hist[-1]:.2e}; Killing defect: {kd(y)}; isodyn {isodynamic_defect(S, y, 4):.1e}; "
       f"moved(3-jet) {np.linalg.norm((y - ys)[low]):.2e}; last |F|: " + " ".join(f"{h:.1e}" for h in hist[-4:]))
+# long run in chunks (argv[5] = number of extra chunks of `iters` iterations), to separate a floor from a slow valley
+if len(sys.argv) > 5:
+    for c in range(int(sys.argv[5])):
+        y, hist = lm_solve(S, y, iters=iters, lam=1e-6)
+        print(f"   chunk {c+1}: |F| {hist[-1]:.3e}; Killing defect {kd(y)}; isodyn {isodynamic_defect(S, y, 4):.2e}; moved(3-jet) {np.linalg.norm((y - ys)[low]):.3e}", flush=True)
+    np.save(f"swarm/P1/mixed_N{N}.npy", y)

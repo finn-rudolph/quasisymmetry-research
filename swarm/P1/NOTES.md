@@ -1,13 +1,20 @@
 # P1 NOTES (local rigidity by prolongation)
 
-STATUS, SECOND INSTANCE (13 Nov, from 07:20; sections R17-R2x at the end): Theorem A accepted by P2 (23:30).
-New: (1) referee work, all ACCEPTED: C3 Theorem B (analytic case; R17), C6 Lemma 2/2b/3a/3b (R18, R22), C7
-toroidal_seed_rigidity (one step corrected; R20), P2 Lemma R and Lemma E (R23). Not refereed by P1: C1
-zero_axis_rigidity.md, C2 step 6, C7 resonant_vacuum_lemma.md and harmonic_morphism_class.md (P2 took C7), C8, C4.
-(2) Class (b) probe: the sheared theta-pinch family (the only known exact non-symmetric QS solutions) is
-infinitesimally rigid inside QS-MHS, d_QS(K) = (K+1)(K+2)/2 + 4 = tangent of the family (float64, N = 10; R21).
+STATUS, SECOND INSTANCE (13 Nov, 07:20-08:30; sections R17-R34 at the end). Theorem A accepted by P2 (23:30).
+(1) Referee log, everything on the orchestrator's list is now read. ACCEPTED: C3 Theorem B (analytic case; R17);
+    C6 Lemma 2, 2b, 3a, 3b (R18, R22; 3b's t-contact step made rigorous by differentiating T itself); C7
+    toroidal_seed_rigidity (step (i) corrected; R20), resonant_vacuum_lemma (hand parts + certificate rerun; R31),
+    harmonic_morphism_class (R32); P2 Lemma R, Lemma E (R23); C2 axis proof Step 6 (R26); C1 zero_axis_rigidity (logic
+    and kernel lemma; CAS not rerun; R28); C4 lemmas L1, L2, L6, L7 (R29); C8 junction lemma (R30).
+(2) Class (b), new facts: the sheared theta-pinch family (only known exact non-symmetric QS solutions) is
+    infinitesimally rigid inside QS-MHS (R21, R27; float64, N = 10); at the unsheared theta-pinch the first-order QS
+    deformations are known in closed form (R34, by hand, matches the jet counts): for C != 0 none is non-isodynamic,
+    for C = 0 exactly one (uniform taper = the "+1"); translation-symmetric seeds are rigid, d_QS = d_sym (R33).
+    Form of the hidden condition: square obstruction, O_2(J) d_s(E,F) = 0 (R25).
 (3) Class (c): nonlinear rigidity near seeds reduced to one missing structural rank bound (R24).
-Open, unchanged: class (b) in general (no proof, no candidate); class (c) nonlinear; C^k below 9.
+Open: class (b) in general (no proof, no candidate); second-order analysis at the theta-pinch (R34, "mixed
+component"); class (c) nonlinear; C^k below 9.  Scripts of this instance: ref_theoremB.py, pinch_deform.py (+ env
+PINCH_F, PINCH_K), pinch_diag.py, transl_seed.py, mixed_probe.py.
 
 STATUS (00:50, 13 Nov): Theorem A proved (swarm/P1/theoremA.md): nonlinear local rigidity near generic
 Solov'ev seeds, with an explicit Zariski-open rigid set and an explicit list of what a counterexample must
