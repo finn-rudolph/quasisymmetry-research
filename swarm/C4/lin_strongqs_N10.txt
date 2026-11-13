@@ -1,0 +1,23 @@
+== P1' generic (k, f, Gam cubic/quartic): N=10, base residual 8.9e-16, unknowns 1716, equations 1760, kernel 121, gap 1.6e-08/1.7e-15
+   K=0: d=6   (sv 3.8e-01/0.0e+00)
+   K=1: d=16   (sv 3.0e-01/7.4e-16)
+   K=2: d=28   (sv 4.0e-02/1.1e-15)
+   K=3: d=36   (sv 2.0e-02/1.6e-09)
+   K=4: d=39   (sv 7.4e-02/6.2e-09)
+   K=5: d=43   (sv 1.1e-01/7.5e-09)
+   K=6: d=49   (sv 8.3e-02/8.6e-09)
+   K=7: d=57   (sv 9.7e-02/8.8e-09)
+   K=8: d=65   (sv 1.9e-01/8.6e-09)
+   first differences: [np.int64(10), np.int64(12), np.int64(8), np.int64(3), np.int64(4), np.int64(6), np.int64(8), np.int64(8)]  second: [np.int64(2), np.int64(-4), np.int64(-5), np.int64(1), np.int64(2), np.int64(2), np.int64(0)]
+== Killing axisymmetric generic (control: 2 functions of 2 variables): N=10, base residual 2.8e-16, unknowns 1716, equations 1760, kernel 168, gap 3.6e-05/3.6e-15
+   K=0: d=6   (sv 4.6e-01/0.0e+00)
+   K=1: d=14   (sv 3.8e-01/5.0e-13)
+   K=2: d=21   (sv 5.8e-01/6.8e-13)
+   K=3: d=30   (sv 6.0e-01/7.4e-13)
+   K=4: d=41   (sv 6.1e-01/7.4e-13)
+   K=5: d=54   (sv 6.2e-01/7.5e-13)
+   K=6: d=69   (sv 6.3e-01/7.2e-13)
+   K=7: d=86   (sv 6.4e-01/6.0e-13)
+   K=8: d=105   (sv 6.7e-01/1.8e-12)
+   first differences: [np.int64(8), np.int64(7), np.int64(9), np.int64(11), np.int64(13), np.int64(15), np.int64(17), np.int64(19)]  second: [np.int64(-1), np.int64(2), np.int64(2), np.int64(2), np.int64(2), np.int64(2), np.int64(2)]
+done
