@@ -75,22 +75,59 @@ Let y be a solution with 8-jet at x1 in V. Jets at points near x1 stay in V, so 
 point near x1. Then d_s gamma = 0 there, L_u g = 0, u is Killing (in the normalised label). Analytic
 continuation gives the last statement. QED
 
+## Exactly what is covered
+
+Hypotheses on the solution: (H1) force balance with grad p != 0; (H2) the one-system form with FLUX FUNCTIONS
+C(p), D(p) and C != 0 (this is what gives the label with L_u B^flat = 0 and data pi independent of s);
+(H3) class C^9 near the point; (H4) the 8-jet J of (E, F, b, w, C, p') at some point x1, in adapted coordinates
+with the normalised label, lies in
+
+    R := { J : rank M_6(J) = 163 }        (M_6 has 231 rows, 168 columns; 163 = 168 - 5).
+
+R is Zariski open (its complement Z is the common zero set of all 163 x 163 minors of M_6, polynomials in J
+with integer coefficients) and for J in R every kernel vector of M_6(J) is a top-degree symbol-kernel vector
+(Lemma S), so d_s(E, F) vanishes at x1; R is open, so it vanishes near x1. Conclusion: u is k(psi) x Killing
+near x1. R is not empty: it contains the base-point jets of the six Solov'ev seeds A, C, D (`rigid_rank.py`)
+and E, F, G (`kernel_pol.py`), exact computation mod p. For any other equilibrium, membership of one of its
+jets in R is a finite exact computation (`rigid_rank.build_matrix`).
+
+Which symmetric equilibria are covered: those having at least one point with jet in R. Proved: the six seeds
+and everything jet-close to them. Expected but not proved here: all axisymmetric and helical equilibria with
+C != 0 and |B| not constant on surfaces, outside a proper analytic subfamily (the jets of axisymmetric
+solutions are the image of free Cauchy data under a rational recursion, an irreducible set, on which the minors
+do not vanish identically). Helical seeds were not run (their jets are not rational).
+
+## What a counterexample must satisfy
+
+A quasisymmetric equilibrium without Euclidean symmetry must be in at least one of these classes:
+ (a) C == 0. On compact flux tori with |B| not constant this forces D = 0, i.e. J.B == 0 (NOTES R12). There
+     the kernel is larger: at purely poloidal seeds it is the gauge family dF = alpha'(psi) E plus exactly one
+     more element (`kernel_pol.py`, exact, N <= 8), so the linear argument does not close (lanes C2, C6).
+ (b) C != 0 and EVERY point has its 8-jet in Z (rank M_6(J) <= 162). Equivalently, in Cartesian terms and
+     without reference to p: the direction field B/|B| admits a non-Killing zeta with div zeta = 0,
+     (sym grad zeta) B = 0, and u is such a zeta (kernel of L = V(B)/Killing; same object as C4's linV).
+     This excludes every solution that is jet-close, at a single point, to a seed in R.
+ (c) H2 fails: C or D is not a flux function. Possible only if all field lines are closed (constant rational
+     iota; C1's caveat): then W = w(psi,t) + Lambda(psi,s) depends on s explicitly, v = d_s y solves an
+     INHOMOGENEOUS equation and the theorem says nothing. Note: if d_s D != 0 no Euclidean symmetry is
+     possible at all (symmetric solutions have L_u B^flat = kappa(psi) C dpsi), so this class is either empty
+     or made of counterexamples.
+ (d) H1 or H3 fails: grad p = 0 on open sets, B = 0 on open sets, or finite smoothness (lane C8).
+ (e) isodynamic points are in Z (control seed B: kernel grows with N), but isodynamic fields are excluded by
+     the problem statement.
+
 ## Remarks
 
-1. Scope. This is a nonlinear statement about all solutions near the seed (jet-close at one point), not only
-   about first-order deformations, and it needs no analyticity or toroidal topology. It is NOT a global
-   nonexistence proof: a non-symmetric solution may exist far from every symmetric one.
-2. Generic rigidity. The rigid set {J : P(J)} is Zariski open in jet space (given Lemma S it is the set where
-   rank M_6 is maximal). The 8-jets of axisymmetric solutions form an irreducible variety (image of the free
-   Cauchy data under the Cauchy-Kovalevskaya recursion), so the theorem holds near every axisymmetric
-   equilibrium outside a proper algebraic subset of jets (this subset contains the isodynamic ones).
-3. Necessary condition for a counterexample. Every non-symmetric quasisymmetric equilibrium with C != 0
-   has, at every point, rank M_6(J) < #columns - 5: its 8-jets satisfy all maximal-minor equations of an
-   explicit 231 x 168 matrix. `rigid_rank.build_matrix` evaluates this test for any jet (it is the natural
-   exact test for a candidate, or a way to see how far an approximate solution is from being exact).
-4. Depth. The projection of ker M_N on K-jets has dimension [2,6,7,7,12] at N = 4, [2,2,2,2,2,7] at N = 5 and
-   0 (K <= N-1) for N = 6..9: the obstruction appears when v is expanded to degree 6, i.e. at the 8-jet of the
-   metric / roughly the 9-jet of (B, p). This is the "hidden compatibility condition of high order".
-5. Controls. Seed B (Psi = Psi(R): cylinders, isodynamic) is not rigid: kernel projection grows with N.
-6. Not covered: C = 0 (no normalised label; if also D = 0 the report's extra deformation lives here; if
-   D != 0 see NOTES R9), isodynamic points, grad p = 0, and u.B = c(psi, s) (closed-line weak QS).
+1. Scope. A nonlinear statement about all solutions near the seed (jet-close at one point), not only about
+   first-order deformations; no analyticity, no toroidal topology. It is NOT a global nonexistence proof:
+   class (b) is not shown to be empty.
+2. Near-axis expansions (P2: non-axisymmetric solutions of the axis-free tower through second order) do not
+   contradict the theorem: a truncated expansion is not an exact solution, and the obstruction here sits at
+   the 8-jet of the metric (about the 9-jet of B), far beyond second or third order in the distance from the
+   axis. The theorem predicts that a floor must appear at high order if the limit is near a symmetric field.
+3. Depth. The projection of ker M_N on K-jets has dimension [2,6,7,7,12] at N = 4, [2,2,2,2,2,7] at N = 5 and
+   0 (K <= N-1) for N = 6..9: this is the "hidden compatibility condition of high order" of the report.
+4. Controls. Seed B (Psi = Psi(R): cylinders, isodynamic) is not rigid: kernel projection grows with N.
+5. Evidence level. Lemma S: hand proof plus exact checks at random jets. Rank at the seeds: exact mod p
+   (a lower bound over Q, which is what is needed). Seed jets: exact, verified against the symbolic Ricci
+   numerators. Matrix builder: unit test. Not independently refereed yet.

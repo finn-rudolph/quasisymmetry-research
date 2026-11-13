@@ -114,3 +114,24 @@ non-isodynamic, has NO Euclidean symmetry. Either this branch is empty (a lemma 
 answer. Boozer meaning of C = 0: N I + M G = 0 (e.g. quasi-poloidal with zero net toroidal current).
 Normal form there: beta = (w + lam s) dpsi + b dt, lam = -D: explicit s, Theorem A does not apply.
 TODO: test formal solvability of this branch (nonlinear jet solve).
+
+## R11. More exact kernels (kernel_pol.py, mod p, N = 5..8) (23:30)
+- Three more generic Solov'ev seeds E, F, G (G has c2 = 0, f0 != 0): same as A, C, D: kernel projection on
+  jets of degree <= N-1 is 0 for N >= 6. So six generic seeds are rigid (Theorem A applies to each).
+- Purely poloidal seeds Pol1, Pol2 (f0 = 0: C = 0 = D, J.B = 0): projection dims on K-jets are
+  [1, 3, 4, 5, 6, 7, ...] for all N = 5..8, i.e. (K+1) + 1 for K >= 1: the gauge kernel dF = alpha'(psi) E
+  (zeta = alpha(psi) u is in V(B) iff C = 0) plus EXACTLY ONE extra element with zero 0-jet and non-zero
+  1-jet. This is the report's "+1" deformation (quadratic in the toroidal angle), now exact and with
+  delta(b, w, p') = 0. It persists to N = 8, so it is not killed at the linear level.
+- Reformulation (agrees with C4): kernel of L_{y,pi} = V(B)/Killing, V(B) = {zeta: div zeta = 0,
+  (sym grad zeta) B = 0}; it depends only on the direction field B/|B|. For a QS equilibrium in the normalised
+  label u is in V(B), [u, B/|B|] = 0, and u preserves the 1-form (B/|B|)^flat, hence also the vector kappa*b
+  (binormal times curvature) and the 1-form kappa*n^flat. In the Frenet frame S = sig_b (bb - nn) +
+  sig_nb (nb + bn) with sig_b = u.grad ln(kappa): rigidity <=> field-line curvature u-invariant and sig_nb = 0.
+
+## R12. Torus lemma for C = 0 (hand proof)
+If the u-orbits are closed with period T(psi): x(psi, s+T, t) = x(psi, s, t); d/dpsi and dot with x_t give
+W(s+T) - W(s) = -T' C, i.e. lam T = -T' C. On a compact flux torus with |B| not constant the u-orbits are closed
+(else dense, |B| constant). Hence C == 0 implies lam = 0, D = 0: on tori the branch "C = 0, D != 0" (R10) is
+empty, and C = 0 means J.B == 0 (lane C2). Meaning of C = 0: zero geodesic curvature, no Pfirsch-Schlueter
+current (J_par/B = -D(p)), any such equilibrium satisfies the two-term form trivially.
