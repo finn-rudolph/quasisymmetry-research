@@ -23,6 +23,8 @@ w = float(sys.argv[2]) if len(sys.argv) > 2 else 0.12
 Nr = int(sys.argv[3]) if len(sys.argv) > 3 else 20
 M = int(sys.argv[4]) if len(sys.argv) > 4 else 10
 iters = int(sys.argv[5]) if len(sys.argv) > 5 else 10
+sigma = float(sys.argv[6]) if len(sys.argv) > 6 else 0.0   # F^2 = k2 psi (1-psi) (1 + sigma (2 psi - 1))
+init = sys.argv[7] if len(sys.argv) > 7 else None           # npz of a converged run (same Nr, M) as start
 
 
 def planar(a_, w_):
@@ -82,7 +84,9 @@ def pde(F, P0, P1, r, th):
     ptt = jax.grad(pt, 1)(r, th)
     R = 1.0 + r * jnp.cos(th)
     lap = prr + pr(r, th) / r + ptt / r**2 - (jnp.cos(th) * pr(r, th) - jnp.sin(th) * pt(r, th) / r) / R
-    return lap + (P1 * R**2 - k2) * psi_fun(F, r, th) + P0 * R**2 + 0.5 * k2
+    ps = psi_fun(F, r, th)
+    G = 0.5 * k2 * ((1 - 2 * ps) * (1 + sigma * (2 * ps - 1)) + 2 * sigma * ps * (1 - ps))   # G = (F^2/2)'
+    return lap + P1 * R**2 * ps + P0 * R**2 + G
 
 
 def unpack(u):
@@ -121,6 +125,9 @@ def main():
     c0 = np.polynomial.chebyshev.chebfit(xs, f0, Nr)
     F0 = np.zeros((M + 1, Nr + 1)); F0[0] = c0
     u = jnp.asarray(np.concatenate([F0.ravel(), np.zeros(M - 1), [a + w], np.zeros(M), [P0_0, P1_0]]))
+    if init:
+        Z = np.load(init)
+        u = jnp.asarray(np.concatenate([Z["F"].ravel(), Z["rin"][2:], Z["rout"], [float(Z["P0"]), float(Z["P1"])]]))
     ns, nth, nb = Nr + 6, 2 * M + 8, 3 * M + 6
     s_pts = jnp.asarray(-0.04 + 1.08 * 0.5 * (1 - np.cos(np.pi * (np.arange(ns) + 0.5) / ns)))
     th_pts = jnp.asarray(np.pi * (np.arange(nth) + 0.5) / nth)
@@ -155,13 +162,13 @@ def main():
     r = (ri[None, :] + sf[:, None] * (ro - ri)[None, :]).ravel(); th = jnp.tile(thf, sf.size)
     rp = jax.vmap(lambda r_, t_: pde(F, P0, P1, r_, t_))(r, th) / k2
     dps = jax.vmap(lambda r_, t_: jax.grad(psi_fun, argnums=1)(F, r_, t_))(r, th).reshape(sf.size, thf.size)
-    res.update(a=a, w=w, k2=k2, Nr=Nr, M=M, P0=float(P0), P1=float(P1), rin=[float(x) for x in rin],
+    res.update(a=a, w=w, k2=k2, sigma=sigma, Nr=Nr, M=M, P0=float(P0), P1=float(P1), rin=[float(x) for x in rin],
                rout=[float(x) for x in rout], pde_res_max=float(jnp.max(jnp.abs(rp))),
                min_dpsi_dr_interior=float(jnp.min(dps[3:-3])))
     print(json.dumps(res, indent=1))
-    tag = f"shell_a{a:g}_w{w:g}_N{Nr}"
+    tag = f"shell_a{a:g}_w{w:g}_N{Nr}" + (f"_s{sigma:g}" if sigma else "")
     np.savez(f"swarm/C8/{tag}.npz", F=np.asarray(F), rin=np.asarray(rin), rout=np.asarray(rout), P0=float(P0),
-             P1=float(P1), k2=k2, r1=r1, r2=r2, Nr=Nr, M=M)
+             P1=float(P1), k2=k2, r1=r1, r2=r2, Nr=Nr, M=M, sigma=sigma)
     with open(f"swarm/C8/{tag}.json", "w") as fh:
         json.dump(res, fh, indent=1)
 

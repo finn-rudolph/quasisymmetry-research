@@ -57,6 +57,18 @@ Notation: GS = Grad-Shafranov, Delta* psi = -R^2 P(psi) - G(psi), P = p', G = F 
   spectral convergence + first-order solvability (R6). Fat shells (a=0.3, w=0.12) did not converge from the
   planar guess; slender ones do.
 
+- R9 (numerical) Composite assembled and checked (composite_check.py, composite_check.json): inner solid torus
+  (aspect 10, torus_A10_N24: beta=4.99238, boundary residual 7e-13/2e-11, PDE 8e-10) about the z-axis + outer
+  shell (a=0.15, w=0.06, N22: residuals 1e-8..8e-8) about an axis tilted 1 deg and shifted 0.01; field-free gap
+  of width 0.031..0.066 between them, B = 0 outside. qsdiag on 3 surfaces per piece: div 1e-14/1e-13, force
+  residual 3e-12..1.5e-10 (torus), 6e-10..2e-8 (shell), QS residuals at the accuracy of the pieces (axisymmetric),
+  Bvar = 2.4%, 1.5%, 0.4% (torus) but only 0.07-0.1% in the shell with F^2 = k2 psi(1-psi).
+- R10 (by hand) Why: first-order variation of B^2 on the surface of radius r of a thin compactly supported torus
+  is  delta(B^2) = -(2 cos(theta)/(r R0)) I(r),  I(r) = int_0^r (2 B_z^2 - B_theta^2) r' dr'  (from the Shafranov
+  shift equation + cylinder force balance); I(edge) = 0 is the hoop-force balance. So the pieces are
+  non-isodynamic at first order in a/R0 unless B_theta^2 = 2 B_z^2 pointwise, which happens to hold for the
+  sinusoidal thin shell with F^2 ~ psi(1-psi). Fix: F^2 = k2 psi(1-psi)(1+sigma(2psi-1)), sigma=0.6 (running).
+
 ## Dead ends
 
 - Closed form via polynomial w (R2). Circular cross-sections (toroidal coordinates): (C-c)^3 divisibility fails.

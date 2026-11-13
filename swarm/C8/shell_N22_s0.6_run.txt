@@ -1,0 +1,4 @@
+planar guess: c=1497.5105 ke=52.5829 (pi/w=52.3599) k2=1367.4236
+it  0 rms residual 2.663e-02 step 1.000
+it  1 rms residual 1.080e-02 step 1.000
+it  2 rms residual 3.855e-04 step 1.000
