@@ -59,8 +59,9 @@ means |zeta| < |a|^2, so alpha^2 zeta = 0.
    change, the radius and phase of the circle change, the centre moves along n.
  On a t-interval where mu = 0 and a_t != 0, (*) holds; at its end points zeta = 0 by continuity, so beta = 0
  and a = A nu_0: circles in a fixed plane with a fixed centre. Where mu = 0 and a_t = 0, B = 0: excluded.
- So along the whole field line the orbits are circles in parallel planes (n is continuous and locally
- constant) with centres on one line l_psi. The s-shifts of the field line give the same circles and they fill
+ (The end point of a maximal interval of {mu = 0} is a limit of points with mu != 0, where zeta = 0.)
+ So zeta = 0 and n_t = 0 on a dense open set of t, hence everywhere (a is C^2): along the whole field line
+ the orbits are circles in parallel planes with centres x_0 = x_0(0) + n int mu on one line l_psi. The s-shifts of the field line give the same circles and they fill
  T_psi: T_psi is a surface of revolution about l_psi, and u, whose orbits are these circles traversed with
  unit angular velocity, equals on T_psi the rotation field xi_psi about l_psi.
 
@@ -70,9 +71,10 @@ gives, with r = 2|A|, phi = s + arg A,
 If beta = 0, T_psi lies in a plane: impossible for a compact surface without boundary. If beta != 0, project
 T_psi along e_3: an interior point (r, phi) of the image has at least two preimages (the mod-2 degree of the
 projection of a closed surface to the plane is zero), i.e. two orbits with the same r and arguments
-theta_+ != theta_- of A (equal arguments would give the same orbit twice). The two sheets
+theta_+ != theta_- of A (equal arguments would give the same orbit and the same point). The two orbits
 z = 2|beta| cos(phi - theta_+- + arg beta) over the circle of radius r coincide at
-phi = (theta_+ + theta_-)/2 - arg beta, a self-intersection: contradicts embeddedness.
+phi = (theta_+ + theta_-)/2 - arg beta: two distinct u-orbits through one point, impossible on an
+embedded torus.
 
 So case I holds for every psi, u = xi_psi on T_psi with l_psi depending smoothly on psi, and Lemma R gives
 xi_psi = xi: u is one rotation field and the equilibrium is axisymmetric.  QED

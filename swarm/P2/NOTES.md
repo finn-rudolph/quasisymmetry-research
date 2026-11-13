@@ -82,6 +82,10 @@ C2 step 1, P1 Theorem A (accepted; logic and Lemma S checked by hand, rigid_rank
   normal block of grad u on the axis is l' tau J + M' M^-1 with M = [[eta/kappa, 0],[sigma kappa/eta,
   kappa/eta]], symmetric part zero iff M^T M constant.
 
+- Running (00:15): `resume.py` continues the N=4 nf=7 and then N=3 nf=7 minimisations of run c (25 its per
+  round, results in `resume_c_N4_nf7.txt`, `resume_c_N3_nf7.txt`, pickles updated in place). To continue
+  after a stop: `swarm/sw run P2 swarm/P2/resume.py swarm/P2/sol_c_N4_nf7.pkl 2 7 8`.
+
 ## Lemmas written (`lemma_ellipse.md`, 00:10)
 - Lemma R (proved): C != 0, u = xi_psi on each compact flux torus with xi_psi Killing and C^1 in psi
   => xi_psi independent of psi (eta = d xi/d psi is tangent to T_psi by div u = 0 and perpendicular to B by
