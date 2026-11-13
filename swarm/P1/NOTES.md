@@ -376,3 +376,11 @@ J = -(dp/dpsi) u~ - (dC~/dpsi) B), L6 (closed orbits: (CT)' = DT, also for C = 0
 strict contact field of the Hamiltonian C): all identities checked. D1/D4 (leafwise Killing u and u = xi + w zeta are
 not toroidal): arguments correct where written out (same mechanism as P2 Lemma R / C3 stacking); the final case
 lists for non-compact leaves are stated, not proved in detail (not needed for tori).
+
+## R30. Referee: C8 LEMMA_junction.md: ACCEPTED (statement with finitely many shells of pure type, B of class C^1)
+Steps 0-4 checked line by line: xi.grad p constant and zero by the flux of xi through S_t (the lambda variant when
+P' = 0); tangent Killing field on a compact torus is a rotation; two rotations with different axes cannot share an
+invariant torus; adjacent Beltrami shells with different constants force B = 0 on the interface and then, by
+zero-extension + analyticity, B = 0 in the shell; unique continuation of L_xi B across a C^1 interface; doubly
+symmetric Beltrami fields (so(3): c/r^2 rhat; e(2): b zhat; e(3): 0) vanish by tangency to S_1. No gap found.
+The remarks (continuous piecewise C^1, weak solutions, transversal junctions) are sketches and were not checked.
