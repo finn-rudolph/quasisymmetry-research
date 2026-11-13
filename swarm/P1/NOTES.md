@@ -384,3 +384,10 @@ invariant torus; adjacent Beltrami shells with different constants force B = 0 o
 zero-extension + analyticity, B = 0 in the shell; unique continuation of L_xi B across a C^1 interface; doubly
 symmetric Beltrami fields (so(3): c/r^2 rhat; e(2): b zhat; e(3): 0) vanish by tangency to S_1. No gap found.
 The remarks (continuous piecewise C^1, weak solutions, transversal junctions) are sketches and were not checked.
+
+## R31. Referee: C7 resonant_vacuum_lemma.md: ACCEPTED at the level "hand parts + logic verified, certificate rerun"
+By hand: Section 0 (div n = 0, (n.grad)n = grad ln B, planar-leaf case with Delta chi = -(d'' - n''.x)/D^3 and
+n'' = -omega^2 n, Bochner for beta == 0); the case logic of Sections 4 and 6 (analytic factor alternatives, finitely
+many values of (b1/k, b2/k) => constant => Lemma R => X = 0, uniqueness on W1 by the frame ODE). Reran ph_proof.py:
+26 PASS lines, nothing else. Not audited: that each PASS line of ph_proof.py encodes the stated identity (script not
+read). Independent support: C3 proves the same statement by a different route (leaf constraint + stacking).
