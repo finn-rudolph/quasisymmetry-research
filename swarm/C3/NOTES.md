@@ -1,6 +1,9 @@
 # C3 NOTES (|B| constant along closed field lines; Schief / Gavrilov class)
 
-Status (11-12 22:25, after restart): LANE CLOSED BY PROOF, including the force-free survivor.
+Status (11-12 23:30, third start): resonant lane CLOSED BY PROOF (Lemma 1, Theorem B, stacking lemma; refereed
+Lemma 1). PIVOT (orchestrator, 23:25): closed lines, constant rational iota, B.grad B != 0 (zero shear,
+non-resonant), regular axis or shell; QS forms (W) < (B) < (S) differ there (C1 sec. 0). See section PIVOT below.
+Earlier status: LANE CLOSED BY PROOF, including the force-free survivor.
 (1) grad p != 0: resonant QS on nested pressure tori is isodynamic (Lemma 1/Thm 3, `lemma_resonant_isodynamic.md`;
     C1 has an independent Stokes proof).
 (2) Any field B = b(phi) t with B.grad|B| = 0, b constant on the surfaces P = const (all isodynamic equilibria and
@@ -97,6 +100,14 @@ Isodynamic (w = 1):  G - 2 Omega tau - Omega_T s/2 = c(T) on every line.
    Symmetric <=> kappa_s = tau_s = 0. NOT pursued further: the local problem is not rigid (secular mode of the
    report), so a proof needs s-periodicity; unknown coefficient functions make the prolongation heavy.
 
+8. NUMERICAL (float64 ranks, jets; `iso_screw_rigidity.py`, outputs iso_screw_rigidity_*.txt): first-order
+   ISODYNAMIC deformations of screw-pinch seeds (curved lines): d_iso = 2K+8 against 2K+6 for the span of
+   helically symmetric ones (8 pitches), K = 2..7, identical for N = 8, 9, 10 and for two seeds (uniform
+   current; non-uniform current and shear). So there are exactly 2 extra first-order isodynamic deformations
+   that are not symmetric. Not identified. Consistent with Theorem B only if they have Omega_T != 0 (the open
+   local branch, item 6) or are obstructed at second order. They cannot survive on complete lines.
+   OPEN, parked (low priority after the 23:25 pivot).
+
 ## Dead ends
 - Non-isodynamic resonant QS with grad p != 0 (solid torus or shell): dead (Lemma 1).
 - Force-free / isodynamic resonant QS with closed lines: Euclidean symmetric (item 3). Smooth non-analytic
@@ -111,3 +122,10 @@ Isodynamic (w = 1):  G - 2 Omega tau - Omega_T s/2 = c(T) on every line.
    (item 6), not needed on compact domains.
 4. Pivot options: (a) non-resonant closed-line QS (rational iota, B.grad B != 0); (b) apply the leaf/length
    method to general closed-line QS; (c) open-line Schief class (not toroidal, low value).
+
+## PIVOT (from 23:30): closed lines, rational iota, B.grad B != 0
+Setting (C1 `zero_axis_rigidity.md` sec. 0): closed-line coords X(rho,theta,zeta), B = lam(rho) X_theta,
+E = |X_theta|^2. (W): E = E(rho, theta + H(rho,zeta)); (B) Boozer = (W) + C = u.B a flux function;
+(S) one-system = (B) + D flux function. The provers' tools assume (S). Target: (B) around a regular axis or in
+a shell, without Euclidean symmetry; or a proof that (B) [or (W)] forces symmetry.
+(work log below)
