@@ -44,6 +44,11 @@ The problem is open in the literature (checked up to November 2026). What was fo
       nonexistence proof either. It closed several branches by written proofs (resonant quasisymmetry, a
       zero-field axis in the analytic case, three vacuum classes), turned the rigidity near symmetric solutions
       into a theorem, and narrowed what a counterexample would have to look like.
+\item \emph{A second, independent ten-agent search} (branch \texttt{codex}, Sec.~\ref{sec:codex}) ended the same
+      way and agrees with the first where they overlap. It adds results on degenerate axes, force-free and vacuum
+      classes, and a quasisymmetry test that needs no flux surfaces; that test was then run here on the vacuum
+      and force-free classes left out before, without finding a candidate. Section~\ref{sec:leads2} lists the
+      leads that the two searches suggest together.
 \end{itemize}
 
 \section{Reformulations used}\label{sec:reform}
@@ -392,7 +397,8 @@ the floor is $0.10\,\epsilon^2$ in the axis amplitude $\epsilon$, in the second 
 amplitudes, and the on-axis rotational transform follows $0.216+14.6\,\epsilon^2$, so the three points lie on one
 smooth family. Along it the fourth-order equations can be met to first order in the non-circularity of the axis
 and fail at second order. One family with two field periods, a local minimum of a least-squares problem, not a
-proof. Fifth order did not converge ($4.0\times10^{-3}$ at 5\% after 400 evaluations, still falling).
+proof. Fifth order did not converge: $4.0\times10^{-3}$ at 5\% with 3 modes and $2.0\times10^{-3}$ with 4, both
+still falling when the runs ended.
 
 \subsection{A degenerate composite (C8, numerical)}
 An inner torus and an outer shell, each an axisymmetric free-boundary Grad--Shafranov solution that is not
@@ -419,9 +425,9 @@ C6 it must have both strain components of $\uu$ non-zero.
 \item \textbf{Low regularity or degenerate sets}: $\nabla p=0$ or $\B=0$ on open sets, less than $C^9$, or smooth
       non-analytic fields that agree with a symmetric one to infinite order on the axis.
 \end{itemize}
-Also open: the two sub-cases of C6's lemma for $C\ne0$; non-resonant vacuum fields far from $\nabla\varphi$,
-R-separable potentials and constant-$\lambda$ force-free superpositions (not attempted); the near-axis
-obstruction at third order; an analytic form of the fourth-order obstruction, which numerically is quadratic in
+Also open: the two sub-cases of C6's lemma for $C\ne0$; non-resonant vacuum fields far from $\nabla\varphi$
+and constant-$\lambda$ force-free superpositions beyond the classes of Section~\ref{sec:codex}, where R-separable
+potentials and multi-wave Beltrami fields were tested afterwards; the near-axis obstruction at third order; an analytic form of the fourth-order obstruction, which numerically is quadratic in
 the non-circularity of the axis.
 
 \subsection{Pitfalls met}
@@ -433,6 +439,170 @@ the non-circularity of the axis.
 \item The near-axis solver collapses the axis to a point unless a scale is frozen, and slow convergence was
       misread as a floor twice.
 \end{itemize}
+
+\section{The second search (branch \texttt{codex}) and a surface-free test}\label{sec:codex}
+
+A second ten-agent search of the same problem ran independently on 12--13 November. Its summary is
+\path{results/research_summary.tex} on branch \texttt{codex} (commit \texttt{b22d959}), the ten reports
+A01--A10 are in \path{results/agent_reports/}. It ends as the search of Section~\ref{sec:swarm} does: no
+solution, no general proof. Nothing in it contradicts Section~\ref{sec:swarm}. Its scripts are on branches that
+are not in the remote, so only the report text could be read; its own summary states that the claims were not
+reviewed independently. Four items were re-derived here (\path{swarm/ORCH/}): the degenerate-axis example, the
+twisted pinch, the transport identity and the surface-free test.
+
+\subsection{Agreement between the two searches}
+\begin{center}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.60\textwidth}ll}
+\toprule
+result & here & codex\\
+\midrule
+field strength constant along lines, $\nabla p\ne0$: isodynamic & C3, C1 & A06, A10\\
+non-degenerate zero-field axis: round axis, axisymmetric if analytic & C2, C1 & A10, A04\\
+zero parallel current excludes a regular closed axis & C2 (not refereed) & A05\\
+zero parallel current, $|\uu|$ constant along $\uu$: symmetric & C6 & A05\\
+twisted elliptic pinch: weakly quasisymmetric, no symmetry, open tube only; it cannot be bent around such an
+axis & C1 & A04\\
+metric normal form in coordinates adapted to $\uu$ and $\B$ & C6, P2 & A03\\
+exact rank certificates at Solov'ev seeds & P1 & A09\\
+resonant vacuum fields are helicoidal & C7, C3 & A06\\
+the published exact families are not quasisymmetric & C5, C7 & A08, A07\\
+\bottomrule
+\end{tabular}
+\end{center}
+Section~\ref{sec:swarm} goes further in three places: the nonlinear local rigidity theorem near seeds (A09 has
+the linearised statement on the whole torus, for all toroidal mode numbers, and formal power series), the two
+flat-metric lemmas (A03 stops at the unsolved flatness equations of the same normal form), and the near-axis
+expansion with the axis unknown.
+
+\subsection{What the second search adds}
+\begin{description}[style=nextline, leftmargin=1.5em, itemsep=3pt]
+\item[A test that needs no flux surfaces (A07; checked here).]
+Put $F=B^2$, $G=\B\cdot\nabla F$, $H=\B\cdot\nabla G$. A weak quasisymmetry field $\uu$ commutes with $\B$ and
+annihilates $F$, hence $G$ and $H$, so
+\[
+ \nabla F\cdot(\nabla G\times\nabla H)=0\qquad\text{wherever }\uu\ne0 ,
+\]
+and likewise for all further $\B$-derivatives of $F$. No flux label, force balance or pressure enters, so the
+pitfall of Section~\ref{sec:swarm} with $p'=0$ does not arise. It is necessary, not sufficient, and empty when
+$G\equiv0$. For an analytic field one point with a non-zero value excludes weak quasisymmetry on every open set.
+\item[A transport identity (A06; checked symbolically).]
+For every equilibrium $\B\cdot\nabla(\J\cdot\B)=\J\cdot\nabla B^2$. If $\B\cdot\nabla B=0$ on a compact regular
+pressure surface, $\J\cdot\nabla B^2$ is constant along the lines and $\J\cdot\B$ would grow linearly, so $B$ is
+constant on the surface. This proves the first item of Section~\ref{sec:swarm} without assuming closed lines.
+\item[Degenerate zero-field axis (A10, A05, A09).]
+Section~\ref{sec:swarm} left this as a claim. Reported proved: with a definite leading pressure term of any
+finite order the field is rotationally symmetric if analytic, and symmetric to every transverse order if smooth;
+with a pressure Hessian of rank one the axis is a round circle and the first jets rotate rigidly. An exact example
+with a rank-one Hessian (verified here): $\psi=z^4+f_2(R)z^2+f_0(R)$ with $\Delta^*\psi=cR^2$,
+$f_2=-6R^2\ln R+3R^2-3$, purely poloidal field, $p=-c\psi$; it is axisymmetric and reported rigid at linear
+order under weak quasisymmetry. Open in both searches: cores of rank zero or infinitely flat, and smooth defects
+flat on the axis. A10 also gives an analytic divergence-free field on tori whose constant-period rescaling has no
+continuous limit on a degenerate axis: the label normalisation of the normal form cannot be assumed there.
+\item[Force-free fields (A08, A06).]
+A constant-$\lambda$ Beltrami field made of at most three plane-wave pairs, the ABC family included, is
+translation-symmetric or fails the surface-free test on every open set (an explicit non-zero Fourier coefficient).
+A constant-$\lambda$ field regularly fibred by closed lines of constant strength is a vacuum field. Open: four or
+more resonant wave pairs, and $\lambda$ varying with $B$.
+\item[Vacuum (A07).]
+Excluded, under stated assumptions on analytic continuation to the sources: $\varphi$ plus any harmonic
+polynomial, straight and curved current filaments, finite multipoles on a closed curve. A general surface-rigidity
+preprint that would shorten these arguments is withdrawn (arXiv:0709.3202) and must not be used.
+\item[Where the rank drops at a symmetric seed (A09).]
+For the Solov'ev family with toroidal field $I/R$ and toroidal mode number $\nu$, the common factor of the
+obstruction minors is $I^2(I^2-I_*^2)\,\nu^2(\nu^2+1)^2$ modulo one prime, with $I_*$ the value at which
+$\B\cdot\nabla B=0$ at the base point; at $I=I_*$ the extra kernel is truncation freedom only (exact). So the
+rank drops only for zero parallel current, for the axisymmetric and rigid-motion modes, and at turning points of
+$B$ along the line. This is the per-mode computation that P1 listed as its next step.
+\end{description}
+
+\subsection{The surface-free test on classes not attempted before}\label{sec:screen}
+All numerical, float64, \path{swarm/ORCH/}. The measure is
+$\nu=\nabla F\cdot(\nabla G\times\nabla H)/(|\nabla F||\nabla G||\nabla H|)$ at sample points.
+Controls (\path{screen.py}): $\nu\le10^{-15}$ on an axisymmetric vacuum field, a Solov'ev equilibrium and the
+twisted pinch; $0.1$ to $0.4$ on two vacuum fields without symmetry and on an ABC field.
+\begin{description}[style=nextline, leftmargin=1.5em, itemsep=3pt]
+\item[Beltrami fields with four to seven wave pairs (\path{screen_ff.py}).]
+Tetrahedral directions (4 pairs), cube face diagonals (6), icosahedral axes (6), cube axes with body diagonals
+(7); moduli between 0.4 and 2.5, all phases free up to translations. Random members have rms $\nu$ between 0.26
+and 0.36. Least squares from 40 starts per set lowers it to 0.26, 0.05, 0.23 and 0.18; the same fields give 0.30,
+0.09, 0.33 and 0.29 on independent points. No member passes. Larger sets and $\lambda$ depending on $B$ were not
+tried.
+\item[Vacuum fields in a solid torus (\path{screen_vac.py}).]
+Potential $\varphi+\sum_kc_kh_k$ with $h_k$ the interior toroidal harmonics about the ring $R=1$ (the
+R-separable potentials), each realised by point charges on a coordinate torus, so that every member is exactly
+harmonic (it differs from the true harmonic by $10^{-7}$); region: the coordinate torus of minor radius 0.28;
+amplitudes in units of $|\nabla\varphi|$. Single harmonics with poloidal number up to 3, toroidal number 1 to 4
+and amplitude 0.03, 0.1, 0.3: rms $\nu$ between $7\times10^{-3}$ and 0.5, never below 0.4 times the Killing
+defect; the smallest values belong to the two harmonics that are nearly a rigid displacement of $\nabla\varphi$.
+Least squares of $\nu$ over the Killing defect in all coefficients (35 and 63 of them; 36 and 24 starts at three
+amplitudes): the best fields have rms $\nu$ of 0.008 to 0.1 on the fitted points and 0.03 to 0.24 on independent
+points, at Killing defect 0.3 to 0.6. No member passes.
+\item[Linearised test at axisymmetric vacuum seeds (\path{screen_lin.py}).]
+Which harmonic perturbations keep the determinant zero to first order? In a ball, seeds $z+0.3A$ and
+$\varphi+0.4A$ with $A=z^3-\tfrac32zR^2$, perturbations: all harmonic polynomials of degree at most $K$ plus the
+rigid motions, the helical direction $\varphi\,\partial_z\chi_0$ and $\varphi$. For $K=6,8,10$ the kernel is exactly
+the symmetric directions (dimension $K+5$ and $K+6$; the next singular value is $10^6$ to $10^9$ times larger).
+The smallest non-zero responses fall with $K$, however: $1.9\times10^{-5}$, $1.7\times10^{-6}$,
+$4.4\times10^{-7}$ against a largest of 6, 17, 40 at the first seed, which is purely poloidal (the class with
+the known extra local deformation), and $1.2\times10^{-3}$, $6\times10^{-4}$, $3.5\times10^{-4}$ against 130,
+370, 830 at the second. This is what approximation of solutions that are not polynomials would look like. In a solid torus (seed $\varphi$ plus two axisymmetric toroidal harmonics, axisymmetric to
+$10^{-7}$ only; perturbations with toroidal number 1 to 3 and poloidal number up to 6) the four rigid motions
+respond at $10^{-7}$, one further pair at $3\times10^{-6}$ ($4\times10^{-6}$ and $6\times10^{-5}$ at poloidal
+numbers 4 and 2), all others above $2\times10^{-5}$, against a largest of 2. So the lowest determinant is rigid
+at linear order within polynomials, but in the torus one non-symmetric pair is nearly null. Whether that pair is an
+exact solution of the linearised test, and whether the next determinant (with $\B\cdot\nabla H$ in place of $H$)
+removes it, is not settled.
+\end{description}
+A first vacuum run normalised the determinant globally and returned values of $10^{-7}$ at Killing defect $0.3$.
+That was an artefact: the determinant scales like $B^9$, the strength varied by a factor 20 over the region, and
+the measure was dominated by a few points. Normalise point by point and check on independent points.
+
+\subsection{Leads from the two searches together}\label{sec:leads2}
+Towards a proof:
+\begin{enumerate}[itemsep=2pt]
+\item \emph{Local rigidity at every symmetric seed.} If A09's factorisation is an identity in the jet of the
+      symmetric background, Theorem A holds at every point of every symmetric equilibrium with $C\ne0$ and
+      $\B\cdot\nabla B\ne0$. Then the set where a $C^9$ quasisymmetric equilibrium with $C\ne0$ is symmetric is
+      open and closed: no gluing of a symmetric to a non-symmetric part and no branching from the symmetric
+      family, without analyticity. First step: the two-parameter common factor at several primes and base points.
+\item \emph{A vacuum theorem from the surface-free test.} One unknown harmonic function, no flux label, and
+      vacuum fields are analytic, so a local statement is global. Vacuum is the class $\nabla p=0$ that Theorem A
+      leaves out. The linearised test above is a first step and shows that the lowest determinant alone may not
+      suffice; next the higher determinants, exact arithmetic, and the solution variety of harmonic jets of
+      order 12 (168 unknowns) away from symmetric seeds.
+\item \emph{The near-axis obstruction as a quadratic form.} The fourth-order floor is $0.10\,\epsilon^2$
+      (Section~\ref{sec:swarm}). Second-order perturbation theory in the non-circularity gives it in closed form
+      as a function of the axisymmetric base state, which turns the Garren--Boozer count into a statement for
+      nearly circular axes and shows whether the form can vanish for special base states.
+\item \emph{An integral identity on a flux torus.} The two flat-metric lemmas are special cases; the local
+      obstruction appears only at order 8, so a pointwise identity is unlikely, but one integrated over both angles
+      may exist. A computer search for multipliers (sum of squares) is possible in the normal form. Speculative.
+\end{enumerate}
+Towards an example:
+\begin{enumerate}[itemsep=2pt, resume]
+\item \emph{Far from symmetry: make the optimised vacuum fields exact, or measure why not.} Neither search used a
+      general representation far from the symmetric solutions. Represent the potential by sources outside the
+      region (every iterate is an exact vacuum field), start from the precise QA and QH configurations of
+      Section~\ref{sec:numerics}, and minimise the surface-free test over a volume. The quantity of interest is
+      the floor against the number of sources and the minor radius: geometric decay points to a solution, a floor
+      scaling with a power of the minor radius is the Garren--Boozer obstruction measured far from symmetry.
+\item \emph{Closed field lines around a regular axis, weakest definition.} The only exact non-symmetric weakly
+      quasisymmetric fields known (twisted pinch) have closed lines, and the rank count for the weakest form at a
+      closed-line seed was left inconclusive (C3; an excess of 6 to 9). Both searches exclude closed poloidal lines
+      around a zero-field axis, not closed toroidal lines with $B$ varying along them, which survive first order
+      near the axis (C1). First steps: the exact count at that seed, and the near-axis expansion in the weak form
+      to third order. A04's criterion (all moments $\oint B^{2m}\,d\theta$ equal on the lines of a surface) is a
+      cheap acceptance test. Such a field satisfies the triple-product definition but not the Boozer one.
+\item \emph{The chart $(p,\,B^2,\,|\nabla p|^2)$.} By C6's first lemma a non-symmetric quasisymmetric equilibrium
+      on tori has these three functions independent on an open set. In this chart the symmetric solutions are
+      absent, so a jet search needs no deflation and cannot slide to a symmetric solution, and the flatness
+      equations for the inverse metric have no gauge freedom left. This is aimed at the main open case
+      ($\det O_2=0$).
+\item \emph{A shell first.} All axis results use regularity on the axis. Bending the twisted pinch on a shell that
+      excludes the axis has not been tried; a solution would still need a core and would be weakly quasisymmetric
+      only.
+\end{enumerate}
+The remaining freedom at flat or rank-zero cores lies in the zero-parallel-current class, which is not pursued.
 
 \section{Files}
 \begin{center}
@@ -455,5 +625,8 @@ toroidal mode\\
 \end{center}
 All scripts are in \texttt{src/} and run with the Python of \texttt{.venv} (JAX, SymPy), except
 \texttt{desc\_baseline.py}, which needs the one of \texttt{.venv-desc} (DESC).
+The surface-free test and its runs are in \path{swarm/ORCH/}: \texttt{screen.py} (test and controls),
+\texttt{screen\_ff.py}, \texttt{screen\_vac.py}, \texttt{screen\_lin.py}, \texttt{screen\_lin\_tor.py}, run with
+\texttt{swarm/sw run ORCH}.
 
 \end{document}
