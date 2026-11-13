@@ -259,3 +259,10 @@ ONE-SURFACE SYSTEM (necessary on each flux surface): x(s,t) with E = E(t), F = c
 ## 12:52 (11-13) update
 - Class I, weakest level 3 (C, D, Jacobian per line), 3-jets, p' != 0, isodynamic deflation, harmonics forced
   nonzero at the base point: {1,3}: 0/80; {2,3}: 0/80; {1,2,3}: 0/40 (+40 running). Files j3v2_c1_h*_n3_lev3_*.txt.
+
+## 13:00 (11-13) update
+- Class I {1,2,3} level 3: 0/80 in total (queue4 finished).
+- Polynomial fields: first deflated run was invalid (bug: per-column normalisation of the Killing Gram matrix
+  turns a zero column into unit noise, so the deflation never fired; d=2: 32/150 converged, all Killing with
+  defect 1e-14, 0 non-Killing). Fixed (global scale). Rerunning: queue7.sh -> poly_d{2,3}_defl.txt, then
+  poly_d2_nodefl.txt (baseline), class II K=4 weak, class I {1,4}, {3,4}, poly d=4.

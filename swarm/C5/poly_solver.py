@@ -65,7 +65,7 @@ class Poly:
                 Bf = lambda y: self.B(th, y); d = jax.jacfwd(Bf)(x); b = Bf(x)
                 cols = [d @ e for e in jnp.eye(3)] + [d @ jnp.cross(e, x) - jnp.cross(e, b) for e in jnp.eye(3)]
                 return jnp.stack(cols, axis=1)
-            A = jax.vmap(rows)(K).reshape(-1, 6); A = A / (jnp.linalg.norm(A, axis=0, keepdims=True) + 1e-300)
+            A = jax.vmap(rows)(K).reshape(-1, 6); A = A / (jnp.linalg.norm(A) / jnp.sqrt(6.0) + 1e-300)   # global scale: per-column scaling turns a zero column into noise
             ev = jnp.linalg.eigvalsh(A.T @ A)
             r = r * (1.0 + self.defl ** 2 / (ev[0] + 1e-30))
         if self.isodefl > 0.0:   # deflate isodynamic fields: grad p x grad B^2 = 0
