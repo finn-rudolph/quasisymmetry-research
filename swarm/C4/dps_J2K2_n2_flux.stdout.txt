@@ -1,0 +1,5 @@
+variant flux superset 12 subsets 799 grid 14 14
+0 ((0, 1), (0, 2), (1, -2)) best=1.0e+00 conv=0 nonK=0  t=4s
+20 ((0, 1), (1, -1), (2, 1)) best=1.0e+00 conv=0 nonK=0  t=51s
+40 ((0, 2), (1, -1), (1, 0)) best=1.0e+00 conv=0 nonK=0  t=93s
+60 ((1, -2), (1, -1), (2, -1)) best=1.0e+00 conv=0 nonK=0  t=141s
