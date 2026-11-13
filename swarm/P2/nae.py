@@ -260,11 +260,12 @@ def initial_guess(prob, rc, zs, etabar=1.0, iota=0.3):
     d2 = dFm @ c1 + np.cross(zh, Fm @ c1)
     t = d1 / np.linalg.norm(d1, axis=1)[:, None]
     nn = d2 - np.sum(d2 * t, 1)[:, None] * t
+    kap = np.linalg.norm(nn, axis=1) / np.sum(d1 ** 2, axis=1)
     nn = nn / np.linalg.norm(nn, axis=1)[:, None]
     bb = np.cross(t, nn)
-    if prob.N >= 1:
-        cn = np.linalg.lstsq(Fm, nn, rcond=None)[0]
-        cb = np.linalg.lstsq(Fm, bb, rcond=None)[0]
+    if prob.N >= 1:                                 # exact first-order solution with sigma = 0
+        cn = np.linalg.lstsq(Fm, nn * (etabar / kap)[:, None], rcond=None)[0]
+        cb = np.linalg.lstsq(Fm, bb * (kap / etabar)[:, None], rcond=None)[0]
         p['x'][1] = jnp.array(np.stack([cn, cb], 0))
         B1 = np.zeros((2, prob.K)); B1[0, 0] = etabar
         p['B'][0] = jnp.array(B1)
@@ -273,3 +274,36 @@ def initial_guess(prob, rc, zs, etabar=1.0, iota=0.3):
     io = np.zeros(p['iota'].shape); io[0] = iota
     p['iota'] = jnp.array(io)
     return p
+
+
+def gn_solve(prob, p0, maxit=80, rcond=1e-11, tol=1e-13, verbose=False, mu0=1e-2):
+    """Levenberg-Marquardt through the SVD of the Jacobian (minimum-norm steps, rank-deficiency safe).
+    Step: dz = -V diag(s/(s^2+mu s0^2)) U^T r on singular values above rcond*s0."""
+    z = prob.pack(p0)
+    f = jax.jit(lambda zz: prob.residual(prob.unpack(zz)))
+    Jf = jax.jit(jax.jacfwd(lambda zz: prob.residual(prob.unpack(zz))))
+    r = np.array(f(z)); nr = np.linalg.norm(r)
+    hist = [nr]; mu = mu0
+    for it in range(maxit):
+        J = np.array(Jf(z))
+        U, s, Vt = np.linalg.svd(J, full_matrices=False)
+        keep = s > rcond * s[0]
+        g = U.T @ r
+        ok = False
+        for _ in range(30):
+            dz = -Vt.T @ np.where(keep, s * g / (s ** 2 + mu * s[0] ** 2), 0.0)
+            r2 = np.array(f(z + dz)); n2 = np.linalg.norm(r2)
+            if np.isfinite(n2) and n2 < nr:
+                ok = True
+                break
+            mu = max(mu, 1e-14) * 4.0
+        if not ok:
+            break
+        z, r, nr = z + dz, r2, n2
+        hist.append(nr)
+        if verbose:
+            print("  it %d |r| %.3e step %.2e mu %.1e rank %d/%d" % (it, nr, np.linalg.norm(dz), mu, keep.sum(), len(s)), flush=True)
+        mu = mu / 6.0 if mu > 1e-13 else 0.0
+        if nr < tol:
+            break
+    return prob.unpack(z), nr, hist
