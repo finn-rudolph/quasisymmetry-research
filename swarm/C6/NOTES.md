@@ -80,3 +80,34 @@ Constraints to keep: |x_t|² = b (automatic, flow is inextensible), unit Jacobia
   ⇒ b_t = 0 (excluded); so α = k₂(ψ)s + a₀: pure relabelling ⇒ Killing.
 - Open: local version for C ≠ 0 (would need the constraint Q from tt+st evolution; brute force is heavy).
 - Open: general case U_s ≠ 0 (P1's s-tower). Branch B (β_s = 0, [u, ∇ψ/|∇ψ|²] = 0) not analysed.
+
+## R6 (23:25) — J·B = 0: explicit first hidden constraint Q; the problem is 2D on each flux surface
+For C = D = 0 the tt-component of the II-evolution equation contains no ψ-derivative of the unknowns
+(II_tt = (√(Ub)/2) n(ψ,t) is a profile function), so it is a constraint on every flux surface
+(`check_Q_C0.py`, symbolic):
+
+    Q:  n_ψ − βn_t − 2β_t n + n(n−P)/b + n α_s − n l/(2U) = (3/2) U α_t² + (2/√(Ub)) D_tD_t (Ub)^{-1/2}
+
+(β = W/b, n = 2P + b_ψ − βb_t, P = p'(ψ), D_tD_t f = f_tt − (b_t/2b) f_t). Together with
+    Gauss:      l n − U²α_t² = 4K_G,   K_G = −U_tt/(2Ub) + b_tU_t/(4Ub²) + U_t²/(4U²b)
+    Codazzi 2:  (U²α_t)_t = ½ n U_s                      (da Rios curvature law of the binormal flow)
+    Codazzi 1:  l_t + (b_t/2b) l − (Uα_t)_s − n U_t/(2b) = 0
+this is 4 PDEs in (s,t) for the 3 unknowns U = |u|², α (shift along u), l (↔ U_ψ), with coefficient
+functions of t only (b, β, n, n_ψ). Eliminating l by Gauss: 3 PDEs for (U, α). So for zero parallel current
+the whole QS problem is already overdetermined on a single flux surface, in two variables, with
+s-independent coefficients (so ∂_s(U,α) solves the linearisation, P1's principle, and Fourier in s applies
+to the linearisation about any symmetric surface). Q + Codazzi 2 alone are the intrinsic (curvature,
+torsion) dynamics of one field line (3rd order in t, mKdV/NLS-like); Codazzi 1 ∘ Gauss is the coupling to
+the neighbouring lines.
+Suggested next step (not done, budget): Cartan–Kuranishi / rank computation on this 2D system (cheap: two
+independent variables), or Fourier-mode ODE analysis on the torus as in Lemma 2.
+For C ≠ 0 the analogous Q needs elimination of β_ψ between the tt and st evolution equations (not done).
+
+## Summary of C6 status at 23:25
+- LEMMA 1 normal form (verified, refereed by P2). LEMMA 2 (tori, any C): U_s = 0 ⇒ Killing. LEMMA 2b (local,
+  J·B = 0): U_s = 0 ⇒ Killing. Structure: binormal-type flow x_s = u with profile coefficients; explicit II
+  formulas; evolution identity; explicit Q for J·B = 0.
+- No candidate solution. Every s-dependent branch examined is dead; the general case U_s ≠ 0 is open here
+  (P1 has exact local rigidity near generic Solov'ev seeds).
+- Untouched ideas: Branch B (β_s = 0 ⟺ [u, ∇ψ/|∇ψ|²] = 0); local Branch A for C ≠ 0; 2D analysis of the
+  J·B = 0 surface system above; s-averaged metric ḡ (u Killing for ḡ, det ḡ ≥ 1) as a source of inequalities.
