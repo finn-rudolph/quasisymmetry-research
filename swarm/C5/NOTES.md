@@ -67,3 +67,24 @@ ONE-SURFACE SYSTEM (necessary on each flux surface): x(s,t) with E = E(t), F = c
 - K=1 with pinorm=1: 5/6 Killing, 1 non-Killing with Evar_t~0, planar~0: the isodynamic sheared-pinch
   family of the report (known exception), as expected.
 - Running: class I K=2 n=3, 40 starts each for pinorm=+1 and -1 -> j3_c1_K2_n3_pi+1.txt, ...pi-1.txt.
+
+## 23:28 update (after second restart)
+- Class I, K=2 (u-orbits closed, x = c_0 + Re(c_1 e^{is}) + Re(c_2 e^{2is}), both harmonics nonzero at the base
+  point, so Killing excluded), 3D jets n=3, STRONG form (F = chat(r), W = W(r,t)), p' != 0 normalised (pinorm +-1):
+  * without isodynamic deflation (`j3_c1_K2_n3_pi+-1.txt`): 13/80 starts converge, all 13 isodynamic and planar
+    (Evar_t <= 1e-7): the ruled / sheared-pinch junk (B along straight rulings; see hand analysis below).
+  * with isodynamic deflation 0.05 (`..._iso.txt`): 0/120 converge (best residual 2.7e-5).
+  => no non-Killing, non-isodynamic 3-jet in this class (numerical, LM, 200 starts).
+- Hand analysis, K=2 one-surface, branch "top harmonic isotropic, c_2 = g(t) N0, g' != 0": c_1 = a N0 + b n0,
+  then b' (b' - g' b/g) = 0; b = kappa g gives all coefficients affine in z_0(t) => ruled surface, E const =>
+  isodynamic junk; b' = 0 gives Killing double cover, ruled junk, or the planar vacuum junk. Other branches
+  (g' = 0; c_2.c_2 != 0) not done by hand; covered by the numerics above.
+- jets3d options added: Killing deflation (`defl`), isodynamic deflation (`isodefl`).
+- poly_solver: same deflations added; bulk runs still to do.
+- C1's caveat (22:42): with closed lines C and D may vary per line (weak QS). Class II already has a weak flag;
+  class I weak variant (F = F(r,s), W = W0(r,t) + W1(r,s)) to be added and run.
+
+## Next (in order)
+1. class I weak variant K=2; class I strong K=3.
+2. class II (finite Fourier along B) K=2 with Killing deflation, strong and weak.
+3. polynomial fields d=2,3,4 with deflation.
