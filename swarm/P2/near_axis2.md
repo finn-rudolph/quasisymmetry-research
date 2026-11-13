@@ -85,5 +85,24 @@ genuinely, through third order to the accuracy that the free constants allow at 
 order at the level 2e-4 (eps = 0.05). Local minimum of a least-squares problem on one branch, one amplitude:
 a numerical claim, not a proof, and it does not exclude other branches.
 
-Not done (jobs queued, see NOTES): scaling of the fourth-order floor with eps (expected: a power law, about
-eps^2..4), nf = 7, and the converged fifth-order value.
+Amplitude scaling of the fourth-order floor (added by the orchestrator on 13 Nov from the runs the second P2
+instance left queued; `obs7_N5_nf4_f05.txt`, `obs7_N5_nf4_f2.txt`, `resmodes2.py`). The non-axisymmetric
+coefficients of the converged nf = 4 point were scaled by f = 0.5 and f = 2 and the least squares restarted:
+
+    eps (frozen axis mode)   min residual P_5, nf = 4            iota0     rms in harmonic j = 0, 1, 2, 3, 4
+    0.025                    6.20e-5 (flat: 6.211, 6.204, 6.196)  0.2253    5e-7 5e-6 6e-5 2e-5 5e-6
+    0.05                     2.556e-4 (converged)                 0.2532    1e-6 4e-5 2e-4 1e-4 3e-5
+    0.1                      <= 1.017e-3 (240 evals, falling 2 %  0.3609    5e-5 3e-4 7e-4 5e-4 3e-4
+                             per 40 evals)
+
+The residual grows by 4.1 and 4.0 per doubling of eps: floor = 0.10 eps^2 over a factor 4 in amplitude, sitting
+in harmonic j = 2 at all three amplitudes. iota0 = 0.216 + 14.6 eps^2 within 0.001, so the three points lie on
+one smooth family, which extrapolates to iota0 = 0.216 at eps = 0. Both tests set in the notes
+before the runs (stable from nf = 4 to 5; a power law in eps) are passed, with exponent 2, not the 4 guessed
+there: the constants do not reach harmonic 2. Reading: along this family the fourth-order equations can be
+satisfied to first order in the non-circularity of the axis and fail at second order. Still numerical, one family, nfp = 2;
+the eps = 0.1 value is an upper bound.
+
+Fifth order (P_6, nf = 3) did not converge: eps = 0.05 gives 4.0e-3 after 400 evaluations and eps = 0.1 gives
+8.7e-3 after 240, both still falling by several per cent per 40 evaluations (`obs7_N6_nf3.txt`,
+`obs7_N6_nf3_f2.txt`). No conclusion. nf = 7 at fourth order was not run.
