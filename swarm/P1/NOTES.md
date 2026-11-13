@@ -464,3 +464,17 @@ isodynamic at second order (beta_2 = 2 P2 is a flux function).  (iii) Helical tw
 (sigma = -kappa r^2/2) violates (ii): the helical family is not in the finite-C sector (C -> infinity at the pinch).
 Evidence: (i) and the equation: proved (hand + symbolic); (ii): "generic f" is used for the list of u0-invariant
 solutions, not proved.
+
+## Next steps for a successor (after the second instance)
+ 1. Class (c), nonlinear ("Theorem C"): prove the structural rank bound of R24 (ii) for the top three degree blocks of
+    the extended operator (weighted principal symbol with the extra unknown Lambda(psi,s)); then the orbit-dimension
+    argument gives E_s = 0, Lambda_ss = 0 near the seeds and Theorem A finishes. Needs ext_lin rebuilt without bgrel.
+ 2. Class (b): extract O_2 (R25) per Fourier mode e^{ks} at a symmetric background (2D jets in (psi,t)); det O_2 is
+    independent of k; try to factor it into obvious non-vanishing quantities (would make every non-isodynamic
+    symmetric equilibrium with C != 0 a certified seed). Then study {det O_2 = 0} at non-symmetric jets.
+ 3. Theta-pinch, local pieces: decide the 2D equation of R35/R36 with c1 != 0 (symbolic prolongation in two
+    variables; unknowns sigma and one-variable functions H, G0, C0). A solution would be a second-order local
+    non-symmetric, non-isodynamic deformation; none is expected for generic f.
+ 4. Make R21/R27/R33 exact (mod p): needs a mod-p version of the Cartesian jet system (serp.py has the series algebra).
+ 5. Regular axis: P2's 4th-order near-axis count is the natural place for a global statement; Theorem A cannot see
+    the axis (adapted coordinates are singular there, and the blow-up limit at the axis is isodynamic, i.e. in Z).
