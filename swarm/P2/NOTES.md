@@ -25,11 +25,22 @@ Sync at least every 10 minutes from now on.
   solutions with residual -> 1e-10 (weak). QH case (`val2.py qh 8`) not run yet.
 - `run_tower.py` (free axis, QS): unconstrained solves of P_2, P_3 crawl towards axisymmetry (residual 1e-9
   at non-axisymmetry 4e-3, then 5e-10 at 2e-4), like the jet searches in the report.
-- `obstruction.py`: F_N(eps; nf) = min residual of P_N with one axis Fourier coefficient frozen at eps.
-  First numbers (nfp 3, eps 0.03, NOT converged, 80 iterations each, file `obs_nfp3_e03.txt`):
-  N=2: 2.8e-5 (nf 3), 1.1e-8 (nf 5): exponential decay, so non-axisymmetric P_2 solutions exist, as
-  Garren-Boozer/Landreman-Sengupta count. N=3: 4.5e-6 (nf 3), 2.9e-7 (nf 5). N=4: 5.4e-5 (nf 3). Need
-  converged minima and larger nf before any conclusion.
+- `obstruction.py` / `obs2.py`: F_N(eps; nf) = min residual of P_N with one axis Fourier coefficient frozen
+  at eps (cos(nfp phi) mode, radial component, rotating frame), free axis otherwise.
+  nfp 3, eps 0.03, 80 iterations each, not fully converged (`obs_nfp3_e03.txt`), nf = 3, 5, 7:
+    N=2: 2.8e-5, 1.1e-8, 6.0e-12   (clean exponential decay: non-axisymmetric P_2 solutions exist)
+    N=3: 4.5e-6, 2.9e-7, 1.5e-8    (decays by ~17 per two modes; floor not reached, if any)
+    N=4: 5.4e-5, 3.0e-6, 5.7e-7    (decay slowing: 18, then 5)
+  nfp 2, eps 0.1 (`obs_nfp2_e10.txt`, 150 its, running): N=2 nf=3: 1.5e-6; N=3 nf=3: 1.1e-5.
+  Caveat (C5 warning): p'(0) is free and drifts small in P_2 (1e-3); rerun with p'(0) frozen (7th argument).
+- Heuristic count (free functions of phi minus QS conditions, cumulative): order 0: +1, order 1: +2,
+  order 2: +1, order 3: -1, order 4: -4 (free: boundary harmonics m=1 | m=0,2 | m=n+1; conditions: n+1 per
+  order). Matches Garren-Boozer. So P_2 should have a 1-function family and P_3 should be overdetermined by
+  one function; the numerics must show a floor in F_3 if this is right. Not yet seen: open.
+- On the axis: S = 0 there iff kappa and sigma are constant (then tau const from the sigma equation), i.e.
+  S|axis = 0 iff the axis is a helix with a constant ellipse in the Frenet frame (closed: circle). Proof:
+  normal block of grad u on the axis is l' tau J + M' M^-1 with M = [[eta/kappa, 0],[sigma kappa/eta,
+  kappa/eta]], symmetric part zero iff M^T M constant.
 
 ## Ideas not yet pursued
 - Trigonometric-orbit lemma: if x(psi,s,t) is a trigonometric polynomial of degree K in the symmetry angle s,

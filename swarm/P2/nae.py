@@ -68,7 +68,9 @@ class NAE:
         if self.fix_axis:
             m['x'][0][:] = 0.0
         for key, val in self.fix.items():          # e.g. {'I': 0} fixes all of I; {('B',0): 0} fixes B_1
-            if isinstance(key, tuple) and len(key) == 3:   # single entry: ('x', 0, (0, 1, 0))
+            if isinstance(key, tuple) and len(key) == 3 and key[1] is None:   # ('pp', None, 0)
+                m[key[0]][key[2]] = 0.0
+            elif isinstance(key, tuple) and len(key) == 3:   # single entry: ('x', 0, (0, 1, 0))
                 m[key[0]][key[1]][key[2]] = 0.0
             elif isinstance(key, tuple):
                 m[key[0]][key[1]][:] = 0.0
