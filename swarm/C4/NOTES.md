@@ -63,9 +63,27 @@ under two Killing fields xi, zeta with zeta perp b0: b0 = b0(r) (rotation+transl
 Not toroidal: field lines are helices/spirals/planar translates; flux surfaces are graphs or helicoids.
 Force balance: P1' has (J x B) x grad psi = -k^2 Gam''(Gam',1,0): needs Gam''=0, straight lines. Dead for MHS.
 
-## Result R3 (numerical, in progress; lin_strongqs.py): linearised strong QS at P1' vs Killing control.
-N=7: Killing control has second differences 2 (two functions of two variables, as expected: psi(R,Z), C(R,Z)).
-P1' at N=7 not converged in N (first differences 10,12,12,11,9); rerun at N=9..11.
+## Result R3 (numerical; lin_strongqs.py, outputs lin_strongqs_N10.txt): linearised strong QS (unknowns dB, du)
+Killing axisymmetric control, N=10: d(K) = K^2+4K+9 for K=2..8 (21,30,41,54,69,86,105): two functions of two
+variables (psi(R,Z), C(R,Z)), clean.
+P1' generic, N=10: d(K) = 6,16,28,36,39,43,49,57,65; low-K values still falling with N (N=7 gave 40,51,60 at
+K=3,4,5), first differences 3,4 at K=3..5: looks like a few functions of ONE variable, i.e. the non-Killing
+family P1' is a thin exceptional component, not part of a two-variable family. N=13 ran out of memory (jacfwd);
+rerun chunked at N=12.
+
+## Dead end D3 (by hand + symbolic): Killing shear applied to MHS seeds.
+Psi = exp(k zeta) preserves (mu, B0, B0^flat), hence force balance, so a xi-symmetric MHS seed with b0 perp zeta,
+B0.grad k = 0 would give non-Killing QS-MHS. But the seed must be B0 = B3 b0(r) (or b0(x)) and:
+ zeta = zhat, xi = rotation: B0 = alpha(z)(e_r/r + gamma(r) e_theta): J x B has a grad chi component unless
+   Lap chi = 0 and |grad chi| = fn(z): no.   Toroidal-field seeds B_theta(r,z) e_theta: shear Z0(r) is axisymmetric.
+ zeta = rotation, xi = zhat or helical: B0 = beta(theta)(e_r + Lam'(r) zhat)/r, MHS only if vacuum (A'' = 0).
+ two translations (P1'): (J x B) x grad psi = -k^2 Gam''(Gam',1,0) != 0 unless straight lines.
+So no non-Killing QS-MHS from Killing shears; locally the only known non-Killing QS-MHS remains the isodynamic pinch.
+
+## Lemma L6 (closed orbits => strong QS, also for C = 0)
+If the u-orbits are closed with period T(p), u~ = T u has flow Phi_1 = id, and L_{u~} B^flat = [(C T)' - D T] dp;
+integrating Phi_s^* over one period gives (C T)' = D T. So for toroidal QS (u-orbits closed) the rescaled field is
+always strong: a CIRCLE ACTION preserving volume, B and B^flat. In particular C = 0 forces D = 0 (J.B = 0).
 
 ## Next
 - Certify R1 in exact arithmetic (rational seed, sympy/modular rank).

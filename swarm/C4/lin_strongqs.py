@@ -105,6 +105,8 @@ if __name__ == "__main__":
     x0 = (0.31, 0.47, 0.23)
     B, u = base_P1(A, x0, [1.0, 0.6, 0.3, -0.2], [0.0, 0.4, 0.7, -0.3, 0.2], [0.0, 0.5, 0.8, 0.25, -0.15])
     count(A, B, u, "P1' generic (k, f, Gam cubic/quartic)")
+    if len(sys.argv) > 2 and sys.argv[2] == "p1only":
+        sys.exit(0)
     B, u = base_axi(A, (1.05, 0.31, 0.17), {(1, 0): 0.7, (2, 0): -0.3, (0, 2): 0.9, (1, 1): 0.2, (1, 2): -0.4, (0, 3): 0.15},
                     {(0, 0): 1.3, (1, 0): 0.4, (0, 1): -0.6, (0, 2): 0.25, (1, 1): 0.3})
     count(A, B, u, "Killing axisymmetric generic (control: 2 functions of 2 variables)")
