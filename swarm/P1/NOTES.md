@@ -83,3 +83,19 @@ prime p is rigorous over Q (rank over Q >= rank mod p). There is no gauge kernel
 (s -> s + alpha(psi) changes w by -C alpha'; t -> t + beta(psi) changes b).
 Plan: (a) exact seed series in adapted coordinates from a Solov'ev equilibrium (flow of B in power series,
 arithmetic mod p); (b) linearised Ricci operator from ricci_kk.pkl; (c) rank of M_N mod p.
+
+## R8. RESULT (23:10): exact kernel computation at Solov'ev seeds (serp.py, seed.py, linop_build.py,
+## rigid_rank.py, kernel_proj.py; arithmetic mod p = 67108859, rigorous for full-rank claims)
+- seed.py builds the adapted-coordinate jets of a Solov'ev equilibrium exactly (flow of B in power series);
+  the six symbolic Ricci numerators vanish identically on it (exact check of normal form + Ricci code).
+- M_N = linearised flatness operator on v = (dE, dF), delta(b,w,C,p') = 0, Taylor degree <= N.
+  Generic seeds A, C, D (c2 != 0, C != 0, b_t != 0): dim of the projection of ker M_N to K-jets:
+    N=4: [2,6,7,7,12]   N=5: [2,2,2,2,2,7]   N>=6 (checked to 9 for A): 0 for all K <= N-1, 5 at K = N.
+  So the (N-1)-jet of any kernel element vanishes for N >= 6; the 5 remaining dimensions are the kernel of the
+  principal symbol at top degree (characteristic covectors: xi || grad_perp P, and the isotropic pair
+  e1 +- i e2 with multiplicity 2; hand computation gives dim g_N = 5 for every background with curvature != 0).
+- Control seed B (c2 = c4 = 0: Psi = Psi(R), cylindrical, isodynamic): kernel grows with N (not rigid), as it must.
+- Consequence (Theorem A, to be written in theoremA.md): every QS-MHS solution whose 8-jet (adapted coords,
+  normalised label) at some point is close to that of seed A/C/D has d_s(E,F) = 0 near that point: u Killing.
+  Openness needs the symbol rank to be locally constant: dim g_N <= 5 nearby by semicontinuity, >= 5 by the
+  structural computation (to be double-checked at random principal data).
