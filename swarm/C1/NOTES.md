@@ -1,6 +1,6 @@
 # C1 notes (zero-field axis, closed poloidal field lines)
 
-Status (11-12 23:30, after 2nd restart): near-axis expansion done to order 4: generic elliptical zero-field axis + weak QS forces
+Status (11-12 23:50): near-axis expansion done to order 4: generic elliptical zero-field axis + weak QS forces
 circular axis and axisymmetric series. Checking loopholes (circular cross-section, resonances).
 
 ## Framework (closed-line flux coordinates; generalises GLT's B = X_theta)
@@ -110,6 +110,26 @@ E = |X_theta|^2, g_ij = X_i.X_j, Jac = det(X_rho,X_theta,X_zeta).
    power-law (r^s P(theta), any real s: same algebra as the kernel lemma) nor WKB-flat (exp(-1/r) P) solutions
    exist at leading order. Not a proof.
 
+9. FLAT DEVIATIONS, linear level (by hand). Linearise the (W) system about an axisymmetric purely poloidal solution
+   X0 = R_zeta x0(r,theta), deformation R_zeta xi(r,theta) e^{i n zeta}, n != 0:
+     (L1) x0_th . xi_pol,th = 0            (L4) d_th(xi_pol,r . x0_th + x0_r . xi_pol,th) = 0
+     (L2) d_th[R0^2 d_th(xi_phi/R0) + i n x0_th . xi_pol] = 0      (L3) d_th(delta Jac) = 0.
+   (L1): xi_pol,th = f N, N = Rot x0_th. (L4) and d_r(L1) give xi_pol,r . x0_th and xi_pol,r . x0_thth in terms of
+   (f, f_th, a(r)); x0_th, x0_thth are independent (convex loops), so xi_pol,r is algebraic in (f, f_th, a).
+   Then xi_r,th = xi_th,r splits into an evolution equation for f_r and a second-order ODE in theta at fixed r:
+   the in-plane problem is of finite type (finitely many functions of r, ODE in r with a regular singular point at
+   r = 0), so flat solutions have f = a = 0, xi_pol = 0, and (L2),(L3) leave only xi = g(r) R0 e_phi e^{i n zeta},
+   the reparametrisation of zeta. So there are no flat (W)-deformations at the linear level. The nonlinear
+   statement needs the same finite-type structure for the full system: not done. For the ergodic class (C != 0 off
+   the axis) P1's Theorem A (local nonlinear rigidity near generic seeds, C^9) should close the smooth case.
+10. For C3 (regular axis, all lines closed toroidally, symmetry transverse; coordinates of Section 0 of
+   zero_axis_rigidity.md with theta along the lines, zeta the poloidal label, X = r0(theta) + r(a cos zeta + b sin zeta)):
+   order r of Q2: sigma a_t = c_a, sigma b_t = c_b (sigma = |r0'| = B0/lam0); order r^0 of Q4: E_1 = 0, i.e.
+   kappa.a_perp = -c_a sigma'/sigma^3, kappa.b_perp = -c_b sigma'/sigma^3. Boozer form (B) needs g_{theta zeta}/Jac
+   independent of zeta, so c_a = c_b = 0 and kappa = 0: dead (the usual "no quasi-poloidal symmetry on the axis").
+   The weak form (W) survives first order with curvature proportional to dB0/dl (inflection points at the extrema of
+   B0, as in quasi-isodynamic designs). Hand count at higher order suggests overdetermination from order 2-3.
+
 ## Dead ends
 - Purely poloidal B (B_phi = 0) in meridional planes with scaling family B0(x/mu(phi)): needs total pressure
   Q = p + B^2/2 homogeneous of degree 0 in (R,Z); virial d^2(|x|^2/2)/dt^2 = B^2 + x.grad Q > 0 forbids closed
@@ -117,13 +137,7 @@ E = |X_theta|^2, g_ij = X_i.X_j, Jac = det(X_rho,X_theta,X_zeta).
   (General fact: B_phi = 0 => Q = p + B^2/2 axisymmetric, each meridional plane carries a weighted 2D Euler flow
   with the same pressure Q(R,Z).)
 
-## Next (coordinator, 23:25: keep the zero-field axis; C3 takes zero shear around a regular axis / shell)
-- run4_r5.py: order 4 at a^2 = 5 with E3c3 eliminated (closes the last eccentricity).
-- Smooth non-analytic case: only the jet on the axis is controlled. Think: flat perturbations.
-- Can the cylinder examples (twisted stacks) close into a torus? So far: no mechanism (need a 2-dim symmetry
-  group of the total pressure Q; in R^3 only the cylinder group works), and the theorem excludes it for
-  analytic fields with a nondegenerate zero-field axis.
-- Degenerate axis (B = O(r^m), m odd >= 3): leading order is a planar homogeneous Euler flow
-  psi = r^(m+1) h(theta), h'' + (m+1)^2 h = c h^((m-1)/(m+1)), total pressure radial; straight twisted stacks are
-  exact (W). Toroidal: open.
-- nae_nu.py (ergodic class code check) was abandoned (too slow); covered by C2's lemma and by hand (item 5).
+## Next (if resumed)
+- Nonlinear unique continuation for flat deviations (item 9): show the full (W) system is of finite type in r.
+- Degenerate axis beyond first order (item 7): closed-line coordinates are not power series in y; use Eulerian series.
+- Exchange with C3 on zero shear around a regular axis / shell (item 10).
