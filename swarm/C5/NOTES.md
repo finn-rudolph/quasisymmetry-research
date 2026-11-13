@@ -45,3 +45,13 @@ ONE-SURFACE SYSTEM (necessary on each flux surface): x(s,t) with E = E(t), F = c
 2. 3D jets with finite s-content (class I, K=2,3): system above in (r,t) jets.
 3. Bulk polynomial-field runs d=2,3,4.
 4. Larger doubly periodic sets: full superset |j|,|k|<=2 (12 pairs) and |j|,|k|<=3 subsets of size <=4.
+
+## 22:40 update
+- `surf_jets.py` (one-surface system) has junk solutions even with x_t != 0 normalisation: K=2 class I hit is a
+  cylinder x = a(t) + n g(s) (non-injective s-parametrisation, chat = 0). One-surface jets are not decisive;
+  moved to 3D jets where det = 1 excludes these.
+- `jets3d.py` (TOOL): 3D class-I jets, x = sum_{|k|<=K} c_k(r,t) e^{iks}, total degree n in (r,t), LM,
+  diagnostics kill0 / killr (r-dependent Killing fit) / Evar_t (0 = isodynamic). Validation K=1, n=3, no
+  normalisation: 7/8 starts converge to Killing solutions (defect 1e-15), 1 to an isodynamic-looking
+  non-Killing jet (Evar_t 2e-6) - to be promoted to higher n before believing it.
+- Running: K=2, n=3, 40 starts, |c_1(0)|,|c_2(0)| fixed nonzero (excludes Killing solutions).

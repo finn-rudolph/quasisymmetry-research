@@ -68,6 +68,8 @@ class Surf:
         if self.fixnorm:    # both top modes present at v = 0 (excludes single-frequency solutions), scale fixed
             nrm = [jnp.sum(jnp.abs(C[k + K, 0]) ** 2) - 1.0 for k in range(1, K + 1)]
             r = jnp.concatenate([r, jnp.stack(nrm)])
+        # exclude the trivial solutions with zero v-derivative (curve instead of surface)
+        r = jnp.concatenate([r, jnp.stack([jnp.sum(jnp.abs(C[:, 1]) ** 2) - 1.0])])
         return r
 
     def killing(self, th):
