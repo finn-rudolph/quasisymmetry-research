@@ -13,10 +13,11 @@ Run: swarm/sw run C1 sk_weak_qs.py
 """
 import sympy as sp
 
-x, y, z, k, p0, s = sp.symbols("x y z k p0 s", real=True)
+x, y, z, k, p0, sh = sp.symbols("x y z k p0 sh", real=True)   # sh = sinh(s), constant
+ch = sp.sqrt(1 + sh**2)
 al = sp.Function("alpha")(z)
 sz, sx = sp.diag(1, -1), sp.Matrix([[0, 1], [1, 0]])
-S = k * (sp.cosh(s) * sp.eye(2) + sp.sinh(s) * (sp.cos(2 * al) * sz + sp.sin(2 * al) * sx))
+S = k * (ch * sp.eye(2) + sh * (sp.cos(2 * al) * sz + sp.sin(2 * al) * sx))
 X = sp.Matrix([x, y])
 chi = (X.T * S * X)[0] / 2
 B = sp.Matrix([sp.diff(chi, y), -sp.diff(chi, x), 0])
@@ -25,7 +26,7 @@ grad = lambda f: sp.Matrix([sp.diff(f, v) for v in V])
 div = lambda F: sum(sp.diff(F[i], v) for i, v in enumerate(V))
 curl = lambda F: sp.Matrix([sp.diff(F[2], y) - sp.diff(F[1], z), sp.diff(F[0], z) - sp.diff(F[2], x),
                             sp.diff(F[1], x) - sp.diff(F[0], y)])
-simp = lambda e: sp.simplify(sp.expand(sp.expand_trig(sp.expand(e.rewrite(sp.exp)))))
+simp = lambda e: sp.simplify(sp.trigsimp(sp.expand(sp.together(e))))
 J = curl(B)
 p = p0 - S.trace() * chi
 b2 = (B.T * B)[0]

@@ -1,0 +1,7 @@
+order 2: unknowns 8, eqs 10, generic rank 8; resonance polynomial (gcd of minors): 256*a
+order 3: unknowns 12, eqs 15, generic rank 12; resonance polynomial (gcd of minors): 46656*a**2*(a - 1)*(a + 1)
+Traceback (most recent call last):
+  File "/home/d92/Code/mhd/swarm/C1/run4sym.py", line 49, in <module>
+    sol3 = sp.solve(list(s3["A"] * sp.Matrix(s3["unk"]) - s3["rhs"].subs(sc3)), s3["unk"], dict=True)[0]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
