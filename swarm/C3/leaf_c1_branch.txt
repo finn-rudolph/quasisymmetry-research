@@ -1,0 +1,17 @@
+deg_y R9, DR: 8 14  deg_x0: 9 15
+x0 = 1/2 : factors (expr if short, deg, mult):
+     c2 4
+     c 12
+     c*c2 - 2 12
+     <deg 24> 1
+x0 = 2/3 : factors (expr if short, deg, mult):
+     c2 4
+     c 12
+     c*c2 - 2 12
+     <deg 24> 1
+x0 = 1 : factors (expr if short, deg, mult):
+     c2 4
+     c 12
+     c*c2 - 2 12
+     <deg 24> 1
+common factors: {c2, c*c2 - 2, c}

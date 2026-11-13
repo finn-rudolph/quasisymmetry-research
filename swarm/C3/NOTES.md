@@ -69,6 +69,21 @@ Isodynamic (w = 1):  G - 2 Omega tau - Omega_T s/2 = c(T) on every line.
    field xi_c on each leaf => xi'_c tangent to the leaf => X = k(psi) xi_0 unless leaves are planes/spheres/
    cylinders (never for compact tori). For QS: enough to prove L_u I = L_u II = 0 on each flux surface.
 
+5. OPEN LINES, branch Omega_T = 0 (always the case for vacuum, where Omega = 0, and for force-free with mu = mu(|B|)):
+   c' = 0 ALWAYS, also locally. Exact algebra: with c1 = 1 (scaling), Res_y(R9, D_s R9) at x0 = 1/2, 2/3, 1 has
+   only the common factors c, c2, c c2 - 2; on these lines gcd(R9, D_s R9) = 1, x0^2+y^2, kappa^4 (no real
+   component with kappa != 0); the remaining degree-24 factors have a common zero only at c = 0
+   (`leaf_c1_branch.py`, `leaf_c1_branch2.py`, outputs in the .txt files). Hence (x, y) would be constant,
+   which gives c' = 0. So every such leaf is a travelling wave => leafwise Killing => (stacking) symmetric.
+   Corollary (local, no closed lines needed): a vacuum field with B.grad|B| = 0 and curved lines is Euclidean
+   symmetric (type A) or a screw pinch (type B cylinders; spheres carry no divergence-free geodesic field).
+6. Branch Omega_T != 0 (open lines, non-vacuum): first prolongation step only (`iso_open_prolong.py`: K2 gives
+   x3 on a 5D phase space). NOT finished (expression swell; low value). But it is empty for COMPLETE lines:
+   the constraint reads Q := kappa^2 + 4x^2 + 4y^2 = 2c~(T) + Omega_T s, and Q > 0 cannot be affine and
+   non-constant on a whole line. So on any compact domain with B tangent to the boundary Omega_T = 0.
+   Neat form of the leaf equations: zeta := 1/kappa^2 + i h satisfies
+   zeta_T + Omega zeta_s = i (zeta_ss - zeta_s^2/Re zeta + 1),  |zeta_s|^2 + Re zeta = Q (Re zeta)^2.
+
 ## Dead ends
 - Non-isodynamic resonant QS with grad p != 0 (solid torus or shell): dead (Lemma 1).
 - Force-free / isodynamic resonant QS with closed lines: Euclidean symmetric (item 3). Smooth non-analytic
@@ -79,8 +94,7 @@ Isodynamic (w = 1):  G - 2 Omega tau - Omega_T s/2 = c(T) on every line.
 ## Next
 1. (done 22:40) Theorem B written; verify_theoremB.txt, check_screw_pinch.txt saved.
 2. Tell C7: force-free with B.grad|B| = 0 and closed lines is done (symmetric); vacuum sub-case included.
-3. (22:55) Current round: local classification of isodynamic equilibria with OPEN curved lines (settles the
-   report's open bullet 'non-symmetric isodynamic equilibria with curved field lines'): branches Omega_T != 0
-   and c' != 0 of the leaf prolongation. Script to write: `iso_open_prolong.py`.
+3. (23:20) Open-line classification: branch Omega_T = 0 done (item 5); branch Omega_T != 0 left open locally
+   (item 6), not needed on compact domains.
 4. Pivot options: (a) non-resonant closed-line QS (rational iota, B.grad B != 0); (b) apply the leaf/length
    method to general closed-line QS; (c) open-line Schief class (not toroidal, low value).
