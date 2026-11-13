@@ -36,5 +36,20 @@ Also: regular axis impossible for J.B = 0 (appendix of the proof file).
 3. Degenerate axis (B = O(r^2) or M of rank < 2).
 4. Understand the secular phi^2 mode as an exact family (src/jet2d_secular.py).
 
+## Round 3 (22:50-): shell / local theory
+- Running `jb_search.py` (LM on jets of MHS + J.B=0 from a poloidal Solov'ev seed, starts along the secular
+  direction and random; output `jb_search_N9.txt`). Question: is the secular "+1" direction integrable to
+  genuine non-symmetric local solutions? If yes, study them; if all converge to symmetric, the lane is
+  locally rigid.
+- Frame structure equations of a J.B=0 equilibrium derived by hand (frame e1=B/|B|, e2=J/|J|, e3=e1xe2;
+  a1=0, a3=b2=c1=w; unknowns w,a2,b1,b3,c2,c3,beta,j). Flux-surface content = Gauss-Codazzi =
+  **binormal flow**: the B-lines on a flux surface move in s by x_s = (kappa/Lambda(l)) b (inhomogeneous
+  vortex-filament equation, Lambda = basic function), and across surfaces by a normal flow with speed
+  Lambda/(beta kappa). Killing iff c3 = 0 and c2 + D3 ln U = 0.  C6's lemma (U_s = 0 => symmetric) is the
+  case c3 = 0.
+- Leaf picture: g = nu(chi,h)^2 dh^2 + gamma_AB(chi,s,h), det gamma = a(chi,h)^2; tower of conditions
+  "d^k H / dh^k is a function of chi" on each leaf; first one: Delta_gamma nu - 2 nu K_G = Theta(chi).
+- The transport identity for X with S(X)B = 0:  [B,X] + J x X = -grad(X.B).
+
 ## Dead ends / trivial cases checked by hand
 - B-lines straight: only theta-pinch. Leaves spheres: axisymmetric. Leaves planes: ruled, not toroidal.
