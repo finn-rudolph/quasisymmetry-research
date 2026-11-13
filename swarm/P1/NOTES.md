@@ -490,3 +490,19 @@ distance from symmetry, i.e. the degree-8 truncated system has a non-symmetric, 
 This is the expected truncation artefact (Theorem A: obstruction only at ~10-jet of B; C2/C5 saw the same at N <= 8).
 Decisive only at N >= 10: first N = 10 run stalled at 2.1e-7 after 70 its (defect 2.8e-2); long run in
 mixed_probe_N10_long.txt (resume: last argument = swarm/P1/mixed_N10.npy).
+  (R27 addendum 2) theta-pinch with circular f, C0 = 0.3 (constant profile), N = 8: d_QS = 9,15,22,30,39 (one more than generic f), functional still 1e-11; elliptic f: same as generic (8,14,21,29,38). Helical first-order modes need the matched profile C0(f) = m f f'/(kappa r), not a constant.
+
+## R38. Reproducibility of Theorem A's computations (second instance)
+Reran test_matrix.py (0 mismatches of 2772), symbol_kernel.py (dim g_N = 5), kernel_proj.py 7 A ([2,2,2,2,2,7] at N=5,
+zeros below top degree at N=6,7), rigid_rank.py at a second prime p = 33554393 (same ranks 105, 163).
+Warning: serp.py needs P1_PRIME < 2^26 (int64 products); P1_PRIME=998244353 overflows and trips "det g != 1".
+  (R24 addendum) ext_kernel.py 9 A reproduced: N=9 projection dims [1,2,3,4,5,6,7,13,26,43]; junk = 5, 17, 33 dims at degrees <= 7, 8, 9 beyond the relabelling family; kernel of the top block (zero 6-jet) has dim 36 = 3 + 33. N=8: [4,10,11,12,13,14,20,32,48] (not yet stabilised).
+
+## R37 (correction after the long run, mixed_probe_N8_long2.txt): no solution at N = 8 either
+Twelve chunks of 200 LM iterations at N = 8: |F| = 7.5e-8, 5.5, 4.0, 2.9, 1.9, 1.1e-8, 5.3e-9, 1.7e-9, 1.46e-9, 1.41e-9,
+1.35e-9, 1.31e-9: the fast decrease stops at about 1.4e-9 and turns into a creep of a few percent per 200 iterations,
+with the Killing defect drifting down (2.8e-2 -> 2.3e-2) and the isodynamic defect at 0.20.  So the twisted
+z-symmetric start does not lead to a solution of the degree-8 truncation: it leads to a very accurate non-solution
+(relative residual 5e-9 at Killing defect 2.4e-2), the same picture as the far-from-symmetry runs of the report.
+My earlier reading "heads to zero at finite defect" was wrong.  No promotion test was needed (promote.py is ready for
+any future converged low-degree jet).  Evidence: numerical.  Conclusion for R34-R36: no sign of a mixed component.
