@@ -229,3 +229,18 @@ C2 step 1, P1 Theorem A (accepted; logic and Lemma S checked by hand, rigid_rank
   the linearisation at z with unchanged constants; where the linearisation has only the dangling kernel, z
   is axisymmetric in x_0..x_(N-1). Obstacle: the operator is a high-index DAE (singular values ~ n^-5), so
   injectivity is not an open condition in any obvious norm; true at fixed Fourier truncation only.
+
+## 12:58 where a floor can be SEEN: amplitude scaling of the count (heuristic)
+- Harmonic j (toroidal mode j*nfp) of any obstruction function is O(eps^j) when the frozen axis mode is eps.
+  The constants cancel the lowest harmonics; the floor is the first harmonic they cannot reach:
+  third order: j* ~ 10 (general) => floor ~ eps^10 ~ 1e-13 at eps = 0.05: INVISIBLE in any run so far;
+  fourth order (P_5): stellarator-symmetric class 5 functions x (nf+1/2) vs 1 function + ~14 constants,
+  j* ~ 4 => floor ~ C eps^4 ~ 6e-6 C at eps 0.05, 1e-4 C at eps 0.1;
+  fifth order (P_6): 9 functions vs 1 + ~15 constants, j* ~ 2 => floor ~ C eps^2 ~ 2.5e-3 C at eps 0.05.
+  So the cheapest decisive experiment is P_6 at nf = 2..4 with eps = 0.025, 0.05, 0.1: a floor that is
+  nf-independent and scales like eps^2..3. P_5 needs eps >= 0.1 to be clear.
+- scipy trf does much better than the gn loop: P_5 nf=4: 1.7e-3 (40 evals), 3.5e-4 (80 evals), constants
+  staying at the third-order near-solution (iota0 0.254). gn loop nf=5: 2.6e-3 after 100 its.
+- Started (chain, trf): P_6 nf=3 from the current P_5 iterate -> `obs7_N6_nf3.txt` / `sol_g_N6_nf3.pkl`; then
+  the same with f = 2 and f = 0.5 (`obs7_N6_nf3_f2.txt`, `_f05.txt`), then nf = 4 (`obs7_N6_nf4.txt`).
+  Any small residual must be checked for degeneracy (constants O(1), nonax, iota0 not -> 0).
