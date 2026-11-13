@@ -276,3 +276,13 @@ singular direction with sigma ~ 2e-5 and the Gauss-Newton step is rejected by th
 Meaning for class (b): the only known exact non-symmetric QS solutions are not limits of non-isodynamic ones;
 like the symmetric component (Theorem A) the isodynamic one is isolated at jet level.  Evidence: numerical.
 Dead end noted: LM/GN crawl diagnostics alone cannot separate a floor from a slow valley; use the linear count.
+
+## R22. Referee: C6 Lemma 3b (lemma3_branchB.md, C != 0, shift s-independent => Killing): ACCEPTED
+Logic checked: s-orbit at fixed (psi,t) in the curve {R1=R2=0}; non-constant U => branch at U = infinity; Newton
+polygon of T (points (j, deg_U) = (3,3),(2,6),(1,7),(0,10)) has exactly the edges p=3 (c*) and p=2 (c^2=-3a^2 b), all
+three edge roots simple; s-contact condition is rigorous as written. t-contact (the delicate step 4): rigorous if one
+differentiates T itself (coefficients smooth in t, no factorisation needed): Q := T_U U_t + T_{U_t} F2 + T_t vanishes
+on the orbit, hence on Gamma, hence on the branch, giving F2 = G'G - T_t/T_{U_t} with T_t/T_{U_t} = O(U^p) because the
+edge roots are simple. Reran branchB_branches2.py: top forms as stated (p=3: e_st -> -14 a^3 b^7 n/(C b_t) at c*,
+uses only the s-contact; p=2: cod_b -> 8 a b^3 b_t c^2). Not re-derived: the polynomials e_tt, e_st, gauss, cod_b, T.
+Open sub-cases (C6): alpha_t == 0, n == 0.
