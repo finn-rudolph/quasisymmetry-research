@@ -1,8 +1,36 @@
 # P1 NOTES (local rigidity by prolongation)
 
-Status (22:25, after restart): normal form reduced to a transverse 2x2 metric; Ricci tensor computed
-symbolically; structure of the compatibility tower understood (it is deep: first forced obstruction expected
-around "weight" 6-7, matching the report's N=12). No rigidity proof yet. Sync at least every 10 min.
+STATUS (00:50, 13 Nov): Theorem A proved (swarm/P1/theoremA.md): nonlinear local rigidity near generic
+Solov'ev seeds, with an explicit Zariski-open rigid set and an explicit list of what a counterexample must
+satisfy. No global nonexistence proof. Not yet refereed by P2 (asked 23:50).
+
+Summary of results (details in sections R1-R15 below)
+ 1. Normal form reduced to two functions: g = beta^2/b + gamma, unknowns E = |grad psi|^2, F = grad psi.grad s
+    (R1-R3). Ricci tensor symbolic; Raychaudhuri component is first order (R4).
+ 2. Theorem A (R7-R9, theoremA.md): for C != 0 and the label with L_u B^flat = 0, v = d_s(E,F) solves its own
+    linearisation with (b,w,C,p') fixed; kernel = V(B)/Killing, V(B) = {zeta: div zeta = 0, (sym grad zeta)B = 0}.
+    Exact rank mod p at N = 6 + symbol lemma (dim 5 always) => every QS equilibrium jet-close at one point to
+    one of six Solov'ev seeds is Killing-symmetric there. Counterexample classes (a)-(e) listed in the file.
+ 3. Poloidal seeds (C = 0): kernel = gauge alpha(psi)u + exactly one more element, identified in closed form
+    (zeta = phi d_Z + f d_phi, multivalued around closed poloidal lines) (R11, R13).
+ 4. C = 0 on tori forces D = 0 (R12); branch C = 0, D != 0 has no symmetric members (R10) but is empty on tori.
+ 5. No flexible member found in Solov'ev families scanned over whole small prime fields (R14).
+ 6. Class (c) (C, D per line): linearised weak-QS deformations of seed A are only relabellings, exact mod p,
+    needs N >= 9 (R15); nonlinear statement open.
+ 7. Referee: C3 resonant lemma, C1 I/T lemma, C4 non-Killing example, C2 axis proof Steps 1-5: correct.
+
+How to reproduce: swarm/sw run P1 swarm/P1/ricci_kk.py; linop_build.py; seed.py (checks Ricci = 0 on the seed);
+test_matrix.py; rigid_rank.py 9 A C D; kernel_proj.py 9 A; symbol_kernel.py; kernel_pol.py 8;
+P1_PRIME=31 scan_family.py f0; ext_kernel.py 10 A.
+
+Next steps for a successor
+ a. Helical seed for Theorem A (rational jets from a series solution of the helical GS ODE at r0).
+ b. Class (b): extract the obstruction at N = 6 (the 2-dim kernel at N = 5 is killed by a 2 x m matrix O(J));
+    its 2x2 minors are the PDEs every non-symmetric solution must satisfy; test solvability of {Phi = 0, rank O <= 1}.
+ c. J.B = 0: exact second-order obstruction of the "+1" element; openness of "dE = 0 on the kernel".
+ d. A structural bound for the high-degree block of the extended kernel (would make R15 rigorous over Q).
+ e. Global use of Theorem A: an analytic solution with ONE jet in R is symmetric everywhere; find such a jet
+    from near-axis data (P2) or show jets on a regular axis are generically in R.
 
 ## Conventions
 Adapted coordinates (psi, s, t): u = d_s, B = d_t, unit Jacobian. psi is any flux label, p = p(psi),
