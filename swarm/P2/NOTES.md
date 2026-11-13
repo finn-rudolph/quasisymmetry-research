@@ -122,3 +122,17 @@ C2 step 1, P1 Theorem A (accepted; logic and Lemma S checked by hand, rigid_rank
 2. Converge `obstruction.py` (more iterations, nf up to 9-11, eps 0.03 and 0.1, nfp 2 and 3): does F_3, F_4
    decay with nf (solutions) or saturate (obstruction, then fit F ~ eps^k)?
 3. Nullity of the Jacobian of P_N at converged solutions (dimension of the solution set).
+
+# SECOND INSTANCE (started 11-13 07:35). Everything above is the first instance's record.
+
+## Plan (07:40)
+- Third-order question: stop running the same LM chains. New angle = bifurcation analysis. Count: after 2nd
+  order ONE complex axis amplitude per toroidal mode n survives (linax: dim 2); 3rd order adds 2 function
+  conditions => 2 complex (4 real) conditions on the SEED CONSTANTS for a mode-n kernel. An axisymmetric P_4
+  seed has ~20 free constants, so bifurcation seeds (linear kernel at integer n, nonzero axis component)
+  should form a codim-4 family. The first instance tested 3 seeds only. `bif.py` solves the bordered system
+  {R(z0)=0, J_n(z0)v=0, v_axis=1} for (seed z0, kernel vector v) directly.
+- If such seeds exist: third order is NOT linearly rigid everywhere; the nonlinear branch then needs one
+  complex solvability condition per harmonic 2n, 3n, .. against finitely many constants, so F_4(eps) ~ eps^j
+  with j large: explains residuals 1e-6 "neither converging nor growing"; test by eps-scaling on the branch.
+- Referee: I take C7 toroidal_seed_rigidity.md and C1 zero_axis_rigidity.md (if time); rest left to P1.
