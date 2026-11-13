@@ -1,5 +1,25 @@
 # C2 notes (zero parallel current, B = g grad h)
 
+## SUMMARY (kept current; last update 11-12 23:45)
+Lane result: NEGATIVE. No non-symmetric equilibrium with J.B = 0 found; the solid-torus case is closed
+in the analytic class, the shell/local case is closed only numerically and near symmetric solutions.
+1. PROVED (`proof_axis_rigidity.md`; exact checks `check_strain_form.py`, `check_induction.py`):
+   QS equilibrium (any C, D; in particular J.B = 0) with a nondegenerate elliptic zero-field axis =>
+   axis is a round circle, u~ - d/dphi flat on the axis, analytic => axisymmetric. Regular axis with
+   J.B = 0: impossible (appendix A). Needs C^2 for the circle. Not refereed yet (steps 2-4).
+2. EXACT structure (`check_structure.py`, `check_surface_identity.py`): frame structure equations; on each
+   flux surface an overdetermined system for (U, M): (A) P_s = M_l, (B), (C) M M_l = c M^2 + a[U];
+   torsion variable M algebraic in U-jets; first compatibility condition is a 4th-order ODE (phase space
+   R^5). U_s = 0 from the tower: NOT proved (K_2.. not computed). With C6's lemma 2b, U_s = 0 would give
+   Killing locally, i.e. close the lane completely.
+3. NUMERICAL (`jb_search_N9.txt`, `jb_far_N8_*.txt`, `jb_far_N9_a15.txt`): LM on 3D jets of MHS + J.B=0,
+   near and far (150 % perturbation of the 3-jet) from a poloidal seed: every converged jet is Killing
+   once N >= 9 (N=8 candidates with defect 2e-3..3e-2 slide to 1e-6 at N=9); the secular "+1" direction
+   is obstructed at 2nd order (|F| ~ defect^2) and is multivalued around closed poloidal lines (also P1).
+4. OPEN: (i) explicit tower / differential elimination for U_s = 0; (ii) smooth non-analytic solutions
+   (only flatness on the axis); (iii) degenerate axis (C1 claims circle too); (iv) thin exceptional
+   families cannot be excluded by random jet searches.
+
 Status (round 2, 11-12 22:40): MAIN RESULT written and checked: `proof_axis_rigidity.md` (hand proof),
 `check_strain_form.py`, `check_induction.py` (+ `check_induction_output.txt`), all exact sympy, pass.
 
