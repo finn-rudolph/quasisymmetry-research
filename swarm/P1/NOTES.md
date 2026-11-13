@@ -260,3 +260,19 @@ grad chibar_n . grad psi0 = 0 makes chibar_n constant along the GRADIENT lines o
 axisymmetric divergence-free poloidal field tangent to the nested closed curves, hence = A'(psi0) grad(phi) x grad(psi0)
 (Stokes stream function A = A(psi0)), of one sign along each closed curve, and its circulation vanishes (chibar_n
 single valued), so A' = 0, chibar_n = const. Lower-order psi_j (j < n) are axisymmetric, so they do not enter.
+
+## R21. RESULT (float64): the sheared theta-pinch family is infinitesimally rigid inside QS-MHS (pinch_deform.py)
+Linearisation of the full one-system QS-MHS jet system (C, D free profiles) at the sheared theta-pinch
+(f generic cubic in (x,w), a = 0.8 x, x0 = (.4,.25,.1); C0 = 0, 0.3, 0.5):
+  N=6:  d_QS(K=1..5) = [10,17,21,27,38], non-isodynamic functional d(grad b x grad psi)(x0) != 0 on the kernel (spurious);
+  N=8:  d_QS(K=1..7) = [7,10,14,19,25,33,46], functional = 1e-12 on the 85-dim kernel;
+  N=10: d_QS(K=1..7) = [7,10,14,19,25,32,40], functional = 1e-12 on the 112-dim kernel (sv gap 8e-7 / 3e-15).
+(K+1)(K+2)/2 + 4 = 7,10,14,19,25,32,40 is exactly the K-jet tangent dimension of the family itself: delta f(x,w), the
+shear k, the phase a0 (= rotation about e_x), and the two rotations not absorbed in f.  So every first-order QS
+deformation of the sheared pinch stays in the family: none is non-isodynamic, none has curved lines.
+Nonlinear check: LM + truncated-SVD Gauss-Newton with a frozen non-isodynamic 1-jet (B.grad b = 2 d2 b at x0,
+d2 = .05,.1,.2): converges at N=6 (spurious), does not converge at N=8 (crawl at 1e-7..1e-8; the residual sits on one
+singular direction with sigma ~ 2e-5 and the Gauss-Newton step is rejected by the quadratic terms).
+Meaning for class (b): the only known exact non-symmetric QS solutions are not limits of non-isodynamic ones;
+like the symmetric component (Theorem A) the isodynamic one is isolated at jet level.  Evidence: numerical.
+Dead end noted: LM/GN crawl diagnostics alone cannot separate a floor from a slow valley; use the linear count.

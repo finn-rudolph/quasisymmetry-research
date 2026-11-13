@@ -86,6 +86,35 @@ def lm(S, y, frozen, iters, lam=1e-2, tol=1e-13):
     return y, hist
 
 
+def gn_svd(S, y, frozen, iters=40, rtol=1e-9, tol=1e-13):
+    """Gauss-Newton with truncated-SVD pseudo-inverse and backtracking (for LM stalls on tiny singular values)."""
+    y = np.asarray(y, dtype=float).copy()
+    free = ~frozen
+    F = np.asarray(S.F_qs(jnp.asarray(y)))
+    hist = [np.linalg.norm(F)]
+    smin = None
+    for it in range(iters):
+        if hist[-1] < tol:
+            break
+        J = np.asarray(S.J_qs(jnp.asarray(y)))[:, free]
+        _, dc = equilibrate(J)
+        U, s, Vt = np.linalg.svd(J * dc[None, :], full_matrices=False)
+        r = int(np.sum(s > rtol * s[0])); smin = s[r - 1] / s[0]
+        full = np.zeros_like(y)
+        full[free] = -dc * (Vt[:r].T @ ((U[:, :r].T @ F) / s[:r]))
+        t, ok = 1.0, False
+        for _ in range(12):
+            Fn = np.asarray(S.F_qs(jnp.asarray(y + t * full)))
+            if np.linalg.norm(Fn) < hist[-1]:
+                y, F, ok = y + t * full, Fn, True
+                break
+            t /= 3
+        if not ok:
+            break
+        hist.append(np.linalg.norm(F))
+    return y, hist, smin
+
+
 if __name__ == "__main__":
     N = int(sys.argv[1]); d1 = float(sys.argv[2]); d2 = float(sys.argv[3])
     iters = int(sys.argv[4]) if len(sys.argv) > 4 else 300
@@ -128,6 +157,10 @@ if __name__ == "__main__":
         sys.exit()
     t0 = time.time()
     y, hist = lm(S, ys, frozen, iters)
+    if hist[-1] > 1e-13:
+        y, h2, smin = gn_svd(S, y, frozen)
+        print(f"   GN-SVD phase: {len(h2) - 1} its, |F| {h2[0]:.2e} -> {h2[-1]:.2e}, smallest kept sv/smax {smin:.1e}")
+        hist = hist + h2[1:]
     kd = [S.killing_defect(jnp.asarray(y), K)[0] for K in (3, 5, N - 3)]
     low = S.degy <= 3
     print(f"   d1={d1} d2={d2}: LM {len(hist) - 1} its, |F| {hist[0]:.2e} -> {hist[-1]:.2e} ({time.time() - t0:.0f} s); "
