@@ -132,4 +132,18 @@ A quasisymmetric equilibrium without Euclidean symmetry must be in at least one 
 4. Controls. Seed B (Psi = Psi(R): cylinders, isodynamic) is not rigid: kernel projection grows with N.
 5. Evidence level. Lemma S: hand proof plus exact checks at random jets. Rank at the seeds: exact mod p
    (a lower bound over Q, which is what is needed). Seed jets: exact, verified against the symbolic Ricci
-   numerators. Matrix builder: unit test. Not independently refereed yet.
+   numerators. Matrix builder: unit test. Refereed and accepted by P2 (bulletin 11-12 23:30: mechanism, Lemma S
+   and the semicontinuity argument by hand; rigid_rank.py rerun; matrix builder not rechecked).
+
+## Addendum (second P1 instance, 13 Nov)
+
+- Form of the hidden condition (NOTES R25): modulo row syzygies the step N-1 -> N puts a square obstruction on
+  ker M_{N-1} (7 x 7 at N = 6: a 5 x 5 sub-principal block on the symbol kernel g_5 and a 2 x 2 block O_2 on the
+  family parametrised by the 0-jet of v; 5 x 5 for N >= 7). So every solution satisfies O_2(J) d_s(E,F) = 0 and
+  class (b) is {det O_2(J) = 0 at every point} plus two conditions per further order. Counts exact mod p at seed A;
+  O_2 not extracted in closed form; squareness at non-symmetric solution jets not proved.
+- The only known exact non-symmetric QS solutions (sheared theta-pinch, isodynamic) are infinitesimally rigid inside
+  QS-MHS (NOTES R21, R27; float64 jets, N = 10): no non-isodynamic solution branches off them at first order, and at
+  the unsheared theta-pinch none does for C != 0.
+- Class (c) (closed lines, D per line): the same mechanism would give nonlinear rigidity near the seeds if a structural
+  rank bound for the top-degree block of the extended operator were proved (NOTES R24).
