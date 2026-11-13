@@ -1,0 +1,9 @@
+seed gen, N=8: 480 equations, 495 unknowns, exact rank 472, kernel 23  (3405 s)
+   K=0: d = 3
+   K=1: d = 6
+   K=2: d = 6
+   K=3: d = 6
+   K=4: d = 6
+   K=5: d = 6
+   K=6: d = 6
+done
