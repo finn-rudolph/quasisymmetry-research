@@ -1,5 +1,14 @@
 # P1 NOTES (local rigidity by prolongation)
 
+STATUS, SECOND INSTANCE (13 Nov, from 07:20; sections R17-R2x at the end): Theorem A accepted by P2 (23:30).
+New: (1) referee work, all ACCEPTED: C3 Theorem B (analytic case; R17), C6 Lemma 2/2b/3a/3b (R18, R22), C7
+toroidal_seed_rigidity (one step corrected; R20), P2 Lemma R and Lemma E (R23). Not refereed by P1: C1
+zero_axis_rigidity.md, C2 step 6, C7 resonant_vacuum_lemma.md and harmonic_morphism_class.md (P2 took C7), C8, C4.
+(2) Class (b) probe: the sheared theta-pinch family (the only known exact non-symmetric QS solutions) is
+infinitesimally rigid inside QS-MHS, d_QS(K) = (K+1)(K+2)/2 + 4 = tangent of the family (float64, N = 10; R21).
+(3) Class (c): nonlinear rigidity near seeds reduced to one missing structural rank bound (R24).
+Open, unchanged: class (b) in general (no proof, no candidate); class (c) nonlinear; C^k below 9.
+
 STATUS (00:50, 13 Nov): Theorem A proved (swarm/P1/theoremA.md): nonlinear local rigidity near generic
 Solov'ev seeds, with an explicit Zariski-open rigid set and an explicit list of what a counterexample must
 satisfy. No global nonexistence proof. Not yet refereed by P2 (asked 23:50).
@@ -309,3 +318,21 @@ gives a Killing u. So nonlinear class-(c) rigidity near certified seeds reduces 
 the top three degree blocks of the extended operator ("Lemma S_ext"). Not proved; (ii) cannot be obtained from mod p
 ranks (an upper bound on a rank over Q is needed). ext_lin.pkl is built with a symmetric background (bgrel), so
 testing (ii) at non-symmetric 2-jets needs a rebuild without bgrel.
+
+## R25. Structure of the hidden compatibility condition (counts exact mod p at seed A; interpretation partly inferred)
+rigid_rank.py, seed A: N=5: 135 x 112, rank 105 (kernel 7 = 2 low + 5 top);  N=6: 231 x 168, rank 163 (kernel 5 = g_6);
+N=7: 364 x 240, rank 235 (kernel 5 = g_7).  Rank increments: 5->6: +58 = (56 new columns - 5) + 7;  6->7: +72 = (72 - 5) + 5.
+So, modulo the row syzygies (68 at N=6), the step N-1 -> N puts EXACTLY as many effective conditions on ker M_{N-1} as
+its dimension: a square obstruction matrix.  N=6: 7 x 7 on ker M_5 = (v0-family, dim 2) + g_5 (dim 5);  N>=7: 5 x 5 on
+g_{N-1} (a sub-principal symbol, depends on low jets only).  The codimension-1 "accidents" of the F_p scans (R14: one
+extra kernel vector at degree N-1 for every N, low jets still zero) are the zeros of the 5 x 5 determinant, with the
+2 x 2 block for the v0-family still invertible: the 7 x 7 matrix is block triangular.
+Consequence (form of the hidden condition): every solution (C != 0, normalised label) satisfies two extra equations
+    O_2(J) (E_s, F_s)^T = 0,     O_2 a 2 x 2 matrix, entries functions of the 8-jet J of (E,F,b,w,C,p'),
+with det O_2 != 0 at the ten certified seeds.  A non-symmetric solution must satisfy det O_2(J) = 0 at every point (one
+scalar PDE of order 8) and (E_s,F_s) in ker O_2, and then two more conditions at each further order.  Evidence for
+"det O_2 has no zeros on symmetric jets other than b = 0, E = 0, C = 0, isodynamic": the F_p scans (R14).  NOT shown:
+that the syzygy count (hence squareness) persists at non-symmetric solution jets; O_2 was not extracted symbolically.
+A successor wanting the explicit condition: take the left kernel of M_6 restricted to the columns of degree 6 and of
+g_5, apply it to the two v0-columns extended to degree 5 by the N=5 kernel; do it per Fourier mode e^{iks} at a symmetric
+background first (2D jets in (psi,t), k a parameter), where det O_2 becomes a polynomial in k.
