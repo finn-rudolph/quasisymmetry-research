@@ -3,10 +3,11 @@
 All operations are ring operations or divisions by elements checked to be non-zero mod p, so a result
 computed here is the reduction mod p of the exact rational result (denominators coprime to p).
 """
+import os
 import numpy as np
 from scipy.signal import convolve2d
 
-P = 67108859  # prime < 2^26 (checked in selftest)
+P = int(os.environ.get('P1_PRIME', '67108859'))  # default: prime < 2^26 (checked in selftest)
 
 
 def inv_mod(a, p=P):

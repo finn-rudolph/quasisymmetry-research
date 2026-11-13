@@ -135,3 +135,19 @@ W(s+T) - W(s) = -T' C, i.e. lam T = -T' C. On a compact flux torus with |B| not 
 (else dense, |B| constant). Hence C == 0 implies lam = 0, D = 0: on tori the branch "C = 0, D != 0" (R10) is
 empty, and C = 0 means J.B == 0 (lane C2). Meaning of C = 0: zero geodesic curvature, no Pfirsch-Schlueter
 current (J_par/B = -D(p)), any such equilibrium satisfies the two-term form trivially.
+
+## R13. Scope update + scans (23:55)
+- theoremA.md now has "Exactly what is covered" (R = {rank M_6(J) = 163}, six seeds) and "What a counterexample
+  must satisfy" (classes a-e). P2 asked to referee.
+- Class (c) (closed lines, C or D per line) is NOT reachable by the Theorem A mechanism: W = w(psi,t) +
+  Lambda(psi,s) makes the equation for v = d_s y inhomogeneous, and in the extended linearisation (with
+  delta W, delta C functions of (psi,s)) the element zeta = u itself is always in the kernel, so nothing follows.
+- Explicit form of the "+1" at poloidal seeds: zeta = phi d_Z + f(R,Z) d_phi with B.grad f = -B_Z/R^2
+  (h = L_zeta g = 2 R^2 nu d psi . d phi, d nu ^ d psi = -2 R^-3 dR ^ dZ); f is multivalued around a closed
+  poloidal line (oint dZ/R^2 != 0), so this element is local only. All kernel elements at a poloidal seed have
+  delta E = 0. Openness of "delta E = 0 on the kernel" is NOT proved (the extra element may tilt), so no
+  Theorem A' for J.B = 0 from this alone.
+- scan_family.py (serp.py now takes the prime from env P1_PRIME): scan a one-parameter Solov'ev family over
+  ALL values in a small prime field. First run p = 31, parameter f0: 30 seeds, all have zero kernel on jets of
+  degree <= N-2 at N = 6; at f0 = +-15 one extra kernel vector sits at degree N-1 for every N = 6..9 (symbol-type
+  accident, still rigid: one_seed.py). More primes/parameters running -> scan_family.txt.
