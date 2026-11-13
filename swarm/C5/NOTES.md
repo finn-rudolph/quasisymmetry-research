@@ -255,3 +255,7 @@ ONE-SURFACE SYSTEM (necessary on each flux surface): x(s,t) with E = E(t), F = c
 ## 12:36 (11-13) update (machine suspended 08:27-12:34; queue4 survived and continues)
 - Class I harmonics {1,3} only, level 3, pi=+1: 0/40 (`j3v2_c1_h13_n3_lev3_pi+1.txt`). Remaining queue4 items
   ({1,3} pi=-1, {2,3}, {1,2,3} level 3), then queue5 (polynomial d=2,3), queue6 (K=4, polynomial d=4).
+
+## 12:52 (11-13) update
+- Class I, weakest level 3 (C, D, Jacobian per line), 3-jets, p' != 0, isodynamic deflation, harmonics forced
+  nonzero at the base point: {1,3}: 0/80; {2,3}: 0/80; {1,2,3}: 0/40 (+40 running). Files j3v2_c1_h*_n3_lev3_*.txt.
