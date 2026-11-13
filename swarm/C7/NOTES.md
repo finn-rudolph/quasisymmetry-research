@@ -1,6 +1,6 @@
 # C7 NOTES (vacuum and force-free fields)
 
-Status: round 4. Item 3 DONE (LEMMA, `resonant_vacuum_lemma.md`, certificate `ph_proof.py` ALL PASS). (old status: round 3.) Item 1 done for reference members (not QS). Item 3 (resonant vacuum classification) in
+Status: round 5. Items 1, 3, 6 done; item 2/4 (harmonic-morphism class) being verified. Item 3 DONE (LEMMA, `resonant_vacuum_lemma.md`, certificate `ph_proof.py` ALL PASS). (old status: round 3.) Item 1 done for reference members (not QS). Item 3 (resonant vacuum classification) in
 progress by moving-frame prolongation (`ph_frame.py`), going well. Parameter scan of item 1 running.
 
 ## Done
@@ -61,6 +61,25 @@ Notation: X = b1^2-b2^2, Y = 2 b1 b2. Facts found (all exact sympy unless stated
 - beta = 0 on an open set: Bochner, Hess chi = 0.
 DONE: `ph_proof.py` (25 exact checks, ALL PASS, 50 s) and `resonant_vacuum_lemma.md` (full proof text).
 Branch coefP = 0 closed too (step 6).
+
+### Item 6: formal rigidity of grad(phi) (round 4) -- LEMMA, `toroidal_seed_rigidity.md`
+Any formal family chi = phi + sum eps^j chi_j with nested surfaces psi -> psi0(R,Z) and triple-product QS is a
+rigid motion to all orders: leading non-rigid term chi_n must satisfy d_phi^2 chi_n = R d_R chi_n (because iota ~
+eps^{2n}), and with Laplace only m=+-1, (a+bZ)cos(phi-phi0)/R survive. First order = Plunk-Helander 2018.
+
+### Item 2/4: harmonic-morphism (Weierstrass) vacuum class (round 4) -- by hand, to be verified numerically
+Class: zeta(x) defined by N(zeta).x = g(zeta), N = (1-zeta^2, i(1+zeta^2), 2 zeta) (Baird-Wood; fibres are straight
+lines with direction n(zeta)); chi = Im F(zeta) is harmonic for any holomorphic F, g. Lopez = F = log zeta,
+g = c2 z^2 + c3 z^3 + c4 z^4. Derived:
+- x = x0 + t n, x0 = Re(g conj N)/(1+|zeta|^2)^2, D = dG/dzeta = E + 2t, E = g' - 2 conj(zeta) g/(1+|zeta|^2).
+- |B|^2 = |F'|^2 (1+|zeta|^2)^2 / ((2t + Re E)^2 + (Im E)^2). Im E = twist of the line congruence.
+- field lines: zeta follows Re F = lambda; t = beta - kappa, d kappa = -2 Re(g d conj(zeta))/(1+|zeta|^2)^2;
+  lines closed iff the twist Im E averages to zero over the region between level curves.
+- weak QS for any psi(lambda,beta): B^-2 = a (beta + A/2)^2 + c^2/M is quadratic in beta. Fourier analysis in chi
+  => a(u,chi) (the conformal factor of the round sphere in the coordinate F = u + i chi) must be
+  a0(u) h(chi - chi1(u)); Liouville equation + periodicity => h const => F = log zeta up to rotation; then
+  A_n = 0 (n != 0) and c^2 independent of phi => g = real translation => B = grad(phi).
+TODO: numerical check of the B^-2 formula (`hm_class.py`), write `harmonic_morphism_class.md`.
 
 ## Dead ends
 - sympy symbolic differentiation of the Sengupta fields: too slow (>10 min); use JAX.
