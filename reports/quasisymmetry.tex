@@ -386,7 +386,13 @@ $4.4\times10^{-11}$ at 5, 7, 9 toroidal modes. At third order the residual stays
 truncated system is underdetermined below about 10 modes and the residual sits at the truncation edge, so this
 decides nothing. At fourth order, starting from that near-solution, the minimum converges to
 $2.6\times10^{-4}$ (4 modes) and $2.1\times10^{-4}$ (5 modes) in resolved harmonics: an obstruction on this
-branch. One branch, one amplitude; the scaling of the floor with the amplitude was not measured.
+branch. With the axis mode at 2.5\%, 5\% and 10\% the minimum is $6.2\times10^{-5}$, $2.6\times10^{-4}$ and at
+most $1.0\times10^{-3}$ (the last run was still falling by 2\% per 40 evaluations): a factor 4 per doubling, so
+the floor is $0.10\,\epsilon^2$ in the axis amplitude $\epsilon$, in the second toroidal harmonic at all three
+amplitudes, and the on-axis rotational transform follows $0.216+14.6\,\epsilon^2$, so the three points lie on one
+smooth family. Along it the fourth-order equations can be met to first order in the non-circularity of the axis
+and fail at second order. One family with two field periods, a local minimum of a least-squares problem, not a
+proof. Fifth order did not converge ($4.0\times10^{-3}$ at 5\% after 400 evaluations, still falling).
 
 \subsection{A degenerate composite (C8, numerical)}
 An inner torus and an outer shell, each an axisymmetric free-boundary Grad--Shafranov solution that is not
@@ -415,7 +421,8 @@ C6 it must have both strain components of $\uu$ non-zero.
 \end{itemize}
 Also open: the two sub-cases of C6's lemma for $C\ne0$; non-resonant vacuum fields far from $\nabla\varphi$,
 R-separable potentials and constant-$\lambda$ force-free superpositions (not attempted); the near-axis
-obstruction at third order and its amplitude scaling at fourth; an analytic form of the near-axis obstruction.
+obstruction at third order; an analytic form of the fourth-order obstruction, which numerically is quadratic in
+the non-circularity of the axis.
 
 \subsection{Pitfalls met}
 \begin{itemize}
