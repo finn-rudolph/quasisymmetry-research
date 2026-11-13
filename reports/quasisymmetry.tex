@@ -40,6 +40,10 @@ The problem is open in the literature (checked up to November 2026). What was fo
       the surfaces) is again Euclidean-symmetric, checked to 9th order; a nonlinear search from non-symmetric
       starts returns symmetric solutions (Sec.~\ref{sec:jets}). Numerical evidence, not a proof.
 \item Several ansatz classes, including both families of the reference paper (Landreman's, in \texttt{refs/}), were excluded (Sec.~\ref{sec:nogo}).
+\item \emph{A ten-agent search on 12--13 November} (Sec.~\ref{sec:swarm}) found no solution and no complete
+      nonexistence proof either. It closed several branches by written proofs (resonant quasisymmetry, a
+      zero-field axis in the analytic case, three vacuum classes), turned the rigidity near symmetric solutions
+      into a theorem, and narrowed what a counterexample would have to look like.
 \end{itemize}
 
 \section{Reformulations used}\label{sec:reform}
@@ -206,6 +210,9 @@ jet with straight field lines, which led to \eqref{eq:pinch} (\texttt{src/piso\_
 statements are about solutions near symmetric ones.
 
 \section{Open leads and unresolved points}\label{sec:leads}
+\emph{This list is as of 12 November, before the ten-agent search. Sec.~\ref{sec:swarm} settles or sharpens the
+items on the isodynamic branch, zero parallel current, the zero-field axis, the untested exact fields, constant
+field strength along closed lines, and the proof; its own list of open points is in Sec.~\ref{sec:swarmopen}.}
 \begin{itemize}
 \item \textbf{Far from symmetry the search is inconclusive.} From the $\epsilon=0.4$ member of the reference
       family and from a perturbed screw pinch the solver does not converge in 800 iterations
@@ -233,6 +240,191 @@ statements are about solutions near symmetric ones.
       class to the Heisenberg spin equation was not pursued.
 \item \textbf{Towards a proof.} Exact (modular) arithmetic on rational seeds would certify the ranks. A proof
       needs the explicit high-order compatibility condition, which this computation does not give.
+\end{itemize}
+
+\section{Ten-agent search, 12--13 November 2026}\label{sec:swarm}
+
+Ten agents worked in parallel between 12 November 18:13 and 13 November 13:40, with three long pauses: eight on constructions by different routes (C1--C8), two on nonexistence proofs (P1, P2), which also
+refereed the others. Each has a directory \path{swarm/<ID>/} with a \path{NOTES.md} carrying a final summary;
+\path{swarm/BULLETIN.md} has one line per finding and \path{swarm/README.md} the protocol.
+\textbf{No solution was found, and no complete nonexistence proof.}
+Evidence levels below: \emph{proved} means a written proof in the agent's directory, with the referee named if
+there was one; \emph{exact} means symbolic or modular arithmetic; \emph{numerical} means float64.
+
+\subsection{Normal form and the three definitions}
+\begin{description}[style=nextline, leftmargin=1.5em, itemsep=3pt]
+\item[Normal form (proved; C6, independent derivation by P2).]
+For a quasisymmetric equilibrium with $\nabla p\ne0$ there are local coordinates $(p,s,t)$ with $\uu=\partial_s$,
+$\B=\partial_t$, unit Jacobian, and metric entries $g_{tt}=B^2(p,t)$, $g_{st}=C(p)$, $g_{pt}=W$ with
+$\partial_sW=C'-D$, $\partial_tW=\partial_pB^2+1$; only $g_{ss}$, $g_{ps}$ are free ($g_{pp}$ follows from
+$\det g=1$). Coordinate-free, $L_{\uu}\B^\flat=(C'-D)\,dp$, so the strain $S$ of $\uu$ obeys
+$S\B=\tfrac12(C'-D)\nabla p$. With the flux label chosen so that $L_{\uu}\B^\flat=0$, the orbits of $\uu$ are closed
+with constant period where $|\B|$ varies, $S\B=0$, and the solution is Euclidean-symmetric iff the two free
+entries do not depend on $s$. The whole problem is the flatness of this metric.
+(\path{swarm/C6/normal_form.md}, \path{swarm/P2/identities.md}; checked to 50 digits on a Solov'ev and the helical solution.)
+\item[The definitions split when all field lines are closed (by hand; C1).]
+The symmetry-field and triple-product forms are then weaker than the Boozer/two-term form with $C(p)$, which is
+weaker than the one-system form with $D(p)$: $D$, and in the weakest form also $C$, may vary from line to line.
+Arguments that assume the one-system form do not cover constant rational $\iota$.
+(\path{swarm/C1/zero_axis_rigidity.md}, Sec.~0; \path{swarm/C3/closed_line_boozer.md}.)
+\end{description}
+
+\subsection{Branches closed by proof}
+\begin{description}[style=nextline, leftmargin=1.5em, itemsep=3pt]
+\item[Resonant quasisymmetry (field strength constant along closed lines).]
+With $\nabla p\ne0$ it is isodynamic: the first variation of the length of the closed lines gives
+$dL=-(L/B^2)\,dP$ on the space of lines, $P=p+B^2/2$, hence $B=B(P)$; equivalently $B^2=I(\psi)/T(\psi)$ with
+$I=\oint\B\cdot d\vec l$, $T=\oint dl/B$. None exists around a regular axis.
+(Proved independently by C3 and C1; refereed by P1 and P2. \path{swarm/C3/lemma_resonant_isodynamic.md}.)
+More generally, an equilibrium with $\B\cdot\nabla B=0$ and closed curved lines, $\nabla p=0$ allowed, is
+Euclidean-symmetric: each surface of constant $P$ is a travelling wave of the vortex-filament equation.
+(C3, Theorem B; accepted by P1 for analytic fields, the smooth case with mixed leaf types is only sketched.
+\path{swarm/C3/theorem_closed_line_symmetric.md}.) This settles direction 5 of the search brief (Schief's class).
+\item[Three vacuum classes (C7; all three accepted by P1).]
+(i) A harmonic $\chi$ with $\nabla\chi\cdot\nabla|\nabla\chi|^2=0$ on a connected open set is $a x_3+b$ or
+$a(\varphi+\lambda x_3)+b$; so a vacuum field with $\B\cdot\nabla B=0$ is symmetric, with no closed-line or
+compactness hypothesis (\path{swarm/C7/resonant_vacuum_lemma.md}; the exact certificate was rerun by P1, its
+encoding not audited line by line).
+(ii) Every formal family of vacuum fields $\chi=\varphi+\sum\epsilon^j\chi_j$ on a solid torus with nested
+surfaces and triple-product quasisymmetry is a rigid motion to all orders; families singular at $\epsilon=0$ are
+not covered (\path{swarm/C7/toroidal_seed_rigidity.md}; one step re-justified by P1).
+(iii) In the Weierstrass class $\B=\nabla\,\mathrm{Im}\,F(\zeta)$, $N(\zeta)\cdot\x=g(\zeta)$, which contains the field of
+\path{refs/vacuum_closed_line_field.tex} and its variants, compact tori with even the weakest quasisymmetry and any
+choice of surfaces force $\B=c\nabla\varphi$ (\path{swarm/C7/harmonic_morphism_class.md}).
+\item[Zero-field axis.]
+A quasisymmetric equilibrium (any $C$, $D$) with a non-degenerate elliptic zero-field axis and $|\B|$ not constant
+on the surfaces has a round circular axis, and the difference between the normalised symmetry field and the
+rotation field is flat on it; if analytic, the equilibrium is axisymmetric. Reason: $\B/|\B|$ sweeps the normal
+plane at the axis, so $S\B=0$, $\mathrm{tr}\,S=0$ give $S=0$ there.
+(C2, proved and fully refereed by P1. \path{swarm/C2/proof_axis_rigidity.md}.)
+C1 reached the same conclusion from the series under the weakest form of quasisymmetry, for every eccentricity
+(exact symbolic at fourth order plus a hand proof; logic accepted by P1, the computer-algebra derivation not
+rerun. \path{swarm/C1/zero_axis_rigidity.md}). This closes direction 4 of the brief in the analytic case.
+Open: a smooth non-analytic axis; a degenerate axis $\B=O(r^m)$, $m\ge2$ (claim only: round circle).
+\item[Zero parallel current with a regular closed axis.]
+Impossible (C2, short proof in Appendix A of the same file; not refereed).
+\item[Local nonlinear rigidity near symmetric solutions (P1, Theorem A).]
+A quasisymmetric equilibrium with $C\ne0$ ($C$, $D$ flux functions, class $C^9$) whose 8-jet at one point is close
+to a certified symmetric seed is Killing-symmetric near that point, and everywhere if analytic. No torus is
+needed. Mechanism: in the normal form the $s$-derivative of the two free metric entries solves its own
+linearisation, whose kernel modulo Killing fields vanishes at the seeds; the rank is computed exactly modulo
+primes (a rigorous lower bound over $\mathbb Q$) and a symbol lemma makes the rigid set Zariski-open.
+Certified seeds: six Solov'ev and four helical equilibria.
+(\path{swarm/P1/theoremA.md}; accepted by P2, which checked the mechanism and the lemma by hand but not the
+matrix builder; reproduced by the second P1 instance at a second prime.)
+This replaces the float64 evidence of Sec.~\ref{sec:jets} at those seeds. The spurious non-symmetric jets die
+only at about the 10-jet of $\B$, which is why the count in Sec.~\ref{sec:jets} needed deep prolongation.
+\item[One strain component is not enough (C6; accepted by P1, which did not re-derive the single-surface equations).]
+If $\uu\cdot\nabla|\nabla p|=0$ (the flow of $\uu$ is an intrinsic isometry of each flux torus) and $|\B|$ is not
+constant on the surfaces, then $\uu$ is Killing up to a flux function: on tori for any $C$, and locally for
+$\J\cdot\B=0$. If instead the shift between surfaces is independent of $s$,
+$[\uu,\nabla\psi/|\nabla\psi|^2]=0$, then $\uu$ is Killing: locally for $\J\cdot\B=0$, and for $C\ne0$ outside
+two sub-cases that remain open. So a non-symmetric solution needs both $|\uu|$ and the shift to vary along $\uu$.
+(\path{swarm/C6/lemma2_branchA.md}, \path{swarm/C6/lemma3_branchB.md}.)
+\item[Orbit shapes and stacking (accepted by P1).]
+A divergence-free field tangent to a foliation by compact tori and Killing on each leaf is one Killing field
+times a flux function (C3, \path{swarm/C3/lemma_stacking.md}; P2, Lemma R). If the orbits of $\uu$ are ellipses
+traversed harmonically, the equilibrium is axisymmetric (P2, Lemma E, \path{swarm/P2/lemma_ellipse.md}).
+\item[Symmetry field without force balance (C4).]
+Non-Killing fields $\uu$ with $\nabla\cdot\uu=0$, $[\uu,\B]=0$, $S\B=0$ do exist locally, with $|\B|$ varying on
+the surfaces and no Euclidean symmetry (exact symbolic, refereed by P1; \path{swarm/C4/verify_families.py}); all
+have $\J\cdot\B=0$ and open lines, and force balance forces straight field lines. For $\J\cdot\B\ne0$, $\B^\flat$
+is a contact form and $\uu=(C\J+\B\times\nabla C)/(\J\cdot\B)$ (\path{swarm/C4/lemmas.md}). Every known
+non-Killing $\uu$ commuting with a direction field $\vec b$ has $\vec b\cdot\nabla\times\vec b=0$, zero curvature
+or $\nabla\cdot\vec b=0$.
+\item[Gluing (C8; junction lemma accepted by P1).]
+In a $C^1$ equilibrium with nested tori made of shells that are Killing-symmetric, Beltrami/vacuum or field-free,
+two shells with different symmetries are separated by an open set with $\B=0$
+(\path{swarm/C8/LEMMA_junction.md}). For a smooth field the Killing algebra of the jet is constant where its
+dimension is locally constant, so local rigidity gives one global symmetry without analyticity, except across
+regions where the field is flat-zero (\path{swarm/C8/LEMMA_propagation.md}; not refereed).
+A nonexistence theorem therefore needs the hypothesis ``$\B\ne0$ on a dense set''.
+\end{description}
+
+\subsection{Classes excluded numerically}
+None of the following is a proof; failure of a least-squares solver to converge is weak evidence.
+\begin{description}[style=nextline, leftmargin=1.5em, itemsep=3pt]
+\item[Published exact fields.]
+Both families of arXiv:2610.07304 (no stellarator symmetry) are exact to $10^{-15}$ but not quasisymmetric,
+two-term residual $0.02$--$1$ (\path{swarm/C5/t1_nostell.py}). The vacuum fields of arXiv:2610.28466 are not
+quasisymmetric off the axis: normalised triple product $0.17$--$0.48$ on the reference members and at least
+$0.10$ over a scan of 2400 members, plain and Gardner-deformed (\path{swarm/C7/vns_test2.py},
+\path{swarm/C7/vns_scan.txt}). With these, every exact field listed in the search brief has been tested.
+\item[Doubly periodic finite-Fourier maps (C5, C4, C3).]
+Maps $\x(r,s,c)$ with $\uu\propto\x_s$, modes $|j|,|k|\le2$, Taylor degree 2 in $r$: of 799 mode subsets, 264
+have quasisymmetric equilibria, all Killing-symmetric (\path{swarm/C5/dp_enum.py}). The same enumeration without
+force balance: 984 solutions, all Killing (\path{swarm/C4/dp_strong.py}). With closed lines and $D$ free per
+line: 383 subsets, 72 solutions, all Killing (\path{swarm/C3/dp_closed.py}).
+\item[Orbits of $\uu$ and field lines of finite trigonometric degree (C5).]
+Orbits of $\uu$ that are trigonometric curves in $\uu$-time with at least two harmonics present (all subsets of
+$\{1,2,3\}$, and $\{1,4\}$, $\{3,4\}$), at the strong and at the weakest closed-line level: no start converged
+($0/360$ for harmonics $\{1,2\}$, $0/30$ to $0/160$ for the others; the same solver without the constraint
+converges in 46\% of starts, always to single-harmonic jets). Closed field lines of degree 2 in $\B$-time with non-congruent neighbours: $0/240$;
+degrees 3 and 4 likewise, but with a low baseline hit rate (\path{swarm/C5/jets3d.py}).
+\item[Polynomial Cartesian fields (C5).]
+$\B$ of degree at most 4 with $\nabla p\ne0$: all converged solutions have a Killing field; with symmetric and
+isodynamic solutions deflated, $0/150$, $0/150$, $0/60$ for degrees 2, 3, 4 (\path{swarm/C5/poly_solver.py}).
+\item[Zero parallel current, local (C2).]
+Jets of equilibria with $\J\cdot\B=0$ at prolongation order 9 and 10, near a poloidal seed and from starts
+perturbed by 150\%: every converged jet is Killing; apparent non-symmetric jets at order 8 disappear
+(\path{swarm/C2/jb_far_N10_a15.txt}). The one extra deformation of Sec.~\ref{sec:jets} is obstructed at second order.
+\item[Weaker local systems and special seeds.]
+The two-term system alone, without $D=D(p)$, has the symmetric count $4K+8$ at a Solov'ev and a closed-line
+seed (C3, float64; with $C$ and $D$ free per line the extra first-order deformations are relabellings only, P1,
+exact modulo primes but not rigorous over $\mathbb Q$). The sheared $\theta$-pinch family of
+Sec.~\ref{sec:pinch} has no first-order deformation that makes $|\B|$ vary on the surfaces (P1, float64 jets).
+About 300 Solov'ev seeds over three prime fields: no flexible member (P1).
+\end{description}
+
+\subsection{Near-axis expansion with the axis unknown (P2, numerical)}
+The expansion about a regular axis was solved with the axis curve among the unknowns
+(\path{swarm/P2/near_axis2.md}; solver validated against pyQSC at second order only).
+Measured at axisymmetric seeds, the linearised system is short by 0, 1, 4, 8 functions of the toroidal angle at
+second to fifth order, which is the Garren--Boozer count. Second-order quasisymmetry has solutions with a
+non-circular axis: with one axis mode frozen at 5\% the residual is $4.7\times10^{-7}$, $4\times10^{-9}$,
+$4.4\times10^{-11}$ at 5, 7, 9 toroidal modes. At third order the residual stays near $10^{-6}$, but the
+truncated system is underdetermined below about 10 modes and the residual sits at the truncation edge, so this
+decides nothing. At fourth order, starting from that near-solution, the minimum converges to
+$2.6\times10^{-4}$ (4 modes) and $2.1\times10^{-4}$ (5 modes) in resolved harmonics: an obstruction on this
+branch. One branch, one amplitude; the scaling of the floor with the amplitude was not measured.
+
+\subsection{A degenerate composite (C8, numerical)}
+An inner torus and an outer shell, each an axisymmetric free-boundary Grad--Shafranov solution that is not
+isodynamic and has $\B=0$ on its boundary, about axes tilted by $1^\circ$, separated by a gap with $\B=0$
+(\path{swarm/C8/composite_check.py}). Force residual $3\times10^{-12}$ to $9\times10^{-7}$, $|\B|$ varies by
+0.4--2.4\% on the surfaces. It is not a solution of the problem: the pieces are numerical without closed form,
+$\B$ is only Lipschitz, the flux function is interpolated across the gap, and quasisymmetry holds piecewise,
+each piece being axisymmetric about its own axis. By the junction lemma no variant with connected support exists
+among piecewise-symmetric fields.
+
+\subsection{What a counterexample must look like; open points}\label{sec:swarmopen}
+By Theorem A, a non-symmetric quasisymmetric equilibrium must lie in one of four classes, and by the lemmas of
+C6 it must have both strain components of $\uu$ non-zero.
+\begin{itemize}
+\item \textbf{Far from every generic symmetric solution}: all its 8-jets are rank-deficient. The counts at one
+      seed indicate that the hidden condition is a square system $O_2(J)\,\partial_s(\cdot)=0$, so that this class
+      is $\det O_2=0$ everywhere; $O_2$ was not extracted. This is the main open case.
+\item \textbf{Zero parallel current in a shell}, with $|\uu|$ and the shift both varying along $\uu$. On one flux
+      surface the system is an inhomogeneous nonlinear Schr\"odinger equation with one constraint
+      (\path{swarm/C6/jb0_nls.py}); a Taylor-jet test becomes overdetermined only near degree 35--40 along the
+      line, so the jet searches cannot decide it, and the elimination is beyond SymPy. Not pursued further.
+\item \textbf{All field lines closed with $C$ or $D$ varying from line to line}: rigid at the linear level;
+      nonlinearly it reduces to one rank bound that is not proved (\path{swarm/P1/NOTES.md}, R24).
+\item \textbf{Low regularity or degenerate sets}: $\nabla p=0$ or $\B=0$ on open sets, less than $C^9$, or smooth
+      non-analytic fields that agree with a symmetric one to infinite order on the axis.
+\end{itemize}
+Also open: the two sub-cases of C6's lemma for $C\ne0$; non-resonant vacuum fields far from $\nabla\varphi$,
+R-separable potentials and constant-$\lambda$ force-free superpositions (not attempted); the near-axis
+obstruction at third order and its amplitude scaling at fourth; an analytic form of the near-axis obstruction.
+
+\subsection{Pitfalls met}
+\begin{itemize}
+\item With $p'=0$ allowed, the symmetric vacuum field $\nabla(\ln R+2k\varphi)$ with arbitrary surfaces passes
+      every quasisymmetry test with a non-Killing $\uu$. Normalise $\nabla p\ne0$.
+\item A truncated jet is a symmetric solution plus free top-degree coefficients and looks non-symmetric up to
+      about the 10-jet of $\B$. Test the symmetry on degrees at most $n-2$ (\path{swarm/C5/kill_by_degree.py}).
+\item The near-axis solver collapses the axis to a point unless a scale is frozen, and slow convergence was
+      misread as a floor twice.
 \end{itemize}
 
 \section{Files}
