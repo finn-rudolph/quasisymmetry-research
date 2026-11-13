@@ -1,5 +1,82 @@
 # C7 NOTES (vacuum and force-free fields)
 
+## Final summary (C7 stopped on request, 2026-11-12 late evening)
+
+No quasisymmetric non-symmetric vacuum or force-free field was found. Four sub-cases are closed; three stay open.
+"Weak QS" below = the |B| profile along the field lines of one flux surface is the same up to a shift of the
+potential; it is implied by the triple-product, two-term, Boozer and symmetry-field forms, and it allows profile
+functions that differ from line to line (C1's caveat for closed lines with rational iota).
+
+### Results (with evidence level and hypotheses)
+
+1. **LEMMA, resonant vacuum fields.** chi in C^2 on a connected open set of R^3, Laplace chi = 0 and
+   grad chi . grad|grad chi|^2 = 0  =>  chi = a x3 + b or a(phi + lam x3) + b after a rigid motion. So a vacuum field
+   with B.grad|B| = 0 is uniform or a(e_phi/rho + lam e_z): Euclidean-symmetric. Hypotheses: vacuum, |B| constant
+   along every field line; NO closed-line, nested-surface or compactness hypothesis.
+   Evidence: proof by hand + exact computer algebra (sympy over Q; 25 checks, ALL PASS). The planar case and the
+   final uniqueness step are by hand. Not refereed by P1/P2.
+   Files: `resonant_vacuum_lemma.md` (proof), `ph_proof.py` (certificate, 50 s); exploration `ph_frame.py`,
+   `ph_chain.py`, `ph_elim.py`, `ph_full.py`, `ph_cases.py`, `ph_caseA.py`, `ph_W3.py`.
+2. **LEMMA, formal rigidity of grad(phi).** A formal family chi = phi + sum eps^j chi_j of harmonic functions on an
+   axisymmetric solid torus, with flux functions psi(eps) -> psi0(R,Z) (nested closed contours, d_Z psi0 not
+   identically 0) and the triple-product form of QS to all orders, is a rigid motion of grad(phi) to all orders.
+   Hypotheses: vacuum, solid torus, family smooth in eps with a first non-rigid Taylor term (families singular
+   at eps = 0 are not covered). Evidence: proved by hand (elementary); first order = Plunk-Helander 2018.
+   Not refereed. File: `toroidal_seed_rigidity.md`.
+3. **LEMMA, Weierstrass / harmonic-morphism vacuum class.** zeta(x) from N(zeta).x = g(zeta), B = grad Im F(zeta),
+   F and g arbitrary holomorphic (Lopez arXiv:2610.29921 = log zeta with a cubic g, and his configurations A-D).
+   On a region filled by compact invariant tori (then all lines are closed), weak QS for ANY choice of flux
+   function psi(lambda, beta) forces g = translation and B = c grad(phi).
+   Evidence: proof by hand; every formula of the set-up checked to 1e-40 (mpmath, random Laurent polynomials g),
+   the final algebraic step exact (sympy). Not refereed.
+   Files: `harmonic_morphism_class.md` (proof), `hm_class.py` (PASS).
+4. **DEAD (numerical), Sengupta et al. vacuum families** (arXiv:2610.28466, `refs/vacuum_nested_surfaces.tex`):
+   not QS off the axis. Normalised triple product (n x grad F).grad G/(norms), F=|B|^2, G=B.grad F, with the exact
+   label direction n: rms 0.17-0.48 on 3000 points for the paraboloidal (iota = 1/sqrt5) and ellipsoidal reference
+   members, plain and Gardner-deformed (eps = 0.05, 0.1); div B, B.grad psi ~ 1e-13. Parameter scan
+   (m, m_g, u0, v0, delta, N = 1, 2, eps): 2400 random members, rms >= 0.10; Nelder-Mead minima 0.02-0.18, all at
+   degenerate-modulus edges (near-symmetric limits). Hypotheses: non-resonant weak QS, float64, local test.
+   NUMERICAL ONLY. Files: `vns_jax.py`, `vns_test2.py`, `vns_scan.py`, `vns_scan.txt`, `vns_scan.json`.
+
+By-products: along the field lines of a resonant vacuum field N + 4k^2 is conserved; the published label of the
+Sengupta fields has a label-free normal n = (bA, -eA, e^2 - b^2) valid for any profiles (used for Gardner members).
+
+### Still numerical or unrefereed
+- Item 4 above is numerical. Items 1-3 have written proofs but no referee has read them.
+- `vqs_jets.py` / `vqs_search.py` (ansatz-free jet search, see below): validated (`vqs_validate2.py`: exact symmetric
+  polynomial jet gives |T3| = 4e-14, Killing defect 1e-16; non-symmetric 29 / 0.30). The first search run
+  (N = 13) was stopped after ONE random start: it converged (|T3| 1.6e4 -> 9e-25, 105 evaluations) to a JUNK jet:
+  coefficients ran to norm 7e5, rank defect |grad F x grad G| = 3.5e-8, |G|/|F| = 1e-4, Jacobian nullity 175,
+  Killing defect 0.06-0.29 (meaningless on a degenerate jet). So the plain search is attracted by the degenerate
+  branches; it needs a normalisation that keeps grad F x grad G away from 0 (e.g. fix a second-order coefficient
+  and add a bound on |y|, or deflate G = k(F)). No claim rests on this run.
+
+### Open cases in this lane, and the first step for each
+1. **Non-resonant vacuum fields far from grad(phi), outside the harmonic-morphism class.** psi-free formulation
+   (derived here, not yet used): for any field, weak QS with grad F x grad G != 0 is equivalent to
+   T3 := det(grad F, grad G, grad H) = 0, F = |B|^2, G = B.grad F, H = B.grad G (then any first integral psi(F,G)
+   of dF/dtau = G, dG/dtau = h(F,G) is a flux function). For vacuum this is ONE fourth-order equation for a
+   harmonic function chi. First step: run `SW_MEM_GB=5 swarm/sw run C7 swarm/C7/vqs_search.py 13 8 0.5 1.0`
+   (Levenberg-Marquardt on harmonic jets of degree N, 192 unknowns against 220 equations at N = 13), read the
+   Killing defect of each converged jet, discard the junk branches (rank defect grad F x grad G = 0, where G = k(F)
+   and |B| is monotonic along lines; resonant G = 0), and confirm survivors at N + 2. The one start evaluated so
+   far went to the junk branch, so first add a normalisation against it (see above).
+   Also: vacuum needs a regular axis (a zero-field axis would need a non-zero circulation on small poloidal
+   loops), so the Garren-Boozer overdetermination applies; P2's near-axis tower specialised to vacuum
+   (Laplace's equation in Mercier coordinates) is the route to a proof.
+2. **R-separable coordinates / Whittaker integrals.** Only the Sengupta paired construction (two Whittaker-Bergman
+   blocks on confocal quadrics) was tested, numerically. First step: write the potential as Im[F1(u + i zeta) +
+   F2(v + i zeta)] with general profiles on the ellipsoidal/paraboloidal webs (formulas in `vns_jax.py`), impose
+   T3 = 0 as an ODE condition on the profiles instead of scanning the elliptic-function family; then cyclidic
+   (R-separable) webs. The harmonic-morphism lemma covers single blocks only.
+3. **Constant-lambda force-free fields** (curl B = lam B, superpositions with different symmetry axes): not
+   started. First step: T3 test (file `vqs_jets.py` gives the psi-free condition; replace the harmonic jet by a
+   Beltrami jet) on sums of two Lundquist / Chandrasekhar-Kendall modes with different axes, and the
+   prolongation count for {curl B = lam B, T3 = 0} at such a sum. C3's Theorem B already covers force-free fields
+   with B.grad|B| = 0.
+
+---- (history below) ----
+
 Status: round 6 (after 2nd restart, 23:25). Items 1, 2, 3, 6 done. Next: item 4 (Whittaker / separable, psi unknown), item 5 (force-free superpositions). Item 3 DONE (LEMMA, `resonant_vacuum_lemma.md`, certificate `ph_proof.py` ALL PASS). (old status: round 3.) Item 1 done for reference members (not QS). Item 3 (resonant vacuum classification) in
 progress by moving-frame prolongation (`ph_frame.py`), going well. Parameter scan of item 1 running.
 
