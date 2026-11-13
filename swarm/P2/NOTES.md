@@ -136,3 +136,24 @@ C2 step 1, P1 Theorem A (accepted; logic and Lemma S checked by hand, rigid_rank
   complex solvability condition per harmonic 2n, 3n, .. against finitely many constants, so F_4(eps) ~ eps^j
   with j large: explains residuals 1e-6 "neither converging nor growing"; test by eps-scaling on the branch.
 - Referee: I take C7 toroidal_seed_rigidity.md and C1 zero_axis_rigidity.md (if time); rest left to P1.
+
+## 08:10 bifurcation-seed search at P_4 (third-order QS): counts measured, no seed found
+- `cok.py 4 2` (generic axisymmetric seed of linax): mode-n linearisation of P_4 has 110 real unknowns, rank 108
+  (structural kernel 2 = one complex dangling function, zero axis component), and adding mode-n B
+  perturbations raises the rank to 110: QS COKERNEL = 1 COMPLEX FUNCTION at P_4, 0 at P_2, P_3. (numerical
+  ranks, gap clean.) This is the Garren-Boozer -1 with the axis unknown.
+- Manifold of axisymmetric P_4 solutions with G0 and p'(0) frozen: dimension k = 21 (tangent space of R0 = 0;
+  includes the z-translation gauge and constants P_4 leaves dangling).
+- Extra mode-n kernel (bifurcation) = 2 complex = 4 real conditions on the seed: confirmed (`bif3.py`:
+  derivative of the Lyapunov-Schmidt reduced matrix along the seed manifold has rank exactly 4).
+- Searches for a zero from the generic seed: `bif.py` (bordered LM) stalls at 0.13; `bif2.py` (variable
+  projection on slope) and `bif3.py` (Newton on the reduced matrix) both run away to degenerate seeds
+  (iota0 -> 0.005, coefficients -> 1e2, kernel vector concentrated in x_4 with zero axis part). No
+  bifurcation seed with O(1) constants found from this start. NOT a proof that none exists (one start).
+- Consequence of the count for the non-linear runs: unknowns beyond 2nd order = one function + k constants,
+  conditions = 2 functions; in Fourier 2nf + k unknowns against 4nf + 2 equations: UNDERDETERMINED for
+  nf <= (k-2)/2 ~ 9. So the 3rd-order residuals at nf = 5, 7, 9 cannot show a floor whatever the truth is.
+  At 4th order (P_5; cumulative count -4) the system is overdetermined from nf ~ 3 on: the test must be
+  done there. Needs the P_5 axisymmetric stall fixed. Doing that next.
+- The first instance's nf=5 near-solution (eps 0.05) is stellarator-symmetric with all coefficients O(1)
+  (|x_n| = 1.0, 1.6, 0.6, 0.85, 0.56; B consts <= 0.75): not junk.

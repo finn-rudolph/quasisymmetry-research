@@ -1,0 +1,47 @@
+axisymmetric seed res 7.0e-15
+start: seed res 7.0e-15 slope 4.6625e-01  (unknowns 76, mode-n unknowns 110)
+it 0 slope 2.316e-01 mu 1e-01 dimT 21 sv(Jr) [0.51 0.46 0.14 0.12 0.07 0.07] |v| 96.3 5s
+it 1 slope 1.195e-01 mu 1e-08 dimT 21 sv(Jr) [0.3  0.21 0.05 0.04 0.03 0.03] |v| 290.3 7s
+it 2 slope 5.573e-02 mu 1e-03 dimT 21 sv(Jr) [0.08 0.04 0.01 0.01 0.01 0.01] |v| 674.3 10s
+it 3 slope 3.046e-02 mu 1e-03 dimT 21 sv(Jr) [0.02 0.01 0.   0.   0.   0.  ] |v| 1515.7 13s
+it 4 slope 1.473e-02 mu 0e+00 dimT 21 sv(Jr) [0.01 0.   0.   0.   0.   0.  ] |v| 4822.8 15s
+it 5 slope 8.148e-03 mu 1e-03 dimT 21 sv(Jr) [0. 0. 0. 0. 0. 0.] |v| 8217.1 18s
+it 6 slope 4.271e-03 mu 0e+00 dimT 21 sv(Jr) [9.02e-04 3.87e-04 2.24e-04 1.52e-04 8.65e-05 8.41e-05] |v| 19522.7 21s
+it 7 slope 3.324e-03 mu 0e+00 dimT 21 sv(Jr) [2.94e-04 2.25e-04 1.70e-04 1.33e-04 1.15e-04 9.46e-05] |v| 23373.5 24s
+it 8 slope 2.958e-03 mu 0e+00 dimT 21 sv(Jr) [0. 0. 0. 0. 0. 0.] |v| 28195.8 26s
+it 9 slope 2.804e-03 mu 0e+00 dimT 21 sv(Jr) [0. 0. 0. 0. 0. 0.] |v| 31956.1 29s
+it 10 slope 2.671e-03 mu 0e+00 dimT 21 sv(Jr) [0. 0. 0. 0. 0. 0.] |v| 36259.9 32s
+it 11 slope 2.583e-03 mu 0e+00 dimT 21 sv(Jr) [0. 0. 0. 0. 0. 0.] |v| 37812.4 35s
+it 12 slope 2.525e-03 mu 0e+00 dimT 21 sv(Jr) [0. 0. 0. 0. 0. 0.] |v| 40434.7 38s
+it 13 slope 2.494e-03 mu 0e+00 dimT 21 sv(Jr) [0. 0. 0. 0. 0. 0.] |v| 41584.1 41s
+it 14 slope 2.458e-03 mu 0e+00 dimT 21 sv(Jr) [0. 0. 0. 0. 0. 0.] |v| 43288.6 43s
+it 15 slope 2.402e-03 mu 0e+00 dimT 21 sv(Jr) [0. 0. 0. 0. 0. 0.] |v| 45943.8 46s
+it 16 slope 2.383e-03 mu 1e-03 dimT 21 sv(Jr) [0. 0. 0. 0. 0. 0.] |v| 46958.8 49s
+it 17 slope 2.380e-03 mu 1e-01 dimT 21 sv(Jr) [0. 0. 0. 0. 0. 0.] |v| 47107.2 52s
+it 18 slope 2.380e-03 mu 1e+00 dimT 21 sv(Jr) [0. 0. 0. 0. 0. 0.] |v| 47128.3 55s
+it 19 slope 2.379e-03 mu 1e+00 dimT 21 sv(Jr) [0. 0. 0. 0. 0. 0.] |v| 47148.9 58s
+it 20 slope 2.379e-03 mu 1e+00 dimT 21 sv(Jr) [0. 0. 0. 0. 0. 0.] |v| 47166.5 60s
+it 21 slope 2.379e-03 mu 1e+00 dimT 21 sv(Jr) [0. 0. 0. 0. 0. 0.] |v| 47182.0 63s
+it 22 slope 2.379e-03 mu 1e+01 dimT 21 sv(Jr) [0. 0. 0. 0. 0. 0.] |v| 47184.2 66s
+it 23 slope 2.379e-03 mu 1e+01 dimT 21 sv(Jr) [0. 0. 0. 0. 0. 0.] |v| 47185.6 69s
+it 24 slope 2.379e-03 mu 1e+01 dimT 21 sv(Jr) [0. 0. 0. 0. 0. 0.] |v| 47187.3 71s
+it 25 slope 2.379e-03 mu 1e+01 dimT 21 sv(Jr) [0. 0. 0. 0. 0. 0.] |v| 47188.5 74s
+it 26 slope 2.379e-03 mu 1e+01 dimT 21 sv(Jr) [0. 0. 0. 0. 0. 0.] |v| 47190.1 77s
+it 27 slope 2.379e-03 mu 1e+01 dimT 21 sv(Jr) [0. 0. 0. 0. 0. 0.] |v| 47191.2 80s
+it 28 slope 2.379e-03 mu 1e+01 dimT 21 sv(Jr) [0. 0. 0. 0. 0. 0.] |v| 47192.7 82s
+it 29 slope 2.379e-03 mu 1e+02 dimT 21 sv(Jr) [0. 0. 0. 0. 0. 0.] |v| 47193.0 85s
+it 30 slope 2.379e-03 mu 1e+02 dimT 21 sv(Jr) [0. 0. 0. 0. 0. 0.] |v| 47193.2 88s
+it 31 slope 2.379e-03 mu 1e+02 dimT 21 sv(Jr) [0. 0. 0. 0. 0. 0.] |v| 47193.4 91s
+it 32 slope 2.379e-03 mu 1e+02 dimT 21 sv(Jr) [0. 0. 0. 0. 0. 0.] |v| 47193.7 94s
+it 33 slope 2.379e-03 mu 1e+02 dimT 21 sv(Jr) [0. 0. 0. 0. 0. 0.] |v| 47193.9 96s
+it 34 slope 2.379e-03 mu 1e+02 dimT 21 sv(Jr) [0. 0. 0. 0. 0. 0.] |v| 47194.1 99s
+it 35 slope 2.379e-03 mu 1e+02 dimT 21 sv(Jr) [0. 0. 0. 0. 0. 0.] |v| 47194.2 102s
+it 36 slope 2.379e-03 mu 1e+02 dimT 21 sv(Jr) [0. 0. 0. 0. 0. 0.] |v| 47194.3 105s
+it 37 slope 2.379e-03 mu 1e+02 dimT 21 sv(Jr) [0. 0. 0. 0. 0. 0.] |v| 47194.4 108s
+it 38 slope 2.379e-03 mu 1e+02 dimT 21 sv(Jr) [0. 0. 0. 0. 0. 0.] |v| 47194.6 111s
+no decrease at it 39
+FINAL N 4 n 2 slope 2.379e-03 seedres 6.0e-13 | iota [0.0048 0.5857] pp [ 0.3    25.5276] I [ 0.1968 54.2295] G [ 1.     -0.1509 -6.7437]
+  B1 [-0.1113  0.0185] B2 [-0.3676 -0.4362 -0.0273] B3 [-4.4873 -2.8539  0.265  -0.391 ]
+  axis x0 [ 9.99900e-01  1.44000e-02 -3.91645e+01] x1 [[0.111, 0.002, 0.502], [-0.019, -0.0, -9.065]]
+  kernel vector: axis (cos|sin) [[1.0, 0.011, 0.139], [-0.0, -0.5, -0.085]] ; |x1| 27.57 |x2| 419.65 |x3| 5797.26
+  mode-n operator (2205, 110): singular values < 1e-9 s0: 6 ; smallest 6: [1.0e-11 1.0e-11 5.2e-12 5.2e-12 9.4e-21 8.2e-21]

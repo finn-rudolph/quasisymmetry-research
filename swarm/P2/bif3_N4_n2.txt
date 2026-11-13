@@ -1,0 +1,70 @@
+axisymmetric seed res 7.0e-15
+start: seed res 7.0e-15 slope 4.6625e-01  (unknowns 76, mode-n unknowns 110)
+it 0 slope 2.316e-01 mu 1e-01 dimT 21 sv(Jr) [0.51 0.46 0.14 0.12 0.07 0.07] |v| 96.3 5s
+it 1 slope 1.195e-01 mu 1e-08 dimT 21 sv(Jr) [0.3  0.21 0.05 0.04 0.03 0.03] |v| 290.3 7s
+it 2 slope 5.573e-02 mu 1e-03 dimT 21 sv(Jr) [0.08 0.04 0.01 0.01 0.01 0.01] |v| 674.3 9s
+it 3 slope 3.046e-02 mu 1e-03 dimT 21 sv(Jr) [0.02 0.01 0.   0.   0.   0.  ] |v| 1515.7 12s
+it 4 slope 1.473e-02 mu 0e+00 dimT 21 sv(Jr) [0.01 0.   0.   0.   0.   0.  ] |v| 4822.8 15s
+it 5 slope 8.148e-03 mu 1e-03 dimT 21 sv(Jr) [0. 0. 0. 0. 0. 0.] |v| 8217.1 18s
+it 6 slope 4.271e-03 mu 0e+00 dimT 21 sv(Jr) [9.02e-04 3.87e-04 2.24e-04 1.52e-04 8.65e-05 8.41e-05] |v| 19522.7 20s
+it 7 slope 3.324e-03 mu 0e+00 dimT 21 sv(Jr) [2.94e-04 2.25e-04 1.70e-04 1.33e-04 1.15e-04 9.46e-05] |v| 23373.5 23s
+it 8 slope 2.958e-03 mu 0e+00 dimT 21 sv(Jr) [0. 0. 0. 0. 0. 0.] |v| 28195.8 26s
+it 9 slope 2.804e-03 mu 0e+00 dimT 21 sv(Jr) [0. 0. 0. 0. 0. 0.] |v| 31956.1 29s
+it 10 slope 2.671e-03 mu 0e+00 dimT 21 sv(Jr) [0. 0. 0. 0. 0. 0.] |v| 36259.9 32s
+it 11 slope 2.583e-03 mu 0e+00 dimT 21 sv(Jr) [0. 0. 0. 0. 0. 0.] |v| 37812.4 35s
+it 12 slope 2.525e-03 mu 0e+00 dimT 21 sv(Jr) [0. 0. 0. 0. 0. 0.] |v| 40434.7 39s
+it 13 slope 2.494e-03 mu 0e+00 dimT 21 sv(Jr) [0. 0. 0. 0. 0. 0.] |v| 41584.1 42s
+it 14 slope 2.458e-03 mu 0e+00 dimT 21 sv(Jr) [0. 0. 0. 0. 0. 0.] |v| 43288.6 44s
+it 15 slope 2.402e-03 mu 0e+00 dimT 21 sv(Jr) [0. 0. 0. 0. 0. 0.] |v| 45943.8 48s
+it 16 slope 2.383e-03 mu 1e-03 dimT 21 sv(Jr) [0. 0. 0. 0. 0. 0.] |v| 46958.8 51s
+it 17 slope 2.380e-03 mu 1e-01 dimT 21 sv(Jr) [0. 0. 0. 0. 0. 0.] |v| 47107.2 54s
+it 18 slope 2.380e-03 mu 1e+00 dimT 21 sv(Jr) [0. 0. 0. 0. 0. 0.] |v| 47128.3 57s
+it 19 slope 2.379e-03 mu 1e+00 dimT 21 sv(Jr) [0. 0. 0. 0. 0. 0.] |v| 47148.9 60s
+it 20 slope 2.379e-03 mu 1e+00 dimT 21 sv(Jr) [0. 0. 0. 0. 0. 0.] |v| 47166.5 62s
+it 21 slope 2.379e-03 mu 1e+00 dimT 21 sv(Jr) [0. 0. 0. 0. 0. 0.] |v| 47182.0 65s
+it 22 slope 2.379e-03 mu 1e+01 dimT 21 sv(Jr) [0. 0. 0. 0. 0. 0.] |v| 47184.2 68s
+it 23 slope 2.379e-03 mu 1e+01 dimT 21 sv(Jr) [0. 0. 0. 0. 0. 0.] |v| 47185.6 71s
+it 24 slope 2.379e-03 mu 1e+01 dimT 21 sv(Jr) [0. 0. 0. 0. 0. 0.] |v| 47187.3 73s
+it 25 slope 2.379e-03 mu 1e+01 dimT 21 sv(Jr) [0. 0. 0. 0. 0. 0.] |v| 47188.5 77s
+it 26 slope 2.379e-03 mu 1e+01 dimT 21 sv(Jr) [0. 0. 0. 0. 0. 0.] |v| 47190.1 80s
+it 27 slope 2.379e-03 mu 1e+01 dimT 21 sv(Jr) [0. 0. 0. 0. 0. 0.] |v| 47191.2 83s
+it 28 slope 2.379e-03 mu 1e+01 dimT 21 sv(Jr) [0. 0. 0. 0. 0. 0.] |v| 47192.7 85s
+it 29 slope 2.379e-03 mu 1e+02 dimT 21 sv(Jr) [0. 0. 0. 0. 0. 0.] |v| 47193.0 88s
+it 30 slope 2.379e-03 mu 1e+02 dimT 21 sv(Jr) [0. 0. 0. 0. 0. 0.] |v| 47193.2 91s
+it 31 slope 2.379e-03 mu 1e+02 dimT 21 sv(Jr) [0. 0. 0. 0. 0. 0.] |v| 47193.4 94s
+it 32 slope 2.379e-03 mu 1e+02 dimT 21 sv(Jr) [0. 0. 0. 0. 0. 0.] |v| 47193.7 96s
+it 33 slope 2.379e-03 mu 1e+02 dimT 21 sv(Jr) [0. 0. 0. 0. 0. 0.] |v| 47193.9 99s
+it 34 slope 2.379e-03 mu 1e+02 dimT 21 sv(Jr) [0. 0. 0. 0. 0. 0.] |v| 47194.1 102s
+it 35 slope 2.379e-03 mu 1e+02 dimT 21 sv(Jr) [0. 0. 0. 0. 0. 0.] |v| 47194.2 105s
+it 36 slope 2.379e-03 mu 1e+02 dimT 21 sv(Jr) [0. 0. 0. 0. 0. 0.] |v| 47194.3 107s
+it 37 slope 2.379e-03 mu 1e+02 dimT 21 sv(Jr) [0. 0. 0. 0. 0. 0.] |v| 47194.4 110s
+it 38 slope 2.379e-03 mu 1e+02 dimT 21 sv(Jr) [0. 0. 0. 0. 0. 0.] |v| 47194.6 113s
+no decrease at it 39
+FINAL N 4 n 2 slope 2.379e-03 seedres 6.0e-13 | iota [0.0048 0.5857] pp [ 0.3    25.5276] I [ 0.1968 54.2295] G [ 1.     -0.1509 -6.7437]
+  B1 [-0.1113  0.0185] B2 [-0.3676 -0.4362 -0.0273] B3 [-4.4873 -2.8539  0.265  -0.391 ]
+  axis x0 [ 9.99900e-01  1.44000e-02 -3.91645e+01] x1 [[0.111, 0.002, 0.502], [-0.019, -0.0, -9.065]]
+  kernel vector: axis (cos|sin) [[1.0, 0.011, 0.139], [-0.0, -0.5, -0.085]] ; |x1| 27.57 |x2| 419.65 |x3| 5797.26
+  mode-n operator (2205, 110): singular values < 1e-9 s0: 6 ; smallest 6: [1.0e-11 1.0e-11 5.2e-12 5.2e-12 9.4e-21 8.2e-21]
+start: seedres 7.0e-15 structural kernel 2; lowest non-structural sv/s0: [0. 0. 0. 0. 0. 0. 0. 0.]
+it 0 sigma/s0 6.843e-05 step 1.00 |dt| 4.36e+00 sv(D) [9.14e-03 4.38e-03 1.87e-03 6.17e-04 5.83e-12] dist 4.30 8s
+it 1 sigma/s0 1.926e-05 step 1.00 |dt| 6.69e+00 sv(D) [3.10e-03 1.01e-03 4.49e-04 1.73e-04 4.12e-12] dist 10.75 13s
+it 2 sigma/s0 4.592e-06 step 1.00 |dt| 9.42e+00 sv(D) [1.04e-03 2.34e-04 1.12e-04 5.22e-05 3.08e-12] dist 19.54 18s
+it 3 sigma/s0 1.086e-06 step 1.00 |dt| 9.25e+00 sv(D) [3.25e-04 4.88e-05 3.22e-05 2.30e-05 1.79e-12] dist 26.60 22s
+it 4 sigma/s0 3.280e-07 step 1.00 |dt| 7.81e+00 sv(D) [1.17e-04 1.79e-05 1.10e-05 7.46e-06 1.14e-12] dist 31.68 28s
+it 5 sigma/s0 9.832e-08 step 1.00 |dt| 8.85e+00 sv(D) [4.00e-05 6.50e-06 4.59e-06 1.89e-06 9.43e-13] dist 37.08 34s
+it 6 sigma/s0 2.422e-08 step 1.00 |dt| 1.88e+01 sv(D) [1.56e-05 2.42e-06 2.05e-06 8.61e-07 7.99e-13] dist 47.13 40s
+it 7 sigma/s0 6.712e-09 step 1.00 |dt| 1.85e+01 sv(D) [4.67e-06 8.84e-07 7.99e-07 2.91e-07 6.40e-13] dist 61.71 46s
+it 8 sigma/s0 1.859e-09 step 1.00 |dt| 2.80e+01 sv(D) [1.49e-06 3.44e-07 2.59e-07 9.49e-08 4.65e-13] dist 84.86 52s
+it 9 sigma/s0 5.007e-10 step 1.00 |dt| 4.01e+01 sv(D) [4.84e-07 1.37e-07 8.16e-08 3.25e-08 3.35e-13] dist 117.86 58s
+it 10 sigma/s0 1.149e-10 step 1.00 |dt| 4.57e+01 sv(D) [1.45e-07 4.19e-08 2.16e-08 9.19e-09 2.27e-13] dist 157.57 64s
+it 11 sigma/s0 2.686e-11 step 1.00 |dt| 6.53e+01 sv(D) [4.97e-08 1.49e-08 6.28e-09 2.74e-09 1.89e-13] dist 214.27 70s
+it 12 sigma/s0 6.403e-12 step 1.00 |dt| 9.26e+01 sv(D) [2.00e-08 4.45e-09 1.85e-09 7.68e-10 1.33e-13] dist 300.79 76s
+it 13 sigma/s0 1.559e-12 step 1.00 |dt| 1.23e+02 sv(D) [7.35e-09 1.39e-09 5.55e-10 2.03e-10 7.67e-14] dist 411.03 82s
+it 14 sigma/s0 4.093e-13 step 1.00 |dt| 1.72e+02 sv(D) [2.89e-09 4.08e-10 1.72e-10 5.42e-11 5.70e-14] dist 566.54 89s
+it 15 sigma/s0 1.109e-13 step 1.00 |dt| 1.92e+02 sv(D) [8.74e-10 1.29e-10 5.46e-11 1.16e-11 6.58e-14] dist 731.63 95s
+it 16 sigma/s0 2.547e-14 step 1.00 |dt| 2.12e+02 sv(D) [2.27e-10 4.70e-11 1.99e-11 2.82e-12 2.67e-13] dist 881.01 101s
+FINAL N 4 n 2 sigma/s0 2.55e-14 (next sv 1.11e-13) seedres 7.7e-12 | iota [ 0.0052 -3.5642] pp [   0.3    -213.5458] I [  0.7688 -80.9391] G [ 1.     -0.154  54.6523]
+  B1 [-0.3632  0.782 ] B2 [-2.9959 -7.0525 -6.5408] B3 [-8.5323  9.5495 19.961  -4.0127] B4 [-110.7367  -81.2066  -31.5663   57.6427   42.0469]
+  axis x0 [  0.9388   0.3445 -16.5433] x1 [[0.341, 0.125, 6.194], [-0.734, -0.269, -16.091]]
+  kernel vector (unit norm): axis (cos|sin) [[0.0, 0.0, 0.0], [0.0, -0.0, -0.0]] ; |x1| 0.000 |x2| 0.002 |x3| 0.069 |x4| 0.998
+[sw] 12 min since your last sync: update swarm/P2/NOTES.md, then run  swarm/sw sync P2 <TAG> "..."

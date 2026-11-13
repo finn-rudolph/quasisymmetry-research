@@ -1,0 +1,19 @@
+axisymmetric seed: res 7.0e-15
+slope at the seed 4.662e-01  |v| 7.37e+01  unknowns 76 + 109, rows 4410
+it 0 |res| 4.246e-01 (seed 1.0e-01, kernel 4.1e-01) mu 1e-06 |v| 7.37e+01 8s
+it 5 |res| 3.088e-01 (seed 9.4e-02, kernel 2.9e-01) mu 1e-06 |v| 7.37e+01 9s
+it 10 |res| 2.590e-01 (seed 8.5e-02, kernel 2.4e-01) mu 1e-06 |v| 7.37e+01 10s
+it 15 |res| 2.277e-01 (seed 7.9e-02, kernel 2.1e-01) mu 1e-06 |v| 7.37e+01 12s
+it 20 |res| 2.073e-01 (seed 7.4e-02, kernel 1.9e-01) mu 1e-06 |v| 7.37e+01 13s
+it 25 |res| 1.933e-01 (seed 6.7e-02, kernel 1.8e-01) mu 1e-07 |v| 7.37e+01 15s
+it 30 |res| 1.558e-01 (seed 5.6e-02, kernel 1.5e-01) mu 1e-07 |v| 7.40e+01 17s
+it 35 |res| 1.482e-01 (seed 5.0e-02, kernel 1.4e-01) mu 1e-07 |v| 7.42e+01 19s
+it 40 |res| 1.434e-01 (seed 4.6e-02, kernel 1.4e-01) mu 1e-07 |v| 7.44e+01 20s
+it 45 |res| 1.398e-01 (seed 4.3e-02, kernel 1.3e-01) mu 1e-07 |v| 7.46e+01 22s
+it 50 |res| 1.368e-01 (seed 4.1e-02, kernel 1.3e-01) mu 1e-07 |v| 7.48e+01 23s
+it 55 |res| 1.343e-01 (seed 4.0e-02, kernel 1.3e-01) mu 1e-07 |v| 7.50e+01 24s
+FINAL N 4 n 2 res 1.325e-01 | iota [ 0.1045 -1.0137] pp [ 0.3    -4.8409] I [ 0.1901 -0.7883] G [ 1.     -0.1699  1.3657]
+  B1 [-0.531   0.0065] B2 [-0.0183 -0.646  -0.039 ] B3 [-2.6252  1.0937  0.1694  0.0907]
+  axis x0 [1.0124 0.0078 0.    ] x1 [[0.521, 0.004, 0.057], [-0.007, -0.005, -1.849]]
+  bordered Jacobian (4410, 185): sv below 1e-9: 20, 1e-6: 20 ; last kept sv/s0 8.6e-06
+  kernel vector: axis (cos|sin) [[1.0, 0.013, -0.014], [0.012, -0.503, -0.034]] ; |x1| 4.46 |x2| 12.63 |x3| 37.06
