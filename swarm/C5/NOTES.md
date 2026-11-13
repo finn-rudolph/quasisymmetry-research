@@ -167,3 +167,18 @@ ONE-SURFACE SYSTEM (necessary on each flux surface): x(s,t) with E = E(t), F = c
   isodynamic deflation: n=7 res 2e-15, killr 0.15, Evar 0.18. n=8 running (promote_c1_K1_lev3_cand12.txt).
   killr falling with n (0.37 -> 0.15) looks like the artifact pattern (non-Killing part pushed to higher order).
 - Class II K=2 n=3 deflated hit rates: strong 5/60, 6/60; weak 4/60, 10/60. All presumably of type (A).
+
+## 08:05 (11-13) update: both leads are truncation artifacts; Killing diagnostic corrected
+- `kill_by_degree.py`: Killing defect restricted to monomials of total degree <= m.
+  Lead (B) (class I K=1 level 3, n=8): defect 1e-15 for every m <= 7, 7e-2 only at m = 8.
+  Lead (A) (class II K=2 strong, n=5): defect 1e-15 for m <= 3, 0.35 only at the top degree m = 4.
+  So both are Killing solutions with free top-degree coefficients (the top degree of a truncated jet is constrained
+  only by the symbol). DEAD. All earlier "NONKILLING/CANDIDATE" flags from full-degree defects (kill0, killr) in
+  class II and in class I K=1 runs were of this kind; the old class II deflation was fooled the same way.
+- Unaffected: dp_enum (Killing test on the exact r=0 surface), class I K>=2 searches (Killing excluded by forcing
+  two harmonics nonzero at the base point, a degree-0 statement).
+- Fix: jets3d deflation and diagnostics now use low-degree data only: k00 (class II: x_s on the base line is a
+  Killing field there = neighbouring lines infinitesimally congruent) and klow (degree <= nmax-2).
+  With it: class II K=2 strong n=3: 0/12 converge (old deflation: 5/60 artifacts).
+- queue4.sh running (outputs j3v2_*): class II K=2,3 levels 1 and 0; class I harmonics {1,3}, {2,3}, {1,2,3} level 3.
+  Stopped the old queues (their class II K=3 runs used the flawed deflation).

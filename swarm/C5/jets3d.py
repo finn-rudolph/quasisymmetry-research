@@ -127,7 +127,10 @@ class J3:
 
     def kill2(self, X, Xs):
         """Squared relative lstsq defect of x_s = alpha + beta x X on the r = 0 surface (differentiable)."""
-        n1 = self.n + 1; nmax = self.n if self.cls == 1 else self.n - 1
+        # Only LOW-degree data: the top-degree coefficients of a truncated jet are under-constrained, so a Killing
+        # solution padded with top-degree junk has a nonzero full defect (found 11-13). Class II: degree 0 only, i.e.
+        # x_s on the base line = Killing field there (infinitesimal congruence of neighbouring field lines).
+        n1 = self.n + 1; nmax = 0 if self.cls == 2 else max(self.n - 2, 0)
         X0, U0 = X[:, :, 0, :nmax + 1], Xs[:, :, 0, :nmax + 1]
         cols = []
         for q in range(3):
@@ -148,7 +151,7 @@ class J3:
         Evar = (np.linalg.norm(E[0, 1:]) / (abs(E[0, 0]) + 1e-300) if self.cls == 1 else
                 np.linalg.norm(Efull[:, 0, 0] - E[0, 0]) / np.sqrt(self.Ns) / (abs(E[0, 0]) + 1e-300))
         nmax = n if self.cls == 1 else n - 1          # x_s is exact up to this total degree
-        def defect(amax):
+        def defect(amax, nmax=nmax):
             cols = []
             for a0 in range(amax + 1):
                 for q in range(6):
@@ -165,7 +168,8 @@ class J3:
             return float(np.linalg.norm(A @ sol - b) / (np.linalg.norm(b) + 1e-300))
         amps = [float(np.sqrt(np.sum(co[:, 2 * k - 1, 0, 0] ** 2 + co[:, 2 * k, 0, 0] ** 2))) for k in range(1, self.K + 1)]
         svt = np.linalg.svd(Xt.transpose(0, 2, 3, 1).reshape(-1, 3), compute_uv=False)
-        return dict(kill0=defect(0), killr=defect(n), planar=float(svt[-1] / svt[0]), Evar_t=float(Evar),
+        return dict(kill0=defect(0), killr=defect(n), klow=defect(n, max(nmax - 2, 0)), k00=float(np.sqrt(self.kill2(jnp.asarray(X), jnp.asarray(Xs)))),
+                    planar=float(svt[-1] / svt[0]), Evar_t=float(Evar),
                     E0=float(E[0, 0]), amps=amps)
 
 
@@ -193,7 +197,7 @@ if __name__ == "__main__":
     pinorm = float(sys.argv[8]) if len(sys.argv) > 8 else 0.0; defl = float(sys.argv[9]) if len(sys.argv) > 9 else 0.0
     isodefl = float(sys.argv[10]) if len(sys.argv) > 10 else 0.0
     hset = [int(v) for v in sys.argv[11].split(",")] if len(sys.argv) > 11 else None
-    S = J3(K, n, fix, cls, strong, pinorm, defl, isodefl, hset); rng = np.random.default_rng(seed)
+    S = J3(K, n, fix, cls, strong, pinorm, defl, isodefl, hset); rng = np.random.default_rng(seed); self_cls = cls
     print(f"class {cls} strong={strong} K={K} n={n}: unknowns {S.nth}, residuals {S.res(jnp.ones(S.nth) * 0.1).size}, fix={fix}", flush=True)
     t0 = time.time(); fs = []; nk = 0
     for i in range(nst):
@@ -201,11 +205,12 @@ if __name__ == "__main__":
         th, f = lm(S, rng.normal(size=S.nth) * 0.5); fs.append(f)
         if f < 1e-9:
             d = S.diag(th); Jm = np.asarray(S.jac(jnp.asarray(th))); sv = np.linalg.svd(Jm, compute_uv=False)
-            tag = ("NONKILLING" if d["killr"] > 1e-6 else "") + (" CANDIDATE" if d["killr"] > 1e-6 and d["Evar_t"] > 1e-4 and d["planar"] > 1e-6 else "")
-            nk += d["killr"] > 1e-6
-            print(f"start {i}: res={f:.1e} kill0={d['kill0']:.1e} killr={d['killr']:.1e} Evar_t={d['Evar_t']:.2e} "
+            nonk = d["klow"] > 1e-6 and (self_cls == 1 or d["k00"] > 1e-6)
+            tag = ("NONKILLING" if nonk else "") + (" CANDIDATE" if nonk and d["Evar_t"] > 1e-4 and d["planar"] > 1e-6 else "")
+            nk += nonk
+            print(f"start {i}: res={f:.1e} k00={d['k00']:.1e} klow={d['klow']:.1e} killr={d['killr']:.1e} Evar_t={d['Evar_t']:.2e} "
                   f"planar={d['planar']:.1e} amps={np.round(d['amps'], 3)} nullity={int(np.sum(sv < 1e-8 * sv[0]))} {tag} t={time.time()-t0:.0f}s", flush=True)
-            if d["killr"] > 1e-6: np.save(f"swarm/C5/j3_sol_c{cls}_K{K}_n{n}_s{seed}_{i}.npy", th)
+            if nonk: np.save(f"swarm/C5/j3_sol_c{cls}_K{K}_n{n}_s{seed}_{i}.npy", th)
     fs = np.array(fs)
     print(f"done: {np.sum(fs < 1e-9)}/{nst} converged, non-Killing {nk}; residual quantiles "
           f"{np.array2string(np.quantile(fs, [0, .25, .5, .75, 1]), precision=2)} t={time.time()-t0:.0f}s", flush=True)

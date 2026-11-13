@@ -1,1 +1,2 @@
 class 1 strong=3 K=1 n=6: unknowns 256, residuals 1667, fix=False
+start 14: res=2.5e-14 kill0=2.0e-14 killr=1.5e-01 Evar_t=2.49e+00 planar=7.9e-01 amps=[1.908] nullity=53 NONKILLING CANDIDATE t=474s

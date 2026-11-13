@@ -35,7 +35,7 @@ for f in files:
             if f2 < 1e-10: break
         th, S, n = best[0], S2, n + 1; d = S.diag(th)
         if best[1] < 1e-9: np.save(f.replace(f"_n{n0}_", f"_n{n}_"), th)
-        print(f"   [{time.time()-T0:.0f}s] n={n}: res={best[1]:.1e} kill0={d['kill0']:.1e} killr={d['killr']:.1e} Evar={d['Evar_t']:.1e} planar={d['planar']:.1e}", flush=True)
+        print(f"   [{time.time()-T0:.0f}s] n={n}: res={best[1]:.1e} k00={d['k00']:.1e} klow={d['klow']:.1e} killr={d['killr']:.1e} Evar={d['Evar_t']:.1e} planar={d['planar']:.1e}", flush=True)
         if best[1] > 1e-9: status = f"dies at n={n} (res {best[1]:.1e})"; break
     summary.append((f.split("/")[-1], status, d["killr"], d["Evar_t"]))
 print("SUMMARY")
