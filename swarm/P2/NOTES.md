@@ -112,6 +112,12 @@ C2 step 1, P1 Theorem A (accepted; logic and Lemma S checked by hand, rigid_rank
   second-order QS is solvable. Chain 2 (N=4 nf=5, nf=7, 16 rounds each) appends to `resume_c_N4_nf*.txt`.
   Next: eps = 0.1 and 0.02 with the scale fixed (does the floor scale like a power of eps?), nf = 11.
 
+- CORRECTION (13 Nov, afternoon): "chain 2" never ran. Its wait loop (`until ! pgrep -f resume.py`) matched
+  its own command line and hung for 6 h; both hung loops were stopped. The N=4 values at nf = 5 (1.25e-6,
+  still falling) and nf = 7 (1.46e-6) are therefore the 8-round values, not 24-round values. The two
+  continuations were relaunched directly (16 rounds each, appending to `resume_c_N4_nf5.txt` and
+  `resume_c_N4_nf7.txt`). Never wait with `pgrep -f <name>` inside a command line that contains <name>.
+
 ## Lemmas written (`lemma_ellipse.md`, 00:10)
 - Lemma R (proved): C != 0, u = xi_psi on each compact flux torus with xi_psi Killing and C^1 in psi
   => xi_psi independent of psi (eta = d xi/d psi is tangent to T_psi by div u = 0 and perpendicular to B by
