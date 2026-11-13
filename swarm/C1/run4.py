@@ -1,5 +1,7 @@
 """Orders 2-4 of the zero-field-axis weak-QS near-axis expansion with numeric A1, A2.
 Run: swarm/sw run C1 swarm/C1/run4.py [A1 A2]"""
+import os
+HERE = os.path.dirname(os.path.abspath(__file__)) + "/"
 import sympy as sp, pickle, time, sys
 import nae as M
 from nae import *
@@ -44,5 +46,5 @@ s4, c4 = solve_order(4, subs_all)
 print("labels 4:", s4["labels"])
 for c in c4:
     print("  cond4:", sp.factor(c))
-pickle.dump(dict(NUM=NUM, X=nae.X, subs_all=subs_all, c4=c4, s4=s4), open(f"order4_{a1}_{a2}.pkl".replace("/", "o"), "wb"))
+pickle.dump(dict(NUM=NUM, X=nae.X, subs_all=subs_all, c4=c4, s4=s4), open(HERE + f"order4_{a1}_{a2}.pkl".replace("/", "o"), "wb"))
 print("time", time.time() - t0)

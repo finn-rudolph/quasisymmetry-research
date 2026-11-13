@@ -1,4 +1,6 @@
 """Circular leading cross-section A1 = A2 = 1: orders 2-4.  Run: swarm/sw run C1 swarm/C1/run_circ.py"""
+import os
+HERE = os.path.dirname(os.path.abspath(__file__)) + "/"
 import sympy as sp, pickle, time
 from nae import *
 t0 = time.time()
@@ -37,7 +39,7 @@ print("X2 =", nae.X[2].T)
 s3, c3 = build(3, subs)
 for c in c3:
     print("  cond3:", sp.factor(c))
-pickle.dump(dict(s2=s2, sol2=sol2, free2=free2, s3=s3, c3=c3, X=nae.X, subs=subs), open("circ3.pkl", "wb"))
+pickle.dump(dict(s2=s2, sol2=sol2, free2=free2, s3=s3, c3=c3, X=nae.X, subs=subs), open(HERE + "circ3.pkl", "wb"))
 print("time", time.time() - t0)
 
 E.update({str(c): c for c in s3["consts"]})
@@ -49,5 +51,5 @@ print("X3 =", nae.X[3].T)
 s4, c4 = build(4, subs)
 for c in c4:
     print("  cond4:", sp.factor(c))
-pickle.dump(dict(s4=s4, c4=c4, X=nae.X, subs=subs, free3=free3), open("circ4.pkl", "wb"))
+pickle.dump(dict(s4=s4, c4=c4, X=nae.X, subs=subs, free3=free3), open(HERE + "circ4.pkl", "wb"))
 print("time", time.time() - t0)

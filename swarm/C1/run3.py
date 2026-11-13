@@ -1,4 +1,6 @@
 """Order 2 and 3 of the zero-field-axis weak-QS near-axis expansion. Run: swarm/sw run C1 swarm/C1/run3.py"""
+import os
+HERE = os.path.dirname(os.path.abspath(__file__)) + "/"
 import sympy as sp, pickle, time
 from nae import *
 t0 = time.time()
@@ -28,5 +30,5 @@ print("labels 3:", s3["labels"])
 rank, LN, conds3 = analyse(s3)
 for c in conds3:
     print("  cond3:", sp.factor(c))
-pickle.dump(dict(s2=s2, sol2=sol2, sol_c=sol_c, X2=X2, s3=s3, conds3=conds3), open("order3.pkl", "wb"))
+pickle.dump(dict(s2=s2, sol2=sol2, sol_c=sol_c, X2=X2, s3=s3, conds3=conds3), open(HERE + "order3.pkl", "wb"))
 print("time", time.time() - t0)

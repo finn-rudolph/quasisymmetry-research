@@ -1,6 +1,8 @@
 """Orders 2-4 with symbolic eccentricity: A1 = a (symbol), A2 = 1 (WLOG by scaling lengths).
 Reports resonances (values of a where A_n loses rank) and the order-4 conditions' w^2 and w' coefficients.
 Run: SW_TIMEOUT=3000 swarm/sw run C1 swarm/C1/run4sym.py"""
+import os
+HERE = os.path.dirname(os.path.abspath(__file__)) + "/"
 import sympy as sp, pickle, time, itertools
 from nae import *
 t0 = time.time()
@@ -58,5 +60,5 @@ for c in c4:
     other = sp.expand(e - sp.expand(e.coeff(W, 2).coeff(Wp, 0)) * W**2 - sp.expand(e.coeff(Wp, 1).coeff(W, 0)) * Wp)
     print("cond4: w^2 coeff:", cw2, "| w' coeff:", cwp, "| rest has w:", other.has(W) or other.has(Wp))
     rows.append((cw2, cwp))
-pickle.dump(dict(rows=rows, c4=c4, subs=subs), open("order4sym.pkl", "wb"))
+pickle.dump(dict(rows=rows, c4=c4, subs=subs), open(HERE + "order4sym.pkl", "wb"))
 print("time", time.time() - t0)
