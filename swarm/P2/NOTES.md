@@ -174,3 +174,14 @@ C2 step 1, P1 Theorem A (accepted; logic and Lemma S checked by hand, rigid_rank
   nf = 4; fifth order (P_6) 1 function + 31 vs 9 functions: overdetermined from nf = 2.
 - Running: `obs5.py` P_5 from the P_4 near-solution (eps 0.05, nfp 2), nf = 3 -> `obs5_N5_nf3.txt`,
   pickle `sol_d_N5_nf3.pkl`. Then nf = 5, and eps-scaling (argument f of obs5.py).
+- 08:40: first instance's chain 1 finished its N=4 nf=9 part: F_4(nf=9) = 1.46e-6 -> 7.55e-7 after 300
+  iterations, still creeping 3 % per 25 its (`resume_c_N4_nf9.txt`). By the count above this number cannot
+  decide anything. The remaining queued chains of the first instance (N=3 nf=9; reruns of N=4 nf=5, 7) are
+  still running (I was not permitted to stop them); they share my two cores, so the P_5 runs are slow.
+- (Clock correction: the times 08:10-08:40 written above by the second instance are ~25 min fast; real time
+  of this line is 08:14.) Write-up of the counts: `near_axis2.md`. First instance's N=3 nf=9 continuation:
+  F_3 = 3.95e-9 -> 4.4e-11 at nf = 9: second-order residual decays 4.7e-7, 4e-9, 4.4e-11 (nf 5, 7, 9).
+- `obs6.py` = `obs5.py` with a single JIT compilation (gn_solve recompiles at every call, which is most of
+  the "2 min per 25 its" of resume.py). Running: P_5, nfp 2, eps 0.05, p'(0) frozen at 0.143, nf = 5, from the
+  P_4 nf=5 near-solution -> `obs6_N5_nf5.txt`, `sol_e_N5_nf5.pkl`; and nf = 3 with p'(0) free
+  (`obs5_N5_nf3.txt`: 0.89 -> 3.1e-3 after 50 its, p'(0) drifting down 0.149 -> 0.067).
