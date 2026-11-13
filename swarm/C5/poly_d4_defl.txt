@@ -1,0 +1,1 @@
+degree 4 free coefs 85 points 255 mode qs

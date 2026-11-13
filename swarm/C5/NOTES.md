@@ -1,39 +1,49 @@
 # C5 NOTES (ansatz brute force)
 
-## SUMMARY (kept current; details in the dated log below)
-Status 11-13 08:25: no candidate. Every ansatz class searched contains only Euclidean-symmetric (or isodynamic /
-vacuum junk) quasisymmetric equilibria. All evidence numerical (Levenberg-Marquardt, float64) unless marked "hand".
+## SUMMARY (final state of the lane; details in the dated log below)
+Status 11-13 13:25: NO candidate. Every ansatz class searched contains only Euclidean-symmetric quasisymmetric
+equilibria (plus isodynamic / vacuum junk). All evidence is numerical (Levenberg-Marquardt, float64, residual
+threshold 1e-9..1e-10) unless marked "hand". "a/b" = converged starts / starts.
 
-Formulation used everywhere (validated on the iota=2 Solov'ev solution to 1e-12; = C6/P2 normal form):
+Formulation used everywhere (validated on the iota=2 Solov'ev solution to 1e-12; same as the C6/P2 normal form):
 x(r,s,t), u ~ x_s, B = omega(r) x_t, det[x_r,x_s,x_t] = 1, E = |x_t|^2 = E(r,t), F = x_s.x_t = chat(r),
-W = x_r.x_t = W(r,t), W_t = E_r + lam E + pi(r), pi = p'/omega^2. Closed-line relaxations: C, D and the Jacobian
-may depend on the line (levels 2, 0, 3 in jets3d.py).
+W = x_r.x_t = W(r,t), W_t = E_r + lam E + pi(r), pi = p'/omega^2 (normalised to +-1: p' != 0).
+Closed-line relaxations (C1's caveat): level 2 = C(p), D per line; level 0 = C, D per line; level 3 = C, D and
+Jacobian per line (needed when the Fourier variable is s). Level 3 implies all stronger levels.
 
-| class | result | file |
+| class | result | files |
 |---|---|---|
-| Both families of arXiv:2610.07304 | exact, not QS (two-term residual 0.02-1) | t1_nostell.py |
-| Doubly periodic maps, all 799 mode subsets |j|,|k|<=2 (3-5 mode pairs), Taylor deg 2 in r | 264 subsets solvable, all Killing | dp_enum.py, enum_J2K2_n2.txt |
-| Class I: u-orbits trig curves of degree K in u-time, 3-jets in (r,t), p' != 0, isodynamic deflated | | jets3d.py |
-| - K=1 (ellipses) | hand: surface of revolution or non-embedded/open junk; = P2 Lemma E | NOTES R4 |
-| - K=2, harmonics 1,2 present: strong / weak (C,D per line) / level 3 (C,D,Jacobian per line) | 0/120, 0/120, 0/120 (baseline without the constraint: 46% converge, all single-harmonic) | j3_c1_K2_n3_*.txt |
-| - K=3, harmonics 1,2,3 present, strong | 0/80 | j3_c1_K3_n3_strong_*.txt |
-| - harmonics {1,3}, {2,3}, {1,2,3} level 3; {1,4}, {3,4} | see log (queue4, queue6) | j3v2_c1_*.txt |
-| Class II: closed field lines, trig degree K in B-time, 3-jets in (r,s), p' != 0, congruent neighbours and isodynamic deflated | | jets3d.py |
-| - K=2 strong / weak | 0/120, 0/120 (baseline 37%, all Killing at low degree) + hand argument (lines congruent, twist space 1-dim) | j3v2_c2_K2_*.txt, twist_space.py |
-| - K=3 strong / weak | 0/120 strong, weak see log (baseline only 6%: weak evidence) | j3v2_c2_K3_*.txt, twist_space3.py |
-| Polynomial Cartesian fields deg 2,3,4 | see log (queue5, queue6) | poly_solver.py |
+| Both families of arXiv:2610.07304 (no stellarator symmetry) | exact (1e-15), not QS: two-term residual 0.02-1 | t1_nostell.py |
+| Doubly periodic maps x(r,s,c), all 799 subsets (3-5 mode pairs) of modes with abs(j),abs(k) <= 2, general real coefficients, Taylor degree 2 in r | 264 subsets solvable, every solution Killing on the exact r=0 surface | dp_solver.py, dp_enum.py, enum_J2K2_n2.txt |
+| CLASS I: u-orbits closed, trig polynomials in u-time s; 3-jets in (r,t); isodynamic deflated; harmonics forced nonzero at the base point (excludes Killing at degree 0) | | jets3d.py |
+| harmonic 1 only (ellipses) | hand: surface of revolution, or horizontal-B junk that is never an embedded torus (= P2 Lemma E) | log R4 |
+| harmonics {1,2}: strong / weak (level 0) / level 3 | 0/120, 0/120, 0/120. Baseline without the constraint: 11/24, all single-harmonic | j3_c1_K2_n3_*.txt |
+| harmonics {1,2,3}: strong / level 3 | 0/80, 0/80 | j3_c1_K3_n3_strong_*.txt, j3v2_c1_h123_* |
+| harmonics {1,3}, {2,3}, {1,4}, {3,4}: level 3 | 0/80, 0/80, 0/30, 0/30 | j3v2_c1_h*_n3_lev3_*.txt |
+| CLASS II: field lines closed, trig polynomials of degree K in B-time t; 3-jets in (r,s); deflated: isodynamic, and neighbouring lines infinitesimally congruent (k00) | | jets3d.py |
+| K=2 strong / weak | 0/120, 0/120. Baseline: 11/30, all Killing at low degree. Hand argument: equal B profile => lines congruent; twist space 1-dim unless planar; planar = moulding class => rotation | j3v2_c2_K2_*.txt, twist_space.py |
+| K=3 strong / weak | 0/120, 0/120. Baseline only 1/16: weak evidence. Congruent case: twist space 1-dim unless planar | j3v2_c2_K3_*.txt, twist_space3.py |
+| K=4 weak | 0/40 (weak evidence) | j3v2_c2_K4_n3_lev0_pi+1.txt |
+| Polynomial Cartesian B, degree d, exact polynomial identities at random points, grad p != 0 | d=2 undeflated 94/100, all with a Killing field; Killing+isodynamic deflated: d=2 0/150, d=3 0/150, d=4 see log | poly_solver.py, poly_d*.txt |
 
-Junk that passes naive QS tests (documented so nobody rediscovers it):
-1. p' = 0: symmetric vacuum field B = c0 grad(ln R + 2 kappa phi) with arbitrary non-symmetric "surfaces".
-2. Isodynamic ruled/sheared-pinch family (report's exception).
-3. Truncated jets: Killing solution + free top-degree coefficients. Test symmetry on degrees <= n-2
-   (kill_by_degree.py); two "leads" that survived to degree 6-8 were exactly this.
+Junk that passes naive QS tests (so nobody rediscovers it):
+1. p' = 0: the symmetric vacuum field B = c0 grad(ln R + 2 kappa phi) with arbitrary non-symmetric "surfaces"
+   z = z0(r) + H(s + delta(r)) satisfies every QS condition with a non-Killing u. Always normalise p' != 0.
+2. Isodynamic ruled / sheared-pinch solutions (the report's exception) attract LM; deflate them.
+3. Truncated jets: a Killing solution plus free top-degree coefficients looks non-symmetric. Two "leads"
+   survived promotion to degree 6 and 8 and were exactly this (kill_by_degree.py: defect 1e-15 on all degrees
+   below the top one). Test symmetry on degrees <= n-2 only.
+4. Deflation by a Gram matrix: do not normalise columns separately (a zero column becomes unit noise).
 
-Tools: dp_solver.py / dp_enum.py / dp_closed.py (doubly periodic), jets3d.py (+ promote_all.py, kill_by_degree.py,
-j3_inspect.py, c2_congruence.py), poly_solver.py, twist_space*.py.
+Tools (all in swarm/C5): dp_solver.py, dp_enum.py, dp_closed.py (doubly periodic; closed-line version with
+resonant modes free), jets3d.py (classes I/II, levels 0-4, harmonic mask, deflations), promote_all.py,
+kill_by_degree.py, j3_inspect.py, c2_congruence.py, twist_space.py, twist_space3.py, poly_solver.py.
 
-Not done / next for a successor: class II K=3 at higher hit rate (more starts or n=4), class II squares ansatz
-(Smorodinsky-Winternitz: x_i^2 finite Fourier), elliptic-function content, polynomial degree >= 5.
+Limits: LM non-convergence is evidence, not proof; hit rates fall with K (46% / 37% / 6% baselines). Jets of
+degree 3 only give necessary conditions (stronger negative: even the truncated system has no solution).
+Not done, for a successor: class II K>=3 with more starts or n=4; squares ansatz (Smorodinsky-Winternitz
+orbits, x_i^2 finite Fourier); elliptic-function content; polynomial degree >= 5 and rational fields;
+dp_closed.py bulk run (subsumed by class I level 3 for abs(j) <= 2).
 
 ---
 ## LOG
