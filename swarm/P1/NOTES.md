@@ -151,3 +151,23 @@ current (J_par/B = -D(p)), any such equilibrium satisfies the two-term form triv
   ALL values in a small prime field. First run p = 31, parameter f0: 30 seeds, all have zero kernel on jets of
   degree <= N-2 at N = 6; at f0 = +-15 one extra kernel vector sits at degree N-1 for every N = 6..9 (symbol-type
   accident, still rigid: one_seed.py). More primes/parameters running -> scan_family.txt.
+
+## R14. Small-field scans for flexible Solov'ev equilibria (scan_family.py -> scan_family.txt; one_seed.py,
+## artefact_check.py) (00:20)
+Parameters f0, c2, Z0 of seed A over ALL values in F_31, F_37, F_41 (about 300 seeds), N = 6.
+- Every seed is rigid (kernel of M_6 has zero projection on jets of degree <= N-3; mostly <= N-1) EXCEPT seeds
+  with a massive kernel (29+42 or 21+26 dimensions), which are finite-field artefacts: in each of the four
+  cases checked b = |B|^2 = 0 or E = |grad psi|^2 = 0 mod p, impossible over R.
+- A few seeds have 1-2 extra kernel vectors at degrees N-1, N-2 for every N (e.g. p=31, f0=+-15; p=37, c2=17):
+  symbol-type accidents on a codimension-1 set of jets; low-order jets of v are still forced to vanish. They are
+  outside R = {rank 163} but any solution through such a jet has generic jets at neighbouring points.
+- So: no flexible member (bifurcation candidate) of the Solov'ev family with C != 0 was found; a codimension-1
+  flexibility locus in these one-parameter families is ruled out with good probability (a non-constant
+  discriminant has a root mod p for a positive fraction of primes; 9 scans, none). Evidence, not proof.
+- REFEREE done: C2 proof_axis_rigidity.md Steps 1-5 correct (Step 6 not certified); C3 resonant lemma, C1 I/T
+  lemma, C4 non-Killing u example: correct.
+
+## Guidance for jet searches (from Theorem A's depth)
+Formal non-symmetric deformations with fixed (b,w,C,p') exist up to degree 5 in v = d_s(E,F) (2-parameter
+family at N = 5), and die at degree 6 = 8-jet of the metric = about the 9-10-jet of (B,p). Any nonlinear jet
+search truncated below order ~10 in B will find spurious non-symmetric jets; residual floors only appear beyond.

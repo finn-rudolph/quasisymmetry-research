@@ -1,0 +1,18 @@
+p=31 param=f0: 30 seeds built, 1 construction failures; histogram of (dim kernel on jets <= N-2, extra at degree N-1): {(0, 0): 28, (0, 1): 2}; time 21s
+non-rigid parameter values (lam, dim, C0, b_t0): []
+p=31 param=c2: 31 seeds built, 0 construction failures; histogram of (dim kernel on jets <= N-2, extra at degree N-1): {(0, 0): 27, (29, 42): 2, (0, 1): 2}; time 20s
+non-rigid parameter values (lam, dim, C0, b_t0): [(5, 29, 5, 11), (19, 29, 5, 23)]
+p=31 param=Z0: 31 seeds built, 0 construction failures; histogram of (dim kernel on jets <= N-2, extra at degree N-1): {(0, 0): 21, (29, 42): 4, (0, 1): 6}; time 21s
+non-rigid parameter values (lam, dim, C0, b_t0): [(1, 29, 5, 18), (10, 29, 5, 16), (21, 29, 5, 15), (30, 29, 5, 13)]
+p=37 param=f0: 36 seeds built, 1 construction failures; histogram of (dim kernel on jets <= N-2, extra at degree N-1): {(0, 0): 32, (29, 42): 2, (0, 1): 2}; time 24s
+non-rigid parameter values (lam, dim, C0, b_t0): [(2, 29, 2, 24), (35, 29, 35, 24)]
+p=37 param=c2: 37 seeds built, 0 construction failures; histogram of (dim kernel on jets <= N-2, extra at degree N-1): {(0, 0): 34, (1, 1): 1, (21, 26): 2}; time 24s
+non-rigid parameter values (lam, dim, C0, b_t0): [(17, 1, 13, 9), (22, 21, 13, 13), (24, 21, 13, 16)]
+p=37 param=Z0: 37 seeds built, 0 construction failures; histogram of (dim kernel on jets <= N-2, extra at degree N-1): {(0, 0): 35, (0, 1): 2}; time 28s
+non-rigid parameter values (lam, dim, C0, b_t0): []
+p=41 param=f0: 40 seeds built, 1 construction failures; histogram of (dim kernel on jets <= N-2, extra at degree N-1): {(0, 1): 4, (0, 0): 34, (29, 42): 2}; time 29s
+non-rigid parameter values (lam, dim, C0, b_t0): [(17, 29, 17, 36), (24, 29, 24, 36)]
+p=41 param=c2: 41 seeds built, 0 construction failures; histogram of (dim kernel on jets <= N-2, extra at degree N-1): {(0, 0): 38, (21, 26): 2, (0, 1): 1}; time 30s
+non-rigid parameter values (lam, dim, C0, b_t0): [(1, 21, 6, 19), (27, 21, 6, 4)]
+p=41 param=Z0: 39 seeds built, 2 construction failures; histogram of (dim kernel on jets <= N-2, extra at degree N-1): {(0, 2): 1, (0, 0): 32, (21, 27): 2, (0, 1): 2, (21, 26): 2}; time 30s
+non-rigid parameter values (lam, dim, C0, b_t0): [(3, 21, 6, 15), (17, 21, 6, 36), (24, 21, 6, 5), (38, 21, 6, 26)]
