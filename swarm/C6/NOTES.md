@@ -35,3 +35,21 @@ Now R3: general case (U_s ≠ 0): s-derivative of Gauss–Codazzi / full flatnes
   coefficients; look for conservation laws / integral identities on the torus; (ii) strain picture:
   S = sym∇ũ has SB = 0, tr S = 0; Lemma 2 says S|_{T(surface)} ≠ 0 is necessary; (iii) full Ricci equations
   in τ-variables, linearise about symmetric solutions mode by mode analytically.
+
+## R3 notes (22:40) — structure, no new theorem yet
+- General per-surface count (C ≠ 0, b_t ≠ 0): unknowns (U, β, l)(s,t) [l ↔ U_ψ], Gauss + 2 Codazzi: determined,
+  no single-surface rigidity in general. Overdetermination enters via ψ-evolution: N-evolution gives β_ψ,
+  M-evolution must agree ⇒ constraint Q (3rd order in U on the surface), then Q_ψ, ... (P1's s-tower).
+  Lemma 2 worked because U_s = 0 removes two unknown functions (3 eqs for β alone).
+- Strain of ũ in frame (n̂, q̂ = n̂×b̂, b̂): S = σ₁(q̂q̂ − n̂n̂) + σ₂ sym(n̂q̂), σ₁ ∝ U_s, σ₂ ∝ β_s (= −Λ√b/C).
+  Branch A = σ₁ ≡ 0 (dead on tori). Branch B = σ₂ ≡ 0 ⟺ [u, ∇ψ/|∇ψ|²] = 0 (not analysed: 2 PDEs for U).
+  Also U_s = 0 ⟺ u·∇|J| = 0 (|J|² = U + 2DC + D²b).
+- u = ∇p×∇b/(B·∇b) (b = B²), so x_s = 𝒰[x] is an explicit flow of the (ψ,t)-surface s = const:
+  x_s = [C (x_ψ×x_t)×x_tt + x_t×x_tt]/(x_t·((x_ψ×x_t)×x_tt)); symmetric solutions = relative equilibria;
+  only extra constraint ∂_s(x_ψ·x_t) = 0. For C = 0 this is a binormal-type flow (cf. C3's filament equation).
+- C = D = 0 (J·B = 0) in the normal form: β = W/b and n = 2P + b_ψ − βb_t are s-independent; (s,t) orthogonal,
+  field lines are geodesics of the flux surfaces (h = U ds² + dτ², τ = ∫√b dt). B = g(ψ,h)∇h with ∇ψ·∇h = 0,
+  |∇h|² = −P/(g g_ψ), so: normal flow of surfaces Σ_h (⊥ B) with speed N(ψ,h), ψ transported along normals,
+  and the only real condition is "mean curvature of Σ_h constant along ψ-level curves (= u-lines)" plus one
+  2-variable relation ∂_ψ[N² e^{2c(ψ) − 4∫HN dh}] = −2P N².
+- Local Branch A (non-periodic): not settled; brute force explodes.
