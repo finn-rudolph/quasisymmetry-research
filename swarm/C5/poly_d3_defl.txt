@@ -1,8 +1,2 @@
 degree 3 free coefs 50 points 150 mode qs
-7 res=9.0e-14 {'curlF': '5.1e-14', 'tri': '3.2e-14', 'kill': '2.8e-14', 'kill2': '8.5e-02', 'iso': '2.9e-01', 'nullity': 5} t=26s
-15 res=8.4e-14 {'curlF': '1.4e-13', 'tri': '1.1e-13', 'kill': '1.7e-12', 'kill2': '1.2e-01', 'iso': '5.0e-01', 'nullity': 5} t=69s
-16 res=4.5e-14 {'curlF': '1.0e-15', 'tri': '3.3e-17', 'kill': '2.2e-16', 'kill2': '8.1e-02', 'iso': '8.6e-02', 'nullity': 6} t=69s
-22 res=8.7e-14 {'curlF': '8.2e-14', 'tri': '6.1e-14', 'kill': '1.2e-13', 'kill2': '2.1e-01', 'iso': '7.3e-01', 'nullity': 6} t=80s
-31 res=3.4e-14 {'curlF': '2.6e-16', 'tri': '1.2e-16', 'kill': '2.4e-15', 'kill2': '2.9e-02', 'iso': '4.6e-02', 'nullity': 6} t=99s
-33 res=8.1e-14 {'curlF': '8.0e-14', 'tri': '3.0e-14', 'kill': '3.9e-14', 'kill2': '5.6e-02', 'iso': '1.2e-01', 'nullity': 6} t=108s
-36 res=1.1e-11 {'curlF': '3.6e-11', 'tri': '1.0e-11', 'kill': '3.1e-07', 'kill2': '9.4e-02', 'iso': '4.1e-01', 'nullity': 3} t=118s
+done {'conv': 0, 'nonK': 0} t=346s

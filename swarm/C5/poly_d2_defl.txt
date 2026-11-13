@@ -1,1 +1,2 @@
 degree 2 free coefs 26 points 150 mode qs
+done {'conv': 0, 'nonK': 0} t=88s
