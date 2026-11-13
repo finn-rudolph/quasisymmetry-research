@@ -391,3 +391,11 @@ n'' = -omega^2 n, Bochner for beta == 0); the case logic of Sections 4 and 6 (an
 many values of (b1/k, b2/k) => constant => Lemma R => X = 0, uniqueness on W1 by the frame ODE). Reran ph_proof.py:
 26 PASS lines, nothing else. Not audited: that each PASS line of ph_proof.py encodes the stated identity (script not
 read). Independent support: C3 proves the same statement by a different route (leaf constraint + stacking).
+
+## R32. Referee: C7 harmonic_morphism_class.md: ACCEPTED (formulas for E, kappa, A_n taken from C7's checks)
+By hand: N.N = 0, grad zeta = N/D, Delta zeta = 0, N'.n = -2 so D = E + 2t, |B|^2 = |F'|^2 (1+|zeta|^2)^2/|D|^2,
+a = conformal factor of the round metric; Section 2 (P_n(psi) relations, leading-coefficient rule incl. the even
+leading power, a = a0(u) h(chi - chi1(u))); Section 3 (Liouville equation, the two averages, h == 1, d_chi Killing on
+the round sphere); Section 4 (P_n linear in beta for n != 0, a |A_n|^2 = K_n, degree count: c_{n+1} = c_{1-n} = 0 for
+|n| >= 2, n = 1: c_2 = -conj(c_0), g = N.x*). Not re-derived: E = g' - 2 conj(zeta) g/(1+|zeta|^2), d kappa, and the
+closed form of A_n (C7: mpmath 1e-40 and sympy). With this the referee backlog listed by the orchestrator is complete.
