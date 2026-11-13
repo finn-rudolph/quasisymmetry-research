@@ -1,0 +1,8 @@
+nfp 3 eps 0.03 N 2 nf  3: F 2.843e-05 ( 80 its    5s) nonax_axis 2.42e-02 kappa_var 1.23e-01 tau_max 1.64e-01 iota 0.2635 eta -0.519
+nfp 3 eps 0.03 N 3 nf  3: F 4.493e-06 ( 80 its   17s) nonax_axis 2.67e-02 kappa_var 1.07e-01 tau_max 3.04e-01 iota 0.4774 eta -0.555
+nfp 3 eps 0.03 N 4 nf  3: F 5.423e-05 ( 80 its   39s) nonax_axis 2.46e-02 kappa_var 9.78e-02 tau_max 2.56e-01 iota 0.4959 eta -0.523
+nfp 3 eps 0.03 N 2 nf  5: F 1.145e-08 ( 80 its   13s) nonax_axis 2.42e-02 kappa_var 1.23e-01 tau_max 1.69e-01 iota 0.2638 eta -0.519
+nfp 3 eps 0.03 N 3 nf  5: F 2.927e-07 ( 80 its   39s) nonax_axis 2.69e-02 kappa_var 1.08e-01 tau_max 3.16e-01 iota 0.4816 eta -0.556
+nfp 3 eps 0.03 N 4 nf  5: F 2.951e-06 ( 80 its  115s) nonax_axis 2.51e-02 kappa_var 1.00e-01 tau_max 2.73e-01 iota 0.4603 eta -0.528
+nfp 3 eps 0.03 N 2 nf  7: F 5.990e-12 ( 80 its   28s) nonax_axis 2.42e-02 kappa_var 1.23e-01 tau_max 1.70e-01 iota 0.2638 eta -0.519
+nfp 3 eps 0.03 N 3 nf  7: F 1.496e-08 ( 80 its   80s) nonax_axis 2.68e-02 kappa_var 1.08e-01 tau_max 3.17e-01 iota 0.4809 eta -0.555

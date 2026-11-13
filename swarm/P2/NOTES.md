@@ -17,15 +17,19 @@ Sync at least every 10 minutes from now on.
 
 ## In progress: near-axis tower with unknown axis (`nae.py`)
 - Problem P_N: Boozer coordinates (r,th,ph), psi = r^2/2, Cartesian unknowns x_n(th,ph) in the frame rotating
-  with phi about z (so axisymmetric = phi-independent coefficients), field-period number nfp, equations
-  E1..E5 in the docstring of `nae.py`. Solved by least squares (scipy trf, JAX Jacobian).
-- Validation target (pyQSC "r1 section 5.1"): axis R = 1 + 0.045 cos 3phi, z = -0.045 sin 3phi, etabar = -0.9,
-  I2 = 0 gives iota0 = 0.418306910215178. Script `dbg1.py N nf` (N = 2, qs=False, axis fixed).
-  State at the stop: N = 1 run did not converge cleanly (residual 2e-3 after 300 evaluations, iota0 ran away
-  because it is undetermined at N = 1); N = 2 run was cut off. Suspects: (a) rank deficiency makes trf slow,
-  (b) residual floor from Fourier truncation of the Frenet frame, (c) a sign/convention bug. Not resolved.
-- Planned experiments once validated: dimension of the solution set of P_N (N = 1..4) at non-axisymmetric
-  solutions; does any non-axisymmetric solution of P_3 survive P_4.
+  with phi about z (axisymmetric = phi-independent coefficients), field periods nfp, equations E1..E5 in the
+  docstring of `nae.py`; solver `gn_solve` = Levenberg-Marquardt through the SVD (rank-deficiency safe).
+- VALIDATED (`val2.py qa 8`): fixed axis R = 1 + 0.045 cos 3phi, z = -0.045 sin 3phi, etabar = -0.9 gives
+  iota0 = 0.418307004 against pyQSC 0.418306910 (difference = Fourier truncation at nf = 8). Checks E1-E4 to
+  order 2 incl. the sigma equation. E5 and orders 3, 4 are checked only by the existence of axisymmetric
+  solutions with residual -> 1e-10 (weak). QH case (`val2.py qh 8`) not run yet.
+- `run_tower.py` (free axis, QS): unconstrained solves of P_2, P_3 crawl towards axisymmetry (residual 1e-9
+  at non-axisymmetry 4e-3, then 5e-10 at 2e-4), like the jet searches in the report.
+- `obstruction.py`: F_N(eps; nf) = min residual of P_N with one axis Fourier coefficient frozen at eps.
+  First numbers (nfp 3, eps 0.03, NOT converged, 80 iterations each, file `obs_nfp3_e03.txt`):
+  N=2: 2.8e-5 (nf 3), 1.1e-8 (nf 5): exponential decay, so non-axisymmetric P_2 solutions exist, as
+  Garren-Boozer/Landreman-Sengupta count. N=3: 4.5e-6 (nf 3), 2.9e-7 (nf 5). N=4: 5.4e-5 (nf 3). Need
+  converged minima and larger nf before any conclusion.
 
 ## Ideas not yet pursued
 - Trigonometric-orbit lemma: if x(psi,s,t) is a trigonometric polynomial of degree K in the symmetry angle s,
@@ -39,6 +43,6 @@ Sync at least every 10 minutes from now on.
 
 ## Next steps
 1. Read the bulletin, referee the pending claims (C1, C2, C3, C6).
-2. Get `nae.py` validated (start with N = 1 and the exact first-order solution as initial guess, check each
-   residual part; then N = 2 and iota0).
-3. Run the P_N experiments.
+2. Converge `obstruction.py` (more iterations, nf up to 9-11, eps 0.03 and 0.1, nfp 2 and 3): does F_3, F_4
+   decay with nf (solutions) or saturate (obstruction, then fit F ~ eps^k)?
+3. Nullity of the Jacobian of P_N at converged solutions (dimension of the solution set).

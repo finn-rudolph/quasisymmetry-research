@@ -68,7 +68,9 @@ class NAE:
         if self.fix_axis:
             m['x'][0][:] = 0.0
         for key, val in self.fix.items():          # e.g. {'I': 0} fixes all of I; {('B',0): 0} fixes B_1
-            if isinstance(key, tuple):
+            if isinstance(key, tuple) and len(key) == 3:   # single entry: ('x', 0, (0, 1, 0))
+                m[key[0]][key[1]][key[2]] = 0.0
+            elif isinstance(key, tuple):
                 m[key[0]][key[1]][:] = 0.0
             else:
                 m[key][:] = 0.0
@@ -276,7 +278,7 @@ def initial_guess(prob, rc, zs, etabar=1.0, iota=0.3):
     return p
 
 
-def gn_solve(prob, p0, maxit=80, rcond=1e-11, tol=1e-13, verbose=False, mu0=1e-2):
+def gn_solve(prob, p0, maxit=80, rcond=1e-11, tol=1e-13, verbose=False, mu0=1e-2, stag=0.0):
     """Levenberg-Marquardt through the SVD of the Jacobian (minimum-norm steps, rank-deficiency safe).
     Step: dz = -V diag(s/(s^2+mu s0^2)) U^T r on singular values above rcond*s0."""
     z = prob.pack(p0)
@@ -304,6 +306,6 @@ def gn_solve(prob, p0, maxit=80, rcond=1e-11, tol=1e-13, verbose=False, mu0=1e-2
         if verbose:
             print("  it %d |r| %.3e step %.2e mu %.1e rank %d/%d" % (it, nr, np.linalg.norm(dz), mu, keep.sum(), len(s)), flush=True)
         mu = mu / 6.0 if mu > 1e-13 else 0.0
-        if nr < tol:
+        if nr < tol or (stag and len(hist) > 8 and hist[-1] > (1 - stag) * hist[-7]):
             break
     return prob.unpack(z), nr, hist
