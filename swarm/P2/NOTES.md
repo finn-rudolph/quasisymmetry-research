@@ -1,8 +1,8 @@
 # P2 notes (global nonexistence)
 
-Status (11-12, after the 18:35 stop and 22:20 restart): identities written and proved (`identities.md`);
-near-axis solver with unknown axis written (`nae.py`), validation NOT yet passed (see "In progress").
-Sync at least every 10 minutes from now on.
+Status (11-12 23:30, third session): identities proved (`identities.md`); near-axis solver `nae.py` validated
+at order 2; obstruction-function experiments running (see "In progress"); referee work done for C3, C1, C6,
+C2 step 1; P1 Theorem A still to referee. Runs last ~20 min: sync every 10 min, save solutions to pickles.
 
 ## Done
 - `identities.md` (proved, short proofs): normal form (N): with the flux label fixed so that L_u B^flat = 0,
@@ -33,6 +33,20 @@ Sync at least every 10 minutes from now on.
     N=4: 5.4e-5, 3.0e-6, 5.7e-7    (decay slowing: 18, then 5)
   nfp 2, eps 0.1 (`obs_nfp2_e10.txt`, 150 its, running): N=2 nf=3: 1.5e-6; N=3 nf=3: 1.1e-5.
   Caveat (C5 warning): p'(0) is free and drifts small in P_2 (1e-3); rerun with p'(0) frozen (7th argument).
+- CORRECTION (23:30) of my 22:36 bulletin CLAIM: the truncation P_N does NOT contain the full order-N
+  quasisymmetry. The functions X_20, Y_20 (and so the B_20 = const constraint on the axis) are fixed only by
+  order-3 equations. Evidence: nullity of the Jacobian at P_2 solutions grows by 3 functions of phi per
+  resolution step (2 axis functions + 1 dangling), i.e. P_2 does not constrain the axis at all. So
+  F_2 -> 0 is trivial; "second-order QS with B_20 exactly constant" (Landreman-Sengupta) is my P_3, and
+  true third-order QS (Garren-Boozer count -1) is my P_4.
+- nfp 2, eps 0.1 (`obs_nfp2_e10.txt`, 150 its each, conv10 = residual ratio over last 10 its), nf = 3, 5, 7:
+    N=2: 1.5e-6, 1.3e-10, 9.2e-14 (zero);  nullity 20 (nf 5), 34 (nf 7)
+    N=3: 1.1e-5, 5.0e-7, 7.9e-9 (still decaying, not converged; nullity(1e-6) 25, 35: >= 2 functions)
+         => second-order QS with B_20 const exists for a function family of axes (numerical, consistent with
+         the Garren-Boozer count +1).
+    N=4: 8.9e-5, 1.3e-6, (nf 7 crashed: 3 GB memory cap in jacfwd)    <- the decisive order, OPEN
+  Solver convergence is poor (conv10 0.93-0.99): improve (search over damping, chunked Jacobian) before
+  trusting any floor.
 - Heuristic count (free functions of phi minus QS conditions, cumulative): order 0: +1, order 1: +2,
   order 2: +1, order 3: -1, order 4: -4 (free: boundary harmonics m=1 | m=0,2 | m=n+1; conditions: n+1 per
   order). Matches Garren-Boozer. So P_2 should have a 1-function family and P_3 should be overdetermined by
