@@ -153,3 +153,17 @@ ONE-SURFACE SYSTEM (necessary on each flux surface): x(s,t) with E = E(t), F = c
 - ORCH request (07:17) "rerun dp_closed at higher degree and size-5 sets": covered more generally by jets3d
   class I level 3 (K=2: 0/120; K=1 n=6 queued), since every doubly periodic solution with |j|<=2 restricts to
   such a jet. dp_closed bulk run only if time remains.
+
+## 07:52 (11-13) update: two leads under promotion (neither is a claim yet)
+- (A) class II K=2 strong, j3_sol_c2_K2_n3_s25_11: survives n=4,5,6 with deflation (killr 0.35-0.43, Evar 0.1-0.16).
+  Structure at n=3 (c2_congruence.py): c1.c1 = c1.c2 = c2.c2 = 0, i.e. both harmonics circular in one plane:
+  field lines are planar curves w = a e^{it} + b e^{2it}, congruent on the surface, F = 0 (C = 0, the J.B = 0 class).
+  Hand analysis of exactly this "moulding" class in my coordinates (x = c0 + X(r,t) e1 + Y(r,t) e2, u = h n):
+  E, F conditions hold for free; W = W(r,t) and det = 1 force the frame motion in s to have s-independent body
+  twist => rotation about a fixed in-plane axis => axisymmetric poloidal field. So (A) should die at higher n;
+  n=7,8 running (promote_c2_K2_lev1_cand11.txt).
+- (B) class I K=1 level 3 (weakest: C, D, Jacobian per line), n=6 direct search: 1/30 converged
+  (j3_sol_c1_K1_n6_s23_12): Killing on the base surface (kill0 1e-15) but not off it (killr 0.37). Promotion with
+  isodynamic deflation: n=7 res 2e-15, killr 0.15, Evar 0.18. n=8 running (promote_c1_K1_lev3_cand12.txt).
+  killr falling with n (0.37 -> 0.15) looks like the artifact pattern (non-Killing part pushed to higher order).
+- Class II K=2 n=3 deflated hit rates: strong 5/60, 6/60; weak 4/60, 10/60. All presumably of type (A).

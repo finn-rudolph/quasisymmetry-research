@@ -1,0 +1,2 @@
+j3_sol_c1_K1_n6_s23_12.npy: n=6 res=1.3e-15 killr=3.7e-01 Evar=1.1e-01
+   [142s] n=7: res=2.2e-15 kill0=4.3e-15 killr=1.5e-01 Evar=1.8e-01 planar=8.3e-01
