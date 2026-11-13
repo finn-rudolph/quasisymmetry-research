@@ -1,6 +1,6 @@
 # C7 NOTES (vacuum and force-free fields)
 
-Status (after restart 22:20): round 3. Item 1 done for reference members (not QS). Item 3 (resonant vacuum classification) in
+Status: round 4. Item 3 DONE (LEMMA, `resonant_vacuum_lemma.md`, certificate `ph_proof.py` ALL PASS). (old status: round 3.) Item 1 done for reference members (not QS). Item 3 (resonant vacuum classification) in
 progress by moving-frame prolongation (`ph_frame.py`), going well. Parameter scan of item 1 running.
 
 ## Done
@@ -59,8 +59,8 @@ Notation: X = b1^2-b2^2, Y = 2 b1 b2. Facts found (all exact sympy unless stated
   Branch coefP = 0: still to do.
 - k = 0 everywhere (planar leaves): by hand, pencil of planes or parallel planes (n''(t) || n(t)).
 - beta = 0 on an open set: Bochner, Hess chi = 0.
-TODO: one script `ph_proof.py` with all exact steps + numerical validation of the frame tables on the helicoid;
-write `resonant_vacuum_lemma.md`.
+DONE: `ph_proof.py` (25 exact checks, ALL PASS, 50 s) and `resonant_vacuum_lemma.md` (full proof text).
+Branch coefP = 0 closed too (step 6).
 
 ## Dead ends
 - sympy symbolic differentiation of the Sengupta fields: too slow (>10 min); use JAX.
@@ -68,7 +68,6 @@ write `resonant_vacuum_lemma.md`.
   `with_T3` in `vns_jax.diag`, not used.
 
 ## Next
-1. Finish `ph_frame.py` -> LEMMA (resonant vacuum QS => planes/helicoids => Euclidean symmetric), with the planar
-   case k = 0 treated separately. Write proof in `resonant_vacuum_lemma.md`.
+1. (done) resonant vacuum lemma.
 2. Item 6: weakly non-axisymmetric vacuum around grad(phi) (second-order averaging; QS count).
 3. Item 5: constant-lambda force-free superpositions.
