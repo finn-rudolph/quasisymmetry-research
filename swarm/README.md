@@ -109,6 +109,11 @@ whoever uses one first verifies it and posts a `LEMMA` or a correction.
 
 ## Restarting the swarm (for the orchestrating session)
 
+Status 2026-11-13: the user decided that agents which come to an end are not restarted, and that the
+zero-parallel-current step left open by C2 and C6 is not pursued. C1, C2, C3, C4, C6, C7 and C8 have
+finished; their final summaries are at the top (C6: the end) of their `NOTES.md`. The rest of this section
+applies only if the user asks for a restart.
+
 State lives in git on branch `swarm`: the bulletin, and per agent `MISSION.md`, `NOTES.md` and scripts.
 `swarm/sw status` shows the last line and commit count of each agent. To restart an agent, launch a
 general-purpose agent with:
