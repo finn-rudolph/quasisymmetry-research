@@ -51,5 +51,32 @@ Also: regular axis impossible for J.B = 0 (appendix of the proof file).
   "d^k H / dh^k is a function of chi" on each leaf; first one: Delta_gamma nu - 2 nu K_G = Theta(chi).
 - The transport identity for X with S(X)B = 0:  [B,X] + J x X = -grad(X.B).
 
+### Results of round 3
+- `check_structure.py` part 1: the nine curvature equations of the frame re-derived mechanically; they
+  equal the hand-derived R1..R9 (exact). Part 2: single-flux-surface system, see below.
+- `jb_search_N9.txt` (numerical, N=9): LM on jets of MHS + J.B=0 from the poloidal seed. Random 3-jet
+  perturbations (0.05, 0.2): |F| -> 1e-13, Killing defect 1.7e-2 -> 9e-7 and 5.5e-2 -> 1e-6. Starts along
+  the secular direction (0.05, 0.2): slow, |F| 1.5e-9 / 3.7e-8 with defect 1e-4 / 5e-4 after 120 its.
+  Everywhere |F| ~ defect^2: the secular tangent direction is obstructed at second order (not integrable);
+  no non-symmetric local solution found. d_JB(K) at converged jets [13,16,19,21,24] vs [14,17,20,23,26]
+  at the seed: the "+1" exists only at exactly axisymmetric poloidal jets. Evidence level: numerical.
+- **Single-flux-surface system** (exact; kinematics by hand, algebra by sympy). Coordinates (s,l) on a flux
+  surface (l = arclength of B-lines), U = |u~|, xi = g_{chi s}/U^2 (shift), M := beta U^4 xi_l (so torsion
+  of B-lines w = eta M / 2U^2), Lambda(l) = (normal curvature of B-lines)/U, Lt = Lambda_chi - xi^tau
+  Lambda_tau, eta = +-1; beta, Lambda, Lt are basic (s-independent). Strain: S_22 = U_s/U,
+  S_23 = eta beta U^3 xi_s / 2. Then
+    (1) U_s = eta M_l / (2 Lambda U)                       [Codazzi 1 = curvature eq. of binormal flow]
+    (2) xi_s = Xi := [ -2 (ln U)_ll + 2 (ln beta)_l (ln U)_l + M^2/U^4 + Lambda^2 U^2 - eta beta Lt U^2
+                      + (ln beta)_l^2 - (ln beta)_ll ] / (eta beta Lambda U^2)   [normal evolution of b1]
+        hence M_s = 4 M U_s / U + beta U^4 Xi_l
+    (3) Codazzi 2 becomes, after (1),(2), an ODE in l WITHOUT s-derivatives and without U_lll:
+        d/dl [ M^2/(beta Lambda^{1/2} U^4) + 4 (L'^2 + L' b')/(beta Lambda^{1/2}) + Lambda^{3/2} U^2/beta ]
+            = -2 k1(l) U^2 - 2 k0(l),   L = ln U, b = ln beta, k1, k0 basic.
+  So the s-evolution (1),(2) (an inhomogeneous vortex-filament/NLS flow) must preserve the constraint (3);
+  d_s(3) is a 4th-order ODE in l for U, d_s^2(3) the next, ...: for given basic data the solution space
+  on a surface is at most 5-dimensional, and a non-symmetric flux surface is a periodic orbit (in s) of a
+  finite-dimensional system. Not yet decided whether the tower forces U_s = 0. Conservation law:
+  d_s(Lambda U^2) = d_l(eta M).
+
 ## Dead ends / trivial cases checked by hand
 - B-lines straight: only theta-pinch. Leaves spheres: axisymmetric. Leaves planes: ruled, not toroidal.
