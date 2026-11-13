@@ -1,4 +1,27 @@
-# C3 NOTES (|B| constant along closed field lines; Schief / Gavrilov class)
+# C3 NOTES (|B| constant along closed field lines; then: closed lines with B.grad B != 0)
+
+## SUMMARY (00:35, 11-13) -- read this first
+RESONANT LANE: CLOSED BY PROOF.
+ 1. Lemma 1 / Thm 3 (`lemma_resonant_isodynamic.md`, refereed by P1, P2): closed lines + B.grad|B| = 0 =>
+    dL = -(L/B^2) dP on the space of lines => isodynamic if grad p != 0; no regular axis.
+ 2. Theorem B (`theorem_closed_line_symmetric.md`, NOT yet refereed): MHS (grad p = 0 allowed), B.grad|B| = 0,
+    closed (or complete) curved lines => each P-leaf is a travelling wave of the vortex-filament equation =>
+    leafwise Killing => Euclidean symmetric. Exact sympy steps: `verify_theoremB.py`, `leaf_prolong*.py`,
+    `leaf_c1_branch*.py`, `check_linearised_lie.py` (40 digits), `check_screw_pinch.py`. Re-derives Palumbo.
+    Local corollary without closed lines when Omega = t.curl t is constant on leaves (vacuum; agrees with C7's
+    independent lemma). Jet check at a screw pinch agrees (`iso_screw_extra.py`).
+ 3. Stacking lemma (`lemma_stacking.md`): leafwise-Killing divergence-free field => k(psi) * Killing.
+ 4. Tool for C2: J.B = 0 class in filament form (`jb0_leaf.py`).
+PIVOT (closed lines, rational iota, B.grad B != 0, regular axis or shell): `closed_line_boozer.md`.
+ 5. Boozer form (B) <=> MHS + B.grad D = 0, D := -(J.B + C(p))/B^2; the one-system form adds D = D(p).
+    New freedom on closed lines: W_s = C' - D(psi, line) (one function of two variables).
+ 6. NUMERICAL: the weaker local system (two-term only) is still formally rigid at axisymmetric seeds
+    (d_TT = d_sym = 4K+8 at N = 10, Solov'ev and iota = 2 seeds; N = 8 is under-prolonged).
+ 7. NUMERICAL: doubly periodic finite-Fourier maps with closed lines and line-dependent D: only Killing
+    solutions so far (`dp_closed.py`, sizes 3 and 4 of J = K = 2, degree 2 in r).
+OPEN: exact/nonlinear version of 6 (P1's d_s trick fails here); weakest form (W) at N >= 12; branch
+Omega_T != 0 of the isodynamic class with open lines (2 first-order deformations at screw pinches).
+No FOUND. Details below in chronological order.
 
 Status (11-12 23:30, third start): resonant lane CLOSED BY PROOF (Lemma 1, Theorem B, stacking lemma; refereed
 Lemma 1). PIVOT (orchestrator, 23:25): closed lines, constant rational iota, B.grad B != 0 (zero shear,
