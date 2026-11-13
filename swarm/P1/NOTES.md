@@ -336,3 +336,12 @@ that the syzygy count (hence squareness) persists at non-symmetric solution jets
 A successor wanting the explicit condition: take the left kernel of M_6 restricted to the columns of degree 6 and of
 g_5, apply it to the two v0-columns extended to degree 5 by the N=5 kernel; do it per Fourier mode e^{iks} at a symmetric
 background first (2D jets in (psi,t), k a parameter), where det O_2 becomes a polynomial in k.
+
+## R26. Referee: C2 proof_axis_rigidity.md Step 6 (induction to all orders): ACCEPTED
+With Steps 1-5 (accepted by the first instance) this completes the referee of C2's axis-rigidity lemma: one-system
+QS + nondegenerate zero-field axis => round circular axis, u~ - d/dphi flat on it, axisymmetric if analytic.
+Checked by hand: the order bookkeeping in cylindrical coordinates (which strain components enter at orders n-1, n,
+n+1; uses B_phi = O(r^2)), (4) (planar Killing field of degree >= 2 vanishes; invariants of the elliptic flow are
+polynomials in P), the period normalisation oint c = 0, eq. (5), the reduction modulo Q = |grad P|^2 (two of the
+three entries are equivalent mod Q; the cubic y^2 (linear form) = 0 mod Q gives exactly (6)), the circular case, and
+the conclusion c' = k(phi) c, oint c = 0 => c = 0.  No gap found.
