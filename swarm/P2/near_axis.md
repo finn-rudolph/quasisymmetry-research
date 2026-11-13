@@ -60,9 +60,13 @@ coefficient of the axis frozen at eps (mean radius 1), everything else free. nfp
       N   nf=3      nf=5      nf=7
       2   8.9e-6    6.9e-9    3.7e-12     -> 0 (trivial: P_2 does not constrain the axis)
       3   1.2e-4    4.7e-7    4.0e-9      -> decays with nf: second-order QS with B_20 exactly constant exists
-      4   3.2e-4    <=2.9e-4* 1.5e-6      -> also decays; the apparent floor at 2-3e-4 after 60 iterations was
-                                             slow convergence (260 iterations at nf = 7: 1.7e-4 -> 1.5e-6)
-      (* not converged; nf = 5 and nf = 9 are being continued, see `resume_c_N4_nf5.txt`, `resume_c_N4_nf9.txt`)
+      4   3.2e-4    <=1.3e-6* <=1.5e-6*   -> the apparent floor at 2-3e-4 after 60 iterations was slow
+                                             convergence (260 iterations: 1.7e-4 -> 1.5e-6 at nf = 7)
+      (* not converged: nf = 5 was still falling by a factor 4 per 25 iterations at 1.3e-6; nf = 7 creeping.
+       Continued in `resume_c_N4_nf5.txt`, `resume_c_N4_nf7.txt`, `resume_c_N4_nf9.txt`; last line = best value.)
+      Residual split at these points (`resmodes.py`): N=3 nf=7: resolved toroidal modes 2.9e-9, unresolved
+      2.7e-9; N=4 nf=7: resolved 1.3e-6, unresolved 6e-7; N=4 nf=5: 9e-7 and 9e-7. No clear sign of an
+      obstruction sitting in resolved modes.
 
     eps = 0.1, G0 NOT frozen (`obs_nfp2_e10.txt`, 150 iterations each; G0 moved from 1.0 to 1.3)
       N   nf=3      nf=5      nf=7
@@ -74,8 +78,8 @@ What can be said:
   torsion up to 0.3-0.5): quasisymmetry through second order, including B_20 = const, has non-axisymmetric
   solutions, a family of them (Jacobian nullity grows with nf). Landreman and Sengupta left this as an
   expectation; this is numerical support, not a proof.
-- P_4 (third-order quasisymmetry): NO floor found down to 1.5e-6 at nf = 7 (eps 0.05) and 1.3e-6 at nf = 5
-  (eps 0.1), against 4e-9 for P_3 at nf = 7. Undecided whether the residual tends to zero or to a small floor;
+- P_4 (third-order quasisymmetry): NO floor found down to about 1e-6 (nf = 5 and 7 at eps 0.05; nf = 5 at
+  eps 0.1), against 4e-9 for P_3 at nf = 7. The minimisations converge very slowly (plateaus, then drops). Undecided whether the residual tends to zero or to a small floor;
   see the next section for why a small floor is expected and what resolution is needed to see it.
 - The near-solutions are NOT small perturbations of an axisymmetric solution: the ph-dependent part of the
   second-, third- and fourth-order coefficients is 2 to 4 times larger than the ph-independent part, while the

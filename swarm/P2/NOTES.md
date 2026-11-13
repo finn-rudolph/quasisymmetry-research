@@ -91,6 +91,17 @@ C2 step 1, P1 Theorem A (accepted; logic and Lemma S checked by hand, rigid_rank
   Free constants in P_4: about 20 (B_1..B_4 coefficients, G, I, iota, p' series); one function of conditions
   = 2nf+1 numbers; so a floor, if any, should appear only for nf >= 10 or so.
 
+- 07:50: N=4 nf=5 continued: 2.9e-4 -> 1.25e-6 after 200 iterations and STILL falling (factor 4 per 25 its).
+  So no floor at third order is established at any nf; all earlier "floor" readings were slow convergence.
+  `resmodes.py` (toroidal Fourier split of the residual): no clear obstruction in resolved modes.
+  Background chains queued (they append to the files; last line = best value so far):
+  chain 1: N=4 nf=9 (12 rounds) -> `resume_c_N4_nf9.txt`, then N=3 nf=9 -> `resume_c_N3_nf9.txt`;
+  chain 2 (after chain 1): N=4 nf=5 (16 rounds), N=4 nf=7 (16 rounds).
+  DECISION RULE for the next reader: if F_4 at nf = 5, 7, 9 converges to the same positive number, third
+  order is obstructed for this axis family (floor); if it keeps falling with nf like F_3 (4.7e-7, 4e-9 at
+  nf 5, 7), third-order QS with a non-circular axis exists numerically and the test must move to P_5
+  (needs the P_5 axisymmetric stall fixed first).
+
 ## Lemmas written (`lemma_ellipse.md`, 00:10)
 - Lemma R (proved): C != 0, u = xi_psi on each compact flux torus with xi_psi Killing and C^1 in psi
   => xi_psi independent of psi (eta = d xi/d psi is tangent to T_psi by div u = 0 and perpendicular to B by
