@@ -100,6 +100,28 @@ n=2, 8 starts each -> dps_J2K2_n2_flux.txt / .stdout.txt. Small test (|j|,|k|<=1
 Also running: linV_exact.py 8 gen -> linV_exact_N8.txt (exact rational certification of R1; N=5 exact matches
 floats: kernel 28, d(1)=8, d(2)=12; float d(1)=6 first at N=8).
 
+## Lemma L7 (contact form; by hand, checked against J = lambda u - C' B)
+Strong QS with twist J.B != 0: B^flat is a contact form with Reeb field J/(J.B), and L_u B^flat = 0 says that u is
+the strict contact vector field of the Hamiltonian C = u.B:
+      u = ( C J + B x grad C ) / (J.B),      J.grad C = 0.
+Same for the unit field: u = ( c curl b + b x grad c ) / (b.curl b), c = C/|B|, (curl b).grad c = 0.
+So in the twisted case u is ALGEBRAIC in the 1-jets of (b, c); Burby's system becomes: (curl b).grad c = 0,
+[u_c, b] = 0, u_c.grad(b.curl b) = 0  (4 equations for the 3 functions b, c).
+For ANY MHS equilibrium with J.B != 0 and any F(psi), u_F = (F J + F' B x grad psi)/(J.B) preserves B^flat;
+QS is the statement that for F = C it also preserves B and the volume (iff u_F.grad(J.B) = 0 and [u_F,B] = 0).
+Invariant frame in the generic twisted case: b, nu = (b x kappa)/(b.curl b) (= Reeb - b), u; all commute with u;
+g(b,b)=1, g(b,nu)=0, g(b,u)=c invariant; only P = |nu|^2, Q = nu.u (and |u|^2 from the volume) depend on s.
+All known non-Killing examples are degenerate here: P1, P2 are untwisted (J.B = 0, b perp a Killing field), the
+sheared pinch is twisted but straight (kappa = 0, b = Reeb).
+CONJECTURE T: strong QS with b.curl b != 0 and kappa != 0 (and b.grad(C/|B|) != 0) is Killing. Test: burby_search.py.
+
+## Remark (nonlinear local rigidity from R1; P1 has the same idea in adapted coordinates)
+For ANY strong-QS pair (B,u), u itself lies in V(b) = {v: div v = 0, S_v b = 0}. "V(b) = Killing at prolongation
+order N" is an open condition on the N-jet of b (a rank condition) and it holds at generic Killing seeds (R1).
+Hence: any C^8 strong-QS field whose direction field has an 8-jet (at some point) close to that of a generic
+Killing-symmetric field has S_u = 0 there. No bifurcation of non-Killing solutions from generic symmetric ones,
+fully nonlinear and without force balance (rigorous once linV_exact.py confirms the rank over Q).
+
 ## Next
 - Certify R1 in exact arithmetic (rational seed, sympy/modular rank).
 - Characterise direction fields b with V(b) strictly larger than Killing (necessary for any non-Killing u,
