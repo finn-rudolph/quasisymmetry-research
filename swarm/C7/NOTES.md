@@ -39,6 +39,29 @@ progress by moving-frame prolongation (`ph_frame.py`), going well. Parameter sca
   and r-commutators give a = e1(p), c = e1(q) and one more condition. Next: close the system (Groebner),
   compare with the helicoid family chi = c(phi + lambda z) (expected: 2-dim variety of invariants).
 
+### Item 3 progress (round 3, after restart): classification nearly closed, machine-assisted
+Files: `ph_frame.py` (stage A: C2, r-table, C3), `ph_chain.py` (e3-chain C3..C7), `ph_elim.py` (Q from C3, P from
+C4 with coefficient 32k^2*coefP, coefP = N r + b1 b2 k, N = b1^2+b2^2), `ph_full.py` (16 compatibility conditions
+as rational functions of z=(k,b1,b2,r)), `ph_cases.py`, `ph_caseA.py`, `ph_W3.py` (50-digit check).
+Notation: X = b1^2-b2^2, Y = 2 b1 b2. Facts found (all exact sympy unless stated):
+- e3 k = X/4; e3 N = -2kX; so I1 = N + 4k^2 is constant along field lines. e3(b1,b2) = (r b2 - k b1, k b2 - r b1).
+- Lemma R (hand): if b1/k and b2/k are constant on an open set then X = 0 (b1*e3(b1/k)+b2*e3(b2/k) = -X(1+N/4k^2)).
+- If X = 0 on an open set (b1 = s*b2, s=+-1): e3(b1 - s b2) = 2 b1 (s r - k) so r = s k; then P = 0, Q = -k^2,
+  p = s k^2/(2b), q = -k^2/(2b): exactly the helicoid values (hand-computed for chi = phi + lambda z:
+  k = lambda/(1+lambda^2 rho^2) = r, b1 = b2 = -1/(sqrt2 rho (1+lambda^2 rho^2))). Finite-type uniqueness
+  (frame ODE along curves) then gives chi = c*(phi + lambda z) + const.
+- So the classification reduces to excluding X != 0. Generic branch (coefP != 0): E_p3 = b1*F4*G9,
+  E_q3 = b2*F4*G9 with F4 = 32k^2r^2 - (N+4k^2)^2 - Y^2/2.
+  Case B (G9 = 0): Res_r(G9,G11), Res_r(G9,G13) have coprime remaining factors => (b1/k,b2/k) finite => Lemma R.
+  Case A (F4 = 0, which is e3-invariant): projection lies in g6 = 9N^3-60N^2-128N+1024-168Y^2 = 0 (k=1);
+  e3(g6) = 28 k X T with T = 24krY-3N^2-3Y^2+4k^2N+64k^4; on W3={F4=0,T=0} all 16 conditions and e_a(F4), e3(T)
+  vanish (50 digits) but e1(T), e2(T) do not => finite => Lemma R. (to be made exact in ph_proof.py)
+  Branch coefP = 0: still to do.
+- k = 0 everywhere (planar leaves): by hand, pencil of planes or parallel planes (n''(t) || n(t)).
+- beta = 0 on an open set: Bochner, Hess chi = 0.
+TODO: one script `ph_proof.py` with all exact steps + numerical validation of the frame tables on the helicoid;
+write `resonant_vacuum_lemma.md`.
+
 ## Dead ends
 - sympy symbolic differentiation of the Sengupta fields: too slow (>10 min); use JAX.
 - JAX compile of the third-order (psi-free) test det(grad F, grad G, grad H) needs > 3 GB; optional flag
