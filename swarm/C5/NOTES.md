@@ -107,3 +107,16 @@ ONE-SURFACE SYSTEM (necessary on each flux surface): x(s,t) with E = E(t), F = c
     F = chat(r) Jac (4). Local in t, so it covers every rational tau0 and any c-content at once.
 - queue1 (weak K=2, strong K=3) still running; queue2.sh prepared: class I K=2 level 3; class II K=2 levels 1, 0
   with Killing + isodynamic deflation; class I K=1 level 3 at n=6.
+
+## 23:50 update (clock corrected; earlier "00:00" entry was really 23:35)
+- Class I, K=2, WEAK level 0 (C, D per line), p' != 0, isodynamic deflation, n=3: 0/120 converge
+  (`j3_c1_K2_n3_weak_pi+-1.txt`, best residual 6e-6). Same conclusion as strong.
+- Structure of class II (finite Fourier of degree K along B, lines closed): one-surface conditions are
+  E(t) = |x_t|^2 the same on all lines, x_s.x_t = F(s) (equivalently x_s.x_tt = 0). The speed profile E fixes
+  4K+1 real numbers; a degree-K curve has 6K-3 shape parameters modulo rigid motions. K=1: -; K=2: 9 = 9, so
+  generically all lines on a surface are CONGRUENT, x = R(r,s) g0(r,t) + d(r,s), and the body twist of the motion
+  must lie in T(g0) = {Killing xi : xi(g0).g0' = const} (8 real linear conditions on 6 unknowns). dim T = 1 gives
+  u = (factor per line) x Killing; dim T >= 2 needs special curves (circle: 2, centred ellipse: 4 = report's
+  central-force class, segment: 3). K=3 is the first degree with non-congruent lines (2 free shape parameters).
+- Queues: queue1 finishing (class I K=3 strong); queue2 (class I K=2 level 3; class II K=2; class I K=1 n=6);
+  queue3 (class II K=3; class I harmonics {1,3}, {2,3}; polynomial d=2,3 with deflation). Outputs j3_*.txt, poly_*.txt.
