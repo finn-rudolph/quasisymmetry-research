@@ -192,3 +192,18 @@ ONE-SURFACE SYSTEM (necessary on each flux surface): x(s,t) with E = E(t), F = c
   degree-2 lines congruent; twist space T is 1-dimensional unless lines are planar; planar = moulding => rotation).
 - Class II K=3 strong pi=+1: 0/60 (best 8e-5); remaining K=3 runs, class I harmonic subsets, K=4, polynomial
   fields are queued (queue4 -> queue5 -> queue6).
+
+## 08:15 (11-13) update
+- Class II K=3 baseline without deflation (seed 72): 1/16 converge (Killing at low degree). LM hit rate for K=3 is
+  low (~6%), so "0/N with deflation" is weaker evidence for K=3 than for K=2 (37% baseline).
+- `twist_space3.py`: degree-3 curves with dim T >= 2 are all planar (80/80 BFGS minima planar, dim T = 3);
+  non-planar degree-3 curves have dim T <= 1 (29 non-planar minima found with dim T = 1). So for field lines of
+  degree <= 3: congruent neighbours => one-parameter motion (Killing) unless the lines are planar (moulding class,
+  which my hand analysis reduces to rotation at the strong level).
+
+## 08:20 (11-13) update
+- Baseline for class I K=2 WITHOUT forcing both harmonics (seed 73, strong, p' != 0, isodynamic deflation):
+  11/24 converge (46%), every one with a single harmonic at the base point (amps [a,0] or [0,a]). So LM finds
+  solutions of this system easily, and none has two harmonics; with both forced: 0/120 (strong), 0/120 (weak),
+  0/120 (level 3). Low-degree Killing defects of the single-harmonic 3-jets are 1e-13 .. 1e-3: at n=3 the hidden
+  conditions that force exact symmetry have not all appeared (P1: needs degree >= 6), as expected.

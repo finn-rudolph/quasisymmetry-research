@@ -1,1 +1,2 @@
 class 2 strong=1 K=3 n=3: unknowns 211, residuals 1313, fix=False
+done: 0/60 converged, non-Killing 0; residual quantiles [0.02 0.47 0.52 0.55 0.64] t=371s
