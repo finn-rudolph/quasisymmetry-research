@@ -251,3 +251,12 @@ system at the seed (N=6, C0=0): a first-order deformation with B.grad b != 0 exi
 non-zero singular value on the kernel). Nonlinear: freeze the 1-jet of (B,psi) with B.grad b = 2 d2 b at x0, LM on the
 rest. N=6: converges quadratically (spurious, expected). N=8: crawls (d2=.05: 1.5e-7 after 200 its; d2=.1: 1.9e-8
 after 400 its), Killing defect stays 9e-2. Undecided; N=10 and a better solver needed.
+
+## R20. Referee: C7 toroidal_seed_rigidity.md (formal rigidity of grad(phi)): ACCEPTED with one correction
+All formulas re-derived (b_n, the order-n triple product -R^-3 d_Z psi0 d_phi b_n, the mode analysis c(Z) R^{-m^2},
+m = +-1, c'' = 0; 4 real parameters = 2 translations + 2 tilts). Step (i) as written is wrong in its justification:
+grad chibar_n . grad psi0 = 0 makes chibar_n constant along the GRADIENT lines of psi0, not along its level curves, so
+"constant on level curves + maximum principle" does not apply. Correct argument (same conclusion): grad chibar_n is an
+axisymmetric divergence-free poloidal field tangent to the nested closed curves, hence = A'(psi0) grad(phi) x grad(psi0)
+(Stokes stream function A = A(psi0)), of one sign along each closed curve, and its circulation vanishes (chibar_n
+single valued), so A' = 0, chibar_n = const. Lower-order psi_j (j < n) are axisymmetric, so they do not enter.

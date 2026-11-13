@@ -2,3 +2,6 @@
 N=8 seed: |F|=2.8e-16 Killing defect K=3,5: 8.2e-02 8.5e-02 isodyn 8.1e-17 c0=0.0
    d1=0.0 d2=0.1: LM 400 its, |F| 2.47e-02 -> 1.90e-08 (192 s); Killing defect K=3,5,5: 8.9e-02 9.2e-02 9.2e-02; isodyn defect 2.4e-01; moved(3-jet) 1.75e-02 C0=-0.000 D0=-0.800
    last |F|: 1.9e-08 1.9e-08 1.9e-08 1.9e-08 1.9e-08
+N=8 seed: |F|=2.8e-16 Killing defect K=3,5: 8.2e-02 8.5e-02 isodyn 8.1e-17 c0=0.0
+   d1=0.0 d2=0.2: LM 400 its, |F| 4.97e-02 -> 8.88e-08 (197 s); Killing defect K=3,5,5: 9.2e-02 9.3e-02 9.3e-02; isodyn defect 4.4e-01; moved(3-jet) 3.47e-02 C0=0.000 D0=-0.800
+   last |F|: 9.0e-08 9.0e-08 9.0e-08 8.9e-08 8.9e-08
