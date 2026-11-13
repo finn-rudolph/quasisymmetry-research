@@ -1,0 +1,12 @@
+T reduced relation terms 649 0.9
+T terms 2283 2.5
+   T U_t^0: top U-degree 10, coefficient terms 6
+   T U_t^1: top U-degree 7, coefficient terms 13
+   T U_t^2: top U-degree 6, coefficient terms 6
+   T U_t^3: top U-degree 3, coefficient terms 3
+T4 reduced relation terms 1433 3.4
+T4 terms 4288 7.0
+   T4 U_t^0: top U-degree 10, coefficient terms 10
+   T4 U_t^1: top U-degree 7, coefficient terms 24
+   T4 U_t^2: top U-degree 6, coefficient terms 10
+   T4 U_t^3: top U-degree 3, coefficient terms 6

@@ -144,3 +144,11 @@ Metric g = dψ²/Δ + U θu² + 2C θu θB + b θB², θu = ds + α dψ, θB = d
 - To finish (all profiles): show symbolically that the edge coefficients (c and γ) of T and T4 differ whenever
   a n b_t C ≠ 0; then no common branch at U = ∞, no common factor containing U_t, U_s = 0. Then sub-cases a ≡ 0 etc.
   Coefficients needed: [U_t³], [U_t²U³], [U⁷] of T and [U_t³U], [U_t²U⁴], [U⁸] of T4 as polynomials in profile jets.
+- Symbolic edge coefficients (`branchB_Tsym.py`, `branchB_edges.py`, exact): T (2283 terms) and T4 (4288 terms) have
+  the SAME branches at U = ∞ to leading order: pair U_t² = −3a²b U⁴ (non-real) and one real branch
+  U_t = −(a b² n/(C b_t)) U³ (n = P + aC + cb); T4_top = (b n/b_t) T_top. So leading forms do not separate them; a
+  common real factor could be the linear one (large branch) or a quadratic with compact real locus. All-profile
+  proof for C ≠ 0 therefore needs subleading Puiseux terms (profile conditions order by order) — NOT done.
+  Status Branch B: C = 0 proved (Lemma 3a); C ≠ 0: U_s = 0 unless the profile jets lie in the proper algebraic set
+  {Res_{U_t}(T,T4) ≡ 0} at every (ψ,t) (exact at random rational jets; weak statement).
+- 07:25 switch (ORCH request): J·B = 0 general branch (U_s ≠ 0, α_s ≠ 0), C2's open step.
