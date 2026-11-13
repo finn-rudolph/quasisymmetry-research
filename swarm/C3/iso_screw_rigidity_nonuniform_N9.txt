@@ -1,0 +1,10 @@
+
+== screw pinch (nonuniform): N=9; residual 1.8e-15; max Killing residual 4.4e-16
+   K : d_iso   d_iso+Killing (span over the 8 Killing fields tried)
+   0 :     3     3
+   1 :     9     8
+   2 :    12    10
+   3 :    14    12
+   4 :    16    14
+   5 :    18    16
+   6 :    20    18

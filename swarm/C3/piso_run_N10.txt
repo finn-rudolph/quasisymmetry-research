@@ -1,0 +1,28 @@
+
+== theta-pinch, generic cross-section: N=10; residual 2.8e-17; max Killing residual 0.0e+00
+   K : d_iso   d_iso+Killing (span over the 1 Killing fields tried)
+   0 :     3     3
+   1 :     8     8
+   2 :    15    12
+   3 :    24    17
+   4 :    35    23
+   5 :    48    30
+   6 :    63    38
+   7 :    80    47
+Traceback (most recent call last):
+  File "/home/d92/Code/mhd/src/piso.py", line 72, in <module>
+    yq = Sq.fit_c(Sq.pack([A.const(0.0), A.const(0.0), Bz], psi, jnp.zeros(Sq.npf)))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/src/pjets.py", line 175, in fit_c
+    Jc = np.asarray(self.J_qs(yc))[:, self.nyc:]
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/.venv/lib/python3.12/site-packages/jax/_src/array.py", line 448, in __array__
+    return np.asarray(self._value, dtype=dtype, **kwds)  # pyrefly: ignore[no-matching-overload]
+                      ^^^^^^^^^^^
+  File "/home/d92/Code/mhd/.venv/lib/python3.12/site-packages/jax/_src/profiler.py", line 588, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/.venv/lib/python3.12/site-packages/jax/_src/array.py", line 696, in _value
+    npy_value, did_copy = self._to_np_array_did_copy()
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+jax.errors.JaxRuntimeError: RESOURCE_EXHAUSTED: Out of memory allocating 1511286960 bytes.
