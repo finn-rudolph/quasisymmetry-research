@@ -138,3 +138,18 @@ ONE-SURFACE SYSTEM (necessary on each flux surface): x(s,t) with E = E(t), F = c
   So these are truncation artifacts unless they survive promotion WITH deflation: `promote_all.py` running
   (-> promote_c2_K2_lev1_pi+1.txt).
 - jets3d Jacobian now chunked (memory); promotion to n=7 works with SW_MEM_GB=4.
+
+## 07:42 (11-13) update
+- Class II K=2 n=3 with Killing + isodynamic deflation: strong pi=+1: 5/60, pi=-1: 6/60, weak pi=+1: 4/60 converge
+  (all non-Killing by construction of the deflation). Candidate j3_sol_c2_K2_n3_s25_11 promoted WITH deflation
+  (promote_all.py): survives n=4,5,6 (res 1e-14, killr 0.35-0.43, Evar 0.10-0.16). n=7 timed out; rerunning to n=8
+  (promote_c2_K2_lev1_cand11.txt, saves each level as j3_sol_c2_K2_n<k>_s25_11.npy). NOT yet a claim: P1 says
+  spurious jets survive to about this degree.
+- `twist_space.py`: for degree-2 curves the space T(g) of Killing fields with xi(g).g' = const has dim >= 2 only for
+  PLANAR curves (60/60 BFGS minima planar, dim T = 3: rotations about in-plane axes through the centre, translation
+  along the normal). Non-planar: dim T <= 1. So in class II K=2 (congruent lines): non-planar lines => motion along
+  a one-parameter group (Killing, deflated); planar lines => moulding surfaces (report: dead). The surviving jet
+  must therefore sit in the non-generic case (lines on a surface not congruent) or be an artifact.
+- ORCH request (07:17) "rerun dp_closed at higher degree and size-5 sets": covered more generally by jets3d
+  class I level 3 (K=2: 0/120; K=1 n=6 queued), since every doubly periodic solution with |j|<=2 restricts to
+  such a jet. dp_closed bulk run only if time remains.
