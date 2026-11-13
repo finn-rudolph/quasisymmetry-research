@@ -1,0 +1,15 @@
+order 2: unknowns 8, eqs 10, rank 8, conditions 2 [0s]
+  order-2 conditions: [-2*E3c3 + 5*sqrt(5)*K1, (12*E3s1 - 2*E3s3 + 5*K2)/5]
+  eliminated: {E3c3: 5*sqrt(5)*K1/2, E3s1: E3s3/6 - 5*K2/12}
+order 3: unknowns 12, eqs 14, rank 12, conditions 2 [1s]
+order 4: unknowns 14, eqs 18, rank 14, conditions 4 [4s]
+   coeff of W**2 : -5*(5*E3c1 + 23*sqrt(5)*K1)/4
+   coeff of Wp : -25*sqrt(5)*(14*E3s3 + 37*K2)/432
+   coeff of W**2 : -(6*E3s3 - 19*K2)/16
+   coeff of Wp : (31*sqrt(5)*E3c1 + 750*K1)/180
+   coeff of W**2 : 15*sqrt(5)*K1/8
+   coeff of Wp : -5*sqrt(5)*(4*E3s3 - K2)/72
+   coeff of W**2 : -5*(E3s3 - 4*K2)/4
+   coeff of Wp : (4*sqrt(5)*E3c1 + 75*K1)/24
+a^2 = 5: rank of 8x4 coefficient matrix: 4  time 4
+rc=0

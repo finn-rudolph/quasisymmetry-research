@@ -87,6 +87,29 @@ E = |X_theta|^2, g_ij = X_i.X_j, Jac = det(X_rho,X_theta,X_zeta).
    C2 proved the strong-QS (C(p),D(p)) version independently by a strain argument (swarm/C2/proof_axis_rigidity.md);
    mine adds the weak class (W) and a second method. Proof note: zero_axis_rigidity.md.
 
+7. DEGENERATE AXIS (B vanishes to order m >= 2 on the axis), by hand, no code.
+   (a) Leading order: B_l^(m) = F(psi) homogeneous of degree m must vanish for smooth B (psi^(m/(m+1)) is not a
+       polynomial), so the leading field is a planar Euler flow B_perp = Rot grad psi, psi homogeneous polynomial
+       of degree m+1, Laplace psi = c psi^((m-1)/(m+1)), c != 0 (c = 0: harmonic, not definite).
+       Unique factorisation: psi^(m-1) = (Laplace psi / c)^(m+1) => every irreducible factor has exponent
+       multiple of (m+1)/gcd(m-1,m+1) => m odd and psi = Q^((m+1)/2), Q definite quadratic. Then
+       s Laplace Q + s(s-1)|grad Q|^2/Q = c with s=(m+1)/2 != 1 => |grad Q|^2 ~ Q => Q ~ x^2+y^2: CIRCULAR.
+       (Holds for any MHS equilibrium, no QS used. Non-smooth axes / shells: homogeneous flows r^(m+1) h(theta),
+       h'' + (m+1)^2 h = c h^gamma, gamma=(m-1)/(m+1); small-oscillation period 2pi/sqrt(2(m+1)), zero-energy
+       period pi for every m; k-fold shapes exist iff 2 < k < sqrt(2(m+1)), e.g. m=5,k=3.)
+   (b) First order in curvature (local axisymmetric model with R0 = 1/kappa, chi = c r^(m+1)(1 + s r cos th)/(m+1)):
+       Grad-Shafranov gives s = (2m+3) kappa/4, and on a flux surface B^2 ~ 1 + kappa r0 cos(theta)/(m+1).
+       m = 1 reproduces the code result E3c1 = -K1/2. Free shaping at this order only if 4m+5 is a square (m=1,5,11).
+       => (W): curvature constant, gauge locked to Frenet. (B)/(S): g_{theta zeta} mean ~ w(zeta) r^2 and
+       Jac ~ r theta-independent => torsion constant. So a degenerate axis is also a round circle.
+   Not done: higher orders for degenerate axes.
+8. a^2 = 5 (run4_r5.txt): order-4 coefficient matrix has rank 4; same conclusion. The (W) theorem now holds for
+   every eccentricity. Finite smoothness: order-n conditions use the (n+1)-jet only, so C^6 solutions already have
+   a circular axis; smooth solutions have axisymmetric jets on the axis (flat deviations not excluded).
+   Heuristic for flat deviations: for the linearisation about a purely poloidal axisymmetric solution, neither
+   power-law (r^s P(theta), any real s: same algebra as the kernel lemma) nor WKB-flat (exp(-1/r) P) solutions
+   exist at leading order. Not a proof.
+
 ## Dead ends
 - Purely poloidal B (B_phi = 0) in meridional planes with scaling family B0(x/mu(phi)): needs total pressure
   Q = p + B^2/2 homogeneous of degree 0 in (R,Z); virial d^2(|x|^2/2)/dt^2 = B^2 + x.grad Q > 0 forbids closed
