@@ -50,5 +50,5 @@ flux tori; |B| not constant on the surfaces; and on an open set of surfaces
   β_s ≠ 0 are not excluded by the single-surface Codazzi equations; their ψ-evolution was not examined.
 - Conservation law behind step 2: ∮ (ΔΛ_s)² ds is independent of t.
 - Evidence level: proved; the two pairs of identities are verified symbolically (`branchA_linear.py`), the
-  second fundamental form formulas are derived in `normal_form.md` (hand derivation; numerical cross-check
-  in `check_II.py` if present).
+  second fundamental form formulas of `normal_form.md` are checked exactly (rational arithmetic, random
+  polynomial map) in `check_II.py`.
