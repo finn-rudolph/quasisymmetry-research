@@ -71,3 +71,12 @@ Constraints to keep: |x_t|² = b (automatic, flow is inextensible), unit Jacobia
   U_s = ∓(2/n₀)(U²α_t)_t. Lemma 2 for C = 0 reads: field-line curvature κ constant along u ⇒ symmetric.
 - b_t = 0 (C3's lane) gives the homogeneous LIA + tangential drift (Schief).
 - Sanity: u·x_t = C[(b_ψ+2P)b − b_t W]/(b n₀) = C. Lagrange identity gives the denominator.
+
+## R5 (23:10) — Lemma 2b (local, J·B = 0): U_s = 0 ⇒ Killing, no torus needed
+- File: `lemma2_branchA.md` (second half), checks `check_evolution.py`: (a) evolution identity
+  ∂_ψ II = L_shift II + DD N₀ − N₀ II h⁻¹ II exact on a random polynomial map (40 digits, residual 0);
+  (b) for C = D = 0, U_s = 0: ∂_s of the tt-evolution equation is (3/4)√(Ub) U ∂_s(α_t²) = 0 (symbolic).
+  Then α = ã(s) + a₀(t); Gauss_s gives n ã_ss = 0; n ≡ 0 means straight field lines ⇒ parallel surfaces ⇒ plane
+  ⇒ b_t = 0 (excluded); so α = k₂(ψ)s + a₀: pure relabelling ⇒ Killing.
+- Open: local version for C ≠ 0 (would need the constraint Q from tt+st evolution; brute force is heavy).
+- Open: general case U_s ≠ 0 (P1's s-tower). Branch B (β_s = 0, [u, ∇ψ/|∇ψ|²] = 0) not analysed.

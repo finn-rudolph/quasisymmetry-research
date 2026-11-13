@@ -52,3 +52,39 @@ flux tori; |B| not constant on the surfaces; and on an open set of surfaces
 - Evidence level: proved; the two pairs of identities are verified symbolically (`branchA_linear.py`), the
   second fundamental form formulas of `normal_form.md` are checked exactly (rational arithmetic, random
   polynomial map) in `check_II.py`.
+
+---
+
+# Lemma 2b (purely local, zero parallel current): U_s = 0 forces a Killing u
+
+**Hypotheses.** Local smooth equilibrium with ∇p ≠ 0, J·B ≡ 0 (C = D = 0; quasisymmetric for free, u = −J),
+B·∇|B| ≠ 0, and u·∇|∇p| = 0 (U_s = 0) on an open set. No torus, no periodicity, no closed orbits assumed.
+
+**Claim.** u = q(ψ)·ξ with ξ a Euclidean Killing field.
+
+**Proof.** Here β = W/b, n = 2P + b_ψ − βb_t are s-independent, m = Uα_t, l = 2Uα_s − U_ψ + βU_t, and U, U_ψ, b,
+N₀ = (Ub)^{-1/2} are s-independent.
+1. Evolution of the second fundamental form (flat ambient space, exact; `check_evolution.py` (a)):
+   ∂_ψ II_ij = (L_shift II)_ij + D_iD_jN₀ − N₀ (II h⁻¹ II)_ij. Its tt-component has an s-independent left side
+   (II_tt = (√(Ub)/2) n), and ∂_s of the right side equals (3/4)√(Ub) U ∂_s(α_t²) (symbolic, same script (b)).
+   Hence α_t α_ts = 0; α_ts vanishes on {α_t ≠ 0} and on the interior of {α_t = 0}, a dense open set, so
+   α_ts ≡ 0: α = ã(ψ,s) + a₀(ψ,t).
+2. Then m, n, K_G are s-independent and ∂_s of the Gauss equation l n − m² = 4K_G gives 2U n ã_ss = 0.
+   If ã_ss ≠ 0 somewhere, n ≡ 0 on an open set of surfaces: the field lines (geodesics of the flux surfaces
+   because C = 0) have zero normal curvature, so they are straight. With B = g(ψ,h)∇h (J·B = 0), ∇ψ·∇h = 0 and
+   −g g_ψ|∇h|² = p'(ψ), straight orthogonal trajectories make the surfaces h = const parallel, h = H(d), and
+   B = ĝ∇d with ĝ = G₀/Q, Q = 1 − 2H₀d + K₀d² (flux conservation along the normals of Σ₀; H₀, K₀ its mean and
+   Gauss curvature). ĝ depends only on (ψ,d), so G₀, H₀, K₀ are functions of ψ, and force balance
+   ∂_ψ(ĝ²) = −2p'(ψ) for all d reads (G₀²)'Q − 2G₀²Q' = −2p'Q³: the d⁶ and d³ coefficients give K₀ = 0, H₀ = 0.
+   Σ₀ is a plane, |B| = G₀(ψ) is constant along the lines, contradicting B·∇|B| ≠ 0. So ã_ss ≡ 0:
+   α = k₂(ψ)s + a₀(ψ,t) (a shift of s absorbs the constant).
+3. Relabel: s̃ = q(ψ)s, dψ̃ = dψ/q with q'/q = k₂. Then ũ = u/q, x_ψ̃ ∝ x_ψ − k₂ s u, the Jacobian stays 1, and every
+   metric coefficient is s̃-independent: ũ is a Killing field of the flat metric. ∎
+
+**Consequence.** The single extra first-order deformation found numerically at poloidal axisymmetric seeds
+(secular, ∝ φ²; `src/ppoloidal.py`, `src/jet2d_secular.py`) cannot stay in the class U_s = 0: any exact
+non-symmetric J·B = 0 solution, local or global, has u·∇|∇p| ≠ 0 (equivalently, since |u| = 2κ√b/|n₀| for
+C = 0, the field-line curvature κ must vary along u).
+
+**Not settled:** the purely local statement for C ≠ 0 (Lemma 2 needs the torus there; the single-surface
+equations admit non-periodic profile pairs).
