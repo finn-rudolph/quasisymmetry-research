@@ -549,9 +549,12 @@ the known extra local deformation), and $1.2\times10^{-3}$, $6\times10^{-4}$, $3
 $10^{-7}$ only; perturbations with toroidal number 1 to 3 and poloidal number up to 6) the four rigid motions
 respond at $10^{-7}$, one further pair at $3\times10^{-6}$ ($4\times10^{-6}$ and $6\times10^{-5}$ at poloidal
 numbers 4 and 2), all others above $2\times10^{-5}$, against a largest of 2. So the lowest determinant is rigid
-at linear order within polynomials, but in the torus one non-symmetric pair is nearly null. Whether that pair is an
-exact solution of the linearised test, and whether the next determinant (with $\B\cdot\nabla H$ in place of $H$)
-removes it, is not settled.
+at linear order within polynomials, but in the torus one non-symmetric pair is nearly null. Its response stops falling
+with the resolution, unlike the error of representing the rigid motions ($10^{-4}$ and $10^{-6}$ at poloidal
+numbers 4 and 6), so it appears to be small rather than zero. Adding the next determinant (with
+$\B\cdot\nabla H$ in place of $H$) changes it little: $8\times10^{-6}$ against $6\times10^{-5}$ for the other
+directions at poloidal number 4. At this seed the test is thus rigid at linear order as far as float64 shows,
+with one weakly constrained direction that should be identified before a proof is attempted.
 \end{description}
 A first vacuum run normalised the determinant globally and returned values of $10^{-7}$ at Killing defect $0.3$.
 That was an artefact: the determinant scales like $B^9$, the strength varied by a factor 20 over the region, and
