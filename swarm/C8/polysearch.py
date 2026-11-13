@@ -9,7 +9,10 @@ B = 0 on a flux torus.  We solve the coefficient system for the general quartic 
 """
 import sympy as sp
 
-x, z, n = sp.symbols("x z n")
+import sys
+x, z = sp.symbols("x z")
+n = sp.Rational(sys.argv[1]) if len(sys.argv) > 1 else sp.Integer(2)
+print("n =", n)
 c = sp.symbols("c0:9")
 a0, b0, a1, b1 = sp.symbols("a0 b0 a1 b1")
 

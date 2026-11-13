@@ -1,0 +1,18 @@
+n = 3
+== symmetric quartic: 10 equations, unknowns [c0, c1, c2, c3, c4, c5, a0, b0, a1, b1]
+   w = c0 + c1*x + c2*x**2 | profile: {a0: 0, a1: 0, b0: -32*c0*c2 + 8*c1**2, b1: 40*c2}
+   w = c0 + c1*x + c2*x**2 | profile: {a0: 0, a1: 0, b0: -32*c0*c2 + 8*c1**2, b1: 40*c2}
+   w = c0 | profile: {a0: -a1*c0, b0: -b1*c0}
+   w = c0 + c1*x | profile: {a0: -a1*c0, b0: c1*(-a1 + 8*c1), b1: 0}
+   w = c0 + c1*x | profile: {a0: -a1*c0, b0: c1*(-a1 + 8*c1), b1: 0}
+   w = c0 + c1*x + c3*z**2 | profile: {a0: -8*c0*c3, a1: 10*c3, b0: 8*c1*(c1 - c3), b1: 0}
+   w = c0 + c1*x + c3*z**2 | profile: {a0: -8*c0*c3, a1: 10*c3, b0: 8*c1*(c1 - c3), b1: 0}
+   w = c0 | profile: {a0: 0, a1: 0, b0: -b1*c0}
+== general quartic: 16 equations, unknowns [c0, c1, c2, c3, c4, c5, c6, c7, c8, a0, b0, a1, b1]
+   w = c0 + c1*x + c3*z**2 + c6*z | profile: {a0: -8*c0*c3 + 2*c6**2, a1: 10*c3, b0: 8*c1*(c1 - c3), b1: 0}
+   w = (4*c0*c3 + 4*c3**2*z**2 + 4*c3*c6*z + 4*c3*c7*x*z + 2*c6*c7*x + c7**2*x**2)/(4*c3) | profile: {a0: -8*c0*c3 + 2*c6**2, a1: 10*c3, b0: 2*c7**2*(-4*c0*c3 + c6**2)/c3**2, b1: 10*c7**2/c3}
+   w = c0 + c1*x + c2*x**2 | profile: {a0: 0, a1: 0, b0: -32*c0*c2 + 8*c1**2, b1: 40*c2}
+   w = c0 | profile: {a0: -a1*c0, b0: -b1*c0}
+   w = c0 + c1*x | profile: {a0: -a1*c0, b0: c1*(-a1 + 8*c1), b1: 0}
+   w = c0 | profile: {a0: 0, a1: 0, b0: -b1*c0}
+   w = c0 + c2*x**2 | profile: {a0: 0, a1: 0, b0: -32*c0*c2, b1: 40*c2}
