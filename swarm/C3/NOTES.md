@@ -142,3 +142,13 @@ P2. NUMERICAL (float64 jets, `two_term_rigidity.py`, outputs two_term_rigidity_*
     So the standard Boozer/two-term QS is formally rigid at this seed WITHOUT assuming D = D(psi): the closed-line
     loophole for (B) is closed at first order near generic axisymmetric seeds. Next: seed iota=2 (closed lines),
     and the weakest form (W) = triple product.
+P3. NUMERICAL: TT at the closed-line seed 'iota2' (Landreman iota=2), N = 10: d_TT = d_sym = 4K+8, K = 2..8
+    (two_term_rigidity_iota2_N10.txt). Weakest form (W) = MHS + triple product at Solov'ev, N = 10:
+    d_W - d_sym = 6,8,8,8,9,9 for K = 2..7 with unclean gaps (weak_rigidity_solovev_N10.txt): under-prolonged
+    (second-order equation), INCONCLUSIVE; (W) is not the target definition, not pursued (needs N >= 12, > 6 GB).
+P4. Running (23:55): `dp_closed.py` = C5's doubly periodic finite-Fourier solver with closed lines (tau = 0,
+    B = omega(r) x_c) and the weaker Boozer condition W = Wbar(r,c) + omega(r,s) (only mixed (s,c) modes of
+    W = x_r.bh vanish). C5's enumeration imposed W_s = 0 (one-system form), so its 'all Killing' result does not
+    cover closed-line Boozer QS. Output dpc_J2K2_n2_s3.txt (+ _log.txt). Columns: nconv, nonk (Killing defect
+    > 1e-6), nws (# solutions with s-dependent W, i.e. genuinely outside the one-system form).
+    ASK posted to C5/P1/P2 to rerun their tools with the extra unknown omega(psi, line).

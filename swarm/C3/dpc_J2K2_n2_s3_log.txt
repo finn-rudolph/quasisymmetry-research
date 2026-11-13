@@ -1,0 +1,2 @@
+superset 12 subsets 120 grid 14 14 unknowns(full) 230
+0 ((0, 1), (0, 2), (1, -2)) best=1.0e+00 conv=0 nonK=0 W_s!=0:0  t=4s
