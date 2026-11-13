@@ -185,3 +185,13 @@ P5. (00:15) dp_closed.py, J=K=2, Taylor degree 2 in r, size-3 mode subsets, 6 LM
     2 with solutions ({(0,2),(1,+-1)}, {(0,2),(2,+-1)}), 10 converged solutions, ALL Killing (defect < 1e-6),
     none with s-dependent W. Size 4 running (dpc_J2K2_n2_s4.txt). Write-up of the pivot so far:
     `closed_line_boozer.md` (characterisation (B) <=> B.grad D = 0, adapted coordinates, evidence table).
+P6. (00:50) dp_closed.py size-4 subsets (J=K=2, degree 2 in r, 6 starts): 263 subsets, 12 with solutions,
+    62 converged solutions, ALL Killing, none with s-dependent W (dpc_J2K2_n2_s4.txt). Sizes 3+4 together:
+    383 subsets, 72 solutions, 0 non-Killing. Size 5 not run (C5 is running its own closed-line relaxation).
+P7. P1 (bulletin 23:42) confirms P2 above in exact arithmetic mod p and for the weak form too: at the generic
+    Solov'ev seed, with C and D free per line, the s-dependent first-order deformations are only relabellings
+    zeta = alpha(psi) u (needs N >= 9). Nonlinear class (c) remains open: v = d_s(solution) solves the
+    linearisation only with a coefficient variation dW0 = omega_s(psi, s0) (inhomogeneous); a mean-zero gauge
+    for omega is not a jet condition. Idea not carried out: count the relabelling orbit L_{alpha(psi)u} g,
+    which has one more dimension at a non-symmetric solution than at a symmetric one.
+FINAL STATE: no job running. Hand-back at 00:55.
