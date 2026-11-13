@@ -1,0 +1,6 @@
+sol_g_N6_nf3_f2.pkl N6 nf3 f2 nfev 40: F 1.089e-02 (315s) eps 0.1000 kvar 0.206 iota 0.3772 eta -0.760 pp0 0.143 nonax 0.97 | by order 3e-03 4e-03 4e-03 5e-03 4e-03 5e-03 3e-03
+sol_g_N6_nf3_f2.pkl N6 nf3 f2 nfev 80: F 1.020e-02 (1096s) eps 0.1000 kvar 0.206 iota 0.3808 eta -0.767 pp0 0.143 nonax 0.96 | by order 3e-03 4e-03 4e-03 4e-03 4e-03 4e-03 2e-03
+sol_g_N6_nf3_f2.pkl N6 nf3 f2 nfev 120: F 9.700e-03 (1934s) eps 0.1000 kvar 0.205 iota 0.3823 eta -0.769 pp0 0.143 nonax 0.97 | by order 3e-03 4e-03 4e-03 4e-03 4e-03 4e-03 2e-03
+sol_g_N6_nf3_f2.pkl N6 nf3 f2 nfev 160: F 9.286e-03 (2276s) eps 0.1000 kvar 0.205 iota 0.3836 eta -0.771 pp0 0.143 nonax 0.98 | by order 3e-03 4e-03 4e-03 4e-03 4e-03 4e-03 2e-03
+sol_g_N6_nf3_f2.pkl N6 nf3 f2 nfev 200: F 8.957e-03 (2615s) eps 0.1000 kvar 0.205 iota 0.3848 eta -0.772 pp0 0.143 nonax 1.00 | by order 3e-03 4e-03 4e-03 3e-03 4e-03 4e-03 2e-03
+sol_g_N6_nf3_f2.pkl N6 nf3 f2 nfev 240: F 8.710e-03 (3301s) eps 0.1000 kvar 0.205 iota 0.3858 eta -0.773 pp0 0.143 nonax 1.01 | by order 3e-03 4e-03 4e-03 3e-03 3e-03 3e-03 2e-03

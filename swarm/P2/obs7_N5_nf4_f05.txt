@@ -1,0 +1,3 @@
+sol_f_N5_nf4_f05.pkl N5 nf4 f0.5 nfev 40: F 6.211e-05 (130s) eps 0.0250 kvar 0.053 iota 0.2253 eta -0.706 pp0 0.143 nonax 0.17 | by order 3e-05 3e-05 4e-05 3e-05 1e-05 3e-06
+sol_f_N5_nf4_f05.pkl N5 nf4 f0.5 nfev 80: F 6.204e-05 (238s) eps 0.0250 kvar 0.053 iota 0.2253 eta -0.707 pp0 0.143 nonax 0.17 | by order 3e-05 3e-05 4e-05 3e-05 1e-05 3e-06
+sol_f_N5_nf4_f05.pkl N5 nf4 f0.5 nfev 120: F 6.196e-05 (796s) eps 0.0250 kvar 0.053 iota 0.2253 eta -0.707 pp0 0.143 nonax 0.17 | by order 3e-05 3e-05 4e-05 3e-05 1e-05 3e-06

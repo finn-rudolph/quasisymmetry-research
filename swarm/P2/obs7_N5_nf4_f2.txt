@@ -1,0 +1,7 @@
+sol_f_N5_nf4_f2.pkl N5 nf4 f2 nfev 40: F 1.083e-03 (403s) eps 0.1000 kvar 0.206 iota 0.3624 eta -0.768 pp0 0.143 nonax 2.28 | by order 2e-04 3e-04 5e-04 6e-04 5e-04 2e-04
+sol_f_N5_nf4_f2.pkl N5 nf4 f2 nfev 80: F 1.076e-03 (931s) eps 0.1000 kvar 0.206 iota 0.3619 eta -0.768 pp0 0.143 nonax 2.28 | by order 2e-04 3e-04 5e-04 6e-04 5e-04 2e-04
+sol_f_N5_nf4_f2.pkl N5 nf4 f2 nfev 120: F 1.065e-03 (1702s) eps 0.1000 kvar 0.205 iota 0.3614 eta -0.768 pp0 0.143 nonax 2.28 | by order 2e-04 3e-04 5e-04 6e-04 5e-04 2e-04
+sol_f_N5_nf4_f2.pkl N5 nf4 f2 nfev 160: F 1.052e-03 (2016s) eps 0.1000 kvar 0.205 iota 0.3610 eta -0.768 pp0 0.143 nonax 2.27 | by order 2e-04 3e-04 5e-04 6e-04 5e-04 2e-04
+sol_f_N5_nf4_f2.pkl N5 nf4 f2 nfev 200: F 1.036e-03 (2130s) eps 0.1000 kvar 0.205 iota 0.3609 eta -0.768 pp0 0.143 nonax 2.25 | by order 2e-04 3e-04 5e-04 6e-04 5e-04 2e-04
+sol_f_N5_nf4_f2.pkl N5 nf4 f2 nfev 240: F 1.017e-03 (2341s) eps 0.1000 kvar 0.205 iota 0.3609 eta -0.768 pp0 0.143 nonax 2.21 | by order 2e-04 4e-04 5e-04 6e-04 5e-04 2e-04
+[sw] 44 min since your last sync: update swarm/P2/NOTES.md, then run  swarm/sw sync P2 <TAG> "..."
