@@ -1,26 +1,47 @@
 # C5 NOTES (ansatz brute force)
 
-Status (11-12): step 1 done (negative). Working on step 2 (finite-Fourier Lagrangian maps + QS).
+Status (11-12 22:25, after restart): steps 1 and 2a done (negative). Now: one-surface and 3D jets with
+finite Fourier content in the symmetry angle (class I) or along B (class II); polynomial fields queued.
 
-## Done
-- R1. `t1_nostell.py`: both families of arXiv:2610.07304 (refs/equilibria_without_stellarator_symmetry.tex)
-  are exact (div, force <= 7e-15) but NOT quasisymmetric: two-term residual 0.02..1.0 (scales with eps),
-  current residual 1e-3..0.1, on 2 surfaces x 6 parameter sets each (tau0, tau1 != 0 included).
-  Evidence: numerical (float64 AD), residuals O(eps) not small.
-
-## Dead ends
-- Families of 2610.07304: not QS (see R1).
-
-## Next
-- Step 2: general solver for maps x = sum_k X_k(a,b) e^{ik zeta}.
-
-## Formulation used for step 2 (doubly periodic QS system; validated)
+## Formulation (validated; use this)
 Map x(r,s,c), 2pi-periodic in s (symmetry angle, u ~ x_s) and c; B = omega(r) bh, bh = x_c + tau(r) x_s.
-QS + MHS (irrational or rational tau alike) is equivalent to:
+QS + MHS is equivalent to:
  (1) det[x_r,x_s,x_c] = 1 (flux label r chosen so)   (2) |bh|^2 = beta(r,c)   (3) x_s.bh = chat(r)
  (4) W = x_r.bh has no s-dependence and d_c W = d_r beta + lam beta + const(r), lam = omega'/omega.
 Derivation: covariant force balance D_t(B_i) - d_i B^2 = d_i p with D_t = d_c + tau d_s; u = k(r) d_s.
 p' is fixed by the (0,0) mode of (4). Killing <=> x_s = k (alpha + beta x X).
-`dp_solver.py`: finite Fourier modes in (s,c), Taylor degree n in r, residual + Jacobian in JAX, LM.
-`dp_test_exact.py`: axisymmetric iota=2 Solov'ev (x+iy = e^{is}(cos b + sin b e^{ic}), z = sin 2b sin c /2,
-tau=-1/2) satisfies the system to 2e-12 at n=4 (validates signs).
+Equivalent local form in coordinates (r,s,t), d_t = bh at fixed s (C6's normal form, their LEMMA 18:26):
+ det = 1, E=|x_t|^2 = E(r,t), F = x_s.x_t = chat(r), W = x_r.x_t = W(r,t) (+ d(r) s if u-orbits not closed),
+ W_t = E_r + lam E + pi(r).
+ONE-SURFACE SYSTEM (necessary on each flux surface): x(s,t) with E = E(t), F = const.
+
+## Done
+- R1 `t1_nostell.py`: both families of arXiv:2610.07304 exact (div, force <= 7e-15) but NOT QS
+  (two-term residual 0.02..1.0, 12 parameter sets x 2 surfaces). Numerical.
+- R2 `dp_solver.py` (TOOL): doubly periodic finite-Fourier solver, Taylor degree n in r, LM.
+  `dp_test_exact.py`: axisymmetric iota=2 Solov'ev satisfies the system to 2e-12 (n=4): signs validated.
+  From random starts the solver finds that family by itself (tau -> -1/2, Killing defect 1e-15).
+- R3 `dp_enum.py`, results `enum_J2K2_n2.txt`: ALL 799 mode subsets (sizes 3,4,5, up to c -> -c) of the
+  12 half-plane modes |j|,|k| <= 2, each of x,y,z a general real trig polynomial on the subset, n=2,
+  8 random starts each: 264 subsets have converged solutions (res < 1e-10), every one of them Killing
+  (defect < 1e-6); 0 non-Killing. Non-converged subsets: best residual >= 2.8e-5. Numerical, LM.
+- R4 by hand: class I with K=1 (u-orbits ellipses x = a(t) + Re(A(t) e^{is})) on one surface:
+  (2),(3) give Q.Q = A.Q = a'.Q = a'.A = 0, Q = A_t. Then A.A = const. Branch A.A = 0: circles in parallel
+  planes, centres on the common normal => surface of revolution, u = rotation. Branch A.A != 0:
+  x+iy = conj(G(t)) e^{-is}, z = a_z + gamma cos(s+delta): B horizontal; never an embedded torus (two rotated
+  copies of the planar curve G at each height intersect), and in 3D det=1 forces |G|^2 linear in t (open
+  spirals). So K=1 gives only surfaces of revolution.
+- `poly_solver.py` written and debugged (degree-d polynomial B, div-free basis, curl(JxB)=0 + triple
+  product at collocation points, normalisation B(0)=e_z, (JxB)(0)=e_x). Converges for d=2. Not yet run in bulk.
+- `surf_jets.py`: one-surface system in jets. CAUTION: trivial solutions x_t = 0 (class I) pollute the
+  first K=2 run (all "non-Killing" hits there have chat = 0, E ~ 0); need normalisation E_0(0) = 1.
+
+## Dead ends
+- Families of 2610.07304: not QS (R1).
+- Doubly periodic maps with all Fourier modes |j|,|k| <= 2 and at most 5 mode pairs: only Killing (R3).
+
+## Next
+1. Fix surf_jets normalisation; classify K=2 (class I and II) one-surface solutions.
+2. 3D jets with finite s-content (class I, K=2,3): system above in (r,t) jets.
+3. Bulk polynomial-field runs d=2,3,4.
+4. Larger doubly periodic sets: full superset |j|,|k|<=2 (12 pairs) and |j|,|k|<=3 subsets of size <=4.
