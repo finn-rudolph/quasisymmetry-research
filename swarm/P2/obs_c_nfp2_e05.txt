@@ -1,0 +1,4 @@
+nfp 2 eps 0.05 N 2 nf  3: F 8.915e-06 ( 60 its    7s conv10 0.90) kappa_var 1.05e-01 tau_max 1.72e-01 iota 0.1926 eta -0.839 pp0 1.197e-03 I2 1.79e-01 null(1e-9,1e-6) [3, 14] of 155
+nfp 2 eps 0.05 N 3 nf  3: F 1.152e-04 ( 60 its   14s conv10 0.58) kappa_var 1.05e-01 tau_max 2.96e-01 iota 0.2309 eta -0.729 pp0 6.283e-02 I2 2.34e-01 null(1e-9,1e-6) [5, 15] of 268
+nfp 2 eps 0.05 N 4 nf  3: F 3.169e-04 ( 60 its   33s conv10 0.80) kappa_var 1.05e-01 tau_max 3.05e-01 iota 0.2502 eta -0.765 pp0 1.056e-01 I2 2.41e-01 null(1e-9,1e-6) [3, 14] of 406
+nfp 2 eps 0.05 N 2 nf  5: F 6.854e-09 ( 38 its   10s conv10 0.98) kappa_var 1.05e-01 tau_max 1.76e-01 iota 0.1926 eta -0.839 pp0 1.197e-03 I2 1.79e-01 null(1e-9,1e-6) [16, 27] of 239
