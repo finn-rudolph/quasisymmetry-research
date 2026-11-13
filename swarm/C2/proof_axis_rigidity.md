@@ -199,3 +199,27 @@ to points of the axis, so `u~ = 0` on `Gamma` and `(t.grad) u~ = 0`. `S B = 0` o
 i.e. `grad(u~.t) = 0` on `Gamma`: the loops are untilted to first order, `x(theta) = x0 + eps n(theta) +
 O(eps^2)`. `|B|` is constant on each loop, so `grad_perp |B| = 0` on the axis. Force balance on the axis
 (`grad p = 0`) is `kappa N = grad_perp ln|B|`, so `kappa = 0` everywhere: the axis is straight, not closed.
+
+## Appendix B. Strain on a regular axis of a general QS equilibrium (hand-derived, not machine-checked)
+
+Same set-up but `B = beta0 t != 0` on `Gamma` (QA/QH-type axis, `u~ = U0 t` on it). Then `S t = 0` on
+`Gamma` (so `U0' = 0`), `S = E_perp` is a symmetric traceless 2x2 block in the normal plane, and order
+one of `S B = 0` gives `(d_nu S)_tt = 0`. The identity `t^i t^j d_i d_j u~_nu = 2 d_t S_{t nu} - d_nu S_tt`
+with `d_t S_{t nu} = -kappa (E_perp N)_nu` gives
+
+    E_perp = -U0 [ (ln kappa)' (N N - b b) + (tau - w/U0) (N b + b N) ],     w = t.Omega,
+
+where `Omega` is the rotation part of `grad u~` on the axis. So on a regular axis the strain is fixed by
+the axis: it vanishes iff `kappa' = 0` and the symmetry field co-rotates with the Frenet frame. This is
+not an obstruction by itself (to be combined with higher orders; lane P2).
+
+## Appendix C. Degenerate zero-field axis (partial, not proved)
+
+If `B = B^(k) + O(r^{k+1})` with `k >= 2` and the directions of `B^(k)` span the normal plane, Step 3
+still gives `S = 0` on `Gamma` provided `u~` is smooth and nonzero on `Gamma`. If moreover `B^(k)` has no
+tangential component and coprime normal components, the argument of Step 4 gives `E = 0`, `sigma = 0` and
+either `s = 0` or `B^(k) = f(x) M0 x` with `s[y] = q Rot M0 y`; in both cases the axis is again a round
+circle. Open points: smoothness of `u~ = T(p) J / 2 pi` at such an axis (`J -> 0`, `T -> infinity` there;
+for even `k` the leading tangential current is odd in `x_perp` and must vanish somewhere on each surface),
+a leading tangential field `B_t^(k) = c sqrt(P^(2k))` (allowed when `P^(2k)` is a perfect square), and the
+induction of Step 6.

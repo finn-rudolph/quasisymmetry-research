@@ -78,5 +78,22 @@ Also: regular axis impossible for J.B = 0 (appendix of the proof file).
   finite-dimensional system. Not yet decided whether the tower forces U_s = 0. Conservation law:
   d_s(Lambda U^2) = d_l(eta M).
 
+### Round 4 (23:05)
+- Appendices B, C added to the proof file: (B) strain on a REGULAR axis of any QS equilibrium is
+  E_perp = -U0[(ln kappa)'(NN-bb) + (tau - w/U0)(Nb+bN)] (hand-derived, for P2); (C) degenerate
+  zero-field axis: Steps 3-4 survive under extra hypotheses, smoothness of u~ and the induction are open.
+- C6 (R6, check_Q_C0.py) and C3 (jb0_leaf.py) derived the same single-surface system independently;
+  my reduced form (3) (s-free ODE, no U_lll, coefficient of M_l is M/(Lambda U^5)) is in
+  `check_structure.py` part 2.
+
+## State of the lane (for a successor)
+- J.B=0 + solid torus + analytic + nondegenerate axis: DEAD (theorem). Regular axis: DEAD (appendix A).
+- Still open: (i) smooth non-analytic (only flatness on the axis); (ii) local/shell classification:
+  need U_s = 0 from the 3D tower (then C6's local lemma 2b gives Killing); numerics (jb_search) say the
+  only extra tangent direction is obstructed at 2nd order; (iii) degenerate axis (appendix C).
+- Cheapest next steps: (ii) differential elimination on (1),(2),(3) + the chi-evolution, or P1's
+  "d_s solves its own linearisation" rank at a poloidal (C=0) seed with the exactly-axisymmetric locus
+  removed; (i) would follow from (ii) because near the axis the solution is C^N-close to symmetric.
+
 ## Dead ends / trivial cases checked by hand
 - B-lines straight: only theta-pinch. Leaves spheres: axisymmetric. Leaves planes: ruled, not toroidal.
