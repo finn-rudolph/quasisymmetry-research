@@ -18,6 +18,8 @@ in the analytic class, the shell/local case is closed only numerically and near 
    at N=9 and N=10, the others are at 1e-11..1e-14); the secular "+1" direction is obstructed at 2nd
    order (|F| ~ defect^2) and is multivalued around closed poloidal lines (also P1). Caveat (P1): jets
    below order ~10 in B under-prolong; N=10 is the highest that fits in memory (SW_MEM_GB=5).
+   N=10 run finished (all 6 starts): 3-jet Killing defects 7.4e-7, 9.3e-7, 2.7e-13, 3.5e-11, 3.3e-14,
+   7.9e-7 at |F| <= 1e-13; no background job of C2 is running any more.
 4. OPEN: (i) explicit tower / differential elimination for U_s = 0; (ii) smooth non-analytic solutions
    (only flatness on the axis); (iii) degenerate axis (C1 claims circle too); (iv) thin exceptional
    families cannot be excluded by random jet searches.
