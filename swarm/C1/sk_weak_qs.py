@@ -41,3 +41,14 @@ print("3. div u =", simp(div(u)), "| u.grad B^2 =", simp((u.T * grad(b2))[0]),
       "| B x u - grad p =", [simp(c) for c in (B.cross(u) - grad(p))])
 print("4. J + u + D B =", [simp(c) for c in (J + u + D * B)])
 print("   B.grad C =", simp((B.T * grad(C))[0]), "| C, D depend on z through alpha'(z): not flux functions unless alpha''=0")
+
+# control: eccentricity varying with z must violate the triple product
+shz = sp.Function("sh")(z)
+S2 = S.subs(sh, shz)
+chi2 = (X.T * S2 * X)[0] / 2
+B2 = sp.Matrix([sp.diff(chi2, y), -sp.diff(chi2, x), 0])
+p2 = p0 - S2.trace() * chi2
+bb = (B2.T * B2)[0]
+tr2 = (grad(p2).cross(grad(bb)).T * grad((B2.T * grad(bb))[0]))[0]
+val = tr2.subs({shz: sp.Rational(1, 2) + z / 3, al: z**2}).doit().subs({x: sp.Rational(1, 3), y: sp.Rational(1, 5), z: sp.Rational(1, 7), k: 1, p0: 1})
+print("control (s varies with z): triple product at a point =", sp.N(val, 8), "(nonzero expected)")

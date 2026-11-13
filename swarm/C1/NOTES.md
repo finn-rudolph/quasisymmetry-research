@@ -80,7 +80,13 @@ E = |X_theta|^2, g_ij = X_i.X_j, Jac = det(X_rho,X_theta,X_zeta).
   with the same pressure Q(R,Z).)
 
 ## Next
-- Near-axis expansion in adapted coordinates, X_n(theta,zeta) trig polynomials: equations (weak QS gauge)
-  d_theta Jac = 0, d_zeta E = 0, d_theta g_{theta zeta} = 0, d_theta g_{r theta} = d_r E + (lam_r/lam) E + p_r/lam^2.
-  At each order linear algebraic in X_n; solvability conditions constrain axis data (curvatures, alpha(zeta)).
-  Script: nae.py (to write).
+- (running) nae_nu.py: code check of item 5 (ergodic class nu != 0), orders 2-3. First version too slow
+  (full polynomial products); rewrite with index sums as in nae.py if it does not finish.
+- write zero_axis_rigidity.md: theorem + hypotheses + proof (analytic category; Bochner/Birkhoff normal forms cited).
+- run4sym.py (symbolic eccentricity a, order 4, weak class W) crashed in sp.solve at order 3; make robust.
+  Needed only for the weakest definition (W); Boozer/one-system classes are rigid at order 2.
+- Lane variants: isolated zeros of B on axis: dead (QS => B const on axis; QP needs kappa=0 where B!=0).
+  Degenerate axis (B = O(r^m), m>=2; leading order 2D Euler with homogeneous stream function,
+  h'' + (m+1)^2 h = c h^((m-1)/(m+1))): open, non-analytic in action-angle form.
+- Idea outside the lane: (W)-QS with closed TOROIDAL lines around a regular axis (u poloidal, C,D per line):
+  first order needs kappa_signed = -c (ln B0)' in the frame carried by the lines; not excluded by Garren-Boozer.
