@@ -131,3 +131,16 @@ Metric g = dψ²/Δ + U θu² + 2C θu θB + b θB², θu = ds + α dψ, θB = d
   real ellipse-type conic (A₂A₄₄ = 12a⁴b⁵n² > 0), irreducible or two complex lines g = ±i√(3b)|a|U + μ; R ∤ R'
   (R' has U²g, no g³, no U³). Either way U takes one value: U_s = 0. (a = 0 ⇒ U_s = 0 by (i); n ≡ 0 excluded as
   in Lemma 2b.) Then Lemma 2b ⇒ Killing. LOCAL.
+
+## R8 (00:10) — Branch B with C ≠ 0: structure found, all-profile proof NOT finished
+- `branchB_rel.py`: with l from Cod_a (needs C b_t ≠ 0), E_tt → U_tt, E_st → U_st, and no equation contains U_ss.
+- First-order relations at fixed t, all linear in U_s: R1 = (b·Gauss − E_tt)/Δ (symbolic, 112 terms, `branchB_R1.py`;
+  leading part n U_s = 4aUU_t + 2a_tU² as for C = 0; U_s-coefficient = −2b²n²Δ² + 2C²b b_t², U_t²-coefficient −2Cb²b_t),
+  R2 (Cod_b), R4 (D_t R1 with U_st, U_tt inserted). Eliminating U_s: T(U,U_t) (from R2) and T4(U,U_t) (from R4),
+  both cubic in U_t. `branchB_T.py` (random rational profile jets, exact): Newton polygons
+  T: U_t³, U_t²U³, U_tU⁴, U⁷; T4: U_t³U, U_t²U⁴, U_tU⁵, U⁸ (branches at U = ∞: one U_t ~ cU³, a pair U_t² ~ γU⁴);
+  gcd(T,T4) = 1, Res_{U_t}(T,T4) has degree 22 in U. So for generic profile jets U takes finitely many values
+  (U_s = 0), but this generic statement is weak (generic profiles admit no solution at all, cf. P1 Theorem A).
+- To finish (all profiles): show symbolically that the edge coefficients (c and γ) of T and T4 differ whenever
+  a n b_t C ≠ 0; then no common branch at U = ∞, no common factor containing U_t, U_s = 0. Then sub-cases a ≡ 0 etc.
+  Coefficients needed: [U_t³], [U_t²U³], [U⁷] of T and [U_t³U], [U_t²U⁴], [U⁸] of T4 as polynomials in profile jets.
