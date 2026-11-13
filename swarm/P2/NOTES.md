@@ -1,6 +1,6 @@
 # P2 notes (global nonexistence)
 
-Status (11-12 23:30, third session): identities proved (`identities.md`); near-axis solver `nae.py` validated
+Status (11-13 07:40, end of fourth session; final report sent): identities proved (`identities.md`); near-axis solver `nae.py` validated
 at order 2; obstruction-function experiments running (see "In progress"); referee work done for C3, C1, C6,
 C2 step 1, P1 Theorem A (accepted; logic and Lemma S checked by hand, rigid_rank.py rerun). Runs last ~20 min: sync every 10 min, save solutions to pickles.
 
@@ -101,6 +101,9 @@ C2 step 1, P1 Theorem A (accepted; logic and Lemma S checked by hand, rigid_rank
   order is obstructed for this axis family (floor); if it keeps falling with nf like F_3 (4.7e-7, 4e-9 at
   nf 5, 7), third-order QS with a non-circular axis exists numerically and the test must move to P_5
   (needs the P_5 axisymmetric stall fixed first).
+
+- 07:40: N=4 nf=9 (from the nf=7 point): 1.46e-6 -> 1.10e-6 after 50 its, creeping; suggestive of a floor
+  ~1e-6 but not established. Chains keep running and append to `resume_c_N4_nf*.txt`.
 
 ## Lemmas written (`lemma_ellipse.md`, 00:10)
 - Lemma R (proved): C != 0, u = xi_psi on each compact flux torus with xi_psi Killing and C^1 in psi

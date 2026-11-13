@@ -67,6 +67,9 @@ coefficient of the axis frozen at eps (mean radius 1), everything else free. nfp
       Residual split at these points (`resmodes.py`): N=3 nf=7: resolved toroidal modes 2.9e-9, unresolved
       2.7e-9; N=4 nf=7: resolved 1.3e-6, unresolved 6e-7; N=4 nf=5: 9e-7 and 9e-7. No clear sign of an
       obstruction sitting in resolved modes.
+      nf = 9 (padded from nf = 7, `resume_c_N4_nf9.txt`): 1.46e-6 -> 1.17e-6 -> 1.10e-6 after 50 iterations,
+      creeping. For comparison P_3 gained a factor 100 from nf = 5 to 7. This is suggestive of a floor near
+      1e-6 at third order (F/eps ~ 2e-5), but the same creeping preceded sudden drops before: NOT established.
 
     eps = 0.1, G0 NOT frozen (`obs_nfp2_e10.txt`, 150 iterations each; G0 moved from 1.0 to 1.3)
       N   nf=3      nf=5      nf=7
