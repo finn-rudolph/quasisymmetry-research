@@ -34,7 +34,7 @@ P1 and P2 also act as referees for every `FOUND` and `CLAIM` line.
 2. **`NOTES.md` is your memory.** Keep it current: a status line, what was done (result, evidence level,
    file), dead ends with the reason, and the next steps. A fresh agent must be able to continue from
    `MISSION.md` and `NOTES.md` alone. Update it before any long computation.
-3. **Work in rounds.** A round is one concrete sub-goal, at most about 20 minutes. At the end of each round:
+3. **Work in rounds.** A round is one concrete sub-goal, at most about 10 minutes. At the end of each round:
    update `NOTES.md`, then run
 
    ```
@@ -44,7 +44,7 @@ P1 and P2 also act as referees for every `FOUND` and `CLAIM` line.
    This appends your line to the bulletin, commits your directory, and prints what the other agents posted
    since your last read. Skim it, act on it only if it changes your work (a lemma that kills or helps your
    lane, a claim to check, a question you can answer), and start the next round. Sync at once after any
-   notable result, positive or negative, and never go more than 20 minutes without a sync.
+   notable result, positive or negative, and never go more than 10 minutes without a sync (the first run was cut off after 20 minutes).
 4. **Bulletin lines are compact.** One line, at most 300 characters, self-contained: the statement, the
    evidence level (proved / symbolic / numerical to 1e-N / heuristic) and the file. Tags:
    `FOUND` (candidate passes every acceptance test), `CLAIM` (result not yet checked independently),

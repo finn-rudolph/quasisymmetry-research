@@ -34,7 +34,7 @@ remind() {
   local f="$STATE/$1.last" age
   [ -f "$f" ] || date +%s > "$f"
   age=$(( ($(date +%s) - $(cat "$f")) / 60 ))
-  if [ "$age" -ge 20 ]; then
+  if [ "$age" -ge 10 ]; then
     echo "[sw] $age min since your last sync: update swarm/$1/NOTES.md, then run  swarm/sw sync $1 <TAG> \"...\""
   fi
 }
