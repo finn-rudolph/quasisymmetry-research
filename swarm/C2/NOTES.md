@@ -1,37 +1,40 @@
 # C2 notes (zero parallel current, B = g grad h)
 
-Status (round 1, 11-12): main structural result found by hand (axis rigidity, see below); proof being
-written to `proof_axis_rigidity.md`; sympy checks pending.
+Status (round 2, 11-12 22:40): MAIN RESULT written and checked: `proof_axis_rigidity.md` (hand proof),
+`check_strain_form.py`, `check_induction.py` (+ `check_induction_output.txt`), all exact sympy, pass.
 
-## Structure of a J.B = 0 equilibrium (all derived by hand, short proofs in proof file)
-- [J,B] = 0, L_J B^flat = 0, div J = 0. If |B| is not constant on the surfaces, all J-lines are closed
-  (else dense on the torus and |B| = const there). u~ := T(p) J / 2pi (T = period) generates a circle
-  action; u~ preserves B, B^flat, vol, p. Strain S = sym grad u~ satisfies S B = 0, tr S = 0.
-- B-lines are geodesics of the flux surfaces; J-lines are their geodesic parallels; |u~| is the Jacobi field.
-- Symmetric iff S = 0.
-- Regular axis (B != 0 on it): impossible on a closed axis (u~ = 0 on axis, S t = 0 gives grad(u~.t) = 0,
-  so the J-loops are untilted and grad_perp |B| = 0, i.e. curvature 0).
+## MAIN RESULT (LEMMA, proof file complete)
+Quasisymmetric MHS equilibrium (any C, D; J.B = 0 is C = D = 0, u = -J) near a closed zero-field axis Gamma
+with nondegenerate elliptic normal linearisation B = M x_perp, |B| not constant on surfaces, u smooth at
+the axis (automatic if the ellipse is not a circle, or if J.B = 0):
+1. Gamma is a round circle; 2. u~ - d/dphi is flat on Gamma (u~ = T(p) u / 2pi), so all Taylor
+coefficients of (B,p) on Gamma are axisymmetric; 3. analytic => axisymmetric.
+Mechanism: closed u-orbits => circle action u~ with strain S, S B = 0, tr S = 0 (period argument kills
+L_u~ B^flat). B/|B| takes all normal directions at the axis => S = 0 on Gamma. First normal derivative of S
+is q (gradP (x) t + t (x) gradP) => kappa' = 0, w' = 0, U0 tau = w (helix; closed => circle). Induction:
+delta = u~ - xi = O(r^n) => delta_n = c(phi) P^{n/2} e_phi; next order + polynomiality => c' = k c;
+period normalisation => mean c = 0 => c = 0.
+Also: regular axis impossible for J.B = 0 (appendix of the proof file).
 
-## MAIN RESULT (CLAIM until written and checked): axis rigidity
-Hypotheses: J.B = 0 equilibrium, C^2, closed axis Gamma with B = 0 on it, normal linearisation
-B = M x_perp nondegenerate elliptic.
-1. S = 0 on Gamma (B/|B| takes all normal directions) => u~ = U0 t, U0 const, grad u~ = rotation Omega.
-2. First normal derivative of S: S_1(x) (M x) = 0, traceless => S_1 = q (gradP (x) t + t (x) gradP), P = p^(2).
-   Then d_i d_j u_k = d_i S_jk + d_j S_ik - d_k S_ij on Gamma gives kappa' = 0, omega_t' = 0,
-   kappa (U0 tau - omega_t) = 0: axis is a helix; closed => round circle, and u~ = xi + O(r^2), xi = d/dphi.
-3. Induction (cross-section ellipse not a circle, alpha != gamma): if delta = u~ - xi = O(r^n) then
-   delta_n = c(phi) P^{n/2} e_phi (n even) or 0; next order: strain e of delta_perp,(n+1) must be polynomial,
-   which forces c' = k(phi) c; period normalisation gives mean(c) = 0; so c = 0. Hence delta is flat on Gamma.
-4. Analytic => u~ = xi everywhere => axisymmetric. Smooth non-analytic: only "flat" follows (open, lane C8).
+## Structure facts used (hand, in proof file Step 1)
+- [J,B] = 0, L_J B^flat = 0; J.B = 0 => B-lines are geodesics of flux surfaces, J-lines their geodesic
+  parallels, |u~| the Jacobi field; field-line normal curvature = (basic function) * |u~|.
+- Symmetric iff S = 0. S has the form diag-free 2x2 block in the plane perpendicular to B.
+- Quotient form: coords (chi,s,tau), u~ = d_s, B = d_tau, unit Jacobian; x_s.x_tau = 0, |x_tau|^2 and
+  x_tau.x_chi independent of s, d_tau(x_tau.x_chi) - d_chi |x_tau|^2 = lambda(chi).
+- Leaf picture: surfaces h = const move with normal speed v(p,h); p is dragged along normals; mean
+  curvature of each leaf must be a function of (p,h). Leaves = spheres => axisymmetric; planes => not toroidal;
+  straight B-lines => theta-pinch only.
 
-## Open in my lane
-- circular cross-section at the axis (alpha = gamma): induction step needs Saint-Venant instead of divisibility.
-- degenerate axis (B vanishing to higher order), toroidal shell without axis, non-analytic smooth.
+## Open in my lane (next rounds, in this order)
+1. Smooth non-analytic case: is "delta flat on Gamma" enough? Need unique continuation. Idea: s-Fourier
+   modes of (U^2, V) in the flatness equations; or Aronszajn on a quotient elliptic equation.
+2. Toroidal shell without axis (no axis in the domain): the circle action exists, S B = 0, but no place
+   where S must vanish. Local theory says: tangent space at axisymmetric poloidal seed = symmetric + 1
+   secular (phi^2). Decide whether a non-symmetric shell solution exists (Cartan-Kuranishi on the small
+   system, or mode analysis).
+3. Degenerate axis (B = O(r^2) or M of rank < 2).
+4. Understand the secular phi^2 mode as an exact family (src/jet2d_secular.py).
 
 ## Dead ends / trivial cases checked by hand
-- B-lines straight (h = distance function, leaves parallel surfaces): only theta-pinch (leaves planes).
-- leaves h = const spheres: axisymmetric poloidal only. Leaves planes: ruled, not toroidal.
-
-## Next
-- write proof file; sympy check of the divisibility step and of the strain form; post LEMMA.
-- then: circular case; shell case (S^1 action without axis); read src/jet2d_secular.py for the phi^2 mode.
+- B-lines straight: only theta-pinch. Leaves spheres: axisymmetric. Leaves planes: ruled, not toroidal.
