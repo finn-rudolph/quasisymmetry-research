@@ -55,3 +55,15 @@ ONE-SURFACE SYSTEM (necessary on each flux surface): x(s,t) with E = E(t), F = c
   normalisation: 7/8 starts converge to Killing solutions (defect 1e-15), 1 to an isodynamic-looking
   non-Killing jet (Evar_t 2e-6) - to be promoted to higher n before believing it.
 - Running: K=2, n=3, 40 starts, |c_1(0)|,|c_2(0)| fixed nonzero (excludes Killing solutions).
+
+## 23:05 update
+- jets3d K=2 n=3 (first run, no p' normalisation): 3/40 starts gave non-Killing, non-isodynamic jets that extend
+  to n=4,5 (res 1e-14). Inspection (`j3_inspect.py`): B lies in parallel planes. Solved by hand: this is
+  x+iy = g(r,t) e^{ims}, z = h(r,s); the equations force p' = 0 and B = c0 grad(ln R + 2 kappa phi): a symmetric
+  VACUUM field with non-symmetric "surfaces" (no pressure to define them). Junk; not a counterexample.
+  Lesson: must normalise pi = p'/omega^2 != 0. Added `pinorm` (+-1 at base point; WLOG by the two scalings).
+- jets3d now has class II (finite Fourier along B, jets in (r,s)), strong/weak flag, memory-light products.
+  `jets3d_test_exact.py`: class II residual 1.2e-12 on the iota=2 Solov'ev solution (n=4): validated.
+- K=1 with pinorm=1: 5/6 Killing, 1 non-Killing with Evar_t~0, planar~0: the isodynamic sheared-pinch
+  family of the report (known exception), as expected.
+- Running: class I K=2 n=3, 40 starts each for pinorm=+1 and -1 -> j3_c1_K2_n3_pi+1.txt, ...pi-1.txt.
