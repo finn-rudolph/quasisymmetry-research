@@ -49,6 +49,14 @@ Notation: GS = Grad-Shafranov, Delta* psi = -R^2 P(psi) - G(psi), P = p', G = F 
   (same paper's context; R4). Gavrilov (arXiv:1810.08020), Constantin-La-Vicol: smooth, localizable = isodynamic.
   Not found in the literature: continuous (B = 0 on the boundary) non-isodynamic compactly supported tori.
 
+- R8 (numerical, in progress) Free-boundary solutions of the linear models exist and converge spectrally:
+  solid torus (torus_fb.py, aspect 3): beta = 4.89587 (planar prediction 5), rho_0 = 0.3297, boundary/PDE
+  residuals 2e-4 (N=16, M=6) -> 2e-7..8e-7 (N=24, M=14); shell (shell_fb.py, a=0.15, w=0.06, R_c=1):
+  P0=-2497.8, P1=4747.8, k2=1367.4 (planar balance), residuals 1e-6..1e-5 at Nr=16, M=8, psi monotone.
+  These are approximate solutions of a free-boundary problem (no closed form); evidence for existence =
+  spectral convergence + first-order solvability (R6). Fat shells (a=0.3, w=0.12) did not converge from the
+  planar guess; slender ones do.
+
 ## Dead ends
 
 - Closed form via polynomial w (R2). Circular cross-sections (toroidal coordinates): (C-c)^3 divisibility fails.
