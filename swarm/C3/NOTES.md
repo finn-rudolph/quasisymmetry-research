@@ -129,3 +129,16 @@ E = |X_theta|^2. (W): E = E(rho, theta + H(rho,zeta)); (B) Boozer = (W) + C = u.
 (S) one-system = (B) + D flux function. The provers' tools assume (S). Target: (B) around a regular axis or in
 a shell, without Euclidean symmetry; or a proof that (B) [or (W)] forces symmetry.
 (work log below)
+
+P1. Key observation (hand): for an equilibrium, Boozer QS (B) <=> two-term form with C(p) <=> MHS + B.grad D = 0
+    with D := -(J.B + C(p))/B^2. The one-system form (S) adds (B x grad p).grad D = 0. So (S) is a strictly
+    stronger LOCAL system; the earlier rigidity counts and P1's Theorem A are for (S). In adapted coordinates
+    (psi,s,t), u = d_s, B = d_t: g_tt = b(psi,t), g_st = C(psi), g_psi,t = W with W_t = b_psi + 1,
+    W_s = C' - D(psi,s); periodicity of u-orbits (period S_u) gives mean_s D = (C S_u)'/S_u. In Boozer language
+    the freedom is the homogeneous part K_h(psi, theta - iota phi) of B_psi, allowed only on closed lines.
+P2. NUMERICAL (float64 jets, `two_term_rigidity.py`, outputs two_term_rigidity_*.txt): first-order deformations
+    of the generic Solov'ev seed in the WEAKER system TT = {div B = 0, J x B = grad psi, two-term with C(psi)}:
+    N = 8: d_TT = 4K+17 (under-prolonged); N = 10: d_TT = d_sym = 4K+8 for K = 2..8 (gaps 1e-3 vs 1e-8).
+    So the standard Boozer/two-term QS is formally rigid at this seed WITHOUT assuming D = D(psi): the closed-line
+    loophole for (B) is closed at first order near generic axisymmetric seeds. Next: seed iota=2 (closed lines),
+    and the weakest form (W) = triple product.
