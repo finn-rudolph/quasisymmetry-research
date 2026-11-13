@@ -1,0 +1,2 @@
+j3_sol_c2_K2_n3_s25_11.npy: n=3 res=1.3e-14 killr=6.2e-01 Evar=4.6e-02
+   n=4: res=5.6e-15 kill0=3.1e-01 killr=3.8e-01 Evar=1.0e-01 planar=8.0e-01

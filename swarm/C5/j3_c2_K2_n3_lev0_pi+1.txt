@@ -1,0 +1,7 @@
+class 2 strong=0 K=2 n=3: unknowns 151, residuals 897, fix=False
+start 21: res=7.1e-15 kill0=5.7e-01 killr=7.3e-01 Evar_t=5.22e-02 planar=4.9e-01 amps=[0.024 0.32 ] nullity=35 NONKILLING CANDIDATE t=90s
+start 34: res=8.3e-14 kill0=8.4e-01 killr=8.3e-01 Evar_t=5.80e-02 planar=6.0e-01 amps=[0.028 0.339] nullity=35 NONKILLING CANDIDATE t=136s
+start 47: res=9.4e-14 kill0=5.8e-01 killr=6.5e-01 Evar_t=5.46e-02 planar=5.4e-01 amps=[0.    0.304] nullity=28 NONKILLING CANDIDATE t=188s
+start 53: res=2.4e-15 kill0=5.2e-01 killr=4.4e-01 Evar_t=1.34e-01 planar=7.2e-14 amps=[0.    0.374] nullity=21 NONKILLING t=206s
+done: 4/60 converged, non-Killing 4; residual quantiles [2.40e-15 7.68e-04 4.12e-01 5.81e-01 5.85e-01] t=224s
+[sw] 10 min since your last sync: update swarm/C5/NOTES.md, then run  swarm/sw sync C5 <TAG> "..."

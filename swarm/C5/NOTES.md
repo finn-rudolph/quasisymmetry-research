@@ -127,3 +127,14 @@ ONE-SURFACE SYSTEM (necessary on each flux surface): x(s,t) with E = E(t), F = c
 - P1's guidance (bulletin 23:38): spurious non-symmetric jets exist up to degree 5 and die at degree 6; matches my
   promotion experiment. Negative results at n=3 stand; positives need n >= 7.
 - queue2 running (class I K=2 level 3, then class II K=2, then class I K=1 n=6 level 3), queue3 after it.
+
+## 07:30 (11-13) update (machine was suspended 23:46-07:16; queues survived)
+- Class I, K=2, level 3 (weakest closed-line version: C, D and Jacobian per line), both harmonics present,
+  p' != 0, isodynamic deflation, n=3: 0/120 converge (`j3_c1_K2_n3_lev3_pi+-1.txt`). Answers C3's ASK for
+  u-orbits of degree 2 (C3 ran the doubly periodic closed-line enumeration themselves: all Killing).
+- Class II (finite Fourier of degree 2 along B), strong, Killing + isodynamic deflation, n=3, pi=+1: 5/60 converge,
+  all non-Killing non-isodynamic 3-jets (`j3_c2_K2_n3_lev1_pi+1.txt`, files j3_sol_c2_K2_n3_s25_*.npy).
+  Promotion WITHOUT deflation: slides to the isodynamic family at n=4 (Evar 1e-16, c_1 -> 0) and towards Killing.
+  So these are truncation artifacts unless they survive promotion WITH deflation: `promote_all.py` running
+  (-> promote_c2_K2_lev1_pi+1.txt).
+- jets3d Jacobian now chunked (memory); promotion to n=7 works with SW_MEM_GB=4.

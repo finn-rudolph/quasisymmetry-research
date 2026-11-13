@@ -30,8 +30,20 @@ class J3:
         n1 = n + 1
         A, B = np.meshgrid(np.arange(n1), np.arange(n1), indexing="ij"); self.deg = A + B; self.Bidx = B
         self.amp = np.ones(K)
-        self._resj = jax.jit(self._res2); self._jacj = jax.jit(jax.jacfwd(self._res2))
-        self.res = lambda th: self._resj(th, jnp.asarray(self.amp)); self.jac = lambda th: self._jacj(th, jnp.asarray(self.amp))
+        self._resj = jax.jit(self._res2)
+        self.res = lambda th: self._resj(th, jnp.asarray(self.amp))
+        # Jacobian by chunks of forward tangents (memory-light for large n)
+        self.chunk = 64 if self.nth > 200 else self.nth
+        self._jvpc = jax.jit(lambda th, amp, V: jax.vmap(lambda v: jax.jvp(lambda t: self._res2(t, amp), (th,), (v,))[1])(V))
+        self._eye = np.eye(self.nth)
+
+    def jac(self, th):
+        amp = jnp.asarray(self.amp); cols = []
+        for i in range(0, self.nth, self.chunk):
+            V = self._eye[i:i + self.chunk]
+            if V.shape[0] < self.chunk: V = np.concatenate([V, np.zeros((self.chunk - V.shape[0], self.nth))])
+            cols.append(np.asarray(self._jvpc(th, amp, jnp.asarray(V))))
+        return np.concatenate(cols, axis=0)[:self.nth].T
 
     def mul(self, P, Q):
         """Truncated product of bivariate series on the last two axes (shift-and-add; memory-light)."""
