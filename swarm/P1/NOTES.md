@@ -171,3 +171,18 @@ Parameters f0, c2, Z0 of seed A over ALL values in F_31, F_37, F_41 (about 300 s
 Formal non-symmetric deformations with fixed (b,w,C,p') exist up to degree 5 in v = d_s(E,F) (2-parameter
 family at N = 5), and die at degree 6 = 8-jet of the metric = about the 9-10-jet of (B,p). Any nonlinear jet
 search truncated below order ~10 in B will find spurious non-symmetric jets; residual floors only appear beyond.
+
+## R15. Extended kernel (class (c): C and D per line) at generic seeds (ext_kernel.py, exact mod p) (00:40)
+Columns: v = (dE,dF)(psi,s,t) plus dLambda(psi,s) (= d g_psi,t, D per line) and dc(psi,s) (= d g_st, C per
+line). Trivial family zeta = alpha(psi) u: K+1 dims on K-jets. Seeds A, C, projection dims on K-jets:
+ N=5: [4,13,21,27,36,49]  N=6: [4,13,20,23,29,39,53]  N=7: [4,13,18,19,21,27,38,53]  N=8: [4,10,11,12,13,14,20,32,48]
+Not yet stabilised at N = 8 (deeper than the flux-function case); N = 9, 10 running.
+Result (N = 9, 10, seed A): projection dims = [1,2,3,4,5,6,7,(8),...] = K+1 for all K <= N-3: the extended
+kernel is exactly the trivial family zeta = alpha(psi) u on low jets. Consequence (linear, "Lemma C"): for any
+one-parameter family of local weak-QS solutions through seed A, even with C and D varying from line to line,
+the first-order deformation ydot has d_s(dc) = 0, d_s(dLambda) = alpha'(psi) C, d_s dE = 0, d_s dF = -alpha' E:
+symmetric up to relabelling. Evidence level: exact mod p = 67108859. NOT a rigorous statement over Q: unlike
+Theorem A there is no structural bound for the rank of the high-degree block here, so the one-sided
+inequality rank_Q >= rank_p does not certify a projection dimension. And it is only linear: the nonlinear
+d_s-trick fails in class (c) (zeta = u is always in the extended kernel at the solution itself).
+Depth: the extended problem stabilises only at N = 9 (flux-function case: N = 6).
