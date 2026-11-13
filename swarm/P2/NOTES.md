@@ -185,3 +185,10 @@ C2 step 1, P1 Theorem A (accepted; logic and Lemma S checked by hand, rigid_rank
   the "2 min per 25 its" of resume.py). Running: P_5, nfp 2, eps 0.05, p'(0) frozen at 0.143, nf = 5, from the
   P_4 nf=5 near-solution -> `obs6_N5_nf5.txt`, `sol_e_N5_nf5.pkl`; and nf = 3 with p'(0) free
   (`obs5_N5_nf3.txt`: 0.89 -> 3.1e-3 after 50 its, p'(0) drifting down 0.149 -> 0.067).
+- 08:22 queued after the running P_5 nf=5 job (chain in background, outputs `obs6_N5_nf5_f2.txt` [eps 0.1],
+  `obs6_N5_nf5_f05.txt` [eps 0.025], `obs6_N5_nf7.txt` [nf 7]): amplitude scaling and resolution check of the
+  fourth-order residual. Restart by hand: `swarm/sw run P2 swarm/P2/obs6.py <in.pkl> 2 <nf> 5 <iters> <out.pkl> <f> 1`.
+- `kerdang.py`: the structural kernel of the mode-n linearisation sits entirely in the top block x_N. The
+  smallest non-structural singular value falls like n^-4..-5 (P_5: 4.8e-3, 1.8e-5, 2.1e-8 at n = 2, 8, 32;
+  largest 11, 30, 110): the truncated system is a high-index DAE in phi, badly conditioned at high toroidal
+  modes. This, not the physics, is why the LM runs crawl at nf = 7, 9.

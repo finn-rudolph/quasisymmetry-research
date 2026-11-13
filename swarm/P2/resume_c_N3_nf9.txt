@@ -1,2 +1,5 @@
 sol_c_N3_nf9.pkl round 0: F 3.951e-09 -> 4.401e-11 (25 its, 211s) kappa_var 0.105 iota 0.2330 eta -0.732 pp0 0.061
 sol_c_N3_nf9.pkl round 1: F 4.401e-11 -> 4.343e-11 (25 its, 351s) kappa_var 0.105 iota 0.2330 eta -0.732 pp0 0.061
+sol_c_N3_nf9.pkl round 2: F 4.343e-11 -> 4.287e-11 (25 its, 569s) kappa_var 0.105 iota 0.2330 eta -0.732 pp0 0.061
+[sw] stopped after 1500s (prefix the command with SW_TIMEOUT=<seconds> for a longer limit)
+[sw] 10 min since your last sync: update swarm/P2/NOTES.md, then run  swarm/sw sync P2 <TAG> "..."
