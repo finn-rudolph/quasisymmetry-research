@@ -64,7 +64,7 @@ C2 step 1, P1 Theorem A (accepted; logic and Lemma S checked by hand, rigid_rank
     4, 6; N = 2, 3 slopes 1e-14..1e-11. Third-order QS is linearly rigid at this seed. N = 5 axisymmetric solve
     stalled at 1e-2 (unresolved).
   * non-linear F_N, nfp 2, eps 0.05, G0 frozen (`obs_c_nfp2_e05.txt`): N=3: 1.2e-4, 4.7e-7 (nf 3, 5);
-    N=4: 3.2e-4, 2.9e-4 (floor-like, not converged). With G0 free and eps 0.1 the N=4 values were 8.9e-5,
+    N=4: 3.2e-4, 2.9e-4, 1.7e-4 for nf 3, 5, 7 (floor-like, still creeping; N=3 nf=7: 3.8e-6 unconverged). With G0 free and eps 0.1 the N=4 values were 8.9e-5,
     1.3e-6. P_4 is UNDECIDED.
   * the near-solutions are strongly 3D in the order >= 2 coefficients (phi-dependent part 2-4x the
     phi-independent part) although the axis is only 5-10 % non-circular: not perturbations of an axisymmetric
@@ -82,18 +82,20 @@ C2 step 1, P1 Theorem A (accepted; logic and Lemma S checked by hand, rigid_rank
   normal block of grad u on the axis is l' tau J + M' M^-1 with M = [[eta/kappa, 0],[sigma kappa/eta,
   kappa/eta]], symmetric part zero iff M^T M constant.
 
-## Ideas not yet pursued
-- Trigonometric-orbit lemma: if x(psi,s,t) is a trigonometric polynomial of degree K in the symmetry angle s,
-  the top Fourier mode a = x_K satisfies a_t.a_t = 0, a.a_t = 0, a_t.a_psi = 0 (null conditions). For K = 1
-  this forces the u-orbits to be coaxial circles (axisymmetry) in a few lines (sketch only, degenerate cases
-  mu = 0 and a_t = 0 not written). General K: triangular system mode by mode, 9K complex equations for 3K
-  unknown functions of (psi,t). Not written up, not a lemma yet.
+## Lemmas written (`lemma_ellipse.md`, 00:10)
+- Lemma R (proved): C != 0, u = xi_psi on each compact flux torus with xi_psi Killing and C^1 in psi
+  => xi_psi independent of psi (eta = d xi/d psi is tangent to T_psi by div u = 0 and perpendicular to B by
+  S B = 0; a Killing field tangent to a torus is a multiple of xi_psi; eta.B = lambda C = 0).
+- Lemma E (proved, incl. degenerate cases): if every u-orbit is an ellipse traversed harmonically in the
+  u-time (degree-1 trigonometric curve), the orbits are coaxial circles and the equilibrium is axisymmetric.
+  Degree K: top mode a = x_K obeys a_t.a_t = a.a_t = a_t.a_psi = 0 => a = A(psi,t) nu_0(psi) + beta(psi) e_3(psi);
+  the remaining mode equations are not analysed (C5: degree 2 dead numerically).
 
 ## Dead ends
 - See `identities.md` I5.
 
 ## Next steps
-1. Read the bulletin, referee the pending claims (C1, C2, C3, C6).
+1. (done) referee C1, C2 step 1, C3, C6, P1 Theorem A. Not refereed: C2 steps 2-4, C1 order-4 series, C7 lemmas.
 2. Converge `obstruction.py` (more iterations, nf up to 9-11, eps 0.03 and 0.1, nfp 2 and 3): does F_3, F_4
    decay with nf (solutions) or saturate (obstruction, then fit F ~ eps^k)?
 3. Nullity of the Jacobian of P_N at converged solutions (dimension of the solution set).

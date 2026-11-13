@@ -60,8 +60,9 @@ coefficient of the axis frozen at eps (mean radius 1), everything else free. nfp
       N   nf=3      nf=5      nf=7
       2   8.9e-6    6.9e-9    3.7e-12     -> 0 (trivial: P_2 does not constrain the axis)
       3   1.2e-4    4.7e-7    3.8e-6*     -> decays; second-order QS with B_20 exactly constant exists
-      4   3.2e-4    2.9e-4    (running)   -> no decay from nf = 3 to 5: floor F_4 ~ 3e-4 (F/eps ~ 6e-3)
-      (* not converged: ratio of residuals over the last 10 iterations 0.13)
+      4   3.2e-4    2.9e-4    1.7e-4**    -> no decay with nf: floor-like, F_4 ~ 2e-4 (F/eps ~ 4e-3)
+      (* not converged: ratio of residuals over the last 10 iterations 0.13;
+       ** still creeping: ratio 0.82 over the last 10 of 60 iterations)
 
     eps = 0.1, G0 NOT frozen (`obs_nfp2_e10.txt`, 150 iterations each; G0 moved from 1.0 to 1.3)
       N   nf=3      nf=5      nf=7
@@ -74,7 +75,9 @@ What can be said:
   torsion up to 0.3-0.5): quasisymmetry through second order, including B_20 = const, has non-axisymmetric
   solutions, a family of them (Jacobian nullity grows with nf). Landreman and Sengupta left this as an
   expectation; this is numerical support, not a proof.
-- P_4: undecided. A floor of 3e-4 is seen in one run and a decay to 1e-6 in the other.
+- P_4: undecided. With the scale fixed (eps 0.05) the residual stays at 2-3e-4 for nf = 3, 5, 7 while the
+  P_3 residual falls below 1e-6: a floor-like separation of 2-3 orders between second and third order. With
+  the scale free (eps 0.1) the P_4 residual fell to 1e-6 at nf = 5. Neither minimisation is converged.
 - The near-solutions are NOT small perturbations of an axisymmetric solution: the ph-dependent part of the
   second-, third- and fourth-order coefficients is 2 to 4 times larger than the ph-independent part, while the
   axis is only 5-10 % non-circular. So the linear slopes of Result 1 do not predict F_4 (they would give
