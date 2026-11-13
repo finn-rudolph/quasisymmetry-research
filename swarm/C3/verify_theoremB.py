@@ -29,8 +29,8 @@ e3 = d(ga, T) - (d(be, s, 2) + K**2*be - d(K, s, 2)/K*be - 2*tau*d(ga, s) - d(ta
 hs_f = -(d(w, T)*s + d(al0, T) + 2*w*tau)/K**2
 hT_f = -2*tau*hs_f + w*(1 - 2*d(K, s, 2)/K**3 + 2*d(K, s)**2/K**4)
 sub_T = {d(K, T): KT, d(tau, T): tauT}
-r1 = sp.simplify(e1 - (-(K**2))*(d(h, s) - hs_f))
-print("(i) e1 == -kappa^2 (h_s - hs_formula):", r1 == 0)
+r1 = sp.simplify(e1 - (K**2)*(d(h, s) - hs_f))
+print("(i) e1 == kappa^2 (h_s - hs_formula):", r1 == 0)
 # e2 must follow from d_s of e1; e3 gives h_T
 e3s = e3.subs(sub_T).doit()
 sol_hT = sp.solve(sp.Eq(e3s, 0), d(h, T))[0]

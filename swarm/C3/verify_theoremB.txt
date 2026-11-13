@@ -1,0 +1,7 @@
+(i) e1 == kappa^2 (h_s - hs_formula): True
+(i) e3 => h_T == hT_formula (on h_s = hs_formula): True
+(i) e2 identically satisfied on h_s = hs_formula: True
+(ii) (G_T - D_s W)/G_s = 4*y(s, T)
+(iii) D_s v = 0   D_s n = 0
+(iii) (ln kappa)_T + v x = 0   y_T + v y_s = 0
+(iii) n - c/2 = 0

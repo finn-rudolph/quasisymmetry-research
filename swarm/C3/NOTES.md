@@ -1,42 +1,79 @@
 # C3 NOTES (|B| constant along closed field lines; Schief / Gavrilov class)
 
-Status (11-12, round 1): MAIN LANE DEAD BY PROOF. Resonant quasisymmetry (B.grad|B| = 0) on nested pressure
-tori implies isodynamic; impossible around a regular axis. Proof: `lemma_resonant_isodynamic.md`.
-Now on the only survivor: force-free (grad p = 0) resonant fields = unit-speed steady Euler flows with
-closed lines. After that: non-resonant closed-line pivot.
+Status (11-12 22:25, after restart): LANE CLOSED BY PROOF, including the force-free survivor.
+(1) grad p != 0: resonant QS on nested pressure tori is isodynamic (Lemma 1/Thm 3, `lemma_resonant_isodynamic.md`;
+    C1 has an independent Stokes proof).
+(2) Any field B = b(phi) t with B.grad|B| = 0, b constant on the surfaces P = const (all isodynamic equilibria and
+    all force-free fields with B.grad|B| = 0), with closed lines and kappa != 0: every P-leaf is swept by a rigidly
+    moving closed curve (travelling wave of Da Rios/NLS), hence invariant under a Killing field xi_phi; then
+    div(curl t + lambda(phi) t) = 0 forces xi_phi = k(phi) xi_0 or coaxial cylinders: Euclidean symmetric.
+    Machine-verified steps: `check_linearised_lie.py`, `leaf_prolong*.py`, `verify_theoremB.py`.
+    WRITE-UP PENDING: `theorem_closed_line_symmetric.md` (next action).
+Next after the write-up: pivot (non-resonant closed lines, or help the provers with the leaf method).
 
-## Reduced equations (derived, consistent with Schief 2003 as remembered; not yet checked against the paper)
+## Reduced equations (derived by hand; agree with the abstract of Schief 2003; linearisation machine-checked)
 B = b t, t.grad b = 0  =>  div t = 0, kappa n = grad P / b^2, P = p + b^2/2; b, P, p constant on lines.
 Lines are geodesics of the P-surfaces. Coordinates (s, beta, P), B = grad beta x grad P, s = arclength,
-gauge r_beta perp t. Then r_beta = b kappa binormal: with dT = b dbeta at fixed P,
+gauge r_beta perp t (possible: d_s(r_beta . t) = 0). Then r_beta = -/+ b kappa binormal: with dT = b dbeta at fixed P,
     r_T = r_s x r_ss   (vortex filament eq. = potential Heisenberg spin eq.; each P-surface is a Hasimoto surface)
-    r_ss . r_P = 1/b(T,P)^2   independent of s   (Jacobian condition).
+    r_ss . r_P = 1/b(T,P)^2 =: w   independent of s   (Jacobian condition).
 4 equations for 3 unknowns. Freedom P -> Ptilde(P), i.e. B -> f(P) B (Gavrilov), ptilde = int f^2 dP - f^2 b^2/2.
-r_P = alpha t + beta n + gamma binormal with kappa beta = w := 1/b^2, alpha_s = w  (alpha = w s + alpha0(T)).
-Linearised LIE in the Frenet frame (derived by hand, to be machine-checked):
+Isodynamic / force-free case: w = w(P); with dphi = dP/b^2 (phi = ln b if force-free) w = 1, and t is a
+unit-speed steady Euler flow: div t = 0, (t.grad)t = grad phi. So "isodynamic" <=> "unit-speed Euler flow".
+r_P = alpha t + beta n + gamma binormal with kappa beta = w, alpha = w s + alpha0(T), and Omega := t.curl t = -alpha0'(T)
+(constant along lines since [curl t, t] = 0).
+Linearised LIE in the Frenet frame (CHECKED to 40 digits on the Hasimoto soliton, `check_linearised_lie.py`):
+    alpha_s = kappa beta
     alpha_T = -2 kappa tau beta - kappa gamma_s + kappa_s gamma
     beta_T  = -gamma_ss - 2 tau beta_s - tau_s beta + (kappa_ss/kappa) gamma
     gamma_T = beta_ss + kappa^2 beta - (kappa_ss/kappa) beta - 2 tau gamma_s - tau_s gamma
-With beta = w/kappa, gamma = kappa h:  h_s = -(w_T s + alpha0' + 2 w tau)/kappa^2,
-    h_T + 2 tau h_s = w [1 - 2 kappa_ss/kappa^3 + 2 kappa_s^2/kappa^4];
-cross-differentiation gives one extra PDE on (kappa, tau) of each leaf, beyond NLS.
+With beta = w/kappa, gamma = kappa h (sympy, `verify_theoremB.py` (i)):
+    h_s = -(w_T s + alpha0' + 2 w tau)/kappa^2,   h_T + 2 tau h_s = w [1 - 2 kappa_ss/kappa^3 + 2 kappa_s^2/kappa^4].
+Cross-differentiation (sympy) = LEAF CONSTRAINT, an exact s-derivative:
+    d_s [ w G - 2 Omega tau + 2 w_T s tau + w_TT s^2/4 - Omega_T s/2 ] = 0,
+    G := kappa^2/2 + 2 tau^2 + 2 (kappa_s/kappa)^2.
+Isodynamic (w = 1):  G - 2 Omega tau - Omega_T s/2 = c(T) on every line.
 
 ## Done
-1. LEMMA (proved, `lemma_resonant_isodynamic.md`): for closed lines with B.grad b = 0, dL = -(L/b^2) dP on
-   the space of lines (first variation of length + kappa n = grad P/b^2). Hence b = b(P), p = p(P):
-   isodynamic wherever grad p != 0; if grad p = 0 then b L = const. Toroidal theorem: nested pressure tori +
-   B.grad b = 0 => isodynamic; no regular axis possible.
-   Remark: the symmetric members of the class are isodynamic anyway (axisymmetry + B.grad b = 0 => b = b(psi)
-   or purely toroidal field, which has no toroidal equilibrium).
+1. LEMMA 1 / THEOREM 3 (proved, `lemma_resonant_isodynamic.md`): closed lines + B.grad b = 0 =>
+   dL = -(L/b^2) dP on the space of lines => b = b(P), p = p(P): isodynamic where grad p != 0; b L = const if
+   grad p = 0. Nested pressure tori + B.grad b = 0 => isodynamic; no regular axis possible.
+   Remark: axisymmetric members of the class are isodynamic anyway.
+2. Literature: Schief, J. Plasma Phys. 69 (2003) 465 abstract confirms the reduction (constrained potential
+   Heisenberg spin eq. + Jacobian condition; Palumbo retrieved). Nothing found on non-symmetric members.
+3. LEAF ANALYSIS for w = 1 (isodynamic / force-free), closed lines of length L, kappa > 0:
+   a. periodicity in s of the leaf constraint => Omega_T = 0 (Omega = Omega(phi)).
+   b. Galilean frame y = tau - Omega/2: G~ = kappa^2/2 + 2y^2 + 2x^2 = c(T), x = kappa_s/kappa.
+      Identity (sympy, `verify_theoremB.py` (ii)): G_T = D_s W + 4 y G_s,
+      W = -2Gy - 4y(x^2+y^2) + 4(y x_s - x y_s). So c'(T) = D_s W, and closed lines => c' = 0.
+   c. With c' = 0 the constraint and its T-derivative (K1, K2 in `leaf_prolong.py`) are closed under the flow
+      (K3 = 0 identically) and (`verify_theoremB.py` (iii)) v := 2y + y_s/x and n := x_s + x^2 - y^2 + kappa^2/2 + v y
+      are constant in s (n = c/2), kappa_T = -v kappa_s, y_T = -v y_s: TRAVELLING WAVE. So first and second
+      fundamental forms of the leaf are invariant under d_T + v d_s: by Bonnet the leaf and t on it are invariant
+      under a Euclidean Killing field xi_phi = r_T + v_lab r_s = curl t + lambda(phi) t on the leaf.
+   d. c' != 0 (open lines only): K3 gives x1 = X1(x0,y), then R9(x0,y) = 0; D_s R9 has no common factor with R9
+      for generic constants and for c'' = 2c'^2/c only the factor kappa^2 (`leaf_prolong3.py`, `leaf_prolong4.py`).
+      Not needed for closed lines. Not a proof for all constants.
+   e. Stacking (by hand): X := curl t + lambda(phi) t equals xi_phi = a(phi) + b(phi) x r on each leaf;
+      div X = 0 => xi'_phi is tangent to the leaf. Either xi' || xi on a phi-interval (then xi_phi = k(phi) xi_0 and
+      [xi_0, t] = 0: Euclidean symmetry), or the leaf is tangent to two independent Killing fields: plane (kappa = 0,
+      excluded), sphere (great circles intersect, excluded), circular cylinder (lines are circles; |grad phi| = 1/R
+      constant on the leaf => parallel surfaces => coaxial => t = e_theta, symmetric).
+   Side remarks: (i) the same works for ergodic lines on compact leaves with kappa >= kmin > 0 (boundedness instead
+   of periodicity), which re-derives Palumbo's "isodynamic tori are axisymmetric"; (ii) self-similar LIE solutions
+   kappa = a/sqrt(T), tau = s/(2T) satisfy the general leaf constraint with w = T^-1 or T^-2: local members of the
+   Schief class with b varying across lines on a P-surface (open lines; not checked further).
 
 ## Dead ends
-- Non-isodynamic resonant QS with grad p != 0, on a solid torus or a shell: dead (Lemma). The mission's
-  "p and P independent, lines = intersections of p-tori and P-ribbons" cannot happen with closed lines.
+- Non-isodynamic resonant QS with grad p != 0 (solid torus or shell): dead (Lemma 1).
+- Force-free / isodynamic resonant QS with closed lines: Euclidean symmetric (item 3). Smooth non-analytic
+  gluing of type-A and type-B phi-intervals still gives one common Killing field (argument sketched; the
+  write-up states the analytic case and the single-type case as the theorem).
+- First symbolic check script was too slow (sympy subs on the soliton); replaced by lambdify + mpmath.
 
 ## Next
-1. Force-free resonant sub-case: unit vector field t, div t = 0, (t.grad)t = grad phi (phi = ln b), closed
-   lines, solid torus with regular axis, no symmetry. Reduced: r_T = r_s x r_ss, r_ss.r_phi = 1, L = Gamma e^-phi.
-   Vacuum sub-sub-case: chi harmonic with grad chi . grad |grad chi|^2 = 0 (harmonic and infinity-harmonic;
-   level sets are minimal surfaces with lapse constant along normals). Known: chi = a phi + b z.
-2. Literature: Schief 2003; unit-speed Euler flows; Palumbo uniqueness.
-3. Pivot: non-resonant closed lines (rational iota, B.grad B != 0).
+1. Write `theorem_closed_line_symmetric.md` (full proof of item 3), fix the sign in the test line (i) of
+   `verify_theoremB.py` (e1 = +kappa^2 (h_s - formula)), save outputs as .txt.
+2. Tell C7: force-free with B.grad|B| = 0 and closed lines is done (symmetric); vacuum sub-case included.
+3. Pivot options: (a) non-resonant closed-line QS (rational iota, B.grad B != 0); (b) apply the leaf/length
+   method to general closed-line QS; (c) open-line Schief class (not toroidal, low value).
