@@ -280,34 +280,52 @@ def initial_guess(prob, rc, zs, etabar=1.0, iota=0.3):
     return p
 
 
-def gn_solve(prob, p0, maxit=80, rcond=1e-11, tol=1e-13, verbose=False, mu0=1e-2, stag=0.0):
-    """Levenberg-Marquardt through the SVD of the Jacobian (minimum-norm steps, rank-deficiency safe).
-    Step: dz = -V diag(s/(s^2+mu s0^2)) U^T r on singular values above rcond*s0."""
+def make_jac(fun, n, chunk=96):
+    """Jacobian by forward mode in column chunks (keeps memory under the 3 GB cap)."""
+    jvp = jax.jit(lambda z, V: jax.vmap(lambda v: jax.jvp(fun, (z,), (v,))[1])(V))
+    eye = np.eye(n)
+    def J(z):
+        cols = []
+        for i in range(0, n, chunk):
+            V = eye[i:i + chunk]
+            k = V.shape[0]
+            if k < chunk:
+                V = np.concatenate([V, np.zeros((chunk - k, n))], 0)
+            cols.append(np.array(jvp(z, V))[:k])
+        return np.concatenate(cols, 0).T
+    return J
+
+
+MUS = [0.0] + [10.0 ** (-k) for k in (14, 12, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0)]
+
+
+def gn_solve(prob, p0, maxit=80, rcond=1e-12, tol=1e-13, verbose=False, mu0=None, stag=0.0):
+    """Levenberg-Marquardt through the SVD of the Jacobian with a search over the damping at every step:
+    dz(mu) = -V diag(s/(s^2 + mu s0^2)) U^T r (singular values below rcond*s0 dropped); the mu with the smallest
+    new residual is taken.  Rank-deficiency safe (minimum-norm steps)."""
     z = prob.pack(p0)
-    f = jax.jit(lambda zz: prob.residual(prob.unpack(zz)))
-    Jf = jax.jit(jax.jacfwd(lambda zz: prob.residual(prob.unpack(zz))))
+    fun = lambda zz: prob.residual(prob.unpack(zz))
+    f = jax.jit(fun)
+    Jf = make_jac(fun, len(z))
     r = np.array(f(z)); nr = np.linalg.norm(r)
-    hist = [nr]; mu = mu0
+    hist = [nr]
     for it in range(maxit):
-        J = np.array(Jf(z))
+        J = Jf(z)
         U, s, Vt = np.linalg.svd(J, full_matrices=False)
         keep = s > rcond * s[0]
         g = U.T @ r
-        ok = False
-        for _ in range(30):
+        best = None
+        for mu in MUS:
             dz = -Vt.T @ np.where(keep, s * g / (s ** 2 + mu * s[0] ** 2), 0.0)
             r2 = np.array(f(z + dz)); n2 = np.linalg.norm(r2)
-            if np.isfinite(n2) and n2 < nr:
-                ok = True
-                break
-            mu = max(mu, 1e-14) * 4.0
-        if not ok:
+            if np.isfinite(n2) and (best is None or n2 < best[0]):
+                best = (n2, dz, r2, mu)
+        if best is None or best[0] >= nr:
             break
-        z, r, nr = z + dz, r2, n2
+        nr, z, r = best[0], z + best[1], best[2]
         hist.append(nr)
         if verbose:
-            print("  it %d |r| %.3e step %.2e mu %.1e rank %d/%d" % (it, nr, np.linalg.norm(dz), mu, keep.sum(), len(s)), flush=True)
-        mu = mu / 6.0 if mu > 1e-13 else 0.0
+            print("  it %d |r| %.3e mu %.0e rank %d/%d" % (it, nr, best[3], keep.sum(), len(s)), flush=True)
         if nr < tol or (stag and len(hist) > 8 and hist[-1] > (1 - stag) * hist[-7]):
             break
     return prob.unpack(z), nr, hist

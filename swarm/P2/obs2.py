@@ -9,7 +9,7 @@ nfp, eps, Nmax = int(sys.argv[1]), float(sys.argv[2]), int(sys.argv[3])
 nfs = [int(a) for a in sys.argv[4].split(',')]
 maxit = int(sys.argv[5]); tag = sys.argv[6]
 pp0 = float(sys.argv[7]) if len(sys.argv) > 7 else None      # freeze p'(0) at this value if given
-fix = {('x', 0, (0, 1, 0)): 0}
+fix = {('x', 0, (0, 1, 0)): 0, ('G', None, 0): 0}
 if pp0 is not None:
     fix[('pp', None, 0)] = 0
 prev = {}
@@ -23,7 +23,7 @@ for nf in nfs:
         if pp0 is not None:
             a = np.array(p0['pp']); a[0] = pp0; p0['pp'] = jnp.array(a)
         t0 = time.time()
-        p, res, hist = gn_solve(prob, p0, maxit=maxit, stag=1e-3)
+        p, res, hist = gn_solve(prob, p0, maxit=maxit, stag=1e-2)
         prev[N] = p
         g = prob.axis_geometry(p)
         z = prob.pack(p)
