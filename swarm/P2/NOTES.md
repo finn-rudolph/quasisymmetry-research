@@ -82,9 +82,14 @@ C2 step 1, P1 Theorem A (accepted; logic and Lemma S checked by hand, rigid_rank
   normal block of grad u on the axis is l' tau J + M' M^-1 with M = [[eta/kappa, 0],[sigma kappa/eta,
   kappa/eta]], symmetric part zero iff M^T M constant.
 
-- Running (00:15): `resume.py` continues the N=4 nf=7 and then N=3 nf=7 minimisations of run c (25 its per
-  round, results in `resume_c_N4_nf7.txt`, `resume_c_N3_nf7.txt`, pickles updated in place). To continue
-  after a stop: `swarm/sw run P2 swarm/P2/resume.py swarm/P2/sol_c_N4_nf7.pkl 2 7 8`.
+- 07:30 (13 Nov): `resume.py` results, eps 0.05, nfp 2, scale fixed, nf = 7: N=4: 1.7e-4 -> 1.5e-6 after 200
+  more iterations (then creeping); N=3: 3.8e-6 -> 4.0e-9. So the "floor" 2-3e-4 at order 4 was slow
+  convergence. NO floor at third order down to 1.5e-6. Running now (background chain): N=4 nf=5 (8 rounds,
+  `resume_c_N4_nf5.txt`), N=4 nf=9 (12 rounds, `resume_c_N4_nf9.txt`), N=3 nf=9 (`resume_c_N3_nf9.txt`).
+  Restart commands: `swarm/sw run P2 swarm/P2/resume.py swarm/P2/sol_c_N4_nf9.pkl 2 9 12` (pickles are
+  updated in place after every round of 25 iterations; `padto.py` pads a pickle to a larger nf).
+  Free constants in P_4: about 20 (B_1..B_4 coefficients, G, I, iota, p' series); one function of conditions
+  = 2nf+1 numbers; so a floor, if any, should appear only for nf >= 10 or so.
 
 ## Lemmas written (`lemma_ellipse.md`, 00:10)
 - Lemma R (proved): C != 0, u = xi_psi on each compact flux torus with xi_psi Killing and C^1 in psi

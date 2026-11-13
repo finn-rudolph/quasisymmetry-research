@@ -56,28 +56,27 @@ At two other axisymmetric seeds (those nearest to the non-linear near-solutions 
 F_N(eps; nf) = minimum residual (rms over the grid, all equations) of P_N with the radial cos(nfp ph)
 coefficient of the axis frozen at eps (mean radius 1), everything else free. nfp = 2.
 
-    eps = 0.05, G0 frozen (`obs_c_nfp2_e05.txt`, 60 iterations each)
+    eps = 0.05, G0 frozen (`obs_c_nfp2_e05.txt`, then continued with `resume.py`: `resume_c_*.txt`)
       N   nf=3      nf=5      nf=7
       2   8.9e-6    6.9e-9    3.7e-12     -> 0 (trivial: P_2 does not constrain the axis)
-      3   1.2e-4    4.7e-7    3.8e-6*     -> decays; second-order QS with B_20 exactly constant exists
-      4   3.2e-4    2.9e-4    1.7e-4**    -> no decay with nf: floor-like, F_4 ~ 2e-4 (F/eps ~ 4e-3)
-      (* not converged: ratio of residuals over the last 10 iterations 0.13;
-       ** still creeping: ratio 0.82 over the last 10 of 60 iterations)
+      3   1.2e-4    4.7e-7    4.0e-9      -> decays with nf: second-order QS with B_20 exactly constant exists
+      4   3.2e-4    <=2.9e-4* 1.5e-6      -> also decays; the apparent floor at 2-3e-4 after 60 iterations was
+                                             slow convergence (260 iterations at nf = 7: 1.7e-4 -> 1.5e-6)
+      (* not converged; nf = 5 and nf = 9 are being continued, see `resume_c_N4_nf5.txt`, `resume_c_N4_nf9.txt`)
 
     eps = 0.1, G0 NOT frozen (`obs_nfp2_e10.txt`, 150 iterations each; G0 moved from 1.0 to 1.3)
       N   nf=3      nf=5      nf=7
       3   1.1e-5    5.0e-7    7.9e-9
       4   8.9e-5    1.3e-6    (crashed, memory)
 
-The two fourth-order rows disagree about a floor, and neither is converged (the minimisations still creep).
 What can be said:
 - P_3: the minimum residual goes to zero with resolution for a non-circular axis (curvature variation 10-17 %,
   torsion up to 0.3-0.5): quasisymmetry through second order, including B_20 = const, has non-axisymmetric
   solutions, a family of them (Jacobian nullity grows with nf). Landreman and Sengupta left this as an
   expectation; this is numerical support, not a proof.
-- P_4: undecided. With the scale fixed (eps 0.05) the residual stays at 2-3e-4 for nf = 3, 5, 7 while the
-  P_3 residual falls below 1e-6: a floor-like separation of 2-3 orders between second and third order. With
-  the scale free (eps 0.1) the P_4 residual fell to 1e-6 at nf = 5. Neither minimisation is converged.
+- P_4 (third-order quasisymmetry): NO floor found down to 1.5e-6 at nf = 7 (eps 0.05) and 1.3e-6 at nf = 5
+  (eps 0.1), against 4e-9 for P_3 at nf = 7. Undecided whether the residual tends to zero or to a small floor;
+  see the next section for why a small floor is expected and what resolution is needed to see it.
 - The near-solutions are NOT small perturbations of an axisymmetric solution: the ph-dependent part of the
   second-, third- and fourth-order coefficients is 2 to 4 times larger than the ph-independent part, while the
   axis is only 5-10 % non-circular. So the linear slopes of Result 1 do not predict F_4 (they would give
