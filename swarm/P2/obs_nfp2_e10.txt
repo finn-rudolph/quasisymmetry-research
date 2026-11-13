@@ -1,2 +1,16 @@
 nfp 2 eps 0.1 N 2 nf  3: F 1.528e-06 (150 its   12s conv10 0.99) kappa_var 1.74e-01 tau_max 5.19e-01 iota 0.3219 eta -0.741 pp0 1.218e-03 I2 1.84e-01 null(1e-9,1e-6) [3, 16] of 156
 nfp 2 eps 0.1 N 3 nf  3: F 1.109e-05 (150 its   33s conv10 0.99) kappa_var 1.59e-01 tau_max 3.65e-01 iota 0.2857 eta -0.551 pp0 5.462e-02 I2 1.92e-01 null(1e-9,1e-6) [5, 17] of 269
+nfp 2 eps 0.1 N 4 nf  3: F 8.870e-05 (150 its   72s conv10 0.94) kappa_var 1.27e-01 tau_max 2.17e-01 iota 0.2765 eta -0.446 pp0 4.684e-02 I2 1.61e-01 null(1e-9,1e-6) [3, 12] of 407
+nfp 2 eps 0.1 N 2 nf  5: F 1.336e-10 ( 30 its   10s conv10 1.00) kappa_var 1.74e-01 tau_max 5.33e-01 iota 0.3219 eta -0.741 pp0 1.218e-03 I2 1.84e-01 null(1e-9,1e-6) [20, 28] of 240
+nfp 2 eps 0.1 N 3 nf  5: F 4.984e-07 (150 its  164s conv10 0.99) kappa_var 1.69e-01 tau_max 4.53e-01 iota 0.3454 eta -0.642 pp0 2.674e-02 I2 2.29e-01 null(1e-9,1e-6) [10, 25] of 413
+nfp 2 eps 0.1 N 4 nf  5: F 1.284e-06 (150 its  205s conv10 0.93) kappa_var 1.58e-01 tau_max 3.68e-01 iota 0.3146 eta -0.575 pp0 7.865e-02 I2 2.04e-01 null(1e-9,1e-6) [6, 23] of 627
+nfp 2 eps 0.1 N 2 nf  7: F 9.181e-14 ( 10 its    8s conv10 0.00) kappa_var 1.74e-01 tau_max 5.38e-01 iota 0.3219 eta -0.741 pp0 1.218e-03 I2 1.84e-01 null(1e-9,1e-6) [34, 40] of 324
+nfp 2 eps 0.1 N 3 nf  7: F 7.893e-09 (150 its  126s conv10 0.98) kappa_var 1.70e-01 tau_max 4.62e-01 iota 0.3477 eta -0.647 pp0 2.501e-02 I2 2.30e-01 null(1e-9,1e-6) [27, 35] of 557
+Traceback (most recent call last):
+  File "/home/d92/Code/mhd/swarm/P2/obs2.py", line 26, in <module>
+    p, res, hist = gn_solve(prob, p0, maxit=maxit, stag=1e-3)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/swarm/P2/nae.py", line 292, in gn_solve
+    J = np.array(Jf(z))
+        ^^^^^^^^^^^^^^^
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 63.1 MiB for an array with shape (9765, 847) and data type float64
