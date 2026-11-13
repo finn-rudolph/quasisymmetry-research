@@ -65,6 +65,10 @@ Isodynamic (w = 1):  G - 2 Omega tau - Omega_T s/2 = c(T) on every line.
    kappa = a/sqrt(T), tau = s/(2T) satisfy the general leaf constraint with w = T^-1 or T^-2: local members of the
    Schief class with b varying across lines on a P-surface (open lines; not checked further).
 
+4. STACKING LEMMA (proved, `lemma_stacking.md`): X divergence-free, tangent to a foliation, equal to a Killing
+   field xi_c on each leaf => xi'_c tangent to the leaf => X = k(psi) xi_0 unless leaves are planes/spheres/
+   cylinders (never for compact tori). For QS: enough to prove L_u I = L_u II = 0 on each flux surface.
+
 ## Dead ends
 - Non-isodynamic resonant QS with grad p != 0 (solid torus or shell): dead (Lemma 1).
 - Force-free / isodynamic resonant QS with closed lines: Euclidean symmetric (item 3). Smooth non-analytic
@@ -75,5 +79,8 @@ Isodynamic (w = 1):  G - 2 Omega tau - Omega_T s/2 = c(T) on every line.
 ## Next
 1. (done 22:40) Theorem B written; verify_theoremB.txt, check_screw_pinch.txt saved.
 2. Tell C7: force-free with B.grad|B| = 0 and closed lines is done (symmetric); vacuum sub-case included.
-3. Pivot options: (a) non-resonant closed-line QS (rational iota, B.grad B != 0); (b) apply the leaf/length
+3. (22:55) Current round: local classification of isodynamic equilibria with OPEN curved lines (settles the
+   report's open bullet 'non-symmetric isodynamic equilibria with curved field lines'): branches Omega_T != 0
+   and c' != 0 of the leaf prolongation. Script to write: `iso_open_prolong.py`.
+4. Pivot options: (a) non-resonant closed-line QS (rational iota, B.grad B != 0); (b) apply the leaf/length
    method to general closed-line QS; (c) open-line Schief class (not toroidal, low value).
