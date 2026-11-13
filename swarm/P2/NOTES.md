@@ -105,6 +105,13 @@ C2 step 1, P1 Theorem A (accepted; logic and Lemma S checked by hand, rigid_rank
 - 07:40: N=4 nf=9 (from the nf=7 point): 1.46e-6 -> 1.10e-6 after 50 its, creeping; suggestive of a floor
   ~1e-6 but not established. Chains keep running and append to `resume_c_N4_nf*.txt`.
 
+- AFTER THE FINAL REPORT (chain 1 ended): eps 0.05, nfp 2, scale fixed:
+    P_3: 4.7e-7 (nf 5), 4.0e-9 (nf 7), 4.3e-11 (nf 9)   -> zero, factor 100 per two modes
+    P_4: <=1.3e-6 (nf 5), 1.5e-6 (nf 7), 7.6e-7 (nf 9)  -> flat: floor near 1e-6 (not fully converged)
+  Clearest evidence so far that third-order QS is obstructed for this non-circular axis family while
+  second-order QS is solvable. Chain 2 (N=4 nf=5, nf=7, 16 rounds each) appends to `resume_c_N4_nf*.txt`.
+  Next: eps = 0.1 and 0.02 with the scale fixed (does the floor scale like a power of eps?), nf = 11.
+
 ## Lemmas written (`lemma_ellipse.md`, 00:10)
 - Lemma R (proved): C != 0, u = xi_psi on each compact flux torus with xi_psi Killing and C^1 in psi
   => xi_psi independent of psi (eta = d xi/d psi is tangent to T_psi by div u = 0 and perpendicular to B by

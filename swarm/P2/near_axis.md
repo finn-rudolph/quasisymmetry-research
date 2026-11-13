@@ -70,6 +70,14 @@ coefficient of the axis frozen at eps (mean radius 1), everything else free. nfp
       nf = 9 (padded from nf = 7, `resume_c_N4_nf9.txt`): 1.46e-6 -> 1.17e-6 -> 1.10e-6 after 50 iterations,
       creeping. For comparison P_3 gained a factor 100 from nf = 5 to 7. This is suggestive of a floor near
       1e-6 at third order (F/eps ~ 2e-5), but the same creeping preceded sudden drops before: NOT established.
+      UPDATE after 300 iterations at nf = 9 (`resume_c_N4_nf9.txt`, `resume_c_N3_nf9.txt`):
+          nf            5          7          9
+          P_3 (2nd)     4.7e-7     4.0e-9     4.3e-11     factor 100 per two modes: converges to zero
+          P_4 (3rd)     <=1.3e-6   1.5e-6     7.6e-7      flat within a factor 2 (still falling 3 percent
+                                                          per 25 iterations at nf = 9)
+      This is the clearest evidence so far of a FLOOR near 1e-6 at third order for the 5 percent axis mode
+      (F/eps about 2e-5), i.e. of the Garren-Boozer obstruction with the axis unknown, far from axisymmetry.
+      Evidence level: numerical, minimisations not fully converged, one axis family (nfp 2, one frozen mode).
 
     eps = 0.1, G0 NOT frozen (`obs_nfp2_e10.txt`, 150 iterations each; G0 moved from 1.0 to 1.3)
       N   nf=3      nf=5      nf=7
