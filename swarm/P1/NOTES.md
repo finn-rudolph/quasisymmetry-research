@@ -222,3 +222,14 @@ det g = 1, C and p' independent of t = QS + force balance). Four seeds (m = 2, 3
 base point with b_t(x0) = 0, two with generic phase): ker M_N has zero projection on jets <= N-1 for N = 6, 7
 (N = 5: [2,2,2,2,2,7] generic phase, [1,3,3,3,3,8] symmetric point). So Theorem A holds near helical equilibria
 too; theoremA.md updated (ten certified seeds: six axisymmetric, four helical).
+
+# ===== SECOND P1 INSTANCE (from 13 Nov 07:20) =====
+
+## R17. Referee: C3 Theorem B (theorem_closed_line_symmetric.md): ACCEPTED (analytic case)
+Read line by line. Re-derived by hand: kappa n = grad P/b^2; Schief reduction r_T = r_s x r_ss; the linearised LIE
+in the Frenet frame (all three components, with t_T = -kappa tau n + kappa_s bn, n_T.bn = kappa_ss/kappa - tau^2);
+h_s, h_T formulas; Galilean shift giving (3); Step 5 (I, II in (s,T)); Step 6 stacking incl. type B (plane/sphere/
+cylinder). Independent sympy (ref_theoremB.py, not using C3's pickle): compatibility (2) holds; on (3) with c'=0,
+W_s = 0 determines x_ss (denominator 4y^2) and then D_s v = 0, (ln kappa)_T = -v x, y_T = -v y_s (travelling wave).
+Remaining gaps (smooth non-analytic only, partly flagged by C3): lines with y = tau - Omega/2 == 0 or kappa_s == 0
+on a sub-interval only; accumulating interfaces between leaf types A/B. H3 is automatic for closed lines.

@@ -1,0 +1,1 @@
+# pinch_deform.py runs (N d1 d2): float64 LM, frozen non-isodynamic 1-jet at the sheared theta-pinch
