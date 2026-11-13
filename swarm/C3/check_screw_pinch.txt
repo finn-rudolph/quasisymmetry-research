@@ -1,0 +1,5 @@
+LIE: [0, 0, 0]
+r_ss.r_phi - 1: 0
+alpha_s - 1: 0  alpha_T + Omega: 0
+h_s - (Omega-2tau)/kappa^2: 0
+h_T + 2 tau h_s - 1: 0

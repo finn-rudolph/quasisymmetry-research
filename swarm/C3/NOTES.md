@@ -8,8 +8,9 @@ Status (11-12 22:25, after restart): LANE CLOSED BY PROOF, including the force-f
     moving closed curve (travelling wave of Da Rios/NLS), hence invariant under a Killing field xi_phi; then
     div(curl t + lambda(phi) t) = 0 forces xi_phi = k(phi) xi_0 or coaxial cylinders: Euclidean symmetric.
     Machine-verified steps: `check_linearised_lie.py`, `leaf_prolong*.py`, `verify_theoremB.py`.
-    WRITE-UP PENDING: `theorem_closed_line_symmetric.md` (next action).
-Next after the write-up: pivot (non-resonant closed lines, or help the provers with the leaf method).
+    Full proof written: `theorem_closed_line_symmetric.md` (Theorem B). End-to-end exact check of the reduced
+    coordinates and h-equations on the screw pinch: `check_screw_pinch.py`.
+Next: pivot (non-resonant closed lines, or the leaf method for the provers).
 
 ## Reduced equations (derived by hand; agree with the abstract of Schief 2003; linearisation machine-checked)
 B = b t, t.grad b = 0  =>  div t = 0, kappa n = grad P / b^2, P = p + b^2/2; b, P, p constant on lines.
@@ -72,8 +73,7 @@ Isodynamic (w = 1):  G - 2 Omega tau - Omega_T s/2 = c(T) on every line.
 - First symbolic check script was too slow (sympy subs on the soliton); replaced by lambdify + mpmath.
 
 ## Next
-1. Write `theorem_closed_line_symmetric.md` (full proof of item 3), fix the sign in the test line (i) of
-   `verify_theoremB.py` (e1 = +kappa^2 (h_s - formula)), save outputs as .txt.
+1. (done 22:40) Theorem B written; verify_theoremB.txt, check_screw_pinch.txt saved.
 2. Tell C7: force-free with B.grad|B| = 0 and closed lines is done (symmetric); vacuum sub-case included.
 3. Pivot options: (a) non-resonant closed-line QS (rational iota, B.grad B != 0); (b) apply the leaf/length
    method to general closed-line QS; (c) open-line Schief class (not toroidal, low value).
