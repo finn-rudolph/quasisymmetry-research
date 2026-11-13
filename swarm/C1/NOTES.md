@@ -1,6 +1,6 @@
 # C1 notes (zero-field axis, closed poloidal field lines)
 
-Status (11-12 22:35, after restart): near-axis expansion done to order 4: generic elliptical zero-field axis + weak QS forces
+Status (11-12 23:30, after 2nd restart): near-axis expansion done to order 4: generic elliptical zero-field axis + weak QS forces
 circular axis and axisymmetric series. Checking loopholes (circular cross-section, resonances).
 
 ## Framework (closed-line flux coordinates; generalises GLT's B = X_theta)
@@ -72,6 +72,21 @@ E = |X_theta|^2, g_ij = X_i.X_j, Jac = det(X_rho,X_theta,X_zeta).
    Order 2: in-plane equations are unchanged (nu2 terms drop) => k1, k2 const; mean of g_{theta zeta} at r^2 is
    w A1 A2 + nu2 = const => torsion const at ORDER 2. With the kernel lemma: formal solution symmetric.
 
+6. ORDER 4, GENERAL ECCENTRICITY (symbolic in a = A1/A2, run4sym.txt, 2036 s). The four conditions are
+   a_i w^2 + b_i w' = c_i with (common nonzero prefactors dropped)
+     a_1 = -E3c3 (2a^2+5)(a^2-1) + K1 a (2a^6-2a^4-11a^2+5),  b_1 = E3s3 (6a^2+5)(a^2-1) + K2 (13a^4+10a^2-5)
+     a_2 = -E3s3 (5a^2+2)(a^2-1) + K2 (5a^6-11a^4-2a^2+2),    b_2 = -E3c3 (5a^2+6)(a^2-1) + K1 a^3 (5a^4-10a^2-13)
+     a_3 = -E3c3 + K1 a (a^2-1),                               b_3 = E3s3 (3a^2+1) - K2 (a^2-1)
+     a_4 = -E3s3 + K2 (a^2-1),                                 b_4 = -E3c3 (a^2+3) + K1 a^3 (a^2-1)
+   a_3 = b_4 = 0 => -3 K1 a (a^2-1) = 0; a_4 = b_3 = 0 => 3 a^2 K2 (a^2-1) = 0. So for every a != 1 a
+   non-constant periodic torsion needs K1 = K2 = 0 (straight axis). a = 1: run_circ.py. The prefactors vanish at
+   a^2 = 5, 1/5 only because E3c1/E3s1 were eliminated there; separate run with the other elimination: run4_r5.py.
+   Numeric cross-check for A1:A2 = 2:1, 3:2, 1:2, 3:1, 5:4: 8x4 coefficient matrix has rank 4 (order4_post.py).
+   Consistency with the report: for the axis (R0 cos phi, R0 sin phi, eps h(phi)) the order-2 condition
+   "k1,k2 const" reads h'' = const, i.e. exactly the secular phi^2 deformation found in src/ppoloidal.py.
+   C2 proved the strong-QS (C(p),D(p)) version independently by a strain argument (swarm/C2/proof_axis_rigidity.md);
+   mine adds the weak class (W) and a second method. Proof note: zero_axis_rigidity.md.
+
 ## Dead ends
 - Purely poloidal B (B_phi = 0) in meridional planes with scaling family B0(x/mu(phi)): needs total pressure
   Q = p + B^2/2 homogeneous of degree 0 in (R,Z); virial d^2(|x|^2/2)/dt^2 = B^2 + x.grad Q > 0 forbids closed
@@ -79,14 +94,13 @@ E = |X_theta|^2, g_ij = X_i.X_j, Jac = det(X_rho,X_theta,X_zeta).
   (General fact: B_phi = 0 => Q = p + B^2/2 axisymmetric, each meridional plane carries a weighted 2D Euler flow
   with the same pressure Q(R,Z).)
 
-## Next
-- (running) nae_nu.py: code check of item 5 (ergodic class nu != 0), orders 2-3. First version too slow
-  (full polynomial products); rewrite with index sums as in nae.py if it does not finish.
-- write zero_axis_rigidity.md: theorem + hypotheses + proof (analytic category; Bochner/Birkhoff normal forms cited).
-- run4sym.py (symbolic eccentricity a, order 4, weak class W) crashed in sp.solve at order 3; make robust.
-  Needed only for the weakest definition (W); Boozer/one-system classes are rigid at order 2.
-- Lane variants: isolated zeros of B on axis: dead (QS => B const on axis; QP needs kappa=0 where B!=0).
-  Degenerate axis (B = O(r^m), m>=2; leading order 2D Euler with homogeneous stream function,
-  h'' + (m+1)^2 h = c h^((m-1)/(m+1))): open, non-analytic in action-angle form.
-- Idea outside the lane: (W)-QS with closed TOROIDAL lines around a regular axis (u poloidal, C,D per line):
-  first order needs kappa_signed = -c (ln B0)' in the frame carried by the lines; not excluded by Garren-Boozer.
+## Next (coordinator, 23:25: keep the zero-field axis; C3 takes zero shear around a regular axis / shell)
+- run4_r5.py: order 4 at a^2 = 5 with E3c3 eliminated (closes the last eccentricity).
+- Smooth non-analytic case: only the jet on the axis is controlled. Think: flat perturbations.
+- Can the cylinder examples (twisted stacks) close into a torus? So far: no mechanism (need a 2-dim symmetry
+  group of the total pressure Q; in R^3 only the cylinder group works), and the theorem excludes it for
+  analytic fields with a nondegenerate zero-field axis.
+- Degenerate axis (B = O(r^m), m odd >= 3): leading order is a planar homogeneous Euler flow
+  psi = r^(m+1) h(theta), h'' + (m+1)^2 h = c h^((m-1)/(m+1)), total pressure radial; straight twisted stacks are
+  exact (W). Toroidal: open.
+- nae_nu.py (ergodic class code check) was abandoned (too slow); covered by C2's lemma and by hand (item 5).
