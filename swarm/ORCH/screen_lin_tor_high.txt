@@ -1,0 +1,18 @@
+M = 2, N = 3: 30 toroidal harmonics (numerical rank 30) + 4 rigid motions (parts outside the harmonics: 1.3e-02 1.2e-02 5.1e-03 5.0e-03); 400 points, F,G,H and F,G,K
+  F,G,H: seed max |nu| 1.5e-06; unknowns 34; singular values (relative), smallest 14:
+     1.4e-02 1.3e-02 8.0e-03 7.2e-03 2.6e-03 2.5e-03 1.4e-03 1.3e-03 1.1e-03 9.7e-04 4.3e-06 3.0e-06 1.7e-06 1.4e-06
+     number below 1e-10: 0 (rigid motions: 4); below 1e-6: 0; below 1e-4: 4
+  F,G,H and F,G,K: seed max |nu| 2.0e-05; unknowns 34; singular values (relative), smallest 14:
+     1.4e-02 1.3e-02 6.6e-03 6.0e-03 2.5e-03 2.4e-03 1.3e-03 1.2e-03 1.1e-03 9.6e-04 2.0e-05 1.9e-05 1.0e-05 5.1e-06
+     number below 1e-10: 0 (rigid motions: 4); below 1e-6: 0; below 1e-4: 4
+M = 4, N = 3: 54 toroidal harmonics (numerical rank 54) + 4 rigid motions (parts outside the harmonics: 1.1e-04 9.5e-05 1.1e-05 9.5e-06); 400 points, F,G,H and F,G,K
+  F,G,H: absolute responses (rms d nu per unit rms |grad h|): largest 1.1e-01, smallest 12: 6.3e-05 6.0e-05 5.1e-05 4.9e-05 4.5e-05 3.9e-05 5.2e-06 4.5e-06 1.2e-07 1.0e-07 8.1e-08 7.5e-08
+  F,G,H: seed max |nu| 1.5e-06; unknowns 58; singular values (relative), smallest 14:
+     2.4e-03 2.3e-03 5.6e-04 5.3e-04 4.5e-04 4.3e-04 4.0e-04 3.5e-04 4.5e-05 3.9e-05 1.1e-06 9.2e-07 7.2e-07 6.7e-07
+     number below 1e-10: 0 (rigid motions: 4); below 1e-6: 3; below 1e-4: 6
+  F,G,H and F,G,K: absolute responses (rms d nu per unit rms |grad h|): largest 2.5e-01, smallest 12: 8.9e-05 8.7e-05 7.5e-05 7.0e-05 6.3e-05 5.9e-05 8.3e-06 7.5e-06 1.2e-06 6.9e-07 4.9e-07 3.4e-07
+  F,G,H and F,G,K: seed max |nu| 2.0e-05; unknowns 58; singular values (relative), smallest 14:
+     1.6e-03 1.4e-03 3.5e-04 3.4e-04 3.0e-04 2.8e-04 2.5e-04 2.3e-04 3.3e-05 3.0e-05 4.7e-06 2.7e-06 1.9e-06 1.4e-06
+     number below 1e-10: 0 (rigid motions: 4); below 1e-6: 0; below 1e-4: 6
+
+[exited with code 0]
