@@ -152,3 +152,34 @@ Metric g = dψ²/Δ + U θu² + 2C θu θB + b θB², θu = ds + α dψ, θB = d
   Status Branch B: C = 0 proved (Lemma 3a); C ≠ 0: U_s = 0 unless the profile jets lie in the proper algebraic set
   {Res_{U_t}(T,T4) ≡ 0} at every (ψ,t) (exact at random rational jets; weak statement).
 - 07:25 switch (ORCH request): J·B = 0 general branch (U_s ≠ 0, α_s ≠ 0), C2's open step.
+
+## R9 (07:50) — J·B = 0, general branch (U_s ≠ 0, α_s ≠ 0): compact exact form, verified; tower NOT closed
+Variables on one flux surface: l = arclength on B-lines, r = |u|, ρ = ln r, R = r², w = II(ê_s,ê_l) (= torsion of the
+B-lines, they are geodesics; = Uα_t/2), profile functions of l: λ = n/(2√b) (line curvature κ = λ r), σ = b^{-1/2},
+κ₁ = n_ψ − βn_t − 2β_t n + n(n−P)/b; s₁ = σ'/σ, λ₁ = λ'/λ, μ = σ/√λ, y = ρ − ½ ln σ = ln(r b^{1/4}).
+`jb0_nls.py` (symbolic, from Gauss, Codazzi and Q of R6):
+  (I)   λ R_s = 2 (R w)_l                         i.e. ρ_s = (w_l + 2ρ_l w)/λ
+  (II') w_s = ∂_l[(w² − ρ_ll − ρ_l²)/λ] − λ R ρ_l
+  (Q)   (2λ/σ) α_s = [8w² − 4ρ_ll − 4 s₁ρ_l + 2σ''/σ]/R − κ₁,     α_l = 2σ w/R
+  K₀ := ∂_l α_s − ∂_s α_l = 0  ⟺  ∂_l[ μ(w² + ρ_l² − s₁ρ_l) + (μλ²/4) R ] = (μ/2)(k R + c₀),
+        k = ¼(κ₁' + (s₁ − λ₁)κ₁), c₀ = −½(s₁ − λ₁)(s₁' + s₁²) − ½(s₁' + s₁²)'   (= C2's (3); C3's leaf constraint if b_l = 0)
+  Jacobian form (on K₀): (λR/σ) ∂(y,α)/∂(s,l) = (λ₁/2 + s₁)(w² + ρ_l² − s₁ρ_l) + ¼(κ₁ − λ²)R_l + (k/2 − s₁κ₁/4)R + c₂(l),
+        c₂ = (−λσσ''' + 2λσ'σ'' + λ'σσ'')/(4λσ²). Both sides vanish for symmetric solutions (α_s = 0 gauge).
+- (I),(II') are the inhomogeneous NLS  i ψ_s = ψ_ll/λ(l) + (λ(l)/2)|ψ|²ψ  for ψ = r·exp(i∫w dl) (Hasimoto form of the
+  flow x_s = (κ/λ) binormal); Hamiltonian for the symplectic weight λ dl; conserved ∫λ|ψ|² dl. K₀ is one extra ODE
+  constraint along the line; the s-tower K_j = D_s^j K₀ must hold.
+- Why the resultant argument of Lemma 3a does not transfer cheaply (all checked by counting, not by computation):
+  (i) K₀ fixes w_l, K₁ is 4th order in ρ: phase space R⁵ at each l (as C2); K₂ needs ρ⁽⁶⁾, i.e. two l-derivatives of
+  the 4th-order ODE; ≥ 5 algebraic relations on R⁵ with symbolic profile jets are needed: far beyond sympy here.
+  (ii) the top-weight (frozen-coefficient) system has travelling-wave solutions with U_s ≠ 0 (C3's class b_l = 0),
+  so no leading-form/definiteness argument can work; the obstruction sits in the terms with profile derivatives.
+  (iii) with the profile functions (σ, λ, κ₁) unknown, K₂ can be solved for a new profile derivative; genuine
+  constraints start at K₃. A Taylor-jet test of the single-surface system becomes overdetermined only at l-degree
+  ≈ 35–40 (each s-order costs 3 l-orders), so low-order jet searches (N ≤ 10) cannot decide it.
+  (iv) propagation across surfaces: Q is the tt-evolution equation; N(Q) contains N(α_s), which is known only
+  through ∂_t, so the first local N-constraint is 5th order in U: also needs one l-derivative of K₁.
+- Torus identities tried (no result): degree-zero identities ∫∫ G(y,α) dy∧dα = 0 with the first-order Jacobian
+  expression; ⟨Rα_s⟩ = −⟨R_sα⟩. None isolates the s-dependence (all hold trivially for symmetric solutions).
+- State: general J·B = 0 branch OPEN. Proved sub-branches: U_s = 0 (Lemma 2b), α_s = 0 (Lemma 3a), planar lines
+  (C2), b_l = 0 (C3). Next step for a successor with a real CAS (Maple/Singular, differential elimination):
+  rank the system {(I),(II'),K₀} ∪ {N-constraint} with unknown profile; or prove K₁ ∧ K₂ ∧ N-constraint ⇒ R_s = 0.
