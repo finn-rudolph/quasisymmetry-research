@@ -2,3 +2,5 @@ N=10 amp=1.5 seed diag (kd, iso, par, |B|, |grad psi|): ([np.float64(6.824117755
 start 0: |F| 3.8e+00 -> 9.9e-14 (142 its, 90s) | Killing defect 2.9e-01 -> 7.4e-07 (K=3), 2.1e-03 (K=8) | iso 1.32e-15 par 4.45e-01 |B| 0.47 |gp| 0.59
 start 1: |F| 4.2e+00 -> 9.9e-14 (93 its, 60s) | Killing defect 2.9e-01 -> 9.3e-07 (K=3), 1.1e-03 (K=8) | iso 1.83e-16 par 4.07e-01 |B| 0.39 |gp| 0.59
 start 2: |F| 4.9e+00 -> 1.8e-14 (17 its, 13s) | Killing defect 2.8e-01 -> 2.7e-13 (K=3), 9.9e-04 (K=8) | iso 1.16e-17 par 3.55e-01 |B| 0.37 |gp| 0.59
+start 3: |F| 4.0e+00 -> 7.2e-14 (23 its, 17s) | Killing defect 2.1e-01 -> 3.5e-11 (K=3), 2.1e-03 (K=8) | iso 1.66e-15 par 3.61e-01 |B| 0.43 |gp| 0.59
+start 4: |F| 3.7e+00 -> 5.3e-15 (25 its, 19s) | Killing defect 3.0e-01 -> 3.3e-14 (K=3), 3.5e-04 (K=8) | iso 7.79e-17 par 3.92e-01 |B| 0.38 |gp| 0.59

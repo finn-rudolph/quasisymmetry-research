@@ -12,10 +12,12 @@ in the analytic class, the shell/local case is closed only numerically and near 
    torsion variable M algebraic in U-jets; first compatibility condition is a 4th-order ODE (phase space
    R^5). U_s = 0 from the tower: NOT proved (K_2.. not computed). With C6's lemma 2b, U_s = 0 would give
    Killing locally, i.e. close the lane completely.
-3. NUMERICAL (`jb_search_N9.txt`, `jb_far_N8_*.txt`, `jb_far_N9_a15.txt`): LM on 3D jets of MHS + J.B=0,
-   near and far (150 % perturbation of the 3-jet) from a poloidal seed: every converged jet is Killing
-   once N >= 9 (N=8 candidates with defect 2e-3..3e-2 slide to 1e-6 at N=9); the secular "+1" direction
-   is obstructed at 2nd order (|F| ~ defect^2) and is multivalued around closed poloidal lines (also P1).
+3. NUMERICAL (`jb_search_N9.txt`, `jb_far_N8_*.txt`, `jb_far_N9_a15.txt`, `jb_far_N10_a15.txt`): LM on 3D
+   jets of MHS + J.B=0, near and far (150 % perturbation of the 3-jet) from a poloidal seed: every
+   converged jet is Killing once N >= 9 (N=8 candidates with 3-jet defect 2e-3..3e-2 slide to <= 1.2e-6
+   at N=9 and N=10, the others are at 1e-11..1e-14); the secular "+1" direction is obstructed at 2nd
+   order (|F| ~ defect^2) and is multivalued around closed poloidal lines (also P1). Caveat (P1): jets
+   below order ~10 in B under-prolong; N=10 is the highest that fits in memory (SW_MEM_GB=5).
 4. OPEN: (i) explicit tower / differential elimination for U_s = 0; (ii) smooth non-analytic solutions
    (only flatness on the axis); (iii) degenerate axis (C1 claims circle too); (iv) thin exceptional
    families cannot be excluded by random jet searches.
