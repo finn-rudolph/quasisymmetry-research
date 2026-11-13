@@ -271,7 +271,13 @@ ONE-SURFACE SYSTEM (necessary on each flux surface): x(s,t) with E = E(t), F = c
 - Setup: B polynomial of degree <= d, div B = 0 built in, equations curl(J x B) = 0 and
   (J x B) x grad B^2 . grad(B.grad B^2) = 0 at 150 random points (verified at 400 fresh points), normalisation
   B(0) = e_z, (J x B)(0) = e_x (WLOG for grad p != 0).
-- d=2, no deflation (seed 2): 94/100 converge, every one with an exact Killing field (defect <= 1e-10).
+- d=2, no deflation (seed 2): 94/100 converge, every one Killing-symmetric (relative defect of [xi,B]=0 at most
+  9e-8, typically 1e-13; 11 have two Killing fields; none isodynamic).
 - d=2 and d=3 with Killing + isodynamic deflation (corrected): 0/150 and 0/150 converge.
   => no non-symmetric, non-isodynamic QS polynomial field of degree <= 3 with grad p != 0 (numerical).
   Files poly_d2_nodefl.{txt,json}, poly_d{2,3}_defl.txt. d=4 queued.
+
+## 13:15 (11-13) update
+- Class II K=4, weak level, pi=+1: 0/40 (`j3v2_c2_K4_n3_lev0_pi+1.txt`). No baseline hit rate measured for K=4
+  (expected low, as for K=3): weak evidence.
+- Running: class I harmonics {1,4}, {3,4} (level 3), polynomial d=4 (deflated), polynomial d=3 baseline.
