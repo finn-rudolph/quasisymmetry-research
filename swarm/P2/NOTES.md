@@ -2,7 +2,7 @@
 
 Status (11-12 23:30, third session): identities proved (`identities.md`); near-axis solver `nae.py` validated
 at order 2; obstruction-function experiments running (see "In progress"); referee work done for C3, C1, C6,
-C2 step 1; P1 Theorem A still to referee. Runs last ~20 min: sync every 10 min, save solutions to pickles.
+C2 step 1, P1 Theorem A (accepted; logic and Lemma S checked by hand, rigid_rank.py rerun). Runs last ~20 min: sync every 10 min, save solutions to pickles.
 
 ## Done
 - `identities.md` (proved, short proofs): normal form (N): with the flux label fixed so that L_u B^flat = 0,
@@ -47,6 +47,32 @@ C2 step 1; P1 Theorem A still to referee. Runs last ~20 min: sync every 10 min, 
     N=4: 8.9e-5, 1.3e-6, (nf 7 crashed: 3 GB memory cap in jacfwd)    <- the decisive order, OPEN
   Solver convergence is poor (conv10 0.93-0.99): improve (search over damping, chunked Jacobian) before
   trusting any floor.
+- LINEARISED TOWER AT AN AXISYMMETRIC SOLUTION (`linax.py`, 23:40; numerical, SV gaps 1e-15 vs 1e-3):
+  seed = axisymmetric P_N solution with iota0 = 0.158, p'(0) = 0.3, I2 = 0.2, etabar = -0.7, B2c = 0.15,
+  B2s = 0.05 (up-down asymmetric), G0 frozen (scale). Dimension of the projection of ker J(P_N) onto axis
+  perturbations of toroidal mode n (n = 2, 3): P_2: 4 (= 2 functions, axis unconstrained), P_3: 2 (= 1
+  function; second-order QS, GB count +1), P_4: 0 (rigid; third-order QS, GB count -1).
+  So the obstruction first bites at third order, linearly. Slopes c_N(n) = min |J dz| with the frozen axis
+  coefficient = 1 are being computed (`linax.txt`).
+- JUNK ATTRACTOR found and removed: without fixing the scale the solver collapses the axis to a point
+  (G0 -> 0, x_0 -> 0, residual 1e-15). G0 is now frozen in `linax.py` and `obs2.py`. Runs before 23:35
+  (`obs_nfp3_e03.txt`, `obs_nfp2_e10.txt`) did not freeze G0; their N >= 3 numbers are upper bounds only.
+- Solver: `gn_solve` now searches over the damping each step and builds the Jacobian in chunks (memory).
+- Running: `obs2.py 2 0.05 4 3,5,7 60 c` -> `obs_c_nfp2_e05.txt` (G0 frozen).
+- 23:55 results, written up in `near_axis.md` (read that file first):
+  * linear slopes at the generic axisymmetric seed (`linax.txt`): N=4 slope 0.47, 0.58, 2.2, 3.6 for n = 2, 3,
+    4, 6; N = 2, 3 slopes 1e-14..1e-11. Third-order QS is linearly rigid at this seed. N = 5 axisymmetric solve
+    stalled at 1e-2 (unresolved).
+  * non-linear F_N, nfp 2, eps 0.05, G0 frozen (`obs_c_nfp2_e05.txt`): N=3: 1.2e-4, 4.7e-7 (nf 3, 5);
+    N=4: 3.2e-4, 2.9e-4 (floor-like, not converged). With G0 free and eps 0.1 the N=4 values were 8.9e-5,
+    1.3e-6. P_4 is UNDECIDED.
+  * the near-solutions are strongly 3D in the order >= 2 coefficients (phi-dependent part 2-4x the
+    phi-independent part) although the axis is only 5-10 % non-circular: not perturbations of an axisymmetric
+    solution; linear slope at the nearest axisymmetric seed is 0.14-0.19 (`seedslope.py`).
+  * mechanism: about a dozen free constants cancel the lowest Fourier modes of the single third-order
+    obstruction function, so F_4 is exponentially small without any exact solution. A truncated tower can
+    disprove existence (persistent floor) but not prove it.
+- Do not name a script `inspect.py` (it shadows the standard library and breaks numpy for every run).
 - Heuristic count (free functions of phi minus QS conditions, cumulative): order 0: +1, order 1: +2,
   order 2: +1, order 3: -1, order 4: -4 (free: boundary harmonics m=1 | m=0,2 | m=n+1; conditions: n+1 per
   order). Matches Garren-Boozer. So P_2 should have a 1-function family and P_3 should be overdetermined by

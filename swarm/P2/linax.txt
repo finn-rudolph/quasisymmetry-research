@@ -1,0 +1,4 @@
+N 2 axisym res 2.5e-16 (4 its) iota 0.1581 B20 -0.0284 | n=2: null 18 axis-dim 4 slope 1.11e-14 | n=3: null 18 axis-dim 4 slope 7.15e-14 | n=4: null 18 axis-dim 4 slope 3.29e-13 | n=6: null 18 axis-dim 4 slope 2.16e-12 |
+N 3 axisym res 1.7e-15 (36 its) iota 0.1581 B20 -0.7477 | n=2: null 23 axis-dim 2 slope 9.23e-14 | n=3: null 23 axis-dim 2 slope 6.08e-13 | n=4: null 23 axis-dim 2 slope 2.94e-12 | n=6: null 23 axis-dim 2 slope 3.24e-11 |
+N 4 axisym res 7.0e-15 (6 its) iota 0.1580 B20 -0.7487 | n=2: null 24 axis-dim 0 slope 4.66e-01 | n=3: null 24 axis-dim 0 slope 5.83e-01 | n=4: null 24 axis-dim 0 slope 2.19e+00 | n=6: null 24 axis-dim 0 slope 3.64e+00 |
+N 5 axisym res 1.1e-02 (200 its) iota 0.1681 B20 -0.6280 | n=2: null 31 axis-dim 0 slope 1.15e+00 | n=3: null 31 axis-dim 0 slope 2.13e+00 | n=4: null 31 axis-dim 0 slope 3.30e+00 | n=6: null 31 axis-dim 0 slope 4.85e+00 |

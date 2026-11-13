@@ -34,5 +34,11 @@ for N in range(2, Nmax + 1):
         sel = np.nonzero(np.array(iz)[pr1._idx] > 0.5)[0]
         sp = np.linalg.svd(ker[sel], compute_uv=False) if nul > 0 else np.array([])
         gap = s[len(s) - nul - 1] / s[0] if nul < len(s) else 0
-        out += " n=%d: nullity %d (next sv %.1e), axis-mode dim %d %s |" % (n, nul, gap, int(np.sum(sp > 1e-6)), np.array2string(sp, precision=1))
+        ind2 = jax.tree_util.tree_map(lambda a: np.zeros(a.shape), pr1.zeros())
+        ind2['x'][0][0, 1, 0] = 1.0
+        j = int(np.nonzero(np.array(ravel_pytree(ind2)[0])[pr1._idx] > 0.5)[0][0])
+        rest = np.delete(J, j, axis=1)
+        w = np.linalg.lstsq(rest, -J[:, j], rcond=1e-11)[0]
+        slope = np.linalg.norm(rest @ w + J[:, j])
+        out += " n=%d: null %d axis-dim %d slope %.2e |" % (n, nul, int(np.sum(sp > 1e-6)), slope)
     print(out, flush=True)
