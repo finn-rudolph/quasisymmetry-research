@@ -182,3 +182,13 @@ ONE-SURFACE SYSTEM (necessary on each flux surface): x(s,t) with E = E(t), F = c
   With it: class II K=2 strong n=3: 0/12 converge (old deflation: 5/60 artifacts).
 - queue4.sh running (outputs j3v2_*): class II K=2,3 levels 1 and 0; class I harmonics {1,3}, {2,3}, {1,2,3} level 3.
   Stopped the old queues (their class II K=3 runs used the flawed deflation).
+
+## 08:08 (11-13) update: class II with the corrected deflation
+- Class II K=2 (field lines of trig degree 2 in B-time), n=3, deflation on k00 (base-line congruence) + isodynamic,
+  p' != 0: strong 0/120, weak 0/120 converge (`j3v2_c2_K2_n3_lev{1,0}_pi+-1.txt`).
+  Baseline without deflation (seed 71): 11/30 converge, ALL with k00 ~ 1e-14 and klow ~ 1e-15 (Killing at low
+  degree; 9 of them isodynamic theta-pinch-like). So LM finds solutions at a 37% rate and every one is
+  Killing; with congruent neighbours excluded it finds none. Agrees with the hand argument (equal |B| profile =>
+  degree-2 lines congruent; twist space T is 1-dimensional unless lines are planar; planar = moulding => rotation).
+- Class II K=3 strong pi=+1: 0/60 (best 8e-5); remaining K=3 runs, class I harmonic subsets, K=4, polynomial
+  fields are queued (queue4 -> queue5 -> queue6).
