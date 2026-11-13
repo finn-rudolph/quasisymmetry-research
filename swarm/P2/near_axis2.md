@@ -90,7 +90,8 @@ instance left queued; `obs7_N5_nf4_f05.txt`, `obs7_N5_nf4_f2.txt`, `resmodes2.py
 coefficients of the converged nf = 4 point were scaled by f = 0.5 and f = 2 and the least squares restarted:
 
     eps (frozen axis mode)   min residual P_5, nf = 4            iota0     rms in harmonic j = 0, 1, 2, 3, 4
-    0.025                    6.20e-5 (flat: 6.211, 6.204, 6.196)  0.2253    5e-7 5e-6 6e-5 2e-5 5e-6
+    0.025                    6.17e-5 (flat: 6.211 ... 6.169 over  0.2253    5e-7 5e-6 6e-5 2e-5 5e-6
+                             240 evals, run complete)
     0.05                     2.556e-4 (converged)                 0.2532    1e-6 4e-5 2e-4 1e-4 3e-5
     0.1                      <= 1.017e-3 (240 evals, falling 2 %  0.3609    5e-5 3e-4 7e-4 5e-4 3e-4
                              per 40 evals)
@@ -103,6 +104,8 @@ there: the constants do not reach harmonic 2. Reading: along this family the fou
 satisfied to first order in the non-circularity of the axis and fail at second order. Still numerical, one family, nfp = 2;
 the eps = 0.1 value is an upper bound.
 
-Fifth order (P_6, nf = 3) did not converge: eps = 0.05 gives 4.0e-3 after 400 evaluations and eps = 0.1 gives
-8.7e-3 after 240, both still falling by several per cent per 40 evaluations (`obs7_N6_nf3.txt`,
-`obs7_N6_nf3_f2.txt`). No conclusion. nf = 7 at fourth order was not run.
+Fifth order (P_6) did not converge in any run (all runs complete, 13 Nov 18:00): nf = 3 gives 9.7e-4, 4.0e-3,
+8.3e-3 at eps = 0.025, 0.05, 0.1 after 320, 400, 320 evaluations, each still falling by 2 to 3 per cent per 40
+evaluations, and nf = 4 at eps = 0.05 gives 2.0e-3 after 320 evaluations, half the nf = 3 value and falling by
+4 per cent per 40 evaluations (`obs7_N6_nf3.txt`, `obs7_N6_nf3_f2.txt`, `obs7_N6_nf3_f05.txt`, `obs7_N6_nf4.txt`).
+Neither converged in the iteration nor in resolution: no conclusion. nf = 7 at fourth order was not run.
