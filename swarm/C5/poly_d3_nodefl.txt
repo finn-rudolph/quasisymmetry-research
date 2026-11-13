@@ -1,0 +1,33 @@
+degree 3 free coefs 50 points 150 mode qs
+0 res=6.7e-14 {'curlF': '3.2e-13', 'tri': '5.2e-14', 'kill': '1.4e-10', 'kill2': '5.7e-02', 'iso': '7.5e-01', 'nullity': 5} t=4s
+1 res=6.7e-12 {'curlF': '1.1e-11', 'tri': '1.5e-11', 'kill': '8.3e-07', 'kill2': '4.6e-03', 'iso': '3.2e-02', 'nullity': 4} t=8s
+2 res=9.8e-14 {'curlF': '2.1e-13', 'tri': '3.1e-14', 'kill': '1.5e-09', 'kill2': '5.1e-03', 'iso': '1.9e-01', 'nullity': 6} t=9s
+3 res=7.1e-14 {'curlF': '1.7e-13', 'tri': '2.8e-14', 'kill': '2.5e-13', 'kill2': '8.2e-02', 'iso': '3.2e-01', 'nullity': 6} t=10s
+5 res=2.0e-16 {'curlF': '2.2e-16', 'tri': '4.5e-17', 'kill': '1.0e-16', 'kill2': '5.8e-02', 'iso': '2.5e-01', 'nullity': 6} t=15s
+6 res=7.4e-14 {'curlF': '2.4e-13', 'tri': '3.8e-14', 'kill': '1.1e-13', 'kill2': '1.3e-01', 'iso': '4.1e-01', 'nullity': 6} t=15s
+7 res=4.2e-15 {'curlF': '1.4e-14', 'tri': '2.1e-16', 'kill': '5.4e-15', 'kill2': '1.6e-01', 'iso': '2.0e-01', 'nullity': 4} t=16s
+8 res=1.3e-16 {'curlF': '1.7e-16', 'tri': '3.8e-17', 'kill': '2.7e-16', 'kill2': '4.7e-02', 'iso': '1.9e-01', 'nullity': 4} t=16s
+9 res=9.5e-14 {'curlF': '2.4e-13', 'tri': '5.2e-14', 'kill': '4.4e-13', 'kill2': '2.4e-02', 'iso': '2.4e-02', 'nullity': 5} t=17s
+10 res=4.7e-16 {'curlF': '1.3e-15', 'tri': '6.4e-17', 'kill': '2.9e-16', 'kill2': '4.8e-01', 'iso': '1.5e-01', 'nullity': 4} t=17s
+13 res=7.6e-15 {'curlF': '1.1e-14', 'tri': '4.5e-15', 'kill': '1.4e-14', 'kill2': '1.1e-01', 'iso': '2.8e-01', 'nullity': 7} t=27s
+14 res=1.2e-16 {'curlF': '8.9e-16', 'tri': '2.2e-17', 'kill': '1.5e-14', 'kill2': '4.5e-01', 'iso': '1.5e-02', 'nullity': 4} t=28s
+15 res=9.2e-14 {'curlF': '3.0e-13', 'tri': '1.7e-14', 'kill': '1.4e-13', 'kill2': '5.4e-02', 'iso': '3.4e-02', 'nullity': 5} t=29s
+16 res=9.2e-14 {'curlF': '2.5e-13', 'tri': '1.2e-13', 'kill': '2.3e-13', 'kill2': '2.3e-02', 'iso': '1.6e-02', 'nullity': 5} t=30s
+17 res=3.3e-12 {'curlF': '1.2e-11', 'tri': '1.0e-08', 'kill': '3.4e-08', 'kill2': '1.7e-04', 'iso': '1.8e-04', 'nullity': 6} t=34s
+18 res=3.6e-14 {'curlF': '9.6e-14', 'tri': '3.8e-14', 'kill': '2.7e-13', 'kill2': '1.5e-02', 'iso': '4.1e-02', 'nullity': 6} t=35s
+19 res=3.8e-14 {'curlF': '6.0e-14', 'tri': '5.7e-15', 'kill': '4.4e-13', 'kill2': '3.1e-01', 'iso': '1.3e-01', 'nullity': 4} t=36s
+20 res=2.9e-14 {'curlF': '8.9e-14', 'tri': '2.2e-14', 'kill': '1.3e-13', 'kill2': '1.1e-01', 'iso': '1.3e-01', 'nullity': 7} t=36s
+21 res=8.8e-13 {'curlF': '2.0e-12', 'tri': '1.6e-12', 'kill': '7.0e-06', 'kill2': '4.5e-05', 'iso': '6.4e-02', 'nullity': 5} t=41s
+22 res=8.6e-15 {'curlF': '2.5e-14', 'tri': '1.8e-15', 'kill': '5.2e-12', 'kill2': '4.8e-02', 'iso': '1.7e-01', 'nullity': 4} t=42s
+23 res=3.0e-14 {'curlF': '5.6e-14', 'tri': '6.9e-14', 'kill': '2.2e-10', 'kill2': '9.6e-04', 'iso': '3.0e-02', 'nullity': 9} t=42s
+24 res=1.7e-16 {'curlF': '3.1e-16', 'tri': '1.4e-17', 'kill': '1.7e-16', 'kill2': '7.6e-03', 'iso': '5.3e-03', 'nullity': 6} t=43s
+25 res=3.2e-16 {'curlF': '8.9e-16', 'tri': '2.4e-16', 'kill': '2.1e-17', 'kill2': '2.6e-01', 'iso': '2.7e-01', 'nullity': 6} t=44s
+26 res=1.0e-13 {'curlF': '2.6e-13', 'tri': '7.1e-14', 'kill': '2.4e-13', 'kill2': '5.9e-02', 'iso': '1.2e-01', 'nullity': 7} t=45s
+28 res=3.2e-13 {'curlF': '1.0e-12', 'tri': '1.6e-12', 'kill': '2.5e-11', 'kill2': '1.6e-02', 'iso': '3.7e-02', 'nullity': 8} t=50s
+30 res=7.0e-14 {'curlF': '2.3e-13', 'tri': '2.0e-13', 'kill': '3.7e-08', 'kill2': '2.2e-01', 'iso': '1.4e-03', 'nullity': 7} t=51s
+32 res=3.2e-13 {'curlF': '8.1e-13', 'tri': '1.3e-11', 'kill': '1.5e-10', 'kill2': '3.9e-03', 'iso': '1.1e-02', 'nullity': 5} t=61s
+33 res=2.2e-16 {'curlF': '4.4e-16', 'tri': '1.3e-16', 'kill': '1.8e-16', 'kill2': '1.1e-01', 'iso': '2.0e-01', 'nullity': 7} t=61s
+35 res=2.8e-13 {'curlF': '5.1e-13', 'tri': '6.8e-13', 'kill': '2.3e-06', 'kill2': '4.3e-05', 'iso': '6.4e-02', 'nullity': 5} t=68s
+38 res=8.4e-14 {'curlF': '3.3e-13', 'tri': '1.0e-14', 'kill': '1.1e-12', 'kill2': '5.6e-02', 'iso': '3.9e-02', 'nullity': 4} t=78s
+done {'conv': 30, 'nonK': 2} t=82s
+[sw] 16 min since your last sync: update swarm/C5/NOTES.md, then run  swarm/sw sync C5 <TAG> "..."

@@ -1,7 +1,7 @@
 # C5 NOTES (ansatz brute force)
 
 ## SUMMARY (final state of the lane; details in the dated log below)
-Status 11-13 13:25: NO candidate. Every ansatz class searched contains only Euclidean-symmetric quasisymmetric
+Status 11-13 13:45 (FINAL): NO candidate. Every ansatz class searched contains only Euclidean-symmetric quasisymmetric
 equilibria (plus isodynamic / vacuum junk). All evidence is numerical (Levenberg-Marquardt, float64, residual
 threshold 1e-9..1e-10) unless marked "hand". "a/b" = converged starts / starts.
 
@@ -24,7 +24,7 @@ Jacobian per line (needed when the Fourier variable is s). Level 3 implies all s
 | K=2 strong / weak | 0/120, 0/120. Baseline: 11/30, all Killing at low degree. Hand argument: equal B profile => lines congruent; twist space 1-dim unless planar; planar = moulding class => rotation | j3v2_c2_K2_*.txt, twist_space.py |
 | K=3 strong / weak | 0/120, 0/120. Baseline only 1/16: weak evidence. Congruent case: twist space 1-dim unless planar | j3v2_c2_K3_*.txt, twist_space3.py |
 | K=4 weak | 0/40 (weak evidence) | j3v2_c2_K4_n3_lev0_pi+1.txt |
-| Polynomial Cartesian B, degree d, exact polynomial identities at random points, grad p != 0 | d=2 undeflated 94/100, all with a Killing field; Killing+isodynamic deflated: d=2 0/150, d=3 0/150, d=4 see log | poly_solver.py, poly_d*.txt |
+| Polynomial Cartesian B, degree d, exact polynomial identities at random points, grad p != 0 | undeflated: d=2 94/100, d=3 30/40 converge, all with a Killing field (2 borderline d=3 cases resolved by poly_refine2.py); Killing+isodynamic deflated: d=2 0/150, d=3 0/150, d=4 0/60 | poly_solver.py, poly_d*.txt |
 
 Junk that passes naive QS tests (so nobody rediscovers it):
 1. p' = 0: the symmetric vacuum field B = c0 grad(ln R + 2 kappa phi) with arbitrary non-symmetric "surfaces"
@@ -291,3 +291,12 @@ ONE-SURFACE SYSTEM (necessary on each flux surface): x(s,t) with E = E(t), F = c
 - Class II K=4, weak level, pi=+1: 0/40 (`j3v2_c2_K4_n3_lev0_pi+1.txt`). No baseline hit rate measured for K=4
   (expected low, as for K=3): weak evidence.
 - Running: class I harmonics {1,4}, {3,4} (level 3), polynomial d=4 (deflated), polynomial d=3 baseline.
+
+## 13:45 (11-13) final update
+- Class I harmonics {1,4}: 0/30, {3,4}: 0/30 (level 3, pi=+1). Class II K=4 weak: 0/40.
+- Polynomial d=4 with Killing + isodynamic deflation: 0/60 (best residual 6.6e-6).
+- Polynomial d=3 baseline without deflation (seed 4): 30/40 converge; 28 have Killing defect <= 4e-8; 2 stall at
+  residual 3e-13 / 9e-13 with defect 2e-6 / 7e-6 (near a doubly symmetric solution; residual ~ 0.03 defect^2 =
+  degenerate root). `poly_refine2.py`: with the fitted Killing vector imposed, an exactly symmetric solution
+  (defect 4e-15, residual 6e-14) lies at relative distance 1.2e-4. So all 30 are Killing.
+- All queues finished; nothing is running. Lane complete: every item of MISSION.md steps 1-4 done, all negative.

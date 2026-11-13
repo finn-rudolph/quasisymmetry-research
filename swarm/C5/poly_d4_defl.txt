@@ -1,1 +1,3 @@
 degree 4 free coefs 85 points 255 mode qs
+done {'conv': 0, 'nonK': 0} t=1168s
+[sw] 15 min since your last sync: update swarm/C5/NOTES.md, then run  swarm/sw sync C5 <TAG> "..."
