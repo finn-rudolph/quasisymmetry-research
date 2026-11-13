@@ -1,18 +1,71 @@
 # P1 NOTES (local rigidity by prolongation)
 
-Status (start): reading done; setting up the adapted-coordinate (p,s,t) flat-metric formulation.
+Status (22:25, after restart): normal form reduced to a transverse 2x2 metric; Ricci tensor computed
+symbolically; structure of the compatibility tower understood (it is deep: first forced obstruction expected
+around "weight" 6-7, matching the report's N=12). No rigidity proof yet. Sync at least every 10 min.
 
-## Plan
-1. Verify the adapted-coordinate metric form (README shared facts, starred items) symbolically/by hand.
-2. Flatness of the metric as an overdetermined system for the free components; prolong; find compatibility
-   condition forcing s-independence (Killing u). Track divided factors = branches.
-3. Certify rank counts with exact arithmetic at rational seeds.
+## Conventions
+Adapted coordinates (psi, s, t): u = d_s, B = d_t, unit Jacobian. psi is any flux label, p = p(psi),
+pp := p'(psi). B^flat = beta = W dpsi + C ds + b dt, b = |B|^2 = b(psi,t), C = u.B = C(psi),
+W = w(psi,t) + lam(psi) s, w_t = b_psi + pp, lam = W_s (lam = C' - D for psi = p). All hand-derived with
+differential forms (d beta = i_J mu; i_B d beta = -dp) and agreeing with C6's verified LEMMA.
 
 ## Done
-(nothing yet)
+
+### R1. Kaluza-Klein split along B (hand proof, evidence: proved; code check ricci_kk.py asserts)
+g = beta^2 / b + gamma,  gamma = gamma_ab dy^a dy^b, y = (psi, s), det gamma = 1/b.
+Equivalently the inverse metric is the Gram matrix of (grad psi, grad s, grad t):
+  g^{psi psi} = E = |grad psi|^2, g^{psi s} = F = grad psi . grad s, g^{ss} = H = (b + F^2)/E  (since
+  |grad psi x grad s|^2 = |B|^2 = b), g^{ta} = -(W g^{psi a} + C g^{sa})/b, g^{tt} = (1 + beta_a beta_b g^{ab}/b)/b.
+So the ONLY unknowns of 3 variables are E, F (a map into the hyperbolic plane SL2/SO2, tau = (F + i sqrt b)/E).
+Eulerian form of the whole problem (lam = 0):  grad psi x grad s = w grad psi + C grad s + b grad t,
+grad psi . (grad s x grad t) = 1.
+
+### R2. What "Euclidean symmetry" means here (proved by hand)
+L_u g = d_s g_ij. If u = k(psi) xi, xi Killing: U_s = 0, V_s = kappa U, G_s = 2 kappa V, lam = kappa C,
+kappa = k'/k. If C != 0 one can relabel psi so that lam = 0 (C6 has the same). Then
+  S = (1/2) L_u g = (1/2) d_s gamma  (traceless, kernel B), and  u Killing  <=>  E_s = F_s = 0.
+In an orthonormal frame e0 = B/|B|, e1 = grad psi/|grad psi|, e2 = e0 x e1:
+  S = sigma1 (e1e1 - e2e2) + sigma2 (e1e2 + e2e1),  sigma1 = -u.grad ln|grad psi|.
+For C != 0: Killing <=> |grad psi|^2 and grad psi . grad B are u-invariant (Gram matrix of grad psi, grad t).
+If C == 0 on an interval and D != 0 there, NO Euclidean-symmetric solution has this u (lam = -D != kappa C = 0).
+
+### R3. Lagrangian / Newton form (proved by hand)
+x_tt = grad P, P = p + b/2 = P(psi,t): x_tt.x_psi = P_psi, x_tt.x_s = 0, x_tt.x_t = P_t, det(x_psi,x_s,x_t) = -1.
+Field lines are Newtonian trajectories in the potential -P, with energy -p. Consequences: geodesic curvature
+of field lines in the flux surface kappa_g = -C b_t /(2 b^{3/2} |grad psi|); C = 0 <=> field lines are
+geodesics of the flux surfaces.
+Remark (loophole for closed-line lanes): the "symmetry field" definition (div u = 0, B x u = grad p,
+u.grad B = 0) only gives B.grad(u.B) = 0 locally; u.B = c(psi, s) may vary from line to line if all lines
+are closed. Then g_st = c(psi,s), W = w(psi,t) + Lambda(psi,s). The swarm's two-term form assumes C = C(p).
+
+### R4. Ricci tensor (symbolic, ricci_kk.py -> ricci_kk.pkl; ricci_struct.py, show_rtt.py)
+Numerator sizes: R_psipsi 481 terms, R_psis 318, R_psit 195, R_ss 188, R_st 112, R_tt 72.
+Key structural fact: R_tt = Ric(B,B) contains NO second derivatives of E, F. It is the Raychaudhuri equation
+tr((grad B)^2) = Laplace(P), a first-order PDE:
+  -b^2 [ (F E_t - E F_t)^2 + b E_t^2 ] + (linear in E_psi,E_s,E_t,F_psi,F_s,F_t) + algebraic = 0,
+the quadratic part being -(hyperbolic norm)^2 of d_t tau (shear of B).
+E_ss, F_ss occur only in R_psipsi, R_psis, R_ss.
+
+### R5. s-derivative of Raychaudhuri (hand derivation, not yet machine-checked)
+For lam = 0, M = grad B, S = sym grad u:  (R1)  B.grad(tr(M S)) + tr(M M^T S) + (div S).(B.grad)B = 0,
+a first-order linear equation for S. With the Saint-Venant equations inc(S) = 0 (whose characteristic
+covectors are all xi perp B, kernel S = xi a + a xi, a = e0 x xi) the joint characteristic variety is the
+single direction xi || curvature vector of the field line.
+
+### R6. Why brute force is deep (count, heuristic)
+Slice formulation at s = const: unknowns (E,F,E_s,F_s)(psi,t), b, w, profiles; constraints C1..C4 plus the
+tower d_s^k(Raychaudhuri). Unknown jets at weight n: 5n+7; equations 5n-4+(n-1)(n-2)/2. Equations overtake
+unknowns only at n ~ 6-7, i.e. ~5 s-derivatives of Raychaudhuri. Consistent with the report (N=12 needed).
+A closed-form compatibility condition by brute force is out of reach by hand; needs machine algebra or an idea.
 
 ## Dead ends
-(none yet)
+- Cheap integral identities: all reduce to int d_s(...) = 0 (no sign-definite term found).
+- Linear rigidity at a seed does NOT imply nonlinear local rigidity by semicontinuity alone (junk directions:
+  rank of the high-order block can jump at non-symmetric backgrounds). Written down so nobody claims it.
 
 ## Next steps
-see Plan.
+1. Referee the lemmas/claims listed by the orchestrator (C1, C2, C3, C4).
+2. Exact (rational / modular) rank certification of infinitesimal rigidity at a rational Solov'ev seed.
+3. Probe the nonlinear jet variety in the (E,F) formulation with E_s(0) != 0 imposed (far from symmetry).
+4. Sub-branches: C = 0 (field lines geodesic), E_s = 0 (u intrinsic isometry of flux surfaces).
