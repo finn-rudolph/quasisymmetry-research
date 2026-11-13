@@ -449,3 +449,18 @@ iff c1 != 0.  On tubes with closed cross-sections tau is multivalued, so c1 C0 =
 isodynamic through second order there; c1 != 0 is possible only on a local piece (open cross-section).  Whether the
 2D equation has solutions with c1 != 0 and sigma not a rank-one quadratic was not decided: a well-posed small problem
 (overdetermined: orders 2 and 3 in sigma) for symbolic prolongation in two variables.
+
+## R36. Monge-Ampere form of the second-order source (hand derivation + exact sympy, check_S2.py)
+In R35:  S2[sigma] = -2 f^2 det Hess(sigma)  identically (sympy, general f(x,y), sigma(x,y)).  So for a deformation of
+the theta-pinch B0 = f e_z with first-order field B1 = (f grad(sigma) x e_z, -z {f,sigma} + e):
+    d_z^2 P2 + f^2 div_perp( f^-2 grad_perp P2 ) = -2 f^2 det Hess(sigma).
+Check on the screw pinch: sigma = -kappa r^2/2, f = f(r): P2' = -kappa^2 r f^2, both sides = -2 kappa^2 f^2.
+Consequences: (i) the field lines stay straight (P = const) through second order iff sigma is developable, in agreement
+with the exact criterion det(1 + z grad s) = 1; (ii) second-order QS at finite C != 0 on closed cross-sections,
+generic f: P2 = G0(f), i.e. sigma must satisfy the pair  Laplace sigma = H(f),  det Hess sigma = -(1/2) div(gamma(f)
+grad f): both eigenvalue functions of Hess(sigma) prescribed by one-variable functions of f, an overdetermined problem
+whose known solutions are the shears (det Hess = 0, gamma = 0, H const); and in every case the deformation is still
+isodynamic at second order (beta_2 = 2 P2 is a flux function).  (iii) Helical twist of a non-circular theta-pinch
+(sigma = -kappa r^2/2) violates (ii): the helical family is not in the finite-C sector (C -> infinity at the pinch).
+Evidence: (i) and the equation: proved (hand + symbolic); (ii): "generic f" is used for the list of u0-invariant
+solutions, not proved.
