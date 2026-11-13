@@ -478,3 +478,15 @@ solutions, not proved.
  4. Make R21/R27/R33 exact (mod p): needs a mod-p version of the Cartesian jet system (serp.py has the series algebra).
  5. Regular axis: P2's 4th-order near-axis count is the natural place for a global statement; Theorem A cannot see
     the axis (adapted coordinates are singular there, and the blow-up limit at the axis is isodynamic, i.e. in Z).
+  (R27 addendum) sheared pinch, C0 = 0.3, N = 8: k = 0.2 and 0.05 give the same d_QS = 7,10,14,19,25 and functional 1e-11; singular-value gap 4e-7 and 1e-7 (2.6e-5 at k = 0.8): rigidity degenerates smoothly as k -> 0.
+  (R34 addendum) Dimension check: on K-jets, e(x,y) gives (K+1)(K+2)/2; sigma with Laplace sigma = H(f) gives 2(K+1) (harmonic polynomials of degree 1..K+1) + K (H = 1, f, .., f^(K-1)) = 3K + 2: exactly the measured d_QS = (K+1)(K+2)/2 + 3K + 2 for C0 != 0, and +1 (dP = c1 z) for C0 = 0. Hand analysis and float jets agree for K = 1..7.
+
+## R37. mixed_probe.py: LM from a twisted z-symmetric start (float64) -- N = 8 is spurious, N = 10 running
+Start: exact z-symmetric QS equilibrium (in-plane amplitude eps = .3, C0 = 3.8) pushed forward by the twist
+(x,Y,Z) -> (x, R_{kx}(Y,Z)), k = .3: div B = 0 exactly, |F| = .29, Killing defect 2.7e-2, not isodynamic (0.6 -> 0.2).
+N = 8, free minimum-norm LM, chunks of 200 its: |F| = 7.5e-8, 5.5e-8, 4.0e-8, 2.9e-8, 1.9e-8, 1.1e-8 while the Killing
+defect only goes 2.8e-2 -> 2.4e-2 and the isodynamic defect stays 0.20: the residual heads to zero at a finite
+distance from symmetry, i.e. the degree-8 truncated system has a non-symmetric, non-isodynamic solution jet here.
+This is the expected truncation artefact (Theorem A: obstruction only at ~10-jet of B; C2/C5 saw the same at N <= 8).
+Decisive only at N >= 10: first N = 10 run stalled at 2.1e-7 after 70 its (defect 2.8e-2); long run in
+mixed_probe_N10_long.txt (resume: last argument = swarm/P1/mixed_N10.npy).

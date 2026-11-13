@@ -39,7 +39,10 @@ F0 = float(np.linalg.norm(np.asarray(S.F_qs(jnp.asarray(ys)))))
 divB = float(jnp.linalg.norm(A.div(B)[:S.ne]))
 print(f"N={N} eps={eps} k={k}: start |F|={F0:.2e} (div B {divB:.0e}), Killing defect K=3,5,{N-3}: {kd(ys)}, isodyn {isodynamic_defect(S, ys, 4):.1e}")
 t0 = time.time()
-y, hist = lm_solve(S, ys, iters=iters)
+if len(sys.argv) > 6:                      # resume from a saved jet
+    y = np.load(sys.argv[6]); hist = [float(np.linalg.norm(np.asarray(S.F_qs(jnp.asarray(y)))))]
+else:
+    y, hist = lm_solve(S, ys, iters=iters)
 low = S.degy <= 3
 print(f"   LM {len(hist)-1} its ({time.time()-t0:.0f} s): |F| -> {hist[-1]:.2e}; Killing defect: {kd(y)}; isodyn {isodynamic_defect(S, y, 4):.1e}; "
       f"moved(3-jet) {np.linalg.norm((y - ys)[low]):.2e}; last |F|: " + " ".join(f"{h:.1e}" for h in hist[-4:]))
@@ -48,4 +51,4 @@ if len(sys.argv) > 5:
     for c in range(int(sys.argv[5])):
         y, hist = lm_solve(S, y, iters=iters, lam=1e-6)
         print(f"   chunk {c+1}: |F| {hist[-1]:.3e}; Killing defect {kd(y)}; isodyn {isodynamic_defect(S, y, 4):.2e}; moved(3-jet) {np.linalg.norm((y - ys)[low]):.3e}", flush=True)
-    np.save(f"swarm/P1/mixed_N{N}.npy", y)
+        np.save(f"swarm/P1/mixed_N{N}.npy", y)
