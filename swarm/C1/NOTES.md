@@ -1,5 +1,52 @@
 # C1 notes (zero-field axis, closed poloidal field lines)
 
+## Final summary (11-12 23:55, lane closed: negative)
+
+No candidate. The zero-field-axis lane is excluded for analytic fields; what follows is the list of results.
+
+| # | Result | Evidence | File |
+|---|---|---|---|
+| R1 | Resonant QS with closed lines is isodynamic: MHS, p' != 0, all lines closed, B constant on each line => B^2 = I(psi)/T(psi), I = oint B.dl, T = oint dl/B = -dI/dp. (C3 proved the same independently.) | proved by hand (item 1 below) | NOTES.md item 1 |
+| R2 | With all lines closed and the symmetry transverse to B the QS notions split: (W) symmetry-field triple = triple product = "same B profile on every loop" (C, D only constant along lines); (B) Boozer form = (W) + C = C(p); (S) one-system = (B) + D = D(p). | by hand | zero_axis_rigidity.md sec. 0 |
+| R3 | Example of (W) only: Salat-Kaiser straight ellipses with constant eccentricity and arbitrary twist alpha(z): exact, no continuous Euclidean symmetry, B varies on surfaces, C = -2 alpha'(p0-p), D = 2 alpha'. Periodic cylinder, NOT a torus, NOT Boozer-QS. | symbolic identity (with a control case) | sk_weak_qs.py |
+| R4 | Zero-field-axis lemma (below). | symbolic + by hand | zero_axis_rigidity.md, nae.py, run3.py, run4sym.txt, run4_r5.txt, run_circ.py |
+| R5 | Kernel lemma: the order-n operator A_n is injective for every n >= 2 and every eccentricity a != 1 (a = 1: kernel = theta-shift, removed by the gauge). | proved by hand | zero_axis_rigidity.md sec. 4 |
+| R6 | Degenerate axis (B = O(r^m), m >= 2): m odd, leading cross-section circular; QS forces constant curvature, Boozer form constant torsion. | CLAIM: leading order by hand; first order symbolic in a local axisymmetric model whose validity for a general axis is assumed | NOTES.md item 7, degenerate_axis_check.py |
+| R7 | No flat (W)-deformations of an axisymmetric purely poloidal solution at the LINEAR level. | heuristic, by hand, not checked | NOTES.md item 9 |
+| R8 | Regular axis, closed toroidal lines, transverse symmetry: (B) dead at first order (kappa = 0); (W) survives first order with curvature ~ dB0/dl. | by hand, not checked by code | NOTES.md item 10 |
+
+Zero-field-axis lemma (R4), exact hypotheses and status.
+- Hypotheses: MHS equilibrium near a closed curve Gamma; B = 0 on Gamma with injective normal derivative
+  (nondegenerate elliptic axis, p has a nondegenerate transversal maximum); nested pressure tori; all field lines
+  closed poloidal loops; quasisymmetry in the WEAKEST sense (W) (hence also (B), (S)); curvature of Gamma not
+  identically zero.
+- Conclusions: (i) C^6 suffices: Gamma is a round circle and the cross-section ellipse is fixed in its frame.
+  (ii) smooth: every Taylor jet of (B,p) on Gamma is axisymmetric. (iii) analytic: (B,p) is axisymmetric.
+- What is exact: orders 2, 3 symbolic for all eccentricities; order 4 symbolic in a = A1/A2 for a != 1 with
+  a^2 = 5 rerun separately (a^2 = 1/5 follows by exchanging the two axes of the ellipse, not rerun); a = 1 symbolic.
+  Kernel lemma by hand. Bookkeeping cross-checked (check_series.py; order4_post.py for five numeric ellipses;
+  m = 1 of degenerate_axis_check.py reproduces E3c1 = -K1/2 from the Grad-Shafranov equation).
+- What is quoted, not re-proved: existence of the closed-line coordinates as a formal power series in
+  (r cos theta, r sin theta) (Poincare-Dulac normal form about a curve of zeros with linear part (0, +-i omega)).
+- Posted as LEMMA; a referee should treat it as "computer-algebra proof with one quoted normal-form step".
+  For (B)/(S) and lines not closed (B.t = O(r^2), ergodic surfaces) the conclusion follows already at order 2 by
+  the same equations (by hand, code check abandoned) and is C2's lemma (swarm/C2/proof_axis_rigidity.md).
+
+Open, and the first step for someone resuming.
+1. Smooth non-analytic zero-field axis: flat deviations from axisymmetry are not excluded. First step: show the
+   nonlinear (W) system is of finite type in r (item 9 does the linearisation by hand); or, off the axis where
+   C != 0, apply P1's Theorem A.
+2. Zero shear without a zero-field axis (all lines closed, D or C varying from line to line; shell or regular
+   axis): handed to C3; my first-order statement is R8.
+3. Can the cylinder examples (R3 and twisted stacks of homogeneous planar Euler flows) close into a torus?
+   Not with a nondegenerate zero-field axis (order-4 obstruction is local, C^6). Open only for a degenerate axis
+   beyond first order (R6) and for shells whose axis is not in the domain. First step: Eulerian series about a
+   degenerate circular axis (the closed-line coordinates are not power series there).
+
+Reusable: nae.py (order-by-order solver in closed-line coordinates, exact), run4.py A1 A2 (numeric ellipse, 8 s).
+
+---
+
 Status (11-12 23:50): near-axis expansion done to order 4: generic elliptical zero-field axis + weak QS forces
 circular axis and axisymmetric series. Checking loopholes (circular cross-section, resonances).
 
