@@ -199,3 +199,33 @@ C2 step 1, P1 Theorem A (accepted; logic and Lemma S checked by hand, rigid_rank
   smallest non-structural singular value falls like n^-4..-5 (P_5: 4.8e-3, 1.8e-5, 2.1e-8 at n = 2, 8, 32;
   largest 11, 30, 110): the truncated system is a high-index DAE in phi, badly conditioned at high toroidal
   modes. This, not the physics, is why the LM runs crawl at nf = 7, 9.
+
+## 12:45 status of the fourth-order (P_5) runs (machine was suspended 08:25-12:34; jobs survived)
+- All runs start from the first instance's third-order near-solution (`sol_c_N4_nf5.pkl`, F_4 = 1.25e-6,
+  eps = 0.05, nfp 2), padded to P_5. Not converged; values so far:
+    nf=3, p'(0) free   (`obs5_N5_nf3.txt`, gn_solve):  0.89 -> 4.6e-3 (25 its) -> 5.5e-4 (175 its), still falling
+                        15 % per 25 its; constants drift far: iota0 0.25 -> 0.149, p'(0) 0.149 -> 0.059,
+                        nonax 0.69 -> 1.19. Count at nf=3 is borderline (not overdetermined); killed by timeout.
+    nf=5, p'(0) frozen (`obs6_N5_nf5.txt`, gn loop):   8.6e-3, 5.1e-3, 4.1e-3 after 25, 50, 75 its (running)
+    nf=4, p'(0) frozen (`obs7_N5_nf4.txt`, scipy trf): 1.7e-3 after 40 evaluations (running)
+  For comparison the third-order residual at the starting point is 1e-6: the third-order near-solution does
+  NOT continue to fourth order in its neighbourhood (first Gauss-Newton steps leave the residual at 5e-3 and
+  the minimiser then travels). Whether the minimiser finds another point with small residual (as happened at
+  third order after 260 iterations) is OPEN; these runs need ~2 h more CPU each.
+- `obs7.py` = same problem with scipy least_squares (trf, x_scale='jac'); somewhat better per step.
+- Queued behind the nf=5 job: eps 0.1 and 0.025 (`obs6_N5_nf5_f2.txt`, `obs6_N5_nf5_f05.txt`) and nf=7
+  (`obs6_N5_nf7.txt`). They may have been lost in the suspend; restart by hand if the files stay empty.
+- DECISION RULE for fourth order (replaces the first instance's rule): the count says a floor must show at
+  nf >= 4. If F_5 at nf = 4, 5, 7 converges to a common positive value F*, and F*(eps) scales like a power of
+  eps (runs with f = 0.5, 2), fourth-order quasisymmetry is obstructed on this branch. If instead F_5 keeps
+  falling like e^(-c nf) at nf = 5, 7, 9, there is a genuine fourth-order solution family and the claim of
+  overdetermination (cokernel 4 functions) is contradicted non-linearly: that would be the real news.
+- Not done: Lemma E for trigonometric degree K >= 2. Top-mode analysis (by hand, not written up as a proof):
+  if the top coefficient a = c_K has a_t != 0 and a.a != 0 then, after a rigid motion, a = A(psi,t)(e_x+i e_y)
+  + beta(psi) e_z with constant frame; then W = x_1 - i x_2 has frequencies -(K-1)..K with W_K = 2A,
+  W_-(K-1) = gamma(psi) = gamma_0 beta^((K-1)/K), h_(K-1) = -((K-1) conj(gamma)/(K beta)) A + eta(psi).
+  The descent to lower modes branches into many cases (beta = 0, a_t = 0); no slick argument found.
+- Idea not completed (near-axis analogue of P1's Theorem A): for a solution z(phi) of P_N, v = d_phi z solves
+  the linearisation at z with unchanged constants; where the linearisation has only the dangling kernel, z
+  is axisymmetric in x_0..x_(N-1). Obstacle: the operator is a high-index DAE (singular values ~ n^-5), so
+  injectivity is not an open condition in any obvious norm; true at fixed Fourier truncation only.

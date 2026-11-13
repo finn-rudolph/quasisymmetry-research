@@ -1,0 +1,1 @@
+sol_f_N5_nf4.pkl N5 nf4 f1 nfev 40: F 1.742e-03 (15294s) eps 0.0500 kvar 0.105 iota 0.2553 eta -0.701 pp0 0.143 nonax 0.67 | by order 3e-04 5e-04 9e-04 1e-03 8e-04 6e-04

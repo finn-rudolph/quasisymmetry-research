@@ -4,3 +4,6 @@ sol_d_N5_nf3.pkl N5 nf3 f1 r2: F 3.130e-03 -> 1.978e-03 (25 its, 354s) eps 0.050
 sol_d_N5_nf3.pkl N5 nf3 f1 r3: F 1.978e-03 -> 1.273e-03 (25 its, 296s) eps 0.0500 kvar 0.105 iota 0.1643 eta -0.645 pp0 0.063 nonax 1.09 | low 1.3e-03 top E11e-04 E22e-04 E38e-05 E48e-05 E55e-07
 sol_d_N5_nf3.pkl N5 nf3 f1 r4: F 1.273e-03 -> 1.014e-03 (25 its, 173s) eps 0.0500 kvar 0.105 iota 0.1618 eta -0.641 pp0 0.063 nonax 1.13 | low 9.9e-04 top E11e-04 E22e-04 E38e-05 E47e-05 E51e-07
 sol_d_N5_nf3.pkl N5 nf3 f1 r5: F 1.014e-03 -> 6.544e-04 (25 its, 207s) eps 0.0500 kvar 0.105 iota 0.1544 eta -0.631 pp0 0.061 nonax 1.18 | low 6.1e-04 top E12e-04 E22e-04 E39e-05 E47e-05 E51e-06
+sol_d_N5_nf3.pkl N5 nf3 f1 r6: F 6.544e-04 -> 5.472e-04 (25 its, 125s) eps 0.0500 kvar 0.105 iota 0.1492 eta -0.625 pp0 0.059 nonax 1.19 | low 4.9e-04 top E12e-04 E22e-04 E39e-05 E45e-05 E51e-07
+[sw] stopped after 1700s (prefix the command with SW_TIMEOUT=<seconds> for a longer limit)
+[sw] 246 min since your last sync: update swarm/P2/NOTES.md, then run  swarm/sw sync P2 <TAG> "..."
