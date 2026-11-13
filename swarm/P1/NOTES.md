@@ -233,3 +233,21 @@ cylinder). Independent sympy (ref_theoremB.py, not using C3's pickle): compatibi
 W_s = 0 determines x_ss (denominator 4y^2) and then D_s v = 0, (ln kappa)_T = -v x, y_T = -v y_s (travelling wave).
 Remaining gaps (smooth non-analytic only, partly flagged by C3): lines with y = tau - Omega/2 == 0 or kappa_s == 0
 on a sub-interval only; accumulating interfaces between leaf types A/B. H3 is automatic for closed lines.
+
+## R18. Referee: C6 Lemma 2, 2b (lemma2_branchA.md) and Lemma 3a (lemma3_branchB.md): ACCEPTED
+- Re-derived by hand the second fundamental form (l, m, n) of the flux surfaces from the normal form; Lemma 2 steps
+  0-4 (Fourier argument in s on the torus, both cases C != 0 and C == 0) and Lemma 2b (local, J.B = 0: coefficient 3/4
+  of d_s(alpha_t^2) re-derived; straight-line sub-case with parallel surfaces, d^6 and d^3 coefficients) checked line by
+  line. Reran branchA_linear.py: identities (A1), (A2) and the two C = 0 identities hold (exact symbolic).
+- Lemma 3a: Bezout argument checked; reran branchB_C0_show.py: R (conic in (U, g=U_t/U), leading coefficients
+  2ab^2n, 6a^3b^3n: ellipse) and R' (U^2 g term 16a^2b^4n, no g^3, no U^3) are as stated. Not re-derived by me: the
+  five single-surface equations themselves (C6 checks them against the 3D Riemann tensor in branchB_surface.py).
+- Net: a non-symmetric solution needs U_s != 0 (on tori for C != 0; locally for J.B = 0), and for J.B = 0 also
+  alpha_s != 0.
+
+## R19. Class (b) probe at the sheared theta-pinch (pinch_deform.py, float64) -- in progress
+Seed: the report's sheared theta-pinch (exact, isodynamic, non-symmetric, Killing defect 8e-2). Linearised full QS
+system at the seed (N=6, C0=0): a first-order deformation with B.grad b != 0 exists (non-isodynamic functional has one
+non-zero singular value on the kernel). Nonlinear: freeze the 1-jet of (B,psi) with B.grad b = 2 d2 b at x0, LM on the
+rest. N=6: converges quadratically (spurious, expected). N=8: crawls (d2=.05: 1.5e-7 after 200 its; d2=.1: 1.9e-8
+after 400 its), Killing defect stays 9e-2. Undecided; N=10 and a better solver needed.
