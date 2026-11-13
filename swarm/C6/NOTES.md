@@ -111,3 +111,23 @@ For C ≠ 0 the analogous Q needs elimination of β_ψ between the tt and st evo
   (P1 has exact local rigidity near generic Solov'ev seeds).
 - Untouched ideas: Branch B (β_s = 0 ⟺ [u, ∇ψ/|∇ψ|²] = 0); local Branch A for C ≠ 0; 2D analysis of the
   J·B = 0 surface system above; s-averaged metric ḡ (u Killing for ḡ, det ḡ ≥ 1) as a source of inequalities.
+
+# ===== Second C6 instance (started 23:25) =====
+Plan: (1) Branch B (shift s-independent, [u, N] = 0 with N = ∇ψ/|∇ψ|²; for C ≠ 0, b_t ≠ 0 equivalent to n_s = 0,
+normal curvature of field lines u-invariant): one unknown U(ψ,s,t), profile functions α, β, b of (ψ,t), C(ψ).
+Metric g = dψ²/Δ + U θu² + 2C θu θB + b θB², θu = ds + α dψ, θB = dt + β dψ, Δ = Ub − C².
+(2) explicit hidden constraint Q₁ for C ≠ 0. (3) global inequalities.
+
+## R7 (23:50) — Branch B, single-surface form; Lemma 3 (C = 0 part) proved
+- Frame (N,u,B), N = ∇ψ/|∇ψ|²: Branch B ⟺ [u,N] = 0; [B,N] = −a u − c B with a = α_t, c = β_t (u-invariant).
+  On one surface: I = U ds² + 2C ds dt + b dt², II = (√Δ/2)(l,m,n), l = −N(U), m = aU + cC − C', n = P + aC + cb.
+  Five equations for (U,l): Gauss, Cod_a, Cod_b, E_tt, E_st (evolution L_N II = DD N₀ − N₀ II h⁻¹ II); profile
+  functions of t: a,b,c,a1 = N(a),c1 = N(c); constants C,C',C'',P,P'. `branchB_surface.py` (validated: each
+  equation = ±(√Δ)^k × Riemann component of the 3D metric, exact rational data, 30 digits).
+- C = 0 (J·B = 0, α_s = 0), `branchB_C0.py`, `branchB_C0_show.py` (symbolic):
+  (i) n U_s = 2(aU²)_t; (ii) U_tt = U_t²/U + (b_t/b)U_t + a²bU³ + κU² + ωU;
+  E_st ⇒ R: 2ab²n g² + A₁ g + 6a³b³n U² + A₄₃U + A₄₂ = 0 (g = U_t/U); Cod_b ⇒ R': cubic with U²g-coefficient 16a²b⁴n.
+  If U_s ≠ 0 at some t then (U,g) takes infinitely many values on V(R)∩V(R'), so R, R' share a component; R is a
+  real ellipse-type conic (A₂A₄₄ = 12a⁴b⁵n² > 0), irreducible or two complex lines g = ±i√(3b)|a|U + μ; R ∤ R'
+  (R' has U²g, no g³, no U³). Either way U takes one value: U_s = 0. (a = 0 ⇒ U_s = 0 by (i); n ≡ 0 excluded as
+  in Lemma 2b.) Then Lemma 2b ⇒ Killing. LOCAL.
