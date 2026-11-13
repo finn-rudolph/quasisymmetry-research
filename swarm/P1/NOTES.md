@@ -359,3 +359,13 @@ exactly one dimension for every K).  Not done: second-order (tangent cone) analy
 decide whether a mixed component (shear and in-plane field both non-zero, necessarily non-symmetric and non-isodynamic
 at second order) is attached there.  Away from k = 0 and away from in-plane field 0 such a component is excluded at
 first order by R21 and by Theorem A-type rigidity of translation-symmetric seeds (C4, not certified by P1).
+
+## R28. Referee: C1 zero_axis_rigidity.md (weakest QS, zero-field axis, closed poloidal lines): ACCEPTED at the
+## level "logic and hand parts verified, CAS output not rerun"
+Verified by hand: Section 0 (div B, (J x B)_zeta, (J x B)_rho in closed-line coordinates; lam = -2 pi p'/I', so lam
+is a flux function); the kernel lemma of Section 4 in full (P' = h (cos, a sin) using only cos^2 + sin^2 = 1; the
+formula for P; c1 = c2 = 0 by degree count against Delta; h' (sin, -a cos) = (n-1) h (cos, a sin) => h = 0); the
+deduction "all four pairs (a_i, b_i) = 0 => K1 = K2 = 0" and "periodic solution of an autonomous first-order ODE is
+constant"; the coefficients a_3, a_4, b_3, b_4 quoted in the note agree with run4sym.txt. Not verified: nae.py itself
+(order-2 and order-4 solvability conditions; the order-4 run takes 34 min) beyond C1's own check_series.py.
+C3's stacking lemma is the same argument as P2's Lemma R (R23) and was checked inline in R17 (step 6).
