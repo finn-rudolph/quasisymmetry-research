@@ -99,3 +99,18 @@ arithmetic mod p); (b) linearised Ricci operator from ricci_kk.pkl; (c) rank of 
   normalised label) at some point is close to that of seed A/C/D has d_s(E,F) = 0 near that point: u Killing.
   Openness needs the symbol rank to be locally constant: dim g_N <= 5 nearby by semicontinuity, >= 5 by the
   structural computation (to be double-checked at random principal data).
+
+## R9. Theorem A written (theoremA.md) (23:35)
+Lemma S (symbol kernel has dim >= 5 for every jet, by hand; = 5 at random data, symbol_kernel.py) closes the
+openness gap. test_matrix.py verifies the matrix builder. Theorem A: nonlinear local rigidity near Solov'ev
+seeds A, C, D; generic axisymmetric equilibria by Zariski-openness; explicit necessary condition for any
+non-symmetric solution with C != 0 (rank M_6(J) deficient at every point).
+
+## R10. Branch C == 0, D != 0 is symmetry-free (hand proof)
+If (B,p) is invariant under a Killing field xi and |B| is not constant on surfaces, then xi is tangent to the
+surfaces and xi.grad|B| = 0, so xi = k u, and curl(B x xi) = 0 gives k = k(p); then L_u B^flat = (k'/k) C dp.
+With C == 0 this forces C' - D = -D = 0. Hence: a QS equilibrium with u.B == 0 and J.B = -D(p) B^2, D != 0,
+non-isodynamic, has NO Euclidean symmetry. Either this branch is empty (a lemma to prove) or it contains the
+answer. Boozer meaning of C = 0: N I + M G = 0 (e.g. quasi-poloidal with zero net toroidal current).
+Normal form there: beta = (w + lam s) dpsi + b dt, lam = -D: explicit s, Theorem A does not apply.
+TODO: test formal solvability of this branch (nonlinear jet solve).
