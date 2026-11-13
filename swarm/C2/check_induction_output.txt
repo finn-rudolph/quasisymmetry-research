@@ -73,3 +73,25 @@ n=4: delta_n perp = (0, 0);  free parameters: [dP4]
          -2/3 | 0
          0 | 5*(bP0 - bP2)
          -1/3 | 5*bP1/2
+n=6: delta_n perp = (0, 0);  free parameters: [dP6]
+      delta_n,phi / (c P^3) = 8   (constant => delta_n = c P^m e_phi)
+      rank 24 of (31, 24), 7 left null vectors, 7 nontrivial solvability conditions:
+      coefficient matrix [coef of c', coef of c] rows:
+         -8/3 | -168*bP1/5
+         0 | 12*(9*bP0 - 28*bP2)/5
+         -4 | -102*bP1/5
+         0 | 24*(4*bP0 - 13*bP2)/5
+         -2 | 12*bP1/5
+         0 | 3*(7*bP0 - 24*bP2)/5
+         -1/3 | 21*bP1/10
+n=6: delta_n perp = (0, 0);  free parameters: [dP6]
+      delta_n,phi / (c P^3) = 8   (constant => delta_n = c P^m e_phi)
+      rank 24 of (31, 24), 7 left null vectors, 7 nontrivial solvability conditions:
+      coefficient matrix [coef of c', coef of c] rows:
+         -1/3 | -21*bP1/5
+         0 | 42*(bP0 - bP2)/5
+         -1 | -21*bP1/5
+         0 | 84*(bP0 - bP2)/5
+         -1 | 21*bP1/5
+         0 | 42*(bP0 - bP2)/5
+         -1/3 | 21*bP1/5

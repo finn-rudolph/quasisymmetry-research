@@ -133,6 +133,17 @@ Also: regular axis impossible for J.B = 0 (appendix of the proof file).
   has its basic data fixed by finitely many constants per surface: non-symmetric J.B=0 equilibria, if any,
   form a thin "exceptional" family (no free function of 2 variables), invisible to random jet searches.
   Deciding existence needs the explicit K_2.. (differential elimination) -- NOT done.
+- Cleanest form of the single-surface system (unknowns U, xi; eta = 1):
+    (I)   2 Lambda U U_s = d_l (beta U^4 xi_l)
+    (II)  beta Lambda U^2 xi_s = X0[U] + beta^2 U^4 xi_l^2          (X0 has U_ll)
+    (III) 2 beta U U_s xi_l - (beta U^2)_l xi_s = - R0(U, U_l, M = beta U^4 xi_l; l) / (Lambda U^4)
+  (III) is FIRST order (R0 is quadratic in U_l and in xi_l). Consequences: planar B-lines (M = 0) => U_s = 0;
+  U_s = 0 iff U^2 * torsion is constant along each B-line. `check_induction.py` also run for n = 6
+  (aligned and circular): again c' = 0.
+- Hand check of R0 (and so of the chain R5 -> (II) -> (III)) in the translation-symmetric case U = 1,
+  M = 0: X = 0 gives beta*Lt = Lambda^2 + b'^2 - b''; substituting, all 14 terms of R0 cancel identically.
+- Torus identities tried, none decisive: int int G(beta U^2, xi) R0/(Lambda U^4) ds dl = 0 for all G is
+  only the degree-zero statement for the map (beta U^2, xi): T^2 -> R^2; <X0[U]/U^2>_s = -beta^2 <U^2 xi_l^2>_s.
 - Homothetic (spiral) symmetry cannot give a counterexample: B perp zeta with B^flat = f pi^*beta has
   J.B = 0 automatically for ANY zeta with 2D orbit space, but for zeta = rotation + dilation force balance
   gives zeta(p) = -+ w B^2, hence p = const * B^2: isodynamic (by hand).
