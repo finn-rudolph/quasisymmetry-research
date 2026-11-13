@@ -1,6 +1,6 @@
 # C7 NOTES (vacuum and force-free fields)
 
-Status: round 5. Items 1, 3, 6 done; item 2/4 (harmonic-morphism class) being verified. Item 3 DONE (LEMMA, `resonant_vacuum_lemma.md`, certificate `ph_proof.py` ALL PASS). (old status: round 3.) Item 1 done for reference members (not QS). Item 3 (resonant vacuum classification) in
+Status: round 6 (after 2nd restart, 23:25). Items 1, 2, 3, 6 done. Next: item 4 (Whittaker / separable, psi unknown), item 5 (force-free superpositions). Item 3 DONE (LEMMA, `resonant_vacuum_lemma.md`, certificate `ph_proof.py` ALL PASS). (old status: round 3.) Item 1 done for reference members (not QS). Item 3 (resonant vacuum classification) in
 progress by moving-frame prolongation (`ph_frame.py`), going well. Parameter scan of item 1 running.
 
 ## Done
@@ -67,7 +67,7 @@ Any formal family chi = phi + sum eps^j chi_j with nested surfaces psi -> psi0(R
 rigid motion to all orders: leading non-rigid term chi_n must satisfy d_phi^2 chi_n = R d_R chi_n (because iota ~
 eps^{2n}), and with Laplace only m=+-1, (a+bZ)cos(phi-phi0)/R survive. First order = Plunk-Helander 2018.
 
-### Item 2/4: harmonic-morphism (Weierstrass) vacuum class (round 4) -- by hand, to be verified numerically
+### Item 2/4: harmonic-morphism (Weierstrass) vacuum class -- LEMMA, `harmonic_morphism_class.md`, `hm_class.py` PASS
 Class: zeta(x) defined by N(zeta).x = g(zeta), N = (1-zeta^2, i(1+zeta^2), 2 zeta) (Baird-Wood; fibres are straight
 lines with direction n(zeta)); chi = Im F(zeta) is harmonic for any holomorphic F, g. Lopez = F = log zeta,
 g = c2 z^2 + c3 z^3 + c4 z^4. Derived:
@@ -79,7 +79,8 @@ g = c2 z^2 + c3 z^3 + c4 z^4. Derived:
   => a(u,chi) (the conformal factor of the round sphere in the coordinate F = u + i chi) must be
   a0(u) h(chi - chi1(u)); Liouville equation + periodicity => h const => F = log zeta up to rotation; then
   A_n = 0 (n != 0) and c^2 independent of phi => g = real translation => B = grad(phi).
-TODO: numerical check of the B^-2 formula (`hm_class.py`), write `harmonic_morphism_class.md`.
+DONE: formulas verified to 1e-40 (5 random Laurent polynomials g), algebra of the last step exact; proof written.
+Covers every (F, g) incl. Lopez configurations A-D; handles C1's caveat (per-line profile shifts, any psi(lambda,beta)).
 
 ## Dead ends
 - sympy symbolic differentiation of the Sengupta fields: too slow (>10 min); use JAX.
