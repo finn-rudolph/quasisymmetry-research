@@ -183,3 +183,13 @@ B-lines, they are geodesics; = Uα_t/2), profile functions of l: λ = n/(2√b) 
 - State: general J·B = 0 branch OPEN. Proved sub-branches: U_s = 0 (Lemma 2b), α_s = 0 (Lemma 3a), planar lines
   (C2), b_l = 0 (C3). Next step for a successor with a real CAS (Maple/Singular, differential elimination):
   rank the system {(I),(II'),K₀} ∪ {N-constraint} with unknown profile; or prove K₁ ∧ K₂ ∧ N-constraint ⇒ R_s = 0.
+
+## R10 (08:15) — Lemma 3b: Branch B dead for C ≠ 0 in the main case (a n C b_t ≠ 0), local, proved
+`lemma3_branchB.md` (second half). Idea: hypothetical orbit curve Γ at fixed (ψ,t) must have a branch at U = ∞;
+Newton polygon of T (symbolic vertex coefficients) allows only U_t ~ c*U³ or U_t² ~ −3a²bU⁴; contact conditions
+(U_st = G'S from the s-flow, U_tt = G_UG + G_t from t) inserted in e_st (p = 3) resp. cod_b (p = 2) give nonzero
+top weighted forms −14a³b⁷n/(C b_t) and 8ab³b_t c²: contradiction. Scripts `branchB_branches.py`,
+`branchB_branches2.py` (exact). Open sub-cases: a ≡ 0 (`branchB_a0.py`: branches p = 2 and 3/2, more genericity
+conditions), n ≡ 0. The same "branch at infinity + contact condition" method is the cheap way to treat
+overdetermined first-order relation systems here; for the general J·B = 0 branch it fails at leading order
+because the frozen system has travelling waves (R9).
