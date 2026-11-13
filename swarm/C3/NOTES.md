@@ -106,7 +106,13 @@ Isodynamic (w = 1):  G - 2 Omega tau - Omega_T s/2 = c(T) on every line.
    current; non-uniform current and shear). So there are exactly 2 extra first-order isodynamic deformations
    that are not symmetric. Not identified. Consistent with Theorem B only if they have Omega_T != 0 (the open
    local branch, item 6) or are obstructed at second order. They cannot survive on complete lines.
-   OPEN, parked (low priority after the 23:25 pivot).
+   UPDATE 00:30 (`iso_screw_extra.py`, iso_screw_extra_N8.txt): G := (curl t).grad(t.curl t) (zero iff Omega is
+   constant on the leaves, i.e. branch I). dG restricted to the kernel of the linearised isodynamic system has
+   rank exactly 2 (singular values 0.57, 0.31, then 1e-11). So the 2 extra deformations are exactly the
+   directions that switch on Omega_T, and every first-order isodynamic deformation with delta Omega_T = 0 is
+   symmetric: consistent with Theorem B / branch I at a non-vacuum seed, and branch II (Omega_T != 0, open
+   lines only) is non-empty at first order (2-dimensional). Whether it integrates to exact local non-symmetric
+   isodynamic equilibria with curved lines is OPEN (cannot exist on complete lines).
 
 ## Dead ends
 - Non-isodynamic resonant QS with grad p != 0 (solid torus or shell): dead (Lemma 1).
