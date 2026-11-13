@@ -369,3 +369,10 @@ deduction "all four pairs (a_i, b_i) = 0 => K1 = K2 = 0" and "periodic solution 
 constant"; the coefficients a_3, a_4, b_3, b_4 quoted in the note agree with run4sym.txt. Not verified: nae.py itself
 (order-2 and order-4 solvability conditions; the order-4 run takes 34 min) beyond C1's own check_series.py.
 C3's stacking lemma is the same argument as P2's Lemma R (R23) and was checked inline in R17 (step 6).
+
+## R29. Referee: C4 lemmas.md: L1, L2, L6, L7 ACCEPTED (re-derived line by line); D1/D4 accepted as sketches
+L1 (S B = (C'-D)/2 grad p), L2 (relabelling k = exp int (D-C')/C dp gives L_u~ B^flat = 0, dC~/dpsi = D,
+J = -(dp/dpsi) u~ - (dC~/dpsi) B), L6 (closed orbits: (CT)' = DT, also for C = 0), L7 (u = (C J + B x grad C)/(J.B),
+strict contact field of the Hamiltonian C): all identities checked. D1/D4 (leafwise Killing u and u = xi + w zeta are
+not toroidal): arguments correct where written out (same mechanism as P2 Lemma R / C3 stacking); the final case
+lists for non-compact leaves are stated, not proved in detail (not needed for tori).
