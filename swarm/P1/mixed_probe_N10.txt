@@ -1,0 +1,2 @@
+N=10 eps=0.3 k=0.3: start |F|=2.86e-01 (div B 2e-17), Killing defect K=3,5,7: 2.7e-02 2.7e-02 2.7e-02, isodyn 6.0e-01
+   LM 70 its (128 s): |F| -> 2.10e-07; Killing defect: 2.8e-02 2.9e-02 2.9e-02; isodyn 2.1e-01; moved(3-jet) 4.33e-02; last |F|: 2.2e-07 2.1e-07 2.1e-07 2.1e-07

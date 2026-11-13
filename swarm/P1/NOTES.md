@@ -399,3 +399,28 @@ leading power, a = a0(u) h(chi - chi1(u))); Section 3 (Liouville equation, the t
 the round sphere); Section 4 (P_n linear in beta for n != 0, a |A_n|^2 = K_n, degree count: c_{n+1} = c_{1-n} = 0 for
 |n| >= 2, n = 1: c_2 = -conj(c_0), g = N.x*). Not re-derived: E = g' - 2 conj(zeta) g/(1+|zeta|^2), d kappa, and the
 closed form of A_n (C7: mpmath 1e-40 and sympy). With this the referee backlog listed by the orchestrator is complete.
+
+## R33. Translation-symmetric seed (transl_seed.py, float64, N = 10)
+B = grad A x e_z + B_z(A) e_z, A = .5x^2 + .9y^2 + .15(x^3 - 3xy^2), B_z^2 = 1.3 + .8A (generic cross-section, C0 = 3.8,
+non-isodynamic): d_MHS = 11,23,39,59,83,111,143; d_QS = d_sym = 11,16,20,24,28,32,36 (K = 1..7), gap 3e-5 / 3e-16.
+So translation-symmetric QS equilibria are infinitesimally rigid like the axisymmetric and helical ones (4K+8).
+
+## R34. First-order QS deformations of a theta-pinch, by hand (explains the counts of R27 exactly)
+Seed B0 = f(x,y) e_z, p0 = P0 - f^2/2. Linearised MHS for dB = (b_perp, b_z), dP = dp + f b_z (total pressure):
+  f d_z b_perp = grad_perp dP,   div dB = 0,   d_z dp = b_perp.grad f,   hence
+  (*)  d_z^2 dP + f^2 div_perp( f^-2 grad_perp dP ) = 0     (elliptic; functions of two variables = d_MHS).
+Lagrangian variation of b on surfaces: beta_1 = db - b0'(psi) dpsi = 2 dP.  First-order QS (two-term form at an
+isodynamic seed): u0.grad dP = 0, u0 = (C0/f) e_z + e_z x grad f.  For generic f the only u0-invariant solutions of
+(*) are:  C0 != 0: dP = const;   C0 = 0: dP = c0 + c1 z  (the single extra, non-isodynamic deformation = uniform
+taper; this is the "+1").  With dP = const: b_perp = f grad(sigma) x e_z with sigma(x,y), b_z = -z {f,sigma} + e(x,y),
+and the parallel-current condition (J.B = -C(psi) - D(psi) b, first order) gives  f^2 Laplace(sigma) = h(f).
+So the kernel is {e(x,y)} + {sigma : Laplace sigma = H(f)}: one function of two variables and three of one variable
+(H and a harmonic function), as counted: (K+1)(K+2)/2 + 3K + 2.  Identified members: sigma linear = tilt;
+sigma = -k (n.x)^2/2 = shear (sheared pinch, exact); sigma = -kappa r^2/2 = helical twist.  All are isodynamic to first
+order and keep the lines straight to first order.  The symmetric non-isodynamic families (z-invariant, helical) reach
+the theta-pinch only with C -> infinity (u -> parallel to B), so they are not in this finite-C sector.
+OPEN (the precise form of the "mixed component" question): second order.  P2 solves (*) with a source quadratic in
+sigma, and QS requires u0.grad P2 = 0 for some profile C0(f).  A sigma with Laplace sigma = H(f), not a rank-one
+quadratic, for which this has a solution with grad P2 x grad f != 0 would give a second-order non-symmetric,
+non-isodynamic QS deformation.  Not computed.  (mixed_probe.py: LM from a twisted z-symmetric start at N=8 crawls at
+8e-8 with Killing defect 3e-2, i.e. undecided, like every N=8 run.)
