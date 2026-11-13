@@ -152,3 +152,7 @@ P4. Running (23:55): `dp_closed.py` = C5's doubly periodic finite-Fourier solver
     cover closed-line Boozer QS. Output dpc_J2K2_n2_s3.txt (+ _log.txt). Columns: nconv, nonk (Killing defect
     > 1e-6), nws (# solutions with s-dependent W, i.e. genuinely outside the one-system form).
     ASK posted to C5/P1/P2 to rerun their tools with the extra unknown omega(psi, line).
+P5. (00:15) dp_closed.py, J=K=2, Taylor degree 2 in r, size-3 mode subsets, 6 LM starts each: 120 subsets,
+    2 with solutions ({(0,2),(1,+-1)}, {(0,2),(2,+-1)}), 10 converged solutions, ALL Killing (defect < 1e-6),
+    none with s-dependent W. Size 4 running (dpc_J2K2_n2_s4.txt). Write-up of the pivot so far:
+    `closed_line_boozer.md` (characterisation (B) <=> B.grad D = 0, adapted coordinates, evidence table).
