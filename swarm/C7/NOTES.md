@@ -1,6 +1,6 @@
 # C7 NOTES (vacuum and force-free fields)
 
-Status: round 2. Item 1 done for reference members (not QS). Item 3 (resonant vacuum classification) in
+Status (after restart 22:20): round 3. Item 1 done for reference members (not QS). Item 3 (resonant vacuum classification) in
 progress by moving-frame prolongation (`ph_frame.py`), going well. Parameter scan of item 1 running.
 
 ## Done
@@ -16,7 +16,11 @@ progress by moving-frame prolongation (`ph_frame.py`), going well. Parameter sca
   normalised triple product Tnorm = (n x grad F).grad G/(|n||grad F||grad G|), F=|B|^2, G=B.grad F:
   rms 0.26-0.32 (paraboloidal reference, iota=1/sqrt5), 0.48 (ellipsoidal reference); Gardner eps=0.05, 0.1:
   0.17-0.26 (parab), 0.43 (ellip). div B ~1e-13, B.grad psi ~1e-13. => NOT quasisymmetric.
-- Scan over (m, m_g, u0, v0, delta, N=1,2, eps): see `vns_scan.txt` when finished.
+- Scan over (m, m_g, u0, v0, delta, N=1,2, eps in [-.25,.25]) finished (`vns_scan.txt`, `vns_scan.json`):
+  300 random members per (geometry, N, plain/Gardner): rms Tnorm min 0.10-0.22, median 0.33-0.36. Nelder-Mead
+  from the 4 best of each: minima 0.024-0.18, all at the edge of the parameter box (m -> 0.002 or
+  m_g -> 0.998/0.002, i.e. degenerate moduli); smallest 0.024 at ellip m_g=0.996 with Bvar 0.05 (near-symmetric,
+  spheroidal limit). No interior zero: the residual only falls towards degenerate limits.
 
 ### Item 3: resonant vacuum (B = grad chi, B.grad|B| = 0), in progress
 - Literature: such chi are "perfectly harmonic" (Hoppe-Tkachev arXiv:1708.05397: harmonic + infinity-harmonic
