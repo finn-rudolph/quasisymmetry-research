@@ -53,3 +53,21 @@ Now R3: general case (U_s ≠ 0): s-derivative of Gauss–Codazzi / full flatnes
   and the only real condition is "mean curvature of Σ_h constant along ψ-level curves (= u-lines)" plus one
   2-variable relation ∂_ψ[N² e^{2c(ψ) − 4∫HN dh}] = −2P N².
 - Local Branch A (non-periodic): not settled; brute force explodes.
+
+## R4 (22:55) — the s-evolution is a binormal-type flow with u-invariant coefficients (derived by hand)
+In the normalised label (W_s = 0): u is fixed by u·x_t = C, u·x_tt = 0 (u ⊥ ∇(p + b/2)), u·(x_ψ×x_t) = 1, and
+x_ψ·x_t = W, x_ψ·x_tt = W_t − b_ψ/2 = b_ψ/2 + P, x_t·x_tt = b_t/2 are profile functions. Hence, with
+n₀ := 2P + b_ψ − (W/b) b_t (profile function of (ψ,t)):
+
+    x_s = u = (2/(b n₀)) [ x_tt × x_t + C ( (b_ψ/2 + P) x_t − (b_t/2) x_ψ ) ].
+
+So a QS equilibrium is a family of curves t ↦ x(ψ,s,t) (the field lines) moving in "time" s by a binormal
+flow with coefficient depending only on (ψ,t), plus (for C ≠ 0) a drift along x_t and x_ψ with profile
+coefficients; T-periodic in s; symmetric solutions are the relative equilibria (rigid motions).
+Constraints to keep: |x_t|² = b (automatic, flow is inextensible), unit Jacobian (automatic),
+∂_s(x_ψ·x_t) = 0 (the one genuine extra condition: V_t + C' = 2 u·x_ψt).
+- C = 0: pure inhomogeneous binormal flow x_s = (2/(b n₀)) x_tt × x_t, |u| = 2κ√b/|n₀| (κ = field-line
+  curvature), geodesic torsion of the line = ±Uα_t/2, and Codazzi 2 is the da Rios curvature law
+  U_s = ∓(2/n₀)(U²α_t)_t. Lemma 2 for C = 0 reads: field-line curvature κ constant along u ⇒ symmetric.
+- b_t = 0 (C3's lane) gives the homogeneous LIA + tangential drift (Schief).
+- Sanity: u·x_t = C[(b_ψ+2P)b − b_t W]/(b n₀) = C. Lagrange identity gives the denominator.
