@@ -1,0 +1,7 @@
+N=8 amp=1.5 seed diag (kd, iso, par, |B|, |grad psi|): ([np.float64(6.824117755248328e-17), np.float64(1.6873763771050804e-16)], np.float64(9.027910829792011e-17), np.float64(0.4374876481591138), np.float64(0.41475036532835036), np.float64(0.5902925012612413))
+start 0: |F| 3.8e+00 -> 4.4e-14 (18 its, 4s) | Killing defect 2.9e-01 -> 2.3e-03 (K=3), 5.1e-03 (K=6) | iso 4.86e-16 par 4.46e-01 |B| 0.46 |gp| 0.59
+start 1: |F| 4.2e+00 -> 3.9e-14 (87 its, 13s) | Killing defect 2.9e-01 -> 1.9e-02 (K=3), 2.3e-02 (K=6) | iso 2.88e-15 par 4.12e-01 |B| 0.38 |gp| 0.59
+start 2: |F| 4.9e+00 -> 1.2e-15 (21 its, 3s) | Killing defect 2.8e-01 -> 6.4e-14 (K=3), 2.1e-03 (K=6) | iso 8.76e-18 par 3.57e-01 |B| 0.36 |gp| 0.59
+start 3: |F| 4.0e+00 -> 6.6e-16 (33 its, 5s) | Killing defect 2.1e-01 -> 1.1e-13 (K=3), 2.6e-03 (K=6) | iso 3.55e-17 par 3.61e-01 |B| 0.42 |gp| 0.59
+start 4: |F| 3.7e+00 -> 4.2e-16 (34 its, 5s) | Killing defect 3.0e-01 -> 7.9e-14 (K=3), 9.5e-04 (K=6) | iso 7.42e-17 par 3.88e-01 |B| 0.38 |gp| 0.59
+start 5: |F| 5.0e+00 -> 3.0e-16 (28 its, 5s) | Killing defect 2.5e-01 -> 2.6e-02 (K=3), 3.2e-02 (K=6) | iso 5.36e-17 par 4.15e-01 |B| 0.37 |gp| 0.59

@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "/home/d92/Code/mhd/swarm/C2/jb_far.py", line 71, in <module>
+    y0 = np.asarray(S.seed_axisym(x0, 1.3, 0.0, -0.45, 0.11, 0.0))[:nyc]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/src/pjets.py", line 193, in seed_axisym
+    return self.fit_c(self.pack(B, psi, jnp.zeros(self.npf)))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/src/pjets.py", line 175, in fit_c
+    Jc = np.asarray(self.J_qs(yc))[:, self.nyc:]
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/.venv/lib/python3.12/site-packages/jax/_src/array.py", line 448, in __array__
+    return np.asarray(self._value, dtype=dtype, **kwds)  # pyrefly: ignore[no-matching-overload]
+                      ^^^^^^^^^^^
+  File "/home/d92/Code/mhd/.venv/lib/python3.12/site-packages/jax/_src/profiler.py", line 588, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/.venv/lib/python3.12/site-packages/jax/_src/array.py", line 696, in _value
+    npy_value, did_copy = self._to_np_array_did_copy()
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+jax.errors.JaxRuntimeError: RESOURCE_EXHAUSTED: Out of memory allocating 1511286960 bytes.

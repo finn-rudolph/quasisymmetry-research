@@ -104,6 +104,24 @@ Also: regular axis impossible for J.B = 0 (appendix of the proof file).
   vacuum junk; outputs jb_far_N8_a06.txt, jb_far_N8_a15.txt): looks for local non-symmetric solutions far
   from the poloidal seed. Indicators printed: Killing defect, iso (isodynamic), par (B.grad B).
 
+- Tower structure (by hand from the exact forms above, eta = 1): with P = Lambda U^2,
+    (A) P_s = M_l,   (B) (M/P^2)_s = (beta/Lambda^2) d_l Xi,   (C) M M_l = c M^2 + a[U].
+  d_s(C) is linear in U_llll with coefficient -(4 M^2 U^2 + 16 U^6 Y'^2)/(Lambda U M) != 0, so the first
+  compatibility condition is a 4th-order ODE: phase space (U,U_l,U_ll,U_lll,M) in R^5 at each l; the
+  s-flow acts on it; later conditions K_2, K_3, ... cut it down. Counting: on one surface the five
+  functions of l (U, M, beta, Lambda, Lt) at fixed s obey the ODEs C_0..C_4, so a NON-symmetric solution
+  has its basic data fixed by finitely many constants per surface: non-symmetric J.B=0 equilibria, if any,
+  form a thin "exceptional" family (no free function of 2 variables), invisible to random jet searches.
+  Deciding existence needs the explicit K_2.. (differential elimination) -- NOT done.
+- Homothetic (spiral) symmetry cannot give a counterexample: B perp zeta with B^flat = f pi^*beta has
+  J.B = 0 automatically for ANY zeta with 2D orbit space, but for zeta = rotation + dilation force balance
+  gives zeta(p) = -+ w B^2, hence p = const * B^2: isodynamic (by hand).
+- `jb_far_N8_a06.txt`, `jb_far_N8_a15.txt` (numerical, jets N=8, grad psi(x0) frozen): all 12 starts
+  converge to |F| <= 1e-13; 7 have Killing defect of the 3-jet <= 3e-11 (symmetric), 5 have 2e-3..3e-2
+  at N=8. N=8 is under-prolonged (report: d(2) needs N>=10), so these need the promotion test
+  (same starts at N=9, 10: jb_far_N9_a15.txt, jb_far_N10_a15.txt). NOTE: my "iso" indicator is identically
+  zero for J.B=0 (it is u.grad B); use "par" (B.grad B^2, about 0.4 everywhere: not isodynamic).
+
 ## State of the lane (for a successor)
 - J.B=0 + solid torus + analytic + nondegenerate axis: DEAD (theorem). Regular axis: DEAD (appendix A).
 - Still open: (i) smooth non-analytic (only flatness on the axis); (ii) local/shell classification:
