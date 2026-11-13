@@ -1,0 +1,1 @@
+class 1 strong=3 K=2 n=3: unknowns 151, residuals 931, fix=True

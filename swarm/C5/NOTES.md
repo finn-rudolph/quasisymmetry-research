@@ -120,3 +120,10 @@ ONE-SURFACE SYSTEM (necessary on each flux surface): x(s,t) with E = E(t), F = c
   central-force class, segment: 3). K=3 is the first degree with non-congruent lines (2 free shape parameters).
 - Queues: queue1 finishing (class I K=3 strong); queue2 (class I K=2 level 3; class II K=2; class I K=1 n=6);
   queue3 (class II K=3; class I harmonics {1,3}, {2,3}; polynomial d=2,3 with deflation). Outputs j3_*.txt, poly_*.txt.
+
+## 00:05 (11-13) update
+- Class I, K=3, STRONG, all three harmonics nonzero at base point, p' != 0, isodynamic deflation, n=3:
+  0/80 converge (`j3_c1_K3_n3_strong_pi+-1.txt`, best residual 6e-6).
+- P1's guidance (bulletin 23:38): spurious non-symmetric jets exist up to degree 5 and die at degree 6; matches my
+  promotion experiment. Negative results at n=3 stand; positives need n >= 7.
+- queue2 running (class I K=2 level 3, then class II K=2, then class I K=1 n=6 level 3), queue3 after it.
