@@ -1,0 +1,4 @@
+tetrahedral, 4 pairs                 params  4 | random members: min 3.06e-01 median 3.58e-01 | after minimisation (40 starts): min 2.56e-01, 5th 2.74e-01, median 2.98e-01 | best on fresh points 2.98e-01 | moduli [1.74 0.4  1.52]
+cube face diagonals, 6 pairs         params  8 | random members: min 2.55e-01 median 3.54e-01 | after minimisation (40 starts): min 4.86e-02, 5th 1.86e-01, median 2.39e-01 | best on fresh points 9.22e-02 | moduli [0.93 0.97 1.01 0.96 0.91]
+icosahedral, 6 pairs                 params  8 | random members: min 2.67e-01 median 3.52e-01 | after minimisation (40 starts): min 2.25e-01, 5th 2.40e-01, median 2.75e-01 | best on fresh points 3.27e-01 | moduli [1.68 0.48 1.56 1.92 0.61]
+cube axes + body diagonals, 7 pairs  params 10 | random members: min 2.91e-01 median 3.41e-01 | after minimisation (40 starts): min 1.83e-01, 5th 2.05e-01, median 2.42e-01 | best on fresh points 2.91e-01 | moduli [0.66 1.81 1.57 1.5  1.06 0.45]
