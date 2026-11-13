@@ -1,5 +1,43 @@
 # C5 NOTES (ansatz brute force)
 
+## SUMMARY (kept current; details in the dated log below)
+Status 11-13 08:25: no candidate. Every ansatz class searched contains only Euclidean-symmetric (or isodynamic /
+vacuum junk) quasisymmetric equilibria. All evidence numerical (Levenberg-Marquardt, float64) unless marked "hand".
+
+Formulation used everywhere (validated on the iota=2 Solov'ev solution to 1e-12; = C6/P2 normal form):
+x(r,s,t), u ~ x_s, B = omega(r) x_t, det[x_r,x_s,x_t] = 1, E = |x_t|^2 = E(r,t), F = x_s.x_t = chat(r),
+W = x_r.x_t = W(r,t), W_t = E_r + lam E + pi(r), pi = p'/omega^2. Closed-line relaxations: C, D and the Jacobian
+may depend on the line (levels 2, 0, 3 in jets3d.py).
+
+| class | result | file |
+|---|---|---|
+| Both families of arXiv:2610.07304 | exact, not QS (two-term residual 0.02-1) | t1_nostell.py |
+| Doubly periodic maps, all 799 mode subsets |j|,|k|<=2 (3-5 mode pairs), Taylor deg 2 in r | 264 subsets solvable, all Killing | dp_enum.py, enum_J2K2_n2.txt |
+| Class I: u-orbits trig curves of degree K in u-time, 3-jets in (r,t), p' != 0, isodynamic deflated | | jets3d.py |
+| - K=1 (ellipses) | hand: surface of revolution or non-embedded/open junk; = P2 Lemma E | NOTES R4 |
+| - K=2, harmonics 1,2 present: strong / weak (C,D per line) / level 3 (C,D,Jacobian per line) | 0/120, 0/120, 0/120 (baseline without the constraint: 46% converge, all single-harmonic) | j3_c1_K2_n3_*.txt |
+| - K=3, harmonics 1,2,3 present, strong | 0/80 | j3_c1_K3_n3_strong_*.txt |
+| - harmonics {1,3}, {2,3}, {1,2,3} level 3; {1,4}, {3,4} | see log (queue4, queue6) | j3v2_c1_*.txt |
+| Class II: closed field lines, trig degree K in B-time, 3-jets in (r,s), p' != 0, congruent neighbours and isodynamic deflated | | jets3d.py |
+| - K=2 strong / weak | 0/120, 0/120 (baseline 37%, all Killing at low degree) + hand argument (lines congruent, twist space 1-dim) | j3v2_c2_K2_*.txt, twist_space.py |
+| - K=3 strong / weak | 0/120 strong, weak see log (baseline only 6%: weak evidence) | j3v2_c2_K3_*.txt, twist_space3.py |
+| Polynomial Cartesian fields deg 2,3,4 | see log (queue5, queue6) | poly_solver.py |
+
+Junk that passes naive QS tests (documented so nobody rediscovers it):
+1. p' = 0: symmetric vacuum field B = c0 grad(ln R + 2 kappa phi) with arbitrary non-symmetric "surfaces".
+2. Isodynamic ruled/sheared-pinch family (report's exception).
+3. Truncated jets: Killing solution + free top-degree coefficients. Test symmetry on degrees <= n-2
+   (kill_by_degree.py); two "leads" that survived to degree 6-8 were exactly this.
+
+Tools: dp_solver.py / dp_enum.py / dp_closed.py (doubly periodic), jets3d.py (+ promote_all.py, kill_by_degree.py,
+j3_inspect.py, c2_congruence.py), poly_solver.py, twist_space*.py.
+
+Not done / next for a successor: class II K=3 at higher hit rate (more starts or n=4), class II squares ansatz
+(Smorodinsky-Winternitz: x_i^2 finite Fourier), elliptic-function content, polynomial degree >= 5.
+
+---
+## LOG
+
 Status (11-12 22:25, after restart): steps 1 and 2a done (negative). Now: one-surface and 3D jets with
 finite Fourier content in the symmetry angle (class I) or along B (class II); polynomial fields queued.
 
@@ -207,3 +245,9 @@ ONE-SURFACE SYSTEM (necessary on each flux surface): x(s,t) with E = E(t), F = c
   solutions of this system easily, and none has two harmonics; with both forced: 0/120 (strong), 0/120 (weak),
   0/120 (level 3). Low-degree Killing defects of the single-harmonic 3-jets are 1e-13 .. 1e-3: at n=3 the hidden
   conditions that force exact symmetry have not all appeared (P1: needs degree >= 6), as expected.
+
+## 08:25 (11-13) update
+- Class II K=3, n=3, deflation on base-line congruence + isodynamic, p' != 0: strong 0/120, weak 0/120
+  (`j3v2_c2_K3_n3_lev{1,0}_pi+-1.txt`; best residuals 8e-5, 1e-4). Baseline hit rate only ~6%, so this is weaker
+  evidence than for K=2. Contains the Fourier patterns of the N=2 field-period families and of 1:2:3, 1:1:3, 2:3
+  oscillators.
