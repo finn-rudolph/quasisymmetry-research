@@ -157,3 +157,20 @@ C2 step 1, P1 Theorem A (accepted; logic and Lemma S checked by hand, rigid_rank
   done there. Needs the P_5 axisymmetric stall fixed. Doing that next.
 - The first instance's nf=5 near-solution (eps 0.05) is stellarator-symmetric with all coefficients O(1)
   (|x_n| = 1.0, 1.6, 0.6, 0.85, 0.56; B consts <= 0.75): not junk.
+
+## 08:35 P_5 stall fixed; overdetermination measured at orders 3, 4, 5
+- The axisymmetric P_5 "stall at 1e-2" was over-constraint/slow LM in linax.py (it froze B_1, p'0, I2, B2c, B2s
+  at P_5). With only G0 and p'(0) frozen the axisymmetric solve converges: P_5 1.6e-15 (8 its), P_6 2.5e-15
+  (`p5ax.py`; seeds saved `axi_N5.pkl`, `axi_N6.pkl`). No bug at orders 5, 6 as far as this shows.
+- Dimension of the axisymmetric solution manifold (G0, p'0 frozen; incl. z-translation and dangling top-order
+  constants): P_4: 21, P_5: 28, P_6: 31.
+- QS cokernel of the mode-n linearisation (`cok.py`, `cok2.py`; = rank gained when mode-n perturbations of the
+  B_k are allowed), in complex functions per toroidal mode: P_2: 0, P_3: 0, P_4: 1, P_5: 4, P_6: 8.
+  This is exactly the Garren-Boozer cumulative count -1, -4, -8 (orders 3, 4, 5), now measured with the axis
+  unknown. Structural kernel: one dangling complex function at every N (zero axis part).
+  Axis slopes at these seeds: P_5: 0.61 (n=2), 1.36 (n=3); P_6: 0.58 (n=2).
+- Non-linear count in Fourier (nf modes, general class): third order 2nf+21 unknowns vs 2(2nf+1) equations
+  (underdetermined up to nf = 9); fourth order (P_5) (2nf+1)+28 unknowns vs 5(2nf+1): overdetermined from
+  nf = 4; fifth order (P_6) 1 function + 31 vs 9 functions: overdetermined from nf = 2.
+- Running: `obs5.py` P_5 from the P_4 near-solution (eps 0.05, nfp 2), nf = 3 -> `obs5_N5_nf3.txt`,
+  pickle `sol_d_N5_nf3.pkl`. Then nf = 5, and eps-scaling (argument f of obs5.py).

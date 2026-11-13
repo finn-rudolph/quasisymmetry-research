@@ -1,0 +1,1 @@
+sol_c_N3_nf9.pkl round 0: F 3.951e-09 -> 4.401e-11 (25 its, 211s) kappa_var 0.105 iota 0.2330 eta -0.732 pp0 0.061

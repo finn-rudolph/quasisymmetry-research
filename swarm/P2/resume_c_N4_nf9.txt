@@ -9,3 +9,4 @@ sol_c_N4_nf9.pkl round 7: F 8.846e-07 -> 8.533e-07 (25 its, 246s) kappa_var 0.10
 sol_c_N4_nf9.pkl round 8: F 8.533e-07 -> 8.250e-07 (25 its, 279s) kappa_var 0.105 iota 0.2555 eta -0.745 pp0 0.149
 sol_c_N4_nf9.pkl round 9: F 8.250e-07 -> 7.994e-07 (25 its, 137s) kappa_var 0.105 iota 0.2555 eta -0.745 pp0 0.149
 sol_c_N4_nf9.pkl round 10: F 7.994e-07 -> 7.762e-07 (25 its, 97s) kappa_var 0.105 iota 0.2555 eta -0.745 pp0 0.149
+sol_c_N4_nf9.pkl round 11: F 7.762e-07 -> 7.550e-07 (25 its, 208s) kappa_var 0.105 iota 0.2555 eta -0.745 pp0 0.149
