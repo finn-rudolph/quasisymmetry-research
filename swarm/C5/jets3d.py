@@ -4,15 +4,15 @@ x(r, s, t) = sum_{|k|<=K} c_k(r, t) e^{iks}:  u ~ x_s (closed orbits, u-time s),
   (4) W = x_r.x_t = W(r,t),  W_t = E_r + lam(r) E + pi(r)
 c_k are Taylor jets of total degree n in (r, t); equations imposed on all monomials of degree <= n-1 (n-2 for
 the last one). Options: fix |c_k(0,0)| for k = 1..K to given values (excludes Killing solutions when K >= 2).
-usage: jets3d.py K n nstarts [seed] [fix: 0|1] [class 1|2] [strong 1|0] [pinorm: 0 (off), +-1]
+usage: jets3d.py K n nstarts [seed] [fix: 0|1] [class 1|2] [strong 1|0] [pinorm: 0 (off), +-1] [defl: 0 (off) or eps of Killing deflation] [isodefl: same for isodynamic solutions]
 """
 import sys, time, numpy as np, jax, jax.numpy as jnp
 jax.config.update("jax_enable_x64", True)
 
 
 class J3:
-    def __init__(self, K, n, fix=True, cls=1, strong=True, pinorm=0.0):
-        self.K, self.n, self.fix, self.cls, self.strong, self.pinorm = K, n, fix, cls, strong, pinorm
+    def __init__(self, K, n, fix=True, cls=1, strong=True, pinorm=0.0, defl=0.0, isodefl=0.0):
+        self.K, self.n, self.fix, self.cls, self.strong, self.pinorm, self.defl, self.isodefl = K, n, fix, cls, strong, pinorm, defl, isodefl
         Ns = 6 * K + 2; self.Ns = Ns; s = 2 * np.pi * np.arange(Ns) / Ns
         f, fs = [np.ones(Ns)], [np.zeros(Ns)]
         for k in range(1, K + 1):
@@ -80,11 +80,32 @@ class J3:
             if self.pinorm != 0.0: parts.append(jnp.stack([-jnp.mean(G, axis=0)[0, 0] - self.pinorm]))
             if self.strong: parts += [Fb * m1 * b1, Wb * m1 * b2]
         r = jnp.concatenate([jnp.ravel(p) for p in parts])
+        if self.isodefl > 0.0:   # deflation of isodynamic solutions (E independent of t at r = 0)
+            if self.cls == 1: ev = jnp.sum(Eb[0, 1:] ** 2) / (Eb[0, 0] ** 2 + 1e-300)
+            else: ev = jnp.mean((E[:, 0, 0] - Eb[0, 0]) ** 2) / (Eb[0, 0] ** 2 + 1e-300)
+            r = r * (1.0 + self.isodefl ** 2 / (ev + 1e-30))
+        if self.defl > 0.0:      # deflation of the Killing solutions: multiply by 1 + (defl / defect)^2
+            r = r * (1.0 + self.defl ** 2 / (self.kill2(X, Xw if self.cls == 1 else Xv) + 1e-30))
         if self.fix:
             c0 = co[:, :, 0, 0]
             nrm = [jnp.sum(c0[:, 2 * k - 1] ** 2 + c0[:, 2 * k] ** 2) - amp[k - 1] ** 2 for k in range(1, self.K + 1)]
             r = jnp.concatenate([r, jnp.stack(nrm)])
         return r
+
+    def kill2(self, X, Xs):
+        """Squared relative lstsq defect of x_s = alpha + beta x X on the r = 0 surface (differentiable)."""
+        n1 = self.n + 1; nmax = self.n if self.cls == 1 else self.n - 1
+        X0, U0 = X[:, :, 0, :nmax + 1], Xs[:, :, 0, :nmax + 1]
+        cols = []
+        for q in range(3):
+            e = np.zeros(3); e[q] = 1.0
+            V = np.zeros(X0.shape); V[:, q, 0] = 1.0; cols.append(jnp.asarray(V))
+        for q in range(3):
+            e = np.zeros(3); e[q] = 1.0
+            cols.append(jnp.cross(jnp.asarray(e)[None, :, None], X0, axisa=1, axisb=1, axisc=1))
+        A = jnp.stack([c.ravel() for c in cols], axis=1); b = U0.ravel()
+        sol = jnp.linalg.solve(A.T @ A + 1e-13 * jnp.eye(6), A.T @ b)
+        return jnp.sum((A @ sol - b) ** 2) / (jnp.sum(b ** 2) + 1e-300)
 
     def diag(self, th):
         """Killing defects (r = 0 surface; all r with r-dependent Killing field), |B| variation, mode amplitudes."""
@@ -136,8 +157,9 @@ if __name__ == "__main__":
     K, n, nst = int(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3])
     seed = int(sys.argv[4]) if len(sys.argv) > 4 else 0; fix = (sys.argv[5] != "0") if len(sys.argv) > 5 else True
     cls = int(sys.argv[6]) if len(sys.argv) > 6 else 1; strong = (sys.argv[7] != "0") if len(sys.argv) > 7 else True
-    pinorm = float(sys.argv[8]) if len(sys.argv) > 8 else 0.0
-    S = J3(K, n, fix, cls, strong, pinorm); rng = np.random.default_rng(seed)
+    pinorm = float(sys.argv[8]) if len(sys.argv) > 8 else 0.0; defl = float(sys.argv[9]) if len(sys.argv) > 9 else 0.0
+    isodefl = float(sys.argv[10]) if len(sys.argv) > 10 else 0.0
+    S = J3(K, n, fix, cls, strong, pinorm, defl, isodefl); rng = np.random.default_rng(seed)
     print(f"class {cls} strong={strong} K={K} n={n}: unknowns {S.nth}, residuals {S.res(jnp.ones(S.nth) * 0.1).size}, fix={fix}", flush=True)
     t0 = time.time(); fs = []; nk = 0
     for i in range(nst):

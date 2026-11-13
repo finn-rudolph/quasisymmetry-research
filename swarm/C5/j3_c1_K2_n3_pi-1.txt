@@ -1,0 +1,9 @@
+class 1 strong=True K=2 n=3: unknowns 151, residuals 931, fix=True
+start 6: res=1.2e-15 kill0=1.0e+00 killr=9.8e-01 Evar_t=1.92e-14 planar=1.0e-13 amps=[1.103 1.   ] nullity=20 NONKILLING t=27s
+start 7: res=5.6e-14 kill0=1.0e+00 killr=9.5e-01 Evar_t=1.06e-07 planar=5.8e-08 amps=[1.028 1.   ] nullity=20 NONKILLING t=28s
+start 9: res=2.2e-15 kill0=8.6e-01 killr=8.9e-01 Evar_t=2.66e-15 planar=3.2e-14 amps=[0.895 1.   ] nullity=20 NONKILLING t=31s
+start 14: res=3.6e-14 kill0=1.0e+00 killr=9.7e-01 Evar_t=6.37e-12 planar=1.5e-10 amps=[1.281 1.   ] nullity=20 NONKILLING t=48s
+start 17: res=8.4e-14 kill0=9.9e-01 killr=9.7e-01 Evar_t=5.82e-11 planar=2.9e-11 amps=[1.487 1.   ] nullity=20 NONKILLING t=57s
+start 22: res=4.4e-15 kill0=1.0e+00 killr=9.4e-01 Evar_t=4.97e-13 planar=1.5e-11 amps=[0.954 1.   ] nullity=20 NONKILLING t=70s
+start 33: res=6.3e-15 kill0=1.0e+00 killr=9.9e-01 Evar_t=1.34e-12 planar=2.5e-13 amps=[0.703 1.   ] nullity=20 NONKILLING t=98s
+done: 7/40 converged, non-Killing 7; residual quantiles [1.16e-15 4.03e-04 2.24e-03 6.08e-03 3.07e-01] t=111s
