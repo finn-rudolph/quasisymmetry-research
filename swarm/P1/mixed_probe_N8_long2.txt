@@ -11,3 +11,4 @@ N=8 eps=0.3 k=0.3: start |F|=2.86e-01 (div B 2e-17), Killing defect K=3,5,5: 2.7
    chunk 9: |F| 1.405e-09; Killing defect 2.4e-02 2.4e-02 2.4e-02; isodyn 2.03e-01; moved(3-jet) 4.186e-02
    chunk 10: |F| 1.354e-09; Killing defect 2.4e-02 2.4e-02 2.4e-02; isodyn 2.03e-01; moved(3-jet) 4.182e-02
    chunk 11: |F| 1.306e-09; Killing defect 2.3e-02 2.4e-02 2.4e-02; isodyn 2.02e-01; moved(3-jet) 4.178e-02
+   chunk 12: |F| 1.260e-09; Killing defect 2.3e-02 2.4e-02 2.4e-02; isodyn 2.02e-01; moved(3-jet) 4.174e-02
