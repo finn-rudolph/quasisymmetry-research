@@ -88,3 +88,12 @@ ONE-SURFACE SYSTEM (necessary on each flux surface): x(s,t) with E = E(t), F = c
 1. class I weak variant K=2; class I strong K=3.
 2. class II (finite Fourier along B) K=2 with Killing deflation, strong and weak.
 3. polynomial fields d=2,3,4 with deflation.
+
+## 23:45 update
+- jets3d: three QS levels (arg 7): 1 strong (C(p), D(p)); 2 Boozer/two-term (C(p), D per line; relevant only if all
+  lines closed); 0 weak (C and D per line). Harmonic mask `hset` (arg 11), e.g. harmonics {1,3} only.
+- Weak, class I, K=1 (u-orbits ellipses): non-Killing jets exist at n=3,4,5 (e.g. j3_sol_c1_K1_n4_s11_16: Killing
+  on the base surface only, killr 0.03) but promotion (jets3d_promote.py) to n=6,7 lands on Killing solutions
+  (killr 1e-13). So low-order non-Killing jets are truncation artifacts; any candidate must survive to n >= 7.
+  (Searches that find NO solution at n=3 are unaffected.)
+- queue1.sh running: weak K=1 n=4, weak K=2 n=3, strong K=3 n=3 (all class I).

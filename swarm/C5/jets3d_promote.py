@@ -4,12 +4,13 @@ usage: jets3d_promote.py file.npy K n nmax [class] [strong] [ntries]"""
 import sys, numpy as np, jax.numpy as jnp
 from jets3d import J3, lm
 f, K, n, nmax = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4])
-cls = int(sys.argv[5]) if len(sys.argv) > 5 else 1; strong = (sys.argv[6] != "0") if len(sys.argv) > 6 else True
+cls = int(sys.argv[5]) if len(sys.argv) > 5 else 1; strong = int(sys.argv[6]) if len(sys.argv) > 6 else 1
 ntries = int(sys.argv[7]) if len(sys.argv) > 7 else 3
 pinorm = float(sys.argv[8]) if len(sys.argv) > 8 else 0.0
 amp = eval(sys.argv[9]) if len(sys.argv) > 9 else None
 th = np.load(f); S = J3(K, n, True, cls, strong, pinorm); rng = np.random.default_rng(0)
-if amp is not None: S.amp = np.array(amp)
+if amp is None: amp = S.diag(th)['amps']
+S.amp = np.array(amp)
 print(f"n={n}: res={float(np.linalg.norm(S.res(jnp.asarray(th)))):.2e}", S.diag(th), flush=True)
 while n < nmax:
     S2 = J3(K, n + 1, True, cls, strong, pinorm)

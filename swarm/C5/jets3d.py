@@ -4,15 +4,19 @@ x(r, s, t) = sum_{|k|<=K} c_k(r, t) e^{iks}:  u ~ x_s (closed orbits, u-time s),
   (4) W = x_r.x_t = W(r,t),  W_t = E_r + lam(r) E + pi(r)
 c_k are Taylor jets of total degree n in (r, t); equations imposed on all monomials of degree <= n-1 (n-2 for
 the last one). Options: fix |c_k(0,0)| for k = 1..K to given values (excludes Killing solutions when K >= 2).
-usage: jets3d.py K n nstarts [seed] [fix: 0|1] [class 1|2] [strong 1|0] [pinorm: 0 (off), +-1] [defl: 0 (off) or eps of Killing deflation] [isodefl: same for isodynamic solutions]
+usage: jets3d.py K n nstarts [seed] [fix: 0|1] [class 1|2] [level: 1 strong | 2 Boozer (C(p), D per line) | 0 weak] [pinorm: 0 (off), +-1] [defl: 0 (off) or eps of Killing deflation] [isodefl: same for isodynamic solutions] [hset: harmonics present, e.g. 1,3]
 """
 import sys, time, numpy as np, jax, jax.numpy as jnp
 jax.config.update("jax_enable_x64", True)
 
 
 class J3:
-    def __init__(self, K, n, fix=True, cls=1, strong=True, pinorm=0.0, defl=0.0, isodefl=0.0):
+    def __init__(self, K, n, fix=True, cls=1, strong=True, pinorm=0.0, defl=0.0, isodefl=0.0, hset=None):
         self.K, self.n, self.fix, self.cls, self.strong, self.pinorm, self.defl, self.isodefl = K, n, fix, cls, strong, pinorm, defl, isodefl
+        self.hset = list(hset) if hset else list(range(1, K + 1))      # harmonics present (others set to zero)
+        hm = np.zeros(2 * K + 1); hm[0] = 1.0
+        for k in self.hset: hm[2 * k - 1] = hm[2 * k] = 1.0
+        self.hmask = jnp.asarray(hm)
         Ns = 6 * K + 2; self.Ns = Ns; s = 2 * np.pi * np.arange(Ns) / Ns
         f, fs = [np.ones(Ns)], [np.zeros(Ns)]
         for k in range(1, K + 1):
@@ -41,6 +45,7 @@ class J3:
     def fields(self, th):
         n, n1 = self.n, self.n + 1
         co = jnp.zeros((3, self.nb, n1, n1)).at[:, :, self.ia, self.ib].set(th[:self.ncoef].reshape(3, self.nb, -1))
+        co = co * self.hmask[None, :, None, None]
         X = jnp.einsum("cbxy,bj->jcxy", co, self.Phi); Xs = jnp.einsum("cbxy,bj->jcxy", co, self.Phis)
         ar = jnp.arange(1, n1)
         Xr = jnp.concatenate([X[:, :, 1:, :] * ar[None, None, :, None], jnp.zeros_like(X[:, :, :1, :])], axis=2)
@@ -72,13 +77,20 @@ class J3:
         parts = [(det - one) * m1 * sc, (F - Fb) * m1 * sc]
         if self.cls == 1:
             G0 = dv(Wb) - dr(Eb) - self.mul(lamS, Eb)                     # = pi(r) = p'/omega^2
-            parts += [(E - Eb) * m1 * sc, (W - Wb) * m1 * sc, Fb * m1 * b1, G0 * m2 * b1]
+            parts += [(E - Eb) * m1 * sc, G0 * m2 * b1]
+            # levels: 1 strong (C(p), D(p)); 2 Boozer/two-term for closed lines (C(p), D per line); 0 weak (C, D per line)
+            lev = int(self.strong)
+            if lev == 1: parts += [(W - Wb) * m1 * sc, Fb * m1 * b1]
+            elif lev == 2: parts += [(W - Wb) * m1 * b1 * sc, Fb * m1 * b1]
+            else: parts[1] = F * m1 * b1 * sc; parts.append((W - Wb) * m1 * b1 * sc)
             if self.pinorm != 0.0: parts.append(jnp.stack([G0[0, 0] - self.pinorm]))
         else:
             G = jnp.einsum("ij,jxy->ixy", self.Dw, W) - dr(E) - self.mul(lamS[None], E)
             parts += [E * m1 * b1 * sc, (G - jnp.mean(G, axis=0)) * m2 * sc]
             if self.pinorm != 0.0: parts.append(jnp.stack([-jnp.mean(G, axis=0)[0, 0] - self.pinorm]))
-            if self.strong: parts += [Fb * m1 * b1, Wb * m1 * b2]
+            lev = int(self.strong)
+            if lev == 1: parts += [Fb * m1 * b1, Wb * m1 * b2]
+            elif lev == 2: parts += [Fb * m1 * b1]
         r = jnp.concatenate([jnp.ravel(p) for p in parts])
         if self.isodefl > 0.0:   # deflation of isodynamic solutions (E independent of t at r = 0)
             if self.cls == 1: ev = jnp.sum(Eb[0, 1:] ** 2) / (Eb[0, 0] ** 2 + 1e-300)
@@ -88,7 +100,7 @@ class J3:
             r = r * (1.0 + self.defl ** 2 / (self.kill2(X, Xw if self.cls == 1 else Xv) + 1e-30))
         if self.fix:
             c0 = co[:, :, 0, 0]
-            nrm = [jnp.sum(c0[:, 2 * k - 1] ** 2 + c0[:, 2 * k] ** 2) - amp[k - 1] ** 2 for k in range(1, self.K + 1)]
+            nrm = [jnp.sum(c0[:, 2 * k - 1] ** 2 + c0[:, 2 * k] ** 2) - amp[k - 1] ** 2 for k in self.hset]
             r = jnp.concatenate([r, jnp.stack(nrm)])
         return r
 
@@ -156,10 +168,11 @@ def lm(S, th0, maxit=300, tol=1e-13, stall=40):
 if __name__ == "__main__":
     K, n, nst = int(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3])
     seed = int(sys.argv[4]) if len(sys.argv) > 4 else 0; fix = (sys.argv[5] != "0") if len(sys.argv) > 5 else True
-    cls = int(sys.argv[6]) if len(sys.argv) > 6 else 1; strong = (sys.argv[7] != "0") if len(sys.argv) > 7 else True
+    cls = int(sys.argv[6]) if len(sys.argv) > 6 else 1; strong = int(sys.argv[7]) if len(sys.argv) > 7 else 1
     pinorm = float(sys.argv[8]) if len(sys.argv) > 8 else 0.0; defl = float(sys.argv[9]) if len(sys.argv) > 9 else 0.0
     isodefl = float(sys.argv[10]) if len(sys.argv) > 10 else 0.0
-    S = J3(K, n, fix, cls, strong, pinorm, defl, isodefl); rng = np.random.default_rng(seed)
+    hset = [int(v) for v in sys.argv[11].split(",")] if len(sys.argv) > 11 else None
+    S = J3(K, n, fix, cls, strong, pinorm, defl, isodefl, hset); rng = np.random.default_rng(seed)
     print(f"class {cls} strong={strong} K={K} n={n}: unknowns {S.nth}, residuals {S.res(jnp.ones(S.nth) * 0.1).size}, fix={fix}", flush=True)
     t0 = time.time(); fs = []; nk = 0
     for i in range(nst):
