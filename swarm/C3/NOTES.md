@@ -84,6 +84,19 @@ Isodynamic (w = 1):  G - 2 Omega tau - Omega_T s/2 = c(T) on every line.
    Neat form of the leaf equations: zeta := 1/kappa^2 + i h satisfies
    zeta_T + Omega zeta_s = i (zeta_ss - zeta_s^2/Re zeta + 1),  |zeta_s|^2 + Re zeta = Q (Re zeta)^2.
 
+7. J.B = 0 CLASS IN FILAMENT FORM (for C2; hand-derived geometry, sympy for the rest: `jb0_leaf.py`, pickle
+   `jb0_leaf.pkl` with h_l, h_s, constraint). Coordinates (l, s, p): l = arclength on B-lines (geodesics of the
+   flux surface, J-lines are l = const), x_s = u = -J, |B| = b(l,p).  B^flat = b dl + A dp, A_l = 1/b + b_p.
+       x_l = t,  x_s = f kappa bn,  1/f = Lambda = (b_l A - 1 - b b_p)/b,
+       x_p = a t + beta n + gamma bn,  a = A/b (a_l = -1/(b f)),  beta = -1/(b f kappa),  gamma = f kappa h.
+   Inhomogeneous Da Rios (K = f kappa): kappa_s = -2K_l tau - K tau_l, tau_s = ((K_ll - K tau^2)/kappa)_l + kappa K_l
+   (= inhomogeneous Heisenberg chain S_s = (f S x S_l)_l, integrable only for f linear in l).
+   Conserved: oint f kappa^2 dl.  Stacking: h_l = 2 tau/(b K^2), h_s = Phi(kappa, tau; b, f, a, f_p) (in the script),
+   so the leaf constraint is a conservation law  d_s[2 tau/(b K^2)] = d_l Phi; its b,f = const limit is
+   d_l[kappa^2/2 + 2 tau^2 + 2(kappa_l/kappa)^2] = 0 (the resonant constraint, check passed).
+   Symmetric <=> kappa_s = tau_s = 0. NOT pursued further: the local problem is not rigid (secular mode of the
+   report), so a proof needs s-periodicity; unknown coefficient functions make the prolongation heavy.
+
 ## Dead ends
 - Non-isodynamic resonant QS with grad p != 0 (solid torus or shell): dead (Lemma 1).
 - Force-free / isodynamic resonant QS with closed lines: Euclidean symmetric (item 3). Smooth non-analytic
