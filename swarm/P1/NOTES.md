@@ -24,7 +24,7 @@ test_matrix.py; rigid_rank.py 9 A C D; kernel_proj.py 9 A; symbol_kernel.py; ker
 P1_PRIME=31 scan_family.py f0; ext_kernel.py 10 A.
 
 Next steps for a successor
- a. Helical seed for Theorem A (rational jets from a series solution of the helical GS ODE at r0).
+ a. (done, R16) helical seeds.
  b. Class (b): extract the obstruction at N = 6 (the 2-dim kernel at N = 5 is killed by a 2 x m matrix O(J));
     its 2x2 minors are the PDEs every non-symmetric solution must satisfy; test solvability of {Phi = 0, rank O <= 1}.
  c. J.B = 0: exact second-order obstruction of the "+1" element; openness of "dE = 0 on the kernel".
@@ -214,3 +214,11 @@ Theorem A there is no structural bound for the rank of the high-degree block her
 inequality rank_Q >= rank_p does not certify a projection dimension. And it is only linear: the nonlinear
 d_s-trick fails in class (c) (zeta = u is always in the extended kernel at the solution itself).
 Depth: the extended problem stabilises only at N = 9 (flux-function case: N = 6).
+
+## R16. Helical seeds (seed_helical.py, exact mod p) (01:05)
+psi_h = a(r) + delta (h(r) cos m xi + g(r) sin m xi), xi = theta - k z, a, h, g series solutions of the helical
+GS ODEs about r0 with rational Cauchy data; B = (u_h x grad psi_h + Ch u_h)/(1+k^2r^2). All asserts pass (flow,
+det g = 1, C and p' independent of t = QS + force balance). Four seeds (m = 2, 3; two at a stellarator-symmetric
+base point with b_t(x0) = 0, two with generic phase): ker M_N has zero projection on jets <= N-1 for N = 6, 7
+(N = 5: [2,2,2,2,2,7] generic phase, [1,3,3,3,3,8] symmetric point). So Theorem A holds near helical equilibria
+too; theoremA.md updated (ten certified seeds: six axisymmetric, four helical).

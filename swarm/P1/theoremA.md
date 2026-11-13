@@ -88,14 +88,16 @@ R is Zariski open (its complement Z is the common zero set of all 163 x 163 mino
 with integer coefficients) and for J in R every kernel vector of M_6(J) is a top-degree symbol-kernel vector
 (Lemma S), so d_s(E, F) vanishes at x1; R is open, so it vanishes near x1. Conclusion: u is k(psi) x Killing
 near x1. R is not empty: it contains the base-point jets of the six Solov'ev seeds A, C, D (`rigid_rank.py`)
-and E, F, G (`kernel_pol.py`), exact computation mod p. For any other equilibrium, membership of one of its
+and E, F, G (`kernel_pol.py`), and of four helically symmetric equilibria H1-H4 (`seed_helical.py`: psi_h = a(r) +
+delta (h(r) cos m xi + g(r) sin m xi), m = 2, 3, series solutions of the helical Grad-Shafranov equation with
+rational Cauchy data; force balance and the normal form are asserted exactly), exact computation mod p. For any other equilibrium, membership of one of its
 jets in R is a finite exact computation (`rigid_rank.build_matrix`).
 
 Which symmetric equilibria are covered: those having at least one point with jet in R. Proved: the six seeds
 and everything jet-close to them. Expected but not proved here: all axisymmetric and helical equilibria with
 C != 0 and |B| not constant on surfaces, outside a proper analytic subfamily (the jets of axisymmetric
 solutions are the image of free Cauchy data under a rational recursion, an irreducible set, on which the minors
-do not vanish identically). Helical seeds were not run (their jets are not rational).
+do not vanish identically). Both symmetry types are represented among the certified seeds (six axisymmetric, four helical).
 
 ## What a counterexample must satisfy
 
