@@ -1,8 +1,8 @@
 # C6 NOTES (flat metric first)
 
-Status (after restart, 22:25): R1 normal form verified; R2 branch U_s = 0 closed on tori (Lemma 2).
-Now R3: general case (U_s ≠ 0): s-derivative of Gauss–Codazzi / full flatness equations, look for a global
-(torus) obstruction or an exceptional branch. Sync every 10 min.
+Status (11-13 08:25, second instance): Lemmas 1, 2, 2b (first instance) + Lemma 3a, 3b (Branch B, shift
+s-independent, dead locally: J·B = 0 fully; C ≠ 0 in the main case a n b_t ≠ 0). General case (U_s ≠ 0 and shift_s ≠ 0)
+OPEN, also for J·B = 0 (compact NLS form + one constraint, R9). Read the SUMMARY at the end of this file first.
 
 ## Done
 - R1 (LEMMA, posted). Normal form of MISSION.md correct, orientation (p,t,s) right-handed: det g = 1,
@@ -193,3 +193,26 @@ top weighted forms −14a³b⁷n/(C b_t) and 8ab³b_t c²: contradiction. Script
 conditions), n ≡ 0. The same "branch at infinity + contact condition" method is the cheap way to treat
 overdetermined first-order relation systems here; for the general J·B = 0 branch it fails at leading order
 because the frozen system has travelling waves (R9).
+
+- a ≡ 0 sub-case of Lemma 3b (`branchB_a0.py 2,2 3/2,3/2`): branch p = 2 excluded by e_st (top form −2C²b²b_t c²);
+  the pair U_t² ~ γU³ has vanishing top forms in e_st, e_tt, cod_b: needs the next order. Open.
+
+## SUMMARY of the second instance (11-13 08:25)
+Proved (complete written proofs, exact CAS identities):
+- Lemma 3a (`lemma3_branchB.md`; refereed and accepted by P1): J·B = 0 and [u, ∇ψ/|∇ψ|²] = 0 ⇒ u Killing (local).
+- Lemma 3b (same file; not yet refereed): C ≠ 0, b_t ≠ 0, α_t ≠ 0, n ≠ 0 and [u, ∇ψ/|∇ψ|²] = 0 ⇒ u Killing (local).
+  Method: at fixed (ψ,t) the orbit s ↦ (U,U_s,U_t) lies on an algebraic curve; branches at U = ∞ from the Newton
+  polygon of T = Res_{U_s}(R1,R2); contact conditions contradict e_st / cod_b at top weighted order.
+Tools: `branchB_surface.py` (single-surface Branch-B system, validated against the Riemann tensor), `jets2.py`,
+`jb0_nls.py` (general J·B = 0 surface system in NLS form, verified).
+Negative / open:
+- Branch B sub-cases a ≡ 0 (pair branch p = 3/2 undecided) and n ≡ 0.
+- General J·B = 0 branch (C2's open step): NOT closed. Reasons in R9. No candidate solution.
+- General C ≠ 0 case: untouched beyond the first instance (explicit Q₁ not derived; P1's Theorem A covers
+  neighbourhoods of generic symmetric seeds).
+Combined picture: with strain S = σ₁(q̂q̂ − n̂n̂) + σ₂ sym(n̂q̂) of the symmetry field, a non-symmetric QS equilibrium
+needs σ₁ ≢ 0 (Lemma 2, tori; Lemma 2b local for J·B = 0) AND σ₂ ≢ 0 (Lemma 3a/3b, local, main case).
+Next steps, by value: (1) referee Lemma 3b (step 4, the t-contact condition, is the delicate one);
+(2) J·B = 0: K₁, K₂ and the first N-constraint with a differential-elimination CAS, unknown profile included;
+(3) the 'branch at infinity + contact' method on any other sub-branch that yields ≥ 2 first-order relations at
+fixed (ψ,t) (e.g. n_s = 0 without α_s = 0 does not exist for C ≠ 0; try 'm_s = 0' or 'l_s = 0': II partly u-invariant).

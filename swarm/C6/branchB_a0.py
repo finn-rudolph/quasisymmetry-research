@@ -19,9 +19,10 @@ def topform(e, wts):
     p = sp.Poly(e, *V); best = max(sum(w * m for w, m in zip(wts, mon)) for mon in p.monoms())
     return best, sum(co * sp.prod([v**m for v, m in zip(V, mon)]) for mon, co in p.terms() if sum(w * m for w, m in zip(wts, mon)) == best)
 import sys
-for p in [sp.Rational(x) for x in sys.argv[1:]]:
-    wts = (1, p + 1, p, 2 * p, 2 * p - 1); sub = {U: 1, Ut: c, Us: cp, Ust: p * c * cp, Utt: p * c**2}
-    w1, f1 = topform(r1, wts); f1 = sp.factor(f1.subs(sub).subs(P, n - b0 * c0)); print('p =', p, ' R1 top form:', f1)
+for arg in sys.argv[1:]:
+    p, q = [sp.Rational(x) for x in arg.split(',')]          # U_t ~ c U^p, U_s ~ cp U^q
+    wts = (2, 2 * q, 2 * p, 2 * (p + q - 1), 2 * (2 * p - 1)); sub = {U: 1, Ut: c, Us: cp, Ust: p * c * cp, Utt: p * c**2}
+    w1, f1 = topform(r1, wts); f1 = sp.factor(f1.subs(sub).subs(P, n - b0 * c0)); print('p,q =', p, q, ' R1 top form:', f1)
     cpv = sp.solve(f1, cp)
     for nm in ('e_st', 'e_tt', 'cod_b'):
         wt, f = topform(E[nm], wts); f = f.subs(sub).subs(P, n - b0 * c0)
