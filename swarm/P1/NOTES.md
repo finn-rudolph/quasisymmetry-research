@@ -286,3 +286,26 @@ on the orbit, hence on Gamma, hence on the branch, giving F2 = G'G - T_t/T_{U_t}
 edge roots are simple. Reran branchB_branches2.py: top forms as stated (p=3: e_st -> -14 a^3 b^7 n/(C b_t) at c*,
 uses only the s-contact; p=2: cod_b -> 8 a b^3 b_t c^2). Not re-derived: the polynomials e_tt, e_st, gauss, cod_b, T.
 Open sub-cases (C6): alpha_t == 0, n == 0.
+
+## R23. Referee: P2 lemma_ellipse.md (Lemma R, Lemma E): ACCEPTED
+Lemma R (u = Killing xi_psi on each compact flux torus, C != 0 => xi_psi independent of psi): every line checked
+(div u = grad psi.eta, 2SB = grad psi (eta.B), closed subgroup of O(3) of dim 1, lambda C = 0). Correct.
+Lemma E (u-orbits harmonically traversed ellipses => coaxial circles => axisymmetric): Fourier modes of (1),(2)
+re-derived (a_t.a_t = a_t.a = x0_t.a_t = x0_t.a = 0); null-vector fact re-derived with nu_t = c nu + d e3,
+e3_t.nu = -d: beta d = 0, beta_t = -A d => d = 0; case I elimination alpha^2 zeta (|zeta|^2/|a|^4 - 1) = 0; case II
+mod-2 degree argument and the intersection of the two cosine graphs. Correct as written.
+
+## R24. Class (c) (closed lines, D per line; C3's open step): conditional reduction, NOT a theorem yet
+System (B): W = w(psi,t) + Lambda(psi,s), unknowns (E,F)(psi,s,t) and Lambda(psi,s), data pi = (b,w,C,p').
+No explicit s, and the group s -> s + alpha(psi) acts on solutions with pi fixed: (E,F,Lambda)(psi,s,t) ->
+(E, F + alpha' E, Lambda - alpha' C)(psi, s - alpha, t). Hence at ANY solution the extended linearisation contains
+Rel = { alpha d_s(y,Lambda) + alpha' (0, E, -C) }, and v = d_s(y,Lambda) is its alpha = 1 member. At a symmetric seed
+the alpha = const member vanishes (Rel has K+1 dims on K-jets, R15); at a non-symmetric solution it has one more.
+IF (i) ker M_N^ext(J0) = Rel(J0) + junk with zero (N-3)-jet (R15: exact mod p at seed A, N = 9, 10) and
+(ii) dim ker of the top block (columns of degree > N-3) is >= its value at J0 for every nearby solution jet,
+THEN for every solution jet-close to J0, at every nearby point: (E_s, F_s, Lambda_s) = a (0, E, -C), and from the
+1-jets d_s of this vector vanishes: Lambda_ss = 0, so D is a flux function, the label can be normalised, and Theorem A
+gives a Killing u. So nonlinear class-(c) rigidity near certified seeds reduces to (ii), a structural rank bound on
+the top three degree blocks of the extended operator ("Lemma S_ext"). Not proved; (ii) cannot be obtained from mod p
+ranks (an upper bound on a rank over Q is needed). ext_lin.pkl is built with a symmetric background (bgrel), so
+testing (ii) at non-symmetric 2-jets needs a rebuild without bgrel.
