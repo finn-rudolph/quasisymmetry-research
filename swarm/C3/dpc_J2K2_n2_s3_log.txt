@@ -1,2 +1,6 @@
 superset 12 subsets 120 grid 14 14 unknowns(full) 230
 0 ((0, 1), (0, 2), (1, -2)) best=1.0e+00 conv=0 nonK=0 W_s!=0:0  t=4s
+25 ((0, 1), (2, -2), (2, -1)) best=2.7e-02 conv=0 nonK=0 W_s!=0:0  t=58s
+50 ((0, 2), (2, -2), (2, -1)) best=1.0e+00 conv=0 nonK=0 W_s!=0:0  t=109s
+75 ((1, -2), (1, 1), (2, 2)) best=1.0e+00 conv=0 nonK=0 W_s!=0:0  t=171s
+100 ((1, -1), (2, -2), (2, 1)) best=1.0e+00 conv=0 nonK=0 W_s!=0:0  t=239s
