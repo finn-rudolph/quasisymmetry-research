@@ -1,0 +1,3 @@
+variant free superset 12 subsets 383 grid 14 14
+0 ((0, 1), (0, 2), (1, -2)) best=1.0e+00 conv=0 nonK=0  t=3s
+20 ((0, 1), (1, -1), (2, 1)) best=1.0e+00 conv=0 nonK=0  t=37s

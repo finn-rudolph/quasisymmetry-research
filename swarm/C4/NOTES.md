@@ -136,6 +136,21 @@ Hence: any C^8 strong-QS field whose direction field has an 8-jet (at some point
 Killing-symmetric field has S_u = 0 there. No bifurcation of non-Killing solutions from generic symmetric ones,
 fully nonlinear and without force balance (rigorous once linV_exact.py confirms the rank over Q).
 
+## Result R5 (numerical N=8, linV_special.py): map of the flexible locus {b : V(b) larger than Killing}
+  random quadratic field (no symmetry)                         d = 6            rigid
+  b(r) spiral with radial part (rot + transl. invariant)      d = 6            rigid
+  screw-pinch direction (0, b_theta(r), b_z(r)): twisted, curved   d = 8,10,11,12,13,14  flexible: v = f(r) xi_rot + h(r) zhat
+        with f' r b_theta + h' b_z = 0 (one function of one variable) + 2 extra; v commutes with b, but then B is the
+        isodynamic screw pinch (div b = 0)
+  sheared straight e(x), a'' = 0                               d = 8,13,18,24,31,39  (one function of two variables)
+  sheared straight e(x), a'' != 0                              d = 8,12,15,18,21     (functions of one variable)
+P1's Theorem A leaves as possible counterexamples exactly the fields whose jets are all in this locus; for a QS
+solution one needs moreover a non-Killing element COMMUTING with b. All known examples of that have one of:
+b.curl b = 0 (P1, P2), kappa = 0 (pinch), div b = 0 (screw pinch). Target class: twist, curvature and div b all
+nonzero; there (b, nu = (b x kappa)/(b.curl b), [b,nu]) is a canonical frame built without the metric, so the
+symmetry algebra is at most 3-dimensional and u exists iff all structure functions of that frame have rank <= 2.
+Proofs of L1, L2, L6, L7, D1, D4 are written out in lemmas.md.
+
 ## Next
 - Conjecture T (twisted + curved strong QS is Killing): no evidence either way beyond R1/R4. A proof would settle
   the main problem for J.B != 0 without using force balance. P1/C6 work on the same statement with force balance.
