@@ -1,5 +1,82 @@
 # C4 NOTES (symmetry field first)
 
+## FINAL SUMMARY (11-12 23:50; lane closed by the orchestrator, nothing running)
+
+Outcome: no non-Killing symmetry field u on a toroidal shell was found, with or without force balance. No proof of
+nonexistence either. What is established, by evidence level:
+
+PROVED BY HAND (proofs in `lemmas.md`)
+- L1  S B = (C'-D)/2 grad p  (README starred fact is true).
+- L2  u~ = k(p) u with k'/k = (D-C')/C gives S~ B = 0: weak QS + force balance + C != 0 is Burby's strong QS
+      (L_u B^flat = 0) plus ONE scalar condition (lambda in J = lambda u - C' B is a flux function).
+- L6  closed u-orbits: u~ = T(p) u is a circle action preserving volume, B and B^flat, also for C = 0 (then D = 0).
+- L7  if J.B != 0: B^flat is a contact form, Reeb field J/(J.B), and u = (C J + B x grad C)/(J.B) (strict contact
+      field of the Hamiltonian C). u is algebraic in the 1-jets of (B, C).
+- D1/D4  u = Omega(psi) x (Killing on each leaf) and u = xi + w zeta (two Killing fields) are never toroidal:
+      only u = k(psi) xi, or spheres / coaxial cylinders / open lines.
+- D2  straight field lines + force balance: isodynamic or grad p = 0.
+- D3  Killing shears exp(k zeta) preserve force balance, but every admissible seed is vacuum or has straight lines.
+
+SYMBOLIC, EXACT (`verify_families.py`): explicit NON-KILLING strong quasisymmetries without force balance
+(div B = div u = 0, [u,B] = 0, S_u B = 0, S_u != 0, |B| varying on the surfaces, no Euclidean symmetry of B):
+  P1'  chi = x - Gam(y), psi = z - f(chi), B = k(psi)(Gam'(y),1,0),            u = (1,0,f'(chi))
+  P1   chi = Phi(r) - theta, psi = z - f(chi), B = k(psi) zhat x grad chi,     u = (-y,x,-f'(chi))
+  P2   eta = z - Lam(r), psi = theta - K(eta), B = F(psi)(e_r + Lam'(r) zhat)/r, u = zhat + K'(eta)(-y,x,0)
+  So Burby et al.'s local question (does a non-Killing admissible u exist?) has the answer yes; refereed by P1.
+  Why force balance removes each: P1' has (J x B) x grad psi = -k^2 Gam''(Gam',1,0) (symbolic), so Gam'' = 0,
+  straight lines; P1: J x B = -k k'|grad chi|^2 grad psi - k^2 Lap(chi) grad chi needs chi harmonic and |grad chi|^2
+  a function of psi = z - f(chi), hence constant: a uniform direction (by hand); P2: C = u.B = F Lam'/r is a flux function only for
+  Lam' = c r, and then the z-symmetric seed needs A''(theta) = 0, vacuum (by hand). None is toroidal: field lines
+  are planar translates, spirals or meridional curves, flux surfaces are graphs or helicoids. All have J.B = 0.
+
+EXACT MOD p (two primes, `linV_exact.py` + `linV_modp.py`) and float SVD (`linV.py`): rigidity of strong QS
+WITHOUT force balance at Killing seeds. V(b) = {v : div v = 0, S_v b = 0} (the linearisation in u; every strong-QS
+u lies in V(b) of its own field) has d(K) = 6 = Killing for K = 1..6 at prolongation order N = 8 for generic
+axisymmetric (C(s,z) generic or constant), helical and translation seeds; N = 7 still gives 8. C = 0 (poloidal
+seed): 7,9,10,11,12,13 = k(psi) xi plus one extra. Since the rank condition is open in the jet of b, any strong-QS
+field whose direction field is jet-close to such a seed at a point is Killing there (nonlinear, no force balance;
+same mechanism as P1's Theorem A, which has force balance). NOT rigorous over Q: the exact rational reduction
+agreed at N = 5 but did not finish at N = 8.
+
+NUMERICAL ONLY
+- R4  toroidal strong QS without force balance (Burby's admissibility problem on a shell), doubly periodic maps,
+      Fourier modes |j|,|k| <= 2, 799 mode subsets, Taylor degree 2 in r: 984 converged solutions, all Killing
+      (`dp_strong.py`, `dps_J2K2_n2_flux.txt`). Variant with C not a flux function: stopped after 71 subsets,
+      53 converged, all Killing (`dps_J2K2_n2_free.txt`).
+- R3  linearised strong QS (unknowns dB, du; `lin_strongqs.py`): Killing component = two functions of two
+      variables (d = K^2+4K+9, N = 10, clean); at P1' growth linear in K (thin component), N = 10 not converged.
+- R5  flexible-locus map below (`linV_special.py`, N = 8 floats).
+- `lin_pinch.py` (poor SVD gap) and `burby_search.py` (LM does not converge) are inconclusive.
+
+FLEXIBLE LOCUS = fields b with a non-Killing v, div v = 0, S_v b = 0 (P1's case (b) for a counterexample)
+  rigid (V = Killing):   generic Killing-symmetric b with C != 0; random quadratic field; b(r) spiral with b_r != 0
+  flexible, by formula:  b perp a Killing zeta and tangent to zeta-invariant surfaces k = const   -> v = k zeta
+                         b = const (v = (-z grad h + grad^perp chi, h), h harmonic); b radial (v = r w, w on S^2)
+                         b tangent to coaxial cylinders, b = b(r)  -> v = f(r) xi_rot + h(r) zhat, f' r b_th + h' b_z = 0
+                         b = meridians of concentric spheres with axis n(r)  -> v = omega(r) x x, omega' || n
+                         b = (0, sin a(x), cos a(x))  -> contact fields u_c (a'' = 0: a function of two variables)
+  flexible, numerically: screw-pinch direction d = 8,10,11,12,13,14; sheared straight d = 8,13,18,24,31,39 (a''=0)
+                         and 8,12,15,18,21 (a''!=0); poloidal axisymmetric d = 7,9,10,11,12,13
+  A QS solution needs more: a non-Killing v COMMUTING with b. Every known case has b.curl b = 0 (P1, P2, poloidal),
+  or kappa = 0 (pinch), or div b = 0 (screw pinch, isodynamic).
+
+OPEN, and the first step for whoever resumes
+- Conjecture T: strong QS with b.curl b != 0, kappa != 0 and div b != 0 (the generic class of the target) is
+  Killing. First step: in that class (b, nu = (b x kappa)/(b.curl b), u) is a u-invariant frame and only
+  P = |nu|^2, Q = nu.u depend on s; write the six flatness equations for (P,Q) in this frame and eliminate
+  (the same tower P1 runs in coordinates). Alternatively compute the structure functions of the metric-free frame
+  (b, nu, [b,nu]): u exists iff they have rank <= 2.
+- Classify the flexible Killing seeds per toroidal mode n (4 first-order PDEs in (R,Z) for 3 unknowns); known:
+  C = 0 and b0(r). This is the complete list of possible bifurcation points of the symmetric family.
+- A statement rigorous over Q for the N = 8 rank needs rational kernel certificates (17 kernel vectors with zero
+  1-jet), or P1's symbol-lemma argument transplanted to Cartesian jets.
+
+Files: lemmas.md (proofs), verify_families.py, linV.py, linV_exact.py, linV_modp.py, linV_special.py,
+lin_strongqs.py (+ lin_strongqs_N10.txt), lin_pinch.py, dp_strong.py, dp_full.py (written, never run),
+dp_solver_c5.py (snapshot of C5's solver), burby_search.py, dps_J2K2_n2_*.txt.
+
+---- chronological notes below ----
+
 Status (11-12 23:30, after 2nd restart): lemmas L1-L7 by hand; R1 confirmed exact mod p; non-Killing local families
 P1/P2 (symbolic) but none toroidal and none with force balance; toroidal strong-QS enumeration without force balance
 finished: only Killing. Next steps at the bottom.
@@ -56,7 +133,7 @@ balance. Non-Killing admissible u cannot be reached by first-order perturbation 
   P1  : chi = Phi(r) - theta, psi = z - f(chi), B = k(psi) zhat x grad chi, u = (-y, x, -f'(chi)).
   P2  : eta = z - Lam(r), psi = theta - K(eta), B = F(psi)(e_r + Lam'(r) zhat)/r, u = zhat + K'(eta)(-y,x,0).
 All of div B, div u, [u,B], S_u B, u.grad psi, B.grad psi, u.grad|B|^2 vanish identically; S_u != 0.
-(The script prints "False" for the all-zero flag because of a Matrix type comparison; the printed residuals are 0.)
+(Flag bug fixed 23:50: the script now prints "all zero: True" for P1', P1, P2.)
 Mechanism ("Killing shear"): Psi = exp(k zeta), zeta Killing, k zeta-invariant, preserves (volume, B0, B0^flat)
 iff zeta.B0 = 0 and B0.grad k = 0; apply to a xi-symmetric B0, u = Psi_* xi. Needs the DIRECTION field b0 invariant
 under two Killing fields xi, zeta with zeta perp b0: b0 = b0(r) (rotation+translation about one axis) or b0(x).

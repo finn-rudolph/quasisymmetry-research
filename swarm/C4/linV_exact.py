@@ -28,6 +28,25 @@ def seed_poly(kind):
         C = R(13, 10)
     elif kind == "pol":
         C = sp.Integer(0)
+    elif kind == "trans":
+        # translation-symmetric seed B0 = zhat x grad Psi(x,y) + C(x,y) zhat
+        Psi2 = R(1, 2) * x**2 + R(4, 5) * y**2 + R(3, 10) * x**2 * y - R(1, 5) * x * y**3
+        C2 = 1 + R(3, 10) * x * y + R(1, 5) * x**2 - R(1, 4) * y**3
+        B0 = [-sp.diff(Psi2, y), sp.diff(Psi2, x), C2]
+        return [sp.expand(b) for b in B0], (x, y, z), (R(21, 20), R(31, 100), R(17, 100))
+    elif kind == "helical":
+        # helical seed, xi = e_z + k(-y,x,0), k = 3/5; invariants s and q = Re[(x+iy)^2 e^{-2ikz}];
+        # exact 12-jet at z0 = 0 through the Taylor polynomials of cos, sin (rational coefficients)
+        k = R(3, 5)
+        cz = sum((-1)**j * (2 * k * z)**(2 * j) / sp.factorial(2 * j) for j in range(7))
+        sz = sum((-1)**j * (2 * k * z)**(2 * j + 1) / sp.factorial(2 * j + 1) for j in range(7))
+        q = (x**2 - y**2) * cz + 2 * x * y * sz
+        Psi2 = R(1, 2) * s + R(1, 5) * s**2 + R(3, 10) * q
+        C2 = -1 + R(3, 10) * s + R(1, 5) * q
+        xi = sp.Matrix([-k * y, k * x, 1])
+        g = sp.Matrix([sp.diff(Psi2, v) for v in (x, y, z)])
+        B0 = xi.cross(g) + C2 * xi
+        return [sp.expand(b) for b in B0], (x, y, z), (R(21, 20), R(31, 100), sp.Integer(0))
     else:
         raise ValueError(kind)
     xi = sp.Matrix([-y, x, 0])

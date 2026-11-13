@@ -32,7 +32,7 @@ def check(name, B, u, psi):
                comm=sp.simplify(lie(u, B)), SB=sp.simplify(S * B),
                Bpsi=sp.simplify(B.dot(grad(psi))), upsi=sp.simplify(u.dot(grad(psi))),
                uB2=sp.simplify(u.dot(grad(B.dot(B)))))
-    ok = all((v == 0) if not isinstance(v, sp.Matrix) else (v == sp.zeros(3, 1)) for v in res.values())
+    ok = all(sp.Matrix(v).is_zero_matrix if hasattr(v, 'shape') else (v == 0) for v in res.values())
     print(f"{name}: strong-QS identities all zero: {ok}")
     if not ok:
         print(res)
