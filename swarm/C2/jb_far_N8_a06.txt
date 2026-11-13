@@ -1,0 +1,4 @@
+N=8 amp=0.6 seed diag (kd, iso, par, |B|, |grad psi|): ([np.float64(6.824117755248328e-17), np.float64(1.6873763771050804e-16)], np.float64(9.027910829792011e-17), np.float64(0.4374876481591138), np.float64(0.41475036532835036), np.float64(0.5902925012612413))
+start 0: |F| 1.5e+00 -> 6.7e-14 (46 its, 8s) | Killing defect 1.8e-01 -> 3.0e-03 (K=3), 4.0e-03 (K=6) | iso 2.00e-15 par 4.37e-01 |B| 0.41 |gp| 0.59
+start 1: |F| 1.9e+00 -> 7.8e-16 (32 its, 6s) | Killing defect 2.1e-01 -> 1.2e-12 (K=3), 5.1e-04 (K=6) | iso 1.12e-17 par 4.20e-01 |B| 0.42 |gp| 0.59
+start 2: |F| 1.4e+00 -> 2.2e-14 (18 its, 4s) | Killing defect 1.7e-01 -> 5.6e-12 (K=3), 6.4e-04 (K=6) | iso 1.16e-15 par 4.69e-01 |B| 0.44 |gp| 0.59

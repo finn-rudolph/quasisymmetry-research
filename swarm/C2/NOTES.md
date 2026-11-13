@@ -86,6 +86,24 @@ Also: regular axis impossible for J.B = 0 (appendix of the proof file).
   my reduced form (3) (s-free ODE, no U_lll, coefficient of M_l is M/(Lambda U^5)) is in
   `check_structure.py` part 2.
 
+### Round 5 (23:30-)
+- `check_surface_identity.py` (exact): with X := eta beta Lambda U^2 xi_s (the bracket of (2)),
+  Y := ln(U sqrt(beta)), the s-free constraint (3) is   M M_l = 2 U^4 Y' X - R0(U, U_l, M; l),
+  R0 quadratic in U_l (printed by the script). Using M_l = 2 eta Lambda U U_s, M = beta U^4 xi_l:
+     d(U sqrt(beta), xi)/d(s,l) = - eta sqrt(beta) R0 / (2 Lambda beta U^5)        (Jacobian form)
+  and, splitting R0 = R00 + M^2 (b'/2 - Lambda'/4Lambda), X = X0 + M^2/U^4:
+     c M^2 - 2 eta Lambda U U_s M + a = 0,  c = d_l ln(U^2 beta^{1/2} Lambda^{1/4}),
+     a = 2 U^4 Y' X0 - R00   (functions of U, U_l, U_ll, l only).
+  So the torsion variable M is ALGEBRAIC in (U, U_l, U_ll, U_s); what remains are two PDEs for the single
+  function U(s,l): M_l = 2 eta Lambda U U_s and M_s = 4 M U_s/U + beta U^4 Xi_l. Symmetric case:
+  M^2 = -a/c = const (first integral). Not yet decided whether U_s != 0 is possible.
+- Heuristic: (3) is a 2nd-order "stationary" constraint on a 3rd-order (NLS-type) flow; for homogeneous
+  coefficients such constraints give travelling waves (C3's resonant class, isodynamic); with beta_l != 0
+  there is no translation, so only U_s = 0 is expected. Not a proof.
+- Running `jb_far.py` (3D jets, MHS + J.B=0, LARGE random perturbations, grad psi(x0) frozen to avoid
+  vacuum junk; outputs jb_far_N8_a06.txt, jb_far_N8_a15.txt): looks for local non-symmetric solutions far
+  from the poloidal seed. Indicators printed: Killing defect, iso (isodynamic), par (B.grad B).
+
 ## State of the lane (for a successor)
 - J.B=0 + solid torus + analytic + nondegenerate axis: DEAD (theorem). Regular axis: DEAD (appendix A).
 - Still open: (i) smooth non-analytic (only flatness on the axis); (ii) local/shell classification:
