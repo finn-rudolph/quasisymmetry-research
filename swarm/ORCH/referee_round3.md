@@ -292,3 +292,45 @@ root rank A_8 = 471 (random g_2: 472); d Theta / d f_3 != 0 there.
 - grad P = 0 and sigma = 0: curve-independence of the limit image seen on every tested curve (lines, quadratic,
   tangent, random curves in the full 2-jet space; exact, two primes): CLAIM, not proved. If it holds, P holds on a
   neighbourhood of such direction-field jets (outside closure(Z_2)) and hypothesis (b) of B2' follows.
+
+## M12 (class (c), all lines closed, C or D varying per line: "Theorem C"), ended 14 Nov
+
+Read `swarm/M12/theorem.md` Sections 1-6 and checked Sections 2, 3, 5 line by line; 5b in outline.
+Rerun here at a third prime, p = 16777213 (`certify.py 1`, M12_PRIME = P1_PRIME = 16777213): seeds A, C, D,
+Boozer form N = 7: rank 259/276, projection [1,...,6,10,17], top kernels [7,11,12,13]; general form N = 9: rank
+507/550, projection [1,...,7,13,26,43], top kernels [17,30,36,37]; Boozer solution jet: top kernels [7,11,12,13].
+All identical to M12's two primes.
+
+**Theorem C, Boozer form (C a flux function, D varying from line to line): ACCEPTED.** Statement: a QS equilibrium
+of class (c) in the Boozer form, grad p != 0, C^10, whose adapted 9-jet at a point is close to the jet of Solov'ev
+seed A, C or D (more generally a seed in the Zariski-open set R_C of symmetric jets) is Euclidean-symmetric near that
+point: k(psi) u is a Killing field and C, D are flux functions there.
+- Section 2 (from (H_2) to the conclusion): correct. dim pi_K(ker M_N) = dim ker M_N - dim ker M_N^{>K} is right
+  (the kernel elements with zero K-jet are exactly ker of the top columns); semicontinuity plus (H) gives <= K + 1;
+  the K + 2 relabelling elements then force alpha v = alpha' r mod degree > K with alpha(0) != 0 (E > 0). The 1-jet
+  step is right: F_s = A E with A := F_s / E pointwise, and d_t F_s = A d_t E, d_s F_s = 0 give A_t = A_s = 0. Then
+  L_{ku} g = (kA - k') r = 0 for k = exp(int A), [ku, B] = 0, ku(p) = 0. The over-Q remark (rank_Q >= rank_p gives
+  only <=, the hand bound of Section 5 gives >=) is needed and correct. Theorem A is indeed not used.
+- Lemma S_ext: correct. One step is implicit and should be said in the merge: on allowed columns (h_tt = 0, tr h = 0,
+  h_pt, h_st independent of t) the second-order part of R_tt vanishes, so the five second-order rows carry the
+  whole frozen curvature symbol, whose polynomial kernel is {sym grad zeta} (3D: Ricci determines Riemann). Counts
+  checked: 3N+7 (general), 2N+6 (Boozer, a = lambda n), N+5 (a = 0); image of the frozen Raychaudhuri rows <= the
+  2N-1 z-affine (= t-affine) polynomials. Lemma X: correct (a - grad f is a 2D Killing field of degree >= 2, so 0).
+- Lemma D2 (Section 5): correct. Checked: block-triangular formula (5.1); sigma_{N-1} = 0 for horizontal
+  z-independent zeta_N; (5.2) from sigma(B) = 0 and L_B sigma = 0 at degree N-1; the z^2 part of div zeta_{N+1} is
+  -(1/2) b.Lap zeta_N (div zeta_N = 0), which is the X^chi condition; the Boozer condition by 2D Helmholtz; the
+  Raychaudhuri symbol rho(h) = -(div h).a, which is exact in adapted coordinates on h with h_tt = 0, d_t sigma = 0,
+  d sigma = 0, d_t h = 0 (5b(1): dGamma^i_tt = -h^i_l a^l, dGamma^i_it = 0 by unit Jacobian, first-order part of
+  dGamma^i_jt is (1/2)(d sigma)^i_j + (1/2) d_t h^i_j); the identity b.Lap(S_N b) = 2 (b.grad)(b.Lap zeta_N); the
+  surjectivity onto t-affine polynomials near J0 by semicontinuity. Independence of the relabelling element from
+  X^chi uses its dLambda-component C0 psi^{N-1} != 0, i.e. C0 != 0: true near the seeds (f0 = 19/10, 7/5, 5/3).
+  X^chi has dimension >= 3 (exactly 3 when b != 0).
+- Section 5b (all t-independent symbol-kernel elements extend one level, both forms): plausible and consistent with
+  the exact counts; checked in outline only (the cancellations in (2) use that grad f is a gradient and Hess f is
+  symmetric; not redone term by term). Gives top-two-block kernels >= 2N + 12 in the general form.
+- **General form (C varying per line too): OPEN**, conditional on Lemma D3 (6 elements extend two levels at solution
+  jets near J0; exact evidence at seeds A, C, D and at non-symmetric truncated solution jets, N = 7, 9, three primes
+  for the seeds). M12's suggested route (the zeta-computation one level further, z^3/z^4 terms, 2-jet of B) is the
+  natural one.
+- Scope as stated in theorem.md Section 6: local, near seeds in R_C; solutions whose jets avoid R_C (the class (b)
+  analogue for (c)) are not covered; C = 0 excluded; C^10.
