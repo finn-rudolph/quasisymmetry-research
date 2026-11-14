@@ -1,7 +1,8 @@
 # M3 notes: the near-axis obstruction as a quadratic form in the non-circularity
 
-Status (11-14 09:35): P2's fourth-order family explained as second-order perturbation theory about a
-bifurcation seed (numerical). Next: minimise the quadratic obstruction over the bifurcation locus.
+Status (11-14 10:00): P2's fourth-order family explained as second-order perturbation theory about a
+bifurcation seed (numerical). Minimising Q along B_2 drifts to infinity (Q ~ |v|^-0.6); D o|_T has rank 7 < 8.
+Next: is the rank deficiency structural (identity), and P_6 (count says o != 0 on all of B_n).
 
 ## Plan (from MISSION.md, refined)
 1. Analyse P2's fourth-order family (sol_f_N5_nf4{_f05,,_f2}.pkl, nfp 2, axis mode cos(2 phi) frozen at eps):
@@ -32,6 +33,17 @@ bifurcation seed (numerical). Next: minimise the quadratic obstruction over the 
   .05, .1 and iota0 -> 0.216. => P2's floor 0.10 eps^2 IS this second-order obstruction at (a seed near) this
   bifurcation seed. Residual spread over orders 0..5 by the least squares (4.5e-2 ... 2e-3).
   Pitfall: including v itself among the first-order freedoms gives Q = 0 trivially (rescales eps).
+
+- R5 (`secord.py`): plain LM on the full second-order system G = [R_axi; J V; R''[V,V]/2 + J Z2] trades constraint
+  violation for Q (|G| .096 -> .047 in 50 its, constraints violated by .02-.03): not useful, replaced by R6.
+- R6 (`lsred.py`): minimise Q along B_n (tangent Gauss-Newton + Newton projection onto B_n, z2 by variable
+  projection). Works (|C| 1e-13 throughout), but Q falls only as the high-order data blow up:
+  Q .096/.051/.034/.025/.018 at |v| 39/69/127/190/340, v's x_3,x_4,x_5 parts 16->45, 12->84, 30->132, B_5 -> 17.
+  So along this path Q -> 0 only in a degenerate limit (as P2's bifurcation searches at P_4 drifted).
+- R7 (`locrank.py`) at the seed: dim T(constraint set in (za,v)) = 21 (= dim B_n 19 + dangling 2); the
+  obstruction space is 8-dim (rank of span{r, D o} = 8), but D o|_T has rank 7: s.v. .12, 6.6e-3, 6.2e-3, 3.1e-3,
+  8.4e-4, 1.5e-4, 8.7e-5, then 1e-13. o itself lies in range(D o) up to 5e-6; the min-norm linear step to o = 0 has
+  size 640 (far outside the linear regime).
 
 ## Dead ends
 (none yet)
