@@ -1,0 +1,12 @@
+[k22] start |c|rel 6.775e-05 sigma 0.9484
+[k22] it 0: frac 1.0 |c|rel 2.991e-05 |step| 6.5e-01 sigma 0.9484 strain0 2.46e+00 cos/sin [-0.644  0.218  0.974] sv min 4.2e-11 max|X_L| 1.3e+00 [17s]
+[k22] it 1: frac 1.0 |c|rel 1.438e-05 |step| 1.2e+00 sigma 0.9484 strain0 2.11e+00 cos/sin [-0.644  0.218  0.974] sv min 4.2e-11 max|X_L| 2.4e+00 [26s]
+[k22] it 2: frac 1.0 |c|rel 7.093e-06 |step| 2.2e-01 sigma 0.9484 strain0 2.08e+00 cos/sin [-0.644  0.218  0.974] sv min 1.5e-11 max|X_L| 2.6e+00 [38s]
+[k22] it 3: frac 1.0 |c|rel 3.512e-06 |step| 6.3e-01 sigma 0.9484 strain0 1.97e+00 cos/sin [-0.644  0.218  0.974] sv min 2.8e-11 max|X_L| 3.2e+00 [49s]
+[k22] it 4: frac 1.0 |c|rel 1.735e-06 |step| 1.0e+00 sigma 0.9484 strain0 1.82e+00 cos/sin [-0.644  0.218  0.974] sv min 3.0e-11 max|X_L| 4.3e+00 [58s]
+[k22] it 5: frac 1.0 |c|rel 8.607e-07 |step| 7.8e-01 sigma 0.9484 strain0 1.76e+00 cos/sin [-0.644  0.218  0.974] sv min 1.7e-11 max|X_L| 5.0e+00 [68s]
+[k22] it 6: frac 1.0 |c|rel 4.144e-07 |step| 3.3e+00 sigma 0.9484 strain0 1.55e+00 cos/sin [-0.644  0.218  0.974] sv min 8.3e-12 max|X_L| 8.3e+00 [75s]
+[k22] it 7: frac 1.0 |c|rel 2.047e-07 |step| 6.3e-01 sigma 0.9484 strain0 1.53e+00 cos/sin [-0.644  0.218  0.974] sv min 4.9e-12 max|X_L| 8.7e+00 [80s]
+[k22] it 8: frac 1.0 |c|rel 1.017e-07 |step| 1.7e+00 sigma 0.9484 strain0 1.47e+00 cos/sin [-0.644  0.218  0.974] sv min 4.7e-12 max|X_L| 1.0e+01 [86s]
+[k22] it 9: frac 1.0 |c|rel 5.472e-08 |step| 5.0e+00 sigma 0.9484 strain0 1.32e+00 cos/sin [-0.644  0.218  0.974] sv min 1.2e-12 max|X_L| 1.6e+01 [96s]
+[k22] it 10: frac 1.0 |c|rel 2.728e-08 |step| 1.6e+00 sigma 0.9484 strain0 1.31e+00 cos/sin [-0.644  0.218  0.974] sv min 1.6e-12 max|X_L| 1.6e+01 [105s]

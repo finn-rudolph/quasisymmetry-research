@@ -1,0 +1,5 @@
+[n22] start |c|n 1.604e-07 sigma 0.9502
+[n22] it 0: frac 0.5 |c|n 6.790e-08 |step| 1.0e+01 sigma 0.9367 strain0 2.02e+00 cos/sin [-0.643  0.229  0.974] sv min 1.6e-10 max|X_L| 3.1e+00 [49s]
+[n22] it 1: frac 0.03 |c|n 6.587e-08 |step| 1.1e-02 sigma 0.9359 strain0 2.02e+00 cos/sin [-0.642  0.229  0.974] sv min 4.8e-10 max|X_L| 3.1e+00 [125s]
+[n22] it 2: frac 0.03 |c|n 6.390e-08 |step| 1.0e-02 sigma 0.9351 strain0 2.02e+00 cos/sin [-0.641  0.228  0.974] sv min 4.7e-10 max|X_L| 3.2e+00 [198s]
+[n22] it 3: frac 0.03 |c|n 6.199e-08 |step| 1.0e-02 sigma 0.9342 strain0 2.03e+00 cos/sin [-0.639  0.228  0.974] sv min 4.5e-10 max|X_L| 3.2e+00 [272s]

@@ -38,12 +38,21 @@ def dtrue(S, Sn, X, cut=1e-13, gauge_fix=True):
     for j, col in enumerate(lev1):
         Xk[:] = 0; Xk[col] = 1.0
         Ak = ((rs[:, None] * Sn.jacobian(Xk)) * cs[None, :])[np.ix_(tr, tc)]
-        dPk = -(P @ Ak @ Ap + Ap.T @ Ak.T @ P)
+        # frame-independent derivative of the genuine conditions: P (dF - dA A^+ F); the term (A^+)^T dA^T P F of
+        # dP F lies in range(A) (frame tilt) and vanishes at zeros, so it is NOT included
+        dPk = -(P @ Ak @ Ap)
         t1 = T[col, :]                                    # level-1 components (scaled = unscaled at level 1)
         dPF += np.outer(dPk @ Ft, t1)
     D0 = P @ dF
     Dt = D0 + dPF
     Drel = Dt / nF - np.outer(c, Ft @ dF) / nF ** 3
+    dtrue.T, dtrue.cs = T, cs[~tc]
+    # low-level normalisation (cannot be gamed by the high levels): c_n = P F_top / |X_2|^L, |X_2| unscaled
+    l2 = S.collev == 2
+    X2 = X[l2]; n2 = np.linalg.norm(X2)
+    dX2 = cs[~tc][l2][:, None] * T[l2]                 # unscaled level-2 components of the tangent vectors
+    dtrue.cn = c / n2 ** L
+    dtrue.Dn = Dt / n2 ** L - np.outer(c / n2 ** L, L * (X2 @ dX2) / n2 ** 2)
     return c / nF, D0 / nF, Dt / nF, Drel
 
 

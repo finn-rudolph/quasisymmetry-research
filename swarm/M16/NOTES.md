@@ -81,3 +81,26 @@ degree d has level sum d+3, so stage L (top level L) is affine in the levels > L
 - Exact (transfer.py, mod p, generic X_1, X_2): the level-(L-1) symbol kernel (dim L+4) enters the level-L genuine
   conditions with rank L-1 for L = 6..11 (L=4: 1, L=5: 3); at the axisymmetric seed L-3. (Unaffected: these
   directions do not move X_1.)
+- Objective pitfall: c_rel = |P F_top|/|F_top| can be lowered without bound by inflating the absorbable (in-range)
+  part of the level-10 inhomogeneity through X_9 (exact-Jacobian GN halved c_rel per step while the level-9
+  coefficients doubled: the 1/x pattern of a root at infinity; runs/gn2_k22.txt). The LM decrease 6e-2 -> 7e-5 of
+  R5 (cgn.py, same normalisation) is therefore not evidence of anything. Fair objective (dtrue.cn):
+  c_n = P F_top / |X_2|^L with |B(0)| = 1 (gauge invariant, built from the 2-jet only). gn2.py now uses it.
+
+## R7 (the decisive count; rank1fix.py, transfer.py; exact ingredients + clean float ranks)
+- Frame effects: P(X_1) and the syzygy functionals depend on the 1-jet, so any derivative along 1-jet directions
+  picks up terms that vanish only at zeros (dtrue.py "with dP" gave rank 24 > 21 at level 9: inflated). Clean test
+  (rank1fix.py): T' = {t in T Z_L : t_1 = 0} (P constant there, derivative exact). Results: level 8 on T' (37):
+  rank 15 = full; level 9 (T' 35): 21 = full (b3_L8, d22_L8); level 10 (T' 28): rank 23 at d22_L9, b3_L9, d27_L9
+  (gaps 3e-9|3e-16, 3e-5|5e-14, 7e-7|2e-15), the 5-dim defect = the 5 directions of the level-9 symbol kernel that
+  the level-10 conditions do not see (exact transfer rank 9 of 14, transfer.py).
+- COUNT (corrects R2/R6 "isolated at stage 10"): c_10 is affine in X_9 and constant along the 5 junk directions, and
+  covariant under the 5-dim gauge group, so pi_9(Z_10) minus Sym is invariant under 5 junk translations + 5 gauge
+  motions: dim >= 10 if non-empty, while the 28 conditions have rank <= 33 - 10 = 23 there. Equivalently: c_10 is a
+  section of a rank-28 bundle over the 23-dim quotient Z_9/(junk, gauge); after eliminating the 9 effective X_9
+  directions: 19 conditions on W_8/G (14-dim). Generic expectation: NO zeros; overdetermined by 5 at stage 10.
+  Same bookkeeping at level 9: 21 conditions on Z_8/(junk 5, gauge 5) = 30-dim: fine (W_8 = 9 + 10 = 19, observed).
+  Stage 11 for a hypothetical stage-10 jet: 36 conditions, X_10 enters with rank 10 (exact) -> 26 more conditions.
+- Consistent numerics: 0 non-symmetric stage-10 solutions from 12 continuation paths (5 ended on the symmetric
+  locus at stage 9/10, others stalled at near-degenerate points G0 ~ 0 or failed); fair-objective GN from the
+  strongly non-symmetric d22 (sigma .95): c_n 1.6e-7 -> 6.2e-8 in 4 steps and crawling (runs/gn2_n22.txt).
