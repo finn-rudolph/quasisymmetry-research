@@ -1,4 +1,21 @@
-=== 4 8 1 U:swarm/M7/u_c_N3_M8_p1.npz 1200
-N=4 M=8 Nth=40 planar=True nx=409 nres=2001 |r0|=3.210e+01
-  start: b1:2.8e-06 c1:2.0e-06 e1:1.3e-06 a3:1.6e-06 b3:2.4e-06 c3m:1.6e-06 d2:1.9e-06 a4:1.6e+00 b4:6.4e+00 c4:2.1e+01 d3:7.3e+00 e3:6.3e+00 phi5:2.1e+01
-  progress 122s best |r|=1.248e-05
+=== 4 8 1 U:swarm/M7/u_c_N4_M8_p1.npz 1200
+N=4 M=8 Nth=40 planar=True nx=409 nres=2001 |r0|=1.248e-05
+  start: b1:4.1e-06 a1:3.9e-06 c1:1.9e-06 a2:1.2e-06 b2:2.3e-06 c2:2.4e-06 d1:2.3e-06 e1:2.1e-06 a3:2.2e-06 b3:3.7e-06 c3m:1.7e-06 d2:3.9e-06 a4:3.4e-06 b4:4.0e-06 c4:1.1e-06 d3:4.2e-06 e3:2.1e-06 phi5:3.1e-06
+  progress 122s best |r|=1.052e-05
+  progress 242s best |r|=9.149e-06
+  nfev=1200 time=300s |r|=8.529e-06 status=0
+  b1:2.3e-06 b1s:2.1e-16 a1:1.6e-06 c1:2.3e-06 a2:1.0e-06 b2:2.8e-06 c2:9.7e-07 d1:2.8e-06 e1:1.1e-06 a3:1.0e-06 b3:1.5e-06 c3m:1.0e-06 c3:6.9e-07 d2:1.5e-06 a4:2.3e-06 b4:3.3e-06 c4:9.2e-07 d3:3.4e-06 e3:1.2e-06 phi5:1.8e-06 per:7.7e-09
+  largest block norm 3.84e+00, largest last-2-mode norm 4.71e-04
+=== 5 8 1 U:swarm/M7/u_c_N4_M8_p1.npz 1200
+N=5 M=8 Nth=40 planar=True nx=562 nres=2921 |r0|=7.323e+00
+  start: b1:2.3e-06 a1:1.6e-06 c1:2.3e-06 a2:1.0e-06 b2:2.8e-06 d1:2.8e-06 e1:1.1e-06 a3:1.0e-06 b3:1.5e-06 c3m:1.0e-06 d2:1.5e-06 a4:2.3e-06 b4:3.3e-06 d3:3.4e-06 e3:1.2e-06 a5:1.9e-02 b5:1.1e+00 c5m:1.7e+00 c5:6.3e+00 d4:3.1e+00 phi6:7.5e-01
+  progress 123s best |r|=5.858e-05
+  progress 243s best |r|=4.678e-05
+  progress 364s best |r|=3.805e-05
+  progress 484s best |r|=3.099e-05
+  progress 604s best |r|=2.462e-05
+  progress 725s best |r|=1.989e-05
+  progress 847s best |r|=1.745e-05
+  progress 967s best |r|=1.593e-05
+  progress 1088s best |r|=1.454e-05
+  progress 1209s best |r|=1.353e-05

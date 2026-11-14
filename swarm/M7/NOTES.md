@@ -3,11 +3,21 @@
 Definition met by everything here: weak QS (W) (symmetry-field / triple-product form; with all lines closed:
 every line of a surface carries the same |B| profile up to a shift). NOT the Boozer form.
 
-## Status (11-14 10:40)
-tpsa_tower.py written and VALIDATED (check_cart.py: independent Cartesian recomputation; (a),(b),(c),(e) hold
-to round-off 1e-14..1e-10 for N = 3 general and N = 4 planar; (d') at order n-1 equals d/ds of Phi_n (non-mean),
-so the Phi_n formula is confirmed; top harmonics of Phi_n and Jac^(n) vanish identically). Valid Taylor degree
-of Phi_{N+1} is K - lag (lag 5, 7, 10 for Phi_3, Phi_4, Phi_5 at the first try). Next: ranks vs K, then LM.
+## SUMMARY / STATUS (read first; 11-14 ~13:00)
+Definition: weak QS (W) only. L2's branch (B0 varying along a closed regular axis).
+1. Local exact-Taylor towers (tpsa_tower.py generic point, tpsa_infl.py at a curvature zero; both validated by an
+   independent Cartesian recomputation, check_cart.py): L2's function count holds LOCALLY (Jacobian null dim
+   +1/degree through Phi_4, -1/degree through Phi_5; planar 0 and -2), also at a curvature zero, where the
+   pointwise conditions are independent (formally harmless). Local solution set through Phi_5 has ~50 constants,
+   so a local nonlinear decision needs Taylor degree ~63 (float64 loses rank gaps from K ~ 26): not done.
+2. Periodic eliminated solver (per_tower.py): ill-conditioned (residual ~ k^8), Galerkin solutions fake. Dropped.
+3. Periodic UNELIMINATED solver (unel.py, unel_solve.py; all frame components unknown, (a)-(e)+Phi_{N+1} as
+   oversampled residuals, no division by sig'): count+1 control (planar S_3) converges spectrally
+   (|r| 6.2e-6 at M=8 -> 1.0e-8 at M=12). Running drive3.sh -> runs/drive3.txt: planar S_4 (count 0), planar S_5
+   (count -2), general S_4 (count -1) floors vs M. Checkpoints u_c_N{N}_M{M}_p{p}.npz (best point, every 2 min).
+   To resume: rerun drive3.sh lines from the checkpoints (start arg U:<npz>). Use SW_MEM_GB=6 (virtual memory).
+4. result.md: sections 1-2 written; add the floors table and conclusion.
+CAUTION: pkill -f kills your own shell; kill by PID.
 
 ## R1-R2 (11-14 10:40-11:05): local Taylor version validated; linear count local; float64 Taylor too ill-conditioned
 - check_cart.py: all equations reproduced to round-off (see status). rank.py (eliminated system, Jacobian of
