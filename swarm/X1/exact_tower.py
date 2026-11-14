@@ -74,6 +74,7 @@ class Series:
         self.r, self.c = ring, c
         self.v = ring.K if v is None else v
         self.d = d
+        self.zero = d is None and not np.any(c)
 
     def __add__(a, b):
         if not isinstance(b, Series):
@@ -97,6 +98,9 @@ class Series:
             b = a.r.red(a.r.scalar(b))
             return Series(a.r, a.r.red(a.c*b), a.v, None if a.d is None else a.r.red(a.d*b))
         r = a.r
+        if a.zero or b.zero:
+            shape = np.broadcast_shapes(a.c.shape, b.c.shape)
+            return Series(r, np.broadcast_to((a.c if a.zero else b.c), shape), min(a.v, b.v))
         c = r.conv(a.c, b.c)
         d = None
         if b.d is not None:
@@ -251,9 +255,10 @@ class Tower:
         for nm,sz in self.lay:
             sl=self.sl[nm]
             if sz==self.K+1:
-                data[nm]=Series(r,r.red(xf[sl][None,:]),d=None if directions is None else directions[sl][None,:,:])
+                d=None if directions is None or not np.any(directions[sl]) else directions[sl][None,:,:]
+                data[nm]=Series(r,r.red(xf[sl][None,:]),d=d)
             else:
-                data[nm]=[r.const(xf[j],None if directions is None else directions[j]) for j in range(sl.start,sl.stop)]
+                data[nm]=[r.const(xf[j],None if directions is None or not np.any(directions[j]) else directions[j]) for j in range(sl.start,sl.stop)]
         return data
 
     def build(self,xf,directions=None):
@@ -330,12 +335,13 @@ class Tower:
             if not hh: continue
             P=self.project(self.phi(n,B['X'],B['Xt'],B['Xz']),hh)
             vals.append(P.c[:,1:P.v+1].ravel())
-            if directions is not None: ders.append(P.d[:,1:P.v+1].reshape(-1,self.r.D))
+            if directions is not None:
+                ders.append(np.zeros((len(hh)*max(P.v,0),self.r.D)) if P.d is None else P.d[:,1:P.v+1].reshape(-1,self.r.D))
             groups.append((f'phi{n}',len(hh)*max(P.v,0),P.v))
             labels.extend((f'phi{n}',h,k) for h in hh for k in range(1,P.v+1))
         for tag,c,d in self.pts:
             vals.append(c)
-            if directions is not None: ders.append(d)
+            if directions is not None: ders.append(np.zeros((len(c),self.r.D)) if d is None else d)
             groups.append((f'pt_{tag}',len(c),0)); labels.extend((f'pt_{tag}',j,0) for j in range(len(c)))
         res=np.concatenate(vals); der=None if directions is None else np.concatenate(ders)
         self.groups,self.labels=groups,labels

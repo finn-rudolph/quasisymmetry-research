@@ -1,0 +1,1 @@
+ITER 0 scaled 4.20621872E-3 rawmax 6.75135789E+5 jac_seconds 19.94 elapsed 19.94
