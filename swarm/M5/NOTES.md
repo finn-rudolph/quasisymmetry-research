@@ -1,7 +1,7 @@
 # M5 notes (open item 3: near precise QA / QH, does the Boozer breaking tend to zero?)
 
-Status 11-14 11:45: B2 stalled (it 51-79) at total 2.47e-7; K=400 continuation K4 running (run_k4.sh -> bz3_QA_K4.txt),
-then QH H1 starts by itself (same script).
+Status 11-14 12:42: resumed after the orchestrator restart (all my jobs had been killed). K4 had finished 8 steps
+(2.400e-7 -> 2.367e-7, stalled). Running run_resume.sh: quadsub.py at the K4 point (quadsub_K4.txt), then QH H1.
 
 ## SUMMARY (read first; all numerical, float64, CLAIM level)
 1. ARTEFACT in L1's optimiser (and my first A-series runs): traced lines start at points fixed in space; the
@@ -20,7 +20,8 @@ then QH H1 starts by itself (same script).
    6-17e-8, lin floor/breaking 0.67). Field B2_end.npz VALIDATED on 6 independent axis-relative surfaces
    (rho = .025...275): max mode <= 7e-8, rms <= 1.3e-7 (precise QA: max 3-7e-5, i.e. ~1000x lower).
 4. The K=200 stall is (at least partly) resolution: at the stall point K=400 lowers the linear-model floor from
-   1.66e-7 to 3.2e-8, but the nonlinear steps gain only ~0.4%/step (K4: 2.472e-7 -> 2.380e-7 in 3 steps).
+   1.66e-7 to 3.2e-8, but the nonlinear steps gain only ~0.2-0.4%/step (K4: 2.472e-7 -> 2.367e-7 in 8 steps,
+   lin floor 3.9e-8): K=400 also stalls, by curvature.
    The profile at the stall is flat in rho (inner lines not smaller), i.e. NOT the rho^k pattern of a near-axis
    obstruction. Verdict for QA: no floor established down to ~1e-7 at rho<=.3; neither is geometric decay to 0:
    progress is limited by ill-conditioning + curvature (second-order terms ~3|da|^2) and by K.
