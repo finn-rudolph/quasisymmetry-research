@@ -104,6 +104,16 @@ content gives a much steeper law (p ~ 6-10 as seen outside), an optimiser/repres
   3.8-4.1 outside). Every m <= 4 scales with ~rho_max^(3.5-4) at fixed x, inside AND outside the optimised
   region: the optimum is a rescaled copy (near-axis homogeneity), not a fixed-level floor. m=4 (order >= 4)
   scales with 3.3-3.7 < 4: the optimiser lets its order-4 coefficient grow ~1.4x per halving.
+- FINAL W075 field (it 26) validated (spec_W075end.jsonl, NSTEP 512, 40 transits, 11 independent lines): rms
+  breaking 5.6e-10..9.0e-10 inside, 1.34e-9 at .075 (max |sin| 4e-12, fit res <= 3e-10 except one line); outside
+  4.0e-9 (.0875), 8.9e-9 (.1), 2.9e-8 (.125), 6.9e-8 (.15). Edge content again (4,4),(4,2),(5,-4).
+  KEY: per-m scaling W15b -> W075_end at matched x (mscale.py): m1 3.8-4.1, m2 3.8-4.0, m3 4.0-4.2, m4 3.7-4.2,
+  m5 4.0 at EVERY x from .08 to 1.17; only m0 is lower (3.1-4.0; 2.2 at a zero crossing). So every m >= 1 scales
+  as rho_max^4.0 (+-0.2): the optimum is a rescaled copy with exponent 4 = a FOURTH-ORDER near-axis
+  obstruction; m1/m3 (where a third-order obstruction would sit) scale with 4, not 3. The lower total exponent
+  (3.3-3.9) comes from m=0 = on-axis/order-0 compensation content, which is at the RK4 level of the W075
+  optimisation (NSTEP 256: ~1e-10, i.e. 10-20% of its inner values): the optimiser cancels the integration
+  error with true m=0 content (to be checked on W0375, optimised at NSTEP 512).
 - chain6.sh: W0375 to stall (< 1% over 4 its) -> QH warm start from H1 at rho_max .125 (NSTEP 192) -> QH .0625.
 
 ## Plan
