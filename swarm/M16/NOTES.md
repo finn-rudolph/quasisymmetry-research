@@ -62,10 +62,22 @@ degree d has level sum d+3, so stage L (top level L) is affine in the levels > L
   conditions vanish (|c| ~ 1e-15) and their differential along T Z_L has rank 12-13 (vs 21/28 at non-symmetric jets).
 - Correct tangent cut: J_9 at non-symmetric jets is ill-conditioned but regular: rank 561 (= #eq - C(9,3)), smallest
   kept singular value 5e-11, then 1.6e-15 => dim T Z_9 = 33 (the 1e-9 cut used before was too coarse).
-- STRUCTURAL RANK DEFECT AT LEVEL 10: at every non-symmetric stage-9 jet tested (b3_L9, d22_L9, 7 random-walk
+- [RETRACTED in R6: artifact of a missing dP F term] STRUCTURAL RANK DEFECT AT LEVEL 10: at every non-symmetric stage-9 jet tested (b3_L9, d22_L9, 7 random-walk
   samples near d22) the 28 level-10 genuine conditions have rank 27 along T Z_9 (33-dim; clean gaps 8.6e-10|1.5e-15,
   5.8e-7|2.3e-14), also on the gauge-fixed 28-dim slice. The 14-dim level-9 symbol kernel enters them with rank 9
   only (5 directions unseen until level 11). Levels 8 and 9 have full rank (15, 21). So c: Z_9 -> R^28 has a
   27-dim image locally: c = 0 is 28 equations on 27 effective unknowns (cf. M10's o = Phi(lambda), R^3 -> R^4).
 - d22 (sigma = |S_u(0)|/|grad u(0)| = 0.95, strongly non-symmetric, non-degenerate): stage-10 homotopy fails at
   t = 0.003. Constrained LM on the gauge-fixed Z_9 (cgn.py, |c| relative to the level-10 inhomogeneity) running.
+
+## R6 (CORRECTION; dtrue.py, transfer.py)
+- The level-(L+1) conditions are c(X) = P(X_1) F_top(X), P = projector onto the cokernel of the level-(L+1) symbol,
+  which depends (linearly through the symbol) on the level-1 data X_1. nexttest/rank10/cgn differentiated with P
+  frozen. With the exact derivative (dP = -(P dA A^+ + (A^+)^T dA^T P), dtrue.py) the 28 level-10 conditions have
+  FULL RANK 28 along T Z_9 at d22_L9, b3_L9 and the LM end point (and the normalised c_rel has rank 28 on the
+  gauge-fixed 28-dim slice; smallest singular values 1e-9..1e-10 relative, then 0 or 1e-14). The rank-27 claim of
+  R5 is withdrawn; the generic count stands (non-symmetric 9-jets at stage 10 isolated mod gauge, if any).
+  The LM crawl (|c|rel 6.2e-2 -> 7e-5 -> slow) was the wrong Jacobian; rerun with the exact one.
+- Exact (transfer.py, mod p, generic X_1, X_2): the level-(L-1) symbol kernel (dim L+4) enters the level-L genuine
+  conditions with rank L-1 for L = 6..11 (L=4: 1, L=5: 3); at the axisymmetric seed L-3. (Unaffected: these
+  directions do not move X_1.)

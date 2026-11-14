@@ -25,3 +25,19 @@
    L7: dimT 42 gap 1e-06|8e-17 proj [19, 24, 25, 30] cos +0.40 sin 0.61 0.50 sig0 2.4e-02 (S_u from deg 0)
    L8: dimT 40 gap 2e-08|2e-15 proj [19, 22, 22, 22, 27] cos +0.46 sin 0.17 0.50 sig0 5.3e-02 (S_u from deg 0)
    L9: FAIL t=0.896 |F|=2.3e-15
+[d24] 694s
+   L5: dimT 35 gap 1e-02|7e-17 proj [19, 25] cos -0.08 sin 0.67 0.27 sig0 6.7e-02 (S_u from deg 0)
+   L6: dimT 40 gap 3e-03|8e-17 proj [19, 24, 29] cos -0.11 sin 0.34 0.19 sig0 1.0e-01 (S_u from deg 0)
+   L7: dimT 42 gap 2e-04|6e-17 proj [19, 24, 25, 30] cos +0.03 sin 0.04 0.31 sig0 5.1e-02 (S_u from deg 0)
+   L8: dimT 40 gap 2e-06|7e-16 proj [19, 22, 22, 22, 27] cos -0.01 sin 0.02 0.30 sig0 1.0e-01 (S_u from deg 0)
+   L9: dimT 33 gap 3e-09|6e-16 proj [14, 14, 14, 14, 14, 19] cos -0.07 sin 0.01 0.38 sig0 4.6e-02 (S_u from deg 0)
+   L10: FAIL t=1.000 |F|=3.5e-04
+[d25] 3s
+   L5: dimT 35 gap 2e-05|8e-17 proj [19, 25] cos +0.06 sin 0.42 0.11 sig0 8.9e-02 (S_u from deg 0)
+   L6: dimT 40 gap 5e-07|1e-16 proj [19, 24, 29] cos -0.05 sin 0.01 0.12 sig0 7.4e-02 (S_u from deg 0)
+   L7: FAIL t=0.062 |F|=7.6e-15
+[d26] 16s
+   L5: dimT 35 gap 1e-02|9e-17 proj [19, 25] cos +0.34 sin 0.74 0.35 sig0 3.9e-01 (S_u from deg 0)
+   L6: dimT 40 gap 2e-04|7e-17 proj [19, 24, 29] cos -0.19 sin 0.72 0.27 sig0 4.4e-01 (S_u from deg 0)
+   L7: dimT 42 gap 3e-08|7e-17 proj [19, 24, 25, 30] cos -0.09 sin 0.49 0.09 sig0 5.0e-01 (S_u from deg 0)
+   L8: FAIL t=1.000 |F|=6.9e-12

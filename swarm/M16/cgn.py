@@ -37,7 +37,9 @@ def cond_and_D(S, Sn, X, rgap=1e-13):
     Tf = T - Gq @ (Gq.T @ T)
     uf, sf, _ = np.linalg.svd(Tf, full_matrices=False)
     Tfix = uf[:, :T.shape[1] - Gg.shape[1]]
-    D = Q.T @ Js[np.ix_(top_r, ~top_c)] @ Tfix / np.linalg.norm(Fs[top_r])
+    nF = np.linalg.norm(Fs[top_r])
+    dF = Js[np.ix_(top_r, ~top_c)] @ Tfix                 # derivative of the level-(L+1) inhomogeneity
+    D = (Q.T @ dF) / nF - np.outer(c, Fs[top_r] @ dF) / nF ** 2   # exact derivative of c_rel = Q^T F / |F|
     return c, D, Tfix, cs[~top_c]
 
 
