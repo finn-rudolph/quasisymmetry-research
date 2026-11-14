@@ -1,8 +1,8 @@
 # L5 NOTES: the chart (p, b = B^2, e = |grad p|^2)
 
-STATUS (13 Nov ~23:55): chart system derived and checked; jet machinery works; symbol counts done; LM at N=5
-finds only C(0)=0 jets (C!=0 runs stall ~1e-3), but LM also fails at N=4 with C fixed although N=4 C!=0 jets
-exist -> LM evidence unreliable; now: completing the system (Raychaudhuri) and order-by-order construction.
+STATUS (14 Nov 00:05): chart system derived and checked. C != 0 chart jets EXIST at N=5 (continuation from N=4
+solutions: 4/4 converge to 1e-14; random starts failed: LM artefact, earlier 'N=5 obstruction' retracted).
+Running: continuation chain N=5 -> 11 (chain.py, chain_s4.txt) to find where (if anywhere) the obstruction is.
 
 ## Plan
 1. chart_system.md: the system in the chart, embedding form X(p,b,e) in R^3 (flatness automatic).
@@ -52,5 +52,14 @@ exist -> LM evidence unreliable; now: completing the system (Raychaudhuri) and o
   (e = |grad p|^2) is a zeroth-order (algebraic) gauge condition for the third coordinate; its symbol vanishes on
   the gauge direction v || X_e (X_e . grad p = 0). So the random-point counts above are not the relevant ones.
 
+- Continuation in N works much better than random starts: ray N=3 -> N=4 from 5 saved N=3 solutions: 5/5
+  converge (batch_N4_ray_cont.txt) vs 1/5 from random starts.
+- Running (queue2.sh, 14 Nov 00:01): plain N=4 save (10 seeds) -> N=5 continuation; ray N=4 -> N=5
+  continuation; s-gauge N=5 (no constraint, and e_s(0) = 1.0, 0.2, 0.05); box-bounded N=5.
+- Hypothesis now tested: the first-order asymmetry es = e_s(0) (s-gauge, normalised b0=1, |u0|=1, C0=0.7) is
+  bounded at each jet stage N, with the bound shrinking in N (P1: near symmetric seeds v(0) != 0 is allowed up to
+  X-stage ~6 linearly). es_path.py N es0 step esmax seed: continuation in es at fixed N (next to run).
+
 ## Dead ends
-(none yet)
+- 'Obstruction at N=5' (random-start LM 0/5): artefact; continuation from N=4 solutions converges (batch_N5_cont.txt).
+- Psi_0 hypothesis (3-jet obstruction): false, ray system solvable at N=4 and N=5.
