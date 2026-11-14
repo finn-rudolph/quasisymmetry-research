@@ -1,6 +1,6 @@
 # M14 NOTES (C4's Conjecture T: twisted, curved strong QS is Killing)
 
-STATUS (14 Nov ~14:30). Jet solver for F1 works (tj.py, explore1/2.py). First counts below. Next: validate on the
+STATUS (14 Nov ~15:10). Jet solver for F1 works (tj.py, explore1/2.py). First counts below. Next: validate on the
 degenerate non-Killing families (must pass), then decide whether the generic twisted branch is formally empty.
 
 ## Formulations (by hand, to be checked)
@@ -44,3 +44,13 @@ and lookahead 3 every level is solvable; admissible X_l dims (levels 1-6): pinch
 10,11,10,8,9,10 (c is a function of 2 variables); P1' 10,11,10,6,6,6.  Random generic low-order data: 10,11,10,8,
 then inconsistent.  So the solver is sound; the open point is whether SPECIAL low-order data with tau, kappa,
 div n != 0 survive.
+
+## R3. Completed-symbol fibre dims d_l(h) (exact mod p; symb2.py).  NB symb.py (fully random data) is meaningless:
+the joint matrix at level l with lookahead h depends only on X_{<=h}, and only data ON the truncated variety count.
+d_l(h) = dim of admissible X_l seen with lookahead h (levels l..l+h), at fixed lower data; stable in l for l > h.
+  generic greedy data (seed 0, valid to X_4):  h=1: 11;  h=2: 10,8,5,4;  h=3: 8,3,3,3;  h=4: 2,2,2,2 (l=5..8)
+  screw pinch (div n = 0, frame-degenerate D = E3 - A2 = 0):  h=3: 7,7,7,7;  h=4: 7,7,7,7
+  P1' (untwisted):                                             h=3: 6,6,6,6;  h=4: 4,4,4,4
+So the generic branch shrinks with each lookahead (11 -> 4 -> 3 -> 2): heading to finite type; the degenerate
+families keep larger fibres.  Greedy generic data become inconsistent at level 5 (lookahead 3) = where the level-8
+conditions on X_4 turn quadratic (X_4 X_4 enters level 8): not yet a proof of emptiness.
