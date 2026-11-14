@@ -13,3 +13,11 @@ Equivalent chi-only form (u = e/W, e = grad F x grad G, W = e.B = det(gF, gG, g 
     characteristic scheme on the null cone has degree 8 (T alone) / 6 (T and Q); symmetric solutions use 2 per degree.
 Levels for exact elimination (bilinear form): chi_k -> k, u_k -> k+1; every bilinear monomial of an equation at
 degree d has level sum d+3, so stage L (top level L) is affine in the levels > L/2 (as in M2).
+
+## R1 (tools, checks) -- vj.py, seeds.py, test1.py
+- vj.py: Ring (truncated series in x,y,z, float or exact mod p=67108859), Stage(L) layout by level, residual and
+  exact Jacobian of the bilinear system; harmonic chi by free monomials (z-exponent <= 1). seeds.py: exact
+  axisymmetric (chi = a phi + f, u = (-y,x,0)/a) and translation-invariant seeds.
+- test1.py 5: both seeds solve stage 5 exactly mod p (|F| = 0) and in float (5e-16); Jacobian = FD to 9e-10.
+  At a random (non-solution) point mod p the Jacobian has full row rank (115 = #eq): the identity
+  div[u,B] + B(div u) = 0 is a nonlinear syzygy (coefficients depend on B), so it lowers the rank only AT solutions.
