@@ -1,0 +1,3 @@
+   N=1 after 300 evals: |r| = 1.782e-03, phi = 1.12e-13
+   N=1 after 600 evals: |r| = 5.223e-04, phi = 5.78e-13
+N=1 nf=6 nx=117 nres=299: |r| 1.18e+00 -> 5.223e-04 (300 evals, 16s, status 0); groups > 1e-10: {'a1': '4.9e-04', 'b1': '5.3e-05', 'c1': '1.5e-04', 'q0': '7.6e-05', 'gauge': '2.6e-05'}

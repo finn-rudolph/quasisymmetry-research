@@ -9,6 +9,7 @@ import os
 SYM = os.environ.get('L2_SYM', '0') == '1'
 MU = float(os.environ.get('L2_MU', '1.0'))
 MM = int(os.environ.get('L2_M', '2'))
+MEQ = float(os.environ.get('L2_MEQ', '1'))   # residual th-modes = MEQ * nf
 
 nf = int(sys.argv[1]); Nmax = int(sys.argv[2])
 eps = float(sys.argv[3]) if len(sys.argv) > 3 else 0.35
@@ -40,7 +41,7 @@ if os.environ.get('L2_START'):
     C_prev = [np.asarray(c) for c in Cp]; lam_prev = np.asarray(xp[twp.offs[-1]:]); N0 = Ns + 1
 for N in range(N0, Nmax + 1):
     jax.clear_caches()
-    tw = Tower(N, nf, p2=p2)
+    tw = Tower(N, nf, p2=p2, meq=int(round(MEQ * nf)))
     if C_prev is None:
         C, info = planar_guess(tw, eps=eps, c=c, mu=MU, m=MM)
         print('guess info', info)

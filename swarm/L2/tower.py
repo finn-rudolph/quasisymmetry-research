@@ -34,10 +34,11 @@ def zharm(n, kmax=None, kmin=0):
 
 
 class Tower:
-    def __init__(self, N, nf, p2=-0.5, extra_phi=True, Nth=None, Nz=None):
+    def __init__(self, N, nf, p2=-0.5, extra_phi=True, Nth=None, Nz=None, meq=None):
         self.N, self.nf, self.p2, self.extra_phi = N, nf, p2, extra_phi
         self.M = 2 * nf + 1
-        self.Nth = Nth or (4 * nf + 8)
+        self.meq = meq = nf if meq is None else meq   # th-modes kept in residuals (nf: Galerkin; 3nf: all)
+        self.Nth = Nth or (3 * nf + meq + 8)
         self.Nz = Nz or (4 * N + 8)
         th = 2 * np.pi * np.arange(self.Nth) / self.Nth
         zz = 2 * np.pi * np.arange(self.Nz) / self.Nz
@@ -59,9 +60,12 @@ class Tower:
         self.offs = np.concatenate([[0], np.cumsum(self.sizes)])
         self.nlam = N // 2  # lam_2, lam_4, ...
         self.nx = int(self.offs[-1]) + self.nlam
-        # projection matrices
-        self.Pth_all = jnp.array(T.T / self.Nth)          # modes 0..nf
-        self.Pth_nz = jnp.array(T[:, 1:].T / self.Nth)    # modes 1..nf
+        # projection matrices (th-modes 0..meq)
+        Tm = np.ones((self.Nth, 2 * meq + 1))
+        for j in range(1, meq + 1):
+            Tm[:, 2 * j - 1] = np.cos(j * th); Tm[:, 2 * j] = np.sin(j * th)
+        self.Pth_all = jnp.array(Tm.T / self.Nth)
+        self.Pth_nz = jnp.array(Tm[:, 1:].T / self.Nth)
         self.groups = []
 
     def unpack(self, x):

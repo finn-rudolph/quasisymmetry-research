@@ -1,0 +1,9 @@
+sanity Phi_2: |top harmonic| = 1.53e-16, |lower| = 3.29e+00
+sanity Phi_3: |top harmonic| = 1.62e-15, |lower| = 1.01e+01
+sanity Phi_4: |top harmonic| = 9.37e-15, |lower| = 2.60e+01
+sanity Phi_5: |top harmonic| = 1.95e-14, |lower| = 4.41e+01
+   N=4 after 300 evals: |r| = 9.246e-04, phi = 6.85e-06
+   N=4 after 600 evals: |r| = 5.275e-04, phi = 3.21e-06
+   N=4 after 900 evals: |r| = 3.345e-04, phi = 1.35e-06
+   N=4 after 1200 evals: |r| = 2.190e-04, phi = 3.11e-06
+   N=4 after 1500 evals: |r| = 1.605e-04, phi = 2.79e-06

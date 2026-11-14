@@ -49,7 +49,18 @@ R2. tower.py (+ run_tower.py): Galerkin near-axis tower, Cartesian components, t
     random X to 1e-14 (n = 2..5): identity confirmed. Planar peanut axis r = 1 + eps cos 2phi (eps = .35, 4
     inflection points), sigma from w = mu exp(-beta kappa), X1 explicit: N=1+Phi_2 and N=2+Phi_3 solve to 1e-15
     (nf = 6). N=3+Phi_4 also solves: 1.7e-14 (nf = 6, after a slow start; run_tower_s1_nf6.txt). Count +1 there: as expected.
-    N=4+Phi_5 (count -1) running: run_tower_s1_N4_nf6.txt. Restart: L2_START=<npy>,N env var.
+    N=4+Phi_5 (count -1 general, 0 planar): LM (general class, from the planar N=3 solution) crawled
+    9.2e-4 -> 1.6e-4 in 1500 evals (killed). Gauss-Newton with full SVD steps (gn_tower.py, planar class)
+    jumped to a bad local minimum |r| = 0.88 (do NOT use full GN steps). LM planar class running:
+    run_tower_sym1_N4_nf6.txt. Restart: env L2_START=<npy>,N; L2_SYM=1 planar subclass; L2_M=1 limacon axis.
+    LM planar class: stuck at |r| = 0.877 (ftol) at the same point as GN.
+R3. CORRECTION (00:15): Galerkin residuals (th-modes <= nf) do NOT test smooth solvability: at every inflection point
+    (kappa = 0 = sigma') equation (a)_n gives pointwise conditions on lower orders that Galerkin ignores (its
+    solutions then approximate singular ones). Order 2, by hand: with Z = A - iB (X_1 = Re Z e^{iz}),
+    Z.Z'' = 0 at each inflection point (2 real conditions each; data must be tuned). So the 1e-15 'solutions' above
+    are not evidence. Redo with oversampled residuals (all th-modes up to 3 nf: env L2_MEQ=3) and look for
+    spectral decay in nf: run_tower_ov3.txt.
+    CAUTION: pkill -f with the script name kills your own shell; use TaskStop or pgrep+kill.
     Memory: JAX needs SW_MEM_GB=4 and XLA_FLAGS single-thread, jax.clear_caches() between stages.
 
 ## Symmetric (planar, z -> -z) subclass count (hand)
