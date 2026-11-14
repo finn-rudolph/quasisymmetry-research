@@ -1,0 +1,8 @@
+rho 0.2: helicity n=1*m, iota 1.25690601 B00 0.80796 | largest symmetric 5.72e-02 | breaking max 1.60e-05 at (m,n)=(1, -1) | fit residual 3.7e-06
+    top breaking (m,n): amp/B00 [omega = m iota - n NFP]: (1,-1): 1.6e-05 [5.26], (0,1): 7.1e-06 [-4.00], (1,3): 6.9e-06 [-10.74], (0,3): 6.8e-06 [-12.00], (0,2): 6.3e-06 [-8.00]
+rho 0.3: helicity n=1*m, iota 1.25684608 B00 0.80901 | largest symmetric 7.44e-02 | breaking max 6.17e-05 at (m,n)=(1, 0) | fit residual 1.3e-05
+    top breaking (m,n): amp/B00 [omega = m iota - n NFP]: (1,0): 6.2e-05 [1.26], (1,-1): 5.6e-05 [5.26], (2,0): 5.3e-05 [2.51], (2,3): 3.9e-05 [-9.49], (1,3): 3.7e-05 [-10.74]
+rho 0.4: helicity n=1*m, iota 1.25741288 B00 0.80728 | largest symmetric 4.25e-02 | breaking max 5.11e-06 at (m,n)=(3, 1) | fit residual 1.0e-06
+    top breaking (m,n): amp/B00 [omega = m iota - n NFP]: (3,1): 5.1e-06 [-0.23], (0,1): 3.6e-06 [-4.00], (3,2): 3.4e-06 [-4.23], (2,-2): 2.3e-06 [10.51], (0,2): 2.2e-06 [-8.00]
+rho 0.5: helicity n=1*m, iota 1.26423866 B00 0.81230 | largest symmetric 1.11e-01 | breaking max 1.79e-03 at (m,n)=(2, 0) | fit residual 1.2e-04
+    top breaking (m,n): amp/B00 [omega = m iota - n NFP]: (2,0): 1.8e-03 [2.53], (1,0): 1.1e-03 [1.26], (4,2): 9.0e-04 [-2.94], (3,1): 5.3e-04 [-0.21], (3,2): 4.8e-04 [-4.21]

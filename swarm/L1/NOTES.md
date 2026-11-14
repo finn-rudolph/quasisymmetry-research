@@ -21,6 +21,15 @@ Verdict so far (numerical, float64, evidence: CLAIM level):
    large as the breaking, so the anchor may set this floor. scan7's K=400 run was cancelled; scan8.sh continues
    the K=200 s<=.3 solution with lam 1e-4 then 1e-5 (BOZ_INIT) -> boz_QA_K200_in2.txt. If breaking keeps
    falling there: floor is the anchor (no obstruction seen); if flat ~1e-6: a floor at this distance.
+   RESULT (boz_QA_K200_in2.txt): lam 1e-4 then 1e-5: 1.12/1.31/1.59e-6 -> 6.5e-7/1.0e-6/1.1e-6 at dB 3.0e-3,
+   still falling ~10%/it, via singular directions below 1e-4 of the largest (linear model at the restart:
+   2.34e-6 with 151 directions, 7.3e-7 with all 200). So: saturated in K, but no hard floor in distance; the
+   breaking keeps decreasing slowly and ill-conditionedly as the field moves away. Neither geometric decay
+   (exact solution) nor a floor (obstruction) is established.
+4. Next steps: (a) longer continuation lam->0 from boz_precise_QA_K200_r0.3_l1e-05_in2.npz, record breaking
+   vs dB (limit 0 or not?); (b) K=400 with lam 1e-5; (c) validate in2 and QH on independent lines
+   (spec_boz_QH_K200_mid.txt may already hold the QH validation); (d) only if breaking reaches ~1e-10:
+   nu/Killing/Poincare/mpmath acceptance tests.
 
 ## Plan (from MISSION.md, concretised)
 1. Export DESC precise_QA / precise_QH (B at volume points in shells of rho, boundary R,Z) -> `desc_export.py` (copy of ORCH/lead1).
