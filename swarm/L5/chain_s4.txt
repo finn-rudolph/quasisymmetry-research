@@ -1,0 +1,2 @@
+[s4] N=6: |F|=4.59e-14 nfev=407 rank=197 (eqs 217, net 197) unknowns 277 dimZ=80 gap=2.0e-03/8.0e-15 mu0=+1.221 beta0=+2.747 D0=-0.200 |y|=7.24e+00 |dy|=4.6e+00 t=46s
+[s4] N=7: |F|=3.08e-13 nfev=534 rank=301 (eqs 336, net 301) unknowns 394 dimZ=93 gap=3.2e-04/1.5e-14 mu0=+1.221 beta0=+2.685 D0=-0.173 |y|=1.29e+01 |dy|=1.0e+01 t=90s

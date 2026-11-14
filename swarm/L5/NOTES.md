@@ -60,6 +60,12 @@ Running: continuation chain N=5 -> 11 (chain.py, chain_s4.txt) to find where (if
   bounded at each jet stage N, with the bound shrinking in N (P1: near symmetric seeds v(0) != 0 is allowed up to
   X-stage ~6 linearly). es_path.py N es0 step esmax seed: continuation in es at fixed N (next to run).
 
+- chain.py (continuation in N, C0=0.7, |X_e(0)|=1, from sol_N5_ge_c0.7_s4.npy), chain_s4.txt:
+  N=6: |F| 5e-14, rank 197 = net, dimZ 80; N=7: |F| 3e-13, rank 301 = net, dimZ 93 (generic rank, mu0 = 1.221:
+  first-order non-symmetric). Coefficients O(1) by degree (coef_by_deg.py).
+- projdim.py (dim of the projection of T Z_N to K-jets): N=5 [5,16,25,35]; N=6 [5,16,24,31,42];
+  N=7 [5,16,24,27,34,46]: d(1)=5, d(2)=16 stable, d(3)=24, d(4) falls by 4 per stage (integrability conditions).
+
 ## Dead ends
 - 'Obstruction at N=5' (random-start LM 0/5): artefact; continuation from N=4 solutions converges (batch_N5_cont.txt).
 - Psi_0 hypothesis (3-jet obstruction): false, ray system solvable at N=4 and N=5.
