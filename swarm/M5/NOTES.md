@@ -33,7 +33,10 @@ Status 11-14 13:05: quadsub done (local minimum, SUMMARY 5). QH H1 running (run_
    VERDICT QA (rho<=.3): the breaking LEVELS OFF at ~1e-7 rms / ~5e-8 max mode in this basin, ~1000x below
    precise QA, ~1% field change away. Not shown to be physical: profile flat in rho (no rho^k near-axis
    pattern), one basin, 6 lines. Decisive next test: floor F(rho_max) for rho_max = .15, .3, .6 (GB: ~rho_max^k).
-6. QH: see H1 below (axis-relative lines, from the Neumann QH field).
+6. QH H1 (boz3, axis-relative lines rho = .05,.1,.2,.3,.4,.5, K=200, 20 transits, nhel 1, MAXSTEP 3e-3, from the
+   Neumann QH field; bz3_QH_H1.txt): start rms/line 3.7e-4..2.3e-4 (on-axis (0,1) dominant); it 0: 1.2-5.5e-5
+   (total 7.3e-5), it 1: total 6.1e-5 at field change 0.14%; axis stays put (-0.002 Delta). ~3.5 min/step. Was
+   still running at hand-back (started 13:00 by run_resume.sh, 40 steps); not yet validated.
 
 ## Setup
 - `vac.py`: copy of swarm/L1/vac.py (load() looks in swarm/M5 then swarm/L1; DESC data precise_QA.npz /
@@ -119,8 +122,10 @@ Status 11-14 13:05: quadsub done (local minimum, SUMMARY 5). QH H1 running (run_
   coefficient uniformly; an obstruction shows as a floor of the weighted objective.
 
 ## Next steps
-1. QH H1 (running after K4, run_k4.sh -> bz3_QH_H1.txt): boz3 from the Neumann QH field, rho = .05,.1,.2,.3,.4,.5,
-   20 transits, nhel 1, MAXSTEP 3e-3; validate with SPEC_AXIS=1 spec2.py (nhel 1) between the lines.
+1. QH H1: let it finish (or restart from bz3_precise_QH_K200_H1.npz as START, same command, new tag); then
+   SPEC_AXIS=1 swarm/sw run M5 swarm/M5/spec2.py precise_QH swarm/M5/bz3_precise_QH_K200_H1.npz
+   "0.025,0.075,0.15,0.25,0.35,0.45,0.6" 40 1 128 0 swarm/M5/val_axis_QH.jsonl   (SW_MEM_GB=4).
+   Does QH also reach a local minimum (stall + quadsub), and at what level vs QA?
 2. QA beyond the K=200 stall: K=400 (start_K4.npz = B2_end.npz; bz3_QA_K4.txt) gains only ~0.4%/step. Better
    optimiser needed for the curved, ill-conditioned valley: e.g. quadsub.py (quadratic model with the r.Q
    Hessian term in the subspace of the residual-carrying singular directions; untested), or homotopy in K.

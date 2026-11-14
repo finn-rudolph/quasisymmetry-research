@@ -1,0 +1,4 @@
+precise_QH K 200 lines s=[0.05, 0.1, 0.2, 0.3, 0.4, 0.5] transits 20 (T=10240) nhel 1 lam 0 RMAX 0.5; setup+eval 24s
+  start: rms breaking/line 3.72e-04 3.64e-04 3.36e-04 3.02e-04 2.68e-04 2.34e-04 | dB in/all 0.0e+00 0.0e+00 | iota [1.258941, 1.258895, 1.258704, 1.258365, 1.257852, 1.257152]
+  it 0: rms breaking/line 1.19e-05 1.60e-05 2.41e-05 2.59e-05 2.39e-05 5.52e-05 | total 7.260e-05 (lin floor 1.43e-05) | axis -0.0022 | b10 0.0084 0.0167 0.0332 0.0495 0.0655 0.0814 | dB in/all 1.07e-03 1.71e-03 | |da| 2.3e-03 mu 1e-07 (7 tries, 0 chord, cos nan, mom 0) | J 81s, 240s
+  it 1: rms breaking/line 1.18e-05 1.53e-05 2.21e-05 2.27e-05 1.74e-05 4.57e-05 | total 6.143e-05 (lin floor 1.61e-05) | axis -0.0013 | b10 0.0084 0.0167 0.0331 0.0493 0.0652 0.0810 | dB in/all 1.35e-03 2.08e-03 | |da| 6.5e-04 mu 1e-07 (4 tries, 0 chord, cos 0.73, mom 0) | J 112s, 456s
