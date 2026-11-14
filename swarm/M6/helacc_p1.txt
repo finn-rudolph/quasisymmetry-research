@@ -9,3 +9,4 @@ seed 1: random helical jet (pitch c = 31691185): rank M_6 163
 seed 2: random helical jet (pitch c = 43049532): rank M_6 163
    Q_4 affine in g_2: True; minor degree <= 1: True; at root: rank Q_4 44 (generic 45)
    accident: rank M_6 162, kernel proj on deg<=K [0, 0, 0, 0, 0, 1, 6], P holds: True
+   Lambda(d/dg_2) != 0 (Prop C* (A4)): True

@@ -1,9 +1,21 @@
 # M6 NOTES (Theorem B without conditions; continues L3)
 
-STATUS (14 Nov, round 4): Prop C* (accident jets locally regular, by curve selection; L3 condition (i) replaced by
-conditions on the explicit manifold of symmetric 5-jets) written in theorem.md Sec. 3, with Lemma 1' (no CK), Lemma D and
-Cor. B2' (Sec. 6). Verification runs: tangent.py (two primes), helacc.py (helical, finite pitch) next.
-Nothing new proved and written up yet.
+STATUS (14 Nov, ~11:40): main result written in theorem.md.
+ - Prop C* (Sec. 3, proof): an accident jet J0 (rank M_6 = 162, extra kernel vector in degrees >= 5) is LOCALLY
+   REGULAR if (A2) the s-free 5-jets solving the 2D equations form a manifold N near J0, (A3) the accident set is a
+   hypersurface of N, (A4) Lambda != 0.  Curve-selection lemma + induction; L3's condition (i) on the unknown variety
+   Sol is gone.  (A1), (A2), (A4) verified exactly at accidents (2 primes, axisymmetric; (A1), (A4) also helical,
+   any pitch); (A3) to first order exactly + Monte Carlo identity test (12/12 lines, 2 primes).
+ - Lemma 1' (Sec. 1): boundary jets are formally symmetric without Cauchy-Kovalevskaya.  Lemma D (degree counting).
+ - Theorem B' (Sec. 5): what remains is a codimension-2 set B_rest = {grad P = 0} u (degenerate accidents) u G
+   (G = L3's G1 remainder, never seen) plus locally isodynamic regions (genuine exception).
+ - Cor. B2' (Sec. 6): no-branching on compact subdomains if y_0's non-locally-regular set lies on non-degenerate
+   critical orbits of P_0 and nearby symmetric jets with grad P != 0 are locally regular; counter-scenario:
+   isodynamic layers.
+ - G3: |B| constant to order 2, 3 along lines = accident points; helical seeds (new exact helical-GS seed dhel.py)
+   behave like axisymmetric ones.
+NEXT for a successor: (A3) as an identity (closed form of the accident scalar mu_P, or a uniform 68-dim left kernel
+of Q on N); local regularity at grad P = 0 (multi-dimensional top-block kernel, symbol kernel jumps); G1.
 
 ## Key idea (R1): local regularity at accident jets by the curve selection lemma
 Setting as L3 (theorem_all_seeds.md): M = M_6(J) (231 x 168), Q(L) = M restricted to columns of degree >= 5

@@ -68,7 +68,8 @@ subspace of im M0. Both T(A cap N) and ker Lambda are hyperplanes of T N (A3, A4
 ker d mu for a local defining function mu of A cap N, and Lambda = (d mu) lambda0 with lambda0 != 0 in coker M0.
 
 (1) Suppose P fails at Sol-jets arbitrarily close to J0. F := {J in Sol : P(J) fails} is semialgebraic (Sol is
-algebraic, P is a rank condition), so by the curve selection lemma there is a real analytic curve J(eps), J(0) = J0,
+algebraic, P is a rank condition), so by the curve selection lemma (Milnor, Singular points of complex hypersurfaces, Lemma 3.1; Bochnak-Coste-Roy,
+Real Algebraic Geometry, Thm 2.5.5) there is a real analytic curve J(eps), J(0) = J0,
 with J(eps) in F for 0 < eps < eps0. Near J0, rank M >= 162; on F, rank M <= 162 (rank 163 gives ker M = S and P).
 So rank M(J(eps)) = 162 for small eps > 0, and the kernel bundle, of constant rank 6 for eps > 0, extends
 analytically to eps = 0 with fibre ker M(J0). Hence there is an analytic b(eps) in ker M(J(eps)), b(0) = a, with
@@ -100,13 +101,22 @@ accident for all rest near rest_0 (and likewise for nearby pitch); this is the i
 unknown variety Sol) is replaced by (A2), (A3), which concern the explicit finite-dimensional manifold of SYMMETRIC
 5-jets; (A1) and (A4) are L3's hypotheses. (b) The s-independence of the low part along the curve is what lets the
 argument stay inside N: it is produced by the induction itself. (c) Without flatness the accident set is NOT a
-hypersurface (Section 4, R2), so (A2)-(A3) carry real content.
+hypersurface (Section 4, first row), so (A2)-(A3) carry real content.
 
 ## 4. Verification at accident jets (exact mod p unless stated)
 
 Scripts in swarm/M6: mlib.py (P1's matrix from coefficient series), dser.py (dual numbers), dgs.py (L3's GS jets
 over dual numbers: exact derivatives), dhel.py (screw-symmetric equilibria, any pitch c), tangent.py, isotype.py,
 helacc.py, topfree.py.
+
+How the mod-p results are used. The accident jets are F_p-points of A obtained from random integer data (the accident
+value g_2* is the root of an AFFINE function of g_2, hence rational for rational data). Each of (A1), (A2), (A4) is
+the non-vanishing of a polynomial with integer coefficients on A (a minor, or the rank of the parametrisation); if
+such a polynomial vanished identically on A over Q it would vanish on A mod p, so one F_p-point where it does not
+vanish proves that it is non-zero on A, i.e. the condition holds on a non-empty Zariski-open subset of A (of each
+component met). With real accident points existing (L3 R7) and A irreducible ((A3) identity), (A1)-(A4) therefore
+hold at all real accident jets outside a proper subvariety A_sing of A. Rank statements at a single rational jet
+(rank over Q >= rank mod p) are used only in this generic sense.
 
 | item | result | file |
 |---|---|---|
@@ -115,6 +125,7 @@ helacc.py, topfree.py.
 | (A2) | dim T SymFlat5 = 42 (89 coordinates: E, F to degree 5, b to 6, psi-jets of w, C, p'; 65 equations of rank 47) = rank of the explicit parametrisation of symmetric 5-jets: 31 GS parameters (exact derivatives by dual numbers) + 13 gauge directions s -> s + alpha(psi), t -> t + beta(psi) + scaling u -> lam u + pitch (screw field (-y, x, c), c -> 0, dhel.py): 40 + 1 + 1 = 42 (both). Hence SymFlat5 = N is a smooth 42-manifold near Y0 (47 independent equations cut out a 42-manifold containing the 42-dimensional image) | same |
 | (A4) and first-order (A3) | rank Lambda = rank Lambda_Q = 1 on all of T N (both); Lambda != 0 along R0, f0, f1-f3, g0-g2, p0, p1, q0, q1, beta0 | same |
 | (A3), identity part | every random g_2-line carries an accident: 6/6 at p = 67108859, 6/6 at p = 33554393 (Monte Carlo identity test: a failure of the identity would make each success an event of probability <= D/p, D the degree of a resultant in the remaining parameters) | mc_p1.txt, mc_p2.txt |
+| helical seeds (G3) | screw field (-y, x, c), random finite pitch, general profiles and Cauchy data (dhel.py: exact helical GS, checked by det g = 1 and C, p' independent of t): random jets rank 163; along g_2 the degree-1 minor's root is a true accident; there rank 162, kernel projection [0,0,0,0,0,1,6] (top block, P), Lambda(d/dg_2) != 0; 3/3 seeds mod 67108859, 2/2 mod 33554393 | helacc_p1.txt, helacc_p2.txt |
 | isodynamic-type points | b_t = b_tt (= b_ttt) = 0: rank 162, extra vector of degree 5: these are accident points; b_t = 0 alone: rank 163 | isotype.txt |
 
 ## 5. Theorem B' and what is left
@@ -139,11 +150,13 @@ point of the 2-dimensional orbit space):
   G must not contain a hypersurface of Sym.
 - Isodynamic-type points: |B| constant along the line to order 2 or 3 (b_t = b_tt (= b_ttt) = 0) are accident
   points with the generic structure (A1) (isotype.txt); higher order: in A \ A* at the latest when (A1) fails.
-So, apart from G1, Theorem B' fails to give U = Omega only if the symmetric part has a CURVE in its orbit space (a
-surface of orbits in space) of jets in B_rest: a degenerate ridge of critical points of P, a curve of degenerate
-accidents, or an open set on which |B| is constant along the lines. For a symmetric part whose total pressure has
-only non-degenerate critical orbits and whose jet map meets A \ A* transversally (the generic case) the conclusion
-holds. The last alternative is a genuine exception, not a gap of the method: locally isodynamic regions carry
+So, apart from G1: the jets of the symmetric piece on closure(U1) depend only on the point of its 2-dimensional
+orbit space O, and the set S1 above is the union of the orbits over the set O_bad of points of O whose jet lies in
+B_rest. If O_bad has topological dimension 0 (for instance if it is discrete), S1 is closed with empty interior and
+does not separate, and u is Killing on Omega. Since B_rest has codimension 2 in Sym, this is the generic situation;
+it fails only if the symmetric piece carries a CONTINUUM of B_rest-jets in its orbit space: a degenerate ridge
+(curve) of critical points of P, a curve of degenerate accidents, or an open set on which |B| is constant along the
+lines. The last alternative is a genuine exception, not a gap of the method: locally isodynamic regions carry
 non-symmetric deformations (P1 seed B, sheared theta-pinch), see Section 6.
 
 Compared with L3: G2 (conditions (i), (ii) of Proposition C) is replaced by (A1)-(A4) on explicit symmetric jets,

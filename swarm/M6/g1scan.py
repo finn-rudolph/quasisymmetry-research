@@ -15,7 +15,7 @@ other = 0
 for f in range(nf):
     par = [r(), r(), [r() for _ in range(6)], [r() for _ in range(6)], [r() for _ in range(5)], [r() for _ in range(5)], r()]
     sl, ix = slots[int(rng.integers(len(slots)))]
-    hel = f % 2 == 1
+    hel = (f % 2 == 1) and not os.environ.get("AXI_ONLY")
     c0 = r()
     counts = {'generic': 0, 'accident': 0, 'gradP0': 0, 'degenerate': 0, 'OTHER': 0}
     for t in range(P):
