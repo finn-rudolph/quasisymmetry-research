@@ -1,0 +1,4 @@
+functions ['sig', 'kap', 'g2', 'g4'] equations [('phi3', (1, 's'), 1), ('phi4', (2, 's'), 1), ('phi5', (1, 's'), 1), ('phi5', (3, 's'), 1)]
+signature [[5, 4, 3, -999], [7, 6, 5, -999], [9, 8, 7, 3], [9, 8, 7, 3]]
+subsystem (0, 1, 2, 3) matching (0, 1, 2, 3) Jacobi 21 row offsets [4, 2, 0, 0] column orders [9, 8, 7, 3]
+leading rank 2 size 4

@@ -1,0 +1,19 @@
+case 4 75 65537 1 0 0 shape (677, 699) rank 648
+zero columns [('kap', 75), ('tau', 74), ('tau', 75), ('q', 75), ('f2', 72), ('f2', 73), ('f2', 74), ('f2', 75), ('g2', 73), ('g2', 74), ('g2', 75), ('f3', 70), ('f3', 71), ('f3', 72), ('f3', 73), ('f3', 74), ('f3', 75), ('f4', 67), ('f4', 68), ('f4', 69), ('f4', 70), ('f4', 71), ('f4', 72), ('f4', 73), ('f4', 74), ('f4', 75), ('g4', 68), ('g4', 69), ('g4', 70), ('g4', 71), ('g4', 72), ('g4', 73), ('g4', 74), ('g4', 75), ('c4', -1), ('c4', -1), ('c4', -1)]
+{"cut": 0, "low_cols": 24, "high_cols": 675, "high_rank": 631, "kernel": 51, "projected_kernel": 7}
+{"cut": 1, "low_cols": 33, "high_cols": 666, "high_rank": 624, "kernel": 51, "projected_kernel": 9}
+{"cut": 2, "low_cols": 42, "high_cols": 657, "high_rank": 615, "kernel": 51, "projected_kernel": 9}
+{"cut": 3, "low_cols": 51, "high_cols": 648, "high_rank": 606, "kernel": 51, "projected_kernel": 9}
+{"cut": 4, "low_cols": 60, "high_cols": 639, "high_rank": 597, "kernel": 51, "projected_kernel": 9}
+{"cut": 5, "low_cols": 69, "high_cols": 630, "high_rank": 588, "kernel": 51, "projected_kernel": 9}
+{"cut": 8, "low_cols": 96, "high_cols": 603, "high_rank": 561, "kernel": 51, "projected_kernel": 9}
+{"cut": 10, "low_cols": 114, "high_cols": 585, "high_rank": 543, "kernel": 51, "projected_kernel": 9}
+{"cut": 15, "low_cols": 159, "high_cols": 540, "high_rank": 498, "kernel": 51, "projected_kernel": 9}
+{"cut": 20, "low_cols": 204, "high_cols": 495, "high_rank": 453, "kernel": 51, "projected_kernel": 9}
+{"cut": 30, "low_cols": 294, "high_cols": 405, "high_rank": 363, "kernel": 51, "projected_kernel": 9}
+{"cut": 40, "low_cols": 384, "high_cols": 315, "high_rank": 273, "kernel": 51, "projected_kernel": 9}
+{"cut": 50, "low_cols": 474, "high_cols": 225, "high_rank": 183, "kernel": 51, "projected_kernel": 9}
+{"cut": 55, "low_cols": 519, "high_cols": 180, "high_rank": 138, "kernel": 51, "projected_kernel": 9}
+{"cut": 60, "low_cols": 564, "high_cols": 135, "high_rank": 93, "kernel": 51, "projected_kernel": 9}
+{"cut": 65, "low_cols": 609, "high_cols": 90, "high_rank": 48, "kernel": 51, "projected_kernel": 9}
+{"cut": 70, "low_cols": 654, "high_cols": 45, "high_rank": 13, "kernel": 51, "projected_kernel": 19}
