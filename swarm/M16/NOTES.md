@@ -21,3 +21,27 @@ degree d has level sum d+3, so stage L (top level L) is affine in the levels > L
 - test1.py 5: both seeds solve stage 5 exactly mod p (|F| = 0) and in float (5e-16); Jacobian = FD to 9e-10.
   At a random (non-solution) point mod p the Jacobian has full row rank (115 = #eq): the identity
   div[u,B] + B(div u) = 0 is a nonlinear syzygy (coefficients depend on B), so it lowers the rank only AT solutions.
+
+## R2 (exact mod p, test2.py, test2_L9.txt): symbol and seed kernel
+- Symbol at level L (constant coefficients, depends on B0, u0 only; same at random and seed level-1 data):
+  kernel L+5 (L>=2; L=1: 5), cokernel = C(L-1,2) syzygies + C(L-2,2) GENUINE integrability conditions on lower
+  levels (first one at level 4: 1, 3, 6, 10, 15, 21 at L = 4..9).
+- Generic count (conditions independent): d_L = dim Z_L = 5,12,20,28,35,40,42,40,33,20,0,-28 (L=1..12) incl. gauge
+  (3 rotations + 2 scalings) and the level-L symbol kernel (L+5, always tangent). W_{L-1} := pi_{L-1}(Z_L):
+  W_8 = 19, W_9 = 5 = gauge only, W_10 = 20 - 36 < 0. So by count: non-symmetric 9-jets of stage-10 solutions are
+  ISOLATED mod gauge, and stage 11 puts 36 conditions, affine in X_10 (15-dim), on them: overdetermined by 21.
+- Axisymmetric seed (stage 9): rank J = 553 (generic at solutions <= 561 = #eq - C(9,3)), projection of ker onto chi
+  d-jets = 2d+6 for d = 3..7 (= axisym 2d + phi + 4 rigid + helical; L4's 2d+7 counted the constant): rigid.
+
+## R3 (numerical, float64; cont.py, run1.py, run2.py, run3.py; jets in runs/)
+- Continuation (min-norm Gauss-Newton, homotopy F(X) - (1-t)F(X_pad) from the padded lower solution, top level
+  pre-filled by least squares, x-scaling gauge balanced per stage) from random stage-4/5 starts: every stage up to 8
+  reached on 4/4 seeds with rank = #eq - C(L,3) and dim T Z_L = 28, 35, 40, 42, 40 (L = 4..8) = generic count;
+  jets non-symmetric (strain eigenvalues +-sigma != 0 at the point), non-degenerate (cos(B, grad F) != 0,
+  grad F x grad G != 0, u not parallel to B).
+- Projections of T Z_8 onto levels <= K: [5,12,19,22,22,22,27,40]: levels 5, 6 are determined by the 4-jet there.
+- Seed 3 (b3): stage 9 non-symmetric (dim 33 = count, clean gap 1e-8|7e-16, proj [5,12,14,14,14,14,14,19,33]);
+  stage-10 homotopy converged, but the end point is SYMMETRIC: |S_u| vanishes to degree 6 (1e-15 relative), and
+  the kernel projections are the symmetric pattern 2d+6 ([5,10,12,14,16,18,20,22,29,44], as at the axisymmetric
+  seed). Seeds 0, 1, 2: stage 9 stalled (tolerance/conditioning, or path through G0 = 0). -> apolar row/column
+  scaling (sqrt(alpha!/d!)) added to the Newton steps; tolerance 1e-10 in the homotopy; run3.py (12 seeds) running.

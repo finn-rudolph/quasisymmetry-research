@@ -1,0 +1,26 @@
+random level-1 data:
+  L=1: unk 6 eq 1 ker 5 coker 0 (syz 0, genuine 0)
+  L=2: unk 14 eq 7 ker 7 coker 0 (syz 0, genuine 0)
+  L=3: unk 25 eq 18 ker 8 coker 1 (syz 1, genuine 0)
+  L=4: unk 39 eq 34 ker 9 coker 4 (syz 3, genuine 1)
+  L=5: unk 56 eq 55 ker 10 coker 9 (syz 6, genuine 3)
+  L=6: unk 76 eq 81 ker 11 coker 16 (syz 10, genuine 6)
+  L=7: unk 99 eq 112 ker 12 coker 25 (syz 15, genuine 10)
+  L=8: unk 125 eq 148 ker 13 coker 36 (syz 21, genuine 15)
+  L=9: unk 154 eq 189 ker 14 coker 49 (syz 28, genuine 21)
+axisym seed level-1 data:
+  L=1: unk 6 eq 1 ker 5 coker 0 (syz 0, genuine 0)
+  L=2: unk 14 eq 7 ker 7 coker 0 (syz 0, genuine 0)
+  L=3: unk 25 eq 18 ker 8 coker 1 (syz 1, genuine 0)
+  L=4: unk 39 eq 34 ker 9 coker 4 (syz 3, genuine 1)
+  L=5: unk 56 eq 55 ker 10 coker 9 (syz 6, genuine 3)
+  L=6: unk 76 eq 81 ker 11 coker 16 (syz 10, genuine 6)
+  L=7: unk 99 eq 112 ker 12 coker 25 (syz 15, genuine 10)
+  L=8: unk 125 eq 148 ker 13 coker 36 (syz 21, genuine 15)
+  L=9: unk 154 eq 189 ker 14 coker 49 (syz 28, genuine 21)
+[1s]
+
+seed stage 9: rank J = 553, #eq = 645, #eq - C(L,3) = 561, kernel 41
+dim of projection of ker onto chi d-jets, d=1..L: [3, 8, 12, 14, 16, 18, 20, 24, 30]
+dim of projection of ker onto all level<=d unknowns: [5, 10, 12, 14, 16, 18, 20, 27, 41]
+L4 symmetric count 2d+7 (d>=2): [9, 11, 13, 15, 17, 19, 21, 23, 25] [4s]
