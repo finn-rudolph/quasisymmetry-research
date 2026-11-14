@@ -1,14 +1,19 @@
 # M1 NOTES (vacuum, class (b) near a regular closed axis)
 
-STATUS (14 Nov, start): analysis phase. Main finding so far (by hand, being written up):
-the near-axis expansion of rank M_6 cannot by itself exclude class (b): on near-axis data for which the
-near-axis QS (normal-form) system is solvable to order n, the symmetry field u gives an approximate kernel
-vector of M_6 with non-zero 0-jet, so every 163-minor vanishes to that order (linear algebra over F[[r]]).
-The hoped-for "leading coefficient = non-zero polynomial in data of order <= 2" is impossible on QS-consistent
-data; certification is possible only where the near-axis system itself is obstructed (Garren-Boozer orders).
-New positive lemma (Lemma A): on a regular axis, the strain of u (normalised u.B = 1) is
-S = -(1/B0) [[kappa'/kappa, q0+tau],[q0+tau, -kappa'/kappa]] (Frenet frame, q0 = tr Hess_perp psi~ / 2),
-so S != 0 somewhere on every closed axis (vacuum); also kappa > 0 everywhere on the axis.
+STATUS (14 Nov, FINAL, returning: mission answered with "what survives"). Files: theorem.md (answer, Prop. B, Cor. C),
+lemma_axis_strain.md (Lemma A), lemma_A_check.py/.txt (exact sympy), seedB_defect.txt (two primes).
+Answer: the near-axis expansion of rank M_6 cannot exclude class (b). Prop. B (proved, linear algebra over F[[r]]):
+an approximate kernel vector v with M v = 0 mod r^n0, v(0) outside the 5 symbol-kernel vectors, forces every
+163-minor to vanish to order n0 + d0 - 1 (d0 = defect at r = 0). Near a closed axis, u = d_s y gives such a v on all
+near-axis data consistent to order n (n0 >= n - a), because Lemma A makes the strain of u non-zero on an arc of the axis.
+So minors can be non-zero only where the near-axis normal-form system is already unsolvable, and c_K = 0 is implied
+by solvability at order K - d0 + a + 2: the rank route only transcribes near-axis solvability conditions. What survives:
+the near-axis weak-QS vacuum expansion about a closed axis from order 3 on (Garren-Boozer; lead 3 / M3).
+Lemma A (proved): S|_axis = -(1/B0)[[kappa'/kappa, q0+tau],[q0+tau,-kappa'/kappa]], q0 = -(B0/2) t.curl u; kappa > 0;
+S not identically 0 on a closed axis. Equals Landreman-Sengupta first order (any helicity); helical axis tau = -q0.
+Next steps for a successor: (1) referee Lemma A, Prop. B, Cor. C; (2) do not pursue the rank route near the axis;
+(3) a vacuum near-axis obstruction at order 3 could be set up frame-free from Lemma A's first-order relations
+(no Boozer coordinates, weak QS), as a complement to M3's MHS work. Not done: explicit J(r) and an exact valuation.
 
 ## Done
 1. Lemma A (proved by hand; exact sympy checks) `lemma_axis_strain.md`, `lemma_A_check.py/.txt`: strain of the
