@@ -4,6 +4,31 @@ STATUS (14 Nov 00:05): chart system derived and checked. C != 0 chart jets EXIST
 solutions: 4/4 converge to 1e-14; random starts failed: LM artefact, earlier 'N=5 obstruction' retracted).
 Running: continuation chain N=5 -> 11 (chain.py, chain_s4.txt) to find where (if anywhere) the obstruction is.
 
+## SUMMARY (for a successor; details below)
+1. The chart system (chart_system.md) is derived, proved equivalent to QS-MHS with C != 0 on the set where
+   dp, db, de are independent, and checked (chart_check.py: formulas vs Cartesian calculus 5e-15; Solov'ev in
+   coordinates (p,b,phi) satisfies R1, R3 to 2e-13). Jets: chart_jets.Chart (PAlg), check_jets.py.
+2. R2 (e = |grad p|^2) is an ALGEBRAIC gauge for the third coordinate: its symbol vanishes on X_e, so "no gauge"
+   holds only at order zero; symbol counts at random jets differ from those at solution points (symbol_at_sol.py).
+3. Hidden consequences: Raychaudhuri tr((grad B)^2) = Laplace(p+b/2) (2nd order in X), and one more scalar of
+   3rd order (unidentified).
+4. Existence at low order (float64, regular points: generic Jacobian rank, smallest nonzero s.v. >= 3e-4, so an
+   exact solution of the truncated system lies within ~1e-9): first-order non-symmetric (u.grad e = 1.22), C=0.7,
+   non-isodynamic chart jets exist at X-degree N = 5 (5 seeds), 6 (2 seeds), 7 (1 seed). Projections to K-jets:
+   d(1..3) = 5, 16, 24 stable for N = 5..7, d(4) = 35, 31, 27.
+5. N = 8: not reached. From the one N=7 solution, plain LM (1500 fev) and a Newton homotopy both stall at
+   ~7e-4..9e-4. Plain LM is unreliable (3/4 chains stalled at N=6 where solutions exist); the homotopy
+   (chain.py homo=10) is better (fixed one N=6 stall). Status of N=8: OPEN.
+   Extension record (success/attempts): N=4->5 plain 4/4; 5->6 plain 1/4, homotopy 1/1; 6->7 plain 1/1,
+   homotopy 0/1 (branch h8, 2.3e-4); 7->8 plain 0/1, homotopy 0/1 (branch s4, 6.5e-4, 9.3e-4).
+   Declining success with N: consistent with an obstruction near N = 7-8 (P1: linearised v0-family with
+   v(0) != 0 dies at X-degree ~7 at symmetric seeds) but equally with solver limits. NOT a claim.
+6. Next steps: (a) calibrate the solver at N = 7, 8 in the s-gauge (gauge='s', third coordinate = u-flow
+   parameter, contains symmetric jets): es = 0 must pass; running queue4.sh -> chain_gs0.0.txt, chain_gs1.0.txt.
+   (b) a better extension method: random walk on Z_{N-1} (move along the null space of J, re-project) and many
+   extension attempts per stage; or exact arithmetic (mod p) Newton on the stage map. (c) vary C0 and |X_e(0)|.
+   (d) identify the third-order hidden condition symbolically (it may be what kills the jets).
+
 ## Plan
 1. chart_system.md: the system in the chart, embedding form X(p,b,e) in R^3 (flatness automatic).
 2. chart_check.py: formulas checked on a random polynomial embedding; R1, R3 checked on a Solov'ev
@@ -78,6 +103,9 @@ Running: continuation chain N=5 -> 11 (chain.py, chain_s4.txt) to find where (if
   (must succeed if the homotopy is better than plain LM), then s4 N=7->8, then queue4 (s-gauge calibration).
   RESULT h8: the homotopy (10 steps) extends s8 from N=5 to N=6 (|F| 6e-14, rank 197 = net, dimZ 80) where plain
   LM stalled. Use homo=10 for all further extensions.
+  RESULT h4: the homotopy does NOT extend s4 from N=7 to N=8 either (|F| 9.3e-4 after 10 steps + 1000 fev,
+  |y| 13 -> 25): second failure at N=8 for this branch. Running: homotopy chain from h8's N=6 to N=10
+  (queue6.sh, chain_hh8.txt): an independent branch at N=7, 8.
 
 ## Dead ends
 - 'Obstruction at N=5' (random-start LM 0/5): artefact; continuation from N=4 solutions converges (batch_N5_cont.txt).
