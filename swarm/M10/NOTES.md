@@ -4,7 +4,10 @@ STATUS (11-14 ~12:30, round 4): main finding so far (R3-R5): at P_5 (n=2) the ob
 bifurcation locus has DEFICIENT RANK: in the SS class o in R^4 but rank D o|_{T B_2^SS} = 2 (p'(0) frozen) / 3 (free)
 at all 9 points tested (2 seeds), clean gaps; o has a part outside the reachable directions (.092 / .008-.012).
 B_2 = 8 SS dims + 8 gauges + 3 odd top-order dirs; most SS dims are top-order data (I6, iota4, pp4, x5) idle for o.
-Next: GN minimisation of |o| in SS (interior floor?), then P_6 in SS, then vacuum.
+R6-R7: o FACTORS THROUGH THE FIRST-ORDER DATA: on B_2^SS (P_5), o = Phi(etabar, iota0, p'(0)) (G0 = B0 = 1):
+D o vanishes (1e-11) on all tangent directions that fix the order<=1 data; orders 2, 3 are slaved to them on B_2^SS.
+So o = 0 is 4 equations in 3 unknowns (SS); by count NO zeros; numerics: |Phi| -> 0 only toward iota0, p'(0) -> 0.
+At P_4 o depends on order<=2 data (rank 5, 1 condition: zero surfaces, M3's zero). Next: P_6 in SS, then vacuum.
 
 ## Plan (from MISSION.md)
 1. P_5: zeros of o on B_n with bounded data (homotopy, several seeds) -- now in the SS class first (o real, R^4?).
@@ -49,3 +52,19 @@ Next: GN minimisation of |o| in SS (interior floor?), then P_6 in SS, then vacuu
 - R5: seed b symmetrised (sym_N5_n2_b.pkl, iota0 .2108, etabar -.7096, |v| 31.8): rank 3 (p' free), s.v. .12,
   8.9e-3, 2.9e-3 | 1e-13; outside part 1.2e-2. M3's descent end (lsr_N5_n2_pp, iota0 .045) is NOT gauge-equivalent
   to an SS point (symmetrised solve stalls at 9.8e-2, odd part of v 153/524): M3's descent left the SS class.
+- R6 (ogn.py, ogn_N5_n2_a_pp.txt/.pkl): LM minimisation of |o| along B_2^SS (p'(0) free) from sym seed a: Q .096 ->
+  .069 -> .023 -> .017 -> .0128 -> .0048 -> .0022 -> 7.4e-4 (it 13) while iota0 .216 -> .043, etabar -.70 -> -.38,
+  pp0 .143 -> .023, I2 .269 -> .151, |v| 39 -> 618, max coefficient 5.7 -> 250; part of o outside range(D o)
+  7.7e-3 -> 1.2e-4; rank D o|_T stays 3 (next s.v. at the noise level 1e-11 as data grow). Same valley as M3
+  (iota0 ~ etabar^2 at nearly fixed I2: sigma equation iota0 (1 + etabar^4 R0^4) = 2 etabar^2 R0^2 G0 I2, checked).
+- R7 (odep.py): which base data does o depend on along B_n^SS? Rank of T B_n^SS projected onto base coefficients
+  of order <= k (x_j, B_j: j; beta_j: j+1; flux coeff of r^2i: 2i), and |D o| on the kernel of that projection:
+  P_5 (p' free; sym seeds a, b; GN point it 13): k<=0: rank 2 (iota0, pp0), D o on kernel .39 (rank 1);
+  k = 1, 2, 3: rank 3, D o on kernel 1e-11..1e-12 (rank 0; GN point 2e-9 at |coef| 250); k = 4: 5; 5: 8; 6: 9.
+  => o|B_2^SS = Phi(lambda), lambda = (etabar, iota0, p'(0)); the order-2 and order-3 base data are functions of
+  lambda on B_2^SS; orders 4-6 (top-order data) are idle for o. Phi: R^3 -> R^4 (rank 3): zeros non-generic.
+  P_4 (sym_N4_n2_zero.pkl, M3's zero symmetrised: iota0 .2148, |v| 24.1; codim B^SS 2, full 4): rank D o 1;
+  k = 1: rank 3, D o on kernel .22 (rank 1); k = 2, 3: rank 5, D o on kernel 3e-13. So at P_4, o depends on order
+  <= 2 data (5 dims) and o in R^1: zero set = hypersurface (M3's regular zero).
+  Explains the referee's puzzle (count expected a 10-dim zero set at P_5): the count treated all of B_2 (19-20
+  dims) as acting on o; 8 are gauges, 3 odd top-order, and of the 8-9 SS dims only lambda (3) acts.
