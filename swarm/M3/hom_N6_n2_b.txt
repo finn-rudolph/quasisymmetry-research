@@ -1,2 +1,11 @@
 new rows: axi 285 of 1767, mode-n 665 of 4123
 Newton homotopy F(w) - (1-lam) F(w0): |F(w0)| 5.90e+01, on new rows 5.90e+01, old rows 2.9e-14
+lam 0.0500 failed (|F| 1.8e-03), step -> 0.0167
+lam 0.0167 failed (|F| 2.8e-04), step -> 0.0056
+lam 0.0056 failed (|F| 3.8e-05), step -> 0.0019
+lam 0.0019 ok |F| 4.7e-14 | iota0 0.2110 etabar -0.7093 pp0 0.1389 I2 0.2600 |v| 32.1 |B_N| 0.02 (99s)
+lam 0.0046 ok |F| 4.3e-14 | iota0 0.2111 etabar -0.7091 pp0 0.1389 I2 0.2601 |v| 32.0 |B_N| 0.04 (120s)
+lam 0.0088 failed (|F| 2.9e-05), step -> 0.0014
+lam 0.0060 ok |F| 4.5e-14 | iota0 0.2111 etabar -0.7089 pp0 0.1389 I2 0.2602 |v| 32.0 |B_N| 0.05 (150s)
+lam 0.0081 ok |F| 4.3e-14 | iota0 0.2111 etabar -0.7088 pp0 0.1389 I2 0.2602 |v| 31.9 |B_N| 0.07 (167s)
+Terminated                 taskset -c "$cores" timeout "$t" "$py" "$@"

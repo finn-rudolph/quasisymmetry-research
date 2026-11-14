@@ -1,9 +1,8 @@
 # M3 notes: the near-axis obstruction as a quadratic form in the non-circularity
 
-Status (11-14 09:55): P2's 4th-order floor = 2nd-order obstruction at a bifurcation seed (validated). Third order
-(P_4): the quadratic form has regular zeros (found). Fourth order (P_5): descents along B_2 reach |o| -> 0 only
-toward etabar, iota0, p'(0) -> 0 (2 seeds). Fifth order (P_6): no regular bifurcation seed; slope -> 0 only on the
-same degenerate path (2 starts). Next: P_5 slope test from P2's generic seed; final write-up.
+Status (11-14 10:10, HANDED BACK): results in the SUMMARY below and in `quadratic_form.md` (sections 1-8).
+Restart points: `hom_N6_n2_b.pkl` (P_6 homotopy at lam .0081), `bif_N5_n2_a.pkl`, `bif_N5_n2_b.pkl` (P_5 seeds),
+`lsr_N4_n2_pp.pkl` (P_4 zero of o). Next steps: `quadratic_form.md` section 7.
 
 ## SUMMARY (for a fresh agent; details below and in `quadratic_form.md`)
 - Structure (exact for P2's truncated tower, Lyapunov-Schmidt with the circle symmetry): a nearly circular axis
@@ -97,8 +96,17 @@ same degenerate path (2 starts). Next: P_5 slope test from P2's generic seed; fi
   => NO regular P_6 bifurcation seed at mode 2 found: at fifth order the axis is linearly rigid (floor O(eps)) at
   every regular base reached; the slope shrinks only toward etabar, iota0, p'(0) -> 0.
 
+- R14 (`homot.py`, Newton homotopy F(w) - (1-lam) F(w0) from P_5 seed b padded to N = 6, p'(0) free; new rows:
+  E2-E4 at order 6, E1, E5 at order 5; |F(w0)| = 59 on them): steps of .05, .017, .0056 fail (LM 12 its: |F|
+  1.8e-3, 2.8e-4, 3.8e-5 ~ lam^1.9), lam = .0019 and .0046 converge to 4e-14 at regular data (iota0 .211,
+  |v| 32). Then crawled (steps ~.002, 1-3 min each); stopped at lam = .0081 (regular data: iota0 .2111, |v| 31.9,
+  |B_6| .07; pickle `hom_N6_n2_b.pkl` = restart point). P_6 UNDECIDED.
+- R15: cross-check of the P_4 zero with `quad.py` (complex-step Hessian, independent of lsred's circle formula):
+  |J_n v| 1.3e-14, Q = 7.0e-13 against |R''[v,v]/2| = 69. Confirmed.
+
 ## Dead ends
-(none yet)
+- Row-scaling homotopy (new equations times lam): wrong, the zero set does not depend on lam > 0.
+- pkill -f with a pattern that also occurs in the same shell command kills the shell (exit 144): kill by PID.
 
 ## Structure (for the write-up)
 - Linear order: at a generic axisymmetric base the axis is rigid at P_4 and P_5 (slope ~0.6). An O(eps^2) residual
