@@ -1,0 +1,178 @@
+precise_QA K 200 lines s=[0.025, 0.05, 0.075, 0.1, 0.125, 0.15] transits 30 (T=11520) nhel 0 lam 0 RMAX 0.15; setup+eval 53s
+  start: rms breaking/line 9.20e-08 8.30e-08 7.09e-08 6.10e-08 6.01e-08 6.99e-08 | dB in/all 1.0e-02 1.1e-02 | iota [0.419837, 0.419819, 0.419788, 0.419746, 0.419693, 0.419629]
+  it 0: rms breaking/line 5.61e-09 4.66e-09 6.43e-09 8.47e-09 7.76e-09 1.31e-08 | total 1.994e-08 (lin floor 1.50e-08) | axis +0.1276 | b10 0.0030 0.0060 0.0089 0.0118 0.0147 0.0176 | dB in/all 1.04e-02 1.09e-02 | |da| 1.1e-04 mu 1e-11 (12 tries, 0 chord, cos nan, mom 0) | J 97s, 407s
+allocate of .7 failed.
+allocate of .7 failed.
+allocate of .7 failed.
+allocate of .7 failed.
+allocate of .7 failed.
+allocate of .7 failed.
+allocate of .7 failed.
+allocate of .7 failed.
+allocate of .7 failed.
+allocate of .7 failed.
+allocate of .7 failed.
+allocate of .7 failed.
+Exception in thread Thread-86 (run):
+Traceback (most recent call last):
+  File "/home/d92/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "/home/d92/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "/home/d92/Code/mhd/swarm/M13/boz3.py", line 82, in run
+    out[i] = fn(i)
+             ^^^^^
+  File "/home/d92/Code/mhd/swarm/M13/boz3.py", line 236, in <lambda>
+    JL = par_map(lambda i: jac_line(x0n[i], c), len(ss))
+                           ^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/swarm/M13/boz3.py", line 136, in jac_line
+    ds = np.array(jnp.concatenate(out))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/.venv/lib/python3.12/site-packages/jax/_src/array.py", line 448, in __array__
+    return np.asarray(self._value, dtype=dtype, **kwds)  # pyrefly: ignore[no-matching-overload]
+                      ^^^^^^^^^^^
+  File "/home/d92/Code/mhd/.venv/lib/python3.12/site-packages/jax/_src/profiler.py", line 588, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/.venv/lib/python3.12/site-packages/jax/_src/array.py", line 696, in _value
+    npy_value, did_copy = self._to_np_array_did_copy()
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+jax.errors.JaxRuntimeError: INTERNAL: Error dispatching computation: Error dispatching computation: Error dispatching computation: Error dispatching computation: YNNPACK operation failed: error
+allocate of .7 failed.
+allocate of .7 failed.
+allocate of .7 failed.
+allocate of .7 failed.
+Exception in thread Thread-87 (run):
+Traceback (most recent call last):
+  File "/home/d92/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "/home/d92/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "/home/d92/Code/mhd/swarm/M13/boz3.py", line 82, in run
+    out[i] = fn(i)
+             ^^^^^
+  File "/home/d92/Code/mhd/swarm/M13/boz3.py", line 236, in <lambda>
+    JL = par_map(lambda i: jac_line(x0n[i], c), len(ss))
+                           ^^^^^^^^^^^^^^^^^^^
+Exception in thread Thread-85 (run):
+Traceback (most recent call last):
+  File "/home/d92/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "/home/d92/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "/home/d92/Code/mhd/swarm/M13/boz3.py", line 82, in run
+    out[i] = fn(i)
+             ^^^^^
+  File "/home/d92/Code/mhd/swarm/M13/boz3.py", line 236, in <lambda>
+    JL = par_map(lambda i: jac_line(x0n[i], c), len(ss))
+                           ^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/swarm/M13/boz3.py", line 136, in jac_line
+    ds = np.array(jnp.concatenate(out))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/.venv/lib/python3.12/site-packages/jax/_src/array.py", line 448, in __array__
+    return np.asarray(self._value, dtype=dtype, **kwds)  # pyrefly: ignore[no-matching-overload]
+                      ^^^^^^^^^^^
+  File "/home/d92/Code/mhd/.venv/lib/python3.12/site-packages/jax/_src/profiler.py", line 588, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/.venv/lib/python3.12/site-packages/jax/_src/array.py", line 696, in _value
+    npy_value, did_copy = self._to_np_array_did_copy()
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+jax.errors.JaxRuntimeError: INTERNAL: Error dispatching computation: Error dispatching computation: Error dispatching computation: Error dispatching computation: YNNPACK operation failed: error
+  File "/home/d92/Code/mhd/swarm/M13/boz3.py", line 136, in jac_line
+    ds = np.array(jnp.concatenate(out))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/.venv/lib/python3.12/site-packages/jax/_src/array.py", line 448, in __array__
+    return np.asarray(self._value, dtype=dtype, **kwds)  # pyrefly: ignore[no-matching-overload]
+                      ^^^^^^^^^^^
+  File "/home/d92/Code/mhd/.venv/lib/python3.12/site-packages/jax/_src/profiler.py", line 588, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/.venv/lib/python3.12/site-packages/jax/_src/array.py", line 696, in _value
+    npy_value, did_copy = self._to_np_array_did_copy()
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+jax.errors.JaxRuntimeError: INTERNAL: Error dispatching computation: Error dispatching computation: Error dispatching computation: Error dispatching computation: YNNPACK operation failed: error
+Exception in thread Thread-90 (run):
+Traceback (most recent call last):
+  File "/home/d92/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "/home/d92/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "/home/d92/Code/mhd/swarm/M13/boz3.py", line 82, in run
+    out[i] = fn(i)
+             ^^^^^
+  File "/home/d92/Code/mhd/swarm/M13/boz3.py", line 236, in <lambda>
+    JL = par_map(lambda i: jac_line(x0n[i], c), len(ss))
+                           ^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/swarm/M13/boz3.py", line 136, in jac_line
+    ds = np.array(jnp.concatenate(out))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/.venv/lib/python3.12/site-packages/jax/_src/array.py", line 448, in __array__
+    return np.asarray(self._value, dtype=dtype, **kwds)  # pyrefly: ignore[no-matching-overload]
+                      ^^^^^^^^^^^
+  File "/home/d92/Code/mhd/.venv/lib/python3.12/site-packages/jax/_src/profiler.py", line 588, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/.venv/lib/python3.12/site-packages/jax/_src/array.py", line 696, in _value
+    npy_value, did_copy = self._to_np_array_did_copy()
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+jax.errors.JaxRuntimeError: INTERNAL: Error dispatching computation: Error dispatching computation: Error dispatching computation: Error dispatching computation: YNNPACK operation failed: error
+Exception in thread Thread-89 (run):
+Traceback (most recent call last):
+  File "/home/d92/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "/home/d92/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "/home/d92/Code/mhd/swarm/M13/boz3.py", line 82, in run
+    out[i] = fn(i)
+             ^^^^^
+  File "/home/d92/Code/mhd/swarm/M13/boz3.py", line 236, in <lambda>
+    JL = par_map(lambda i: jac_line(x0n[i], c), len(ss))
+                           ^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/swarm/M13/boz3.py", line 136, in jac_line
+    ds = np.array(jnp.concatenate(out))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/.venv/lib/python3.12/site-packages/jax/_src/array.py", line 448, in __array__
+    return np.asarray(self._value, dtype=dtype, **kwds)  # pyrefly: ignore[no-matching-overload]
+                      ^^^^^^^^^^^
+  File "/home/d92/Code/mhd/.venv/lib/python3.12/site-packages/jax/_src/profiler.py", line 588, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/.venv/lib/python3.12/site-packages/jax/_src/array.py", line 696, in _value
+    npy_value, did_copy = self._to_np_array_did_copy()
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+jax.errors.JaxRuntimeError: INTERNAL: Error dispatching computation: Error dispatching computation: Error dispatching computation: Error dispatching computation: YNNPACK operation failed: error
+Exception in thread Thread-88 (run):
+Traceback (most recent call last):
+  File "/home/d92/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "/home/d92/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "/home/d92/Code/mhd/swarm/M13/boz3.py", line 82, in run
+    out[i] = fn(i)
+             ^^^^^
+  File "/home/d92/Code/mhd/swarm/M13/boz3.py", line 236, in <lambda>
+    JL = par_map(lambda i: jac_line(x0n[i], c), len(ss))
+                           ^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/swarm/M13/boz3.py", line 136, in jac_line
+    ds = np.array(jnp.concatenate(out))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/.venv/lib/python3.12/site-packages/jax/_src/array.py", line 448, in __array__
+    return np.asarray(self._value, dtype=dtype, **kwds)  # pyrefly: ignore[no-matching-overload]
+                      ^^^^^^^^^^^
+  File "/home/d92/Code/mhd/.venv/lib/python3.12/site-packages/jax/_src/profiler.py", line 588, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/.venv/lib/python3.12/site-packages/jax/_src/array.py", line 696, in _value
+    npy_value, did_copy = self._to_np_array_did_copy()
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+jax.errors.JaxRuntimeError: INTERNAL: Error dispatching computation: Error dispatching computation: Error dispatching computation: Error dispatching computation: YNNPACK operation failed: error
+Traceback (most recent call last):
+  File "/home/d92/Code/mhd/swarm/M13/boz3.py", line 275, in <module>
+    J = jacobian(a, iotas)
+        ^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/swarm/M13/boz3.py", line 238, in jacobian
+    s, ds, dsx = JL[i]
+    ^^^^^^^^^^
+TypeError: cannot unpack non-iterable NoneType object
+[sw] 10 min since your last sync: update swarm/M13/NOTES.md, then run  swarm/sw sync M13 <TAG> "..."

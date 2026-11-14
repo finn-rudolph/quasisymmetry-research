@@ -1,6 +1,6 @@
 # M13 notes (QA / QH Boozer-breaking floor against the radius rho_max; continues M5)
 
-Status 11-14 13:25: started. Setup done; first runs on QA (rho_max scan), M5's QH job H1 still on cores 0-3.
+Status 11-14 13:50: QA warm start rho_max=.15 (W15b) running; spec3 of B2 running. M5's QH H1 still on cores 0-3 (ends ~15:55).
 
 ## SUMMARY (read first; numerical, float64, CLAIM level)
 (nothing yet)
@@ -23,6 +23,12 @@ whatever the obstruction; it is not by itself evidence against a near-axis obstr
 the scaling of the floor F(rho_max): an obstruction at order k gives F ~ rho_max^k (all terms scale homogeneously
 under r -> lam r when the compensating lower-order coefficients scale as lam^(k-j)); uncontrolled high-order
 content gives a much steeper law (p ~ 6-10 as seen outside), an optimiser/representation limit a flat one.
+
+## Runs
+- W15 (bz3_QA_W15.txt): warm start from B2_end, lines rho = .025..15 (6), K 200, NSTEP 192 (NSTEP check at B2:
+  128 vs 256 differ by ~1.5e-9 per line, 192 vs 256 by ~2e-10). Start total 1.8e-7 (per line 6-9e-8);
+  ONE LM step (|da| 1.1e-4) -> total 1.99e-8 (per line 4.7e-9..1.3e-8; lin floor 1.5e-8). Crashed in it 1
+  (allocation failure at SW_MEM_GB=4 with NSTEP 192): restarted from its it-0 field as W15b with SW_MEM_GB=6.
 
 ## Plan
 1. Warm start from B2_end with lines at rho_max = .15 (.025,...,.15): does F drop by 8 (k=3), 16 (k=4) or more?
