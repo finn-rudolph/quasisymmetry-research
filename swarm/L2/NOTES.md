@@ -1,6 +1,7 @@
 # L2 notes: closed toroidal field lines around a regular axis, weak definition (W)
 
-Status (11-13 23:35): started. Plan and first hand results below.
+Status (11-14 00:00): H1, top-harmonic identity checked by code; tower solver works (orders 1-2 solve to 1e-15);
+order 3 + Phi_4 running. Plan and results below.
 
 Definition used throughout: (W) = symmetry-field / triple-product form; with all lines closed it means
 "all lines of a surface carry the same |B| profile up to a shift" (C1 zero_axis_rigidity.md sec. 0).
@@ -40,5 +41,20 @@ H3. Near-axis tower in closed-line coords, X = r0(theta) + sum r^n X_n(theta,zet
    Phi_4 (expect solutions) and Phi_5 (expect a resolved floor), vs. number of theta modes.
 3. If Phi_5 is solvable: push on, build a candidate, test with A04's moments and qsdiag.
 
+## Code results
+R1. reform_check.py: Bianchi identity d_z Q4/lam = d_r Q2 + d_th F_zr for a generic map (sympy, exact), and the
+    twisted elliptic pinch satisfies (a) (b) (c) (d') (e) exactly (g_thz = ab rho^2 alpha'(z): C varies per line).
+R2. tower.py (+ run_tower.py): Galerkin near-axis tower, Cartesian components, th-modes <= nf, z-harmonics,
+    residuals = original equations (a) (b) (c) Q4 through order N + Phi_{N+1}. Top harmonic of Phi_n vanishes for
+    random X to 1e-14 (n = 2..5): identity confirmed. Planar peanut axis r = 1 + eps cos 2phi (eps = .35, 4
+    inflection points), sigma from w = mu exp(-beta kappa), X1 explicit: N=1+Phi_2 and N=2+Phi_3 solve to 1e-15
+    (nf = 6). N=3+Phi_4: 5.8e-5 after 400 LM evals (crawling), long run in run_tower_s1_nf6.txt.
+    Memory: JAX needs SW_MEM_GB=4 and XLA_FLAGS single-thread, jax.clear_caches() between stages.
+
+## Symmetric (planar, z -> -z) subclass count (hand)
+Under the reflection X(th,-z) = R X(th,z) the Phi_n are odd in z: only sin-harmonic conditions survive.
+Data 2 (planar curve, sigma); F_n = 0 (odd), 1 (even); C_n = (n-1)/2 (odd), (n-2)/2 (even).
+Cumulative after Phi_n: 2, 2, 2, 1, 0, -2, -4 (n = 1..7): overdetermined only at Phi_6 (order 5).
+
 ## Files
-(none yet)
+reform_check.py (R1), tower.py, run_tower.py (R2), run_tower_*.txt/json (outputs).
