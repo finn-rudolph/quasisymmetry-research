@@ -62,4 +62,4 @@ for lam in lams:
         lam, out["train"], out["fresh"], " ".join("%.1e" % v for v in out["fresh_by_shell"]), out["dB_rms"], out["dB_max"], out["killing"], sol.nfev, out["secs"]), flush=True)
     with open(f"swarm/L1/opt2_{name}.jsonl", "a") as fh:
         fh.write(json.dumps(out) + "\n")
-    np.savez(f"swarm/L1/opt2_{name}_K{K}_r{rmax}_l{lam:g}.npz", a=a, V=V, ys=ys, cN=cN, G=G)
+    np.savez(f"swarm/L1/opt2_{name}_K{K}_r{rmax}_l{lam:g}.npz", a=a, c=cN + V @ a, ys=ys, G=G)

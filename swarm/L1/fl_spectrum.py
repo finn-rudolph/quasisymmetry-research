@@ -7,9 +7,9 @@ usage: fl_spectrum.py NAME SOLFILE [rho list] [transits] [nhel]"""
 import sys, numpy as np
 from vac import load, images
 name, solf = sys.argv[1], sys.argv[2]
-rhos = [float(v) for v in sys.argv[3].split(",")] if len(sys.argv) > 3 else [0.25, 0.5, 0.75]
+rhos = [float(v) for v in sys.argv[3].split(",")] if len(sys.argv) > 3 else [0.2, 0.5, 0.8]
 ntr = int(sys.argv[4]) if len(sys.argv) > 4 else 200
-nhel = int(sys.argv[5]) if len(sys.argv) > 5 else 0       # symmetric modes: n = nhel * m (QA: 0; QH: e.g. -1 or 1)
+nhel = int(sys.argv[5]) if len(sys.argv) > 5 else 0       # symmetric modes: n = nhel * m (QA: 0; QH: -1 or 1, found by a scan if 9)
 D = load(name); NFP = int(D["NFP"])
 S = np.load(solf)
 G = float(S["G"]); ys = S["ys"]
@@ -35,8 +35,6 @@ def rhs(x):
 from vac import fourier_surface
 x0 = []
 for r in rhos:
-    i = np.argmin(np.abs(D["rho"] - r) + 10 * np.abs(D["zeta"]) + 0 * D["theta"])
-    # use DESC point with this rho nearest to zeta = 0
     m = np.where(D["rho"] == r)[0]
     j = m[np.argmin(D["zeta"][m])]
     x0.append(D["X"][j])
@@ -74,16 +72,22 @@ def fit(sig, iota, M=6, Nn=4):
 for i, r in enumerate(rhos):
     sig = Bs[:, i]
     # iota from the largest FFT peak of the m=1 symmetric line, refined by minimising the fit residual
-    F = np.abs(np.fft.rfft((sig - sig.mean()) * win)); fr = 2 * np.pi * np.fft.rfftfreq(T, h)
-    io = fr[np.argmax(F * (fr < NFP / 2.0 + abs(nhel) * NFP))]
-    io = abs(io - nhel * NFP) if nhel else io
+    # iota: coarse scan of the fit residual over (0, 2), then refinement
+    F = np.abs(np.fft.rfft((sig - sig.mean()) * win)); frq = 2 * np.pi * np.fft.rfftfreq(T, h)
+    pk = frq[np.argsort(F)[::-1][:4]]
+    cand = [s * f + k * NFP for f in pk for s in (1, -1) for k in range(-3, 4)]
+    cand = [cc for cc in cand if 0.02 < cc < NFP / 2]
+    io = cand[np.argmin([fit(sig, cc, 2, 2)[1] for cc in cand])]
     for dd in (1e-3, 1e-4, 1e-5, 1e-6, 1e-7, 1e-8):
         cand = io + dd * np.arange(-10, 11)
         io = cand[np.argmin([fit(sig, cc, 3, 2)[1] for cc in cand])]
     amp, res = fit(sig, io)
     b00 = amp[(0, 0)]
-    sym = {k: v for k, v in amp.items() if k[1] == nhel * k[0] and k != (0, 0)}
-    brk = {k: v for k, v in amp.items() if k[1] != nhel * k[0]}
+    nh = nhel
+    if nhel == 9:
+        nh = max((-1, 1), key=lambda q: amp[(1, q)])
+    sym = {k: v for k, v in amp.items() if k[1] == nh * k[0] and k != (0, 0)}
+    brk = {k: v for k, v in amp.items() if k[1] != nh * k[0]}
     kb = max(brk, key=brk.get)
-    print(f"rho {r}: iota {io:.8f} B00 {b00:.5f} | largest symmetric {max(sym.values())/b00:.2e} | breaking max {brk[kb]/b00:.2e} at (m,n)={kb}"
+    print(f"rho {r}: helicity n=%d*m, iota {io:.8f}" % nh + f" B00 {b00:.5f} | largest symmetric {max(sym.values())/b00:.2e} | breaking max {brk[kb]/b00:.2e} at (m,n)={kb}"
           f" | fit residual {res/b00:.1e} | x drift {np.linalg.norm(x[i]-x0[i]):.2f}", flush=True)
