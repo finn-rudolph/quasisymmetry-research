@@ -93,3 +93,31 @@ Q = |o| = 0.09557, as recorded. So P2's fourth-order floor 0.10 eps^2 is reprodu
 - No closed form beyond the Melnikov formula: accepted as a report of size (156 real unknowns at mode n, 28 base
   constants). The lead's hope (a definite quadratic form) is answered structurally: the form is rank one in the
   amplitude, Q(a) = a^2 o(z0), and everything rests on whether the vector o(z0) has zeros on B_n.
+
+## M2 (the chart at X-degree 8 and beyond), ended 14 Nov
+
+- Section 1 (stage N is affine in the coefficients of level > N/2; extension of a low jet is exact linear algebra;
+  dropping the R3pb rows removed by the closure identity leaves a system without syzygies): ACCEPTED at the level of
+  the level-counting argument (each monomial of an equation of level L has sum(level - 1) <= L - 1), with the
+  numerical check of the second differences. A clean and useful reformulation.
+- Section 2 (existence of first-order non-symmetric, non-isodynamic jets with C != 0 at X-degree 8 and 9 in L5's
+  chart and 8, 9, 10 in the s-gauge): ACCEPTED as strong numerical evidence. High-precision Newton with full row rank
+  converging to |F| ~ 1e-43 .. 1e-46 (degree 10: linear convergence to 3e-21) makes the existence of exact solutions
+  of the truncated systems near these points very likely. It is not a proof: no interval or Kantorovich bound was
+  computed, and the column "exact solution within" is a step-size estimate, not a certified radius. L5's stall at
+  degree 8 was the solver: ACCEPTED.
+- Interpretation, CORRECTED: result.md says "class (b) is not formally empty at degree <= 10". Class (b) means: every
+  adapted 8-jet in Z (rank M_6 <= 162). Membership in Z was not tested for these jets. Generic non-symmetric jets
+  (8-jet in R) are expected to survive truncation to about the 10-jet of B and to die there (P1; report, Section
+  "Ten-agent search": "the spurious non-symmetric jets die only at about the 10-jet of B"). X-degree 11 in the chart
+  corresponds to B-jets of degree 10. So survival to X-degree 10 and the expected end at X-degree 11 are what Theorem A
+  predicts for jets in R; in this reading M2 is an independent confirmation, in a different formulation, of the depth
+  at which Theorem A's rigidity shows in truncations, and says nothing yet about class (b). To reach class (b) the
+  chart jets must be constrained to Z (or to det O_2 = 0) and then extended; M2's suggested next step "det O_2 at the
+  degree-10 jet" is the right test (it needs a change of coordinates from (p, b, s) to P1's (psi, s, t)).
+- Section 3 (end at X-degree 11): CLAIM (counts plus a local LM floor of 1.2e-2 from one point; the symmetric
+  calibration behaves as it should). Heuristic, as stated.
+- Section 4 (principal part of the third-order hidden condition, chi = (u.grad)(B.grad) rho + lower order, symbol
+  Q(xi) = (xi.u)(xi.B)): numerical identification with principal cosines 1.000000 at N = 5, 6, 7 and two base points.
+  CLAIM (exact identification of the symbol, numerically); the lower-order part is not in closed form. The
+  characteristic covectors xi.u = 0 or xi.B = 0 fit L3's and M4's characteristic picture.
