@@ -76,6 +76,8 @@ Running: continuation chain N=5 -> 11 (chain.py, chain_s4.txt) to find where (if
   1/4 chains reach N=7, the N=8 stall of s4 is not evidence of an obstruction by itself.
 - chain.py homo=K: Newton homotopy F(y) - (1-tau) F(y_pad) = 0, tau = 1/K..1. Test (queue5.sh): s8 N=5->6
   (must succeed if the homotopy is better than plain LM), then s4 N=7->8, then queue4 (s-gauge calibration).
+  RESULT h8: the homotopy (10 steps) extends s8 from N=5 to N=6 (|F| 6e-14, rank 197 = net, dimZ 80) where plain
+  LM stalled. Use homo=10 for all further extensions.
 
 ## Dead ends
 - 'Obstruction at N=5' (random-start LM 0/5): artefact; continuation from N=4 solutions converges (batch_N5_cont.txt).
