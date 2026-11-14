@@ -30,8 +30,11 @@ d_s(E, F) = 3e-10, rank M_6 = 163, M_7 = 235 (as at P1's seed A).
 (sigma_164..168 ~ 1e-18: the 5-dim symbol kernel of Lemma S.) The same holds at three random points of the stage-9
 solution manifold (low jet moved by .05, full jet by .5; `struct_check.py`). In general, stage N enforces exactly
 M_{N-3} v = 0: stage 9 gives M_6 v = 0, stage 10 gives M_7 v = 0 (1.7e-17), and in each case the next operator fails
-only in its top Raychaudhuri rows. Mechanism: the chart system holds to degree N - 2 (R3), so the adapted jets satisfy
-P1's normal form, hence Phi = 0, to the degree that d_s Phi = M v needs; the identity d_s Phi[y; pi] = L_y v is P1's.
+only in its top Raychaudhuri rows. Mechanism (degree bookkeeping, consistent with every run): at stage N the chart holds R3 to degree N - 2, so in
+adapted coordinates (a formal change of coordinates fixing the base point) the five second-order equations of Phi hold
+to degree >= N - 3 and the Raychaudhuri equation (the divergence of force balance, one derivative more than R3) to
+degree N - 3 exactly. Since d_s Phi[y; pi] = L_y v (P1's identity), M_K v = 0 holds iff its Raychaudhuri rows (degree
+<= K - 1) see d_s(Raychaudhuri) only to degree N - 4, i.e. iff K <= N - 3; the second-order rows never bind.
 Since v(0) = d_s(E, F)(0) != 0 (E_s(0) = 1), a kernel vector with non-zero 0-jet exists, so the 8-jet is not in R.
 The e-chart (L5's chart, `convert(..., uflow=True)`) behaves the same: L5's own degree-8 jet `pol_e8_N8` (another
 branch) is in R (sigma_163/sigma_1 = 1.4e-6, M v fails only in the top Raychaudhuri rows), while the degree-9 jet
@@ -51,11 +54,22 @@ step all of ker M_7 (6-dim) is obstructed, but this jet is flat only to the orde
 row syzygies of M_8 need, so the step 7 -> 8 here says nothing about squareness (M8: squareness of the O_2 step is
 structural); it only shows that v's extension to level 8 is not automatic before stage 11.
 
-## 4. Degree 11 (in progress)
-Z-membership is automatic for chart jets from stage 9, so "class-(b) jets beyond X-degree 11" is the same question as
-M2's: do non-symmetric chart jets exist at stage 11? Runs: `f11_multistart.py` (several starts spread over the
-stage-10 solution manifold, free slice, coordinates rescaled by rho = .3), `branch.py` (independent branches from L5's
-other N = 4 solutions).
+## 4. What this means for class (b) (interpretation)
+- The referee's correction of M2 (`swarm/ORCH/referee_round3.md`, M2) assumed that generic (R) jets survive to X-degree
+  10 and die at 11. In the chart they die at X-degree 9, the first stage at which the 8-jet of the data is a solution
+  8-jet; this is exactly the depth of Theorem A (an 8-jet statement). M2's jets at X-degree 9 and 10 are class-(b)
+  jets at the base point (rank M_6 = 162; at stage 10 also v in ker M_7), so M2's sentence "class (b) is not formally
+  empty at degree <= 10" holds in this sense, and M2's end at 11 (heuristic) is an end of class-(b) jets.
+- For a non-symmetric solution all the chart's compatibility conditions are conditions for v = d_s(E, F) != 0 to lie
+  in ker M_K(J) at every level K with J itself a solution jet (for symmetric jets v = 0 and they vanish, which is M2's
+  calibration). So the cascade M2 counted (about C(N-4, 2) new conditions per stage) is the class-(b) tower; the
+  count says it closes at stage 11 on the branches tried.
+- Class (b) is therefore not "a few extra conditions on top of a generic family": it is the only way non-symmetric
+  jets continue past X-degree 8, it continues for two stages (9, 10) on every branch tried, and it is overdetermined
+  at the third (section 5).
+
+## 5. Degree 11 (stage-11 conditions on T pi_6(Z_10))
+(in progress: `f11_cond.py` at M2's stage-10 point and at the stage-10 points of the new branches.)
 
 ## Files
 `m9lib.py`, `test_builder.py`, `load_check.py`, `analyse.py`, `struct_check.py`, `tower.py`, `f11_multistart.py`,

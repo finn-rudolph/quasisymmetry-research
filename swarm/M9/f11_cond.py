@@ -46,3 +46,21 @@ d = -np.linalg.lstsq(B, rH, rcond=1e-12)[0]
 print(f"stage 11: {c1['genuine']} conditions (new {c1['genuine'] - r0}) on T pi_{K0}(Z_10) (dim {T0.shape[1]}); |r_H| = {np.linalg.norm(rH):.3e}; "
       f"sv of the conditions there: " + " ".join(f"{x:.1e}" for x in sb[:T0.shape[1]]) +
       f"; linear floor |r + B d| = {np.linalg.norm(rH + B @ d):.3e} with |d| = {np.linalg.norm(d):.2e}", flush=True)
+
+# finite-difference Jacobian of the exact projected residual P_perp(yL) h(yL) along T pi_K0(Z_10) (rank of M fixed)
+def rproj(yl):
+    Mx, hx = E.Mh(yl)
+    Ux, sx, _ = np.linalg.svd(Mx, full_matrices=False)
+    return hx - Ux[:, :rk] @ (Ux[:, :rk].T @ hx), sx[rk - 1], (sx[rk] if rk < len(sx) else 0.0)
+eps = float(kw.get('eps', 1e-6))
+cols_fd = []
+for j in range(T0.shape[1]):
+    rp, a1, a2 = rproj(yL + eps * T0[:, j])
+    rm, _, _ = rproj(yL - eps * T0[:, j])
+    cols_fd.append((rp - rm) / (2 * eps))
+Bfd = np.array(cols_fd).T
+sfd = np.linalg.svd(Bfd, compute_uv=False)
+dfd = -np.linalg.lstsq(Bfd, rH, rcond=1e-12)[0]
+print(f"FD Jacobian (eps={eps}): sv " + " ".join(f"{x:.1e}" for x in sfd) + f"; |Bfd - B|/|B| = {np.linalg.norm(Bfd - B)/np.linalg.norm(B):.1e}; "
+      f"linear floor |r + Bfd d| = {np.linalg.norm(rH + Bfd @ dfd):.3e} with |d| = {np.linalg.norm(dfd):.2e}; rank gap of M: {svM[rk-1]:.1e} | {svM[rk] if rk < len(svM) else 0:.1e}",
+      flush=True)
