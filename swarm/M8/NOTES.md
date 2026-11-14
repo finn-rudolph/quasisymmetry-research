@@ -125,3 +125,15 @@ rank O_2 = 2 (accident, P holds). So on Sym the strain-survival set (P fails) ha
 irreducible of codim 9 in the full space: <= 9 near any common point); P1's expected "det O_2 on Sym" has no
 hypersurface to factor. Every symmetric equilibrium whose jet surface is not contained in closure(Z_2) cap Sym
 (codim >= 2) is rigid at some point (Theorem A', result.md S4.0); generic ones at every point.
+
+## Reproduction (each a few seconds to ~10 min on 4 cores; M8_PRIME=33554393 for the second prime)
+swarm/sw run M8 swarm/M8/t_counts.py 8 A raxi rand        # R1 counts
+swarm/sw run M8 swarm/M8/zline.py 7 0 rand                 # R2 weighted lines (k = 4..7)
+swarm/sw run M8 swarm/M8/zpoint.py 0 8 ; zpoint.py 2 9     # R3, R5 witness points, tangent codim 9 / 25
+swarm/sw run M8 swarm/M8/zline_full.py 0 ; zline_full_roots.py   # R7 (content deg 40, accident root)
+swarm/sw run M8 swarm/M8/m9check.py 0.3                    # R6 (needs swarm/M9/jets_Z_M2deg10.npz)
+swarm/sw run M8 swarm/M8/zline_sym.py 0                    # R9 Sym line (seed 1 at the second prime: zline_sym_1_p2.txt)
+R9 at the second prime (33554393), independent line (zline_sym.py 1 -> zline_sym_1_p2.txt): content of A_8 degree 13 =
+content of A_8'' degree 13, G | F_A, quotient constant; both F_p roots: rank A_8 471, rank A_8'' 469, rank O_2 = 2.
+
+FINAL (14 Nov ~13:55): lane complete. Summary at the top; write-up result.md.

@@ -1,0 +1,9 @@
+A_8: rank 472, rank of lam-part 329, compression degrees [154, 154], content degree 13  (285s)
+A_8'': rank 470, rank of lam-part 327, compression degrees [152, 152], content degree 13  (569s)
+G | F_A: True  deg Q = 0
+factors of F_A (deg, mult): [(1, 2), (1, 2), (1, 3), (1, 3), (3, 1)]
+factors of G   (deg, mult): [(1, 2), (1, 2), (1, 3), (1, 3), (3, 1)]
+  root lam=5302440: rank A_8 471, rank A_8'' 469, rank O_2 2
+  root lam=11887133: rank A_8 471, rank A_8'' 469, rank O_2 2
+  root lam=13553462: rank A_8 471, rank A_8'' 469, rank O_2 2
+  root lam=19769755: rank A_8 471, rank A_8'' 469, rank O_2 2

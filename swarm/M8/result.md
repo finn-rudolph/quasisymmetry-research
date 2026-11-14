@@ -50,7 +50,9 @@ rank O_2 = 2 (zero-strain extra kernel vector): accident type, P holds (`zline.p
    closure of Z_2 (an irreducible variety of codim 9), then v = 0 near x1 (u = k(psi) x Killing there). This replaces
    Theorem A's R (complement of Z, which contains accident hypersurfaces) by the complement of closure(Z_2): accident
    jets are rigid unless they are limits of flexible jets (M6's Prop C* is a local criterion for exactly that), and
-   class (b) is precisely: the direction-field 7-jet lies in closure(Z_2) at every point.
+   class (b) is precisely: the direction-field 7-jet lies in closure(Z_2) at every point where u is not Killing.
+   In Cartesian form the statement uses only u in V(B) (C != 0, label with S_u B = 0, u of class C^8): if the 7-jet
+   of B/|B| at x1 is outside closure(Z_2), u is Killing near x1 (no further use of force balance; cf. C4's remark).
 1. Class (b) is NOT "det O_2 = 0 at every point" (one scalar PDE): it requires the 7-jet of the direction field to
    lie in the codim-9 variety Z_2 at every point (and in Z_L, codim 25, 48, ..., at the next levels). Equivalently:
    u is an admissible non-Killing symmetry (div u = 0, det S_u = 0, n = ker S_u), Burby et al.'s condition; Z_L is its
