@@ -84,3 +84,23 @@ swarm/M9/jets_Z_M2deg10.npz (M2's stage-10 chart jet in P1's normal form, rank M
 u = d_s x after series inversion (residual 1e-16).  A_8(B) u = 0 to 8.6e-16 (relative; every row degree 0..7 at
 round-off); singular values sigma_471/sigma_1 = 2.2e-7, sigma_472/sigma_1 = 1.2e-16: rank A_8 = 471, so the jet is
 in Z_2 with u itself as the witness; strain of u at x0: eigenvalues (-.344, 0, .344), B in its kernel (3.7e-17).
+
+## R7. Z_A = {rank A_8 <= 471} = Acc u Z_2: hypersurfaces only of ACCIDENT type (zline_full.py, zline_full_roots.py)
+Fully random line (B1 of all degrees, B(0) moving): content F of the 472-minors has degree 40, F_p-factorisation
+degrees (mult) (1,2),(2,1),(2,1),(3,3),(3,3),(5,2),(6,1); |B(0)|^2 (complex isotropic cone) is one factor. Weighted lines
+of degree 4..7 saw nothing, so these hypersurfaces involve only the <=3-jet of n. At the F_p-root (lam=27997635):
+rank A_8 = 471, rank A_8'' = 469, rank O_2 = 2: extra kernel vector with ZERO strain (accident), P holds.
+Consistent with: Z_2 = image of the irreducible witness variety W' (every (n, zeta) with S_zeta(0) != 0 is a witness),
+so Z_2 is irreducible of codim 9 and has no hypersurface component; all codim-1 parts of Z are accidents.
+Second prime 33554393: t_counts (A, rand) identical; zpoint seeds 3, 4 at L = 8: rank 471, tangent rank 9.
+
+Over Q (proof sketch, all ingredients exact): dim W' = 255 (conditions at degree d linear in zeta_{d+1} with full
+rank: div and (S_d)_nn; base cone {S0 traceless, det 0} irreducible of dim 4); every fibre of W' -> Z_2 contains
+ker A_8(n) minus a proper subset, dim >= 23 (structural: 6 Killing + 12 frozen degree-8 + 5 Lemma-S) + 1, so
+dim Z_2 <= 231; at an F_p-point of W' rank A_8 = 471 (fibre 24), so the generic fibre over Q has dim <= 24 and
+dim Z_2 >= 231. Hence codim Z_2 = 9 exactly (in the 240-dim space of direction-field 7-jets), Z_2 irreducible.
+
+## R8. O_2 is 10 x 2 (write-up: result.md)
+coker A_8'' is 10-dim at generic jets (480 - 470); O_2 = projection of the 2 strain columns to it: a 10 x 2 matrix
+(P1: coker M_6'' modulo the 60 Bianchi identities). rank <= 1 locus of 10 x 2 matrices: codim (10-1)(2-1) = 9, as
+measured. P1's 8 extra syzygies = the 10 - 2 cokernel directions the strain columns miss (count-forced).
