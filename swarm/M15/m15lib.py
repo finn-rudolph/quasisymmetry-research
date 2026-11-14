@@ -141,18 +141,27 @@ class Blocks:
         self.rnew = np.where(lv == S.N)[0]
 
 
-def structure(Bk, y, base_dim=None, verbose=False):
+RANKS = dict(lo=198, m10=572, f=233)
+
+
+def gap_at(sv, k):
+    sv = np.asarray(sv)
+    nxt = sv[k] if k < len(sv) else 1e-17 * sv[0]
+    return np.log10(sv[k - 1] / max(nxt, 1e-300))
+
+
+def structure(Bk, y, base_dim=None, verbose=False, ranks=RANKS):
     St = Bk.St
     F = St.F(y); J = St.J(y)
     cL, cH, cZ, rlo, rhi, rnew = Bk.cL, Bk.cH, Bk.cZ, Bk.rlo, Bk.rhi, Bk.rnew
     Jlo = J[np.ix_(rlo, cL)]
     u, s, vt = np.linalg.svd(Jlo, full_matrices=True)
-    klo, glo = gap_rank(s, len(rlo) - 3, len(rlo))
+    klo = ranks['lo']; glo = gap_at(s, klo)
     T6 = vt[klo:].T                                   # T Z_6 (in L coordinates)
     plo = (vt[:klo].T, u[:, :klo], s[:klo])           # pseudo-inverse pieces of Jlo
     M10 = J[np.ix_(rhi, cH)]
     u1, s1, v1t = np.linalg.svd(M10, full_matrices=True)
-    k10, g10 = gap_rank(s1, int(0.85 * min(M10.shape)), min(M10.shape))
+    k10 = ranks['m10']; g10 = gap_at(s1, k10)
     U10, S10v, V10 = u1[:, :k10], s1[:k10], v1t[:k10].T
     U10p, N10 = u1[:, k10:], v1t[k10:].T
     JhL = J[np.ix_(rhi, cL)]
@@ -171,7 +180,7 @@ def structure(Bk, y, base_dim=None, verbose=False):
     JnL, JnH, T11 = J[np.ix_(rnew, cL)], J[np.ix_(rnew, cH)], J[np.ix_(rnew, cZ)]
     Af = np.concatenate([JnH @ N10, T11], axis=1)
     uf, sf, vft = np.linalg.svd(Af, full_matrices=False)
-    kf, gf = gap_rank(sf, int(0.8 * min(Af.shape)), min(Af.shape))
+    kf = ranks['f']; gf = gap_at(sf, kf)
     Uf = uf[:, :kf]
     Pp = lambda x: x - Uf @ (Uf.T @ x)
     f = F[rnew]

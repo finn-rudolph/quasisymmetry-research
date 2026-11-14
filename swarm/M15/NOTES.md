@@ -1,6 +1,7 @@
 # M15 NOTES: class (b) at chart stage 11 (continues M2, M9)
 
-STATUS (14 Nov 14:05): building the constrained solver (m15lib.structure, cgn.py); first run from M2's point.
+STATUS (14 Nov 14:25): solver works (cgn.py); minimising the stage-11 objective from M2's point (runs/cgn_M2a.txt);
+b2 being continued to stage 10 (branch15.py, rho .3, runs/br15_b2.txt). Next: free slice, b1, new branches, walks.
 
 ## Setting (from M2/M9)
 s-gauge chart (p, b, s), u = d_s, sfix layout (`swarm/M2/m2lib.sfix_chart`), fixed slice C0 = .7, |u0| = 1,
@@ -31,6 +32,9 @@ R1 (structure of stage 11 at M2's stage-10 point, rho = .5; t_timing.py, t_dbg.p
   6-dim base (= M9's count). Full constraint Jacobian (816 x 860) has cond 1e-13 even equilibrated: an unstructured
   null space is polluted (19 spurious base directions); the structured decomposition is clean.
   obj (= min over fiber of |level-11 eqs|, rho .5) = 1.355e-4 at M2's point; linear (GN) floor over the base 5.6e-5.
+
+R2 (cgn from M2's point, fixed slice, rho .5; runs/cgn_M2a.txt): obj 1.355e-4 -> 5.86e-5 in 9 iterations, linear
+  model accurate (lin ~ actual), 6-jet moved 1.05; GN floor of the linear model ~2.1-2.3e-5 (stays). Running.
 
 ## Dead ends
 (none yet)

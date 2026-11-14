@@ -10,8 +10,9 @@ f0, N0, rho0, tag = sys.argv[1], int(sys.argv[2]), float(sys.argv[3]), sys.argv[
 kw = dict(a.split('=') for a in sys.argv[5:] if '=' in a)
 rho, free, its, tr = float(kw.get('rho', 0.5)), kw.get('free', '0') == '1', int(kw.get('its', 40)), float(kw.get('tr', 0.05))
 nb = 8 if free else 6
-So = mk(N0, rho0, free=kw.get('freein', '0') == '1')
-S = mk(11, rho, free=free); S.chunk = 64
+C0, Xe0 = float(kw.get('C0', 0.7)), float(kw.get('Xe0', 1.0))
+So = mk(N0, rho0, free=kw.get('freein', '0') == '1', C0=C0, Xe0=Xe0)
+S = mk(11, rho, free=free, C0=C0, Xe0=Xe0); S.chunk = 64
 y = rescale(So, load_vec(f0), S)
 St = Stage(S); Bk = Blocks(St)
 t0 = time.time()
