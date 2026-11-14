@@ -1,7 +1,10 @@
 # M15 NOTES: class (b) at chart stage 11 (continues M2, M9)
 
-STATUS (14 Nov 18:15, after the pause): first global round done (7 minimisations on 6 branches, R4); four runs were
-still decreasing when stopped (A, b2, C, M2 free) -> queue3 continues them; b1 and B stalled (local minima?).
+STATUS (14 Nov 18:50): CORRECTION of R2/R4 readings: no run has reached a local minimum. At the "stalled" endpoints
+of b1 and B the linear (GN) model predicts residuals 60x / 40x lower (anal.py): the stalls were caused by the PSB
+secant term (built from noisy gradient differences, |S| exploded); fixed (guards, qn=0). The decreases are genuine
+in every normalisation (objrho.py: A start -> end factor 16 at rho = .3, .5, .7, 1). queue4.sh: long pure-GN runs
+with a more aggressive trust region on all six branches (runs/cgn2_<tag>h.txt, floor = GN floor printed).
 
 ## Setting (from M2/M9)
 s-gauge chart (p, b, s), u = d_s, sfix layout (`swarm/M2/m2lib.sfix_chart`), fixed slice C0 = .7, |u0| = 1,
@@ -73,5 +76,14 @@ R4 (first global round; cgn2.py = structured quasi-Newton, trust region on the 6
   obj values are not comparable across |u0| (rows scale by k^(a-2l) under x -> kx: R1, R2 k^-2l, R3pb k^(1-2l),
   R3ps, R3bs k^(-1-2l); e_s -> e_s/k^4, C, |u| -> /k): B (|u0| = 2) is ~e_s0/|u0|^4 = 1/16 in the |u0| = 1 normalisation.
 
+R5 (the stalls were numerical; anal.py at the endpoints): b1 (free): obj 1.18e-4, GN floor 2.0e-6, conditions on the
+  8-dim base sv 1.1e-3 .. 1.2e-6; B (free): obj 6.0e-7, GN floor 1.5e-8. Projection of T pi_6(Z_10) to the K-jet at
+  b1: rank 5 on the 1-jet, 8 on the 2-jet (smallest sv 2e-3): the class-(b) family is locally a graph over 2-jets.
+  objrho.py (A: start br15_A_N10, then cgn2_Af, cgn2_Af2): obj 1.64e-3 -> 1.88e-4 -> 1.01e-4 at rho .3;
+  0.270 -> 0.031 -> 0.016 at rho .5; 7.72 -> 0.88 -> 0.47 at rho .7; 268 -> 30 -> 16 at rho 1 (gaps of M10 and of the
+  fiber block stay 6.6-8.8 decades). So the residual decrease is not a weighting artefact.
+
 ## Dead ends
+- PSB quasi-Newton correction of the Gauss-Newton Hessian (cgn2.py qn=1 before 18:40): secant pairs from tiny steps and
+  noisy projected gradients made S indefinite and huge, the trust region collapsed (b1f, Bf "stalls"). Use qn=0.
 (none yet)

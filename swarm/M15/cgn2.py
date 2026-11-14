@@ -10,6 +10,7 @@ OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'runs')
 f0, N0, rho0, tag = sys.argv[1], int(sys.argv[2]), float(sys.argv[3]), sys.argv[4]
 kw = dict(a.split('=') for a in sys.argv[5:] if '=' in a)
 rho, free, its, tr = float(kw.get('rho', 0.5)), kw.get('free', '0') == '1', int(kw.get('its', 40)), float(kw.get('tr', 0.2))
+qn = kw.get('qn', '1') == '1'      # 0: pure Gauss-Newton (S = 0)
 nb = 8 if free else 6
 C0, Xe0 = float(kw.get('C0', 0.7)), float(kw.get('Xe0', 1.0))
 So = mk(N0, rho0, free=kw.get('freein', '0') == '1', C0=C0, Xe0=Xe0)
@@ -55,7 +56,7 @@ for it in range(its):
     g = A.T @ bt
     H = G + Smat
     ok = False
-    for _ in range(8):
+    for _ in range(4):
         beta = tr_solve(H, g, D['B6'], tr)
         pred = 0.5 * np.linalg.norm(bt) ** 2 - (0.5 * np.linalg.norm(bt) ** 2 + g @ beta + 0.5 * beta @ H @ beta)
         yt, nct, Dt = correct_fresh(Bk, base_step(Bk, y, D, beta), nb)
@@ -64,8 +65,12 @@ for it in range(its):
         if nct < 1e-9 and act > 0:
             ok = True
             break
-        tr /= 3
-    print(f"[{tag}] it {it}: obj={D['obj']:.6e} -> {Dt['obj']:.6e} ok={ok} ratio={rat:.2f} |step|={np.linalg.norm(beta):.2e} tr={tr:.1e} "
+        tr /= 2
+        Smat[:] = 0.0                  # rejected: drop the secant term (it is built from noisy gradient differences)
+        H = G.copy()
+    ua_, sa_, _ = np.linalg.svd(A, full_matrices=False)
+    floor = np.linalg.norm(bt - ua_ @ (ua_.T @ bt))
+    print(f"[{tag}] it {it}: obj={D['obj']:.6e} -> {Dt['obj']:.6e} floor={floor:.2e} ok={ok} ratio={rat:.2f} |step|={np.linalg.norm(beta):.2e} tr={tr:.1e} "
           f"|grad|={np.linalg.norm(g):.2e} eigH={np.linalg.eigvalsh(H).min():.1e}..{np.linalg.eigvalsh(H).max():.1e} "
           f"|S|={np.linalg.norm(Smat):.1e} |y6-y6_0|={np.linalg.norm((yt if ok else y)[Bk.cL]-y0[Bk.cL]):.2e} "
           f"s46={Dt['gaps']['cond'][2]:.1e} {data(yt if ok else y, Dt if ok else D)} t={time.time()-t0:.0f}s", flush=True)
@@ -82,12 +87,18 @@ for it in range(its):
     ysh = gn - P @ g - Gn @ s
     r = ysh - Sm @ s
     ss = s @ s
-    Smat = Sm + (np.outer(r, s) + np.outer(s, r)) / ss - (s @ r) * np.outer(s, s) / ss ** 2
-    Smat = 0.5 * (Smat + Smat.T)
+    if qn and np.linalg.norm(s) > 1e-4 and rat > 0.1:
+        Smat = Sm + (np.outer(r, s) + np.outer(s, r)) / ss - (s @ r) * np.outer(s, s) / ss ** 2
+        Smat = 0.5 * (Smat + Smat.T)
+        nG, nS = np.linalg.norm(Gn, 2), np.linalg.norm(Smat, 2)
+        if nS > nG:                    # keep the Gauss-Newton part dominant
+            Smat *= nG / nS
+    else:
+        Smat = np.zeros_like(Smat) if not qn else Sm
     y, D = yt, Dt
-    if rat > 0.75 and np.linalg.norm(beta) > 0.7 * tr:
+    if rat > 0.5 and np.linalg.norm(beta) > 0.7 * tr:
         tr *= 2
-    elif rat < 0.25:
+    elif rat < 0.2:
         tr /= 2
     np.save(os.path.join(OUT, f'cgn2_{tag}.npy'), y)
 print(f"[{tag}] end: obj={D['obj']:.6e} |grad|={np.linalg.norm(D['Abt'].T @ D['bt']):.2e} s46={D['gaps']['cond'][2]:.1e}; coef max by degree " +

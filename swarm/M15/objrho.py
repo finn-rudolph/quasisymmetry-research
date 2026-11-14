@@ -9,8 +9,9 @@ for rho in (0.3, 0.5, 0.7, 1.0):
     S = mk(11, rho, free=free, C0=C0, Xe0=Xe0); S.chunk = 64
     St = Stage(S); Bk = Blocks(St)
     out = []
-    for N0, r0, f in specs:
-        y = rescale(mk(int(N0), float(r0), free=False, C0=C0, Xe0=Xe0), load_vec(f), S)
+    for sp in specs:
+        N0, r0, f = sp[:3]
+        y = rescale(mk(int(N0), float(r0), free=len(sp) > 3, C0=C0, Xe0=Xe0), load_vec(f), S)
         D = structure(Bk, y, base_dim=8 if free else 6)
         out.append(f"{D['obj']:.4e} (M10 gap {D['gaps']['m10'][1]:.1f}, Af gap {D['gaps']['f'][1]:.1f})")
     print(f"rho={rho}: " + " | ".join(out), flush=True)
