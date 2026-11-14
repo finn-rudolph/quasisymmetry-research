@@ -67,3 +67,29 @@ equations) and `surface_2d.py A 10` (235 x 264, rank 233, projection of the kern
   only quasi-periodic, and kappa = 0 on a torus gives one scalar condition on the shear.
 - Verdict on lead 4: DEAD at the linear level (moot), as M4 says. What would remain is a nonlinear identity acting
   on background quantities in class (b), which needs O_2 or class-(b) jets.
+
+## M3 (near-axis obstruction for nearly circular axes, lead 3), ended 14 Nov
+
+Rerun here: `quad.py bif_N5_n2_a.pkl` (30 s): |J_n v| = 4.6e-14, dangling directions with R''[d,d] ~ 1e-15,
+Q = |o| = 0.09557, as recorded. So P2's fourth-order floor 0.10 eps^2 is reproduced as the second-order
+(Lyapunov-Schmidt) term at a bifurcation seed next to P2's family.
+
+- Setting and Section 3: the expansion min_z2 |R(z0 + eps z1 + eps^2 z2)| = eps^2 |o(z0)| + O(eps^3) with
+  o = projection of R''[v,v]/2 onto coker J_2n is standard; the circle action makes J mode-preserving at an
+  axisymmetric z0. ACCEPTED as the structure of the obstruction at fixed z0 on B_n.
+- Lemma 1: (i) and the first half of (ii) ACCEPTED (differentiate R(z(eps)) = 0 once and twice, split by mode,
+  project on coker J_2n). Gap in (ii) as written: the mode-2n part of R''[z1, z1] also contains
+  2 R''[z1^(0), z1^(2n)] and the other pairs (m, 2n - m); they drop out only if z1 has no mode-2n (or other) part,
+  or if R'' maps those pairs into the range of J_2n. That was checked numerically for R''[v, d] only. So the
+  reduction to a^2 o(z0) = 0 is exact for z1 supported on modes 0, +-n (and +-3n with the stated extra term),
+  numerical otherwise. Not an obstacle to the numbers, which allow those directions.
+- Section 5, third order (P_4): a regular zero of o found by a quadratically converging descent (7.8e-13) and
+  confirmed by an independent Hessian. CLAIM, strong.
+- Section 5, fourth order (P_5): no zero at bounded data from two seeds; |o| small only towards etabar -> 0
+  (|B| constant on surfaces to first order) with data blowing up. Evidence only; the count allows a zero set of
+  dimension about 10 in B_2, so this is the opposite of what the count expects and is not explained. The measured
+  codimension 9 of B_2 (count: 10) is also not explained.
+- Section 6, fifth order: undecided (homotopy reaches lam = 0.0081 of 1).
+- No closed form beyond the Melnikov formula: accepted as a report of size (156 real unknowns at mode n, 28 base
+  constants). The lead's hope (a definite quadratic form) is answered structurally: the form is rank one in the
+  amplitude, Q(a) = a^2 o(z0), and everything rests on whether the vector o(z0) has zeros on B_n.
