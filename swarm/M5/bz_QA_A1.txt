@@ -5,3 +5,5 @@ precise_QA K 200 lines s=[0.05, 0.1, 0.15, 0.2, 0.25, 0.3] transits 30 (T=7680) 
   it 2: rms breaking/line 2.68e-07 2.80e-07 5.08e-07 5.84e-07 4.55e-07 9.37e-07 | total 1.355e-06 (lin floor 1.59e-07) | dB in/all 4.14e-03 4.27e-03 | |da| 5.0e-04 mu 1e-09 (4 tries) | J 30s, 352s
   it 3: rms breaking/line 2.62e-07 2.19e-07 4.37e-07 5.27e-07 4.13e-07 8.45e-07 | total 1.212e-06 (lin floor 1.38e-07) | dB in/all 4.41e-03 4.50e-03 | |da| 4.4e-04 mu 1e-09 (4 tries) | J 27s, 461s
   it 4: rms breaking/line 2.61e-07 1.74e-07 3.80e-07 4.79e-07 3.80e-07 7.71e-07 | total 1.101e-06 (lin floor 1.22e-07) | dB in/all 4.64e-03 4.70e-03 | |da| 3.9e-04 mu 1e-09 (4 tries) | J 23s, 533s
+  it 5: rms breaking/line 2.60e-07 1.42e-07 3.32e-07 4.38e-07 3.54e-07 7.11e-07 | total 1.010e-06 (lin floor 1.09e-07) | dB in/all 4.86e-03 4.89e-03 | |da| 3.5e-04 mu 1e-09 (4 tries) | J 24s, 596s
+  it 6: rms breaking/line 2.59e-07 1.20e-07 2.91e-07 4.02e-07 3.31e-07 6.61e-07 | total 9.351e-07 (lin floor 9.84e-08) | dB in/all 5.05e-03 5.06e-03 | |da| 3.1e-04 mu 1e-09 (4 tries) | J 24s, 658s

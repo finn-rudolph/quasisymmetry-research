@@ -1,6 +1,6 @@
 # M5 notes (open item 3: near precise QA / QH, does the Boozer breaking tend to zero?)
 
-Status 11-14 10:25: QA lam=0 continuation A1 (K=200, 6 lines s=.05..3, from L1's in2) running, bz_QA_A1.txt: total breaking 2.03e-6 -> 1.10e-6 in 5 its, ~10%/it, step sizes shrinking ~15%/it.
+Status 11-14 10:10: QA lam=0 continuation A1 (K=200, 6 lines s=.05..3, from L1's in2) running, bz_QA_A1.txt: total breaking 2.03e-6 -> 1.10e-6 in 5 its, ~10%/it, step sizes shrinking ~15%/it.
 
 ## Setup
 - `vac.py`: copy of swarm/L1/vac.py (load() looks in swarm/M5 then swarm/L1; DESC data precise_QA.npz /
@@ -27,6 +27,19 @@ Status 11-14 10:25: QA lam=0 continuation A1 (K=200, 6 lines s=.05..3, from L1's
 - Cost (QA, 6 lines, 30 transits, K=200, 4 cores shared): primal trace 7-14 s, Jacobian 25-30 s.
   boz2.py now also does chord steps (same SVD, new residual; BZ_CHORD, default 4) and a parabolic iota polish
   (used by runs started after 10:20; A1 runs the older version).
+
+- R3 (linfloor.py at the A1 it-6 field, total breaking 9.35e-7): linear-model floors over all 6 lines:
+      rcond         1e-2   1e-3   1e-4   1e-5   1e-6   all
+      K=100         9.2e-7 9.2e-7 9.2e-7 5.1e-7 3.1e-7 3.1e-7
+      K=200         9.2e-7 9.2e-7 9.2e-7 5.4e-7 9.7e-8 9.0e-8
+      K=400         9.2e-7 9.1e-7 9.1e-7 9.0e-7 9.2e-8 8.2e-8
+  The residual is orthogonal to every direction with singular value > 1e-5 of the largest, for K = 100, 200, 400:
+  more modes add no well-conditioned way to remove it. Each line ALONE can be fixed to 2e-8..2e-7 with rcond 1e-4
+  directions (s=.05: 2.4e-7 -> 2.6e-8): the lines conflict (QS on one surface is easy, on all surfaces together it
+  needs ill-conditioned directions: the Garren-Boozer structure seen numerically). The linear floor stays at
+  ~0.10-0.13 x the current breaking along the whole A1/A2 path (no local minimum approached).
+- Chord steps (same SVD, new residual) never accepted in A2: the second-order error needs ill-conditioned
+  directions too (intrinsic curvature). Default BZ_CHORD is now 0.
 
 ## Next steps
 1. Validate L1's in2 QA field on independent lines (s = .05...4) and check the measurement (NSTEP, transits).

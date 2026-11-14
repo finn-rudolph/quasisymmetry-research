@@ -19,7 +19,7 @@ name, reff, startf, K = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4])
 ss = [float(v) for v in sys.argv[5].split(",")]; ntr = int(sys.argv[6]); nhel = int(sys.argv[7])
 lam = float(sys.argv[8]); iters = int(sys.argv[9]); tag = sys.argv[10] if len(sys.argv) > 10 else ""
 NSTEP = int(os.environ.get("BZ_NSTEP", "128")); MS = int(os.environ.get("BZ_MS", "8"))
-RMAX = float(os.environ.get("BZ_RMAX", str(max(ss)))); OUTD = os.environ.get("BZ_OUT", "swarm/M5")
+RMAX = float(os.environ.get("BZ_RMAX", str(max(ss)))); MAXSTEP = float(os.environ.get("BZ_MAXSTEP", "1e9")); OUTD = os.environ.get("BZ_OUT", "swarm/M5")
 t0 = time.time()
 D = load(name); NFP = int(D["NFP"])
 R0 = np.load(reff); ys, cR, G = R0["ys"], R0["c"], float(R0["G"]); Ns = ys.shape[0]
@@ -232,8 +232,12 @@ for it in range(iters):
     tried = 0
     for mu in mus[max(0, i0 - 2):]:
         dz = -Wt.T @ (Sv / (Sv ** 2 + mu * Sv[0] ** 2) * g); da = dz[:K]
+        if np.linalg.norm(da) > MAXSTEP and best[1] is not None:
+            break
         io1 = [v + dv for v, dv in zip(iotas, dz[K:])]; r1, info1 = evaluate(a + da, io1); tried += 1
         f1 = r1 @ r1 + (lam ** 2 * np.sum((ra0 + L0 @ (a + da)) ** 2) if lam > 0 else 0)
+        if os.environ.get("BZ_VERBOSE"):
+            print(f"    mu {mu:.0e}: |da| {np.linalg.norm(da):.1e} predicted {np.linalg.norm(ra + Ja @ dz):.3e} actual {np.sqrt(f1):.3e}", flush=True)
         if f1 < best[0]:
             best = (f1, da, mu, (r1, info1, io1))
         elif best[1] is not None:
@@ -244,7 +248,7 @@ for it in range(iters):
     f1, da, mu, (r, info, iotas) = best
     a = a + da; i0 = int(np.argmin(np.abs(np.log(mus / mu))))
     nch = 0
-    for _ in range(int(os.environ.get("BZ_CHORD", "4"))):     # chord steps: same SVD, new residual
+    for _ in range(int(os.environ.get("BZ_CHORD", "0"))):     # chord steps: same SVD, new residual
         rc = np.concatenate([r, lam * (ra0 + L0 @ a)]) if lam > 0 else r
         dz = -Wt.T @ (Sv / (Sv ** 2 + mu * Sv[0] ** 2) * (U.T @ rc))
         io1 = [v + dv for v, dv in zip(iotas, dz[K:])]; r1, info1 = evaluate(a + dz[:K], io1)
