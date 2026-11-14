@@ -161,7 +161,7 @@ four running at a time; a queued lane starts when a running one ends. "Open item
 | M2 | The chart at X-degree 8 and 9, exact extension step, the third-order hidden condition (open item 4) | construct or prove | now (ended) |
 | M3 | The near-axis obstruction as a quadratic form in the non-circularity (lead 3, not yet taken up) | compute, prove | now (ended) |
 | M4 | An integral identity on a flux torus (lead 4, not yet taken up) | prove (speculative) | now (ended) |
-| M5 | Near precise QA/QH: weaker anchor, QH with more lines (open item 3; continues L1) | construct / measure | after M1 (cores 0-3) |
+| M5 | Near precise QA/QH: weaker anchor, QH with more lines (open item 3; continues L1) | construct / measure | after M1 (cores 0-3), ended |
 | M6 | Theorem B without conditions (G1-G3, Corollary B2 on all of Omega) (open item 2; continues L3) | prove | after M4 (cores 12-15), ended |
 | M7 | Closed lines: a smooth order-by-order solver; the shell with other seeds (open item 5; continues L2) | construct / prove | after M3 (cores 8-11) |
 
@@ -190,3 +190,4 @@ five lanes running, every core block 0-3 .. 16-19 is in use; the orchestrator's 
 | M10 | Near-axis expansion about a closed axis: zeros of o at fourth order with bounded data, a fifth-order seed, the vacuum case (what survives of vacuum class (b) by M1) | compute, prove | now (cores 16-19) |
 | M11 | Theorem B completed: (A3) as an identity, local regularity at grad P = 0, weak G1 (continues M6) | prove | queued |
 | M12 | Class (c), all lines closed with C or D varying: the structural rank bound of P1 R24 ("Theorem C") | prove | queued |
+| M13 | The QA / QH floor against the radius: Garren-Boozer scaling rho_max^k or a basin feature (continues M5) | measure | after M5 (cores 0-3) |
