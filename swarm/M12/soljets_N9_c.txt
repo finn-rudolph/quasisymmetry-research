@@ -1,0 +1,11 @@
+seed A                             U=EFLc N=9: ker top1..4 [17, 30, 36, 37]
+  level 0: 8 eqs, 22 unknowns, rank 8, coker 0, free 14
+  level 1: fixed 1 obstruction condition using level 0 freedom
+  level 1: 21 eqs, 33 unknowns, rank 20, coker 1, free 13
+  level 2: fixed 7 obstruction condition using level 1 freedom
+  level 2: 40 eqs, 46 unknowns, rank 33, coker 7, free 13
+solution jet #0 (levels<=2, s-dep) U=EFLc N=9: ker top1..4 [17, 30, 36, 37]
+   (132s)
+  level 0: 8 eqs, 22 unknowns, rank 8, coker 0, free 14
+  level 1: fixed 1 obstruction condition using level 0 freedom
+  level 1: 21 eqs, 33 unknowns, rank 20, coker 1, free 13

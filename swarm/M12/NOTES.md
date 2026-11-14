@@ -1,7 +1,11 @@
 # M12 NOTES (class (c): all lines closed, C or D varying per line; "Theorem C")
 
-STATUS (14 Nov 13:30): started. Reading done (P1 theoremA, NOTES R15/R24/R38, C3 closed_line_boozer, referee
-reports). Plan below.
+STATUS (14 Nov 15:45): theorem.md written: Theorem C (class (c)) PROVED CONDITIONALLY on one structural lemma
+(D2 for the Boozer form, top TWO blocks suffice there since its junk depth is 2; D3 for C and D per line). Proved:
+the reduction (1-jet argument gives a Killing field directly, no Theorem A needed), Lemma S_ext (top block, every jet),
+Lemma X (t-independent symbol kernel >= 4 / N+4). Exact evidence for D2/D3: identical top-block kernels at seeds,
+at exact NON-symmetric solution jets (soljets.py) and (D2) at random jets; Bianchi syzygies explain 75 of 97.
+Next: prove D2 (construct the 22 extra syzygies, or the t^2 mechanism of R7), N=9 solution-jet runs.
 
 ## Setting (from P1 R24, C3)
 Adapted coords (psi,s,t), u = d_s, B = d_t, unit Jacobian. Class (c): g_tt = b(psi,t), g_st = c(psi,s),
@@ -51,3 +55,12 @@ R5 (14:55). soljets.py works: exact NON-SYMMETRIC (s-dependent) class-(c) soluti
  solution-jet phenomenon (Bianchi-type), not a symmetry artefact: evidence for P1's (ii).
  X_{N-1} = t-independent part of ker sigma_{N-1}: frozen count dim >= 4 (EFL: chi arbitrary + f = c(n.x)^N, minus
  N-1 Raychaudhuri conditions) and >= N+4 (EFLc); computed = 4 and 11 (N=7) = the depth-2 leading parts.
+R6 (15:20). Syzygies: bianchi.py builds the linearised contracted Bianchi identity as explicit row syzygies (valid at
+ every jet on the top two blocks; Y.M = 0 on ALL columns at seed A: exact check). Boozer N=7: left kernel of the top-
+ two-block matrix T2 on its 229 relevant rows = 97; Bianchi rank 75; the other 22 are structural (also at random
+ jets), involve Raychaudhuri rows of degree N-1 with t^>=2 and eqs pt, ss, st; Bianchi at degree N-2 combined to avoid
+ the absent rows gives nothing (bianchi2.py). EF only (Theorem A system): 106 vs 75.
+R7 (15:30). ext_rows.py: depth-2 obstruction only from the INTERPLAY of second-order and Raychaudhuri rows (each alone:
+ rank 0; jointly 3). Raychaudhuri image of the second-order kernel = all t-affine polys (2N-1), so obstruction =
+ t^{>=2} part of the Raychaudhuri residual; for t-independent x the second-order extension needs t-degree 2 (forced).
+ So D2 <=> the forced t^2 coefficient w_2 satisfies rho_2D(w_2) = 0 (frozen 2D operators + 1-jet).
