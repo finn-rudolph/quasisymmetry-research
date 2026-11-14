@@ -1,0 +1,29 @@
+# M6 NOTES (Theorem B without conditions; continues L3)
+
+STATUS (14 Nov, round 1-2): idea for G2 found (curve selection replaces L3's condition (i)); testing its inputs.
+Nothing new proved and written up yet.
+
+## Key idea (R1): local regularity at accident jets by the curve selection lemma
+Setting as L3 (theorem_all_seeds.md): M = M_6(J) (231 x 168), Q(L) = M restricted to columns of degree >= 5
+(non-zero only in rows of weight 5, 6 = L3's top block Q_6).  Degree counting: for x of degree >= 5, M(J) x depends
+only on the 1-jet of the coefficients of L, i.e. on the LOW PART L = 3-jet of (E,F) and corresponding jets of
+(b, w, C, p').  At an accident J0: ker M(J0) = S_6 + span(a), a of degree 5,6 (top block), rank 162.
+Claim (Prop C*): if (X) the low parts of Sol-jets near J0 lie in a smooth variety X with A cap X a smooth
+hypersurface of X, and (beta) Lambda(delta) := [dQ(delta) a] notin im M(J0) for delta in T X transverse to A
+(L3's (ii)), then P_6 holds at EVERY jet near J0 in Sol (J0 locally regular).
+Proof sketch: if not, curve selection (semialgebraic set {J in Sol cap Z: P fails}) gives an analytic curve J(eps),
+J(0) = J0, rank 162 for eps > 0, analytic kernel vector b(eps), b(0) = a.  Induction on the order n: if b_0..b_{n-1}
+have degree >= 5 then sum_j M_j b_{n-j} = [Q(L(eps)) b^{<n}(eps)]_n (low parts only).  If L(eps) stays in A to order n
+the formal kernel of Q along a curve in A gives M0 b_n in M0(degree>=5), so b_n has degree >= 5.  If L leaves A at
+order m, solvability forces Lambda(delta) in im M0 for a delta transverse to A: contradiction with (beta).  So b has
+degree >= 5 to all orders, b(eps)_0 = 0: P holds.  For Sol-curves the low part stays s-INDEPENDENT (s-dependence of y
+only at degree >= 6 by the same induction), so X can be taken inside SymFlat5 (s-independent 5-jets satisfying the
+2D equations to degree 3/4); if T SymFlat5 = T Sym5 at J0, X = LowSym (3-jets of symmetric solutions).
+## Results
+R2 (topfree.py, mod 101): A is NOT a hypersurface without flatness: random s-independent NON-flat low jets, 6 random
+   lines (3rd-order directions) x 101 values: no accident; GS (symmetric) lines along g_2: exactly one accident each
+   (3/3).  So the codim-1 structure of A comes from the solution structure (flatness / symmetry), not an identity.
+## Next
+- symflat3.py: fibre of SymFlat3 over a GS 2-jet; are accidents codim 1 there too?  GS directions in the fibre?
+- dual-number GS seed: T Sym5 vs T SymFlat5 at an accident; Lambda on T Sym (beta) at 2 primes.
+- G3 helical; Cor B2 repair; Lemma 1 without CK; theorem.md.
