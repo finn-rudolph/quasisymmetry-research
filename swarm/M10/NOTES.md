@@ -85,3 +85,14 @@ lies over at most a curve in lambda-space. Next: find an SS P_6 seed (LM / slope
   conditions (B_5^SS is a graph over lambda: R6-R7); at P_6 only 7 of 9: two conditions on lambda = (etabar, iota0,
   p'(0)), so B_6^SS (codim 9, dim 6 if nonempty) projects to at most a curve in lambda-space; the order-5,6 data
   never enter the conditions. Slope at this P_6 base: .83.
+- R10 (p6lm.py): LM on the SS bordered system of P_6: from the fold point |F| 22.6 -> .86 -> .044 (it 10) -> .0368
+  (it 60, crawling) at iota0 .248, etabar -.614, pp0 .151 (p6lm_fold.txt/.pkl); from padded seed b 57.7 -> .27 ->
+  .128 (it 60, crawling) at iota0 .248, etabar -.744, pp0 .169 (p6lm_pad.txt). No P_6 seed (M3 full space: .067).
+- R11 (lamscan.py, lamscan_N6_e614.txt): floor of the P_6 bordered system with lambda held (penalty rows), etabar
+  -.614, grid iota0 .12-.40 x pp0 0-.30 (20 LM its each, upper bounds): min .037 at (.25, .15), .07-.41 elsewhere:
+  a valley, no zero on the grid. P_6 seed existence UNDECIDED; but by R9 B_6^SS (dim <= 6) lies over a curve in
+  lambda-space and o_6 has 8 components: no zeros expected even if B_6^SS exists (floor O(eps) or O(eps^2)).
+- R12 (vacaxi.py): vacuum constraints in P2's tower (I = 0, p' = 0, G_k>=1 = 0, beta = 0, SS): axisymmetric P_3^vac
+  and P_4^vac converge (|R| 7e-16, 1.5e-15) with iota0 = 1e-18 (and iota2 = 0 at P_4): no regular axisymmetric
+  vacuum base (sigma equation with I_2 = 0 on a circle). The vacuum nearly-circular problem is the corner
+  iota0, p'(0) -> 0 where Phi -> 0 and the fibres blow up (R6): iota0 = O(eps^2), a singular perturbation.
