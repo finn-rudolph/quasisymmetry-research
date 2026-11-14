@@ -10,8 +10,17 @@ New positive lemma (Lemma A): on a regular axis, the strain of u (normalised u.B
 S = -(1/B0) [[kappa'/kappa, q0+tau],[q0+tau, -kappa'/kappa]] (Frenet frame, q0 = tr Hess_perp psi~ / 2),
 so S != 0 somewhere on every closed axis (vacuum); also kappa > 0 everywhere on the axis.
 
-## Plan
-1. Write lemma_axis_strain.md (Lemma A, proof by hand) + exact/40-digit check on a helical vacuum field
+## Done
+1. Lemma A (proved by hand; exact sympy checks) `lemma_axis_strain.md`, `lemma_A_check.py/.txt`: strain of the
+   normalised symmetry field on a regular axis, Frenet form S = -(1/B0)[[kappa'/kappa, q0+tau],[q0+tau,-kappa'/kappa]],
+   q0 = tr(Hess psi~)/2 = -(B0/2) t.curl u; kappa > 0 on the axis; S not identically 0 on a closed axis (else helix
+   with tau = -q0 != 0). Checks: matrix algebra; equals S from Landreman-Sengupta-Plunk first-order QS (any helicity,
+   sigma eq. eliminates sigma'); helical vacuum axis tau = -q0. Symmetric cases: axisym. vacuum q0 = 0 <=> L4 Lemma 3.
+2. Isodynamic seed B (P1's rigid_rank.py 7 B): rank M_6 = 155 (defect 8, kernel vectors in every degree incl. 0),
+   N=7: 226 of 235. Seed A: 163 / 235 as recorded by P1.
+
+## Plan (remaining)
+1. (done) Write lemma_axis_strain.md (Lemma A, proof by hand) + exact/40-digit check on a helical vacuum field
    (Killing u: predicts tau_axis = -q0).
 2. Write theorem.md: Proposition B (approximate kernel vector => minors vanish mod r^n, with valuation bound),
    Corollary (rank route dominated order by order by near-axis solvability), what survives.
