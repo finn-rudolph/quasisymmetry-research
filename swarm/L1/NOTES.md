@@ -102,5 +102,8 @@ Status 11-14 01:00: nu-optimisation done for QA (floor-like in K) BUT nu is near
   scan6 _in (boz_QA_K200_in.txt; lines s=.1/.2/.3, K=200, MU0 1e-5, lam 1e-3): rms breaking per line
   6.0e-5/5.6e-5/4.9e-5 -> 3.6e-6/2.6e-6/5.5e-6 (it 0, dB 2.4e-4) -> 1.12e-6/1.31e-6/1.59e-6 (it 7, dB 1.9e-3),
   converged (last 3 its flat): 40-50x below the precise-QA boundary field in s<=.3.
+  Validation on independent lines (spec_boz_QA_K200_in.txt), max mode/B00: rho .1/.2/.3/.4 =
+  9.8e-7/1.2e-6/1.3e-6/4.2e-6 (start 6.8e-5 at .2); residual mode (1,2) omega -3.58; rho .4 is outside.
+  Queued scan7.sh (after scan6): same region, K=100 and K=400 -> boz_QA_K100_in.txt, boz_QA_K400_in.txt.
   scan4/scan5 killed. Running scan6.sh: BOZ_MU0=1e-5, lam 1e-3, 8 its, K=200, lines .1/.2/.3 (_in),
   .2/.35/.5 (_mid), .3/.55/.8 (_out); then QH Neumann + spectrum (auto helicity) + boz _mid.
