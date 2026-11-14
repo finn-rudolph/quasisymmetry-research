@@ -1,6 +1,6 @@
 # L4 NOTES (lead 4: a vacuum theorem from the surface-free test)
 
-Status: round 3 done (3D formal linear count = symmetric directions, certificate). Next: nonlinear near seeds (P1 normal form with p'=0?) and far from seeds (jet search).
+Status: round 4 done (Theorem V2: P1's Theorem A transfers to vacuum; 6 rational vacuum seeds in R). Next: class (b) for vacuum = far from seeds (Cartesian jet search; O_2 at vacuum jets).
 
 ## Results
 1. **Lemma 1** (proved, exact check) `lemma1_test_structure.md`, `check_identity.py`:
@@ -28,6 +28,14 @@ Status: round 3 done (3D formal linear count = symmetric directions, certificate
    Purely poloidal seed (a=0): 2 extra directions; per mode the only extra is a longer Jordan chain at lam=0
    (gcd multiplicity 4 vs 2, kernel at lam=0 still 2), i.e. polynomial in phi, multivalued -> excluded on tori.
    Truncation freedom only in the top 3 degrees (4, 6, 8 columns).
+
+4. **Theorem V2 (nonlinear local rigidity near vacuum seeds)** `vacuum_theorem.md` (all theorems collected there):
+   P1's normal form with p'=0, D=C'=0 IS the vacuum normal form (weak QS, u normalised by C=u.B=c(psi)!=0;
+   B(C)=u(F)=0 always). P1's mechanism (v=d_s y solves the linearisation) and Lemma S transfer verbatim.
+   Exact mod p: rational axisymmetric vacuum seeds V1-V3 (`vac_seeds_rational.py/.txt`, L3's gs_seed with
+   p'=FF'=0) and helical vacuum seeds HV1-HV3 (`vac_seeds_helical.py/.txt`, P1's helical_seed with p'=0):
+   rank M_6 = 163 (N=7: 235/240), kernel only at top degree => in R. Random vacuum jets same (`vac_theoremA.py`).
+   Open for vacuum: (a) C=0 (quasi-poloidal), (b) all jets in Z, (c) all lines closed.
 
 ## Ideas / reasoning recorded
 - At an axisymmetric seed chi0 = a*phi + f(R,z), perturbation e^{lam phi} k(R,z): dT = -(lam/R) E_lam k with
