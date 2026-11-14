@@ -367,3 +367,29 @@ translation-invariant family.
 
 Open, as M14 lists: the rank-2 "modulated" family to high order and force balance on it (chart of M9/M15); M = 13
 and higher-order obstruction tests; force balance on the Riccati branch (irrelevant to tori).
+
+## M16 (vacuum class (b): formal jets away from symmetry), ended 14 Nov (context)
+
+Rerun here: `transfer.py 11` (exact mod 67108859): genuine conditions 1, 3, 6, 10, 15, 21, 28, 36 at L = 4..11;
+transfer rank K_{L-1} -> coker_L = 1, 3, 5, 6, ..., 10 at random data (L - 1 for L >= 6, so 5 of the L + 4 kernel
+directions are invisible one level up) and L - 3 at the axisymmetric seed. As recorded.
+
+- **Formulation (Sec. 1): ACCEPTED.** With C = u.B normalised to 1 (rescale u by 1/C(psi): div, [u, B], u|B| are
+  preserved since u(psi) = B(psi) = 0) and B = grad chi: L_u B^flat = d(u.B) = 0, so [u, B] = 0 gives S_u B = 0 and
+  u|B|^2 = 2 B.S_u B = 0. So locally class (b) vacuum = {Lap chi = 0, div u = 0, [u, grad chi] = 0, u.grad chi = 1}.
+  The chi-only form (Q = det(grad F, grad G, grad W) = 0 besides T = 0) not rechecked.
+- **Exact structure (Sec. 2): ACCEPTED as exact computation** (symbol kernel L + 5, C(L-1, 2) syzygies, C(L-2, 2)
+  genuine conditions, transfer ranks; calibration on exact axisymmetric and translation-invariant seeds).
+- **Non-symmetric jets through stage 9 (Sec. 3): CLAIM** (float64 with clean rank gaps; dims 28, 35, 40, 42, 40, 33
+  for stages 4-9 = the generic count; non-degenerate strain). Not rerun.
+- **Stage 10 overdetermined by 5 (Sec. 4): a COUNT, not a proof.** The bookkeeping is right (28 conditions, constant
+  along the 5 invisible directions and covariant under the 5-dim gauge group, on a 33-dim Z_9, so 28 equations on a
+  23-dim quotient), but the conditions are not generic functions: the symmetric locus is exactly such a coincidence
+  (rank 12-13 there). So "no non-symmetric stage-10 jet" is the generic expectation, not established.
+- **Search (Sec. 5): weak negative evidence** (0 of 12 continuation paths; 5 landed on the symmetric locus, the rest
+  stalled near the degenerate strata G0 = 0 or dF ^ dG = 0). M16's own pitfalls are documented and correct: freezing
+  the moving cokernel projector inflated a rank (27, withdrawn); normalising by |F_top| creates a root at infinity
+  (the earlier LM decrease is not evidence).
+- Reading: vacuum class (b) jets, if generic, end one stage before M2/M9's MHS class-(b) jets. Turning the count into
+  a theorem would give local (formal) nonexistence of non-symmetric weakly QS vacuum fields with C != 0.
+- Near-axis tower about a 3D axis (second aim): not run.
