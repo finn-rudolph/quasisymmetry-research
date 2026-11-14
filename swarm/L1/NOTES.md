@@ -67,7 +67,18 @@ Status 11-14 01:00: nu-optimisation done for QA (floor-like in K) BUT nu is near
   degrades (fit residual 4e-5, breaking 7.6e-4).
 
 ## Dead ends
-(none yet)
+- nu (surface-free test) as an optimisation objective for the floor: it is nearly blind to near-resonant
+  breaking (local_weak_qs.md); its floor (K x rho_max tables above) is not a QS floor. Keep nu only as an
+  exactness check at the very end (with fl_spectrum), never as the objective.
+- Fitting DESC volume data and differentiating it: 4-jets carry fit noise (3%); use the Neumann field.
+
+## How to continue (for a fresh agent)
+- Data: precise_QA.npz / precise_QH.npz (desc_export.py, needs SW_VENV=desc SW_MEM_GB=6).
+- Start fields: neu_precise_QA_40x26_o0.18.npz (exact vacuum field of the DESC boundary, G=1);
+  QH: neumann.py precise_QH 0.12 32,16 40,20 48,24 -> neu_precise_QH_48x24_o0.12.npz.
+- Optimiser: BOZ_MU0=1e-5 SW_MEM_GB=5 swarm/sw run L1 swarm/L1/boz_opt.py NAME NEU K "s1,s2,s3" 30 "1e-3" 8 NHEL TAG
+  (s = fraction of the midplane minor radius at phi=0; ~90 s per iteration at K=200, 3 lines).
+- Validation: swarm/sw run L1 swarm/L1/fl_spectrum.py NAME FILE "0.1,0.2,..." 60 [nhel|9=auto].
 
 - `boz_opt.py` (main tool from 11-14 01:10): minimise Boozer breaking directly. One line per shell traced in
   phi_B = Phi/G with the tangent-linear model in the K modes (JAX lax.scan, hand-coded dB, A1 V), samples
@@ -88,5 +99,8 @@ Status 11-14 01:00: nu-optimisation done for QA (floor-like in K) BUT nu is near
   KEY: the 1-2e-5 'floor' is an optimiser artefact (LM damping 1e-2*tr/K): linear model at the start
   (lines .1/.2/.3, K=200) reaches residual 3.4e-5 / 4.6e-6 / 1.6e-6 (of 9.6e-5) using singular directions
   above 1e-2 / 1e-4 / 1e-6 of the largest (rank 52/154/200). Ill-conditioned, not obstructed at first order.
+  scan6 _in (boz_QA_K200_in.txt; lines s=.1/.2/.3, K=200, MU0 1e-5, lam 1e-3): rms breaking per line
+  6.0e-5/5.6e-5/4.9e-5 -> 3.6e-6/2.6e-6/5.5e-6 (it 0, dB 2.4e-4) -> 1.12e-6/1.31e-6/1.59e-6 (it 7, dB 1.9e-3),
+  converged (last 3 its flat): 40-50x below the precise-QA boundary field in s<=.3.
   scan4/scan5 killed. Running scan6.sh: BOZ_MU0=1e-5, lam 1e-3, 8 its, K=200, lines .1/.2/.3 (_in),
   .2/.35/.5 (_mid), .3/.55/.8 (_out); then QH Neumann + spectrum (auto helicity) + boz _mid.
