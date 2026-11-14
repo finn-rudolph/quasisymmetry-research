@@ -1,8 +1,11 @@
 # M4 NOTES (lead 4: an integral identity on a flux torus)
 
-STATUS (14 Nov, round 1-2): linear level about symmetric seeds examined. Finding: the torus is NOT needed there:
-the linearised flatness system is locally rigid already on a single flux surface (R2), so every "torus identity"
-at the linear level is an integrated local identity. Pivot under way to the nonlinear question (class (b)).
+STATUS (14 Nov, round 3): write-up in identity.md. Linear level DEAD (moot): for C != 0 the linearised flatness
+system is locally rigid already on ONE flux surface (R2: 5 constraint eqs for 4 Cauchy functions, depth 10, seven
+seeds), so a torus identity at the linear level is an integrated local identity and adds nothing; for C = 0 the
+per-surface system is not rigid (tori characteristic) - the excluded J.B = 0 class. One genuine torus identity
+found on the background (R1, Lemma K: Frobenius defect kappa of xi_P cannot vanish on a whole torus), not
+connected to class (b). Nonlinear identity: not found; needs O_2 / class-(b) jets (identity.md Sec. 5).
 
 ## Results
 R1 (kappa_test.py; by hand). Real characteristic covector of the linearised system (Lemma S / L3 R6):
@@ -29,6 +32,10 @@ R2 (linop_structure.py, surface_modes.py, surface_lamscan.py, surface_2d.py; exa
     (seed A: proj [0,...,0,2]); for EVERY lam in F_101 (no exceptional mode, lam = 0 included). Seeds A, C.
   - Without Fourier in s (2D (s,t)-jets): locally rigid at depth 10 (proj [0]*7+[1,4,8,31] at N=10;
     [0]*9+[1,4,8,35] at N=12), seeds A, C, D identical. Before (N <= 9) 2-4 survive at degree 0.
+  - Controls (surface_2d_more.py, surface_turning.py, surface_pol.py): helical H1-H4 and Solov'ev E, F rigid at
+    N = 10 with the same projection; A at a turning point (Z0 = 0, b_t = 0) also; only 3 or 4 of the 5 equations:
+    not rigid; poloidal seeds Pol1, Pol2 (C = 0): NOT rigid, [2,4,5,6,...,12,17,40] (one function of one variable),
+    as predicted by the characteristic covector (tori characteristic iff C b_t = 0).
   => At the linear level about generic symmetric seeds rigidity is LOCAL ON ONE SURFACE: no periodicity (neither
   angle) and no psi-evolution beyond first order is needed. A torus identity (Mv).(Lv) = Q(v) + d_psi F is a
   pointwise identity modulo divergence; at such seeds it exists trivially (integrate the pointwise left inverse
@@ -39,7 +46,11 @@ R2 (linop_structure.py, surface_modes.py, surface_lamscan.py, surface_2d.py; exa
 - kappa = 0 as the accident scalar (R1).
 - Linear multiplier search at symmetric seeds: moot (R2); not run as an SDP.
 
-## Next
-- Nonlinear: the per-surface system (5 equations, 4 Cauchy functions, data pi(t) s-independent) on a whole torus is
-  a 2D overdetermined system on a compact torus: the natural place for an identity over both angles (Lemma 2 is
-  such a statement under U_s = 0). Check whether class (b) has a per-surface analogue.
+R3 (identity.md): localization (a torus identity = pointwise identity mod divergence, F = normal flux); C6's
+  Lemma 2 written as torus identities (they act on background functions U, Delta, b, not as coercive forms in v;
+  C = 0 step uses int K^+ >= 4 pi); Lemma 3 local. P1's criterion IS a pointwise left inverse (order 5 in L v).
+
+## Next (for a successor)
+- Nonlinear: in class (b), v(x0) lies in ker O_2(J). If that direction were U_s = 0 (d_s E = 0), Lemma 2's torus
+  identity would close the proof: extract O_2 (or use M2's third-order hidden condition) and test.
+- The per-surface system (5 eqs, 4 Cauchy functions, s-independent data) on a whole torus as a 2D arena.
