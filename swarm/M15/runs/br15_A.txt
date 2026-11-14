@@ -1,0 +1,10 @@
+[A] N=4: |F|=7.2e-16 beta0=+1.058 D0=+0.046 gauge resid 5.4e-18
+[A] start N0=4 rho=0.3: |F|=4.10e-16
+[A] N=5: tau=1.0000 (3 steps) |F|=6.85e-16 |F(y0)|=6.9e-02 s_min/s_max=nan beta0=+1.062 D0=+0.045 coef max by deg: 1.1e+00 8.6e-02 3.1e-02 4.5e-02 6.6e-04 t=3s
+[A] N=6: tau=1.0000 (3 steps) |F|=5.34e-16 |F(y0)|=2.8e-15 s_min/s_max=4.6e-05 beta0=+1.062 D0=+0.045 coef max by deg: 1.1e+00 8.6e-02 3.1e-02 4.7e-02 1.5e-02 1.2e-03 t=11s
+[A] N=7: tau=1.0000 (3 steps) |F|=1.64e-15 |F(y0)|=1.2e-14 s_min/s_max=3.9e-06 beta0=+1.062 D0=+0.045 coef max by deg: 1.1e+00 8.6e-02 3.1e-02 4.7e-02 6.4e-02 2.9e-02 3.1e-03 t=13s
+[A] N=8: tau=1.0000 (3 steps) |F|=1.27e-14 |F(y0)|=6.0e-05 s_min/s_max=8.3e-08 beta0=+1.081 D0=+0.052 coef max by deg: 1.1e+00 1.2e-01 1.6e-02 3.0e-02 2.5e+00 2.9e-01 8.8e-02 3.8e-02 t=21s
+[A] N=9: tau=1.0000 (3 steps) |F|=7.35e-14 |F(y0)|=2.8e-04 s_min/s_max=1.9e-09 beta0=+1.185 D0=-0.122 coef max by deg: 1.2e+00 1.6e-01 1.7e-01 1.5e-01 2.5e+00 5.4e+00 7.0e-01 2.6e-01 4.3e-01 t=37s
+[A] N=10: tau=1.0000 (36 steps) |F|=3.14e-12 |F(y0)|=4.1e-04 s_min/s_max=1.6e-12 beta0=+0.845 D0=-0.223 coef max by deg: 8.4e-01 3.2e-01 6.8e-01 8.3e-01 2.6e+00 1.1e+01 6.7e+00 3.7e+00 2.8e+00 2.0e+00 t=635s
+[A] done t=726s
+[sw] 45 min since your last sync: update swarm/M15/NOTES.md, then run  swarm/sw sync M15 <TAG> "..."

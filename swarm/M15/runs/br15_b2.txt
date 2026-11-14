@@ -1,0 +1,4 @@
+[b2] start N0=9 rho=0.3: |F|=1.97e-13
+[b2] N=10: tau=1.0000 (43 steps) |F|=6.62e-13 |F(y0)|=6.2e-05 s_min/s_max=2.7e-12 beta0=+0.886 D0=-0.247 coef max by deg: 8.9e-01 5.0e-01 6.3e-01 1.1e+00 8.5e-01 2.4e+00 4.6e-01 4.1e-01 2.7e-01 6.0e-01 t=3310s
+[b2] done t=3313s
+[sw] 25 min since your last sync: update swarm/M15/NOTES.md, then run  swarm/sw sync M15 <TAG> "..."

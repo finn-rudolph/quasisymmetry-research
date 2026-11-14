@@ -1,7 +1,7 @@
 # M15 NOTES: class (b) at chart stage 11 (continues M2, M9)
 
-STATUS (14 Nov 14:55): fixed-slice minimisation from M2's point levels off at obj 3.85e-5 (start 1.35e-4); next:
-quasi-Newton (cgn2.py) to converge it, free slice (8-dim), b1, b2 (being taken to stage 10), new branches, walks.
+STATUS (14 Nov 18:15, after the pause): first global round done (7 minimisations on 6 branches, R4); four runs were
+still decreasing when stopped (A, b2, C, M2 free) -> queue3 continues them; b1 and B stalled (local minima?).
 
 ## Setting (from M2/M9)
 s-gauge chart (p, b, s), u = d_s, sfix layout (`swarm/M2/m2lib.sfix_chart`), fixed slice C0 = .7, |u0| = 1,
@@ -57,6 +57,21 @@ R3 (exact counts mod p, two primes 67108859 and 33554393; chartp.py = chart resi
   Why not exact points of Z_10: pi_6(Z_10) is cut out by 46 nonlinear conditions on the 6-jet (52-dim Z_6); an F_p
   point needs a solution of a 46 x 46 polynomial system mod p (no seed for Hensel lifting; no rational points known),
   so the brief's exact version at points of the family is out of reach; the exact statements are generic ones.
+
+R4 (first global round; cgn2.py = structured quasi-Newton, trust region on the 6-jet; free slice = C0, |u0| free,
+  8-dim base; logs runs/cgn2_<tag>.txt; branches: br15_<tag>.txt / branch15.py, rho .3 homotopy to stage 10):
+  | branch (C0, u0, seed) | slice, rho | obj start -> end (its) | state at end | 1-jet at end |
+  | M2 (.7, 1)            | fixed .5   | 1.35e-4 -> 3.78e-5 (42) | flat direction, GN eig 1e-12..3.5e-7 | beta0 .31 D0 -.53 |
+  | M2                    | free .5    | 3.78e-5 -> 3.43e-5 (30) | still -0.1%/it | C0 .69 u0 1.00 |
+  | b1 (M9, .7, 1)        | free .3    | 5.81e-4 -> 1.18e-4 (24) | stalled (tr -> 5e-8) | beta0 1.22 D0 .50 C0 .75 u0 1.04 |
+  | b2 (M9, .7, 1)        | free .3    | 1.56e-3 -> 1.80e-4 (20) | still -10%/it | C0 .71 |
+  | A (.3, 1, seed 1)     | free .3    | 1.64e-3 -> 1.88e-4 (20) | still -9%/it | C0 .25 u0 .93 |
+  | B (.7, 2, seed 2)     | free .3    | 7.86e-7 -> 6.01e-7 (19) | stalled (tr -> 2e-6) | beta0 1.17 D0 -.13 u0 2.07 |
+  | C (-.5, 1, seed 3)    | free .3    | 4.01e-3 -> 1.09e-3 (20) | still -1%/it | C0 -.53 D0 .05 |
+  New branches A, B, C reached stage 10 by the rho .3 homotopy (36 steps for A; |F| 3e-12 scaled); b2 too (M9's stage
+  9 -> 10 at rho .3). |u0| hardly moves in the free runs (no drift to the symmetric limit e_s0/|u0|^4 -> 0).
+  obj values are not comparable across |u0| (rows scale by k^(a-2l) under x -> kx: R1, R2 k^-2l, R3pb k^(1-2l),
+  R3ps, R3bs k^(-1-2l); e_s -> e_s/k^4, C, |u| -> /k): B (|u0| = 2) is ~e_s0/|u0|^4 = 1/16 in the |u0| = 1 normalisation.
 
 ## Dead ends
 (none yet)

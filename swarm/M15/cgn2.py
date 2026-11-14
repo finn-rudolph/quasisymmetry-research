@@ -24,7 +24,7 @@ y, nc, D = correct_fresh(Bk, base_step(Bk, y, structure(Bk, y, base_dim=nb), np.
 def data(y, D):
     d = S.parts(jnp.asarray(y))
     return (f"beta0={float(d['beta'][0]):+.3f} D0={float(d['D'][0]):+.3f} C0={float(d['C'][0]):+.3f} "
-            f"|u0|={np.linalg.norm([float(d['Xq'][2][k][0]) for k in range(3)]) / rho:.3f}")
+            f"|u0|={np.linalg.norm([float(d['Xq'][2][k][0]) for k in range(3)]):.3f}")
 
 
 def tr_solve(H, g, B6, tr):

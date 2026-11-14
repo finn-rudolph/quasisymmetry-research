@@ -1,7 +1,7 @@
 """Random walk on pi_6(Z_10) (stage 10 kept exact): steps of length h (6-jet norm) along a fixed random direction of
 T pi_6(Z_10) (re-projected each step), Newton correction with fresh Jacobians, exact fiber optimisation; logs
 obj = min over fiber of |level-11 eqs| and the 1-jet data along the path; saves the endpoint.
-usage: walk.py start.npy Nstart rho_start tag [rho=0.5] [free=0] [h=0.1] [steps=20] [seed=0] [C0=.7] [Xe0=1]"""
+usage: walk.py start.npy Nstart rho_start tag [rho=0.5] [free=0] [h=0.1] [steps=20] [seed=0] [C0=.7] [Xe0=1] [dir=rand|flat] [sign=+|-]"""
 import sys, os, time, numpy as np, jax.numpy as jnp
 from m15lib import mk, load_vec, rescale, Stage, Blocks, structure, correct_fresh, base_step, coef_by_deg
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'runs')
@@ -18,14 +18,18 @@ rng = np.random.default_rng(int(kw.get('seed', 0)))
 t0 = time.time()
 D = structure(Bk, y, base_dim=nb)
 y, nc, D = correct_fresh(Bk, base_step(Bk, y, D, np.zeros(nb)), nb)
-dirL = D['B6'] @ rng.normal(size=nb)
+if kw.get('dir', 'rand') == 'flat':          # softest direction of the Gauss-Newton Hessian of the stage-11 conditions
+    w, V = np.linalg.eigh(D['Abt'].T @ D['Abt'])
+    dirL = D['B6'] @ V[:, 0] * (1 if kw.get('sign', '+') == '+' else -1)
+else:
+    dirL = D['B6'] @ rng.normal(size=nb)
 dirL /= np.linalg.norm(dirL)
 
 
 def info(y, D):
     d = S.parts(jnp.asarray(y))
     return (f"beta0={float(d['beta'][0]):+.3f} D0={float(d['D'][0]):+.3f} C0={float(d['C'][0]):+.3f} "
-            f"|u0|={np.linalg.norm([float(d['Xq'][2][k][0]) for k in range(3)]) / rho:.3f} s46={D['gaps']['cond'][2]:.1e} "
+            f"|u0|={np.linalg.norm([float(d['Xq'][2][k][0]) for k in range(3)]):.3f} s46={D['gaps']['cond'][2]:.1e} "
             f"coef<=6 {np.max(np.abs(y[Bk.cL])):.1e} hi {np.max(np.abs(y[Bk.cH])):.1e}")
 
 
