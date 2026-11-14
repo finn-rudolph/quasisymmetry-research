@@ -68,3 +68,10 @@ Status 11-14 01:00: nu-optimisation done for QA (floor-like in K) BUT nu is near
 
 ## Dead ends
 (none yet)
+
+- `boz_opt.py` (main tool from 11-14 01:10): minimise Boozer breaking directly. One line per shell traced in
+  phi_B = Phi/G with the tangent-linear model in the K modes (JAX lax.scan, hand-coded dB, A1 V), samples
+  s=|B|(phi_B); residual = windowed part of s outside span{cos/sin(m(iota - nhel NFP) phi_B), m<=8} (iota
+  re-optimised, envelope theorem), / (mean|B| * norm(window)); anchor lam*rms(dB/|B|) on volume pts; LM by hand.
+  Start (Neumann QA): rms breaking per line 5.7e-5 (rho .2), 3.0e-5 (rho .5). lam=100 does not move: scale
+  lam ~ 1e-1..1e-3. Running: K=100, lines .2/.35/.5, 30 transits -> boz_QA_K100.txt.

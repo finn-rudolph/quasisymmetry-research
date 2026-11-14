@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/d92/Code/mhd/swarm/L1/boz_opt.py", line 76, in <module>
+    x0s.append(D["X"][m[np.argmin(D["zeta"][m])]])
+                        ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/.venv/lib/python3.12/site-packages/numpy/_core/fromnumeric.py", line 1452, in argmin
+    return _wrapfunc(a, 'argmin', axis=axis, out=out, **kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/.venv/lib/python3.12/site-packages/numpy/_core/fromnumeric.py", line 54, in _wrapfunc
+    return bound(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^^
+ValueError: attempt to get argmin of an empty sequence
