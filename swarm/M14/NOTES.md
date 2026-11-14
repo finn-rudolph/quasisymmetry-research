@@ -77,6 +77,15 @@ constants + 3 rotations; u-scaling, dilation and planar translations are inside 
 First-order symmetry test (symtest.py, M=11, L=5): of the 17 tangent directions, 14 keep a Killing symmetry to first
 order (d_z delta in span{L_eta(u,n)}), 3 do not.  M=12 (symtest_M12.txt): again 17 and 14, so the 5-jet tangent space
 has converged (17).  But that test asks the PAIR (u,n) to stay symmetric; T' only concerns n (directions changing u
-alone, e.g. further frame symmetries, are irrelevant).  symtest2.py: n-only test + dim of u-only directions (running).
+alone, e.g. further frame symmetries, are irrelevant).  symtest2.py (M=11, L=5): u-only directions 2 (= span(u, d_z):
+the frame symmetry algebra of n is 2-dim there); n keeps a Killing symmetry to first order on 14 of the 17 directions:
+3 FIRST-ORDER NON-SYMMETRIC deformations of n exist.  Do they integrate (rank-2 = counterexample to T') or are they
+obstructed?  Float continuation contin.py (zjetf.py = float family point, residual 4e-14): LM from x0 + eps*random at
+M=11, symmetry breaking of n on <=3-jets measured by the smallest Killing singular value (~eps: unobstructed in W_11;
+~eps^2: obstructed).  Running (contin_M11_e2.txt, _e3.txt).
+zmodes.py (M=11, L=5): 11 of the 17 directions have d_z dn = 0 (= the family's z-independent directions: 10 ODE/Riccati
+constants + rotation about e_z), ALL 17 have d_z^2 dn = 0: the 3 non-symmetric directions are z-LINEAR drift modes
+dn = z dn_1 + dn_0 with dn_1 tangent to the family (first-order 'modulation' of the family parameters along z).
+If they integrate: 'modulated' configurations with rank-2 invariants = counterexamples to T'.
 Float GN (tjf.py, gn.py; tjf validated: pinch residual 7e-16, Jacobian = FD to 6e-12): from random starts converges
 trivially at M=5 (W_5 is huge), does NOT converge at M=8 in 60 LM steps (|F| 5e-2, slowly decreasing).
