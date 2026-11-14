@@ -1,6 +1,12 @@
 # M16 NOTES (vacuum class (b): formal jets away from symmetry; near-axis tower about a 3D axis)
 
-Status: R1 started 14 Nov 14:45. Setting up the formal system and solvers.
+Status (14 Nov, ~19:00, returning: context): RESULT in result.md. Vacuum class (b) as the witness system
+(Lap chi = 0, div u = 0, [u, grad chi] = 0, u.grad chi = 1). Exact: symbol kernel L+5, C(L-2,2) genuine conditions per
+level, transfer rank L-1 of L+4 (5 junk directions per level), seeds rigid. Numerical (clean gaps): non-symmetric jets
+exist through stage 9 with generic dimensions. COUNT: stage 10 overdetermined by 5 (28 conditions, affine in X_9, blind
+to junk, gauge-covariant: section of a rank-28 bundle over a 23-dim base); no stage-10 non-symmetric jet found (0/12
+paths). Earlier claims withdrawn: rank-27 (R5), "isolated at stage 10" (R2/R6). Part 2 (near-axis 3D axis) not run.
+Next: see result.md 'Next steps' (theorem for Sec. 4; deflated search near G0 = 0; P_4^vac/P_5^vac with P2's code).
 
 ## Formulation (R1, derivation by hand; to be checked numerically)
 Vacuum B = grad chi, chi harmonic, weak QS u with div u = 0, [u,B] = 0, u(F) = 0, B x u = grad psi.
