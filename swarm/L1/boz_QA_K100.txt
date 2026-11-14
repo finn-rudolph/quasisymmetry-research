@@ -1,11 +1,11 @@
-Traceback (most recent call last):
-  File "/home/d92/Code/mhd/swarm/L1/boz_opt.py", line 76, in <module>
-    x0s.append(D["X"][m[np.argmin(D["zeta"][m])]])
-                        ^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/d92/Code/mhd/.venv/lib/python3.12/site-packages/numpy/_core/fromnumeric.py", line 1452, in argmin
-    return _wrapfunc(a, 'argmin', axis=axis, out=out, **kwds)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/d92/Code/mhd/.venv/lib/python3.12/site-packages/numpy/_core/fromnumeric.py", line 54, in _wrapfunc
-    return bound(*args, **kwds)
-           ^^^^^^^^^^^^^^^^^^^^
-ValueError: attempt to get argmin of an empty sequence
+precise_QA K 100 shells [0.2, 0.35, 0.5] transits 30 (T=7680) nhel 0; anchor pts 1000; setup 3s
+  start: rms breaking per line 5.60e-05 4.42e-05 2.36e-05 | iota [0.42029, 0.42023, 0.42015] | 29s
+  lam 1e-01 it 0: rms breaking per line 2.14e-05 1.81e-05 1.93e-05 | dB rms 4.1e-05 | mu 3.3e-02 | 55s
+  lam 1e-01 it 1: rms breaking per line 1.72e-05 1.17e-05 1.85e-05 | dB rms 6.8e-05 | mu 1.1e-02 | 82s
+  lam 1e-01 it 2: rms breaking per line 1.59e-05 9.19e-06 1.88e-05 | dB rms 8.0e-05 | mu 3.7e-03 | 107s
+  lam 1e-02 it 0: rms breaking per line 1.56e-05 8.70e-06 1.91e-05 | dB rms 8.2e-05 | mu 3.3e-02 | 130s
+  lam 1e-02 it 1: rms breaking per line 1.53e-05 8.20e-06 1.93e-05 | dB rms 8.5e-05 | mu 1.1e-02 | 155s
+  lam 1e-02 it 2: rms breaking per line 1.50e-05 7.90e-06 1.92e-05 | dB rms 8.9e-05 | mu 3.6e-03 | 179s
+  lam 1e-03 it 0: rms breaking per line 1.50e-05 7.87e-06 1.92e-05 | dB rms 8.9e-05 | mu 3.3e-02 | 202s
+  lam 1e-03 it 1: rms breaking per line 1.49e-05 7.83e-06 1.91e-05 | dB rms 9.0e-05 | mu 1.1e-02 | 224s
+  lam 1e-03 it 2: rms breaking per line 1.47e-05 7.79e-06 1.90e-05 | dB rms 9.2e-05 | mu 3.6e-03 | 246s

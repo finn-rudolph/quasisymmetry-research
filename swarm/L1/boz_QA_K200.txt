@@ -1,0 +1,4 @@
+precise_QA K 200 shells [0.2, 0.35, 0.5] transits 30 (T=7680) nhel 0; anchor pts 1000; setup 3s
+  start: rms breaking per line 5.60e-05 4.42e-05 2.36e-05 | iota [0.42029, 0.42023, 0.42015] | 37s
+  lam 1e-01 it 0: rms breaking per line 1.96e-05 1.56e-05 1.81e-05 | dB rms 5.1e-05 | mu 1.9e-02 | 67s
+  lam 1e-01 it 1: rms breaking per line 1.62e-05 1.01e-05 1.85e-05 | dB rms 7.4e-05 | mu 6.3e-03 | 101s

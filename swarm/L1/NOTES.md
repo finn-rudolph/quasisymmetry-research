@@ -74,4 +74,10 @@ Status 11-14 01:00: nu-optimisation done for QA (floor-like in K) BUT nu is near
   s=|B|(phi_B); residual = windowed part of s outside span{cos/sin(m(iota - nhel NFP) phi_B), m<=8} (iota
   re-optimised, envelope theorem), / (mean|B| * norm(window)); anchor lam*rms(dB/|B|) on volume pts; LM by hand.
   Start (Neumann QA): rms breaking per line 5.7e-5 (rho .2), 3.0e-5 (rho .5). lam=100 does not move: scale
-  lam ~ 1e-1..1e-3. Running: K=100, lines .2/.35/.5, 30 transits -> boz_QA_K100.txt.
+  lam ~ 1e-1..1e-3. Start points: outboard midplane at phi=0, R = R_axis + s (R_bdy - R_axis) (s ~ rho).
+  QA K=100, lines s=.2/.35/.5, 30 transits (boz_QA_K100.txt): rms breaking 5.6e-5/4.4e-5/2.4e-5 ->
+  (lam .1) 1.6e-5/9.2e-6/1.9e-5 at dB 8e-5 -> (lam 1e-3) 1.5e-5/7.8e-6/1.9e-5 at dB 9e-5: K=100 floor.
+  Validation on independent lines (DESC shell points, 60 transits; spec_boz_QA_K100.txt), max mode/B00:
+  rho .1/.2/.3/.4/.5/.6 = 2.3e-5/1.8e-5/1.0e-5/5.5e-6/1.3e-5/2.7e-5 (start: 6.8e-5 at .2, 2.75e-5 at .5).
+  Dominant residual: (0,2) omega=-4, i.e. B on axis varying as cos(4 phi), ~1e-5..2e-5 at all rho.
+  Running: scan3.sh K=200, 400 -> boz_QA_K200.txt, boz_QA_K400.txt.

@@ -70,10 +70,10 @@ def trace(x0, c):
     return s, ds
 
 
-x0s = []
-for r in rhos:
-    m = np.where(np.isclose(D["rho"], r))[0]
-    x0s.append(D["X"][m[np.argmin(D["zeta"][m])]])
+# start points on the outboard midplane at phi = 0 (a symmetry plane): R = R_axis + s (R_boundary - R_axis), s = "rho"
+Rax = float(np.sum(D["Ra_n"][D["Ra_modes"][:, 2] >= 0]))
+(Rb,), _ = fourier_surface(D, np.zeros(1), np.zeros(1))
+x0s = [np.array([Rax + r * (Rb[0] - Rax), 0.0, 0.0]) for r in rhos]
 ph = h * np.arange(T); win = np.sin(np.pi * np.arange(T) / T) ** 2
 
 
