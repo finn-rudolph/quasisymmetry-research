@@ -59,8 +59,12 @@ rank O_2 = 2 (zero-strain extra kernel vector): accident type, P holds (`zline.p
 2. M4's route fails pointwise: on Z_2 the kernel of O_2 is the 1-dim strain S_*(n), fixed by the 7-jet of n, while
    grad psi ~ n x u(x0) depends on the QS structure; at M9's class-(b) jet (rank M_6 = 162, M_6 v = M_7 v = 0)
    ker O_2 = (E_s, F_s)(0) = (1, 3.108), so U_s = E_s/b != 0. No pointwise reason for U_s = 0.
-3. P1's "per Fourier mode det O_2(k)" has no determinant to factor (the 2D mode system at level 8 is 144 x 135,
-   overdetermined by 9 as well).
+3. On Sym (`zline_sym.py`, a random line in the space of ALL axisymmetric direction fields, B(0) fixed): the content
+   of the maximal minors of A_8 (degree 13) equals that of A_8'' (degree 13), quotient constant; the F_p root is an
+   accident (rank O_2 = 2); the linear factor fits L3's accident (affine in third-order Cauchy data). So P-failure has
+   no hypersurface component in Sym (codim >= 2 there, <= 9 near any common point with Z_2): there is no
+   "det O_2 on Sym" to factor, per Fourier mode or otherwise (the 2D mode system at level 8 is 144 x 135, again a
+   non-square count). Generic symmetric equilibria (C != 0) are rigid at every point by S4.0.
 4. Next target for class (b): the witness/strong-QS formulation. With L_u n^flat = 0 (normalised label), V(n) for u
    is equivalent to [u, n] = 0; in the twisted case u = (c curl n + n x grad c)/(n . curl n) (C4 L7), so class (b)
    without force balance is the system (curl n).grad c = 0, div u_c = 0, [u_c, n] = 0 for (n, c) (4 equations, 3
