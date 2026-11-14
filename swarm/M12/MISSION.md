@@ -14,3 +14,6 @@ rigidity near seeds for this class. Protocol: `swarm/README.md` (sections "Round
 ## Plan
 Rebuild the extended operator, prove the rank bound (symbolically or by an exact argument valid for all jets), and
 write Theorem C with its hypotheses in `swarm/M12/theorem.md`. Output: `NOTES.md` (summary at the top), scripts.
+
+Cores 8-11. M7's job `drive3.sh` (closed-line periodic solves, log `swarm/M7/runs/drive3.txt`) may still be running
+there when you start: do not kill it; run one job of your own at a time next to it.

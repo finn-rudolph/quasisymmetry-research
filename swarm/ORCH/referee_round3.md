@@ -177,3 +177,17 @@ H1 was still running on cores 0-3 when M5 returned).
 - QH: 6 axis-relative lines, 2.3-3.7e-4 -> 5.9e-5 in 4 steps; run unfinished, not validated.
 - Next test (taken up by M13): the floor against rho_max with axis-relative lines; a near-axis obstruction of order
   k predicts F ~ rho_max^k.
+
+## M7 (closed lines around a regular axis, weak QS (W), B0 varying), ended 14 Nov (context)
+
+No proof claimed; the status is partial, as M7 says. Not rerun.
+- Local structure (truncated power series at a generic axis point and at a curvature zero, checked against an
+  independent Cartesian recomputation to 1e-14 .. 1e-9; float64 ranks with clear gaps up to Taylor degree ~26):
+  L2's count is local in theta (null dimension +1 per degree through Phi_4, -1 per degree through Phi_5; planar 0
+  and -2), and at a curvature zero the pointwise conditions are independent and add no further obstruction. CLAIM,
+  consistent with L2's Galerkin ranks. A local decision needs degree ~63 (about 50 local constants), beyond float64.
+- Periodic solvers: the eliminated scheme is unusable (residual ~k^8); the uneliminated solver converges
+  spectrally on a control with positive count (6.2e-6 at M = 8, 1.0e-8 at M = 12). At M = 8 all systems sit at
+  truncation level, so nothing discriminates yet. The M = 12 runs (`drive3.sh`, still running on cores 8-11 when
+  M7 returned, log `swarm/M7/runs/drive3.txt`) are the test: a floor that stays near its M = 8 value while the
+  control drops 600-fold is a resolved obstruction. To be read and recorded when they end.
