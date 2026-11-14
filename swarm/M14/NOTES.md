@@ -71,4 +71,9 @@ symmetry d_z: irrelevant for nested tori (counterexample.md, Consequence 2), so 
 7, both primes; tau = n3^2 k1 h/g const != 0, div n = k1 cot(k1 t + phi).  Force balance impossible there (B(C) != 0).
 Tangent space of the jet variety at a Riccati-family point (zjet.py: Cartesian jets via series reversion), dims of
 L-jets extendable to level M (L = -1, 0, 1, ...):  M=7: 3,10,20,31,41,48,54;  M=8: 3,10,20,31,40,44,49;
-M=9: 3,10,20,31,36,36,40,...  (still shrinking with M; M = 10, 11 running -> tangent_zfam.txt).
+M=9: 3,10,20,31,36,36,40,...;  M=10: 3,10,20,26,26,26,26,30;  M=11: 3,10,16,17,17,17,17,17,21 (tangent_zfam.txt).
+So the formal variety is finite-dimensional at the family point (<= 17; the family itself: ~13 = 10 ODE/Riccati
+constants + 3 rotations; u-scaling, dilation and planar translations are inside the 10).
+First-order symmetry test (symtest.py, M=11, L=5): of the 17 tangent directions, 14 keep a Killing symmetry to first
+order (d_z delta in span{L_eta(u,n)}), 3 do not (junk not yet removed, or genuine rank-2 deformations).  M=12 running
+(symtest_M12.txt).
