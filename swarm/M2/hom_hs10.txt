@@ -1,0 +1,1 @@
+[hs10] N=10 K0=5: genuine 38, rank M 657, |F_H(y0)|=2.20e+04

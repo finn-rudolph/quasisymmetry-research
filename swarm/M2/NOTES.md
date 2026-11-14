@@ -1,7 +1,10 @@
 # M2 NOTES: the chart (p, b = B^2, e = |grad p|^2) at X-degree 8 and 9
 
-STATUS (14 Nov, ~10:45): L5's chart (e-chart, slice C0=0.7, |X_e(0)|=1) N=8 SOLVED and checked to 46 digits;
-s-gauge N=8, N=9 solved (float64, regular). Counts predict death at s-gauge degree 11. e-chart N=9 homotopy running.
+STATUS (14 Nov 10:00): e-chart (L5's slice) N=8 solved, 46-digit check; s-gauge N=8, N=9 solved, N=9 checked to
+46 digits; s2e.py maps s-gauge N=9 -> e-chart N=8 (|F| 6.5e-12, other slice); chi principal part = d_u d_B rho
+(R6); counts predict death at s-gauge degree 11. e-chart N=9 homotopy from pol_e8_N8 crawled to tau=0.998 with
+|w| ~ (1-tau)^-0.2 (6e3) and was stopped; s-gauge N=10 homotopy running (hom_hs10.txt) -> e-chart N=9 via s2e.
+result.md: draft written (sections 1-4).
 
 ## Method (files)
 - m2lib.py: Elim (split of the stage-N system at level K0; level = X-degree, beta/C/D degree + 1; equations
@@ -60,7 +63,14 @@ R6 (the third-order hidden condition chi: principal part identified; numerical, 
   hidden third-order condition is the obstruction for the rest. Characteristic covectors: xi.u = 0 or xi.B = 0.
   chiQ.py. In the e-chart there is one more cokernel element at N=5 (R2 algebraic gauge); s-gauge is clean.
 
+R7 (s-gauge N=9 checked in mpmath): |F| 2e-11 -> 1e-19 -> 2e-28 -> 5e-37 -> 9e-46 (50 digits), displacement 1e-9.
+R8 (s2e.py, coordinate change (p,b,s) -> (p,b,e)): s-gauge degree N with e_s(0) != 0 -> e-chart degree N-1. Applied
+  to pol_s9_N9: e-chart N=8 jet with |F| = 6.5e-12 (C0' = .98, |X_e(0)| = .364, mu0 = 3.84, beta0 = .89). Independent
+  check of both codes and of the stage shift.
+
 ## Dead ends
+- e-chart N=9 homotopy from pol_e8_N8 (L5 slice): tau -> 0.998 with |w| growing ~ (1-tau)^-0.2 (6e3); stopped
+  (path seems to end at infinity; not evidence of nonexistence, other starts/slices open).
 - VarPro with LM (scipy trf) on the low jet: drifts to |yL| ~ 1e4 (e-chart) or to huge coefficients (s-gauge),
   following spurious O(|r_H|) directions of the Kaufman Jacobian. Use tsvd/manifold Newton instead.
 - Projected GN directly at e-chart N=8 and s-gauge N=9: Newton steps 0.3-5, backtracking stalls (far start).

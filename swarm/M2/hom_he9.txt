@@ -32,3 +32,13 @@
 [he9]   reject tau=0.99766 (|r_H| 3.2e-04), dt -> 8.3e-04
 [he9] tau=0.99599 ok: |yL|=7.804e+01 |w|=5.372e+03 dt=8.3e-04 t=711s
 [he9] tau=0.99724 ok: |yL|=7.801e+01 |w|=5.668e+03 dt=1.3e-03 t=727s
+[he9]   reject tau=0.99912 (|r_H| 8.0e-04), dt -> 6.3e-04
+[he9]   reject tau=0.99786 (|r_H| 8.2e-08), dt -> 2.1e-04
+[he9] tau=0.99745 ok: |yL|=7.801e+01 |w|=5.737e+03 dt=2.1e-04 t=799s
+[he9] tau=0.99776 ok: |yL|=7.801e+01 |w|=5.894e+03 dt=3.1e-04 t=816s
+[he9]   reject tau=0.99823 (|r_H| 3.9e-05), dt -> 1.6e-04
+[he9] tau=0.99792 ok: |yL|=7.801e+01 |w|=5.966e+03 dt=1.6e-04 t=860s
+[he9] tau=0.99815 ok: |yL|=7.801e+01 |w|=6.118e+03 dt=2.3e-04 t=879s
+[he9]   reject tau=0.99850 (|r_H| 5.5e-05), dt -> 1.2e-04
+[he9] tau=0.99827 ok: |yL|=7.801e+01 |w|=6.190e+03 dt=1.2e-04 t=938s
+Terminated                 taskset -c "$cores" timeout "$t" "$py" "$@"
