@@ -87,6 +87,9 @@ Exact computations (mod 67108859 unless stated; kernel of the jet matrix project
 | system | seeds | result | script |
 |---|---|---|---|
 | 5 eqs, 2D (s,t)-jets, degree N | Solov'ev A, C, D, E, F; helical H1-H4; A at a turning point (b_t = 0) | N = 10: projection [0,0,0,0,0,0,0,1,4,8,31]; N = 12: zero up to degree 8. Locally rigid, depth 10 | surface_2d.py, surface_2d_more.py, surface_turning.py, surface_pol.py |
+| same, at L3's 3D accidents (mod 101) | A with f0 = 48, 53 | one extra kernel vector of leading degree 7: [0]*7+[2,5,9,32]; low degrees still zero (same pattern as in 3D: P holds) | surface_scan.py |
+| same, f0 over all of F_101 | A | rigid for every f0 (N = 10, or N = 12 at f0 = 29, 72 where the E_pp pivot vanishes at x0) | surface_scan.py |
+| same | isodynamic B (b_t = 0) | not rigid: [4,8,9,10,...,21,44] (tori characteristic) | surface_2d.py |
 | same | poloidal Pol1, Pol2 (C = 0) | N = 10: [2,4,5,6,...,12,17,40], grows by one per degree: NOT rigid | surface_pol.py |
 | only pt, st, tt (3 eqs) / plus one combination (4 eqs) | A | not rigid (projection grows by 7-14 resp. 5 per degree) | surface_2d_more.py |
 | 5 eqs per s-mode e^{lam s}, t-jets | A (lam over all of F_101, and lam = 0, 3, 7 mod the big prime), C (lam = 3, 5) | rigid from t-depth 6, for every lam (lam = 0 included) | surface_modes.py, surface_lamscan.py |

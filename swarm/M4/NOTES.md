@@ -42,6 +42,8 @@ R2 (linop_structure.py, surface_modes.py, surface_lamscan.py, surface_2d.py; exa
 
 ## Dead ends
 - kappa = 0 as the accident scalar (R1).
+- Lemma K (kappa cannot vanish on a whole torus): wrong, retracted (R1). Lesson: on a torus only geometric scalars
+  are periodic; alpha, beta, V, W, b_psi (built from x_psi) shift by s1', t1' around the t-cycle.
 - Linear multiplier search at symmetric seeds: moot (R2); not run as an SDP.
 
 R3 (identity.md): localization (a torus identity = pointwise identity mod divergence, F = normal flux); C6's
@@ -52,9 +54,15 @@ R4 (identity.md Sec. 2, by hand): C6 Lemma 3b sub-case n = 0 (field lines asympt
   hold on a whole torus (K <= 0 everywhere vs. an elliptic point), so it is empty for analytic equilibria on tori.
   Sub-case a = 0 on whole tori gives only "s1 constant in psi" (no shear in the u-frame): not closed.
 
-R5 (running, surface_scan.py, P1_PRIME=101, seed A, f0 over F_101): does the per-surface criterion (N=10) also
-  fail at L3's 3D accidents f0 = 48, 53?  If not, per-surface rigidity is an independent criterion at accident jets
-  (of interest for M6 / Theorem B gaps; an openness argument would still need a per-surface symbol lemma).
+R5 (P1_PRIME=101, seed A, N = 10; scratch check + surface_scan.py): at L3's 3D accidents f0 = 48, 53 the per-surface
+  system ALSO has one extra kernel vector, of leading degree 7 = N-3 (projection [0]*7+[2,5,9,32] vs generic
+  [0]*7+[1,4,8,31]), and its low-degree projection is still zero: the accident is visible per surface, with the same
+  pattern as in 3D (extra high-degree vector, criterion P still holds). So per-surface rigidity gives no independent
+  handle at accident jets. Second prime 33554393: seed A per-surface result identical.
+  Full scan (surface_scan.py, f0 over F_101): 3D rank drops only at 48, 53; the per-surface N = 10 test flags only
+  f0 = 29, 72, where the pivot c_pp (E_pp-coefficient of pp) vanishes at x0 (my elimination degenerates there); at
+  N = 12 f0 = 29 is rigid again ([0]*8+[1,4,7,12,40]). So per-surface P holds for every f0 in F_101 (N <= 12).
+  Controls: isodynamic seed B (b_t = 0, tori characteristic): per-surface NOT rigid ([4,8,9,10,...,21,44]).
 
 ## Next (for a successor)
 - Nonlinear: in class (b), v(x0) lies in ker O_2(J). If that direction were U_s = 0 (d_s E = 0), Lemma 2's torus
