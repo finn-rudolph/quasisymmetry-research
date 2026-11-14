@@ -48,6 +48,18 @@ R5 (s-gauge N=9 EXISTS; float64): homotopy from ts_t8a_N8 (adaptive, 261 s, hom_
   rank 607 = net + 1, s_min 5.5e-6, Newton step 1e-9 (pol_s9_N9.npy). 4-jet coefficients O(1), levels >= 5 up to
   220. Not yet checked in mpmath (s_min^2 ~ |F|: needs it).
 
+R6 (the third-order hidden condition chi: principal part identified; numerical, exact up to float rank decisions):
+  in the system augmented by the Raychaudhuri equation rho (extra 'ray'), the new part of the top-block cokernel
+  at stage N restricted to the rho rows (degree N-2) has dimension C(N-2,2) and equals EXACTLY the span of the
+  functionals f -> (Q(d) d^beta f)(0), |beta| = N-4 (principal cosines 1.000000 at N = 5, 6, 7, s-gauge sfix),
+  with Q(xi) = (xi.u)(xi.B) (symmetrised; eigenvalues (C +- |u||B|)/2 and 0 on grad p: matched to 1e-15 at two
+  base points, s-gauge C0=.7,|u|=1 -> ratio -3/17; e-chart |u|=1.2207 -> ratio -0.2711). So
+     chi = (u.grad)(B.grad) rho + (terms of order <= 3 in X, from derivatives of R1-R3),
+  i.e. the top-order free data of the chart system reach rho only through polynomials f with
+  (u.grad)(B.grad) f = 0 (a function constant along u plus one constant along B; 2k+1 per degree k), and the
+  hidden third-order condition is the obstruction for the rest. Characteristic covectors: xi.u = 0 or xi.B = 0.
+  chiQ.py. In the e-chart there is one more cokernel element at N=5 (R2 algebraic gauge); s-gauge is clean.
+
 ## Dead ends
 - VarPro with LM (scipy trf) on the low jet: drifts to |yL| ~ 1e4 (e-chart) or to huge coefficients (s-gauge),
   following spurious O(|r_H|) directions of the Kaufman Jacobian. Use tsvd/manifold Newton instead.
@@ -57,4 +69,4 @@ R5 (s-gauge N=9 EXISTS; float64): homotopy from ts_t8a_N8 (adaptive, 261 s, hom_
 1. s-gauge N=9 by homotopy (running: h9b; tau reached 0.92, fails near 1: |w| grows linearly).
 2. Counts with C0, |u0| free (2 more dims) and at other branches; exact (mod p) rank of M at rational jets.
 3. e-chart N=8 = s-gauge N=9 (coordinate change e(p,b,s)); transform once s-gauge N=9 exists.
-4. Third-order hidden condition chi: extract from the rho-augmented symbol (L5 symbol_rank 'ray').
+4. (done, R6) principal part of chi. Open: closed form of its lower-order terms; next hidden conditions.
