@@ -40,7 +40,7 @@ for c in cs:
               f"|Xe0|={Xe0:.2e} mu0={float(d['mu'][0]):+.3e} beta0={float(d['beta'][0]):+.2e} C0={float(d['C'][0]):+.2e} D0={float(d['D'][0]):+.2e} "
               f"|y|={np.linalg.norm(r.x):.1e} t={time.time()-t0:.0f}s", flush=True)
         if np.linalg.norm(r.fun) < 1e-11:
-            np.save(f"swarm/L5/sol_N{N}_g{gauge}_c{c}_s{sd}{'_ray' if 'ray' in extra else ''}.npy", r.x)
+            np.save(f"swarm/L5/sol_N{N}_g{gauge}_c{c}_s{sd}{'_ray' if 'ray' in extra else ''}{'' if fes is None else f'_es{fes}'}.npy", r.x)
         if gauge == 's':
             es = np.asarray(S.A.d(S.e_series(d), 2))
             print(f"     e_s jet by degree (max abs): " + " ".join(f"{np.max(np.abs(es[S.A.deg[:len(es)] == k])):.1e}" for k in range(N - 1)), flush=True)

@@ -66,7 +66,11 @@ Running: continuation chain N=5 -> 11 (chain.py, chain_s4.txt) to find where (if
 - projdim.py (dim of the projection of T Z_N to K-jets): N=5 [5,16,25,35]; N=6 [5,16,24,31,42];
   N=7 [5,16,24,27,34,46]: d(1)=5, d(2)=16 stable, d(3)=24, d(4) falls by 4 per stage (integrability conditions).
 - lowdiff.py: between stages the low-degree part moves O(1) (degree<=1: 0.64 at N=6, 0.24 at N=7): each stage
-  pushes the low jets around; no convergence of the jet sequence yet. N=8 slow (>18 min, LM crawling?).
+  pushes the low jets around; no convergence of the jet sequence yet.
+- chain s4, N=8: LM from the padded N=7 solution STALLS at |F| = 6.5e-4 (1500 fev, |g| not small, |y| 13 -> 19,
+  mu0 drifts off sqrt(1+C0^2)): first sign of an obstruction at X-degree 8 (cf. P1: linearised v0-family with
+  v(0) != 0 dies at (E,F)-degree 6 ~ X-degree 7). Running: chains from seeds 8, 1, 7 to N=8 (queue3.sh,
+  chain_s*.txt); then s-gauge calibration chains es = 0, 0.05, 1.0 to N=8 (queue4.sh).
 
 ## Dead ends
 - 'Obstruction at N=5' (random-start LM 0/5): artefact; continuation from N=4 solutions converges (batch_N5_cont.txt).
