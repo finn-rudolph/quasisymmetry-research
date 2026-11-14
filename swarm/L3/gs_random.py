@@ -42,5 +42,20 @@ for k in range(ns):
             pp = solve_affine(par, 2, 1, lambda bg: int(bg['b_t'].a[0, 0]))
         elif mode == 'jb0':    # J.B = -C - C_p b = 0 via phi_0
             pp = solve_affine(par, 5, 0, lambda bg: int((-bg['C'].a[0, 0] - bg['C_p'].a[0, 0] * bg['b'].a[0, 0]) % P))
+        elif mode == 'crit':   # grad P = 0 at x0: p' + b_psi/2 = 0 and b_t = 0, via (f_2, g_1)
+            def vals(a, c):
+                pp = [list(x) if isinstance(x, list) else x for x in par]
+                pp[2][1] = a; pp[3][1] = c
+                bg = gs_seed(4, *pp)
+                return np.array([(2 * int(bg['P'].a[0, 0]) + int(bg['b_p'].a[0, 0])) % P, int(bg['b_t'].a[0, 0]) % P]), pp
+            v0, _ = vals(0, 0); v1, _ = vals(1, 0); v2, _ = vals(0, 1)
+            A = np.array([(v1 - v0) % P, (v2 - v0) % P]).T  # columns: d/d f2, d/d g1
+            det = int((A[0, 0] * A[1, 1] - A[0, 1] * A[1, 0]) % P)
+            di = inv_mod(det)
+            rhs = (-v0) % P
+            a = int((A[1, 1] * rhs[0] - A[0, 1] * rhs[1]) % P * di % P)
+            c = int((-A[1, 0] * rhs[0] + A[0, 0] * rhs[1]) % P * di % P)
+            vv, pp = vals(a, c)
+            assert not vv.any()
         print(f'seed {k} mode {mode}', flush=True)
         report(build(pp), Nmax, lin_fun, keys, Nmin=5)

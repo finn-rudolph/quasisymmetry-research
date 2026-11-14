@@ -34,7 +34,19 @@ R6 (accident_vec.py, mod 101): the accident vector's leading part is r (xi.x)^(N
   GS seed 1 f0=6,14,26,29). At 2 of them xi_P is also isotropic (|xi_P|^2 = 0, complex only: real points need
   xi_P = 0, i.e. grad P = 0 for a symmetric equilibrium with C != 0, since grad P is orthogonal to K and B.K = C);
   the other 3 are not isotropic: a sub-principal resonance of the xi_P mode (Lemma S's chi = (a.x)^(N+2) mode,
-  in V(B) language zeta ~ phi(n.x) binormal). Real or complex-only: OPEN (next: float check along real families).
+  in V(B) language zeta ~ phi(n.x) binormal). Accidents are N-independent (dim ker Q_N = 6 for N = 4..8 at
+  GS seed 1, f0 = 6, 14, 26, 29; topblock_gs.py).
+R7 (fser.py float versions of Ser/gs_seed/build_matrix; real_accident.py): REAL accidents exist. Random real GS data,
+  f0 scanned: family 2 has s6/s7 of the top block Q_4 = 2e-12 at f0 = +-4.040334 (gap 5 orders), families 0, 1, 3:
+  minima 0.2-0.5 (no real accident in f0). So the accident set has real codim-1 points in Sym; at a real
+  symmetric equilibrium it is (generically) a surface. Float sanity: Q_4 has exactly 5 zero s.v. (1e-16 vs 7e-5).
+R8 (gs_random.py mode crit, mod 67108859): at grad P = 0 (P = p + B^2/2; there xi_P = 0, the real points of the
+  isotropic accident), rank drops a lot (N=6: 157, kernel 11) but P STILL holds: proj [0,0,0,0,0,2,11]; same for
+  N = 5..8. For a symmetric equilibrium with C != 0, grad P = 0 <=> a_perp = 0 (grad P = B.grad B is orthogonal to
+  K, and B.K = C != 0), generically isolated points of the orbit plane = circles: codim 2, cannot separate.
+SUMMARY of exceptional behaviour at symmetric jets (C != 0, b, E != 0): rank 163 except on the accident
+  hypersurface A (mu_P = 0: sub-principal resonance of the xi_P mode) and at grad P = 0; P (zero 0-jet) holds at
+  EVERY jet tested (about 600 seeds incl. P1's). Turning points and J.B = 0 are not exceptional.
 
 ## Next
 - identify the rank-162 "accident" locus (degree N-1 extra vector); check P and N=7 there.
