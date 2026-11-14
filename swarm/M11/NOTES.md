@@ -1,6 +1,7 @@
 # M11 NOTES (Theorem B completed; continues M6, L3)
 
-STATUS (14 Nov, ~14:10): R1, R2 done: CLOSED FORM of the accident set; it reproduces M6's two exact accidents.
+STATUS (14 Nov, ~14:30): item 1 DONE: theorem.md Sections 1-4 (closed form of the accident set, (A3) proved on Sym,
+cross-checks). Next: grad P = 0 (item 2), then weak G1, B2' (b).
 
 ## R1. The accident set in closed form (pwave.py, pwave2.py, pwave3.py symbolic; mucheck.py exact mod p via M8's zj)
 Cartesian form (M8, accepted): ker M_N <-> V(B) = {div z = 0, (sym grad z) B = 0}; top block of M_N <-> z of degree
@@ -36,6 +37,6 @@ gsmu.py builds L3's GS jets (gs_phi) in Cartesian form (M8's axi) with M6's rand
 Three independent codes agree (P1/L3/M6 adapted coordinates, M8 Cartesian A_8, closed form).
 
 ## Plan
-1. (A3): write-up (theorem.md); exact check of mu at M6's GS accident (seed 11) and of d mu along g_2; helical analogue.
+1. DONE (theorem.md). Earlier plan: (A3): write-up (theorem.md); exact check of mu at M6's GS accident (seed 11) and of d mu along g_2; helical analogue.
 2. grad P = 0 (a_perp = 0): local regularity; then hypothesis (b) of Cor B2' follows.
 3. Weak G1.
