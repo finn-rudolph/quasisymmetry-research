@@ -112,7 +112,39 @@ helacc.py, topfree.py.
 | (A2) | dim T SymFlat5 = 42 (89 coordinates, 65 equations of rank 47); explicit tangent vectors of Sym: 40 axisymmetric (31 GS parameters, 13 gauges) + scaling = 41, + pitch = (p2 run) | tangent_s11.txt, tangent_s12_p2.txt |
 | isodynamic-type points | b_t = b_tt (= b_ttt) = 0: rank 162, extra vector of degree 5: these are accident points; b_t = 0 alone: rank 163 | isotype.txt |
 
-## 5. What is left (TO BE COMPLETED)
+## 5. Theorem B' and what is left
+
+**Theorem B'.** Let (B, p) be as in Section 0 and U the open set where u is Killing, U != {}. Every boundary point x
+of U in Omega has J_x in Bad := {J in Sym : J not locally regular} (L3's Theorem B with Lemma 1'), and
+    Bad  is contained in  B_rest := {grad P = 0} u (A \ A*) u G,
+where A* := accident jets satisfying (A1)-(A4) (locally regular by Proposition C*), G := Z cap Sym minus
+(A u {grad P = 0}), P = p + |B|^2/2. Consequently u is Killing on all of Omega as soon as the points of closure(U1)
+whose jets lie in B_rest (U1 a component of U) are contained in a closed set with empty interior and connected
+complement (L3's Lemmas 2, 3).
+
+Size of B_rest (inside Sym, whose jets on closure(U) are those of ONE symmetric equilibrium and depend only on the
+point of the 2-dimensional orbit space):
+- {grad P = 0}: two conditions (b_t = 0, 2p' + b_psi = 0), codimension 2. Rank 157 there, P holds (L3); local
+  regularity open (multi-dimensional top-block kernel, symbol kernel jumps).
+- A \ A*: A cap Sym is the graph g_2 = g*(rest) (Monte Carlo identity, Section 4), irreducible, and contains the
+  exhibited A*-points, so A \ A* is a proper closed subset: codimension >= 2 in Sym. (A1) and (A4) are open
+  conditions on A; (A2) holds wherever the GS parametrisation has full rank 42 (verified at both accidents).
+- G: no point found (L3: ~600 jets and full scans of one-parameter families over F_31..F_103; P1: ~300 Solov'ev
+  seeds; here: every random axisymmetric and helical jet has rank 163). This is L3's G1, weakened to what is used:
+  G must not contain a hypersurface of Sym.
+- Isodynamic-type points: |B| constant along the line to order 2 or 3 (b_t = b_tt (= b_ttt) = 0) are accident
+  points with the generic structure (A1) (isotype.txt); higher order: in A \ A* at the latest when (A1) fails.
+So, apart from G1, Theorem B' fails to give U = Omega only if the symmetric part has a CURVE in its orbit space (a
+surface of orbits in space) of jets in B_rest: a degenerate ridge of critical points of P, a curve of degenerate
+accidents, or an open set on which |B| is constant along the lines. For a symmetric part whose total pressure has
+only non-degenerate critical orbits and whose jet map meets A \ A* transversally (the generic case) the conclusion
+holds. The last alternative is a genuine exception, not a gap of the method: locally isodynamic regions carry
+non-symmetric deformations (P1 seed B, sheared theta-pinch), see Section 6.
+
+Compared with L3: G2 (conditions (i), (ii) of Proposition C) is replaced by (A1)-(A4) on explicit symmetric jets,
+verified exactly at accidents (two primes) except the identity in (A3) (Monte Carlo); G3 is reduced to
+codimension-2 statements (helical seeds: Section 4; isodynamic-type points: accidents); G1 is needed only in the
+weak form "G has codimension >= 2".
 
 ## 6. Corollary B2 repaired
 

@@ -16,7 +16,22 @@ rng = np.random.default_rng(seed)
 r = lambda: int(rng.integers(1, P))
 n, N = 10, 6
 par = [r(), r(), [r() for _ in range(8)], [r() for _ in range(8)], [r() for _ in range(6)], [r() for _ in range(6)], r()]
-par, msg = find_accident(par)
+if os.environ.get('ISO2'):
+    # isodynamic-type point: b_t = b_tt = 0 at x0 (isotype.py's sequential affine solves) instead of a g_2-accident
+    def solve(par, k, slot):
+        vals = []
+        for v in (0, 1, 2):
+            pp = [list(x) if isinstance(x, list) else x for x in par]; pp[slot[0]][slot[1]] = v
+            vals.append(int(gs_seed(k + 3, *pp)['b'].a[0, k]) % P)
+        a0, a1, a2 = vals
+        assert (a2 - 2 * a1 + a0) % P == 0
+        pp = [list(x) if isinstance(x, list) else x for x in par]
+        pp[slot[0]][slot[1]] = (-a0) * inv_mod((a1 - a0) % P) % P
+        return pp
+    par = solve(solve(par, 1, (2, 1)), 2, (3, 2))
+    msg = 'isodynamic-type point b_t = b_tt = 0'
+else:
+    par, msg = find_accident(par)
 print('p =', P, '|', msg, flush=True)
 J0 = gs_seed(n, *par)
 M0, cols = M_of(J0, N)

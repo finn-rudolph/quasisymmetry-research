@@ -44,3 +44,7 @@ R5 (tangent.py s11, p1): at the accident J0: dim T SymFlat5 = 42 (89 coords, 65 
    equilibria for any pitch c (helical GS: Phi_chichi = -sigma[d_sigma(4 sigma Phi_sigma/|xi|^2) + FF'/|xi|^2 + p'
    - 2cF/|xi|^4], chi = Z - c phi; sign fixed by the equilibrium asserts: kappa = +2 fails, -2 passes, also at
    finite c).  p2 run (tangent_s12_p2.txt) includes pitch.
+R6 (tangent.py, both primes: seed 11 mod 67108859, seed 12 mod 33554393; tangent_s11.txt, tangent_s12_p2.txt):
+   at exact accidents, dim T SymFlat5 = 42 = rank of the explicit parametrisation (31 GS parameters + 13 gauges
+   + scaling + pitch): SymFlat5 is a smooth 42-manifold N near J0 equal to the symmetric 5-jets (A2 holds);
+   rank Lambda = rank Lambda_Q = 1 on T N (A4 holds; A3 holds to first order).
