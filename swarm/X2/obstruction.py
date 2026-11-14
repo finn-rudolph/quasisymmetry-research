@@ -13,6 +13,48 @@ sys.path.insert(0, 'swarm/P1')
 from m12lib import P, S3, build, rank, kernel, rref, jets_from, seed_background, random_background
 
 
+def acceleration_constraint(funcs, meta0, X, m):
+    """Return coefficients of a.zeta for h=S(zeta), using the polynomial homotopy.
+
+    All calculations use the frozen metric in the original adapted coordinates.
+    """
+    E,F,b,W,C=(int(funcs[k].a[0,0,0]) for k in ('E','F','b','W','C'))
+    inv=lambda a:pow(int(a)%P,P-2,P)
+    H=(b+F*F)*inv(E)%P
+    gi=np.array([[E,F,-(W*E+C*F)*inv(b)%P],
+                 [F,H,-(W*F+C*H)*inv(b)%P],
+                 [-(W*E+C*F)*inv(b)%P,-(W*F+C*H)*inv(b)%P,
+                  (1+(W*W*E+2*W*C*F+C*C*H)*inv(b))*inv(b)%P]],dtype=np.int64)
+    acov=np.array([(int(funcs['W'].a[0,0,1])-int(funcs['b'].a[1,0,0])*inv(2))%P,
+                   0,int(funcs['b'].a[0,0,1])*inv(2)%P],dtype=np.int64)
+    a=gi@acov%P
+    aperp2=(int(acov@a)-int(acov[2])**2*inv(b))%P
+    assert acov[2] and aperp2, 'normalization requires longitudinal acceleration and curvature nonzero'
+    n=m+2
+    q=[S3.zero(n) for _ in range(3)]
+    for i in range(3):
+        mo=[0,0,0];mo[i]=1;q[i].a[tuple(mo)]=1
+    vals=[]
+    for col in X.T:
+        u={k:S3.zero(n) for k in ('E','F','L','c')}
+        for val,(key,mo) in zip(col,meta0):u[key].a[mo]=val
+        h=[[S3.zero(n) for _ in range(3)] for _ in range(3)]
+        h[0][0]=(u['E']*(-H*inv(E)%P)+u['F']*(2*F*inv(E)%P)+u['L']*(2*W%P))*inv(b)
+        h[0][1]=h[1][0]=(-u['F']+u['L']*C+u['c']*W)*inv(b)
+        h[1][1]=(u['E']+u['c']*(2*C%P))*inv(b)
+        h[0][2]=h[2][0]=u['L'];h[1][2]=h[2][1]=u['c']
+        hq=[sum((h[i][j]*q[j] for j in range(3)),S3.zero(n)) for i in range(3)]
+        qhq=sum((q[i]*hq[i] for i in range(3)),S3.zero(n))
+        zcov=[hq[i]*inv(m)-qhq.d(i)*inv(2*m*(m+1)) for i in range(3)]
+        for i in range(3):
+            for j in range(3):
+                assert (zcov[i].d(j)+zcov[j].d(i)-h[i][j]).is_zero()
+        aa=sum((zcov[i]*int(a[i]) for i in range(3)),S3.zero(n))
+        assert (aa.d(0).d(0)*E+aa.d(0).d(1)*(2*F%P)+aa.d(1).d(1)*H).is_zero()
+        assert not aa.a[:,:,1:].any()
+        vals.append([int(aa.a[i,m+1-i,0]) for i in range(m+2)])
+    return np.array(vals,dtype=np.int64).T, {'B_dot_a':int(acov[2]),'a_perp_squared':int(aperp2)}
+
 def solve(A, B):
     """Particular solution to A X=B; return None if inconsistent."""
     n = A.shape[1]
@@ -67,6 +109,11 @@ def audit(N, mode):
     R = (M[np.ix_(r2r,c0)] @ X + M[np.ix_(r2r,c1)] @ H1 + M[np.ix_(r2r,c2)] @ H2) % P
     # The freedom in the middle level, followed by a second-order extension.
     K1 = kernel(M[np.ix_(r1,c1)]).T
+    r1s=[i for i in r1 if not isray[i]]
+    r1r=[i for i in r1 if isray[i]]
+    K1curv=kernel(M[np.ix_(r1s,c1)]).T
+    middle_ray_rank=rank(M[np.ix_(r1r,c1)]@K1curv%P)
+    assert middle_ray_rank==2*(N-1)-1
     K2 = solve(M[np.ix_(r2s,c2)], -(M[np.ix_(r2s,c1)] @ K1) % P)
     assert K2 is not None, 'curvature extension of symbol fails'
     O = (M[np.ix_(r2r,c1)] @ K1 + M[np.ix_(r2r,c2)] @ K2) % P
@@ -77,6 +124,9 @@ def audit(N, mode):
     assert not Itop[t >= 2].any()
     assert rank(Itop) == 2*N-1
     out = {'prime':P,'N':N,'background':mode,'Xdim':X.shape[1],
+           'full_rank':rank(M),'full_columns':M.shape[1],
+           'middle_symbol_dim':K1.shape[1],'middle_ray_rank':middle_ray_rank,
+           'top_ray_rank':rank(Itop),
            'top123':[int((deg>N-k).sum())-rank(M[:,deg>N-k]) for k in (1,2,3)],
            'rankR_by_t':{str(k):rank(R[t==k]) for k in sorted(set(t))},
            'rankO_by_t':{str(k):rank(O[t==k]) for k in sorted(set(t))}}
@@ -84,6 +134,36 @@ def audit(N, mode):
         A=O[t>=k]; B=R[t>=k]
         out['t_ge_'+str(k)]={'rankO':rank(A),'rankOR':rank(np.concatenate([A,B],axis=1))}
     out['survivors']=X.shape[1]-(rank(np.concatenate([O[t>=2],R[t>=2]],axis=1))-rank(O[t>=2]))
+    Fmap,nondeg=acceleration_constraint(funcs,[meta[c] for c in c0],X,m)
+    Kstrong=kernel(Fmap).T
+    Rstrong=R@Kstrong%P
+    assert not Rstrong[t>=3].any(), 'strong subspace high residual failed'
+    assert Kstrong.shape[1]==m+3
+    out['nondegeneracy']=nondeg
+    out['strong_dim']=Kstrong.shape[1]
+    out['strong_high_residual_zero']=True
+    out['strong_survivors']=Kstrong.shape[1]-rank(np.concatenate([O[t>=2],Rstrong[t>=2]],axis=1))+rank(O[t>=2])
+    # Identify exactly the leading subspace and its potentials, rather than only count it.
+    Coef=kernel(np.concatenate([O[t>=2],Rstrong[t>=2]],axis=1))[:,O.shape[1]:]
+    Lstrong=((Coef@Kstrong.T)%P@X.T)%P
+    rk,_,rr=rref(Lstrong)
+    Lstrong=rr[:rk]
+    fullcols=np.where(deg>=m)[0]
+    Kfull=kernel(M[:,fullcols])
+    pos={c:i for i,c in enumerate(fullcols)}
+    Lfull=Kfull[:,[pos[c] for c in c0]]
+    assert rank(np.concatenate([Lstrong,Lfull]))==rk==6
+    out['strong_equals_full_leading_space']=True
+    phi=np.zeros((6,m+2),dtype=np.int64)
+    for j,c in enumerate(c0):
+        nm,(ip,js,kt)=meta[c]
+        if nm=='L':phi[:,ip+1]=Lstrong[:,j]*pow(ip+1,P-2,P)%P
+        if nm=='c' and ip==0:phi[:,0]=Lstrong[:,j]*pow(js+1,P-2,P)%P
+    for j,c in enumerate(c0):
+        nm,(ip,js,kt)=meta[c]
+        if nm=='c':assert not ((phi[:,ip]*(js+1)-Lstrong[:,j])%P).any()
+    out['phi_annihilator']=kernel(phi).tolist()
+    assert not kernel(phi)[:,-1].any(), 'relabelling potential psi^(N-1) missing'
     # Is the t^3 coefficient harmonic for a constant binary quadratic operator?
     # Return its annihilator in the order (d_pp,d_ps,d_ss), and compare to the transverse metric.
     if N >= 6:

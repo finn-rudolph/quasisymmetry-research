@@ -10,6 +10,7 @@ x,y,z=s.symbols('x y z');r=(x,y,z)
 A,B,C,c1,c2,d=s.symbols('A B C c1 c2 d', nonzero=True)
 q11,q12,q21,q22,q31,q32,e1,e2,e3=s.symbols('q11 q12 q21 q22 q31 q32 e1 e2 e3')
 chi=s.Function('chi')(x,y);eta=s.Function('eta')(x,y)
+Wlow=s.Matrix([s.Function(nm)(x,y) for nm in ('W1','W2','f1')])
 f=-s.diff(chi,y)/d
 v=s.Matrix([s.diff(chi,y),-s.diff(chi,x),f])
 M=s.Matrix([[A,B,1],[C,-A-d,0],[c1,c2,d]])
@@ -26,7 +27,7 @@ S0=strain(v);g=s.Matrix([s.diff(f,x),s.diff(f,y)])
 sv=S0[:2,:2]
 u=s.Matrix(list(-(sv*s.Matrix([1,0])+d*g)/2)+[-s.diff(f,x)/2])
 V=s.Matrix([f+s.diff(eta,y),-s.diff(eta,x),-(g.dot(b1[:2,0].subs(z,0)))])
-v1=z*z*u+z*V
+v1=z*z*u+z*V+Wlow
 S1=strain(v1);sig0=S0*b0;sig1=S1*b0+S0*b1
 vz2prime=ex(-b1.dot(S1*b0)-b2.dot(S0*b0)-b1.dot(S0*b1)/2)
 vz2=sum(coef(vz2prime,k)*z**(k+1)/(k+1) for k in range(1,5))
@@ -36,6 +37,15 @@ print('max z degree in horizontal second derivative:',max(s.degree(vp2second[i],
 vp2=sum((coef(vp2second,k)*z**(k+2)/((k+1)*(k+2)) for k in range(1,4)),s.zeros(2,1))
 v2=s.Matrix(list(vp2)+[vz2]);S2=strain(v2)
 G=ex(coef(div(v2),3));G4=ex(coef(div(v2),4))
+assert ex(u+s.diff(v,x)/2)==s.zeros(3,1)
+assert ex(coef(v2,4)-s.diff(v,x,2)/8)==s.zeros(3,1)
+L=lap(chi)
+Gcompact=(-(A*x+B*y)*s.diff(L,x,y)-(C*x-(A+d)*y)*s.diff(L,y,2)
+          +A*(s.diff(chi,y,3)-3*s.diff(chi,x,2,y))-2*B*s.diff(chi,x,y,2)
+          +C*(s.diff(chi,x,3)-s.diff(chi,x,y,2))+2*d*s.diff(chi,y,3)
+          +((c1+1+2*e3)/d-2*e1)*s.diff(L,y)+2*e2*s.diff(L,x)-s.diff(lap(eta),y))/6
+assert ex(G-Gcompact)==0
+print('U=-v_x/2; [z^4]v2=v_xx/8; compact G identity: PASS',flush=True)
 print('div z^4 =',s.simplify(G4),flush=True)
 print('G (div z^3) terms =',len(s.Add.make_args(G)),flush=True)
 a0=M*b0;a1=grad(b2)*b0+M*b1
@@ -50,5 +60,6 @@ R4=ex(coef(R,4));R3=ex(coef(R,3))
 print('R4 =',s.simplify(R4),flush=True)
 identity=s.expand(R3+5*s.diff(G,x))
 print('R3 + 5 G_x =',identity,flush=True)
+print('identity includes arbitrary t-independent W1,W2,f1',flush=True)
 assert s.expand(G4)==0 and s.expand(R4)==0 and identity==0
 print('seconds',time.time()-start,flush=True)

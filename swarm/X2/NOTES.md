@@ -1,6 +1,6 @@
 # X2 NOTES: general Theorem C / depth-three extension
 
-STATUS (2026-11-14 18:50): active; exact symbolic identity found for a codimension-two leading subspace. Completing the geometric lifting argument and seed certificate before claiming D3.
+STATUS (2026-11-14 18:58): D3 proof written in `theorem.md`; exact symbolic identities verified, first full prime passed. Final second-prime verification and proof audit in progress; no result.md yet.
 
 ## Scope and established input
 - Write only in `swarm/X2/`; all Python and git/bulletin operations through `swarm/sw`.
@@ -32,3 +32,11 @@ Next: repeat harmonicity and cancellation at a second prime and nonsymmetric jet
 - `symbolic_high.py` uses B0=e_z, a0=(1,0,d), arbitrary trace-free first jet M and arbitrary relevant second jet Q, f=-chi_y/d. The first correction is zeta1=z^2 U+z V+W, U from M12 5b, V_perp=(f,0)+rot eta. The next correction is obtained by integrating the exact allowedness equations. Computed identically over Q(M,Q): div(zeta2) at z^4=0, Ray residual R4=0, and R3=-5*d_x G, where G=[z^3]div(zeta2). Thus a divergence-free curvature lift has R3=R4=0 on X0. `runs/symbolic_high.txt`.
 - Candidate proof count: residuals now lie only in t^2 times binary degree m-1 polynomials (dimension m), modulo t-affine terms. Middle symbol freedom has a 3-dimensional obstruction image in this space. Therefore >=(m+3)-(m-3)=6 leading elements extend.
 - Still checking: coordinate/truncation invariance; complete curvature-lift lemma; that ignored lower-z integration terms cannot alter R3; middle-symbol residual support <=t^2; nondegeneracy and over-Q certificate at seeds. No D3 claim until these are written and checked.
+
+## Round 3: full proof and seed audit
+- `theorem.md` supplies an invariant description of M_N, a curvature-lift lemma (previous Ray equation is exactly partial_z^2 of the next divergence defect), the X0 first extension, the explicit cubic-cancellation recurrence and compact G formula, and the dimension bound 36.
+- Count improved: no separate rank-3 middle-image theorem is needed. Pair space has dimension >=10+16=26; residual quotient has dimension <=7; top full symbol has dimension >=17. Hence top-three kernel >=26-7+17=36.
+- Arbitrary lower-z W1,W2,f1 included in `symbolic_high.py`; still R4=0, R3=-5G_x. Additional compact identities added for the final rerun: U=-zeta0_x/2, [z^4]zeta2=zeta0_xx/8, explicit G.
+- `runs/certify_p33554393.txt`: ALL CHECKS PASSED at seeds A,C,D and nonsymmetric solution jet rng(5). Full ranks 507 (seeds), 512 (truncated jet); top kernels 17,30,36; affine Ray ranks 15,17; X0 dimension 10 and exactly six survivors; these span precisely the full depth-three leading space. Nondegeneracy checked. Potential annihilators printed and contain relabelling potential psi^8.
+- The general theorem uses N=9: a safe hypothesis is adapted **11-jet / C^12**, not the Boozer theorem's 9-jet / C^10. The over-Q argument uses the structural 36 bound plus seven relabellings to prove full kernel >=43, then the modular rank gives <=43.
+- Current running process: `certify.py`, p=67108859, output `runs/certify_p67108859.txt`. Poll to completion. Then rerun final symbolic assertions, audit proof/certificate details, sync the proved statement, write result.md and stop.

@@ -3,4 +3,5 @@ div z^4 = 0
 G (div z^3) terms = 28
 R4 = 0
 R3 + 5 G_x = 0
-seconds 2.879655361175537
+identity includes arbitrary t-independent W1,W2,f1
+seconds 2.848771095275879
