@@ -1,6 +1,6 @@
 # M13 notes (QA / QH Boozer-breaking floor against the radius rho_max; continues M5)
 
-Status 11-14 15:00: chain3.sh running (W075 to stall, K=400 at .075 and .15, then rho_max .0375). M5's QH H1 ends ~15:55: validate it then.
+Status 11-14 18:15: W0375 (rho_max .0375) running (last step of chain5.sh); QH H1 validation running. Floors .3/.15/.075 done.
 
 ## SUMMARY (read first; numerical, float64, CLAIM level)
 (nothing yet)
@@ -67,6 +67,32 @@ content gives a much steeper law (p ~ 6-10 as seen outside), an optimiser/repres
   rate collapsed, M5 log); W15b/W075 sit at ratio .73 but still creep 0.4-1%/step; a 20% lower true stall at
   .075 would move k(.15->.075) from 3.5 to 3.8. Hence chain3.sh: same K=400 continuation at .075 and .15 as M5
   did at .3 (2.47e-7 -> 2.37e-7), then rho_max = .0375 (K 200, NSTEP 512) from the W075 end.
+
+- (pause of all lanes ~15:10-18:05; chain5.sh kept running.)
+- W075 final (K 200): stalled at it 26 (< 0.9% over 4 its): total 1.262e-9, per line 4.1/2.8/3.6/5.1/4.5/8.7e-10,
+  lin floor 1.11e-9 (.88 x). Field W075_end.npz. So W075 fell another 22% after it 4: stall levels need long runs.
+- W075K4 (K=400 continuation from W075_end, NSTEP 256): 1.262e-9 -> 1.121e-9 in 9 its (-11%), stalled (< .9% over 3
+  its); its linear floor 2.6e-10 (K 400 adds linear directions, curvature blocks them, exactly as M5 at .3: -4%).
+- C15 CLEAN start (Neumann field, lines .025..15, K 200, NSTEP 192, 80 its): 1.5e-4 -> 1.82e-6 in ONE step, then a
+  slow descent 5.4e-7 (it 10), 4.3e-7 (20), 3.6e-7 (44), 2.89e-7 (79), ~0.5%/step, lin-floor ratio .07-.08 (active
+  descent, not a stall), field change only 0.35% (the warm family sits at 1.05%). Not converged: the clean path
+  crawls along the same kind of ill-conditioned valley as M5's A/B series; it says nothing yet about another basin.
+- W0375 (warm from W075_end, lines .00625..0375, K 200, NSTEP 512): 1.38e-9 -> 1.42e-10 (it 1) -> 1.343e-10 (it 6),
+  ~0.7%/step, lin floor 9.8e-11 (.73 x); running (chain5 last step, max 40 its).
+- Floors so far (K 200; total over the 6 lines): .3 2.47e-7 | .15 1.854e-8 (stopped at .4%/step) | .075 1.262e-9 |
+  .0375 <= 1.34e-10 (running). Local exponents 3.74 | 3.88 | <= 3.23 (prelim.); overall .3 -> .0375: 3.62.
+  Two-term fit A rho^3 + B rho^4 through .075/.15: A 4.9e-7, B 3.3e-5, predicts .0375: 9.2e-11 (pure rho^4: 7.9e-11),
+  .3: 2.8e-7 (obs 2.47e-7). W0375's stall value decides between them (needs NSTEP >= 768 validation, RK4 err ~6e-12).
+- W075 validation (spec3, it-7 field, NSTEP 512, 40 transits, 11 independent lines; spec_W075.jsonl): rms 5.9e-10..
+  8.9e-10 inside, 1.42e-9 at .075; outside 4.1e-9 (.0875), 9.2e-9 (.1), 2.9e-8 (.125), 7.1e-8 (.15) (local powers
+  6.9, 6.0, 5.2, 4.8). Content: inner m=0 ((0,1)), middle m=1,2 ((1,-2),(2,+-2)), EDGE m=4 ((4,4),(4,2),(4,1)).
+  The same m=4 modes (4,4),(4,2) sit at the edge of all three optima (B2 .275, W15b .1375-.15, W075 .069-.075);
+  m=3 never appears among the top modes. m=4 starts at order rho^4 (cannot be compensated by lower orders): the
+  residual looks like a FOURTH-order near-axis obstruction (as M3/M10 found for order 4, third order solvable), with
+  lower orders (m=0,1,2) spent on compensation inside.
+- QH: M5's H1 finished 40 its at 16:06: total 3.17e-5 (start ~8e-4), per line 4.4e-6 (.05) .. 2.3e-5 (.5), field
+  change 2.7%, lin-floor ratio .46, still ~1%/step: no floor reached. Copied to QH_H1_end.npz; validation running
+  (spec_QH_H1.txt, independent lines .025..55, nhel 1, M=N=8).
 
 ## Plan
 1. Warm start from B2_end with lines at rho_max = .15 (.025,...,.15): does F drop by 8 (k=3), 16 (k=4) or more?
