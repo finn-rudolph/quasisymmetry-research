@@ -27,3 +27,12 @@ R2 (topfree.py, mod 101): A is NOT a hypersurface without flatness: random s-ind
 - symflat3.py: fibre of SymFlat3 over a GS 2-jet; are accidents codim 1 there too?  GS directions in the fibre?
 - dual-number GS seed: T Sym5 vs T SymFlat5 at an accident; Lambda on T Sym (beta) at 2 primes.
 - G3 helical; Cor B2 repair; Lemma 1 without CK; theorem.md.
+R3 (tangent.py seed 11, p = 67108859; output tangent_s11.txt): exact accident J0 (GS jet, g_2 = t*, minor of degree
+   1): rank M_6 = 162, ker M_6 = S_6 + a with a of lowest degree 5 (A1 holds).  First-order obstruction on ALL of
+   T Sym (31 GS parameters by dual numbers + 13 gauge directions alpha(psi), beta(psi)): rank Lambda (mod im M0) = 1
+   and rank Lambda_Q (mod im Q0) = 1 (A4 holds; consistent with A cap Sym a hypersurface).  Lambda != 0 exactly along
+   the parameters that reach the 3-jet (R0, f0, f1-f3, g0-g2, p0, p1, q0, q1, beta0).
+R4 (isotype.py, p = 67108859, 2 random GS families; isotype.txt): |B| constant along the line to order k at x0
+   (b_t = ... = d_t^k b = 0): k = 1 (turning point): rank 163; k = 2, 3: rank 162 with ONE extra kernel vector of
+   lowest degree 5 (top block): these points are ACCIDENTS (A contains {b_t = b_tt = 0}), P holds.  So G3's
+   'isodynamic-type points' up to order 3 are accident points, not a new class.

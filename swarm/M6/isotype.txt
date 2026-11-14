@@ -1,0 +1,8 @@
+seed 0 k=0 (b_t..d_t^k b = 0): rank M_6 163, kernel 5, proj on deg<=K: [0, 0, 0, 0, 0, 0, 5], P holds: True, 2p'+b_psi != 0: True
+seed 0 k=1 (b_t..d_t^k b = 0): rank M_6 163, kernel 5, proj on deg<=K: [0, 0, 0, 0, 0, 0, 5], P holds: True, 2p'+b_psi != 0: True
+seed 0 k=2 (b_t..d_t^k b = 0): rank M_6 162, kernel 6, proj on deg<=K: [0, 0, 0, 0, 0, 1, 6], P holds: True, 2p'+b_psi != 0: True
+seed 0 k=3 (b_t..d_t^k b = 0): rank M_6 162, kernel 6, proj on deg<=K: [0, 0, 0, 0, 0, 1, 6], P holds: True, 2p'+b_psi != 0: True
+seed 1 k=0 (b_t..d_t^k b = 0): rank M_6 163, kernel 5, proj on deg<=K: [0, 0, 0, 0, 0, 0, 5], P holds: True, 2p'+b_psi != 0: True
+seed 1 k=1 (b_t..d_t^k b = 0): rank M_6 163, kernel 5, proj on deg<=K: [0, 0, 0, 0, 0, 0, 5], P holds: True, 2p'+b_psi != 0: True
+seed 1 k=2 (b_t..d_t^k b = 0): rank M_6 162, kernel 6, proj on deg<=K: [0, 0, 0, 0, 0, 1, 6], P holds: True, 2p'+b_psi != 0: True
+seed 1 k=3 (b_t..d_t^k b = 0): rank M_6 162, kernel 6, proj on deg<=K: [0, 0, 0, 0, 0, 1, 6], P holds: True, 2p'+b_psi != 0: True
