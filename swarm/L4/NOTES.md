@@ -1,6 +1,6 @@
 # L4 NOTES (lead 4: a vacuum theorem from the surface-free test)
 
-Status: round 1 done (Lemma 1). Next: per-mode linearised rigidity at axisymmetric vacuum seeds, exact mod p.
+Status: round 2 done (per-mode linear rigidity at axisymmetric seeds, exact mod p). Next: 3D formal count at a point.
 
 ## Results
 1. **Lemma 1** (proved, exact check) `lemma1_test_structure.md`, `check_identity.py`:
@@ -8,6 +8,17 @@ Status: round 1 done (Lemma 1). Next: per-mode linearised rigidity at axisymmetr
    on such a set (with G != 0) is EQUIVALENT to local weak QS (u = lambda grad F x grad G, lambda from a
    compatible pair of first-order equations). So the local vacuum problem is exactly {Laplace chi = 0, T(chi) = 0};
    "higher determinants" (brief step 2) add nothing. Degenerate stratum dF^dG = 0, G != 0 not covered.
+
+2. **Per-mode linear rigidity at axisymmetric vacuum seeds** (CLAIM, exact mod p=67108837, 5 seeds incl. a=0):
+   `mode2d.py` (kernel of the 2D system for one lam), `special_lambda.py` (gcd of maximal minors as polynomials in
+   lam, by interpolation), output `special_lambda.txt`. For EVERY complex lam (toroidal 'mode number', also
+   non-integer) other than 0, +-i the per-mode system has no non-zero formal solution at the base point; at
+   lam = +-i exactly 2 (the rigid motions: translations x,y, rotations about x,y). Stable for M = 8, 12, 16.
+   Finite type: 2-jet determines the solution ({F,G} != 0, B_p != 0 at the base point), so 'formal = local' and
+   by analyticity the mode function vanishes on the whole cross-section. => On any axisymmetric domain (torus,
+   shell, neighbourhood of one circle) a single-valued first-order deformation passing the test is axisymmetric
+   + rigid motion. Answers brief step 1: the ORCH 'nearly null pair' (seed axisymmetric to 1e-7 only) is not a
+   genuine deformation at an exact seed. Limits: specific rational seeds (5), not yet symbolic in the seed jet.
 
 ## Ideas / reasoning recorded
 - At an axisymmetric seed chi0 = a*phi + f(R,z), perturbation e^{lam phi} k(R,z): dT = -(lam/R) E_lam k with
