@@ -76,6 +76,9 @@ exact projected gradient, h = 2e-3): the Hessian has a negative eigenvalue (-2.8
 Gauss-Newton part 2e-12 .. 2.1e-7), steps of .03, .06, .12 are taken with ratio actual/predicted 1.00, 1.08, .97, then .17
 at .12: obj 6.41e-5 -> 5.14e-5 in 4 steps. So the endpoint of the Gauss-Newton runs is a saddle-type region of a curved
 valley, not a minimum. (runs/nt_b1.txt; the run continues to 12 steps.)
+Degeneration check (`radius.py`, growth rate (c_10/c_4)^(1/6) of the max coefficients in rho = 1 units, ~ 1/radius of
+convergence of the jet): b1 4.91 (start) -> 4.82 -> 4.78 -> 4.73 (Newton) while obj falls 11-fold: on b1 the decrease is
+NOT a degeneration of the jet. A: 4.54 -> 8.19 and M2: 1.95 -> 4.11, i.e. there the radius shrinks along the valley.
 
 ## 4. What this means
 - M9's statement "the best linear step removes <= 29% of the residual" is correct at M2's and b1's original points but is
@@ -85,6 +88,8 @@ valley, not a minimum. (runs/nt_b1.txt; the run continues to 12 steps.)
   the symmetric locus. The search neither found such a point nor excluded one: the valleys are long and curved, and the
   linear models at the points reached still point to much lower values.
 - Status of "class (b) ends at X-degree 11": open (numerical evidence weaker than M9's local CLAIM suggested).
+- On b1 the residual falls by an order of magnitude at a fixed radius of convergence (~.2): the stage-11 residual is
+  not bounded below by anything visible near the branches' starting points.
 - Next steps: an optimiser that follows curved valleys at reasonable cost (exact second derivatives by AD instead of
   finite differences; the Newton model holds to steps ~.1 at 4 min per step here); a scale-free measure of how the jets
   degenerate along the valleys (high-order coefficients grow, A: degree-11 coefficients 110 in rho = .3 units, so the

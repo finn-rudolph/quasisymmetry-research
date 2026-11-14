@@ -99,6 +99,10 @@ R7 (newton.py on b1 from the b1h point; runs/nt_b1.txt): Hessian of obj^2/2 on t
   of a curved valley, not a minimum. Also anal.py at A's endpoint: obj 1.01e-4, GN floor 9.7e-6, C0 = .232 (drifting
   down), family again a graph over 2-jets (2-jet projection rank 8, smallest sv 9e-4).
 
+R8 (radius.py, growth rate (c10/c4)^(1/6) of max coefficients, rho = 1 units): b1 4.91 -> 4.82 -> 4.78 -> 4.73 along
+  start, b1f, b1h, Newton (obj 5.8e-4 -> 5.1e-5): no degeneration on b1. A 4.54 -> 8.19, M2 1.95 -> 4.11 (radius
+  shrinks along those valleys).
+
 ## Dead ends
 - PSB quasi-Newton correction of the Gauss-Newton Hessian (cgn2.py qn=1 before 18:40): secant pairs from tiny steps and
   noisy projected gradients made S indefinite and huge, the trust region collapsed (b1f, Bf "stalls"). Use qn=0.
