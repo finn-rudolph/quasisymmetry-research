@@ -1,8 +1,9 @@
 # M3 notes: the near-axis obstruction as a quadratic form in the non-circularity
 
-Status (11-14 09:45): P2's 4th-order floor = 2nd-order obstruction at a bifurcation seed (validated). Third order
-(P_4): the quadratic form has regular zeros (found). Fourth order (P_5): descents along B_2 reach |o| -> 0 only at
-the singular boundary (2 seeds). Running: P_6 bifurcation seed (`bif_N6_n2_b.pkl`), then Q_6 and its rank.
+Status (11-14 09:55): P2's 4th-order floor = 2nd-order obstruction at a bifurcation seed (validated). Third order
+(P_4): the quadratic form has regular zeros (found). Fourth order (P_5): descents along B_2 reach |o| -> 0 only
+toward etabar, iota0, p'(0) -> 0 (2 seeds). Fifth order (P_6): no regular bifurcation seed; slope -> 0 only on the
+same degenerate path (2 starts). Next: P_5 slope test from P2's generic seed; final write-up.
 
 ## Plan (from MISSION.md, refined)
 1. Analyse P2's fourth-order family (sol_f_N5_nf4{_f05,,_f2}.pkl, nfp 2, axis mode cos(2 phi) frozen at eps):
@@ -70,7 +71,14 @@ the singular boundary (2 seeds). Running: P_6 bifurcation seed (`bif_N6_n2_b.pkl
   after 80 its, base moved (iota0 .211 -> .275), NOT converged; continuation crawled (.067 -> .063 in 20 its,
   mu = 1e-7 every step: curved valley), stopped. Replaced by `slopemin.py` (variable projection: slope
   s_n(z0) = min_v |J_n(z0) v| minimised over A_N kept exact; reproduces s = 1.5e-13 at the P_5 seed a).
-  Running at N = 6, p'(0) free: `slo_N6_n2_b.txt`.
+  P_6 results (p'(0) free, dim A_6 = 32 = P2's 31 + 1):
+  * from the bordered point (`slo_N6_n2_b.txt`): slope .40 -> .22 -> .12 -> .046 -> .012 -> 2.4e-3 while iota0
+    .20 -> .036, etabar -.66 -> -.35, p'(0) .12 -> .018, I2 .28 -> .147, |v| 48 -> 2900; iota0 ~ etabar^2 (sigma
+    equation at fixed I2), p'(0) ~ iota0/2, slope ~ iota0^2.4, |v| ~ iota0^-2. Same path as the P_5 Q-descents R9/R12.
+  * from P2's generic seed `swarm/P2/axi_N6.pkl` (`slo_N6_n2_g.txt`): slope .58 -> .29 -> .20 -> ... -> .021, stuck at
+    iota0 = I2 = p'(0) = 0, etabar -.079 (vacuum-like degenerate base, dim T jumps 32 -> 46).
+  => NO regular P_6 bifurcation seed at mode 2 found: at fifth order the axis is linearly rigid (floor O(eps)) at
+  every regular base reached; the slope shrinks only toward etabar, iota0, p'(0) -> 0.
 
 ## Dead ends
 (none yet)
