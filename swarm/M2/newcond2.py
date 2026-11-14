@@ -11,9 +11,10 @@ sfix, free = 'sfix' in sys.argv, 'free' in sys.argv
 es = next((float(a[3:]) for a in sys.argv if a.startswith('es=')), None)
 So = make_chart(N0, gauge=g, free=free, sfix=sfix, es=es)
 z = np.load(f)
-c0 = stage_conditions(So, z, K0)
+noid = "noid" in sys.argv
+c0 = stage_conditions(So, z, K0, noid=noid)
 S1 = make_chart(N1, gauge=g, free=free, sfix=sfix, es=es)
-c1 = stage_conditions(S1, transfer(So, z, S1), K0)
+c1 = stage_conditions(S1, transfer(So, z, S1), K0, noid=noid)
 T = c0['T']                                       # T Z_K0 (same low layout in both charts)
 A0 = c0['Jr'] @ T
 u, s, vt = np.linalg.svd(A0, full_matrices=True)

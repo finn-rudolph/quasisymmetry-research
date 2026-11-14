@@ -1,6 +1,8 @@
 # M2 NOTES: the chart (p, b = B^2, e = |grad p|^2) at X-degree 8 and 9
 
-STATUS (14 Nov 10:15): e-chart N=9 EXISTS (R9, 43-digit check). Earlier (10:00): e-chart (L5's slice) N=8 solved, 46-digit check; s-gauge N=8, N=9 solved, N=9 checked to
+STATUS (14 Nov 10:25): s-gauge N=10 EXISTS (R13); at it the N=11 conditions are overdetermined (22 on a 6-dim
+manifold, full-rank differential, residual 0.033); symmetric calibration (R14) shows the same conditions vanish
+with degenerate differential on the symmetric locus. e-chart N=9 EXISTS (R9). Earlier (10:00): e-chart (L5's slice) N=8 solved, 46-digit check; s-gauge N=8, N=9 solved, N=9 checked to
 46 digits; s2e.py maps s-gauge N=9 -> e-chart N=8 (|F| 6.5e-12, other slice); chi principal part = d_u d_B rho
 (R6); counts predict death at s-gauge degree 11. e-chart N=9 homotopy from pol_e8_N8 crawled to tau=0.998 with
 |w| ~ (1-tau)^-0.2 (6e3) and was stopped; s-gauge N=10 homotopy running (hom_hs10.txt) -> e-chart N=9 via s2e.
@@ -78,6 +80,29 @@ R10 (counts, e-chart, L5 slice, at pol_e8_N8): K0=5 (dimT 65): N=6..10: 23, 31, 
 R11 (N=10 is far): at the s-gauge N=9 point the 12 new N=10 conditions on T pi_5(Z_9) (dim 18) have residual 0.07 and
   singular values 2.5e-2 .. 2e-3 (12th), then a spurious tail; Newton step ~36. Homotopies at N=10 failed in the
   corrector (|r_H| stalls at 1e-4..1e-6 even for tau = 0.02).
+
+R12 (better solver): Elim(noid=True) / closure_drop() drop the R3pb rows at monomials with third exponent >= 1,
+  which the closure identity makes redundant (count C(N,3) = #identities): the reduced system has no syzygies
+  (rank = #equations, e.g. 816/816 at s-gauge N=10). fullhom.py = homotopy F(y) = (1-tau) F(y0) on the reduced system
+  with exact Jacobian and min-norm Gauss-Newton corrector: robust where hom_run (VarPro + Kaufman Jacobian) failed.
+  The Kaufman Jacobian is unreliable when |r_H| is not << s_min(M) (M ill-conditioned, s_min 1e-5..1e-7).
+
+R13 (s-gauge N=10 EXISTS; numerical + mpmath): fullhom.py 10 from pol_s9_N9 (lsq0=5) reaches tau=1 in 580 s
+  (fh_fs10.txt): |F| 5.7e-10, rank 816/816 (identity-free), s_min 2.5e-9 (very ill-conditioned), coefficients
+  4.4, 2.6, 3.1, 9.5, 20, 48, 110, 310, 880, 520 by degree (fh_fs10_N10.npy). mpmath (60 digits, rank 816):
+  |F| 4.8e-10 -> 1.3e-12 -> 1.6e-14 -> 6.5e-16 -> 3.8e-17 -> 1.5e-18 -> 8.8e-20 -> 3.3e-21, steps decreasing by ~0.05
+  per iteration, total displacement 1.3e-5: an exact solution of the truncated N=10 system lies within ~1.3e-5.
+  Its e-chart image (s2e) is an e-chart N=9 jet (|F| 2.3e-10) whose 5-jet does NOT satisfy the e-chart N=10
+  conditions (|r_H| 3.8e-3; count 62 there).
+  At this point: N=10 conditions on the 6-jet = 46, independent (gap 3.1e-7 | 1.3e-11) -> pi_6(Z_10) is a 6-dim
+  manifold here (= expected dim). N=11: 68 conditions (rank M lower than at the N=8 point: 68 vs 65), i.e. 22 NEW
+  ones on the 6-dim T pi_6(Z_10), differential of full rank 6 (sv 1.9e-3 .. 8.9e-5), residual 0.033.
+R14 (calibration on the symmetric locus): symcal.py builds s-gauge jets with d_s G_ij = 0 (Killing u) by LM, N=7,8,9
+  (|F| 3e-13, max|e_s| 3e-14; N=10 out of memory in jacfwd). At sym_N9: the N=9 conditions on the 6-jet (count 35)
+  are DEPENDENT (singular values ~1e-13 already below the count); N=10 (count 51) and N=11 (count 74) conditions
+  vanish (|r_H| 1e-12, 3e-12) with differentials ~1e-12 on T pi(Z_9): massive degeneracy, as it must be. At the
+  non-symmetric points the same conditions are independent (clean gaps) through N=10, and at N=11 not satisfiable
+  near the N=10 point (R13). The counting method detects the special locus where it exists.
 
 ## Dead ends
 - e-chart N=9 homotopy from pol_e8_N8 (L5 slice): tau -> 0.998 with |w| growing ~ (1-tau)^-0.2 (6e3); stopped

@@ -35,16 +35,29 @@ def eq_levels(S):
     return np.concatenate(lv)
 
 
-class Elim:
-    """Split of the stage-N chart system at level K0 (low: <= K0, high: > K0)."""
+def closure_drop(S):
+    """Indices (in S.residual order) of the R3pb coefficients at monomials with third exponent >= 1: by the closure
+    identity d_3 R3pb - d_b R3p3 + d_p R3b3 = (multiples of R3b3 and derivatives of R1) they follow from the other
+    equations, degree by degree.  Dropping them removes all closure syzygies."""
+    nb = 2 if S.use_R2 else 1
+    m = S.A.monos[:S.n2]
+    return nb * S.n1 + np.where(m[:, 2] >= 1)[0]
 
-    def __init__(self, S, K0):
+
+class Elim:
+    """Split of the stage-N chart system at level K0 (low: <= K0, high: > K0).  noid=True drops the equations that
+    the closure identity makes redundant (closure_drop), so that the left kernel of M holds only genuine conditions."""
+
+    def __init__(self, S, K0, noid=False):
         self.S, self.K0 = S, K0
         self.lv = eq_levels(S)
+        keep = np.ones(len(self.lv), bool)
+        if noid:
+            keep[closure_drop(S)] = False
         self.iL = np.where(S.degy <= K0)[0]
         self.iH = np.where(S.degy > K0)[0]
-        self.eL = np.where(self.lv <= K0)[0]
-        self.eH = np.where(self.lv > K0)[0]
+        self.eL = np.where((self.lv <= K0) & keep)[0]
+        self.eH = np.where((self.lv > K0) & keep)[0]
         self.nL, self.nH = len(self.iL), len(self.iH)
         ny = S.ny
         iL, iH = jnp.asarray(self.iL), jnp.asarray(self.iH)
@@ -186,9 +199,9 @@ def transfer(So, z, S):
     return y
 
 
-def stage_conditions(S, y, K0, tol_rank=1e-10):
+def stage_conditions(S, y, K0, tol_rank=1e-10, noid=False):
     """Conditions of stage S.N on the K0-jet of y: counts, residual, Jacobian rank on T Z_K0."""
-    E = Elim(S, K0)
+    E = Elim(S, K0, noid=noid)
     yL, _ = E.split(y)
     M, h = E.Mh(yL)
     U, sv, Vt = np.linalg.svd(M, full_matrices=False)
@@ -203,7 +216,7 @@ def stage_conditions(S, y, K0, tol_rank=1e-10):
     rl = int(np.sum(s2 > 1e-10 * s2[0]))
     T = v2[rl:].T
     s3 = np.linalg.svd(Jr @ T, compute_uv=False) if T.shape[1] else np.zeros(0)
-    nid = sum(int(np.sum(S.A.deg == k)) for k in range(max(K0 - 2, 0), S.N - 2))
+    nid = 0 if noid else sum(int(np.sum(S.A.deg == k)) for k in range(max(K0 - 2, 0), S.N - 2))
     return dict(rankM=r, eqH=M.shape[0], nid=nid, genuine=M.shape[0] - r - nid, dimT=T.shape[1], rH=np.linalg.norm(rH),
                 svJ=s3, svM=sv, r=r, FL=np.linalg.norm(np.asarray(E.FL(jnp.asarray(yL)))), E=E, w=w, T=T, Jr=Jr)
 
