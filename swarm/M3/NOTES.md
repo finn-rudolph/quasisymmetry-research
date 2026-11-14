@@ -45,6 +45,17 @@ Next: is the rank deficiency structural (identity), and P_6 (count says o != 0 o
   8.4e-4, 1.5e-4, 8.7e-5, then 1e-13. o itself lies in range(D o) up to 5e-6; the min-norm linear step to o = 0 has
   size 640 (far outside the linear regime).
 
+- R8 (`locrank.py ... 1`, p'(0) free): dim T = 22, D o|_T has FULL rank 8 (s.v. .12 ... 9.8e-5, 5.7e-6, then
+  1e-13); the linear model reaches o = 0 only with a step of size 640. So the rank 7 of R7 came from freezing p'(0).
+- R9 (`lsred.py ... 1`, p'(0) free, `lsr_N5_n2_pp.txt`): Q .096 -> .034 -> .010 -> .0032 -> .0013 -> 8.1e-4 while
+  iota0 .216 -> .045, p'(0) .143 -> .024, |v| 39 -> 524, and dim T jumps 22 -> 23 at it 9 (an extra kernel direction
+  of J_2 appears: the bifurcation becomes degenerate). Both descents (p'(0) frozen / free) approach |o| = 0 only at
+  the singular boundary of B_2 (data -> infinity or iota0, p'(0) -> 0 with a degenerate kernel). No interior zero.
+- R10 (`direct.py`): P2's residual (nf = 4, its own grid) at z0 + eps V + eps^2 Z2: |R|/eps^2 = 2.19, .239, .116,
+  .0981, .0958, .0958 at eps = 1e-3, 1e-4, 3e-5, 1e-5, 3e-6, 1e-6 -> Q = .0956 (validated). The bare series has a
+  cubic term ~2200 eps^3 (|v|^3 large), so its eps^2 regime is eps < 1e-5; P2's finite-eps optimum (which includes
+  all higher corrections) gives .099-.102: consistent, not a proof that P2's points lie on this branch.
+
 ## Dead ends
 (none yet)
 

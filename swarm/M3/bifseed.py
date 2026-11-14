@@ -6,7 +6,7 @@ import sys, pickle, numpy as np, jax, jax.numpy as jnp
 from naetools import load_axi, Modes, lm
 fn, N, n, maxit, out = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4]), sys.argv[5]
 raw = pickle.load(open(fn, 'rb'))
-vraw = raw.get('v') if 'z0' in raw else None
+vraw = raw.get('v') if ('z0' in raw and raw.get('N') == N) else None
 if 'z0' in raw: raw = raw['z0']
 pa, p0 = load_axi(raw, N)
 za = pa.pack(p0); na = len(za)
