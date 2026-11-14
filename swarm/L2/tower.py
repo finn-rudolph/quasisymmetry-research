@@ -282,7 +282,21 @@ def solve(tw, x0, max_nfev=200, verbose=0, mask=None):
         sol.x = np.asarray(full(jnp.array(sol.x)))
         return sol
     f = jax.jit(tw.residual)
-    J = jax.jit(jax.jacfwd(tw.residual))
+    CH = int(os.environ.get('L2_CHUNK', '0'))
+    if CH > 0:
+        @jax.jit
+        def jchunk(x, V):
+            _, fj = jax.linearize(tw.residual, x)
+            return jax.vmap(fj)(V)
+        def J(x):
+            x = jnp.array(x); cols = []
+            for i0 in range(0, tw.nx, CH):
+                i1 = min(tw.nx, i0 + CH)
+                V = jnp.zeros((CH, tw.nx)).at[jnp.arange(i1 - i0), jnp.arange(i0, i1)].set(1.0)
+                cols.append(np.asarray(jchunk(x, V))[:i1 - i0].T)
+            return np.concatenate(cols, axis=1)
+    else:
+        J = jax.jit(jax.jacfwd(tw.residual))
     m = int(f(jnp.array(x0)).shape[0]); pad = max(0, tw.nx - m)
     fp = lambda x: np.concatenate([np.asarray(f(x)), np.zeros(pad)])
     Jp = lambda x: np.concatenate([np.asarray(J(x)), np.zeros((pad, tw.nx))])

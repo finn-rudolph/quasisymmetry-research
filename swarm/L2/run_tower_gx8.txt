@@ -1,0 +1,43 @@
+sanity Phi_2: |top harmonic| = 1.53e-16, |lower| = 3.29e+00
+sanity Phi_3: |top harmonic| = 1.62e-15, |lower| = 1.01e+01
+sanity Phi_4: |top harmonic| = 9.37e-15, |lower| = 2.60e+01
+sanity Phi_5: |top harmonic| = 1.95e-14, |lower| = 4.41e+01
+guess info {'beta': 0.8233170056338811, 'sigma_min': 0.6328667078685047, 'sigma_max': 2.317641586275452, 'kap_min': -1.7751479290693055, 'kap_max': 1.5089163238383985}
+   N=1 after 66 evals: |r| = 1.776e-13, phi = 1.23e-16
+N=1 nf=8 nx=153 nres=153: |r| 4.44e+00 -> 1.776e-13 (66 evals, 2s, status 3); groups > 1e-10: {}
+   N=2 after 72 evals: |r| = 4.482e-14, phi = 1.50e-15
+N=2 nf=8 nx=307 nres=322: |r| 2.86e+01 -> 4.482e-14 (72 evals, 9s, status 3); groups > 1e-10: {}
+   N=3 after 132 evals: |r| = 1.671e-13, phi = 1.05e-14
+N=3 nf=8 nx=511 nres=588: |r| 4.74e+01 -> 1.671e-13 (132 evals, 66s, status 3); groups > 1e-10: {}
+Traceback (most recent call last):
+  File "/home/d92/Code/mhd/swarm/L2/run_tower.py", line 61, in <module>
+    sol = solve(tw, xs, max_nfev=min(300, budget - used), mask=sym_mask(tw) if SYM else None)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/swarm/L2/tower.py", line 289, in solve
+    sol = least_squares(fp, x0, jac=Jp,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/.venv/lib/python3.12/site-packages/scipy/_lib/_util.py", line 662, in inner
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/.venv/lib/python3.12/site-packages/scipy/optimize/_lsq/least_squares.py", line 926, in least_squares
+    vector_fun = VectorFunction(
+                 ^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/.venv/lib/python3.12/site-packages/scipy/optimize/_differentiable_functions.py", line 621, in __init__
+    self.J = jac(xp_copy(self.x))
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/.venv/lib/python3.12/site-packages/scipy/optimize/_lsq/least_squares.py", line 263, in __call__
+    return self.f(x, *self.args, **self.kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/swarm/L2/tower.py", line 288, in <lambda>
+    Jp = lambda x: np.concatenate([np.asarray(J(x)), np.zeros((pad, tw.nx))])
+                                   ^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/.venv/lib/python3.12/site-packages/jax/_src/array.py", line 448, in __array__
+    return np.asarray(self._value, dtype=dtype, **kwds)  # pyrefly: ignore[no-matching-overload]
+                      ^^^^^^^^^^^
+  File "/home/d92/Code/mhd/.venv/lib/python3.12/site-packages/jax/_src/profiler.py", line 588, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/.venv/lib/python3.12/site-packages/jax/_src/array.py", line 696, in _value
+    npy_value, did_copy = self._to_np_array_did_copy()
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+jax.errors.JaxRuntimeError: RESOURCE_EXHAUSTED: Out of memory allocating 1042958016 bytes.

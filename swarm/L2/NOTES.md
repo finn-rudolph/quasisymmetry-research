@@ -1,7 +1,11 @@
 # L2 notes: closed toroidal field lines around a regular axis, weak definition (W)
 
 Status (11-14 00:40): structure + count done and confirmed by rank (R4): overdetermined from order 4/5.
-Next: oversampled floor test (figure-8 axis, fig8_guess) at N=3 (expect decay in nf) vs N=4 (expect floor).
+Oversampled least squares is truncation-limited already at order 1 (fig-8: 2e-4 at nf=8, 5.6e-5 at 12):
+not usable yet. Running instead: nonlinear Galerkin test, general class, N=4+Phi_5, nf=8 (discrete count +1,
+should solve) vs nf=10,12 (discrete count -3,-7, floor expected if no identity on the solution set).
+LM with L2_XS=1 (x_scale='jac') is much faster (N=3 nf=8: 132 evals). Memory: N=4 nf=8 needs SW_MEM_GB=6;
+L2_CHUNK=128 computes the Jacobian in column chunks (less memory).
 
 Definition used throughout: (W) = symmetry-field / triple-product form; with all lines closed it means
 "all lines of a surface carry the same |B| profile up to a shift" (C1 zero_axis_rigidity.md sec. 0).

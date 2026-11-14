@@ -68,3 +68,29 @@ Heuristic: consistent through order 3, overdetermined from order 4 (condition `P
 Reflection-symmetric subclass (planar axis, `X(th,-z) = R X(th,z)`): `Phi_n` is odd in `z`, so only sine harmonics
 are conditions; data 2, `F_n = 0, 1` (odd, even), `C_n = floor((n-1)/2)`; count after `Phi_n`:
 `2, 2, 1, 0, -2, -4` for `n = 2..7`: overdetermined from `Phi_6`.
+
+## 4. Numerical confirmation of the count (rank_random.py, rank_random.txt)
+
+Galerkin discretisation (`tower.py`: Cartesian components, `th`-modes `<= nf`, residuals projected on the same
+modes), Jacobian at random points. A function count `F` shows up as a change of the null dimension by `2F` per unit
+of `nf` (the constants are an `nf`-independent offset). Ranks with singular-value gaps `1e9..1e11`:
+
+    class, system                         nf = 6    8     10     reading
+    general, orders <= 3 + Phi_4          null 22   26    30     +1 function
+    general, orders <= 4 + Phi_5          null 5    1     0 (3 excess rows)   -1 function
+    planar,  orders <= 4 + Phi_5          null 9    9     9       0
+    planar,  orders <= 5 (no Phi_6)       null 12   12            0
+    planar,  orders <= 5 + Phi_6          Phi_6 rows: 12 absorbed, excess 12 -> 20   -2 functions
+
+Row dependencies beyond the top-harmonic identities: 3 (an `nf`-independent number), so there are no further
+algebraic identities among the equations. What this does NOT show: that the nonlinear system has no solution
+(an identity could hold only on the solution set of the lower orders). A test of that: Galerkin solves at `nf`
+where the discrete count is negative (general class, `N = 4`, `nf >= 10`), see NOTES.
+
+## 5. Caveat on the Galerkin solves
+
+Galerkin solutions exist whenever the discrete count allows, but they ignore the pointwise conditions at the
+inflection points (order 2: `Z.Z'' = 0` at each inflection, `Z = A - iB`), so a Galerkin solution need not
+approximate a smooth solution. Oversampled least squares (all `th`-modes up to `3 nf`) tests smooth solvability,
+but already at order 1 its floor decays slowly with `nf` for the axes tried (figure-8: 2e-4 at nf = 8, 5.6e-5 at
+nf = 12), so a floor at order 4 cannot yet be separated from truncation.
