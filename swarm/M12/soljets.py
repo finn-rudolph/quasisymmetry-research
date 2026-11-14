@@ -210,7 +210,29 @@ def solve_jets(levels, n, rng, form='c', base=None, sdep=True):
                         ok = True
                         break
                 else:
-                    raise RuntimeError(f'level {lev}: {Y.shape[0]} obstruction conditions, not handled')
+                    # k conditions, affine in the previous level's free coefficients (lev >= 2): solve linearly
+                    m = pK.shape[0]
+
+                    def phis(cc):
+                        apply(cf, pv, (px + cc @ pK) % P)
+                        for var in vars_:
+                            setv(cf, var, 0)
+                        return (Y @ eq_vector(residual(cf, nn), lev)) % P
+                    z = np.zeros(m, dtype=np.int64)
+                    f0 = phis(z)
+                    G = np.zeros((Y.shape[0], m), dtype=np.int64)
+                    for a in range(m):
+                        e = z.copy(); e[a] = 1
+                        G[:, a] = (phis(e) - f0) % P
+                    tst = rng.integers(0, P, size=m).astype(np.int64)
+                    assert not ((phis(tst) - f0 - G @ tst) % P).any(), 'obstruction not affine in previous level'
+                    if not consistent(G, f0):
+                        raise RuntimeError(f'level {lev}: {Y.shape[0]} conditions, rank {rref(G)[0]} in level-{lev - 1} freedom ({m}): stuck')
+                    cc, _ = solve_affine(G, f0, rng)
+                    apply(cf, pv, (px + cc @ pK) % P)
+                    A, r0 = affine(cf, vars_, lev, nn)
+                    ok = consistent(A, r0)
+                    break
             if not ok:
                 raise RuntimeError(f'level {lev}: could not fix the obstruction')
             print(f'  level {lev}: fixed {Y.shape[0]} obstruction condition using level {lev - 1} freedom', flush=True)

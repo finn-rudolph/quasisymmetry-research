@@ -44,3 +44,10 @@ R4 (14:30). Depth-2 structure (depth2.py, show_lead.py): the leading (degree N-1
  Alternative truncation (Raychaudhuri rows only to N-2): much worse (trunc_scan.py), P1's truncation kept.
  soljets.py: exact mod-p NON-SYMMETRIC solution jets degree by degree (levels: 2nd-order eqs at degree l, Ray at l+1);
  level 1 has 1 obstruction (quadratic in level-0 freedom, solved), level 2 has 7 (linear in level-1 freedom): in progress.
+R5 (14:55). soljets.py works: exact NON-SYMMETRIC (s-dependent) class-(c) solution jets mod p (levels <= 2: Ricci
+ numerators to degree 2, Raychaudhuri to 3; level 1 has 1 obstruction (quadratic in level-0 freedom), level 2 has 7
+ (linear in level-1 freedom), both solved). test_soljets.py, N = 7, EFLc: top1..4 = [15,26,32,34] at the solution jet
+ = EXACTLY seed A's (random non-solution jets: [15,26,26,26]). So the depth-3 junk of the c-form (Rel + 5) is a
+ solution-jet phenomenon (Bianchi-type), not a symmetry artefact: evidence for P1's (ii).
+ X_{N-1} = t-independent part of ker sigma_{N-1}: frozen count dim >= 4 (EFL: chi arbitrary + f = c(n.x)^N, minus
+ N-1 Raychaudhuri conditions) and >= N+4 (EFLc); computed = 4 and 11 (N=7) = the depth-2 leading parts.
