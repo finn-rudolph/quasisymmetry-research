@@ -18,12 +18,19 @@ M, L, ntr = int(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3])
 mode = sys.argv[4] if len(sys.argv) > 4 else 'ns'
 N = M + 3
 SC = '/tmp/claude-1000/-home-d92-Code-mhd/0e6a3276-44be-4af9-8274-8821eef5b649/scratchpad'
-K = np.load(f'{SC}/kerz_M{M}_P{P}.npy')
+import os
 J0 = zjet(N)
 rows = Rows(range(0, M + 1))
 cols = Cols([-1] + list(range(0, M + 1)))
 x0 = cols.read(J0)
 Jm = jacobian(J0, rows, cols)
+fK = f'{SC}/kerz_M{M}_P{P}.npy'
+if os.path.exists(fK):
+    K = np.load(fK)
+else:
+    K = kernel(Jm.copy())
+    np.save(fK, K)
+print('dim T (5-jet projection):', rank(K[:Cols([-1] + list(range(0, L + 1))).n, :].copy()), flush=True)
 nL = Cols([-1] + list(range(0, L + 1))).n
 rng = np.random.default_rng(7)
 
@@ -79,7 +86,6 @@ def Fres(x):
 
 Fj = [Fres(x0 + Vjunk[:, j]) for j in range(Vjunk.shape[1])]   # = Q(k,k) (zero in rows <= M by levels)
 print('max nonzero entries of Q(k,k) over junk:', max(int(np.count_nonzero(f)) for f in Fj), flush=True)
-import os
 fW = f'{SC}/cokerz_M{M}_P{P}.npy'
 if os.path.exists(fW):
     W = np.load(fW)

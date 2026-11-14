@@ -1,2 +1,5 @@
 kernel 73  junk 56  symmetric (incl. junk) 70
 max nonzero entries of Q(k,k) over junk: 0
+cokernel of J: 294
+trial 0 (sym, v0 symmetric: True): |W Q(v0,v0)| nonzero 0, rank WB 0, rank [WB|b] 0 -> SOLVABLE (unobstructed at 2nd order)
+trial 1 (sym, v0 symmetric: True): |W Q(v0,v0)| nonzero 0, rank WB 0, rank [WB|b] 0 -> SOLVABLE (unobstructed at 2nd order)

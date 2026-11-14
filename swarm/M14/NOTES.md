@@ -105,4 +105,11 @@ vtest.py (M=11): V(n) at the family point = Killing + u + structural junk (level
 so 'keeps a frame symmetry to first order' = 'keeps a Killing symmetry': the 3 drift directions keep NO frame symmetry
 (if they integrate: rank-2 configurations, i.e. counterexamples to T'').
 second.py: exact second-order test along the drift directions at M=11 (F quadratic, junk enters affinely since
-Q(junk, junk) lives above level 11 - checked: 0).  Running (second_sym.txt control, second_ns.txt).
+Q(junk, junk) lives above level 11 - checked: 0).  Result (second_sym.txt, second_ns.txt): cokernel of J = 294
+(= 286 automatic n.[u,n]-identities + 8); for random symmetric AND random generic kernel vectors v,
+W.Q(v,v) = 0 identically: second-order condition VACUOUS, W_11 is smooth (to 2nd order) at x0 with 73-dim tangent
+space.  So the drift directions are unobstructed at second order within W_11; whether they survive deeper levels
+(junk x junk enters from level 12 on) is the open point.  M=12 running (second_ns_M12.txt).
+Interpretation if they survive: 'modulated' configurations (family parameters P varying along z, dP/dz in the 6-dim
+admissible drift space D(P)) with rank-2 invariants = counterexamples to T''.  Then the twisted case of class (b)
+cannot be closed without force balance.
