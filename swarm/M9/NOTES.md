@@ -1,0 +1,57 @@
+# M9 NOTES: class (b) in the chart (are M2's jets in R or Z; Z-constrained jets beyond the generic end)
+
+STATUS (14 Nov, ~12:05; restarted once by the orchestrator, nothing lost):
+1. Tool: M2's s-gauge chart jets -> P1's adapted coordinates (psi, s, t) and P1's operator M_6 in float64
+   (`m9lib.py`), validated (builder = P1's mod-p builder exactly; symmetric jets give flat normal form, d_s(E,F) = 0).
+2. RESULT (numerical, round-off clean): M2's non-symmetric jets at X-degree 9 and 10 are in Z, NOT in R:
+   rank M_6 = 162, the extra kernel vector is v = d_s(E, F) itself (non-zero 0-jet), |M_6 v|/(|M_6||v|) ~ 1e-17.
+   The degree-8 jet is in R (sigma_163/sigma_1 ~ 1e-8 vs 1e-18), and its v fails only the top Raychaudhuri rows.
+   So the chart system forces Z from X-degree 9 on (Theorem A's identity d_s Phi = L v becomes enforced there):
+   generic (R) jets die at X-degree 9, not 11; M2's degree-9/10 family is class (b) at the base point, and M2's
+   heuristic end at 11 is an end of class-(b) jets on that branch. The referee's correction of M2 needs revising.
+Next: write this up (result.md), post; then attack the degree-11 question for class (b) (see Next steps).
+
+## Method (files)
+- `m9lib.py`: `Alg` (dense float series in 3 variables, PAlg monomial order), `convert(Sc, y, nt)`:
+  normalised label m_p/m = (D - C_p)/C, m(0)=1, psi = int m dp (so L_{m u} B^flat = 0, u_P1 = m u_os, P = 1/m,
+  C_P1 = m C); transversal (p(psi), b=1, s=0); B-flow in chart space by Picard series; q = Phi_B^t + (0,0,m s);
+  x = X(q); g_ij = x_i.x_j; E, F = adjugate entries, b = g_tt, w = g_pt, C = g_st, P = w_t - b_psi (restricted to
+  their s-free / psi-only parts; the dropped parts are checked to start at degree >= 7-8).
+  `build_matrix3`: float version of `swarm/P1/rigid_rank.build_matrix` for s-dependent backgrounds.
+  `vhat`: Taylor coefficients of d_s(E,F) in P1's column order.  `scale_matrix(M, N, R)`: diagonal rescaling
+  equivalent to x = R x' (rank unchanged; used R = 1, .5, .3, .2 to check gaps).
+- `test_builder.py`: float builder vs P1's mod-p builder on random integer s-free jets, N=4: 0 mismatches of 4900.
+- `load_check.py`: M2's files load in `make_chart(N, gauge='s', free=False, sfix=True)` (C0=.7, |u0|=1, es=1):
+  |F| = 5.7e-10 (fh_fs10_N10), 1.6e-11 (pol_s9_N9), 4.1e-12 (ts_t8a_N8), 3e-13 (sym_N8/9, es=None).
+- `analyse.py file N [nt=8] [Nm=6] [R=..]`: conversion checks, P1's six Ricci numerators by degree, singular values
+  of M_Nm, |M v| by equation and row degree.  Accepts M2's `_mp.npy` (string) files.
+
+## Results
+R1 (validation). sym_N9, sym_N8 (M2's Killing-u s-gauge jets): det g = 1 to degree 7-8; b, w s-free and C psi-only to
+  degree 8; P1's six Ricci numerators vanish (|coef| 1e-14 at degree 0 .. 1e-8 at degree 5, growth = coefficient size);
+  |d_s(E,F)| = 3e-10 (symmetric); M_6 (231 x 168): 5 exact zeros (symbol kernel, 1e-21 rel.), then
+  sigma_163/sigma_1 = 1.9e-9 (R=1), 4e-6 (R=.3): rank 163, in R (as L3 found for generic symmetric jets).
+R2 (M2's jets are in Z from X-degree 9). Base point C0 = .7, E0 = .51, E_s(0) = 1 (non-symmetric at first order).
+  | jet | sigma_162 / sigma_1 | sigma_163 / sigma_1 | |M v|/(|M||v|) | |v_0| |
+  | ts_t8a_N8 (deg 8) | 1.5e-8 (R=1), 3.9e-7 (R=.3) | 1.1e-8, 3.0e-7 | 4e-5 (Raychaudhuri rows deg 5: 6e2) | 2.0 |
+  | pol_s9_N9_mp (deg 9) | 8.6e-9 (R=1), 4.3e-8 (R=.2) | 3.9e-18, 2.2e-17 | 6e-18 .. 6e-17 | 2.2 |
+  | fh_fs10_N10_mp (deg 10) | 8.3e-12 (R=1), 3.2e-10 (R=.2) | 1.4e-18, 1.0e-17 | 9e-19 .. 2e-17 | 3.3 |
+  (float files give the same within a factor 2.)  So at X-degree 9 and 10: rank M_6 = 162 exactly (one extra kernel
+  vector, = d_s(E,F)); at degree 8: rank 163 (R), and M_6 v = 0 fails only in the 21 top Raychaudhuri rows.
+  Mechanism: the chart system at stage N gives the normal form to degree ~N-2 in adapted coordinates, hence P1's
+  Phi = 0 to the degree that M_6 v = d_s Phi needs (2nd-order rows to degree 4, Raychaudhuri to 5) from N = 9 on.
+  Consequence: every chart jet of X-degree >= 9 with d_s(E,F)(0) != 0 is in Z (a non-symmetric solution's jets are in
+  Z, by Theorem A's own identity); "R-jets" exist only as truncations of degree <= 8.
+
+## Dead ends
+(none yet)
+
+## Next steps
+1. Write result.md section 1 (R1-R2) and post CLAIM; tell the orchestrator that the referee's M2 correction needs
+   revising (M2's degree 9-10 jets are class (b) at x0; M2's end at 11 is about class (b)).
+2. Degree 11 for class (b) = degree 11 for the chart (Z is automatic): strengthen or refute M2's obstruction.
+   Ideas: (a) global search of the stage-11 residual over pi_6(Z_10) (6-8 dim) from many points; (b) other branches
+   (es, C0, |u0|, L5's other degree-7 solutions); (c) interpret the 22 new stage-11 conditions via P1's structure
+   (det O_2 = 0 along x, kernel direction, further orders) to see whether Z-propagation is what kills the family.
+3. Check the degree at which Z is forced is structural: evaluate M_6 v at several stage-9 points (random points of
+   Z_9 near pol_s9) and at an e-chart jet (pol_e9_N9 via s2e is the same branch).
