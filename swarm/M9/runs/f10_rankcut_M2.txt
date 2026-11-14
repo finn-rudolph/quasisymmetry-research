@@ -1,0 +1,19 @@
+stage 10, K0=6: M (618, 610), sv[0]=7.18e+03; |h|=8.62e+04
+rank at 1e-10 cut: 572 -> conditions 46
+  k=566: sv[k-1]/sv0=1.40e-08  residual with rank k: 1.478e-02  conditions 52  |w| needed for direction k-1: 1.3e+03
+  k=567: sv[k-1]/sv0=4.26e-09  residual with rank k: 9.695e-03  conditions 51  |w| needed for direction k-1: 3.7e+02
+  k=568: sv[k-1]/sv0=4.02e-09  residual with rank k: 7.364e-03  conditions 50  |w| needed for direction k-1: 2.2e+02
+  k=569: sv[k-1]/sv0=2.29e-09  residual with rank k: 7.328e-03  conditions 49  |w| needed for direction k-1: 4.4e+01
+  k=570: sv[k-1]/sv0=1.01e-09  residual with rank k: 3.430e-03  conditions 48  |w| needed for direction k-1: 8.9e+02
+  k=571: sv[k-1]/sv0=4.87e-10  residual with rank k: 7.397e-04  conditions 47  |w| needed for direction k-1: 9.6e+02
+  k=572: sv[k-1]/sv0=4.22e-10  residual with rank k: 1.151e-10  conditions 46  |w| needed for direction k-1: 2.4e+02
+  k=573: sv[k-1]/sv0=7.08e-17  residual with rank k: 1.150e-10  conditions 45  |w| needed for direction k-1: 1.1e+01
+  k=574: sv[k-1]/sv0=7.08e-17  residual with rank k: 1.149e-10  conditions 44  |w| needed for direction k-1: 3.5e+00
+  k=575: sv[k-1]/sv0=7.08e-17  residual with rank k: 1.147e-10  conditions 43  |w| needed for direction k-1: 1.6e+01
+  k=576: sv[k-1]/sv0=7.08e-17  residual with rank k: 1.146e-10  conditions 42  |w| needed for direction k-1: 5.3e+00
+  k=577: sv[k-1]/sv0=7.08e-17  residual with rank k: 1.142e-10  conditions 41  |w| needed for direction k-1: 2.0e+01
+  k=578: sv[k-1]/sv0=7.08e-17  residual with rank k: 1.139e-10  conditions 40  |w| needed for direction k-1: 1.5e+01
+  k=579: sv[k-1]/sv0=7.08e-17  residual with rank k: 1.098e-10  conditions 39  |w| needed for direction k-1: 6.0e+01
+  k=580: sv[k-1]/sv0=7.08e-17  residual with rank k: 1.098e-10  conditions 38  |w| needed for direction k-1: 4.2e+00
+  k=581: sv[k-1]/sv0=7.08e-17  residual with rank k: 1.098e-10  conditions 37  |w| needed for direction k-1: 2.4e+00
+  k=582: sv[k-1]/sv0=7.08e-17  residual with rank k: 1.088e-10  conditions 36  |w| needed for direction k-1: 2.9e+01

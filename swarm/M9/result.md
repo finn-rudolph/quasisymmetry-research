@@ -9,7 +9,9 @@ Evidence levels are stated per item. "Stage N" = the chart system truncated at X
 **Answer in one line.** M2's non-symmetric jets are in Z from X-degree 9 on, with d_s(E, F) itself as the extra kernel
 vector, because the chart system at stage N enforces Theorem A's identity M_{N-3} v = 0; generic (R) jets therefore die
 at X-degree 9, not 11, and the family M2 continued to X-degree 10 is a family of class-(b) jets (at the base point, to
-the order available). M2's end at X-degree 11 is thus an end of class-(b) jets on that branch (heuristic, see 3).
+the order available). M2's end at X-degree 11 is thus an end of class-(b) jets on that branch: re-done with the correct
+rank (section 5), stage 11 adds 19 (not 22) independent conditions on the 6-dim (8 with C0, |u0| free) family, with a
+residual 0.021 that no direction of the family reduces by more than 14-29% to first order (numerical, local).
 
 ## 1. Conversion and checks (numerical; code validated)
 `m9lib.convert` maps a chart jet to P1's adapted jets: label psi(p) with m = dpsi/dp, m_p/m = (D - C_p)/C (this makes
@@ -67,10 +69,30 @@ structural); it only shows that v's extension to level 8 is not automatic before
 - Class (b) is therefore not "a few extra conditions on top of a generic family": it is the only way non-symmetric
   jets continue past X-degree 8, it continues for two stages (9, 10) on every branch tried, and it is overdetermined
   at the third (section 5).
+- Cross-check by M8 (bulletin 13:04): the exported stage-10 jet (`jets_Z_M2deg10.npz`) lies in M8's Z_2 of C4's V(B)
+  system with u itself as the non-Killing witness (A_8(B) u = 0 to 9e-16): same conclusion in Cartesian form.
 
-## 5. Degree 11 (stage-11 conditions on T pi_6(Z_10))
-(in progress: `f11_cond.py` at M2's stage-10 point and at the stage-10 points of the new branches.)
+## 5. Degree 11: the stage-11 conditions at M2's stage-10 point (numerical; corrects M2's count)
+`f11_cond.py`, `f11_rankcut.py` (exact elimination of levels > 6 as in M2, identity-free; logs in `runs/`).
+- Rank of the stage-11 elimination matrix M (870 x 845): 805, with a clean gap (sigma_805/sigma_1 = 3.2e-11, then
+  7e-17). M2's relative cut 1e-10 fell inside the tail and gave 802, hence "68 conditions, 22 new". Correct count: 65
+  conditions on the 6-jet (as M2 counted at its stage-8 point), i.e. 19 new ones on top of the 46 of stage 10. The
+  stage-10 count is clean (rank 572, gap 4.2e-10 | 7e-17; 46 conditions; pi_6(Z_10) is 6-dim, 8-dim with C0, |u0| free).
+- Residual of the 65 conditions at the point: 0.0215 (in the true cokernel; including the round-off directions changes
+  it by < 10% and would need high-level coefficients ~1e8).
+- Differential of the projected residual along T pi_6(Z_10), by central finite differences of the exact projection
+  (M2's projected "Kaufman" Jacobian is off by 100-150% here, since |r| >> sigma_min(M)): full rank, well conditioned,
+  sv 1.3e-3 .. 7.6e-4 (fixed slice, 6 directions), 2.2e-3 .. 7.5e-4 (free slice, 8 directions).
+- Best linear step: removes only 14% (fixed) / 29% (free) of the residual norm, with a step of 10.5 / 10.7 in the
+  6-jet (whose coefficients are O(1-10)): the residual is mostly orthogonal to every direction of the solution
+  manifold. So near this point the stage-11 system has no solution, and 19 independent conditions on a 6- (8-)
+  dimensional manifold make one unlikely anywhere on the branch (overdetermined by 13 / 11). This is the end of
+  class-(b) jets on M2's branch at X-degree 11 (numerical, local; a global search over pi_6(Z_10) was not done).
+- Independent branches b1, b2 reach stage 9 (in Z) but their stage-10 homotopies failed at the first step in
+  float64 (coefficients up to 4e4, s_min 5e-8: tolerance below float64 reach, not evidence); retry with rescaled
+  coordinates in `branch_rho.py`.
 
 ## Files
-`m9lib.py`, `test_builder.py`, `load_check.py`, `analyse.py`, `struct_check.py`, `tower.py`, `f11_multistart.py`,
-`branch.py`; logs in `runs/`.
+`m9lib.py` (converter, float builder), `test_builder.py`, `load_check.py`, `analyse.py`, `struct_check.py`,
+`tower.py`, `export_jets.py` (+ `jets_Z_M2deg10.npz`), `branch.py`, `branch_rho.py`, `f11_cond.py`, `f11_rankcut.py`,
+`f11_multistart.py` (dead end); logs and jets in `runs/`.

@@ -1,0 +1,1 @@
+[b1] N0=9 rescaled to rho=0.3: |F|=7.63e-14, max|y|=2.46e+00

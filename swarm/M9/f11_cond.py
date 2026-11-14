@@ -41,6 +41,14 @@ E = c1['E']; yL, _ = E.split(transfer(S10, z, S11))
 Mh, h = E.Mh(yL)
 U, svM, Vt = np.linalg.svd(Mh, full_matrices=False)
 rk = c1['r']
+if kw.get('gaprank', '1') == '1':          # rank by the largest gap of log sv (M2's 1e-10 relative cut can fall inside a gap-free tail)
+    lg = np.log10(np.maximum(svM / svM[0], 1e-30))
+    cand = np.arange(len(lg))
+    j = int(np.argmax(lg[cand[:-1]] - lg[cand[:-1] + 1])) if len(cand) > 1 else 0
+    rk_gap = int(cand[j] + 1)
+    print(f"rank of M at stage 11: 1e-10 cut {rk}, largest log-gap {rk_gap} (sv {svM[rk_gap-1]/svM[0]:.1e} | "
+          f"{(svM[rk_gap]/svM[0]) if rk_gap < len(svM) else 0:.1e}); conditions {Mh.shape[0] - rk_gap}", flush=True)
+    rk = rk_gap
 rH = h - U[:, :rk] @ (U[:, :rk].T @ h)
 d = -np.linalg.lstsq(B, rH, rcond=1e-12)[0]
 print(f"stage 11: {c1['genuine']} conditions (new {c1['genuine'] - r0}) on T pi_{K0}(Z_10) (dim {T0.shape[1]}); |r_H| = {np.linalg.norm(rH):.3e}; "

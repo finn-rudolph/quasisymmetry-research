@@ -12,8 +12,9 @@ STATUS (14 Nov, ~12:05; restarted once by the orchestrator, nothing lost):
 3. Structural (R3, R4): stage N enforces M_{N-3} v = 0 exactly; P1's tower at the stage-10 jet = seed A's through
    M_5, then one extra kernel vector (= v) at M_6, M_7.
 4. e-chart too (R5): L5's e-chart degree-8 jet (another branch) in R, e-chart degree-9 jets in Z.
-Running: branch.py on L5's other N=4 starts (sol_N4_gs_c0.7_s1/s2_es1.0) -> runs/branch_b1.txt, branch_b2.txt
-(independent branches to N = 10); then f11_cond.py at each stage-10 point (and at M2's) for the stage-11 test.
+5. Forcing at stage 9 on four branches (R5-R7). Stage 11 at M2's point re-done (R8): 19 new conditions (M2's 22 was
+   a rank-cut artefact), residual .021, full-rank well-conditioned differential, linear model removes <= 29%.
+Running: branch_rho.py b1 stage 10 (rho = .3) -> runs/branch_rho_b1.txt.
 
 ## Method (files)
 - `m9lib.py`: `Alg` (dense float series in 3 variables, PAlg monomial order), `convert(Sc, y, nt)`:
@@ -78,6 +79,13 @@ R6 (independent branch b1 from L5's N=4 start s1, branch.py; same fixed slice): 
 R7 (independent branch b2 from L5's N=4 start s2): stage 8 in R (sigma_163/sigma_1 = 3.3e-7 vs 1e-17, M v fails only in
   the top Raychaudhuri rows, 1e4); stage 9 (|F| 5.6e-10, homotopy from |F(y0)| 1.1) in Z (rank 162, sigma_163/sigma_1
   2.6e-17, |M v|/(|M||v|) 7e-17).  Forcing at stage 9 now seen on four branches (M2 s-gauge, L5 e-chart, b1, b2).
+
+R8 (stage 11 at M2's stage-10 point, f11_cond.py / f11_rankcut.py; runs/f11_cond_M2_*_gap.txt, f1[01]_rankcut_M2.txt):
+  rank of the stage-11 elimination matrix = 805 (clean gap 3.2e-11 | 7e-17); M2's 1e-10 relative cut gave 802 ("68
+  conditions, 22 new"): correct count 65 = 46 + 19 new. Stage 10 is clean (572, gap 4.2e-10 | 7e-17, 46 conditions).
+  Residual 0.0215 (true cokernel). FD differential of the exact projected residual on T pi_6(Z_10): full rank,
+  sv 1.3e-3..7.6e-4 (6-dim, fixed slice), 2.2e-3..7.5e-4 (8-dim, free); Kaufman Jacobian off by 100-150%.
+  Best linear step removes 14% / 29% of |r| with |d| = 10.5 / 10.7: no zero nearby; overdetermined by 13 / 11.
 
 ## Dead ends
 - Stage-11 LM in coordinates rescaled by rho = .3 (f11_multistart.py, free slice, from M2's degree-10 point):

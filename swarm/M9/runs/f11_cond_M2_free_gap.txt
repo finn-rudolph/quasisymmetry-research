@@ -1,0 +1,4 @@
+stage 10: 46 conditions on T Z_6 (dim 54), |r_H|=3.9e-10, sv around the count: 1.0e-06 3.9e-07 2.8e-11 1.4e-11
+rank of M at stage 11: 1e-10 cut 802, largest log-gap 805 (sv 3.2e-11 | 7.0e-17); conditions 65
+stage 11: 68 conditions (new 22) on T pi_6(Z_10) (dim 8); |r_H| = 2.146e-02; sv of the conditions there: 3.7e-03 1.4e-03 8.1e-04 5.4e-04 3.1e-04 2.5e-04 1.1e-04 5.1e-05; linear floor |r + B d| = 1.067e-02 with |d| = 6.72e+01
+FD Jacobian (eps=1e-06): sv 2.2e-03 1.3e-03 1.2e-03 1.1e-03 9.2e-04 8.5e-04 7.8e-04 7.5e-04; |Bfd - B|/|B| = 1.0e+00; linear floor |r + Bfd d| = 1.529e-02 with |d| = 1.07e+01; rank gap of M: 8.5e-07 | 1.9e-12
