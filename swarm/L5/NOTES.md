@@ -1,7 +1,8 @@
 # L5 NOTES: the chart (p, b = B^2, e = |grad p|^2)
 
-STATUS (13 Nov, start): setting up the chart system (derivation in chart_system.md), then checks, then jet
-counts and a jet search. Nothing claimed yet.
+STATUS (14 Nov ~00:15): chart system derived and checked; jet machinery works; symbol counts done; LM at N=5
+finds only C(0)=0 jets (C!=0 runs stall ~1e-3), but LM also fails at N=4 with C fixed although N=4 C!=0 jets
+exist -> LM evidence unreliable; now: completing the system (Raychaudhuri) and order-by-order construction.
 
 ## Plan
 1. chart_system.md: the system in the chart, embedding form X(p,b,e) in R^3 (flatness automatic).
@@ -10,7 +11,23 @@ counts and a jet search. Nothing claimed yet.
 3. chart_jets.py: truncated Taylor jets (PAlg of src/pjets.py), counts, LM search with continuation in N.
 
 ## Done
-(nothing yet)
+- chart_system.md: system R1 (|B|^2=b), R2 (|grad p|^2=e), R3 (curl, 3 comps, one closure identity
+  d_e R3pb - d_b R3pe + d_p R3be = Delta D divB). R2 only fixes the third coordinate (gauge).
+- chart_check.py (float64): (a) random polynomial embedding: all formulas vs Cartesian calculus <= 5e-15;
+  (b) Solov'ev in coords (p,b,phi): R1, R3 = 0 to 2e-13 (R2 != 0 as expected). Note: chart B has the toroidal
+  field reversed relative to pjets' convention (I -> -I, also a solution); mu = +c1.
+- chart_jets.py: class Chart(N, use_R2, fix_Xe, fix_C, extra=('ray',)): PAlg jets at q0=(0,1,1);
+  check_jets.py: series residual = pointwise residual at degrees 0,1,2 (<= 1e-16).
+  Gauge: X(0)=0, X_e(0) || z, X_b(0) in yz-plane (first version had X_b(0) in xz: degenerate starts, ignore
+  cont_s0.txt).
+- Raw counts (N: unknowns / eqs / identities): 10: 927/935/120, 12: 1461/1586/220, 16: 3069/3672/560.
+- symbol_rank.py (float SVD at random jets): at stage N the top block has kernel 3N+7 and cokernel
+  2*C(N-1,2) = closure identity + ONE more scalar family (a hidden second-order consequence; expected:
+  Raychaudhuri tr((grad B)^2) = Laplace(p + b/2), = div of force balance).
+- LM (diag_lm.py, chart_cont.py): N=3 always solvable; N=4: C!=0 jets found (C0 = 0.36, 0.69, 2.59; Jacobian
+  rank = net count 66, i.e. no extra degeneracy); N=5,6: every converged run has C0 = D0 = 0 (rank 107/120:
+  the J.B=0-type component, where R3be no longer implies div B = 0); runs keeping C != 0 stall at 1e-3.
+  BUT with C(0)=0.7 fixed LM also stalls at N=4 (4/4 seeds, 8.5e-4) where C != 0 jets exist: LM is unreliable.
 
 ## Dead ends
 (none yet)
