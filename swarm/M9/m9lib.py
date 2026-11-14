@@ -158,7 +158,7 @@ def chart_parts(Sc, y):
                 nu=np.asarray(d['nu']), mu=np.asarray(d['mu']), Delta=np.asarray(d['Delta']))
 
 
-def convert(Sc, y, nt, sigma=1.0, verbose=False):
+def convert(Sc, y, nt, sigma=1.0, verbose=False, uflow=False):
     """Adapted-coordinate jets (series in (psi, s, t), degree <= nt) of a chart s-gauge solution y of Chart Sc.
     Returns (A, bg, info): bg has P1's symbol names (E, E_p, ..., P_p)."""
     N = Sc.N
@@ -185,7 +185,16 @@ def convert(Sc, y, nt, sigma=1.0, verbose=False):
         b1 = A.compose(parts['beta'], Ac, qq)
         b2 = A.compose(parts['nu'], Ac, qq)
         q1, q2 = A.integ(b1, 2), A.integ(b2, 2)
-    q = [p_of_psi, q1, q2 + sigma * A.mul(m_psi, s_v)]
+    if uflow:
+        # u-flow in chart space: dq2/ds = sigma m(p) mu(p, q1, q2) (exact for any third coordinate; mu = 1 + O(N) in
+        # the s-gauge, mu = 1/(beta Delta) in the e-chart)
+        Q2 = q2.copy()
+        for _ in range(nt + 2):
+            muq = A.compose(parts['mu'], Ac, [p_of_psi, q1, Q2])
+            Q2 = q2 + sigma * A.integ(A.mul(m_psi, muq), 1)
+        q = [p_of_psi, q1, Q2]
+    else:
+        q = [p_of_psi, q1, q2 + sigma * A.mul(m_psi, s_v)]
     x = [A.compose(parts['X'][k], Ac, q) for k in range(3)]
     xd = [[A.d(x[k], ax) for k in range(3)] for ax in range(3)]
     dot = lambda u, v: sum(A.mul(u[k], v[k]) for k in range(3))

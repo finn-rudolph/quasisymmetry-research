@@ -58,6 +58,14 @@ R4 (P1's kernel tower at the stage-10 jet, tower.py, nt = 10, R = .3): M_3..M_5 
   Rank increments at the Z-jet: 5->6: +57 = 51 + 6 (seed A: 51 + 7), 6->7: +72 = 67 + 5, 7->8: +91 = 85 + 6 (all of
   ker M_7 obstructed at the unadjusted jet: v's extension to level 8 is at least one scalar condition on the jet).
 
+R5 (e-chart, independent branch; convert(..., uflow=True) adds the u-flow dq2/ds = m mu, needed when mu != 1; it
+  reproduces the s-gauge numbers exactly). L5's own e-chart degree-8 jet pol_e8_N8 (L5 slice, a different branch from
+  M2's s-gauge one): rank M_6 = 163 (sigma_163/sigma_1 = 1.4e-6 vs 1e-17 zeros), M v fails only in the top Raychaudhuri
+  rows (2e4): in R.  M2's e-chart degree-9 jet pol_e9_N9 (free slice, C0 = .98) and the e-chart degree-8 image
+  s2e_from_s9_N8 of the s-gauge degree-9 solution: rank 162, |M v|/(|M||v|) = 4e-16, 6e-16: in Z.  So the e-chart also
+  forces Z from degree 9; and M2's homotopy from L5's R-jet pol_e8_N8 to e-chart degree 9 diverged (|w| -> inf), as
+  Theorem A predicts for an R-jet (it can only reach stage 9 by moving its 8-jet into Z).
+
 ## Dead ends
 (none yet)
 

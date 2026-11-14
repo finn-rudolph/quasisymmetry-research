@@ -2,3 +2,5 @@ rho=0.3: stage 10 |F|=5.16e-14 (unknowns 862); C0=0.7000
 [s0] start: walk |d low|=0.000, C0=0.7000, stage-11 |F|=6.959e-07, genuine conditions on the 6-jet 65 (stage-10 point ok: True), t=16s
 [s0] it 0: |F|=6.9415e-07 |grad|=3.5e-06 lam=3e-07 |dlow|=0.000 max|y|=1.3e+00 t=22s
 [s0] it 20: |F|=6.8630e-07 |grad|=1.1e-05 lam=4e-11 |dlow|=0.000 max|y|=1.3e+00 t=106s
+[s0] it 40: |F|=6.8185e-07 |grad|=2.3e-05 lam=7e-11 |dlow|=0.001 max|y|=1.3e+00 t=183s
+[s0] it 59: |F|=6.7897e-07 |grad|=1.2e-05 lam=7e-11 |dlow|=0.001 max|y|=1.3e+00 t=268s

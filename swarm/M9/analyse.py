@@ -10,11 +10,13 @@ kw = dict(a.split('=') for a in sys.argv[3:] if '=' in a)
 nt, Nm = int(kw.get('nt', 8)), int(kw.get('Nm', 6))
 Rs = [float(r) for r in kw.get('R', '1,0.5,0.3').split(',')]
 path = f if os.path.exists(f) else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'M2', f)
-Sc = make_chart(N, gauge='s', free=False, sfix=True, es=None)
+gauge = kw.get('gauge', 's')
+free = kw.get('free', '0') == '1'
+Sc = make_chart(N, gauge='s', free=free, sfix=True, es=None) if gauge == 's' else make_chart(N, gauge='e', free=free)
 y = np.load(path, allow_pickle=True)
 if y.dtype.kind in 'US':
     y = np.array([float(v) for v in y])
-A, bg, info = convert(Sc, y, nt)
+A, bg, info = convert(Sc, y, nt, uflow=(kw.get('uflow', '1' if gauge == 'e' else '0') == '1'))
 print(f"== {f} (N={N}, nt={nt}) ==")
 print("checks (lowest degree of the defect; None = none to degree nt):",
       {k: info[k] for k in ('det_minus_1', 'b_sdep', 'w_sdep', 'C_dep', 'P_dep', 'P_vs_1overm', 'C_vs_mC', 'b_vs_chart')})
