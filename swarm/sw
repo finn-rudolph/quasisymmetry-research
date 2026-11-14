@@ -101,7 +101,7 @@ do_run() {
     L1) cores=0-3 ;; L2) cores=4-7 ;; L3) cores=8-11 ;; L4) cores=12-15 ;; L5) cores=16-19 ;;
     # third round: at most four lanes at a time, four cores each; a queued lane takes the block of a finished one
     M1) cores=0-3 ;; M2) cores=4-7 ;; M3) cores=8-11 ;; M4) cores=12-15 ;;
-    M5) cores=16-19 ;; M6) cores=16-19 ;; M7) cores=16-19 ;;
+    M5) cores=0-3 ;; M6) cores=16-19 ;; M7) cores=16-19 ;;
     ORCH) cores=16,17 ;;
     *)
       n=0
