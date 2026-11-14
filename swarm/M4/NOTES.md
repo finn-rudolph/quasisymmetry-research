@@ -1,11 +1,10 @@
 # M4 NOTES (lead 4: an integral identity on a flux torus)
 
 STATUS (14 Nov, round 3): write-up in identity.md. Linear level DEAD (moot): for C != 0 the linearised flatness
-system is locally rigid already on ONE flux surface (R2: 5 constraint eqs for 4 Cauchy functions, depth 10, seven
+system is locally rigid already on ONE flux surface (R2: 5 constraint eqs for 4 Cauchy functions, depth 10, nine
 seeds), so a torus identity at the linear level is an integrated local identity and adds nothing; for C = 0 the
-per-surface system is not rigid (tori characteristic) - the excluded J.B = 0 class. One genuine torus identity
-found on the background (R1, Lemma K: Frobenius defect kappa of xi_P cannot vanish on a whole torus), not
-connected to class (b). Nonlinear identity: not found; needs O_2 / class-(b) jets (identity.md Sec. 5).
+per-surface system is not rigid (tori characteristic) - the excluded J.B = 0 class. Lemma K (kappa cannot vanish on a
+whole torus) was WRONG and is retracted (b_psi is only quasi-periodic). Nonlinear identity: not found; needs O_2 / class-(b) jets (identity.md Sec. 5).
 
 ## Results
 R1 (kappa_test.py; by hand). Real characteristic covector of the linearised system (Lemma S / L3 R6):
@@ -17,11 +16,10 @@ R1 (kappa_test.py; by hand). Real characteristic covector of the linearised syst
   - Involutivity defect kappa := xi^dxi / (dpsi^ds^dt) = Bs A_t - A Bs_t
         = C [ b b_tt (2p' + b_psi) - p' b_t^2 - b b_t b_psit ]          (uses w_t = b_psi + p').
     Exact check: formula = direct series computation at 101 seeds (0 mismatches).
-  - Integral identity (by hand): kappa cannot vanish on a whole torus if p' != 0 and the turning points of b
-    along the lines are non-degenerate. Proof: with H = 2p' + b_psi, kappa = 0 <=> b H^2 (b_t/H)_t = p' b_t^2
-    <=> (H/b_t)_t = -p'/b; at a turning point (b_t = 0, b_tt != 0) kappa = 0 forces H = 0, so K = H/b_t is smooth
-    and t1-periodic (functions of t alone on the torus are t1-periodic, C6 Lemma 2 step 0); integrate over a
-    period: 0 = -p' * \oint dt/b, contradiction.
+  - RETRACTED (14 Nov 09:45): "kappa cannot vanish on a whole torus". The proof treated b_psi as periodic; it is
+    only quasi-periodic, b_psi(p + gamma) = b_psi(p) - t1'(psi) b_t (x_psi(p+gamma) = x_psi(p) - s1' u - t1' B).
+    Correct statement: kappa = 0 on a torus <=> (H/b_t)_t = -p'/b (H = 2p' + b_psi) with t1'(psi) = p' \oint dt/b,
+    one scalar condition, no contradiction. identity.md Sec. 4.
   - BUT kappa = 0 is NOT L3's accident: seed A, f0 over F_101: rank drops (162) at f0 = 48, 53, kappa != 0 for every
     f0 (P1_PRIME=101 kappa_test.py solovev A f0). So kappa is not the accident scalar mu_P.
 R2 (linop_structure.py, surface_modes.py, surface_lamscan.py, surface_2d.py; exact mod p).
@@ -53,6 +51,10 @@ R3 (identity.md): localization (a torus identity = pointwise identity mod diverg
 R4 (identity.md Sec. 2, by hand): C6 Lemma 3b sub-case n = 0 (field lines asymptotic on the flux surface) cannot
   hold on a whole torus (K <= 0 everywhere vs. an elliptic point), so it is empty for analytic equilibria on tori.
   Sub-case a = 0 on whole tori gives only "s1 constant in psi" (no shear in the u-frame): not closed.
+
+R5 (running, surface_scan.py, P1_PRIME=101, seed A, f0 over F_101): does the per-surface criterion (N=10) also
+  fail at L3's 3D accidents f0 = 48, 53?  If not, per-surface rigidity is an independent criterion at accident jets
+  (of interest for M6 / Theorem B gaps; an openness argument would still need a per-surface symbol lemma).
 
 ## Next (for a successor)
 - Nonlinear: in class (b), v(x0) lies in ker O_2(J). If that direction were U_s = 0 (d_s E = 0), Lemma 2's torus

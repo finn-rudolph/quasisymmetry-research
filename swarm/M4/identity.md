@@ -15,11 +15,12 @@ Gamma = Z(T,0) + Z(s1,t1); s-independent functions are t1-periodic in t.
    neither is a coercive quadratic form in the perturbation. Lemma 3 uses no integration.
 3. Linear level about symmetric seeds (Section 3): the system restricted to ONE flux surface (five constraint
    equations for the four Cauchy functions dE, dF, dE_psi, dF_psi) is already locally rigid for C != 0
-   (exact mod p, seven seeds), and not rigid for C = 0. So at the linear level no periodicity is needed for C != 0,
+   (exact mod p, nine seeds: Solovev A, C, D, E, F and helical H1-H4), and not rigid for C = 0. So at the linear level no periodicity is needed for C != 0,
    torus identities exist trivially (integrated pointwise left inverses) and give nothing beyond local rigidity.
    Periodicity is needed exactly when the flux tori are characteristic, i.e. C b_t = 0: the excluded class J.B = 0.
-4. One genuine torus identity on the background (Section 4): the Frobenius defect kappa of the characteristic
-   covector cannot vanish on a whole flux torus. It is not L3's accident scalar.
+4. The Frobenius defect kappa of the characteristic covector (Section 4): closed formula; on a whole torus kappa = 0
+   reduces to one scalar condition t1' = p' \oint dt/b (shear), so it is NOT excluded (an earlier claim was wrong:
+   b_psi is only quasi-periodic). kappa = 0 is not L3's accident scalar.
 
 Verdict on the lead: DEAD at the linear level (moot, for every multiplier order); at the nonlinear level an
 identity would have to act on the background in class (b), as in Lemma 2, which needs P1's O_2 (or the
@@ -88,7 +89,7 @@ Exact computations (mod 67108859 unless stated; kernel of the jet matrix project
 | 5 eqs, 2D (s,t)-jets, degree N | Solov'ev A, C, D, E, F; helical H1-H4; A at a turning point (b_t = 0) | N = 10: projection [0,0,0,0,0,0,0,1,4,8,31]; N = 12: zero up to degree 8. Locally rigid, depth 10 | surface_2d.py, surface_2d_more.py, surface_turning.py, surface_pol.py |
 | same | poloidal Pol1, Pol2 (C = 0) | N = 10: [2,4,5,6,...,12,17,40], grows by one per degree: NOT rigid | surface_pol.py |
 | only pt, st, tt (3 eqs) / plus one combination (4 eqs) | A | not rigid (projection grows by 7-14 resp. 5 per degree) | surface_2d_more.py |
-| 5 eqs per s-mode e^{lam s}, t-jets | A, C; lam over all of F_101 | rigid from t-depth 6, for every lam (lam = 0 included) | surface_modes.py, surface_lamscan.py |
+| 5 eqs per s-mode e^{lam s}, t-jets | A (lam over all of F_101, and lam = 0, 3, 7 mod the big prime), C (lam = 3, 5) | rigid from t-depth 6, for every lam (lam = 0 included) | surface_modes.py, surface_lamscan.py |
 
 Consequences.
 - For C != 0, at the linear level about symmetric seeds, v is forced to vanish by the equations on a single flux
@@ -106,31 +107,33 @@ Consequences.
   Outcome: exist trivially for C != 0 and add nothing; an SDP search for low-order ones was not run (moot, and no
   solver). For C = 0 they are needed but out of scope.
 
-## 4. A torus identity on the background: the Frobenius defect of xi_P
+## 4. The Frobenius defect of xi_P (CORRECTED: no contradiction on a torus)
 
-Lemma K. Let (B, p) be a quasisymmetric equilibrium, C != 0, p' != 0, normalised label. Then xi_P is u-invariant,
-and its Frobenius defect kappa := (xi ^ d xi)/(dpsi ^ ds ^ dt) for xi = 2b xi_P is
+Formula. Let (B, p) be a quasisymmetric equilibrium, C != 0, normalised label. xi_P is u-invariant, and its
+Frobenius defect kappa := (xi ^ d xi)/(dpsi ^ ds ^ dt) for xi = 2b xi_P is
 
     kappa = Bs A_t - A Bs_t = C [ b b_tt (2p' + b_psi) - p' b_t^2 - b b_t b_psit ],
 
-a function of (psi, t) only. If on a flux torus b(psi, .) is not constant and its critical points in t are
-non-degenerate, then kappa does not vanish identically on that torus.
+a function of (psi, t) only (xi has no dt part; with w_t = b_psi + p', A_t = b_t p' + b b_psit - b_tt w).
+kappa = 0 iff span(B, B x xi_P) is integrable, iff the characteristic set {xi parallel to xi_P} of the linearised
+system is coisotropic (the Poisson bracket of xi.B and xi.(B x xi_P) on it is proportional to kappa).
 
-Proof. xi has no dt part, so xi ^ d xi = (Bs A_t - A Bs_t) dpsi ^ ds ^ dt (the s-derivatives cancel; A, Bs are
-s-independent anyway). With w_t = b_psi + p' one gets A_t = b_t p' + b b_psit - b_tt w, hence the formula. Put
-H = 2p' + b_psi (so H_t = b_psit). Then kappa/C = -b_t^2 [ b (H/b_t)_t + p' ] where b_t != 0. At a critical point
-t* of b (b_t = 0, b_tt != 0), kappa = C b b_tt H, so kappa = 0 forces H(t*) = 0, and K := H/b_t extends smoothly
-across t*. If kappa = 0 on the whole torus, K_t = -p'/b everywhere; K is s-independent, hence t1-periodic, and
-integrating over one period gives 0 = -p' \oint dt/b, impossible since b > 0 and p' != 0. QED
+What a torus gives. With H = 2p' + b_psi: kappa/C = -b_t^2 [ b (H/b_t)_t + p' ] where b_t != 0, and kappa = C b b_tt H
+at a non-degenerate turning point, so kappa = 0 on a whole torus means K := H/b_t is smooth with K_t = -p'/b.
+Integrating over one period needs the GLUING of the coordinates: x(psi, p + gamma(psi)) = x(psi, p) for
+gamma = (s1, t1) gives x_psi(p + gamma) = x_psi(p) - s1' u - t1' B, so alpha, beta, W and b_psi are only
+QUASI-periodic: b_psi(p + gamma) = b_psi(p) - t1'(psi) b_t. Hence K(t + t1) - K(t) = -t1'(psi), and kappa = 0 on the
+torus is equivalent to the single scalar condition
 
-Remarks.
-- kappa = 0 iff the plane field ker xi_P = span(B, B x xi_P) is integrable, iff the characteristic set
-  {xi parallel to xi_P} of the linearised system is coisotropic (the Poisson bracket of xi.B and xi.(B x xi_P) on
-  it is proportional to kappa). Where kappa != 0 the characteristic set is not involutive, which is the expected
-  mechanism for finite type (rigidity) at generic jets; Lemma K says this mechanism cannot be switched off on a
-  whole torus. It does not say that class (b) needs kappa = 0.
-- kappa = 0 is NOT L3's accident: seed A with f0 over F_101 has rank 162 at f0 = 48, 53 and kappa != 0 for every f0
-  (kappa_test.py, which also checks the closed formula against a direct series computation at 101 seeds).
+    t1'(psi) = p'(psi) \oint_0^{t1} dt/b        (with V' = T t1:  V'' = p' V' <B^-2>),
+
+which is NOT a contradiction. An earlier version of this section (and the bulletin LEMMA of 14 Nov 09:35)
+claimed kappa cannot vanish on a whole torus; that treated b_psi as periodic and is WRONG (retracted).
+- kappa = 0 is not L3's accident either: seed A with f0 over F_101 has rank 162 at f0 = 48, 53 and kappa != 0 for
+  every f0 (kappa_test.py, which also checks the closed formula against a direct series computation at 101 seeds).
+- Lesson for any torus identity: only geometric scalars (U = |u|^2, b, Delta, C, II(B,B), ...) are periodic on a
+  torus; quantities built from x_psi (alpha, beta, V, W, b_psi) pick up the shear t1', s1' around the t-cycle.
+  C6's Lemma 2 integrates only geometric scalars (U, Delta, b) and the s-derivative beta_s, which is periodic.
 
 ## 5. What remains
 
