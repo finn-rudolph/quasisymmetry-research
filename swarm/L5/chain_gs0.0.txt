@@ -4,3 +4,6 @@
 [gs0.0]    e_s by degree: 2.6e-17 2.3e-02 5.4e-02 7.9e-02 1.1e-01
 [gs0.0] N=7: |F|=6.03e-15 nfev=63 rank=302 (eqs 337, net 301) unknowns 394 dimZ=92 gap=9.5e-04/1.8e-14 mu0=+1.000 beta0=+0.922 D0=-0.013 |y|=2.95e+00 |dy|=6.0e-01 |g|=4.3e-13 t=28s
 [gs0.0]    e_s by degree: 2.1e-17 2.6e-02 1.1e-01 1.1e-01 1.1e-01 2.0e-01
+[gs0.0] N=8: |F|=4.52e-10 nfev=800 rank=436 (eqs 493, net 436) unknowns 539 dimZ=103 gap=1.3e-05/4.4e-08 mu0=+1.000 beta0=+0.889 D0=-0.061 |y|=3.11e+00 |dy|=6.5e-01 |g|=6.2e-10 t=839s
+[gs0.0]    e_s by degree: 6.9e-13 1.2e-06 5.7e-06 3.9e-05 7.7e-03 2.2e-02 5.2e-02
+[gs0.0] stopped at N=8

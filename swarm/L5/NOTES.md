@@ -1,6 +1,6 @@
 # L5 NOTES: the chart (p, b = B^2, e = |grad p|^2)
 
-STATUS (14 Nov 00:05): chart system derived and checked. C != 0 chart jets EXIST at N=5 (continuation from N=4
+STATUS (14 Nov 01:31): see SUMMARY items 4-7. Previous status (00:05): chart system derived and checked. C != 0 chart jets EXIST at N=5 (continuation from N=4
 solutions: 4/4 converge to 1e-14; random starts failed: LM artefact, earlier 'N=5 obstruction' retracted).
 Running: continuation chain N=5 -> 11 (chain.py, chain_s4.txt) to find where (if anywhere) the obstruction is.
 
@@ -23,7 +23,18 @@ Running: continuation chain N=5 -> 11 (chain.py, chain_s4.txt) to find where (if
    homotopy 0/1 (branch h8, 2.3e-4); 7->8 plain 0/1, homotopy 0/1 (branch s4, 6.5e-4, 9.3e-4).
    Declining success with N: consistent with an obstruction near N = 7-8 (P1: linearised v0-family with
    v(0) != 0 dies at X-degree ~7 at symmetric seeds) but equally with solver limits. NOT a claim.
-6. Next steps: (a) calibrate the solver at N = 7, 8 in the s-gauge (gauge='s', third coordinate = u-flow
+6. Calibration in the s-gauge (gauge='s': third coordinate = u-flow parameter, symmetric jets allowed),
+   e_s(0) = 0 imposed, C0 = 0.7 (chain_gs0.0.txt): N = 5, 6, 7 converge in ~60 fev each to jets that are
+   non-symmetric from degree 1 on (e_s by degree at N=7: 0, 2.6e-2, 0.11, 0.11, 0.11, 0.20). At N = 8 the LM
+   creeps (|F| 4.5e-10 after 800 fev) and the asymmetry is squeezed out of the low degrees: e_s by degree
+   7e-13, 1.2e-6, 5.7e-6, 3.9e-5, 7.7e-3, 2.2e-2, 5.2e-2 (pushed to the top degrees = truncation artefact, as C5
+   and P1 saw). Together with the e-chart (no symmetric jets; N = 8 stalls with |y| growing, i.e. drifting to
+   the symmetric locus at infinity): numerical evidence that non-symmetric C != 0 jets die at X-degree 8 (B-jets
+   of degree 7), also far from symmetric seeds. One branch per gauge; CLAIM, not proof.
+7. Next steps: (a) more branches/seeds and other C0, |X_e(0)| at N = 8, 9 (s-gauge chains are cheap and robust:
+   start from batch_lm.py 4 1.0 C0 3 800 gs es=0.0, then chain.py 4 <file> 9 tag gs es=0.0 fev=800);
+   the es = 1.0 s-gauge chain was left running at hand-back (queue4.sh -> chain_gs1.0.txt).
+   (a') check the earlier calibration idea: es = 0 (gauge='s', third coordinate = u-flow
    parameter, contains symmetric jets): es = 0 must pass; running queue4.sh -> chain_gs0.0.txt, chain_gs1.0.txt.
    (b) a better extension method: random walk on Z_{N-1} (move along the null space of J, re-project) and many
    extension attempts per stage; or exact arithmetic (mod p) Newton on the stage map. (c) vary C0 and |X_e(0)|.

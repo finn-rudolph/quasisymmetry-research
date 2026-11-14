@@ -1,0 +1,6 @@
+N=4 C0=0.7 seed=0: |F|=2.67e-15 nfev=72 |grad|=7.1e-14 |Xe0|=1.00e+00 mu0=+1.000e+00 beta0=+9.02e-01 C0=+7.00e-01 D0=-1.48e-01 |y|=2.7e+00 t=7s
+     e_s jet by degree (max abs): 1.0e+00 2.0e+00 2.0e+00
+N=4 C0=0.7 seed=1: |F|=1.83e-15 nfev=80 |grad|=3.5e-14 |Xe0|=1.00e+00 mu0=+1.000e+00 beta0=+9.55e-01 C0=+7.00e-01 D0=-1.26e-02 |y|=2.8e+00 t=2s
+     e_s jet by degree (max abs): 1.0e+00 2.7e+00 3.0e+00
+N=4 C0=0.7 seed=2: |F|=1.59e-15 nfev=71 |grad|=4.4e-14 |Xe0|=1.00e+00 mu0=+1.000e+00 beta0=+9.52e-01 C0=+7.00e-01 D0=-1.50e-01 |y|=2.6e+00 t=2s
+     e_s jet by degree (max abs): 1.0e+00 2.6e+00 2.5e+00
