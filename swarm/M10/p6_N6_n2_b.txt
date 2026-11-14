@@ -1,0 +1,68 @@
+P_5 -> P_6, n 2, free_pp True: |F(w0)| 5.768e+01 ; unknowns 180
+t 0.0500 ok (3 its) smallest s.v. 6.8e-16 | iota0 0.2096 etabar -0.7042 pp0 0.1374 I2 0.2604 |v| 30.8 max|coef| 5.36 (19s)
+t 0.1250 ok (3 its) smallest s.v. 6.1e-16 | iota0 0.2071 etabar -0.6951 pp0 0.1348 I2 0.2614 |v| 30.1 max|coef| 5.05 (20s)
+t 0.2375 ok (4 its) smallest s.v. 3.7e-16 | iota0 0.2014 etabar -0.6786 pp0 0.1295 I2 0.2621 |v| 31.9 max|coef| 4.56 (23s)
+t 0.4062 failed (|G| 1.8e+00), dt -> 0.05625
+t 0.2938 ok (3 its) smallest s.v. 4.1e-16 | iota0 0.1991 etabar -0.6700 pp0 0.1273 I2 0.2634 |v| 34.5 max|coef| 4.31 (25s)
+t 0.3781 ok (3 its) smallest s.v. 1.6e-16 | iota0 0.1996 etabar -0.6588 pp0 0.1279 I2 0.2701 |v| 40.6 max|coef| 4.76 (27s)
+t 0.5047 failed (|G| 2.5e+00), dt -> 0.04219
+t 0.4203 ok (3 its) smallest s.v. 1.9e-16 | iota0 0.2078 etabar -0.6581 pp0 0.1355 I2 0.2816 |v| 41.4 max|coef| 5.81 (29s)
+t 0.4836 ok (4 its) smallest s.v. 1.8e-16 | iota0 0.2224 etabar -0.6556 pp0 0.1500 I2 0.3028 |v| 41.2 max|coef| 6.73 (31s)
+t 0.5785 ok (4 its) smallest s.v. 7.7e-17 | iota0 0.2456 etabar -0.6405 pp0 0.1794 I2 0.3455 |v| 41.1 max|coef| 7.60 (34s)
+t 0.7209 failed (|G| 6.1e+01), dt -> 0.04746
+t 0.6260 failed (|G| 1.1e+00), dt -> 0.01582
+t 0.5943 ok (4 its) smallest s.v. 5.4e-16 | iota0 0.2516 etabar -0.6352 pp0 0.1887 I2 0.3582 |v| 41.2 max|coef| 7.69 (38s)
+t 0.6181 failed (|G| 6.2e-01), dt -> 0.00791
+t 0.6022 ok (4 its) smallest s.v. 5.6e-16 | iota0 0.2563 etabar -0.6314 pp0 0.1965 I2 0.3681 |v| 41.4 max|coef| 7.71 (41s)
+t 0.6141 failed (|G| 5.3e-01), dt -> 0.00396
+t 0.6062 ok (4 its) smallest s.v. 1.5e-16 | iota0 0.2608 etabar -0.6285 pp0 0.2042 I2 0.3770 |v| 41.6 max|coef| 7.72 (44s)
+t 0.6121 failed (|G| 2.6e+00), dt -> 0.00198
+t 0.6082 failed (|G| 6.3e-02), dt -> 0.00066
+t 0.6069 ok (4 its) smallest s.v. 5.9e-16 | iota0 0.2624 etabar -0.6275 pp0 0.2070 I2 0.3802 |v| 41.8 max|coef| 7.74 (47s)
+t 0.6078 failed (|G| 1.1e-01), dt -> 0.00033
+t 0.6072 failed (|G| 3.0e-03), dt -> 0.00011
+t 0.6070 ok (3 its) smallest s.v. 4.9e-16 | iota0 0.2628 etabar -0.6272 pp0 0.2078 I2 0.3811 |v| 41.8 max|coef| 7.75 (50s)
+t 0.6071 ok (5 its) smallest s.v. 5.5e-16 | iota0 0.2638 etabar -0.6264 pp0 0.2096 I2 0.3832 |v| 42.0 max|coef| 7.78 (53s)
+t 0.6074 failed (|G| 1.3e-01), dt -> 0.00008
+t 0.6072 failed (|G| 3.6e-03), dt -> 0.00003
+t 0.6072 ok (3 its) smallest s.v. 6.0e-16 | iota0 0.2638 etabar -0.6260 pp0 0.2098 I2 0.3836 |v| 42.1 max|coef| 7.81 (56s)
+t 0.6072 ok (3 its) smallest s.v. 6.6e-16 | iota0 0.2632 etabar -0.6256 pp0 0.2091 I2 0.3831 |v| 42.3 max|coef| 7.87 (58s)
+t 0.6073 ok (3 its) smallest s.v. 9.3e-17 | iota0 0.2626 etabar -0.6247 pp0 0.2084 I2 0.3829 |v| 42.7 max|coef| 7.95 (60s)
+t 0.6074 failed (|G| 4.2e-03), dt -> 0.00003
+t 0.6073 ok (3 its) smallest s.v. 4.3e-16 | iota0 0.2619 etabar -0.6244 pp0 0.2075 I2 0.3822 |v| 42.9 max|coef| 8.00 (62s)
+t 0.6073 ok (4 its) smallest s.v. 5.0e-16 | iota0 0.2616 etabar -0.6236 pp0 0.2073 I2 0.3824 |v| 43.2 max|coef| 8.08 (64s)
+t 0.6074 failed (|G| 6.3e-03), dt -> 0.00002
+t 0.6074 ok (4 its) smallest s.v. 5.3e-16 | iota0 0.2609 etabar -0.6235 pp0 0.2064 I2 0.3816 |v| 43.4 max|coef| 8.11 (67s)
+t 0.6074 ok (3 its) smallest s.v. 6.7e-16 | iota0 0.2606 etabar -0.6228 pp0 0.2062 I2 0.3818 |v| 43.6 max|coef| 8.17 (69s)
+t 0.6075 failed (|G| 3.3e-03), dt -> 0.00002
+t 0.6074 ok (3 its) smallest s.v. 6.5e-17 | iota0 0.2601 etabar -0.6227 pp0 0.2055 I2 0.3812 |v| 43.8 max|coef| 8.20 (71s)
+t 0.6074 ok (3 its) smallest s.v. 5.7e-16 | iota0 0.2598 etabar -0.6221 pp0 0.2053 I2 0.3812 |v| 44.0 max|coef| 8.26 (73s)
+t 0.6075 failed (|G| 1.4e-03), dt -> 0.00001
+t 0.6075 ok (3 its) smallest s.v. 2.6e-16 | iota0 0.2595 etabar -0.6220 pp0 0.2048 I2 0.3808 |v| 44.1 max|coef| 8.28 (75s)
+t 0.6075 ok (3 its) smallest s.v. 1.7e-16 | iota0 0.2592 etabar -0.6216 pp0 0.2045 I2 0.3808 |v| 44.3 max|coef| 8.32 (77s)
+t 0.6075 ok (3 its) smallest s.v. 5.8e-16 | iota0 0.2584 etabar -0.6211 pp0 0.2035 I2 0.3800 |v| 44.6 max|coef| 8.40 (79s)
+t 0.6076 failed (|G| 5.5e-03), dt -> 0.00001
+t 0.6075 ok (4 its) smallest s.v. 7.1e-16 | iota0 0.2583 etabar -0.6207 pp0 0.2036 I2 0.3803 |v| 44.7 max|coef| 8.43 (81s)
+t 0.6075 failed (|G| 6.5e-04), dt -> 0.00001
+t 0.6075 ok (3 its) smallest s.v. 4.9e-16 | iota0 0.2581 etabar -0.6206 pp0 0.2032 I2 0.3800 |v| 44.8 max|coef| 8.45 (84s)
+t 0.6075 ok (2 its) smallest s.v. 1.5e-16 | iota0 0.2578 etabar -0.6204 pp0 0.2029 I2 0.3799 |v| 44.9 max|coef| 8.48 (85s)
+t 0.6076 ok (3 its) smallest s.v. 4.8e-16 | iota0 0.2574 etabar -0.6200 pp0 0.2025 I2 0.3796 |v| 45.1 max|coef| 8.53 (87s)
+t 0.6076 ok (3 its) smallest s.v. 5.7e-16 | iota0 0.2568 etabar -0.6193 pp0 0.2018 I2 0.3793 |v| 45.5 max|coef| 8.61 (88s)
+t 0.6076 failed (|G| 7.6e-03), dt -> 0.00001
+t 0.6076 ok (4 its) smallest s.v. 5.1e-16 | iota0 0.2563 etabar -0.6191 pp0 0.2011 I2 0.3787 |v| 45.7 max|coef| 8.66 (91s)
+t 0.6076 failed (|G| 2.2e-03), dt -> 0.00001
+t 0.6076 ok (4 its) smallest s.v. 6.7e-16 | iota0 0.2563 etabar -0.6188 pp0 0.2012 I2 0.3790 |v| 45.7 max|coef| 8.68 (94s)
+t 0.6076 ok (3 its) smallest s.v. 5.3e-16 | iota0 0.2558 etabar -0.6186 pp0 0.2006 I2 0.3785 |v| 45.9 max|coef| 8.72 (96s)
+t 0.6076 failed (|G| 1.3e-03), dt -> 0.00000
+t 0.6076 ok (3 its) smallest s.v. 5.1e-16 | iota0 0.2558 etabar -0.6184 pp0 0.2007 I2 0.3787 |v| 46.0 max|coef| 8.73 (98s)
+t 0.6076 ok (3 its) smallest s.v. 4.2e-16 | iota0 0.2554 etabar -0.6182 pp0 0.2001 I2 0.3783 |v| 46.1 max|coef| 8.77 (100s)
+t 0.6076 failed (|G| 9.0e-04), dt -> 0.00000
+t 0.6076 ok (3 its) smallest s.v. 6.3e-16 | iota0 0.2554 etabar -0.6180 pp0 0.2002 I2 0.3784 |v| 46.2 max|coef| 8.78 (102s)
+t 0.6076 ok (3 its) smallest s.v. 3.7e-16 | iota0 0.2551 etabar -0.6178 pp0 0.1998 I2 0.3781 |v| 46.3 max|coef| 8.81 (104s)
+t 0.6076 failed (|G| 4.6e-04), dt -> 0.00000
+t 0.6076 ok (3 its) smallest s.v. 3.3e-16 | iota0 0.2550 etabar -0.6177 pp0 0.1998 I2 0.3782 |v| 46.4 max|coef| 8.83 (107s)
+t 0.6076 ok (3 its) smallest s.v. 4.3e-16 | iota0 0.2548 etabar -0.6175 pp0 0.1995 I2 0.3779 |v| 46.5 max|coef| 8.85 (109s)
+t 0.6076 ok (4 its) smallest s.v. 5.0e-16 | iota0 0.2546 etabar -0.6171 pp0 0.1994 I2 0.3780 |v| 46.7 max|coef| 8.89 (111s)
+t 0.6076 failed (|G| 1.9e-03), dt -> 0.00000
+t 0.6076 failed (|G| 5.3e-05), dt -> 0.00000
+end t 0.6076 |F| 2.26e+01

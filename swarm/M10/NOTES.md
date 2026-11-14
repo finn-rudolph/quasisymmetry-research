@@ -7,7 +7,10 @@ B_2 = 8 SS dims + 8 gauges + 3 odd top-order dirs; most SS dims are top-order da
 R6-R7: o FACTORS THROUGH THE FIRST-ORDER DATA: on B_2^SS (P_5), o = Phi(etabar, iota0, p'(0)) (G0 = B0 = 1):
 D o vanishes (1e-11) on all tangent directions that fix the order<=1 data; orders 2, 3 are slaved to them on B_2^SS.
 So o = 0 is 4 equations in 3 unknowns (SS); by count NO zeros; numerics: |Phi| -> 0 only toward iota0, p'(0) -> 0.
-At P_4 o depends on order<=2 data (rank 5, 1 condition: zero surfaces, M3's zero). Next: P_6 in SS, then vacuum.
+At P_4 o depends on order<=2 data (rank 5, 1 condition: zero surfaces, M3's zero).
+R8-R9 (P_6): SS homotopy P_5 -> P_6 runs well to t = .6076 then folds; bifrank.py: at P_6 the 9 bifurcation
+conditions are controlled by order>=2 data only to rank 7: 2 conditions fall on (etabar, iota0, p'(0)), so B_6^SS
+lies over at most a curve in lambda-space. Next: find an SS P_6 seed (LM / slope descent), o_6 there; vacuum.
 
 ## Plan (from MISSION.md)
 1. P_5: zeros of o on B_n with bounded data (homotopy, several seeds) -- now in the SS class first (o real, R^4?).
@@ -68,3 +71,17 @@ At P_4 o depends on order<=2 data (rank 5, 1 condition: zero surfaces, M3's zero
   <= 2 data (5 dims) and o in R^1: zero set = hypersurface (M3's regular zero).
   Explains the referee's puzzle (count expected a 10-dim zero set at P_5): the count treated all of B_2 (19-20
   dims) as acting on o; 8 are gauges, 3 odd top-order, and of the 8-9 SS dims only lambda (3) acts.
+- R8 (p6seed.py, p6_N6_n2_b.txt/.pkl): Newton homotopy F(w) - (1-t) F(w0) for the SS bordered system of P_6 from
+  sym seed b padded (|F(w0)| 57.7): t = .05 ... .58 in 3-4 Newton its per step at bounded data (|v| 31-41, coef <= 8;
+  M3's full-space homotopy crawled at t = .008), then a FOLD at t = .6076: t stops advancing while the state drifts
+  (iota0 .264 -> .255, pp0 .21 -> .20, I2 .38, |v| 42 -> 47). Not a decision (one path).
+- R9 (bifrank.py): which base data control the bifurcation conditions? At a point of A_N^SS (seed b padded and
+  re-solved axisymmetrically), W = range([J_g, b, J_B]) - range(J_g) (dim QS coker + 1), M = W^T d(J_n v)/dza on
+  T A_N^SS, rank of M on directions fixing all data of order <= k:
+      k:          -1   0   1   2   3   4   5   6
+      P_5 (5 cond) 5   5   5   2   1   0   0       dim A_5^SS = 14 (p' free); free dirs 14 12 11 8 7 4 1
+      P_6 (9 cond) 9   8   7   4   3   1   0   0   dim A_6^SS = 15;            free dirs 15 13 12 9 8 5 4 0
+  (gaps: P_5 smallest kept s.v. 1.2e-3 vs 1e-13; P_6 1.6e-2 vs 6.6e-14 at k = 1.) At P_5 order>=2 data absorb all 5
+  conditions (B_5^SS is a graph over lambda: R6-R7); at P_6 only 7 of 9: two conditions on lambda = (etabar, iota0,
+  p'(0)), so B_6^SS (codim 9, dim 6 if nonempty) projects to at most a curve in lambda-space; the order-5,6 data
+  never enter the conditions. Slope at this P_6 base: .83.
