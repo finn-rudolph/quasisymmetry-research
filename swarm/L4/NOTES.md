@@ -1,6 +1,6 @@
 # L4 NOTES (lead 4: a vacuum theorem from the surface-free test)
 
-Status: round 5 (Lemma 2: C=0 class excluded at a regular closed axis). Next: class (b) for vacuum = far from seeds (Cartesian jet search with |gF x gG|(0)=1 gauge).
+Status: round 6 (Lemma 3 + Theorem V3: vacuum with a closed axis => class (b) only). Running: jetsearch2.py (perturbed symmetric starts).
 
 ## Results
 1. **Lemma 1** (proved, exact check) `lemma1_test_structure.md`, `check_identity.py`:
@@ -43,7 +43,14 @@ Status: round 5 (Lemma 2: C=0 class excluded at a regular closed axis). Next: cl
    kappa = grad_perp ln|B| on the axis => axis straight. So class (a) of Theorem A (C == 0; for vacuum =
    quasi-poloidal) cannot reach a regular CLOSED axis. Also: C != 0 => |B| constant along the axis.
 6. Jet search (`jetsearch.py`), first run N=10 (gauge G(0)=1, chi_yz=0): all converged jets on the degenerate
-   branch gF || gG at 0 (sin = 0.00), as C7 found. Gauge changed to |gF x gG|(0) = 1.
+   branch gF || gG at 0 (sin = 0.00), as C7 found. Gauge |gF x gG|(0) = 1, N=12: random starts DIVERGE (|y|
+   -> 1e4, residual 1 after 600 evaluations, 130 s each); stopped. Random harmonic jets are too far from the
+   solution set for LM. Replaced by `jetsearch2.py`: exact axisymmetric jet (rotated into the gauge) + random
+   non-symmetric perturbation of relative size delta, rows equilibrated per degree.
+   N=10, delta=0.1 (`jetsearch2_N10.txt`): 4/4 starts reach residual 1e-6 (not round-off) with Killing defect
+   0.1-0.3 at ALL K=3..7, distance 0.4-1.8 from the seed. Expected and not evidence: at N=10 the system is
+   underdetermined (117 unknowns, 86 rows) and the linear count shows 3-jets constrained only from N~13 on.
+   Running N=13 (192 unknowns, 222 rows), delta=0.15, 6 starts -> `jetsearch2_N13.txt`.
 
 7. **Lemma 3 + Theorem V3** (proved given V2) in `vacuum_theorem.md`: no Euclidean-symmetric vacuum field has nested
    tori (dense lines) around a closed curve (invariant core => rotation; axisymmetric vacuum flux obeys the maximum

@@ -1,0 +1,2 @@
+N=13 delta=0.15 c1=0.3 c3=0.4: unknowns 192, rows 220+2; seed residual 3.0e-01, seed Killing defect max 2e-09
+start 0: res 6.4e+00 -> 6.9e-05 (400 ev, 156s); Killing defect start K=10:4e-01 -> by K: 3:4e-02 4:2e-02 5:2e-02 6:2e-02 7:3e-02 8:8e-02 9:1e-01 10:1e-01; rel. distance from seed (deg<=N-3) 259.30

@@ -1,0 +1,5 @@
+N=10 delta=0.1 c1=0.3 c3=0.4: unknowns 117, rows 84+2; seed residual 3.0e-01, seed Killing defect max 2e-10
+start 0: res 3.5e+00 -> 8.5e-07 (400 ev, 46s); Killing defect start K=7:3e-01 -> by K: 3:2e-01 4:3e-01 5:3e-01 6:3e-01 7:3e-01; rel. distance from seed (deg<=N-3) 0.81
+start 1: res 4.3e-01 -> 1.6e-06 (400 ev, 47s); Killing defect start K=7:2e-01 -> by K: 3:2e-01 4:2e-01 5:2e-01 6:2e-01 7:2e-01; rel. distance from seed (deg<=N-3) 0.66
+start 2: res 4.1e-01 -> 1.0e-06 (400 ev, 48s); Killing defect start K=7:2e-01 -> by K: 3:2e-01 4:1e-01 5:1e-01 6:7e-02 7:4e-02; rel. distance from seed (deg<=N-3) 0.36
+start 3: res 9.0e+00 -> 7.5e-06 (400 ev, 44s); Killing defect start K=7:2e-01 -> by K: 3:1e-01 4:1e-01 5:2e-01 6:2e-01 7:2e-01; rel. distance from seed (deg<=N-3) 1.82

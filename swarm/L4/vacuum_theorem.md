@@ -1,5 +1,14 @@
 # Vacuum theorems from the surface-free test (L4)
 
+**Summary.** (V0) Locally, weak quasisymmetry of a vacuum field is exactly the one equation $T=0$; the higher
+determinants are $B$-derivatives of $T$. (V1) At axisymmetric vacuum seeds the linearised test is rigid for every
+toroidal mode (also non-integer) and in formal 3D jets: only rigid motions and symmetric directions (exact mod p).
+(V2) P1's Theorem A holds for vacuum: a weakly QS vacuum field jet-close at one point to an axisymmetric or helical
+vacuum seed is Euclidean-symmetric (exact certificates at six rational vacuum seeds). (Lemma 2) $C=u\cdot B\equiv0$
+is impossible near a regular closed axis. (Lemma 3) No Euclidean-symmetric vacuum field has nested tori around a
+closed axis. (V3) Hence a weakly QS vacuum field with nested tori around a regular closed axis exists only in
+P1's class (b): every adapted 8-jet in the determinantal set $Z$. Open: class (b) itself.
+
 Vacuum: $B=\nabla\chi$ on a connected open set $\Omega\subset\mathbb R^3$, $\Delta\chi=0$ ($\chi$ may be
 multivalued, e.g. $a\varphi+$single-valued); $B$ is real-analytic. $F=|B|^2$, $G=B(F)$, $H=B(G)$,
 $T=\det(\nabla F,\nabla G,\nabla H)$. Weak QS near a point: $u$ with $\operatorname{div}u=0$, $[u,B]=0$,
