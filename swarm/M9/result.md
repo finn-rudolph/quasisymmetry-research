@@ -47,8 +47,9 @@ kernel = g_7 + <v>; M_8: rank 325, kernel = g_8 (the top coefficients that would
 stage 11). So at the base point the class-(b) structure predicted by P1 (R25) is seen: O_2 is singular with v(0) in its
 kernel, and v extends level by level, one level per chart stage.
 Rank increments at this Z-jet: 5 -> 6: +57 (seed A +58), 6 -> 7: +72 (= +72), 7 -> 8: +91 (seed A: +90). At the last
-step all of ker M_7 (6-dim) is obstructed at the unadjusted jet: extending v to level 8 costs at least one scalar
-condition on the jet, as P1's "further conditions at each order" says.
+step all of ker M_7 (6-dim) is obstructed, but this jet is flat only to the order stage 10 gives, short of what the
+row syzygies of M_8 need, so the step 7 -> 8 here says nothing about squareness (M8: squareness of the O_2 step is
+structural); it only shows that v's extension to level 8 is not automatic before stage 11.
 
 ## 4. Degree 11 (in progress)
 Z-membership is automatic for chart jets from stage 9, so "class-(b) jets beyond X-degree 11" is the same question as

@@ -57,7 +57,8 @@ R4 (P1's kernel tower at the stage-10 jet, tower.py, nt = 10, R = .3): M_3..M_5 
   Reading: class (b) at x0 = O_2 singular (rank M_6 = 162) with v in its kernel; each further level K needs v to extend
   to ker M_K (rank M_K = cols - 6), which the chart's stage K + 3 enforces; at stage 10 the 6 -> 7 extension holds.
   Rank increments at the Z-jet: 5->6: +57 = 51 + 6 (seed A: 51 + 7), 6->7: +72 = 67 + 5, 7->8: +91 = 85 + 6 (all of
-  ker M_7 obstructed at the unadjusted jet: v's extension to level 8 is at least one scalar condition on the jet).
+  ker M_7 obstructed at the unadjusted jet; NOT evidence against squareness: the jet is not flat to the order M_8's
+  syzygies need. It only shows v's extension to level 8 is not automatic before stage 11).
 
 R5 (e-chart, independent branch; convert(..., uflow=True) adds the u-flow dq2/ds = m mu, needed when mu != 1; it
   reproduces the s-gauge numbers exactly). L5's own e-chart degree-8 jet pol_e8_N8 (L5 slice, a different branch from
@@ -66,6 +67,11 @@ R5 (e-chart, independent branch; convert(..., uflow=True) adds the u-flow dq2/ds
   s2e_from_s9_N8 of the s-gauge degree-9 solution: rank 162, |M v|/(|M||v|) = 4e-16, 6e-16: in Z.  So the e-chart also
   forces Z from degree 9; and M2's homotopy from L5's R-jet pol_e8_N8 to e-chart degree 9 diverged (|w| -> inf), as
   Theorem A predicts for an R-jet (it can only reach stage 9 by moving its 8-jet into Z).
+
+R6 (independent branch b1 from L5's N=4 start s1, branch.py; same fixed slice): N=5..9 by homotopy (|F| 2.5e-10 at
+  N=9; the 3-jet had to move from .43 to 13 between N=8 and N=9). Stage 8: in R (sigma_163/sigma_1 = 4.7e-7 vs 1e-17,
+  M v fails only in the top Raychaudhuri rows, 5e3). Stage 9: in Z (rank 162, sigma_163/sigma_1 = 1.7e-17,
+  |M v|/(|M||v|) = 6e-17).  So the forcing at stage 9 holds on a second s-gauge branch.
 
 ## Dead ends
 - Stage-11 LM in coordinates rescaled by rho = .3 (f11_multistart.py, free slice, from M2's degree-10 point):
