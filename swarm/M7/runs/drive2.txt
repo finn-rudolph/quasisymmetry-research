@@ -1,1 +1,7 @@
 === 3 8 1 swarm/M7/sol_N3_M8_p1_s2.npz 2000
+N=3 M=8 Nth=40 planar=True nx=272 nres=1241 |r0|=1.091e+02
+  start: b1:8.0e-05 a1:1.5e-03 c1:2.2e-04 a2:6.2e-02 b2:5.0e-03 c2:5.7e-02 d1:5.0e-03 e1:2.2e-02 a3:9.1e+00 b3:4.1e-01 c3m:4.1e+00 c3:1.0e+01 d2:4.6e-01 phi4:1.1e+02
+  nfev=2000 time=173s |r|=6.199e-06 status=0
+  b1:2.8e-06 b1s:3.4e-17 a1:9.1e-07 c1:2.0e-06 a2:7.6e-07 b2:2.8e-07 c2:7.5e-07 d1:2.8e-07 e1:1.3e-06 a3:1.6e-06 b3:2.4e-06 c3m:1.6e-06 c3:9.6e-07 d2:1.9e-06 phi4:2.6e-06 per:4.1e-10
+  largest block norm 2.07e+01, largest last-2-mode norm 1.61e-03
+=== 3 12 1 U:swarm/M7/u_c_N3_M8_p1.npz 2000
