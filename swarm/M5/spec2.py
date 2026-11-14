@@ -2,7 +2,7 @@
 independent field lines (M5; adapted from swarm/L1/fl_spectrum.py).  Vacuum => phi_B = Phi/G; lines are traced
 with phi_B as time (RK4, NSTEP steps per field period) and |B|(phi_B) is fitted by
 sum_mn b_mn cos((m iota - n NFP) phi_B + phase), m <= M, |n| <= N (iota refined to 1e-9).
-Start points: phi = PHI0 (default 0), outboard, R = R_axis + s (R_bdy - R_axis), Z = 0 for PHI0 = 0, otherwise the
+Start points (env SPEC_AXIS=1: relative to the actual magnetic axis, axis.py): phi = PHI0 (default 0), outboard, R = R_axis + s (R_bdy - R_axis), Z = 0 for PHI0 = 0, otherwise the
 point at fraction s on the segment from the axis to the boundary point at theta = 0 of the plane phi = PHI0.
 Prints per line: iota, max breaking / B00, rms breaking (sqrt of the sum of squares of all non-symmetric amplitudes)
 / B00, top modes, fit residual.  Appends a json line to OUT if given.
@@ -44,6 +44,14 @@ def axis_RZ(phi):
 
 Ra, Za = axis_RZ(PHI0)
 (Rb,), (Zb,) = fourier_surface(D, np.zeros(1), np.full(1, PHI0))
+import os
+if os.environ.get("SPEC_AXIS") and PHI0 == 0:            # lines relative to the actual magnetic axis (axis.py)
+    import jax.numpy as jnp
+    from axis import make_axis_finder
+    find, _ = make_axis_finder(jnp.array(Y), jnp.array(np.repeat(sg, ys.shape[0])), ys.shape[0], NFP, G)
+    p_, ares_, _ = find(jnp.array(c), [Ra, 0.0])
+    print(f"actual axis at phi=0: R {p_[0]:.8f} Z {p_[1]:.1e} (shift {(p_[0] - Ra) / (Rb[0] - Ra):+.4f} Delta); lines at R_ax + s Delta", flush=True)
+    Rb = Rb + (p_[0] - Ra); Ra, Za = p_[0], p_[1]
 x = np.array([[(Ra + s * (Rb[0] - Ra)) * np.cos(PHI0), (Ra + s * (Rb[0] - Ra)) * np.sin(PHI0), Za + s * (Zb[0] - Za)] for s in ss])
 h = 2 * np.pi / NFP / NSTEP
 T = ntr * NFP * NSTEP

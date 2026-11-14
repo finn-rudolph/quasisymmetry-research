@@ -1,6 +1,6 @@
 # M5 notes (open item 3: near precise QA / QH, does the Boozer breaking tend to zero?)
 
-Status 11-14 10:55: ARTEFACT FOUND in L1's and my A-series QA runs (axis drift, R4). New boz3.py (lines relative to the actual axis) running: QA B1 (bz3_QA_B1.txt) from the A3 field.
+Status 11-14 11:20: QA axis-relative run B2 (boz3, rho=.05..3, K=200, lam 0, from B1 it1) running: bz3_QA_B2.txt, ~35 s/it after speed-up (rsqrt, one thread per line), 3-6%/it. QH next.
 
 ## Setup
 - `vac.py`: copy of swarm/L1/vac.py (load() looks in swarm/M5 then swarm/L1; DESC data precise_QA.npz /
@@ -55,6 +55,16 @@ Status 11-14 10:55: ARTEFACT FOUND in L1's and my A-series QA runs (axis drift, 
   shrinking the sampled region, not better QS. All radius statements must use axis-relative lines.
 - boz3.py: start points x0_i = (R_ax + rho_i Delta, 0, Z_ax) of the current field; Jacobian includes the axis
   motion (implicit function theorem on the period map + tangent-linear in x0); FD check rel err 1e-5..6e-7.
+
+- R5 axis-relative profile of the A3 field (SPEC_AXIS=1 spec2.py, val_axis.jsonl, profile.py; axis +0.124 Delta):
+  rms breaking at rho = .02/.05/.1/.15/.2/.25/.3/.35/.4 = 1.3e-7/2.3e-7/3.1e-7/3.0e-7/1.2e-6/3.9e-6/1.0e-5/2.5e-5/
+  5.4e-5: small only inside the region the drifted lines covered (rho <= .18), steep growth outside (local powers
+  4-8: (1,2) ~ rho^4.2, (4,1),(6,1) ~ rho^7.5). Near the axis (1,2) ~ rho^0.9 (first order, sane).
+- B1 (boz3, axis-relative lines rho=.05..3, from the A3 field): start 1.6e-7 .. 7.4e-6; it 0 total 7.9e-6 -> 2.9e-6.
+  b10 (symmetric (1,0) amplitude) = 0.12 rho: radius gauge, linear.
+
+- Speed-up (boz3): rsqrt instead of pow(-1.5) and one thread per line: 3x (35 s per LM iteration, 6 lines, K=200).
+  With axis-relative lines the momentum extrapolation is accepted (both trials) in B2.
 
 ## Next steps
 1. Validate L1's in2 QA field on independent lines (s = .05...4) and check the measurement (NSTEP, transits).

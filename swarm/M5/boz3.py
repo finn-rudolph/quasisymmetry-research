@@ -44,13 +44,13 @@ NC = 128 if T % 128 == 0 else NFP * NSTEP                 # steps per Jacobian c
 
 
 def Bonly(x, Wc):
-    d = x[None, :] - Y; ir3 = jnp.sum(d * d, 1) ** -1.5
+    d = x[None, :] - Y; ir = jax.lax.rsqrt(jnp.sum(d * d, 1)); ir3 = ir * ir * ir
     R2 = x[0] ** 2 + x[1] ** 2
     return -(Wc * ir3) @ d + G * jnp.array([-x[1], x[0], 0.0]) / R2
 
 
 def BdB(x, Wc):
-    d = x[None, :] - Y; r2 = jnp.sum(d * d, 1); ir = 1 / jnp.sqrt(r2); ir3 = ir ** 3; ir5 = ir3 * ir * ir
+    d = x[None, :] - Y; r2 = jnp.sum(d * d, 1); ir = jax.lax.rsqrt(r2); ir3 = ir * ir * ir; ir5 = ir3 * ir * ir
     R2 = x[0] ** 2 + x[1] ** 2
     B = -(Wc * ir3) @ d + G * jnp.array([-x[1], x[0], 0.0]) / R2
     gp = jnp.array([[2 * x[0] * x[1], -R2 + 2 * x[1] ** 2, 0.0], [R2 - 2 * x[0] ** 2, -2 * x[0] * x[1], 0.0], [0.0, 0.0, 0.0]]) / R2 ** 2
@@ -73,6 +73,20 @@ def trace_s(x0, c):
 
 
 trace_many = jax.jit(jax.vmap(trace_s, in_axes=(0, None)))
+import threading
+
+
+def par_map(fn, n):
+    out = [None] * n
+    def run(i):
+        out[i] = fn(i)
+    th = [threading.Thread(target=run, args=(i,)) for i in range(n)]
+    [t.start() for t in th]; [t.join() for t in th]
+    return out
+
+
+def par_trace(x0s_, c):                                   # one thread per line (XLA releases the GIL)
+    return np.array(par_map(lambda i: np.array(trace_s(jnp.array(x0s_[i]), c)), len(x0s_)))
 
 
 @jax.jit
@@ -90,7 +104,8 @@ def trace_full(x0, c):
 @jax.jit
 def bp_chunk(P):                                          # [n,3] -> d B / d a  [n, 3, K]
     d = P[:, None, :] - Y[None]
-    g = -d * (SG * jnp.sum(d * d, -1) ** -1.5)[..., None]
+    ir = jax.lax.rsqrt(jnp.sum(d * d, -1))
+    g = -d * (SG * ir * ir * ir)[..., None]
     g = g.reshape(P.shape[0], 2 * NFP, Ns, 3).sum(1)
     return jnp.einsum('nsc,sk->nck', g, Vj)
 
@@ -209,7 +224,7 @@ def evaluate(a, iotas, store=None):                       # axis + primal traces
     p, ares, _ = afind(c, axp[0])
     if store is not None:
         store.append(p)
-    return resid(np.array(trace_many(jnp.array(starts(p)), c)), iotas)
+    return resid(par_trace(starts(p), c), iotas)
 
 
 def jacobian(a, iotas):
@@ -218,8 +233,9 @@ def jacobian(a, iotas):
     dp = np.array(aper_jac(jnp.zeros(K), jnp.array(p), jnp.array(cS + V @ a)))                # d res / d a [3, K]
     dp = -np.linalg.lstsq(Jax, dp, rcond=None)[0]                                             # d (R, Z)_axis / d a
     x0n = starts(p); sym10.clear()
+    JL = par_map(lambda i: jac_line(x0n[i], c), len(ss))
     for i in range(len(ss)):
-        s, ds, dsx = jac_line(x0n[i], c)
+        s, ds, dsx = JL[i]
         ds = ds + dsx[:, [0, 2]] @ dp
         _, A = qsres(s, iotas[i]); co = np.linalg.lstsq(A, s * win, rcond=None)[0]; sym10.append(float(np.hypot(co[1], co[2]) / co[0]))
         _, A = qsres(s, iotas[i]); Q, _ = np.linalg.qr(A)
@@ -246,8 +262,8 @@ if os.environ.get("BZ_CHECK"):
         e = np.zeros(K); eps = 1e-6; e[k] = eps
         fixed = list(iotas)
         cp_, cm_ = jnp.array(cS + V @ e), jnp.array(cS - V @ e)
-        rp, _ = resid(np.array(trace_many(jnp.array(starts(afind(cp_, axp[0])[0])), cp_)), list(fixed), False)
-        rm, _ = resid(np.array(trace_many(jnp.array(starts(afind(cm_, axp[0])[0])), cm_)), list(fixed), False)
+        rp, _ = resid(par_trace(starts(afind(cp_, axp[0])[0]), cp_), list(fixed), False)
+        rm, _ = resid(par_trace(starts(afind(cm_, axp[0])[0]), cm_), list(fixed), False)
         fd = (rp - rm) / (2 * eps)
         print(f"  FD check col {k}: |J col| {np.linalg.norm(J[:, k]):.3e}  rel err {np.linalg.norm(fd - J[:, k]) / np.linalg.norm(fd):.1e}", flush=True)
     sys.exit()
