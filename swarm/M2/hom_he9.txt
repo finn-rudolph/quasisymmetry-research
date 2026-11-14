@@ -1,0 +1,1 @@
+[he9] N=9 K0=5: genuine 46, rank M 440, |F_H(y0)|=1.78e+04

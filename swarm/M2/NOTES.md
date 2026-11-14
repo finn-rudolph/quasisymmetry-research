@@ -1,7 +1,7 @@
 # M2 NOTES: the chart (p, b = B^2, e = |grad p|^2) at X-degree 8 and 9
 
-STATUS (14 Nov, ~10:15): tools built; s-gauge N=8 solved (L5 had a stall); counts predict that first-order
-non-symmetric jets die at s-gauge X-degree 11 (overdetermined by 13 on the 6- and 7-jet). N=9 homotopy running.
+STATUS (14 Nov, ~10:45): L5's chart (e-chart, slice C0=0.7, |X_e(0)|=1) N=8 SOLVED and checked to 46 digits;
+s-gauge N=8, N=9 solved (float64, regular). Counts predict death at s-gauge degree 11. e-chart N=9 homotopy running.
 
 ## Method (files)
 - m2lib.py: Elim (split of the stage-N system at level K0; level = X-degree, beta/C/D degree + 1; equations
@@ -37,6 +37,16 @@ R3 (counts, s-gauge sfix, es=1, C0=.7, at the N=8 solutions): conditions on the 
   non-solution points (generic rank of M; at solutions the rank of M can only drop -> more conditions).
   CLAIM (counting, heuristic): first-order non-symmetric jets (e_s(0) != 0) cannot exist at s-gauge degree 11
   unless 13+ conditions become dependent on the solution set (as they do on the symmetric locus).
+
+R4 (e-chart N=8 EXISTS; numerical + mpmath): homotopy F_H(y) = (1-tau) F_H(y0) from L5's chain_s4_N7.npy with the
+  manifold-Newton corrector reaches tau=1 in 20 s (hom_he8.txt); polished: |F| 1e-11, Jacobian rank 436 = net,
+  s_min 1.7e-5 (pol_e8_N8.npy). mpcheck.py (residual in mpmath, steps from the float64 pseudo-inverse):
+  |F| 8e-12 -> 8e-20 -> 4e-30 -> 5e-40 -> 1e-46 at 50 digits, total displacement 6.1e-10: an exact solution of the
+  truncated N=8 system lies within 6e-10 of the float point. C0=.7, mu0=u.grad e=1.22 (non-symmetric at first
+  order). The 4-jet barely moves (|yL| 8.168 -> 8.202); levels 5-8 are large (54-100). L5's N=8 'stall' = solver.
+R5 (s-gauge N=9 EXISTS; float64): homotopy from ts_t8a_N8 (adaptive, 261 s, hom_run.py), polished |F| 1.6e-11,
+  rank 607 = net + 1, s_min 5.5e-6, Newton step 1e-9 (pol_s9_N9.npy). 4-jet coefficients O(1), levels >= 5 up to
+  220. Not yet checked in mpmath (s_min^2 ~ |F|: needs it).
 
 ## Dead ends
 - VarPro with LM (scipy trf) on the low jet: drifts to |yL| ~ 1e4 (e-chart) or to huge coefficients (s-gauge),
