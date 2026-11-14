@@ -1,0 +1,12 @@
+swarm/M13/B2_end.npz: axis R 1.25449613 Z 6.9e-11 (shift +0.1274 Delta, res 2e-09); transits 60 NSTEP 256
+rho 0.010: iota 0.4198423464 B00 0.90731399 | rms breaking 1.34e-07 (max |sin| 1e-11) | fit res 5e-09 | (0,2) -7.3e-08, (0,1) +6.8e-08, (0,4) -6.7e-08, (0,3) +5.9e-08
+rho 0.020: iota 0.4198393553 B00 0.90731172 | rms breaking 1.32e-07 (max |sin| 1e-11) | fit res 5e-09 | (0,2) -7.1e-08, (0,1) +6.7e-08, (0,4) -6.6e-08, (0,3) +5.8e-08
+rho 0.030: iota 0.4198343940 B00 0.90730795 | rms breaking 1.28e-07 (max |sin| 1e-11) | fit res 5e-09 | (0,2) -6.7e-08, (0,4) -6.4e-08, (0,1) +6.4e-08, (0,3) +5.6e-08
+rho 0.050: iota 0.4198186413 B00 0.90729598 | rms breaking 1.17e-07 (max |sin| 1e-11) | fit res 6e-09 | (0,4) -5.8e-08, (0,2) -5.6e-08, (0,1) +5.6e-08, (0,3) +5.0e-08
+rho 0.075: iota 0.4197883007 B00 0.90727283 | rms breaking 1.00e-07 (max |sin| 1e-11) | fit res 2e-08 | (0,4) -4.7e-08, (0,1) +4.0e-08, (0,3) +3.9e-08, (0,2) -3.7e-08
+rho 0.100: iota 0.4197463007 B00 0.90724080 | rms breaking 8.58e-08 (max |sin| 1e-11) | fit res 4e-08 | (0,4) -3.3e-08, (1,-4) +3.0e-08, (0,3) +2.6e-08, (2,2) -2.5e-08
+rho 0.125: iota 0.4196929361 B00 0.90720008 | rms breaking 8.43e-08 (max |sin| 1e-11) | fit res 8e-09 | (2,2) -3.5e-08, (1,-4) +2.8e-08, (1,2) +2.6e-08, (2,-2) +2.4e-08
+rho 0.150: iota 0.4196287417 B00 0.90715087 | rms breaking 9.79e-08 (max |sin| 1e-11) | fit res 9e-09 | (2,2) -4.3e-08, (0,2) +3.6e-08, (2,-2) +3.0e-08, (1,-2) +2.7e-08
+rho 0.175: iota 0.4195539926 B00 0.90709336 | rms breaking 1.17e-07 (max |sin| 1e-11) | fit res 1e-08 | (0,2) +5.5e-08, (2,2) -4.7e-08, (0,1) -3.8e-08, (2,-2) +3.3e-08
+[1392s]
+[sw] 23 min since your last sync: update swarm/M13/NOTES.md, then run  swarm/sw sync M13 <TAG> "..."

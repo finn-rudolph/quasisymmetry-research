@@ -3,10 +3,14 @@ axis-relative lines) and fits every breaking mode by powers of rho:  b_mn(rho) =
 (a mode with poloidal number m starts at order m near a regular axis; rho is the outboard distance / Delta at
 phi = 0, an analytic function of the flux radius, so all powers j >= m are allowed).  Prints the largest modes
 with their beta_j and fit residual, and per order j the rms over modes of beta_j rho^j at rho = RHO_EVAL.
-usage: radfit.py JSONFILE [entry, default -1] [P, default 5] [rho_fit_max, default 1] [RHO_EVAL, default .3]"""
+usage: radfit.py JSONFILE [entry or "all" (default: merge all entries of the last file)] [P, default 5] [rho_fit_max, default 1] [RHO_EVAL, default .3]"""
 import sys, json, numpy as np
 rows = [json.loads(l) for l in open(sys.argv[1])]
-e = rows[int(sys.argv[2]) if len(sys.argv) > 2 else -1]
+sel = sys.argv[2] if len(sys.argv) > 2 else "all"
+if sel == "all":                                           # merge every entry of the last entry's field file
+    e = dict(rows[-1]); e["rows"] = [r for x in rows if x["file"] == e["file"] for r in x["rows"]]
+else:
+    e = rows[int(sel)]
 P = int(sys.argv[3]) if len(sys.argv) > 3 else 5
 rmax = float(sys.argv[4]) if len(sys.argv) > 4 else 1.0
 rev = float(sys.argv[5]) if len(sys.argv) > 5 else 0.3

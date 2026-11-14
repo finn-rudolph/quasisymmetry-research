@@ -37,6 +37,15 @@ content gives a much steeper law (p ~ 6-10 as seen outside), an optimiser/repres
   the 900 s limit after 9 lines (fits slow under core sharing; iota polish now parabolic); outer lines rerun
   (spec_B2b.txt/.jsonl); inner lines to be rerun into a jsonl.
 
+- W15b continued: it 2 1.888e-8, it 3 1.876e-8, it 4 1.868e-8 (0.4-0.9%/step, lin floor 1.37e-8 = 0.73 x, as at
+  B2's stall 0.67 x): F(.15) ~ 1.85e-8 vs F(.3) = 2.47e-7 (B2, K 200): ratio 1/13.4, k_eff = 3.75.
+  F/rho^4 = 3.05e-5 (.3), 3.65e-5 (.15); F/rho^3 = 9.1e-6, 5.5e-6. Pure k=4 predicts F(.075) ~ 1.15e-9, a mix
+  A rho^3 + B rho^4 through both points (A 1.8e-6, B 2.4e-5) ~ 1.5e-9; pure k=3 ~ 2.3e-9.
+- radfit.py on B2's signed spectrum (18 lines .01-.5, 5 powers per mode): fit residual <= 6e-9 but the
+  per-order terms at rho=.3 (order 2-5: 2-4e-6) are 10-30x the residual: strong cancellation between orders,
+  so the Taylor coefficients of one optimum are not a usable obstruction measure (ill-conditioned). Use F(rho_max).
+- chain1.sh: stallwait W15b (< 2% over 4 its, max 15) -> W075 (warm from W15b end, lines .0125..075, NSTEP 256).
+
 ## Plan
 1. Warm start from B2_end with lines at rho_max = .15 (.025,...,.15): does F drop by 8 (k=3), 16 (k=4) or more?
    Check first that NSTEP 128 resolves the smaller values (vs 256).
