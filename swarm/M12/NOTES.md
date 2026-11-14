@@ -37,3 +37,10 @@ R3 (hand, frozen coefficients; to be written up). Lemma S_ext (top block, every 
  N+5 (EF, a = 0). h is AFFINE in z, so the first-order Raychaudhuri symbol maps into z-affine polynomials of degree
  N-1: dimension N + (N-1) = 2N-1. Hence dim ker >= N+8 (EFLc), >= 7 (EFL) for EVERY jet; equality at seed A
  (17 and 7 at N=9; 15, 7 at N=7).
+R4 (14:30). Depth-2 structure (depth2.py, show_lead.py): the leading (degree N-1) parts of the depth-2 kernel elements
+ are t-INDEPENDENT polynomials in (psi,s), at seeds A, C AND at random jets: EFL: 4 = 3 (E,F only, inside Theorem A's
+ 5-dim symbol kernel g_{N-1}) + 1 (Rel-like: F ~ psi^{N-1}, L ~ psi^{N-1}); EFLc: 11 = 3 + 8.  rank of the obstruction
+ map Ob: ker sigma_{N-1} -> coker sigma_N is 3 in both forms, at seeds and random jets.
+ Alternative truncation (Raychaudhuri rows only to N-2): much worse (trunc_scan.py), P1's truncation kept.
+ soljets.py: exact mod-p NON-SYMMETRIC solution jets degree by degree (levels: 2nd-order eqs at degree l, Ray at l+1);
+ level 1 has 1 obstruction (quadratic in level-0 freedom, solved), level 2 has 7 (linear in level-1 freedom): in progress.
