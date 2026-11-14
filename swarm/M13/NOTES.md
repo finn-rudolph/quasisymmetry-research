@@ -29,6 +29,13 @@ content gives a much steeper law (p ~ 6-10 as seen outside), an optimiser/repres
   128 vs 256 differ by ~1.5e-9 per line, 192 vs 256 by ~2e-10). Start total 1.8e-7 (per line 6-9e-8);
   ONE LM step (|da| 1.1e-4) -> total 1.99e-8 (per line 4.7e-9..1.3e-8; lin floor 1.5e-8). Crashed in it 1
   (allocation failure at SW_MEM_GB=4 with NSTEP 192): restarted from its it-0 field as W15b with SW_MEM_GB=6.
+- W15b (bz3_QA_W15b.txt): 1.994e-8 -> 1.932e-8 -> 1.905e-8 (it 1), slow phase (1.4-3%/step, lin floor 1.42e-8),
+  per line 4.3e-9..1.28e-8 (outermost largest). So far F(.15)/F(.3) ~ 1/13 (k ~ 3.7); stall level pending.
+- spec3 of B2 (signed cosine amplitudes, 60 transits, NSTEP 256; sine parts 1e-11 as stellarator symmetry
+  requires): at rho .01-.05 the residual is ON-AXIS variation, (0,1) +6.8e-8, (0,2) -7.3e-8, (0,3) +5.9e-8,
+  (0,4) -6.7e-8 (rms 1.3e-7, order r^0, removable in near-axis theory), changing sign by rho ~ .15. First run hit
+  the 900 s limit after 9 lines (fits slow under core sharing; iota polish now parabolic); outer lines rerun
+  (spec_B2b.txt/.jsonl); inner lines to be rerun into a jsonl.
 
 ## Plan
 1. Warm start from B2_end with lines at rho_max = .15 (.025,...,.15): does F drop by 8 (k=3), 16 (k=4) or more?

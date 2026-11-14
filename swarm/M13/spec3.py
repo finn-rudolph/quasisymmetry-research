@@ -74,9 +74,14 @@ for i, r in enumerate(rhos):
     cand = [s_ * f + k * NFP for f in pk for s_ in (1, -1) for k in range(-3, 4)]
     cand = [cc for cc in cand if 0.02 < cc < NFP / 2]
     io = cand[np.argmin([fit(sig, cc, 2, 2)[2] for cc in cand])]
-    for dd in (1e-3, 1e-4, 1e-5, 1e-6, 1e-7, 1e-8, 1e-9, 1e-10):
+    for dd in (1e-3, 1e-4, 1e-5, 1e-6):
         cc_ = io + dd * np.arange(-10, 11)
         io = cc_[np.argmin([fit(sig, v, 3, 2)[2] for v in cc_])]
+    for dd in (1e-7, 1e-8, 1e-9, 1e-8, 1e-9):              # parabolic polish of the fit residual
+        fm, f0_, fp = (fit(sig, io + k * dd, 3, 2)[2] ** 2 for k in (-1, 0, 1))
+        cur = fp + fm - 2 * f0_
+        if cur > 0:
+            io = io + float(np.clip(0.5 * dd * (fm - fp) / cur, -3 * dd, 3 * dd))
     co, lab, res = fit(sig, io)
     b00 = co[0]
     cosd = {"%d,%d" % (m, n): float(v / b00) for (m, n, k), v in zip(lab, co) if k == "c" and (m, n) != (0, 0)}

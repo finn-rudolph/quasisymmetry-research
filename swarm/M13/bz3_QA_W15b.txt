@@ -1,0 +1,5 @@
+precise_QA K 200 lines s=[0.025, 0.05, 0.075, 0.1, 0.125, 0.15] transits 30 (T=11520) nhel 0 lam 0 RMAX 0.15; setup+eval 98s
+  start: rms breaking/line 5.61e-09 4.67e-09 6.43e-09 8.50e-09 7.85e-09 1.32e-08 | dB in/all 1.0e-02 1.1e-02 | iota [0.419837, 0.419818, 0.419788, 0.419746, 0.419693, 0.419629]
+  it 0: rms breaking/line 5.56e-09 4.39e-09 6.09e-09 8.16e-09 7.32e-09 1.29e-08 | total 1.932e-08 (lin floor 1.44e-08) | axis +0.1276 | b10 0.0030 0.0060 0.0089 0.0118 0.0147 0.0176 | dB in/all 1.04e-02 1.09e-02 | |da| 4.1e-05 mu 1e-11 (12 tries, 0 chord, cos nan, mom 0) | J 96s, 458s
+  it 1: rms breaking/line 5.69e-09 4.30e-09 5.84e-09 7.93e-09 7.12e-09 1.28e-08 | total 1.905e-08 (lin floor 1.42e-08) | axis +0.1275 | b10 0.0030 0.0060 0.0089 0.0118 0.0147 0.0176 | dB in/all 1.04e-02 1.09e-02 | |da| 3.1e-05 mu 1e-11 (4 tries, 0 chord, cos 0.95, mom 0) | J 76s, 615s
+  it 2: rms breaking/line 5.79e-09 4.25e-09 5.65e-09 7.76e-09 6.99e-09 1.28e-08 | total 1.888e-08 (lin floor 1.40e-08) | axis +0.1275 | b10 0.0030 0.0060 0.0089 0.0118 0.0147 0.0176 | dB in/all 1.04e-02 1.09e-02 | |da| 2.5e-05 mu 1e-11 (4 tries, 0 chord, cos 0.99, mom 0) | J 114s, 854s
