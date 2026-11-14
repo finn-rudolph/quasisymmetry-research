@@ -175,6 +175,31 @@ Checks consistent with the proof (exact mod p): at seeds A, C and at two non-sym
 leading parts are 4 = 3 (t-independent, dLambda = 0) + 1 (relabelling); the second-order extension of a
 t-independent x needs t-degree exactly 2 (ext_rows.py: forced t^2 term), and the joint extension exists.
 
+### 5b. Depth 2 for ALL t-independent symbol-kernel elements (both forms)
+
+General t-independent element of the frozen kernel at degree N-1: zeta_N = (rot chi, f) with f of degree N
+(Boozer: f = c (n0.x)^N), h = sym grad zeta_N, sigma = h(B,.) = grad f = d(phi) a CLOSED 1-form in (psi, s).
+(1) Raychaudhuri symbol on such h, exact in adapted coordinates: since h_tt = 0 and d_t sigma_l = 0 exactly,
+dGamma^i_tt = -h^i_l a^l (no first-order sigma term); in dGamma^i_jt the first-order part is
+(1/2)(d_j sigma^i - d^i sigma_j + d_t h^i_j), and d sigma = 0, d_t h = 0. Hence rho(h) = -(div h).a =
+-(1/2)(b.Lap(rot chi) + a_z Lap f), a = grad_B B = (b, a_z), a_z = M_zz.
+(2) Allowedness at degree N (sigma(B) = 0, L_B sigma = 0, div = 0) forces
+    zeta_{N+1,z} = -z g.(M_pp x_p) - (z^2/2) g.b + f',   zeta_{N+1,perp} = -(z^2/2)(S^chi b + a_z g) + z sigma^ + g'',
+g = grad f (the z^2 terms of sigma and of grad zeta_z cancel because g is a gradient; the z-linear terms cancel because
+Hess f is symmetric); div zeta_{N+1} = 0 needs, at z^2, b.Lap(rot chi) + a_z Lap f = 0: exactly the level-1
+Raychaudhuri condition; z^1, z^0: div sigma^ = g.b, div g'' = g.(M_pp x_p), solvable.
+(3) The z^2-coefficient zeta'' = (-(1/2)(S^chi b + a_z g), -(1/2) g.b) is z-independent, divergence-free, with closed
+sigma'' = -(1/4) grad(g.b); by (1) its Raychaudhuri image is -(1/2) a.Lap zeta'' =
+(1/4)[b.Lap(S^chi b) + 2 a_z (b.grad) Lap f] = (1/2)(b.grad)[b.Lap(rot chi) + a_z Lap f] = 0.
+(4) As in Section 5 the remaining residual is t-affine and is absorbed by the frozen second-order kernel.
+So at solution jets near J0 every t-independent element of ker sigma_{N-1} extends one level: the top two blocks have
+kernel >= 7 + 4 = 11 (Boozer) and >= (N+8) + (N+4) = 2N+12 (general form; 26 at N = 7, 30 at N = 9), the seed values.
+For the general form this is NOT yet (H_3): the third block needs Lemma D3 (Section 4): at seed A the 6 depth-3
+leading parts are t-independent, have dLambda, dc != 0 with (dLambda, dc) = grad phi, phi in a HYPERPLANE of the
+degree-(N-1) polynomials in (psi, s) (containing psi^{N-1}, the relabelling element); no chi-type element (dLambda =
+dc = 0) survives two levels (`depth3.py`). A proof would run the same zeta-computation one level further (z^3, z^4
+terms, 2-jet of B).
+
 ## 6. Scope
 
 - Covered (Boozer form): quasisymmetric equilibria with grad p != 0, all field lines closed, symmetry field u with

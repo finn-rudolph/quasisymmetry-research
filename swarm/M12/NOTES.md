@@ -75,3 +75,10 @@ R8 (16:30). LEMMA D2 PROVED at solution jets (theorem.md Sec. 5): for zeta_N = r
  element. => dim ker M^{>N-2} >= 11 near J0 = value at J0 (N = 7) => (H_2) => Theorem C (Boozer form).
  depth3.py (general form, N=7): the 6 depth-3 leading parts are t-independent and ALL involve dLambda and dc (none is
  in Theorem A's g_{N-2}); D3 needs the f-type (zeta_z = f != 0) analogue of the D2 argument.
+R9 (18:20, after the pause). Depth 2 proved for ALL t-independent symbol-kernel elements (f-type too, both forms):
+ theorem.md 5b. Key fact: for allowed h with sigma = d(phi) closed and t-independent, the Raychaudhuri symbol is exactly
+ -(div h).a (adapted coordinates: d_t sigma = 0, h_tt = 0); the forced z^2 coefficient of the extension has Raychaudhuri
+ image (1/2)(b.grad)[level-1 Raychaudhuri expression] = 0. => top-2 kernels at solution jets >= seed values in both forms.
+ General form still needs D3 (third block). depth3.py: the depth-3 potentials phi span a hyperplane (6 of N=7) of the
+ degree-(N-1) polynomials, containing psi^{N-1}; the annihilator is not a recognisable closed form (background-dependent).
+ certify_p33554393.txt complete (seeds A, C, D; 2+2 solution jets); certify at p = 67108859 running.
