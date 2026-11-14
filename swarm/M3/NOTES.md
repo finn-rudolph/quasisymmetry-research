@@ -1,8 +1,8 @@
 # M3 notes: the near-axis obstruction as a quadratic form in the non-circularity
 
-Status (11-14 10:00): P2's fourth-order family explained as second-order perturbation theory about a
-bifurcation seed (numerical). Minimising Q along B_2 drifts to infinity (Q ~ |v|^-0.6); D o|_T has rank 7 < 8.
-Next: is the rank deficiency structural (identity), and P_6 (count says o != 0 on all of B_n).
+Status (11-14 09:45): P2's 4th-order floor = 2nd-order obstruction at a bifurcation seed (validated). Third order
+(P_4): the quadratic form has regular zeros (found). Fourth order (P_5): descents along B_2 reach |o| -> 0 only at
+the singular boundary (2 seeds). Running: P_6 bifurcation seed (`bif_N6_n2_b.pkl`), then Q_6 and its rank.
 
 ## Plan (from MISSION.md, refined)
 1. Analyse P2's fourth-order family (sol_f_N5_nf4{_f05,,_f2}.pkl, nfp 2, axis mode cos(2 phi) frozen at eps):
@@ -55,6 +55,16 @@ Next: is the rank deficiency structural (identity), and P_6 (count says o != 0 o
   .0981, .0958, .0958 at eps = 1e-3, 1e-4, 3e-5, 1e-5, 3e-6, 1e-6 -> Q = .0956 (validated). The bare series has a
   cubic term ~2200 eps^3 (|v|^3 large), so its eps^2 regime is eps < 1e-5; P2's finite-eps optimum (which includes
   all higher corrections) gives .099-.102: consistent, not a proof that P2's points lie on this branch.
+
+- R11 (`trunc.py`, P_4 = third order): the P_5 seed truncates to a P_4 bifurcation seed (|J_n v| 1e-14). There:
+  Q_4 = .0176 (o in C^1), dim T = 20, D o|_T rank 2 (full), linear step to o = 0 has size 0.30, and `lsred.py`
+  (p'(0) free) converges quadratically: Q 1.8e-2, 4.5e-4, 2.8e-7, 7.8e-13 at iota0 .2149, etabar -.7052,
+  p'(0) .1389, |v| 24.4 (`lsr_N4_n2_pp.pkl`). => at THIRD order the quadratic form VANISHES on special bases
+  (regular zero, codim 4 + 2 in A_4), as the count predicts: the floor there is O(eps^3).
+- R12: P_5 seed b (`bif_N5_n2_b.pkl`) from that P_4 zero (bordered solve, |F| 2e-14): nearly stellarator-
+  symmetric (sin coefficients <= 1e-3), iota0 .211, Q_5 = .125, D o|_T rank 8, smallest s.v. 2.2e-4, linear step
+  to o = 0: 67. Descent with p'(0) free (`lsr_N5_n2_b.txt`): same as R9: Q .125/.068/.037/.022/.015 while iota0
+  .211 -> .084, p'(0) .139 -> .046, |v| 32 -> 211. Stopped. Two seeds, same picture at P_5.
 
 ## Dead ends
 (none yet)
