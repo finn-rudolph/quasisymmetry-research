@@ -7,7 +7,9 @@ import jax
 import jax.numpy as jnp
 from tpsa_tower import Tower
 
-N = int(sys.argv[1]); planar = sys.argv[2] == '1'
+N = int(sys.argv[1]); planar = sys.argv[2] in ('1', 'p1', '1i'); infl = 'i' in sys.argv[2]
+if infl:
+    from tpsa_infl import InflTower as Tower
 Ks = [int(a) for a in sys.argv[3].split(',')]
 seed = int(sys.argv[4]) if len(sys.argv) > 4 else 1
 
@@ -24,6 +26,9 @@ def rand_point(tw, seed):
     if planar:
         xf[~tw.free] = 0.0
     xf[tw.sl['sig'].start] = 1.0
+    if infl:
+        xf[tw.sl['sig'].start + 1] = 0.0
+        xf[tw.sl['sig'].start + 2] = 0.7
     return xf
 
 

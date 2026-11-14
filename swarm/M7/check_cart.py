@@ -15,8 +15,13 @@ from tpsa_tower import Tower, zharm, TP
 
 N = int(sys.argv[1]) if len(sys.argv) > 1 else 3
 K = int(sys.argv[2]) if len(sys.argv) > 2 else 14
-planar = len(sys.argv) > 3 and sys.argv[3] == 'planar'
-tw = Tower(N, K, planar=planar)
+planar = len(sys.argv) > 3 and 'planar' in sys.argv[3]
+infl = len(sys.argv) > 3 and 'infl' in sys.argv[3]
+if infl:
+    from tpsa_infl import InflTower
+    tw = InflTower(N, K, planar=planar)
+else:
+    tw = Tower(N, K, planar=planar)
 rng = np.random.default_rng(1)
 xf = np.zeros(tw.nfull)
 for nm, sl in tw.sl.items():
@@ -28,6 +33,9 @@ xf[tw.sl['j1'].start] = 0.9
 if planar:
     xf[~tw.free] = 0.0
 xf[tw.sl['sig'].start] = 1.0
+if infl:
+    xf[tw.sl['sig'].start + 1] = 0.0
+    xf[tw.sl['sig'].start + 2] = 0.7
 r, groups, B = tw.residual(jnp.array(xf[tw.ifree]), jnp.array(xf), parts=True)
 print('N', N, 'K', K, 'planar', planar, 'groups', groups)
 for k, v in B['info'].items():
@@ -76,7 +84,18 @@ nonmean = lambda F: F - F.mean(0, keepdims=True)
 out = {}
 for n in range(1, N + 1):
     E = sum(d3(Xs[a], Xs[n - a]) for a in range(n + 1)); vE = min(Vs[a] for a in range(n + 1))
-    out[f'a{n}'] = np.max(np.abs(nonmean(E)[:, :vE + 1]))
+    En = nonmean(E)
+    if infl and n >= 2:
+        hs_ = zharm(n, kmin=1)
+        M0 = np.array(dict(tw.pts)[f'a{n}'])
+        wv = np.array(tw.w.c); pref = conv(np.array((B['kap'] * 0.0).c) + np.array(conv(np.array(B['tau'].c) * 0 + 0, wv)), wv) * 0
+        nus = np.array(xf[tw.sl['kap']]); sigs = np.array(B['sig'].c)
+        rat = np.array(TP.conv(jnp.array(nus), jnp.array(np.array((B['sig'].inv()).c))))
+        pref = -2.0 * conv(rat, wv)
+        pred = sum(np.outer(tw.basis(h), pref * M0[i]) for i, h in enumerate(hs_))
+        En = En - pred
+        vE = min(vE, tw.w.v)
+    out[f'a{n}'] = np.max(np.abs(En[:, :vE + 1]))
     G = sum(d3(Xs[a], Xzz[n - a]) for a in range(n + 1)); vG = vE - 1
     out[f'b{n}'] = np.max(np.abs(nonmean(dsd(G))[:, :vG + 1]))
     J = sum((a + 1) * d3(Xc[a + 1], crs(Xs[b], Xzz[n - a - b])) for a in range(n) for b in range(n - a)
@@ -106,6 +125,11 @@ for m in range(1, N, 2):
     Q = sum(-lm(i) * (m + 1 - i) * LE(m + 1 - i) + lm(i) * dsd(LG(m - i)) for i in range(0, m + 1))
     Q[0] -= float(Pc[m])
     v = min(V[1:m + 2]) - 2
+    if infl:
+        nus = np.array(xf[tw.sl['kap']]); wv = np.array(tw.w.c)
+        rat = np.array(TP.conv(jnp.array(nus), jnp.array(np.array((B['sig'].inv()).c))))
+        Q = Q - 2.0 * (m + 1) * conv(rat, wv) * float(np.array(dict(tw.pts)[f'e{m}']))
+        v = min(v, tw.w.v)
     out[f'e{m}'] = np.max(np.abs(Q[:v + 1]))
 for k in sorted(out):
     print(f'{k}: {out[k]:.2e}')

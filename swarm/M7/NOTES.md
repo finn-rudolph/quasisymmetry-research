@@ -34,6 +34,20 @@ of Phi_{N+1} is K - lag (lag 5, 7, 10 for Phi_3, Phi_4, Phi_5 at the first try).
   terms). Smooth solutions need log-free conditions at every inflection point that the count does not show.
   Next: TPSA at an inflection point (division by s with pointwise conditions) to get the formal structure there.
 
+## R4 (11-14 11:40-12:20): inflection point is formally harmless; S_3 control solvable with a good start
+- tpsa_infl.py: Taylor tower AT a curvature zero (v-frame, sig'(0) = 0, division by s with the degree-0
+  numerators as pointwise residuals); validated by check_cart.py (N=4, K=26, all checks 1e-15..1e-9).
+  rank.py ...0i: null dims 62,66,70,74 (S_3, K = 14..26) and 93,89,85,81 (S_4): same slopes +1/-1 as at a
+  generic point, all pointwise conditions independent (full row rank). So formal power series solutions exist
+  at the inflection point with the generic freedom (no forced log terms at the formal level).
+- Planar class at a generic point: S_4 null 46 const (count 0), S_5 slope -2 (K* ~ 30; float rank lost at 22).
+- Periodic LS: the S_3 stall was a bad start. planar S_3, M=8, seed 2: LM (MINPACK) converges to 3.6e-9
+  (reg-limited); embedded in the general class it is a general S_3 solution (6e-9). Random general starts
+  stall at 0.1-0.24 (local minima). => use embedded planar solutions as starts.
+- Galerkin bookkeeping (j1, s1 fixed): general S_4 has 2M+2 more equations than unknowns, planar S_4 has 2
+  (finite: pointwise + periodicity), planar S_5 ~ 4M. Freeing j1, s1 removes 2.
+- Running: drive1.sh -> runs/drive1.txt (S_3 control M=12,16; S_4 general/planar M=8,12,16).
+
 ## Idea (M7): the obstruction is LOCAL in th, so test it at a generic point with exact Taylor series
 L2's count is a count of functions of th (data 3: axis 2 + B0 profile 1; free F_n = 1/2 per odd/even order;
 conditions C_n = n-1 from Phi_n). Such a count is local: on any th-interval where B0' != 0 (hence kappa != 0)
