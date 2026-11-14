@@ -27,3 +27,20 @@ V(B) = {zeta : div zeta = 0, (sym grad zeta) B = 0} (C4's linV, 4 first-order eq
 3. Random (non-symmetric) direction fields: does the v0-family exist at level 7 for every B? squareness; zeros of
    det O_2 on random lines; ker O_2 (strain direction S_*) there.
 4. M4's question: at det O_2 = 0, is grad psi a null direction of S_*? (needs u, psi: for QS, u from C4 Lemma L7.)
+
+## R1. zeta-formulation reproduces P1/C4 and the structure is UNIVERSAL (exact mod 67108859; t_counts.py)
+zj.py (V(B) jet matrix, linear in B) + seeds.py. Level L: rows 4*binom(L+2,3), cols 3*binom(L+3,3).
+Seed A (P1's Solov'ev, Btil = grad Psi x xi + F xi), random axisymmetric (Psi, F random, no force balance) and a
+RANDOM non-symmetric polynomial field give IDENTICAL counts:
+  L=7: 336x360 rank 336 (no syzygy), ker 24, proj on K-jets [3,8,8,8,8,8,13,24], strain projection 2.
+  L=8: 480x495 rank 472 (8 syzygies), ker 23, proj [3,6,6,6,6,6,6,11,23] (Killing only), strain projection 0.
+So the v0-family (2 strains) exists at level 7 for EVERY direction field and P1's step N=5->6 = level 7->8.
+rank O_2 := rank A_8 - rank A_8'' (A'' = columns with zero strain at 0) = 2 at all three.
+Dilation covariance: entry (row deg r, col deg d) has B-weight r-d+1, so {rank O_2 < 2} is weighted-homogeneous
+in the B-jet (weight of a degree-k coefficient = k); it is also invariant under B -> f B and rotations.
+
+## R2. Lines B0 + lam*B1 (B1 homogeneous of degree k, B0 random), exact pencil (zline.py)
+F = gcd of two random compressions det(R A_8(lam) C) (content of the 472-minors on the line), G = same for A_8''.
+k = 7, 6, 5, 4 (random non-symmetric B0): F and G are CONSTANT (compressions have degree 6/14/.. but no common
+factor): no codimension-1 degeneracy of rank A_8 met; rank O_2 = 2 on the whole line over the algebraic closure.
+So a hypersurface component of {rank O_2 < 2} cannot involve the jet coefficients of degree 4..7. k = 3,2,1 next.
