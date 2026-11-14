@@ -80,4 +80,7 @@ Status 11-14 01:00: nu-optimisation done for QA (floor-like in K) BUT nu is near
   Validation on independent lines (DESC shell points, 60 transits; spec_boz_QA_K100.txt), max mode/B00:
   rho .1/.2/.3/.4/.5/.6 = 2.3e-5/1.8e-5/1.0e-5/5.5e-6/1.3e-5/2.7e-5 (start: 6.8e-5 at .2, 2.75e-5 at .5).
   Dominant residual: (0,2) omega=-4, i.e. B on axis varying as cos(4 phi), ~1e-5..2e-5 at all rho.
-  Running: scan3.sh K=200, 400 -> boz_QA_K200.txt, boz_QA_K400.txt.
+  K=200 (boz_QA_K200.txt): 1.46e-5/7.9e-6/1.87e-5 at dB 9.3e-5 (lam 1e-2) = same as K=100: floor in K at
+  K>=100; anchor not binding (lam*dB = 1e-6 << breaking); progress after the first LM step ~2%/iteration.
+  Running: K=400 -> boz_QA_K400.txt. NEXT: radius scan (lines .1/.2/.3 and .3/.55/.8, K=200, lam 1e-2),
+  then QH (neumann.py precise_QH 0.12 32,16 40,20 48,24; nhel auto/±1).
