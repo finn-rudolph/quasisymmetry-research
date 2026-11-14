@@ -334,3 +334,36 @@ point: k(psi) u is a Killing field and C, D are flux functions there.
   natural one.
 - Scope as stated in theorem.md Section 6: local, near seeds in R_C; solutions whose jets avoid R_C (the class (b)
   analogue for (c)) are not covered; C = 0 excluded; C^10.
+
+## M14 (C4's Conjecture T), ended 14 Nov (context)
+
+Rerun here: `zfam.py 7` (Riccati family, p = 67108859): ODE and Riccati residuals zero, Cartesian residuals of
+|n|^2 - 1, S_u n, div u, [u, n] zero to degree 6, twist, kappa, div n, S_u non-zero at the base point; `zfam2.py`
+(arbitrary-F sub-family): Cartesian residuals zero to level 6, twist, kappa, div n, S_u non-zero. As recorded.
+
+**Conjecture T is false as stated: ACCEPTED.** Checked the reduction in `counterexample.md` by hand: the
+z-independent equations; S(nbar, nbar) = X_t.X_st = (1/2) d_s|X_t|^2; u(|nbar|) = 2 S(nbar, nbar) = 0; the closedness
+condition d_s(X_s.X_t) = n3(t) F'(s); a = F g + G; the compatibility X_st = X_ts and theta_st = theta_ts, which is a
+quadratic polynomial in F with t-dependent coefficients, hence (F non-constant) the Riccati equation and ODEs
+(1)-(3) (using g g' = h h'); [u, n] = 0 in the chart. The sub-family with arbitrary F (g' = 0) is right. Every member
+has the Killing symmetry d_z of n and its flux surfaces are graphs, so nothing toroidal; this kills the conjecture,
+not class (b).
+
+**Lemma F (`lemma_tori.md`): ACCEPTED.** Steps 1-5 checked: Phi_e(T) is a closed and open subset of the flux torus T'
+containing the image line, hence T'; equal enclosed volume forces T' = T; xi = a u + b n with n(a) = n(b) = 0 (uses
+[u, n] = 0, true since [u, B] = 0 and u|B| = 0); div xi = b(psi) div n; L_xi n^flat = c a'(psi) dpsi (uses L_u n^flat = 0,
+the brief's normalisation). Remarks: (i) by continuity in psi it is enough that div n and c are not identically zero
+on a dense set of tori; (ii) the analytic-continuation step (a local Killing symmetry of analytic n is global, so it
+is a frame symmetry) is right; (iii) local non-Killing second frame symmetries with monodromy are, as M14 says, not
+covered.
+
+**Rank-2 deformations (result.md Sec. 4): CLAIM (exact mod p, formal, truncated).** At a point of the Riccati family,
+3 of the 17 tangent directions of the truncated variety (M = 11, 12; second prime at M = 11) break every symmetry of n
+except u, and dtau ^ d(div n) becomes non-zero along them; second-order obstruction vanishes identically at M = 11,
+12. Not rerun (long). Reading accepted with M14's caveat: obstructions of order >= 3 or beyond level 12 are not
+excluded. Consequence for the program: class (b) in the twisted case will not close by a frame/symmetry argument
+without force balance; T'' (the only version relevant on nested tori, by Lemma F) is doubtful near the
+translation-invariant family.
+
+Open, as M14 lists: the rank-2 "modulated" family to high order and force balance on it (chart of M9/M15); M = 13
+and higher-order obstruction tests; force balance on the Riccati branch (irrelevant to tori).
