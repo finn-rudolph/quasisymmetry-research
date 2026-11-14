@@ -180,7 +180,7 @@ class Tower:
         # normalisation and gauge
         C, lam = self.unpack(x)
         X0 = C[0][0]  # [3, M]
-        g = jnp.array([jnp.mean(S['Jac'][1]) - 1.0, X0[0, 0], X0[1, 0], X0[2, 0],
+        g = jnp.array([100.0 * (jnp.mean(S['Jac'][1]) - 1.0), X0[0, 0], X0[1, 0], X0[2, 0],
                        X0[2, 1], X0[2, 2], X0[1, 1]])
         add('gauge', g)
         r = jnp.concatenate(res)
@@ -301,3 +301,59 @@ def report(tw, x):
 
 if __name__ == '__main__':
     pass
+
+
+def fig8_guess(tw, h=0.5, c=None, mu=0.1, nfine=8192):
+    """Lifted lemniscate (figure-8 axis) r = (sin t, sin t cos t, h (9 cos t - cos 3t)/8): inflection points at
+    t = 0, pi only; signed curvature has zero mean, so the weight w = mu (const) works:
+    sigma(l) = exp(-mu int kappa_v dl), |v| = sigma/w. X1 with q = 0 (Phi_2 is left to the solver)."""
+    t = 2 * np.pi * (np.arange(nfine) + 0.5) / nfine
+    R = np.stack([np.sin(t), np.sin(t) * np.cos(t), h * (9 * np.cos(t) - np.cos(3 * t)) / 8])
+    R1 = np.stack([np.cos(t), np.cos(2 * t), h * (-9 * np.sin(t) + 3 * np.sin(3 * t)) / 8])
+    R2 = np.stack([-np.sin(t), -2 * np.sin(2 * t), h * (-9 * np.cos(t) + 9 * np.cos(3 * t)) / 8])
+    sp_ = np.linalg.norm(R1, axis=0); T = R1 / sp_
+    kv = (R2 - np.sum(R2 * T, axis=0) * T) / sp_**2            # curvature vector
+    kn = np.linalg.norm(kv, axis=0)
+    ev = kv / kn
+    # flip where the Frenet normal jumps (dot of consecutive normals < 0)
+    s = 1.0; sg = np.ones(nfine)
+    for i in range(1, nfine):
+        if np.dot(ev[:, i], ev[:, i - 1]) < 0:
+            s = -s
+        sg[i] = s
+    ev = ev * sg; kap = kn * sg                                 # signed curvature w.r.t. smooth e_v
+    dl = sp_ * 2 * np.pi / nfine
+    w = mu * np.ones(nfine)
+    integ = np.cumsum(kap * w * dl); integ -= integ[0]
+    integ = integ - (np.arange(nfine) / nfine) * np.sum(kap * w * dl)
+    sig_l = np.exp(-integ)
+    Lam = np.sum(dl / sig_l)
+    theta_of = 2 * np.pi * np.concatenate([[0], np.cumsum(dl / sig_l)[:-1]]) / Lam
+    sigma = Lam / (2 * np.pi) * sig_l
+    v = sigma / w
+    if c is None:
+        c = float(np.sqrt(np.mean(sigma)) / mu)
+    eperp = np.cross(T.T, ev.T).T
+    beta_e = -v / (c * sigma)
+    A = (c / v) * ev + (c / sigma) * T
+    B = beta_e * eperp
+    thg = 2 * np.pi * np.arange(nfine) / nfine
+    def resample(f):
+        return np.interp(thg, np.concatenate([theta_of, [2 * np.pi]]), np.concatenate([f, [f[0]]]))
+    def fourier(f):
+        fh = np.fft.rfft(f) / nfine
+        out = np.zeros(tw.M); out[0] = fh[0].real
+        for j in range(1, tw.nf + 1):
+            out[2 * j - 1] = 2 * fh[j].real; out[2 * j] = -2 * fh[j].imag
+        return out
+    C = [np.zeros((len(tw.H[n]), 3, tw.M)) for n in range(tw.N + 1)]
+    for i in range(3):
+        C[0][0, i] = fourier(resample(R[i]))
+        C[1][0, i] = fourier(resample(A[i]))
+        C[1][1, i] = fourier(resample(B[i]))
+    # spectral decay of the guess (resolution indicator)
+    spec = np.abs(np.fft.rfft(resample(A[0])))[:40] / nfine
+    info = dict(sigma_min=float(sigma.min()), sigma_max=float(sigma.max()), kap_min=float(kap.min()),
+                kap_max=float(kap.max()), c=c, Lam=float(Lam), nflips=int(np.sum(np.diff(sg) != 0)),
+                Aspec=[float(f'{x:.1e}') for x in spec[[4, 8, 12, 16, 24, 32]]])
+    return C, info

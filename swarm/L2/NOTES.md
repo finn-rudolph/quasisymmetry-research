@@ -1,7 +1,7 @@
 # L2 notes: closed toroidal field lines around a regular axis, weak definition (W)
 
-Status (11-14 00:00): H1, top-harmonic identity checked by code; tower solver works (orders 1-2 solve to 1e-15);
-order 3 + Phi_4 running. Plan and results below.
+Status (11-14 00:40): structure + count done and confirmed by rank (R4): overdetermined from order 4/5.
+Next: oversampled floor test (figure-8 axis, fig8_guess) at N=3 (expect decay in nf) vs N=4 (expect floor).
 
 Definition used throughout: (W) = symmetry-field / triple-product form; with all lines closed it means
 "all lines of a surface carry the same |B| profile up to a shift" (C1 zero_axis_rigidity.md sec. 0).
@@ -60,6 +60,16 @@ R3. CORRECTION (00:15): Galerkin residuals (th-modes <= nf) do NOT test smooth s
     Z.Z'' = 0 at each inflection point (2 real conditions each; data must be tuned). So the 1e-15 'solutions' above
     are not evidence. Redo with oversampled residuals (all th-modes up to 3 nf: env L2_MEQ=3) and look for
     spectral decay in nf: run_tower_ov3.txt.
+R4. COUNT CONFIRMED (rank_random.py, rank_random.txt): Galerkin Jacobian rank at random points, null dimension
+    vs nf (it changes by 2 x (function count) per unit of nf; exact up to numerical rank, gaps 1e9-1e11):
+      general, through Phi_4 (N=3):  null 22, 26, 30 at nf = 6, 8, 10        -> +1 function
+      general, through Phi_5 (N=4):  null 5, 1, 0 (+3 excess at 10)          -> -1 function
+      planar,  through Phi_5 (N=4):  null 9, 9, 9                             ->  0
+      planar,  order 5 without Phi_6: null 12, 12; with Phi_6: 12 rows absorbed, excess 12 -> 20 -> -2 functions
+    So no algebraic identities beyond the top harmonics (+ O(1) constants): the hand count of H3 is right.
+    Heuristic conclusion: (W) closed toroidal lines around a regular axis with B0 varying is formally
+    overdetermined from order 4 (non-planar axis) / order 5 (planar axis, reflection-symmetric), plus pointwise
+    conditions at the inflection points. Not a proof (nonlinear genericity).
     CAUTION: pkill -f with the script name kills your own shell; use TaskStop or pgrep+kill.
     Memory: JAX needs SW_MEM_GB=4 and XLA_FLAGS single-thread, jax.clear_caches() between stages.
 

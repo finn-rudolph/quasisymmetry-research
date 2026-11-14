@@ -4,7 +4,7 @@ usage: run_tower.py nf Nmax [eps] [c] [p2] [tag]
 import sys, json, time
 import numpy as np
 import jax, jax.numpy as jnp
-from tower import Tower, planar_guess, regroup, solve, report, zharm, sym_mask
+from tower import Tower, fig8_guess, planar_guess, regroup, solve, report, zharm, sym_mask
 import os
 SYM = os.environ.get('L2_SYM', '0') == '1'
 MU = float(os.environ.get('L2_MU', '1.0'))
@@ -43,7 +43,10 @@ for N in range(N0, Nmax + 1):
     jax.clear_caches()
     tw = Tower(N, nf, p2=p2, meq=int(round(MEQ * nf)))
     if C_prev is None:
-        C, info = planar_guess(tw, eps=eps, c=c, mu=MU, m=MM)
+        if os.environ.get('L2_FIG8'):
+            C, info = fig8_guess(tw, h=eps, mu=MU)
+        else:
+            C, info = planar_guess(tw, eps=eps, c=c, mu=MU, m=MM)
         print('guess info', info)
         lams = np.zeros(tw.nlam)
     else:

@@ -1,0 +1,13 @@
+N=3 nf=8 sym=False trial 0: rows 588, cols 511, rank 485, rows-rank 103, cols-rank 26, gap 2.7e+11, 2N(2nf+1) = 102
+N=3 nf=10 sym=False trial 0: rows 728, cols 631, rank 601, rows-rank 127, cols-rank 30, gap 2.3e+11, 2N(2nf+1) = 126
+N=4 nf=8 sym=False trial 0: rows 905, cols 767, rank 766, rows-rank 139, cols-rank 1, gap 2.7e+09, 2N(2nf+1) = 136
+N=4 nf=10 sym=False trial 0: rows 1121, cols 947, rank 947, rows-rank 174, cols-rank 0, gap inf, 2N(2nf+1) = 168
+N=4 nf=6 sym=True trial 0: rows 359, cols 314, rank 305, rows-rank 54, cols-rank 9, gap 5.8e+11, 2N(2nf+1) = 104
+N=4 nf=8 sym=True trial 0: rows 474, cols 410, rank 401, rows-rank 73, cols-rank 9, gap 2.6e+11, 2N(2nf+1) = 136
+N=4 nf=10 sym=True trial 0: rows 590, cols 506, rank 497, rows-rank 93, cols-rank 9, gap 1.9e+11, 2N(2nf+1) = 168
+N=5 nf=6 sym=True trial 0: rows 516, cols 431, rank 431, rows-rank 85, cols-rank 0, gap inf, 2N(2nf+1) = 130
+N=5 nf=8 sym=True trial 0: rows 702, cols 563, rank 563, rows-rank 139, cols-rank 0, gap inf, 2N(2nf+1) = 170
+nophi=0 N=5 nf=6 sym=True trial 0: rows 516, cols 431, rank 431, rows-rank 85, cols-rank 0, gap inf, 2N(2nf+1) = 130
+nophi=1 N=5 nf=6 sym=True trial 0: rows 492, cols 431, rank 419, rows-rank 73, cols-rank 12, gap 2.0e+11, 2N(2nf+1) = 130
+nophi=0 N=5 nf=8 sym=True trial 0: rows 702, cols 563, rank 563, rows-rank 139, cols-rank 0, gap inf, 2N(2nf+1) = 170
+nophi=1 N=5 nf=8 sym=True trial 0: rows 670, cols 563, rank 551, rows-rank 119, cols-rank 12, gap 1.5e+11, 2N(2nf+1) = 170
