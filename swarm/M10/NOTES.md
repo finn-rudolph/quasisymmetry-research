@@ -1,16 +1,24 @@
 # M10 NOTES (near-axis expansion about a closed axis: 4th/5th order, vacuum)
 
-STATUS (11-14 ~12:30, round 4): main finding so far (R3-R5): at P_5 (n=2) the obstruction o restricted to the
-bifurcation locus has DEFICIENT RANK: in the SS class o in R^4 but rank D o|_{T B_2^SS} = 2 (p'(0) frozen) / 3 (free)
-at all 9 points tested (2 seeds), clean gaps; o has a part outside the reachable directions (.092 / .008-.012).
-B_2 = 8 SS dims + 8 gauges + 3 odd top-order dirs; most SS dims are top-order data (I6, iota4, pp4, x5) idle for o.
-R6-R7: o FACTORS THROUGH THE FIRST-ORDER DATA: on B_2^SS (P_5), o = Phi(etabar, iota0, p'(0)) (G0 = B0 = 1):
-D o vanishes (1e-11) on all tangent directions that fix the order<=1 data; orders 2, 3 are slaved to them on B_2^SS.
-So o = 0 is 4 equations in 3 unknowns (SS); by count NO zeros; numerics: |Phi| -> 0 only toward iota0, p'(0) -> 0.
-At P_4 o depends on order<=2 data (rank 5, 1 condition: zero surfaces, M3's zero).
-R8-R9 (P_6): SS homotopy P_5 -> P_6 runs well to t = .6076 then folds; bifrank.py: at P_6 the 9 bifurcation
-conditions are controlled by order>=2 data only to rank 7: 2 conditions fall on (etabar, iota0, p'(0)), so B_6^SS
-lies over at most a curve in lambda-space. Next: find an SS P_6 seed (LM / slope descent), o_6 there; vacuum.
+STATUS (11-14 ~13:35, FINAL, handed back). Write-up: `result.md` (summary at its top). Restart points: SS seeds
+`sym_N5_n2_a.pkl`, `sym_N5_n2_b.pkl` (P_5, n=2, keys z0, v_sym), `sym_N4_n2_zero.pkl` (P_4 zero of o),
+`p6lm_fold.pkl` (best P_6 SS point, |F| .037), `ogn_N5_n2_a_pp.pkl` (end of the |o| descent).
+
+## SUMMARY (for a fresh agent)
+- M3's P_5 seeds are stellarator-symmetric (SS) up to 8 explicit gauges; in the SS class all is real: codim B_2^SS
+  = 5 = coker+1; M3's codim 9 = 5 + 4 is a symmetric-locus effect (R1-R3).
+- MAIN: at P_5 (n=2) o restricted to B_2^SS = Phi(etabar, iota0, p'(0)) (round-off clean, 3 points): 4 equations,
+  3 unknowns, zeros not expected; |Phi| -> 0 only toward iota0, p'(0) -> 0 with diverging data (R4-R7). P_4: o
+  depends on order<=2 data (5 dims), 1 equation: zero hypersurfaces (M3's zero).
+- P_6: the 9 bifurcation conditions put 2 conditions on lambda (data of order >= 2 control only 7): B_6^SS over a
+  curve; no seed found (homotopy fold t=.61, LM .037, lambda scan valley .037) (R8-R11). o_6 has 8 components.
+- Vacuum: constraints force iota0 = 0 on axisymmetric bases (R12): the vacuum nearly-circular case is the singular
+  corner of Phi; the real vacuum question is the tower about a 3D axis (count balanced at 3rd, -3 functions at 4th).
+- Next steps: (1) analytic reason for the factorisation (order-triangular J_n, diagonal blocks depend on order<=1
+  data); (2) same tests for asymmetric bases (first-order data then include sigma), other n, nfp; (3) P_6 seed by a
+  continuation along the lambda-curve (2 conditions on lambda); (4) vacuum: P_4^vac / P_5^vac floors with a 3D axis
+  (result.md Sec. 5).
+- Also: n = 3 SS seed not found from seed a's base (nseed.py: LM 1.43 -> .61, drifting to etabar -.35).
 
 ## Plan (from MISSION.md)
 1. P_5: zeros of o on B_n with bounded data (homotopy, several seeds) -- now in the SS class first (o real, R^4?).
