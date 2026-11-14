@@ -1,10 +1,15 @@
 # M15 NOTES: class (b) at chart stage 11 (continues M2, M9)
 
-STATUS (14 Nov 18:50): CORRECTION of R2/R4 readings: no run has reached a local minimum. At the "stalled" endpoints
-of b1 and B the linear (GN) model predicts residuals 60x / 40x lower (anal.py): the stalls were caused by the PSB
-secant term (built from noisy gradient differences, |S| exploded); fixed (guards, qn=0). The decreases are genuine
-in every normalisation (objrho.py: A start -> end factor 16 at rho = .3, .5, .7, 1). queue4.sh: long pure-GN runs
-with a more aggressive trust region on all six branches (runs/cgn2_<tag>h.txt, floor = GN floor printed).
+STATUS (14 Nov 19:00; summary for a successor; write-up in result.md):
+1. Exact (mod p, 2 primes): at generic 6-jets stage N puts 15,25,32,45,64,91 conditions on the 6-jet (N=7..12); top
+   block at level l: ker 2l+6, coker C(l-1,2); new conditions per stage C(N-1,2)-2N-4 for N>=11 (19 at stage 11).
+   On solutions the counts are +1 from stage 9 (rank drop already on Z_6). (R3)
+2. Numerical: structured search of the class-(b) family pi_6(Z_10) (stage 10 exact, fiber exact, base trust-region
+   GN / Newton): on 6 branches the stage-11 residual falls by factors 4-16 along long curved valleys; GN floors stay
+   10-60x below; at b1 the Hessian is indefinite (Newton keeps descending). No zero, no minimum established. M9's
+   local "end at 11" does not extend along the family: stage 11 is OPEN. (R4-R7)
+3. Family locally a graph over 2-jets (rank 8 projection, free slice). High-order coefficients grow along valleys.
+Next: AD second derivatives (faster Newton), degeneration measure along valleys, more branches (see result.md Sec. 4).
 
 ## Setting (from M2/M9)
 s-gauge chart (p, b, s), u = d_s, sfix layout (`swarm/M2/m2lib.sfix_chart`), fixed slice C0 = .7, |u0| = 1,
@@ -87,6 +92,12 @@ R6 (pure GN, aggressive trust region, b1 from the b1g point; runs/cgn2_b1h.txt):
   of .05 in the 6-jet rejected (ratio < 0), trust radius down to 6e-3; GN floor stays 1-2.5e-6 (25-50x below obj):
   a strongly curved valley, GN crawls. -> newton.py (trust-region Newton, Hessian of obj^2/2 on the 8-dim base by
   central differences of the exact projected gradient, gradients transported between base bases); runs/nt_b1.txt.
+
+R7 (newton.py on b1 from the b1h point; runs/nt_b1.txt): Hessian of obj^2/2 on the 8-dim base (central differences of
+  the exact projected gradient, h = 2e-3) is indefinite: eig -2.8e-9 .. 2.1e-7 (GN part 2e-12 .. 2.1e-7). Steps .03,
+  .06, .12 with ratio 1.00, 1.08, .97, then .17: obj 6.41e-5 -> 5.14e-5 in 4 steps (4.5 min/step). A saddle-type region
+  of a curved valley, not a minimum. Also anal.py at A's endpoint: obj 1.01e-4, GN floor 9.7e-6, C0 = .232 (drifting
+  down), family again a graph over 2-jets (2-jet projection rank 8, smallest sv 9e-4).
 
 ## Dead ends
 - PSB quasi-Newton correction of the Gauss-Newton Hessian (cgn2.py qn=1 before 18:40): secant pairs from tiny steps and
