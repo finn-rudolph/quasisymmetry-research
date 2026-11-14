@@ -1,0 +1,23 @@
+{"N": 4, "K": 14, "planar": true, "p": 65537, "seed": 1, "it": 0, "nonzero": 24, "first_degree": 1, "seconds": 0.82}
+fixed pivot rank 24 rows 24 lowest pivot degrees [('sig', 4), ('kap', 4), ('sig', 5), ('kap', 5), ('g2', 5), ('g4', 5), ('sig', 6), ('kap', 6), ('g2', 6), ('sig', 7), ('kap', 7), ('g2', 7), ('sig', 8), ('kap', 8)]
+{"N": 4, "K": 14, "planar": true, "p": 65537, "seed": 1, "it": 1, "nonzero": 22, "first_degree": 1, "seconds": 1.6}
+{"N": 4, "K": 14, "planar": true, "p": 65537, "seed": 1, "it": 2, "nonzero": 22, "first_degree": 1, "seconds": 2.4}
+{"N": 4, "K": 14, "planar": true, "p": 65537, "seed": 1, "it": 3, "nonzero": 22, "first_degree": 1, "seconds": 3.14}
+{"N": 4, "K": 14, "planar": true, "p": 65537, "seed": 1, "it": 4, "nonzero": 22, "first_degree": 1, "seconds": 3.97}
+{"N": 4, "K": 14, "planar": true, "p": 65537, "seed": 1, "it": 5, "nonzero": 22, "first_degree": 1, "seconds": 4.78}
+{"N": 4, "K": 14, "planar": true, "p": 65537, "seed": 1, "it": 6, "nonzero": 22, "first_degree": 1, "seconds": 5.58}
+{"N": 4, "K": 14, "planar": true, "p": 65537, "seed": 1, "it": 7, "nonzero": 22, "first_degree": 1, "seconds": 6.44}
+{"N": 4, "K": 14, "planar": true, "p": 65537, "seed": 1, "it": 8, "nonzero": 22, "first_degree": 1, "seconds": 7.17}
+{"N": 4, "K": 14, "planar": true, "p": 65537, "seed": 1, "it": 9, "nonzero": 22, "first_degree": 1, "seconds": 8.0}
+{"N": 4, "K": 14, "planar": true, "p": 65537, "seed": 1, "it": 10, "nonzero": 22, "first_degree": 1, "seconds": 8.84}
+{"N": 4, "K": 14, "planar": true, "p": 65537, "seed": 1, "it": 11, "nonzero": 22, "first_degree": 1, "seconds": 9.7}
+{"N": 4, "K": 14, "planar": true, "p": 65537, "seed": 1, "it": 12, "nonzero": 22, "first_degree": 1, "seconds": 10.53}
+{"N": 4, "K": 14, "planar": true, "p": 65537, "seed": 1, "it": 13, "nonzero": 22, "first_degree": 1, "seconds": 11.36}
+{"N": 4, "K": 14, "planar": true, "p": 65537, "seed": 1, "it": 14, "nonzero": 22, "first_degree": 1, "seconds": 12.18}
+{"N": 4, "K": 14, "planar": true, "p": 65537, "seed": 1, "it": 15, "nonzero": 22, "first_degree": 1, "seconds": 13.01}
+{"N": 4, "K": 14, "planar": true, "p": 65537, "seed": 1, "it": 16, "nonzero": 22, "first_degree": 1, "seconds": 13.84}
+{"N": 4, "K": 14, "planar": true, "p": 65537, "seed": 1, "it": 17, "nonzero": 22, "first_degree": 1, "seconds": 14.69}
+{"N": 4, "K": 14, "planar": true, "p": 65537, "seed": 1, "it": 18, "nonzero": 22, "first_degree": 1, "seconds": 15.5}
+{"N": 4, "K": 14, "planar": true, "p": 65537, "seed": 1, "it": 19, "nonzero": 22, "first_degree": 1, "seconds": 16.29}
+{"N": 4, "K": 14, "planar": true, "p": 65537, "seed": 1, "it": 20, "nonzero": 22, "first_degree": 1, "seconds": 17.08}
+NO CONVERGENCE (not a proof)

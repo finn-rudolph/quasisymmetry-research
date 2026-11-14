@@ -33,6 +33,12 @@ class Ring:
     def red(self, x):
         return x if not self.p else np.remainder(x, self.p)
 
+    def scalar(self, x):
+        return float(x)
+
+    def vector(self, x):
+        return x
+
     def invscalar(self, x):
         if not self.p:
             return 1.0 / x
@@ -88,7 +94,7 @@ class Series:
 
     def __mul__(a, b):
         if not isinstance(b, Series):
-            b = a.r.red(float(b))
+            b = a.r.red(a.r.scalar(b))
             return Series(a.r, a.r.red(a.c*b), a.v, None if a.d is None else a.r.red(a.d*b))
         r = a.r
         c = r.conv(a.c, b.c)
@@ -128,6 +134,7 @@ class Series:
 
     def zmul(a, v):
         r = a.r
+        v = r.vector(v)
         return Series(r, r.red(a.c*v[:, None]), a.v,
                       None if a.d is None else r.red(a.d*v[:, None, None]))
 
@@ -297,7 +304,7 @@ class Tower:
                 jsub=g[f'j{n}'][0].zmul(np.eye(1,len(cod))[0]); jc=jc-jsub
             info[f'Jtop{n}']=self.project(Jr,[(n+1,'c'),(n+1,'s')])
             pb=self.synth((jc/(sig*A)).linear(di),dom)
-            czn=np.ones(self.nz)
+            czn=r.vector(np.ones(self.nz))
             for _ in range(n): czn=r.red(czn*cz)
             pb=pb+g[f'f{n}'].zmul(czn)
             xn=[T,pn,pb]; X.append(xn); Xt.append(self.dth(xn)); Xz.append(self.vdz(xn))
