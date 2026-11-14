@@ -150,6 +150,19 @@ def best_iota(s, io0=None):
         cand = [cc for cc in cand if 0.02 < cc < NFP / 2]
         io0 = cand[np.argmin([np.linalg.norm(qsres(s, cc)[0]) for cc in cand])]
     io = io0
+    if not fresh:                                         # parabolic polish (falls back to the grid search)
+        f = lambda v: np.sum(qsres(s, v)[0] ** 2)
+        for dd in (1e-6, 1e-7, 1e-8):
+            fm, f0_, fp = f(io - dd), f(io), f(io + dd)
+            cur = fp + fm - 2 * f0_
+            if cur <= 0:
+                break
+            step = 0.5 * dd * (fm - fp) / cur
+            if abs(step) > 3 * dd:
+                break
+            io = io + step
+        else:
+            return io
     for dd in ((1e-2, 1e-3) if fresh else ()) + (1e-4, 1e-5, 1e-6, 1e-7, 1e-8):
         cand = io + dd * np.arange(-6, 7)
         io = cand[np.argmin([np.linalg.norm(qsres(s, cc)[0]) for cc in cand])]
@@ -230,9 +243,19 @@ for it in range(iters):
         break
     f1, da, mu, (r, info, iotas) = best
     a = a + da; i0 = int(np.argmin(np.abs(np.log(mus / mu))))
+    nch = 0
+    for _ in range(int(os.environ.get("BZ_CHORD", "4"))):     # chord steps: same SVD, new residual
+        rc = np.concatenate([r, lam * (ra0 + L0 @ a)]) if lam > 0 else r
+        dz = -Wt.T @ (Sv / (Sv ** 2 + mu * Sv[0] ** 2) * (U.T @ rc))
+        io1 = [v + dv for v, dv in zip(iotas, dz[K:])]; r1, info1 = evaluate(a + dz[:K], io1)
+        fc = r1 @ r1 + (lam ** 2 * np.sum((ra0 + L0 @ (a + dz[:K])) ** 2) if lam > 0 else 0)
+        if fc < f1:
+            a, r, info, iotas, f1, nch = a + dz[:K], r1, info1, io1, fc, nch + 1
+        else:
+            break
     dbi, dba = dist(a)
     print(f"  it {it}: rms breaking/line " + " ".join("%.2e" % v for v in info) + f" | total {np.linalg.norm(r):.3e} (lin floor {lin_best:.2e})"
-          f" | dB in/all {dbi:.2e} {dba:.2e} | |da| {np.linalg.norm(da):.1e} mu {mu:.0e} ({tried} tries) | J {tj:.0f}s, {time.time()-t0:.0f}s", flush=True)
+          f" | dB in/all {dbi:.2e} {dba:.2e} | |da| {np.linalg.norm(da):.1e} mu {mu:.0e} ({tried} tries, {nch} chord) | J {tj:.0f}s, {time.time()-t0:.0f}s", flush=True)
     with open(log, "a") as fh:
         fh.write(json.dumps(dict(it=it, K=K, ss=ss, ntr=ntr, lam=lam, breaking=info, total=float(np.linalg.norm(r)), dB_in=dbi,
                                  dB_all=dba, mu=float(mu), iota=[float(v) for v in iotas], secs=round(time.time() - t0))) + "\n")

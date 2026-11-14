@@ -93,7 +93,8 @@ for i, s in enumerate(ss):
     top = sorted(brk, key=brk.get)[::-1][:4]
     print(f"s {s:.3f}: iota {io:.9f} B00 {b00:.6f} | breaking max {brk[kb]/b00:.2e} {kb} rms {rmsb:.2e} | fit res {res/b00:.1e} | "
           + ", ".join("(%d,%d) %.1e [%.2f]" % (k[0], k[1], brk[k] / b00, k[0] * io - k[1] * NFP) for k in top), flush=True)
-    rows.append(dict(s=s, iota=io, maxb=brk[kb] / b00, mode=list(kb), rmsb=rmsb, res=res / b00))
+    rows.append(dict(s=s, iota=io, maxb=brk[kb] / b00, mode=list(kb), rmsb=rmsb, res=res / b00,
+                     amp={"%d,%d" % k: float(v / b00) for k, v in amp.items() if v / b00 > 1e-10}))
 print(f"[{time.time()-t0:.0f}s, transits {ntr}, NSTEP {NSTEP}, PHI0 {PHI0}]", flush=True)
 if OUT:
     with open(OUT, "a") as fh:

@@ -1,6 +1,6 @@
 # M5 notes (open item 3: near precise QA / QH, does the Boozer breaking tend to zero?)
 
-Status 11-14 10:10: boz2.py (fast Jacobian, checked vs finite differences 1e-7) running: QA lam=0 from L1's in2, 6 lines s<=.3 (bz_QA_A1.txt).
+Status 11-14 10:25: QA lam=0 continuation A1 (K=200, 6 lines s=.05..3, from L1's in2) running, bz_QA_A1.txt: total breaking 2.03e-6 -> 1.10e-6 in 5 its, ~10%/it, step sizes shrinking ~15%/it.
 
 ## Setup
 - `vac.py`: copy of swarm/L1/vac.py (load() looks in swarm/M5 then swarm/L1; DESC data precise_QA.npz /
@@ -20,6 +20,13 @@ Status 11-14 10:10: boz2.py (fast Jacobian, checked vs finite differences 1e-7) 
   not scale ~ s: the optimum is not limited by a near-axis obstruction there.
 - boz2.py: Jacobian = exact tangent-linear of the RK4 trace (FD check rel err 1e-7, cols 0/7/100/199), 2 lines
   K=200 in 10 s incl. compile; iota of each line is a GN unknown (FD column); LM path search over damping.
+
+- R2 (bz_QA_A1.txt): continuation lam=0. Linear-model floor (all 200 directions) ~8x below the achieved value at
+  every iteration: steps are limited by nonlinearity (second order in the step ~ (dB)^2 ~ 1e-7..1e-6), not by
+  the basis. NSTEP 64 is NOT accurate enough (breaking differs by 2e-8 at s=.05 vs NSTEP 128; nstep_test.py).
+- Cost (QA, 6 lines, 30 transits, K=200, 4 cores shared): primal trace 7-14 s, Jacobian 25-30 s.
+  boz2.py now also does chord steps (same SVD, new residual; BZ_CHORD, default 4) and a parabolic iota polish
+  (used by runs started after 10:20; A1 runs the older version).
 
 ## Next steps
 1. Validate L1's in2 QA field on independent lines (s = .05...4) and check the measurement (NSTEP, transits).
