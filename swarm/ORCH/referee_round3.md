@@ -214,3 +214,34 @@ T B_2 to the base data of order <= 1, |D o| / |D o| total = 1.5e-11 (order <= 0:
   not run).
 - Not tested: asymmetric bases (lambda then includes sigma: 4 parameters against 8 real components), other modes
   and field periods.
+
+## M8 (P1's hidden condition O_2, class (b)), ended 14 Nov
+
+Rerun here: `zpoint.py 1 8` (a witness point not in M8's tables' first seed; 5 s): A_8(B) zeta = 0, rank A_8 = 471,
+rank O_2 = 1, left kernel 9, tangent conditions of rank 9: codimension 9 at this point, as recorded.
+- Section 1 (P1's kernel = V(B) = {div zeta = 0, (sym grad zeta) B = 0} modulo Killing fields, degree by degree; only
+  the direction n = B/|B| enters, the jet matrix is linear in B; M_6 = A_7 plus the Raychaudhuri rows, and
+  ker M_6 = projection of ker A_8): consistent with P1 R11 / L3 ("ker L = V(B)/Killing") and checked at seed A by
+  counts. ACCEPTED (computational identification, two primes).
+- Section 3, Proposition (Z_2 := {7-jets of n for which A_8(n) has a kernel vector with non-zero strain at 0} is
+  irreducible of codimension 9 in the 240-dim space of direction-field 7-jets): ACCEPTED as a proof sketch. Checked:
+  a witness zeta forces div zeta = 0 and det S_zeta = 0 to degree 7 and n = ker S_zeta (a traceless symmetric S with
+  det 0 and S != 0 has rank 2); W' is a tower of affine bundles over the irreducible 4-dim cone {S0 traceless,
+  det 0}, dim 495 - 240 = 255; fibres >= 24 everywhere and = 24 at exhibited points give dim Z_2 = 231. The passage
+  from F_p-points to the statement over Q is the standard semicontinuity / almost-all-primes argument, not written
+  out. P1's "8 extra syzygies" are forced by the column count: ACCEPTED (counts identical for random non-symmetric
+  direction fields).
+- Section 3, accidents are the hypersurface components of Z and P holds there; on Sym no hypersurface of P-failure:
+  consistent with L3, M6. ACCEPTED (exact, two primes).
+- Section 4.0 (v = 0 wherever the 7-jet of n is outside Z_2; u Killing near any point outside closure(Z_2)):
+  ACCEPTED; it follows from P1's identity v in ker M_6(J) and Section 1.
+- Referee's reading, which the report must state: for any non-symmetric solution, u itself is a witness at every
+  point where its strain is non-zero, so its direction-field jets lie in Z_2 there automatically. Class (b) is
+  therefore not a thin class cut out by one extra scalar PDE (det O_2 = 0, as P1's R25 suggested), but the whole
+  non-symmetric problem away from generic symmetric jets; the codimension-9 jet condition is the order-8 shadow of
+  the defining equations (Burby's admissibility div u = 0, det S_u = 0, n = ker S_u, together with [u, n] = 0 and
+  force balance). Theorem A's content is that generic symmetric jets lie outside closure(Z_2). The rank route has no
+  further hidden condition to offer in class (b); what remains is the original system (M8's 4.4; C4's Conjecture T in
+  the twisted case; M9's chart with force balance).
+- Section 4.2 (M4's route fails pointwise: ker O_2 = (E_s, F_s)(0) = (1, 3.108) at M9's jet, U_s != 0): ACCEPTED
+  as a pointwise counterexample to that route (float, at one jet).
