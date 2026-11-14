@@ -94,6 +94,18 @@ content gives a much steeper law (p ~ 6-10 as seen outside), an optimiser/repres
   change 2.7%, lin-floor ratio .46, still ~1%/step: no floor reached. Copied to QH_H1_end.npz; validation running
   (spec_QH_H1.txt, independent lines .025..55, nhel 1, M=N=8).
 
+- QH H1 VALIDATED (spec3, nhel 1, M=N=8, 40 transits, NSTEP 192, 7 independent lines, spec_QH_H1.jsonl): rms
+  breaking 5.3e-6 (.025), 7.5e-6 (.075), 1.2e-5 (.15), 1.6e-5 (.25), 1.8e-5 (.35), 2.1e-5 (.45); outside 6.3e-5
+  (.55). No overfitting; ~15-50x below the precise-QH vacuum field (2.3-3.7e-4). Near the axis the residual is
+  still m=0 ((0,1) -4.0e-6, (0,3)) and m=1 ((1,-1),(1,0)): removable low-order content, H1 is far from a floor.
+- Per-m scaling collapse (mscale.py, spec3 data at matched x = rho/rho_max): W15b/W075 exponents per m:
+  m0 3.2-3.9, m1 3.4-3.7, m2 3.7-4.0, m3 3.4-4.5, m4 3.3-3.7, m5 4.8, m6 5.2 (total 3.3-3.8 inside, 3.8-4.0
+  outside up to x=2); B2/W15b: m0 3.5-3.8, m1 4.0-4.8, m2 3.6-4.1, m3 3.8-4.3, m4 3.3-4.7 (total 3.7-3.9 inside,
+  3.8-4.1 outside). Every m <= 4 scales with ~rho_max^(3.5-4) at fixed x, inside AND outside the optimised
+  region: the optimum is a rescaled copy (near-axis homogeneity), not a fixed-level floor. m=4 (order >= 4)
+  scales with 3.3-3.7 < 4: the optimiser lets its order-4 coefficient grow ~1.4x per halving.
+- chain6.sh: W0375 to stall (< 1% over 4 its) -> QH warm start from H1 at rho_max .125 (NSTEP 192) -> QH .0625.
+
 ## Plan
 1. Warm start from B2_end with lines at rho_max = .15 (.025,...,.15): does F drop by 8 (k=3), 16 (k=4) or more?
    Check first that NSTEP 128 resolves the smaller values (vs 256).
