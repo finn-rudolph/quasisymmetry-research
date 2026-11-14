@@ -32,7 +32,13 @@ for n in ([] if SYM else range(2, 6)):
 log = []
 x = None
 C_prev = None
-for N in range(1, Nmax + 1):
+N0 = 1
+if os.environ.get('L2_START'):
+    fn, Ns = os.environ['L2_START'].split(',')
+    Ns = int(Ns); twp = Tower(Ns, nf, p2=p2)
+    xp = np.load(fn); Cp, _ = twp.unpack(jnp.array(xp))
+    C_prev = [np.asarray(c) for c in Cp]; lam_prev = np.asarray(xp[twp.offs[-1]:]); N0 = Ns + 1
+for N in range(N0, Nmax + 1):
     jax.clear_caches()
     tw = Tower(N, nf, p2=p2)
     if C_prev is None:

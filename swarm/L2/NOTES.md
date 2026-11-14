@@ -48,7 +48,8 @@ R2. tower.py (+ run_tower.py): Galerkin near-axis tower, Cartesian components, t
     residuals = original equations (a) (b) (c) Q4 through order N + Phi_{N+1}. Top harmonic of Phi_n vanishes for
     random X to 1e-14 (n = 2..5): identity confirmed. Planar peanut axis r = 1 + eps cos 2phi (eps = .35, 4
     inflection points), sigma from w = mu exp(-beta kappa), X1 explicit: N=1+Phi_2 and N=2+Phi_3 solve to 1e-15
-    (nf = 6). N=3+Phi_4: 5.8e-5 after 400 LM evals (crawling), long run in run_tower_s1_nf6.txt.
+    (nf = 6). N=3+Phi_4 also solves: 1.7e-14 (nf = 6, after a slow start; run_tower_s1_nf6.txt). Count +1 there: as expected.
+    N=4+Phi_5 (count -1) running: run_tower_s1_N4_nf6.txt. Restart: L2_START=<npy>,N env var.
     Memory: JAX needs SW_MEM_GB=4 and XLA_FLAGS single-thread, jax.clear_caches() between stages.
 
 ## Symmetric (planar, z -> -z) subclass count (hand)
