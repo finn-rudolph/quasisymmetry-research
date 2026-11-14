@@ -187,7 +187,7 @@ five lanes running, every core block 0-3 .. 16-19 is in use; the orchestrator's 
 |---|---|---|---|
 | M8 | Extract P1's hidden condition O_2 (class (b)): det O_2 per Fourier mode at symmetric backgrounds, its factors, and the direction of ker O_2 (M4's route via C6's Lemma 2) | prove | now (cores 4-7) |
 | M9 | Class (b) in the chart: are M2's non-symmetric jets in R or in Z? Then jets constrained to Z and extended past X-degree 11 | construct or prove | now (cores 12-15) |
-| M10 | Near-axis expansion about a closed axis: zeros of o at fourth order with bounded data, a fifth-order seed, the vacuum case (what survives of vacuum class (b) by M1) | compute, prove | now (cores 16-19) |
-| M11 | Theorem B completed: (A3) as an identity, local regularity at grad P = 0, weak G1 (continues M6) | prove | queued |
+| M10 | Near-axis expansion about a closed axis: zeros of o at fourth order with bounded data, a fifth-order seed, the vacuum case (what survives of vacuum class (b) by M1) | compute, prove | now (cores 16-19), ended |
+| M11 | Theorem B completed: (A3) as an identity, local regularity at grad P = 0, weak G1 (continues M6) | prove | after M10 (cores 16-19) |
 | M12 | Class (c), all lines closed with C or D varying: the structural rank bound of P1 R24 ("Theorem C") | prove | after M7 (cores 8-11) |
 | M13 | The QA / QH floor against the radius: Garren-Boozer scaling rho_max^k or a basin feature (continues M5) | measure | after M5 (cores 0-3) |

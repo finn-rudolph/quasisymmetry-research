@@ -191,3 +191,26 @@ No proof claimed; the status is partial, as M7 says. Not rerun.
   truncation level, so nothing discriminates yet. The M = 12 runs (`drive3.sh`, still running on cores 8-11 when
   M7 returned, log `swarm/M7/runs/drive3.txt`) are the test: a floor that stays near its M = 8 value while the
   control drops 600-fold is a resolved obstruction. To be read and recorded when they end.
+
+## M10 (near-axis expansion about a closed axis, continues M3), ended 14 Nov
+
+Rerun here: `odep.py sym_N5_n2_a.pkl 1` (1 min): dim T B_2 = 10, rank D o = 3; on the kernel of the projection of
+T B_2 to the base data of order <= 1, |D o| / |D o| total = 1.5e-11 (order <= 0: 0.39), as recorded.
+- Stellarator-symmetric restriction of M3's seeds (re-solved to 3e-14) and codim B_2 = 5 there; M3's "9 not 10" is
+  5 + 4 from the symmetric locus: CLAIM, plausible (clean rank gaps), not checked by hand.
+- Main result: on B_2 (P_5, n = 2, symmetric class) the obstruction o depends only on lambda = (etabar, iota0,
+  p'(0)) (derivative test at 3 points from 2 seeds, reproduced at one). CLAIM; it is a local statement at those
+  points (a factorisation through lambda along all of B_2 needs connected fibres and was not shown). With o in R^4
+  and lambda in R^3, zeros of o are non-generic: this explains why M3 found none against the naive count.
+  Accepted as the explanation, at the level of a count.
+- Descent of |o| goes to 0 only as iota0, p'(0) -> 0 with |v| ~ 650; M3's "linear step 640" was an artefact of
+  near-zero singular values from asymmetry and gauges: CLAIM, consistent.
+- Fifth order: data of order >= 2 control 7 of 9 bifurcation conditions, so a P_6 locus lies over at most a curve
+  in lambda; no P_6 seed found (homotopy to t = .61, then a fold). "Obstructed at fifth order by O(eps^2) at the
+  latest" rests on the count o_6 in R^8: heuristic.
+- Vacuum: axisymmetric vacuum bases have iota0 = 0 (agrees with the known fact that an axisymmetric current-free
+  configuration has no on-axis transform), so the nearly circular vacuum axis sits in the singular corner of Phi;
+  what is left of vacuum class (b) is the near-axis tower about a genuinely 3D axis (set up in result.md Sec. 5,
+  not run).
+- Not tested: asymmetric bases (lambda then includes sigma: 4 parameters against 8 real components), other modes
+  and field periods.
