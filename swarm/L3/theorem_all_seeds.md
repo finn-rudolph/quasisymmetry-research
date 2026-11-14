@@ -14,7 +14,9 @@ M'_N(J): M_N without the two columns of degree 0.
 
 - P_N(J): every kernel vector of M_N(J) has zero 0-jet (rank M_N = rank M'_N + 2).
 - R := {J : rank M_6(J) = 163} (Zariski open); Z := complement of R.
-- J is *locally regular* if P_6 holds at every jet in a neighbourhood of J (in the space of all 8-jets).
+- Sol := 8-jets (at points) of C^9 solutions, i.e. jets satisfying the flatness system to the orders used by M_6.
+- J is *locally regular* if P_6 holds at every jet of Sol in a neighbourhood of J. (Only jets of the given
+  solution enter the proof of Theorem B, and they lie in Sol.)
 - Sym := 8-jets, at points, of equilibria (any class C^9) on which u is a Euclidean Killing field (rotation, screw
   or translation), with C, b = |B|^2, E = |grad psi|^2 non-zero.
 - U := {x in Omega : v = 0 on a neighbourhood of x} (open). U != {} iff u is Killing on some open set.
@@ -73,13 +75,15 @@ y_eps: u_eps is Killing on Omega for small eps (no analyticity in eps or in x ne
 **Proposition C (accident jets are locally regular under two checkable conditions).** Let J be a jet with
 rank M_6(J) = 162 whose sixth kernel vector a has no component of degree <= 4 (an "accident", Section 3), and let
 A := {J' : dim ker Q_6(J') >= 6}, Q_6 the block of M_6 on columns of degree 5, 6 (rows of the two top degrees), so
-A is contained in Z. Suppose (i) A is a smooth hypersurface near J; (ii) m = 1: for some jet direction e,
-dM_6(e) a is not in the image of M_6(J). Then Z = A near J and J is locally regular.
+A is contained in Z. Suppose Sol is a smooth manifold near J and (i) A intersected with Sol is a smooth hypersurface
+of Sol near J; (ii) m = 1: for some direction e tangent to Sol (e.g. tangent to Sym), dM_6(e) a is not in the image
+of M_6(J). Then Z = A near J within Sol, and J is locally regular.
 Proof. Near J, rank M_6 >= 162. Remove the 5 symbol vectors (F2) and reduce M_6 by a local Smith form: Z = {s = 0}
 for an analytic vector s with s(J) = 0 and ds(J)(e) = [dM_6(e) a mod im M_6(J)] (first-order perturbation of the
-extra kernel direction). By (ii) some component s1 has ds1(J) != 0, so H := {s1 = 0} is a smooth hypersurface
-containing Z. A is in Z (on A the extra vector of ker Q_6, extended by zero, lies in ker M_6), so A is in H; both are
-smooth hypersurfaces through J, A is closed, hence A = H = Z near J. On A near J, ker M'_6 contains the 5 symbol
+extra kernel direction). By (ii) some component s1 has ds1(J)|_{T Sol} != 0, so H := {s1 = 0} within Sol is a smooth
+hypersurface of Sol containing Z within Sol. A is in Z (on A the extra vector of ker Q_6, extended by zero, lies in
+ker M_6), so A within Sol is in H; both are smooth hypersurfaces of Sol through J, A is closed, hence A = H = Z near J
+(within Sol). On A near J, ker M'_6 contains the 5 symbol
 vectors and the extra vector of ker Q_6 (no degree-0 part), so rank M'_6 <= 160, while rank M_6 >= 162: P_6. Off Z
 near J, rank M_6 = 163 and P_6 as in (F3). QED
 
@@ -122,9 +126,14 @@ circles (codimension 2), which Lemma 2 allows.
 
 (G1) Universality: Z intersected with Sym is contained in A union {grad P = 0} (and P_6 holds on Sym). Exact at
      about 600 sampled jets and full scans of one-parameter families over F_31 ... F_103; not a proof.
-(G2) At real accident jets: conditions (i), (ii) of Proposition C. (i) would follow from a square form of the top-block
-     obstruction (P1 R25: uniform syzygies, 68 = 231 - 163 left kernel vectors, the same number for Q_6 and M_6);
-     (ii) is a finite exact computation per jet. Neither is done.
+(G2) At real accident jets: conditions (i), (ii) of Proposition C. Q_4 (hence the accident condition) is AFFINE in
+     the third-order Cauchy data (Psi_{Z sigma sigma}, Psi_{sigma sigma sigma}, p''; exact, g2check.py) and does
+     not depend on fourth-order data: on Sym the accident is one affine condition on the 2-jet of B, which explains
+     the real codimension-1 accidents. (i) would follow from a square form of the top-block obstruction on Sol
+     (P1 R25: 68 = 231 - 163 left kernel vectors, the same number for Q_6 and M_6, presumably the linearised Bianchi
+     syzygies, valid only at flat backgrounds); not proved. (ii) holds at the one exact accident tested (a 45-minor
+     of Q_4 is of degree 1 in g_2, one accident value; there rank M_6 = 162 and dim ker [[M0,0],[M1,M0]] = 11 =
+     6 + 5, i.e. m = 1; g2check_s5.txt). Within Sym the accident set is a smooth (graph-like) real hypersurface.
 (G3) Isodynamic-type points (|B| constant to high order along the line at x) and helical/translation seeds are only
      sampled (P1: four helical seeds).
 If (G1)-(G3) hold, then for every C^9 quasisymmetric equilibrium with C != 0 on a connected region the set where it

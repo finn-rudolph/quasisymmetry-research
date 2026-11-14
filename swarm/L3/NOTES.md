@@ -46,12 +46,21 @@ R8 (gs_random.py mode crit, mod 67108859): at grad P = 0 (P = p + B^2/2; there x
   isotropic accident), rank drops a lot (N=6: 157, kernel 11) but P STILL holds: proj [0,0,0,0,0,2,11]; same for
   N = 5..8. For a symmetric equilibrium with C != 0, grad P = 0 <=> a_perp = 0 (grad P = B.grad B is orthogonal to
   K, and B.K = C != 0), generically isolated points of the orbit plane = circles: codim 2, cannot separate.
+R9 (g2check.py, exact mod 67108859; output g2check_s5.txt): Q_4 is affine in the third-order Cauchy data (g_2 =
+  Psi_{Z sigma sigma}-coefficient, f_3, p'') and independent of fourth-order data. Along g_2 a fixed 45-minor of Q_4 is
+  of DEGREE 1: exactly one accident value (t* = 26984797), so on Sym the accident set is a graph (smooth hypersurface,
+  real). At t*: rank M_6 = 162, dim ker [[M0,0],[M1,M0]] = 11 = 6 + 5, i.e. m = 1 (Prop C (ii) holds there).
+  Prop C (i) (A smooth hypersurface of Sol, not just of Sym) remains open: needs the square/syzygy structure on Sol.
 SUMMARY of exceptional behaviour at symmetric jets (C != 0, b, E != 0): rank 163 except on the accident
   hypersurface A (mu_P = 0: sub-principal resonance of the xi_P mode) and at grad P = 0; P (zero 0-jet) holds at
   EVERY jet tested (about 600 seeds incl. P1's). Turning points and J.B = 0 are not exceptional.
 
-## Next
-- G2 at one exact accident over a LARGE prime: Q_4 is affine in the 3-jet, so solve for a 4th-order Cauchy coefficient
-  (g_3) giving an accident (interpolate a 45-minor of Q_4 in g_3), then check m = 1 (Prop C (ii)) with M_6 entries
-  interpolated in g_3 (seed jets are polynomial in g_3), via dim ker [[M0,0],[M1,M0]] = 11 (5 symbol + 6).
-- G1: more families (helical seeds: P1 seed_helical.py; Z0, Cauchy-data scans).
+## Next (for a successor)
+- G2(i): prove the 68 left-kernel vectors of Q_6 / M_6 are uniform syzygies on Sol (linearised Bianchi identity in
+  P1's normal form; count 3 C(N,3) + 8 C(N-4,2) = 30, 68, 129 at N = 5, 6, 7 fits the data); then A within Sol is
+  {det of a square matrix = 0}, smooth (affine in the 2-jet of B), and Prop C applies at every accident with m = 1.
+- G2(ii) universally: m = 1 at every accident (here: one exact sample).
+- G1: helical and translation seeds (P1 seed_helical.py, transl_seed.py), scans of Z0 and Cauchy data; isodynamic-type
+  points (b_t = b_tt = 0 at x0).
+- A closed form of the accident scalar mu_P (affine in the 2-jet of B, coefficient from the 1-jet): sub-principal
+  transport coefficient of the xi_P mode; would make G1 for the top block a hand proof.
