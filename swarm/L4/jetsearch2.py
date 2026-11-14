@@ -4,6 +4,8 @@ Seed chi0 = phi + c1 z + c3 (z^3 - 3/2 z R^2) at p0 = (1, 0, 0.2), rotated so th
 Rows (T coefficients) are equilibrated per degree with the Jacobian at the seed; gauge rows chi_yz(0) = 0,
 |grad F x grad G|(0) = its seed value.  Unknowns scaled per degree by the seed's rms coefficient size.
 Output per start: residual, Killing defect on K-jets (K <= N-3), distance from the seed in low degrees.
+Promotion (persistence test): INIT=<json from a lower N> re-solves each stored jet at this N (free coefficients of
+the lower N are a prefix of those of this N; the new top coefficients start at 0); nstarts, delta are then ignored.
 usage: jetsearch2.py N nstarts delta [seed0] [c1 c3]"""
 import sys, os, json, time
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'C7'))
@@ -63,9 +65,15 @@ if __name__ == "__main__":
     print(f"N={N} delta={DELTA} c1={c1} c3={c3}: unknowns {S.ny}, rows {S.neq}+2; seed residual "
           f"{np.linalg.norm(fun_j(jnp.asarray(y_sym))):.1e}, seed Killing defect max {max(kd_sym):.0e}", flush=True)
     out = []
-    for i in range(NST):
+    init = os.environ.get('INIT')
+    starts = []
+    if init:
+        for rec in json.load(open(init)):
+            yy = np.zeros(S.ny); yy[:len(rec['y'])] = rec['y']; starts.append(yy)
+        print(f"promotion of {len(starts)} jets from {init}", flush=True)
+    for i in range(len(starts) if init else NST):
         rng = np.random.default_rng(SEED0 + i)
-        y0 = y_sym + DELTA * xs * rng.normal(size=S.ny)
+        y0 = starts[i] if init else y_sym + DELTA * xs * rng.normal(size=S.ny)
         t0 = time.time()
         f = lambda y: np.asarray(fun_j(jnp.asarray(y))); J = lambda y: np.asarray(jac_j(jnp.asarray(y)))
         r0 = float(np.linalg.norm(f(y0)))
@@ -82,4 +90,4 @@ if __name__ == "__main__":
         print(f"start {SEED0 + i}: res {r0:.1e} -> {res:.1e} ({sol.nfev} ev, {rec['time']:.0f}s); Killing defect start "
               f"K={Ks[-1]}:{kd0[-1]:.0e} -> by K: " + " ".join(f"{K}:{t:.0e}" for K, t in zip(Ks, kd)) +
               f"; rel. distance from seed (deg<=N-3) {dist:.2f}", flush=True)
-    json.dump(out, open(os.path.join(os.path.dirname(__file__), f"jetsearch2_N{N}_d{DELTA}_s{SEED0}.json"), "w"))
+    json.dump(out, open(os.path.join(os.path.dirname(__file__), (f"jetsearch2_N{N}_promoted.json" if init else f"jetsearch2_N{N}_d{DELTA}_s{SEED0}.json")), "w"))

@@ -1,6 +1,6 @@
 # L4 NOTES (lead 4: a vacuum theorem from the surface-free test)
 
-Status: round 6 (Lemma 3 + Theorem V3: vacuum with a closed axis => class (b) only). Running: jetsearch2.py (perturbed symmetric starts).
+Status: round 7. Results 1-7 done (see vacuum_theorem.md). Jet search inconclusive (solver-limited, calibrated). Open: class (b) for vacuum; route in Next steps item 2.
 
 ## Results
 1. **Lemma 1** (proved, exact check) `lemma1_test_structure.md`, `check_identity.py`:
@@ -50,7 +50,12 @@ Status: round 6 (Lemma 3 + Theorem V3: vacuum with a closed axis => class (b) on
    N=10, delta=0.1 (`jetsearch2_N10.txt`): 4/4 starts reach residual 1e-6 (not round-off) with Killing defect
    0.1-0.3 at ALL K=3..7, distance 0.4-1.8 from the seed. Expected and not evidence: at N=10 the system is
    underdetermined (117 unknowns, 86 rows) and the linear count shows 3-jets constrained only from N~13 on.
-   Running N=13 (192 unknowns, 222 rows), delta=0.15, 6 starts -> `jetsearch2_N13.txt`.
+   N=13 (192 unknowns, 222 rows), delta=0.15 (`jetsearch2_N13.txt`, 3 starts): no convergence in 400 LM
+   evaluations (residual 7e-5, 3e-4, 7e-6; two starts drift to coefficient size 1e2). CALIBRATION delta=0.01
+   (`jetsearch2_N13_d0.01.txt`): even next to an exact solution LM stalls at 1e-5 and drifts along the
+   truncation directions (distance 0.13, Killing defect 1e-2 at K=3). So the solver, not the problem, limits
+   these runs: the nonlinear jet search is INCONCLUSIVE (DEAD as an instrument in this form). Exact linear and
+   rank computations (items 2-4) are the reliable evidence.
 
 7. **Lemma 3 + Theorem V3** (proved given V2) in `vacuum_theorem.md`: no Euclidean-symmetric vacuum field has nested
    tori (dense lines) around a closed curve (invariant core => rotation; axisymmetric vacuum flux obeys the maximum
@@ -68,8 +73,14 @@ Status: round 6 (Lemma 3 + Theorem V3: vacuum with a closed axis => class (b) on
 - 3D symbol count: the conic xi^2 = 0 meets the quartic xi_phi (B.xi)^3 in 8 points -> at most "8 functions
   of one variable" formally if involutive; lower-order compatibility decides.
 
-## Next steps
-1. Per-lam 2D formal count at axisymmetric seeds (exact mod p): generic lam and the special values.
-2. 3D formal linearised count at a point (all modes at once).
-3. Nonlinear harmonic-jet variety of T = 0 (C7's vqs_jets.py/vqs_search.py; normalise against junk G = k(F)).
-4. Theorem write-up `vacuum_theorem.md`.
+## Next steps (for a successor)
+1. DONE: per-mode count, 3D count, Theorem V2 transfer, Lemmas 2-3, V3 write-up (`vacuum_theorem.md`).
+2. The way to close the vacuum case with a closed axis (V3 leaves only class (b)): P1's rank at points NEAR the
+   axis. At distance r the adapted 8-jet J(r) = J0 + r J1 + ... (J0 = isodynamic blow-up, in Z). If some 163-minor
+   of M_6(J(r)) has a leading coefficient in r that is a non-zero polynomial in the near-axis data of order <= 2
+   (which exist for every axis, Garren-Boozer), then every weakly QS vacuum field with a regular closed axis and
+   generic low-order data has jets in R near the axis => symmetric (V2) => impossible (Lemma 3). Needs: adapted
+   jets from a near-axis expansion (P2's code, swarm/P2), rank over F_p[[r]] truncated. Not started.
+3. Jet search far from seeds: numerically treacherous (see item 6); if retried, bound the high-degree
+   coefficients (Tikhonov rows on the top 3 degrees) and promote survivors (INIT=... jetsearch2.py).
+4. Referee wanted for V2 steps 1-4 (L3 stopped before answering the ASK).
