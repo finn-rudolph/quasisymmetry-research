@@ -1,7 +1,13 @@
 # L3 NOTES (lead 3: local rigidity at every symmetric seed)
 
-STATUS (13 Nov, round 5): theorem_all_seeds.md written: Theorem B (open-closed with exceptional set, proved),
-Prop C (accident jets locally regular under 2 checkable conditions, proved), evidence table, gaps G1-G3.
+STATUS (13 Nov, final for this instance): theorem_all_seeds.md: Theorem B (open-closed with exceptional set, proved),
+Cor B1/B2 (no gluing / no branching off the non-regular set), Prop C (accident jets locally regular under 2
+checkable conditions, proved), evidence table, gaps G1-G3. Main findings: in P1's 3D formulation A09's exceptional
+factors (turning points, J.B=0) are NOT exceptional; the only rank drops at symmetric jets (C != 0) are a real
+sub-principal 'accident' hypersurface (xi_P mode, affine in the 2-jet of B) and grad(p+B^2/2) = 0 (codim 2); P holds
+at all of them. Open: G1 universality (evidence only), G2(i) syzygy structure on solution jets.
+A09's per-mode factor itself was NOT reproduced (not needed: P1's criterion does not see it; A09's turning-point
+rank loss is truncation freedom of the per-mode strain truncation).
 Machinery = P1's (imported from swarm/P1 by path, read-only) + gs_seed.py (general GS jets) + fser.py (float).
 
 ## Key reformulation (from P1 R11, theoremA.md)
