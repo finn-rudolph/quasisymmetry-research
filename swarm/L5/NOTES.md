@@ -65,6 +65,8 @@ Running: continuation chain N=5 -> 11 (chain.py, chain_s4.txt) to find where (if
   first-order non-symmetric). Coefficients O(1) by degree (coef_by_deg.py).
 - projdim.py (dim of the projection of T Z_N to K-jets): N=5 [5,16,25,35]; N=6 [5,16,24,31,42];
   N=7 [5,16,24,27,34,46]: d(1)=5, d(2)=16 stable, d(3)=24, d(4) falls by 4 per stage (integrability conditions).
+- lowdiff.py: between stages the low-degree part moves O(1) (degree<=1: 0.64 at N=6, 0.24 at N=7): each stage
+  pushes the low jets around; no convergence of the jet sequence yet. N=8 slow (>18 min, LM crawling?).
 
 ## Dead ends
 - 'Obstruction at N=5' (random-start LM 0/5): artefact; continuation from N=4 solutions converges (batch_N5_cont.txt).
