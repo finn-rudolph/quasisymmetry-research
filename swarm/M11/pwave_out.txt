@@ -1,0 +1,20 @@
+N = 2  dim ker L0 at degree N+1: 7  (0.3s)
+z-independent conditions: 2  involve t: [True, True]
+z-dependent conditions: 1  involve t: [False]
+   (0, 0, 1) : 2*(2*Q2_0 + al*p1y + al*q1x)
+N = 3  dim ker L0 at degree N+1: 8  (1.0s)
+z-independent conditions: 3  involve t: [True, True, True]
+z-dependent conditions: 1  involve t: [False]
+   (1, 0, 1) : 6*(2*Q2_0 + al*p1y + al*q1x)
+N = 4  dim ker L0 at degree N+1: 9  (2.7s)
+z-independent conditions: 4  involve t: [True, True, True, True]
+z-dependent conditions: 1  involve t: [False]
+   (2, 0, 1) : 12*(2*Q2_0 + al*p1y + al*q1x)
+N = 5  dim ker L0 at degree N+1: 10  (6.9s)
+z-independent conditions: 5  involve t: [True, True, True, True, True]
+z-dependent conditions: 1  involve t: [False]
+   (3, 0, 1) : 20*(2*Q2_0 + al*p1y + al*q1x)
+N = 6  dim ker L0 at degree N+1: 11  (16.5s)
+z-independent conditions: 6  involve t: [True, True, True, True, True, True]
+z-dependent conditions: 1  involve t: [False]
+   (4, 0, 1) : 30*(2*Q2_0 + al*p1y + al*q1x)

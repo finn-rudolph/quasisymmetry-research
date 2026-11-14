@@ -36,6 +36,11 @@ gsmu.py builds L3's GS jets (gs_phi) in Cartesian form (M8's axi) with M6's rand
  seed 12 (p = 33554393): root 18828355 = M6's t*; same ranks.
 Three independent codes agree (P1/L3/M6 adapted coordinates, M8 Cartesian A_8, closed form).
 
+## R3. Isodynamic-type points are on Theta = 0 (isotheta.py, exact mod 67108859, seed 13)
+GS jet forced to b_t = b_tt = 0 at x0 (M6's ISO2 solves): Theta~ = 0 exactly (random: != 0; b_t = 0 only: != 0).
+So M6's R4/R9 (|B| constant to 2nd order along the line => accident) is the closed form: on Sym, {b_t = b_tt = 0}
+lies in {Theta = 0}. A locally isodynamic region lies entirely in A ((A1) must fail there: kernel grows).
+
 ## Plan
 1. DONE (theorem.md). Earlier plan: (A3): write-up (theorem.md); exact check of mu at M6's GS accident (seed 11) and of d mu along g_2; helical analogue.
 2. grad P = 0 (a_perp = 0): local regularity; then hypothesis (b) of Cor B2' follows.

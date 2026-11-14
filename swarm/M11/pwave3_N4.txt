@@ -1,1 +1,18 @@
 modes built (0.9s)
+obstructions computed (5.9s)
+  row (0, 0, 3) ['0', '0', '0', '0']
+  row (0, 1, 2) ['0', '0', 'poly', 'poly']
+  row (0, 2, 1) ['poly', 'poly', 'poly', 'poly']
+  row (1, 0, 2) ['0', '0', 'poly', 'poly']
+  row (1, 1, 1) ['poly', 'poly', 'poly', 'poly']
+  row (2, 0, 1) ['poly', 'poly', 'poly', 'poly']
+4x4 minor (rows avoiding x^(N-2)z) that is const*al^k: None
+done (7.0s)
+F2 (z^2 rows, f-modes):
+   (0, 1, 2) [-48*al*(p1y + q1x), 48*al*(p1x - q1y)]
+   (1, 0, 2) [48*al*(p1x - q1y), 48*al*(p1y + q1x)]
+C1' (z rows except x^(N-2)z, chi-modes):
+   (0, 2, 1) [-240*al*(p1y + q1x), 240*al*(p1x - q1y)]
+   (1, 1, 1) [480*al*(p1x - q1y), 480*al*(p1y + q1x)]
+F2 2x2 minors: [-2304*al**2*(p1x**2 - 2*p1x*q1y + p1y**2 + 2*p1y*q1x + q1x**2 + q1y**2)]
+C1' 2x2 minors: [-115200*al**2*(p1x**2 - 2*p1x*q1y + p1y**2 + 2*p1y*q1x + q1x**2 + q1y**2)]

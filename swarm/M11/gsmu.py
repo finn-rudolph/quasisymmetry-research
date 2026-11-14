@@ -47,21 +47,24 @@ def with_(pp, slot, idx, v):
     return q
 
 
-vals = [th(with_(par, 3, 2, t))[0] for t in (0, 1, 2)]
-aff = (vals[2] - 2 * vals[1] + vals[0]) % P == 0
-c1 = (vals[1] - vals[0]) % P
-root = (-vals[0]) * inv_mod(c1) % P if c1 else None
-print('seed %d: Theta~ affine in g_2: %s; d/dg_2 = %d; root g_2* = %s (M6 seed 11: 56229855)' % (seed, aff, c1, root),
-      flush=True)
-for f3t in (0, 1):
-    pass
-tf = [th(with_(with_(par, 3, 2, root), 2, 2, t))[0] for t in (0, 1)]
-print('d Theta~/d f_3 at the root: %d' % ((tf[1] - tf[0]) % P), flush=True)
-lay = Layout(L)
-for lab, g2 in (('root', root), ('random', (root + 12345) % P)):
-    t_, B, (B0, D1, D2) = th(with_(par, 3, 2, g2))
-    M, _ = build([b.a for b in B], L, lay)
-    A2, _, _ = split_strain(M, lay, [int(v) for v in B0])
-    sg = shear(B0, D1, P, inv_mod)
-    print('  %-6s g_2=%d: Theta~=%d, shear=%s, rank A_8 %d, rank A_8\'\' %d'
-          % (lab, g2, t_, sg.flatten().tolist(), rank(M), rank(A2)), flush=True)
+def main():
+    vals = [th(with_(par, 3, 2, t))[0] for t in (0, 1, 2)]
+    aff = (vals[2] - 2 * vals[1] + vals[0]) % P == 0
+    c1 = (vals[1] - vals[0]) % P
+    root = (-vals[0]) * inv_mod(c1) % P if c1 else None
+    print('seed %d: Theta~ affine in g_2: %s; d/dg_2 = %d; root g_2* = %s (M6 seed 11: 56229855)' % (seed, aff, c1, root),
+          flush=True)
+    tf = [th(with_(with_(par, 3, 2, root), 2, 2, t))[0] for t in (0, 1)]
+    print('d Theta~/d f_3 at the root: %d' % ((tf[1] - tf[0]) % P), flush=True)
+    lay = Layout(L)
+    for lab, g2 in (('root', root), ('random', (root + 12345) % P)):
+        t_, B, (B0, D1, D2) = th(with_(par, 3, 2, g2))
+        M, _ = build([b.a for b in B], L, lay)
+        A2, _, _ = split_strain(M, lay, [int(v) for v in B0])
+        sg = shear(B0, D1, P, inv_mod)
+        print('  %-6s g_2=%d: Theta~=%d, shear=%s, rank A_8 %d, rank A_8\'\' %d'
+              % (lab, g2, t_, sg.flatten().tolist(), rank(M), rank(A2)), flush=True)
+
+
+if __name__ == "__main__":
+    main()
