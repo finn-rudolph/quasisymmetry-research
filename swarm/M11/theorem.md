@@ -131,6 +131,55 @@ minor with a true accident at its root) agree.
 - Geometric reading: an accident surface of a symmetric equilibrium is where the field lines satisfy
   tau + <N, grad_b n> = 0 (torsion plus the binormal derivative of the line direction in the curvature direction).
 
-## 5. Open (continuing)
-grad P = 0 (kappa = 0, the Raychaudhuri map degenerates: ker Q = 11 at N = 6), sigma = 0, G1 (weak), hypothesis (b)
-of Corollary B2'. See NOTES.md.
+## 5. A general criterion for local regularity (generalises Prop. C*)
+
+Setting of M6 Section 0. For J0 in Sym let L0 be its low part, Q0 = Q(L0), K0 = ker Q0, C0 = coker Q0 (in the rows of
+weight 5, 6), and in bases adapted to Q0 (columns K0^c + K0, rows im Q0 + a complement C ~ C0) write
+Q(L) = [[Q11, Q12], [Q21, Q22]], Q11(L0) invertible, Q12(L0) = Q21(L0) = Q22(L0) = 0, and let
+G(L) := Q22 - Q21 Q11^{-1} Q12 (Schur complement, analytic near L0, G(L0) = 0). Let
+    im O(J0) := { [M(J0) x] in C0 : M(J0) x vanishes in the rows of weight <= 4 }
+(the obstructions, in the top rows, of lower-degree near-solutions).
+
+**Lemma LR.** Let J0 in Sym (C, b, E != 0) satisfy
+ (R1) ker M(J0) = ker Q(L0) (every kernel vector is supported in h-degrees >= 5; in particular P(J0));
+ (R2) = M6's (A2) (N = SymFlat5 is a smooth manifold near Y0);
+ (R3) for every analytic curve L(eps) in N with L(0) = L0, the limit subspace Im_inf := lim_{eps->0} im G(L(eps))
+      meets im O(J0) only in 0.
+Then J0 is locally regular. (R3) holds in particular if (R3') D(L0) cap im O(J0) = 0, where D(L0) is the linear span
+of {G(L) c : L in N near L0, c in K0} (= the span over all of N, by the identity theorem, if N is irreducible).
+Proof. As in Prop. C* (1): if not, curve selection gives J(eps) in Sol, J(0) = J0, with P failing for eps > 0; the
+kernel bundle K(eps) of M(J(eps)) has constant dimension k for small eps > 0 and extends analytically to eps = 0 with
+K(0) inside ker M(J0); take an analytic frame b^1..b^k. v(eps) = d_s y(J(eps)) lies in K(eps), v(0) = 0, so
+v = sum alpha_i b^i with analytic alpha_i, alpha_i(0) = 0. Claim H_n: all b^i_0..b^i_{n-1} are top-supported (h-degree
+>= 5). H_1 is (R1). Assume H_n. Then v_1..v_n are top-supported, so (M6's argument) the s-free 5-jet of J(eps) agrees
+to order n with an analytic curve in N (R2), and the low part L(eps) with a curve Lhat(eps) in N. By Lemma D,
+M0 b^i_n = -[Q(Lhat(eps)) c(eps)]_n with c = b^{i,<n} and Q(Lhat) c = O(eps^n). In the adapted bases,
+c1 = -Q11^{-1} Q12 c2 + O(eps^n), so the C-part of Q(Lhat) c is G(Lhat) c2 + Q21 O(eps^n), and its eps^n coefficient
+is d := [G(Lhat(eps)) c2(eps)]_n (Q21(L0) = 0). With the Smith form G(Lhat(eps)) = U(eps) diag(eps^{k_j}, 0) W(eps):
+G c2 = O(eps^n) forces y := diag(..) W c2 = O(eps^n), and d = U(0) y_n lies in U(0) span{e_j : j <= r} = Im_inf.
+Write b^i_n = (x_low, x_top): M0 x_low vanishes in the rows of weight <= 4, and [M0 x_low] = -[d] in C0 (M0 x_top is
+in im Q0). By (R3), d = 0 and [M0 x_low] = 0, so M0 x_low = Q0 y' for some top y'; then (x_low, -y') is in
+ker M0 = ker Q0, so x_low = 0: b^i_n is top-supported. By induction all b^i are top-supported, so every vector of
+K(eps) has zero 0-jet and P holds at J(eps): contradiction. For (R3'): Im_inf is spanned by limits of vectors
+G(Lhat(eps)) c, all in the closed subspace D(L0). QED
+At a generic accident (Section 2), Im_inf = R [e_K] for every curve leaving A, and (R3) is (A4): Lemma LR contains
+Prop. C* (with (A3), now proved).
+
+## 6. grad P = 0 (kappa = 0): what is known now
+
+(a) Accidents pass through the critical locus. In the frame B(0) = e_z (no rotation), with a = (d_z B_x, d_z B_y)(0)
+and w2 = (P_zz, Q_zz) = d_z^2 B_perp(0)/2:  Theta = 2 det(a, w2) + O(|a|^2). So near a jet with grad P = 0 and
+w2 != 0 the accident set {Theta = 0} is a smooth hypersurface of N containing the critical locus {a = 0}; in the
+orbit space of a symmetric equilibrium with a non-degenerate critical point of P, an accident curve passes through
+the critical point, tangent to {a parallel to w2} (the curvature vector parallel to its own derivative along the
+line). (For a != 0 the accident condition mu = 2 det(N, w2) + O(kappa) = 0 is regular; the torsion blows up.)
+(b) At an exact GS jet J_c with grad P = 0 (gp0.py, seed 21, p = 67108859): rank M_6 157, kernel 11, all
+top-supported: (R1) holds. First-order defects {dQ(delta) c : delta in T Sym, c in K0} span 3 dimensions, both modulo
+im Q_c and modulo im M_c, and every single direction already gives these 3: the first-order part of Im_inf is a FIXED
+3-dimensional space D1 with D1 cap im O = 0 (dim im O = 12, dim C0 = 74). Cartesian reading: the first-order defects
+are the Raychaudhuri map of the degree-7 chi-modes under delta a, landing in the z-free K-rows.
+(c) The span D(L_c) over all of N (gp0b.py, random points of Sym): see NOTES.md (R5).
+
+## 7. Open (continuing)
+grad P = 0: the higher-order part of Im_inf (3 of the 6 lost kernel directions are lifted only at order >= 2);
+sigma = 0; G1 (weak); hypothesis (b) of Corollary B2' (follows from local regularity at the critical jets). NOTES.md.

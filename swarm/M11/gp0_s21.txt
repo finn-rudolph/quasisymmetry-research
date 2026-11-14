@@ -1,0 +1,6 @@
+p = 67108859, seed 21: grad P = 0 jet; rank M_6 157, kernel 11, kernel degrees [5, 6]
+rank Q0 87; dim im O = rank M0 - rank Q0 = 70
+span of first-order defects: r_M = 3 (mod im M0), r_Q = 3 (mod im Q0); dim(D1 cap im O) = 0
+  random direction 0: rank of [dQ(delta) K0] mod im M0 3, mod im Q0 3
+  random direction 1: rank of [dQ(delta) K0] mod im M0 3, mod im Q0 3
+  random direction 2: rank of [dQ(delta) K0] mod im M0 3, mod im Q0 3

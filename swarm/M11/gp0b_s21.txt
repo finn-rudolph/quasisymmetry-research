@@ -1,0 +1,29 @@
+seed 21: top rows 161, top cols 98, rank Q_c 87, dim K0 11
+dim C = 74, dim im O (near-solution obstructions mod im Q_c) = 12
+  1 points: rank G_i 6, dim D_full 6, dim(D_full cap im O) = 0
+  2 points: rank G_i 6, dim D_full 12, dim(D_full cap im O) = 0
+  3 points: rank G_i 6, dim D_full 18, dim(D_full cap im O) = 0
+  4 points: rank G_i 6, dim D_full 24, dim(D_full cap im O) = 0
+  5 points: rank G_i 6, dim D_full 30, dim(D_full cap im O) = 0
+  6 points: rank G_i 6, dim D_full 34, dim(D_full cap im O) = 0
+  7 points: rank G_i 6, dim D_full 38, dim(D_full cap im O) = 0
+  8 points: rank G_i 6, dim D_full 42, dim(D_full cap im O) = 0
+  9 points: rank G_i 6, dim D_full 46, dim(D_full cap im O) = 0
+  10 points: rank G_i 6, dim D_full 50, dim(D_full cap im O) = 0
+  11 points: rank G_i 6, dim D_full 54, dim(D_full cap im O) = 0
+  12 points: rank G_i 6, dim D_full 58, dim(D_full cap im O) = 0
+  13 points: rank G_i 6, dim D_full 62, dim(D_full cap im O) = 0
+  14 points: rank G_i 6, dim D_full 66, dim(D_full cap im O) = 4
+  15 points: rank G_i 6, dim D_full 70, dim(D_full cap im O) = 8
+  16 points: rank G_i 6, dim D_full 74, dim(D_full cap im O) = 12
+  17 points: rank G_i 6, dim D_full 74, dim(D_full cap im O) = 12
+  18 points: rank G_i 6, dim D_full 74, dim(D_full cap im O) = 12
+  19 points: rank G_i 6, dim D_full 74, dim(D_full cap im O) = 12
+  20 points: rank G_i 6, dim D_full 74, dim(D_full cap im O) = 12
+  21 points: rank G_i 6, dim D_full 74, dim(D_full cap im O) = 12
+  22 points: rank G_i 6, dim D_full 74, dim(D_full cap im O) = 12
+  23 points: rank G_i 6, dim D_full 74, dim(D_full cap im O) = 12
+  24 points: rank G_i 6, dim D_full 74, dim(D_full cap im O) = 12
+  25 points: rank G_i 6, dim D_full 74, dim(D_full cap im O) = 12
+  26 points: rank G_i 6, dim D_full 74, dim(D_full cap im O) = 12
+[sw] 12 min since your last sync: update swarm/M11/NOTES.md, then run  swarm/sw sync M11 <TAG> "..."

@@ -41,6 +41,30 @@ GS jet forced to b_t = b_tt = 0 at x0 (M6's ISO2 solves): Theta~ = 0 exactly (ra
 So M6's R4/R9 (|B| constant to 2nd order along the line => accident) is the closed form: on Sym, {b_t = b_tt = 0}
 lies in {Theta = 0}. A locally isodynamic region lies entirely in A ((A1) must fail there: kernel grows).
 
+## R4. grad P = 0: a criterion and first-order data (gp0.py, gp0b.py; exact mod 67108859)
+Lemma LR (proof sketch in NOTES, to go to theorem.md; generalises M6's Prop C*): J0 in Sym is locally regular if
+ (R1) ker M(J0) = ker Q(L0) (all kernel vectors top-supported), (R2) = (A2), and
+ (R3) D(L0) cap im O(J0) = 0 in coker Q(L0), where D(L0) = span{G(L)c : L in N near L0, c in ker Q(L0)}
+      (G = Schur complement of Q(L) in bases adapted to Q(L0)) and im O = classes of M(J0)x with x such that M(J0)x
+      vanishes in the rows of weight <= 4 (obstructions of lower-degree near-solutions).
+ Proof: Prop C*'s curve selection + induction with an analytic frame of the kernel bundle and v = sum alpha_i b^i;
+ the order-n defect of b^i is the C-part [G(Lhat(eps)) c2(eps)]_n, a Taylor coefficient of a curve in D(L0).
+ For accidents D(L0) = R [e_K] and (R3) = (A4).
+gp0.py seed 21 (GS jet with grad P = 0, L3's crit solve): rank M_6 157, kernel 11, all top-supported (R1 holds);
+ rank Q_c 87; first-order defects {dQ(delta) c : delta in T Sym (31 GS params by dual numbers, 13 gauges, scaling),
+ c in K0} span 3 dims mod im Q_c and 3 mod im M_c: (first-order D) cap im O = 0. Each random delta already gives 3.
+ Reading (Cartesian): first-order defects = Raychaudhuri map of the degree-7 chi-modes under delta a, z-free K-rows
+ P_5(x,y) (6) minus the 3 already in im Q_c. Only 3 of the 6 lost kernel directions are lifted at first order.
+gp0b.py: full span D(L_c) from random points of Sym (span over N = span over a neighbourhood: identity theorem).
+
+## R5. The crude span criterion (R3') FAILS at grad P = 0 (gp0b.py 21 26, exact)
+D(L_c) = span{G(L)c} over random points of Sym grows by 6 per point (4 later) and fills all of C0 (74) after 16
+points, so it meets im O (12-dim) in 12 dims: (R3') is useless here. Up to 13 points the span avoided im O
+(dimension count 62 = 74 - 12), no information. Needed: the per-curve criterion (R3) (limit image along each curve:
+first-order part D1 fixed 3-dim, D1 cap im O = 0; the other 3 lost directions are lifted at order >= 2).
+Also theorem.md Sec. 5 (Lemma LR, proof) and Sec. 6 (accident hypersurface contains the critical locus:
+Theta = 2 det(a, w2) + O(|a|^2), w2 = d_z^2 B_perp(0)/2).
+
 ## Plan
 1. DONE (theorem.md). Earlier plan: (A3): write-up (theorem.md); exact check of mu at M6's GS accident (seed 11) and of d mu along g_2; helical analogue.
 2. grad P = 0 (a_perp = 0): local regularity; then hypothesis (b) of Cor B2' follows.
