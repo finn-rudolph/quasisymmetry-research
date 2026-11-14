@@ -75,6 +75,9 @@ R6 (independent branch b1 from L5's N=4 start s1, branch.py; same fixed slice): 
   Stage 10 on b1: homotopy (rho = 1) failed at its first step (tau = 0, s_min 5e-8, coefficients up to 4e4): the
   absolute acceptance tolerance is below float64 reach at this scale; retry with branch_rho.py (rho = .3, relative
   tolerance) queued after b2.
+R7 (independent branch b2 from L5's N=4 start s2): stage 8 in R (sigma_163/sigma_1 = 3.3e-7 vs 1e-17, M v fails only in
+  the top Raychaudhuri rows, 1e4); stage 9 (|F| 5.6e-10, homotopy from |F(y0)| 1.1) in Z (rank 162, sigma_163/sigma_1
+  2.6e-17, |M v|/(|M||v|) 7e-17).  Forcing at stage 9 now seen on four branches (M2 s-gauge, L5 e-chart, b1, b2).
 
 ## Dead ends
 - Stage-11 LM in coordinates rescaled by rho = .3 (f11_multistart.py, free slice, from M2's degree-10 point):
