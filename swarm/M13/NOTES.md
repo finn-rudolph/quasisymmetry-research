@@ -1,6 +1,6 @@
 # M13 notes (QA / QH Boozer-breaking floor against the radius rho_max; continues M5)
 
-Status 11-14 13:50: QA warm start rho_max=.15 (W15b) running; spec3 of B2 running. M5's QH H1 still on cores 0-3 (ends ~15:55).
+Status 11-14 15:00: chain3.sh running (W075 to stall, K=400 at .075 and .15, then rho_max .0375). M5's QH H1 ends ~15:55: validate it then.
 
 ## SUMMARY (read first; numerical, float64, CLAIM level)
 (nothing yet)
@@ -57,6 +57,16 @@ content gives a much steeper law (p ~ 6-10 as seen outside), an optimiser/repres
   below .1): start total 1.3e-8 -> it 0: 1.90e-9 (per line 3.7e-10..1.1e-9, lin floor 1.21e-9).
   F(.15)/F(.075) <= 9.8 so far (k_eff <= 3.3): the effective exponent DEcreases towards the axis (3.75 -> 3.3).
   Caveat: RK4 error at NSTEP 256 ~1e-10 per line (10-25% of these values): validate at NSTEP 512.
+
+- W075 continued: it 1 1.674e-9, it 2 1.664e-9, it 3 1.639e-9, it 4 1.624e-9 (~1%/step, lin floor 1.19e-9 =
+  .73 x). Per-line shape (.23 .22 .32 .42 .42 .66 at it 4) again close to B2/W15b. With F(.075) = 1.62e-9:
+  F(.15)/F(.075) = 11.4 (k 3.5), F(.3)/F(.15) = 13.3 (k 3.74), F(.3)/F(.075) = 152 (k 3.62).
+  Two-term fit F = A rho^3 + B rho^4 through (.075, .15): A 2.4e-6, B 2.1e-5; predicts F(.3) = 2.3e-7 (obs
+  2.47e-7, 6%): cubic dominates for rho < A/B ~ .11. A pure rho^3 + rho^5 fit misses .3 by 30%.
+  Caveat (stall levels): B2 stalled hard (rate < 0.05%/step from it 52 on, lin-floor ratio .67-.73 when the
+  rate collapsed, M5 log); W15b/W075 sit at ratio .73 but still creep 0.4-1%/step; a 20% lower true stall at
+  .075 would move k(.15->.075) from 3.5 to 3.8. Hence chain3.sh: same K=400 continuation at .075 and .15 as M5
+  did at .3 (2.47e-7 -> 2.37e-7), then rho_max = .0375 (K 200, NSTEP 512) from the W075 end.
 
 ## Plan
 1. Warm start from B2_end with lines at rho_max = .15 (.025,...,.15): does F drop by 8 (k=3), 16 (k=4) or more?
