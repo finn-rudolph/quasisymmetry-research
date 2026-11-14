@@ -1,14 +1,15 @@
 # M12 NOTES (class (c): all lines closed, C or D varying per line; "Theorem C")
 
-STATUS (14 Nov 16:35): THEOREM C PROVED FOR THE BOOZER FORM (C flux function, D varying from line to line = the
-standard definition on closed-line surfaces): theorem.md Sections 2, 3, 5. Every Boozer-form QS equilibrium of
-class (c) whose 9-jet (adapted coordinates) at a point is close to seed A's is Euclidean-symmetric there. Proof:
-P1's extended operator with K = N-2 (junk depth 2 in this form, N = 7), Lemma S_ext (top block >= 7, every jet),
-Lemma D2 (depth 2: the 3 t-independent dLambda=0 symbol-kernel elements + the relabelling element extend; zeta-picture:
-the forced t^2 term zeta' = -S b/2 has Raychaudhuri image (b.grad)(b.Lap zeta) = 0), exact ranks at seed A (two
-primes), and a 1-jet argument giving the Killing field directly. GENERAL FORM (C per line too): conditional on D3
-(6 t-independent elements with dLambda, dc != 0 extend two levels at solution jets); verified exactly, not proved.
-Next: referee request; D3 (c-form) by the same zeta-mechanism; seeds C, D and second prime (certify.py running).
+STATUS (14 Nov 18:30): THEOREM C PROVED FOR THE BOOZER FORM (C flux function, D varying from line to line = the
+standard definition on closed-line surfaces), theorem.md Sections 2, 3, 5: every Boozer-form QS equilibrium of class
+(c) (grad p != 0, C^10) whose adapted 9-jet at a point is close to that of Solov'ev seed A, C or D is Euclidean-
+symmetric there (k(psi) u Killing, D and C flux functions). Ingredients: P1's d_s trick with K = N-2 = 5 (junk depth 2
+in this form), Lemma S_ext (top block >= 7 at every jet), Lemma D2 (depth 2, proved at solution jets by a zeta-
+computation: the forced t^2 term of the extension has Raychaudhuri image (b.grad)(level-1 Raychaudhuri expression) = 0),
+exact ranks at A, C, D at two primes (certify_p*.txt), and a 1-jet argument that gives the Killing field directly.
+GENERAL FORM (C per line too, symmetry-field definition): top two blocks now proved (theorem.md 5b); only D3 (third
+block: 6 = relabelling + 5 depth-3 elements at solution jets, t-independent, dLambda, dc = grad phi, constant 6 for
+N = 7, 9) is missing. Successor: do the zeta-computation of 5b one level further (z^3, z^4 terms; uses the 2-jet of B).
 
 ## Setting (from P1 R24, C3)
 Adapted coords (psi,s,t), u = d_s, B = d_t, unit Jacobian. Class (c): g_tt = b(psi,t), g_st = c(psi,s),
@@ -82,3 +83,22 @@ R9 (18:20, after the pause). Depth 2 proved for ALL t-independent symbol-kernel 
  General form still needs D3 (third block). depth3.py: the depth-3 potentials phi span a hyperplane (6 of N=7) of the
  degree-(N-1) polynomials, containing psi^{N-1}; the annihilator is not a recognisable closed form (background-dependent).
  certify_p33554393.txt complete (seeds A, C, D; 2+2 solution jets); certify at p = 67108859 running.
+R10 (18:50). theorem.md reviewed and tightened: smoothness C^{N+3} = C^10 with the 9-jet (N = 7); Q-rank at J0 from the
+ structural bound (J0 is a solution jet); sign of the Killing factor fixed (L_{alpha u} g = alpha v - alpha' r).
+ certify at p = 67108859 (certify_p67108859.txt) finishing: seeds A, C, D identical to p = 33554393.
+
+## Dead ends / not useful
+- Ray rows only to N-2 (trunc_scan.py): much worse truncation. Bianchi at degree N-2 combined to avoid the absent rows:
+  nothing (bianchi2.py). The Cartesian V_ext (zeta) system truncated at level L (vext.py) is far from stable at L = 8
+  (projection [3,10,19,26,...] at seed and random B alike): not a better truncation.
+- Generating solution jets with random lower data fails at level 1 (1 obstruction) and level 2 (7); fixed by solving
+  the obstructions with the previous level's freedom (soljets.py).
+
+## Next steps (for a successor)
+1. Lemma D3 (general form, C per line): show that 6 elements of leading degree N-2 (relabelling + 5, all t-independent,
+   (dLambda, dc) = grad phi) extend two levels at solution jets. Route: the zeta-computation of theorem.md 5b one level
+   further (zeta_{N+1} gets z^3, z^4 terms; uses the 2-jet Q of B); identify which phi survive (depth3.py: 6-dim
+   subspace of the degree-(N-1) potentials for N = 7 and 9; the annihilator is background-dependent).
+2. Referee theorem.md (Sections 2, 3, 5, 5b): the decisive new step is Lemma D2 (the forced z^2 term and its
+   Raychaudhuri image (b.grad)(level-1 Raychaudhuri expression)).
+3. Global use as in Theorem A: an analytic Boozer-form solution with one jet near a seed is symmetric everywhere.

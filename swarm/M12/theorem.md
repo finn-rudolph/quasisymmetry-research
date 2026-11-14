@@ -1,9 +1,10 @@
 # Theorem C (class (c): all field lines closed, C or D varying from line to line) -- M12
 
-Status (14 Nov, 16:30): BOOZER FORM (C a flux function, D varying from line to line; the standard definition on
+Status (14 Nov, 18:40): BOOZER FORM (C a flux function, D varying from line to line; the standard definition on
 closed-line surfaces) PROVED: Theorem C below, with Lemma D2 proved in Section 5 (hand proof, zeta-picture) and the
-exact computations at seed A (two primes). GENERAL FORM (C and D per line): conditional on Lemma D3 (depth-3
-extension at solution jets), verified exactly at seeds and at non-symmetric solution jets, not proved.
+exact computations at seeds A, C, D (two primes, `certify_p*.txt`). GENERAL FORM (C and D per line): the top two
+blocks are controlled as well (Section 5b); conditional on Lemma D3 (third block) only, which is verified exactly at
+the seeds and at non-symmetric solution jets but not proved.
 
 ## 1. Setting
 
@@ -34,7 +35,7 @@ Let J0 be the base-point jet of a symmetric seed (P1's Solov'ev seeds A, C, D; n
 **Hypothesis (H_k).** For every solution jet J near J0, dim ker M_N^{>N-k}(J) >= dim ker M_N^{>N-k}(J0).
 Used with k = 2 (Boozer form, N = 7) and k = 3 (general form, N = 9).
 
-**Exact facts at the seeds (mod p = 67108859 and p = 33554393, `certify.py`, `certify_p33554393.txt`):** for P1's
+**Exact facts at the seeds (mod p = 67108859 and p = 33554393, `certify.py`, `certify_p67108859.txt`, `certify_p33554393.txt`):** for P1's
 Solov'ev seeds A, C, D (all three identical), dims of the projection of ker M_N(J0) on K-jets and top-block kernels:
 - Boozer form, N = 7: rank M_7 = 259 of 276; projection [1,2,3,4,5,6,10,17] (= K+1, the relabelling family, for
   K <= N-2 = 5); kernels of the top 1..4 degree blocks 7, 11, 12, 13. (N = 9 at seed A: [1,...,8,12,19].)
@@ -46,15 +47,15 @@ general [15,26,32,34] (N = 7) and [17,30,36,37] (N = 9), at both primes.
 
 **Theorem C.** (Boozer form: unconditional, (H_2) is proved in Section 5. General form: assuming (H_3).)
 Let J0 be the seed jet A, C or D. Then every
-quasisymmetric equilibrium of class (c) in the Boozer form (resp. general form), of class C^{N+4}, whose N+4-jet in
-adapted coordinates at some point x1 is close enough to J0 is Euclidean-symmetric near x1: there is k(psi) != 0 with
+quasisymmetric equilibrium of class (c) in the Boozer form (resp. general form), of class C^{N+3} (C^10 for N = 7),
+whose (N+2)-jet in adapted coordinates at some point x1 is close enough to J0 is Euclidean-symmetric near x1: there is k(psi) != 0 with
 k u a Killing field, and D (and C) are flux functions there.
 
 **Proof.** Let K = N-2 (Boozer) or N-3 (general). Lower semicontinuity of rank gives dim ker M_N(J) <= dim ker M_N(J0)
 for J near J0; with (H) (which, combined with semicontinuity, makes dim ker M^{>K} constant near J0)
     dim pi_K(ker M_N(J)) = dim ker M_N(J) - dim ker M^{>K}(J) <= dim pi_K(ker M_N(J0)) = K + 1.
-[Over Q at J0 itself the last equality needs dim_Q ker M^{>K}(J0) >= its mod-p value; (H) includes this, see
-Section 4.] Take a point x near x1 and J = J(x) (jets move continuously). Rel(J) is in ker M_N(J), so the linear map
+[Over Q at J0 itself the last equality needs dim_Q ker M^{>K}(J0) >= its mod-p value (rank_Q >= rank_p gives only
+the other inequality); the structural bound of Section 5 gives it, since J0 is itself a solution jet.] Take a point x near x1 and J = J(x) (jets move continuously). Rel(J) is in ker M_N(J), so the linear map
 alpha -> pi_K(alpha v - alpha' r) on polynomials of degree <= K+1 (K+2 dimensions) has a kernel: alpha != 0 with
 alpha v = alpha' r modulo degree > K. If ord(alpha) = m >= 1, the degree-(m-1) part of alpha' r is
 m alpha_m psi^{m-1} (0, E(x), -c(x), 0) != 0 (E > 0), while alpha v has degree >= m: impossible. So alpha(0) = 1 and
@@ -62,9 +63,10 @@ m alpha_m psi^{m-1} (0, E(x), -c(x), 0) != 0 (E > 0), while alpha v has degree >
 K >= 1, so the 0-jet and the 1-jet at x agree. 0-jet at every x: E_s = 0, c_s = 0, F_s = A E, Lambda_s = -A c with
 A := F_s/E. 1-jet, F-component: d_t F_s = A(x) d_t E and d_s F_s = A(x) d_s E = 0; with F_s = A E this gives
 (d_t A) E = 0 and (d_s A) E = 0, so A = A(psi). Then c = C(psi), Lambda_ss = 0 (D is a flux function), and
-d_s g = A(psi) x (the metric variation r), i.e. L_u g = A(psi)(dpsi (x) u^b + u^b (x) dpsi) (the relabelling identity
-L_{alpha u} g = alpha L_u g + alpha'(dpsi (x) u^b + u^b (x) dpsi)). With k = exp(-int A dpsi): L_{ku} g = 0, so ku is a
-Killing field; [ku, B] = 0 and ku(p) = 0, so (B, p) is invariant under it. QED
+d_s g = A(psi) x (the metric variation r). The relabelling family is the derivative of the pull-back of g under the
+flow of alpha u, so in P1's variables L_{alpha u} g = alpha v - alpha' r, i.e. L_{alpha u} g = alpha L_u g -
+alpha' r. With v = A r and k = exp(int A dpsi) != 0: L_{ku} g = (kA - k') r = 0, so ku is a Killing field;
+[ku, B] = 0 (B(k) = 0) and ku(p) = 0, so (B, p) is invariant under it. QED
 
 Remark. The last step does not need Theorem A (P1 R24 used it): the 1-jet already forces the Killing property.
 
@@ -92,17 +94,17 @@ Proof. z-independent h in the family above means sym grad(a - grad f) = 0, i.e. 
 degree >= 2); Boozer: grad f parallel to n, f = c (n.x)^N. Parameters: chi (N+2) and c (1) [general: f (N+1)];
 the Raychaudhuri image of z-independent h is z-independent, N-1 conditions. QED  Exact: 4 and 11 (N = 7).
 
-## 4. The missing statement: Lemma D2 / D3
+## 4. Lemma D2 (proved in Section 5) and Lemma D3 (open)
 
-**Lemma D2 (Boozer form; needed for (H_2)).** For every jet J near J0 (solution jets suffice), every t-independent
+**Lemma D2 (Boozer form; needed for (H_2)).** For every solution jet J near J0, every t-independent
 element x of the symbol kernel at degree N-1 extends one level: there is x2 of degree N with
 sigma_N x2 = -tau x (tau = the level-2 rows applied to x).
 Then dim ker M^{>N-2}(J) >= 7 + 4 = 11 = its value at J0 (N = 7), which is (H_2), also over Q at J0.
 
-**Lemma D3 (general form; needed for (H_3)).** At solution jets near J0, in addition, 6 elements with leading degree
-N-2 extend two levels (the relabelling element alpha' = psi^{N-2} and 5 more).
+**Lemma D3 (general form; needed for (H_3); OPEN).** At solution jets near J0, in addition, 6 elements with leading
+degree N-2 extend two levels (the relabelling element alpha' = psi^{N-2} and 5 more; 6 for both N = 7 and N = 9).
 
-Evidence (exact mod p unless said otherwise):
+Evidence collected before the proof of D2 (exact mod p unless said otherwise):
 1. Depth-2 elements = exactly the t-independent symbol kernel (Lemma X), at seeds A, C, random jets, solution jets:
    the leading parts of the depth-2 kernel elements are t-independent and span 4 (Boozer) resp. N+4 (general)
    dimensions (`depth2.py`, `show_lead.py`, `ext_shape.py`); the obstruction map ker sigma_{N-1} -> coker sigma_N has
@@ -114,7 +116,7 @@ Evidence (exact mod p unless said otherwise):
    explicit row syzygies valid at every jet on the top two blocks (and on all of M_N at solution jets: Y.M = 0 at
    seed A, exact). They explain 75 of the 97 left-kernel dimensions of the top-two-block matrix (N = 7, Boozer); the
    other 22 are also present at random jets (structural) and involve the Raychaudhuri rows of degree N-1 with
-   t-power >= 2 and the pt, ss, st rows. Constructing these 22 for all J would prove D2 (rank T2 <= #rows - 97).
+   t-power >= 2 and the pt, ss, st rows (not needed any more: Section 5 proves D2 directly).
 4. Mechanism (`ext_rows.py`): the second-order rows alone, and the Raychaudhuri rows alone, never obstruct
    (obstruction rank 0); jointly rank 3. Since the Raychaudhuri image of the second-order kernel is exactly the
    t-affine polynomials, the obstruction is the t^{>=2} part of the Raychaudhuri residual. For t-independent x the

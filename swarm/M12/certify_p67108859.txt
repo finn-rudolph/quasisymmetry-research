@@ -6,3 +6,8 @@ seed C                 U=EFLc  N=9: rank 507/550; proj [1, 2, 3, 4, 5, 6, 7, 13,
 seed D                 U=EFL   N=7: rank 259/276; proj [1, 2, 3, 4, 5, 6, 10, 17]; ker top1..4 [7, 11, 12, 13] (2s)
 seed D                 U=EFLc  N=9: rank 507/550; proj [1, 2, 3, 4, 5, 6, 7, 13, 26, 43]; ker top1..4 [17, 30, 36, 37] (9s)
 solution jet B #0      U=EFL   N=7: rank 262/276; proj [0, 0, 0, 1, 2, 3, 7, 14]; ker top1..4 [7, 11, 12, 13] (11s)
+solution jet c #0      U=EFLc  N=9: rank 512/550; proj [0, 0, 0, 0, 0, 1, 2, 8, 21, 38]; ker top1..4 [17, 30, 36, 37] (31s)
+solution jet B #1      U=EFL   N=7: rank 262/276; proj [0, 0, 0, 1, 2, 3, 7, 14]; ker top1..4 [7, 11, 12, 13] (12s)
+solution jet c #1      U=EFLc  N=9: rank 512/550; proj [0, 0, 0, 0, 0, 1, 2, 8, 21, 38]; ker top1..4 [17, 30, 36, 37] (27s)
+swarm/sw: line 178: 1: command not found
+sw: usage: swarm/sw read <ID>
