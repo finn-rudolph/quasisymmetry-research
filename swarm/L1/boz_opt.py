@@ -13,6 +13,8 @@ lams = [float(v) for v in sys.argv[6].split(",")]; iters = int(sys.argv[7])
 nhel = int(sys.argv[8]) if len(sys.argv) > 8 else 0
 tag = sys.argv[9] if len(sys.argv) > 9 else ""
 MS, NSTEP = 8, 128
+import os
+MU0 = float(os.environ.get("BOZ_MU0", "1e-2"))
 t0 = time.time()
 D = load(name); NFP = int(D["NFP"])
 S0 = np.load(neu); ys, cN, G = S0["ys"], S0["c"], float(S0["G"])
@@ -128,7 +130,7 @@ for rc in (1e-2, 1e-4, 1e-6):
     print(f"  linear model at start: rank(rcond {rc:.0e}) {Uk.shape[1]}, best residual {np.linalg.norm(rr):.2e} vs {np.linalg.norm(r):.2e}", flush=True)
 print(f"  start: rms breaking per line " + " ".join("%.2e" % v for v in info) + f" | iota {np.round(iotas, 5).tolist()} | {time.time()-t0:.0f}s", flush=True)
 for lam in lams:
-    mu = 1e-2 * np.trace(J.T @ J) / K
+    mu = MU0 * np.trace(J.T @ J) / K
     for it in range(iters):
         f0 = r @ r + lam ** 2 * np.sum((L0 @ a) ** 2)
         Hm = J.T @ J + lam ** 2 * L0.T @ L0; gr = J.T @ r + lam ** 2 * L0.T @ (L0 @ a)

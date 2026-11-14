@@ -85,5 +85,8 @@ Status 11-14 01:00: nu-optimisation done for QA (floor-like in K) BUT nu is near
   K=400 cancelled (K=100 and 200 agree). Validation of K=200 field on independent lines identical to K=100:
   (0,2) 2.2e-5 (rho .1), 1.0e-5 (.3), 1.3e-5 (.5): the on-axis B variation cos(4 phi) is NOT removed.
   boz_opt.py now prints the linear-model floor at the start (rank, best residual within range(J)).
-  Queued: scan4.sh (radius scan K=200: lines .1/.2/.3 -> boz_QA_K200_in.txt; .3/.55/.8 -> _out), then
-  scan5.sh (QH: neu_QH.txt, spec_QH_start.txt with auto helicity, boz_QH_K100/200.txt).
+  KEY: the 1-2e-5 'floor' is an optimiser artefact (LM damping 1e-2*tr/K): linear model at the start
+  (lines .1/.2/.3, K=200) reaches residual 3.4e-5 / 4.6e-6 / 1.6e-6 (of 9.6e-5) using singular directions
+  above 1e-2 / 1e-4 / 1e-6 of the largest (rank 52/154/200). Ill-conditioned, not obstructed at first order.
+  scan4/scan5 killed. Running scan6.sh: BOZ_MU0=1e-5, lam 1e-3, 8 its, K=200, lines .1/.2/.3 (_in),
+  .2/.35/.5 (_mid), .3/.55/.8 (_out); then QH Neumann + spectrum (auto helicity) + boz _mid.
