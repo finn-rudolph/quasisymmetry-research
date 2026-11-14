@@ -1,0 +1,6 @@
+CARTESIAN EXACT PASS {'N': 4, 'K': 22, 'p': 65537, 'planar': False, 'infl': False, 'coefficients': 4249}
+CARTESIAN EXACT PASS {'N': 5, 'K': 24, 'p': 65537, 'planar': True, 'infl': False, 'coefficients': 5593}
+CARTESIAN EXACT PASS {'N': 4, 'K': 26, 'p': 65537, 'planar': False, 'infl': True, 'coefficients': 4836}
+CARTESIAN EXACT PASS {'N': 4, 'K': 22, 'p': 786433, 'planar': False, 'infl': False, 'coefficients': 4249}
+CARTESIAN EXACT PASS {'N': 5, 'K': 24, 'p': 786433, 'planar': True, 'infl': False, 'coefficients': 5593}
+CARTESIAN EXACT PASS {'N': 4, 'K': 26, 'p': 786433, 'planar': False, 'infl': True, 'coefficients': 4836}
