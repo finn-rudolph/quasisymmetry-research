@@ -105,6 +105,20 @@ R5. first_order_check.py (sympy): kappa.A_perp = -c_a sigma'/sigma^3 (C1 item 10
 R6. hidden_id.py: rank of dPhi_5 on the tangent space of the order<=4 solution set at Galerkin solutions:
     nf=8: 57 (random nearby point 64); nf=10: 76 (random 77), but J_A at the solution has no clear rank gap
     (1.6 at nf=10): Galerkin solutions are near-singular (inflection points). Inconclusive.
+R7. PIVOT to the shell (report lead 8), shell_bend.py (+ shell_bend.txt): first order in the curvature eps of the
+    straight twisted elliptic pinch (a=1.2, b=.8, B ~ rho), circle of curvature eps, shell rho in [.5, 1], no
+    boundary conditions, Chebyshev x Fourier x Fourier collocation, linear least squares for the first-order map.
+    Untwisted control: residual 5.6e-12 (solvable). Twist alpha = .3 sin s: floor 1.3-1.5e-2 at
+    (Nr,Nth,Ns) = (8,12,12),(8,12,16),(10,12,12),(8,16,12) (resolved); alpha1 = .05: 1.7e-3 (about linear).
+    So A04's curvature lock is NOT an axis-regularity artefact. With the curvature vector rotating with the
+    ellipse (L2_LOCK=1): same floor 1.3-1.5e-2. Controls with uniform twist alpha = s (L2_UNIF=1):
+    curvature co-rotating with the ellipse (helical symmetry) 6.4e-12 = SOLVABLE; curvature direction fixed
+    (rotating ellipse on a circle) 3.1 = obstructed. (alpha = s/2 is not periodic on my grid: ignore those rows.)
+    So on a shell, at first order: non-uniform twist is obstructed even with the curvature locked to the ellipse
+    (stronger than A04's first-order lock at an axis, which left the torsion free).
+    BUT: untwisted pinch along a planar curve with VARYING curvature kappa = 1 + .3 cos s (or .05): first order
+    SOLVABLE on the shell (5.8e-12), while at an axis A04 requires constant curvature. Such a curve has no
+    continuous symmetry (N ~ 1/eps field periods only). Next: second order in eps (shell_bend2.py).
     CAUTION: pkill -f with the script name kills your own shell; use TaskStop or pgrep+kill.
     Memory: JAX needs SW_MEM_GB=4 and XLA_FLAGS single-thread, jax.clear_caches() between stages.
 
