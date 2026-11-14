@@ -27,10 +27,12 @@ gn_tower.py, rank_random.py (+ rank_random.txt), hidden_id.py (+ hidden_id_nf*.t
    but they have J.B = 0 (excluded class). R7, R8 below; shell_bend*.py, shell_jb.py, shell_bend*.txt.
 Next (if resumed): (i) a smooth solver for the tower (frame components, exact ODE solves per order, data =
 axis + B0 profile as unknowns, inflection points handled analytically) to see the order-4 obstruction as a
-resolved floor; (ii) the shell variant (report lead 8: twisted elliptic pinch bent on a toroidal shell; the
-axis-regularity locks of A04/C1 do not apply there).
+resolved floor; (ii) shell with other straight seeds (C1's homogeneous stream functions r^(m+1) h(th), i.e.
+non-elliptic loops; the linear elliptic pinch needs lam = const), and a check that the J.B != 0 twist modes die
+at second order (add a twist null vector to Y1 in shell_bend2.py).
+STATUS (11-14 01:35): lane finished (returned to orchestrator). Run log below is chronological.
 
-Status (11-14 00:40): structure + count done and confirmed by rank (R4): overdetermined from order 4/5.
+Status (11-14 00:40, superseded): structure + count done and confirmed by rank (R4): overdetermined from order 4/5.
 Oversampled least squares is truncation-limited already at order 1 (fig-8: 2e-4 at nf=8, 5.6e-5 at 12):
 not usable yet. Running instead: nonlinear Galerkin test, general class, N=4+Phi_5, nf=8 (discrete count +1,
 should solve) vs nf=10,12 (discrete count -3,-7, floor expected if no identity on the solution set).
