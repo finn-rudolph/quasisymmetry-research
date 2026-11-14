@@ -1,0 +1,2 @@
+[s1] N=6: |F|=1.40e-03 nfev=800 rank=201 (eqs 217, net 197) unknowns 277 dimZ=76 gap=4.2e-05/8.7e-07 mu0=+1.217 beta0=+3.871 D0=-0.001 |y|=1.18e+01 |dy|=1.0e+01 |g|=2.3e-02 t=169s
+[s1] stopped at N=6

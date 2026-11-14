@@ -71,6 +71,11 @@ Running: continuation chain N=5 -> 11 (chain.py, chain_s4.txt) to find where (if
   mu0 drifts off sqrt(1+C0^2)): first sign of an obstruction at X-degree 8 (cf. P1: linearised v0-family with
   v(0) != 0 dies at (E,F)-degree 6 ~ X-degree 7). Running: chains from seeds 8, 1, 7 to N=8 (queue3.sh,
   chain_s*.txt); then s-gauge calibration chains es = 0, 0.05, 1.0 to N=8 (queue4.sh).
+  RESULT: seeds 8, 1, 7 already stall at N=6 (|F| 7e-4..1.4e-3 after 800 fev; s1, s8 drift to D0 -> 0,
+  beta0 -> 3.4-3.9), although N=6 solutions exist (s4). So plain LM continuation is NOT a reliable decider:
+  1/4 chains reach N=7, the N=8 stall of s4 is not evidence of an obstruction by itself.
+- chain.py homo=K: Newton homotopy F(y) - (1-tau) F(y_pad) = 0, tau = 1/K..1. Test (queue5.sh): s8 N=5->6
+  (must succeed if the homotopy is better than plain LM), then s4 N=7->8, then queue4 (s-gauge calibration).
 
 ## Dead ends
 - 'Obstruction at N=5' (random-start LM 0/5): artefact; continuation from N=4 solutions converges (batch_N5_cont.txt).
