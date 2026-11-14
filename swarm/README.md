@@ -148,3 +148,30 @@ Everything above applies, with these changes:
 - The round-1 agents (C1-C8, P1, P2) are finished; their directories are read-only references.
 - Standing user decisions: the zero-parallel-current class ($\mathbf J\cdot\mathbf B=0$) is not pursued; agents
   that come to an end are not restarted.
+
+## Round 3: open items of round 2 and the two leads not yet taken up (from 2026-11-14)
+
+The user asked to continue with four agents and to work on the remaining leads as well. Seven lanes, at most
+four running at a time; a queued lane starts when a running one ends. "Open item" refers to
+`reports/quasisymmetry.tex`, Section "What is open after round 2"; "lead" to Section `sec:leads2`.
+
+| ID | Topic | Aim | Start |
+|---|---|---|---|
+| M1 | Vacuum, class (b) near a regular closed axis: rank $M_6$ expanded in near-axis data (open item 1) | prove | now |
+| M2 | The chart at X-degree 8 and 9, exact extension step, the third-order hidden condition (open item 4) | construct or prove | now |
+| M3 | The near-axis obstruction as a quadratic form in the non-circularity (lead 3, not yet taken up) | compute, prove | now |
+| M4 | An integral identity on a flux torus (lead 4, not yet taken up) | prove (speculative) | now |
+| M5 | Near precise QA/QH: weaker anchor, QH with more lines (open item 3; continues L1) | construct / measure | queued |
+| M6 | Theorem B without conditions (G1-G3, Corollary B2 on all of Omega) (open item 2; continues L3) | prove | queued |
+| M7 | Closed lines: a smooth order-by-order solver; the shell with other seeds (open item 5; continues L2) | construct / prove | queued |
+
+Everything above applies, with these changes:
+- Directories `swarm/M1` to `swarm/M7`; `swarm/sw` accepts the IDs `M1`..`M7`. `run` gives each lane four cores
+  (M1: 0-3, M2: 4-7, M3: 8-11, M4: 12-15; a queued lane gets the block of the lane it replaces, the orchestrator
+  sets it); `SW_VENV=desc` runs `.venv-desc` (DESC). Four lanes share 15 GB: keep the default 3 GB, use
+  `SW_MEM_GB=5` or `6` only for one run at a time.
+- Round-1 and round-2 directories (C1-C8, P1, P2, L1-L5, ORCH) are read-only references: import from them by path
+  or copy into your own directory. `swarm/ORCH/referee_round2.md` says which round-2 statements were accepted and
+  with which gaps; build on accepted statements, not on claims.
+- Standing user decisions: the zero-parallel-current class ($\mathbf J\cdot\mathbf B=0$) is not pursued; agents
+  that come to an end are not restarted.

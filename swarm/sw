@@ -5,7 +5,7 @@
 #   swarm/sw read   <ID>                                   show bulletin lines from other agents since your last read
 #   swarm/sw post   <ID> <TAG> "<one line>"                bulletin line only (no commit)
 #   swarm/sw commit <ID> "<message>"                       commit swarm/<ID>/ only (no bulletin line)
-#   swarm/sw run    <ID> script.py [args] | -c "code"      run the project Python on your cores (2, or 4 for L1-L5), 3 GB, 15 min
+#   swarm/sw run    <ID> script.py [args] | -c "code"      run the project Python on your cores (2, or 4 for L1-L5 and M1-M7), 3 GB, 15 min
 #   swarm/sw status                                        one line per agent
 #
 # TAG is one of: FOUND CLAIM DEAD LEMMA ASK INFO TOOL
@@ -16,7 +16,7 @@ cd "$ROOT" || exit 1
 BUL=swarm/BULLETIN.md
 STATE=swarm/.state
 LOCK="$ROOT/.git/swarm.lock"
-AGENTS="C1 C2 C3 C4 C5 C6 C7 C8 P1 P2 L1 L2 L3 L4 L5"
+AGENTS="C1 C2 C3 C4 C5 C6 C7 C8 P1 P2 L1 L2 L3 L4 L5 M1 M2 M3 M4 M5 M6 M7"
 TAGS="FOUND CLAIM DEAD LEMMA ASK INFO TOOL"
 TRAILER="Co-Authored-By: ${SW_MODEL:-Claude Opus 5.5} <noreply@anthropic.com>"
 mkdir -p "$STATE"
@@ -99,14 +99,17 @@ do_run() {
   case $id in
     # second round (leads 1-5): four cores each, 0-19
     L1) cores=0-3 ;; L2) cores=4-7 ;; L3) cores=8-11 ;; L4) cores=12-15 ;; L5) cores=16-19 ;;
-    ORCH) cores=0,1 ;;
+    # third round: at most four lanes at a time, four cores each; a queued lane takes the block of a finished one
+    M1) cores=0-3 ;; M2) cores=4-7 ;; M3) cores=8-11 ;; M4) cores=12-15 ;;
+    M5) cores=16-19 ;; M6) cores=16-19 ;; M7) cores=16-19 ;;
+    ORCH) cores=16,17 ;;
     *)
       n=0
       for a in $AGENTS; do [ "$a" = "$id" ] && break; n=$((n + 1)); done
       n=$(( (2 * n) % $(nproc) ))
       cores="$n,$(( (n + 1) % $(nproc) ))" ;;
   esac
-  case $cores in *-*) nth=4 ;; *) nth=2 ;; esac
+  case $cores in *-*) nth=$(( ${cores#*-} - ${cores%-*} + 1 )) ;; *) nth=2 ;; esac
   py="$ROOT/.venv/bin/python"
   [ "${SW_VENV:-}" = desc ] && py="$ROOT/.venv-desc/bin/python"
   avail=$(awk '/MemAvailable/ {print int($2/1024)}' /proc/meminfo)
