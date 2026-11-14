@@ -4,3 +4,7 @@
 [gs1.0]    e_s by degree: 1.0e+00 7.3e-01 3.2e+00 1.3e+01 1.7e+01
 [gs1.0] N=7: |F|=8.87e-14 nfev=265 rank=302 (eqs 337, net 301) unknowns 394 dimZ=92 gap=3.9e-03/9.9e-14 mu0=+1.000 beta0=+0.806 D0=-0.135 |y|=4.03e+00 |dy|=1.7e+00 |g|=4.4e-11 t=114s
 [gs1.0]    e_s by degree: 1.0e+00 1.3e+00 2.3e+00 6.5e+00 1.5e+01 1.2e+01
+[gs1.0] N=8: |F|=1.80e-03 nfev=800 rank=446 (eqs 493, net 436) unknowns 539 dimZ=93 gap=7.3e-06/6.2e-06 mu0=+1.000 beta0=+0.652 D0=-0.146 |y|=5.03e+00 |dy|=2.3e+00 |g|=2.6e-01 t=854s
+[gs1.0]    e_s by degree: 1.0e+00 9.4e-01 3.8e+00 8.2e+00 8.3e+00 9.1e+00 4.0e+01
+[gs1.0] stopped at N=8
+[sw] 14 min since your last sync: update swarm/L5/NOTES.md, then run  swarm/sw sync L5 <TAG> "..."

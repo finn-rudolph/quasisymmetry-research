@@ -35,8 +35,8 @@ Running: continuation chain N=5 -> 11 (chain.py, chain_s4.txt) to find where (if
    start from batch_lm.py 4 1.0 C0 3 800 gs es=0.0, then chain.py 4 <file> 9 tag gs es=0.0 fev=800);
    s-gauge with e_s(0) = 1.0 imposed (first-order non-symmetric, as in the chart): N = 5, 6, 7 solved
    (8.9e-15, 5.6e-14, 8.9e-14; generic rank; e_s by degree O(1)) -> independent confirmation of item 4 in a
-   second gauge. Its N = 8 step was still running at hand-back (queue4.sh -> chain_gs1.0.txt; prediction: stall,
-   since e_s(0) is pinned and the jet cannot slide to the symmetric locus).
+   second gauge. Its N = 8 step (finished after hand-back): STALLS, |F| = 1.80e-03 after 800 fev (chain_gs1.0.txt),
+   as predicted: with e_s(0) pinned the jet cannot slide to the symmetric locus.
    (a') check the earlier calibration idea: es = 0 (gauge='s', third coordinate = u-flow
    parameter, contains symmetric jets): es = 0 must pass; running queue4.sh -> chain_gs0.0.txt, chain_gs1.0.txt.
    (b) a better extension method: random walk on Z_{N-1} (move along the null space of J, re-project) and many
