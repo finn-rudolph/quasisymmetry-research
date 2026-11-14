@@ -1,0 +1,23 @@
+sig rank projection low<=10 0 nonzero degrees []
+kap rank projection low<=10 0 nonzero degrees []
+tau rank projection low<=10 0 nonzero degrees []
+q rank projection low<=10 0 nonzero degrees []
+j1 rank projection low<=10 0 nonzero degrees []
+f2 rank projection low<=10 0 nonzero degrees []
+g2 rank projection low<=10 0 nonzero degrees []
+c2 rank projection low<=10 0 nonzero degrees []
+P1 rank projection low<=10 0 nonzero degrees []
+lam2 rank projection low<=10 0 nonzero degrees []
+f3 rank projection low<=10 0 nonzero degrees []
+c3 rank projection low<=10 0 nonzero degrees []
+j3 rank projection low<=10 0 nonzero degrees []
+f4 rank projection low<=10 3 nonzero degrees [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+g4 rank projection low<=10 3 nonzero degrees [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+c4 rank projection low<=10 4 nonzero degrees [-1, -1, -1, -1]
+P3 rank projection low<=10 0 nonzero degrees []
+lam4 rank projection low<=10 1 nonzero degrees [-1]
+GROUP ('sig', 'kap', 'tau') projection dim 0
+GROUP ('sig', 'kap', 'tau', 'q', 'j1') projection dim 0
+GROUP ('f2', 'g2', 'c2', 'P1', 'lam2') projection dim 0
+GROUP ('f3', 'c3', 'j3') projection dim 0
+GROUP ('f4', 'g4', 'c4', 'P3', 'lam4') projection dim 9

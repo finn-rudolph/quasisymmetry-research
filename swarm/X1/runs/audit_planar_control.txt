@@ -1,0 +1,19 @@
+case 4 75 65537 1 1 0 shape (268, 314) rank 268
+zero columns [('sig', 75), ('kap', 74), ('kap', 75), ('g2', 73), ('g2', 74), ('g2', 75), ('g4', 68), ('g4', 69), ('g4', 70), ('g4', 71), ('g4', 72), ('g4', 73), ('g4', 74), ('g4', 75), ('c4', -1), ('c4', -1)]
+{"cut": 0, "low_cols": 14, "high_cols": 300, "high_rank": 268, "kernel": 46, "projected_kernel": 14}
+{"cut": 1, "low_cols": 18, "high_cols": 296, "high_rank": 268, "kernel": 46, "projected_kernel": 18}
+{"cut": 2, "low_cols": 22, "high_cols": 292, "high_rank": 268, "kernel": 46, "projected_kernel": 22}
+{"cut": 3, "low_cols": 26, "high_cols": 288, "high_rank": 268, "kernel": 46, "projected_kernel": 26}
+{"cut": 4, "low_cols": 30, "high_cols": 284, "high_rank": 266, "kernel": 46, "projected_kernel": 28}
+{"cut": 5, "low_cols": 34, "high_cols": 280, "high_rank": 262, "kernel": 46, "projected_kernel": 28}
+{"cut": 8, "low_cols": 46, "high_cols": 268, "high_rank": 250, "kernel": 46, "projected_kernel": 28}
+{"cut": 10, "low_cols": 54, "high_cols": 260, "high_rank": 242, "kernel": 46, "projected_kernel": 28}
+{"cut": 15, "low_cols": 74, "high_cols": 240, "high_rank": 222, "kernel": 46, "projected_kernel": 28}
+{"cut": 20, "low_cols": 94, "high_cols": 220, "high_rank": 202, "kernel": 46, "projected_kernel": 28}
+{"cut": 30, "low_cols": 134, "high_cols": 180, "high_rank": 162, "kernel": 46, "projected_kernel": 28}
+{"cut": 40, "low_cols": 174, "high_cols": 140, "high_rank": 122, "kernel": 46, "projected_kernel": 28}
+{"cut": 50, "low_cols": 214, "high_cols": 100, "high_rank": 82, "kernel": 46, "projected_kernel": 28}
+{"cut": 55, "low_cols": 234, "high_cols": 80, "high_rank": 62, "kernel": 46, "projected_kernel": 28}
+{"cut": 60, "low_cols": 254, "high_cols": 60, "high_rank": 42, "kernel": 46, "projected_kernel": 28}
+{"cut": 65, "low_cols": 274, "high_cols": 40, "high_rank": 22, "kernel": 46, "projected_kernel": 28}
+{"cut": 70, "low_cols": 294, "high_cols": 20, "high_rank": 6, "kernel": 46, "projected_kernel": 32}

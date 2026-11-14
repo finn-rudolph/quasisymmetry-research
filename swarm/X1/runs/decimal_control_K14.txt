@@ -1,1 +1,15 @@
 ITER 0 scaled 4.20621872E-3 rawmax 6.75135789E+5 jac_seconds 19.94 elapsed 19.94
+STEP alpha 1 scaled 5.01836989E-5 dxmax 2.840E+3
+ITER 1 scaled 5.01836989E-5 rawmax 1.15021315E+5 jac_seconds 20.26 elapsed 40.87
+STEP alpha 1 scaled 2.96991569E-9 dxmax 3.914E+1
+ITER 2 scaled 2.96991569E-9 rawmax 1.37259132E+1 jac_seconds 18.6 elapsed 59.97
+STEP alpha 1 scaled 4.69763645E-17 dxmax 9.463E-3
+ITER 3 scaled 4.69763645E-17 rawmax 1.10018694E-7 jac_seconds 20.75 elapsed 81.27
+STEP alpha 1 scaled 2.35856187E-33 dxmax 1.705E-11
+ITER 4 scaled 2.35856187E-33 rawmax 1.82050643E-24 jac_seconds 27.13 elapsed 108.98
+STEP alpha 1 scaled 1.48261307E-65 dxmax 9.916E-27
+ITER 5 scaled 1.48261307E-65 rawmax 4.89092902E-56 jac_seconds 19.06 elapsed 128.53
+STEP alpha 1 scaled 1.65950726E-87 dxmax 4.328E-59
+ITER 6 scaled 1.65950726E-87 rawmax 7.08477547E-79 jac_seconds 19.1 elapsed 148.13
+CONVERGED swarm/X1/runs/decimal_N4_K14_pl1_s1.json
+DONE elapsed 148.13
