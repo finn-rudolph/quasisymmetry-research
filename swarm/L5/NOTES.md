@@ -1,6 +1,6 @@
 # L5 NOTES: the chart (p, b = B^2, e = |grad p|^2)
 
-STATUS (14 Nov ~00:15): chart system derived and checked; jet machinery works; symbol counts done; LM at N=5
+STATUS (13 Nov ~23:55): chart system derived and checked; jet machinery works; symbol counts done; LM at N=5
 finds only C(0)=0 jets (C!=0 runs stall ~1e-3), but LM also fails at N=4 with C fixed although N=4 C!=0 jets
 exist -> LM evidence unreliable; now: completing the system (Raychaudhuri) and order-by-order construction.
 
@@ -28,6 +28,14 @@ exist -> LM evidence unreliable; now: completing the system (Raychaudhuri) and o
   rank = net count 66, i.e. no extra degeneracy); N=5,6: every converged run has C0 = D0 = 0 (rank 107/120:
   the J.B=0-type component, where R3be no longer implies div B = 0); runs keeping C != 0 stall at 1e-3.
   BUT with C(0)=0.7 fixed LM also stalls at N=4 (4/4 seeds, 8.5e-4) where C != 0 jets exist: LM is unreliable.
+
+- symbol_rank.py ray: with Raychaudhuri rho = tr((grad B)^2) - Laplace(p+b/2) added (extra=('ray',)), the
+  symbol rank rises (rho is a genuine hidden 2nd-order consequence = div of force balance); kernel per stage
+  N+10; cokernel exceeds the two expected identity families by C(N-2,2): one more hidden scalar condition of
+  order 3 (not identified yet).
+- Options in chart_jets.Chart: extra 'com' ([u,B]=0 explicitly; needed when C=0), gauge='s' (mu=1, i.e. the
+  normal-form coordinate s instead of e: contains the symmetric solutions; used as a solver calibration),
+  fix_es (fix e_s(0) in gauge s). batch_lm.py runs many seeds.
 
 ## Dead ends
 (none yet)

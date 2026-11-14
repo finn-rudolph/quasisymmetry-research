@@ -17,8 +17,9 @@ jax.config.update("jax_enable_x64", True)
 
 
 class Chart:
-    def __init__(self, N, use_R2=True, rho=1.0, fix_Xe=None, fix_C=None, extra=()):
+    def __init__(self, N, use_R2=True, rho=1.0, fix_Xe=None, fix_C=None, extra=(), gauge='e', fix_es=None):
         self.N, self.use_R2, self.fix_Xe, self.fix_C = N, use_R2, fix_Xe, fix_C
+        self.gauge, self.fix_es = gauge, fix_es
         self.extra = tuple(extra)
         self.A = A = PAlg(N, rho)
         n = A.n
@@ -46,8 +47,19 @@ class Chart:
                                     m[self.pfree].sum(axis=1) + 1])
         self.n1, self.n2 = A.nd[N - 1], A.nd[N - 2]
         self.F = jax.jit(self.residual)
-        self.Jf = jax.jit(jax.jacfwd(self.residual))
+        self._jvp = jax.jit(lambda y, V: jax.vmap(lambda v: jax.jvp(self.residual, (y,), (v,))[1])(V))
+        self.chunk = 96
         self.parts = jax.jit(self.basic)
+
+    def Jf(self, y):
+        """Jacobian in column chunks (memory-safe)."""
+        y = jnp.asarray(y)
+        cols = []
+        for s0 in range(0, self.ny, self.chunk):
+            k = min(self.chunk, self.ny - s0)
+            V = np.zeros((self.chunk, self.ny)); V[np.arange(k), s0 + np.arange(k)] = 1.0
+            cols.append(np.asarray(self._jvp(y, jnp.asarray(V)))[:k])
+        return jnp.asarray(np.concatenate(cols, axis=0).T)
 
     def unpack(self, y):
         A, n = self.A, self.A.n
@@ -88,11 +100,25 @@ class Chart:
         R3pb = F(0, 1) + A.inv(beta) + A.mul(A.mul(Delta, D), nu)
         R3pe = F(0, 2) - A.mul(A.mul(Delta, D), beta)
         R3be = F(1, 2)
+        if self.gauge == 's':      # third coordinate = u-flow parameter s: mu = 1 replaces R2
+            R2 = d["mu"] - A.const(1.0)
         parts = [R1[:self.n1]] + ([R2[:self.n1]] if self.use_R2 else []) + \
                 [R3pb[:self.n2], R3pe[:self.n2], R3be[:self.n2]]
         if 'ray' in self.extra:
             parts.append(self.raychaudhuri(d)[:self.n2])
+        if self.fix_es is not None:     # gauge 's': fix u(e) = e_s at the base point
+            parts.append(jnp.array([A.d(self.e_series(d), 2)[0] - self.fix_es]))
+        if 'com' in self.extra:   # [u,B] = 0 rest (<=> div B = 0); implied by R3be when C != 0
+            mu = d["mu"]
+            parts.append((A.mul(beta, A.d(mu, 1)) + A.mul(nu, A.d(mu, 2)) - A.mul(mu, A.d(nu, 2)))[:self.n2])
         return jnp.concatenate(parts)
+
+    def e_series(self, d):
+        A = self.A
+        Xp, Xb, Xe = d["Xq"]
+        cr = A.cross(Xb, Xe)
+        iD = A.inv(d["Delta"])
+        return A.mul(A.dot(cr, cr), A.mul(iD, iD))
 
     def raychaudhuri(self, d):
         """rho = tr((grad B)^2) - Laplace(p + b/2): second order in X, holds on every solution (div B = 0)."""
