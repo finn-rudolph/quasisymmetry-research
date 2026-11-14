@@ -1,0 +1,2 @@
+seed 22: rank A_8 466, top block (340, 327), rank Q_c 304
+dim K0 = 23 (P1: 11 + frozen zeta_8: 12)

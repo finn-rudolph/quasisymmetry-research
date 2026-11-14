@@ -1,0 +1,7 @@
+seed 21: rank A_8 466, top block (340, 327), rank Q_c 304
+dim K0 = 23 (P1: 11 + frozen zeta_8: 12)
+dim C0 = 36, dim im O = 22
+curve 0 (line): 2-jet degree in eps 2; dims of sum_(m<=k) D^(m): [3, 4, 6, 6, 6]; dim(Im_inf cap im O) = 0; dim of the sum of all Im_inf so far = 6, its intersection with im O = 0
+curve 1 (line): 2-jet degree in eps 2; dims of sum_(m<=k) D^(m): [3, 4, 6, 6, 6]; dim(Im_inf cap im O) = 0; dim of the sum of all Im_inf so far = 6, its intersection with im O = 0
+curve 2 (quad): 2-jet degree in eps 4; dims of sum_(m<=k) D^(m): [3, 4, 6, 6, 6]; dim(Im_inf cap im O) = 0; dim of the sum of all Im_inf so far = 6, its intersection with im O = 0
+curve 3 (quad): 2-jet degree in eps 4; dims of sum_(m<=k) D^(m): [3, 4, 6, 6, 6]; dim(Im_inf cap im O) = 0; dim of the sum of all Im_inf so far = 6, its intersection with im O = 0

@@ -131,6 +131,18 @@ minor with a true accident at its root) agree.
 - Geometric reading: an accident surface of a symmetric equilibrium is where the field lines satisfy
   tau + <N, grad_b n> = 0 (torsion plus the binormal derivative of the line direction in the curvature direction).
 
+**Proposition 5 (reduction of G1).** Let J in Sym with C, grad p != 0, kappa != 0 (grad P != 0), sigma != 0 and
+Theta(J) != 0 (not an accident). If rank M_6(J) <= 162, then M_6(J) has a kernel vector with a non-zero component of
+h-degree <= 2 (zeta-degree <= 3). Hence G cap {sigma != 0} is contained in the set of symmetric jets whose M_6-kernel
+has a non-zero projection to the 2-jets.
+Proof. Modulo S (h-degree 6), an extra kernel vector has a lowest zeta-degree j <= 6. If j in {4, 5, 6}, its parts
+z_j, z_{j+1} satisfy V(B) at degrees j-1, j and the compatibility K at degree j+1 (all among the rows of M_6, i.e. of
+A_8, since j + 1 <= 7), i.e. (z_j, z_{j+1}) is in the kernel of the level-j top block, and z_j is not 0. By
+Proposition 3 (proved symbolically for N = 4, 5, 6) this forces Theta = 0. So j <= 3. QED
+(So the only non-accident rank drops on {sigma != 0} are 'deep' events, a kernel vector starting at h-degree <= 2 that
+survives at least four further levels; P1's generic projection of ker M_6 to K-jets is 0 for K <= 5. Their
+codimension is not proved here.)
+
 ## 5. A general criterion for local regularity (generalises Prop. C*)
 
 Setting of M6 Section 0. For J0 in Sym let L0 be its low part, Q0 = Q(L0), K0 = ker Q0, C0 = coker Q0 (in the rows of

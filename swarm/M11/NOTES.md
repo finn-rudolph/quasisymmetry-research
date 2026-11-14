@@ -65,6 +65,19 @@ first-order part D1 fixed 3-dim, D1 cap im O = 0; the other 3 lost directions ar
 Also theorem.md Sec. 5 (Lemma LR, proof) and Sec. 6 (accident hypersurface contains the critical locus:
 Theta = 2 det(a, w2) + O(|a|^2), w2 = d_z^2 B_perp(0)/2).
 
+## R6. grad P = 0, per-curve limit images (zgp0.py, Cartesian = M8's A_8, exact mod 67108859, seed 21)
+Cartesian version of Lemma LR (same proof: witness u = d_s x in ker A_8 mod Killing; Lemma D: the top block (zeta-deg
+>= 6, rows >= 5) sees only the 2-jet of B; u = Killing + top to order n => B xi-invariant to O(|x|^5)).
+At J_c: rank A_8 466 (= 472 - 6), K0 = 23 (11 + 12 frozen zeta_8), dim C0 = 36, dim im O = 22.
+Curves in the GS family (fixed axis; f, g, p varied; 2-jet of B polynomial in eps, interpolated exactly):
+ 2 random lines, 2 random quadratic curves: defect filtration dims [3, 4, 6, 6, 6] (orders 1..5): 3 lost directions
+ lifted at order 1, 1 at order 2, 2 at order 3; the limit image Im_inf is the SAME 6-dim space E for all four curves
+ (sum stays 6) and E cap im O = 0. So (R3) holds along all tested curves; Im_inf looks curve-independent
+ (L -> im G(L) continuous at L_c in Gr(6, C0)). Running: seed 22 at p = 33554393 incl. a curve tangent to the critical
+ locus (zgp0_s22_p2.txt).
+Also theorem.md Prop. 5 (G1 reduction): on Sym with kappa, sigma != 0 and Theta != 0, a rank drop of M_6 needs a
+kernel vector starting at h-degree <= 2 (levels 4, 5, 6 are excluded by Prop. 3).
+
 ## Plan
 1. DONE (theorem.md). Earlier plan: (A3): write-up (theorem.md); exact check of mu at M6's GS accident (seed 11) and of d mu along g_2; helical analogue.
 2. grad P = 0 (a_perp = 0): local regularity; then hypothesis (b) of Cor B2' follows.
