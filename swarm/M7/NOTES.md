@@ -16,7 +16,12 @@ Definition: weak QS (W) only. L2's branch (B0 varying along a closed regular axi
    (|r| 6.2e-6 at M=8 -> 1.0e-8 at M=12). Running drive3.sh -> runs/drive3.txt: planar S_4 (count 0), planar S_5
    (count -2), general S_4 (count -1) floors vs M. Checkpoints u_c_N{N}_M{M}_p{p}.npz (best point, every 2 min).
    To resume: rerun drive3.sh lines from the checkpoints (start arg U:<npz>). Use SW_MEM_GB=6 (virtual memory).
-4. result.md: sections 1-2 written; add the floors table and conclusion.
+4. result.md written (sections 1-4). Floors so far (unel, |r|): control planar S_3 6.2e-6 (M=8), 1.0e-8 (M=12);
+   planar S_4 (count 0) 8.5e-6 (M=8); planar S_5 (count -2) 1.27e-5 (M=8, still falling); general S_4 (count -1)
+   5.25e-4 (M=6, 600 fev, still falling). M=8 is truncation-limited for all: NOT discriminating.
+   NEXT: the M=12 runs (planar S_4, planar S_5) and general S_4 at M=8 (drive3.sh lines 4-6; resume from the
+   checkpoints with start U:swarm/M7/u_c_N{N}_M{M}_p{p}.npz). Discriminating reading: floor at M=12 vs the
+   control's 1.0e-8. Faster LM would help (each M=12 run ~25 min for 1200 fev).
 CAUTION: pkill -f kills your own shell; kill by PID.
 
 ## R1-R2 (11-14 10:40-11:05): local Taylor version validated; linear count local; float64 Taylor too ill-conditioned

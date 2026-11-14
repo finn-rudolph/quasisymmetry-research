@@ -39,3 +39,44 @@ What the local test cannot do in float64: the local solution set through Phi_5 h
 about 63 (66 at a curvature zero; planar through Phi_6: about 30). From K ~ 26 (general) / 22 (planar) the singular
 values decay continuously to 1e-8 (Taylor jets of a system with ~10 nested derivatives are exponentially
 ill-conditioned). A local nonlinear decision needs exact or 60+ digit arithmetic (not done).
+
+## 3. Periodic problem (closed axis, curvature zeros included): what a resolved test needs
+
+Setting: th-periodic data in the v-frame, sig' = s1 sin(th) exp(h) (B0 has exactly one maximum and one minimum, the
+two curvature zeros at th = 0, pi), nu = |v| = exp(eta), twist tau; j1 = 1 and s1 = 0.3 fixed; closure of the axis
+NOT imposed (a weaker problem, so an obstruction found here holds a fortiori; a solution found here would still
+have to close).
+
+- Eliminated scheme in Fourier (`per_tower.py`): the order-n components are explicit functions of the data with
+  ~2n nested derivatives, so the Phi_5 residual amplifies Fourier mode k by ~k^8 (Jacobian singular values up to
+  1e11). Galerkin "solutions" have residual modes beyond M of size 1e3-1e4 (fake, as L2 found), and the count+1
+  control does not converge in M. Not usable for a floor.
+- Uneliminated scheme (`unel.py`): every frame component of X_1..X_N is an unknown Fourier series, equations
+  (a)-(e) and Phi_{N+1} are oversampled grid residuals (at most two derivatives, no division by sig', the
+  curvature-zero conditions are implicit). Started from eliminated solutions, MINPACK LM.
+
+| system | count | M = 8 | M = 12 |
+|---|---|---|---|
+| planar, orders <= 3 + Phi_4 (control) | +1 | 6.2e-6 (tail 8e-5) | 1.0e-8 (tail 5e-8): spectral |
+| planar, orders <= 4 + Phi_5 | 0 | 8.5e-6 (tail 1.2e-4) | see NOTES / runs/drive3.txt |
+| planar, orders <= 5 + Phi_6 | -2 | 1.27e-5, still falling at 1200 fev (tail 1.5e-4) | see runs |
+| general, orders <= 4 + Phi_5 | -1 | see runs (M = 6, 8) | |
+
+(|r| = l2 norm of all residuals with weight 1/sqrt(Nth); tail = largest last-two-mode norm / block norm.)
+
+General S_4 (count -1) at M = 6: 5.25e-4 after 600 fev (still falling, not converged).
+
+## 4. Status of the question (W only)
+
+- Confirmed: the order-4 (planar: order-5) overdetermination is a LOCAL function count (exact Taylor arithmetic,
+  generic point and curvature zero); the curvature zeros add independent finitely many conditions and no
+  log obstruction at the formal level. So there is no special mechanism at the curvature zeros that could
+  rescue the branch, and none that obstructs it earlier.
+- Not achieved: a resolved nonlinear floor. Locally the solution set through Phi_5 has ~50 constants (decision
+  at Taylor degree ~63, beyond float64). Periodically, only the uneliminated solver resolves smooth solutions
+  (spectral convergence of the count+1 control); at M = 8 all systems sit at the truncation level (6e-6..1e-5),
+  so the discriminating runs are at M = 12 (control: 1.0e-8): planar count 0 and -2, general count -1
+  (drive3.sh; best points checkpointed in u_c_N{N}_M{M}_p{p}.npz). Reading: a floor at M = 12 that stays near the
+  M = 8 value while the control drops 600-fold = resolved obstruction; a drop like the control = solvable at
+  that order (then go to the next order).
+- Heuristic status unchanged: overdetermined from order 4 (5 planar), as L2's count.
