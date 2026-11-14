@@ -1,6 +1,8 @@
 # L3 NOTES (lead 3: local rigidity at every symmetric seed)
 
-STATUS (round 1, 13 Nov): started. Machinery = P1's (imported from swarm/P1 by path, read-only).
+STATUS (13 Nov, round 5): theorem_all_seeds.md written: Theorem B (open-closed with exceptional set, proved),
+Prop C (accident jets locally regular under 2 checkable conditions, proved), evidence table, gaps G1-G3.
+Machinery = P1's (imported from swarm/P1 by path, read-only) + gs_seed.py (general GS jets) + fser.py (float).
 
 ## Key reformulation (from P1 R11, theoremA.md)
 P1's criterion P_N(J): every kernel vector of M_N(J) has zero 0-jet (rank M_N = rank M'_N + 2).
@@ -49,5 +51,7 @@ SUMMARY of exceptional behaviour at symmetric jets (C != 0, b, E != 0): rank 163
   EVERY jet tested (about 600 seeds incl. P1's). Turning points and J.B = 0 are not exceptional.
 
 ## Next
-- identify the rank-162 "accident" locus (degree N-1 extra vector); check P and N=7 there.
-- generic (non up-down symmetric) turning points: need a general GS seed builder (gs_seed.py).
+- G2 at one exact accident over a LARGE prime: Q_4 is affine in the 3-jet, so solve for a 4th-order Cauchy coefficient
+  (g_3) giving an accident (interpolate a 45-minor of Q_4 in g_3), then check m = 1 (Prop C (ii)) with M_6 entries
+  interpolated in g_3 (seed jets are polynomial in g_3), via dim ker [[M0,0],[M1,M0]] = 11 (5 symbol + 6).
+- G1: more families (helical seeds: P1 seed_helical.py; Z0, Cauchy-data scans).
