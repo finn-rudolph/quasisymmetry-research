@@ -31,6 +31,7 @@ for N in range(N0 + 1, Nmax + 1):
     r0 = Fr(y)
 
     def correct(v, target, its=6):
+        sv, r = np.array([np.nan]), 1
         for _ in range(its):
             res = Fr(v) - target
             if np.linalg.norm(res) < 1e-12:

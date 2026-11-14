@@ -11,8 +11,9 @@ STATUS (14 Nov, ~12:05; restarted once by the orchestrator, nothing lost):
    heuristic end at 11 is an end of class-(b) jets on that branch. The referee's correction of M2 needs revising.
 3. Structural (R3, R4): stage N enforces M_{N-3} v = 0 exactly; P1's tower at the stage-10 jet = seed A's through
    M_5, then one extra kernel vector (= v) at M_6, M_7.
-Running: f11_multistart.py (6 starts on Z_10, free slice, rho = .3, LM at stage 11) -> runs/f11_ms_rho0.3_s1.txt.
-Queued: branch.py on L5's other N=4 starts (sol_N4_gs_c0.7_s1/s2_es1.0) -> independent branches to N = 10, then stage 11.
+4. e-chart too (R5): L5's e-chart degree-8 jet (another branch) in R, e-chart degree-9 jets in Z.
+Running: branch.py on L5's other N=4 starts (sol_N4_gs_c0.7_s1/s2_es1.0) -> runs/branch_b1.txt, branch_b2.txt
+(independent branches to N = 10); then f11_cond.py at each stage-10 point (and at M2's) for the stage-11 test.
 
 ## Method (files)
 - `m9lib.py`: `Alg` (dense float series in 3 variables, PAlg monomial order), `convert(Sc, y, nt)`:
@@ -67,7 +68,9 @@ R5 (e-chart, independent branch; convert(..., uflow=True) adds the u-flow dq2/ds
   Theorem A predicts for an R-jet (it can only reach stage 9 by moving its 8-jet into Z).
 
 ## Dead ends
-(none yet)
+- Stage-11 LM in coordinates rescaled by rho = .3 (f11_multistart.py, free slice, from M2's degree-10 point):
+  |F| 6.96e-7 -> 6.79e-7 in 60 steps, low jet moved 1e-3 (runs/f11_ms_rho0.3_s1.txt, stopped). As M2 found at rho = 1,
+  LM floors on this ill-conditioned system say little; replaced by the condition analysis on T pi_6(Z_10) (f11_cond.py).
 
 ## Next steps
 1. Write result.md section 1 (R1-R2) and post CLAIM; tell the orchestrator that the referee's M2 correction needs

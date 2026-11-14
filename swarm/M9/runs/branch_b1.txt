@@ -1,0 +1,5 @@
+[b1] N0=4: gauge-fixed (resid 1.7e-17), |F|=3.66e-15
+[b1] N=5: tau=1.0000 |F|=1.72e-14 |F(y0)|=6.0e+00 s_min=6.7e-02 beta0=+1.062 D0=+0.028 coef max by degree: 1.6e+00 1.1e+00 4.1e-01 3.7e-01 2.1e-01 t=4s
+[b1] N=6: tau=1.0000 |F|=1.83e-13 |F(y0)|=1.6e-13 s_min=nan beta0=+1.062 D0=+0.028 coef max by degree: 1.6e+00 1.1e+00 4.1e-01 2.6e+00 3.0e+00 1.6e+00 t=8s
+[b1] N=7: tau=1.0000 |F|=2.11e-12 |F(y0)|=6.1e-12 s_min=1.0e-03 beta0=+1.062 D0=+0.028 coef max by degree: 1.6e+00 1.1e+00 4.1e-01 2.6e+00 4.6e+01 4.8e+01 2.0e+01 t=15s
+[b1] N=8: tau=1.0000 |F|=2.64e-11 |F(y0)|=1.8e-02 s_min=9.5e-05 beta0=+1.052 D0=+0.028 coef max by degree: 1.6e+00 1.0e+00 4.3e-01 1.1e+01 2.1e+02 3.6e+02 5.1e+02 2.8e+02 t=20s
