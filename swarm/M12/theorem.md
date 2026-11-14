@@ -1,8 +1,9 @@
 # Theorem C (class (c): all field lines closed, C or D varying from line to line) -- M12
 
-Status (14 Nov, 15:40): the reduction is complete and written below; it rests on ONE structural statement, Lemma D2
-(Boozer form) resp. D3 (general form), which is verified exactly at the seeds, at exact non-symmetric solution jets
-and (D2) at random jets, but is NOT proved. Everything else is proved here or is an exact computation mod p.
+Status (14 Nov, 16:30): BOOZER FORM (C a flux function, D varying from line to line; the standard definition on
+closed-line surfaces) PROVED: Theorem C below, with Lemma D2 proved in Section 5 (hand proof, zeta-picture) and the
+exact computations at seed A (two primes). GENERAL FORM (C and D per line): conditional on Lemma D3 (depth-3
+extension at solution jets), verified exactly at seeds and at non-symmetric solution jets, not proved.
 
 ## 1. Setting
 
@@ -113,3 +114,57 @@ Evidence (exact mod p unless said otherwise):
    t-affine polynomials, the obstruction is the t^{>=2} part of the Raychaudhuri residual. For t-independent x the
    second-order extension needs a t^2 term w_2 (t-degree 2 forced), so D2 <=> rho_2D(w_2) = 0 for that forced w_2,
    a statement about the frozen 2D (psi,s) operators and the 1-jet of the coefficients.
+
+## 5. Proof of Lemma D2 at solution jets (Boozer form)
+
+Let J be the jet at x0 of a Boozer-form class-(c) solution and N >= 3. Write T2 = M_N^{>N-2} (columns of degree N-1,
+N). It is block triangular: level-1 rows (second-order rows of degree N-3, Raychaudhuri rows of degree N-2) see only
+the degree-(N-1) columns, through the principal symbol sigma_{N-1}; level-2 rows (degrees N-2 and N-1) see degree-N
+columns through sigma_N and degree-(N-1) columns through tau. Hence
+    dim ker T2 = dim ker sigma_N + dim { x in ker sigma_{N-1} : tau x in im sigma_N }.          (5.1)
+The first term is >= 7 (Lemma S_ext). We exhibit 4 independent extendable x.
+
+(a) The relabelling element alpha = psi^N/N (alpha' = psi^{N-1}): alpha v - alpha' r is in ker M_N(J) and has zero
+(N-2)-jet; its leading part -psi^{N-1} r(x0) = -psi^{N-1}(0, E0, -C0) is t-independent with dLambda != 0. Extendable.
+
+(b) X^chi := { x in ker sigma_{N-1} : x t-independent, dLambda = 0 }. In the frozen Euclidean frame (B0 = e_z, |B0| = 1
+after scaling) these are h = sym grad zeta_N with zeta_N = (rot chi, 0) (z-independent, horizontal, divergence-free),
+chi of degree N+1, and the level-1 Raychaudhuri condition. By Lemma S (P1), on such h the Raychaudhuri symbol is
+rho(h) = -(div h).a = -(1/2) a.Lap(zeta_N), a = grad_B B (field-line curvature vector; its horizontal part is
+b := d_z B_perp(x0) = M_{perp z}, M = grad B(x0)). So X^chi = { zeta_N = rot chi : b.Lap(zeta_N) = 0 }, i.e.
+(b_x d_y - b_y d_x) Lap chi = 0: Lap chi = c (b.x)^{N-1} plus harmonic chi: dim X^chi >= 3. These have dLambda = 0 and
+are independent of (a).
+
+Claim: every x in X^chi extends. Proof. Work with vector fields (Cartesian jets at x0, metric delta). At a solution
+jet, for any zeta, h = L_zeta g has dRic(h) = L_zeta Ric = 0 exactly. If L_zeta g is an ALLOWED variation up to
+degree N (div zeta = 0, sigma := (grad zeta + grad zeta^T)B with sigma(B) = 0, sigma ^ dpsi = 0, L_B sigma = 0, at the
+corresponding orders), its truncation x + x2 (in P1's variables) satisfies every second-order row to degree N-2 and
+every Raychaudhuri row to degree N-2 (the cut-off part has degree >= N+1), and the Raychaudhuri rows of degree N-1
+equal Res := -rho_tt(residual of degree N+1), a polynomial of degree N-1.
+Take zeta = zeta_N + zeta_{N+1}, B = e_z + M x + O(2), dpsi = n0 + O(1) with n0 horizontal.
+- Degree N-1: sigma_{N-1} = (grad zeta_N + grad zeta_N^T) e_z = 0 (zeta_N horizontal and z-independent). Allowed.
+- Degree N: sigma(B) = 0 gives d_z zeta_{N+1,z} = 0, zeta_{N+1,z} = f'(x,y). L_B sigma = 0 at degree N-1 is
+  d_z sigma_N = 0 with sigma_N,perp = d_z zeta_{N+1,perp} + grad f' + S_N (M_{perp perp} x_perp + z b),
+  S_N := grad zeta_N + grad zeta_N^T; hence
+        zeta_{N+1,perp} = -(z^2/2) S_N b + z a'(x,y) + g'(x,y).                                  (5.2)
+  div zeta_{N+1} = 0: the z^2 coefficient is -(1/2) div(S_N b) = -(1/2) b.Lap(zeta_N) = 0 (definition of X^chi);
+  the z^1 and z^0 coefficients ask div a' = div g' = 0. Boozer condition sigma_N parallel to n0:
+  a' + grad f' = lambda' n0 - S_N M_{perp perp} x_perp, solvable for any lambda' by the 2D Helmholtz decomposition.
+  So L_zeta g is allowed up to degree N; set x2_0 := its degree-N part in P1's variables.
+- The second-order rows of level 2 vanish on (x, x2_0); the Raychaudhuri rows of level 2 give Res. x2_0 has
+  t-degree <= 2 (only (5.2) is quadratic in z; z^2 <-> t^2 under the frozen linear change of coordinates), x is
+  t-independent, so tau^R x is t-affine and the t^2-part of Res is rho_2D(w_2), w_2 = sym grad_perp(zeta') with
+  zeta' := -(1/2) S_N b (horizontal, z-independent, div zeta' = 0). By Lemma S again
+        rho(sym grad zeta') = -(1/2) b.Lap(zeta') = (1/4) b.Lap(S_N b) = (1/2) (b.grad)(b.Lap zeta_N) = 0,
+  using b.Lap(S_N b) = b_i b_j (d_i Lap zeta_j + d_j Lap zeta_i) = 2 (b.grad)(b.Lap zeta_N). So Res is t-affine.
+- Lemma S_ext: the Raychaudhuri rows map the frozen second-order kernel at degree N (which does not change the
+  second-order rows of level 2) ONTO the t-affine polynomials of degree N-1 (rank 2N-1: computed at J0, hence near J0
+  by semicontinuity, and <= 2N-1 always). Pick k there with rho(k) = -Res: x2 = x2_0 + k extends x. QED (claim)
+
+Hence, at every solution jet J near J0, dim ker M_N^{>N-2}(J) >= 7 + 3 + 1 = 11, the value at J0 (N = 7, exact mod
+two primes). Over Q at J0: >= 11 by this lemma, <= 11 by the mod-p rank; so the projection identity of Section 2 holds
+over Q at J0, and (H_2) holds near J0. With Section 2 this proves Theorem C for the Boozer form. QED
+
+Checks consistent with the proof (exact mod p): at seeds A, C and at two non-symmetric solution jets the depth-2
+leading parts are 4 = 3 (t-independent, dLambda = 0) + 1 (relabelling); the second-order extension of a
+t-independent x needs t-degree exactly 2 (ext_rows.py: forced t^2 term), and the joint extension exists.

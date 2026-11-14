@@ -1,11 +1,14 @@
 # M12 NOTES (class (c): all lines closed, C or D varying per line; "Theorem C")
 
-STATUS (14 Nov 15:45): theorem.md written: Theorem C (class (c)) PROVED CONDITIONALLY on one structural lemma
-(D2 for the Boozer form, top TWO blocks suffice there since its junk depth is 2; D3 for C and D per line). Proved:
-the reduction (1-jet argument gives a Killing field directly, no Theorem A needed), Lemma S_ext (top block, every jet),
-Lemma X (t-independent symbol kernel >= 4 / N+4). Exact evidence for D2/D3: identical top-block kernels at seeds,
-at exact NON-symmetric solution jets (soljets.py) and (D2) at random jets; Bianchi syzygies explain 75 of 97.
-Next: prove D2 (construct the 22 extra syzygies, or the t^2 mechanism of R7), N=9 solution-jet runs.
+STATUS (14 Nov 16:35): THEOREM C PROVED FOR THE BOOZER FORM (C flux function, D varying from line to line = the
+standard definition on closed-line surfaces): theorem.md Sections 2, 3, 5. Every Boozer-form QS equilibrium of
+class (c) whose 9-jet (adapted coordinates) at a point is close to seed A's is Euclidean-symmetric there. Proof:
+P1's extended operator with K = N-2 (junk depth 2 in this form, N = 7), Lemma S_ext (top block >= 7, every jet),
+Lemma D2 (depth 2: the 3 t-independent dLambda=0 symbol-kernel elements + the relabelling element extend; zeta-picture:
+the forced t^2 term zeta' = -S b/2 has Raychaudhuri image (b.grad)(b.Lap zeta) = 0), exact ranks at seed A (two
+primes), and a 1-jet argument giving the Killing field directly. GENERAL FORM (C per line too): conditional on D3
+(6 t-independent elements with dLambda, dc != 0 extend two levels at solution jets); verified exactly, not proved.
+Next: referee request; D3 (c-form) by the same zeta-mechanism; seeds C, D and second prime (certify.py running).
 
 ## Setting (from P1 R24, C3)
 Adapted coords (psi,s,t), u = d_s, B = d_t, unit Jacobian. Class (c): g_tt = b(psi,t), g_st = c(psi,s),
@@ -64,3 +67,11 @@ R7 (15:30). ext_rows.py: depth-2 obstruction only from the INTERPLAY of second-o
  rank 0; jointly 3). Raychaudhuri image of the second-order kernel = all t-affine polys (2N-1), so obstruction =
  t^{>=2} part of the Raychaudhuri residual; for t-independent x the second-order extension needs t-degree 2 (forced).
  So D2 <=> the forced t^2 coefficient w_2 satisfies rho_2D(w_2) = 0 (frozen 2D operators + 1-jet).
+R8 (16:30). LEMMA D2 PROVED at solution jets (theorem.md Sec. 5): for zeta_N = rot chi (z-indep., b.Lap zeta_N = 0 by
+ the level-1 Raychaudhuri row) the allowedness constraints at degree N force zeta_{N+1} = -(z^2/2) S_N b + z a' + g'
+ (L_B sigma = 0), div ok since div(S_N b) = b.Lap zeta_N = 0, Boozer condition by 2D Helmholtz; the t^2-part of the
+ level-2 Raychaudhuri residual is rho(sym grad zeta') = (1/2)(b.grad)(b.Lap zeta_N) = 0; the t-affine rest is absorbed
+ by the frozen second-order kernel (Raychaudhuri image = all t-affine polys, Lemma S_ext). Plus the relabelling
+ element. => dim ker M^{>N-2} >= 11 near J0 = value at J0 (N = 7) => (H_2) => Theorem C (Boozer form).
+ depth3.py (general form, N=7): the 6 depth-3 leading parts are t-independent and ALL involve dLambda and dc (none is
+ in Theorem A's g_{N-2}); D3 needs the f-type (zeta_z = f != 0) analogue of the D2 argument.
