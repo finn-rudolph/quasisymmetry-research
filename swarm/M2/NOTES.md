@@ -1,12 +1,18 @@
 # M2 NOTES: the chart (p, b = B^2, e = |grad p|^2) at X-degree 8 and 9
 
-STATUS (14 Nov 10:25): s-gauge N=10 EXISTS (R13); at it the N=11 conditions are overdetermined (22 on a 6-dim
-manifold, full-rank differential, residual 0.033); symmetric calibration (R14) shows the same conditions vanish
-with degenerate differential on the symmetric locus. e-chart N=9 EXISTS (R9). Earlier (10:00): e-chart (L5's slice) N=8 solved, 46-digit check; s-gauge N=8, N=9 solved, N=9 checked to
-46 digits; s2e.py maps s-gauge N=9 -> e-chart N=8 (|F| 6.5e-12, other slice); chi principal part = d_u d_B rho
-(R6); counts predict death at s-gauge degree 11. e-chart N=9 homotopy from pol_e8_N8 crawled to tau=0.998 with
-|w| ~ (1-tau)^-0.2 (6e3) and was stopped; s-gauge N=10 homotopy running (hom_hs10.txt) -> e-chart N=9 via s2e.
-result.md: draft written (sections 1-4).
+STATUS (14 Nov 10:30, M2 finished; summary for a successor):
+1. L5's degree-8 stall was the solver. Non-symmetric QS chart jets with C != 0 EXIST at X-degree 8 (L5's own slice)
+   and 9 in L5's e-chart, and at 8, 9, 10 in the s-gauge; each verified by mpmath iterative refinement (R4, R7, R9,
+   R13; table in result.md). Exact elimination (stage N affine in levels > N/2) turns extension into linear algebra.
+2. Counts of conditions (both charts, verified independent at solutions through degree 10): expected dimension of
+   the deep-jet projections ~26-33, 19, 6, -13 at degree 8, 9, 10, 11. At the degree-10 solution: 22 new degree-11
+   conditions on a 6-manifold, full-rank differential, residual .033; LM (150 steps, C0 and |u0| free) only lowers it
+   to 1.2e-2 and levels off (R15). Symmetric calibration: there the same conditions vanish, degenerate (R14).
+   CLAIM (heuristic): class (b) jets die at s-gauge degree 11 (e-chart 10); not a proof.
+3. The third-order hidden condition: chi = (u.grad)(B.grad) rho + lower order (R6), principal part exact.
+Next steps for a successor: certify the degree-11 obstruction (global min over the 6-8-dim family pi_6(Z_10), or an
+algebraic argument from the cascade); closed form of chi and of the next hidden conditions; det O_2 (P1 R25) at
+the degree-10 jet.
 
 ## Method (files)
 - m2lib.py: Elim (split of the stage-N system at level K0; level = X-degree, beta/C/D degree + 1; equations
@@ -103,6 +109,13 @@ R14 (calibration on the symmetric locus): symcal.py builds s-gauge jets with d_s
   vanish (|r_H| 1e-12, 3e-12) with differentials ~1e-12 on T pi(Z_9): massive degeneracy, as it must be. At the
   non-symmetric points the same conditions are independent (clean gaps) through N=10, and at N=11 not satisfiable
   near the N=10 point (R13). The counting method detects the special locus where it exists.
+
+R15 (degree 11, LM floor, s-gauge fixed slice; lm_floor.py, lmf_f11.txt): identity-free stage-11 system (1068 eqs,
+  1095 unknowns) from the degree-10 solution with least-squares high levels: |F| 3.3e-2 -> 1.43e-2 in 60 LM steps,
+  still decreasing ~0.3%/step, low jet moved 0.75 (bounded), top coefficients grew to 1.7e3. Not a clean floor:
+  inconclusive by itself; consistent with the count (22 conditions on a 6-manifold). Free slice (C0, |u0| free,
+  150 steps, lmf_f11free.txt): 3.3e-2 -> 1.21e-2, decrease slowing to ~0.04%/step, |grad| falling, low jet moved
+  0.8 (bounded): levelling off at ~1.1-1.2e-2, i.e. a positive local minimum near this branch (numerical).
 
 ## Dead ends
 - e-chart N=9 homotopy from pol_e8_N8 (L5 slice): tau -> 0.998 with |w| growing ~ (1-tau)^-0.2 (6e3); stopped
