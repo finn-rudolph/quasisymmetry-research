@@ -1,6 +1,6 @@
 # M14 NOTES (C4's Conjecture T: twisted, curved strong QS is Killing)
 
-STATUS (14 Nov ~16:50). CONJECTURE T AS STATED IS FALSE: z-independent (translation-invariant) family of non-Killing
+STATUS (14 Nov ~18:40). CONJECTURE T AS STATED IS FALSE: z-independent (translation-invariant) family of non-Killing
 (n, u) with twist, curvature, div n != 0 (counterexample.md, zfam.py; exact Cartesian check, 2 primes).  These n have a
 Killing symmetry (rank-1 invariants, graph-like flux surfaces); refined statement T' (n without Killing symmetry) open.
 Next: force balance on the family; tangent space of the jet variety at a family point (is the family isolated?);
@@ -93,3 +93,16 @@ Killing sv < 5e-3 (printed with 2 digits).  INCONCLUSIVE: not converged, too lit
 itself hints at a singular point of W_11.  Rerun with more iterations, full precision, saved x* (next).
 Float GN (tjf.py, gn.py; tjf validated: pinch residual 7e-16, Jacobian = FD to 6e-12): from random starts converges
 trivially at M=5 (W_5 is huge), does NOT converge at M=8 in 60 LM steps (|F| 5e-2, slowly decreasing).
+
+## R6. Lemma F (proved by hand, lemma_tori.md) and the first-order frame-symmetry test (vtest.py)
+Lemma F: on a solid torus of nested flux tori (dense irrational), with div n and c = u.n not identically 0 on any
+torus, every (global) frame symmetry xi of n (L_xi n = 0, L_xi n^flat = 0, div xi = 0) is a constant multiple of u.
+Proof: volume-preserving line-preserving flows fix each torus; xi = a u + b n, a, b flux functions; div xi = b div n
+=> b = 0; L_xi alpha = c a' dpsi => a' = 0.  For analytic n, Killing symmetries are global (e(3)), so in class (b) n has
+no Killing symmetry even locally: the counterexample families are irrelevant there.  Local non-Killing second
+symmetries (monodromy) not excluded.  Relevant statement: T'' (rank-2 invariants => Killing).
+vtest.py (M=11): V(n) at the family point = Killing + u + structural junk (level 8: 24, level 9: 25, generic 23/24);
+so 'keeps a frame symmetry to first order' = 'keeps a Killing symmetry': the 3 drift directions keep NO frame symmetry
+(if they integrate: rank-2 configurations, i.e. counterexamples to T'').
+second.py: exact second-order test along the drift directions at M=11 (F quadratic, junk enters affinely since
+Q(junk, junk) lives above level 11 - checked: 0).  Running (second_sym.txt control, second_ns.txt).

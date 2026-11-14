@@ -1,0 +1,2 @@
+kernel 73  junk 56  symmetric (incl. junk) 70
+Terminated                 taskset -c "$cores" timeout "$t" "$py" "$@"
