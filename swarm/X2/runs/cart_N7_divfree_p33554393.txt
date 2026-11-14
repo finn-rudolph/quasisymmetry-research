@@ -1,0 +1,3 @@
+{'prime': 33554393, 'N': 7, 'mode': 'divfree', 'leading_zeta_degree': 6, 'projected_dim': 6, 'nullity': 63, 'seconds': 1.2}
+{'prime': 33554393, 'N': 7, 'mode': 'divfree', 'leading_zeta_degree': 7, 'projected_dim': 11, 'nullity': 57, 'seconds': 1.6}
+{'prime': 33554393, 'N': 7, 'mode': 'divfree', 'leading_zeta_degree': 8, 'projected_dim': 15, 'nullity': 46, 'seconds': 1.7}

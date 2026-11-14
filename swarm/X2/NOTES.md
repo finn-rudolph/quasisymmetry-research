@@ -1,6 +1,6 @@
 # X2 NOTES: general Theorem C / depth-three extension
 
-STATUS (2026-11-14 18:41): active; found a smaller candidate proof obligation: the last Raychaudhuri residual has no t^4 term and its t^3 coefficient is transverse harmonic. Exact evidence so far, not a universal proof.
+STATUS (2026-11-14 18:50): active; exact symbolic identity found for a codimension-two leading subspace. Completing the geometric lifting argument and seed certificate before claiming D3.
 
 ## Scope and established input
 - Write only in `swarm/X2/`; all Python and git/bulletin operations through `swarm/sw`.
@@ -25,3 +25,10 @@ STATUS (2026-11-14 18:41): active; found a smaller candidate proof obligation: t
 - Outputs: `runs/ob_seedA_p33554393.txt`, `runs/ob_sol5_p33554393.txt`. No assertion about actual nonsymmetric solutions follows from these finite jets.
 
 Next: repeat harmonicity and cancellation at a second prime and nonsymmetric jets; derive them as identities from the pure-gauge/flatness constraints.
+
+## Round 2: symbolic cancellation on a stronger leading subspace
+- Second prime p=67108859, nonsymmetric solution jet rng(5): all counts reproduced, including transverse harmonicity of t^3. Output `runs/ob_sol5_p67108859.txt` (background cached locally).
+- Instead of proving harmonicity for every leading element, restrict to a0.zeta0=0, a0=(B.grad)B at the base point. For t-independent zeta0=(rot chi,f), the usual Ray symbol only asks Lap(a0.zeta0)=0. The stronger condition removes two dimensions, giving dim X0=m+3 for leading metric degree m=N-2.
+- `symbolic_high.py` uses B0=e_z, a0=(1,0,d), arbitrary trace-free first jet M and arbitrary relevant second jet Q, f=-chi_y/d. The first correction is zeta1=z^2 U+z V+W, U from M12 5b, V_perp=(f,0)+rot eta. The next correction is obtained by integrating the exact allowedness equations. Computed identically over Q(M,Q): div(zeta2) at z^4=0, Ray residual R4=0, and R3=-5*d_x G, where G=[z^3]div(zeta2). Thus a divergence-free curvature lift has R3=R4=0 on X0. `runs/symbolic_high.txt`.
+- Candidate proof count: residuals now lie only in t^2 times binary degree m-1 polynomials (dimension m), modulo t-affine terms. Middle symbol freedom has a 3-dimensional obstruction image in this space. Therefore >=(m+3)-(m-3)=6 leading elements extend.
+- Still checking: coordinate/truncation invariance; complete curvature-lift lemma; that ignored lower-z integration terms cannot alter R3; middle-symbol residual support <=t^2; nondegeneracy and over-Q certificate at seeds. No D3 claim until these are written and checked.
