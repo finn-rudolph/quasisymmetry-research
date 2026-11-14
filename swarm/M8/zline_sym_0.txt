@@ -1,0 +1,1 @@
+A_8: rank 472, rank of lam-part 329, compression degrees [154, 154], content degree 13  (271s)

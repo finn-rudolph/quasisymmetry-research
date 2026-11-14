@@ -45,6 +45,12 @@ including |B(0)|^2; they involve only the <= 3-jet of n, lines varying degrees 4
 rank O_2 = 2 (zero-strain extra kernel vector): accident type, P holds (`zline.py`, `zline_full*.py`).
 
 ## 4. Consequences
+0. **Theorem A with a codim-9 exceptional set.** P fails exactly on Z_2, and v(x) in ker M_6(J(x)) for every solution
+   (P1's identity). Hence v(x) = 0 wherever the 7-jet of n is outside Z_2, and if at one point x1 it is outside the
+   closure of Z_2 (an irreducible variety of codim 9), then v = 0 near x1 (u = k(psi) x Killing there). This replaces
+   Theorem A's R (complement of Z, which contains accident hypersurfaces) by the complement of closure(Z_2): accident
+   jets are rigid unless they are limits of flexible jets (M6's Prop C* is a local criterion for exactly that), and
+   class (b) is precisely: the direction-field 7-jet lies in closure(Z_2) at every point.
 1. Class (b) is NOT "det O_2 = 0 at every point" (one scalar PDE): it requires the 7-jet of the direction field to
    lie in the codim-9 variety Z_2 at every point (and in Z_L, codim 25, 48, ..., at the next levels). Equivalently:
    u is an admissible non-Killing symmetry (div u = 0, det S_u = 0, n = ker S_u), Burby et al.'s condition; Z_L is its

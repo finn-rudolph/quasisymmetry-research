@@ -1,6 +1,17 @@
 # M8 NOTES (hidden condition O_2 of class (b))
 
-STATUS (14 Nov, start): reading done; building O_2 in the zeta-formulation (below). No results yet.
+STATUS (14 Nov, ~13:30). Main results (write-up result.md; details R1-R8 below; all exact mod 67108859 and 33554393):
+1. P1's O_2 lives in the Cartesian system V(B) = {div z = 0, (sym grad z) B = 0} (only the direction n enters, linear
+   in B): P fails at J  <=>  7-jet of n in Z_2 := {A_8(n) has a kernel vector with non-zero strain at 0}. Validated at
+   seed A and at M9's non-symmetric class-(b) jet (u = d_s x is the witness, rank A_8 = 471).
+2. Counts are UNIVERSAL (random non-symmetric fields = seed A). O_2 is a 10 x 2 matrix, not 2 x 2; P1's 8 extra
+   syzygies are count-forced. Z_2 is IRREDUCIBLE of CODIM 9 (witness parametrisation zeta: div = 0, det S = 0,
+   n = ker S); codim 25 at level 9. Hypersurface parts of Z = {rank M_6 <= 162} are accidents only (P holds).
+3. Theorem A extends: rigid set = complement of closure(Z_2) (codim 9) instead of R; class (b) = n-jets in
+   closure(Z_2) everywhere (not det O_2 = 0, one PDE).
+4. M4's route (ker O_2 = (0,1), U_s = 0, C6 Lemma 2) FAILS: M9's class-(b) jet has ker O_2 = (E_s,F_s) = (1, 3.108).
+Next (if continued): Sym lines (zline_sym.py) for strain-survival hypersurfaces in Sym (expect none); witness /
+strong-QS formulation of class (b) (C4's Conjecture T) as the real target.
 
 ## Key reformulation (by hand, to be checked numerically first)
 P1's kernel of M_N = linearised flatness for h = d_s g with h(B,.) = 0, tr h = 0 (delta pi = 0 <=> h(B,.) = 0).
