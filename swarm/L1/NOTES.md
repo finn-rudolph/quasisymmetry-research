@@ -105,7 +105,14 @@ Status 11-14 01:00: nu-optimisation done for QA (floor-like in K) BUT nu is near
   Validation on independent lines (spec_boz_QA_K200_in.txt), max mode/B00: rho .1/.2/.3/.4 =
   9.8e-7/1.2e-6/1.3e-6/4.2e-6 (start 6.8e-5 at .2); residual mode (1,2) omega -3.58; rho .4 is outside.
   scan6 _mid (lines s=.2/.35/.5, boz_QA_K200_mid.txt): 5.6e-5/4.4e-5/2.4e-5 -> 2.11e-6/3.15e-6/3.46e-6
-  at dB 6.0e-3 (it 7; it 6->7 <1%: nearly converged). boz_opt.py now restarts from BOZ_INIT=<npz> (same K).
+  at dB 6.0e-3 (it 7; it 6->7 <1%: nearly converged).
+  scan6 _out (lines s=.3/.55/.8, boz_QA_K200_out.txt): 4.9e-5/1.5e-5/7.4e-5 -> 1.70e-6/6.77e-6/5.90e-6 at
+  dB 1.4e-2 (it 7; still falling 2-8%/it at the end).
+  RADIUS TABLE (QA, K=200, rms breaking per line after 8 LM its):
+    s<=.3: 1.1e-6 (.1) 1.3e-6 (.2) 1.6e-6 (.3)            dB 0.19%
+    s<=.5: 2.1e-6 (.2) 3.2e-6 (.35) 3.5e-6 (.5)           dB 0.6%
+    s<=.8: 1.7e-6 (.3) 6.8e-6 (.55) 5.9e-6 (.8)           dB 1.4%
+  i.e. 20-50x below precise QA everywhere; mild growth with radius (~s^1..1.5), no steep power law. boz_opt.py now restarts from BOZ_INIT=<npz> (same K).
   Queued scan7.sh (after scan6): same region, K=100 and K=400 -> boz_QA_K100_in.txt, boz_QA_K400_in.txt.
   scan4/scan5 killed. Running scan6.sh: BOZ_MU0=1e-5, lam 1e-3, 8 its, K=200, lines .1/.2/.3 (_in),
   .2/.35/.5 (_mid), .3/.55/.8 (_out); then QH Neumann + spectrum (auto helicity) + boz _mid.

@@ -3,3 +3,12 @@ precise_QA K 200 shells [0.3, 0.55, 0.8] transits 30 (T=7680) nhel 0; anchor pts
   linear model at start: rank(rcond 1e-04) 199, best residual 5.04e-05 vs 9.04e-05
   linear model at start: rank(rcond 1e-06) 200, best residual 2.29e-05 vs 9.04e-05
   start: rms breaking per line 4.90e-05 1.54e-05 7.43e-05 | iota [0.42025, 0.42012, 0.41993] | 92s
+  lam 1e-03 it 0: rms breaking per line 2.75e-05 2.49e-05 3.87e-05 | dB rms 1.5e-03 | mu 2.8e-05 | 174s
+  lam 1e-03 it 1: rms breaking per line 1.85e-05 1.87e-05 3.02e-05 | dB rms 3.4e-03 | mu 9.4e-06 | 256s
+  lam 1e-03 it 2: rms breaking per line 1.57e-05 1.80e-05 2.60e-05 | dB rms 6.8e-03 | mu 3.1e-06 | 339s
+  lam 1e-03 it 3: rms breaking per line 1.54e-05 1.73e-05 2.16e-05 | dB rms 1.0e-02 | mu 1.0e-06 | 421s
+  lam 1e-03 it 4: rms breaking per line 7.11e-06 9.88e-06 1.18e-05 | dB rms 1.3e-02 | mu 3.5e-07 | 504s
+  lam 1e-03 it 5: rms breaking per line 1.85e-06 6.89e-06 6.32e-06 | dB rms 1.4e-02 | mu 1.2e-07 | 613s
+  lam 1e-03 it 6: rms breaking per line 1.73e-06 6.80e-06 5.94e-06 | dB rms 1.4e-02 | mu 3.9e-08 | 725s
+  lam 1e-03 it 7: rms breaking per line 1.70e-06 6.77e-06 5.90e-06 | dB rms 1.4e-02 | mu 1.3e-08 | 838s
+[sw] 11 min since your last sync: update swarm/L1/NOTES.md, then run  swarm/sw sync L1 <TAG> "..."
