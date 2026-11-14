@@ -97,6 +97,16 @@ continuation after QH) is written but not started.
   part of the breaking at first order is ~1e-3 or larger and its second-order breaking (3e-6) exceeds the gain:
   the progress per step is limited by curvature, not by the basis (lin floor 0.12 x breaking, K-saturated).
 
+## Interpretation (how a Garren-Boozer floor would look here)
+- With r ~ rho*a, a ~ R/6, an obstruction at order k in r gives a floor ~ |o_k| (rho/6)^k at radius rho
+  (relative to B00, R = 1): at rho=.3, k=3: 1.25e-4 |o_3|, k=4: 6.5e-6 |o_4|. B2's 1.7e-7 at rho=.3 bounds
+  |o_3| < 1.4e-3, |o_4| < 0.026 for the best field found, i.e. well below generic O(1) near-axis coefficients.
+- The pattern of an order-k obstruction is b(rho) ~ rho^k at the optimum (inner lines 6^k times smaller than
+  rho=.3). B2's profile is flat (8.5e-8 at rho=.05 vs 1.7e-7 at .3): the remaining breaking is removable-order
+  content (on-axis / first order) that the ill-conditioned optimiser has not removed, not an obstruction pattern.
+- A sharper test (not done): weight line i by rho_i^-k (k = 3, 4), so that the objective measures the order-k
+  coefficient uniformly; an obstruction shows as a floor of the weighted objective.
+
 ## Next steps
 1. QH H1 (queued): boz3 from the Neumann QH field, rho = .05,.1,.2,.3,.4,.5, 20 transits, nhel 1, MAXSTEP 3e-3;
    validate with SPEC_AXIS=1 spec2.py between the lines.
