@@ -1,0 +1,43 @@
+# M3 notes: the near-axis obstruction as a quadratic form in the non-circularity
+
+Status (11-14 09:35): P2's fourth-order family explained as second-order perturbation theory about a
+bifurcation seed (numerical). Next: minimise the quadratic obstruction over the bifurcation locus.
+
+## Plan (from MISSION.md, refined)
+1. Analyse P2's fourth-order family (sol_f_N5_nf4{_f05,,_f2}.pkl, nfp 2, axis mode cos(2 phi) frozen at eps):
+   scaling of each toroidal harmonic with eps; extrapolate the axisymmetric base (eps -> 0).
+2. Structural point to check: an O(eps^2) residual at P_5 needs the mode-n linearisation J_n at the base to have a
+   kernel vector with nonzero axis part (bifurcation seed, codim 10 real at P_5 by P2's count). Check at the base.
+3. Second order: obstruction = orthogonal projection of the quadratic forcing at mode 2n onto range(J_2n)^perp,
+   minimised over the kernel freedom at mode n. Compare with P2's 0.10 eps^2.
+4. Closed form (symbolic, per toroidal mode) and the zero locus over base states.
+
+## Done
+- R1 (`fam.py`): P2's three family points (eps .025/.05/.1, sol_f_N5_nf4*.pkl): x_0 harmonic j=1 is linear in eps,
+  j=2 quadratic; but the higher axisymmetric constants (iota2, iota4, I, B_3..B_5, beta_0) differ by O(1) between
+  the three points (flat least-squares valley), and the first-order vector is large (|z1| ~ 48 per unit eps,
+  x_2..x_4 parts 10-15 eps): eps = .025 is only marginally perturbative.
+- R2 (`base.py`): polished axisymmetric base of the eps=.025 point (change .074): mode-2 slope 0.067 (P2's generic
+  seed: 0.61; this base at n=3,4: 1.39, 2.46). Not a bifurcation seed, but near one.
+- R3 (`bifseed.py`, `naetools.py`): bordered system {R_axi(z0)=0, J_n(z0) v=0, v radial cos(n phi) axis coeff = 1,
+  radial sin = 0}, G0 and p'(0) frozen, mixed 2nd derivatives by complex step (residual is polynomial).
+  From that base it converges to |F| = 2.1e-14: a BIFURCATION SEED of P_5 (fourth-order QS) at mode n = 2 with O(1)
+  constants: iota0 .2158, etabar -.7016, I2 .2693, p'0 .1426 (frozen), |v| = 38.8. Saved `bif_N5_n2_a.pkl`.
+  Kernel of J_2 there: 4 real = dangling (2, zero axis part) + v and its phase-rotated copy.
+  So P2's second instance's failure to find bifurcation seeds (at P_4, from a different seed) was the start point.
+- R4 (`quad.py`): second order at that seed: R(z0+eps z1+eps^2 z2) = eps^2 (R''[z1,z1]/2 + J z2) + O(eps^3),
+  z1 = v + dangling, z2 free in harmonics 0 (axisym. constants) and 2. min |.| = Q = 0.0956 (P2's residual norm),
+  entirely in harmonic j = 2 (mode 2n = 4); harmonic-0 forcing absorbed by the axisymmetric constants; the dangling
+  freedom does not lower it (R''[d,d] = 0, R''[v,d] in range). P2's family: 0.0987, 0.1022, 0.1017 at eps .025,
+  .05, .1 and iota0 -> 0.216. => P2's floor 0.10 eps^2 IS this second-order obstruction at (a seed near) this
+  bifurcation seed. Residual spread over orders 0..5 by the least squares (4.5e-2 ... 2e-3).
+  Pitfall: including v itself among the first-order freedoms gives Q = 0 trivially (rescales eps).
+
+## Dead ends
+(none yet)
+
+## Structure (for the write-up)
+- Linear order: at a generic axisymmetric base the axis is rigid at P_4 and P_5 (slope ~0.6). An O(eps^2) residual
+  needs the base on the bifurcation locus B_n (codim 10 real at P_5 by P2's count: coker 4 + 1, complex).
+- Second order: forcing at harmonics 0 and 2n; harmonic 0 absorbed; obstruction = projection of R''[v,v]/2 onto
+  coker J_2n (4 complex at P_5), a C^4-valued function on B_n (quadratic in the axis amplitude).
