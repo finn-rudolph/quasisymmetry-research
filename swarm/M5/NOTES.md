@@ -1,6 +1,6 @@
 # M5 notes (open item 3: near precise QA / QH, does the Boozer breaking tend to zero?)
 
-Status 11-14 11:20: QA axis-relative run B2 (boz3, rho=.05..3, K=200, lam 0, from B1 it1) running: bz3_QA_B2.txt, ~35 s/it after speed-up (rsqrt, one thread per line), 3-6%/it. QH next.
+Status 11-14 10:33: QA axis-relative run B2 (boz3, rho=.05..3, K=200, lam 0, from B1 it1) running: bz3_QA_B2.txt, ~35 s/it after speed-up (rsqrt, one thread per line), 3-6%/it. QH next.
 
 ## Setup
 - `vac.py`: copy of swarm/L1/vac.py (load() looks in swarm/M5 then swarm/L1; DESC data precise_QA.npz /
@@ -53,6 +53,9 @@ Status 11-14 11:20: QA axis-relative run B2 (boz3, rho=.05..3, K=200, lam 0, fro
   axis), iota has its extremum at s~.12. Relative to the true axis the A3 field has breaking 2.1e-7 at rho=.05 but
   6.3e-6 at rho=.3 (boz3 start). So part of the 'progress' of L1 (radius table) and of A1-A3 is the optimiser
   shrinking the sampled region, not better QS. All radius statements must use axis-relative lines.
+- Same artefact for L1's QH optimum (boz_precise_QH_K200_r0.5_l0.001_mid.npz): axis shifted +0.199 Delta
+  (Delta_QH = 0.0598; Neumann QH field -0.0006): L1's traced line "s=.2" sat almost ON the axis and "s=.5" at
+  rho ~ .3; this explains L1's failed QH validation (1.8e-3 at "rho .5").
 - boz3.py: start points x0_i = (R_ax + rho_i Delta, 0, Z_ax) of the current field; Jacobian includes the axis
   motion (implicit function theorem on the period map + tangent-linear in x0); FD check rel err 1e-5..6e-7.
 
@@ -65,6 +68,12 @@ Status 11-14 11:20: QA axis-relative run B2 (boz3, rho=.05..3, K=200, lam 0, fro
 
 - Speed-up (boz3): rsqrt instead of pow(-1.5) and one thread per line: 3x (35 s per LM iteration, 6 lines, K=200).
   With axis-relative lines the momentum extrapolation is accepted (both trials) in B2.
+
+- R6 nonlinearity (BZ_VERBOSE, one LM iteration at B2 it3, total 2.346e-6): linear prediction exact for steps
+  |da| <= 5e-5 (reduction only 0.6%); |da| = 4.8e-4: predicted 2.225e-6, actual 2.329e-6; |da| = 3.2e-3: predicted
+  1.55e-6, actual 3.2e-5. Second-order term |r2| ~ 3 |da|^2 (both points). Any step that would remove a sizeable
+  part of the breaking at first order is ~1e-3 or larger and its second-order breaking (3e-6) exceeds the gain:
+  the progress per step is limited by curvature, not by the basis (lin floor 0.12 x breaking, K-saturated).
 
 ## Next steps
 1. Validate L1's in2 QA field on independent lines (s = .05...4) and check the measurement (NSTEP, transits).
