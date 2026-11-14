@@ -240,7 +240,7 @@ def rnd_pi(scale=True):
 
 zero = [[0] * len(fco), [0] * len(gco), [0] * len(pco)]
 tot = np.zeros((len(topr) - rQ, 0), dtype=np.int64)
-kinds = ['line', 'line', 'quad', 'quad', 'tangent']
+kinds = ['line', 'line', 'quad', 'quad', 'tangent'] if len(sys.argv) < 5 else sys.argv[4].split(',')
 for cu in range(ncur):
     kind = kinds[cu % len(kinds)]
     pi1 = rnd_pi()
@@ -265,7 +265,18 @@ for cu in range(ncur):
         pi1[0][1], pi1[1][1] = sol
         assert not np.any(deriv(pi1)), 'tangency failed'
         pi2 = rnd_pi()
-    Qs, deg = curve_Q(pi1, pi2)
+    if kind == 'full':
+        # random curve in the FULL space of 2-jets (non-symmetric directions too): Q affine in the 2-jet
+        shape = two_jet(Bc)[0].shape
+        i3 = np.arange(shape[0]); dg3 = i3[:, None, None] + i3[None, :, None] + i3[None, None, :]
+        Qs = [Qc]
+        for k in (1, 2):
+            lk = [np.where(dg3 <= 2, rng.integers(0, P, size=shape), 0).astype(np.int64) for _ in range(3)]
+            Qs.append(Qof(lk))
+        Qs += [np.zeros_like(Qc) for _ in range(KO - 3)]
+        deg = 2
+    else:
+        Qs, deg = curve_Q(pi1, pi2)
     Dsp, dims = limit_image(Qs)
     rD = rank(Dsp)
     inter = rD + dO - rank(np.hstack([Dsp, Oc]))

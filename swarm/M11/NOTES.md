@@ -1,7 +1,22 @@
 # M11 NOTES (Theorem B completed; continues M6, L3)
 
-STATUS (14 Nov, ~14:30): item 1 DONE: theorem.md Sections 1-4 (closed form of the accident set, (A3) proved on Sym,
-cross-checks). Next: grad P = 0 (item 2), then weak G1, B2' (b).
+STATUS (14 Nov, ~15:00). SUMMARY for a successor (details R1-R6, write-up theorem.md):
+ 1. (A3) PROVED. The top block of P1's M_N (N >= 4) in M8's Cartesian form has, for curvature kappa != 0 and transverse
+    shear sigma != 0, dim ker = 5 + [Theta = 0], Theta = |B|^8 kappa^2 (tau + <N, grad_b n>) (torsion + binormal
+    derivative of the line direction along the curvature direction); polynomial form without frames in theta.py.
+    Symbolic (sympy, all coefficients symbolic) + exact checks (M8's A_8; M6's two exact GS accidents reproduced at
+    both primes). On Sym Theta is affine in the free 3rd-order Cauchy data with non-zero coefficient (hand proof), so
+    A cap N is the smooth hypersurface {Theta = 0} at every accident with C, grad p, grad P, sigma != 0. Also: the
+    accident vector is the plane wave (xi_P.x)^N e_b; Lambda_Q = c dTheta [e_K]; (A4) <=> [e_K] not in im M(J0).
+ 2. Isodynamic-type points b_t = b_tt = 0 lie on Theta = 0 (exact). Accident hypersurface contains the grad P = 0
+    locus: Theta = 2 det(a, d_z^2 B_perp/2) + O(|a|^2).
+ 3. G1 reduced (Prop. 5): on Sym with kappa, sigma, Theta != 0 a rank drop of M_6 needs a kernel vector starting at
+    h-degree <= 2. Codimension of such 'deep' events NOT proved.
+ 4. grad P = 0: Lemma LR (proved; generalises Prop. C*): local regularity follows from (R1) top-supported kernel, (R2) =
+    (A2), (R3) limit image of the Schur complement along every curve avoids im O. At an exact critical-point jet the
+    limit image is one fixed 6-dim E along all tested curves (dims 3, 4, 6 at orders 1, 2, 3) and E cap im O = 0.
+    Open: curve-independence of the limit image (then grad P = 0 jets are locally regular and B2' (b) follows).
+ Not done: sigma = 0 jets; a proof of weak G1; helical seeds only by the Remark in theorem.md Sec. 2.
 
 ## R1. The accident set in closed form (pwave.py, pwave2.py, pwave3.py symbolic; mucheck.py exact mod p via M8's zj)
 Cartesian form (M8, accepted): ker M_N <-> V(B) = {div z = 0, (sym grad z) B = 0}; top block of M_N <-> z of degree
@@ -78,7 +93,14 @@ Curves in the GS family (fixed axis; f, g, p varied; 2-jet of B polynomial in ep
 Also theorem.md Prop. 5 (G1 reduction): on Sym with kappa, sigma != 0 and Theta != 0, a rank drop of M_6 needs a
 kernel vector starting at h-degree <= 2 (levels 4, 5, 6 are excluded by Prop. 3).
 
-## Plan
-1. DONE (theorem.md). Earlier plan: (A3): write-up (theorem.md); exact check of mu at M6's GS accident (seed 11) and of d mu along g_2; helical analogue.
-2. grad P = 0 (a_perp = 0): local regularity; then hypothesis (b) of Cor B2' follows.
-3. Weak G1.
+## Next steps (for a successor)
+1. grad P = 0: prove that L -> im G(L) (Schur complement of the Cartesian top block, affine in the 2-jet of B)
+   extends continuously to the critical locus with value E (the defects at orders 1, 2, 3 come from the Raychaudhuri
+   map of the chi-modes under delta a and from the degree-6 modes; identify E by row blocks). Then check
+   E cap im O = 0 symbolically (or at two primes) and conclude local regularity at grad P = 0 by Lemma LR.
+2. sigma = 0 jets (two extra top-block vectors): same Lemma LR test (zgp0.py with the critical solve replaced).
+3. Weak G1: the deep events of Prop. 5 (kernel vectors starting at h-degree <= 2 surviving four levels).
+Files: pwave.py (plane wave, symbolic), pwave2.py (all modes, random rational), pwave3.py (block structure,
+symbolic; pwave3_N*.txt), pwave_out.txt, mucheck.py (exact vs A_8), theta.py (Theta), gsmu.py (GS jets, M6's
+accidents), isotheta.py, gp0.py (first-order defects, P1 framework), gp0b.py (span test, fails), zgp0.py (per-curve
+limit images, Cartesian), outputs *_s21.txt, zgp0_s22_p2.txt.
