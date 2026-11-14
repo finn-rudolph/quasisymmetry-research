@@ -1,6 +1,6 @@
 # L4 NOTES (lead 4: a vacuum theorem from the surface-free test)
 
-Status: round 4 done (Theorem V2: P1's Theorem A transfers to vacuum; 6 rational vacuum seeds in R). Next: class (b) for vacuum = far from seeds (Cartesian jet search; O_2 at vacuum jets).
+Status: round 5 (Lemma 2: C=0 class excluded at a regular closed axis). Next: class (b) for vacuum = far from seeds (Cartesian jet search with |gF x gG|(0)=1 gauge).
 
 ## Results
 1. **Lemma 1** (proved, exact check) `lemma1_test_structure.md`, `check_identity.py`:
@@ -36,6 +36,14 @@ Status: round 4 done (Theorem V2: P1's Theorem A transfers to vacuum; 6 rational
    p'=FF'=0) and helical vacuum seeds HV1-HV3 (`vac_seeds_helical.py/.txt`, P1's helical_seed with p'=0):
    rank M_6 = 163 (N=7: 235/240), kernel only at top degree => in R. Random vacuum jets same (`vac_theoremA.py`).
    Open for vacuum: (a) C=0 (quasi-poloidal), (b) all jets in Z, (c) all lines closed.
+
+5. **Lemma 2** (proved, by hand) `lemma2_class_a_axis.md`: weak QS with C = u.B == 0 near a regular magnetic axis
+   (B != 0, psi with positive-definite transverse Hessian) => u = 0 on the axis, transverse grad u = -JQ/|B|
+   (invertible), so grad_perp|B| = 0 on the axis; vacuum (and any equilibrium, grad p = 0 on the axis) has
+   kappa = grad_perp ln|B| on the axis => axis straight. So class (a) of Theorem A (C == 0; for vacuum =
+   quasi-poloidal) cannot reach a regular CLOSED axis. Also: C != 0 => |B| constant along the axis.
+6. Jet search (`jetsearch.py`), first run N=10 (gauge G(0)=1, chi_yz=0): all converged jets on the degenerate
+   branch gF || gG at 0 (sin = 0.00), as C7 found. Gauge changed to |gF x gG|(0) = 1.
 
 ## Ideas / reasoning recorded
 - At an axisymmetric seed chi0 = a*phi + f(R,z), perturbation e^{lam phi} k(R,z): dT = -(lam/R) E_lam k with
