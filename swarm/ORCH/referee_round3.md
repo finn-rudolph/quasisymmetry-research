@@ -156,3 +156,24 @@ symmetric parametrisation, rank Lambda = rank Lambda_Q = 1 on T SymFlat5).
   choice of the tube T must be made after shrinking to a neighbourhood of S0, which the proof implies.
 - Open after M6: (A3) as an identity (closed form of the accident scalar), local regularity at grad P = 0, G1 in the
   weak form (G contains no hypersurface of Sym).
+
+## M5 (near precise QA / QH, continues L1), ended 14 Nov (context)
+
+All numerical, CLAIM level; nothing to prove. Checked for consistency, not rerun (the runs take hours; M5's QH job
+H1 was still running on cores 0-3 when M5 returned).
+- Correction to L1 (round 2), ACCEPTED as a finding: L1 traced its lines from points fixed in space while the
+  optimiser moved the magnetic axis (by +0.047 Delta for the QA s <= .3 field, +0.20 Delta for QH), so L1's radius
+  labels were too large. L1's QA field has about 3e-6 at true rho = .3 (not 1e-6), and L1's QH "s = .2" line lay on
+  the axis, which explains its failed validation. The report's round-2 numbers for L1 are to be corrected at the
+  merge. M5's `boz3.py` traces lines at fixed distances from the actual axis and includes the axis motion in the
+  Jacobian (finite-difference checked).
+- QA, rho <= .3, K = 200, no anchor: an exact vacuum field 1.05% from the precise-QA vacuum field with Boozer
+  breaking max mode <= 7e-8, rms <= 1.3e-7 on 6 independent axis-relative surfaces (precise QA: 2.7-6.8e-5).
+  Plausible and validated in the way L1's were not.
+- "The stall is a genuine local minimum": what is shown is a local minimum within the 10 residual-carrying singular
+  directions (94% of the linearly reachable residual), with a quadratic model accurate to 1e-10 and a positive
+  definite Hessian there; K = 400 lowers the value by 4%. A local minimum of this basin, not a floor of the problem:
+  the breaking profile is flat in rho, so it is not shown to be a near-axis (Garren-Boozer) obstruction.
+- QH: 6 axis-relative lines, 2.3-3.7e-4 -> 5.9e-5 in 4 steps; run unfinished, not validated.
+- Next test (taken up by M13): the floor against rho_max with axis-relative lines; a near-axis obstruction of order
+  k predicts F ~ rho_max^k.
