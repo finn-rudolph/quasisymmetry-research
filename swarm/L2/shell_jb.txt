@@ -1,0 +1,3 @@
+first order: residual 6.88e-12, rank 3203/3464, null dim 261
+J.B at zeroth order: 1.3e-13; first order, min-norm solution: 5.412e-10 (curvature part alone 1.04e-13)
+J.B over the 261 first-order null directions: largest singular values [2.37114509 2.37114509 1.89691608 1.89691608], number > 1e-8: 10

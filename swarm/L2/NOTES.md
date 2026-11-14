@@ -21,6 +21,10 @@ surface carry the same |B| profile up to a shift). Not the Boozer form.
    the hidden-identity rank test at Galerkin solutions (hidden_id.py) is spoiled by ill-conditioning there.
 Files: closed_line_near_axis.md (write-up), reform_check.py, first_order_check.py, tower.py, run_tower.py,
 gn_tower.py, rank_random.py (+ rank_random.txt), hidden_id.py (+ hidden_id_nf*.txt), diag_tower.py.
+5. Shell pivot (report lead 8), numerical, linear collocation, resolved: twisted elliptic pinch bent on a
+   shell is obstructed at first order in the curvature unless the twist is uniform and locked (helical
+   control); untwisted bendings along planar curves of varying curvature are formally solvable to 2nd order,
+   but they have J.B = 0 (excluded class). R7, R8 below; shell_bend*.py, shell_jb.py, shell_bend*.txt.
 Next (if resumed): (i) a smooth solver for the tower (frame components, exact ODE solves per order, data =
 axis + B0 profile as unknowns, inflection points handled analytically) to see the order-4 obstruction as a
 resolved floor; (ii) the shell variant (report lead 8: twisted elliptic pinch bent on a toroidal shell; the
@@ -118,7 +122,16 @@ R7. PIVOT to the shell (report lead 8), shell_bend.py (+ shell_bend.txt): first 
     (stronger than A04's first-order lock at an axis, which left the torsion free).
     BUT: untwisted pinch along a planar curve with VARYING curvature kappa = 1 + .3 cos s (or .05): first order
     SOLVABLE on the shell (5.8e-12), while at an axis A04 requires constant curvature. Such a curve has no
-    continuous symmetry (N ~ 1/eps field periods only). Next: second order in eps (shell_bend2.py).
+    continuous symmetry (N ~ 1/eps field periods only).
+R8. shell_bend2.py (second order in eps, + Gauss-Newton on the first-order null space), shell_jb.py:
+    circle control: 2nd-order residual 6.8e-10 (|S2| = 55); varying curvature kappa = 1 + .3 cos s: 6.8e-10
+    (|S2| = 57): SOLVABLE through second order with the min-norm first-order map. BUT its parallel current is
+    J.B = 5e-10 (zero): these shell bendings are the J.B = 0 class (automatically QS, C = D = 0), which the
+    user decided not to pursue. The J.B != 0 directions at first order are the 10 twist modes delta alpha(s)
+    of the null space (pairs of equal singular values), and twist x curvature is what R7 found obstructed.
+    So for (W) proper (J.B != 0) the shell variant dies at first order in this setting (linear elliptic pinch,
+    B ~ rho, shell rho in [.5,1]); the survivors are untwisted J.B = 0 shells (report: open point
+    'zero parallel current in a shell'; formal to 2nd order here, not pursued further).
     CAUTION: pkill -f with the script name kills your own shell; use TaskStop or pgrep+kill.
     Memory: JAX needs SW_MEM_GB=4 and XLA_FLAGS single-thread, jax.clear_caches() between stages.
 

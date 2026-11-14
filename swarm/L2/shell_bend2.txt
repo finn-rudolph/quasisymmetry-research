@@ -1,0 +1,7 @@
+kvar=0
+first order: residual 6.73e-12, rank 3203/3464, null dim 261
+second order with min-norm Y1: residual 6.792e-10 (|S2| 5.54e+01, cokernel part 6.792e-10, cokernel dim 1405)
+   null-space GN it 4: cokernel residual 7.170e-11 (step 0.00049, |c| 5.77e-10)
+kvar=0.3
+first order: residual 6.88e-12, rank 3203/3464, null dim 261
+second order with min-norm Y1: residual 6.812e-10 (|S2| 5.72e+01, cokernel part 6.812e-10, cokernel dim 1405)
