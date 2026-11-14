@@ -125,8 +125,25 @@ class Series:
         return v
 
 
-def rref(M, p=None):
-    """Row-reduce mod p (copy). Returns rank, pivot columns."""
+def nullspace(M, p=None):
+    """basis (columns) of the right kernel of M mod p."""
+    p = p or P
+    r, piv, R = rref(M, p, full=True)
+    free = [c for c in range(M.shape[1]) if c not in set(piv)]
+    V = np.zeros((M.shape[1], len(free)), dtype=np.int64)
+    for k, f in enumerate(free):
+        V[f, k] = 1
+        for j, pc in enumerate(piv):
+            V[pc, k] = (-R[j, f]) % p
+    return V
+
+
+def rank(M, p=None):
+    return rref(M, p)[0]
+
+
+def rref(M, p=None, full=False):
+    """Row-reduce mod p (copy). Returns rank, pivot columns (and the reduced matrix if full)."""
     p = p or P
     M = M.copy() % p
     nrow, ncol = M.shape
@@ -147,7 +164,7 @@ def rref(M, p=None):
             M[others] = (M[others] - (M[others, c][:, None] * M[r][None, :]) % p) % p
         piv.append(c)
         r += 1
-    return r, piv
+    return (r, piv, M) if full else (r, piv)
 
 
 if __name__ == "__main__":

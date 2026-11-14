@@ -1,6 +1,6 @@
 # L4 NOTES (lead 4: a vacuum theorem from the surface-free test)
 
-Status: round 2 done (per-mode linear rigidity at axisymmetric seeds, exact mod p). Next: 3D formal count at a point.
+Status: round 3 done (3D formal linear count = symmetric directions, certificate). Next: nonlinear near seeds (P1 normal form with p'=0?) and far from seeds (jet search).
 
 ## Results
 1. **Lemma 1** (proved, exact check) `lemma1_test_structure.md`, `check_identity.py`:
@@ -19,6 +19,15 @@ Status: round 2 done (per-mode linear rigidity at axisymmetric seeds, exact mod 
    shell, neighbourhood of one circle) a single-valued first-order deformation passing the test is axisymmetric
    + rigid motion. Answers brief step 1: the ORCH 'nearly null pair' (seed axisymmetric to 1e-7 only) is not a
    genuine deformation at an exact seed. Limits: specific rational seeds (5), not yet symbolic in the seed jet.
+
+3. **3D formal linearised count at a point of an axisymmetric vacuum seed** (CLAIM, exact mod p) `count3d.py`,
+   output `count3d.txt`: harmonic N-jets h (N=13..16), equations = Taylor coefficients of dT to degree N-4.
+   Projection of the kernel onto d-jets (d <= N-3) has dim 2d+7 and EQUALS the span of the symmetric directions
+   (axisymmetric f(R,z)-jets 2d+1, phi, translations x,y, rotations about x,y, helical phi*d_z chi0): ranks of
+   kernel / symmetric / union equal for d=2..13 (certificate, not just a dimension match). Seeds with a != 0 (3).
+   Purely poloidal seed (a=0): 2 extra directions; per mode the only extra is a longer Jordan chain at lam=0
+   (gcd multiplicity 4 vs 2, kernel at lam=0 still 2), i.e. polynomial in phi, multivalued -> excluded on tori.
+   Truncation freedom only in the top 3 degrees (4, 6, 8 columns).
 
 ## Ideas / reasoning recorded
 - At an axisymmetric seed chi0 = a*phi + f(R,z), perturbation e^{lam phi} k(R,z): dT = -(lam/R) E_lam k with
