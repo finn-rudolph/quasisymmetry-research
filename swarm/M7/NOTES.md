@@ -48,6 +48,16 @@ of Phi_{N+1} is K - lag (lag 5, 7, 10 for Phi_3, Phi_4, Phi_5 at the first try).
   (finite: pointwise + periodicity), planar S_5 ~ 4M. Freeing j1, s1 removes 2.
 - Running: drive1.sh -> runs/drive1.txt (S_3 control M=12,16; S_4 general/planar M=8,12,16).
 
+## R5 (11-14 12:20-12:50): eliminated periodic LS is ill-conditioned; uneliminated solver unel.py
+- Eliminated scheme in Fourier: residual of Phi_4/Phi_5 amplifies mode k by ~k^8 (nested derivatives through
+  the orders); Galerkin "solutions" at M=8 have residual modes 9..12 of size 5e3 (fake, like L2's); controls do
+  not converge with M (planar S_3: 3.6e-9, 1.4e-7, 1.6e-4 at M = 8, 12, 16, xtol stops); general S_4 at M=8:
+  4.8 with sv up to 1e11. Not a usable floor. drive1 stopped.
+- unel.py / unel_solve.py: all frame components of X_1..X_N unknown (Fourier, modes <= M), equations (a)-(e)
+  and Phi_{N+1} as grid residuals (oversampled, at most 2 derivatives, NO division by sig': curvature-zero
+  conditions implicit). Start from eliminated solutions. planar S_3, M=8: 109 -> 2e-5 in 300 fev (still falling).
+- Running: drive2.sh -> runs/drive2.txt (S_3 controls M=8,12,16; S_4 general/planar M=8,12,16; planar S_5 M=8).
+
 ## Idea (M7): the obstruction is LOCAL in th, so test it at a generic point with exact Taylor series
 L2's count is a count of functions of th (data 3: axis 2 + B0 profile 1; free F_n = 1/2 per odd/even order;
 conditions C_n = n-1 from Phi_n). Such a count is local: on any th-interval where B0' != 0 (hence kappa != 0)

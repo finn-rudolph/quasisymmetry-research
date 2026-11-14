@@ -1,1 +1,20 @@
 === 3 12 1 2 swarm/M7/sol_N3_M8_p1_s2.npz 3000
+N=3 M=12 planar=True seed=2 nx=80 nres=143 |r0|=5.793e+03
+  nfev=2677 time=63s |r|=1.424e-07 (with reg 1.507e-07) status=3
+  phi3:2.2e-08 phi4:8.6e-08 pt_a2:1.4e-08 pt_e1:1.1e-07 pt_a3:4.5e-10 per:2.0e-09
+  s1=0.300 j1=1.000 nu in [0.881,1.075] sig in [0.699,1.305] |x|=0.51
+  sv: max 2.65e+08, min 1.00e-08, #sv<1e-8*max 31
+=== 3 16 1 2 swarm/M7/sol_c_N3_M12_p1_s2.npz 3000
+N=3 M=16 planar=True seed=2 nx=104 nres=183 |r0|=1.044e+04
+  nfev=1479 time=58s |r|=1.588e-04 (with reg 1.588e-04) status=3
+  phi3:1.5e-04 phi4:5.5e-07 pt_a2:2.1e-05 pt_e1:5.9e-05 pt_a3:1.1e-05 per:1.7e-06
+  s1=0.300 j1=1.000 nu in [0.863,1.051] sig in [0.700,1.310] |x|=0.53
+  sv: max 7.85e+08, min 1.00e-08, #sv<1e-8*max 44
+=== 4 8 0 2 swarm/M7/sol_N3_M8_p0_s2.npz 3000
+N=4 M=8 planar=False seed=2 nx=167 nres=352 |r0|=2.308e+06
+  nfev=3000 time=205s |r|=4.760e+00 (with reg 4.760e+00) status=0
+  phi2:2.2e-04 phi3:4.7e-01 phi4:4.2e+00 phi5:6.6e-01 pt_a2:1.3e-02 pt_e1:4.3e-02 pt_a3:2.1e-01 pt_a4:2.1e+00 pt_e3:1.5e-01 per:3.4e-02
+  s1=0.300 j1=1.000 nu in [0.872,1.075] sig in [0.692,1.300] |x|=0.54
+  sv: max 1.08e+11, min 1.46e-08, #sv<1e-8*max 102
+=== 4 8 1 2 swarm/M7/sol_N3_M8_p1_s2.npz 3000
+N=4 M=8 planar=True seed=2 nx=77 nres=166 |r0|=2.308e+06
