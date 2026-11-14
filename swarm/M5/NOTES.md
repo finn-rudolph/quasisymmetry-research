@@ -1,6 +1,22 @@
 # M5 notes (open item 3: near precise QA / QH, does the Boozer breaking tend to zero?)
 
-Status 11-14 10:33: QA axis-relative run B2 (boz3, rho=.05..3, K=200, lam 0, from B1 it1) running: bz3_QA_B2.txt, ~35 s/it after speed-up (rsqrt, one thread per line), 3-6%/it. QH next.
+Status 11-14 10:50: QA axis-relative run B2 running (stops itself after it 40); then QH run H1 starts
+automatically (run_qh.sh -> bz3_QH_H1.txt). Then: continue QA from B2 (long run), validate, quadsub.py.
+
+## SUMMARY (read first; all numerical, float64, CLAIM level)
+1. ARTEFACT in L1's optimiser (and my first A-series runs): traced lines start at points fixed in space; the
+   optimiser moves the magnetic axis into the middle of the lines, shrinking the sampled surfaces (axis shift
+   +0.047 Delta for L1's QA s<=.3 field, +0.11 for my A3, +0.20 for L1's QH field; Delta = R_bdy - R_axis at
+   phi=0). L1's QA radius table is optimistic (in2: 3e-6 at true rho=.3, not 1e-6); L1's QH optimum sat its
+   's=.2' line on the axis (explains the failed QH validation). Fixed in boz3.py: lines at fixed distances
+   rho*Delta from the ACTUAL axis, axis motion in the Jacobian.
+2. Structure: the residual breaking is orthogonal to every well-conditioned field direction (sv > 1e-5 of max)
+   for K = 100/200/400 modes, though each surface alone is fixable (QS on one surface easy, on a volume needs
+   ill-conditioned directions: Garren-Boozer seen numerically). Steps are limited by second-order terms
+   |r2| ~ 3 |da|^2; linear model exact below |da| ~ 5e-5.
+3. QA, axis-relative, rho<=.3, K=200, lam=0 (B2): total breaking (6 lines) 2.75e-6 -> 1.32e-6 in 16 LM steps,
+   steady ~5%/step, ~exp(-490 dB) in the field change dB (0.64% -> 0.79%); worst line rho=.3 at 9.1e-7. No floor
+   seen yet.
 
 ## Setup
 - `vac.py`: copy of swarm/L1/vac.py (load() looks in swarm/M5 then swarm/L1; DESC data precise_QA.npz /
@@ -76,8 +92,12 @@ Status 11-14 10:33: QA axis-relative run B2 (boz3, rho=.05..3, K=200, lam 0, fro
   the progress per step is limited by curvature, not by the basis (lin floor 0.12 x breaking, K-saturated).
 
 ## Next steps
-1. Validate L1's in2 QA field on independent lines (s = .05...4) and check the measurement (NSTEP, transits).
-2. Faster optimiser boz2.py: tangent-linear Jacobian assembled from one GEMM over all RK stage points (instead of
-   the K-column scan), LM path search with cheap primal-only trial evaluations, more lines (6) per region.
-3. QA: lam -> 0 continuation from in2, breaking vs field change dB, K = 200 / 400; validate each stage.
-4. QH: 6 lines in s <= .5, smaller steps; validate between the lines.
+1. QH H1 (queued): boz3 from the Neumann QH field, rho = .05,.1,.2,.3,.4,.5, 20 transits, nhel 1, MAXSTEP 3e-3;
+   validate with SPEC_AXIS=1 spec2.py between the lines.
+2. QA: continue B2 (start = bz3_precise_QA_K200_B2.npz) for many steps: does exp(-490 dB) continue to 1e-8?
+   Validate (SPEC_AXIS=1 spec2.py, rho = .025..4), radial profile (profile.py).
+3. quadsub.py at the B2 end point: quadratic model in the ill-conditioned subspace (Hessian with r.Q term:
+   local minimum = floor, or negative curvature = descent continues).
+4. Radius dependence with axis-relative lines (rho<=.15 and rho<=.5) and a clean start from the Neumann field.
+Commands: QA  SW_MEM_GB=4 swarm/sw run M5 swarm/M5/boz3.py precise_QA swarm/M5/neu_precise_QA_40x26_o0.18.npz START 200
+  0.05,0.1,0.15,0.2,0.25,0.3 30 0 0 ITERS TAG   (env BZ_MAXSTEP, BZ_VERBOSE; output bz3_*.txt/.jsonl/.npz)
