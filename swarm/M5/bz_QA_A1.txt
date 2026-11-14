@@ -1,0 +1,2 @@
+precise_QA K 200 lines s=[0.05, 0.1, 0.15, 0.2, 0.25, 0.3] transits 30 (T=7680) nhel 0 lam 0 RMAX 0.3; setup+eval 19s
+  start: rms breaking/line 3.61e-07 6.50e-07 9.56e-07 9.95e-07 6.95e-07 1.08e-06 | dB in/all 3.0e-03 3.4e-03 | iota [0.420255, 0.420252, 0.420242, 0.420228, 0.42021, 0.420185]
