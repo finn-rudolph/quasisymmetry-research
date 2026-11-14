@@ -90,4 +90,6 @@ for i, r in enumerate(rhos):
     brk = {k: v for k, v in amp.items() if k[1] != nh * k[0]}
     kb = max(brk, key=brk.get)
     print(f"rho {r}: helicity n=%d*m, iota {io:.8f}" % nh + f" B00 {b00:.5f} | largest symmetric {max(sym.values())/b00:.2e} | breaking max {brk[kb]/b00:.2e} at (m,n)={kb}"
-          f" | fit residual {res/b00:.1e} | x drift {np.linalg.norm(x[i]-x0[i]):.2f}", flush=True)
+          f" | fit residual {res/b00:.1e}", flush=True)
+    top = sorted(brk, key=brk.get)[::-1][:5]
+    print("    top breaking (m,n): amp/B00 [omega = m iota - n NFP]: " + ", ".join("(%d,%d): %.1e [%.2f]" % (k[0], k[1], brk[k] / b00, k[0] * io - k[1] * NFP) for k in top), flush=True)

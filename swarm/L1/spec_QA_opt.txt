@@ -1,0 +1,20 @@
+== opt2_precise_QA_K200_r0.5_l1.npz
+rho 0.2: helicity n=0*m, iota 0.42012944 B00 0.92046 | largest symmetric 2.07e-02 | breaking max 2.63e-05 at (m,n)=(0, 1) | fit residual 1.8e-08 | x drift 0.00
+rho 0.3: helicity n=0*m, iota 0.41972222 B00 0.92027 | largest symmetric 3.11e-02 | breaking max 3.06e-05 at (m,n)=(3, 1) | fit residual 2.6e-08 | x drift 0.01
+rho 0.4: helicity n=0*m, iota 0.41916162 B00 0.92000 | largest symmetric 4.17e-02 | breaking max 7.12e-05 at (m,n)=(3, 1) | fit residual 1.2e-07 | x drift 0.07
+rho 0.5: helicity n=0*m, iota 0.41843736 B00 0.91963 | largest symmetric 5.29e-02 | breaking max 1.36e-04 at (m,n)=(3, 1) | fit residual 5.5e-07 | x drift 0.16
+== opt2_precise_QA_K200_r0.5_l0.1.npz
+rho 0.2: helicity n=0*m, iota 0.41936121 B00 0.91913 | largest symmetric 2.19e-02 | breaking max 1.21e-05 at (m,n)=(1, 1) | fit residual 1.3e-08 | x drift 0.02
+rho 0.3: helicity n=0*m, iota 0.41903210 B00 0.91901 | largest symmetric 3.26e-02 | breaking max 3.24e-05 at (m,n)=(4, 1) | fit residual 3.4e-08 | x drift 0.04
+rho 0.4: helicity n=0*m, iota 0.41869941 B00 0.91888 | largest symmetric 4.07e-02 | breaking max 7.59e-05 at (m,n)=(4, 1) | fit residual 1.3e-07 | x drift 0.11
+rho 0.5: helicity n=0*m, iota 0.41797273 B00 0.91857 | largest symmetric 5.47e-02 | breaking max 2.28e-04 at (m,n)=(4, 1) | fit residual 8.7e-07 | x drift 0.18
+== opt2_precise_QA_K400_r0.5_l0.1.npz
+rho 0.2: helicity n=0*m, iota 0.41407311 B00 0.91941 | largest symmetric 2.14e-02 | breaking max 1.26e-05 at (m,n)=(1, 1) | fit residual 1.1e-08 | x drift 0.14
+rho 0.3: helicity n=0*m, iota 0.41379127 B00 0.91932 | largest symmetric 3.19e-02 | breaking max 3.41e-05 at (m,n)=(4, 1) | fit residual 9.0e-08 | x drift 0.20
+rho 0.4: helicity n=0*m, iota 0.41349088 B00 0.91922 | largest symmetric 4.07e-02 | breaking max 7.04e-05 at (m,n)=(4, 1) | fit residual 4.7e-07 | x drift 0.07
+rho 0.5: helicity n=0*m, iota 0.41300462 B00 0.91901 | largest symmetric 5.41e-02 | breaking max 1.24e-04 at (m,n)=(3, 1) | fit residual 3.1e-06 | x drift 0.21
+== opt2_precise_QA_K200_r0.5_l0.01.npz
+rho 0.2: helicity n=0*m, iota 0.44162519 B00 0.90363 | largest symmetric 5.00e-02 | breaking max 5.81e-05 at (m,n)=(3, 1) | fit residual 1.3e-06 | x drift 0.18
+rho 0.3: helicity n=0*m, iota 0.44044196 B00 0.90314 | largest symmetric 6.19e-02 | breaking max 1.55e-04 at (m,n)=(3, 1) | fit residual 4.7e-06 | x drift 0.06
+rho 0.4: helicity n=0*m, iota 0.44313630 B00 0.90429 | largest symmetric 2.59e-02 | breaking max 7.82e-06 at (m,n)=(2, 1) | fit residual 2.6e-08 | x drift 0.12
+rho 0.5: helicity n=0*m, iota 0.43617555 B00 0.90141 | largest symmetric 9.15e-02 | breaking max 7.55e-04 at (m,n)=(3, 1) | fit residual 4.4e-05 | x drift 0.19

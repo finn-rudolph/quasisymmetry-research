@@ -1,6 +1,6 @@
 # L1 notes (lead 1: optimised vacuum fields far from symmetry; exact, or measure the floor)
 
-Status 11-14 00:05: baseline measured (exact vacuum field of the precise-QA boundary); anchored nu optimisation (opt2.py) running; next: K and rho_max scans, then QH.
+Status 11-14 01:00: nu-optimisation done for QA (floor-like in K) BUT nu is nearly blind to near-resonant breaking (local_weak_qs.md): nu-optimised fields have WORSE Boozer breaking. Next: optimise the Boozer breaking on traced lines directly (boz_opt.py, tangent-linear tracing), then QH.
 
 ## Plan (from MISSION.md, concretised)
 1. Export DESC precise_QA / precise_QH (B at volume points in shells of rho, boundary R,Z) -> `desc_export.py` (copy of ORCH/lead1).
@@ -56,7 +56,15 @@ Status 11-14 00:05: baseline measured (exact vacuum field of the precise-QA boun
     K=400   1.3e-3/2.4e-3     8.4e-4/1.6e-3     4.7e-4/8.0e-4     2.4e-4/4.2e-4
   => at fixed field change the gain from K=200 to 400 is small (15-30% train, none fresh): floor-like at
   ~8e-4 (dB 1e-3) / ~5e-4 (dB 4e-3) in rho<=.5; nu keeps falling only as the field moves further (dB 3%).
-  nu is largest on the outermost shell of the region (1e-3 vs 1e-4 at rho .1).
+  nu is largest on the outermost shell of the region (1e-3 vs 1e-4 at rho .1). K=600: train 7.5e-4 (lam 1),
+  fresh 2.1e-3 (overfit).
+- **nu is the wrong objective** (spec_QA_opt.txt, nu_compare.py, local_weak_qs.md): Boozer breaking of the
+  nu-optimised fields (K200 lam1 / lam.1 / K400 lam.1) at rho .2: 2.6e-5/1.2e-5/1.3e-5 (start 6.8e-5), at rho .5:
+  1.4e-4/2.3e-4/1.2e-4 (start 2.75e-5). Breaking moves into near-resonant modes (4,1) omega -.33, (3,1) -.75.
+  All normalisations of nu (pointwise rms, median, shell-normalised) agree that nu fell 10-30x. Reason: local
+  weak QS <=> |B| = f(psi, t + K(psi, alpha)) in Clebsch-time coords (proof in local_weak_qs.md); only
+  periodicity on irrational tori forces K linear, with small divisors omega_mn. At dB 3% (lam .01) the field
+  degrades (fit residual 4e-5, breaking 7.6e-4).
 
 ## Dead ends
 (none yet)
