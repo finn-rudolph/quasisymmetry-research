@@ -9,6 +9,18 @@ to round-off 1e-14..1e-10 for N = 3 general and N = 4 planar; (d') at order n-1 
 so the Phi_n formula is confirmed; top harmonics of Phi_n and Jac^(n) vanish identically). Valid Taylor degree
 of Phi_{N+1} is K - lag (lag 5, 7, 10 for Phi_3, Phi_4, Phi_5 at the first try). Next: ranks vs K, then LM.
 
+## R1-R2 (11-14 10:40-11:05): local Taylor version validated; linear count local; float64 Taylor too ill-conditioned
+- check_cart.py: all equations reproduced to round-off (see status). rank.py (eliminated system, Jacobian of
+  Phi-coefficients w.r.t. Taylor coefficients of data + free functions, random point): null dim 59, 63 at K = 10, 14
+  through Phi_4 (+1 per K: one free function, as L2); 83, 79, 75 at K = 14, 18, 22 through Phi_5 (-1 per K).
+  So L2's count holds LOCALLY in th (no periodicity, no inflection points needed).
+- But: effective null (minus never-used top coefficients) is 49 at K = 14, i.e. the local solution set through
+  Phi_5 has ~50 initial constants; the local obstruction shows only at Taylor degree ~63. At K >= 30 the float64
+  singular values decay continuously to 1e-8 (no gap): Taylor jets at a point are exponentially ill-conditioned
+  here (high derivative order ~10 of the data in Phi_5). Local Chebyshev on an interval has the same problem
+  (D ~ 50 constants fit the extra condition to h^D). => switch to the PERIODIC problem (periodicity kills the
+  initial constants; Fourier derivatives are well-conditioned), with the curvature zeros handled analytically.
+
 ## Idea (M7): the obstruction is LOCAL in th, so test it at a generic point with exact Taylor series
 L2's count is a count of functions of th (data 3: axis 2 + B0 profile 1; free F_n = 1/2 per odd/even order;
 conditions C_n = n-1 from Phi_n). Such a count is local: on any th-interval where B0' != 0 (hence kappa != 0)

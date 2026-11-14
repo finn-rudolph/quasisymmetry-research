@@ -95,14 +95,24 @@ class TP:
 
     @staticmethod
     def conv(a, b):
-        a, b = jnp.broadcast_arrays(a, b)
-        apad = jnp.concatenate([a, jnp.zeros(a.shape[:-1] + (1,))], axis=-1)
-        Ta = apad[..., TP.IDX]
-        return jnp.einsum('...ki,...i->...k', Ta, b)
+        if a.size > b.size:
+            a, b = b, a
+        return _conv(a, b)
 
     @staticmethod
     def e0(c):
         return jnp.zeros_like(c).at[..., 0].set(1.0)
+
+
+@jax.jit
+def _conv(a, b):
+    K1 = a.shape[-1]
+    k = np.arange(K1)
+    idx = k[:, None] - k[None, :]
+    idx[idx < 0] = K1
+    apad = jnp.concatenate([a, jnp.zeros(a.shape[:-1] + (1,))], axis=-1)
+    Ta = apad[..., idx]
+    return jnp.einsum('...ki,...i->...k', Ta, b)
 
 
 def dot(U, V):
