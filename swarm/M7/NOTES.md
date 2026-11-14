@@ -21,6 +21,19 @@ of Phi_{N+1} is K - lag (lag 5, 7, 10 for Phi_3, Phi_4, Phi_5 at the first try).
   (D ~ 50 constants fit the extra condition to h^D). => switch to the PERIODIC problem (periodicity kills the
   initial constants; Fourier derivatives are well-conditioned), with the curvature zeros handled analytically.
 
+## R3 (11-14 11:05-11:40): periodic smooth solver (per_tower.py, per_solve.py)
+- v-frame (e_v = v/|v|): signed curvature kv = -sig' nu/sig^3 (nu = |v| = exp(eta)), so order 1 is smooth
+  (A = 1/nu, beta = -j1 nu/sig); divisions by sig' only in (a)_n, (e)_n, done as Div[F] = (F - a - b cos)/sig'
+  with sig' = s1 sin(th) exp(h), F(0), F(pi) kept as pointwise residuals. per_check.py: (a),(b),(c) consistent
+  to 1e-13. Galerkin residual (Phi modes 1..M) + tiny Tikhonov; JIT needs SW_MEM_GB=6 (virtual mem).
+- Controls: S_1, S_2 (general and planar) solve to 1e-12..1e-16. BUT S_3 (count +1, should be solvable) stalls:
+  general M=8: 1.2e-3 (trf) / 4.4e-3 (lm) after 1500 fev; planar M=8: 1.3e-2..2.6e-2 (all methods), M=12: 1.7e-3
+  -> algebraic decay in M, i.e. the near-solutions are NON-SMOOTH at the inflection points.
+- Reason (by hand): through Div, the free function g_2 enters Phi_3 as (g_2'/sig')' ~ g_2''/s - g_2'/s^2 near
+  an inflection point s = 0: Phi_3 = 0 is a REGULAR-SINGULAR ODE there (indicial roots 0, 2 -> possible log
+  terms). Smooth solutions need log-free conditions at every inflection point that the count does not show.
+  Next: TPSA at an inflection point (division by s with pointwise conditions) to get the formal structure there.
+
 ## Idea (M7): the obstruction is LOCAL in th, so test it at a generic point with exact Taylor series
 L2's count is a count of functions of th (data 3: axis 2 + B0 profile 1; free F_n = 1/2 per odd/even order;
 conditions C_n = n-1 from Phi_n). Such a count is local: on any th-interval where B0' != 0 (hence kappa != 0)
