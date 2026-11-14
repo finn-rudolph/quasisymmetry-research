@@ -245,3 +245,23 @@ rank O_2 = 1, left kernel 9, tangent conditions of rank 9: codimension 9 at this
   the twisted case; M9's chart with force balance).
 - Section 4.2 (M4's route fails pointwise: ker O_2 = (E_s, F_s)(0) = (1, 3.108) at M9's jet, U_s != 0): ACCEPTED
   as a pointwise counterexample to that route (float, at one jet).
+
+## M9 (class (b) in the chart), ended 14 Nov (context); CORRECTS the referee note on M2
+
+Rerun here: `analyse.py swarm/M2/fh_fs10_N10_mp.npy 10` (7 s): converted to P1's coordinates (det g = 1 and the
+s-independence checks hold to degree 7-8; P1's six Ricci numerators vanish to round-off), M_6 has singular values
+... 8.3e-12 | 1.4e-18 ... relative (rank 162, six small ones = the 5 symbol-kernel vectors plus one), and
+|M_6 v| / (|M_6| |v|) = 8.6e-19 with v = d_s(E, F) of the jet (|v_0| = 3.3): v is the extra kernel vector. Stable
+under the rescalings R = .5, .3. M8 confirmed the same jet independently in its Cartesian V(B) form.
+- CORRECTION to my note on M2: I wrote that membership in Z was not tested and that survival to X-degree 10 is what
+  Theorem A predicts for jets in R. That was wrong. M2's non-symmetric jets at X-degree 9 and 10 are in Z (class (b));
+  the degree-8 jets are in R. Generic R-jets end at X-degree 9, and M2's family is a formal class-(b) family through
+  X-degree 10. This is what M8's reading predicts: a jet deep enough to carry its own witness v = d_s y in ker M_6
+  is in Z automatically.
+- Mechanism (chart stage N enforces exactly M_{N-3} v = 0, the Raychaudhuri rows binding): CLAIM, seen on 4 branches
+  and at random points of Z_9; float, clean gaps.
+- Stage 11 (M2's count redone: elimination rank 805, 19 new conditions on a 6-dim family, 8 with C0 and |u0| free;
+  residual 0.021 in the true cokernel, full-rank differential, best linear step removes <= 29%; independent branch
+  b1 the same, 1%): CLAIM, local. If it holds globally on the family, non-symmetric quasisymmetric equilibrium jets
+  with C != 0 in the chart end at X-degree 11 (formal nonexistence in the chart's regularity class). Not shown: a
+  global search of pi_6(Z_10), an exact (mod p) version.
