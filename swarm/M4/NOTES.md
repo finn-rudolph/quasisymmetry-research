@@ -1,6 +1,6 @@
 # M4 NOTES (lead 4: an integral identity on a flux torus)
 
-STATUS (14 Nov, round 3): write-up in identity.md. Linear level DEAD (moot): for C != 0 the linearised flatness
+STATUS (14 Nov, final for this instance): write-up in identity.md. Linear level DEAD (moot): for C != 0 the linearised flatness
 system is locally rigid already on ONE flux surface (R2: 5 constraint eqs for 4 Cauchy functions, depth 10, nine
 seeds), so a torus identity at the linear level is an integrated local identity and adds nothing; for C = 0 the
 per-surface system is not rigid (tori characteristic) - the excluded J.B = 0 class. Lemma K (kappa cannot vanish on a
@@ -66,5 +66,7 @@ R5 (P1_PRIME=101, seed A, N = 10; scratch check + surface_scan.py): at L3's 3D a
 
 ## Next (for a successor)
 - Nonlinear: in class (b), v(x0) lies in ker O_2(J). If that direction were U_s = 0 (d_s E = 0), Lemma 2's torus
-  identity would close the proof: extract O_2 (or use M2's third-order hidden condition) and test.
+  identity would close the proof: extract O_2 (or use M2's third-order hidden condition) and test. Possible test bed:
+  M2's non-symmetric chart jets at X-degree 8-9 (bulletin 14 Nov 09:43), once deep enough for P1's 8-jet criterion.
+  Weak counter-indication: at C = 0 seeds the extra kernel element has U_s != 0 (C6 Lemma 2b).
 - The per-surface system (5 eqs, 4 Cauchy functions, s-independent data) on a whole torus as a 2D arena.
