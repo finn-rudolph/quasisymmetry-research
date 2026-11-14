@@ -3,8 +3,11 @@
 Definition met by everything here: weak QS (W) (symmetry-field / triple-product form; with all lines closed:
 every line of a surface carries the same |B| profile up to a shift). NOT the Boozer form.
 
-## Status (11-14, start)
-Continuing L2 (swarm/L2/NOTES.md SUMMARY, closed_line_near_axis.md). Plan below.
+## Status (11-14 10:40)
+tpsa_tower.py written and VALIDATED (check_cart.py: independent Cartesian recomputation; (a),(b),(c),(e) hold
+to round-off 1e-14..1e-10 for N = 3 general and N = 4 planar; (d') at order n-1 equals d/ds of Phi_n (non-mean),
+so the Phi_n formula is confirmed; top harmonics of Phi_n and Jac^(n) vanish identically). Valid Taylor degree
+of Phi_{N+1} is K - lag (lag 5, 7, 10 for Phi_3, Phi_4, Phi_5 at the first try). Next: ranks vs K, then LM.
 
 ## Idea (M7): the obstruction is LOCAL in th, so test it at a generic point with exact Taylor series
 L2's count is a count of functions of th (data 3: axis 2 + B0 profile 1; free F_n = 1/2 per odd/even order;
