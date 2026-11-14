@@ -1,10 +1,35 @@
 # M14 NOTES (C4's Conjecture T: twisted, curved strong QS is Killing)
 
-STATUS (14 Nov ~18:40). CONJECTURE T AS STATED IS FALSE: z-independent (translation-invariant) family of non-Killing
-(n, u) with twist, curvature, div n != 0 (counterexample.md, zfam.py; exact Cartesian check, 2 primes).  These n have a
-Killing symmetry (rank-1 invariants, graph-like flux surfaces); refined statement T' (n without Killing symmetry) open.
-Next: force balance on the family; tangent space of the jet variety at a family point (is the family isolated?);
-T' via the generic jet branch.
+## SUMMARY (14 Nov ~19:00)
+1. CONJECTURE T IS FALSE AS STATED (exact, 2 primes; counterexample.md, zfam.py, zfam2.py, zjet.py): translation-
+   invariant pairs (n, u) (z-independent) with twist, curvature, div n, n(u.n) all != 0 and S_u != 0; a finite-dim
+   Riccati family (3 regular ODEs) and a sub-family with an ARBITRARY function F(s) (|nbar| const).  B = Phi(psi) n/j
+   is a strong-QS field with J.B != 0 and |B| varying on the surfaces.  Flux surfaces are graphs; force balance
+   impossible on the arbitrary-F branch (B.grad C != 0), not settled on the Riccati branch (irrelevant: not tori).
+2. LEMMA F (lemma_tori.md, proved): on nested flux tori (solid torus, dense irrational), div n and u.n not identically
+   zero on tori: every global frame symmetry of n (preserving n, n^flat, volume) is const*u; for analytic n there is
+   no Killing symmetry of n even locally.  So class (b) needs only the rank-2 refinement T'' (frame symmetry algebra
+   = R u), up to local non-Killing second symmetries with monodromy.
+3. Jet structure of F1 = {|n|=1, S_u n=0, div u=0, [u,n]=0} (tj.py, exact mod p): symbol kernel 2l+8 per level, one
+   genuine 3rd-order integrability condition from level 3 (C(l-1,2) conditions at level l); completed symbol shrinks
+   with lookahead (11, 4, 3, 2 per level at generic consistent data); random greedy data die at level 5-6 (expected:
+   the solution variety is low-dimensional, NOT evidence for T'').
+4. At a point of the Riccati family (M = 11, 12 lookahead, exact): formal tangent space of 5-jets = 17; frame symmetry
+   algebra 2-dim (u, d_z); V(n) = Killing + u + structural junk; 14 directions keep a (Killing = frame) symmetry of n,
+   3 do not: z-LINEAR drift modes (family parameters varying along z).  Second order: unobstructed inside W_11
+   (W.Q(v,v) = 0 identically, second.py) at M = 11 AND M = 12 (second_ns_M12.txt: 5-jet tangent 17, junk 58,
+   cokernel 397, W.Q(v,v) = 0): the truncated varieties are smooth at the point, the non-symmetric directions stable.
+   rank2.py (M=12): the first-order variation of dtau ^ d(div n) at the base point is non-zero exactly off the
+   symmetric subspace (rank 1 over T, 0 on T_sym): these directions make the invariants FUNCTIONALLY INDEPENDENT.
+   => strong formal evidence that RANK-2 deformations branch off the counterexample family: T'' is doubtful, and the
+   twisted case of class (b) is unlikely to close without force balance.  Second prime (M=11 chain) running
+   (*_p2.txt).  Not proved: higher orders / M -> infinity.
+Next steps: (a) M=12/13 second-order (and higher-order) tests; (b) the admissible drift space D(P) in family
+parameters (dual-number derivatives of zjet) and a modulation ansatz P(z); (c) if a rank-2 family exists: force balance
+on it (M9/M15 chart); (d) homogeneous case: Lie algebra R x_M R^2, M = [[0,a],[-1,c]], c = -div n != 0 (non-unimodular,
+no left-invariant flat metric by Milnor) - is there a non-invariant compatible flat metric?
+Files: tj.py (exact jets), tjf.py (float jets), explore1/2.py, symb2.py, families.py, test_families.py, zfam.py,
+zfam2.py, zjet.py, zjetf.py, tangent.py, symtest.py, symtest2.py, zmodes.py, vtest.py, second.py, contin.py, gn.py.
 
 ## Formulations (by hand, to be checked)
 Data: Euclidean R^3, unit n, alpha = n^flat, tau = n.curl n != 0 (alpha contact), Reeb R = curl n/tau,

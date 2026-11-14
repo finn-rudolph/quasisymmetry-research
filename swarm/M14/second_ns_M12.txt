@@ -1,0 +1,7 @@
+dim T (5-jet projection): 17
+kernel 75  junk 58  symmetric (incl. junk) 72
+max nonzero entries of Q(k,k) over junk: 0
+cokernel of J: 397
+trial 0 (ns, v0 symmetric: False): |W Q(v0,v0)| nonzero 0, rank WB 0, rank [WB|b] 0 -> SOLVABLE (unobstructed at 2nd order)
+trial 1 (ns, v0 symmetric: False): |W Q(v0,v0)| nonzero 0, rank WB 0, rank [WB|b] 0 -> SOLVABLE (unobstructed at 2nd order)
+trial 2 (ns, v0 symmetric: False): |W Q(v0,v0)| nonzero 0, rank WB 0, rank [WB|b] 0 -> SOLVABLE (unobstructed at 2nd order)
