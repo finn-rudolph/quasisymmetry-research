@@ -5,6 +5,23 @@ Status (11-14 09:55): P2's 4th-order floor = 2nd-order obstruction at a bifurcat
 toward etabar, iota0, p'(0) -> 0 (2 seeds). Fifth order (P_6): no regular bifurcation seed; slope -> 0 only on the
 same degenerate path (2 starts). Next: P_5 slope test from P2's generic seed; final write-up.
 
+## SUMMARY (for a fresh agent; details below and in `quadratic_form.md`)
+- Structure (exact for P2's truncated tower, Lyapunov-Schmidt with the circle symmetry): a nearly circular axis
+  (amplitude eps, mode n) through an axisymmetric base z0 needs (i) z0 in the bifurcation locus B_n (ker J_n has
+  a vector v with axis part; codim 2(coker+1) = 4/10/18 real at P_4/P_5/P_6) and (ii) o(z0) = 0 with
+  o = Pi_coker(J_2n) R''[v,v]/2 (C^1/C^4/C^8). Off B_n the floor is s_n eps; on B_n it is |o| eps^2. The
+  "quadratic form" is rank one in the amplitude: a^2 o(z0). No closed form beyond this Melnikov formula: the
+  mode-n linearisation of P_5 has 156 real unknowns and the base 28 constants.
+- P2's 4th-order floor 0.10 eps^2 = |o| = .0956 at a P_5 bifurcation seed next to P2's family (iota0 .2158;
+  P2: .216); validated on P2's residual (|R|/eps^2 -> .0958).
+- Can o vanish? P_4: yes, regular zero found next to the seed (Newton, Q 1.8e-2 -> 8e-13). P_5: not at any regular
+  base reached (2 seeds); |o| -> 0 only toward etabar -> 0 (iota0 ~ etabar^2, p'(0) -> 0, data blow up).
+  P_6: no regular bifurcation seed found (slope descents from 2 starts go the same degenerate way; weak evidence,
+  the same descent also fails at P_5 from P2's generic seed). Newton homotopy P_5 seed -> P_6 seed: see R14.
+- Tools: naetools.py (P2 import, complex-step 2nd derivatives), bifseed.py (bordered seed solve), quad.py (o at
+  a seed), lsred.py (minimise |o| along B_n), locrank.py (rank of D o on T B_n), slopemin.py (minimise the linear
+  slope over A_N), homot.py (Newton homotopy P_{N-1} seed -> P_N), direct.py (check on P2's residual), trunc.py.
+
 ## Plan (from MISSION.md, refined)
 1. Analyse P2's fourth-order family (sol_f_N5_nf4{_f05,,_f2}.pkl, nfp 2, axis mode cos(2 phi) frozen at eps):
    scaling of each toroidal harmonic with eps; extrapolate the axisymmetric base (eps -> 0).

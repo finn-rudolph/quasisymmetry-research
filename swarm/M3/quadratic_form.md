@@ -90,6 +90,27 @@ with a degenerate kernel). No zero at bounded data was found. Since the perturba
 like 1/|v|, such near-zeros do not lower the finite-eps floor. Evidence: numerical, two seeds, one mode (n = 2),
 local descents; it does not exclude zeros elsewhere on B_2, which the count (dim B_2 ~ 19-20 > 8) allows.
 
+## 6. Fifth order (P_6): no regular bifurcation seed found
+
+`slopemin.py` minimises the linear slope s_n(z0) = min_v |J_n(z0) v| (axis normalised) over the axisymmetric
+manifold A_N, kept exact by Newton projection, by variable projection (v eliminated). It reproduces s = 1.5e-13 at
+seed a (P_5). Dimension of A_6 with p'(0) free: 32 (P2's 31 with it frozen).
+
+- From the P_6 point reached by the bordered solver from seed b (`slo_N6_n2_b.txt`): s = .40 -> .22 -> .12 -> .046
+  -> .012 -> 2.4e-3, while iota0 .20 -> .036, etabar -.66 -> -.35, p'(0) .12 -> .018, I_2 .28 -> .147,
+  |v| 48 -> 2900. Along the path iota0 ~ etabar^2 (the first-order sigma equation at nearly fixed I_2),
+  p'(0) ~ iota0/2, s ~ iota0^2.4, |v| ~ iota0^-2.
+- From P2's generic seed `axi_N6.pkl`: s = .58 -> .021, ending at iota0 = I_2 = p'(0) = 0, etabar = -.079
+  (a vacuum-like degenerate base; the tangent dimension of A_6 jumps from 32 to 46).
+- Caveat: from P2's generic seed `axi_N5.pkl` the same descent also fails at P_5 (jumps to iota0 = I_2 = p'(0) = 0,
+  s stuck at .011, |v| ~ 7e5), although regular P_5 seeds exist (a, b). So "not found by descent" is weak evidence.
+  HOMOTOPY (pending): Newton homotopy from seed b (P_5) to P_6, `homot.py`, `hom_N6_n2_b.txt`.
+
+The fourth-order Q-descents of section 5 (p'(0) free) follow the same path (same iota0, etabar, p'(0), I_2 values):
+the near-axis obstructions for nearly circular axes become small only toward etabar -> 0, i.e. towards bases where
+|B| is constant on the flux surfaces to first order (the isodynamic exception to rigidity known from the jet
+analyses), where the near-axis expansion itself degenerates (Y_1 ~ kappa/etabar) and the data blow up.
+
 ## 6. Count (heuristic, P2's dimensions; gauge orbits theta-shift and z-translation subtract from both sides)
 
     N    dim A_N   codim B_n   dim B_n   conditions o = 0   expected dim {o = 0} in B_n

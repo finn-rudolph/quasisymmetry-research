@@ -1,0 +1,2 @@
+new rows: axi 285 of 1767, mode-n 665 of 4123
+Newton homotopy F(w) - (1-lam) F(w0): |F(w0)| 5.90e+01, on new rows 5.90e+01, old rows 2.9e-14
