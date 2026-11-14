@@ -1,0 +1,20 @@
+precise_QA K 400 lines s=[0.05, 0.1, 0.15, 0.2, 0.25, 0.3] transits 30 (T=7680) nhel 0 lam 0 RMAX 0.3; setup+eval 11s
+  start: rms breaking/line 8.01e-08 5.69e-08 6.76e-08 9.32e-08 8.66e-08 1.60e-07 | dB in/all 1.1e-02 1.1e-02 | iota [0.419753, 0.419681, 0.419563, 0.419404, 0.419205, 0.41897]
+residual 2.367e-07 (projected 2.367e-07); chosen directions: sigma/sigma0 = 2.9e-07 3.0e-07 2.6e-07 3.6e-07 3.8e-07 2.5e-07 4.8e-07 2.7e-07 4.2e-07 3.4e-07
+  share of |r|^2 per direction: 0.414 0.331 0.050 0.039 0.036 0.020 0.019 0.014 0.011 0.007
+  first-derivative check (FD vs J): max rel err 1.4e+00; |Q_ii| = 0.94 0.75 0.09 0.05 0.11 0.04 0.04 0.03 0.05 0.04
+  Hessian/2 in S: eig(J^T J) 1.1e-12 1.2e-12 1.3e-12 1.4e-12 1.5e-12 2.0e-12 2.1e-12 2.4e-12 2.9e-12 3.8e-12
+                  eig(r.Q)   1.6e-13 1.8e-13 2.0e-13 2.5e-13 3.1e-13 5.1e-13 8.0e-13 4.5e-12 2.0e-11 7.6e-09
+                  eig(sum)   1.3e-12 1.5e-12 2.0e-12 2.3e-12 2.7e-12 3.2e-12 3.9e-12 6.6e-12 2.1e-11 7.6e-09
+  model minimum from start 0: 2.359e-07 at |t| 1.01e-02
+  model minimum from start 1: 2.359e-07 at |t| 1.01e-02
+  model minimum from start 2: 2.359e-07 at |t| 1.01e-02
+  model minimum from start 3: 2.359e-07 at |t| 1.01e-02
+  model minimum from start 4: 2.359e-07 at |t| 1.01e-02
+  model minimum from start 5: 2.359e-07 at |t| 1.01e-02
+  model minimum from start 6: 2.359e-07 at |t| 1.01e-02
+  model minimum from start 7: 2.359e-07 at |t| 1.01e-02
+  actual residual at 0.25 x model optimum (|t| 2.53e-03): 2.363e-07  (model 2.363e-07)
+  actual residual at 0.50 x model optimum (|t| 5.05e-03): 2.361e-07  (model 2.361e-07)
+  actual residual at 1.00 x model optimum (|t| 1.01e-02): 2.357e-07  (model 2.359e-07)
+[sw] 15 min since your last sync: update swarm/M5/NOTES.md, then run  swarm/sw sync M5 <TAG> "..."

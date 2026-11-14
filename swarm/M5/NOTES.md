@@ -1,7 +1,6 @@
 # M5 notes (open item 3: near precise QA / QH, does the Boozer breaking tend to zero?)
 
-Status 11-14 12:42: resumed after the orchestrator restart (all my jobs had been killed). K4 had finished 8 steps
-(2.400e-7 -> 2.367e-7, stalled). Running run_resume.sh: quadsub.py at the K4 point (quadsub_K4.txt), then QH H1.
+Status 11-14 13:05: quadsub done (local minimum, SUMMARY 5). QH H1 running (run_resume.sh -> bz3_QH_H1.txt).
 
 ## SUMMARY (read first; all numerical, float64, CLAIM level)
 1. ARTEFACT in L1's optimiser (and my first A-series runs): traced lines start at points fixed in space; the
@@ -25,7 +24,16 @@ Status 11-14 12:42: resumed after the orchestrator restart (all my jobs had been
    The profile at the stall is flat in rho (inner lines not smaller), i.e. NOT the rho^k pattern of a near-axis
    obstruction. Verdict for QA: no floor established down to ~1e-7 at rho<=.3; neither is geometric decay to 0:
    progress is limited by ill-conditioning + curvature (second-order terms ~3|da|^2) and by K.
-5. QH: see H1 below (axis-relative lines, from the Neumann QH field).
+5. LOCAL MINIMUM (quadsub_K4.txt, quadsub.py at the K=400 stall, total 2.367e-7): 94% of the linearly reachable
+   residual sits in 10 directions with sigma ~ 3e-7 sigma_max. In those 10 directions the quadratic model
+   r0 + A t + Q[t,t]/2 (Q by finite differences, |Q_ii| up to 0.9) is accurate to 1e-10 even at |t| = 1e-2 (1%
+   field change) and its minimum is 2.359e-7 (8 starts, same point); actual 2.357e-7. Hessian of |r|^2 there is
+   positive definite (eig 1.3e-12 .. 7.6e-9). So the stall is a genuine local minimum of the K=400 problem: a flat
+   valley floor (1% field changes alter the breaking by 0.4%). K=200 -> 400 lowers it only 4% (2.47 -> 2.36e-7).
+   VERDICT QA (rho<=.3): the breaking LEVELS OFF at ~1e-7 rms / ~5e-8 max mode in this basin, ~1000x below
+   precise QA, ~1% field change away. Not shown to be physical: profile flat in rho (no rho^k near-axis
+   pattern), one basin, 6 lines. Decisive next test: floor F(rho_max) for rho_max = .15, .3, .6 (GB: ~rho_max^k).
+6. QH: see H1 below (axis-relative lines, from the Neumann QH field).
 
 ## Setup
 - `vac.py`: copy of swarm/L1/vac.py (load() looks in swarm/M5 then swarm/L1; DESC data precise_QA.npz /
