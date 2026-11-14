@@ -1,13 +1,31 @@
 # M11 NOTES (Theorem B completed; continues M6, L3)
 
-STATUS (14 Nov, start): reading done. Plan below.
+STATUS (14 Nov, ~13:55): R1 done: CLOSED FORM of the accident set (top block of M_N), symbolic + exact check.
+
+## R1. The accident set in closed form (pwave.py, pwave2.py, pwave3.py symbolic; mucheck.py exact mod p via M8's zj)
+Cartesian form (M8, accepted): ker M_N <-> V(B) = {div z = 0, (sym grad z) B = 0}; top block of M_N <-> z of degree
+N, N+1 with V(B) at degrees N-1, N and the compatibility K at degree N+1 (solvability for z_{N+2}).
+Frame: base point 0, B = (Bx, By, 1) (direction only), curvature of the line a = (al, 0) (rotation),
+B1 = (p1x x + p1y y + al z, q1x x + q1y y, 0), Q2_zz = coeff of z^2 in By.
+Frozen operator L0 (B = e_z) on homogeneous polys: ker at z-degree m = {(-z f_x + chi_y, -z f_y - chi_x, f)}, f harmonic
+deg m, chi deg m+1 in (x,y): m+4 dims; complete compatibility K(E,D) = d_z(d_x E0 + d_y E1) - d_z^2(D - E2/2) - Lap2 E2/2
+(onto, K L0 = 0, dim coker = C(d,2): hand proof).
+- Plane wave z_N = (0, x^N, 0): extends through the top block iff mu = 0,
+      mu := 2 Q2_zz + al (p1y + q1x)   (obstruction = N(N-1) mu x^(N-2) z, N-independent; symbolic N = 2..6)
+  Invariant form: mu = kappa (tau + <N, grad_b n>) = <r''', b> + <k, grad_b n>  (k = grad_n n, r''' = grad_n k,
+  b = binormal), i.e. kappa*tau + kappa*(sigma_Nb - omega/2), omega = n.curl n, sigma = transverse shear of n.
+- The other 4 symbol modes: obstruction block-triangular (z^2 rows see only the f-modes, F2; z rows minus x^(N-2)z
+  see the harmonic chi-modes, C1'); all 2x2 minors of F2 and C1' = const * al^2 * |sigma|^2,
+  |sigma|^2 = (p1x - q1y)^2 + (p1y + q1x)^2 (transverse shear). Symbolic at N = 4, 6.
+  => for al != 0, sigma != 0 (real): dim ker Q_N = 5 + [mu = 0]: A = {mu = 0} exactly; sigma = 0: deeper (>= 2 extra).
+- Exact check (mucheck.py, M8's A_8 = P1's M_6, mod 67108859): generic 472/470; mu = 0: 471/469 (extra vector from
+  degree 6 = top block, P holds); sigma = 0: 470/468; both: 469/467.
+Consequence for (A3): on Sym, mu is affine in the free 3rd-order Cauchy data with coefficient T_harm(v, v, w)/(R|B|)
+(v = n_pol, w = rotated b_pol): non-zero functional iff n_pol != 0 (grad psi != 0) and b_pol != 0 (automatic if F != 0).
+So A cap N = {mu = 0} is a smooth hypersurface at EVERY accident with al != 0, sigma != 0: (A3) proved (to write up,
+and to check d mu on GS jets exactly).
 
 ## Plan
-1. (A3) as an identity via M8's Cartesian form V(B) = {div z = 0, (sym grad z) B = 0}: the accident vector is the
-   plane wave z_N = (xi.x)^N e_b (xi = curvature direction a_perp ~ grad_perp P, e_b binormal). Compute in closed
-   form (sympy, B = (P, Q, 1) normalised, a_perp = (alpha, 0)) the obstruction to extending it through one more
-   degree plus the next compatibility (= P1's top block). If it is ONE scalar mu(B1, B2), then {mu = 0} is in A
-   (explicit kernel vector), and d mu != 0 at an accident gives (A3) (weak form, M6 Remark 0) without Monte Carlo.
-   Also: do the other 4 symbol modes ever extend? (full characterisation of A).
+1. (A3): write-up; exact check of mu at M6's GS accident (seed 11) and of d mu along g_2; helical analogue.
 2. grad P = 0 (a_perp = 0): local regularity; then hypothesis (b) of Cor B2' follows.
 3. Weak G1.
