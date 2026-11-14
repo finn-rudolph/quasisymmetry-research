@@ -1,6 +1,6 @@
 # M5 notes (open item 3: near precise QA / QH, does the Boozer breaking tend to zero?)
 
-Status 11-14 13:05: quadsub done (local minimum, SUMMARY 5). QH H1 running (run_resume.sh -> bz3_QH_H1.txt).
+Status 11-14 13:20: HANDED BACK (context). QH H1 still running in the background (bz3_QH_H1.txt); see SUMMARY 5-6 and Next steps.
 
 ## SUMMARY (read first; all numerical, float64, CLAIM level)
 1. ARTEFACT in L1's optimiser (and my first A-series runs): traced lines start at points fixed in space; the
@@ -35,8 +35,10 @@ Status 11-14 13:05: quadsub done (local minimum, SUMMARY 5). QH H1 running (run_
    pattern), one basin, 6 lines. Decisive next test: floor F(rho_max) for rho_max = .15, .3, .6 (GB: ~rho_max^k).
 6. QH H1 (boz3, axis-relative lines rho = .05,.1,.2,.3,.4,.5, K=200, 20 transits, nhel 1, MAXSTEP 3e-3, from the
    Neumann QH field; bz3_QH_H1.txt): start rms/line 3.7e-4..2.3e-4 (on-axis (0,1) dominant); it 0: 1.2-5.5e-5
-   (total 7.3e-5), it 1: total 6.1e-5 at field change 0.14%; axis stays put (-0.002 Delta). ~3.5 min/step. Was
-   still running at hand-back (started 13:00 by run_resume.sh, 40 steps); not yet validated.
+   (total 7.3e-5), it 1: 6.1e-5, it 3: 5.9e-5 (rms/line 1.4/1.6/2.0/2.0/1.8/4.4e-5, field change 0.25%); slowing
+   fast after the first step (2%, 1.5%/step), innermost line rising: QH looks much harder than QA (start had
+   on-axis variation 4e-4). Axis stays put (-0.002 Delta). ~3.5 min/step. Still running at hand-back (run_resume.sh,
+   40 steps, started 13:00); not yet validated. If it stalls: quadsub.py there, compare with QA.
 
 ## Setup
 - `vac.py`: copy of swarm/L1/vac.py (load() looks in swarm/M5 then swarm/L1; DESC data precise_QA.npz /
