@@ -28,6 +28,14 @@ R4 (topblock.py): the accident is a SUB-PRINCIPAL phenomenon: the top block Q_N 
 R5 (gs_scan.py, f0 over F_101, two random GS jets): accidents at 4 resp. 1 pairs +-f0 (rank 162, extra at degree 5,
   P holds); b = 0 mod p artefact (rank 41) still has zero 0-jet projection. No P failure anywhere.
 
+R6 (accident_vec.py, mod 101): the accident vector's leading part is r (xi.x)^(N-1) with xi = the REAL characteristic
+  covector xi_P = proj of dP (P = p + b/2 total pressure) on the annihilator of B: in adapted coordinates
+  xi_P ~ (2 b p' + b b_psi - b_t w) dpsi - b_t C ds (no dt part). Seen at all 5 accidents analysed (seed A f0=48;
+  GS seed 1 f0=6,14,26,29). At 2 of them xi_P is also isotropic (|xi_P|^2 = 0, complex only: real points need
+  xi_P = 0, i.e. grad P = 0 for a symmetric equilibrium with C != 0, since grad P is orthogonal to K and B.K = C);
+  the other 3 are not isotropic: a sub-principal resonance of the xi_P mode (Lemma S's chi = (a.x)^(N+2) mode,
+  in V(B) language zeta ~ phi(n.x) binormal). Real or complex-only: OPEN (next: float check along real families).
+
 ## Next
 - identify the rank-162 "accident" locus (degree N-1 extra vector); check P and N=7 there.
 - generic (non up-down symmetric) turning points: need a general GS seed builder (gs_seed.py).

@@ -38,8 +38,11 @@ for lam in range(P):
     key = (rk, proj)
     hist[key] = hist.get(key, 0) + 1
     g = lambda k: int(bg[k].a[0, 0]) % P
-    if rk != 163:
-        flag.append((lam, rk, proj, {k: g(k) for k in ('b', 'E', 'C', 'b_t')}))
+    X = (2 * g('b') * g('P') + g('b') * g('b_p') - g('b_t') * g('w')) % P
+    Y = (-g('b_t') * g('C')) % P
+    xi2 = (g('E') * X * X + 2 * g('F') * X * Y + (g('b') + g('F') ** 2) * pow(g('E'), P - 2, P) * Y * Y) % P
+    if rk != 163 or xi2 == 0:
+        flag.append((lam, rk, proj, {k: g(k) for k in ('b', 'E', 'C', 'b_t')}, 'xi2', xi2))
 print(f'p={P} seed={os.environ.get("SEED","1")} slot={slot} idx={idx}: histogram (rank, proj): {hist}')
 for f in flag:
     print('  ', f)
