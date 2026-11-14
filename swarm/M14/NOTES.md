@@ -1,6 +1,6 @@
 # M14 NOTES (C4's Conjecture T: twisted, curved strong QS is Killing)
 
-STATUS (14 Nov ~15:35). CONJECTURE T AS STATED IS FALSE: z-independent (translation-invariant) family of non-Killing
+STATUS (14 Nov ~16:50). CONJECTURE T AS STATED IS FALSE: z-independent (translation-invariant) family of non-Killing
 (n, u) with twist, curvature, div n != 0 (counterexample.md, zfam.py; exact Cartesian check, 2 primes).  These n have a
 Killing symmetry (rank-1 invariants, graph-like flux surfaces); refined statement T' (n without Killing symmetry) open.
 Next: force balance on the family; tangent space of the jet variety at a family point (is the family isolated?);
@@ -75,5 +75,8 @@ M=9: 3,10,20,31,36,36,40,...;  M=10: 3,10,20,26,26,26,26,30;  M=11: 3,10,16,17,1
 So the formal variety is finite-dimensional at the family point (<= 17; the family itself: ~13 = 10 ODE/Riccati
 constants + 3 rotations; u-scaling, dilation and planar translations are inside the 10).
 First-order symmetry test (symtest.py, M=11, L=5): of the 17 tangent directions, 14 keep a Killing symmetry to first
-order (d_z delta in span{L_eta(u,n)}), 3 do not (junk not yet removed, or genuine rank-2 deformations).  M=12 running
-(symtest_M12.txt).
+order (d_z delta in span{L_eta(u,n)}), 3 do not.  M=12 (symtest_M12.txt): again 17 and 14, so the 5-jet tangent space
+has converged (17).  But that test asks the PAIR (u,n) to stay symmetric; T' only concerns n (directions changing u
+alone, e.g. further frame symmetries, are irrelevant).  symtest2.py: n-only test + dim of u-only directions (running).
+Float GN (tjf.py, gn.py; tjf validated: pinch residual 7e-16, Jacobian = FD to 6e-12): from random starts converges
+trivially at M=5 (W_5 is huge), does NOT converge at M=8 in 60 LM steps (|F| 5e-2, slowly decreasing).

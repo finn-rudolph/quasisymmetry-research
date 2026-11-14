@@ -1,0 +1,3 @@
+M 12 L 5 dim T (L-jets) 17
+rank of Killing images (L-1 jets): 5
+dim T_sym (first-order symmetric tangent vectors): 14 of 17
