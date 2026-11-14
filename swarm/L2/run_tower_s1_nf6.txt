@@ -1,3 +1,4 @@
 guess info {'beta': 0.8233170056338811, 'sigma_min': 0.6328667078685047, 'sigma_max': 2.317641586275452, 'kap_min': -1.7751479290693055, 'kap_max': 1.5089163238383985}
 N=1 nf=6 nx=117 nres=117: |r| 1.12e+00 -> 6.851e-16 (39 evals, 1s, status 3); groups > 1e-10: {}
 N=2 nf=6 nx=235 nres=246: |r| 2.46e+01 -> 2.641e-15 (62 evals, 2s, status 3); groups > 1e-10: {}
+N=3 nf=6 nx=391 nres=448: |r| 2.01e+01 -> 1.683e-14 (281 evals, 262s, status 3); groups > 1e-10: {}

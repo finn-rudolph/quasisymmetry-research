@@ -4,7 +4,11 @@ usage: run_tower.py nf Nmax [eps] [c] [p2] [tag]
 import sys, json, time
 import numpy as np
 import jax, jax.numpy as jnp
-from tower import Tower, planar_guess, regroup, solve, report, zharm
+from tower import Tower, planar_guess, regroup, solve, report, zharm, sym_mask
+import os
+SYM = os.environ.get('L2_SYM', '0') == '1'
+MU = float(os.environ.get('L2_MU', '1.0'))
+MM = int(os.environ.get('L2_M', '2'))
 
 nf = int(sys.argv[1]); Nmax = int(sys.argv[2])
 eps = float(sys.argv[3]) if len(sys.argv) > 3 else 0.35
@@ -19,7 +23,7 @@ tw = Tower(4, 6, p2=p2)
 rng = np.random.default_rng(0)
 x = rng.normal(size=tw.nx) * 0.3
 S = tw.series(jnp.array(x))
-for n in range(2, 6):
+for n in ([] if SYM else range(2, 6)):
     ph = tw.phi(S, n)
     top = tw.proj(ph, 'all', [(n, 'c'), (n, 's')])
     low = tw.proj(ph, 'all', zharm(n, kmax=n - 2)) if n >= 2 else None
@@ -32,7 +36,7 @@ for N in range(1, Nmax + 1):
     jax.clear_caches()
     tw = Tower(N, nf, p2=p2)
     if C_prev is None:
-        C, info = planar_guess(tw, eps=eps, c=c)
+        C, info = planar_guess(tw, eps=eps, c=c, mu=MU, m=MM)
         print('guess info', info)
         lams = np.zeros(tw.nlam)
     else:
@@ -44,7 +48,7 @@ for N in range(1, Nmax + 1):
     xs = x0; budget = int(BUD.get(N, 400)) if isinstance(BUD, dict) else 400
     used = 0
     while True:
-        sol = solve(tw, xs, max_nfev=min(300, budget - used))
+        sol = solve(tw, xs, max_nfev=min(300, budget - used), mask=sym_mask(tw) if SYM else None)
         used += sol.nfev; xs = sol.x
         n1, g1 = report(tw, jnp.array(sol.x))
         print(f'   N={N} after {used} evals: |r| = {n1:.3e}, phi = {g1.get(f"phi{N+1}", 0):.2e}', flush=True)

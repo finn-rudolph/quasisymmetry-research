@@ -12,7 +12,8 @@ Unknowns: Cartesian components of X_n, n = 0..N, z-harmonics k <= n of parity n,
 lam_2, lam_4, ... Normalisation lam_0 = 1, p2 fixed, Jac^(1) mean = 1, axis centred, rotation fixed.
 Residuals are Galerkin projections (th-modes <= nf), so the discrete count mirrors the function count.
 """
-import sys, json, time
+import sys, json, time, os
+XS = 'jac' if os.environ.get('L2_XS', '0') == '1' else 1.0
 import numpy as np
 import jax
 import jax.numpy as jnp
@@ -185,10 +186,10 @@ class Tower:
 
 
 # ------------------------------------------------------------------ initial guess
-def planar_guess(tw, eps=0.35, c=1.0, nfine=4096, mu=1.0):
+def planar_guess(tw, eps=0.35, c=1.0, nfine=4096, mu=1.0, m=2):
     """Planar peanut axis r(phi) = 1 + eps cos 2phi, sigma from the weight construction (NOTES), X1 explicit."""
     phi = 2 * np.pi * np.arange(nfine) / nfine
-    rr = 1 + eps * np.cos(2 * phi)
+    rr = 1 + eps * np.cos(m * phi)   # m=2: peanut (4 inflections), m=1: limacon (2 inflections, eps>1/2)
     P = np.stack([rr * np.cos(phi), rr * np.sin(phi), 0 * phi])
     # derivatives spectrally
     def dphi(f):
@@ -247,15 +248,42 @@ def regroup(tw_new, C_old):
     return C
 
 
-def solve(tw, x0, max_nfev=200, verbose=0):
+def sym_mask(tw):
+    """reflection z -> -z with zeta -> -zeta: cos parts have x,y only, sin parts z only."""
+    m = np.zeros(tw.nx, bool)
+    for n in range(tw.N + 1):
+        blk = np.zeros((len(tw.H[n]), 3, tw.M), bool)
+        for h, (k, t) in enumerate(tw.H[n]):
+            if t == 'c':
+                blk[h, :2] = True
+            else:
+                blk[h, 2] = True
+        m[tw.offs[n]:tw.offs[n + 1]] = blk.ravel()
+    m[tw.offs[-1]:] = True
+    return m
+
+
+def solve(tw, x0, max_nfev=200, verbose=0, mask=None):
     from scipy.optimize import least_squares
+    if mask is not None:
+        idx = jnp.array(np.where(mask)[0]); xf = jnp.array(x0)
+        full = lambda y: xf.at[idx].set(y)
+        f = jax.jit(lambda y: tw.residual(full(y)))
+        J = jax.jit(jax.jacfwd(lambda y: tw.residual(full(y))))
+        m = int(f(jnp.array(x0)[idx]).shape[0]); n = int(idx.size); pad = max(0, n - m)
+        fp = lambda y: np.concatenate([np.asarray(f(y)), np.zeros(pad)])
+        Jp = lambda y: np.concatenate([np.asarray(J(y)), np.zeros((pad, n))])
+        sol = least_squares(fp, np.asarray(x0)[mask], jac=Jp, method='lm', xtol=1e-15, ftol=1e-15,
+                            gtol=1e-15, max_nfev=max_nfev, x_scale=XS)
+        sol.x = np.asarray(full(jnp.array(sol.x)))
+        return sol
     f = jax.jit(tw.residual)
     J = jax.jit(jax.jacfwd(tw.residual))
     m = int(f(jnp.array(x0)).shape[0]); pad = max(0, tw.nx - m)
     fp = lambda x: np.concatenate([np.asarray(f(x)), np.zeros(pad)])
     Jp = lambda x: np.concatenate([np.asarray(J(x)), np.zeros((pad, tw.nx))])
     sol = least_squares(fp, x0, jac=Jp,
-                        method='lm', xtol=1e-15, ftol=1e-15, gtol=1e-15, max_nfev=max_nfev)
+                        method='lm', xtol=1e-15, ftol=1e-15, gtol=1e-15, max_nfev=max_nfev, x_scale=XS)
     return sol
 
 
