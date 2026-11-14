@@ -1,0 +1,4 @@
+=== 4 8 1 U:swarm/M7/u_c_N3_M8_p1.npz 1200
+N=4 M=8 Nth=40 planar=True nx=409 nres=2001 |r0|=3.210e+01
+  start: b1:2.8e-06 c1:2.0e-06 e1:1.3e-06 a3:1.6e-06 b3:2.4e-06 c3m:1.6e-06 d2:1.9e-06 a4:1.6e+00 b4:6.4e+00 c4:2.1e+01 d3:7.3e+00 e3:6.3e+00 phi5:2.1e+01
+  progress 122s best |r|=1.248e-05

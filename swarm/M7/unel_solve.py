@@ -79,7 +79,23 @@ def split(r):
 
 print(f'N={N} M={M} Nth={tw.Nth} planar={planar} nx={tw.nx} nres={r0.size} |r0|={np.linalg.norm(r0):.3e}', flush=True)
 print('  start: ' + ' '.join(f'{k}:{v:.1e}' for k, v in split(r0).items() if v > 1e-6), flush=True)
-sol = least_squares(lambda x: np.array(f(jnp.array(x))), x0, jac=jac, method=os.environ.get('M7_METH', 'lm'),
+best = {'r': np.inf, 'x': x0, 't': time.time()}
+outname = f'swarm/M7/u{tag}_N{N}_M{M}_p{int(planar)}.npz'
+
+
+def fun(x):
+    r = np.array(f(jnp.array(x)))
+    nr = np.linalg.norm(r)
+    if nr < best['r']:
+        best['r'] = nr; best['x'] = x.copy()
+    if time.time() - best['t'] > 120:
+        best['t'] = time.time()
+        print(f'  progress {time.time() - t0:.0f}s best |r|={best["r"]:.3e}', flush=True)
+        np.savez(outname, xf=np.array(tw.full(jnp.array(best['x']), xfix)), lay=np.array(tw.lay, dtype=object), res=best['r'])
+    return r
+
+
+sol = least_squares(fun, x0, jac=jac, method=os.environ.get('M7_METH', 'lm'),
                     x_scale=1.0, max_nfev=maxfev, ftol=1e-15, xtol=1e-15, gtol=1e-15)
 r = np.array(f(jnp.array(sol.x)))
 sp = split(r)
