@@ -160,9 +160,9 @@ four running at a time; a queued lane starts when a running one ends. "Open item
 | M1 | Vacuum, class (b) near a regular closed axis: rank $M_6$ expanded in near-axis data (open item 1) | prove | now (ended) |
 | M2 | The chart at X-degree 8 and 9, exact extension step, the third-order hidden condition (open item 4) | construct or prove | now |
 | M3 | The near-axis obstruction as a quadratic form in the non-circularity (lead 3, not yet taken up) | compute, prove | now |
-| M4 | An integral identity on a flux torus (lead 4, not yet taken up) | prove (speculative) | now |
+| M4 | An integral identity on a flux torus (lead 4, not yet taken up) | prove (speculative) | now (ended) |
 | M5 | Near precise QA/QH: weaker anchor, QH with more lines (open item 3; continues L1) | construct / measure | after M1 (cores 0-3) |
-| M6 | Theorem B without conditions (G1-G3, Corollary B2 on all of Omega) (open item 2; continues L3) | prove | queued |
+| M6 | Theorem B without conditions (G1-G3, Corollary B2 on all of Omega) (open item 2; continues L3) | prove | after M4 (cores 12-15) |
 | M7 | Closed lines: a smooth order-by-order solver; the shell with other seeds (open item 5; continues L2) | construct / prove | queued |
 
 Everything above applies, with these changes:
