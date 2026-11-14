@@ -1,0 +1,8 @@
+REAL 3 14 False False groups [('phi2', 12, 12), ('phi3', 18, 9), ('phi4', 21, 7)] residual max diff 5.513429641723633e-07 rel 3.273204700729568e-13
+REAL derivative rel 9.047259893660761e-14
+REAL 4 18 False False groups [('phi2', 16, 16), ('phi3', 26, 13), ('phi4', 33, 11), ('phi5', 32, 8)] residual max diff 0.00013875961303710938 rel 5.521981487091214e-14
+REAL derivative rel 3.780850859963208e-14
+REAL 4 18 True False groups [('phi3', 13, 13), ('phi4', 11, 11), ('phi5', 16, 8)] residual max diff 0.00010991096496582031 rel 4.424523367618489e-14
+REAL derivative rel 7.992727999200888e-14
+REAL 4 20 False True groups [('phi2', 19, 19), ('phi3', 28, 14), ('phi4', 33, 11), ('phi5', 24, 6), ('pt_a2', 2, 0), ('pt_e1', 1, 0), ('pt_a3', 4, 0), ('pt_a4', 4, 0), ('pt_e3', 1, 0)] residual max diff 4.71482053399086e-09 rel 5.483100802753291e-15
+REAL derivative rel 3.305234031486619e-15
