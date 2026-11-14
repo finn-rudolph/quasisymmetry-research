@@ -19,6 +19,10 @@ continuation after QH) is written but not started.
    0.948 -> 0.963 (it 4..36), then faster again (larger steps accepted, it 37-39). d ln b/d dB = -490 (early),
    -725 (it 26-36). A fit b = bmin + C q^k over it 4-36 gave bmin 2.6e-7 (q .942) but it 39 is already at
    4.66e-7 with the rate rising: no floor established; continuing.
+   it 51-54: total 2.5e-7, per line 8.5/6.2/7.1/9.5/8.8e-8/1.7e-7 (rho=.05..3), dB_in 1.02%; d ln b/d dB
+   steepens (-490, -725, -1088 over the last 12 steps: the field change per e-fold shrinks, as for linear
+   convergence to a limit field at dB ~ 1.1%); per-step ratio .963. The innermost line (rho=.05) stalls at
+   ~8e-8 while the others fall.
 
 ## Setup
 - `vac.py`: copy of swarm/L1/vac.py (load() looks in swarm/M5 then swarm/L1; DESC data precise_QA.npz /
