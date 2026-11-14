@@ -68,3 +68,11 @@ R8 (helacc.py, p = 67108859; helacc_p1.txt): screw-symmetric equilibria with ran
    rank M_6 = 162 with one top-block vector (P holds) and Lambda(d/dg_2) != 0.  So helical seeds behave like the
    axisymmetric ones ((A1), (A4), and the (A3) identity in the pitch direction).  G1 scans (g1scan.py, F_101):
    axisymmetric family along f_1: 92 generic, 4 accidents, 5 degenerate (b, C or E = 0 mod p), 0 OTHER.
+R9 (tangent.py with ISO2=1, seed 13, p = 67108859; tangent_iso2.txt): at an isodynamic-type point b_t = b_tt = 0
+   (an accident point, R4): (A1) rank 162 with one top-block vector; (A4) rank Lambda = rank Lambda_Q = 1 on T Sym,
+   Lambda != 0 along the same 13 directions; (A2) dim T SymFlat5 = 42 = rank of the parametrisation; rank Lambda =
+   rank Lambda_Q = 1 on T N.  So |B| constant to second order along the line is a GENERIC accident point, locally
+   regular by Prop C* given (A3).
+R10 (g1scan.py, F_101; g1scan_101.txt): axisymmetric family along f_1: 92 generic, 4 accidents, 5 degenerate, 0 OTHER;
+   helical family (pitch 84) along Z0: 101 generic (Z0 is a fake parameter: the jets do not depend on it).  Stopped
+   after 2 families (cost); L3's scans remain the main G1 evidence.

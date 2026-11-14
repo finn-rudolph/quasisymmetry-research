@@ -126,7 +126,7 @@ hold at all real accident jets outside a proper subvariety A_sing of A. Rank sta
 | (A4) and first-order (A3) | rank Lambda = rank Lambda_Q = 1 on all of T N (both); Lambda != 0 along R0, f0, f1-f3, g0-g2, p0, p1, q0, q1, beta0 | same |
 | (A3), identity part | every random g_2-line carries an accident: 6/6 at p = 67108859, 6/6 at p = 33554393 (Monte Carlo identity test: a failure of the identity would make each success an event of probability <= D/p, D the degree of a resultant in the remaining parameters) | mc_p1.txt, mc_p2.txt |
 | helical seeds (G3) | screw field (-y, x, c), random finite pitch, general profiles and Cauchy data (dhel.py: exact helical GS, checked by det g = 1 and C, p' independent of t): random jets rank 163; along g_2 the degree-1 minor's root is a true accident; there rank 162, kernel projection [0,0,0,0,0,1,6] (top block, P), Lambda(d/dg_2) != 0; 3/3 seeds mod 67108859, 2/2 mod 33554393 | helacc_p1.txt, helacc_p2.txt |
-| isodynamic-type points | b_t = b_tt (= b_ttt) = 0: rank 162, extra vector of degree 5: these are accident points; b_t = 0 alone: rank 163 | isotype.txt |
+| isodynamic-type points | b_t = b_tt (= b_ttt) = 0: rank 162, extra vector of degree 5: these are accident points; b_t = 0 alone: rank 163. At a point b_t = b_tt = 0 (seed 13): (A1), (A2) (dim T SymFlat5 = 42 = rank of the parametrisation) and (A4) hold, rank Lambda = rank Lambda_Q = 1 on T N | isotype.txt, tangent_iso2.txt |
 
 ## 5. Theorem B' and what is left
 
@@ -137,6 +137,11 @@ where A* := accident jets satisfying (A1)-(A4) (locally regular by Proposition C
 (A u {grad P = 0}), P = p + |B|^2/2. Consequently u is Killing on all of Omega as soon as the points of closure(U1)
 whose jets lie in B_rest (U1 a component of U) are contained in a closed set with empty interior and connected
 complement (L3's Lemmas 2, 3).
+
+**Corollary B1'.** In particular a C^9 quasisymmetric equilibrium with C != 0 cannot be Euclidean-symmetric on one
+side of an accident surface of its symmetric part and non-symmetric on the other, at points where the accident jet
+is in A* (generic accident points): the accident surfaces, which separate and were the obstruction left in L3's
+Theorem B, are not interfaces.
 
 Size of B_rest (inside Sym, whose jets on closure(U) are those of ONE symmetric equilibrium and depend only on the
 point of the 2-dimensional orbit space):
@@ -149,7 +154,8 @@ point of the 2-dimensional orbit space):
   seeds; here: every random axisymmetric and helical jet has rank 163). This is L3's G1, weakened to what is used:
   G must not contain a hypersurface of Sym.
 - Isodynamic-type points: |B| constant along the line to order 2 or 3 (b_t = b_tt (= b_ttt) = 0) are accident
-  points with the generic structure (A1) (isotype.txt); higher order: in A \ A* at the latest when (A1) fails.
+  points with the generic structure: (A1), (A2), (A4) hold there (tangent_iso2.txt), so they are in A* given (A3).
+  Higher order: in A \ A* at the latest when (A1) fails; |B| constant along the lines on an OPEN set is exceptional.
 So, apart from G1: the jets of the symmetric piece on closure(U1) depend only on the point of its 2-dimensional
 orbit space O, and the set S1 above is the union of the orbits over the set O_bad of points of O whose jet lies in
 B_rest. If O_bad has topological dimension 0 (for instance if it is discrete), S1 is closed with empty interior and
@@ -196,9 +202,9 @@ on Omega'. QED
 What B2' needs and why. Hypothesis (a) is generic for a symmetric y_0 once the accident surfaces are known to be
 locally regular (Section 3: before this, S_0 contained the accident SURFACES of y_0, which separate, and the
 extension was out of reach). It cannot be dropped altogether: if y_0 contains an open set W on which |B| is constant
-along the field lines (locally isodynamic), every jet in W is in Z and not locally regular (P1's isodynamic seed B:
-the kernel of M_N grows with N), S_0 has interior, and nothing excludes non-symmetric y_eps that differ from y_0 only
-inside W (isodynamic equilibria are not rigid: the exact sheared theta-pinch family is non-symmetric and
+along the field lines (locally isodynamic), the jets in W have b_t = 0 to all orders, the method gives no rigidity
+there (at P1's isodynamic seed B the kernel of M_N grows with N), S_0 has interior, and nothing excludes
+non-symmetric y_eps that differ from y_0 only inside W (isodynamic equilibria are not rigid: the exact sheared theta-pinch family is non-symmetric and
 isodynamic). (b) is the local form of the open item G1 at the critical orbits.
 
 ## 7. Reproduction (all exact mod p; P1_PRIME selects the prime, default 67108859)
@@ -211,4 +217,6 @@ isodynamic). (b) is the local form of the open item G1 at the critical orbits.
     swarm/sw run M6 swarm/M6/helacc.py 3 21            # helical seeds (any pitch): rank, accident, (A1), (A4)
     swarm/sw run M6 swarm/M6/isotype.py 3 2            # |B| constant to order k along the line
     P1_PRIME=101 swarm/sw run M6 swarm/M6/topfree.py rand2d 4 2 1   # no accidents without flatness
-    P1_PRIME=101 swarm/sw run M6 swarm/M6/g1scan.py 4 41            # G1 scans
+    P1_PRIME=101 swarm/sw run M6 swarm/M6/g1scan.py 4 41            # G1 scans (g1scan_101.txt: 2 families done;
+                                                                    # family 1 scans Z0, which the jets do not depend on)
+    ISO2=1 swarm/sw run M6 swarm/M6/tangent.py 13      # (A1), (A2), (A4) at a point b_t = b_tt = 0

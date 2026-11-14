@@ -1,1 +1,2 @@
 family 0 (axisymmetric, slot 2,0): {'generic': 92, 'accident': 4, 'gradP0': 0, 'degenerate': 5, 'OTHER': 0}
+family 1 (helical c=84, slot 1,None): {'generic': 101, 'accident': 0, 'gradP0': 0, 'degenerate': 0, 'OTHER': 0}
