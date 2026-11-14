@@ -1,0 +1,4 @@
+[f11] N=11: eqs 1068 unknowns 1095; start |F|=3.304e-02 (genuine conditions on the 6-jet: 68)
+[f11] it 0: |F|=2.8917e-02 |grad|=7.16e+00 lam=3.3e-07 |y|=8.458e+03 |dyL|=3.61e-03 t=3s
+[f11] it 5: |F|=2.0546e-02 |grad|=8.43e+02 lam=1.4e-09 |y|=8.458e+03 |dyL|=2.61e-01 t=14s
+[f11] it 10: |F|=1.8183e-02 |grad|=3.64e+02 lam=1.4e-10 |y|=8.460e+03 |dyL|=8.02e-01 t=27s
