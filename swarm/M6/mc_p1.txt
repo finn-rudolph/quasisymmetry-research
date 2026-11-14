@@ -1,0 +1,7 @@
+sample 0: accident at t*=21863688: rank Q_4 44 (generic 45); minor degree 1, linear roots 1
+sample 1: accident at t*=25861198: rank Q_4 44 (generic 45); minor degree 1, linear roots 1
+sample 2: accident at t*=4998364: rank Q_4 44 (generic 45); minor degree 1, linear roots 1
+sample 3: accident at t*=44310805: rank Q_4 44 (generic 45); minor degree 1, linear roots 1
+sample 4: accident at t*=44855544: rank Q_4 44 (generic 45); minor degree 1, linear roots 1
+sample 5: accident at t*=50698562: rank Q_4 44 (generic 45); minor degree 1, linear roots 1
+p = 67108859: 6/6 random g_2-lines carry an accident

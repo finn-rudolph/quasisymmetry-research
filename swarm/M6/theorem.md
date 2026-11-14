@@ -92,7 +92,11 @@ orders give Q(L(eps)) b^{<n}(eps) = O(eps^n).
 So H_{n+1} holds. By induction b(eps) is supported in degrees >= 5 to all orders, so b(eps)_0 = 0 identically,
 contradicting (1). QED
 
-Remarks. (a) Compared with L3's Proposition C, condition (i) "A cap Sol is a smooth hypersurface of Sol" (about the
+Remarks. (0) In (A3) it suffices that A cap N CONTAINS a smooth hypersurface H of N through Y0 (run the proof with a
+defining function mu of H: case (ii) shows that the curve cannot leave H, case (i) only uses curves in H). In GS
+coordinates (A3) is the statement that the unique root g_2 = g*(rest) of the degree-1 maximal minor is a true
+accident for all rest near rest_0 (and likewise for nearby pitch); this is the identity tested in Section 4.
+(a) Compared with L3's Proposition C, condition (i) "A cap Sol is a smooth hypersurface of Sol" (about the
 unknown variety Sol) is replaced by (A2), (A3), which concern the explicit finite-dimensional manifold of SYMMETRIC
 5-jets; (A1) and (A4) are L3's hypotheses. (b) The s-independence of the low part along the curve is what lets the
 argument stay inside N: it is produced by the induction itself. (c) Without flatness the accident set is NOT a
@@ -107,9 +111,10 @@ helacc.py, topfree.py.
 | item | result | file |
 |---|---|---|
 | A is not a hypersurface without flatness | random s-free NON-flat low jets: no accident on 6 random lines x 101 values; GS lines along g_2: exactly one accident each (3/3), mod 101 | topfree.py |
-| (A1) at an exact accident (seed 11, p = 67108859) | rank M_6 = 162, ker = S + a, a of lowest degree 5 | tangent_s11.txt |
-| (A4) and first-order (A3) | rank Lambda = rank Lambda_Q = 1 on all of T SymFlat5 (dim 42); Lambda != 0 along R0, f0, f1-f3, g0-g2, p0, p1, q0, q1, beta0 | tangent_s11.txt |
-| (A2) | dim T SymFlat5 = 42 (89 coordinates, 65 equations of rank 47); explicit tangent vectors of Sym: 40 axisymmetric (31 GS parameters, 13 gauges) + scaling = 41, + pitch = (p2 run) | tangent_s11.txt, tangent_s12_p2.txt |
+| (A1) at exact accidents (seed 11 mod 67108859, seed 12 mod 33554393; the accident is the unique root of a degree-1 maximal minor of Q_4 along g_2) | rank M_6 = 162, ker M_6 = S + a, a of lowest degree 5 (both) | tangent_s11.txt, tangent_s12_p2.txt |
+| (A2) | dim T SymFlat5 = 42 (89 coordinates: E, F to degree 5, b to 6, psi-jets of w, C, p'; 65 equations of rank 47) = rank of the explicit parametrisation of symmetric 5-jets: 31 GS parameters (exact derivatives by dual numbers) + 13 gauge directions s -> s + alpha(psi), t -> t + beta(psi) + scaling u -> lam u + pitch (screw field (-y, x, c), c -> 0, dhel.py): 40 + 1 + 1 = 42 (both). Hence SymFlat5 = N is a smooth 42-manifold near Y0 (47 independent equations cut out a 42-manifold containing the 42-dimensional image) | same |
+| (A4) and first-order (A3) | rank Lambda = rank Lambda_Q = 1 on all of T N (both); Lambda != 0 along R0, f0, f1-f3, g0-g2, p0, p1, q0, q1, beta0 | same |
+| (A3), identity part | every random g_2-line carries an accident: 6/6 at p = 67108859, 6/6 at p = 33554393 (Monte Carlo identity test: a failure of the identity would make each success an event of probability <= D/p, D the degree of a resultant in the remaining parameters) | mc_p1.txt, mc_p2.txt |
 | isodynamic-type points | b_t = b_tt (= b_ttt) = 0: rank 162, extra vector of degree 5: these are accident points; b_t = 0 alone: rank 163 | isotype.txt |
 
 ## 5. Theorem B' and what is left
@@ -182,3 +187,15 @@ along the field lines (locally isodynamic), every jet in W is in Z and not local
 the kernel of M_N grows with N), S_0 has interior, and nothing excludes non-symmetric y_eps that differ from y_0 only
 inside W (isodynamic equilibria are not rigid: the exact sheared theta-pinch family is non-symmetric and
 isodynamic). (b) is the local form of the open item G1 at the critical orbits.
+
+## 7. Reproduction (all exact mod p; P1_PRIME selects the prime, default 67108859)
+
+    swarm/sw run M6 swarm/M6/dgs.py                    # dual-number GS seed = L3's gs_seed, eps-part = derivative
+    swarm/sw run M6 swarm/M6/dhel.py                   # screw-symmetric equilibria, kappa = -2 selected
+    swarm/sw run M6 swarm/M6/tangent.py 11             # (A1), (A2), (A4) at an accident (about 12 min)
+    P1_PRIME=33554393 swarm/sw run M6 swarm/M6/tangent.py 12
+    swarm/sw run M6 swarm/M6/mc_accident.py 6 31       # (A3) Monte Carlo
+    swarm/sw run M6 swarm/M6/helacc.py 3 21            # helical seeds (any pitch): rank, accident, (A1), (A4)
+    swarm/sw run M6 swarm/M6/isotype.py 3 2            # |B| constant to order k along the line
+    P1_PRIME=101 swarm/sw run M6 swarm/M6/topfree.py rand2d 4 2 1   # no accidents without flatness
+    P1_PRIME=101 swarm/sw run M6 swarm/M6/g1scan.py 4 41            # G1 scans

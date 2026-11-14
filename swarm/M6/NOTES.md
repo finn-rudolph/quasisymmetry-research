@@ -48,3 +48,11 @@ R6 (tangent.py, both primes: seed 11 mod 67108859, seed 12 mod 33554393; tangent
    at exact accidents, dim T SymFlat5 = 42 = rank of the explicit parametrisation (31 GS parameters + 13 gauges
    + scaling + pitch): SymFlat5 is a smooth 42-manifold N near J0 equal to the symmetric 5-jets (A2 holds);
    rank Lambda = rank Lambda_Q = 1 on T N (A4 holds; A3 holds to first order).
+R7 (mc_accident.py; mc_p1.txt, mc_p2.txt): (A3) Monte Carlo: 6/6 random g_2-lines carry an accident (root of a
+   degree-1 maximal minor of Q_4 with a true rank drop) at p = 67108859 and 6/6 at p = 33554393.  If 'A cap Sym is
+   the graph g_2 = g*(rest)' failed as a polynomial identity, each success would have probability <= D/p.
+R8 (helacc.py, p = 67108859; helacc_p1.txt): screw-symmetric equilibria with random FINITE pitch c (dhel.py, exact):
+   random jets rank M_6 = 163; along g_2, Q_4 affine, maximal minor of degree 1, its root is a true accident; there
+   rank M_6 = 162 with one top-block vector (P holds) and Lambda(d/dg_2) != 0.  So helical seeds behave like the
+   axisymmetric ones ((A1), (A4), and the (A3) identity in the pitch direction).  G1 scans (g1scan.py, F_101):
+   axisymmetric family along f_1: 92 generic, 4 accidents, 5 degenerate (b, C or E = 0 mod p), 0 OTHER.

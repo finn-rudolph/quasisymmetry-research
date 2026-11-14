@@ -1,0 +1,1 @@
+family 0 (axisymmetric, slot 2,0): {'generic': 92, 'accident': 4, 'gradP0': 0, 'degenerate': 5, 'OTHER': 0}
