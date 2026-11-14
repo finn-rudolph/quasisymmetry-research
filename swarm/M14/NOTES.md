@@ -1,7 +1,7 @@
 # M14 NOTES (C4's Conjecture T: twisted, curved strong QS is Killing)
 
-STATUS (14 Nov, start). Reading done (C4 NOTES/lemmas, M8 result, referee M8, Burby et al. admissibility).
-No result yet.
+STATUS (14 Nov ~14:30). Jet solver for F1 works (tj.py, explore1/2.py). First counts below. Next: validate on the
+degenerate non-Killing families (must pass), then decide whether the generic twisted branch is formally empty.
 
 ## Formulations (by hand, to be checked)
 Data: Euclidean R^3, unit n, alpha = n^flat, tau = n.curl n != 0 (alpha contact), Reeb R = curl n/tau,
@@ -27,3 +27,20 @@ E2 linearise (F1) at known non-Killing degenerate solutions (screw pinch div n =
    C4's P1/P2 untwisted): do first-order deformations switch on all three invariants?  (jets mod p)
 E3 nonlinear formal analysis of (F1) on the twisted, curved, div != 0 branch (order by order, mod p).
 Proof attempts in parallel (frame/Cartan, F4).
+
+## R1. Symbol and first integrability condition of F1 (exact mod 67108859; explore1.py, explore2.py)
+Level l unknowns X_l = (u_{l+1}, n_l); the linear part at every level is constant-coefficient (only u_0, S_0, n_0).
+Symbol kernel 2l + 8 at every level (l = 1, 2, 3: 10, 12, 14), cokernel C(l+1,2) (automatic: n.[u,n] identity) +
+C(l-1,2) genuine (1 at level 3, 3 at level 4, ...): ONE scalar integrability condition, third order in u, appears
+(by hand: the syzygy d_z(d_x E_x - d_y E_y) of the [u,n]-rows in the eigenbasis of S_0, z = n_0).  Random lower data
+violate it (level 3 not solvable).  Lookahead solve (joint affine system levels l..l+H, exact for l > H):
+admissible X_l dims 10, 11, 10, 8, 5 (levels 1-5, H = 2), then level 6 NOT SOLVABLE (seed 0); H = 3: 10, 11, 10, 8,
+then level 5 not solvable.  Conditions propagate to low levels; low-level data were random, so not yet conclusive.
+
+## R2. Validation on the degenerate non-Killing families (exact mod p; families.py, test_families.py)
+Exact jets (residual 0 to level 9): screw pinch (const pitch angle, f = -2r cot, h = r^2; div n = 0), uniformly twisted
+Beltrami n = (0, sin qx, cos qx) with u_c, c = c(x, w) (kappa = 0), C4's P1' (untwisted).  With the true lower jets
+and lookahead 3 every level is solvable; admissible X_l dims (levels 1-6): pinch 10,11,10,7,7,7; Beltrami
+10,11,10,8,9,10 (c is a function of 2 variables); P1' 10,11,10,6,6,6.  Random generic low-order data: 10,11,10,8,
+then inconsistent.  So the solver is sound; the open point is whether SPECIAL low-order data with tau, kappa,
+div n != 0 survive.
