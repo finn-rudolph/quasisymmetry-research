@@ -34,12 +34,18 @@ Let J0 be the base-point jet of a symmetric seed (P1's Solov'ev seeds A, C, D; n
 **Hypothesis (H_k).** For every solution jet J near J0, dim ker M_N^{>N-k}(J) >= dim ker M_N^{>N-k}(J0).
 Used with k = 2 (Boozer form, N = 7) and k = 3 (general form, N = 9).
 
-**Exact facts at the seed (mod p = 67108859, `ext_probe.py`, `test_general.py`):** dims of the projection of
-ker M_N(J0) on K-jets:
-- Boozer form, N = 7: [1,2,3,4,5,6,10,17]; N = 9: [1,...,8,12,19]  ->  = K+1 (the relabelling family) for K <= N-2.
-- general form, N = 9: [1,...,7,13,26,43] -> = K+1 for K <= N-3 (P1 R15/R38, reproduced).
+**Exact facts at the seeds (mod p = 67108859 and p = 33554393, `certify.py`, `certify_p33554393.txt`):** for P1's
+Solov'ev seeds A, C, D (all three identical), dims of the projection of ker M_N(J0) on K-jets and top-block kernels:
+- Boozer form, N = 7: rank M_7 = 259 of 276; projection [1,2,3,4,5,6,10,17] (= K+1, the relabelling family, for
+  K <= N-2 = 5); kernels of the top 1..4 degree blocks 7, 11, 12, 13. (N = 9 at seed A: [1,...,8,12,19].)
+- general form, N = 9: rank M_9 = 507 of 550; projection [1,...,7,13,26,43] (= K+1 for K <= N-3); top blocks
+  17, 30, 36, 37 (P1 R15/R38 reproduced).
+At exact NON-symmetric solution jets (`soljets.py`; Ricci numerators solved through degree 2, Raychaudhuri through 3,
+which fixes everything the top blocks depend on) the top-block kernels are the same: Boozer [7,11,12,13] (N = 7 and 9),
+general [15,26,32,34] (N = 7) and [17,30,36,37] (N = 9), at both primes.
 
-**Theorem C (conditional).** Assume (H_2) (Boozer form) resp. (H_3) (general form) at J0. Then every
+**Theorem C.** (Boozer form: unconditional, (H_2) is proved in Section 5. General form: assuming (H_3).)
+Let J0 be the seed jet A, C or D. Then every
 quasisymmetric equilibrium of class (c) in the Boozer form (resp. general form), of class C^{N+4}, whose N+4-jet in
 adapted coordinates at some point x1 is close enough to J0 is Euclidean-symmetric near x1: there is k(psi) != 0 with
 k u a Killing field, and D (and C) are flux functions there.
@@ -168,3 +174,17 @@ over Q at J0, and (H_2) holds near J0. With Section 2 this proves Theorem C for 
 Checks consistent with the proof (exact mod p): at seeds A, C and at two non-symmetric solution jets the depth-2
 leading parts are 4 = 3 (t-independent, dLambda = 0) + 1 (relabelling); the second-order extension of a
 t-independent x needs t-degree exactly 2 (ext_rows.py: forced t^2 term), and the joint extension exists.
+
+## 6. Scope
+
+- Covered (Boozer form): quasisymmetric equilibria with grad p != 0, all field lines closed, symmetry field u with
+  u.B = C(psi) a flux function and D (J.B = -C - D B^2) varying from line to line, of class C^10, whose adapted 9-jet at
+  one point is close to that of a seed in R_C := { J : rank M_7(J) - rank M_7^{>5}(J) = 127 } (Boozer unknowns
+  E, F, Lambda); R_C is Zariski open in the symmetric jets and contains A, C, D (two primes). Conclusion: k(psi) u is
+  a Euclidean Killing field near that point, D and C are flux functions there (so the solution is also in the
+  one-system form), and an analytic solution on a connected domain is Euclidean-symmetric everywhere.
+- The argument is local and needs no analyticity and no global (closed-line) information; closed lines are only what
+  makes D per line possible. Theorem A is not used.
+- NOT covered: (1) the general form with C varying too (symmetry-field / triple-product definitions on closed-line
+  surfaces): needs Lemma D3, see Section 4; (2) solutions all of whose jets are outside R_C (the analogue of class (b));
+  (3) J.B = 0 (C = 0; not pursued); (4) finite smoothness below C^10.
