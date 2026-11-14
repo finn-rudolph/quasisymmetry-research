@@ -9,9 +9,11 @@ STATUS (14 Nov, ~13:25; M9 finishing; summary for a successor; details R1-R8 bel
 2. P1's tower at the degree-10 jet: = seed A through M_5; one extra kernel vector (= v) at M_6 and M_7.
 3. Stage 11 at M2's point redone: elimination rank 805 (M2's cut gave 802): 19 new conditions (not 22) on the 6-dim
    (8 free) family, residual .021 in the true cokernel, FD differential full rank and well conditioned, best linear
-   step removes <= 29%: class (b) ends at X-degree 11 on that branch (numerical, local).
-Open: a global search of pi_6(Z_10) for stage-11 zeros; stage 10 on the new branches (float64 homotopies failed at
-the first step; branch_rho.py with rho = .3 is the retry); exact (mod p) version of the forcing statement.
+   step removes <= 29%. Independent branch b1 (stage 10 via branch_rho.py): same structure, linear step removes 1%.
+   => class (b) jets exist for exactly two stages past the end of R-jets (X-degree 9, 10) and end at 11 on both
+   branches tested (numerical, local).
+Open: a global search of pi_6(Z_10) for stage-11 zeros; b2 at stage 10 (branch_rho.py); an exact (mod p) version of
+the forcing statement; why the class-(b) tower closes exactly at level 8 (M_8) in P1's terms.
 
 ## Method (files)
 - `m9lib.py`: `Alg` (dense float series in 3 variables, PAlg monomial order), `convert(Sc, y, nt)`:
@@ -83,6 +85,11 @@ R8 (stage 11 at M2's stage-10 point, f11_cond.py / f11_rankcut.py; runs/f11_cond
   Residual 0.0215 (true cokernel). FD differential of the exact projected residual on T pi_6(Z_10): full rank,
   sv 1.3e-3..7.6e-4 (6-dim, fixed slice), 2.2e-3..7.5e-4 (8-dim, free); Kaufman Jacobian off by 100-150%.
   Best linear step removes 14% / 29% of |r| with |d| = 10.5 / 10.7: no zero nearby; overdetermined by 13 / 11.
+
+R9 (branch b1 to stage 10 and 11): branch_rho.py (rho = .3, relative tolerance) took b1 from stage 9 to 10 in 27
+  homotopy steps (|F| 9e-13 scaled, 1.3e-8 at rho = 1; s_min/s_max 1e-12) -> runs/brr_b1_N10.npy. Its 8-jet in Z, v in
+  ker M_7 (1.9e-16). f11_cond: stage 10: 46 conditions, 6-dim pi_6(Z_10); stage 11: rank 805 (gap 2.1e-10 | 6e-17), 65
+  conditions (19 new), |r| = 2.06, FD sv .27...17 (full rank), best linear step removes 1% (|d| 1.2). Same as R8.
 
 ## Dead ends
 - Stage-11 LM in coordinates rescaled by rho = .3 (f11_multistart.py, free slice, from M2's degree-10 point):

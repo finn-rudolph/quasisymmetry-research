@@ -9,9 +9,9 @@ Evidence levels are stated per item. "Stage N" = the chart system truncated at X
 **Answer in one line.** M2's non-symmetric jets are in Z from X-degree 9 on, with d_s(E, F) itself as the extra kernel
 vector, because the chart system at stage N enforces Theorem A's identity M_{N-3} v = 0; generic (R) jets therefore die
 at X-degree 9, not 11, and the family M2 continued to X-degree 10 is a family of class-(b) jets (at the base point, to
-the order available). M2's end at X-degree 11 is thus an end of class-(b) jets on that branch: re-done with the correct
-rank (section 5), stage 11 adds 19 (not 22) independent conditions on the 6-dim (8 with C0, |u0| free) family, with a
-residual 0.021 that no direction of the family reduces by more than 14-29% to first order (numerical, local).
+the order available). M2's end at X-degree 11 is thus an end of class-(b) jets: re-done with the correct rank (section
+5), stage 11 adds 19 (not 22) independent conditions on the 6-dim (8 with C0, |u0| free) family, with a residual that
+no direction of the family reduces by more than 1-29% to first order; same on an independent branch (numerical, local).
 
 ## 1. Conversion and checks (numerical; code validated)
 `m9lib.convert` maps a chart jet to P1's adapted jets: label psi(p) with m = dpsi/dp, m_p/m = (D - C_p)/C (this makes
@@ -91,9 +91,12 @@ structural); it only shows that v's extension to level 8 is not automatic before
   manifold. So near this point the stage-11 system has no solution, and 19 independent conditions on a 6- (8-)
   dimensional manifold make one unlikely anywhere on the branch (overdetermined by 13 / 11). This is the end of
   class-(b) jets on M2's branch at X-degree 11 (numerical, local; a global search over pi_6(Z_10) was not done).
-- Independent branches b1, b2 reach stage 9 (in Z) but their stage-10 homotopies failed at the first step in
-  float64 (coefficients up to 4e4, s_min 5e-8: tolerance below float64 reach, not evidence); retry with rescaled
-  coordinates in `branch_rho.py`.
+- Independent branch b1 (L5's N=4 start s1; stage 10 reached only in rescaled coordinates, `branch_rho.py`, rho = .3,
+  |F| 9e-13; the float64 homotopy at rho = 1 had failed at its first step): its stage-10 jet is class (b) too (rank
+  M_6 = 162, v in ker M_7 to 2e-16), pi_6(Z_10) is again 6-dim (46 conditions, clean gap), and stage 11 again adds 19
+  conditions (rank 805, clean gap): residual 2.06 (rho = 1 norm; larger coefficients on this branch), FD differential
+  full rank with sv .27 .. .17, and the best linear step removes 1% of the residual. Same conclusion as at M2's point.
+  (Branch b2 reached stage 9, in Z; its stage 10 was not retried.)
 
 ## Files
 `m9lib.py` (converter, float builder), `test_builder.py`, `load_check.py`, `analyse.py`, `struct_check.py`,

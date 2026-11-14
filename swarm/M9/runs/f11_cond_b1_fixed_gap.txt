@@ -1,0 +1,6 @@
+== brr_b1_N10.npy free=False: stage-10 |F|=1.32e-08
+8-jet: sigma_162..164/sigma_1 = 1.7e-06 2.1e-17 1.4e-17; |M6 v|/(|M||v|) = 8.4e-17; E_s(0) = 1.000, b_t(0) = 1.208
+stage 10: 46 conditions on T Z_6 (dim 52), |r_H|=5.7e-08, sv around the count: 1.3e-05 4.3e-06 1.4e-10 4.9e-11
+rank of M at stage 11: 1e-10 cut 805, largest log-gap 805 (sv 2.1e-10 | 6.2e-17); conditions 65
+stage 11: 65 conditions (new 19) on T pi_6(Z_10) (dim 6); |r_H| = 2.056e+00; sv of the conditions there: 2.8e-02 8.8e-03 4.2e-03 3.4e-03 2.4e-03 1.6e-04; linear floor |r + B d| = 7.851e-01 with |d| = 3.23e+03
+FD Jacobian (eps=1e-06): sv 2.7e-01 2.1e-01 2.0e-01 1.8e-01 1.7e-01 1.7e-01; |Bfd - B|/|B| = 1.7e+01; linear floor |r + Bfd d| = 2.041e+00 with |d| = 1.16e+00; rank gap of M: 2.9e-06 | 8.7e-13
