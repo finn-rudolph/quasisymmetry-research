@@ -194,4 +194,18 @@ five lanes running, every core block 0-3 .. 16-19 is in use; the orchestrator's 
 | M14 | C4's Conjecture T: strong quasisymmetry with twist, curvature and div n all non-zero is Killing (without force balance); by M8, class (b) is this system plus force balance | prove | after M8 (cores 4-7) |
 | M15 | Class (b) at chart stage 11: global search of the 6-8-dim family pi_6(Z_10) for stage-11 solutions, exact (mod p) forcing and obstruction (continues M2, M9) | prove / construct | after M9 (cores 12-15) |
 | M16 | Vacuum class (b): formal jets of weakly QS vacuum fields away from symmetry with M2's exact elimination and homotopy (where do they end?), then the near-axis tower about a genuinely 3D closed axis (M10 Sec. 5) | construct or prove | after M11 (cores 16-19) |
-| M17 | Closed lines (W): the local decision at Taylor degree ~63 in exact or 60-digit arithmetic, and M7's M = 12 periodic runs (continues M7) | prove / compute | queued |
+| M17 | Closed lines (W): the local decision at Taylor degree ~63 in exact or 60-digit arithmetic, and M7's M = 12 periodic runs (continues M7) | prove / compute | queued (goes to the first Codex lane, see below) |
+
+## Round 3, continued: fewer Claude lanes, Codex lanes (from 2026-11-14, evening)
+
+The user asked to bring the number of concurrently running Claude lanes down to three over time: running lanes
+are not stopped, but a Claude lane that ends is replaced only while fewer than three Claude lanes run. Freed core
+blocks go to Codex lanes X1, X2, ... (total of Claude and Codex lanes at most five, for cores and RAM). A Codex
+lane is the same as any other lane: brief in `swarm/X<n>/MISSION.md`, `NOTES.md`, `swarm/sw` with its own ID,
+same protocol and standards, refereed by the orchestrator in `swarm/ORCH/referee_round3.md`. Its commits carry a
+Codex co-author line. The orchestrator runs it with `swarm/ORCH/codex_lane.sh <ID> <cores>`, which starts a
+`codex exec` session (workspace-write sandbox, `.git` writable for `swarm/sw`, reasoning effort xhigh) and resumes it
+until `swarm/X<n>/result.md` exists; `touch swarm/.state/X<n>.stop` pauses it after the current turn.
+
+| ID | Topic | Aim | Start |
+|---|---|---|---|

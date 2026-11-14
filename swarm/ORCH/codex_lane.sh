@@ -1,0 +1,77 @@
+#!/usr/bin/env bash
+# Run one Codex lane of the swarm non-interactively (orchestrator only).
+#
+#   swarm/ORCH/codex_lane.sh <ID> <cores> [max_turns]      e.g.  swarm/ORCH/codex_lane.sh X1 16-19 12
+#
+# The lane's brief must already be in swarm/<ID>/MISSION.md. The first turn starts a Codex session; when a turn
+# ends, the session is resumed with "continue" until one of these holds:
+#   - swarm/<ID>/result.md exists (the lane says it is finished),
+#   - swarm/.state/<ID>.stop exists (pause: touch it; delete it and rerun this script with the thread id to go on),
+#   - max_turns turns have run (default 12),
+#   - two turns in a row ended within 2 minutes (error, usage limit).
+# Logs: swarm/.state/codex_<ID>.jsonl (events), swarm/.state/codex_<ID>.log (one line per turn),
+#       swarm/.state/<ID>.thread (session id), swarm/.state/<ID>.last.md (last message of the last turn).
+# To continue an existing session instead of starting a new one: CODEX_THREAD=<id> swarm/ORCH/codex_lane.sh ...
+set -u
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+cd "$ROOT" || exit 1
+id=${1:?usage: codex_lane.sh <ID> <cores> [max_turns]}
+cores=${2:?usage: codex_lane.sh <ID> <cores> [max_turns]}
+max=${3:-12}
+case $id in X[1-8]) ;; *) echo "codex lanes are X1..X8" >&2; exit 2 ;; esac
+[ -f "swarm/$id/MISSION.md" ] || { echo "no swarm/$id/MISSION.md" >&2; exit 2; }
+S=swarm/.state; mkdir -p "$S"
+echo "$cores" > "$S/$id.cores"
+EFFORT=${CODEX_EFFORT:-xhigh}
+CFG=(-c sandbox_mode=\"workspace-write\" -c "sandbox_workspace_write.writable_roots=[\"$ROOT/.git\"]"
+     -c model_reasoning_effort=\"$EFFORT\")
+log() { printf '%s %s\n' "$(date '+%m-%d %H:%M:%S')" "$*" >> "$S/codex_$id.log"; }
+
+FIRST="You are agent $id of a research swarm working in this repository (git branch swarm). You are a Codex agent \
+running non-interactively: nobody will answer questions, so decide for yourself and record your reasoning.
+
+Read, in this order: swarm/README.md (the protocol; it applies to you exactly as to the other agents, with your ID $id), \
+SEARCH_INSTRUCTIONS.md, swarm/$id/MISSION.md (your brief), and the files your brief points to. Then work your lane.
+
+Rules that matter most:
+- Write only inside swarm/$id/. Never edit src/, reports/, another agent's directory or swarm/BULLETIN.md.
+- Use swarm/sw for all git and bulletin operations (swarm/sw sync $id <TAG> \"<one line>\"). Never run git add, commit, \
+checkout, reset, stash, push or pull yourself. Never install packages. Stay inside the repository; no network.
+- Run Python only through swarm/sw run $id ... (it pins your cores $cores and sets thread counts). Long runs: set \
+SW_TIMEOUT (at most 10800) and write their output to a file in swarm/$id/runs/; keep polling it, and do not end your \
+turn while one of your runs is still going.
+- Keep swarm/$id/NOTES.md current; sync at least every 10-15 minutes of work and after every notable result.
+- Evidence standards are in the README: a LEMMA needs a written proof in your directory, numerics are CLAIMs, report \
+negative results plainly, and state hypotheses exactly.
+- When the lane is finished (answered, or you are honestly stuck with nothing promising left), write \
+swarm/$id/result.md (what was established, evidence level of each item, files, what remains open), sync it, and stop. \
+If you stop before that, you will be resumed and asked to continue."
+
+NEXT="Continue your lane $id where you left off. First check git status -- swarm/$id and your run outputs, sync \
+anything uncommitted, re-read swarm/$id/NOTES.md, skim new bulletin lines (swarm/sw read $id), then carry on. Same \
+rules as before. If the lane is finished, write swarm/$id/result.md, sync, and stop."
+
+thread=${CODEX_THREAD:-}
+quick=0; turn=0
+while [ "$turn" -lt "$max" ]; do
+  [ -f "swarm/$id/result.md" ] && { log "result.md present: lane finished"; break; }
+  [ -f "$S/$id.stop" ] && { log "stop file present: paused"; break; }
+  turn=$((turn + 1)); t0=$(date +%s)
+  if [ -z "$thread" ]; then
+    log "turn $turn: new session (effort $EFFORT, cores $cores)"
+    codex exec -C "$ROOT" "${CFG[@]}" --json -o "$S/$id.last.md" "$FIRST" </dev/null >> "$S/codex_$id.jsonl" 2>> "$S/codex_$id.err"
+    rc=$?
+    thread=$(grep -m1 '"thread.started"' "$S/codex_$id.jsonl" | sed 's/.*"thread_id":"\([^"]*\)".*/\1/')
+    [ -n "$thread" ] && echo "$thread" > "$S/$id.thread"
+  else
+    log "turn $turn: resume $thread"
+    codex exec resume "$thread" "${CFG[@]}" --json -o "$S/$id.last.md" "$NEXT" </dev/null >> "$S/codex_$id.jsonl" 2>> "$S/codex_$id.err"
+    rc=$?
+  fi
+  dt=$(( $(date +%s) - t0 ))
+  log "turn $turn ended: rc $rc after $((dt / 60)) min"
+  [ -z "$thread" ] && { log "no session id; giving up"; break; }
+  if [ "$dt" -lt 120 ]; then quick=$((quick + 1)); else quick=0; fi
+  [ "$quick" -ge 2 ] && { log "two quick turns in a row; giving up (see codex_$id.err)"; break; }
+done
+log "launcher exits after $turn turns"
