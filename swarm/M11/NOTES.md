@@ -90,6 +90,10 @@ Curves in the GS family (fixed axis; f, g, p varied; 2-jet of B polynomial in ep
  (sum stays 6) and E cap im O = 0. So (R3) holds along all tested curves; Im_inf looks curve-independent
  (L -> im G(L) continuous at L_c in Gr(6, C0)). Running: seed 22 at p = 33554393 incl. a curve tangent to the critical
  locus (zgp0_s22_p2.txt).
+ RESULT seed 22, p = 33554393: lines and quadratic curves again 3, 4, 6 with the same E; the tangent curve
+ (a = O(eps^2)) gives 0, 3, 3, 4, 4 (orders doubled), inside E; E cap im O = 0. Random curves in the FULL 2-jet space
+ (non-symmetric, B(0) moving; zgp0_s21_full.txt): the same E. So the limit image looks curve-independent even off Sym:
+ if proved, P holds on a neighbourhood of n_c among ALL direction fields (n_c not in closure(Z_2)).
 Also theorem.md Prop. 5 (G1 reduction): on Sym with kappa, sigma != 0 and Theta != 0, a rank drop of M_6 needs a
 kernel vector starting at h-degree <= 2 (levels 4, 5, 6 are excluded by Prop. 3).
 

@@ -1,8 +1,10 @@
 # Theorem B completed (M11): the accident set in closed form, and (A3)
 
-Status (14 Nov). Section 1: hand proofs plus symbolic identities (sympy, exact rational arithmetic, all background
-coefficients symbolic; scripts named). Section 2: (A3) on symmetric jets, proof. Section 3: exact cross-checks mod p
-(two primes, three independent codes). Section 4: what this does to M6's Theorem B', B1', B2'. Section 5: what is open.
+Status (14 Nov, 15:20). Section 1: hand proofs plus polynomial identities checked symbolically (sympy, exact
+rational arithmetic, all background coefficients symbolic; scripts named). Section 2: (A3) on symmetric jets, proof.
+Section 3: exact cross-checks mod p (two primes, three independent codes). Section 4: consequences for M6's Theorem
+B', B1', B2', and Proposition 5 (G1 reduced). Section 5: Lemma LR (proof), a criterion for local regularity that
+contains Prop. C*. Section 6: grad P = 0 (structure proved; local regularity a CLAIM, exact at samples). Section 7: open.
 Notation: M6 `swarm/M6/theorem.md` Section 0, L3 `swarm/L3/theorem_all_seeds.md`, P1 `swarm/P1/theoremA.md`.
 
 Dictionary used (M8 `swarm/M8/result.md` Section 1, accepted by the referee, round 3): P1's kernel of M_N is, degree by
@@ -190,8 +192,28 @@ top-supported: (R1) holds. First-order defects {dQ(delta) c : delta in T Sym, c 
 im Q_c and modulo im M_c, and every single direction already gives these 3: the first-order part of Im_inf is a FIXED
 3-dimensional space D1 with D1 cap im O = 0 (dim im O = 12, dim C0 = 74). Cartesian reading: the first-order defects
 are the Raychaudhuri map of the degree-7 chi-modes under delta a, landing in the z-free K-rows.
-(c) The span D(L_c) over all of N (gp0b.py, random points of Sym): see NOTES.md (R5).
+(c) The crude span D(L_c) over all of N fills C0 (gp0b.py: +6 per random point, all 74 after 16 points), so (R3')
+fails; the per-curve condition (R3) is the right one.
+(d) Per-curve limit images, Cartesian form (zgp0.py; M8's A_8, top block = zeta-degree >= 6, rows >= 5, which sees
+only the 2-jet of B; the proof of Lemma LR is unchanged with the witness u = d_s x in ker A_8 modulo Killing fields).
+At J_c: rank A_8 466 (= 472 - 6), K0 = 23 (= 11 + 12 frozen zeta_8), dim C0 = 36, dim im O = 22.
+| curves through J_c | defect dims at orders 1..5 | limit images | file |
+|---|---|---|---|
+| seed 21, p = 67108859: 2 random lines, 2 random quadratic curves of the GS family | 3, 4, 6, 6, 6 | one fixed 6-dim E; E cap im O = 0 | zgp0_s21.txt |
+| seed 22, p = 33554393: 2 lines, 2 quadratic curves, 1 curve tangent to the critical locus (a = O(eps^2)) | 3, 4, 6 (tangent: 0, 3, 3, 4, 4: orders doubled) | all inside the same 6-dim E; E cap im O = 0 | zgp0_s22_p2.txt |
+| seed 21: 2 random curves in the FULL space of 2-jets of B (non-symmetric directions, B(0) moving) | 3, 4, 6 | the same E | zgp0_s21_full.txt |
+So the limit image is curve-independent on every tested curve, even off Sym, and (R3) holds there.
+CLAIM (exact at samples, not a proof): for every analytic curve l(eps) in the space of 2-jets of B through the 2-jet
+of J_c, lim im G(l(eps)) lies in E (the map l -> im G(l) extends continuously to the critical locus).
+Consequence (by the proof of Lemma LR, which then needs neither (R2) nor the witness, since every curve is allowed):
+P holds on a whole neighbourhood of the 7-jet n_c of the direction field among ALL direction-field jets, i.e. n_c is
+not in the closure of M8's Z_2; in particular J_c is locally regular, and hypothesis (b) of Corollary B2' holds near
+such jets.
 
 ## 7. Open (continuing)
-grad P = 0: the higher-order part of Im_inf (3 of the 6 lost kernel directions are lifted only at order >= 2);
-sigma = 0; G1 (weak); hypothesis (b) of Corollary B2' (follows from local regularity at the critical jets). NOTES.md.
+- grad P = 0: a proof of the curve-independence of the limit image (an explicit affine matrix family in the 2-jet of
+  B, about 30 variables), and of E cap im O = 0 as an identity along the critical locus (verified at two exact jets,
+  two primes). Curves inside the accident hypersurface (rank 5 there) were not tested.
+- sigma = 0 jets (transverse shear zero: two extra top-block vectors): same test with zgp0.py.
+- Weak G1: the deep events of Proposition 5.
+- Corollary B2' (b): follows from the grad P = 0 claim above.
