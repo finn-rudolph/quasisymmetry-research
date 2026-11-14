@@ -1,6 +1,6 @@
 # M2 NOTES: the chart (p, b = B^2, e = |grad p|^2) at X-degree 8 and 9
 
-STATUS (14 Nov 10:00): e-chart (L5's slice) N=8 solved, 46-digit check; s-gauge N=8, N=9 solved, N=9 checked to
+STATUS (14 Nov 10:15): e-chart N=9 EXISTS (R9, 43-digit check). Earlier (10:00): e-chart (L5's slice) N=8 solved, 46-digit check; s-gauge N=8, N=9 solved, N=9 checked to
 46 digits; s2e.py maps s-gauge N=9 -> e-chart N=8 (|F| 6.5e-12, other slice); chi principal part = d_u d_B rho
 (R6); counts predict death at s-gauge degree 11. e-chart N=9 homotopy from pol_e8_N8 crawled to tau=0.998 with
 |w| ~ (1-tau)^-0.2 (6e3) and was stopped; s-gauge N=10 homotopy running (hom_hs10.txt) -> e-chart N=9 via s2e.
@@ -67,6 +67,17 @@ R7 (s-gauge N=9 checked in mpmath): |F| 2e-11 -> 1e-19 -> 2e-28 -> 5e-37 -> 9e-4
 R8 (s2e.py, coordinate change (p,b,s) -> (p,b,e)): s-gauge degree N with e_s(0) != 0 -> e-chart degree N-1. Applied
   to pol_s9_N9: e-chart N=8 jet with |F| = 6.5e-12 (C0' = .98, |X_e(0)| = .364, mu0 = 3.84, beta0 = .89). Independent
   check of both codes and of the stage shift.
+
+R9 (e-chart N=9 EXISTS; numerical + mpmath): the e-chart image of the s-gauge N=9 solution (s2e, free slice
+  C0 = .98, |X_e(0)| = .364, mu0 = 3.84, beta0 = .89) already satisfies the e-chart stage-9 conditions on its 5-jet
+  (|r_H| 4.9e-11, gap 1.1e-6 | 5e-12); high levels by least squares (extend_lsq.py) -> |F| 2.5e-11 (pol_e9_N9.npy,
+  free layout). Jacobian rank 606 = net (gap 3.3e-8 | 5.5e-12; ill-conditioned). mpmath with rank 606: |F| 1.9e-11
+  -> 1e-16 -> 3e-23 -> 8e-30 -> 2e-36 -> 5e-43, displacement 4.3e-8. (With rank 602 the refinement stalls at 5e-15.)
+R10 (counts, e-chart, L5 slice, at pol_e8_N8): K0=5 (dimT 65): N=6..10: 23, 31, 39, 46, 59; K0=6 (dimT 80): N=7..11:
+  34, 47, 60, 73, 93 -> expected dims N=8: 26-33, N=9: 19-20, N=10: 6-7, N=11: -13 (same as the s-gauge).
+R11 (N=10 is far): at the s-gauge N=9 point the 12 new N=10 conditions on T pi_5(Z_9) (dim 18) have residual 0.07 and
+  singular values 2.5e-2 .. 2e-3 (12th), then a spurious tail; Newton step ~36. Homotopies at N=10 failed in the
+  corrector (|r_H| stalls at 1e-4..1e-6 even for tau = 0.02).
 
 ## Dead ends
 - e-chart N=9 homotopy from pol_e8_N8 (L5 slice): tau -> 0.998 with |w| growing ~ (1-tau)^-0.2 (6e3); stopped

@@ -99,6 +99,10 @@ print(f"N={N} gauge={g}: mp residual {float(mp.sqrt(sum(v * v for v in Fm))):.3e
 J = np.asarray(S.Jf(jnp.asarray(y64)))
 U, sv, Vt = np.linalg.svd(J, full_matrices=False)
 r = int(np.sum(sv > 1e-11 * sv[0]))
+RK = next((int(a[5:]) for a in sys.argv if a.startswith('rank=')), None)
+print("   singular values around the threshold: " + " ".join(f"{v:.1e}" for v in sv[max(r - 4, 0):r + 8]), flush=True)
+if RK is not None:
+    r = RK
 print(f"   float64 Jacobian: rank {r} of {J.shape}, s_min {sv[r-1]:.2e}, next {sv[r] if r < len(sv) else 0:.1e}", flush=True)
 x = np.array([mp.mpf(float(v)) for v in y64], dtype=object)
 steps = []

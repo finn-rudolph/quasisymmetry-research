@@ -14,6 +14,9 @@ E = Elim(S, K0)
 c = stage_conditions(S, y0, K0)
 ngen, rank = c['genuine'], c['rankM']
 yL, w0 = E.split(y0)
+if 'lsq0' in sys.argv:     # start from the least-squares high part: r0 = projected residual (only the conditions)
+    from m2lib import proj_res
+    _, w0, _, _ = proj_res(E, yL, rank)
 r0 = np.asarray(E.FH(jnp.asarray(yL), jnp.asarray(w0)))
 print(f"[{tag}] N={N} K0={K0}: genuine {ngen}, rank M {rank}, |F_H(y0)|={np.linalg.norm(r0):.2e}", flush=True)
 t0, tau, w = time.time(), 0.0, w0
