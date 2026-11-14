@@ -158,7 +158,7 @@ four running at a time; a queued lane starts when a running one ends. "Open item
 | ID | Topic | Aim | Start |
 |---|---|---|---|
 | M1 | Vacuum, class (b) near a regular closed axis: rank $M_6$ expanded in near-axis data (open item 1) | prove | now (ended) |
-| M2 | The chart at X-degree 8 and 9, exact extension step, the third-order hidden condition (open item 4) | construct or prove | now |
+| M2 | The chart at X-degree 8 and 9, exact extension step, the third-order hidden condition (open item 4) | construct or prove | now (ended) |
 | M3 | The near-axis obstruction as a quadratic form in the non-circularity (lead 3, not yet taken up) | compute, prove | now (ended) |
 | M4 | An integral identity on a flux torus (lead 4, not yet taken up) | prove (speculative) | now (ended) |
 | M5 | Near precise QA/QH: weaker anchor, QH with more lines (open item 3; continues L1) | construct / measure | after M1 (cores 0-3) |
