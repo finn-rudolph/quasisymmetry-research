@@ -1,20 +1,50 @@
 # M2 NOTES: the chart (p, b = B^2, e = |grad p|^2) at X-degree 8 and 9
 
-STATUS (14 Nov, start): reading done; plan below. No results yet.
+STATUS (14 Nov, ~10:15): tools built; s-gauge N=8 solved (L5 had a stall); counts predict that first-order
+non-symmetric jets die at s-gauge X-degree 11 (overdetermined by 13 on the 6- and 7-jet). N=9 homotopy running.
 
-## Plan (refined after reading L5)
-Key structural fact used: the chart system at stage N is AFFINE in all coefficients of level > K0 (level = X-degree,
-beta/C/D degree + 1) as long as N <= 2 K0 (products of two such coefficients land at level >= 2 K0 + 1).
-So "does a K0-jet extend to a stage-N solution" is an exact LINEAR problem M(y_low) w = h(y_low):
- - N = 8 with K0 = 4, N = 9 with K0 = 5 (or K0 = 4 with mild quadratic terms).
- - compatibility conditions = left kernel of M applied to h: polynomial conditions on the low jet only.
- - search = variable projection (VarPro) over the low jet (~115 unknowns) instead of LM over 539.
- - certification: final point refined in mpmath (40 digits), Jacobian of full row rank (Kantorovich).
-Also: L5's slice C0 = 0.7, |X_e(0)| = 1 fixes TWO invariants (scalings only fix b0 = e0 = 1); free them.
-Also: identify the third-order hidden condition chi (cokernel of the rho-augmented symbol, family C(N-2,2)).
+## Method (files)
+- m2lib.py: Elim (split of the stage-N system at level K0; level = X-degree, beta/C/D degree + 1; equations
+  R1/R2/mu at degree d -> level d+1, R3 at degree d -> level d+2). For N <= 2 K0 the stage-N equations are AFFINE
+  in the unknowns of level > K0 (checked: defect 1e-13), so extension of a K0-jet is a linear problem
+  M(yL) w + h(yL) = 0; conditions on the K0-jet = left kernel of M applied to h, minus the closure identities
+  (count nid = sum_{k=K0-2}^{N-3} #monomials of degree k).  stage_conditions(): counts + Jacobian of the conditions
+  on T Z_K0.  sfix_chart(): s-gauge with the residual gauge s -> s + g(p,b) fixed by X_z(p,b,0) = 0;
+  s_gauge_fix() transforms a solution into it.  tsvd_newton / manifold_newton: Newton for the genuine conditions
+  on Z_K0 with the step restricted to the genuine count of singular directions (the Kaufman Jacobian has spurious
+  O(|r_H|) directions from the identity part of the cokernel; plain LM/VarPro follows them to infinity).
+- test1.py, condjac.py, newcond.py, stagecount.py (counts), varpro.py (LM over the low jet; drifts, see dead ends),
+  tsvd_run.py (projected Gauss-Newton), hom_run.py (homotopy F_H = (1-tau) F_H(y0), adaptive), polish.py,
+  gfix_test.py.
 
-## Done
+## Results
+R1 (counts, e-chart, L5 slice C0=0.7, |X_e(0)|=1, at L5's N=7 solution): conditions on the 4-jet (dim T Z_4 = 49)
+  from stage N = 5,6,7,8: 14, 18, 22, 24 (Jacobian rank = count for N <= 7). Reproduces L5's d(4) = 35, 31, 27.
+  The two new conditions at N=8 have small differentials on T pi_4(Z_7) (4e-3, 3e-3) against a residual 1.4e-3.
+R2 (s-gauge N=8 EXISTS; numerical, float64): from L5's gs1.0 N=7 solution (e_s(0)=1, C0=0.7, |u0|=1), gauge-fixed,
+  projected Gauss-Newton on the 4-jet converges quadratically in 6 steps: |F_full| = 4e-12 (float floor), 4-jet
+  moved by ~0.1, 4-jet coefficients O(1) (2.3, .93, .41, .35 by degree) but levels 5-8 large (14, 24, 25, 39:
+  min-norm solution of an ill-conditioned M, s_min 1.9e-5). File ts_t8a_N8.npy (sfix layout). Earlier VarPro
+  solution pol_gs1_N8.npy / gf_gs1_N8.npy (rank 437 = net + 1, s_min 5.5e-5, |F| 6e-12, huge coefficients).
+  L5's "s-gauge e_s(0)=1 stalls at N=8" was a solver failure.
+R3 (counts, s-gauge sfix, es=1, C0=.7, at the N=8 solutions): conditions on the K0-jet from stage N
+  K0=4 (dimT 34): N=5..8: 6, 9, 9, 10
+  K0=5 (dimT 44): N=6..10: 10, 16, 19, 26, 38
+  K0=6 (dimT 52): N=7..12: 15, 25, 33, 46, 65, 92
+  K0=7 (dimT 57): N=9..13: 36, 50, 70, 97, 133
+  => expected dim pi_K(Z_N) (K>=5): N=8: ~25, N=9: 18-21, N=10: 6-7, N=11: -13 (K=6 and K=7 agree).
+  Jacobian rank of the conditions = count wherever evaluated at a solution (N <= 8); N >= 9 counts are at
+  non-solution points (generic rank of M; at solutions the rank of M can only drop -> more conditions).
+  CLAIM (counting, heuristic): first-order non-symmetric jets (e_s(0) != 0) cannot exist at s-gauge degree 11
+  unless 13+ conditions become dependent on the solution set (as they do on the symmetric locus).
 
 ## Dead ends
+- VarPro with LM (scipy trf) on the low jet: drifts to |yL| ~ 1e4 (e-chart) or to huge coefficients (s-gauge),
+  following spurious O(|r_H|) directions of the Kaufman Jacobian. Use tsvd/manifold Newton instead.
+- Projected GN directly at e-chart N=8 and s-gauge N=9: Newton steps 0.3-5, backtracking stalls (far start).
 
 ## Next steps
+1. s-gauge N=9 by homotopy (running: h9b; tau reached 0.92, fails near 1: |w| grows linearly).
+2. Counts with C0, |u0| free (2 more dims) and at other branches; exact (mod p) rank of M at rational jets.
+3. e-chart N=8 = s-gauge N=9 (coordinate change e(p,b,s)); transform once s-gauge N=9 exists.
+4. Third-order hidden condition chi: extract from the rho-augmented symbol (L5 symbol_rank 'ray').
