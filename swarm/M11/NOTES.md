@@ -16,7 +16,8 @@ STATUS (14 Nov, ~15:00). SUMMARY for a successor (details R1-R6, write-up theore
     (A2), (R3) limit image of the Schur complement along every curve avoids im O. At an exact critical-point jet the
     limit image is one fixed 6-dim E along all tested curves (dims 3, 4, 6 at orders 1, 2, 3) and E cap im O = 0.
     Open: curve-independence of the limit image (then grad P = 0 jets are locally regular and B2' (b) follows).
- Not done: sigma = 0 jets; a proof of weak G1; helical seeds only by the Remark in theorem.md Sec. 2.
+ 5. sigma = 0 jets: same as 4 (limit image fixed 2-dim, lifted at order 2, avoids im O; exact, one seed).
+ Not done: proofs of curve-independence (4, 5) and of weak G1; helical seeds only by the Remark in theorem.md Sec. 2.
 
 ## R1. The accident set in closed form (pwave.py, pwave2.py, pwave3.py symbolic; mucheck.py exact mod p via M8's zj)
 Cartesian form (M8, accepted): ker M_N <-> V(B) = {div z = 0, (sym grad z) B = 0}; top block of M_N <-> z of degree
@@ -96,6 +97,12 @@ Curves in the GS family (fixed axis; f, g, p varied; 2-jet of B polynomial in ep
  if proved, P holds on a neighbourhood of n_c among ALL direction fields (n_c not in closure(Z_2)).
 Also theorem.md Prop. 5 (G1 reduction): on Sym with kappa, sigma != 0 and Theta != 0, a rank drop of M_6 needs a
 kernel vector starting at h-degree <= 2 (levels 4, 5, 6 are excluded by Prop. 3).
+
+## R7. sigma = 0 jets (zgp0.py with MODE=sigma, seed 23, p = 67108859; zgp0_sigma_s23.txt)
+GS jet with transverse shear 0 at x0 (affine solve in (f_2, g_1), checked affine), Theta != 0: rank A_8 470 (2 extra,
+top-supported), K0 = 19, dim C0 = 32, dim im O = 22. Line, quadratic curve and a random FULL-2-jet curve: the 2 lost
+directions are lifted at order 2 (dims 0, 2, 2), the limit image is the same 2-dim space for all three curves, and it
+meets im O in 0. Same picture as grad P = 0: Lemma LR's (R3) holds on every tested curve (CLAIM).
 
 ## Next steps (for a successor)
 1. grad P = 0: prove that L -> im G(L) (Schur complement of the Cartesian top block, affine in the 2-jet of B)

@@ -43,6 +43,39 @@ aa = int((Am[1, 1] * rhs[0] - Am[0, 1] * rhs[1]) % P * di % P)
 cc = int((-Am[1, 0] * rhs[0] + Am[0, 0] * rhs[1]) % P * di % P)
 vv, par = vals(aa, cc)
 assert not vv.any()
+import os
+MODE = os.environ.get('MODE', 'crit')
+if MODE == 'sigma':
+    # instead of grad P = 0: transverse shear sigma = 0 at x0 (affine in (f_2, g_1)), from the random parameters
+    sys.path.insert(0, 'swarm/M11')
+    from theta import jets_from_arrays, shear, theta as theta_
+    par = [r(), r(), [r() for _ in range(8)], [r() for _ in range(8)], [r() for _ in range(6)], [r() for _ in range(6)], r()]
+
+    def svals(a, c):
+        pp = [list(x) if isinstance(x, list) else x for x in par]
+        pp[2][1] = a
+        pp[3][1] = c
+        R0_, Z0_, fc_, gc_, pc_, qc_, f0_ = pp
+        Phi = gs_phi(6, R0_, fc_, gc_, pc_, qc_)
+        I_ = Ser.const(0, 6)
+        for k in reversed(range(len(qc_))):
+            I_ = I_ * Phi + Ser.const(q3(qc_[k]) * inv_mod(k + 1) % P, 6)
+        I_ = I_ * Phi
+        F_ = (Ser.const(q3(f0_) * q3(f0_) % P, 6) + I_ * 2).sqrt(q3(f0_))
+        B_ = axi(4, R0_, Z0_, Phi.a % P, F_.a % P)
+        B0_, D1_, D2_ = jets_from_arrays([b.a for b in B_], P)
+        sg = shear(B0_, D1_, P, inv_mod)
+        return np.array([int(sg[0, 0]) % P, int(sg[0, 1]) % P]), pp, theta_(B0_, D1_, D2_, P)
+    w0, _, _ = svals(0, 0); w1, _, _ = svals(1, 0); w2_, _, _ = svals(0, 1); w3, _, _ = svals(1, 1)
+    assert not np.any((w3 - w1 - w2_ + w0) % P), 'shear not affine in (f_2, g_1)'
+    Am = np.array([(w1 - w0) % P, (w2_ - w0) % P]).T
+    di = inv_mod(int((Am[0, 0] * Am[1, 1] - Am[0, 1] * Am[1, 0]) % P))
+    rhs = (-w0) % P
+    aa = int((Am[1, 1] * rhs[0] - Am[0, 1] * rhs[1]) % P * di % P)
+    cc = int((-Am[1, 0] * rhs[0] + Am[0, 0] * rhs[1]) % P * di % P)
+    ww, par, thv = svals(aa, cc)
+    assert not ww.any()
+    print(f'MODE sigma: shear = 0 at x0, Theta~ = {thv} (non-zero: not an accident)', flush=True)
 R0, Z0, fco, gco, pco, qco, f0 = par
 # F(Psi) fixed: coefficients of F as a series in Psi (from F^2 = f0^2 + 2 int FF')
 nF = n

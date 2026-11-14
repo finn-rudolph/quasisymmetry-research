@@ -214,6 +214,8 @@ such jets.
 - grad P = 0: a proof of the curve-independence of the limit image (an explicit affine matrix family in the 2-jet of
   B, about 30 variables), and of E cap im O = 0 as an identity along the critical locus (verified at two exact jets,
   two primes). Curves inside the accident hypersurface (rank 5 there) were not tested.
-- sigma = 0 jets (transverse shear zero: two extra top-block vectors): same test with zgp0.py.
+- sigma = 0 jets (transverse shear zero: two extra top-block vectors): zgp0.py with MODE=sigma at an exact GS jet
+  (seed 23, p = 67108859): the 2 lost directions are lifted at order 2 along a line, a quadratic curve and a random
+  full-2-jet curve, with one fixed 2-dim limit image meeting im O in 0. So the same CLAIM as for grad P = 0, same gap.
 - Weak G1: the deep events of Proposition 5.
 - Corollary B2' (b): follows from the grad P = 0 claim above.
