@@ -1,0 +1,7 @@
+  level 0: 8 eqs, 22 unknowns, rank 8, coker 0, free 14
+  level 1: fixed 1 obstruction condition using level 0 freedom
+  level 1: 21 eqs, 33 unknowns, rank 20, coker 1, free 13
+  level 2: fixed 7 obstruction condition using level 1 freedom
+  level 2: 40 eqs, 46 unknowns, rank 33, coker 7, free 13
+{"N": 9, "Xdim": 12, "background": "sol:5", "prime": 33554393, "rankO_by_t": {"0": 9, "1": 8, "2": 3, "3": 0, "4": 0, "5": 0, "6": 0, "7": 0, "8": 0}, "rankR_by_t": {"0": 9, "1": 8, "2": 7, "3": 2, "4": 0, "5": 0, "6": 0, "7": 0, "8": 0}, "survivors": 6, "t_ge_2": {"rankO": 3, "rankOR": 9}, "t_ge_3": {"rankO": 0, "rankOR": 2}, "t_ge_4": {"rankO": 0, "rankOR": 0}, "t_ge_5": {"rankO": 0, "rankOR": 0}, "top123": [17, 30, 36]}
+{"N": 9, "Xdim": 12, "background": "sol:5", "background_trunc_2_same_top3": false, "background_trunc_3_same_top3": true, "background_trunc_4_same_top3": true, "prime": 33554393, "rankO_by_t": {"0": 9, "1": 8, "2": 3, "3": 0, "4": 0, "5": 0, "6": 0, "7": 0, "8": 0}, "rankR_by_t": {"0": 9, "1": 8, "2": 7, "3": 2, "4": 0, "5": 0, "6": 0, "7": 0, "8": 0}, "seconds": 163.12, "survivors": 6, "t_ge_2": {"rankO": 3, "rankOR": 9}, "t_ge_3": {"rankO": 0, "rankOR": 2}, "t_ge_4": {"rankO": 0, "rankOR": 0}, "t_ge_5": {"rankO": 0, "rankOR": 0}, "top123": [17, 30, 36]}
