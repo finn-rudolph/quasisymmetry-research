@@ -311,8 +311,12 @@ class Cols:
     """unknowns: X_l = (u_{l+1}, n_l) for l in levels."""
 
     def __init__(self, levels):
-        self.items = []     # ('u'|'n', comp, mono)
+        self.items = []     # ('u'|'n', comp, mono); level -1 = u_0 only
         for l in levels:
+            if l == -1:
+                for c in range(3):
+                    self.items.append(('u', c, (0, 0, 0)))
+                continue
             for c in range(3):
                 for m in hom(l + 1):
                     self.items.append(('u', c, m))

@@ -40,6 +40,14 @@ kappa = (X_tt, n3'); c = u.n = G/h, so n(c) = (G/h)' (C4's version of T also fai
 QS field: psi = z + int F ds - int n3 dt is u- and n-invariant; B = Phi(psi) n / j(t) has div B = 0, [u, B] = 0,
 S_u B = 0, u(|B|) = 0, and |B| = Phi/j varies along the lines when div n != 0.
 
+## Sub-family with an arbitrary function (|nbar| constant)
+If g' = 0 (h, n3 constant) the compatibility condition no longer constrains F: it only requires
+gG'h/b and (GG'/b + b')h constant, i.e. G' = k1 b, b' = k0 - k1 G:  G = R cos(k1 t + phi) + k0/k1,
+b = -R sin(k1 t + phi), theta = k1 t + h int_0^s (k1 g F + k0) ds', and F(s) is ARBITRARY.  Here tau = n3^2 k1 h/g
+(constant, non-zero), div n = k1 cot(k1 t + phi), kappa = (k1/h) N.  Verified by `zfam2.py` (F = 1/2 + s + s^3/3 - s^4,
+not Riccati): Cartesian residuals zero to level 7 at both primes, twist, kappa, div n, S_u non-zero.
+So the counterexamples depend on a function of one variable.
+
 ## Verification (exact, two primes)
 `zfam.py`: solves (1)-(3) and the Riccati equation as exact series (c = (1/3, -2/5, 1), h(0) = 5/4, h'(0) = 1/2,
 G = 1/2 - t/3 + ..., b = 2 + t/7 + ..., F(0) = 1/2), integrates theta and X, inverts the Jacobian of X and checks the
@@ -55,5 +63,7 @@ degree 8 (mod 33554393); at the base point twist, kappa, div n and S_u are non-z
    class (b) is the refinement
    **T'**: twist, curvature, div n != 0 and n without Killing symmetry (e.g. metric-free invariants of rank 2,
    symmetry algebra of the frame (n, nu, [n,nu]) one-dimensional) => u Killing.
-3. Force balance for B = Phi(psi) n/j: J x B = grad p forces B(C) = 0 for C = u.B = Phi G/(h j), i.e. G = const * b;
-   see NOTES (test pending).
+3. Force balance for B = Phi(psi) n/j: J x B = grad p gives B.grad C = -u.(J x B) = 0 for C = u.B = -Phi G/b, i.e.
+   G = const * b.  Impossible in the arbitrary-F sub-family (G/b = -(cos A + k0/(k1 R))/sin A is never constant);
+   in the Riccati family it adds an algebraic constraint to the ODE system (3 ODEs for 2 functions); not pursued
+   further, since the flux surfaces are graphs anyway.

@@ -65,3 +65,10 @@ div n = j'/j, c = u.n = G/h.  Cartesian residuals of |n|^2-1, S_u n, div u, [u,n
 and 8 (p = 33554393); twist, kappa, div n, S_u non-zero at the base point.  B = Phi(psi) n/j(t) is strong QS with
 J.B != 0, |B| non-constant on surfaces; flux surfaces z = U(s) + V(t) + const (graphs, not tori).  n has the Killing
 symmetry d_z: irrelevant for nested tori (counterexample.md, Consequence 2), so the class-(b) statement is T'.
+
+## R5. Arbitrary-function sub-family (exact, zfam2.py) and tangent space at a family point (tangent.py)
+|nbar| const branch: G = R cos(k1 t + phi) + k0/k1, b = -R sin(..), F(s) ARBITRARY: Cartesian residuals zero to level
+7, both primes; tau = n3^2 k1 h/g const != 0, div n = k1 cot(k1 t + phi).  Force balance impossible there (B(C) != 0).
+Tangent space of the jet variety at a Riccati-family point (zjet.py: Cartesian jets via series reversion), dims of
+L-jets extendable to level M (L = -1, 0, 1, ...):  M=7: 3,10,20,31,41,48,54;  M=8: 3,10,20,31,40,44,49;
+M=9: 3,10,20,31,36,36,40,...  (still shrinking with M; M = 10, 11 running -> tangent_zfam.txt).
