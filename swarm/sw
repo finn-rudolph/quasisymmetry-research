@@ -106,7 +106,8 @@ do_run() {
     M8) cores=4-7 ;; M9) cores=12-15 ;; M10) cores=16-19 ;;
     M13) cores=0-3 ;;
     M12) cores=8-11 ;;
-    M11|M14|M15|M16) cores=16-19 ;;
+    M14) cores=4-7 ;;
+    M11|M15|M16) cores=16-19 ;;
     ORCH) cores=16,17 ;;
     *)
       n=0
