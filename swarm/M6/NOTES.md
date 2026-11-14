@@ -1,6 +1,8 @@
 # M6 NOTES (Theorem B without conditions; continues L3)
 
-STATUS (14 Nov, round 1-2): idea for G2 found (curve selection replaces L3's condition (i)); testing its inputs.
+STATUS (14 Nov, round 4): Prop C* (accident jets locally regular, by curve selection; L3 condition (i) replaced by
+conditions on the explicit manifold of symmetric 5-jets) written in theorem.md Sec. 3, with Lemma 1' (no CK), Lemma D and
+Cor. B2' (Sec. 6). Verification runs: tangent.py (two primes), helacc.py (helical, finite pitch) next.
 Nothing new proved and written up yet.
 
 ## Key idea (R1): local regularity at accident jets by the curve selection lemma
@@ -36,3 +38,9 @@ R4 (isotype.py, p = 67108859, 2 random GS families; isotype.txt): |B| constant a
    (b_t = ... = d_t^k b = 0): k = 1 (turning point): rank 163; k = 2, 3: rank 162 with ONE extra kernel vector of
    lowest degree 5 (top block): these points are ACCIDENTS (A contains {b_t = b_tt = 0}), P holds.  So G3's
    'isodynamic-type points' up to order 3 are accident points, not a new class.
+R5 (tangent.py s11, p1): at the accident J0: dim T SymFlat5 = 42 (89 coords, 65 eqs of rank 47); span of the 40
+   axisymmetric directions + scaling u -> lam u = 41; Lambda and Lambda_Q have rank 1 on ALL of T SymFlat5.  The 42nd
+   direction should be the PITCH (screw Killing field (-y,x,c), c -> 0): dhel.py builds exact screw-symmetric
+   equilibria for any pitch c (helical GS: Phi_chichi = -sigma[d_sigma(4 sigma Phi_sigma/|xi|^2) + FF'/|xi|^2 + p'
+   - 2cF/|xi|^4], chi = Z - c phi; sign fixed by the equilibrium asserts: kappa = +2 fails, -2 passes, also at
+   finite c).  p2 run (tangent_s12_p2.txt) includes pitch.

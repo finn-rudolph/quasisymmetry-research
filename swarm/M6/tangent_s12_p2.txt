@@ -1,0 +1,7 @@
+p = 33554393 | accident at t*=18828355: rank Q_4 44 (generic 45); minor degree 1, linear roots 1
+M_6 at J0: rank 162, kernel 6; kernel degrees present: [5, 6]
+dim of projection of ker M_6 on degrees <= 5: 1 (1 = one accident vector mod S_6)
+accident vector: lowest degree 5
+(a) rank of Lambda on T Sym (mod im M0): 1;  rank of Lambda_Q (mod im Q0): 1
+    directions with Lambda != 0: ['R0', 'f0', 'f1', 'f2', 'f3', 'g0', 'g1', 'g2', 'p0', 'p1', 'q0', 'q1', 'beta0']
+(b) coordinates 89, equations 65 of rank 47: dim T SymFlat5 = 42; dim span(T Sym5 directions incl. scaling, pitch) = 42;  Jac.T Sym5 = 0: True

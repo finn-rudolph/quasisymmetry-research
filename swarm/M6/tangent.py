@@ -118,7 +118,33 @@ for key, ij in coords:
     Jac.append(eq_rows(res))
 Jac = np.array(Jac).T
 rJ = rank(Jac)
+# scaling u -> lam u: f -> lam^k f(psi/lam): delta f = k f - psi f_psi with k = 2 (E), 0 (F, b), 1 (C), -1 (w, P)
+psi_s = Ser.var(0, n)
+sc = {}
+for key, kk in (('E', 2), ('F', 0), ('b', 0), ('C', 1), ('w', -1), ('P', -1)):
+    f = base[key]
+    sc[key] = DSer(f.a.copy(), ((f * (kk % P)) - psi_s * f.d(0)).a, n)
+duals.append(('scale', sc))
+from dhel import dhel_seed
+pit, okp = dhel_seed(n, *par, -2)
+assert okp, 'pitch family fails the equilibrium checks'
+duals.append(('pitch', pit))
 T = np.array([coord_vec(d) for _, d in duals]).T
 rT = rank(T)
 print(f'(b) coordinates {len(coords)}, equations {Jac.shape[0]} of rank {rJ}: dim T SymFlat5 = {len(coords) - rJ};'
-      f' dim span(T Sym5 directions) = {rT};  Jac.T Sym5 = 0: {not np.any(Jac.dot(T) % P)}', flush=True)
+      f' dim span(T Sym5 directions incl. scaling, pitch) = {rT};  Jac.T Sym5 = 0: {not np.any(Jac.dot(T) % P)}', flush=True)
+# Lambda on all of T SymFlat5 = ker Jac (only the 3-jet of a direction matters for dM a)
+KJ = nullspace(Jac)
+VV = []
+for kv in KJ:
+    S = {k: DSer.lift(base[k]) for k in ('E', 'F', 'b', 'C', 'P')}
+    ww0 = DSer.lift(w0)
+    for val, (key, ij) in zip(kv, coords):
+        if val:
+            (ww0 if key == 'w0' else S[key]).b[ij] = int(val)
+    S['w'] = ww0 + (S['b'].d(0) + S['P']).integ(1)
+    Mv, M1, _ = dM_of(full_bg(S, n), N)
+    VV.append(M1.dot(a) % P)
+VV = np.array(VV).T
+print(f'(c) on T SymFlat5 (dim {len(KJ)}): rank Lambda (mod im M0) {rank(np.hstack([M0, VV])) - rk0}, '
+      f'rank Lambda_Q (mod im Q0) {rank(np.hstack([Q0, VV])) - rkQ}', flush=True)
