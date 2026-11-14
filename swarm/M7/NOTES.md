@@ -56,6 +56,8 @@ of Phi_{N+1} is K - lag (lag 5, 7, 10 for Phi_3, Phi_4, Phi_5 at the first try).
 - unel.py / unel_solve.py: all frame components of X_1..X_N unknown (Fourier, modes <= M), equations (a)-(e)
   and Phi_{N+1} as grid residuals (oversampled, at most 2 derivatives, NO division by sig': curvature-zero
   conditions implicit). Start from eliminated solutions. planar S_3, M=8: 109 -> 2e-5 in 300 fev (still falling).
+- CONTROL OK: planar S_3 (count +1) converges spectrally in unel: |r| 6.2e-6 (M=8), 1.0e-8 (M=12), last-mode
+  norm 1.6e-3 -> 1.0e-6 (block norm 21): smooth solutions through the curvature zeros are resolved.
 - Running: drive2.sh -> runs/drive2.txt (S_3 controls M=8,12,16; S_4 general/planar M=8,12,16; planar S_5 M=8).
 
 ## Idea (M7): the obstruction is LOCAL in th, so test it at a generic point with exact Taylor series
