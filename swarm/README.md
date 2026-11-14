@@ -125,3 +125,26 @@ general-purpose agent with:
 > `swarm/BULLETIN.md`. Then work in rounds as the protocol says.
 
 At the end the orchestrator merges the `FOUND`, `LEMMA` and `DEAD` lines into `reports/quasisymmetry.tex`.
+
+## Round 2: leads 1 to 5 (from 2026-11-13, 23:30)
+
+After both searches ended (see `reports/quasisymmetry.tex`, Section "Leads from the two searches together",
+`sec:leads2`), the user asked for one agent per lead, numbered as in the orchestrator's list of 13 Nov:
+
+| ID | Lead | Aim |
+|---|---|---|
+| L1 | Make the optimised vacuum fields (precise QA/QH) exact far from symmetry, or measure the floor | construct / measure |
+| L2 | Closed field lines around a regular axis, weakest (triple-product) definition | construct |
+| L3 | Local rigidity at every symmetric seed (A09's factorisation as an identity) | prove |
+| L4 | A vacuum theorem from the surface-free test | prove |
+| L5 | The chart $(p,\,B^2,\,\lvert\nabla p\rvert^2)$, aimed at the open class $\det O_2=0$ | construct or prove |
+
+Everything above applies, with these changes:
+- Directories `swarm/L1` to `swarm/L5`; `swarm/sw` accepts the IDs `L1`..`L5`. `run` gives each lane four cores
+  (L1: 0-3, L2: 4-7, L3: 8-11, L4: 12-15, L5: 16-19, four threads); `SW_VENV=desc` runs `.venv-desc`, which has
+  DESC. Five lanes share 15 GB: keep the default 3 GB, use `SW_MEM_GB=5` or `6` only for one run at a time.
+- `swarm/ORCH/lead1/` holds a script from an earlier, ended session on lead 1. Read it, do not edit it; L1
+  copies what it needs into `swarm/L1/`.
+- The round-1 agents (C1-C8, P1, P2) are finished; their directories are read-only references.
+- Standing user decisions: the zero-parallel-current class ($\mathbf J\cdot\mathbf B=0$) is not pursued; agents
+  that come to an end are not restarted.

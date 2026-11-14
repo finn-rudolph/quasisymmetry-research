@@ -5,20 +5,20 @@
 #   swarm/sw read   <ID>                                   show bulletin lines from other agents since your last read
 #   swarm/sw post   <ID> <TAG> "<one line>"                bulletin line only (no commit)
 #   swarm/sw commit <ID> "<message>"                       commit swarm/<ID>/ only (no bulletin line)
-#   swarm/sw run    <ID> script.py [args] | -c "code"      run the project Python on your 2 cores, 3 GB, 15 min
+#   swarm/sw run    <ID> script.py [args] | -c "code"      run the project Python on your cores (2, or 4 for L1-L5), 3 GB, 15 min
 #   swarm/sw status                                        one line per agent
 #
 # TAG is one of: FOUND CLAIM DEAD LEMMA ASK INFO TOOL
-# Environment for `run`: SW_TIMEOUT=<seconds> (default 900), SW_MEM_GB=<1..6> (default 3).
+# Environment for `run`: SW_TIMEOUT=<seconds> (default 900), SW_MEM_GB=<1..6> (default 3), SW_VENV=desc (use .venv-desc, which has DESC).
 set -u
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT" || exit 1
 BUL=swarm/BULLETIN.md
 STATE=swarm/.state
 LOCK="$ROOT/.git/swarm.lock"
-AGENTS="C1 C2 C3 C4 C5 C6 C7 C8 P1 P2"
+AGENTS="C1 C2 C3 C4 C5 C6 C7 C8 P1 P2 L1 L2 L3 L4 L5"
 TAGS="FOUND CLAIM DEAD LEMMA ASK INFO TOOL"
-TRAILER="Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>"
+TRAILER="Co-Authored-By: ${SW_MODEL:-Claude Opus 5.5} <noreply@anthropic.com>"
 mkdir -p "$STATE"
 
 die() { echo "sw: $*" >&2; exit 2; }
@@ -96,10 +96,19 @@ do_run() {
   local id=$1 n cores avail mem t rc
   shift
   [ $# -ge 1 ] || die "usage: swarm/sw run <ID> script.py [args]   (or: -c 'code')"
-  n=0
-  for a in $AGENTS; do [ "$a" = "$id" ] && break; n=$((n + 1)); done
-  n=$(( (2 * n) % $(nproc) ))
-  cores="$n,$(( (n + 1) % $(nproc) ))"
+  case $id in
+    # second round (leads 1-5): four cores each, 0-19
+    L1) cores=0-3 ;; L2) cores=4-7 ;; L3) cores=8-11 ;; L4) cores=12-15 ;; L5) cores=16-19 ;;
+    ORCH) cores=0,1 ;;
+    *)
+      n=0
+      for a in $AGENTS; do [ "$a" = "$id" ] && break; n=$((n + 1)); done
+      n=$(( (2 * n) % $(nproc) ))
+      cores="$n,$(( (n + 1) % $(nproc) ))" ;;
+  esac
+  case $cores in *-*) nth=4 ;; *) nth=2 ;; esac
+  py="$ROOT/.venv/bin/python"
+  [ "${SW_VENV:-}" = desc ] && py="$ROOT/.venv-desc/bin/python"
   avail=$(awk '/MemAvailable/ {print int($2/1024)}' /proc/meminfo)
   if [ "$avail" -lt 1000 ]; then
     echo "[sw] only ${avail} MB of RAM available on this machine: not starting. Wait a minute and retry, or shrink the job."
@@ -109,10 +118,10 @@ do_run() {
   [ "$mem" -le 6 ] || mem=6
   t=${SW_TIMEOUT:-900}
   ulimit -v $((mem * 1024 * 1024))
-  export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS=2 NUMEXPR_NUM_THREADS=2
+  export OMP_NUM_THREADS=$nth OPENBLAS_NUM_THREADS=$nth MKL_NUM_THREADS=$nth NUMEXPR_NUM_THREADS=$nth
   export JAX_PLATFORMS=cpu PYTHONDONTWRITEBYTECODE=1 MPLBACKEND=Agg
   export PYTHONPATH="$ROOT/src:$ROOT/swarm/$id${PYTHONPATH:+:$PYTHONPATH}"
-  taskset -c "$cores" timeout "$t" "$ROOT/.venv/bin/python" "$@"
+  taskset -c "$cores" timeout "$t" "$py" "$@"
   rc=$?
   [ "$rc" -ne 124 ] || echo "[sw] stopped after ${t}s (prefix the command with SW_TIMEOUT=<seconds> for a longer limit)"
   remind "$id"
