@@ -9,7 +9,9 @@ Verdict so far (numerical, float64, evidence: CLAIM level):
    configurations are NOT at a floor: within 0.2-1.4% field change the breaking drops 20-50x (QA) and ~15x (QH):
    QA rms breaking/line ~1.1-1.6e-6 (s<=.3), 2-3.5e-6 (s<=.5), 1.7-6.8e-6 (s<=.8) vs 1.5-7e-5 at the start;
    validated on independent lines (QA s<=.3: max mode 1.0-1.3e-6 at rho .1-.3). QH lines .2/.35/.5: 3.4e-4/
-   2.9e-4/2.3e-4 -> 1.6e-5/1.4e-5/2.2e-5 after 4 its (dB 0.7%), still falling.
+   2.9e-4/2.3e-4 -> 2.8e-6/7.0e-6/7.7e-6 after 8 its (dB 1.3%, boz_QH_K200_mid.txt), still falling ~2x/it at
+   the end: no floor reached for QH either (not yet validated on independent lines:
+   fl_spectrum.py precise_QH swarm/L1/boz_precise_QH_K200_r0.5_l0.001_mid.npz 0.2,0.3,0.4,0.5 60 1).
 3. Open: floor vs resolution. K=100 vs 200 gave the same value only with strong LM damping (artefact); with weak
    damping K=200 converges at ~1e-6 (s<=.3). scan7.sh (queued after scan6) runs K=100 and K=400 in s<=.3:
    results in boz_QA_K100_in.txt / boz_QA_K400_in.txt (compare the 'it 7' line with K=200: 1.1/1.3/1.6e-6).

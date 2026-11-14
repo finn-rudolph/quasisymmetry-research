@@ -7,3 +7,8 @@ precise_QH K 200 shells [0.2, 0.35, 0.5] transits 30 (T=15360) nhel 1; anchor pt
   lam 1e-03 it 1: rms breaking per line 2.18e-05 1.95e-05 3.29e-05 | dB rms 2.2e-03 | mu 3.7e-05 | 753s
   lam 1e-03 it 2: rms breaking per line 1.69e-05 1.48e-05 2.55e-05 | dB rms 4.1e-03 | mu 1.2e-05 | 999s
   lam 1e-03 it 3: rms breaking per line 1.63e-05 1.37e-05 2.19e-05 | dB rms 6.9e-03 | mu 4.1e-06 | 1246s
+  lam 1e-03 it 4: rms breaking per line 7.64e-06 1.00e-05 1.40e-05 | dB rms 8.1e-03 | mu 5.5e-06 | 1713s
+  lam 1e-03 it 5: rms breaking per line 8.18e-06 9.06e-06 1.25e-05 | dB rms 1.0e-02 | mu 1.8e-06 | 1905s
+  lam 1e-03 it 6: rms breaking per line 6.90e-06 8.10e-06 1.04e-05 | dB rms 1.2e-02 | mu 6.1e-07 | 2097s
+  lam 1e-03 it 7: rms breaking per line 2.84e-06 6.96e-06 7.66e-06 | dB rms 1.3e-02 | mu 2.0e-07 | 2289s
+[sw] 14 min since your last sync: update swarm/L1/NOTES.md, then run  swarm/sw sync L1 <TAG> "..."
