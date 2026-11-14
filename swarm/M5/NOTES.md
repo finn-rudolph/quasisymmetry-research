@@ -1,7 +1,7 @@
 # M5 notes (open item 3: near precise QA / QH, does the Boozer breaking tend to zero?)
 
-Status 11-14 11:05: QA B2 continues to it 80 (bz3_QA_B2.txt); then QH H1 starts by itself (run_qh.sh). run_b3.sh (QA
-continuation after QH) is written but not started.
+Status 11-14 11:45: B2 stalled (it 51-79) at total 2.47e-7; K=400 continuation K4 running (run_k4.sh -> bz3_QA_K4.txt),
+then QH H1 starts by itself (same script).
 
 ## SUMMARY (read first; all numerical, float64, CLAIM level)
 1. ARTEFACT in L1's optimiser (and my first A-series runs): traced lines start at points fixed in space; the
@@ -14,15 +14,17 @@ continuation after QH) is written but not started.
    for K = 100/200/400 modes, though each surface alone is fixable (QS on one surface easy, on a volume needs
    ill-conditioned directions: Garren-Boozer seen numerically). Steps are limited by second-order terms
    |r2| ~ 3 |da|^2; linear model exact below |da| ~ 5e-5.
-3. QA, axis-relative, rho<=.3, K=200, lam=0 (B2): total breaking (6 lines) 2.75e-6 (B1 it1) -> 4.66e-7 (B2 it39),
-   per line 0.86/1.4/1.7/1.7/1.7/3.2e-7 at rho=.05..3; field change dB_in 0.64% -> 0.94%. Per-step contraction
-   0.948 -> 0.963 (it 4..36), then faster again (larger steps accepted, it 37-39). d ln b/d dB = -490 (early),
-   -725 (it 26-36). A fit b = bmin + C q^k over it 4-36 gave bmin 2.6e-7 (q .942) but it 39 is already at
-   4.66e-7 with the rate rising: no floor established; continuing.
-   it 51-54: total 2.5e-7, per line 8.5/6.2/7.1/9.5/8.8e-8/1.7e-7 (rho=.05..3), dB_in 1.02%; d ln b/d dB
-   steepens (-490, -725, -1088 over the last 12 steps: the field change per e-fold shrinks, as for linear
-   convergence to a limit field at dB ~ 1.1%); per-step ratio .963. The innermost line (rho=.05) stalls at
-   ~8e-8 while the others fall.
+3. QA, axis-relative, rho<=.3, K=200, lam=0 (B1/B2, from my A3 field): total breaking (6 lines) 7.9e-6 -> 2.47e-7
+   in ~80 LM steps, field change from the precise-QA vacuum field 0.63% -> 1.05%. Steady linear convergence
+   (~4-6%/step, d ln b/d dB steepening -490 -> -1088) until it 51, then a STALL (it 51-79, per line frozen at
+   6-17e-8, lin floor/breaking 0.67). Field B2_end.npz VALIDATED on 6 independent axis-relative surfaces
+   (rho = .025...275): max mode <= 7e-8, rms <= 1.3e-7 (precise QA: max 3-7e-5, i.e. ~1000x lower).
+4. The K=200 stall is (at least partly) resolution: at the stall point K=400 lowers the linear-model floor from
+   1.66e-7 to 3.2e-8, but the nonlinear steps gain only ~0.4%/step (K4: 2.472e-7 -> 2.380e-7 in 3 steps).
+   The profile at the stall is flat in rho (inner lines not smaller), i.e. NOT the rho^k pattern of a near-axis
+   obstruction. Verdict for QA: no floor established down to ~1e-7 at rho<=.3; neither is geometric decay to 0:
+   progress is limited by ill-conditioning + curvature (second-order terms ~3|da|^2) and by K.
+5. QH: see H1 below (axis-relative lines, from the Neumann QH field).
 
 ## Setup
 - `vac.py`: copy of swarm/L1/vac.py (load() looks in swarm/M5 then swarm/L1; DESC data precise_QA.npz /
@@ -108,12 +110,12 @@ continuation after QH) is written but not started.
   coefficient uniformly; an obstruction shows as a floor of the weighted objective.
 
 ## Next steps
-1. QH H1 (queued): boz3 from the Neumann QH field, rho = .05,.1,.2,.3,.4,.5, 20 transits, nhel 1, MAXSTEP 3e-3;
-   validate with SPEC_AXIS=1 spec2.py between the lines.
-2. QA: continue B2 (start = bz3_precise_QA_K200_B2.npz) for many steps: does exp(-490 dB) continue to 1e-8?
-   Validate (SPEC_AXIS=1 spec2.py, rho = .025..4), radial profile (profile.py).
-3. quadsub.py at the B2 end point: quadratic model in the ill-conditioned subspace (Hessian with r.Q term:
-   local minimum = floor, or negative curvature = descent continues).
-4. Radius dependence with axis-relative lines (rho<=.15 and rho<=.5) and a clean start from the Neumann field.
+1. QH H1 (running after K4, run_k4.sh -> bz3_QH_H1.txt): boz3 from the Neumann QH field, rho = .05,.1,.2,.3,.4,.5,
+   20 transits, nhel 1, MAXSTEP 3e-3; validate with SPEC_AXIS=1 spec2.py (nhel 1) between the lines.
+2. QA beyond the K=200 stall: K=400 (start_K4.npz = B2_end.npz; bz3_QA_K4.txt) gains only ~0.4%/step. Better
+   optimiser needed for the curved, ill-conditioned valley: e.g. quadsub.py (quadratic model with the r.Q
+   Hessian term in the subspace of the residual-carrying singular directions; untested), or homotopy in K.
+3. Sharper obstruction test: weight line i by rho_i^-k (k = 3, 4) (see Interpretation).
+4. Radius dependence with axis-relative lines (rho <= .15, rho <= .5) and a clean start from the Neumann field.
 Commands: QA  SW_MEM_GB=4 swarm/sw run M5 swarm/M5/boz3.py precise_QA swarm/M5/neu_precise_QA_40x26_o0.18.npz START 200
   0.05,0.1,0.15,0.2,0.25,0.3 30 0 0 ITERS TAG   (env BZ_MAXSTEP, BZ_VERBOSE; output bz3_*.txt/.jsonl/.npz)
