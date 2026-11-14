@@ -1,5 +1,31 @@
 # L2 notes: closed toroidal field lines around a regular axis, weak definition (W)
 
+## SUMMARY (11-14 01:30) -- read this first
+Definition met by everything here: (W) only (symmetry-field / triple-product; with closed lines: all lines of a
+surface carry the same |B| profile up to a shift). Not the Boozer form.
+1. Reformulation (proved, sympy-checked): MHS + (W) + closed lines <=> map X(rho,th,z) with d_z|X_th|^2 = 0,
+   d_th g_thz = 0, d_th Jac = 0, d_th d_z g_rho,th = 0, plus the z-mean radial balance (Bianchi identity).
+2. Branches at a regular closed axis (by hand): B0 = |B| on the axis constant -> shift may wind, QS-like near the
+   axis, only constants per order beyond the Boozer form (Garren-Boozer count: overdetermined from order 3);
+   B0 varying -> no winding, lines close after ONE turn (M >= 2 forces a straight axis), curvature ~ dB0/dl
+   (inflection points), and NO symmetric member. Lead 2 = the second branch.
+3. Tower (hand, identities and counts confirmed by code): order-n condition Phi_n on X_1..X_{n-1}, its top
+   harmonic vanishes identically, n-1 function conditions per order; free functions 1/2 per odd/even order;
+   cumulative count 3,3,1,-1,-5 after Phi_2..Phi_6 (general), planar reflection-symmetric axis: 2,2,1,0,-2.
+   Galerkin rank vs nf at random points reproduces these numbers exactly (R4). Plus pointwise conditions at the
+   inflection points (order 2: Z.Z'' = 0, Z = A - iB).
+   => (W)-QS with closed lines around a regular axis is formally overdetermined from order 4 (non-planar axis)
+      or order 5 (planar axis). Heuristic (nonlinear genericity not proved), like Garren-Boozer for QS.
+4. Not achieved: a nonlinear numerical confirmation. Galerkin solves exist but ignore the inflection-point
+   conditions (not smooth approximants); oversampled least squares is truncation-limited at order 1 already;
+   the hidden-identity rank test at Galerkin solutions (hidden_id.py) is spoiled by ill-conditioning there.
+Files: closed_line_near_axis.md (write-up), reform_check.py, first_order_check.py, tower.py, run_tower.py,
+gn_tower.py, rank_random.py (+ rank_random.txt), hidden_id.py (+ hidden_id_nf*.txt), diag_tower.py.
+Next (if resumed): (i) a smooth solver for the tower (frame components, exact ODE solves per order, data =
+axis + B0 profile as unknowns, inflection points handled analytically) to see the order-4 obstruction as a
+resolved floor; (ii) the shell variant (report lead 8: twisted elliptic pinch bent on a toroidal shell; the
+axis-regularity locks of A04/C1 do not apply there).
+
 Status (11-14 00:40): structure + count done and confirmed by rank (R4): overdetermined from order 4/5.
 Oversampled least squares is truncation-limited already at order 1 (fig-8: 2e-4 at nf=8, 5.6e-5 at 12):
 not usable yet. Running instead: nonlinear Galerkin test, general class, N=4+Phi_5, nf=8 (discrete count +1,
@@ -74,6 +100,11 @@ R4. COUNT CONFIRMED (rank_random.py, rank_random.txt): Galerkin Jacobian rank at
     Heuristic conclusion: (W) closed toroidal lines around a regular axis with B0 varying is formally
     overdetermined from order 4 (non-planar axis) / order 5 (planar axis, reflection-symmetric), plus pointwise
     conditions at the inflection points. Not a proof (nonlinear genericity).
+R5. first_order_check.py (sympy): kappa.A_perp = -c_a sigma'/sigma^3 (C1 item 10 confirmed), Jac^(1) = j1,
+    Phi_2 = 2 j1 tau_v - beta^2 q' for the explicit first-order solution.
+R6. hidden_id.py: rank of dPhi_5 on the tangent space of the order<=4 solution set at Galerkin solutions:
+    nf=8: 57 (random nearby point 64); nf=10: 76 (random 77), but J_A at the solution has no clear rank gap
+    (1.6 at nf=10): Galerkin solutions are near-singular (inflection points). Inconclusive.
     CAUTION: pkill -f with the script name kills your own shell; use TaskStop or pgrep+kill.
     Memory: JAX needs SW_MEM_GB=4 and XLA_FLAGS single-thread, jax.clear_caches() between stages.
 

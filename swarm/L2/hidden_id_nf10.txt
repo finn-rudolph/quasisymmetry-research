@@ -1,0 +1,4 @@
+after order-4 solve: |R_A| = 2.22e-12
+solution point: |R_A| = 2.22e-12, rank J_A = 862/947 (gap 1.6e+00), dim T = 85, Phi_5 rows = 80, rank M = 76 (sv around cut: [5.99999028e-02 8.21601044e-03 3.43738950e-12 2.55449738e-12]), |Phi_5| = 4.28e+03
+random nearby point: |R_A| = 1.49e+03, rank J_A = 870/947 (gap 3.3e+05), dim T = 77, Phi_5 rows = 80, rank M = 77 (sv around cut: [0.08655688 0.03662064]), |Phi_5| = 4.34e+03
+RESULT nf=10: rank(dPhi_5 on T) at solution 76, at random point 77

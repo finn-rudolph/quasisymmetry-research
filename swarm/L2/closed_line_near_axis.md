@@ -94,3 +94,11 @@ inflection points (order 2: `Z.Z'' = 0` at each inflection, `Z = A - iB`), so a 
 approximate a smooth solution. Oversampled least squares (all `th`-modes up to `3 nf`) tests smooth solvability,
 but already at order 1 its floor decays slowly with `nf` for the axes tried (figure-8: 2e-4 at nf = 8, 5.6e-5 at
 nf = 12), so a floor at order 4 cannot yet be separated from truncation.
+
+## 6. Status
+First-order formulas checked symbolically (`first_order_check.py`). The count (Sec. 3) is confirmed as a linear
+count (Sec. 4). A nonlinear confirmation (a resolved floor at order 4) was not obtained: Galerkin solutions ignore
+the inflection-point conditions and are near-singular there (`hidden_id.py`: no clear rank gap at nf = 10), and
+oversampled least squares is truncation-limited from order 1. Conclusion: heuristic, at the level of the
+Garren-Boozer argument for QS. A smooth order-by-order solver (frame components, inflection points treated
+analytically) would be the next step.
