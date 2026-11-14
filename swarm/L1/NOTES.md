@@ -38,6 +38,13 @@ Status 11-14 00:05: baseline measured (exact vacuum field of the precise-QA boun
   (300 pts/shell train, 300 fresh), anchor lam*rms(dB/|B|), lam lowered 1e3->1 with warm start.
   QA K=100 rho_max=.5: nu fresh 2.6e-2 -> 1.2e-2 (dB 1.5e-5), 5.3e-3 (6e-5), 2.9e-3 (2.3e-4), 2.4e-3 (dB 8e-4).
   Fresh = train (no overfit), Killing defect constant 0.041. Log: opt2_precise_QA.jsonl.
+- scan1 (`scan1.sh` -> scan1_QA.txt; 300 pts/shell train+fresh; LM capped at 30 nfev per lam, NOT converged):
+  rms nu fresh at the last anchor lam=0.1 (field change dB in brackets):
+    rho_max .5: K=50 4.3e-3 (2.6e-3) | K=100 2.4e-3 (8e-4, lam=1) | K=200 8.1e-4 (5e-3) | K=400 1.7e-3 overfit (train 3.5e-4)
+    K=200: rho_max .3 2.8e-4 (2e-3) | .5 8.1e-4 | .7 3.4e-3 (1.6e-2) | 1.0 2.6e-2 (7e-2; edge shells .07-.18)
+  At fixed dB~1e-3 (rho_max .5): K 50/100/200 -> 4.3e-3/2.4e-3/1.4e-3 (~K^-0.8, no floor yet, not geometric).
+  Killing defect stays .040-.055 throughout: no sliding to symmetry. Overfitting (fresh/train 1.5-5) at K>=400
+  or rho_max>=.7 -> need more points. NEXT: export 1500 pts/shell, rerun with 600/shell, more nfev, lam->0.01.
 
 ## Dead ends
 (none yet)

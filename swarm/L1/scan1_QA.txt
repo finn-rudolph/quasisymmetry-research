@@ -1,0 +1,42 @@
+precise_QA neu_precise_QA_40x26_o0.18.npz K 50 (s_K/s_1 5.3e-02) rho_max 0.5: 1500 train / 1500 fresh; setup 10s
+  start (exact vacuum field of the DESC boundary): rms nu train 2.661e-02 fresh 2.558e-02; Killing defect 4.137e-02
+  lam 1e+03: rms nu train 1.259e-02 fresh 1.273e-02 | by shell 1.5e-02 1.3e-02 1.2e-02 1.1e-02 1.3e-02 | dB rms 1.5e-05 max 3.2e-05 | Killing 4.138e-02 | nfev 20 14s
+  lam 1e+02: rms nu train 6.244e-03 fresh 6.192e-03 | by shell 5.3e-03 4.7e-03 5.1e-03 5.4e-03 9.2e-03 | dB rms 6.3e-05 max 1.7e-04 | Killing 4.136e-02 | nfev 16 14s
+  lam 1e+01: rms nu train 4.598e-03 fresh 4.681e-03 | by shell 3.0e-03 3.2e-03 4.0e-03 4.5e-03 7.4e-03 | dB rms 2.3e-04 max 7.9e-04 | Killing 4.104e-02 | nfev 17 14s
+  lam 1e+00: rms nu train 4.233e-03 fresh 4.353e-03 | by shell 2.7e-03 3.0e-03 3.9e-03 4.2e-03 6.8e-03 | dB rms 1.5e-03 max 3.0e-03 | Killing 4.115e-02 | nfev 17 14s
+  lam 1e-01: rms nu train 4.175e-03 fresh 4.286e-03 | by shell 2.6e-03 3.0e-03 3.8e-03 4.2e-03 6.6e-03 | dB rms 2.6e-03 max 4.1e-03 | Killing 4.098e-02 | nfev 18 15s
+precise_QA neu_precise_QA_40x26_o0.18.npz K 200 (s_K/s_1 2.8e-03) rho_max 0.5: 1500 train / 1500 fresh; setup 14s
+  start (exact vacuum field of the DESC boundary): rms nu train 2.661e-02 fresh 2.558e-02; Killing defect 4.137e-02
+  lam 1e+03: rms nu train 1.173e-02 fresh 1.281e-02 | by shell 1.5e-02 1.3e-02 1.2e-02 1.1e-02 1.3e-02 | dB rms 1.4e-05 max 3.1e-05 | Killing 4.138e-02 | nfev 22 19s
+  lam 1e+02: rms nu train 4.555e-03 fresh 5.606e-03 | by shell 4.3e-03 4.1e-03 3.9e-03 4.9e-03 9.1e-03 | dB rms 6.2e-05 max 1.8e-04 | Killing 4.141e-02 | nfev 22 20s
+  lam 1e+01: rms nu train 1.430e-03 fresh 2.155e-03 | by shell 9.7e-04 1.0e-03 1.3e-03 1.9e-03 4.0e-03 | dB rms 2.4e-04 max 8.9e-04 | Killing 4.121e-02 | nfev 17 21s
+  lam 1e+00: rms nu train 9.131e-04 fresh 1.364e-03 | by shell 7.6e-04 7.2e-04 6.7e-04 1.1e-03 2.6e-03 | dB rms 8.0e-04 max 2.1e-03 | Killing 4.019e-02 | nfev 15 23s
+  lam 1e-01: rms nu train 5.599e-04 fresh 8.123e-04 | by shell 3.2e-04 4.1e-04 4.6e-04 6.7e-04 1.5e-03 | dB rms 5.1e-03 max 8.9e-03 | Killing 4.304e-02 | nfev 27 25s
+precise_QA neu_precise_QA_40x26_o0.18.npz K 400 (s_K/s_1 2.4e-04) rho_max 0.5: 1500 train / 1500 fresh; setup 19s
+  start (exact vacuum field of the DESC boundary): rms nu train 2.661e-02 fresh 2.558e-02; Killing defect 4.137e-02
+  lam 1e+03: rms nu train 1.115e-02 fresh 1.932e-02 | by shell 1.5e-02 1.3e-02 1.4e-02 1.7e-02 3.2e-02 | dB rms 1.4e-05 max 3.2e-05 | Killing 4.138e-02 | nfev 23 26s
+  lam 1e+02: rms nu train 4.016e-03 fresh 1.026e-02 | by shell 4.0e-03 3.5e-03 3.8e-03 6.8e-03 2.1e-02 | dB rms 5.9e-05 max 1.7e-04 | Killing 4.142e-02 | nfev 27 34s
+  lam 1e+01: rms nu train 1.095e-03 fresh 3.813e-03 | by shell 7.6e-04 8.7e-04 1.4e-03 2.7e-03 7.9e-03 | dB rms 2.2e-04 max 9.2e-04 | Killing 4.131e-02 | nfev 21 39s
+  lam 1e+00: rms nu train 6.629e-04 fresh 2.724e-03 | by shell 6.4e-04 5.6e-04 7.7e-04 1.7e-03 5.7e-03 | dB rms 5.8e-04 max 2.0e-03 | Killing 4.049e-02 | nfev 21 45s
+  lam 1e-01: rms nu train 3.478e-04 fresh 1.746e-03 | by shell 2.3e-04 3.1e-04 4.6e-04 9.3e-04 3.7e-03 | dB rms 3.0e-03 max 6.7e-03 | Killing 4.029e-02 | nfev 30 54s
+precise_QA neu_precise_QA_40x26_o0.18.npz K 200 (s_K/s_1 2.8e-03) rho_max 0.3: 900 train / 900 fresh; setup 9s
+  start (exact vacuum field of the DESC boundary): rms nu train 2.962e-02 fresh 2.950e-02; Killing defect 4.031e-02
+  lam 1e+03: rms nu train 1.097e-02 fresh 1.306e-02 | by shell 1.3e-02 1.2e-02 1.4e-02 | dB rms 1.6e-05 max 3.5e-05 | Killing 4.033e-02 | nfev 23 13s
+  lam 1e+02: rms nu train 2.291e-03 fresh 3.405e-03 | by shell 2.3e-03 2.4e-03 4.9e-03 | dB rms 5.8e-05 max 1.3e-04 | Killing 4.039e-02 | nfev 19 14s
+  lam 1e+01: rms nu train 5.014e-04 fresh 9.018e-04 | by shell 4.1e-04 6.4e-04 1.4e-03 | dB rms 1.3e-04 max 4.1e-04 | Killing 4.037e-02 | nfev 18 15s
+  lam 1e+00: rms nu train 3.266e-04 fresh 5.169e-04 | by shell 3.0e-04 3.1e-04 7.9e-04 | dB rms 2.5e-04 max 9.1e-04 | Killing 3.979e-02 | nfev 18 16s
+  lam 1e-01: rms nu train 1.645e-04 fresh 2.798e-04 | by shell 1.2e-04 1.7e-04 4.4e-04 | dB rms 2.0e-03 max 4.9e-03 | Killing 3.830e-02 | nfev 26 17s
+precise_QA neu_precise_QA_40x26_o0.18.npz K 200 (s_K/s_1 2.8e-03) rho_max 0.7: 2100 train / 2100 fresh; setup 18s
+  start (exact vacuum field of the DESC boundary): rms nu train 2.410e-02 fresh 2.674e-02; Killing defect 4.235e-02
+  lam 1e+03: rms nu train 1.424e-02 fresh 1.921e-02 | by shell 1.8e-02 1.6e-02 1.5e-02 1.2e-02 1.0e-02 1.3e-02 3.7e-02 | dB rms 1.2e-05 max 3.1e-05 | Killing 4.236e-02 | nfev 28 25s
+  lam 1e+02: rms nu train 7.614e-03 fresh 1.065e-02 | by shell 6.1e-03 6.3e-03 6.7e-03 6.6e-03 7.0e-03 1.1e-02 2.1e-02 | dB rms 8.5e-05 max 3.1e-04 | Killing 4.234e-02 | nfev 19 26s
+  lam 1e+01: rms nu train 3.719e-03 fresh 6.917e-03 | by shell 2.2e-03 2.4e-03 2.4e-03 2.8e-03 3.4e-03 7.2e-03 1.6e-02 | dB rms 3.9e-04 max 1.5e-03 | Killing 4.195e-02 | nfev 21 29s
+  lam 1e+00: rms nu train 2.748e-03 fresh 4.933e-03 | by shell 1.4e-03 1.5e-03 1.5e-03 1.8e-03 2.1e-03 4.6e-03 1.2e-02 | dB rms 1.6e-03 max 3.2e-03 | Killing 4.101e-02 | nfev 23 31s
+  lam 1e-01: rms nu train 1.967e-03 fresh 3.402e-03 | by shell 6.2e-04 7.4e-04 9.4e-04 1.1e-03 1.4e-03 3.2e-03 8.1e-03 | dB rms 1.6e-02 max 2.4e-02 | Killing 4.468e-02 | nfev 29 35s
+precise_QA neu_precise_QA_40x26_o0.18.npz K 200 (s_K/s_1 2.8e-03) rho_max 1.0: 3000 train / 3000 fresh; setup 26s
+  start (exact vacuum field of the DESC boundary): rms nu train 7.489e-02 fresh 7.832e-02; Killing defect 4.473e-02
+  lam 1e+03: rms nu train 4.989e-02 fresh 7.381e-02 | by shell 2.6e-02 2.3e-02 2.3e-02 2.1e-02 1.9e-02 2.1e-02 3.9e-02 5.8e-02 1.2e-01 1.8e-01 | dB rms 2.6e-05 max 2.1e-04 | Killing 4.472e-02 | nfev 30 37s
+  lam 1e+02: rms nu train 3.901e-02 fresh 6.274e-02 | by shell 1.1e-02 1.1e-02 1.3e-02 1.4e-02 1.5e-02 2.2e-02 2.6e-02 5.0e-02 9.9e-02 1.6e-01 | dB rms 2.3e-04 max 1.3e-03 | Killing 4.454e-02 | nfev 30 45s
+  lam 1e+01: rms nu train 3.205e-02 fresh 5.151e-02 | by shell 1.0e-02 1.2e-02 1.3e-02 1.5e-02 1.6e-02 2.1e-02 2.8e-02 4.4e-02 7.9e-02 1.3e-01 | dB rms 1.6e-03 max 9.2e-03 | Killing 4.259e-02 | nfev 30 53s
+  lam 1e+00: rms nu train 2.266e-02 fresh 3.708e-02 | by shell 5.8e-03 7.8e-03 8.7e-03 1.0e-02 1.0e-02 1.5e-02 2.3e-02 3.2e-02 5.8e-02 9.1e-02 | dB rms 2.0e-02 max 2.9e-02 | Killing 4.802e-02 | nfev 30 60s
+  lam 1e-01: rms nu train 1.585e-02 fresh 2.574e-02 | by shell 3.3e-03 4.0e-03 4.6e-03 5.4e-03 6.4e-03 8.1e-03 1.3e-02 1.6e-02 3.2e-02 7.1e-02 | dB rms 7.1e-02 max 1.0e-01 | Killing 5.529e-02 | nfev 30 68s
