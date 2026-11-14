@@ -265,3 +265,30 @@ under the rescalings R = .5, .3. M8 confirmed the same jet independently in its 
   b1 the same, 1%): CLAIM, local. If it holds globally on the family, non-symmetric quasisymmetric equilibrium jets
   with C != 0 in the chart end at X-degree 11 (formal nonexistence in the chart's regularity class). Not shown: a
   global search of pi_6(Z_10), an exact (mod p) version.
+
+## M11 (Theorem B completed), ended 14 Nov
+
+Rerun here: `gsmu.py` (8 s, p = 67108859): Theta affine in g_2 with root 56229855 = M6's exact accident t*; at the
+root rank A_8 = 471 (random g_2: 472); d Theta / d f_3 != 0 there.
+- Lemma 1 (frozen operator: kernel of L0 = harmonic f-modes plus chi-modes, dimension m + 4; K the complete
+  compatibility of L0): ACCEPTED, redone by hand (K L0 = 0 by substitution; the dimension count closes).
+- Lemma 2 and Proposition 3 (top block: dim ker Q = 5 + [mu = 0] for al != 0 and transverse shear sigma != 0; the
+  extra vector is the plane wave along the curvature direction): ACCEPTED as proofs whose polynomial identities were
+  verified symbolically (sympy, all background coefficients symbolic; N = 2..6 for (i), N = 4, 5, 6 for (ii)). The
+  closed form Theta = |B|^8 kappa^2 (tau + <N, grad_b n>), a polynomial in the 2-jet of the direction field, is
+  cross-checked against M8's A_8 and reproduces both of M6's exact accident values.
+- Proposition 4 ((A3) on symmetric jets): ACCEPTED. Checked: D2 enters Theta only through beta <D2(B,B), B x V>, since
+  D1 V + D2(B,B) = (B.grad)V; Grad-Shafranov fixes the traces of the third-derivative tensor of Psi, leaving the 2-dim
+  space of harmonic cubics h = Re(c zeta^3), and h(v, v, w^) = Re(c zeta_v^2 zeta_w^) is a non-zero functional because
+  v != 0 (grad p != 0) and w^ != 0 (w toroidal would force F = C = 0). So Theta is affine in the free third-order data
+  with non-zero linear part and A cap N is a smooth hypersurface. M6's Monte Carlo step is replaced by a proof;
+  A cap Sym is the graph of a rational function, hence irreducible, and M6's transfer argument is complete.
+- Theorem B' now holds with B_rest = {grad P = 0} u {sigma = 0} u (A \ A*) u G, the first two of codimension 2,
+  A \ A* of codimension >= 2 (proved); Corollary B1' without Monte Carlo: ACCEPTED.
+- Proposition 5 (G reduced to "deep" kernel vectors starting at h-degree <= 2): ACCEPTED as a reduction; the
+  codimension of such events is open.
+- Lemma LR (local regularity from limits of the top block's Schur complement along curves; contains Prop. C*):
+  ACCEPTED (the Smith-form step gives d in Im_inf, and (R3) with (R1) closes the induction as in Prop. C*).
+- grad P = 0 and sigma = 0: curve-independence of the limit image seen on every tested curve (lines, quadratic,
+  tangent, random curves in the full 2-jet space; exact, two primes): CLAIM, not proved. If it holds, P holds on a
+  neighbourhood of such direction-field jets (outside closure(Z_2)) and hypothesis (b) of B2' follows.
