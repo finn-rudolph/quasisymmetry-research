@@ -56,3 +56,16 @@ degree d has level sum d+3, so stage L (top level L) is affine in the levels > L
   Level 10 (28 conditions) at b3_L9: rank 27 on T Z_9 (33), gauge-fixed (28 dims): singular values decay smoothly
   to 1e-9 (no clean rank): b3_L9 sits near a degenerate set (its stage-10 path went to the symmetric locus).
 - Calibration needed: nexttest at an EXACTLY symmetric jet (axisymmetric seed) must give c = 0.
+
+## R5 (numerical; calib1.py, rank10.py, cgn.py; logs runs/cgn_*.txt)
+- Calibration (calib1.py): at EXACT axisymmetric (stages 8, 9) and translation-invariant (stage 9) seeds the next-stage
+  conditions vanish (|c| ~ 1e-15) and their differential along T Z_L has rank 12-13 (vs 21/28 at non-symmetric jets).
+- Correct tangent cut: J_9 at non-symmetric jets is ill-conditioned but regular: rank 561 (= #eq - C(9,3)), smallest
+  kept singular value 5e-11, then 1.6e-15 => dim T Z_9 = 33 (the 1e-9 cut used before was too coarse).
+- STRUCTURAL RANK DEFECT AT LEVEL 10: at every non-symmetric stage-9 jet tested (b3_L9, d22_L9, 7 random-walk
+  samples near d22) the 28 level-10 genuine conditions have rank 27 along T Z_9 (33-dim; clean gaps 8.6e-10|1.5e-15,
+  5.8e-7|2.3e-14), also on the gauge-fixed 28-dim slice. The 14-dim level-9 symbol kernel enters them with rank 9
+  only (5 directions unseen until level 11). Levels 8 and 9 have full rank (15, 21). So c: Z_9 -> R^28 has a
+  27-dim image locally: c = 0 is 28 equations on 27 effective unknowns (cf. M10's o = Phi(lambda), R^3 -> R^4).
+- d22 (sigma = |S_u(0)|/|grad u(0)| = 0.95, strongly non-symmetric, non-degenerate): stage-10 homotopy fails at
+  t = 0.003. Constrained LM on the gauge-fixed Z_9 (cgn.py, |c| relative to the level-10 inhomogeneity) running.

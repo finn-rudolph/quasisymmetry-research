@@ -10,7 +10,15 @@ from vj import Stage
 from cont import embed, scales, gauge_generators, newton, strain_norms, cosines, balance
 
 
-def cond_and_D(S, Sn, X, rgap=1e-9):
+def gnorm(S, X):
+    """gauge normalisation for the two scalings: |B(0)| = 1 (chi -> chi/b, u -> u b), then |X_2| = 1"""
+    chi, u = S.fields(X)
+    b = np.linalg.norm([S.R.d(chi, k)[0] for k in range(3)])
+    X = S.pack(chi / b, [c * b for c in u])
+    return balance(S, X)
+
+
+def cond_and_D(S, Sn, X, rgap=1e-13):
     Xn = embed(S, X, Sn)
     F = Sn.residual(Xn); J = Sn.jacobian(Xn)
     cs, rs = scales(Sn)
@@ -19,29 +27,51 @@ def cond_and_D(S, Sn, X, rgap=1e-9):
     top_r = Sn.rowlev == S.L + 1; top_c = Sn.collev == S.L + 1
     U, s, Vt = np.linalg.svd(Js[np.ix_(top_r, top_c)])
     Q = U[:, int((s > 1e-12 * s[0]).sum()):]
-    c = Q.T @ Fs[top_r]
+    c = Q.T @ Fs[top_r] / np.linalg.norm(Fs[top_r])
     JL = Js[np.ix_(~top_r, ~top_c)]
     _, sL, VtL = np.linalg.svd(JL)
     T = VtL[int((sL > rgap * sL[0]).sum()):].T
     Gg = gauge_generators(S, X) / cs[~top_c][:, None]
-    Gq, _ = np.linalg.qr(Gg)
+    Gp = T @ (T.T @ Gg)                                   # gauge generators projected onto T Z_L
+    Gq, _ = np.linalg.qr(Gp)
     Tf = T - Gq @ (Gq.T @ T)
     uf, sf, _ = np.linalg.svd(Tf, full_matrices=False)
-    Tfix = uf[:, sf > 1e-8 * sf[0]]
-    D = Q.T @ Js[np.ix_(top_r, ~top_c)] @ Tfix
+    Tfix = uf[:, :T.shape[1] - Gg.shape[1]]
+    D = Q.T @ Js[np.ix_(top_r, ~top_c)] @ Tfix / np.linalg.norm(Fs[top_r])
     return c, D, Tfix, cs[~top_c]
 
 
-def run(X, L, its, tag, log=print):
+def sigma(S, X):
+    """|S_u(0)| / |grad u(0)|: 0 iff grad u(0) is antisymmetric (Killing at first order); gauge invariant"""
+    chi, u = S.fields(X)
+    R = S.R
+    G = np.array([[R.d(u[i], j)[0] for j in range(3)] for i in range(3)])
+    return np.linalg.norm(G + G.T) / 2 / np.linalg.norm(G)
+
+
+def with_sigma(S, X, c, D, Tfix, csl, sig0, w):
+    """append the row w (sigma - sig0) and its gradient along Tfix (finite differences)"""
+    if sig0 is None:
+        return c, D
+    s0 = sigma(S, X)
+    h = 1e-7
+    g = np.array([(sigma(S, X + h * csl * Tfix[:, k]) - sigma(S, X - h * csl * Tfix[:, k])) / (2 * h)
+                  for k in range(Tfix.shape[1])])
+    return np.concatenate([c, [w * (s0 - sig0)]]), np.vstack([D, w * g[None, :]])
+
+
+def run(X, L, its, tag, log=print, sig0=None, w=10.0):
     S, Sn = Stage(L), Stage(L + 1)
     mu = 1e-2
     t0 = time.time()
+    X = gnorm(S, X)
     c, D, Tfix, csl = cond_and_D(S, Sn, X)
+    c, D = with_sigma(S, X, c, D, Tfix, csl, sig0, w)
     for it in range(its):
         sD = np.linalg.svd(D, compute_uv=False)
         sn = strain_norms(S, X)
         cc = cosines(S, X)
-        log(f"[{tag}] it {it}: |c| {np.linalg.norm(c):.4e}  strain d0..2 {sn[0]:.2e} {sn[1]:.2e} {sn[2]:.2e}  "
+        log(f"[{tag}] it {it}: |c|rel {np.linalg.norm(c[:len(c) - (sig0 is not None)]):.4e} sigma {sigma(S, X):.4f}  strain d0..2 {sn[0]:.2e} {sn[1]:.2e} {sn[2]:.2e}  "
             f"cos {cc[0]:+.2f} sin {cc[1]:.2f} {cc[2]:.2f}  D sv {sD[0]:.1e}..{sD[-3]:.1e},{sD[-2]:.1e},{sD[-1]:.1e}"
             f"  mu {mu:.0e} [{time.time() - t0:.0f}s]")
         Ud, sd, Vtd = np.linalg.svd(D, full_matrices=False)
@@ -54,6 +84,7 @@ def run(X, L, its, tag, log=print):
             if not ok:
                 continue
             c2, D2, T2, _ = cond_and_D(S, Sn, Y)
+            c2, D2 = with_sigma(S, Y, c2, D2, T2, csl, sig0, w)
             n2 = np.linalg.norm(c2)
             if best is None or n2 < best[0]:
                 best = (n2, Y, c2, D2, T2, m)
@@ -63,6 +94,9 @@ def run(X, L, its, tag, log=print):
                 log(f"[{tag}] stalled"); break
             continue
         _, X, c, D, Tfix, mu = best
+        X = gnorm(S, X)
+        c, D, Tfix, _ = cond_and_D(S, Sn, X)
+        c, D = with_sigma(S, X, c, D, Tfix, csl, sig0, w)
         mu = max(mu / 3, 1e-8)
         np.save(f"swarm/M16/runs/{tag}_cgn_L{L}.npy", X)
     return X
@@ -71,5 +105,6 @@ def run(X, L, its, tag, log=print):
 if __name__ == "__main__":
     f, L, its = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
     tag = sys.argv[4] if len(sys.argv) > 4 else "g"
-    X = balance(Stage(L), np.load(f))
-    run(X, L, its, tag, log=lambda s: print(s, flush=True))
+    sig0 = float(sys.argv[5]) if len(sys.argv) > 5 else None
+    X = gnorm(Stage(L), np.load(f))
+    run(X, L, its, tag, log=lambda s: print(s, flush=True), sig0=sig0)
