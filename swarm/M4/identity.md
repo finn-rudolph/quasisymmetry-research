@@ -122,8 +122,8 @@ What a torus gives. With H = 2p' + b_psi: kappa/C = -b_t^2 [ b (H/b_t)_t + p' ] 
 at a non-degenerate turning point, so kappa = 0 on a whole torus means K := H/b_t is smooth with K_t = -p'/b.
 Integrating over one period needs the GLUING of the coordinates: x(psi, p + gamma(psi)) = x(psi, p) for
 gamma = (s1, t1) gives x_psi(p + gamma) = x_psi(p) - s1' u - t1' B, so alpha, beta, W and b_psi are only
-QUASI-periodic: b_psi(p + gamma) = b_psi(p) - t1'(psi) b_t. Hence K(t + t1) - K(t) = -t1'(psi), and kappa = 0 on the
-torus is equivalent to the single scalar condition
+QUASI-periodic: b_psi(p + gamma) = b_psi(p) - t1'(psi) b_t. Hence K(t + t1) - K(t) = -t1'(psi), and around the
+t-cycle K_t = -p'/b is consistent only under the single scalar condition
 
     t1'(psi) = p'(psi) \oint_0^{t1} dt/b        (with V' = T t1:  V'' = p' V' <B^-2>),
 
