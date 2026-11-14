@@ -9,7 +9,10 @@ STATUS (14 Nov, ~12:05; restarted once by the orchestrator, nothing lost):
    So the chart system forces Z from X-degree 9 on (Theorem A's identity d_s Phi = L v becomes enforced there):
    generic (R) jets die at X-degree 9, not 11; M2's degree-9/10 family is class (b) at the base point, and M2's
    heuristic end at 11 is an end of class-(b) jets on that branch. The referee's correction of M2 needs revising.
-Next: write this up (result.md), post; then attack the degree-11 question for class (b) (see Next steps).
+3. Structural (R3, R4): stage N enforces M_{N-3} v = 0 exactly; P1's tower at the stage-10 jet = seed A's through
+   M_5, then one extra kernel vector (= v) at M_6, M_7.
+Running: f11_multistart.py (6 starts on Z_10, free slice, rho = .3, LM at stage 11) -> runs/f11_ms_rho0.3_s1.txt.
+Queued: branch.py on L5's other N=4 starts (sol_N4_gs_c0.7_s1/s2_es1.0) -> independent branches to N = 10, then stage 11.
 
 ## Method (files)
 - `m9lib.py`: `Alg` (dense float series in 3 variables, PAlg monomial order), `convert(Sc, y, nt)`:
@@ -42,6 +45,18 @@ R2 (M2's jets are in Z from X-degree 9). Base point C0 = .7, E0 = .51, E_s(0) = 
   Phi = 0 to the degree that M_6 v = d_s Phi needs (2nd-order rows to degree 4, Raychaudhuri to 5) from N = 9 on.
   Consequence: every chart jet of X-degree >= 9 with d_s(E,F)(0) != 0 is in Z (a non-symmetric solution's jets are in
   Z, by Theorem A's own identity); "R-jets" exist only as truncations of degree <= 8.
+
+R3 (structural). struct_check.py: 3 random points of Z_9 (low jet moved 0.05, full jet 0.4-0.6, re-solved to 2e-11):
+  rank M_6 = 162, |M_6 v|/(|M||v|) 5e-17 .. 1e-16, at every point. Stage N of the chart enforces exactly M_{N-3} v = 0:
+  stage 10: M_7 v = 0 (1.7e-17), M_8 v fails only in its top Raychaudhuri rows (1.4e3); stage 9: M_7 v fails there (5.8e2).
+R4 (P1's kernel tower at the stage-10 jet, tower.py, nt = 10, R = .3): M_3..M_5 exactly as at seed A (ranks 27, 58, 105;
+  ker projections [2,6,8,13], [2,6,7,7,12], [2,2,2,2,2,7]: the 2-dim v0-family); M_6: rank 162, ker 6, projection 1 at
+  every K < 6 (= v); M_7: rank 234, ker 6, projection 1 (= v); M_8: rank 325, ker 5 = g_8 (v not yet extended: the
+  top coefficients are free at stage 10).  Symmetric control sym_N9: M_6, M_7 rank 163, 235 (as seed A).
+  Reading: class (b) at x0 = O_2 singular (rank M_6 = 162) with v in its kernel; each further level K needs v to extend
+  to ker M_K (rank M_K = cols - 6), which the chart's stage K + 3 enforces; at stage 10 the 6 -> 7 extension holds.
+  Rank increments at the Z-jet: 5->6: +57 = 51 + 6 (seed A: 51 + 7), 6->7: +72 = 67 + 5, 7->8: +91 = 85 + 6 (all of
+  ker M_7 obstructed at the unadjusted jet: v's extension to level 8 is at least one scalar condition on the jet).
 
 ## Dead ends
 (none yet)
