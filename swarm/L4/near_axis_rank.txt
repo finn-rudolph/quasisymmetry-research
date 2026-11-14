@@ -1,0 +1,18 @@
+delta=1/30 h0=1 eps=1/10: seed ok
+  C=26843545 D=0 JB=-26843545 b_t=0 b_tt=-4280739
+  N=6: rank 163/168 kernel 5; proj K=0..N [0, 0, 0, 0, 0, 0, 5]
+delta=1/30 h0=1 eps=1/1000: seed ok
+  C=26843545 D=0 JB=-26843545 b_t=0 b_tt=-32292311
+  N=6: rank 163/168 kernel 5; proj K=0..N [0, 0, 0, 0, 0, 0, 5]
+delta=1/30 h0=1 eps=1/100000: seed ok
+  C=26843545 D=0 JB=-26843545 b_t=0 b_tt=-19698624
+  N=6: rank 163/168 kernel 5; proj K=0..N [0, 0, 0, 0, 0, 0, 5]
+delta=1/30 h0=-1 eps=1/10: seed ok
+  C=26843545 D=0 JB=-26843545 b_t=0 b_tt=-18926199
+  N=6: rank 163/168 kernel 5; proj K=0..N [0, 0, 0, 0, 0, 0, 5]
+delta=1/30 h0=-1 eps=1/1000: seed ok
+  C=26843545 D=0 JB=-26843545 b_t=0 b_tt=28888143
+  N=6: rank 163/168 kernel 5; proj K=0..N [0, 0, 0, 0, 0, 0, 5]
+delta=1/30 h0=-1 eps=1/100000: seed ok
+  C=26843545 D=0 JB=-26843545 b_t=0 b_tt=-30641213
+  N=6: rank 163/168 kernel 5; proj K=0..N [0, 0, 0, 0, 0, 0, 5]

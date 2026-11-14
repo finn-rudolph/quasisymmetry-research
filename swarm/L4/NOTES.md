@@ -1,6 +1,6 @@
 # L4 NOTES (lead 4: a vacuum theorem from the surface-free test)
 
-Status: round 7. Results 1-7 done (see vacuum_theorem.md). Jet search inconclusive (solver-limited, calibrated). Open: class (b) for vacuum; route in Next steps item 2.
+Status: FINAL (L4 returning, context). Results 1-7 in vacuum_theorem.md. Jet search inconclusive (solver-limited, calibrated). Open: class (b) for vacuum; route in Next steps item 2.
 
 ## Results
 1. **Lemma 1** (proved, exact check) `lemma1_test_structure.md`, `check_identity.py`:
@@ -81,6 +81,9 @@ Status: round 7. Results 1-7 done (see vacuum_theorem.md). Jet search inconclusi
    (which exist for every axis, Garren-Boozer), then every weakly QS vacuum field with a regular closed axis and
    generic low-order data has jets in R near the axis => symmetric (V2) => impossible (Lemma 3). Needs: adapted
    jets from a near-axis expansion (P2's code, swarm/P2), rank over F_p[[r]] truncated. Not started.
+   Supporting check (`near_axis_rank.py/.txt`, exact mod p): helical vacuum jets at base points approaching a
+   critical line of the helical flux (d_r psi = eps = 1e-1, 1e-3, 1e-5; both signs of h0, one of them an
+   O-point = magnetic axis): rank M_6 = 163 throughout. So nearness to an axis does not by itself put jets in Z.
 3. Jet search far from seeds: numerically treacherous (see item 6); if retried, bound the high-degree
    coefficients (Tikhonov rows on the top 3 degrees) and promote survivors (INIT=... jetsearch2.py).
 4. Referee wanted for V2 steps 1-4 (L3 stopped before answering the ASK).

@@ -104,3 +104,17 @@ Euclidean-symmetric (V2), contradicting Lemma 3. $\square$
 
 Note the contrast with $\nabla p\ne0$: there axisymmetric tokamak equilibria exist, so Theorem A gives "symmetric
 or class (b)"; for vacuum the symmetric alternative is empty, so the statement is "class (b) or nothing".
+
+## Evidence for the remaining step (class (b) near a closed axis)
+P1's rank at helical vacuum jets approaching a critical line of the helical flux ($\partial_r\psi=\varepsilon=10^{-1},10^{-3},10^{-5}$,
+O- and X-type): rank $M_6=163$ throughout (`near_axis_rank.py`, `.txt`, exact mod p). Nearness to an axis does not by
+itself force $Z$. Route to close V3 (not done): expand $\operatorname{rank}M_6(J(r))$ at distance $r$ from a closed axis
+in near-axis data; a non-zero leading minor in data of order $\le2$ (which exist for any axis) would make every
+weakly QS vacuum field with a regular closed axis symmetric near the axis, contradicting Lemma 3.
+Nonlinear Cartesian jet search (brief step 3): solver-limited at $N=13$ even next to exact solutions; no conclusion
+(`jetsearch2.py`, `jetsearch2_N13*.txt`).
+
+## Files
+`lemma1_test_structure.md`, `check_identity.py` (V0); `modp.py`, `mode2d.py`, `special_lambda.py/.txt`,
+`count3d.py/.txt` (V1); `vac_theoremA.py`, `vac_seeds_rational.py/.txt`, `vac_seeds_helical.py/.txt` (V2);
+`lemma2_class_a_axis.md` (Lemma 2); this file (Lemma 3, V3); `near_axis_rank.py/.txt`; `jetsearch*.py/.txt`.
