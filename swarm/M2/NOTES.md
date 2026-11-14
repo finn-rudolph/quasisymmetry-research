@@ -117,6 +117,11 @@ R15 (degree 11, LM floor, s-gauge fixed slice; lm_floor.py, lmf_f11.txt): identi
   150 steps, lmf_f11free.txt): 3.3e-2 -> 1.21e-2, decrease slowing to ~0.04%/step, |grad| falling, low jet moved
   0.8 (bounded): levelling off at ~1.1-1.2e-2, i.e. a positive local minimum near this branch (numerical).
 
+R16 (free slice at the degree-10 solution, newcond2.py ... free startfixed noid): the 46 degree-10 conditions on the
+  6-jet are independent (gap 3.9e-7 | 2.5e-11), so with C0 and |u0| free pi_6(Z_10) is an 8-manifold there; the 22
+  new degree-11 conditions have a differential of full rank 8 on it (sv 3.7e-3 .. 5.1e-5), residual 0.033:
+  overdetermined by 14.
+
 ## Dead ends
 - e-chart N=9 homotopy from pol_e8_N8 (L5 slice): tau -> 0.998 with |w| growing ~ (1-tau)^-0.2 (6e3); stopped
   (path seems to end at infinity; not evidence of nonexistence, other starts/slices open).

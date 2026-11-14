@@ -11,6 +11,8 @@ sfix, free = 'sfix' in sys.argv, 'free' in sys.argv
 es = next((float(a[3:]) for a in sys.argv if a.startswith('es=')), None)
 So = make_chart(N0, gauge=g, free=free, sfix=sfix, es=es)
 z = np.load(f)
+if 'startfixed' in sys.argv:      # start file in the fixed-slice layout
+    z = transfer(make_chart(N0, gauge=g, free=False, sfix=sfix, es=es), z, So)
 noid = "noid" in sys.argv
 c0 = stage_conditions(So, z, K0, noid=noid)
 S1 = make_chart(N1, gauge=g, free=free, sfix=sfix, es=es)

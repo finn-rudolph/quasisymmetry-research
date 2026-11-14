@@ -72,7 +72,8 @@ Checks at actual solutions (s-gauge): the conditions are independent wherever ev
 degree 10: 46 conditions on the 6-jet, gap 3.1e-7 | 1.3e-11, so pi_6(Z_10) is a 6-manifold there, as counted).
 At the degree-10 solution the degree-11 conditions number 68 (rank of M lower there), i.e. 22 new ones on the
 6-dimensional T pi_6(Z_10); their differential there has full rank 6 (singular values 1.9e-3 .. 8.9e-5) and their
-residual is 0.033. Levenberg-Marquardt on the identity-free degree-11 system from there (exact Jacobian, C0 and |u0|
+residual is 0.033 (with C0 and |u0| free: an 8-manifold, differential of full rank 8, same residual).
+Levenberg-Marquardt on the identity-free degree-11 system from there (exact Jacobian, C0 and |u0|
 free, 150 steps, `lm_floor.py`) lowers the residual only to 1.2e-2 and levels off with a bounded change of the low
 jet (0.8): a positive local minimum on this branch. Calibration on the symmetric locus (`symcal.py`, jets with d_s G_ij = 0, degree 9): there the
 degree-9, 10, 11 conditions (35, 51, 74) vanish (1e-12) with differentials ~1e-12 (fully degenerate), as they must
