@@ -189,7 +189,7 @@ five lanes running, every core block 0-3 .. 16-19 is in use; the orchestrator's 
 | M9 | Class (b) in the chart: are M2's non-symmetric jets in R or in Z? Then jets constrained to Z and extended past X-degree 11 | construct or prove | now (cores 12-15), ended |
 | M10 | Near-axis expansion about a closed axis: zeros of o at fourth order with bounded data, a fifth-order seed, the vacuum case (what survives of vacuum class (b) by M1) | compute, prove | now (cores 16-19), ended |
 | M11 | Theorem B completed: (A3) as an identity, local regularity at grad P = 0, weak G1 (continues M6) | prove | after M10 (cores 16-19), ended |
-| M12 | Class (c), all lines closed with C or D varying: the structural rank bound of P1 R24 ("Theorem C") | prove | after M7 (cores 8-11) |
+| M12 | Class (c), all lines closed with C or D varying: the structural rank bound of P1 R24 ("Theorem C") | prove | after M7 (cores 8-11), ended |
 | M13 | The QA / QH floor against the radius: Garren-Boozer scaling rho_max^k or a basin feature (continues M5) | measure | after M5 (cores 0-3) |
 | M14 | C4's Conjecture T: strong quasisymmetry with twist, curvature and div n all non-zero is Killing (without force balance); by M8, class (b) is this system plus force balance | prove | after M8 (cores 4-7) |
 | M15 | Class (b) at chart stage 11: global search of the 6-8-dim family pi_6(Z_10) for stage-11 solutions, exact (mod p) forcing and obstruction (continues M2, M9) | prove / construct | after M9 (cores 12-15) |
@@ -209,3 +209,4 @@ until `swarm/X<n>/result.md` exists; `touch swarm/.state/X<n>.stop` pauses it af
 
 | ID | Topic | Aim | Start |
 |---|---|---|---|
+| X1 | Closed lines (W) around a regular axis, B0 varying: M7's local decision at Taylor degree ~63 in exact / 60-digit arithmetic (was queued as M17); M7's M = 12 runs ended undecided (still falling) | prove / compute | after M12 (cores 8-11) |
