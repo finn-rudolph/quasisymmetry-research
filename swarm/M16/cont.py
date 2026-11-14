@@ -207,3 +207,62 @@ def cosines(S, X):
     c2 = np.linalg.norm(np.cross(gF, gG)) / (np.linalg.norm(gF) * np.linalg.norm(gG))
     c3 = np.linalg.norm(np.cross(u0, b0)) / (np.linalg.norm(u0) * np.linalg.norm(b0))
     return c1, c2, c3
+
+
+def track(S, X0, tol=1e-10, h0=0.05, hmin=1e-7, hmax=0.25, maxit=5, verbose=False, rcut=1e-11, F0=None):
+    """predictor-corrector for H(X,t) = F(X) - (1-t) F0: tangent Xdot = -J^+ F0 (min-norm, apolar metric),
+    Newton corrector; returns X, ok, t, nsteps"""
+    if F0 is None:
+        F0 = S.residual(X0)
+    X, t, h = X0.copy(), 0.0, h0
+    tolabs = tol * max(1.0, np.linalg.norm(F0))
+    nsteps = 0
+    while t < 1.0:
+        Xdot, _ = svd_solve(S.jacobian(X), F0, rcut, S)
+        tn = min(1.0, t + h)
+        Y = X + (tn - t) * Xdot
+        ok, hist = False, []
+        for it in range(maxit):
+            H = S.residual(Y) - (1 - tn) * F0
+            nH = np.linalg.norm(H)
+            hist.append(nH)
+            if nH < tolabs:
+                ok = True
+                break
+            if it >= 1 and nH > 0.3 * hist[-2]:
+                break
+            dY, s = svd_solve(S.jacobian(Y), H, rcut, S)
+            Y = Y + dY
+        if ok:
+            X, t = Y, tn
+            nsteps += 1
+            h = min(hmax, h * (2.0 if len(hist) <= 3 else 1.0))
+        else:
+            h /= 3
+            if h < hmin:
+                if verbose:
+                    print(f"    track stalled at t = {t:.6f} |H| {[f'{v:.1e}' for v in hist]}", flush=True)
+                return X, False, t, nsteps
+    return X, True, 1.0, nsteps
+
+
+def gauge_generators(S, X):
+    """5 infinitesimal gauge motions at X (columns, unscaled coordinates): x-scaling, chi-scaling (u -> u/mu),
+    rotations about e_x, e_y, e_z (delta f = -(Om x).grad f, delta u = Om u - (Om x).grad u)"""
+    R = S.R
+    chi, u = S.fields(X)
+    G = [X * (S.collev - 1.0)]
+    G.append(S.pack(chi, [-c for c in u]))
+    xs = [R.zero() for _ in range(3)]
+    for k in range(3):
+        xs[k][R.idx[tuple(1 if j == k else 0 for j in range(3))]] = 1.0
+    for a in range(3):
+        Om = np.zeros((3, 3))
+        b, c = (a + 1) % 3, (a + 2) % 3
+        Om[c, b], Om[b, c] = 1.0, -1.0                      # Om v = e_a x v
+        Omx = [sum(Om[i, j] * xs[j] for j in range(3)) for i in range(3)]
+        adv = lambda f: sum(R.mul(Omx[i], R.d(f, i)) for i in range(3))
+        dchi = -adv(chi)
+        du = [sum(Om[i, j] * u[j] for j in range(3)) - adv(u[i]) for i in range(3)]
+        G.append(S.pack(dchi, du))
+    return np.array(G).T

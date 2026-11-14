@@ -45,3 +45,14 @@ degree d has level sum d+3, so stage L (top level L) is affine in the levels > L
   the kernel projections are the symmetric pattern 2d+6 ([5,10,12,14,16,18,20,22,29,44], as at the axisymmetric
   seed). Seeds 0, 1, 2: stage 9 stalled (tolerance/conditioning, or path through G0 = 0). -> apolar row/column
   scaling (sqrt(alpha!/d!)) added to the Newton steps; tolerance 1e-10 in the homotopy; run3.py (12 seeds) running.
+
+## R4 (numerical; run3.py with predictor-corrector track(), nexttest.py, logs runs/run3_c.txt, run3_d.txt)
+- Paths: d20, d21 (and c14): non-symmetric through stage 8, then the stage-9 homotopy ENDS ON THE SYMMETRIC LOCUS
+  (S_u = 0 to degree 5 at 1e-15, kernel projections 2d+6); b3: non-symmetric at 9, symmetric at 10. No path has
+  produced a non-symmetric stage-10 solution so far. Note dims: symmetric 8-jets ~17 mod gauge vs non-symmetric
+  W_8 = 14 mod gauge (count); at stage 10 symmetric ~19 vs non-symmetric 0: the symmetric component dominates.
+- nexttest.py (M9's test): level-8 conditions (15) on T Z_7 and level-9 conditions (21) on T Z_8 have FULL rank at
+  non-symmetric jets (b3_L7, b3_L8, c14_L8; clean gaps), residual in range: the generic count holds through stage 9.
+  Level 10 (28 conditions) at b3_L9: rank 27 on T Z_9 (33), gauge-fixed (28 dims): singular values decay smoothly
+  to 1e-9 (no clean rank): b3_L9 sits near a degenerate set (its stage-10 path went to the symmetric locus).
+- Calibration needed: nexttest at an EXACTLY symmetric jet (axisymmetric seed) must give c = 0.

@@ -5,7 +5,7 @@ usage: run3.py seed0 nseeds L0 Lmax [rho] [tag]"""
 import sys, time
 import numpy as np
 from vj import Stage
-from cont import newton, embed, fill_top, homotopy, analyse, strain_norms, balance, cosines
+from cont import newton, embed, fill_top, track, analyse, strain_norms, balance, cosines
 
 s0, ns, L0, Lmax = (int(a) for a in sys.argv[1:5])
 rho = float(sys.argv[5]) if len(sys.argv) > 5 else 0.7
@@ -33,7 +33,7 @@ for seed in range(s0, s0 + ns):
     for L in range(L0 + 1, Lmax + 1):
         Sn = stages[L]
         Xn = fill_top(Sn, embed(S, X, Sn))
-        Xn, ok, t = homotopy(Sn, Xn, h0=0.02, verbose=False)
+        Xn, ok, t, nst = track(Sn, Xn, h0=0.05, tol=3e-10)
         Xn, ok2, hist = newton(Sn, Xn, maxit=12)
         if not (ok and ok2):
             line.append(f"L{L}: FAIL t={t:.3f} |F|={hist[-1]:.1e}")
