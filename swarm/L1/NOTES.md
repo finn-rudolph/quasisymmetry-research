@@ -1,6 +1,19 @@
 # L1 notes (lead 1: optimised vacuum fields far from symmetry; exact, or measure the floor)
 
-Status 11-14 01:00: nu-optimisation done for QA (floor-like in K) BUT nu is nearly blind to near-resonant breaking (local_weak_qs.md): nu-optimised fields have WORSE Boozer breaking. Next: optimise the Boozer breaking on traced lines directly (boz_opt.py, tangent-linear tracing), then QH.
+Status 11-14 01:45 (SUMMARY, read this first)
+Verdict so far (numerical, float64, evidence: CLAIM level):
+1. The surface-free test nu is the wrong objective/proxy for a floor: local weak QS has functional freedom
+   (|B| = f(psi, t+K(psi,alpha)), proof local_weak_qs.md), so nu is nearly blind to near-resonant breaking;
+   nu-optimised fields got WORSE Boozer breaking. nu tables below are kept only as a record.
+2. Measured on the Boozer breaking itself (boz_opt.py, exact vacuum fields from the DESC boundaries), the precise
+   configurations are NOT at a floor: within 0.2-1.4% field change the breaking drops 20-50x (QA) and ~15x (QH):
+   QA rms breaking/line ~1.1-1.6e-6 (s<=.3), 2-3.5e-6 (s<=.5), 1.7-6.8e-6 (s<=.8) vs 1.5-7e-5 at the start;
+   validated on independent lines (QA s<=.3: max mode 1.0-1.3e-6 at rho .1-.3). QH lines .2/.35/.5: 3.4e-4/
+   2.9e-4/2.3e-4 -> 1.6e-5/1.4e-5/2.2e-5 after 4 its (dB 0.7%), still falling.
+3. Open: floor vs resolution. K=100 vs 200 gave the same value only with strong LM damping (artefact); with weak
+   damping K=200 converges at ~1e-6 (s<=.3). scan7.sh (queued after scan6) runs K=100 and K=400 in s<=.3:
+   results in boz_QA_K100_in.txt / boz_QA_K400_in.txt (compare the 'it 7' line with K=200: 1.1/1.3/1.6e-6).
+   Saturation at ~1e-6 for K=400 => floor (obstruction or optimiser); clear decrease => no floor seen yet.
 
 ## Plan (from MISSION.md, concretised)
 1. Export DESC precise_QA / precise_QH (B at volume points in shells of rho, boundary R,Z) -> `desc_export.py` (copy of ORCH/lead1).
