@@ -122,6 +122,8 @@ def evaluate(a):
 
 print(f"{name} K {K} shells {rhos} transits {ntr} (T={T}) nhel {nhel}; anchor pts {anc.size}; setup {time.time()-t0:.0f}s", flush=True)
 a = np.zeros(K)
+if os.environ.get("BOZ_INIT"):                    # continue from a saved run with the same K and basis
+    a = np.load(os.environ["BOZ_INIT"])["a"]
 r, J, info = evaluate(a)
 Uj, Sj, _ = np.linalg.svd(J, full_matrices=False)
 for rc in (1e-2, 1e-4, 1e-6):

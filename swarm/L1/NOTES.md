@@ -104,6 +104,8 @@ Status 11-14 01:00: nu-optimisation done for QA (floor-like in K) BUT nu is near
   converged (last 3 its flat): 40-50x below the precise-QA boundary field in s<=.3.
   Validation on independent lines (spec_boz_QA_K200_in.txt), max mode/B00: rho .1/.2/.3/.4 =
   9.8e-7/1.2e-6/1.3e-6/4.2e-6 (start 6.8e-5 at .2); residual mode (1,2) omega -3.58; rho .4 is outside.
+  scan6 _mid (lines s=.2/.35/.5, boz_QA_K200_mid.txt): 5.6e-5/4.4e-5/2.4e-5 -> 2.11e-6/3.15e-6/3.46e-6
+  at dB 6.0e-3 (it 7; it 6->7 <1%: nearly converged). boz_opt.py now restarts from BOZ_INIT=<npz> (same K).
   Queued scan7.sh (after scan6): same region, K=100 and K=400 -> boz_QA_K100_in.txt, boz_QA_K400_in.txt.
   scan4/scan5 killed. Running scan6.sh: BOZ_MU0=1e-5, lam 1e-3, 8 its, K=200, lines .1/.2/.3 (_in),
   .2/.35/.5 (_mid), .3/.55/.8 (_out); then QH Neumann + spectrum (auto helicity) + boz _mid.

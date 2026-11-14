@@ -1,0 +1,5 @@
+precise_QA K 200 shells [0.3, 0.55, 0.8] transits 30 (T=7680) nhel 0; anchor pts 1600; setup 7s
+  linear model at start: rank(rcond 1e-02) 142, best residual 8.09e-05 vs 9.04e-05
+  linear model at start: rank(rcond 1e-04) 199, best residual 5.04e-05 vs 9.04e-05
+  linear model at start: rank(rcond 1e-06) 200, best residual 2.29e-05 vs 9.04e-05
+  start: rms breaking per line 4.90e-05 1.54e-05 7.43e-05 | iota [0.42025, 0.42012, 0.41993] | 92s
