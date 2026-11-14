@@ -50,6 +50,10 @@ R3 (identity.md): localization (a torus identity = pointwise identity mod diverg
   Lemma 2 written as torus identities (they act on background functions U, Delta, b, not as coercive forms in v;
   C = 0 step uses int K^+ >= 4 pi); Lemma 3 local. P1's criterion IS a pointwise left inverse (order 5 in L v).
 
+R4 (identity.md Sec. 2, by hand): C6 Lemma 3b sub-case n = 0 (field lines asymptotic on the flux surface) cannot
+  hold on a whole torus (K <= 0 everywhere vs. an elliptic point), so it is empty for analytic equilibria on tori.
+  Sub-case a = 0 on whole tori gives only "s1 constant in psi" (no shear in the u-frame): not closed.
+
 ## Next (for a successor)
 - Nonlinear: in class (b), v(x0) lies in ker O_2(J). If that direction were U_s = 0 (d_s E = 0), Lemma 2's torus
   identity would close the proof: extract O_2 (or use M2's third-order hidden condition) and test.

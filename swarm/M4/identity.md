@@ -62,6 +62,13 @@ Lemma 2 (U_s = 0), C != 0. Per s-mode k != 0 (phi_k(t), kappa_k = 2 pi k/T):
 Lemma 2, C = 0: \oint (ln U^2 b)' dt = 0 against -(F_k/A_k) \oint b dt gives F_k = 0; the last step needs a point of
 positive Gauss curvature, i.e. the integral inequality \int_Sigma K^+ dA >= 4 pi (Chern-Lashof) for a closed surface.
 Lemma 3 (branch B): Bezout and Newton polygon at U = infinity, purely local; no integration.
+Its open sub-case "n = 0 on an open set" (n proportional to II(B,B), the normal curvature of the field lines) is
+excluded on a whole torus by the same global fact: II(B,B) = 0 at every point of a torus makes B an asymptotic
+direction everywhere, so K <= 0 on the torus, but a closed surface in R^3 has a point with K > 0. Hence for an
+ANALYTIC equilibrium on nested tori (n = 0 on an open set => n = 0 on whole tori) the sub-case is empty; the smooth
+local sub-case stays open. (Sub-case a = alpha_t = 0 on whole tori: the N-flow then maps field lines to field lines
+and shifts s uniformly, which forces s1 constant in psi, i.e. no shear of the transform measured in the u-frame; no
+contradiction found.)
 
 In every case the integral is applied to functions of the background surface (U, Delta, b), after the hypothesis
 "a non-Killing direction exists" has forced an ODE on them. This is the template for a nonlinear identity.
@@ -71,8 +78,8 @@ In every case the integral is applied to functions of the background surface (U,
 Structure (linop_structure.py): in P1's six linearised equations in v = (dE, dF), pt, st, tt contain no
 psi-psi derivative, pp, ps, ss contain E_pp, and F_pp occurs nowhere. Eliminating E_pp from pp, ps, ss gives two
 more equations without psi-psi derivatives. On a surface psi = const these are FIVE linear PDEs in (s, t) for the
-four Cauchy functions (e, f, e1, f1) = (dE, dF, dE_psi, dF_psi). (Geometrically: Gauss, two Codazzi, and the
-evolution equations of the two prescribed metric entries g_st = C, g_tt = b, which become constraints.)
+four Cauchy functions (e, f, e1, f1) = (dE, dF, dE_psi, dF_psi). (Interpretation, not checked: Gauss, two Codazzi,
+and the evolution equations of the two prescribed metric entries g_st = C, g_tt = b, which become constraints.)
 
 Exact computations (mod 67108859 unless stated; kernel of the jet matrix projected on low degrees):
 
