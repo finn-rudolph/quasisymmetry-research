@@ -72,6 +72,9 @@ R6 (independent branch b1 from L5's N=4 start s1, branch.py; same fixed slice): 
   N=9; the 3-jet had to move from .43 to 13 between N=8 and N=9). Stage 8: in R (sigma_163/sigma_1 = 4.7e-7 vs 1e-17,
   M v fails only in the top Raychaudhuri rows, 5e3). Stage 9: in Z (rank 162, sigma_163/sigma_1 = 1.7e-17,
   |M v|/(|M||v|) = 6e-17).  So the forcing at stage 9 holds on a second s-gauge branch.
+  Stage 10 on b1: homotopy (rho = 1) failed at its first step (tau = 0, s_min 5e-8, coefficients up to 4e4): the
+  absolute acceptance tolerance is below float64 reach at this scale; retry with branch_rho.py (rho = .3, relative
+  tolerance) queued after b2.
 
 ## Dead ends
 - Stage-11 LM in coordinates rescaled by rho = .3 (f11_multistart.py, free slice, from M2's degree-10 point):
