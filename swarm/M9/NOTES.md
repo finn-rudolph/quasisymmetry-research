@@ -1,20 +1,17 @@
 # M9 NOTES: class (b) in the chart (are M2's jets in R or Z; Z-constrained jets beyond the generic end)
 
-STATUS (14 Nov, ~12:05; restarted once by the orchestrator, nothing lost):
-1. Tool: M2's s-gauge chart jets -> P1's adapted coordinates (psi, s, t) and P1's operator M_6 in float64
-   (`m9lib.py`), validated (builder = P1's mod-p builder exactly; symmetric jets give flat normal form, d_s(E,F) = 0).
-2. RESULT (numerical, round-off clean): M2's non-symmetric jets at X-degree 9 and 10 are in Z, NOT in R:
-   rank M_6 = 162, the extra kernel vector is v = d_s(E, F) itself (non-zero 0-jet), |M_6 v|/(|M_6||v|) ~ 1e-17.
-   The degree-8 jet is in R (sigma_163/sigma_1 ~ 1e-8 vs 1e-18), and its v fails only the top Raychaudhuri rows.
-   So the chart system forces Z from X-degree 9 on (Theorem A's identity d_s Phi = L v becomes enforced there):
-   generic (R) jets die at X-degree 9, not 11; M2's degree-9/10 family is class (b) at the base point, and M2's
-   heuristic end at 11 is an end of class-(b) jets on that branch. The referee's correction of M2 needs revising.
-3. Structural (R3, R4): stage N enforces M_{N-3} v = 0 exactly; P1's tower at the stage-10 jet = seed A's through
-   M_5, then one extra kernel vector (= v) at M_6, M_7.
-4. e-chart too (R5): L5's e-chart degree-8 jet (another branch) in R, e-chart degree-9 jets in Z.
-5. Forcing at stage 9 on four branches (R5-R7). Stage 11 at M2's point re-done (R8): 19 new conditions (M2's 22 was
-   a rank-cut artefact), residual .021, full-rank well-conditioned differential, linear model removes <= 29%.
-Running: branch_rho.py b1 stage 10 (rho = .3) -> runs/branch_rho_b1.txt.
+STATUS (14 Nov, ~13:25; M9 finishing; summary for a successor; details R1-R8 below, write-up in result.md):
+1. M2's non-symmetric chart jets are in Z, not R, from X-degree 9 on: rank M_6 = 162 with v = d_s(E,F) itself as the
+   extra kernel vector (|M_6 v| ~ 1e-17 rel.). Mechanism: chart stage N enforces exactly M_{N-3} v = 0 (binding:
+   Raychaudhuri rows). Stage-8 jets are in R. Seen on 4 branches (M2 s-gauge, L5 e-chart, new b1, b2) and at random
+   points of Z_9. M8 confirmed on the exported jet in its Cartesian V(B) form.
+   => generic (R) jets end at X-degree 9 (not 11, as the referee assumed); M2's degree-9/10 family is class (b).
+2. P1's tower at the degree-10 jet: = seed A through M_5; one extra kernel vector (= v) at M_6 and M_7.
+3. Stage 11 at M2's point redone: elimination rank 805 (M2's cut gave 802): 19 new conditions (not 22) on the 6-dim
+   (8 free) family, residual .021 in the true cokernel, FD differential full rank and well conditioned, best linear
+   step removes <= 29%: class (b) ends at X-degree 11 on that branch (numerical, local).
+Open: a global search of pi_6(Z_10) for stage-11 zeros; stage 10 on the new branches (float64 homotopies failed at
+the first step; branch_rho.py with rho = .3 is the retry); exact (mod p) version of the forcing statement.
 
 ## Method (files)
 - `m9lib.py`: `Alg` (dense float series in 3 variables, PAlg monomial order), `convert(Sc, y, nt)`:

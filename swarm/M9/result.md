@@ -71,6 +71,9 @@ structural); it only shows that v's extension to level 8 is not automatic before
   at the third (section 5).
 - Cross-check by M8 (bulletin 13:04): the exported stage-10 jet (`jets_Z_M2deg10.npz`) lies in M8's Z_2 of C4's V(B)
   system with u itself as the non-Killing witness (A_8(B) u = 0 to 9e-16): same conclusion in Cartesian form.
+  M8 also finds (13:15-13:16) that O_2 is a 10 x 2 matrix and Z has codimension 9 among jets of direction fields, so
+  class (b) is far from a single scalar condition; on solution jets of the chart it is nevertheless enforced
+  automatically by stage 9 (part of the stage-9 conditions M2 counted), and met for two stages.
 
 ## 5. Degree 11: the stage-11 conditions at M2's stage-10 point (numerical; corrects M2's count)
 `f11_cond.py`, `f11_rankcut.py` (exact elimination of levels > 6 as in M2, identity-free; logs in `runs/`).
