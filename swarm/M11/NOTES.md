@@ -1,6 +1,6 @@
 # M11 NOTES (Theorem B completed; continues M6, L3)
 
-STATUS (14 Nov, ~13:55): R1 done: CLOSED FORM of the accident set (top block of M_N), symbolic + exact check.
+STATUS (14 Nov, ~14:10): R1, R2 done: CLOSED FORM of the accident set; it reproduces M6's two exact accidents.
 
 ## R1. The accident set in closed form (pwave.py, pwave2.py, pwave3.py symbolic; mucheck.py exact mod p via M8's zj)
 Cartesian form (M8, accepted): ker M_N <-> V(B) = {div z = 0, (sym grad z) B = 0}; top block of M_N <-> z of degree
@@ -25,7 +25,17 @@ Consequence for (A3): on Sym, mu is affine in the free 3rd-order Cauchy data wit
 So A cap N = {mu = 0} is a smooth hypersurface at EVERY accident with al != 0, sigma != 0: (A3) proved (to write up,
 and to check d mu on GS jets exactly).
 
+## R2. Closed form on GS jets = M6's exact accidents (theta.py, gsmu.py; exact mod p, both primes)
+Frame-free polynomial version (no square roots): V = (B.grad)B, s = B.V, beta = |B|^2, D1 = grad B, D2 = Hess B at 0,
+   Theta~ = beta <D1 V + D2(B,B), B x V> + <beta V - s B, D1 (B x V)>  (= beta^4 kappa mu; checked in the frame).
+gsmu.py builds L3's GS jets (gs_phi) in Cartesian form (M8's axi) with M6's random parameters:
+ seed 11 (p = 67108859): Theta~ affine in g_2, root g_2* = 56229855 = M6's exact accident t* (found in P1's adapted
+   coordinates by a degree-1 minor of Q_4); rank A_8 = 471 there (472 at random g_2), A_8'' 469 (P holds);
+   d Theta~/d g_2 != 0, d Theta~/d f_3 != 0; shear != 0.
+ seed 12 (p = 33554393): root 18828355 = M6's t*; same ranks.
+Three independent codes agree (P1/L3/M6 adapted coordinates, M8 Cartesian A_8, closed form).
+
 ## Plan
-1. (A3): write-up; exact check of mu at M6's GS accident (seed 11) and of d mu along g_2; helical analogue.
+1. (A3): write-up (theorem.md); exact check of mu at M6's GS accident (seed 11) and of d mu along g_2; helical analogue.
 2. grad P = 0 (a_perp = 0): local regularity; then hypothesis (b) of Cor B2' follows.
 3. Weak G1.
