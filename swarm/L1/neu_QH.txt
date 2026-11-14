@@ -1,0 +1,3 @@
+Ns  512 (32x16) colloc 4608 | B.n/|B| fresh max 1.8e-04 rms 2.1e-05 | vs DESC (scaled) rms 1.1e-04 max 2.6e-04 | rms nu at rho .2/.5/.8: 5.50e-03 4.64e-03 7.36e-02
+Ns  800 (40x20) colloc 7200 | B.n/|B| fresh max 1.7e-05 rms 1.8e-06 | vs DESC (scaled) rms 1.1e-04 max 2.6e-04 | rms nu at rho .2/.5/.8: 5.42e-03 3.22e-03 1.70e-02 | jet change orders 1-4: 2e-06 7e-05 8e-04 5e-03
+Ns 1152 (48x24) colloc 10368 | B.n/|B| fresh max 1.6e-06 rms 1.5e-07 | vs DESC (scaled) rms 1.1e-04 max 2.6e-04 | rms nu at rho .2/.5/.8: 5.42e-03 3.23e-03 1.55e-02 | jet change orders 1-4: 7e-08 4e-06 5e-05 4e-04

@@ -112,7 +112,11 @@ Status 11-14 01:00: nu-optimisation done for QA (floor-like in K) BUT nu is near
     s<=.3: 1.1e-6 (.1) 1.3e-6 (.2) 1.6e-6 (.3)            dB 0.19%
     s<=.5: 2.1e-6 (.2) 3.2e-6 (.35) 3.5e-6 (.5)           dB 0.6%
     s<=.8: 1.7e-6 (.3) 6.8e-6 (.55) 5.9e-6 (.8)           dB 1.4%
-  i.e. 20-50x below precise QA everywhere; mild growth with radius (~s^1..1.5), no steep power law. boz_opt.py now restarts from BOZ_INIT=<npz> (same K).
+  i.e. 20-50x below precise QA everywhere; mild growth with radius (~s^1..1.5), no steep power law.
+- QH start (neu_QH.txt, spec_QH_start.txt): Neumann 48x24 sources offset .12, B.n 1.6e-6, vs DESC 1.1e-4 rms;
+  nu rho .2/.5/.8 = 5.4e-3/3.2e-3/1.6e-2 (smaller than QA although breaking is larger: nu is no proxy);
+  helicity n=m (nhel 1), iota 1.257; breaking max/B00 4.1e-4 (rho .2, on-axis (0,1)), 2.6e-4 (.5, (2,0)),
+  3.0e-4 (.8). QH boz K=200 lines .2/.35/.5 running (boz_QH_K200_mid.txt, ~4x slower than QA). boz_opt.py now restarts from BOZ_INIT=<npz> (same K).
   Queued scan7.sh (after scan6): same region, K=100 and K=400 -> boz_QA_K100_in.txt, boz_QA_K400_in.txt.
   scan4/scan5 killed. Running scan6.sh: BOZ_MU0=1e-5, lam 1e-3, 8 its, K=200, lines .1/.2/.3 (_in),
   .2/.35/.5 (_mid), .3/.55/.8 (_out); then QH Neumann + spectrum (auto helicity) + boz _mid.
