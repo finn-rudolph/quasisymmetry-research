@@ -115,3 +115,13 @@ dim Z_2 >= 231. Hence codim Z_2 = 9 exactly (in the 240-dim space of direction-f
 coker A_8'' is 10-dim at generic jets (480 - 470); O_2 = projection of the 2 strain columns to it: a 10 x 2 matrix
 (P1: coker M_6'' modulo the 60 Bianchi identities). rank <= 1 locus of 10 x 2 matrices: codim (10-1)(2-1) = 9, as
 measured. P1's 8 extra syzygies = the 10 - 2 cokernel directions the strain columns miss (count-forced).
+
+## R9. Sym line (zline_sym.py 0): no strain-survival hypersurface in Sym, accidents only (exact)
+Random line in the space of ALL axisymmetric direction fields (Psi, F random, no force balance; B(0) fixed, degree >= 2
+in (rho - rho0, Z - Z0) varied): content of the 472-minors of A_8 has degree 13, content of the 470-minors of A_8''
+has degree 13, G | F_A, quotient constant. F_p-factor degrees (mult): (1,1),(2,1),(2,2),(2,3) for both (the linear
+factor fits L3's accident, affine in the third-order Cauchy data). At the F_p root: rank A_8 471, rank A_8'' 469,
+rank O_2 = 2 (accident, P holds). So on Sym the strain-survival set (P fails) has codim >= 2 in Sym (with Z_2
+irreducible of codim 9 in the full space: <= 9 near any common point); P1's expected "det O_2 on Sym" has no
+hypersurface to factor. Every symmetric equilibrium whose jet surface is not contained in closure(Z_2) cap Sym
+(codim >= 2) is rigid at some point (Theorem A', result.md S4.0); generic ones at every point.
