@@ -66,6 +66,12 @@ the singular boundary (2 seeds). Running: P_6 bifurcation seed (`bif_N6_n2_b.pkl
   to o = 0: 67. Descent with p'(0) free (`lsr_N5_n2_b.txt`): same as R9: Q .125/.068/.037/.022/.015 while iota0
   .211 -> .084, p'(0) .139 -> .046, |v| 32 -> 211. Stopped. Two seeds, same picture at P_5.
 
+- R13 (P_6, fifth order): bordered solve from seed b padded to N = 6 (`bifseed.py ... 6 2 80`): |F| 5.0 -> 6.7e-2
+  after 80 its, base moved (iota0 .211 -> .275), NOT converged; continuation crawled (.067 -> .063 in 20 its,
+  mu = 1e-7 every step: curved valley), stopped. Replaced by `slopemin.py` (variable projection: slope
+  s_n(z0) = min_v |J_n(z0) v| minimised over A_N kept exact; reproduces s = 1.5e-13 at the P_5 seed a).
+  Running at N = 6, p'(0) free: `slo_N6_n2_b.txt`.
+
 ## Dead ends
 (none yet)
 

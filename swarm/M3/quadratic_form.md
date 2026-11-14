@@ -52,16 +52,52 @@ therefore of rank one in the amplitude: Q(a) = a^2 o(z0); it vanishes iff o(z0) 
 P2's family: 0.0987, 0.1022, 0.1017 at eps = .025, .05, .1 (min residual / eps^2), iota0 -> 0.216. So P2's floor
 0.10 eps^2 is this second-order obstruction, at (a point near) this bifurcation seed.
 
-## 4. Can o vanish? (in progress)
+## 4. Validation
 
-Count (heuristic, with P2's dimensions; gauge orbits theta-shift and z-translation subtract from both sides):
+- `direct.py`: P2's own residual (NAE, nfp = 2, nf = 4, its grid) at z0 + eps V + eps^2 Z2 with Z2 the
+  least-squares second-order correction: |R|/eps^2 = 2.19, .239, .116, .0981, .0958, .0958 at eps = 1e-3, 1e-4,
+  3e-5, 1e-5, 3e-6, 1e-6, against Q = |o| = .0956. The bare series has a cubic term of about 2200 eps^3 (|v|^3 is
+  large), so its eps^2 regime is eps < 1e-5. P2's finite-eps optima (all higher corrections free) give .099-.102.
+- The structure (harmonic 0 absorbed, obstruction only in harmonic 2, dangling directions useless) matches P2's
+  residual split by harmonic (floor in j = 2 at all three amplitudes).
+
+## 5. Can o vanish on special base states?
+
+Tool: `lsred.py` minimises Q = |o| along B_n (tangent Gauss-Newton with the linearised bordered constraints,
+Newton projection back onto B_n to |C| ~ 1e-13, z2 eliminated by variable projection). `locrank.py` gives the
+local picture: dimension of T B_n, rank of D o restricted to T B_n, and the minimum-norm linear step to o = 0.
+
+Third order (P_4; o in C^1). The fourth-order seed truncates to a P_4 bifurcation seed (`trunc.py`). There
+Q_4 = .0176, D o has full rank 2, the linear step to o = 0 has size 0.30, and the descent converges quadratically
+(Q 1.8e-2, 4.5e-4, 2.8e-7, 7.8e-13) at iota0 = .2149, etabar = -.7052, p'(0) = .1389, |v| = 24 (`lsr_N4_n2_pp.pkl`).
+So at third order the quadratic form vanishes on special base states, as the count predicts (codim 4 + 2 in A_4);
+there the third-order floor for a nearly circular axis is O(eps^3).
+
+Fourth order (P_5; o in C^4 = R^8). Two seeds:
+
+    seed                       Q_5     rank D o|T    smallest s.v.   linear step to o = 0
+    a (from P2's family)       .0956   7 (p'(0) frozen), 8 (free)    5.7e-6   640
+    b (from the P_4 zero)      .125    8 (p'(0) free)                2.2e-4   67
+
+Descents along B_2:
+- seed a, p'(0) frozen: Q .096/.051/.034/.025/.018 at |v| = 39/69/127/190/340, with v's x_3, x_4, x_5 parts growing
+  16 -> 45, 12 -> 84, 30 -> 132 and B_5 -> 17 (iota0 fixed at .2158);
+- seed a, p'(0) free: Q .096 -> 8e-4 while iota0 .216 -> .045, p'(0) .143 -> .024, |v| 39 -> 524, and the tangent
+  dimension of B_2 jumps by one (ker J_2 acquires a further vector: the bifurcation degenerates);
+- seed b, p'(0) free: the same (Q .125 -> .015, iota0 .211 -> .084, |v| 32 -> 211).
+So |o| can be made small only by approaching the singular boundary of B_2 (data -> infinity, or iota0, p'(0) -> 0
+with a degenerate kernel). No zero at bounded data was found. Since the perturbative regime of a branch shrinks
+like 1/|v|, such near-zeros do not lower the finite-eps floor. Evidence: numerical, two seeds, one mode (n = 2),
+local descents; it does not exclude zeros elsewhere on B_2, which the count (dim B_2 ~ 19-20 > 8) allows.
+
+## 6. Count (heuristic, P2's dimensions; gauge orbits theta-shift and z-translation subtract from both sides)
 
     N    dim A_N   codim B_n   dim B_n   conditions o = 0   expected dim {o = 0} in B_n
-    4    21        4           17        2                  15
-    5    28        10          18        8                  10
-    6    31        18          13        16                 < 0  (o != 0 on all of B_n generically)
+    4    21        4           17        2                  15      (zeros found, section 5)
+    5    28        10          18        8                  10      (none found at bounded data)
+    6    31        18          13        16                 < 0     (o != 0 on all of B_n generically)
 
-So at fourth order (P_5) the quadratic form may vanish on special bases (then the floor is O(eps^3)); at fifth order
-(P_6) it should not. Next order for P_5 (Lyapunov-Schmidt with the circle symmetry: the reduced equations at mode
-jn are a^j h_j(|a|^2, z0), h_j in C^4): h_1 (10 real) + h_2 (8) + h_3 (8) = 26 <= 28, + h_4 (8) = 34 > 28:
-by count a nearly circular axis can satisfy P_5 at best to O(eps^4).
+Measured: dim of the constraint tangent space in (z0, v) at P_5 is 21 with p'(0) frozen (= dim B_2 + 2 dangling),
+so dim B_2 = 19 there, one more than P2's count predicts. With the circle symmetry the reduced equations at mode jn
+are a^j h_j(|a|^2, z0), h_j in coker J_jn: h_1 (10 real) + h_2 (8) + h_3 (8) = 26 <= 28 at P_5, + h_4 = 34 > 28:
+by count a nearly circular axis meets P_5 at best to O(eps^4); at P_4 (2 real per harmonic) to about O(eps^9).
