@@ -83,6 +83,11 @@ R5 (the stalls were numerical; anal.py at the endpoints): b1 (free): obj 1.18e-4
   0.270 -> 0.031 -> 0.016 at rho .5; 7.72 -> 0.88 -> 0.47 at rho .7; 268 -> 30 -> 16 at rho 1 (gaps of M10 and of the
   fiber block stay 6.6-8.8 decades). So the residual decrease is not a weighting artefact.
 
+R6 (pure GN, aggressive trust region, b1 from the b1g point; runs/cgn2_b1h.txt): obj 9.33e-5 -> 6.49e-5 in 10 its; steps
+  of .05 in the 6-jet rejected (ratio < 0), trust radius down to 6e-3; GN floor stays 1-2.5e-6 (25-50x below obj):
+  a strongly curved valley, GN crawls. -> newton.py (trust-region Newton, Hessian of obj^2/2 on the 8-dim base by
+  central differences of the exact projected gradient, gradients transported between base bases); runs/nt_b1.txt.
+
 ## Dead ends
 - PSB quasi-Newton correction of the Gauss-Newton Hessian (cgn2.py qn=1 before 18:40): secant pairs from tiny steps and
   noisy projected gradients made S indefinite and huge, the trust region collapsed (b1f, Bf "stalls"). Use qn=0.
