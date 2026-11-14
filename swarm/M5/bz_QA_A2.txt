@@ -3,3 +3,5 @@ precise_QA K 200 lines s=[0.05, 0.1, 0.15, 0.2, 0.25, 0.3] transits 30 (T=7680) 
   it 0: rms breaking/line 2.57e-07 1.07e-07 2.57e-07 3.70e-07 3.11e-07 6.19e-07 | total 8.716e-07 (lin floor 8.97e-08) | dB in/all 5.22e-03 5.21e-03 | |da| 2.9e-04 mu 1e-09 (10 tries, 0 chord) | J 22s, 163s
   it 1: rms breaking/line 2.53e-07 9.94e-08 2.27e-07 3.41e-07 2.94e-07 5.83e-07 | total 8.170e-07 (lin floor 8.24e-08) | dB in/all 5.39e-03 5.36e-03 | |da| 2.6e-04 mu 1e-09 (4 tries, 0 chord) | J 26s, 253s
   it 2: rms breaking/line 2.48e-07 9.64e-08 2.01e-07 3.16e-07 2.78e-07 5.51e-07 | total 7.694e-07 (lin floor 7.62e-08) | dB in/all 5.54e-03 5.49e-03 | |da| 2.4e-04 mu 1e-09 (4 tries, 0 chord) | J 37s, 382s
+  it 3: rms breaking/line 2.43e-07 9.61e-08 1.79e-07 2.93e-07 2.64e-07 5.23e-07 | total 7.273e-07 (lin floor 7.09e-08) | dB in/all 5.67e-03 5.62e-03 | |da| 2.3e-04 mu 1e-09 (4 tries, 0 chord) | J 38s, 479s
+Terminated                 taskset -c "$cores" timeout "$t" "$py" "$@"

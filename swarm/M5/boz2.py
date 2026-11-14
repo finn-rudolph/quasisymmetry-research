@@ -217,7 +217,8 @@ if os.environ.get("BZ_CHECK"):
         print(f"  FD check col {k}: |J col| {np.linalg.norm(J[:, k]):.3e}  rel err {np.linalg.norm(fd - J[:, k]) / np.linalg.norm(fd):.1e}", flush=True)
     sys.exit()
 log = f"{OUTD}/bz_{name}{tag}.jsonl"
-mus = 10.0 ** np.arange(-1, -15, -1); i0 = 0
+mus = 10.0 ** np.arange(-1, -15, -1); i0 = 0; dprev = None
+hist = []
 for it in range(iters):
     t1 = time.time()
     J = jacobian(a, iotas)
@@ -246,6 +247,18 @@ for it in range(iters):
         print(f"  it {it}: no damping value reduces the objective (linear-model floor {lin_best:.2e}); stop", flush=True)
         break
     f1, da, mu, (r, info, iotas) = best
+    cosp, mom = float("nan"), 0
+    if dprev is not None and os.environ.get("BZ_MOMENTUM", "1") == "1":   # extrapolate along the previous step
+        cosp = float(da @ dprev / np.linalg.norm(da) / np.linalg.norm(dprev))
+        for beta in (np.linalg.norm(da) / np.linalg.norm(dprev), 2 * np.linalg.norm(da) / np.linalg.norm(dprev)):
+            dm = da + beta * dprev
+            io1 = list(iotas); r1, info1 = evaluate(a + dm, io1)
+            fm = r1 @ r1 + (lam ** 2 * np.sum((ra0 + L0 @ (a + dm)) ** 2) if lam > 0 else 0)
+            if fm < f1:
+                f1, da, r, info, iotas, mom = fm, dm, r1, info1, io1, mom + 1
+            else:
+                break
+    dprev = da
     a = a + da; i0 = int(np.argmin(np.abs(np.log(mus / mu))))
     nch = 0
     for _ in range(int(os.environ.get("BZ_CHORD", "0"))):     # chord steps: same SVD, new residual
@@ -259,9 +272,10 @@ for it in range(iters):
             break
     dbi, dba = dist(a)
     print(f"  it {it}: rms breaking/line " + " ".join("%.2e" % v for v in info) + f" | total {np.linalg.norm(r):.3e} (lin floor {lin_best:.2e})"
-          f" | dB in/all {dbi:.2e} {dba:.2e} | |da| {np.linalg.norm(da):.1e} mu {mu:.0e} ({tried} tries, {nch} chord) | J {tj:.0f}s, {time.time()-t0:.0f}s", flush=True)
+          f" | dB in/all {dbi:.2e} {dba:.2e} | |da| {np.linalg.norm(da):.1e} mu {mu:.0e} ({tried} tries, {nch} chord, cos {cosp:.2f}, mom {mom}) | J {tj:.0f}s, {time.time()-t0:.0f}s", flush=True)
     with open(log, "a") as fh:
         fh.write(json.dumps(dict(it=it, K=K, ss=ss, ntr=ntr, lam=lam, breaking=info, total=float(np.linalg.norm(r)), dB_in=dbi,
                                  dB_all=dba, mu=float(mu), iota=[float(v) for v in iotas], secs=round(time.time() - t0))) + "\n")
-    np.savez(f"{OUTD}/bz_{name}_K{K}{tag}.npz", a=a, c=cS + V @ a, ys=ys, G=G, ss=ss, K=K, start=startf)
+    hist.append(a.copy())
+    np.savez(f"{OUTD}/bz_{name}_K{K}{tag}.npz", a=a, c=cS + V @ a, ys=ys, G=G, ss=ss, K=K, start=startf, hist=np.array(hist))
 print(f"done {time.time()-t0:.0f}s", flush=True)

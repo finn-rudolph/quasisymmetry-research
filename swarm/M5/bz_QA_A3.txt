@@ -1,0 +1,9 @@
+precise_QA K 200 lines s=[0.05, 0.1, 0.15, 0.2, 0.25, 0.3] transits 30 (T=7680) nhel 0 lam 0 RMAX 0.3; setup+eval 17s
+  start: rms breaking/line 2.43e-07 9.61e-08 1.79e-07 2.93e-07 2.64e-07 5.23e-07 | dB in/all 5.7e-03 5.6e-03 | iota [0.420111, 0.42012, 0.420116, 0.420101, 0.420073, 0.420029]
+  it 0: rms breaking/line 2.36e-07 9.72e-08 1.60e-07 2.72e-07 2.50e-07 4.98e-07 | total 6.897e-07 (lin floor 6.62e-08) | dB in/all 5.81e-03 5.74e-03 | |da| 2.1e-04 mu 1e-09 (10 tries, 0 chord, cos nan, mom 0) | J 29s, 241s
+  it 1: rms breaking/line 2.30e-07 9.89e-08 1.44e-07 2.53e-07 2.38e-07 4.76e-07 | total 6.559e-07 (lin floor 6.21e-08) | dB in/all 5.93e-03 5.85e-03 | |da| 2.0e-04 mu 1e-09 (4 tries, 0 chord, cos 1.00, mom 0) | J 26s, 350s
+  it 2: rms breaking/line 2.23e-07 1.01e-07 1.29e-07 2.36e-07 2.26e-07 4.56e-07 | total 6.252e-07 (lin floor 5.84e-08) | dB in/all 6.04e-03 5.96e-03 | |da| 1.9e-04 mu 1e-09 (4 tries, 0 chord, cos 1.00, mom 0) | J 26s, 437s
+  it 3: rms breaking/line 2.15e-07 1.03e-07 1.17e-07 2.21e-07 2.15e-07 4.37e-07 | total 5.972e-07 (lin floor 5.51e-08) | dB in/all 6.15e-03 6.06e-03 | |da| 1.8e-04 mu 1e-09 (4 tries, 0 chord, cos 1.00, mom 0) | J 27s, 517s
+  it 4: rms breaking/line 2.08e-07 1.04e-07 1.06e-07 2.07e-07 2.05e-07 4.20e-07 | total 5.715e-07 (lin floor 5.21e-08) | dB in/all 6.26e-03 6.15e-03 | |da| 1.7e-04 mu 1e-09 (4 tries, 0 chord, cos 1.00, mom 0) | J 34s, 645s
+Terminated                 taskset -c "$cores" timeout "$t" "$py" "$@"
+[sw] 11 min since your last sync: update swarm/M5/NOTES.md, then run  swarm/sw sync M5 <TAG> "..."

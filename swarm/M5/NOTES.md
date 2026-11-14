@@ -1,6 +1,6 @@
 # M5 notes (open item 3: near precise QA / QH, does the Boozer breaking tend to zero?)
 
-Status 11-14 10:10: QA lam=0 continuation A1 (K=200, 6 lines s=.05..3, from L1's in2) running, bz_QA_A1.txt: total breaking 2.03e-6 -> 1.10e-6 in 5 its, ~10%/it, step sizes shrinking ~15%/it.
+Status 11-14 10:55: ARTEFACT FOUND in L1's and my A-series QA runs (axis drift, R4). New boz3.py (lines relative to the actual axis) running: QA B1 (bz3_QA_B1.txt) from the A3 field.
 
 ## Setup
 - `vac.py`: copy of swarm/L1/vac.py (load() looks in swarm/M5 then swarm/L1; DESC data precise_QA.npz /
@@ -40,6 +40,21 @@ Status 11-14 10:10: QA lam=0 continuation A1 (K=200, 6 lines s=.05..3, from L1's
   ~0.10-0.13 x the current breaking along the whole A1/A2 path (no local minimum approached).
 - Chord steps (same SVD, new residual) never accepted in A2: the second-order error needs ill-conditioned
   directions too (intrinsic curvature). Default BZ_CHORD is now 0.
+
+- A-series totals (6 lines fixed in space, s=.05..3; bz_QA_A1/A2/A3.txt): 2.03e-6 (L1 in2) -> 9.35e-7 (A1 it6)
+  -> 7.27e-7 (A2 it3) -> 5.7e-7 (A3 it4), ~5%/it at the end, field change 0.30% -> 0.63%. Validation between the
+  traced lines (A2 it3 field, s=.025...275, val.jsonl): max 0.9-3.3e-7, no overfitting. Momentum extrapolation
+  along the previous step never accepted (steps parallel, cos 1.00, but a longer step is worse).
+- R4 ARTEFACT (axis.py): the magnetic axis of the optimised fields moved outward, INTO the middle of the traced
+  lines: axis at phi=0 shifted by +0.0002 (Neumann field), +0.047 (L1 in2), +0.110 (A2 it3) in units of
+  Delta = R_bdy - R_axis(DESC) = 0.0854. With start points fixed in space the sampled surfaces shrink (the line
+  "s=.3" is at distance .19 Delta from the axis), and lines at s<=.12 sit on the inboard side. Evidence: near the
+  axis the (1,2) mode does not vanish as s -> 0 (3.1-3.3e-7 at s=.005...04: those lines are ~.1 Delta from the
+  axis), iota has its extremum at s~.12. Relative to the true axis the A3 field has breaking 2.1e-7 at rho=.05 but
+  6.3e-6 at rho=.3 (boz3 start). So part of the 'progress' of L1 (radius table) and of A1-A3 is the optimiser
+  shrinking the sampled region, not better QS. All radius statements must use axis-relative lines.
+- boz3.py: start points x0_i = (R_ax + rho_i Delta, 0, Z_ax) of the current field; Jacobian includes the axis
+  motion (implicit function theorem on the period map + tangent-linear in x0); FD check rel err 1e-5..6e-7.
 
 ## Next steps
 1. Validate L1's in2 QA field on independent lines (s = .05...4) and check the measurement (NSTEP, transits).
