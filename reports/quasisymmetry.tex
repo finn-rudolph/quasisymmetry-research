@@ -49,6 +49,11 @@ The problem is open in the literature (checked up to November 2026). What was fo
       classes, and a quasisymmetry test that needs no flux surfaces; that test was then run here on the vacuum
       and force-free classes left out before, without finding a candidate. Section~\ref{sec:leads2} lists the
       leads that the two searches suggest together.
+\item \emph{A second round, one agent per lead} (Sec.~\ref{sec:round2}), again found no solution and no
+      complete proof. For vacuum fields it reduced the problem near a regular closed axis to the open class of
+      Theorem A (proved, modulo Theorem A). It showed that the symmetric part of a quasisymmetric equilibrium can
+      end only at an exceptional set of jets. It found exact vacuum fields near precise QA with 20--100 times less
+      symmetry breaking, without a clear floor.
 \end{itemize}
 
 \section{Reformulations used}\label{sec:reform}
@@ -606,6 +611,164 @@ Towards an example:
       only.
 \end{enumerate}
 The remaining freedom at flat or rank-zero cores lies in the zero-parallel-current class, which is not pursued.
+Round 2 (Section~\ref{sec:round2}) took up items 1, 2, 5, 6 (and 8) and 7.
+
+\section{Round 2: one agent per lead, 13--14 November 2026}\label{sec:round2}
+Five agents, L1--L5, took up items 5, 6, 1, 2 and 7 of Section~\ref{sec:leads2}, in that order. Their files are in
+\path{swarm/L1/} to \path{swarm/L5/}, each with a summary at the top of \path{NOTES.md}. Round 2 found no solution
+and no complete nonexistence proof. All written proofs were refereed afterwards by the orchestrator, and the main
+exact computations were rerun and reproduce (\path{swarm/ORCH/referee_round2.md}).
+
+\subsection{Proved and refereed}
+\begin{description}[style=nextline, leftmargin=1.5em, itemsep=3pt]
+\item[Local weak quasisymmetry (L1, \path{local_weak_qs.md}).]
+In Clebsch-time coordinates $(\psi,\alpha,t)$, $\B=\nabla\psi\times\nabla\alpha=\partial_t$, a field $\uu$ with
+$\B\times\uu=\nabla\psi$, $\nabla\cdot\uu=0$ and $\uu\cdot\nabla B=0$ exists if and only if
+$B=f(\psi,\,t+K(\psi,\alpha))$, and then $\uu=-\partial_\alpha+K_\alpha\partial_t$. Locally, every field line of a
+surface carries the same profile of $B$ in field-line time, up to a shift. On a surface with irrational $\iota$,
+single-valuedness makes $K$ linear in $\alpha$, which is the Boozer form (argument sketched).
+\item[The surface-free test is local weak quasisymmetry (L4, \path{lemma1_test_structure.md}).]
+For $\nabla\cdot\B=0$, $\det(\nabla F,\nabla G,\nabla(\B\cdot\nabla H))=\B\cdot\nabla T$ with
+$T=\det(\nabla F,\nabla G,\nabla H)$, so the higher determinants add nothing. Where $dF\wedge dG\ne0$ and $G\ne0$,
+$T=0$ on an open set if and only if every point has a neighbourhood carrying a weak quasisymmetry, which is then a
+multiple of $\nabla F\times\nabla G$. For a vacuum field the local problem is the single fourth-order equation
+$T=0$ with $\Delta\chi=0$. Not covered: $dF\wedge dG\equiv0$ with $G\not\equiv0$.
+\item[Regular axis (L4, \path{lemma2_class_a_axis.md}).]
+Let $\uu$ be $C^2$ up to a regular magnetic axis, with $\B\times\uu=\nabla\psi$ and a non-degenerate transverse
+Hessian of $\psi$ on the axis. If $C=\uu\cdot\B\equiv0$, then $\nabla_\perp B=0$ on the axis. For a vacuum field or
+an equilibrium the curvature of the axis is $\nabla_\perp\ln B$, so the axis is straight. Hence $C\not\equiv0$ near a
+regular closed axis: there is no quasi-poloidal symmetry there. And $C\ne0$ forces $B$ to be constant along the axis.
+\item[No symmetric vacuum field around a closed axis (L4, \path{vacuum_theorem.md}, Lemma 3).]
+No vacuum field with a Euclidean symmetry has nested tori with dense field lines around a closed curve. The symmetry
+must be a rotation with the axis a circle; the poloidal flux is then constant on the boundary of each meridional
+disc and, by the maximum principle for $\Delta^*$, constant inside.
+\item[Theorem A for vacuum fields, and a global vacuum statement (L4, \path{vacuum_theorem.md}).]
+For a vacuum field $\B\cdot\nabla C=\uu\cdot\nabla B^2=0$, so $C$ is constant on every torus with dense lines. After
+the rescaling $\uu\to\uu/C$, P1's normal form with $p'=0$ and $D=C'=0$ is exactly the vacuum normal form (the
+normal form gives $\J=p'\uu+C'\B$). Theorem A therefore applies. Rank $M_6=163$ holds exactly at three
+axisymmetric and three helical rational vacuum seeds, so a weakly quasisymmetric vacuum field with $C$ a non-zero
+flux function, whose 8-jet at one point is close to one of these seeds, is Euclidean-symmetric everywhere
+(analyticity). With the two lemmas above: \emph{a weakly quasisymmetric vacuum field with nested tori around a
+regular closed axis exists only in class (b)}, with every adapted 8-jet in $Z$ on every shell where $C\ne0$. Unlike
+the case $\nabla p\ne0$, the symmetric alternative is empty here, so one point with a jet outside $Z$ rules such a
+field out.
+\item[Open-closed theorem with an exceptional set (L3, \path{theorem_all_seeds.md}, Theorem B).]
+Take a $C^9$ quasisymmetric equilibrium with $C\ne0$ on a connected region. The boundary of the part where $\uu$ is
+a Killing field consists of points whose 8-jet is formally symmetric and not \emph{locally regular}, i.e.\ the
+conclusion of Theorem A's rank criterion fails at nearby solution jets. If these points lie in a closed set with
+empty interior and connected complement (for instance finitely many circles), $\uu$ is a Killing field on the whole
+region. So a symmetric part cannot be glued to a non-symmetric one across a locally regular interface. A family of
+solutions converging to a symmetric one is symmetric on every compact set inside the locally regular set of the
+limit. Proposition C gives two checkable conditions under which jets of the ``accident'' set below are locally
+regular.
+\item[Closed-line form of the weak definition (L2, \path{closed_line_near_axis.md}, Sec.~1).]
+With all lines closed and the time along each line normalised to $2\pi$ per closure, force balance plus weak
+quasisymmetry for the map $\x(\rho,\theta,\zeta)$ reads $\partial_\zeta|\x_\theta|^2=0$,
+$\partial_\theta g_{\theta\zeta}=0$, $\partial_\theta\sqrt g=0$, $\partial_\theta\partial_\zeta g_{\rho\theta}=0$,
+together with the $\zeta$-mean of the radial balance.
+\end{description}
+
+\subsection{Exact computations (claims)}
+\begin{description}[style=nextline, leftmargin=1.5em, itemsep=3pt]
+\item[Where Theorem A's criterion degenerates at symmetric jets (L3).]
+General axisymmetric jets, arbitrary profiles and Cauchy data, exact mod $p$. Rank $M_6$ takes its generic value 163
+at random jets, at turning points of $B$ along the line and at $\J\cdot\B=0$ with $C\ne0$, so the exceptional factors
+of A09 are not exceptional for Theorem A. The rank drops in two places:
+\begin{itemize}
+\item an ``accident'' hypersurface (rank 162): a resonance of the mode tied to the transverse gradient of
+      $P=p+B^2/2$, affine in the third-order Cauchy data; real points exist;
+\item points with $\nabla P=0$ (rank 157), generically circles.
+\end{itemize}
+In both places the conclusion of the criterion (no kernel vector with a non-zero value at the point) still holds.
+Among about 600 symmetric jets with $C\ne0$ none violates it. An unconditional Theorem B still needs two things:
+that this list is complete, and condition (i) of Proposition C.
+\item[Linearised surface-free test at axisymmetric vacuum seeds (L4).]
+Seeds $a\varphi+f(R,z)$, with $f$ an axisymmetric harmonic polynomial and $a\ne0$. Per toroidal mode
+$e^{\lambda\varphi}$, for every complex $\lambda$, there is no non-zero formal solution except at $\lambda=0$ and
+$\lambda=\pm i$, where only the rigid motions survive. In 3D formal jets up to order 16 the kernel is exactly the
+span of the symmetric directions, so the nearly null pair of Section~\ref{sec:screen} is not a deformation. A purely
+poloidal seed ($a=0$) has two more kernel elements, polynomial in $\varphi$, i.e.\ multivalued.
+\end{description}
+
+\subsection{Counts and numerical results (claims)}
+\begin{description}[style=nextline, leftmargin=1.5em, itemsep=3pt]
+\item[Closed lines around a regular axis, weak definition (L2).]
+By hand:
+\begin{itemize}
+\item if $B$ is constant on the axis, the problem behaves like Boozer quasisymmetry, which is overdetermined from
+      third order;
+\item if $B$ varies along the axis, the lines close after one toroidal turn and the axis curvature vanishes at the
+      extrema of $B$; this branch has no symmetric member.
+\end{itemize}
+For the varying branch, the order-$n$ condition loses its top harmonic identically (proved). The free functions
+left after orders 2 to 6 are $3,3,1,-1,-5$, or $2,2,1,0,-2$ for a planar, reflection-symmetric axis, and a
+rank-versus-resolution computation reproduces these numbers exactly. So the branch is formally overdetermined from
+order 4 (order 5 for a planar axis), at the level of the Garren--Boozer count. A resolved nonlinear floor was not
+obtained, because of the curvature zeros and ill-conditioning. On a shell, bending the twisted elliptic pinch is
+obstructed at first order in the curvature (resolved floor $1.4\times10^{-2}$, against $6\times10^{-12}$ for a
+helical control). Untwisted bendings along planar curves solve to second order but have $\J\cdot\B=0$, the class
+that is not pursued.
+\item[The chart $(p,\,B^2,\,|\nabla p|^2)$ (L5).]
+The system is written for an embedding $\x(p,b,e)$, so that flatness is automatic. It was checked against Cartesian
+vector calculus ($5\times10^{-15}$) and on a Solov'ev equilibrium ($2\times10^{-13}$). The chart is less rigid than
+expected: $e=|\nabla p|^2$ fixes the third coordinate only algebraically. There are two hidden consequences:
+$\operatorname{tr}((\nabla\B)^2)=\Delta(p+B^2/2)$, which holds for every equilibrium, and one unidentified
+third-order condition. Non-symmetric jets ($C\ne0$, $B$ varying along the lines, $\uu\cdot\nabla|\nabla p|^2\ne0$)
+exist up to degree 7 in $\x$ (residuals $\le3\times10^{-13}$, generic rank, two gauges). No branch reached degree 8:
+they stall at $7\times10^{-4}$ to $2\times10^{-3}$ or drift towards symmetry. This fits P1's linear count (an
+obstruction near degree 7), now far from symmetric seeds, but it rests on few branches and an unreliable solver.
+\item[Exact vacuum fields near precise QA and QH (L1).]
+The fields are exact vacuum fields $G\nabla\varphi+\nabla\chi$, with $\chi$ generated by sources outside the DESC
+boundary, optimised directly on the Boozer symmetry breaking along traced lines (in vacuum the Boozer angle is the
+scalar potential over $G$). The starting field reproduces DESC's breaking ($2.75\times10^{-5}$ against
+$2.7\times10^{-5}$ at mid-radius).
+\begin{itemize}
+\item \emph{QA.} Within field changes of 0.2--1.4\% the breaking drops 20--100 fold: about $10^{-6}$ for
+      $\rho\le0.3$ (confirmed on independent lines), $2$--$3.5\times10^{-6}$ for $\rho\le0.5$ and
+      $1.7$--$6.8\times10^{-6}$ for $\rho\le0.8$, against $1.5$--$7\times10^{-5}$ at the start. The value is
+      saturated in resolution (100 and 200 field modes agree), but it keeps falling slowly, along nearly singular
+      directions, as the field is allowed to move further. That is neither the geometric decay of an exact solution
+      nor a hard floor.
+\item \emph{QH.} On the three optimised lines the breaking fell from $2.3$--$3.4\times10^{-4}$ to
+      $2.8$--$7.7\times10^{-6}$, but this was not confirmed on independent lines ($1.8\times10^{-3}$ at $\rho=0.5$,
+      probably an island).
+\item \emph{The surface-free test is unsuitable as an objective.} Lowering it 10--30 fold raised the Boozer breaking
+      eightfold, moving it into near-resonant modes, as L1's local lemma predicts.
+\end{itemize}
+\end{description}
+
+\subsection{Referee notes}
+All written proofs of round 2 were accepted, with these qualifications (details in
+\path{swarm/ORCH/referee_round2.md}):
+\begin{itemize}[itemsep=2pt]
+\item The theorem for vacuum fields rests on Theorem A; only the transfer steps are new. They are short and correct.
+\item The regular-axis lemma needs $\uu$ to be $C^2$ on the axis, with the normalisation stated above.
+\item The proof of Lemma 3 skips the invariance of each torus; it follows because a periodic one-parameter group of
+      homeomorphisms of the label interval is trivial.
+\item Corollary B2 of Theorem B holds on compact sets inside the locally regular set of the limit. Its extension to
+      the whole region does not follow as written: it needs control of the perturbed solutions' own exceptional
+      sets.
+\item The Cauchy--Kovalevskaya step in L3's Lemma 1 and L1's remark on irrational tori are sketches.
+\item L2's branch analysis and the derivation of its order-$n$ condition are by hand and were not redone. The
+      reformulation was re-derived directly, and the top-harmonic cancellation checked.
+\end{itemize}
+Rerun and reproduced: L4's identity check (residual 0), L2's reformulation check, the vacuum-seed ranks (163 at
+V1--V3) and L3's ranks at turning points and at $\J\cdot\B=0$.
+
+\subsection{What is open after round 2}
+\begin{itemize}[itemsep=2pt]
+\item \emph{Vacuum, class (b) near a closed axis.} Expand rank $M_6$ in near-axis data. A non-zero leading minor
+      would exclude every weakly quasisymmetric vacuum field with a regular closed axis. Near a helical vacuum axis
+      the rank stays 163 (exact).
+\item \emph{Theorem B without conditions.} Completeness of the exceptional set, condition (i) of Proposition C,
+      helical seeds and points where $B$ is constant to high order along the line.
+\item \emph{Near precise QA.} Continue with a weaker anchor to see whether the breaking tends to zero as the field
+      moves further; redo QH with more lines.
+\item \emph{The chart.} Degree 8 and 9 from many seeds, with exact arithmetic for the extension step; identify the
+      third-order hidden condition.
+\item \emph{Closed lines.} A smooth order-by-order solver that treats the curvature zeros analytically, to see the
+      order-4 obstruction as a resolved floor.
+\end{itemize}
 
 \section{Files}
 \begin{center}
@@ -630,6 +793,8 @@ All scripts are in \texttt{src/} and run with the Python of \texttt{.venv} (JAX,
 \texttt{desc\_baseline.py}, which needs the one of \texttt{.venv-desc} (DESC).
 The surface-free test and its runs are in \path{swarm/ORCH/}: \texttt{screen.py} (test and controls),
 \texttt{screen\_ff.py}, \texttt{screen\_vac.py}, \texttt{screen\_lin.py}, \texttt{screen\_lin\_tor.py}, run with
-\texttt{swarm/sw run ORCH}.
+\texttt{swarm/sw run ORCH}. Round 2 is in \path{swarm/L1/} to \path{swarm/L5/}; its scripts run with
+\texttt{swarm/sw run L<n>}, those of L1 with \texttt{SW\_VENV=desc} in addition. The referee notes are in
+\path{swarm/ORCH/referee_round2.md}.
 
 \end{document}
