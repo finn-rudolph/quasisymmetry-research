@@ -1,7 +1,7 @@
 # M5 notes (open item 3: near precise QA / QH, does the Boozer breaking tend to zero?)
 
-Status 11-14 10:50: QA axis-relative run B2 running (stops itself after it 40); then QH run H1 starts
-automatically (run_qh.sh -> bz3_QH_H1.txt). Then: continue QA from B2 (long run), validate, quadsub.py.
+Status 11-14 11:05: QA B2 continues to it 80 (bz3_QA_B2.txt); then QH H1 starts by itself (run_qh.sh). run_b3.sh (QA
+continuation after QH) is written but not started.
 
 ## SUMMARY (read first; all numerical, float64, CLAIM level)
 1. ARTEFACT in L1's optimiser (and my first A-series runs): traced lines start at points fixed in space; the
@@ -14,9 +14,11 @@ automatically (run_qh.sh -> bz3_QH_H1.txt). Then: continue QA from B2 (long run)
    for K = 100/200/400 modes, though each surface alone is fixable (QS on one surface easy, on a volume needs
    ill-conditioned directions: Garren-Boozer seen numerically). Steps are limited by second-order terms
    |r2| ~ 3 |da|^2; linear model exact below |da| ~ 5e-5.
-3. QA, axis-relative, rho<=.3, K=200, lam=0 (B2): total breaking (6 lines) 2.75e-6 -> 1.32e-6 in 16 LM steps,
-   steady ~5%/step, ~exp(-490 dB) in the field change dB (0.64% -> 0.79%); worst line rho=.3 at 9.1e-7. No floor
-   seen yet.
+3. QA, axis-relative, rho<=.3, K=200, lam=0 (B2): total breaking (6 lines) 2.75e-6 (B1 it1) -> 4.66e-7 (B2 it39),
+   per line 0.86/1.4/1.7/1.7/1.7/3.2e-7 at rho=.05..3; field change dB_in 0.64% -> 0.94%. Per-step contraction
+   0.948 -> 0.963 (it 4..36), then faster again (larger steps accepted, it 37-39). d ln b/d dB = -490 (early),
+   -725 (it 26-36). A fit b = bmin + C q^k over it 4-36 gave bmin 2.6e-7 (q .942) but it 39 is already at
+   4.66e-7 with the rate rising: no floor established; continuing.
 
 ## Setup
 - `vac.py`: copy of swarm/L1/vac.py (load() looks in swarm/M5 then swarm/L1; DESC data precise_QA.npz /
