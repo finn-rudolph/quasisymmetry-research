@@ -64,3 +64,13 @@ plus one more scalar family: a hidden second-order consequence, the Raychaudhuri
 rho = tr((grad B)^2) - Laplace(p + b/2) = div(force balance) (holds on every solution with div B = 0).
 With rho added as an equation: kernel N+10, cokernel 2 C(N-1,2) + C(N-2,2): one further hidden scalar condition
 of third order (not identified).
+Caveat (symbol_at_sol.py): at points satisfying the degree-0 equations the symbol rank is lower than at random
+jets, because R2 is an algebraic (order-zero) gauge condition for the third coordinate: its symbol
+-2 (xi.grad p)(v.grad p) vanishes on the gauge direction v || X_e. "No gauge" holds only at order zero.
+
+## Jet search in the chart (float64; NOTES.md, chain.py, batch_lm.py)
+Normalisation C(0) = 0.7, |X_e(0)| = 1 (then mu(0) = sqrt(1 + C0^2) = 1.221: u.grad e != 0 at first order, so
+every chart jet is non-symmetric at first order; beta(0) != 0: non-isodynamic). Solutions of the truncated
+system (residual <= 3e-13, Jacobian of generic rank = net count, i.e. regular points, so exact solutions of the
+truncated polynomial system lie within ~1e-9) were found at N = 5, 6, 7. Random-start LM is unreliable; continuation
+in N (and a Newton homotopy for each extension) works up to N = 7; N = 8 was not reached (2 attempts on one branch).

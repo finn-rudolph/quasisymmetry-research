@@ -1,0 +1,6 @@
+[gs0.0] N=5: |F|=1.91e-15 nfev=56 rank=121 (eqs 131, net 120) unknowns 185 dimZ=64 gap=6.4e-02/4.4e-15 mu0=+1.000 beta0=+0.930 D0=+0.029 |y|=2.73e+00 |dy|=7.4e-01 |g|=4.4e-14 t=8s
+[gs0.0]    e_s by degree: 7.9e-18 8.7e-02 1.4e-01 1.3e-01
+[gs0.0] N=6: |F|=4.28e-15 nfev=58 rank=198 (eqs 218, net 197) unknowns 277 dimZ=79 gap=8.1e-03/9.5e-15 mu0=+1.000 beta0=+0.921 D0=-0.007 |y|=2.80e+00 |dy|=5.5e-01 |g|=2.0e-13 t=10s
+[gs0.0]    e_s by degree: 2.6e-17 2.3e-02 5.4e-02 7.9e-02 1.1e-01
+[gs0.0] N=7: |F|=6.03e-15 nfev=63 rank=302 (eqs 337, net 301) unknowns 394 dimZ=92 gap=9.5e-04/1.8e-14 mu0=+1.000 beta0=+0.922 D0=-0.013 |y|=2.95e+00 |dy|=6.0e-01 |g|=4.3e-13 t=28s
+[gs0.0]    e_s by degree: 2.1e-17 2.6e-02 1.1e-01 1.1e-01 1.1e-01 2.0e-01
