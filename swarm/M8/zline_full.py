@@ -33,4 +33,13 @@ for c in range(2):
     polys.append(f)
     print(f'compression {c}: degree {len(f)-1} (bound {min(r, r1)})  ({time.time()-t0:.0f}s)', flush=True)
 F = gf_gcd(polys[0], polys[1], P, ZZ)
-print(f'seed {seed}: rank A0={r}, rank A1={r1}; deg F = {len(F)-1}; sqf {[(gf_degree(a), m) for a, m in gf_sqf_list(F, P, ZZ)[1]]}; roots {roots_Fp(F) if len(F) > 1 else []}')
+import json
+from sympy.polys.galoistools import gf_factor, gf_rem
+json.dump({'F': [int(c) for c in F], 'p': P}, open(f'swarm/M8/zline_full_F{seed}.json', 'w'))
+print(f'seed {seed}: rank A0={r}, rank A1={r1}; deg F = {len(F)-1}; factors (deg, mult):',
+      [(gf_degree(a), m) for a, m in gf_factor(F, P, ZZ)[1]], flush=True)
+# compare with |B(0)(lam)|^2 = (b0 + lam b1).(b0 + lam b1)
+b0 = [int(b.a[0, 0, 0]) for b in B0]
+b1 = [int(b.a[0, 0, 0]) for b in B1]
+q2 = [sum(x * x for x in b1) % P, 2 * sum(x * y for x, y in zip(b0, b1)) % P, sum(x * x for x in b0) % P]
+print('  |B(0)|^2 as a polynomial in lam divides F:', gf_rem(F, q2, P, ZZ) in ([], [0]))

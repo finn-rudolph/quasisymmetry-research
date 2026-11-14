@@ -68,7 +68,7 @@ def roots_Fp(f):
     xp = gf_pow_mod([1, 0], P, f, P, ZZ)
     g = gf_gcd(f, _sub(xp, [1, 0]), P, ZZ)
     out = []
-    for fac, _ in gf_factor_sqf(g, P, ZZ)[1]:
+    for fac in gf_factor_sqf(g, P, ZZ)[1]:
         if gf_degree(fac) == 1:
             out.append((-fac[1] * inv_mod(fac[0])) % P)
     return sorted(out)

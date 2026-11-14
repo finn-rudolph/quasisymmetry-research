@@ -69,3 +69,18 @@ M_7 v = 0 to round-off, v = d_s(E,F)) have E_s(0) = 1 (M2's normalisation e_s(0)
 So at class-(b) jets the kernel strain is NOT the direction (0,1): U_s = E_s/b != 0. In zeta-terms: at n in Z_2 the
 kernel strain S_* is determined by the 7-jet of n, but grad psi ~ n x u(x0) depends on the 0-jet of the witness
 (Killing translations), i.e. on the QS structure, not on n: no pointwise reason for E_s = 0.
+
+## R5. Degree structure and growth with the level (zpoint.py seed L; exact)
+- L = 8 (seed 1): codim 9 again; the 9 tangent conditions restricted to dB of a SINGLE degree k have rank
+  [3, 9, 9, 9, 9, 9, 9, 9] for k = 0..7: the degree-7 coefficients alone span all 9 conditions (a PDE system of
+  order 7 in n), so lines varying one degree miss Z_2 generically (R2 consistent).
+- L = 9 (seed 2): rank A_9 = 635 = 660 - (24 structural + 1), left kernel 25, tangent rank 25 = codim of Z_9,
+  equal to the count codim(Z_L) = 4 binom(L+2,3) - 3 binom(L+3,3) + L + 16  (9, 25, 48 at L = 8, 9, 10) = the
+  generic determinantal codimension (rows - rank + 1). By degree k = 0..8: [3, 9, 18, 25, 25, 25, 25, 25, 16].
+  So the flexible locus is a "generic" determinantal set at every level: no hidden structure lowers it.
+
+## R6. Dictionary validated at M9's non-symmetric class-(b) jet (m9check.py, float64, scale R = .3)
+swarm/M9/jets_Z_M2deg10.npz (M2's stage-10 chart jet in P1's normal form, rank M_6 = 162): Cartesian B = d_t x and
+u = d_s x after series inversion (residual 1e-16).  A_8(B) u = 0 to 8.6e-16 (relative; every row degree 0..7 at
+round-off); singular values sigma_471/sigma_1 = 2.2e-7, sigma_472/sigma_1 = 1.2e-16: rank A_8 = 471, so the jet is
+in Z_2 with u itself as the witness; strain of u at x0: eigenvalues (-.344, 0, .344), B in its kernel (3.7e-17).

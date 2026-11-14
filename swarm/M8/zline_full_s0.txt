@@ -1,1 +1,0 @@
-compression 0: degree 360 (bound 360)  (105s)

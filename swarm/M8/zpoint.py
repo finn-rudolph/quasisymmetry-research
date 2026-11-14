@@ -6,14 +6,14 @@ zeta_{d+1}: div, and tr(adj S0 S_d) = -(S_d)_zz); then B = (a, b, 1) = ker S_zet
 A_8(B) has zeta in its kernel.  Tangent space of {rank A_8 <= 471} at B: delta B with w^T A(delta B) zeta = 0 for all
 w in the left kernel of A_8(B)  (columns of the structural kernel give automatic zeros).
 
-usage: zpoint.py seed
+usage: zpoint.py seed [L]
 """
 import sys
 import itertools
 import numpy as np
 from zj import (build, Layout, rank, kernel, left_kernel, strain_rows, split_strain, P, S3, inv_mod, monos)
 
-L = 8
+L = int(sys.argv[2]) if len(sys.argv) > 2 else 8
 n = L
 
 
@@ -195,7 +195,11 @@ if __name__ == '__main__':
     print('left kernel dim', Wl.shape[0])
     T = (Wl % P) @ (ES_map(Z, lay) % P) % P
     rT = rank(T)
-    print(f'tangent conditions w^T A(dB) zeta: rank {rT} of {T.shape}  -> codim of Z_A at this point = {rT}')
+    print(f'L={L}: tangent conditions w^T A(dB) zeta: rank {rT} of {T.shape}  -> codim of Z_A at this point = {rT}')
+    bm = monos(L - 1)
+    degs = np.array([sum(m) for m in bm] * 3)
+    print('  rank of T on dB of degree >= k, k=0..L-1:', [rank(T[:, degs >= k].copy()) for k in range(L)])
+    print('  rank of T on dB of degree == k, k=0..L-1:', [rank(T[:, degs == k].copy()) for k in range(L)])
     # also: directions dB = f B (f any function) must be tangent (B -> fB invariance)
     bm = monos(L - 1)
     fl = []
