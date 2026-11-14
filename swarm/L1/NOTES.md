@@ -1,6 +1,6 @@
 # L1 notes (lead 1: optimised vacuum fields far from symmetry; exact, or measure the floor)
 
-Status 11-13 23:45: data exported, exact-vacuum basis built and checked; next: optimise nu (opt_nu.py).
+Status 11-14 00:05: baseline measured (exact vacuum field of the precise-QA boundary); anchored nu optimisation (opt2.py) running; next: K and rho_max scans, then QH.
 
 ## Plan (from MISSION.md, concretised)
 1. Export DESC precise_QA / precise_QH (B at volume points in shells of rho, boundary R,Z) -> `desc_export.py` (copy of ORCH/lead1).
@@ -26,6 +26,18 @@ Status 11-13 23:45: data exported, exact-vacuum basis built and checked; next: o
   (generic non-symmetric fields: 0.1-0.4). So nu of 'precise QA' cannot be read off a fit to DESC data: it is
   dominated by fit noise in the 4th-order jet. Consequence: optimise in a truncated smooth basis (SVD modes),
   start = DESC fit in that basis, report nu on fresh points.
+- `opt_nu.py` (first try, superseded): start = K-mode fit of DESC data (K=60: fit err 3e-3, too coarse), no anchor:
+  nu -> 2e-3..8e-3 but the field moves 30-60% (slides to unrelated fields). With anchor lam: nu stuck 0.1-0.3. Dead
+  as a method (start not accurate enough). Data in opt_precise_QA.jsonl.
+- `neumann.py`: exact vacuum field of the DESC boundary (B.n=0 by collocation, 9x oversampled, G=1). QA, offset .18:
+  Ns 384/640/1040/1536 -> max B.n/|B| 1e-3/1e-4/1e-5/1e-6 (geometric); 4th-order jets converge (change 4e-3 at
+  the last step); differs from DESC's B by 2.5e-5 rms, 1.2e-4 max (DESC's own error).
+  **Baseline (converged): rms nu = 3.1e-2, 1.7e-2, 6.5e-2 at rho = .2, .5, .8** (generic fields 0.1-0.5).
+  Files neu_precise_QA_{nt}x{nz}_o0.18.npz (G, c, ys). Killing defect of this field 4.1e-2.
+- `opt2.py` (main): start = Neumann field (1040 sources), + K SVD field modes, LM on rms nu in rho<=rho_max
+  (300 pts/shell train, 300 fresh), anchor lam*rms(dB/|B|), lam lowered 1e3->1 with warm start.
+  QA K=100 rho_max=.5: nu fresh 2.6e-2 -> 1.2e-2 (dB 1.5e-5), 5.3e-3 (6e-5), 2.9e-3 (2.3e-4), 2.4e-3 (dB 8e-4).
+  Fresh = train (no overfit), Killing defect constant 0.041. Log: opt2_precise_QA.jsonl.
 
 ## Dead ends
 (none yet)

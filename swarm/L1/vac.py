@@ -157,3 +157,27 @@ def make_nu():
     nu = jax.jit(jax.vmap(nu_from_jet))
     dnu = jax.jit(jax.vmap(jax.grad(nu_from_jet)))
     return nu, dnu
+
+
+def killing_defect_jets(x, J):
+    """sigma_6/sigma_1 of the map (a, b) -> L_xi B at points x [P,3] (xi = a + b x r), from unique jets J [P,34].
+    Zero iff one Euclidean Killing field preserves B on the sample (as screen.py / pjets)."""
+    Bv = J[:, :3]
+    dB = np.array(J[:, GMAPS[1]])                              # dB[p, i, j] = d_j B_i (symmetric)
+    cols = [dB[:, :, i] for i in range(3)]
+    for i in range(3):
+        e = np.eye(3)[i]
+        cols.append(np.einsum('pij,pj->pi', dB, np.cross(np.broadcast_to(e, x.shape), x)) - np.cross(np.broadcast_to(e, Bv.shape), Bv))
+    A = np.stack([c.reshape(-1) for c in cols], axis=1)
+    s = np.linalg.svd(A, compute_uv=False)
+    return float(s[-1] / s[0])
+
+
+def mode_basis(D, ys, K, pts=None):
+    """Orthonormal field modes: V [Ns, K] with c = V a; mode j has rms |b_j|/|B_desc| = 1 over the DESC points
+    (all shells), ordered by singular value of the charge -> field map. Returns V, S (all singular values)."""
+    X = D["X"] if pts is None else pts
+    w = 1 / np.linalg.norm(D["B"], axis=1)
+    A1 = basis_jets(X, ys, int(D["NFP"]), order=1) * w[:, None, None]
+    U, S, Vt = np.linalg.svd(A1.reshape(-1, ys.shape[0]), full_matrices=False)
+    return Vt[:K].T / S[:K] * np.sqrt(X.shape[0]), S, A1
