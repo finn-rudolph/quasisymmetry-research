@@ -41,3 +41,29 @@ M1 points out that `swarm/L4/near_axis_rank.txt` evaluates eps = 1/10, 1/1000, 1
 three field elements and not small numbers. The run shows that the minors are not identically zero along the
 helical family, not that they stay non-zero as eps -> 0. The report's sentence "near a helical vacuum axis the rank
 stays 163 (exact)" (Section "What is open after round 2") overstates it and is to be corrected when round 3 is merged.
+
+## M4 (integral identity on a flux torus), ended 14 Nov
+
+Rerun here: `linop_structure.py` (pt, st, tt contain no psi-psi derivative; F_pp occurs in none of the six
+equations) and `surface_2d.py A 10` (235 x 264, rank 233, projection of the kernel on degree <= K:
+[0,0,0,0,0,0,0,1,4,8,31], as recorded).
+
+- Section 1 (a torus identity is a pointwise identity modulo a divergence): ACCEPTED. If the identity holds for all
+  v, the density integrates to zero over every torus for every v, so its Euler operator vanishes and it is an
+  (s,t)-divergence. That P1's criterion is a pointwise left inverse on R is correct: every kernel vector of M_6 has
+  zero 0-jet iff the 0-jet functionals lie in the row space. Nuance: lead 4 was aimed at class (b), where the
+  jets are in Z and no such left inverse exists by definition; on R the identity is Theorem A again.
+- Section 2, C6's lemmas rewritten as identities: consistent with the lemmas as accepted by P1, not re-derived
+  here. New closure of C6 Lemma 3b's sub-case n = 0 (field lines asymptotic) on a whole torus: ACCEPTED. A tangent
+  field B != 0 that is asymptotic at every point forces K <= 0 everywhere, and a closed surface in R^3 has a point
+  with K > 0. For analytic equilibria on nested tori (n = 0 on an open set spreads to whole tori) the sub-case is
+  therefore empty; the smooth local sub-case stays open, as stated.
+- Section 3, rigidity on one flux surface for C != 0 at symmetric seeds: exact computations at nine seeds plus a
+  turning point (CLAIM, one run reproduced). The interpretation via the characteristic covector xi_P (tori are
+  characteristic iff C b_t = 0) is consistent with L3's R6. The conclusion that at the linear level about symmetric
+  seeds with C != 0 a torus identity can add nothing to local rigidity follows from Section 1 and these runs.
+- Section 4, Frobenius defect kappa: the closed formula is checked against a series computation at 101 seeds
+  (not rerun). The retraction of the earlier bulletin claim ("kappa cannot vanish on a torus") is correct: b_psi is
+  only quasi-periodic, and kappa = 0 on a torus gives one scalar condition on the shear.
+- Verdict on lead 4: DEAD at the linear level (moot), as M4 says. What would remain is a nonlinear identity acting
+  on background quantities in class (b), which needs O_2 or class-(b) jets.
