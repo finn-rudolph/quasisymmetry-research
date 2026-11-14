@@ -121,6 +121,11 @@ def evaluate(a):
 print(f"{name} K {K} shells {rhos} transits {ntr} (T={T}) nhel {nhel}; anchor pts {anc.size}; setup {time.time()-t0:.0f}s", flush=True)
 a = np.zeros(K)
 r, J, info = evaluate(a)
+Uj, Sj, _ = np.linalg.svd(J, full_matrices=False)
+for rc in (1e-2, 1e-4, 1e-6):
+    Uk = Uj[:, Sj > rc * Sj[0]]
+    rr = r - Uk @ (Uk.T @ r)
+    print(f"  linear model at start: rank(rcond {rc:.0e}) {Uk.shape[1]}, best residual {np.linalg.norm(rr):.2e} vs {np.linalg.norm(r):.2e}", flush=True)
 print(f"  start: rms breaking per line " + " ".join("%.2e" % v for v in info) + f" | iota {np.round(iotas, 5).tolist()} | {time.time()-t0:.0f}s", flush=True)
 for lam in lams:
     mu = 1e-2 * np.trace(J.T @ J) / K

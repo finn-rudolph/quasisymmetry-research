@@ -82,5 +82,8 @@ Status 11-14 01:00: nu-optimisation done for QA (floor-like in K) BUT nu is near
   Dominant residual: (0,2) omega=-4, i.e. B on axis varying as cos(4 phi), ~1e-5..2e-5 at all rho.
   K=200 (boz_QA_K200.txt): 1.46e-5/7.9e-6/1.87e-5 at dB 9.3e-5 (lam 1e-2) = same as K=100: floor in K at
   K>=100; anchor not binding (lam*dB = 1e-6 << breaking); progress after the first LM step ~2%/iteration.
-  Running: K=400 -> boz_QA_K400.txt. NEXT: radius scan (lines .1/.2/.3 and .3/.55/.8, K=200, lam 1e-2),
-  then QH (neumann.py precise_QH 0.12 32,16 40,20 48,24; nhel auto/±1).
+  K=400 cancelled (K=100 and 200 agree). Validation of K=200 field on independent lines identical to K=100:
+  (0,2) 2.2e-5 (rho .1), 1.0e-5 (.3), 1.3e-5 (.5): the on-axis B variation cos(4 phi) is NOT removed.
+  boz_opt.py now prints the linear-model floor at the start (rank, best residual within range(J)).
+  Queued: scan4.sh (radius scan K=200: lines .1/.2/.3 -> boz_QA_K200_in.txt; .3/.55/.8 -> _out), then
+  scan5.sh (QH: neu_QH.txt, spec_QH_start.txt with auto helicity, boz_QH_K100/200.txt).
