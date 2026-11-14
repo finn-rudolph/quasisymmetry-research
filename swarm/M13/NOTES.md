@@ -46,6 +46,18 @@ content gives a much steeper law (p ~ 6-10 as seen outside), an optimiser/repres
   so the Taylor coefficients of one optimum are not a usable obstruction measure (ill-conditioned). Use F(rho_max).
 - chain1.sh: stallwait W15b (< 2% over 4 its, max 15) -> W075 (warm from W15b end, lines .0125..075, NSTEP 256).
 
+- W15b stopped (stallwait) at it 6: total 1.854e-8, per line 5.7/4.0/5.4/7.7/7.0/12.6e-9, lin floor 1.35e-8;
+  field W15b_end.npz. Per-line SHAPE equals B2's at the same relative radii (normalised by the total:
+  W15b .31 .22 .29 .41 .38 .68 vs B2 .33 .24 .29 .38 .36 .69): self-similar stall profile, scaled by 13.4.
+  VALIDATED (spec3, 60 transits, NSTEP 256, independent lines, spec_W15b.jsonl): rms breaking 9.6e-9 (.0125),
+  6.9e-9 (.0375), 5.8e-9 (.0625), 9.1e-9 (.0875), 1.0e-8 (.1125), 9.5e-9 (.1375), 1.7e-8 (.15); outside 5.6e-8
+  (.175), 1.3e-7 (.2), 4.4e-7 (.25) (local powers 7.6, 6.3, 5.5). Inner content m=0 (on-axis, (0,1) +5.8e-9),
+  at the edge m=4,5 ((4,4) +4.1e-9, (5,-3) -3.6e-9 at .1375).
+- W075 (bz3_QA_W075.txt, warm from W15b end, lines .0125..075, NSTEP 256, BZ_RMAX=.3 needed: no DESC shell
+  below .1): start total 1.3e-8 -> it 0: 1.90e-9 (per line 3.7e-10..1.1e-9, lin floor 1.21e-9).
+  F(.15)/F(.075) <= 9.8 so far (k_eff <= 3.3): the effective exponent DEcreases towards the axis (3.75 -> 3.3).
+  Caveat: RK4 error at NSTEP 256 ~1e-10 per line (10-25% of these values): validate at NSTEP 512.
+
 ## Plan
 1. Warm start from B2_end with lines at rho_max = .15 (.025,...,.15): does F drop by 8 (k=3), 16 (k=4) or more?
    Check first that NSTEP 128 resolves the smaller values (vs 256).
