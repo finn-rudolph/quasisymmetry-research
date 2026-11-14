@@ -1,2 +1,4 @@
 M 11 base residual 1.1937117960769683e-12
 base Killing sv (n, levels<=3): [1.00e+00 4.29e-01 3.17e-01 2.21e-01 1.01e-01 7.20e-18]
+trial 0: |F| 1.0e-05 after 40 it; |x*-x0|_low 1.24e-01; Killing sv [1.   0.42 0.32 0.22 0.09 0.03]
+trial 1: |F| 1.2e-05 after 40 it; |x*-x0|_low 1.41e-01; Killing sv [1.   0.42 0.31 0.22 0.09 0.02]

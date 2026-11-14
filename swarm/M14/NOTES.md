@@ -87,5 +87,9 @@ zmodes.py (M=11, L=5): 11 of the 17 directions have d_z dn = 0 (= the family's z
 constants + rotation about e_z), ALL 17 have d_z^2 dn = 0: the 3 non-symmetric directions are z-LINEAR drift modes
 dn = z dn_1 + dn_0 with dn_1 tangent to the family (first-order 'modulation' of the family parameters along z).
 If they integrate: 'modulated' configurations with rank-2 invariants = counterexamples to T'.
+contin.py results (M=11, Lt=4, 2 trials each; finished during the pause): eps=1e-2: LM stalls at |F| ~1e-5 after 40 it,
+|x*-x0|_low 0.12-0.14, smallest Killing sv of n 0.02-0.03;  eps=1e-3: |F| ~1e-7 after 40 it, |x*-x0|_low 5-7e-3, smallest
+Killing sv < 5e-3 (printed with 2 digits).  INCONCLUSIVE: not converged, too little precision; slow LM convergence
+itself hints at a singular point of W_11.  Rerun with more iterations, full precision, saved x* (next).
 Float GN (tjf.py, gn.py; tjf validated: pinch residual 7e-16, Jacobian = FD to 6e-12): from random starts converges
 trivially at M=5 (W_5 is huge), does NOT converge at M=8 in 60 LM steps (|F| 5e-2, slowly decreasing).

@@ -1,0 +1,5 @@
+M 11 base residual 1.1937117960769683e-12
+base Killing sv (n, levels<=3): [1.00e+00 4.29e-01 3.17e-01 2.21e-01 1.01e-01 7.20e-18]
+trial 0: |F| 1.1e-07 after 40 it; |x*-x0|_low 5.46e-03; Killing sv [1.   0.43 0.32 0.22 0.1  0.  ]
+trial 1: |F| 1.3e-07 after 40 it; |x*-x0|_low 6.70e-03; Killing sv [1.   0.43 0.32 0.22 0.1  0.  ]
+[sw] 16 min since your last sync: update swarm/M14/NOTES.md, then run  swarm/sw sync M14 <TAG> "..."
