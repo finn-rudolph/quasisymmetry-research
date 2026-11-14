@@ -1,0 +1,39 @@
+# M12 NOTES (class (c): all lines closed, C or D varying per line; "Theorem C")
+
+STATUS (14 Nov 13:30): started. Reading done (P1 theoremA, NOTES R15/R24/R38, C3 closed_line_boozer, referee
+reports). Plan below.
+
+## Setting (from P1 R24, C3)
+Adapted coords (psi,s,t), u = d_s, B = d_t, unit Jacobian. Class (c): g_tt = b(psi,t), g_st = c(psi,s),
+g_pt = W = w(psi,t) + Lambda(psi,s), W_t = b_psi + p'. Unknowns E, F (3 vars), Lambda, c (2 vars).
+Relabelling group s -> s + alpha(psi): Rel = {alpha d_s(y,Lambda,c) + alpha'(0, E, -C, 0)} in the extended
+kernel at every solution. P1's conditional theorem (R24): (i) ker M_N^ext(J0) = Rel + junk with zero (N-3)-jet
+(exact mod p, seed A, N = 9, 10); (ii) dim ker of top block T (columns of degree > N-3) does not drop at nearby
+solution jets. (ii) is the missing "structural rank bound".
+
+## Plan
+1. Reproduce R15/R38 and locate the junk (which unknowns, which monomials) at seed A.
+2. Find the structure of the junk (weighted symbol?) and a hand-provable lower bound for dim ker T(J), or a
+   better truncation in which the top block is a pure symbol (like Lemma S).
+3. zeta-form (as M8 did for class (b)): extended kernel = V_ext(B)/Killing,
+   V_ext(B) = {zeta: div zeta = 0, sigma := (L_zeta g)(B,.) has sigma(B) = 0, L_B sigma = 0}.
+
+## Done
+R1 (13:50). Tools: `ext_sym.py` -> `ext_sym.pkl` (six Ricci numerators of the class-(c) normal form with GENERAL
+E,F,W(psi,s,t), b(psi,t), C(psi,s), no background relations; denominators are monomials E^a b^c; linearisation in
+E,F (2nd order), W and C (order <= 2 in psi,s)). `m12lib.py`: 3-variable series mod p, `build(jets, N, unknowns)`
+(extended matrix at ANY background jet), seed and random backgrounds. `test_general.py` reproduces P1's ext_kernel
+numbers at seed A exactly (N=7: rank 259, proj [4,13,18,19,21,27,38,53]).
+R2 (14:00). Top-block kernels (columns of degree > N-k), seed A vs RANDOM (non-solution) jets, N = 7:
+   EFLc (C and D per line): seed A top1..4 = 15,26,32,34;  random = 15,26,26,26
+   EFL  (Boozer form: C flux fn, D per line): seed A 7,11,12,13;  random 7,11,11,11
+   EF   (Theorem A):  5,5,5,5 both.
+ So the top TWO blocks have the SAME kernel at the seed and at random jets (structural); the third block differs by
+ 1 (EFL: = the Rel element alpha' = psi^{N-2}) resp. 6 (EFLc: Rel + 5 more).  Boozer form: junk depth is 2
+ (proj at N=9: [1..8, 12, 19]), so P1's argument works with K = N-2 and top block = 2 degree blocks.
+R3 (hand, frozen coefficients; to be written up). Lemma S_ext (top block, every jet): second-order symbol kernel on
+ allowed h (h_tt = 0, tr h = 0, h_pt, h_st t-independent) = {sym grad zeta}, zeta = (z(a - grad f) + rot chi, f),
+ f, chi, a functions of (x,y) (B0 = e_z), div a = Lap f: dimension 3N+7 (EFLc), 2N+6 (EFL: a parallel to dpsi),
+ N+5 (EF, a = 0). h is AFFINE in z, so the first-order Raychaudhuri symbol maps into z-affine polynomials of degree
+ N-1: dimension N + (N-1) = 2N-1. Hence dim ker >= N+8 (EFLc), >= 7 (EFL) for EVERY jet; equality at seed A
+ (17 and 7 at N=9; 15, 7 at N=7).
