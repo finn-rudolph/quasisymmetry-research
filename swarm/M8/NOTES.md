@@ -44,3 +44,28 @@ F = gcd of two random compressions det(R A_8(lam) C) (content of the 472-minors 
 k = 7, 6, 5, 4 (random non-symmetric B0): F and G are CONSTANT (compressions have degree 6/14/.. but no common
 factor): no codimension-1 degeneracy of rank A_8 met; rank O_2 = 2 on the whole line over the algebraic closure.
 So a hypersurface component of {rank O_2 < 2} cannot involve the jet coefficients of degree 4..7. k = 3,2,1 next.
+
+## R3. {O_2 singular} has CODIMENSION 9, not 1 (exact mod p; zpoint.py) -- P1's "square O_2" reading is wrong
+Z_2 := {7-jets of direction fields n : V(n) at level 8 has a solution with non-zero strain at 0}.
+Witness map: (n, zeta) with zeta in ker A_8(n), S_zeta(0) != 0  <=>  div zeta = 0 and det S_zeta = 0 to degree 7
+(S_zeta n = 0 forces det = 0; S(0) traceless with det 0 has rank 2, so n = ker S_zeta is determined up to a unit).
+So Z_2 = image of W' = {zeta deg<=8 : div = 0, det S = 0 to deg 7, S(0) != 0} under zeta -> ker S_zeta.
+W' is a tower of affine bundles (both conditions are linear in the top part: div and (S_d)_nn) over the irreducible
+cone {S0 traceless, det 0}: irreducible, dim 495 - 240 = 255. Fibre over n in Z_2 = ker A_8(n) (dim 23 + 1 = 24).
+Image dim 231 in the 240-dim space of direction-field 7-jets: codim 9 (= 480 - 472 + 1, the generic determinantal
+codim of a 480 x 472 matrix: the structure linear in B does NOT lower it).
+Check at an exact witness point (zpoint.py 0): A_8(B) zeta = 0, rank A_8 = 471, rank A_8'' = 470 (rank O_2 = 1),
+left kernel 9, tangent conditions w^T A(dB) zeta (w in left kernel) have rank 9 of (9 x 360); f*B directions are
+tangent. So Z_2 is irreducible and smooth of codim 9 there.
+Reading: P1's 8 "extra syzygies" at N = 6 (68 = 60 Bianchi + 8) are forced by the column count (rank <= 163 by
+Lemma S), they are not identities persisting along Z; the obstruction on the v0-family is 9 x 1 (P1: 15 x 7 on
+ker M_5), so class (b) imposes NINE independent conditions on the 7-jet of the direction field at every point
+(at level 8), not one scalar PDE.  Equivalent statement: class (b) <=> u is an admissible non-Killing symmetry
+(div u = 0, det S_u = 0, B || ker S_u; Burby et al.), and Z_2 is the level-8 shadow of that.
+
+## R4. M4's route (ker O_2 = (0,1), i.e. U_s = 0, then C6 Lemma 2): FAILS pointwise
+M9's class-(b) jets (M2's chart jets at X-degree 9, 10 converted to P1's coordinates; rank M_6 = 162, M_6 v = 0 and
+M_7 v = 0 to round-off, v = d_s(E,F)) have E_s(0) = 1 (M2's normalisation e_s(0) = 1, m(0) = 1) and |v(0)| = 2.0-3.3.
+So at class-(b) jets the kernel strain is NOT the direction (0,1): U_s = E_s/b != 0. In zeta-terms: at n in Z_2 the
+kernel strain S_* is determined by the 7-jet of n, but grad psi ~ n x u(x0) depends on the 0-jet of the witness
+(Killing translations), i.e. on the QS structure, not on n: no pointwise reason for E_s = 0.
