@@ -24,6 +24,8 @@ for rho_a in sorted(A):
         continue
     pa, pb = perm(A[rho_a]), perm(B[cand[0]])
     s = "x %.3f tot %.1e/%.1e k %.2f |" % (x, A[rho_a]["rmsb"], B[cand[0]]["rmsb"], np.log(A[rho_a]["rmsb"] / B[cand[0]]["rmsb"]) / np.log(ra / rb))
+    g1 = np.sqrt(sum(v * v for m, v in pa.items() if m >= 1)); g2 = np.sqrt(sum(v * v for m, v in pb.items() if m >= 1))
+    s += " m>=1 %.1e/%.1e k %.2f |" % (g1, g2, np.log(g1 / g2) / np.log(ra / rb))
     for m in range(0, 7):
         if m in pa and m in pb and pb[m] > 0:
             s += " m%d %.1e k %.1f" % (m, pa[m], np.log(pa[m] / pb[m]) / np.log(ra / rb))

@@ -1,9 +1,22 @@
 # M13 notes (QA / QH Boozer-breaking floor against the radius rho_max; continues M5)
 
-Status 11-14 18:15: W0375 (rho_max .0375) running (last step of chain5.sh); QH H1 validation running. Floors .3/.15/.075 done.
+Status 11-14 19:00: main QA result in SUMMARY/result.md. W0375 running (chain6.sh), its NSTEP-1024 validation running; QH warm starts queued.
 
-## SUMMARY (read first; numerical, float64, CLAIM level)
-(nothing yet)
+## SUMMARY (read first; numerical, float64, CLAIM level; details in result.md)
+1. QA floor vs rho_max (warm-start continuation from M5's B2, K 200, 6 axis-relative lines, each run to a stall):
+   F(.3) 2.47e-7, F(.15) 1.854e-8, F(.075) 1.262e-9, F(.0375) <= 1.20e-10 (running at 19:00). All optima
+   validated on independent axis-relative lines (spec3.py; rms per line inside <= 1.3e-7 / 1.0e-8 / 9e-10).
+2. The optima are RESCALED COPIES: at matched x = rho/rho_max every poloidal harmonic m >= 1 scales as
+   rho_max^(3.8..4.1) (m = 3 included; B2->W15b and W15b->W075, inside and outside the optimised region;
+   mscale.py). Stall profiles have the same shape at every rho_max. Edge content always (4,4),(4,2).
+   => a FOURTH-order near-axis obstruction (third order is met; a rho^3 term is <= ~0.2 of rho^4 at .075),
+   as P2/M3/M10 found from the near-axis side. Not a representation floor (K 400: -4% at .3, -11% at .075).
+3. m = 0 scales lower (3.1-4.0) because each optimiser cancels its own RK4 error, an order-0 (on-axis) bias
+   ~4e-10 at NSTEP 256 (measured), with true m = 0 content: validate at 2x NSTEP, compare m >= 1.
+4. One basin: a clean start at rho_max .15 from the precise-QA field (C15) is still descending after 80 its
+   (2.9e-7, 0.35% field change): basin independence not shown.
+5. QH: M5's H1 (rho <= .5) validated on 7 independent lines (rms <= 2.1e-5, start 2-4e-4), far from a floor
+   (near-axis residual still m = 0/1). QH radius test (warm, rho_max .125, .0625) queued in chain6.sh.
 
 ## Setup (copied from swarm/M5, read-only there)
 - `vac.py` (load() looks in swarm/M13, swarm/M5, swarm/L1; DESC data precise_QA/QH.npz read from swarm/L1),
@@ -114,6 +127,12 @@ content gives a much steeper law (p ~ 6-10 as seen outside), an optimiser/repres
   (3.3-3.9) comes from m=0 = on-axis/order-0 compensation content, which is at the RK4 level of the W075
   optimisation (NSTEP 256: ~1e-10, i.e. 10-20% of its inner values): the optimiser cancels the integration
   error with true m=0 content (to be checked on W0375, optimised at NSTEP 512).
+- RK4 artefact CONFIRMED (spec_W075end_n256.jsonl): the same W075_end field measured at NSTEP 256 (its optimisation
+  step) instead of 512 shows (0,1) +3.8e-10 instead of +8.0e-10 at rho .006, rms 6.3e-10 instead of 9.0e-10: the
+  integration error of NSTEP 256 is ~4e-10 in the on-axis (0,1) mode and the optimiser cancelled it with true m=0
+  content. This bias is ORDER 0 (the same at all small rho, independent of rho_max), so it lowers the total-F
+  exponent at small rho_max; scaled as h^4 it is ~7e-9 (NSTEP 128, B2), ~1.3e-9 (192, W15b), ~2.6e-11 (512, W0375).
+  The m >= 1 content is clean. Conclusion: use the per-m scaling (m >= 1), or validate at >= 2x the NSTEP.
 - chain6.sh: W0375 to stall (< 1% over 4 its) -> QH warm start from H1 at rho_max .125 (NSTEP 192) -> QH .0625.
 
 ## Plan
