@@ -1,0 +1,2 @@
+N=12: unknowns 165, equations 165+2; gamma=0.6
+start 0: res 9.8e-01 (600 ev, 130s) sin(gF,gG)=0.26 G0=0.63 Killing defect by K: 4:3e-01 5:2e-01 6:2e-01 7:2e-01 8:6e-02 9:3e-02 nullity 30 |y|=9501.3

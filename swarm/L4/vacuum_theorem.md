@@ -66,3 +66,32 @@ Status: proof = P1's refereed Theorem A + steps 1–3 (new, short) + exact rank 
 (c) $C$ not a flux function: all field lines closed on an open set;
 (d) the degenerate stratum of the test, $dF\wedge dG\equiv0$ with $G\not\equiv0$ (for (V0) only), or
     $G\equiv0$ (C7: then symmetric, `swarm/C7/resonant_vacuum_lemma.md`).
+
+## Lemma 3 (proved, by hand): no symmetric vacuum field has a closed axis
+Let $B=\nabla\chi$ be a vacuum field on a neighbourhood $V$ of a closed curve $\Gamma$, with nested compact flux tori
+shrinking to $\Gamma$, field lines dense on a dense set of these tori. Then $B$ has no Euclidean symmetry.
+
+*Proof.* Let $\xi\ne0$ be Killing with $L_\xi B=0$. Its flow maps field lines to field lines; the image of a dense
+line of a torus $T$ is a line whose closure is the 2-torus $e^{\tau\xi}T$, which for small $\tau$ lies in $V$, hence
+on one torus $T'$ of the family, and must equal $T'$. So the flow permutes the tori, and the core $\Gamma$ is
+invariant: a compact union of orbits of a 1-parameter Euclidean group. Screw motions and translations have no
+compact orbits, and the zero set of a rotation is a line; so $\xi$ is a rotation and $\Gamma$ a circle around its
+axis. Then $B=\nabla\Psi\times\nabla\varphi+F\nabla\varphi$ with $F$ constant and $\Delta^*\Psi=\Psi_{RR}-\Psi_R/R+\Psi_{zz}=0$.
+Each dense line lies in a level set of $\Psi$, so $\Psi$ is constant on the tori: $\Psi=g(\psi)$. If $g$ is
+constant near $0$ the field is $F\nabla\varphi$ (all lines closed: excluded). Otherwise $\Psi$ has a strict local
+extremum on the meridional section of $\Gamma$ (closed level curves around it), which the strong maximum principle
+for $\Delta^*$ (elliptic, no zeroth-order term) forbids. $\square$
+
+## Theorem V3 (global, modulo class (b)): weakly QS vacuum fields with a closed axis
+Let $B=\nabla\chi$ be weakly quasisymmetric on a solid torus with nested flux tori around a regular closed magnetic
+axis $\Gamma$ (Lemma 2's regularity), field lines dense on a dense set of tori. Then $C=u\cdot B=c(\psi)$, $c\not\equiv0$
+near $\Gamma$, and on every shell where $c\ne0$ the adapted 8-jet of $(E,F,b,w,C,p')$ lies in the determinantal set
+$Z=\{\operatorname{rank}M_6\le162\}$ at every point. In other words: such a field exists only in class (b); one point
+with jet in $R$ (for instance any point whose jet is close to one of the seeds V1–V3, HV1–HV3) rules it out.
+
+*Proof.* $C$ is a first integral (V2 step 1), constant on each torus with dense lines, so $c(\psi)$ by density
+and continuity. $c\equiv0$ near $\Gamma$ contradicts Lemma 2. Where $c\ne0$, a point with jet in $R$ makes $B$
+Euclidean-symmetric (V2), contradicting Lemma 3. $\square$
+
+Note the contrast with $\nabla p\ne0$: there axisymmetric tokamak equilibria exist, so Theorem A gives "symmetric
+or class (b)"; for vacuum the symmetric alternative is empty, so the statement is "class (b) or nothing".

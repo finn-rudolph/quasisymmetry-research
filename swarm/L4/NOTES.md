@@ -45,6 +45,11 @@ Status: round 5 (Lemma 2: C=0 class excluded at a regular closed axis). Next: cl
 6. Jet search (`jetsearch.py`), first run N=10 (gauge G(0)=1, chi_yz=0): all converged jets on the degenerate
    branch gF || gG at 0 (sin = 0.00), as C7 found. Gauge changed to |gF x gG|(0) = 1.
 
+7. **Lemma 3 + Theorem V3** (proved given V2) in `vacuum_theorem.md`: no Euclidean-symmetric vacuum field has nested
+   tori (dense lines) around a closed curve (invariant core => rotation; axisymmetric vacuum flux obeys the maximum
+   principle, no O-point). Hence a weakly QS vacuum field with a regular closed axis exists only in class (b):
+   C != 0 near the axis (Lemma 2) and every adapted 8-jet in Z = {rank M_6 <= 162}.
+
 ## Ideas / reasoning recorded
 - At an axisymmetric seed chi0 = a*phi + f(R,z), perturbation e^{lam phi} k(R,z): dT = -(lam/R) E_lam k with
   E_lam k = {G,H} dF + {H,F} dG + {F,G} dH (2D brackets), dF = 2 D k, dG = grad k.grad F + 2 D^2 k,
