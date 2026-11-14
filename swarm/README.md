@@ -162,7 +162,7 @@ four running at a time; a queued lane starts when a running one ends. "Open item
 | M3 | The near-axis obstruction as a quadratic form in the non-circularity (lead 3, not yet taken up) | compute, prove | now (ended) |
 | M4 | An integral identity on a flux torus (lead 4, not yet taken up) | prove (speculative) | now (ended) |
 | M5 | Near precise QA/QH: weaker anchor, QH with more lines (open item 3; continues L1) | construct / measure | after M1 (cores 0-3) |
-| M6 | Theorem B without conditions (G1-G3, Corollary B2 on all of Omega) (open item 2; continues L3) | prove | after M4 (cores 12-15) |
+| M6 | Theorem B without conditions (G1-G3, Corollary B2 on all of Omega) (open item 2; continues L3) | prove | after M4 (cores 12-15), ended |
 | M7 | Closed lines: a smooth order-by-order solver; the shell with other seeds (open item 5; continues L2) | construct / prove | after M3 (cores 8-11) |
 
 Everything above applies, with these changes:

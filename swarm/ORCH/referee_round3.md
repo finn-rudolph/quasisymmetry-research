@@ -121,3 +121,38 @@ Q = |o| = 0.09557, as recorded. So P2's fourth-order floor 0.10 eps^2 is reprodu
   Q(xi) = (xi.u)(xi.B)): numerical identification with principal cosines 1.000000 at N = 5, 6, 7 and two base points.
   CLAIM (exact identification of the symbol, numerically); the lower-order part is not in closed form. The
   characteristic covectors xi.u = 0 or xi.B = 0 fit L3's and M4's characteristic picture.
+
+## M6 (Theorem B without conditions), ended 14 Nov
+
+Rerun here: `tangent.py 11` (exact mod 67108859, 12 min): output identical to `tangent_s11.txt` (accident at
+t* = 56229855, rank M_6 = 162 with one extra kernel vector of lowest degree 5, dim T SymFlat5 = 42 = rank of the
+symmetric parametrisation, rank Lambda = rank Lambda_Q = 1 on T SymFlat5).
+
+- Lemma 1' (boundary jets are formally symmetric, without Cauchy-Kovalevskaya): ACCEPTED. On each component of U
+  near x0 the field u is a Killing field fixed by its 1-jet, so the components agree; u - xi has vanishing 8-jet
+  at x0, hence L_xi B has vanishing 7-jet and the Taylor polynomial of (B, p) is xi-invariant to the order that
+  fixes J_x0. The reduced equation is solved for one second derivative, so a jet satisfying it to finite order
+  extends to a formal solution. All rank statements are about formal jets, so formality suffices.
+- Lemma D (the columns of degree >= 5 see only the low part): ACCEPTED (index count as written).
+- Proposition C* (accident jets are locally regular under (A1)-(A4), all about explicit symmetric 5-jets):
+  ACCEPTED. Checked: curve selection on the semialgebraic failure set; rank exactly 162 along the curve and
+  analytic extension of the kernel bundle to eps = 0 with fibre ker M(J0); the induction H_n (v_1..v_n of degree
+  >= 5, so the s-free 5-jet stays on N to order n, which needs N to be a regular zero set: 89 - 47 = 42, as
+  recorded); case (i) via the constant-rank decomposition along a curve in A cap N; case (ii) via
+  [Q(L) k]_m = dQ(delta) a, so Lambda(delta) = 0 forces d mu(delta) = 0, against mu(L(eps)) = c eps^m. Step (0)
+  (ker Lambda = T(A cap N)) uses that Lambda has rank one on T N, which is the computed (A4).
+- Section 4, the verification of (A1), (A2), (A4) at F_p-reductions of rational accident points, two primes, and
+  the transfer "non-zero at one reduction => non-zero on a Zariski-open subset of the irreducible A": ACCEPTED
+  (irreducibility of A cap Sym rests on (A3)). (A3) itself (the root of the degree-1 minor is a true accident for
+  all data) is a Monte Carlo identity test, 12 of 12 lines at two primes: strong evidence, not a proof, as M6 says.
+- Theorem B' and Corollary B1' (no interface across generic accident surfaces): ACCEPTED given (A3). What remains
+  is stated correctly: boundary jets lie in {grad P = 0} u (A \ A*) u G; u is Killing on Omega when the set of
+  orbit-space points with such jets has topological dimension 0, which is generic but not automatic (a ridge of
+  degenerate critical points of P, a curve of degenerate accidents, or an open set with |B| constant along the
+  lines would defeat it). The last alternative is a real exception (non-rigid isodynamic examples exist).
+- Corollary B2' (repair of L3's B2): ACCEPTED under its hypotheses (a) (bad set on finitely many non-degenerate
+  critical orbits of P0 = p0 + |B0|^2/2) and (b) (nearby formally symmetric jets with grad P != 0 are locally
+  regular, a local form of G1). The implicit-function step and the use of L3's Lemmas 2 and 3 are correct; the
+  choice of the tube T must be made after shrinking to a neighbourhood of S0, which the proof implies.
+- Open after M6: (A3) as an identity (closed form of the accident scalar), local regularity at grad P = 0, G1 in the
+  weak form (G contains no hypersurface of Sym).
