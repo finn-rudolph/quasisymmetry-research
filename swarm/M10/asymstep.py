@@ -32,6 +32,9 @@ for s in (0.03, 0.1, 0.3):
         k1, sv1, _ = tdim(z1, v1)
         pz1 = bf.pa.unpack(jnp.array(z1))
         oddsz = np.linalg.norm(z1[par[:bf.na] < 0])
+        dinv = max(float(np.abs(np.array(pz1[k]) - np.array(pz[k])).max()) for k in ('G', 'I', 'iota', 'pp'))
+        b1 = np.hypot(float(pz1['B'][0][0, 0]), float(pz1['B'][0][1, 0])); b10 = abs(float(pz['B'][0][0, 0]))
+        print("   max change of flux functions (G,I,iota,pp) %.1e ; |B_1| change %.1e" % (dinv, abs(b1 - b10)))
         print("step %.2f trial %d: |C| %.1e  dim T %d  s.v. at cut %s | odd part of za %.2e | iota0 %.4f etabar %.4f B1s %.2e B2s %.2e B3s %.2e" % (
             s, trial, nc, k1, " ".join("%.1e" % x for x in sv1), oddsz, float(pz1['iota'][0]), float(pz1['B'][0][0, 0]),
             float(pz1['B'][0][1, 0]), float(pz1['B'][1][2, 0]), float(pz1['B'][2][2, 0])), flush=True)
