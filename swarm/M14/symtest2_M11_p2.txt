@@ -1,0 +1,4 @@
+M 11 L 5 dim T 17
+dim of u-only tangent directions (dn = 0 on L-jets): 2
+rank of Killing images of n: 5
+dim T_sym(n) (n keeps a Killing symmetry to first order): 14 of 17

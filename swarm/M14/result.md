@@ -38,7 +38,7 @@ At a Riccati-family point (`zjet.py`; tangent space of all levels 0..M, `tangent
 - Second order: W.Q(v, v) = 0 identically for generic tangent vectors at M = 11 and 12 (W_M smooth at the point);
   junk-junk products enter only above level 12, so the test is exact at these truncations.
 Reading: rank-2 deformations very probably branch off the translation-invariant family, i.e. T'' fails at least
-formally near it.  Not proved: obstructions beyond second order or beyond level 12.  Second prime: see NOTES.
+formally near it.  Not proved: obstructions beyond second order or beyond level 12.  Second prime 33554393 (M = 11): identical counts.
 
 ## 5. Consequence for class (b)
 Without force balance the twisted case does not close by the frame/symmetry argument: Conjecture T is false, and

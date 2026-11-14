@@ -1,6 +1,6 @@
 # M14 NOTES (C4's Conjecture T: twisted, curved strong QS is Killing)
 
-## SUMMARY (14 Nov ~19:00)
+## SUMMARY (14 Nov ~21:00; lane handed back, context)
 1. CONJECTURE T IS FALSE AS STATED (exact, 2 primes; counterexample.md, zfam.py, zfam2.py, zjet.py): translation-
    invariant pairs (n, u) (z-independent) with twist, curvature, div n, n(u.n) all != 0 and S_u != 0; a finite-dim
    Riccati family (3 regular ODEs) and a sub-family with an ARBITRARY function F(s) (|nbar| const).  B = Phi(psi) n/j
@@ -22,8 +22,9 @@
    rank2.py (M=12): the first-order variation of dtau ^ d(div n) at the base point is non-zero exactly off the
    symmetric subspace (rank 1 over T, 0 on T_sym): these directions make the invariants FUNCTIONALLY INDEPENDENT.
    => strong formal evidence that RANK-2 deformations branch off the counterexample family: T'' is doubtful, and the
-   twisted case of class (b) is unlikely to close without force balance.  Second prime (M=11 chain) running
-   (*_p2.txt).  Not proved: higher orders / M -> infinity.
+   twisted case of class (b) is unlikely to close without force balance.  Second prime 33554393 (M=11 chain,
+   *_p2.txt): identical (T 17, T_sym 14, u-only 2, kernel 73, cokernel 294, W.Q = 0, omega1 rank 1 / 0 on T_sym).
+   Not proved: obstructions beyond second order or beyond level 12.
 Next steps: (a) M=12/13 second-order (and higher-order) tests; (b) the admissible drift space D(P) in family
 parameters (dual-number derivatives of zjet) and a modulation ansatz P(z); (c) if a rank-2 family exists: force balance
 on it (M9/M15 chart); (d) homogeneous case: Lie algebra R x_M R^2, M = [[0,a],[-1,c]], c = -div n != 0 (non-unimodular,
