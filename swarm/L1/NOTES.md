@@ -16,6 +16,11 @@ Verdict so far (numerical, float64, evidence: CLAIM level):
    damping K=200 converges at ~1e-6 (s<=.3). scan7.sh (queued after scan6) runs K=100 and K=400 in s<=.3:
    results in boz_QA_K100_in.txt / boz_QA_K400_in.txt (compare the 'it 7' line with K=200: 1.1/1.3/1.6e-6).
    Saturation at ~1e-6 for K=400 => floor (obstruction or optimiser); clear decrease => no floor seen yet.
+   UPDATE 02:15: K=100 (boz_QA_K100_in.txt) reaches the same 1.2e-6/1.3e-6/1.8e-6 (it 5) as K=200; linear-model
+   floor at the start 1.85e-6 (K=100) vs 1.64e-6 (K=200): saturated in K. BUT lam*dB = 1e-3*2e-3 = 2e-6 is as
+   large as the breaking, so the anchor may set this floor. scan7's K=400 run was cancelled; scan8.sh continues
+   the K=200 s<=.3 solution with lam 1e-4 then 1e-5 (BOZ_INIT) -> boz_QA_K200_in2.txt. If breaking keeps
+   falling there: floor is the anchor (no obstruction seen); if flat ~1e-6: a floor at this distance.
 
 ## Plan (from MISSION.md, concretised)
 1. Export DESC precise_QA / precise_QH (B at volume points in shells of rho, boundary R,Z) -> `desc_export.py` (copy of ORCH/lead1).
