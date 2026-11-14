@@ -298,7 +298,7 @@ root rank A_8 = 471 (random g_2: 472); d Theta / d f_3 != 0 there.
 Read `swarm/M12/theorem.md` Sections 1-6 and checked Sections 2, 3, 5 line by line; 5b in outline.
 Rerun here at a third prime, p = 16777213 (`certify.py 1`, M12_PRIME = P1_PRIME = 16777213): seeds A, C, D,
 Boozer form N = 7: rank 259/276, projection [1,...,6,10,17], top kernels [7,11,12,13]; general form N = 9: rank
-507/550, projection [1,...,7,13,26,43], top kernels [17,30,36,37]; Boozer solution jet: top kernels [7,11,12,13].
+507/550, projection [1,...,7,13,26,43], top kernels [17,30,36,37]; Boozer solution jet: top kernels [7,11,12,13]; general-form solution jet (N = 9): top kernels [17,30,36,37].
 All identical to M12's two primes.
 
 **Theorem C, Boozer form (C a flux function, D varying from line to line): ACCEPTED.** Statement: a QS equilibrium
