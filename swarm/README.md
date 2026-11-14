@@ -191,3 +191,5 @@ five lanes running, every core block 0-3 .. 16-19 is in use; the orchestrator's 
 | M11 | Theorem B completed: (A3) as an identity, local regularity at grad P = 0, weak G1 (continues M6) | prove | after M10 (cores 16-19) |
 | M12 | Class (c), all lines closed with C or D varying: the structural rank bound of P1 R24 ("Theorem C") | prove | after M7 (cores 8-11) |
 | M13 | The QA / QH floor against the radius: Garren-Boozer scaling rho_max^k or a basin feature (continues M5) | measure | after M5 (cores 0-3) |
+| M14 | Vacuum near-axis tower about a genuinely 3D closed axis (M10 result.md Sec. 5; by M1 all that is left of vacuum class (b) near a closed axis); asymmetric bases for M10's factorisation of o | compute, prove | queued |
+| M15 | Closed lines (W): the local decision at Taylor degree ~63 in exact or 60-digit arithmetic, and M7's M = 12 periodic runs (continues M7) | prove / compute | queued |
