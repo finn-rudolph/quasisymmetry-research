@@ -10,8 +10,10 @@ Verdict so far (numerical, float64, evidence: CLAIM level):
    QA rms breaking/line ~1.1-1.6e-6 (s<=.3), 2-3.5e-6 (s<=.5), 1.7-6.8e-6 (s<=.8) vs 1.5-7e-5 at the start;
    validated on independent lines (QA s<=.3: max mode 1.0-1.3e-6 at rho .1-.3). QH lines .2/.35/.5: 3.4e-4/
    2.9e-4/2.3e-4 -> 2.8e-6/7.0e-6/7.7e-6 after 8 its (dB 1.3%, boz_QH_K200_mid.txt), still falling ~2x/it at
-   the end: no floor reached for QH either (not yet validated on independent lines:
-   fl_spectrum.py precise_QH swarm/L1/boz_precise_QH_K200_r0.5_l0.001_mid.npz 0.2,0.3,0.4,0.5 60 1).
+   the end. BUT NOT VALIDATED: on independent lines (spec_boz_QH_K200_mid.txt) max mode/B00 = 1.6e-5 (rho .2),
+   6.2e-5 (.3), 5.1e-6 (.4), 1.8e-3 (.5; iota 1.264, likely an island/broken surface) vs start 4.1e-4 (.2),
+   2.6e-4 (.5). With 3 lines and a 1.3% field change the QH optimum overfits the traced lines; needs more lines
+   (e.g. 5-6) and a smaller step / stronger anchor.
 3. Open: floor vs resolution. K=100 vs 200 gave the same value only with strong LM damping (artefact); with weak
    damping K=200 converges at ~1e-6 (s<=.3). scan7.sh (queued after scan6) runs K=100 and K=400 in s<=.3:
    results in boz_QA_K100_in.txt / boz_QA_K400_in.txt (compare the 'it 7' line with K=200: 1.1/1.3/1.6e-6).
@@ -27,8 +29,7 @@ Verdict so far (numerical, float64, evidence: CLAIM level):
    breaking keeps decreasing slowly and ill-conditionedly as the field moves away. Neither geometric decay
    (exact solution) nor a floor (obstruction) is established.
 4. Next steps: (a) longer continuation lam->0 from boz_precise_QA_K200_r0.3_l1e-05_in2.npz, record breaking
-   vs dB (limit 0 or not?); (b) K=400 with lam 1e-5; (c) validate in2 and QH on independent lines
-   (spec_boz_QH_K200_mid.txt may already hold the QH validation); (d) only if breaking reaches ~1e-10:
+   vs dB (limit 0 or not?); (b) K=400 with lam 1e-5; (c) validate in2 on independent lines; redo QH with 5-6 lines; (d) only if breaking reaches ~1e-10:
    nu/Killing/Poincare/mpmath acceptance tests.
 
 ## Plan (from MISSION.md, concretised)
