@@ -1,7 +1,10 @@
 # M14 NOTES (C4's Conjecture T: twisted, curved strong QS is Killing)
 
-STATUS (14 Nov ~15:10). Jet solver for F1 works (tj.py, explore1/2.py). First counts below. Next: validate on the
-degenerate non-Killing families (must pass), then decide whether the generic twisted branch is formally empty.
+STATUS (14 Nov ~15:35). CONJECTURE T AS STATED IS FALSE: z-independent (translation-invariant) family of non-Killing
+(n, u) with twist, curvature, div n != 0 (counterexample.md, zfam.py; exact Cartesian check, 2 primes).  These n have a
+Killing symmetry (rank-1 invariants, graph-like flux surfaces); refined statement T' (n without Killing symmetry) open.
+Next: force balance on the family; tangent space of the jet variety at a family point (is the family isolated?);
+T' via the generic jet branch.
 
 ## Formulations (by hand, to be checked)
 Data: Euclidean R^3, unit n, alpha = n^flat, tau = n.curl n != 0 (alpha contact), Reeb R = curl n/tau,
@@ -54,3 +57,11 @@ d_l(h) = dim of admissible X_l seen with lookahead h (levels l..l+h), at fixed l
 So the generic branch shrinks with each lookahead (11 -> 4 -> 3 -> 2): heading to finite type; the degenerate
 families keep larger fibres.  Greedy generic data become inconsistent at level 5 (lookahead 3) = where the level-8
 conditions on X_4 turn quadratic (X_4 X_4 enters level 8): not yet a proof of emptiness.
+
+## R4. COUNTEREXAMPLE to Conjecture T (exact; counterexample.md, zfam.py)
+n, u independent of z: chart ubar = d_s, nbar = d_t, X_t = T/h, X_s = aT + bN, a = F(s)g(t) + G(t), Riccati
+F' = c2F^2 + c1F + c0, ODEs (1)-(3) for (h, G, b); u = d_s - F d_z, n = d_t + (g/h) d_z.  tau = -n3^2 (G/g)'/j,
+div n = j'/j, c = u.n = G/h.  Cartesian residuals of |n|^2-1, S_u n, div u, [u,n] vanish to degree 7 (p = 67108859)
+and 8 (p = 33554393); twist, kappa, div n, S_u non-zero at the base point.  B = Phi(psi) n/j(t) is strong QS with
+J.B != 0, |B| non-constant on surfaces; flux surfaces z = U(s) + V(t) + const (graphs, not tori).  n has the Killing
+symmetry d_z: irrelevant for nested tori (counterexample.md, Consequence 2), so the class-(b) statement is T'.
