@@ -37,5 +37,20 @@ exist -> LM evidence unreliable; now: completing the system (Raychaudhuri) and o
   normal-form coordinate s instead of e: contains the symmetric solutions; used as a solver calibration),
   fix_es (fix e_s(0) in gauge s). batch_lm.py runs many seeds.
 
+- batch_lm.py (C(0) fixed, |X_e(0)|=1, same random starts): N=4: 6/15 converge (C0 = 0.3, 0.7, 1.5: 2/5 each),
+  failures crawl to beta0 ~ 5, |y| ~ 12 (degenerate direction). N=5: 0/4 so far (incl. seeds that converge at N=4),
+  same crawl. (batch_N4_x1.txt, batch_N5_x1.txt)
+- Working hypothesis (to test): in the plain system the stage-5 conditions are rho at degree 2 (6); the stage-4
+  freedom absorbs 5 of them (ray-system rank +5 not +6), the 6th is a scalar condition Psi_0 on the 3-jet (the
+  third-order hidden condition at the base point). If Psi_0 cannot vanish for C != 0, that is the obstruction;
+  it must be invisible to P1's linearisation at symmetric seeds (v0-family free up to X-stage 6), e.g. quadratic
+  in the non-symmetry. Test: 'ray' system at N=4 (queue1.sh), and the s-gauge with e_s(0)=1.
+  RESULT: hypothesis FALSE in this form: the ray system (rho imposed to degree N-2) has C != 0 solutions at N=4
+  (1/4 so far, batch_N4_ray.txt), so the 3-jet is not obstructed by Psi_0.
+- symbol_at_sol.py: at points satisfying the degree-0 equations the symbol rank is LOWER than at random jets
+  (plain: kernel 17,23,30,38,47,57 for N=3..8 ~ C(N+2,2)+N+4, cokernel 3,10,20,33,49,68). Reason found: R2
+  (e = |grad p|^2) is a zeroth-order (algebraic) gauge condition for the third coordinate; its symbol vanishes on
+  the gauge direction v || X_e (X_e . grad p = 0). So the random-point counts above are not the relevant ones.
+
 ## Dead ends
 (none yet)

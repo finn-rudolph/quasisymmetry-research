@@ -56,3 +56,11 @@ within the chart means mu -> 0, |X_e| = sqrt(U)/mu -> infinity (U = |u|^2 = (e +
 ## Jet degrees (Taylor degree N in X)
 X_q, G, Delta, mu, nu, A: degree N-1 (beta, C, D to degree N-1); R1, R2 kept to degree N-1; R3 to N-2.
 All unknowns of top degree (X at N, beta, C, D at N-1) enter the top equations linearly.
+
+## Formal structure (symbol_rank.py, float SVD at random jets; N = Taylor degree of X)
+Stage N: new unknowns X at degree N (3 C(N+2,2) minus gauge), beta/C/D at degree N-1; new equations R1, R2 at
+degree N-1, R3 at degree N-2. Top-block kernel 3N+7; cokernel 2 C(N-1,2) = the closure identity (degree N-3)
+plus one more scalar family: a hidden second-order consequence, the Raychaudhuri equation
+rho = tr((grad B)^2) - Laplace(p + b/2) = div(force balance) (holds on every solution with div B = 0).
+With rho added as an equation: kernel N+10, cokernel 2 C(N-1,2) + C(N-2,2): one further hidden scalar condition
+of third order (not identified).

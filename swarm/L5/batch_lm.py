@@ -9,6 +9,7 @@ cs = [None if c == 'free' else float(c) for c in sys.argv[3].split(',')]; ns = i
 extra = tuple(a for a in ('ray', 'com') if a in sys.argv)
 gauge = 's' if 'gs' in sys.argv else 'e'
 START = next(((int(a.split(':')[1]), a.split(':')[2]) for a in sys.argv if a.startswith('from:')), None)
+BOX = next((float(a[4:]) for a in sys.argv if a.startswith('box=')), None)
 fes = next((float(a[3:]) for a in sys.argv if a.startswith('es=')), None)
 for c in cs:
     S = Chart(N, fix_Xe=fx, fix_C=c, extra=extra, gauge=gauge, fix_es=fes)
@@ -24,7 +25,15 @@ for c in cs:
                 continue
             So = Chart(START[0], fix_Xe=fx, fix_C=c, extra=extra, gauge=gauge)
             y0 = S.pad_from(So, np.load(START[1].replace('SEED', str(sd)).replace('CVAL', str(c))))
-        r = least_squares(fun, y0, jac=jac, method='trf', xtol=1e-15, ftol=1e-15, gtol=1e-15, max_nfev=maxfev)
+        bounds = (-np.inf, np.inf)
+        if BOX is not None:
+            lo, hi = -BOX * np.ones(S.ny), BOX * np.ones(S.ny)
+            ib = S.off[3]                      # beta(0)
+            lo[ib], hi[ib] = 0.3, 3.0
+            y0 = np.clip(y0, lo + 1e-9, hi - 1e-9)
+            bounds = (lo, hi)
+        r = least_squares(fun, y0, jac=jac, method='trf', xtol=1e-15, ftol=1e-15, gtol=1e-15, max_nfev=maxfev,
+                          bounds=bounds)
         d = S.parts(jnp.asarray(r.x))
         Xe0 = np.linalg.norm([float(d['Xq'][2][k][0]) for k in range(3)])
         print(f"N={N} C0={c} seed={sd}: |F|={np.linalg.norm(r.fun):.2e} nfev={r.nfev} |grad|={np.linalg.norm(r.grad):.1e} "
