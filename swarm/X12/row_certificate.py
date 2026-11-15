@@ -60,7 +60,7 @@ if centered:
         direct=sum(v*raw[j] for j,v in coeff.items());assert abs(p0-direct).upper()<arb('1e-60')
         bounds.append((p0,sum(abs(v) for v in grad.values()),sum(abs(v) for v in quad.values()),third,sum(abs(v) for v in coeff.values()),slope));counts.append(count)
     print('CENTERED exact cubic counts',counts,'center comparison PASSED',flush=True)
-radii=['1e-40','1e-25','1e-15','1e-9','1e-6','1e-3','2e-3','5e-3','1e-2','2e-2','5e-2','1e-1','2e-1','5e-1','9e-1']
+radii=['1e-40','1e-25','1e-15','1e-12','1e-11','1e-10','2e-10','5e-10','1e-9','1e-6','1e-3','2e-3','5e-3','1e-2','2e-2','5e-2','1e-1','2e-1','5e-1','9e-1']
 for radius in radii:
     rho=arb(radius)
     if not centered:
