@@ -1,0 +1,8 @@
+stage 4: |resid| 1.2e-13; rank J = 20 of 20 eqs (gap 4.1e-04|0.0e+00), kernel 32 (expected dim Z_L + L = 32); fixed-F: rank 20 of 42 cols -> kernel 22 (gap 7.1e-05|0.0e+00)
+stage 5: |resid| 1.6e-13; rank J = 35 of 35 eqs (gap 6.4e-06|0.0e+00), kernel 40 (expected dim Z_L + L = 40); fixed-F: rank 35 of 60 cols -> kernel 25 (gap 2.8e-07|0.0e+00)
+stage 6: |resid| 2.6e-12; rank J = 56 of 56 eqs (gap 6.3e-08|0.0e+00), kernel 46 (expected dim Z_L + L = 46); fixed-F: rank 56 of 81 cols -> kernel 25 (gap 1.1e-09|0.0e+00)
+stage 7: |resid| 2.6e-11; rank J = 83 of 84 eqs (gap 5.3e-09|1.1e-10), kernel 50 (expected dim Z_L + L = 49); fixed-F: rank 80 of 105 cols -> kernel 25 (gap 1.6e-09|2.9e-10)
+stage 8: |resid| 9.3e-11; rank J = 114 of 120 eqs (gap 2.0e-09|2.6e-10), kernel 54 (expected dim Z_L + L = 48); fixed-F: rank 106 of 132 cols -> kernel 26 (gap 3.3e-09|9.7e-10)
+stage 9: |resid| 2.1e-09; rank J = 149 of 165 eqs (gap 2.9e-09|7.4e-10), kernel 58 (expected dim Z_L + L = 42); fixed-F: rank 136 of 162 cols -> kernel 26 (gap 1.5e-09|8.4e-10)
+stage 10 at X3 point: weight-9 equations 55, new unknowns 43, rank 27 (expected 27), lower-weight residual 2.1e-09;
+   |r_9| before 8.485e+07, least-squares obstruction |r_perp| = 1.758e-01 (relative 2.07e-09)

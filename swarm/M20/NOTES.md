@@ -1,51 +1,37 @@
 # M20 NOTES
 
-STATUS (15 Nov ~10:05): PAUSED by the orchestrator (usage window). Lane NOT finished; no result.md, no theorem.md yet.
-Decision (rigidity / existence): NOT reached. Established so far: two normal forms with explicit Ricci tensors, the flow
-form, the ADM split, the first hidden condition in closed form, M16's counts reproduced. No run is in progress.
+STATUS (15 Nov ~15:15, resumed session): theorem.md (Lemmas 1-7) and result.md written. Outcome: precise reduction (c) with
+closed-form compatibility conditions; NO decision; the search for a real positivity / sign argument was negative
+(result.md Sec. 4). All machine checks listed below pass.
 
-## RESUME HERE
-### Established (evidence level)
-- Normal form I, coords (psi,chi,t) (Sec. 2), and II, coords (psi,F,chi) on U (Sec. 6): hand proof (Sec. 1-2, 6) +
-  exact symbolic Ricci tensors (`nf_ricci.py` -> `runs/nf_ricci.pkl`, `nf2_ricci.py` -> `runs/nf2_ricci.pkl`).
-  Ricci = 0 exactly on the translation seed chi = z + (x^2-y^2)/2 (`check_seed.py`). NOTE: the Cartesian frame
-  relations printed in `runs/check_seed.txt` are left unsimplified by sympy (sqrt((x^2+y^2)^2) not reduced); they are
-  zero for x, y > 0 by inspection, not by a clean machine "0".
-- Flow form (Sec. 4): hand proof only (short; in Sec. 4), not machine-checked.
-- ADM split (Sec. 5): exact symbolic (`nf_eqs.py`, `nf_split.py` -> `runs/nf_eqs.pkl`, `runs/nf_split.pkl`).
-- First hidden condition L1, algebraic and linear in the strain (a,b) = (p_chi, mu_chi): exact symbolic identity
-  d_chi tau1 = sum lam_i D K_i + sum nu_i K_i + L1/(2p) (`strain_sys.py` -> `runs/strain_sys.pkl`; K1, K2 = MIXED
-  Einstein components G^chi_psi, G^chi_t; the upper components G^{chi t} are NOT pure Codazzi, first attempt failed for
-  that reason).
-- `check_slice.py` (exact symbolic, last run, output only on screen, not saved): tau1 = 2 F^3 p^3 [2 kappa_gamma - Lap N/N - c];
-  tr K = -F_t/(2F^1.5); Gauss numerator = -2 F^2 p^3 [2 kappa - trK^2 + |K|^2]; c_b = monomial * Hess_gamma(F^-3/4)(e1,e2).
-  The c_a check printed a NON-simplified residual: every term cancels in pairs once sqrt(F p) = sqrt(F) sqrt(p)
-  (checked by hand, term by term), but there is no clean machine zero yet.
-- Counts (Sec. 3 and 4): by hand; they reproduce dim Z_4 = 28 and M16's increments. Not machine-checked.
-### Hand-derived, NOT yet machine-checked (do not cite as verified)
-- d_chi k = (2 L_beta k)^o + E^o(gamma) + N |k|^2 gamma (trace-free part LINEAR in k; uses beta(log N) = -N trK).
-- divdiv(f k) + (1/3)<k, Hess f> = 0, f = F^(-3/4) (consistent with the c_b check above).
-- Strain is finite type on a slice given the background (Codazzi + L1: Pfaffian system with one real parameter, needs
-  the trace-free Hessian of F^(-3/4) != 0). How this pivot relates to M21's pivots (W0, strain quadric, umbilic of the
-  level surface, K_F) is NOT worked out.
-### Ideas that turned out empty (do not repeat)
-- "u-translation lies in the kernel of d(G-jets) on V_9" as a rigidity criterion: tautological (it is the statement
-  u in V(B)); generic non-extension at stage 10 already follows from X12's certificate.
-- Brute-force elimination in intrinsic variables: same nonlinear core as X13 / M21 (12 unknowns, 24 equations per 2-jet).
-### Where the question stands for this lane
-- With M21's finite-type CLAIM (exact mod p, levels 6-8), no Cartan-Kaehler freedom is expected at non-symmetric points
-  of U: outcome (b) with arbitrary functions is not expected; (a) is equivalent to emptiness of a finite-dimensional
-  variety (M21's nonlinear core). This lane has a precise reduction (c) in three equivalent forms, not a decision.
-### Exact next steps (in this order)
-1. Rerun `check_slice.py` with the square roots removed (substitute F = Fs^2, p = ps^2 or powsimp(force=True)) and save
-   the output to `runs/check_slice.txt`; same clean-up for `check_seed.py`.
-2. Machine-check the evolution formula for k against `pcc`, `mcc` in `runs/nf_split.pkl`.
-3. Write `theorem.md`: Lemma 1 (normal forms I/II, converse, the (F,G,chi) version, what G != 0, W != 0, positivity add),
-   Lemma 2 (flow form), Lemma 3 (ADM split, tau1, tower = M18's conditions), Lemma 4 (L1), Lemma 5 (counts).
-4. Exact check not started: tangent dimension of the linearised normal-form system at the translation seed, expected
-   4L+11 in intrinsic jets (= X15's 3L+14 minus 3 rotations plus L gauge coefficients of t0(psi)); base point
-   (x,y) = (2,1), where cosh 2t0 = 5/4, sinh 2t0 = 3/4 make all Taylor coefficients rational.
-5. Then `result.md` (status: reduction, no decision) and the final report.
+## RESUME HERE (state after the resumed session)
+### Done in the resumed session
+- Clean machine checks (exact symbolic): `check_slice.py` (tau1 = 2F^3p^3[2 kappa - Lap N/N - c]; tr K; Gauss; L1 coefficient
+  = 6 tau1 a + (16/3)F^(15/4)p^4 <d_chi gamma, Hess F^(-3/4)>; strain evolution holds modulo tau1), `verify_L1.py` (the L1
+  identity; K1 = 4Fp^2 G^chi_psi, K2 = 4p^2 G^chi_t; c_0 = 8F^4p^4 div(N^3 A); Codazzi = div k - A), `check_seed.py`
+  (Ricci, frame relations, flow form on the seed), `check_hessian.py` (first and second variation of E along hyperbolic
+  geodesics; NOTE the correct weight is N^-1 div(N grad s), my first hand formula had N^-2 div(N^2 grad s), which is the
+  form AFTER Codazzi is inserted).
+- `flowjet.py`: jets of the flow form in jax (residual = Taylor coefficients of K; chunked Jacobian). Residual on the
+  translation seed (psi0 = 1, exp(t0) = 2, G != 0) is 1e-13 through stage 11. Float64 ranks are reliable only to stage 6-7
+  (monomial basis; singular values spread over 1e-10); exact ranks at stages >= 8 would need a mod-p or high-precision engine
+  (not written).
+- `x3_to_flow.py`: X3's certified NON-symmetric stage-9 jet converted to the chart (psi,t,chi) and checked against the
+  flow form (float64, residual 2e-9 on all 165 equations; G0 = -0.021173 as in X3's certificate). `x3_kernels.py`: ranks at
+  stages 4-6 as expected; beyond that float64 fails in this chart (p = 0.046 at X3's point).
+- theorem.md Lemma 6 (deformations at fixed F = V(B)) and Lemma 7 (variations of E; second tower equation).
+### Positivity search (negative): see result.md Sec. 4. Short list of what was tried
+pivot discriminants; refined Kato identity |K^o|^2 = -(2/3)N^(1/2)(N^(3/2))_tt - Lap_{N gamma} N; convexity
+d_chi h = a_c + (|h|^2/2) gamma and its orbit averages for closed u-orbits; second variation + Weitzenboeck ("square form");
+strain energy transport along u* = 2B/F - u: (d_chi - 2 beta)|k|^2 = 4 div(beta)|k|^2 + 2<k, E^o> (hand only);
+"jets of G(psi,F) determine (p,n)" (equivalent to rigidity, not easier); branches at infinity of the orbit closure
+(C6's method; needs the explicit finite-type closure, not available); affine-image ansatz Y = R(chi) Z (forces rotations).
+### If continued
+1. A mod-p or Arb engine for `flowjet` (dual numbers; Kronecker substitution into flint polynomials) to get exact tangent
+   dimensions at the seed for L = 8..11 (expected (3L+14) + L, X15) and reliable stage-9/10 data at non-symmetric points.
+2. With it: sample M21's 9-dimensional family in intrinsic variables at well-conditioned points (p ~ 1), look at the
+   reduced stage-10 obstruction in the gauge-fixed frame (rotation-invariant: K is a scalar) for any sign pattern.
+3. The global (closed-orbit) identities as a route for the toroidal problem.
 
 ## 1. Reformulation (hand-checked, to be written as Lemma 1 in theorem.md)
 Coordinates (F, G, chi) on U (W = det(grad F, grad G, grad chi) != 0). u = d/dchi. g^{chi chi} = F, g^{F chi} = G,

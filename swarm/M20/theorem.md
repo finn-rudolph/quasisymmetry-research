@@ -191,3 +191,40 @@ equations: tau_1, Gauss, Codazzi at degree w-2 and d_chi^j tau_1, j >= 1, at deg
 C(L-2,2) in number: M16's "genuine conditions").
 Proof. Counting. The independence of the equations at generic jets is M16's (exact for the symbol, float for the jets)
 and is not re-proved here.  QED
+
+## Lemma 6 (the solutions with a given field-strength function F; their tangent space is V(B))
+
+Let (Y, F) solve (FL) of Lemma 2, B = Y_t x Y_psi. A vector field v on the image defines a first-order deformation
+Y + eps v(Y) of solutions of (FL) WITH THE SAME F(psi, t) if and only if
+
+    div v = 0     and     (sym grad v) B = 0,
+
+i.e. v lies in V(B) (the space of M8, X20, X23). Killing fields give the rigid motions; v = u = Y_chi is the shift
+chi -> chi + eps. Hence: (i) the solution is symmetric iff the shift in chi acts on it as a one-parameter group of rigid
+motions; (ii) a non-symmetric solution is a non-trivial curve s -> Y(psi, t, chi + s) of solutions of (FL) with one and
+the same F, not all congruent; (iii) if, for a given F, the solutions of (FL) are isolated modulo rigid motions, they are
+symmetric. So rigidity on U is equivalent to: the function F(psi, t) (equivalently G(psi, F) in normal form II)
+determines the solution up to rigid motions and a discrete choice. In jets: the jets of G(psi, F) at a point are
+invariant along the orbit of u, and u is Killing iff the jets of (p, n) are functions of them.
+Proof. For a 3x3 matrix M and vectors a, b: (Ma) x b + a x (Mb) = (tr M - M^T)(a x b). With dY_a = (Dv) Y_a the
+linearisation of Y_t x Y_psi = Y_t + F Y_chi at fixed F is (div v - Dv^T) B = Dv B, i.e. 2 (sym Dv) B = (div v) B, and the
+linearisation of det(Y_psi, Y_chi, Y_t) = 1 is div v = 0. The rest is immediate (Lemma 1 (iv) for (i)).  QED
+Numerical illustration (float64, `x3_kernels.py`): at X3's certified non-symmetric stage-9 jet the Jacobian of the
+flow-form jet equations has full row rank and kernel dim Z_L + L at stages 4, 5, 6 (32, 40, 46); beyond stage 6 float64
+does not resolve the ranks in this chart (p = 0.046 there, badly scaled).
+
+## Lemma 7 (first and second variation of E = 2 kappa - N^-1 Lap N; the second tower equation)
+
+(a) (machine: `check_hessian.py`, exact, generic gamma, N, h in isothermal coordinates.) Let gamma be a metric on a
+surface, N > 0 a function, h a trace-free symmetric tensor, s := |h|^2/2, and gamma_eps = gamma + eps h + (eps^2/2) s gamma
++ O(eps^3) (a pointwise geodesic of the hyperbolic plane of metrics with the area form of gamma). Then
+
+    d/d eps E(gamma_eps)     = div div h + N^-1 div(h grad N),
+    d^2/d eps^2 E(gamma_eps) = s E - N^-1 div(N grad s) - (1/s) h(grad s, div h) + |grad s|^2/(2 s)        at eps = 0.
+
+(b) On a solution, h := d_chi gamma is trace-free and, by Lemma 3 (a), d_chi h = a_c + s gamma with the trace-free
+"covariant acceleration" a_c = (2 L_beta h)^o + 2 N E^o(gamma) - 2 beta(log N) h. So the tower reads
+  d_chi E = 0:     N div div h + div(h grad N) = 0                                                        (= Lemma 4),
+  d_chi^2 E = 0:   s c - N^-1 div(N grad s) - (1/s) h(grad s, div h) + |grad s|^2/(2s) + div div a_c + N^-1 div(a_c grad N) = 0,
+the second being a linear elliptic equation of second order for the strain energy density s = |d_chi gamma|^2/2 on
+each level set, with coefficients depending on the direction of the strain and a source built from a_c.
