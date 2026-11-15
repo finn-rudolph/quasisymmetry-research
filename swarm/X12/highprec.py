@@ -14,6 +14,17 @@ def acol(vals):return arb_mat([[v] for v in vals])
 def floats(A):return np.array([[float(A[i,j].mid()) for j in range(A.ncols())] for i in range(A.nrows())])
 def upper(A):return max(float(abs(A[i,j]).upper()) for i in range(A.nrows()) for j in range(A.ncols()))
 
+class PlainGuards:
+    """Only hard checks are needed here; avoid loading JAX beside large Arb matrices."""
+    def __init__(self,E,thresholds):
+        self.E=E;self.thresholds=thresholds;self.sign=np.sign(E.M.values(E.z0+E.T@E.y0)[2])
+    def metrics(self,y):
+        z=self.E.z0+self.E.T@y;m=self.E.M.values(z);s=np.linalg.svd(self.E.Kmap@z,compute_uv=False)
+        return np.r_[m,s[-1]/s[0]]
+    def value(self,y):
+        m=self.metrics(y);t=self.thresholds
+        return np.array([m[0]**2-1,(m[1]/t[0])**2-1,self.sign*m[2]/t[1]-1,(m[3]/t[2])**2-1,(m[4]/t[3])**2-1])
+
 class HP:
     def __init__(self,source):
         ctx.dps=120;self.source=source;self.E=E=Model(source);self.Q=Q=E.Q;self.S=S=Q.S;n=S.nunk
@@ -41,7 +52,7 @@ class HP:
         self.crmap={r:i for i,r in enumerate(self.cr)}
         self.q0=np.array([X[i]/float(s) for i,s in zip(self.free,self.sc)])
         th=np.array(data.get('thresholds',[.01,.005,.04,.001]),float);th[0]=1e-8;th[3]=min(th[3],data.get('metrics',[0,0,0,0,.003])[4]/4)
-        self.G=Guards(E,thresholds=th);self.calls=0
+        self.G=PlainGuards(E,th);self.calls=0
         print('CHART free',self.free,'dep',len(self.dep),'rank435+126, fiber185','guards',th,flush=True)
     def equations(self,x,jac=False):
         F=[arb(0) for _ in self.S.rows];F[0]=arb(-1);J=arb_mat(self.S.neq,self.n) if jac else None
@@ -112,7 +123,7 @@ class HP:
                     float_g=floats(g).ravel(),float_H=floats(H))
 
 def main(args):
-    source,tag=args[:2];budget=int(args[2]) if len(args)>2 else 0;P=HP(source);t=time.time();c=P.evaluate(P.q0);q=P.q0.copy();radius=.05;history=[];status='evaluation only'
+    source,tag=args[:2];budget=int(args[2]) if len(args)>2 else 0;P=HP(source);t=time.time();c=P.evaluate(P.q0);q=P.q0.copy();radius=.005;history=[];status='evaluation only'
     out=Path('swarm/X12/runs')/tag
     def save(c,status):
         rec=dict(stage=10,source=source,method='120-digit Arb polynomial graph and exact Hessian',status=status,free_columns=P.free,
