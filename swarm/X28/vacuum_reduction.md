@@ -296,3 +296,103 @@ Equation (S-int) gives
 because `integral(1+sigma^2+a^4)>=2pi`. The speeds remain bounded and positive near the circle. This proves (NC).
 
 A nonzero O(1) transform therefore cannot persist along a smooth bounded first-order vacuum family approaching a circle. In particular, the nonresonant divisions in (Q2,Q3) become singular in this limit. This justifies treating a genuinely 3D vacuum axis separately from a regular perturbation of a nonresonant axisymmetric seed; it does not decide the nonlinear near-circle obstruction or exclude a transform of order epsilon^2.
+
+## 7. Exact arithmetic control: local helical axis
+
+The recurrence was independently exercised by `vacuum_constant_control.py`, with output `runs/vacuum_constant_control.txt`. This is **exact symbolic validation**, not numerical evidence and not a candidate field. Choose constant data
+
+```
+g=kappa=eta=nu=1, tau=-1, sigma=0,
+b1=u, b2=v^2/2, b3=3u^3/2, b4=0, j=-5/2.
+```
+
+The constant-curvature, constant-nonzero-torsion axis is a helix and is not closed. Its reconstructed homogeneous vectors are
+
+```
+V1 = (u, v, 0),
+V2 = (-u^2+v^2/2, uv, 0),
+V3 = ((u^3+9uv^2)/2,
+      (9u^2v-8v^3)/6,
+      (-4u^2v+v^3)/2),
+V4 = (-9u^4/2+27u^2v^2-83v^4/24,
+      17u^3v-107uv^3/6,
+      -5u^3v/2+13uv^3/3).
+```
+
+Substitution over the rationals gives identically zero for every E1/E2/E3/E4 block retained by P4; E5 is identically zero in vacuum. The script reconstructs the coefficients and performs this substitution rather than assuming any untested identity. The resulting local formal configuration has Euclidean helical symmetry. It verifies the derivative signs and shear terms in the elimination and illustrates that global closure is indispensable to a universal nonexistence argument. It makes no assertion about a convergent all-orders vacuum field or nested compact tori.
+
+## 8. Explicit quadratic transform for nearly circular vacuum axes
+
+This is a refinement of (NC), **not** M10's fourth-order Lyapunov--Schmidt obstruction. It determines the first-order vacuum transform on a smooth near-circle branch.
+
+Let rho and zeta be C5, real, 2pi-periodic functions and consider the closed axes
+
+```
+gamma_epsilon(theta)=(R+epsilon rho(theta)) e_R(theta)
+                      +epsilon zeta(theta) e_z,       R>0.
+```
+
+For sufficiently small epsilon they are embedded, have nonzero curvature, and may be reparametrized by the constant-speed Boozer angle phi. Fix `eta!=0` and the initial value `sigma(0)=sigma0`. There is a unique small smooth choice `nu_epsilon` for which the first-order vacuum sigma equation has a periodic solution near the constant circle solution, and
+
+```
+nu_epsilon = -epsilon^2 eta^2 /[pi(1+sigma0^2+(eta R)^4)]
+             * integral_0^(2pi)
+                  rho (zeta'+3zeta'''+2zeta''''') dtheta
+             + O(epsilon^3).                         (NC2)
+```
+
+For a single paired mode `rho=A cos(n theta)`, `zeta=Z sin(n theta)`,
+
+```
+nu_epsilon = -epsilon^2 eta^2 A Z
+               * n(n^2-1)(2n^2-1)
+               /[1+sigma0^2+(eta R)^4]
+               + O(epsilon^3).                      (NC-mode)
+```
+
+Proof of periodic first-order solvability. In the constant-speed coordinate, solve (S) with the fixed initial sigma0 and define `H(epsilon,nu)=sigma(2pi)-sigma0`. For `(epsilon,nu)=(0,0)`, sigma is constant and H=0. Differentiating the ODE with respect to nu there gives `y'=-(1+sigma0^2+(eta R)^4)`, `y(0)=0`, hence `H_nu=-2pi(1+sigma0^2+(eta R)^4)!=0`. ODE smooth dependence on a compact time interval and the ordinary implicit-function theorem give the asserted unique small periodic branch. This is a first-order formal construction only.
+
+For the coefficient, write the exact integral identity in parameter-invariant form:
+
+```
+nu integral_0^(2pi) (1+sigma^2+eta^4/kappa^4) dphi
+       = -2eta^2 integral_axis (tau/kappa^2) ds.       (I)
+```
+
+Let primes in the remainder of this proof denote derivatives in theta. In the rotating cylindrical frame the first three derivatives of the axis are
+
+```
+gamma'  = (epsilon rho', R+epsilon rho, epsilon zeta'),
+gamma'' = (-R+epsilon(rho''-rho), 2epsilon rho', epsilon zeta''),
+gamma'''= (epsilon(rho'''-3rho'),
+           -R+epsilon(3rho''-rho), epsilon zeta''').
+```
+
+Set `N=(gamma' cross gamma'').gamma'''`. Then
+
+```
+N1=R^2(zeta'+zeta'''),
+N2=R[(rho'''-2rho')zeta''-(4rho''-2rho)zeta'
+      +(2rho-rho'')zeta'''],
+```
+
+where the subscripts denote epsilon coefficients. Since
+`(tau/kappa^2) ds = N |gamma'|^7/|gamma' cross gamma''|^4 dtheta`, and
+
+```
+|gamma'|^7/|gamma' cross gamma''|^4
+      = R^-1 [1+epsilon(-rho+4rho'')/R]+O(epsilon^2),
+```
+
+the first coefficient integrates to zero and the second integrand is
+
+```
+(rho'''-2rho')zeta''+rho zeta'+(rho+3rho'')zeta'''.
+```
+
+It differs from `rho(zeta'+3zeta'''+2zeta''''')` by the derivative of
+`rho''zeta''-2rho zeta''+2rho'zeta'''-2rho zeta''''`, so the integrals agree by periodicity. The denominator of (I) tends to `2pi(1+sigma0^2+(eta R)^4)`. Substitution proves (NC2). Evaluating the derivatives of `Z sin(n theta)` and integrating cos-squared proves (NC-mode). QED.
+
+The first-variation and second-variation algebra, and modes n=1,2,3,4, are independently checked exactly in `vacuum_near_circle.py` / `runs/vacuum_near_circle.txt`. The quadratic integral is indefinite: reversing the sign of zeta reverses it. It can also vanish on nontrivial perturbations, for example when rho=0 or the radial and vertical Fourier modes are orthogonal. Those cases merely start transform at higher order; they do not establish any higher-order QS construction. No universal sign obstruction to third-order QS follows.
+
+The coefficient in (NC2) also applies to a general smooth near-circle family with the same first normal variation, including arbitrary second-order axis corrections. Indeed the first variation of the invariant functional `integral tau/kappa^2 ds` is zero for every variation at the circle, as Section6 shows. In its second variation the acceleration of the chosen axis family therefore contributes zero. A tangential first variation is removed by reparametrization of this invariant integral. A smoothly varying eta likewise changes no quadratic coefficient, because it multiplies a quantity already of order epsilon^2. These extensions still require a smooth family, not a singular near-circle scaling.

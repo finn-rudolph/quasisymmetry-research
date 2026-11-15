@@ -1,0 +1,8 @@
+First variation integrand: R*zeta1 + R*zeta3
+Second variation integrand: rho*zeta1 + rho*zeta3 - 2*rho1*zeta2 + 3*rho2*zeta3 + rho3*zeta2
+Weighted torsion integral second variation equals integral rho*(zeta1+3*zeta3+2*zeta5) by periodic integration by parts.
+Mode 1 quadratic integral: 0
+Mode 2 quadratic integral: 42*pi*A*Z
+Mode 3 quadratic integral: 408*pi*A*Z
+Mode 4 quadratic integral: 1860*pi*A*Z
+PASS: exact symbolic variation and mode coefficients.

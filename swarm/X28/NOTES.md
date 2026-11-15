@@ -29,3 +29,12 @@ Next: explicit MHS terminal compatibility, pressure beta solvability including r
 - M10 interpolation attempt: exact similarity normalization of a saved numerical seed reaches residual2.8e-14; prescribing nearby rational first data produces a huge tangent step (18.4 for a0.00167 parameter change). This failed conditioning experiment proves neither obstruction nor factorisation. Agent assessing whether the new eliminated recurrence makes a symbolic circle computation practical.
 
 Next round: finish a reusable exact recurrence/control; try the smaller circle reduction before honestly deciding whether M10's zero set remains out of reach. Keep the new proofs distinct from numerical M10 claims.
+
+## Round 2 results
+
+- **LEMMA:** `higher_order_reduction.md` extends the recurrence to every n>=2 and displays fourth-order conditions explicitly: two untouched polynomial coefficients vanish and one scalar first-order differential expression vanishes. All lower shape functions are eliminated when eta*nu*kappa!=0. Pressure beta is eliminated at all formal orders on the QS particular branch, forced under nonresonance. Independent audit passed.
+- **LEMMA:** `vacuum_reduction.md` Sec8 proves the exact quadratic vacuum transform coefficient for nearly circular closed axes, with a shooting IFT establishing the nearby periodic first-order branch. For rho=A cos(n theta), zeta=Z sin(n theta), it is -eta^2 A Z n(n^2-1)(2n^2-1)/(1+sigma0^2+(eta R)^4). This is NOT the fourth-order obstruction. Exact algebra and an independent proof agree.
+- Exact end-to-end P4 controls passed: nonclosed vacuum helix and closed pressure circle. Both have Euclidean symmetry; neither is a candidate. `runs/vacuum_constant_control.txt`, `runs/pressure_control.txt`.
+- `theorem.md` now collects proved statements and explicit limitations.
+- New exact M10 reduction is promising: `circular_reduced.py` uses the small Frenet recurrence with exact rational Fourier/epsilon algebra. At eta=-1, nu=1/4, P=1/8 it reduces the SS mode-n=2 bifurcation to a degree8 polynomial in the first-order torsion/curvature ratio, with four real roots. This is still under audit, not yet a published theorem. Next: exceptional denominators, fibre dependence, and exact mode-2n quadratic obstruction modulo that polynomial.
+- Caution: epsilon² zero-Fourier corrections are intentionally omitted by this tool; they cannot affect the epsilon² mode2n obstruction at an axisymmetric base. Its outputs are not full epsilon² solutions.

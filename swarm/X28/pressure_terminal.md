@@ -150,3 +150,7 @@ The coefficient of j=iota2 in R4^M is still one quarter of 3|Ttheta V1|^2+|V1|^2
 ## Limits
 
 No sign or independence of the final scalar axis conditions is asserted. The universal raw mean identity is not a positivity proof: it contains shear, pressure, and cross-order geometry. No exclusion of all genuinely three-dimensional axes, no classification of zeros of M10's obstruction, and no convergence theorem follows from this calculation.
+
+## Exact end-to-end control
+
+`pressure_control.py` independently reconstructs a rational P4 control on a closed circular axis with g=kappa=eta=nu=I2=P=1, tau=sigma=I4=P2=0. It chooses G2=-3/2, B2=-u^2/2, B3=u^3/3, iota2=-3/4, G4=B4=0. Direct polynomial substitution, separate from the reduced terminal equations, makes every retained E1-E4 coefficient and every E5 coefficient identically zero. The output lists V1 through V4 and beta through degree3 in `runs/pressure_control.txt`. This is an axisymmetric finite formal control, not a candidate or an all-orders existence claim.

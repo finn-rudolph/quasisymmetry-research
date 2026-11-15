@@ -234,3 +234,127 @@ It follows from section5's independently checked first numerator and
 `K2=2g I2`. Pressure P does not appear at first order; current I2 does.
 The free-binormal variation is unchanged, as proved in section2, so the
 same f2/f3 eliminations are valid after the above source substitutions.
+
+## 7. Audit of the general-n recurrence
+
+The complete `higher_order_reduction.md` was audited. H0--H7 are correct
+under their stated hypotheses, including their two-way finite formal
+equivalence. In particular:
+
+1. The formal zero-mean beta branch H1 solves E5 precisely when H0 holds.
+   Induction under the stated absence of periodic homogeneous modes makes
+   it necessary modulo flux gauge. No convergence or small-divisor result
+   is being inferred.
+2. In the homogeneous numerator for Z_n, `q[beta S]_(n-2)` is required;
+   the factor q is present. All convolution terms have degree n.
+3. E3's zeroth/positive-index pair contains the previously known term
+   `g sum_(j>=1;2j<n) iota_(2j) q^j Ttheta Z_(n-2j)` in addition to
+   the new `2g Z_n'+g nu Ttheta Z_n-2g^2 kappa X_n`. The term is present
+   with the correct positive sign. At n=4 it is `g iota2 q Ttheta Z2`.
+4. The degree-(n-1) determinant source is `S_(n-1)`, not the vacuum
+   `g Q_(n-1)` unless I and pressure vanish. H4 uses the correct source.
+5. Dividing the terminal angular polynomial by q gives
+   `K_N/(Nq)-[IS]_N/q+(1/N)Ttheta[beta S]_(N-2)`. H5 has exactly
+   these factors; all resulting terms have degree N-2.
+6. With `R_(n+1)^*=sum c_k u^(n-1-k)v^k`, the exact variation proved
+   in section2 fixes
+   `f_n=(n+1)c1/[n(n-1)nu d]`. Its u^(n-1) equation is
+   `(n-1)nu c0+c1'+2(a'/a+nu sigma)c1=0`, and the untouched terms are
+   `c_k=0` for k>=2. This proves H6 for every n>=2, rather than merely
+   the numerically audited small values.
+7. Setting n=4 yields exactly H7, including `f4=5c1/(12nu d)`.
+   Once those conditions hold, C5=0 supplies the terminal completion
+   to formal P5. No extra claim about convergence or the zero set follows.
+
+The resulting function count is correctly labelled bookkeeping, not
+universal independence of the differential expressions.
+
+## 8. Independent audit of the quadratic near-circle transform
+
+The new Section8 of `vacuum_reduction.md` was independently recomputed.
+The coefficient, radius scaling, sign, shooting argument, and invariance
+under second-order axis corrections are correct.
+
+Here is the computation without calling another script. Let
+`gamma=(R+epsilon rho)e_R+epsilon zeta e_z`, with angular parameter theta.
+Write its velocity/acceleration/jerk as `V0+epsilon V1`, etc. The
+coefficients of the velocity-acceleration cross product are
+
+```
+C0=(0,0,R^2),
+C1=(R zeta'', -R zeta', R(2rho-rho'')),
+C2=(rho zeta''-2rho' zeta',
+    zeta'(rho''-rho)-rho' zeta'',
+    2(rho')^2-rho rho''+rho^2).
+```
+
+Dotting these with the corresponding jerk gives
+
+```
+N1=R^2(zeta'+zeta'''),
+N2=R[(rho'''-2rho')zeta''
+     +(2rho-4rho'')zeta'+(2rho-rho'')zeta'''].
+```
+
+The geometric integrand for `J=integral tau kappa^-2 ds` is
+`N |gamma'|^7/|gamma' cross gamma''|^4`. Its prefactor is
+
+```
+1/R + epsilon(-rho+4rho'')/R^2 + O(epsilon^2).
+```
+
+Consequently the first integrand is `R(zeta'+zeta''')` and has zero
+integral. The second integrand is
+
+```
+(rho'''-2rho')zeta''+rho zeta'+(rho+3rho'')zeta'''.
+```
+
+Periodic integration by parts gives exactly
+
+```
+J2=integral rho(zeta'+3zeta'''+2zeta''''') dtheta.
+```
+
+All powers of R cancel in this quadratic expression. This also has the
+right dimensions: J is length squared and rho*zeta has length squared.
+The denominator of the integrated sigma equation is
+`2pi[1+sigma0^2+(eta0 R)^4]+O(epsilon)`, whereas its numerator is
+`-2eta0^2 epsilon^2 J2+O(epsilon^3)`. Thus
+
+```
+nu2=-eta0^2 J2/[pi(1+sigma0^2+(eta0 R)^4)].
+```
+
+The transformation from theta to constant-speed Boozer angle does not
+alter J because J is an arclength integral of geometric invariants. A
+constant-speed reparametrization changes the denominator only by O(epsilon)
+and therefore cannot change this quadratic coefficient.
+
+For general real Fourier coefficients, this gives the useful independent
+check
+
+```
+J2=pi sum_(n>=2) n(n^2-1)(2n^2-1)
+                   [rho_(n,c) zeta_(n,s)-rho_(n,s) zeta_(n,c)].
+```
+
+In particular the paired cosine/sine coefficient at n=2 is 42pi A Z;
+at n=1 it vanishes. Changing the sign of zeta changes the sign of J2,
+so this quadratic expression is indefinite.
+
+Finally DJ at the circle is zero for every periodic variation: normal
+radial and vertical variations were just computed, and tangential
+variations are infinitesimal reparametrizations of the invariant J.
+For an arbitrary C2 epsilon-family with the same first variation,
+the second derivative has the form `D^2J[h,h]+DJ[gamma''(0)]`; the last
+term is zero. This proves that arbitrary second-order axis corrections
+do not affect the displayed coefficient. The same observation makes
+the coefficient unaffected by a smooth first-order change of eta.
+
+The shooting implicit-function proof is valid: at the circle with fixed
+sigma(0)=sigma0, the derivative of the period mismatch with respect to
+nu is `-2pi[1+sigma0^2+(eta R)^4]`, which is nonzero. Smooth ODE dependence
+on a compact period then gives the unique small periodic first-order
+branch. This is solely a first-order near-axis result, not an assertion
+of second-, third-, or fourth-order quasisymmetry.
