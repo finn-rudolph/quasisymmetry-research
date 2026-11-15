@@ -1,0 +1,10 @@
+{
+  "base_source": "swarm/X1/runs/decimal_N5_K15_pl1_s43.json",
+  "initial_tau": "0.99920654296875000",
+  "initial_step": "0.00029754638671875",
+  "initial_source": "swarm/X1/runs/homotopy_N5_K16_s200.json",
+  "first_attempt": 101,
+  "parent_summary": "swarm/X1/runs/homotopy_K16_segment2_summary.json",
+  "refinement_log": "swarm/X1/runs/homotopy_refine_tau999206.txt",
+  "refinement_rhs": "swarm/X1/runs/homotopy_rhs_K16_123.json"
+}

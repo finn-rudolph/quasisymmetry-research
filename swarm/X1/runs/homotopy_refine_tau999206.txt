@@ -1,0 +1,12 @@
+ORDER4 LOCAL GAUGE g4(0)=lam4=0
+TARGET RHS {'tau': '0.99920654296875000', 'auxiliary': True, 'file': 'swarm/X1/runs/homotopy_rhs_K16_123.json'}
+ITER 0 scaled 2.78237974E-60 objective_rawmax 6.42191120E-47 physical_rawmax 2.68912841E+8 fresh_jac True eval_seconds 15.17 elapsed 15.17
+UNITS {'sig1': '9.93381656E-1', 'kap0': '9.09680339E-1', 'j1': '2.18300383E-1', 'P1': '1.03219720E+0'}
+JACOBIAN COLUMN SCALES 1.000E+0 3.137E+10
+PIVOT EXPONENTS [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -3, -4, -4, -5, -6, -6, -7]
+FULL ROW MINIMUM NORM STEP
+LINEAR rank 40 rows 40 full_rows 40 relative residual 2.60150E-167
+STEP alpha 1 scaled 2.56608359E-118 dxmax 3.618E-52
+DECIMAL OBJECTIVE RECHECK 3.60398423E-105
+AUXILIARY CONVERGED swarm/X1/runs/homotopy_N5_K16_s200.json
+DONE elapsed 17.03
