@@ -1,5 +1,7 @@
 {"tag": "face_B", "accepted": 11, "explicit_guard_rejections": {"killing": 3}, "initial_K_extremes": [14.003717728452116, 0.02853462794627127], "final_K_extremes": [13.562585285365156, 0.013600318845652309]}
 {"tag": "face_B_finer", "accepted": 13, "explicit_guard_rejections": {"killing": 5}, "initial_K_extremes": [13.562585285365156, 0.013600318845652309], "final_K_extremes": [13.173379524538266, 0.003960449371562778]}
+{"tag": "face_x5", "accepted": 14, "explicit_guard_rejections": {}, "initial_K_extremes": [13.495164375362059, 0.2783019354987721], "final_K_extremes": [8.80735727819624, 0.23559435844379495]}
+{"tag": "face_x5_2", "accepted": 3, "explicit_guard_rejections": {}, "initial_K_extremes": [8.80735727819624, 0.23559435844379495], "final_K_extremes": [8.267057476156568, 0.2382244548217443]}
 {"tag": "first_B", "accepted": 8, "explicit_guard_rejections": {}, "initial_K_extremes": [15.862959074896889, 0.03837265237431244], "final_K_extremes": [14.56715466511701, 0.03625532749926688]}
 {"tag": "phi_descent_D", "accepted": 7, "explicit_guard_rejections": {"fiber_gap": 7}, "initial_K_extremes": [182.99950916626833, 0.15000250983676888], "final_K_extremes": [187.48678790604177, 0.15362163735045872]}
 {"tag": "phi_scaled_endpoint", "accepted": 3, "explicit_guard_rejections": {}, "initial_K_extremes": [187.48678790604177, 0.15362163735045872], "final_K_extremes": [189.23821939932608, 0.1561980063620337]}
@@ -19,6 +21,7 @@
 {"tag": "unit_D_new", "accepted": 15, "explicit_guard_rejections": {"killing": 7}, "initial_K_extremes": [217.13051728992042, 0.4839161925243755], "final_K_extremes": [196.89714116162264, 0.1970006676844429]}
 {"tag": "unit_D_new2", "accepted": 17, "explicit_guard_rejections": {}, "initial_K_extremes": [196.8971411603434, 0.19700066769123642], "final_K_extremes": [187.5877101547022, 0.16221321970311933]}
 {"tag": "unit_D_new3", "accepted": 18, "explicit_guard_rejections": {"fiber_gap": 32}, "initial_K_extremes": [187.5877101547022, 0.16221321970311933], "final_K_extremes": [182.99950916626833, 0.15000250983676888]}
+{"tag": "unit_D_phi_restart", "accepted": 2, "explicit_guard_rejections": {"fiber_gap": 8}, "initial_K_extremes": [190.41895852023848, 0.13065798554252206], "final_K_extremes": [190.41098297918174, 0.13063013559836806]}
 {"tag": "unit_E", "accepted": 0, "explicit_guard_rejections": {}, "initial_K_extremes": [1972.9654063815096, 77.4508804448587], "final_K_extremes": [1972.9654063815096, 77.4508804448587]}
 {"tag": "unit_E_new", "accepted": 15, "explicit_guard_rejections": {}, "initial_K_extremes": [132.72910478666054, 1.8306547390430972], "final_K_extremes": [71.48594987177147, 0.550794611910728]}
 {"tag": "unit_E_new2", "accepted": 13, "explicit_guard_rejections": {}, "initial_K_extremes": [71.48594987177147, 0.550794611910728], "final_K_extremes": [66.10624338138143, 0.0684317466209589]}
@@ -31,4 +34,7 @@
 {"tag": "unit_x5", "accepted": 20, "explicit_guard_rejections": {}, "initial_K_extremes": [211.77658879639355, 10.280405924975073], "final_K_extremes": [158.09243636761303, 5.602555340081749]}
 {"tag": "unit_x5_equil", "accepted": 7, "explicit_guard_rejections": {}, "initial_K_extremes": [158.09243636761303, 5.602555340081749], "final_K_extremes": [173.47269804019072, 6.115164461512695]}
 {"tag": "unit_x5_equil2", "accepted": 9, "explicit_guard_rejections": {}, "initial_K_extremes": [173.47269804019072, 6.115164461512695], "final_K_extremes": [126.87396585810549, 6.180878072447624]}
-{"tag": "unit_x5_equil3", "accepted": 1, "explicit_guard_rejections": {}, "initial_K_extremes": [126.87396585810549, 6.180878072447624], "final_K_extremes": [120.50449928652301, 5.920911547491263]}
+{"tag": "unit_x5_equil3", "accepted": 18, "explicit_guard_rejections": {}, "initial_K_extremes": [126.87396585810549, 6.180878072447624], "final_K_extremes": [163.87102296432934, 1.3646598641868364]}
+{"tag": "unit_x5_equil4", "accepted": 14, "explicit_guard_rejections": {}, "initial_K_extremes": [163.87102296432934, 1.3646598641868364], "final_K_extremes": [56.21200200523483, 0.7081987523093589]}
+{"tag": "unit_x5_equil5", "accepted": 4, "explicit_guard_rejections": {}, "initial_K_extremes": [56.21200328635124, 0.7081987568242434], "final_K_extremes": [26.08484290417512, 0.37963119185151845]}
+{"tag": "unit_x5_equil6", "accepted": 8, "explicit_guard_rejections": {"rank_cross": 10, "signed_rank": 11, "rank_angle": 3}, "initial_K_extremes": [26.08484290417512, 0.37963119185151845], "final_K_extremes": [13.455340063018594, 0.2778689080658072]}

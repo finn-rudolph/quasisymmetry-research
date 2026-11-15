@@ -30,6 +30,32 @@
     ]
   },
   {
+    "tag": "face_x5",
+    "accepted": 14,
+    "explicit_guard_rejections": {},
+    "initial_K_extremes": [
+      13.495164375362059,
+      0.2783019354987721
+    ],
+    "final_K_extremes": [
+      8.80735727819624,
+      0.23559435844379495
+    ]
+  },
+  {
+    "tag": "face_x5_2",
+    "accepted": 3,
+    "explicit_guard_rejections": {},
+    "initial_K_extremes": [
+      8.80735727819624,
+      0.23559435844379495
+    ],
+    "final_K_extremes": [
+      8.267057476156568,
+      0.2382244548217443
+    ]
+  },
+  {
     "tag": "first_B",
     "accepted": 8,
     "explicit_guard_rejections": {},
@@ -292,6 +318,21 @@
     ]
   },
   {
+    "tag": "unit_D_phi_restart",
+    "accepted": 2,
+    "explicit_guard_rejections": {
+      "fiber_gap": 8
+    },
+    "initial_K_extremes": [
+      190.41895852023848,
+      0.13065798554252206
+    ],
+    "final_K_extremes": [
+      190.41098297918174,
+      0.13063013559836806
+    ]
+  },
+  {
     "tag": "unit_E",
     "accepted": 0,
     "explicit_guard_rejections": {},
@@ -456,15 +497,58 @@
   },
   {
     "tag": "unit_x5_equil3",
-    "accepted": 1,
+    "accepted": 18,
     "explicit_guard_rejections": {},
     "initial_K_extremes": [
       126.87396585810549,
       6.180878072447624
     ],
     "final_K_extremes": [
-      120.50449928652301,
-      5.920911547491263
+      163.87102296432934,
+      1.3646598641868364
+    ]
+  },
+  {
+    "tag": "unit_x5_equil4",
+    "accepted": 14,
+    "explicit_guard_rejections": {},
+    "initial_K_extremes": [
+      163.87102296432934,
+      1.3646598641868364
+    ],
+    "final_K_extremes": [
+      56.21200200523483,
+      0.7081987523093589
+    ]
+  },
+  {
+    "tag": "unit_x5_equil5",
+    "accepted": 4,
+    "explicit_guard_rejections": {},
+    "initial_K_extremes": [
+      56.21200328635124,
+      0.7081987568242434
+    ],
+    "final_K_extremes": [
+      26.08484290417512,
+      0.37963119185151845
+    ]
+  },
+  {
+    "tag": "unit_x5_equil6",
+    "accepted": 8,
+    "explicit_guard_rejections": {
+      "rank_cross": 10,
+      "signed_rank": 11,
+      "rank_angle": 3
+    },
+    "initial_K_extremes": [
+      26.08484290417512,
+      0.37963119185151845
+    ],
+    "final_K_extremes": [
+      13.455340063018594,
+      0.2778689080658072
     ]
   }
 ]

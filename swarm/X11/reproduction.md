@@ -42,6 +42,21 @@ The constrained Hessian control uses `unit_chart.py` with that same input,
 --retract-iterations 12 --tol 3e-12`. These are derivatives on the seven-
 dimensional level set, not the unrestricted eight-dimensional search.
 
+The retained final X5 input is `runs/face_x5_2_coefficients.txt`; its final
+MP audit is `runs/face_x5_final_refined_mp.json` (combined2.87e-48,
+FLOAT projected7.9261508e-10). The normal-direction control can be rerun as:
+
+```sh
+MALLOC_ARENA_MAX=2 SW_TIMEOUT=900 swarm/sw run X11 swarm/X11/face_normal.py \
+  swarm/X11/runs/face_x5_2_coefficients.txt repro_normal \
+  > swarm/X11/runs/repro_normal.txt 2>&1
+```
+
+This control reports an unresolved normal derivative, not accepted descent.
+`final_audit.py` checks saved-artifact syntax, finite coefficients, recorded
+endpoint guards/feasibility, dimensions, accepted counts and report links.
+It does not certify the mathematical conclusions.
+
 The C cleanup failure can be reproduced with:
 
 ```sh

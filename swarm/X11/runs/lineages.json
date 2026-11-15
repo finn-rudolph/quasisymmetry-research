@@ -59,17 +59,37 @@
       "unit_x5",
       "unit_x5_equil",
       "unit_x5_equil2",
-      "unit_x5_equil3"
+      "unit_x5_equil3",
+      "unit_x5_equil4",
+      "unit_x5_equil5",
+      "unit_x5_equil6"
     ],
-    "accepted": 38,
+    "accepted": 80,
     "initial_residual": 6.23890126947863e-05,
-    "final_residual": 2.426947762242051e-06,
-    "reduction_factor": 25.706780205747155,
-    "E": 2.811859876946264,
-    "G": 1.7960517911577085,
-    "K4": 0.04136071875835565,
-    "stage10_error": 1.90020550052042e-12,
-    "reason": "checkpoint",
+    "final_residual": 4.485834534739558e-09,
+    "reduction_factor": 13908.005792819224,
+    "E": 0.0030717679741305015,
+    "G": 0.5310243332130785,
+    "K4": 0.02065119920896816,
+    "stage10_error": 1.822110427411607e-12,
+    "reason": "stop_file",
+    "column_equilibration": true
+  },
+  {
+    "name": "X5, E=.004",
+    "tags": [
+      "face_x5",
+      "face_x5_2"
+    ],
+    "accepted": 17,
+    "initial_residual": 4.541049157462855e-09,
+    "final_residual": 7.926138360409822e-10,
+    "reduction_factor": 5.729207529539087,
+    "E": 0.004000000000000059,
+    "G": 0.4921624148641095,
+    "K4": 0.028816112082058136,
+    "stage10_error": 2.6539733631656067e-12,
+    "reason": "no_accepted_step",
     "column_equilibration": true
   },
   {
@@ -148,5 +168,21 @@
     "stage10_error": 5.237002229687897e-14,
     "reason": "iteration_limit",
     "column_equilibration": false
+  },
+  {
+    "name": "D after Phi",
+    "tags": [
+      "unit_D_phi_restart"
+    ],
+    "accepted": 2,
+    "initial_residual": 3.9855039147258216e-09,
+    "final_residual": 3.9769439471363985e-09,
+    "reduction_factor": 1.0021523983498903,
+    "E": 0.16555227651213106,
+    "G": 0.42707546654209316,
+    "K4": 0.0006860430714369574,
+    "stage10_error": 1.055510873415277e-12,
+    "reason": "wall_time_limit",
+    "column_equilibration": true
   }
 ]

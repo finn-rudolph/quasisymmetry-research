@@ -4,7 +4,7 @@ from pathlib import Path
 os.environ['MPLCONFIGDIR']=str(Path('swarm/X11/.mpl_cache').resolve())
 import numpy as np
 import matplotlib.pyplot as plt
-out=Path('swarm/X11/runs');rows=[];traces={};fig,axs=plt.subplots(2,2,figsize=(10,7))
+out=Path('swarm/X11/runs');rows=[];traces={};fig,axs=plt.subplots(2,2,figsize=(11,7.5))
 keys=['normal_objective','invariant_cross','K4','normal_growth_low']
 labels=['normalized stage-11 residual','normalized invariant cross E','magnetic Killing ratio K4','low finite-jet growth proxy']
 for path in sorted(out.glob('*.jsonl')):
@@ -66,9 +66,9 @@ for label,tags in lineages.items():
         if key!='normal_growth_low':ax.set_yscale('log')
 axs[0,1].axhline(.003,color='k',ls=':',lw=1);axs[1,0].axhline(.001,color='k',ls=':',lw=1)
 axs[1,0].axhline(.0003,color='gray',ls=':',lw=1)
-axs[0,0].legend(fontsize=7,ncol=2)
+fig.legend(*axs[0,0].get_legend_handles_labels(),loc='lower center',fontsize=8,ncol=5)
 fig.suptitle('Finite guarded endpoint sequences; lines do not certify continuous paths',fontsize=11)
-fig.tight_layout(rect=(0,0,1,.96));fig.savefig(out/'trajectories.png',dpi=150)
+fig.tight_layout(rect=(0,.08,1,.96));fig.savefig(out/'trajectories.png',dpi=150)
 (out/'summary.json').write_text(json.dumps(rows,indent=2))
 (out/'lineages.json').write_text(json.dumps(lineage_records,indent=2))
 md=['| lineage | accepted steps | initial residual | final residual | reduction | E | K4 | end |',

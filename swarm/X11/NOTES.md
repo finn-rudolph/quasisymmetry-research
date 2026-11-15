@@ -1,33 +1,29 @@
 # X11 notes
 
-Status: active (2026-11-15, 05:03 ET). No stage11 zero or stationary
-inactive-guard positive minimum. B/E/near-seed paths approach chosen guards.
-C (6.35e-6) and M2 (1.10e-8) have unresolved numerical derivative limits.
-D guard sensitivity escapes its first magnetic ratio guard; Phi improves
-its chart norm to3.97694e-9 but fiber conditioning stalls further progress.
-Phi/QR/block-scaling and C-cleanup controls are finished and documented.
+Status: CLOSED (2026-11-15, 05:14 ET), numerically stuck; result.md is final.
+No stage11 zero, inactive-guard positive minimum, or universal boundary-only
+result was established. B/E/near-seed paths approach chosen guards. C,
+M2, D/Phi and optimized X5 encounter numerical derivative/conditioning limits.
+All numerical statements are CLAIMs; complete calculus/algebra LEMMAs are
+in unit_gauge.md, canonical_fiber.md and phi_method.md, under stated hypotheses.
 
-Free-E X5 job67155 ENDED at8 steps: f4.48583453e-9,c1.82e-12,
-E.003071768,K4.0206512,relative gradient3.764,PD Newton norm30.288.
-The chosen rank guard is approached, with explicit rejected lower-E trials.
-Fixed-E face_x5 job56884 ENDED14 steps at7.97280331e-10,E=.004,
-K4.02675,c2.07e-12. MP+face audit9282 ENDED: combined error1.98e-49,
-FLOAT projection7.97287203e-10 (8.6e-6 relative change), not a stage11zero.
-FD job19042 ENDED: weak HVP errors1.58/8.42, strong.253%/.359% but
-one strong perturbation infeasible; weak directional gradient agrees.
-Face continuation75328 ENDED3 steps at7.92613836e-10, then10 rejected
-trials (no decrease, final2 infeasible); numerical plateau, not a minimum.
-ONLY active heavy job20590 is face_x5_row_fd: E=.004, row+column
-equilibration, adaptive FD,12 corrections. After it closes, run prepared
-face_normal.py to audit the unrestricted normal-E direction. No PD face
-or full-space minimum claim. Final report remains pending these controls.
-All earlier jobs ended. Keep polling and sync<=10min.
+X5 free-E lineage:80 accepted steps,6.2389e-5->4.48583e-9, ending near
+the rank guard E=.00307177. Its fixed-E=.004 followup adds17 accepted
+steps to7.92613836e-10, then10 trials fail decrease. Row scaling and weak
+Hessian controls fail; normal-E probes are either infeasible or reverse
+the AD derivative sign. Thus the optimized endpoint is an interior precision
+limit, not established further boundary descent or a positive minimum.
+Final MP+face audit: combined constraint2.87291e-48, face3.81e-54,
+FLOAT projected stage11 norm7.92615076e-10 (1.56ppm shift). No root certificate.
 
-Next: test fixed-E X5 descent (do not infer a minimum from PD Hessian alone),
-then any warranted endpoint precision audit,
-regenerate tables/plots, update report_draft.md and move to result.md only
-after every job ends. Draft is explicitly provisional. No result.md yet;
-the lane is not declared finished while useful accepted descent continues.
+ALL jobs ended, including row-FD20590, normal45341 and final-MP82305.
+All postprocessors also ended. Tables/plots refreshed and visually checked.
+final_audit.py passes:22 scripts parse,84 JSON/40 JSONL parse,11 retained
+endpoints satisfy recorded numerical guards/feasibility, counts/dimensions/
+links consistent, each artifact<2MB. No pending computation or task remains.
+Future mathematical work needs controlled higher-precision quotient
+derivatives or an exact compatibility obstruction; the decisive question
+remains open. Chronological notes below preserve earlier active-run states.
 
 Read in order README, SEARCH_INSTRUCTIONS, MISSION; read the named referee sections
 and X5 result/reduced Hessian, X7 audit, X10 result. No AGENTS.md was found in the
@@ -1144,3 +1140,14 @@ precision remedy/normal control: the full problem remains unresolved at an
 interior numerical plateau. Final MP fixed-E value audit, artifact refresh,
 report consolidation and sync remain; no new mathematical search variant
 within these float reduced-Hessian methods is presently promising.
+
+05:14 ET FINAL: MP job82305 CLOSED after8 refinements: combined2.87291e-48,
+face3.81e-54,FLOAT projection7.926150757e-10,lowshift1.37e-7,
+fullshift2.38e-6; full unreoptimized stage11 norm6.31e-4. All computations
+closed. Refreshed main/Phi summaries, rejection counts and endpoint table;
+plots visually checked (main legend moved outside to expose all points).
+Converted report_draft.md into result.md with explicit unresolved outcome,
+evidence levels, hypotheses, negative controls and remaining open problem.
+Final artifact consistency audit PASSED; log runs/final_artifact_audit.txt.
+Ready for final sw sync and stop. Do not restart searches from old active
+notes without new user instructions or new mathematical/numerical evidence.

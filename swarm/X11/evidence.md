@@ -1,4 +1,4 @@
-# X11 evidence ledger (in progress)
+# X11 evidence ledger (completed numerical search)
 
 ## Proven statement
 
@@ -30,6 +30,7 @@ a40-digit stage11 zero, or a proof of a positive minimum.
 | new E branch, magnetic guard |5.11e-46|5.5817386e-10|runs/newE_refined|
 | new D branch, original magnetic-ratio guard |3.01e-46|1.0959402e-7|runs/newD_refined|
 | X5 fixed-E first checkpoint (including face equation) |1.98e-49|7.9728720e-10|runs/face_x5_refined|
+| X5 fixed-E final endpoint (including face equation) |2.87e-48|7.9261508e-10|runs/face_x5_final_refined|
 
 Full residuals can increase upon refining constraints because the saved high
 representative is no longer optimal; the projected residual is the comparable
@@ -186,7 +187,7 @@ not provide a controlled Hessian. This is useful coefficient compression,
 not a validated continuation method or a minimum certificate. The raw and
 repaired controls are runs/C_min_high_fd.txt and C_min_high_repair_fd.txt.
 
-## X5 followup (CLAIM; further monitored descent remains active)
+## X5 followup (CLAIM; historical stages, now completed)
 
 The original X5 branch falls6.23890e-5->1.37470e-5 in20 accepted steps.
 Seven column-scaled, stiff-mode-polished steps then reach7.22479e-6,
@@ -252,7 +253,7 @@ weak HVP errors.991/1.284 and strong errors.135/.616 do not establish a
 precision improvement. The scalar energy-curvature signs agree with AD,
 but magnitudes differ8--18%. No accepted search uses this variant.
 
-## Extended X5 continuation (CLAIM; free-E complete, face test active)
+## Extended X5 continuation (CLAIM; completed)
 
 The next18-step round lowers2.98997e-6 to6.35767e-8. Positive Hessians
 recur, but relative gradients and Newton norms remain nonzero, and
@@ -274,16 +275,16 @@ guard inactive. The final AD Hessian is positive, but relative gradient3.764
 and Newton norm30.288 exclude a stationary-minimum interpretation.
 
 The run was checkpointed after this guard encounter; it did not exhaust all
-possible descending directions. A final E=.004 level-set continuation is
-being tested before classifying the route's stopping reason. It is kept as
+possible descending directions. An E=.004 level-set continuation was then
+tested before classifying the route's stopping reason. It is kept as
 a separate lineage, just as the earlier B face test was.
 
 The face test has already accepted10 steps,4.54105e-9->1.59069e-9,
 while keeping E=.004. Thus the first free-E guard encounter does not force
 the entire X5 route toward E=0: alternative descent at fixed positive E is
 observed. At this checkpoint K4=.03182,G=.47665,e_s=.13851,stage10 error
-2.64e-11 and growth2.29/10.1. This is an active-run checkpoint; its final
-stopping reason remains pending.
+2.64e-11 and growth2.29/10.1. This was an intermediate checkpoint; its final
+stopping reason and controls are recorded below.
 
 Its first round ends at14 accepted steps, f7.972803313e-10,c2.07e-12,
 E=.004,G=.489562,K4=.0267497,absolute sigma_min=.235594,
@@ -293,8 +294,8 @@ occur with relativegradient3.766 and Newtonnorm.01168. This is a time
 checkpoint, not a minimum. The60-digit fixed-face audit above changes
 the projected value by8.6e-6 relative, low coefficients by9.29e-8 and
 the full vector by1.92e-6. The unprojected stage11 norm becomes4.25e-4;
-the high representative has not been reoptimized in MP. A constrained
-Hessian control and further descent remain pending.
+the high representative has not been reoptimized in MP. The subsequent
+constrained Hessian control and continuation are recorded below.
 
 The face-Hessian control finishes with weak HVP errors1.579/8.415;
 weak scalar gradient-difference curvature agrees6.5%/1.2% but the smaller
@@ -322,3 +323,10 @@ reliable descending motion toward E=0, a full positive minimum, or a zero.
 Files runs/face_x5_2.jsonl, face_x5_row_fd.txt and face_x5_normal.json.
 The optimized X5 route ends at an interior numerical precision limit, even
 though its earlier free-E segment encountered the chosen rank guard.
+
+The final60-digit audit preserves the face to3.81e-54 and has combined
+constraint error2.87291e-48. Its FLOAT projected residual7.926150757e-10
+differs from the retained float value by1.56ppm. Total low shift is1.37e-7
+and full coefficient shift2.38e-6; the unreoptimized full stage11 residual
+is6.31e-4. This confirms a stable positive numerical residual at the saved
+finite jet, not a positive lower bound, analytic germ, or minimum.

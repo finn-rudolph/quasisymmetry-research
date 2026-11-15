@@ -1,8 +1,9 @@
-# X11 report draft — lane still active
+# X11 result — guarded stage-11 MHS search
 
-This is a consolidation draft, not `result.md`. X5 continuation is active;
-its final endpoint, final audits and terminal status must be incorporated
-before the lane is declared finished. All numerical items below are CLAIMs.
+**Status: lane closed, numerically stuck; decisive local question unresolved.**
+All runs and audits have ended. Every numerical item below has evidence level
+**CLAIM**, including the high-precision residual evaluations. The complete
+calculus/algebra proofs identified below have evidence level **LEMMA**.
 
 The search has not verified a stage-11 zero on U, and has not certified an
 inactive-guard stationary positive minimum. Several trajectories approach
@@ -10,6 +11,8 @@ chosen rank or magnetic guards. Other trajectories remain interior and
 nonstationary or reach numerical conditioning limits. These observations
 do not prove that every descending path approaches a geometric boundary.
 No stage-12 extension has been attempted without a verified stage-11 zero.
+Thus neither mission outcome (a) nor (b) is established; outcome (c) has
+finite-path support on selected segments, not a universal boundary-only result.
 
 ## Scope and evidence
 
@@ -22,11 +25,11 @@ directions can lose numerical accuracy. Full logs include actual constraint
 errors, rejected trials, finite rank diagnostics, magnetic Killing singular
 values, normalized C/e_s, and finite-jet growth proxies.
 
-`unit_gauge.md` contains complete proofs of the physical similarity/gauge
+[unit_gauge.md](unit_gauge.md) contains complete proofs of the physical similarity/gauge
 equivalence, the exact rank-cross formula E=|beta beta_p|/|u0|², reflection
 between nonzero e_s sign sectors, and the lower bound on non-flux strain
-from nonzero e_s. `canonical_fiber.md` proves exact affine reference
-invariance and orthogonal minimum-high-norm projection. `phi_method.md`
+from nonzero e_s. [canonical_fiber.md](canonical_fiber.md) proves exact affine reference
+invariance and orthogonal minimum-high-norm projection. [phi_method.md](phi_method.md)
 gives the physical Phi normalization, affinity argument, and algebraic
 invariance of the tested inverse/basis changes, with their hypotheses.
 These are calculus/algebra results, not new existence or no-go theorems.
@@ -43,18 +46,19 @@ These are calculus/algebra results, not new existence or no-go theorems.
 | C |6.34951e-6|Interior, nonstationary; feasibility and weak-derivative precision limit|
 | D after Phi, chart restart |3.97694e-9|Two tiny accepted steps; fiber gap4.057 and relative gradient37.4|
 | X5, free E |4.48583e-9|E=.00307177 near.003; explicit rejected lower-E trials; K4=.02065|
-| X5, fixed E=.004 |7.92614e-10 (checkpoint)|Tangential descent improves the free-E endpoint; precision controls remain active|
+| X5, fixed E=.004 |7.92614e-10|17 accepted steps; then10 trials fail decrease; weak derivatives remain uncontrolled|
 
 The full endpoint diagnostics and finite sequences are generated in
-`endpoint_table.md`, `lineage_table.md`, `runs/lineages.json` and
-`runs/trajectories.png`. Lines connect saved points; they do not certify a
+[endpoint_table.md](endpoint_table.md), [lineage_table.md](lineage_table.md),
+[runs/lineages.json](runs/lineages.json) and [runs/trajectories.png](runs/trajectories.png).
+Lines connect saved points; they do not certify a
 continuous path in U. In particular C's signed beta*beta_p changes sign
 between accepted endpoints. Later X5/Phi runs retain both beta and
 beta*beta_p signs at endpoints, still without a continuous-path certificate.
 
 The near-seed60-digit audit lowers stage10 error to7.60e-47 while the
 FLOAT-fiber projected stage11 value remains6.1878568e-13. Other MP audits
-are tabulated in `evidence.md`; they are not interval certificates or
+are tabulated in [evidence.md](evidence.md); they are not interval certificates or
 40-digit stage11 roots. Full stage11 residual can increase when correcting
 stage10 without reoptimizing the saved high representative.
 
@@ -65,14 +69,21 @@ was13.6--15.9 on a positive-Hessian segment. Weak finite-difference controls
 fail at later C, M2 and X5 checkpoints. These failures are reported, not
 treated as proof of a negative eigenvalue or numerical stationarity.
 
-The X5 fixed-E control is substantive: its first14 steps reduce4.54105e-9
-to7.97280e-10 while retaining E=.004. The independent60-digit audit, now
-including the fixed-E equation, reaches combined error1.98e-49 with FLOAT
-projected stage11 value7.972872e-10 (8.6e-6 relative change). Later gains
-are smaller and require precision controls. Even a stationary positive
-minimum on this seven-dimensional level set would not establish a minimum
-of the unrestricted eight-dimensional problem. The normal-E direction
-must be checked separately. Its audit and final stopping reason are pending.
+The X5 fixed-E control improves the original free-E guard endpoint, so that
+guard encounter does not force this entire route toward E=0. Its final
+point has E=.004,G=.49216,K4=.028816,e_s=.10341 and stage10 error2.65e-12.
+The final60-digit audit, including the fixed-E equation, reaches combined
+error2.87e-48 with FLOAT projected stage11 value7.9261508e-10 (1.56ppm
+relative change). The unreoptimized full stage11 norm becomes6.31e-4;
+the projected value alone is comparable after changing the high representative.
+
+Its seven-dimensional AD face Hessian is positive, but weak HVP controls
+fail, and internal row scaling does not fix them. The unrestricted eight-
+dimensional Hessian has a very weak negative eigenvalue(-1.31e-20), whose
+sign is not certified. Independent normal-E probes also fail: larger probes
+are infeasible, and smaller feasible probes give a derivative of opposite
+sign to AD; neither lowers the measured value. This is an interior precision
+limit, not a full positive minimum or demonstrated further boundary descent.
 
 ## Alternative norm and negative controls
 
@@ -81,8 +92,8 @@ tensor norm. It accepts20 steps in total, .0178767->.001104857, with
 E=.165579,G=.427086,K4=.000686161,e_s=.141708 and stage10 error1.37e-12.
 Its Hessian is indefinite and relative gradient15.98. Seven trials hit the
 fiber-gap guard; the last accepted step has radius1.25e-4 after7 trials.
-The separate ledger/plot are `phi_lineage_table.md` and
-`runs/phi_trajectories.png`. At the final Phi low jet, the original chart
+The separate ledger/plot are [phi_lineage_table.md](phi_lineage_table.md) and
+[runs/phi_trajectories.png](runs/phi_trajectories.png). At the final Phi low jet, the original chart
 norm is3.98550e-9 before the two tiny chart-restart steps.
 
 Weighted high reset worsens C's coefficient norm and feasibility.
@@ -111,8 +122,18 @@ chart/Cartesian comparisons are used only at C0!=0. All expected ranks
 are checked numerically, not proved globally from hardcoded values.
 Nothing here constructs compact nested tori or resolves global existence.
 
-PENDING: finish X5, perform any warranted final precision check, refresh
-the artifacts, state the exact stopping reason and remaining open question,
-confirm all jobs ended, then replace this draft by `result.md` and sync.
-Reproduction commands and dependencies are in `reproduction.md`;
-`NOTES.md` records the decisions, failed starts and current live job.
+The open question remains whether regular, genuinely nonsymmetric class-(b)
+jets satisfy stage11 on U, and, if so, extend further. The tested float64
+reductions no longer supply controlled weak derivatives at the interior
+endpoints. A useful next research step would be a higher-precision reduced
+quotient and derivative calculation, or an exact compatibility obstruction;
+simply lowering tolerances or repeating the failed basis changes is unsupported.
+No promising further variant within the implemented float search remains.
+
+Reproduction commands and dependencies are in [reproduction.md](reproduction.md).
+[method.md](method.md) states every guard and algorithm variation;
+[evidence.md](evidence.md) contains the numerical audit ledger, including failed
+starts; [NOTES.md](NOTES.md) records decisions chronologically. Decimal
+coefficient inputs, JSON/JSONL trials and MP refinements are retained in
+`runs/`. No jobs remain active. All research edits are confined to X11;
+git and bulletin operations used `swarm/sw`.

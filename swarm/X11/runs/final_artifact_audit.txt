@@ -1,0 +1,4 @@
+PASS: 22 Python files parse; 84 JSON and 40 JSONL files parse.
+PASS: 11 retained endpoints meet their recorded numerical guards/feasibility and have finite decimal inputs.
+PASS: X5 accepted counts80+17, face/full Hessian dimensions7/8, MP audit scope and result links are consistent.
+PASS: every individual X11 artifact is below2MB. These checks are not existence, nonexistence, or interval certificates.
