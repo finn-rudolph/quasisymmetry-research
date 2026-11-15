@@ -63,3 +63,20 @@ PIVOT EXPONENTS [0, 0, 0, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
 FULL ROW MINIMUM NORM STEP
 LINEAR rank 100 rows 100 full_rows 105 relative residual 2.99697E-197
 STEP alpha 0.03125 scaled 2.53010696E-3 dxmax 6.416E+3
+ITER 13 scaled 2.53010696E-3 rawmax 9.62869487E+7 fresh_jac True eval_seconds 77.32 elapsed 1074.44
+PIVOT EXPONENTS [0, 0, 0, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -5, -5, -5, -5, -5, -5, -5, -5, -6, -6, -6, -6, -6, -6, -7]
+FULL ROW MINIMUM NORM STEP
+LINEAR rank 100 rows 100 full_rows 105 relative residual 3.19812E-197
+STEP alpha 0.03125 scaled 2.50445948E-3 dxmax 6.080E+3
+ITER 14 scaled 2.50445948E-3 rawmax 9.62772613E+7 fresh_jac True eval_seconds 74.57 elapsed 1153.49
+PIVOT EXPONENTS [0, 0, 0, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -5, -5, -5, -5, -5, -5, -5, -5, -6, -6, -6, -6, -6, -6, -6, -7]
+FULL ROW MINIMUM NORM STEP
+LINEAR rank 100 rows 100 full_rows 105 relative residual 3.12350E-197
+STEP alpha 0.03125 scaled 2.48430107E-3 dxmax 5.720E+3
+ITER 15 scaled 2.48430107E-3 rawmax 9.63229576E+7 fresh_jac True eval_seconds 71.12 elapsed 1229.05
+PIVOT EXPONENTS [0, 0, 0, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -5, -5, -5, -5, -5, -5, -5, -5, -5, -5, -5, -5, -6, -6, -6, -6, -7]
+FULL ROW MINIMUM NORM STEP
+LINEAR rank 100 rows 100 full_rows 105 relative residual 3.66503E-197
+STEP alpha 0.03125 scaled 2.46928049E-3 dxmax 5.394E+3
+ITER 16 scaled 2.46928049E-3 rawmax 9.64115905E+7 fresh_jac True eval_seconds 55.24 elapsed 1288.03
+DONE elapsed 1288.04
