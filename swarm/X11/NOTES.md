@@ -1,6 +1,6 @@
 # X11 notes
 
-Status: active (2026-11-15, 03:08 ET). Two fresh feasible stage10 branches
+Status: active (2026-11-15, 03:28 ET). Two fresh feasible stage10 branches
 completed; B/E/near-seed paths approach chosen guards. D guard sensitivity
 escapes its first magnetic ratio guard and stalls near fiber conditioning.
 No stage11 zero or inactive-guard positive minimum. M2 and C followups and
@@ -11,8 +11,11 @@ X5 followups reach2.98997e-6; weak HVP fails but gradient and strong HVP
 remain resolved, so actual guarded descent remains promising. All X5 jobs
 ended. Scaled Phi adds13 accepted steps, .01334->.00110486, ending near
 the fiber-gap guard with7 explicit gap rejections. Its QR-basis control
-failed and ended. Current sole heavy job96250 is unit_x5_equil3,1200s
-budget, monitored descent with unchanged guards. First step2.810e-6.
+failed and ended. X5 round3 ended18 steps at6.35767e-8, positive AD Hessian
+but relativegradient1.772/Newtonnorm.584: not stationary. Current sole
+heavy job94704 evaluates the original chart norm at the final Phi point.
+Then resume X5 to test convergence or a guard encounter; do not declare a
+minimum from positive Hessian alone. All prior solver jobs ended.
 Do not declare the lane finished while these
 paths still yield useful accepted descent. Rebuild tables/plot and write
 result.md only when the remaining routes have been resolved or stalled.
@@ -889,3 +892,12 @@ At step13 the physical Killing extremes are303.13/3.0119, versus126.87/
 drive the ratio; do not equate its decrease with nonlinear distance to
 symmetry. Original guards remain inactive. Current job96250 active; after
 its checkpoint run the queued original-chart norm check of the Phi endpoint.
+
+03:28 ET: unit_x5_equil3 ENDED18 steps,2.98997e-6->6.35767254e-8,
+c8.79e-13,E.949868,K4.00832765,es.241589,growthlow6.77918,
+relativegradient1.77206,Newtonnorm.584151,Hmin2.1365e-15/max8.8758e-10.
+Positive curvature remains a numerical diagnostic, not a minimum; the
+Newton step is still substantial. Start phi_to_chart_check job94704 now,
+then X5 convergence/guard followup. If X5 becomes stationary, test weak
+energy curvature (new FD output), gauge rescaling and high precision before
+claiming a numerical positive minimum. No result.md yet.
