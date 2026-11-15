@@ -860,3 +860,35 @@ Rerun here (X16's own short scripts, which print only): `check_core.py`, `homoge
 - **Status:** a natural class of candidate non-symmetric vacuum germs is excluded or reduced; open: translation scaling
   with kappa != 0, non-polynomial rotation / screw profiles, homogeneity of degree m != 0, spiral similarity. No
   candidate found.
+
+## X17 (Codex, gpt-6-astra ultra; the exceptional symmetric data left by X15), ended 15 Nov
+
+Rerun here (scratch copies writing outside X17's directory): `gaussian_certificate.py` (L = 9, 10 at primes 32003 and
+32009: background and mode residuals zero, independent assembly agrees, ranks 552 / 735, augmented by the quadratic
+forcing 553 / 736); `mixed_rational.py` (exact Q fmpq: rank J_10 = 735, rank [J, H(e, TN)] = 749,
+rank [J, H(e, TN), H(e, e)] = 750); `rotation_quadratic.py --level 10` (exact Q: rank J_10 = 733, nullity 47 = 44 + 3,
+quadratic quotient rank 6: all six monomials a^2, ab, ac, b^2, bc, c^2 independent).
+
+- **Exc cap U is non-empty (Section 1): ACCEPTED, checked by hand.** Background chi = z + Re w, u = e_z, with
+  w the inverse of zeta = int_{1+i}^w exp(-(t^2 - (1+i)^2)/2) dt, so q = w' satisfies q' = w q^2. Checked: d_zeta V =
+  i|w|^2/2 (planar divergence 0), d_zetabar V = -i conj(q)/(2q) = S_xx + i S_xy, planar part of S_v B equals
+  (-i conj(q)/(2q)) q + i conj(q)/2 = 0, vertical part grad P . grad H / 2 = 0 (Cauchy-Riemann), B.v = P/2 = -K f,
+  f harmonic; base strain [[0,-1/2,0],[-1/2,0,1/2],[0,1/2,0]] != 0; with [v,B]^flat = d(v.B) - 2 S_v B and K
+  a translation, these are the full linearised equations. So a translation-symmetric vacuum field on U (G = 2, W = 4)
+  carries a linearised non-symmetric deformation to ALL orders, and X15's rank criterion fails at every L there.
+- **Theorem 2 (the specified mode is obstructed at second order, already at stage 9): ACCEPTED** (exact ranks).
+- **Theorem 3 (nonlinear rigidity at the inverse-Gaussian seed: Z_10 = N_10 near it, so nearby germs are symmetric):
+  ACCEPTED, geometric ingredients in outline.** Checked the division argument: on the 45-manifold M cut out by 735
+  independent rows, N_10 = {a = 0} and E_j = a h_j; h vanishes on the 30-dim family D of exceptional points (an extra
+  kernel vector of J transverse to N_10 forces d_a E_j = 0); Dh has rank 750 - 735 = 15 modulo im J, so near s the
+  h-zeros are exactly D, which lies in {a = 0}. This covers branches of any contact order. The existence and
+  dimension of D (`translation.md` Prop. 4, `tail30.md`, `structural.md` S5) read in outline only.
+- Family theorem (the same rigidity on the 10-parameter translation family where ranks 735 / 750 hold; 31 rational
+  seeds certified): ACCEPTED as exact certificates at those seeds. Finite type of V(B) (order 9, dim <= 36) and the
+  spectral reduction: accepted in outline.
+- **Rotational exceptional seed chi = phi + asinh(z/R) (axisymmetric, in a 6-parameter exceptional family): V(B) =
+  6 Killing + 3 non-Killing modes; every nonzero transverse first variation is obstructed at second order (exact Q,
+  stages 10 and 11): ACCEPTED.** Higher-contact branches are NOT excluded there: open.
+- **Status:** rigidity near symmetry now holds at regular symmetric points (X15) and on the certified part of the
+  translation exceptional component (X17); open: the rotational exceptional family (axisymmetric backgrounds, the case
+  that matters for tori) and unclassified other exceptional data.
