@@ -1,7 +1,8 @@
 max z degree in horizontal second derivative: 2
+U=-v_x/2; [z^4]v2=v_xx/8; compact G identity: PASS
 div z^4 = 0
 G (div z^3) terms = 28
 R4 = 0
 R3 + 5 G_x = 0
 identity includes arbitrary t-independent W1,W2,f1
-seconds 2.848771095275879
+seconds 2.6877541542053223

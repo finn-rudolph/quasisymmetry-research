@@ -1,6 +1,6 @@
 # X2 NOTES: general Theorem C / depth-three extension
 
-STATUS (2026-11-14 18:58): D3 proof written in `theorem.md`; exact symbolic identities verified, first full prime passed. Final second-prime verification and proof audit in progress; no result.md yet.
+STATUS: COMPLETE. D3 and general-form Theorem C proved in `theorem.md` (pending independent referee review). Both full prime certificates, both symbolic certificates, and both cached-background replays passed. All runs exited. Final summary: `result.md`.
 
 ## Scope and established input
 - Write only in `swarm/X2/`; all Python and git/bulletin operations through `swarm/sw`.
@@ -40,3 +40,13 @@ Next: repeat harmonicity and cancellation at a second prime and nonsymmetric jet
 - `runs/certify_p33554393.txt`: ALL CHECKS PASSED at seeds A,C,D and nonsymmetric solution jet rng(5). Full ranks 507 (seeds), 512 (truncated jet); top kernels 17,30,36; affine Ray ranks 15,17; X0 dimension 10 and exactly six survivors; these span precisely the full depth-three leading space. Nondegeneracy checked. Potential annihilators printed and contain relabelling potential psi^8.
 - The general theorem uses N=9: a safe hypothesis is adapted **11-jet / C^12**, not the Boozer theorem's 9-jet / C^10. The over-Q argument uses the structural 36 bound plus seven relabellings to prove full kernel >=43, then the modular rank gives <=43.
 - Current running process: `certify.py`, p=67108859, output `runs/certify_p67108859.txt`. Poll to completion. Then rerun final symbolic assertions, audit proof/certificate details, sync the proved statement, write result.md and stop.
+
+## Round 4: final verification and scope
+- Both `runs/certify_p33554393.txt` and `runs/certify_p67108859.txt` end ALL CHECKS PASSED, seeds A,C,D and nonsymmetric truncated jet each.
+- Final `runs/symbolic_high.txt` proves all five identities, including the compact G formula, with arbitrary lower W1,W2,f1 retained. `operator_identity.py` independently proves the underlying Raychaudhuri identity for arbitrary B and symmetric h, retaining the trace Hessian term (`runs/operator_identity.txt`, literal zero).
+- Cached-background replay now explicitly rechecks all solved Ricci/Ray coefficients, not just the matrix ranks. p=33554393 replay passed; p=67108859 replay running in `runs/ob_sol5_p67108859.txt`.
+- Proof audit tightened the theorem to C^12 **adapted normal-form coefficients** and an adapted 11-jet, on grad p!=0, B!=0, a.B!=0, a_perp!=0 and the stated symbol-surjectivity neighborhood. Only an upper bound of 30 on the top-two kernel is needed to infer six leading parts; no extra universal equality is assumed.
+- Analytic continuation proved in theorem.md Section 9 for the same global affine Killing field on a connected domain; invariance of a separately chosen domain under the entire flow requires its own boundary/domain condition.
+- Protocol note: two final cached replay processes briefly overlapped after a poll returned a still-running session; the earlier process was immediately polled to completion (a few seconds). No further concurrent runs launched. All edits remained in X2 and all Python used the helper.
+
+Final: both replays exited successfully; `result.md` written. Suggested referee focus: curvature-lift lemma (Section 3) and cubic identity/dimension count (Sections 5-6). No computations remain running; lane finished after final sync.

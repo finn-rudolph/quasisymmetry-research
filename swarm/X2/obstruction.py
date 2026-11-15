@@ -87,6 +87,17 @@ def audit(N, mode):
     if not cache.exists():
         with cache.open('wb') as f:
             pickle.dump(funcs,f)
+    if typ=='sol':
+        from soljets import load_num, eq_vector
+        short={}
+        for key,val in funcs.items():
+            aa=val.a[:6,:6,:6].copy();aa[~S3.mask(5)]=0
+            short[key]=S3(aa,5)
+        sj=jets_from(short);syms,fun=load_num()
+        residuals=fun(*[sj[key] for key in syms])
+        for lev in range(-1,3):
+            assert not eq_vector(residuals,lev).any()
+        print('cached/fresh solution equations verified: Ricci through 2, Ray through 3',flush=True)
     M, meta, rows = build(jets_from(funcs), N)
     deg = np.array([sum(mo) for _, mo in meta])
     td = np.array([mo[2] for _, mo in meta])

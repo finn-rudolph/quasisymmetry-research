@@ -1,6 +1,6 @@
 # Theorem C, general form: the depth-three bound
 
-Status: proof and exact symbolic certificate written; final two-prime verification in progress.
+Status (2026-11-14): D3 and the general-form local Theorem C proved below, with exact symbolic identities and completed checks at two primes. Awaiting independent swarm referee review.
 
 This fills the D3 step left open in `swarm/M12/theorem.md`. The required kernel dimension at N=9 is **36** for the top three degree blocks; 37 is the top-four value. The argument uses a smaller leading subspace than M12's entire t-independent symbol kernel.
 
@@ -24,9 +24,9 @@ and the frozen second-order curvature kernel at degrees N-1 and N maps onto all 
 
     dim ker M_N^{>N-3} >= 2N+18.
 
-In particular the dimension is at least 36 when N=9. Near A,C,D the top-two kernel has dimension 30, so at least six independent degree-7 leading parts extend through degrees 8 and 9. One is the relabelling part. The proof does not require a closed magnetic orbit; closed lines motivate this normal form.
+In particular the dimension is at least 36 when N=9. Near A,C,D the top-two kernel has dimension at most 30 by its modular rank minor and semicontinuity, so at least six independent degree-7 leading parts extend through degrees 8 and 9. One is the relabelling part. The proof does not require a closed magnetic orbit; closed lines motivate this normal form.
 
-**Theorem C, general form.** Let J0 be the adapted 11-jet of Solov'ev seed A, C or D. There is a neighborhood of J0 such that every C^12 general-form class-(c) equilibrium with an adapted 11-jet in that neighborhood at one point has, locally, a nonzero function k(psi) for which k u is Euclidean Killing. In that neighborhood c=C(psi) and D=C'-Lambda_s are flux functions. At the seeds C0 is respectively 19/10, 7/5, 5/3, hence nonzero.
+**Theorem C, general form.** Let J0 be the adapted 11-jet of Solov'ev seed A, C or D. There is a neighborhood of J0 such that every general-form class-(c) equilibrium with C^12 adapted normal-form coefficients and an adapted 11-jet in that neighborhood at one point has, locally, a nonzero function k(psi) for which k u is Euclidean Killing. Assume the normal form is defined on a neighborhood with grad p!=0, B!=0 and positive definite Euclidean pullback metric. In that neighborhood c=C(psi) and D=C'-Lambda_s are flux functions. At the seeds C0 is respectively 19/10, 7/5, 5/3, hence nonzero.
 
 The use of an 11-jet and C^12 is deliberate: the general form uses N=9. M12's 9-jet/C^10 statement uses N=7 and concerns the Boozer form.
 
@@ -182,7 +182,7 @@ a space of dimension m. Thus the space of triples (h_m,h_{m+1},h_{m+2}) satisfyi
 
 All choices of intermediate lifts are linear choices between finite-dimensional vector spaces. Different choices do not affect this lower bound. The triples have zero jet through degree m-1=N-3. They therefore lie in ker M_N^{>N-3}, proving D3.
 
-This argument avoids needing a background-independent formula for all six potentials. A precise intrinsic characterization is available: start with the homogeneous chi in (4.1), perform the two curvature lifts, and require the z^2 residual to lie in the image of the middle full-symbol freedom. At the seeds and near them this selects six independent leading h_m. Their leading (dLambda,dc) is exact, namely d phi, because sigma0=grad f. The finite-field certificate integrates this pair to phi and prints its annihilator in the ordered basis psi^i s^(N-1-i), i=0,...,N-1. It verifies that this space equals the leading space of the full top-three matrix kernel, not just an arbitrary six-dimensional subspace. The relabelling potential psi^(N-1) belongs to it.
+This argument avoids needing a background-independent formula for all six potentials. A precise intrinsic characterization is available: start with the homogeneous chi in (4.1), perform the two curvature lifts, and require the z^2 residual to lie in the image of the middle full-symbol freedom. Near the seeds this selects at least six independent leading h_m, and exactly six in every certificate case. Their leading (dLambda,dc) is exact, namely d phi, because sigma0=grad f. The finite-field certificate integrates this pair to phi and prints its annihilator in the ordered basis psi^i s^(N-1-i), i=0,...,N-1. It verifies that this space equals the leading space of the full top-three matrix kernel, not just an arbitrary six-dimensional subspace. The relabelling potential psi^(N-1) belongs to it.
 
 ## 7. Seed ranks, rational arithmetic, and the open set
 
@@ -233,9 +233,10 @@ This is local rigidity near the stated symmetric seed set, not a proof that all 
 Run only through the swarm helper, from the repository root:
 
     swarm/sw run X2 swarm/X2/symbolic_high.py
+    swarm/sw run X2 swarm/X2/operator_identity.py
     M12_PRIME=33554393 P1_PRIME=33554393 swarm/sw run X2 swarm/X2/certify.py
     M12_PRIME=67108859 P1_PRIME=67108859 swarm/sw run X2 swarm/X2/certify.py
 
 The certificate constructs actual seed jets and M12's nonsymmetric low-order solution jets, verifies their solved Ricci/Ray orders, checks the leading displacement using (2.3), enforces a.zeta0=0, checks the high residual cancellation and equality of the six-dimensional leading spaces, and records the potential annihilators. It also checks that the top-three matrix depends only on the background through degree 3: truncation at degree 2 changes it; truncation at degree 3 leaves it unchanged. M12's solution jets solve all Ricci numerators through degree 2 and Raychaudhuri through degree 3, more than the flatness needed for this check.
 
-Exact symbolic output: `runs/symbolic_high.txt`. Finite-field outputs: `runs/certify_p33554393.txt`, `runs/certify_p67108859.txt`. The polynomial symbolic identity is the proof of the cancellation; finite-field samples are reproducibility checks, not substitutes for it.
+Exact symbolic outputs: `runs/symbolic_high.txt`, `runs/operator_identity.txt` (an independent derivation of (5.4) for completely arbitrary B and symmetric h, retaining the trace term). Finite-field outputs: `runs/certify_p33554393.txt`, `runs/certify_p67108859.txt`. The polynomial symbolic identity is the proof of the cancellation; finite-field samples are reproducibility checks, not substitutes for it.
