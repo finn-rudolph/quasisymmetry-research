@@ -1,0 +1,11 @@
+AFFINE_GB
+c-1,
+b2-5382a-7507b,
+ab+11022a+993b,
+a2+7537a-107b
+FINITE_DIM
+3
+INFINITY_B1
+c,
+b-1,
+a-15735

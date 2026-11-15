@@ -231,3 +231,31 @@ rank. Confusing the three ranks gives wrong dimension counts.
 This result classifies the finite-stage points of N retaining THREE
 extra modes. It does not classify one-mode or two-mode strata, and
 by itself it does not eliminate nonlinear branches through them.
+
+## 5. An exact strain factor in the stage-11 mixed pencil
+
+The root's exact quotient matrix has common domain rank20. Restricting
+to any20 columns complementary to its common kernel gives the mixed
+pencil P(a,b,c) of size23 by20 (six further saved rows are zero).
+The reproducible extraction is `pencil_analyze.py`; the rational blocks
+are in `runs/pencil_L11.json`.
+
+In that extracted pencil, columns10 and11 have nonzero entries ONLY
+in rows10 and11 (indices start at0). Their2-by2 determinant, computed
+exactly by `pencil_minors.py`, is
+
+    q(a,b,c)=a²-(4/3)ac+(9/100)b²-(4/5)bc+(20/9)c²
+            =(a-2c/3)²+(9/100)(b-40c/9)².
+
+For real projective directions q vanishes precisely at the single
+zero-base-strain direction [2/3:40/9:1]. Away from that point, the
+pencil rank is2 plus the rank of the21-by18 matrix obtained by deleting
+these two columns and rows. This is a block-triangular rank identity,
+not a numerical lower-bound estimate. It isolates exactly the special
+real strain degeneracy. Whether the remaining block can lose rank at
+other directions requires its own maximal-minor certificate.
+
+Files `runs/pencil_minors.json` and `.txt` contain four exact degree18
+maximal minors of the remaining block. Generating and factoring them
+takes a few seconds. Their existence alone does not yet classify the
+common zero locus of ALL maximal minors.

@@ -40,6 +40,7 @@ def arrays(A):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--level', type=int, default=10)
+    ap.add_argument('--pitch-curvature', action='store_true')
     args = ap.parse_args()
     L = args.level
     start = time.time()
@@ -100,6 +101,8 @@ def main():
                  [q[i,0] for q in qs] for i in range(S.neq)])
     rr, rank = M.rref()
     piv = [next(j for j in range(M.ncols()) if rr[i,j]) for i in range(rank)]
+    quadratic_rank=sum(p>=S.nunk+3*nc for p in piv)
+    assert quadratic_rank==6
     rows = [i for i,p in enumerate(piv) if p>=S.nunk]
     assert len(rows)==rank-rankA
     blocks = [fmpq_mat([[rr[i,S.nunk+k*nc+j] for j in range(nc)] for i in rows]) for k in range(3)]
@@ -140,10 +143,64 @@ def main():
             low=[dict(column=j,tag=col[0],level=col[1],free_index=col[2],value=str(tangent[j,0]))
                  for j,col in enumerate(S.cols) if col[0]!='u' and col[1]<=4 and tangent[j,0]]
         profile_candidates.append(dict(kernel_index=kk,low=low))
+    pitch_rhs=[fmpq(0)]*blocks[2].nrows()+[
+        fmpq(int(S.cols[i][1]==1 and S.cols[i][2]==2)) for i in urows]
+    pitch_aug=fmpq_mat([[constraints[i,j] for j in range(nc)]+[pitch_rhs[i]]
+                        for i in range(constraints.nrows())])
+    pr,rankpr=pitch_aug.rref()
+    pivpr=[next(j for j in range(nc+1) if pr[i,j]) for i in range(rankpr)]
+    pitch=dict(solvable=(nc not in pivpr))
+    if pitch['solvable']:
+        coeff=fmpq_mat(nc,1)
+        for i,j in enumerate(pivpr):
+            coeff[j,0]=pr[i,nc]
+        assert constraints*coeff==fmpq_mat([[a] for a in pitch_rhs])
+        tangent=T*coeff
+        free_mons=S.R.harmonic_basis()[2]
+        pitch['potential_low']=[dict(monomial=list(free_mons[col[2]]),value=str(tangent[j,0]))
+                                for j,col in enumerate(S.cols) if col[0]!='u' and col[1]<=5 and tangent[j,0]]
+        if args.pitch_curvature:
+            def solve(C,rhs):
+                aug=fmpq_mat([[C[i,j] for j in range(C.ncols())]+[rhs[i,0]] for i in range(C.nrows())])
+                rra,ra=aug.rref()
+                pa=[next(j for j in range(aug.ncols()) if rra[i,j]) for i in range(ra)]
+                assert C.ncols() not in pa, 'inconsistent exact solve'
+                sol=fmpq_mat(C.ncols(),1)
+                for i,j in enumerate(pa):
+                    sol[j,0]=rra[i,C.ncols()]
+                assert C*sol==rhs
+                return sol
+            Dt=fmpq_mat(S.neq,S.nunk)
+            for (r,j,k),val in terms.items():
+                aa=qq(val)
+                Dt[r,j]+=aa*tangent[k,0]
+                Dt[r,k]+=aa*tangent[j,0]
+            # e(h)=e+h*e1+... along the symmetric pitch curve
+            e1=solve(A,-D[2]*tangent)
+            # s(h)=s+h*t+h^2*s2+...; keep the Killing generator affine in h.
+            Au=fmpq_mat(arrays(A)+[[fmpq(int(j==i)) for j in range(S.nunk)] for i in urows])
+            qt=(Dt*tangent)*fmpq(-1,2)
+            s2=solve(Au,fmpq_mat([[qt[i,0]] for i in range(S.neq)]+[[fmpq(0)] for _ in urows]))
+            forcing=Dt*e1+D[2]*s2
+            MR=fmpq_mat([[M[i,j] for j in range(M.ncols())]+[forcing[i,0]] for i in range(S.neq)])
+            rrf,rankR=MR.rref()
+            pp=[next(j for j in range(MR.ncols()) if rrf[i,j]) for i in range(rankR)]
+            qcoordinates=[fmpq(0)]*6
+            for i,pivot in enumerate(pp):
+                if S.nunk+3*nc<=pivot<S.nunk+3*nc+6:
+                    qcoordinates[pivot-(S.nunk+3*nc)]=rrf[i,MR.ncols()-1]
+            pitch['curvature']=dict(augmented_total_rank=rankR,rank_without_curvature=rank,
+                                   outside_all_mixed_and_quadratic=(rankR>rank),
+                                   quadratic_quotient_coordinates=list(map(str,qcoordinates)),
+                                   outside_all_mixed=any(qcoordinates) or rankR>rank)
+            Path(f'swarm/X19/runs/pitch_curvature_L{L}.json').write_text(json.dumps(dict(
+                arithmetic='exact Q',L=L,summary=pitch['curvature'],
+                tangent=arrays(tangent),mode_first_correction=arrays(e1),symmetric_second=arrays(s2),forcing=arrays(forcing)),indent=2)+'\n')
     rec=dict(L=L,arithmetic='exact Q',nunk=S.nunk,neq=S.neq,jacobian_rank=rankA,TN_dimension=nc,
-             mixed_union_rank=rank-rankA-6,quadratic_quotient_rank=6,common_mixed_kernel_dim=nc-commonrank,
+             mixed_union_rank=rank-rankA-quadratic_rank,quadratic_quotient_rank=quadratic_rank,common_mixed_kernel_dim=nc-commonrank,
              zero_base_strain_direction=list(map(str,wz)),directional_tests=tests,
              pure_profile_log_kernel_dim=PC.ncols(),extra_profile_candidates=profile_candidates,
+             pitch_tangent=pitch,
              mixed_blocks=[arrays(B) for B in blocks],quadratic_block=arrays(quadratic),
              seconds=time.time()-start)
     Path(f'swarm/X19/runs/directional_L{L}.json').write_text(json.dumps(rec,indent=2)+'\n')

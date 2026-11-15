@@ -99,3 +99,30 @@ mission. It is not used to assert unrestricted local rigidity.
 
 No runs active at this update. Next: exact pitch tangent; uniform mixed
 rank locus; nonlinear residual at the remaining logarithmic direction.
+
+## Round 3: audited nonlinear cone theorem and pitch continuation
+
+`theorem.md` now collects proved statements with proof files. Independent
+`blowup_audit.md` confirms the incidence construction and division proof.
+Thus stage11/12 exclusion in seven certified open normal cones is a LEMMA,
+including higher-contact arcs. The full three-extra-kernel locus within
+N_L is exactly D_L near the seed (L10,11,12), by exact stacked ranks.
+
+`directional.py` now extracts a symmetric pure-pitch tangent with
+delta K=partial_z, potential low part -phi/rho. At L11 it solves the
+pure-log mixed compatibility exactly. The profile agent independently
+derived an analytic first-order screw/log-mode continuation in
+`screw_log.md`; a restricted homogeneous second-order extension fails.
+That negative result allows both homogeneous harmonic contraction modes
+but not arbitrary logarithmic/nonhomogeneous corrections.
+
+Root's unrestricted finite-jet pitch-curvature column at L11 lies in
+span(J,all mixed Hessians,all six pure quadratics), exact rank980 unchanged.
+This is not yet a branch or a general obstruction: need its coordinates
+modulo the mixed span. Data `runs/pitch_curvature_L11.json`; run ended.
+
+Pencil agent is characterizing all normal rank deficiencies. Exact B-tail
+determinant is (a-2c/3)^2+(9/100)(b-40c/9)^2, so its only real projective
+zero is the known zero-base-strain point. The other21x18 block is under
+bounded exact elimination; early four-minor controls were insufficient.
+Only that agent's bounded pencil computation is currently active.

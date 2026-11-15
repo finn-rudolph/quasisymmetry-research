@@ -234,3 +234,39 @@ H(R,z), nor non-invariant modes at its general ratios. The exceptional
 k^2=1/11 family is separated in the ratio k from X17's k^2=1 family;
 it does not by itself supply the mode-preserving nearby profile
 incidence needed for the nonlinear blow-up argument at k=1.
+
+## 4. Two bounded follow-ups that did not supply a nearby family
+
+These are restricted negative tests, not exclusions of the profiles.
+
+1. For chi=phi+k t+b log R, tried the generalized dilation-log ansatz
+   v^rho=rho p(c), v^t=q(c), v^phi=alpha log rho+V(c).
+   When b!=0, the first strain equation integrates to
+
+       p=A(k-bc)^2-D, alpha=2bD,
+       (1-c^2)q=beta-3Ak^2c+3Akb c^2-Ab^2c^3+3Dc.
+
+   The remaining compatibility is a polynomial identity. Its
+   c^4 and c^5 coefficients are -Ab^2k^2 and Ab^3k; thus near
+   k=1 with b!=0 they force A=0. The remaining coefficients then
+   force D=beta=0. This particular generalized-log ansatz supplies
+   no continuation. `profiles_log_family.py` independently constructs
+   the six-by-three coefficient matrix and its minors over Q[b,k].
+   It does not exclude a mode with a shifted dilation eigenvalue.
+
+2. In prolate/oblate spheroidal coordinates
+   R^2=(r^2-delta)(1-c^2), z=rc, the profile H=atanh c is harmonic
+   and reduces to the original background at delta=0. Tried a
+   reconstructed invariant mode with prescribed harmonic contraction
+   h=2log R. The scalar reconstruction identities determine v uniquely
+   on U. `profiles_spheroid.py` computes this rational reconstruction;
+   its divergence and strain residuals are generically nonzero for
+   delta!=0 (`runs/profiles_spheroid.txt`). Thus this specified h does
+   not continue the log mode. The larger spheroidal V(B) problem was
+   not solved. Root's exact directional-kernel extraction subsequently
+   showed the missing tangent direction changes the Killing generator,
+   so this purely axisymmetric follow-up was not pursued further.
+
+All these short runs have ended. The exact resonance proof and the
+angular-family invariant classification are independently audited in
+`axis_profiles_audit.md`.

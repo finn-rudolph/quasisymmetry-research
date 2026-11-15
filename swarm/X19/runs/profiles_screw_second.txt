@@ -1,0 +1,3 @@
+E=(T*beta*c**6 + 5*T*beta*c**4 - 9*T*beta*c**2 + 3*T*beta + alpha*c**6 + 5*alpha*c**4 - 9*alpha*c**2 + 3*alpha - beta*c**5 + 2*beta*c**3 - beta*c - 7*c**5 + 30*c**3 - 11*c)/(4*c*(c**4 - 8*c**2 + 3))
+residual=(3*c**2 - 1)*(T*beta*c**10 - 17*T*beta*c**8 + 22*T*beta*c**6 - 6*T*beta*c**4 + 9*T*beta*c**2 - 9*T*beta + alpha*c**10 - 17*alpha*c**8 + 22*alpha*c**6 - 6*alpha*c**4 + 9*alpha*c**2 - 9*alpha - beta*c**9 + 14*beta*c**7 - 24*beta*c**5 + 2*beta*c**3 + 9*beta*c - 2*c**9 + 42*c**7 - 102*c**5 + 46*c**3)/(4*c**2*(c - 1)*(c + 1)*(c**4 - 8*c**2 + 3)**2)
+solutions=[]
