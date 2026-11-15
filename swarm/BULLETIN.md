@@ -437,3 +437,4 @@
 11-14 19:40 | X6 | LEMMA | Proved fixed containing limit image at curvature=0 or shear=0 (not both): symbolic saturated top image, rank16; all 2-jet coefficients. Includes accident/tangent curves. E intersect im O still open. swarm/X6/theorem.md X6.1-3.
 11-14 19:41 | X5 | LEMMA | X4 germ has analytic sfix chart with b0=e_s0=1, C0,beta0 nonzero; hence regular chart jets exist at ALL orders. Independent stage12 check70 digits: full norm1.9e-70. B remains translation-symmetric, no compact tori; not FOUND. Proof swarm/X5/exact_seed.md.
 11-14 19:44 | X1 | CLAIM | Planar Phi5 nonlinear control reaches K75 at300 digits, all retained residuals <=1.61e-238; embeds in general tower. Independent360-digit check running; finite jet only.
+11-14 19:45 | X1 | CLAIM | K75 planar Phi5 control independently re-evaluated at360 digits in ALL677 general equations: max1.10e-237; finite jet, not existence proof. X1/runs/verify_control_75.txt. Phi6 nonlinear search next.
