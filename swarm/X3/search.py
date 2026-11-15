@@ -12,7 +12,10 @@ f,L,budget,tag=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),sys.argv[4]
 guard=float(sys.argv[5]) if len(sys.argv)>5 else .25
 perturb=float(sys.argv[6]) if len(sys.argv)>6 else 0.
 freea=len(sys.argv)>7 and sys.argv[7]=='free'
-S0=Stage(9); S=Stage(L); X=np.load(f)
+S0=Stage(9); S=Stage(L)
+if f.endswith('.json'):
+    with open(f) as source:X=np.array(json.load(source)['coefficients'],dtype=float)
+else:X=np.load(f)
 if L>9:X=embed(S0,X,S)
 X=normalize(S,X)
 E=Reduced(L,X,fixed1=not freea); M=LowMetrics(E.Q); y=E.z0[E.low].copy(); m0=M.values(E.z0)

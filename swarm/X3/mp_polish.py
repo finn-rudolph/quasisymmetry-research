@@ -64,7 +64,10 @@ def evaluate(X):
     for r,c,u,v in items:F[r]+=v*X[c]*X[u]
     for r,c,v in linear:F[r]+=v*X[c]
     return F
-X=[mp.mpf(str(v)) for v in np.load(f)]
+if f.endswith('.json'):
+    with open(f) as source:initial=json.load(source)['coefficients']
+else:initial=np.load(f)
+X=[mp.mpf(str(v)) for v in initial]
 # Make the level-1 constraint exact without moving chi_1.
 bcols=[]
 for k in range(3):
