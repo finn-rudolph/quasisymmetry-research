@@ -1,8 +1,9 @@
 # M20 NOTES
 
-STATUS (15 Nov 08:50): normal form found (Sec. 2): coords (psi, chi, t), g^-1 = [[p,0,mu p],[0,F,1],[mu p,1,*]], F = F(psi,t),
-two unknown functions p, mu of 3 variables; Ricci computed symbolically (nf_ricci.py). Slice (level sets of chi) picture: Sec. 3.
-Next: verify on symmetric seeds, derive tower in closed form, then decision attempt.
+STATUS (15 Nov 09:40): normal forms I (psi,chi,t) and II (psi,F,chi) with explicit Ricci (nf_ricci.py, nf2_ricci.py), verified
+on a translation seed; flow form (Sec. 4); ADM split and the first hidden condition L1 in closed form, computer-verified
+(nf_split.py, strain_sys.py; Sec. 5). M16's counts reproduced (Sec. 3, 4). Decision: not reached. Next: theorem.md, then the
+strain closure (Pfaffian system), special strata.
 
 ## 1. Reformulation (hand-checked, to be written as Lemma 1 in theorem.md)
 Coordinates (F, G, chi) on U (W = det(grad F, grad G, grad chi) != 0). u = d/dchi. g^{chi chi} = F, g^{F chi} = G,
@@ -50,3 +51,28 @@ weight w: 5w+3 (gamma 2(w+1), F w+1, k 2w), gauge 1; new equations 4(w-1) [tau_1
 C(w-1,2) [tau_j, j>=2, at degree w-1-j]. Increment L+5-C(L-2,2); total at L=4: 42-4-13 = 25 = 28-3 rotations. OK.
 So M16's C(L-2,2) genuine conditions at level L = Taylor coefficients of total degree L-4 in (psi,chi,t) of d_chi[E(gamma)],
 E(gamma) = 2 kappa_gamma - N^-1 Lap_gamma N.
+
+## 4. Flow form (cleanest statement; proved by hand, Sec. to be written in theorem.md)
+Y(psi,t,chi) in R^3:   Y_t x Y_psi = Y_t + F(psi,t) Y_chi,   det(Y_psi, Y_chi, Y_t) = 1.
+Then chi (as a function on R^3) is harmonic with grad chi = B := Y_t x Y_psi, |B|^2 = F, u := Y_chi is the witness.
+Equivalently: evolution Y_chi = (Y_t x Y_psi - Y_t)/F with ONE scalar constraint K := |Y_t x Y_psi|^2 - F(psi,t) = 0 that
+must be preserved; tower d_chi^j K = 0 on the initial surface Y_0(psi,t). d_chi K|_{K=0} = F_t/F + 2 sqrt(F) trK.
+Symmetric: Y = exp(chi xi) Y_0. In (psi,s,t) with chi = s + Phi(psi,t), Phi_t = F:  X_t = grad(s + Phi(psi,t)), det DX = 1.
+COUNT in this form: weight w <-> level w+1; unknowns at weight w: Y at degree w+1 (3(w+2)), F at degree w (w+1); equations
+d_chi^j K at degree w-j, j = 0..w (C(w+2,2)); gauge t0(psi): 1 per weight. Stage 4: 45-3+10-20-4 = 28 = dim Z_4 (M16);
+increments 4w+6-C(w+2,2) = 7, 5, 2, -2, -7 for w = 4..8 = M16's L+5-C(L-2,2), L = w+1.
+
+## 5. ADM split of the normal-form Ricci equations (nf_split.py; exact symbolic)
+- Ric_tt = 0, Ric_psi t = 0 solve for p_chichi (45 terms), mu_chichi (21 terms): evolution; (d_chi + (2/F) d_t) acts on the strain.
+- Ric_psipsi reduced by these = tau1 (26 terms): NO chi-derivative at all (= 2 kappa_gamma - N^-1 Lap N - c).
+- G^{chi chi}: Gauss, quadratic in the strain (a,b) = (p_chi, mu_chi), no cross term. G^chi_psi, G^chi_t (mixed): Codazzi K1, K2,
+  linear in strain and its first slice derivatives.
+- FIRST HIDDEN CONDITION, closed form (strain_sys.py): d_chi tau1 = F p^2 [D_psi K1 + mu D_t K1 + F mu D_t... ] + n1 K1 + n2 K2 + L1/(2p),
+  L1 = c_a a + c_b b + c_0: ALGEBRAIC and linear in the strain.
+  c_b = -2 F p^4 [2F(F_t p_psi - F_psi p_t) - 4 F p (mu F_tt + F_psi t) + 9 F_t p (mu F_t + F_psi)]   (6 terms),
+  c_a = 6 tau1 + (first order in p, mu), c_0: 52 terms, third order in (p, mu).   (c_a, c_b) <-> trace-free Hessian of F^(-3/4) on the level set.
+- Natural strain-carrying variables: Pi = B(p), Omega = F_psi + B(F mu) (B = d_t + F d_chi); frame (u, B, nu = d_psi + mu d_t):
+  [u,B] = 0, [u,nu] = b (B - F u), [B,nu] = B(mu) B - Omega u;  u(nu F) = b G: G != 0 enters here.
+## 6. Normal form II (U only): coordinates (psi, F, chi), free function G(psi,F), unknowns p, n = grad psi.grad F/p:
+g = dpsi^2/p + dchi^2/F + (p/F)(dchi - (F/G)(dF - n dpsi))^2;  g^-1 = [[p, pn, 0],[pn, p n^2 + G^2(1+p)/(F p), G],[0, G, F]], det g^-1 = G^2.
+Gauge-free. Ricci: 60-117 terms (nf2_ricci.py). c_b = 0 <=> n (9G - 4 F G_F) p = 2F (2 p G_psi - G p_psi).
