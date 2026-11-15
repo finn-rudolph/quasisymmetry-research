@@ -28,3 +28,20 @@ rank failure alone does not prove characteristic-zero failure.
 
 Next: parameterize special harmonic profiles, build a reusable rank/
 low-strain projection diagnostic, then follow any actual rank loss.
+
+## Round 1 notable result: Exc cap U is nonempty (proved)
+
+`theorem.md` proves an explicit analytic symmetric background has a
+non-Killing linearized solution with nonzero BASE strain to every order.
+Let w=H+iP be inverse of integral exp(-(t^2-(1+i)^2)/2)dt, w(0)=1+i,
+q=w'=exp((w^2-(1+i)^2)/2). Then chi=z+H, K=partial_z,
+v_x+i v_y=-i conjugate(w)/(2q), v_z=P, f=-zP/2.
+G(0)=2,W(0)=4. Direct complex derivatives prove div v=0,S_vB=0,
+B.v=P/2,Delta f=0. Thus rank criterion fails at EVERY L>=6.
+This is a hand proof, not a finite scan or truncation tail.
+
+`profile_scan.py` finished its initial structured translation scan;
+ordinary powers/exp/quadratic-cubic gave no new exceptional U points.
+Outputs `runs/profile_scan.*`. Parent now builds rational Taylor/rank
+and second-order nonlinear compatibility checks for the inverse-Gaussian
+background. Subagents independently audit and pursue nonlinear terms.

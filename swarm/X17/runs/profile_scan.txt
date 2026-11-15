@@ -1,0 +1,23 @@
+{"kind": "power", "q": "-5", "L": 9, "prime": 32003, "G": 3000, "W": 24846, "rank": 553, "target": 553, "nullity": 41, "status": "maximal_Q", "seconds": 0.167}
+{"kind": "power", "q": "-3", "L": 9, "prime": 32003, "G": 432, "W": 5394, "rank": 553, "target": 553, "nullity": 41, "status": "maximal_Q", "seconds": 0.144}
+{"kind": "power", "q": "-2", "L": 9, "prime": 32003, "G": 96, "W": 22787, "rank": 553, "target": 553, "nullity": 41, "status": "maximal_Q", "seconds": 0.152}
+{"kind": "power", "q": "-1", "L": 9, "prime": 32003, "G": 8, "W": 31939, "rank": 553, "target": 553, "nullity": 41, "status": "maximal_Q", "seconds": 0.143}
+{"kind": "power", "q": "-1/2", "L": 9, "prime": 32003, "G": 24003, "W": 6000, "rank": 553, "target": 553, "nullity": 41, "status": "maximal_Q", "seconds": 0.142}
+{"kind": "power", "q": "1/3", "L": 9, "prime": 32003, "G": 395, "W": 3990, "rank": 553, "target": 553, "nullity": 41, "status": "maximal_Q", "seconds": 0.161}
+{"kind": "power", "q": "1/2", "L": 9, "prime": 32003, "G": 24002, "W": 22002, "rank": 553, "target": 553, "nullity": 41, "status": "maximal_Q", "seconds": 0.152}
+{"kind": "power", "q": "2/3", "L": 9, "prime": 32003, "G": 1580, "W": 31837, "rank": 553, "target": 553, "nullity": 41, "status": "maximal_Q", "seconds": 0.146}
+{"kind": "power", "q": "3/2", "L": 9, "prime": 32003, "G": 24009, "W": 5955, "rank": 553, "target": 553, "nullity": 41, "status": "maximal_Q", "seconds": 0.148}
+{"kind": "power", "q": "2", "L": 9, "prime": 32003, "G": 32, "W": 30979, "rank": 553, "target": 553, "nullity": 41, "status": "maximal_Q", "seconds": 0.144}
+{"kind": "power", "q": "3", "L": 9, "prime": 32003, "G": 216, "W": 17350, "rank": 553, "target": 553, "nullity": 41, "status": "maximal_Q", "seconds": 0.143}
+{"kind": "power", "q": "4", "L": 9, "prime": 32003, "G": 768, "W": 18233, "rank": 553, "target": 553, "nullity": 41, "status": "maximal_Q", "seconds": 0.141}
+{"kind": "power", "q": "5", "L": 9, "prime": 32003, "G": 2000, "W": 375, "rank": 553, "target": 553, "nullity": 41, "status": "maximal_Q", "seconds": 0.138}
+{"kind": "power", "q": "6", "L": 9, "prime": 32003, "G": 4320, "W": 27352, "rank": 553, "target": 553, "nullity": 41, "status": "maximal_Q", "seconds": 0.15}
+{"kind": "exp", "q": "1", "L": 9, "prime": 32003, "G": 4, "W": 31987, "rank": 553, "target": 553, "nullity": 41, "status": "maximal_Q", "seconds": 0.149}
+{"kind": "log", "q": "0", "L": 9, "prime": 32003, "G": 31999, "W": 0, "status": "outside_U_modp", "seconds": 0.001}
+{"kind": "quadratic_cubic", "q": "-3", "L": 9, "prime": 32003, "G": 4, "W": 31923, "rank": 553, "target": 553, "nullity": 41, "status": "maximal_Q", "seconds": 0.141}
+{"kind": "quadratic_cubic", "q": "-2", "L": 9, "prime": 32003, "G": 4, "W": 31939, "rank": 553, "target": 553, "nullity": 41, "status": "maximal_Q", "seconds": 0.147}
+{"kind": "quadratic_cubic", "q": "-1", "L": 9, "prime": 32003, "G": 4, "W": 31955, "rank": 553, "target": 553, "nullity": 41, "status": "maximal_Q", "seconds": 0.136}
+{"kind": "quadratic_cubic", "q": "0", "L": 9, "prime": 32003, "G": 4, "W": 31971, "rank": 553, "target": 553, "nullity": 41, "status": "maximal_Q", "seconds": 0.142}
+{"kind": "quadratic_cubic", "q": "1", "L": 9, "prime": 32003, "G": 4, "W": 31987, "rank": 553, "target": 553, "nullity": 41, "status": "maximal_Q", "seconds": 0.144}
+{"kind": "quadratic_cubic", "q": "2", "L": 9, "prime": 32003, "G": 4, "W": 0, "status": "outside_U_modp", "seconds": 0.001}
+{"kind": "quadratic_cubic", "q": "3", "L": 9, "prime": 32003, "G": 4, "W": 16, "rank": 553, "target": 553, "nullity": 41, "status": "maximal_Q", "seconds": 0.155}
