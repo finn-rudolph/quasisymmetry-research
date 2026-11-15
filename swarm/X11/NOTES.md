@@ -367,3 +367,12 @@ Independent60-digit refinement gives stage10 error5.10567e-46 and FLOAT
 projected stage11 value5.58173864e-10; low correction8.16e-9. Thus this value
 is numerically stable/nonzero. File runs/newE_refined_mp.json.
 Next D held-es/top-projected homotopy; then outstanding old-branch continuations.
+
+freshD_fixed held-es/top-projected round1 complete: initial level10 residual
+11.7024 ->.00781754 by top rank173 elimination (gap1.55e12), unchangedstage9
+7.37e-15. Homotopy reaches tau .9330729167 at423s with targetc2.93e-13,
+actualstage10 .000523205, E .34805,G .62913,es .2603082049,C/u .250482,
+compatibilitygap9.926 decades. Still partial, but no analogous collapse.
+Resuming300s with BOTH --hold-es and --preproject-top, same freshD_fixed tag.
+M19's new exact-mod-p Phi criterion was read; counts19/27 agree. Its chart
+implementation/proof is still developing, so no change to current objective.
