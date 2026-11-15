@@ -105,6 +105,8 @@
       "required_incidence_dimension": 31
     }
   ],
+  "pure_profile_log_kernel_dim": 3,
+  "extra_profile_candidates": [],
   "mixed_blocks": [
     [
       [
@@ -4610,5 +4612,5 @@
       "1"
     ]
   ],
-  "seconds": 21.95376443862915
+  "seconds": 22.34258508682251
 }

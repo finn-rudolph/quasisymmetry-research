@@ -121,9 +121,29 @@ def main():
                           required_incidence_dimension=nc+2-r))
     common=fmpq_mat([row for B in blocks for row in arrays(B)])
     commonrank=common.rref()[1]
+    # Pure-profile symmetric tangents persisting in the logarithmic direction.
+    # Impose delta u=0 in every retained degree, then find which survive the
+    # logarithmic mixed map but not all three mixed maps.
+    urows=[j for j,col in enumerate(S.cols) if col[0]=='u']
+    constraints=fmpq_mat(arrays(blocks[2])+[[T[i,j] for j in range(nc)] for i in urows])
+    PC,_=kernel(constraints)
+    profile_candidates=[]
+    for kk in range(PC.ncols()):
+        coeff=fmpq_mat([[PC[i,kk]] for i in range(nc)])
+        if common*coeff==fmpq_mat(common.nrows(),1):
+            continue
+        tangent=T*coeff
+        low=[dict(column=j,level=col[1],free_index=col[2],value=str(tangent[j,0]))
+             for j,col in enumerate(S.cols) if col[0]=='c' and col[1]<=4 and tangent[j,0]]
+        # Stage uses 'chi', not always the same tag as reference packers.
+        if not low:
+            low=[dict(column=j,tag=col[0],level=col[1],free_index=col[2],value=str(tangent[j,0]))
+                 for j,col in enumerate(S.cols) if col[0]!='u' and col[1]<=4 and tangent[j,0]]
+        profile_candidates.append(dict(kernel_index=kk,low=low))
     rec=dict(L=L,arithmetic='exact Q',nunk=S.nunk,neq=S.neq,jacobian_rank=rankA,TN_dimension=nc,
              mixed_union_rank=rank-rankA-6,quadratic_quotient_rank=6,common_mixed_kernel_dim=nc-commonrank,
              zero_base_strain_direction=list(map(str,wz)),directional_tests=tests,
+             pure_profile_log_kernel_dim=PC.ncols(),extra_profile_candidates=profile_candidates,
              mixed_blocks=[arrays(B) for B in blocks],quadratic_block=arrays(quadratic),
              seconds=time.time()-start)
     Path(f'swarm/X19/runs/directional_L{L}.json').write_text(json.dumps(rec,indent=2)+'\n')

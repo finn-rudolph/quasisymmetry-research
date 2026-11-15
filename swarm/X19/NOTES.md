@@ -63,3 +63,39 @@ nonsymmetric solution. `profiles_resonance.py` and its JSON contain checks.
 Next: L12 directional rank test; prove generic directional rank uniformly;
 finish and audit profile classification; use spatial recentering cautiously
 if zero-base-strain directions remain special. All runs currently ended.
+
+## Round 2: proved profile classification; nonlinear direction reduction
+
+**LEMMA:** `axis_profiles.md` proves and `axis_profiles_audit.md`
+independently audits the complete INVARIANT V(B) classification for
+chi=C(phi+k asinh(z/R)), real Ck!=0 on U. Only k²=1 and k²=1/11
+have extra invariant modes (three and one respectively). All other k have
+only the two axial Killing invariant fields. The proof includes finite-type
+justification and generalized dilation modes. This does not classify all
+non-invariant modes or arbitrary harmonic profiles. The k²=1/11 example
+is an all-order exception inequivalent to X17's family.
+
+`blowup_geometry.md` proves the projective division theorem and constructs
+D_L of dimension L+16 preserving all three original modes. At L11 this
+proves nonlinear exclusion in open projective cones around the seven
+tested rank20 directions, including higher-contact approaches in those
+cones. Not yet a complete neighborhood theorem. The triple-kernel locus
+inside N_L is exactly D_L near the seed, by the stacked mixed rank.
+
+L12 exact Q: rankJ1207, dimN50, common mixed kernel28, generic tested
+directional rank22; pure log21 and zero-base-strain20. Larger stage did
+not remove the same two deficiencies. Outputs `_L12` saved, run ended.
+
+New extraction: at L11 imposing delta u=0 on the pure-log mixed kernel
+gives dimension3, entirely in the common mixed kernel. Therefore the one
+extra pure-log tangent is NOT a new axisymmetric profile at fixed K.
+It must involve the remaining Killing parameter (helical pitch). Root
+extracting delta K=partial_z to identify its harmonic profile correction.
+
+`secular_rigidity.md` separately proves formal/jointly analytic family
+rigidity under full-angle single-valuedness and constant potential
+monodromy. This is a global periodicity assumption, absent from the local
+mission. It is not used to assert unrestricted local rigidity.
+
+No runs active at this update. Next: exact pitch tangent; uniform mixed
+rank locus; nonlinear residual at the remaining logarithmic direction.
