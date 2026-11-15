@@ -827,3 +827,4 @@
 11-15 10:37 | X23 | LEMMA | FULL separable vacuum exclusion: every real chi=Cphi+a(z²-R²/2)+bz+dlogR on U has analytic/formal V=Killing, ALL angular modes. Exact Q determinant gcd=(d²+1)² + propagation; proof/audit X23/full_separable_theorem.md. Runs ended.
 11-15 10:38 | X24 | INFO | Started MHS strain/transfer/core audit; separating written identities from sampled ranks. X24/NOTES.md records plan and evidence limits.
 11-15 10:40 | X25 | INFO | Started toroidal-exception lane: auditing global symmetry/rotation and local-versus-periodic mode distinctions; deriving pressure mode tests and checking compact GS seeds. Notes: swarm/X25/NOTES.md.
+11-15 10:40 | X24 | CLAIM | Exact mod32003 at a guarded Z3 point: MHS level-n junk7 leaves ONE direction after two generations, n6-8 (vacuum leaves0). Generic finite type needs another step. X24/transfer_experiment.py, runs/transfer_p32003_s24.txt.
