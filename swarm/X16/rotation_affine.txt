@@ -1,0 +1,4 @@
+Affine-z triple-invariant obstruction: exact leading and constant identities PASS
+z^7: -16*R**6*c*k**3*(k**2 + 1)*(a*d - b*c)*(a**2*k**2 + c**2)**3
+B=0,z=0: -64*R**2*a**4*k*(a + c)*(a**2*k**2 + c**2)**2
+Planar dF wedge dG minor identity PASS: -4*R**3*d*k*(k**2 + 1)*(b**2*k**2 + d**2)**2

@@ -1,0 +1,164 @@
+# Rotation and screw transformations combined with potential scaling
+
+X16 subtask. Everything below is local, real, away from the cylindrical axis.
+An angular branch is fixed; no single-valuedness around a complete circle is
+assumed. The potential-scaling rate `k` is a nonzero real constant.
+
+## 1. Exact two-variable reductions (proved)
+
+Use cylindrical coordinates `(r,phi,z)` and coordinate components, not orthonormal
+frame components. For a screw pitch `h`, put `s=phi`, `q=z-h phi`. Then
+
+    g = dr^2 + r^2 ds^2 + (dq+h ds)^2,     sqrt(det g)=r.
+
+The full screw-scaling ansatz is
+
+    chi=e^(k s) f(r,q),
+    u=e^(-k s) v,             v=a(r,q) d_r+b(r,q) d_s+c(r,q) d_q.
+
+Write `B=e^(k s) w`, where
+
+    w^r=f_r,
+    w^s=(k f-h f_q)/r^2,
+    w^q=(1+h^2/r^2)f_q-h k f/r^2.
+
+The vacuum normalized system E is exactly the following reduced system:
+
+    f_rr+f_r/r+(1+h^2/r^2)f_qq-2hk f_q/r^2+k^2 f/r^2=0,
+    a_r+a/r+c_q-k b=0,
+    a f_r+k b f+c f_q=1,
+    [v,w]+k b w+k w^s v=0.
+
+Here `[v,w]` is the coordinate bracket of vector fields independent of `s`, so
+only the `r,q` derivatives act on their coefficients. These formulas prove
+equivalence: the first is `e^(-ks) Delta chi`; the second is `e^(ks) div u`;
+the third is `u(chi)=1`; and the last follows by expanding
+`[e^(-ks)v,e^(ks)w]`. Conversely the same identities give all four equations
+of E. The pure rotation reduction is the specialization `h=0,q=z`.
+
+The reduction is valid on the full regular region. It does not rely on U or on
+the nonvanishing of `f`, and does not divide by any dependent variable.
+
+## 2. A necessary fourth-derivative scalar identity (proved)
+
+For any solution of E let
+
+    F=|grad chi|^2,   G=B(F),   H=B(G),   B=grad chi.
+
+Then `u(F)=u(G)=u(H)=0`, and therefore
+
+    dF wedge dG wedge dH=0.                                      (T)
+
+Proof: since `B` is a Euclidean gradient,
+
+    u(F) = B(u.B)+B.[u,B] = 0.
+
+Commutation then gives `u(G)=u(B(F))=B(u(F))=0`, and similarly for `H`.
+The vector `u` is nonzero because `u(chi)=1`. Three covectors annihilating
+the same nonzero vector in dimension three have zero exterior product.
+This argument is valid even off U. The identity uses derivatives of `chi`
+through order four; no independent claim about its first occurrence in the
+three-dimensional finite-jet stage convention is made here.
+
+## 3. Complete obstruction for potentials affine in z (proved over R)
+
+**Theorem.** For real `k!=0`, no nonzero real harmonic potential of the form
+
+    chi=e^(k phi)[A(log r) z+B(log r)]                           (1)
+
+on a nonempty open cylindrical patch admits any vector field `u` solving E.
+The conclusion allows arbitrary `u`; it is stronger than exclusion of the
+rotation-scaling ansatz for `u`. In particular it excludes these potentials
+on U. Smooth functions suffice; harmonicity makes the coefficients analytic.
+
+**Proof.** Put `t=log r`, `R=e^(-2t)`, and abbreviate
+
+    a=A(t), b=B(t), c=A'(t), d=B'(t), L=k^2 a^2+c^2.
+
+Harmonicity is exactly `A''+k^2 A=B''+k^2 B=0`. Define the derivation
+
+    D_t = c d_a-k^2 a d_c+d d_b-k^2 b d_d-2R d_R,
+
+and set
+
+    f=a z+b,
+    P=R[(c z+d)^2+k^2(a z+b)^2]+a^2,
+    D_n V=R[(c z+d)D_t V+n k^2(a z+b)V]+a d_z V,
+    Q=D_2 P,  S=D_3 Q.
+
+Then `F=e^(2kphi)P`, `G=e^(3kphi)Q`, `H=e^(4kphi)S` by direct
+differentiation in the metric `e^(2t)(dt^2+dphi^2)+dz^2`. Up to the
+nonzero factor `e^(9kphi)`, the coordinate coefficient of (T) is the polynomial
+
+    T0=det [[D_t P,2kP,P_z],
+            [D_t Q,3kQ,Q_z],
+            [D_t S,4kS,S_z]].                                  (2)
+
+Two polynomial identities from (2) suffice:
+
+    deg_z T0 <= 7,
+    [z^7]T0 = -16 R^6 c k^3(1+k^2)(a d-b c)L^3,                 (3)
+    T0|_(b=d=z=0) = -64 k R^2 a^4 L^2(a+c).                    (4)
+
+The identities follow by expanding (2) with the displayed derivation; the
+short exact-rational script `rotation_affine.py` independently checks both.
+For (4), one can avoid the expansion: at `z=0,b=d=0`, the three rows in (2)
+are
+
+    (2ac, 2ka^2, 0),
+    (0, 0, 4RaL),
+    (8RaL(c-a), 16kRa^2L, 0),
+
+whose determinant is (4).
+
+Suppose first that `A` is not identically zero. Then `L` is a positive
+constant, since `L'=0`; `A'` is nonzero on a dense open set. Because (T)
+holds on an open z-interval, every polynomial coefficient in (2) vanishes.
+Equation (3) therefore forces `A B'-B A'=0`. The two solutions of the same
+oscillator equation are proportional: `B=beta A`, with constant real beta.
+Replace `z` by `z+beta`; this is an ordinary Euclidean translation and leaves
+the equations unchanged. We may consequently take `B=0`. Equation (4) and
+`A!=0` on a dense open set now give `A'=-A`. Differentiating gives `A''=A`,
+whereas harmonicity says `A''=-k^2 A`. Since `1+k^2>0`, this contradicts
+`A` not identically zero.
+
+It remains to exclude `A=0`. Write `L0=k^2 B^2+B'^2`, a positive constant
+unless `chi=0`. The field has no z component and
+
+    F=e^(2kphi) R L0,
+    G=e^(3kphi) 2R^2 L0(k^2 B-B').
+
+Its `(t,phi)` minor is
+
+    F_t G_phi-F_phi G_t
+      =-4k e^(5kphi) R^3(1+k^2) B' L0^2.                     (5)
+
+Since nonzero real oscillator solutions have `B'!=0` on a dense open set,
+`dF,dG` are independent in the horizontal plane there. The identities
+`u(F)=u(G)=0` force the horizontal projection of `u` to vanish. But `B` is
+horizontal, contradicting `u.B=1`. The remaining `chi=0` also contradicts
+normalization. This proves the theorem.
+
+**Scope and order.** This is an exact functional obstruction for the entire
+affine-z subclass, using the fourth-derivative condition (T) and exact
+coefficient extraction in z. It is not an exhaustive classification of
+arbitrary `f(r,z)`, and the polynomial-coefficient argument should not be
+reported as a sharp stage-4 or stage-10 obstruction for arbitrary jets.
+
+## 4. Limits
+
+The general two-variable rotation and screw systems in Section 1 remain
+undecided. The affine screw subclass has `f=A(t)q+B(t)` and
+
+    A''+k^2 A=0,       B''+k^2 B=2hk A,
+
+so the oscillator proof above does not apply without new terms. No all-orders
+formal construction, full symbol-dimension sequence, or complete obstruction
+for this screw subclass is claimed.
+
+Exact reproducibility:
+
+    swarm/sw run X16 swarm/X16/rotation_affine.py
+
+Output is recorded in `rotation_affine.txt`; no numerical approximation is
+used in the identities.

@@ -1,6 +1,6 @@
 # X16 working memory
 
-Status: active, first round. No candidate and no claimed obstruction yet.
+Status: active. First exact restricted obstruction proved; no candidate.
 
 ## Scope and protocol
 
@@ -30,4 +30,25 @@ the chi-only equivalence still needs a self-contained verification before use.
 Next: derive universal relative-similarity reduction, verify Lie actions and
 look for obstructions that apply to several proposed ansatz families.
 
-Evidence so far: source review only. No runs pending.
+## Round 2: exact reductions and first obstruction
+
+- `theorem.md` Lemmas 1-4 give a self-contained proof of the potential-only
+  system on W!=0; confirm similarity/affine-potential covariance; classify
+  potentially nonsymmetric effective 1D/2D subgroups of that symmetry group;
+  and give the exact two-variable reduction, including additive logarithmic
+  branches. This is not a classification of unrestricted Lie point symmetries.
+- `rotation.md` proves no normalized E witness exists for any real k!=0
+  harmonic chi=exp(k phi)[A(log r) z+B(log r)]. The fourth-derivative invariant
+  determinant forces B proportional A, then A'=-A contradicts A''=-k²A.
+  The A=0 branch is excluded by the planar dF wedge dG minor. Proof reviewed
+  by parent; exact polynomial identities pass (`rotation_affine.py`, output
+  `rotation_affine.txt`). This does not exclude general f(r,z) or screw pitch.
+- Homogeneous subagent has a promising complete two-parameter obstruction
+  using oscillatory harmonic ODE zeros and constancy of H F/G²; proof pending.
+- Translation subagent is deriving the fourth-order T,Q principal symbol and
+  finite-type structure. Its `translation_symbol.py` run owns the heavy slot;
+  output is in runs/translation_symbol.txt. Also has restricted plane-wave
+  obstruction awaiting review.
+
+Next: review homogeneous proof; audit finite-type translation result; pursue
+degree-zero/logarithmic homothety and screw special cases if promising.
