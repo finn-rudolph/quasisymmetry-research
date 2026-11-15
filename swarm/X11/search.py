@@ -10,6 +10,10 @@ import exact_hessian as _eh_module
 _eh_module.mk=functools.lru_cache(maxsize=8)(_eh_module.mk)
 from magnetic import metrics as magnetic_metrics
 OUT=Path('swarm/X11/runs')
+_original_feasible=feasible_optimal
+def feasible_optimal(Bk,*args,**kwargs):
+    kwargs.setdefault('nb',getattr(Bk,'base_dim',8))
+    return _original_feasible(Bk,*args,**kwargs)
 
 SOURCES={
 'b1':('swarm/M15/runs/nt_b1.npy',.3),

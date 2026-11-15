@@ -68,3 +68,13 @@ that created fresh JIT charts each call; X5 diagnostics created another fresh
 rho=1 chart each call. Added magnetic.py (same physical calculation, no unused
 chart test), cached diagnostic mk, and per-step garbage collection. No memory
 cap increase. Unit-chart equivalence check now active at the saved B point.
+
+Unit-chart check PASSED at saved B: value 4.004592901790e-8 vs
+4.004592901783e-8 originally (relative 1.7e-12); physical metrics agree at
+roundoff; fiber gap improves 4.65 -> 6.34 decades, while compatibility
+conditioning is worse (coordinate-dependent). Unit continuation reaches
+2.86575e-8 at E=.003125, K4=.002026, es=.034329 after 3 steps; rank-cross
+guard nearly active and other physical guards inactive. Requested stop at
+next saved iteration to avoid asymptotic trust shrink against the guard.
+Next: test descent at fixed E=.004 with its exact extra low constraint,
+plus other original endpoints and genuinely fresh stage-by-stage branches.

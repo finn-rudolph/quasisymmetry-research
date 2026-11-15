@@ -18,6 +18,28 @@ def similarity(Sa,ya,k,Sb):
     # Sa in this conversion has free u0 so the scaled coefficient is present.
     return rescale(Sa,z,Sb)
 
+class InvariantFace(Stage):
+    """An exact extra low constraint beta0 beta_p=signed_E, in unit-u gauge.
+    At feasible chart points |grad F cross grad G|=|beta0 beta_p|.
+    Including the row in ExactHessian includes its full Lagrange curvature.
+    """
+    def __init__(self,S,signed_E):
+        super().__init__(S);keep=np.where(self.keep)[0]
+        self.keep=np.r_[self.keep,True];self.lv=np.r_[self.lv,1]
+        def residual(y):
+            _,beta,_,_=S.unpack(y)
+            face=beta[0]*S.A.d(beta,0)[0]-signed_E
+            return jnp.r_[S.residual(y)[keep],face]
+        self.residual_ad=residual;self._F=jax.jit(residual)
+        self._J=jax.jit(lambda y,V:jax.vmap(lambda v:jax.jvp(residual,(y,),(v,))[1])(V))
+    def F(self,y):return np.asarray(self._F(jnp.asarray(y)))
+    def J(self,y):
+        cols=[];S=self.S
+        for a in range(0,S.ny,S.chunk):
+            n=min(S.chunk,S.ny-a);V=np.zeros((S.chunk,S.ny));V[np.arange(n),a+np.arange(n)]=1
+            cols.append(np.asarray(self._J(jnp.asarray(y),jnp.asarray(V)))[:n])
+        return np.concatenate(cols).T
+
 def unit_metrics(Bk,y,D):
     S=Bk.S;A=S.A;d=S.parts(jnp.asarray(y));X,be,C,dd=S.unpack(jnp.asarray(y));X=np.asarray(X)
     xq=np.asarray(d['Xq'])[:,:,0].T;inv=np.linalg.inv(xq);u=xq[:,2];un=np.linalg.norm(u)
@@ -50,13 +72,20 @@ def main():
     p.add_argument('--its',type=int,default=30);p.add_argument('--tr',type=float,default=.02)
     p.add_argument('--tr-max',type=float,default=.2);p.add_argument('--unit-input',action='store_true')
     p.add_argument('--rho',type=float,default=.3);p.add_argument('--input-rho',type=float,default=.3)
-    p.add_argument('--check',action='store_true');args=p.parse_args()
-    S=unit_mk(11,args.rho);Bk=Blocks(Stage(S));Bk.ranks=dict(lo=197,m10=572,f=233);EH=ExactHessian(Bk)
+    p.add_argument('--E-face',type=float)
+    p.add_argument('--check',action='store_true');p.add_argument('--fd',action='store_true');args=p.parse_args()
+    S=unit_mk(11,args.rho)
     z=load_vec(args.start)
     if args.unit_input:y=rescale(unit_mk(11,args.input_rho),z,S)
     else:
         So=mk(11,args.input_rho,free=True);un=np.linalg.norm(np.asarray(So.parts(jnp.asarray(z))['Xq'])[2,:,0])
         y=similarity(So,z,un,S)
+    if args.E_face is not None:
+        beta=S.unpack(jnp.asarray(y))[1];sgn=np.sign(float(beta[0]*S.A.d(beta,0)[0]))
+        St=InvariantFace(S,sgn*args.E_face)
+    else:St=Stage(S)
+    Bk=Blocks(St);Bk.ranks=dict(lo=198 if args.E_face is not None else 197,m10=572,f=233)
+    Bk.base_dim=7 if args.E_face is not None else 8;EH=ExactHessian(Bk)
     search.all_metrics=unit_metrics
     original_guards=search.guards
     search.guards=lambda rec:dict(**original_guards(rec),es_chart=rec['es_over_u4']/1e-5)
@@ -65,6 +94,20 @@ def main():
         rec=unit_metrics(Bk,y,D);g,H,hi=EH(y,D)
         rec.update(constraint=nc,gradient=float(np.linalg.norm(g)),hessian_eigenvalues=np.linalg.eigvalsh(H).tolist())
         print('UNIT_CHECK',json.dumps(rec),flush=True)
+        if args.fd:
+            w,V=np.linalg.eigh(H)
+            for j in [0,7]:
+                v=V[:,j]
+                for h in [.002,.0005]:
+                    grads=[];vals=[];cs=[]
+                    for sg in [1,-1]:
+                        yp,cn,Dp=feasible_optimal(Bk,y+EH.optimal_lift@(sg*h*v),tol=3e-14,its=6)
+                        grads.append(D['B6'].T@Dp['B6']@(Dp['Abt'].T@Dp['bt']))
+                        vals.append(.5*Dp['obj']**2);cs.append(cn)
+                    hv=(grads[0]-grads[1])/(2*h)
+                    print('UNIT_FD',j,h,'constraint',max(cs),'curvature',v@hv,'AD',w[j],
+                          'hvp_relative',np.linalg.norm(hv-H@v)/max(np.linalg.norm(H@v),1e-30),
+                          'grad_FD',(vals[0]-vals[1])/(2*h),'AD',g@v,flush=True)
         np.save(OUT/(args.tag+'.npy'),y);np.savetxt(OUT/(args.tag+'_coefficients.txt'),y,fmt='%.17e')
         (OUT/(args.tag+'.json')).write_text(json.dumps(rec,indent=2))
     else:search.run(Bk,EH,y,args.tag,args)

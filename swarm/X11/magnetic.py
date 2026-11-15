@@ -1,9 +1,6 @@
-"""Read-only audit of saved chart jets; writes only X7 outputs.
-
-Report X5's chart-weighted test AND a physical Cartesian Taylor test. The
-latter uses length 1/|u0|, translation generators of that length, and symmetric
-Taylor-tensor weights, so it is invariant under Euclidean changes of frame and
-the physical similarity used by X5. Finite jets/float singular values only.
+"""Physical Cartesian magnetic Killing diagnostic, copied from X7/audit_mhs.py.
+The unused chart-coordinate test is removed to avoid repeated JIT chart creation.
+No writes occur in this module. Definitions and weights match X7 exactly.
 """
 import sys,json,glob,math,time
 from pathlib import Path

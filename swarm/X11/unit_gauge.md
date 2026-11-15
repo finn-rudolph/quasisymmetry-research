@@ -61,3 +61,16 @@ structured ranks are therefore lo=197, M10=572, compatibility=46, fiber=233,
 base dimension eight. These rank choices still require numerical gap checks.
 The numerical code imposes e_s0>=1e-5 in addition to the common guards; this is
 an explicit chart restriction and is not a universal lower bound.
+
+## Exact rank-guard level sets
+
+On a feasible s-chart, mu=1 implies beta Delta=1. Since
+ grad p cross grad b=X_s/Delta
+and grad beta=beta_p grad p+beta_b grad b, it follows that
+ E=|grad b cross grad beta|/|u0|^3=|beta beta_p|/|u0|^2.
+In the unit-u slice this is simply |beta beta_p|. Thus a run along a positive
+fixed E level can impose the single smooth low equation beta beta_p=sign*E.
+This keeps rank two while testing descent tangent to the artificial guard.
+The code includes this equation in the exact reduced Lagrangian Hessian;
+it does not merely project an unconstrained Hessian. The low base then has
+seven directions; high elimination/fiber ranks remain unchanged.
