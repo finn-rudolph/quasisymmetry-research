@@ -97,6 +97,27 @@ local neighborhood of an axisymmetric jet gives Euclidean symmetry,
 not a fixed requirement of zero screw pitch. Compact regular pressure
 surfaces supply the missing global restriction.
 
+For an explicit example from X18's exact seed family, take a local branch
+of phi near (R,phi,z)=(1,0,0), put w=z-h phi and
+
+    K_h=partial_phi+h partial_z,
+    B_R=R+2h^2 log(R)/R,
+    B_phi=-hR/2+(2+2h w)/R,
+    B_z=R^2/2-2w,
+    p=(R^2+2h^2 log R)w-R^4/8-h^2R^2/4+2h log R-constant.
+
+Direct differentiation gives div B=0, curl B=-K_h,
+B cross K_h=grad p and B.K_h=2. Thus C=2,D=0 and u=K_h solve the
+one-system, analytically in h. At h=0, G=-6 and grad F cross grad G
+is (0,-20,0), so the guard set persists for sufficiently small h.
+Every magnetic Euclidean symmetry there annihilates F and G and is
+therefore pointwise parallel to K_h. Two nonvanishing parallel Killing
+fields on an open set differ by a constant: writing K2=f K_h, the
+Killing equation gives sym(df tensor K_h)=0 and hence df=0. For h!=0
+the generator has nonzero screw pitch and no multiple is a pure
+rotation. These are explicit non-axisymmetric, Euclidean-symmetric
+germs with arbitrarily close jets to the regular axisymmetric h=0 seed.
+
 **A B-only sufficient topology.** If desired, the theorem can be stated
 using closeness of the physical (L+1)-jet of B at x*, after matching the
 irrelevant additive pressure constant. This follows without assuming
@@ -128,8 +149,10 @@ be defined on a connected open domain D. Assume F>0 and C(p)!=0 on D,
 and analytic single-valued profile derivatives there. Let its symmetric
 Killing generator be nonvanishing on the patches under consideration.
 If X18's regular criterion holds at one point x* of the guard set H,
-then every local analytic or formal member of V(B) at every H-center
-in D is an affine Euclidean Killing field. Here
+then every local analytic or formal member of V(B) at every center
+in D where the symmetric normalized representation has nonvanishing K
+is an affine Euclidean Killing field. The target center need not satisfy
+dp!=0, G!=0, or dF wedge dG!=0. Here
 
     V(B)={v: div v=0, (sym Dv)B=0}.
 
@@ -152,9 +175,11 @@ cleared row identity is
 It holds near x* and hence, by analytic continuation, throughout D.
 No inverse minor or continuation of a mode is used.
 
-At an arbitrary target H-center, take an analytic or formal v in V(B).
+At an arbitrary target center, take an analytic or formal v in V(B).
 X20 Theorem 1 supplies a full local linearized MHS solution having v as
-its normalized-witness variation. Its moving-center finite jet e(x)
+its normalized-witness variation. Its proof divides by K.K and uses
+an elliptic quotient equation; it does not divide by dp, G, or dF wedge
+dG, so their vanishing at the target is harmless. Its moving-center finite jet e(x)
 satisfies J(x)e(x)=0. For a locally fixed nonzero profile normalization
 a_profile, the exact identity H=2 a_profile sym(Dk), k=u/a_profile(p),
 gives at the symmetric background
@@ -172,6 +197,34 @@ The assumptions F>0 and C!=0 globally can be relaxed by clearing their
 denominators and continuing polynomial numerator identities. The stated
 version is sufficient on connected regular regions and avoids silently
 assuming a global profile normalization across zeros of C.
+
+**Solov'ev application.** The seed independently certified in the X25
+root task has
+
+    psi=(R^2-1)^2+2R^2 z^2, I=1, P'=-12,
+    B_R=4Rz, B_phi=1/R, B_z=-4(R^2-1)-4z^2,
+    p=-12psi+constant, C=-12, D=0, K=partial_phi.
+
+It is analytic on the connected domain D={R>0}; F>0 because B_phi!=0,
+C is a nonzero constant, and K is nonvanishing there. Thus Theorem P,
+using the certified regular stage9 center (R,z)=(1,1/2), proves that
+every local analytic or formal member of V(B) at EVERY R>0 center is
+Killing. This includes its magnetic axis R=1,z=0, where dp=0, and zeros
+of the other guards. No local mode is continued around the axis in this
+argument: the global object continued is the finite adjugate identity.
+
+For 0<s<1, the meridional curve psi=s is a smooth compact oval in R>0:
+R^2 lies between 1-sqrt(s) and 1+sqrt(s), and
+
+    z^2=[s-(R^2-1)^2]/(2R^2).
+
+The only meridional critical point with psi<1 is (R,z)=(1,0), a
+nondegenerate minimum. Hence rotating each oval gives a regular compact
+pressure torus, nested around the circular magnetic axis. The regular
+center has psi=1/2, so it lies on one of these tori. Theorem G gives the
+global axisymmetry corollary for analytic toroidal QS equilibria with a
+sufficiently close full stage9 jet there (or physical B-jet through
+order10), with any compact regular pressure torus in their domain.
 
 ## 4. What is, and is not, equivalent
 

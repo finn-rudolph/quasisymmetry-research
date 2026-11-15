@@ -1,0 +1,4 @@
+degree 5 shape (64, 63) c c
+consistent False
+obstruction 32*c**2*(7040*c**3 - 35248*c**2 + 32229*c - 9472)
+gcd 32*c**2*(7040*c**3 - 35248*c**2 + 32229*c - 9472)

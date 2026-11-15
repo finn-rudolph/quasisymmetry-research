@@ -98,7 +98,7 @@ I>0 or I<0, all stage coefficients, guards and cleared selected minor
 are real analytic functions. At the displayed positive-I example their
 product is nonzero. The reflected/reversed-field negative-I example
 also has the same nonzero rank and guards: reflection across a meridional
-plane combined with B reversal changes only I in the displayed family.
+plane changes only I in the displayed family.
 The MHS equations and rank criterion are invariant under this invertible
 transformation. Therefore the product is not identically zero on either
 component. The nonzero locus of a nonzero real analytic function on a
