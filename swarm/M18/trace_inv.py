@@ -17,6 +17,8 @@ from inv_cont import masks, apolar, diagnostics
 from vj import Stage
 
 X10 = np.load(args[0]); step = float(args[1]); nsteps = int(args[2])
+dirs = [int(v) for v in args[3].split(',')] if len(args) > 3 else [+1, -1]
+tag = args[4] if len(args) > 4 else 'trace'
 S = Stage(10, None); cm, rm = masks(S); cs, rs = apolar(S)
 S11 = Stage(11, None); cm11, rm11 = masks(S11); cs11, rs11 = apolar(S11)
 R = S.R
@@ -83,7 +85,7 @@ def gauge(X):
     return rescale(Y, 1.0 / n2, S)
 
 
-def correct(X, held, maxit=40, tol=1e-11):
+def correct(X, held, maxit=60, tol=1e-11):
     for it in range(maxit):
         F = S.residual(X)[rm]
         nF = np.linalg.norm(rs[rm] * F)
@@ -129,7 +131,7 @@ X, ok, nF = correct(X, held)
 p0 = X[u0[1]]
 print(f"start: gauge-fixed corrector ok {ok} |F| {nF:.1e}, p = u0_y = {p0:.6f}", flush=True)
 log = []
-for direction in (+1, -1):
+for direction in dirs:
     Xc = X.copy(); p = p0
     for k in range(nsteps + 1):
         if k > 0:
@@ -137,18 +139,20 @@ for direction in (+1, -1):
             Xc = Xc.copy(); Xc[u0[1]] = p
             Xc, ok, nF = correct(Xc, held)
             Xc = gauge(Xc); Xc, ok, nF = correct(Xc, held)
-            if not ok:
+            if not ok and nF > 1e-9:
                 print(f"  p = {p:.4f}: corrector failed |F| {nF:.1e}; stop this direction", flush=True)
                 break
+            np.save(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'runs', f'{tag}_last{direction:+d}.npy'), Xc)
         d = diagnostics(S, Xc, cm, rm)
         r11, r11max, _ = obstruction11(Xc)
         r10 = obstruction10(Xc)
         rec = dict(p=float(p), r11=r11, r11max=r11max, r10_check=r10, sigma=d['sigma'], cross=d['FxG'], G0=d['G0'],
                    dimT=d['dim_inv_tangent'], lev2=d['lev2'], maxcoef=d['maxcoef'])
         log.append(rec)
-        print(f"  p {p:+.4f}: r11 {r11:.3e} (max {r11max:.1e}), r10 {r10:.1e}, sigma {d['sigma']:.3f}, "
+        rec['gradF'] = float(np.linalg.norm(d['gradF'])); rec['gradG'] = float(np.linalg.norm(d['gradG']))
+        print(f"  p {p:+.4f}: r11 {r11:.3e} (max {r11max:.1e}), r10 {r10:.1e}, sigma {d['sigma']:.3f}, |dF| {rec['gradF']:.3f} |dG| {rec['gradG']:.3f} "
               f"|dFxdG| {d['FxG']:.3f}, dimT {d['dimT'] if 'dimT' in d else d['dim_inv_tangent']}, max {d['maxcoef']:.1f}",
               flush=True)
         if k == 0 and direction == -1:
             continue
-json.dump(log, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'runs', 'trace_inv.json'), 'w'), indent=1)
+json.dump(log, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'runs', f'{tag}.json'), 'w'), indent=1)

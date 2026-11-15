@@ -70,3 +70,10 @@ u_{k-1} -> k; stage L = levels <= L. Tools: import swarm/M16/vj.py (exact mod p 
     family is followed (stage-10 LSQ residual ~1e-14) for p in [-.846, -.546]; the exact affine LSQ stage-11
     obstruction (levels <= 8 fixed, levels 9..11 free) stays r11 = 2.1e-4 .. 3.0e-4 (weighted), raw max ~5e-3;
     sigma .22-.27, |dF x dG| .12-.16. Corrector failed at p = -.4957 (fold or conditioning; retry with smaller steps).
+- trace_inv.py step .01 (runs/trace_inv_long.txt, traceA.txt/json): the family has several sheets over p (step .05
+  and .01 follow different ones). Direction +p: sigma -> 0 with coefficients blowing up (max 3000 at p = -.496):
+  the near-symmetric singular regime predicted by Lemma 2. Direction -p: r11 falls 2.8e-4 -> 1.6e-5 (p -.546 -> -.796)
+  while |dF x dG| falls .159 -> .102; then at p ~ -.806 the family turns sharply to the rank-one stratum
+  (|dF x dG| .034, .024; |dF| .24, |dG| .14; max coefficient 40) and r11 -> 3.8e-7, 1.1e-7, i.e. r11 ~ |dF x dG|^3.4
+  near the end. => along this family the stage-11 obstruction vanishes only at the rank-one boundary (where X7's
+  exact magnetically symmetric S_b solutions live); no rank-two invariant stage-11 jet on it (CLAIM, float).

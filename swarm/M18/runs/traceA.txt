@@ -1,0 +1,30 @@
+start: gauge-fixed corrector ok True |F| 1.4e-15, p = u0_y = -0.545740
+  p -0.5457: r11 2.847e-04 (max 5.1e-03), r10 1.3e-14, sigma 0.273, |dF| 0.442 |dG| 0.360 |dFxdG| 0.159, dimT 17, max 1.0
+  p -0.5557: r11 2.323e-04 (max 4.1e-03), r10 1.7e-14, sigma 0.288, |dF| 0.431 |dG| 0.355 |dFxdG| 0.153, dimT 17, max 1.0
+  p -0.5657: r11 2.038e-04 (max 3.6e-03), r10 1.7e-14, sigma 0.295, |dF| 0.425 |dG| 0.351 |dFxdG| 0.149, dimT 17, max 1.0
+  p -0.5757: r11 1.808e-04 (max 3.2e-03), r10 9.0e-15, sigma 0.301, |dF| 0.419 |dG| 0.348 |dFxdG| 0.146, dimT 17, max 1.0
+  p -0.5857: r11 1.612e-04 (max 2.8e-03), r10 6.8e-15, sigma 0.307, |dF| 0.414 |dG| 0.345 |dFxdG| 0.143, dimT 17, max 1.0
+  p -0.5957: r11 1.442e-04 (max 2.5e-03), r10 6.2e-15, sigma 0.312, |dF| 0.409 |dG| 0.342 |dFxdG| 0.140, dimT 16, max 1.0
+  p -0.6057: r11 1.292e-04 (max 2.3e-03), r10 5.5e-15, sigma 0.316, |dF| 0.404 |dG| 0.339 |dFxdG| 0.137, dimT 16, max 1.0
+  p -0.6157: r11 1.159e-04 (max 2.0e-03), r10 5.9e-15, sigma 0.320, |dF| 0.400 |dG| 0.336 |dFxdG| 0.135, dimT 16, max 1.0
+  p -0.6257: r11 1.040e-04 (max 1.8e-03), r10 6.4e-15, sigma 0.324, |dF| 0.396 |dG| 0.334 |dFxdG| 0.132, dimT 16, max 1.0
+  p -0.6357: r11 9.340e-05 (max 1.6e-03), r10 4.3e-15, sigma 0.328, |dF| 0.392 |dG| 0.331 |dFxdG| 0.130, dimT 16, max 1.0
+  p -0.6457: r11 8.390e-05 (max 1.5e-03), r10 5.8e-15, sigma 0.332, |dF| 0.389 |dG| 0.329 |dFxdG| 0.128, dimT 16, max 1.0
+  p -0.6557: r11 7.538e-05 (max 1.3e-03), r10 3.9e-15, sigma 0.336, |dF| 0.385 |dG| 0.326 |dFxdG| 0.126, dimT 16, max 1.0
+  p -0.6657: r11 6.774e-05 (max 1.2e-03), r10 2.9e-15, sigma 0.340, |dF| 0.382 |dG| 0.324 |dFxdG| 0.124, dimT 16, max 1.0
+  p -0.6757: r11 6.088e-05 (max 1.0e-03), r10 2.5e-15, sigma 0.344, |dF| 0.379 |dG| 0.321 |dFxdG| 0.122, dimT 16, max 1.0
+  p -0.6857: r11 5.472e-05 (max 9.4e-04), r10 2.4e-15, sigma 0.348, |dF| 0.376 |dG| 0.319 |dFxdG| 0.120, dimT 16, max 1.0
+  p -0.6957: r11 4.919e-05 (max 8.4e-04), r10 1.8e-15, sigma 0.352, |dF| 0.373 |dG| 0.317 |dFxdG| 0.118, dimT 16, max 1.0
+  p -0.7057: r11 4.421e-05 (max 7.6e-04), r10 1.8e-15, sigma 0.356, |dF| 0.370 |dG| 0.315 |dFxdG| 0.116, dimT 16, max 1.0
+  p -0.7157: r11 3.974e-05 (max 6.8e-04), r10 2.0e-15, sigma 0.360, |dF| 0.368 |dG| 0.312 |dFxdG| 0.115, dimT 16, max 1.0
+  p -0.7257: r11 3.571e-05 (max 6.1e-04), r10 1.4e-15, sigma 0.364, |dF| 0.365 |dG| 0.310 |dFxdG| 0.113, dimT 16, max 1.0
+  p -0.7357: r11 3.209e-05 (max 5.4e-04), r10 1.3e-15, sigma 0.369, |dF| 0.362 |dG| 0.308 |dFxdG| 0.112, dimT 16, max 1.0
+  p -0.7457: r11 2.882e-05 (max 4.9e-04), r10 1.1e-15, sigma 0.374, |dF| 0.360 |dG| 0.306 |dFxdG| 0.110, dimT 16, max 1.0
+  p -0.7557: r11 2.587e-05 (max 4.4e-04), r10 9.5e-16, sigma 0.379, |dF| 0.357 |dG| 0.304 |dFxdG| 0.109, dimT 16, max 1.0
+  p -0.7657: r11 2.320e-05 (max 3.9e-04), r10 9.1e-16, sigma 0.385, |dF| 0.355 |dG| 0.302 |dFxdG| 0.107, dimT 16, max 1.0
+  p -0.7757: r11 2.076e-05 (max 3.5e-04), r10 2.1e-15, sigma 0.392, |dF| 0.352 |dG| 0.300 |dFxdG| 0.106, dimT 16, max 1.0
+  p -0.7857: r11 1.850e-05 (max 3.1e-04), r10 6.4e-14, sigma 0.400, |dF| 0.350 |dG| 0.297 |dFxdG| 0.104, dimT 16, max 1.0
+  p -0.7957: r11 1.629e-05 (max 2.7e-04), r10 6.8e-16, sigma 0.412, |dF| 0.346 |dG| 0.294 |dFxdG| 0.102, dimT 16, max 1.0
+  p -0.8057: r11 3.758e-07 (max 6.3e-06), r10 6.1e-11, sigma 0.431, |dF| 0.238 |dG| 0.141 |dFxdG| 0.034, dimT 19, max 1.0
+  p -0.8157: r11 1.148e-07 (max 1.9e-06), r10 8.1e-11, sigma 0.423, |dF| 0.215 |dG| 0.113 |dFxdG| 0.024, dimT 19, max 40.0
+  p = -0.8257: corrector failed |F| 8.2e-09; stop this direction
