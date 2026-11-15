@@ -16,6 +16,8 @@ import numpy as np
 import jax
 import jax.numpy as jnp
 from scipy.optimize import least_squares
+from scipy.interpolate import CubicSpline
+from jax.flatten_util import ravel_pytree
 from nae import NAE, initial_guess, pad, make_jac
 from m10tools import SymNAE, symmetrize, tree_np, thpar
 
@@ -31,6 +33,65 @@ def vacuumize(p):
     p['pp'] = p['pp'] * 0
     p['beta'] = [a * 0 for a in p['beta']]
     p['G'] = p['G'].at[1:].set(0.)
+    return p
+
+
+def sigma_seed(prob, p):
+    """Independent first-order Frenet sigma equation; SS sigma is odd."""
+    if not prob.nf:
+        p['iota'] = p['iota'].at[0].set(0.)
+        return p
+    g = prob.axis_geometry(p)
+    kap, tau = g['kappa'], g['tau']
+    eta, G = float(p['B'][0][0, 0]), float(p['G'][0])
+    F, dF = np.array(prob.F), np.array(prob.dF)
+    sins, dsins = F[:, 2::2], dF[:, 2::2]
+    def eq(q):
+        sig = sins @ q[1:]
+        return dsins @ q[1:] + q[0]*(1+sig*sig+eta**4/kap**4) + 2*G*eta*eta*tau/kap**2
+    q0 = np.zeros(prob.nf+1)
+    q0[0] = float(p['iota'][0])
+    fit = least_squares(eq, q0, xtol=1e-14, gtol=1e-14, ftol=1e-14,
+                        max_nfev=200)
+    sig = sins @ fit.x[1:]
+    tangent = g['t']
+    d2 = F @ g['c2']
+    normal = d2 - np.sum(d2*tangent, axis=1)[:, None]*tangent
+    normal /= np.linalg.norm(normal, axis=1)[:, None]
+    binormal = np.cross(tangent, normal)
+    coscoef = normal*(eta/kap)[:, None] + binormal*(sig*kap/eta)[:, None]
+    sincoef = binormal*(kap/eta)[:, None]
+    p['x'][1] = jnp.array(np.stack([np.linalg.lstsq(F, coscoef, rcond=None)[0],
+                                   np.linalg.lstsq(F, sincoef, rcond=None)[0]]))
+    p['iota'] = p['iota'].at[0].set(fit.x[0])
+    print('SIGMA', json.dumps(dict(iota=fit.x[0], rms=float(np.linalg.norm(fit.fun)/np.sqrt(len(fit.fun))))), flush=True)
+    return p
+
+
+def accurate_axis(prob, p, amp=.045):
+    """Constant-speed QA axis using periodic cubic interpolation of arclength."""
+    M = 8192
+    phi = 2*np.pi*np.arange(M)/M
+    n = prob.nfp
+    R = 1+amp*np.cos(n*phi)
+    Rp = -amp*n*np.sin(n*phi)
+    Zp = -amp*n*np.cos(n*phi)
+    speed = np.sqrt(R*R+Rp*Rp+Zp*Zp)
+    modes = np.fft.fftfreq(M, 1/M)
+    osc = np.zeros(M, complex)
+    osc[1:] = np.fft.fft(speed)[1:]/(1j*modes[1:])
+    val = np.fft.ifft(osc).real
+    cs = CubicSpline(np.r_[phi, 2*np.pi], np.r_[val, val[0]], bc_type='periodic')
+    G = speed.mean()
+    tor = prob.ph.copy()
+    for _ in range(8):
+        tor -= (G*tor+cs(tor)-val[0]-G*prob.ph)/(G+cs(tor, 1))
+    R = 1+amp*np.cos(n*tor)
+    Z = -amp*np.sin(n*tor)
+    xyz = np.stack([R*np.cos(tor-prob.ph), R*np.sin(tor-prob.ph), Z], axis=1)
+    coef = np.linalg.lstsq(np.array(prob.F), xyz, rcond=None)[0]
+    p['x'][0] = jnp.array(coef[None])
+    p['G'] = p['G'].at[0].set(G)
     return p
 
 
@@ -130,16 +191,25 @@ def main():
     ap.add_argument('--fixed-axis', action='store_true')
     ap.add_argument('--first-order', action='store_true', help='allow higher B toroidal modes')
     ap.add_argument('--amp', type=float)
+    ap.add_argument('--zamp', type=float)
     ap.add_argument('--eta', type=float)
     ap.add_argument('--iters', type=int, default=200)
     ap.add_argument('--seg', type=int, default=25)
     ap.add_argument('--chunk', type=int, default=24)
     ap.add_argument('--scale', type=float, default=1.)
     ap.add_argument('--gtol', type=float, default=1e-14)
+    ap.add_argument('--solver', choices=['trf', 'gn'], default='trf')
+    ap.add_argument('--rcond', type=float, default=1e-11)
+    ap.add_argument('--sigma-seed', action='store_true')
+    ap.add_argument('--fiber-start', action='store_true')
+    ap.add_argument('--new-weight', type=float, default=1.)
+    ap.add_argument('--accurate-axis', action='store_true')
     args = ap.parse_args()
     fix = {}
     if args.amp is not None:
         fix[('x', 0, (0, 1, 0))] = 0
+    if args.zamp is not None:
+        fix[('x', 0, (0, 2, 2))] = 0
     if args.eta is not None or args.first_order:
         fix[('B', 0)] = 0
     prob = VacuumTower(args.N, args.nf, nfp=args.nfp, fix=fix,
@@ -154,16 +224,37 @@ def main():
                           etabar=args.eta if args.eta is not None else -.9,
                           iota=0.3)
     p = symmetrize(vacuumize(p), prob)
+    if args.accurate_axis:
+        p = accurate_axis(prob, p, amp=0. if args.circle else .045)
     if args.eta is not None:
         p['B'][0] = p['B'][0].at[0, 0].set(args.eta)
     if args.amp is not None:
         p['x'][0] = p['x'][0].at[0, 1, 0].set(args.amp)
+    if args.zamp is not None:
+        p['x'][0] = p['x'][0].at[0, 2, 2].set(args.zamp)
+    if args.sigma_seed:
+        p = symmetrize(sigma_seed(prob, p), prob)
     if not args.first_order:
         p['B'] = [a.at[:, 1:].set(0.) for a in p['B']]
     z = prob.pack(p)
-    fun = jax.jit(lambda zz: prob.residual(prob.unpack(zz)))
+    weights = jnp.array([args.new_weight if order == args.N-(eq == 'E1') else 1.
+                         for eq, order, *_ in prob.row_labels])
+    fun = jax.jit(lambda zz: weights*prob.residual(prob.unpack(zz)))
     jac = make_jac(fun, len(z), chunk=args.chunk)
     t0 = time.monotonic()
+    if args.fiber_start:
+        mark = jax.tree_util.tree_map(np.zeros_like, prob.zeros())
+        mark['x'][-1][:] = 1
+        mark['B'][-1][:] = 1
+        hi = np.flatnonzero(np.array(ravel_pytree(mark)[0])[prob._idx])
+        rr = np.array(fun(z))
+        A = jac(z)[:, hi]
+        dz = np.linalg.lstsq(A, -rr, rcond=args.rcond)[0]
+        z[hi] += dz
+        p = prob.unpack(jnp.array(z))
+        print('FIBER', json.dumps(dict(before=float(np.linalg.norm(rr)),
+                                       after=float(np.linalg.norm(fun(z))),
+                                       step=float(np.linalg.norm(dz)))), flush=True)
     info = dict(args=vars(args), nvar=len(z), nres=len(fun(z)),
                 **metrics(prob, p))
     print('START', json.dumps(info), flush=True)
@@ -171,18 +262,48 @@ def main():
     save(args.out, p, info)
     while total < args.iters:
         count = min(args.seg, args.iters-total)
-        sol = least_squares(lambda zz: np.array(fun(zz)), z, jac=jac,
-                            method='trf', x_scale='jac', max_nfev=count,
-                            xtol=1e-15, ftol=1e-15, gtol=args.gtol)
-        z = sol.x
-        total += sol.nfev
+        if args.solver == 'trf':
+            sol = least_squares(lambda zz: np.array(fun(zz)), z, jac=jac,
+                                method='trf', x_scale='jac', max_nfev=count,
+                                xtol=1e-15, ftol=1e-15, gtol=args.gtol)
+            z = sol.x
+            total += sol.nfev
+            njev, optimality, status = sol.njev, sol.optimality, sol.status
+        else:
+            status = 0
+            for it in range(count):
+                rr = np.array(fun(z))
+                jj = jac(z)
+                U, ss, Vt = np.linalg.svd(jj, full_matrices=False)
+                keep = ss > args.rcond*ss[0]
+                gg = U.T @ rr
+                best = (np.linalg.norm(rr), z, None)
+                for mu in (0., 1e-16, 1e-14, 1e-12, 1e-10, 1e-8,
+                           1e-6, 1e-4, 1e-2, 1.):
+                    coef = np.zeros_like(ss)
+                    coef[keep] = ss[keep]*gg[keep]/(ss[keep]**2 + mu*ss[0]**2)
+                    dz = -Vt.T @ coef
+                    trial = z + dz
+                    value = np.linalg.norm(fun(trial))
+                    if np.isfinite(value) and value < best[0]:
+                        best = (value, trial, mu)
+                total += 1
+                if best[2] is None:
+                    status = 2
+                    break
+                z = best[1]
+                if best[0] < 1e-13:
+                    status = 1
+                    break
+            njev = it+1
+            optimality = float(np.max(np.abs(jj.T @ rr)))
         p = prob.unpack(jnp.array(z))
-        info = dict(args=vars(args), nfev=total, njev=sol.njev,
-                    elapsed=time.monotonic()-t0, optimality=sol.optimality,
-                    status=sol.status, **metrics(prob, p))
+        info = dict(args=vars(args), nfev=total, njev=njev,
+                    elapsed=time.monotonic()-t0, optimality=optimality,
+                    status=status, **metrics(prob, p))
         save(args.out, p, info)
         print('CHECKPOINT', json.dumps(info), flush=True)
-        if sol.status or info['F'] < 1e-13:
+        if status or info['F'] < 1e-13:
             break
     print('DONE', args.out, flush=True)
 

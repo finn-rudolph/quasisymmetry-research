@@ -23,3 +23,10 @@ M1 accepted geometric reduction; M3/M10 numerical bifurcation facts apply to MHS
 - `runs/validate_projection.txt`: N2..N5 norm and directional-Jacobian norm agree with raw P2 to <=4.5e-16; doubled-grid residual differs <=2.4e-15. Numerical TOOL validation.
 - `runs/circular_control.txt`: exact circular toroidal-field controls N3/4/5 residual <=1.6e-15. Perturbed iota=.3 returns to |iota|<=1.7e-16 in one step, residual<=1.7e-15. This is the expected resonant, symmetric control, not a candidate.
 - Running fixed QA-axis P2 nf9 (`qa_fixed_N2_nf9.*`) with B2 allowed phi-dependence, B1 fixed -.9, vacuum. Will compare iota with P2's pyQSC reference.
+
+## R2: first attempts, degeneration, continuation changes
+- Fixed QA axis P2 nf9 (`qa_fixed_N2_nf9.txt`, TRF 100 evals): iota=.4183068453 vs reference .4183069102 (6.5e-8), residual 2.8e-6, mostly high Fourier content. Top x2 norm grew to 11: do not use this as a high-quality second-order seed.
+- Direct free-axis P3 nf5 with only radial amplitude and eta fixed collapses toward a planar axis/iota~1e-5, residual .0545. Failed basin, not an obstruction.
+- First-order P2 nf5 with radial+vertical amplitudes fixed (.045,-.045), eta=-.9 gives F=1.08e-5 (tail above nf: 9.97e-6), iota=.4001, bounded coefficients. Subsequent full-weight P3 GN moves away from this basin and has only F=.0768 after 500 steps. No solution and no floor established.
+- Added independent sigma-equation seed (source refs/near_axis_quasisymmetry.tex 245-256), more accurate periodic-spline arclength inversion, affine highest-order fiber initial solve, and row-weight homotopy on the newly added radial order. A weight changes the optimisation path, not its zero set; all reports retain the unweighted residual.
+- `chain1.sh` running serially: fixed-axis first-order nf15 validation; P2 nf9 with both amplitudes pinned; then P3 nf9 with new-row weight .01. All logs/checkpoints in runs; timeouts 1200/1800 sec. One heavy process at a time.
