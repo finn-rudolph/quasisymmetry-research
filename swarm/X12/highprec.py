@@ -15,6 +15,17 @@ def acol(vals):return arb_mat([[v] for v in vals])
 def floats(A):return np.array([[float(A[i,j].mid()) for j in range(A.ncols())] for i in range(A.nrows())])
 def upper(A):return max(float(abs(A[i,j]).upper()) for i in range(A.nrows()) for j in range(A.ncols()))
 
+def curvature_audit(H,g):
+    """Outward LDL signs at the evaluated point, not a neighborhood theorem."""
+    n=H.nrows();L=[[arb(int(i==j)) for j in range(n)] for i in range(n)];D=[]
+    for j in range(n):
+        dj=H[j,j]-sum(L[j][k]**2*D[k] for k in range(j));D.append(dj)
+        if not dj>0:break
+        for i in range(j+1,n):L[i][j]=(H[i,j]-sum(L[i][k]*L[j][k]*D[k] for k in range(j)))/dj
+    try:step=upper(H.solve(-g))
+    except (ValueError,ZeroDivisionError):step=None
+    return dict(pointwise_ldl_positive=len(D)==n and all(d>0 for d in D),ldl_pivots=[str(d) for d in D],newton_step_infinity=step)
+
 class PlainGuards:
     """Only hard checks are needed here; avoid loading JAX beside large Arb matrices."""
     def __init__(self,E,thresholds):
@@ -125,11 +136,14 @@ class HP:
         tangent=V-W*fiber_response
         phi=(r.transpose()*r)[0,0]/2
         AN=Jf*N;span=upper(AN-A*Gram.solve(A.transpose()*AN));fullorth=upper(AN.transpose()*r)
+        fiber_constraint_defect=upper(C*N)
+        if max(span,fullorth,fiber_constraint_defect,upper(c))>10.**(-ctx.dps/2):
+            raise ArithmeticError('constraint/fiber residual exceeded precision audit tolerance')
         xf=np.array([float(v.mid()) for v in x]);z=xf/self.Q.cs;y=np.r_[z[3],z[np.flatnonzero((self.S.collev>1)&~self.E.high)]]
         guards=self.G.value(y);metrics=self.G.metrics(y)
         self.calls+=1
         return dict(q=q.copy(),x=x,phi=phi,g=g,H=H,res=arb(2*phi).sqrt(),raw=max(abs(v).upper() for v in F),constraints=upper(c),
-                    orth=upper(A.transpose()*r),fiber_span_defect=span,fiber_full_orthogonality=fullorth,guards=guards,metrics=metrics,seconds=time.time()-started,ncorrect=ncorrect,
+                    orth=upper(A.transpose()*r),fiber_span_defect=span,fiber_full_orthogonality=fullorth,fiber_constraint_defect=fiber_constraint_defect,guards=guards,metrics=metrics,seconds=time.time()-started,ncorrect=ncorrect,
                     float_g=floats(g).ravel(),float_H=floats(H),tangent=tangent)
 
 def predict(c,p):
@@ -142,10 +156,11 @@ def main(args):
     out=Path('swarm/X12/runs')/tag
     def save(c,status):
         rec=dict(stage=10,source=source,method=f'{ctx.dps}-digit Arb polynomial graph and exact Hessian',precision_digits=ctx.dps,status=status,free_columns=P.free,
-                 weighted_residual=str(c['res']),max_raw_residual=str(c['raw']),constraints=c['constraints'],fiber_orthogonality=c['orth'],fiber_span_defect=c['fiber_span_defect'],fiber_full_orthogonality=c['fiber_full_orthogonality'],
+                 weighted_residual=str(c['res']),max_raw_residual=str(c['raw']),constraints=c['constraints'],fiber_orthogonality=c['orth'],fiber_span_defect=c['fiber_span_defect'],fiber_full_orthogonality=c['fiber_full_orthogonality'],fiber_constraint_defect=c['fiber_constraint_defect'],
                  gradient=c['float_g'].tolist(),hessian=c['float_H'].tolist(),hessian_eigenvalues=np.linalg.eigvalsh(c['float_H']).tolist(),
                  metrics=c['metrics'].tolist(),thresholds=P.G.thresholds.tolist(),guards=c['guards'].tolist(),history=history,
-                 coefficients=[str(v.mid()) for v in c['x']],seconds=time.time()-t)
+                 coefficients=[str(v.mid()) for v in c['x']],max_coefficient=max(float(abs(v).upper()) for v in c['x']),u_perp=float(c['x'][3].mid()),
+                 seconds=time.time()-t,curvature_audit=curvature_audit(c['H'],c['g']))
         # Arb midpoint strings may carry display uncertainty; exact dyadic midpoint export uses 100 decimal digits.
         rec['coefficients']=[v.mid().str(110, radius=False) for v in c['x']]
         out.with_suffix('.json').write_text(json.dumps(rec,indent=2))

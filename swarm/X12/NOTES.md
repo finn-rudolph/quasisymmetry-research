@@ -1,7 +1,7 @@
 # X12 memory
 
-Status: active high-precision continuation; hp_small (session49274) is running.
-Best verified numerical stage10 weighted residual about1.103e-8, not zero.
+Status: active high-precision continuation; hp_predict (session7841) is running.
+Best verified numerical stage10 weighted residual about1.010e-8, not zero.
 Exact symbol rank proved; interval local nonextension box radius1e-3 and raw
 residual>.33008 established. Full stage10 existence/minimum/boundary question
 remains open. Latest continuation notes are at the END of this file.
@@ -70,3 +70,5 @@ hp_small checkpoint after6 accepted steps: R1.0993130652499e-8, G=-.1179479,E=.0
 Added scaling.md (elementary algebraic LEMMA): spatial dilation multiplies level-L residuals by s^(L-1), so normalized level10 Phi=||W F10||^2/(2||Hess chi||^18) is dilation invariant. Positive minima of this quotient, if found, cannot be mere shrinking of derivatives. G/h and E/h^3 give corresponding scale invariant U guards. Does not certify a minimum or invariance under changed equation weights.
 
 Precision cross-check PASSED: hp_predict initial80-digit residual reproduces hp_small120-digit value1.0993130652498988724538540172590850771408795435933709308800883219574334e-8 (over60 digits). Initial all-fiber span defect1.15e-64, orth1.91e-76. Same free-coordinate SET reordered by QR; Hessian spectrum agrees numerically. Predictor reduced next trial starting constraint residual .00238 ->3.86e-6 at radius.0003401. ACTIVE session7841. Do not mistake this precision agreement for a root.
+
+hp_predict6-step checkpoint: R1.009928334965e-8, constraints3.41e-79, span1.39e-64, orth1.91e-76, G=-.11455,E=.07890,K3=.0036417 (all strict). Hessian is INDEFINITE again (min -1.184e-12), gradient2.53e-13. Earlier positive curvature did not settle at a minimum. Next large trial is being corrected; monitor. Added endpoint-only outward LDL audit, Newton correction norm, C*N constraint-fiber audit, and strict precision defect checks for subsequent processes; current hp_predict predates those edits. check_highprec.py now accepts source/epsilon/output tag and uses predictor, preserving old audit artifacts.
