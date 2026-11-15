@@ -1,0 +1,5 @@
+[freshD] start N0=5 rho=0.3: |F|=5.15e-16
+[freshD] N=6: tau=1.0000 (3 steps) |F|=2.91e-16 |F(y0)|=1.1e-15 s_min/s_max=3.3e-05 beta0=+1.188 D0=+0.145 coef max by deg: 1.2e+00 1.3e-01 5.0e-02 1.4e-02 5.9e-03 1.5e-04 t=7s
+[freshD] N=7: tau=1.0000 (3 steps) |F|=1.40e-15 |F(y0)|=1.2e-14 s_min/s_max=2.6e-06 beta0=+1.188 D0=+0.145 coef max by deg: 1.2e+00 1.3e-01 5.0e-02 1.4e-02 8.0e-02 1.3e-02 2.9e-03 t=9s
+[freshD] N=8: tau=1.0000 (3 steps) |F|=3.33e-15 |F(y0)|=1.7e-05 s_min/s_max=4.1e-07 beta0=+1.190 D0=+0.143 coef max by deg: 1.2e+00 1.3e-01 4.9e-02 1.6e-02 3.2e-01 3.9e-01 1.9e-02 6.2e-03 t=14s
+[freshD] N=9: tau=1.0000 (5 steps) |F|=1.33e-14 |F(y0)|=1.1e-04 s_min/s_max=4.0e-09 beta0=+1.225 D0=+0.263 coef max by deg: 1.2e+00 2.5e-01 5.6e-02 4.1e-02 3.4e-01 1.2e+00 1.1e-01 3.7e-02 4.1e-02 t=35s

@@ -1,0 +1,28 @@
+[freshD] N=4: |F|=6.8e-16 beta0=+1.187 D0=+0.145 gauge resid 2.8e-17
+[freshD] start N0=4 rho=0.3: |F|=4.48e-16
+[freshD] N=5: tau=1.0000 (3 steps) |F|=5.12e-16 |F(y0)|=6.5e-02 s_min/s_max=nan beta0=+1.188 D0=+0.145 coef max by deg: 1.2e+00 1.3e-01 5.0e-02 1.4e-02 3.4e-04 t=2s
+Traceback (most recent call last):
+  File "/home/d92/Code/mhd/swarm/X11/new_branch.py", line 62, in <module>
+    v, nr, smin = correct(y, (1 - tn) * r0)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/swarm/X11/new_branch.py", line 55, in correct
+    U, sv, Vt = np.linalg.svd(St.J(v), full_matrices=False)
+                              ^^^^^^^
+  File "/home/d92/Code/mhd/swarm/M15/m15lib.py", line 75, in J
+    return np.asarray(self.S.Jf(jnp.asarray(y)))[self.keep]
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/swarm/M2/../L5/chart_jets.py", line 61, in Jf
+    cols.append(np.asarray(self._jvp(y, jnp.asarray(V)))[:k])
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+MemoryError: std::bad_alloc
+--------------------
+For simplicity, JAX has removed its internal frames from the traceback of the following exception. Set JAX_TRACEBACK_FILTERING=off to include these.
+Exception ignored in atexit callback: <function clean_up at 0x7f20c457a480>
+Traceback (most recent call last):
+  File "/home/d92/Code/mhd/.venv/lib/python3.12/site-packages/jax/_src/api.py", line 2895, in clean_up
+    clear_backends(_crash=True)
+  File "/home/d92/Code/mhd/.venv/lib/python3.12/site-packages/jax/_src/api.py", line 2873, in clear_backends
+    util.clear_all_caches()
+  File "/home/d92/Code/mhd/.venv/lib/python3.12/site-packages/jax/_src/util.py", line 281, in clear_all_caches
+    cache.cache_clear()
+MemoryError: std::bad_alloc

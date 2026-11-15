@@ -78,3 +78,15 @@ guard nearly active and other physical guards inactive. Requested stop at
 next saved iteration to avoid asymptotic trust shrink against the guard.
 Next: test descent at fixed E=.004 with its exact extra low constraint,
 plus other original endpoints and genuinely fresh stage-by-stage branches.
+
+Fresh D: random seed 5011, C0=.5,u0=1.4 reached stage9, residual1.33e-14;
+stage10 unstructured full-J homotopy made no checkpoint in ~7 minutes and
+was intentionally interrupted (exit130). This is not an obstruction.
+New generator now reports intermediate homotopy steps and has 300s/stage
+limit plus decimal checkpoints. MALLOC_ARENA_MAX=2 + cache clearing solved
+its earlier 3GB virtual-memory failure through stage9. Stage9 remains saved.
+
+Serial queue now active: unit-B Hessian FD; B along fixed E=.004 (exact extra
+low constraint); unit-gauge X5 b1, M2, C, pinned endpoint; fresh negative-C
+seed E and guarded Newton on any successful fresh stage10 points. Every Python
+uses sw run X11 and each job is capped at 3600s. Logs/last checkpoints in runs/.

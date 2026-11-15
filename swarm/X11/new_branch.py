@@ -2,7 +2,7 @@
 stage-by-stage homotopy F(y) = (1-tau) F(y0) on the identity-free system in rho-scaled coordinates (as
 swarm/M9/branch_rho.py, min-norm Gauss-Newton corrector, relative tolerance) up to Nmax.
 usage: branch15.py tag seed C0 Xe0 Nmax rho [start=file.npy N0=..]  -> runs/br15_<tag>_N<N>.npy (rho layout, also rho=1)"""
-import sys, os, time, numpy as np, jax.numpy as jnp
+import sys, os, time, gc, jax, numpy as np, jax.numpy as jnp
 sys.path.insert(0,"swarm/M15")
 from scipy.optimize import least_squares
 from m15lib import mk, rescale, Stage, coef_by_deg
@@ -56,14 +56,18 @@ for N in range(N0 + 1, Nmax + 1):
             rk = int(np.sum(sv > 1e-15 * sv[0]))
             v = v - Vt[:rk].T @ ((U[:, :rk].T @ res) / sv[:rk])
         return v, np.linalg.norm(St.F(v) - target), sv[rk - 1] / sv[0]
-    tau, dt, nacc = 0.0, 0.25, 0
-    while tau < 1.0 and dt > 1e-5:
+    tau, dt, nacc, ntrial = 0.0, 0.25, 0, 0
+    while tau < 1.0 and dt > 1e-5 and time.time()-t1<300:
+        ntrial += 1
         tn = min(1.0, tau + dt)
         v, nr, smin = correct(y, (1 - tn) * r0)
         if nr < tol:
             tau, y, dt, nacc = tn, v, dt * 1.5, nacc + 1
         else:
             dt /= 3
+        if ntrial%5==0:
+            print(f'[{tag}] N={N} trial={ntrial} tau={tau:.6f} dt={dt:.2e} c={nr:.2e}',flush=True)
+            np.savetxt(os.path.join(OUT,f'br15_{tag}_partial_N{N}.txt'),y,fmt='%.17e')
     v, nr, smin = correct(y, 0 * r0, its=10)
     if nr < np.linalg.norm(St.F(y)):
         y = v
@@ -72,8 +76,10 @@ for N in range(N0 + 1, Nmax + 1):
           f"beta0={float(d['beta'][0]):+.3f} D0={float(d['D'][0]):+.3f} coef max by deg: " +
           " ".join(f"{x:.1e}" for x in coef_by_deg(S, y)) + f" t={time.time()-t1:.0f}s", flush=True)
     np.save(os.path.join(OUT, f'br15_{tag}_N{N}.npy'), y)
+    np.savetxt(os.path.join(OUT, f'br15_{tag}_N{N}_coefficients.txt'), y, fmt='%.17e')
     if tau < 1.0:
         print(f"[{tag}] homotopy failed at N={N}", flush=True)
         break
     So = S
+    jax.clear_caches(); gc.collect()
 print(f"[{tag}] done t={time.time()-t0:.0f}s", flush=True)
