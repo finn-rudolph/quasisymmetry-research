@@ -201,8 +201,10 @@ residual2.06201e8. A gradual residual homotopy reached an auxiliary point
 at tau=0.99920654296875 with independently checked objective3.60e-105,
 but physical residual2.68913e8. That point is not an S5 K16 zero.
 `homotopy_search.md` explains the saved targets, segment lineage and
-refinements. The drivers were checkpointed cleanly; a separate full
-projected-Jacobian derivative validation is now in progress. No failed
-search is a universal obstruction.
+refinements. The drivers were checkpointed cleanly. A separate full
+projected-Jacobian derivative validation passed three actual tower
+directions below4e-62; its bounded physical search is now in progress.
+The method and proof are in `separable_search.md`. No failed search is a
+universal obstruction.
 
 `planar_rank_drop.md` gives a proved upper bound634 for the full general K75 Jacobian on EVERY reflection-planar input point. This follows from reflection blocks and19 identically unused high f2/f3/f4 coefficients. Thus the off-stratum witness rank648 cannot persist on that stratum, independently of the remaining nonlinear equations.

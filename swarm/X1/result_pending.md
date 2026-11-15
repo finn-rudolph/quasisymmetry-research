@@ -152,8 +152,9 @@ The residual homotopy reached an auxiliary point at tau=0.99920654296875
 with objective3.60e-105 but physical residual2.68913e8. Its auxiliary
 targets scale the computed seed residual, so tau<1 points are not physical
 zeros. The original and resumed drivers have ended cleanly. A separate
-full projected-Jacobian refinement is being validated; its outcome is
-pending. See [homotopy_search.md](homotopy_search.md),
+full projected-Jacobian validation passed three actual tower directions
+below4e-62; a bounded physical search with that derivative is now running.
+Its outcome is pending. See [homotopy_search.md](homotopy_search.md),
 [the refined point](runs/homotopy_N5_K16_s200.json), and
 [the preserved segment summary](runs/homotopy_K16_segment3_summary.json).
 
