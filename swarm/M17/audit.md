@@ -132,7 +132,7 @@ Report: "(accepted, checked in outline)" for Lemma R can become "(checked by two
 
 ## 5. X6 (Lemmas X6.1-X6.4, Proposition X6.6)
 
-**Verdict: CONFIRMED** for X6.1-X6.4 (logic) and X6.6; one presentational GAP-level remark on the Section 4 transfer.
+**Verdict: CONFIRMED** for X6.1-X6.4 (logic, given the symbolic identities) and X6.6.
 - X6.1: im T lies in {(rho, free z^0 rows, eta, F_R rho + F_H eta)}, dimension 5+6+5 = 16, analytic where s2 != 0;
   X6.2: kernel of the rank-4 annihilator, 14-4 = 10, plus 6. Logic correct given the symbolic identities (trusted:
   rerun by ORCH). X6.3: limits of subspaces of a continuous constant-rank bundle lie in its fibre. X6.4: re-derived
@@ -140,11 +140,13 @@ Report: "(accepted, checked in outline)" for Lemma R can become "(checked by two
   parts have zero strain at 0).
 - Structural rank upper bounds: rank Q = 294 + rank T; at curvature zero R = -2 Hess(f):M, which on harmonic f is
   multiplication by 30(u + iv) on (x+iy)^4 (iso iff s2 != 0), giving ker T >= 9 + 2; at shear zero >= 7. Correct.
-- Transfer of the augmented 472-minors (Sec. 4 table): requires the mod-p basis of E (from curve defects) to be the
-  reduction of a rational basis. This is asserted (rational functions of the jet, chart denominators checked), not
-  shown at script level, and was not audited by M17. It is plausible; X6.6 avoids the issue by an explicit rational W.
-  Suggested wording: keep "exact certificates" but add "(modular certificates at rational lifts; the reduction of the
-  saturated image is asserted)" or rerun Section 4 with `normalized_saturation.py`'s explicit W.
+- Transfer of the augmented 472-minors (Sec. 4 table): needs the mod-p basis of E (from curve defects) to span the
+  reduction of the rational fibre Ehat_Q(n0). Re-derived why this holds: the containment im Q(n) in Ehat(n) is a
+  polynomial identity (after clearing s2), so curve defects computed mod p lie in the mod-p fibre; the fibre is the
+  kernel of the rational annihilator D(n0) (rank 4 over Q and mod p when s2 or the minors a^2/4, b^2/4 are non-zero
+  mod p), so a p-integral rational basis reduces to a basis of the mod-p fibre; hence a non-zero modular 472-minor
+  lifts to a non-zero rational one. Correct in principle; the script-level details (that the chart denominators are
+  indeed checked non-zero at the four samples) were not audited by M17. X6.6 avoids the issue by an explicit W.
 - X6.6, rerun (independent), `swarm/M17/x6_gs_check.py` (sympy, exact, full Cauchy data): base field (-1, 2, 2),
   grad P = 0 at (R, Z) = (1, 0), Hess P = [[361/5, 96], [96, -323/5]], det = -347003/25: confirmed (a saddle).
   `rational_pencil.py` read: uses Phi through total degree 4 only (the higher Cauchy data of theorem.md only enter
@@ -212,3 +214,23 @@ assembly in `mp_polish.py`; instantiated M16's `Stage(9)`.
     (and: cart_kernel.py N general random:S 3 for N = 7, 8, 10, 11; 9 general seedC|seedD 4; 9 boozer random:7 3;
      7 boozer seedC|seedD 2)
 Outputs in `swarm/M17/runs/`.
+
+## 9. Sentences of `reports/quasisymmetry.tex`, Section `sec:round3`, that need changing
+
+No sentence states something the audit found false. Changes are upgrades, scope updates, or optional precision:
+1. "The magnetically symmetric class-(b) germ", sentence "Lemma R classifies the MHS members of M14's regular,
+   twisted, non-Killing Riccati chart with u(p)=0 as this family (accepted, checked in outline); ..." -> replace
+   "(accepted, checked in outline)" by "(checked in full by a second referee, M17)".
+2. "Proved and refereed" lacks X10 and X7 (both ended after the section was drafted): add X10's Theorem 1 (smooth
+   constant-range alternative), Theorems 3-4, Lemma 5 / Theorem 6 (analytic, P' != 0) and Corollary 8, and X7's
+   Lemma 2 (a magnetic symmetry at a rank-two point forces u = fK with f constant in the strong case, f(p) in the weak
+   MHS case). M17 re-derived all of them; Lemma 5 / Theorem 6 need not carry "in outline".
+3. "Open after round 3": the bullets "X7, running at the time of writing" (and X8) are out of date; X7 and X10 have
+   ended (X10's open cases: weak force-free with u = 0 on the axis and C not a flux function with all nearby lines
+   closed; general MHS / force-free shells without an axis).
+4. Theorem C item, optional: after "Symbolic cubic cancellations and a third-prime certificate were reproduced." add
+   "A second referee reproduced the seed ranks and the bounds of Lemmas D2 and D3 (top-three kernel 2N+18 for
+   N = 7..11 at generic backgrounds) in an independent Cartesian formulation and code."
+5. X6 item, optional precision: "Exact certificates then prove local regularity ..." -> "Modular certificates at
+   rational lifts, transferred to Q by structural rank bounds, then prove local regularity ...".
+6. Theorem B item: no change. (Typo to fix in M11's file only: Lemma 2's image space is P_{m-2}, not P_{m-3}.)
