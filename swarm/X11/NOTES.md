@@ -783,3 +783,11 @@ not a monotone physical invariant. All physical guards inactive. Started
 x5_endpoint_fd job77307, same column scaling,12 correction iterations,
 target1e-14/adaptive FD. Source iteration count9 is verified later from
 accepted JSONL records. No further descent until weak derivatives are audited.
+
+02:48 ET: X5 audit ended. Weak HVP fails: errors40.1/414 at h=.002/.0005;
+scalar curvature+1.91e-14/-3.85e-13 versus AD-4.06e-15. Strong HVP errors
+1.69e-5/1.27e-4. Weak directional gradient-5.492e-13 agrees to about.014%,
+and accepted objective decreases are well resolved. Thus no minimum
+certificate is possible, but actual guarded descent remains promising.
+Run the brief scaled Phi endpoint test next, then resume X5 with existing
+acceptance checks. Do not stop merely because the bounded round ended.

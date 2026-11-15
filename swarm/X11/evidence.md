@@ -185,7 +185,7 @@ not provide a controlled Hessian. This is useful coefficient compression,
 not a validated continuation method or a minimum certificate. The raw and
 repaired controls are runs/C_min_high_fd.txt and C_min_high_repair_fd.txt.
 
-## X5 followup (CLAIM; final retraction test still active)
+## X5 followup (CLAIM; endpoint derivative audit still active)
 
 The original X5 branch falls6.23890e-5->1.37470e-5 in20 accepted steps.
 Seven column-scaled, stiff-mode-polished steps then reach7.22479e-6,
@@ -199,3 +199,12 @@ Larger trust steps fail stage10 correction, e.g. c4.8e-6 at radius.2 versus
 4.0e-12 at radius.1. The run is checkpointed to test twelve fresh correction
 iterations instead of six, with identical acceptance and physical guards.
 New X5 runs retain signs of beta and beta*beta_p at accepted endpoints.
+
+The twelve-correction test adds9 accepted steps, reaching2.98996924e-6,
+c3.43e-12,E3.48537,G1.95284,K4=.0487167,absolute sigma_min6.18088,
+C/u=.481332,e_s/u4=.495400,growth low/high8.120/7.885,
+s46/s1=1.86105e-9 and fiber gap6.315 decades. Its relative gradient is.2863,
+with AD Hessian extremes-4.03e-15 and8.32e-8. The checkpoint is interior
+and nonstationary. More correction iterations sometimes restore feasibility
+without restoring objective decrease, so failed larger trials remain in
+the record. The very weak curvature is being audited before further use.
