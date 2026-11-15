@@ -91,3 +91,20 @@ correction. This changes only the initial guess for the corrector; every
 accepted point must still pass the120-digit constraint/fiber checks and
 hard guards. The running hp_small process predates this predictor edit;
 its artifact therefore records the original starting-guess method.
+
+`X12_DPS=80` is available for continuation after comparison against120 digits;
+initial hp_predict agreed with hp_small's120-digit residual to over60 digits.
+The corrector tolerance is precision dependent (1e-50 at80, 1e-70 at120).
+Newer evaluations reject any constraint/fiber span/orthogonality defect above
+10^(-dps/2), and additionally test C*N for all stage9 fiber directions.
+Endpoint reports include an outward LDL sign check on the9x9 Hessian and
+||H^-1 g||_infinity when the solve succeeds. These are pointwise diagnostics,
+not a stationary-point existence theorem.
+
+`X12_EXPLICIT=1` selects the equivalent28-row objective from projection.py,
+proved in compatibility.md. It removes new level10 variables from the fiber
+optimization, leaving14 active directions among19. Saved artifacts reconstruct
+the new level10 coefficients and check the full235 residual. check_projection.py
+compares the complete objective, gradient and Hessian against the original
+implementation at the same free coordinates. Consult NOTES.md for whether
+that implementation audit has completed before relying on numerical output.
