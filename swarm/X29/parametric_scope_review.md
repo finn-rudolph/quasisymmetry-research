@@ -78,3 +78,10 @@ an open set of excluded parameter values: `(s-s0)*x-1` is unit at s=s0
 and solvable for every other s. Nor does the dual certificate furnish
 explicit primal multipliers that can simply be reused symbolically.
 No continuation in s is justified solely by the fixed rational result.
+
+Update: the generic line reached L10. Its metadata preserves exactly the
+same physical map and guards, and all seven newly recorded pivots divide
+only by nonzero constants, s, or W. The saved L10 model has ten residual
+polynomials in ten active variables, 39176 equation terms and 1877665
+reconstruction terms. This is a completed stage-ten export, still without
+a solver decision or a stage-eleven conclusion at this review point.

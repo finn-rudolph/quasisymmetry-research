@@ -221,3 +221,20 @@ Generic s-line reachedL9 (5eq10active,611771 reconstructionterms),
 L10building under600s cap. h0 split identified exactly: coefficients
 of k5v4 atL7 proportional to W+2. W=-2 is a smaller truefiber; helper
 preparing explicit inverse(W+2) complementary chart, with exact audit.
+
+Generic s-line now reachedL10:10eq10active,39176residualterms,
+1.878M reconstructionterms; L10took316.6s. FinalL11 building.
+Prepared final_probes.py for the NEXT sole heavy slot: hardened dual
+verification; genericlineGB180s ifL11 exists; h0 truefiberW=-2 compact
+and150sGB atbothprimes; h0 complementW+2!=0 Qbuild600s then180sGB;
+optimized a0 two-param s*w*(w+2)!=0 F32003build600s then180sGB;
+a0_s L10 genericQ(s) lift180s. All serial, individual ownlogs and
+summary final_probes.json. None of this batch has started yet.
+Independent geometric review of rational_exclusion.md ACCEPTED,
+file rational_exclusion_geometry_review.md. X30 newbulletin reviewed:
+near-axis work has different hypotheses and does not settle this lane.
+
+Generic a=h=k=1,r=t=s,s!=0 F32003 build ENDED exit124 at600s,
+while constructingL11. CompleteL10 saved, noL11 artifact. No solvability
+conclusion. Root session69414 closed. Starting final serial probes now,
+SW_TIMEOUT3300/MEM4; perchild<=600s, all logs ownruns, never concurrent.

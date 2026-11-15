@@ -138,3 +138,39 @@ contains the physical map, explicit guards, remaining rank relation,
 statistics and all pivot coefficients/reciprocals. The helper's audit
 process ended normally. This validates the localized finite-jet chart;
 it remains neither a stage-eleven decision nor a field construction.
+
+## Protected rank-coordinate guards and the fixed umbilic slice
+
+The subclass now also accepts polynomial units involving `rankW`, when
+the W chart is enabled. `rankW` is already protected by its inverse pair
+and is never an affine elimination target. This does not make W a
+second-jet parameter: metadata lists it separately among allowed unit
+coordinates. No arbitrary higher kernel coordinate may occur in a guard.
+The CLI now accepts `--free ''` for a completely fixed second jet.
+
+For (a,h,k,r,t)=(1,0,1,1,1), the guard `rankW+2` gives precisely the
+complement of the separately studied W=-2 fiber, within W!=0. The same
+localization proof above applies with w renamed rankW. Its cached normal
+form is the identical three-rule Groebner basis for W,W^-1,(W+2)^-1.
+The existing inverse pair is reused; no extra rank assumption is hidden.
+
+The minimal extension is audited by `h0_unit_check.py`. Over Q at stage
+seven, all 308 independently assembled original rows either vanish
+identically (306 rows) or are divisible by the one retained compatibility
+polynomial after clearing the explicitly invertible denominators (two
+rows). For the latter test, the checker removes W and W+2 factors from
+the cleared compatibility polynomial and uses exact polynomial division.
+This is membership in its principal ideal after the stated localization.
+All accepted reciprocal identities are independently rechecked. W remains
+protected. The stage-seven result has five substitutions, one residual,
+seven active residual variables and9561 reconstruction terms; it is not
+an existence or exclusion result. Output: `runs/h0_unit_check_Q.json`.
+
+A higher-stage command for the root's sole heavy-job slot is:
+
+```sh
+SW_TIMEOUT=600 SW_MEM_GB=4 swarm/sw run X29 swarm/X29/polynomial_units.py --stage 11 --pars 1,0,1,1,1 --free '' --localize '' --relations '' --unit-polynomial 'rankW+2' --prime 32003 --span --stop-terms 3000000 --tag h0_Wp2_p32003 > swarm/X29/runs/h0_Wp2_p32003_build.txt 2>&1
+```
+
+A result from that command has the explicit hypotheses W*(W+2)!=0.
+It must not be reported as covering W=-2 or arbitrary umbilic second jets.

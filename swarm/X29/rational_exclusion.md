@@ -40,7 +40,8 @@ this theorem.
 
 ## 1. Guards at the specified second jet
 
-Write B=grad chi, F=|B|^2 and G=B(F). The normalization is
+Write B=grad chi, F=B.B and G=B(F), using the polynomial bilinear
+extension of the Euclidean squared norm over nonreal fields. The normalization is
 
     B0=e_z, u0=(0,a,1),
     H=DB0=[[0,h,k],[h,0,0],[k,0,0]],
