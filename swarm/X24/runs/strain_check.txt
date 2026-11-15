@@ -1,0 +1,5 @@
+MHS raw strain identity, universal generic 2-jet EXACT SYMBOLIC ZERO
+M21 Lemma A, universal harmonic 3-jet and arbitrary u 2-jet EXACT SYMBOLIC ZERO
+Normalized leading Ricci residual identity EXACT SYMBOLIC ZERO
+Pressure residual gradient-cross term cancels EXACT SYMBOLIC ZERO
+All exact universal checks passed.

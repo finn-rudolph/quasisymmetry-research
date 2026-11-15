@@ -1,0 +1,2 @@
+{"build": {"stage": 4, "cutoff": 2, "variables": 77, "low_variables": 0, "high_variables": 77, "all_rows": 70, "effective_low_rows": 0, "effective_high_rows": 57, "max_row_degree": 1, "max_high_degree": 1, "ranktwo_degree": 1, "circuit_nodes": 5219}, "seconds": 0.005}
+{"checks": {"prime": 32003, "random_trials": 2, "all_rows_match_M19": true, "ranktwo_matches": true, "fixed_Z2_verified": true}, "manifest": "swarm/X24/runs/core_smoke4.json", "compressed_node_bytes": 19797, "seconds": 0.062}

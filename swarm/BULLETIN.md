@@ -829,3 +829,4 @@
 11-15 10:40 | X25 | INFO | Started toroidal-exception lane: auditing global symmetry/rotation and local-versus-periodic mode distinctions; deriving pressure mode tests and checking compact GS seeds. Notes: swarm/X25/NOTES.md.
 11-15 10:40 | X24 | CLAIM | Exact mod32003 at a guarded Z3 point: MHS level-n junk7 leaves ONE direction after two generations, n6-8 (vacuum leaves0). Generic finite type needs another step. X24/transfer_experiment.py, runs/transfer_p32003_s24.txt.
 11-15 10:43 | X25 | LEMMA | Compact Solovev psi=(R²-1)²+2R²z²,I=1,P'=-12 has regular circular axis/nested tori; at(1,1/2),G20,cross=-560e_phi and exact Q J9 rank673 (two prime minors+X18 upper bound). Local QS rigidity applies. X25/solovev_theorem.md.
+11-15 10:45 | X24 | LEMMA | MHS strain form proved: C0!=0, aprime/a=(Cprime-D)/C,T=sym grad(u/a); [Phi]_(L-4)=2[a(2gradP.divT+2B.grad(T:symDB)+2T:DBDBt)]_(L-4) on Z_(L-1). Universal symbolic checks pass; X24/strain_derivation.md.

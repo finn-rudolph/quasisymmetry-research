@@ -22,11 +22,13 @@ for i,(name,lev,comp,m) in enumerate(S0.cols):
         if name == 'B': X0[i] = int(comp == 2)
         elif name == 'p': X0[i] = int(S0.R.mons[m] == (1,0,0))
         elif name == 'c': X0[i] = 2
-groups = [[2], [3,4]] if gens == 3 else [[level] for level in range(2, gens+2)]
+assert 1 <= gens <= 5
+groups = ([[2], [3,4]] + ([list(range(4,gens+2))] if gens>3 else [])) if gens >=3 else [[level] for level in range(2, gens+2)]
 for levels in groups:
     level=max(levels)
     rows = np.flatnonzero(np.isin(S0.rowlev,levels))
     cols = np.flatnonzero(np.isin(S0.collev,levels))
+    X0[cols]=0
     A = jacobian(S0, X0)[np.ix_(rows, cols)]
     v, K = solve_affine(A, -S0.residual(X0)[rows] % prime, prime)
     assert v is not None

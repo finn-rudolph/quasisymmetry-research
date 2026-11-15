@@ -32,4 +32,20 @@ packages, or direct git. Python only via `swarm/sw run X24`; at most one heavy j
 - Exact finite-stage fallback: stage11 is affine in levels7..11 over the 6-jet. A polynomial-circuit export will
   provide all equations without relying on an unproved infinite finite-type assertion.
 
-Active CPU: internal helper transfer's short symbolic first-transfer audit. Root experiments queued until it ends.
+## Round 2 findings
+- **PROVED, universal exact symbolic check:** M21 Lemma A independently verified. Its MHS analogue is
+  `[Phi]_(L-4)=2[a L(T)]_(L-4)` on Z_(L-1), C0!=0, where a'/a=(C'-D)/C, T=sym grad(u/a),
+  `L(T)=2 grad(p+F/2).div T +2 B.grad(T:sym DB)+2 T:(DB DB^T)`.
+  Full proof, off-shell raw-strain identity, and hypotheses: strain_derivation.md. Checks: strain_check.py,
+  runs/strain_check.txt (all universal symbolic zeros, not samples).
+- Full first transfer symbolic audit passed at n5,6 for all kernel columns and nine symbolic lower-jet parameters,
+  rational C0=3/4: transfer_symbolic.py, runs/transfer_symbolic.txt. All-level proof being finalized.
+- **CLAIM, exact modular:** n6..8 at a Z6 point mod32009 have surviving dimensions n+7,7,1,1,0,0 through generations
+  0..5. The survivor after2/3 is precisely p_n=x^n, c_(n-1)=n C0, with b=delta d=0. It dies at generation4.
+  Logs: runs/transfer3_p32003_s24.txt, runs/transfer5_p32009_s24.txt. All runs ended.
+- A single stage10 block with zero projected kernel at level6 would close a rational 5-jet system under recentering,
+  BUT injectivity at one point alone is not an open condition if the rank of the other columns can jump. Need
+  constant-rank stratum or a proved universal tail-kernel bound. Helpers auditing this before any finite-type claim.
+
+Active CPU: helper core constructing polynomial DAG export, queued after the completed strain check. Root preparing
+rational low-jet reproduction; no root process active.
