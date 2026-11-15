@@ -1,0 +1,4 @@
+{"N": 2, "nf": 2, "nvar": 48, "nres": 119, "raw": 1815, "norm_error": 2.220446049250313e-16, "derivative_norm_error": 0.0, "double_grid_error": 6.755626977404667e-16}
+{"N": 3, "nf": 3, "nvar": 111, "nres": 298, "raw": 4368, "norm_error": 1.1102230246251565e-16, "derivative_norm_error": 0.0, "double_grid_error": 1.5361008353209371e-15}
+{"N": 4, "nf": 3, "nvar": 166, "nres": 453, "raw": 6615, "norm_error": 0.0, "derivative_norm_error": 4.440892098500626e-16, "double_grid_error": 2.0318019404443185e-15}
+{"N": 5, "nf": 3, "nvar": 233, "nres": 637, "raw": 9282, "norm_error": 0.0, "derivative_norm_error": 4.440892098500626e-16, "double_grid_error": 2.3675183506029956e-15}

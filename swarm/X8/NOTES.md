@@ -17,3 +17,9 @@ M1 accepted geometric reduction; M3/M10 numerical bifurcation facts apply to MHS
 1. Implement memory-safe, projected vacuum residual and checkpointed solver.
 2. Circular control and fixed nonplanar-axis first-order validation; then free-axis P3 nf5/7/9.
 3. Continue P4 and P5, resolve Fourier tails and amplitude scaling as feasible.
+
+## R1: controls and compressed solver
+- `vacuum_tower.py`: SS vacuum constraints, checkpointed SciPy TRF, chunked AD Jacobian, exact Fourier projection. `method.md` explains support/parity and the exact circular control.
+- `runs/validate_projection.txt`: N2..N5 norm and directional-Jacobian norm agree with raw P2 to <=4.5e-16; doubled-grid residual differs <=2.4e-15. Numerical TOOL validation.
+- `runs/circular_control.txt`: exact circular toroidal-field controls N3/4/5 residual <=1.6e-15. Perturbed iota=.3 returns to |iota|<=1.7e-16 in one step, residual<=1.7e-15. This is the expected resonant, symmetric control, not a candidate.
+- Running fixed QA-axis P2 nf9 (`qa_fixed_N2_nf9.*`) with B2 allowed phi-dependence, B1 fixed -.9, vacuum. Will compare iota with P2's pyQSC reference.
