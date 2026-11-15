@@ -1,0 +1,17 @@
+PASS toroidal example div B=0
+PASS toroidal example curl B=0
+PASS toroidal example flux tangency
+PASS toroidal example G=0
+PASS toroidal example rank one
+PASS triple product vanishes
+PASS forced witness cross product
+PASS forced witness fails F invariance
+PASS torus F variation is nonzero
+PASS Delta |B|^2=2|grad B|^2+2 B dot Delta B
+PASS rank-one pullback implies time-independent f_s/f_t
+PASS closed-line action sign is -T p'
+PASS ABC curl B=B
+PASS ABC F=6 at interior maximum
+PASS ABC grad F=0 at maximum
+PASS ABC Delta F=-6 at maximum (no subharmonic argument)
+ALL EXACT CHECKS PASSED

@@ -281,3 +281,158 @@ More generally it suffices that P' is not identically zero in any
 collar. If P is analytic and nonconstant this follows automatically.
 The theorem is not an all-closed-field-line obstruction in general:
 the rank-one identity is essential to (4).
+
+## Corollary 7. Strong force-free and the exact remaining weak case
+
+For a strong-QS force-free field, with J=lambda B and L_u B-flat=0,
+Cartan's formula gives
+
+    0=(J cross u)-flat+dC=lambda dpsi+dC.
+
+Consequently dC=0 on the axis, and Theorem 3 applies without needing
+to postulate a flux profile separately. More generally Theorem 3
+covers every weak force-free field with C=c(psi), and every weak
+force-free field having dense-line tori accumulating at the axis.
+
+For the broad weak witness definition, the following case is NOT
+settled by this file:
+
+    curl B=lambda B, lambda not identically zero;
+    u=0 on a regular closed axis;
+    C not a flux function; all nearby B lines closed;
+    F varying along the axis.
+
+If such an analytic rank-one example exists, Lemma 5 forces its
+nearby closed lines to have one common B-flow period, one common
+magnetic action, and one common nonconstant F(t) waveform up to
+time translation. Its axis curvature must vanish at every extremum
+of the on-axis F: Theorem 1 makes those extrema also extrema in
+the full three-dimensional neighborhood, hence grad F=0 there,
+and axis force balance gives F kappa=grad_perp F/2=0.
+These are necessary conditions, not an exclusion or a construction.
+
+Thus an unqualified theorem for *all* weak force-free fields on a
+regular-axis solid torus is not claimed. The main intended
+nonresonant/flux-C class-(b) application is fully covered.
+
+## Corollary 8. Analytic rank-two jets and magnetic symmetry
+
+Assume one of the proved exclusion settings above, B real-analytic
+on a connected domain, and a nonisodynamic regular weak-QS
+foliation. Then
+
+    U={dF wedge dG !=0, G!=0}
+
+is open and dense. The components of dF wedge dG are analytic,
+not all identically zero; their common zero set has empty interior.
+G cannot vanish identically either: B(F)=u(F)=0 would make F
+constant on each torus, since B,u span it. The identity theorem
+therefore gives the same conclusion for its zero set.
+
+At a point of U, u annihilates F and G, the latter by commutation.
+A Euclidean magnetic Killing symmetry K ([K,B]=0) also annihilates
+both. Thus u=f K locally wherever K!=0. From [u,B]=0 and div u=0
+one obtains B(f)=K(f)=0, so f is a local flux function. In the
+strong case, if C=u.B!=0, the strain identity is
+
+    2 S_(f K) B=(B(f))K+(B.K)grad f=(B.K)grad f.
+
+Hence S_u B=0 forces f constant, and u is Killing there. This is
+X7 Lemma 2 with the global relevance of its stratum now supplied.
+
+In particular a transverse magnetic Killing field and u cannot
+coexist on any open subset of one of these analytic toroidal
+solutions: it would give dF wedge dG=0 on that open set, hence
+everywhere by analytic continuation, contrary to the theorems.
+Weak witnesses that are merely flux multiples of K are not being
+excluded as "non-Killing magnetic fields"; they describe Euclidean
+symmetry after a flux relabeling.
+
+The vacuum stage-10 and MHS stage-11 **rank-two** local problems are
+therefore relevant on an open dense set, provided the solution
+also satisfies the respective chart hypotheses (in particular the
+flux-profile/nonzero-C assumptions). No stage count is promoted to
+a nonexistence proof, no uniform lower bound on the rank-two
+determinant is obtained, and the full weaker class-(c) system is
+not silently identified with the flux-C chart.
+
+Without analyticity, the nonidentity conclusions still hold where
+proved, but open density does not follow from this argument.
+
+## Counterexample 9. The triple-product equation alone is insufficient
+
+Choose constants a!=0, R0>epsilon>0, cylindrical coordinates
+(R,phi,z), and the Euclidean solid torus
+
+    (R-R0)^2+z^2<epsilon^2.
+
+Set
+
+    B=(a/R)e_phi,   p=constant,
+    psi=(R-R0)^2+z^2.
+
+This is an analytic, nonvanishing vacuum field, tangent to every
+nested psi torus and to the regular closed axis R=R0,z=0. Here
+
+    F=a^2/R^2,    G=0,    dF wedge dG=0.
+
+F varies on every positive-radius torus. All field lines close, and
+the triple-product expression (grad psi cross grad F).grad G is
+identically zero. Thus the mission's claim, if interpreted using
+the triple-product equation alone with its resonant cases included,
+is false. This field has Euclidean symmetry and is not a FOUND for
+the original search.
+
+It is NOT a counterexample to the regular-witness theorems. Indeed
+B cross u=grad psi would force
+
+    u_R=-2 R z/a,    u_z=2 R(R-R0)/a,
+    u(F)=4 a z/R^2,
+
+which is not identically zero, regardless of u_phi. Replacing psi
+by any regular relabeling multiplies the last expression by a
+nonzero flux factor and does not cure it. The usual formal
+equivalence between triple-product and witness formulations
+requires nondegeneracy; this explicit test exposes its failure.
+
+## Shells, regularity, and what the proof avoids
+
+- A regular axis can be replaced by any compact constant-F core in
+  Corollary 2. In the standard equilibrium case, the positive
+  transverse flux Hessian and a closed axis are used only to force
+  h!=0 when C is a flux function. A zero-field or degenerate axis
+  is not covered by that argument.
+- Rational tori cause no difficulty in Theorems 1-4 or Corollary 8.
+  Lemma 5 explicitly handles rational closed-line families; Theorem
+  6 uses it to close the non-flux-C MHS exception.
+- Vacuum shells are excluded by Theorem 4. Nonconstant-pressure
+  shells all of whose lines close in a smooth fixed-winding family
+  are excluded by Lemma 5. For a general MHS or force-free shell
+  without an axis, the constant-range alternative remains a
+  restriction, not a full exclusion. No Euclidean shell example
+  satisfying all these equations is supplied here.
+- The vacuum maximum-principle proof does not extend directly to
+  force-free fields. For curl B=lambda B,
+  Delta F=2|grad B|^2-2 lambda^2 F, which has no useful fixed sign.
+  The analytic ABC field B=(sin z+cos y, sin x+cos z, sin y+cos x)
+  has curl B=B and a nonconstant F with an interior global maximum
+  F=6 at x=y=z=pi/4. Indeed F=3+2(sum_cyclic sin x cos z)<=6 by
+  Cauchy-Schwarz. This is only a check that the proposed extension
+  of the maximum-principle route fails; it is not a rank-one or
+  nested-torus counterexample.
+- The proof never assumes the analytic image of (F,G) is a single
+  irreducible plane curve. Multiple branches, cusps, different
+  local functions g, and degenerate extrema are harmless for
+  Theorem 1. It also avoids Boozer coordinates and any unjustified
+  irrational-to-rational extension of a flux profile.
+
+## Evidence and reproducibility
+
+All numbered positive results above are complete hand proofs,
+not numerical CLAIMs. The elementary symbolic checks in
+check_identities.py independently verify the explicit resonant
+example, the vacuum subharmonic identity in component form, and
+the pullback/action signs used in Lemma 5, as well as the ABC
+force-free maximum-principle control. They are sanity checks,
+not substitutes for the compactness, maximum-principle, or
+analytic-continuation arguments.

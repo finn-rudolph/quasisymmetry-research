@@ -1,6 +1,10 @@
 # X10 notes
 
-Status: active, round 2. Read protocol, search brief, mission, the requested
+Status: FINISHED, with precise hypotheses and one broader weak-force-free
+exception open. No FOUND. Main output theorem.md; handoff result.md.
+All runs ended; exact checks pass. No pending process or long run.
+
+Read protocol, search brief, mission, the requested
 referee sections M8/M16/X3/X5/X7, X7 Lemma 2 (and its surrounding results),
 L4's vacuum/axis lemmas, L1's local weak-QS note, and the relevant local
 reference text. All writes stay in X10; no network or package installation.
@@ -82,3 +86,36 @@ not dismissed. General MHS/force-free shell without axis also not
 settled; Thm1 fixes its range and Lemma5 excludes all-closed MHS.
 Next: audit proofs, derive precise strong/flux-C and jet consequences,
 write exact diagnostic/counterexample checks and final handoff.
+
+## Final audit and disposition
+
+- Cor7 proves the strong force-free case because dC=-lambda dpsi,
+  giving dC=0 on the axis. The weaker force-free exception is left
+  explicitly open, not conflated with the standard class-(b) chart.
+- Cor8 gives an OPEN DENSE rank-two/G!=0 set for analytic B in each
+  proved setting. X7's magnetic-symmetry result then excludes transverse
+  S_b. Other chart hypotheses still have to hold; stage counts are not
+  proofs, and no uniform determinant guard is justified.
+- Counterexample9: pure toroidal vacuum on nested Euclidean tori passes
+  the triple-product test with rank one and varying surface F, but its
+  forced transverse witness has u(F)=4 a z/R^2. Thus it refutes only the
+  triple-product-only reading, not any theorem with a regular witness.
+- Reviewed the extrema envelope proof (all maximizers, differentiability
+  a.e., absolute continuity), local ODE uniqueness, dense-line axis
+  argument, period-matrix smoothness, analytic continuation in B time,
+  and action variation sign. No Puiseux/image theorem is used.
+- check_identities.py passed all 16 exact checks; run output is
+  runs/check_identities.txt. It checks the resonant example, component
+  Laplacian identity, pullback sign, action sign, and ABC control.
+- Negative route: extending vacuum subharmonicity to force-free fails;
+  the ABC field curl B=B has nonconstant F with an interior maximum
+  (Delta F=-6 there). Lemma5's action obstruction also disappears for
+  constant pressure. These two routes therefore do not finish the
+  weak non-flux-C force-free exception. No promising further short
+  argument or counterexample was found.
+
+Remaining open: weak non-flux-C force-free with u vanishing on a closed
+axis and all nearby lines closed; general MHS/force-free toroidal shells
+without an axis; smooth all-closed MHS profiles flat to all orders at
+turning points; degenerate-axis/singular-witness variants outside the
+stated hypotheses. The standard flux-C regular-axis lane is answered.
