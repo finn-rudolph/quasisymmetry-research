@@ -1,0 +1,58 @@
+# X14 reproduction
+
+Run from the repository root; every Python command uses `swarm/sw run X14`.
+All outputs below stay in X14. No packages or network are required.
+
+## Validated K16 control
+
+```
+SW_TIMEOUT=300 swarm/sw run X14 swarm/X1/verify_saved_control.py swarm/X14/runs/decimal_N5_K16_pl1_s103.json > swarm/X14/runs/recheck_general_K16.txt 2>&1
+X1_ARB=1 X1_ARB_POINT=1 X1_CERT_FIX='' SW_TIMEOUT=600 swarm/sw run X14 swarm/X14/certify_control.py swarm/X14/runs/decimal_N5_K16_pl1_s103.json 200 1e-45 > swarm/X14/runs/recheck_certificate_K16.txt 2>&1
+SW_TIMEOUT=300 swarm/sw run X14 swarm/X1/check_saved_rank_two.py swarm/X14/runs/decimal_N5_K16_pl1_s103.json swarm/X14/runs/certificate_control_N5_K16.json > swarm/X14/runs/recheck_rank_two_K16.txt 2>&1
+```
+
+The reused X1 verification scripts only print to stdout. The certificate
+is an X14-local copy with its output path changed. Proof: certificates.md,
+with read-only references to the X1 contraction and planar embedding proofs.
+
+## Exact structural checks
+
+```
+SW_TIMEOUT=300 swarm/sw run X14 swarm/X14/check_radial_gauge.py > swarm/X14/runs/radial_gauge.txt 2>&1
+SW_TIMEOUT=300 swarm/sw run X14 swarm/X14/selfsimilar_exact.py > swarm/X14/runs/selfsimilar_exact.txt 2>&1
+SW_TIMEOUT=300 swarm/sw run X14 swarm/X14/selfsimilar_eliminate.py > swarm/X14/runs/selfsimilar_eliminate.txt 2>&1
+SW_TIMEOUT=300 swarm/sw run X14 swarm/X14/check_selfsimilar.py > swarm/X14/runs/check_selfsimilar.txt 2>&1
+SW_TIMEOUT=300 swarm/sw run X14 swarm/X14/euler_g2.py > swarm/X14/runs/euler_g2.txt 2>&1
+SW_TIMEOUT=300 swarm/sw run X14 swarm/X14/circular_leading.py > swarm/X14/runs/circular_leading.txt 2>&1
+SW_TIMEOUT=300 swarm/sw run X14 swarm/X14/audit_circle_proof.py > swarm/X14/runs/audit_circle_proof.txt 2>&1
+SW_TIMEOUT=300 swarm/sw run X14 swarm/X14/reduced_chart.py > swarm/X14/runs/reduced_chart.txt 2>&1
+```
+
+`circular_profile_obstruction.md` proves the reciprocal-speed/circular-axis
+interval obstruction with arbitrary order-two data. Its proof does not
+rely on the timed-out full arctangent Phi4 expansion. The simple
+`selfsimilar_obstruction.md` is a special case. Both require a fixed
+axis profile on an interval; neither excludes general finite K30 jets.
+
+`reduced_chart.md` states the exact affine elimination equivalence on one
+open chart and identifies the unproved step: nonlinear compatibility and
+rank-drop charts. Its 99 equations are not asserted independent.
+
+## Numerical continuation and negative runs
+
+`solve_decimal.py` is an X14-local copy of X1's numerical solver with the
+five-gauge option added. `normalize_saved.py` combines the proved local
+time gauges with `radial_gauge.py`. `continue_chain.py` advances by one
+Taylor degree only after both its numerical target and a separate
+300-digit general check pass. Its index and individual logs record
+status exactly; iteration limits and no-descent exits are not obstructions.
+
+The fresh K16 run seed101 ended without a zero. The later path starts
+from X1's certified negative-P1 K14 control and changes its pressure sign
+during continuation. It is not a pressure-sign-constrained search. The
+radial gauge and different numerical seed path were changed together;
+no controlled experiment attributes success to either one alone.
+
+Every positive statement is about finite jets, not a field, periodic
+closed axis, or compact nested tori. Final endpoint and evidence levels
+are recorded in result.md when the lane is complete.

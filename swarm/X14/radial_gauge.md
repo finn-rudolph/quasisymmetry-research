@@ -58,4 +58,4 @@ profile data and planar parity at nonzero unit denominators. Therefore
 the transformed data give the displayed transformed map.
 
 Implementation validation: passed exact two-prime map and Q checks at K16 and K30 (runs/radial_gauge.txt);
-the formula is not yet used in a numerical search.
+the formula is used by the five-gauge continuation in solve_decimal.py.

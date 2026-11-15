@@ -40,8 +40,9 @@ c=0 at each radial order >=2, J_n=0, and even mean force balance exactly.
 `selfsimilar_eliminate.py` groups Fourier/time powers and eliminates g.
 Artifacts: runs/selfsimilar_equations.json, selfsimilar_eliminate.txt,
 selfsimilar_factored.txt. An independent comparison to the X1 modular
-Taylor tower is queued. Until that comparison, report as symbolic CLAIM;
-the displayed elementary implication itself is exact.
+Taylor tower passed all general Phi2..Phi6 equations at K16/K30 over
+both primes (runs/check_selfsimilar.txt). The broader interval-level
+proof with arbitrary g2 is in circular_profile_obstruction.md.
 
 This excludes no general planar S5 jet, no other sigma/kappa profile,
 and no nonplanar stratum. The axis in this restricted test is a local

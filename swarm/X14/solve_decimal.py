@@ -63,6 +63,15 @@ if os.environ.get("X14_ALL_GAUGES","0")=="1":
     xf=transform(tw,xf,aa);xf[tw.sl["j3"].start]=Decimal(0)
     gauge_fixed={tw.sl[nm].start for nm in ("g2","g4","lam2","lam4","j3")}
     print("FIVE LOCAL GAUGES g2(0)=g4(0)=lam2=lam4=j3=0",flush=True)
+if os.environ.get('X14_SCALE_NORMALIZE','0')=='1':
+    assert planar and not infl
+    from scale_normalization import scale
+    old=xf[norm_slots['sig1']]
+    sign=Decimal(1) if old>0 else Decimal(-1)
+    xf=scale(tw,xf,sign/old)
+    xf[norm_slots['sig1']]=sign
+    gauge_fixed.add(norm_slots['sig1'])
+    print('LOCAL SIMILARITY NORMALIZATION sig1',sign,flush=True)
 fixed={norm_slots[nm] for nm in os.environ.get('X1_FIX',('sig2' if infl else 'sig1')+',kap0,j1,P1').split(',') if nm}|gauge_fixed
 guard=Decimal(os.environ.get('X1_GUARD','0'))
 _,Jm=mod.jacobian(mod.random(seed));live=set(mod.ifree[np.any(Jm,axis=0)])
