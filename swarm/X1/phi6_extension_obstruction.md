@@ -1,7 +1,13 @@
 # Particular S4 controls need not extend to Phi6
 
-This statement is conditional on a successful run of `certify_phi6_failure.py`.
-It is not a universal obstruction for the varying-B0 branch.
+`certify_phi6_failure.py` PASSED at360-digit Arb precision. The augmented
+minor is enclosed in
+
+    [-31894840718139.1667523641112221329394... +/- 2.22e-117],
+
+which excludes zero by a wide margin (`runs/certificate_phi6_failure.json`).
+This is a validated computational CLAIM for the specified lower-data box,
+not a universal obstruction for the varying-B0 branch.
 
 Keep all planar input functions and profile constants below radial order4 in
 a specified box. Also keep g4, P3 and lam4 in that box, but allow the two sine

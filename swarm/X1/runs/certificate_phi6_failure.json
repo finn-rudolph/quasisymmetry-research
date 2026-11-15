@@ -1,0 +1,42 @@
+{
+  "N": 5,
+  "K": 14,
+  "source_control_certificate": "swarm/X1/runs/certificate_control_K75.json",
+  "rows": [
+    [
+      "phi6",
+      [
+        2,
+        "s"
+      ],
+      1
+    ],
+    [
+      "phi6",
+      [
+        2,
+        "s"
+      ],
+      2
+    ],
+    [
+      "phi6",
+      [
+        4,
+        "s"
+      ],
+      1
+    ],
+    [
+      "phi6",
+      [
+        4,
+        "s"
+      ],
+      2
+    ]
+  ],
+  "augmented_minor": "[-31894840718139.16675236411122213293941951182443174210775031362947287428006136708551052073228659962966700469592442139038001493598541 +/- 2.22e-117]",
+  "passed": true,
+  "scope": "No c4,c5,j5-only Phi6 extension for any lower data in the certified S4 box; varying lower data elsewhere remains open."
+}

@@ -1,0 +1,16 @@
+ITER 0 scaled 6.54945331E-2 rawmax 1.59009038E+15 fresh_jac True eval_seconds 19.48 elapsed 19.48
+PIVOT EXPONENTS [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, -1, -1, -1, -1, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -3, -3, -3, -3, -3, -3, -3, -3, -4, -4, -4, -4, -4, -4, -4, -4, -4, -5, -5, -5, -5, -5, -5, -5, -5, -5, -5, -6, -6, -6, -7, -6, -7, -7, -7, -7, -8, -8, -9, -9, -10, -13]
+LINEAR rank 75 rows 76 relative residual 1.28851E-6
+STEP alpha 0.000002139218757380929705821048048917064931804789595349339533869547808807253087341023256328409514488366398674294486203672757357449281364662883095255893093525359171675 scaled 6.54943933E-2 dxmax 1.230E+13
+ITER 1 scaled 6.54943933E-2 rawmax 1.59006423E+15 fresh_jac False eval_seconds 0.34 elapsed 20.84
+PIVOT EXPONENTS [0, 0, 0, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -3, -3, -3, -3, -3, -3, -3, -3, -3, -4, -4, -4, -4, -4, -4, -4, -4, -5, -5, -5, -5, -5, -5, -5, -5, -5, -5, -5, -6, -6, -7, -6, -7, -7, -7, -7, -8, -8, -9, -9, -10, -13]
+Traceback (most recent call last):
+  File "/home/d92/Code/mhd/swarm/X1/solve_decimal.py", line 109, in <module>
+    qq,_=mp.qr_solve(aq,mp.matrix([str(-v) for v in b]))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/.venv/lib/python3.12/site-packages/mpmath/matrices/linalg.py", line 407, in qr_solve
+    H, p, x, r = ctx.householder(ctx.extend(A, b))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/.venv/lib/python3.12/site-packages/mpmath/matrices/linalg.py", line 341, in householder
+    raise ValueError('matrix is numerically singular')
+ValueError: matrix is numerically singular
