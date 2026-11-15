@@ -1,7 +1,7 @@
 # X12 memory
 
-Status: active high-precision continuation; hp_explicit (session37892) is running.
-Best verified numerical stage10 weighted residual8.66346e-9, not zero.
+Status: residual-Jacobian audit active (session52609); hp_explicit is stopped.
+Best saved numerical stage10 weighted residual8.28589e-9, not zero.
 Exact symbol rank proved; interval local nonextension box radius1e-3 and raw
 residual>.33008 established. Full stage10 existence/minimum/boundary question
 remains open. Latest continuation notes are at the END of this file.
@@ -84,3 +84,5 @@ Explicit reduction AUDIT PASSED at80 digits (check_projection.txt/json): residua
 Explicit weakest-direction FD audit PASSED (hp_explicit_hessian.txt/json): epsilon1e-7, Hessian-vector relative error7.13e-5; directional curvature -7.19445227e-14 vs analytic -7.19445484e-14. Source hp_predict endpoint, reselected polynomial chart. Next ACTIVE: hp_explicit40, same exact objective and guard thresholds,80 digits, initial radius.0015. Full235 reconstruction and all-fiber audits now run at checkpoints; no claim of a speed gain or stationary minimum. All previous own runs have ended.
 
 hp_explicit stopped at its complete checkpoint after step5 (subsequent trials were rejected): R8.28589278659e-9, G=-.114808,E=.0729259,K3=.00349697, all strict. Exit130; artifact status explicitly says saved checkpoint and GN comparison next. Exact graph Hessian negative-curvature trials repeatedly overpredict decreases even at radius.00193; this suggests testing a different trial model, not a mathematical obstruction. Optional X12_STEP=gn implemented: Dopt=D-A G^-1 K^T, GN=Dopt^T Dopt; exact Hessian still computed/reported. ACTIVE next: check_residual_derivative.py at80 digits, eps1e-7. Only if passed, run a short GN comparison from hp_explicit. No root/minimum/boundary established.
+
+Residual-Jacobian audit PASSED: FD relative3.51e-7 at epsilon1e-7; g=Dopt^T r identity defect5.61e-76. GN eigenvalues all positive at this nonstationary checkpoint (min6.70e-16,max5.25e-7). ACTIVE next: hp_gn20, explicit28 equivalent objective,80 digits, same guards, radius.005, X12_STEP=gn. This is a trial-model comparison; exact Hessians remain in every evaluation and checkpoint. No case(b) claim may use GN positivity. If no new solution/stationary basin emerges, summarize the genuinely unresolved nature of this slow interior valley; do not label finite low residual as zero or guard contact as a global theorem.
