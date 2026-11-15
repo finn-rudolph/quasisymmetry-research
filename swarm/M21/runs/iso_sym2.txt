@@ -1,0 +1,33 @@
+level-3: solved [q0, q1, q2, q3, q4, q6]
+J1 level-n kernel: True
+J1 response solved, free parameters 5 time 0.7
+J1 denominator factors of the response: [a, n, n + 1, n - 1, n - 2]
+J1 image expanded, 10 Laurent terms, time 8.2
+J1  coefficient of w^(n-5) wb^0 z^3: ZERO time 8.2
+J1  coefficient of w^(n-5) wb^1 z^2: ZERO time 8.2
+J1  coefficient of w^(n-5) wb^2 z^1: ZERO time 8.2
+J1  coefficient of w^(n-4) wb^0 z^2: ZERO time 8.2
+J1  coefficient of w^(n-4) wb^1 z^1: ZERO time 8.2
+J1  coefficient of w^(n-3) wb^0 z^1: (computed, 98 ops) time 8.4
+J1 (-5, 0, 3) matches prediction: True
+J1 (-5, 1, 2) matches prediction: True
+J1 (-5, 2, 1) matches prediction: True
+J1 (-4, 0, 2) matches prediction: True
+J1 (-4, 1, 1) matches prediction: True
+J1 (-3, 0, 1) matches prediction: True
+J4s level-n kernel: True
+J4s response solved, free parameters 5 time 1.5
+J4s denominator factors of the response: [a, n, n + 1, n - 1, n - 2]
+J4s image expanded, 10 Laurent terms, time 12.1
+J4s  coefficient of w^(n-5) wb^0 z^3: ZERO time 12.1
+J4s  coefficient of w^(n-5) wb^1 z^2: ZERO time 12.1
+J4s  coefficient of w^(n-5) wb^2 z^1: ZERO time 12.1
+J4s  coefficient of w^(n-4) wb^0 z^2: (computed, 270 ops) time 12.2
+J4s  coefficient of w^(n-4) wb^1 z^1: (computed, 367 ops) time 12.4
+J4s  coefficient of w^(n-3) wb^0 z^1: (computed, 1334 ops) time 13.5
+J4s (-5, 0, 3) matches prediction: True
+J4s (-5, 1, 2) matches prediction: True
+J4s (-5, 2, 1) matches prediction: True
+J4s (-4, 0, 2) matches prediction: True
+J4s (-4, 1, 1) matches prediction: True
+J4s (-3, 0, 1) alpha-type coefficient (not needed), ops 1334

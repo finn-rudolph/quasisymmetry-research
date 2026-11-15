@@ -121,18 +121,20 @@ monomials w^i conj(w)^j with non-zero coefficients (hbar != 0 real) while J1, J2
 so x_R = 0 (W0 hbar != 0, n >= 6) and then x_1 = x_2 = 0 (Q kappa != 0).  Conversely each factor is needed (if Q = 0 the
 images of J1, J4 vanish; if W0 = 0 the image of R; a, kappa = 0 are excluded on U).  QED.
 
-Evidence for the table.  R: Lemma C1 (hand proof, all n >= 5).  J1: exact symbolic computation with SYMBOLIC n and
-symbolic 2-jet and chi_3 (`iso_sym.py`, log `runs/iso_sym_J1.txt`: explicit response, the z-dependent part of
-Delta[delta(u.grad F)]_{n-2} is the single term above), and exact check mod p with the response solved from the level-(n+1)
-block (`iso_check.py`, n = 6, 8, 9).  J4: exact mod p at random normal-form 3-jets for n = 6..10 (`iso4_fit.py`: T2(J4) is
-a combination of exactly the three monomials, with the stated coefficients of z conj(w) w^(n-4) and z^2 w^(n-4)); the
-symbolic-n run is `runs/iso_sym_J4.txt` (see NOTES for its status).  Independent confirmation of the consequence
-(exact mod p, generic position, n = 6, 7, 8, two primes at n = 6): along random lines in the level-2 data the
-determinantal divisor of the three-level block is W0 * disc(S|u0-perp) * disc(H|B0-perp)^2 * K_F^3 (degree 15 = 3+2+4+6,
-every factor identified; disc(H|B0-perp) = |Q|^2, K_F = 4|kappa|^2 in normal form), along lines in the level-3 data it
-is W0 alone (`t2_line.py`, `t2_jet2.py`, logs `runs/t2_jet2_n*.txt`); at umbilic 3-jets two junk directions survive
-the second generation and die at the third (`umb_rank.py`, n = 5..8).
-Evidence level: the R and J1 rows are proved; the J4 row is exact-mod-p (CLAIM) unless the symbolic run completes.
+Proof of the table.  R: Lemma C1 (hand proof, all n >= 5).  J1 and J4: exact symbolic computation with SYMBOLIC n,
+symbolic 2-jet (a, H11, H12, H13, H23, s, t, lam) and a general chi_3 subject to the level-3 equations (`iso_sym2.py`, log
+`runs/iso_sym2.txt`, 15 s): the level-(n+1) response is found explicitly (its denominators are a, n, n+1, n-1, n-2 only),
+and the z-dependent part of Delta[delta(u.grad F)]_{n-2} consists of exactly the displayed monomials with the displayed
+coefficients (J4 is run in the scaled form 2 kappa J4, which is polynomial in the data).  The other free choices of the
+response differ by K_{n+1}, whose images are absorbed.  QED.
+Independent exact checks (mod p, responses solved numerically from the level-(n+1) block): `iso_check.py` (J1, n = 6, 8, 9),
+`iso4_fit.py` (J4, n = 6..10), `split_check.py` (the span of all five images together with im T_{n+2}, n = 6, 8, 9).
+Independent confirmation of the consequence in generic position (exact mod p, n = 6, 7, 8, two primes at n = 6): along
+random lines in the level-2 data the determinantal divisor of the three-level block is
+W0 * disc(S|u0-perp) * disc(H|B0-perp)^2 * K_F^3 (degree 15 = 3+2+4+6, every factor identified; disc(H|B0-perp) = |Q|^2,
+K_F = 4|kappa|^2 in normal form), along lines in the level-3 data it is W0 alone (`t2_line.py`, `t2_jet2.py`, logs
+`runs/t2_jet2_n*.txt`); at umbilic 3-jets two junk directions survive the second generation and die at the third
+(`umb_rank.py`, n = 5..8).
 
 ## Corollary D (finite type on U)
 
@@ -143,8 +145,8 @@ levels; the direction space of the affine solution set is the kernel of the thre
 has level-n part k in K_n with T_{n+1} k = 0 (solvability of level n+1), so k in J_n, and T2(k) = 0 (solvability of
 level n+2), so k = 0 by C2.  QED.
 Hence a formal solution of E at such a point is determined by its 5-jet: the non-symmetric germs on U form a
-finite-dimensional family (for an analytic non-symmetric solution on U such base points are open and dense, unless
-the level surfaces of chi are totally umbilic, i.e. pieces of spheres or planes, on an open set: a case not treated here).  With M16's counts (levels
+finite-dimensional family (for an analytic non-symmetric solution on U such base points are open and dense: S_u != 0 on
+an open dense set, and by X23 `finite_criterion.md` there is no open umbilic patch with W != 0).  With M16's counts (levels
 4..7 are functions of the 3-jet on the generic stage-9 component, reproduced in `e2_tangent.py`) the family of 3-jets
 has dimension 14 (9 modulo the gauge group), and stage 10 is the statement that the base-point translations are
 tangent to it: 14 conditions.

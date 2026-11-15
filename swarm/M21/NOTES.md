@@ -14,7 +14,13 @@ does not contain the X7 tangent test below); it is not a final result.
   the seed and contain no point of U there. d = 1 (a = d = c) is exceptional (nullity 2L+17, delta W0 = 0 on the kernel).
   x7_gens.py: surviving junk after two generations is 1 (ridge) at these seeds.
 
-## RESUME HERE (state at the pause; item 1 is done, see above)
+- Item 2 DONE: iso_sym2.py (polynomial bookkeeping: scaled junk 2 kappa J4, H22 = a H13 - H11, level-3 constraints
+  substituted at the end) proves the J1 and J4 rows of C2 for SYMBOLIC n in 15 s (runs/iso_sym2.txt); response
+  denominators are a, n, n+1, n-1, n-2 only. Proposition C2, Corollaries D and E are now proved for all n >= 6
+  (theorem.md updated; non-umbilic density on U: X23 finite_criterion.md Theorem 3). The old iso_sym.py is superseded.
+- Item 3 (msolve export of the core for a fixed rational 2-jet): in progress, see export21.py.
+
+## RESUME HERE (state at the pause; items 1 and 2 are done, see above)
 Established (files): theorem.md (all statements above, with proofs / evidence levels); result.md (interim summary);
 checks: e1_check.py, lemmaA_check.py (Lemma A, A' identities, exact), lemmaB_check.py, ridge_check.py, iso_check.py,
 iso4_fit.py, split_check.py, t2_jet2.py (+ runs/t2_jet2_n7_s3.txt, n8_s4.txt), umb_rank.py, e2/e3/e4 (float).
