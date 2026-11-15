@@ -1,11 +1,11 @@
 # X11 notes
 
-Status: active, followup queue running (2026-11-14, after22:49). Eight starts
+Status: active, bounded individual followups (2026-11-14, after22:59). Eight starts
 audited; B and near-exact-seed paths approach chosen physical guards. No
 stage11 zero or inactive-guard positive minimum. See latest entries below.
-Current heavy job is queue_remaining.sh, tool session12245; stdout in
-runs/queue_remaining.txt, each job's own .txt/.jsonl. Do not duplicate it.
-Next: finish queue, audit any stationary endpoint, summarize and write result.md.
+queue_remaining.sh terminated143; see latest entries for active individual job.
+Next: finish freshD/E, M2/x5/C rounds, audit stationary endpoints if any,
+summarize and write result.md. No result.md yet; lane is not declared finished.
 
 Read in order README, SEARCH_INSTRUCTIONS, MISSION; read the named referee sections
 and X5 result/reduced Hessian, X7 audit, X10 result. No AGENTS.md was found in the
@@ -244,3 +244,32 @@ growth blowup; no limiting-symmetry theorem. Structured freshD/E extension
 attempts follow in the already running queue.
 Updated method.md for unit gauge, altered guards, polishing and HP limitations.
 search.load_vec now accepts tracked decimal files for reproducibility.
+
+B finer ended at iteration13: f3.28675267e-9, K4 .0003006403,
+E .0040000000, c4.92e-13, normalized non-flux strain .00384,
+es .00491087, growth5.424/2.155, s46relative1.657e-12. Larger trials hitK guard.
+Both structured fresh branch jobs immediately failed while serializing a
+numpy bool; this was a logging bug, not a mathematical failure. Cast to bool
+in structured_seed.py. Retry both AFTER current queue (now M2 continuation)
+finishes; do not run a second heavy process meanwhile.
+
+Summary plotting preview completed. Matplotlib initially created its own
+temporary cache under/tmp because the default config directory is readonly.
+Set MPLCONFIGDIR to X11/.mpl_cache in summarize.py to confine later caches
+to our directory. The plot omits infeasible unit_E and joins continuation
+segments by lineage. The original logs and summary.json preserve each segment.
+
+22:59 queue session12245 unexpectedly exited143 (SIGTERM); no stated cause.
+No surviving Python was visible. M2_more saved iteration4 (f1.163775e-7,
+c3.11e-12,E .04302,K4 .08179), so preserve it as interrupted, not completed.
+Remaining x5/C jobs never started. Switch to bounded individual rounds:
+freshD/E structured retries first, then M2/x5/C. Added --seconds checkpoint
+limit to Newton runner so it can stop cleanly within a round. Use~420s.
+
+Additional exact observation proved in unit_gauge.md: with R=diag(1,1,-1),
+B'=RB, u'=-Ru, p'=p, s'=-s, C'=-C,D'=-D is an involution of the normalized
+MHS chart. It flips e_s0, keeps |u0|, stage residual norms and physical rank/
+Killing tests. Therefore positive e_s0 with bothC signs covers both nonzero
+e_s sectors up to reflection. It does NOT cover e_s0=0 or justify a uniform
+positive lower guard. Proof uses explicit curl/cross and coefficient signs;
+an algebraic numerical sanity check can be added after the active job.

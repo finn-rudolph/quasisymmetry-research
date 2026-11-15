@@ -8,23 +8,32 @@ class OffsetStage(Stage):
     def F(self,y):return super().F(y)-self.target
 p=argparse.ArgumentParser();p.add_argument('source');p.add_argument('tag')
 p.add_argument('C0',type=float);p.add_argument('u0',type=float)
-p.add_argument('--seconds',type=float,default=600);a=p.parse_args()
+p.add_argument('--seconds',type=float,default=600)
+p.add_argument('--resume',action='store_true');a=p.parse_args()
 So=mk(9,.3,C0=a.C0,Xe0=a.u0);Sfree=mk(11,.3,free=True)
 z=rescale(So,load_vec(a.source),Sfree);S=unit_mk(11,.3)
 y=similarity(Sfree,z,a.u0,S);St=OffsetStage(S);Bk=Blocks(St);Bk.ranks=dict(lo=197,m10=572,f=233)
 F0=St.F(y);target=np.zeros_like(F0);target[St.lv==10]=F0[St.lv==10]
 print('START',a.tag,'stage9',np.linalg.norm(F0[St.lv<=9]),'stage10',np.linalg.norm(target),flush=True)
-tau,dt=0.,.1;t0=time.time();records=[];accepted=0
-for trial in range(90):
+tau,dt=0.,.1;t0=time.time();records=[];accepted=0;prior_seconds=0.
+if a.resume:
+    records=json.loads((OUT/(a.tag+'_homotopy.json')).read_text())
+    accepted_records=[r for r in records if r.get('good')]
+    previous=accepted_records[-1]
+    y=load_vec(OUT/(a.tag+'_partial_coefficients.txt'))
+    tau=previous['tau'];dt=min(.2,1.5*previous['dt'])
+    accepted=len(accepted_records);prior_seconds=records[-1]['seconds']
+    print('RESUME',a.tag,'tau',tau,'dt',dt,flush=True)
+for trial in range(len(records),len(records)+90):
     tn=min(1.,tau+dt);St.target=(1-tn)*target
     try:
         yt,nc,D=feasible_optimal(Bk,y,tol=1e-12,its=8)
-        good=nc<1e-10 and D['gaps']['cond'][1]>3 and D['gaps']['m10'][1]>4
+        good=bool(nc<1e-10 and D['gaps']['cond'][1]>3 and D['gaps']['m10'][1]>4)
         rec=dict(trial=trial,tau=tn,dt=dt,constraint=float(nc),good=good,
                  condition_gap=float(D['gaps']['cond'][1]),s46=float(D['gaps']['cond'][2]),
-                 seconds=time.time()-t0,**low_metrics(S,yt))
+                 seconds=prior_seconds+time.time()-t0,**low_metrics(S,yt))
     except (ValueError,np.linalg.LinAlgError,FloatingPointError) as exc:
-        good=False;rec=dict(trial=trial,tau=tn,dt=dt,error=str(exc),good=False,seconds=time.time()-t0)
+        good=False;rec=dict(trial=trial,tau=tn,dt=dt,error=str(exc),good=False,seconds=prior_seconds+time.time()-t0)
     records.append(rec);print(json.dumps(rec),flush=True)
     (OUT/(a.tag+'_homotopy.json')).write_text(json.dumps(records,indent=2))
     if good:

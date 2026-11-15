@@ -1,0 +1,3 @@
+face_B_finer exit=0 22:56:05
+structured_D exit=1 22:56:22
+structured_E exit=1 22:56:41

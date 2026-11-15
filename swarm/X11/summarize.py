@@ -1,6 +1,7 @@
 """Summarize saved finite trajectories; no inference of limiting behavior."""
-import json
+import json,os
 from pathlib import Path
+os.environ['MPLCONFIGDIR']=str(Path('swarm/X11/.mpl_cache').resolve())
 import numpy as np
 import matplotlib.pyplot as plt
 out=Path('swarm/X11/runs');rows=[];traces={};fig,axs=plt.subplots(2,2,figsize=(10,7))

@@ -89,8 +89,10 @@ def run(Bk,EH,y,tag,args):
         print(f'{tag} {it}: f={D["obj"]:.9e} c={nc:.2e} E={rec["invariant_cross"]:.5g} G={rec["G_normal"]:.5g} K4={rec["K4"]:.4g} C/u={rec["C_over_u"]:.5g} es/u4={rec["es_over_u4"]:.5g} growth={rec["normal_growth_low"]:.3g}/{rec["normal_growth"]:.3g} s46rel={rec["s46_relative"]:.3e} min_guard={min(gg,key=gg.get)}:{min(gg.values()):.3g} t={rec["seconds"]:.1f}',flush=True)
         if min(gg.values())<1 or nc>accept_tol:
             reason='initial_or_accepted_guard_violation';trace.write(json.dumps(rec)+'\n');break
-        if it==args.its or (OUT/(tag+'.stop')).exists():
-            reason='iteration_limit' if it==args.its else 'stop_file';trace.write(json.dumps(rec)+'\n');break
+        budget=getattr(args,'seconds',0)
+        if it==args.its or (OUT/(tag+'.stop')).exists() or (budget and time.time()-start>budget):
+            reason='iteration_limit' if it==args.its else ('stop_file' if (OUT/(tag+'.stop')).exists() else 'wall_time_limit')
+            trace.write(json.dumps(rec)+'\n');break
         g,H,hi=EH(y,D);w=np.linalg.eigvalsh(H)
         rec.update(hessian_eigenvalues=w.tolist(),gradient=float(np.linalg.norm(g)),hessian_seconds=hi['seconds'],
                    gradient_over_value=float(np.linalg.norm(g)/max(.5*D['obj']**2,1e-300)),
@@ -167,6 +169,7 @@ def main():
     p.add_argument('--predict-correction',action='store_true')
     p.add_argument('--tol',type=float,default=3e-12);p.add_argument('--accept-tol',type=float,default=1e-10)
     p.add_argument('--polish-strong',type=int,default=0)
+    p.add_argument('--seconds',type=float,default=0)
     args=p.parse_args();S=mk(11,args.rho,free=True);S.chunk=64;Bk=Blocks(NormalizedStage(S));EH=ExactHessian(Bk)
     results=[];t0=time.time()
     for name in args.names.split(','):

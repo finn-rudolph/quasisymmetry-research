@@ -89,6 +89,7 @@ def main():
     p.add_argument('--predict-correction',action='store_true')
     p.add_argument('--tol',type=float,default=3e-12);p.add_argument('--accept-tol',type=float,default=1e-10)
     p.add_argument('--polish-strong',type=int,default=0)
+    p.add_argument('--seconds',type=float,default=0)
     p.add_argument('--check',action='store_true');p.add_argument('--fd',action='store_true');args=p.parse_args()
     S=mk(11,args.rho,free=True) if args.es_gauge else unit_mk(11,args.rho)
     S.chunk=64

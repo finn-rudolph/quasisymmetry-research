@@ -1,0 +1,11 @@
+unit_M2_more 0: f=1.303860265e-07 c=2.90e-12 E=0.044509 G=0.24025 K4=0.08368 C/u=0.6705 es/u4=0.95499 growth=1.64/2.97 s46rel=3.098e-10 min_guard=fiber_gap:1.23 t=6.9
+  accepted=True eig=-1.388e-15..3.873e-10 grad=9.388e-14 trials=1 tr=0.1 last={'radius': 0.1, 'ratio': 0.6055545493383233, 'constraint': 3.9165798272303465e-12, 'objective': 1.2689757625893352e-07, 'guards_violated': {}, 'polish_steps': 0, 'within_tr': True}
+unit_M2_more 1: f=1.268975763e-07 c=3.92e-12 E=0.04406 G=0.23481 K4=0.0834 C/u=0.66095 es/u4=0.96399 growth=1.59/3.08 s46rel=2.749e-10 min_guard=fiber_gap:1.22 t=22.2
+/home/d92/Code/mhd/.venv/lib/python3.12/site-packages/numpy/linalg/_linalg.py:2784: RuntimeWarning: overflow encountered in dot
+  sqnorm = x.dot(x)
+  accepted=True eig=-1.726e-13..2.408e-10 grad=4.411e-13 trials=2 tr=0.05 last={'radius': 0.05, 'ratio': 0.5947379869432521, 'constraint': 2.8175060567804273e-12, 'objective': 1.2350232387233692e-07, 'guards_violated': {}, 'polish_steps': 0, 'within_tr': True}
+unit_M2_more 2: f=1.235023239e-07 c=2.82e-12 E=0.04457 G=0.23415 K4=0.08463 C/u=0.66075 es/u4=0.96297 growth=1.52/3.1 s46rel=2.657e-10 min_guard=m10_gap:1.4 t=48.2
+  accepted=True eig=-1.447e-13..1.968e-10 grad=1.206e-13 trials=1 tr=0.05 last={'radius': 0.05, 'ratio': 0.5066962935104159, 'constraint': 3.0000145429778764e-12, 'objective': 1.204610250861215e-07, 'guards_violated': {}, 'polish_steps': 0, 'within_tr': True}
+unit_M2_more 3: f=1.204610251e-07 c=3.00e-12 E=0.043541 G=0.23249 K4=0.08414 C/u=0.65402 es/u4=0.97003 growth=1.52/3.16 s46rel=2.517e-10 min_guard=fiber_gap:1.21 t=59.4
+  accepted=True eig=-1.034e-13..1.653e-10 grad=2.500e-13 trials=1 tr=0.05 last={'radius': 0.05, 'ratio': 0.8072256439015082, 'constraint': 3.1137679999044728e-12, 'objective': 1.1637750462448614e-07, 'guards_violated': {}, 'polish_steps': 0, 'within_tr': True}
+unit_M2_more 4: f=1.163775046e-07 c=3.11e-12 E=0.04302 G=0.23103 K4=0.08179 C/u=0.64959 es/u4=0.97848 growth=1.56/3.19 s46rel=2.449e-10 min_guard=fiber_gap:1.21 t=72.8

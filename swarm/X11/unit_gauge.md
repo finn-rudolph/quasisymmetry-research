@@ -74,3 +74,34 @@ This keeps rank two while testing descent tangent to the artificial guard.
 The code includes this equation in the exact reduced Lagrangian Hessian;
 it does not merely project an unconstrained Hessian. The low base then has
 seven directions; high elimination/fiber ranks remain unchanged.
+
+## Sign of e_s: reflection equivalence
+
+**LEMMA.** In this chart and force-balance normalization, the sectors e_s0>0
+and e_s0<0 are equivalent by a reflection, with C and D changing sign. Thus
+allowing both signs of C while searching the positive e_s sector loses no
+reflection class with e_s0!=0. The e_s0=0 sector is not covered by this claim.
+
+**Proof.** Let R=diag(1,1,-1), set x'=Rx and define
+B'(x')=R B(Rx'), u'(x')=-R u(Rx'), p'(x')=p(Rx'), C'=-C, D'=-D.
+For an improper orthogonal R, curl B'=-R curl B and
+(Ra) cross (Rb)=-R(a cross b). Consequently
+curl B'=-u'-D'B', B' cross u'=grad p', div B'=div u'=0,
+u'.B'=C', and u'(|B'|^2)=0. These are exact identities with p unchanged as
+a flux coordinate and C',D' still functions of p.
+
+In chart variables use s'=-s and
+X'(p,b,s')=R X(p,b,-s'), beta'(p,b)=beta(p,b).
+Then Delta'=Delta at corresponding points, mu'=mu, nu'=-nu, and u'=X'_s'.
+The standard rotation gauge and X3(p,b,0)=0 are preserved; in particular
+X3_s(0)>0 stays positive because both signs cancel. Also
+e'(p,b,s')=e(p,b,-s'), so e'_s0=-e_s0, while |u0| and b0 are unchanged.
+
+The coefficient of s^l of R1,R2,R3pb acquires sign (-1)^l; that of R3ps
+and R3bs acquires sign (-1)^(l+1). The e_s gauge row changes sign if its
+prescribed value is reflected too. The unknown-coefficient transformation
+is diagonal with signs: (-1)^l on X1,X2, (-1)^(l+1) on X3, identity on beta,
+and minus identity on C,D. It is an involution preserving every finite stage,
+closure-row deletion, affine high fibers, and Euclidean residual norms.
+Physical rank-cross and magnetic Killing singular ratios are invariant under
+this orthogonal transformation. This proves the equivalence. QED.
