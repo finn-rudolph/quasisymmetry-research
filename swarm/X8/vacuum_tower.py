@@ -147,6 +147,54 @@ class VacuumTower(SymNAE):
         return jnp.concatenate(result)
 
 
+class TerminalTower(VacuumTower):
+    """QS through order N-1 with free terminal B_N, x_N eliminated.
+
+See terminal_reduction.md: retain P_(N-1), then add
+C_N = E2_N - (1/N) d_theta E1_(N-1), evaluated at x_N=0.
+Terminal reconstruction is smooth in phi, not restricted to nf harmonics.
+"""
+    def __init__(self, N, nf, **kwargs):
+        super().__init__(N, nf, **kwargs)
+        assert N >= 2
+        oldpro, oldlabels = self.projections, self.row_labels
+        self.projections, self.row_labels = [], []
+        off = 0
+        for pro in oldpro:
+            eq, order, deg, t, f, idx = pro
+            labels = oldlabels[off:off+len(idx)]
+            off += len(idx)
+            if order == N-(eq == 'E1'):
+                if eq == 'E2':
+                    self.projections.append(('C', order, deg, t, f, idx))
+                    self.row_labels.extend([('C', *lab[1:]) for lab in labels])
+                continue
+            self.projections.append(pro)
+            self.row_labels.extend(labels)
+        freq = np.fft.fftfreq(self.nth, 1/self.nth)
+        D = np.fft.ifft(1j*freq[:, None]*np.fft.fft(np.eye(self.nth), axis=0), axis=0).real
+        self.Dtheta = jnp.array(D)
+
+    def mask(self):
+        mask = super().mask()
+        mask['x'][-1][:] = 0
+        mask['B'][-1][:] = 0
+        return mask
+
+    def residual(self, p):
+        p = dict(p)
+        p['x'] = p['x'][:-1] + [jnp.zeros_like(p['x'][-1])]
+        p['B'] = p['B'][:-1] + [jnp.zeros_like(p['B'][-1])]
+        parts = self.residual_parts(p)
+        compat = parts['E2'][-1] - self.Dtheta @ parts['E1'][-1]/self.N
+        result = []
+        for eq, order, deg, t, f, idx in self.projections:
+            a = compat if eq == 'C' else parts[eq][order-(eq in ('E2', 'E4'))]
+            c = jnp.einsum('tm,tp,pk->mk', t, a, f)
+            result.append(c.ravel()[idx]/(self.nth*self.nphi))
+        return jnp.concatenate(result)
+
+
 def metrics(prob, p):
     r = np.array(prob.residual(p))
     g = prob.axis_geometry(p)
@@ -210,6 +258,7 @@ def main():
     ap.add_argument('--max-step', type=float, default=2.)
     ap.add_argument('--case', choices=['simple', 'qa2019'], default='simple')
     ap.add_argument('--b2c', type=float)
+    ap.add_argument('--terminal', action='store_true')
     args = ap.parse_args()
     if args.case == 'qa2019':
         args.nfp = 2
@@ -226,7 +275,7 @@ def main():
         fix[('B', 0)] = 0
     if args.b2c is not None:
         fix[('B', 1, (1, 0))] = 0
-    prob = VacuumTower(args.N, args.nf, nfp=args.nfp, fix=fix,
+    prob = (TerminalTower if args.terminal else VacuumTower)(args.N, args.nf, nfp=args.nfp, fix=fix,
                        fix_axis=args.fixed_axis, qs=not args.first_order)
     if args.input:
         p = pad(load(args.input), prob)
@@ -251,6 +300,9 @@ def main():
         p = symmetrize(sigma_seed(prob, p), prob)
     if not args.first_order:
         p['B'] = [a.at[:, 1:].set(0.) for a in p['B']]
+    if args.terminal:
+        p['x'][-1] = p['x'][-1]*0
+        p['B'][-1] = p['B'][-1]*0
     z = prob.pack(p)
     weights = jnp.array([args.new_weight if order == args.N-(eq == 'E1') else 1.
                          for eq, order, *_ in prob.row_labels])
@@ -295,7 +347,8 @@ def main():
                 keep = ss > args.rcond*ss[0]
                 gg = U.T @ rr
                 best = (np.linalg.norm(rr), z, None)
-                for mu in (0., 1e-16, 1e-14, 1e-12, 1e-10, 1e-8,
+                for mu in (0., 1e-28, 1e-24, 1e-22, 1e-20, 1e-18,
+                           1e-16, 1e-14, 1e-12, 1e-10, 1e-8,
                            1e-6, 1e-4, 1e-2, 1.):
                     coef = np.zeros_like(ss)
                     coef[keep] = ss[keep]*gg[keep]/(ss[keep]**2 + mu*ss[0]**2)
@@ -320,6 +373,9 @@ def main():
         info = dict(args=vars(args), nfev=total, njev=njev,
                     elapsed=time.monotonic()-t0, optimality=optimality,
                     status=status, **metrics(prob, p))
+        if args.solver == 'gn':
+            info.update(rank=int(keep.sum()), smallest_kept=float(ss[keep][-1]),
+                        damping=best[2])
         save(args.out, p, info)
         print('CHECKPOINT', json.dumps(info), flush=True)
         if status or info['F'] < 1e-13:

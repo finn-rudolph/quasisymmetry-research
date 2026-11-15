@@ -38,3 +38,15 @@ M1 accepted geometric reduction; M3/M10 numerical bifurcation facts apply to MHS
 - Better seed from local reference `refs/near_axis_quasisymmetry.tex`, Sec.5.2 (lines690-714): nfp2, R=1+.173 cos2phi+.0168 cos4phi+.00101 cos6phi; Z=.159 sin2phi+.0165 sin4phi+.000985 sin6phi; eta=.632, B2c=-.158, vacuum. Reference rounded iota=.424; our orientation gives negative sign.
 - `lit_N2_nf9.txt`: fixed literature axis first-order tower, F=4.55e-6 (mostly truncation), iota=-.4237226, max coefficient1.43. Sigma-only estimate -.4237264. P3 nf9 running with radial mode .174495619564039 fixed, vertical and other axis coefficients free, G0/eta fixed.
 - Solver safeguards: affine fiber seed cutoff >=1e-6, GN step norm <=2, explicit singular-value cutoff recorded per run. Regularization-induced stalls are not evidence of an obstruction.
+
+## R4: literature branch continuation and resolution test (active)
+- Literature P3 nf9, G0/radial amplitude fixed: GN600 F=1.49e-4; freeing eta and lowering cutoff then TRF400 gives F=1.0566e-4, iota=-.43655, eta=.6326, vertical amplitude=.15338, max coefficient11.9. Fourier tail >nf is 7.76e-5, comparable to resolved residual7.17e-5: not resolved, not a positive obstruction.
+- Active: `lit_N3_nf13.*`, warm from `lit_N3_nf9_trf.pkl`, TRF1200 in 100-evaluation checkpoints, 3600s timeout. Extending beyond mission's initial nf5..9 because the measured tail is too large to interpret those resolutions. One heavy job only.
+- The reduced hard-cutoff derivative audit also used relative FD steps on tiny coefficients; this can itself cause the reported errors. Changed to an absolute 1e-6 coefficient step and prepared smooth ridge projection. It still requires a fresh audit; no valid reduced-solver result yet.
+
+## R5: terminal-order reduction (new promising angle)
+- P3 nf13 reached F=2.69e-5 at 900 evaluations, tail3.76e-6, still creeping. Stopped after its next checkpoint to test a better-conditioned formulation; not a floor.
+- `terminal_reduction.md` proves a smooth formal completion lemma: for QS through N-1, allow the terminal B_N to depend on phi, eliminate x_N using E1_(N-1) and E4_N, and retain only C_N=E2_N-(1/N)dtheta E1_(N-1) beyond the lower equations. The normal E4 map is onto by homogeneous-polynomial divergence. This removes the artificial finite-Fourier restriction on still-free terminal geometry.
+- `TerminalTower` implements those necessary/sufficient smooth terminal conditions (not the original finite-nf P2 residual, and not QS through N). `verify_terminal.py` will audit cancellation and reconstruction at N2..5 before solving with it.
+- `runs/verify_terminal.txt`: N2..5 terminal cancellation and explicit E1/E2/E4 reconstruction agree <=3e-15; circular controls <=8e-16. Written proof plus independent algebraic numerical audit complete. This is a formal-coefficient lemma, no analytic field or finite-Fourier equivalence claim.
+- Next run: terminal N3 nf9 from the bounded literature P3 checkpoint, fixed G0/radial amplitude, other constants/axis free; checkpoint every40 evals. This tests whether top-order finite-Fourier conditioning caused the previous slow convergence.

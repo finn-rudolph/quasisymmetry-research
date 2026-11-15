@@ -118,7 +118,9 @@ def hf(y):
 
 def Jf(y):
     if args.jac == 'fd':
-        return approx_derivative(fj, y, method='3-point', rel_step=1e-5)
+        # Explicit relative steps become vanishingly small for nearly-zero
+        # Fourier coefficients. Use a uniform physical coefficient step.
+        return approx_derivative(fj, y, method='3-point', abs_step=1e-6)
     if args.ridge:
         raise ValueError('Use finite-difference Jacobian with the ridge objective')
     e = evaluate(y)
