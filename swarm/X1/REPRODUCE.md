@@ -102,3 +102,18 @@ checkpoint radius is used unless `X1_PROJECTED_RADIUS` is supplied.
 The optional mixed-operator acceleration has its proof in
 `mixed_operator.md`; its modular and actual tower tests must pass before
 setting `X1_MIXED_OPERATOR=1`. This flag affects only the `full` model.
+
+The lower-order coordinate transformation is proved in `order2_gauge.md`.
+`check_order2_gauge.py` tests exact map/Phi covariance at both primes;
+passing a saved K15 source as its argument tests zero preservation at260
+digits. `normalize_saved_order2.py SOURCE OUTPUT` transforms a nonzero
+checkpoint without relabelling it as a zero. `X1_ORDER2_FIXED=1` then
+asserts and fixes all four local coordinate conditions in the trust solver.
+It must receive an already normalized source and matching weight anchor.
+
+After all physical trust runs have ended, `audit_projected_runs.py`
+recomputes their residuals at260 digits and checks their logs, physical
+guards and coordinate conditions. `audit_artifacts.py` checks JSON
+integrity, report links and the three primary certificate records. These
+audits do not replace the existence proofs or turn failed searches into
+obstructions.

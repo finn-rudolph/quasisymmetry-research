@@ -105,9 +105,17 @@ equalities or tangent dimensions at zeros. Unused high coefficients and
 last-order freedom invalidate extrapolating total nullity to zero.
 [planar_rank_drop.md](planar_rank_drop.md) proves the full general S4 K75
 Jacobian has rank at most 634 on every reflection-planar input; sampled
-rank there is 625. Thus the rank 648 witnesses cannot persist on that stratum.
+rank there is 625 (not a computation at the certified center). Thus the
+rank 648 witnesses cannot persist on that stratum.
 See [arithmetic.md](arithmetic.md), [findings.md](findings.md), and
 [the final rank audit](runs/final_rank_audits.txt).
+
+[order2_gauge.md](order2_gauge.md) proves two further local coordinate
+normalizations, g2(0)=lam2=0, together with the existing g4(0)=lam4=0.
+The axis data and P1,j1 are unchanged. Exact map/Phi covariance checks
+passed at K16/K30 in both primes, and the transformed K15 control retains
+all92 general residuals below1.22e-163. This is a local coordinate freedom,
+not a periodic reparametrization claim.
 
 Complete proofs also cover high-tail affinity and Jacobian caching
 ([affine_extension.md](affine_extension.md),
@@ -158,9 +166,10 @@ from3.34e-4 to3.05e-4 and increased the raw residual to1.30e9; an independent
 general check confirms that failure. Eight proper trust-region corrections
 on identical row weights reached weighted3.99e-8, raw3.30e5. Forty cheaper
 steps using a model with the same objective gradient reached weighted
-2.13e-8, raw3.63e5. Those runs ended cleanly and produced no zero. A
-separate continuation with a bounded nonlinear trial-error correction is
-now running; its outcome remains pending. See
+2.13e-8, raw3.63e5. Forty further steps with a bounded nonlinear trial-error
+correction reached weighted1.29e-8, raw8.03e5. Those runs ended cleanly
+and produced no zero. A continuation in the newly normalized coordinates
+is now running; its outcome remains pending. See
 [projected_trust.md](projected_trust.md),
 [homotopy_search.md](homotopy_search.md),
 [the refined point](runs/homotopy_N5_K16_s200.json), and
