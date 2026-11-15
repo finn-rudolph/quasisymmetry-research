@@ -25,6 +25,11 @@ The numerical curvature-zero K18 control also has H(0) approximately
 -23.94151304, well away from zero at its saved center. That case is not yet
 covered by an interval existence certificate.
 
+The separate S5 K14 existence box is also rank two. The generic formula
+above evaluated over its ENTIRE certified box gives
+H(0)=-81.814127348584... +/-8.59e-55, excluding zero. This is a validated
+computational CLAIM (`check_saved_rank_two.py`, `runs/rank_two_N5_K14.txt`).
+
 Consequently rank-one theorems requiring dF wedge dG=0, including the new
 X10 compact-torus result, do not exclude these control jets. Neither pressure
 degeneracy nor a rank-one invariant stratum explains the generic-point

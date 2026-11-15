@@ -48,7 +48,7 @@ if os.environ.get('X1_ORDER4_GAUGE','0')=='1':
     sig=xf[tw.sl['sig']].copy();g0=tw.sl['g4'].start;l4=tw.sl['lam4'].start
     phase=-xf[g0]/sig[0];dilation=xf[l4]
     shifted=np.full(K+1,Decimal(0),dtype=object);shifted[1:]=sig[:-1]
-    xf[tw.sl['g4']]+=phase*sig+dilation*shifted;xf[l4]=Decimal(0)
+    xf[tw.sl['g4']]+=phase*sig+dilation*shifted;xf[g0]=Decimal(0);xf[l4]=Decimal(0)
     if N>=5:
         xf[tw.sl['c5'].start+1]-=dilation
         xf[tw.sl['j5'].start]+=dilation*xf[tw.sl['j1'].start]

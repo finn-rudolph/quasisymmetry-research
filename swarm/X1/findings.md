@@ -118,9 +118,8 @@ fourth restored all76 rows (`runs/phi6_defect.txt`). The fixed-unit cokernel is
 therefore not a full-system obstruction. A24-step free-unit retry lowered
 the weighted merit from0.0655 to0.0324, but had large residual at its limit.
 Fresh K14 starts11..13 also did not converge. No resolved positive floor or
-universal incompatibility follows. Column-equilibrated searches remain
-promising because the affine c4 adjustments have a much larger natural
-scale than their starting values.
+universal incompatibility follows. Column-equilibrated searches subsequently
+produced a positive low-degree control, as recorded below.
 
 The validated exclusion has also been enlarged to a neighborhood allowing
 ALL lower planar free coordinates to vary, including sig1,kap0,j1,P1, with
@@ -130,5 +129,27 @@ residual>8.18e7 (`phi6_neighborhood.md`,
 `runs/certificate_phi6_neighborhood.json`). The prior S4 existence box lies
 inside. The1e-16 enclosure failed and establishes nothing at that radius.
 This remains a local planar exclusion, not a universal obstruction.
+
+A stronger validated exclusion now permits ALL fourth/fifth-order data
+g4,c4,P3,lam4,c5,j5 to vary arbitrarily. With the51 lower axis/order1/2/3
+coordinates in raw radius1e-25 around the originalS4 center, at least one
+of ten Phi5/Phi6 coefficients has magnitude>6.93e5. The proof uses joint
+affinity and two genuine local coordinate gauges, leaving nine effective
+order4 unknowns and a nonzero10x10 augmented minor. See
+`all_order4_exclusion.md`, `order4_affinity.md`, and
+`runs/certificate_all_order4_failure.json`. This neighborhood contains the
+originalS4 certified lower-data box. It does not exclude other lower data.
+
+Separately, a column-equilibrated180-digit solve produced an S5K14 zero
+with sig1~.98038,kap0~.99454,j1=1,P1~-.65992. All77 general residuals were
+independently checked at260 digits: rawmax3.96139e-111. The240-digit Arb
+certificate (`runs/certificate_control_N5_K14.json`) establishes a real
+zero of all28 planar equations, hence all77 general equations, in radius
+1e-60 with q<5.1e-37 and selfmap<5.2e-97. All physical units stay nonzero.
+The entire existence box has rank-two invariant coefficient
+H(0)=-81.814127348584... +/-8.59e-55. This is validated finite-jet existence,
+with Phi6 retained through degree2; it is not the requestedK30 decision.
+Continuation toK18 lowered merit substantially but did not converge in36
+steps. Improved gauge/free-unit continuation remains in progress.
 
 `planar_rank_drop.md` gives a proved upper bound634 for the full general K75 Jacobian on EVERY reflection-planar input point. This follows from reflection blocks and19 identically unused high f2/f3/f4 coefficients. Thus the off-stratum witness rank648 cannot persist on that stratum, independently of the remaining nonlinear equations.
