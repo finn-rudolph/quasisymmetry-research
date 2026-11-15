@@ -224,3 +224,5 @@ until `swarm/X<n>/result.md` exists; `touch swarm/.state/X<n>.stop` pauses it af
 | M17 | Second referee (Claude): independent line-by-line audit of the round-3 results stated as proved (Theorem C, X10, X7, X4 Lemma R, Lemma F, X6, X3's certificate) | audit | 14 Nov evening (cores 12-13), ended |
 | M18 | Vacuum stage 10 on the rank-two stratum, exact/structural route (Claude; X12 does the numerics): stellarator-symmetric jet reduction, normal form + exact elimination | prove | 14 Nov evening (cores 14-15), ended |
 | M19 | MHS class (b): genuine integrability conditions in closed form (MHS analogue of M18's Delta(u.grad F) lemma), then stage 11 on the rank-two stratum (Claude) | prove | 14 Nov late evening (cores 12-13), ended |
+| X13 | Vacuum stage 10 on the rank-two stratum by exact elimination (M18's 28 cubic conditions on a gauge normal form; Singular / msolve over F_p and Q) | decide | 15 Nov early (cores 0-7) |
+| X14 | Closed lines (W): the planar S5 decision near Taylor degree 30 (continues X1) | decide | 15 Nov early (cores 8-11) |
