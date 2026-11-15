@@ -29,6 +29,7 @@ a40-digit stage11 zero, or a proof of a positive minimum.
 | polished near-seed rank guard |7.60e-47|6.1878568e-13|runs/pin_curve_refined|
 | new E branch, magnetic guard |5.11e-46|5.5817386e-10|runs/newE_refined|
 | new D branch, original magnetic-ratio guard |3.01e-46|1.0959402e-7|runs/newD_refined|
+| X5 fixed-E first checkpoint (including face equation) |1.98e-49|7.9728720e-10|runs/face_x5_refined|
 
 Full residuals can increase upon refining constraints because the saved high
 representative is no longer optimal; the projected residual is the comparable
@@ -283,3 +284,14 @@ the entire X5 route toward E=0: alternative descent at fixed positive E is
 observed. At this checkpoint K4=.03182,G=.47665,e_s=.13851,stage10 error
 2.64e-11 and growth2.29/10.1. This is an active-run checkpoint; its final
 stopping reason remains pending.
+
+Its first round ends at14 accepted steps, f7.972803313e-10,c2.07e-12,
+E=.004,G=.489562,K4=.0267497,absolute sigma_min=.235594,
+C/u=.215902,e_s=.101292,growth3.926/9.240,s46/s1=1.45776e-9,
+fiber gap7.063. Positive AD face-Hessian eigenvalues1.47e-17..6.94e-13
+occur with relativegradient3.766 and Newtonnorm.01168. This is a time
+checkpoint, not a minimum. The60-digit fixed-face audit above changes
+the projected value by8.6e-6 relative, low coefficients by9.29e-8 and
+the full vector by1.92e-6. The unprojected stage11 norm becomes4.25e-4;
+the high representative has not been reoptimized in MP. A constrained
+Hessian control and further descent remain pending.

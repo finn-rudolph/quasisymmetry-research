@@ -722,3 +722,4 @@
 11-15 04:31 | X11 | CLAIM | Fixed-E X5 accepts2 steps: f4.482e-9 at E=.004,c1.48e-12,K4.0217, slightly below free-E rank-guard checkpoint. Tangential descent escapes that first encounter; continuation still active. NOTES.md.
 11-15 04:36 | X11 | CLAIM | X5 fixed E=.004 reaches2.683e-9 after7 steps (~40% below free-E guard endpoint),c1.98e-12,K4.0215,es.194. Clear tangential descent; no new guard yet, run active. Separate Phi plot refreshed/checked. NOTES.md.
 11-15 04:44 | X11 | CLAIM | X5 fixed-E descent continues: step12 f1.111e-9 at E=.004,c1.55e-12,K4.0334,es.1208; no new guard. Fourfold reduction on face; continue through checkpoint if progress persists. NOTES.md.
+11-15 04:49 | X11 | CLAIM | X5 E=.004 checkpoint f7.973e-10. MP60 refinement preserves E, gives combined c1.98e-49 and FLOAT-projected f7.972872e-10 (8.6e-6 relative change). No root/minimum. Constrained FD audit active before continuation. evidence.md.

@@ -1,6 +1,6 @@
 # X11 notes
 
-Status: active (2026-11-15, 04:26 ET). No stage11 zero or stationary
+Status: active (2026-11-15, 04:49 ET). No stage11 zero or stationary
 inactive-guard positive minimum. B/E/near-seed paths approach chosen guards.
 C (6.35e-6) and M2 (1.10e-8) have unresolved numerical derivative limits.
 D guard sensitivity escapes its first magnetic ratio guard; Phi improves
@@ -10,10 +10,13 @@ Phi/QR/block-scaling and C-cleanup controls are finished and documented.
 Free-E X5 job67155 ENDED at8 steps: f4.48583453e-9,c1.82e-12,
 E.003071768,K4.0206512,relative gradient3.764,PD Newton norm30.288.
 The chosen rank guard is approached, with explicit rejected lower-E trials.
-Next sole heavy job is face_x5: E=.004 exact level constraint, otherwise
-same physical guards; target3e-12,12 corrections/four stiff modes/six rounds,
-hold-signs,tr.03 cap.12,1200s outer budget/hard1800s. Accepted constraint
-threshold stays1e-10. All earlier jobs ended. Keep polling and sync<=10min.
+Fixed-E face_x5 job56884 ENDED14 steps at7.97280331e-10,E=.004,
+K4.02675,c2.07e-12. MP+face audit9282 ENDED: combined error1.98e-49,
+FLOAT projection7.97287203e-10 (8.6e-6 relative change), not a stage11zero.
+ONLY active heavy job19042 is face_x5_fd: adaptive FD of the constrained
+Hessian,12 retractions, column scaling. After it closes, continue face
+descent if useful; PD face Hessian does not establish a full-space minimum.
+All earlier jobs ended. Keep polling and sync<=10min.
 
 Next: test fixed-E X5 descent (do not infer a minimum from PD Hessian alone),
 then any warranted endpoint precision audit,
@@ -1059,3 +1062,23 @@ ratio.854 at radius.03; no new guard yet. Only job56884 active, outer
 budget1200s will checkpoint shortly; if still useful descent, continue
 serially from its final saved coefficients. Do not finalize because of a
 wall-clock checkpoint. Precision audit and final artifacts remain pending.
+
+04:47 ET: face_x5 job56884 CLOSED normally at wall checkpoint14 steps,
+f7.972803313e-10,c2.07e-12,E=.004,K4.0267497. Final AD Hessian
+positive (1.47e-17..6.94e-13), relativegradient3.766,Newtonnorm.01168;
+not stationary, and any eventual face minimum would not be a full-space
+minimum. Next serial job:60-digit high_precision.py, face_x5_refined,
+with new --E-face .004 option so refinement preserves the same extra
+equation. It records combined/chart-only/face constraint errors and keeps
+the original FLOAT stage11 projection limitation. After audit, continue
+face descent if values are stable; do not finalize at this time checkpoint.
+
+04:49 ET: MP audit job9282 CLOSED in30s after9 refinements. Combined
+stage10+Eface error1.97855e-49 (face error1.69e-53); FLOAT projected
+stage11 norm7.9728720255e-10,8.62e-6 relative above the float endpoint.
+Low shift9.2866e-8,totalshift1.9243e-6. Full unprojected stage11 residual
+rises to4.25064e-4 because refinement changes the high representative;
+this is NOT a stage11 root certificate. Value descent is stable enough to
+continue. Before continuation, run exact-E constrained FD audit with
+adaptive steps, since the endpoint now has PD AD Hessian and Newtonnorm
+.01168. This is only a face Hessian, not the full eight-dimensional one.

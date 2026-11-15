@@ -32,18 +32,30 @@ def residual_mp(S,y,T):
 
 p=argparse.ArgumentParser();p.add_argument('source');p.add_argument('tag')
 p.add_argument('--dps',type=int,default=60);p.add_argument('--refine',type=int,default=0)
-p.add_argument('--rho',type=float,default=.3);a=p.parse_args();mp.mp.dps=a.dps
+p.add_argument('--rho',type=float,default=.3)
+p.add_argument('--E-face',type=float,help='signed beta0*beta_p target, unit-u gauge only')
+a=p.parse_args();mp.mp.dps=a.dps
 if a.source.endswith('.npy'):ss=[format(v,'.17e') for v in load_vec(a.source)]
 else:ss=Path(a.source).read_text().split()
 y=np.array([mp.mpf(v) for v in ss],dtype=object)
 S=unit_mk(11,a.rho) if len(y)==1096 else mk(11,a.rho,free=True);S.chunk=64
-T=Algebra(S.A,a.dps);St=Stage(S);Bk=Blocks(St)
-ranks=dict(lo=197 if S.fix_es is None else 198,m10=572,f=233)
+T=Algebra(S.A,a.dps)
+if a.E_face is not None and S.fix_es is not None:
+    raise ValueError('--E-face requires unit-u coefficients')
+St=Stage(S) if a.E_face is None else InvariantFace(S,a.E_face)
+Bk=Blocks(St);base_dim=8-int(a.E_face is not None)
+ranks=dict(lo=(197 if S.fix_es is None else 198)+int(a.E_face is not None),m10=572,f=233)
 norm=lambda z:mp.sqrt(sum(v*v for v in z))
 start=time.time();initial=y.copy();history=[]
 for it in range(a.refine+1):
-    F=residual_mp(S,y,T)[St.keep];c=F[St.lv<11]
-    D=structure(Bk,np.array(y,float),base_dim=8,ranks=ranks)
+    raw=residual_mp(S,y,T)
+    face_error=None
+    if a.E_face is not None:
+        be=T.zeros();be[S.bfree]=y[S.off[3]:S.off[4]]
+        face_error=be[0]*T.d(be,0)[0]-mp.mpf(str(a.E_face))
+        raw=np.r_[raw,face_error]
+    F=raw[St.keep];c=F[St.lv<11]
+    D=structure(Bk,np.array(y,float),base_dim=base_dim,ranks=ranks)
     fn=np.array(F[Bk.rnew],float);r=fn-D['Uf']@(D['Uf'].T@fn)
     print('MP',it,'dps',a.dps,'constraint',mp.nstr(norm(c),12),
           'full_stage11',mp.nstr(norm(F[Bk.rnew]),12),'projected_float_fiber',np.linalg.norm(r),
@@ -51,6 +63,9 @@ for it in range(a.refine+1):
     history.append(dict(iteration=it,constraint=mp.nstr(norm(c),a.dps),
                         full_stage11=mp.nstr(norm(F[Bk.rnew]),a.dps),
                         projected_float_fiber=float(np.linalg.norm(r))))
+    if face_error is not None:
+        history[-1].update(face_error=mp.nstr(face_error,a.dps),
+                           chart_constraint=mp.nstr(norm(c[:-1]),a.dps))
     if it==a.refine or norm(c)<mp.mpf('1e-45'):break
     scale=max(abs(v) for v in c)
     clo=np.array(F[Bk.rlo]/scale,float);chi=np.array(F[Bk.rhi]/scale,float)
