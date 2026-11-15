@@ -27,6 +27,7 @@ def save(status,r):
     with open(out,'w') as f:json.dump(dict(N=5,K=p.K,planar=True,infl=False,digits=digits,
         status=status,source=source,weight_source=weight_source,weights=[str(v) for v in w],
         radius=str(radius),model=model,curvature=curvature,
+        order2_fixed=os.environ.get('X1_ORDER2_FIXED','0')=='1',
         mixed_operator=os.environ.get('X1_MIXED_OPERATOR','0')=='1',
         rawmax=str(max(abs(v) for v in r)),xf=[str(v) for v in x],
         seconds=time.monotonic()-start),f,indent=2)

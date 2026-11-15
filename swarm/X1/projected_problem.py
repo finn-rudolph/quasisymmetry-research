@@ -16,6 +16,8 @@ class ProjectedProblem:
         self.decimal=DecimalTower(5,self.K,True,digits=digits)
         self.x=np.array([Decimal(v) for v in data['xf']],dtype=object)
         gauge={self.tw.sl['g4'].start,self.tw.sl['lam4'].start}
+        if os.environ.get('X1_ORDER2_FIXED','0')=='1':
+            gauge|={self.tw.sl['g2'].start,self.tw.sl['lam2'].start}
         assert all(self.x[i]==0 for i in gauge),'supply an already gauged source'
         self.idx=np.array([int(i) for i in self.tw.ifree if int(i) not in gauge])
         lookup={int(i):j for j,i in enumerate(self.tw.ifree)}
