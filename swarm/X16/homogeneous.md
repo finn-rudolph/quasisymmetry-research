@@ -368,3 +368,63 @@ a contradiction. Therefore C=0, alpha=-1, `v(f)=1`, a=0, and
 `L_v g_S=2(v(f)+alpha)g_S=0`. The angular extension u is Killing. QED.
 
 H5 still leaves nonconformal v in (L) open.
+
+## 5. An explicit degree-minus-one harmonic family is excluded
+
+**Lemma H6.** Let `tau=log tan(theta/2)` and let a,b,c be real constants.
+The harmonic family
+
+    chi=r^(-1)[a phi+b tau+c]
+
+gives no normalized E germ on U. If a!=0 it gives no E germ on any open
+patch at all.
+
+**Proof.** Put `f=a phi+b tau+c`, `S=cosh^2(tau)`,
+`U=sinh(tau)cosh(tau)`, and `d=a^2+b^2`. The spherical metric is
+`S^(-1)(d tau^2+d phi^2)`, so f is spherical-harmonic and chi is harmonic.
+Define differential operators on polynomials in `(f,S,U)` by
+
+    D_tau=b partial_f+2U partial_S+(2S-1)partial_U,
+    D_phi=a partial_f.
+
+Direct application of the gradient gives
+
+    F=r^(-4)P,  P=f^2+dS,
+    G=r^(-7)Q,  Q=4fP+S(b D_tau P+a D_phi P),
+    H=r^(-10)V, V=7fQ+S(b D_tau Q+a D_phi Q).
+
+Equivalently, after using `U^2=S(S-1)`, the two latter polynomials are
+
+    Q=4f^3+6dSf+2bdSU,
+    V=28f^4+54dSf^2+26bdSUf+6a^2dS^2+8b^2dS^3.
+
+Any E witness annihilates F,G,H, so `dF wedge dG wedge dH=0` is
+necessary. After removing a nonzero radial coordinate factor, its
+coefficient is the polynomial determinant
+
+    T=det [ [-4P, D_tau P, D_phi P],
+            [-7Q, D_tau Q, D_phi Q],
+            [-10V,D_tau V, D_phi V] ].
+
+Reduce its polynomial coefficients using `U^2=S(S-1)`. The coefficient
+of its highest power f^6 is exactly
+
+    [T]_(f^6)=32 U a(a^2+b^2).                          (14)
+
+The short exact script `homogeneous_mminus1.py` derives P,Q,V, computes
+the determinant, performs the polynomial division, and prints every
+coefficient; its output is `runs/homogeneous_mminus1.txt`.
+
+For a!=0, varying phi at any fixed tau varies f on an interval. A
+vanishing determinant on an open patch would therefore force (14) to
+vanish for an interval of tau. This is impossible over the reals:
+`a(a^2+b^2)!=0` and U only vanishes at tau=0. This proves the stronger
+claim for a!=0.
+
+If a=0, chi is azimuthally independent. On U, the two independent
+covectors dF,dG span the meridional cotangent plane. Any witness
+annihilating F,G must therefore be azimuthal, contradicting `u(chi)=1`.
+QED.
+
+This excludes only the displayed three-parameter spherical-harmonic
+family. It is not a theorem for arbitrary degree-minus-one homogeneity.

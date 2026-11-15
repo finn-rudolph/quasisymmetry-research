@@ -120,3 +120,27 @@ degree-zero/logarithmic homothety and screw special cases if promising.
 
 Remaining promising computation: translation invariant ideals on nonzero
 kappa; no general analytic existence result or generic obstruction yet.
+
+## Round 6: final bounded algebra and proof audits
+
+- `check_core.py` independently checks the Kelvin counterexample, the TK0
+  integrated frame equations, logarithmic primitive and its nonzero square
+  coefficient. All exact checks pass in runs/check_core.txt.
+- `homogeneous.md` H6 additionally excludes the bounded m=-1 family
+  chi=r^-1[a phi+b log tan(theta/2)+c] on U. Exact determinant leading
+  coefficient is 32 U a(a²+b²); a=0 is magnetically axisymmetric and cannot
+  have normalized witness on U. Short check ended successfully.
+- `theorem.md` Lemma 11 proves any isometry-scaling E germ on U is
+  automatically non-Killing/nonmagnetically symmetric; also true for pure
+  homogeneous degree m!=0. There is no hidden symmetric coincidence branch
+  within those reductions. This is not an existence result.
+- Direct Q kappa=0 standard basis timed out at300s. Unguarded kappa=1
+  modular basis also timed out at300s. These are undecided, not exclusions.
+- New exact guards G/chi³=2J and W/chi^6=4ta L/K were independently
+  checked from raw potential jets. A kappa=1 U-localized modular run is now
+  active, 300s/4GB. A generic-kappa exact model is saved without running.
+  Outcomes/caps tracked in runs/translation_run_status.json.
+- Remaining general homogeneous/spiral/log and nonpolynomial screw systems
+  have exact reductions but no further credible short proof route. A bounded
+  spiral-polynomial leading-term argument fails on monopole-type strata;
+  this is a limitation, not a construction or obstruction.

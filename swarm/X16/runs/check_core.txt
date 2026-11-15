@@ -1,0 +1,10 @@
+Kelvin dipole F: exact PASS
+Kelvin dipole G: exact PASS
+Kelvin rank-two minor: exact PASS
+TK0 integrated first-order a equation: exact PASS
+TK0 transverse frame integration: exact PASS
+TK0 logarithmic primitive: exact PASS
+TK0 homogeneous b multiplier: exact PASS
+TK0 inhomogeneous b integration: exact PASS
+TK0 nonzero logarithm-squared coefficient: exact PASS
+All parent exact algebra checks passed. No numerical inference used.

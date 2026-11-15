@@ -1,0 +1,9 @@
+degree f: 6
+f coefficient 6 32*U*a*(a**2 + b**2)
+f coefficient 5 16*S*a*b*(4*S - 3)*(a**2 + b**2)
+f coefficient 4 48*S*U*a*(a**2 + b**2)*(-8*S*b**2 + a**2 + 5*b**2)
+f coefficient 3 8*S**2*a*b*(84*S - 73)*(a**2 + b**2)**2
+f coefficient 2 -8*S**2*U*a*(a**2 + b**2)**2*(20*S*b**2 + 36*a**2 + 39*b**2)
+f coefficient 1 8*S**3*a*b*(a**2 + b**2)**2*(-8*S**2*b**2 + 21*S*a**2 + 33*S*b**2 - 21*a**2 - 15*b**2)
+f coefficient 0 -8*S**3*U*a*(a**2 + b**2)**3*(-11*S*b**2 + 18*a**2 + 13*b**2)
+a=0 zero: True

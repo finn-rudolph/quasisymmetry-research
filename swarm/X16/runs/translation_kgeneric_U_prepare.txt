@@ -1,0 +1,1 @@
+prepared generic 0 U True P terms 350 denominator (b*k + t + 1)**2*(a**2*k**2 + b**2*k**2 + 2*b*k*t + 2*b*k + t**2 + 2*t + 1)

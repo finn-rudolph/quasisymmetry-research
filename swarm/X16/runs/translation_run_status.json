@@ -1,0 +1,11 @@
+{
+  "translation_check": {"status": "complete", "exit_code": 0, "evidence": "exact symbolic", "output": "translation_check.txt"},
+  "translation_symbol": {"status": "complete", "exit_code": 0, "timeout_seconds": 600, "evidence": "exact symbolic", "output": "translation_symbol.txt"},
+  "translation_frobenius": {"status": "complete", "exit_code": 0, "elapsed_seconds_approx": 124, "timeout_seconds": 600, "evidence": "exact rational symbolic identities", "output": "translation_frobenius.txt"},
+  "kappa0_mod32003": {"status": "complete", "exit_code": 0, "timeout_seconds": 300, "memory_cap_GiB": 4, "evidence": "exact finite-field CLAIM only", "output": "translation_k0_p32003.txt", "result": "Derivative ideal stabilizes at round 2 with dimension 1; contains t*a+(t+1)^2 and t^2*b^2+(t+1)^3."},
+  "kappa0_Q": {"status": "timeout", "exit_code": 124, "timeout_seconds": 300, "memory_cap_GiB": 4, "output": "translation_k0_Q.txt", "result": "No rational standard basis or membership certificate returned. No characteristic-zero algebraic exclusion claimed."},
+  "kappa1_mod32003": {"status": "timeout", "exit_code": 124, "timeout_seconds": 300, "memory_cap_GiB": 4, "output": "translation_k1_p32003.txt", "scope": "Localizes t*a*K*D; does not impose the U guards J*L.", "result": "No basis or decision returned."},
+  "translation_guards": {"status": "complete", "exit_code": 0, "evidence": "exact rational symbolic", "output": "translation_guards.txt", "result": "Both G/W formulas agree identically with independently constructed raw f-jet expressions."},
+  "generic_U_model": {"status": "prepared_not_run", "preparation_exit_code": 0, "input": "translation_kgeneric_p0_U.sing", "scope": "Exact rational five-variable parameter model, plus one localization variable; first Frobenius obstruction and its first/second derivatives; all U guards included."},
+  "kappa1_U_mod32003": {"status": "running", "timeout_seconds": 300, "memory_cap_GiB": 4, "output": "translation_k1_p32003_U.txt", "scope": "Localizes t*a*K*D*J*L, including both U guards."}
+}

@@ -321,3 +321,33 @@ or a completed calculation of all solution dimensions.
 Together with harmonicity this replaces one fourth-order equation: for
 lambda!=0 add T=det(dF,dG,dH)=0; for lambda=0 add Q=det(dF,dG,dW)=0.
 The statements are equivalent to E on W!=0, not merely necessary.
+
+## Lemma 11. Relative isometries cannot hide a Killing witness
+
+On U, an E solution invariant under an isometry with nonzero real
+potential scaling necessarily has non-Killing u and no magnetic Euclidean
+symmetry. A pure homogeneous E solution of degree m!=0 on U has the same
+property.
+
+Proof for isometries. Witness uniqueness gives [K,u]=-a u, a!=0.
+If both fields were Killing, write K=Omega x+b and u=A x+c, with
+Omega,A skew. The linear part of the bracket equation is
+
+    A Omega-Omega A=-a A.
+
+Its Frobenius inner product with A has zero left side and right side
+-a|A|^2, hence A=0. The constant part is then Omega c=a c.
+Taking the inner product with c gives c=0, contradicting u.B=1.
+
+For pure homogeneity [D,u]=-m u. If u=A x+c is Killing, this says
+-c=-m(Ax+c). For m!=0 it forces A=0 and either m=1 or c=0.
+The nonzero constant witness at m=1 gives, after rotating axes,
+chi=z/c0+g(x,y). Homogeneity makes g degree one, and harmonicity
+makes it planar harmonic. In planar polar coordinates g=r h(theta),
+so h''+h=0 and g is linear. Then B is constant and G=0, outside U.
+
+Finally a magnetic Killing symmetry on U forces u to be Killing:
+both annihilate F,G and must be proportional; [u,B]=0 and
+S_u B=0 with u.B=1 force the proportionality factor constant. This
+is the accepted X7 diagnostic, or follows directly by differentiating
+u=f K and using 2 S_(fK) B=(B f)K+(B.K)grad f. QED.

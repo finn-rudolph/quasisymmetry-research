@@ -240,9 +240,30 @@ localized at r a(r+1), gives a one-dimensional ideal containing
 Further derivative rounds 3 and 4 leave this ideal unchanged. The last
 displayed polynomial would forbid real r>0 if its characteristic-zero
 membership is certified. At present this paragraph is **CLAIM: exact modular
-evidence only**; a rational computation is in progress. Reproduction:
+evidence only**; a direct rational standard-basis computation reached its
+300-second/4-GiB cap with exit code 124 and returned no certificate. Reproduction:
 `translation_k0.py` and `runs/translation_k0_p32003.sing`; output
 `runs/translation_k0_p32003.txt`.
+
+The U guards in this chart have particularly small expressions. With r=p^2,
+w=pv, define
+
+    J0=(r+1)^2+ra,
+    L0=(r+1)w-ab(r-2).
+
+Then
+
+    G/chi^3=2J0,
+    W/chi^6=(4ra/K)L0.
+
+To verify the determinant formula, subtract 2R times the grad(chi) row from
+the grad(F) row and 3S times that row from grad(G), where
+S=2R^2+2p^2a. The remaining determinant is det_2(grad R,grad S). Using
+nS=2p(4aR+2a^2+pA), tS=2p(3bR+2ab+pv), and (3) gives the stated expression.
+Hence U-localized elimination should also invert J0 L0. The kappa=0 finite-
+field component above is entirely on G=0; its further U-localization is a unit
+ideal at the tested prime. `translation_guards.py` compares the guards to the
+independently assembled raw f-jet determinant.
 
 ## 6. Status
 

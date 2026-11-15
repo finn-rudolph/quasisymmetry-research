@@ -61,6 +61,11 @@ print('reduced',time.monotonic()-start,'terms',len(num.terms()),'den exponents',
 fac=s.factor(num.as_expr())
 den=s.prod(base.as_expr()**power for base,power in zip(bases,ex))
 (out/'translation_frame_bracket_fast.txt').write_text(str(fac/den)+'\n')
+old=read('bracket_factor')
+on,od=s.fraction(old)
+check=pol(on)*pol(den)-num*pol(od)
+assert check.is_zero
+print('independent common-denominator bracket audit: exact agreement',flush=True)
 print('factors',s.factor_list(num.as_expr())[0],[(len(pol(f).terms()),e) for f,e in s.factor_list(num.as_expr())[1]],flush=True)
 print('factorization=',fac,flush=True)
 for kval in [0,1]:
