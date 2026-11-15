@@ -131,3 +131,44 @@ conditions, but does **not** eliminate x_2,x_3,x_4 to express the remaining
 fourth-order obstructions solely in terms of the axis functions. In particular,
 it is not a factorisation or sign theorem for the three extra conditions in
 the mission's functional count.
+
+## The four real fourth-order terminal conditions
+
+An explicit coefficient form is useful without performing the still-open
+axis-only elimination. Write
+
+    x_a(theta,phi) = sum_m X_(a,m)(phi) exp(i m theta),
+    D_(a,m) = (partial_phi + e_z cross) X_(a,m)
+              + i m [iota0 X_(a,m) + iota2 X_(a-2,m)],
+
+where X_(a,m)=0 unless |m|<=a and m has parity a, and absent negative radial
+indices are zero. The cross-product term applies in P2's rotating frame;
+it is absent in a fixed Cartesian frame. Dot products below are complex
+bilinear, not Hermitian, and X_(a,-m)=conjugate(X_(a,m)). Substitution into
+the proved expression gives
+
+    N (C_N)_ell = i sum_(a+b=N; m+n=ell)
+                         (a n-b m) D_(a,m).X_(b,n).
+
+Thus C5=0 consists exactly of the two complex equations below and their
+conjugates (four real functions). Here D_am and X_bn abbreviate those indices:
+
+    (5/i) (C5)_1 =
+       -4 D_1,1.X_4,0 + 6 D_1,-1.X_4,2
+       +12 D_2,-2.X_3,3 + 2 D_2,0.X_3,1 - 8 D_2,2.X_3,-1
+       +8 D_3,-1.X_2,2 - 2 D_3,1.X_2,0 -12 D_3,3.X_2,-2
+       +4 D_4,0.X_1,1 - 6 D_4,2.X_1,-1,
+
+    (5/i) (C5)_3 =
+       -2 D_1,1.X_4,2 + 8 D_1,-1.X_4,4
+       +6 D_2,0.X_3,3 - 4 D_2,2.X_3,1
+       +4 D_3,1.X_2,2 - 6 D_3,3.X_2,0
+       +2 D_4,2.X_1,1 - 8 D_4,4.X_1,-1.
+
+Proof: for each radial pair (1,4),(2,3),(3,2),(4,1), enumerate m+n=1 or3
+and insert its integer coefficient a*n-b*m. The displayed lists exhaust the
+allowed modes. The +/-5 terms vanish since a*n-b*m=0 at the highest modes.
+Negative modes are conjugates because C5 is real. QED. Solving the lower
+algebraic and differential conditions and eliminating their remaining
+functions could introduce identities among these four coefficients; no
+independence or sign assertion is included in this coefficient formula.
