@@ -1,0 +1,11 @@
+first-order sigma numerator and torsion sign PASS
+n=2: exact free-binormal compatibility identity PASS
+n=3: exact free-binormal compatibility identity PASS
+n=4: exact free-binormal compatibility identity PASS
+n=5: exact free-binormal compatibility identity PASS
+n=6: exact free-binormal compatibility identity PASS
+n=7: exact free-binormal compatibility identity PASS
+n=8: exact free-binormal compatibility identity PASS
+terminal E4 map: g*(d*X_u-b*X_v+a*Y_v) PASS
+algebraic f2 and f3 elimination signs PASS
+third-order shear multiplier coefficients PASS

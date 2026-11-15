@@ -1,0 +1,6 @@
+E5 degree1: exact zero
+E5 degree2 nonmean: exact zero
+terminal pressure source N3: exact zero
+terminal pressure source N4: exact zero
+E5 degree3 zero mean: exact zero
+All five exact symbolic checks passed.

@@ -1,0 +1,12 @@
+Control g=kappa=eta=nu=1, tau=-1, sigma=0 (nonclosed helix).
+V2: [-u**2 + v**2/2, u*v, 0]
+R3 exactly zero: True
+R4 baseline [u2,uv,v2]: [-c12/2 - 3*c30/2 + j + 19/4, -3*c03/2, c12/2 + 3*c30/2 + j + 1/4]
+Chosen control constants: {c30: 3/2, j: -5/2, c21: 0, c12: 0, c03: 0}
+V3: [u*(u**2 + 9*v**2)/2, v*(9*u**2 - 8*v**2)/6, v*(-4*u**2 + v**2)/2]
+V4: [-9*u**4/2 + 27*u**2*v**2 - 83*v**4/24, 17*u**3*v - 107*u*v**3/6, -5*u**3*v/2 + 13*u*v**3/3]
+P4 equation blocks at physical coefficient 1 all exactly zero
+P4 equation blocks at physical coefficient 2 all exactly zero
+P4 equation blocks at physical coefficient 3 all exactly zero
+P4 equation blocks at physical coefficient 4 all exactly zero
+PASS: exact finite formal P4 control; nonclosed axis, Euclidean helical symmetry, not a candidate.
