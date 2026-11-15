@@ -55,7 +55,7 @@ decision on U.
 Invariant stage 11: 20 conditions on a 9-dim quotient (count: overdetermined by 11). `trace_inv.py` follows the
 1-parameter family (gauge B0 = e_z, |X_2| = 1, parameter p = u0_y) and computes the exact affine least-squares
 stage-11 obstruction r11 (levels <= 8 fixed, 9..11 free). Calibration: at symmetric invariant jets (seeds 2, 3)
-r11 = 4e-16, 3e-15 (they extend). On the non-symmetric family r11 = 1e-4 .. 3e-4 in the rank-two interior; in one
+r11 = 4e-16, 3e-15 (they extend). On the non-symmetric family r11 = 1.6e-5 .. 3e-4 while |dF x dG| >= .10 (gauge |B0| = |X_2| = 1); in one
 direction the family runs into strain -> 0 with blow-up (Lemma 2's singular regime), in the other r11 falls only as the
 family turns into the rank-one stratum (|dF x dG| .16 -> .024, r11 ~ |dF x dG|^3.4, coefficients blow up), where X7's
 exact magnetically symmetric solutions live. Seed 4 sits on the rank-one stratum (r11 ~ r10 ~ 1e-12, uninformative).
