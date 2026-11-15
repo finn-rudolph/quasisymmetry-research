@@ -1,0 +1,9 @@
+{
+  "command": [
+    "Singular",
+    "-q",
+    "/proc/self/fd/3"
+  ],
+  "returncode": 124,
+  "seconds": 180.04581356048584
+}

@@ -5,3 +5,7 @@
 {"symbol_level": 5, "denominators": ["1", "12", "2", "24", "3", "4", "5*a", "6", "8", "a"]}
 {"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 2344, "seconds": 0.3095998764038086}
 {"symbol_level": 6, "denominators": ["1", "10", "12", "120", "2", "24", "3", "3*a", "30", "4", "40", "5", "5*a", "6", "60", "8"]}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 39223, "seconds": 2.0660018920898438}
+{"symbol_level": 7, "denominators": ["1", "10", "12", "120", "2", "20", "24", "3", "30", "4", "40", "5", "6", "60", "7*a", "8", "a"]}
+{"level": 7, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 6, "max_degree": 0, "terms": 0, "Xterms": 726871, "seconds": 55.20698571205139}
+Explicit term cap reached; not an emptiness result.

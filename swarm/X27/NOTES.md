@@ -1,6 +1,22 @@
 # X27 working memory
 
-Status: ACTIVE, 2026-11-15. Read protocol, SEARCH_INSTRUCTIONS, mission,
+Status: ACTIVE, final bounded Q solve only, 2026-11-15.
+
+LATEST (supersedes historical running/pending entries below):
+- All helper tasks and all earlier runs ended. Exact-Q fixed2 stage11
+  export completed (33eq/8variables plus inverse,51302terms).
+- Only active process: direct-Q Singular/slimgb, timeout180s, log
+  `runs/inv_loc_Q_solve.txt`; must close before writing result.md.
+- Main proved results, interval certificate, two-prime restricted unit
+  ideals, all-a generic growth limit, and umbilic stage9 model are in
+  theorem.md. Reproduction commands are in reproduce.md.
+- General vacuum invariant stage11 and MHS stage12 remain undecided.
+  Bare nested tori do not justify the Morse witness-flux assumption.
+  Zero strain propagation is open; dG-zero remains additionally open
+  when that transverse flux Hessian is degenerate.
+- No candidate field or global nonexistence theorem has been found.
+
+Historical rounds follow. Read protocol, SEARCH_INSTRUCTIONS, mission,
 M18/M19 results and scripts, background, referee entries M16/M18/M19/X15/X24,
 M21 strain and X15 tail results. No conclusion about stage 11 yet.
 
@@ -112,3 +128,23 @@ Second-prime result completed: msolve returns `[1]` also at p32009
 does not imply characteristic-zero emptiness. CURRENT RUN: all-a
 generic export through8 at32003, term cap500000, timeout300s;
 runs/inv_all_p32003.txt. Then h=0 all-a branch through9 under same cap.
+
+All-a generic trial stopped cleanly at the explicit term cap after L7:
+726871 expanded coefficient terms (L6 had39223), zero residual equations
+after six substitutions at L7. This is expression growth, NOT emptiness.
+No all-a stage8/10/11 variety obtained. Current run: h=0 umbilic all-a
+trial targeting9 at32003, a*s*W!=0,k1, cap500000, timeout300s;
+runs/inv_umb_all_p32003.txt. Remaining general h=0 component is not
+covered by a conclusion on h!=0.
+
+Umbilic all-a trial completed through9 (F32003):22 residual equations,
+19 active variables, degree<=18,127847 equation terms, plus three inverse
+relations. Full coefficients/equations saved in split <2MB files
+inv_umb_all_p32003_L9*.json. No Groebner decision; no stage10/11 extension
+computed on this component. Generic full-parameter high-stage algebra
+is beyond the chosen expansion cap; this is a computational limitation.
+
+CURRENT final follow-up: exact-Q fixed2 W-localized stage11 export,
+timeout240s, runs/inv_loc_Q.txt, then bounded direct-Q Singular solve
+if export completes. msolve -g reports only a first-prime basis even
+for rational input, so it must NOT be used to label a Q exclusion.

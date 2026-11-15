@@ -1,0 +1,14 @@
+{"symbol_level": 3, "denominators": ["1", "2", "3*a", "4", "a"]}
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 31, "seconds": 0.049182891845703125}
+{"symbol_level": 4, "denominators": ["1", "12", "2", "3", "3*a", "4", "6"]}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 129, "seconds": 0.0520784854888916}
+{"symbol_level": 5, "denominators": ["1", "12", "2", "24", "3", "4", "5*a", "6", "8", "a"]}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 920, "seconds": 0.23139309883117676}
+{"symbol_level": 6, "denominators": ["1", "10", "12", "120", "2", "24", "3", "3*a", "30", "4", "40", "5", "5*a", "6", "60", "8"]}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 7272, "seconds": 0.5972809791564941}
+{"symbol_level": 7, "denominators": ["1", "10", "12", "120", "2", "20", "24", "3", "30", "4", "40", "5", "6", "60", "7*a", "8", "a"]}
+{"level": 7, "compatibility_only": false, "equations": 2, "active": 13, "substitutions": 4, "max_degree": 8, "terms": 643, "Xterms": 66367, "seconds": 5.562348127365112}
+{"symbol_level": 8, "denominators": ["1", "10", "12", "120", "14", "140", "2", "20", "210", "24", "280", "3", "30", "4", "40", "420", "5", "6", "60", "7", "7*a", "70", "8", "84", "840", "a"]}
+{"level": 8, "compatibility_only": false, "equations": 5, "active": 18, "substitutions": 3, "max_degree": 16, "terms": 8647, "Xterms": 332403, "seconds": 33.361653089523315}
+{"symbol_level": 9, "denominators": ["1", "10", "112", "12", "14", "15", "16", "2", "20", "21", "24", "28", "280", "3", "3*a", "336", "35", "4", "42", "5", "56", "6", "60", "7", "70", "8", "84", "9*a", "a"]}
+{"level": 9, "compatibility_only": true, "equations": 22, "active": 19, "substitutions": 5, "max_degree": 18, "terms": 127847, "Xterms": 35, "seconds": 80.353830575943}

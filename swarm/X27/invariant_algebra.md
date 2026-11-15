@@ -257,3 +257,41 @@ The certificate records the normalized chart, its explicit algorithm,
 the exact arithmetic, the active coordinates, and all raw residual
 identities.  The two independent finite-prime evaluations in Section 6
 are supplementary checks using a separate equation assembly.
+
+## 8. Provenance, bounded computations, and unresolved strata
+
+The exact equation assembly is inherited read-only from
+`swarm/X12/rational.py` (factorial harmonic completion), and the
+constant/Laurent pivot mechanism from `swarm/X13/model.py`.  The X27
+code supplies invariant row/column masks, the independently derived
+normal form (1), the symbolic all-a top blocks, the explicit chart
+localizations, and checks against M16's different convolution assembly.
+All generated files and logs remain in X27.
+
+The bounded generic all-a run `runs/inv_all_p32003.txt` reached stage
+seven with no remaining consistency equations after six substitutions
+at that stage.  Its reconstruction formulas already contained 726871
+monomial terms, exceeding the declared 500000-term cap; it stopped before
+stage eight.  This is a computation over F_32003 and a complexity result,
+not a stage-eight or stage-eleven existence/nonexistence conclusion.
+The exact-Q statement proved above is deliberately limited to stage six.
+
+An additional `--umbilic` chart is implemented with h=0,k=1, free
+a,s,omega, and localization a*s*W!=0.  It contains no h variable or
+h-inverse.  It covers a separate component that the generic chart omits.
+Any results of its run must be read from the corresponding root-lane
+logs; its implementation alone proves no extension statement.
+
+The fixed rational two-jet runs are genuine *slices*.  No finite-field
+unit ideal in one or several slices proves emptiness over Q, and no
+fixed-a or fixed-two-jet calculation covers all possible low data.
+Inverse-variable constraints are part of every exported ideal and may
+not be discarded.  In particular stage ten's full invariant variety,
+stage eleven on all real components, and the realization of finite jets
+by analytic fields remain outside these reductions' conclusions.
+
+An untested possible compression is Y=y/a, treating the physical metric
+as diag(1,a^2,1), so that u0=(0,1,1) and A=a^2>0 replaces sign-redundant
+a powers.  This would require a separate metric-aware equation assembly;
+it is only an implementation idea, not a mathematical result or a run
+performed in this lane.

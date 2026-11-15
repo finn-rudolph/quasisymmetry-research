@@ -148,3 +148,46 @@ stage-six solution with gradF=(-2,0,0), gradG=(0,4,4), and H12=-1.
 All original rows vanish exactly. It is a finite jet, not a field or
 a stage-twelve solution. This additional stratum must be retained in
 any claimed exhaustive pressure elimination.
+
+There is a useful geometric limit on this extra stratum. Under the
+smooth nonvanishing-witness closed-axis assumptions of Lemma A in
+`degenerate_geometry.md`, grad(p+F/2)=F0 curvature is nonzero on
+the axis. At a stellarator line crossing it is parallel to the line,
+and stays nonzero on a sufficiently small interval by continuity.
+Thus beta=0 cannot occupy that whole near-axis interval in this
+setting. This follows without the Morse-flux assumption. It does
+not exclude isolated beta=0 points elsewhere or eliminate their
+finite-jet components from an exhaustive algebraic classification.
+
+## 5. Exact elimination models and limits
+
+For the fixed vacuum second jet a=h=k=r=t=1 and W!=0,
+`inv_model.py` gives a stage-eleven model consisting of 33 residual
+polynomials in eight active variables, plus W*ivW-1. All symbol
+solves and subsequent substitutions are exact, and all substituted
+pivots are nonzero constants or explicitly localized monomials.
+Thus no component of this selected slice is lost. This does not
+cover arbitrary second jets.
+
+At p=32003 and p=32009, msolve with exact sparse linear algebra
+returns the unit leading ideal `[1]` (84 and91 seconds respectively).
+**Evidence: CLAIM, exact computations over the two finite fields.**
+The selected slice has no point over their algebraic closures.
+A modular unit ideal alone is not a characteristic-zero certificate;
+no conclusion over Q or R is inferred from this agreement.
+
+The same fixed-slice stage-eleven model was exported over Q, with
+51302 terms in the residual polynomials. Its bounded direct-Q
+Singular computation is recorded in `runs/inv_loc_Q_solve.txt`;
+the final status is listed in `result.md`.
+
+The all-a generic computation on a*h*s*W!=0,k=1 stopped at its
+explicit expansion cap after stage seven (726871 reconstruction
+terms). The separate h=0 chart, with a*s*W!=0,k=1, reached a
+stage-nine compatibility model: 22 residual equations in19 active
+variables, degree at most18,127847 terms, plus three inverse
+relations. These models have not been solved at the requested
+higher stages. In particular h=0 is a separate unresolved component,
+and complex a^2+1=0 transfer degeneracies have no real points but
+must be tracked in complex elimination. Expression growth and
+solver timeouts are not evidence of nonexistence.
