@@ -1,0 +1,1 @@
+LAURENT OPERATOR ARB INCLUSION PASS {'K': 34, 'rows': 105, 'directions': 3, 'digits': 100, 'reference_digits': 180, 'seconds': 50.32339581300039}

@@ -82,3 +82,6 @@ Exact implementation checks passed at both primes65537 and786433:
 arbitrary background changes above degree28 and verifies finite affinity;
 `check_inflection_jacobian.py` compares every full entry at planarK34/75
 and nonplanarK43. Logs are in `runs/` under the corresponding names.
+`probe_inflection_operator_arb.py` also passed all105 value enclosures and
+three dense derivative-direction enclosures at planarK34: reconstructed
+100-digit Arb Jacobian versus independent180-digit direct Decimal AD.
