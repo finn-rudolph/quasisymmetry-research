@@ -148,3 +148,26 @@ the level surfaces of chi are totally umbilic, i.e. pieces of spheres or planes,
 4..7 are functions of the 3-jet on the generic stage-9 component, reproduced in `e2_tangent.py`) the family of 3-jets
 has dimension 14 (9 modulo the gauge group), and stage 10 is the statement that the base-point translations are
 tangent to it: 14 conditions.
+
+## Corollary E (the 28 stage-10 conditions split as 14 + 14, explicitly)
+
+Normal form, 3-jet in U with S_u(0) != 0 and Q != 0 (non-umbilic).  Put
+    A_14 := P_6(x,y)  +  < zeta^6, conj >  +  < z l^5,  z w^5,  z conj(w)^5,  Q z conj(w) w^4 + i kappa z^2 w^4,  conj >   in P_6
+(dimension 7 + 2 + 5 = 14; l = H13 x + H23 y, w = x + i y, zeta = i x + c y - i a z).  Then on the stage-9 jets over this
+3-jet:
+(i) the value Phi_6 in P_6 is affine in the level-9 kernel K_9 and the level-8 junk J_8 (with its level-9 response), and
+    these directions move Phi_6 exactly through A_14: K_9/J_9 isomorphically onto P_6(x,y) + <zeta^6, conj> (M18 Lemma 2)
+    and J_8 isomorphically onto the last five generators modulo the first nine (C2 at n = 8);
+(ii) hence the class [Phi_6] in P_6 / A_14 (14-dimensional) is constant along K_9 and J_8: it is a function of the levels
+    <= 7 and the non-junk part of level 8, i.e. (generic component, M16) of the 3-jet in the 14-dimensional family V_9;
+(iii) stage 10 holds iff [Phi_6] = 0, and then the level-9 kernel modulo J_9 and the level-8 junk are uniquely determined.
+Equivalently the 14 conditions on the low jet are D(d) Phi_6 = 0 for the sixth-order operators D annihilating A_14:
+D = xi_z R with R in (xi.u0, |xi|^2)_5 (Lemma B) and, writing D = sum_k D_k(xi_x, xi_y) xi_z^k:
+D_1(H13, H23) = 0, D_1(1, +-i) = 0, and Q (d D_1)(1, i)[conj. direction] + 2 i kappa D_2(1, i) = 0 with its conjugate
+(the pairing of D with the last five generators).  The same holds at every level: the conditions of stage L = n + 2
+on the low jet are P_{n-2} / A, dim A = n + 6, i.e. C(n,2) - n - 6 = 3, 8, 14, 21 for L = 8, 9, 10, 11.
+Proof: (i) is Lemma B's source (M18 Lemma 2) and Proposition C2; (ii), (iii) follow since stage 10 is affine in the
+levels 8, 9, 10 for fixed lower levels and the level-10 unknowns do not enter Phi_6 (M18 Lemma 1).  QED.
+Check (exact mod p = 67108837, random normal-form 3-jets, `split_check.py`, n = 6, 8, 9): the span of the linearised
+level-(n+2) condition values over all kernel vectors of the (n, n+1) block equals the explicit space A (dimensions
+12, 14, 15), which confirms all five rows of the table of C2 at these points, including the J4 row.

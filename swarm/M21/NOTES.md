@@ -1,9 +1,9 @@
 # M21 NOTES (vacuum stage 10 on U: structure / identity among the 28 conditions)
 
-Status (15 Nov, R3): theorem.md has Lemma A, A' (strain form, linear in S), Lemma B (non-absorbed conditions), Lemma C1
-(ridge junk killed at second generation iff W != 0, all n >= 5, proved), Prop. C2 (all five junk: pivots W0, strain quadric,
-umbilic, K_F; exact mod p n = 6,7,8, CLAIM), Cor. D (finite type). Stage 10 on U not decided. Next: isotropic junk in
-closed form; the umbilic stratum.
+Status (15 Nov, R5): theorem.md has Lemma A, A' (strain form, linear in S), Lemma B (non-absorbed conditions), Lemma C1
+(ridge), Prop. C2 (second generation in closed form for all five junk directions; injective iff a Q kappa W0 != 0),
+Cor. D (finite type), Cor. E (28 = 14 + 14 with the explicit space A_14). Stage 10 on U (S(0) != 0) not decided: blocked
+by the nonlinear core. result.md is current.
 
 ## Results so far
 - **Lemma A (strain form; proof below, numerical check e1_check.py at X3's certified stage-9 centre: |Phi_6 - Xi_6| = 9e-12
@@ -81,6 +81,14 @@ closed form; the umbilic stratum.
 - iso_sym.py: symbolic-n computation of the second-generation images of the isotropic junk (J1 = stream w^n,
   J4 = A-part w^n + correction); first version (sympy solve with all parameters symbolic) too slow; J1 rerun alone.
 
+- Isotropic junk in closed form: iso_sym.py (symbolic n, J1): T2(J1) = -8 n(n-1)(n-2) Q kappa z w^(n-3); iso_check.py
+  (exact mod p, n = 6, 8, 9; the comparison must be made modulo the absorbed part, the solved response contains B-part
+  components).  iso4_fit.py: T2(J4) = alpha z w^(n-3) + 4 a n(n-1)(n-2)(n-3) Q [Q z wb w^(n-4) + i kappa z^2 w^(n-4)],
+  found by exact fitting and confirmed at n = 6..10.  So T2 is injective on the junk iff a Q kappa W0 != 0 (no strain
+  condition; the strain quadric belongs to the first generation).
+- split_check.py: the span of the linearised condition values on K_{n+1} + J_n equals the explicit space A
+  (n = 6, 8, 9: dims 12, 14, 15): the 28 stage-10 conditions = A_14 (absorbed by K_9 and J_8) + 14 conditions on the low jet.
+
 ## Plan
-1. Isotropic junk (J1, J2, A-part) in closed form for all n (plane waves, sympy).
+1. (done) Isotropic junk in closed form.  Remaining idea not carried out: Lyapunov-Schmidt at X7's W = 0 germs.
 2. What happens on the degeneracy hypersurface (third generation); exact reduced model of stage 10.
