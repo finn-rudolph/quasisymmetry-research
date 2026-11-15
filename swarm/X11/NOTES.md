@@ -1,6 +1,6 @@
 # X11 notes
 
-Status: active (2026-11-15, 04:49 ET). No stage11 zero or stationary
+Status: active (2026-11-15, 04:53 ET). No stage11 zero or stationary
 inactive-guard positive minimum. B/E/near-seed paths approach chosen guards.
 C (6.35e-6) and M2 (1.10e-8) have unresolved numerical derivative limits.
 D guard sensitivity escapes its first magnetic ratio guard; Phi improves
@@ -13,9 +13,11 @@ The chosen rank guard is approached, with explicit rejected lower-E trials.
 Fixed-E face_x5 job56884 ENDED14 steps at7.97280331e-10,E=.004,
 K4.02675,c2.07e-12. MP+face audit9282 ENDED: combined error1.98e-49,
 FLOAT projection7.97287203e-10 (8.6e-6 relative change), not a stage11zero.
-ONLY active heavy job19042 is face_x5_fd: adaptive FD of the constrained
-Hessian,12 retractions, column scaling. After it closes, continue face
-descent if useful; PD face Hessian does not establish a full-space minimum.
+FD job19042 ENDED: weak HVP errors1.58/8.42, strong.253%/.359% but
+one strong perturbation infeasible; weak directional gradient agrees.
+ONLY active heavy job75328 is face_x5_2: E=.004, tr.015 cap.06,
+12 corrections/four stiff modes/six rounds, hold-signs,1200s soft/1800s hard.
+Measured descent remains promising; no PD face or full-space minimum claim.
 All earlier jobs ended. Keep polling and sync<=10min.
 
 Next: test fixed-E X5 descent (do not infer a minimum from PD Hessian alone),
@@ -1082,3 +1084,12 @@ this is NOT a stage11 root certificate. Value descent is stable enough to
 continue. Before continuation, run exact-E constrained FD audit with
 adaptive steps, since the endpoint now has PD AD Hessian and Newtonnorm
 .01168. This is only a face Hessian, not the full eight-dimensional one.
+
+04:53 ET: FD job19042 CLOSED. Weak HVP relativeerrors1.579/8.415 at
+h=.002/.0005; gradient-difference scalar curvatures agree6.5%/1.2%,
+but energy curvature at smaller h is2.61x AD. Weak directional gradient
+agrees1.07%/.104%, supporting nonstationarity. Strong adaptive HVP
+errors.253%/.359%; smaller strong perturbation has c1.357e-10, outside
+search acceptance. No PD-Hessian certificate. Start face_x5_2 from the
+original face checkpoint, tr.015 cap.06, same constraints/guards and
+polishing,1200s soft/1800s hard. Actual feasible descent remains promising.

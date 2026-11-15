@@ -1,0 +1,2 @@
+COLUMN_EQUILIBRATION enabled; internal row scaling False ; original residual norms and physical guards unchanged
+face_x5_2 0: f=7.972810546e-10 c=1.84e-12 E=0.004 G=0.48956 K4=0.02675 C/u=0.2159 es/u4=0.10129 growth=3.93/9.24 s46rel=1.458e-09 min_guard=rank_cross:1.33 t=5.4

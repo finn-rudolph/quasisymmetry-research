@@ -31,6 +31,17 @@ MALLOC_ARENA_MAX=2 SW_TIMEOUT=1800 swarm/sw run X11 swarm/X11/high_precision.py 
 The final projected stage-11 norm still uses a FLOAT fiber basis. This command
 is not a 40-digit stage-11 root verifier or an interval certificate.
 
+For the X5 level-set checkpoint, add `--E-face .004` and use
+`runs/face_x5_coefficients.txt` as input. That option independently evaluates
+the extra signed beta0*beta_p equation and preserves it during MP refinement;
+the JSON records both chart-only and combined constraint norms. The audited
+combined error reaches1.98e-49 while the FLOAT projected value is7.972872e-10.
+
+The constrained Hessian control uses `unit_chart.py` with that same input,
+`--unit-input --equilibrate --E-face .004 --check --fd --fd-adaptive
+--retract-iterations 12 --tol 3e-12`. These are derivatives on the seven-
+dimensional level set, not the unrestricted eight-dimensional search.
+
 The C cleanup failure can be reproduced with:
 
 ```sh

@@ -295,3 +295,11 @@ the projected value by8.6e-6 relative, low coefficients by9.29e-8 and
 the full vector by1.92e-6. The unprojected stage11 norm becomes4.25e-4;
 the high representative has not been reoptimized in MP. A constrained
 Hessian control and further descent remain pending.
+
+The face-Hessian control finishes with weak HVP errors1.579/8.415;
+weak scalar gradient-difference curvature agrees6.5%/1.2% but the smaller
+energy-curvature estimate is2.61 times AD. Weak directional gradients agree
+1.07%/.104%. Strong HVP errors are.253%/.359%, though the smaller strong
+perturbation has constraint error1.357e-10, above search acceptance.
+Thus positive definiteness is not certified; measured descent is resumed
+with a smaller initial trust radius. File runs/face_x5_fd.txt.
