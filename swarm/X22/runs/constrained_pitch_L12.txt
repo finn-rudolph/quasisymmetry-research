@@ -1,0 +1,2 @@
+assembled and verified inputs pitch 12 9.62
+{"arithmetic": "exact Q", "case": "pitch", "L": 12, "nunk": 1260, "neq": 1508, "ranks": {"J": 1207, "J_plus_mode_mixed": 1228, "actual_correction_space": 1230, "plus_pure": 1231, "plus_curvature": 1232}, "verified_saved_linear_solves": true, "seconds": 19.547343254089355}

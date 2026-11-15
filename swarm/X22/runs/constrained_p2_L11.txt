@@ -1,0 +1,2 @@
+assembled and verified inputs p2 11 5.22
+{"arithmetic": "exact Q", "case": "p2", "L": 11, "nunk": 1001, "neq": 1166, "ranks": {"J": 951, "J_plus_mode_mixed": 970, "actual_correction_space": 972, "plus_pure": 973, "plus_curvature": 974}, "verified_saved_linear_solves": true, "seconds": 10.702330589294434}

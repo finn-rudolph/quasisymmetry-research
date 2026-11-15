@@ -1,0 +1,12 @@
+1 2 consistent False
+2 3 consistent False
+3 4 consistent False
+4 5 consistent False
+5 6 consistent False
+growing 3 False
+growing 3 False
+growing 3 False
+dilation solve 2 [0, 1]
+lambda,a ['0', '-45349632/110008602385']
+angular plus center 2 [0, 1]
+t,1/rho coefficients ['181398528/50003910175', '45349632/110008602385']

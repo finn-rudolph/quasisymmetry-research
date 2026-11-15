@@ -37,6 +37,30 @@ The geometry subagent is checking a second blow-up/division theorem;
 do not infer full arbitrary-contact rigidity yet. The old union of all
 three mixed images did absorb R, so it was too large for this test.
 
+## Round 2 progress
+
+- P2 L11 has the SAME exact-Q rank chain 951/970/972/973/974.
+  Log/pitch L12 also confirms the next stage:1207/1228/1230/1231/1232.
+- New analytic P2 first continuation along the angular ratio k exists;
+  it requires log(rho). Full formulas and proof:
+  `vacuum_profile_first_order.md`, exact symbolic reproducer
+  `vacuum_profile_first_order.py`. This supplies the first-order pair
+  needed for extending the incidence over the allowed tails.
+- `geometry.md` develops a second projective division argument. A
+  dual-number version of X19's tail proof supplies the persistent
+  rank-drop subfamily. This appears to close log/P2 arbitrary-contact
+  directions, pending independent geometry and all-column audits.
+- Pressure translation L11, exact Q: J1173, mixed rank22, incidence
+  dimension46. Projection of this kernel to the normalized Killing
+  derivative has rank ONE, axial rotation only. Thus the missing
+  dimension is axial screw, not another pressure-tail freedom.
+  `pressure_incidence.py`, `runs/pressure_incidence_translation_L11.json`.
+  The pressure subagent is examining generalized (non-invariant) mode
+  corrections; invariant screw continuation is too restrictive.
+
+All runs above ended. Current run: independent two-prime audits of all
+vacuum Jacobian/Hessian columns and saved maximal minors, starting log L11.
+
 ## Known limits to preserve
 
 Finite jets are not fields. A finite modular rank gives a rational LOWER

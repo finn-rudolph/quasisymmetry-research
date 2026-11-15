@@ -6,6 +6,7 @@ import argparse
 import json
 import sys
 import time
+import hashlib
 from pathlib import Path
 from flint import fmpq, fmpq_mat
 
@@ -26,6 +27,7 @@ def main():
     ap=argparse.ArgumentParser()
     ap.add_argument('--level',type=int,default=11)
     ap.add_argument('--case',choices=['pitch','p2'],default='pitch')
+    ap.add_argument('--audit',action='store_true')
     args=ap.parse_args(); L=args.level; start=time.time()
     record=json.loads(Path(f'swarm/X19/runs/{args.case}_curvature_L{L}.json').read_text())
     t,e1,s2,R=[readmat(record[k]) for k in ['tangent','mode_first_correction','symmetric_second','forcing']]
@@ -85,8 +87,34 @@ def main():
              ranks=dict(zip(['J','J_plus_mode_mixed','actual_correction_space','plus_pure','plus_curvature'],ranks)),
              quotient_rows=[[str(rr[i,j]) for j in range(S.nunk,M.ncols())] for i in rows],
              verified_saved_linear_solves=True,seconds=time.time()-start)
+    if args.audit:
+        import numpy as np
+        from vj import Stage
+        from gaussian_certificate import cert
+        audits=[]
+        for p in [32009,40009]:
+            def mod(M):
+                return np.array([[int(M[i,j].p)%p*pow(int(M[i,j].q)%p,-1,p)%p
+                                  for j in range(M.ncols())] for i in range(M.nrows())],dtype=np.int64)
+            def vec(v):return mod(v)[:,0]
+            Sm=Stage(L,p)
+            xmod=vec(fmpq_mat([[a] for a in x]))
+            zero=np.zeros(S.nunk,dtype=np.int64)
+            linear_mod=Sm.jacobian(zero)
+            assert np.array_equal(mod(A),Sm.jacobian(xmod))
+            assert np.array_equal(mod(De),(Sm.jacobian(vec(e))-linear_mod)%p)
+            assert np.array_equal(mod(Dt),(Sm.jacobian(vec(t))-linear_mod)%p)
+            # The independent series-convolution assembly has integer sums
+            # below 2^53 and matrix products below 2^63 at these sizes/primes.
+            MM=mod(M)
+            certificates=[cert(MM[:,:c],p) for c in cut]
+            assert [q['rank'] for q in certificates]==ranks
+            audits.append(dict(prime=p,all_J_and_two_Hessians_agree=True,certificates=certificates))
+        rec['independent_modular_audits']=audits
+        rec['seconds']=time.time()-start
     Path(f'swarm/X22/runs/constrained_{args.case}_L{L}.json').write_text(json.dumps(rec,indent=2)+'\n')
-    print(json.dumps({k:v for k,v in rec.items() if k!='quotient_rows'}),flush=True)
+    print(json.dumps({k:v for k,v in rec.items() if k not in ['quotient_rows','independent_modular_audits']}
+                     |dict(audit_primes=[q['prime'] for q in rec.get('independent_modular_audits',[])])),flush=True)
 
 
 if __name__=='__main__':main()

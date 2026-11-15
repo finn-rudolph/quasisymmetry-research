@@ -1,0 +1,6 @@
+div 0
+radial 0
+theta 0
+phi 0
+harmonic contraction 0
+EXACT SYMBOLIC FIRST-ORDER P2 CONTINUATION PASSED
