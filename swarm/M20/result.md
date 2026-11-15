@@ -19,7 +19,7 @@ U = {G != 0, dF ^ dG != 0}. "Symmetric" = u Killing.
 | Lemma 4 | First hidden condition in closed form: modulo Codazzi, d_chi tau_1 is algebraic and linear in the strain: (2/3) F^(-1/4) <d_chi gamma, Hess_gamma F^(-3/4)> + div_gamma(F^(-3/2) A) = 0. | exact symbolic identity (`strain_sys.py`, `verify_L1.py`) |
 | Lemma 5 | M16's dimensions (28 at stage 4, increments L + 5 - C(L-2,2)) from the flow form and from the slice form. | counting by hand; float64 ranks confirm kernel = dim Z_L + L at stages 3-7 on the seed and 4-6 at X3's jet |
 | Lemma 6 | The first-order deformations of a solution of the flow form at FIXED F(psi,t) are exactly V(B) = {div v = 0, (sym grad v)B = 0}. Rigidity on U <=> F(psi,t) determines the solution up to rigid motions and a discrete choice. | hand proof (short) |
-| Lemma 7 | First and second variation of E = 2 kappa - N^-1 Lap N along geodesics of conformal structures; the second tower equation is a linear elliptic equation for the strain energy \|d_chi gamma\|^2/2 on each level set. | (a) exact symbolic (`check_hessian.py`); (b) by substitution |
+| Lemma 7 | First and second variation of E = 2 kappa - N^-1 Lap N along geodesics of conformal structures; the second tower equation is a linear elliptic equation for the strain energy \|d_chi gamma\|^2/2 on each level set; Weitzenboeck identity and "square form". | (a) and Weitzenboeck: exact symbolic, generic data (`check_hessian.py`); square form: exact on explicit data (`check_weitz.py`) and by algebra; (b) by substitution |
 
 ## 2. Answers to the brief
 
@@ -67,8 +67,10 @@ No sign argument was found. For the record, the sources of real positivity in th
   turn them into a contradiction: the "potential" 2 N kappa is neither convex nor concave along these geodesics
   (its second variation is in Lemma 7 (a)).
 - **Bochner / Weitzenboeck on a level set.** With the second variation of Lemma 7 and the Weitzenboeck identity
-  Lap log\|h\| = 2 kappa + div(h div h / sigma^2), the second tower equation becomes "a square = an expression in the
-  background, div h and a_c". The square is non-negative on every real solution, but the other side is not controlled.
+  Lap log\|h\| = 2 kappa + div(h div h / sigma^2) (both machine-checked), the second tower equation becomes
+  (N^2/2s) \|grad(s/N) - 2 h A\|^2 = (an expression in the background, the Codazzi defect A and a_c), s = \|h\|^2/2.
+  The square is non-negative on every real solution, so the right-hand side is a necessary sign condition (for instance
+  4 Lap_gamma log N + c <= 0 in the sub-case A = 0, a_c = 0), but it is not contradicted by anything else I could derive.
 - **Fixed-F moduli (Lemma 6).** "The jets of G(psi,F) determine the jets of (p, n)" is equivalent to rigidity; as a
   criterion on the 9-dimensional family of M21 it is the statement that V(B) is spanned by Killing fields, i.e. the same
   core.

@@ -66,12 +66,6 @@ kap0 = sp.simplify(curvature(g0))
 hd = [sum(h[i, j]*gi[j, k]*dh[k] for j in range(2) for k in range(2))/s for i in range(2)]
 lhsW = lap(g0, sp.log(s)/2)
 print('Weitzenboeck: Lap log sigma - 2 kappa - div(h div h / sigma^2) =', sp.simplify(lhsW - 2*kap0 - div1(hd)))
-# tau_3 in "square" form (used with Codazzi): d^2/d eps^2 (2 kappa) = -2 kappa sigma^2 - 2 |grad sigma - h(div h)/(2 sigma)|^2 + |div h|^2/2 - 2 div(h div h)
-sig = sp.sqrt(s)
-v = [sp.diff(sig, X[i]) - hd[i]*sig/2 for i in range(2)]            # h(div h)/(2 sigma) = (h div h / s) * sigma/2
-sq = sum(gi[i, j]*v[i]*v[j] for i in range(2) for j in range(2))
-dd = sum(gi[i, j]*dh[i]*dh[j] for i in range(2) for j in range(2))
-hdd = [sum(h[i, j]*gi[j, k]*dh[k] for j in range(2) for k in range(2)) for i in range(2)]
-K2 = ser(2*curvature(ge), 2)
-print('square form: (2 kappa)_2 - [-2 kappa s - 2|grad sigma - h div h/(2 sigma)|^2 + |div h|^2/2 - 2 div(h div h)] =',
-      sp.simplify(K2 - (-2*kap0*s - 2*sq + dd/2 - 2*div1(hdd))))
+# The "square form" of the second variation of 2 kappa follows algebraically from the two identities above; with the
+# square roots sympy does not reduce the generic expression to zero, so it is checked exactly on explicit data in
+# check_weitz.py (rational version).

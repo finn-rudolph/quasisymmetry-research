@@ -228,3 +228,23 @@ surface, N > 0 a function, h a trace-free symmetric tensor, s := |h|^2/2, and ga
   d_chi^2 E = 0:   s c - N^-1 div(N grad s) - (1/s) h(grad s, div h) + |grad s|^2/(2s) + div div a_c + N^-1 div(a_c grad N) = 0,
 the second being a linear elliptic equation of second order for the strain energy density s = |d_chi gamma|^2/2 on
 each level set, with coefficients depending on the direction of the strain and a source built from a_c.
+(c) For a trace-free symmetric h with sigma^2 = s (machine: the first identity symbolically for generic data,
+`check_hessian.py`; the second exactly on explicit polynomial data, `check_weitz.py`, and by algebra from (a) and the first):
+  Lap log sigma = 2 kappa + div(h(div h)/sigma^2)                                         (Weitzenboeck),
+  d^2/d eps^2 (2 kappa_{gamma_eps}) = -2 kappa s - |grad s - h(div h)|^2/(2s) + |div h|^2/2 - 2 div(h(div h)).
+Proof of (b). gamma(chi + eps) = gamma + eps h + (eps^2/2)(a_c + s gamma) + O(eps^3); the s gamma part is the geodesic term of
+(a), the a_c part enters through the first variation. a_c: d_chi h = 2N d_chi k and Lemma 3 (a), with
+2N (2 L_beta (h/2N))^o = (2 L_beta h)^o - 2 beta(log N) h and 2N . N|k|^2 = s.  QED
+
+Remarks on real positivity (hand-derived from the lemmas above; none of them yields a contradiction, see result.md Sec. 4).
+1. Gauss and tau_1 together: |K^o|^2 = -(2/3) N^(1/2) d_t^2(N^(3/2)) - Lap_{N gamma} N >= 0 (N gamma is the unimodular metric;
+   d_t the comoving field B - F u). This is the refined Kato inequality for the harmonic function chi.
+2. The strain is trace-free for gamma, and the null directions of the orbit-space cometric gamma^-1 + N^2 d_t (x) d_t are the
+   characteristics of the symmetric deformations; since tr_gamma(gamma + N^2 (d_t)^flat (x) (d_t)^flat) = 2 + p > 0, a
+   non-zero real strain is never conformal for the orbit-space metric (this is the real positivity of M18's quadric).
+3. d_chi h = a_c + s gamma: for each (psi, t) the curve chi -> gamma(chi) in the hyperbolic plane of unimodular metrics has
+   covariant acceleration a_c. If the orbits of u are closed (period T in chi), integrating over an orbit gives
+   int a_c dchi = - int s gamma dchi (negative definite unless h = 0 on the orbit), and
+   int [E(gamma) + (1/2) tr E(gamma) gamma] dchi = 0 with E(gamma) the stationarity defect of Lemma 3.
+4. Strain energy: (d_chi - 2 beta)|k|^2 = 4 div(beta) |k|^2 + 2 <k, E^o(gamma)>, i.e. |d_chi gamma|^2 is transported along
+   u* = 2B/F - u up to a source that vanishes on symmetric backgrounds.
