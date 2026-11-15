@@ -1,0 +1,8 @@
+z=1/4 equations order2: [5, 0]
+z=0 rank 3 4
+z=0 left [1, -1, 1, 1] compatibility 20709/128
+z=-1/2 rank 4 5
+z=-1/2 left [1, -1, 1, 1, 0] compatibility -298855/1536
+Rabin z^(107^8) residue z gcd 1
+Rabin h ascending [48, 37, 65, 71, 51, 11, 71, 77]
+Rabin inverse h ascending [36, 39, 40, 36, 11, 47, 52, 53]

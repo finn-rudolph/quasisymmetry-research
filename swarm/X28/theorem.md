@@ -75,6 +75,12 @@ In particular rho=A cos(n theta),zeta=Z sin(n theta) gives the coefficient
 
 Proof: `vacuum_reduction.md` Sections6 and8, independently audited in `audit_reduction.md` Section8 and checked symbolically in `vacuum_near_circle.py`. The weighted torsion integral has vanishing first variation for every closed perturbation, so arbitrary second-order axis corrections do not change its quadratic coefficient. This is the first-order transform, **not** M10's fourth-order obstruction. Its sign is indefinite. It rigorously explains why the circular vacuum limit is singular for the nonresonant hierarchy.
 
+## Theorem D: exact exclusion on a regular nearly-circular slice (proved)
+
+In the stellarator-symmetric n=2 problem about a unit circular axis, take eta=-1, nu=1/4, P=p_psi(0)=1/8 and sigma0=0. Normalize the nonzero first curvature variation as cos(2phi), and write the first torsion variation as z cos(2phi). The necessary base and first-variation P5 conditions reduce to an explicit degree-eight polynomial F(z), with four real roots; every lower coefficient is rational in z. No one of these branches can extend to second order in the deformation amplitude, even allowing arbitrary second-order axis corrections and otherwise free higher scalar profiles.
+
+Proof: `circular_theorem.md`. It supplies exact branch formulas, all exceptional-denominator exclusions, and an augmented three-minor of the second-order affine compatibility system that is nonzero in Q[z]/F. Irreducibility and nonvanishing have explicit finite-field certificates at prime107; this proves nonvanishing at every conjugate root, including all four real ones. `audit_circular_certificate.py` independently verifies all17 signed base/first-mode coefficients over Q, all18 matrix entries, both relevant minors, denominator guards, irreducibility, and the exact real-root count. This is an exact algebraic exclusion on the stated slice, not numerical residual evidence. The general three-parameter zero classification remains open.
+
 ## Exact validation and present limits
 
 Exact symbolic controls verify every retained equation of P4 separately: a nonclosed helical vacuum control (`vacuum_constant_control.py`) and a closed circular pressure control (`pressure_control.py`). Both have Euclidean symmetry and are finite formal controls only. Additional exact checks of the terminal variation n2..8 and pressure sources are in `audit_kernel.py` and `pressure_checks.py`; outputs are in `runs/`.

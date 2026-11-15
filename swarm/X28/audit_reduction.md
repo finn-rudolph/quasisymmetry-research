@@ -358,3 +358,95 @@ nu is `-2pi[1+sigma0^2+(eta R)^4]`, which is nonzero. Smooth ODE dependence
 on a compact period then gives the unique small periodic first-order
 branch. This is solely a first-order near-axis result, not an assertion
 of second-, third-, or fourth-order quasisymmetry.
+
+## 9. Code audit of the nearly circular polynomial tool
+
+`circular_reduced.py` was inspected independently without importing or
+running its potentially heavy symbolic elimination. The formula and
+bookkeeping audit found no error. This is a code/algebra audit, not a
+claim that the program has classified every zero of the obstruction.
+
+The tool fixes g=1, a circular zeroth-order axis with kappa0=1, sigma0=0,
+and toroidal mode n=2. Its epsilon profiles are
+
+```
+kappa=1+epsilon cos(n phi)+epsilon^2 k2 cos(2n phi),
+tau=epsilon z cos(n phi)+epsilon^2 t2 cos(2n phi),
+sigma=epsilon s1 sin(n phi)+epsilon^2 s2 sin(2n phi),
+I2=nu(1+eta^4)/(2eta^2).
+```
+
+The displayed s1 and s2 were independently checked by expanding H2.
+At first order its cos(n phi) coefficient fixes
+
+```
+s1=[2nu(eta^4-1)-2eta^2 z]/n.
+```
+
+At epsilon squared its cos(2n phi) coefficient fixes
+
+```
+s2=[nu(3-7eta^4+s1^2)/2+2eta^2 z
+      +2nu(eta^4-1)k2-2eta^2 t2]/(2n).
+```
+
+These are exactly the code formulas. In general a zero Fourier
+coefficient remains at epsilon squared:
+
+```
+nu(s1^2+7eta^4-3)/2-2eta^2 z.
+```
+
+It is not enforced by the tool's sigma ansatz. This omission is harmless
+for the requested epsilon-squared mode-2n obstruction, for the following
+precise reason: the linearization at the axisymmetric base preserves
+toroidal Fourier mode. Any epsilon-squared zero-mode correction therefore
+changes only epsilon-squared mode0. Multiplying it by an epsilon-order
+nonzero mode first contributes at epsilon cubed. The same applies to
+omitted zero-mode changes of scalar profiles, axis speed, eta, and the
+axis's mean curvature. It would be incorrect to describe the tool's
+uncompleted coefficient family as a full second-order solution.
+
+The implementation checks were:
+
+- Keys `(u degree,v degree,Fourier multiplier,epsilon degree)` encode
+  exact Fourier Laurent coefficients and homogeneous binary forms.
+  `deriv(...,2)` uses `i*n*Fourier multiplier`, with the correct sign.
+  The sine and cosine coefficients are exact rational complex numbers.
+- Epsilon truncation is an ideal truncation. Radial products above degree5
+  can safely be discarded for this computation: every required terminal
+  K_N has N<=5, the determinant is projected to degree<=3, and no later
+  operation differentiates a discarded high-degree product down into a
+  retained radial degree. Ttheta preserves radial degree.
+- The finite inverse of kappa is valid because its epsilon-zero term is1.
+  `a=eta/kappa` and `d=kappa/eta` are mutually reciprocal to the retained
+  epsilon order. `divq` performs exact division by u^2+v^2 and rejects a
+  remainder.
+- B1--B4 use the correct cosine binary forms. The binomial inverse-square
+  series through fourth radial degree is complete. S, GS, and IS include
+  every required G2/G4, I2/I4, and iota2 product, with the radial q factors.
+- G2 and G4 are precisely the E5 mean conditions through radial degree2.
+  The beta1/beta2 coefficients agree with P2. The odd-degree primitive
+  beta3 is correct: Ttheta(u^2 v)=u^3-2u v^2 and
+  Ttheta(v^3)=3u v^2. Its source includes both P2 and the iota2 shift.
+- RZ includes q[beta S]_(n-2). RX includes the additional
+  `iota2*q*Ttheta Z2` at n=4. RY uses S rather than vacuum Q, and the
+  factor `d=1/a` is correct.
+- The terminal function is exactly H5. Its final correction uses
+  `f_n=(n+1)*a*c1/[n(n-1)nu]`, identical to H6, and the code checks that
+  the u^(n-2)v coefficient vanishes after this correction.
+
+The uncomputed beta4 and higher profile mean at P5 supply no missing term
+in C5: C5 uses [beta S]_3. A full P5 completion would still have to impose
+E5 at degree4, which on the chosen particular branch can use the next
+free G/I/pressure profile coefficients and the nonzero-nu primitive.
+
+Interpretation limits: eta, nu and P are fixed rational slices supplied
+to the script, not free universal parameters. Scalar coefficients are
+held epsilon-independent while extracting the displayed Fourier sectors.
+The first-order axis perturbation contains only mode n, and the retained
+quadratic correction only mode2n. Additional first-order harmonics or
+resonant homogeneous beta modes require a separate calculation. A
+nonzero mode2n compatibility on this slice is a necessary obstruction
+irrespective of the omitted mean completion; a zero is not a proof of
+existence of a full perturbation family.

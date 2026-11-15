@@ -1,0 +1,12 @@
+base rows (0, 1, 2, 3) determinant -768*(2*z + 1)/125
+F 2007040*z**8 - 14716928*z**7 + 22092288*z**6 - 21671296*z**5 + 24883392*z**4 + 7916760*z**3 + 16486200*z**2 + 43395287*z - 4307472
+Q irreducible True
+exceptional 0 unit ideal True
+exceptional 1/4 unit ideal True
+exceptional -1/2 unit ideal True
+exceptional 1/2 unit ideal True
+certificate prime 107 monic modulus ascending [92, 22, 93, 35, 8, 64, 13, 106, 1]
+quadratic rows [(2, (1, 0, 2, 2)), (3, (0, 2, 2, 2)), (3, (2, 0, 2, 2)), (4, (0, 3, 2, 2)), (4, (1, 2, 2, 2)), (4, (3, 0, 2, 2))]
+nonzero coefficient minor rows (0, 1) value (50, 96, 93, 91, 74, 37, 46, 43)
+nonzero augmented minor rows (0, 1, 2) value (63, 3, 3, 81, 44, 86, 48, 53)
+all base/linear equations exactly zero in certificate field
