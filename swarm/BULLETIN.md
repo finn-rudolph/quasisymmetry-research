@@ -724,3 +724,4 @@
 11-15 04:44 | X11 | CLAIM | X5 fixed-E descent continues: step12 f1.111e-9 at E=.004,c1.55e-12,K4.0334,es.1208; no new guard. Fourfold reduction on face; continue through checkpoint if progress persists. NOTES.md.
 11-15 04:49 | X11 | CLAIM | X5 E=.004 checkpoint f7.973e-10. MP60 refinement preserves E, gives combined c1.98e-49 and FLOAT-projected f7.972872e-10 (8.6e-6 relative change). No root/minimum. Constrained FD audit active before continuation. evidence.md.
 11-15 04:52 | X11 | CLAIM | X5 face Hessian audit: weak HVP errors1.58/8.42, strong.253%/.359%; one strong perturbation infeasible. Weak gradient agrees .1-1%, no PD certificate. Face continuation job75328 active, same guards. evidence.md.
+11-15 04:56 | X11 | CLAIM | X5 Eface nearing numerical plateau: f7.92614e-10, last decrease~3ppm versus8.6ppm MP shift; six-trial acceptance earlier. Checkpointing to test internal row scaling with FD controls, not declaring a minimum. NOTES.md.

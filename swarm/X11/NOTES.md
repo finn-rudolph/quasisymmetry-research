@@ -1093,3 +1093,13 @@ errors.253%/.359%; smaller strong perturbation has c1.357e-10, outside
 search acceptance. No PD-Hessian certificate. Start face_x5_2 from the
 original face checkpoint, tr.015 cap.06, same constraints/guards and
 polishing,1200s soft/1800s hard. Actual feasible descent remains promising.
+
+04:57 ET: face_x5_2 reaches about7.92614e-10 after3 steps. The second
+step required6 trials and radius.0009375; third Newtonnorm.0004408, actual
+decrease2.50e-15 (~3.2ppm), below the preceding MP value shift8.6ppm.
+Requested safe checkpoint via face_x5_2.stop, not a no-descent conclusion.
+After job75328 closes, test row+column scaling at this fixed-E endpoint
+using --check --fd --fd-adaptive (same physical guards/equations); row
+scaling was unhelpful on M2 but X5 has more fiber-gap margin. This is a
+specific remaining precision remedy before deciding the tangent route
+has stalled. No second heavy job until75328 closes.
