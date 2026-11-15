@@ -223,3 +223,19 @@ magnetic axis. It does not assert that every off-axis local germ extends
 there or around the rotation circle. It therefore does not replace
 Theorem C's separate finite-rank neighborhood theorem by a universal
 finite-rank assertion for every c. General GS profiles remain open.
+
+## Corollary H: all parameter contact orders in this toroidal family
+
+For every c>0 in Theorem G, a formal parameter family of normalized
+MHS/QS solutions on a fixed common solid torus, with globally
+single-valued analytic spatial coefficients and this zeroth-order seed,
+has identically zero normalized-witness strain coefficient by coefficient.
+Indeed the first putative nonzero strain coefficient is a member of
+V(B0), which Theorem G makes Killing. Induction removes every order.
+A jointly analytic parameter family is therefore Euclidean-symmetric;
+its compact regular pressure tori persist for small parameter, so it is
+axisymmetric. Free pressure/current profiles are allowed.
+
+Proof: `solovev_modes.md`, Corollary2. This does not assert a finite-jet
+neighborhood theorem at every c, convergence of a formal parameter
+series, or a result for wholly formal spatial/local nonperiodic germs.

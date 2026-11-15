@@ -36,10 +36,21 @@ In particular no globally single-valued non-Killing strain mode extends
 analytically to the axis of this family. This includes every angular
 frequency, rather than a finite list of tested modes.
 
-The regular U hypotheses required elsewhere in X25 are verified for an
-explicit member/point and for the generic nearby family in the parent's
-`theorem.md`. They are not needed in proving (2): the strain theorem
-continues through the magnetic axis, where dpsi and G vanish.
+Every c>0 has open patches satisfying the mission regular hypotheses
+arbitrarily close to the axis. Indeed at (R,z)=(1,0),
+
+    F=1, (F_R,F_z)=(-2,0), G=0, (G_R,G_z)=(0,-4c),
+    grad F cross grad G=-8c e_phi, C=P_psi I=-(8+2c).
+
+Here P_psi denotes the flux derivative of pressure. These identities follow from (1):
+the poloidal field vanishes on the axis, F begins with R^(-2), and
+partial_z B_R=2c at the axis, so G_z=2c*(-2)=-4c. Thus the invariant
+rank stays two nearby, and G=-4c z+O((R-1)^2+z^2) is nonzero on nearby
+open patches. The positive definite flux minimum makes dpsi and dp
+nonzero off the axis; C is the displayed nonzero constant. These are
+the required dp!=0,C!=0,G!=0,dF wedge dG!=0 hypotheses. The strain
+theorem itself needs none of them at the axis and continues through
+its dpsi=G=0 locus.
 
 ## 2. Angular reduction and the easy frequencies
 

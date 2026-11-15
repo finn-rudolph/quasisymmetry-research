@@ -4,10 +4,11 @@ from pathlib import Path
 import sympy as sp
 from sympy.polys.matrices import DomainMatrix
 
-ap=argparse.ArgumentParser();ap.add_argument('--degree',type=int,default=4);ap.add_argument('--parity',type=int,default=0);args=ap.parse_args()
+ap=argparse.ArgumentParser();ap.add_argument('--degree',type=int,default=4);ap.add_argument('--parity',type=int,default=-1);args=ap.parse_args()
 start=time.time();x,z,c,la=sp.symbols('x z c la');R=1+x;N=args.degree
 psi=(R**2-1)**2+c*R**2*z**2;q=sp.diff(psi,x);r=sp.diff(psi,z)
-# parity0: a,b even and w odd; parity1 a,b odd w even.
+# parity=-1 is the full system. Other values impose a restricted ansatz;
+# parity is NOT a symmetry reduction at fixed lambda.
 cols=[]
 for k in range(3):
  for d in range(N+1):

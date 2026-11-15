@@ -1,37 +1,72 @@
-# X25 working memory
+# X25 final memory
 
-Status: active, first round. Scope: exceptional axisymmetric pressure equilibria with compact flux tori; local-to-global near-regular-symmetry corollary. Only X25 writes; no network/packages; Python only through `swarm/sw run X25`.
+Status: **finished**. Read `result.md` for outcome and exact open scope;
+`theorem.md` indexes all proofs. All computations and delegated tasks have
+ended. No FOUND; no universal toroidal nonexistence claim. Writes only
+X25, Python only `swarm/sw run X25`, git/bulletin only wrapper, no network
+or package installation.
 
-Read protocol, SEARCH_INSTRUCTIONS and mission in order. Read X18 theorem/result/germ proof, X20 theorem/strain lifting, X23 result/theorem/finite criterion/pressure classification, X17 spectral limits; remaining prerequisite proof/audit reads ongoing.
+## Established
 
-Prior facts: X18 rank criterion gives local Euclidean magnetic symmetry, with pressure-normalized witness requiring flux normalization. X20 identifies full infinitesimal germs modulo symmetric variations with V(B)/Killing. X23 supplies spatial propagation of one regular rank certificate, but general pressure finite type is unproved. Known axisymmetric pressure exception has hyperboloidal, noncompact surfaces.
+1. **Main new theorem:** for EVERY c>0, the exact compact-toroidal Solovev
+   family psi=(R²−1)²+cR²z²,I=1,P'=−(8+2c) has only Killing6 globally
+   single-valued analytic strain fields extending to its circular axis.
+   All angular frequencies, no ansatz. Invariant axis theorem + exact
+   degree7 polynomial/remainder certificates kill the one possible shear.
+   Nonzero angular modes are axis-value determined; n=±1 Killing. Full
+   unrestricted degree4 identities give resultants t⁴H18(t), t=−n²;
+   H18(−n²) mod7=[2,6,4,4,4,4,6] excludes EVERY |n|≥2. Exact Q-polynomial
+   proof and independent Sylvester/Bezout replay. `solovev_modes.md`,
+   `toroidal_analysis.md`, `pressure_modes.md`, associated audits/scripts.
+2. Formal parameter families with analytic spatial coefficients on a fixed
+   common solid torus remain symmetric coefficientwise. Jointly analytic
+   families remain axisymmetric, since compact pressure tori persist.
+   This is not uniform finite-jet closeness for all c.
+3. Concrete c=2 seed at(R,z)=(1,1/2): exact Q J9 rank673/nullity58;
+   two-prime minors plus X18 real upper bound. G20,cross−560e_phi,dp≠0,C−12.
+   Independent assembly agrees on all559215 matrix entries at each prime.
+   Full finite-jet rigidity neighborhood, global axisymmetry for analytic
+   toroidal perturbations; adjugate propagation excludes even local/formal
+   V germs at ALL R>0 centers. `solovev_theorem.md`, `global_corollary.md`.
+4. An open dense subset of psi=a(R²−R0²)²+cR²z², a,c,R0>0,I≠0 has a
+   regular stage9 center. Actual compact nested tori proved, not inferred
+   from jets.
+5. General global corollary: regular finite-stage jet at one point gives
+   one affine symmetry globally by analyticity; compact regular pressure
+   surface in perturbed domain forces rotation. Correct jet topology and
+   B-only sufficient orderL+1 stated. Pressure adjugate propagation proved.
+6. General angular PDE criterion, periodic zero-mode lifting obstruction,
+   nonzero-n axis-value determination (dimension≤2, n=±1 Killing), invariant
+   elliptic-axis dimension≤3 and mixed-Hessian nonzero exclusion proved.
 
-Important scope corrections under investigation: (1) Analytic continuation alone gives global Euclidean symmetry, not rotation; rotation needs a compact regular pressure component or invariant bounded domain. (2) All finite rank criteria failing everywhere is not yet proved equivalent to an actual non-Killing analytic V(B) field. (3) Integer angular modes apply to globally single-valued modes, not arbitrary local germs.
+## Scope corrections and dead ends
 
-Parallel subtasks, all writes in X25: global_corollary -> global_corollary.md; pressure_finite_type -> pressure_modes.md; toroidal_exception -> toroidal_analysis.md. Parent studies explicit toroidal GS seeds and possible rank certificates. No active computation.
+- All finite rank criteria failing does NOT follow backward to an actual
+  analytic MHS mode from the cited propagation theorem. Only the forward
+  implication from an actual mode is proved.
+- Integer Fourier modes classify global single-valued fields. Local germs
+  may have nontrivial monodromy or fail to extend to the magnetic axis.
+  Thus all-c GLOBAL Solovev result is distinct from c=2 LOCAL rigidity.
+- No uniform general-pressure finite-type theorem was obtained.
+- Early parity0/1 angular matrices restricted an ansatz that is not invariant
+  under the full operator. Caught before any theorem; final certificates
+  use parity=-1/all45 coefficients. Old outputs preserved as non-evidence.
+- Slow expression-nullspace run was stopped; polynomial DomainMatrix
+  replacement completed exact certificates. No conclusion from stopped run.
+- Pure toroidal vacuum admits arbitrary invariant tori but has G=0;
+  unqualified vacuum/no-tori wording requires its nontrivial-poloidal/U guard.
 
-Next: finish proof reads, build a concrete Solovev toroidal regular seed and exact rank certificate if practical, derive compact-topology constraints and finalize only with honest open scope.
+## Evidence and handoff
 
-Round 1 computation: constructed exact constant-I Solovev family psi=a(R²-R0²)²+cR²z², P'=-(8a+2c). For a,c,R0>0, 0<psi<aR0^4 bounds compact nested toroidal surfaces with regular toroidal axis. Running stage9 at a=1,c=2,I=1,R0=1,R=1,z=1/2, two primes, under wrapper; output runs/solovev_rank.txt. Script imports X18/M19 only read-only. Rank upper bound, if guards pass, is X18 theorem 673; certificate will establish lower bound.
+All math claims are written LEMMAs or exact Q/Q[c,lambda] identities, not
+numerical CLAIMs. Independent audits rebuilt matrices, verified all saved
+row identities, replayed ranks, and recomputed resultants as explicit
+Sylvester determinants with gcd Bezout verification. Artifacts below2MB;
+`final_audit.py` checks syntax, JSON and certificate summary consistency.
 
-Notable result (proved, exact Q): compact-torus Solovev seed a=1,c=2,R0=I=1 at R=1,z=1/2 has J9 rank673/nullity58, matching X18 regularity. Two nonzero 673-minors at40009/40031, residues18792/28908; G20, cross=-560e_phi. Complete topology/force balance/rank proof in solovev_theorem.md, script solovev_certificate.py and runs/solovev_rank.{json,txt}. Run completed normally in <1s. This yields a concrete toroidal seed and open dense subset of its specified parameter family, not all toroidal equilibria.
-
-Independent verification complete: audit_solovev.py uses a copied X21 independent polynomial/dual-number assembler with different monomial/row order. All559215 entries of the cleared Jacobian agree with X18 assembly at each of40009/40031; independent ranks673 and nonzero minors stored. Symbolic full-family force balance and exact guards checked. Outputs runs/independent_solovev_audit.{json,txt}; all runs ended normally.
-
-Global corollary draft global_corollary.md proves fixed affine symmetry throughout connected analytic domain, rotation if the perturbed domain has a compact regular pressure surface. Full-stage closeness is explicit; physical B through order L+1 suffices via reconstruction of C,D. MHS adjugate propagation extends one regular center to V=Killing everywhere on connected F,C!=0 background, including target guard zeros. Solovev seed therefore has no local analytic/formal non-Killing V anywhere R>0. Universal-rank-failure iff actual-mode claim remains unproved; do not state it as theorem.
-
-pressure_modes.md gives complete exact angular PDE system plus Fourier completeness for GLOBAL periodic fields. It also proves invariant V modes tangent to flux are cK; therefore invariant non-Killing modes have no full periodic lift. This was independently derived by two subagents. Toroidal agent studying elliptic-axis invariant finite determination and a Solovev shear recurrence; no parent run active.
-
-New proved axis results: pressure_modes.md Theorem4 shows every nonzero integer angular V mode at a real poloidal null (R0>0,I0!=0) is determined by its value, so complex dimension<=2; n=+/-1 exactly Killing (formal too). Independent pressure_modes_audit.md passes. toroidal_analysis.md proves invariant dimension<=3 at definite Hess psi; if psi_Rz(axis)!=0 only two axial Killings survive. Independent audit passes. Together with periodic zero-mode obstruction, full global linearized transverse modes extending to axis can only have |n|>=2. Those remain open.
-
-Theorem index now theorem.md. General pressure finite-type / finite frequency bound not obtained. Pure-toroidal control added in pressure_modes.md (outside U, cannot be used as general exclusion).
-
-Toroidal subagent exact recurrence: N5 gives polynomial obstruction c²(7040c³-35248c²+32229c-9472) to an invariant extra mode at the axis in a=R0=I=1 Solovev family. Old expression-nullspace N6 was voluntarily interrupted after ~3min; replacement polynomial DomainMatrix N6 completed with a verified left-null certificate, same cubic times removable factors. N7 bounded300 run now active under wrapper, output runs/invariant_axis_degree7.txt; do not finalize until it ends. No other runs active. If cubic survives, a good-prime irreducible-field full-rank certificate may settle those parameter roots.
-
-Notable complete restricted theorem: ALL c>0 in psi=(R²−1)²+cR²z²,I=1 have only the two axial Killing invariant modes extending analytically/formally to axis. N7 polynomial left-null certificate forces32c²f(c)=0; exact remainder left-null certificate modulo cubic f has qM=0,qb=1 and excludes every residual root. Written toroidal_analysis.md Sec3, theorem.md TheoremF; scripts/certificates saved, independent sparse replay under way. Toroidal agent N7/numberfield extraction all ended; no numerical rank inference. New bounded higher-frequency Solovev symbolic attempt owned by pressure_modes agent; coordinate one heavy process at a time.
-
-Further promising route succeeded (proof writeup/final audit underway): unrestricted angular D4 matrix40x45 reduced to four exact axis-value constraints. Three2x2 minors in(c,t=lambda²) yield pairwise-resultant gcd t^4 H18(t). Primitive integer H18(-n²) mod7 for n0..6 is [2,6,4,4,4,4,6], excluding EVERY integer|n|>=2, uniformly in c. Together with invariant theorem and n±1 Killing, this proves all GLOBAL single-valued analytic V fields extending to circular axis are Killing for EVERY c>0 in the normalized Solovev family. Does NOT exclude arbitrary local nonperiodic germs. Files nonzero_normal_D4.*, nonzero_elimination_D4.*; independent all315 column-identity replay passed, resultant/mod7 replay in progress. New finite-dimensional frequency bound from an earlier D4 minor is superseded by this stronger integer exclusion.
-
-Correction recorded: an initial parity split of meridional coefficients was not invariant under fixed angular mode equations. It was caught independently by parent and pressure agent before any theorem/bulletin assertion; parity0/1 files are restricted ansatz controls only. All final spectral certificates use parity=-1 with ALL45 coefficients.
-
-Final spectral result now independently CERTIFIED: audit_nonzero_elimination.py rebuilt minors from independently audited row identities, recomputed all three resultants as explicit Sylvester determinants overQ[t], verified gcd Bezout identities and all7 residues. No |n|>=2 survives for anyc. Thus for every c>0 normalized Solovev family, ALL globally single-valued analytic V modes extending to magnetic axis are Killing6. Full proof solovev_modes.md in preparation; theorem.md TheoremG already records proof and exactscope. This supersedes earlier finitefrequency/|n|>=2-open statements for THIS family only. The unrestricted axisymmetric GS question and arbitrary local nonperiodic/off-axis germs remain open. All computational runs ended; only final writeup/audit outstanding.
+Open: unrestricted axisymmetric GS profiles with tori; local exceptional
+Solovev germs at every parameter; local-to-global extension/monodromy;
+all-rank-failure iff actual-mode; finite-jet neighborhood at every c;
+far-from-symmetry QS existence. Further progress requires new structural
+input or new profile elimination. Lane targets completed to the rigorously
+stated scope; no pending computation or requested continuation.

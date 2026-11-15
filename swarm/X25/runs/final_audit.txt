@@ -1,0 +1,1 @@
+{"python_sources_parsed": 12, "json_artifacts_parsed": 14, "files_under_2MiB": 55, "largest_file_bytes": 71935, "all_exact_certificate_summaries_consistent": true, "no_new_mathematical_computation": "inventory only; independent replays already completed"}
