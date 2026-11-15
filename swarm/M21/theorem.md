@@ -95,33 +95,56 @@ Conceptual form: on M = Q x R (Q = space of field lines with the flux area form,
 lines) the stream directions are Hamiltonian fields X_f on Q, the ridge junk is f = phi(F|_Q), and the next order of
 u(F) = 0 reads phi' {F_0, F_1} = 0 with F_k = d_chi^k F on Q and {F_0, F_1} proportional to W.
 
-## Proposition C2 (second generation, all five junk directions; exact computation, CLAIM)
+## Proposition C2 (second generation in closed form: all five junk directions)
 
-For n = 6, 7, 8 (the levels that matter for stage 10) and 3-jets in Z_3: the three-level block (levels n, n+1, n+2 of
-the linearised system at the 3-jet) has kernel exactly K_{n+2} + J_{n+1} (no level-n kernel direction survives the
-second generation) if and only if
+Normal form, 3-jet in Z_3, n >= 6, a != 0, hbar != 0, S_u(0) != 0 (so that the junk J_n = ker T_{n+1} is 5-dimensional).
+Write w = x + i y, Q := H11 - H22 + 2 i H12 (Hopf differential of the level surface {chi = const} at the point),
+kappa := i H13 - H23 (so |kappa|^2 = |hbar|^2 = |grad_perp F|^2 / 4).  A basis of J_n (x) C and its second-generation
+images, modulo the part absorbed by level n+1 (im T_{n+2} = P_{n-2}(x,y) + span(zeta^(n-2), conj)):
 
-    W0 * disc(S|u0-perp) * disc(H|B0-perp) * K_F  !=  0,
+    R   (ridge)   psi = l^n, l = H13 x + H23 y:          T2 = -(1/2) n(n-1)(n-2) |hbar|^2 W0 * z l^(n-3)
+    J1  (stream)  psi = w^n:                              T2 = -8 n(n-1)(n-2) Q kappa * z w^(n-3)
+    J4  (A-part)  chi_n = f = w^n, u_{n-1} = (a z f_xx, a z f_xy, -a f_x) + (psi_y, -psi_x, 0),
+                  psi = -(a n Q / (2 kappa)) conj(w) w^(n-1):
+                  T2 = alpha z w^(n-3) + 4 a n(n-1)(n-2)(n-3) Q [ Q z conj(w) w^(n-4) + i kappa z^2 w^(n-4) ]
+    J2, J5: the complex conjugates of J1, J4          (alpha depends on further data and is not needed).
 
-disc(S|u0-perp) = (a^2+2)^2 s^2 + 4(a^2+1) t^2 (M18's quadric: over R it vanishes iff S_u(0) = 0),
-disc(H|B0-perp) = (H11 - H22)^2 + 4 H12^2 (over R it vanishes iff the level surface {chi = const} is umbilic at the point),
-K_F = |B|^2 |grad F|^2 - G^2 (over R it vanishes iff grad F is parallel to B; non-zero on U, where G0 = -2 a H13 != 0).
-Evidence: exact mod p (two primes at n = 6), along random lines in the level-2 data (level 1 fixed, generic
-position) the determinantal divisor of the block is W0 * disc(S|u0-perp) * disc(H|B0-perp)^2 * K_F^3 (degree 15 = 3+2+4+6,
-every irreducible factor identified), and along random lines in the level-3 data it is W0 alone
-(`t2_line.py`, `t2_jet2.py`, logs `runs/t2_jet2_n*.txt`).  At umbilic 3-jets two junk directions survive the second
-generation and die at the third (`umb_rank.py`, n = 5..8).  Not a proof for all jets (random lines), and levels
-n >= 9 were not run; the ridge factor W0 is Lemma C1 for all n.
+Consequently, for n >= 6:  **the second-generation transfer is injective on J_n iff  a * Q * kappa * W0 != 0**, i.e.
+(real data) iff W0 != 0, the level surface is not umbilic at the point, and grad F is not parallel to B.  The strain
+enters only through the first generation (dim J_n = 5 iff disc(S|u0-perp) != 0).  On U (where a != 0, H13 != 0, W0 != 0)
+with S_u(0) != 0 the only exception is the umbilic locus Q = 0, of real codimension two.
 
-## Corollary D (finite type on U; proved modulo C2)
+Proof of the consequence from the table.  A vanishing combination x_R T2(R) + x_1 T2(J1) + x_2 T2(J2) + x_4 T2(J4)
++ x_5 T2(J5) + alpha' zeta^(n-2) + beta' conj(zeta)^(n-2) in P_{n-2}(x,y): the z^3-terms give alpha' = beta' = 0 (n >= 6, a != 0);
+the z^2-terms give x_4 = x_5 = 0 (a Q kappa != 0; w^(n-4), conj(w)^(n-4) independent); in the z^1-terms l^(n-3) has all
+monomials w^i conj(w)^j with non-zero coefficients (hbar != 0 real) while J1, J2 contribute only w^(n-3), conj(w)^(n-3),
+so x_R = 0 (W0 hbar != 0, n >= 6) and then x_1 = x_2 = 0 (Q kappa != 0).  Conversely each factor is needed (if Q = 0 the
+images of J1, J4 vanish; if W0 = 0 the image of R; a, kappa = 0 are excluded on U).  QED.
 
-Let X be a real stage-(n+2) jet, n in {6, 7, 8}, whose 3-jet lies in U with S_u(0) != 0 and non-umbilic level surface
+Evidence for the table.  R: Lemma C1 (hand proof, all n >= 5).  J1: exact symbolic computation with SYMBOLIC n and
+symbolic 2-jet and chi_3 (`iso_sym.py`, log `runs/iso_sym_J1.txt`: explicit response, the z-dependent part of
+Delta[delta(u.grad F)]_{n-2} is the single term above), and exact check mod p with the response solved from the level-(n+1)
+block (`iso_check.py`, n = 6, 8, 9).  J4: exact mod p at random normal-form 3-jets for n = 6..10 (`iso4_fit.py`: T2(J4) is
+a combination of exactly the three monomials, with the stated coefficients of z conj(w) w^(n-4) and z^2 w^(n-4)); the
+symbolic-n run is `runs/iso_sym_J4.txt` (see NOTES for its status).  Independent confirmation of the consequence
+(exact mod p, generic position, n = 6, 7, 8, two primes at n = 6): along random lines in the level-2 data the
+determinantal divisor of the three-level block is W0 * disc(S|u0-perp) * disc(H|B0-perp)^2 * K_F^3 (degree 15 = 3+2+4+6,
+every factor identified; disc(H|B0-perp) = |Q|^2, K_F = 4|kappa|^2 in normal form), along lines in the level-3 data it
+is W0 alone (`t2_line.py`, `t2_jet2.py`, logs `runs/t2_jet2_n*.txt`); at umbilic 3-jets two junk directions survive
+the second generation and die at the third (`umb_rank.py`, n = 5..8).
+Evidence level: the R and J1 rows are proved; the J4 row is exact-mod-p (CLAIM) unless the symbolic run completes.
+
+## Corollary D (finite type on U)
+
+Let n >= 6 and let X be a real stage-(n+2) jet whose 3-jet lies in U with S_u(0) != 0 and non-umbilic level surface
 at the base point.  Then the level-n part of X is uniquely determined by the levels < n of X.
 Proof. 2n > n + 3, so by X3's affine-cutoff lemma stage n+2 is affine in the levels n, n+1, n+2 for fixed lower
-levels; the direction space of the affine solution set is the kernel of the three-level block, which by C2 projects
-to zero on level n.  QED.
-If C2 holds for all n >= 6 (expected: its ridge part is C1), a formal solution of E at such a point is determined
-by its 5-jet: the non-symmetric germs on U form a finite-dimensional family.  With M16's counts (levels 4..7 are
-functions of the 3-jet on the generic stage-9 component, reproduced in `e2_tangent.py`) the family of 3-jets has
-dimension 14 (9 modulo the gauge group), and stage 10 is the statement that the base-point translations are tangent
-to it: 14 conditions.
+levels; the direction space of the affine solution set is the kernel of the three-level block.  A kernel vector
+has level-n part k in K_n with T_{n+1} k = 0 (solvability of level n+1), so k in J_n, and T2(k) = 0 (solvability of
+level n+2), so k = 0 by C2.  QED.
+Hence a formal solution of E at such a point is determined by its 5-jet: the non-symmetric germs on U form a
+finite-dimensional family (for an analytic non-symmetric solution on U such base points are open and dense, unless
+the level surfaces of chi are totally umbilic, i.e. pieces of spheres or planes, on an open set: a case not treated here).  With M16's counts (levels
+4..7 are functions of the 3-jet on the generic stage-9 component, reproduced in `e2_tangent.py`) the family of 3-jets
+has dimension 14 (9 modulo the gauge group), and stage 10 is the statement that the base-point translations are
+tangent to it: 14 conditions.
