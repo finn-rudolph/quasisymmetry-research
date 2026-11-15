@@ -1,0 +1,5 @@
+ITER 0 scaled 5.06531804E+0 rawmax 8.36402741E+27 jac_seconds 49.34 elapsed 49.34
+STEP alpha 1 scaled 1.79333662E-11 dxmax 5.166E+15
+ITER 1 scaled 1.79333662E-11 rawmax 1.18220324E+16 jac_seconds 49.4 elapsed 100.24
+NO DESCENT
+DONE elapsed 118.96

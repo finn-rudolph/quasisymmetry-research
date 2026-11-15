@@ -7,22 +7,35 @@ import math
 import numpy as np
 
 
-def operator_jacobian(tw,xf):
+def differential_orders(tw):
+    N=tw.N
+    out={'sig':2*N+1,'kap':2*N,'tau':2*N-1,'q':2*N}
+    for n in range(2,N+1):
+        out[f'f{n}']=2*(N-n)+2
+        if n%2==0:out[f'g{n}']=2*(N-n)+3
+    return out
+
+
+def operator_jacobian(tw,xf,include_constants=True,orders=None):
     if tw.infl:raise ValueError('inflection division requires separate Laurent/evaluation treatment')
     ring=tw.r;R=2*tw.N+1;L=tw.K+1
     if R>tw.K:raise ValueError('need K>=2N+1')
     functions=[nm for nm,sz in tw.lay if sz==L and np.any(tw.free[tw.sl[nm]])]
     constants=[j for nm,sz in tw.lay if sz!=L for j in range(tw.sl[nm].start,tw.sl[nm].stop) if tw.free[j]]
-    D=np.zeros((tw.nfull,len(functions)*(R+1)+len(constants)))
-    for j,nm in enumerate(functions):
-        for d in range(R+1):D[tw.sl[nm].start+d,j*(R+1)+d]=1
-    for k,col in enumerate(constants):D[col,len(functions)*(R+1)+k]=1
+    if not include_constants:constants=[]
+    orders={nm:R for nm in functions} if orders is None else orders
+    starts={};nprobe=0
+    for nm in functions:starts[nm]=nprobe;nprobe+=orders[nm]+1
+    D=np.zeros((tw.nfull,nprobe+len(constants)))
+    for nm in functions:
+        for d in range(orders[nm]+1):D[tw.sl[nm].start+d,starts[nm]+d]=1
+    for k,col in enumerate(constants):D[col,nprobe+k]=1
     res,probe=tw.residual(xf,D)
     obj=probe.dtype==object
     z=ring.scalar(0)
     J=np.full((len(res),tw.nx),z,dtype=object if obj else float)
     lookup={int(col):j for j,col in enumerate(tw.ifree)}
-    for k,col in enumerate(constants):J[:,lookup[col]]=probe[:,len(functions)*(R+1)+k]
+    for k,col in enumerate(constants):J[:,lookup[col]]=probe[:,nprobe+k]
     off=0
     for tag,size,v in tw.groups:
         assert tag.startswith('phi')
@@ -30,8 +43,9 @@ def operator_jacobian(tw,xf):
         for harm in range(nh):
             rows=slice(off+harm*v,off+(harm+1)*v)
             for jf,nm in enumerate(functions):
+                R=orders[nm]
                 # Y_j = DF[s^j], F = ds Phi. Its Taylor degree is v-1.
-                Y=ring.red(probe[rows,jf*(R+1):(jf+1)*(R+1)]*np.arange(1,v+1)[:,None])
+                Y=ring.red(probe[rows,starts[nm]:starts[nm]+R+1]*np.arange(1,v+1)[:,None])
                 A=np.full((R+1,v),z,dtype=object if obj else float)
                 for j in range(R+1):
                     t=Y[:,j].copy()

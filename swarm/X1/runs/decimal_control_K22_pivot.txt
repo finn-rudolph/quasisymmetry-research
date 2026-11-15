@@ -1,0 +1,19 @@
+ITER 0 scaled 1.24646686E-2 rawmax 1.18220324E+16 jac_seconds 58.86 elapsed 58.86
+LINEAR rank 56 rows 56 relative residual 1.11701E-155
+STEP alpha 1 scaled 4.74105509E-3 dxmax 1.047E+11
+ITER 1 scaled 4.74105509E-3 rawmax 7.68275709E+14 jac_seconds 56.74 elapsed 116.92
+LINEAR rank 56 rows 56 relative residual 3.90594E-159
+STEP alpha 1 scaled 3.32074844E-12 dxmax 4.435E+6
+ITER 2 scaled 3.32074844E-12 rawmax 2.45130064E+5 jac_seconds 59.34 elapsed 177.6
+LINEAR rank 56 rows 56 relative residual 1.68998E-155
+STEP alpha 1 scaled 5.66603598E-23 dxmax 1.147E+1
+ITER 3 scaled 5.66603598E-23 rawmax 9.33825820E-6 jac_seconds 60.32 elapsed 239.49
+LINEAR rank 56 rows 56 relative residual 3.84205E-158
+STEP alpha 1 scaled 1.93823783E-50 dxmax 2.326E-13
+ITER 4 scaled 1.93823783E-50 rawmax 9.01590857E-34 jac_seconds 55.83 elapsed 296.64
+LINEAR rank 56 rows 56 relative residual 8.09663E-156
+STEP alpha 1 scaled 3.87499513E-100 dxmax 3.995E-38
+ITER 5 scaled 3.87499513E-100 rawmax 6.45874549E-83 jac_seconds 57.3 elapsed 355.21
+CONVERGED swarm/X1/runs/decimal_N4_K22_pl1_s1.json
+DONE elapsed 355.25
+[sw] 10 min since your last sync: update swarm/X1/NOTES.md, then run  swarm/sw sync X1 <TAG> "..."

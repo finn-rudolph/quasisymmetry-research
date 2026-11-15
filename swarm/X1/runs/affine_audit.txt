@@ -1,0 +1,2 @@
+AFFINE VERIFIED {'p': 65537, 'K': 75, 'h': 43, 'variables': 297, 'rank': 255, 'remaining_conditions': 422, 'lower_variables': 402, 'samples': 3}
+AFFINE VERIFIED {'p': 786433, 'K': 75, 'h': 43, 'variables': 297, 'rank': 255, 'remaining_conditions': 422, 'lower_variables': 402, 'samples': 3}

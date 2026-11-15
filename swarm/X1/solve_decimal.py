@@ -2,14 +2,16 @@
 Uses an accurately evaluated Jacobian and row/column-scaled minimum-norm steps.
 Residual floors are numerical claims, never an exact solution certificate.
 """
-import sys,time,json
+import sys,time,json,os
 from decimal import Decimal, getcontext
 import numpy as np
 import mpmath as mp
 from exact_tower import Tower
 from decimal_tower import DecimalTower
+from operator_jacobian import operator_jacobian,differential_orders
+from decimal_linear import solve as linear_solve
 
-N,K,planar,seed,steps=map(int,sys.argv[1:6]); planar=bool(planar);digits=100
+N,K,planar,seed,steps=map(int,sys.argv[1:6]); planar=bool(planar);digits=int(os.environ.get('X1_DIGITS','100'))
 mp.mp.dps=digits;getcontext().prec=digits
 tw=DecimalTower(N,K,planar,digits=digits); mod=Tower(N,K,65537,planar)
 xf=np.full(tw.nfull,Decimal(0),dtype=object)
@@ -36,7 +38,15 @@ else:
 fixed={tw.sl['sig'].start+1,tw.sl['kap'].start,tw.sl['j1'].start,tw.sl['P1'].start}
 _,Jm=mod.jacobian(mod.random(seed));live=set(mod.ifree[np.any(Jm,axis=0)])
 idx=np.array([i for i in tw.ifree if i not in fixed and i in live]); D=np.full((tw.nfull,len(idx)),Decimal(0),dtype=object);D[idx,np.arange(len(idx))]=Decimal(1)
+if 'X1_FREE_MIN' in os.environ:
+    mindeg=int(os.environ['X1_FREE_MIN'])
+    allowed={tw.sl[nm].start+j for nm,sz in tw.lay if sz==K+1 for j in range(mindeg,K+1)}
+    idx=np.array([i for i in idx if i in allowed])
+    D=np.full((tw.nfull,len(idx)),Decimal(0),dtype=object);D[idx,np.arange(len(idx))]=Decimal(1)
+lookup={int(c):j for j,c in enumerate(tw.ifree)}
+opcols=[lookup[int(i)] for i in idx]
 start=time.monotonic(); rs=None
+reuse=int(os.environ.get('X1_REUSE','0')); last_j=-100000; refresh=True; cached_j=None
 out=f'swarm/X1/runs/decimal_N{N}_K{K}_pl{int(planar)}_s{seed}.json'
 
 def norm(r):return sum(v*v for v in r).sqrt()
@@ -44,24 +54,30 @@ def save(status,r):
     with open(out,'w') as f:json.dump(dict(N=N,K=K,planar=planar,digits=digits,seed=seed,status=status,rawmax=str(max(abs(v) for v in r)),xf=[str(v) for v in xf]),f,indent=2)
 
 for it in range(steps+1):
-    t=time.monotonic();r,J=tw.residual(xf,D)
+    t=time.monotonic()
+    fresh=refresh or not reuse or it-last_j>=reuse
+    if not fresh:
+        r,_=tw.residual(xf);J=cached_j
+    elif os.environ.get('X1_OPERATOR','1')=='1':
+        r,J=operator_jacobian(tw,xf,include_constants='X1_FREE_MIN' not in os.environ,orders=differential_orders(tw));J=J[:,opcols]
+    else:
+        r,J=tw.residual(xf,D)
     # Decimal arithmetic throughout, including zeros that originated in unused tangent blocks.
     J=np.array([[tw.r.scalar(v) for v in row] for row in J],dtype=object)
+    if fresh:cached_j=J;last_j=it;refresh=False
     if rs is None:rs=np.array([Decimal(1)/max(Decimal(1),abs(v),max(abs(a) for a in row)) for v,row in zip(r,J)],dtype=object)
     nr=norm(r*rs);raw=max(abs(v) for v in r)
-    print('ITER',it,'scaled',f'{nr:.8E}','rawmax',f'{raw:.8E}','jac_seconds',round(time.monotonic()-t,2),'elapsed',round(time.monotonic()-start,2),flush=True)
+    print('ITER',it,'scaled',f'{nr:.8E}','rawmax',f'{raw:.8E}','fresh_jac',fresh,'eval_seconds',round(time.monotonic()-t,2),'elapsed',round(time.monotonic()-start,2),flush=True)
     save('running',r)
     if raw<Decimal('1e-65'):save('converged',r);print('CONVERGED',out,flush=True);break
     if it==steps:save('iteration_limit',r);break
     sc=np.array([max(Decimal(1),abs(xf[i])) for i in idx],dtype=object)
     A=J*sc[None,:]
     row=np.array([Decimal(1)/max(max(abs(v) for v in vrow),Decimal('1e-90')) for vrow in A],dtype=object)
-    A=A*row[:,None];b=r*row;G=A@A.T
-    try:
-        y=mp.lu_solve(mp.matrix([[str(v) for v in rr] for rr in G]),mp.matrix([str(v) for v in b]))
-    except (ZeroDivisionError,ValueError) as e:
-        print('GRAM FAILED',repr(e),flush=True);save('linear_failure',r);break
-    yy=np.array([Decimal(str(v)) for v in y],dtype=object);dx=-(A.T@yy)*sc
+    A=A*row[:,None];b=r*row
+    zz,linrank=linear_solve(A,-b);dx=zz*sc
+    linres=norm(A@zz+b)/max(norm(b),Decimal('1e-120'))
+    print('LINEAR rank',linrank,'rows',len(r),'relative residual',f'{linres:.5E}',flush=True)
     accepted=False
     for ls in range(16):
         alpha=Decimal(1)/(Decimal(2)**ls);trial=xf.copy();trial[idx]=xf[idx]+alpha*dx
@@ -69,5 +85,8 @@ for it in range(steps+1):
         nt=norm(rt*rs)
         if nt<nr:
             xf=trial;accepted=True;print('STEP alpha',str(alpha),'scaled',f'{nt:.8E}','dxmax',f'{max(abs(v) for v in dx):.3E}',flush=True);break
-    if not accepted:print('NO DESCENT',flush=True);save('no_descent',r);break
+    if not accepted:
+        if not fresh:
+            print('REFRESH AFTER NO DESCENT',flush=True);refresh=True;continue
+        print('NO DESCENT',flush=True);save('no_descent',r);break
 print('DONE elapsed',round(time.monotonic()-start,2),flush=True)
