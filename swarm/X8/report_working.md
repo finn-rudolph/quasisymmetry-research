@@ -92,3 +92,15 @@ M13's final QA radius scan reports quartic-dominant behavior at its sampled mode
 Use only `swarm/sw run X8` from the repository. Heavy commands set `MALLOC_ARENA_MAX=2`, which avoids virtual-address allocation failures under the unchanged3GB cap; sw sets the core/thread limits. Scripts and logs are all in this directory. `chain1.sh`..`chain11.sh` preserve the experiments, including deliberately interrupted/failed attempts; they are history, not a single unattended successful pipeline. The authoritative selected data are `runs/summary.json` / `.csv`, and the plotted comparison is `runs/floors.png` / `.pdf`.
 
 Remaining open: exact existence of third-order solutions outside the tested basin or on exceptional strata; a smooth bounded limit of the falling N5 sequence; fourth-order compatibility after genuinely solving the lower orders; axis-only symbolic elimination of the C5 conditions; analytic convergence and the complete physical acceptance tests. No candidate reaches the latter tests, so no FOUND is reported.
+
+Representative rechecks (all outputs remain in X8):
+
+```sh
+MALLOC_ARENA_MAX=2 swarm/sw run X8 swarm/X8/verify_terminal.py
+MALLOC_ARENA_MAX=2 swarm/sw run X8 swarm/X8/verify_qs_completion.py
+swarm/sw run X8 swarm/X8/verify_fourier.py
+MALLOC_ARENA_MAX=2 SW_TIMEOUT=1800 swarm/sw run X8 swarm/X8/vacuum_tower.py 4 13 swarm/X8/runs/recheck_N4_nf13.pkl --input swarm/X8/runs/term_lit_N4_nf9.pkl --nfp 2 --amp .174495619564039 --terminal --solver trf --iters 100
+MALLOC_ARENA_MAX=2 SW_TIMEOUT=1800 swarm/sw run X8 swarm/X8/audit_stationary.py swarm/X8/runs/term_N4_profile_nf17.pkl --free-amplitude
+```
+
+`vacuum_tower.py` is the validated direct solver; `amplitude_scan.py` and `profile_minimize.py` perform continuation/profile stationarity. `validate_saved.py` doubles the angular grid; `series_diagnostics.py` measures coefficient and derivative growth. `reduced_vacuum.py` is an abandoned experimental variable-projection implementation and is **not** an evidence source. Failed/partial runs and the reasons for rejecting them are recorded chronologically in `NOTES.md`.
