@@ -38,6 +38,11 @@ for N in (2, 3, 4, 5):
     assert max(cancel,e1,e2,e4)<1e-11
     data = dict(N=N, cancellation=cancel, E1_completion=e1,
                 E2_completion=e2, E4_completion=e4)
+    raw_norm=float(np.sqrt(sum(np.sum(np.array(v)**2)
+        for key in ('E1','E2','E3','E4') for v in parts[key])/(pr.nth*pr.nphi)))
+    term_norm=float(np.linalg.norm(pr.residual(p)))
+    data['terminal_to_full_raw_norm']=term_norm/raw_norm
+    assert term_norm<=np.sqrt(2)*raw_norm*(1+1e-12)
     coeff=np.linalg.lstsq(np.array(pr.T[N]),np.array(c0),rcond=None)[0]
     nc=len(range(N%2,N+1,2))
     highest=float(np.max(np.abs(coeff[[nc-1,N]])))

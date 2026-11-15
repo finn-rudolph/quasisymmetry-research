@@ -16,7 +16,7 @@ P_N tests physical QS through order N-1. The principal residual is the **termina
 
        C_N = E2_N|xN=0 - (1/N) dtheta E1_(N-1)|xN=0 = 0.
 
-   E1 fixes the tangential x_N, E2 supplies C_N, the normal E4 map is an onto homogeneous-polynomial divergence, and E3 determines B_N. Proof: `terminal_reduction.md`. This is an equivalence for smooth formal terminal coefficients, with no finite-Fourier restriction on their reconstruction and no convergence claim. It does not impose QS on B_N.
+   E1 fixes the tangential x_N, E2 supplies C_N, the normal E4 map is an onto homogeneous-polynomial divergence, and E3 determines B_N. If the axis curvature never vanishes, the proof is strengthened: an arbitrarily prescribed B_N (including QS) is possible, since E3 fixes the curvature-normal projection and the remaining binormal displacement still solves E4. Proof: `terminal_reduction.md`. This is an equivalence for smooth formal terminal coefficients, with no finite-Fourier restriction on their reconstruction and no convergence claim. For any terminal extension, the same proof file establishes ||R_terminal|| <= sqrt(2)||R_full P_N||; the norms are not equal.
 
 2. **Explicit compatibility and harmonic cancellation.** With D_a=x_(a,phi)+sum iota_(2j)x_(a-2j,theta),
 

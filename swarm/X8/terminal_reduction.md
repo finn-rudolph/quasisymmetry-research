@@ -100,6 +100,18 @@ norm. The exact terminal reconstruction must be checked separately, and
 Fourier truncation still affects the lower coefficients. It tests QS only
 through order N-1. A small terminal residual is not an all-orders field.
 
+There is nevertheless a direct residual inequality. For the same lower data
+and **any** terminal x_N,B_N, in the unit-L2 norm used by `VacuumTower`,
+
+    ||R_terminal|| <= sqrt(2) ||R_full P_N||.
+
+The retained lower rows are a subset of the full rows. The sole replacement
+is C_N=E2_N-(1/N)d_theta E1_(N-1), independent of x_N. Each theta harmonic
+has |m|<=N, so the map (E2,E1)->E2-(im/N)E1 has operator norm at most sqrt(2).
+Orthogonality of the harmonics proves the inequality, including the other
+retained rows. This holds off the constraint set as well. It is not equality
+of minima; a numerical positive local minimum remains only numerical and local.
+
 ## Explicit compatibility expression
 
 Define D_a=x_(a,phi)+sum_(2j<=a) iota_(2j) x_(a-2j,theta), including the

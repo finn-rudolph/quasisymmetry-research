@@ -27,6 +27,10 @@ for fn in sys.argv[1:]:
         for r in range(1,4):
             work=derivative(work);norms.append(norm(work))
         tail=c.copy();tail[:,:2*(nf//2)+1]=0
-        data.append(dict(radial_order=n,derivative_norms=norms,upper_half_norm=norm(tail)))
+        energy=np.sum(wt*c*c,axis=(0,2))
+        spectrum=np.r_[energy[0],[energy[2*k-1]+energy[2*k] for k in range(1,nf+1)]]
+        meanmode=float(np.dot(np.arange(nf+1),spectrum)/spectrum.sum())
+        data.append(dict(radial_order=n,derivative_norms=norms,upper_half_norm=norm(tail),
+                         mean_fourier_mode=meanmode,mode_norms=np.sqrt(spectrum).tolist()))
     print(json.dumps(dict(file=fn,N=a['N'],nf=nf,F=m['F'],tau_max=m['tau_max'],
                           maxcoef=m['maxcoef'],geometry=data)),flush=True)
