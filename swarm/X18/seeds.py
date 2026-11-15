@@ -97,6 +97,35 @@ def diagnostics(S,X):
                 C0=int(f['C'][0]) if p else float(f['C'][0]))
 
 
+def scaled_seed(L, prime=32003, *, c=1, amplitude_x=1, amplitude_y=2):
+    """Translation-symmetric equilibrium with a non-Killing witness on U.
+
+    psi=A exp(x)+B exp(y), Bfield=(-B exp(y),A exp(x),c),
+    p=((A+B)^2-psi^2)/2, u=-psi partial_z,
+    C(p)=-c(A+B) sqrt(1-2p/(A+B)^2), D=0.
+    At A=1,B=2, G(0)=4 and grad F cross grad G=(0,0,24).
+    """
+    S=Cart(L,p=prime); R=S.R; red,mul=R.red,R.mul
+    one=R.zero(); one[0]=1
+    ex=R.zero(); ey=R.zero(); factorial=1
+    for k in range(L+1):
+        if k: factorial*=k
+        ex[R.idx[(k,0,0)]]=scalar(Fraction(amplitude_x)/factorial,prime)
+        ey[R.idx[(0,k,0)]]=scalar(Fraction(amplitude_y)/factorial,prime)
+    psi=red(ex+ey); half=scalar('1/2',prime)
+    pp=red(-half*mul(psi,psi)); pp[0]=0
+    Bfield=[red(-ey),ex,scalar(c,prime)*one]
+    cv=np.zeros(L+1,dtype=S.dt); dv=np.zeros(L+1,dtype=S.dt)
+    ss=Fraction(amplitude_x)+Fraction(amplitude_y)
+    coeff=-Fraction(c)*ss
+    for n in range(L+1):
+        if n:
+            coeff*=Fraction(3-2*n,2*n)*(-2/ss**2)
+        cv[n]=scalar(coeff,prime)
+    X=S.pack(pp,Bfield,cv,dv)
+    return S,X
+
+
 def main():
     ap=argparse.ArgumentParser(); ap.add_argument('--L',type=int,default=7)
     ap.add_argument('--primes',default='32003,32009')
@@ -110,6 +139,11 @@ def main():
             assert not any(v for row in d['strain_twice'] for v in row),d
             rec=dict(L=args.L,prime=prime,parameters=pars,**d)
             records.append(rec); print(json.dumps(rec),flush=True)
+        S,X=scaled_seed(args.L,prime); d=diagnostics(S,X)
+        assert d['residual_max']==0,d
+        assert d['G'] and any(d['invariant_cross']),d
+        assert any(v for row in d['strain_twice'] for v in row),d
+        print(json.dumps(dict(L=args.L,prime=prime,seed='flux_scaled',**d)),flush=True)
     print('EXACT MODULAR MHS SEED CHECKS PASSED',flush=True)
 
 

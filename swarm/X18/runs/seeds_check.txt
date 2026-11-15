@@ -1,7 +1,9 @@
 {"L": 6, "prime": 32003, "parameters": {"h": 0}, "residual_max": 0, "G": 31997, "invariant_cross": [0, 31983, 0], "strain_twice": [[0, 0, 0], [0, 0, 0], [0, 0, 0]], "B0": [1, 2, 16002], "gradp0": [16001, 0, 1], "C0": 2}
 {"L": 6, "prime": 32003, "parameters": {"h": 1}, "residual_max": 0, "G": 15997, "invariant_cross": [0, 262, 262], "strain_twice": [[0, 0, 0], [0, 0, 0], [0, 0, 0]], "B0": [1, 16003, 16002], "gradp0": [1, 32002, 1], "C0": 2}
 {"L": 6, "prime": 32003, "parameters": {"h": "1/2", "c": 2, "a": "3/2", "b": "1/3", "z0": "1/5"}, "residual_max": 0, "G": 28277, "invariant_cross": [0, 21092, 10546], "strain_twice": [[0, 0, 0], [0, 0, 0], [0, 0, 0]], "B0": [16003, 15470, 1067], "gradp0": [6668, 8000, 16003], "C0": 2}
+{"L": 6, "prime": 32003, "seed": "flux_scaled", "residual_max": 0, "G": 4, "invariant_cross": [0, 0, 24], "strain_twice": [[0, 0, 32002], [0, 0, 32001], [32002, 32001, 0]], "B0": [32001, 1, 1], "gradp0": [32000, 31997, 0], "C0": 32000}
 {"L": 6, "prime": 32009, "parameters": {"h": 0}, "residual_max": 0, "G": 32003, "invariant_cross": [0, 31989, 0], "strain_twice": [[0, 0, 0], [0, 0, 0], [0, 0, 0]], "B0": [1, 2, 16005], "gradp0": [16004, 0, 1], "C0": 2}
 {"L": 6, "prime": 32009, "parameters": {"h": 1}, "residual_max": 0, "G": 16000, "invariant_cross": [0, 262, 262], "strain_twice": [[0, 0, 0], [0, 0, 0], [0, 0, 0]], "B0": [1, 16006, 16005], "gradp0": [1, 32008, 1], "C0": 2}
 {"L": 6, "prime": 32009, "parameters": {"h": "1/2", "c": 2, "a": "3/2", "b": "1/3", "z0": "1/5"}, "residual_max": 0, "G": 30763, "invariant_cross": [0, 54, 27], "strain_twice": [[0, 0, 0], [0, 0, 0], [0, 0, 0]], "B0": [16006, 12272, 7469], "gradp0": [30676, 24006, 16006], "C0": 2}
+{"L": 6, "prime": 32009, "seed": "flux_scaled", "residual_max": 0, "G": 4, "invariant_cross": [0, 0, 24], "strain_twice": [[0, 0, 32008], [0, 0, 32007], [32008, 32007, 0]], "B0": [32007, 1, 1], "gradp0": [32006, 32003, 0], "C0": 32006}
 EXACT MODULAR MHS SEED CHECKS PASSED

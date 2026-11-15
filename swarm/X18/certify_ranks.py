@@ -8,7 +8,7 @@ import argparse,hashlib,json,time
 from pathlib import Path
 import numpy as np
 from flint import nmod_mat
-from seeds import seed,diagnostics
+from seeds import seed,scaled_seed,diagnostics
 from linearize import jacobian,directional
 
 
@@ -24,12 +24,13 @@ def main():
     ap.add_argument('--cases',default='rotation')
     ap.add_argument('--output',default='rank_certificates')
     args=ap.parse_args();records=[]
-    cases={'rotation':dict(c=2),'screw':dict(c=2,h=1),
+    cases={'rotation':dict(c=2),'screw':dict(c=2,h=1),'scaled':dict(c=1),
            'generic':dict(c=2,h='1/2',a='3/2',b='1/3',z0='1/5')}
     for L in map(int,args.levels.split(',')):
         for name in args.cases.split(','):
             for p in map(int,args.primes.split(',')):
-                t0=time.time();S,X=seed(L,p,**cases[name]);dg=diagnostics(S,X)
+                t0=time.time();maker=scaled_seed if name=='scaled' else seed
+                S,X=maker(L,p,**cases[name]);dg=diagnostics(S,X)
                 assert dg['residual_max']==0,dg
                 assert dg['G'] and any(dg['invariant_cross']),dg
                 A=jacobian(S,X)

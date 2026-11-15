@@ -66,6 +66,39 @@ coefficients. Their equations and U guards passed independent checks.
 Next: two-prime ranks at rotation and two screws; full written geometry
 and transfer proof audit; derive the local IFT theorem and scope.
 
+## Round 2: theorem established; final audits in progress
+
+`theorem.md` now states and proves local magnetic rigidity near regular
+symmetric pressure equilibria on U, with dp0*C0*G0!=0. The criterion is
+rank J_L=n_L-(5L+13). Geometry: `symmetric_geometry.md` proves Sym_m
+dimension4m+5 and analytic extension sections; `tail_geometry.md` proves
+full transfer rankL-3 at all flux-scaled Killing data, exact N_L dimension
+5L+13 and the IFT step; `germ_rigidity.md` proves the smooth/formal upgrade
+using K=u/a(p), a'/a=(C'-D)/C. Root and two proof agents independently
+audited the transfer coefficients and symmetric-family dimension.
+
+Two-prime certificates at FOUR seeds (rotation, two screws, flux-scaled
+translation) agree: exact Q ranks673/901/1174 at L9/10/11, using the
+geometric upper bound plus nonzero rational minors. The flux-scaled seed
+has S_u!=0 on U and refutes the unqualified normalization in the brief.
+All full-rank computations ended successfully. Files
+`runs/rank_certificates.{json,txt}` and
+`runs/scaled_rank_certificates.{json,txt}` retain every minor index and
+determinant. Exact independent directional-derivative and high-level
+finite-difference checks passed at every matrix.
+
+The universal syzygy count proves L6-8 cannot satisfy the criterion;
+stage9 is first possible and is attained. At the certified seeds the
+stage10/11 genuine-condition derivative ranks are12/13. The five normal
+kernel directions are top tails; symmetric older directions contribute
+five, unlike M19's generic seven.
+
+Remaining: supplemental exact audit of the written transfer formula,
+final independent theorem review, artifact audit and result.md. No
+open all-symmetric-point claim: exceptional all-minor loci, C0=0 and
+pressure-critical strata, far-from-symmetry germs and global tori remain
+unresolved. Outcome (a) of mission is achieved once final audits finish.
+
 Next: implement exact Jacobian and certify seed ranks, then match the
 kernel dimensions against the actual symmetric-plus-tail family. Finite
 jets will not be called fields, and no outcome is yet established.
