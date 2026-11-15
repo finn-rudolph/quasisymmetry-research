@@ -96,7 +96,7 @@ above. Use the center R=R0,z=R0 sqrt(a/(2c)); then psi=aR0^4/2 lies inside
 the toroidal region. On each connected parameter component a,c,R0>0,
 I>0 or I<0, all stage coefficients, guards and cleared selected minor
 are real analytic functions. At the displayed positive-I example their
-product is nonzero. The reflected/reversed-field negative-I example
+product is nonzero. The reflected negative-I example
 also has the same nonzero rank and guards: reflection across a meridional
 plane changes only I in the displayed family.
 The MHS equations and rank criterion are invariant under this invertible
@@ -119,3 +119,13 @@ other Grad-Shafranov profiles, remain unclassified here.
 
 All imports from X18/M19 are read-only, with bytecode disabled by the
 wrapper. Every artifact is written in X25.
+
+Independent validation: `audit_solovev.py` checks the whole parametric
+force balance symbolically and reconstructs every cleared Jacobian entry
+using `independent_assembly.py`, copied from X21 with output paths moved
+to X25. Its monomial order and forward polynomial differentiation differ
+from X18's rational first-variation assembly. All559215 entries agree
+at EACH prime40009,40031. Independent673-minor residues are5826,10055;
+indices/hashes are in `runs/independent_solovev_audit.json`. A separate
+written topology/propagation/genericity review is `solovev_proof_audit.md`.
+These checks have all completed successfully.

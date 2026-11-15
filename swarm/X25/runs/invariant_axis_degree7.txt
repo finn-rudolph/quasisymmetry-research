@@ -1,0 +1,5 @@
+degree 7 shape (116, 108) c c
+consistent False
+obstruction 32*c**2*(7040*c**3 - 35248*c**2 + 32229*c - 9472)
+gcd 32*c**2*(7040*c**3 - 35248*c**2 + 32229*c - 9472)
+certificate /home/d92/Code/mhd/swarm/X25/runs/invariant_axis_degree7_certificate.json

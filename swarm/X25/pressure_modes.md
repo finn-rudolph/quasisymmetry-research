@@ -226,3 +226,113 @@ global periodic linearized problem, but cannot be substituted for a
 classification of V(B) or local rank regularity. No general pressure
 finite-type theorem, extension across the magnetic axis, or spectral
 bound is asserted here.
+
+## 6. Nonzero modes at a magnetic axis: value determination and n=+/-1
+
+The following result is independent of force balance. It uses the real
+axisymmetric divergence-free flux representation in (1), with analytic
+psi,I, R0>0 and I0=I(psi(R0,z0))!=0. Suppose
+
+    psi_R(R0,z0)=psi_z(R0,z0)=0.                  (11)
+
+Thus the circle over (R0,z0) is a poloidal null with nonzero toroidal
+field. A positive definite flux Hessian gives an ordinary elliptic
+magnetic axis, but is not needed for this result. The analytic mode
+coefficients are required to extend to this point; a mode defined only
+on a punctured meridional annulus is outside the statement.
+
+**Theorem 4.** For every nonzero real n (in particular every nonzero
+integer angular frequency), a complex analytic mode satisfying (4) is
+uniquely determined by its value at the poloidal null. Consequently its
+complex solution space has dimension at most two. For n=+1 and n=-1
+this space is exactly the respective two-dimensional Euclidean Killing
+space displayed in Section 2. The same value-uniqueness conclusion
+holds for formal Taylor solutions at the null; convergence of arbitrary
+formal solutions for other n is not asserted.
+
+**Proof.** Subtract two solutions with the same value. Assume their
+difference is nonzero and has zero value, and let m>=1 be the smallest
+nonzero total degree among all three coefficient functions a,b,c. Put
+x=R-R0,y=z-z0, and write homogeneous terms as a_m,b_m,c_m. At the null,
+
+    q=alpha x+beta y+O(2),
+    r=beta x+gamma y+O(2),
+    alpha=psi_RR, beta=psi_Rz, gamma=psi_zz
+
+with real alpha,beta,gamma. The degree m-1 radial and axial equations
+in (4) are respectively I0 partial_x b_m=0 and
+I0 partial_y b_m=0. Since b_m is homogeneous of positive degree, b_m=0.
+Then the degree m toroidal equation in (4) is 2I0 a_m/R0=0: all terms
+T and U of degree m-1 have just vanished, and r,q start at degree one.
+Hence a_m=0. The degree m-1 divergence equation now gives
+partial_y c_m=0, so
+
+    c_m=d x^m, d!=0.                              (12)
+
+Here d may be complex. Let b_(m+1) denote the next homogeneous toroidal
+coefficient. The degree m radial and axial equations give
+
+    partial_x b_(m+1)
+        =(m d/I0)x^(m-1)(alpha x+beta y),
+    partial_y b_(m+1)
+        =-(m d/I0)x^(m-1)(beta x+gamma y)
+                           -(i n d/R0)x^m.       (13)
+
+Terms from variations of 1/R or I have strictly higher degree, since
+all relevant lower b and a terms are zero. Equality of mixed derivatives
+in (13) yields
+
+    0=m d [ ((m+1)beta/I0+i n/R0)x^(m-1)
+                +(m-1)gamma/I0*x^(m-2)y ].       (14)
+
+For m=1 the second term in brackets is absent. The coefficient
+(m+1)beta/I0+i n/R0 has nonzero imaginary part because the background
+and n are real, n!=0 and R0>0. Equation (14) contradicts d!=0. Thus
+the difference vanishes as a formal series and, in the analytic case,
+as a germ. Analytic continuation gives uniqueness on any connected
+common meridional domain.
+
+At the null the zeroth-order toroidal equation gives a0+i n b0=0;
+therefore the value lies in a two-dimensional complex subspace. The
+value-injectivity just proved gives the dimension bound. At n=1 the
+Killing modes (1,i,0) and (z,i z,-R) have values at the null whose
+(a,c) pairs are (1,0) and (z0,-R0). They span that value subspace since
+R0!=0. Every mode therefore equals the Killing combination having its
+value. Complex conjugation gives n=-1. QED.
+
+For single-valued global analytic fields on a solid torus with such a
+circular axis, Theorem 4 excludes non-Killing n=+/-1 strain modes. In
+the FULL periodic linearized problem Corollary 3 also excludes a
+non-Killing n=0 part. Hence its possible symmetry-breaking frequencies
+are confined to |n|>=2. Each such frequency has at most two complex
+analytic strain modes and is fixed by its axis value; higher
+compatibility can reduce that number. No argument here excludes those
+remaining frequencies, bounds their number, or turns their finite jets
+into actual fields.
+
+### Restricted control: a purely toroidal field
+
+For B=I0 e_phi/R with constant I0!=0, equations (4) reduce, at n!=0, to
+
+    a=-i n b, b_R=(1-n^2)b/R,
+    c=i R b_z/n, b_zz=n^2(1-n^2)b/R^2.
+
+Differentiating the last equation in R and comparing with two z
+derivatives of the preceding b_R equation gives
+
+    2 n^2(1-n^2)b/R^3=0.
+
+Thus only n=+/-1 modes survive, and these are the Killing modes. At n=0,
+however, c may be any function of R, while a=0 and b is a constant
+multiple of R. Hence this degenerate field has infinitely many invariant
+strain modes. It has G=0 and no regular poloidal flux geometry, so it is
+outside the mission's U hypotheses. Arbitrary poloidal-gradient terms
+enter mixed compatibility at a genuine magnetic axis; the factor above
+has not been proved to survive that generalization. This calculation is
+a restricted exact control, not a frequency bound for nested-torus data.
+
+The independent algebraic audit of Theorem 4 is
+`swarm/X25/pressure_modes_audit.md`. In particular the formal n=+/-1
+spaces are also exactly Killing: match their axis values by the two
+actual Killing modes and use formal uniqueness. These particular
+formal modes therefore converge.
