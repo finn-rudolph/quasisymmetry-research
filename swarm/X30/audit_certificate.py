@@ -13,17 +13,26 @@ from flint import fmpq_mpoly_ctx, fmpq_mpoly
 
 ap=argparse.ArgumentParser()
 ap.add_argument('prefix')
+ap.add_argument('--model',help='Optional exact-Q JSON model with variables/equations')
 args=ap.parse_args()
 start=time.time()
-source=Path('swarm/X28/runs/circular_parametric_linear_reduced.sing')
-text=source.read_text()
-assert text.startswith('ring r=0,(sat,h,P,x,w),dp;')
-parts=text.split('ideal I=',1)[1].split(';',1)[0].split(',')
-assert len(parts)==7
-C=fmpq_mpoly_ctx.get(('s0','h','P','x','w'),ordering='degrevlex')
-generators=[fmpq_mpoly(f.replace('sat','s0'),C) for f in parts]
-s0,h,P,x,w=C.gens()
-assert generators[-1]==s0*x*w*(w-1)-1
+if args.model:
+    source=Path(args.model)
+    model=json.loads(source.read_text())
+    assert model.get('prime',0)==0
+    names=model['variables'];parts=model['equations']
+    C=fmpq_mpoly_ctx.get(tuple(names),ordering='degrevlex')
+    generators=[fmpq_mpoly(f,C) for f in parts]
+else:
+    source=Path('swarm/X28/runs/circular_parametric_linear_reduced.sing')
+    text=source.read_text()
+    assert text.startswith('ring r=0,(sat,h,P,x,w),dp;')
+    parts=text.split('ideal I=',1)[1].split(';',1)[0].split(',')
+    assert len(parts)==7
+    C=fmpq_mpoly_ctx.get(('s0','h','P','x','w'),ordering='degrevlex')
+    generators=[fmpq_mpoly(f.replace('sat','s0'),C) for f in parts]
+    s0,h,P,x,w=C.gens()
+    assert generators[-1]==s0*x*w*(w-1)-1
 sum_product=C.constant(0)
 records=[]
 for i,f in enumerate(generators,1):
@@ -39,7 +48,7 @@ for i,f in enumerate(generators,1):
                     'sha256_uncompressed':hashlib.sha256(raw).hexdigest()})
     print('multiplier',i,'terms',len(multiplier),'accumulated_terms',len(sum_product),flush=True)
 assert sum_product==C.constant(1),'Exact polynomial sum is not 1'
-out={'verified':True,'identity':'sum_(i=1)^7 multiplier_i*original_generator_i=1',
+out={'verified':True,'identity':'sum_i multiplier_i*input_generator_i=1',
      'arithmetic':'python-flint fmpq_mpoly, exact rational coefficients',
      'source':str(source),'source_sha256':hashlib.sha256(source.read_bytes()).hexdigest(),
      'multipliers':records,'elapsed_seconds':time.time()-start}

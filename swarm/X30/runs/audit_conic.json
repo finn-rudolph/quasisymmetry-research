@@ -1,0 +1,16 @@
+{
+  "verified": true,
+  "rows": 6,
+  "method": "independent SymPy substitution and exact expansion",
+  "x_shifts": [
+    2,
+    1,
+    1,
+    1,
+    2,
+    2
+  ],
+  "source_sha256": "4798cab124b02ef4fad0246b5db6157127e47f29a1be4e799f333daae6a0e2f3",
+  "conic_sha256": "ec41336f9a39d8f15c75a055e1412a2033eda453dcb3c7ef963eb36e01a49d29",
+  "seconds": 1.754535436630249
+}

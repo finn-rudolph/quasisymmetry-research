@@ -1,0 +1,7 @@
+shift 2 old degree 13 new degree 7 terms 81
+shift 1 old degree 11 new degree 6 terms 63
+shift 1 old degree 11 new degree 6 terms 89
+shift 1 old degree 16 new degree 8 terms 216
+shift 2 old degree 19 new degree 9 terms 277
+shift 2 old degree 19 new degree 9 terms 277
+EXACT_SUBSTITUTION_PASS

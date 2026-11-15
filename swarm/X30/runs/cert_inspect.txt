@@ -1,0 +1,10 @@
+0 degree 7 terms 81 lm (0, 0, 1, 5, 1, 0) lc -44
+1 degree 6 terms 63 lm (0, 0, 1, 3, 1, 1) lc -42
+2 degree 6 terms 89 lm (0, 0, 1, 3, 1, 1) lc 56
+3 degree 8 terms 216 lm (0, 1, 1, 5, 1, 0) lc -7744
+4 degree 9 terms 277 lm (0, 1, 1, 6, 1, 0) lc 36608
+5 degree 9 terms 277 lm (0, 1, 1, 6, 1, 0) lc 22528
+6 degree 2 terms 2 lm (0, 0, 0, 0, 2, 0) lc 1
+7 degree 3 terms 3 lm (1, 0, 0, 1, 1, 0) lc -1
+leading_cancel 2 1 degree 6 terms 84
+leading_cancel 5 4 degree 9 terms 265

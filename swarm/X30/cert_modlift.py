@@ -1,8 +1,9 @@
 """Modularly reconstruct actual Bezout multipliers, with exact final check."""
 import argparse,pathlib,subprocess,time,json,resource,gzip,os
-ap=argparse.ArgumentParser();ap.add_argument('--seconds',type=int,default=180);ap.add_argument('--prime',type=int,default=0);a=ap.parse_args()
+ap=argparse.ArgumentParser();ap.add_argument('--seconds',type=int,default=180);ap.add_argument('--prime',type=int,default=0);ap.add_argument('--conic',action='store_true');a=ap.parse_args()
 base=pathlib.Path('swarm/X30/runs');src=pathlib.Path('swarm/X28/runs/circular_parametric_linear_reduced.sing').read_text();body=src.split('ideal I=',1)[1].split(';',1)[0].replace('sat','s0')
-prefix=base/('cert_modlift_'+str(a.prime));ring='ring r='+str(a.prime)+',(s0,h,P,x,w),dp;\nideal I='+body+';\n'
+prefix=base/('cert_modlift_'+('conic_' if a.conic else '')+str(a.prime));ring='ring r='+str(a.prime)+',(s0,h,P,x,w),dp;\nideal I='+body+';\n'
+if a.conic: ring=pathlib.Path('swarm/X30/runs/cert_conic.sing').read_text().replace('ring r=0,','ring r='+str(a.prime)+',')
 script='system("--cpus",1);\nLIB "modular.lib";\n'+ring
 script+='''proc solveLift(ideal A){matrix T=lift(A,ideal(1));print("PRIME_LIFT_DONE");return(T);}
 proc always(alias list A){return(1);}

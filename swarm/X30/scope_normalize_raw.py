@@ -25,7 +25,9 @@ opener = gzip.open if args.source.endswith('.gz') else open
 with opener(args.source, 'rb') as f:
     raw = pickle.load(f)
 
-old_names = 'eta nu P z b20 b2c b31 b33 b40 b42 b44 j P2 I4 k2 t2'.split()
+direct = 'y' in raw
+old_names = ('y nu p w c20 c2c c31 c33 c40 c42 c44 J Q K k2 T'.split() if direct else
+             'eta nu P z b20 b2c b31 b33 b40 b42 b44 j P2 I4 k2 t2'.split())
 old = tuple(s.Symbol(name) for name in old_names)
 eta, nu = old[:2]
 new_names = 'sat T K2 Q c44 c42 c40 K J c33 c31 c2c c20 p w x y'.split()
@@ -40,6 +42,9 @@ weights = {
     'j': (2, 1, 'J'), 'P2': (4, 0, 'Q'), 'I4': (0, 1, 'K'),
     'k2': (0, 0, 'K2'), 't2': (-2, 1, 'T'),
 }
+if direct:
+    weights={name:(0,0, 'K2' if name=='k2' else name) for name in old_names}
+    weights['nu']=(0,1,None)
 
 def primitive(items):
     """Clear only nonzero rational content, retaining every polynomial factor."""
@@ -88,8 +93,8 @@ for n, rr in raw['constraints']:
             assert (ee - emin) % 4 == 0, ('eta parity failure', n, key, ee, emin)
             assert (vv - vmin) % 2 == 0, ('nu parity failure', n, key, vv, vmin)
             mm = list(mm)
-            mm[new_index['y']] = (ee - emin) // 4
-            mm[new_index['x']] = (vv - vmin) // 2
+            mm[new_index['y']] += (ee - emin) // 4
+            mm[new_index['x']] += (vv - vmin) // 2
             mm = tuple(mm)
             collected[mm] = collected.get(mm, s.Integer(0)) + coefficient
         collected = {k: c for k, c in collected.items() if c}
@@ -99,17 +104,18 @@ for n, rr in raw['constraints']:
                'phase': str(phase), 'removed_eta_power': emin,
                'removed_nu_power': vmin, 'rational_content': str(content),
                'equation': str(poly),
-               'terms': [[co, list(mo)]
+               'terms': [[int(co), [int(power) for power in mo]]
                          for mo, co in sorted(collected.items(), reverse=True)]}
         records.append(rec)
         print('normalized', n, key, 'terms', len(collected), 'eta_power', emin,
               'nu_power', vmin, 'elapsed', round(time.time()-start, 3), flush=True)
 
-assert len(records) == 17, ('unexpected sector count', len(records))
+expected=17 if any(key[3]==2 for _,rr in raw['constraints'] for key in rr) else 11
+assert len(records) == expected, ('unexpected sector count', len(records),expected)
 eqs = [s.sympify(rec['equation'], locals=dict(zip(new_names, new))) for rec in records]
 guard = s.Symbol('sat') * s.Symbol('x') * s.Symbol('y') - 1
 eqs.append(guard)
-metadata = {'source': args.source, 'variables': new_names,
+metadata = {'source': args.source, 'source_type':'direct normalized' if direct else 'original eta', 'variables': new_names,
     'substitutions': {'P': 'eta^2*p', 'z': 'nu*w/eta^2',
         'b20': 'eta^2*c20', 'b2c': 'eta^2*c2c', 'b31': 'eta^3*c31',
         'b33': 'eta^3*c33', 'b40': 'eta^4*c40', 'b42': 'eta^4*c42',
@@ -129,7 +135,7 @@ Path(args.prefix+'.ms').write_text(','.join(new_names)+'\n0\n'+',\n'.join(render
 Path(args.prefix+'.sing').write_text(
     'ring r=0,('+','.join(new_names)+'),dp;\nideal I=\n'+',\n'.join(rendered)+
     ';\nideal G=std(I);\nG;\nquit;\n')
-print('EXACT NORMALIZATION PASS: 17 equations; guard eta*nu != 0 only', flush=True)
+print('EXACT NORMALIZATION PASS:',expected,'equations; guard eta*nu != 0 only', flush=True)
 print('REAL INTERPRETATION: x>0, y>0, all remaining variables real', flush=True)
 print('w=0 and exceptional triangular divisors retained', flush=True)
 print('complete elapsed', round(time.time()-start, 3), flush=True)

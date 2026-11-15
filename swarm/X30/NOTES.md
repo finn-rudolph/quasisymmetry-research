@@ -30,6 +30,27 @@ maximum 4 GB. No network or package installation.
 
 ## Evidence and inherited results
 
+- NEW LEMMA: the omitted pure-torsion first variation at eta=-1 is excluded
+  at epsilon squared for every real nu!=0 on the same beta branch.
+  `scope_torsion_theorem.md` gives the proof; `scope_torsion_audit.py`
+  independently checks all 11 first equations, 18 quadratic entries, two
+  augmented determinants, and a degree-preserving mod101 coprimality witness.
+  This result does not depend on the still-missing generic ideal certificate.
+- Symbolic eta e1 expansion completed. `eta_validate.py` exactly matches
+  every coefficient at eta=-1 to X28 (log eta_mode2_e1_validate.txt).
+  The normalized direct generator through degree3 matches every original
+  symbolic-eta e1 coefficient and every X28 eta=-1 e2 coefficient exactly.
+- Exact all-eta pivot factors (x=nu^2,y=eta^4,w=eta^2*z/nu): E2 loses
+  rank on w=2y-1; E3 on w=2y-2; E4 loses rank only at (y,w)=(3,2),
+  on x*y!=0. All maximal minors saved in normalized_pivots.json.
+  The convenient first E4 pivot also vanishes at w=y-1; another pivot
+  covers that divisor except the stated rank-drop point. No stratum discarded.
+- Parent currently runs direct normalized e2 through order4 (600 s limit,
+  audit_normalized_mode2_e2_driver.txt). Original and conic finite-field
+  multiplier-lift probes each timed out35s. The conic substitution is exactly
+  audited and reduces max total degree19 to9; next certificate probe is
+  direct exact-Q conic slimgb, then homogeneous msolve if needed.
+
 - X28's full eta=-1 generic ideal is reported unit modulo 32003 and 65521;
   msolve rational output reports no solutions. These are not yet our
   characteristic-zero certificate.

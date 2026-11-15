@@ -1,0 +1,3 @@
+JSON matches expression cache; degree, Fourier, reality, stellarator parity PASS 17
+eta=-1 specialization exactly matches every X28 raw coefficient PASS
+COMPLETE seconds 3.8578546047210693

@@ -92,3 +92,48 @@ This criterion is stronger than “the modular basis is `[1]`”: a single
 inhomogeneous modular unit ideal does not imply the rational one is unit.
 For example `(p*x-1)` is proper over Q but reduces to `(1)` modulo `p`.
 The homogeneous degreewise comparison above supplies the missing argument.
+
+## Conic degree reduction: independent audit passed
+
+`cert_conic.py` replaces the original coordinates `(x,w)` by `(x,y,q)`
+subject to `y²=xq`, using `y=xw`, `q=xw²`. These `y,q` are only algebra
+coordinates for the eta=-1 certificate and must not be confused with the
+elongation variable `y=eta^4` in the separate all-eta generator.
+
+Let `f_1,...,f_6` be the six original non-saturation generators and let
+`g_1,...,g_6` be the transformed generators in `runs/cert_conic.json`.
+`audit_conic.py` independently proves by expression substitution and exact
+expansion that
+
+    g_i(h,P,x,xw,xw²)=x^(k_i)*f_i(h,P,x,w),
+    (k_1,...,k_6)=(2,1,1,1,2,2).
+
+The conic formulation adds
+
+    y²-xq=0, s0_new*y*(y-x)-1=0.
+
+Every original common zero maps to a conic common zero by
+
+    y=xw, q=xw², s0_new=sat_old/x.
+
+The original saturation ensures `x!=0`, so the map is defined. The
+displayed identities and the exact saturation substitution prove that it
+preserves all equations.
+
+Conversely the conic saturation forces `y!=0` and `y-x!=0`. The relation
+`y²=xq` then forces `x!=0`. Set
+
+    w=y/x, sat_old=s0_new*x.
+
+Then `q=y²/x=xw²`, every `x^(k_i)` is nonzero, and the transformed
+equations imply all six original equations. The original saturation
+follows from the inverse substitution. These maps are inverse regular
+maps on the stated open sets. In particular the two saturated algebraic
+systems have exactly equivalent existence of common complex zeros; no
+rank or pressure divisor was added or discarded.
+
+The independent audit passed in 1.76 seconds; exact logs and source hashes
+are in `runs/audit_conic.txt` and `runs/audit_conic.json`. This establishes
+the coordinate reduction, **not** that either ideal is the unit ideal.
+The general multiplier checker accepts `--model runs/cert_conic.json`
+when conic multipliers become available.

@@ -1,0 +1,2 @@
+PASS all six exact polynomial substitution identities and both saturation maps
+COMPLETE seconds 1.754535436630249
