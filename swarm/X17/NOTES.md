@@ -105,3 +105,26 @@ Parent and structural/screw subagents audited the tail argument;
 translation subagent is doing one more independent critique.
 Next: parameterized exact tests of other parts of the known exceptional
 translation family, then report what remains unclassified honestly.
+
+## Round 4: extension across the known exceptional family
+
+`family_extension.md` proves a conditional nonlinear theorem throughout
+translation.md's regular ten-parameter chart on U: J10 rank735 and
+augmented mixed/pure rank750 imply the same nonlinear germ rigidity.
+The exact30-family supplies the characteristic-zero upper bound750;
+nonzero modular minors suffice for both Q equalities. Modular TN
+vectors lift because the rational and modular augmented rank is736.
+
+`exceptional_family.py` (analytic construction by translation subagent)
+generates rational jets and an exact generalized mode with level1 zero.
+Parent ran `family_scan.py`:32 targeted parameter choices,31 on U, all31
+certified rigid by735/750 minors mod32003; last case has exact W=0.
+Parameters cover kappa=-2,-1,0,1,2,3, B=0 and complex q0 phase.
+`runs/family_scan.json` (1.21MB) records every minor and parameter.
+This finite certification does not prove all parameter values regular.
+
+Final bounded follow-ups: translation agent derives invariant rotation
+reduction; structural agent examines arbitrary translation-frequency
+modes. Parent runs small regular-screw-axis rank control using exact
+new Cartesian seed family (not cylindrical chart). No universal Exc
+classification or nonsymmetric nonlinear germ claimed.

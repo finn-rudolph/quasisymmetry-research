@@ -1,0 +1,16 @@
+{"L": 9, "q": "1/2", "cubic_cos": 0, "prime": 32003, "G": 4, "W": 3925, "rank": 553, "target": 553, "nullity": 41, "status": "maximal_Q", "seconds": 0.42255687713623047}
+{"L": 9, "q": "1/2", "cubic_cos": 1, "prime": 32003, "G": 4, "W": 3865, "rank": 553, "target": 553, "nullity": 41, "status": "maximal_Q", "seconds": 0.4172630310058594}
+{"L": 9, "q": "1", "cubic_cos": 0, "prime": 32003, "G": 4, "W": 31942, "rank": 553, "target": 553, "nullity": 41, "status": "maximal_Q", "seconds": 0.4151146411895752}
+{"L": 9, "q": "1", "cubic_cos": 1, "prime": 32003, "G": 4, "W": 31870, "rank": 553, "target": 553, "nullity": 41, "status": "maximal_Q", "seconds": 0.41343235969543457}
+{"L": 9, "q": "2", "cubic_cos": 0, "prime": 32003, "G": 4, "W": 0, "status": "outside_U_modp", "seconds": 0.0017082691192626953}
+{"L": 9, "q": "2", "cubic_cos": 1, "prime": 32003, "G": 4, "W": 31907, "rank": 553, "target": 553, "nullity": 41, "status": "maximal_Q", "seconds": 0.4134223461151123}
+{"L": 9, "q": "-1", "cubic_cos": 0, "prime": 32003, "G": 4, "W": 31940, "rank": 553, "target": 553, "nullity": 41, "status": "maximal_Q", "seconds": 0.40909910202026367}
+{"L": 9, "q": "-1", "cubic_cos": 1, "prime": 32003, "G": 4, "W": 31916, "rank": 553, "target": 553, "nullity": 41, "status": "maximal_Q", "seconds": 0.4116697311401367}
+{"L": 10, "q": "1/2", "cubic_cos": 0, "prime": 32003, "G": 4, "W": 3925, "rank": 736, "target": 736, "nullity": 44, "status": "maximal_Q", "seconds": 0.8178591728210449}
+{"L": 10, "q": "1/2", "cubic_cos": 1, "prime": 32003, "G": 4, "W": 3865, "rank": 736, "target": 736, "nullity": 44, "status": "maximal_Q", "seconds": 0.8182082176208496}
+{"L": 10, "q": "1", "cubic_cos": 0, "prime": 32003, "G": 4, "W": 31942, "rank": 736, "target": 736, "nullity": 44, "status": "maximal_Q", "seconds": 0.8152687549591064}
+{"L": 10, "q": "1", "cubic_cos": 1, "prime": 32003, "G": 4, "W": 31870, "rank": 736, "target": 736, "nullity": 44, "status": "maximal_Q", "seconds": 0.8200745582580566}
+{"L": 10, "q": "2", "cubic_cos": 0, "prime": 32003, "G": 4, "W": 0, "status": "outside_U_modp", "seconds": 0.002221345901489258}
+{"L": 10, "q": "2", "cubic_cos": 1, "prime": 32003, "G": 4, "W": 31907, "rank": 736, "target": 736, "nullity": 44, "status": "maximal_Q", "seconds": 0.8346762657165527}
+{"L": 10, "q": "-1", "cubic_cos": 0, "prime": 32003, "G": 4, "W": 31940, "rank": 736, "target": 736, "nullity": 44, "status": "maximal_Q", "seconds": 0.8374290466308594}
+{"L": 10, "q": "-1", "cubic_cos": 1, "prime": 32003, "G": 4, "W": 31916, "rank": 736, "target": 736, "nullity": 44, "status": "maximal_Q", "seconds": 0.8560512065887451}

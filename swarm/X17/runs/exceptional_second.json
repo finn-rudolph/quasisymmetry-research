@@ -1,0 +1,33 @@
+{
+  "params": {
+    "A": "1",
+    "B": "0",
+    "gamma": "1",
+    "D": "-1",
+    "kappa": "0",
+    "q0": [
+      "1",
+      "0"
+    ]
+  },
+  "results": [
+    {
+      "L": 9,
+      "prime": 32003,
+      "rank": 552,
+      "nullity": 42,
+      "seed_and_linear_mode_verified": true,
+      "G": "2",
+      "W": "4"
+    },
+    {
+      "L": 10,
+      "prime": 32003,
+      "rank": 735,
+      "nullity": 45,
+      "seed_and_linear_mode_verified": true,
+      "G": "2",
+      "W": "4"
+    }
+  ]
+}

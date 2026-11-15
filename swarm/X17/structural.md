@@ -334,3 +334,14 @@ neighborhood, proving Euclidean symmetry. For formal germs, substitute
 the formally translated jets into (5); the formal-domain argument gives
 the same conclusion. This is local rigidity at the specified exceptional
 seed and its neighborhood, not a classification of every point of Exc.
+
+The construction is now completed in `tail30.md` and has been independently
+checked against M18's explicit formulas. Its five level9 directions are
+ker T10 within stream plus A, and the normalized exceptional mode has
+zero level1. Therefore its interaction with those tails first appears
+at level10 and stays in the seven-dimensional stream image. It is
+cancelled by a level9 symbol correction and then a level10 correction;
+all fifteen top-symbol parameters remain free. This proves the exact
+30-dimensional D required above. Combined with the exact-Q ranks,
+Theorem S5 therefore applies at the inverse-Gaussian seed, with no
+remaining conditional step in this local conclusion.

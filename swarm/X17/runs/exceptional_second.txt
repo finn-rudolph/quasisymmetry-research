@@ -1,0 +1,2 @@
+{"L": 9, "prime": 32003, "rank": 552, "nullity": 42, "seed_and_linear_mode_verified": true, "G": "2", "W": "4"}
+{"L": 10, "prime": 32003, "rank": 735, "nullity": 45, "seed_and_linear_mode_verified": true, "G": "2", "W": "4"}
