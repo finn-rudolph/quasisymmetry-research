@@ -1119,3 +1119,55 @@ the 396 high columns), LOW-JET CERTIFICATE PASSED.
 - Status: undecided. The general invariant elimination blew up after stage 7 (726871 terms); the fixed-slice stage-11
   model is small (8 variables, ~90 s in msolve), so a sweep / parametric elimination over the five second-jet
   parameters is feasible here (lane X29).
+
+## M21 (Claude, Fable; vacuum stage 10 on U: structure of the 28 conditions), ended 15 Nov
+
+Rerun here: `iso_sym2.py` (symbolic n: second-generation transfer images match the predicted closed form for every
+listed term); `x7_rigidity.py 10 2 40009` (NEW prime): rank J_9 = 560, rank J_10 = 744, nullities 34 / 36 = 2L + 16
+(the tail-extended rank-one family), all eight magnetic tangent directions present. Lemma A was independently confirmed
+by X24 (`swarm/X24/strain_check.py`, exact symbolic).
+
+- **Lemma A / A' (the level-L conditions are the Taylor coefficients of a first-order operator LINEAR in the strain,
+  Delta(u.grad F) = 2 div(S grad F) + 4 Hess(chi) : grad_B S + terms in [u,B], div u; it equals minus the linearised
+  Ricci(B,B) and vanishes on all of V(B)): ACCEPTED.**
+- Lemma B (the non-absorbed conditions come from the ideal xi_z (xi.u0, |xi|^2): 1, 4, 8, 13, 19 at L = 6..10),
+  Lemma C1 (ridge junk killed two levels up iff W != 0) and **Proposition C2 (second-generation transfer injective on
+  the 5 junk directions iff a Q kappa W0 != 0, Q the Hopf differential of the level surface; now proved for symbolic n):
+  ACCEPTED in outline** (closed forms reproduced). On U with S(0) != 0 the only real degeneracy is the umbilic locus.
+- **Corollary D (finite type: for n >= 6 the level-n part is determined at stage n+2; non-symmetric germs on U off the
+  umbilic locus are determined by their 5-jet) and Corollary E (stage 10 = explicit 14-dim absorbed space + 14 genuine
+  conditions on the 3-jet): ACCEPTED in outline.**
+- **Lemma F (X15-type isolation of X7's rank-one cylindrical germs from U at stages 9, 10): ACCEPTED** (ranks
+  reproduced; rests on X7's Theorem V, accepted in outline). Stages 6-8 do not isolate (CLAIM, mod p).
+- Exports for the cluster (`core_export.md`): stage 10 over X13's fixed second jet as A63 (63 variables, degree 4) and
+  M33 (33 variables, degree 7); not fewer variables than X13's 17, only lower degree; validated against M16's residual
+  and at X7's exact solution. Local msolve under 4 GB ran out of memory: no evidence either way.
+- Status: stage 10 on U with S_u(0) != 0 undecided; blocked by the nonlinear core at levels 3-5 (the 14-dim family of
+  3-jets reaching stage 9 has no known parametrisation).
+
+## X28 (Codex, gpt-6-astra ultra; near-axis expansion, structurally), ended 15 Nov
+
+Rerun here: `audit_circular_certificate.py` (four real branches by exact Sturm count; modular obstruction certificate
+PASS), `audit_exceptional_symbolic.py` (resultants reproduced; gcd 1 over Q and mod 101: every nonzero-nu
+specialisation on P = 2, z = nu obstructed at second order), `vacuum_near_circle.py` (quadratic transform integrals
+42, 408, 1860 pi A Z for modes 2, 3, 4: PASS).
+
+- **Explicit axis-only hierarchy (smooth regular closed axis, non-vanishing curvature, eta nu != 0): after the periodic
+  sigma Riccati equation, the third / fourth order compatibility conditions are explicit ODEs on the axis
+  (f_n = (n+1) c1 / [n(n-1) nu d], c2 = ... = c_{n-1} = 0, (n-1) nu c0 + c1' + 2(a'/a + nu sigma) c1 = 0); pressure
+  extension with the explicit terminal identity: ACCEPTED in outline.** No sign argument found.
+- Nearly circular vacuum axes: nu = O(eps^2) with the exact quadratic coefficient (indefinite): ACCEPTED (reproduced).
+- **Exact exclusion at (eta, nu, P) = (-1, 1/4, 1/8), stellarator-symmetric n = 2: all four real first-order branches
+  obstructed at second order; both exceptional divisors z = 0 and z = nu excluded for every real nu != 0 (eta = -1):
+  ACCEPTED** (certificates reproduced). Local branchwise factorisation through (eta, nu, P): accepted in outline.
+- **Generic eta = -1 case: X28 left it open (exact-Q Singular timed out). Orchestrator's computation:** X28's exported
+  system `runs/circular_parametric_linear_reduced.sing` (variables sat, h, P, x = nu^2, w = z/nu; five equations linear
+  in h, the branch polynomial, and the saturation sat*x*w*(w-1) - 1) is the UNIT IDEAL modulo 32003 and 65521 (msolve,
+  reduced Groebner basis [1]), and msolve over Q reports no solutions ([-1], 0.5 s). Caution: msolve does not parse
+  parentheses; the saturation must be expanded (sat*x*w^2 - sat*x*w - 1), otherwise it returns a spurious
+  positive-dimensional basis. msolve's rational mode is multi-modular, so this is strong evidence, not a certificate;
+  an exact Singular std + lift over Q (Bezout certificate) was started. If it holds: for eta = -1 (stellarator-
+  symmetric, unit circle, pure n = 2 first variation, non-resonant beta branch), every nearly circular deformation is
+  obstructed at second order in eps, generically and on both exceptional divisors.
+- Open: other eta (only eta = -1 treated), other modes and asymmetric bases, resonant beta branches, the 3D-axis
+  conditions' zero set or a sign argument.
