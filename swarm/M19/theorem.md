@@ -166,3 +166,10 @@ vanish to round-off and u(one-system) = X_s, [Phi]_0..6 ~ 0. So chart stage N co
 stage-11 question in the chart is the question [Phi]_7 = 0 on Cartesian Z_10 (both: 19 new conditions on an 8-dimensional
 family). `cfiber.py` minimises |[Phi]_7| over the exact Cartesian stage-10 fibre over the 6-jet (coupling rank 17):
 7.0e-8 (pin_curve), 1.8e-10 (newE), 2.3e-7 (face_B_finer), small where X11's chart objective is small.
+
+C4. Relation to M2's third-order hidden condition (exact, `transfer_struct.py`, L = 6..9, B0 = e_z, random Z_3 point):
+the whole image of the newest transfer T_L lies in ker((u0.grad)(B0.grad)) (rank of (u0.grad)(B0.grad) T_L = 0; the
+stream part by Lemma 2, the remaining rank-2 part as computed). Hence the conditions [(u0.grad)(B0.grad) Phi]_{L-6}
+(C(L-4,2) of them) are never absorbed by the newest kernel: principal symbol (xi.u)(xi.B), the form M2 identified in the
+chart for chi = (u.grad)(B.grad) rho + ..., with Phi in place of rho. In Cartesian coordinates coker T_L is these plus
+L-6 further directions (C(L-2,2) - (L-1) = C(L-4,2) + (L-6)), which the chart's larger newest kernel (2l+6) absorbs.

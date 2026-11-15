@@ -115,6 +115,16 @@ for L in range(4, Lmax + 1):
         e = R.zero(); e[R.idx[m]] = 1
         Dz[:, j] = S.deg_part(R.d(e, 2), L - 5) if L >= 5 else 0
     rz = rank((Dz @ T) % P) if L >= 5 else 0
+    # (u0.grad)(B0.grad) on the image: B0 = e_z, u0 = (u0x, u0y, u0z)
+    ruB = -1
+    if L >= 6:
+        Q2 = np.zeros((comb(L - 4, 2), comb(L - 2, 2)), dtype=np.int64)
+        for j, m in enumerate(hom(L - 4)):
+            e = R.zero(); e[R.idx[m]] = 1
+            dz = R.d(e, 2)
+            v = S.red(sum(int(u0[k]) * R.d(dz, k) for k in range(3)))
+            Q2[:, j] = S.deg_part(v, L - 6)
+        ruB = rank((Q2 @ T) % P)
     line = (f"L={L}: dim K {Km.shape[1]}, rank T {rT} (L-1={L - 1}); stream formula (w.grad)Lap psi on {nst} psi: "
-            f"{ok_formula}; rank d_z T = {rz}")
+            f"{ok_formula}; rank d_z T = {rz}; rank (u0.grad)(B0.grad) T = {ruB}")
     print(line + f"  ({time.time() - t0:.0f}s)", flush=True)
