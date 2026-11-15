@@ -140,6 +140,15 @@ content gives a much steeper law (p ~ 6-10 as seen outside), an optimiser/repres
   So at the smallest radius the m=1 content scales like rho^3 (third order, compensated by rho^1 terms) while
   .15 -> .075 gave m1 3.8-4.1. Either W0375 has not converged its m=1 content yet, or a small third-order
   (GB) m=1 term takes over below rho ~ .05. To decide: re-validate at the W0375 stall.
+- W0375 STALLED at it 38 (< 0.95% over 4 its): total 1.054e-10, lin floor 9.78e-11 (.93 x); W0375_end.npz.
+  Validated at NSTEP 1024 (spec_W0375end.jsonl, 11 independent lines): rms 4.3-5.8e-11 inside, 9.4e-11 at .0375,
+  outside 2.7e-10 (.044), 6.0e-10 (.05), 1.9e-9 (.0625). Per-m scaling W075_end -> W0375_end at matched x:
+  m0 3.9-4.1, m2 3.9-4.2, m4 3.8-4.0, m5 4.4-4.5, m3 3.1-4.7, and m1 2.9-3.1 at EVERY x up to 1.33 (3.4-3.7 at
+  x 1.67-2). So the m=1 cubic scaling is real at the stall: a THIRD-ORDER m=1 term (compensated by rho^1, same
+  profile shape at both radii, ratio exactly 8) with a small coefficient: m1 at the edge ~4.1e-11 at rho .0375,
+  i.e. c3 ~ 7.8e-7 rho^3, against the fourth-order content (m0, m2, m4 ~5e-11 at .0375: c4 ~ 2.5e-5 rho^4,
+  3-4e-5 from the totals). Crossover rho* = c3/c4 ~ .03: fourth order dominates the floor for rho_max >= .05,
+  the third-order (Garren-Boozer) m=1 term below. Consistent with .15 -> .075 m1 exponents 3.8-4.1 (mixture).
 - chain6.sh: W0375 to stall (< 1% over 4 its) -> QH warm start from H1 at rho_max .125 (NSTEP 192) -> QH .0625.
 
 ## Plan
