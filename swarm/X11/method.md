@@ -155,3 +155,10 @@ minimum when that step remains large or the relative gradient is nonzero.
 Rank and physical guards are checked at the accepted jets and trial endpoints.
 No claim is made that every continuous interpolation between them satisfies
 the same guards. Later logs also retain signed beta0 beta_p/|u0|^2.
+
+After detecting a signed-rank jump in C, final X5/Phi followups use
+`--hold-signs`: the signs of beta0 and beta0*beta_p must match the initial
+jet at every accepted endpoint, with the same .05 and .003 magnitude
+floors. Earlier trajectories are not retroactively claimed to satisfy this
+extra guard. Matching endpoint signs still does not certify a continuous
+retraction path or exclude an even number of crossings between endpoints.

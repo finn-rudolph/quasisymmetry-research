@@ -102,6 +102,7 @@ def main():
     p.add_argument('--k-absolute-min',type=float,default=0.)
     p.add_argument('--C-min',type=float,default=.02)
     p.add_argument('--E-min',type=float,default=.003)
+    p.add_argument('--hold-signs',action='store_true')
     p.add_argument('--condition-min',type=float,default=1e-11)
     p.add_argument('--strain-min',type=float,default=.005)
     p.add_argument('--predict-correction',action='store_true')
@@ -157,12 +158,18 @@ def main():
               '; original residual norms and physical guards unchanged',flush=True)
     search.all_metrics=unit_metrics
     original_guards=search.guards
+    initial_rank=low_metrics(S,y)
+    rank_sign=np.sign(initial_rank['signed_rank_cross'])
+    G_sign=np.sign(float(S.unpack(jnp.asarray(y))[1][0]))
     def run_guards(rec):
         out=original_guards(rec)
         out.update(es_chart=rec['es_over_u4']/1e-5,killing=rec['K4']/args.k_min,
                    rank_cross=rec['invariant_cross']/args.E_min,
                    conditioning=rec['s46_relative']/args.condition_min,
                    strain=rec['strain_mod_flux']/args.strain_min)
+        if args.hold_signs:
+            out.update(signed_rank=rank_sign*rec['signed_rank_cross']/args.E_min,
+                       signed_G=G_sign*rec['beta_over_u']/.05)
         if args.k_absolute_min>0:
             out['killing_absolute']=rec['killing_singular_values'][-1]/args.k_absolute_min
         if args.C_min>0:out['C']=abs(rec['C_over_u'])/args.C_min

@@ -176,3 +176,11 @@ The weighted high-representative reset fails: coefficient norm increases
 uncontrolled. It is not used for accepted search. Exact affine invariance
 and a distinct minimum-high-norm projection are proved in canonical_fiber.md;
 these algebraic facts do not validate their floating point implementations.
+
+The orthogonal minimum-high-norm cleanup reduces9930->779 but initially
+leaves constraint6.37e-9. Three fixed-low high repairs restore7.31e-11 and
+quotient agreement1.12e-7 relative, with high norm779.37. Nevertheless the
+weak full-HVP comparison still has relative error1.9e4 at h=.002; it does
+not provide a controlled Hessian. This is useful coefficient compression,
+not a validated continuation method or a minimum certificate. The raw and
+repaired controls are runs/C_min_high_fd.txt and C_min_high_repair_fd.txt.

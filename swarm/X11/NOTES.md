@@ -6,8 +6,9 @@ escapes its first magnetic ratio guard and stalls near fiber conditioning.
 No stage11 zero or inactive-guard positive minimum. M2 followups and derivative
 checks are complete; weak-Hessian precision is unresolved. C reached6.35e-6
 and then a float feasibility/derivative bottleneck. Current job23914 audits
-orthogonal high-nullspace cleanup; its first check fails feasibility6.37e-9.
-Next: finish this audit/X5, check the scaled Phi endpoint against its conditioning guard,
+orthogonal high-nullspace cleanup ended; repaired feasibility passes but
+weak Hessian remains uncontrolled. Starting final X5 continuation.
+Next: finish X5, check the scaled Phi endpoint against its conditioning guard,
 rebuild tables/plot, and write result.md after all runs end.
 No result.md yet; lane is not declared finished.
 
@@ -729,3 +730,18 @@ at fixed low jet after cleanup; raw/repaired metrics are logged separately.
 The projection proof does not assert floating point adequacy. This is the
 last C representation variant before X5/Phi and final consolidation unless
 it produces a clear, controlled improvement.
+
+02:24 ET: repaired cleanup returns c7.31e-11, high norm779.37 and quotient
+agreement1.12e-7 relative, but weak HVP still fails (relative1.9e4 at h=.002).
+This compresses coefficients without resolving the precision bottleneck;
+do not use it to declare a positive minimum. Remaining FD directions are
+still running in job87446. Next job is X5 continuation (column-scaled,
+predictor, four stiff modes/six rounds, unchanged acceptance/physical guards).
+
+02:27 ET: C repair audit ended. Weak HVP errors19051/25444; strong errors
+.001447/.01125; one smaller-step feasibility1.014e-10 slightly exceeds
+acceptance. Reject this as a derivative cure. No C jobs remain.
+Start unit_x5_equil with900s budget/100 steps, tr.1 cap1, tol2e-11,
+column scaling/predictor/four stiff modes/six rounds. New --hold-signs
+retains initial beta and beta*beta_p signs at endpoints; all magnitude
+floors unchanged. This does not retroactively repair C's component jump.

@@ -111,6 +111,7 @@ def main():
     p.add_argument('--fd',action='store_true');p.add_argument('--chunk',type=int,default=8)
     p.add_argument('--equilibrate',action='store_true')
     p.add_argument('--equilibrate-rows',action='store_true')
+    p.add_argument('--hold-signs',action='store_true')
     p.add_argument('--its',type=int,default=30);p.add_argument('--seconds',type=float,default=420.)
     p.add_argument('--tr',type=float,default=.01);p.add_argument('--tr-max',type=float,default=.2)
     p.add_argument('--tol',type=float,default=3e-12);p.add_argument('--accept-tol',type=float,default=1e-10)
@@ -131,9 +132,15 @@ def main():
         return rec
     search.all_metrics=phi_metrics
     original_guards=search.guards
+    initial_rank=low_metrics(S,y)
+    rank_sign=np.sign(initial_rank['signed_rank_cross'])
+    G_sign=np.sign(float(S.unpack(jnp.asarray(y))[1][0]))
     def phi_guards(rec):
         out=original_guards(rec);out.pop('C',None)
         out.update(es_chart=rec['es_over_u4']/1e-5,killing=rec['K4']/.0003,killing_absolute=rec['killing_singular_values'][-1]/.05)
+        if args.hold_signs:
+            out.update(signed_rank=rank_sign*rec['signed_rank_cross']/.003,
+                       signed_G=G_sign*rec['beta_over_u']/.05)
         return out
     search.guards=phi_guards
     if args.check:
