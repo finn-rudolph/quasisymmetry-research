@@ -1,0 +1,3 @@
+F degrees (3, 18, 10) terms 339
+MINOR 015 degrees (6, 33, 21) terms 2038 seconds 0.03539013862609863
+RESULTANT 015 degrees (0, 97, 55) terms 3553 seconds 0.9198088645935059

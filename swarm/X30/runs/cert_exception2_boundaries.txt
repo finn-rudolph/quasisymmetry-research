@@ -1,0 +1,10 @@
+y0 gcd x^19 - 119464/22257*x^18 + 675488/66771*x^17 - 465920/66771*x^16 - 47104/22257*x^15
+y1 gcd 1
+infinity gcd x^16
+MOD_GCD_FACTORS [('x + 10665', 2), ('x^3 + 9391*x^2 + 24851*x + 14788', 1)]
+AT8/3 36 valuation 2 y0multiplicity 2
+AT8/3 38 valuation 2 y0multiplicity 2
+AT8/3 41 valuation 2 y0multiplicity 2
+AT8/3 38 valuation 1 y0multiplicity 1
+AT8/3 72 valuation 3 y0multiplicity 4
+AT8/3 COMMON y

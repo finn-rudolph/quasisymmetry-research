@@ -177,3 +177,25 @@ kernel identities,6,468 deterministic modular determinant evaluations,
 and the exact boundary and Bezout checks. The certificate is
 `runs/audit_exception1_certificate.json`, verified=true; the report is
 `audit_exception1_certificate.md`.
+
+## F. The additional high-profile pivot line is excluded
+
+**Proved over Q, independently audited.** The chart w=y-1,
+xy(y-1)(y-3)!=0 has no complex coefficient point under the same unit
+circular, stellarator-symmetric, nonzero-curvature mode2, particular-beta
+hypotheses. Pressure pseudo-division uses only its guarded leading
+coefficient -32xy^5(y-1). Four augmented minors yield bivariate
+eliminants. Three resultant degrees and one needed valuation are proved
+by exact support bounds and rational Toeplitz kernels; a
+degree-preserving modular Bezout identity proves their coprimality.
+
+Complete proof: `scope_pivotchart_certificate.md`. The independent
+`audit_pivotchart_certificate.py` replay passes in1.879s, checking every
+source-row, minor and eliminant identity; all allowed factors; both full
+kernel products;2,851 deterministic modular determinant values; and
+the explicit Bezout identity. Its JSON records verified=true.
+
+For real eta*nu!=0, the whole line w=y-1 is therefore excluded: y=1
+belongs to the eta=+/-1 main theorem, and y=3 is Section D's rank-drop
+case. Arbitrary second-order geometry and scalar-profile corrections
+remain allowed. This still does not decide the remaining generic charts.

@@ -1,9 +1,13 @@
 # Other first-variation modes: exact model preparation
 
-Status: the full mode2 Laurent validation and subsequent mode3/mode4
-generation are queued for a computation slot. No exclusion for these
-other modes is asserted here before their coefficients are generated
-and their systems decided.
+Status: the full mode2 Laurent model passed exact coefficientwise
+validation against the audited rational-field checkpoint. Generation
+through physical order4 took 12.59 seconds; comparison of all 34
+terminal sectors took 5.16 seconds. The evidence is
+`runs/scope_laurent_mode2_comparison.json` and `.txt`, with generation
+log `runs/scope_laurent_mode2_full_generate.txt`. Subsequent mode3/mode4
+generation remains queued. No exclusion for these other modes is
+asserted before their coefficients are generated and systems decided.
 
 ## Why the Laurent implementation represents the same recurrence
 

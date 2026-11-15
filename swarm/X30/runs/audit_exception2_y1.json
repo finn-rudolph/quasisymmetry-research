@@ -1,0 +1,132 @@
+{
+  "verified": true,
+  "prime": 32003,
+  "source": "scope_exception2_system.ms",
+  "slice": {
+    "y": 1,
+    "w": 0
+  },
+  "pressure_coprimality": {
+    "degrees": [
+      2,
+      3
+    ],
+    "source_to_primitive_scalars": [
+      "2",
+      "2"
+    ]
+  },
+  "profile_coprimality": {
+    "degrees": [
+      7,
+      8
+    ],
+    "source_to_primitive_scalars": [
+      "4",
+      "-1"
+    ]
+  },
+  "geometry_coprimality": {
+    "degrees": [
+      14,
+      15
+    ],
+    "source_to_primitive_scalars": [
+      "1",
+      "1"
+    ]
+  },
+  "H_export_scalar": "-192",
+  "rows": [
+    {
+      "pressure_power": 1,
+      "profile_power": 0,
+      "removed_unit_powers": [
+        0,
+        0,
+        0
+      ],
+      "export_scalar": "8"
+    },
+    {
+      "pressure_power": 2,
+      "profile_power": 1,
+      "removed_unit_powers": [
+        2,
+        2,
+        0
+      ],
+      "export_scalar": "-32"
+    },
+    {
+      "pressure_power": 2,
+      "profile_power": 1,
+      "removed_unit_powers": [
+        2,
+        2,
+        0
+      ],
+      "export_scalar": "32"
+    },
+    {
+      "pressure_power": 2,
+      "profile_power": 1,
+      "removed_unit_powers": [
+        3,
+        2,
+        0
+      ],
+      "export_scalar": "-128"
+    },
+    {
+      "pressure_power": 3,
+      "profile_power": 1,
+      "removed_unit_powers": [
+        2,
+        2,
+        0
+      ],
+      "export_scalar": "256"
+    },
+    {
+      "pressure_power": 3,
+      "profile_power": 1,
+      "removed_unit_powers": [
+        2,
+        2,
+        0
+      ],
+      "export_scalar": "-256"
+    }
+  ],
+  "minors": [
+    {
+      "rows": [
+        0,
+        1,
+        2
+      ],
+      "removed_unit_powers": [
+        3,
+        1,
+        0
+      ],
+      "export_scalar": "108"
+    },
+    {
+      "rows": [
+        0,
+        1,
+        3
+      ],
+      "removed_unit_powers": [
+        3,
+        1,
+        0
+      ],
+      "export_scalar": "-54"
+    }
+  ],
+  "meaning": "exact Q unit ideal on D2 divisor slice y=1 and sole x!=0 guard; L,a are forced nonzero at a solution",
+  "seconds": 0.007556438446044922
+}

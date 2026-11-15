@@ -8,7 +8,7 @@ No exact nonsymmetric field and no universal field nonexistence theorem.
 
 Write only X30. Python only through `swarm/sw run X30`; parent alone syncs.
 No network/packages/direct git. One heavy process at a time, at most4GB.
-Current slot (21:25 UTC): scope full Laurent mode2 generation/compare <=60s;
+Current slot (21:30 UTC): scope modes3/4 generation/export/pivots <=60s;
 root batch session63014 and light98979 ended and closed. Probe outcomes:
 D2 and alternate-high-pivot unit at32003,65521,Q; Z0 and generic-h timed
 out90s at both primes, raw p32003 timed out90s. All are CLAIM/undecided,
@@ -18,6 +18,11 @@ two resultants need30-45s slot after scope. Certificate investigates D2.
 All-eta torsion audit now stronger PASS0.472s incl exact Sylvester/Bareiss.
 D1 FULL independent audit PASS9.829s; all1200x75 kernel identities pass,
 all6468 modular determinant values and exact boundary checks pass.
+Pivot FULL independent audit PASS1.879s: source identities, degree/valuation
+duals,624x73 low and82x32 high kernels,2851 modular determinant values, Bezout1.
+Root Z0 projections completed10s; common modular gcd has y-1 power1729 and
+remaining degree119 (includes(y-3)^8,(y+2)^65, degree46other). Adding row015
+does not change it. No Z0 exclusion. Root has no active run.
 Do not end with any running process. Do not write result.md until the lane ends.
 
 ## Proved results
@@ -53,6 +58,9 @@ Do not end with any running process. Do not write result.md until the lane ends.
    over Q with sole xy guard. Exact first resultants, degree and valuation
    kernels, modular gcd and exact x=8/3 boundary exclusion. Independent
    `audit_exception1_certificate.py` PASS9.829s, verified=true JSON.
+8. `scope_pivotchart_certificate.md`: w=y-1,xy(y-1)(y-3)!=0 excluded overQ.
+   Independent audit_pivotchart_certificate.py PASS1.879s. Together with
+   eta=+/-1 and rankdrop exclusions, the entire real w=y-1 line is excluded.
 
 ## Exact all-eta model and chart coverage
 
@@ -98,8 +106,8 @@ Complete coverage proof: scope_chart_cover.md.
   guard xy(y-1)(y-3). Export+audit PASS; unit reported32003,65521,Q in4s
   each. Scope prepared and independently checked pressure-pseudo-reduced
   augmented minors, then x,y resultants. Modular projected gcd1 obtained;
-  degree/valuation gaps require exact kernels before Q proof. y1 covered
-  by D2 chart, y3 by proved rank-drop exclusion.
+  complete exact kernels and degree-preserving Bezout now prove Q exclusion;
+  independent audit PASS1.879s. y1 covered by eta=+/-1, y3 by rank-drop proof.
 - Pure torsion, all eta: scope_torsion_reduced_system.ms/.json.gz,5vars7eq,
   7.6KB, xy guard only. Every first-order datum uniquely rational(x,y);
   combined high-profile determinant is a nonzero monomial in xy. Exact
@@ -141,6 +149,8 @@ degrees remain17..24, so no obvious degree gain. generic_axis_coordinates.py
 uses x=n^2,w=y-1+s/n,h=H/n,p=v/y^2; export succeeded0.36s, degrees grow25..35.
 partial_export.py retains high profiles after stage2 or3, both exact export
 assertions PASS, degrees still17 or20; solver not yet run on these variants.
+Full Laurent n2 e2n4 validation PASS: generation12.59s, all34 terminal-sector
+coefficient comparison5.16s, including mean and negative-frequency sectors.
 Root cert_z0_prepare.py produces four necessary augmented-minor pressure
 resultants in1.7s, bidegrees up to(54,95). Second projection eliminating y
 timed out10s; eliminating x has bound5668, valuation908, probe ongoing.

@@ -46,6 +46,14 @@ rank-drop point already excluded; all other nonzero y belong to the
 high-pivot chart. All divisions in each chart were explicitly certified
 nonzero on its stated domain. QED.
 
+The entire guarded high-pivot chart is now excluded by the exact
+characteristic-zero proof in `scope_pivotchart_certificate.md`.
+Its static replay verifies pressure reduction, two rational finite-jet
+kernels, degree-preserving modular resultants and a Bezout identity;
+the final log is `runs/scope_pivotchart_certificate.txt`. The cover
+argument above still keeps y=1 in the lower exception2 chart and y=3
+in the separately excluded rank-drop case.
+
 The generic quadratic equations also permit a useful optional split by
 Z=x(y-1)(3y-2w)-y. The one-auxiliary formulation obtained by dividing by
 Z applies only where Z!=0; `scope_z0.md` proves the exact complementary
@@ -93,10 +101,9 @@ base, and all omitted divisions are already excluded by xy!=0. Any
 physical torsion-only quadratic extension must therefore give a real
 solution of this input. Conversely a real solution only satisfies these
 retained sectors; it need not satisfy the omitted means, closure, or
-convergence requirements. At y=1 this chart has already been excluded by
-the independent argument in `scope_torsion_theorem.md`. Other y values
-remain a separate algebraic decision unless a later certificate is
-provided.
+convergence requirements. This whole chart is now excluded for every
+complex xy!=0 by `scope_torsion_global_theorem.md`, with an independent
+source-to-resultant audit in `audit_torsion_global.md`.
 
 ## 3. A smaller equivalent all-eta torsion-only system
 
@@ -145,8 +152,9 @@ expanded solver input with its sole xy saturation. The producer took2.5s
 and the audit0.02s. Their complete logs are
 `runs/scope_torsion_reduced_export.txt` and
 `runs/scope_torsion_reduced_audit.txt`. This smaller system is exactly
-equivalent to the retained raw torsion-only equations on xy!=0. A
-subsequent zero-set or emptiness result still requires its own evidence.
+equivalent to the retained raw torsion-only equations on xy!=0. Its
+characteristic-zero exclusion is proved separately in
+`scope_torsion_global_theorem.md`; it is not inferred from this reduction.
 
 ## 4. Scope of the resulting cover
 
@@ -164,3 +172,13 @@ multiple leading harmonics. Where a pure highest-mode obstruction is
 proved, `scope_audit.md` explains its valid extension to finite Fourier
 support with that highest mode. The chart cover itself asserts no
 Euclidean nonsymmetry, compact flux surfaces, or exact equilibrium field.
+
+## 5. Subsequent certified decisions
+
+The torsion-only chart is empty over Q on xy!=0, as above. The order2
+exception w=2y-1 is also empty with its sole xy guard:
+`cert_exception1_proof.md`, independently replayed in
+`audit_exception1_certificate.md`. The actual high rank-drop point was
+already excluded in `scope_rankdrop_theorem.md`. These proofs do not
+decide the other charts; their current solver/certificate status is
+recorded in `NOTES.md` and the final theorem index.

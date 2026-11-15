@@ -26,3 +26,10 @@ PASS (4, (1, 2, 0, 0)) terms 130 seconds 3.521
 PASS (4, (1, 2, 0, 2)) terms 623 seconds 3.863
 PASS (4, (1, 2, 1, 1)) terms 264 seconds 3.883
 PASS (4, (1, 2, 2, 2)) terms 884 seconds 3.95
+PASS (4, (3, 0, -2, 2)) terms 907 seconds 4.513
+PASS (4, (3, 0, -1, 1)) terms 275 seconds 4.662
+PASS (4, (3, 0, 0, 0)) terms 132 seconds 4.71
+PASS (4, (3, 0, 0, 2)) terms 636 seconds 5.075
+PASS (4, (3, 0, 1, 1)) terms 275 seconds 5.095
+PASS (4, (3, 0, 2, 2)) terms 907 seconds 5.164
+EXACT FULL COEFFICIENT COMPARISON PASS 34 sectors

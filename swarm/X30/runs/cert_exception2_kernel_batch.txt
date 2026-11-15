@@ -1,0 +1,12 @@
+PAIR_BEGIN 012_013
+TOEPLITZ 222 built 0.01387333869934082
+{'pairs': ['012', '013'], 'dimension': 222, 'order': 2, 'rank': 197, 'nullity': 25, 'refined_degree_upper': 1823, 'mod_degree': 1783, 'degree_attained': False} seconds 0.05574297904968262
+PAIR_BEGIN 012_014
+TOEPLITZ 231 built 0.014577150344848633
+{'pairs': ['012', '014'], 'dimension': 231, 'order': 2, 'rank': 205, 'nullity': 26, 'refined_degree_upper': 1966, 'mod_degree': 1921, 'degree_attained': False} seconds 0.06834912300109863
+PAIR_BEGIN 012_023
+TOEPLITZ 222 built 0.012800931930541992
+{'pairs': ['012', '023'], 'dimension': 222, 'order': 2, 'rank': 197, 'nullity': 25, 'refined_degree_upper': 1859, 'mod_degree': 1819, 'degree_attained': False} seconds 0.05359292030334473
+PAIR_BEGIN 012_pair012_013
+TOEPLITZ 324 built 0.026543378829956055
+{'pairs': ['012', 'pair012_013'], 'dimension': 324, 'order': 2, 'rank': 268, 'nullity': 56, 'refined_degree_upper': 3544, 'mod_degree': 3404, 'degree_attained': False} seconds 1.8771355152130127

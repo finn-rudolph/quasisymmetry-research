@@ -2,7 +2,7 @@
 
 ## Statement
 
-**Exact characteristic-zero certificate constructed; independent replay pending.**
+**Exact characteristic-zero certificate constructed and independently verified.**
 The eight-polynomial ideal in `runs/scope_exception1_system.ms` is the unit ideal
 over Q. Its sole saturation is `sat*x*y-1`; no other parameter divisor is removed.
 In particular the retained first- and second-epsilon-order equations have no
@@ -184,6 +184,10 @@ order16 RREF and an initial uncheckpointed60s continuation timed out; neither is
 part of the certificate. The cached `.pkl` chunks are regenerable and are not
 needed once the final tracked kernel chunks exist.
 
-Independent verification is to be recorded separately. No other moving divisor,
+`audit_exception1_certificate.py` independently verified the complete certificate
+in9.8s, including the full1200-by75 low-kernel product, all exact first resultants,
+the6,468 modular determinant evaluations, and both boundary arguments. See
+`audit_exception1_certificate.md` and `runs/audit_exception1_certificate.json`.
+No other moving divisor,
 the generic all-eta chart, mixed first modes, asymmetric bases, or resonant beta
 freedoms is excluded by this theorem alone.

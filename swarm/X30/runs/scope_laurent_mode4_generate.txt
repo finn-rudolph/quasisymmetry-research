@@ -1,0 +1,10 @@
+order 2 time 0.17239022254943848 terms [16, 14, 14] residual 6
+equation 2 (1, 0, 0, 0) 2*c20*nu/3 - 2*c20*nu/y + 2*c2c*nu - 2*c2c*nu/y + 2*nu**3/3 - 4*nu**3/(3*y) + nu*p/3 - nu*p/y - 2*nu/3 + 7*nu/(3*y) - 2*p/(3*nu)
+equation 2 (1, 0, 1, 1) 4*c20*nu*w/(3*y) - 2*c20*nu - 2*c20*nu/(3*y) + 4*c2c*nu*w/y - 6*c2c*nu + 2*c2c*nu/y + 5*nu**3*w/(3*y) - nu**3*w/y**2 - 8*nu**3/3 + 4*nu**3/(3*y) + 2*nu*p*w/(3*y) - nu*p - nu*p/(3*y) - 12*nu*w/y + 32*nu*w/(3*y**2) + 56*nu/3 - 47*nu/(3*y) - 16/(3*nu*y)
+saved swarm/X30/runs/audit_laurent_mode4_e2_n2 bytes 1067
+order 3 time 1.74204421043396 terms [20, 20, 20] residual 12
+equation 3 (0, 2, 0, 0) 3*J*nu/4 + J*nu/(4*y) - K*nu/y - 2*c20**2*nu/y - 2*c20*c2c*nu - c20*nu**3/6 - 19*c20*nu**3/(6*y) + 2*c20*nu**3/y**2 - 2*c20*nu*p/y - c20*nu/2 + 3*c20*nu/(2*y) + 2*c2c**2*nu + 2*c2c**2*nu/y - 5*c2c*nu**3/2 - c2c*nu**3/(2*y) + 2*c2c*nu**3/y**2 - c2c*nu*p + c2c*nu/2 - 5*c2c*nu/(2*y) + c2c*p/(2*nu) + c31*nu + c31*nu/y - 3*c33*nu + 3*c33*nu/y - 2*nu**5/3 - nu**5/(12*y) + 7*nu**5/(12*y**2) - nu**3*p/12 - 19*nu**3*p/(12*y) + nu**3*p/y**2 + 19*nu**3/24 + 5*nu**3/(6*y) - 35*nu**3/(24*y**2) - nu*p**2/(2*y) - nu*p/3 + 2*nu*p/(3*y) - 3*p/(8*nu)
+equation 3 (0, 2, 1, 1) expression length 1220
+equation 3 (2, 0, 0, 0) J*nu/4 + 3*J*nu/(4*y) - K*nu/y + 6*c20**2*nu/y + 2*c20*c2c*nu + 12*c20*c2c*nu/y + 5*c20*nu**3/6 + 15*c20*nu**3/(2*y) - 3*c20*nu**3/y**2 + 6*c20*nu*p/y - 17*c20*nu/6 - 5*c20*nu/(2*y) + 2*c2c**2*nu + 6*c2c**2*nu/y + 9*c2c*nu**3/2 + 11*c2c*nu**3/(2*y) - 3*c2c*nu**3/y**2 + c2c*nu*p + 6*c2c*nu*p/y - 15*c2c*nu/2 - 5*c2c*nu/(2*y) - c2c*p/(2*nu) + c31*nu - 3*c31*nu/y + 3*c33*nu - 3*c33*nu/y + 13*nu**5/12 + 13*nu**5/(12*y) - nu**5/y**2 + 5*nu**3*p/12 + 15*nu**3*p/(4*y) - 3*nu**3*p/(2*y**2) - 73*nu**3/24 - 35*nu**3/(12*y) + 21*nu**3/(8*y**2) + 3*nu*p**2/(2*y) - 3*nu*p/2 - 3*nu*p/(2*y) + 25*nu/12 - 11*nu/(12*y) + 41*p/(24*nu)
+equation 3 (2, 0, 1, 1) expression length 1369
+saved swarm/X30/runs/audit_laurent_mode4_e2_n3 bytes 6918
