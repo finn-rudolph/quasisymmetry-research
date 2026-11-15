@@ -181,4 +181,14 @@ with Phi6 retained through degree2; it is not the requestedK30 decision.
 Continuation toK18 lowered merit substantially but did not converge in36
 steps. Improved gauge/free-unit continuation remains in progress.
 
+A subsequent one-degree, all-unit-free search with affine order4 refitting
+solved S5K15 to raw1.21372e-163 in an independent Decimal check
+(`runs/decimal_N5_K15_pl1_s43.json`). Its parameters are
+sig1~.99374,kap0~.96445,j1~.40815,P1~2.18103; thus positive pressure
+coefficient is possible at this higher finite degree too. This new result
+is numerical, pending a general-system check/certificate after continuation.
+K16 initially slowed; the ongoing separable Newton variant eliminates
+affine columns before minimizing the lower-data correction
+(`separable_search.md`). No failed search is a universal obstruction.
+
 `planar_rank_drop.md` gives a proved upper bound634 for the full general K75 Jacobian on EVERY reflection-planar input point. This follows from reflection blocks and19 identically unused high f2/f3/f4 coefficients. Thus the off-stratum witness rank648 cannot persist on that stratum, independently of the remaining nonlinear equations.
