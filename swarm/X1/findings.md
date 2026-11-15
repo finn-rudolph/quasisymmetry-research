@@ -106,6 +106,21 @@ K27/35, whereas the tested K43/60/75 windows supply four. Thus nonlinear
 continuation toK34/42 is being attempted before using the later affine tail.
 The low-degree failure is not an obstruction to other lower coefficients.
 
+Freeing all physical unit parameters, fixing only the two proved local
+order4 coordinate gauges, and scaling columns by derivative size resolved
+K34: raw1.54624e-163 after a separate Decimal recheck
+(`runs/decimal_N4_K34_pl1_s27_infl.json`). K42 continuation is now near a
+zero and under refinement. These are still numerical results pending the
+full general-system check and interval certificate at the final degree.
+
+`inflection_cache.md` proves two useful accelerations. Tail Jacobians for
+K>=43 depend only on background jets through28, and their entries along
+each diagonal are polynomials of degree<=14 in the monomial index. The
+same polynomial identity reconstructs the full Jacobian from direct
+columns0..29 plus constants. Both implementations passed entrywise
+two-prime comparison to fresh AD throughK75, including generalK43, and
+the full operator passed an independent Arb/Decimal inclusion regression.
+
 ## The next radial condition
 
 The control has a large Phi6 residual already in its first Taylor coefficients: about7.02e8 in sin2z and4.05e8 in sin4z. `planar_odd_constants.md` proves that the three new c5 sine constants and j5 do not affect Phi6 at all. The two c4 constants do affect it; their four-coefficient response is recorded in `runs/phi6_c4_probe.txt`. This is a failure of the particular lower control data, not a universal obstruction. A nonlinear decision requires varying the surviving lower constants, or deriving an identity that rules out their common zeros.
