@@ -91,9 +91,9 @@ The proof and independent audit explain all representative freedoms.
 Let (chi(epsilon,x),u(epsilon,x)) be a jointly real analytic family of
 local witness solutions through the displayed seed on a common open
 spatial neighborhood. Then S_u vanishes identically for sufficiently
-small epsilon. The same coefficientwise conclusion holds for a formal
-epsilon-series with spatially analytic coefficients on a common
-neighborhood.
+small epsilon. More strongly, the same coefficientwise conclusion holds
+for every family in R[[epsilon,X1,X2,X3]] with the specified seed at
+epsilon=0, without convergence of its spatial coefficients.
 
 **Proof.** If the strain has a first nonzero parameter coefficient,
 subtract a symmetric family agreeing to lower parameter orders. X17's
@@ -110,14 +110,27 @@ different from all three exceptional points when lambda!=1 is close
 to one. The common analytic spatial neighborhood makes this a valid
 family of germs, contradicting the already excluded generic direction.
 Thus no first nonzero coefficient exists. Analyticity in epsilon gives
-the asserted actual-family conclusion; the formal conclusion is
-coefficientwise. QED.
+the asserted actual-family conclusion.
+
+For wholly formal spatial coefficients replace the numerical dilation
+by lambda=1+tau with a new formal variable. The substitution in coordinates
+centered at x0 is X -> (1+tau)X+tau x0; it has zero constant term in
+(X,tau), so is legal for arbitrary formal series. View its stage-11 jet
+as an epsilon-series over the characteristic-zero field R((tau)). Its
+leading normal direction is ((1+tau)^-3 a,(1+tau)^-3 b,c). X19's rational
+mixed pencil has rank 20 over this field, since one of its maximal minors
+is a nonzero rational function of lambda. The pure column is independent,
+and the persistent projective incidence still has dimension29 over this
+field. The FORMAL implicit-function theorem in the first-division proof
+forces the normal amplitude to vanish, a contradiction. All formal
+substitutions, scalar extensions, and rank steps are proved in
+`formal_dilation.md`; no evaluation of a divergent series at a real
+displaced point is used. QED.
 
 This corollary does not silently assert a uniform neighborhood theorem
 for every unrelated nearby germ, nor Z_11=N_11 at the remaining
-zero-base-strain finite-jet direction. It also does not assert the
-spatial-dilation step for wholly formal spatial series. A separate
-prolongation/ideal argument would be required for those stronger forms.
+zero-base-strain finite-jet direction. A separate prolongation/ideal
+argument would be required for those stronger neighborhood forms.
 
 ## Pressure: current proved finite-stage identification only
 

@@ -103,167 +103,125 @@ independent. Thus sigma=0, proving the claim. QED.
 identities exactly with SymPy for r=4,...,10. The argument above, rather
 than this finite check, proves the general integer-r statement.
 
-## 3. Axial screw drift: an exact first-order reduction
+## 3. Axial screw drift has an analytic first-order continuation
 
-Consider symmetric equilibria whose magnetic Killing generator has
+**Lemma 2 (positive incidence result).** The Gaussian pressure seed admits
+an analytic infinitesimal axial-screw deformation of its symmetric
+background together with an invariant first-order continuation of the
+extra strain mode. This is an all-spatial-orders solution of the mixed
+background/mode linear equation. It is not a nonlinear nonsymmetric
+solution, nor an actual one-parameter family of exceptional backgrounds.
 
-    K_epsilon=partial_z+epsilon partial_phi+O(epsilon^2),
-    partial_phi=-y partial_x+x partial_y.
+Let
 
-Allow arbitrary analytic variations of flux, current, and pressure
-profiles. Require the additional strain mode to remain invariant under
-the same generator, `[K_epsilon,v_epsilon]=0`, and to equal the displayed
-Gaussian extra mode at epsilon=0, modulo invariant Killing fields.
-Adding an invariant Killing field can be removed before the argument:
-it is a known exact strain mode for every symmetric background.
+    K_epsilon=partial_z+epsilon partial_phi,
+    Omega=J rvec, rvec=(x,y), partial_phi=Omega.grad_2.
 
-**Lemma 2.** There is no such first-order deformation. In particular the
-missing persistent dimension is not supplied by an axial screw parameter
-with an invariant continuation of the Gaussian extra mode.
+Choose the exact symmetric MHS family near the seed using this K, the
+fixed current profile `I(s)=1+s`, and
 
-The invariance requirement is substantive. A non-invariant extra mode,
-including a mode with a changing Lie_K eigenvalue, is not excluded.
+    P_epsilon(s)=(1-I(s)^2)/2-epsilon(I(s)^2-1).       (4)
 
-### 3.1 Flux and witness variables
+Analytic helical Grad-Shafranov CK data can be chosen so that the quotient
+flux on z=0 is `s+O(epsilon^2)`. Thus its first magnetic variation on z=0 is
 
-It suffices to evaluate on z=0; screw invariance determines every omitted
-z derivative. Let `rvec=(x,y)`, `g=grad s`, `hvec=Jg=grad H`, and write
-`U=q zeta`. The helical field representation is
+    B1_perp=I Omega, B1_z=-rvec.g,
+    g=grad_2 s, hvec=Jg=grad_2 H.                    (5)
+
+Its extension away from z=0 is determined by screw invariance. The sign
+in (4) follows directly by checking
+
+    curl B1=(0,0,2I+rvec.g)                         (6)
+
+on z=0, with the screw z derivatives included. The normalized force
+identity `curl B=-P'K-I'B` then gives `delta P'=-2I`, exactly (4).
+Divergence, flux tangency, and the linearized cross/dot identities follow
+from the helical field representation
 
     B=(K cross grad psi+I(psi)K)/|K|^2.
 
-Since `|K_epsilon|^2=1+O(epsilon^2)`, its geometric first variation with
-f=0 and no current-profile variation is
+The homogeneous first flux correction is zero, so choosing its CK data
+zero yields the claimed actual symmetric analytic background family.
+The nonzero pressure and rank-two guards persist near the seed.
 
-    delta B_perp=I J rvec, delta B_z=-rvec.g.         (4)
+Write the base extra mode as `v0=(a,R)`, with
 
-At first order the helical GS equation is the translation GS equation
-with an additional source `2 I`. Arbitrary variations of P and I absorb
-that source and leave
+    a complex=-i conjugate(w)/(2q), R=1-log I,
+    a.g=H/2, a.hvec=-T/2,
+    J a=grad Q/(4Q^2), R'=-1/I.
 
-    Delta_(H,s) f=V(s)/Q                            (5)
+Define the following explicit first correction:
 
-for an arbitrary analytic scalar function V. Its sign is immaterial;
-(5) defines V. One can also verify the `2I` source directly from
-`K.curl K=2epsilon+O(epsilon^2)`. Nothing below constrains V in advance.
+    (v1)_perp=R Omega+z(Ja-Da Omega),
+    (v1)_z=1/(2Q)-a.Omega-z Omega.grad_2 R.          (7)
 
-A screw-invariant divergence-free witness may be written
+Then
 
-    v=(K cross grad eta+R K)/|K|^2,
+    div(v0+epsilon v1)=O(epsilon^2),
+    S_(v0+epsilon v1)(B0+epsilon B1)=O(epsilon^2),
+    [K_epsilon,v0+epsilon v1]=O(epsilon^2).          (8)
 
-where eta and R are invariant scalars. This is the local two-dimensional
-stream-function representation. At epsilon=0, `v_perp=J grad eta`.
-Let delta R denote the geometric change of `v.K`. The K component of
-`S_v B=0` gives
+All coefficients in (7) are analytic at the seed. Here O(epsilon^2)
+means a parameter statement whose coefficients are exact analytic spatial
+identities, not a finite spatial Taylor residual.
 
-    hvec.grad(delta R)+hvec.rvec+H=0,
+**Proof of the strain calculation.** The bracket equation in (8) follows
+immediately from the z terms of (7). It therefore suffices to check the
+other equations on z=0: their first residual coefficients are invariant
+under K0 because the zeroth residuals vanish and the fields satisfy the
+linearized screw-invariance equations.
 
-using `v_perp.g=H/2` and `I R'=-1`. Integration in H yields
+Let `delta R=delta(v.K)` on z=0. Formula (7) gives
+`delta R=1/(2Q)`. Its full spatial first variation is NOT independent of
+z: screw invariance imposes `partial_z delta R=-Omega.grad R`. This
+term is essential in the K component of the strain equation.
+The latter component reduces, including that z derivative, to
 
-    delta R=-|rvec|^2/2+1/(2Q)+F(s).                (6)
+    hvec.grad_2(delta R)+H=0,
 
-The arbitrary function F is the geometric witness-profile freedom.
-The equality follows because `Q_H=2HQ` and
-`hvec.grad=Q partial_H` on functions of (H,s).
+which holds because `Q_H=2HQ` and `hvec.grad_2=Q partial_H`.
 
-Let W be the geometric variation of the planar witness. Its divergence
-is fixed by the screw z derivative:
+The planar variation W=R Omega has
 
-    div_2 W=(hvec.rvec)/I.                         (7)
+    div_2 W=(hvec.rvec)/I,
+    E_W=(S_W)_xx-(div_2 W)/2+i(S_W)_xy
+        =-conjugate(q) zeta/(2I).                   (9)
 
-Its trace-free strain E_delta is fixed by the planar components of
-`S_v B=0`. Substitution of (4)-(6) gives
+The full divergence also contains
+`partial_z(v1)_z=-Omega.grad R=-(hvec.rvec)/I`, so it vanishes.
+For the planar components of the strain equation, the terms involving
+`S_a Omega` cancel those from the geometric magnetic variation. Removing
+the known planar trace leaves the necessary and sufficient equation
 
-    E_delta=(I^2-Q) zeta/(2I q)
-                      +i I F'(s) conjugate(q)/(2q).                 (8)
+    E_W hvec=-Q rvec/(2I),                          (10)
 
-Here two Gaussian identities make the cancellation elementary:
-`v_perp=(-T hvec+H g)/(2Q)` and
-`J v_perp=grad Q/(4Q^2)`.
+where a trace-free planar strain represented by E acts on a vector with
+complex coordinate h as `E conjugate(h)`. Equation (9) gives exactly
+(10), because hvec has complex coordinate conjugate(q). This verifies
+every component of the first strain residual and proves (8). QED.
 
-For a planar strain with trace Ttrace and trace-free representation E,
-Saint-Venant compatibility is
+X20's analytic lifting theorem then supplies the corresponding full
+first background/mode pair for the original MHS linearization: its
+elliptic CK solution operators depend analytically on the background
+parameter, and differentiating them is legitimate. Equivalently (8)
+shows why the normalized strain incidence has an all-order axial-screw
+tangent. It does not show that (7) extends to second or higher order in
+the screw parameter. Such an extension is the needed next question.
 
-    Re(partial_zeta^2 E)=Delta_2 Ttrace/8.
+## 4. Audit correction and remaining question
 
-Put `tau=I F'` and use (7)-(8). After division by Q, the result is
+An earlier, uncommitted version of Section 3 incorrectly excluded the
+screw direction. It omitted the z derivative of `delta(v.K)` and thereby
+introduced a spurious `-|rvec|^2/2` in delta R. The independent X22
+vacuum_profiles audit identified the missing term, then supplied the
+explicit correction (7). The corrected result is the positive Lemma 2.
+The previous no-go argument is withdrawn in full; it must not be cited.
 
-    H tau'=4 I H/Q+2 Re[(I+i w/2)U]/Q=:Rgeom.        (9)
-
-For clarity, an exact way to check (9) is to set
-`Z=I zeta/(2 conjugate(q))-q zeta/(2I)+i tau/2`, so that
-`E_delta=(conjugate(q)/q)Z`. Apply `L=partial_w^2-w partial_w-1`.
-For I=2-T, the real part of
-`L[-q zeta/(2I)]` is exactly half the mixed derivative
-`partial_w partial_conjugate(w)` of the trace in (7), and cancels its
-Saint-Venant right side. The remaining real part of L is
-`-IH/Q-Re[(I+i w/2)U]/(2Q)+H tau'/4`, giving (9).
-
-Adding the arbitrary flux/profile variation superposes equation (1), so
-the full necessary compatibility is
-
-    4 C(f)+H tau'=Rgeom,                            (10)
-
-with f satisfying (5).
-
-### 3.2 Elimination and contradiction
-
-A direct differentiation of the operator in (1) gives
-
-    Delta[4 C(f)+H tau']
-      =[D3-2H partial_H^2+2T partial_H partial_s-8partial_H]Delta f
-           +H tau'''.                              (11)
-
-Substitute (5). Since `Q=exp(H^2-T^2)` at this base, the left side becomes
-
-    H/Q[-16H^2 V+(36+16T^2)V+2V''-12T V']+H tau'''. (12)
-
-The harmless constant in Q is one because `Re((1+i)^2)=0`.
-Differentiating the right side of (10), using `U_H=w U+1`, gives
-
-    Delta Rgeom
-       =H/Q[16(H^2+T^2)I-24I-16T]
-                         +(8/Q) Im[(H-iT)U].        (13)
-
-Fix any real T close to one and define `P(H)=Im[(H-iT)U(H+iT)]`.
-Equations (12)-(13) imply
-
-    P(H)=a_3 H^3+a_1 H+c H exp(H^2-T^2),            (14)
-
-where the coefficients depend on the fixed T. Terms involving V,V',V'',
-and tau''' are constants in H; this is why (14) has this restricted form.
-
-On the other hand, write U=A+iB. Its analytic ODE yields
-
-    A'=HA-TB+1, B'=TA+HB,
-    P=HB-TA, P'=(1+H^2+T^2)B-T.
-
-Eliminating A and B gives the exact scalar ODE
-
-    D P''-2H(D+1)P'+D^2 P=2TH(D+1),
-    D=1+H^2+T^2.                                   (15)
-
-For the exponential part of (14), the differential operator on the left
-of (15) gives
-
-    L[H exp(H^2-T^2)]
-      =H exp(H^2-T^2)[D^2+2+4T^2],                 (16)
-
-which is nonzero. Polynomial and exponential-polynomial functions are
-linearly independent on any interval: an identity extends along the real
-line, and exponential growth excludes a nonzero polynomial coefficient.
-Consequently c=0. For a nonzero polynomial P of degree n, the term D^2P
-has degree n+4, exceeding every other term on the left. If n>=0 this
-cannot equal the cubic right side. Thus P would have to vanish. But the
-right side of (15) is nonzero because T!=0. This contradiction proves
-Lemma 2. QED.
-
-## 4. What these reductions leave open
-
-Lemma 1 excludes the improved invariant CK section suggested by the
-one-dimensional finite-family deficit. Lemma 2 excludes the natural
-axial screw family with an invariant extra mode, even with arbitrary
-first-order pressure and flux changes. Neither excludes non-invariant
-finite witness corrections, a non-invariant family of exceptional modes,
-other symmetric drift directions, or higher-contact nonsymmetric solution
-branches. They cannot replace the missing divided-equation argument.
+Lemma 1 still excludes adding the second high pressure coefficient with
+an invariant strain mode and the lower data held fixed. Lemma 2 instead
+identifies a genuine all-order mixed tangent in the axial-screw direction.
+Root's exact-Q stage-11 incidence calculation and modular stages 12-14
+independently locate this missing direction. Neither the first pair nor
+finite incidence ranks produce the persistent nonlinear singular family
+needed for division. The nonlinear pressure rigidity/branch question
+remains open.

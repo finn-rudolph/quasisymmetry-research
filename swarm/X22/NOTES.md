@@ -61,6 +61,37 @@ three mixed images did absorb R, so it was too large for this test.
 All runs above ended. Current run: independent two-prime audits of all
 vacuum Jacobian/Hessian columns and saved maximal minors, starting log L11.
 
+## Round 3: vacuum result proved; pressure correction opened a route
+
+Both vacuum stage11 audits passed over Q and every column agrees with
+independent convolution assembly at32009/40009. Theorem1 in `theorem.md`
+and `geometry.md` now prove second-division exclusion for log AND P2.
+`formal_dilation.md` upgrades the parameter-family corollary to wholly
+formal spatial coefficients using R((tau)); unrelated nearby germs and
+a fixed finite-stage neighborhood are still not asserted.
+
+Pressure translation modular stages12-14 retain the axial screw tangent
+at both primes: mixed ranks25/28/31, incidence dimensions48/50/52.
+`pressure_incidence_modular.md` records the bounded evidence.
+Pressure rotation stage14 low incidence projects to8 dimensions through
+levels2-10 (six known family directions plus two new low drift directions);
+the low D-profile projection has rank1. This is exact-mod evidence only,
+`runs/pressure_rotation_low_L14.json`.
+
+IMPORTANT correction during independent pressure audit: a draft
+`pressure_reduction.md` Lemma2 claiming invariant screw exclusion had an
+incorrect z derivative. It is being replaced; do not use the draft.
+Corrected formulas instead give an invariant FIRST screw mode continuation.
+No false pressure lemma was promoted in theorem.md or the bulletin.
+The pressure agents now pursue its persistence and actual second curvature.
+
+Root derived an analytic symmetric screw background through h²:
+K=e_z+h rotation, psi=s-h z T(s)+h²(f2+z² T²s/2),
+Delta f2=-T²s+2(x s_x+y s_y)+(x²+y²)(1+s),
+I=1+psi, P=(1+2h)(1-I²)/2, C=-1-2h+2p,D=1.
+Delegated modular curvature code will retain the MHS THIRD derivative
+via direct [h² epsilon] coefficient extraction, not use the vacuum formula.
+
 ## Known limits to preserve
 
 Finite jets are not fields. A finite modular rank gives a rational LOWER

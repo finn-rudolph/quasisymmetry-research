@@ -1,8 +1,8 @@
 # Second division at the logarithmic and P2 vacuum exceptions
 
-Evidence: written analytic geometry, conditional only on the exact rational
-matrix ranks explicitly listed in Section 4. The root lane is independently
-recomputing those ranks for both directions. This note is about the stage-11
+Evidence: written analytic geometry and the exact rational matrix ranks
+listed in Section 4, independently audited by the root lane in every
+Jacobian/Hessian column at two primes. This note is about the stage-11
 vacuum equations; finite jets are not fields.
 
 The normalized vacuum system is
@@ -292,10 +292,10 @@ explicit analytic screw tangent and mode correction need not coincide
 with the rational free-variable choices of the computation: the
 displayed quotient removes exactly their possible differences.
 
-## 4. Consequence and exact input to be audited
+## 4. Consequence and audited exact input
 
-Provided the root's exact rational computation verifies (3.1) for both
-directions, a neighborhood of each logarithmic and P2 projective normal
+The root's exact rational computation verifies (3.1) for both
+directions. Therefore a neighborhood of each logarithmic and P2 projective normal
 direction contains no stage-11 zeros outside N_11. It excludes branches
 with any order of contact in either direction, including formal parameter
 arcs.
@@ -309,10 +309,14 @@ is
     rank[J,H(e,TN),H(t,ker J),Q]=973,
     rank[J,H(e,TN),H(t,ker J),Q,R]=974.
 
-The existing accepted results supply the first rank and dim TN=47;
-all later ranks are to be independently recorded in X22. A nonzero
-modular minor alone would not establish the needed upper equalities.
-The intended computation uses direct exact rational elimination.
+The exact reproducer is `constrained_curvature.py --level 11 --case
+pitch --audit` or `--case p2 --audit`, through the X22 Python wrapper.
+The rational rank results are in
+`runs/constrained_{pitch,p2}_L11.json`. Independent convolution assembly
+agrees in every Jacobian and Hessian column at primes 32009 and 40009;
+all ten nonzero maximal minors per direction are retained. Upper ranks
+are obtained by exact rational elimination, not by modular zeros.
+The independent geometric review is `vacuum_profile_geometry_audit.md`.
 
 This does not alone give an entire finite-stage ambient neighborhood
 with Z_11=N_11: X19's zero-base-strain direction remains as a finite-jet

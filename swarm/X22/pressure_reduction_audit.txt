@@ -1,0 +1,5 @@
+first strain residual [0, 0, 0]
+first divergence residual 0
+old incorrect first strain residual [-I*x/2, -I*y/2, -u*x/2 - v*y/2]
+first force residual after delta P prime=-2I [0, 0, 0]
+CORRECTED AXIAL SCREW FIRST PAIR VERIFIED EXACTLY
