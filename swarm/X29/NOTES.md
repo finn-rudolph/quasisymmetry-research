@@ -127,3 +127,9 @@ explicitly, which remains a separate branch; not yet run toL11.
 Helper constructing a rational Killing-witness point and local Jacobian
 check for the actual s0_1 models whose GB runs timed out. No assertion
 of full active-core dimension until that calculation is complete.
+
+Broad2param run ENDED exit134: FLINT "Unable to allocate memory
+(43295936)" under4GB while buildingL11. L10 artifact complete, L11 absent.
+This is a resource failure, no exclusion/nonexistence conclusion. Added
+core-dump disabling to own exporter for subsequent native failures.
+Next heavyjob: modular Bezout recovery on alternatefixeda0L10,300s total.

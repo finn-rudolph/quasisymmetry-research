@@ -7,10 +7,12 @@ component of the selected (possibly free-second-jet) slice.
 import argparse
 import json
 import sys
+import resource
 from fractions import Fraction
 from pathlib import Path
 import numpy as np
 from flint import fmpq, fmpq_mat, fmpq_mpoly_ctx, nmod_mpoly_ctx
+resource.setrlimit(resource.RLIMIT_CORE,(0,0))
 
 sys.path.insert(0, 'swarm/X13')
 from model import Model, q, assemble
