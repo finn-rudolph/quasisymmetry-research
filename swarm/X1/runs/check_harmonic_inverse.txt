@@ -1,0 +1,2 @@
+Fraction harmonic inverse equals modular Fourier inverse n=2..5, p= 65537
+Fraction harmonic inverse equals modular Fourier inverse n=2..5, p= 786433

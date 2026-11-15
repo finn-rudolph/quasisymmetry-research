@@ -81,8 +81,6 @@ result. `abs_upper().man_exp()` supplies an exact binary upper bound, converted
 upward to Decimal as above. Backend choice does not change the contraction
 argument. The certificate record identifies the backend actually used.
 
-## Scope
-
 ## Completed K14 certificate
 
 `runs/certificate_control_K14.json` passed with Arb at140 digits. Safe coarse

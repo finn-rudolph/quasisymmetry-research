@@ -26,3 +26,37 @@ If B dot curl B vanished identically while E varied with theta, the displayed af
 Suppose a nonzero Euclidean Killing field xi preserved an actual equilibrium B,p with a nondegenerate pressure axis. It preserves the pressure critical curve, so xi is tangent to that axis. (Even if one assumes only preservation of B, force balance implies grad(xi.p)=0; evaluation on the pressure critical curve makes that constant zero.) A nonzero Euclidean Killing field cannot vanish along a curved arc: its zero set, when nonempty and not the whole space, is a straight rotation axis. Thus xi is nonzero along an open piece of the curved magnetic axis. Preservation of B and of the Euclidean metric makes |B| constant along xi's orbits, hence along that piece of the magnetic axis. This contradicts sig'(0)!=0.
 
 This argument concerns any exact realization with these axis data. A finite Taylor control alone is not such a realization and is not a toroidal solution.
+
+## Finite-jet version (proved)
+
+Let B,p be real2-jets at a point x0, satisfying curl(B) cross B=grad p through
+first Cartesian order. Suppose grad p(x0)=0, B0!=0, and Hess(p) has rank2 with
+kernel span(B0). Assume also
+
+    B0 dot grad|B| != 0,
+    B0 cross ((B0 dot grad)B) != 0.
+
+Then no nonzero Euclidean Killing field xi=a+Omega(x-x0), Omega skew, has
+Lie_xi B=0 through first Cartesian order at x0.
+
+Proof. Lie differentiation along a Euclidean Killing field commutes with curl
+and preserves cross products. The assumed first jet of Lie_xi B therefore
+makes Lie_xi(curl B cross B)(x0)=0. Force balance through first order and
+grad p(x0)=0 give Hess(p) a=0. Hence a=t B0 for some scalar t. Taking the dot
+product of Lie_xi B(x0)=DB a-Omega B0=0 with B0 gives a dot grad|B|=0.
+The first displayed nondegeneracy forces t=0, so a=0. The same equation then
+gives Omega B0=0. Differentiating Lie_xi B along B0 at x0 now gives
+
+    0=DB Omega B0-Omega(DB B0)=-Omega(DB B0).
+
+The second displayed nondegeneracy says that B0 and DB B0 are independent.
+A nonzero skew3x3 matrix has a one-dimensional kernel, so Omega=0. Thus
+xi=0, proving the claim using only the stated finite jets.
+
+For the present normalized controls, the transverse Hessian is nondegenerate
+because P1!=0 and the transverse map has nonzero Jacobian j1. Its kernel is
+the axis tangent. B0 dot grad|B|=sig'(0)=1 and the transverse component of
+DB B0 has magnitude sig(0)^2|kap(0)|=1. Thus any sufficiently prolonged exact
+control jet passing the local MHS equations already fails this finite-jet
+Killing test. It is unnecessary to infer a global field from a finite jet in
+order to state this nonsymmetry property.

@@ -15,6 +15,10 @@ N,K,planar,seed,steps=map(int,sys.argv[1:6]); planar=bool(planar);digits=int(os.
 infl=os.environ.get('X1_INFL','0')=='1'
 mp.mp.dps=digits;getcontext().prec=digits
 tw=DecimalTower(N,K,planar,infl,digits=digits); mod=Tower(N,K,65537,planar,infl)
+jac_tw=tw
+if os.environ.get('X1_ARB_JAC','0')=='1':
+    from arb_tower import ArbTower
+    jac_tw=ArbTower(N,K,planar,infl,digits=digits+30)
 xf=np.full(tw.nfull,Decimal(0),dtype=object)
 source=sys.argv[6] if len(sys.argv)>6 else ''
 if source.endswith('.npz'):
@@ -64,9 +68,12 @@ for it in range(steps+1):
     if not fresh:
         r,_=tw.residual(xf);J=cached_j
     elif not infl and os.environ.get('X1_OPERATOR','1')=='1':
-        r,J=operator_jacobian(tw,xf,include_constants='X1_FREE_MIN' not in os.environ,orders=differential_orders(tw));J=J[:,opcols]
+        r,J=operator_jacobian(jac_tw,xf,include_constants='X1_FREE_MIN' not in os.environ,orders=differential_orders(jac_tw));J=J[:,opcols]
     else:
-        r,J=tw.residual(xf,D)
+        r,J=jac_tw.residual(xf,D)
+    if fresh and jac_tw is not tw:
+        r=np.array([Decimal(v.mid().str(digits+5,radius=False,more=True)) for v in r],dtype=object)
+        J=np.array([[Decimal(v.mid().str(digits+5,radius=False,more=True)) if hasattr(v,'mid') else Decimal(str(v)) for v in row] for row in J],dtype=object)
     # Decimal arithmetic throughout, including zeros that originated in unused tangent blocks.
     J=np.array([[tw.r.scalar(v) for v in row] for row in J],dtype=object)
     if fresh:cached_j=J;last_j=it;refresh=False
@@ -79,7 +86,11 @@ for it in range(steps+1):
     nr=norm(r*rs);raw=max(abs(v) for v in r)
     print('ITER',it,'scaled',f'{nr:.8E}','rawmax',f'{raw:.8E}','fresh_jac',fresh,'eval_seconds',round(time.monotonic()-t,2),'elapsed',round(time.monotonic()-start,2),flush=True)
     save('running',r)
-    if raw<target:save('converged',r);print('CONVERGED',out,flush=True);break
+    if raw<target:
+        if jac_tw is not tw:
+            r,_=tw.residual(xf);raw=max(abs(v) for v in r);nr=norm(r*rs)
+            print('DECIMAL RECHECK rawmax',f'{raw:.8E}',flush=True)
+        if raw<target:save('converged',r);print('CONVERGED',out,flush=True);break
     if it==steps:save('iteration_limit',r);break
     sc=np.array([max(Decimal(1),abs(xf[i])) for i in idx],dtype=object)
     A=J*sc[None,:]
