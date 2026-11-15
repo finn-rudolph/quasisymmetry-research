@@ -1,0 +1,17 @@
+order 2 time 1.3913235664367676 terms [8, 7, 7] residual 3
+equation 2 (1, 0, 0, 0) (P*eta**4*nu**2 - 2*P*eta**4 - 3*P*nu**2 + 2*b20*eta**4*nu**2 - 6*b20*nu**2 + 6*b2c*eta**4*nu**2 - 6*b2c*nu**2 + 2*eta**6*nu**4 - 2*eta**6*nu**2 - 4*eta**2*nu**4 + 7*eta**2*nu**2)/(3*eta**3*nu)
+equation 2 (1, 0, 1, 1) (-3*P*eta**4*nu**2 + 2*P*eta**2*nu*z - P*nu**2 - 6*b20*eta**4*nu**2 + 4*b20*eta**2*nu*z - 2*b20*nu**2 - 18*b2c*eta**4*nu**2 + 12*b2c*eta**2*nu*z + 6*b2c*nu**2 - 8*eta**6*nu**4 + 20*eta**6*nu**2 + 5*eta**4*nu**3*z - 12*eta**4*nu*z + 4*eta**2*nu**4 - 11*eta**2*nu**2 - 4*eta**2 - 3*nu**3*z + 8*nu*z)/(3*eta**3*nu)
+saved swarm/X30/runs/eta_mode2_etaNuP_e1_n2 bytes 504
+order 3 time 12.53650975227356 terms [10, 10, 10] residual 6
+equation 3 (0, 2, 0, 0) -(24*I4*eta**6*nu + 12*P**2*eta**2*nu**2 + 48*P*b20*eta**2*nu**2 + 24*P*b2c*eta**6*nu**2 - 12*P*b2c*eta**6 + 2*P*eta**8*nu**4 + 8*P*eta**8*nu**2 + 9*P*eta**8 + 38*P*eta**4*nu**4 - 16*P*eta**4*nu**2 - 24*P*nu**4 + 48*b20**2*eta**2*nu**2 + 48*b20*b2c*eta**6*nu**2 + 4*b20*eta**8*nu**4 + 12*b20*eta**8*nu**2 + 76*b20*eta**4*nu**4 - 36*b20*eta**4*nu**2 - 48*b20*nu**4 - 48*b2c**2*eta**6*nu**2 - 48*b2c**2*eta**2*nu**2 + 60*b2c*eta**8*nu**4 - 12*b2c*eta**8*nu**2 + 12*b2c*eta**4*nu**4 + 60*b2c*eta**4*nu**2 - 48*b2c*nu**4 - 24*b31*eta**7*nu**2 - 24*b31*eta**3*nu**2 + 72*b33*eta**7*nu**2 - 72*b33*eta**3*nu**2 + 16*eta**10*nu**6 - 19*eta**10*nu**4 - 18*eta**8*j*nu + 2*eta**6*nu**6 - 20*eta**6*nu**4 - 6*eta**4*j*nu - 14*eta**2*nu**6 + 35*eta**2*nu**4)/(24*eta**6*nu)
+equation 3 (0, 2, 1, 1) expression length 1470
+equation 3 (2, 0, 0, 0) (-24*I4*eta**6*nu + 36*P**2*eta**2*nu**2 + 144*P*b20*eta**2*nu**2 + 24*P*b2c*eta**6*nu**2 - 12*P*b2c*eta**6 + 144*P*b2c*eta**2*nu**2 + 10*P*eta**8*nu**4 - 36*P*eta**8*nu**2 + 41*P*eta**8 + 90*P*eta**4*nu**4 - 36*P*eta**4*nu**2 - 36*P*nu**4 + 144*b20**2*eta**2*nu**2 + 48*b20*b2c*eta**6*nu**2 + 288*b20*b2c*eta**2*nu**2 + 20*b20*eta**8*nu**4 - 68*b20*eta**8*nu**2 + 180*b20*eta**4*nu**4 - 60*b20*eta**4*nu**2 - 72*b20*nu**4 + 48*b2c**2*eta**6*nu**2 + 144*b2c**2*eta**2*nu**2 + 108*b2c*eta**8*nu**4 - 180*b2c*eta**8*nu**2 + 132*b2c*eta**4*nu**4 - 60*b2c*eta**4*nu**2 - 72*b2c*nu**4 + 24*b31*eta**7*nu**2 - 72*b31*eta**3*nu**2 + 72*b33*eta**7*nu**2 - 72*b33*eta**3*nu**2 + 26*eta**10*nu**6 - 73*eta**10*nu**4 + 50*eta**10*nu**2 + 6*eta**8*j*nu + 26*eta**6*nu**6 - 70*eta**6*nu**4 - 22*eta**6*nu**2 + 18*eta**4*j*nu - 24*eta**2*nu**6 + 63*eta**2*nu**4)/(24*eta**6*nu)
+equation 3 (2, 0, 1, 1) expression length 1659
+saved swarm/X30/runs/eta_mode2_etaNuP_e1_n3 bytes 1820
+order 4 time 81.87444543838501 terms [13, 12, 12] residual 8
+equation 4 (0, 3, 1, 1) expression length 5959
+equation 4 (1, 2, 0, 0) expression length 3089
+equation 4 (1, 2, 1, 1) expression length 6242
+equation 4 (3, 0, 0, 0) expression length 3143
+equation 4 (3, 0, 1, 1) expression length 6852
+saved swarm/X30/runs/eta_mode2_etaNuP_e1_n4 bytes 8793

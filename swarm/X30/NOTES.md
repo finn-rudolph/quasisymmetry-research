@@ -9,13 +9,24 @@ maximum 4 GB. No network or package installation.
 
 1. Obtain an exact rational certificate for X28's eta=-1 generic system.
    Subagent `certificate` owns `cert_*` and `certificate.md`, and currently
-   holds the heavy-computation slot. It first checks whether ORCH's started
-   certificate run has already produced useful artifacts.
+   held the first heavy-computation slot. No useful ORCH certificate found.
+   Homogeneous serial Singular modStd timed out at 240 s (no basis); this is
+   a negative computational outcome, not evidence about characteristic zero.
+   An initial library worker-socket attempt failed before algebra; subsequent
+   jobs are local/serial and set TMPDIR inside X30/runs. Modular multiplier
+   lifting and a lower-degree conic substitution are the next certificate routes.
 2. Parent prepares X28's existing `etaNuP` generator for X30 output paths,
-   arbitrary pure mode n, and bounded compressed artifacts. Then compute
-   symbolic-eta base/linear and doubled-harmonic equations.
+   arbitrary pure mode n, and bounded compressed artifacts. Symbolic-eta e1
+   generation is now running (600 s cap, 4 GB, output eta_mode2_e1_driver.txt);
+   orders 2 and 3 saved. Parent holds heavy slot until it ends.
 3. Subagent `scope_audit` independently reviews hypotheses, exceptional
    divisors, eta scaling, and resonance scope; no heavy computation yet.
+   It has written `scope_audit.md` and a monomial normalizer. Eta sign is gauge;
+   its magnitude is physical. Proposed exact rescaling uses y=eta^4,x=nu^2,
+   retaining all first-order divisors in a raw 17-equation polynomial system.
+4. Subagent `cert_audit` prepared an independent rational identity verifier and
+   is deriving a direct scaled-coordinate generator to avoid eta expression
+   swell. No additional heavy process is active.
 
 ## Evidence and inherited results
 
