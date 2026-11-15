@@ -1,9 +1,9 @@
-# Second division at the logarithmic vacuum exception
+# Second division at the logarithmic and P2 vacuum exceptions
 
 Evidence: written analytic geometry, conditional only on the exact rational
 matrix ranks explicitly listed in Section 4. The root lane is independently
-recomputing those ranks. This note is about the stage-11 vacuum equations;
-finite jets are not fields. No assertion below settles the P2 direction.
+recomputing those ranks for both directions. This note is about the stage-11
+vacuum equations; finite jets are not fields.
 
 The normalized vacuum system is
 
@@ -80,11 +80,13 @@ without a matching persistent rank-drop family, is not by itself an
 arbitrary-contact theorem. Higher-order motion within Dhat could move
 the selected zero manifold away from h=0.
 
-## 2. The logarithmic rank-drop family persists along every allowed tail
+## 2. Both rank-drop families persist along every allowed tail
 
 We construct B of dimension 27 using the first-order screw continuation
-in X19 `screw_log.md`. This construction does NOT require a genuine
-mode-preserving screw family at nonzero pitch.
+in X19 `screw_log.md` for the logarithmic mode and the new angular-ratio
+continuation in `vacuum_profile_first_order.md` for P2. This construction
+does NOT require a genuine mode-preserving background family away from
+the original parameter value.
 
 At the original germ use screw coordinates (R,s,phi), s=z-p phi, and
 
@@ -182,15 +184,59 @@ rank DF<=20 there. At the original point the exact mixed/pure rank is
 nonzero. Then rank DF=20 at EVERY point of B. This proves the persistent
 rank-drop family required by Section 1.
 
+For the elementary P2 direction, repeat exactly the same argument with
+the actual symmetric background curve
+
+    chi(k)=phi+k asinh(z/R), K=partial_phi,
+
+and the all-order spatial first pair proved in
+`vacuum_profile_first_order.md`, Section 1. In (rho,t,phi) coordinates,
+with c=tanh t, S=1-c², Y=P2(c), C=-3cS/2, that proof supplies
+
+    v0=(rho^-2 C,0,rho^-3 Y),
+    v1=(rho^-2[p+4C log rho],rho^-3[-3S/2],
+        rho^-3[p'/3+4Y/3+1+4Y log rho]),
+    S p''+6p=-30cS.
+
+The analytic ODE for p has local solutions, and the potential lift is
+f_j=-phi h_j, with h_j the harmonic contraction coefficients. Hence
+J(s(k))[e0+(k-1)e1]=O((k-1)²) as analytic spatial germs. The new
+background direction is transverse to A because the intrinsic invariant
+|B|²|K|²=1+k² has derivative 2 at k=1, whereas it is identically 2 on
+A. It remains transverse after adding any allowed high tails.
+
+Transport this pair through A, normalize its level-one coefficient to
+zero, and extend all five penultimate and all top tails over the dual
+numbers as above. This constructs an embedded 27-dimensional B_P2 in
+Dhat, carrying an extra incidence tangent transverse to Dhat everywhere.
+The same fixed-minor argument proves rank DF=20 on B_P2. Thus both bad
+directions have the required persistent rank-drop family.
+
+Only the class of the missing symmetric tangent is needed. At either
+bad direction ker[H(e,.) mod im J] inside TN has dimension 28, whereas
+the common mixed kernel is TD of dimension 27, by X19 B3. Any actual
+background first pair transverse to D therefore represents the unique
+missing tangent up to nonzero scaling and TD. The rationally selected
+t need not agree coefficientwise in its high tails with the displayed
+analytic screw or angular-ratio tangent. Their nonzero classes agree
+in this one-dimensional quotient. The geometric second derivative
+criterion in Section 3 is invariant under that representative change.
+
 ## 3. The curvature quotient computes the second divided derivative
 
-Let e be the logarithmic excess mode and t the missing symmetric pitch
-tangent. Choose e1 and s2 with
+Let e be either the logarithmic or elementary P2 excess mode, and t its
+missing symmetric tangent. Choose e1 and s2 with
 
     J e1=-H(t,e), J s2=-H(t,t)/2,
 
 where s2 is a second coefficient of a curve in N with first coefficient
-t. Define
+t. A rational solve imposing zero second witness variation is sufficient
+for the quotient below: compare it with any actual symmetric background
+curve having the same first tangent and an affine Killing generator.
+Their second coefficients differ by a vector in ker J with zero low
+strain, hence by a vector in TN. This changes the forcing only by
+H(e,TN). Thus the computed s2 need not separately be integrated into an
+entire symmetric curve. Define
 
     R=H(t,e1)+H(s2,e), Q=H(e,e)/2,
     A=im J+H(e,TN),
@@ -239,7 +285,7 @@ Consequently rank DG>=3.
 The family B of Section 2 is a 27-dimensional manifold of G-zeros
 inside the 30-dimensional P. It bounds rank DG above by three.
 Hence its rank is exactly three, the second division criterion applies,
-and there are no off-divisor zeros near the logarithmic direction.
+and there are no off-divisor zeros near the chosen direction.
 
 All representatives may be changed consistently. In particular the
 explicit analytic screw tangent and mode correction need not coincide
@@ -248,10 +294,11 @@ displayed quotient removes exactly their possible differences.
 
 ## 4. Consequence and exact input to be audited
 
-Provided the root's exact rational computation verifies (3.1), this
-proves a neighborhood of the logarithmic projective normal direction
-contains no stage-11 zeros outside N_11. It excludes branches with any
-order of contact in this direction, including formal parameter arcs.
+Provided the root's exact rational computation verifies (3.1) for both
+directions, a neighborhood of each logarithmic and P2 projective normal
+direction contains no stage-11 zeros outside N_11. It excludes branches
+with any order of contact in either direction, including formal parameter
+arcs.
 
 The complete required rank list, in the original 1001-variable target,
 is
@@ -267,9 +314,13 @@ all later ranks are to be independently recorded in X22. A nonzero
 modular minor alone would not establish the needed upper equalities.
 The intended computation uses direct exact rational elimination.
 
-This result does not decide the elementary P2 direction, does not alone
-give an entire ambient neighborhood with Z_11=N_11, and does not produce
-any nonsymmetric field or compact toroidal equilibrium. Combined with
-X19's already proved cone exclusions and its analytic-spatial recentering
-argument, it would leave only P2 as a possible first non-Killing mode
-of a jointly analytic field family at this seed.
+This does not alone give an entire finite-stage ambient neighborhood
+with Z_11=N_11: X19's zero-base-strain direction remains as a finite-jet
+possibility. Combined with X19's already proved cone exclusions and its
+analytic-spatial recentering argument, however, it excludes every
+possible first non-Killing coefficient of a jointly analytic field
+family, or a formal parameter family with analytic spatial coefficients,
+through this seed. It does not by itself turn that parameter-family
+statement into uniform rigidity of every nearby actual germ, nor does
+it assert it for completely formal spatial power series. No nonsymmetric
+field or compact toroidal equilibrium is produced.

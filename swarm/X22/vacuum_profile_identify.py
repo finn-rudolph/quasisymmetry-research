@@ -53,3 +53,24 @@ a=fmpq_mat([[fmpq(str(H0.get(tuple(r['monomial']),0))),fmpq(str(rr.get(tuple(r['
 rref,rank=a.rref();piv=[next(j for j in range(3) if rref[i,j]) for i in range(rank)]
 print('angular plus center',rank,piv)
 if 2 not in piv:print('t,1/rho coefficients',[str(rref[i,2]) for i in range(rank)])
+# Verify the complete low projection through level L-2, not only saved display data.
+from rotation_seed import seed_polys
+from vj import Stage
+Sstage=Stage(11)
+chi,K,_,_=seed_polys(11,initial=(1,0))
+N=11
+xx={(0,0,0):Q(3,5),(1,0,0):Q(1)}; yy={(0,1,0):Q(1)}; zz={(0,0,0):Q(4,5),(0,0,1):Q(1)}
+R2=add(mul(xx,xx,N),mul(yy,yy,N));rho2=add(R2,mul(zz,zz,N));invR2=power(R2,-1,N)
+phi=integrate_gradient([scale(mul(yy,invR2,N),-1),mul(xx,invR2,N),{}],N)
+H0=add(chi,scale(phi,-1));invrr=power(rho2,Q(-1,2),N)
+a0=Q(181398528,50003910175);b0=Q(45349632,110008602385)
+expected=add(scale(H0,a0),scale(invrr,b0))
+full=json.load(open('swarm/X19/runs/p2_curvature_L11.json'))['tangent']
+free=Sstage.R.harmonic_basis()[2]
+bad=[]
+for j,col in enumerate(Sstage.cols):
+    if col[0]=='u' or col[1]>9:continue
+    mon=free[col[2]]
+    if Q(full[j][0])!=expected.get(mon,Q(0)):bad.append((col[1],mon))
+print('complete levels <=9 match',not bad,'mismatches',bad[:5])
+assert not bad

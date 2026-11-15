@@ -87,14 +87,14 @@ coefficients too. The construction is suitable for exact-Q finite jets.
 
 The finite-stage drift in X19's `runs/p2_curvature_L11.json` was selected
 by linear algebra rather than a geometric parametrization. Its potential
-coefficients through degree five equal, modulo the unrecorded additive
+coefficients through degree nine (the entire stage-11 LOW projection) equal, modulo the unrecorded additive
 constant,
 
     (181398528/50003910175) asinh(z/R)
       +(45349632/110008602385)/rho.                         (6)
 
 `vacuum_profile_identify.py` proves this equality for every recorded
-coefficient by exact rational row reduction. It also verifies the
+coefficient by exact rational row reduction, then compares all low coefficients through degree nine. It also verifies the
 Euler relation D H=-(45349632/110008602385)/rho modulo constants.
 This is finite-jet evidence about the saved representative, not a proof
 that all of its high tails equal the displayed analytic germ. Equation
