@@ -211,3 +211,11 @@ feasibility, guard checks, and positive reduction are still required.
 New pin_curve run tests this correction (12 steps max), starting at the saved
 endpoint. It is a polishing heuristic around an exact-Hessian trust step;
 no new Hessian theorem or convergence proof is asserted.
+
+Corrected pin_curve accepts larger steps (model ratios~1) and reaches
+6.6169e-13 at E=.003112 (guard .003), K4=.004282, c8.2e-16, es=.48792,
+low/high growth1.78/2.36. Larger trials violate rank-cross guard. Stop requested
+at next checkpoint;60-digit audit required because the float value is now
+below1e-12. This is NOT a FOUND: finite chart jets only, and no40-digit zero.
+The specific tested trajectory now approaches the rank-one guard while
+witness strain stays~.5 and magnetic ratio stays above its guard.

@@ -1,0 +1,9 @@
+pin_curve 0: f=1.370297706e-12 c=9.75e-16 E=0.0042156 G=0.69484 K4=0.004926 C/u=0.56594 es/u4=0.50806 growth=1.75/2.34 s46rel=1.017e-08 min_guard=rank_cross:1.41 t=6.6
+  accepted=True eig=-8.514e-22..1.397e-09 grad=9.317e-22 trials=1 tr=0.002 last={'radius': 0.002, 'ratio': 1.005738427565796, 'constraint': 9.92310477311766e-16, 'objective': 1.2224456444110526e-12, 'guards_violated': {}, 'polish_steps': 1, 'within_tr': True}
+pin_curve 1: f=1.222445644e-12 c=9.92e-16 E=0.0040246 G=0.69436 K4=0.004827 C/u=0.56613 es/u4=0.5044 growth=1.76/2.35 s46rel=9.923e-09 min_guard=rank_cross:1.34 t=26.6
+  accepted=True eig=-3.435e-22..1.381e-09 grad=2.017e-21 trials=1 tr=0.004 last={'radius': 0.004, 'ratio': 1.0303329351986632, 'constraint': 1.4562649862985996e-15, 'objective': 9.644522345503328e-13, 'guards_violated': {}, 'polish_steps': 1, 'within_tr': True}
+pin_curve 2: f=9.644522346e-13 c=1.46e-15 E=0.0036537 G=0.69333 K4=0.004618 C/u=0.56641 es/u4=0.49744 growth=1.77/2.35 s46rel=9.435e-09 min_guard=rank_cross:1.22 t=46.3
+  accepted=True eig=-2.261e-21..1.352e-09 grad=1.315e-20 trials=2 tr=0.004 last={'radius': 0.004, 'ratio': 1.0096977782809051, 'constraint': 2.2931925167348093e-15, 'objective': 7.542806127777979e-13, 'guards_violated': {}, 'polish_steps': 2, 'within_tr': True}
+pin_curve 3: f=7.542806128e-13 c=2.29e-15 E=0.0032798 G=0.69213 K4=0.004397 C/u=0.56633 es/u4=0.49142 growth=1.78/2.35 s46rel=8.978e-09 min_guard=rank_cross:1.09 t=84.0
+  accepted=True eig=-5.156e-24..1.328e-09 grad=4.781e-23 trials=3 tr=0.002 last={'radius': 0.002, 'ratio': 1.0070542180772548, 'constraint': 8.221701800017191e-16, 'objective': 6.616892406181501e-13, 'guards_violated': {}, 'polish_steps': 1, 'within_tr': True}
+pin_curve 4: f=6.616892406e-13 c=8.22e-16 E=0.0031121 G=0.69163 K4=0.004282 C/u=0.5665 es/u4=0.48792 growth=1.78/2.36 s46rel=8.732e-09 min_guard=rank_cross:1.04 t=139.4
