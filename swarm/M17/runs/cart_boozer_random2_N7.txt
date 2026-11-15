@@ -1,0 +1,4 @@
+N=7 form=boozer bg=random:2 p=50331653 top-1 (cols deg>=7): nullity 7 [total 115, ext-free 108 (expect -)] 6.0s
+N=7 form=boozer bg=random:2 p=50331653 top-2 (cols deg>=6): nullity 11 [total 119, ext-free 108 (expect -)] 14.1s
+N=7 form=boozer bg=random:2 p=50331653 top-3 (cols deg>=5): nullity 11 [total 119, ext-free 108 (expect -)] 23.4s
+top-k nullities: [7, 11, 11]

@@ -1,0 +1,11 @@
+N=9 form=general bg=seedA p=50331653 top-1 (cols deg>=9): nullity 17 [total 171, ext-free 154 (expect 154)] 0.7s
+N=9 form=general bg=seedA p=50331653 top-2 (cols deg>=8): nullity 30 [total 184, ext-free 154 (expect 154)] 1.9s
+N=9 form=general bg=seedA p=50331653 top-3 (cols deg>=7): nullity 36 [total 190, ext-free 154 (expect 154)] 3.9s
+N=9 form=general bg=seedA p=50331653 top-4 (cols deg>=6): nullity 37 [total 191, ext-free 154 (expect 154)] 6.1s
+N=9 form=general bg=seedA p=50331653 top-5 (cols deg>=5): nullity 38 [total 192, ext-free 154 (expect 154)] 8.8s
+N=9 form=general bg=seedA p=50331653 top-6 (cols deg>=4): nullity 39 [total 193, ext-free 154 (expect 154)] 11.7s
+N=9 form=general bg=seedA p=50331653 top-7 (cols deg>=3): nullity 40 [total 194, ext-free 154 (expect 154)] 15.0s
+N=9 form=general bg=seedA p=50331653 top-8 (cols deg>=2): nullity 41 [total 195, ext-free 154 (expect 154)] 18.4s
+N=9 form=general bg=seedA p=50331653 top-9 (cols deg>=1): nullity 42 [total 196, ext-free 154 (expect 154)] 22.1s
+N=9 form=general bg=seedA p=50331653 top-10 (cols deg>=0): nullity 43 [total 197, ext-free 154 (expect 154)] 25.8s
+top-k nullities: [17, 30, 36, 37, 38, 39, 40, 41, 42, 43]
