@@ -571,3 +571,28 @@ u(|grad p|^2) = 325/128 at the base). Independently verified by me with sympy be
   second-order lift changes and high first-order directions, at two primes (four audits). Reading: no
   magnetically non-symmetric formal deformation of X4's family survives third order (modulo the finite-field to
   characteristic-zero transfer, which is not done, and modulo branches not through this fixed base).
+
+## X7 (Codex; the locus S_b = {B Euclidean-symmetric, u not Killing}), ended 14 Nov (stuck on the full classification)
+
+Rerun here: `check_vacuum.py`, `check_vacuum_v1.py` (exact: vacuum, strong QS, C = 1, G != 0, witness strain != 0,
+invariants of rank one), `check_reduction.py` (exact rotation/screw reduction): all pass.
+
+- **Lemma 2 (S_b lies in the rank-one stratum): ACCEPTED, checked by hand.** u(F) = u(G) = 0 (F = |B|^2,
+  G = B.grad F, using [u, B] = 0 and u(F) = 0) and the same for a magnetic Killing field K; if u, K are independent,
+  dF and dG annihilate a 2-plane, so dF ^ dG = 0. If dF ^ dG != 0, K = f u-direction, i.e. u = f K with B(f) = 0, and
+  with S_u B = 0 (strong QS; automatic for the vacuum witness system) 2 S_{fK} B = (B.K) grad f, so f is constant and u
+  is Killing. **Consequence: on the rank-two stratum {dF ^ dG != 0}, where M16's vacuum count and X3's certificate
+  live, a magnetic symmetry forces u Killing: S_b is no loophole there.** The known coincidence locus there is the
+  symmetric one only. (For weak QS in MHS: u = f(psi) K, i.e. symmetric in the problem's sense.)
+- **Lemma 1 (K(p) = a constant for a magnetic Killing K; a != 0 forces D = 0 and u = -J in the strong case; single-valued
+  p on closed Killing orbits forces a = 0): ACCEPTED** (d(K p) = L_K dp = 0 since dp = (J x B)^flat is K-invariant).
+- **Proposition 5 / Lemma 6 (the regular strong translation MHS branch is exactly X4's family; a smooth 3-dim
+  submanifold of the normalised chart family extending to every stage): ACCEPTED in outline** (rests on X4's Lemma R).
+- **Lemma 3 (vacuum S_b is non-empty: two translation-invariant vacuum families with non-Killing witnesses, C = 1,
+  G != 0, rank-one invariants; classified on the regular translation branch): ACCEPTED as exact examples (rerun);
+  the classification proof checked in outline.** They lie in the rank-one stratum, outside M16/X3's guarded stratum.
+- **Audits (CLAIM): ACCEPTED as reported.** M15/X5 MHS valley endpoints are not near S_b (Killing-test ratios
+  .0024-.087, necessary S_b diagnostics non-zero). X3's vacuum stage-10 runs DO drift towards magnetic symmetry and the
+  rank-one boundary (d27: degree-4 magnetic ratio .0285 -> .00057, invariant cross .165 -> .041): the guarded searches
+  were being pulled to the degenerate strata, not to a rank-two zero.
+- Open: full classification (rotation/screw MHS, constant-lambda force-free), the whole S_b in the jet spaces.
