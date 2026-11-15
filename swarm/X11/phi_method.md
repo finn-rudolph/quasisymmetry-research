@@ -145,3 +145,10 @@ particular lift and multiplier solve are unchanged; the affine-fiber
 inverse is recomputed in the new coordinates. This is a basis-conditioning
 test, not a changed norm or weakened physical guard. Numerical comparisons
 remain necessary before adopting it for continuation.
+
+The Phi endpoint test rejects this variant numerically: fiber gap falls
+4.060->1.837 decades (below the guard4), while M10 null error rises from
+5.9e-15 to3.65e-12. The residual agrees within8.0e-7 relative, but the
+Hessian changes and the first weak HVP control has relative error304.
+Exact image invariance therefore does not justify using this floating point
+basis. No accepted descent trajectory uses the QR variant.

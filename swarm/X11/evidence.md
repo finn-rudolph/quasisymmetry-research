@@ -217,3 +217,16 @@ the weak directional gradient agrees to.014% and measured descent remains
 well resolved. The audit rules out a minimum claim, not every possible
 further descending step. A monitored continuation follows, with the same
 actual feasibility, objective-decrease and endpoint guard checks.
+
+## Scaled Phi continuation (CLAIM; basis control pending)
+
+Column scaling permits13 additional accepted steps after the original
+seven-step Phi run: .01334390 -> .01134902 -> .00110485717. Final stage10
+error1.37e-12,E=.165579,G=.427086,K4=.000686161,absolute sigma_min=.130658,
+C/u=.00915942,e_s/u4=.141708,growth low/high6.253/9.893. The relative
+gradient is15.98 and the Hessian is indefinite. The fiber gap is4.0603
+decades and high-fiber stationarity error3.13e-7. Several larger trials fail
+feasibility or conditioning; every accepted endpoint still passes the
+original Phi run's guards. The final round ends at an outer checkpoint,
+not an exhaustive no-descent result. A QR high-nullspace control tests
+whether this numerical conditioning limit depends strongly on the basis.

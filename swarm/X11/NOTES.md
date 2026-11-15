@@ -1,6 +1,6 @@
 # X11 notes
 
-Status: active (2026-11-15, 02:45 ET). Two fresh feasible stage10 branches
+Status: active (2026-11-15, 03:03 ET). Two fresh feasible stage10 branches
 completed; B/E/near-seed paths approach chosen guards. D guard sensitivity
 escapes its first magnetic ratio guard and stalls near fiber conditioning.
 No stage11 zero or inactive-guard positive minimum. M2 and C followups and
@@ -9,8 +9,11 @@ C reaches6.35e-6. Its high-coefficient cleanup compresses coefficients but
 does not resolve weak derivatives. All C/M2 jobs ended.
 X5 followups reach2.98997e-6; weak HVP fails but gradient and strong HVP
 remain resolved, so actual guarded descent remains promising. All X5 jobs
-ended. Scaled Phi endpoint test succeeds3 steps, .01334->.01135; extending
-it for600s before resuming X5. Do not declare the lane finished while these
+ended. Scaled Phi adds13 accepted steps, .01334->.00110486, ending near
+the fiber-gap guard. Current job87930 audits an orthonormal high-nullspace
+basis there. Resume X5 after that audit, and retain Phi followup only if
+the new basis is controlled and meaningfully improves conditioning.
+Do not declare the lane finished while these
 paths still yield useful accepted descent. Rebuild tables/plot and write
 result.md only when the remaining routes have been resolved or stalled.
 No result.md yet; lane is not declared finished.
@@ -827,3 +830,19 @@ Phi value/derivatives at the endpoint before adopting the basis change.
 es.141708,C/u.00915942,growth6.253/9.893,relgrad15.98,Hessian indefinite.
 Fiber gap4.0603, fiber stationarity3.13e-7. Only phi_orthogonal_check is
 active next. X5 resume remains pending; no result.md/final claim yet.
+
+03:05 ET: Phi QR control FAILS conditioning: gap4.060->1.837(<4),
+M10 null error5.9e-15->3.65e-12. Residual agrees8.0e-7 relative but Hessian
+changes materially; first weak HVP error304. Reject orthonormalization
+for continuation. Remaining FD directions still active in job87930.
+Next is X5 monitored continuation, tr1 cap3/1200s with the established
+column-scaled basis,12 correction iterations, same acceptance/sign guards.
+
+03:07 ET: phi_orthogonal_check ENDED. Weak HVP errors304/28.2; strong
+errors.0661/.2204; rejected. Last valid Phi step needed7 trials and radius
+.000125 (from larger .008 trials), so retain phi_scaled_more as a numerical
+conditioning-limited checkpoint, not a positive floor or exact obstruction.
+Start unit_x5_equil3 from prior2.98997e-6 endpoint with tr1 cap3,1200s,
+12 corrections/four stiff modes/six rounds/hold-signs. This is the only
+heavy job after launch. Pending after it: assess actual descent/guards,
+possibly finish Phi guard trace, then consolidate; no premature final.
