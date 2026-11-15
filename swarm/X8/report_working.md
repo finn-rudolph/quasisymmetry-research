@@ -8,7 +8,7 @@ No exact quasisymmetric vacuum field was found, and no universal nonexistence cl
 
 All computations fix I=p'=beta=0, G=G0>0, B0=1 and psi=r^2/2. The main basin has nfp=2, G0=1.0548405528299076, and starts from the QA axis in `refs/near_axis_quasisymmetry.tex`, Sec.5.2. The initial cylindrical coefficients are R=(1,.173,.0168,.00101), Z=(0,.159,.0165,.000985). The baseline amplitude a0=.174495619564039 is the first radial Fourier coefficient of the axis in P2's rotating **Boozer** frame, not the original cylindrical coefficient .173. Other axis coefficients, eta and all retained QS constants are relaxed. Every numerical search uses stellarator symmetry. These results do not survey QH axes, nonsymmetric coefficients, or every QA basin.
 
-P_N tests physical QS through order N-1. The principal residual is the **terminal-reduced** system defined below; its norm is not P2's original full residual and is not a physical Boozer-breaking field amplitude. All finite-stage residuals include lower-order equations. In particular a nonzero N5 residual cannot be assigned purely to fourth order when N4 was not solved exactly.
+P_N tests physical QS through order N-1. The principal residual is the **terminal-reduced** system defined below; its norm is not P2's original full residual and is not a physical Boozer-breaking field amplitude. All finite-stage residuals include lower-order equations. In particular a nonzero N5 residual cannot be assigned purely to fourth order when N4 was not solved exactly. Each order and amplitude is separately relaxed: matching amplitude between N4 and N5 does not mean identical axis shape or identical lower-order geometry.
 
 ## Proved formal statements (LEMMA)
 
