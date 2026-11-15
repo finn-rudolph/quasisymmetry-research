@@ -626,3 +626,25 @@ Corollaries 7-8.
   the relevant local questions, and the magnetically symmetric germs (X4, X7) are no loophole for the problem.
 - Open (as X10 states): weak force-free with u = 0 on the axis and C not a flux function with all nearby lines
   closed; general MHS/force-free shells without an axis; non-analytic closed-line cases.
+
+## X8 (Codex; vacuum near-axis tower about a non-planar closed axis), ended 14 Nov
+
+Rerun here: `verify_terminal.py` (terminal cancellation and E1/E2/E4 completion at N = 2..5 to ~1e-15) and
+`verify_fourier.py` (explicit mode-1/mode-3 conditions and the highest-harmonic cancellation to ~1e-14): pass.
+
+- **Formal lemmas (terminal completion C_N = 0, explicit N C_N formula with cancellation of the highest harmonics,
+  odd-order transform gauge, Fourier-projection isometry, circular control): ACCEPTED in outline** (proof files read,
+  not every line redone; the numerical audits agree).
+- **Function count: correction of M10's Section 5.** X8's nominal count gives cumulative balances +1, -1, -4 at
+  physical orders 2, 3, 4, i.e. third order already overdetermined by one function (as Garren-Boozer), not "balanced"
+  as M10 wrote; a balanced third order would need an identity among the C_4 conditions, which none of the lanes
+  supplied. Bookkeeping, not an independence proof.
+- **Second order: CLAIM, accepted.** A regular non-planar second-order vacuum construction converges spectrally (terminal
+  residual 2e-6, 2e-8, 3.6e-11 at nf = 9, 13, 17).
+- **Third order: CLAIM (numerical, one stellarator-symmetric QA basin, nfp = 2), accepted as stated.** The terminal
+  residual converges in nf to a positive stationary value with a numerically positive-definite (scaled) Hessian:
+  1.278e-5 at fixed axis amplitude, 4.636e-6 with the axis amplitude free (nf 17 and 21 agree to 0.02%, bounded
+  geometry). A resolved positive local minimum: third order is obstructed in this basin. Consistent with M13's cubic
+  (1,-2) term near precise QA. Not a lower bound elsewhere.
+- **Fourth order: unresolved** (the residual keeps falling with nf while higher derivatives of the expansion grow;
+  X8 correctly declines to call it an obstruction).
