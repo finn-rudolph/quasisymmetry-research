@@ -1,0 +1,4 @@
+COLUMN_EQUILIBRATION enabled; internal row scaling False ; original residual norms and physical guards unchanged
+unit_x5_equil6 0: f=1.007074823e-08 c=1.47e-12 E=0.092876 G=0.62382 K4=0.01455 C/u=0.32368 es/u4=0.23232 growth=2.83/7.38 s46rel=6.401e-09 min_guard=fiber_gap:1.79 t=5.4
+/home/d92/Code/mhd/.venv/lib/python3.12/site-packages/numpy/linalg/_linalg.py:2784: RuntimeWarning: overflow encountered in dot
+  sqnorm = x.dot(x)

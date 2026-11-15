@@ -986,3 +986,21 @@ growth3.48/6.87,s46/s1=7.315e-9. The apparent initial delay was a long
 trial sequence, not a stall. Keep current settings; no stop requested.
 Only job34789 active. A consolidation draft is in report_draft.md, explicitly
 not final; update it and move to result.md only after the active lane ends.
+
+04:07 ET: X5 tight-target step3 reaches1.30043309e-8,c1.04e-12,
+E.13476,G.65086,K4.01370,es.24948,growth3.17/7.11. Three trials required
+for the last step; post-fiber c stays near1e-12 despite3e-14 target.
+Requested safe checkpoint via unit_x5_equil5.stop. After current trial
+finishes, continue as equil6 with target3e-12 (stricter than earlier2e-11)
+and tr=.09375,cap=.1875 to avoid repeatedly rejected oversized trials.
+Keep12 correction iterations/four stiff modes/six rounds, same measured
+acceptance1e-10 and physical/sign guards. Tight target remains a value
+control, not an achieved1e-14 constraint certificate. Do not end while
+job34789 is still active; next launch only after it closes.
+
+04:09 ET: tight-target equil5 ENDED4 steps at1.007073965e-8,c1.52e-12,
+E.0928755,K4.0145537,es.232320,relativegradient7.3885. Source residual
+falls roughly with E on this latest segment, but no limiting claim yet.
+Started equil6, sole job67155: target3e-12,tr.09375 cap.1875,3000s/hard3600s,
+same12 correction iterations/four stiff modes/six polish rounds/hold-signs.
+All previous jobs closed. Next sync due within10min, continue polling.
