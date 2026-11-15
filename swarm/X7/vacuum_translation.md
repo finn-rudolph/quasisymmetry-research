@@ -131,11 +131,49 @@ translational magnetic symmetry. The independent-coordinate expression
 is an explicit local developing map, not a periodic toroidal embedding.
 There is no FOUND claim.
 
-## Limits and dimensions
+## Marked-jet dimension of V1
+
+On the generic V1 stratum with c!=0 the magnetic family has dimension
+eight including motions of its translational axis. Its witnesses give
+an embedded (L+8)-dimensional family of stage-L jets for L>=3; stage 9
+therefore contains a 17-dimensional all-orders-extendible S_b subfamily.
+
+Proof. Shift the unobservable additive constants in chi,H to normalize
+the developing map to
+
+    zeta=zeta0+A0 F_k(w),    F_k'(w)=exp(-exp(-k w)),
+
+where k!=0 is real, A0!=0 and zeta0 are complex. Fix a primitive F_k.
+Adding c and two parameters for the spatial direction of the translation
+axis gives eight real parameters. They are locally recoverable from the
+magnetic 2-jet at generic points, so this is an exact dimension count.
+
+First the null eigenvector of Hess b identifies the axis when both
+planar eigenvalues are nonzero. In that plane put P=dw/dzeta=B_x-i B_y,
+with primes denoting zeta derivatives. Direct differentiation gives
+
+    L=log(A0 P)=exp(-k w),
+    P'=-k P^2 L,       P P''/(P')^2=2+1/L.
+
+Thus P,P',P'' give L, then k=-P'/(P^2 L), A0=exp(L)/P,
+w=-log L/k and zeta0=zeta-A0 F_k(w), up to discrete branch choices.
+The axial field component gives c. This is an analytic local inverse.
+The regular set is nonempty: at k=A0=1,w=0, the two planar Hess b
+eigenvalues are 8 exp(4), -4 exp(4), P'=-exp(2) and L=1.
+
+For fixed B, the L Taylor coefficients of the arbitrary function in
+V2 through degree L-1 are independent because X!=0 and dv!=0. They
+do not change B and extend by polynomial choice of that function.
+This proves dimension L+8 and all-orders extendibility. QED.
+
+The sample Hessian eigenvalue ratio -2 also distinguishes V1 from the
+cylindrical V0 family, whose nonzero eigenvalue ratio is -3.
+
+## Limits
 
 This classifies the regular TRANSLATIONAL vacuum magnetic branch and
 its witnesses, not rotational/screw vacuum fields or constant nonzero
-Beltrami fields. The V0 family supplies the proved 16-dimensional raw
-stage-9 subfamily in theorem.md Lemma 6. V1 has an apparent additional
-magnetic parameter; a separate marked-jet dimension proof is needed
-before using its parameter count as an exact dimension statement.
+Beltrami fields. V0 and V1 supply respectively 16- and 17-dimensional
+raw stage-9 subfamilies, not the dimension of the whole S_b locus or
+dimensions in M16's generic quotient. Rank-one strata can have different
+stabilizers and symbol ranks.

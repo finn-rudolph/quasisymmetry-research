@@ -1,0 +1,4 @@
+flatness equations 21 Groebner generators 2
+q1
+q2
+qprime nonzero possibilities require reading the exact ideal; no universal claim.

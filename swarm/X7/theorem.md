@@ -294,9 +294,8 @@ dimension assertion in its generic 23-dimensional quotient.
 
 Suppose J=lambda B, B cross u=grad psi!=0, [u,B]=0, div u=0,
 S_u B=0 and C=u.B!=0. If a magnetic Killing symmetry K is independent
-of u, then lambda is locally constant wherever d lambda!=0 would
-otherwise hold; more precisely the open set d lambda!=0 cannot contain
-such transverse symmetry. Thus a nonvacuum transverse branch must lie
+of u on an open set, then lambda is constant on each connected component
+of that set. Thus a nonvacuum transverse branch must lie
 in a constant-lambda Beltrami stratum. It also obeys db wedge dG=0.
 
 Proof. Strong QS gives 0=L_u B-flat=(J cross u)-flat+dC,

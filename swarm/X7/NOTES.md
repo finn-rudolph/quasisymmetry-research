@@ -1,8 +1,9 @@
 # X7 notes
 
-Status: active, round 3. Lemmas 1-4 and Proposition 5 in theorem.md; exact
-vacuum and general screw reductions checked. MHS/vacuum checkpoint audits
-finished. No computations running. Full weak/rank-one classification open.
+Status: active, final review. Strong translational MHS and regular
+translational vacuum classified. General quotient/witness reductions,
+jet-subfamily dimensions and retrospective audits written. All runs ended.
+Full weak MHS / rotation-screw / nonzero Beltrami classification remains open.
 
 ## Scope and decisions
 - Write only in X7; Python only through `swarm/sw run X7`; no network/packages.
@@ -88,3 +89,23 @@ This does not by itself set D=0; derive the remaining geometry carefully.
 - weak_flatness.py: exact bounded ansatz D=1, f affine, Q quadratic gives
   Q'=0 over Q(a,C), hence no regular solution in this generic-parameter
   ansatz. This is not a proof for arbitrary analytic weak branches.
+
+## Round 4 / final review
+- V1 symbolic checker passed all identities. vacuum_translation.md now
+  proves its magnetic family has dimension8 and its raw stage9 witness
+  subfamily dimension17; parameters are recovered from the magnetic 2-jet.
+  This improves the cylindrical dimension16 lower bound, not a full S_b
+  dimension. Three-dimensional MHS normalized subfamily is proved exactly.
+- rank_one_witnesses.md proves general local sufficiency/completeness of
+  witnesses at G=g(b) for vacuum (B cross grad b !=0) and constant nonzero
+  Beltrami. Magnetic symmetry is an extra restriction, not part of that
+  proof. Therefore guarding E excludes more than just magnetic symmetry.
+- beltrami_flatness.py tested affine F/quadratic q in the translational
+  constant-lambda reduction. Exact Groebner ideal is <q1,q2>: only G=0
+  in that bounded ansatz. No conclusion for analytic general F,q.
+- audit.md contains the complete retrospective comparison, normalization
+  details and limits. Vacuum controls have the expected two Killing
+  directions. No task-4 search: its classification prerequisite is unmet.
+- Remaining exact PDEs are recorded, but no promising tractable closure
+  or candidate for their general weak/rotation/screw/Beltrami branches
+  emerged. Preparing result.md as an honest partial/stuck handoff.
