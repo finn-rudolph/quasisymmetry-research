@@ -46,9 +46,9 @@ closeness alone is not claimed to preserve compactness. The theorem
 correctly permits a changed rotation axis and profiles, and correctly
 retains the full-stage or physical-(L+1)-jet topology.
 
-No correction was required. When the improved axis coefficient
-certificate is incorporated, the explicit coefficient order should be
-stated as113 (finite data order123 is a safe bound), not as the exact
+No correction was required. The improved axis coefficient certificate
+is now incorporated in `genericity.md`: the coefficient order is113
+and finite data order123 is a safe bound. This is not called the exact
 characteristic-zero order of vanishing: modular valuation113 only
 proves that the coefficient of t^113 is nonzero over Q and that the
 characteristic-zero valuation is at most113.
@@ -143,7 +143,95 @@ for the valuation. The original matrix is the separately implemented
 cleared Cartesian assembler, with the original rational-J assembly
 already independently audited in X25.
 
-## 4. Restricted axis-mode conditions
+## 4. Restricted axis-mode conditions: reflection and infinite codimension
 
-Pending the completed `axis_conditions.md`; this section will be
-updated after reading its full argument and hypotheses.
+**Verdict:** `axis_conditions.md`, Sections3--5, gives valid necessary
+conditions for precisely its stated class of rotation-invariant strain
+modes that extend analytically or formally to the circular magnetic
+axis. The all-order arguments do not assume convergence of a formal
+series. The codimension conclusion does not apply without these mode
+and extension hypotheses.
+
+The elimination identity
+
+    A=(R/I^2)[r^2 A_R-qr(A_z+Z_R)+q^2 Z_z]
+
+follows directly from the last three equations (4): multiply the
+eta_R equation by r, the eta_z equation by -q and then use the fourth
+equation. Because q and r vanish linearly at the axis, A_m uses only
+mode terms through degree m-1 and flux terms through degree m.
+Divergence then determines Z_m up to h_m x^m. This triangular property
+is the key point in both induction arguments and holds as claimed.
+
+If the flux through degree m is even in y, the recurrence gives A odd
+and Z even through that degree, including every possible h_m x^m.
+The top new odd flux term is harmonic because the GS forcing at
+degree m-1 involves only lower flux terms and preserves parity. Its
+normal Cauchy datum g^(m)(0) gives exactly
+
+    g^(m)(0) Im[(x+i y)^(m+1)]/(m+1)!.
+
+At eta-gradient degree m the top flux enters by its first derivatives
+times the normalized shear Z_x(0)=1. All other terms have eta_R even
+and eta_z odd, so their closure is odd in y. The displayed odd flux
+term contributes the even coefficient
+`2 g^(m)(0)/(I0 rho (m-1)!)` of x^(m-1). This coefficient cannot be
+cancelled by the known terms or by h_m. Thus the reflection induction
+in Theorem A is valid, not just a low-order pattern extrapolation.
+
+Inside the even subspace, the only new mode freedom h_m contributes
+to closure by
+
+    gamma m(m-1) h_m x^(m-2)y/(I0 rho).
+
+This was independently checked by substituting
+`delta Z_m=h_m x^m`, `q_1=alpha x`, `r_1=gamma y` in (4).
+Its coefficient is nonzero because gamma!=0. The new f^(m+1)(0)
+contributes the even harmonic polynomial Re[(x+i y)^(m+1)] divided by
+(m+1)!. Twice its mixed derivative has x^(m-4)y^3 coefficient
+
+    f^(m+1)(0)/(3 I0 rho (m-4)!), m>=4.
+
+This is distinct from the only monomial affected by h_m. All earlier
+h coefficients depend only on the earlier flux data. Theorem B
+therefore forces f^(5),f^(6),... successively and has the claimed
+triangular nonzero Jacobian. This proves unbounded codimension for the
+restricted invariant-mode locus in the specified finite-jet sense;
+additional conditions may cut it down further. It proves neither
+convergence nor sufficiency of the forced series.
+
+## 5. Explicit first even obstruction
+
+The six GS relations (16) were independently re-derived by Taylor
+expansion of
+
+    psi_xx+psi_yy-psi_x/(1+x)+I I'+(1+x)^2 P'=0.
+
+The x^0,x^1,x^2,y^2,x^3,xy^2 coefficients give exactly the stated
+g,w,f,h,k,l. In particular k has coefficient -1 on the free fifth
+derivative j, and l has coefficient +1. Formula (17) therefore has
+j coefficient -2g; its closure remainder -H/(6g) has coefficient
+1/3, agreeing with the all-order proof at m=4.
+
+The long polynomial H is supported by the exact symbolic recurrence
+in `axis_even_shear.py`. This audit separately checked its Solov'ev
+specialization algebraically, rather than importing X25's expression.
+With g=2c,a=8,u=e=24,w=f=2g and h=l=i=0, direct collection of (17)
+gives
+
+    H=g^3[-227328+386748g-211488g^2+21120g^3].
+
+Consequently -H/(6g) is exactly
+
+    -16 c^2(7040c^3-35248c^2+32229c-9472),
+
+as claimed. This is an independent consistency check on the
+normalization, signs and first nontrivial coefficient. The audit did
+not perform a second full symbolic derivation of all terms of H;
+the exact recurrence script is the reproducer for that larger identity.
+
+Section6's angular-exponent conclusions are supplementary to the
+audited reflection/codimension argument. The proof's explicit scope
+limitations remain essential: excluding axis-extended invariant modes
+does not exclude off-axis nonperiodic germs, higher angular modes, or
+finite rank-failure tails without an actual compatible mode.

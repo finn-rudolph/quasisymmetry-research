@@ -121,3 +121,17 @@ necessary cylinder/Noetherian ideals do not decide their real zero sets.
 No efficient further complete elimination or extension proof is available
 from this lane; additional finite rank samples would not settle these
 structural gaps. Stop after final audit/result sync, not before.
+
+## FINAL STATUS
+
+FINISHED. `result.md` records every result, evidence level, files and
+remaining structural gaps. `theorem.md` is the theorem index;
+`proof_audit.md` independently accepts genericity/global arguments,
+compact-torus topology, exact minor inference, and the restricted
+all-order reflection/triangular proof. No corrections were needed.
+All computations and delegated substantive work have ended; six primary
+minors replayed successfully. There is no FOUND and no universal
+classification of exceptional tokamak equilibria. The completed results
+are genericity with explicit E113, three new exact toroidal certificates,
+and restricted invariant-mode infinite codimension. No additional run
+or unrecorded promising variant remains active. Final sync and stop.
