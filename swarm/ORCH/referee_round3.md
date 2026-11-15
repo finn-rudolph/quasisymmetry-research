@@ -833,3 +833,30 @@ minor of size 553 at L = 9 and 736 at L = 10 for the simple-rotation, translatio
   S_v B = 0}; the zero mode on U has v = 0): accepted in outline; no existence or rigidity of V(B) is claimed.
 - **Status:** near-symmetry rigidity proved on an open dense part of the symmetric locus on U; open: the exceptional
   symmetric data, and everything away from symmetry.
+
+## X16 (Codex, gpt-6-astra ultra; vacuum class (b): solutions invariant under non-isometric groups), ended 15 Nov
+
+Rerun here (X16's own short scripts, which print only): `check_core.py`, `homogeneous_verify.py`,
+`homogeneous_mminus1.py`, `rotation_affine.py`, `rotation_screw_top.py`, `rotation_poly_top.py`, `translation_check.py`,
+`translation_guards.py`: all exact identities PASS (guard differences 0).
+
+- **Theorem 5 (the two-parameter similarity reduction chi = r^m e^{k phi} f(theta), k != 0, has no witness on any open
+  patch; no real formal germ on U): ACCEPTED.** Checked the key step: R = H F / G^2 has zero dilation and rotation
+  weight, so R = R(theta); u(R) = 0, and if R' != 0 then u has no theta-component, and u(F) = u(G) = 0 give a linear
+  system for (u^r, u^phi) with determinant 2k != 0, so u = 0, contradicting u . grad chi = 1. Hence R is constant. Its
+  values at the infinitely many zeros of the oscillatory angular ODE near the pole, (k^2+4)/2 + (k^2+(m-1)^2)/(2 s^2),
+  are not constant (analytic continuation of the scalar identity only): accepted in outline.
+- **Theorem 9 (no compact regular flux surface for solutions equivariant under a homothety / spiral similarity, or
+  under an isometry with non-zero chi-scaling): ACCEPTED.** Checked: K psi = lambda0 psi + c; the divergence theorem
+  gives c = 0 in the isometric case; unbounded orbits or the periodic rotation flow with B = e^{aT} B exclude the
+  isometric case; in the homothety case S would cover the orbit quotient S^2, hence be a sphere, which has no
+  nowhere-zero tangent B. Consequence: the ansatz classes of this lane could at best decide the LOCAL question; they
+  cannot produce flux tori.
+- Theorem 6 (degree-zero homogeneity forces u Killing on U), Theorem 7 (every finite polynomial rotation / screw
+  profile excluded; exact symbolic-N identities), Theorem 10 (translation scaling chi = e^z f(x, y) with zero flux drift
+  kappa excluded on U), Lemma 11 (non-zero character forces non-Killing u and no magnetic symmetry), Theorem 12
+  (regular translation germs <=> real zeros of a finite differential ideal, not computed): accepted in outline.
+- Computations (kappa = 0 ideal mod 32003; kappa != 0 eliminations timed out at 300 s / 4 GB): CLAIM / undecided.
+- **Status:** a natural class of candidate non-symmetric vacuum germs is excluded or reduced; open: translation scaling
+  with kappa != 0, non-polynomial rotation / screw profiles, homogeneity of degree m != 0, spiral similarity. No
+  candidate found.
