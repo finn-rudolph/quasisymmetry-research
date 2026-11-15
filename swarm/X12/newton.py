@@ -56,7 +56,7 @@ class Model:
         if self.cache is not None and np.array_equal(y,self.cache['y']):return self.cache
         Q=self.Q; z=self.z0+self.T@y; A=Q.jacobian(z)[:,self.high]; b=Q.residual(z)
         U,s,Vt=svd(A,full_matrices=False,check_finite=False,lapack_driver='gesdd')
-        k=np.count_nonzero(s>1e-11*s[0]); gap=float(s[k-1]/s[0]); gap0=float(s[k]/s[0]) if k<len(s) else 0.
+        k=int(np.count_nonzero(s>1e-11*s[0])); gap=float(s[k-1]/s[0]); gap0=float(s[k]/s[0]) if k<len(s) else 0.
         U=U[:,:k]; Vt=Vt[:k]; s=s[:k]; z[self.high]=-Vt.T@((U.T@b)/s)
         r=Q.residual(z); J=Q.jacobian(z)@self.T; R=Q.hessian(r)
         Rll=self.T.T@R@self.T; Rhl=R[self.high]@self.T

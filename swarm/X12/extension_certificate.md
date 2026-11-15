@@ -1,0 +1,86 @@
+# A validated obstruction to extending X3's particular stage-9 jet
+
+Scope: this excludes extension of the accepted certified point and a small
+coefficient neighborhood, with the lower jet held inside that neighborhood.
+It is not a nonexistence theorem on the entire stage-9 family. Numerical
+instantiation belongs to evidence level CLAIM (computer-assisted certificate).
+The algebraic rank bound and implication below are proved without computation.
+
+## Lemma: universal symbol rank upper bound
+
+At level L>=2, fix arbitrary real constant vectors B0!=0 and u0. The new
+unknowns are a harmonic homogeneous scalar h of degree L and a vector
+homogeneous polynomial v of degree L-1. The homogeneous symbol equations are
+
+    div v=0,  (u0.grad)grad h-(B0.grad)v=0,
+    (u0.grad)h+B0.v=0.
+
+Their kernel has dimension at least L+5. Consequently its rank at L=10
+is at most 171 (there are 21+3*55=186 unknown coefficients).
+
+Proof. Rotate axes so B0=b e_z, b!=0, and write E=u0.grad. Necessarily
+v_z=-Eh/b. The z bracket equation then says E partial_z h=0. Conversely,
+for every harmonic h satisfying this condition, set v_z as above and
+integrate the x,y bracket equations
+
+    partial_z v_i = E partial_i h / b, i=x,y.
+
+These integrals can be chosen homogeneous, with two arbitrary homogeneous
+integration polynomials q_x,q_y in (x,y), each of degree L-1. All three
+bracket equations hold. Their divergence gives partial_z div v=E Delta h/b=0.
+Thus div v is a planar homogeneous polynomial of degree L-2. The divergence
+map (q_x,q_y)->partial_x q_x+partial_y q_y is onto those polynomials (integrate
+in x), so the integration constants can cancel div v. Its kernel dimension
+is 2L-(L-1)=L+1.
+
+The map E partial_z takes harmonic homogeneous degree-L polynomials into
+harmonic degree-(L-2) polynomials. Those spaces have dimensions 2L+1 and
+2L-3, respectively. Its kernel therefore has dimension at least4. Every
+one of those h has a lift v, with L+1-dimensional homogeneous freedom.
+The full symbol kernel has dimension at least4+L+1=L+5. Orthogonal coordinate
+changes and nonzero b do not alter dimensions. QED.
+
+## Finite certificate
+
+Embed the X3 center `swarm/X3/runs/certcenter_decimal.json` (594 raw
+coefficients) into stage10 by setting its 186 new coefficients to zero.
+The level10 equations have the form
+
+    A(x) y+b(x)=0,
+
+with235 rows, where x comprises all594 lower coefficients. A depends only
+on B0,u0, and b is quadratic in the lower coefficients. The preceding lemma
+gives rank A<=171 throughout the box because B0 stays nonzero.
+
+The script chooses171 columns and171 rows of A by floating pivoted QR, and
+one extra row where the inhomogeneous equation has a large residual. These
+choices are ONLY heuristic choices of a minor; all proof comes from the
+following interval calculation. Append b as the172nd column and the extra
+row to form a172x172 submatrix of [A b].
+
+`extension_certificate.py` independently assembles the exact rational
+harmonic-polynomial equations using the explicit factorial formula copied
+from X3/mp_polish.py. It does not execute or write any X3 code. Every decimal
+center coefficient is parsed into an Arb interval, enlarged by the stated
+radius. Every coefficient of A and b is then evaluated by Arb arithmetic
+at120 decimal digits, as is the determinant. Thus a determinant interval
+excluding0 certifies rank[A b]>=172 for EVERY point in that coefficient box.
+Since rank A<=171 there, no point in the box can solve the stage10 equations
+for ANY new high coefficients. No bound on those new coefficients is needed.
+
+X3's accepted contraction certificate supplies an exact stage9 zero within
+radius1e-40 of the same center on its square slice. Using a box of that
+radius in ALL594 coefficients contains the accepted zero regardless of
+which33 coordinates X3 fixed. A nonzero determinant on this box proves
+that this particular real nonsymmetric stage9 zero has no stage10 extension.
+Larger radii, if certified, exclude those larger boxes too.
+
+The computed minor indices, interval determinants and successful radii are
+in `runs/extension_certificate.json`; the readable log is
+`runs/extension_certificate.txt`. Reproduce via
+
+    SW_TIMEOUT=900 swarm/sw run X12 swarm/X12/extension_certificate.py
+
+The guarantee uses python-flint/Arb's outward ball arithmetic. It is a local
+obstruction at a specified finite jet, not an obstruction for the full
+33-dimensional stage9 family, a formal infinite series, or toroidal fields.

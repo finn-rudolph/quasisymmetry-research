@@ -1,0 +1,90 @@
+"""Interval nonextension of the accepted X3 stage9 coefficient box.
+Independent exact-rational assembly copied from X3/mp_polish.py, without its I/O.
+The universal symbol rank upper bound is proved in extension_certificate.md.
+"""
+import sys,json,time
+from pathlib import Path
+from fractions import Fraction
+from math import comb,factorial
+import numpy as np
+from scipy.linalg import qr,solve
+sys.path.insert(0,'swarm/X3')
+from reduced import SparseStage
+from vj import Stage
+from flint import arb,arb_mat,ctx
+L=10
+S=Stage(L); R=S.R; rows={r:i for i,r in enumerate(S.rows)}
+terms={}; linear=[]
+def term(row,c,u,v):
+    if v:
+        key=(row,c,u);terms[key]=terms.get(key,Fraction(0))+v
+for comp in range(3):
+    for uc in S.u_cols[comp]:
+        m=R.mons[S.cols[uc][3]]
+        if m[comp]:
+            n=list(m);n[comp]-=1
+            row=rows.get(('div',sum(m)+1,0,R.idx[tuple(n)]))
+            if row is not None:linear.append((row,uc,m[comp]))
+free=R.harmonic_basis()[2]
+for cc in S.chi_cols:
+    a,b,c=free[S.cols[cc][2]]
+    assert c in (0,1)
+    polys=[]
+    for i in range(a//2+1):
+        for j in range(b//2+1):
+            k=i+j
+            h=Fraction((-1)**k*comb(k,i)*factorial(a)*factorial(b)*factorial(c),
+                       factorial(a-2*i)*factorial(b-2*j)*factorial(c+2*k))
+            polys.append(((a-2*i,b-2*j,c+2*k),h))
+    for m,h in polys:
+        for comp in range(3):
+            if not m[comp]:continue
+            bm=list(m);bm[comp]-=1;bv=h*m[comp]
+            for uc in S.u_cols[comp]:
+                um=R.mons[S.cols[uc][3]];dm=tuple(bm[j]+um[j] for j in range(3));lev=sum(dm)+1
+                if lev<=L:term(rows[('dot',lev,0,R.idx[dm])],cc,uc,bv)
+            for adv in range(3):
+                if bm[adv]:
+                    hm=bm.copy();hm[adv]-=1
+                    for uc in S.u_cols[adv]:
+                        um=R.mons[S.cols[uc][3]];dm=tuple(hm[j]+um[j] for j in range(3));lev=sum(dm)+2
+                        if lev<=L:term(rows[('br',lev,comp,R.idx[dm])],cc,uc,bv*bm[adv])
+            for target in range(3):
+                for uc in S.u_cols[target]:
+                    um=list(R.mons[S.cols[uc][3]])
+                    if not um[comp]:continue
+                    uv=um[comp];um[comp]-=1
+                    dm=tuple(bm[j]+um[j] for j in range(3));lev=sum(dm)+2
+                    if lev<=L:term(rows[('br',lev,target,R.idx[dm])],cc,uc,-bv*uv)
+start=time.time();ctx.dps=120
+Q=SparseStage(10);data=json.loads(Path('swarm/X3/runs/certcenter_decimal.json').read_text());xs=data['coefficients'];X=np.r_[np.array(xs,float),np.zeros(S.nunk-len(xs))]
+ri=np.flatnonzero(S.rowlev==10);ci=np.flatnonzero(S.collev==10)
+F=Q.residual(X/Q.cs)/Q.rs;J=Q.jacobian(X/Q.cs)/Q.rs[:,None]/Q.cs[None,:];A=J[np.ix_(ri,ci)];b=F[ri]
+s=np.linalg.svd(A,compute_uv=False);rank=171
+_,_,cp=qr(A,pivoting=True,mode='economic');cp=cp[:rank]
+_,_,rp=qr(A[:,cp].T,pivoting=True,mode='economic');rp=rp[:rank]
+coef=solve(A[np.ix_(rp,cp)],b[rp]);rem=b-A[:,cp]@coef;extra=int(np.argmax(abs(rem)))
+assert extra not in rp
+rr=np.r_[rp,extra];cc=ci[cp];rows_global=ri[rr];rm={int(v):i for i,v in enumerate(rows_global)};cm={int(v):i for i,v in enumerate(cc)}
+print('symbol',A.shape,'singulars',s[170],s[171],'selected Schur residual',rem[extra],flush=True)
+print('minor shape172, rank bound171 (proof file)',flush=True)
+results=[]
+for radius in ['1e-40','1e-12','1e-9','1e-7','1e-6']:
+    xx=[arb(s,radius) for s in xs]+[arb(0)]*(S.nunk-len(xs));mat=[[arb(0) for _ in range(172)] for _ in range(172)]
+    for (r,c,u),q in terms.items():
+        if r not in rm or not q:continue
+        i=rm[r];v=arb(q.numerator)/q.denominator
+        mat[i][-1]+=v*xx[c]*xx[u]
+        if c in cm:mat[i][cm[c]]+=v*xx[u]
+        if u in cm:mat[i][cm[u]]+=v*xx[c]
+    for r,c,v in linear:
+        if r in rm:
+            mat[rm[r]][-1]+=v*xx[c]
+            if c in cm:mat[rm[r]][cm[c]]+=v
+    M=arb_mat(mat);det=M.det();ok=not det.contains(0)
+    print('radius',radius,'det',str(det),'excludes_zero',ok,'seconds',time.time()-start,flush=True)
+    results.append(dict(radius=radius,determinant=str(det),excludes_zero=ok))
+    if radius=='1e-40':assert ok
+rec=dict(source='swarm/X3/runs/certcenter_decimal.json',stage=10,precision_digits=ctx.dps,rank_upper_bound=171,
+         selected_rows=rows_global.tolist(),selected_columns=cc.tolist(),results=results,seconds=time.time()-start)
+Path('swarm/X12/runs/extension_certificate.json').write_text(json.dumps(rec,indent=2));print('CERTIFICATE PASSED',flush=True)
