@@ -1,0 +1,67 @@
+# Proposed interval certificate for a finite planar control
+
+This file describes the implication checked by `certify_control.py`. A completed
+run with `passed:true` is necessary before citing a certificate. An implementation
+test, an incomplete run, or a failed bound does not establish existence.
+
+Fix a saved decimal center x0 for the planar S4 residual map F, with all unit
+denominators nonzero. Choose m columns, where m is the number of retained
+equations. Hold the remaining coordinates fixed at their exact finite decimal
+values. Let S be the diagonal matrix of positive selected coordinate scales and
+R a positive diagonal row scaling. Define f(y)=R F(x0+S y), with y in the closed
+infinity-norm ball of radius rho. All scales and centers used here are exact
+finite decimal rationals. Select an approximate inverse C, also interpreted as
+an exact finite decimal matrix; its accuracy is checked, not assumed.
+
+The script encloses f(0) and the entire Jacobian Df on this box. If its outward
+bounds give
+
+    beta >= ||C f(0)||_infinity,
+    q >= sup_box ||I-C Df(y)||_infinity,
+    q < 1,   beta+q rho < rho,
+
+then T(y)=y-C f(y) maps the ball strictly into itself and is a contraction.
+Banach's fixed-point theorem gives a fixed point y*. The bound q<1 also makes
+C Df(0) nonsingular, so the square matrix C is invertible. Hence f(y*)=0.
+This proves a real zero of every retained planar equation. By the reflection
+embedding lemma it is also a zero of every retained general equation.
+
+## Arithmetic and bounds
+
+`interval_tower.py` uses mpmath's outward interval arithmetic. The 16-point
+Fourier basis is expressed by exact integers and nested square roots, and the
+small transverse harmonic inverse is computed over Python Fractions before
+conversion to intervals. Unit inversions explicitly reject an interval
+containing zero. Series arithmetic and automatic differentiation therefore
+enclose the exact rational/algebraic map and its derivative. The differential
+operator reconstruction is a linear identity and preserves interval inclusion.
+
+Let A be the finite decimal approximation of Df(0) used to choose C. It need not
+be an enclosure. Interval subtraction directly bounds E=sup_box||Df-A||.
+The script uses q<=eta+||C|| E, where eta bounds ||I-CA||, and
+beta<=||C|| ||f(0)||. These coarse norm-product estimates are sufficient when
+they pass; failure of them says nothing about absence of zeros.
+
+The approximate decimal product P=fl(CA) is computed at d digits. For normalized
+unbounded-exponent decimal arithmetic, u=10^(1-d) is a conservative relative
+error unit (larger than the nearest-rounding unit). The usual sum/product
+error estimate bounds a length-m dot product by gamma_(2m+4)|C||A|, with
+gamma_k=ku/(1-ku). The extra operations cover the final subtraction from I.
+The script inflates the reported bound by a further factor2. Norms and sums
+used in final inequalities are computed with ROUND_CEILING. Interval endpoint
+upper bounds are converted from their exact binary mantissa/exponent tuples
+using upward-rounded positive decimal operations, not ordinary float casts.
+
+Finite decimal arithmetic in the point Jacobian, pivot selection, and inverse
+construction supplies only the rational center/preconditioner choices. Those
+choices do not need rigorous error estimates: the outward bounds subsequently
+verify their adequacy.
+
+## Scope
+
+Even a successful certificate establishes only this finite radial/Taylor jet.
+It proves neither an infinite formal extension nor analytic convergence,
+periodicity, axis closure, or compact nested tori. The nonzero axis and pressure
+normalizations are fixed throughout the box. Any realized equilibrium with
+these axis data would be outside the identically zero-parallel-current class
+and outside continuous Euclidean symmetry, by `control_nondegeneracy.md`.

@@ -1,0 +1,4 @@
+ITER 0 scaled 6.59428907E-2 rawmax 1.59009038E+15 fresh_jac True eval_seconds 97.77 elapsed 97.77
+LINEAR rank 76 rows 76 relative residual 1.20758E-58
+NO DESCENT
+DONE elapsed 128.13

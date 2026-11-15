@@ -78,7 +78,9 @@ for it in range(steps+1):
     A=J*sc[None,:]
     row=np.array([Decimal(1)/max(max(abs(v) for v in vrow),Decimal('1e-90')) for vrow in A],dtype=object)
     A=A*row[:,None];b=r*row
-    zz,linrank,pivcols=linear_solve(A,-b,return_pivots=True)
+    diagnostic={};threshold=Decimal(os.environ['X1_RANK_TOL']) if 'X1_RANK_TOL' in os.environ else None
+    zz,linrank,pivcols=linear_solve(A,-b,return_pivots=True,threshold=threshold,diagnostics=diagnostic)
+    print('PIVOT EXPONENTS',diagnostic['pivot_exponents'],flush=True)
     if os.environ.get('X1_LSQ','0')=='1' and linrank<len(b):
         aq=mp.matrix([[str(row[j]) for j in pivcols] for row in A])
         qq,_=mp.qr_solve(aq,mp.matrix([str(-v) for v in b]))

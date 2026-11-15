@@ -1,0 +1,81 @@
+"""Contraction certificate for a saved planar finite tower zero.
+
+Every asserted bound uses outward mpmath intervals or decimal rounding bounds.
+The center and the computed preconditioner are exact finite decimal rationals.
+No claim about an infinite formal series follows from a PASS.
+"""
+import sys,json,time
+from decimal import Decimal,getcontext,localcontext,ROUND_CEILING
+import numpy as np
+import mpmath as mp
+from decimal_tower import DecimalTower
+from interval_tower import IntervalTower
+from operator_jacobian import operator_jacobian,differential_orders
+from decimal_linear import solve
+
+source=sys.argv[1];digits=int(sys.argv[2]);radius=Decimal(sys.argv[3]);data=json.load(open(source))
+N,K=data['N'],data['K'];assert data['planar'] and N==4
+getcontext().prec=digits;mp.mp.dps=digits
+t=time.monotonic();tw=DecimalTower(N,K,True,digits=digits)
+x=np.array([Decimal(v) for v in data['xf']],dtype=object)
+r,J=operator_jacobian(tw,x,orders=differential_orders(tw))
+fixed={tw.sl['sig'].start+1,tw.sl['kap'].start,tw.sl['j1'].start,tw.sl['P1'].start}
+allowed=np.array([j for j,i in enumerate(tw.ifree) if i not in fixed])
+cs=np.array([max(Decimal(1),abs(x[i])) for i in tw.ifree[allowed]],dtype=object)
+A=J[:,allowed]*cs[None,:]
+rs=np.array([Decimal(10)**(-max(abs(v) for v in row).adjusted()) for row in A],dtype=object)
+A=A*rs[:,None]
+_,rank,piv=solve(A,np.full(len(A),Decimal(0),dtype=object),True,threshold=Decimal(10)**(-digits//2))
+print('POINT JACOBIAN',dict(K=K,rank=rank,rows=len(A),seconds=round(time.monotonic()-t,2)),flush=True)
+assert rank==len(A),'cannot select a regular square subsystem at this precision'
+cols=tw.ifree[allowed[piv]];cs=cs[piv];A=A[:,piv];n=len(A)
+mm=mp.matrix([[str(v) for v in row] for row in A]);inv=mm**-1
+C=np.array([[Decimal(str(inv[i,j])) for j in range(n)] for i in range(n)],dtype=object)
+P=C@A
+with localcontext() as ctx:
+    ctx.prec=digits;ctx.rounding=ROUND_CEILING
+    def ninf(M):return max(sum(abs(v) for v in row) for row in M)
+    cn=ninf(C);an=ninf(A)
+    # Rounding in the decimal product and subtraction is bounded separately.
+    err=ninf(np.eye(n,dtype=int)-P)
+    u=Decimal(10)**(1-digits);gamma=(2*n+4)*u/(1-(2*n+4)*u)
+    eta=2*(err+gamma*cn*an+u)
+print('PRECONDITIONER',dict(norm=str(cn),point_defect_bound=str(eta),seconds=round(time.monotonic()-t,2)),flush=True)
+itw=IntervalTower(N,K,True,digits=digits);iv=mp.iv
+xi=np.array([iv.mpf(str(v)) for v in x],dtype=object)
+fi,_=itw.residual(xi)
+
+def upper_abs(v):
+    """Exact binary endpoints -> nonnegative upward-rounded decimal bound."""
+    ans=[]
+    for sign,man,exp,bc in v._mpi_:
+        if bc<0:raise ArithmeticError('nonfinite interval endpoint')
+        with localcontext() as ctx:
+            ctx.prec=digits;ctx.rounding=ROUND_CEILING
+            ans.append(Decimal(man)*(Decimal(2)**exp))
+    return max(ans)
+
+fmax=max(upper_abs(v*iv.mpf(str(s))) for v,s in zip(fi,rs))
+box=xi.copy();ball=iv.mpf([str(-radius),str(radius)])
+for i,sc in zip(cols,cs):box[i]+=iv.mpf(str(sc))*ball
+_,Ji=operator_jacobian(itw,box,orders=differential_orders(itw))
+lookup={int(i):j for j,i in enumerate(itw.ifree)}
+with localcontext() as ctx:
+    ctx.prec=digits;ctx.rounding=ROUND_CEILING
+    emax=Decimal(0)
+    for i in range(n):
+        total=Decimal(0)
+        for j,c in enumerate(cols):
+            dij=Ji[i,lookup[int(c)]]*iv.mpf(str(rs[i]))*iv.mpf(str(cs[j]))-iv.mpf(str(A[i,j]))
+            total+=upper_abs(dij)
+        emax=max(emax,total)
+    q=eta+cn*emax;beta=cn*fmax;selfmap=beta+q*radius
+passed=q<Decimal('0.5') and selfmap<radius
+record=dict(source=source,N=N,K=K,digits=digits,rows=n,radius=str(radius),scaled_residual_bound=str(fmax),
+    preconditioner_norm_bound=str(cn),point_defect_bound=str(eta),jacobian_box_difference_bound=str(emax),
+    contraction_bound=str(q),newton_displacement_bound=str(beta),selfmap_bound=str(selfmap),
+    selected_full_columns=[int(v) for v in cols],passed=passed,seconds=round(time.monotonic()-t,2))
+out=f'swarm/X1/runs/certificate_control_K{K}.json'
+with open(out,'w') as f:json.dump(record,f,indent=2)
+print('CERTIFICATE',json.dumps(record),flush=True)
+assert passed,'enclosure too broad: no nonexistence conclusion'
