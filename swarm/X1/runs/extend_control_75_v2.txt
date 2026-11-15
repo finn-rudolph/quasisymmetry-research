@@ -1,0 +1,20 @@
+CACHE BUILT seconds 99.04 digits 300
+EXTEND 31 rank 26 active_rows 38 cols 44 rhs_norm 9.03616E+12 linear_defect 5.95122E-42 rawmax 8.28652E-270 seconds 9.4
+EXTEND 32 rank 26 active_rows 38 cols 44 rhs_norm 4.85806E+13 linear_defect 3.43036E-41 rawmax 6.37543E-269 seconds 9.16
+EXTEND 33 rank 26 active_rows 38 cols 44 rhs_norm 2.54592E+14 linear_defect 1.91291E-41 rawmax 3.77167E-268 seconds 10.64
+EXTEND 34 rank 26 active_rows 38 cols 44 rhs_norm 1.30432E+15 linear_defect 1.30548E-38 rawmax 2.91505E-267 seconds 12.79
+EXTEND 35 rank 26 active_rows 38 cols 44 rhs_norm 6.54018E+15 linear_defect 2.56160E-39 rawmax 2.20871E-266 seconds 14.19
+EXTEND 36 rank 26 active_rows 38 cols 44 rhs_norm 3.20844E+16 linear_defect 2.42626E-38 rawmax 1.31433E-265 seconds 14.9
+EXTEND 37 rank 26 active_rows 38 cols 44 rhs_norm 1.54303E+17 linear_defect 4.28697E-38 rawmax 8.23740E-265 seconds 15.18
+EXTEND 38 rank 26 active_rows 38 cols 44 rhs_norm 7.27696E+17 linear_defect 4.64036E-38 rawmax 5.32934E-264 seconds 15.51
+EXTEND 39 rank 26 active_rows 38 cols 44 rhs_norm 3.36815E+18 linear_defect 3.39433E-38 rawmax 3.02156E-263 seconds 16.65
+EXTEND 40 rank 26 active_rows 38 cols 44 rhs_norm 1.53218E+19 linear_defect 1.18550E-37 rawmax 2.04184E-262 seconds 17.45
+EXTEND 41 rank 26 active_rows 38 cols 44 rhs_norm 6.85517E+19 linear_defect 9.53587E-38 rawmax 1.26106E-261 seconds 18.58
+EXTEND 42 rank 26 active_rows 38 cols 44 rhs_norm 3.02141E+20 linear_defect 2.52621E-37 rawmax 4.80004E-261 seconds 17.97
+EXTEND 43 rank 26 active_rows 38 cols 44 rhs_norm 1.31421E+21 linear_defect 6.82418E-38 rawmax 3.29666E-260 seconds 18.46
+EXTEND 44 rank 26 active_rows 38 cols 44 rhs_norm 5.65349E+21 linear_defect 8.28387E-39 rawmax 1.76011E-259 seconds 19.98
+EXTEND 45 rank 26 active_rows 38 cols 44 rhs_norm 2.41307E+22 linear_defect 4.38732E-38 rawmax 8.20364E-259 seconds 20.43
+EXTEND 46 rank 26 active_rows 38 cols 44 rhs_norm 1.02595E+23 linear_defect 2.37876E-37 rawmax 4.09866E-258 seconds 21.25
+EXTEND 47 rank 26 active_rows 38 cols 44 rhs_norm 4.36753E+23 linear_defect 3.75208E-37 rawmax 2.38144E-257 seconds 21.71
+EXTEND 48 rank 26 active_rows 38 cols 44 rhs_norm 1.87355E+24 linear_defect 7.14821E-37 rawmax 9.52645E-257 seconds 22.64
+EXTEND 49 rank 26 active_rows 38 cols 44 rhs_norm 8.15489E+24 linear_defect 1.18525E-37 rawmax 4.44183E-256 seconds 23.26

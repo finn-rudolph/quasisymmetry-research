@@ -1,0 +1,4 @@
+CACHE BUILT seconds 97.92 digits 300
+EXTEND 31 rank 26 active_rows 38 cols 44 linear_defect 5.95122E-42 rawmax 8.28652E-270 seconds 9.44
+STOP: incompatible extension to the working accuracy, not a universal obstruction
+DONE elapsed 107.36

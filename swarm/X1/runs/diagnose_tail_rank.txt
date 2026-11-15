@@ -1,0 +1,2 @@
+filtered active 33 rank 26 cols 44
+[sw] 10 min since your last sync: update swarm/X1/NOTES.md, then run  swarm/sw sync X1 <TAG> "..."

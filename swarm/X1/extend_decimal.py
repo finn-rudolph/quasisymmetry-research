@@ -28,11 +28,12 @@ for K in range(K0+1,target+1):
     delta,rank=solve(A*sc[:,None],b*sc)
     defect=norm((A@delta-b)*sc)/max(norm(b*sc),Decimal('1e-250'))
     xx[idx]+=delta;rr,_=tw.residual(xx);raw=max(abs(v) for v in rr)
-    print('EXTEND',K,'rank',rank,'active_rows',int(live.sum()),'cols',len(idx),'linear_defect',f'{defect:.5E}','rawmax',f'{raw:.5E}','seconds',round(time.monotonic()-t,2),flush=True)
+    incompatible=defect>Decimal('1e-60') and raw>Decimal('1e-100')
+    print('EXTEND',K,'rank',rank,'active_rows',int(live.sum()),'cols',len(idx),'rhs_norm',f'{norm(b*sc):.5E}','linear_defect',f'{defect:.5E}','rawmax',f'{raw:.5E}','seconds',round(time.monotonic()-t,2),flush=True)
     out=f'swarm/X1/runs/decimal_N{N}_K{K}_pl{int(pl)}_extended.json'
-    if K in (40,50,60,65,75) or K==target or defect>Decimal('1e-60'):
+    if K in (40,50,60,65,75) or K==target or incompatible:
         with open(out,'w') as f:json.dump(dict(N=N,K=K,planar=pl,digits=digits,status='affine_extended',rawmax=str(raw),linear_defect=str(defect),xf=[str(v) for v in xx]),f,indent=2)
-    if defect>Decimal('1e-60'):
+    if incompatible:
         print('STOP: incompatible extension to the working accuracy, not a universal obstruction',flush=True);break
     old,xf=tw,xx
 print('DONE elapsed',round(time.monotonic()-t0,2),flush=True)
