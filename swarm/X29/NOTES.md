@@ -182,3 +182,11 @@ and secondprime underway; random6 remains. Detailed rational tuples
 and exactstatus in runs/random_sweep.json. Main fixed-support matrix
 route is rankdeficient, so a dual-relation certificate is being prepared;
 no rational exclusion has yet been obtained.
+
+All six seeded randomcases now UNIT atboth32003/32009 (12of12); parent
+sweep session19207 ended successfully. Exact rational tuples in summary.
+First dual-basis prime1000000007 completed3s:151normalizedrelations,
+28877nonzeros, all3457columns annihilated modulo prime. Rational
+reconstruction incomplete at30bits. A serial batch of atmost20further
+savedlargeprimes is nowrunning,60s perprime, stops ONLY after exactQ
+verification. Current state runs/a0_alt_dual.json (use jq, longindexlists).

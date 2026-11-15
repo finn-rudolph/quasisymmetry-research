@@ -75,7 +75,7 @@ def pivots_from_rref(reduced, rank, ncols):
     return pivots
 
 
-def rank_certificate(A, prime, checkpoint=lambda state: None, left_kernel_max=128):
+def rank_certificate(A, prime, checkpoint=lambda state: None, left_kernel_max=200):
     nrows, ncols = A.nrows(), A.ncols()
     reduced, rank = A.rref()
     pivot_cols = pivots_from_rref(reduced, rank, ncols)
@@ -193,7 +193,7 @@ def main():
     ap.add_argument('--prime', type=int, default=32003)
     ap.add_argument('--support-prime', type=int)
     ap.add_argument('--tag', default='fixed_support_rank')
-    ap.add_argument('--left-kernel-max', type=int, default=128,
+    ap.add_argument('--left-kernel-max', type=int, default=200,
                     help='Save at most this many exact modular left-kernel vectors after the rank calculation')
     ap.add_argument('--self-test', action='store_true')
     args = ap.parse_args()

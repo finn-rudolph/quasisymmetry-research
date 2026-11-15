@@ -1,0 +1,9 @@
+DUAL AUGMENTED MATRIX 2 3 prime 32003
+DUAL MODULAR BASIS 1 nonzeros 2
+DUAL MODULAR ALL-COLUMN CHECK PASSED
+DUAL AUGMENTED MATRIX 2 3 prime 32009
+DUAL MODULAR BASIS 1 nonzeros 2
+DUAL MODULAR ALL-COLUMN CHECK PASSED
+VERIFYING EXACT Q LEFT RELATIONS 1
+EXACT Q LEFT RELATIONS PASSED; RECHECKING MINOR
+{"exact_Q_left_products_zero": true, "constant_rhs_annihilated": true, "normalized_free_columns_identity": true, "complete_Q_left_kernel": true, "rational_rank": 2, "rational_left_nullity": 1, "lower_bound_minor_prime": 32003, "lower_bound_minor_determinant": 32000, "Q_unit_ideal_certified": true, "criterion": "Complete rational left kernel annihilates constant RHS; matching nonzero modular minor certifies rational rank.", "result": "PASS"}

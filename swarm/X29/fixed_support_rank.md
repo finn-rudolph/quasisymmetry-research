@@ -46,7 +46,7 @@ deterministic linear system.
 The RREF of the transpose of the independent pivot columns also gives
 an exact modular left-kernel basis. Those columns span the entire column
 space modulo p, so this is the left kernel of A, not merely a subset of
-its columns. Up to `--left-kernel-max` vectors are saved (default 128),
+its columns. Up to `--left-kernel-max` vectors are saved (default 200),
 each normalized to one on its own free row and zero on the other free
 rows. Their pairings with the constant RHS are recorded. A full basis is
 clearly marked; a truncated list is not presented as complete.
