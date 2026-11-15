@@ -706,3 +706,26 @@ ALL OK.
   stage-11 objective, agreeing with X11's at its endpoints): TOOL, accepted. Stellarator-symmetric MHS counts mirror
   M18's vacuum pattern (stage 11 not overdetermined there, stage 12 by 10): CLAIM.
 - Open: MHS stage 11 on U (19 conditions on the 8-dim family; no exact points of pi_6(Z_10) known).
+
+## X12 (Codex; vacuum stage 10 on the rank-two stratum), ended 15 Nov (impasse on the global question)
+
+Rerun here (outputs to the orchestrator's scratch space, not X12's directory): `row_certificate.py` centred on X3's
+certified stage-9 centre: ROW CERTIFICATE PASSED; the exclusion uses the Arb balls themselves (the printed strings are
+coarsened); at radius 1e-2 the selected compatibility row lies in (-3536.14, -953.32) and the certified lower bound on
+the maximal raw stage-10 residual is 3.2766, for arbitrary new coefficients; radius 2e-2 inconclusive.
+`validate_best.py` on `runs/hp_guard.json` (120-digit Arb): NORMALIZED STAGE9 CERTIFICATE PASSED (Y < 1.29e-75,
+Z < 2.1e-111; G = -0.117533, grad F x grad G = (-0.0169, 0, -0.0377), Killing minor 0.0018145, all separated from 0).
+
+- **Lemmas (real symbol rank: kernel L + 5, cokernel (L - 2)^2; complete one-level compatibility at EVERY level L >= 4,
+  i.e. M18's Lemma 1 without the finite rank check; the exact weighted metric Phi^T H Phi for the 28 conditions;
+  scale normalisation): ACCEPTED in outline** (proof files read, not redone line by line; the cokernel count
+  (L - 2)^2 = C(L - 1, 2) + C(L - 2, 2) is consistent).
+- **Local non-extension certificates: ACCEPTED as computer-assisted proofs (CLAIM level by the protocol).** (i) Every
+  lower jet within infinity radius 0.01 of X3's certified stage-9 point (all 594 coefficients varying, B0 and u0
+  included) fails stage 10 by at least 3.27 in the maximal raw residual, whatever the new coefficients: an open part
+  of the rank-two non-symmetric stage-9 family does not extend. (ii) A new certified stage-9 jet on U (G = -0.1175,
+  rank two, non-symmetric; a smooth 28-dim family in the normalised slice), whose optimal stage-10 extension residual is
+  certified positive (3.83e-9), and an infinity box of radius 1e-10 around it is excluded.
+- Searches (exact Hessians, guards, many variants): the best endpoint touched the rank-two guard E; no global minimum,
+  no zero, no forced degeneration: CLAIM, undecided.
+- Status: vacuum stage 10 on U is still open globally; two open regions of the stage-9 family are rigorously excluded.
