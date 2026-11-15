@@ -138,3 +138,31 @@ that 7 more are absorbed through ker T_{L-1} (older fiber, lifted through level 
 C(L-2,2) - (L+6) conditions on lower data (19 at L = 11). After the stream absorption the remaining level-L
 conditions are [d_z Phi]_{L-5} (B0 = e_z) modulo 9 directions: their principal symbol has the factor xi.B, the
 Cartesian counterpart of M2's (xi.u)(xi.B) on rho in the chart (whose newest kernel is larger, 2l+6).
+
+## Exact computations (CLAIM level: exact mod p = 67108859 at sample points, not proofs for all jets)
+
+C1. Exact points of Z_6 by linear algebra (`zcount.py`). Stage 6 puts exactly one condition on the 3-jet
+(`ccount.py 3 4 6`: the level-4 condition [Phi]_0, affine in the level-3 kernel); stage 6 given the 3-jet is affine in
+levels 4..6. So Z_6 is parametrised by c0, the level-2 kernel (9), the level-3 kernel (10) minus one linear condition,
+and a 27-dimensional affine fibre: dim Z_6 = 46 (normalisation B0 = e_z, g0 = e_x).
+C2. Counts at such a solution point (conditions on the 6-jet, syzygy rows dropped), stages 7..12:
+10, 18, 25, 38, 57, 84 (new 8, 7, 13, 19, 27). Hence the expected dimension of pi_6(Z_10) is 46 - 38 = 8, exactly the
+chart's free family (M9, M15: "6-dimensional, 8 with C0 and |u0| free"), and stage 11 adds 19 conditions on it
+(expected dimension -11), stage 12 adds 27. At random (non-solution) 6-jets the stage-10 count is 35: the 3 extra
+conditions at solution points come from the low equations (as M15 found in the chart, one extra there).
+C3. Stellarator-symmetric jets (I = rotation by pi about a line through the base point; p, B_y, B_z even and B_x odd in
+(y, z); then E1_x, E2, E3, Q, Phi are odd; `inv_counts.py`, `zcount.py ... inv`): invariant genuine conditions
+0, 2, 2, 6, 6, 12, 12, 20, 20 and invariant transfer ranks 0, 2, 2, 3, 3, 4, 4, 5, 5 (L = 4..12), the same pattern as
+M18's vacuum counts. dim Z_6^inv = 31; conditions at an invariant solution point 6, 9, 14, 19, 30, 41 (stages 7..12):
+expected dim pi_6(Z_10)^inv = 12, stage 11: +1 (not overdetermined), stage 12: -10. Points of the symmetry line have
+G = B.grad F = 0 (G is odd), so they lie outside U = {dF ^ dG != 0, G != 0}.
+
+## Chart <-> Cartesian (numerical, float64; `convert.py`, `cfiber.py`)
+
+A chart (p, b, s) s-gauge stage-N jet gives, by inverting x = X(q), a Cartesian stage-N jet of the one-system
+(p to degree N, B to degree N-1, C, D profiles); the chart equations are the one-system in adapted coordinates.
+Verified at M2's stage-10 jet and at X11's endpoints newE, pin_curve, face_B_finer: all Cartesian rows of level <= 10
+vanish to round-off and u(one-system) = X_s, [Phi]_0..6 ~ 0. So chart stage N corresponds to Cartesian stage N, and the
+stage-11 question in the chart is the question [Phi]_7 = 0 on Cartesian Z_10 (both: 19 new conditions on an 8-dimensional
+family). `cfiber.py` minimises |[Phi]_7| over the exact Cartesian stage-10 fibre over the 6-jet (coupling rank 17):
+7.0e-8 (pin_curve), 1.8e-10 (newE), 2.3e-7 (face_B_finer), small where X11's chart objective is small.

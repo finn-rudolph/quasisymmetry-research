@@ -59,3 +59,9 @@ version (Raychaudhuri), stage 11 on U.
 - zcount.py 12 0 inv: dim Z_6^inv = 31; conditions 6,9,14,19,30,41 => dim pi_6(Z_10)^inv = 12, stage 11 expected dim +1
   (NOT overdetermined), stage 12 expected -10. At symmetry-line points G = 0 (outside U). MHS analogue of M18's
   "invariant stage 10 = 12 on 13": for MHS the invariant decision moves to stage 12.
+
+## R4 (running): invariant MHS jets through stage 11 (MHS analogue of M18 Prop 4)
+- invsolve.py: float64, stellarator-invariant subspace, B0=e_z, g0=e_x, c0=.6; float Z_6 point by the linear
+  construction, then stage-by-stage homotopy F(y) = (1-tau)F(y_start) with min-norm Newton (FD Jacobian).
+  Test run N=9 (seed 0): stages 7,8,9 converge to |F| ~1e-15, coefficients O(1), Killing ratio .27,.23,.11 (not
+  symmetric), |dF x dG|(0) ~ .1 (rank two), G(0) = 0 (symmetry line). Run to N=11: runs/invsolve_N11_s0.txt.
