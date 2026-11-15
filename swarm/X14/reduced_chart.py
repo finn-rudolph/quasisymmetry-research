@@ -1,5 +1,5 @@
 """Exact finite-field verification of the order4 quotient on one rational chart."""
-import sys,json
+import sys,json,os
 sys.path.insert(0,'swarm/X1')
 import numpy as np
 from exact_tower import Tower,sinv
@@ -21,6 +21,9 @@ records=[];selected=None
 for p in [65537,786433]:
  tw=Tower(5,30,p,True);rng=np.random.default_rng(14)
  x=rng.integers(1,9,size=tw.nfull).astype(float);x[~tw.free]=0;x[tw.sl['sig'].start]=1
+ if os.environ.get('X14_NORMALIZED_CHART','0')=='1':
+  x[tw.sl['sig'].start+1]=1
+  for nm in ('g2','g4','lam2','lam4','j3'):x[tw.sl[nm].start]=0
  col=columns(tw);x[col]=0;x[tw.sl['g4']]=0;x[tw.sl['lam4']]=0
  x[tw.sl['c5']]=0;x[tw.sl['j5']]=0
  D=np.zeros((tw.nfull,len(col)));D[col,np.arange(len(col))]=1
@@ -45,4 +48,5 @@ for p in [65537,786433]:
  records.append(record)
  print(json.dumps(dict(p=p,rows=len(b),affine=len(col),lower=len(lower),compatibility=len(rest),determinant=d,
   nonzero_compatibility=record['nonzero_compatibility'],checks='PASS')),flush=True)
-json.dump(records,open('swarm/X14/runs/reduced_chart.json','w'),indent=2)
+suffix='_normalized' if os.environ.get('X14_NORMALIZED_CHART','0')=='1' else ''
+json.dump(records,open('swarm/X14/runs/reduced_chart'+suffix+'.json','w'),indent=2)

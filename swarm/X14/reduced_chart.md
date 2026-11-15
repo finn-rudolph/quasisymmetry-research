@@ -49,3 +49,24 @@ nonzero, or a saturated compatibility certificate covering all such
 lower data AND all rank-drop charts. This lane has neither. Arbitrary
 sigma/kappa profiles remain essential: the circular/reciprocal family
 excluded separately is only a restricted subset of these inputs.
+
+## Fully normalized lower-data count at K30
+
+On each sigma1!=0 stratum, the five coordinate gauges and the similarity
+normalization reduce to g2(0)=g4(0)=lambda2=lambda4=j3=0 and sigma1=+/-1.
+All inactive coefficients may be set to zero. After eliminating the25
+affine y coordinates, a K30 pivot chart has exactly89 remaining inputs:
+
+* sigma_2,...,sigma_29 (28);
+* kappa_0,...,kappa_28 (29);
+* g2_1,...,g2_27 (27);
+* j1,c2_s2,P1,c3_s1,c3_s3 (5).
+
+Thus this chart asks for a real zero of99 rational compatibility
+expressions in89 normalized variables, with unit and pivot-determinant
+conditions. This is a count, not independence or nonexistence. The
+normalizations are justified by radial_gauge.md, scale_normalization.md
+and the X1 time-gauge proof; solution_rank_bound.md proves the associated
+six zero-set directions are independent. The optional
+X14_NORMALIZED_CHART=1 witness test retains all equations and selects
+an exact nonzero pivot minor at a normalized integer point.
