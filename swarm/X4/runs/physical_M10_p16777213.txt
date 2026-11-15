@@ -1,0 +1,4 @@
+drift coordinates lambda=A_prime, omega=ell_prime have rank 2
+obstruction 0 depends only on lambda,omega: True normalized 2x2 form [['1', '14/2717'], ['14/2717', 'mod:3627740']] isotropic over F_p: True
+span rank of drift quadratics 1 gcd for lambda=1 has degree 2
+over algebraic closure: every second-order lift has lambda=0: False and omega=0: False

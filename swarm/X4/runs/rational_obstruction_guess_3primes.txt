@@ -1,0 +1,3 @@
+primes: [67108859, 33554393, 16777213]
+HEURISTIC CRT rational reconstruction: [['1', '-4874415/1927852'], ['-4874415/1927852', '-799175/481963']]
+reconstructed determinant: -29922686080625/3716613333904 positive definite: False

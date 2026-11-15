@@ -10,7 +10,7 @@ from mhs_tangent import (OUT,P,S3,Jet,base,MHS,Cols,Rows,jacobian,rank,kernel,rr
                          monos,mdot,lie_field,inv_mod)
 from second_order import quadratic
 
-def solve_many(A,B):
+def solve_many_numpy(A,B):
     """Particular solutions of pivot rows and all residual compatibility rows.
     Only A columns may pivot; B may have many independent forcing columns.
     """
@@ -31,6 +31,8 @@ def solve_many(A,B):
     X=np.zeros((n,B.shape[1]),dtype=np.int64)
     X[piv]=aug[:row,n:]
     return X,aug[row:,n:],row
+
+from finite_linalg import solve_many
 
 def support(v):
     nz=np.argwhere(v.a)

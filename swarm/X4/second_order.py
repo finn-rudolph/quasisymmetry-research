@@ -8,7 +8,7 @@ import sys,time,json
 import numpy as np
 from mhs_tangent import (OUT,P,S3,Jet,base,MHS,Cols,Rows,jacobian,rank,kernel,
                          monos,mdot,lie_field,curl,cross,dot,div,grad,inv_mod)
-from tj import solve_affine
+from finite_linalg import solve_affine
 
 def quadratic(pair,beta,dp,db,op,rows):
     ea,eb,ec,ed=dp.equations()

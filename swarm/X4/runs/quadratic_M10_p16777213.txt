@@ -1,0 +1,20 @@
+prime 16777213 M 10 low 11 junk 23
+junk minimum degrees u,n,beta 10 10 9 all junk-junk products zero by degree: True
+Hessian block 1 of 11 elapsed 6.2
+Hessian block 2 of 11 elapsed 10.1
+Hessian block 3 of 11 elapsed 14.7
+Hessian block 4 of 11 elapsed 18.6
+Hessian block 5 of 11 elapsed 23.1
+Hessian block 6 of 11 elapsed 27.0
+Hessian block 7 of 11 elapsed 30.4
+Hessian block 8 of 11 elapsed 34.4
+Hessian block 9 of 11 elapsed 38.1
+Hessian block 10 of 11 elapsed 41.1
+Hessian block 11 of 11 elapsed 44.4
+all forcing columns 319 elapsed 44.4
+F1 eliminated rank 1870 compatibility rank 0 elapsed 54.5
+full obstruction rowspace rank 1 elapsed 63.8
+obstruction independent of ALL high-jet lift choices: True
+breaking functional dimension 1
+low quadratic rank 2 is nonzero square of breaking functional False
+{"prime": 16777213, "M": 10, "L": 5, "low_dimension": 11, "junk_dimension": 23, "junk_min_degrees": [10, 10, 9], "junk_junk_zero_by_degree": true, "forcing_columns": 319, "F1_obstruction_rank": 0, "obstruction_rank": 1, "high_lift_independent": true, "breaking_functionals": 1, "pure_breaking_squares": [false], "elapsed": 63.93630733399914}

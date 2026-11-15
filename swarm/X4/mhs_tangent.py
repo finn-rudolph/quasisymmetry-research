@@ -18,6 +18,7 @@ import numpy as np
 sys.path.insert(0, 'swarm/M14')
 from tj import S3, Jet, Rows, Cols, P, inv_mod, jacobian, residual, kernel, rank, rref
 from zj import monos, q
+from finite_linalg import kernel,rank,rref
 
 OUT = Path('swarm/X4/runs')
 

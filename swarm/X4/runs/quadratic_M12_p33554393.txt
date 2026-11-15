@@ -13,3 +13,8 @@ Hessian block 10 of 11 elapsed 69.0
 Hessian block 11 of 11 elapsed 74.8
 all forcing columns 341 elapsed 74.8
 F1 eliminated rank 2966 compatibility rank 0 elapsed 221.3
+full obstruction rowspace rank 1 elapsed 237.4
+obstruction independent of ALL high-jet lift choices: True
+breaking functional dimension 1
+low quadratic rank 2 is nonzero square of breaking functional False
+{"prime": 33554393, "M": 12, "L": 5, "low_dimension": 11, "junk_dimension": 25, "junk_min_degrees": [12, 12, 11], "junk_junk_zero_by_degree": true, "forcing_columns": 341, "F1_obstruction_rank": 0, "obstruction_rank": 1, "high_lift_independent": true, "breaking_functionals": 1, "pure_breaking_squares": [false], "elapsed": 237.3867842389991}

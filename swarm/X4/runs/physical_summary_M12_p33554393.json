@@ -1,0 +1,8 @@
+{
+  "prime": 33554393,
+  "M": 12,
+  "span_rank": 1,
+  "gcd_degree": 2,
+  "all_breaking_excluded": false,
+  "all_drift_excluded": false
+}

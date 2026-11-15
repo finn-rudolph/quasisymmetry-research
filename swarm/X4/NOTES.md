@@ -78,3 +78,16 @@ This is a BASE POINT, not FOUND. Symbolic checker: check_explicit.py.
   independent of ALL23 high-jet lift directions, but low quadratic rank2, NOT a pure square.
   Thus the fixed-lift failure does NOT yet exclude the breaking direction; factorization next.
   Now preparing M12 batch at p33554393, same 3600 s/3 GB caps.
+- M12 batch finished (~237 s): still one rank2 drift quadratic, all25 high-lift choices irrelevant.
+  In both tested fields this quadratic is anisotropic; over an algebraic closure it has two lines.
+  Rational coefficients/signature are NOT yet known: two-prime CRT reconstruction is only a guess.
+- The orchestrator installed python-flint (bulletin19:40). X4 installed nothing. Added local
+  `finite_linalg.py` wrappers to make further exact primes practical; validating against old RREF.
+- Next: third-prime M10 tangent/Hessian, then CRT verification. Do not claim real positivity or
+  nonexistence from finite-field anisotropy. Current runs all finished; next cap3600 s, default3 GB.
+- Third prime16777213 reproduces M10 dimensions and the rank2 quadratic (all runs finished).
+  Here the drift quadratic SPLITS. Three-prime CRT independently retains the same rational guess:
+  963926 lambda^2 - 4874415 lambda omega - 1598350 omega^2. It is INDEFINITE over R,
+  so earlier finite-field anisotropy is NOT a real obstruction. This is still reconstruction, not proof.
+- Next: M14 at the split prime16777213, then choose a nonzero drift on that quadratic cone
+  and attempt second/higher-order lifting. Long-run cap3600 s, 3 GB, runs/ files.
