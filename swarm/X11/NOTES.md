@@ -901,3 +901,26 @@ Newton step is still substantial. Start phi_to_chart_check job94704 now,
 then X5 convergence/guard followup. If X5 becomes stationary, test weak
 energy curvature (new FD output), gauge rescaling and high precision before
 claiming a numerical positive minimum. No result.md yet.
+
+03:30 ET: phi_to_chart_check ENDED. At the final Phi low jet, old chart
+norm3.98550393e-9 (versus old D8.47950e-9),c1.48e-12,E.165579,
+K4.000686161,fiber gap4.02183,m10 gap6.31. Hessian indefinite;
+gradient2.97e-16 gives relativegradient~37.4. Thus Phi improves the old
+norm too, but the old chart conditioning bottleneck remains. Queue one
+bounded original-chart restart from this new point to test actual gap
+rejections, after X5. Current sole heavy job60287 is unit_x5_equil4:
+tr.75 cap1.5,900s, same12-correction/six-polish/sign guards. First priority
+is whether X5 approaches stationarity or a specific guard.
+
+03:34 ET: X5 round4 after2 steps gives5.82410e-8,c4.27e-12,E.68791,
+G1.1128,K4.008812,es.23591,growth5.71/5.71. Large Newton trials again
+fail retraction; radius.1875 works. E falls while K4 slightly rises, so
+the latest trend points toward the rank boundary rather than a monotone
+magnetic-ratio decline. Still no stationary point; keep both diagnostics.
+
+03:37 ET: latest accepted X5 round4 point is step3,f5.69481964e-8,
+c1.95e-12,E.56130,G1.0499,K4.009231,es.24044. Preceding AD Hessian
+is indefinite again (min-1.755e-15,max1.073e-9), so the positive-Hessian
+segment did not establish a minimum. Current trial sequence remains active
+in job60287; no new accepted point yet. After it ends, queued D/Phi chart
+restart tests the near4.022 fiber gap. All other jobs are closed.

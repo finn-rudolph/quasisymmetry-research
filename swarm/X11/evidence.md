@@ -237,3 +237,11 @@ weak HVP errors304/28.2 and strong errors6.6%/22%. This does not improve
 the bottleneck. The valid Phi endpoint remains the column-scaled point;
 the QR audit is excluded from accepted trajectories. This is a numerical
 conditioning limit, not a theorem that the underlying germ degenerates.
+
+Reoptimizing the original chart fiber at the final Phi low jet gives
+chart norm3.98550393e-9, versus8.47950e-9 at the earlier D endpoint,
+with stage10 error1.48e-12. Thus the Phi decrease also improves the old
+norm, by a different factor. Its chart fiber gap is4.02183, near the same
+guard4, with indefinite Hessian and relativegradient about37.4. This is
+not a minimum or a demonstrated escape from the conditioning bottleneck.
+File runs/phi_to_chart_check.json; a short restart test is queued separately.
