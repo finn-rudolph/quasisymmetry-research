@@ -66,3 +66,28 @@ ordinary Jacobian, with no affine-shift Jacobian evaluations.
 `X1_PROJECTED_MODEL=gradient` enables it only in the separate trust solver.
 The default `full` retains the complete derivative. Checkpoints record the
 choice, and a candidate must pass the same independent zero checks.
+
+## Optional correction using observed nonlinear model error
+
+Given a trust step z, evaluate the actual refitted residual r_trial and
+form e=r_trial-r-Az. The extra correction v minimizes
+`||A v+e||^2 + lambda ||v||^2`, using the same nonnegative multiplier
+lambda as the trust step. For positive lambda its formula is
+`v=-A^T(AA^T+lambda I)^-1 e`; for zero lambda use a minimum-norm
+least-squares solution. These follow from the normal equations exactly
+as above. This corrects the observed linear-model error; e includes all
+higher-order terms, so it is not asserted to be an exact second derivative.
+
+Use the extra trial only when `||v||<=||z||/2`; project z+v radially into
+the trust ball if necessary, then reevaluate all physical equations and
+unit guards. Accept it only if its actual merit improves on the original
+trial and its actual/model reduction ratio is at least0.1. The original
+trial remains available. Thus this option can propose a more effective
+step, but cannot weaken the residual acceptance rule. It supplies no
+convergence theorem or obstruction.
+
+`X1_PROJECTED_CURVATURE=1` enables it. `check_projected_curvature.py`
+tests a curved two-equation example where Newton's linear model predicts
+a zero but the raw Newton trial makes no improvement; the extra trial
+reaches the actual zero. It also checks the positive-multiplier normal
+equations. This algebra regression is not a nonlinear tower result.

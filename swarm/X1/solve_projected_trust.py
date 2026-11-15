@@ -5,6 +5,7 @@ import numpy as np
 from projected_problem import ProjectedProblem
 from projected_jacobian import minimum_norm_step,projected_matrix
 from projected_trust import trust_step
+from projected_curvature import corrected_trial
 
 source=sys.argv[1];steps=int(sys.argv[2]) if len(sys.argv)>2 else 8
 digits=int(os.environ.get('X1_PROJECTED_DIGITS','140'));p=ProjectedProblem(source,digits)
@@ -15,6 +16,7 @@ radius=Decimal(os.environ.get('X1_PROJECTED_RADIUS',source_data.get('radius','.1
 out=os.environ.get('X1_TRUST_OUTPUT',f'swarm/X1/runs/projected_N5_K{p.K}_trust.json')
 assert out.startswith('swarm/X1/runs/') and out!=source
 model=os.environ.get('X1_PROJECTED_MODEL','full');assert model in ('full','gradient')
+curvature=os.environ.get('X1_PROJECTED_CURVATURE','0')=='1'
 weight_source=os.environ.get('X1_WEIGHT_SOURCE',source)
 anchor=json.load(open(weight_source));assert anchor['N']==5 and anchor['K']==p.K
 anchor_x=np.array([Decimal(v) for v in anchor['xf']],dtype=object)
@@ -24,7 +26,8 @@ def squared(v):return sum(a*a for a in v)
 def save(status,r):
     with open(out,'w') as f:json.dump(dict(N=5,K=p.K,planar=True,infl=False,digits=digits,
         status=status,source=source,weight_source=weight_source,weights=[str(v) for v in w],
-        radius=str(radius),model=model,mixed_operator=os.environ.get('X1_MIXED_OPERATOR','0')=='1',
+        radius=str(radius),model=model,curvature=curvature,
+        mixed_operator=os.environ.get('X1_MIXED_OPERATOR','0')=='1',
         rawmax=str(max(abs(v) for v in r)),xf=[str(v) for v in x],
         seconds=time.monotonic()-start),f,indent=2)
 def stopped():
@@ -63,6 +66,19 @@ for it in range(steps+1):
         rt=p.project(trial,w);new_merit=squared(rt*w);ratio=(merit-new_merit)/predicted
         print('TRUST TRIAL',dict(attempt=attempt,radius=str(radius),ratio=str(ratio),
             weighted=str(new_merit.sqrt()),rank=rank,**step_info),flush=True)
+        if curvature and ratio<Decimal('.75'):
+            error=rt*w-wr-B@z
+            zz,cinfo=corrected_trial(B,z,error,step_info['multiplier'],radius,digits)
+            if zz is not None:
+                trial2=x.copy();trial2[p.idx[lp]]+=scales[lp]*zz
+                predicted2=merit-squared(wr+B@zz)
+                if predicted2>0 and all(abs(trial2[i])>=guard for i in p.units):
+                    rt2=p.project(trial2,w);merit2=squared(rt2*w);ratio2=(merit-merit2)/predicted2
+                    print('TRUST CURVATURE TRIAL',dict(attempt=attempt,ratio=str(ratio2),
+                        weighted=str(merit2.sqrt()),**cinfo),flush=True)
+                    if merit2<new_merit and ratio2>=Decimal('.1'):
+                        trial,rt,new_merit,ratio=trial2,rt2,merit2,ratio2
+                        step_info['boundary']=cinfo['boundary']
         if ratio>=Decimal('.1') and new_merit<merit:
             x=trial;r=rt;accepted=True
             if ratio<Decimal('.25'):radius/=4

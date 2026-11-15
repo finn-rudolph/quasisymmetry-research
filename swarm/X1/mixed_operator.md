@@ -49,3 +49,8 @@ claim that three directions exhaust every lower-coordinate column.
 The log is `runs/check_mixed_operator.txt`. The separate high-precision
 projected tower test checks the complete assembled derivative on actual
 affinely refitted residuals; its status is recorded in NOTES.
+
+That actual140-digit test also passed on the completed K16 physical trust
+checkpoint, with three directional errors below4.2e-62. The normal
+derivative term is nonzero (max3.55e-6); its objective-gradient contribution
+is below8.6e-150. Files: `runs/check_projected_tower_fast.json/.txt`.
