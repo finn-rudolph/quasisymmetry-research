@@ -81,3 +81,9 @@ Reproduce from committed decimal data:
     SW_TIMEOUT=1800 swarm/sw run X3 swarm/X3/certify9.py
 
 No untracked M16 numpy array is needed for this command. The target finite jet is defined uniquely within the stated square slice and box; no claim that the decimal center itself solves the equations exactly is made.
+
+## Stronger low-order symmetry check and dimension
+
+The final rerun (`runs/certificate9_low.txt`, current `runs/certificate9.json`) restricts the Killing matrix to coefficients of K.chi of degrees1..4. Its six-row determinant lies in(-1.880,-1.879) throughout the same coefficient box. Thus non-symmetry is already visible using chi through degree5; it is not a free highest-degree artifact. A component of sym grad u is also interval-separated from zero. The earlier high-degree minor above is redundant and its older value is retained only in `certificate9.txt`.
+
+The contraction test also certifies invertibility of the selected561-column Jacobian at the exact zero: throughout the ball, ||I-C Df||<1. The implicit-function theorem therefore gives a smooth33-dimensional local family of full stage9 solutions in594 variables. The equivalence of the retained561 rows and all645 rows proved above holds identically, so this is the dimension of the full stage9 solution variety near the certified point. Nondegeneracy and the low-order Killing minor persist on a sufficiently small neighborhood. This verifies the stage9 dimension in M16's count at one actual real solution; it supplies no information about the zero set of the stage10 extension conditions on that family.

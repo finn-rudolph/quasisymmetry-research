@@ -1,6 +1,6 @@
 # X3 NOTES
 
-Status: active, round 1. Read protocol, search brief, mission, M16 result/notes/core and referee M16 section. No new mathematical claim yet.
+Status: FINISHED. Main stage10 question unresolved; no further promising tractable reduction found. Final account: `result.md`. Proved affine/normal-form reductions; validated computer-assisted stage9 certificate (33-dimensional real nonsymmetric family); three stage10 starting branches reached guard boundaries without a zero. Every run has finished; no process remains to poll.
 
 ## Scope and decisions
 - Vacuum witness system: Lap chi = 0, div u = 0, [u, grad chi] = 0, u.grad chi = 1; local jets, C != 0 normalized to 1.
@@ -36,3 +36,14 @@ Read remaining solver/reduction helpers, inspect saved jets, construct a gauge-c
 - Reproduction uses committed `runs/cal9mp_decimal.json`; proof center and selected columns are committed JSON. No reliance on ignored npy for certificate.
 - Free-a stage10 run ended after600 calls: weighted2.4673e-6, max raw6.22e-6; strain .383, G=-.0951, eFG=.04133262 at guard boundary. Optimality1.2e-9, still not a certified min. `runs/free27.json` includes all coefficients.
 - Next: independent b3 start with free a and strain/G/e guards; then inspect whether any useful algebraic/precision route remains. No stage10 zero or obstruction proof yet.
+
+## Round 5 (final search comparisons)
+- `freeb3`, a distinct M16 branch with free physical a, finished300 calls. Weighted residual .00444 ->3.81e-5; max raw7.40e-5. Strain hit its .00095879 lower guard, G=.538 and eFG=.664 remain substantial. This is approach toward symmetry arrested by the guard, not a root and not a minimum proof.
+- `frees0` is the last planned comparison (300 calls). After it completes, package the result. The algebraic elimination still leaves134 nonlinear low coordinates before imposing the lower conditions; no factorization/nonvanishing identity has emerged. More unconstrained local paths reproduce the same boundary attraction, and no candidate merits a stage11 push.
+- Certificate scope: computational validated-existence CLAIM for finite stage9 only; its written contraction/syzygy proof is complete given the implemented bounds. No stage10 obstruction proof is being claimed.
+
+## Final verification and outcome
+- `frees0` finished300 calls: weighted1.70 ->.02274; max raw.04349; strain at .03827 guard. No zero and no minimum proved.
+- Stronger certificate rerun: use only degrees1..4 of K.chi. The6x6 determinant stays in(-1.880,-1.879) on the entire certified box; a strain component is also interval-separated from0. Thus highest-degree freedom is not responsible for non-symmetry. The certified square Jacobian plus IFT gives a smooth33-dimensional local stage9 family. `runs/certificate9_low.txt`, current `runs/certificate9.json`, `stage9_certificate.md`.
+- `archive_checks.py` finished: saved endpoint JSON coefficients reproduce all reported raw residuals. Source stage9 jets archived as tracked JSON. All artifacts below2MB, and all computation output in runs/.
+- Stop reason: no stage10 nonvanishing identity or coincidence component identified; available guarded local searches only repeat boundary attraction. The central question remains open. See result.md for exact hypotheses, evidence labels, reproducibility and remaining gaps.

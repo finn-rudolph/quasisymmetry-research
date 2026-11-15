@@ -83,8 +83,15 @@ e=[gF[(i+1)%3]*gG[(i+2)%3]-gF[(i+2)%3]*gG[(i+1)%3] for i in range(3)]
 def away(v):
     a,b=endpoints(v);return a>0 or b<0
 assert away(G) and any(away(v) for v in e)
+Ug=[[iv.mpf(0) for _ in range(3)] for _ in range(3)]
+for col,c in enumerate(S.cols):
+    if c[0]=='u' and c[1]==2:
+        j=R.mons[c[3]].index(1);Ug[c[2]][j]=xb[col]
+strain=[(Ug[i][j]+Ug[j][i])/2 for i in range(3) for j in range(3)]
+strain_index=max(range(9),key=lambda i:abs(sum(endpoints(strain[i]))))
+assert away(strain[strain_index])
 # Six columns of K.chi, with K = translations / infinitesimal rotations.
-mons=[m for m in R.mons if 1<=sum(m)<=S.L-1];mi={m:i for i,m in enumerate(mons)}
+mons=[m for m in R.mons if 1<=sum(m)<=4];mi={m:i for i,m in enumerate(mons)}
 K=[[iv.mpf(0) for _ in range(6)] for _ in mons]
 for m,v in phi.items():
     for j in range(3):
@@ -107,11 +114,14 @@ for p in itertools.permutations(range(6)):
     for i,j in enumerate(p):v*=K[int(km[i])][j]
     det+=v
 assert away(det)
-def interval_strings(v):return [mp.nstr(t,30) for t in endpoints(v)]
+def interval_strings(v):
+    a,b=endpoints(v);scale=mp.mpf(10)**60
+    return [mp.nstr(mp.floor(a*scale)/scale,90),mp.nstr(mp.ceil(b*scale)/scale,90)]
 record=dict(stage=9,rows=n,columns=[int(v) for v in cols],center='certcenter_decimal.json',radius=str(rad),
             Cnorm_upper=Cnorm,Hnorm_upper=Hnorm,Fmax_upper=mp.nstr(Fmax,30),Z0_upper=Z,
             Y_upper=mp.nstr(Y,30),contraction_upper=mp.nstr(contract,30),
             G0_interval=interval_strings(G),eFG_component_intervals=[interval_strings(v) for v in e],
+            strain_component=[strain_index//3,strain_index%3],strain_interval=interval_strings(strain[strain_index]),
             killing_minor_rows=[mons[int(i)] for i in km],killing_minor_det_interval=interval_strings(det),
             arithmetic='mpmath interval110 digits plus conservative IEEE754 gamma_n BLAS error bounds',seconds=time.time()-t0)
 with open('swarm/X3/runs/certificate9.json','w') as f:json.dump(record,f,indent=2)
