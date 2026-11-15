@@ -71,3 +71,23 @@ Resource limitation: the first repeated-evaluation audit hit the default
 3 GB address cap while loading JAX alongside Arb. JAX was removed entirely
 from this path; guards need values only. The rerun also sets
 MALLOC_ARENA_MAX=2, retaining the same3 GB cap and pinned cores.
+
+The repeated-evaluation audit PASSED after that resource fix:
+`runs/check_highprec_retry.txt`, with Hessian-vector relative error2.95e-4
+at epsilon1e-6. The weakest directional curvature agrees to relative1.7e-5.
+The optimizer's initial trust radius is now1e-5; a first .005 trial made the
+undamped chart corrector diverge and was stopped without a new accepted point.
+The quadratic is scaled before its float eigensolve to avoid an absolute
+regularization floor tied to the magnitude of the residual.
+
+A tangent predictor is available for subsequent runs. The derivative of the
+optimal point, modulo the null fiber, is
+
+    Vopt=V-W G^-1 W^T R V.
+
+It follows by solving the high block of the differentiated stationarity
+conditions in the same Schur calculation. Predict x+Vopt*dq before Newton
+correction. This changes only the initial guess for the corrector; every
+accepted point must still pass the120-digit constraint/fiber checks and
+hard guards. The running hp_small process predates this predictor edit;
+its artifact therefore records the original starting-guess method.

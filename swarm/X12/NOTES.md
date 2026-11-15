@@ -1,6 +1,10 @@
 # X12 memory
 
-Status: active; protocol/brief and referenced referee decisions read. No result yet.
+Status: active high-precision continuation; hp_small (session49274) is running.
+Best verified numerical stage10 weighted residual about1.103e-8, not zero.
+Exact symbol rank proved; interval local nonextension box radius1e-3 and raw
+residual>.33008 established. Full stage10 existence/minimum/boundary question
+remains open. Latest continuation notes are at the END of this file.
 
 Scope: vacuum C=u.B=1 witness jets, stage 10, rank-two invariant stratum. Only X12 files may be written; Python and git/bulletin through swarm/sw.
 
@@ -8,7 +12,8 @@ Accepted inputs: X3 certificate is a real nonsymmetric stage-9 jet on U, with a 
 
 Round 1: implement exact variable-projection Hessian using all rows, affine cutoff high levels>=6. Fix B0 and residual rotation gauge but release physical u_perp amplitude. Normalize magnetic Hessian to one. Add hard checks for G, invariant cross and low-degree magnetic Killing singular ratio; record which boundaries bind. Verify Hessian against differentiated gradient before running Newton searches. Read-only imports from X3/M16/X7.
 
-Next: finish Hessian/guard derivative implementation; check numerical derivatives and positive stage-9 control; run sequential stage-10 searches from certificate, original M16 branches and fresh nearby stage-9 points. No long run is active.
+Historical initial next step (completed): implement/test Hessian and guards,
+then sequential searches. See the current status and latest entries instead.
 
 Round 1 result: exact affine-envelope Hessian derived with complete proof in hessian.md; newton.py implements it and hard feasible guards (including K3 magnetic symmetry ratio). check.py passed: objective Hessian FD relative error7.7e-9, guard Hessian2.4e-10, independent X7 K3 agreement to roundoff. Numerical implementation CLAIM; calculus identity LEMMA. First stage10 run cert10 is active (budget350 iterations, timeout1800) from X3 certificate; output runs/cert10.txt. Next: inspect whether hard guards bind, then independent branches/fresh stage9 points.
 
@@ -57,3 +62,5 @@ HP initial evaluation succeeded: stage9+normalization residual3.64e-77; true new
 HP Hessian audit retry PASSED under3 GB: finite-difference Hessian-vector relative error2.95e-4 at epsilon1e-6, weakest directional curvature -3.923811e-13 vs exact -3.923876e-13; all205 fiber directions checked. This confirms a negative-curvature direction at the R1.103547e-8 point. Next ACTIVE round: hp_search,8 trust steps,120 digits, free K but hard K>.000941469 and original G/cross floors. No zero or interior minimum established.
 
 hp_search was deliberately interrupted (exit130) after its first radius.005 chart trial produced a badly diverging corrector. The saved JSON is explicitly the INITIAL evaluation, not an optimized endpoint. Improved next-round solver: early reject corrector divergence, initial radius1e-5, and scale the9D quadratic before the eigensolver so its absolute regularization floor cannot swamp a small objective. ACTIVE next: hp_small12,120 digits, same guards. Search evidence/definitions and failed attempts collected in search_evidence.md; no final result.md yet.
+
+hp_small has accepted its first three120-digit steps: R1.103547e-8 ->1.102587e-8, constraints typically <1e-100, original HP guards all strict. Hessian became positive, but chart gradient remains~1e-15 and steps are trust limited; no stationary minimum claim. Prepared tangent predictor V-W G^-1 W^T R V, optional80-digit evaluations (minimum80; default120), and explicitly preserve HP guard thresholds when resuming HP artifacts. These edits are for the NEXT process; hp_small predates them. Before claiming case(b), need stationarity and independent weakest-curvature check; otherwise continue to guard/identified failure.

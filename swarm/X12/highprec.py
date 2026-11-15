@@ -8,6 +8,7 @@ from rational import assemble
 from scipy.linalg import qr,solve
 from flint import arb,arb_mat,ctx
 from trust import trust_step
+import os
 
 def sub(A,rows,cols):return arb_mat([[A[int(i),int(j)] for j in cols] for i in rows])
 def acol(vals):return arb_mat([[v] for v in vals])
@@ -27,7 +28,9 @@ class PlainGuards:
 
 class HP:
     def __init__(self,source):
-        ctx.dps=120;self.source=source;self.E=E=Model(source);self.Q=Q=E.Q;self.S=S=Q.S;n=S.nunk
+        ctx.dps=int(os.environ.get('X12_DPS','120'));assert ctx.dps>=80
+        self.ctol=10.**(-min(70,ctx.dps-30))
+        self.source=source;self.E=E=Model(source);self.Q=Q=E.Q;self.S=S=Q.S;n=S.nunk
         data=json.loads(Path(source).read_text());X=np.array(data['coefficients'],float);self.start=[arb(str(v)) for v in data['coefficients']]
         self.cr=[i for i,r in enumerate(S.rows) if r[1]<10 and i!=0 and not(r[0]=='br' and r[2]==2 and S.R.mons[r[3]][2]>0)]
         assert len(self.cr)==560
@@ -51,7 +54,9 @@ class HP:
         self.terms=[(r,c,u,arb(v.numerator)/v.denominator) for (r,c,u),v in terms.items() if v];self.linear=linear
         self.crmap={r:i for i,r in enumerate(self.cr)}
         self.q0=np.array([X[i]/float(s) for i,s in zip(self.free,self.sc)])
-        th=np.array(data.get('thresholds',[.01,.005,.04,.001]),float);th[0]=1e-8;th[3]=min(th[3],data.get('metrics',[0,0,0,0,.003])[4]/4)
+        th=np.array(data.get('thresholds',[.01,.005,.04,.001]),float);th[0]=1e-8
+        if 'Arb polynomial' not in data.get('method',''):
+            th[3]=min(th[3],data.get('metrics',[0,0,0,0,.003])[4]/4)
         self.G=PlainGuards(E,th);self.calls=0
         print('CHART free',self.free,'dep',len(self.dep),'rank435+126, fiber185','guards',th,flush=True)
     def equations(self,x,jac=False):
@@ -80,7 +85,7 @@ class HP:
             if it==0:initial_error=err
             if it>=2 and err>max(100*initial_error,1):
                 raise ArithmeticError('chart corrector diverged; shrink trial')
-            if err<1e-70:return x,F,J,C,it
+            if err<self.ctol:return x,F,J,C,it
             step=sub(C,range(561),self.dep).solve(-c)
             for k,i in enumerate(self.dep):x[i]=(x[i]+step[k,0]).mid()
         raise ArithmeticError('stage9 chart corrector failed: '+str(err))
@@ -115,7 +120,9 @@ class HP:
             w=weights[row]*v;R[i,j]+=w;R[j,i]+=w
         for a,i in enumerate(self.hids):
             for b,j in enumerate(self.hids):R[i,j]-=lam[560,0]*int(self.Hnorm[a,b])
-        K=V.transpose()*R*W;H=D.transpose()*D+V.transpose()*R*V-K*Gram.solve(K.transpose());g=D.transpose()*r
+        K=V.transpose()*R*W;fiber_response=Gram.solve(K.transpose())
+        H=D.transpose()*D+V.transpose()*R*V-K*fiber_response;g=D.transpose()*r
+        tangent=V-W*fiber_response
         phi=(r.transpose()*r)[0,0]/2
         AN=Jf*N;span=upper(AN-A*Gram.solve(A.transpose()*AN));fullorth=upper(AN.transpose()*r)
         xf=np.array([float(v.mid()) for v in x]);z=xf/self.Q.cs;y=np.r_[z[3],z[np.flatnonzero((self.S.collev>1)&~self.E.high)]]
@@ -123,13 +130,18 @@ class HP:
         self.calls+=1
         return dict(q=q.copy(),x=x,phi=phi,g=g,H=H,res=arb(2*phi).sqrt(),raw=max(abs(v).upper() for v in F),constraints=upper(c),
                     orth=upper(A.transpose()*r),fiber_span_defect=span,fiber_full_orthogonality=fullorth,guards=guards,metrics=metrics,seconds=time.time()-started,ncorrect=ncorrect,
-                    float_g=floats(g).ravel(),float_H=floats(H))
+                    float_g=floats(g).ravel(),float_H=floats(H),tangent=tangent)
+
+def predict(c,p):
+    """First derivative of the optimized constrained graph, modulo null fiber."""
+    change=c['tangent']*acol([arb(float(v)) for v in p])
+    return [(v+change[i,0]).mid() for i,v in enumerate(c['x'])]
 
 def main(args):
     source,tag=args[:2];budget=int(args[2]) if len(args)>2 else 0;P=HP(source);t=time.time();c=P.evaluate(P.q0);q=P.q0.copy();radius=float(args[3]) if len(args)>3 else 1e-5;history=[];status='evaluation only'
     out=Path('swarm/X12/runs')/tag
     def save(c,status):
-        rec=dict(stage=10,source=source,method='120-digit Arb polynomial graph and exact Hessian',status=status,free_columns=P.free,
+        rec=dict(stage=10,source=source,method=f'{ctx.dps}-digit Arb polynomial graph and exact Hessian',precision_digits=ctx.dps,status=status,free_columns=P.free,
                  weighted_residual=str(c['res']),max_raw_residual=str(c['raw']),constraints=c['constraints'],fiber_orthogonality=c['orth'],fiber_span_defect=c['fiber_span_defect'],fiber_full_orthogonality=c['fiber_full_orthogonality'],
                  gradient=c['float_g'].tolist(),hessian=c['float_H'].tolist(),hessian_eigenvalues=np.linalg.eigvalsh(c['float_H']).tolist(),
                  metrics=c['metrics'].tolist(),thresholds=P.G.thresholds.tolist(),guards=c['guards'].tolist(),history=history,
@@ -147,7 +159,7 @@ def main(args):
         p,ev,shift=trust_step(H/scale,g/scale,radius);pred=-g@p-.5*p@H@p
         ok=False;ratio=None
         try:
-            cn=P.evaluate(q+p,c['x'])
+            cn=P.evaluate(q+p,predict(c,p))
             if min(cn['guards'][1:])>0 and pred>0:
                 ratio=float(((c['phi']-cn['phi'])/arb(float(pred))).mid());ok=ratio>.05
         except (ValueError,ZeroDivisionError,ArithmeticError) as exc:print('TRIAL FAILED',type(exc).__name__,str(exc)[:120],flush=True)
