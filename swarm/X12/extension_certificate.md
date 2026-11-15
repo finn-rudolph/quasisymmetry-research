@@ -158,3 +158,38 @@ The script proposes weights using a FLOAT calculation on entrywise upper
 bounds, but rechecks the entire weighted norm in outward Arb arithmetic.
 Only a successful outward q_w<1 is evidence. The float spectral radius is
 merely a way to choose weights and is not used in any proof inequality.
+
+## Direct compatibility-row certificate (implementation pending validation)
+
+After M18's identification of the explicit compatibility operator, there is
+also a simpler sufficient obstruction. This part does not need a symbol
+rank calculation or a square minor. For arbitrary real first jet B0, define
+C(B0)(d,b,e)=Delta(B0.grad e+B0.b). It annihilates the homogeneous level10
+symbol for every u0 because its value on that symbol is
+2 Delta (u0.grad)(B0.grad)chi_10=0.
+
+Write E10=A(x)y+b(x), where x is the entire lower594-vector and y the new
+186-vector. For EVERY lower x, whether or not it solves stage9,
+
+    C(B0(x))*E10 = C(B0(x))*b(x) =: Psi(x).
+
+This off-stage9 representative Psi is generally cubic because C is linear
+in B0 and b is quadratic. On stage9 zeros it equals M18's intrinsic Phi.
+Let c_i(B0) be a row of C and suppose interval arithmetic on a lower box
+certifies |Psi_i(x)|>=eta>0 and ||c_i(B0(x))||_1<=M. Then for every x in
+that box and every arbitrary y,
+
+    ||E10(x,y)||_infinity >= eta/M >0.
+
+Proof: |c_i E10|<=||c_i||_1 ||E10||_infinity, and the annihilation identity
+holds exactly. This also permits B0 to vary in the box; it is not restricted
+to the canonical fixed-B0 gauge used for the numerical search.
+
+row_certificate.py independently constructs the integer directional
+operators, evaluates b from the exact rational harmonic basis, forms every
+row with interval B0, and tests all28 rows. It uses no floating rank or
+approximate inverse. A floating comparison only selects which of several
+already certified positive row bounds to print; the actual printed bound
+is an outward Arb interval. Numerical instantiation is a CLAIM under swarm
+conventions. Consult NOTES.md and runs/row_certificate.* for execution
+status and successful radii; this section alone does not assert new radii.

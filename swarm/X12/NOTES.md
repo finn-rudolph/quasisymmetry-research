@@ -1,6 +1,6 @@
 # X12 memory
 
-Status: residual-Jacobian audit active (session52609); hp_explicit is stopped.
+Status: GN trial-model comparison hp_gn active (session47520); all prior runs ended.
 Best saved numerical stage10 weighted residual8.28589e-9, not zero.
 Exact symbol rank proved; interval local nonextension box radius1e-3 and raw
 residual>.33008 established. Full stage10 existence/minimum/boundary question
@@ -86,3 +86,5 @@ Explicit weakest-direction FD audit PASSED (hp_explicit_hessian.txt/json): epsil
 hp_explicit stopped at its complete checkpoint after step5 (subsequent trials were rejected): R8.28589278659e-9, G=-.114808,E=.0729259,K3=.00349697, all strict. Exit130; artifact status explicitly says saved checkpoint and GN comparison next. Exact graph Hessian negative-curvature trials repeatedly overpredict decreases even at radius.00193; this suggests testing a different trial model, not a mathematical obstruction. Optional X12_STEP=gn implemented: Dopt=D-A G^-1 K^T, GN=Dopt^T Dopt; exact Hessian still computed/reported. ACTIVE next: check_residual_derivative.py at80 digits, eps1e-7. Only if passed, run a short GN comparison from hp_explicit. No root/minimum/boundary established.
 
 Residual-Jacobian audit PASSED: FD relative3.51e-7 at epsilon1e-7; g=Dopt^T r identity defect5.61e-76. GN eigenvalues all positive at this nonstationary checkpoint (min6.70e-16,max5.25e-7). ACTIVE next: hp_gn20, explicit28 equivalent objective,80 digits, same guards, radius.005, X12_STEP=gn. This is a trial-model comparison; exact Hessians remain in every evaluation and checkpoint. No case(b) claim may use GN positivity. If no new solution/stationary basin emerges, summarize the genuinely unresolved nature of this slow interior valley; do not label finite low residual as zero or guard contact as a global theorem.
+
+Prepared an additional promising certificate (NOT RUN YET): row_certificate.py uses C(B0)E10=C(B0)b, valid even off Z9 and with B0 varying, to give raw max residual >=|Psi_i|/||C_i||_1 on a whole lower594 box, with arbitrary new186 coefficients. No inverse/minor/rank test. This may enlarge the original X3 exclusion box significantly; proof appended to extension_certificate.md. Queue after the current hp_gn run, first original X3 center, then best HP endpoint. Do not claim new radii until output passes. Current hp_gn has an accepted decrease to8.10146e-9 but also oversized-step rejections; exact Hessian remains indefinite.
