@@ -23,7 +23,9 @@ def norm(v):return sum(a*a for a in v).sqrt()
 for K in range(K0+1,target+1):
     t=time.monotonic();tw=DecimalTower(N,K,pl,digits=digits);xx=remap(old,xf,tw);r,_=tw.residual(xx)
     idx,J=high_matrix(tw,cache,K-10)
-    live=np.array([any(v!=0 for v in row) for row in J]);A=J[live];b=-r[live]
+    # Do not magnify roundoff in zero rows; every row is still recomputed below.
+    rownorm=np.array([max(abs(v) for v in row) for row in J],dtype=object)
+    live=rownorm>Decimal(10)**(-(digits//2));A=J[live];b=-r[live]
     sc=np.array([Decimal(1)/max(max(abs(v) for v in row),Decimal('1e-250')) for row in A],dtype=object)
     delta,rank=solve(A*sc[:,None],b*sc)
     defect=norm((A@delta-b)*sc)/max(norm(b*sc),Decimal('1e-250'))

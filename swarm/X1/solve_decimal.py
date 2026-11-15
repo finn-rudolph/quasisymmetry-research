@@ -35,7 +35,9 @@ else:
         for j in range(sz):xf[sl.start+j]=Decimal(int(rng.integers(-3,4)))/Decimal(10)**(j+1 if sz==K+1 else 1)
     xf[~tw.free]=Decimal(0);xf[tw.sl['sig'].start]=Decimal(1);xf[tw.sl['sig'].start+1]=Decimal(1)
     xf[tw.sl['kap'].start]=Decimal(1);xf[tw.sl['j1'].start]=Decimal(1);xf[tw.sl['P1'].start]=Decimal(1)
-fixed={tw.sl['sig'].start+1,tw.sl['kap'].start,tw.sl['j1'].start,tw.sl['P1'].start}
+norm_slots={'sig1':tw.sl['sig'].start+1,'kap0':tw.sl['kap'].start,'j1':tw.sl['j1'].start,'P1':tw.sl['P1'].start}
+fixed={norm_slots[nm] for nm in os.environ.get('X1_FIX','sig1,kap0,j1,P1').split(',') if nm}
+guard=Decimal(os.environ.get('X1_GUARD','0'))
 _,Jm=mod.jacobian(mod.random(seed));live=set(mod.ifree[np.any(Jm,axis=0)])
 idx=np.array([i for i in tw.ifree if i not in fixed and i in live]); D=np.full((tw.nfull,len(idx)),Decimal(0),dtype=object);D[idx,np.arange(len(idx))]=Decimal(1)
 if 'X1_FREE_MIN' in os.environ:
@@ -76,12 +78,19 @@ for it in range(steps+1):
     A=J*sc[None,:]
     row=np.array([Decimal(1)/max(max(abs(v) for v in vrow),Decimal('1e-90')) for vrow in A],dtype=object)
     A=A*row[:,None];b=r*row
-    zz,linrank=linear_solve(A,-b);dx=zz*sc
-    linres=norm(A@zz+b)/max(norm(b),Decimal('1e-120'))
+    zz,linrank,pivcols=linear_solve(A,-b,return_pivots=True)
+    if os.environ.get('X1_LSQ','0')=='1' and linrank<len(b):
+        aq=mp.matrix([[str(row[j]) for j in pivcols] for row in A])
+        qq,_=mp.qr_solve(aq,mp.matrix([str(-v) for v in b]))
+        zz=np.full(len(sc),Decimal(0),dtype=object)
+        zz[pivcols]=[Decimal(str(v)) for v in qq]
+    dx=zz*sc
+    bn=norm(b);linres=norm(A@zz+b)/bn if bn else Decimal(0)
     print('LINEAR rank',linrank,'rows',len(r),'relative residual',f'{linres:.5E}',flush=True)
     accepted=False
     for ls in range(16):
         alpha=Decimal(1)/(Decimal(2)**ls);trial=xf.copy();trial[idx]=xf[idx]+alpha*dx
+        if guard and any(abs(trial[i])<guard for i in norm_slots.values()):continue
         rt,_=tw.residual(trial)
         nt=norm(rt*rs)
         if nt<nr:

@@ -4,7 +4,7 @@ Usage: rank_mod.py N planar(0/1) infl(0/1) K-list prime seed [chunk]
 import sys,time,json
 import numpy as np
 from exact_tower import Tower
-from operator_jacobian import operator_jacobian
+from operator_jacobian import operator_jacobian,differential_orders
 
 
 def rankmod(A,p,return_pivots=False):
@@ -24,7 +24,7 @@ def rankmod(A,p,return_pivots=False):
 
 def run(N,planar,infl,K,p,seed,chunk=64,save=False):
     t=time.monotonic(); tw=Tower(N,K,p,planar,infl); xf=tw.random(seed)
-    r,J=tw.jacobian(xf,chunk) if infl else operator_jacobian(tw,xf); tj=time.monotonic()-t
+    r,J=tw.jacobian(xf,chunk) if infl else operator_jacobian(tw,xf,orders=differential_orders(tw)); tj=time.monotonic()-t
     rank=rankmod(J,p); zero=int(np.count_nonzero(~np.any(J,axis=0)))
     out=dict(N=N,K=K,p=p,seed=seed,planar=planar,infl=infl,nx=tw.nx,rows=len(r),rank=rank,null=tw.nx-rank,zero_columns=zero,effective_null=tw.nx-rank-zero,rowdef=len(r)-rank,groups=tw.groups,jac_seconds=round(tj,3),seconds=round(time.monotonic()-t,3))
     print(json.dumps(out),flush=True)

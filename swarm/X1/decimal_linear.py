@@ -3,7 +3,7 @@ from decimal import Decimal, getcontext
 import numpy as np
 
 
-def solve(A,b):
+def solve(A,b,return_pivots=False):
     A=A.copy(); b=b.copy();m,n=A.shape;order=np.arange(n);rank=0
     threshold=Decimal(10)**(-(getcontext().prec-30))
     for k in range(min(m,n)):
@@ -17,4 +17,4 @@ def solve(A,b):
     y=np.full(n,Decimal(0),dtype=object)
     for i in range(rank-1,-1,-1):y[i]=b[i]-sum(A[i,j]*y[j] for j in range(i+1,n))
     x=np.full(n,Decimal(0),dtype=object);x[order]=y
-    return x,rank
+    return (x,rank,order[:rank]) if return_pivots else (x,rank)
