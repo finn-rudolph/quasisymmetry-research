@@ -40,7 +40,7 @@ S=unit_mk(11,a.rho) if len(y)==1096 else mk(11,a.rho,free=True);S.chunk=64
 T=Algebra(S.A,a.dps);St=Stage(S);Bk=Blocks(St)
 ranks=dict(lo=197 if S.fix_es is None else 198,m10=572,f=233)
 norm=lambda z:mp.sqrt(sum(v*v for v in z))
-start=time.time()
+start=time.time();initial=y.copy();history=[]
 for it in range(a.refine+1):
     F=residual_mp(S,y,T)[St.keep];c=F[St.lv<11]
     D=structure(Bk,np.array(y,float),base_dim=8,ranks=ranks)
@@ -48,6 +48,9 @@ for it in range(a.refine+1):
     print('MP',it,'dps',a.dps,'constraint',mp.nstr(norm(c),12),
           'full_stage11',mp.nstr(norm(F[Bk.rnew]),12),'projected_float_fiber',np.linalg.norm(r),
           'elapsed',time.time()-start,flush=True)
+    history.append(dict(iteration=it,constraint=mp.nstr(norm(c),a.dps),
+                        full_stage11=mp.nstr(norm(F[Bk.rnew]),a.dps),
+                        projected_float_fiber=float(np.linalg.norm(r))))
     if it==a.refine or norm(c)<mp.mpf('1e-45'):break
     scale=max(abs(v) for v in c)
     clo=np.array(F[Bk.rlo]/scale,float);chi=np.array(F[Bk.rhi]/scale,float)
@@ -55,8 +58,13 @@ for it in range(a.refine+1):
     dl=-VL@((UL.T@clo)/SL);rhs=chi+D['JhL']@dl
     dl-=Pc@((Uc.T@(D['U10p'].T@rhs))/Sc)
     dh=-D['V10']@((D['U10'].T@(chi+D['JhL']@dl))/D['S10v'])
+    print('CORRECTION',it,'low',mp.nstr(scale*np.linalg.norm(dl),8),
+          'high',mp.nstr(scale*np.linalg.norm(dh),8),flush=True)
     for ii,v in zip(Bk.cL,dl):y[ii]+=scale*mp.mpf(float(v))
     for ii,v in zip(Bk.cH,dh):y[ii]+=scale*mp.mpf(float(v))
 (OUT/(a.tag+'_mp_coefficients.txt')).write_text('\n'.join(mp.nstr(v,a.dps) for v in y)+'\n')
 np.save(OUT/(a.tag+'.npy'),np.array(y,float))
+history.append(dict(total_low_shift=mp.nstr(norm((y-initial)[Bk.cL]),a.dps),
+                    total_shift=mp.nstr(norm(y-initial),a.dps)))
+(OUT/(a.tag+'_mp.json')).write_text(json.dumps(history,indent=2))
 print('DONE',flush=True)

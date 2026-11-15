@@ -2,3 +2,15 @@
 [freshE] start N0=4 rho=0.3: |F|=4.86e-16
 [freshE] N=5: tau=1.0000 (3 steps) |F|=4.67e-16 |F(y0)|=4.5e-02 s_min/s_max=nan beta0=+1.105 D0=+0.041 coef max by deg: 1.1e+00 1.5e-01 4.7e-02 9.7e-03 2.6e-04 t=2s
 [freshE] N=6: tau=1.0000 (3 steps) |F|=1.96e-16 |F(y0)|=1.5e-15 s_min/s_max=1.7e-05 beta0=+1.105 D0=+0.041 coef max by deg: 1.1e+00 1.5e-01 4.7e-02 8.9e-03 4.0e-03 2.1e-04 t=9s
+[freshE] N=7: tau=1.0000 (3 steps) |F|=1.06e-15 |F(y0)|=6.4e-15 s_min/s_max=2.5e-06 beta0=+1.105 D0=+0.041 coef max by deg: 1.1e+00 1.5e-01 4.7e-02 8.9e-03 5.5e-02 6.8e-03 1.1e-03 t=11s
+[freshE] N=8: tau=1.0000 (3 steps) |F|=5.56e-15 |F(y0)|=1.6e-06 s_min/s_max=5.8e-08 beta0=+1.105 D0=+0.041 coef max by deg: 1.1e+00 1.5e-01 4.7e-02 9.5e-03 2.5e+00 2.1e-01 6.2e-02 2.0e-02 t=16s
+[freshE] N=9: tau=1.0000 (3 steps) |F|=1.04e-13 |F(y0)|=3.9e-05 s_min/s_max=3.4e-09 beta0=+1.037 D0=+0.038 coef max by deg: 1.0e+00 1.8e-01 4.9e-02 6.5e-02 2.5e+00 1.2e+00 1.3e-01 3.7e-02 2.9e-01 t=29s
+[freshE] N=10 trial=5 tau=0.270833 dt=9.38e-02 c=1.74e-12
+[freshE] N=10 trial=10 tau=0.419271 dt=3.52e-02 c=1.17e-03
+[freshE] N=10 trial=15 tau=0.573079 dt=5.93e-02 c=4.99e-12
+[freshE] N=10 trial=20 tau=0.733754 dt=1.00e-01 c=3.37e-12
+[freshE] N=10 trial=25 tau=0.808839 dt=3.75e-02 c=1.01e-12
+[freshE] N=10 trial=30 tau=0.849510 dt=1.41e-02 c=4.77e-13
+[freshE] N=10: tau=0.8636 (21 steps) |F|=2.13e-05 |F(y0)|=1.6e-04 s_min/s_max=6.3e-14 beta0=+1.073 D0=+0.098 coef max by deg: 1.1e+00 5.4e-01 3.4e-01 3.8e-01 1.9e+00 1.1e+01 2.0e+00 9.8e-01 1.0e+00 7.7e+00 t=321s
+[freshE] homotopy failed at N=10
+[freshE] done t=392s

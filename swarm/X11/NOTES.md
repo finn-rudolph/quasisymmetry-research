@@ -155,3 +155,16 @@ steps while E=.00535 and K4=.00538 remain nonzero. c~2.2e-13 is too close
 for interpreting this as an exact zero. Stop requested at next saved point;
 added configurable tol/accept-tol and queued independent60-digit residual
 with stage10 refinement BEFORE a tight1e-14 continuation. No FOUND.
+
+First serial queue ENDED22:30 (session26102 exit0). New E seed (C=-.3,u=1.2)
+reached stage9 c1.04e-13; stage10 target homotopy hit300s budget at tau=.8636,
+actual residual2.13e-5. Direct unit-stage10 correction then diverged (c244.7,
+M10 gap .096 decades): REJECTED at iteration0, not a stage11 search result.
+Do not count its Hessian/metrics as a feasible point. Both fresh seeds need
+the structured homotopy retry from their valid stage9 checkpoints.
+
+Launching queue_followup.sh serially:60-digit pin stage10 refinement then
+strict pin Newton (tol1e-14, acceptance3e-13);60-digit B audit; B with K floor
+.0003/strain .001/condition1e-12 at fixed E=.004; structured fresh D/E attempts;
+longer M2,b1,C continuations with optional cheap normal predictor correction;
+trajectory summary. Each Python via sw run, cap3600s/3GB, MALLOC_ARENA_MAX=2.
