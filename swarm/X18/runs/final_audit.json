@@ -1,0 +1,9 @@
+{
+  "certificate_replays": 42,
+  "target_rigidity_certificates": 24,
+  "independent_full_jacobians": 2,
+  "independent_columns": 1462,
+  "transfer_records": 16,
+  "all_artifacts_below_2MB": true,
+  "seconds": 15.799
+}

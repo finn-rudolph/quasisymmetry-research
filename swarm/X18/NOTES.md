@@ -1,6 +1,8 @@
 # X18 memory
 
-Status: active; initial protocol/source audit and exact rank implementation.
+Status: FINISHED. Mission outcome (a): exact local MHS rigidity near
+rank-certified symmetric points on U. Final summary `result.md`, main
+proof `theorem.md`. All computations and delegated tasks have ended.
 
 Read in order README, SEARCH_INSTRUCTIONS, MISSION; then X15 result/theorem,
 geometry/rank sources, M19 result/theorem/cart machinery, X7/X10/X5 results,
@@ -98,6 +100,28 @@ final independent theorem review, artifact audit and result.md. No
 open all-symmetric-point claim: exceptional all-minor loci, C0=0 and
 pressure-critical strata, far-from-symmetry germs and global tori remain
 unresolved. Outcome (a) of mission is achieved once final audits finish.
+
+## Final audit and stopping point
+
+All final audits passed. `check_transfer.py` compared the written formula
+against every kernel column for16 exact modular cases (L6-9, lambda0/1,
+two primes), with independent affine finite differences. `audit.py`
+replayed42 saved minors and all guards/hashes, and independently checked
+ALL731 Jacobian columns at each of rotation/scaled stage9 (1462 columns).
+The initial audit launcher hit a harmless module-name import collision
+with M16/seeds.py; importing local seeds first fixed it before the final
+successful replay. No mathematical discrepancy occurred.
+
+`proof_audit.md` records a separate clean review of family dimension,
+transfer algebra, IFT, earliest-stage syzygy bound, formal/smooth germ
+upgrade and exceptional-set scope. All outputs are below2MB; all jobs
+exited. Root reviewed the same central proofs independently.
+
+`result.md` records each evidence level and all open limitations. Lane is
+finished because the requested open regular-symmetry theorem, exact seeds,
+first-stage decision and later-stage certificates are complete. Do not
+resume generic scans or exceptional-locus work as if part of a missing
+certificate; that is a separate future problem. Final sync follows.
 
 Next: implement exact Jacobian and certify seed ranks, then match the
 kernel dimensions against the actual symmetric-plus-tail family. Finite

@@ -203,6 +203,23 @@ Files: `runs/rank_certificates.{json,txt}` for the first three seeds and
 records are also present; their exact Q upper bounds follow from the
 syzygy count just proved. No floating-point rank decision occurs.
 
+Arithmetic note: M16's reused convolution helper accumulates already-reduced
+integer residues using `bincount` with float64 weights. At these stages a
+single coefficient has at most (L+1)^3 summands, each below 32009, so their
+sum is far below 2^53 and is represented exactly. Integer products and sparse
+matrix sums are below 2^63. Thus this implementation detail introduces no
+rounding into the modular matrices or determinants.
+
+`audit.py` independently replayed all 42 saved minors (24 at the rigidity
+stages plus 18 earlier controls), including their hashes and seed guards.
+It also compared EVERY Jacobian column against independent dual-number
+series differentiation at the rotation and scaled-translation stage-9
+seeds: all 1462 columns agree. `check_transfer.py` checked formula (10) of
+the transfer proof on every symbol column at L6-9, zero and nonzero
+flux-scaling strain, and both primes: all 16 cases passed. Outputs are
+`runs/final_audit.{json,txt}` and `runs/transfer_check.{json,txt}`.
+The separate mathematical audit is recorded in `proof_audit.md`.
+
 ## 4. The genuine conditions and the older directions
 
 At any of these seeds, the derivative of the complete stage-10 obstruction
@@ -257,6 +274,8 @@ From the repository root, with all output paths inside X18:
     swarm/sw run X18 swarm/X18/seeds.py --L 6
     SW_TIMEOUT=900 swarm/sw run X18 swarm/X18/certify_ranks.py --levels 7,8,9,10,11 --cases rotation,screw,generic --primes 32003,32009
     SW_TIMEOUT=900 swarm/sw run X18 swarm/X18/certify_ranks.py --levels 6,7,8,9,10,11 --cases scaled --primes 32003,32009 --output scaled_rank_certificates
+    SW_TIMEOUT=300 swarm/sw run X18 swarm/X18/check_transfer.py
+    SW_TIMEOUT=900 swarm/sw run X18 swarm/X18/audit.py
 
 Redirect long-run output to the corresponding X18/runs text file and poll
 until completion, as required by the swarm protocol.

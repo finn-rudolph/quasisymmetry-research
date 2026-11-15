@@ -1,0 +1,4 @@
+Independent dual-number ALL 731 columns agree: rotation, L9, p32003
+Independent dual-number ALL 731 columns agree: scaled, L9, p32003
+{"certificate_replays": 42, "target_rigidity_certificates": 24, "independent_full_jacobians": 2, "independent_columns": 1462, "transfer_records": 16, "all_artifacts_below_2MB": true, "seconds": 15.799}
+ALL X18 CERTIFICATE AND ARTIFACT AUDITS PASSED
