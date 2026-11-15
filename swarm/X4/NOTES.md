@@ -91,3 +91,14 @@ This is a BASE POINT, not FOUND. Symbolic checker: check_explicit.py.
   so earlier finite-field anisotropy is NOT a real obstruction. This is still reconstruction, not proof.
 - Next: M14 at the split prime16777213, then choose a nonzero drift on that quadratic cone
   and attempt second/higher-order lifting. Long-run cap3600 s, 3 GB, runs/ files.
+- M14,p16777213 tangent finished (~79 s): full low11/B10/breaking1 unchanged; F1 low21;
+  high full kernel38. Preparing `second_order.py 14 5 cone0` at this split prime,
+  selecting lambda=1 and a root of the reconstructed quadratic (valid at this prime).
+  cap3600 s, default3 GB; runs/second_M14_p16777213_cone0.txt.
+- POSITIVE formal result: M14 cone0 (lambda=1,omega=4539082 mod16777213) extends through
+  epsilon^2 in the FULL MHS+strong-QS system. All coefficients at epsilon^0/1/2 checked zero;
+  the nonzero lambda breaks every Killing symmetry to first order. Saved exact jets in
+  runs/second_M14_p16777213_cone0.npz. Run finished (~82 s).
+- Next long run: `higher_order.py 14 5 cone0` at this prime, permitting ALL kernel changes
+  to the preceding correction. It tries epsilon orders3..5, with full reevaluation after each.
+  cap3600 s, default3 GB, log runs/higher_M14_p16777213_cone0.txt.

@@ -1,0 +1,20 @@
+{
+  "prime": 16777213,
+  "M": 14,
+  "L": 5,
+  "F1_kernel": 83,
+  "MHS_kernel": 38,
+  "low_tangent": 11,
+  "low_B_tangent": 10,
+  "Killing_image_rank": 5,
+  "symmetry_breaking": 1,
+  "projected_dimensions": [
+    11,
+    11,
+    11,
+    11,
+    11,
+    11
+  ],
+  "elapsed": 79.40538119899793
+}

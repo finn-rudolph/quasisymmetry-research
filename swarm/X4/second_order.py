@@ -7,7 +7,7 @@ high-degree lifts. A positive result is a directly checked epsilon^2 solution.
 import sys,time,json
 import numpy as np
 from mhs_tangent import (OUT,P,S3,Jet,base,MHS,Cols,Rows,jacobian,rank,kernel,
-                         monos,mdot,lie_field,curl,cross,dot,div,grad,inv_mod)
+                         monos,mdot,lie_field,curl,cross,dot,div,grad,inv_mod,series_log_unit)
 from finite_linalg import solve_affine
 
 def quadratic(pair,beta,dp,db,op,rows):
@@ -59,6 +59,30 @@ def main():
     if mode=='breaking':
         chosen=next(j for j in range(Q.shape[1]) if rank(np.column_stack([E,D[:,j]]))>erank)
         v=Q[:,chosen]
+    elif mode.startswith('cone'):
+        import sympy as sp
+        x=1+S3.var(0,N);y=S3.var(1,N)
+        radius=(x*x+y*y).sqrt(1);zero=S3.const(0,N)
+        fields=[B,[zero,zero,B[2]],[zero,zero,radius*series_log_unit(radius)],
+                [zero,zero,radius],[v.d(0) for v in B],[v.d(1) for v in B]]
+        EF=np.array([np.concatenate([v.a[ilower] for v in field]) for field in fields]).T
+        C=[]
+        for j in range(D.shape[1]):
+            sol,_,_=solve_affine(EF,D[:,j],np.random.default_rng(0),particular_only=True)
+            assert sol is not None
+            C.append(sol)
+        Lambda=np.array(C).T[[0,3]]
+        # Exact at the three computed primes; no characteristic-zero claim is used here.
+        aa,bb,cc=963926%P,(-4874415)%P,(-1598350)%P
+        roots=sp.sqrt_mod((bb*bb-4*aa*cc)%P,P,all_roots=True)
+        assert roots,'quadratic does not split at this prime'
+        omegas=sorted({int((-bb+int(s))*inv_mod(2*cc))%P for s in roots})
+        which=int(mode[4:] or '0')
+        omega=omegas[which]
+        coeff,_,_=solve_affine(Lambda,np.array([1,omega],dtype=np.int64),np.random.default_rng(0),particular_only=True)
+        assert coeff is not None
+        v=mdot(Q,coeff);chosen=-2-which
+        print('cone direction lambda=1 omega=',omega,'root index',which,flush=True)
     elif mode=='random':
         chosen=-1
         v=mdot(Q,np.random.default_rng(72).integers(0,P,size=Q.shape[1],dtype=np.int64))
