@@ -1,0 +1,4 @@
+first variation: E1 - [div div h + N^-1 div(h grad N)] = 0
+second variation: E2 - [s E - N^-1 div(N grad s) - h(grad s, div h)/s + |grad s|^2/(2s)] = 0
+Weitzenboeck: Lap log sigma - 2 kappa - div(h div h / sigma^2) = 0
+exit 0
