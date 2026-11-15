@@ -1,6 +1,7 @@
 # X4 notes
 
-Status: active, round 1. Read the protocol, search instructions, mission, all four M14 background documents,
+Status: active, round 2. Explicit MHS base found (proved, force_balance.md Lemma E); preparing exact tangent tests.
+Read the protocol, search instructions, mission, all four M14 background documents,
 the M8/M9/M14 referee sections, and M14's family generator. No previous X4 work exists.
 
 ## Scope and decisions
@@ -24,6 +25,15 @@ Phi'/Phi=lambda constant and R=lambda H+mu, p'=mu Phi^2. Next: combine with
 the three Riccati-family flatness ODEs; handle degenerate branches explicitly.
 
 ## Next steps
-1. Derive and symbolically verify the compatibility of G=k b with M14's ODEs and force balance.
-2. If a regular non-Killing, twisted MHS member exists, build its exact jets and impose full MHS on drift modes.
-3. Otherwise write a complete obstruction proof and assess whether any remaining branch in this lane is promising.
+1. Complete classification of twisted G=k b branch (strong evidence it forces b,G constant).
+2. Build exact Cartesian jets of Lemma E at r=1,phi=z=0, A=alpha=k=1, ell=-3/4.
+3. Compute M14 F1 tangent kernel at THIS equilibrium point; augment by general amplitude variation,
+   div B=0, u(beta)=0, curl(force)=0 and u(force)=0. This permits varying profiles, not only C=const,D=0.
+
+## Round 2 notable result (proved)
+`force_balance.md` Lemma E: B=A e_phi+A alpha r(phi+k log r+ell)e_z,
+p=A^2[alpha z-log r-alpha^2 r^2(phi+k log r+ell)^2/2] is exact strong-QS MHS,
+u=-curl B non-Killing, J.B=-A^2 alpha k!=0 and B(|B|^2)!=0 away from L=0.
+It comes from b,G constant, h g'=alpha, F'=alpha F^2 in M14.
+It is z-independent but angularly multivalued; p_z!=0 excludes compact pressure tori.
+This is a BASE POINT, not FOUND. Symbolic checker: check_explicit.py.
