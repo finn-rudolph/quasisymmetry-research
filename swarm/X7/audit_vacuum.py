@@ -40,6 +40,20 @@ def main():
         result.append(rec)
         print(file.stem,'K4=%.7g'%rec['physical'][4]['ratio'],'eFG=%.7g'%rec['invariant_cross'],
               'G=%.7g'%rec['G'],'strain=%.7g'%rec['strain'],flush=True)
+    Q=stages[9];S=Q.S;R=S.R
+    one=R.zero();one[0]=1
+    x=R.zero();x[R.idx[(1,0,0)]]=1
+    y=R.zero();y[R.idx[(0,1,0)]]=1
+    z=R.zero();z[R.idx[(0,0,1)]]=1
+    r2=R.mul(one+x,one+x)+R.mul(y,y);v=r2-one
+    power=one.copy();chi=z.copy()
+    for k in range(1,10):
+        power=R.mul(power,v);chi+=.5*(-1)**(k+1)*power/k
+    q=z-r2/2;f=one+q
+    X=S.pack(chi,[-R.mul(y,f),R.mul(one+x,f),one])
+    rec=dict(file='exact_vacuum_control',**metrics(Q,X),
+             residual=float(np.linalg.norm(Q.residual(X/Q.cs))))
+    result.append(rec);print('exact_vacuum_control',rec,flush=True)
     Path('swarm/X7/runs/vacuum_audit.json').write_text(json.dumps(result,indent=2))
     print('DONE',len(result),'seconds',time.time()-t0,flush=True)
 

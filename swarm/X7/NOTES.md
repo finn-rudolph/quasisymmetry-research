@@ -71,3 +71,20 @@ This does not by itself set D=0; derive the remaining geometry carefully.
 2. Test low-complexity solutions of the weak translational flatness equation.
 3. Document jet-placement bounds and the retrospective comparison clearly.
 4. Do not begin task 4's large search unless the first three tasks are finished.
+
+## Round 3 notable extension
+- New complete TRANSLATIONAL vacuum classification in vacuum_translation.md:
+  log W is either affine in harmonic coordinates (cylindrical log potential),
+  or L0+Re(eta exp(-k(chi+iH))). The latter has a local analytic Euclidean
+  developing map and is a new vacuum S_b family beyond the cylindrical one.
+- All normalized witnesses are classified, with one arbitrary function, both
+  for nonzero and zero uniform guide field. Explicit V1 member has G!=0,
+  strain!=0, C=1 but invariant rank one. Preparing its symbolic check.
+- theorem.md Lemma 6 proves three-dimensional normalized MHS family in
+  pi_6(Z_10) and a 16-dimensional extendible vacuum subfamily at raw stage9.
+- Lemma 7 reduces transverse strong force-free S_b to constant lambda;
+  variable-lambda regions force the witness Killing. Constant nonzero
+  Beltrami and rotation/screw vacuum classification still open.
+- weak_flatness.py: exact bounded ansatz D=1, f affine, Q quadratic gives
+  Q'=0 over Q(a,C), hence no regular solution in this generic-parameter
+  ansatz. This is not a proof for arbitrary analytic weak branches.

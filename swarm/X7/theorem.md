@@ -222,3 +222,98 @@ Lemmas 1-3 do not classify every pressure-shifting rotation/screw MHS
 germ, every weak-QS translational germ with constant D!=0, or every
 rank-one vacuum/force-free field. In particular they do not give the
 dimension of the whole S_b locus in the finite jet varieties.
+
+## Lemma 6. Exact placement bounds in the finite jet spaces
+
+(a) At X5's negative-v seed the normalized strong-translation family
+is a smooth three-dimensional submanifold of pi_6(Z_10), and extends
+to every chart stage. This is a statement about this family, not about
+the dimension of the entire magnetically symmetric set.
+
+Proof. Use X5's analytic chart with parameters (v,t,k), t=alpha r0,
+A=(1+v^2)^(-1/2),
+
+    h=[2 A^5 t(1+v^2+t k v)(1+v^2)]^(1/4),
+    alpha=t/h, r0=h.
+
+Here b0=e_s0=1. Three scalar low-jet quantities are
+
+    beta_b/beta=(1+v^2)/(2v^2),
+    C/beta=k/(2 A v),
+    beta=2 A^3 alpha v.
+
+The first determines v locally on either sign branch; the second then
+determines k. At fixed v,k,
+
+    partial_t log|alpha|
+      =[3(1+v^2)+2t k v]/[4t(1+v^2+t k v)].
+
+At (v,t,k)=(-3/4,1,1) this is nonzero, as are the derivatives in the
+first two steps. Thus the parameter map has a locally invertible
+three-component low-jet projection. X5's implicit-function construction
+is analytic and satisfies the equations at all orders. Its image is
+therefore a local embedded three-manifold in every sufficiently high
+jet space, in particular pi_6(Z_10). QED.
+
+(b) In the ungauged vacuum witness system (chi constant omitted,
+u.B=1), the cylindrical family of Lemma 3 gives a local embedded
+(L+7)-dimensional family of stage-L jets for L>=3. In particular there
+is a 16-dimensional all-orders-extendible subfamily in stage 9.
+
+Proof. At a marked spatial point the magnetic family has three
+parameters (a,d,c), plus four parameters for the oriented cylinder axis
+(direction and perpendicular displacement). Discrete sign choices do
+not affect dimension. These seven parameters are locally identifiable
+from B through its second derivatives. Indeed
+
+    b=(a^2+d^2)/r^2+c^2
+
+has Hessian eigenvalues 6(a^2+d^2)/r^4, -2(a^2+d^2)/r^4, 0 in the
+radial, azimuthal and axial directions. The eigenvectors identify the
+axis and radial direction; |grad b| divided by the magnitude of the
+azimuthal Hessian eigenvalue gives r. The axis position follows, and
+the components of B then give a,d,c (up to discrete orientation).
+These quantities are available from a chi 3-jet. This argument uses
+the b-Hessian reconstructed using the known B 2-jet, not an independent
+extra coefficient in the vacuum system.
+
+For each fixed B choose the particular witness constants
+(f0,g0)=(d,c)/(d^2+c^2), absorbing the remaining constant freedom in
+F. Since dv!=0, the Taylor coefficients of F through order L-1 are
+L independent witness parameters in the u (L-1)-jet. Changing them
+does not change B. Thus the combined map is an immersion of dimension
+7+L and is locally injective. Every such finite jet is realized by a
+polynomial F, so each extends to an exact local solution. QED.
+
+No subtraction of M16's generic 'junk and gauge' dimensions is made:
+the rank-one stratum can have different stabilizers and symbol ranks.
+In particular this is a lower bound in the raw stage-9 variety, not a
+dimension assertion in its generic 23-dimensional quotient.
+
+## Lemma 7. Reduction of the strong force-free case
+
+Suppose J=lambda B, B cross u=grad psi!=0, [u,B]=0, div u=0,
+S_u B=0 and C=u.B!=0. If a magnetic Killing symmetry K is independent
+of u, then lambda is locally constant wherever d lambda!=0 would
+otherwise hold; more precisely the open set d lambda!=0 cannot contain
+such transverse symmetry. Thus a nonvacuum transverse branch must lie
+in a constant-lambda Beltrami stratum. It also obeys db wedge dG=0.
+
+Proof. Strong QS gives 0=L_u B-flat=(J cross u)-flat+dC,
+so dC=-lambda dpsi and d lambda wedge dpsi=0. Where d lambda!=0,
+lambda=lambda(psi) with nonzero derivative. K preserves J and B,
+hence K(lambda)=0, hence K(psi)=0. Both u and K also preserve b;
+dpsi,db are independent because Bpsi=0 and Bb!=0. Thus u=fK, and
+Lemma 2 forces f constant, contradicting transversality. The last
+assertion is Lemma 2. QED.
+
+For any K, the magnetic force-free reduction of Lemma 4 is
+
+    I=I(H), lambda=I'(H),
+    -L div(grad H/L)+tau I/L=I I'.
+
+This follows from K cross J=grad I=lambda grad H. For constant
+lambda it is linear: I=lambda H+i0. It remains necessary to solve
+the witness equations; force-free balance alone does not give a
+non-Killing witness. Vacuum is the lambda=0 case and is nonempty by
+Lemma 3. A full classification at constant nonzero lambda is OPEN here.

@@ -1,0 +1,9 @@
+flatness degree 6 equations 28
+Groebner basis over Q(a,C): 6
+-(C**2 - C*f0**2 + 2*C*q0 + a**2 + q0**2)/C
+f0*(C + q0)
+f1
+(C + q0)*(C**2 + 2*C*q0 + a**2 + q0**2)
+q1
+q2
+solutions [(0, 0, -C - I*a, 0, 0), (0, 0, -C + I*a, 0, 0), (-a*sqrt(1/C), 0, -C, 0, 0), (a*sqrt(1/C), 0, -C, 0, 0)]

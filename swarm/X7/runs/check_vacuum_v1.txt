@@ -1,0 +1,9 @@
+flat True
+divB True
+divu True
+bracket True
+dot True
+strong True
+closed_Bflat True
+G True
+V1 exact vacuum/strong-QS identities passed; witness strain nonzero.
