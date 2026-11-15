@@ -104,3 +104,111 @@ the extra global lifting compatibility.
 The complete Fourier equations and their single-valuedness limitations
 are in `pressure_modes.md`. Nonzero angular modes and local-to-global
 continuation of arbitrary V(B) germs remain outside Theorem 1.
+
+## 3. A complete invariant-mode exclusion for one toroidal Solov'ev family
+
+Evidence: **LEMMA, exact polynomial certificates over Q[c] and Q[c]/f**.
+The certificates are necessary Taylor conditions used to exclude actual
+fields; no finite jet is promoted to a field.
+
+Consider, for every real c>0,
+
+    psi=(R^2-1)^2+c R^2 z^2, I=1,
+    B=(2c Rz)e_R+R^(-1)e_phi
+                -[4(R^2-1)+2c z^2]e_z,
+    p=-(8+2c)psi+constant.                         (3)
+
+These are exact MHS fields because
+`Delta_*psi=(8+2c)R^2`, so Grad-Shafranov holds with I'=0 and
+P'=-(8+2c). Their circle R=1,z=0 is a nonzero magnetic axis; its
+meridional Hessian is diag(8,2c). For 0<s<1 the levels psi=s are
+compact nested tori. To see this directly, put u=R^2: the level is
+
+    (u-1)^2+c u z^2=s,
+    1-sqrt(s)<=u<=1+sqrt(s),
+
+and consists of the two graphs
+`z=+/-sqrt([s-(u-1)^2]/(c u))`, joining smoothly at their two endpoints.
+The levels have no critical point because psi_z=0 requires z=0 and
+then psi_R=4R(R^2-1) vanishes only at psi=0. Their sublevels for s<1
+give smooth bounded solid tori around the axis.
+
+**Theorem 2.** Every real analytic rotation-invariant member of V(B)
+for (3) that is defined on a connected neighborhood including the magnetic
+axis is a constant linear combination of `partial_phi` and `partial_z`.
+The conclusion holds for every c>0, and also for formal meridional
+germs at the axis. It is invariant under constant nonzero magnetic-field
+scaling and Euclidean transport.
+
+**Proof.** Subtract the two axial Killing values as in Theorem 1. A
+nonzero remaining mode must have partial_R Z(1,0)!=0. Divide by that
+constant to normalize partial_R Z(1,0)=1. Such a mode would supply a
+solution of the finite linear system now specified completely.
+
+Use x=R-1,y=z, R=1+x and the psi in (3). Let A,eta,Z be unrestricted
+polynomials through total degree seven, with monomials ordered by
+total degree 0,...,7 and, within each degree, by increasing power of x.
+Concatenate the coefficients of A,eta,Z in that order into a vector
+w of length108. In order, take every coefficient through total degree
+six of each of the four left sides in (1), with I=1, ordered in the
+same monomial order. Append
+
+    A(0)=0, eta(0)=0, Z(0)=0, Z_x(0)=1.
+
+This gives the fully specified polynomial system
+
+    M(c) w=b, M in Mat_(116,108)(Q[c]),
+
+where b is zero except for its last entry1. Every actual normalized
+mode supplies a solution; the fact that a few highest polynomial
+coefficients are not fully constrained is harmless for necessity.
+
+Define
+
+    f(c)=7040c^3-35248c^2+32229c-9472.
+
+The first saved certificate, `runs/invariant_axis_degree7_certificate.json`,
+is a polynomial vector l(c) of length116. Direct multiplication proves
+
+    l(c)^T M(c)=0,
+    l(c)^T b=32 c^2 f(c).                          (4)
+
+Thus a normalized mode with c!=0 would require f(c)=0. This condition
+alone is only necessary and does not produce an exceptional field.
+
+The second certificate, `runs/invariant_axis_cubic_certificate.json`,
+is a vector m(c) of rational polynomials of degree at most two, and
+direct polynomial division proves
+
+    m(c)^T M(c)=0 mod f(c),
+    m(c)^T b=1 mod f(c).                           (5)
+
+At ANY complex or real zero c of f, (5) would give 0=1 for a solution
+of M(c)w=b. This rules out every remaining parameter. No division by
+a polynomial that could vanish at such a c is used in (5). The cubic
+is irreducible over Q; exact elimination over its number field gave
+rank M=99 and augmented rank100, but the polynomial-remainder identity
+(5) is the sufficient certificate and does not require trusting a rank
+estimate. Equations (4)-(5) exclude all c!=0. Theorem 1 supplies the
+necessary normalization for every c>0, completing the proof. QED.
+
+`invariant_axis.py` assembles the matrix directly from (1), generates
+both certificates using exact rational polynomial arithmetic, and has
+an independent replay path that only multiplies polynomials and divides
+by f. Reproduction from the repository root:
+
+    swarm/sw run X25 swarm/X25/invariant_axis.py --degree 7 --verify swarm/X25/runs/invariant_axis_degree7_certificate.json
+    swarm/sw run X25 swarm/X25/invariant_axis.py --degree 7 --verify swarm/X25/runs/invariant_axis_cubic_certificate.json
+
+To regenerate, use --degree 7 alone for (4), or --degree 7 --exception
+for (5), with SW_TIMEOUT=300 and output redirected inside X25/runs.
+The original generic-expression nullspace implementation was stopped
+without a conclusion; exact polynomial DomainMatrix elimination
+completed both computations. The saved certificates are below2MB.
+
+This theorem excludes the invariant strain sector for the whole stated
+family, including the potential cubic roots left by the first test.
+It does not classify arbitrary local germs away from the axis, and
+does not exclude nonzero angular modes for every c. The separate full
+X18 Jacobian certificate in this lane concerns c=2 at an off-axis U
+point and supplies a stronger local conclusion there.

@@ -146,3 +146,36 @@ MHS mode extending analytically across such an axis can occur only at
 |n|>=2, each sector of dimension at most2. Existence of those sectors,
 convergence of arbitrary formal modes there, a bound on their frequencies,
 and extension of off-axis local germs to the magnetic axis are unresolved.
+
+## Theorem F: the entire positive Solovev shape family, invariant sector
+
+For every c>0 in
+
+    psi=(R^2-1)^2+cR^2z^2, I=1, P'=-(8+2c),
+
+every rotation-invariant analytic or formal V(B) mode at the circular
+magnetic axis is a constant combination of partial_phi and partial_z.
+This excludes all meridional mode shapes in that sector, rather than
+only X23's separated-component ansatz. Modes on a connected torus
+neighborhood that extend analytically to the axis obey the same result.
+
+Proof: Theorem E reduces a potential extra invariant mode to one
+normalized axis shear. A finite degree7 polynomial Taylor system supplies
+an explicit left-null identity forcing
+
+    32c^2 f(c)=0,
+    f(c)=7040c^3-35248c^2+32229c-9472.
+
+A second explicit polynomial identity modulo f has left-null product0
+and inhomogeneous product1, excluding EVERY root of f. Together these
+exclude the normalized shear for all c>0. The certificates are exact
+polynomial/rational identities over Q and Q[c]/(f), not numerical ranks
+or an inference of existence from surviving finite coefficients.
+
+Complete proof: `toroidal_analysis.md` Section3. Reproducers and saved
+left-null certificates: `invariant_axis.py`,
+`runs/invariant_axis_degree7_certificate.json`,
+`runs/invariant_axis_cubic_certificate.json`.
+This is an invariant-sector theorem. The existence of off-axis local
+modes without regular axis extension, and other angular sectors for
+arbitrary c, does not follow from this finite obstruction calculation.

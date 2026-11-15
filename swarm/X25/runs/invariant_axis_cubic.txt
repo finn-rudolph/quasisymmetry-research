@@ -1,0 +1,3 @@
+degree 7 shape (116, 108) c c
+exact algebraic field QQ<CRootOf(7040*c**3 - 35248*c**2 + 32229*c - 9472, 0)> rank 99 augmented_rank 100
+verified exact polynomial-remainder contradiction; certificate /home/d92/Code/mhd/swarm/X25/runs/invariant_axis_cubic_certificate.json
