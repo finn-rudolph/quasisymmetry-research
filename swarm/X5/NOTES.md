@@ -1,7 +1,8 @@
 # X5 notes
 
-STATUS: active; pivotal X4 exact chart seed received. Stopping b1 after current iteration, then
-independently constructing its stage-11/12 sfix jets. Scale audit remains queued.
+STATUS: active; X4 seed independently reproduced at stage 11, regular Z10 base and stage-11
+differential rank 3. Stage-12 70-digit check running. This supplies a chart zero, NOT a
+magnetically non-symmetric/toroidal solution. Scale audit remains queued.
 
 Scope: class-(b) QS-MHS in M2's s-gauge chart, stage 10 imposed and stage-11 residual minimised; e_s(0)=1,
 C0 and |u0| free unless stated. Only this directory is writable; Python runs via `swarm/sw run X5`.
@@ -66,3 +67,19 @@ b0=1 and e_s=1. v(b)=-sqrt(b/A²-1); r=r_base(p,b)-A alpha s; phi=v/(alpha r)-v0
 u0 dot (X-X0)=0 at s=0, then rotate u0 to z and X_b into yz. This gives residual gauge
 X_z(p,b,0)=0 directly. Taylor operations will be independent NumPy/mpmath series.
 `runs/b1.stop` requests graceful stop; do not start another heavy job until it has exited.
+
+R5 (19:38): `chart_seed.py --N 11` independently constructs the exact X4 germ in our sfix gauge.
+Full residual 1.92e-15 (NumPy series), 1.97e-15 (original JAX chart); their difference 5.99e-16.
+Stage-11 projected objective 1.03e-17. All stage-10 ranks remain regular: M10=572 with 9.43-decade
+gap; condition rank46, smallest 1.17e-7. Fiber rank233, gap8.62. But stage-11 differential on
+the eight-dimensional base has singular values 5.28e-5,1.81e-5,2.47e-6, then 9.03e-14 and below:
+rank3, kernel5 (numerical). Thus there is a coincidence locus, not loss of Z10 regularity.
+Data: `runs/seed_float11.txt`, `runs/seed_s-1_N11_d0_coefficients.txt` (and .npy).
+The all-orders formula, not a numerical Newton convergence, supplies the exact existence argument.
+
+b1 run stopped cleanly after 8 steps in 419.5s: raw 3.9286e-5 -> 2.0028e-5,
+constraints 2.3e-12. Its endpoint/trace remain `runs/b1.npy`, `runs/b1.jsonl`, `runs/b1.txt`.
+Running: `SW_TIMEOUT=1800 swarm/sw run X5 swarm/X5/chart_seed.py --N 12 --dps 70`
+to `runs/seed_mp12.txt`. Next: stage12 tangent count, positive-v variant, exact proof note,
+and final scale/Hessian validation at this new zero. The earlier raw-valley search is superseded
+for the binary question "is the chart consistent at stage 11?"; genuinely non-symmetric B remains open.
