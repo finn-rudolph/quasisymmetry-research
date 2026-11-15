@@ -1022,3 +1022,31 @@ two selected 553-minors mod 40009 is (d^2 + 1)^2 (factors (x + 13403)^2 (x + 266
   the poloidal field cannot circulate on a closed poloidal curve), and the only Euclidean symmetry compatible with a
   bounded solid torus is a rotation. So for compact tori the near-symmetry question that matters is axisymmetric
   equilibria WITH pressure / current; the vacuum exceptions bear only on the local germ question.
+
+## X25 (Codex, gpt-6-astra ultra; exceptional axisymmetric equilibria with nested tori), ended 15 Nov
+
+Rerun here: `solovev_certificate.py` (scratch copy) at c = 2, (R, z) = (1, 1/2), primes 40009 and NEW 32003: rank 673,
+nullity 58 (= X18's tail dimension), seed residual 0, G = 20. Checked symbolically for all c: psi = (R^2-1)^2 + c R^2 z^2,
+B = (2cRz, 1/R, -4(R^2-1) - 2cz^2) in (e_R, e_phi, e_z), p = -(8+2c) psi satisfy div B = 0 and (curl B) x B = grad p
+(a Solov'ev equilibrium; compact nested tori 0 < psi < 1 around the circular axis R = 1, z = 0).
+
+- **Global corollary (one X18-regular point of an analytic symmetric equilibrium gives a jet neighbourhood in which
+  every analytic one-system solution has one affine Euclidean symmetry on its whole connected domain; a compact regular
+  pressure surface makes it a rotation): ACCEPTED** (written proof read; it combines X18 with analytic continuation;
+  the brief's sketch was corrected: compactness is needed to exclude screws, and "exceptional everywhere <=> actual
+  non-Killing mode" is only proved in one direction).
+- **Solov'ev c = 2: X18 rigidity neighbourhood at (1, 1/2) (exact rank over Q): ACCEPTED.** Hence: every analytic
+  class-(b) quasisymmetric equilibrium (dp, C != 0) whose stage-9 jet at that point is close enough to this tokamak
+  equilibrium's, and which has a compact regular pressure surface, is axisymmetric. For this seed V(B) = Killing for
+  every local analytic or formal germ at every R > 0 centre (pressure propagation): accepted in outline.
+- **All c > 0: every globally single-valued analytic element of V(B) on a rotational neighbourhood containing the
+  whole magnetic axis is Killing (all angular frequencies; for |n| >= 2 via resultants forcing H18(-n^2) = 0, whose
+  residues mod 7 [2,6,4,4,4,4,6] never vanish; n = +-1 Killing; invariant sector by a polynomial certificate):
+  ACCEPTED in outline** (exact identities replayed by the lane's own audits; not rerun here). Consequence: formal
+  parameter families of QS solutions through any member, on a fixed solid torus with single-valued analytic
+  coefficients, stay axisymmetric.
+- General axis facts (at a circular poloidal null with I0 != 0, a non-zero integer mode is determined by its axis
+  value, dim <= 2; n = +-1 are Killing; elliptic axis with psi_Rz != 0: invariant modes are axial Killing fields):
+  accepted in outline. An open dense part of the family psi = a(R^2 - R0^2)^2 + c R^2 z^2 has a regular centre.
+- Open: arbitrary axisymmetric equilibria with nested tori; local non-periodic germs for every Solov'ev member; a
+  uniform finite-jet theorem for all c.

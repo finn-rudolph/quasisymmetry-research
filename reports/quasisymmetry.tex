@@ -65,8 +65,9 @@ The problem is open in the literature (checked up to November 2026). What was fo
       solutions as a theorem, for vacuum fields and for equilibria with pressure: a quasisymmetric equilibrium whose
       Taylor coefficients at a point are close to those of a regular axisymmetric or helical one is symmetric. It
       also found exceptional symmetric fields, with and without pressure, that have non-symmetric first-order
-      deformations to all orders; where the nonlinear question has been decided they are still rigid, and two
-      directions at one axisymmetric vacuum exception and the pressure exceptions are open.
+      deformations to all orders; where the nonlinear question has been decided they are still rigid. For the
+      Solov'ev tokamak equilibria (compact nested tori) it proved that no quasisymmetric equilibrium lies next to them
+      in this sense.
 \end{itemize}
 
 \section{Reformulations used}\label{sec:reform}
@@ -1104,7 +1105,7 @@ Four lanes attacked one question from different sides: does a vacuum class-(b) g
 Killing exist at a point of $U=\{G\ne0,\ dF\wedge dG\ne0\}$, $F=|\B|^2$, $G=\B\cdot\nabla F$? Two Claude lanes (M20,
 M21, model Fable) work on structural routes and are still running; Codex lanes (model \texttt{gpt-6-astra}, reasoning
 effort ultra) took the near-symmetric regime and invariant solutions, and their follow-ups carried the method over to
-equilibria with pressure. The ended lanes covered here are X15--X23; M20 and M21 are paused (usage window), X24 and X25 are running. Verdicts and reruns are in
+equilibria with pressure. The ended lanes covered here are X15--X25; M20 and M21 are paused (usage window), X24 and X26 are running. Verdicts and reruns are in
 \path{swarm/ORCH/referee_round3.md}; shared background in \path{swarm/ORCH/vacuum_U_background.md}. Finite jets are
 not fields, and no torus is claimed anywhere below.
 
@@ -1151,6 +1152,17 @@ continues to non-zero pressure as a one-parameter family. At both, every non-zer
 obstructed at second order (exact over $\mathbb Q$). X22 proved complete local rigidity at the Gaussian pressure seed
 ($Z_{11}=N_{11}$, any contact order; exact ranks $1173/1195/1196/1197$); at the hyperboloidal axisymmetric seed
 higher-contact branches remain open.
+\item[A tokamak family: Solov'ev equilibria (X25).]
+$\psi=(R^2-1)^2+cR^2z^2$, $\B=(2cRz,\ 1/R,\ -4(R^2-1)-2cz^2)$ in $(e_R,e_\varphi,e_z)$, $p=-(8+2c)\psi$ (checked
+symbolically) is an exact axisymmetric equilibrium with compact nested flux tori $0<\psi<1$ around a circular magnetic
+axis, for every $c>0$. (i) For $c=2$ the X18 criterion holds exactly at $(R,z)=(1,\tfrac12)$, and with analyticity
+this globalises: every analytic class-(b) quasisymmetric equilibrium whose 9-jet at that point is close enough to the
+Solov'ev one, and which has a compact regular pressure surface, is axisymmetric. (ii) For every $c>0$, every globally
+single-valued analytic element of $V(\B)$ on a neighbourhood of the whole magnetic axis is a Killing field (all
+angular frequencies; for $|n|\ge2$ a resultant forces a polynomial $H_{18}(-n^2)$ to vanish, which never happens for
+integer $n$ since its residues mod 7 are all non-zero), so formal families of quasisymmetric solutions through any
+member stay axisymmetric. In words: no exact quasisymmetric equilibrium bifurcates from, or sits (in this jet sense)
+next to, these tokamak equilibria. Arbitrary axisymmetric equilibria with nested tori are not yet covered.
 \item[How large is the exceptional set? (X23).]
 A rank certificate at one centre propagates to the whole germ (an analytic adjugate identity), so whole classes can be
 decided. Every separable axisymmetric vacuum profile $\chi=C\varphi+a(z^2-R^2/2)+bz+d\log R$ ($aC\ne0$) and eight
@@ -1190,7 +1202,8 @@ on $U$ has three non-symmetric first-order deformations to all orders.
 \begin{itemize}[itemsep=2pt]
 \item The exceptional symmetric data: higher-contact branches at the hyperboloidal pressure exception; a
       classification of exceptional symmetric profiles (non-separable axisymmetric, general pressure data), above
-      all: are there exceptional axisymmetric equilibria with nested flux tori (X25, running)? An independent
+      all: are there exceptional axisymmetric equilibria with nested flux tori? Settled for the Solov'ev family
+      (X25); general profiles near an elliptic magnetic axis are the next target (X26, running). An independent
       audit (X21) re-derived the round-4 proofs above, found no error, and reproduced every key rank at new primes
       with its own code; its wording corrections are applied here.
 \item Vacuum stage 10 and MHS stage 11 on $U$ away from symmetry (M20: intrinsic frame $(F,G,\chi)$ and formal
