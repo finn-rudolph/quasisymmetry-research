@@ -447,3 +447,17 @@ with --C-min 0, keeping kfloor .0003, absolute sigma_min .05, all other guards.
 C0=0 at one point does not mean C(p) identicallyzero or zero parallel current;
 track C',D0 and pressure_curvature as well as rank gaps. This is an explicit
 guard sensitivity, not a change to the equations or normalized objective.
+
+2026-11-15 00:37 ET: unit_D_new3 completed (no active job). Releasing the
+extra C floor gave 17 accepted steps to f=8.4795039613e-9, c=6.39e-13,
+E=.171431, G=.443632, K4=.000819688, absolute sigma_min=.150003,
+C/u=.0162799, C'/u=-.0871788, D/u=-.0406239, es/u4=.150159,
+pressure_curvature=.412176, growth=5.710/7.343. It stopped at the trust
+radius floor with fiber gap=4.05165 decades (guard=4), while s46/s1=4.10e-10
+remains above its 1e-11 guard. Gradient/value=19.46, not stationary.
+The final Hessian is numerically indefinite; tiny eigenvalues are not certified.
+This is a numerical conditioning stall, not a physical-boundary theorem.
+Next audit M19 Cartesian ranks and attempt its 36-row Phi compatibility
+objective as a conditioned alternative. Old x5/M2/C continuations remain
+unresolved interior paths; this pivot is chosen because they only make slow
+descent and a structurally smaller fiber may address the observed bottleneck.
