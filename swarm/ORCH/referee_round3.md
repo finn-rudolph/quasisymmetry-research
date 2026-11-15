@@ -1094,3 +1094,28 @@ H6 = R^6 - 12R^4 z^2 + 8R^2 z^4 - 3R^2 + 2, one has Delta* H6 = 0 and Delta* psi
   symmetry of psi and fixes all higher radial Cauchy data): accepted in outline.
 - Open: whether the exceptional-everywhere set (inside E113 = 0) contains any equilibrium with nested compact tori;
   the converse "rank failure everywhere => actual non-Killing mode"; non-invariant / non-periodic local modes.
+
+## X27 (Codex, gpt-6-astra ultra; stellarator-symmetric fields: symmetry-line jets), ended 15 Nov
+
+Rerun here: msolve (4 threads) on the saved slice model `runs/inv_loc_p32003_L11_msolve_p32003_slice0.ms` (8 variables,
+33 equations + W localisation, second jet (a,h,k,r,t) = (1,1,1,1,1)): leading ideal [1]; `lowjet_certificate.py`
+(scratch copy): radii 1e-40 and 1e-12 certified (386-minor interval-separated from zero; structural rank bound 385 of
+the 396 high columns), LOW-JET CERTIFICATE PASSED.
+
+- Invariant vacuum normal form, symbol / transfer / genuine-condition counts, and the rational smooth 20-dim chart of
+  the generic invariant Z_6: accepted in outline (exact checks by the lane).
+- **No invariant stage-11 completion over a radius-1e-12 box of LOW 6-jets around M18's certified point, all levels
+  7-11 free: ACCEPTED as a computer-assisted CLAIM.** Excludes a neighbourhood of M18's point, not its branch.
+- **Fixed second-jet slice: no W != 0 invariant stage-11 point over the algebraic closures of F_32003 and F_32009:
+  CLAIM (exact mod p, reproduced at 32003).** Not a Q / R statement, one slice only.
+- **Degenerate geometry (Lemma A): on a closed regular QS axis with a smooth non-vanishing witness, F cannot be
+  constant along a symmetry line crossing it: ACCEPTED in outline.** dG = 0 on the line is excluded only under an
+  extra hypothesis (invertible transverse Hessian of the flux function); zero strain along the line does not propagate
+  by analyticity alone (the lane gives a degenerate witness example). So M18's conditional consequence reduces to: a
+  stellarator-symmetric vacuum QS field would need zero strain (or, without the extra hypothesis, dG = 0) along every
+  symmetry line. Not a contradiction yet.
+- Pressure: invariant first-transfer ranks (including a total-pressure-critical stratum beta = 0 where a rank-two,
+  non-zero-strain invariant Z_6 jet exists, exact over Q): accepted in outline. Stage 12 not reached.
+- Status: undecided. The general invariant elimination blew up after stage 7 (726871 terms); the fixed-slice stage-11
+  model is small (8 variables, ~90 s in msolve), so a sweep / parametric elimination over the five second-jet
+  parameters is feasible here (lane X29).
