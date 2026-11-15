@@ -26,3 +26,26 @@ Next: derive the invariant normal form and choose an elimination chart
 without silently discarding components; exact computations at several
 primes followed by Q where feasible. Investigate recentering along the
 fixed line as a necessary prolongation constraint. Record limitations.
+
+Round 1 results (proof audit ongoing):
+- Vacuum invariant normal form B0=e_z,u0=(0,a,1), H12=h,H13=k,
+  U12=r,U21=t,U13=ah+k,U31=-ah-k. Only strain S12=(r+t)/2.
+  gradF=2k e_x, gradG=(0,g,-ag), W=2kg. Generic guards a*k*(r+t)*g.
+  Helper deriving all-level invariant symbol/transfer proof; h=0 is an
+  additional second-generation pivot locus, not yet excluded.
+- `lowjet_certificate.py` completed: arbitrary levels7..11 over the low6
+  projection of M18's certified center give 396 high columns, universal
+  proposed rank bound385, and a nonzero386 augmented minor throughout
+  radius1e-12. Arb100d determinant ~1.8557e266. This is a LOCAL exclusion,
+  not all components, and is conditional on the top-two-tail proof until
+  audited. Output runs/lowjet_certificate.{txt,json}.
+- Geometry helper proves nonzero curvature everywhere on a regular closed
+  QS axis via a homogeneous ODE for gradF; this would exclude F-constant
+  and dG-zero line branches, leaving zero strain if global jet exclusion
+  were known. Proof being written; no global exclusion yet.
+- Pressure helper finds total-pressure-gradient degeneracy beta=0 not
+  removed by rank-two guard on the line; generic M19 counts do not cover it.
+
+Running: constant-pivot invariant exporter to stage11 over F_32003 with
+fixed rational2jet (a,h,k,r,t)=(1,1,1,1,1), rankW chart. Process output
+`runs/inv_p32003.txt`; timeout600s,4GB. Must poll/finish before stopping.

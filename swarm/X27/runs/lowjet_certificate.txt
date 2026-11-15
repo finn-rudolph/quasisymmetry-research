@@ -1,0 +1,6 @@
+{"high_columns": 396, "rows": 491, "rank_bound": 385, "observed_rank": 385, "augmented_minor_size": 386, "minimum_scaled_singular_value": 6.440251253523762e-10}
+{"radius": "1e-40", "determinant": "[1.85570420018075365477360152010e+266 +/- 1.92e+236]", "excludes_extension": true}
+{"radius": "1e-25", "determinant": "[1.85570420018075e+266 +/- 5.04e+251]", "excludes_extension": true}
+{"radius": "1e-15", "determinant": "[1.8557e+266 +/- 1.81e+261]", "excludes_extension": true}
+{"radius": "1e-12", "determinant": "[1.9e+266 +/- 5.82e+264]", "excludes_extension": true}
+LOW-JET CERTIFICATE PASSED

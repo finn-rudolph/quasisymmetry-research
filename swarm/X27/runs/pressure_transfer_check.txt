@@ -1,0 +1,3 @@
+n=5: all 7 invariant symbol columns agree exactly; outputs odd
+n=6: all 8 invariant symbol columns agree exactly; outputs odd
+PASS: invariant low-jet strain and full first transfer, exact over Q in six free low-jet parameters

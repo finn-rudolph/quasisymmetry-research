@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/home/d92/Code/mhd/swarm/X27/inv_model.py", line 127, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/d92/Code/mhd/swarm/X27/inv_model.py", line 114, in main
+    M=InvariantModel(args.stage,args.pars.split(','),args.free2,args.prime,args.rankchart)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/swarm/X27/inv_model.py", line 59, in __init__
+    self.X[j]=v if hasattr(v,'compose') else C.constant(v)
+                                             ^^^^^^^^^^^^^
+  File "flint/types/nmod_mpoly.pyx", line 181, in flint.types.nmod_mpoly.nmod_mpoly_ctx.constant
+OverflowError: can't convert negative value to ulong
