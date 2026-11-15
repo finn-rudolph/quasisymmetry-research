@@ -88,6 +88,11 @@ Two extra tangent directions need a nonlinear extension test; a tangent
 surviving two stages is not an actual branch of solutions. See `seed_tangent.py`
 and `runs/seed_tangent.txt`.
 
+The positive-v variant v0=+3/4, h=(296/125)^(1/4) also passes stage12 at70 digits
+(full norm2.278e-70). It has beta0>0, C0/|u0|=16/45 and e_s(0)/|u0|⁴=1480/6561.
+Thus the construction is not confined to the negative-beta branch used for the
+tangent audit. Its coefficients are `runs/seed_s1_N12_d70_coefficients.txt`.
+
 ## Why this is not the requested toroidal field
 
 B is invariant under translation in physical z. Pressure is not: p_z=A² alpha

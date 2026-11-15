@@ -1,8 +1,14 @@
 # X5 notes
 
-STATUS: active, finishing: exact regular all-orders chart zero proved from X4's field;
-stage12 checked at70 digits. Stage11/12 tangent comparison and independent scale audit pending.
-This is NOT a magnetically non-symmetric/toroidal solution.
+STATUS: FINISHED. Result in `result.md`; all runs ended and final sync pending.
+Exact: X4's field supplies regular analytic sfix chart zeros at every order, independently
+checked through stage12 at70 digits. It has magnetic translation symmetry and no compact
+pressure surfaces, so NOT FOUND. Exact reduced Hessian implemented/validated (0.18s warm).
+Numerical: raw b1 improvement reverses after physical normalisation; two extra tangent
+directions survive quadratic but fail cubic compatibility, including lift/family freedoms.
+Pinned nonsymmetric approximate jet remains nonzero. See `exact_seed.md`, `cubic_audit.md`.
+Next proof task belongs with X4: exact cubic cone exclusion; genuinely nonsymmetric/toroidal
+existence and M15's original branches remain open. No X5 computation is still running.
 
 Scope: class-(b) QS-MHS in M2's s-gauge chart, stage 10 imposed and stage-11 residual minimised; e_s(0)=1,
 C0 and |u0| free unless stated. Only this directory is writable; Python runs via `swarm/sw run X5`.
@@ -162,3 +168,10 @@ appears at stage11 (1.17e-5 and7.91e-8). Strong FLOAT64 CLAIM, not a theorem.
 Running a rho=.4 repetition (`runs/seed_cubic_r04.txt`) to check scale robustness; then finish.
 This gives a concrete next exact task for X4/referee: cubic epsilon-extension at the two
 quadratic cone roots, with all lift/first-order family freedom included.
+
+R14 final: rho=.4 check passes the same cubic-obstruction interpretation: remainders1.878e-4
+and8.688e-7, all family/high controls<=7.4e-12. No exact exclusion theorem claimed.
+All jobs completed normally, including the raw b1 job stopped through its own checkpoint flag.
+`result.md` records evidence levels, reproduction, failures and open questions. Lane's chart
+consistency question is answered by an attained regular zero, with the magnetic-symmetry
+caveat made explicit; further exact drift work is handed to X4/referee.
