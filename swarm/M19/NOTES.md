@@ -1,6 +1,7 @@
 # M19 NOTES (MHS class (b): genuine integrability conditions in closed form; stage 11 on U)
 
-Status (15 Nov 00:20): Lemma 1 proved (theorem.md) + exact checks; Lemma 2 (stream transfer (w.grad)Lap psi,
+Status (15 Nov 00:45): Lemma 1 + Lemma 2 proved (theorem.md); exact counts at exact Z_6 points (zcount.py) reproduce the
+chart: dim pi_6(Z_10) = 8, stage 11 overdetermined by 11; stellarator-invariant: stage 11 expected dim +1, stage 12 -10.
 w = 2 B0 x grad P(0)/F0, onto P(x,y) on U) proved; rank T_L = L-1 iff strain != 0 (exact samples).
 (theorem.md being written). Counts match the chart (19 at stage 11, 27 at stage 12). Next: transfer structure, chart
 version (Raychaudhuri), stage 11 on U.
@@ -45,3 +46,16 @@ version (Raychaudhuri), stage 11 on U.
   face_B_finer: obj_C 2.3e-7 (k=2.38), svs ...2.6e-2 | 1.1e-6 9.4e-8 | 1e-13
   => the two formulations agree at X11's endpoints (both small where X11's is small); two of the 17 absorbing
   directions become weak at the points nearest X11's magnetic guard (es small): the absorption degenerates there.
+
+## R3 results (exact mod p; zcount.py, inv_counts.py)
+- ccount.py 3 4 6: stage 6 puts exactly 1 condition on the 3-jet ([Phi]_0, affine in level 3) => exact Z_6 points by
+  linear algebra: level-3 look-ahead, then levels 4..6 in one linear solve (zcount.py).
+- zcount.py 12 0 gen: dim Z_6 = 46 (19 + fibre 27); conditions on the 6-jet AT a solution point: 10,18,25,38,57,84
+  (stages 7..12; new 8,7,13,19,27) => dim pi_6(Z_10) = 8 = chart's free family (M9/M15) EXACTLY; stage 11: 19 new
+  conditions => expected dim -11 (chart: overdetermined by 11); stage 12: 27 more. (Random 6-jets: 35 at stage 10; at
+  solution points 38, as measured in float at X11's points: 3 extra conditions from the low equations.)
+- inv_counts.py 6 12 (stellarator I = rot(pi) about x; p, B_y, B_z even, B_x odd; E1_x, E2, E3, Q, Phi odd): genuine
+  0,2,2,6,6,12,12,20,20 (L=4..12), invariant transfer ranks 0,2,2,3,3,4,4,5,5 -- identical to M18's vacuum pattern.
+- zcount.py 12 0 inv: dim Z_6^inv = 31; conditions 6,9,14,19,30,41 => dim pi_6(Z_10)^inv = 12, stage 11 expected dim +1
+  (NOT overdetermined), stage 12 expected -10. At symmetry-line points G = 0 (outside U). MHS analogue of M18's
+  "invariant stage 10 = 12 on 13": for MHS the invariant decision moves to stage 12.
