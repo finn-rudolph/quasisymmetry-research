@@ -1,0 +1,3 @@
+harmonic chi compatibility z powers 0 Laplacian 0
+harmonic chi compatibility z powers 0 Laplacian 0
+PASS: two harmonic-chi leading modes lift when curvature=0 and shear!=0; kernel>=11

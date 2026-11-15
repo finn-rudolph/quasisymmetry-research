@@ -1,0 +1,16 @@
+prime 33554393 trial 0 generic small nullity 5 full nullity 17
+prime 33554393 trial 0 critical small nullity 11 full nullity 23
+prime 33554393 trial 0 sigma small nullity 7 full nullity 19
+prime 33554393 trial 0 accident small nullity 6 full nullity 18
+prime 33554393 trial 0 intersection small nullity 8 full nullity 20
+prime 33554393 trial 1 generic small nullity 5 full nullity 17
+prime 33554393 trial 1 critical small nullity 11 full nullity 23
+prime 33554393 trial 1 sigma small nullity 7 full nullity 19
+prime 33554393 trial 1 accident small nullity 6 full nullity 18
+prime 33554393 trial 1 intersection small nullity 8 full nullity 20
+prime 33554393 trial 2 generic small nullity 5 full nullity 17
+prime 33554393 trial 2 critical small nullity 11 full nullity 23
+prime 33554393 trial 2 sigma small nullity 7 full nullity 19
+prime 33554393 trial 2 accident small nullity 6 full nullity 18
+prime 33554393 trial 2 intersection small nullity 8 full nullity 20
+PASS reduced/full kernel counts at all 15 jets
