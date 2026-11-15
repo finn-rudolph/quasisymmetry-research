@@ -196,7 +196,9 @@ K16 remains unresolved. A separable Newton variant eliminates affine
 columns before minimizing lower-data motion (`separable_search.md`). Its
 28-step run ended with weighted1.63041e-5 but raw1.57388e7, allunitsstrict,
 so it supplies neither a zero nor a resolved floor. A conditional test
-holding the certifiedK15 values ofj1,P1 is in progress. No failed search
-is a universal obstruction.
+holding the certified K15 values of j1,P1 ended after24 steps with raw
+residual2.06201e8. A gradual residual homotopy is now in progress;
+`homotopy_search.md` explains why its auxiliary points are not physical
+zeros. No failed search is a universal obstruction.
 
 `planar_rank_drop.md` gives a proved upper bound634 for the full general K75 Jacobian on EVERY reflection-planar input point. This follows from reflection blocks and19 identically unused high f2/f3/f4 coefficients. Thus the off-stratum witness rank648 cannot persist on that stratum, independently of the remaining nonlinear equations.
