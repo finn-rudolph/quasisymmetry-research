@@ -530,3 +530,17 @@ growth2.06/6.04,s46/s1=1.398e-10. K4 first fell to~.0455, then
 increased while f fell; another finite counterexample to monotone symmetry
 drift, not a counterexample to eventual boundary approach. Numerical fiber
 gaps fluctuate near4; physical guards remain inactive. Continue boundedrun.
+
+01:03 ET: M2_equil completed20 accepted steps, f1.543213351e-8,
+c1.79e-12,E=.0204046,G=.192987,K4=.061456,absoluteKmin=.161509,
+es=.703265,C/u=.611173,growth1.970/6.207,s46/s1=6.986e-11,
+M10/fiber gaps4.470/4.090. Gradient/value16.97, not stationary.
+Continuation unit_M2_equil2 starts from this checkpoint, same scaling/guards,
+420s budget, tr=.05. Test whether rank/conditioning becomes limiting.
+
+01:09 ET: M2_equil2 at19 steps gives1.1464092e-8,E=.017193,G=.18750,
+K4=.05938,C/u=.62596,es=.62638,s46/s1=4.707e-11. Slow descent near
+fiber-gap guard4 persists; weak negative curvature (~-7e-16 versus maximum
+6.6e-12) is not yet validated. After this round, check endpoint with tighter
+stage10 retractions and FD before calling it either a floor or a saddle.
+Then C/x5 continuations. Current sole active job52661; no other jobs.

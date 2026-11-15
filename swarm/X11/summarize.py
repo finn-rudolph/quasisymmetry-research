@@ -29,6 +29,7 @@ for path in sorted(out.glob('*.jsonl')):
     if rec['gradient'] is not None:rec['gradient_over_value']=rec['gradient']/(.5*last['normal_objective']**2)
     rows.append(rec)
     if last.get('normal_objective') != rr[-1].get('normal_objective'):rr.append(last)
+    elif last_path.exists():rr[-1]={**rr[-1],**last}
     traces[path.stem]=rr
 
 chain=lambda prefix:sorted([t for t in traces if t.startswith(prefix)],key=lambda t:(len(t),t))

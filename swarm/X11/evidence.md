@@ -113,3 +113,19 @@ and mutually agreeing nonzero Phi minima. An automatic cutoff without
 equilibration loses a nonzero singular direction. The new differentiable
 physical tensor objective and numerical controls are in phi_chart.py and
 phi_method.md. Its values are not the original chart residual norm.
+
+The Phi-norm descent from D's final chart checkpoint accepts7 steps,
+.01787672148 -> .01334389726, ending at E=.170084,K4=.000819373,
+e_s/u4=.154298 and stage10 error7.40e-13. It is stopped at a requested
+checkpoint near its fiber-gap guard (4.0635 decades), with gradient/value
+41.33 and indefinite Hessian. This is not a stationary minimum or an
+exhaustive failure of that new norm. Column scaling controls agree on the
+original D low-jet value to3.1e-6 relative and improve the M10 gap, while
+the compatibility fiber gap does not improve. Exact numbers and derivative
+limits are retained in phi_method.md and the associated logs.
+
+All searches use b0=1 and the positive e_s sector with a positive floor.
+Reflection covers negative e_s with reversed C,D signs; e_s0=0 is outside
+this numerical search. Generic chart-to-Cartesian rank equivalence is used
+only at C0!=0. Removing a positive C floor in D is not a proof about the
+C0=0 chart stratum. These are explicit coverage limits.

@@ -22,12 +22,14 @@ the chart definitions give `B.u=C` and `B cross u=grad p`, hence
 objective. The implementation computes through degree 9, enough for Phi_7;
 derivatives of X are formed first from the stage-11 chart.
 
-On Z_10 all lower homogeneous parts Phi_0,...,Phi_6 vanish. Consequently
+On Z_10 on the generic regular C0!=0 chart stratum used here, all lower
+homogeneous parts Phi_0,...,Phi_6 vanish. Consequently
 conversion of the leading Phi_7 to Cartesian coordinates only uses the
 inverse first Jacobian. The implementation uses that linear substitution as
 an off-manifold extension. On the constraint manifold it agrees with the
 actual Cartesian coefficient. Multipliers are differentiated with this same
 extension; omitting their curvature would not give the constrained Hessian.
+No assertion of chart-to-Cartesian rank equivalence at C0=0 is made here.
 
 Let c_alpha be the degree-7 coefficients of Phi in q/rho. Associate the
 symmetric tensor T with entries T_(i1...i7)=c_alpha alpha!/7!, where alpha
