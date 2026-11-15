@@ -8,3 +8,10 @@ equation 3 (0, 2, 1, 1) expression length 1220
 equation 3 (2, 0, 0, 0) J*nu/4 + 3*J*nu/(4*y) - K*nu/y + 6*c20**2*nu/y + 2*c20*c2c*nu + 12*c20*c2c*nu/y + 5*c20*nu**3/6 + 15*c20*nu**3/(2*y) - 3*c20*nu**3/y**2 + 6*c20*nu*p/y - 17*c20*nu/6 - 5*c20*nu/(2*y) + 2*c2c**2*nu + 6*c2c**2*nu/y + 9*c2c*nu**3/2 + 11*c2c*nu**3/(2*y) - 3*c2c*nu**3/y**2 + c2c*nu*p + 6*c2c*nu*p/y - 15*c2c*nu/2 - 5*c2c*nu/(2*y) - c2c*p/(2*nu) + c31*nu - 3*c31*nu/y + 3*c33*nu - 3*c33*nu/y + 13*nu**5/12 + 13*nu**5/(12*y) - nu**5/y**2 + 5*nu**3*p/12 + 15*nu**3*p/(4*y) - 3*nu**3*p/(2*y**2) - 73*nu**3/24 - 35*nu**3/(12*y) + 21*nu**3/(8*y**2) + 3*nu*p**2/(2*y) - 3*nu*p/2 - 3*nu*p/(2*y) + 25*nu/12 - 11*nu/(12*y) + 41*p/(24*nu)
 equation 3 (2, 0, 1, 1) expression length 1369
 saved swarm/X30/runs/audit_laurent_mode4_e2_n3 bytes 6918
+order 4 time 14.405797243118286 terms [26, 24, 24] residual 16
+equation 4 (0, 3, 1, 1) expression length 5999
+equation 4 (1, 2, 0, 0) expression length 2426
+equation 4 (1, 2, 1, 1) expression length 5734
+equation 4 (3, 0, 0, 0) expression length 2368
+equation 4 (3, 0, 1, 1) expression length 6016
+saved swarm/X30/runs/audit_laurent_mode4_e2_n4 bytes 53801

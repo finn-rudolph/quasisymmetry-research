@@ -1,0 +1,22 @@
+{
+  "prefix": "cert_exception2",
+  "pair": "012_013",
+  "kind": "valuation",
+  "prime": 32003,
+  "order": 2,
+  "dimension": 222,
+  "nullity": 5,
+  "target": 5,
+  "attained": true,
+  "free_coordinates": [
+    189,
+    190,
+    219,
+    220,
+    221
+  ],
+  "initial": null,
+  "steps": [],
+  "representation": "injective kernel transitions",
+  "seconds": 0.02889728546142578
+}

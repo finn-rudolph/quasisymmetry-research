@@ -1,0 +1,5 @@
+START 012_013 valuation prime 32003 order -1 nullity 0 target 5 seconds 0.02140498161315918
+STEP 0 nullity 3 seconds 0.023914098739624023
+STEP 1 nullity 4 seconds 0.02639150619506836
+STEP 2 nullity 5 seconds 0.02888774871826172
+FINISHED True order 2 nullity 5 seconds 0.029105424880981445

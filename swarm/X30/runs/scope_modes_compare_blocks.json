@@ -1,0 +1,63 @@
+{
+  "verified": true,
+  "reference_mode": 2,
+  "modes": {
+    "3": {
+      "2": {
+        "exact_rational_row_scales": [
+          "1",
+          "1"
+        ],
+        "all_entries_verified": true
+      },
+      "3": {
+        "exact_rational_row_scales": [
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        "all_entries_verified": true
+      },
+      "4": {
+        "exact_rational_row_scales": [
+          "4",
+          "1",
+          "2",
+          "1",
+          "2"
+        ],
+        "all_entries_verified": true
+      }
+    },
+    "4": {
+      "2": {
+        "exact_rational_row_scales": [
+          "1",
+          "1"
+        ],
+        "all_entries_verified": true
+      },
+      "3": {
+        "exact_rational_row_scales": [
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        "all_entries_verified": true
+      },
+      "4": {
+        "exact_rational_row_scales": [
+          "1",
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        "all_entries_verified": true
+      }
+    }
+  },
+  "conclusion": "all scalar-block ranks and exceptional loci equal those for mode2 on every parameter value"
+}
