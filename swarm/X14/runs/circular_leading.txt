@@ -1,0 +1,7 @@
+ORDER 2 terms [9, 13, 14] seconds 0.0
+ORDER 3 terms [58, 60, 110] seconds 0.02
+PHI 2 terms 0 theta_powers []
+PHI 3 terms 12 theta_powers [-3, 1]
+PHI 4 terms 54 theta_powers [-4, -3, 0, 1, 2]
+COMPLETE 0.05
+EXACT LEADING TERM -3*P*(k**2 + 1)/k**2

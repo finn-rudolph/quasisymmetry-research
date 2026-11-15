@@ -1,0 +1,51 @@
+# An explicit exact order-four quotient, and where the decision stops
+
+This reformulates the remaining K30 question; it does not solve it.
+
+For generic reflection-planar S5 at K>=14, set g4(0)=lambda4=0 using
+X1's proved local gauges. Discard only the eight unused high g4
+coefficients and the c5,j5 constants proved irrelevant to Phi6. Let y
+comprise g4 coefficients 1,...,K-8, c4's two sine constants and P3.
+There are n=K-5 entries. All other inputs are lower data x. X1's proved
+joint affinity gives the EXACT finite residual map
+
+    F(x,y)=b(x)+A(x)y.
+
+Choose n rows I for which A_I(x) is invertible. On this open chart,
+
+    y(x)=-A_I(x)^(-1)b_I(x),
+    H(x)=b_notI(x)-A_notI(x) A_I(x)^(-1)b_I(x).
+
+A lower datum x in this chart has an S5 completion if and only if
+H(x)=0. Necessity follows by solving the I rows; sufficiency follows
+by substitution in every row. No row has been dropped by a numerical
+rank tolerance. Cramer's rule expresses each H coordinate as an
+augmented determinant divided by det(A_I). The denominators from the
+tower units and det(A_I) must be saturated in any polynomial elimination.
+The complement det(A_I)=0 requires other charts or separate rank-drop
+analysis; it cannot be excluded by a certificate on this chart.
+
+At K30 there are 124 residual rows and n=25 affine unknowns, leaving
+99 compatibility equations H. Of these, 48 are the original Phi3/Phi4
+rows, which do not involve y, and 51 come from Phi5/Phi6. The equations
+are nonlinear in the remaining axis and order-two/three data. Rank
+114 of the FULL Jacobian at a generic off-solution point is not an
+inconsistency certificate for H=0 and gives no rank statement at its
+zeros. Similarly an inconsistent linear fit at one lower datum is
+not a global exclusion.
+
+`reduced_chart.py` exports one row selection, its complete labels,
+exact finite-field witness determinants, eliminated y values and all
+99 remaining coefficients. It verifies selected rows vanish exactly,
+the affine prediction agrees with an independent full-tower rebuild,
+and all lower Phi3/Phi4 coefficients are unchanged. Both primes use
+the SAME small-integer lower datum and SAME row selection. Nonzero
+modular determinants give a nonzero rational minor at this datum,
+because every denominator is a unit at those primes; this proves the
+chart is nonempty. It says nothing about H having a real zero.
+
+The unresolved step is a real zero of H at K30 with all required units
+nonzero, or a saturated compatibility certificate covering all such
+lower data AND all rank-drop charts. This lane has neither. Arbitrary
+sigma/kappa profiles remain essential: the circular/reciprocal family
+excluded separately is only a restricted subset of these inputs.

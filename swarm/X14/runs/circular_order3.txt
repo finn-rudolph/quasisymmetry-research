@@ -5,3 +5,4 @@ PHI 3 nonzero harmonics [] seconds 1.89
 BUILT 3 seconds 170.04
 CONSTRUCTION CHECKS PASS 3
 PHI 3 nonzero harmonics [] seconds 249.13
+[sw] stopped after 600s (prefix the command with SW_TIMEOUT=<seconds> for a longer limit)
