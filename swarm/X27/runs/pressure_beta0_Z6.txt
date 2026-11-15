@@ -1,0 +1,4 @@
+exact Z3: matrix (10, 16), free 6, grad G=[0, 4, 4]
+exact Z6: matrix (100, 108), free 18, grad G=[0, 4, 4]
+strain= Matrix([[0, -1, 0], [-1, 0, 0], [0, 0, 0]]) grad F= [-2, 0, 0]
+PASS all full rows through stage6, exactly over Q; saved /home/d92/Code/mhd/swarm/X27/runs/pressure_beta0_Z6.json

@@ -49,3 +49,25 @@ Round 1 results (proof audit ongoing):
 Running: constant-pivot invariant exporter to stage11 over F_32003 with
 fixed rational2jet (a,h,k,r,t)=(1,1,1,1,1), rankW chart. Process output
 `runs/inv_p32003.txt`; timeout600s,4GB. Must poll/finish before stopping.
+
+Round 2:
+- Exact invariant vacuum symbol/transfer/count proofs written and
+  independently audited: invariant_algebra.md, invariant_algebra_audit.md.
+  The11-tail structural bound for the low6 interval exclusion is proved;
+  lowjet_audit.md checks the affine cutoff and Z2 sufficiency. Certificate
+  script now explicitly checks first-jet transversality; rerun pending.
+- Geometry proof has an IMPORTANT scope qualification: nonzero curvature
+  (hence F not constant along line) needs no Morse-axis assumption; dG
+  nonzero and exclusion of globally Killing vacuum witnesses require
+  nondegenerate transverse Hessian of the witness flux. Bare nested tori
+  do not automatically supply that. Zero strain on a line remains open.
+- Pressure: exact rational beta=0 stage6 jet with ranktwo and normalized
+  H12=-1, all equations checked; first transfer drops on this stratum.
+  pressure_analysis.md and runs/pressure_beta0_Z6.json. No stage12 result.
+- Fixed rational vacuum2jet exporter completed stage11 over F_32003:
+  stage10 21eq in11active vars degree12; stage11 47eq in12 degree14.
+  All components of this fixed slice preserved; NO general exclusion.
+  Source independently checked against M16 through6 at primes32003/32009.
+- Running bounded Singular/slimgb on localized fixed-slice stage10,
+  timeout120s; output inv_solve_initial.txt. General-a exporter and
+  rankW Laurent localization prepared; audit/run next.

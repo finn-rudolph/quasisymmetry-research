@@ -1,0 +1,9 @@
+{
+  "command": [
+    "Singular",
+    "-q",
+    "swarm/X27/runs/inv_p32003_L10_Singular_p32003_slice0_sat_slimgb.sing"
+  ],
+  "returncode": 124,
+  "seconds": 120.04545950889587
+}

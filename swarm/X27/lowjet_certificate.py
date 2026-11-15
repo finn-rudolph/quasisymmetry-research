@@ -62,6 +62,17 @@ def main():
     results=[]
     for radius in args.radii.split(','):
         x={int(j):arb(xs[j],radius) for j in lows}
+        free=S.R.harmonic_basis()[2]
+        b0=[arb(0),arb(0),arb(0)];u0=[arb(0),arb(0),arb(0)]
+        for j in lows:
+            c=S.cols[j]
+            if c[1]!=1:continue
+            if c[0]=='u':u0[c[2]]=x[int(j)]
+            else:
+                m=free[c[2]]
+                for axis in range(3):b0[axis]+=m[axis]*x[int(j)]
+        flux_cross=b0[1]*u0[2]-b0[2]*u0[1]
+        assert not flux_cross.contains(0), 'a!=0 guard not certified on whole box'
         vals=[[arb(0) for _ in range(d)] for _ in range(d)]
         for r,c,j,k,v in selected_terms:
             z=(arb(v.numerator)/v.denominator)*x[j]
@@ -69,7 +80,8 @@ def main():
             vals[r][c]+=z
         for r,c,j,v in selected_linear:vals[r][c]+=v if j is None else v*x[j]
         det=arb_mat(vals).det()
-        rec=dict(radius=radius,determinant=str(det),excludes_extension=not det.contains(0))
+        rec=dict(radius=radius,determinant=str(det),flux_cross=str(flux_cross),
+                 excludes_extension=not det.contains(0))
         print(json.dumps(rec),flush=True);results.append(rec)
     assert results[0]['excludes_extension']
     out=dict(source=source,precision_digits=args.dps,low_level=6,stage=11,

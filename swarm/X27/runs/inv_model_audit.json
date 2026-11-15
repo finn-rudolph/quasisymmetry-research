@@ -1,0 +1,18 @@
+[
+  {
+    "prime": 32003,
+    "stage": 6,
+    "independent_raw_assembly": true,
+    "anti_invariant_rows_zero": true,
+    "eliminated_raw_rows_zero": true,
+    "independent_solution_residual_zero": true
+  },
+  {
+    "prime": 32009,
+    "stage": 6,
+    "independent_raw_assembly": true,
+    "anti_invariant_rows_zero": true,
+    "eliminated_raw_rows_zero": true,
+    "independent_solution_residual_zero": true
+  }
+]

@@ -1,12 +1,9 @@
-Traceback (most recent call last):
-  File "/home/d92/Code/mhd/swarm/X27/inv_model.py", line 127, in <module>
-    if __name__=='__main__':main()
-                            ^^^^^^
-  File "/home/d92/Code/mhd/swarm/X27/inv_model.py", line 114, in main
-    M=InvariantModel(args.stage,args.pars.split(','),args.free2,args.prime,args.rankchart)
-      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/d92/Code/mhd/swarm/X27/inv_model.py", line 59, in __init__
-    self.X[j]=v if hasattr(v,'compose') else C.constant(v)
-                                             ^^^^^^^^^^^^^
-  File "flint/types/nmod_mpoly.pyx", line 181, in flint.types.nmod_mpoly.nmod_mpoly_ctx.constant
-OverflowError: can't convert negative value to ulong
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 29, "seconds": 0.0021326541900634766}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 90, "seconds": 0.0027065277099609375}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 367, "seconds": 0.019677400588989258}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 1470, "seconds": 0.0204617977142334}
+{"level": 7, "compatibility_only": false, "equations": 1, "active": 8, "substitutions": 5, "max_degree": 6, "terms": 129, "Xterms": 10651, "seconds": 0.09897875785827637}
+{"level": 8, "compatibility_only": false, "equations": 2, "active": 9, "substitutions": 5, "max_degree": 8, "terms": 510, "Xterms": 41093, "seconds": 0.2881500720977783}
+{"level": 9, "compatibility_only": false, "equations": 10, "active": 10, "substitutions": 6, "max_degree": 10, "terms": 4670, "Xterms": 139094, "seconds": 1.548445224761963}
+{"level": 10, "compatibility_only": false, "equations": 21, "active": 11, "substitutions": 6, "max_degree": 12, "terms": 16157, "Xterms": 378291, "seconds": 4.473324537277222}
+{"level": 11, "compatibility_only": true, "equations": 47, "active": 12, "substitutions": 7, "max_degree": 14, "terms": 70483, "Xterms": 30, "seconds": 15.252634763717651}

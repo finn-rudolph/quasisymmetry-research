@@ -20,10 +20,14 @@ def parity(m):
 
 
 class InvariantModel(Model):
-    def __init__(self, L, pars, free2=False, prime=0, rankchart=False):
+    def __init__(self, L, pars, free2=False, prime=0, rankchart=False,
+                 freea=False, unit_k=False, localize_rank=False,
+                 strain_coords=False, localize_generic=False):
         # pars=(a,h,k,r,t), B0=e_z, u0=(0,a,1).
         self.L=L; self.pars=pars; self.free2=free2; self.prime=prime
+        rankchart=rankchart or localize_rank
         self.invert=[]; self.span=False; self.rankchart=rankchart; self.pairs=[]
+        self.freea=freea; self.unit_k=unit_k; self.strain_coords=strain_coords
         self.S,self.terms,self.linear=assemble(L)
         S=self.S; R=S.R; free=R.harmonic_basis()[2]
         self.cm=np.array([parity(free[c[2]])==1 if c[0]=='chi'
@@ -32,17 +36,38 @@ class InvariantModel(Model):
         self.rm=np.array([parity(R.mons[r[3]])==(1 if r[0]=='div'
                          else (0 if r[0]=='dot' or r[2]==0 else 1))
                          for r in S.rows])
-        self.names=['h','k','r','t'] if free2 else []
+        self.names=(['a','ia'] if freea else [])
+        if freea:self.pairs=[(0,1)]
+        if free2:
+            self.names+=['h'] if unit_k else ['h','k']
+            self.names+=['s','omega'] if strain_coords else ['r','t']
+        if localize_generic:
+            assert free2 and strain_coords
+            for name in ('h','s'):
+                j=self.names.index(name); k=len(self.names)
+                self.names.append('iv_'+name);self.pairs.append((j,k))
         self.kvars={}
         for lev in range(3,L+1):
             self.kvars[lev]=list(range(len(self.names),len(self.names)+lev//2+3))
             self.names.extend(f'k{lev}v{i}' for i in range(lev//2+3))
         if rankchart:self.names.append('rankW')
+        if localize_rank:
+            j=self.names.index('rankW'); k=len(self.names)
+            self.names.append('iv_rankW'); self.pairs.append((j,k))
         self.ctx=(nmod_mpoly_ctx.get(self.names,prime,ordering='degrevlex')
                   if prime else fmpq_mpoly_ctx.get(self.names,ordering='degrevlex'))
         C=self.ctx; self.X=[C.constant(0) for _ in range(S.nunk)]
-        a,h,k,r,t=map(self.scalar,pars); self.a=a
-        if free2:h,k,r,t=C.gens()[:4]
+        a,h,k,r,t=map(self.scalar,pars)
+        if freea:a=C.gen(self.names.index('a'))
+        if free2:
+            h=C.gen(self.names.index('h'))
+            if strain_coords:
+                s=C.gen(self.names.index('s'));omega=C.gen(self.names.index('omega'))
+                r=s+omega;t=s-omega
+            else:
+                r=C.gen(self.names.index('r'));t=C.gen(self.names.index('t'))
+            k=C.constant(1) if unit_k else C.gen(self.names.index('k'))
+        self.a=a
         H=[[0,h,k],[h,0,0],[k,0,0]]
         U=[[0,r,a*h+k],[t,0,0],[-a*h-k,0,0]]
         for j,col in enumerate(S.cols):
@@ -56,7 +81,7 @@ class InvariantModel(Model):
                     if ii[0]==ii[1]:v=v*self.scalar(Fraction(1,2))
             elif col[1]==1:v=[0,a,1][col[2]]
             else:v=U[col[2]][R.mons[col[3]].index(1)]
-            self.X[j]=v if hasattr(v,'compose') else C.constant(v)
+            self.X[j]=v if hasattr(v,'compose') else C.constant(self.scalar(v))
         # Discard identically-zero anti-invariant terms, making high stages smaller.
         self.terms={key:v for key,v in self.terms.items()
                     if self.rm[key[0]] and self.cm[key[1]] and self.cm[key[2]]}
@@ -109,15 +134,17 @@ def main():
     ap.add_argument('--tag',default='inv_fixed2')
     ap.add_argument('--span',action='store_true')
     ap.add_argument('--rankchart',action='store_true')
+    ap.add_argument('--localize-rank',action='store_true')
     ap.add_argument('--stop-terms',type=int,default=300000)
     args=ap.parse_args()
-    M=InvariantModel(args.stage,args.pars.split(','),args.free2,args.prime,args.rankchart)
+    M=InvariantModel(args.stage,args.pars.split(','),args.free2,args.prime,
+                     args.rankchart,localize_rank=args.localize_rank)
     M.span=args.span
     for lev in (1,2):assert not any(M.residual(lev))
     Path('swarm/X27/runs').mkdir(exist_ok=True)
     for lev in range(3,args.stage+1):
         info=M.step(lev,lev==args.stage and lev>=4)
-        if lev==3 and args.rankchart:M.use_rank_chart()
+        if lev==3 and M.rankchart:M.use_rank_chart()
         M.export(f'swarm/X27/runs/{args.tag}_L{lev}')
         if info['terms']+info['Xterms']>args.stop_terms:
             print('Stopped at explicit term cap; this is not an emptiness result.',flush=True)
