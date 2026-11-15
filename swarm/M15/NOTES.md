@@ -1,6 +1,6 @@
 # M15 NOTES: class (b) at chart stage 11 (continues M2, M9)
 
-STATUS (14 Nov 19:00; summary for a successor; write-up in result.md):
+STATUS (14 Nov 19:45, M15 handing back; summary for a successor; write-up in result.md):
 1. Exact (mod p, 2 primes): at generic 6-jets stage N puts 15,25,32,45,64,91 conditions on the 6-jet (N=7..12); top
    block at level l: ker 2l+6, coker C(l-1,2); new conditions per stage C(N-1,2)-2N-4 for N>=11 (19 at stage 11).
    On solutions the counts are +1 from stage 9 (rank drop already on Z_6). (R3)
@@ -95,7 +95,8 @@ R6 (pure GN, aggressive trust region, b1 from the b1g point; runs/cgn2_b1h.txt):
 
 R7 (newton.py on b1 from the b1h point; runs/nt_b1.txt): Hessian of obj^2/2 on the 8-dim base (central differences of
   the exact projected gradient, h = 2e-3) is indefinite: eig -2.8e-9 .. 2.1e-7 (GN part 2e-12 .. 2.1e-7). Steps .03,
-  .06, .12 with ratio 1.00, 1.08, .97, then .17: obj 6.41e-5 -> 5.14e-5 in 4 steps (4.5 min/step). A saddle-type region
+  .06, .12 with ratio 1.00, 1.08, .97, then .17; 12 steps: obj 6.41e-5 -> 3.93e-5, still -5%/step, min eigenvalue
+  -0.7e-9 .. -4.8e-9 at every step (4.5 min/step). A saddle-type region
   of a curved valley, not a minimum. Also anal.py at A's endpoint: obj 1.01e-4, GN floor 9.7e-6, C0 = .232 (drifting
   down), family again a graph over 2-jets (2-jet projection rank 8, smallest sv 9e-4).
 

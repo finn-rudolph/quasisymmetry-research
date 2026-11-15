@@ -61,7 +61,7 @@ Branches: M2's stage-10 point (C0 = .7, |u0| = 1), M9's b1 and b2 (taken to stag
 | branch | runs | obj start -> last (rho) | factor | state |
 |---|---|---|---|---|
 | M2 | fixed 42 its, free 30 its | 1.35e-4 -> 3.43e-5 (.5) | 3.9 | fixed slice: floor 75% of obj, one flat direction; free: still -0.1%/it |
-| b1 | free 24 + 10 GN + 4 Newton | 5.81e-4 -> 5.14e-5 (.3) | 11 | floor 2-6e-6, Hessian indefinite (see below) |
+| b1 | free 24 + 10 GN + 12 Newton | 5.81e-4 -> 3.93e-5 (.3) | 15 | floor 1-5e-6, Hessian indefinite to the end |
 | b2 | free 20 | 1.56e-3 -> 1.80e-4 (.3) | 8.7 | still -10%/it |
 | A | free 20 + 8 | 1.64e-3 -> 1.01e-4 (.3) | 16 | still decreasing; floor 9.7e-6 (10x below) |
 | B | free 19 | 7.86e-7 -> 6.01e-7 (.3) | 1.3 | optimizer stall (floor 1.5e-8, 40x below) |
@@ -74,8 +74,9 @@ the gaps stay clean, the 46th stage-10 singular value stays 1e-8 .. 6e-7. High-o
 Newton on b1 (`newton.py`: trust-region Newton for obj^2/2 on the 8-dim base, Hessian by central differences of the
 exact projected gradient, h = 2e-3): the Hessian has a negative eigenvalue (-2.8e-9 .. -4.4e-9 against a largest 2.5e-7;
 Gauss-Newton part 2e-12 .. 2.1e-7), steps of .03, .06, .12 are taken with ratio actual/predicted 1.00, 1.08, .97, then .17
-at .12: obj 6.41e-5 -> 5.14e-5 in 4 steps. So the endpoint of the Gauss-Newton runs is a saddle-type region of a curved
-valley, not a minimum. (runs/nt_b1.txt; the run continues to 12 steps.)
+at .12; over 12 steps obj 6.41e-5 -> 3.93e-5, still -5% per step at the end, smallest Hessian eigenvalue between -0.7e-9
+and -4.8e-9 at every step, GN floor 1-5e-6. So the endpoints of the Gauss-Newton runs lie in saddle-type regions of
+curved valleys, not at minima. (runs/nt_b1.txt, endpoint runs/nt_b1.npy)
 Degeneration check (`radius.py`, growth rate (c_10/c_4)^(1/6) of the max coefficients in rho = 1 units, ~ 1/radius of
 convergence of the jet): b1 4.91 (start) -> 4.82 -> 4.78 -> 4.73 (Newton) while obj falls 11-fold: on b1 the decrease is
 NOT a degeneration of the jet. A: 4.54 -> 8.19 and M2: 1.95 -> 4.11, i.e. there the radius shrinks along the valley.
@@ -88,7 +89,7 @@ NOT a degeneration of the jet. A: 4.54 -> 8.19 and M2: 1.95 -> 4.11, i.e. there 
   the symmetric locus. The search neither found such a point nor excluded one: the valleys are long and curved, and the
   linear models at the points reached still point to much lower values.
 - Status of "class (b) ends at X-degree 11": open (numerical evidence weaker than M9's local CLAIM suggested).
-- On b1 the residual falls by an order of magnitude at a fixed radius of convergence (~.2): the stage-11 residual is
+- On b1 the residual falls by more than an order of magnitude at a fixed radius of convergence (~.2): the stage-11 residual is
   not bounded below by anything visible near the branches' starting points.
 - Next steps: an optimiser that follows curved valleys at reasonable cost (exact second derivatives by AD instead of
   finite differences; the Newton model holds to steps ~.1 at 4 min per step here); a scale-free measure of how the jets
