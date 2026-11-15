@@ -1042,3 +1042,12 @@ despite the larger fixed E: tangential descent is real and the first guard
 encounter cannot classify the whole route. First face point4.54104916e-9;
 step1 had poor ratio.0347, step2 ratio1.006 after3 trials at radius.00375.
 Only job56884 active; continue while measured improvement is promising.
+
+04:36 ET: face_x5 step7 f2.68301233e-9,c1.98e-12,E=.004,
+G.47455,K4.02148,es.19432,growth1.90/9.36,s46/s1=3.123e-9.
+The last radius.12 step has ratio1.2625 and6 stiff polish corrections.
+This is substantial tangential descent, not merely marginal improvement.
+Overflow warnings in a predictor calculation did not propagate to the
+accepted finite/residual/guard checks. Continue the same active job56884.
+Phi summary/plot regenerated, labels visually checked; short postprocessor
+job12833 CLOSED and was not a second heavy numerical solver.

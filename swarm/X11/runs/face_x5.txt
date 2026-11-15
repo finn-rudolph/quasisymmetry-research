@@ -4,3 +4,15 @@ face_x5 0: f=4.541049157e-09 c=1.39e-12 E=0.004 G=0.53103 K4=0.02062 C/u=0.29375
 face_x5 1: f=4.530750762e-09 c=2.11e-12 E=0.004 G=0.52822 K4=0.02169 C/u=0.30271 es/u4=0.17441 growth=2.35/8.33 s46rel=3.596e-09 min_guard=signed_rank:1.33 t=79.5
   accepted=True eig=-4.194e-17..1.188e-11 grad=8.694e-17 trials=3 tr=0.00375 last={'radius': 0.00375, 'ratio': 1.0064562344776826, 'constraint': 1.4769947225031974e-12, 'objective': 4.4817622993717e-09, 'guards_violated': {}, 'polish_steps': 3, 'within_tr': True}
 face_x5 2: f=4.481762299e-09 c=1.48e-12 E=0.004 G=0.52797 K4=0.02172 C/u=0.30095 es/u4=0.17297 growth=2.4/8.33 s46rel=3.603e-09 min_guard=signed_rank:1.33 t=274.8
+  accepted=True eig=-1.347e-17..1.125e-11 grad=6.081e-17 trials=1 tr=0.0075 last={'radius': 0.0075, 'ratio': 0.9123886610936921, 'constraint': 1.2819346501476663e-12, 'objective': 4.428829763413675e-09, 'guards_violated': {}, 'polish_steps': 4, 'within_tr': True}
+face_x5 3: f=4.428829763e-09 c=1.28e-12 E=0.004 G=0.5266 K4=0.02168 C/u=0.29842 es/u4=0.17185 growth=2.43/8.34 s46rel=3.605e-09 min_guard=rank_cross:1.33 t=332.7
+  accepted=True eig=-2.385e-18..1.059e-11 grad=3.944e-17 trials=1 tr=0.015 last={'radius': 0.015, 'ratio': 1.0048436948189339, 'constraint': 2.4724870518836413e-12, 'objective': 4.346730928236953e-09, 'guards_violated': {}, 'polish_steps': 2, 'within_tr': True}
+face_x5 4: f=4.346730928e-09 c=2.47e-12 E=0.004 G=0.5231 K4=0.02139 C/u=0.29422 es/u4=0.17146 growth=2.41/8.38 s46rel=3.618e-09 min_guard=signed_rank:1.33 t=368.4
+  accepted=True eig=-1.530e-17..9.865e-12 grad=2.771e-17 trials=1 tr=0.03 last={'radius': 0.03, 'ratio': 1.006533690207778, 'constraint': 1.7168900263038776e-12, 'objective': 4.1970488290349975e-09, 'guards_violated': {}, 'polish_steps': 2, 'within_tr': True}
+face_x5 5: f=4.197048829e-09 c=1.72e-12 E=0.004 G=0.51602 K4=0.02061 C/u=0.28766 es/u4=0.17318 growth=2.25/8.45 s46rel=3.659e-09 min_guard=signed_rank:1.33 t=404.1
+  accepted=True eig=-4.323e-17..9.194e-12 grad=2.639e-17 trials=1 tr=0.06 last={'radius': 0.06, 'ratio': 1.029257895824363, 'constraint': 1.962983515039401e-12, 'objective': 3.870748564378991e-09, 'guards_violated': {}, 'polish_steps': 3, 'within_tr': True}
+face_x5 6: f=3.870748564e-09 c=1.96e-12 E=0.004 G=0.50258 K4=0.01912 C/u=0.27434 es/u4=0.1766 growth=1.94/8.63 s46rel=3.667e-09 min_guard=signed_rank:1.33 t=445.7
+  accepted=True eig=-7.638e-17..7.741e-12 grad=3.026e-17 trials=1 tr=0.12 last={'radius': 0.12, 'ratio': 1.2624979416039228, 'constraint': 1.978099433883943e-12, 'objective': 2.6830123303745015e-09, 'guards_violated': {}, 'polish_steps': 6, 'within_tr': True}
+face_x5 7: f=2.683012330e-09 c=1.98e-12 E=0.004 G=0.47455 K4=0.02148 C/u=0.26643 es/u4=0.19432 growth=1.9/9.36 s46rel=3.123e-09 min_guard=rank_cross:1.33 t=526.2
+/home/d92/Code/mhd/.venv/lib/python3.12/site-packages/numpy/linalg/_linalg.py:2784: RuntimeWarning: overflow encountered in dot
+  sqnorm = x.dot(x)

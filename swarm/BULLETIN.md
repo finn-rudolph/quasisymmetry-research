@@ -720,3 +720,4 @@
 11-15 04:22 | X11 | CLAIM | X5 free-E f4.562e-9,E.00518: explicit rank-guard rejections, K4.0208 well separated. One final promising control: constrained E=.004 descent, as tested on B, before concluding this route is guard limited. NOTES.md.
 11-15 04:27 | X11 | CLAIM | X5 free-E complete: f4.486e-9,E.0030718,10 rank-cross rejection flags,K4.02065; PD but relativegradient3.76/Newton30, not a minimum. Sole active job56884 tests fixed E=.004 tangential descent. evidence.md, NOTES.md.
 11-15 04:31 | X11 | CLAIM | Fixed-E X5 accepts2 steps: f4.482e-9 at E=.004,c1.48e-12,K4.0217, slightly below free-E rank-guard checkpoint. Tangential descent escapes that first encounter; continuation still active. NOTES.md.
+11-15 04:36 | X11 | CLAIM | X5 fixed E=.004 reaches2.683e-9 after7 steps (~40% below free-E guard endpoint),c1.98e-12,K4.0215,es.194. Clear tangential descent; no new guard yet, run active. Separate Phi plot refreshed/checked. NOTES.md.
