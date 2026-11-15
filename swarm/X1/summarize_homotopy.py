@@ -16,7 +16,12 @@ for name,new_slice in tw.sl.items():
     old_slice=old.sl[name]
     for j in range(min(new_slice.stop-new_slice.start,old_slice.stop-old_slice.start)):
         base[new_slice.start+j]=Decimal(base_data['xf'][old_slice.start+j])
-tau=Decimal(0);step=Decimal('0.125');accepted=None
+tau=Decimal(data.get('initial_tau','0'));step=Decimal(data.get('initial_step','.125'));accepted=data.get('initial_source')
+if tau:
+    initial=json.load(open(accepted))
+    assert initial['status']=='auxiliary_converged' and Decimal(initial['tau'])==tau
+    assert Decimal(initial['objective_rawmax'])<Decimal('1e-50')
+    print('REFINED INITIAL POINT',accepted,'tau',tau,'parent_summary',data.get('parent_summary'))
 print('attempt tau status objective_max physical_max sig1 kap0 j1 P1 max_abs_coefficient max_change_from_padded_seed')
 for r in records:
     if 'step_used' in r:

@@ -45,8 +45,18 @@ vanishes at an exact zero. The implemented trial refit and line search
 evaluate the actual residual, so no descent or convergence theorem is
 assumed from dropping this term.
 
-If an exact projected Jacobian is needed later, the mixed derivatives
-of Y can be obtained from differences of lower-data Jacobians at shifted
-affine coordinates: joint affinity makes that difference exact in the
-affine displacement. This is a possible, substantially more expensive
-search refinement; it has not been implemented or tested here.
+The mixed derivatives of Y can be obtained from differences of lower-data
+Jacobians at shifted affine coordinates: joint affinity makes that
+difference exact in the affine displacement. The separate experiment in
+`projected_jacobian.py` implements this formula; `projected_problem.py`
+connects it to the physical S5 map, and `solve_projected.py` provides a
+search using the full projected derivative. Each derivative costs one
+additional lower-data Jacobian per effective affine coordinate.
+
+`check_projected_formula.py` passed a nonzero-residual nonlinear example:
+the complete projected derivative agrees with centered differences to
+5.5e-79, and the least-squares step satisfies its normal equations below
+1e-120. This light algebra test is not a tower validation. The prepared
+`check_projected_tower.py` must pass before using the new solver; that
+heavy check is pending while the homotopy runs. No result from the new
+solver is claimed at this stage.

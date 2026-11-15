@@ -45,3 +45,13 @@ increment is capped at half the remaining gap. The default value1 preserves
 the original behavior. Each new record stores the actual increment and
 endpoint-gap rule; `summarize_homotopy.py` independently checks this arithmetic,
 the accepted checkpoint, both residuals, and the auxiliary status labels.
+
+If a corrector ends very near its target only because of the iteration
+cap, it may be refined separately with its saved RHS into a fresh output
+file. `X1_HOMOTOPY_START_STATE` then starts a new segment at that independently
+checked auxiliary point. Its state file names the original base source,
+initial tau, step, refined source, fresh attempt number and parent summary.
+Old summaries, candidates and failed/aborted attempts are preserved.
+`X1_HOMOTOPY_CORRECTOR_STEPS` permits a larger per-target correction budget.
+Neither this administrative restart nor a tiny auxiliary error is a physical
+zero; only the zero-RHS endpoint has that interpretation.
