@@ -661,3 +661,29 @@ Typo in M11 Lemma 2 (image space P_{m-2}, not P_{m-3}); kernel dimension unaffec
 gives frame symmetries a(psi) u; the report states it for strong QS, which is right.
 Rerun here: `cart_kernel.py 7 boozer seedD 4` (top nullities [7, 11, 12, 13] at p = 50331653): as recorded; and the
 saved general-form random N = 11 run shows [19, 34, 40] = N + 8, 2N + 12, 2N + 18.
+
+## M18 (Claude; vacuum stage 10 on the rank-two stratum, exact/structural route), ended 14 Nov
+
+Rerun here: `phi_lemma.py` (L = 7, 8, 9: the coefficient conditions C_cal and the syzygies annihilate the symbol image,
+rank C_cal = C(L-2, 2), [C_cal; Syz] spans the whole cokernel; the identity u.grad F = B.grad(u.B - 1) + B.[u, B]
+through degree 7 at a random jet; full row rank at B0 = e_z for L = 4..9: ALL OK) and `certify_inv10.py` on the
+recorded centre `runs/inv_s1_L10_mp60.json` (5 s): CERTIFICATE PASSED (375 retained rows, contraction 1.02e-5,
+radius 1e-40, all-row residual 2e-58 at the centre; G0 = 0, grad F x grad G = (0, .2189, 1.1595), strain component
+-.1052, Killing minor of the chi 4-jet -.00395, all interval-separated from zero as stated).
+
+- **Lemma 1: ACCEPTED.** The identity u(F) = B(u.B - 1) + B.[u, B] holds for curl-free B (checked by hand: the difference
+  is B.grad_u B - u.grad_B B = u.((curl B) x B) = 0). So on Z_{L-1} the degree-(L-4) Taylor coefficients of
+  Delta(u.grad F) are necessary conditions, C(L-2, 2) in number (the dimension of degree-(L-4) polynomials in three
+  variables), and the exact rank check (L <= 10) shows they span the genuine conditions. Vacuum stage 10 = 28 cubic,
+  projector-free conditions [Delta(u.grad F)]_6 = 0 on Z_9.
+- **Lemma 2 (transfer rank L - 1 iff S_u(0) != 0, L - 3 at zero strain; complex quadric exception): ACCEPTED in outline**
+  (exact symbolic checks n = 5..8 read, not redone).
+- **Lemma 3 (no non-trivial isometry fixing the base point fixes a jet in U): ACCEPTED in outline.**
+- **Proposition 4: ACCEPTED as a computer-assisted proof (same standard as X3's).** There is a real
+  stellarator-symmetric stage-10 vacuum witness jet with rank-two invariants (dF ^ dG != 0), non-zero strain and no
+  Killing symmetry of its chi 4-jet, but with G0 = 0 (on the symmetry line). So M16's count (overdetermined by 5)
+  fails off U: any stage-10 rigidity statement must use G != 0.
+- Stellarator reduction counts (exact mod p) and the family / r11 tracing (float): CLAIM. Along the certified family the
+  stage-11 obstruction stays 1.6e-5 .. 3e-4 while |dF x dG| >= .1 and goes to 0 only towards the rank-one stratum
+  (r11 ~ |dF x dG|^3.4); this explains the earlier searches' drift to G0 = 0 and rank one.
+- Open: stage 10 on U itself (exact elimination of ~17 variables, ~22 equations not attempted).
