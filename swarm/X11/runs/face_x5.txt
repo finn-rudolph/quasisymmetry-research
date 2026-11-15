@@ -1,2 +1,6 @@
 COLUMN_EQUILIBRATION enabled; internal row scaling False ; original residual norms and physical guards unchanged
 face_x5 0: f=4.541049157e-09 c=1.39e-12 E=0.004 G=0.53103 K4=0.02062 C/u=0.29375 es/u4=0.1715 growth=2.39/8.31 s46rel=3.869e-09 min_guard=rank_cross:1.33 t=12.8
+  accepted=True eig=-3.281e-15..1.087e-11 grad=1.678e-15 trials=1 tr=0.03 last={'radius': 0.03, 'ratio': 0.034708616144135736, 'constraint': 2.113028721430892e-12, 'objective': 4.5307507623324524e-09, 'guards_violated': {}, 'polish_steps': 6, 'within_tr': True}
+face_x5 1: f=4.530750762e-09 c=2.11e-12 E=0.004 G=0.52822 K4=0.02169 C/u=0.30271 es/u4=0.17441 growth=2.35/8.33 s46rel=3.596e-09 min_guard=signed_rank:1.33 t=79.5
+  accepted=True eig=-4.194e-17..1.188e-11 grad=8.694e-17 trials=3 tr=0.00375 last={'radius': 0.00375, 'ratio': 1.0064562344776826, 'constraint': 1.4769947225031974e-12, 'objective': 4.4817622993717e-09, 'guards_violated': {}, 'polish_steps': 3, 'within_tr': True}
+face_x5 2: f=4.481762299e-09 c=1.48e-12 E=0.004 G=0.52797 K4=0.02172 C/u=0.30095 es/u4=0.17297 growth=2.4/8.33 s46rel=3.603e-09 min_guard=signed_rank:1.33 t=274.8

@@ -1035,3 +1035,10 @@ has radius.0007324 after five lower-E proposals were rejected. PD Hessian
 does not imply a minimum: relativegradient3.764,Newtonnorm30.288.
 Started sole heavy job56884, face_x5, exactE=.004 with all other guards
 unchanged. Updated summary generator to keep this as a separate lineage.
+
+04:31 ET: face_x5 step2 f4.48176230e-9,c1.48e-12,E=.004,
+K4.02172. This is slightly below the free-E guard checkpoint4.48583453e-9
+despite the larger fixed E: tangential descent is real and the first guard
+encounter cannot classify the whole route. First face point4.54104916e-9;
+step1 had poor ratio.0347, step2 ratio1.006 after3 trials at radius.00375.
+Only job56884 active; continue while measured improvement is promising.
