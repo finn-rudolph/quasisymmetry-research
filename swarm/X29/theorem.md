@@ -112,3 +112,12 @@ s=0 fiber has real analytic existence by Section1.
 
 All final experiment scopes, resource limits, and open strata will be
 collected in `result.md` when the lane ends.
+
+On the umbilic fixed second jet (1,0,1,1,1), the additional W=-2 fiber
+has unit L11 ideal at both primes, after exact constant-affine compaction
+to62 equations in12 variables. See `runs/h0_Wm2_p32003.json` and the
+corresponding32009 model and solver answers. This is a finite-field
+CLAIM only. The complementary W+2!=0 chart is explicitly localized;
+`h0_split_analysis.md` and `h0_unit_check.py` prove and independently
+audit its stage-seven reduction. No final-stage conclusion is implied
+by that lower-stage audit.

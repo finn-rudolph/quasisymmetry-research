@@ -249,3 +249,18 @@ heavychild h0_Wp2_Q_build; batchsession97710 continuesserially.
 Hardened dual --verify-only PASSED all exactQproducts and minor;
 log a0_alt_dual_hardened_verify.txt. Generic-s scope finalreview
 parametric_scope_review.md confirms onlysW localized, L10only.
+
+h0_Wp2_Q L11 build COMPLETE (~177s):47residuals/13active;
+49equations including inverserelations afterconstantcompaction. First
+primeGB running180s cap, thensecondprime. This branch explicitly guards
+W*(W+2)!=0; together withthe separateW=-2 fiber it coversW!=0 on
+fixedsecondjet(1,0,1,1,1), ifbothbranches excluded. No complement
+solverconclusion yet. Source exactQ, bothprime reductions explicit.
+
+Negative cheap-certificate probe onh0W=-2: mod32003 all10 final
+level3/4-only rows lie in degree<=1 span of2stage7 cubics (rank14),
+and a known lowstagepoint survives thatsubsystem. Constantspan ranks
+L7..L11=2,3,12,26,55; adding1alwaysraisesrank. No short constant/low34
+Bezout shortcut found. Files h0_low_decision_probe.py,h0_low34_probe.py
+and matchingruns. This is modulardiagnostic evidence, not a Qexistence
+or nonexistence claim. Helpers have no heavyjobs.

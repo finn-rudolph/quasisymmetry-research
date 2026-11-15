@@ -72,3 +72,43 @@ Both inspections take under one second on this machine. The first writes
 the exact Q stage-seven model and checks its stated real point; the
 second only records final-model coefficient and specialization counts.
 No external algebra solver is invoked.
+
+## Later search for a short obstruction on W=-2
+
+After the root obtained unit ideals for the full W=-2 fiber at both
+primes, this helper tested whether a much smaller low-order polynomial
+subset already contained an inexpensive certificate. The result was
+negative; no additional characteristic-zero exclusion was proved.
+
+`h0_low_decision_probe.py` specializes and reversibly compacts the saved
+p=32003 models at levels seven through eleven, then computes the linear
+span of their polynomial coefficient vectors. The dimensions are
+respectively2,3,12,26,55. Adjoining the constant polynomial increases
+every one of those ranks by one. Thus no certificate with only constant
+multipliers is present in these displayed generating sets.
+
+More decisively, every final equation involving only the level-three
+and level-four coordinates gives no new obstruction beyond stage seven.
+After scalar duplicate removal there are ten such equations in six
+variables. Exact arithmetic modulo32003 shows all ten lie in the span
+of degree-at-most-one monomial multiples of the two cubic equations:
+that span has rank14, unchanged after all ten rows are appended. The
+known stage-seven point
+
+    k3v1=k3v2=k3v3=k4v4=0, k4v1=1, k4v2=-43/3
+
+satisfies every one of these low-coordinate equations modulo32003.
+Consequently this particular necessary subsystem is provably non-unit
+in that field and cannot certify the full model's emptiness. Bounded
+Macaulay tests through total degree seven also exclude a constant from
+their tested spans, consistently with that point. These negative tests
+do not assert anything about the full system's characteristic-zero
+solvability or about another choice of necessary equations.
+
+Artifacts: `h0_low_decision_probe.py`, `h0_low34_probe.py`,
+`runs/h0_low_decision_probe.json`, `runs/h0_Wm2_low34_probe.json`, and the
+small necessary subsystem `runs/h0_Wm2_low34_p32003.json`. Both helper
+runs finished in under two seconds and invoked no Groebner solver.
+The remaining plausible characteristic-zero route is to retain the
+higher compatibility equations and build/certify the W=-2 fiber itself;
+its short low-coordinate rows alone do not settle it.

@@ -1,0 +1,6 @@
+{'total_degree': 4, 'rows': 22, 'columns': 114, 'rank': 14, 'rank_with_one': 15, 'constant_in_macaulay_span': False}
+{'total_degree': 5, 'rows': 112, 'columns': 310, 'rank': 56, 'rank_with_one': 57, 'constant_in_macaulay_span': False}
+{'total_degree': 6, 'rows': 392, 'columns': 701, 'rank': 167, 'rank_with_one': 168, 'constant_in_macaulay_span': False}
+{'total_degree': 7, 'rows': 1092, 'columns': 1406, 'rank': 413, 'rank_with_one': 414, 'constant_in_macaulay_span': False}
+ALL LOW34 ROWS ARE DEGREE1 MULTIPLES OF TWO CUBICS; KNOWN POINT PASSES
+DONE 1.9592838287353516

@@ -4,3 +4,6 @@
 {"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 1161, "seconds": 0.15047121047973633}
 {"level": 7, "compatibility_only": false, "equations": 1, "active": 7, "substitutions": 5, "max_degree": 4, "terms": 54, "Xterms": 9561, "seconds": 1.098161220550537}
 {"level": 8, "compatibility_only": false, "equations": 2, "active": 10, "substitutions": 5, "max_degree": 5, "terms": 302, "Xterms": 38849, "seconds": 5.0040833950042725}
+{"level": 9, "compatibility_only": false, "equations": 10, "active": 11, "substitutions": 6, "max_degree": 7, "terms": 4036, "Xterms": 142872, "seconds": 24.49415421485901}
+{"level": 10, "compatibility_only": false, "equations": 21, "active": 12, "substitutions": 6, "max_degree": 9, "terms": 14743, "Xterms": 396751, "seconds": 72.43477201461792}
+{"level": 11, "compatibility_only": true, "equations": 47, "active": 13, "substitutions": 7, "max_degree": 11, "terms": 70169, "Xterms": 26, "seconds": 70.93893790245056}

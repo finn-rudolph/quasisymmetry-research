@@ -1,0 +1,147 @@
+{
+  "prime": 32003,
+  "records": [
+    {
+      "level": 7,
+      "variables": 6,
+      "equations": 2,
+      "terms": 50,
+      "max_degree": 3,
+      "monomials": 30,
+      "polynomial_span_rank": 2,
+      "span_with_one_rank": 3,
+      "constant_linear_certificate": false,
+      "low34_rows": [
+        0,
+        1
+      ],
+      "low34_degree_counts": [
+        3,
+        3
+      ]
+    },
+    {
+      "level": 8,
+      "variables": 7,
+      "equations": 3,
+      "terms": 193,
+      "max_degree": 5,
+      "monomials": 143,
+      "polynomial_span_rank": 3,
+      "span_with_one_rank": 4,
+      "constant_linear_certificate": false,
+      "low34_rows": [
+        1,
+        2
+      ],
+      "low34_degree_counts": [
+        3,
+        3
+      ]
+    },
+    {
+      "level": 9,
+      "variables": 9,
+      "equations": 14,
+      "terms": 1566,
+      "max_degree": 6,
+      "monomials": 291,
+      "polynomial_span_rank": 12,
+      "span_with_one_rank": 13,
+      "constant_linear_certificate": false,
+      "low34_rows": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "low34_degree_counts": [
+        4,
+        4,
+        4,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "level": 10,
+      "variables": 10,
+      "equations": 30,
+      "terms": 5971,
+      "max_degree": 7,
+      "monomials": 581,
+      "polynomial_span_rank": 26,
+      "span_with_one_rank": 27,
+      "constant_linear_certificate": false,
+      "low34_rows": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29
+      ],
+      "low34_degree_counts": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "level": 11,
+      "variables": 12,
+      "equations": 62,
+      "terms": 26517,
+      "max_degree": 8,
+      "monomials": 1276,
+      "polynomial_span_rank": 55,
+      "span_with_one_rank": 56,
+      "constant_linear_certificate": false,
+      "low34_rows": [
+        5,
+        26,
+        35,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61
+      ],
+      "low34_degree_counts": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        3,
+        3,
+        3
+      ]
+    }
+  ],
+  "seconds": 1.1644904613494873
+}

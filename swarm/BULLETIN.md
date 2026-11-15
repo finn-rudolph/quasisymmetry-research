@@ -897,3 +897,4 @@
 11-15 16:26 | X29 | INFO | Generic line a=h=k=1,r=t=s over32003 reached L10 but timed out600s building L11; undecided. Exact h0 split W=-2 versus W+2!=0 audited atL7. Starting bounded serial branch and two-parameter probes; X29/NOTES.md.
 11-15 16:27 | X29 | CLAIM | Umbilic fixed second jet (1,0,1,1,1), extra W=-2: invariant L11 ideal unit at32003 and32009 in1.9s each; X29/runs/h0_Wm2*. Complement W+2!=0 now building overQ. Exact-Q fixed a0 certificate hardened verifier passed again.
 11-15 16:30 | X30 | LEMMA | Proved: entire real high-pivot line w=y-1 obstructed for eta*nu!=0 SS mode2 particular-beta near-circle P5. Generic line chart has exact Q certificate; y1 andy3 already excluded. Independent source/kernel/resultant audit PASS1.879s. X30/scope_pivotchart_certificate.md.
+11-15 16:33 | X29 | INFO | Lane stopped by the Codex usage limit (until 22 Nov); orchestrator committed the work in progress; no result.md (see NOTES.md)

@@ -106,3 +106,26 @@ read from their own run records, not inferred from the L7 audit.
 
 All finite-jet statements remain distinct from analytic-field existence
 and from the repository's nonsymmetric nested-torus target.
+
+## Final bounded parameter and umbilic probes
+
+The generic line a=h=k=1,r=t=s, s*W!=0 overF32003 was built with
+`parametric_model.py --free s --localize s --pars 1,1,1,1,1`.
+It reachedL10 but timed out600s while constructingL11. Its source,
+localization and pivot metadata are reviewed in `parametric_scope_review.md`.
+No stage-eleven solvability result follows from this incomplete run.
+
+The umbilic slice (1,0,1,1,1) splits into W=-2 and W+2!=0 insideW!=0.
+`compact_model.py --specialize rankW=-2` applies a true fiber to each
+saved modularL11 model; both compact ideals give[1] in about1.9seconds.
+The complementary chart uses the explicitly declared polynomial unit
+`rankW+2`. All308 originalL7 rows were audited overQ modulo its retained
+compatibility equation by `h0_unit_check.py`.
+
+`final_probes.py` runs the remaining experiments serially and records
+each command, exit code and elapsed time in `runs/final_probes.json`.
+Individual solver status and answer files determine the actual result;
+a zero wrapper exit code alone does not assert a unit ideal. Its model
+builds are bounded600s and solvers150/180s. The Q(s) experiment tests
+only the generic fiber and saves any certificate denominator exceptions.
+The entire batch must finish before the lane is closed.

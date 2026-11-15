@@ -91,5 +91,53 @@
     "returncode": 0,
     "seconds": 1.8610224723815918,
     "log": "swarm/X29/runs/h0_Wm2_p32009_solve.txt"
+  },
+  {
+    "label": "h0_Wp2_Q_build",
+    "command": [
+      "swarm/sw",
+      "run",
+      "X29",
+      "swarm/X29/polynomial_units.py",
+      "--stage",
+      "11",
+      "--pars",
+      "1,0,1,1,1",
+      "--free",
+      "",
+      "--localize",
+      "",
+      "--relations",
+      "",
+      "--unit-polynomial",
+      "rankW+2",
+      "--prime",
+      "0",
+      "--span",
+      "--stop-terms",
+      "3000000",
+      "--tag",
+      "h0_Wp2_Q"
+    ],
+    "seconds_limit": 600,
+    "returncode": 0,
+    "seconds": 176.3514153957367,
+    "log": "swarm/X29/runs/h0_Wp2_Q_build.txt"
+  },
+  {
+    "label": "h0_Wp2_Q_L11_compact_driver",
+    "command": [
+      "swarm/sw",
+      "run",
+      "X29",
+      "swarm/X29/compact_model.py",
+      "swarm/X29/runs/h0_Wp2_Q_L11.json",
+      "--tag",
+      "h0_Wp2_Q_L11_compact"
+    ],
+    "seconds_limit": 60,
+    "returncode": 0,
+    "seconds": 0.5077927112579346,
+    "log": "swarm/X29/runs/h0_Wp2_Q_L11_compact_driver.txt"
   }
 ]

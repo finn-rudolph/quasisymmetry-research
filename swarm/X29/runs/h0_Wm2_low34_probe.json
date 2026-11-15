@@ -1,0 +1,57 @@
+{
+  "source": "swarm/X29/runs/h0_Wm2_p32003.json",
+  "necessary_subsystem_equations": 10,
+  "variables": [
+    "k3v1",
+    "k3v2",
+    "k3v3",
+    "k4v1",
+    "k4v2",
+    "k4v4"
+  ],
+  "tests": [
+    {
+      "total_degree": 4,
+      "rows": 22,
+      "columns": 114,
+      "rank": 14,
+      "rank_with_one": 15,
+      "constant_in_macaulay_span": false
+    },
+    {
+      "total_degree": 5,
+      "rows": 112,
+      "columns": 310,
+      "rank": 56,
+      "rank_with_one": 57,
+      "constant_in_macaulay_span": false
+    },
+    {
+      "total_degree": 6,
+      "rows": 392,
+      "columns": 701,
+      "rank": 167,
+      "rank_with_one": 168,
+      "constant_in_macaulay_span": false
+    },
+    {
+      "total_degree": 7,
+      "rows": 1092,
+      "columns": 1406,
+      "rank": 413,
+      "rank_with_one": 414,
+      "constant_in_macaulay_span": false
+    }
+  ],
+  "seconds": 1.8846681118011475,
+  "entire_low34_subsystem_generated_by_two_cubics": true,
+  "cubic_multiplier_degree_needed": 1,
+  "known_prime_field_point": {
+    "k3v1": 0,
+    "k3v2": 0,
+    "k3v3": 0,
+    "k4v1": 1,
+    "k4v2": 21321,
+    "k4v4": 0
+  }
+}
