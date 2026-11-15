@@ -20,8 +20,22 @@ Delegated independent analytic work (same X22 restrictions):
 - vacuum_profiles: log/P2 mode-preserving profile families and possible
   dilation reduction, writes vacuum_profile*.md.
 
-All old lanes are read-only. X21 is independently auditing old proofs;
-first bulletin read contains no X21 findings yet. No long run started.
+All old lanes are read-only. X21 is independently auditing old proofs.
+
+## Round 1 result: actual vacuum continuation space
+
+Exact Q, log/pitch at L11: ranks J951, J+H(e,TN)970,
+actual correction space J+H(e,TN)+H(t,kerJ)972, plus pure Q(e,e)973,
+plus continuation curvature R974. This is NEW: the second incidence
+curvature is independent even after adding the pure nonlinear column.
+All saved X19 linear solves were reverified exactly. File
+`constrained_curvature.py`, `runs/constrained_pitch_L11.{json,txt}`.
+The computation finished in 12 seconds. P2 analogue now running.
+
+Interpretation currently limited to a second-order incidence obstruction.
+The geometry subagent is checking a second blow-up/division theorem;
+do not infer full arbitrary-contact rigidity yet. The old union of all
+three mixed images did absorb R, so it was too large for this test.
 
 ## Known limits to preserve
 
