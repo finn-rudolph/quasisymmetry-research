@@ -2,8 +2,11 @@
 import glob
 import json
 import sys
+import os
 
 for fn in sys.argv[1:] or sorted(glob.glob('swarm/X8/runs/*.txt')):
+    if not os.path.exists(fn):
+        continue
     records = []
     with open(fn) as f:
         for line in f:

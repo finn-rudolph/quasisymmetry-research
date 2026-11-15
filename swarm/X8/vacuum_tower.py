@@ -68,14 +68,16 @@ def sigma_seed(prob, p):
     return p
 
 
-def accurate_axis(prob, p, amp=.045):
+def accurate_axis(prob, p, amp=.045, rc=None, zs=None):
     """Constant-speed QA axis using periodic cubic interpolation of arclength."""
     M = 8192
     phi = 2*np.pi*np.arange(M)/M
     n = prob.nfp
-    R = 1+amp*np.cos(n*phi)
-    Rp = -amp*n*np.sin(n*phi)
-    Zp = -amp*n*np.cos(n*phi)
+    rc = rc if rc is not None else [1., amp]
+    zs = zs if zs is not None else [0., -amp]
+    R = sum(c*np.cos(j*n*phi) for j, c in enumerate(rc))
+    Rp = sum(-j*n*c*np.sin(j*n*phi) for j, c in enumerate(rc))
+    Zp = sum(j*n*c*np.cos(j*n*phi) for j, c in enumerate(zs))
     speed = np.sqrt(R*R+Rp*Rp+Zp*Zp)
     modes = np.fft.fftfreq(M, 1/M)
     osc = np.zeros(M, complex)
@@ -86,8 +88,8 @@ def accurate_axis(prob, p, amp=.045):
     tor = prob.ph.copy()
     for _ in range(8):
         tor -= (G*tor+cs(tor)-val[0]-G*prob.ph)/(G+cs(tor, 1))
-    R = 1+amp*np.cos(n*tor)
-    Z = -amp*np.sin(n*tor)
+    R = sum(c*np.cos(j*n*tor) for j, c in enumerate(rc))
+    Z = sum(c*np.sin(j*n*tor) for j, c in enumerate(zs))
     xyz = np.stack([R*np.cos(tor-prob.ph), R*np.sin(tor-prob.ph), Z], axis=1)
     coef = np.linalg.lstsq(np.array(prob.F), xyz, rcond=None)[0]
     p['x'][0] = jnp.array(coef[None])
@@ -204,7 +206,17 @@ def main():
     ap.add_argument('--fiber-start', action='store_true')
     ap.add_argument('--new-weight', type=float, default=1.)
     ap.add_argument('--accurate-axis', action='store_true')
+    ap.add_argument('--seed-amp', type=float, default=.045)
+    ap.add_argument('--max-step', type=float, default=2.)
+    ap.add_argument('--case', choices=['simple', 'qa2019'], default='simple')
+    ap.add_argument('--b2c', type=float)
     args = ap.parse_args()
+    if args.case == 'qa2019':
+        args.nfp = 2
+        rc, zs = [1., .173, .0168, .00101], [0., .159, .0165, .000985]
+    else:
+        rc = [1., 0 if args.circle else args.seed_amp]
+        zs = [0., 0 if args.circle else -args.seed_amp]
     fix = {}
     if args.amp is not None:
         fix[('x', 0, (0, 1, 0))] = 0
@@ -212,6 +224,8 @@ def main():
         fix[('x', 0, (0, 2, 2))] = 0
     if args.eta is not None or args.first_order:
         fix[('B', 0)] = 0
+    if args.b2c is not None:
+        fix[('B', 1, (1, 0))] = 0
     prob = VacuumTower(args.N, args.nf, nfp=args.nfp, fix=fix,
                        fix_axis=args.fixed_axis, qs=not args.first_order)
     if args.input:
@@ -219,15 +233,16 @@ def main():
         if args.scale != 1:
             p['x'] = [a.at[:, 1:].multiply(args.scale) for a in p['x']]
     else:
-        p = initial_guess(prob, [1, 0 if args.circle else .045],
-                          [0, 0 if args.circle else -.045],
+        p = initial_guess(prob, rc, zs,
                           etabar=args.eta if args.eta is not None else -.9,
                           iota=0.3)
     p = symmetrize(vacuumize(p), prob)
     if args.accurate_axis:
-        p = accurate_axis(prob, p, amp=0. if args.circle else .045)
+        p = accurate_axis(prob, p, rc=rc, zs=zs)
     if args.eta is not None:
         p['B'][0] = p['B'][0].at[0, 0].set(args.eta)
+    if args.b2c is not None:
+        p['B'][1] = p['B'][1].at[1, 0].set(args.b2c)
     if args.amp is not None:
         p['x'][0] = p['x'][0].at[0, 1, 0].set(args.amp)
     if args.zamp is not None:
@@ -249,7 +264,9 @@ def main():
         hi = np.flatnonzero(np.array(ravel_pytree(mark)[0])[prob._idx])
         rr = np.array(fun(z))
         A = jac(z)[:, hi]
-        dz = np.linalg.lstsq(A, -rr, rcond=args.rcond)[0]
+        # Finite-Fourier tails can lift an exact top-order gauge to tiny,
+        # nonzero singular values. Do not seed enormous gauge coefficients.
+        dz = np.linalg.lstsq(A, -rr, rcond=max(args.rcond, 1e-6))[0]
         z[hi] += dz
         p = prob.unpack(jnp.array(z))
         print('FIBER', json.dumps(dict(before=float(np.linalg.norm(rr)),
@@ -283,6 +300,8 @@ def main():
                     coef = np.zeros_like(ss)
                     coef[keep] = ss[keep]*gg[keep]/(ss[keep]**2 + mu*ss[0]**2)
                     dz = -Vt.T @ coef
+                    if np.linalg.norm(dz) > args.max_step:
+                        dz *= args.max_step/np.linalg.norm(dz)
                     trial = z + dz
                     value = np.linalg.norm(fun(trial))
                     if np.isfinite(value) and value < best[0]:

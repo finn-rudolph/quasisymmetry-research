@@ -1,0 +1,68 @@
+F1114 20:27:39.245044      11 env.cc:93] Check failed: ret == 0 (11 vs. 0) Thread tf_foreach creation via pthread_create() failed.
+*** Check failure stack trace: ***
+    @     0x7fc7ff6f01b4  absl::lts_20260526::log_internal::LogMessage::SendToLog()
+    @     0x7fc7ff6f0136  absl::lts_20260526::log_internal::LogMessage::Flush()
+    @     0x7fc7ff54f91f  tsl::(anonymous namespace)::PThread::PThread()
+    @     0x7fc7ff54e83c  tsl::(anonymous namespace)::PosixEnv::StartThread()
+    @     0x7fc7ff5600b5  Eigen::ThreadPoolTempl<>::ThreadPoolTempl()
+    @     0x7fc7ff55ef6f  tsl::thread::ThreadPool::ThreadPool()
+    @     0x7fc7ff55edcd  tsl::thread::ThreadPool::ThreadPool()
+    @     0x7fc7ff394b2f  absl::lts_20260526::NoDestructor<>::PlacementImpl::PlacementImpl<>()
+    @     0x7fc7ff393ad8  xla::(anonymous namespace)::ParallelState::ParallelState()
+    @     0x7fc7ff393a12  xla::ShapeUtil::GetForEachIndexParallelThreadCount()
+    @     0x7fc7ff1e226d  xla::MutableLiteralBase::PopulateLinearInplaceInternal()
+    @     0x7fc7ffe77796  xla::primitive_util::IntegralTypeSwitch<>()
+    @     0x7fc7ffe1f860  xla::HloEvaluator::HandleCompare()
+    @     0x7fc7ff127192  xla::HloInstruction::Visit<>()::{lambda()#1}::operator()()
+    @     0x7fc7ff1254f7  xla::HloInstruction::Visit<>()
+    @     0x7fc7ffe163b0  xla::HloEvaluator::EvaluateInternal()
+    @     0x7fc7ffe1567b  xla::HloEvaluator::Evaluate()
+    @     0x7fc7ffe16853  xla::HloEvaluator::TryEvaluate()
+    @     0x7fc7ffb22954  xla::HloConstantFolding::RunOnComputation()
+    @     0x7fc7ffb24919  xla::HloConstantFolding::RunImpl()
+    @     0x7fc80174f397  xla::HloPassInterface::Run()
+    @     0x7fc7ffd7460c  xla::HloPassPipeline::RunHelper<>()
+    @     0x7fc7ffd6f5a9  xla::HloPassPipeline::RunPassesInternal<>()
+    @     0x7fc7ffd6e9fa  xla::HloPassPipeline::RunImpl()
+    @     0x7fc7ff9e8faa  xla::HloPassFix<>::RunOnChangedComputationsOnce()
+    @     0x7fc7ff9e88d5  xla::HloPassFix<>::RunToFixPoint()
+    @     0x7fc7ff9e86e1  xla::HloPassFix<>::RunImpl()
+    @     0x7fc80174f397  xla::HloPassInterface::Run()
+    @     0x7fc7ffd7460c  xla::HloPassPipeline::RunHelper<>()
+    @     0x7fc7ffd6f5a9  xla::HloPassPipeline::RunPassesInternal<>()
+    @     0x7fc7ffd6e9fa  xla::HloPassPipeline::RunImpl()
+    @     0x7fc80174f397  xla::HloPassInterface::Run()
+    @     0x7fc7ff9d8d7c  xla::cpu::CpuCompiler::RunHloPassesThroughLayoutAssn()
+    @     0x7fc7ff9dbfa7  xla::cpu::CpuCompiler::RunHloPasses()
+    @     0x7fc7ff9dca03  xla::cpu::CpuCompiler::RunHloPasses()
+    @     0x7fc7ff95ea8e  xla::CompileCpuExecutableInternal()
+    @     0x7fc7ff95d7b1  xla::PjRtCpuRawClient::CompileInternal()
+    @     0x7fc7ff95bcf7  xla::PjRtCpuRawClient::Compile()
+    @     0x7fc7ff971399  xla::cpu::CpuPjRtCompiler::Compile()
+    @     0x7fc7fec63091  xla::PjRtCompile()
+    @     0x7fc7ff97efe1  xla::CommonPjRtClient::CompileAndLoad()
+    @     0x7fc7fc3d31ab  xla::ifrt::PjRtLoadedExecutable::Create()
+    @     0x7fc7fc3c6f41  xla::ifrt::PjRtCompiler::CompileAndLoad()
+    @     0x7fc7fc14db0b  jax::PyClient::CompileAndLoadIfrtProgram()
+    @     0x7fc7fc1500d6  jax::PyClient::CompileAndLoad()
+    @     0x7fc7fc161467  nanobind::detail::func_create<>()::{lambda()#1}::__invoke()
+    @     0x7fc7fc277b48  nanobind::detail::nb_func_vectorcall_complex()
+    @          0x1815c69  _PyEval_EvalFrameDefault
+    @          0x194917d  PyObject_Vectorcall
+    @     0x7fc805f1f0d2  jax::WeakrefLRUCacheBase::Call()
+    @     0x7fc805f1c2ba  jax::WeakrefLRUCache::VectorCall()
+    @          0x185b97a  method_vectorcall_FASTCALL_KEYWORDS.llvm.6329355676896561050
+    @          0x18c2de0  _PyObject_Call_Prepend
+    @          0x18c2d1a  slot_tp_call
+    @          0x1815ade  _PyEval_EvalFrameDefault
+    @          0x194917d  PyObject_Vectorcall
+    @     0x7fc7ff8cd2b0  jax::(anonymous namespace)::PjitFunction::Call()
+    @     0x7fc7ff8cb74f  PjitFunction_tp_vectorcall
+    @          0x1815c69  _PyEval_EvalFrameDefault
+    @          0x18a54ba  PyEval_EvalCode
+    @          0x18a5c9d  run_mod.llvm.12299203502527506867
+    @          0x19e9605  pyrun_file
+    @          0x19e93c6  _PyRun_SimpleFileObject
+    @          0x19e914a  _PyRun_AnyFileObject
+timeout: the monitored command dumped core
+swarm/sw: line 98:    10 Aborted                    taskset -c "$cores" timeout "$t" "$py" "$@"

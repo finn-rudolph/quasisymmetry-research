@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/home/d92/Code/mhd/swarm/X8/reduced_vacuum.py", line 81, in <module>
+    J0 = Jf(y)
+         ^^^^^
+  File "/home/d92/Code/mhd/swarm/P2/nae.py", line 294, in J
+    cols.append(np.array(jvp(z, V))[:k])
+                ^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/.venv/lib/python3.12/site-packages/jax/_src/array.py", line 448, in __array__
+    return np.asarray(self._value, dtype=dtype, **kwds)  # pyrefly: ignore[no-matching-overload]
+                      ^^^^^^^^^^^
+  File "/home/d92/Code/mhd/.venv/lib/python3.12/site-packages/jax/_src/profiler.py", line 588, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/.venv/lib/python3.12/site-packages/jax/_src/array.py", line 696, in _value
+    npy_value, did_copy = self._to_np_array_did_copy()
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+jax.errors.JaxRuntimeError: RESOURCE_EXHAUSTED: Out of memory allocating 696017320 bytes.
