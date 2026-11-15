@@ -35,9 +35,14 @@ else:
     assert generators[-1]==s0*x*w*(w-1)-1
 sum_product=C.constant(0)
 records=[]
+manifest_path=Path(args.prefix+'_multipliers.json')
+manifest=json.loads(manifest_path.read_text()) if manifest_path.exists() else None
 for i,f in enumerate(generators,1):
     path=Path(args.prefix+'_m%d.txt'%i)
-    if path.exists():raw=path.read_bytes()
+    if manifest is not None:
+        raw=b''.join(gzip.decompress(Path(p).read_bytes()) for p in manifest[str(i)])
+        path=manifest_path
+    elif path.exists():raw=path.read_bytes()
     else:
         path=Path(str(path)+'.gz')
         raw=gzip.decompress(path.read_bytes())

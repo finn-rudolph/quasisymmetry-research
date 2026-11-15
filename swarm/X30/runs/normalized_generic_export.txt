@@ -1,0 +1,7 @@
+quadratic 2 [1, 0, 2, 2] terms 67 den (0, 0, 1, 0, 0) seconds 2.3637890815734863
+quadratic 3 [0, 2, 2, 2] terms 580 den (1, 1, 2, 1, 0) seconds 2.6085381507873535
+quadratic 3 [2, 0, 2, 2] terms 546 den (1, 0, 2, 1, 0) seconds 2.8612818717956543
+quadratic 4 [0, 3, 2, 2] terms 1077 den (2, 1, 2, 1, 1) seconds 4.948017597198486
+quadratic 4 [1, 2, 2, 2] terms 2309 den (2, 1, 3, 1, 1) seconds 7.2944016456604
+quadratic 4 [3, 0, 2, 2] terms 2372 den (1, 1, 3, 1, 1) seconds 9.796833276748657
+COMPLETE equations8 variables7, msbytes 163373 seconds 9.806152820587158

@@ -1,0 +1,3 @@
+all17 original torsion-only coefficients reconstructed by independent differentiation PASS
+expanded solver input, only xyguard PASS
+elapsed 11.127057790756226

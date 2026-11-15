@@ -192,3 +192,46 @@ the matching JSON records the evidence. The two producers took1.4s and
     SW_TIMEOUT=60 swarm/sw run X30 swarm/X30/scope_exceptional_export.py 2
     SW_TIMEOUT=30 swarm/sw run X30 swarm/X30/scope_exceptional_audit.py 1
     SW_TIMEOUT=30 swarm/sw run X30 swarm/X30/scope_exceptional_audit.py 2
+
+## 4. The optional high-profile pivot divisor and complete parameter cover
+
+A generic implementation that solves the first four order4 rows also
+introduces the divisor w=y-1. This is usually only a pivot failure, not
+a true rank loss. On that divisor the two lower determinants are
+
+    48x^2 y^2,
+    7962624x^4 y^7(y-1),
+
+and the last four order4 rows have determinant
+
+    -1911029760x^3 y^12(y-3).
+
+Consequently, with xy(y-1)(y-3)!=0, solve the two lower blocks and these
+last four high rows; the unused order4 row and six quadratic equations
+give another six-variable input in (x,y,p,K2,T,sat). At y=1,w=0 this
+divisor meets the already retained order3 exceptional divisor. At
+y=3,w=2 it is precisely the point excluded in
+`scope_rankdrop_theorem.md`. No additional positive-y point is lost.
+
+This proves the following finite chart cover of the curvature-nonzero
+first-mode problem. For every x,y>0 and real w, either (i) all three
+generic pivots are nonzero, (ii) w=2y-1, (iii) w=2y-2, or (iv) w=y-1
+with y different from1,3, or the point is the separately excluded
+(y,w)=(3,2). Indeed if either lower divisor vanishes choose (ii) or
+(iii); otherwise the only optional high pivot is w=y-1. On that line
+y=1 already gives (iii), and y=3 is the excluded rank-drop point.
+This is an exhaustive algebraic partition, not an assertion that all
+four systems are inconsistent.
+
+The third-chart producer/checker are `scope_pivotchart_export.py` and
+`scope_pivotchart_audit.py`. The completed producer exported
+`runs/scope_pivotchart_system.ms` (also `.sing` and `.json.gz`), about28KB,
+with six variables and eight equations. It uses the guard exactly as
+sat*x*y*(y-1)*(y-3)-1, expanded before passing to msolve. The producer
+completed in8.3s and the independent audit in0.07s. The audit re-evaluates
+all original sparse coefficients with a single common denominator per
+row, without importing the producer's guarded arithmetic. All selected
+first-order identities, all seven retained equations, and the expanded
+solver input pass exactly. Logs are `runs/scope_pivotchart_export.txt`
+and `runs/scope_pivotchart_audit.txt`. The determinant/cover proof does
+not depend on a solver returning emptiness.

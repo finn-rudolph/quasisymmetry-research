@@ -1,2 +1,25 @@
 SAMPLE 16 bits 479 failed 156 seconds 10.574903726577759
 SAMPLE 32 bits 957 failed 122 seconds 32.74475884437561
+SAMPLE 48 bits 1436 failed 108 seconds 55.28703212738037
+SAMPLE 64 bits 1914 failed 129 seconds 78.22927713394165
+SAMPLE 80 bits 2392 failed 103 seconds 101.67499589920044
+SAMPLE 96 bits 2871 failed 98 seconds 125.59326148033142
+SAMPLE 112 bits 3349 failed 83 seconds 149.9542772769928
+SAMPLE 128 bits 3827 failed 81 seconds 174.77582049369812
+PRIME_LIMIT 128
+Traceback (most recent call last):
+  File "/home/d92/Code/mhd/swarm/X30/cert_stream.py", line 75, in <module>
+    item=[lm,[[mon,str(v)] for mon,v in poly.items()]];text=json.dumps(item)
+                                                            ^^^^^^^^^^^^^^^^
+  File "/home/d92/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/__init__.py", line 231, in dumps
+    return _default_encoder.encode(obj)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/encoder.py", line 200, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/encoder.py", line 258, in iterencode
+    return _iterencode(o, 0)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/d92/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type fmpz is not JSON serializable

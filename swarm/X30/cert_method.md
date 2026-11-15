@@ -77,3 +77,14 @@ an independent Euclidean-algorithm checker on1000 random479-bit residues.
 A successful candidate will still require exact rational GB/input checks plus
 the homogeneous Hilbert-function argument; fresh modular agreement alone is not
 a proof.
+
+The128-prime stream ended after175s with modulus3827bits and81 failures among500
+sample coefficients. No rational basis was obtained. The attempted CRT cache
+write then failed because FLINT integer exponents were not JSON serializable;
+this was corrected in the script by converting exponents to Python ints. The
+failed run has no resumable CRT checkpoint, and redundant prime chunks had been
+pruned. This is a computational failure, not evidence for the theorem. A random
+check of1000 modular basis tail monomials found none divisible by another leading
+monomial, and all852 polynomials are monic, so no nonreduced-basis explanation
+was found for the large apparent coefficient heights. Further huge CRT runs are
+paused in favor of exact resultant and module-slimgb certificate routes.

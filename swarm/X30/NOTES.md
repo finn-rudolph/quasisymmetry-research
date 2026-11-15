@@ -9,14 +9,21 @@ maximum 4 GB. No network or package installation.
 
 1. Obtain an exact rational certificate for X28's eta=-1 generic system.
    Subagent `certificate` owns `cert_*` and `certificate.md`, and currently
-   holds the heavy slot for 128-prime homogeneous-conic reconstruction
-   (cert_stream.txt, SW_TIMEOUT260). No useful ORCH certificate found.
+   has released the heavy slot. Parent currently runs generic all-eta
+   msolve at32003 (solve_generic_p32003*,120 s). Certificate routes below
+   remain open; no exact-Q generic exclusion yet.
    Homogeneous serial Singular modStd timed out at 240 s (no basis); this is
    a negative computational outcome, not evidence about characteristic zero.
    Direct conic exact-Q slimgb also timed out90s. Homogeneous modular msolve
    is fast (~0.6s/prime), producing852 basis polynomials including t^15.
    16-prime/479-bit reconstruction left63868 failures and is NOT a certificate.
    New streaming128-prime attempt uses independently tested FLINT reconstruction.
+   It ended at3827bits with81/500 sample failures. Checkpoint serialization
+   failed on FLINT exponent types after redundant chunks were pruned; fixed
+   for future runs, but that CRT state was not saved. No inference is drawn.
+   Exact-Q first pressure resultants now saved (585..910 terms); direct
+   second resultant timed out90s. Next: modular second resultants with sharp
+   exact Sylvester degree bounds, or module slimgb multiplier certificate.
    An initial library worker-socket attempt failed before algebra; subsequent
    jobs are local/serial and set TMPDIR inside X30/runs. Modular multiplier
    lifting and a lower-degree conic substitution are the next certificate routes.
@@ -72,6 +79,15 @@ maximum 4 GB. No network or package installation.
   (w=2y-2,7vars9eq). Onlyxyguard, and second case retains D=0 exactly.
   Each .ms is27KB. Scope agent preparing the extra generic-pivot line
   w=y-1 with guard xy(y-1)(y-3); y1 belongs to exception2 and y3 is excluded.
+- Third pivot chart has now exported and passed independent audit:
+  scope_pivotchart_system.ms,6vars8eq,28KB. All-eta pure-torsion raw chart
+  also exported/audited (scope_torsion_all_eta_system). Scope discovered
+  every first-order torsion-only datum is uniquely rational(x,y), no
+  additional denominator strata; a5-variable quadratic export is prepared.
+- Generic quadratic export completed9.8s with exact guarded arithmetic:
+  normalized_mode2_generic.ms/json,8eq7vars163KB. All6 quadratic rows
+  retained directly (no second-geometry pivot assumed). Independent audit
+  prepared. Generic solver currently working atdegree15, no decision yet.
 
 - X28's full eta=-1 generic ideal is reported unit modulo 32003 and 65521;
   msolve rational output reports no solutions. These are not yet our

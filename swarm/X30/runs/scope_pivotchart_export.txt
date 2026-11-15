@@ -1,0 +1,23 @@
+block 2 determinant 48*x**2*y**2
+solved c20 terms 13 den (1, 2, 0, 0)
+solved c2c terms 12 den (1, 2, 0, 0)
+stage 2 seconds 0.855
+block 3 determinant 7962624*x**4*y**7*(y - 1)
+solved c31 terms 42 den (2, 4, 0, 0)
+solved c33 terms 51 den (2, 4, 1, 0)
+solved J terms 51 den (2, 4, 1, 0)
+solved K terms 34 den (2, 3, 1, 0)
+stage 3 seconds 0.938
+block 4 determinant -1911029760*x**3*y**12*(y - 3)
+solved c40 terms 171 den (3, 6, 1, 1)
+solved c42 terms 144 den (3, 6, 1, 1)
+solved c44 terms 143 den (3, 6, 1, 1)
+solved Q terms 109 den (2, 6, 1, 1)
+stage 4 seconds 1.195
+quadratic 2 [1, 0, 2, 2] terms 31 seconds 1.218
+quadratic 3 [0, 2, 2, 2] terms 153 seconds 1.436
+quadratic 3 [2, 0, 2, 2] terms 153 seconds 1.689
+quadratic 4 [0, 3, 2, 2] terms 335 seconds 3.692
+quadratic 4 [1, 2, 2, 2] terms 420 seconds 5.951
+quadratic 4 [3, 0, 2, 2] terms 420 seconds 8.302
+EXACT THIRD-CHART EXPORT PASS 28262 bytes 8.308149576187134 seconds

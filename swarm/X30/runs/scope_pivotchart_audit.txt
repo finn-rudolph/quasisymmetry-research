@@ -1,0 +1,4 @@
+all selected original first-order equations PASS
+all seven exported equations independently reconstructed PASS
+guard x*y*(y-1)*(y-3), fully expanded solver text PASS
+elapsed 0.06748771667480469

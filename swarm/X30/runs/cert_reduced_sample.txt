@@ -1,0 +1,1 @@
+monic 852 sampletails 1000 reducible 0

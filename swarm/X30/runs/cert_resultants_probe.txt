@@ -1,0 +1,2 @@
+PAIR 01 Eterms 228 Edegrees (2, 9, 15) seconds 0.00536799430847168
+RESULTANT 01 terms 585 degrees (0, 24, 35) seconds 0.008862495422363281

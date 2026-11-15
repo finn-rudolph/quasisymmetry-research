@@ -10,7 +10,7 @@ if a.resume:
   for lm,terms in json.loads(gzip.decompress(pathlib.Path(path).read_bytes())):crt[tuple(lm)]={tuple(mon):int(v) for mon,v in terms}
  print('RESUMED',len(primes),'primes',flush=True)
 def parse(status):
- t=b''.join(gzip.decompress(pathlib.Path(p).read_bytes()) for p in status['chunks']).decode();block=t[t.index('[')+1:t.index(']:')];F=[fmpq_mpoly(x.strip(),C) for x in block.split(',') if x.strip()];return {tuple(f.monoms()[0]):{tuple(m):int(c)%prime for m,c in zip(f.monoms(),f.coeffs())} for f in F}
+ t=b''.join(gzip.decompress(pathlib.Path(p).read_bytes()) for p in status['chunks']).decode();block=t[t.index('[')+1:t.index(']:')];F=[fmpq_mpoly(x.strip(),C) for x in block.split(',') if x.strip()];return {tuple(map(int,f.monoms()[0])):{tuple(map(int,m)):int(c)%prime for m,c in zip(f.monoms(),f.coeffs())} for f in F}
 for idx in range(a.max_primes-len(primes)):
  if primes:prime=int(s.nextprime(prime))
  stat=b/('cert_conic_homog_p'+str(prime)+'_status.json')
@@ -72,7 +72,7 @@ else:
  # Save bounded independent chunks of the exact CRT state for a continuation.
  chunks=[];buf=[];nbytes=0
  for lm,poly in sorted(crt.items()):
-  item=[lm,[[mon,str(v)] for mon,v in poly.items()]];text=json.dumps(item)
+  item=[list(map(int,lm)),[[list(map(int,mon)),str(v)] for mon,v in poly.items()]];text=json.dumps(item)
   if nbytes+len(text)>700000 and buf:
    path=str(b/('cert_crt_state_'+str(len(chunks))+'.json.gz'));pathlib.Path(path).write_bytes(gzip.compress(json.dumps(buf).encode(),mtime=0));chunks.append(path);buf=[];nbytes=0
   buf.append(item);nbytes+=len(text)
