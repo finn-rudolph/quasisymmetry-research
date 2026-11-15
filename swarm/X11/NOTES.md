@@ -629,3 +629,26 @@ E=.199105,K4=.0159545,es=.603379. Positive numericalHmin1.0e-12,
 but relativegradient.2266 and Newton norm15.869, hence not stationary.
 Started C_polish2, six stiff corrections, initialtr.2/cap.3, correctiontarget
 5e-11, same acceptance1e-10 and physical guards, 600s budget/1200s hardlimit.
+
+01:40 ET: six stiff corrections succeed where two failed: radius.2 then.3
+accepted with model ratios~.999, f2.42123e-5 ->2.25342e-5 after3 steps,
+E=.21216,K4=.01610,es=.59278,c3.82e-11. PositiveH persists, gradientnonzero.
+Now larger-cap sensitivity is justified by actual model agreement: request
+checkpoint stop, then cap1/initial.6, keeping six stiff corrections and all
+physical/acceptance guards. This is not a claim that the old cap caused a
+minimum; it is an explicit trust-metric sensitivity after correcting curvature.
+
+01:41 ET: C_polish2 ended5 accepted steps at f2.135328905e-5,
+c3.09e-11,E=.223792,K4=.0161363,es=.585233,growth6.624/4.215.
+PositiveH, relativegradient.22246, Newton norm15.844: still distant from
+stationarity. Start C_polish3, six stiff corrections, initialtr.6/cap1,
+600s budget. Same acceptance/physical guards. Current session in tool state;
+no other job active. X5 continuation and scaled-Phi endpoint audit remain.
+
+01:46 ET: C_polish3 at5 steps gives1.891009e-5,E=.25398,K4=.01604,
+es=.56889,growth6.90/5.44,c2.31e-11. Radius.6 fails stage10 retraction
+(one trial c=.249); radius.3 agrees with objective model. Newton/relative
+gradient measures are not approaching stationarity appreciably. Complete
+this round, then X5 using the best validated correction variant. Interior
+descent here remains unresolved; do not invent a physical-boundary claim.
+Current sole session56751; last sync follows this entry.

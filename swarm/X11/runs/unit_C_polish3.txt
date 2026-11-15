@@ -1,0 +1,12 @@
+COLUMN_EQUILIBRATION enabled; internal row scaling False ; original residual norms and physical guards unchanged
+unit_C_polish3 0: f=2.135328910e-05 c=4.25e-11 E=0.22379 G=0.55329 K4=0.01614 C/u=-0.5594 es/u4=0.58523 growth=6.62/4.22 s46rel=4.235e-09 min_guard=m10_gap:1.32 t=6.1
+  accepted=True eig=+1.099e-12..7.267e-06 grad=5.072e-11 trials=2 tr=0.3 last={'radius': 0.3, 'ratio': 0.9963061793906773, 'constraint': 4.3114942975510856e-11, 'objective': 2.0798319885385863e-05, 'guards_violated': {}, 'polish_steps': 4, 'within_tr': True}
+unit_C_polish3 1: f=2.079831989e-05 c=4.31e-11 E=0.22986 G=0.55511 K4=0.01614 C/u=-0.55777 es/u4=0.5816 growth=6.68/4.66 s46rel=4.248e-09 min_guard=m10_gap:1.32 t=58.8
+  accepted=True eig=+1.120e-12..7.470e-06 grad=4.719e-11 trials=2 tr=0.3 last={'radius': 0.3, 'ratio': 0.995232237558411, 'constraint': 4.012131728528116e-11, 'objective': 2.02711773132693e-05, 'guards_violated': {}, 'polish_steps': 3, 'within_tr': True}
+unit_C_polish3 2: f=2.027117731e-05 c=4.01e-11 E=0.23602 G=0.55729 K4=0.01613 C/u=-0.55599 es/u4=0.57809 growth=6.73/4.89 s46rel=4.292e-09 min_guard=m10_gap:1.32 t=108.0
+  accepted=True eig=+1.138e-12..7.719e-06 grad=4.357e-11 trials=2 tr=0.3 last={'radius': 0.3, 'ratio': 0.9880266937068525, 'constraint': 3.4879287709627373e-11, 'objective': 1.9778946632012245e-05, 'guards_violated': {}, 'polish_steps': 3, 'within_tr': True}
+unit_C_polish3 3: f=1.977894663e-05 c=3.49e-11 E=0.24206 G=0.55971 K4=0.01611 C/u=-0.55412 es/u4=0.5748 growth=6.79/5.06 s46rel=4.367e-09 min_guard=m10_gap:1.32 t=157.2
+  accepted=True eig=+1.151e-12..8.022e-06 grad=3.976e-11 trials=2 tr=0.3 last={'radius': 0.3, 'ratio': 0.9842443390698317, 'constraint': 3.536425159886521e-11, 'objective': 1.9323440772870552e-05, 'guards_violated': {}, 'polish_steps': 4, 'within_tr': True}
+unit_C_polish3 4: f=1.932344077e-05 c=3.54e-11 E=0.24809 G=0.56241 K4=0.01608 C/u=-0.55214 es/u4=0.5717 growth=6.84/5.23 s46rel=4.472e-09 min_guard=m10_gap:1.31 t=212.4
+  accepted=True eig=+1.157e-12..8.368e-06 grad=3.579e-11 trials=2 tr=0.3 last={'radius': 0.3, 'ratio': 0.9767788656112296, 'constraint': 2.313076840393586e-11, 'objective': 1.891008987807472e-05, 'guards_violated': {}, 'polish_steps': 4, 'within_tr': True}
+unit_C_polish3 5: f=1.891008988e-05 c=2.31e-11 E=0.25398 G=0.56504 K4=0.01604 C/u=-0.55014 es/u4=0.56889 growth=6.9/5.44 s46rel=4.600e-09 min_guard=m10_gap:1.31 t=270.9

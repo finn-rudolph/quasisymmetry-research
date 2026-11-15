@@ -134,3 +134,24 @@ The search also tests M19's projector-free compatibility expression through
 phi_chart.py, using a rotationally invariant physical tensor norm. This is a
 distinct normalized objective; its trajectories are excluded from the main
 chart-residual plot. All such outputs carry objective_name in their JSON.
+
+Later C runs test up to six stiff-mode corrections (--polish-rounds 6),
+instead of the default two, still capped individually at5% of the trust
+radius. The final actual low displacement must remain within the trust ball;
+six corrections are not assumed to satisfy this automatically. The original
+Hessian model prediction and measured objective decrease govern acceptance.
+These runs also test a larger trust cap after smaller steps agree with the
+model. Failed larger trials are retained; in C the radius.6 trials fail
+stage10 retraction even when radius.3 works. This is numerical algorithm
+evidence, not a statement about a geometric boundary.
+
+C corrector targets are relaxed to2e-11 and then5e-11 as post-fiber float
+errors remain around3-5e-11. The accepted stage10 threshold stays1e-10.
+Reported residuals are the measured values, not the requested targets.
+Positive-Hessian checkpoints now log the unconstrained Newton-step norm;
+a positive Hessian and a small absolute gradient are insufficient for a
+minimum when that step remains large or the relative gradient is nonzero.
+
+Rank and physical guards are checked at the accepted jets and trial endpoints.
+No claim is made that every continuous interpolation between them satisfies
+the same guards. Later logs also retain signed beta0 beta_p/|u0|^2.
