@@ -26,3 +26,22 @@ repository or ancestor chain. All outputs remain in X11; Python uses sw run X11.
    checkpoints and JSONL; try tangent-displaced new starts varying C/u and es/u4.
 3. Validate derivatives and repeat interesting endpoints under rescaling/rho.
 4. Record evidence honestly and write result.md only after runs have ended.
+
+## Round 1 implementation / partial baseline
+- Added search.py: guarded normalized trust-region Newton, exact AD Hessian,
+  stage-10 retraction + fiber optimization; decimal checkpoint and JSONL per
+  iterate/trial. method.md defines scales and all guard thresholds.
+- Baseline audit is running serially on eight saved endpoints. b1 and X5 values
+  reproduce prior normalized residuals (4.2235e-5 and 6.2389e-5).
+- B normalized residual=6.9763e-8, E=.01945, K4=.002419, negative Hessian
+  eigenvalues (minimum -1.56e-13). Thus its small gradient 3.58e-14 alone is not
+  evidence of a positive minimum. Evidence: float64 CLAIM, baseline.json.
+- Copied M15 branch generation into new_branch.py with imports redirected to
+  read-only M15 and outputs automatically local X11/runs. Fresh profile choices
+  planned: (C0,u0)=(.5,1.4),(-.3,1.2), seeds 11,12.
+
+Round 1 complete: all eight endpoints audited; baseline runtime 177s. No zero.
+M2 endpoint (converted rho=.5 -> .3) has normalized residual 2.028e-7 and
+positive Hessian at the point (smallest 1.16e-15), but nonzero gradient and a
+very flat direction: it needs actual continuation, not a minimum declaration.
+The first continuation batch uses B, X5 b1, M2, and C (20 Newton steps each).
