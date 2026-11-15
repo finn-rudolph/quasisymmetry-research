@@ -26,7 +26,8 @@ if a.preproject_top:
     before=np.linalg.norm(F0[rr]);y[cc]-=vv[:rank].T@((uu[:,:rank].T@F0[rr])/ss[:rank])
     F0=St.F(y)
     print('TOP_PROJECTION',before,'->',np.linalg.norm(F0[rr]),'rank',rank,
-          'gap',ss[rank-1]/max(ss[rank],1e-300),'stage9',np.linalg.norm(F0[St.lv<=9]),flush=True)
+          'gap',ss[rank-1]/max(ss[rank],1e-300) if rank<len(ss) else float('inf'),
+          'stage9',np.linalg.norm(F0[St.lv<=9]),flush=True)
 target=np.zeros_like(F0);target[St.lv==10]=F0[St.lv==10]
 print('START',a.tag,'stage9',np.linalg.norm(F0[St.lv<=9]),'stage10',np.linalg.norm(target),flush=True)
 tau,dt=0.,.1;t0=time.time();records=[];accepted=0;prior_seconds=0.

@@ -326,3 +326,9 @@ Now stage11 guarded Newton, tag unit_E_new, releasing the extra held-es row,
 8 low directions;420s checkpoint budget, up to1000 steps. First inspect all
 physical guards; source feasibility is established independently of those.
 Still pending D held-es/top-projected seed attempt, M2/x5/C continuation rounds.
+
+New E search is productive: by step8 f4.40839e-7, c1.35e-13,
+E1.573,G .90822,K4 .01043,C/u=-.11882,es .23497,growth4.88/5.41.
+K4 initially declined then turned upward; all physical guards remain inactive.
+Thus this finite descent cannot be described simply as magnetic-guard drift.
+Current job unit_E_new (session78477),420s budget, then continue if promising.
