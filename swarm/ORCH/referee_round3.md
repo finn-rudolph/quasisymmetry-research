@@ -648,3 +648,16 @@ Rerun here: `verify_terminal.py` (terminal cancellation and E1/E2/E4 completion 
   (1,-2) term near precise QA. Not a lower bound elsewhere.
 - **Fourth order: unresolved** (the residual keeps falling with nf while higher derivatives of the expansion grow;
   X8 correctly declines to call it an obstruction).
+
+## M17 (Claude; second referee of the round-3 results stated as proved), ended 14 Nov
+
+`swarm/M17/audit.md`. No error and no real gap: Theorem C (M12, X2) re-derived and reproduced by independent
+Cartesian code at a new prime (seeds A, C, D: general form N = 9 top nullities [17, 30, 36, 37, ..., 43], rank
+507/550; Boozer N = 7 [7, 11, 12, 13]; random divergence-free fields give N + 8, 2N + 12, 2N + 18 for N = 7..11, i.e.
+D3's bound); X10 Theorems 1, 3, 4, Lemma 5, Theorem 6, Corollaries 7-8; X7 Lemmas 1-2; X4 Lemma R (now checked in
+full); M14 Lemma F and the counterexample; X6.1-X6.4, X6.6 (the jet re-derived independently); X3's certificate
+logic (bounds outward, 645 -> 561 reduction, Killing minor); M11's (A3), M6's Theorem B', Prop. C*, Cor. B2'.
+Typo in M11 Lemma 2 (image space P_{m-2}, not P_{m-3}); kernel dimension unaffected. Remark: under weak QS Lemma F
+gives frame symmetries a(psi) u; the report states it for strong QS, which is right.
+Rerun here: `cart_kernel.py 7 boozer seedD 4` (top nullities [7, 11, 12, 13] at p = 50331653): as recorded; and the
+saved general-form random N = 11 run shows [19, 34, 40] = N + 8, 2N + 12, 2N + 18.

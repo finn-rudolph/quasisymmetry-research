@@ -788,8 +788,10 @@ V1--V3) and L3's ranks at turning points and at $\J\cdot\B=0$.
 Claude lanes M1--M16 continued the open items and remaining leads of Section~\ref{sec:round2}; Codex lanes
 X1--X9 followed as core blocks became free (X9 drafted this section; the orchestrator checked it against the referee
 report and edited it). The ended lanes covered here are
-M1--M16 and X2--X6. The orchestrator read the proofs and reran selected certificates; its verdicts, including
-corrections, are in \path{swarm/ORCH/referee_round3.md}. No field meeting all the toroidal acceptance tests and
+M1--M17 and X2--X10. The orchestrator read the proofs and reran selected certificates; its verdicts, including
+corrections, are in \path{swarm/ORCH/referee_round3.md}. A second referee (M17) then re-derived every result stated
+below as proved, found no error or gap, and reproduced Theorem C's exact ranks with independent Cartesian code at a
+new prime (\path{swarm/M17/audit.md}). No field meeting all the toroidal acceptance tests and
 no complete nonexistence proof emerged. A local exact example changes the interpretation of class (b).
 
 \subsection{Proved and refereed}
@@ -901,6 +903,23 @@ symmetry already in the $\chi$ 5-jet; here $F=B^2$, $G=\B\cdot\nabla F$. The nea
 a smooth 33-dimensional family. The reproduced contraction has radius $10^{-40}$ and ratio below
 $2.2\times10^{-6}$, using 110-digit interval arithmetic and IEEE754 round-to-nearest matrix products.
 This certifies a finite jet, not a vacuum field or its extension to stage 10.
+\item[Magnetic symmetry forces rank one (X7, \path{theorem.md}, Lemma 2).]
+Let $[\uu,\B]=0$ and $\uu(F)=0$, $F=B^2$, $G=\B\cdot\nabla F$. A Euclidean Killing field $K$ preserving $\B$
+annihilates $F$ and $G$, as $\uu$ does; if $K$ and $\uu$ are independent, $dF\wedge dG=0$. On the rank-two stratum
+$dF\wedge dG\ne0$ therefore $\uu=fK$, and with $(\operatorname{sym}\nabla\uu)\B=0$ (strong QS, automatic for the
+vacuum witness system) $f$ is constant: a magnetic symmetry forces $\uu$ to be Killing. All magnetically symmetric
+class-(b) germs (X4's family; X7's translation-invariant vacuum families, which exist) have rank one.
+\item[Rank one is impossible on nested quasisymmetric tori (X10, \path{theorem.md}).]
+If $dF\wedge dG\equiv0$ on a compact weak-QS torus fibration, every torus is isodynamic or all tori share the same
+minimum and maximum of $F$ (Theorem 1, smooth). Around a regular closed axis of an equilibrium with $p=P(\psi)$
+(including vacuum and force-free) and $C=c(\psi)$, or with dense-line tori accumulating at the axis, $F$ is constant
+on the axis (the alternative $\uu=0$ there would force zero axis curvature), so the tori's range of $F$ shrinks to a
+point and rank one forces $|\B|$ constant on the surfaces (Theorem 3). For vacuum no axis is needed: the common
+maximum would be an interior maximum of the subharmonic $F$ (Theorem 4); analytic closed-line families with $P'\ne0$
+are covered too (Theorem 6). Consequently (Corollary 8, analytic case) a solution of the problem in these settings
+has jets in $\{dF\wedge dG\ne0,\ G\ne0\}$ on an open dense set, where by X7 a magnetic symmetry forces symmetry.
+The stage counts on the rank-two stratum are therefore exactly the relevant local questions. Not covered: weak
+force-free fields with $\uu=0$ on the axis and non-flux $C$, and shells without an axis outside vacuum.
 \end{description}
 
 \subsection{The magnetically symmetric class-(b) germ}
@@ -914,14 +933,15 @@ It satisfies exact force balance and strong quasisymmetry, with $C=A^2\alpha k\n
 $\uu$; $\B\cdot\nabla B^2=2A^3\alpha^2rL$ is non-zero where $L\ne0$.
 But $\partial_z\B=0$, $p_z=A^2\alpha\ne0$ precludes compact pressure surfaces, and the field is multivalued
 around a full annulus. It is not a solution of the search brief. Lemma R classifies the MHS members of
-M14's regular, twisted, non-Killing Riccati chart with $\uu(p)=0$ as this family (accepted, checked in outline);
+M14's regular, twisted, non-Killing Riccati chart with $\uu(p)=0$ as this family (checked in full by the second referee);
 it does not classify all fields with a magnetic symmetry.
 
 The analytic chart construction in \path{swarm/X4/chart_seed.md} and \path{swarm/X5/exact_seed.md}
 gives regular solutions of the chart equations at \emph{every} order. Therefore class-(b) jets do not end at
 any finite stage. Counts can only hope to exclude their \emph{magnetically non-symmetric} part; searches must
 also exclude the locus $\B$ symmetric but $\uu$ not Killing. Lemma F excludes this locus in its global nested-torus
-setting, but not locally. The orchestrator's initial \texttt{FOUND} bulletin tag for this germ was withdrawn.
+setting, but not locally; by X7 and X10 (Section above) it is confined to the rank-one stratum, which nested
+quasisymmetric tori avoid. The orchestrator's initial \texttt{FOUND} bulletin tag for this germ was withdrawn.
 
 At one rational base, X4's exact finite-field calculations find an indefinite quadratic obstruction for
 amplitude and screw drifts. Both quadratic-null mixtures lift to second order but fail at cubic order, including
@@ -964,7 +984,16 @@ $|o|=0.09557$ near P2's family, and found a third-order zero to $7.8\times10^{-1
 zero from two seeds. M10's derivative tests at three stellarator-symmetric $n=2$ points suggest $o\in\mathbb R^4$
 depends only on $(\bar\eta,\iota_0,p'(0))\in\mathbb R^3$ there; a factorisation on the whole locus was not shown.
 This explains the difficulty at the level of a count. No fifth-order seed was found; other modes and asymmetric
-bases remain untested. The vacuum tower about a genuinely three-dimensional axis was set up but not run by M10/M16.
+bases remain untested.
+\item[Vacuum near-axis tower about a non-planar axis (X8).]
+A regular non-planar second-order vacuum construction converges spectrally (terminal residual $3.6\times10^{-11}$ at
+17 Fourier harmonics). At third order, in one stellarator-symmetric QA basin ($n_{fp}=2$), the terminal residual
+converges in resolution to a positive stationary value with a numerically positive-definite Hessian:
+$4.64\times10^{-6}$ with the axis amplitude free (17 and 21 harmonics agree to 0.02\%). This is a resolved
+third-order obstruction in that basin, consistent with M13's cubic $(1,-2)$ term and with Garren--Boozer. X8's
+function count gives balances $+1,-1,-4$ at orders 2, 3, 4, so third order is already overdetermined (M10 had
+written ``balanced''). The fourth-order residual keeps falling with resolution while the expansion roughens:
+unresolved. X8's formal terminal-completion lemmas are written out in \path{swarm/X8/terminal_reduction.md}.
 \item[QA and QH optimisation (M5, M13).]
 M5's axis-relative validation gave QA maximum breaking mode $\le7\times10^{-8}$ and rms $\le1.3\times10^{-7}$
 on six surfaces up to $\rho=0.3$, with a 1.05\% field change. Its positive Hessian test covered ten
@@ -1024,10 +1053,11 @@ These were not report sentences at this snapshot; their corrected forms are used
       any formal tower. QA scaling in other basins and a converged, independently validated QH test.
 \item X1, running at the time of writing: the high-precision local closed-line decision near Taylor degree 63
       and the unresolved periodic tests. % TODO X1
-\item X7, running at the time of writing: classify the locus of magnetically symmetric class-(b) fields,
-      audit earlier searches for attraction to it, and search with that locus excluded. % TODO X7
-\item X8, running at the time of writing: the vacuum near-axis tower about a genuinely three-dimensional
-      closed axis and its fourth-order floor versus resolution and axis amplitude. % TODO X8
+\item X11 and X12, running at the time of writing: the stage counts on the rank-two stratum (MHS chart stage 11,
+      vacuum stage 10) with guards against the symmetric locus and the rank-one boundary. % TODO X11, X12
+\item M18, running at the time of writing: an exact or structural route to vacuum stage 10 on the rank-two stratum,
+      including the reduction to stellarator-symmetric jets on the symmetry line. % TODO M18
+\item The near-axis fourth order (X8 unresolved), other QA/QH basins, and the rank-one exceptions X10 leaves open.
 \end{itemize}
 
 \section{Files}
