@@ -1,5 +1,9 @@
 from manifold import *
-M=Constrained(sys.argv[1] if len(sys.argv)>1 else 'swarm/X3/runs/certcenter_decimal.json');G=Guards(M.E);y,ok,err,_=M.correct(M.E.y0);assert ok
+M=Constrained(sys.argv[1] if len(sys.argv)>1 else 'swarm/X3/runs/certcenter_decimal.json');G=Guards(M.E)
+if len(sys.argv)>2 and sys.argv[2]=='fixk':
+    th=np.array(json.loads(Path(sys.argv[1]).read_text())['thresholds']);th[3]*=1.001
+    M.extra=(Guards(M.E,thresholds=th),[4])
+y,ok,err,_=M.correct(M.E.y0);assert ok
 c=M.evaluate(y);rng=np.random.default_rng(16);d=rng.normal(size=c['dim']);d/=np.linalg.norm(d);v=c['T']@d
 print('BASE',{k:c[k] for k in ['phi','constraints','dim','rank9','rankfiber','ranklow','gap9','gapfiber','gaplow','multiplier_defect']},flush=True)
 for eps in [1e-3,1e-4,1e-5]:
