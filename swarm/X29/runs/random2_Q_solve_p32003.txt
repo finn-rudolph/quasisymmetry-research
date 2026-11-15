@@ -1,0 +1,1 @@
+RUN ['msolve', '-f', '/proc/self/fd/3', '-o', 'swarm/X29/runs/random2_Q_L11_msolve_p32003_slice0.answer.txt', '-t', '4', '-v', '2', '-g', '1'] timeout 150

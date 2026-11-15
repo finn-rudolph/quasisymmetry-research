@@ -146,3 +146,16 @@ CRT run first6primes succeeded in all modular lifts (3457 multiplier
 terms each), but122bits insufficient for rational reconstruction. Extended
 run (root session89673) uses up to80 additional largeprimes,300s budget,
 log runs/a0_alt_modlift_extended_driver.txt. Only exactQ identity accepted.
+
+Seeded rational sweep ACTIVE (session19207, SW_TIMEOUT2400): six random
+nonzero-a/h/k/s slices, exact-Q modelonce then2prime solves, permodel180s,
+perprime150s. runs/random_sweep.json/txt. random1=(2,-1/2,2,-3/2,-1)
+is UNIT atbothprimes (79s each); random2nowbuilding. All earlierheavyjobs
+ended. The86prime CRT run ended after161s,2514bits, still NO Q identity.
+
+Promising alternativecertificate: fixed multiplier support gives2765
+monomial rows×3457unknown coefficients,349518nnz; no simple structural
+rank deficit. Full row rank modp would prove Q unit via a nonzero minor,
+without rational coefficient recovery. Helper preparing exact matrix
+rank tool; root will run it serially at a future model boundary (never
+concurrently with anotherheavyjob). Artifact support_census.py/json.

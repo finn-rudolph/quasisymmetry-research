@@ -1,0 +1,1570 @@
+{
+  "source": "swarm/X29/runs/a0_alt_modlift.json",
+  "primes": 86,
+  "total_modulus_bits": 2514,
+  "identical_supports_at_all_primes": true,
+  "support_changes_vs_first": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "term_profile": [
+    23,
+    158,
+    235,
+    235,
+    314,
+    317,
+    437,
+    437,
+    583,
+    718
+  ],
+  "sampled_coefficients": [
+    {
+      "multiplier": 1,
+      "monomial": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "multiplier": 1,
+      "monomial": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "multiplier": 1,
+      "monomial": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "multiplier": 1,
+      "monomial": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "multiplier": 1,
+      "monomial": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "multiplier": 1,
+      "monomial": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "multiplier": 1,
+      "monomial": [
+        0,
+        0,
+        0,
+        0,
+        2
+      ]
+    },
+    {
+      "multiplier": 1,
+      "monomial": [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "multiplier": 1,
+      "monomial": [
+        0,
+        0,
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "multiplier": 1,
+      "monomial": [
+        0,
+        0,
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "multiplier": 1,
+      "monomial": [
+        0,
+        0,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "multiplier": 1,
+      "monomial": [
+        0,
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "multiplier": 1,
+      "monomial": [
+        0,
+        1,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "multiplier": 1,
+      "monomial": [
+        0,
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "multiplier": 1,
+      "monomial": [
+        1,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "multiplier": 1,
+      "monomial": [
+        1,
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "multiplier": 1,
+      "monomial": [
+        0,
+        0,
+        0,
+        0,
+        3
+      ]
+    },
+    {
+      "multiplier": 1,
+      "monomial": [
+        0,
+        0,
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "multiplier": 1,
+      "monomial": [
+        0,
+        0,
+        0,
+        2,
+        1
+      ]
+    },
+    {
+      "multiplier": 1,
+      "monomial": [
+        0,
+        0,
+        0,
+        3,
+        0
+      ]
+    },
+    {
+      "multiplier": 1,
+      "monomial": [
+        1,
+        0,
+        0,
+        0,
+        2
+      ]
+    },
+    {
+      "multiplier": 1,
+      "monomial": [
+        1,
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "multiplier": 1,
+      "monomial": [
+        1,
+        0,
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "multiplier": 2,
+      "monomial": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "multiplier": 2,
+      "monomial": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "multiplier": 2,
+      "monomial": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "multiplier": 2,
+      "monomial": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "multiplier": 2,
+      "monomial": [
+        1,
+        0,
+        2,
+        1,
+        2
+      ]
+    },
+    {
+      "multiplier": 2,
+      "monomial": [
+        1,
+        0,
+        2,
+        2,
+        1
+      ]
+    },
+    {
+      "multiplier": 2,
+      "monomial": [
+        1,
+        0,
+        3,
+        0,
+        2
+      ]
+    },
+    {
+      "multiplier": 2,
+      "monomial": [
+        1,
+        0,
+        3,
+        1,
+        1
+      ]
+    },
+    {
+      "multiplier": 2,
+      "monomial": [
+        1,
+        0,
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "multiplier": 2,
+      "monomial": [
+        1,
+        0,
+        0,
+        2,
+        1
+      ]
+    },
+    {
+      "multiplier": 3,
+      "monomial": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "multiplier": 3,
+      "monomial": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "multiplier": 3,
+      "monomial": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "multiplier": 3,
+      "monomial": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "multiplier": 3,
+      "monomial": [
+        1,
+        0,
+        3,
+        1,
+        2
+      ]
+    },
+    {
+      "multiplier": 3,
+      "monomial": [
+        1,
+        0,
+        3,
+        2,
+        1
+      ]
+    },
+    {
+      "multiplier": 3,
+      "monomial": [
+        1,
+        0,
+        4,
+        0,
+        2
+      ]
+    },
+    {
+      "multiplier": 3,
+      "monomial": [
+        1,
+        0,
+        4,
+        1,
+        1
+      ]
+    },
+    {
+      "multiplier": 3,
+      "monomial": [
+        0,
+        0,
+        1,
+        0,
+        4
+      ]
+    },
+    {
+      "multiplier": 3,
+      "monomial": [
+        0,
+        0,
+        1,
+        1,
+        3
+      ]
+    },
+    {
+      "multiplier": 4,
+      "monomial": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "multiplier": 4,
+      "monomial": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "multiplier": 4,
+      "monomial": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "multiplier": 4,
+      "monomial": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "multiplier": 4,
+      "monomial": [
+        1,
+        0,
+        3,
+        1,
+        2
+      ]
+    },
+    {
+      "multiplier": 4,
+      "monomial": [
+        1,
+        0,
+        3,
+        2,
+        1
+      ]
+    },
+    {
+      "multiplier": 4,
+      "monomial": [
+        1,
+        0,
+        4,
+        0,
+        2
+      ]
+    },
+    {
+      "multiplier": 4,
+      "monomial": [
+        1,
+        0,
+        4,
+        1,
+        1
+      ]
+    },
+    {
+      "multiplier": 4,
+      "monomial": [
+        0,
+        0,
+        1,
+        0,
+        4
+      ]
+    },
+    {
+      "multiplier": 4,
+      "monomial": [
+        0,
+        0,
+        1,
+        1,
+        3
+      ]
+    },
+    {
+      "multiplier": 5,
+      "monomial": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "multiplier": 5,
+      "monomial": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "multiplier": 5,
+      "monomial": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "multiplier": 5,
+      "monomial": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "multiplier": 5,
+      "monomial": [
+        0,
+        0,
+        5,
+        1,
+        2
+      ]
+    },
+    {
+      "multiplier": 5,
+      "monomial": [
+        0,
+        0,
+        5,
+        2,
+        1
+      ]
+    },
+    {
+      "multiplier": 5,
+      "monomial": [
+        1,
+        0,
+        5,
+        0,
+        2
+      ]
+    },
+    {
+      "multiplier": 5,
+      "monomial": [
+        1,
+        0,
+        5,
+        1,
+        1
+      ]
+    },
+    {
+      "multiplier": 5,
+      "monomial": [
+        1,
+        0,
+        1,
+        0,
+        3
+      ]
+    },
+    {
+      "multiplier": 5,
+      "monomial": [
+        1,
+        0,
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "multiplier": 6,
+      "monomial": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "multiplier": 6,
+      "monomial": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "multiplier": 6,
+      "monomial": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "multiplier": 6,
+      "monomial": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "multiplier": 6,
+      "monomial": [
+        0,
+        0,
+        5,
+        1,
+        2
+      ]
+    },
+    {
+      "multiplier": 6,
+      "monomial": [
+        0,
+        0,
+        5,
+        2,
+        1
+      ]
+    },
+    {
+      "multiplier": 6,
+      "monomial": [
+        1,
+        0,
+        5,
+        0,
+        2
+      ]
+    },
+    {
+      "multiplier": 6,
+      "monomial": [
+        1,
+        0,
+        5,
+        1,
+        1
+      ]
+    },
+    {
+      "multiplier": 6,
+      "monomial": [
+        1,
+        0,
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "multiplier": 6,
+      "monomial": [
+        1,
+        0,
+        1,
+        2,
+        1
+      ]
+    },
+    {
+      "multiplier": 7,
+      "monomial": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "multiplier": 7,
+      "monomial": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "multiplier": 7,
+      "monomial": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "multiplier": 7,
+      "monomial": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "multiplier": 7,
+      "monomial": [
+        0,
+        0,
+        6,
+        1,
+        2
+      ]
+    },
+    {
+      "multiplier": 7,
+      "monomial": [
+        0,
+        0,
+        6,
+        2,
+        1
+      ]
+    },
+    {
+      "multiplier": 7,
+      "monomial": [
+        1,
+        0,
+        6,
+        0,
+        2
+      ]
+    },
+    {
+      "multiplier": 7,
+      "monomial": [
+        1,
+        0,
+        6,
+        1,
+        1
+      ]
+    },
+    {
+      "multiplier": 7,
+      "monomial": [
+        0,
+        0,
+        0,
+        3,
+        3
+      ]
+    },
+    {
+      "multiplier": 7,
+      "monomial": [
+        0,
+        0,
+        0,
+        4,
+        2
+      ]
+    },
+    {
+      "multiplier": 8,
+      "monomial": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "multiplier": 8,
+      "monomial": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "multiplier": 8,
+      "monomial": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "multiplier": 8,
+      "monomial": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "multiplier": 8,
+      "monomial": [
+        0,
+        0,
+        6,
+        1,
+        2
+      ]
+    },
+    {
+      "multiplier": 8,
+      "monomial": [
+        0,
+        0,
+        6,
+        2,
+        1
+      ]
+    },
+    {
+      "multiplier": 8,
+      "monomial": [
+        1,
+        0,
+        6,
+        0,
+        2
+      ]
+    },
+    {
+      "multiplier": 8,
+      "monomial": [
+        1,
+        0,
+        6,
+        1,
+        1
+      ]
+    },
+    {
+      "multiplier": 8,
+      "monomial": [
+        0,
+        0,
+        0,
+        3,
+        3
+      ]
+    },
+    {
+      "multiplier": 8,
+      "monomial": [
+        0,
+        0,
+        0,
+        4,
+        2
+      ]
+    },
+    {
+      "multiplier": 9,
+      "monomial": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "multiplier": 9,
+      "monomial": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "multiplier": 9,
+      "monomial": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "multiplier": 9,
+      "monomial": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "multiplier": 9,
+      "monomial": [
+        0,
+        0,
+        7,
+        1,
+        2
+      ]
+    },
+    {
+      "multiplier": 9,
+      "monomial": [
+        0,
+        0,
+        7,
+        2,
+        1
+      ]
+    },
+    {
+      "multiplier": 9,
+      "monomial": [
+        1,
+        0,
+        7,
+        0,
+        2
+      ]
+    },
+    {
+      "multiplier": 9,
+      "monomial": [
+        1,
+        0,
+        7,
+        1,
+        1
+      ]
+    },
+    {
+      "multiplier": 9,
+      "monomial": [
+        1,
+        0,
+        1,
+        4,
+        0
+      ]
+    },
+    {
+      "multiplier": 9,
+      "monomial": [
+        1,
+        0,
+        2,
+        0,
+        3
+      ]
+    },
+    {
+      "multiplier": 10,
+      "monomial": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "multiplier": 10,
+      "monomial": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "multiplier": 10,
+      "monomial": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "multiplier": 10,
+      "monomial": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "multiplier": 10,
+      "monomial": [
+        1,
+        0,
+        6,
+        1,
+        2
+      ]
+    },
+    {
+      "multiplier": 10,
+      "monomial": [
+        1,
+        0,
+        6,
+        2,
+        1
+      ]
+    },
+    {
+      "multiplier": 10,
+      "monomial": [
+        1,
+        0,
+        7,
+        0,
+        2
+      ]
+    },
+    {
+      "multiplier": 10,
+      "monomial": [
+        1,
+        0,
+        7,
+        1,
+        1
+      ]
+    },
+    {
+      "multiplier": 10,
+      "monomial": [
+        2,
+        1,
+        1,
+        2,
+        0
+      ]
+    },
+    {
+      "multiplier": 10,
+      "monomial": [
+        2,
+        1,
+        2,
+        0,
+        1
+      ]
+    }
+  ],
+  "reconstruction_experiments": [
+    {
+      "skip_initial_primes": 0,
+      "training_primes": 8,
+      "training_modulus_bits": 182,
+      "selected_coefficients": 113,
+      "strict_reconstructable": 76,
+      "strict_held_out_pass": 0,
+      "common_factor_cancelled_held_out_pass": 0,
+      "held_out_primes": [
+        1000001581,
+        1000001617,
+        1000001621,
+        1000001633,
+        1000001647
+      ]
+    },
+    {
+      "skip_initial_primes": 0,
+      "training_primes": 20,
+      "training_modulus_bits": 541,
+      "selected_coefficients": 113,
+      "strict_reconstructable": 67,
+      "strict_held_out_pass": 0,
+      "common_factor_cancelled_held_out_pass": 0,
+      "held_out_primes": [
+        1000001581,
+        1000001617,
+        1000001621,
+        1000001633,
+        1000001647
+      ]
+    },
+    {
+      "skip_initial_primes": 0,
+      "training_primes": 40,
+      "training_modulus_bits": 1139,
+      "selected_coefficients": 113,
+      "strict_reconstructable": 76,
+      "strict_held_out_pass": 0,
+      "common_factor_cancelled_held_out_pass": 0,
+      "held_out_primes": [
+        1000001581,
+        1000001617,
+        1000001621,
+        1000001633,
+        1000001647
+      ]
+    },
+    {
+      "skip_initial_primes": 0,
+      "training_primes": 64,
+      "training_modulus_bits": 1856,
+      "selected_coefficients": 113,
+      "strict_reconstructable": 71,
+      "strict_held_out_pass": 0,
+      "common_factor_cancelled_held_out_pass": 0,
+      "held_out_primes": [
+        1000001581,
+        1000001617,
+        1000001621,
+        1000001633,
+        1000001647
+      ]
+    },
+    {
+      "skip_initial_primes": 0,
+      "training_primes": 81,
+      "training_modulus_bits": 2365,
+      "selected_coefficients": 113,
+      "strict_reconstructable": 61,
+      "strict_held_out_pass": 0,
+      "common_factor_cancelled_held_out_pass": 0,
+      "held_out_primes": [
+        1000001581,
+        1000001617,
+        1000001621,
+        1000001633,
+        1000001647
+      ]
+    },
+    {
+      "skip_initial_primes": 4,
+      "training_primes": 8,
+      "training_modulus_bits": 240,
+      "selected_coefficients": 113,
+      "strict_reconstructable": 70,
+      "strict_held_out_pass": 0,
+      "common_factor_cancelled_held_out_pass": 0,
+      "held_out_primes": [
+        1000001581,
+        1000001617,
+        1000001621,
+        1000001633,
+        1000001647
+      ]
+    },
+    {
+      "skip_initial_primes": 4,
+      "training_primes": 20,
+      "training_modulus_bits": 598,
+      "selected_coefficients": 113,
+      "strict_reconstructable": 70,
+      "strict_held_out_pass": 0,
+      "common_factor_cancelled_held_out_pass": 0,
+      "held_out_primes": [
+        1000001581,
+        1000001617,
+        1000001621,
+        1000001633,
+        1000001647
+      ]
+    },
+    {
+      "skip_initial_primes": 4,
+      "training_primes": 40,
+      "training_modulus_bits": 1196,
+      "selected_coefficients": 113,
+      "strict_reconstructable": 64,
+      "strict_held_out_pass": 0,
+      "common_factor_cancelled_held_out_pass": 0,
+      "held_out_primes": [
+        1000001581,
+        1000001617,
+        1000001621,
+        1000001633,
+        1000001647
+      ]
+    },
+    {
+      "skip_initial_primes": 4,
+      "training_primes": 64,
+      "training_modulus_bits": 1914,
+      "selected_coefficients": 113,
+      "strict_reconstructable": 79,
+      "strict_held_out_pass": 0,
+      "common_factor_cancelled_held_out_pass": 0,
+      "held_out_primes": [
+        1000001581,
+        1000001617,
+        1000001621,
+        1000001633,
+        1000001647
+      ]
+    },
+    {
+      "skip_initial_primes": 4,
+      "training_primes": 77,
+      "training_modulus_bits": 2303,
+      "selected_coefficients": 113,
+      "strict_reconstructable": 67,
+      "strict_held_out_pass": 0,
+      "common_factor_cancelled_held_out_pass": 0,
+      "held_out_primes": [
+        1000001581,
+        1000001617,
+        1000001621,
+        1000001633,
+        1000001647
+      ]
+    },
+    {
+      "skip_initial_primes": 10,
+      "training_primes": 8,
+      "training_modulus_bits": 240,
+      "selected_coefficients": 113,
+      "strict_reconstructable": 80,
+      "strict_held_out_pass": 0,
+      "common_factor_cancelled_held_out_pass": 0,
+      "held_out_primes": [
+        1000001581,
+        1000001617,
+        1000001621,
+        1000001633,
+        1000001647
+      ]
+    },
+    {
+      "skip_initial_primes": 10,
+      "training_primes": 20,
+      "training_modulus_bits": 598,
+      "selected_coefficients": 113,
+      "strict_reconstructable": 72,
+      "strict_held_out_pass": 0,
+      "common_factor_cancelled_held_out_pass": 0,
+      "held_out_primes": [
+        1000001581,
+        1000001617,
+        1000001621,
+        1000001633,
+        1000001647
+      ]
+    },
+    {
+      "skip_initial_primes": 10,
+      "training_primes": 40,
+      "training_modulus_bits": 1196,
+      "selected_coefficients": 113,
+      "strict_reconstructable": 67,
+      "strict_held_out_pass": 0,
+      "common_factor_cancelled_held_out_pass": 0,
+      "held_out_primes": [
+        1000001581,
+        1000001617,
+        1000001621,
+        1000001633,
+        1000001647
+      ]
+    },
+    {
+      "skip_initial_primes": 10,
+      "training_primes": 64,
+      "training_modulus_bits": 1914,
+      "selected_coefficients": 113,
+      "strict_reconstructable": 68,
+      "strict_held_out_pass": 0,
+      "common_factor_cancelled_held_out_pass": 0,
+      "held_out_primes": [
+        1000001581,
+        1000001617,
+        1000001621,
+        1000001633,
+        1000001647
+      ]
+    },
+    {
+      "skip_initial_primes": 10,
+      "training_primes": 71,
+      "training_modulus_bits": 2123,
+      "selected_coefficients": 113,
+      "strict_reconstructable": 70,
+      "strict_held_out_pass": 0,
+      "common_factor_cancelled_held_out_pass": 0,
+      "held_out_primes": [
+        1000001581,
+        1000001617,
+        1000001621,
+        1000001633,
+        1000001647
+      ]
+    }
+  ],
+  "held_out_candidates": [],
+  "within_multiplier_ratio_experiments": [
+    {
+      "multiplier": 1,
+      "tested": 22,
+      "held_out_pass": 0
+    },
+    {
+      "multiplier": 2,
+      "tested": 9,
+      "held_out_pass": 0
+    },
+    {
+      "multiplier": 3,
+      "tested": 9,
+      "held_out_pass": 0
+    },
+    {
+      "multiplier": 4,
+      "tested": 9,
+      "held_out_pass": 0
+    },
+    {
+      "multiplier": 5,
+      "tested": 9,
+      "held_out_pass": 0
+    },
+    {
+      "multiplier": 6,
+      "tested": 9,
+      "held_out_pass": 0
+    },
+    {
+      "multiplier": 7,
+      "tested": 9,
+      "held_out_pass": 0
+    },
+    {
+      "multiplier": 8,
+      "tested": 9,
+      "held_out_pass": 0
+    },
+    {
+      "multiplier": 9,
+      "tested": 9,
+      "held_out_pass": 0
+    },
+    {
+      "multiplier": 10,
+      "tested": 9,
+      "held_out_pass": 0
+    }
+  ],
+  "fixed_support_linear_system": {
+    "restricted_support_columns": 3457,
+    "restricted_product_rows": 2765,
+    "restricted_exact_nonzero_entries": 349518,
+    "rank_upper_bound": 2765,
+    "forced_nullity_lower_bound": 692,
+    "multiplier_max_degrees": [
+      3,
+      6,
+      7,
+      7,
+      8,
+      8,
+      9,
+      9,
+      10,
+      10
+    ],
+    "input_degrees": [
+      11,
+      9,
+      9,
+      9,
+      8,
+      7,
+      7,
+      7,
+      6,
+      5
+    ],
+    "certificate_product_degree": 16,
+    "full_total_degree_Macaulay_rows": 20349,
+    "full_total_degree_Macaulay_columns": 17292,
+    "no_matrix_assembled_or_row_reduced": true
+  },
+  "seconds": 3.0036211013793945,
+  "scope": "Diagnostic only. Held-out agreement is not an exact rational certificate."
+}

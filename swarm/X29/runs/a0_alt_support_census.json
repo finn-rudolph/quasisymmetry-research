@@ -1,0 +1,128 @@
+{
+  "variables": [
+    "k4v4",
+    "k4v0",
+    "k3v3",
+    "k3v2",
+    "k3v0"
+  ],
+  "weights": [
+    3,
+    3,
+    2,
+    2,
+    2
+  ],
+  "rows": 2765,
+  "columns": 3457,
+  "exact_nnz": 349518,
+  "row_total_degree_histogram": {
+    "0": 1,
+    "1": 5,
+    "2": 15,
+    "3": 35,
+    "4": 70,
+    "5": 125,
+    "6": 202,
+    "7": 291,
+    "8": 370,
+    "9": 401,
+    "10": 376,
+    "11": 304,
+    "12": 226,
+    "13": 163,
+    "14": 110,
+    "15": 59,
+    "16": 12
+  },
+  "row_weighted_degree_histogram": {
+    "0": 1,
+    "2": 3,
+    "3": 2,
+    "4": 6,
+    "5": 6,
+    "6": 13,
+    "7": 12,
+    "8": 24,
+    "9": 24,
+    "10": 39,
+    "11": 42,
+    "12": 63,
+    "13": 66,
+    "14": 96,
+    "15": 101,
+    "16": 137,
+    "17": 145,
+    "18": 186,
+    "19": 189,
+    "20": 228,
+    "21": 212,
+    "22": 227,
+    "23": 179,
+    "24": 169,
+    "25": 130,
+    "26": 122,
+    "27": 90,
+    "28": 86,
+    "29": 61,
+    "30": 53,
+    "31": 31,
+    "32": 17,
+    "33": 5
+  },
+  "degree_Hall_defects": [],
+  "full_row_rank_ruled_out_by_degree_counts": false,
+  "degree_rank_upper_bound": 2765,
+  "common_infinity_coordinate_tests": [
+    {
+      "grading": "total_degree",
+      "leading_degrees": [
+        11,
+        9,
+        9,
+        9,
+        8,
+        7,
+        7,
+        7,
+        6,
+        5
+      ],
+      "coordinate_subspaces_of_common_leading_zero_locus": [
+        [
+          "k4v4",
+          "k4v0",
+          "k3v2",
+          "k3v0"
+        ]
+      ],
+      "scope": "Leading forms only; does not imply a zero of the original inhomogeneous ideal."
+    },
+    {
+      "grading": "weighted_degree",
+      "leading_degrees": [
+        22,
+        18,
+        18,
+        18,
+        16,
+        14,
+        14,
+        14,
+        12,
+        10
+      ],
+      "coordinate_subspaces_of_common_leading_zero_locus": [
+        [
+          "k4v4",
+          "k4v0",
+          "k3v2",
+          "k3v0"
+        ]
+      ],
+      "scope": "Leading forms only; does not imply a zero of the original inhomogeneous ideal."
+    }
+  ],
+  "seconds": 0.7652521133422852,
+  "no_matrix_row_reduction_or_solver": true
+}

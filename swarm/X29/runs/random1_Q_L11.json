@@ -1,0 +1,1012 @@
+{
+  "prime": 0,
+  "pars": [
+    "2",
+    "-1/2",
+    "2",
+    "-3/2",
+    "-1"
+  ],
+  "free2": false,
+  "chart_substitution": {
+    "k3v0": "-1/32*rankW + 3/8"
+  },
+  "invert": [],
+  "fixed3": {},
+  "kernel_coordinates": {
+    "3": [
+      {
+        "name": "k3v0",
+        "column": 26,
+        "descriptor": [
+          "chi",
+          3,
+          15
+        ],
+        "monomial": [
+          0,
+          2,
+          1
+        ]
+      },
+      {
+        "name": "k3v1",
+        "column": 33,
+        "descriptor": [
+          "u",
+          3,
+          1,
+          4
+        ],
+        "monomial": [
+          2,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "k3v2",
+        "column": 36,
+        "descriptor": [
+          "u",
+          3,
+          1,
+          7
+        ],
+        "monomial": [
+          0,
+          2,
+          0
+        ]
+      },
+      {
+        "name": "k3v3",
+        "column": 42,
+        "descriptor": [
+          "u",
+          3,
+          2,
+          7
+        ],
+        "monomial": [
+          0,
+          2,
+          0
+        ]
+      }
+    ],
+    "4": [
+      {
+        "name": "k4v0",
+        "column": 51,
+        "descriptor": [
+          "chi",
+          4,
+          22
+        ],
+        "monomial": [
+          1,
+          2,
+          1
+        ]
+      },
+      {
+        "name": "k4v1",
+        "column": 60,
+        "descriptor": [
+          "u",
+          4,
+          0,
+          16
+        ],
+        "monomial": [
+          0,
+          3,
+          0
+        ]
+      },
+      {
+        "name": "k4v2",
+        "column": 64,
+        "descriptor": [
+          "u",
+          4,
+          1,
+          10
+        ],
+        "monomial": [
+          3,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "k4v3",
+        "column": 67,
+        "descriptor": [
+          "u",
+          4,
+          1,
+          13
+        ],
+        "monomial": [
+          1,
+          2,
+          0
+        ]
+      },
+      {
+        "name": "k4v4",
+        "column": 77,
+        "descriptor": [
+          "u",
+          4,
+          2,
+          13
+        ],
+        "monomial": [
+          1,
+          2,
+          0
+        ]
+      }
+    ],
+    "5": [
+      {
+        "name": "k5v0",
+        "column": 94,
+        "descriptor": [
+          "chi",
+          5,
+          35
+        ],
+        "monomial": [
+          0,
+          4,
+          1
+        ]
+      },
+      {
+        "name": "k5v1",
+        "column": 110,
+        "descriptor": [
+          "u",
+          5,
+          1,
+          20
+        ],
+        "monomial": [
+          4,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "k5v2",
+        "column": 113,
+        "descriptor": [
+          "u",
+          5,
+          1,
+          23
+        ],
+        "monomial": [
+          2,
+          2,
+          0
+        ]
+      },
+      {
+        "name": "k5v3",
+        "column": 120,
+        "descriptor": [
+          "u",
+          5,
+          1,
+          30
+        ],
+        "monomial": [
+          0,
+          4,
+          0
+        ]
+      },
+      {
+        "name": "k5v4",
+        "column": 135,
+        "descriptor": [
+          "u",
+          5,
+          2,
+          30
+        ],
+        "monomial": [
+          0,
+          4,
+          0
+        ]
+      }
+    ],
+    "6": [
+      {
+        "name": "k6v0",
+        "column": 150,
+        "descriptor": [
+          "chi",
+          6,
+          46
+        ],
+        "monomial": [
+          1,
+          4,
+          1
+        ]
+      },
+      {
+        "name": "k6v1",
+        "column": 168,
+        "descriptor": [
+          "u",
+          6,
+          0,
+          50
+        ],
+        "monomial": [
+          0,
+          5,
+          0
+        ]
+      },
+      {
+        "name": "k6v2",
+        "column": 174,
+        "descriptor": [
+          "u",
+          6,
+          1,
+          35
+        ],
+        "monomial": [
+          5,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "k6v3",
+        "column": 177,
+        "descriptor": [
+          "u",
+          6,
+          1,
+          38
+        ],
+        "monomial": [
+          3,
+          2,
+          0
+        ]
+      },
+      {
+        "name": "k6v4",
+        "column": 184,
+        "descriptor": [
+          "u",
+          6,
+          1,
+          45
+        ],
+        "monomial": [
+          1,
+          4,
+          0
+        ]
+      },
+      {
+        "name": "k6v5",
+        "column": 205,
+        "descriptor": [
+          "u",
+          6,
+          2,
+          45
+        ],
+        "monomial": [
+          1,
+          4,
+          0
+        ]
+      }
+    ],
+    "7": [
+      {
+        "name": "k7v0",
+        "column": 230,
+        "descriptor": [
+          "chi",
+          7,
+          63
+        ],
+        "monomial": [
+          0,
+          6,
+          1
+        ]
+      },
+      {
+        "name": "k7v1",
+        "column": 259,
+        "descriptor": [
+          "u",
+          7,
+          1,
+          56
+        ],
+        "monomial": [
+          6,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "k7v2",
+        "column": 262,
+        "descriptor": [
+          "u",
+          7,
+          1,
+          59
+        ],
+        "monomial": [
+          4,
+          2,
+          0
+        ]
+      },
+      {
+        "name": "k7v3",
+        "column": 269,
+        "descriptor": [
+          "u",
+          7,
+          1,
+          66
+        ],
+        "monomial": [
+          2,
+          4,
+          0
+        ]
+      },
+      {
+        "name": "k7v4",
+        "column": 280,
+        "descriptor": [
+          "u",
+          7,
+          1,
+          77
+        ],
+        "monomial": [
+          0,
+          6,
+          0
+        ]
+      },
+      {
+        "name": "k7v5",
+        "column": 308,
+        "descriptor": [
+          "u",
+          7,
+          2,
+          77
+        ],
+        "monomial": [
+          0,
+          6,
+          0
+        ]
+      }
+    ],
+    "8": [
+      {
+        "name": "k8v0",
+        "column": 329,
+        "descriptor": [
+          "chi",
+          8,
+          78
+        ],
+        "monomial": [
+          1,
+          6,
+          1
+        ]
+      },
+      {
+        "name": "k8v1",
+        "column": 360,
+        "descriptor": [
+          "u",
+          8,
+          0,
+          112
+        ],
+        "monomial": [
+          0,
+          7,
+          0
+        ]
+      },
+      {
+        "name": "k8v2",
+        "column": 368,
+        "descriptor": [
+          "u",
+          8,
+          1,
+          84
+        ],
+        "monomial": [
+          7,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "k8v3",
+        "column": 371,
+        "descriptor": [
+          "u",
+          8,
+          1,
+          87
+        ],
+        "monomial": [
+          5,
+          2,
+          0
+        ]
+      },
+      {
+        "name": "k8v4",
+        "column": 378,
+        "descriptor": [
+          "u",
+          8,
+          1,
+          94
+        ],
+        "monomial": [
+          3,
+          4,
+          0
+        ]
+      },
+      {
+        "name": "k8v5",
+        "column": 389,
+        "descriptor": [
+          "u",
+          8,
+          1,
+          105
+        ],
+        "monomial": [
+          1,
+          6,
+          0
+        ]
+      },
+      {
+        "name": "k8v6",
+        "column": 425,
+        "descriptor": [
+          "u",
+          8,
+          2,
+          105
+        ],
+        "monomial": [
+          1,
+          6,
+          0
+        ]
+      }
+    ],
+    "9": [
+      {
+        "name": "k9v0",
+        "column": 458,
+        "descriptor": [
+          "chi",
+          9,
+          99
+        ],
+        "monomial": [
+          0,
+          8,
+          1
+        ]
+      },
+      {
+        "name": "k9v1",
+        "column": 504,
+        "descriptor": [
+          "u",
+          9,
+          1,
+          120
+        ],
+        "monomial": [
+          8,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "k9v2",
+        "column": 507,
+        "descriptor": [
+          "u",
+          9,
+          1,
+          123
+        ],
+        "monomial": [
+          6,
+          2,
+          0
+        ]
+      },
+      {
+        "name": "k9v3",
+        "column": 514,
+        "descriptor": [
+          "u",
+          9,
+          1,
+          130
+        ],
+        "monomial": [
+          4,
+          4,
+          0
+        ]
+      },
+      {
+        "name": "k9v4",
+        "column": 525,
+        "descriptor": [
+          "u",
+          9,
+          1,
+          141
+        ],
+        "monomial": [
+          2,
+          6,
+          0
+        ]
+      },
+      {
+        "name": "k9v5",
+        "column": 540,
+        "descriptor": [
+          "u",
+          9,
+          1,
+          156
+        ],
+        "monomial": [
+          0,
+          8,
+          0
+        ]
+      },
+      {
+        "name": "k9v6",
+        "column": 585,
+        "descriptor": [
+          "u",
+          9,
+          2,
+          156
+        ],
+        "monomial": [
+          0,
+          8,
+          0
+        ]
+      }
+    ],
+    "10": [
+      {
+        "name": "k10v0",
+        "column": 612,
+        "descriptor": [
+          "chi",
+          10,
+          118
+        ],
+        "monomial": [
+          1,
+          8,
+          1
+        ]
+      },
+      {
+        "name": "k10v1",
+        "column": 660,
+        "descriptor": [
+          "u",
+          10,
+          0,
+          210
+        ],
+        "monomial": [
+          0,
+          9,
+          0
+        ]
+      },
+      {
+        "name": "k10v2",
+        "column": 670,
+        "descriptor": [
+          "u",
+          10,
+          1,
+          165
+        ],
+        "monomial": [
+          9,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "k10v3",
+        "column": 673,
+        "descriptor": [
+          "u",
+          10,
+          1,
+          168
+        ],
+        "monomial": [
+          7,
+          2,
+          0
+        ]
+      },
+      {
+        "name": "k10v4",
+        "column": 680,
+        "descriptor": [
+          "u",
+          10,
+          1,
+          175
+        ],
+        "monomial": [
+          5,
+          4,
+          0
+        ]
+      },
+      {
+        "name": "k10v5",
+        "column": 691,
+        "descriptor": [
+          "u",
+          10,
+          1,
+          186
+        ],
+        "monomial": [
+          3,
+          6,
+          0
+        ]
+      },
+      {
+        "name": "k10v6",
+        "column": 706,
+        "descriptor": [
+          "u",
+          10,
+          1,
+          201
+        ],
+        "monomial": [
+          1,
+          8,
+          0
+        ]
+      },
+      {
+        "name": "k10v7",
+        "column": 761,
+        "descriptor": [
+          "u",
+          10,
+          2,
+          201
+        ],
+        "monomial": [
+          1,
+          8,
+          0
+        ]
+      }
+    ],
+    "11": [
+      {
+        "name": "k11v0",
+        "column": 802,
+        "descriptor": [
+          "chi",
+          11,
+          143
+        ],
+        "monomial": [
+          0,
+          10,
+          1
+        ]
+      },
+      {
+        "name": "k11v1",
+        "column": 869,
+        "descriptor": [
+          "u",
+          11,
+          1,
+          220
+        ],
+        "monomial": [
+          10,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "k11v2",
+        "column": 872,
+        "descriptor": [
+          "u",
+          11,
+          1,
+          223
+        ],
+        "monomial": [
+          8,
+          2,
+          0
+        ]
+      },
+      {
+        "name": "k11v3",
+        "column": 879,
+        "descriptor": [
+          "u",
+          11,
+          1,
+          230
+        ],
+        "monomial": [
+          6,
+          4,
+          0
+        ]
+      },
+      {
+        "name": "k11v4",
+        "column": 890,
+        "descriptor": [
+          "u",
+          11,
+          1,
+          241
+        ],
+        "monomial": [
+          4,
+          6,
+          0
+        ]
+      },
+      {
+        "name": "k11v5",
+        "column": 905,
+        "descriptor": [
+          "u",
+          11,
+          1,
+          256
+        ],
+        "monomial": [
+          2,
+          8,
+          0
+        ]
+      },
+      {
+        "name": "k11v6",
+        "column": 924,
+        "descriptor": [
+          "u",
+          11,
+          1,
+          275
+        ],
+        "monomial": [
+          0,
+          10,
+          0
+        ]
+      },
+      {
+        "name": "k11v7",
+        "column": 990,
+        "descriptor": [
+          "u",
+          11,
+          2,
+          275
+        ],
+        "monomial": [
+          0,
+          10,
+          0
+        ]
+      }
+    ]
+  },
+  "stage": 11,
+  "stats": [
+    {
+      "level": 3,
+      "compatibility_only": false,
+      "equations": 0,
+      "active": 0,
+      "substitutions": 0,
+      "max_degree": 0,
+      "terms": 0,
+      "Xterms": 29,
+      "seconds": 0.0028946399688720703
+    },
+    {
+      "level": 4,
+      "compatibility_only": false,
+      "equations": 0,
+      "active": 0,
+      "substitutions": 0,
+      "max_degree": 0,
+      "terms": 0,
+      "Xterms": 91,
+      "seconds": 0.003641843795776367
+    },
+    {
+      "level": 5,
+      "compatibility_only": false,
+      "equations": 0,
+      "active": 0,
+      "substitutions": 2,
+      "max_degree": 0,
+      "terms": 0,
+      "Xterms": 384,
+      "seconds": 0.023154735565185547
+    },
+    {
+      "level": 6,
+      "compatibility_only": false,
+      "equations": 0,
+      "active": 0,
+      "substitutions": 2,
+      "max_degree": 0,
+      "terms": 0,
+      "Xterms": 1527,
+      "seconds": 0.050212860107421875
+    },
+    {
+      "level": 7,
+      "compatibility_only": false,
+      "equations": 0,
+      "active": 0,
+      "substitutions": 6,
+      "max_degree": 0,
+      "terms": 0,
+      "Xterms": 12196,
+      "seconds": 0.6745593547821045
+    },
+    {
+      "level": 8,
+      "compatibility_only": false,
+      "equations": 0,
+      "active": 0,
+      "substitutions": 6,
+      "max_degree": 0,
+      "terms": 0,
+      "Xterms": 48109,
+      "seconds": 2.709636926651001
+    },
+    {
+      "level": 9,
+      "compatibility_only": false,
+      "equations": 5,
+      "active": 8,
+      "substitutions": 7,
+      "max_degree": 8,
+      "terms": 2513,
+      "Xterms": 162793,
+      "seconds": 11.649566888809204
+    },
+    {
+      "level": 10,
+      "compatibility_only": false,
+      "equations": 10,
+      "active": 8,
+      "substitutions": 7,
+      "max_degree": 10,
+      "terms": 10561,
+      "Xterms": 441740,
+      "seconds": 33.18101978302002
+    },
+    {
+      "level": 11,
+      "compatibility_only": true,
+      "equations": 33,
+      "active": 8,
+      "substitutions": 8,
+      "max_degree": 12,
+      "terms": 53268,
+      "Xterms": 30,
+      "seconds": 36.62798190116882
+    }
+  ],
+  "variables": [
+    "k3v1",
+    "k3v2",
+    "k3v3",
+    "k4v1",
+    "k4v2",
+    "k4v3",
+    "rankW",
+    "iv_rankW"
+  ],
+  "ranktwo": "rankW",
+  "equation_files": [
+    "swarm/X29/runs/random1_Q_L11.equations_0.json",
+    "swarm/X29/runs/random1_Q_L11.equations_1.json",
+    "swarm/X29/runs/random1_Q_L11.equations_2.json"
+  ],
+  "invariant_chart": {
+    "involution": "(x,y,z)->(x,-y,-z); chi odd; u anti-invariant",
+    "B0": [
+      0,
+      0,
+      1
+    ],
+    "u0": [
+      0,
+      "2",
+      1
+    ],
+    "freea": false,
+    "free2": false,
+    "unit_k": false,
+    "zero_h": false,
+    "strain_coordinates": false,
+    "generic_localization": false,
+    "low_parameter_names": [],
+    "low_parameter_note": "pars entries corresponding to free variables are placeholders, not fixed values",
+    "localized_units": [
+      "rankW"
+    ],
+    "inverse_relations": [
+      "rankW*iv_rankW=1"
+    ]
+  }
+}

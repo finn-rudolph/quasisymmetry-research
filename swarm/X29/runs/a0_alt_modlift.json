@@ -93,7 +93,10 @@
     1000001537,
     1000001539,
     1000001581,
-    1000001617
+    1000001617,
+    1000001621,
+    1000001633,
+    1000001647
   ],
   "events": [
     {
@@ -1241,8 +1244,51 @@
         "all_coefficients_reconstructed": false,
         "reconstructed_before_failure": 0
       }
+    },
+    {
+      "prime": 1000001621,
+      "returncode": 0,
+      "seconds": 1.970353364944458,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 2454,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 3
+      }
+    },
+    {
+      "prime": 1000001633,
+      "returncode": 0,
+      "seconds": 1.9207665920257568,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 2484,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 3
+      }
+    },
+    {
+      "prime": 1000001647,
+      "returncode": 0,
+      "seconds": 1.8200180530548096,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 2514,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 4
+      }
     }
   ],
   "caution": "Nonunique modular lifts may vary. Only an exact Q identity is accepted.",
-  "seconds": 155.4490773677826
+  "seconds": 161.25885725021362,
+  "crt_modulus_bits": 2514
 }
