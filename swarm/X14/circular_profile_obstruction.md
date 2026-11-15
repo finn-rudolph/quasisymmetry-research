@@ -1,6 +1,6 @@
 # Reciprocal speed on a circular axis: full order-two freedom
 
-Status: proof draft; exact Phi3 check passed, final independent audit pending.
+Status: written proof with exact operator and leading-coefficient identities checked. The full arctangent Phi4 expansion timed out and is not used in this proof.
 
 ## Proposition and scope
 
@@ -107,3 +107,16 @@ it asserts neither a physical large domain nor periodic closure.
 For unrestricted sigma and kappa the reduced ODE changes and the
 asymptotic comparison is unavailable. General planar S5 near K30 remains
 unresolved by this proposition.
+
+## Exact implementation audits
+
+`runs/euler_g2.txt` verifies both operator factors, with independent
+monomial probes. `runs/circular_leading.txt` verifies the t^2 coefficient
+exactly with g2=G*t^2+A*t+B and arbitrary c2; the asymptotic order argument
+above handles the full arctangent term. `runs/check_selfsimilar.txt`
+compares the baseline formulas against every general X1 Phi equation
+at K16 and K30 over both primes. `circular_order3.py` independently
+constructs the full arctangent data in a rational function field: exact
+order2/3 construction checks and Phi3=0 passed, but computing the complete
+Phi4 expression timed out after600s. The partial run is supplementary
+and is not represented as a completed compatibility calculation.
