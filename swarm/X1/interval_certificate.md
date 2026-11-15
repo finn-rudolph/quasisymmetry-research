@@ -172,6 +172,35 @@ vanish. The full box keeps sig1,kap0,j1,P1 away from zero. Its pressure
 coefficient is near-0.659916776. This is a computational existence CLAIM,
 not an analytic/global field or a higher-Taylor-degree S5 solution.
 
+## Completed curvature-zero S4 K75 certificate
+
+`runs/certificate_control_K75_infl.json` passed with320-digit Arb arithmetic
+and the proved Laurent Jacobian reconstruction. Of269 planar rows, exactly
+five identically zero reflection point rows are omitted; all other264 rows
+are included. Their selected264-column Jacobian is invertible throughout
+the certified box. All physical unit parameters were allowed in selecting
+the minor (sig0=1 and sig1=0 are structural); coordinates outside the
+selected minor are fixed. sig2,nu0,j1,P1 each exclude zero on the box.
+Safe coarse bounds are
+
+    rho = 1e-120,
+    ||C|| < 2.24e9,
+    eta < 1.35e-305,
+    ||f(0)|| < 1.253e-236,
+    E < 3.167e-95,
+    q < 7.10e-86,
+    beta < 2.806e-227,
+    beta+q*rho < 7.10e-206 < rho.
+
+Thus a real curvature-zero S4K75 jet exists. Reflection embeds it into ALL
+666 general equations, including all12 point constraints. The retained
+Phi2,3,4,5 degrees are74,69,66,61. The saved center was independently
+evaluated at380 digits in the general tower, with raw residual1.53111e-224.
+The simple curvature zero and nondegenerate magnetic critical point follow
+from sig2,nu0!=0. The corresponding finite-jet nonsymmetry lemma applies.
+This control uses different lower data from the generic-point control;
+no common analytic axis or global realization is claimed.
+
 ## Scope
 
 Even a successful certificate establishes only this finite radial/Taylor jet.

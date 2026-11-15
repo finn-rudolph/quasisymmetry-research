@@ -21,9 +21,11 @@ Since the box contains an exact S4 zero, its invariant two-form jet is nonzero.
 This is a validated computational CLAIM (`runs/check_rank_two.txt`). It is
 not an analytic/global field and does not prove later radial solvability.
 
-The numerical curvature-zero K18 control also has H(0) approximately
--23.94151304, well away from zero at its saved center. That case is not yet
-covered by an interval existence certificate.
+The later curvature-zero K75 existence box has
+H(0)=-21.8276179960043506... +/-5.07e-117, excluding zero on the ENTIRE
+certified box (`runs/rank_two_K75_infl.txt`). This is a validated rank-two
+finite jet at a simple curvature zero. The earlier numerical K18 control
+had H(0) approximately-23.94151304 at its different saved center.
 
 The separate S5 K14 existence box is also rank two. The generic formula
 above evaluated over its ENTIRE certified box gives
