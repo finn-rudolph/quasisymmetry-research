@@ -56,3 +56,13 @@ h-UU^T h. This preserves the low jet and every residual in exact arithmetic.
 On a constant-rank patch it also preserves the scalar quotient function
 and its derivatives. `minimum_high_norm.py` implements this construction;
 its numerical adequacy requires the same independent checks.
+
+The first float orthogonal cleanup reduced high norm9930->779 but perturbed
+the full residual by4.55e-8 and left stage10 error6.37e-9. This is unacceptable
+for search even though the coefficients are smaller. Optional `--repair-high`
+repeats the existing structured high-constraint correction and affine-fiber
+optimization, always holding the low jet fixed after the initial correction.
+It tests whether roundoff from the nullspace projection can be repaired;
+the final vector need not be the numerical Euclidean minimizer. Raw cleanup
+and repaired norms/errors are logged separately. This is not a new equation
+or a relaxation of acceptance thresholds.

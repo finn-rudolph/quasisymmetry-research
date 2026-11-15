@@ -103,9 +103,8 @@ guard encounter cannot support an unavoidable symmetry-boundary claim.
 The final stop is a trust-radius floor near the numerical fiber-gap guard
 (4.05165 decades vs threshold4); no stationary minimum is obtained.
 
-The old x5/M2/C paths are still interior and nonstationary. Their continuation
-was deferred to examine the smaller M19 Phi compatibility formulation after
-the D conditioning stall. They must not be presented as boundary endpoints.
+The old x5/M2/C paths remain interior and nonstationary in the later rounds
+documented below. They must not be presented as physical-boundary endpoints.
 
 The independent Cartesian rank audit is in runs/cart_D_rank.json. Equilibrated
 versions recover the expected 676/17 ranks, direct stage10 error about4e-14,
@@ -147,3 +146,33 @@ check is accurate to.082%/.049% after row scaling. The residual itself is
 stable to1.5e-7 relative under these checks. Files M2_endpoint_fd.txt and
 M2_rowcol_fd.txt. Neither a positive stationary minimum nor a universal
 boundary obstruction is established; the interior path remains unresolved.
+
+## C continuation, false minimum signal, and component caveat (CLAIM)
+
+The original C normalized residual9.35412e-4 falls to6.34951e-6 after
+successive column-scaled and stiff-mode-polished continuations. Final
+E=.188784,G=.632633,K4=.0195335,e_s/u4=.482229,C/u=-.519268,
+growth low/high6.909/7.667, stage10 error9.13e-11. The final constraint error
+is near the1e-10 acceptance threshold; fiber stationarity is also limited
+by floating point. The path stalls numerically while physical guards remain
+inactive. It is not a verified positive minimum.
+
+Several earlier C checkpoints have positive AD Hessians, but their
+unconstrained Newton norms are13.6--15.9 and their gradients are nonzero.
+Increasing stiff-mode corrections from two to six permits further real
+descent. The final Hessian is indefinite again. A positive Hessian at a
+nonstationary checkpoint cannot decide mission outcome(b).
+
+The signed rank diagnostic changes from+.354832 at the original C endpoint
+to-.0394035 at unit_C_equil step20; see runs/C_rank_signs.txt. Every accepted
+endpoint passes the absolute E guard, but these endpoints cannot all be
+joined by that computed continuation while assuming the signed rank stays
+nonzero. No continuous path inside one component of U has been certified.
+The plotted lines connect saved endpoints only. This caveat applies to any
+interpretation of pointwise guards as a path certificate.
+
+The weighted high-representative reset fails: coefficient norm increases
+9931->27962, constraint error reaches1.77e-10, and weak-Hessian checks are
+uncontrolled. It is not used for accepted search. Exact affine invariance
+and a distinct minimum-high-norm projection are proved in canonical_fiber.md;
+these algebraic facts do not validate their floating point implementations.

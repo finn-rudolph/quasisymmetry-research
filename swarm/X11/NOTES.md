@@ -1,12 +1,13 @@
 # X11 notes
 
-Status: active (2026-11-15, 01:20 ET). Two fresh feasible stage10 branches
+Status: active (2026-11-15, 02:21 ET). Two fresh feasible stage10 branches
 completed; B/E/near-seed paths approach chosen guards. D guard sensitivity
 escapes its first magnetic ratio guard and stalls near fiber conditioning.
 No stage11 zero or inactive-guard positive minimum. M2 followups and derivative
-checks are complete; weak-Hessian precision is unresolved. Current job79270
-continues C (unit_C_equil, 600s budget); follow with X5 under the same guards.
-Next: finish C/X5, check the scaled Phi endpoint against its conditioning guard,
+checks are complete; weak-Hessian precision is unresolved. C reached6.35e-6
+and then a float feasibility/derivative bottleneck. Current job23914 audits
+orthogonal high-nullspace cleanup; its first check fails feasibility6.37e-9.
+Next: finish this audit/X5, check the scaled Phi endpoint against its conditioning guard,
 rebuild tables/plot, and write result.md after all runs end.
 No result.md yet; lane is not declared finished.
 
@@ -719,3 +720,12 @@ proof in canonical_fiber.md. Test this at C, then bounded X5 continuation
 and scaled-Phi endpoint audit, then consolidate final unresolved result.
 No active job until the next launch. The prior compacted patch did not
 apply; files were inspected and the cleanup was created in this round.
+
+02:23 ET: minimum-high cleanup audit completed. High norm9930->779, but
+stage10 error6.37e-9 (invalid); full residual changed4.55e-8. Weak full-HVP
+errors6108/9744, strong errors.000210/.00854. No accepted search uses this.
+One repair test now repeats high correction/fiber optimization three times
+at fixed low jet after cleanup; raw/repaired metrics are logged separately.
+The projection proof does not assert floating point adequacy. This is the
+last C representation variant before X5/Phi and final consolidation unless
+it produces a clear, controlled improvement.

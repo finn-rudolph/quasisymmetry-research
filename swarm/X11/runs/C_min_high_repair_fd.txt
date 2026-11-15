@@ -1,0 +1,2 @@
+MINIMUM_HIGH_NORM enabled; orthogonal joint-nullspace projection
+COLUMN_EQUILIBRATION enabled; internal row scaling False ; original residual norms and physical guards unchanged

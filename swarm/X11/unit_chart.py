@@ -109,6 +109,7 @@ def main():
     p.add_argument('--equilibrate-rows',action='store_true')
     p.add_argument('--canonical-fiber',action='store_true')
     p.add_argument('--minimize-high-norm',action='store_true')
+    p.add_argument('--repair-high',type=int,default=0)
     p.add_argument('--tol',type=float,default=3e-12);p.add_argument('--accept-tol',type=float,default=1e-10)
     p.add_argument('--polish-strong',type=int,default=0)
     p.add_argument('--polish-rounds',type=int,default=2)
@@ -147,7 +148,7 @@ def main():
     if args.minimize_high_norm:
         if args.canonical_fiber:raise ValueError('Choose one high-representative variant')
         from minimum_high_norm import feasible_optimal as mh_feasible
-        search._original_feasible=mh_feasible
+        search._original_feasible=functools.partial(mh_feasible,repair_high=args.repair_high)
         print('MINIMUM_HIGH_NORM enabled; orthogonal joint-nullspace projection',flush=True)
     if args.equilibrate or args.equilibrate_rows:
         from scaled_structure import structure as eq_structure
