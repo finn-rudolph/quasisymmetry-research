@@ -1,0 +1,17 @@
+{
+  "command": [
+    "msolve",
+    "-f",
+    "swarm/X29/runs/a0_s_Q_L11_compact_msolve_p32009_slice0.ms",
+    "-o",
+    "swarm/X29/runs/a0_s_Q_L11_compact_msolve_p32009_slice0.answer.txt",
+    "-t",
+    "4",
+    "-v",
+    "2",
+    "-g",
+    "1"
+  ],
+  "returncode": 0,
+  "seconds": 5.478547811508179
+}

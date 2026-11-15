@@ -63,5 +63,13 @@ This is a CLAIM restricted to those algebraic closures and that slice.
 It gives no exclusion over Q or R without a characteristic-zero
 certificate. `runs/sweep1.json` records the inputs and solver status.
 
+The entire parameter line a=0,h=k=1,r=2,t=2s-2,s!=0 (W=-4) also
+has unit invariant stage-eleven ideal over both algebraic closures.
+Its exact-Q equations are in `runs/a0_s_Q_L11.json`; reversible
+constant compaction gives `runs/a0_s_Q_L11_compact.json` (7variables,
+33equations). Both msolve calculations complete in about5.5seconds.
+This is still a finite-field CLAIM, not a Q/R exclusion. The separate
+s=0 fiber has real analytic existence by Section1.
+
 All final experiment scopes, resource limits, and open strata will be
 collected in `result.md` when the lane ends.

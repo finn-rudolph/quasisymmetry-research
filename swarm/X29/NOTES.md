@@ -82,3 +82,23 @@ Command uses --free s (or h,s) --localize s (or h,s)
 --relations omega=2-s. Metadata physical_low_map records this precisely.
 Next rounds include these1/2parameter charts and seeded rational sweep
 via sweep_q.py (build each Q slice once, reduce coefficients explicitly).
+
+Round2 notable: full line a0,h=k1,r2,t=2s-2,s!=0,W=-4 is UNIT
+at BOTH32003/32009 at L11 (7variables after constant W compaction,
+33eq, msolve5.46/5.45s). Full Q model built in~138s. This excludes
+the entire nonzero-s line over the two algebraic closures only.
+Files runs/a0_s_Q_L11.json, ..._compact.json, matching solver answers.
+Compactor independently checks every original polynomial pullback;
+only W=-4 and inverse=-1/4 removed, parameters unchanged.
+
+Fixed a0_1 exclusion appears already L10 mod32003; L9 is nonunit.
+Direct Q lift on the original L10 model timed out180s, no certificate.
+Will retry the alternative line model specialized s=3/2 after compaction.
+Two-parameter successor being prepared: free s,w with h=2+w,
+omega=2-s =>r2,t2s-2,W=4w, s*w!=0. This includes h0 (w=-2).
+
+Independent L11 raw assembly check against M16 passed both primes,
+arbitrary invariant jets and a0-normalized jets:586 retained rows match,
+580 excluded parity rows zero. raw_assembly_audit.py/json (3.72s).
+The nilpotent-axis geometric route did NOT produce an exclusion;
+precise compatible one-dimensional data in a0_geometry.md.

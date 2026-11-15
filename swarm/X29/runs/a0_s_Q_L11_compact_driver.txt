@@ -1,0 +1,1 @@
+{"output": "swarm/X29/runs/a0_s_Q_L11_compact.json", "variables": ["s", "iv_s", "k3v0", "k3v2", "k3v3", "k4v0", "k4v4"], "equations": 33, "eliminated": ["rankW", "iv_rankW"], "dropped_free": [], "specializations": [], "verified": true}

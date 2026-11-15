@@ -1,0 +1,10 @@
+{
+  "returncode": 124,
+  "elapsed_seconds": 180.01198959350586,
+  "command": [
+    "Singular",
+    "-q",
+    "swarm/X29/runs/a0_1_Q_L10_bezout.sing"
+  ],
+  "generated_only": true
+}

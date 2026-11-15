@@ -1,0 +1,5 @@
+{"prime": 32003, "stage": 11, "sample": "all_invariant_raw", "compared_invariant_rows": 586, "zero_anti_invariant_rows": 580, "total_equation_rows": 1166, "columns": 1001, "initialized_second_jet": null, "all_rows_match": true, "low_stages_1_2_zero": null}
+{"prime": 32003, "stage": 11, "sample": "a0_normalized_low2_random_tail", "compared_invariant_rows": 586, "zero_anti_invariant_rows": 580, "total_equation_rows": 1166, "columns": 1001, "initialized_second_jet": ["0", "2", "1", "-1", "3"], "all_rows_match": true, "low_stages_1_2_zero": true}
+{"prime": 32009, "stage": 11, "sample": "all_invariant_raw", "compared_invariant_rows": 586, "zero_anti_invariant_rows": 580, "total_equation_rows": 1166, "columns": 1001, "initialized_second_jet": null, "all_rows_match": true, "low_stages_1_2_zero": null}
+{"prime": 32009, "stage": 11, "sample": "a0_normalized_low2_random_tail", "compared_invariant_rows": 586, "zero_anti_invariant_rows": 580, "total_equation_rows": 1166, "columns": 1001, "initialized_second_jet": ["0", "2", "1", "-1", "3"], "all_rows_match": true, "low_stages_1_2_zero": true}
+ALL L11 RAW ASSEMBLY AUDITS PASSED 3.7182223796844482

@@ -1,0 +1,73 @@
+{
+  "stage": 11,
+  "checks": [
+    {
+      "prime": 32003,
+      "stage": 11,
+      "sample": "all_invariant_raw",
+      "compared_invariant_rows": 586,
+      "zero_anti_invariant_rows": 580,
+      "total_equation_rows": 1166,
+      "columns": 1001,
+      "initialized_second_jet": null,
+      "all_rows_match": true,
+      "low_stages_1_2_zero": null
+    },
+    {
+      "prime": 32003,
+      "stage": 11,
+      "sample": "a0_normalized_low2_random_tail",
+      "compared_invariant_rows": 586,
+      "zero_anti_invariant_rows": 580,
+      "total_equation_rows": 1166,
+      "columns": 1001,
+      "initialized_second_jet": [
+        "0",
+        "2",
+        "1",
+        "-1",
+        "3"
+      ],
+      "all_rows_match": true,
+      "low_stages_1_2_zero": true
+    },
+    {
+      "prime": 32009,
+      "stage": 11,
+      "sample": "all_invariant_raw",
+      "compared_invariant_rows": 586,
+      "zero_anti_invariant_rows": 580,
+      "total_equation_rows": 1166,
+      "columns": 1001,
+      "initialized_second_jet": null,
+      "all_rows_match": true,
+      "low_stages_1_2_zero": null
+    },
+    {
+      "prime": 32009,
+      "stage": 11,
+      "sample": "a0_normalized_low2_random_tail",
+      "compared_invariant_rows": 586,
+      "zero_anti_invariant_rows": 580,
+      "total_equation_rows": 1166,
+      "columns": 1001,
+      "initialized_second_jet": [
+        "0",
+        "2",
+        "1",
+        "-1",
+        "3"
+      ],
+      "all_rows_match": true,
+      "low_stages_1_2_zero": true
+    }
+  ],
+  "source_sha256": {
+    "swarm/X29/inv_model.py": "419f4f205064bde5291ad25e6ee0173207154bbf27de49e4e80b09f38c8d93dd",
+    "swarm/X12/rational.py": "98b57b12fb5ddc7fdf7d7d95fa5bd03a9e798fd3d67e133bd48278336a3b9109",
+    "swarm/M16/vj.py": "d7a564caf1caa0cded550430f402ca9011bb5670e9260701a7d030e848fdfe0f"
+  },
+  "evidence": "Exact finite-field comparisons at deterministic random raw invariant jets",
+  "limitation": "Tests raw assembly and parity only, not arbitrary ideal equivalence or existence",
+  "seconds": 3.7182223796844482
+}
