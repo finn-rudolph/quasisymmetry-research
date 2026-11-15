@@ -461,3 +461,17 @@ Next audit M19 Cartesian ranks and attempt its 36-row Phi compatibility
 objective as a conditioned alternative. Old x5/M2/C continuations remain
 unresolved interior paths; this pivot is chosen because they only make slow
 descent and a structurally smaller fiber may address the observed bottleneck.
+
+00:42 ET: Cartesian rank audit complete, runs/cart_D_rank.{txt,json}.
+Equilibration recovers ranks676/17 with large gaps, direct stage10 error
+3.94e-14 and unit-u unweighted Phi residual .424530983. Column-only agrees
+to1e-8 relative; unscaled forced-rank result differs2.3e-4. This repairs the
+automatic cutoff issue numerically, not by an exact certificate.
+Implemented phi_chart.py and explanatory phi_method.md. Direct JAX chart
+Phi_7 tensor versus independent Cartesian conversion: relativevectorerror
+1.17e-9; affine second difference2.84e-15 relative; top11 dependencezero.
+The 36-row objective is normalized by |u0|^11 and uses the rotationally
+invariant symmetric-tensor norm. It is a DIFFERENT norm from chart residuals.
+Initial Phi fiber projection has rank17 gap5.629 decades and norm.0443538
+on the original D-guard low jet. Hessianindefinite; retracted FD audit is
+running as session43925 (phi_D_check), SW_TIMEOUT900. No other active job.

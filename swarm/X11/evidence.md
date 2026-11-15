@@ -28,6 +28,7 @@ a40-digit stage11 zero, or a proof of a positive minimum.
 | B, E=.004, lower magnetic guard |1.22e-42|3.2867491e-9|runs/face_B_finer_refined|
 | polished near-seed rank guard |7.60e-47|6.1878568e-13|runs/pin_curve_refined|
 | new E branch, magnetic guard |5.11e-46|5.5817386e-10|runs/newE_refined|
+| new D branch, original magnetic-ratio guard |3.01e-46|1.0959402e-7|runs/newD_refined|
 
 Full residuals can increase upon refining constraints because the saved high
 representative is no longer optimal; the projected residual is the comparable
@@ -83,3 +84,32 @@ constraint4.24e-13,E .318619,G .470771,e_s=.2603082049,C/u=.100544,
 compatibility gap9.005 decades. File runs/freshD_fixed_unitN10_coefficients.txt;
 logs structured_D_fixed*.txt. This replaces the failed unrestricted D path
 with a distinct valid seed; subsequent stage11 tests are separate.
+
+## Guard sensitivity and alternative norm (CLAIM)
+
+New E falls from 1.03785e-5 to 5.58174e-10 in 31 accepted steps, ending at
+K4=.001000194 with E=1.3786, G=.8706 and s46/s1=1.245e-11. Ten trials
+flag the magnetic-ratio guard and one flags conditioning (counts can overlap).
+This is a finite guarded trajectory, not a limiting nonexistence result.
+
+New D first reaches the original K4 floor at residual1.09594e-7, but its
+absolute smallest physical Killing singular value is still .197. Lowering
+the ratio floor to .0003, adding an absolute floor .05, and then removing
+the extra |C0|/|u0|>=.02 guard allows residual8.47950e-9. The final E=.17143,
+G=.44363, K4=.00081969, sigma_min=.15000, e_s/u4=.15016 and
+pressure_curvature=.41218 are nonzero. Some intermediate accepted steps
+increase both K4 and e_s while decreasing the residual. Thus the first ratio
+guard encounter cannot support an unavoidable symmetry-boundary claim.
+The final stop is a trust-radius floor near the numerical fiber-gap guard
+(4.05165 decades vs threshold4); no stationary minimum is obtained.
+
+The old x5/M2/C paths are still interior and nonstationary. Their continuation
+was deferred to examine the smaller M19 Phi compatibility formulation after
+the D conditioning stall. They must not be presented as boundary endpoints.
+
+The independent Cartesian rank audit is in runs/cart_D_rank.json. Equilibrated
+versions recover the expected 676/17 ranks, direct stage10 error about4e-14,
+and mutually agreeing nonzero Phi minima. An automatic cutoff without
+equilibration loses a nonzero singular direction. The new differentiable
+physical tensor objective and numerical controls are in phi_chart.py and
+phi_method.md. Its values are not the original chart residual norm.

@@ -1,0 +1,2 @@
+PHI {'norm': 13.167085985298282, 'max_lower_q': 9.157692867280194e-13, 'seconds': 2.0793497562408447}
+PHI_AUDIT {"chart_tensor_norm": 13.167085985298282, "cart_tensor_norm": 13.167085998320314, "cart_difference": 1.536861130101781e-08, "cart_relative": 1.1671991284159865e-09, "max_cart_stage10": 8.243405957841787e-15, "inverse_check": 1.0658141036401503e-14, "affine_second_difference": 3.982279370943891e-08, "affine_relative": 2.8433248478463535e-15, "top11_dependence": 0.0, "seconds": 3.9521281719207764}

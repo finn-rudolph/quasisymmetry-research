@@ -1,0 +1,76 @@
+# Experimental physical Phi objective
+
+This is a conditioning experiment using M19's proved compatibility identity
+(`swarm/M19/theorem.md`, accepted in ORCH/referee_round3.md). It changes the
+norm minimized by X11; values are not directly comparable with the old chart
+norm. Its implemented values and derivatives require numerical checks.
+
+On a regular chart, set
+
+```
+g_a = grad_x q_a,  d_i f = sum_a g_a[i] partial_a f,
+B = beta X_b + nu X_s,  u = mu X_s,  F = B.B,
+W = sum_ij (d_i B_j)^2 + D B.curl B + B.curl u,
+Phi = sum_j (Lap u_j)(d_j F)
+      + 2 sum_ij (d_i u_j)(d_i d_j F) + 2 u.grad W.
+```
+
+These are the manifest formula in M19, evaluated directly in chart
+coordinates. The identity `u=mu X_s` also holds off the constraint set:
+the chart definitions give `B.u=C` and `B cross u=grad p`, hence
+`u=(CB+grad p cross B)/F`. This is useful when differentiating the constrained
+objective. The implementation computes through degree 9, enough for Phi_7;
+derivatives of X are formed first from the stage-11 chart.
+
+On Z_10 all lower homogeneous parts Phi_0,...,Phi_6 vanish. Consequently
+conversion of the leading Phi_7 to Cartesian coordinates only uses the
+inverse first Jacobian. The implementation uses that linear substitution as
+an off-manifold extension. On the constraint manifold it agrees with the
+actual Cartesian coefficient. Multipliers are differentiated with this same
+extension; omitting their curvature would not give the constrained Hessian.
+
+Let c_alpha be the degree-7 coefficients of Phi in q/rho. Associate the
+symmetric tensor T with entries T_(i1...i7)=c_alpha alpha!/7!, where alpha
+counts the occurrences of 0,1,2. Transform each index by
+P=(dX/dq)^(-1)/(rho |u0|), and divide T by |u0|^4. The 36 independent entries,
+multiplied by sqrt(7!/alpha!), have Euclidean norm equal to the full tensor's
+Frobenius norm. This norm is rotation invariant. Physical dilation x'=kx,
+u'=u/k gives Phi'=Phi/k^4 and the degree-7 coefficients scale k^-11, so
+division by |u0|^11 is similarity invariant. This defines a positive norm,
+not the unweighted monomial norm in M19/cfiber.py or X11's old chart norm.
+
+High-fiber affinity: assign weight k-1 to an X coefficient of degree k and
+weight m to a profile coefficient of degree m. Each coefficient of degree m
+of X_q, B, u, or the reciprocal frame has weight at most m; inverses have
+the same property since their degree-zero denominators have weight zero.
+A physical derivative raises the weight bound by one. Thus a degree-m
+coefficient of Phi has weight at most m+3. At m=7 this is 10, while two
+variables of chart level >=7 have total weight >=12. The expression is
+therefore affine in those high variables. It is independent of level 11:
+the manifest formula only requires B and u through degree 9, hence X
+through degree 10 and profiles through degree 9. The first-jet norm and
+coordinate transformations do not change these statements.
+
+The proposed blocks keep the original stage-10 constraints (ranks 197/572,
+8-dimensional base) and replace stage-11 residuals by the 36 Phi rows. On
+the generic stratum their high-fiber image should have rank 17; this is
+checked numerically, never inferred merely from a hardcoded rank. The
+existing exact-Hessian variable-projection code handles this smaller rank.
+
+## Checks and limits
+
+`runs/phi_D_audit.json` compares the direct JAX chart expression to an
+independent NumPy Cartesian conversion at a fixed dilation k=4. The physical
+tensor norm is 13.16708599 at the same full representative, with relative
+vector difference 1.17e-9. The affine second difference is 2.84e-15 relative
+to the high-direction response; level-11 dependence is exactly zero in the
+numerical test. Lower chart Phi coefficients are at most 9.16e-13.
+These are numerical CLAIMs, not interval or high-precision certificates.
+
+`runs/cart_D_rank.json` separately audits M19's unweighted Cartesian norm.
+Column and row/column equilibration both recover generic ranks 676 and 17,
+with stage-10 errors about 4e-14 and projected physical unit-u Phi norm
+0.42453098 (different metric). They agree within 1e-8 relative. Without
+equilibration, retaining rank 676 gives a roughly 2.3e-4 relative discrepancy;
+the automatic threshold incorrectly drops the last nonzero singular value.
+This is evidence for numerical scaling sensitivity, not an exact rank proof.
