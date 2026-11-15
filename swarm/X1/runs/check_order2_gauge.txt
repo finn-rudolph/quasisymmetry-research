@@ -1,0 +1,4 @@
+ORDER2 EXACT GAUGE PASS {'p': 65537, 'K': 16, 'seconds': 0.07}
+ORDER2 EXACT GAUGE PASS {'p': 65537, 'K': 30, 'seconds': 0.15}
+ORDER2 EXACT GAUGE PASS {'p': 786433, 'K': 16, 'seconds': 0.2}
+ORDER2 EXACT GAUGE PASS {'p': 786433, 'K': 30, 'seconds': 0.28}

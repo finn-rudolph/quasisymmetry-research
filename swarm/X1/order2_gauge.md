@@ -64,3 +64,10 @@ series whose retained Taylor degrees are greater than those of Phi_n.
 Therefore no unknown high Taylor coefficient is required for the retained
 S5 zero-preservation test. This statement concerns finite local jets, not
 periodic axes. Numerical covariance tests cannot prove existence of a zero.
+
+Implementation checks passed: `runs/check_order2_gauge.txt` compares all
+available map coefficients and the Q covariance identity at K16/K30 for
+both65537 and786433. The260-digit transformed K15 control retains raw
+residual1.214e-163 (`runs/check_order2_gauge_saved.txt`), and the independent
+general tower check at320 digits verifies all92 rows
+(`runs/verify_order2_gauge_K15.txt`). The original certificate is unchanged.
