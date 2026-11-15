@@ -73,6 +73,25 @@ K14 backend check compares all residual and Jacobian entries against higher
 precision decimal evaluations. These tests supplement, not replace, the
 directed-arithmetic argument.
 
+The optional `arb_tower.py` backend uses Arb real ball arithmetic from the
+python-flint package installed by the orchestrator (bulletin19:40). Its Fourier
+constants are formed directly using Arb square roots, and its harmonic inverse
+is initialized from exact Fractions. All elementary operations enclose the exact
+result. `abs_upper().man_exp()` supplies an exact binary upper bound, converted
+upward to Decimal as above. Backend choice does not change the contraction
+argument. The certificate record identifies the backend actually used.
+
+## Scope
+
+## Completed K14 certificate
+
+`runs/certificate_control_K14.json` passed with Arb at140 digits. Safe coarse
+bounds are rho=1e-40, ||C||<4085, eta<1.6e-132, E<6.3e-26,
+q<2.6e-22, beta<1.1e-83. Thus beta+q*rho<2.7e-62<rho.
+There are24 planar equations and24 selected variables. The fixed normalization
+values are sig0=sig1=kap0=j1=P1=1. This is a validated computer-assisted
+finite-jet existence CLAIM under the swarm's convention. K75 is not yet certified.
+
 ## Scope
 
 Even a successful certificate establishes only this finite radial/Taylor jet.

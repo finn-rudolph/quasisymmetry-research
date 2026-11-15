@@ -51,7 +51,7 @@ These are exact ranks at specified finite-field points, and hence rigorous gener
 
 The planar S4 controls were solved in decimal arithmetic, holding sig(0)=sig'(0)=kap(0)=j1=P1=1. Initial float64 Newton stalled;100-digit Newton resolvedK14. Complete-pivot linear solves were needed forK22 because normal equations lost accuracy. K30 was reached by one correction with low data fixed, then refined at300 digits to raw residual1.35e-272.
 
-The proved affine-tail method then extends this same control beyond the degree63 suggested in the brief. Each stage directly recomputes every retained equation; saved coefficient strings are exact decimal inputs for independent precision checks. The final degree and independent residual will be recorded in result.md.
+The proved affine-tail method extends this same control toK75, beyond the degree63 suggested in the brief. Every retained equation is recomputed after each stage. The final saved coefficient strings, `runs/decimal_N4_K75_pl1_extended.json`, were independently evaluated at360 digits in the FULL general tower: all677 residual coefficients have magnitude<=1.10e-237 (`runs/verify_control_75.txt`). The retained degrees of Phi2,3,4,5 are73,70,68,65 respectively. This uses the same conservative validity bookkeeping as M7.
 
 This is NUMERICAL evidence for a finite jet, not a validated existence proof, an infinite formal series, an analytic solution, or a toroidal equilibrium. `planar_embedding.md` proves that every planar S4 zero is also a general S4 zero (all extra cosine rows vanish by reflection). Therefore the general off-solution negative function count cannot, by itself, give a universal Phi5 obstruction.
 
@@ -60,3 +60,5 @@ This is NUMERICAL evidence for a finite jet, not a validated existence proof, an
 ## The next radial condition
 
 The control has a large Phi6 residual already in its first Taylor coefficients: about7.02e8 in sin2z and4.05e8 in sin4z. `planar_odd_constants.md` proves that the three new c5 sine constants and j5 do not affect Phi6 at all. The two c4 constants do affect it; their four-coefficient response is recorded in `runs/phi6_c4_probe.txt`. This is a failure of the particular lower control data, not a universal obstruction. A nonlinear decision requires varying the surviving lower constants, or deriving an identity that rules out their common zeros.
+
+Fitting the two first-degree Phi6 harmonics by c4 shifts leaves second-degree residuals4.07e8 and-1.80e8 (`runs/fit_phi6_c4.txt`). The3x3 augmented minor is-3.19e13. A first160-digit all-lower-data Newton trial atK22 had no descent after16 halvings. Neither result excludes other lower data. Rank-aware least-squares and curvature-zero pilots, and an interval control certificate, are still being investigated; consult the current NOTES status.

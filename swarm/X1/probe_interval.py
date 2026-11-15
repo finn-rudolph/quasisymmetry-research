@@ -7,7 +7,10 @@ from decimal_tower import DecimalTower
 from operator_jacobian import operator_jacobian,differential_orders
 d=json.load(open('swarm/X1/runs/decimal_N4_K14_pl1_s1.json'))
 t=time.monotonic()
-if os.environ.get('X1_DIRECTED','0')=='1':
+if os.environ.get('X1_ARB','0')=='1':
+    from arb_tower import ArbTower
+    tw=ArbTower(4,14,True,digits=120)
+elif os.environ.get('X1_DIRECTED','0')=='1':
     from directed_interval import DirectedTower
     tw=DirectedTower(4,14,True,digits=120)
 else:tw=IntervalTower(4,14,True,digits=120)

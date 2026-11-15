@@ -1,0 +1,129 @@
+flint 0.9.0 ctx pretty = True      # pretty-print repr() output
+unicode = False    # use unicode characters in output
+prec = 269         # real/complex precision (in bits)
+dps = 80           # real/complex precision (in digits)
+cap = 10           # power series precision
+threads = 1        # max number of threads used internally
+sqrt2 [1.4142135623730950488016887242096980785696718753769480731766797379907324784621070 +/- 3.98e-80] lower [1.4142135623730950488016887242096980785696718753769480731766797379907324784621070 +/- 3.56e-80] upper [1.4142135623730950488016887242096980785696718753769480731766797379907324784621070 +/- 3.98e-80]
+methods ['__contains__', '__radd__', '__str__', 'abs_lower', 'abs_upper', 'beta_lower', 'contains', 'contains_integer', 'contains_interior', 'gamma_lower', 'gamma_upper', 'is_exact', 'lower', 'man_exp', 'mid', 'mid_rad_10exp', 'rad', 'str', 'upper']
+lower arb.lower(self)
+
+Lower bound for *self* (towards `-\infty`).
+The output is an *arb* holding an exact floating-point number
+that has been rounded down to the current precision.
+
+    >>> print(arb("-5 +/- 2").lower().str(5, radius=False))
+    -7.0000
+upper arb.upper(self)
+
+Upper bound for *self* (towards `+\infty`).
+The output is an *arb* holding an exact floating-point number
+that has been rounded up to the current precision.
+
+    >>> print(arb("-5 +/- 2").upper().str(5, radius=False))
+    -3.0000
+man_exp arb.man_exp(self)
+
+Decomposes *self* into an integer mantissa and an exponent,
+returning an *fmpz* pair. Requires that *self* is exact
+and finite.
+
+    >>> from flint import arb, ctx
+    >>> ctx.prec = 53
+    >>> arb("1.1").mid().man_exp() # doctest: +SKIP
+    (4953959590107545, -52)
+    >>> arb("1.1").rad().man_exp() # doctest: +SKIP
+    (1, -52)
+    >>> arb(0).man_exp()
+    (0, 0)
+    >>> arb("1.1").man_exp()
+    Traceback (most recent call last):
+      ...
+    ValueError: man_exp requires an exact, finite value
+    >>> arb("+inf").man_exp()
+    Traceback (most recent call last):
+      ...
+    ValueError: man_exp requires an exact, finite value
+str arb.str(self, long n=0, bool radius=True, bool more=False, long condense=0)
+
+Produces a human-readable decimal representation of self, with
+up to *n* printed digits (which defaults to the current precision)
+for the midpoint. The output can be parsed by the *arb* constructor.
+
+Since the internal representation is binary, conversion
+to decimal (and back from decimal) is generally inexact.
+Binary-decimal-binary roundtrips may result in significantly
+larger intervals, and should therefore be done sparingly.
+
+    >>> from flint import arb, ctx
+    >>> ctx.prec = 53
+    >>> print(arb.pi().str())
+    [3.14159265358979 +/- 3.34e-15]
+    >>> print(arb.pi().str(5))
+    [3.1416 +/- 7.35e-6]
+    >>> print(arb.pi().str(5, radius=False))
+    3.1416
+
+By default, the output is truncated so that all displayed digits
+are guaranteed to be correct, up to adding or subtracting 1 in the
+last displayed digit (as a special case, if the output ends with a
+string of 0s, the correct decimal expansion to infinite precision
+could have a string of 9s).
+
+    >>> print((arb(1) - arb("1e-10")).str(5))
+    [1.0000 +/- 4e-10]
+    >>> print((arb(1) - arb("1e-10")).str(10))
+    [0.9999999999 +/- 3e-15]
+
+To force more digits, set *more* to *True*.
+
+    >>> print(arb("0.1").str(30)) # doctest: +SKIP
+    [0.100000000000000 +/- 2.23e-17]
+    >>> print(arb("0.1").str(30, more=True)) # doctest: +SKIP
+    [0.0999999999999999916733273153113 +/- 1.39e-17]
+
+Note that setting *more* to *True* results in a smaller printed radius,
+since there is less error from the conversion back to decimal.
+
+    >>> x = arb.pi().sin()
+    >>> print(x.str())
+    [+/- 3.46e-16]
+    >>> print(x.str(more=True))
+    [1.22460635382238e-16 +/- 2.23e-16]
+
+The error indicated in the output may be much larger than the actual
+error in the internal representation of *self*. For example, if *self*
+is accurate to 1000 digits and printing is done at 10-digit precision,
+the output might only appear as being accurate to 10 digits. It is
+even possible for *self* to be exact and have an inexact decimal
+representation.
+
+The *condense* option can be passed to show only leading and trailing
+digits of the fractional, integer and exponent parts of the output.
+
+    >>> ctx.dps = 1000
+    >>> print(arb.pi().str(condense=10))
+    [3.1415926535{...979 digits...}9216420199 +/- 9.28e-1001]
+    >>> print(arb.fac_ui(300).str(condense=10))
+    3060575122{...595 digits...}0000000000.0000000000{...365 digits...}0000000000
+    >>> print(arb(10**100).exp().str(condense=5))
+    [1.53837{...989 digits...}96534e+43429{...90 digits...}17483 +/- 4.84e+43429{...90 digits...}16483]
+    >>> ctx.default()
+mid_rad_10exp arb.mid_rad_10exp(self, long n=0)
+
+Returns an *fmpz* triple (*mid*, *rad*, *exp*) where the larger of *mid*
+and *rad* has *n* digits plus a few digits (*n* defaults to the current
+precision), such that *self* is contained in
+`[\operatorname{mid} \pm \operatorname{rad}] 10^{\operatorname{exp}}`.
+
+    >>> (arb(1) / 3).mid_rad_10exp(10)
+    (333333333333333, 2, -15)
+    >>> (arb(1) / 3).mid_rad_10exp(20)
+    (3333333333333333148296162, 555111516, -25)
+    >>> arb(0,1e-100).mid_rad_10exp(10)
+    (0, 100000000376832, -114)
+    >>> arb(-1,1e100).mid_rad_10exp()
+    (0, 10000000083585662976, 81)
+contains arb.contains(self, other)
+bound types <class 'flint.types.arb.arb'> <class 'flint.types.arb.arb'>
+bounds manexp (335369713694573066721489721520044557547550443402212299005222312348699667589059759, -267) (20960607105910816670093107595002784846721902712638268687826394521793729224316235, -263)

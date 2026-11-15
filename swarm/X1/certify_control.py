@@ -29,8 +29,14 @@ _,rank,piv=solve(A,np.full(len(A),Decimal(0),dtype=object),True,threshold=Decima
 print('POINT JACOBIAN',dict(K=K,rank=rank,rows=len(A),seconds=round(time.monotonic()-t,2)),flush=True)
 assert rank==len(A),'cannot select a regular square subsystem at this precision'
 cols=tw.ifree[allowed[piv]];cs=cs[piv];A=A[:,piv];n=len(A)
-mm=mp.matrix([[str(v) for v in row] for row in A]);inv=mm**-1
-C=np.array([[Decimal(str(inv[i,j])) for j in range(n)] for i in range(n)],dtype=object)
+if os.environ.get('X1_ARB','0')=='1':
+    from flint import arb,arb_mat,ctx as arbctx
+    arbctx.dps=digits
+    inv=arb_mat([[arb(str(v)) for v in row] for row in A]).inv()
+    C=np.array([[Decimal(inv[i,j].mid().str(digits+5,radius=False,more=True)) for j in range(n)] for i in range(n)],dtype=object)
+else:
+    mm=mp.matrix([[str(v) for v in row] for row in A]);inv=mm**-1
+    C=np.array([[Decimal(str(inv[i,j])) for j in range(n)] for i in range(n)],dtype=object)
 P=C@A
 with localcontext() as ctx:
     ctx.prec=digits;ctx.rounding=ROUND_CEILING
@@ -41,7 +47,10 @@ with localcontext() as ctx:
     u=Decimal(10)**(1-digits);gamma=(2*n+4)*u/(1-(2*n+4)*u)
     eta=2*(err+gamma*cn*an+u)
 print('PRECONDITIONER',dict(norm=str(cn),point_defect_bound=str(eta),seconds=round(time.monotonic()-t,2)),flush=True)
-if os.environ.get('X1_DIRECTED','0')=='1':
+if os.environ.get('X1_ARB','0')=='1':
+    from arb_tower import ArbTower
+    itw=ArbTower(N,K,True,digits=digits)
+elif os.environ.get('X1_DIRECTED','0')=='1':
     from directed_interval import DirectedTower
     itw=DirectedTower(N,K,True,digits=digits)
 else:itw=IntervalTower(N,K,True,digits=digits)
@@ -51,6 +60,11 @@ fi,_=itw.residual(xi)
 
 def upper_abs(v):
     """Exact binary endpoints -> nonnegative upward-rounded decimal bound."""
+    if hasattr(v,'abs_upper'):
+        man,exp=v.abs_upper().man_exp();man=int(man);exp=int(exp)
+        with localcontext() as ctx:
+            ctx.prec=digits;ctx.rounding=ROUND_CEILING
+            return Decimal(man)*(Decimal(2)**exp)
     if hasattr(v,'lo'):return max(v.lo.copy_abs(),v.hi.copy_abs())
     ans=[]
     for sign,man,exp,bc in v._mpi_:
@@ -76,7 +90,7 @@ with localcontext() as ctx:
         emax=max(emax,total)
     q=eta+cn*emax;beta=cn*fmax;selfmap=beta+q*radius
 passed=q<Decimal('0.5') and selfmap<radius
-record=dict(source=source,N=N,K=K,digits=digits,backend='directed_decimal' if os.environ.get('X1_DIRECTED','0')=='1' else 'mpmath_iv',rows=n,radius=str(radius),scaled_residual_bound=str(fmax),
+record=dict(source=source,N=N,K=K,digits=digits,backend='arb' if os.environ.get('X1_ARB','0')=='1' else 'directed_decimal' if os.environ.get('X1_DIRECTED','0')=='1' else 'mpmath_iv',rows=n,radius=str(radius),scaled_residual_bound=str(fmax),
     preconditioner_norm_bound=str(cn),point_defect_bound=str(eta),jacobian_box_difference_bound=str(emax),
     contraction_bound=str(q),newton_displacement_bound=str(beta),selfmap_bound=str(selfmap),
     selected_full_columns=[int(v) for v in cols],passed=passed,seconds=round(time.monotonic()-t,2))
