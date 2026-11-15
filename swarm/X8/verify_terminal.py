@@ -38,6 +38,11 @@ for N in (2, 3, 4, 5):
     assert max(cancel,e1,e2,e4)<1e-11
     data = dict(N=N, cancellation=cancel, E1_completion=e1,
                 E2_completion=e2, E4_completion=e4)
+    coeff=np.linalg.lstsq(np.array(pr.T[N]),np.array(c0),rcond=None)[0]
+    nc=len(range(N%2,N+1,2))
+    highest=float(np.max(np.abs(coeff[[nc-1,N]])))
+    data['highest_C_harmonic']=highest
+    assert highest<1e-11
     if N>=3 and N%2:
         pp=dict(p)
         pp['iota']=p['iota'].at[-1].add(.7)
