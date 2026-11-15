@@ -1,0 +1,2 @@
+chart k3v0 -1/12*rankW terms 7427
+{'substitutions': 5, 'equations': 27, 'active': 7, 'max_degree': 11, 'terms': 3910, 'seconds': 0.53670334815979}

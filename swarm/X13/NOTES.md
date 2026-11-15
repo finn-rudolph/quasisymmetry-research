@@ -137,3 +137,20 @@ exclusion of that whole family is claimed.
 Next active run: msolve on the 14-variable localized model, at most 256
 pairs per F4 matrix, 180 seconds. Then small stage-9 family scope checks,
 final validation and consolidation if no decision emerges.
+
+Reduced 14-variable msolve reached successive degree-11 matrices but hit
+the 180s cap, not memory exhaustion. Its pair backlog was still evolving.
+A longer (900s) bounded attempt is warranted before declaring a resource
+impasse. This will use a separate `long` label so the short-run evidence
+is preserved.
+
+Scope check: the one-parameter family's saturated stage-9 ideal is already
+unit over F_32003 (0.1s), so its stage-10 modular exclusion need not be a
+new order-10 obstruction. Localizing the Q stage-10 model gives 27 equations
+in 7 variables, 3910 terms; one final Q slimgb check is in progress before
+the longer full fixed-second-jet finite-field attempt.
+
+Q localized-family slimgb also timed out at 60s: no Q decision for that
+family. Sole active run started ~06:06: `runs/solve_full2_rank_long.txt`,
+900s solver cap / 960s wrapper / 6GB. It uses the saved 14-variable model
+and `--pairs 256 --label long`. Poll until it ends. All other runs ended.

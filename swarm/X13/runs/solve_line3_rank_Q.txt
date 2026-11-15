@@ -1,0 +1,3 @@
+RUN ['Singular', '-q', 'swarm/X13/runs/line3_rank_Q_Singular_p0_slice0_slimgb.sing'] timeout 60
+DONE 124 seconds 60.01732659339905
+
