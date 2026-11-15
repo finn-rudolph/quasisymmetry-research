@@ -427,3 +427,22 @@ top-1..3 nullities [17, 30, 36], 6 survivors equal to the full depth-three leadi
   C0 != 0, a.B != 0, a_perp != 0, frozen Raychaudhuri ranks 15, 17 at degrees 8, 9, the 507-minor), grad p != 0.
 - With M12, class (c) near the Solov'ev seeds is now locally rigid in both forms (Boozer and symmetry-field /
   general). Not covered: jets away from the open set, C = 0.
+
+## M15 (class (b) at chart stage 11: global search, exact version), ended 14 Nov (context)
+
+Rerun here: `pcount.py 33554393 6 7 11` (exact): conditions on the 6-jet 15, 25, 32, 45, 64 at stages 7-11; top block
+at level l has kernel 2l + 6 and cokernel C(l-1, 2) (l = 7..11). As recorded.
+
+- **Exact counts (Sec. 2): ACCEPTED as exact computation** (two primes, chart residual validated over Q). Stage 11
+  adds 19 = C(10, 2) - 26 conditions at generic 6-jets, stage 12 adds 27; from stage 11 on each stage adds
+  C(N-1, 2) - 2N - 4. The extra condition at solution points from stage 9 on comes from the low equations (rank drop
+  already at stage-6 solutions), not from class (b): plausible, `dropcheck.py`, not rerun.
+- **M9's local stage-11 obstruction does not extend along the family (Sec. 3-4): accepted as a correction of the
+  reading.** On six branches the stage-11 residual falls 1.3-16-fold along curved valleys; on b1 Newton with an
+  indefinite (finite-difference) Hessian keeps lowering it at a fixed radius of convergence (~.2), so the drop is not
+  a degeneration of the jet there (on A and M2 the radius shrinks). No zero, no positive minimum. M15's premature
+  "positive local minimum" bulletin line was corrected by M15 itself.
+- **Status: "class (b) ends at chart X-degree 11" is OPEN.** The count (19 conditions on a 6-dim, 8 free, family;
+  27 more at stage 12) is overwhelming only for generic families; the symmetric locus shows the conditions can be
+  dependent. My earlier M9 referee wording ("overdetermined at 11, local") stands as a local statement only.
+- Exact points of the family are out of reach (46 nonlinear conditions, no seed for Hensel lifting).
