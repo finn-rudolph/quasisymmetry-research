@@ -687,3 +687,22 @@ radius 1e-40, all-row residual 2e-58 at the centre; G0 = 0, grad F x grad G = (0
   stage-11 obstruction stays 1.6e-5 .. 3e-4 while |dF x dG| >= .1 and goes to 0 only towards the rank-one stratum
   (r11 ~ |dF x dG|^3.4); this explains the earlier searches' drift to G0 = 0 and rank one.
 - Open: stage 10 on U itself (exact elimination of ~17 variables, ~22 equations not attempted).
+
+## M19 (Claude; MHS class (b): genuine conditions in closed form), ended 15 Nov
+
+Rerun here: `lemma_check.py 7` (exact mod p: the identities, level-L independence, [Phi]_{L-4} = C_cal(N_L) on exact
+Z_{L-1} points, syzygies vanish, "solvable iff Phi = 0" in both directions on exact points and on random kernel points):
+ALL OK.
+
+- **Lemma 1: ACCEPTED (proof read; exact checks for L <= 7 reproduced).** In the Cartesian one-system (unknowns B, p,
+  profiles C(p), D(p), u = (C B + grad p x B)/|B|^2), a stage-(L-1) jet extends to stage L iff [Phi]_{L-4} = 0, with
+  Phi = Delta(u.grad F) - 2 u.grad[(B.grad) div B - B.curl E1] (equivalently the stated commutator form); C(L-2, 2)
+  conditions, the same structure as M18's vacuum lemma. MHS stage 11 = 36 projector-free conditions [Phi]_7 = 0 on Z_10.
+  Its count reproduces the chart exactly (dim pi_6(Z_10) = 8, 19 new conditions at stage 11, 27 at stage 12).
+- **Lemma 2 (pressure-stream directions transfer as (w.grad) Delta psi, w = 2 B0 x grad P(0)/|B0|^2, non-zero on U with
+  C0 != 0): ACCEPTED in outline.** The relation to M2's third-order condition (the conditions [(u0.grad)(B0.grad) Phi]
+  are never absorbed by the newest kernel): CLAIM, exact at sample points.
+- `convert.py` (chart jets of M2 and X11 land on Cartesian Z_10, rows <= 1e-9) and `cfiber.py` (projector-free
+  stage-11 objective, agreeing with X11's at its endpoints): TOOL, accepted. Stellarator-symmetric MHS counts mirror
+  M18's vacuum pattern (stage 11 not overdetermined there, stage 12 by 10): CLAIM.
+- Open: MHS stage 11 on U (19 conditions on the 8-dim family; no exact points of pi_6(Z_10) known).
