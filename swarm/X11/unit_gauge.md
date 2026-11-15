@@ -105,3 +105,26 @@ and minus identity on C,D. It is an involution preserving every finite stage,
 closure-row deletion, affine high fibers, and Euclidean residual norms.
 Physical rank-cross and magnetic Killing singular ratios are invariant under
 this orthogonal transformation. This proves the equivalence. QED.
+
+## A physical meaning of the held-e_s constraint
+
+**LEMMA.** Let p be C^2 and u be C^1, with u(p)=0, and set
+e=|grad p|^2, S=sym(grad u). Then
+u(e)=-2 S(grad p,grad p).
+At a point where B cross u=grad p, |B|=1, |u|>0, and grad p!=0, let
+S_perp be S minus its Frobenius projection onto sym(u tensor grad p).
+Writing C=u.B and e_s=u(e), one has
+
+    ||S_perp||_F/|u|^2 >= (|e_s|/|u|^4)/(2(1-C^2/|u|^2)).
+
+**Proof.** Differentiating u(p)=0 gives
+Hess(p) u=-(grad u)^T grad p. Therefore
+u(e)=2 grad p dot Hess(p) u=-2 S(grad p,grad p).
+Since u dot grad p=0, sym(u tensor grad p)(grad p,grad p)=0;
+subtracting any multiple of that tensor leaves the contraction unchanged.
+Cauchy--Schwarz yields |e_s|<=2||S_perp||_F |grad p|^2.
+Finally |grad p|^2=|B cross u|^2=|u|^2-C^2, proving the stated bound. QED.
+
+Thus holding positive normalized e_s and the regular pressure margin keeps
+the normalized non-flux strain nonzero. This is not a lower bound on the
+finite magnetic Killing singular-value ratio K4, which is a different quantity.

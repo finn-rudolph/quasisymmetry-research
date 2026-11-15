@@ -28,15 +28,16 @@ for path in sorted(out.glob('*.jsonl')):
     if last.get('normal_objective') != rr[-1].get('normal_objective'):rr.append(last)
     traces[path.stem]=rr
 
+chain=lambda prefix:sorted([t for t in traces if t==prefix or t.startswith(prefix+'_') or t.startswith(prefix+'2') or t.startswith(prefix+'3') or t.startswith(prefix+'4')],key=lambda t:(len(t),t))
 lineages={
     'B, free E':['first_B','unit_B'],
     'B, E=.004':['face_B','face_B_finer'],
     'near exact seed':['unit_pin','tight_pin','pin_polish','pin_polish4','pin_curve'],
-    'X5 endpoint':['unit_x5','unit_x5_more'],
-    'M2 endpoint':['unit_M2','unit_M2_more'],
-    'C endpoint':['unit_C','unit_C_more'],
-    'fresh D':['unit_D_new'],
-    'fresh E':['unit_E_new'],
+    'X5 endpoint':chain('unit_x5'),
+    'M2 endpoint':chain('unit_M2'),
+    'C endpoint':chain('unit_C'),
+    'fresh D':chain('unit_D_new'),
+    'fresh E':chain('unit_E_new'),
 }
 for label,tags in lineages.items():
     rr=[rec for tag in tags for rec in traces.get(tag,[])]

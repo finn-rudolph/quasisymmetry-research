@@ -332,3 +332,17 @@ E1.573,G .90822,K4 .01043,C/u=-.11882,es .23497,growth4.88/5.41.
 K4 initially declined then turned upward; all physical guards remain inactive.
 Thus this finite descent cannot be described simply as magnetic-guard drift.
 Current job unit_E_new (session78477),420s budget, then continue if promising.
+
+unit_E_new ended cleanly at420s checkpoint,15 steps:1.0378465e-5 ->
+4.7106630e-8, c1.75e-12, E1.4491,G .91573,K4 .007705,
+C/u=-.090615,es .166489,growth5.199/5.488. Gradient/value18.9,
+Hessian min-1.7568e-13/max9.2634e-13: clearly nonstationary/indefinite.
+Continue immediately as unit_E_new2 for420s; active negative curvature and
+good finite interior descent make stopping here unjustified.
+
+Further exact bound added to unit_gauge.md: u(p)=0 implies
+e_s=-2 S_u(grad p,grad p); subtracting flux-rescaling strain does not change
+this contraction. At b0=1, normalized nonflux strain >=
+|es/u^4|/[2(1-(C/u)^2)]. Complete elementary proof included. This explains
+why the successful held-es seeding avoids witness-strain collapse. It does
+not give a quantitative K4 bound.
