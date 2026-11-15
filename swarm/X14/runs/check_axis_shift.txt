@@ -1,0 +1,8 @@
+{"p": 65537, "K": 14, "rows": 28, "j1_direction": 23542, "status": "PASS every row"}
+{"p": 65537, "K": 16, "rows": 40, "j1_direction": 47176, "status": "PASS every row"}
+{"p": 65537, "K": 25, "rows": 94, "j1_direction": 42061, "status": "PASS every row"}
+{"p": 65537, "K": 30, "rows": 124, "j1_direction": 38436, "status": "PASS every row"}
+{"p": 786433, "K": 14, "rows": 28, "j1_direction": 710983, "status": "PASS every row"}
+{"p": 786433, "K": 16, "rows": 40, "j1_direction": 2474, "status": "PASS every row"}
+{"p": 786433, "K": 25, "rows": 94, "j1_direction": 492943, "status": "PASS every row"}
+{"p": 786433, "K": 30, "rows": 124, "j1_direction": 719419, "status": "PASS every row"}

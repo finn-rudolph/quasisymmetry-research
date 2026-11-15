@@ -1,0 +1,9 @@
+[
+  {
+    "K": 18,
+    "source": "swarm/X14/runs/decimal_N5_K18_pl1_s3018.json",
+    "output": "swarm/X14/runs/decimal_N5_K18_pl1_s4018.json",
+    "log": "swarm/X14/runs/chain_affine_K18.txt",
+    "status": "running"
+  }
+]

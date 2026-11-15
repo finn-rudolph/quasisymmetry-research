@@ -70,3 +70,22 @@ and the X1 time-gauge proof; solution_rank_bound.md proves the associated
 six zero-set directions are independent. The optional
 X14_NORMALIZED_CHART=1 witness test retains all equations and selects
 an exact nonzero pivot minor at a normalized integer point.
+
+## Conditional S4 quotient: 36 equations on 26 parameters
+
+There is a still smaller LOCAL formulation when the normalized S4
+Jacobian has full row rank. The active, six-normalized S5 input space
+has dimension4K-6. The Phi3/Phi4/Phi5 subset has4K-32 rows. At a zero
+where these rows are independent, the analytic implicit function theorem
+therefore gives a26-dimensional S4 solution chart. The remaining Phi6
+conditions are2(K-12) analytic functions on that chart. AtK30, this is
+36 equations in26 local parameters.
+
+This dimension statement is conditional on regularity, not an explicit
+elimination or an existence theorem. It follows by subtraction of the
+proved input/row counts; analyticity follows from the rational tower on
+its unit domain. The actual K30 chart has not been constructed in this
+lane. Globally one must still analyze points where the S4 Jacobian loses
+rank and different implicit-function charts/branches. The S4 numerical
+correction experiment uses a local right inverse but does not by itself
+produce a validated K30 quotient.
