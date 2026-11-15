@@ -1,6 +1,37 @@
 # X16 working memory
 
-Status: active. First exact restricted obstruction proved; no candidate.
+Status: FINISHED, partial mathematical results; honestly stuck on the remaining
+general local reductions. No FOUND and no full vacuum rigidity theorem.
+All runs ended. Final account: `result.md`; proof index: `theorem.md`.
+
+## Final handoff
+
+The only potentially nonsymmetric two-parameter subgroup in the verified
+similarity/affine-potential group is rotation+homothety, and it is excluded
+over the reals, even formally on U. All finite polynomial rotation/screw
+quotient profiles are excluded. Pure degree-zero homogeneity is rigid.
+Translation scaling with zero flux drift is excluded on U by an analytic
+logarithm argument. Several smaller homogeneous/logarithmic families are
+also rigid or excluded. Every relative-similarity construction in the lane
+fails to extend to a regular compact flux surface under the exact hypotheses
+of Theorem 9.
+
+General nonzero-drift translation is reduced exactly to a five-variable
+rational differential ideal. Its complete closure/real zero set is uncomputed;
+the saved generic model has only the first defect and two derivative levels.
+The U-localized kappa=1 modular control also timed out at300s/4GB, with no
+decision. The Q kappa=0 and unguarded kappa=1 attempts likewise timed out.
+These limits are not nonexistence evidence. General nonpolynomial screw,
+nonzero-degree homogeneity, spiral and nonconformal logarithmic cases remain
+open. A new structural/algebraic idea is needed; no promising bounded next
+calculation remains from the work done here.
+
+Final independent checks: parent `check_core.py` passed, homogeneous and
+rotation proof identities passed, translation guards passed against raw jets,
+and independent polynomial-denominator assembly matched the Frobenius
+obstruction exactly (4.1s). `runs/translation_run_status.json` records all
+completed runs and `all_translation_jobs_ended=true`. No process was left
+running. All direct writes stayed in X16; only the parent used sw sync.
 
 ## Scope and protocol
 
