@@ -36,4 +36,30 @@ measure directional mixed ranks and identify kernel geometry. Seek exact
 exceptional incidence strata and audit the blow-up argument. Keep profile
 classification separate from finite-jet rigidity and from toroidal fields.
 
-No runs are active at this initial sync. No negative result yet.
+## Round 1 exact arithmetic
+
+`directional.py` independently reassembles every equation over Q, verifies
+the seed and three modes, constructs TN by degree-one strain, and reduces
+all mixed and pure Hessian columns modulo im J. Outputs
+`runs/directional_L10.json` and `_L11.json` retain small quotient matrices.
+Both jobs ended normally (11 and22 seconds); no numerical rank thresholds.
+
+- L10: mixed directional rank16 in all nine tested directions; common
+  kernel dimension26. The six-family plus5+15 tails accounts for26, but
+  projectivizing gives28 versus required30: stage10 argument incomplete.
+- L11: common kernel dimension27, matching6+5+16. Directional rank20 for
+  e1,e2 and generic mixtures, so required incidence dimension29 matches
+ 27+P2. Two tested exceptional directions: pure logarithmic e3 rank19;
+  zero-base-strain w=(2/3,40/9,1) rank18. Pure Q(w) adds one rank in every
+  tested direction. Need universal direction analysis, exact tail-mode
+  persistence, and handling of those bad directions before any theorem.
+
+The profile agent has independently symbolically verified a new exceptional
+profile chi=phi+k asinh(z/R), k^2=1/11. The exact non-Killing invariant mode
+has harmonic contraction (2k/5)(2z^2-R^2); its proof is being written.
+This is a symmetric background with infinitesimal modes, NOT a nonlinear
+nonsymmetric solution. `profiles_resonance.py` and its JSON contain checks.
+
+Next: L12 directional rank test; prove generic directional rank uniformly;
+finish and audit profile classification; use spatial recentering cautiously
+if zero-base-strain directions remain special. All runs currently ended.

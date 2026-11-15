@@ -1,0 +1,19 @@
+{
+  "residuals_before_k2_substitution": [
+    "0",
+    "0",
+    "0",
+    "-2*c*rho**2*(c - 1)*(c + 1)*(11*k**2 - 1)/5"
+  ],
+  "residuals_after_k2_substitution": [
+    "0",
+    "0",
+    "0",
+    "0"
+  ],
+  "contraction_spherical": "2*k*rho**2*(3*c**2 - 1)/5",
+  "contraction_cylindrical": "2*k*(-R**2 + 2*z**2)/5",
+  "laplacian_h": "0",
+  "W": "4*k*(k**2 + 1)**2/(R**6*(R**2 + z**2)**(3/2))",
+  "passed": true
+}
