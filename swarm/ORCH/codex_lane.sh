@@ -19,7 +19,7 @@ cd "$ROOT" || exit 1
 id=${1:?usage: codex_lane.sh <ID> <cores> [max_turns]}
 cores=${2:?usage: codex_lane.sh <ID> <cores> [max_turns]}
 max=${3:-12}
-case " X1 X2 X3 X4 X5 X6 X7 X8 X9 X10 X11 X12 X13 X14 X15 X16 X17 X18 X19 X20 " in *" $id "*) ;; *) echo "codex lanes are X1..X20" >&2; exit 2 ;; esac
+case " X1 X2 X3 X4 X5 X6 X7 X8 X9 X10 X11 X12 X13 X14 X15 X16 X17 X18 X19 X20 X21 X22 X23 X24 X25 X26 X27 X28 X29 X30 " in *" $id "*) ;; *) echo "codex lanes are X1..X30" >&2; exit 2 ;; esac
 [ -f "swarm/$id/MISSION.md" ] || { echo "no swarm/$id/MISSION.md" >&2; exit 2; }
 S=swarm/.state; mkdir -p "$S"
 echo "$cores" > "$S/$id.cores"

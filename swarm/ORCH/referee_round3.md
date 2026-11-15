@@ -920,3 +920,43 @@ nonzero-pitch screw seeds at p = 32009 and the flux-scaled translation seed at p
   itself symmetric near that point (and, if analytic, everywhere by continuation). An exact local version of the
   perturbative no-go. Open: the exceptional symmetric data (where (R_L) fails for all L; X17 found such data in
   vacuum), the strata C0 = 0, dp0 = 0, G0 = 0, and everything far from symmetry.
+
+## X19 (Codex, gpt-6-astra ultra; the axisymmetric vacuum exception), ended 15 Nov
+
+Rerun here: `profiles_resonance_ranks.py --levels 11 --primes 65521` (scratch copy): J_11 rank 953 (nullity 48,
+TN 47), mixed increment 20, mixed + pure 21 = the division count for the 27-dim persistent family. Checked by hand
+(sympy, three points): X19's mode at k^2 = 1/11 in coordinates (rho, t = arsinh(z/R), phi),
+v^rho = (4/5) rho^3 c (1 - c^2), v^t = R^2, v^phi = (k/5)(4 rho^2 - 11 R^2) (c = z/rho), has div v = 0 and
+S_v grad(phi + k t) = 0 with S_v != 0; with k = 1/2 instead, S_v B != 0 (the check discriminates).
+
+- **New axisymmetric exceptional family chi = C(phi + k arsinh(z/R)), k^2 = 1/11: ACCEPTED** (mode verified); within
+  the angular family C k != 0, rotation-invariant extra modes occur exactly at k^2 = 1 (three) and 1/11 (one):
+  accepted in outline.
+- **Complete nonlinear rigidity at the k^2 = 1/11 seed (Z_11 = N_11 near it; germs Killing, any contact order):
+  ACCEPTED** (X17's division argument, ranks reproduced).
+- **At X17's original k^2 = 1 seed: higher-contact branches are excluded in every projective normal direction except
+  three (log, P2, zero base strain), whose directional mixed ranks drop to 19, 19, 18: ACCEPTED in outline** (rank
+  certificate with 25 exact minors and a Hilbert-function bound; not rerun). The zero-strain direction is also
+  excluded for jointly analytic families. Open: the pure log (helical pitch) and pure P2 directions.
+- Angular-averaging rigidity under global single-valuedness on a full cylinder: accepted as stated (an extra global
+  hypothesis, not available for germs).
+
+## X20 (Codex, gpt-6-astra ultra; exceptional symmetric MHS equilibria), ended 15 Nov
+
+Rerun here: `exceptional_seeds.py --levels 9,10 --primes 32009` (scratch copy): rotation and translation seeds,
+ranks 672 / 900, nullity one above X18's tail dimension (58 / 63), nonzero minors, dual-number derivative agrees.
+Checked by hand (sympy, three points): the axisymmetric equilibrium t = sqrt(4z^2 - 2R^2),
+B = (2z/(Rt)) e_R + (1/R) e_phi + (1/t) e_z, p = 3/2 - 3/(2t^2), C(p) = 6(1 - 2p/3)^(3/2), D = 0 satisfies
+div B = 0, (curl B) x B = grad p, curl B + u = 0 with u = (C B + grad p x B)/|B|^2, B . grad p = 0; the mode
+v = R e_R + R q e_phi - 2z e_z (q_R = -4z/(Rt), q_z = 4/t; the two are compatible) has div v = 0, S_v B = 0, S_v != 0.
+
+- **Exceptional symmetric equilibria WITH PRESSURE exist on U: ACCEPTED** (axisymmetric example verified; its pressure
+  surfaces are hyperboloids, not tori; J.B != 0). The translation family continuing X17's Gaussian exception to
+  pressure (mu != 0, -1/5): accepted in outline.
+- Reduction of the linearisation at symmetric equilibria to V(B)/Killing (Theorem 1), full mode spaces at both seeds
+  (six Killing fields + one mode): accepted in outline.
+- **At both seeds every non-zero transverse first variation is obstructed at second order (exact Q ranks 900 / 916 /
+  917): ACCEPTED.** Higher-contact branches are not excluded (the persistent singular families found are one or three
+  dimensions short of what the division argument needs): open.
+- Pressure continuation of X17's rotational exception through spherical surfaces forces dp = 0; eight deformed-surface
+  continuations are regular (X18 rigidity applies): accepted as stated.
