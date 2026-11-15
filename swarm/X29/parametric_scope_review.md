@@ -85,3 +85,16 @@ only by nonzero constants, s, or W. The saved L10 model has ten residual
 polynomials in ten active variables, 39176 equation terms and 1877665
 reconstruction terms. This is a completed stage-ten export, still without
 a solver decision or a stage-eleven conclusion at this review point.
+
+Final generic-line status: the root confirmed the 600-second wrapper
+expired while L11 was being constructed. There is **no L11 artifact**.
+The last complete result is the audited L10 model just described (ten
+residual polynomials plus the two explicit inverse relations). No unit
+ideal, finite-stage exclusion, or extension-existence result follows
+from this timeout. The physical scope and localizations of the completed
+L10 model remain exactly a=h=k=1,r=t=s,s*W!=0 over F32003.
+
+This helper launched no computation during this final scope review and
+has no running process. The root is scheduling the subsequent generic-
+field and separate-chart computations; their outcomes are outside this
+review's completed evidence.

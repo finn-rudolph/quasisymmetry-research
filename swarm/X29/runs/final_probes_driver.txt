@@ -1,0 +1,11 @@
+START a0_alt_dual_hardened_verify limit 60
+END {"label": "a0_alt_dual_hardened_verify", "command": ["swarm/sw", "run", "X29", "swarm/X29/dual_certificate.py", "swarm/X29/runs/a0_alt_fixed_support_p32003.json", "--tag", "a0_alt_dual", "--verify-only"], "seconds_limit": 60, "returncode": 0, "seconds": 2.998429298400879, "log": "swarm/X29/runs/a0_alt_dual_hardened_verify.txt"}
+START h0_Wm2_p32003_compact limit 30
+END {"label": "h0_Wm2_p32003_compact", "command": ["swarm/sw", "run", "X29", "swarm/X29/compact_model.py", "swarm/X29/runs/h0_1_p32003_L11.json", "--specialize", "rankW=-2", "--tag", "h0_Wm2_p32003"], "seconds_limit": 30, "returncode": 0, "seconds": 0.8698225021362305, "log": "swarm/X29/runs/h0_Wm2_p32003_compact.txt"}
+START h0_Wm2_p32003_solve limit 180
+END {"label": "h0_Wm2_p32003_solve", "command": ["swarm/sw", "run", "X29", "swarm/X29/solve_slice.py", "swarm/X29/runs/h0_Wm2_p32003.json", "--prime", "32003", "--seconds", "150", "--tool", "msolve"], "seconds_limit": 180, "returncode": 0, "seconds": 1.9214839935302734, "log": "swarm/X29/runs/h0_Wm2_p32003_solve.txt"}
+START h0_Wm2_p32009_compact limit 30
+END {"label": "h0_Wm2_p32009_compact", "command": ["swarm/sw", "run", "X29", "swarm/X29/compact_model.py", "swarm/X29/runs/h0_1_p32009_L11.json", "--specialize", "rankW=-2", "--tag", "h0_Wm2_p32009"], "seconds_limit": 30, "returncode": 0, "seconds": 0.881981611251831, "log": "swarm/X29/runs/h0_Wm2_p32009_compact.txt"}
+START h0_Wm2_p32009_solve limit 180
+END {"label": "h0_Wm2_p32009_solve", "command": ["swarm/sw", "run", "X29", "swarm/X29/solve_slice.py", "swarm/X29/runs/h0_Wm2_p32009.json", "--prime", "32009", "--seconds", "150", "--tool", "msolve"], "seconds_limit": 180, "returncode": 0, "seconds": 1.8610224723815918, "log": "swarm/X29/runs/h0_Wm2_p32009_solve.txt"}
+START h0_Wp2_Q_build limit 600

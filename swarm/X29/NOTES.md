@@ -238,3 +238,14 @@ Generic a=h=k=1,r=t=s,s!=0 F32003 build ENDED exit124 at600s,
 while constructingL11. CompleteL10 saved, noL11 artifact. No solvability
 conclusion. Root session69414 closed. Starting final serial probes now,
 SW_TIMEOUT3300/MEM4; perchild<=600s, all logs ownruns, never concurrent.
+
+Notable new CLAIM: h0_1=(1,0,1,1,1), additionallyW=-2, L11 is UNIT
+atboth32003/32009 in1.9s each. Reversible constantcompaction gives
+62equations/12variables (one omittedfree coordinate irrelevant to unit).
+This settles the exceptional W=-2 branch overthe two finitefields,
+not yet the complementarybranch or characteristiczero. Files
+h0_Wm2_p{32003,32009}.json and matching msolveanswers. Currentsole
+heavychild h0_Wp2_Q_build; batchsession97710 continuesserially.
+Hardened dual --verify-only PASSED all exactQproducts and minor;
+log a0_alt_dual_hardened_verify.txt. Generic-s scope finalreview
+parametric_scope_review.md confirms onlysW localized, L10only.
