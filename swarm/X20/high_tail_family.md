@@ -117,3 +117,47 @@ dimension at most two for every nearby member.
 
 Until such an upper bound is supplied, (4) remains conditional, and
 the unconditional dimension is L+20 from the earlier tail theorem.
+
+## 5. Deeper affine fibers and the completed bounded tests
+
+The same geometric construction works with increments in the last d
+levels, fixing the symmetric base through stage `L-d`, provided
+`d>=3` and `L>=2d`. There are `4(d-2)` newest symmetric base coefficients,
+nine penultimate transfer-kernel directions, and L+7 top-symbol
+directions. Hence the affine background fiber has dimension
+
+    dim F_s^(d)=4(d-2)+9+(L+7)=L+4d+8.
+
+The inequality `2(L-d)>L-1` excludes products of two high increments
+in the retained equations and proves the counterparts of (3). A
+constant-rank obstruction map of rank r would therefore give
+
+    dim D_L^(d)=6+(L+4d+8)-r=L+4d+14-r.
+
+The root lane completed the following bounded exact finite-field tests
+at L=14 and at both primes 32003 and 32009. The two primes give identical
+values. These are **CLAIM, exact mod p at the displayed point**, not a
+proved neighborhood upper-rank calculation.
+
+| depth d | high columns | rank J_high | background fiber | augmented rank | obstruction rank | persistent fiber | candidate total with base six |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+|3|1144|1110|34|1115|5|29|35|
+|4|1422|1384|38|1392|8|30|36|
+|6|1847|1801|46|1817|16|30|36|
+
+The files are `runs/high_tail_rotation_L14_d3.{json,txt}`,
+`runs/high_tail_rotation_L14_d4.{json,txt}` and
+`runs/high_tail_rotation_L14_d6.{json,txt}`. Every process ended.
+
+The separate stage-14 augmented-Hessian calculation would require an
+exceptional family of dimension 38 for the divided-equation closure.
+Even if all ranks in this table were lifted to characteristic zero and
+proved constant nearby, the largest candidate produced here has
+dimension only 36. Thus broadening these affine tails did **not** close
+the higher-contact gap. The matching rational/neighborhood rank upper
+bounds also remain unproved. No enlarged D_L beyond the unconditional
+L+20 construction is claimed from these sampled calculations.
+
+This completes the bounded tail-family follow-up. Nonlinear rigidity
+against branches with higher contact remains open; no further tail or
+ansatz computation is running.

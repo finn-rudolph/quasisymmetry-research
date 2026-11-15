@@ -228,7 +228,8 @@ at both primes. No modular upper-rank inference enters (6.1). QED.
 This theorem alone does NOT exclude a branch with purely symmetric
 first derivative and a later nonsymmetric term. The corank-one division
 argument needs an embedded persistent singular family of matching
-dimension. Such families and higher-stage tests are still being checked.
+dimension. The proved families and bounded higher-stage tests do not
+close that gap; their exact final scope is `nonlinear_status.md`.
 
 ## 7. Full mode classifications at the two pressure seeds
 
@@ -262,3 +263,22 @@ These describe witness variations; their lifts need not be periodic in
 the Killing coordinate. This resolves finite determination and the full
 spectrum at these examples, without asserting a uniform finite-type
 theorem or classification at every symmetric pressure equilibrium.
+
+## 8. Final evidence audit and remaining questions
+
+`final_audit.py` replayed all28 saved nonzero rank minors, including
+their matrix hashes and exact seed guards; all passed. Both independent
+exact-Q second-order calculations audited EVERY Jacobian, normalized
+strain and Hessian column against modular AD at both primes. Every
+Python source compiles, every JSON artifact parses, and each file is
+below2MB. The modular helper's reduced integer coefficient sums remain
+below2^53 and its integer products below2^63 at the largest stage16;
+the use of an exact-representable floating accumulator in an imported
+convolution helper does not make these numerical rank decisions.
+
+The all-order exceptional set is nonempty even for axisymmetry and
+nonzero pressure; the full linearized spectra at the two exhibited seeds
+and their transverse quadratic obstruction are settled. The full
+exceptional-profile classification, uniform MHS finite type, nonlinear
+higher-contact rigidity at these seeds, and the global nested-torus
+problem remain open. No FOUND is claimed.

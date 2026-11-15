@@ -211,3 +211,99 @@ particular application. A smaller computed lower bound does not.
 The root subsequently reported the actual L14 modular divided rank46,
 which is below50. Thus the proposed L14 application does not close the
 nonlinear argument; no full-rigidity conclusion is asserted here.
+
+## 5. Audit of the additional translation pressure coefficient
+
+The complete construction in `translation_finite_profile.md` has also
+been checked independently. With `s=-(T-T0)`, the complex derivative is
+`partial_w=(partial_H+i partial_s)/2`; consequently the displayed signs
+in the expansion of Q inverse and the strain equation are consistent.
+Both homogeneous flux corrections in its equation (6) solve the new
+GS equation through source degree r. In the strain compatibility,
+the leading real contribution from `-t f_H` is
+`t0 alpha0 sigma r s^(r-1)/(2Q0)`, while the imaginary profile correction
+contributes `alpha0 tau'/4`; its chosen tau cancels this exactly.
+
+The trace-free planar strain polynomial then satisfies Saint-Venant
+compatibility at every degree it retains. The explicit integration
+formula in that note supplies a divergence-free polynomial witness.
+Its error epsilon in `S_v B` has order L-1. In the invariant lifting
+formula the only differentiated error is multiplied by the translation
+coordinate z, so it again has order L-1. The independently retained
+QS row is checked by the exact identity `delta Q=2 epsilon.B`.
+
+The new coefficient sigma is recovered from degree m-1 of
+`P+(I^2-1)/(2ell)`, after the previously proved harmonic and Killing
+data recovery. It is independent of the existing I_m parameter; the
+latter is subsequently recovered from p_m. Thus the addition is a
+proved one-dimensional enlargement, giving the persistent family
+dimension **2L+23**. The argument does not prove a second enlargement
+from P_(m-2), and this audit does not supply one.
+
+## 6. A compact additional pressure tail for the rotational family
+
+Here is a parallel, simpler finite-jet observation. Set m=L-2 and
+start from any actual symmetric exceptional germ in the rotational
+six-parameter family. Fix its normalized K and I profiles, and replace
+
+    P(psi) by P(psi)+sigma psi^m,
+
+where psi is centered to zero. Use CK to choose the new symmetric flux
+with the same jet through degree m and with leading change
+
+    f_(m+1)=-ell0 sigma (g.x)^(m+1)/[(m+1)|g|^2],
+    g=grad psi(0), ell0=|K(0)|^2.
+
+This is possible because its Laplacian is exactly
+`-ell0 m sigma(g.x)^(m-1)`, the leading new GS forcing; its Cauchy
+restrictions specify the desired CK section. Nonlinear products of
+these new high-degree terms lie above the retained degrees for L>=6.
+The leading magnetic change is therefore
+
+    b_m=-sigma(K0 cross g)(g.x)^m/|g|^2.
+
+Let v be the original analytic exceptional strain mode. Its new strain
+forcing at degree m is `S_v(0)b_m`, which is perpendicular to B0,
+because S_v(0) is symmetric and annihilates B0. It is independent of
+the B0 direction since g.B0=0.
+
+The following elementary homogeneous solution cancels every such
+forcing. Rotate B0 to b e_z, b!=0, and call the desired right side
+f(x,y), with f_z=0 and degree m. Choose a planar homogeneous polynomial
+w_z of degree m+1 solving
+
+    Delta_2 w_z=(2/b) div_2 f,
+
+and put `w_perp=z[(2/b)f-grad_2 w_z]`. Then div w=0 and
+`S_w B0=f` exactly. Choose f=-S_v(0)b_m. This homogeneous correction
+has degree m+1, so multiplying its strain by the nonconstant part of
+the background field contributes only order m+1. Hence
+
+    div(v+w)=0, S_(v+w) B_sigma=O(|x|^(L-1)),
+
+with unchanged nonzero base strain.
+
+For clarity, the general lifting proof has the required finite version.
+If div v=0 and S_v B has order L-1, solve Kq=-v(psi) and define b by
+equation (8) of `strain_reduction.md`. The bracket and divergence
+residuals have order L-1. The force residual has the form
+`e=cK+O(|x|^(L-1))`; its divergence has order L-1, so
+`Kc=O(|x|^(L-2))`. Thus the degree-(L-2) jet of c is the jet of a
+K-invariant analytic scalar. Solve the invariant elliptic quotient
+equation to remove that jet. Every force and divergence row through
+degree L-2 then vanishes; the cross/dot relations give pressure
+tangency exactly, and the QS variation also has order L-1. This
+constructs a full stage-L linearized mode, not an all-order mode.
+
+The new pressure coefficient is independent in the stage-m base:
+the six old parameters are recovered already at level one, the flux
+jet through degree m is unchanged, and p_m changes by
+`sigma(g.x)^m`. Thus the base gains one parameter. The same seven
+persistent penultimate directions and L+7 top directions still apply,
+because their proof needs only a stage-L extra mode with e1 normalized
+to zero. This gives a rotational persistent family of dimension
+**L+21**, one larger than the six-parameter construction.
+
+This observation does not justify adding the other three proposed
+high-profile coefficients. It still falls short of the larger
+persistent family required by the stable divided-rank counts.

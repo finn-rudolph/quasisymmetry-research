@@ -1,0 +1,3 @@
+pressure_scan.json: every saved minor replayed
+exceptional_ranks.json: every saved minor replayed
+{"rank_minors_replayed": 28, "all_minors_passed": true, "both_complete_Q_AD_audits_present": true, "all_python_compiles": true, "all_json_parses": true, "all_artifacts_below_2MB": true, "seconds": 6.319}

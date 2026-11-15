@@ -1,7 +1,10 @@
 # X20 memory
 
-Status: active, first round. All writes are restricted to X20; only the root
-agent syncs. No network or package installation. Python uses `swarm/sw run X20`.
+Status: COMPLETE. Final result is `swarm/X20/result.md`; all delegated work
+and all computations ended. Exact pressure exceptions and their full mode
+spaces established; transverse quadratic obstruction proved; higher-contact
+nonlinear rigidity remains open. All writes are restricted to X20; only the
+root syncs. No network/package installation; Python used `swarm/sw run X20`.
 
 ## Brief and completed reading
 
@@ -144,3 +147,23 @@ Current stopping assessment: exceptions and full linear spectra answered;
 nonlinear second-order obstruction exact. Higher-contact rigidity requires
 new exact rank identities/family geometry; bounded high-tail tests are the
 last concrete attempt, after which report remaining gap plainly.
+
+## FINAL
+
+- All bounded high-tail tests ended. L14depth6: highfiber46,constraint16,
+  persistent30, same asdepth4; adding6 actualbaseparams gives36<needed38.
+  No additional hypothesis of the conditional high-tail theorem verified.
+- Independent finite-pressure proofs improve persistent families to L+21
+  (rotation) and2L+23 (translation), stillshort3/1 at stable observedranks.
+  proof_audit.md contains both proofs/audits and every relevant caveat.
+- final_audit.py replayed ALL28 saved rankminors with matrixhashes/guards;
+  every check passed. Both exactQ all-column audits present; allsource
+  compiles, JSONparses, artifacts<2MB. Finalauditprocessended successfully.
+- theorem.md, result.md and nonlinear_status.md are complete and distinguish
+  analytic/Q proofs, exactmodular claims, restricted exclusions and openwork.
+- No FOUND, no fullnonlinear rigidity at either pressure exception, and no
+  compacttorus constructed. No live processes or unfinisheddelegation.
+- Stopping honestly at the higher-contact gap: allorderexceptions/fullmode
+  spectra/quadratic question answered; existingfamilies/affinetails/ansätze
+  do not supply the needed exact neighborhood identity. No promising
+  remaining bounded calculation is being left running or omitted.
