@@ -31,3 +31,17 @@ version (Raychaudhuri), stage 11 on U.
   Since rank T_L = L-1 < L+6, the older fiber (ker T_{L-1}, 7 dims) also couples: total L+6 at each level.
 - transfer_struct.py: stream formula T_L psi = (w.grad)Lap psi, w = e_z x grad(F+2p)(0), exact L=4..9; rank d_z T = 2;
   S_u(0)=0 -> rank L-3; kappa0=0 (forces G0=0) -> rank 4. => Lemma 2 in theorem.md.
+
+## R2 results (chart <-> Cartesian on actual solutions; float64)
+- convert.py: chart s-gauge jet -> Cartesian one-system jet (series reversion q(x), B = (beta X_b + nu X_s)(q(x)),
+  C, D profiles). M2's fh_fs10_N10_mp (rho=1) and X11's unit-chart endpoints newE, pin_curve, face_B_finer (rho=.3):
+  all Cartesian rows of level <= 10 vanish to round-off (2.6e-9 .. 2.7e-12, growing with degree as the coefficients),
+  u(one-system) = u(chart X_s), [Phi]_0..6 ~ 1e-15..5e-9. => chart stage N <-> Cartesian stage N (verified at N=10).
+- cfiber.py (TOOL): projector-free Cartesian stage-11 objective obj_C = min over the Cartesian stage-10 fiber over
+  the 6-jet of |[Phi]_7| (exact linear least squares, similarity rescaling x' = kx with k = growth). Fiber dim 26 at
+  these points (generic count 23: 3 extra conditions at solution points). Coupling P.null(M) rank 17 (= L+6):
+  pin_curve: obj_C 7.0e-8 (k=1.55; at X11's own representative 9.0e-8), svs ...1.7 | 1.0e-2 1.9e-3 | 5e-13
+  newE:      obj_C 1.8e-10 (k=6.66, jet degenerating), svs ...1.2e-2 | 1.5e-9 6.5e-11 | 6e-12
+  face_B_finer: obj_C 2.3e-7 (k=2.38), svs ...2.6e-2 | 1.1e-6 9.4e-8 | 1e-13
+  => the two formulations agree at X11's endpoints (both small where X11's is small); two of the 17 absorbing
+  directions become weak at the points nearest X11's magnetic guard (es small): the absorption degenerates there.
