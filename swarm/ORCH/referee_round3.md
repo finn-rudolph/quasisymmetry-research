@@ -529,3 +529,23 @@ non-zero original obstruction, total-pressure Hessian [[361/5, 96], [96, -323/5]
   Whether an elliptic (extremum) critical point can also fail is not settled.
 - **Open:** unconditional Theorem B and B2'(b) at every non-degenerate critical orbit; simultaneous curvature and shear
   zero; weak G1 (deep events; an F_19 scan of 361 points found none outside the known strata: evidence only).
+
+## M13 (QA / QH floor against the radius, continues M5), ended 14 Nov
+
+Numerical, float64, CLAIM level throughout. Not rerun (hours of optimisation); checked here from the saved validation
+spectra (`spec_W075end.jsonl` vs `spec_W0375end.jsonl`, 2x NSTEP, independent lines): at matched x = rho/rho_max the
+mode (1,-2) has ratio 8.5-9.4 for x <= 1.33 (rho^3), while (0,1), (2,-4) and (1,2) have ratios ~14-18 (rho^4).
+
+- **QA floor is a near-axis obstruction (CLAIM, accepted as the reading of the data):** floors 2.47e-7, 1.85e-8,
+  1.26e-9, 1.05e-10 at rho_max = .3, .15, .075, .0375 (one basin, the precise-QA basin of L1/M5); optima are rescaled
+  copies; m = 0, 2, 4 scale as rho_max^(3.8..4.2); doubling the source modes lowers the floor 4-11%. So the floor is
+  set by fourth-order content (~3e-5 rho^4), not by the representation or the optimiser, in this basin.
+- **Third-order m = 1 term: CLAIM, partly confirmed.** The (1,-2) mode scales as rho^3 with ratio ~8.5-9 (confirmed
+  from the files); M13's statement that (1,2) does "likewise" is NOT borne out: (1,2) has ratios ~14-16 (fourth order)
+  at most x. So the third-order content is (at least) the (1,-2) harmonic, of size ~8e-7 rho^3 as M13 estimates;
+  crossover near rho ~ .03.
+- Integration-error caveat (an order-0 RK4 bias the optimiser compensates with real m = 0 content) is correct and
+  important for any re-check: validate at 2x NSTEP and compare m >= 1.
+- QH: partial (two warm starts, not stalled); third-order m = 1, 3 content much larger than QA's: tentative.
+- Consistent with Garren-Boozer and with M10's vacuum count (balanced at third order, overdetermined at fourth);
+  the third-order term says even third order is not met exactly in this basin. One basin only.
