@@ -892,3 +892,31 @@ quadratic quotient rank 6: all six monomials a^2, ab, ac, b^2, bc, c^2 independe
 - **Status:** rigidity near symmetry now holds at regular symmetric points (X15) and on the certified part of the
   translation exceptional component (X17); open: the rotational exceptional family (axisymmetric backgrounds, the case
   that matters for tori) and unclassified other exceptional data.
+
+## X18 (Codex, gpt-6-astra ultra; MHS class (b): X15's near-symmetry rigidity with pressure), ended 15 Nov
+
+Rerun here (scratch copy writing outside X18's directory): `certify_ranks.py --levels 9,10` for the rotation and
+nonzero-pitch screw seeds at p = 32009 and the flux-scaled translation seed at p = 32003: ranks 673 / 901, nullities
+58 / 63 = predicted 5L + 13, nonzero maximal minors, dual-number derivative check agrees.
+
+- **Theorem 1 (local rigidity near regular symmetric MHS points of U): ACCEPTED** (symmetric geometry and tail
+  family read in outline; the structure is X15's, with M19's refereed symbol theorem: kernel L + 7, complete
+  obstruction [Phi]_{L-4}). Setting: M19's full one-system with free profiles C(p), D(p), under
+  (H) dp(0) != 0, C(0) != 0, G(0) != 0, dF ^ dG (0) != 0. Symmetric germs: p = P(psi), B = (K x grad psi + I(psi) K)/|K|^2,
+  u = P'(psi) K (a generalised Grad-Shafranov equation in two variables), dim Sym_m = 4m + 5; at symmetric data the
+  transfer has rank L - 3, so the jets with symmetric (L-2)-projection form a family of dimension
+  (4(L-2)+5) + 9 + (L+7) = 5L + 13. Where rank J_L = n_L - (5L+13), every nearby stage-L jet has symmetric
+  (L-2)-projection, and every smooth or formal solution germ with L-jet in that neighbourhood is Euclidean-symmetric.
+- (R_9), (R_10), (R_11) hold exactly over Q at four seeds (rotation, two screws, a flux-scaled translation):
+  ACCEPTED. So the theorem covers open neighbourhoods of generic axisymmetric, helical and translation-symmetric
+  equilibria with pressure on U. Stage 9 is the first stage where the criterion can hold (syzygy bound): accepted in
+  outline.
+- Terminology, not a contradiction: "magnetically symmetric" means u = a(p) K with K Killing (u Killing up to a flux
+  function), which is X7's statement in the MHS normalisation; X18's exact example (B = (-2e^y, e^x, 1),
+  p = (9 - psi^2)/2, psi = e^x + 2e^y, u = -psi d_z) has non-Killing u = a K on U. The orchestrator's brief said "u
+  Killing" too loosely.
+- **Meaning:** a quasisymmetric MHS equilibrium (class (b), regular pressure, rank two at the point) whose Taylor
+  coefficients up to order L at one point are close enough to those of a regular axisymmetric or helical equilibrium is
+  itself symmetric near that point (and, if analytic, everywhere by continuation). An exact local version of the
+  perturbative no-go. Open: the exceptional symmetric data (where (R_L) fails for all L; X17 found such data in
+  vacuum), the strata C0 = 0, dp0 = 0, G0 = 0, and everything far from symmetry.
