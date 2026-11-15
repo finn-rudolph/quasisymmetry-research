@@ -1,0 +1,30 @@
+MODEL A63: 63 variables, 75 equations, total terms 63490 max degree 4 time 38.6
+guard W0 = 31991*c3_0 + 2*c3_6  G0 = 32001  S(0) nonzero: True
+validation V1 (random point, polynomial model vs M16 residual): True True
+written runs/core_x13_p32003_A63.ms(.partK).xz [224384] bytes;  variables used: 63
+written runs/core_x13_p32003_A63_sat.ms.xz [224616]
+MODEL M33: 33 variables, 45 equations, total terms 183046 max degree 7 time 40.1
+guard W0 = 31991*j3_0 + 2*j3_5  G0 = 32001  S(0) nonzero: True
+validation V1 (random point, polynomial model vs M16 residual): True True
+written runs/core_x13_p32003_M33.ms(.partK).xz [674236] bytes;  variables used: 33
+written runs/core_x13_p32003_M33_sat.ms.xz [673876]
+MODEL A63: 63 variables, 75 equations, total terms 97099 max degree 4 time 41.1
+guard W0 = 12782*c3_0 + 12798*c3_1 + 25604*c3_6 + 19221  G0 = 31999  S(0) nonzero: True
+validation V1 (random point, polynomial model vs M16 residual): True True
+written runs/core_gen_p32003_A63.ms(.partK).xz [351808] bytes;  variables used: 63
+written runs/core_gen_p32003_A63_sat.ms.xz [351132]
+MODEL M33: 33 variables, 45 equations, total terms 377150 max degree 7 time 44.5
+guard W0 = 31995*j3_0 + 2*j3_1 + 2*j3_2 + 32002*j3_3 + 2*j3_4 + 31999*j3_5 + 31979  G0 = 31999  S(0) nonzero: True
+validation V1 (random point, polynomial model vs M16 residual): True True
+written runs/core_gen_p32003_M33.ms(.partK).xz [1369852] bytes;  variables used: 33
+written runs/core_gen_p32003_M33_sat.ms.xz [1368944]
+MODEL A63: 63 variables, 75 equations, total terms 63491 max degree 4 time 38.5
+guard W0 = 65509*c3_0 + 2*c3_6  G0 = 65519  S(0) nonzero: True
+validation V1 (random point, polynomial model vs M16 residual): True True
+written runs/core_x13_p65521_A63.ms(.partK).xz [226140] bytes;  variables used: 63
+written runs/core_x13_p65521_A63_sat.ms.xz [225552]
+MODEL M33: 33 variables, 45 equations, total terms 183049 max degree 7 time 40.8
+guard W0 = 65509*j3_0 + 2*j3_5  G0 = 65519  S(0) nonzero: True
+validation V1 (random point, polynomial model vs M16 residual): True True
+written runs/core_x13_p65521_M33.ms(.partK).xz [659552] bytes;  variables used: 33
+written runs/core_x13_p65521_M33_sat.ms.xz [663760]

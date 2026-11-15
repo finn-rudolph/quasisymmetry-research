@@ -27,7 +27,14 @@ does not contain the X7 tangent test below); it is not a final result.
   because each constant-pivot elimination divides by a weight-1 (level-2) constant.  X13's 17 variables are the same
   objects after further constant-pivot eliminations: 7 level-3, 5 level-4, 2 level-5 junk and the three ridge
   coordinates of levels 6, 7, 8 (pivot W0 = their "ranktwo" form).  reduce21.py does that reduction in the adapted
-  way (constant combinations found by linear algebra); running.
+  way (constant combinations found by linear algebra): at each level 5..8 two + two junk coordinates go with constant
+  pivots (the J1 and J4 types), one at level 4, leaving 17 variables as in X13's model, BUT the substituted system
+  explodes (> 30 MB xz at the x7 jet), so it is not exported.
+- Export DONE (core_export.md): two models for the 2-jets x13 (= X13's) and gen, p = 32003 (x13 also p = 65521):
+  A63 (63 kernel coordinates, 75 equations, degree 4; x13: 63490 terms) and M33 (33 junk variables, 45 equations,
+  degree 7; x13: 183046 terms); guard W0 (x13: -12 c3_0 + 2 c3_6, the same form as X13's "ranktwo"); _sat variants with
+  the Rabinowitsch variable tW.  Validation V1 at random points for every file, V2 at X7's exact solution (jet x7);
+  msolve 0.11 parses the format.
 
 ## RESUME HERE (state at the pause; items 1 and 2 are done, see above)
 Established (files): theorem.md (all statements above, with proofs / evidence levels); result.md (interim summary);

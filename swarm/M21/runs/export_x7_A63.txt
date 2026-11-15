@@ -1,0 +1,22 @@
+bilinear structure extracted, time 31.8
+level 3 : kernel 8 rank T_4 1 junk 7 non-absorbed conditions at stage 4: 0
+level 4 : kernel 9 rank T_5 3 junk 6 non-absorbed conditions at stage 5: 0
+level 5 : kernel 10 rank T_6 5 junk 5 non-absorbed conditions at stage 6: 1
+level 6 : kernel 11 rank T_7 6 junk 5 non-absorbed conditions at stage 7: 4
+level 7 : kernel 12 rank T_8 7 junk 5 non-absorbed conditions at stage 8: 8
+level 8 : kernel 13 rank T_9 8 junk 5 non-absorbed conditions at stage 9: 13
+level 9 : kernel 14 rank T_10 9 junk 5 non-absorbed conditions at stage 10: 19
+level 3 built: max terms of a jet coefficient 6 ; stage 4 equations: 1 max terms 6 max degree 1 time 0.0
+level 4 built: max terms of a jet coefficient 13 ; stage 5 equations: 3 max terms 41 max degree 2 time 0.0
+level 5 built: max terms of a jet coefficient 51 ; stage 6 equations: 6 max terms 113 max degree 2 time 0.0
+level 6 built: max terms of a jet coefficient 127 ; stage 7 equations: 10 max terms 341 max degree 3 time 0.1
+level 7 built: max terms of a jet coefficient 362 ; stage 8 equations: 15 max terms 828 max degree 3 time 0.2
+level 8 built: max terms of a jet coefficient 856 ; stage 9 equations: 21 max terms 2076 max degree 4 time 0.7
+stage 10 equations: 19 max terms 4708 max degree 4 time 0.9
+MODEL A63: 63 variables, 75 equations, total terms 148383 max degree 4 time 33.9
+guard W0 = 31995*c3_0 + 10665*c3_1 + 10665*c3_4 + 21330*c3_7  G0 = 32001  S(0) nonzero: True
+validation V1 (random point, polynomial model vs M16 residual): True True
+V2: X7 exact jet lies in the parametrised family through level 8: True
+V2: all 75 equations vanish at the exact X7 jet: True  W0 there: 0
+written runs/core_x7_p32003_A63.ms(.partK).xz [515832] bytes;  variables used: 63
+done, total time 44.2

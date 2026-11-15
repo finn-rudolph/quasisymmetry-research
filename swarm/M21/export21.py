@@ -19,6 +19,9 @@ from gen21 import *
 
 name = sys.argv[1] if len(sys.argv) > 1 else 'x13'
 p = int(sys.argv[2]) if len(sys.argv) > 2 else 32003
+MODEL = sys.argv[3] if len(sys.argv) > 3 else 'M33'      # 'M33': junk variables only;  'A63': all kernel coordinates
+assert MODEL in ('M33', 'A63')
+VP = 'j' if MODEL == 'M33' else 'c'
 LTOP = 10
 OUT = os.path.join(HERE, 'runs')
 t00 = time.time()
@@ -139,8 +142,8 @@ for L in range(3, LTOP):
     LA[L] = dict(cols=cols, rows=rows, pc=pc, pr=pr, Spp_inv=Spp_inv, K=K, Ccal_next=Cn, T=T, Ab=Ab, Jb=Jb, tr=tr, Binv=Binv, F=F)
     print('level', L, ': kernel', K.shape[1], 'rank T_%d' % (L + 1), len(tp), 'junk', Jb.shape[1],
           'non-absorbed conditions at stage %d:' % (L + 1), F.shape[0], flush=True)
-nj = {L: LA[L]['Jb'].shape[1] for L in range(3, 9)}
-names = [('j%d_%d' % (L, i)) for L in range(8, 2, -1) for i in range(nj[L])]
+nj = {L: (LA[L]['Jb'].shape[1] if MODEL == 'M33' else LA[L]['K'].shape[1]) for L in range(3, 9)}
+names = [('%s%d_%d' % (VP, L, i)) for L in range(8, 2, -1) for i in range(nj[L])]
 ctx = nmod_mpoly_ctx.get(tuple(names), p, Ordering.degrevlex)
 gens = dict(zip(names, ctx.gens()))
 ZERO = ctx.from_dict({})
@@ -202,21 +205,25 @@ for L in range(3, 9):
         X[i] = ZERO
     for c, f in zip(la['pc'], part):
         X[la['cols'][c]] = f
-    # (2) junk variables
-    jv = [gens['j%d_%d' % (L, i)] for i in range(nj[L])]
+    # (2) free variables of this level: junk coordinates (M33) or all kernel coordinates (A63)
+    jv = [gens['%s%d_%d' % (VP, L, i)] for i in range(nj[L])]
+    Bas = la['Jb'] if MODEL == 'M33' else la['K']
     for c, i in enumerate(la['cols']):
-        row = la['Jb'][c]
+        row = Bas[c]
         if np.any(row):
             X[i] = X[i] + lincomb(row, jv)
     # (3) level-(L+1) conditions, (4) absorbed coordinates and non-absorbed equations
     r = bilin(la['Ccal_next'], L + 1, X)
-    a = [lincomb((-la['Binv'][q]) % p, [r[i] for i in la['tr']]) for q in range(la['Binv'].shape[0])]
-    EQ[L + 1] = [lincomb(la['F'][q], r) for q in range(la['F'].shape[0])]
-    # (5) complete level L
-    for c, i in enumerate(la['cols']):
-        row = la['Ab'][c]
-        if np.any(row):
-            X[i] = X[i] + lincomb(row, a)
+    if MODEL == 'M33':
+        a = [lincomb((-la['Binv'][q]) % p, [r[i] for i in la['tr']]) for q in range(la['Binv'].shape[0])]
+        EQ[L + 1] = [lincomb(la['F'][q], r) for q in range(la['F'].shape[0])]
+        # (5) complete level L
+        for c, i in enumerate(la['cols']):
+            row = la['Ab'][c]
+            if np.any(row):
+                X[i] = X[i] + lincomb(row, a)
+    else:
+        EQ[L + 1] = r
     nt = max(len(X[i]) for i in la['cols'])
     stats.append((L, nt))
     print('level', L, 'built: max terms of a jet coefficient', nt, '; stage', L + 1, 'equations:', len(EQ[L + 1]),
@@ -236,16 +243,16 @@ e10b = bilin(G9, 9, X)
 EQ[10] = [x_ + y_ for x_, y_ in zip(e10, e10b)]
 print('stage 10 equations:', len(EQ[10]), 'max terms', max(len(e) for e in EQ[10]), 'max degree',
       max(e.total_degree() for e in EQ[10]), 'time', round(time.time() - t0, 1), flush=True)
-full = [e for L in range(6, 11) for e in EQ.get(L, [])]
+full = [e for L in range(4, 11) for e in EQ.get(L, [])]
 full = [e for e in full if not e.is_zero()]
-print('FULL MODEL:', len(names), 'variables,', len(full), 'equations, total terms', sum(len(e) for e in full),
+print('MODEL %s:' % MODEL, len(names), 'variables,', len(full), 'equations, total terms', sum(len(e) for e in full),
       'max degree', max(e.total_degree() for e in full), 'time', round(time.time() - t00, 1), flush=True)
 
 # ------------------------------------------------------------------ guard W0 (affine in the level-3 junk variables)
 S3 = Stage(3, p)
 def w0_at(vals3):
     Xn = np.array([int(X2[i]) if lev[i] <= 2 else 0 for i in range(nunk)], dtype=np.int64)
-    sub = {('j3_%d' % i): int(v) for i, v in enumerate(vals3)}
+    sub = {('%s3_%d' % (VP, i)): int(v) for i, v in enumerate(vals3)}
     for i in colsL[3]:
         f = X[i]
         # X[i] for level 3 involves only j3 variables
@@ -258,10 +265,11 @@ W0poly = const(w00)
 for i in range(nj[3]):
     e = [0] * nj[3]; e[i] = 1
     wi, _ = w0_at(e)
-    W0poly = W0poly + int((wi - w00) % p) * gens['j3_%d' % i]
+    W0poly = W0poly + int((wi - w00) % p) * gens['%s3_%d' % (VP, i)]
 chk = [int(v) for v in np.random.default_rng(5).integers(0, p, nj[3])]
 wchk, _ = w0_at(chk)
-assert int(W0poly.subs({('j3_%d' % i): chk[i] for i in range(nj[3])}).leading_coefficient() if not W0poly.subs({('j3_%d' % i): chk[i] for i in range(nj[3])}).is_zero() else 0) == wchk % p, 'W0 is not affine in j3?'
+_wv = W0poly.subs({('%s3_%d' % (VP, i)): chk[i] for i in range(nj[3])})
+assert (0 if _wv.is_zero() else int(_wv.leading_coefficient())) == wchk % p, 'W0 is not affine in the level-3 variables?'
 print('guard W0 =', W0poly, ' G0 =', bd0['G0'], ' S(0) nonzero:', bool(np.any(bd0['S0'])), flush=True)
 
 
@@ -334,11 +342,14 @@ def check_random(seed=1):
         ok &= not np.any(res[la['rows'][la['pr']]])                          # pivot rows of level L hold
         if L + 1 <= 9:
             resn = res[rowsL[L + 1]]                                         # level L+1 residual with level L+1 unknowns zero
-            vals = la['F'] @ (la['Ccal_next'] @ resn % p) % p
+            if MODEL == 'M33':
+                vals = la['F'] @ (la['Ccal_next'] @ resn % p) % p
+                absorbed = la['Ccal_next'] @ resn % p
+                ok &= not np.any(absorbed[la['tr']] % p)                     # the absorbed conditions hold by construction
+            else:
+                vals = la['Ccal_next'] @ resn % p
             mine = np.array([evalp(e, point) for e in EQ[L + 1]])
             ok &= not np.any((vals - mine) % p)
-            absorbed = la['Ccal_next'] @ resn % p
-            ok &= not np.any(absorbed[la['tr']] % p)                         # the absorbed conditions hold by construction
     # stage 10: level 9 = particular solution
     Y = Xn.copy(); Y[lev > 8] = 0
     res9 = S.residual(Y) % p
@@ -365,12 +376,12 @@ if name == 'x7':
         pt = dict(point); pt.update({nm: 0 for nm in names if nm not in pt})
         base = np.array([evalp(X[i], pt) for i in la['cols']])            # part + Ab a at j_L = 0 (lower j's inserted)
         diff = (Xseed[la['cols']] - base) % p
-        sol, _ = solve_affine(la['Jb'], diff, p)
+        sol, _ = solve_affine(la['Jb'] if MODEL == 'M33' else la['K'], diff, p)
         okc &= sol is not None
         if sol is None:
             break
         for i in range(nj[L]):
-            point['j%d_%d' % (L, i)] = int(sol[i])
+            point['%s%d_%d' % (VP, L, i)] = int(sol[i])
     print('V2: X7 exact jet lies in the parametrised family through level 8:', okc)
     if okc:
         vals = [evalp(e, point) for e in full]
@@ -379,13 +390,21 @@ if name == 'x7':
 else:
     VAL_POINT = None
 
-sz = write_ms('core_%s_p%d_full.ms' % (name, p), used_vars(full), full)
-print('written runs/core_%s_p%d_full.ms(.partK).xz' % (name, p), sz, 'bytes;  variables used:', len(used_vars(full)), flush=True)
+sz = write_ms('core_%s_p%d_%s.ms' % (name, p, MODEL), used_vars(full), full)
+print('written runs/core_%s_p%d_%s.ms(.partK).xz' % (name, p, MODEL), sz, 'bytes;  variables used:', len(used_vars(full)), flush=True)
+# the same system with the Rabinowitsch variable for the guard:  tW * W0 - 1 = 0   (rank-two stratum W != 0)
+sat_terms = []
+for mon, cf in W0poly.to_dict().items():
+    vs = '*'.join((nm if e_ == 1 else '%s^%d' % (nm, e_)) for nm, e_ in zip(names, mon) if e_)
+    sat_terms.append('%d*tW' % int(cf) + ('*' + vs if vs else ''))
+sat_line = '+'.join(sat_terms) + '+%d' % (p - 1)
+sz2 = write_ms('core_%s_p%d_%s_sat.ms' % (name, p, MODEL), ['tW'] + used_vars(full), full, extra=[sat_line])
+print('written runs/core_%s_p%d_%s_sat.ms.xz' % (name, p, MODEL), sz2, flush=True)
 json.dump({'jet': name, 'prime': int(p), 'variables': names, 'nj': {str(k): int(v) for k, v in nj.items()},
            'W0': str(W0poly), 'G0': int(bd0['G0']), 'n_equations': int(len(full)),
-           'equations_per_stage': {str(L): len(EQ.get(L, [])) for L in range(6, 11)},
+           'model': MODEL, 'equations_per_stage': {str(L): len([e for e in EQ.get(L, []) if not e.is_zero()]) for L in range(4, 11)},
            'terms': int(sum(len(e) for e in full)), 'max_degree': int(max(e.total_degree() for e in full)),
-           'stage_of_equation': [L for L in range(6, 11) for e in EQ.get(L, []) if not e.is_zero()],
+           'stage_of_equation': [L for L in range(4, 11) for e in EQ.get(L, []) if not e.is_zero()],
            'used_variables': used_vars(full), 'val_point': VAL_POINT},
-          open(os.path.join(OUT, 'core_%s_p%d_full.json' % (name, p)), 'w'), indent=1)
+          open(os.path.join(OUT, 'core_%s_p%d_%s.json' % (name, p, MODEL)), 'w'), indent=1)
 print('done, total time', round(time.time() - t00, 1))
