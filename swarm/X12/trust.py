@@ -55,7 +55,7 @@ def main(args):
             if ratio>.75 and np.linalg.norm(p)>.8*delta:delta=min(delta*1.8,2.)
             elif ratio<.25:delta*=.5
         else:delta*=.35;reject+=1
-        h=dict(it=it,res=float(np.sqrt(2*c['phi'])),delta=delta,accepted=bool(ok),ratio=float(ratio),projected_barrier_gradient=float(np.linalg.norm(gt)),
+        h=dict(it=it,res=float(np.sqrt(2*c['phi'])),delta=delta,accepted=bool(ok),ratio=float(ratio) if np.isfinite(ratio) else None,projected_barrier_gradient=float(np.linalg.norm(gt)),
                min_hessian=minev,shift=float(shift),metrics=G.metrics(c['y']).tolist(),guards=v.tolist(),mu=float(mu),gap=c['gap'],seconds=time.time()-t)
         hist.append(h)
         if it%10==0:

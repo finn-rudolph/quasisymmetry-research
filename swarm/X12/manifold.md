@@ -48,3 +48,25 @@ projects the ambient low gradient difference onto the original tangent.
 At epsilon1e-4 the relative Hessian discrepancy is1.3e-5. Smaller steps show
 conditioning noise (about.02 at1e-5); no high-precision Hessian certification
 is claimed. Stage9 constraints at the calibration points are ~3e-12.
+
+Conditioning controls: rigidly rotating the certificate jet so B0=e_z and
+u_perp points along x preserves the objective/diagnostics and reduces the
+Hessian FD discrepancy to ~8e-6 across steps1e-3..1e-5. The fixed-K extension
+adds one low constraint (K3=1.001 times its original floor), uses its exact
+constraint curvature and passes a separate ~5e-6 Hessian check. This studies
+motion along a guard surface, not an unconstrained interior minimum.
+
+The b3 constrained-Hessian audit fails at ~.008 relative error and is
+explicitly rejected for that branch. Its full-envelope Hessian audit passes,
+so the full-residual solver is used there. s0 requires a looser documented
+stage9 correction tolerance2e-9 (float projection floor~1e-10); its Hessian
+audit passes at moderate finite-difference step. No zero can be inferred
+at or below that correction tolerance without independent higher precision.
+
+An extra base-point strain guard was inherited from X3. It can restrict
+points beyond the requested G/cross/K3 bounds, so a run that contacts only
+this strain floor does not answer the requested boundary question. Followup
+bounds files lower that extra strain floor to1e-8 while retaining the other
+three thresholds, and are explicitly labelled. For all positive-minimum
+claims one would still need stationarity, positive curvature and inactive
+requested guards; no such claim is made merely from an evaluation limit.

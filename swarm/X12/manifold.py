@@ -18,7 +18,6 @@ class Constrained:
         A=J[np.ix_(self.cr,self.h9)];U,s,Vt=svd(A,full_matrices=False,check_finite=False);k=int(np.sum(s>s[0]*1e-11))
         Ua=U[:,:k];Va=Vt[:k].T;sa=s[:k];Ap=(Va/sa)@Ua.T;z[self.h9]=-Ap@F[self.cr]
         r=Q.residual(z)[self.cr];Jl=Q.jacobian(z)[self.cr]@E.T
-        Hr=Q.hessian(np.where(self.cr,np.r_[r,np.zeros(np.sum(self.fr))],0)) if False else None
         wr=np.zeros(Q.S.neq);wr[self.cr]=r;H=Q.hessian(wr)
         D=Jl-Ua@(Ua.T@Jl)-Ap.T@H[self.h9]@E.T
         h=E.M.h@z;c=np.r_[r,h@h-1];Dc=np.vstack([D,2*h@E.Hmap])
@@ -95,7 +94,7 @@ def main(args):
                 if ratio>.75 and np.linalg.norm(p)>.8*delta:delta=min(1.,1.8*delta)
                 elif ratio<.25:delta*=.5
         if not accepted:delta*=.35
-        h=dict(it=it,res=float(np.sqrt(2*c['phi'])),constraints=c['constraints'],delta=delta,accepted=bool(accepted),ratio=float(ratio),
+        h=dict(it=it,res=float(np.sqrt(2*c['phi'])),constraints=c['constraints'],delta=delta,accepted=bool(accepted),ratio=float(ratio) if np.isfinite(ratio) else None,
                min_hessian=ev,gradient=float(np.linalg.norm(c['g'])),metrics=G.metrics(c['y']).tolist(),guards=G.value(c['y']).tolist(),
                corrector_iterations=ncorr,seconds=time.time()-t)
         hist.append(h)
