@@ -118,3 +118,13 @@ Running `seed_quadratic_full.py --N 12` with the FULL Jacobian cokernel, not a s
 Positive-v independent control completed: v0=+3/4, h=(296/125)^1/4, C/u=16/45,
 e_s/u^4=1480/6561, beta0>0, stage12 full residual2.28e-70 at70 digits.
 This is another regular branch/invariant point, still translation-symmetric.
+
+R10 (19:48): FULL stage12 cokernel test also gives one indefinite quadratic condition:
+rank1 (sv2.79e-6,6.50e-14,8.97e-15), form eigenvalues-.86305,+.06158. Both real null
+slopes (-5.62574,-1.19219 in saved basis) annihilate all43 cokernel components to1e-14/4e-14.
+Family/mixed controls<=1e-13, full left-null defect3.2e-12. Thus no second-order exclusion
+at either stage11 or12. Files `seed_quadratic_full.py`, `runs/seed_quadratic_full12.txt`,
+`runs/seed_full_directions_N12.txt`, `runs/seed_full_quadratic_N12.txt`.
+New promising finite test: pin 3 analytic-family coordinates and a nonzero amplitude along
+one of the two real null directions, then minimise stage11 over the remaining4 base variables.
+This prevents the optimiser from merely returning to the known exact family. No branch claim yet.
