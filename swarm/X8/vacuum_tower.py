@@ -280,6 +280,7 @@ def main():
     ap.add_argument('--case', choices=['simple', 'qa2019'], default='simple')
     ap.add_argument('--b2c', type=float)
     ap.add_argument('--terminal', action='store_true')
+    ap.add_argument('--checkpoint-every',type=int,default=0)
     args = ap.parse_args()
     if args.case == 'qa2019':
         args.nfp = 2
@@ -353,9 +354,21 @@ def main():
     while total < args.iters:
         count = min(args.seg, args.iters-total)
         if args.solver == 'trf':
+            cbcount=[0]
+            def callback(intermediate_result):
+                cbcount[0]+=1
+                if not args.checkpoint_every or cbcount[0]%args.checkpoint_every:
+                    return
+                qq=prob.unpack(jnp.array(intermediate_result.x))
+                mi=dict(args=vars(args),nfev=total+intermediate_result.nfev,
+                        elapsed=time.monotonic()-t0,status=0,partial=True,
+                        **metrics(prob,qq))
+                save(args.out,qq,mi)
+                print('CHECKPOINT',json.dumps(mi),flush=True)
             sol = least_squares(lambda zz: np.array(fun(zz)), z, jac=jac,
                                 method='trf', x_scale='jac', max_nfev=count,
-                                xtol=1e-15, ftol=1e-15, gtol=args.gtol)
+                                xtol=1e-15, ftol=1e-15, gtol=args.gtol,
+                                callback=callback if args.checkpoint_every else None)
             z = sol.x
             total += sol.nfev
             njev, optimality, status = sol.njev, sol.optimality, sol.status
