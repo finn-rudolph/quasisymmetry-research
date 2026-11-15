@@ -1,6 +1,7 @@
 # M19 NOTES (MHS class (b): genuine integrability conditions in closed form; stage 11 on U)
 
-Status (15 Nov 00:00): Lemma 1 (Cartesian MHS analogue of M18 L1) verified exactly (lemma_check.py) and proved by hand
+Status (15 Nov 00:20): Lemma 1 proved (theorem.md) + exact checks; Lemma 2 (stream transfer (w.grad)Lap psi,
+w = 2 B0 x grad P(0)/F0, onto P(x,y) on U) proved; rank T_L = L-1 iff strain != 0 (exact samples).
 (theorem.md being written). Counts match the chart (19 at stage 11, 27 at stage 12). Next: transfer structure, chart
 version (Raychaudhuri), stage 11 on U.
 
@@ -28,3 +29,5 @@ version (Raychaudhuri), stage 11 on U.
   => stage 11 adds 19 and stage 12 adds 27 in both formulations (C(N-2,2)-N-6 = C(N-1,2)-2N-4 identically); early
   increments differ because the chart's 6-jet carries part of Cartesian level 7 (b_6 ~ B0.B_6).
   Since rank T_L = L-1 < L+6, the older fiber (ker T_{L-1}, 7 dims) also couples: total L+6 at each level.
+- transfer_struct.py: stream formula T_L psi = (w.grad)Lap psi, w = e_z x grad(F+2p)(0), exact L=4..9; rank d_z T = 2;
+  S_u(0)=0 -> rank L-3; kappa0=0 (forces G0=0) -> rank 4. => Lemma 2 in theorem.md.
