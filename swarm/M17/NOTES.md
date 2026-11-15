@@ -8,7 +8,9 @@ logic read: no error. Item 6 (X3 certify9.py) audited line by line: CONFIRMED (o
 Item 7a (M11 (A3) Sec 1-2): CONFIRMED (typo P_{m-3} -> P_{m-2} in Lemma 2). audit.md drafted (all items).
 Extra cart_kernel runs done: random B top-3 = 2N+18 for N=7..11; seeds C, D = M12's values. M6 B' (7b) CONFIRMED.
 result.md and audit.md (incl. report-sentence list, Sec 9) written. All items CONFIRMED, no error.
-Remaining optional work: reread X6 symbolic scripts (saturate_top.py etc.) and M11 pwave*.py (currently trusted).
+Afterwards read X6 reduced_top.py, saturate_top.py, shear_saturation.py and M11 pwave.py: they implement the stated
+identities in full symbolic generality (18 resp. 17 background coefficients); no issue.
+FINAL STATUS: audit finished; audit.md, result.md written and committed. No ERROR, no substantive GAP.
 
 ## Plan (mission order)
 1. Theorem C (X2 theorem.md + M12 theorem.md Sec 1-5): curvature-lift lemma, symbolic_high.py, count, over-Q, Sec. 2 of M12, m12lib rows.
@@ -114,4 +116,13 @@ Remaining optional work: reread X6 symbolic scripts (saturate_top.py etc.) and M
 - Not rerun by M17: certify9.py and mp_polish.py write into swarm/X3/runs (protocol: own directory only); ORCH reran it.
 - VERDICT: CONFIRMED as a computer-assisted proof (IEEE754 round-to-nearest, standard BLAS dot products).
 
+## Item 5 addendum (scripts read after the audit draft)
+- reduced_top.py: K, E, ker L0 basis (n+2 chi-modes, 2 f-modes), pseudo-lift with symbolic asserts
+  E(ell, e_z) = -E(k, B1), div ell = -z^2 R(k)/2; T columns = 10 degree-6 modes + 11 degree-7 modes; matches the text.
+- saturate_top.py: asserts ss (Z - F_R R - F_H H) = 0 as rational functions in all 18 symbols (equivalently
+  (Z - F_H H)(I - Ri R) = 0) and that ss F is polynomial. shear_saturation.py: D [R;H;Z] = 0, minors a^2/4, b^2/4.
+- M11 pwave.py: same framework, 17 symbolic coefficients (B1 with a = (al, 0), B2 full).
+
 ## Log
+- 14 Nov ~22:35 start; ~23:00 item 1 hand checks; ~23:10 cart_kernel.py seed/random runs (all match);
+  ~23:20 items 2-4; ~23:35 items 5-6; ~23:45 item 7 (M11, M6); audit.md, result.md; extra N runs.
