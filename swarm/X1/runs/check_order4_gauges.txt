@@ -1,4 +1,8 @@
-EXACT ORDER4 GAUGES/HIGH ZEROS PASS {'p': 65537, 'K': 14, 'high_zero_columns': 8}
-EXACT ORDER4 GAUGES/HIGH ZEROS PASS {'p': 65537, 'K': 30, 'high_zero_columns': 8}
-EXACT ORDER4 GAUGES/HIGH ZEROS PASS {'p': 786433, 'K': 14, 'high_zero_columns': 8}
-EXACT ORDER4 GAUGES/HIGH ZEROS PASS {'p': 786433, 'K': 30, 'high_zero_columns': 8}
+EXACT ORDER4 GAUGES/HIGH ZEROS PASS {'p': 65537, 'N': 5, 'K': 14, 'infl': False, 'high_zero_columns': 8}
+EXACT ORDER4 GAUGES/HIGH ZEROS PASS {'p': 65537, 'N': 5, 'K': 30, 'infl': False, 'high_zero_columns': 8}
+EXACT ORDER4 GAUGES/HIGH ZEROS PASS {'p': 65537, 'N': 4, 'K': 18, 'infl': True, 'high_zero_columns': 8}
+EXACT ORDER4 GAUGES/HIGH ZEROS PASS {'p': 65537, 'N': 4, 'K': 34, 'infl': True, 'high_zero_columns': 8}
+EXACT ORDER4 GAUGES/HIGH ZEROS PASS {'p': 786433, 'N': 5, 'K': 14, 'infl': False, 'high_zero_columns': 8}
+EXACT ORDER4 GAUGES/HIGH ZEROS PASS {'p': 786433, 'N': 5, 'K': 30, 'infl': False, 'high_zero_columns': 8}
+EXACT ORDER4 GAUGES/HIGH ZEROS PASS {'p': 786433, 'N': 4, 'K': 18, 'infl': True, 'high_zero_columns': 8}
+EXACT ORDER4 GAUGES/HIGH ZEROS PASS {'p': 786433, 'N': 4, 'K': 34, 'infl': True, 'high_zero_columns': 8}

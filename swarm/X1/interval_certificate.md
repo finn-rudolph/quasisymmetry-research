@@ -153,6 +153,18 @@ The contraction argument still requires full row rank in all retained
 equations. A square subsystem alone cannot certify additional dependent-
 looking rows unless their exact identities have separately been proved.
 
+## Completed N5 K14 certificate
+
+`runs/certificate_control_N5_K14.json` passed at240-digit Arb precision,
+holding only j1=1 fixed (sig0=1 is structural). All28 planar equations are
+included. Safe bounds are rho=1e-60, ||C||<7597, eta<6.5e-232,
+||f(0)||<4.0e-121, E<6.7e-41, q<5.1e-37, beta<3.1e-117,
+and beta+q*rho<5.2e-97<rho. Thus there is a real finite S5 K14 zero,
+including Phi6 through degree2; by reflection all77 general equations
+vanish. The full box keeps sig1,kap0,j1,P1 away from zero. Its pressure
+coefficient is near-0.659916776. This is a computational existence CLAIM,
+not an analytic/global field or a higher-Taylor-degree S5 solution.
+
 ## Scope
 
 Even a successful certificate establishes only this finite radial/Taylor jet.

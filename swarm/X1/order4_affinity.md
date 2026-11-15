@@ -87,3 +87,10 @@ excludes every order4 extension for the specified lower data.
 `check_order4_gauges.py` verifies both kernels and all eight unused high
 g4 columns exactly at K14/K30, both primes. The generic exact ranks9 and25
 attain the proved upper bounds (`runs/check_order4_affinity_ranks.txt`).
+
+The same two local gauge directions preserve the regularized planar S4
+inflection equations, including all numerator point rows. Their changes
+in the even mean numerator cancel identically before division by s, so
+regularization does not change the coordinate argument. Both directions
+were checked exactly at inflection K18/K34, both primes. The generic-point
+rank formula above is not being asserted for the inflection tower.
