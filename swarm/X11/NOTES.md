@@ -310,3 +310,10 @@ promising and is not being abandoned at its time checkpoint.
 For D held-es retry, prepared --preproject-top: solve only affine level10
 columns before forming the target; lower stage9 equations remain unchanged.
 This removes a large unnecessary high-degree target component and logs rank/gap.
+
+B-finer precision audit complete:60 digits,8 refinement updates, final
+stage10 norm1.22172e-42; FLOAT projected stage11 stays3.2867491395e-9
+(original3.2867526695e-9, relative~1.1e-6). Full high representative residual
+5.435e-7 is not reoptimized after MP correction. This supports genuine finite
+descent from the earlier1.2284e-8 endpoint; still no interval certificate.
+Files runs/mp_face_B_finer.txt,face_B_finer_refined_mp.json/.txt.
