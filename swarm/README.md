@@ -222,5 +222,5 @@ until `swarm/X<n>/result.md` exists; `touch swarm/.state/X<n>.stop` pauses it af
 | X11 | MHS class (b) at chart stage 11 on the rank-two stratum (after X10): exact-Hessian Newton with guards for rank two and distance to symmetry; zero, positive minimum, or boundary | decide | after X4 (cores 4-7) |
 | X12 | Vacuum class (b) at stage 10 on the rank-two stratum (after X10): exact second derivatives, guards, from X3's certified stage-9 point and new starts | decide | after X9 (cores 0-3) |
 | M17 | Second referee (Claude): independent line-by-line audit of the round-3 results stated as proved (Theorem C, X10, X7, X4 Lemma R, Lemma F, X6, X3's certificate) | audit | 14 Nov evening (cores 12-13), ended |
-| M18 | Vacuum stage 10 on the rank-two stratum, exact/structural route (Claude; X12 does the numerics): stellarator-symmetric jet reduction, normal form + exact elimination | prove | 14 Nov evening (cores 14-15) |
+| M18 | Vacuum stage 10 on the rank-two stratum, exact/structural route (Claude; X12 does the numerics): stellarator-symmetric jet reduction, normal form + exact elimination | prove | 14 Nov evening (cores 14-15), ended |
 | M19 | MHS class (b): genuine integrability conditions in closed form (MHS analogue of M18's Delta(u.grad F) lemma), then stage 11 on the rank-two stratum (Claude) | prove | 14 Nov late evening (cores 12-13) |

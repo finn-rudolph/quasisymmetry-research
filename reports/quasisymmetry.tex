@@ -903,6 +903,14 @@ symmetry already in the $\chi$ 5-jet; here $F=B^2$, $G=\B\cdot\nabla F$. The nea
 a smooth 33-dimensional family. The reproduced contraction has radius $10^{-40}$ and ratio below
 $2.2\times10^{-6}$, using 110-digit interval arithmetic and IEEE754 round-to-nearest matrix products.
 This certifies a finite jet, not a vacuum field or its extension to stage 10.
+\item[The vacuum integrability conditions in closed form (M18, \path{theorem.md}).]
+For curl-free $\B$, $\uu\cdot\nabla F=\B\cdot\nabla(\uu\cdot\B-1)+\B\cdot[\uu,\B]$. On the stage-$(L-1)$ solutions the
+$\binom{L-2}{2}$ genuine level-$L$ conditions are exactly the degree-$(L-4)$ Taylor coefficients of
+$\Delta(\uu\cdot\nabla F)$ (spanning checked by exact ranks for $L\le10$). Stage 10 is thus 28 explicit cubic
+conditions on the stage-9 coefficients. A second computer-assisted proof (same standard as X3's) gives a real
+stage-10 jet that is non-symmetric, has rank-two invariants and non-zero strain, but has $G_0=0$: it is
+stellarator-symmetric and sits on the symmetry line. So M16's ``overdetermined by five'' fails off
+$\{G\ne0\}$, and any stage-10 rigidity must use $G\ne0$.
 \item[Magnetic symmetry forces rank one (X7, \path{theorem.md}, Lemma 2).]
 Let $[\uu,\B]=0$ and $\uu(F)=0$, $F=B^2$, $G=\B\cdot\nabla F$. A Euclidean Killing field $K$ preserving $\B$
 annihilates $F$ and $G$, as $\uu$ does; if $K$ and $\uu$ are independent, $dF\wedge dG=0$. On the rank-two stratum
@@ -1055,8 +1063,10 @@ These were not report sentences at this snapshot; their corrected forms are used
       and the unresolved periodic tests. % TODO X1
 \item X11 and X12, running at the time of writing: the stage counts on the rank-two stratum (MHS chart stage 11,
       vacuum stage 10) with guards against the symmetric locus and the rank-one boundary. % TODO X11, X12
-\item M18, running at the time of writing: an exact or structural route to vacuum stage 10 on the rank-two stratum,
-      including the reduction to stellarator-symmetric jets on the symmetry line. % TODO M18
+\item Vacuum stage 10 on $\{dF\wedge dG\ne0,\ G\ne0\}$: exact elimination of M18's 28 cubic conditions on a
+      gauge normal form (about 17 variables), or a structural identity; M18's stellarator-symmetric family shows
+      the stage-11 obstruction tending to zero only towards the rank-one stratum.
+\item M19, running at the time of writing: the MHS analogue of M18's closed form, then MHS stage 11. % TODO M19
 \item The near-axis fourth order (X8 unresolved), other QA/QH basins, and the rank-one exceptions X10 leaves open.
 \end{itemize}
 
