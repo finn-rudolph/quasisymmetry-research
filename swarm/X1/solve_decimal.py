@@ -156,7 +156,13 @@ for it in range(steps+1):
     diagnostic={};threshold=Decimal(os.environ['X1_RANK_TOL']) if 'X1_RANK_TOL' in os.environ else None
     zz,linrank,pivcols=linear_solve(A,-b,return_pivots=True,threshold=threshold,diagnostics=diagnostic)
     print('PIVOT EXPONENTS',diagnostic['pivot_exponents'],flush=True)
-    if os.environ.get('X1_LSQ','0')=='1' and linrank==len(b) and os.environ.get('X1_MIN_NORM','1')=='1':
+    if projection_enabled and os.environ.get('X1_ORDER4_REDUCED','0')=='1':
+        from order4_projection import columns as order4_columns
+        from separable_step import separable_step
+        affine=set(int(i) for i in order4_columns(tw))
+        zz,separable_info=separable_step(A,b,[j for j,i in enumerate(idx) if int(i) in affine],digits)
+        print('SEPARABLE LOWER-DATA STEP',separable_info,flush=True)
+    elif os.environ.get('X1_LSQ','0')=='1' and linrank==len(b) and os.environ.get('X1_MIN_NORM','1')=='1':
         from flint import arb,arb_mat,ctx as actx
         actx.dps=digits+30
         aq=arb_mat([[arb(str(v)) for v in row] for row in A]);at=aq.transpose()
@@ -178,7 +184,10 @@ for it in range(steps+1):
     print('LINEAR rank',linrank,'rows',len(b),'full_rows',len(r),'relative residual',f'{linres:.5E}',flush=True)
     accepted=False
     trust=Decimal(os.environ.get('X1_TRUST','0'))
-    alpha0=min(Decimal(1),trust/max(abs(v) for v in zz)) if trust and any(zz) else Decimal(1)
+    trust_values=zz
+    if projection_enabled and os.environ.get('X1_ORDER4_REDUCED','0')=='1':
+        trust_values=[zz[j] for j,i in enumerate(idx) if int(i) not in affine]
+    alpha0=min(Decimal(1),trust/max(abs(v) for v in trust_values)) if trust and any(trust_values) else Decimal(1)
     for ls in range(16):
         alpha=alpha0/(Decimal(2)**ls);trial=xf.copy();trial[idx]=xf[idx]+alpha*dx
         if guard and any(abs(trial[i])<guard for i in norm_slots.values()):continue

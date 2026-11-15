@@ -209,3 +209,121 @@ PIVOT EXPONENTS [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, 0, -1, -1, -1, -1, -1, -1
 FULL ROW MINIMUM NORM STEP
 LINEAR rank 40 rows 40 full_rows 40 relative residual 8.37406E-200
 STEP alpha 1 scaled 3.88126694E-3 dxmax 4.544E+7
+ITER 1 scaled 3.88126694E-3 rawmax 6.95611953E+9 fresh_jac True eval_seconds 18.26 elapsed 37.73
+UNITS {'sig1': '9.75155301E-1', 'kap0': '9.54555846E-1', 'j1': '3.98105337E-1', 'P1': '2.71113924E+0'}
+JACOBIAN COLUMN SCALES 3.951E-2 1.480E+10
+PIVOT EXPONENTS [0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -2, -2, -2, -2, -2, -2, -2, -3, -3, -3, -4, -4, -4, -4, -5]
+FULL ROW MINIMUM NORM STEP
+LINEAR rank 40 rows 40 full_rows 40 relative residual 1.88245E-198
+STEP alpha 0.5 scaled 3.63907921E-3 dxmax 2.344E+7
+ITER 2 scaled 3.63907921E-3 rawmax 3.97626694E+9 fresh_jac True eval_seconds 17.42 elapsed 57.6
+UNITS {'sig1': '9.75150890E-1', 'kap0': '9.51589312E-1', 'j1': '3.53604681E-1', 'P1': '2.06232443E+0'}
+JACOBIAN COLUMN SCALES 6.148E-2 1.513E+10
+PIVOT EXPONENTS [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -2, -2, -2, -2, -2, -2, -2, -2, -3, -3, -3, -4, -4, -4, -4, -5]
+FULL ROW MINIMUM NORM STEP
+LINEAR rank 40 rows 40 full_rows 40 relative residual 1.41643E-198
+STEP alpha 1 scaled 1.25782309E-3 dxmax 2.386E+7
+ITER 3 scaled 1.25782309E-3 rawmax 3.45433579E+9 fresh_jac True eval_seconds 18.34 elapsed 77.25
+UNITS {'sig1': '9.75477986E-1', 'kap0': '9.56587609E-1', 'j1': '2.75587917E-1', 'P1': '1.64033310E+0'}
+JACOBIAN COLUMN SCALES 6.450E-2 1.590E+10
+PIVOT EXPONENTS [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, -1, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -2, -2, -2, -2, -2, -2, -2, -3, -3, -3, -3, -4, -4, -4, -4, -5, -5]
+FULL ROW MINIMUM NORM STEP
+LINEAR rank 40 rows 40 full_rows 40 relative residual 1.96759E-197
+STEP alpha 0.5 scaled 7.26279726E-4 dxmax 3.775E+7
+ITER 4 scaled 7.26279726E-4 rawmax 2.84416071E+9 fresh_jac True eval_seconds 19.32 elapsed 99.17
+UNITS {'sig1': '9.75627597E-1', 'kap0': '9.57707208E-1', 'j1': '2.72280988E-1', 'P1': '1.14801797E+0'}
+JACOBIAN COLUMN SCALES 2.021E-1 1.596E+10
+PIVOT EXPONENTS [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -2, -2, -2, -2, -2, -2, -2, -2, -2, -3, -3, -3, -4, -4, -4, -4, -5, -5]
+FULL ROW MINIMUM NORM STEP
+LINEAR rank 40 rows 40 full_rows 40 relative residual 1.10173E-196
+STEP alpha 0.25 scaled 4.03359195E-4 dxmax 5.997E+6
+ITER 5 scaled 4.03359195E-4 rawmax 1.85313915E+9 fresh_jac True eval_seconds 19.52 elapsed 122.76
+UNITS {'sig1': '9.75354708E-1', 'kap0': '9.56922528E-1', 'j1': '2.69921702E-1', 'P1': '9.31340043E-1'}
+JACOBIAN COLUMN SCALES 8.922E-1 1.596E+10
+PIVOT EXPONENTS [0, 0, 0, 0, 0, 0, 0, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -2, -2, -2, -2, -2, -2, -2, -3, -3, -3, -3, -3, -4, -5, -4, -5, -6]
+FULL ROW MINIMUM NORM STEP
+LINEAR rank 40 rows 40 full_rows 40 relative residual 2.72668E-189
+STEP alpha 0.5 scaled 3.45912013E-4 dxmax 7.426E+6
+ITER 6 scaled 3.45912013E-4 rawmax 7.75579586E+8 fresh_jac True eval_seconds 20.38 elapsed 145.87
+UNITS {'sig1': '9.70324353E-1', 'kap0': '9.54970461E-1', 'j1': '2.79905826E-1', 'P1': '9.30806320E-1'}
+JACOBIAN COLUMN SCALES 1.817E-1 1.588E+10
+PIVOT EXPONENTS [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -2, -2, -2, -2, -2, -2, -2, -2, -3, -3, -3, -3, -4, -4, -5, -5, -5]
+FULL ROW MINIMUM NORM STEP
+LINEAR rank 40 rows 40 full_rows 40 relative residual 2.76213E-194
+STEP alpha 0.0625 scaled 3.38257385E-4 dxmax 4.439E+6
+ITER 7 scaled 3.38257385E-4 rawmax 7.11446162E+8 fresh_jac True eval_seconds 20.05 elapsed 172.99
+UNITS {'sig1': '9.70351271E-1', 'kap0': '9.54980094E-1', 'j1': '2.79427751E-1', 'P1': '9.16849250E-1'}
+JACOBIAN COLUMN SCALES 1.660E-1 1.589E+10
+PIVOT EXPONENTS [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -3, -4, -4, -4, -4, -5, -5, -5]
+FULL ROW MINIMUM NORM STEP
+LINEAR rank 40 rows 40 full_rows 40 relative residual 2.71854E-194
+STEP alpha 0.0625 scaled 3.31575939E-4 dxmax 4.400E+6
+ITER 8 scaled 3.31575939E-4 rawmax 6.51755218E+8 fresh_jac True eval_seconds 19.42 elapsed 199.17
+UNITS {'sig1': '9.70373162E-1', 'kap0': '9.55004615E-1', 'j1': '2.79039231E-1', 'P1': '9.02319886E-1'}
+JACOBIAN COLUMN SCALES 1.516E-1 1.589E+10
+PIVOT EXPONENTS [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -2, -2, -2, -2, -2, -2, -2, -2, -3, -3, -4, -4, -4, -5, -5, -5]
+FULL ROW MINIMUM NORM STEP
+LINEAR rank 40 rows 40 full_rows 40 relative residual 3.17403E-195
+STEP alpha 0.0625 scaled 3.25715040E-4 dxmax 4.366E+6
+ITER 9 scaled 3.25715040E-4 rawmax 5.96470138E+8 fresh_jac True eval_seconds 19.6 elapsed 225.55
+UNITS {'sig1': '9.70391390E-1', 'kap0': '9.55050258E-1', 'j1': '2.78754696E-1', 'P1': '8.87317024E-1'}
+JACOBIAN COLUMN SCALES 1.386E-1 1.589E+10
+PIVOT EXPONENTS [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -3, -3, -4, -4, -4, -5, -5, -5]
+FULL ROW MINIMUM NORM STEP
+LINEAR rank 40 rows 40 full_rows 40 relative residual 2.39544E-195
+STEP alpha 0.0625 scaled 3.20631483E-4 dxmax 4.343E+6
+ITER 10 scaled 3.20631483E-4 rawmax 5.45349622E+8 fresh_jac True eval_seconds 17.33 elapsed 248.93
+UNITS {'sig1': '9.70406145E-1', 'kap0': '9.55117394E-1', 'j1': '2.78555339E-1', 'P1': '8.71922459E-1'}
+JACOBIAN COLUMN SCALES 1.267E-1 1.590E+10
+PIVOT EXPONENTS [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -3, -3, -4, -4, -4, -5, -5, -5]
+FULL ROW MINIMUM NORM STEP
+LINEAR rank 40 rows 40 full_rows 40 relative residual 4.17369E-195
+STEP alpha 0.0625 scaled 3.16321873E-4 dxmax 4.335E+6
+ITER 11 scaled 3.16321873E-4 rawmax 4.98104677E+8 fresh_jac True eval_seconds 18.19 elapsed 273.32
+UNITS {'sig1': '9.70417468E-1', 'kap0': '9.55205110E-1', 'j1': '2.78411605E-1', 'P1': '8.56163542E-1'}
+JACOBIAN COLUMN SCALES 1.157E-1 1.590E+10
+PIVOT EXPONENTS [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -2, -1, -2, -2, -2, -2, -2, -2, -2, -2, -3, -3, -4, -4, -4, -5, -5, -5]
+FULL ROW MINIMUM NORM STEP
+LINEAR rank 40 rows 40 full_rows 40 relative residual 2.92080E-196
+STEP alpha 0.0625 scaled 3.12577791E-4 dxmax 4.332E+6
+ITER 12 scaled 3.12577791E-4 rawmax 4.54723101E+8 fresh_jac True eval_seconds 20.41 elapsed 300.14
+UNITS {'sig1': '9.70426113E-1', 'kap0': '9.55319955E-1', 'j1': '2.78315684E-1', 'P1': '8.40067005E-1'}
+JACOBIAN COLUMN SCALES 1.057E-1 1.591E+10
+PIVOT EXPONENTS [0, 0, 0, 0, 0, 0, 0, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -2, -2, -2, -2, -2, -2, -2, -2, -3, -3, -4, -4, -4, -5, -5, -5]
+FULL ROW MINIMUM NORM STEP
+LINEAR rank 40 rows 40 full_rows 40 relative residual 2.82884E-197
+STEP alpha 0.0625 scaled 3.09164465E-4 dxmax 4.335E+6
+ITER 13 scaled 3.09164465E-4 rawmax 4.15168656E+8 fresh_jac True eval_seconds 20.88 elapsed 328.07
+UNITS {'sig1': '9.70432968E-1', 'kap0': '9.55470900E-1', 'j1': '2.78254249E-1', 'P1': '8.23589693E-1'}
+JACOBIAN COLUMN SCALES 9.644E-2 1.591E+10
+PIVOT EXPONENTS [0, 0, 0, 0, 0, 0, 0, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -2, -2, -2, -2, -2, -2, -2, -2, -2, -3, -3, -4, -4, -4, -5, -5, -5]
+FULL ROW MINIMUM NORM STEP
+LINEAR rank 40 rows 40 full_rows 40 relative residual 1.78297E-197
+STEP alpha 0.0625 scaled 3.05895854E-4 dxmax 4.338E+6
+ITER 14 scaled 3.05895854E-4 rawmax 3.79428572E+8 fresh_jac True eval_seconds 20.11 elapsed 355.21
+UNITS {'sig1': '9.70438516E-1', 'kap0': '9.55664533E-1', 'j1': '2.78202622E-1', 'P1': '8.06682109E-1'}
+JACOBIAN COLUMN SCALES 8.806E-2 1.592E+10
+PIVOT EXPONENTS [0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -2, -2, -2, -2, -2, -2, -2, -3, -2, -2, -3, -3, -4, -4, -4, -5, -5, -5]
+FULL ROW MINIMUM NORM STEP
+LINEAR rank 40 rows 40 full_rows 40 relative residual 2.09613E-197
+STEP alpha 0.0625 scaled 3.02498333E-4 dxmax 4.333E+6
+ITER 15 scaled 3.02498333E-4 rawmax 3.47522924E+8 fresh_jac True eval_seconds 19.4 elapsed 381.31
+UNITS {'sig1': '9.70443148E-1', 'kap0': '9.55909054E-1', 'j1': '2.78131219E-1', 'P1': '7.89235335E-1'}
+JACOBIAN COLUMN SCALES 8.055E-2 1.592E+10
+PIVOT EXPONENTS [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -2, -2, -2, -2, -2, -2, -2, -2, -2, -3, -3, -4, -4, -4, -5, -5, -5]
+FULL ROW MINIMUM NORM STEP
+LINEAR rank 40 rows 40 full_rows 40 relative residual 3.74406E-197
+STEP alpha 0.0625 scaled 2.98729182E-4 dxmax 4.327E+6
+ITER 16 scaled 2.98729182E-4 rawmax 3.19291165E+8 fresh_jac True eval_seconds 19.31 elapsed 407.28
+UNITS {'sig1': '9.70447111E-1', 'kap0': '9.56207355E-1', 'j1': '2.78009882E-1', 'P1': '7.71172251E-1'}
+JACOBIAN COLUMN SCALES 7.391E-2 1.593E+10
+PIVOT EXPONENTS [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -2, -2, -2, -2, -2, -2, -2, -2, -2, -3, -3, -4, -4, -4, -5, -5, -5]
+FULL ROW MINIMUM NORM STEP
+LINEAR rank 40 rows 40 full_rows 40 relative residual 5.90807E-197
+STEP alpha 0.0625 scaled 2.94449226E-4 dxmax 4.334E+6
+ITER 17 scaled 2.94449226E-4 rawmax 2.94312541E+8 fresh_jac True eval_seconds 19.29 elapsed 433.25
+UNITS {'sig1': '9.70450481E-1', 'kap0': '9.56552888E-1', 'j1': '2.77818572E-1', 'P1': '7.52500803E-1'}
+JACOBIAN COLUMN SCALES 6.809E-2 1.594E+10
+PIVOT EXPONENTS [0, 0, 0, 0, 0, 0, 0, 0, -1, -1, -1, -1, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -2, -2, -2, -2, -2, -2, -3, -2, -3, -3, -4, -4, -4, -5, -5, -5]
+FULL ROW MINIMUM NORM STEP
+LINEAR rank 40 rows 40 full_rows 40 relative residual 1.08837E-196

@@ -1,0 +1,2 @@
+SEPARABLE STEP PASS {'rank_deficient': False, 'affine_rank': 3, 'reduced_rank': 3, 'normal_defect': '8.9E-139'}
+SEPARABLE STEP PASS {'rank_deficient': True, 'affine_rank': 3, 'reduced_rank': 3, 'normal_defect': '7E-139'}
