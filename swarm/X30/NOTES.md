@@ -9,10 +9,14 @@ maximum 4 GB. No network or package installation.
 
 1. Obtain an exact rational certificate for X28's eta=-1 generic system.
    Subagent `certificate` owns `cert_*` and `certificate.md`, and currently
-   holds the heavy slot for exact-Q conic slimgb (90 s), then homogeneous
-   msolve if needed. No useful ORCH certificate found.
+   holds the heavy slot for 128-prime homogeneous-conic reconstruction
+   (cert_stream.txt, SW_TIMEOUT260). No useful ORCH certificate found.
    Homogeneous serial Singular modStd timed out at 240 s (no basis); this is
    a negative computational outcome, not evidence about characteristic zero.
+   Direct conic exact-Q slimgb also timed out90s. Homogeneous modular msolve
+   is fast (~0.6s/prime), producing852 basis polynomials including t^15.
+   16-prime/479-bit reconstruction left63868 failures and is NOT a certificate.
+   New streaming128-prime attempt uses independently tested FLINT reconstruction.
    An initial library worker-socket attempt failed before algebra; subsequent
    jobs are local/serial and set TMPDIR inside X30/runs. Modular multiplier
    lifting and a lower-degree conic substitution are the next certificate routes.
@@ -56,6 +60,18 @@ maximum 4 GB. No network or package installation.
   multiplier-lift probes each timed out35s. The conic substitution is exactly
   audited and reduces max total degree19 to9; next certificate probe is
   direct exact-Q conic slimgb, then homogeneous msolve if needed.
+- Generic first-order elimination now completed: normalized_eliminate.py
+  (default max-order3) solves stages2/3 in9s, then normalized_fast_finish.py
+  solves stage4 in8s using guarded_algebra.py exact FLINT arithmetic.
+  A straightforward stage4 SymPy substitution timed out240s first.
+  Full rational branch saved in normalized_mode2_branch_stage4.json.gz/.pkl.gz;
+  denominator guards x,y,2y-1-w,2y-2-w,y-1-w explicitly retained.
+  normalized_generic_export.py is prepared to form its six quadratic rows.
+- Both lower exceptional systems exported and independently audited:
+  scope_exception1_system (w=2y-1,6vars8eq), scope_exception2_system
+  (w=2y-2,7vars9eq). Onlyxyguard, and second case retains D=0 exactly.
+  Each .ms is27KB. Scope agent preparing the extra generic-pivot line
+  w=y-1 with guard xy(y-1)(y-3); y1 belongs to exception2 and y3 is excluded.
 
 - X28's full eta=-1 generic ideal is reported unit modulo 32003 and 65521;
   msolve rational output reports no solutions. These are not yet our
@@ -70,8 +86,9 @@ maximum 4 GB. No network or package installation.
 
 ## Next
 
-After the certificate slot releases: run normalized_eliminate.py on the
-11-equation first-order system, then decide the all-eta quadratic core.
-Analyze both lower exceptional divisors separately. A bounded full raw
-msolve probe can retain all divisors and diagnose whether complex zeros
-are confined to nonphysical y. Real parameters require x>0,y>0.
+After the certificate slot releases: run normalized_generic_export.py;
+bounded modular/Q solve probes on generic and exceptional systems;
+independent exact audit of reconstructed homogeneous certificate if ready.
+Laurent generator can regenerate all-eta equations much faster and also
+generate n3/n4. Real parameters require x>0,y>0. No ongoing job may be left
+when eventually writing result.md.

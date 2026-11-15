@@ -1,0 +1,6 @@
+independent first-order substitution PASS
+all 7 exported equations independently reconstructed PASS
+expanded solver input and sole xy saturation PASS
+D=0 remains included for divisor2
+elapsed 2.592165470123291
+[sw] 10 min since your last sync: update swarm/X30/NOTES.md, then run  swarm/sw sync X30 <TAG> "..."

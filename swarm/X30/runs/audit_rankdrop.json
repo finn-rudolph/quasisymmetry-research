@@ -1,0 +1,8 @@
+{
+  "verified": true,
+  "source": "swarm/X30/runs/audit_normalized_mode2_e2_n3.pkl.gz",
+  "prime": 101,
+  "R_degree_preserved": 12,
+  "arithmetic": "exact rational Sylvester determinant; independent python-flint finite-polynomial ring",
+  "seconds": 0.6808500289916992
+}

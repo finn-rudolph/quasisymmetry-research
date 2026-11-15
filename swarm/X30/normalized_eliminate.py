@@ -9,6 +9,7 @@ import sympy as s
 ap=argparse.ArgumentParser()
 ap.add_argument('--source',default='swarm/X30/runs/scope_eta_mode2_e1.json')
 ap.add_argument('--prefix',default='swarm/X30/runs/normalized_mode2_branch')
+ap.add_argument('--max-order',type=int,default=3)
 a=ap.parse_args(); start=time.time()
 data=json.loads(Path(a.source).read_text())
 x,y,p,w,c20,c2c,c31,c33,c40,c42,c44,J,K,Q=s.symbols('x y p w c20 c2c c31 c33 c40 c42 c44 J K Q')
@@ -32,6 +33,7 @@ def save(stage):
         pickle.dump({'sub':sub,'dets':dets,'pivots':pivots,'compat':compat},fp)
     print('saved stage',stage,'compressed bytes',len(blob),'seconds',time.time()-start,flush=True)
 for n,unknowns in [(2,[c20,c2c]),(3,[c31,c33,J,K]),(4,[c40,c42,c44,Q])]:
+    if n>a.max_order:break
     # High-profile coefficients are linear before substitution; avoid expanding
     # rational lower substitutions in every matrix entry unnecessarily.
     AA,bb=s.linear_eq_to_matrix(E[n],unknowns)

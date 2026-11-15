@@ -1,0 +1,26 @@
+block 2 det 48*x**2*y
+solved c20 terms 12
+solved c2c terms 11
+checkpoint 2 bytes 341 seconds 0.892
+block 3 det -331776*x**3*y**5
+solved c31 terms 50
+solved c33 terms 50
+solved J terms 50
+compatibility 3 3 terms 29
+checkpoint 3 bytes 1267 seconds 0.938
+block 4 det 3822059520*x**3*y**12
+solved c40 terms 162
+solved c42 terms 133
+solved c44 terms 132
+solved Q terms 100
+compatibility 4 0 terms 113
+checkpoint 4 bytes 5153 seconds 1.12
+quadratic 2 [1, 0, 2, 2] terms 37 seconds 1.121
+quadratic 3 [0, 2, 2, 2] terms 144 seconds 1.128
+quadratic 3 [2, 0, 2, 2] terms 143 seconds 1.135
+quadratic 4 [0, 3, 2, 2] terms 368 seconds 1.187
+quadratic 4 [1, 2, 2, 2] terms 433 seconds 1.246
+quadratic 4 [3, 0, 2, 2] terms 433 seconds 1.305
+EXACT EXPORT PASS: only xy inversions; D=0 retained for divisor2
+variables ['sat', 'T', 'K2', 'K', 'p', 'y', 'x'] equations 9 bytes 26702 elapsed 1.3286755084991455
+[sw] 10 min since your last sync: update swarm/X30/NOTES.md, then run  swarm/sw sync X30 <TAG> "..."

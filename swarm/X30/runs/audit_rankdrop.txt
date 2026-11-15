@@ -1,0 +1,3 @@
+PASS exact Sylvester resultant, pressure formula, denominator guard and both pressure equations
+PASS direct raw-row assembly, all9 modular entries, six-product determinant and inverse
+COMPLETE seconds 0.6808500289916992

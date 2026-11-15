@@ -2,11 +2,11 @@
 
 This records the exact coordinate change implemented by
 `audit_normalized_generate.py`. An independent coefficient-map audit has
-passed through physical order 3: every one of the 9 symbolic-eta linear
-coefficients and all 18 retained eta=-1 quadratic coefficients agree exactly
+passed through physical order 4: every one of the 17 symbolic-eta linear
+coefficients and all 34 retained eta=-1 quadratic coefficients agree exactly
 with the unnormalized generators. See `audit_normalized_compare.py` and
-`runs/audit_normalized_compare_n3.txt` / `.json`. Physical order 4 is still
-being generated; no successful order-4 audit is claimed here yet.
+`runs/audit_normalized_compare_n4.txt` / `.json`. The comparison uses exact
+rational coefficient maps, not numerical parameter sampling.
 
 Fix a nonzero real `eta` and set `y=eta^4>0`. For the polynomial variables
 in X28's recurrence set
@@ -136,3 +136,24 @@ Consequently the two generic lower-profile divisions are exactly
 `W=w-2y+2` sends these two exceptional divisors to `W=1` and `W=0`.
 At `y=1` these are precisely X28's `z=nu` and `z=0` after `w=z/nu`.
 This determinant calculation does not itself exclude either divisor.
+
+## High-profile rank drop
+
+The five order-4 equations have four high-profile unknowns
+`(c40,c42,c44,Q)`. On the domain `y*nu!=0`, all five maximal minors are
+
+    rows 0123:  A = 3072nu³*(-w+y-1)/(125y³),
+    rows 0124:  A,
+    rows 0134:  A*(-2w+4y-5)/3,
+    rows 0234: -A,
+    rows 1234:  B = 6144nu²*(-w+2y-4)/(125y²).
+
+These are direct exact determinant identities for the unsolved recurrence's
+coefficient matrix, as recorded with every matrix entry in
+`runs/audit_normalized_determinants_n4.json`. Expansion of the indicated
+four-by-four determinants proves them; no lower-profile substitution is
+used. Therefore the matrix has rank 4 except exactly when both `A=B=0`,
+equivalently `y=3,w=2`. Its rank at that point is handled separately in
+the rank-drop certificate. In particular a generic solve dividing by
+`w-y+1` must also cover the alternate pivot `B`, and must not silently
+discard the entire line `w=y-1`.

@@ -1,0 +1,11 @@
+rhs 0 terms 679 den (2, 1, 3, 1, 0) seconds 1.3159940242767334
+rhs 1 terms 606 den (2, 2, 3, 1, 0) seconds 1.332719087600708
+rhs 2 terms 614 den (2, 1, 3, 1, 0) seconds 1.3673005104064941
+rhs 3 terms 584 den (2, 1, 3, 1, 0) seconds 1.383291244506836
+rhs 4 terms 694 den (2, 1, 3, 1, 0) seconds 1.4176268577575684
+solved c40 terms 885 den (3, 4, 3, 1, 1) seconds 3.4068028926849365
+solved c42 terms 691 den (3, 4, 3, 1, 1) seconds 4.668437480926514
+solved c44 terms 691 den (3, 4, 3, 1, 1) seconds 5.910310506820679
+solved Q terms 426 den (2, 4, 2, 1, 1) seconds 6.448642730712891
+compatibility terms 509 den (2, 0, 3, 1, 1)
+COMPLETE 8.024683713912964

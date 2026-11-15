@@ -1,0 +1,2 @@
+{'rc': 0, 'seconds': 0.6256585121154785, 'prime': 1000000433, 'chunks': ['swarm/X30/runs/cert_conic_homog_p1000000433.answer_0.txt.gz', 'swarm/X30/runs/cert_conic_homog_p1000000433.answer_1.txt.gz', 'swarm/X30/runs/cert_conic_homog_p1000000433.answer_2.txt.gz', 'swarm/X30/runs/cert_conic_homog_p1000000433.answer_3.txt.gz', 'swarm/X30/runs/cert_conic_homog_p1000000433.answer_4.txt.gz', 'swarm/X30/runs/cert_conic_homog_p1000000433.answer_5.txt.gz']}
+[sw] 11 min since your last sync: update swarm/X30/NOTES.md, then run  swarm/sw sync X30 <TAG> "..."

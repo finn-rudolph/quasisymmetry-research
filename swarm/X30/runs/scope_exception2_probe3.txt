@@ -1,0 +1,10 @@
+block 2 det 48*x**2*y
+solved c20 terms 12
+solved c2c terms 11
+checkpoint 2 bytes 341 seconds 0.895
+block 3 det -331776*x**3*y**5
+solved c31 terms 50
+solved c33 terms 50
+solved J terms 50
+compatibility 3 3 terms 29
+checkpoint 3 bytes 1267 seconds 0.932

@@ -133,6 +133,15 @@ also vanish. The invertibility calculation proves the opposite. The
 same argument proves that all rational denominators used in evaluating
 the determinant are coprime to R. No irreducibility of R is needed.
 
+An independent audit, `audit_rankdrop.py`, reconstructs the pressure
+resultant by an exact Sylvester determinant, checks the rational pressure
+formula and its guard, and evaluates the original raw quadratic source
+coefficients directly in the quotient algebra using python-flint rather
+than importing the producer's rational rows. All nine entries agree;
+the six-product determinant and the displayed inverse multiply to1.
+The passing output is `runs/audit_rankdrop.txt` with exact machine-readable
+results in `runs/audit_rankdrop.json`.
+
 Consequently det M is nonzero at every root of R. But consistency of
 three affine equations in the two unknowns (k2,T) requires det M=0.
 This contradiction excludes every first-order branch, including both
@@ -143,6 +152,7 @@ QED.
 
     SW_TIMEOUT=20 swarm/sw run X30 swarm/X30/scope_rankdrop.py
     SW_TIMEOUT=30 swarm/sw run X30 swarm/X30/scope_rankdrop_quadratic.py
+    SW_TIMEOUT=20 swarm/sw run X30 swarm/X30/audit_rankdrop.py
 
 The recorded runs took about2s and10s respectively. The proof depends on
 the stated beta branch, stellarator symmetry, normalized nonzero first

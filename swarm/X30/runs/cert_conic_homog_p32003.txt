@@ -1,4 +1,4 @@
-Initial seed for pseudo-random number generator is 1794774084
+Initial seed for pseudo-random number generator is 1794774173
 
 --------------- INPUT DATA ---------------
 #variables                       7
@@ -19,13 +19,13 @@ generate pbm files               0
 ------------------------------------------
 
 ---------------- TIMINGS ----------------
-overall(elapsed)        0.33 sec
-overall(cpu)            0.33 sec
-select                  0.04 sec  11.6%
-symbolic prep.          0.07 sec  21.5%
-update                  0.07 sec  19.6%
-convert                 0.01 sec   2.2%
-linear algebra          0.15 sec  43.8%
+overall(elapsed)        0.32 sec
+overall(cpu)            0.32 sec
+select                  0.04 sec  11.8%
+symbolic prep.          0.07 sec  22.0%
+update                  0.06 sec  20.0%
+convert                 0.01 sec   1.9%
+linear algebra          0.14 sec  42.9%
 reduce gb               0.00 sec   0.0%
 -----------------------------------------
 
@@ -42,3 +42,8 @@ max. symbolic hash table size  2^13
 max. basis hash table size     2^16
 -----------------------------------------
 
+
+
+------------------------------------------------------------------------------------
+msolve overall time           0.51 sec (elapsed) /  0.41 sec (cpu)
+------------------------------------------------------------------------------------

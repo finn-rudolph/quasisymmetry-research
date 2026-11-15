@@ -26,5 +26,10 @@ AA=A4.row_join(extra)
 det=s.factor(AA.det(method='domain-ge'))
 print('five-profile determinant',det,flush=True)
 out={'kernel':[str(v) for v in ker[0]],'rank3_minors':minors,'determinant5':str(det)}
+factor=s.cancel(det/(-45864714240*x**3*y**13))
+C=s.fraction(s.sympify(ex['compatibility3'][0]))[0]
+res=s.factor(s.resultant(C,factor,p))
+print('pressure resultant compatibility/det',res,flush=True)
+out['determinant_factor']=str(factor);out['resultant_pressure']=str(res)
 Path('swarm/X30/runs/scope_exception2_structure.json').write_text(json.dumps(out,indent=2))
 print('elapsed',time.time()-start,flush=True)

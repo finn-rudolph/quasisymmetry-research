@@ -137,3 +137,93 @@ are in `runs/audit_conic.txt` and `runs/audit_conic.json`. This establishes
 the coordinate reduction, **not** that either ideal is the unit ideal.
 The general multiplier checker accepts `--model runs/cert_conic.json`
 when conic multipliers become available.
+
+## Degree-truncated homogeneous certificate and economical pair check
+
+The modular conic basis contains `t^15`. It is therefore sufficient to
+certify the equality of the original homogeneous ideal and the candidate
+ideal in degree 15; a complete rational basis in every degree is not
+necessary. This section proves the precise truncated criterion implemented
+by `audit_homogeneous.py`. The existence of that script does not assert
+that its exact verification has passed.
+
+Let `D=15` and let `G` contain homogeneous monic rational polynomials of
+degree at most D. Let `m_i` be their leading monomials for the chosen
+degree reverse lexicographic order. For each pair write
+
+    L_ij=lcm(m_i,m_j),
+    S_ij=(L_ij/m_i)g_i-(L_ij/m_j)g_j.
+
+Only pairs with `degree(L_ij)<=D` matter. If every such S-polynomial has
+a representation as a combination of G in which each summand's leading
+monomial is strictly smaller than `L_ij`, then G is a Groebner basis
+through degree D. To prove this, take any homogeneous element of `(G)`
+of degree at most D, and among its homogeneous representations choose
+one minimizing the largest summand monomial. If that largest monomial
+cancels, its pairwise cancellations are multiples of the indicated
+S-polynomials, with lcm degree at most the element's degree. The stated
+representations strictly decrease the maximal monomial, a contradiction.
+Hence the leading monomial of the element is divisible by some `m_i`.
+The usual standard-monomial dimension count follows in every degree
+through D.
+
+The auditor proves all necessary pair representations while reducing
+only a selected subset, by the following explicit graph argument.
+Process distinct lcm monomials L in increasing total degree. The graph
+vertices are the indices i with `m_i` dividing L. For any coordinate v,
+all vertices satisfying `m_i[v]<L[v]` can be joined immediately: the
+lcm of any two of their monomials properly divides L and was already
+handled at an earlier degree. This describes exactly the available
+proper-divisor edges.
+
+Pairs with coprime leading monomials can also be joined immediately.
+Indeed their S-polynomial has the explicit representation
+
+    S_ij=(g_i-m_i)g_j-(g_j-m_j)g_i,
+
+whose two summands have leading monomials strictly below `m_i*m_j=L_ij`.
+No assumption that G is already a basis is used here.
+
+For the remaining connected components, select edges until the graph
+is connected, preferring smaller polynomial supports. Each selected
+edge is checked by exact rational polynomial reduction. A zero remainder
+provides the required representation: cancellation has already made
+`LM(S_ij)<L_ij`, and every reduction uses a multiple of a basis element
+with leading monomial no larger than the current leading monomial.
+
+Finally, any path from i to j gives the exact identity
+
+    S_ij = sum_edges (L_ij/L_edge)*S_edge,
+
+with signs fixed by path orientation. Every edge lcm divides `L_ij` and
+its representation has a strict leading-monomial bound. Multiplication
+preserves that bound. Thus the path supplies the required representation
+for every skipped pair at the same L. This proves the product/chain graph
+criterion, with no heuristic pair omissions.
+
+The script separately verifies exact containment of every homogeneous
+input generator of degree at most D by G. Inputs of larger degree cannot
+contribute to degree D. It compares G's monomials with the complete
+finite-field basis computed from the **original homogenized input** at
+an independent prime, and additionally checks every reconstructed
+coefficient modulo that prime. The original msolve input is parsed again,
+checked to be fully expanded (no parentheses), and matched exactly to
+the model before using the modular result. The source homogenization
+is independently checked against the already audited conic model.
+
+The degreewise rank argument from the earlier section now applies in
+degree D alone:
+
+    dim(I_p)_D <= dim(I_Q)_D <= dim(G)_D = dim(I_p)_D.
+
+Consequently `(I_Q)_D=(G)_D`. Exact reduction of `t^D` to zero by G then
+proves `t^D in I_Q`; dehomogenization proves the original conic ideal
+is the unit ideal. The previously audited conic equivalence transfers
+inconsistency to X28's eta=-1 generic system.
+
+Every large durable artifact is split into compressed files below 2 MB.
+The potentially large generated Singular verification script is held in
+a memory file and its hash is saved. The exact audit succeeds only if
+input containment, all selected pairs, and the power check finish and
+the final success sentinel is present; a timeout or a partial progress
+log licenses no unit-ideal claim.

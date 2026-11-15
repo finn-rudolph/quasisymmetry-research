@@ -1,0 +1,7 @@
+checkpoint 2 bytes 370 seconds 0.882
+block 3 det -7962624*x**4*y**7
+solved c31 terms 53
+solved c33 terms 53
+solved J terms 53
+solved K terms 39
+checkpoint 3 bytes 1348 seconds 0.931

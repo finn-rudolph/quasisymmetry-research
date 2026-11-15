@@ -56,3 +56,24 @@ transformation itself is exact and independently audited:
 
 All listed unsuccessful solver processes have ended. The parent coordinates
 the lane-wide single heavy-computation slot.
+
+## Homogeneous modular progress
+
+Exact-Q slimgb on the conic ideal timed out90s with progress but no final basis.
+The homogeneous conic system is much cheaper for msolve: the full modular basis
+at32003 has852 elements and203750 terms, computed in about0.3s. It contains
+`t^15`, and every basis element has degree at most15. The initial plain-output
+attempt hit the1.9MB cap; its truncated .answer.txt must not be used (a cleanup
+command was rejected, so the file remains). The complete output is stored in
+bounded gzip chunks listed by the p32003 status JSON. FIFO streaming keeps each
+raw chunk at1MB and all output paths inside X30.
+
+Sixteen30-bit modular bases were collected and CRT-combined to479bits. Rational
+reconstruction failed for63868 coefficients, so the saved first candidate is
+explicitly marked failed and is not evidence for a rational basis. A faster
+installed-FLINT C reconstruction wrapper (`cert_fast_rr.py`) agrees exactly with
+an independent Euclidean-algorithm checker on1000 random479-bit residues.
+`cert_stream.py` is prepared to add primes sequentially and sample reconstruction.
+A successful candidate will still require exact rational GB/input checks plus
+the homogeneous Hilbert-function argument; fresh modular agreement alone is not
+a proof.

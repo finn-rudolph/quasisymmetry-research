@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "divisor": 1,
+  "equations": 7,
+  "method": "independent FLINT Laurent substitution of original equations",
+  "seconds": 2.5920515060424805
+}

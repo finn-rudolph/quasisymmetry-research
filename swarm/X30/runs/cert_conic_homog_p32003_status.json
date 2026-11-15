@@ -1,5 +1,12 @@
 {
-  "rc": -25,
-  "seconds": 0.5672943592071533,
-  "prime": 32003
+  "rc": 0,
+  "seconds": 0.5787551403045654,
+  "prime": 32003,
+  "chunks": [
+    "swarm/X30/runs/cert_conic_homog_p32003.answer_0.txt.gz",
+    "swarm/X30/runs/cert_conic_homog_p32003.answer_1.txt.gz",
+    "swarm/X30/runs/cert_conic_homog_p32003.answer_2.txt.gz",
+    "swarm/X30/runs/cert_conic_homog_p32003.answer_3.txt.gz",
+    "swarm/X30/runs/cert_conic_homog_p32003.answer_4.txt.gz"
+  ]
 }

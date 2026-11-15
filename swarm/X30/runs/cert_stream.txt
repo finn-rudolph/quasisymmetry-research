@@ -1,0 +1,2 @@
+SAMPLE 16 bits 479 failed 156 seconds 10.574903726577759
+SAMPLE 32 bits 957 failed 122 seconds 32.74475884437561

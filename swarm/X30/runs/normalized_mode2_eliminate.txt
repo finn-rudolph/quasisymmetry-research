@@ -1,0 +1,12 @@
+equation counts {2: 2, 3: 4, 4: 5}
+stage 2 determinant 48*x**2*y*(-w + 2*y - 1)
+solved c20 ops 81 den 8*x*y*(-w + 2*y - 1)
+solved c2c ops 75 den 24*x*y*(-w + 2*y - 1)
+saved stage 2 compressed bytes 365 seconds 0.9566440582275391
+stage 3 determinant 7962624*x**4*y**7*(-w + 2*y - 2)
+solved c31 ops 1074 den 576*x**2*y**3*(-w + 2*y - 2)*(-w + 2*y - 1)**2
+solved c33 ops 1074 den 384*x**2*y**3*(-w + 2*y - 2)*(-w + 2*y - 1)**2
+solved J ops 1075 den 96*x**2*y**3*(-w + 2*y - 2)*(-w + 2*y - 1)**2
+solved K ops 730 den 16*x**2*y**2*(-w + 2*y - 2)*(-w + 2*y - 1)**2
+saved stage 3 compressed bytes 3262 seconds 8.643473863601685
+[sw] stopped after 240s (prefix the command with SW_TIMEOUT=<seconds> for a longer limit)
