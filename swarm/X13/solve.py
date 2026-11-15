@@ -1,20 +1,19 @@
 """Run local algebra tools with bounded resources and reproducible inputs."""
 import argparse,json,subprocess,time,os,resource
 from pathlib import Path
+from artifacts import read_json,equations
 
 ap=argparse.ArgumentParser();ap.add_argument('model');ap.add_argument('--prime',type=int,default=32003)
 ap.add_argument('--seconds',type=int,default=90);ap.add_argument('--tool',choices=['msolve','Singular'],default='msolve')
 ap.add_argument('--slice',type=int,default=0);ap.add_argument('--saturate',action='store_true')
 ap.add_argument('--engine',choices=['std','slimgb'],default='std');ap.add_argument('--pairs',type=int,default=0)
 ap.add_argument('--label',default='');args=ap.parse_args()
-d=json.loads(Path(args.model).read_text());stem=Path(args.model).with_suffix('')
+d=read_json(args.model);stem=Path(args.model).with_suffix('')
 tag=f'{stem}_{args.tool}_p{args.prime}_slice{args.slice}'+('_sat' if args.saturate else '')
 if args.engine!='std':tag+='_'+args.engine
 if args.pairs:tag+='_pairs'+str(args.pairs)
 if args.label:tag+='_'+args.label
-names=d['variables'][::-1];eqs=d.get('equations',[]).copy()
-for fname in d.get('equation_files',[]):eqs+=json.loads(Path(fname).read_text())
-for parts in d.get('long_equations',[]):eqs.append(''.join(json.loads(Path(f).read_text()) for f in parts))
+names=d['variables'][::-1];eqs=equations(d)
 assert d.get('prime',0) in (0,args.prime),'cannot change characteristic of modular coefficients'
 if args.saturate:
     names=['sat']+names;eqs.append('sat*('+d['ranktwo']+')-1')
@@ -34,7 +33,9 @@ else:
     # small JSON chunks; the external solver reads a seekable memory file.
     fd=os.memfd_create('X13_algebra_input');os.write(fd,source_text.encode());os.lseek(fd,0,0)
     cmd=[f'/proc/self/fd/{fd}' if s==src else s for s in cmd];fds=(fd,)
-def output_limit():resource.setrlimit(resource.RLIMIT_FSIZE,(1900000,1900000))
+def output_limit():
+    resource.setrlimit(resource.RLIMIT_FSIZE,(1900000,1900000))
+    resource.setrlimit(resource.RLIMIT_CORE,(0,0))
 ts=time.time();print('RUN',cmd,'timeout',args.seconds,flush=True)
 with open(tag+'.txt','w') as log:
     try:r=subprocess.run(cmd,stdout=log,stderr=subprocess.STDOUT,timeout=args.seconds,pass_fds=fds,preexec_fn=output_limit);rc=r.returncode

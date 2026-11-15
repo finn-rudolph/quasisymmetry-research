@@ -89,6 +89,8 @@ There is no complex stage-9 completion of these data, and hence no
 real or complex stage-10 completion. Here G0=-2, W=-12 and
 sym(grad u)(0)=diag(1,-1,0). Thus the fixed lower data already have
 nonzero G, rank two and nonzero witness strain.
+Directly, grad F(0)=(2,0,-2) and grad G(0)=(-8,-6,8), so their cross
+product is (-12,0,-12).
 
 Exact computation and its logical use:
 
@@ -148,3 +150,46 @@ the independent level-10 cokernel formula agree to <8e-78. These are
 numerical arithmetic validations of the assembly at known certified
 centers, not new existence certificates. The fixed low-data slices in
 this file do not contain those centers.
+
+## Computed subcases without a characteristic-zero conclusion
+
+The `line3` family replaces chi3 in Proposition 3 by
+
+    -x^3/3 - 3*eta*x^2*y/2 + 2*x*y^2 + 3*eta*x*y*z
+    + eta*y^3 - x*z^2 - 3*eta*y*z^2/2,
+
+and keeps all the other displayed pieces unchanged. It has W=-12*eta,
+G=-2 and the same nonzero strain. Its saturated stage-10 ideals are unit
+over F_32003, F_32009 and F_65521 (exact msolve calculations). At p=32003
+the stage-9 saturated ideal and the stage-10 unsaturated ideal are also
+unit. Thus the modular exclusions of this family can already occur at
+stage 9. They do not imply a Q or real exclusion for every eta. The case
+eta=1 has the independent rational certificate above; eta=-1 follows by
+the Euclidean reflection y -> -y.
+
+The full fixed-second-jet experiment fixes only
+
+    B0=e_z, u0=(1,0,1),
+    H=[[0,0,1],[0,1,0],[1,0,-1]],
+    U=[[1,0,1],[0,-1,0],[-1,0,0]].
+
+All third and higher data are free. Over F_32003 its saved stage-10 model
+has 59 retained equations in 17 active coordinates, degree <=12.
+`runs/full2_p32003_L10.json` names all polynomial chunks and symbol
+coordinates. These counts describe a representation, not independent
+constraints or a dimension theorem. They include the earlier-stage
+equations. The cubic compatibility map becomes higher-degree after the
+polynomial substitutions.
+
+On W!=0, replacing k3v6 by 6*k3v0+W/2 and using W^{-1} permits four more
+eliminations. Clearing denominators by powers of the unit W gives the
+equivalent 51-equation, 14-variable model (including the inverse) at
+`runs/full2_rank_p32003.json`. All these transformations fall under
+Lemma 1. The independent rank-chart all-row test through stage 7 is at
+`runs/rankchart_audit.txt`. Solver outcomes and resource limits are
+reported separately in NOTES.md and result.md; no emptiness conclusion
+follows merely from this exact reduction.
+
+The free seven-parameter second-jet normal form has not been decided.
+In particular a=1 is a restriction on the physical invariant |B0 cross u0|,
+not an additional gauge freedom.

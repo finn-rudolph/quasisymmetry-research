@@ -4,5 +4,5 @@
   "verified": true,
   "arithmetic": "independent python-flint fmpq_mpoly",
   "terms": 995,
-  "seconds": 0.922736644744873
+  "seconds": 0.9427323341369629
 }

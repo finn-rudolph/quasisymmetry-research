@@ -3,11 +3,10 @@ import argparse,json,time
 from pathlib import Path
 from flint import fmpq_mpoly_ctx,fmpq_mpoly,nmod_mpoly_ctx,nmod_mpoly
 from model import constant_eliminate,span_reduce,laurent_reduce
+from artifacts import read_json,equations
 ap=argparse.ArgumentParser();ap.add_argument('model');ap.add_argument('--tag',default='localized');args=ap.parse_args()
-ts=time.time();d=json.loads(Path(args.model).read_text());p=d.get('prime',0)
-lines=d.get('equations',[])
-for fname in d.get('equation_files',[]):lines+=json.loads(Path(fname).read_text())
-for parts in d.get('long_equations',[]):lines.append(''.join(json.loads(Path(f).read_text()) for f in parts))
+ts=time.time();d=read_json(args.model);p=d.get('prime',0)
+lines=equations(d)
 names=d['variables']+['rankW','iv_rankW']
 C=nmod_mpoly_ctx.get(names,p,ordering='degrevlex') if p else fmpq_mpoly_ctx.get(names,ordering='degrevlex')
 poly=nmod_mpoly if p else fmpq_mpoly

@@ -1,7 +1,9 @@
 # X13 notes
 
-Status: active, exact polynomial engine built; a restricted mod-p exclusion
-found, characteristic-zero and scope checks pending.
+Status: active. Explicit rational third-jet nonextension to stage 9 is
+PROVED with an independently checked Bezout identity. General stage 10
+remains undecided. A 900s exact finite-field solver is running on a fully
+saved fixed-second-jet rank-two model; see the final entries below.
 
 Read protocol, search brief, mission, round-3 report/referee sections M16,
 X3, X7, X10, M18, X12, and the exact assembly and reduction proofs.
@@ -154,3 +156,19 @@ Q localized-family slimgb also timed out at 60s: no Q decision for that
 family. Sole active run started ~06:06: `runs/solve_full2_rank_long.txt`,
 900s solver cap / 960s wrapper / 6GB. It uses the saved 14-variable model
 and `--pairs 256 --label long`. Poll until it ends. All other runs ended.
+
+## Final computation outcome (~06:14)
+
+The long F4 run ENDED at 505.8 seconds with return code -11 (SIGSEGV),
+under the 6GB cap. Last completed matrix: 144355 x 858516 at degree 12;
+10052 pending pairs were reported before the crash. No final basis, unit
+ideal, point, dimension or real conclusion. Do not call this proven memory
+exhaustion: the recorded fact is a solver crash under the cap.
+
+All solver/assembly jobs have ended. Consolidating final result and
+losslessly packaging model chunks. Full stage 10 remains open, including
+this fixed-second-jet slice over F_32003. The successful result is the
+explicit Q third-jet exclusion, plus exact models/tools and modular
+restricted-family exclusions. Further generic parameter elimination or
+another structural identity is needed; current F4 expansions hit a
+computational impasse.
