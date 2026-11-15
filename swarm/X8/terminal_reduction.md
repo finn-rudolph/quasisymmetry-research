@@ -98,6 +98,12 @@ equations are affine linear in x_N and equivariant under the symmetry
 involution. Average any completion with its transformed completion. This
 preserves all terminal equations and leaves the lower data unchanged.
 
+For QS first-order B1(theta) not identically zero, nonvanishing curvature
+already follows from the lower equations. E1_0 gives t.x1=0, hence E3_1
+reduces to t_phi.x1=G0^2 B1(theta). If w vanished at any phi, the left side
+would vanish there for every theta, contradicting the nonzero, phi-independent
+B1. This corollary applies to the non-isodynamic controls used here.
+
 ## Numerical use
 
 `TerminalTower` in `vacuum_tower.py` imposes the lower equations and C_N,

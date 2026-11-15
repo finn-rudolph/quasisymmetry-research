@@ -18,6 +18,8 @@ if os.path.exists('swarm/X8/runs/term_N4_a014.pkl'):
     selected.append(('amplitude','swarm/X8/runs/term_N4_a014.pkl'))
 if os.path.exists('swarm/X8/runs/term_N4_a025_nf17.pkl'):
     selected.append(('amplitude','swarm/X8/runs/term_N4_a025_nf17.pkl'))
+if os.path.exists('swarm/X8/runs/scan4_upper_last.pkl'):
+    selected.append(('amplitude','swarm/X8/runs/scan4_upper_last.pkl'))
 for fn in sorted(glob.glob('swarm/X8/runs/term_N4_profile_nf*.pkl')):
     selected.append(('free-amplitude',fn))
 rows=[]

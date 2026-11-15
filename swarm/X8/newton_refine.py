@@ -46,7 +46,7 @@ def hessian(y):
 def checkpoint(y):
     global counter
     counter+=1;m=model(y);q=pr.unpack(jnp.array(m['z']))
-    meta=dict(args=dict(a,solver='trust-exact'),nfev=counter,status=0,
+    meta=dict(args=dict(a,solver='trust-exact'),iteration=counter-1,status=0,
         optimality=float(np.max(np.abs(m['g']))),elapsed=time.monotonic()-t0,
         **metrics(pr,q))
     save(args.out,q,meta);print('CHECKPOINT',json.dumps(meta),flush=True)
