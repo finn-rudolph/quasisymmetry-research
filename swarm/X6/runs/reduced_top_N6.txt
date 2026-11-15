@@ -1,0 +1,5 @@
+N 6 shape (26, 21) seconds 6.98
+generic rank(sample Q) 16 nullity 5
+crit rank(sample Q) 10 nullity 11
+sigma rank(sample Q) 14 nullity 7
+nonzero lower z powers [0, 1, 2]

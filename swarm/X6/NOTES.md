@@ -13,3 +13,8 @@ Round 1 plan:
 Read-only sources: swarm/M11/theorem.md, zgp0.py, pwave3.py; swarm/M6/theorem.md; swarm/M8/result.md; swarm/ORCH/referee_round3.md (M6, M8, M11); swarm/X2/theorem.md.
 
 Next: reduce the top block using L0 and K and reproduce M11's exact critical/shear samples before symbolic specialization.
+
+Round 1 progress:
+- Derived a 26 x 21 polynomial top-block matrix at N=6 (reduced_top.py). Frozen-operator pseudo-lift verified symbolically for all 18 normalized direction 2-jet coefficients. Exact rational sample nullities: 5 generic, 11 curvature-zero, 7 shear-zero, matching M11.
+- A graph representation is promising: after saturating the six z-free lower rows, the remaining image is a 10-dimensional graph from (first compatibility, z^1 compatibility) to z^2 compatibility. At a rational background with only curvature (a,b) symbolic, the graph entries simplify to polynomials in (a,b), with denominators dividing transverse-shear norm squared. This would extend the image across curvature zero; full symbolic identity not yet established.
+- Full/reduced matrix calibration at two primes planned/running (check_reduced.py). No long job beyond 900 s started.
