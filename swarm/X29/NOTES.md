@@ -41,3 +41,11 @@ Notable exact-modular result: g1=(2,1,1,1,2), W!=0, L11 yields [1]
 over F32003 (33 residual equations/8variables; build62.7s, msolve89.3s).
 Second-prime check underway. Evidence CLAIM, not characteristic-zero.
 Files runs/g1_p32003_L11.json and matching msolve answer/status.
+
+Update: g1 also [1] over F32009 (msolve87.6s). h0_1 now building.
+Written proof degenerate_analysis.md: complete real s0 second-jet
+projection, affine Killing CK continuations, four explicit exact germs;
+a0 W=4k^2(h-r). Root reviewed proof; independent audit in progress.
+theorem.md indexes this and the exact rational parameter-chart audits.
+parametric_model.py and parametric_check.py: all196 original stage6
+rows vanish identically over Q for free s, free(h,s), and free a.

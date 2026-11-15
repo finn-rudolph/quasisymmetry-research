@@ -1,0 +1,515 @@
+{
+  "prime": 32003,
+  "pars": [
+    "1",
+    "0",
+    "1",
+    "1",
+    "1"
+  ],
+  "free2": false,
+  "chart_substitution": {
+    "k3v0": "12001*rankW + 16001"
+  },
+  "invert": [],
+  "fixed3": {},
+  "kernel_coordinates": {
+    "3": [
+      {
+        "name": "k3v0",
+        "column": 26,
+        "descriptor": [
+          "chi",
+          3,
+          15
+        ],
+        "monomial": [
+          0,
+          2,
+          1
+        ]
+      },
+      {
+        "name": "k3v1",
+        "column": 33,
+        "descriptor": [
+          "u",
+          3,
+          1,
+          4
+        ],
+        "monomial": [
+          2,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "k3v2",
+        "column": 36,
+        "descriptor": [
+          "u",
+          3,
+          1,
+          7
+        ],
+        "monomial": [
+          0,
+          2,
+          0
+        ]
+      },
+      {
+        "name": "k3v3",
+        "column": 42,
+        "descriptor": [
+          "u",
+          3,
+          2,
+          7
+        ],
+        "monomial": [
+          0,
+          2,
+          0
+        ]
+      }
+    ],
+    "4": [
+      {
+        "name": "k4v0",
+        "column": 51,
+        "descriptor": [
+          "chi",
+          4,
+          22
+        ],
+        "monomial": [
+          1,
+          2,
+          1
+        ]
+      },
+      {
+        "name": "k4v1",
+        "column": 60,
+        "descriptor": [
+          "u",
+          4,
+          0,
+          16
+        ],
+        "monomial": [
+          0,
+          3,
+          0
+        ]
+      },
+      {
+        "name": "k4v2",
+        "column": 64,
+        "descriptor": [
+          "u",
+          4,
+          1,
+          10
+        ],
+        "monomial": [
+          3,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "k4v3",
+        "column": 67,
+        "descriptor": [
+          "u",
+          4,
+          1,
+          13
+        ],
+        "monomial": [
+          1,
+          2,
+          0
+        ]
+      },
+      {
+        "name": "k4v4",
+        "column": 77,
+        "descriptor": [
+          "u",
+          4,
+          2,
+          13
+        ],
+        "monomial": [
+          1,
+          2,
+          0
+        ]
+      }
+    ],
+    "5": [
+      {
+        "name": "k5v0",
+        "column": 94,
+        "descriptor": [
+          "chi",
+          5,
+          35
+        ],
+        "monomial": [
+          0,
+          4,
+          1
+        ]
+      },
+      {
+        "name": "k5v1",
+        "column": 110,
+        "descriptor": [
+          "u",
+          5,
+          1,
+          20
+        ],
+        "monomial": [
+          4,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "k5v2",
+        "column": 113,
+        "descriptor": [
+          "u",
+          5,
+          1,
+          23
+        ],
+        "monomial": [
+          2,
+          2,
+          0
+        ]
+      },
+      {
+        "name": "k5v3",
+        "column": 120,
+        "descriptor": [
+          "u",
+          5,
+          1,
+          30
+        ],
+        "monomial": [
+          0,
+          4,
+          0
+        ]
+      },
+      {
+        "name": "k5v4",
+        "column": 135,
+        "descriptor": [
+          "u",
+          5,
+          2,
+          30
+        ],
+        "monomial": [
+          0,
+          4,
+          0
+        ]
+      }
+    ],
+    "6": [
+      {
+        "name": "k6v0",
+        "column": 150,
+        "descriptor": [
+          "chi",
+          6,
+          46
+        ],
+        "monomial": [
+          1,
+          4,
+          1
+        ]
+      },
+      {
+        "name": "k6v1",
+        "column": 168,
+        "descriptor": [
+          "u",
+          6,
+          0,
+          50
+        ],
+        "monomial": [
+          0,
+          5,
+          0
+        ]
+      },
+      {
+        "name": "k6v2",
+        "column": 174,
+        "descriptor": [
+          "u",
+          6,
+          1,
+          35
+        ],
+        "monomial": [
+          5,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "k6v3",
+        "column": 177,
+        "descriptor": [
+          "u",
+          6,
+          1,
+          38
+        ],
+        "monomial": [
+          3,
+          2,
+          0
+        ]
+      },
+      {
+        "name": "k6v4",
+        "column": 184,
+        "descriptor": [
+          "u",
+          6,
+          1,
+          45
+        ],
+        "monomial": [
+          1,
+          4,
+          0
+        ]
+      },
+      {
+        "name": "k6v5",
+        "column": 205,
+        "descriptor": [
+          "u",
+          6,
+          2,
+          45
+        ],
+        "monomial": [
+          1,
+          4,
+          0
+        ]
+      }
+    ],
+    "7": [
+      {
+        "name": "k7v0",
+        "column": 230,
+        "descriptor": [
+          "chi",
+          7,
+          63
+        ],
+        "monomial": [
+          0,
+          6,
+          1
+        ]
+      },
+      {
+        "name": "k7v1",
+        "column": 259,
+        "descriptor": [
+          "u",
+          7,
+          1,
+          56
+        ],
+        "monomial": [
+          6,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "k7v2",
+        "column": 262,
+        "descriptor": [
+          "u",
+          7,
+          1,
+          59
+        ],
+        "monomial": [
+          4,
+          2,
+          0
+        ]
+      },
+      {
+        "name": "k7v3",
+        "column": 269,
+        "descriptor": [
+          "u",
+          7,
+          1,
+          66
+        ],
+        "monomial": [
+          2,
+          4,
+          0
+        ]
+      },
+      {
+        "name": "k7v4",
+        "column": 280,
+        "descriptor": [
+          "u",
+          7,
+          1,
+          77
+        ],
+        "monomial": [
+          0,
+          6,
+          0
+        ]
+      },
+      {
+        "name": "k7v5",
+        "column": 308,
+        "descriptor": [
+          "u",
+          7,
+          2,
+          77
+        ],
+        "monomial": [
+          0,
+          6,
+          0
+        ]
+      }
+    ]
+  },
+  "stage": 7,
+  "stats": [
+    {
+      "level": 3,
+      "compatibility_only": false,
+      "equations": 0,
+      "active": 0,
+      "substitutions": 0,
+      "max_degree": 0,
+      "terms": 0,
+      "Xterms": 24,
+      "seconds": 0.0029764175415039062
+    },
+    {
+      "level": 4,
+      "compatibility_only": false,
+      "equations": 0,
+      "active": 0,
+      "substitutions": 0,
+      "max_degree": 0,
+      "terms": 0,
+      "Xterms": 72,
+      "seconds": 0.0037920475006103516
+    },
+    {
+      "level": 5,
+      "compatibility_only": false,
+      "equations": 0,
+      "active": 0,
+      "substitutions": 2,
+      "max_degree": 0,
+      "terms": 0,
+      "Xterms": 295,
+      "seconds": 0.017556428909301758
+    },
+    {
+      "level": 6,
+      "compatibility_only": false,
+      "equations": 0,
+      "active": 0,
+      "substitutions": 2,
+      "max_degree": 0,
+      "terms": 0,
+      "Xterms": 1161,
+      "seconds": 0.03300666809082031
+    },
+    {
+      "level": 7,
+      "compatibility_only": false,
+      "equations": 2,
+      "active": 8,
+      "substitutions": 4,
+      "max_degree": 4,
+      "terms": 109,
+      "Xterms": 6257,
+      "seconds": 0.1919083595275879
+    }
+  ],
+  "variables": [
+    "k3v1",
+    "k3v2",
+    "k3v3",
+    "k4v1",
+    "k4v2",
+    "k4v4",
+    "k5v4",
+    "rankW",
+    "iv_rankW"
+  ],
+  "equations": [
+    "k3v1^2*k3v2*rankW + 21336*k3v1*k3v2^2*rankW + 21335*k3v2^3*rankW + 32002*k3v1^2*k3v3*rankW + 10683*k3v1*k3v2*k3v3*rankW + 10668*k3v2^2*k3v3*rankW + 2354*k3v1*k3v3^2*rankW + 23748*k3v2*k3v3^2*rankW + 7062*k3v3^3*rankW + k3v2^2*rankW^2 + 32001*k3v2*k3v3*rankW^2 + 22524*k3v3^2*rankW^2 + 17779*k3v2*rankW^3 + 14224*k3v3*rankW^3 + 24*k3v1*k3v2*k3v3 + 31995*k3v2^2*k3v3 + 31979*k3v1*k3v3^2 + 21482*k3v2*k3v3^2 + 10401*k3v3^3 + 10668*k3v1^2*rankW + 14222*k3v1*k3v2*rankW + 26085*k3v2^2*rankW + 21330*k3v1*k3v3*rankW + 3519*k3v2*k3v3*rankW + 11918*k3v3^2*rankW + 28448*k3v1*k4v1*rankW + 28446*k3v2*k4v1*rankW + 21348*k3v3*k4v1*rankW + 32001*k3v2*k4v2*rankW + 2*k3v3*k4v2*rankW + 23708*k3v1*k4v4*rankW + 23700*k3v2*k4v4*rankW + 1217*k3v3*k4v4*rankW + 9482*k3v1*rankW^2 + 17186*k3v2*rankW^2 + 1780*k3v3*rankW^2 + 21336*k4v1*rankW^2 + 26076*k4v4*rankW^2 + 14816*rankW^3 + 24941*k3v2^2 + 8*k3v1*k3v3 + 24797*k3v2*k3v3 + 17903*k3v3^2 + 31939*k3v3*k4v1 + 14236*k3v2*k4v4 + 24957*k3v3*k4v4 + 2370*k3v1*rankW + 10664*k3v2*rankW + 14257*k3v3*rankW + 14246*k4v1*rankW + 10667*k4v2*rankW + 5909*k4v4*rankW + 21314*k5v4*rankW + 18367*rankW^2 + 28472*k3v2 + 3619*k3v3 + 10721*k4v1 + 24861*k4v4 + 10625*k5v4 + 27236*rankW + 3531",
+    "14220*k3v1*k3v3^2*rankW + 14220*k3v2*k3v3^2*rankW + 10625*k3v3^3*rankW + k3v1*k3v2*rankW^2 + k3v2^2*rankW^2 + 32002*k3v1*k3v3*rankW^2 + 11*k3v2*k3v3*rankW^2 + 28428*k3v3^2*rankW^2 + 10669*k3v2*rankW^3 + 21334*k3v3*rankW^3 + 256*k3v3^3 + 10673*k3v1*k3v2*rankW + 7110*k3v2^2*rankW + 31995*k3v1*k3v3*rankW + 21266*k3v2*k3v3*rankW + 7134*k3v3^2*rankW + 10665*k3v1*k4v1*rankW + 10665*k3v2*k4v1*rankW + 31971*k3v3*k4v1*rankW + 24893*k3v1*k4v4*rankW + 24893*k3v2*k4v4*rankW + 28472*k3v3*k4v4*rankW + 14225*k3v1*rankW^2 + 17783*k3v2*rankW^2 + 32000*k3v3*rankW^2 + 32001*k4v1*rankW^2 + 17781*k4v4*rankW^2 + 19558*rankW^3 + 10753*k3v2^2 + 10433*k3v2*k3v3 + 320*k3v3^2 + 192*k3v3*k4v1 + 21250*k3v2*k4v4 + 10625*k3v3*k4v4 + 14228*k3v1*rankW + 21330*k3v2*rankW + 10617*k3v3*rankW + 21362*k4v1*rankW + 14228*k4v4*rankW + 64*k5v4*rankW + 3556*rankW^2 + 32*k3v2 + 31907*k3v3 + 64*k4v1 + 10625*k4v4 + 128*k5v4 + 24885*rankW + 10657",
+    "rankW*iv_rankW + 32002"
+  ],
+  "ranktwo": "rankW",
+  "invariant_chart": {
+    "involution": "(x,y,z)->(x,-y,-z); chi odd; u anti-invariant",
+    "B0": [
+      0,
+      0,
+      1
+    ],
+    "u0": [
+      0,
+      "1",
+      1
+    ],
+    "freea": false,
+    "free2": false,
+    "unit_k": false,
+    "zero_h": false,
+    "strain_coordinates": false,
+    "generic_localization": false,
+    "low_parameter_names": [],
+    "low_parameter_note": "pars entries corresponding to free variables are placeholders, not fixed values",
+    "localized_units": [
+      "rankW"
+    ],
+    "inverse_relations": [
+      "rankW*iv_rankW=1"
+    ]
+  }
+}

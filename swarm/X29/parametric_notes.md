@@ -86,3 +86,13 @@ A wrapper-run AST syntax check passed and is saved in
 had run no symbolic model or solver process; the root agent owns the single
 heavy-job slot. A stage-six exact residual audit and actual stage-eleven
 runs are therefore still required before claiming a computational result.
+
+Update: the root authorized a lightweight exact stage-six check.
+`parametric_check.py` passed over Q for the nonzero-s line, the nonzero-h/s
+plane, and the symbolic nonzero-a line. Each case independently reassembled
+all 196 original (unfiltered) scalar rows and obtained exact zero after
+reducing only the declared inverse pairs. All selected low parameters
+remained protected. Records: `runs/parametric_check_s_p0.json`,
+`runs/parametric_check_hs_p0.json`, and `runs/parametric_check_a_p0.json`.
+All these checks ended; they are validation of the stage-six algebra, not a
+stage-eleven existence or exclusion result.

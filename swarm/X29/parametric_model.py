@@ -15,7 +15,7 @@ import numpy as np
 import sympy as sp
 from flint import fmpq_mpoly_ctx, nmod_mpoly_ctx
 
-sys.path.insert(0, 'swarm/X27')
+sys.path.insert(0, 'swarm/X29')
 from inv_model import InvariantModel
 from inv_all_a import AllAModel
 from model import laurent_reduce, span_reduce

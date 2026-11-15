@@ -1,0 +1,149 @@
+{
+  "case": "s",
+  "prime": 0,
+  "stage": 6,
+  "raw_row_count": 196,
+  "all_original_rows_zero": true,
+  "remaining_equations": 0,
+  "selected_parameters": [
+    "s"
+  ],
+  "fixed_parameters": {
+    "a": "1",
+    "h": "1",
+    "k": "1",
+    "omega": "0"
+  },
+  "inverse_relations": [
+    "s*iv_s=1",
+    "rankW*iv_rankW=1"
+  ],
+  "low_parameters_never_substituted": true,
+  "symbol_denominators": {
+    "3": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "4": [
+      "1",
+      "12",
+      "2",
+      "3",
+      "4",
+      "6"
+    ],
+    "5": [
+      "1",
+      "12",
+      "2",
+      "24",
+      "3",
+      "4",
+      "5",
+      "6",
+      "8"
+    ],
+    "6": [
+      "1",
+      "10",
+      "12",
+      "120",
+      "2",
+      "20",
+      "24",
+      "3",
+      "30",
+      "4",
+      "40",
+      "5",
+      "6",
+      "60",
+      "8"
+    ]
+  },
+  "pivot_records": [
+    {
+      "level": 3,
+      "variable": "k3v0",
+      "coefficient": "-8",
+      "inverse": "-1/8",
+      "rhs_terms": 2
+    },
+    {
+      "level": 5,
+      "variable": "k4v0",
+      "coefficient": "8*s",
+      "inverse": "1/8*iv_s",
+      "rhs_terms": 10
+    },
+    {
+      "level": 5,
+      "variable": "k4v4",
+      "coefficient": "-8",
+      "inverse": "-1/8",
+      "rhs_terms": 15
+    },
+    {
+      "level": 6,
+      "variable": "k5v0",
+      "coefficient": "-64*s",
+      "inverse": "-1/64*iv_s",
+      "rhs_terms": 47
+    },
+    {
+      "level": 6,
+      "variable": "k5v4",
+      "coefficient": "32",
+      "inverse": "1/32",
+      "rhs_terms": 57
+    }
+  ],
+  "statistics": [
+    {
+      "level": 3,
+      "compatibility_only": false,
+      "equations": 0,
+      "active": 0,
+      "substitutions": 0,
+      "max_degree": 0,
+      "terms": 0,
+      "Xterms": 31,
+      "seconds": 0.001756906509399414
+    },
+    {
+      "level": 4,
+      "compatibility_only": false,
+      "equations": 0,
+      "active": 0,
+      "substitutions": 0,
+      "max_degree": 0,
+      "terms": 0,
+      "Xterms": 101,
+      "seconds": 0.003953218460083008
+    },
+    {
+      "level": 5,
+      "compatibility_only": false,
+      "equations": 0,
+      "active": 0,
+      "substitutions": 2,
+      "max_degree": 0,
+      "terms": 0,
+      "Xterms": 622,
+      "seconds": 0.0283966064453125
+    },
+    {
+      "level": 6,
+      "compatibility_only": false,
+      "equations": 0,
+      "active": 0,
+      "substitutions": 2,
+      "max_degree": 0,
+      "terms": 0,
+      "Xterms": 3098,
+      "seconds": 0.11339211463928223
+    }
+  ]
+}
