@@ -52,3 +52,13 @@ This is a BASE POINT, not FOUND. Symbolic checker: check_explicit.py.
   Logs and compressed kernels in runs/. The M10 run finished normally (~49 s).
 - Next: M12 and second prime, then determine whether any surviving mode extends to second order.
   Update before long run: preparing M12, 3600 s cap, default 3 GB; output runs/tangent_M12_p67108859.txt.
+
+## Round 4
+- M12 completed (~185 s): low full tangent11, B tangent10, breaking1, same as M10.
+  F1 low tangent21 versus26 at M10. A single symmetry-breaking MHS direction survives.
+- `chart_seed.md` (proved) gives an explicit all-orders inverse (p,B^2,|grad p|^2) chart.
+  At the base its forward Jacobian is -975/256, u(|grad p|^2)=325/128, so it is REGULAR.
+  `check_chart.py` substitutes into all L5 chart equations symbolically: all identically zero.
+  This is a chart coincidence locus with non-Killing u but z-independent B; not a toroidal result.
+- Both M12 and the chart checker finished. Next long run: M12 at p33554393, same caps/output discipline.
+- Then second-order solve for the surviving mode, taking account of the high-degree kernel ambiguity.

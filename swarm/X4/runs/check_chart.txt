@@ -1,0 +1,8 @@
+R1 identically zero
+R2 identically zero
+R3pq identically zero
+R3pe identically zero
+R3qe identically zero
+mu identically zero
+forward chart determinant at base = -975/256
+u(E) at base = 325/128
