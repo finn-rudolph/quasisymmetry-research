@@ -43,6 +43,24 @@ axisymmetric harmonic profiles or non-invariant modes at general k.
 
 ## 2. Blow-up theorem and genuine nonlinear exclusion in normal cones
 
+**Theorem 2a (complete nonlinear rigidity at the new resonance).** At either
+real k with k²=1/11, centered at (3/5,0,4/5), there is a stage11 ambient
+neighborhood in which Z11=N11. Every actual smooth or formal witness
+solution germ with jet in that neighborhood is Euclidean-symmetric.
+Moreover its complete V(B), including non-invariant modes, is six Killing
+fields plus the one mode of Theorem1.
+
+Full proof: `resonance_rigidity.md`; independent audit:
+`resonance_rigidity_audit.md`. The persistent singular family has dimension27;
+rankJ11=953 and mixed/pure augmented ranks973/974 are exact over Q(sqrt11).
+Nonzero minors at primes65521,100003 give lower bounds, and the explicit
+family gives the matching characteristic-zero upper bounds. The divided
+equation IFT has dimension48-21=27 and excludes all contact orders.
+`profiles_resonance_audit.py` independently reassembles every Jacobian and
+mode-Hessian column using X12's factorial formulas and reproduces all four
+saved p65521 determinants. This conclusion is local near the stated new
+resonance; it does not resolve the original k²=1 seed.
+
 **Theorem 3 (written analytic geometry).** Under the precise incidence
 hypotheses of `blowup_geometry.md`, Theorem B1, an analytic zero manifold
 N of codimension q in the selected-row zero manifold has no additional
@@ -81,9 +99,12 @@ this a nonlinear conclusion, not merely a tangent dimension count.
 
 The same argument at L12 uses D12 dimension28, dimN12=50 and mixed rank22
 in those seven directions. Stage10 mixed rank16 is insufficient for the
-same construction. The logarithmic direction [0:0:1] and the
-zero-base-strain direction [2/3:40/9:1] have lower ranks and are not
-covered by these assertions.
+same construction. The logarithmic direction [0:0:1], the
+zero-base-strain direction [2/3:40/9:1], and the elementary Legendre
+direction [23/120:1:0] have lower stage11 ranks and are not covered by
+these assertions. The last has exact mixed rank19, checked separately
+in `runs/pencil_point_check.txt`; the list of deficient directions is
+not asserted exhaustive.
 
 ## 3. Exact triple-kernel stratum
 
@@ -113,8 +134,9 @@ does not close the local-germ question posed in the mission.
 
 ## 5. Open step
 
-No full neighborhood Z_L=N_L, no unrestricted nonsymmetric branch, and no
-global compact toroidal solution is asserted here. The remaining normal
+At the original k²=1 seed no full neighborhood Z_L=N_L, no unrestricted
+nonsymmetric branch, and no global compact toroidal solution is asserted.
+The remaining normal
 directions and their higher-order interaction with symmetric drift require
 additional arguments. Exact computation identifies the extra tangential
 direction in the pure-log case as helical pitch; investigation continues.

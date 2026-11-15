@@ -1,0 +1,31 @@
+{
+  "L": 11,
+  "prime": 65521,
+  "k_mod_p": 47920,
+  "independent_bilinear_terms": 150923,
+  "independent_linear_terms": 660,
+  "all_jacobian_columns_agree": true,
+  "all_mode_hessian_columns_agree": true,
+  "seed_residual_zero": true,
+  "mode_residual_zero": true,
+  "pure_quadratic_forcing_agrees": true,
+  "saved_matrix_hashes_and_minors_reproduced": {
+    "jacobian": {
+      "rank_lower_bound": 953,
+      "determinant_mod_p": 16766
+    },
+    "pure": {
+      "rank_lower_bound": 954,
+      "determinant_mod_p": 7548
+    },
+    "mixed": {
+      "rank_lower_bound": 973,
+      "determinant_mod_p": 64521
+    },
+    "mixed_plus_pure": {
+      "rank_lower_bound": 974,
+      "determinant_mod_p": 19766
+    }
+  },
+  "seconds": 3.873
+}

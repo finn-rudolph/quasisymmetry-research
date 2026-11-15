@@ -234,7 +234,16 @@
     "curvature": {
       "augmented_total_rank": 980,
       "rank_without_curvature": 980,
-      "outside_all_mixed_and_quadratic": false
+      "outside_all_mixed_and_quadratic": false,
+      "quadratic_quotient_coordinates": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "outside_all_mixed": false
     }
   },
   "mixed_blocks": [
@@ -4742,5 +4751,5 @@
       "1"
     ]
   ],
-  "seconds": 43.55207848548889
+  "seconds": 48.50828504562378
 }

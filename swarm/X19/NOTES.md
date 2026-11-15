@@ -126,3 +126,30 @@ determinant is (a-2c/3)^2+(9/100)(b-40c/9)^2, so its only real projective
 zero is the known zero-base-strain point. The other21x18 block is under
 bounded exact elimination; early four-minor controls were insufficient.
 Only that agent's bounded pencil computation is currently active.
+
+## Round 4: complete rigidity at the NEW rotational resonance
+
+**LEMMA, proved and independently audited:** at k²=1/11 and the rational
+Taylor base, Z11=N11 locally, including all higher-contact branches and
+actual/formal germs. Full V(B) has dimension7: six Killing+one extra mode.
+`resonance_rigidity.md`, `resonance_rigidity_audit.md` contain complete
+proofs. D11 dimension27; exact field ranks J953, mixed973, pureaug974.
+Nonzero minors at p65521,p100003 plus geometric upper bounds prove the
+characteristic-zero ranks over Q(sqrt11). Independent factorial assembly
+audits all Jacobian/Hessian columns and four p65521 minors; all pass.
+Scripts/data `profiles_resonance_ranks*`, `profiles_resonance_audit*`.
+Both computations ended normally.
+
+At original k1, unrestricted finite-jet pure-log/pitch curvature has zero
+coordinates modulo all mixed Hessians at BOTH L11 and L12. This test gives
+no higher-order obstruction, no branch, and no all-order screw family.
+
+Pencil analysis found an additional real deficient direction, elementary
+P2=[23/120:1:0], exact rank19 at L11. A full rational/minor/Hilbert certificate
+now reduces all real rank deficiency to log, P2 and zero-base-strain points;
+final certificate audit is in progress. Q Singular attempt was stopped
+without output; the successful alternative uses exact Q reduction and a
+homogeneous Hilbert-degree upper bound certified modp (not naive modular
+zero-set extrapolation). Seven-cone theorem remains valid and is being
+strengthened by this certificate. Root will make one final bounded P2
+profile-curvature test before the final handoff.

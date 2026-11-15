@@ -105,6 +105,147 @@
       "required_incidence_dimension": 32
     }
   ],
+  "pure_profile_log_kernel_dim": 3,
+  "extra_profile_candidates": [],
+  "pitch_tangent": {
+    "solvable": true,
+    "potential_low": [
+      {
+        "monomial": [
+          0,
+          1,
+          0
+        ],
+        "value": "-5/3"
+      },
+      {
+        "monomial": [
+          1,
+          1,
+          0
+        ],
+        "value": "34/9"
+      },
+      {
+        "monomial": [
+          0,
+          1,
+          1
+        ],
+        "value": "4/3"
+      },
+      {
+        "monomial": [
+          2,
+          1,
+          0
+        ],
+        "value": "-859/135"
+      },
+      {
+        "monomial": [
+          1,
+          1,
+          1
+        ],
+        "value": "-208/45"
+      },
+      {
+        "monomial": [
+          0,
+          3,
+          0
+        ],
+        "value": "385/162"
+      },
+      {
+        "monomial": [
+          3,
+          1,
+          0
+        ],
+        "value": "4052/405"
+      },
+      {
+        "monomial": [
+          2,
+          1,
+          1
+        ],
+        "value": "1256/135"
+      },
+      {
+        "monomial": [
+          1,
+          3,
+          0
+        ],
+        "value": "-934/81"
+      },
+      {
+        "monomial": [
+          0,
+          3,
+          1
+        ],
+        "value": "-262/81"
+      },
+      {
+        "monomial": [
+          4,
+          1,
+          0
+        ],
+        "value": "-97169/6075"
+      },
+      {
+        "monomial": [
+          3,
+          1,
+          1
+        ],
+        "value": "-29456/2025"
+      },
+      {
+        "monomial": [
+          2,
+          3,
+          0
+        ],
+        "value": "8803/243"
+      },
+      {
+        "monomial": [
+          1,
+          3,
+          1
+        ],
+        "value": "1436/81"
+      },
+      {
+        "monomial": [
+          0,
+          5,
+          0
+        ],
+        "value": "-7715/1944"
+      }
+    ],
+    "curvature": {
+      "augmented_total_rank": 1244,
+      "rank_without_curvature": 1244,
+      "outside_all_mixed_and_quadratic": false,
+      "quadratic_quotient_coordinates": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "outside_all_mixed": false
+    }
+  },
   "mixed_blocks": [
     [
       [
@@ -6183,5 +6324,5 @@
       "1"
     ]
   ],
-  "seconds": 43.16759252548218
+  "seconds": 87.65827655792236
 }
