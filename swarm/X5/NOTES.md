@@ -1,6 +1,7 @@
 # X5 notes
 
-STATUS: active; raw-objective b1 continuation in progress; scale-normalised objective audit queued.
+STATUS: active; pivotal X4 exact chart seed received. Stopping b1 after current iteration, then
+independently constructing its stage-11/12 sfix jets. Scale audit remains queued.
 
 Scope: class-(b) QS-MHS in M2's s-gauge chart, stage 10 imposed and stage-11 residual minimised; e_s(0)=1,
 C0 and |u0| free unless stated. Only this directory is writable; Python runs via `swarm/sw run X5`.
@@ -50,3 +51,18 @@ of degeneration to zero. Stop the raw segment around step 10; run `check_scaling
 row scaling against explicit field/coordinate rescaling, then use `continue.py --normalize`.
 The state-dependent residual weights are differentiated by AD (not frozen). Formula remains
 valid because the weights depend only on the low variables.
+
+R4 incoming (19:34): X4 `chart_seed.md` and `force_balance.md` provide a proved all-orders
+regular chart seed: B=A e_phi+A alpha r(phi+k log r+ell)e_z, u=-curl B, C=A² alpha k,
+D=0. B is translation-invariant but p_z=A² alpha!=0; thus the earlier local inference
+"regular (p,b,e) chart implies B has no Killing symmetry" is false when pressure shifts
+under a translation. The exact seed can settle stage-11 consistency while NOT satisfying
+the main toroidal/no-B-symmetry goal. Need independently reproduce in the precise sfix
+layout, e_s=1, b0=1, assess rank drops and verify stage 12 at high precision.
+
+Construction planned: A=4/5, v0=-3/4, k=1, h=(104/125)^(1/4), r0=h, alpha=1/h gives
+b0=1 and e_s=1. v(b)=-sqrt(b/A²-1); r=r_base(p,b)-A alpha s; phi=v/(alpha r)-v0/(alpha r0)
+-log(r/r0); z=[p/A²+log(r/r0)+(v²-v0²)/2]/alpha. Choose r_base by the fixed plane
+u0 dot (X-X0)=0 at s=0, then rotate u0 to z and X_b into yz. This gives residual gauge
+X_z(p,b,0)=0 directly. Taylor operations will be independent NumPy/mpmath series.
+`runs/b1.stop` requests graceful stop; do not start another heavy job until it has exited.
