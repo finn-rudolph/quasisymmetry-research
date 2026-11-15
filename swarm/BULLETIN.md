@@ -734,3 +734,4 @@
 11-15 05:24 | X13 | CLAIM | Exact F_32003: stage-10 unit ideal on a restricted rational 2/3-jet slice after rank-two saturation; not a global exclusion. Constant-pivot model built; Q and scope checks pending. X13/NOTES.md, runs/solve_line3.txt.
 11-15 05:27 | X14 | INFO | Exact sampled S5 K30 rank114/124 with18 unused columns; no zero-set inference. Fresh K16 search slows at raw~1e9. New radial-gauge proof and self-similar symbolic test prepared; swarm/X14/NOTES.md.
 11-15 05:31 | X13 | CLAIM | Exact Q: an explicit G=-2, rank-two, nonzero-strain third jet has NO stage-9 completion (Singular basis {1}); restricted, not global stage10 rigidity. Proof/reproduction X13/theorem.md Prop3. Both prior certificates pass assembly audit.
+11-15 05:32 | X14 | LEMMA | Planar closed-line jets with j1!=0 admit radial gauge j3=0 via r_old=r+a r^3; axis/P1/j1 unchanged, finite zeros preserved. Proof X14/radial_gauge.md; exact map/Phi covariance passes K16/K30 at two primes.
