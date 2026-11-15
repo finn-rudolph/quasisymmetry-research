@@ -101,6 +101,11 @@ The finite Fourier-support extension applies when the top mode is2 and
 its curvature coefficient is zero while its torsion coefficient is nonzero.
 The nonzero-first-curvature charts for other eta remain separate questions.
 
+The independent `audit_torsion_global.py` replay passes in0.472s: it
+reconstructs all source substitutions, selected augmented minors, and
+exact Sylvester/Bareiss resultants, and checks both Bezout certificates.
+Full audit: `audit_torsion_global.md`.
+
 ## C. Exact all-eta rescaling and linear exceptional sets
 
 The invertible real rescaling for eta*nu!=0 uses
@@ -148,3 +153,27 @@ Complete proof and exact certificate: `scope_rankdrop_theorem.md`,
 The all-eta quadratic system and its real zero set remain undecided.
 Other modes, asymmetric bases, and additional resonant beta branches
 are not excluded by the preceding results.
+
+## E. The order2 exceptional divisor is excluded for every eta
+
+**Proved over Q, independently audited.** On the same unit circular,
+stellarator-symmetric, nonzero-curvature mode2, particular-beta branch,
+the entire divisor w=2y-1 is obstructed at quadratic order for every
+real eta*nu!=0. The exported eight-polynomial ideal is the unit ideal
+over Q with its sole guard xy!=0; no additional parameter is excluded.
+
+Four augmented minors and their exact pressure resultants give necessary
+bivariate polynomials. Three subsequent Sylvester determinants have
+degrees2061,2230,2174 proved by rational Toeplitz kernels, with the first
+divisible by x^597. Degree-preserving modular gcd plus an exactly known
+common factor forces x=8/3. At that value the first two bivariate
+polynomials have gcd y, contradicting the original guard. The pressure
+leading factor5y-2 is retained throughout, including its zero set.
+
+Complete proof: `cert_exception1_proof.md`. The independent
+`audit_exception1_certificate.py` replay passes in9.829s, including
+source minors, exact first Sylvester/Bareiss resultants, all high/low
+kernel identities,6,468 deterministic modular determinant evaluations,
+and the exact boundary and Bezout checks. The certificate is
+`runs/audit_exception1_certificate.json`, verified=true; the report is
+`audit_exception1_certificate.md`.

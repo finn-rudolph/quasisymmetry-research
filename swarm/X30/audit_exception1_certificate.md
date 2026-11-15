@@ -1,12 +1,13 @@
 # Independent audit of the all-eta lower divisor D1=0
 
-Status: verifier prepared; complete replay pending. No PASS is asserted until
-`runs/audit_exception1_certificate.json` records `verified: true`. The optional
-`--skip-low` run deliberately saves only a partial audit with `verified: false`.
-That partial replay passed in9.145 seconds, with every source, first-resultant,
-high-degree kernel, modular-grid, gcd and boundary check complete. Its saved
-JSON is `runs/audit_exception1_certificate_partial.json`; only the independent
-large low-valuation kernel check remains before the full certificate passes.
+Status: **PASS, exact arithmetic.** The complete independent replay passed in
+9.829 seconds, exit0. `runs/audit_exception1_certificate.json` records
+`verified: true`; the log ends in `EXACT_EXCEPTION1_CERTIFICATE_PASS`.
+The full1200-by75 rational kernel product and free-coordinate identity passed,
+certifying the x^597 factor, as did every source, first-resultant, high-degree,
+modular-grid, gcd and boundary check. An earlier9.145-second partial replay
+deliberately skipped the low kernel and saved `verified: false`; it is superseded
+by this full successful verification.
 
 The proof to audit is `cert_exception1_proof.md`. It claims the eight-polynomial
 source ideal in `runs/scope_exception1_system.ms` is the unit ideal over Q, with
@@ -90,8 +91,8 @@ times nonzero rational scalars times integer polynomials of degrees34 and39.
 Their degrees survive modulo32003, where their Bezout combination is1. Gauss's
 lemma therefore proves those quotients coprime over Q. The only common y root
 of these two G's is0, which the original guard excludes. This proves emptiness
-over the algebraic closure and hence the rational unit ideal. QED, conditional
-on the recorded exact checks passing.
+over the algebraic closure and hence the rational unit ideal. All recorded
+exact checks passed, so the claim is certified over Q. QED.
 
 ## Reproduction and limits
 

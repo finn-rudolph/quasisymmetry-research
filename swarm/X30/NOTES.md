@@ -8,16 +8,16 @@ No exact nonsymmetric field and no universal field nonexistence theorem.
 
 Write only X30. Python only through `swarm/sw run X30`; parent alone syncs.
 No network/packages/direct git. One heavy process at a time, at most4GB.
-Current slot (21:22 UTC): root session63014 finishing probe_charts.py,
-now raw17-variable p65521 (last probe); each modular cap90s. Other probes:
+Current slot (21:25 UTC): scope full Laurent mode2 generation/compare <=60s;
+root batch session63014 and light98979 ended and closed. Probe outcomes:
 D2 and alternate-high-pivot unit at32003,65521,Q; Z0 and generic-h timed
 out90s at both primes, raw p32003 timed out90s. All are CLAIM/undecided,
-not Q certificates. Output probe_charts.txt. Root also has a bounded10s
-light Z0 modular resultant probe, session98979; poll/close it.
-Next heavy slot: cert_audit full D1 low-kernel check <=60s. Then scope
-Laurent mode2 validation / pivot certificate. Certificate investigates D2.
+not Q certificates. Output probe_charts.txt. Z0 first modular Res_x
+completed8.8s (degree5658, highgap10, lowvaluation1025 vsbound908); remaining
+two resultants need30-45s slot after scope. Certificate investigates D2.
 All-eta torsion audit now stronger PASS0.472s incl exact Sylvester/Bareiss.
-D1 partial independent audit PASS9.1s; low kernel alone pending.
+D1 FULL independent audit PASS9.829s; all1200x75 kernel identities pass,
+all6468 modular determinant values and exact boundary checks pass.
 Do not end with any running process. Do not write result.md until the lane ends.
 
 ## Proved results
@@ -49,6 +49,10 @@ Do not end with any running process. Do not write result.md until the lane ends.
    PASS0.10s:17 source extractions,11+6 substitutions,4 minors,3 exact Q
    resultants, and both degree-preserving Bezout identities. Formal n=2
    particular-beta scope only. All complex xy!=0 coefficient zeros excluded.
+7. `cert_exception1_proof.md`: the entire all-eta D1=0 branch is excluded
+   over Q with sole xy guard. Exact first resultants, degree and valuation
+   kernels, modular gcd and exact x=8/3 boundary exclusion. Independent
+   `audit_exception1_certificate.py` PASS9.829s, verified=true JSON.
 
 ## Exact all-eta model and chart coverage
 
@@ -125,7 +129,7 @@ D1 proof: exact first resultants, high-degree kernels complete; low-valuation
 kernel completed with75 columns at order15, proving valuation597. Full1275
 square RREF timed out60s; incremental <=75x150 matrices completed84s with
 checkpoints. Candidate residual factor3x-8 exactly verified; specialization
-x=8/3 forces y=0, excluded. Written D1 proof and independent audit pending.
+x=8/3 forces y=0, excluded. Written D1 proof and FULL independent audit PASS.
 All msolve inputs
 must be expanded (parentheses are silently misparsed). Use multiple primes,
 but never promote modular/Q-msolve emptiness alone to a Q lemma.

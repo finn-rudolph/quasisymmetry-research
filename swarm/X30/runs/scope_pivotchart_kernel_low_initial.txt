@@ -1,0 +1,5 @@
+CHECKPOINT low (0, 1) order 0 nullity 10 target 73 attained False seconds 0.002753019332885742
+CHECKPOINT low (0, 1) order 1 nullity 17 target 73 attained False seconds 0.010373592376708984
+CHECKPOINT low (0, 1) order 2 nullity 24 target 73 attained False seconds 0.021608829498291016
+CHECKPOINT low (0, 1) order 3 nullity 31 target 73 attained False seconds 0.04433751106262207
+BOUNDED EXACT KERNEL RUN COMPLETE low (0, 1) nullity 31 target 73

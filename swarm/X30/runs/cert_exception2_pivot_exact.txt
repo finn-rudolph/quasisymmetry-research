@@ -1,0 +1,7 @@
+a1 -480*y^6*x^2 + 960*y^5*x^2 - 480*y^4*x^2 F_atpivot (0, 0, 6, 4) 29 B_atpivot (0, 0, 10, 6) 65
+PIVOT_PROJECTION_MOD_DEGREE (0, 0, 0, 47) valuation 20
+GCD_WITH_PROJECTION (0, 0, 0, 41) COMMON_DEGREE (0, 0, 0, 169)
+COMMON_FACTOR_DEGREES [(1, 2, 'x + 10665'), (1, 4, 'x + 7253'), (3, 1, 'x^3 + 9391*x^2 + 24851*x + 14788'), (40, 4, 'omitted')]
+EXACT_PIVOT_PROJECTION (0, 0, 0, 47) 48
+EXACT_FACTOR_DEGREES [((0, 0, 0, 41), 1, 'omitted'), ((0, 0, 0, 1), 6, '10*x + 1')]
+SECONDS 0.00718235969543457

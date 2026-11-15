@@ -1,7 +1,7 @@
 """Diagnose D2 profile-pivot branch; all substitutions have stated units."""
-import json,gzip,pathlib,time,math
+import json,gzip,pathlib,time,math,argparse
 from flint import fmpq_mpoly_ctx,fmpq_mpoly,fmpz_mod_mpoly_ctx,fmpz_mod_mpoly,nmod_poly
-b=pathlib.Path('swarm/X30/runs');d=json.load(gzip.open(b/'cert_exception2_minor_012.json.gz','rt'));C=fmpq_mpoly_ctx.get(['K','p','y','x'],ordering='lex');K,p,y,x=C.gens();F=fmpq_mpoly(d['F'],C);H=fmpq_mpoly(d['H'],C);start=time.time()
+ap=argparse.ArgumentParser();ap.add_argument('--exact',action='store_true');args=ap.parse_args();b=pathlib.Path('swarm/X30/runs');d=json.load(gzip.open(b/'cert_exception2_minor_012.json.gz','rt'));C=fmpq_mpoly_ctx.get(['K','p','y','x'],ordering='lex');K,p,y,x=C.gens();F=fmpq_mpoly(d['F'],C);H=fmpq_mpoly(d['H'],C);start=time.time()
 def coeff(f,iv,k):
  out={}
  for m,c in zip(f.monoms(),f.coeffs()):
@@ -28,5 +28,8 @@ M=fmpz_mod_mpoly_ctx.get(['K','p','y','x'],32003,ordering='lex');fm=fmpz_mod_mpo
 rec=json.load((b/'cert_exception2_mod_resultant_012_245_p32003.json').open());common=fmpz_mod_mpoly(rec['common_gcd'],M);g=common.gcd(r);print('GCD_WITH_PROJECTION',g.degrees(),'COMMON_DEGREE',common.degrees(),flush=True)
 coeffs=[0]*(int(common.degrees()[3])+1)
 for m,c in zip(common.monoms(),common.coeffs()):coeffs[int(m[3])]=int(c)
-factor=nmod_poly(coeffs,32003).factor();print('COMMON_FACTOR_DEGREES',[(f.degree(),e) for f,e in factor[1]],flush=True);out['common_factor_degrees']=[(f.degree(),e) for f,e in factor[1]]
+factor=nmod_poly(coeffs,32003).factor();print('COMMON_FACTOR_DEGREES',[(f.degree(),e,str(f) if f.degree()<=3 else 'omitted') for f,e in factor[1]],flush=True);out['common_factor_degrees']=[(f.degree(),e) for f,e in factor[1]]
+if args.exact:
+ rq=Fa.resultant(Ba,'y');rq,units=clean(rq);print('EXACT_PIVOT_PROJECTION',rq.degrees(),len(rq),flush=True);out['exact_projection']=str(rq);out['exact_projection_removed']=units
+ fac=rq.factor();out['exact_projection_factors']=[(str(f),e) for f,e in fac[1]];print('EXACT_FACTOR_DEGREES',[(f.degrees(),e,str(f) if len(f)<5 else 'omitted') for f,e in fac[1]],flush=True)
 (b/'cert_exception2_pivot.json.gz').write_bytes(gzip.compress(json.dumps(out).encode(),mtime=0));print('SECONDS',time.time()-start,flush=True)

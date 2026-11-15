@@ -1,0 +1,3 @@
+CHECKPOINT degree (0, 2) order 0 nullity 16 target 32 attained False seconds 0.017288684844970703
+CHECKPOINT degree (0, 2) order 1 nullity 32 target 32 attained True seconds 0.30032777786254883
+BOUNDED EXACT KERNEL RUN COMPLETE degree (0, 2) nullity 32 target 32
