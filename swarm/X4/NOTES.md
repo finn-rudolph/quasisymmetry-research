@@ -1,6 +1,7 @@
 # X4 notes
 
-Status: active, round 2. Explicit MHS base found (proved, force_balance.md Lemma E); preparing exact tangent tests.
+Status: active, round 3. Twisted M14 MHS branch classified (proved, force_balance.md E/R).
+At M=10 one symmetry-breaking tangent direction survives (exact mod 67108859, not a theorem).
 Read the protocol, search instructions, mission, all four M14 background documents,
 the M8/M9/M14 referee sections, and M14's family generator. No previous X4 work exists.
 
@@ -37,3 +38,17 @@ u=-curl B non-Killing, J.B=-A^2 alpha k!=0 and B(|B|^2)!=0 away from L=0.
 It comes from b,G constant, h g'=alpha, F'=alpha F^2 in M14.
 It is z-independent but angularly multivalued; p_z!=0 excludes compact pressure tori.
 This is a BASE POINT, not FOUND. Symbolic checker: check_explicit.py.
+
+## Round 3
+- Lemma R (complete written proof, force_balance.md): the twisted non-Killing G=k b branch
+  forces b,G constant, h g'=a, F'=a F^2 and Phi constant. All such fields are Lemma E;
+  eight-dimensional local B family including Euclidean motions.
+- `mhs_tangent.py`: F1 followed by general amplitude, div B, u(beta), curl(force), u(force).
+  Two-stage linear elimination permits varying profiles and is not restricted to constant C,D.
+- `check_tangent.py`: derivative checked against exact degree-five epsilon interpolation;
+  imported F1 derivative checked independently; field/u scalings and six Euclidean motions pass.
+- M6: low pair+amplitude tangent 32, B tangent31, symmetry-breaking22 (L4; underresolved).
+- M10: low pair+amplitude tangent11, B tangent10, symmetry-breaking1 (L5, p67108859).
+  Logs and compressed kernels in runs/. The M10 run finished normally (~49 s).
+- Next: M12 and second prime, then determine whether any surviving mode extends to second order.
+  Update before long run: preparing M12, 3600 s cap, default 3 GB; output runs/tangent_M12_p67108859.txt.

@@ -87,8 +87,77 @@ not descend to a full annulus around its cylindrical axis. Moreover p_z=A^2 alph
 is never zero; every local pressure surface is a graph in z and cannot be a compact
 regular surface. There are no compact nested flux tori for this construction.
 
-## 3. Classification and deformations
+## 3. Lemma R: classification of the twisted non-Killing Riccati branch
 
-Classification of the twisted G=k b branch and exact tangent tests are in progress.
-The proof above establishes existence within the lane but makes no assertion about
-non-symmetric deformations.
+Hypotheses: the regular M14 chart above, F nonconstant, nonzero twist n.curl n,
+nonzero B=beta n satisfying div B=0, u(|B|)=0, and force balance with u(p)=0.
+Then, on each regular connected local chart,
+
+    b=b0 constant, G=k b0 constant, k!=0,
+    h g'=a!=0 constant, F'=a F^2,
+    Phi=Phi0 constant, p'=a Phi0^2/b0^2.
+
+Consequently, up to the coordinate constants and Euclidean motions, ALL such
+fields are precisely Lemma E. In particular no additional beta(psi) branch remains.
+
+Proof. Section 1 gives G=k b. The twist formula in M14 is
+tau=-q^2 (G/g)'/j=-k q^2 (b/g)'/j, so k!=0 and (b/g)'!=0.
+First work where g'!=0 and put v'=g'/b, w=b/g. Define
+
+    Acal=h g g'/b, Bcal=h(g'+g b'/b), Ccal=h b'.
+
+M14's three ODEs say that Acal,Bcal,Ccal are affine polynomials in v, with slopes
+a=c2, d=c1/k, e=c0/(1+k^2). Direct differentiation gives
+
+    Acal w^2-Bcal w+Ccal=0,
+    w_v=w(Bcal/Acal-2w).                                      (2)
+
+Here Acal and w are nonzero, and w_v!=0. Let
+
+    Delta=Bcal^2-4 Acal Ccal,
+    K=a Bcal-Acal d, N=a Ccal-Acal e.
+
+K and N are constants. Differentiating the first equation of (2) and using both
+equations gives the polynomial relation
+
+    (K-Delta) w=N.                                           (3)
+
+We claim N=0. Otherwise D=K-Delta is nonzero and w=N/D. Substitution in (2) gives
+Acal N^2-Bcal N D+Ccal D^2=0. Thus D divides Acal as real polynomials. If D is
+constant, w is constant, a contradiction. Otherwise Acal and D are proportional
+nonconstant linear polynomials, so w=f/Acal with a nonzero constant f. Clearing
+denominators in (2) gives f^2-Bcal f+Acal Ccal=0. Its quadratic coefficient is
+a e=0; a!=0, so e=0. Since Delta has degree at most one, its quadratic coefficient
+d^2-4 a e is zero, hence d=0. The linear coefficient of the preceding identity
+then gives a Ccal=0, so Ccal=0 and N=0, another contradiction. This proves the claim.
+
+Equation (3) now gives Delta=K constant. Write T=Bcal-2 Acal w. Since
+T^2=Delta and w_v=w T/Acal!=0, T is a nonzero constant. Differentiating T gives
+0=d-2w(a+T). The nonconstant w forces d=0 and T=-a. In particular a!=0, and
+T^2=K=a Bcal gives Bcal=a. Thus w=a/Acal, and (2) gives Ccal=0. Returning to t,
+b'=0, h g'=a, c1=c0=0, c2=a, exactly as stated.
+
+The exceptional possibility g'=0 on an open set is incompatible with twist.
+There h,g are constant. The integrability equation for the nonconstant F has
+coefficients alpha1=k h g b'/b and alpha0=(1+k^2)h b', both constant in t.
+Since k,h,g!=0, both b'/b and b' are constant, forcing b'=0 and hence twist zero.
+Therefore the set g'!=0 is dense. Each of its connected components has h g'=a!=0
+constant; continuity prevents such a component from having a boundary with g'=0
+inside the chart. Thus g' never vanishes in the connected chart under discussion.
+
+Finally H=h^2/b0^2 is nonconstant and R=h g'/b0^2=a/b0^2 is constant. The force
+identity p'=Phi^2 R-Phi Phi' H, differentiated in t, forces Phi'=0, and yields
+the displayed pressure derivative. This proves completeness. QED.
+
+Dimension: in a fixed cylindrical frame the magnetic fields have four constants
+(A,alpha,k,ell). Rotation around the axis absorbs ell. Including arbitrary axis
+position (two parameters) and orientation (two), the local magnetic-field family
+has dimension eight; equivalently three intrinsic constants plus a five-dimensional
+Euclidean orbit. Pressure has one irrelevant additive constant. Without pressure
+normalizing u, its constant scaling supplies one more pair parameter. This count
+describes this translation-invariant branch, not all nearby solution germs.
+
+## 4. Deformations
+
+Exact finite-field tangent tests of the full MHS plus strong-QS system are in progress.
+No inference about convergent non-symmetric solutions follows from Lemmas E or R.

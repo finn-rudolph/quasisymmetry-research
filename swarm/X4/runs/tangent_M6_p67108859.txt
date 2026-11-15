@@ -1,0 +1,10 @@
+prime 67108859 M 6 L 4 F1 shape 588 612
+base F1, MHS, force-gradient residuals zero
+F1 kernel (612, 80) elapsed 1.14
+F1 low tangent dimension 49
+amplitude/force columns 0 of 164 elapsed 1.2
+amplitude/force columns 100 of 164 elapsed 2.1
+MHS correction matrix (273, 164)
+MHS kernel 51 low full tangent 32 low B tangent 31
+Killing image rank 5 symmetry-breaking tangent dimension 22
+{"prime": 67108859, "M": 6, "L": 4, "F1_kernel": 80, "MHS_kernel": 51, "low_tangent": 32, "low_B_tangent": 31, "Killing_image_rank": 5, "symmetry_breaking": 22, "projected_dimensions": [11, 21, 29, 32, 32], "elapsed": 2.681817516000592}
