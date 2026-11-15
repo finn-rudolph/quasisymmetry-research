@@ -44,17 +44,45 @@
   },
   {
     "tag": "phi_descent_D",
-    "accepted": 4,
+    "accepted": 7,
     "explicit_guard_rejections": {
-      "fiber_gap": 2
+      "fiber_gap": 7
     },
     "initial_K_extremes": [
       182.99950916626833,
       0.15000250983676888
     ],
     "final_K_extremes": [
-      185.7637975250351,
-      0.15178623499543187
+      187.48678790604177,
+      0.15362163735045872
+    ]
+  },
+  {
+    "tag": "phi_scaled_endpoint",
+    "accepted": 3,
+    "explicit_guard_rejections": {},
+    "initial_K_extremes": [
+      187.48678790604177,
+      0.15362163735045872
+    ],
+    "final_K_extremes": [
+      189.23821939932608,
+      0.1561980063620337
+    ]
+  },
+  {
+    "tag": "phi_scaled_more",
+    "accepted": 10,
+    "explicit_guard_rejections": {
+      "fiber_gap": 7
+    },
+    "initial_K_extremes": [
+      189.23821939932608,
+      0.1561980063620337
+    ],
+    "final_K_extremes": [
+      190.41895865115575,
+      0.13065798571963327
     ]
   },
   {
@@ -138,6 +166,86 @@
     "final_K_extremes": [
       341.15877187057885,
       12.210110446896069
+    ]
+  },
+  {
+    "tag": "unit_C_equil",
+    "accepted": 29,
+    "explicit_guard_rejections": {},
+    "initial_K_extremes": [
+      341.15877159246,
+      12.21011044891508
+    ],
+    "final_K_extremes": [
+      411.92330567267703,
+      6.80951754249916
+    ]
+  },
+  {
+    "tag": "unit_C_equil2",
+    "accepted": 8,
+    "explicit_guard_rejections": {},
+    "initial_K_extremes": [
+      411.92330522043727,
+      6.809517548839476
+    ],
+    "final_K_extremes": [
+      371.7907221258269,
+      5.916017038964498
+    ]
+  },
+  {
+    "tag": "unit_C_polish",
+    "accepted": 3,
+    "explicit_guard_rejections": {},
+    "initial_K_extremes": [
+      371.79072191575654,
+      5.916017042549141
+    ],
+    "final_K_extremes": [
+      361.6084706437926,
+      5.769278730643524
+    ]
+  },
+  {
+    "tag": "unit_C_polish2",
+    "accepted": 5,
+    "explicit_guard_rejections": {},
+    "initial_K_extremes": [
+      361.6084706437926,
+      5.769278730643524
+    ],
+    "final_K_extremes": [
+      325.91348397647573,
+      5.259037410571171
+    ]
+  },
+  {
+    "tag": "unit_C_polish3",
+    "accepted": 13,
+    "explicit_guard_rejections": {},
+    "initial_K_extremes": [
+      325.91348397647573,
+      5.259037410571171
+    ],
+    "final_K_extremes": [
+      242.60338519851192,
+      4.083652970985912
+    ]
+  },
+  {
+    "tag": "unit_C_polish4",
+    "accepted": 15,
+    "explicit_guard_rejections": {
+      "m10_gap": 3
+    },
+    "initial_K_extremes": [
+      242.60338519851192,
+      4.083652970985912
+    ],
+    "final_K_extremes": [
+      151.8214749411008,
+      2.965608285431266
     ]
   },
   {
@@ -252,6 +360,36 @@
     ]
   },
   {
+    "tag": "unit_M2_equil",
+    "accepted": 20,
+    "explicit_guard_rejections": {
+      "fiber_gap": 3
+    },
+    "initial_K_extremes": [
+      3.458867327624054,
+      0.28288996326093524
+    ],
+    "final_K_extremes": [
+      2.6280385606882497,
+      0.16150884248576744
+    ]
+  },
+  {
+    "tag": "unit_M2_equil2",
+    "accepted": 22,
+    "explicit_guard_rejections": {
+      "fiber_gap": 21
+    },
+    "initial_K_extremes": [
+      2.6280385606882497,
+      0.16150884248576744
+    ],
+    "final_K_extremes": [
+      2.333453803668783,
+      0.1407613549930674
+    ]
+  },
+  {
     "tag": "unit_M2_more",
     "accepted": 4,
     "explicit_guard_rejections": {},
@@ -288,6 +426,45 @@
     "final_K_extremes": [
       158.09243636761303,
       5.602555340081749
+    ]
+  },
+  {
+    "tag": "unit_x5_equil",
+    "accepted": 7,
+    "explicit_guard_rejections": {},
+    "initial_K_extremes": [
+      158.09243636761303,
+      5.602555340081749
+    ],
+    "final_K_extremes": [
+      173.47269804019072,
+      6.115164461512695
+    ]
+  },
+  {
+    "tag": "unit_x5_equil2",
+    "accepted": 9,
+    "explicit_guard_rejections": {},
+    "initial_K_extremes": [
+      173.47269804019072,
+      6.115164461512695
+    ],
+    "final_K_extremes": [
+      126.87396585810549,
+      6.180878072447624
+    ]
+  },
+  {
+    "tag": "unit_x5_equil3",
+    "accepted": 1,
+    "explicit_guard_rejections": {},
+    "initial_K_extremes": [
+      126.87396585810549,
+      6.180878072447624
+    ],
+    "final_K_extremes": [
+      120.50449928652301,
+      5.920911547491263
     ]
   }
 ]

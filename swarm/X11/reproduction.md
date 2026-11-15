@@ -77,6 +77,13 @@ Phi objective. It produces `runs/summary.json`, `runs/lineages.json`,
 `runs/guard_rejections.json`; a trial may violate multiple guards.
 `endpoint_table.py` writes selected final chart endpoints to `endpoint_table.md`.
 
+`summarize_phi.py` separately writes `runs/phi_summary.json`,
+`phi_lineage_table.md`, and `runs/phi_trajectories.png`. Its fiber-gap plot
+mixes explicitly documented elimination-coordinate choices; those gaps are
+numerical diagnostics, not physical invariants. Snapshots made during an
+active run are checkpoints without terminal status and are refreshed at
+completion. The plots have been visually inspected for labels and coverage.
+
 Import dependencies are read-only code in X5, X7, M15, M2 and, for the
 independent Cartesian checks, M19. No other lane's code was edited. Exact
 assumptions, guard changes and failed starts are retained in `method.md`,

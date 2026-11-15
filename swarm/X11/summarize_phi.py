@@ -38,7 +38,7 @@ for tag in tags:
 if points:
     fig, axs = plt.subplots(2, 2, figsize=(10, 7))
     fields = [('normal_objective', 'physical Phi tensor residual', True),
-              ('gap_fiber', 'reported fiber gap (decades; coordinate dependent)', False),
+              ('gap_fiber', 'reported fiber gap (decades)', False),
               ('invariant_cross', 'normalized invariant cross E', True),
               ('K4', 'physical magnetic Killing ratio K4', True)]
     for ax, (key, label, log) in zip(axs.flat, fields):
@@ -49,6 +49,7 @@ if points:
         if log:
             ax.set_yscale('log')
     axs[0, 1].axhline(4, color='k', ls=':', lw=1)
+    axs[0, 1].set_title('Gap depends on elimination coordinates', fontsize=9)
     axs[1, 0].axhline(.003, color='k', ls=':', lw=1)
     axs[1, 1].axhline(.0003, color='k', ls=':', lw=1)
     fig.suptitle('Separate Phi norm experiment; lines do not certify continuous paths', fontsize=11)

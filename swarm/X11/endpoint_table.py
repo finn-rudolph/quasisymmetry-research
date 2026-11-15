@@ -10,6 +10,6 @@ for tag in sys.argv[1:]:
     lines.append('| '+tag+' | '+' | '.join(f(k) for k in
         ['normal_objective','constraint','invariant_cross','G_normal','K4','C_over_u','es_over_u4'])+
         ' | '+f('normal_growth_low')+'/'+f('normal_growth')+' | '+f('s46_relative')+
-        ' | '+r.get('reason','interrupted')+' |')
+        ' | '+r.get('reason','checkpoint_no_terminal_status')+' |')
 (Path('swarm/X11')/'endpoint_table.md').write_text('\n'.join(lines)+'\n')
 print('\n'.join(lines))

@@ -230,3 +230,10 @@ feasibility or conditioning; every accepted endpoint still passes the
 original Phi run's guards. The final round ends at an outer checkpoint,
 not an exhaustive no-descent result. A QR high-nullspace control tests
 whether this numerical conditioning limit depends strongly on the basis.
+
+The trace has7 explicit fiber-gap rejections. The last accepted step uses
+radius1.25e-4 after7 trials. QR orthonormalization is rejected: gap1.837<4,
+weak HVP errors304/28.2 and strong errors6.6%/22%. This does not improve
+the bottleneck. The valid Phi endpoint remains the column-scaled point;
+the QR audit is excluded from accepted trajectories. This is a numerical
+conditioning limit, not a theorem that the underlying germ degenerates.

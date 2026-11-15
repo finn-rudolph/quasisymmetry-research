@@ -1,6 +1,6 @@
 # X11 notes
 
-Status: active (2026-11-15, 03:03 ET). Two fresh feasible stage10 branches
+Status: active (2026-11-15, 03:08 ET). Two fresh feasible stage10 branches
 completed; B/E/near-seed paths approach chosen guards. D guard sensitivity
 escapes its first magnetic ratio guard and stalls near fiber conditioning.
 No stage11 zero or inactive-guard positive minimum. M2 and C followups and
@@ -10,9 +10,9 @@ does not resolve weak derivatives. All C/M2 jobs ended.
 X5 followups reach2.98997e-6; weak HVP fails but gradient and strong HVP
 remain resolved, so actual guarded descent remains promising. All X5 jobs
 ended. Scaled Phi adds13 accepted steps, .01334->.00110486, ending near
-the fiber-gap guard. Current job87930 audits an orthonormal high-nullspace
-basis there. Resume X5 after that audit, and retain Phi followup only if
-the new basis is controlled and meaningfully improves conditioning.
+the fiber-gap guard with7 explicit gap rejections. Its QR-basis control
+failed and ended. Current sole heavy job96250 is unit_x5_equil3,1200s
+budget, monitored descent with unchanged guards. First step2.810e-6.
 Do not declare the lane finished while these
 paths still yield useful accepted descent. Rebuild tables/plot and write
 result.md only when the remaining routes have been resolved or stalled.
@@ -846,3 +846,24 @@ Start unit_x5_equil3 from prior2.98997e-6 endpoint with tr1 cap3,1200s,
 12 corrections/four stiff modes/six rounds/hold-signs. This is the only
 heavy job after launch. Pending after it: assess actual descent/guards,
 possibly finish Phi guard trace, then consolidate; no premature final.
+
+03:08 ET: lightweight trace audit (JSON only, no second heavy numerical
+job) confirms Phi13 added steps and7 fiber-gap rejections. X5 resumed step1
+reaches2.8098223e-6,c7.21e-12,E3.2912,K4.04913,es.49915; actual/model
+reduction ratio1.004. The weak Hessian remains unvalidated; acceptance is
+based on measured feasibility, objective decrease and guards.
+
+03:11 ET: regenerated snapshot lineage tables/plots (short postprocessing,
+not another heavy solver); visually inspected both. Fixed overly long Phi
+gap-axis label in generator for final regeneration. Summary now labels
+missing terminal status as a checkpoint rather than implying interruption.
+X5 third resumed step: f2.24789e-6,c3.17e-12,E2.3275,K4.03383,es.33758.
+This segment now decreases rank, magnetic and e_s diagnostics together;
+the earlier increasing-K4 segment remains in the record. No limit inferred.
+
+03:15 ET: X5 continuation step6 reaches1.536836e-6,c1.19e-12,
+E3.4988,G1.8814,K4.03289,C/u.44256,es.37383,growth8.10/6.87,
+s46/s1=1.375e-9. Rank E rebounds as f falls; no monotone universal
+boundary trend. Continue the active1200s round. All other solver jobs
+ended. Pending final artifacts must be regenerated after this active path
+resolves or reaches a practical numerical limit; current tables are snapshots.
