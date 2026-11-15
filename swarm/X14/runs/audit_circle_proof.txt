@@ -1,0 +1,2 @@
+EXACT Z identity and first-order homogeneous ODE: PASS
+Both signs of a: asymptotic controls PASS (symbol bounds proved in note)

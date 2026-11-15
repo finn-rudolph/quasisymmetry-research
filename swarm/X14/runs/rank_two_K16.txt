@@ -1,0 +1,1 @@
+RANK TWO {'source': 'swarm/X14/runs/decimal_N5_K16_pl1_s103.json', 'scope': 'entire certified existence box', 'H0': '[-82.061479200744067510922432647873689190589 +/- 7.72e-40]', 'nonzero': True}
