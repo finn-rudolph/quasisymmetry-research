@@ -243,10 +243,9 @@ each of p=32003,32009 passed, as recorded in `runs/core_stage10_generic.txt`.
 On the regular rank769 patch established by the main X24 finite-type argument,
 this high block has31 compatibility equations. Thus an exact nonlinear core
 is the116 low equations plus31 Schur complement equations in145 coordinates.
-If one chooses local coordinates on the regular29-dimensional fixed-second-jet
-Z5, these become31 equations on29 coordinates. The count alone proves nothing
-about their joint zero set. This file does not expand the rational coordinate
-parametrization or claim that the31 equations are algebraically independent.
+The exact29-parameter polynomial chart in section9 removes those116 low
+equations, leaving31 equations in29 parameters. The count alone proves nothing
+about their joint zero set; algebraic independence is not asserted.
 
 The universal26-dimensional tail proof and the nonzero769 minor are required
 for this statement; the previous conditional rank warning cannot be replaced
@@ -373,3 +372,87 @@ turn their differential closure into finitely many equations on a localization
 of the low-coordinate ring; neither the stabilization order nor those fully
 expanded equations have been computed here. The saved recurrence is an
 explicit handoff, not an all-order existence or nonexistence certificate.
+
+## 9. Exact polynomial29-parameter chart and final handoff size
+
+`chart29_export.py` constructs and verifies a polynomial parametrization of
+**every** stage5 jet at the generic fixed second jet of section6. Its artifact
+`runs/chart29_generic.json` contains all169 coefficient polynomials, including
+the24 fixed coefficients, in29 free parameters. The polynomials have degree
+at most2, with2167 terms in total. The file is164876 bytes. All M19 equations
+through stage5 vanish identically as rational polynomials in the29 parameters;
+this is an exact Q computation, not a point-sampling check.
+
+Here is a constructive proof of coverage and the parameter count. Every
+symbol matrix is constant because the first jet is fixed.
+
+1. Solve the level3 equations with kernel K3 of dimension10. In a fixed symbol
+   basis this is an affine polynomial map. Solvability at level4 is the one
+   scalar Phi0=0, affine in these10 parameters. Its chosen coefficient is-24,
+   so one parameter is uniquely eliminated and9 remain.
+2. Solve level4 with its11-dimensional kernel K4. Solvability at level5 is
+   Phi1=0, three equations affine in those11 new parameters. The selected
+   3x3 coefficient matrix has determinant-73728. Thus three parameters are
+   uniquely eliminated and8 remain. The right sides can be quadratic in the
+   nine earlier parameters. This rank3 is also consistent with the pressure
+   stream spanning P1(x,y), and one nonplanar image when H!=0.
+3. Solve level5 and retain its12-dimensional kernel. There are no further
+   constraints in Z5, giving9+8+12=29 parameters.
+
+All particular solutions, symbol bases, pivot matrices and eliminations are
+exact over Q. The script records the constant symbol-pivot determinants
+-12288,-20639121408,35059533538614312960 and the complete transfer matrices.
+Only nonzero constants are divided by. Conversely, every solution decomposes
+uniquely into the selected particular solution and kernel coordinates at each
+step; the four eliminated coordinates are recovered uniquely from the
+compatibility equations. Thus no algebraic component of this fixed-second-jet
+Z5 is omitted. The parametrization and its triangular inverse are polynomial.
+
+The degree bound follows from weights: the lowest free parameter has weight2,
+and a level5 equation has weight at most4. The level4 compatibility elimination
+introduces only quadratic expressions in those lowest parameters. No later
+operation raises the degree beyond2. The exact output verifies this bound.
+The coefficient-denominator least common multiple is480. The saved chart can
+be reduced modulo primes other than2,3,5; for the entire stage11 workflow use
+p>11 and also require the retained pivot determinant nonzero at the candidate.
+A nonzero minor at the rational reference point does not authorize removing
+its zero locus in a global decision: that locus is outside this chart's
+finite-type conclusion and remains a separate problem.
+
+Substitute these polynomials for the low coefficients in the stage10 generic
+circuit. Keep its795 high coefficients as affine variables, and use the
+retained769-minor Schur recipe of section8. The resulting explicit nonlinear
+core is **31 rational equations in29 parameters**, together with W!=0 and
+the retained-minor guard. The saved equation data are the polynomial chart,
+the exact coefficient circuit, and the selected minor: evaluating the stated
+matrix-inverse circuit specifies each of the31 equations uniquely, without
+expanding a large determinant.
+
+For stage11 on the same fixed second jet, the saved matching artifact is
+`runs/core_stage11_generic.json` plus27 compressed node chunks. Its664003
+nodes store all stage11 equations; three random comparisons at each of
+p=32003,32009 passed. It has degree<=5 before substitution, with affine
+levels7,...,11. The older `core_stage11.json` artifact uses the different
+simple second jet and is an additional slice, not the one certified by the
+finite-type minor.
+
+After the29-parameter chart and stage10 Schur parametrization are substituted,
+the safe stage11 handoff is
+
+```
+31 equations in29 nonlinear parameters,
+36 further equations affine in26 tail parameters,
+W!=0 and the selected769-minor!=0.
+```
+
+The36 equations can be obtained as Phi7 using M19's explicit formula, or by
+eliminating the constant level11 symbol block from the saved stage11 equations.
+No generic rank17 assumption is needed for this handoff. A31+19-equation
+version without those26 affine auxiliaries requires an additional certified
+rank17 pivot; it is not included or presumed here.
+
+This completes the equation handoff without a large-memory Groebner run.
+The real zero set has not been decided; a full factorization of every
+second-generation degeneracy has not been obtained; finite jets are not
+fields. No numerical or finite-field rank observation substitutes for these
+open decisions.

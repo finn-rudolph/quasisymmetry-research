@@ -1,6 +1,30 @@
 # X24 working memory
 
-Status: ACTIVE, 2026-11-15. Mission/protocol read in requested order. No result yet and no computation running.
+Status: FINISHED, 2026-11-15. Final handoff: result.md and theorem.md. No computation running.
+
+## Final summary / continuation entry
+
+Proved normalized MHS strain identity; full first transfer and its normalized-strain degeneracy; universal
+pressure tail surviving3 generations; structural26tailbound; exact-Q nonempty OPEN fifth-jet finite-type patch
+(769minor, independent795-column audit). Formal/smooth actual germs in the patch are determined by5jet and
+analytic. Existence is undecided. Theorem F does not cover every point of U.
+
+All-order existence on this patch is exactly a stable-ideal problem in169variable-base state coordinates;
+Noetherian stabilization is proved, not computed. Fixed2slices must be imposed only AFTER this closure.
+
+The generic fixed2 finite-stage core is now explicit in29parameters: chart29_export.py saves an exact-Q
+degree2 polynomial chart for ALL of Z5 on this slice (2167terms, every residual identicallyzero). Stage10 has
+31rational Schurconditions; stage11 adds36equations affine in26tailvariables. Keep the saved retainedminor
+nonzero; its patch differs from the original finite-type minor, and their intersection is certified nonempty.
+Complete generic/simple stage11 and universal/generic stage10 polynomialDAGs are saved. Every file <2MB.
+
+What remains: exact real/algebraic decision of the29parameter core, computation of the169state stableideal,
+classification of all second-/fourth-generation degeneracies, and the determinant-zero complement. The
+H(dp,dp) extra-factor lead is heuristic, not a theorem. No found field or compact torus.
+
+All proof checks, both-prime model checks, and independent audits passed. No Groebner decision was attempted:
+the saved core is the concrete larger-memory handoff, not an inferred exclusion by counts. Read result.md,
+core_design.md and runs/core_recurrence_recipe.json before continuing. Only X24 files authored; all sync via sw.
 
 Scope: MHS class (b), rank-two stratum U, far from symmetry. All writes stay in X24; root alone syncs. No network,
 packages, or direct git. Python only via `swarm/sw run X24`; at most one heavy job, max 4 GB.
@@ -90,5 +114,5 @@ packages, or direct git. Python only via `swarm/sw run X24`; at most one heavy j
 - Read K1 brief as big-memory handoff model. Its vacuum14-variable Groebner job already exceeded6GB; our larger
   undecided MHS core is prepared for handoff, not misrepresented as solved by counting or modular samples.
 
-Root has no live computation. Helper core preparing a polynomial29-parameter chart of the generic fixed2 Z5
-and its generic stage11 export; this is the last useful compactification. All mathematical proof/audit runs ended.
+Round4 finished: polynomial29-parameter chart and genericstage11 export completed exactly; result.md written.
+All mathematical proof/audit/export runs ended. The lane stops with the guarded reduction and saved core.

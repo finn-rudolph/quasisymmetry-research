@@ -43,6 +43,13 @@ and `runs/strain_check.txt`; `audit.md` contains an independent proof audit.
 The tensor H=a(0)T(0)=S_u-((C'-D)/C)sym(u tensor dp) at the point is the
 appropriate symmetry defect. S_u alone can be nonzero for a magnetically
 symmetric equilibrium with u a flux-dependent multiple of a Killing field.
+On U, H!=0 excludes a Euclidean symmetry of an actual solution germ:
+any magnetic Killing field K annihilates F and G, so rank two forces
+K parallel to u. The divergence and commutation equations then make the
+proportionality a flux function; the Cartan identity fixes its logarithmic
+derivative to (C'-D)/C. Hence the normalized witness would be Killing
+and H would vanish. This implication concerns actual germs, not an
+arbitrary finite jet that has not extended.
 
 ## 2. Exact first transfer and a persistent pressure direction
 
@@ -207,13 +214,23 @@ On Theorem F's patch stage10 instead reduces to fifth-jet data and an
 explicit rational Schur complement. The generic fixed-second-jet export
 is documented in `core_design.md`; it has145 low coordinates,116 low
 equations, and an800x795 affine block. Rank769 leaves31 consistency
-conditions. This is substantially larger than the vacuum12-variable
-core and no unit ideal or real-root decision has been obtained.
+conditions. `chart29_export.py` now gives an exact polynomial chart of
+the entire Z5 slice in29 parameters:9 surviving level3 choices,8 level4
+choices,12 level5 choices. Every coefficient has degree<=2 and every
+Z5 residual vanishes identically over Q. Only constant nonzero pivots
+were used, so no components were discarded. The saved2167-term map is
+`runs/chart29_generic.json`. Substitution yields31 rational stage10
+conditions in29 variables on the minor chart. No unit ideal or real-root
+decision has been obtained.
+The saved retained-row minor has determinant19223 modulo32003 at z_*.
+Using that particular31-row Schur formula also requires its determinant
+to be nonzero: it is a second minor chart, not automatically the whole
+original Delta chart. Their intersection contains z_* and is nonempty.
 
-For stage11 on this patch, insert the stage10 Schur parametrization into
+For stage11 on this intersection, insert the stage10 Schur parametrization into
 the36 coefficients of Phi_7. The result is affine in the26 stage10 tail
 parameters, since they all start at level7. Thus a safe exact core retains
-the low equations, the31 stage10 consistency conditions, and36 equations
+the31 stage10 consistency conditions in29 chart variables and36 equations
 affine in26 auxiliary variables. No unproved rank17 reduction is needed.
 `core_design.md`, Section8, and `runs/core_recurrence_recipe.json` specify
 the rational matrix circuit. The universal-base polynomial model in
@@ -221,6 +238,9 @@ the rational matrix circuit. The universal-base polynomial model in
 documents the necessary conversion from F*E1,F*Q back to the original
 certified row convention. Fixed-second-jet models are not differentiated
 as though those constants remained fixed under recentering.
+`runs/core_stage11_generic.json` also saves the unreduced stage11 equations
+on the same generic second-jet slice, so the rational core can be checked
+against a complete polynomial model.
 
 **All-order algebraic reduction.** `all_order_core.md` proves a further
 precise statement. In the localization of Q[z_1,...,z_169] at the full

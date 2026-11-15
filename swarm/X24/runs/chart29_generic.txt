@@ -1,0 +1,6 @@
+level 3 symbol (21, 30) rank 20 kernel 10
+eliminated [0] compatibility rows 1
+level 4 symbol (40, 47) rank 36 kernel 11
+eliminated [10, 11, 17] compatibility rows 3
+level 5 symbol (65, 68) rank 56 kernel 12
+{"parameters": 29, "degree": 2, "terms": 2167, "bytes": 164876, "all_residuals_identically_zero": true, "seconds": 0.972}
