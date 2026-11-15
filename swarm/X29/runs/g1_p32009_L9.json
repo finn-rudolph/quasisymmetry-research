@@ -1,0 +1,751 @@
+{
+  "prime": 32009,
+  "pars": [
+    "2",
+    "1",
+    "1",
+    "1",
+    "2"
+  ],
+  "free2": false,
+  "chart_substitution": {
+    "k3v0": "18005*rankW + 16004"
+  },
+  "invert": [],
+  "fixed3": {},
+  "kernel_coordinates": {
+    "3": [
+      {
+        "name": "k3v0",
+        "column": 26,
+        "descriptor": [
+          "chi",
+          3,
+          15
+        ],
+        "monomial": [
+          0,
+          2,
+          1
+        ]
+      },
+      {
+        "name": "k3v1",
+        "column": 33,
+        "descriptor": [
+          "u",
+          3,
+          1,
+          4
+        ],
+        "monomial": [
+          2,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "k3v2",
+        "column": 36,
+        "descriptor": [
+          "u",
+          3,
+          1,
+          7
+        ],
+        "monomial": [
+          0,
+          2,
+          0
+        ]
+      },
+      {
+        "name": "k3v3",
+        "column": 42,
+        "descriptor": [
+          "u",
+          3,
+          2,
+          7
+        ],
+        "monomial": [
+          0,
+          2,
+          0
+        ]
+      }
+    ],
+    "4": [
+      {
+        "name": "k4v0",
+        "column": 51,
+        "descriptor": [
+          "chi",
+          4,
+          22
+        ],
+        "monomial": [
+          1,
+          2,
+          1
+        ]
+      },
+      {
+        "name": "k4v1",
+        "column": 60,
+        "descriptor": [
+          "u",
+          4,
+          0,
+          16
+        ],
+        "monomial": [
+          0,
+          3,
+          0
+        ]
+      },
+      {
+        "name": "k4v2",
+        "column": 64,
+        "descriptor": [
+          "u",
+          4,
+          1,
+          10
+        ],
+        "monomial": [
+          3,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "k4v3",
+        "column": 67,
+        "descriptor": [
+          "u",
+          4,
+          1,
+          13
+        ],
+        "monomial": [
+          1,
+          2,
+          0
+        ]
+      },
+      {
+        "name": "k4v4",
+        "column": 77,
+        "descriptor": [
+          "u",
+          4,
+          2,
+          13
+        ],
+        "monomial": [
+          1,
+          2,
+          0
+        ]
+      }
+    ],
+    "5": [
+      {
+        "name": "k5v0",
+        "column": 94,
+        "descriptor": [
+          "chi",
+          5,
+          35
+        ],
+        "monomial": [
+          0,
+          4,
+          1
+        ]
+      },
+      {
+        "name": "k5v1",
+        "column": 110,
+        "descriptor": [
+          "u",
+          5,
+          1,
+          20
+        ],
+        "monomial": [
+          4,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "k5v2",
+        "column": 113,
+        "descriptor": [
+          "u",
+          5,
+          1,
+          23
+        ],
+        "monomial": [
+          2,
+          2,
+          0
+        ]
+      },
+      {
+        "name": "k5v3",
+        "column": 120,
+        "descriptor": [
+          "u",
+          5,
+          1,
+          30
+        ],
+        "monomial": [
+          0,
+          4,
+          0
+        ]
+      },
+      {
+        "name": "k5v4",
+        "column": 135,
+        "descriptor": [
+          "u",
+          5,
+          2,
+          30
+        ],
+        "monomial": [
+          0,
+          4,
+          0
+        ]
+      }
+    ],
+    "6": [
+      {
+        "name": "k6v0",
+        "column": 150,
+        "descriptor": [
+          "chi",
+          6,
+          46
+        ],
+        "monomial": [
+          1,
+          4,
+          1
+        ]
+      },
+      {
+        "name": "k6v1",
+        "column": 168,
+        "descriptor": [
+          "u",
+          6,
+          0,
+          50
+        ],
+        "monomial": [
+          0,
+          5,
+          0
+        ]
+      },
+      {
+        "name": "k6v2",
+        "column": 174,
+        "descriptor": [
+          "u",
+          6,
+          1,
+          35
+        ],
+        "monomial": [
+          5,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "k6v3",
+        "column": 177,
+        "descriptor": [
+          "u",
+          6,
+          1,
+          38
+        ],
+        "monomial": [
+          3,
+          2,
+          0
+        ]
+      },
+      {
+        "name": "k6v4",
+        "column": 184,
+        "descriptor": [
+          "u",
+          6,
+          1,
+          45
+        ],
+        "monomial": [
+          1,
+          4,
+          0
+        ]
+      },
+      {
+        "name": "k6v5",
+        "column": 205,
+        "descriptor": [
+          "u",
+          6,
+          2,
+          45
+        ],
+        "monomial": [
+          1,
+          4,
+          0
+        ]
+      }
+    ],
+    "7": [
+      {
+        "name": "k7v0",
+        "column": 230,
+        "descriptor": [
+          "chi",
+          7,
+          63
+        ],
+        "monomial": [
+          0,
+          6,
+          1
+        ]
+      },
+      {
+        "name": "k7v1",
+        "column": 259,
+        "descriptor": [
+          "u",
+          7,
+          1,
+          56
+        ],
+        "monomial": [
+          6,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "k7v2",
+        "column": 262,
+        "descriptor": [
+          "u",
+          7,
+          1,
+          59
+        ],
+        "monomial": [
+          4,
+          2,
+          0
+        ]
+      },
+      {
+        "name": "k7v3",
+        "column": 269,
+        "descriptor": [
+          "u",
+          7,
+          1,
+          66
+        ],
+        "monomial": [
+          2,
+          4,
+          0
+        ]
+      },
+      {
+        "name": "k7v4",
+        "column": 280,
+        "descriptor": [
+          "u",
+          7,
+          1,
+          77
+        ],
+        "monomial": [
+          0,
+          6,
+          0
+        ]
+      },
+      {
+        "name": "k7v5",
+        "column": 308,
+        "descriptor": [
+          "u",
+          7,
+          2,
+          77
+        ],
+        "monomial": [
+          0,
+          6,
+          0
+        ]
+      }
+    ],
+    "8": [
+      {
+        "name": "k8v0",
+        "column": 329,
+        "descriptor": [
+          "chi",
+          8,
+          78
+        ],
+        "monomial": [
+          1,
+          6,
+          1
+        ]
+      },
+      {
+        "name": "k8v1",
+        "column": 360,
+        "descriptor": [
+          "u",
+          8,
+          0,
+          112
+        ],
+        "monomial": [
+          0,
+          7,
+          0
+        ]
+      },
+      {
+        "name": "k8v2",
+        "column": 368,
+        "descriptor": [
+          "u",
+          8,
+          1,
+          84
+        ],
+        "monomial": [
+          7,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "k8v3",
+        "column": 371,
+        "descriptor": [
+          "u",
+          8,
+          1,
+          87
+        ],
+        "monomial": [
+          5,
+          2,
+          0
+        ]
+      },
+      {
+        "name": "k8v4",
+        "column": 378,
+        "descriptor": [
+          "u",
+          8,
+          1,
+          94
+        ],
+        "monomial": [
+          3,
+          4,
+          0
+        ]
+      },
+      {
+        "name": "k8v5",
+        "column": 389,
+        "descriptor": [
+          "u",
+          8,
+          1,
+          105
+        ],
+        "monomial": [
+          1,
+          6,
+          0
+        ]
+      },
+      {
+        "name": "k8v6",
+        "column": 425,
+        "descriptor": [
+          "u",
+          8,
+          2,
+          105
+        ],
+        "monomial": [
+          1,
+          6,
+          0
+        ]
+      }
+    ],
+    "9": [
+      {
+        "name": "k9v0",
+        "column": 458,
+        "descriptor": [
+          "chi",
+          9,
+          99
+        ],
+        "monomial": [
+          0,
+          8,
+          1
+        ]
+      },
+      {
+        "name": "k9v1",
+        "column": 504,
+        "descriptor": [
+          "u",
+          9,
+          1,
+          120
+        ],
+        "monomial": [
+          8,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "k9v2",
+        "column": 507,
+        "descriptor": [
+          "u",
+          9,
+          1,
+          123
+        ],
+        "monomial": [
+          6,
+          2,
+          0
+        ]
+      },
+      {
+        "name": "k9v3",
+        "column": 514,
+        "descriptor": [
+          "u",
+          9,
+          1,
+          130
+        ],
+        "monomial": [
+          4,
+          4,
+          0
+        ]
+      },
+      {
+        "name": "k9v4",
+        "column": 525,
+        "descriptor": [
+          "u",
+          9,
+          1,
+          141
+        ],
+        "monomial": [
+          2,
+          6,
+          0
+        ]
+      },
+      {
+        "name": "k9v5",
+        "column": 540,
+        "descriptor": [
+          "u",
+          9,
+          1,
+          156
+        ],
+        "monomial": [
+          0,
+          8,
+          0
+        ]
+      },
+      {
+        "name": "k9v6",
+        "column": 585,
+        "descriptor": [
+          "u",
+          9,
+          2,
+          156
+        ],
+        "monomial": [
+          0,
+          8,
+          0
+        ]
+      }
+    ]
+  },
+  "stage": 9,
+  "stats": [
+    {
+      "level": 3,
+      "compatibility_only": false,
+      "equations": 0,
+      "active": 0,
+      "substitutions": 0,
+      "max_degree": 0,
+      "terms": 0,
+      "Xterms": 29,
+      "seconds": 0.002873659133911133
+    },
+    {
+      "level": 4,
+      "compatibility_only": false,
+      "equations": 0,
+      "active": 0,
+      "substitutions": 0,
+      "max_degree": 0,
+      "terms": 0,
+      "Xterms": 91,
+      "seconds": 0.0035982131958007812
+    },
+    {
+      "level": 5,
+      "compatibility_only": false,
+      "equations": 0,
+      "active": 0,
+      "substitutions": 2,
+      "max_degree": 0,
+      "terms": 0,
+      "Xterms": 371,
+      "seconds": 0.021625518798828125
+    },
+    {
+      "level": 6,
+      "compatibility_only": false,
+      "equations": 0,
+      "active": 0,
+      "substitutions": 2,
+      "max_degree": 0,
+      "terms": 0,
+      "Xterms": 1493,
+      "seconds": 0.045235395431518555
+    },
+    {
+      "level": 7,
+      "compatibility_only": false,
+      "equations": 0,
+      "active": 0,
+      "substitutions": 6,
+      "max_degree": 0,
+      "terms": 0,
+      "Xterms": 11300,
+      "seconds": 0.5872366428375244
+    },
+    {
+      "level": 8,
+      "compatibility_only": false,
+      "equations": 0,
+      "active": 0,
+      "substitutions": 6,
+      "max_degree": 0,
+      "terms": 0,
+      "Xterms": 45675,
+      "seconds": 2.207278251647949
+    },
+    {
+      "level": 9,
+      "compatibility_only": false,
+      "equations": 5,
+      "active": 8,
+      "substitutions": 7,
+      "max_degree": 8,
+      "terms": 2455,
+      "Xterms": 154962,
+      "seconds": 9.16495394706726
+    }
+  ],
+  "variables": [
+    "k3v1",
+    "k3v2",
+    "k3v3",
+    "k4v1",
+    "k4v2",
+    "k4v3",
+    "rankW",
+    "iv_rankW"
+  ],
+  "equations": [
+    "k3v1^4*k3v2*rankW^3 + 1744*k3v1^3*k3v2^2*rankW^3 + 20687*k3v1^2*k3v2^3*rankW^3 + 4137*k3v1*k3v2^4*rankW^3 + 17202*k3v2^5*rankW^3 + 16004*k3v1^4*k3v3*rankW^3 + 1118*k3v1^3*k3v2*k3v3*rankW^3 + 4392*k3v1^2*k3v2^2*k3v3*rankW^3 + 24393*k3v1*k3v2^3*k3v3*rankW^3 + 5115*k3v2^4*k3v3*rankW^3 + 15012*k3v1^3*k3v3^2*rankW^3 + 22483*k3v1^2*k3v2*k3v3^2*rankW^3 + 31523*k3v1*k3v2^2*k3v3^2*rankW^3 + 9806*k3v2^3*k3v3^2*rankW^3 + 1556*k3v1^2*k3v3^3*rankW^3 + 9356*k3v1*k3v2*k3v3^3*rankW^3 + 11687*k3v2^2*k3v3^3*rankW^3 + 54*k3v1*k3v3^4*rankW^3 + 23761*k3v2*k3v3^4*rankW^3 + 22466*k3v3^5*rankW^3 + 2568*k3v1^3*k3v2*rankW^4 + 4776*k3v1^2*k3v2^2*rankW^4 + 17520*k3v1*k3v2^3*rankW^4 + 15312*k3v2^4*rankW^4 + 30725*k3v1^3*k3v3*rankW^4 + 19258*k3v1^2*k3v2*k3v3*rankW^4 + 22010*k3v1*k3v2^2*k3v3*rankW^4 + 29487*k3v2^3*k3v3*rankW^4 + 8603*k3v1^2*k3v3^2*rankW^4 + 4426*k3v1*k3v2*k3v3^2*rankW^4 + 26126*k3v2^2*k3v3^2*rankW^4 + 13254*k3v1*k3v3^3*rankW^4 + 20413*k3v2*k3v3^3*rankW^4 + 5580*k3v3^4*rankW^4 + 16927*k3v1^2*k3v2*rankW^5 + 18975*k3v1*k3v2^2*rankW^5 + 23615*k3v2^3*rankW^5 + 7541*k3v1^2*k3v3*rankW^5 + 28370*k3v1*k3v2*k3v3*rankW^5 + 20941*k3v2^2*k3v3*rankW^5 + 21595*k3v1*k3v3^2*rankW^5 + 18963*k3v2*k3v3^2*rankW^5 + 741*k3v3^3*rankW^5 + 21814*k3v1*k3v2*rankW^6 + 6732*k3v2^2*rankW^6 + 21102*k3v1*k3v3*rankW^6 + 9871*k3v2*k3v3*rankW^6 + 9386*k3v3^2*rankW^6 + 21844*k3v1^3*k3v2^2*rankW^2 + 19816*k3v1^2*k3v2^3*rankW^2 + 3334*k3v1*k3v2^4*rankW^2 + 5362*k3v2^5*rankW^2 + 6747*k3v1^2*k3v2^2*k3v3*rankW^2 + 4924*k3v1*k3v2^3*k3v3*rankW^2 + 28895*k3v2^4*k3v3*rankW^2 + 10223*k3v1^3*k3v3^2*rankW^2 + 20998*k3v1^2*k3v2*k3v3^2*rankW^2 + 3097*k3v1*k3v2^2*k3v3^2*rankW^2 + 13802*k3v2^3*k3v3^2*rankW^2 + 11330*k3v1^2*k3v3^3*rankW^2 + 14305*k3v1*k3v2*k3v3^3*rankW^2 + 23037*k3v2^2*k3v3^3*rankW^2 + 2297*k3v1*k3v3^4*rankW^2 + 7206*k3v2*k3v3^4*rankW^2 + 29602*k3v3^5*rankW^2 + 12003*k3v1^4*rankW^3 + 351*k3v1^3*k3v2*rankW^3 + 860*k3v1^2*k3v2^2*rankW^3 + 8737*k3v1*k3v2^3*rankW^3 + 17594*k3v2^4*rankW^3 + 86*k3v1^3*k3v3*rankW^3 + 24988*k3v1^2*k3v2*k3v3*rankW^3 + 23732*k3v1*k3v2^2*k3v3*rankW^3 + 20488*k3v2^3*k3v3*rankW^3 + 23676*k3v1^2*k3v3^2*rankW^3 + 14734*k3v1*k3v2*k3v3^2*rankW^3 + 7268*k3v2^2*k3v3^2*rankW^3 + 17053*k3v1*k3v3^3*rankW^3 + 3461*k3v2*k3v3^3*rankW^3 + 18902*k3v3^4*rankW^3 + 28011*k3v1^3*k4v1*rankW^3 + 26532*k3v1^2*k3v2*k4v1*rankW^3 + 1705*k3v1*k3v2^2*k4v1*rankW^3 + 3184*k3v2^3*k4v1*rankW^3 + 8336*k3v1^2*k3v3*k4v1*rankW^3 + 13152*k3v1*k3v2*k3v3*k4v1*rankW^3 + 12796*k3v2^2*k3v3*k4v1*rankW^3 + 12775*k3v1*k3v3^2*k4v1*rankW^3 + 30351*k3v2*k3v3^2*k4v1*rankW^3 + 27625*k3v3^3*k4v1*rankW^3 + 3915*k3v1^2*k3v2*k4v2*rankW^3 + 29391*k3v1*k3v2^2*k4v2*rankW^3 + 25476*k3v2^3*k4v2*rankW^3 + 14047*k3v1^2*k3v3*k4v2*rankW^3 + 26066*k3v1*k3v2*k3v3*k4v2*rankW^3 + 14679*k3v2^2*k3v3*k4v2*rankW^3 + 13421*k3v1*k3v3^2*k4v2*rankW^3 + 3482*k3v2*k3v3^2*k4v2*rankW^3 + 9813*k3v3^3*k4v2*rankW^3 + 22672*k3v1^3*k4v3*rankW^3 + 24470*k3v1^2*k3v2*k4v3*rankW^3 + 30568*k3v1*k3v2^2*k4v3*rankW^3 + 28770*k3v2^3*k4v3*rankW^3 + 23243*k3v1^2*k3v3*k4v3*rankW^3 + 25644*k3v1*k3v2*k3v3*k4v3*rankW^3 + 21967*k3v2^2*k3v3*k4v3*rankW^3 + 10885*k3v1*k3v3^2*k4v3*rankW^3 + 12383*k3v2*k3v3^2*k4v3*rankW^3 + 15402*k3v3^3*k4v3*rankW^3 + 21418*k3v1^3*rankW^4 + 28163*k3v1^2*k3v2*rankW^4 + 18568*k3v1*k3v2^2*rankW^4 + 3065*k3v2^3*rankW^4 + 18318*k3v1^2*k3v3*rankW^4 + 30486*k3v1*k3v2*k3v3*rankW^4 + 3360*k3v2^2*k3v3*rankW^4 + 31073*k3v1*k3v3^2*rankW^4 + 3604*k3v2*k3v3^2*rankW^4 + 6375*k3v3^3*rankW^4 + 8278*k3v1^2*k4v1*rankW^4 + 26068*k3v1*k3v2*k4v1*rankW^4 + 27549*k3v2^2*k4v1*rankW^4 + 3912*k3v1*k3v3*k4v1*rankW^4 + 6366*k3v2*k3v3*k4v1*rankW^4 + 20630*k3v3^2*k4v1*rankW^4 + 2624*k3v1*k3v2*k4v2*rankW^4 + 5877*k3v2^2*k4v2*rankW^4 + 30697*k3v1*k3v3*k4v2*rankW^4 + 24955*k3v2*k3v3*k4v2*rankW^4 + 10060*k3v3^2*k4v2*rankW^4 + 18580*k3v1^2*k4v3*rankW^4 + 2855*k3v1*k3v2*k4v3*rankW^4 + 24785*k3v2^2*k4v3*rankW^4 + 19598*k3v1*k3v3*k4v3*rankW^4 + 16866*k3v2*k3v3*k4v3*rankW^4 + 17816*k3v3^2*k4v3*rankW^4 + 30887*k3v1^2*rankW^5 + 28479*k3v1*k3v2*rankW^5 + 24423*k3v2^2*rankW^5 + 25981*k3v1*k3v3*rankW^5 + 19960*k3v2*k3v3*rankW^5 + 21525*k3v3^2*rankW^5 + 12644*k3v1*k4v1*rankW^5 + 10799*k3v2*k4v1*rankW^5 + 8610*k3v3*k4v1*rankW^5 + 31394*k3v2*k4v2*rankW^5 + 16312*k3v3*k4v2*rankW^5 + 6455*k3v1*k4v3*rankW^5 + 6865*k3v2*k4v3*rankW^5 + 13237*k3v3*k4v3*rankW^5 + 10640*k3v1*rankW^6 + 18483*k3v2*rankW^6 + 11727*k3v3*rankW^6 + 20231*k3v1^3*k3v2^2*rankW + 30936*k3v1^2*k3v2^3*rankW + 20406*k3v1*k3v2^4*rankW + 29319*k3v2^5*rankW + 30226*k3v1^3*k3v2*k3v3*rankW + 25806*k3v1^2*k3v2^2*k3v3*rankW + 24374*k3v1*k3v2^3*k3v3*rankW + 7083*k3v2^4*k3v3*rankW + 31528*k3v1^3*k3v3^2*rankW + 24143*k3v1^2*k3v2*k3v3^2*rankW + 28085*k3v1*k3v2^2*k3v3^2*rankW + 17754*k3v2^3*k3v3^2*rankW + 29467*k3v1^2*k3v3^3*rankW + 2794*k3v1*k3v2*k3v3^3*rankW + 10070*k3v2^2*k3v3^3*rankW + 20451*k3v1*k3v3^4*rankW + 18995*k3v2*k3v3^4*rankW + 16571*k3v3^5*rankW + 28744*k3v1^4*rankW^2 + 13913*k3v1^3*k3v2*rankW^2 + 7563*k3v1^2*k3v2^2*rankW^2 + 4323*k3v1*k3v2^3*rankW^2 + 5580*k3v2^4*rankW^2 + 17764*k3v1^3*k3v3*rankW^2 + 3899*k3v1^2*k3v2*k3v3*rankW^2 + 13507*k3v1*k3v2^2*k3v3*rankW^2 + 23636*k3v2^3*k3v3*rankW^2 + 10181*k3v1^2*k3v3^2*rankW^2 + 11697*k3v1*k3v2*k3v3^2*rankW^2 + 20008*k3v2^2*k3v3^2*rankW^2 + 16128*k3v1*k3v3^3*rankW^2 + 2727*k3v2*k3v3^3*rankW^2 + 10131*k3v3^4*rankW^2 + 20256*k3v1^3*k4v1*rankW^2 + 24094*k3v1^2*k3v2*k4v1*rankW^2 + 28716*k3v1*k3v2^2*k4v1*rankW^2 + 14149*k3v2^3*k4v1*rankW^2 + 19021*k3v1^2*k3v3*k4v1*rankW^2 + 8424*k3v1*k3v2*k3v3*k4v1*rankW^2 + 24524*k3v2^2*k3v3*k4v1*rankW^2 + 2630*k3v1*k3v3^2*k4v1*rankW^2 + 4441*k3v2*k3v3^2*k4v1*rankW^2 + 10473*k3v3^3*k4v1*rankW^2 + 25479*k3v1^2*k3v2*k4v2*rankW^2 + 12908*k3v1*k3v2^2*k4v2*rankW^2 + 5192*k3v2^3*k4v2*rankW^2 + 3265*k3v1^2*k3v3*k4v2*rankW^2 + 14422*k3v1*k3v2*k3v3*k4v2*rankW^2 + 9251*k3v2^2*k3v3*k4v2*rankW^2 + 6528*k3v1*k3v3^2*k4v2*rankW^2 + 21830*k3v2*k3v3^2*k4v2*rankW^2 + 26305*k3v3^3*k4v2*rankW^2 + 23294*k3v1^3*k4v3*rankW^2 + 6941*k3v1^2*k3v2*k4v3*rankW^2 + 30169*k3v1*k3v2^2*k4v3*rankW^2 + 2671*k3v2^3*k4v3*rankW^2 + 25407*k3v1^2*k3v3*k4v3*rankW^2 + 1477*k3v1*k3v2*k3v3*k4v3*rankW^2 + 24110*k3v2^2*k3v3*k4v3*rankW^2 + 23699*k3v1*k3v3^2*k4v3*rankW^2 + 23054*k3v2*k3v3^2*k4v3*rankW^2 + 22309*k3v3^3*k4v3*rankW^2 + 27699*k3v1^3*rankW^3 + 2956*k3v1^2*k3v2*rankW^3 + 1752*k3v1*k3v2^2*rankW^3 + 13014*k3v2^3*rankW^3 + 13179*k3v1^2*k3v3*rankW^3 + 11385*k3v1*k3v2*k3v3*rankW^3 + 28336*k3v2^2*k3v3*rankW^3 + 31272*k3v1*k3v3^2*rankW^3 + 12539*k3v2*k3v3^2*rankW^3 + 29335*k3v3^3*rankW^3 + 27251*k3v1^2*k4v1*rankW^3 + 27831*k3v1*k3v2*k4v1*rankW^3 + 4859*k3v2^2*k4v1*rankW^3 + 25411*k3v1*k3v3*k4v1*rankW^3 + 17514*k3v2*k3v3*k4v1*rankW^3 + 12666*k3v3^2*k4v1*rankW^3 + 28729*k3v1*k4v1^2*rankW^3 + 18970*k3v2*k4v1^2*rankW^3 + 13533*k3v3*k4v1^2*rankW^3 + 2533*k3v1^2*k4v2*rankW^3 + 28111*k3v1*k3v2*k4v2*rankW^3 + 24653*k3v2^2*k4v2*rankW^3 + 21244*k3v1*k3v3*k4v2*rankW^3 + 31141*k3v2*k3v3*k4v2*rankW^3 + 30347*k3v3^2*k4v2*rankW^3 + 20246*k3v1*k4v1*k4v2*rankW^3 + 13740*k3v2*k4v1*k4v2*rankW^3 + 22142*k3v3*k4v1*k4v2*rankW^3 + 20255*k3v2*k4v2^2*rankW^3 + 5877*k3v3*k4v2^2*rankW^3 + 10178*k3v1^2*k4v3*rankW^3 + 3697*k3v1*k3v2*k4v3*rankW^3 + 26483*k3v2^2*k4v3*rankW^3 + 21050*k3v1*k3v3*k4v3*rankW^3 + 1582*k3v2*k3v3*k4v3*rankW^3 + 2413*k3v3^2*k4v3*rankW^3 + 19605*k3v1*k4v1*k4v3*rankW^3 + 2603*k3v2*k4v1*k4v3*rankW^3 + 19698*k3v3*k4v1*k4v3*rankW^3 + 3921*k3v1*k4v2*k4v3*rankW^3 + 19593*k3v2*k4v2*k4v3*rankW^3 + 7207*k3v3*k4v2*k4v3*rankW^3 + 29395*k3v1*k4v3^2*rankW^3 + 24171*k3v2*k4v3^2*rankW^3 + 3253*k3v3*k4v3^2*rankW^3 + 19965*k3v1^2*rankW^4 + 19569*k3v1*k3v2*rankW^4 + 19499*k3v2^2*rankW^4 + 13656*k3v1*k3v3*rankW^4 + 490*k3v2*k3v3*rankW^4 + 30780*k3v3^2*rankW^4 + 14386*k3v1*k4v1*rankW^4 + 11185*k3v2*k4v1*rankW^4 + 21527*k3v3*k4v1*rankW^4 + 15123*k3v1*k4v2*rankW^4 + 1473*k3v2*k4v2*rankW^4 + 28994*k3v3*k4v2*rankW^4 + 28223*k3v1*k4v3*rankW^4 + 931*k3v2*k4v3*rankW^4 + 17717*k3v3*k4v3*rankW^4 + 12500*k3v1*rankW^5 + 30285*k3v2*rankW^5 + 2088*k3v3*rankW^5 + 7510*k4v1*rankW^5 + 12234*k4v2*rankW^5 + 20066*k4v3*rankW^5 + 19514*rankW^6 + 7212*k3v1^2*k3v2^3 + 29264*k3v1*k3v2^4 + 21453*k3v2^5 + 12371*k3v1^2*k3v2^2*k3v3 + 15310*k3v1*k3v2^3*k3v3 + 26670*k3v2^4*k3v3 + 5834*k3v1^2*k3v2*k3v3^2 + 19481*k3v1*k3v2^2*k3v3^2 + 2453*k3v2^3*k3v3^2 + 20465*k3v1^2*k3v3^3 + 23914*k3v1*k3v2*k3v3^3 + 14059*k3v2^2*k3v3^3 + 10421*k3v1*k3v3^4 + 23401*k3v2*k3v3^4 + 13254*k3v3^5 + 6727*k3v1^3*k3v2*rankW + 21693*k3v1^2*k3v2^2*rankW + 6158*k3v1*k3v2^3*rankW + 26677*k3v2^4*rankW + 12299*k3v1^3*k3v3*rankW + 21007*k3v1^2*k3v2*k3v3*rankW + 2281*k3v1*k3v2^2*k3v3*rankW + 23762*k3v2^3*k3v3*rankW + 10795*k3v1^2*k3v3^2*rankW + 21691*k3v1*k3v2*k3v3^2*rankW + 20019*k3v2^2*k3v3^2*rankW + 23192*k3v1*k3v3^3*rankW + 9744*k3v2*k3v3^3*rankW + 13281*k3v3^4*rankW + 28201*k3v1^3*k4v1*rankW + 28605*k3v1^2*k3v2*k4v1*rankW + 3173*k3v1*k3v2^2*k4v1*rankW + 28345*k3v2^3*k4v1*rankW + 8191*k3v1^2*k3v3*k4v1*rankW + 29842*k3v1*k3v2*k3v3*k4v1*rankW + 23742*k3v2^2*k3v3*k4v1*rankW + 13107*k3v1*k3v3^2*k4v1*rankW + 25716*k3v2*k3v3^2*k4v1*rankW + 26180*k3v3^3*k4v1*rankW + 18428*k3v1*k3v2^2*k4v2*rankW + 9335*k3v2^3*k4v2*rankW + 17127*k3v1*k3v2*k3v3*k4v2*rankW + 19584*k3v2^2*k3v3*k4v2*rankW + 15785*k3v1*k3v3^2*k4v2*rankW + 1792*k3v2*k3v3^2*k4v2*rankW + 31602*k3v3^3*k4v2*rankW + 8137*k3v1^3*k4v3*rankW + 6256*k3v1^2*k3v2*k4v3*rankW + 21306*k3v1*k3v2^2*k4v3*rankW + 30388*k3v2^3*k4v3*rankW + 1276*k3v1^2*k3v3*k4v3*rankW + 24107*k3v1*k3v2*k3v3*k4v3*rankW + 28028*k3v2^2*k3v3*k4v3*rankW + 10675*k3v1*k3v3^2*k4v3*rankW + 10849*k3v2*k3v3^2*k4v3*rankW + 15556*k3v3^3*k4v3*rankW + 17896*k3v1^3*rankW^2 + 10540*k3v1^2*k3v2*rankW^2 + 9904*k3v1*k3v2^2*rankW^2 + 8570*k3v2^3*rankW^2 + 21583*k3v1^2*k3v3*rankW^2 + 26593*k3v1*k3v2*k3v3*rankW^2 + 14061*k3v2^2*k3v3*rankW^2 + 12198*k3v1*k3v3^2*rankW^2 + 27769*k3v2*k3v3^2*rankW^2 + 10258*k3v3^3*rankW^2 + 4653*k3v1^2*k4v1*rankW^2 + 19872*k3v1*k3v2*k4v1*rankW^2 + 15171*k3v2^2*k4v1*rankW^2 + 27003*k3v1*k3v3*k4v1*rankW^2 + 15505*k3v2*k3v3*k4v1*rankW^2 + 14296*k3v3^2*k4v1*rankW^2 + 22108*k3v1*k4v1^2*rankW^2 + 24265*k3v2*k4v1^2*rankW^2 + 6052*k3v3*k4v1^2*rankW^2 + 20246*k3v1^2*k4v2*rankW^2 + 18343*k3v1*k3v2*k4v2*rankW^2 + 31820*k3v2^2*k4v2*rankW^2 + 17942*k3v1*k3v3*k4v2*rankW^2 + 4802*k3v2*k3v3*k4v2*rankW^2 + 27735*k3v3^2*k4v2*rankW^2 + 3250*k3v1*k4v1*k4v2*rankW^2 + 30730*k3v2*k4v1*k4v2*rankW^2 + 29897*k3v3*k4v1*k4v2*rankW^2 + 19590*k3v2*k4v2^2*rankW^2 + 22214*k3v3*k4v2^2*rankW^2 + 18922*k3v1^2*k4v3*rankW^2 + 12998*k3v1*k3v2*k4v3*rankW^2 + 12388*k3v2^2*k4v3*rankW^2 + 4876*k3v1*k3v3*k4v3*rankW^2 + 30829*k3v2*k3v3*k4v3*rankW^2 + 22053*k3v3^2*k4v3*rankW^2 + 27915*k3v1*k4v1*k4v3*rankW^2 + 19588*k3v2*k4v1*k4v3*rankW^2 + 1437*k3v3*k4v1*k4v3*rankW^2 + 26145*k3v1*k4v2*k4v3*rankW^2 + 3356*k3v2*k4v2*k4v3*rankW^2 + 14429*k3v3*k4v2*k4v3*rankW^2 + 18654*k3v1*k4v3^2*rankW^2 + 25140*k3v2*k4v3^2*rankW^2 + 11625*k3v3*k4v3^2*rankW^2 + 3583*k3v1^2*rankW^3 + 27388*k3v1*k3v2*rankW^3 + 5054*k3v2^2*rankW^3 + 22970*k3v1*k3v3*rankW^3 + 13510*k3v2*k3v3*rankW^3 + 19049*k3v3^2*rankW^3 + 27950*k3v1*k4v1*rankW^3 + 17653*k3v2*k4v1*rankW^3 + 10199*k3v3*k4v1*rankW^3 + 5794*k4v1^2*rankW^3 + 11277*k3v1*k4v2*rankW^3 + 18647*k3v2*k4v2*rankW^3 + 23265*k3v3*k4v2*rankW^3 + 17822*k4v1*k4v2*rankW^3 + 12410*k4v2^2*rankW^3 + 10033*k3v1*k4v3*rankW^3 + 7651*k3v2*k4v3*rankW^3 + 7477*k3v3*k4v3*rankW^3 + 4567*k4v1*k4v3*rankW^3 + 13832*k4v2*k4v3*rankW^3 + 10159*k4v3^2*rankW^3 + 17911*k3v1*rankW^4 + 24715*k3v2*rankW^4 + 7349*k3v3*rankW^4 + 23667*k4v1*rankW^4 + 8575*k4v2*rankW^4 + 29865*k4v3*rankW^4 + 18566*rankW^5 + 5625*k3v1^2*k3v2^2 + 20227*k3v1*k3v2^3 + 20398*k3v2^4 + 490*k3v1^2*k3v2*k3v3 + 26911*k3v1*k3v2^2*k3v3 + 4241*k3v2^3*k3v3 + 31213*k3v1^2*k3v3^2 + 23725*k3v1*k3v2*k3v3^2 + 8864*k3v2^2*k3v3^2 + 17598*k3v1*k3v3^3 + 17943*k3v2*k3v3^3 + 19778*k3v3^4 + 6180*k3v1^2*k3v2*k4v1 + 557*k3v1*k3v2^2*k4v1 + 27101*k3v2^3*k4v1 + 4635*k3v1^2*k3v3*k4v1 + 5211*k3v1*k3v2*k3v3*k4v1 + 5933*k3v2^2*k3v3*k4v1 + 23510*k3v1*k3v3^2*k4v1 + 8906*k3v2*k3v3^2*k4v1 + 16954*k3v3^3*k4v1 + 4312*k3v1^2*k3v2*k4v3 + 15622*k3v1*k3v2^2*k4v3 + 7822*k3v2^3*k4v3 + 3234*k3v1^2*k3v3*k4v3 + 28789*k3v1*k3v2*k3v3*k4v3 + 17834*k3v2^2*k3v3*k4v3 + 21056*k3v1*k3v3^2*k4v3 + 24673*k3v2*k3v3^2*k4v3 + 2312*k3v3^3*k4v3 + 27523*k3v1^3*rankW + 21959*k3v1^2*k3v2*rankW + 11396*k3v1*k3v2^2*rankW + 7222*k3v2^3*rankW + 18419*k3v1^2*k3v3*rankW + 25952*k3v1*k3v2*k3v3*rankW + 13697*k3v2^2*k3v3*rankW + 1444*k3v1*k3v3^2*rankW + 2130*k3v2*k3v3^2*rankW + 20920*k3v3^3*rankW + 17957*k3v1^2*k4v1*rankW + 31744*k3v1*k3v2*k4v1*rankW + 6579*k3v2^2*k4v1*rankW + 29243*k3v1*k3v3*k4v1*rankW + 15066*k3v2*k3v3*k4v1*rankW + 30362*k3v3^2*k4v1*rankW + 12333*k3v1*k4v1^2*rankW + 2485*k3v2*k4v1^2*rankW + 3073*k3v3*k4v1^2*rankW + 28311*k3v1^2*k4v2*rankW + 19685*k3v1*k3v2*k4v2*rankW + 23342*k3v2^2*k4v2*rankW + 15706*k3v1*k3v3*k4v2*rankW + 13485*k3v2*k3v3*k4v2*rankW + 24387*k3v3^2*k4v2*rankW + 11424*k3v1*k4v1*k4v2*rankW + 16136*k3v2*k4v1*k4v2*rankW + 7972*k3v3*k4v1*k4v2*rankW + 27870*k3v1^2*k4v3*rankW + 20940*k3v1*k3v2*k4v3*rankW + 538*k3v2^2*k4v3*rankW + 132*k3v1*k3v3*k4v3*rankW + 31693*k3v2*k3v3*k4v3*rankW + 19363*k3v3^2*k4v3*rankW + 16184*k3v1*k4v1*k4v3*rankW + 14373*k3v2*k4v1*k4v3*rankW + 7790*k3v3*k4v1*k4v3*rankW + 7598*k3v1*k4v2*k4v3*rankW + 2835*k3v2*k4v2*k4v3*rankW + 26477*k3v3*k4v2*k4v3*rankW + 27844*k3v1*k4v3^2*rankW + 17729*k3v2*k4v3^2*rankW + 23620*k3v3*k4v3^2*rankW + 10784*k3v1^2*rankW^2 + 3604*k3v1*k3v2*rankW^2 + 7447*k3v2^2*rankW^2 + 18928*k3v1*k3v3*rankW^2 + 24289*k3v2*k3v3*rankW^2 + 14222*k3v3^2*rankW^2 + 24730*k3v1*k4v1*rankW^2 + 20299*k3v2*k4v1*rankW^2 + 20332*k3v3*k4v1*rankW^2 + 9220*k4v1^2*rankW^2 + 14381*k3v1*k4v2*rankW^2 + 3325*k3v2*k4v2*rankW^2 + 21246*k3v3*k4v2*rankW^2 + 24089*k4v1*k4v2*rankW^2 + 656*k4v2^2*rankW^2 + 13729*k3v1*k4v3*rankW^2 + 14940*k3v2*k4v3*rankW^2 + 29676*k3v3*k4v3*rankW^2 + 28899*k4v1*k4v3*rankW^2 + 21093*k4v2*k4v3*rankW^2 + 7827*k4v3^2*rankW^2 + 11396*k3v1*rankW^3 + 16104*k3v2*rankW^3 + 18272*k3v3*rankW^3 + 26397*k4v1*rankW^3 + 19622*k4v2*rankW^3 + 12994*k4v3*rankW^3 + 20836*rankW^4 + 16493*k3v1^2*k3v2 + 17406*k3v1*k3v2^2 + 28933*k3v2^3 + 20372*k3v1^2*k3v3 + 24132*k3v1*k3v2*k3v3 + 23386*k3v2^2*k3v3 + 16846*k3v1*k3v3^2 + 10647*k3v2*k3v3^2 + 12170*k3v3^3 + 14469*k3v1*k3v2*k4v1 + 9948*k3v2^2*k4v1 + 28987*k3v1*k3v3*k4v1 + 14236*k3v2*k3v3*k4v1 + 13411*k3v3^2*k4v1 + 4526*k3v1*k4v1^2 + 29246*k3v2*k4v1^2 + 15764*k3v3*k4v1^2 + 9700*k3v1*k3v2*k4v2 + 18106*k3v2^2*k4v2 + 7275*k3v1*k3v3*k4v2 + 4366*k3v2*k3v3*k4v2 + 7275*k3v3^2*k4v2 + 4705*k3v1*k3v2*k4v3 + 23337*k3v2^2*k4v3 + 7633*k3v1*k3v3*k4v3 + 21157*k3v2*k3v3*k4v3 + 701*k3v3^2*k4v3 + 16560*k3v1*k4v1*k4v3 + 1255*k3v2*k4v1*k4v3 + 7840*k3v3*k4v1*k4v3 + 12501*k3v1*k4v3^2 + 6754*k3v2*k4v3^2 + 1789*k3v3*k4v3^2 + 4397*k3v1^2*rankW + 30578*k3v1*k3v2*rankW + 2705*k3v2^2*rankW + 19166*k3v1*k3v3*rankW + 25802*k3v2*k3v3*rankW + 29116*k3v3^2*rankW + 13434*k3v1*k4v1*rankW + 7622*k3v2*k4v1*rankW + 5350*k3v3*k4v1*rankW + 22283*k4v1^2*rankW + 13458*k3v1*k4v2*rankW + 13138*k3v2*k4v2*rankW + 29977*k3v3*k4v2*rankW + 31621*k4v1*k4v2*rankW + 11094*k4v2^2*rankW + 9248*k3v1*k4v3*rankW + 26859*k3v2*k4v3*rankW + 6000*k3v3*k4v3*rankW + 21571*k4v1*k4v3*rankW + 19974*k4v2*k4v3*rankW + 21191*k4v3^2*rankW + 31650*k3v1*rankW^2 + 11177*k3v2*rankW^2 + 1793*k3v3*rankW^2 + 2610*k4v1*rankW^2 + 7454*k4v2*rankW^2 + 29990*k4v3*rankW^2 + 14773*rankW^3 + 12733*k3v1*k3v2 + 4409*k3v2^2 + 24969*k3v1*k3v3 + 3214*k3v2*k3v3 + 25691*k3v3^2 + 401*k3v1*k4v1 + 28030*k3v2*k4v1 + 13307*k3v3*k4v1 + 6047*k4v1^2 + 30673*k3v2*k4v2 + 31462*k3v3*k4v2 + 2546*k4v1*k4v2 + 14129*k3v1*k4v3 + 4225*k3v2*k4v3 + 12409*k3v3*k4v3 + 6085*k4v1*k4v3 + 121*k4v2*k4v3 + 23670*k4v3^2 + 2951*k3v1*rankW + 13039*k3v2*rankW + 25873*k3v3*rankW + 14659*k4v1*rankW + 6923*k4v2*rankW + 31490*k4v3*rankW + 9637*rankW^2 + 30292*k3v1 + 14876*k3v2 + 22109*k3v3 + 8509*k4v1 + 20823*k4v2 + 5608*k4v3 + 6573*rankW + 23042",
+    "k3v1^4*k3v2*rankW^2 + 10671*k3v1^3*k3v2^2*rankW^2 + 14226*k3v1^2*k3v2^3*rankW^2 + 28452*k3v1*k3v2^4*rankW^2 + 24896*k3v2^5*rankW^2 + 16004*k3v1^4*k3v3*rankW^2 + 17752*k3v1^2*k3v2^2*k3v3*rankW^2 + 24875*k3v1*k3v2^3*k3v3*rankW^2 + 23128*k3v2^4*k3v3*rankW^2 + 5337*k3v1^3*k3v3^2*rankW^2 + 29701*k3v1^2*k3v2*k3v3^2*rankW^2 + 22425*k3v1*k3v2^2*k3v3^2*rankW^2 + 30326*k3v2^3*k3v3^2*rankW^2 + 10936*k3v1^2*k3v3^3*rankW^2 + 4933*k3v1*k3v2*k3v3^3*rankW^2 + 30742*k3v2^2*k3v3^3*rankW^2 + 1686*k3v1*k3v3^4*rankW^2 + 18543*k3v2*k3v3^4*rankW^2 + 27929*k3v3^5*rankW^2 + 29887*k3v1^3*k3v2*rankW^3 + 7142*k3v1^2*k3v2^2*rankW^3 + 20638*k3v1*k3v2^3*rankW^3 + 11374*k3v2^4*rankW^3 + 1061*k3v1^3*k3v3*rankW^3 + 5151*k3v1^2*k3v2*k3v3*rankW^3 + 225*k3v1*k3v2^2*k3v3*rankW^3 + 28000*k3v2^3*k3v3*rankW^3 + 3340*k3v1^2*k3v3^2*rankW^3 + 16670*k3v1*k3v2*k3v3^2*rankW^3 + 1909*k3v2^2*k3v3^2*rankW^3 + 21744*k3v1*k3v3^3*rankW^3 + 31476*k3v2*k3v3^3*rankW^3 + 13463*k3v3^4*rankW^3 + 12545*k3v1^2*k3v2*rankW^4 + 21638*k3v1*k3v2^2*rankW^4 + 1111*k3v2^3*rankW^4 + 9732*k3v1^2*k3v3*rankW^4 + 31445*k3v1*k3v2*k3v3*rankW^4 + 24694*k3v2^2*k3v3*rankW^4 + 27453*k3v1*k3v3^2*rankW^4 + 29663*k3v2*k3v3^2*rankW^4 + 22010*k3v3^3*rankW^4 + 25793*k3v1*k3v2*rankW^5 + 17219*k3v2^2*rankW^5 + 3108*k3v1*k3v3*rankW^5 + 1108*k3v2*k3v3*rankW^5 + 19148*k3v3^2*rankW^5 + 64*k3v1^3*k3v2^2*rankW + 10691*k3v1^2*k3v2^3*rankW + 3521*k3v1*k3v2^4*rankW + 24903*k3v2^5*rankW + 3489*k3v1^3*k3v2*k3v3*rankW + 15738*k3v1^2*k3v2^2*k3v3*rankW + 17424*k3v1*k3v2^3*k3v3*rankW + 17210*k3v2^4*k3v3*rankW + 29027*k3v1^3*k3v3^2*rankW + 5530*k3v1^2*k3v2*k3v3^2*rankW + 9257*k3v1*k3v2^2*k3v3^2*rankW + 15334*k3v2^3*k3v3^2*rankW + 21372*k3v1^2*k3v3^3*rankW + 25517*k3v1*k3v2*k3v3^3*rankW + 13373*k3v2^2*k3v3^3*rankW + 645*k3v1*k3v3^4*rankW + 13284*k3v2*k3v3^4*rankW + 30765*k3v3^5*rankW + 12003*k3v1^4*rankW^2 + 5550*k3v1^3*k3v2*rankW^2 + 4323*k3v1^2*k3v2^2*rankW^2 + 11301*k3v1*k3v2^3*rankW^2 + 141*k3v2^4*rankW^2 + 22566*k3v1^3*k3v3*rankW^2 + 5912*k3v1^2*k3v2*k3v3*rankW^2 + 27711*k3v1*k3v2^2*k3v3*rankW^2 + 19910*k3v2^3*k3v3*rankW^2 + 26165*k3v1^2*k3v3^2*rankW^2 + 1515*k3v1*k3v2*k3v3^2*rankW^2 + 27091*k3v2^2*k3v3^2*rankW^2 + 30751*k3v1*k3v3^3*rankW^2 + 29593*k3v2*k3v3^3*rankW^2 + 14207*k3v3^4*rankW^2 + 28011*k3v1^3*k4v1*rankW^2 + 14658*k3v1^2*k3v2*k4v1*rankW^2 + 9325*k3v1*k3v2^2*k4v1*rankW^2 + 22678*k3v2^3*k4v1*rankW^2 + 2666*k3v1^2*k3v3*k4v1*rankW^2 + 5214*k3v1*k3v2*k3v3*k4v1*rankW^2 + 2836*k3v2^2*k3v3*k4v1*rankW^2 + 30352*k3v1*k3v3^2*k4v1*rankW^2 + 335*k3v2*k3v3^2*k4v1*rankW^2 + 17621*k3v3^3*k4v1*rankW^2 + 32003*k3v1^2*k3v2*k4v2*rankW^2 + 32005*k3v1*k3v2^2*k4v2*rankW^2 + 2*k3v2^3*k4v2*rankW^2 + 3*k3v1^2*k3v3*k4v2*rankW^2 + 93*k3v2^2*k3v3*k4v2*rankW^2 + 15998*k3v1*k3v3^2*k4v2*rankW^2 + 16862*k3v2*k3v3^2*k4v2*rankW^2 + 31463*k3v3^3*k4v2*rankW^2 + 22672*k3v1^3*k4v3*rankW^2 + 27121*k3v1^2*k3v2*k4v3*rankW^2 + 7560*k3v1*k3v2^2*k4v3*rankW^2 + 3111*k3v2^3*k4v3*rankW^2 + 9782*k3v1^2*k3v3*k4v3*rankW^2 + 30271*k3v1*k3v2*k3v3*k4v3*rankW^2 + 20425*k3v2^2*k3v3*k4v3*rankW^2 + 5885*k3v1*k3v3^2*k4v3*rankW^2 + 5509*k3v2*k3v3^2*k4v3*rankW^2 + 4614*k3v3^3*k4v3*rankW^2 + 31179*k3v1^3*rankW^3 + 14556*k3v1^2*k3v2*rankW^3 + 5694*k3v1*k3v2^2*rankW^3 + 8675*k3v2^3*rankW^3 + 19392*k3v1^2*k3v3*rankW^3 + 8236*k3v1*k3v2*k3v3*rankW^3 + 11017*k3v2^2*k3v3*rankW^3 + 30413*k3v1*k3v3^2*rankW^3 + 27078*k3v2*k3v3^2*rankW^3 + 23588*k3v3^3*rankW^3 + 1624*k3v1^2*k4v1*rankW^3 + 4355*k3v1*k3v2*k4v1*rankW^3 + 2650*k3v2^2*k4v1*rankW^3 + 30714*k3v1*k3v3*k4v1*rankW^3 + 11224*k3v2*k3v3*k4v1*rankW^3 + 15081*k3v3^2*k4v1*rankW^3 + 6366*k3v1*k3v2*k4v2*rankW^3 + 6339*k3v2^2*k4v2*rankW^3 + 28826*k3v1*k3v3*k4v2*rankW^3 + 8936*k3v2*k3v3*k4v2*rankW^3 + 17954*k3v3^2*k4v2*rankW^3 + 20798*k3v1^2*k4v3*rankW^3 + 11340*k3v1*k3v2*k4v3*rankW^3 + 22569*k3v2^2*k4v3*rankW^3 + 20710*k3v1*k3v3*k4v3*rankW^3 + 9907*k3v2*k3v3*k4v3*rankW^3 + 22297*k3v3^2*k4v3*rankW^3 + 15149*k3v1^2*rankW^4 + 6853*k3v1*k3v2*rankW^4 + 9686*k3v2^2*rankW^4 + 20335*k3v1*k3v3*rankW^4 + 24999*k3v2*k3v3*rankW^4 + 4507*k3v3^2*rankW^4 + 20720*k3v1*k4v1*rankW^4 + 5859*k3v2*k4v1*rankW^4 + 16003*k3v3*k4v1*rankW^4 + 5716*k3v2*k4v2*rankW^4 + 29151*k3v3*k4v2*rankW^4 + 3763*k3v1*k4v3*rankW^4 + 10622*k3v2*k4v3*rankW^4 + 25722*k3v3*k4v3*rankW^4 + 16393*k3v1*rankW^5 + 4497*k3v2*rankW^5 + 10610*k3v3*rankW^5 + 1024*k3v1^2*k3v2^3 + 9987*k3v1*k3v2^4 + 14340*k3v2^5 + 16133*k3v1^2*k3v2^2*k3v3 + 6836*k3v1*k3v2^3*k3v3 + 10155*k3v2^4*k3v3 + 20513*k3v1^2*k3v2*k3v3^2 + 8243*k3v1*k3v2^2*k3v3^2 + 20502*k3v2^3*k3v3^2 + 24747*k3v1^2*k3v3^3 + 1664*k3v1*k3v2*k3v3^3 + 18295*k3v2^2*k3v3^3 + 8119*k3v1*k3v3^4 + 18543*k3v2*k3v3^4 + 2270*k3v3^5 + 8082*k3v1^3*k3v2*rankW + 6807*k3v1^2*k3v2^2*rankW + 18259*k3v1*k3v2^3*rankW + 24867*k3v2^4*rankW + 22976*k3v1^3*k3v3*rankW + 2323*k3v1^2*k3v2*k3v3*rankW + 13324*k3v1*k3v2^2*k3v3*rankW + 3454*k3v2^3*k3v3*rankW + 28687*k3v1^2*k3v3^2*rankW + 27561*k3v1*k3v2*k3v3^2*rankW + 16590*k3v2^2*k3v3^2*rankW + 4856*k3v1*k3v3^3*rankW + 25918*k3v2*k3v3^3*rankW + 19130*k3v3^4*rankW + 4049*k3v1^3*k4v1*rankW + 17394*k3v1^2*k3v2*k4v1*rankW + 22097*k3v1*k3v2^2*k4v1*rankW + 9520*k3v2^3*k4v1*rankW + 31503*k3v1^2*k3v3*k4v1*rankW + 5109*k3v1*k3v2*k3v3*k4v1*rankW + 12911*k3v2^2*k3v3*k4v1*rankW + 18492*k3v1*k3v3^2*k4v1*rankW + 25029*k3v2*k3v3^2*k4v1*rankW + 4819*k3v3^3*k4v1*rankW + 31817*k3v1*k3v2^2*k4v2*rankW + 64*k3v2^3*k4v2*rankW + 21542*k3v1*k3v2*k3v3*k4v2*rankW + 23846*k3v2^2*k3v3*k4v2*rankW + 8946*k3v1*k3v3^2*k4v2*rankW + 16370*k3v2*k3v3^2*k4v2*rankW + 18119*k3v3^3*k4v2*rankW + 13561*k3v1^3*k4v3*rankW + 11876*k3v1^2*k3v2*k4v3*rankW + 4611*k3v1*k3v2^2*k4v3*rankW + 16795*k3v2^3*k4v3*rankW + 20716*k3v1^2*k3v3*k4v3*rankW + 27547*k3v1*k3v2*k3v3*k4v3*rankW + 6191*k3v2^2*k3v3*k4v3*rankW + 145*k3v1*k3v3^2*k4v3*rankW + 9561*k3v2*k3v3^2*k4v3*rankW + 1492*k3v3^3*k4v3*rankW + 1453*k3v1^3*rankW^2 + 14369*k3v1^2*k3v2*rankW^2 + 23670*k3v1*k3v2^2*rankW^2 + 26017*k3v2^3*rankW^2 + 13264*k3v1^2*k3v3*rankW^2 + 18994*k3v1*k3v2*k3v3*rankW^2 + 30127*k3v2^2*k3v3*rankW^2 + 26972*k3v1*k3v3^2*rankW^2 + 13214*k3v2*k3v3^2*rankW^2 + 29119*k3v3^3*rankW^2 + 10258*k3v1^2*k4v1*rankW^2 + 910*k3v1*k3v2*k4v1*rankW^2 + 23478*k3v2^2*k4v1*rankW^2 + 25528*k3v1*k3v3*k4v1*rankW^2 + 21920*k3v2*k3v3*k4v1*rankW^2 + 25091*k3v3^2*k4v1*rankW^2 + 3973*k3v1*k4v1^2*rankW^2 + 4054*k3v2*k4v1^2*rankW^2 + 31631*k3v3*k4v1^2*rankW^2 + 24009*k3v1^2*k4v2*rankW^2 + 15359*k3v1*k3v2*k4v2*rankW^2 + 2478*k3v2^2*k4v2*rankW^2 + 28329*k3v1*k3v3*k4v2*rankW^2 + 25950*k3v2*k3v3*k4v2*rankW^2 + 19373*k3v3^2*k4v2*rankW^2 + 11994*k3v1*k4v1*k4v2*rankW^2 + 12048*k3v2*k4v1*k4v2*rankW^2 + 15865*k3v3*k4v1*k4v2*rankW^2 + 9*k3v2*k4v2^2*rankW^2 + 16000*k3v3*k4v2^2*rankW^2 + 26393*k3v1^2*k4v3*rankW^2 + 4489*k3v1*k3v2*k4v3*rankW^2 + 13254*k3v2^2*k4v3*rankW^2 + 12444*k3v1*k3v3*k4v3*rankW^2 + 22344*k3v2*k3v3*k4v3*rankW^2 + 8835*k3v3^2*k4v3*rankW^2 + 12019*k3v1*k4v1*k4v3*rankW^2 + 11983*k3v2*k4v1*k4v3*rankW^2 + 16210*k3v3*k4v1*k4v3*rankW^2 + 28011*k3v1*k4v2*k4v3*rankW^2 + 27999*k3v2*k4v2*k4v3*rankW^2 + 16048*k3v3*k4v2*k4v3*rankW^2 + 13335*k3v1*k4v3^2*rankW^2 + 13339*k3v2*k4v3^2*rankW^2 + 31982*k3v3*k4v3^2*rankW^2 + 27947*k3v1^2*rankW^3 + 5197*k3v1*k3v2*rankW^3 + 22934*k3v2^2*rankW^3 + 12972*k3v1*k3v3*rankW^3 + 12496*k3v2*k3v3*rankW^3 + 3465*k3v3^2*rankW^3 + 5507*k3v1*k4v1*rankW^3 + 2448*k3v2*k4v1*rankW^3 + 29334*k3v3*k4v1*rankW^3 + 2490*k3v1*k4v2*rankW^3 + 702*k3v2*k4v2*rankW^3 + 6873*k3v3*k4v2*rankW^3 + 3334*k3v1*k4v3*rankW^3 + 23163*k3v2*k4v3*rankW^3 + 22078*k3v3*k4v3*rankW^3 + 27328*k3v1*rankW^4 + 25922*k3v2*rankW^4 + 13658*k3v3*rankW^4 + 7750*k4v1*rankW^4 + 13861*k4v2*rankW^4 + 7324*k4v3*rankW^4 + 31816*rankW^5 + 2936*k3v1^2*k3v2^2 + 4843*k3v1*k3v2^3 + 1616*k3v2^4 + 1515*k3v1^2*k3v2*k3v3 + 20004*k3v1*k3v2^2*k3v3 + 16967*k3v2^3*k3v3 + 7487*k3v1^2*k3v3^2 + 26932*k3v1*k3v2*k3v3^2 + 6074*k3v2^2*k3v3^2 + 13128*k3v1*k3v3^3 + 86*k3v2*k3v3^3 + 15088*k3v3^4 + 1532*k3v1^2*k3v2*k4v1 + 7723*k3v1*k3v2^2*k4v1 + 812*k3v2^3*k4v1 + 1149*k3v1^2*k3v3*k4v1 + 26336*k3v1*k3v2*k3v3*k4v1 + 31215*k3v2^2*k3v3*k4v1 + 22065*k3v1*k3v3^2*k4v1 + 24089*k3v2*k3v3^2*k4v1 + 8274*k3v3^3*k4v1 + 17835*k3v1^2*k3v2*k4v3 + 495*k3v1*k3v2^2*k4v3 + 8523*k3v2^3*k4v3 + 5374*k3v1^2*k3v3*k4v3 + 31673*k3v1*k3v2*k3v3*k4v3 + 13045*k3v2^2*k3v3*k4v3 + 13947*k3v1*k3v3^2*k4v3 + 18348*k3v2*k3v3^2*k4v3 + 25275*k3v3^3*k4v3 + 6107*k3v1^3*rankW + 1923*k3v1^2*k3v2*rankW + 31106*k3v1*k3v2^2*rankW + 10487*k3v2^3*rankW + 6690*k3v1^2*k3v3*rankW + 31475*k3v1*k3v2*k3v3*rankW + 30389*k3v2^2*k3v3*rankW + 23983*k3v1*k3v3^2*rankW + 23535*k3v2*k3v3^2*rankW + 23926*k3v3^3*rankW + 3874*k3v1^2*k4v1*rankW + 7091*k3v1*k3v2*k4v1*rankW + 6804*k3v2^2*k4v1*rankW + 4732*k3v1*k3v3*k4v1*rankW + 10043*k3v2*k3v3*k4v1*rankW + 18051*k3v3^2*k4v1*rankW + 19166*k3v1*k4v1^2*rankW + 20282*k3v2*k4v1^2*rankW + 7218*k3v3*k4v1^2*rankW + 94*k3v1^2*k4v2*rankW + 29165*k3v1*k3v2*k4v2*rankW + 5746*k3v2^2*k4v2*rankW + 28603*k3v1*k3v3*k4v2*rankW + 17206*k3v2*k3v3*k4v2*rankW + 21049*k3v3^2*k4v2*rankW + 19862*k3v1*k4v1*k4v2*rankW + 20234*k3v2*k4v1*k4v2*rankW + 4041*k3v3*k4v1*k4v2*rankW + 8010*k3v1^2*k4v3*rankW + 19789*k3v1*k3v2*k4v3*rankW + 28755*k3v2^2*k4v3*rankW + 14955*k3v1*k3v3*k4v3*rankW + 28747*k3v2*k3v3*k4v3*rankW + 29478*k3v3^2*k4v3*rankW + 30262*k3v1*k4v1*k4v3*rankW + 30218*k3v2*k4v1*k4v3*rankW + 4996*k3v3*k4v1*k4v3*rankW + 23335*k3v1*k4v2*k4v3*rankW + 23403*k3v2*k4v2*k4v3*rankW + 12543*k3v3*k4v2*k4v3*rankW + 8438*k3v1*k4v3^2*rankW + 29732*k3v2*k4v3^2*rankW + 23502*k3v3*k4v3^2*rankW + 20799*k3v1^2*rankW^2 + 9560*k3v1*k3v2*rankW^2 + 19147*k3v2^2*rankW^2 + 3211*k3v1*k3v3*rankW^2 + 30222*k3v2*k3v3*rankW^2 + 23645*k3v3^2*rankW^2 + 8087*k3v1*k4v1*rankW^2 + 11451*k3v2*k4v1*rankW^2 + 23725*k3v3*k4v1*rankW^2 + 25648*k4v1^2*rankW^2 + 3702*k3v1*k4v2*rankW^2 + 7518*k3v2*k4v2*rankW^2 + 28108*k3v3*k4v2*rankW^2 + 23210*k4v1*k4v2*rankW^2 + 12000*k4v2^2*rankW^2 + 18847*k3v1*k4v3*rankW^2 + 8424*k3v2*k4v3*rankW^2 + 19048*k3v3*k4v3*rankW^2 + 31090*k4v1*k4v3*rankW^2 + 24417*k4v2*k4v3*rankW^2 + 31737*k4v3^2*rankW^2 + 3822*k3v1*rankW^3 + 2690*k3v2*rankW^3 + 6592*k3v3*rankW^3 + 22363*k4v1*rankW^3 + 18415*k4v2*rankW^3 + 21086*k4v3*rankW^3 + 16218*rankW^4 + 3370*k3v1^2*k3v2 + 1596*k3v1*k3v2^2 + 14413*k3v2^3 + 18532*k3v1^2*k3v3 + 28096*k3v1*k3v2*k3v3 + 17807*k3v2^2*k3v3 + 16038*k3v1*k3v3^2 + 21464*k3v2*k3v3^2 + 14766*k3v3^3 + 22490*k3v1*k3v2*k4v1 + 19038*k3v2^2*k4v1 + 12142*k3v1*k3v3*k4v1 + 17354*k3v2*k3v3*k4v1 + 13849*k3v3^2*k4v1 + 23145*k3v1*k4v1^2 + 13773*k3v2*k4v1^2 + 15948*k3v3*k4v1^2 + 3008*k3v1*k3v2*k4v2 + 9667*k3v2^2*k4v2 + 2256*k3v1*k3v3*k4v2 + 11280*k3v2*k3v3*k4v2 + 2256*k3v3^2*k4v2 + 28720*k3v1*k3v2*k4v3 + 28518*k3v2^2*k4v3 + 1604*k3v1*k3v3*k4v3 + 25684*k3v2*k3v3*k4v3 + 4048*k3v3^2*k4v3 + 2727*k3v1*k4v1*k4v3 + 12943*k3v2*k4v1*k4v3 + 20361*k3v3*k4v1*k4v3 + 31522*k3v1*k4v3^2 + 30182*k3v2*k4v3^2 + 12077*k3v3*k4v3^2 + 29973*k3v1^2*rankW + 24404*k3v1*k3v2*rankW + 4418*k3v2^2*rankW + 27127*k3v1*k3v3*rankW + 6494*k3v2*k3v3*rankW + 24300*k3v3^2*rankW + 26348*k3v1*k4v1*rankW + 23555*k3v2*k4v1*rankW + 7548*k3v3*k4v1*rankW + 26203*k4v1^2*rankW + 13688*k3v1*k4v2*rankW + 14889*k3v2*k4v2*rankW + 7018*k3v3*k4v2*rankW + 19541*k4v1*k4v2*rankW + 31727*k4v2^2*rankW + 21781*k3v1*k4v3*rankW + 10731*k3v2*k4v3*rankW + 25644*k3v3*k4v3*rankW + 15476*k4v1*k4v3*rankW + 8167*k4v2*k4v3*rankW + 5535*k4v3^2*rankW + 3313*k3v1*rankW^2 + 4057*k3v2*rankW^2 + 12339*k3v3*rankW^2 + 1108*k4v1*rankW^2 + 15025*k4v2*rankW^2 + 11881*k4v3*rankW^2 + 30451*rankW^3 + 22574*k3v1*k3v2 + 4244*k3v2^2 + 1706*k3v1*k3v3 + 4828*k3v2*k3v3 + 6568*k3v3^2 + 25480*k3v1*k4v1 + 18232*k3v2*k4v1 + 7494*k3v3*k4v1 + 5344*k4v1^2 + 9261*k3v2*k4v2 + 18191*k3v3*k4v2 + 30317*k4v1*k4v2 + 5457*k3v1*k4v3 + 20648*k3v2*k4v3 + 16711*k3v3*k4v3 + 11273*k4v1*k4v3 + 29565*k4v2*k4v3 + 23012*k4v3^2 + 21424*k3v1*rankW + 18094*k3v2*rankW + 21713*k3v3*rankW + 24182*k4v1*rankW + 7060*k4v2*rankW + 31744*k4v3*rankW + 12948*rankW^2 + 28008*k3v1 + 23334*k3v2 + 14791*k3v3 + 18142*k4v1 + 21716*k4v2 + 12045*k4v3 + 1147*rankW + 18844",
+    "k3v1^3*k3v2*k3v3*rankW^2 + 21341*k3v1^2*k3v2^2*k3v3*rankW^2 + 10670*k3v1*k3v2^3*k3v3*rankW^2 + 21339*k3v2^4*k3v3*rankW^2 + 16004*k3v1^3*k3v3^2*rankW^2 + 5362*k3v1^2*k3v2*k3v3^2*rankW^2 + 26698*k3v1*k3v2^2*k3v3^2*rankW^2 + 5331*k3v2^3*k3v3^2*rankW^2 + 15993*k3v1^2*k3v3^3*rankW^2 + 221*k3v1*k3v2*k3v3^3*rankW^2 + 16045*k3v2^2*k3v3^3*rankW^2 + 31955*k3v1*k3v3^4*rankW^2 + 474*k3v2*k3v3^4*rankW^2 + 144*k3v3^5*rankW^2 + 14099*k3v1^3*k3v2*rankW^3 + 2159*k3v1^2*k3v2^2*rankW^3 + 26039*k3v1*k3v2^3*rankW^3 + 5970*k3v2^4*rankW^3 + 8955*k3v1^3*k3v3*rankW^3 + 7580*k3v1^2*k3v2*k3v3*rankW^3 + 1266*k3v1*k3v2^2*k3v3*rankW^3 + 2641*k3v2^3*k3v3*rankW^3 + 6911*k3v1^2*k3v3^2*rankW^3 + 28938*k3v1*k3v2*k3v3^2*rankW^3 + 3877*k3v2^2*k3v3^2*rankW^3 + 10900*k3v1*k3v3^3*rankW^3 + 28763*k3v2*k3v3^3*rankW^3 + 13734*k3v3^4*rankW^3 + 30223*k3v1^2*k3v2*rankW^4 + 31294*k3v1*k3v2^2*rankW^4 + 1071*k3v2^3*rankW^4 + 893*k3v1^2*k3v3*rankW^4 + 8368*k3v1*k3v2*k3v3*rankW^4 + 25741*k3v2^2*k3v3*rankW^4 + 23574*k3v1*k3v3^2*rankW^4 + 6513*k3v2*k3v3^2*rankW^4 + 14825*k3v3^3*rankW^4 + 4662*k3v1*k3v2*rankW^5 + 27097*k3v2^2*rankW^5 + 29678*k3v1*k3v3*rankW^5 + 31178*k3v2*k3v3*rankW^5 + 17648*k3v3^2*rankW^5 + 21342*k3v1^3*k3v2*k3v3*rankW + 3625*k3v1^2*k3v2^2*k3v3*rankW + 28496*k3v1*k3v2^3*k3v3*rankW + 14204*k3v2^4*k3v3*rankW + 18288*k3v1^3*k3v3^2*rankW + 19941*k3v1^2*k3v2*k3v3^2*rankW + 17891*k3v1*k3v2^2*k3v3^2*rankW + 15214*k3v2^3*k3v3^2*rankW + 18184*k3v1^2*k3v3^3*rankW + 4554*k3v1*k3v2*k3v3^3*rankW + 19659*k3v2^2*k3v3^3*rankW + 12793*k3v1*k3v3^4*rankW + 22664*k3v2*k3v3^4*rankW + 13245*k3v3^5*rankW + 21726*k3v1^3*k3v2*rankW^2 + 10277*k3v1^2*k3v2^2*rankW^2 + 623*k3v1*k3v2^3*rankW^2 + 12072*k3v2^4*rankW^2 + 1140*k3v1^3*k3v3*rankW^2 + 28166*k3v1^2*k3v2*k3v3*rankW^2 + 12082*k3v1*k3v2^2*k3v3*rankW^2 + 16148*k3v2^3*k3v3*rankW^2 + 22565*k3v1^2*k3v3^2*rankW^2 + 3881*k3v1*k3v2*k3v3^2*rankW^2 + 31575*k3v2^2*k3v3^2*rankW^2 + 30214*k3v1*k3v3^3*rankW^2 + 19159*k3v2*k3v3^3*rankW^2 + 1698*k3v3^4*rankW^2 + 28011*k3v1^2*k3v3*k4v1*rankW^2 + 24004*k3v1*k3v2*k3v3*k4v1*rankW^2 + 28002*k3v2^2*k3v3*k4v1*rankW^2 + 16084*k3v1*k3v3^2*k4v1*rankW^2 + 15976*k3v2*k3v3^2*k4v1*rankW^2 + 504*k3v3^3*k4v1*rankW^2 + 32006*k3v1*k3v2*k3v3*k4v2*rankW^2 + 32006*k3v2^2*k3v3*k4v2*rankW^2 + 16006*k3v1*k3v3^2*k4v2*rankW^2 + 15970*k3v2*k3v3^2*k4v2*rankW^2 + 18*k3v3^3*k4v2*rankW^2 + 22672*k3v1^2*k3v3*k4v3*rankW^2 + 13337*k3v1*k3v2*k3v3*k4v3*rankW^2 + 22674*k3v2^2*k3v3*k4v3*rankW^2 + 31983*k3v1*k3v3^2*k4v3*rankW^2 + 32007*k3v2*k3v3^2*k4v3*rankW^2 + 31847*k3v3^3*k4v3*rankW^2 + 30723*k3v1^3*rankW^3 + 5336*k3v1^2*k3v2*rankW^3 + 16299*k3v1*k3v2^2*rankW^3 + 5038*k3v2^3*rankW^3 + 9408*k3v1^2*k3v3*rankW^3 + 18839*k3v1*k3v2*k3v3*rankW^3 + 21734*k3v2^2*k3v3*rankW^3 + 27198*k3v1*k3v3^2*rankW^3 + 12616*k3v2*k3v3^2*rankW^3 + 31878*k3v3^3*rankW^3 + 47*k3v1^2*k4v1*rankW^3 + 1239*k3v1*k3v2*k4v1*rankW^3 + 1192*k3v2^2*k4v1*rankW^3 + 28554*k3v1*k3v3*k4v1*rankW^3 + 10312*k3v2*k3v3*k4v1*rankW^3 + 31781*k3v3^2*k4v1*rankW^3 + 21721*k3v1*k3v2*k4v2*rankW^3 + 21721*k3v2^2*k4v2*rankW^3 + 5144*k3v1*k3v3*k4v2*rankW^3 + 9733*k3v2*k3v3*k4v2*rankW^3 + 13710*k3v3^2*k4v2*rankW^3 + 10654*k3v1^2*k4v3*rankW^3 + 17497*k3v1*k3v2*k4v3*rankW^3 + 6843*k3v2^2*k4v3*rankW^3 + 13536*k3v1*k3v3*k4v3*rankW^3 + 31816*k3v2*k3v3*k4v3*rankW^3 + 4646*k3v3^2*k4v3*rankW^3 + 13669*k3v1^2*rankW^4 + 30124*k3v1*k3v2*rankW^4 + 1082*k3v2^2*rankW^4 + 30669*k3v1*k3v3*rankW^4 + 8647*k3v2*k3v3*rankW^4 + 5065*k3v3^2*rankW^4 + 16469*k3v1*k4v1*rankW^4 + 3608*k3v2*k4v1*rankW^4 + 28009*k3v3*k4v1*rankW^4 + 27722*k3v2*k4v2*rankW^4 + 18148*k3v3*k4v2*rankW^4 + 5180*k3v1*k4v3*rankW^4 + 8038*k3v2*k4v3*rankW^4 + 28722*k3v3*k4v3*rankW^4 + 11712*k3v1*rankW^5 + 20634*k3v2*rankW^5 + 8047*k3v3*rankW^5 + 10755*k3v1^2*k3v2^2*k3v3 + 8194*k3v1*k3v2^3*k3v3 + 17413*k3v2^4*k3v3 + 9118*k3v1^2*k3v2*k3v3^2 + 9748*k3v1*k3v2^2*k3v3^2 + 21628*k3v2^3*k3v3^2 + 22795*k3v1^2*k3v3^3 + 23843*k3v2^2*k3v3^3 + 30761*k3v1*k3v3^4 + 4367*k3v2*k3v3^4 + 9406*k3v3^5 + 9665*k3v1^3*k3v2*rankW + 14984*k3v1^2*k3v2^2*rankW + 28429*k3v1*k3v2^3*rankW + 356*k3v2^4*rankW + 26435*k3v1^3*k3v3*rankW + 26196*k3v1^2*k3v2*k3v3*rankW + 380*k3v1*k3v2^2*k3v3*rankW + 5478*k3v2^3*k3v3*rankW + 4433*k3v1^2*k3v3^2*rankW + 21770*k3v1*k3v2*k3v3^2*rankW + 20391*k3v2^2*k3v3^2*rankW + 15389*k3v1*k3v3^3*rankW + 14324*k3v2*k3v3^3*rankW + 20846*k3v3^4*rankW + 28961*k3v1^3*k4v1*rankW + 26935*k3v1^2*k3v2*k4v1*rankW + 30997*k3v1*k3v2^2*k4v1*rankW + 1014*k3v2^3*k4v1*rankW + 15295*k3v1^2*k3v3*k4v1*rankW + 15534*k3v1*k3v2*k3v3*k4v1*rankW + 31864*k3v2^2*k3v3*k4v1*rankW + 14655*k3v1*k3v3^2*k4v1*rankW + 15615*k3v2*k3v3^2*k4v1*rankW + 8723*k3v3^3*k4v1*rankW + 32001*k3v1*k3v2*k3v3*k4v2*rankW + 31905*k3v2^2*k3v3*k4v2*rankW + 9154*k3v1*k3v3^2*k4v2*rankW + 8914*k3v2*k3v3^2*k4v2*rankW + 23011*k3v3^3*k4v2*rankW + 21847*k3v1^3*k4v3*rankW + 25740*k3v1^2*k3v2*k4v3*rankW + 7281*k3v1*k3v2^2*k4v3*rankW + 3388*k3v2^3*k4v3*rankW + 17239*k3v1^2*k3v3*k4v3*rankW + 21194*k3v1*k3v2*k3v3*k4v3*rankW + 4051*k3v2^2*k3v3*k4v3*rankW + 19287*k3v1*k3v3^2*k4v3*rankW + 21777*k3v2*k3v3^2*k4v3*rankW + 2923*k3v3^3*k4v3*rankW + 26816*k3v1^3*rankW^2 + 7744*k3v1^2*k3v2*rankW^2 + 18806*k3v1*k3v2^2*rankW^2 + 30727*k3v2^3*rankW^2 + 15877*k3v1^2*k3v3*rankW^2 + 13952*k3v1*k3v2*k3v3*rankW^2 + 3735*k3v2^2*k3v3*rankW^2 + 17067*k3v1*k3v3^2*rankW^2 + 30391*k3v2*k3v3^2*rankW^2 + 8786*k3v3^3*rankW^2 + 23880*k3v1^2*k4v1*rankW^2 + 4779*k3v1*k3v2*k4v1*rankW^2 + 17638*k3v2^2*k4v1*rankW^2 + 25619*k3v1*k3v3*k4v1*rankW^2 + 26493*k3v2*k3v3*k4v1*rankW^2 + 7502*k3v3^2*k4v1*rankW^2 + 30849*k3v1*k3v2*k4v2*rankW^2 + 21747*k3v2^2*k4v2*rankW^2 + 28589*k3v1*k3v3*k4v2*rankW^2 + 14673*k3v2*k3v3*k4v2*rankW^2 + 22966*k3v3^2*k4v2*rankW^2 + 21760*k3v1^2*k4v3*rankW^2 + 20887*k3v1*k3v2*k4v3*rankW^2 + 5186*k3v2^2*k4v3*rankW^2 + 9333*k3v1*k3v3*k4v3*rankW^2 + 18268*k3v2*k3v3*k4v3*rankW^2 + 12677*k3v3^2*k4v3*rankW^2 + 19874*k3v1^2*rankW^3 + 20784*k3v1*k3v2*rankW^3 + 25648*k3v2^2*rankW^3 + 8917*k3v1*k3v3*rankW^3 + 24002*k3v2*k3v3*rankW^3 + 17468*k3v3^2*rankW^3 + 29154*k3v1*k4v1*rankW^3 + 11897*k3v2*k4v1*rankW^3 + 11699*k3v3*k4v1*rankW^3 + 3858*k3v1*k4v2*rankW^3 + 14296*k3v2*k4v2*rankW^3 + 21068*k3v3*k4v2*rankW^3 + 12142*k3v1*k4v3*rankW^3 + 24411*k3v2*k4v3*rankW^3 + 31081*k3v3*k4v3*rankW^3 + 14066*k3v1*rankW^4 + 5469*k3v2*rankW^4 + 29887*k3v3*rankW^4 + 10192*k4v1*rankW^4 + 13611*k4v2*rankW^4 + 26516*k4v3*rankW^4 + 8147*rankW^5 + 21199*k3v1^2*k3v2^2 + 8994*k3v1*k3v2^3 + 23099*k3v2^4 + 21583*k3v1^2*k3v2*k3v3 + 13565*k3v1*k3v2^2*k3v3 + 5635*k3v2^3*k3v3 + 26269*k3v1^2*k3v3^2 + 15430*k3v1*k3v2*k3v3^2 + 6440*k3v2^2*k3v3^2 + 16407*k3v1*k3v3^3 + 20178*k3v2*k3v3^3 + 19483*k3v3^4 + 30500*k3v1^2*k3v2*k4v1 + 31195*k3v1*k3v2^2*k4v1 + 439*k3v2^3*k4v1 + 22875*k3v1^2*k3v3*k4v1 + 10750*k3v1*k3v2*k3v3*k4v1 + 21164*k3v2^2*k3v3*k4v1 + 14861*k3v1*k3v3^2*k4v1 + 23165*k3v2*k3v3^2*k4v1 + 13270*k3v3^3*k4v1 + 26915*k3v1^2*k3v2*k4v3 + 28549*k3v1*k3v2^2*k4v3 + 12389*k3v2^3*k4v3 + 12184*k3v1^2*k3v3*k4v3 + 23280*k3v1*k3v2*k3v3*k4v3 + 18376*k3v2^2*k3v3*k4v3 + 11560*k3v1*k3v3^2*k4v3 + 18597*k3v2*k3v3^2*k4v3 + 22723*k3v3^3*k4v3 + 20978*k3v1^3*rankW + 17529*k3v1^2*k3v2*rankW + 17088*k3v1*k3v2^2*rankW + 23212*k3v2^3*rankW + 1734*k3v1^2*k3v3*rankW + 5843*k3v1*k3v2*k3v3*rankW + 12523*k3v2^2*k3v3*rankW + 31655*k3v1*k3v3^2*rankW + 17525*k3v2*k3v3^2*rankW + 24654*k3v3^3*rankW + 18454*k3v1^2*k4v1*rankW + 23034*k3v1*k3v2*k4v1*rankW + 20949*k3v2^2*k4v1*rankW + 2170*k3v1*k3v3*k4v1*rankW + 13175*k3v2*k3v3*k4v1*rankW + 29490*k3v3^2*k4v1*rankW + 19441*k3v1*k4v1^2*rankW + 19387*k3v2*k4v1^2*rankW + 31739*k3v3*k4v1^2*rankW + 32006*k3v1^2*k4v2*rankW + 3012*k3v1*k3v2*k4v2*rankW + 11499*k3v2^2*k4v2*rankW + 16674*k3v1*k3v3*k4v2*rankW + 31329*k3v2*k3v3*k4v2*rankW + 25184*k3v3^2*k4v2*rankW + 9144*k3v1*k4v1*k4v2*rankW + 9126*k3v2*k4v1*k4v2*rankW + 31874*k3v3*k4v1*k4v2*rankW + 9055*k3v1^2*k4v3*rankW + 30141*k3v1*k3v2*k4v3*rankW + 9873*k3v2^2*k4v3*rankW + 292*k3v1*k3v3*k4v3*rankW + 402*k3v2*k3v3*k4v3*rankW + 10037*k3v3^2*k4v3*rankW + 5332*k3v1*k4v1*k4v3*rankW + 5362*k3v2*k4v1*k4v3*rankW + 13980*k3v3*k4v1*k4v3*rankW + 30486*k3v1*k4v2*k4v3*rankW + 30492*k3v2*k4v2*k4v3*rankW + 4660*k3v3*k4v2*k4v3*rankW + 3684*k3v1*k4v3^2*rankW + 3680*k3v2*k4v3^2*rankW + 7578*k3v3*k4v3^2*rankW + 8059*k3v1^2*rankW^2 + 11645*k3v1*k3v2*rankW^2 + 13377*k3v2^2*rankW^2 + 22454*k3v1*k3v3*rankW^2 + 23026*k3v2*k3v3*rankW^2 + 31212*k3v3^2*rankW^2 + 16401*k3v1*k4v1*rankW^2 + 10109*k3v2*k4v1*rankW^2 + 14304*k3v3*k4v1*rankW^2 + 11408*k4v1^2*rankW^2 + 11576*k3v1*k4v2*rankW^2 + 23939*k3v2*k4v2*rankW^2 + 13301*k3v3*k4v2*rankW^2 + 25142*k4v1*k4v2*rankW^2 + 25793*k3v1*k4v3*rankW^2 + 10491*k3v2*k4v3*rankW^2 + 6334*k3v3*k4v3*rankW^2 + 20611*k4v1*k4v3*rankW^2 + 16014*k4v2*k4v3*rankW^2 + 21333*k4v3^2*rankW^2 + 22496*k3v1*rankW^3 + 17348*k3v2*rankW^3 + 765*k3v3*rankW^3 + 3563*k4v1*rankW^3 + 9449*k4v2*rankW^3 + 20946*k4v3*rankW^3 + 17934*rankW^4 + 31116*k3v1^2*k3v2 + 19533*k3v1*k3v2^2 + 9119*k3v2^3 + 23337*k3v1^2*k3v3 + 13763*k3v1*k3v2*k3v3 + 26025*k3v2^2*k3v3 + 28387*k3v1*k3v3^2 + 7013*k3v2*k3v3^2 + 17377*k3v3^3 + 1850*k3v1*k3v2*k4v1 + 31746*k3v2^2*k4v1 + 31014*k3v1*k3v3*k4v1 + 23536*k3v2*k3v3*k4v1 + 248*k3v3^2*k4v1 + 22855*k3v1*k4v1^2 + 23107*k3v2*k4v1^2 + 31469*k3v3*k4v1^2 + 31913*k3v1*k3v2*k4v2 + 32*k3v2^2*k4v2 + 31937*k3v1*k3v3*k4v2 + 31649*k3v2*k3v3*k4v2 + 31937*k3v3^2*k4v2 + 972*k3v1*k3v2*k4v3 + 23697*k3v2^2*k4v3 + 31545*k3v1*k3v3*k4v3 + 19051*k3v2*k3v3*k4v3 + 15104*k3v3^2*k4v3 + 6092*k3v1*k4v1*k4v3 + 5732*k3v2*k4v1*k4v3 + 26610*k3v3*k4v1*k4v3 + 8140*k3v1*k4v3^2 + 8232*k3v2*k4v3^2 + 29747*k3v3*k4v3^2 + 251*k3v1^2*rankW + 19384*k3v1*k3v2*rankW + 23544*k3v2^2*rankW + 6179*k3v1*k3v3*rankW + 9092*k3v2*k3v3*rankW + 22634*k3v3^2*rankW + 1562*k3v1*k4v1*rankW + 6457*k3v2*k4v1*rankW + 23079*k3v3*k4v1*rankW + 11669*k4v1^2*rankW + 1084*k3v1*k4v2*rankW + 3081*k3v2*k4v2*rankW + 4263*k3v3*k4v2*rankW + 8683*k4v1*k4v2*rankW + 9*k4v2^2*rankW + 21975*k3v1*k4v3*rankW + 10093*k3v2*k4v3*rankW + 15003*k3v3*k4v3*rankW + 4656*k4v1*k4v3*rankW + 4838*k4v2*k4v3*rankW + 25205*k4v3^2*rankW + 5295*k3v1*rankW^2 + 14514*k3v2*rankW^2 + 13654*k3v3*rankW^2 + 15797*k4v1*rankW^2 + 14991*k4v2*rankW^2 + 14328*k4v3*rankW^2 + 22148*rankW^3 + 20154*k3v1*k3v2 + 17428*k3v2^2 + 23572*k3v1*k3v3 + 2566*k3v2*k3v3 + 17107*k3v3^2 + 4593*k3v1*k4v1 + 17907*k3v2*k4v1 + 2032*k3v3*k4v1 + 4988*k4v1^2 + 726*k3v2*k4v2 + 441*k3v3*k4v2 + 54*k4v1*k4v2 + 7131*k3v1*k4v3 + 27347*k3v2*k4v3 + 31102*k3v3*k4v3 + 9371*k4v1*k4v3 + 78*k4v2*k4v3 + 28758*k4v3^2 + 12199*k3v1*rankW + 23201*k3v2*rankW + 18715*k3v3*rankW + 6504*k4v1*rankW + 5346*k4v2*rankW + 29202*k4v3*rankW + 20813*rankW^2 + 3539*k3v1 + 21575*k3v2 + 27454*k3v3 + 31998*k4v1 + 16333*k4v2 + 3309*k4v3 + 4680*rankW + 2767",
+    "k3v1^4*k3v2*rankW + 10671*k3v1^3*k3v2^2*rankW + 14226*k3v1^2*k3v2^3*rankW + 28452*k3v1*k3v2^4*rankW + 24896*k3v2^5*rankW + 30991*k3v1^3*k3v2*k3v3*rankW + 15326*k3v1^2*k3v2^2*k3v3*rankW + 3896*k3v1*k3v2^3*k3v3*rankW + 19561*k3v2^4*k3v3*rankW + 20529*k3v1^3*k3v3^2*rankW + 17900*k3v1^2*k3v2*k3v3^2*rankW + 17668*k3v1*k3v2^2*k3v3^2*rankW + 14420*k3v2^3*k3v3^2*rankW + 30778*k3v1^2*k3v3^3*rankW + 21183*k3v1*k3v2*k3v3^3*rankW + 24547*k3v2^2*k3v3^3*rankW + 9202*k3v1*k3v3^4*rankW + 9785*k3v2*k3v3^4*rankW + 6319*k3v3^5*rankW + 9753*k3v1^3*k3v2*rankW^2 + 31473*k3v1^2*k3v2^2*rankW^2 + 24066*k3v1*k3v2^3*rankW^2 + 2346*k3v2^4*rankW^2 + 11128*k3v1^3*k3v3*rankW^2 + 1400*k3v1^2*k3v2*k3v3*rankW^2 + 12759*k3v1*k3v2^2*k3v3*rankW^2 + 15790*k3v2^3*k3v3*rankW^2 + 20069*k3v1^2*k3v3^2*rankW^2 + 26278*k3v1*k3v2*k3v3^2*rankW^2 + 27922*k3v2^2*k3v3^2*rankW^2 + 10778*k3v1*k3v3^3*rankW^2 + 6979*k3v2*k3v3^3*rankW^2 + 8435*k3v3^4*rankW^2 + 16647*k3v1^2*k3v2*rankW^3 + 12660*k3v1*k3v2^2*rankW^3 + 8458*k3v2^3*rankW^3 + 7681*k3v1^2*k3v3*rankW^3 + 14236*k3v1*k3v2*k3v3*rankW^3 + 27141*k3v2^2*k3v3*rankW^3 + 8668*k3v1*k3v3^2*rankW^3 + 12678*k3v2*k3v3^2*rankW^3 + 30652*k3v3^3*rankW^3 + 12899*k3v1*k3v2*rankW^4 + 8600*k3v2^2*rankW^4 + 9555*k3v1*k3v3*rankW^4 + 8597*k3v2*k3v3*rankW^4 + 9556*k3v3^2*rankW^4 + 31977*k3v1^3*k3v2^2*iv_rankW + 4206*k3v1^2*k3v2^3*iv_rankW + 18546*k3v1*k3v2^4*iv_rankW + 2836*k3v2^5*iv_rankW + 31961*k3v1^3*k3v2*k3v3*iv_rankW + 25412*k3v1^2*k3v2^2*k3v3*iv_rankW + 5797*k3v1*k3v2^3*k3v3*iv_rankW + 2359*k3v2^4*k3v3*iv_rankW + 31991*k3v1^3*k3v3^2*iv_rankW + 19161*k3v1^2*k3v2*k3v3^2*iv_rankW + 12820*k3v1*k3v2^2*k3v3^2*iv_rankW + 7034*k3v2^3*k3v3^2*iv_rankW + 12854*k3v1^2*k3v3^3*iv_rankW + 26164*k3v1*k3v2*k3v3^3*iv_rankW + 7977*k3v2^2*k3v3^3*iv_rankW + 25582*k3v1*k3v3^4*iv_rankW + 6295*k3v2*k3v3^4*iv_rankW + 12710*k3v3^5*iv_rankW + 32008*k3v1^4*k3v2 + 2163*k3v1^3*k3v2^2 + 22061*k3v1^2*k3v2^3 + 28436*k3v1*k3v2^4 + 8539*k3v2^5 + 24006*k3v1^4*k3v3 + 19212*k3v1^3*k3v2*k3v3 + 76*k3v1^2*k3v2^2*k3v3 + 19649*k3v1*k3v2^3*k3v3 + 26814*k3v2^4*k3v3 + 11194*k3v1^3*k3v3^2 + 25532*k3v1^2*k3v2*k3v3^2 + 11994*k3v1*k3v2^2*k3v3^2 + 3600*k3v2^3*k3v3^2 + 2973*k3v1^2*k3v3^3 + 29707*k3v1*k3v2*k3v3^3 + 29037*k3v2^2*k3v3^3 + 12546*k3v1*k3v3^4 + 11057*k3v2*k3v3^4 + 12608*k3v3^5 + 12003*k3v1^4*rankW + 6679*k3v1^3*k3v2*rankW + 18149*k3v1^2*k3v2^2*rankW + 5414*k3v1*k3v2^3*rankW + 13566*k3v2^4*rankW + 27523*k3v1^3*k3v3*rankW + 7768*k3v1^2*k3v2*k3v3*rankW + 3548*k3v1*k3v2^2*k3v3*rankW + 7600*k3v2^3*k3v3*rankW + 7428*k3v1^2*k3v3^2*rankW + 14113*k3v1*k3v2*k3v3^2*rankW + 7427*k3v2^2*k3v3^2*rankW + 2142*k3v1*k3v3^3*rankW + 16933*k3v2*k3v3^3*rankW + 25311*k3v3^4*rankW + 21010*k3v1^3*k4v1*rankW + 25920*k3v1^2*k3v2*k4v1*rankW + 8052*k3v1*k3v2^2*k4v1*rankW + 3142*k3v2^3*k4v1*rankW + 3384*k3v1^2*k3v3*k4v1*rankW + 31561*k3v1*k3v2*k3v3*k4v1*rankW + 9562*k3v2^2*k3v3*k4v1*rankW + 16524*k3v1*k3v3^2*k4v1*rankW + 18643*k3v2*k3v3^2*k4v1*rankW + 13857*k3v3^3*k4v1*rankW + 32003*k3v1^2*k3v2*k4v2*rankW + 32005*k3v1*k3v2^2*k4v2*rankW + 2*k3v2^3*k4v2*rankW + 20006*k3v1^2*k3v3*k4v2*rankW + 27061*k3v1*k3v2*k3v3*k4v2*rankW + 20005*k3v2^2*k3v3*k4v2*rankW + 2437*k3v1*k3v3^2*k4v2*rankW + 1744*k3v2*k3v3^2*k4v2*rankW + 12824*k3v3^3*k4v2*rankW + 14336*k3v1^3*k4v3*rankW + 23367*k3v1^2*k3v2*k4v3*rankW + 18654*k3v1*k3v2^2*k4v3*rankW + 9623*k3v2^3*k4v3*rankW + 26880*k3v1^2*k3v3*k4v3*rankW + 30509*k3v1*k3v2*k3v3*k4v3*rankW + 3481*k3v2^2*k3v3*k4v3*rankW + 5974*k3v1*k3v3^2*k4v3*rankW + 26376*k3v2*k3v3^2*k4v3*rankW + 20995*k3v3^3*k4v3*rankW + 12378*k3v1^3*rankW^2 + 29620*k3v1^2*k3v2*rankW^2 + 16882*k3v1*k3v2^2*rankW^2 + 20590*k3v2^3*rankW^2 + 26396*k3v1^2*k3v3*rankW^2 + 18985*k3v1*k3v2*k3v3*rankW^2 + 2627*k3v2^2*k3v3*rankW^2 + 2249*k3v1*k3v3^2*rankW^2 + 1980*k3v2*k3v3^2*rankW^2 + 11987*k3v3^3*rankW^2 + 1787*k3v1^2*k4v1*rankW^2 + 10342*k3v1*k3v2*k4v1*rankW^2 + 22793*k3v2^2*k4v1*rankW^2 + 8466*k3v1*k3v3*k4v1*rankW^2 + 26135*k3v2*k3v3*k4v1*rankW^2 + 514*k3v3^2*k4v1*rankW^2 + 2750*k3v1*k3v2*k4v2*rankW^2 + 21114*k3v2^2*k4v2*rankW^2 + 30634*k3v1*k3v3*k4v2*rankW^2 + 65*k3v2*k3v3*k4v2*rankW^2 + 26698*k3v3^2*k4v2*rankW^2 + 10074*k3v1^2*k4v3*rankW^2 + 8139*k3v1*k3v2*k4v3*rankW^2 + 10110*k3v2^2*k4v3*rankW^2 + 18059*k3v1*k3v3*k4v3*rankW^2 + 23319*k3v2*k3v3*k4v3*rankW^2 + 8728*k3v3^2*k4v3*rankW^2 + 22598*k3v1^2*rankW^3 + 6912*k3v1*k3v2*rankW^3 + 17060*k3v2^2*rankW^3 + 8080*k3v1*k3v3*rankW^3 + 8392*k3v2*k3v3*rankW^3 + 6908*k3v3^2*rankW^3 + 31691*k3v1*k4v1*rankW^3 + 8280*k3v2*k4v1*rankW^3 + 23894*k3v3*k4v1*rankW^3 + 2866*k3v2*k4v2*rankW^3 + 30576*k3v3*k4v2*rankW^3 + 106*k3v1*k4v3*rankW^3 + 8865*k3v2*k4v3*rankW^3 + 12897*k3v3*k4v3*rankW^3 + 21200*k3v1*rankW^4 + 9045*k3v2*rankW^4 + 20410*k3v3*rankW^4 + 19603*k3v1^2*k3v2^2*iv_rankW + 21638*k3v1*k3v2^3*iv_rankW + 8392*k3v2^4*iv_rankW + 13259*k3v1^2*k3v2*k3v3*iv_rankW + 7393*k3v1*k3v2^2*k3v3*iv_rankW + 31749*k3v2^3*k3v3*iv_rankW + 28926*k3v1^2*k3v3^2*iv_rankW + 18609*k3v1*k3v2*k3v3^2*iv_rankW + 26785*k3v2^2*k3v3^2*iv_rankW + 12242*k3v1*k3v3^3*iv_rankW + 10790*k3v2*k3v3^3*iv_rankW + 423*k3v3^4*iv_rankW + 36*k3v1^2*k3v2*k4v1*iv_rankW + 19167*k3v1*k3v2^2*k4v1*iv_rankW + 25616*k3v2^3*k4v1*iv_rankW + 27*k3v1^2*k3v3*k4v1*iv_rankW + 12422*k3v1*k3v2*k3v3*k4v1*iv_rankW + 19272*k3v2^2*k3v3*k4v1*iv_rankW + 12458*k3v1*k3v3^2*k4v1*iv_rankW + 4537*k3v2*k3v3^2*k4v1*iv_rankW + 12566*k3v3^3*k4v1*iv_rankW + 96*k3v1*k3v2^2*k4v2*iv_rankW + 31977*k3v2^3*k4v2*iv_rankW + 144*k3v1*k3v2*k3v3*k4v2*iv_rankW + 336*k3v2^2*k3v3*k4v2*iv_rankW + 54*k3v1*k3v3^2*k4v2*iv_rankW + 342*k3v2*k3v3^2*k4v2*iv_rankW + 54*k3v3^3*k4v2*iv_rankW + 52*k3v1^2*k3v2*k4v3*iv_rankW + 27931*k3v1*k3v2^2*k4v3*iv_rankW + 29806*k3v2^3*k4v3*iv_rankW + 39*k3v1^2*k3v3*k4v3*iv_rankW + 25744*k3v1*k3v2*k3v3*k4v3*iv_rankW + 7250*k3v2^2*k3v3*k4v3*iv_rankW + 25486*k3v1*k3v3^2*k4v3*iv_rankW + 12184*k3v2*k3v3^2*k4v3*iv_rankW + 25642*k3v3^3*k4v3*iv_rankW + 7595*k3v1^3*k3v2 + 27213*k3v1^2*k3v2^2 + 13109*k3v1*k3v2^3 + 624*k3v2^4 + 20197*k3v1^3*k3v3 + 23928*k3v1^2*k3v2*k3v3 + 3336*k3v1*k3v2^2*k3v3 + 24890*k3v2^3*k3v3 + 9388*k3v1^2*k3v3^2 + 23191*k3v1*k3v2*k3v3^2 + 10435*k3v2^2*k3v3^2 + 26154*k3v1*k3v3^3 + 6538*k3v2*k3v3^3 + 9561*k3v3^4 + 30009*k3v1^3*k4v1 + 6922*k3v1^2*k3v2*k4v1 + 23377*k3v1*k3v2^2*k4v1 + 15223*k3v2^3*k4v1 + 13705*k3v1^2*k3v3*k4v1 + 1679*k3v1*k3v2*k3v3*k4v1 + 13931*k3v2^2*k3v3*k4v1 + 2892*k3v1*k3v3^2*k4v1 + 29463*k3v2*k3v3^2*k4v1 + 8839*k3v3^3*k4v1 + 6*k3v1^2*k3v2*k4v2 + 25520*k3v1*k3v2^2*k4v2 + 12832*k3v2^3*k4v2 + 16009*k3v1^2*k3v3*k4v2 + 6394*k3v1*k3v2*k3v3*k4v2 + 9272*k3v2^2*k3v3*k4v2 + 30445*k3v1*k3v3^2*k4v2 + 11239*k3v2*k3v3^2*k4v2 + 22508*k3v3^3*k4v2 + 22007*k3v1^3*k4v3 + 27541*k3v1^2*k3v2*k4v3 + 13498*k3v1*k3v2^2*k4v3 + 24820*k3v2^3*k4v3 + 7178*k3v1^2*k3v3*k4v3 + 4821*k3v1*k3v2*k3v3*k4v3 + 6980*k3v2^2*k3v3*k4v3 + 9419*k3v1*k3v3^2*k4v3 + 970*k3v2*k3v3^2*k4v3 + 8617*k3v3^3*k4v3 + 12316*k3v1^3*rankW + 6043*k3v1^2*k3v2*rankW + 25548*k3v1*k3v2^2*rankW + 28501*k3v2^3*rankW + 27911*k3v1^2*k3v3*rankW + 4244*k3v1*k3v2*k3v3*rankW + 7713*k3v2^2*k3v3*rankW + 23988*k3v1*k3v3^2*rankW + 23021*k3v2*k3v3^2*rankW + 19590*k3v3^3*rankW + 4654*k3v1^2*k4v1*rankW + 2231*k3v1*k3v2*k4v1*rankW + 7344*k3v2^2*k4v1*rankW + 6265*k3v1*k3v3*k4v1*rankW + 9879*k3v2*k3v3*k4v1*rankW + 3280*k3v3^2*k4v1*rankW + 2964*k3v1*k4v1^2*rankW + 20735*k3v2*k4v1^2*rankW + 18147*k3v3*k4v1^2*rankW + 24009*k3v1^2*k4v2*rankW + 11972*k3v1*k3v2*k4v2*rankW + 6934*k3v2^2*k4v2*rankW + 13458*k3v1*k3v3*k4v2*rankW + 14694*k3v2*k3v3*k4v2*rankW + 21331*k3v3^2*k4v2*rankW + 988*k3v1*k4v1*k4v2*rankW + 28278*k3v2*k4v1*k4v2*rankW + 18049*k3v3*k4v1*k4v2*rankW + 9*k3v2*k4v2^2*rankW + 4000*k3v3*k4v2^2*rankW + 31821*k3v1^2*k4v3*rankW + 606*k3v1*k3v2*k4v3*rankW + 3574*k3v2^2*k4v3*rankW + 3183*k3v1*k3v3*k4v3*rankW + 5554*k3v2*k3v3*k4v3*rankW + 6575*k3v3^2*k4v3*rankW + 9023*k3v1*k4v1*k4v3*rankW + 16942*k3v2*k4v1*k4v3*rankW + 4588*k3v3*k4v1*k4v3*rankW + 21010*k3v1*k4v2*k4v3*rankW + 22589*k3v2*k4v2*k4v3*rankW + 7320*k3v3*k4v2*k4v3*rankW + 28672*k3v1*k4v3^2*rankW + 6276*k3v2*k4v3^2*rankW + 11125*k3v3*k4v3^2*rankW + 30510*k3v1^2*rankW^2 + 9831*k3v1*k3v2*rankW^2 + 5923*k3v2^2*rankW^2 + 26844*k3v1*k3v3*rankW^2 + 23165*k3v2*k3v3*rankW^2 + 21628*k3v3^2*rankW^2 + 24026*k3v1*k4v1*rankW^2 + 22673*k3v2*k4v1*rankW^2 + 3349*k3v3*k4v1*rankW^2 + 26884*k3v1*k4v2*rankW^2 + 8249*k3v2*k4v2*rankW^2 + 31802*k3v3*k4v2*rankW^2 + 27267*k3v1*k4v3*rankW^2 + 3239*k3v2*k4v3*rankW^2 + 15282*k3v3*k4v3*rankW^2 + 9338*k3v1*rankW^3 + 17230*k3v2*rankW^3 + 31204*k3v3*rankW^3 + 11706*k4v1*rankW^3 + 22932*k4v2*rankW^3 + 4596*k4v3*rankW^3 + 6333*rankW^4 + 129*k3v1^2*k3v2*iv_rankW + 9545*k3v1*k3v2^2*iv_rankW + 2177*k3v2^3*iv_rankW + 8099*k3v1^2*k3v3*iv_rankW + 20048*k3v1*k3v2*k3v3*iv_rankW + 6176*k3v2^2*k3v3*iv_rankW + 27517*k3v1*k3v3^2*iv_rankW + 23960*k3v2*k3v3^2*iv_rankW + 29409*k3v3^3*iv_rankW + 13338*k3v1*k3v2*k4v1*iv_rankW + 8948*k3v2^2*k4v1*iv_rankW + 80*k3v1*k3v3*k4v1*iv_rankW + 10679*k3v2*k3v3*k4v1*iv_rankW + 7768*k3v3^2*k4v1*iv_rankW + 3991*k3v1*k4v1^2*iv_rankW + 13645*k3v2*k4v1^2*iv_rankW + 11434*k3v3*k4v1^2*iv_rankW + 31283*k3v2^2*k4v2*iv_rankW + 15019*k3v2*k3v3*k4v2*iv_rankW + 23676*k3v3^2*k4v2*iv_rankW + 31955*k3v2*k4v1*k4v2*iv_rankW + 15964*k3v3*k4v1*k4v2*iv_rankW + 20250*k3v1*k3v2*k4v3*iv_rankW + 7185*k3v2^2*k4v3*iv_rankW + 29306*k3v1*k3v3*k4v3*iv_rankW + 15955*k3v2*k3v3*k4v3*iv_rankW + 21202*k3v3^2*k4v3*iv_rankW + 7973*k3v1*k4v1*k4v3*iv_rankW + 14385*k3v2*k4v1*k4v3*iv_rankW + 13187*k3v3*k4v1*k4v3*iv_rankW + 31931*k3v2*k4v2*k4v3*iv_rankW + 15946*k3v3*k4v2*k4v3*iv_rankW + 3980*k3v1*k4v3^2*iv_rankW + 26294*k3v2*k4v3^2*iv_rankW + 20878*k3v3*k4v3^2*iv_rankW + 8503*k3v1^3 + 17666*k3v1^2*k3v2 + 14930*k3v1*k3v2^2 + 20885*k3v2^3 + 22736*k3v1^2*k3v3 + 14609*k3v1*k3v2*k3v3 + 10433*k3v2^2*k3v3 + 29096*k3v1*k3v3^2 + 27006*k3v2*k3v3^2 + 27401*k3v3^3 + 22100*k3v1^2*k4v1 + 6936*k3v1*k3v2*k4v1 + 30976*k3v2^2*k4v1 + 28738*k3v1*k3v3*k4v1 + 5095*k3v2*k3v3*k4v1 + 11900*k3v3^2*k4v1 + 23928*k3v1*k4v1^2 + 279*k3v2*k4v1^2 + 10002*k3v3*k4v1^2 + 9224*k3v1*k3v2*k4v2 + 30645*k3v2^2*k4v2 + 3427*k3v1*k3v3*k4v2 + 16002*k3v2*k3v3*k4v2 + 6633*k3v3^2*k4v2 + 6000*k3v1*k4v1*k4v2 + 7636*k3v2*k4v1*k4v2 + 23218*k3v3*k4v1*k4v2 + 32000*k3v2*k4v2^2 + 24000*k3v3*k4v2^2 + 25709*k3v1^2*k4v3 + 27027*k3v1*k3v2*k4v3 + 26551*k3v2^2*k4v3 + 13727*k3v1*k3v3*k4v3 + 10805*k3v2*k3v3*k4v3 + 10494*k3v3^2*k4v3 + 17917*k3v1*k4v1*k4v3 + 13465*k3v2*k4v1*k4v3 + 8048*k3v3*k4v1*k4v3 + 30006*k3v1*k4v2*k4v3 + 25278*k3v2*k4v2*k4v3 + 10406*k3v3*k4v2*k4v3 + 23377*k3v1*k4v3^2 + 29652*k3v2*k4v3^2 + 13814*k3v3*k4v3^2 + 20619*k3v1^2*rankW + 2073*k3v1*k3v2*rankW + 23946*k3v2^2*rankW + 30188*k3v1*k3v3*rankW + 6103*k3v2*k3v3*rankW + 14178*k3v3^2*rankW + 28821*k3v1*k4v1*rankW + 7667*k3v2*k4v1*rankW + 16198*k3v3*k4v1*rankW + 5049*k4v1^2*rankW + 27070*k3v1*k4v2*rankW + 27904*k3v2*k4v2*rankW + 8447*k3v3*k4v2*rankW + 7288*k4v1*k4v2*rankW + 12000*k4v2^2*rankW + 31091*k3v1*k4v3*rankW + 14606*k3v2*k4v3*rankW + 798*k3v3*k4v3*rankW + 27481*k4v1*k4v3*rankW + 817*k4v2*k4v3*rankW + 25593*k4v3^2*rankW + 11667*k3v1*rankW^2 + 1297*k3v2*rankW^2 + 20242*k3v3*rankW^2 + 25163*k4v1*rankW^2 + 17702*k4v2*rankW^2 + 26182*k4v3*rankW^2 + 28765*rankW^3 + 2337*k3v1*k3v2*iv_rankW + 17494*k3v2^2*iv_rankW + 15642*k3v1*k3v3*iv_rankW + 9857*k3v2*k3v3*iv_rankW + 3271*k3v3^2*iv_rankW + 1928*k3v1*k4v1*iv_rankW + 10979*k3v2*k4v1*iv_rankW + 30141*k3v3*k4v1*iv_rankW + 11677*k4v1^2*iv_rankW + 15676*k3v2*k4v2*iv_rankW + 11757*k3v3*k4v2*iv_rankW + 9898*k3v1*k4v3*iv_rankW + 4021*k3v2*k4v3*iv_rankW + 1282*k3v3*k4v3*iv_rankW + 13619*k4v1*k4v3*iv_rankW + 20995*k4v3^2*iv_rankW + 16802*k3v1^2 + 27142*k3v1*k3v2 + 13985*k3v2^2 + 31563*k3v1*k3v3 + 25229*k3v2*k3v3 + 30271*k3v3^2 + 2595*k3v1*k4v1 + 30481*k3v2*k4v1 + 625*k3v3*k4v1 + 26193*k4v1^2 + 6500*k3v1*k4v2 + 26029*k3v2*k4v2 + 28310*k3v3*k4v2 + 29727*k4v1*k4v2 + 4484*k3v1*k4v3 + 15803*k3v2*k4v3 + 9564*k3v3*k4v3 + 18252*k4v1*k4v3 + 18900*k4v2*k4v3 + 21034*k4v3^2 + 15532*k3v1*rankW + 23265*k3v2*rankW + 17855*k3v3*rankW + 2161*k4v1*rankW + 10353*k4v2*rankW + 18534*k4v3*rankW + 26948*rankW^2 + 13187*k3v1*iv_rankW + 20408*k3v2*iv_rankW + 26721*k3v3*iv_rankW + 9813*k4v1*iv_rankW + 25478*k4v3*iv_rankW + 11499*k3v1 + 18989*k3v2 + 17937*k3v3 + 7096*k4v1 + 13612*k4v2 + 18879*k4v3 + 11629*rankW + 31457*iv_rankW + 12615",
+    "k3v1^4*k3v3*rankW + 8539*k3v1^3*k3v2*k3v3*rankW + 12805*k3v1^2*k3v2^2*k3v3*rankW + 4267*k3v1*k3v2^3*k3v3*rankW + 30428*k3v1^3*k3v3^2*rankW + 27273*k3v1^2*k3v2*k3v3^2*rankW + 20819*k3v1*k3v2^2*k3v3^2*rankW + 11196*k3v2^3*k3v3^2*rankW + 19260*k3v1^2*k3v3^3*rankW + 13216*k3v1*k3v2*k3v3^3*rankW + 6414*k3v2^2*k3v3^3*rankW + 18744*k3v1*k3v3^4*rankW + 7174*k3v2*k3v3^4*rankW + 11486*k3v3^5*rankW + 19506*k3v1^3*k3v2*rankW^2 + 30910*k3v1^2*k3v2^2*rankW^2 + 16105*k3v1*k3v2^3*rankW^2 + 4701*k3v2^4*rankW^2 + 22256*k3v1^3*k3v3*rankW^2 + 18869*k3v1^2*k3v2*k3v3*rankW^2 + 24985*k3v1*k3v2^2*k3v3*rankW^2 + 15554*k3v2^3*k3v3*rankW^2 + 2094*k3v1^2*k3v3^2*rankW^2 + 25654*k3v1*k3v2*k3v3^2*rankW^2 + 31641*k3v2^2*k3v3^2*rankW^2 + 12941*k3v1*k3v3^3*rankW^2 + 8397*k3v2*k3v3^3*rankW^2 + 14980*k3v3^4*rankW^2 + 24038*k3v1^2*k3v2*rankW^3 + 8817*k3v1*k3v2^2*rankW^3 + 9588*k3v2^3*rankW^3 + 19990*k3v1^2*k3v3*rankW^3 + 2683*k3v1*k3v2*k3v3*rankW^3 + 8252*k3v2^2*k3v3*rankW^3 + 18586*k3v1*k3v3^2*rankW^3 + 12516*k3v2*k3v3^2*rankW^3 + 31061*k3v3^3*rankW^3 + 28711*k3v1*k3v2*rankW^4 + 25336*k3v2^2*rankW^4 + 1649*k3v1*k3v3*rankW^4 + 29466*k3v2*k3v3*rankW^4 + 10942*k3v3^2*rankW^4 + 31945*k3v1^3*k3v2^2*iv_rankW + 8412*k3v1^2*k3v2^3*iv_rankW + 5083*k3v1*k3v2^4*iv_rankW + 5672*k3v2^5*iv_rankW + 31913*k3v1^3*k3v2*k3v3*iv_rankW + 18815*k3v1^2*k3v2^2*k3v3*iv_rankW + 11594*k3v1*k3v2^3*k3v3*iv_rankW + 4718*k3v2^4*k3v3*iv_rankW + 31973*k3v1^3*k3v3^2*iv_rankW + 6313*k3v1^2*k3v2*k3v3^2*iv_rankW + 25640*k3v1*k3v2^2*k3v3^2*iv_rankW + 14068*k3v2^3*k3v3^2*iv_rankW + 25708*k3v1^2*k3v3^3*iv_rankW + 20319*k3v1*k3v2*k3v3^3*iv_rankW + 15954*k3v2^2*k3v3^3*iv_rankW + 19155*k3v1*k3v3^4*iv_rankW + 12590*k3v2*k3v3^4*iv_rankW + 25420*k3v3^5*iv_rankW + 32007*k3v1^4*k3v2 + 4262*k3v1^3*k3v2^2 + 1422*k3v1^2*k3v2^3 + 21342*k3v1*k3v2^4 + 24184*k3v2^5 + 16003*k3v1^4*k3v3 + 6399*k3v1^3*k3v2*k3v3 + 19182*k3v1^2*k3v2^2*k3v3 + 14923*k3v1*k3v2^3*k3v3 + 18146*k3v2^4*k3v3 + 22412*k3v1^3*k3v3^2 + 29034*k3v1^2*k3v2*k3v3^2 + 12190*k3v1*k3v2^2*k3v3^2 + 17962*k3v2^3*k3v3^2 + 6538*k3v1^2*k3v3^3 + 19437*k3v1*k3v2*k3v3^3 + 27757*k3v2^2*k3v3^3 + 24892*k3v1*k3v3^4 + 10010*k3v2*k3v3^4 + 24448*k3v3^5 + 16001*k3v1^3*k3v2*rankW + 14147*k3v1^2*k3v2^2*rankW + 21882*k3v1*k3v2^3*rankW + 23736*k3v2^4*rankW + 8412*k3v1^3*k3v3*rankW + 539*k3v1^2*k3v2*k3v3*rankW + 16382*k3v1*k3v2^2*k3v3*rankW + 17658*k3v2^3*k3v3*rankW + 12483*k3v1^2*k3v3^2*rankW + 30640*k3v1*k3v2*k3v3^2*rankW + 21128*k3v2^2*k3v3^2*rankW + 25733*k3v1*k3v3^3*rankW + 28495*k3v2*k3v3^3*rankW + 31952*k3v3^4*rankW + 2000*k3v1^3*k4v1*rankW + 17203*k3v1^2*k3v2*k4v1*rankW + 2800*k3v1*k3v2^2*k4v1*rankW + 19606*k3v2^3*k4v1*rankW + 6391*k3v1^2*k3v3*k4v1*rankW + 31967*k3v1*k3v2*k3v3*k4v1*rankW + 19203*k3v2^2*k3v3*k4v1*rankW + 28872*k3v1*k3v3^2*k4v1*rankW + 9357*k3v2*k3v3^2*k4v1*rankW + 19794*k3v3^3*k4v1*rankW + 7997*k3v1^2*k3v3*k4v2*rankW + 22397*k3v1*k3v2*k3v3*k4v2*rankW + 8003*k3v2^2*k3v3*k4v2*rankW + 4755*k3v1*k3v3^2*k4v2*rankW + 4737*k3v2*k3v3^2*k4v2*rankW + 25636*k3v3^3*k4v2*rankW + 10003*k3v1^3*k4v3*rankW + 15605*k3v1^2*k3v2*k4v3*rankW + 20406*k3v1*k3v2^2*k4v3*rankW + 14804*k3v2^3*k4v3*rankW + 11205*k3v1^2*k3v3*k4v3*rankW + 28819*k3v1*k3v2*k3v3*k4v3*rankW + 17606*k3v2^2*k3v3*k4v3*rankW + 23970*k3v1*k3v3^2*k4v3*rankW + 30469*k3v2*k3v3^2*k4v3*rankW + 12617*k3v3^3*k4v3*rankW + 500*k3v1^3*rankW^2 + 7285*k3v1^2*k3v2*rankW^2 + 27977*k3v1*k3v2^2*rankW^2 + 7*k3v2^3*rankW^2 + 14726*k3v1^2*k3v3*rankW^2 + 13405*k3v1*k3v2*k3v3*rankW^2 + 1083*k3v2^2*k3v3*rankW^2 + 8911*k3v1*k3v3^2*rankW^2 + 30535*k3v2*k3v3^2*rankW^2 + 23749*k3v3^3*rankW^2 + 24070*k3v1^2*k4v1*rankW^2 + 9622*k3v1*k3v2*k4v1*rankW^2 + 14352*k3v2^2*k4v1*rankW^2 + 22719*k3v1*k3v3*k4v1*rankW^2 + 8437*k3v2*k3v3*k4v1*rankW^2 + 344*k3v3^2*k4v1*rankW^2 + 5500*k3v1*k3v2*k4v2*rankW^2 + 10300*k3v2^2*k4v2*rankW^2 + 29259*k3v1*k3v3*k4v2*rankW^2 + 15941*k3v2*k3v3*k4v2*rankW^2 + 5459*k3v3^2*k4v2*rankW^2 + 13316*k3v1^2*k4v3*rankW^2 + 30635*k3v1*k3v2*k4v3*rankW^2 + 9319*k3v2^2*k4v3*rankW^2 + 2180*k3v1*k3v3*k4v3*rankW^2 + 13171*k3v2*k3v3*k4v3*rankW^2 + 1705*k3v3^2*k4v3*rankW^2 + 30741*k3v1^2*rankW^3 + 16509*k3v1*k3v2*rankW^3 + 18030*k3v2^2*rankW^3 + 6077*k3v1*k3v3*rankW^3 + 27508*k3v2*k3v3*rankW^3 + 4616*k3v3^2*rankW^3 + 21663*k3v1*k4v1*rankW^3 + 28413*k3v2*k4v1*rankW^3 + 509*k3v3*k4v1*rankW^3 + 2250*k3v2*k4v2*rankW^3 + 30884*k3v3*k4v2*rankW^3 + 24788*k3v1*k4v3*rankW^3 + 23288*k3v2*k4v3*rankW^3 + 10125*k3v3*k4v3*rankW^3 + 28214*k3v1*rankW^4 + 21767*k3v2*rankW^4 + 5697*k3v3*rankW^4 + 7197*k3v1^2*k3v2^2*iv_rankW + 11267*k3v1*k3v2^3*iv_rankW + 16784*k3v2^4*iv_rankW + 26518*k3v1^2*k3v2*k3v3*iv_rankW + 14786*k3v1*k3v2^2*k3v3*iv_rankW + 31489*k3v2^3*k3v3*iv_rankW + 25843*k3v1^2*k3v3^2*iv_rankW + 5209*k3v1*k3v2*k3v3^2*iv_rankW + 21561*k3v2^2*k3v3^2*iv_rankW + 24484*k3v1*k3v3^3*iv_rankW + 21580*k3v2*k3v3^3*iv_rankW + 846*k3v3^4*iv_rankW + 72*k3v1^2*k3v2*k4v1*iv_rankW + 6325*k3v1*k3v2^2*k4v1*iv_rankW + 19223*k3v2^3*k4v1*iv_rankW + 54*k3v1^2*k3v3*k4v1*iv_rankW + 24844*k3v1*k3v2*k3v3*k4v1*iv_rankW + 6535*k3v2^2*k3v3*k4v1*iv_rankW + 24916*k3v1*k3v3^2*k4v1*iv_rankW + 9074*k3v2*k3v3^2*k4v1*iv_rankW + 25132*k3v3^3*k4v1*iv_rankW + 192*k3v1*k3v2^2*k4v2*iv_rankW + 31945*k3v2^3*k4v2*iv_rankW + 288*k3v1*k3v2*k3v3*k4v2*iv_rankW + 672*k3v2^2*k3v3*k4v2*iv_rankW + 108*k3v1*k3v3^2*k4v2*iv_rankW + 684*k3v2*k3v3^2*k4v2*iv_rankW + 108*k3v3^3*k4v2*iv_rankW + 104*k3v1^2*k3v2*k4v3*iv_rankW + 23853*k3v1*k3v2^2*k4v3*iv_rankW + 27603*k3v2^3*k4v3*iv_rankW + 78*k3v1^2*k3v3*k4v3*iv_rankW + 19479*k3v1*k3v2*k3v3*k4v3*iv_rankW + 14500*k3v2^2*k3v3*k4v3*iv_rankW + 18963*k3v1*k3v3^2*k4v3*iv_rankW + 24368*k3v2*k3v3^2*k4v3*iv_rankW + 19275*k3v3^3*k4v3*iv_rankW + 15214*k3v1^3*k3v2 + 11426*k3v1^2*k3v2^2 + 20344*k3v1*k3v2^3 + 15096*k3v2^4 + 8403*k3v1^3*k3v3 + 27142*k3v1^2*k3v2*k3v3 + 17634*k3v1*k3v2^2*k3v3 + 6628*k3v2^3*k3v3 + 19458*k3v1^2*k3v3^2 + 11535*k3v1*k3v2*k3v3^2 + 29570*k3v2^2*k3v3^2 + 13803*k3v1*k3v3^3 + 3182*k3v2*k3v3^3 + 1078*k3v3^4 + 28009*k3v1^3*k4v1 + 13600*k3v1^2*k3v2*k4v1 + 26404*k3v1*k3v2^2*k4v1 + 8804*k3v2^3*k4v1 + 27182*k3v1^2*k3v3*k4v1 + 28815*k3v1*k3v2*k3v3*k4v1 + 1561*k3v2^2*k3v3*k4v1 + 31685*k3v1*k3v3^2*k4v1 + 6409*k3v2*k3v3^2*k4v1 + 12782*k3v3^3*k4v1 + 12*k3v1^2*k3v2*k4v2 + 19223*k3v1*k3v2^2*k4v2 + 25600*k3v2^3*k4v2 + 9*k3v1^2*k3v3*k4v2 + 12836*k3v1*k3v2*k3v3*k4v2 + 19296*k3v2^2*k3v3*k4v2 + 28809*k3v1*k3v3^2*k4v2 + 22262*k3v2*k3v3^2*k4v2 + 12935*k3v3^3*k4v2 + 12005*k3v1^3*k4v3 + 1879*k3v1^2*k3v2*k4v3 + 1877*k3v1*k3v2^2*k4v3 + 3463*k3v2^3*k4v3 + 14400*k3v1^2*k3v3*k4v3 + 3199*k3v1*k3v2*k3v3*k4v3 + 1649*k3v2^2*k3v3*k4v3 + 9423*k3v1*k3v3^2*k4v3 + 9053*k3v2*k3v3^2*k4v3 + 19866*k3v3^3*k4v3 + 12628*k3v1^3*rankW + 695*k3v1^2*k3v2*rankW + 15517*k3v1*k3v2^2*rankW + 4986*k3v2^3*rankW + 20676*k3v1^2*k3v3*rankW + 3522*k3v1*k3v2*k3v3*rankW + 30869*k3v2^2*k3v3*rankW + 31201*k3v1*k3v3^2*rankW + 15516*k3v2*k3v3^2*rankW + 4700*k3v3^3*rankW + 6915*k3v1^2*k4v1*rankW + 208*k3v1*k3v2*k4v1*rankW + 11615*k3v2^2*k4v1*rankW + 8981*k3v1*k3v3*k4v1*rankW + 27651*k3v2*k3v3*k4v1*rankW + 13196*k3v3^2*k4v1*rankW + 14009*k3v1*k4v1^2*rankW + 17218*k3v2*k4v1^2*rankW + 6337*k3v3*k4v1^2*rankW + 16015*k3v1*k3v2*k4v2*rankW + 21618*k3v2^2*k4v2*rankW + 6773*k3v1*k3v3*k4v2*rankW + 11075*k3v2*k3v3*k4v2*rankW + 19799*k3v3^2*k4v2*rankW + 26009*k3v1*k4v1*k4v2*rankW + 16409*k3v2*k4v1*k4v2*rankW + 4800*k3v3*k4v1*k4v2*rankW + 8009*k3v3*k4v2^2*rankW + 5705*k3v1^2*k4v3*rankW + 21273*k3v1*k3v2*k4v3*rankW + 21998*k3v2^2*k4v3*rankW + 21384*k3v1*k3v3*k4v3*rankW + 21706*k3v2*k3v3*k4v3*rankW + 2381*k3v3^2*k4v3*rankW + 10000*k3v1*k4v1*k4v3*rankW + 26000*k3v2*k4v1*k4v3*rankW + 8045*k3v3*k4v1*k4v3*rankW + 2000*k3v1*k4v2*k4v3*rankW + 5200*k3v2*k4v2*k4v3*rankW + 14409*k3v3*k4v2*k4v3*rankW + 20006*k3v1*k4v3^2*rankW + 7203*k3v2*k4v3^2*rankW + 22400*k3v3*k4v3^2*rankW + 228*k3v1^2*rankW^2 + 24515*k3v1*k3v2*rankW^2 + 156*k3v2^2*rankW^2 + 15735*k3v1*k3v3*rankW^2 + 17536*k3v2*k3v3*rankW^2 + 13051*k3v3^2*rankW^2 + 14047*k3v1*k4v1*rankW^2 + 9685*k3v2*k4v1*rankW^2 + 6438*k3v3*k4v1*rankW^2 + 30509*k3v1*k4v2*rankW^2 + 2218*k3v2*k4v2*rankW^2 + 7083*k3v3*k4v2*rankW^2 + 20160*k3v1*k4v3*rankW^2 + 23550*k3v2*k4v3*rankW^2 + 7188*k3v3*k4v3*rankW^2 + 29649*k3v1*rankW^3 + 20556*k3v2*rankW^3 + 8338*k3v3*rankW^3 + 13331*k4v1*rankW^3 + 23163*k4v2*rankW^3 + 24360*k4v3*rankW^3 + 27481*rankW^4 + 258*k3v1^2*k3v2*iv_rankW + 19090*k3v1*k3v2^2*iv_rankW + 4354*k3v2^3*iv_rankW + 16198*k3v1^2*k3v3*iv_rankW + 8087*k3v1*k3v2*k3v3*iv_rankW + 12352*k3v2^2*k3v3*iv_rankW + 23025*k3v1*k3v3^2*iv_rankW + 15911*k3v2*k3v3^2*iv_rankW + 26809*k3v3^3*iv_rankW + 26676*k3v1*k3v2*k4v1*iv_rankW + 17896*k3v2^2*k4v1*iv_rankW + 160*k3v1*k3v3*k4v1*iv_rankW + 21358*k3v2*k3v3*k4v1*iv_rankW + 15536*k3v3^2*k4v1*iv_rankW + 7982*k3v1*k4v1^2*iv_rankW + 27290*k3v2*k4v1^2*iv_rankW + 22868*k3v3*k4v1^2*iv_rankW + 30557*k3v2^2*k4v2*iv_rankW + 30038*k3v2*k3v3*k4v2*iv_rankW + 15343*k3v3^2*k4v2*iv_rankW + 31901*k3v2*k4v1*k4v2*iv_rankW + 31928*k3v3*k4v1*k4v2*iv_rankW + 8491*k3v1*k3v2*k4v3*iv_rankW + 14370*k3v2^2*k4v3*iv_rankW + 26603*k3v1*k3v3*k4v3*iv_rankW + 31910*k3v2*k3v3*k4v3*iv_rankW + 10395*k3v3^2*k4v3*iv_rankW + 15946*k3v1*k4v1*k4v3*iv_rankW + 28770*k3v2*k4v1*k4v3*iv_rankW + 26374*k3v3*k4v1*k4v3*iv_rankW + 31853*k3v2*k4v2*k4v3*iv_rankW + 31892*k3v3*k4v2*k4v3*iv_rankW + 7960*k3v1*k4v3^2*iv_rankW + 20579*k3v2*k4v3^2*iv_rankW + 9747*k3v3*k4v3^2*iv_rankW + 17006*k3v1^3 + 19345*k3v1^2*k3v2 + 13505*k3v1*k3v2^2 + 1559*k3v2^3 + 5226*k3v1^2*k3v3 + 12991*k3v1*k3v2*k3v3 + 6170*k3v2^2*k3v3 + 16195*k3v1*k3v3^2 + 30453*k3v2*k3v3^2 + 9355*k3v3^3 + 28182*k3v1^2*k4v1 + 3241*k3v1*k3v2*k4v1 + 6317*k3v2^2*k4v1 + 17316*k3v1*k3v3*k4v1 + 6094*k3v2*k3v3*k4v1 + 6838*k3v3^2*k4v1 + 16072*k3v2*k4v1^2 + 24108*k3v3*k4v1^2 + 18376*k3v1*k3v2*k4v2 + 27853*k3v2^2*k4v2 + 6800*k3v1*k3v3*k4v2 + 31578*k3v2*k3v3*k4v2 + 13653*k3v3^2*k4v2 + 12000*k3v1*k4v1*k4v2 + 15164*k3v2*k4v1*k4v2 + 14481*k3v3*k4v1*k4v2 + 31991*k3v2*k4v2^2 + 15991*k3v3*k4v2^2 + 3385*k3v1^2*k4v3 + 24522*k3v1*k3v2*k4v3 + 28135*k3v2^2*k4v3 + 17322*k3v1*k3v3*k4v3 + 5015*k3v2*k3v3*k4v3 + 4106*k3v3^2*k4v3 + 4000*k3v1*k4v1*k4v3 + 26349*k3v2*k4v1*k4v3 + 20674*k3v3*k4v1*k4v3 + 28003*k3v1*k4v2*k4v3 + 18391*k3v2*k4v2*k4v3 + 20890*k3v3*k4v2*k4v3 + 20004*k3v1*k4v3^2 + 805*k3v2*k4v3^2 + 25678*k3v3*k4v3^2 + 26148*k3v1^2*rankW + 2958*k3v1*k3v2*rankW + 24426*k3v2^2*rankW + 21722*k3v1*k3v3*rankW + 28064*k3v2*k3v3*rankW + 4730*k3v3^2*rankW + 4744*k3v1*k4v1*rankW + 22236*k3v2*k4v1*rankW + 24774*k3v3*k4v1*rankW + 15176*k4v1^2*rankW + 26134*k3v1*k4v2*rankW + 18027*k3v2*k4v2*rankW + 16635*k3v3*k4v2*rankW + 21755*k4v1*k4v2*rankW + 28750*k3v1*k4v3*rankW + 17893*k3v2*k4v3*rankW + 15017*k3v3*k4v3*rankW + 11741*k4v1*k4v3*rankW + 15400*k4v2*k4v3*rankW + 23290*k4v3^2*rankW + 13301*k3v1*rankW^2 + 30049*k3v2*rankW^2 + 30674*k3v3*rankW^2 + 25784*k4v1*rankW^2 + 29104*k4v2*rankW^2 + 22419*k4v3*rankW^2 + 7058*rankW^3 + 4674*k3v1*k3v2*iv_rankW + 2979*k3v2^2*iv_rankW + 31284*k3v1*k3v3*iv_rankW + 19714*k3v2*k3v3*iv_rankW + 6542*k3v3^2*iv_rankW + 3856*k3v1*k4v1*iv_rankW + 21958*k3v2*k4v1*iv_rankW + 28273*k3v3*k4v1*iv_rankW + 23354*k4v1^2*iv_rankW + 31352*k3v2*k4v2*iv_rankW + 23514*k3v3*k4v2*iv_rankW + 19796*k3v1*k4v3*iv_rankW + 8042*k3v2*k4v3*iv_rankW + 2564*k3v3*k4v3*iv_rankW + 27238*k4v1*k4v3*iv_rankW + 9981*k4v3^2*iv_rankW + 5514*k3v1^2 + 8258*k3v1*k3v2 + 26291*k3v2^2 + 31714*k3v1*k3v3 + 14975*k3v2*k3v3 + 31442*k3v3^2 + 6480*k3v1*k4v1 + 3699*k3v2*k4v1 + 29580*k3v3*k4v1 + 15914*k4v1^2 + 13000*k3v1*k4v2 + 3932*k3v2*k4v2 + 17268*k3v3*k4v2 + 11481*k4v1*k4v2 + 8648*k3v1*k4v3 + 30220*k3v2*k4v3 + 6446*k3v3*k4v3 + 14341*k4v1*k4v3 + 21854*k4v2*k4v3 + 16010*k4v3^2 + 19039*k3v1*rankW + 17537*k3v2*rankW + 13037*k3v3*rankW + 25697*k4v1*rankW + 1958*k4v2*rankW + 28679*k4v3*rankW + 15832*rankW^2 + 26374*k3v1*iv_rankW + 8807*k3v2*iv_rankW + 21433*k3v3*iv_rankW + 19626*k4v1*iv_rankW + 18947*k4v3*iv_rankW + 6049*k3v1 + 2135*k3v2 + 6228*k3v3 + 9169*k4v1 + 15467*k4v2 + 421*k4v3 + 13509*rankW + 30905*iv_rankW + 6286",
+    "rankW*iv_rankW + 32008"
+  ],
+  "ranktwo": "rankW",
+  "invariant_chart": {
+    "involution": "(x,y,z)->(x,-y,-z); chi odd; u anti-invariant",
+    "B0": [
+      0,
+      0,
+      1
+    ],
+    "u0": [
+      0,
+      "2",
+      1
+    ],
+    "freea": false,
+    "free2": false,
+    "unit_k": false,
+    "zero_h": false,
+    "strain_coordinates": false,
+    "generic_localization": false,
+    "low_parameter_names": [],
+    "low_parameter_note": "pars entries corresponding to free variables are placeholders, not fixed values",
+    "localized_units": [
+      "rankW"
+    ],
+    "inverse_relations": [
+      "rankW*iv_rankW=1"
+    ]
+  }
+}

@@ -4,7 +4,8 @@ Status: active, beginning exact invariant vacuum stage-11 slice sweep.
 
 Read protocol, search brief, mission, referee M18/X27, all requested X27
 files. The X27 fixed slice is excluded only over F32003/F32009. Its
-generic exporter assumes a!=0; a=0 requires its own symbol dimension.
+generic symbol basis assumes a!=0; an independent derivation at a=0
+gives the SAME symbol dimension, with a different basis (certificate_plan.md).
 No characteristic-zero or global conclusion is inferred from samples.
 
 Plan (rounds <=10 minutes):
@@ -21,4 +22,22 @@ Helpers (all write only X29, only root syncs; heavy process reserved for
 root): parametric exporter; degenerate germ analysis; certificate audit.
 
 Current files: copied inv_model.py, inv_all_a.py, solve_slice.py (outputs
-retargeted to X29; solver uses four threads). No computations run yet.
+retargeted to X29; solver uses four threads). The rank-chart method now
+retains W-rankW as an equation when W is fixed at a=0, instead of demanding
+a cubic pivot. No other exporter change.
+
+Round 1 underway: sweep.py runs g1=(2,1,1,1,2), h0_1=(1,0,1,1,1),
+a0_1=(0,1,1,2,1), s0_1=(1,1,1,1,-1), each at32003/32009. Model build
+240s and msolve180s per item; summary runs/sweep1.json updates after each.
+Heavy session belongs to root. First model reaches L11 (33eq/8variables).
+
+Structural finding under proof/audit: s=0 contains exact Killing-witness
+analytic germs. Thus universal emptiness on W!=0 including s=0 is false;
+nonzero-strain exclusion remains the relevant possibility. At a=0,
+stage3 forces W=4k^2(h-r). Helpers are producing characteristic-zero proofs
+and explicit real witnesses. Parametric exporter now available, not run.
+
+Notable exact-modular result: g1=(2,1,1,1,2), W!=0, L11 yields [1]
+over F32003 (33 residual equations/8variables; build62.7s, msolve89.3s).
+Second-prime check underway. Evidence CLAIM, not characteristic-zero.
+Files runs/g1_p32003_L11.json and matching msolve answer/status.

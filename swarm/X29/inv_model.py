@@ -144,6 +144,17 @@ class InvariantModel(Model):
             inverse_relations=[f'{self.names[j]}*{self.names[k]}=1' for j,k in self.pairs])
         path.write_text(json.dumps(data,indent=2))
 
+    def use_rank_chart(self):
+        # On a=0 the rank invariant can already be fixed by the second jet.
+        # Keep its defining equation if there is no invertible cubic pivot.
+        try:
+            return super().use_rank_chart()
+        except ValueError as e:
+            if str(e) != 'No constant rank-chart pivot':
+                raise
+            self.eqs.append(self.ranktwo()-self.ctx.gen(self.names.index('rankW')))
+            self.chart_substitution={'description':'W definition retained as equation; no cubic pivot'}
+
 
 def main():
     ap=argparse.ArgumentParser()

@@ -1,0 +1,43 @@
+[
+  {
+    "case": "g1",
+    "pars": "2,1,1,1,2",
+    "prime": 32003,
+    "result": "unit",
+    "model_rc": 0,
+    "model_seconds": 62.682,
+    "model": "swarm/X29/runs/g1_p32003_L11.json",
+    "variables": 8,
+    "stats": {
+      "level": 11,
+      "compatibility_only": true,
+      "equations": 33,
+      "active": 8,
+      "substitutions": 8,
+      "max_degree": 12,
+      "terms": 51338,
+      "Xterms": 30,
+      "seconds": 23.383986234664917
+    },
+    "solve_wrapper_rc": 0,
+    "solve_seconds": 89.369,
+    "solver": {
+      "command": [
+        "msolve",
+        "-f",
+        "swarm/X29/runs/g1_p32003_L11_msolve_p32003_slice0.ms",
+        "-o",
+        "swarm/X29/runs/g1_p32003_L11_msolve_p32003_slice0.answer.txt",
+        "-t",
+        "4",
+        "-v",
+        "2",
+        "-g",
+        "1"
+      ],
+      "returncode": 0,
+      "seconds": 89.28413987159729
+    },
+    "answer": "swarm/X29/runs/g1_p32003_L11_msolve_p32003_slice0.answer.txt"
+  }
+]
