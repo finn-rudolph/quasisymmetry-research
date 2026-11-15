@@ -446,3 +446,28 @@ at level l has kernel 2l + 6 and cokernel C(l-1, 2) (l = 7..11). As recorded.
   27 more at stage 12) is overwhelming only for generic families; the symmetric locus shows the conditions can be
   dependent. My earlier M9 referee wording ("overdetermined at 11, local") stands as a local statement only.
 - Exact points of the family are out of reach (46 nonlinear conditions, no seed for Hensel lifting).
+
+## X3 (Codex; vacuum class (b) at stage 10), ended 14 Nov (stuck, by its own account)
+
+Rerun here: `certify9.py` (4 s): CERTIFICATE PASSED; max raw residual 3.45e-79 at the decimal centre, ||C|| 1.9e5,
+Hessian bound 1.7e4, ||I - C Df|| 2.1e-6, radius 1e-40, mapping ratio 2.1e-6; G0 in (-.0211725, -.0211725), first
+component of grad F x grad G in (-.14555, -.14555), low-order (degrees 1-4) Killing minor in (-1.8797, -1.8797).
+
+- **Lemma 1 (affine cutoff): ACCEPTED.** For this system (factor levels in a level-l equation sum to l + 1) stage L is
+  affine in the levels >= h iff 2h > L + 1 uniformly; "levels > L/2" fails at odd L (level 5 x level 5 enters the
+  level-9 dot equation; X3's harmonic example is right). M16's count does not depend on it. (M2's chart uses its own
+  level convention; not affected.) Lemmas 2-3 (complete affine elimination, derivative on a constant-rank stratum with
+  the moving projector): elementary, ACCEPTED. Lemma 4 (stage-2 normal form on G0 != 0): not checked.
+- **Stage-9 certificate: ACCEPTED as a computer-assisted proof** (assumptions: IEEE754 round-to-nearest in the matrix
+  products, mpmath interval arithmetic at 110 digits; both standard). Checked: the reduction from 645 to 561 rows
+  (div[u, B] = u(div B) - B(div u) = -B(div u) since Lap chi = 0, so div u = 0 and the x, y bracket rows force
+  d_z [u, B]_z = 0 through degree 6, killing every z-bracket row with positive z-exponent); the Newton-Kantorovich /
+  Krawczyk contraction with outward bounds on the square slice; invertibility of C from ||I - C A0|| < 1; the Killing
+  test via [K, grad chi] = grad(K chi). Consequence: there is a real stage-9 jet of the vacuum witness system
+  (chi to degree 9, u to degree 8) with G0 != 0, grad F x grad G != 0, sym grad u(0) != 0, and no Euclidean Killing
+  symmetry already of its chi 5-jet; the stage-9 solutions near it form a smooth 33-dim family (M16's dimension).
+  This makes M16's numerical stage-9 claim rigorous at one point. It says nothing about stage 10.
+- **Stage 10 (searches with guards, affine variable projection): negative numerical CLAIMs**, inconclusive (endpoints
+  at evaluation budgets, attracted to the guard boundaries = degenerate strata, residual 2.5e-6 at best). M16's
+  "overdetermined by 5" remains a count. Observation worth keeping: d22's apparently strong strain coexists with tiny
+  magnetic variation (G0 = -.0018, eFG = 2.4e-7) once normalised by the magnetic Hessian.
