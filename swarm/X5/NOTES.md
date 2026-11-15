@@ -1,6 +1,6 @@
 # X5 notes
 
-STATUS: FINISHED. Result in `result.md`; all runs ended and final sync pending.
+STATUS: FINISHED. Result in `result.md`; all runs ended and final result synced.
 Exact: X4's field supplies regular analytic sfix chart zeros at every order, independently
 checked through stage12 at70 digits. It has magnetic translation symmetry and no compact
 pressure surfaces, so NOT FOUND. Exact reduced Hessian implemented/validated (0.18s warm).

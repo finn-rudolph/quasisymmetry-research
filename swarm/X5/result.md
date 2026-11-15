@@ -127,12 +127,12 @@ symmetry but fails the exact equations. Files: `pinned.py`, `killing.py`,
 
 All commands run from the repository root, with output redirected inside X5:
 
-    SW_TIMEOUT=900 swarm/sw run X5 swarm/X5/chart_seed.py --N 12 --dps 70
-    SW_TIMEOUT=900 swarm/sw run X5 swarm/X5/seed_tangent.py
-    SW_TIMEOUT=900 swarm/sw run X5 swarm/X5/seed_quadratic_full.py --N 12
-    SW_TIMEOUT=900 swarm/sw run X5 swarm/X5/seed_cubic.py --N 12 --rho .3
-    SW_TIMEOUT=900 swarm/sw run X5 swarm/X5/seed_cubic.py --N 12 --rho .4
-    SW_TIMEOUT=1800 swarm/sw run X5 swarm/X5/validate.py
+    SW_TIMEOUT=900 swarm/sw run X5 swarm/X5/chart_seed.py --N 12 --dps 70 > swarm/X5/runs/repro_seed.txt 2>&1
+    SW_TIMEOUT=900 swarm/sw run X5 swarm/X5/seed_tangent.py > swarm/X5/runs/repro_tangent.txt 2>&1
+    SW_TIMEOUT=900 swarm/sw run X5 swarm/X5/seed_quadratic_full.py --N 12 > swarm/X5/runs/repro_quadratic.txt 2>&1
+    SW_TIMEOUT=900 swarm/sw run X5 swarm/X5/seed_cubic.py --N 12 --rho .3 > swarm/X5/runs/repro_cubic03.txt 2>&1
+    SW_TIMEOUT=900 swarm/sw run X5 swarm/X5/seed_cubic.py --N 12 --rho .4 > swarm/X5/runs/repro_cubic04.txt 2>&1
+    SW_TIMEOUT=1800 swarm/sw run X5 swarm/X5/validate.py > swarm/X5/runs/repro_validation.txt 2>&1
 
 The scripts write their generated coefficients only inside X5. For a valley
 rerun use `continue.py ... b1_rerun --its 8 --tr .06`; the old `b1.stop` file
