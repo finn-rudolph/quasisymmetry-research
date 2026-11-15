@@ -57,3 +57,16 @@ u_{k-1} -> k; stage L = levels <= L. Tools: import swarm/M16/vj.py (exact mod p 
   gauge/junk orbit (Zariski tangent dim 11 = orbit dim, so locally irreducible and smooth); G(0) = 0 on all of it:
   NO stage-10 jets on U near the stellarator family (CLAIM, float). Any proof that stage 10 forces symmetry must
   use G != 0 (dF^dG != 0 and sigma != 0 are not enough).
+- mp_refine.py (exact-rational assembly of the bilinear system, mpmath 60 digits, float pseudo-inverse chord):
+  the invariant stage-10 jet refines geometrically (1e-15 -> 1e-22 -> ... -> 2e-58 max raw residual over ALL 980 rows)
+  with total change 1.7e-12; sigma .2729, G0 = 0, |dF x dG| 1.1800. runs/inv_s1_L10_mp60.json. Strong numerical
+  evidence of a true zero (not an interval certificate).
+- Lemma 2 (theorem.md) proved for all n >= 5 by hand (T(B) = 4 sym(U):grad grad d_z g; zeta^n computation).
+- Lemma 3 (theorem.md): no isometry fixes a point of U (so no discrete-symmetry coincidences on U).
+- Stage 11 for invariant jets (count: 20 conditions on a 9-dim quotient, overdetermined by 11):
+  * inv_cont.py to L=11 (runs/inv_cont_s1_L11.txt): "converges" to raw 9.6e-10 only by shrinking |X_2| .78 -> .26
+    (M16's root-at-infinity pattern); in the fair normalisation the residual is ~1e-4. Not a stage-11 jet.
+  * trace_inv.py (gauge B0 = e_z, |X_2| = 1, family parameter p = u0_y; runs/trace_inv_short.json): the stage-10
+    family is followed (stage-10 LSQ residual ~1e-14) for p in [-.846, -.546]; the exact affine LSQ stage-11
+    obstruction (levels <= 8 fixed, levels 9..11 free) stays r11 = 2.1e-4 .. 3.0e-4 (weighted), raw max ~5e-3;
+    sigma .22-.27, |dF x dG| .12-.16. Corrector failed at p = -.4957 (fold or conditioning; retry with smaller steps).

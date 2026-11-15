@@ -1,0 +1,17 @@
+stage 4: converged True |F| 3.55e-16
+fixing |dF x dG|^2(0) = 1.3924
+  L=4: res 2.2e-16 (anti rows 0.0e+00), dim T Z_inv 16 gap 5.3e-02|3.6e-17, sigma 0.345, G0 0.0e+00, |dFxdG| 1.180, lev2 1.06, max 1.1
+stage 5: homotopy ok True, final converged True |F| 9.08e-16
+  L=5: res 3.3e-16 (anti rows 0.0e+00), dim T Z_inv 19 gap 2.5e-03|8.2e-17, sigma 0.334, G0 0.0e+00, |dFxdG| 1.180, lev2 1.04, max 1.0
+stage 6: homotopy ok True, final converged True |F| 4.03e-15
+  L=6: res 3.9e-15 (anti rows 0.0e+00), dim T Z_inv 23 gap 1.0e-03|6.9e-17, sigma 0.354, G0 0.0e+00, |dFxdG| 1.180, lev2 1.09, max 1.1
+stage 7: homotopy ok True, final converged True |F| 1.92e-15
+  L=7: res 3.6e-16 (anti rows 0.0e+00), dim T Z_inv 23 gap 1.2e-05|5.0e-17, sigma 0.371, G0 0.0e+00, |dFxdG| 1.180, lev2 1.01, max 1.1
+stage 8: homotopy ok True, final converged True |F| 7.80e-16
+  L=8: res 4.4e-16 (anti rows 0.0e+00), dim T Z_inv 24 gap 4.3e-06|8.6e-17, sigma 0.376, G0 0.0e+00, |dFxdG| 1.180, lev2 1.00, max 1.1
+stage 9: homotopy ok True, final converged True |F| 1.37e-15
+  L=9: res 4.4e-16 (anti rows 0.0e+00), dim T Z_inv 19 gap 2.4e-08|4.8e-17, sigma 0.406, G0 0.0e+00, |dFxdG| 1.180, lev2 0.93, max 1.1
+stage 10: homotopy ok True, final converged True |F| 1.31e-15
+  L=10: res 1.4e-15 (anti rows 0.0e+00), dim T Z_inv 17 gap 5.1e-09|9.9e-10, sigma 0.273, G0 0.0e+00, |dFxdG| 1.180, lev2 0.78, max 1.1
+stage 11: homotopy ok True, final converged True |F| 1.11e-10
+  L=11: res 9.6e-10 (anti rows 0.0e+00), dim T Z_inv 21 gap 2.4e-09|8.6e-10, sigma 0.279, G0 0.0e+00, |dFxdG| 1.180, lev2 0.26, max 2.1
