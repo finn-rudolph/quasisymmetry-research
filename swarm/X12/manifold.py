@@ -4,6 +4,7 @@ X5 Hessian identity, independently specialized to the quadratic vacuum system.
 from newton import *
 from trust import trust_step
 from scipy.linalg import lstsq
+import os
 
 class Constrained:
     def __init__(self,source,rowpower=1.):
@@ -11,7 +12,7 @@ class Constrained:
         self.cr=S.rowlev<10;self.fr=S.rowlev==10
         self.h9=(S.collev>=6)&(S.collev<10);self.h10=S.collev==10
         self.h9i=np.flatnonzero(self.h9);self.h10i=np.flatnonzero(self.h10)
-        self.cache=None;self.extra=None
+        self.cache=None;self.extra=None;self.ctol=float(os.environ.get('X12_CTOL','2e-11'))
     def base(self,y):
         E=self.E;Q=self.Q;z=E.z0+E.T@y;F=Q.residual(z);J=Q.jacobian(z)
         A=J[np.ix_(self.cr,self.h9)];U,s,Vt=svd(A,full_matrices=False,check_finite=False);k=int(np.sum(s>s[0]*1e-11))
@@ -24,7 +25,8 @@ class Constrained:
         if self.extra is not None:
             G,indices=self.extra;c=np.r_[c,G.value(y)[indices]];Dc=np.vstack([Dc,G.jac(y)[indices]])
         return dict(y=y.copy(),z=z,c=c,Dc=Dc,A=A,U=Ua,V=Va,s=sa,Ap=Ap,N=Vt[k:].T,rank9=k,gap9=sa[-1]/s[0])
-    def correct(self,y,maxit=12,tol=2e-11):
+    def correct(self,y,maxit=12,tol=None):
+        if tol is None:tol=self.ctol
         y=y.copy()
         for it in range(maxit):
             c=self.base(y);err=np.linalg.norm(c['c'])
@@ -104,7 +106,7 @@ def main(args):
         if delta<1e-9:status='trust radius collapsed';break
         if np.linalg.norm(c['r'])<2e-11:status='small residual';break
     c=M.evaluate(y);F=E.Q.residual(c['z']);ev=np.linalg.eigvalsh(c['H'])
-    data=dict(tag=tag,stage=10,source=source,status=status,iterations=it+1,rowpower=rowpower,fixed_k=fixed_k,initial_residual=float(np.sqrt(2*initial)),weighted_residual=float(np.linalg.norm(F)),
+    data=dict(tag=tag,stage=10,source=source,status=status,iterations=it+1,rowpower=rowpower,fixed_k=fixed_k,corrector_tolerance=M.ctol,initial_residual=float(np.sqrt(2*initial)),weighted_residual=float(np.linalg.norm(F)),
               top_residual=float(np.linalg.norm(c['r'])),max_raw_residual=float(np.max(abs(F/E.Q.rs))),constraints=c['constraints'],gradient=float(np.linalg.norm(c['g'])),
               hessian_eigenvalues=ev.tolist(),metrics=G.metrics(y).tolist(),thresholds=G.thresholds.tolist(),guard_values=G.value(y).tolist(),negative_curvature_iterations=negative,
               gap9=c['gap9'],gapfiber=c['gapfiber'],gaplow=c['gaplow'],ranks=[c['rank9'],c['rankfiber'],c['ranklow']],history=hist,

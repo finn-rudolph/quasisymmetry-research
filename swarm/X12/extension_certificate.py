@@ -68,8 +68,8 @@ assert extra not in rp
 rr=np.r_[rp,extra];cc=ci[cp];rows_global=ri[rr];rm={int(v):i for i,v in enumerate(rows_global)};cm={int(v):i for i,v in enumerate(cc)}
 print('symbol',A.shape,'singulars',s[170],s[171],'selected Schur residual',rem[extra],flush=True)
 print('minor shape172, rank bound171 (proof file)',flush=True)
-results=[]
-for radius in ['1e-40','1e-12','1e-9','1e-7','1e-6']:
+results=[];Cfixed=None;identity=arb_mat(np.eye(172,dtype=int).tolist())
+for radius in ['1e-40','1e-12','1e-9','1e-7','1e-6','1e-5','1e-4','1e-3','1e-2']:
     xx=[arb(s,radius) for s in xs]+[arb(0)]*(S.nunk-len(xs));mat=[[arb(0) for _ in range(172)] for _ in range(172)]
     for (r,c,u),q in terms.items():
         if r not in rm or not q:continue
@@ -88,6 +88,8 @@ for radius in ['1e-40','1e-12','1e-9','1e-7','1e-6']:
         assembly_error=float(np.max(np.abs(midpoint-expected)))
         print('independent float assembly discrepancy',assembly_error,flush=True)
         assert assembly_error<1e-8
+        Ci=M.inv();Cfixed=arb_mat([[Ci[i,j].mid() for j in range(172)] for i in range(172)])
+        dual0norm=sum(abs(Cfixed[171,j]) for j in range(172))
     print('radius',radius,'det',str(det),'excludes_zero',ok,'seconds',time.time()-start,flush=True)
     bound=None
     if ok:
@@ -98,8 +100,15 @@ for radius in ['1e-40','1e-12','1e-9','1e-7','1e-6']:
         assert bound>0
         if radius=='1e-7':assert bound>arb('7.565')
         print('uniform raw max-residual lower bound',str(bound),flush=True)
+    defect=identity-M*Cfixed
+    q=max(sum(abs(defect[i,j]) for j in range(172)).upper() for i in range(172))
+    nb=(1-q)/dual0norm if q<1 else None
+    if radius=='1e-4':assert nb is not None and nb>arb('5.50')
+    print('Neumann q upper',str(q),'uniform residual lower bound',str(nb),flush=True)
     results.append(dict(radius=radius,determinant=str(det),excludes_zero=ok,
-                        raw_max_residual_lower_bound_interval=str(bound) if ok else None))
+                        raw_max_residual_lower_bound_interval=str(bound) if ok else None,
+                        neumann_q_upper=str(q),neumann_proved=bool(q<1),
+                        neumann_residual_bound=str(nb) if nb is not None else None))
     if radius=='1e-40':assert ok
 rec=dict(source='swarm/X3/runs/certcenter_decimal.json',stage=10,precision_digits=ctx.dps,rank_upper_bound=171,
          selected_rows=rows_global.tolist(),selected_columns=cc.tolist(),results=results,seconds=time.time()-start)

@@ -1,5 +1,5 @@
 from newton import *
-t=time.time();E=Model('swarm/X3/runs/certcenter_decimal.json');G=Guards(E)
+t=time.time();E=Model(sys.argv[1] if len(sys.argv)>1 else 'swarm/X3/runs/certcenter_decimal.json');G=Guards(E)
 y=E.y0;c=E.evaluate(y);rng=np.random.default_rng(12);d=rng.normal(size=len(y));d/=np.linalg.norm(d)
 print('initial',G.initial,'rank',c['rank'],'gap',c['gap'],'null_cross',c['null_cross'],'orth',c['orth'],flush=True)
 print('raw agreement',np.max(np.abs(c['r']-E.Q.rs*E.S.residual(c['z']*E.Q.cs))),flush=True)

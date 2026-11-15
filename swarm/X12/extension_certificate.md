@@ -123,3 +123,27 @@ a uniform positive lower bound on the raw maximum stage10 residual. The
 certificate script reports the interval enclosing this reciprocal; its lower
 endpoint is a valid uniform bound. This strengthens nonextension to a local
 quantitative bound without putting any bound on the new high coefficients.
+
+## Larger boxes via a fixed inverse and a Neumann bound
+
+Direct interval determinants can fail from enclosure growth. Let C be any
+fixed square matrix, here exact dyadic midpoints of an Arb inverse at the
+smallest box. Outward arithmetic bounds
+
+    q >= sup_box ||I-M(x) C||_infinity.
+
+If q<1, every M(x) is invertible: use the Neumann series for I-R=M C.
+Moreover M^-1=C(I-R)^-1. With v0=e_172^T C, submultiplicativity of the
+row1-norm and matrix infinity norm gives
+
+    ||e_172^T M^-1||_1 <= ||v0||_1/(1-q).
+
+The preceding residual argument then gives the uniform bound
+
+    ||A(x)y+b(x)||_infinity >= (1-q)/||v0||_1
+
+for arbitrary new y and all lower x in the box. The validity of C as an
+approximate inverse is NOT assumed; the outward defect bound checks it.
+The script records this test separately from direct determinant success.
+This can certify larger boxes even when the direct determinant interval
+contains zero. Results are in the same JSON file.

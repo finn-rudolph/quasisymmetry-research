@@ -1,0 +1,8 @@
+BASE {'phi': 0.0004078709430547092, 'constraints': 8.873843639495394e-11, 'dim': 9, 'rank9': 435, 'rankfiber': 185, 'ranklow': 126, 'gap9': 3.4708102925894383e-07, 'gapfiber': 2.295250346460093e-06, 'gaplow': 4.285891066292806e-06, 'multiplier_defect': 3.952474736234169e-09}
+FD 0.001 Hrel 0.006792263539578532 gerr 1.807173064503117e-05 corrections True True 1.8410216118391052e-10 1.6684123650330477e-10
+FD 0.0001 Hrel 0.007909256489061378 gerr 2.0821038799459382e-05 corrections True True 1.5124472481044662e-10 8.663657660582616e-11
+Traceback (most recent call last):
+  File "/home/d92/Code/mhd/swarm/X12/check_manifold.py", line 16, in <module>
+    if eps==1e-4:assert rel<1e-3
+                        ^^^^^^^^
+AssertionError
