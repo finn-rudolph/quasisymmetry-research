@@ -1,1 +1,123 @@
 MODULAR LIFT START 32003 remaining 300.0
+MODULAR LIFT END {"prime": 32003, "returncode": 0, "seconds": 1.7202715873718262, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+MODULAR LIFT START 32009 remaining 298.25
+MODULAR LIFT END {"prime": 32009, "returncode": 0, "seconds": 1.720667839050293, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 0}
+MODULAR LIFT START 65521 remaining 296.51
+MODULAR LIFT END {"prime": 65521, "returncode": 0, "seconds": 1.9730241298675537, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 0}
+MODULAR LIFT START 65537 remaining 294.51
+MODULAR LIFT END {"prime": 65537, "returncode": 0, "seconds": 1.9205570220947266, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 2}
+MODULAR LIFT START 1000000007 remaining 292.57
+MODULAR LIFT END {"prime": 1000000007, "returncode": 0, "seconds": 2.123196601867676, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 4}
+MODULAR LIFT START 1000000009 remaining 290.42
+MODULAR LIFT END {"prime": 1000000009, "returncode": 0, "seconds": 1.8205845355987549, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 6}
+{
+  "model": "swarm/X29/runs/a0_alt_Q_L10.json",
+  "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+  "names": [
+    "k4v4",
+    "k4v0",
+    "k3v3",
+    "k3v2",
+    "k3v0"
+  ],
+  "status": "inconclusive_no_rational_certificate",
+  "verified_characteristic_zero": false,
+  "used_primes": [
+    32003,
+    32009,
+    65521,
+    65537,
+    1000000007,
+    1000000009
+  ],
+  "events": [
+    {
+      "prime": 32003,
+      "returncode": 0,
+      "seconds": 1.7202715873718262,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 15,
+      "support_changes": 3457
+    },
+    {
+      "prime": 32009,
+      "returncode": 0,
+      "seconds": 1.720667839050293,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 30,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 0
+      }
+    },
+    {
+      "prime": 65521,
+      "returncode": 0,
+      "seconds": 1.9730241298675537,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 46,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 0
+      }
+    },
+    {
+      "prime": 65537,
+      "returncode": 0,
+      "seconds": 1.9205570220947266,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 62,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 2
+      }
+    },
+    {
+      "prime": 1000000007,
+      "returncode": 0,
+      "seconds": 2.123196601867676,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 92,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 4
+      }
+    },
+    {
+      "prime": 1000000009,
+      "returncode": 0,
+      "seconds": 1.8205845355987549,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 122,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 6
+      }
+    }
+  ],
+  "caution": "Nonunique modular lifts may vary. Only an exact Q identity is accepted.",
+  "seconds": 11.429794073104858,
+  "crt_modulus_bits": 122
+}

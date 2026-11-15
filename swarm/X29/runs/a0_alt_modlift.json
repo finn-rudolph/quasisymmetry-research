@@ -1,0 +1,1248 @@
+{
+  "model": "swarm/X29/runs/a0_alt_Q_L10.json",
+  "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+  "names": [
+    "k4v4",
+    "k4v0",
+    "k3v3",
+    "k3v2",
+    "k3v0"
+  ],
+  "status": "inconclusive_no_rational_certificate",
+  "verified_characteristic_zero": false,
+  "used_primes": [
+    32003,
+    32009,
+    65521,
+    65537,
+    1000000007,
+    1000000009,
+    1000000021,
+    1000000033,
+    1000000087,
+    1000000093,
+    1000000097,
+    1000000103,
+    1000000123,
+    1000000181,
+    1000000207,
+    1000000223,
+    1000000241,
+    1000000271,
+    1000000289,
+    1000000297,
+    1000000321,
+    1000000349,
+    1000000363,
+    1000000403,
+    1000000409,
+    1000000411,
+    1000000427,
+    1000000433,
+    1000000439,
+    1000000447,
+    1000000453,
+    1000000459,
+    1000000483,
+    1000000513,
+    1000000531,
+    1000000579,
+    1000000607,
+    1000000613,
+    1000000637,
+    1000000663,
+    1000000711,
+    1000000753,
+    1000000787,
+    1000000801,
+    1000000829,
+    1000000861,
+    1000000871,
+    1000000891,
+    1000000901,
+    1000000919,
+    1000000931,
+    1000000933,
+    1000000993,
+    1000001011,
+    1000001021,
+    1000001053,
+    1000001087,
+    1000001099,
+    1000001137,
+    1000001161,
+    1000001203,
+    1000001213,
+    1000001237,
+    1000001263,
+    1000001269,
+    1000001273,
+    1000001279,
+    1000001311,
+    1000001329,
+    1000001333,
+    1000001351,
+    1000001371,
+    1000001393,
+    1000001413,
+    1000001447,
+    1000001449,
+    1000001491,
+    1000001501,
+    1000001531,
+    1000001537,
+    1000001539,
+    1000001581,
+    1000001617
+  ],
+  "events": [
+    {
+      "prime": 32003,
+      "reused": true,
+      "verified": true,
+      "terms": 3457,
+      "modulus_bits": 15,
+      "support_changes": 3457
+    },
+    {
+      "prime": 32009,
+      "reused": true,
+      "verified": true,
+      "terms": 3457,
+      "modulus_bits": 30,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 0
+      }
+    },
+    {
+      "prime": 65521,
+      "reused": true,
+      "verified": true,
+      "terms": 3457,
+      "modulus_bits": 46,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 0
+      }
+    },
+    {
+      "prime": 65537,
+      "reused": true,
+      "verified": true,
+      "terms": 3457,
+      "modulus_bits": 62,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 2
+      }
+    },
+    {
+      "prime": 1000000007,
+      "reused": true,
+      "verified": true,
+      "terms": 3457,
+      "modulus_bits": 92,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 4
+      }
+    },
+    {
+      "prime": 1000000009,
+      "reused": true,
+      "verified": true,
+      "terms": 3457,
+      "modulus_bits": 122,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 6
+      }
+    },
+    {
+      "prime": 1000000021,
+      "returncode": 0,
+      "seconds": 1.9727208614349365,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 152,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 0
+      }
+    },
+    {
+      "prime": 1000000033,
+      "returncode": 0,
+      "seconds": 1.871622085571289,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 182,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 0
+      }
+    },
+    {
+      "prime": 1000000087,
+      "returncode": 0,
+      "seconds": 1.8232855796813965,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 212,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 1
+      }
+    },
+    {
+      "prime": 1000000093,
+      "returncode": 0,
+      "seconds": 1.9216797351837158,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 242,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 1
+      }
+    },
+    {
+      "prime": 1000000097,
+      "returncode": 0,
+      "seconds": 1.8718924522399902,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 272,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 5
+      }
+    },
+    {
+      "prime": 1000000103,
+      "returncode": 0,
+      "seconds": 1.9719772338867188,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 302,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 0
+      }
+    },
+    {
+      "prime": 1000000123,
+      "returncode": 0,
+      "seconds": 1.8717548847198486,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 332,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 2
+      }
+    },
+    {
+      "prime": 1000000181,
+      "returncode": 0,
+      "seconds": 1.8722975254058838,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 361,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 0
+      }
+    },
+    {
+      "prime": 1000000207,
+      "returncode": 0,
+      "seconds": 1.872554063796997,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 391,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 0
+      }
+    },
+    {
+      "prime": 1000000223,
+      "returncode": 0,
+      "seconds": 1.8730530738830566,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 421,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 0
+      }
+    },
+    {
+      "prime": 1000000241,
+      "returncode": 0,
+      "seconds": 1.872626543045044,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 451,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 0
+      }
+    },
+    {
+      "prime": 1000000271,
+      "returncode": 0,
+      "seconds": 2.0723602771759033,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 481,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 6
+      }
+    },
+    {
+      "prime": 1000000289,
+      "returncode": 0,
+      "seconds": 1.9223618507385254,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 511,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 0
+      }
+    },
+    {
+      "prime": 1000000297,
+      "returncode": 0,
+      "seconds": 1.9715492725372314,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 541,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 4
+      }
+    },
+    {
+      "prime": 1000000321,
+      "returncode": 0,
+      "seconds": 2.176072597503662,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 571,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 1
+      }
+    },
+    {
+      "prime": 1000000349,
+      "returncode": 0,
+      "seconds": 1.8727154731750488,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 601,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 10
+      }
+    },
+    {
+      "prime": 1000000363,
+      "returncode": 0,
+      "seconds": 1.9201040267944336,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 630,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 2
+      }
+    },
+    {
+      "prime": 1000000403,
+      "returncode": 0,
+      "seconds": 2.075983762741089,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 660,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 1
+      }
+    },
+    {
+      "prime": 1000000409,
+      "returncode": 0,
+      "seconds": 2.0763585567474365,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 690,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 5
+      }
+    },
+    {
+      "prime": 1000000411,
+      "returncode": 0,
+      "seconds": 1.8717615604400635,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 720,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 2
+      }
+    },
+    {
+      "prime": 1000000427,
+      "returncode": 0,
+      "seconds": 2.1264967918395996,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 750,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 0
+      }
+    },
+    {
+      "prime": 1000000433,
+      "returncode": 0,
+      "seconds": 1.9724104404449463,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 780,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 3
+      }
+    },
+    {
+      "prime": 1000000439,
+      "returncode": 0,
+      "seconds": 1.8712363243103027,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 810,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 2
+      }
+    },
+    {
+      "prime": 1000000447,
+      "returncode": 0,
+      "seconds": 1.9197251796722412,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 840,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 2
+      }
+    },
+    {
+      "prime": 1000000453,
+      "returncode": 0,
+      "seconds": 1.9238507747650146,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 870,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 0
+      }
+    },
+    {
+      "prime": 1000000459,
+      "returncode": 0,
+      "seconds": 2.0224525928497314,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 900,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 1
+      }
+    },
+    {
+      "prime": 1000000483,
+      "returncode": 0,
+      "seconds": 2.1746373176574707,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 929,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 1
+      }
+    },
+    {
+      "prime": 1000000513,
+      "returncode": 0,
+      "seconds": 2.0748178958892822,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 959,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 1
+      }
+    },
+    {
+      "prime": 1000000531,
+      "returncode": 0,
+      "seconds": 2.0250039100646973,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 989,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 3
+      }
+    },
+    {
+      "prime": 1000000579,
+      "returncode": 0,
+      "seconds": 2.0242972373962402,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 1019,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 2
+      }
+    },
+    {
+      "prime": 1000000607,
+      "returncode": 0,
+      "seconds": 2.0263831615448,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 1049,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 0
+      }
+    },
+    {
+      "prime": 1000000613,
+      "returncode": 0,
+      "seconds": 2.023639678955078,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 1079,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 4
+      }
+    },
+    {
+      "prime": 1000000637,
+      "returncode": 0,
+      "seconds": 2.0238003730773926,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 1109,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 1
+      }
+    },
+    {
+      "prime": 1000000663,
+      "returncode": 0,
+      "seconds": 2.173973798751831,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 1139,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 4
+      }
+    },
+    {
+      "prime": 1000000711,
+      "returncode": 0,
+      "seconds": 2.2737538814544678,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 1169,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 1
+      }
+    },
+    {
+      "prime": 1000000753,
+      "returncode": 0,
+      "seconds": 2.2754249572753906,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 1199,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 4
+      }
+    },
+    {
+      "prime": 1000000787,
+      "returncode": 0,
+      "seconds": 2.276573896408081,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 1228,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 0
+      }
+    },
+    {
+      "prime": 1000000801,
+      "returncode": 0,
+      "seconds": 2.327434539794922,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 1258,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 1
+      }
+    },
+    {
+      "prime": 1000000829,
+      "returncode": 0,
+      "seconds": 2.224210262298584,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 1288,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 0
+      }
+    },
+    {
+      "prime": 1000000861,
+      "returncode": 0,
+      "seconds": 2.2265799045562744,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 1318,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 1
+      }
+    },
+    {
+      "prime": 1000000871,
+      "returncode": 0,
+      "seconds": 2.17409610748291,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 1348,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 6
+      }
+    },
+    {
+      "prime": 1000000891,
+      "returncode": 0,
+      "seconds": 1.873603343963623,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 1378,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 7
+      }
+    },
+    {
+      "prime": 1000000901,
+      "returncode": 0,
+      "seconds": 1.9239943027496338,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 1408,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 0
+      }
+    },
+    {
+      "prime": 1000000919,
+      "returncode": 0,
+      "seconds": 1.8233461380004883,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 1438,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 2
+      }
+    },
+    {
+      "prime": 1000000931,
+      "returncode": 0,
+      "seconds": 1.8736989498138428,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 1468,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 1
+      }
+    },
+    {
+      "prime": 1000000933,
+      "returncode": 0,
+      "seconds": 2.122527837753296,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 1498,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 4
+      }
+    },
+    {
+      "prime": 1000000993,
+      "returncode": 0,
+      "seconds": 2.021928548812866,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 1527,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 0
+      }
+    },
+    {
+      "prime": 1000001011,
+      "returncode": 0,
+      "seconds": 2.02143931388855,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 1557,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 2
+      }
+    },
+    {
+      "prime": 1000001021,
+      "returncode": 0,
+      "seconds": 2.2215042114257812,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 1587,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 4
+      }
+    },
+    {
+      "prime": 1000001053,
+      "returncode": 0,
+      "seconds": 2.272155523300171,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 1617,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 0
+      }
+    },
+    {
+      "prime": 1000001087,
+      "returncode": 0,
+      "seconds": 2.22206711769104,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 1647,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 0
+      }
+    },
+    {
+      "prime": 1000001099,
+      "returncode": 0,
+      "seconds": 2.221928119659424,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 1677,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 0
+      }
+    },
+    {
+      "prime": 1000001137,
+      "returncode": 0,
+      "seconds": 2.271993398666382,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 1707,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 3
+      }
+    },
+    {
+      "prime": 1000001161,
+      "returncode": 0,
+      "seconds": 2.2721335887908936,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 1737,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 1
+      }
+    },
+    {
+      "prime": 1000001203,
+      "returncode": 0,
+      "seconds": 1.9713521003723145,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 1767,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 2
+      }
+    },
+    {
+      "prime": 1000001213,
+      "returncode": 0,
+      "seconds": 1.873946189880371,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 1796,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 0
+      }
+    },
+    {
+      "prime": 1000001237,
+      "returncode": 0,
+      "seconds": 1.8741576671600342,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 1826,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 0
+      }
+    },
+    {
+      "prime": 1000001263,
+      "returncode": 0,
+      "seconds": 2.0226640701293945,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 1856,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 2
+      }
+    },
+    {
+      "prime": 1000001269,
+      "returncode": 0,
+      "seconds": 1.9238905906677246,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 1886,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 1
+      }
+    },
+    {
+      "prime": 1000001273,
+      "returncode": 0,
+      "seconds": 1.8737823963165283,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 1916,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 2
+      }
+    },
+    {
+      "prime": 1000001279,
+      "returncode": 0,
+      "seconds": 1.8734312057495117,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 1946,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 0
+      }
+    },
+    {
+      "prime": 1000001311,
+      "returncode": 0,
+      "seconds": 1.8200652599334717,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 1976,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 3
+      }
+    },
+    {
+      "prime": 1000001329,
+      "returncode": 0,
+      "seconds": 1.8740739822387695,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 2006,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 3
+      }
+    },
+    {
+      "prime": 1000001333,
+      "returncode": 0,
+      "seconds": 1.823746919631958,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 2036,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 0
+      }
+    },
+    {
+      "prime": 1000001351,
+      "returncode": 0,
+      "seconds": 1.823897361755371,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 2066,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 0
+      }
+    },
+    {
+      "prime": 1000001371,
+      "returncode": 0,
+      "seconds": 1.9242472648620605,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 2095,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 1
+      }
+    },
+    {
+      "prime": 1000001393,
+      "returncode": 0,
+      "seconds": 1.8239245414733887,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 2125,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 2
+      }
+    },
+    {
+      "prime": 1000001413,
+      "returncode": 0,
+      "seconds": 1.8727586269378662,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 2155,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 0
+      }
+    },
+    {
+      "prime": 1000001447,
+      "returncode": 0,
+      "seconds": 1.8703985214233398,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 2185,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 0
+      }
+    },
+    {
+      "prime": 1000001449,
+      "returncode": 0,
+      "seconds": 1.8198680877685547,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 2215,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 0
+      }
+    },
+    {
+      "prime": 1000001491,
+      "returncode": 0,
+      "seconds": 1.820202112197876,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 2245,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 0
+      }
+    },
+    {
+      "prime": 1000001501,
+      "returncode": 0,
+      "seconds": 1.8202121257781982,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 2275,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 6
+      }
+    },
+    {
+      "prime": 1000001531,
+      "returncode": 0,
+      "seconds": 1.8199124336242676,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 2305,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 0
+      }
+    },
+    {
+      "prime": 1000001537,
+      "returncode": 0,
+      "seconds": 1.820066213607788,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 2335,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 0
+      }
+    },
+    {
+      "prime": 1000001539,
+      "returncode": 0,
+      "seconds": 1.8703932762145996,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 2365,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 0
+      }
+    },
+    {
+      "prime": 1000001581,
+      "returncode": 0,
+      "seconds": 1.920851707458496,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 2394,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 1
+      }
+    },
+    {
+      "prime": 1000001617,
+      "returncode": 0,
+      "seconds": 1.8200538158416748,
+      "verified": true,
+      "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+      "terms": 3457,
+      "modulus_bits": 2424,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 0
+      }
+    }
+  ],
+  "caution": "Nonunique modular lifts may vary. Only an exact Q identity is accepted.",
+  "seconds": 155.4490773677826
+}

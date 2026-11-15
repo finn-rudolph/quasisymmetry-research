@@ -1,0 +1,57 @@
+{
+  "prime": 1000001099,
+  "names": [
+    "k4v4",
+    "k4v0",
+    "k3v3",
+    "k3v2",
+    "k3v0"
+  ],
+  "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+  "verified_modular_identity": true,
+  "multipliers": [
+    [
+      "swarm/X29/runs/a0_alt_modlift_p1000001099_multiplier1.part0.txt.gz"
+    ],
+    [
+      "swarm/X29/runs/a0_alt_modlift_p1000001099_multiplier2.part0.txt.gz"
+    ],
+    [
+      "swarm/X29/runs/a0_alt_modlift_p1000001099_multiplier3.part0.txt.gz"
+    ],
+    [
+      "swarm/X29/runs/a0_alt_modlift_p1000001099_multiplier4.part0.txt.gz"
+    ],
+    [
+      "swarm/X29/runs/a0_alt_modlift_p1000001099_multiplier5.part0.txt.gz"
+    ],
+    [
+      "swarm/X29/runs/a0_alt_modlift_p1000001099_multiplier6.part0.txt.gz"
+    ],
+    [
+      "swarm/X29/runs/a0_alt_modlift_p1000001099_multiplier7.part0.txt.gz"
+    ],
+    [
+      "swarm/X29/runs/a0_alt_modlift_p1000001099_multiplier8.part0.txt.gz"
+    ],
+    [
+      "swarm/X29/runs/a0_alt_modlift_p1000001099_multiplier9.part0.txt.gz"
+    ],
+    [
+      "swarm/X29/runs/a0_alt_modlift_p1000001099_multiplier10.part0.txt.gz"
+    ]
+  ],
+  "identity": "sum_i h_i*f_i=1 in F_p[x]",
+  "terms": [
+    23,
+    158,
+    235,
+    235,
+    314,
+    317,
+    437,
+    437,
+    583,
+    718
+  ]
+}

@@ -133,3 +133,16 @@ Broad2param run ENDED exit134: FLINT "Unable to allocate memory
 This is a resource failure, no exclusion/nonexistence conclusion. Added
 core-dump disabling to own exporter for subsequent native failures.
 Next heavyjob: modular Bezout recovery on alternatefixeda0L10,300s total.
+
+NEW LEMMA: s0_1 rational L11 pointW=-4, all1166 original equations zero.
+Full fixedsecondjet local variety is smooth19-dimensional:494columns,
+rank475 exactQ via two explicit nonzero modular minors +contained
+19-dimensional affine family. Both modular activecores contain an
+explicit smooth7-dimensional family atpoint, so their ideals are NONUNIT
+despite solver timeouts. Complete proof s0_point_theorem.md; root reviewed.
+Point and certificates: runs/s0_1_rational_point.json, s0_1_point_audit.json.
+
+CRT run first6primes succeeded in all modular lifts (3457 multiplier
+terms each), but122bits insufficient for rational reconstruction. Extended
+run (root session89673) uses up to80 additional largeprimes,300s budget,
+log runs/a0_alt_modlift_extended_driver.txt. Only exactQ identity accepted.

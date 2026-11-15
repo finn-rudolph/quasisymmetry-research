@@ -1,0 +1,249 @@
+MODULAR LIFT START 32003 remaining 300.0
+MODULAR LIFT END {"prime": 32003, "reused": true, "verified": true, "terms": 3457}
+MODULAR LIFT START 32009 remaining 299.98
+MODULAR LIFT END {"prime": 32009, "reused": true, "verified": true, "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 0}
+MODULAR LIFT START 65521 remaining 299.97
+MODULAR LIFT END {"prime": 65521, "reused": true, "verified": true, "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 0}
+MODULAR LIFT START 65537 remaining 299.95
+MODULAR LIFT END {"prime": 65537, "reused": true, "verified": true, "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 2}
+MODULAR LIFT START 1000000007 remaining 299.94
+MODULAR LIFT END {"prime": 1000000007, "reused": true, "verified": true, "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 4}
+MODULAR LIFT START 1000000009 remaining 299.93
+MODULAR LIFT END {"prime": 1000000009, "reused": true, "verified": true, "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 6}
+MODULAR LIFT START 1000000021 remaining 299.91
+MODULAR LIFT END {"prime": 1000000021, "returncode": 0, "seconds": 1.9727208614349365, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 0}
+MODULAR LIFT START 1000000033 remaining 297.91
+MODULAR LIFT END {"prime": 1000000033, "returncode": 0, "seconds": 1.871622085571289, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 0}
+MODULAR LIFT START 1000000087 remaining 296.01
+MODULAR LIFT END {"prime": 1000000087, "returncode": 0, "seconds": 1.8232855796813965, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 1}
+MODULAR LIFT START 1000000093 remaining 294.16
+MODULAR LIFT END {"prime": 1000000093, "returncode": 0, "seconds": 1.9216797351837158, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 1}
+MODULAR LIFT START 1000000097 remaining 292.21
+MODULAR LIFT END {"prime": 1000000097, "returncode": 0, "seconds": 1.8718924522399902, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 5}
+MODULAR LIFT START 1000000103 remaining 290.32
+MODULAR LIFT END {"prime": 1000000103, "returncode": 0, "seconds": 1.9719772338867188, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 0}
+MODULAR LIFT START 1000000123 remaining 288.32
+MODULAR LIFT END {"prime": 1000000123, "returncode": 0, "seconds": 1.8717548847198486, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 2}
+MODULAR LIFT START 1000000181 remaining 286.41
+MODULAR LIFT END {"prime": 1000000181, "returncode": 0, "seconds": 1.8722975254058838, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 0}
+MODULAR LIFT START 1000000207 remaining 284.51
+MODULAR LIFT END {"prime": 1000000207, "returncode": 0, "seconds": 1.872554063796997, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 0}
+MODULAR LIFT START 1000000223 remaining 282.62
+MODULAR LIFT END {"prime": 1000000223, "returncode": 0, "seconds": 1.8730530738830566, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 0}
+MODULAR LIFT START 1000000241 remaining 280.71
+MODULAR LIFT END {"prime": 1000000241, "returncode": 0, "seconds": 1.872626543045044, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 0}
+MODULAR LIFT START 1000000271 remaining 278.82
+MODULAR LIFT END {"prime": 1000000271, "returncode": 0, "seconds": 2.0723602771759033, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 6}
+MODULAR LIFT START 1000000289 remaining 276.71
+MODULAR LIFT END {"prime": 1000000289, "returncode": 0, "seconds": 1.9223618507385254, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 0}
+MODULAR LIFT START 1000000297 remaining 274.76
+MODULAR LIFT END {"prime": 1000000297, "returncode": 0, "seconds": 1.9715492725372314, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 4}
+MODULAR LIFT START 1000000321 remaining 272.76
+MODULAR LIFT END {"prime": 1000000321, "returncode": 0, "seconds": 2.176072597503662, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 1}
+MODULAR LIFT START 1000000349 remaining 270.56
+MODULAR LIFT END {"prime": 1000000349, "returncode": 0, "seconds": 1.8727154731750488, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 10}
+MODULAR LIFT START 1000000363 remaining 268.66
+MODULAR LIFT END {"prime": 1000000363, "returncode": 0, "seconds": 1.9201040267944336, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 2}
+MODULAR LIFT START 1000000403 remaining 266.71
+MODULAR LIFT END {"prime": 1000000403, "returncode": 0, "seconds": 2.075983762741089, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 1}
+MODULAR LIFT START 1000000409 remaining 264.6
+MODULAR LIFT END {"prime": 1000000409, "returncode": 0, "seconds": 2.0763585567474365, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 5}
+MODULAR LIFT START 1000000411 remaining 262.5
+MODULAR LIFT END {"prime": 1000000411, "returncode": 0, "seconds": 1.8717615604400635, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 2}
+MODULAR LIFT START 1000000427 remaining 260.6
+MODULAR LIFT END {"prime": 1000000427, "returncode": 0, "seconds": 2.1264967918395996, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 0}
+MODULAR LIFT START 1000000433 remaining 258.44
+MODULAR LIFT END {"prime": 1000000433, "returncode": 0, "seconds": 1.9724104404449463, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 3}
+MODULAR LIFT START 1000000439 remaining 256.44
+MODULAR LIFT END {"prime": 1000000439, "returncode": 0, "seconds": 1.8712363243103027, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 2}
+MODULAR LIFT START 1000000447 remaining 254.54
+MODULAR LIFT END {"prime": 1000000447, "returncode": 0, "seconds": 1.9197251796722412, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 2}
+MODULAR LIFT START 1000000453 remaining 252.6
+MODULAR LIFT END {"prime": 1000000453, "returncode": 0, "seconds": 1.9238507747650146, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 0}
+MODULAR LIFT START 1000000459 remaining 250.64
+MODULAR LIFT END {"prime": 1000000459, "returncode": 0, "seconds": 2.0224525928497314, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 1}
+MODULAR LIFT START 1000000483 remaining 248.59
+MODULAR LIFT END {"prime": 1000000483, "returncode": 0, "seconds": 2.1746373176574707, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 1}
+MODULAR LIFT START 1000000513 remaining 246.39
+MODULAR LIFT END {"prime": 1000000513, "returncode": 0, "seconds": 2.0748178958892822, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 1}
+MODULAR LIFT START 1000000531 remaining 244.28
+MODULAR LIFT END {"prime": 1000000531, "returncode": 0, "seconds": 2.0250039100646973, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 3}
+MODULAR LIFT START 1000000579 remaining 242.23
+MODULAR LIFT END {"prime": 1000000579, "returncode": 0, "seconds": 2.0242972373962402, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 2}
+MODULAR LIFT START 1000000607 remaining 240.17
+MODULAR LIFT END {"prime": 1000000607, "returncode": 0, "seconds": 2.0263831615448, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 0}
+MODULAR LIFT START 1000000613 remaining 238.11
+MODULAR LIFT END {"prime": 1000000613, "returncode": 0, "seconds": 2.023639678955078, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 4}
+MODULAR LIFT START 1000000637 remaining 236.06
+MODULAR LIFT END {"prime": 1000000637, "returncode": 0, "seconds": 2.0238003730773926, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 1}
+MODULAR LIFT START 1000000663 remaining 234.01
+MODULAR LIFT END {"prime": 1000000663, "returncode": 0, "seconds": 2.173973798751831, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 4}
+MODULAR LIFT START 1000000711 remaining 231.8
+MODULAR LIFT END {"prime": 1000000711, "returncode": 0, "seconds": 2.2737538814544678, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 1}
+MODULAR LIFT START 1000000753 remaining 229.49
+MODULAR LIFT END {"prime": 1000000753, "returncode": 0, "seconds": 2.2754249572753906, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 4}
+MODULAR LIFT START 1000000787 remaining 227.18
+MODULAR LIFT END {"prime": 1000000787, "returncode": 0, "seconds": 2.276573896408081, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 0}
+MODULAR LIFT START 1000000801 remaining 224.87
+MODULAR LIFT END {"prime": 1000000801, "returncode": 0, "seconds": 2.327434539794922, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 1}
+MODULAR LIFT START 1000000829 remaining 222.51
+MODULAR LIFT END {"prime": 1000000829, "returncode": 0, "seconds": 2.224210262298584, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 0}
+MODULAR LIFT START 1000000861 remaining 220.25
+MODULAR LIFT END {"prime": 1000000861, "returncode": 0, "seconds": 2.2265799045562744, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 1}
+MODULAR LIFT START 1000000871 remaining 217.99
+MODULAR LIFT END {"prime": 1000000871, "returncode": 0, "seconds": 2.17409610748291, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 6}
+MODULAR LIFT START 1000000891 remaining 215.79
+MODULAR LIFT END {"prime": 1000000891, "returncode": 0, "seconds": 1.873603343963623, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 7}
+MODULAR LIFT START 1000000901 remaining 213.88
+MODULAR LIFT END {"prime": 1000000901, "returncode": 0, "seconds": 1.9239943027496338, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 0}
+MODULAR LIFT START 1000000919 remaining 211.93
+MODULAR LIFT END {"prime": 1000000919, "returncode": 0, "seconds": 1.8233461380004883, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 2}
+MODULAR LIFT START 1000000931 remaining 210.08
+MODULAR LIFT END {"prime": 1000000931, "returncode": 0, "seconds": 1.8736989498138428, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 1}
+MODULAR LIFT START 1000000933 remaining 208.17
+MODULAR LIFT END {"prime": 1000000933, "returncode": 0, "seconds": 2.122527837753296, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 4}
+MODULAR LIFT START 1000000993 remaining 206.02
+MODULAR LIFT END {"prime": 1000000993, "returncode": 0, "seconds": 2.021928548812866, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 0}
+MODULAR LIFT START 1000001011 remaining 203.97
+MODULAR LIFT END {"prime": 1000001011, "returncode": 0, "seconds": 2.02143931388855, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 2}
+MODULAR LIFT START 1000001021 remaining 201.91
+MODULAR LIFT END {"prime": 1000001021, "returncode": 0, "seconds": 2.2215042114257812, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 4}
+MODULAR LIFT START 1000001053 remaining 199.65
+MODULAR LIFT END {"prime": 1000001053, "returncode": 0, "seconds": 2.272155523300171, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 0}
+MODULAR LIFT START 1000001087 remaining 197.35
+MODULAR LIFT END {"prime": 1000001087, "returncode": 0, "seconds": 2.22206711769104, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 0}
+MODULAR LIFT START 1000001099 remaining 195.09
+MODULAR LIFT END {"prime": 1000001099, "returncode": 0, "seconds": 2.221928119659424, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 0}
+MODULAR LIFT START 1000001137 remaining 192.84
+MODULAR LIFT END {"prime": 1000001137, "returncode": 0, "seconds": 2.271993398666382, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 3}
+MODULAR LIFT START 1000001161 remaining 190.53
+MODULAR LIFT END {"prime": 1000001161, "returncode": 0, "seconds": 2.2721335887908936, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 1}
+MODULAR LIFT START 1000001203 remaining 188.22
+MODULAR LIFT END {"prime": 1000001203, "returncode": 0, "seconds": 1.9713521003723145, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 2}
+MODULAR LIFT START 1000001213 remaining 186.22
+MODULAR LIFT END {"prime": 1000001213, "returncode": 0, "seconds": 1.873946189880371, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 0}
+MODULAR LIFT START 1000001237 remaining 184.31
+MODULAR LIFT END {"prime": 1000001237, "returncode": 0, "seconds": 1.8741576671600342, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 0}
+MODULAR LIFT START 1000001263 remaining 182.41
+MODULAR LIFT END {"prime": 1000001263, "returncode": 0, "seconds": 2.0226640701293945, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 2}
+MODULAR LIFT START 1000001269 remaining 180.35
+MODULAR LIFT END {"prime": 1000001269, "returncode": 0, "seconds": 1.9238905906677246, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 1}
+MODULAR LIFT START 1000001273 remaining 178.4
+MODULAR LIFT END {"prime": 1000001273, "returncode": 0, "seconds": 1.8737823963165283, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 2}
+MODULAR LIFT START 1000001279 remaining 176.5
+MODULAR LIFT END {"prime": 1000001279, "returncode": 0, "seconds": 1.8734312057495117, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 0}
+MODULAR LIFT START 1000001311 remaining 174.59
+MODULAR LIFT END {"prime": 1000001311, "returncode": 0, "seconds": 1.8200652599334717, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 3}
+MODULAR LIFT START 1000001329 remaining 172.74
+MODULAR LIFT END {"prime": 1000001329, "returncode": 0, "seconds": 1.8740739822387695, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 3}
+MODULAR LIFT START 1000001333 remaining 170.84
+MODULAR LIFT END {"prime": 1000001333, "returncode": 0, "seconds": 1.823746919631958, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 0}
+MODULAR LIFT START 1000001351 remaining 168.98
+MODULAR LIFT END {"prime": 1000001351, "returncode": 0, "seconds": 1.823897361755371, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 0}
+MODULAR LIFT START 1000001371 remaining 167.13
+MODULAR LIFT END {"prime": 1000001371, "returncode": 0, "seconds": 1.9242472648620605, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 1}
+MODULAR LIFT START 1000001393 remaining 165.17
+MODULAR LIFT END {"prime": 1000001393, "returncode": 0, "seconds": 1.8239245414733887, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 2}
+MODULAR LIFT START 1000001413 remaining 163.32
+MODULAR LIFT END {"prime": 1000001413, "returncode": 0, "seconds": 1.8727586269378662, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 0}
+MODULAR LIFT START 1000001447 remaining 161.41
+MODULAR LIFT END {"prime": 1000001447, "returncode": 0, "seconds": 1.8703985214233398, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 0}
+MODULAR LIFT START 1000001449 remaining 159.51
+MODULAR LIFT END {"prime": 1000001449, "returncode": 0, "seconds": 1.8198680877685547, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 0}
+MODULAR LIFT START 1000001491 remaining 157.66
+MODULAR LIFT END {"prime": 1000001491, "returncode": 0, "seconds": 1.820202112197876, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 0}
+MODULAR LIFT START 1000001501 remaining 155.81
+MODULAR LIFT END {"prime": 1000001501, "returncode": 0, "seconds": 1.8202121257781982, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 6}
+MODULAR LIFT START 1000001531 remaining 153.96
+MODULAR LIFT END {"prime": 1000001531, "returncode": 0, "seconds": 1.8199124336242676, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 0}
+MODULAR LIFT START 1000001537 remaining 152.11
+MODULAR LIFT END {"prime": 1000001537, "returncode": 0, "seconds": 1.820066213607788, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 0}
+MODULAR LIFT START 1000001539 remaining 150.26
+MODULAR LIFT END {"prime": 1000001539, "returncode": 0, "seconds": 1.8703932762145996, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 0}
+MODULAR LIFT START 1000001581 remaining 148.35
+MODULAR LIFT END {"prime": 1000001581, "returncode": 0, "seconds": 1.920851707458496, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 1}
+MODULAR LIFT START 1000001617 remaining 146.4
+MODULAR LIFT END {"prime": 1000001617, "returncode": 0, "seconds": 1.8200538158416748, "verified": true, "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd", "terms": 3457}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": false, "reconstructed_before_failure": 0}
+MODULAR LIFT START 1000001621 remaining 144.55

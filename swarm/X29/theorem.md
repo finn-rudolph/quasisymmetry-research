@@ -26,6 +26,18 @@ W freely at a!=0. Four exact witnesses, including a polynomial one,
 are in that file, Section C. These witnesses have Euclidean symmetry;
 none satisfies the nonsymmetric nested-torus target.
 
+**Exact rational point and local dimension.** On the specific second jet
+(1,1,1,1,-1), `s0_point_theorem.md` proves a rational invariant L11 point
+with W=-4 and a smooth nineteen-dimensional full fixed-slice solution
+germ. All1166 original equations vanish exactly. The Jacobian on494
+remaining invariant columns has exact-Q rank475: saved nonzero minors
+at two primes give the lower bound, and an explicit19-dimensional
+affine family gives the matching upper bound. Both modular active cores
+contain a smooth7-dimensional coordinate family at the corresponding
+point. The twelve omitted affine coordinates explain19=7+12. Other
+components away from this point remain unclassified. High finite-jet
+tails in this family need not extend to actual fields.
+
 In particular, the full W!=0 invariant stage-eleven variety is not empty.
 A proposed exclusion must restrict to nonzero strain or distinguish
 the low nonsymmetric part. Zero strain at the base point alone does not
