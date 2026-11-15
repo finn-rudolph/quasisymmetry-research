@@ -149,3 +149,64 @@ Nevertheless
 is an exact V(B) vector: div zeta=0 and (D zeta+D zeta^T)B=0, since (1+x) zeta_y'+zeta_z'=0. Its strain at 0 is nonzero. Hence P fails at every finite prolongation order, and this critical symmetric seed is not locally regular in the sense of the rank criterion.
 
 All identities follow by the displayed one-variable derivatives. This example is isodynamic: |B| is constant on each pressure plane. It has no compact tori and its critical set of total pressure is degenerate with interior. It therefore does not contradict Corollary B2' with nondegenerate critical orbits, and is not an equilibrium meeting the search goal. It demonstrates why the generic regularity result in Section 4 cannot be promoted to all critical symmetric jets without an added hypothesis. It does not by itself refute E cap im O=0 under R1; here R1 already fails.
+
+## 6. Exact rational counterexample to universal critical transversality
+
+**Proposition X6.6.** The proposed identity `E cap im O=0 along the critical locus` is false, even at a real, non-isodynamic symmetric GS jet with C!=0, grad p!=0, a nondegenerate critical orbit of total pressure, and M11's R1. It therefore cannot complete B2'(b) by the suggested universal application of Lemma LR.
+
+Here is an exact rational jet. Let s=R^2-1, z=Z, and solve the formal Grad–Shafranov equation
+
+    Phi_zz=-4(1+s) Phi_ss-(1+s)(1+Phi)-(1+2 Phi)
+           =-4(1+s) Phi_ss-(3+s)Phi-(2+s),
+
+with pressure derivative p'(Phi)=1+Phi and F F'(Phi)=1+2 Phi, F(0)=2. Thus
+
+    p=Phi+Phi^2/2, F=sqrt(4+2 Phi+2 Phi^2),
+    B=(-Phi_Z/R, F/R, Phi_R/R) in the (e_R,e_phi,e_Z) frame.
+
+At R=1,Z=0 set the Cauchy data
+
+    Phi(s,0)=s+s^2/20+0*s^3+(41281519/5854950)*s^4
+             +14 s^5+6 s^6+13 s^7+5 s^8,
+    Phi_Z(s,0)=1+s/10+6 s^2+18 s^3+14 s^4+17 s^5+14 s^6+6 s^7.
+
+Higher Cauchy coefficients can be zero; the recurrence fixes a formal symmetric equilibrium to every order. The polynomial analytic Cauchy data also admit the usual local analytic solution of the solved analytic GS equation. Only its finite jet is used here. C=F in the normalized symmetry label is nonzero, and p'(0)=1 with grad Phi!=0. The base field is (-1,2,2), of norm 3. The exact total-pressure gradient vanishes and its transverse Hessian in (R,Z) is
+
+    [[361/5, 96], [96, -323/5]],    determinant=-347003/25 != 0.
+
+The symmetry orbit is the circle R=1,Z=0. This is a nondegenerate critical orbit. The jet is not locally isodynamic: if B.grad |B|^2 vanished identically, then B.grad P would vanish identically; differentiating at the critical point would give Hess(P) B_pol=0, impossible since the displayed Hessian is invertible and B_pol=(-1,2)!=0.
+
+**Exact certificate and proof.** `rational_pencil.py` performs all the following calculations over Q, using SymPy for polynomial construction and FLINT fmpq matrices for elimination. No modular rank drop is used to infer a characteristic-zero rank drop.
+
+1. Keep f4 (the coefficient of s^4) as a variable and the other Cauchy data above fixed. Compute Phi through degree 4 by the displayed linear recurrence. Compute B's direction through degree 3, rotate by the rational orthogonal matrix
+
+       H=(1/3)*[[2,2,-1],[2,-1,2],[-1,2,2]],
+
+   whose third column is B0/3, and divide by the rotated B_z. The resulting normalized field has B0=e_z and a=b=0. The original top block Q depends only on its 2-jet, hence is independent of f4 and has rank 304 over Q.
+
+2. Construct an explicit saturated image without taking any curve limit. For a reduced target (rho,eta,zeta) with zeta=F_R rho+F_H eta, put in the ORIGINAL divergence-equation rows the sources
+
+       degree 6: -z^2 rho/2,
+       degree 7: -integral_0^z integral_0^z H dz dz,
+       H=H0(x,y)+z eta(x,y)+z^2 zeta(x,y).
+
+   All E-equation rows are zero; H0 is arbitrary binary degree 5. These are 16 columns W. The frozen compatibility K maps the sources to rho and H respectively. The pseudo-lift of the degree-6 source is zero: its E components and its divergence coefficients at z^0,z^1 all vanish. Consequently undoing the triangular frozen reduction introduces no additional correction. Thus the span of Q and W is exactly Ehat_Q, of rank 310. This is also the construction in `normalized_saturation.py`, independently checked against the curve-defect calculation.
+
+3. Use the nine frozen degree-5 modes (seven chi-monomials of degree 6 and two harmonic f-modes of degree 5). Their degree-4 equations vanish. Write A5 for their output in degrees 5,6,7. Modulo Ehat_Q, this gives a 30 x 9 rational matrix pencil
+
+       M(f4)=M0+f4 M1.
+
+   The rank of M1 is 4; a selected maximal minor is exactly
+
+       (4695194360115251399010025472 / 31269715686874816875)
+       * (5854950*f4-41281519).
+
+   At the displayed rational root the ENTIRE 30 x 9 matrix has rank 8 (checked by exact rational row reduction). Its nonzero kernel vector, all nine rational coefficients, is in `runs/rational_counterexample.json`. Thus the corresponding degree-5 mode k has A5 k in Ehat_Q.
+
+4. Compute the 36-dimensional rational left kernel of the ORIGINAL Q. Its product with A5 k is nonzero, while the product with the 30-dimensional left kernel of [Q,W] is exactly zero. Therefore A5 k is NOT in im Q. Since its equations of degree <=4 vanish, its nonzero cokernel class belongs to im O by definition. Since it belongs to Ehat_Q, that same class lies in E=Ehat_Q/im Q. This proves E cap im O!=0 over Q and hence over R.
+
+5. R1 and the exact intersection dimension can be checked without a large rational rank computation. Reduce the full Cauchy data above modulo 19. The coefficient f4 reduces to 2, f2 to 1 and g1 to 2, giving exactly the independently checked point f3=0,g2=6 in `runs/critical_bad_check.txt`. The full A8 rank there is 466, Q rank 304 and augmented rank 471. In characteristic zero, the exact rational Q rank304 gives 23 terminal kernel vectors; the six universal Killing vectors give rank A8<=495-23-6=466. The modular 466-minor supplies the reverse inequality. Thus ker A8 consists exactly of Killing plus top-supported vectors: R1 holds. The nonzero rational intersection gives augmented rank<=471, and its modular 471-minor gives equality. Since dim E=6, the intersection has dimension exactly 1. The additional augmented vector starts at zeta-degree5, consistent with the explicit construction.
+
+This proves the proposition. QED
+
+The counterexample concerns a sufficient local-regularity criterion. P still holds AT this jet (R1), and no non-symmetric equilibrium near it has been constructed. Its local regularity, a possible refinement using a larger top block or higher prolongation, and B2'(b) there remain open. It is not a counterexample to Theorem B itself.

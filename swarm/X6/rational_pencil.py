@@ -118,3 +118,27 @@ for rt in roots:
         results.append(dict(root=str(rt),rank=rk,kernel=vals))
 with open('swarm/X6/runs/rational_pencil.pkl','wb') as f:pickle.dump(dict(phi=phi,B=B,M0=M0.tolist(),M1=M1.tolist(),results=results),f)
 print('RESULTS',results,'seconds',round(time.time()-start,2),flush=True)
+# Exact nontransversality certificate, using the original (unsaturated) top image.
+left_original=null(Q.transpose()).transpose()
+assert left_original.nrows()==36
+for item in results:
+    rt=s.Rational(item['root']);kv=null(M0+M1*fq(rt));vec=kv[:,0:1] if False else flint.fmpq_mat([[kv[i,0]] for i in range(9)])
+    source=(Ac0+Ac1*fq(rt))*vec
+    assert not any(v for row in (left*source).tolist() for v in row)
+    ordinary=left_original*source
+    assert any(v for row in ordinary.tolist() for v in row)
+    print('EXACT: leading degree5 witness has saturated obstruction zero, original obstruction NONZERO; dim E cap im O >=1',flush=True)
+# Verify the physical equilibrium's total-pressure critical point is nondegenerate.
+phys=[trunc(v*(1-2*x+3*x*x-y*y)) for v in Bt] # rho^-1 to degree2 suffices for its Hessian
+Ptot=trunc(ps+ps*ps/2+sum(v*v for v in phys)/2,2)
+grad=[s.expand(s.diff(Ptot,v)).subs(dict.fromkeys(X,0)) for v in X]
+assert grad==[0,0,0]
+HH=s.hessian(Ptot,(x,z)).subs(dict.fromkeys(X,0));hd=s.factor(HH.det())
+print('physical total-pressure transverse Hessian',HH.tolist(),'determinant',hd,flush=True)
+assert hd!=0 and not hd.free_symbols
+# Record a small, readable witness rather than printing the full elimination matrices.
+import json
+with open('swarm/X6/runs/rational_counterexample.json','w') as fh:
+    json.dump(dict(f1='1',f2='1/20',f3='0',f4=results[0]['root'],g0='1',g1='1/10',g2='6',g3='18',
+        pressure_profile=['1','1'],FFprime_profile=['1','2'],R0='1',F0='2',hessian=[[str(v) for v in HH.row(i)] for i in range(2)],
+        hessian_det=str(hd),witness=results[0],rankQ=304,rankSaturatedQ=310),fh,indent=2)

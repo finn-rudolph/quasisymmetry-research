@@ -32,6 +32,7 @@ print('critical second data',list(sol),flush=True)
 if os.environ.get('HIGH_ZERO'):
     fc[2:]=[0]*(len(fc)-2);gc[2:]=[0]*(len(gc)-2)
 tag='_zero' if os.environ.get('HIGH_ZERO') else ''
+if 'ONLY_F3' in os.environ:tag += '_point'
 X,Y,U1,U2=local_vars(L-1,R0,0);rho=U1+1
 start=time.time();counts=dict(regular=0,nontransverse=0,deep=0,uncertified=0);bad=[];hd0=0
 limit=int(os.environ.get('GRID_LIMIT',str(P)))
