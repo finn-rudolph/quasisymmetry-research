@@ -69,3 +69,55 @@ PIVOT EXPONENTS [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, -1, -1, -1, -
 FULL ROW MINIMUM NORM STEP
 LINEAR rank 40 rows 40 full_rows 40 relative residual 1.46385E-118
 STEP alpha 1 scaled 4.87375534E-4 dxmax 7.244E+4
+ITER 10 scaled 4.87375534E-4 rawmax 3.55771784E+8 fresh_jac True eval_seconds 13.74 elapsed 140.96
+UNITS {'sig1': '9.62811769E-1', 'kap0': '1.10551273E+0', 'j1': '6.90536397E-1', 'P1': '1.71573887E+1'}
+JACOBIAN COLUMN SCALES 5.973E-1 4.330E+9
+PIVOT EXPONENTS [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, -1, 0, 0, -1, -1, -1, -1, -1, -1, -1, -1, -2, -2, -2, -2, -2, -2, -3, -3, -3, -4, -4, -4, -5]
+FULL ROW MINIMUM NORM STEP
+LINEAR rank 40 rows 40 full_rows 40 relative residual 1.07012E-118
+STEP alpha 1 scaled 5.53549430E-5 dxmax 2.696E+4
+ITER 11 scaled 5.53549430E-5 rawmax 6.64512894E+7 fresh_jac True eval_seconds 12.17 elapsed 153.39
+UNITS {'sig1': '9.62660892E-1', 'kap0': '1.10751243E+0', 'j1': '6.86344810E-1', 'P1': '1.72621782E+1'}
+JACOBIAN COLUMN SCALES 6.084E-1 4.355E+9
+PIVOT EXPONENTS [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, -1, -1, 0, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -2, -1, -2, -2, -2, -2, -3, -3, -3, -4, -4, -4, -5]
+FULL ROW MINIMUM NORM STEP
+LINEAR rank 40 rows 40 full_rows 40 relative residual 2.35149E-118
+STEP alpha 1 scaled 2.56598944E-6 dxmax 4.543E+3
+ITER 12 scaled 2.56598944E-6 rawmax 4.52354995E+6 fresh_jac True eval_seconds 12.1 elapsed 165.75
+UNITS {'sig1': '9.62594218E-1', 'kap0': '1.10776550E+0', 'j1': '6.85730985E-1', 'P1': '1.73032329E+1'}
+JACOBIAN COLUMN SCALES 6.115E-1 4.359E+9
+PIVOT EXPONENTS [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, -1, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -2, -2, -2, -2, -2, -2, -3, -3, -3, -4, -4, -5, -4]
+FULL ROW MINIMUM NORM STEP
+LINEAR rank 40 rows 40 full_rows 40 relative residual 1.67637E-118
+STEP alpha 1 scaled 1.66681450E-9 dxmax 1.285E+2
+ITER 13 scaled 1.66681450E-9 rawmax 3.27016672E+3 fresh_jac True eval_seconds 12.14 elapsed 178.15
+UNITS {'sig1': '9.62592545E-1', 'kap0': '1.10776941E+0', 'j1': '6.85718275E-1', 'P1': '1.73043917E+1'}
+JACOBIAN COLUMN SCALES 6.116E-1 4.359E+9
+PIVOT EXPONENTS [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, -1, -1, 0, 0, -1, -1, -1, -1, -1, -1, -1, -1, -2, -2, -2, -2, -2, -2, -3, -3, -3, -4, -4, -5, -4]
+FULL ROW MINIMUM NORM STEP
+LINEAR rank 40 rows 40 full_rows 40 relative residual 2.45234E-118
+STEP alpha 1 scaled 3.09418104E-15 dxmax 1.725E-1
+ITER 14 scaled 3.09418104E-15 rawmax 4.81114565E-3 fresh_jac True eval_seconds 12.35 elapsed 190.76
+UNITS {'sig1': '9.62592542E-1', 'kap0': '1.10776941E+0', 'j1': '6.85718255E-1', 'P1': '1.73043933E+1'}
+JACOBIAN COLUMN SCALES 6.116E-1 4.359E+9
+PIVOT EXPONENTS [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -2, -1, -2, -2, -2, -3, -3, -3, -3, -3, -4, -4, -5]
+FULL ROW MINIMUM NORM STEP
+LINEAR rank 40 rows 40 full_rows 40 relative residual 1.87424E-118
+STEP alpha 1 scaled 5.19190702E-27 dxmax 2.172E-7
+ITER 15 scaled 5.19190702E-27 rawmax 7.21911024E-15 fresh_jac True eval_seconds 12.07 elapsed 203.1
+UNITS {'sig1': '9.62592542E-1', 'kap0': '1.10776941E+0', 'j1': '6.85718255E-1', 'P1': '1.73043933E+1'}
+JACOBIAN COLUMN SCALES 6.116E-1 4.359E+9
+PIVOT EXPONENTS [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, -1, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -2, -2, -2, -2, -2, -2, -3, -3, -3, -4, -4, -5, -4]
+FULL ROW MINIMUM NORM STEP
+LINEAR rank 40 rows 40 full_rows 40 relative residual 1.59768E-118
+STEP alpha 1 scaled 2.14431522E-50 dxmax 4.208E-19
+ITER 16 scaled 2.14431522E-50 rawmax 2.74199429E-38 fresh_jac True eval_seconds 11.9 elapsed 215.26
+UNITS {'sig1': '9.62592542E-1', 'kap0': '1.10776941E+0', 'j1': '6.85718255E-1', 'P1': '1.73043933E+1'}
+JACOBIAN COLUMN SCALES 6.116E-1 4.359E+9
+PIVOT EXPONENTS [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, -1, -1, -1, 0, 0, -1, -1, -1, -1, -1, -1, -1, -1, -2, -2, -2, -2, -2, -2, -3, -3, -3, -4, -4, -5, -4]
+FULL ROW MINIMUM NORM STEP
+LINEAR rank 40 rows 40 full_rows 40 relative residual 1.65029E-118
+STEP alpha 1 scaled 2.36150205E-97 dxmax 1.347E-42
+DECIMAL RECHECK BEFORE JACOBIAN rawmax 2.98193105E-85
+CONVERGED swarm/X14/runs/decimal_N5_K16_pl1_s103.json
+DONE elapsed 216.58
