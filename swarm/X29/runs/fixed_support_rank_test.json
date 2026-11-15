@@ -1,0 +1,119 @@
+{
+  "checks": [
+    {
+      "prime": 32003,
+      "case": "onto_Bezout_map",
+      "rank_mod_prime": 2,
+      "Q_rank_lower_bound": 2,
+      "pivot_row_indices": [
+        0,
+        1
+      ],
+      "pivot_column_indices": [
+        0,
+        1
+      ],
+      "determinant_mod_prime": 1,
+      "minor_size": 2,
+      "left_nullity_mod_prime": 0,
+      "left_kernel_basis_sparse": [],
+      "left_kernel_basis_complete": true,
+      "left_kernel_derivation": "Kernel of transpose of independent pivot columns; these span the full column space at this prime.",
+      "full_row_rank_Q_certified": true,
+      "Q_unit_ideal_certified": true,
+      "proof_scope": "The rational Bezout map is onto: a rational identity sum h_i*f_i=1 exists on this fixed support."
+    },
+    {
+      "prime": 32003,
+      "case": "deficient_Bezout_map",
+      "rank_mod_prime": 2,
+      "Q_rank_lower_bound": 2,
+      "pivot_row_indices": [
+        1,
+        2
+      ],
+      "pivot_column_indices": [
+        0,
+        1
+      ],
+      "determinant_mod_prime": 32002,
+      "minor_size": 2,
+      "left_nullity_mod_prime": 1,
+      "left_kernel_basis_sparse": [
+        {
+          "free_original_row": 0,
+          "entries": [
+            [
+              0,
+              1
+            ]
+          ],
+          "constant_rhs_pairing": 1
+        }
+      ],
+      "left_kernel_basis_complete": true,
+      "left_kernel_derivation": "Kernel of transpose of independent pivot columns; these span the full column space at this prime.",
+      "full_row_rank_Q_certified": false,
+      "Q_unit_ideal_certified": false,
+      "proof_scope": "Only a rational rank lower bound. No Q inconsistency, Q non-unit conclusion, or Q rank upper bound follows."
+    },
+    {
+      "prime": 32009,
+      "case": "onto_Bezout_map",
+      "rank_mod_prime": 2,
+      "Q_rank_lower_bound": 2,
+      "pivot_row_indices": [
+        0,
+        1
+      ],
+      "pivot_column_indices": [
+        0,
+        1
+      ],
+      "determinant_mod_prime": 1,
+      "minor_size": 2,
+      "left_nullity_mod_prime": 0,
+      "left_kernel_basis_sparse": [],
+      "left_kernel_basis_complete": true,
+      "left_kernel_derivation": "Kernel of transpose of independent pivot columns; these span the full column space at this prime.",
+      "full_row_rank_Q_certified": true,
+      "Q_unit_ideal_certified": true,
+      "proof_scope": "The rational Bezout map is onto: a rational identity sum h_i*f_i=1 exists on this fixed support."
+    },
+    {
+      "prime": 32009,
+      "case": "deficient_Bezout_map",
+      "rank_mod_prime": 2,
+      "Q_rank_lower_bound": 2,
+      "pivot_row_indices": [
+        1,
+        2
+      ],
+      "pivot_column_indices": [
+        0,
+        1
+      ],
+      "determinant_mod_prime": 32008,
+      "minor_size": 2,
+      "left_nullity_mod_prime": 1,
+      "left_kernel_basis_sparse": [
+        {
+          "free_original_row": 0,
+          "entries": [
+            [
+              0,
+              1
+            ]
+          ],
+          "constant_rhs_pairing": 1
+        }
+      ],
+      "left_kernel_basis_complete": true,
+      "left_kernel_derivation": "Kernel of transpose of independent pivot columns; these span the full column space at this prime.",
+      "full_row_rank_Q_certified": false,
+      "Q_unit_ideal_certified": false,
+      "proof_scope": "Only a rational rank lower bound. No Q inconsistency, Q non-unit conclusion, or Q rank upper bound follows."
+    }
+  ],
+  "result": "PASS"
+}

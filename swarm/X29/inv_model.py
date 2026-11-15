@@ -8,6 +8,9 @@ import argparse
 import json
 import sys
 import resource
+import os
+import subprocess
+import time
 from fractions import Fraction
 from pathlib import Path
 import numpy as np
@@ -170,6 +173,30 @@ def main():
     ap.add_argument('--localize-rank',action='store_true')
     ap.add_argument('--stop-terms',type=int,default=300000)
     args=ap.parse_args()
+    # Optional one-shot audit, consumed only at a serial model boundary.
+    # The outer model has not allocated its arrays yet, so this preserves
+    # the lane's single-heavy-job rule. It never changes the model equations.
+    queued=Path('swarm/X29/runs/queued_serial_audit.json')
+    if queued.exists():
+        running=queued.with_name('queued_serial_audit.running.json')
+        queued.rename(running)
+        job=json.loads(running.read_text())
+        assert job['script'].startswith('swarm/X29/')
+        assert job['log'].startswith('swarm/X29/runs/')
+        seconds=min(int(job.get('seconds',60)),60)
+        start=time.time()
+        env=dict(os.environ,SW_TIMEOUT=str(seconds),SW_MEM_GB='4')
+        with open(job['log'],'w') as out:
+            try:
+                rc=subprocess.run(['swarm/sw','run','X29',job['script']]+job.get('args',[]),
+                                  stdout=out,stderr=subprocess.STDOUT,env=env,
+                                  timeout=seconds+5).returncode
+            except subprocess.TimeoutExpired:
+                rc=124
+        job.update(returncode=rc,elapsed_seconds=time.time()-start)
+        running.with_name('queued_serial_audit.done.json').write_text(json.dumps(job,indent=2))
+        running.unlink()
+        print(json.dumps(dict(serial_audit=job)),flush=True)
     M=InvariantModel(args.stage,args.pars.split(','),args.free2,args.prime,
                      args.rankchart,localize_rank=args.localize_rank)
     M.span=args.span

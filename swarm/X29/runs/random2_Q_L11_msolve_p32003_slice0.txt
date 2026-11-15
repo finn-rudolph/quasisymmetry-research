@@ -52,4 +52,40 @@ deg     sel   pairs        mat          density            new data         time
   9     820    3105    5978 x 15183      12.00%      692 new     128 zero         1.42 | 3.37         
   9     671    5561    6653 x 15358      14.09%      605 new      78 zero         1.70 | 4.13         
   9    2310    7542   10157 x 17481      17.21%     1953 new     471 zero        11.23 | 28.39        
-  9    8072   12903   18946 x 19457      20.89%
+  9    8072   12903   18946 x 19457      20.89%     4798 new    3607 zero        57.69 | 173.79       
+  7    2494   19260    6421 x 6189       28.36%     2249 new     245 zero         7.31 | 12.68        
+------------------------------------------------------------------------------------------------------
+reduce final basis        1 x 1         100.00%        1 new       0 zero         0.00 | 0.00         
+------------------------------------------------------------------------------------------------------
+
+---------------- TIMINGS ----------------
+overall(elapsed)       80.22 sec
+overall(cpu)          224.13 sec
+select                  2.81 sec   3.5%
+symbolic prep.          1.24 sec   1.5%
+update                 15.36 sec  19.2%
+convert                 0.06 sec   0.1%
+linear algebra         60.74 sec  75.7%
+reduce gb               0.00 sec   0.0%
+-----------------------------------------
+
+---------- COMPUTATIONAL DATA -----------
+size of basis                     1
+#terms in basis                   1
+#pairs reduced                15726
+#GM criterion              64459331
+#redundant elements           11357
+#rows reduced                 32375
+#zero reductions               4863
+max. matrix data              18946 x 19457 (20.892%)
+max. symbolic hash table size  2^15
+max. basis hash table size     2^20
+-----------------------------------------
+
+Grobner basis has a single element
+No solution
+
+
+------------------------------------------------------------------------------------
+msolve overall time          80.31 sec (elapsed) / 224.22 sec (cpu)
+------------------------------------------------------------------------------------

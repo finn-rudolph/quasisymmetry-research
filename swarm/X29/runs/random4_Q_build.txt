@@ -1,0 +1,10 @@
+{"serial_audit": {"script": "swarm/X29/fixed_support_rank.py", "args": ["swarm/X29/runs/a0_alt_modlift.json", "--prime", "32003", "--tag", "a0_alt_fixed_support_p32003"], "log": "swarm/X29/runs/a0_alt_fixed_support_p32003.txt", "seconds": 60, "returncode": 0, "elapsed_seconds": 11.3024001121521}}
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 29, "seconds": 0.0029439926147460938}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 91, "seconds": 0.003641366958618164}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 384, "seconds": 0.023143768310546875}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 1528, "seconds": 0.049486637115478516}
+{"level": 7, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 6, "max_degree": 0, "terms": 0, "Xterms": 12242, "seconds": 0.6746230125427246}
+{"level": 8, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 6, "max_degree": 0, "terms": 0, "Xterms": 48320, "seconds": 2.6846067905426025}
+{"level": 9, "compatibility_only": false, "equations": 5, "active": 8, "substitutions": 7, "max_degree": 8, "terms": 2508, "Xterms": 163132, "seconds": 11.576039552688599}
+{"level": 10, "compatibility_only": false, "equations": 10, "active": 8, "substitutions": 7, "max_degree": 10, "terms": 10558, "Xterms": 442396, "seconds": 32.933631896972656}
+{"level": 11, "compatibility_only": true, "equations": 33, "active": 8, "substitutions": 8, "max_degree": 12, "terms": 53254, "Xterms": 30, "seconds": 34.356595039367676}

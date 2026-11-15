@@ -1,0 +1,14 @@
+{
+  "script": "swarm/X29/fixed_support_rank.py",
+  "args": [
+    "swarm/X29/runs/a0_alt_modlift.json",
+    "--prime",
+    "32003",
+    "--tag",
+    "a0_alt_fixed_support_p32003"
+  ],
+  "log": "swarm/X29/runs/a0_alt_fixed_support_p32003.txt",
+  "seconds": 60,
+  "returncode": 0,
+  "elapsed_seconds": 11.3024001121521
+}

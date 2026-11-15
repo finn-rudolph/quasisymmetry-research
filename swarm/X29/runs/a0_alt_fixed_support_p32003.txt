@@ -1,0 +1,6 @@
+{}
+{"phase": "matrix_built", "rows": 2765, "column_count": 3457}
+{"phase": "rref_complete", "rank_mod_prime": 2614}
+{"phase": "independent_rows_selected", "rank_mod_prime": 2614, "left_nullity_mod_prime": 151, "left_kernel_basis_complete": false}
+{"phase": "finished"}
+FIXED SUPPORT RESULT {"rank_mod_prime": 2614, "Q_rank_lower_bound": 2614, "determinant_mod_prime": 5180, "minor_size": 2614, "left_nullity_mod_prime": 151, "left_kernel_basis_complete": false, "left_kernel_derivation": "Kernel of transpose of independent pivot columns; these span the full column space at this prime.", "full_row_rank_Q_certified": false, "Q_unit_ideal_certified": false, "proof_scope": "Only a rational rank lower bound. No Q inconsistency, Q non-unit conclusion, or Q rank upper bound follows."}

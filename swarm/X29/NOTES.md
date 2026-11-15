@@ -159,3 +159,26 @@ rank deficit. Full row rank modp would prove Q unit via a nonzero minor,
 without rational coefficient recovery. Helper preparing exact matrix
 rank tool; root will run it serially at a future model boundary (never
 concurrently with anotherheavyjob). Artifact support_census.py/json.
+
+random2=(1,-3,1/2,-2,-3) also UNIT atbothprimes (~81/83s). random3
+building/solving. One-shot queued_serial_audit.json now schedules support
+rank at the NEXT modelmain boundary,60s; own inv_model.py consumes this
+before allocating the nextmodel, so only1heavyjob runs. Parent model
+walltime includes audit, per-level statistics do not. Fixed-supportrank
+script tinytests pass; actualrun not yetstarted. It also saves leftkernel
+on rankdeficiency for a possible exact dual consistency certificate.
+
+Serial support audit completed11.30s before random4build: matrixrank2614
+of2765rows, minor2614 determinant5180 mod32003, leftnullity151. No Qunit
+proof from this alone. Saved128leftvectors (cap), so next tool will
+recover all151 normalized leftrelations overQ, verify L*A=0 andL*b=0.
+With rationalrankA>=2614 and151independent exactleftrelations this would
+prove rational consistency (and a Bezoutidentity) without huge primal
+coefficients. Files runs/a0_alt_fixed_support_p32003.*. Queued audit has
+ended; only randomsweep running. random3 alsoUNIT atbothprimes (~80s).
+
+Sweep progress: random1-4 UNIT at bothprimes, random5 UNIT at32003
+and secondprime underway; random6 remains. Detailed rational tuples
+and exactstatus in runs/random_sweep.json. Main fixed-support matrix
+route is rankdeficient, so a dual-relation certificate is being prepared;
+no rational exclusion has yet been obtained.

@@ -80,5 +80,333 @@
       "seconds": 78.89025902748108
     },
     "answer": "swarm/X29/runs/random1_Q_L11_msolve_p32009_slice0.answer.txt"
+  },
+  {
+    "case": "random2",
+    "pars": "1,-3,1/2,-2,-3",
+    "prime": 32003,
+    "model": "swarm/X29/runs/random2_Q_L11.json",
+    "model_rc": 0,
+    "model_seconds": 84.088,
+    "result": "unit",
+    "variables": 8,
+    "stats": {
+      "level": 11,
+      "compatibility_only": true,
+      "equations": 33,
+      "active": 8,
+      "substitutions": 8,
+      "max_degree": 12,
+      "terms": 58478,
+      "Xterms": 30,
+      "seconds": 34.92622184753418
+    },
+    "solve_wrapper_rc": 0,
+    "solve_seconds": 80.857,
+    "solver": {
+      "command": [
+        "msolve",
+        "-f",
+        "/proc/self/fd/3",
+        "-o",
+        "swarm/X29/runs/random2_Q_L11_msolve_p32003_slice0.answer.txt",
+        "-t",
+        "4",
+        "-v",
+        "2",
+        "-g",
+        "1"
+      ],
+      "returncode": 0,
+      "seconds": 80.39037156105042
+    },
+    "answer": "swarm/X29/runs/random2_Q_L11_msolve_p32003_slice0.answer.txt"
+  },
+  {
+    "case": "random2",
+    "pars": "1,-3,1/2,-2,-3",
+    "prime": 32009,
+    "model": "swarm/X29/runs/random2_Q_L11.json",
+    "model_rc": 0,
+    "model_seconds": 84.088,
+    "result": "unit",
+    "variables": 8,
+    "stats": {
+      "level": 11,
+      "compatibility_only": true,
+      "equations": 33,
+      "active": 8,
+      "substitutions": 8,
+      "max_degree": 12,
+      "terms": 58478,
+      "Xterms": 30,
+      "seconds": 34.92622184753418
+    },
+    "solve_wrapper_rc": 0,
+    "solve_seconds": 83.406,
+    "solver": {
+      "command": [
+        "msolve",
+        "-f",
+        "/proc/self/fd/3",
+        "-o",
+        "swarm/X29/runs/random2_Q_L11_msolve_p32009_slice0.answer.txt",
+        "-t",
+        "4",
+        "-v",
+        "2",
+        "-g",
+        "1"
+      ],
+      "returncode": 0,
+      "seconds": 82.95336151123047
+    },
+    "answer": "swarm/X29/runs/random2_Q_L11_msolve_p32009_slice0.answer.txt"
+  },
+  {
+    "case": "random3",
+    "pars": "-1/2,2,3,1,-2",
+    "prime": 32003,
+    "model": "swarm/X29/runs/random3_Q_L11.json",
+    "model_rc": 0,
+    "model_seconds": 88.1,
+    "result": "unit",
+    "variables": 8,
+    "stats": {
+      "level": 11,
+      "compatibility_only": true,
+      "equations": 33,
+      "active": 8,
+      "substitutions": 8,
+      "max_degree": 12,
+      "terms": 53270,
+      "Xterms": 30,
+      "seconds": 37.64818859100342
+    },
+    "solve_wrapper_rc": 0,
+    "solve_seconds": 81.518,
+    "solver": {
+      "command": [
+        "msolve",
+        "-f",
+        "swarm/X29/runs/random3_Q_L11_msolve_p32003_slice0.ms",
+        "-o",
+        "swarm/X29/runs/random3_Q_L11_msolve_p32003_slice0.answer.txt",
+        "-t",
+        "4",
+        "-v",
+        "2",
+        "-g",
+        "1"
+      ],
+      "returncode": 0,
+      "seconds": 81.05998110771179
+    },
+    "answer": "swarm/X29/runs/random3_Q_L11_msolve_p32003_slice0.answer.txt"
+  },
+  {
+    "case": "random3",
+    "pars": "-1/2,2,3,1,-2",
+    "prime": 32009,
+    "model": "swarm/X29/runs/random3_Q_L11.json",
+    "model_rc": 0,
+    "model_seconds": 88.1,
+    "result": "unit",
+    "variables": 8,
+    "stats": {
+      "level": 11,
+      "compatibility_only": true,
+      "equations": 33,
+      "active": 8,
+      "substitutions": 8,
+      "max_degree": 12,
+      "terms": 53270,
+      "Xterms": 30,
+      "seconds": 37.64818859100342
+    },
+    "solve_wrapper_rc": 0,
+    "solve_seconds": 78.806,
+    "solver": {
+      "command": [
+        "msolve",
+        "-f",
+        "swarm/X29/runs/random3_Q_L11_msolve_p32009_slice0.ms",
+        "-o",
+        "swarm/X29/runs/random3_Q_L11_msolve_p32009_slice0.answer.txt",
+        "-t",
+        "4",
+        "-v",
+        "2",
+        "-g",
+        "1"
+      ],
+      "returncode": 0,
+      "seconds": 78.30378794670105
+    },
+    "answer": "swarm/X29/runs/random3_Q_L11_msolve_p32009_slice0.answer.txt"
+  },
+  {
+    "case": "random4",
+    "pars": "1/2,3/2,2,1,1",
+    "prime": 32003,
+    "model": "swarm/X29/runs/random4_Q_L11.json",
+    "model_rc": 0,
+    "model_seconds": 95.581,
+    "result": "unit",
+    "variables": 8,
+    "stats": {
+      "level": 11,
+      "compatibility_only": true,
+      "equations": 33,
+      "active": 8,
+      "substitutions": 8,
+      "max_degree": 12,
+      "terms": 53254,
+      "Xterms": 30,
+      "seconds": 34.356595039367676
+    },
+    "solve_wrapper_rc": 0,
+    "solve_seconds": 78.398,
+    "solver": {
+      "command": [
+        "msolve",
+        "-f",
+        "swarm/X29/runs/random4_Q_L11_msolve_p32003_slice0.ms",
+        "-o",
+        "swarm/X29/runs/random4_Q_L11_msolve_p32003_slice0.answer.txt",
+        "-t",
+        "4",
+        "-v",
+        "2",
+        "-g",
+        "1"
+      ],
+      "returncode": 0,
+      "seconds": 77.94862675666809
+    },
+    "answer": "swarm/X29/runs/random4_Q_L11_msolve_p32003_slice0.answer.txt"
+  },
+  {
+    "case": "random4",
+    "pars": "1/2,3/2,2,1,1",
+    "prime": 32009,
+    "model": "swarm/X29/runs/random4_Q_L11.json",
+    "model_rc": 0,
+    "model_seconds": 95.581,
+    "result": "unit",
+    "variables": 8,
+    "stats": {
+      "level": 11,
+      "compatibility_only": true,
+      "equations": 33,
+      "active": 8,
+      "substitutions": 8,
+      "max_degree": 12,
+      "terms": 53254,
+      "Xterms": 30,
+      "seconds": 34.356595039367676
+    },
+    "solve_wrapper_rc": 0,
+    "solve_seconds": 78.745,
+    "solver": {
+      "command": [
+        "msolve",
+        "-f",
+        "swarm/X29/runs/random4_Q_L11_msolve_p32009_slice0.ms",
+        "-o",
+        "swarm/X29/runs/random4_Q_L11_msolve_p32009_slice0.answer.txt",
+        "-t",
+        "4",
+        "-v",
+        "2",
+        "-g",
+        "1"
+      ],
+      "returncode": 0,
+      "seconds": 78.29272556304932
+    },
+    "answer": "swarm/X29/runs/random4_Q_L11_msolve_p32009_slice0.answer.txt"
+  },
+  {
+    "case": "random5",
+    "pars": "-1/2,-2,1/2,-2,-1/2",
+    "prime": 32003,
+    "model": "swarm/X29/runs/random5_Q_L11.json",
+    "model_rc": 0,
+    "model_seconds": 81.121,
+    "result": "unit",
+    "variables": 8,
+    "stats": {
+      "level": 11,
+      "compatibility_only": true,
+      "equations": 33,
+      "active": 8,
+      "substitutions": 8,
+      "max_degree": 12,
+      "terms": 51343,
+      "Xterms": 30,
+      "seconds": 34.06972336769104
+    },
+    "solve_wrapper_rc": 0,
+    "solve_seconds": 78.008,
+    "solver": {
+      "command": [
+        "msolve",
+        "-f",
+        "swarm/X29/runs/random5_Q_L11_msolve_p32003_slice0.ms",
+        "-o",
+        "swarm/X29/runs/random5_Q_L11_msolve_p32003_slice0.answer.txt",
+        "-t",
+        "4",
+        "-v",
+        "2",
+        "-g",
+        "1"
+      ],
+      "returncode": 0,
+      "seconds": 77.55322813987732
+    },
+    "answer": "swarm/X29/runs/random5_Q_L11_msolve_p32003_slice0.answer.txt"
+  },
+  {
+    "case": "random5",
+    "pars": "-1/2,-2,1/2,-2,-1/2",
+    "prime": 32009,
+    "model": "swarm/X29/runs/random5_Q_L11.json",
+    "model_rc": 0,
+    "model_seconds": 81.121,
+    "result": "unit",
+    "variables": 8,
+    "stats": {
+      "level": 11,
+      "compatibility_only": true,
+      "equations": 33,
+      "active": 8,
+      "substitutions": 8,
+      "max_degree": 12,
+      "terms": 51343,
+      "Xterms": 30,
+      "seconds": 34.06972336769104
+    },
+    "solve_wrapper_rc": 0,
+    "solve_seconds": 78.043,
+    "solver": {
+      "command": [
+        "msolve",
+        "-f",
+        "swarm/X29/runs/random5_Q_L11_msolve_p32009_slice0.ms",
+        "-o",
+        "swarm/X29/runs/random5_Q_L11_msolve_p32009_slice0.answer.txt",
+        "-t",
+        "4",
+        "-v",
+        "2",
+        "-g",
+        "1"
+      ],
+      "returncode": 0,
+      "seconds": 77.59910607337952
+    },
+    "answer": "swarm/X29/runs/random5_Q_L11_msolve_p32009_slice0.answer.txt"
   }
 ]
