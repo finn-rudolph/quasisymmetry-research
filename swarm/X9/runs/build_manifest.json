@@ -1,7 +1,7 @@
 {
   "report_lines_before_insertion": 800,
   "referee_lines": 573,
-  "section_lines": 238,
+  "section_lines": 242,
   "section_start_line_in_build": 773,
   "subsections": 5,
   "running_lane_todos": [
@@ -14,6 +14,6 @@
   "sha256": {
     "reports/quasisymmetry.tex": "95bb17f91ac00af8d143147f8091b34bc3be3a8343b528401f485ce9c4ff45f3",
     "swarm/ORCH/referee_round3.md": "870d42d99a98ec2e8a2f08ddd150dfece265b0e72ac93b33b7267f1bd63bc505",
-    "swarm/X9/round3_section.tex": "a30abae9ddcdf8a8289bf413a9c79ea1115e646090d0a3f83ddb21ed3ffd1c18"
+    "swarm/X9/round3_section.tex": "85e5b7d8d622e7b33f599d746706c4fd94150ed298e45dd94e617fd8ecb85555"
   }
 }

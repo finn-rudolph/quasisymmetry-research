@@ -1,0 +1,8 @@
+PASS: current report, referee, and section hashes match build manifest.
+PASS: private build equals original report plus section insertion only.
+PASS: section has 242 lines, five subsections, all ended lanes, and X1/X7/X8 TODOs.
+PASS: latexmk completed; zero errors and zero undefined references.
+PASS: no new overfull boxes; retained baseline Files overflow is 4.69255pt.
+NOTE: installed array package requests a newer LaTeX release; same warning in baseline.
+Output written on quasisymmetry.pdf (25 pages, 370413 bytes).
+No research computations were run by X9; all compilation commands have ended.

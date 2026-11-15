@@ -1,6 +1,6 @@
 # X9 writing lane — memory
 
-Status: draft and item-by-item referee audit complete, 14 November 2026; final build refresh and result/sync next. Protocol, search instructions, and mission read in order. No previous X9 work. Write only in `swarm/X9/`; no mathematical computations or new research. All git/bulletin operations through `swarm/sw`; no network or package installation.
+Status: COMPLETE, 14 November 2026. Final draft, corrections, referee audit, build and result are ready for the orchestrator; no work or runs remain active. Protocol, search instructions, and mission read in order. Write only in `swarm/X9/`; no mathematical computations or new research. All git/bulletin operations through `swarm/sw`; no network or package installation.
 
 ## Scope and decisions
 
@@ -60,11 +60,11 @@ Audit completed against all 573 lines of `swarm/ORCH/referee_round3.md`. Ranges 
 
 - `prepare_build.py`, run via `swarm/sw run X9`, copies the unmodified report and inserts only the new section before `\\section{Files}`. It asserts the length range, five subsections, lane coverage, exactly three running-lane TODOs, no duplicate labels and no unresolved static references. Hashes and source line counts are in `runs/build_manifest.json`.
 - The first helper check mistakenly counted the opening paragraph as a sixth subsection; corrected to five. The first real LaTeX run caught an unbraced `\\B` in a subscript; fixed in the draft. A new overfull inline projection formula was changed to a display. These errors are resolved.
-- `latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error` compiles the private copy successfully. Final log has no errors or undefined references. The combined report is 24 pages. Extracted PDF text was inspected for headings, formulas, evidence qualifications and the running-lane text.
+- `latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error` compiles the private copy successfully. Final log has no errors or undefined references. The final 242-line section gives a combined report of 25 pages. Extracted PDF text was inspected for headings, formulas, evidence qualifications and the running-lane text.
 - A private unchanged baseline also compiled, confirming that the remaining LaTeX-release warning and 4.69255pt overfull line in the old Files paragraph (original lines 792–799) are pre-existing. The new section adds no overfull boxes. No package or format installation attempted.
 - All PDFs, aux/log/fls/fdb files, build copies and extracted text are ignored by `build/.gitignore`. Build command output and manifest are small plain-text files in `runs/`.
 - Original report/referee hashes still match the initial build manifest. No reports/src/other-lane files were edited. No research runs or background jobs are running.
 
-## Final steps
+## Handoff
 
-Refresh the build after the last wording additions (X5 derivative correction and M10 numerical corrections), record final validation, write `result.md`, and sync. This finishes the writing lane; the orchestrator decides what to merge and later fills the three running-lane placeholders.
+The final build includes the X5 derivative correction and M10 numerical corrections. `runs/validation.txt` records passing checks and unchanged source hashes; `result.md` is the final lane summary. No further X9 work is needed. The orchestrator reviews/merges `round3_section.tex` and the proposed edits in `corrections.md`, and later fills the three running-lane placeholders after refereeing X1/X7/X8.

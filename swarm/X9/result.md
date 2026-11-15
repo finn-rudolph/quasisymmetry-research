@@ -1,0 +1,12 @@
+# X9 result — round-3 report draft
+
+Completed 14 November 2026. Writing lane only: no new mathematical result or research computation is claimed. All commands have ended; nothing is running.
+
+- **`round3_section.tex`**: 242 lines, ready to insert before `\section{Files}`. Covers ended M1–M16 and X2–X6, using the 573-line referee report as authority. Includes Theorem C in both forms, conditional progress on Theorem B, M8's interpretation, M14's counterexample/Lemma F, M1/M4 results, M16's formulation, X3's validated finite jet, the exact X4/X5 germ, numerical evidence and open problems.
+- **Evidence levels preserved**: accepted proofs and the computer-assisted stage-9 certificate are distinguished from M8's accepted proof sketch, exact finite-field computations, floating-point evidence and counts. The explicit class-(b) germ survives all stages but has magnetic translation symmetry and no compact tori; it is not FOUND. No unconditional Theorem B or real cubic-rigidity theorem is asserted.
+- **`corrections.md`**: original report quotations and pre-insertion line numbers, proposed LaTeX replacements, and separate corrections that occur only in referee/lane/bulletin notes. Includes the helical-axis finite-field overstatement, L1 radius labels, M2/M9/M15/X5 interpretation changes, M13's `(1,2)` mode, and the other withdrawals/qualifications.
+- **`NOTES.md`**: item-by-item draft → referee section → verdict → wording audit, decisions and validation history.
+
+Validation: `latexmk -pdf` succeeds on a private copy in `build/` (25 pages), with **zero errors, zero undefined references and no new overfull boxes**. The remaining release warning and 4.69255pt overflow in the old Files paragraph also occur in the unchanged baseline. PDFs and auxiliary files are ignored, not committed. `runs/validation.txt` records the checks; `runs/build_manifest.json` records the report/referee/section hashes. `prepare_build.py` reproduces the insertion via `swarm/sw run X9 swarm/X9/prepare_build.py`; compile from `swarm/X9/build/` using the command in `NOTES.md`.
+
+Left for the orchestrator: review and merge the section/corrections into `reports/quasisymmetry.tex`; that file was not edited. X1, X7 and X8 remain marked “running at the time of writing”, each with its question and `% TODO` marker. Their later findings need referee review before insertion. No other lane or shared source was edited; git/bulletin operations used `swarm/sw` throughout.
