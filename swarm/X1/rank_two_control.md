@@ -32,6 +32,11 @@ above evaluated over its ENTIRE certified box gives
 H(0)=-81.814127348584... +/-8.59e-55, excluding zero. This is a validated
 computational CLAIM (`check_saved_rank_two.py`, `runs/rank_two_N5_K14.txt`).
 
+The later S5K15 existence box has
+H(0)=-19.1729536683799756... +/-5.45e-75, likewise excluding zero on the
+entire box (`runs/rank_two_N5_K15.txt`). It has a different lower center,
+including positive P1, and is also a validated rank-two finite jet.
+
 Consequently rank-one theorems requiring dF wedge dG=0, including the new
 X10 compact-torus result, do not exclude these control jets. Neither pressure
 degeneracy nor a rank-one invariant stratum explains the generic-point

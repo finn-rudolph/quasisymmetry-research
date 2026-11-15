@@ -201,6 +201,24 @@ from sig2,nu0!=0. The corresponding finite-jet nonsymmetry lemma applies.
 This control uses different lower data from the generic-point control;
 no common analytic axis or global realization is claimed.
 
+## Completed S5 K15 certificate
+
+`runs/certificate_control_N5_K15.json` passed with260-digit Arb arithmetic,
+including all34 planar equations and hence all92 general equations by
+reflection. Every physical unit coordinate was allowed when choosing the
+minor; the selected34 coordinates vary and the remainder are fixed.
+All required units exclude zero. Safe bounds are rho=1e-80,
+||C||<6.713e5, eta<1.146e-248, ||f(0)||<1.214e-174,
+E<1.350e-63, q<9.1e-58, beta<8.148e-169, and
+beta+q*rho<9.1e-138<rho. The independent260-digit general check has raw
+residual1.21372e-163. Phi6 is retained through degree3.
+
+The entire existence box has invariant coefficient
+H0=-19.1729536683799756... +/-5.45e-75, excluding zero. Thus this is a
+validated rank-two S5 finite jet. Its P1 is near+2.18103, while the earlier
+K14 certificate had negative P1; no pressure-sign restriction is inferred.
+Higher-degree S5 solvability and infinite radial completion remain open.
+
 ## Scope
 
 Even a successful certificate establishes only this finite radial/Taylor jet.
