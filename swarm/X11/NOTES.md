@@ -800,3 +800,16 @@ relativegradient52.27. Scaling helps this endpoint; the initial guard does
 NOT fail. Extend as phi_scaled_more (600s,tr.008 cap.1,12 correction
 iterations), then return to X5. This updates the earlier pessimistic
 conditioning hypothesis; neither path is exhausted yet.
+
+02:53 ET: phi_scaled_more is active (job78436). A norm overflow warning
+occurs during the first trial sequence, but the completed corrected trial
+passes all guards, c6.90e-13,f.00911351 at radius.008. It is not an invalid
+accepted point; retain the warning as numerical infrastructure evidence.
+Only measured accepted feasibility/decrease counts, not intermediate
+warnings or requested corrector tolerances. X5 resume remains pending.
+
+02:56 ET: scaled Phi continuation after6 steps reaches.00148861,
+c9.19e-13,E.16469,G.43106,K4.000767,es.15546,C/u.01139,
+growth5.84/8.19,fiber gap~4.24. It substantially improves the earlier
+checkpoint. Physical K4 starts decreasing again; conditioning remains the
+nearest guard. Neither a zero nor positive minimum is established.
