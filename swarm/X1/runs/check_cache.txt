@@ -1,0 +1,6 @@
+CACHE AND AFFINITY EXACT PASS {'N': 4, 'K': 75, 'p': 65537, 'planar': False, 'columns': 99}
+CACHE AND AFFINITY EXACT PASS {'N': 4, 'K': 75, 'p': 65537, 'planar': True, 'columns': 44}
+CACHE AND AFFINITY EXACT PASS {'N': 5, 'K': 40, 'p': 65537, 'planar': True, 'columns': 44}
+CACHE AND AFFINITY EXACT PASS {'N': 4, 'K': 75, 'p': 786433, 'planar': False, 'columns': 99}
+CACHE AND AFFINITY EXACT PASS {'N': 4, 'K': 75, 'p': 786433, 'planar': True, 'columns': 44}
+CACHE AND AFFINITY EXACT PASS {'N': 5, 'K': 40, 'p': 786433, 'planar': True, 'columns': 44}

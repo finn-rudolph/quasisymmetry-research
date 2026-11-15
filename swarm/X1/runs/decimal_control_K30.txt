@@ -1,0 +1,6 @@
+ITER 0 scaled 4.77006426E+0 rawmax 3.71327260E+23 fresh_jac True eval_seconds 95.05 elapsed 95.05
+LINEAR rank 86 rows 88 relative residual 3.98054E-67
+STEP alpha 1 scaled 7.78897606E-102 dxmax 9.753E+17
+ITER 1 scaled 7.78897606E-102 rawmax 1.34018639E-80 fresh_jac False eval_seconds 2.63 elapsed 100.85
+CONVERGED swarm/X1/runs/decimal_N4_K30_pl1_s1.json
+DONE elapsed 100.85

@@ -31,6 +31,7 @@ def operator_jacobian(tw,xf,include_constants=True,orders=None):
         for d in range(orders[nm]+1):D[tw.sl[nm].start+d,starts[nm]+d]=1
     for k,col in enumerate(constants):D[col,nprobe+k]=1
     res,probe=tw.residual(xf,D)
+    tw.operator_coeffs={}
     obj=probe.dtype==object
     z=ring.scalar(0)
     J=np.full((len(res),tw.nx),z,dtype=object if obj else float)
@@ -57,6 +58,7 @@ def operator_jacobian(tw,xf,include_constants=True,orders=None):
                             fac=ring.scalar(fac % tw.p if tw.p else fac)
                             t[sh:]=ring.red(t[sh:]-ring.red(fac*A[d,:v-sh]))
                     A[j]=ring.red(t*ring.invscalar(math.factorial(j)))
+                tw.operator_coeffs[(tag,harm,nm)]=A
                 for k in range(L):
                     col=tw.sl[nm].start+k
                     if col not in lookup:continue

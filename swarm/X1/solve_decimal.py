@@ -47,6 +47,7 @@ lookup={int(c):j for j,c in enumerate(tw.ifree)}
 opcols=[lookup[int(i)] for i in idx]
 start=time.monotonic(); rs=None
 reuse=int(os.environ.get('X1_REUSE','0')); last_j=-100000; refresh=True; cached_j=None
+target=Decimal(os.environ.get('X1_TARGET','1e-65'))
 out=f'swarm/X1/runs/decimal_N{N}_K{K}_pl{int(planar)}_s{seed}.json'
 
 def norm(r):return sum(v*v for v in r).sqrt()
@@ -69,7 +70,7 @@ for it in range(steps+1):
     nr=norm(r*rs);raw=max(abs(v) for v in r)
     print('ITER',it,'scaled',f'{nr:.8E}','rawmax',f'{raw:.8E}','fresh_jac',fresh,'eval_seconds',round(time.monotonic()-t,2),'elapsed',round(time.monotonic()-start,2),flush=True)
     save('running',r)
-    if raw<Decimal('1e-65'):save('converged',r);print('CONVERGED',out,flush=True);break
+    if raw<target:save('converged',r);print('CONVERGED',out,flush=True);break
     if it==steps:save('iteration_limit',r);break
     sc=np.array([max(Decimal(1),abs(xf[i])) for i in idx],dtype=object)
     A=J*sc[None,:]

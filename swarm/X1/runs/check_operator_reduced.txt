@@ -1,0 +1,8 @@
+EXACT OPERATOR JACOBIAN PASS {'N': 4, 'K': 14, 'p': 65537, 'planar': False, 'shape': (67, 150), 'seconds': 0.707}
+EXACT OPERATOR JACOBIAN PASS {'N': 4, 'K': 75, 'p': 65537, 'planar': False, 'shape': (677, 699), 'seconds': 4.794}
+EXACT OPERATOR JACOBIAN PASS {'N': 4, 'K': 75, 'p': 65537, 'planar': True, 'shape': (268, 314), 'seconds': 2.401}
+EXACT OPERATOR JACOBIAN PASS {'N': 5, 'K': 40, 'p': 65537, 'planar': True, 'shape': (184, 178), 'seconds': 1.976}
+EXACT OPERATOR JACOBIAN PASS {'N': 4, 'K': 14, 'p': 786433, 'planar': False, 'shape': (67, 150), 'seconds': 0.701}
+EXACT OPERATOR JACOBIAN PASS {'N': 4, 'K': 75, 'p': 786433, 'planar': False, 'shape': (677, 699), 'seconds': 4.668}
+EXACT OPERATOR JACOBIAN PASS {'N': 4, 'K': 75, 'p': 786433, 'planar': True, 'shape': (268, 314), 'seconds': 2.418}
+EXACT OPERATOR JACOBIAN PASS {'N': 5, 'K': 40, 'p': 786433, 'planar': True, 'shape': (184, 178), 'seconds': 1.993}
