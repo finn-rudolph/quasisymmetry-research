@@ -1,0 +1,2 @@
+JSON integrity, file sizes, source links and certificate inequalities PASS 30
+Markdown local links PASS 25

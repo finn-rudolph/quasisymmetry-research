@@ -16,3 +16,11 @@ for file in root.glob('runs/certificate_control_N5_K*.json'):
  assert len(c['selected_full_columns'])==c['rows']
  assert len(set(c['selected_full_columns']))==c['rows']
 print('JSON integrity, file sizes, source links and certificate inequalities PASS',count)
+links=0
+for file in root.glob('*.md'):
+ for target in re.findall(r'\[[^\]]*\]\(([^)]+)\)',file.read_text()):
+  target=target.strip('<>').split('#',1)[0]
+  if not target or '://' in target:continue
+  assert (file.parent/target).exists(),(file,target)
+  links+=1
+print('Markdown local links PASS',links)
