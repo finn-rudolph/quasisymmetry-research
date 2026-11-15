@@ -23,3 +23,30 @@ Independent pivot rows and columns give V=H^-1 B_selected_rows, where H
 is their square intersection. Rank decisions and all step calculations
 are numerical; this is not an existence or incompatibility certificate.
 The complete residual and final independent Decimal check remain mandatory.
+
+## Derivative of the refitted residual
+
+The displayed step solves the full linearized equations before the affine
+trial is refitted. It is not claimed to be the exact Jacobian of the
+nonlinear variable-projection residual away from a zero. For fixed row
+weights, write the weighted residual as r(l,y)=b(l)+Y(l)y, assume Y has
+full column rank, and put y=y*(l), its least-squares minimizer. With
+Z=(Y^T Y)^-1 Y^T, P=I-YZ and L=partial_l r at fixed y, differentiation of
+Y^T r=0 gives
+
+    D r_projected[dl] = P L dl - Z^T (D Y[dl])^T r.
+
+Indeed, differentiating the normal equation yields
+Y^T(L dl+Y dy)+(DY[dl])^T r=0; solving for dy gives the formula. The
+second term is in the column space of Y and is orthogonal to r. It
+therefore does not alter the first derivative of the squared residual
+norm, but it can affect Gauss-Newton curvature and step acceptance. It
+vanishes at an exact zero. The implemented trial refit and line search
+evaluate the actual residual, so no descent or convergence theorem is
+assumed from dropping this term.
+
+If an exact projected Jacobian is needed later, the mixed derivatives
+of Y can be obtained from differences of lower-data Jacobians at shifted
+affine coordinates: joint affinity makes that difference exact in the
+affine displacement. This is a possible, substantially more expensive
+search refinement; it has not been implemented or tested here.
