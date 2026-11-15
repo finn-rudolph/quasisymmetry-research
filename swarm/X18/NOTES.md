@@ -34,7 +34,37 @@ silently promote it to a general lemma.
 An initial axisymmetric rational seed is available with C=1,D=0 and
 u=(-y,x,0), B=(x-y/R^2,y+x/R^2,R^2/2-2z),
 p=-R^4/8+z R^2, centered at (1,0,0), with constant pressure shifted away.
-This is provisional until every equation and U guard is checked exactly.
+Correction: choose C=2 rather than C=1 at this center. C=1 has G=0;
+C=2 has G=-6 and grad F cross grad G=(0,-20,0), hence lies on U.
+
+## Round 1 exact ranks (first notable result)
+
+`linearize.py` implements analytic exact modular derivatives, with an
+independent dual-number directional derivative and exact high-level
+finite-difference controls. `certify_ranks.py` saves explicit nonzero
+minor row/column indices, determinant residues, and matrix hashes.
+The initial rotation run ended successfully (no process remains).
+`runs/initial_ranks.txt`, `runs/rank_certificates.json`, prime 32003:
+
+| stage | columns | rank | nullity | two-level fiber dimension |
+|---|---:|---:|---:|---:|
+|7|384|329|55|23|
+|8|539|484|55|24|
+|9|731|673|58|25|
+|10|964|901|63|26|
+|11|1242|1174|68|27|
+
+The provisional geometry predicts Sym_m dimension4m+5 and exact tail
+family dimension5L+13 (full symmetric transfer rank L-3, including
+flux-scaled Killing witnesses). The observed ranks match at L9-11.
+Until the geometry proof is audited these are exact modular CLAIMs /
+characteristic-zero lower bounds, not yet full-Q equality claims.
+At the seed L7/8 fail this criterion. No branch follows from that failure.
+
+The seed module also supplies exact screw germs with rational Taylor
+coefficients. Their equations and U guards passed independent checks.
+Next: two-prime ranks at rotation and two screws; full written geometry
+and transfer proof audit; derive the local IFT theorem and scope.
 
 Next: implement exact Jacobian and certify seed ranks, then match the
 kernel dimensions against the actual symmetric-plus-tail family. Finite
