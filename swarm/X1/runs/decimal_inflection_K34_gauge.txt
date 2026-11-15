@@ -48,3 +48,13 @@ PIVOT EXPONENTS [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 
 FULL ROW MINIMUM NORM STEP
 LINEAR rank 100 rows 100 full_rows 105 relative residual 3.45244E-179
 STEP alpha 1 scaled 3.01130940E-88 dxmax 3.981E-38
+ITER 7 scaled 3.01130940E-88 rawmax 5.66619957E-77 fresh_jac True eval_seconds 63.85 elapsed 483.95
+UNITS {'sig2': '1.00159881E+0', 'kap0': '1.01067470E+0', 'j1': '9.91174527E-1', 'P1': '9.96952436E-1'}
+JACOBIAN COLUMN SCALES 8.843E-1 1.123E+9
+PIVOT EXPONENTS [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -2, -2, -1, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -3, -3, -3, -3, -3, -3, -3, -3, -3, -4, -4, -4, -4]
+FULL ROW MINIMUM NORM STEP
+LINEAR rank 100 rows 100 full_rows 105 relative residual 9.69622E-180
+STEP alpha 1 scaled 5.07805992E-175 dxmax 3.316E-81
+DECIMAL RECHECK BEFORE JACOBIAN rawmax 1.54624264E-163
+CONVERGED swarm/X1/runs/decimal_N4_K34_pl1_s27_infl.json
+DONE elapsed 488.67
