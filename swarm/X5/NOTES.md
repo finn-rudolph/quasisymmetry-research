@@ -139,3 +139,26 @@ Prepared `killing.py` (B-only Euclidean symmetry diagnostic) and `seed_cubic.py`
 stage12 third-order compatibility, quotienting second-order tangent correction freedom).
 After pinned job exits, run these audits, then final result with exact chart conclusion and
 clearly labelled open magnetic-symmetry-breaking question (X4's formal lane).
+
+R12 (20:02, preliminary cubic audit): pinned run ended12 steps, obj2.919e-10 and c1.98e-12
+(not a zero). B-only Killing test: exact seed min/max<=4.1e-16, pinned endpoint1.36e-2
+through degree4. Approximate endpoint does break magnetic symmetry but fails exact stage11.
+
+For the two PURE extra quadratic-null directions, stage11 cubic remainder after all
+second-order tangent corrections is1.17e-5 /7.91e-8; stage12 initially2.00e-5 /1.72e-7.
+Controls: analytic-family cubic~1e-13; all40 stage11 high-fiber correction directions enter
+only at~2.5e-12 (numerical null), versus1.11e-6 genuine correction singular value. Thus pure
+directions appear obstructed at cubic order. This is not yet a claim about ALL first-order
+mixtures with family drift; updated `seed_cubic.py` is testing those mixed cubic terms and
+all42 high-fiber freedoms at stage12. No exact/certified exclusion claimed.
+
+R13 (20:03): full stage12 cubic audit confirms remainders2.001e-5 and1.716e-7 AFTER
+all42 high-fiber freedoms and all5 low second-order freedoms. Only1 correction direction
+has a resolved singular value1.929e-6; others<=8.4e-13. Tested cubic polarizations with
+all3 first-order family drifts: odd, even and cross terms after quotient are<=3.3e-12,
+so they do not remove the obstruction at numerical resolution. Analytic-family control
+1.08e-13, second-order linear solve residual<=4.3e-13. Pure-extra cubic obstruction already
+appears at stage11 (1.17e-5 and7.91e-8). Strong FLOAT64 CLAIM, not a theorem.
+Running a rho=.4 repetition (`runs/seed_cubic_r04.txt`) to check scale robustness; then finish.
+This gives a concrete next exact task for X4/referee: cubic epsilon-extension at the two
+quadratic cone roots, with all lift/first-order family freedom included.
