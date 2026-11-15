@@ -1,0 +1,5 @@
+prime 33554393 M 12 chosen 25 mode breaking
+quadratic forcing nonzero F1/MHS 2027 1212
+F1 second-order solvable True rank 2966 elapsed 134.42
+full MHS second-order solvable False rank 498 elapsed 136.86
+{"prime": 33554393, "M": 12, "L": 5, "mode": "breaking", "chosen": 25, "F1_solvable": true, "full_solvable": false, "elapsed": 136.86210774199935}

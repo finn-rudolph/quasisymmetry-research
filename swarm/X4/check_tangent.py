@@ -66,3 +66,26 @@ for j in range(6):
     db=dot(eta,[beta.d(i) for i in range(3)])
     assert not np.any(op.linear(delta,db)[0]),j
 print('field scaling, u scaling, and all six Euclidean motions pass')
+
+from second_order import quadratic
+f2,m2=quadratic(pair,beta,dp,db,op,rows)
+expected=np.zeros(op.nrow,dtype=np.int64)
+expected_f=np.zeros(rows.n,dtype=np.int64)
+for i in range(6):
+    pol=[1];den=1
+    for j in range(6):
+        if i==j: continue
+        new=[0]*(len(pol)+1)
+        for k,c in enumerate(pol):
+            new[k]=(new[k]-j*c)%P
+            new[k+1]=(new[k+1]+c)%P
+        pol=new;den=den*(i-j)%P
+    w=pol[2]*inv_mod(den)%P
+    pi=Jet(N)
+    pi.n=[pair.n[j]+dp.n[j]*i for j in range(3)]
+    pi.u=[pair.u[j]+dp.u[j]*i for j in range(3)]
+    expected=(expected+w*op.full(pi,beta+db*i))%P
+    expected_f=(expected_f+w*residual(pi,rows))%P
+assert np.array_equal(expected,m2)
+assert np.array_equal(expected_f,f2)
+print('quadratic F1/MHS coefficients equal degree-5 epsilon interpolation')

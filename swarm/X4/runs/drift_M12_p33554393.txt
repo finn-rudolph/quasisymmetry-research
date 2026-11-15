@@ -1,0 +1,3 @@
+drift family rank 6 drift image 4 intrinsic image 1
+intrinsic drift basis (A_prime,alpha_prime,k_prime), mod 33554393 : [[1, 0, 0]]
+family span verified exactly on B jets through degree 4

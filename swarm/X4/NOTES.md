@@ -65,3 +65,11 @@ This is a BASE POINT, not FOUND. Symbolic checker: check_explicit.py.
 - Second-prime M12 finished (~191 s): EVERY dimension agrees (full low11, B10, breaking1,
   F1 low21, full high kernel36). Next run: second_order.py 12 5 breaking at p33554393,
   SW_TIMEOUT=3600, default 3 GB; log runs/second_M12_p33554393.txt.
+- That second-order run finished (~137 s): selected breaking column25 extends in F1 but NOT
+  in full MHS (rank H=498). This alone is only a fixed-lift negative result.
+- `inspect_tangent.py` shows all surviving B variations are z-linear (rank of z terms4,
+  no z^2 terms through degree5). `drift.py` identifies the one intrinsic modulation as
+  A'(z), with alpha'=k'=0; other z terms are axis/rotation gauges. Exact mod33554393.
+- Next: batch all low-low and low-junk Hessian products, to determine whether the obstruction
+  is a pure square of the breaking coordinate and whether high-degree lift choices matter.
+  Preparing batch_obstruction.py M12 at p33554393 (3600 s, 3 GB, output in runs/).

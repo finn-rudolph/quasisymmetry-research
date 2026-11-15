@@ -1,0 +1,4 @@
+MHS linearization equals degree-5 epsilon interpolation at prime 33554393
+F1 linearization equals exact centered polynomial difference
+field scaling, u scaling, and all six Euclidean motions pass
+quadratic F1/MHS coefficients equal degree-5 epsilon interpolation
