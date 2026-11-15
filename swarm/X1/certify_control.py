@@ -18,7 +18,12 @@ N,K=data['N'],data['K'];assert data['planar'] and N==4
 getcontext().prec=digits;mp.mp.dps=digits
 t=time.monotonic();tw=DecimalTower(N,K,True,digits=digits)
 x=np.array([Decimal(v) for v in data['xf']],dtype=object)
-r,J=operator_jacobian(tw,x,orders=differential_orders(tw))
+if os.environ.get('X1_ARB_POINT','0')=='1':
+    from arb_tower import ArbTower
+    pt=ArbTower(N,K,True,digits=digits)
+    r,J=operator_jacobian(pt,x,orders=differential_orders(pt))
+    J=np.array([[Decimal(v.mid().str(digits+5,radius=False,more=True)) if hasattr(v,'mid') else Decimal(str(v)) for v in row] for row in J],dtype=object)
+else:r,J=operator_jacobian(tw,x,orders=differential_orders(tw))
 fixed={tw.sl['sig'].start+1,tw.sl['kap'].start,tw.sl['j1'].start,tw.sl['P1'].start}
 allowed=np.array([j for j,i in enumerate(tw.ifree) if i not in fixed])
 cs=np.array([max(Decimal(1),abs(x[i])) for i in tw.ifree[allowed]],dtype=object)

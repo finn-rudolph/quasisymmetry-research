@@ -96,7 +96,40 @@ bounds are rho=1e-40, ||C||<4085, eta<1.6e-132, E<6.3e-26,
 q<2.6e-22, beta<1.1e-83. Thus beta+q*rho<2.7e-62<rho.
 There are24 planar equations and24 selected variables. The fixed normalization
 values are sig0=sig1=kap0=j1=P1=1. This is a validated computer-assisted
-finite-jet existence CLAIM under the swarm's convention. K75 is not yet certified.
+finite-jet existence CLAIM under the swarm's convention.
+
+## Completed K75 certificate
+
+`runs/certificate_control_K75.json` passed with Arb at320 digits, after the
+point Jacobian was computed with the separate Decimal backend. There are268
+planar equations and268 selected variables. Safe coarse bounds are
+
+    rho  = 1e-150,
+    ||C|| < 1.57e10,
+    eta  < 2.3e-304,
+    ||f(0)|| < 8.4e-297,
+    E    < 1.15e-125,
+    q    < 1.8e-115,
+    beta < 1.4e-286,
+    beta+q*rho < 1.9e-265 < rho.
+
+The strict inequalities prove a real zero of all268 planar equations, and
+therefore all677 general equations by the reflection embedding. The retained
+degrees of Phi2,3,4,5 in the general tower are73,70,68,65. The same fixed
+normalizations sig0=sig1=kap0=j1=P1=1 keep the axis and pressure nondegenerate.
+The finite-jet nonsymmetry lemma in `control_nondegeneracy.md` applies.
+
+The selected minor is invertible at the exact zero, so the finite-dimensional
+implicit function theorem gives a local42-dimensional family when these four
+free normalization coordinates are held fixed (46 if they are allowed to vary,
+with sig0 still fixed). This dimension is for the finite planar system only;
+it is not a count of an analytic or all-radial-orders family.
+
+Reproduce with `X1_ARB=1 SW_TIMEOUT=3600 swarm/sw run X1
+swarm/X1/certify_control.py swarm/X1/runs/decimal_N4_K75_pl1_extended.json 320
+1e-150`, redirecting stdout into the runs directory. `X1_ARB_POINT=1` also
+uses Arb to choose the point preconditioner and is faster; that choice is
+subsequently verified by the same enclosure inequalities.
 
 ## Scope
 
