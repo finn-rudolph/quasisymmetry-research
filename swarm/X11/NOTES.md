@@ -591,3 +591,41 @@ stage10 limit remains1e-10 and all physical guards remain unchanged. This
 is a solver-efficiency choice, not a looser acceptance test. Added signed
 beta beta_p/u^2 diagnostic for future logs; guards still check accepted points,
 not every intermediate point of a continuous interpolation.
+
+01:31 ET: C_equil2 remains in a curved valley (four steps to2.5853e-5,
+physical guards inactive); the looser corrector target did not obviously
+speed the trust trials. Request a safe checkpoint stop and try the existing
+--polish-strong4 variant, already tested on the near-seed path. This keeps
+the exact-Hessian step and all acceptance/physical guards, adding at most
+two small stiff-Jacobian corrections. This is an algorithm switch, not a
+mathematical boundary or minimum claim. Current job77478 must end first.
+
+01:32 ET: C_equil2 safely ended8 accepted steps at f2.488305963e-5,
+c3.10e-11,E=.193297,signedE=-.193297,G=.546353,K4=.0159122,
+es=.608922. Hessian is now numerically positive (min1.19e-12,max6.59e-6),
+BUT relativegradient1.30, so not stationary. Start unit_C_polish with the
+existing four-stiff-mode correction, same physical/acceptance guards,
+600s budget. Added unconstrained Newton-step norm to positive-Hessian logs
+to distinguish a weak, distant Newton step from a stationary endpoint.
+
+01:35 ET: first C polishing step accepted, f2.46551655e-5, but its initial
+unconstrained Newton norm is17.4256 vs trust cap.3. Thus positive Hessian
+does not indicate a nearby stationary point. Request checkpoint stop, then
+test larger trust cap1 (initial .3) with the same accepted constraints/guards
+and stiff-mode correction. Set corrector target5e-11, below unchanged accepted
+limit1e-10, since post-fiber float errors are3-5e-11. These choices address
+artificial step/iteration limits rather than declaring a minimum.
+
+01:37 ET correction to the preceding plan: trial audit shows radius.2 was
+already rejected for ACTUAL objective increase (ratio-6.69), with feasibility
+and within-tr checks passing. Thus the cap is not the immediate blocker.
+Keep cap.3. Test up to6 stiff-mode corrections instead of2, same per-correction
+cap.05tr and final actual-displacement<=tr test. The default remains2.
+This targets curvature of the objective valley; do not claim cap-limited
+convergence or a minimum from the large Newton norm.
+
+01:37 ET: C_polish ended3 steps, f2.421228774e-5,c3.15e-11,
+E=.199105,K4=.0159545,es=.603379. Positive numericalHmin1.0e-12,
+but relativegradient.2266 and Newton norm15.869, hence not stationary.
+Started C_polish2, six stiff corrections, initialtr.2/cap.3, correctiontarget
+5e-11, same acceptance1e-10 and physical guards, 600s budget/1200s hardlimit.

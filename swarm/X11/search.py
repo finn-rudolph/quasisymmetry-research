@@ -99,6 +99,7 @@ def run(Bk,EH,y,tag,args):
             trace.write(json.dumps(rec)+'\n');break
         g,H,hi=EH(y,D);w=np.linalg.eigvalsh(H)
         rec.update(hessian_eigenvalues=w.tolist(),gradient=float(np.linalg.norm(g)),hessian_seconds=hi['seconds'],
+                   unconstrained_newton_norm=float(np.linalg.norm(np.linalg.solve(H,g))) if w[0]>0 else None,
                    gradient_over_value=float(np.linalg.norm(g)/max(.5*D['obj']**2,1e-300)),
                    reduced_jacobian_singular_values=np.linalg.svd(D['Abt'],compute_uv=False).tolist(),
                    multiplier_error=float(hi['multiplier_error']),hessian_asymmetry=float(hi['asymmetry']))
@@ -116,7 +117,7 @@ def run(Bk,EH,y,tag,args):
                 yt,nct,Dt=feasible_optimal(Bk,yt,tol=tol,its=6)
                 npolish=0
                 if polish and nct<accept_tol:
-                    for _ in range(2):
+                    for _ in range(getattr(args,'polish_rounds',2)):
                         uu,ss,vv=np.linalg.svd(Dt['Abt'],full_matrices=False)
                         kk=min(polish,len(ss))
                         zz=-vv[:kk].T@((uu[:,:kk].T@Dt['bt'])/ss[:kk])
@@ -156,6 +157,7 @@ def run(Bk,EH,y,tag,args):
     final=all_metrics(Bk,y,D);final.update(reason=reason,constraint=float(nc),iterations=it,seconds=time.time()-start)
     # Evaluate final Hessian even when the iteration budget ends.
     g,H,hi=EH(y,D);final.update(gradient=float(np.linalg.norm(g)),
+        unconstrained_newton_norm=float(np.linalg.norm(np.linalg.solve(H,g))) if np.linalg.eigvalsh(H)[0]>0 else None,
         gradient_over_value=float(np.linalg.norm(g)/max(.5*D['obj']**2,1e-300)),
         hessian_eigenvalues=np.linalg.eigvalsh(H).tolist(),guards=guards(final))
     save(tag,y,final,it);trace.close()
