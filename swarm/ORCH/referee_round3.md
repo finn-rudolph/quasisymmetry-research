@@ -549,3 +549,25 @@ mode (1,-2) has ratio 8.5-9.4 for x <= 1.33 (rho^3), while (0,1), (2,-4) and (1,
 - QH: partial (two warm starts, not stalled); third-order m = 1, 3 content much larger than QA's: tentative.
 - Consistent with Garren-Boozer and with M10's vacuum count (balanced at third order, overdetermined at fourth);
   the third-order term says even third order is not met exactly in this basin. One basin only.
+
+## X4 (Codex; force balance on M14's family and its deformations), ended 14 Nov
+
+Rerun here: `check_explicit.py` (all identities of the explicit family zero; S_u = A/(2 r^2) != 0; B(|B|^2) != 0
+where L != 0) and `check_chart.py` (chart equations identically zero; forward chart determinant -975/256,
+u(|grad p|^2) = 325/128 at the base). Independently verified by me with sympy before (section X5).
+
+- **Lemma E (the explicit analytic family, MHS + strong QS, C = A^2 alpha k != 0, u not Killing, B
+  translation-invariant): ACCEPTED.**
+- **Lemma R (classification inside M14's twisted, non-Killing, translation-invariant chart, with u(p) = 0): ACCEPTED,
+  checked in outline** (the reduction to G = k b, the polynomial-in-v argument forcing N = 0, Delta = K constant,
+  T = -a, b' = 0, and Phi' = 0 from the force identity; not every algebraic step redone). Scope: classifies the MHS
+  members of M14's Riccati family; it is not a classification of all class-(b) fields with a magnetic symmetry
+  (that is X7's task).
+- **Deformations (Sec. 3): CLAIM, exact finite-field evidence.** At the rational base the projected tangent space is
+  stable (11 for (u, n, beta), 10 for B) through level 14; exactly one direction breaks every Killing symmetry of B at
+  first order (drifts lambda = A'(z), omega = ell'(z)); the quadratic obstruction is rank 2 and indefinite (three-
+  prime reconstruction 963926 lambda^2 - 4874415 lambda omega - 1598350 omega^2, agreeing in signature with X5's real
+  chart computation); both null mixtures have second-order lifts and both FAIL at cubic order, exhaustively over all
+  second-order lift changes and high first-order directions, at two primes (four audits). Reading: no
+  magnetically non-symmetric formal deformation of X4's family survives third order (modulo the finite-field to
+  characteristic-zero transfer, which is not done, and modulo branches not through this fixed base).
