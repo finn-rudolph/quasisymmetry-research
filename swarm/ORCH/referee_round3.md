@@ -783,3 +783,22 @@ in python-flint fmpq_mpoly (995 terms), independent of Singular.
   msolve timed out or crashed (SIGSEGV after 506 s at a 144355 x 858516 matrix, degree 12) under the 6 GB cap.
   Not evidence either way. The model files are saved (`runs/full2_p32003_L10.json`, `runs/full2_rank_p32003.json`)
   for a machine with more memory.
+
+## X14 (Codex; closed lines (W), planar S5 near Taylor degree 30, continues X1), ended 15 Nov
+
+Rerun here: `check_axis_shift.py` (exact, primes 65537 and 786433, K = 14, 16, 25, 30: PASS every row; its output file
+was rewritten with identical content) and the K17 certificate on a copy writing to the orchestrator's scratch space
+(220-digit Arb, radius 1e-55, 46 rows, point Jacobian rank 46: passed).
+
+- **Validated planar S5 zeros at K = 16 and 17: ACCEPTED as computer-assisted (CLAIM level)**, rank-two on the boxes,
+  units bounded away from zero, embedded in the general equations by X1's reflection lemma.
+- **Lemma (prolongation singularity): ACCEPTED in outline.** A K+1 zero projects to a K zero with rank DF_K <= 4K - 7,
+  because the normalised axis shift gives a seventh kernel direction that changes j1 while the six earlier symmetry
+  directions fix it (exact coefficient identity reproduced). At K25 the rank is <= 93 < 94 rows: every K26 (hence K30)
+  zero lies over the SINGULAR K25 locus; regular K25 zeros do not extend.
+- Lemma (rank DF_K <= 4K - 6 at every zero, versus 6K - 56 rows: X1's full-row contraction template cannot certify
+  K >= 26): ACCEPTED in outline; a limit of that certificate, not nonexistence.
+- Radial gauge j3 = 0 and similarity normalisation sigma1 = +-1: ACCEPTED in outline. The circular-profile obstruction
+  (sigma = 1/(1 + s), kappa constant, j1 != 0 on an interval) is a restricted family: accepted in outline.
+- Status: planar S5 near K30 undecided; the remaining problem is the singular K25 locus (an exact reduced chart of 99
+  rational expressions in 89 variables at K30 is written down, not solved).
