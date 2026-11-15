@@ -1,0 +1,52 @@
+RUN ['msolve', '-f', '/proc/self/fd/3', '-o', 'swarm/X13/runs/full2_p32003_L10_msolve_p32003_slice0_sat.answer.txt', '-t', '8', '-v', '2', '-g', '1'] timeout 120
+DONE 124 seconds 120.16114926338196
+Initial seed for pseudo-random number generator is 1794739943
+
+--------------- INPUT DATA ---------------
+#variables                      18
+#equations                      60
+#invalid equations               0
+field characteristic         32003
+homogeneous input?               0
+signature-based computation      0
+monomial order                 DRL
+basis hash table resetting     OFF
+linear algebra option            2
+initial hash table size     131072 (2^17)
+max pair selection             ALL
+reduce gb                        1
+#threads                         8
+info level                       2
+generate pbm files               0
+------------------------------------------
+
+Legend for f4 information
+--------------------------------------------------------
+deg       current degree of pairs selected in this round
+sel       number of pairs selected in this round
+pairs     total number of pairs in pair list
+mat       matrix dimensions (# rows x # columns)
+density   density of the matrix
+new data  # new elements for basis in this round
+          # zero reductions during linear algebra
+time(rd)  time of the current f4 round in seconds given
+          for real and cpu time
+--------------------------------------------------------
+
+deg     sel   pairs        mat          density            new data         time(rd) in sec (real|cpu)
+------------------------------------------------------------------------------------------------------
+  6       1      59       7 x 1836       47.09%        0 new       1 zero         0.00 | 0.00         
+  7      14      58      76 x 10523      10.16%        7 new       7 zero         0.01 | 0.01         
+  7       8      53      74 x 10776      11.23%        8 new       0 zero         0.01 | 0.01         
+  8      31      64     409 x 25471       7.68%       20 new      11 zero         0.04 | 0.06         
+  8      19      71     361 x 25295       9.15%       18 new       1 zero         0.04 | 0.05         
+  9     101     118    1650 x 56045       6.10%       74 new      27 zero         0.32 | 0.48         
+  8       3     293     302 x 20541      12.99%        3 new       0 zero         0.04 | 0.04         
+  9      54     282    1352 x 55602       8.03%       48 new       6 zero         0.33 | 0.41         
+ 10     456     470   11052 x 127213      2.67%      297 new     159 zero         3.10 | 8.73         
+  9       7    1529    1058 x 51961       9.42%        7 new       0 zero         0.31 | 0.32         
+ 10     107    1497   31221 x 177880      0.81%       73 new      34 zero         2.71 | 4.18         
+ 10       7    1816   29951 x 103269      0.27%        5 new       2 zero         0.53 | 0.55         
+ 11    1797    1843   86566 x 439901      0.73%      882 new     915 zero        55.26 | 293.07       
+ 10      22    4404    2952 x 156253      6.81%       22 new       0 zero         2.25 | 2.43         
+ 11    2111    4378  140715 x 723585      0.57%

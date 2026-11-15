@@ -1,0 +1,70 @@
+{
+  "prime": 32003,
+  "source": "swarm/X13/runs/full2_p32003_L10.json",
+  "stage": 10,
+  "pars": [
+    "1",
+    "0",
+    "0",
+    "0",
+    "1",
+    "0",
+    "0"
+  ],
+  "fixed3": {},
+  "variables": [
+    "k3v0",
+    "k3v1",
+    "k3v2",
+    "k3v3",
+    "k3v4",
+    "k3v5",
+    "k4v0",
+    "k4v1",
+    "k4v2",
+    "k4v3",
+    "k4v5",
+    "k5v0",
+    "rankW",
+    "iv_rankW"
+  ],
+  "ranktwo": "rankW",
+  "chart_substitution": {
+    "k3v6": "6*k3v0 + 16002*rankW"
+  },
+  "equations": [],
+  "equation_files": [
+    "swarm/X13/runs/full2_rank_p32003.eq_0.json",
+    "swarm/X13/runs/full2_rank_p32003.eq_1.json",
+    "swarm/X13/runs/full2_rank_p32003.eq_2.json",
+    "swarm/X13/runs/full2_rank_p32003.eq_3.json",
+    "swarm/X13/runs/full2_rank_p32003.eq_4.json",
+    "swarm/X13/runs/full2_rank_p32003.eq_5.json",
+    "swarm/X13/runs/full2_rank_p32003.eq_6.json",
+    "swarm/X13/runs/full2_rank_p32003.eq_7.json",
+    "swarm/X13/runs/full2_rank_p32003.eq_8.json",
+    "swarm/X13/runs/full2_rank_p32003.eq_9.json",
+    "swarm/X13/runs/full2_rank_p32003.eq_10.json",
+    "swarm/X13/runs/full2_rank_p32003.eq_11.json",
+    "swarm/X13/runs/full2_rank_p32003.eq_12.json",
+    "swarm/X13/runs/full2_rank_p32003.eq_13.json",
+    "swarm/X13/runs/full2_rank_p32003.eq_14.json",
+    "swarm/X13/runs/full2_rank_p32003.eq_15.json",
+    "swarm/X13/runs/full2_rank_p32003.eq_16.json",
+    "swarm/X13/runs/full2_rank_p32003.eq_17.json",
+    "swarm/X13/runs/full2_rank_p32003.eq_18.json",
+    "swarm/X13/runs/full2_rank_p32003.eq_19.json",
+    "swarm/X13/runs/full2_rank_p32003.eq_20.json",
+    "swarm/X13/runs/full2_rank_p32003.eq_21.json",
+    "swarm/X13/runs/full2_rank_p32003.eq_22.json"
+  ],
+  "long_equations": [],
+  "stats": {
+    "substitutions": 4,
+    "equations": 51,
+    "active": 14,
+    "max_degree": 13,
+    "terms": 665199,
+    "seconds": 44.949482440948486
+  }
+}

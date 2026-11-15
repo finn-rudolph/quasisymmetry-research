@@ -2,7 +2,7 @@
 import argparse,json,time
 from pathlib import Path
 from flint import fmpq_mpoly_ctx,fmpq_mpoly,nmod_mpoly_ctx,nmod_mpoly
-from model import constant_eliminate,span_reduce
+from model import constant_eliminate,span_reduce,laurent_reduce
 ap=argparse.ArgumentParser();ap.add_argument('model');ap.add_argument('--tag',default='localized');args=ap.parse_args()
 ts=time.time();d=json.loads(Path(args.model).read_text());p=d.get('prime',0)
 lines=d.get('equations',[])
@@ -24,6 +24,18 @@ while True:
     eqs,X,ns=constant_eliminate(eqs,X,C,[wi,ii],(),pairs);subs+=ns
     eqs=span_reduce(eqs,C,p)
     if not ns:break
+# Clear Laurent denominators by units, then remove scalar duplicate rows.
+# This retains the W!=0 variety and leaves iv_rankW only in its inverse row.
+clean=[];seen=set()
+for e in eqs:
+    if not e:continue
+    deg=max(m[ii] for m in e.monoms())
+    e=laurent_reduce(e*wg**deg,pairs,C)
+    power=min(m[wi] for m in e.monoms())
+    if power:e=e/wg**power
+    e=e/e.leading_coefficient();key=str(e)
+    if key not in seen:seen.add(key);clean.append(e)
+eqs=clean
 active=sorted(set(k for e in eqs for k,v in enumerate(e.degrees()) if v>0)|{wi,ii})
 eqs.append(wg*C.gen(ii)-1)
 out=dict(prime=p,source=args.model,stage=d['stage'],pars=d['pars'],fixed3=d.get('fixed3',{}),
@@ -44,5 +56,5 @@ if out['equation_files'] or out['long_equations']:
     if chunk:
         fn=stem+f'.eq_{len(out["equation_files"])}.json';Path(fn).write_text(json.dumps(chunk));out['equation_files'].append(fn)
 else:out['equations']=chunk
-out['stats']=dict(substitutions=subs,equations=len(eqs),active=len(active),max_degree=max(e.total_degree() for e in eqs),terms=sum(len(e) for e in eqs),seconds=time.time()-ts)
+out['stats']=dict(substitutions=subs,equations=len(eqs),active=len(active),max_degree=int(max(e.total_degree() for e in eqs)),terms=sum(len(e) for e in eqs),seconds=time.time()-ts)
 Path(stem+'.json').write_text(json.dumps(out,indent=2));print(out['stats'],flush=True)

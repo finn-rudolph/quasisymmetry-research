@@ -1,0 +1,17 @@
+{
+  "command": [
+    "msolve",
+    "-f",
+    "/proc/self/fd/3",
+    "-o",
+    "swarm/X13/runs/full2_p32003_L10_msolve_p32003_slice0_sat.answer.txt",
+    "-t",
+    "8",
+    "-v",
+    "2",
+    "-g",
+    "1"
+  ],
+  "returncode": 124,
+  "seconds": 120.1623888015747
+}

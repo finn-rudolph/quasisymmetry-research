@@ -1,0 +1,3 @@
+chart k3v6 6*k3v0 + 16002*rankW terms 516685
+{'substitutions': 4, 'equations': 51, 'active': 14, 'max_degree': 13, 'terms': 665199, 'seconds': 44.949482440948486}
+[sw] 10 min since your last sync: update swarm/X13/NOTES.md, then run  swarm/sw sync X13 <TAG> "..."

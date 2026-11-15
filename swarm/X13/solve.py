@@ -4,9 +4,12 @@ from pathlib import Path
 
 ap=argparse.ArgumentParser();ap.add_argument('model');ap.add_argument('--prime',type=int,default=32003)
 ap.add_argument('--seconds',type=int,default=90);ap.add_argument('--tool',choices=['msolve','Singular'],default='msolve')
-ap.add_argument('--slice',type=int,default=0);ap.add_argument('--saturate',action='store_true');args=ap.parse_args()
+ap.add_argument('--slice',type=int,default=0);ap.add_argument('--saturate',action='store_true')
+ap.add_argument('--engine',choices=['std','slimgb'],default='std');ap.add_argument('--pairs',type=int,default=0);args=ap.parse_args()
 d=json.loads(Path(args.model).read_text());stem=Path(args.model).with_suffix('')
 tag=f'{stem}_{args.tool}_p{args.prime}_slice{args.slice}'+('_sat' if args.saturate else '')
+if args.engine!='std':tag+='_'+args.engine
+if args.pairs:tag+='_pairs'+str(args.pairs)
 names=d['variables'][::-1];eqs=d.get('equations',[]).copy()
 for fname in d.get('equation_files',[]):eqs+=json.loads(Path(fname).read_text())
 for parts in d.get('long_equations',[]):eqs.append(''.join(json.loads(Path(f).read_text()) for f in parts))
@@ -18,8 +21,9 @@ for i in range(args.slice):eqs.append(f'{names[-1-i]}-({i+2})')
 if args.tool=='msolve':
     src=tag+'.ms';source_text=','.join(names)+'\n'+str(args.prime)+'\n'+',\n'.join(eqs)+'\n'
     cmd=['msolve','-f',src,'-o',tag+'.answer.txt','-t','8','-v','2','-g','1']
+    if args.pairs:cmd+=['-m',str(args.pairs)]
 else:
-    src=tag+'.sing';source_text='ring r='+str(args.prime)+',('+','.join(names)+'),dp;\nideal I='+',\n'.join(eqs)+';\noption(redSB);\nideal G=std(I);\nprint("DIM");dim(G);\nprint("BASIS");G;\nquit;\n'
+    src=tag+'.sing';source_text='ring r='+str(args.prime)+',('+','.join(names)+'),dp;\nideal I='+',\n'.join(eqs)+';\noption(redSB);\nideal G='+args.engine+'(I);\nprint("DIM");dim(G);\nprint("BASIS");G;\nquit;\n'
     cmd=['Singular','-q',src]
 fds=()
 if len(source_text)<1700000:Path(src).write_text(source_text)

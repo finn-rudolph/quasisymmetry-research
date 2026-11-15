@@ -1,0 +1,82 @@
+RUN ['msolve', '-f', 'swarm/X13/runs/line3_L10_msolve_p32003_slice0.ms', '-o', 'swarm/X13/runs/line3_L10_msolve_p32003_slice0.answer.txt', '-t', '8', '-v', '2', '-g', '1'] timeout 10
+DONE 0 seconds 0.11470746994018555
+Initial seed for pseudo-random number generator is 1794740174
+
+--------------- INPUT DATA ---------------
+#variables                      11
+#equations                      63
+#invalid equations               0
+field characteristic         32003
+homogeneous input?               0
+signature-based computation      0
+monomial order                 DRL
+basis hash table resetting     OFF
+linear algebra option            2
+initial hash table size     131072 (2^17)
+max pair selection             ALL
+reduce gb                        1
+#threads                         8
+info level                       2
+generate pbm files               0
+------------------------------------------
+
+Legend for f4 information
+--------------------------------------------------------
+deg       current degree of pairs selected in this round
+sel       number of pairs selected in this round
+pairs     total number of pairs in pair list
+mat       matrix dimensions (# rows x # columns)
+density   density of the matrix
+new data  # new elements for basis in this round
+          # zero reductions during linear algebra
+time(rd)  time of the current f4 round in seconds given
+          for real and cpu time
+--------------------------------------------------------
+
+deg     sel   pairs        mat          density            new data         time(rd) in sec (real|cpu)
+------------------------------------------------------------------------------------------------------
+  4       5      63       7 x 40         77.86%        4 new       1 zero         0.00 | 0.00         
+  5      16      65      54 x 189        14.24%       15 new       1 zero         0.00 | 0.00         
+  4       2     100      13 x 82         43.62%        2 new       0 zero         0.00 | 0.00         
+  5      29     105     140 x 426         9.14%       27 new       2 zero         0.00 | 0.00         
+  5      67     176     282 x 700         9.32%       56 new      11 zero         0.00 | 0.00         
+  5      79     349     378 x 895        10.06%       74 new       6 zero         0.00 | 0.01         
+  5      21     665     373 x 834        12.10%       20 new       1 zero         0.00 | 0.00         
+  5       7     757     274 x 514        21.48%        7 new       0 zero         0.00 | 0.00         
+  6     755     790    2033 x 2142        5.80%      407 new     348 zero         0.05 | 0.08         
+------------------------------------------------------------------------------------------------------
+reduce final basis        1 x 1         100.00%        1 new       0 zero         0.00 | 0.00         
+------------------------------------------------------------------------------------------------------
+
+---------------- TIMINGS ----------------
+overall(elapsed)        0.06 sec
+overall(cpu)            0.11 sec
+select                  0.01 sec   9.6%
+symbolic prep.          0.01 sec   8.1%
+update                  0.05 sec  72.2%
+convert                 0.00 sec   1.9%
+linear algebra          0.00 sec   7.3%
+reduce gb               0.00 sec   0.0%
+-----------------------------------------
+
+---------- COMPUTATIONAL DATA -----------
+size of basis                     1
+#terms in basis                   1
+#pairs reduced                  981
+#GM criterion                225609
+#redundant elements             674
+#rows reduced                  1965
+#zero reductions                370
+max. matrix data               2033 x 2142 (5.800%)
+max. symbolic hash table size  2^12
+max. basis hash table size     2^16
+-----------------------------------------
+
+Grobner basis has a single element
+No solution
+
+
+------------------------------------------------------------------------------------
+msolve overall time           0.07 sec (elapsed) /  0.11 sec (cpu)
+------------------------------------------------------------------------------------
+

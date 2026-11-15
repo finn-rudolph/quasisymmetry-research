@@ -1,0 +1,9 @@
+{
+  "command": [
+    "Singular",
+    "-q",
+    "swarm/X13/runs/line3_L10_Singular_p0_slice0_slimgb.sing"
+  ],
+  "returncode": 124,
+  "seconds": 60.017953395843506
+}

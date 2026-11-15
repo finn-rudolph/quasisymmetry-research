@@ -114,3 +114,26 @@ Active job: optimized retry of full fixed-second-jet mod-32003 assembly,
 Next, in order: solve this saved full model; localize its already-built
 equations with `localize_model.py` if needed (avoids rebuilding high jets);
 check the smaller one-parameter stage-9/10 systems as time/resources allow.
+
+## Round 4
+
+Full fixed-second-jet mod-32003 model saved successfully:
+`runs/full2_p32003_L10.json` and its referenced chunks. Stage 10 has 59
+equations, 17 active variables, degree <=12, 792222 terms. No third-jet
+restriction. Direct W-saturated msolve timed out at 120 seconds at a
+140715 x 723585 degree-11 matrix: UNDECIDED, not an exclusion.
+
+`localize_model.py` changes k3v6 to 6*k3v0+W/2, inverts W, eliminates four
+more variables, and clears Laurent denominators by units. The saved system
+`runs/full2_rank_p32003.json` has 51 equations, 14 variables (including
+the inverse), degree <=13, 665199 terms. Equivalent on W!=0. Initial
+metadata serialization failed on a flint integer; fixed, rerun completed.
+The full model was preserved throughout.
+
+The one-parameter slice also gives a unit ideal WITHOUT W saturation over
+F_32003 at stage 10; its Q slimgb attempt timed out at 60 seconds. No Q
+exclusion of that whole family is claimed.
+
+Next active run: msolve on the 14-variable localized model, at most 256
+pairs per F4 matrix, 180 seconds. Then small stage-9 family scope checks,
+final validation and consolidation if no decision emerges.
