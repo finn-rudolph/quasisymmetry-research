@@ -1,0 +1,23 @@
+F degreeP3; leading9w³ exactly; guardx*w*(w−1)
+minor 0 (0, 1, 2) Pdegree 4 pseudo exponent 2 clean unit powers [0, 3, 2] constant 3
+minor 1 (0, 1, 3) Pdegree 5 pseudo exponent 3 clean unit powers [0, 5, 3] constant -3
+minor 2 (0, 1, 4) Pdegree 5 pseudo exponent 3 clean unit powers [0, 4, 3] constant 3
+minor 3 (0, 1, 5) Pdegree 6 pseudo exponent 4 clean unit powers [0, 8, 4] constant -81
+minor 4 (0, 2, 3) Pdegree 5 pseudo exponent 3 clean unit powers [0, 5, 3] constant 3
+minor 5 (0, 2, 4) Pdegree 5 pseudo exponent 3 clean unit powers [0, 5, 3] constant -3
+minor 6 (0, 2, 5) Pdegree 6 pseudo exponent 4 clean unit powers [0, 8, 4] constant -81
+minor 7 (0, 3, 4) Pdegree 6 pseudo exponent 4 clean unit powers [0, 8, 4] constant -9
+minor 8 (0, 3, 5) Pdegree 6 pseudo exponent 4 clean unit powers [0, 7, 4] constant 9
+minor 9 (0, 4, 5) Pdegree 7 pseudo exponent 5 clean unit powers [0, 10, 5] constant -81
+minor 10 (1, 2, 3) Pdegree 6 pseudo exponent 4 clean unit powers [0, 6, 4] constant 3
+minor 11 (1, 2, 4) Pdegree 6 pseudo exponent 4 clean unit powers [0, 6, 4] constant 3
+minor 12 (1, 2, 5) Pdegree 7 pseudo exponent 5 clean unit powers [0, 10, 5] constant 81
+minor 13 (1, 3, 4) Pdegree 7 pseudo exponent 5 clean unit powers [0, 8, 5] constant -3
+minor 14 (1, 3, 5) Pdegree 7 pseudo exponent 5 clean unit powers [0, 9, 5] constant 9
+minor 15 (1, 4, 5) Pdegree 8 pseudo exponent 6 clean unit powers [0, 11, 6] constant -81
+minor 16 (2, 3, 4) Pdegree 7 pseudo exponent 5 clean unit powers [0, 8, 5] constant 3
+minor 17 (2, 3, 5) Pdegree 7 pseudo exponent 5 clean unit powers [0, 9, 5] constant -9
+minor 18 (2, 4, 5) Pdegree 8 pseudo exponent 6 clean unit powers [0, 12, 6] constant 81
+minor 19 (3, 4, 5) Pdegree 8 pseudo exponent 6 clean unit powers [0, 11, 6] constant 9
+Exact JSON/Singular agreement; all20pseudo-remainders independently verified; no extra divisors
+PASS seconds 1.5802412033081055

@@ -238,3 +238,45 @@ cubic. Its independently checked discriminant is
 The same symmetry, first-axis-mode and finite-formal limits apply as
 in the fixed P=1/8 result. This audit does not extend the exceptional
 exclusion to every nonzero nu on P=2,z=nu.
+
+## 5. Subsequent all-nu audit on P=2,z=nu
+
+The later symbolic calculation closes the limitation at the end of
+Section4. `circular_exceptional_symbolic.py` and
+`circular_exceptional_symbolic2.py` retain nu symbolically while fixing
+P=2 and z=nu. `audit_exceptional_symbolic.py` independently checks that
+extension; output is `runs/audit_exceptional_symbolic.txt`.
+
+The order-three determinant is24nu^2, and the chosen order-four
+determinant is -18432nu^2/125. The remaining cubic in c has leading
+coefficient15552nu^6. Every branch formula and the two quadratic minor
+remainders have denominators consisting only of nonzero numerical
+constants and powers of nu. Thus for nu!=0 no exceptional divisor was
+lost, the cubic remains degree3, and the rational formulas describe
+every possible finite first-order branch on this stratum.
+
+The audit independently verifies all seventeen stored first-order
+residuals over Q(nu)[c]/(F). It rebuilds all twelve entries needed for
+the two quadratic augmented minors from the unsolved recurrence and
+checks their remainders modulo the cubic. It then independently
+assembles the five-by-five Sylvester matrix for each pair consisting
+of the cubic and the corresponding minor numerator. Domain-polynomial
+determinants reproduce both reported resultants exactly:
+
+```
+constant * nu^20 * R48(nu),
+constant * nu^24 * R56(nu),
+```
+
+where the named residual factors have degrees48 and56. Their gcd is1
+over Q. Independently their reductions modulo101 retain those degrees
+and also have gcd1. Hence there is no nonzero complex nu at which both
+resultants vanish. If a first-order branch extended quadratically,
+both minor numerators would vanish at its c value, forcing both
+resultants to vanish. This contradiction proves the entire nonzero-nu
+exceptional stratum is obstructed on the stated particular beta branch
+(or when that branch is forced by the nonresonance hypothesis).
+
+This independent check uses full symbolic parameter polynomials, not
+sampling of nu. It leaves the general resonant beta alternatives and
+the nu=0 limit outside its scope.

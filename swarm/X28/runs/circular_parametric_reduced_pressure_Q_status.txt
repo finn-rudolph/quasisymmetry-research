@@ -1,0 +1,6 @@
+Exact-Q Singular slimgb attempt, ended 2026-11-15 19:48 UTC.
+Input: swarm/X28/runs/circular_parametric_reduced_pressure.sing
+Cores6-11; virtual-memory cap4194304 KiB; timeout180s.
+Exit status124 (timeout), with empty stdout/stderr.
+The independently audited pressure pseudo-remainder reduction preserves the localized ideal.
+No conclusion about generic complex or real zeros follows from this unfinished solve.

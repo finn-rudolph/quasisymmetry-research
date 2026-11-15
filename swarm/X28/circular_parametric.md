@@ -67,7 +67,7 @@ where F is the exact degree8 polynomial in z saved as `compatibility_numerator` 
 
 Proof of the branch equivalence. Order2 is solved directly. The nonzero determinants make the next two linear eliminations reversible. The remaining scalar equation is obtained by exact substitution and cancellation. All order3 equations are independently substituted to zero by the script. The first four order4 equations vanish by the explicit inverse matrix solution, and the fifth is exactly its saved rational numerator divided by a nonzero denominator. Hence the original base+first-harmonic equations are equivalent to these rational formulas plus F=0 on the indicated branch. No rank inference is numerical.
 
-The excluded divisor z=nu cannot be ignored: the original order2 equation there requires P=2. The independent exceptional calculation in `circular_exceptional.py` treats nu=1/4,P=2,z=nu without dividing by z-nu. The z=0 branch and other parameter values on excluded divisors require separate analysis; the generic calculation does not decide them.
+The excluded divisor z=nu cannot be ignored: the original order2 equation there requires P=2. The separate proofs in `circular_exceptional.md` and `audit_z0.md` now exclude both z=nu and z=0 for every real nu!=0 on the stated beta branch, without using the generic divisions. The generic calculation itself does not prove those exclusions.
 
 ## Four rational quadratic conditions
 
@@ -102,7 +102,7 @@ After clearing the nonzero rational denominators in each of the six rows and rem
 Atilde_r(x,P,w) k2+Btilde_r(x,P,w) T2+Ctilde_r(x,P,w)=0.
 ```
 
-The uniform parity in nu is checked exactly, not assumed. Likewise `F(nu,P,nu w)=nu^3 Ftilde(x,P,w)`. Every row scaling and resulting polynomial appears in `runs/circular_parametric_normalized.json`.
+The uniform parity in nu is checked exactly, not assumed. With the primitive normalization used in the export, `F(nu,P,nu w)=-2nu^3 Ftilde(x,P,w)`. Every row scaling and resulting polynomial appears in `runs/circular_parametric_normalized.json`.
 
 If the six equations are consistent then the six-by-three augmented matrix has rank at most2, so **all twenty** three-by-three minors vanish. Conversely, where its first two columns have rank2, vanishing of all those minors implies consistency. At rank less than2 the minor equations remain necessary but need not be sufficient; this causes no problem for an exclusion proof by a unit ideal.
 
@@ -115,3 +115,57 @@ sat*x*w*(w-1)-1=0.
 There is no saturation by H and no restriction x>0 in that algebraic file. Real physical transforms require x>0, but an algebraic exclusion over C would be stronger. A nonempty complex ideal does not itself supply a real axis or an equilibrium.
 
 The exact exports and their generation complete the parametric reduction. Any subsequent Groebner/real-zero result must be reported separately with its own certificate; this file does not assert that the exported ideal is the unit ideal.
+
+## Equivalent smaller exact ideals
+
+`circular_parametric_reduce_pressure.py` replaces each of the twenty minors by its polynomial pseudo-remainder in P modulo Ftilde. The latter is cubic in P with leading coefficient exactly `9w^3`. Pseudo-division gives an identity
+
+```
+(9w^3)^k minor = quotient*Ftilde + remainder
+```
+
+for an integer k>=0. Therefore adjoining Ftilde makes the original and reduced generators equivalent after localization by the already assumed w!=0. No extra leading-coefficient condition is introduced. All reduced minors have P-degree at most2. The exact input is `runs/circular_parametric_reduced_pressure.sing` and its full polynomial data are in the matching JSON.
+
+There is also a global pivot in the six-row linear system, avoiding every two-row minor divisor. The first normalized row has
+
+```
+A0=-8Pw+64w-48,       B0=8P-16,
+A0+w B0=48(w-1).
+```
+
+Put `h=T2-w*k2` and `L=48(w-1)`. Since w!=1, the first row fixes
+
+```
+k2=-(B0*h+C0)/L.
+```
+
+For each remaining row define
+
+```
+Ai'=Ai+w Bi,
+Ui=L Bi-Ai' B0,
+Vi=L Ci-Ai' C0.
+```
+
+The complete quadratic compatibility is now exactly equivalent to the **five** equations
+
+```
+Ui*h+Vi=0,      i=1,...,5,
+```
+
+together with Ftilde=0 and x*w*(w-1)!=0. Every implication is reversible by the displayed k2 reconstruction and T2=h+w*k2. Unlike the all-minors necessary condition, this one-auxiliary-variable formulation also handles correctly the locus where the coefficient matrix has rank1. It involves no additional saturation polynomial.
+
+The five exact equations are in `runs/circular_parametric_linear_system.json`, together with their P-degree-at-most2 pseudo-remainders. The corresponding exact rational Singular and msolve inputs are respectively
+
+- `runs/circular_parametric_linear.sing` and `.ms`,
+- `runs/circular_parametric_linear_reduced.sing` and `.ms`.
+
+Both Singular files use characteristic zero and the sole saturation equation `sat*x*w*(w-1)-1`. The msolve second line is likewise0, denoting characteristic zero. These are formulations for a subsequent exact solve; their export does not decide whether their ideals have zeros.
+
+Finally, only the ten augmented minors containing row0 are needed after localization by the same guard. Applying the column operation `column1 <- column1+w*column2` preserves all three-by-three minors and exposes the unit L in row0. For any other three rows the determinant identity
+
+```
+L det(i,j,k) = Ai' det(0,j,k)-Aj' det(0,i,k)+Ak' det(0,i,j)
+```
+
+expresses their minor in the localized ideal of the row0 minors. Thus `runs/circular_parametric_ten_minors.sing` is equivalent to the all-twenty-minors ideal under the same saturation. This determinant identity does not assert consistency at coefficient rank1; the five-equation h formulation above is the exact consistency formulation.

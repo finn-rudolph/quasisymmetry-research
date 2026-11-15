@@ -1,0 +1,8 @@
+row 1 raw ops 311 reduced ops 311 time 1.0738050937652588
+row 2 raw ops 439 reduced ops 439 time 1.1875619888305664
+row 3 raw ops 1133 reduced ops 1204 time 1.635861873626709
+row 4 raw ops 1235 reduced ops 1569 time 2.2960598468780518
+row 5 raw ops 2096 reduced ops 1569 time 3.1342618465423584
+saved linear bytes 16548
+saved linear_reduced bytes 16783
+saved ten-minor ideal bytes 92160 COMPLETE 9.144386529922485
