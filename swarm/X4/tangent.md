@@ -1,0 +1,75 @@
+# Full MHS tangent calculation: definitions and evidence limits
+
+The base is Lemma E at A=alpha=k=1, ell=-3/4, (x,y,z)=(1,0,0), with
+u=-curl B and n=B/|B|. The amplitude |B|(0)=5/4 is rational, so all Taylor
+coefficients of B,u,n,beta are rational. Computation uses exact finite fields.
+
+## Unknowns and equations
+
+M14's F1 is imposed first:
+
+    n.n=1, S_u n=0, div u=0, [u,n]=0.
+
+Its level M has u coefficients through degree M+1 and n through degree M;
+the first three equations are tested through degree M, [u,n] through degree M-1.
+This is exactly the imported M14 Rows/Cols convention, not a new truncation.
+Let K be its full linearized kernel at the base. Introduce a completely general
+scalar amplitude variation delta beta through degree M, independent of K. With
+B=beta n, impose the following additional equations:
+
+    div B=0, u(beta)=0,
+    curl F=0, u.F=0,             F=(curl B) cross B.             (1)
+
+The first two and last equations are tested through degree M-1; curl F through
+degree M-2. A curl-free F has a local potential p; B.F=0 automatically, while
+u.F=0 says u(p)=0. Conversely a strong-QS MHS pair with p constant on its QS
+surfaces satisfies (1). In conjunction with F1, u(beta)=0 also gives [u,B]=0
+and S_u B=0. No pressure profile or C,D profile is held fixed. Pressure's additive
+constant is not counted. A constant scaling of the unnormalized u remains a gauge.
+
+`mhs_tangent.py` forms the derivative of (1) restricted to K plus all amplitude
+coefficients. The right kernel of this second matrix is the tangent of the full
+truncated system. The cutoff is conservative: every formal exact solution gives
+a vector in it. Extension to larger M, not a large low-order kernel alone, is the
+relevant test. The reported projection uses u through degree L+1, n and beta
+through degree L; the physical B projection uses degree L.
+
+## Symmetry test
+
+The base B has exactly one infinitesimal Euclidean symmetry, partial_z: the images
+L_eta B of all six Killing fields have rank five on the tested jets. A variation
+delta B preserves a possibly changing Killing generator partial_z+epsilon eta
+to first order precisely if
+
+    partial_z delta B + L_eta B = 0.
+
+The obstruction dimension is rank([E,D])-rank(E), where E contains Killing images
+and D contains z-derivatives of tangent B jets. It detects symmetry breaking modulo
+all infinitesimal Euclidean motions of the generator, not just explicit z dependence.
+
+## Checks and current results
+
+`check_tangent.py` independently checks the MHS derivative against degree-five
+polynomial interpolation in an auxiliary epsilon; F1 is checked by exact centered
+differencing (its degree is two). All six Euclidean motions, field scaling, and
+u scaling satisfy the derivative. Base residuals are zero at every tested level.
+
+At p=67108859:
+
+| M | L | F1 projected dimension | full projected dimension | B dimension | breaking |
+|---|---|---|---|---|---|
+| 6 | 4 | 49 | 32 | 31 | 22 |
+| 10 | 5 | 26 | 11 | 10 | 1 |
+| 12 | 5 | 21 | 11 | 10 | 1 |
+
+These are CLAIMs with exact finite-field evidence, not real existence theorems.
+The M=12,L=5 row is reproduced with exactly the same dimensions at p=33554393.
+Full tangent data, including high-degree kernel directions invisible in this
+projection, are saved in compressed NPZ files in `runs/`. Individual files stay
+under the protocol's 2 MB limit. The second prime and second-order extension are
+in progress. A successful finite-field second-order lift will still not establish
+a convergent real family or nested tori.
+
+The base has a regular all-orders L5 chart representation (`chart_seed.md`), so
+there is no chart-singularity explanation for these jets. It is itself excluded
+by the magnetic symmetry and the absence of compact pressure surfaces.

@@ -210,7 +210,7 @@ def main():
              elapsed=time.monotonic()-t0)
     print(json.dumps(ans),flush=True)
     (OUT/f'tangent_M{M}_p{P}.json').write_text(json.dumps(ans,indent=2)+'\n')
-    np.savez_compressed(OUT/f'mhs_kernel_M{M}_p{P}.npz',Q=Q,T=T,Tb=Tb)
+    np.savez_compressed(OUT/f'mhs_kernel_M{M}_p{P}.npz',Q=Q,T=T,Tb=Tb,H=H)
 
 if __name__=='__main__':
     main()

@@ -62,3 +62,6 @@ This is a BASE POINT, not FOUND. Symbolic checker: check_explicit.py.
   This is a chart coincidence locus with non-Killing u but z-independent B; not a toroidal result.
 - Both M12 and the chart checker finished. Next long run: M12 at p33554393, same caps/output discipline.
 - Then second-order solve for the surviving mode, taking account of the high-degree kernel ambiguity.
+- Second-prime M12 finished (~191 s): EVERY dimension agrees (full low11, B10, breaking1,
+  F1 low21, full high kernel36). Next run: second_order.py 12 5 breaking at p33554393,
+  SW_TIMEOUT=3600, default 3 GB; log runs/second_M12_p33554393.txt.
