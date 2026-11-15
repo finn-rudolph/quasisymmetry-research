@@ -1,8 +1,10 @@
 # Independent audit of the all-eta generic exported system
 
-Status: verifier prepared, substantial verification run pending. No PASS
-or unit-ideal result is asserted by this file before a successful
-`runs/audit_generic_n4.json` is saved.
+Status: **PASS, exact arithmetic**, 22.846 seconds. The successful
+`runs/audit_generic_n4.json` records all 17 source normalizations, all
+11 first-order rows and all six quadratic rows verified. The log is
+`runs/audit_generic_n4.txt`. This verifies an exported algebraic
+equivalence; it does not assert that the system is the unit ideal.
 
 The object to audit is `runs/normalized_mode2_generic.json` and its
 expanded msolve input. It contains seven necessary equations in
@@ -45,7 +47,7 @@ the producer's vectors of prescribed guard-factor powers. Clearing the
 common denominator then proves identities by exact rational polynomial
 arithmetic. This is not a comparison at sampled parameter values.
 
-If all checks pass, the three invertible linear-block solves are
+All checks passed. The three invertible linear-block solves are
 reversible on the declared guard. Thus the original eleven first-order
 equations are equivalent there to the ten rational substitutions and
 the one first-order compatibility. The six further rational identities,
@@ -58,3 +60,42 @@ Real parameters require `x>0,y>0`, and the inherited stellarator,
 pure-first-mode and beta-branch hypotheses still apply. Even a real
 common zero would not by itself prove axis closure, completion of other
 Fourier sectors, convergence, or an exact spatial equilibrium.
+
+## One geometry variable on the added Z chart
+
+`audit_generic_h.py` separately audits `runs/generic_h.json.gz` and its
+expanded msolve input directly from the now-audited two-geometry system.
+It uses FLINT's literal ordinary-polynomial parser, without the producer
+or its prescribed-factor rational algebra. `runs/audit_generic_h.json`
+and `.txt` record a complete exact PASS in under one second.
+
+Writing each quadratic row as `a_i*K2+b_i*T+c_i`, the exact global pivot is
+
+    L = a_0+w*b_0 = 96*(2*y-1-w)*Z,
+    Z = x*(y-1)*(3*y-2*w)-y.
+
+On Z != 0, set `h=T-w*K2`. The first quadratic row uniquely gives
+
+    K2 = -(b_0*h+c_0)/L,  T = h+w*K2.
+
+Each of the other five rows is therefore equivalent to
+
+    (L*b_i-(a_i+w*b_i)*b_0)*h + L*c_i-(a_i+w*b_i)*c_0 = 0.
+
+The audit reconstructs these five expressions directly. Every removed
+factor is multiplied back and checked exactly; its exponent and the
+remaining nonzero scalar are recorded in the audit JSON. It also verifies
+the first-compatibility polynomial, the new saturation and the full
+expanded msolve strings. This proves equivalence on the original guard
+and Z != 0. The separate Z = 0 system is not audited by this file.
+
+The pressure compatibility has degree 3 in p, with leading coefficient
+
+    48*y^6*(y-1-3*w)*(y-1-w)^2.
+
+The factor `y-1-3*w` is not an existing guard. Thus this export correctly
+does **not** pseudo-reduce higher p-powers; the audit verifies that the
+recorded pressure pseudo-powers are all zero. No pressure-leading
+coefficient zero stratum is discarded. The checker also supports and
+verifies tracked pseudo-remainder identities if a future chart explicitly
+makes that leading coefficient a unit.

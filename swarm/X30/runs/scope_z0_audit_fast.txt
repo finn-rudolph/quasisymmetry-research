@@ -1,0 +1,6 @@
+row 1 PASS 0.749
+row 2 PASS 0.774
+row 3 PASS 1.707
+row 4 PASS 2.564
+row 5 PASS 5.829
+[sw] stopped after 20s (prefix the command with SW_TIMEOUT=<seconds> for a longer limit)

@@ -1,0 +1,2 @@
+RUN ['Singular', '-q', 'swarm/X30/runs/solve_torsion_Q_slim.sing'] timeout 30
+{'source': 'swarm/X30/runs/scope_torsion_reduced_system.ms', 'prime': 0, 'command': ['Singular', '-q', 'swarm/X30/runs/solve_torsion_Q_slim.sing'], 'rc': 124, 'seconds': 30.003664016723633, 'extra': []}

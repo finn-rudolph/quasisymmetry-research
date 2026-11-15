@@ -1,0 +1,8 @@
+FACTOR 0 [('degree (7,9), 59 terms', 1)]
+FACTOR 1 [('degree (8,11), 87 terms', 1)]
+FACTOR 2 [('degree (9,11), 89 terms', 1)]
+FACTOR 3 [('degree (9,11), 89 terms', 1)]
+FACTOR 4 [('degree (9,10), 83 terms', 1)]
+FACTOR 5 [('degree (9,11), 89 terms', 1)]
+FACTOR 6 [('degree (9,10), 83 terms', 1)]
+elapsed 1.7834446430206299

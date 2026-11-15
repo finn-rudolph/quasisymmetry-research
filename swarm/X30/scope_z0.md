@@ -62,11 +62,21 @@ generic first-order and quadratic system restricted to Z=0.
 
 `scope_z0_export.py` implements the coefficient sum using sparse FLINT
 polynomials. Its independent checker `scope_z0_audit.py` obtains the
-w-coefficients with SymPy and uses the distinct homogeneous Horner
+w-coefficients with a separate literal monomial parser using ordinary
+Python integer arithmetic and uses the distinct homogeneous Horner
 recurrence, then verifies every recorded factor-removal identity. It
 also verifies Z=0 and the three transformed guard identities exactly.
-The input/output files have prefix `runs/scope_z0_system`; completed
-run evidence is in the matching export/audit logs.
+The output has prefix `runs/scope_z0_system`, with six variables and
+eight equations; the expanded msolve input is109KB. The producer completed
+in0.05s. The final independent audit passed all seven rows in0.035s;
+its log is `runs/scope_z0_audit_final.txt` and its JSON has passed=true.
+
+Two prior checker implementations timed out at30s and20s while SymPy
+parsed/canonicalized the large expressions; the latter verified rows1
+through5 before stopping. Those logs are retained as
+`runs/scope_z0_audit.txt` and `runs/scope_z0_audit_fast.txt`. They supplied
+no exclusion or solve result. Replacing that parser with the independent
+literal parser completed the same exact Horner verification above.
 
 Together with the one-h formulation on Z!=0, this chart covers the
 entire previously declared generic branch. The two lower exceptional

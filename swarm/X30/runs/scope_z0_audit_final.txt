@@ -1,0 +1,10 @@
+row 1 PASS 0.003
+row 2 PASS 0.004
+row 3 PASS 0.006
+row 4 PASS 0.009
+row 5 PASS 0.014
+row 6 PASS 0.024
+row 7 PASS 0.035
+seven exact polynomial substitution identities independently verified PASS
+Z=0 relation, transformed guards, expanded solver text PASS
+elapsed 0.0350947380065918

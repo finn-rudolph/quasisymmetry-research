@@ -2,19 +2,25 @@
 import json,time,math,gzip
 from pathlib import Path
 import sympy as s
-from flint import fmpq_mpoly
+from flint import fmpq_mpoly,fmpq_mpoly_ctx
 from guarded_algebra import Algebra
 start=time.time();base='swarm/X30/runs/generic_h'
 d=json.loads(Path('swarm/X30/runs/normalized_mode2_generic.json').read_text())
 loc={v:s.Symbol(v) for v in d['variables']};K2,T=loc['K2'],loc['T']
 guards=['x','y','-w+2*y-1','-w+2*y-2','-w+y-1','x*(y-1)*(3*y-2*w)-y']
 A=Algebra(['h','p','w','x','y'],guards);h,p,w,x,y=[A.poly(z) for z in A.symbols]
-F=A.poly(s.sympify(d['equations'][0].replace('^','**'),locals=loc))
+original_ctx=fmpq_mpoly_ctx.get(('K2','T','p','w','x','y'),ordering='degrevlex')
+def coefficients(txt):
+ f=fmpq_mpoly(txt,original_ctx);parts=[{}, {}, {}]
+ for m,c in f.to_dict().items():
+  assert m[0]+m[1]<=1
+  i=0 if m[0] else (1 if m[1] else 2)
+  mon=(0,)+m[2:];parts[i][mon]=parts[i].get(mon,0)+c
+ return [A.ctx.from_dict(part) for part in parts]
+F=coefficients(d['equations'][0])[2]
 rows=[]
 for txt in d['equations'][1:7]:
- f=s.Poly(s.sympify(txt.replace('^','**'),locals=loc),K2,T)
- assert f.total_degree()<=1
- rows.append([A.poly(f.coeff_monomial(m)) for m in (K2,T,s.S.One)])
+ rows.append(coefficients(txt))
 a0,b0,c0=rows[0];L=a0+w*b0
 assert L==96*A.guards[2]*A.guards[5]
 def clean(f):
@@ -27,16 +33,9 @@ def clean(f):
  lc=math.lcm(*(int(c.q) for c in f.coeffs()));f*=lc
  co=math.gcd(*(abs(int(c.p)) for c in f.coeffs()))
  return f/co
-def degree(f):return max((m[1] for m in f.to_dict()),default=-1)
+def degree(f):return int(max((m[1] for m in f.to_dict()),default=-1))
 def coeff(f,n):
- out=A.ctx.constant(0)
- for m,c in f.to_dict().items():
-  if m[1]!=n:continue
-  mon=A.ctx.constant(c)
-  for k,e in enumerate(m):
-   if k!=1 and e:mon*=A.poly(A.symbols[k])**e
-  out+=mon
- return out
+ return A.ctx.from_dict({(m[0],0)+m[2:]:c for m,c in f.to_dict().items() if m[1]==n})
 fd=degree(F);lc=coeff(F,fd)
 lc_expr=s.sympify(str(lc).replace('^','**'),locals=dict(zip(A.names,A.symbols)))
 print('F pressure degree',fd,'leading coefficient',s.factor(lc_expr),flush=True)

@@ -1,0 +1,2 @@
+TOEPLITZ 225 built 0.01127934455871582
+{'pairs': ['012', '013'], 'dimension': 225, 'order': 2, 'rank': 221, 'nullity': 4, 'refined_degree_upper': 2061, 'mod_degree': 2061, 'degree_attained': True} seconds 0.03377056121826172

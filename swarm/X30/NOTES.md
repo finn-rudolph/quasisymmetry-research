@@ -1,120 +1,119 @@
 # X30 working memory
 
-Status: active, 2026-11-15. Protocol and brief read in the requested order.
-TASK1 COMPLETE: exact-Q eta=-1 unit ideal proved and independently audited.
-Central all-eta question remains open. Only X30 files may be written; Python runs use
-`swarm/sw run X30`; only the parent syncs. One heavy computation at a time,
-maximum 4 GB. No network or package installation.
+Status 2026-11-15: TASK 1 COMPLETE. The eta=-1 generic ideal is (1) over Q,
+independently audited. TASK 2 ACTIVE: all-eta zero sets remain undecided.
+No exact nonsymmetric field and no universal field nonexistence theorem.
 
-## Current round
+## Protocol and current computation ownership
 
-Latest (20:54 UTC): `certificate.md` complete. Independent
-`audit_resultant_certificate.py` PASS in5.9s, exit0 and saved JSON.
-This proves the generic eta=-1 ideal is(1) overQ, not merely modulo primes.
-Together with X28's exceptional proofs and X30 pure-torsion result, eta=+/-1
-all nonzero SS mode2 curvature/torsion pairs are excluded on the stated beta
-branch; theorem.md now leads with the complete exact statement.
-Scope agent currently holds a <=60s slot for torsion-reduced andZ0 exports.
-Parent then generates/solves smaller one-h generic system, with Z0 kept.
+Write only X30. Python only through `swarm/sw run X30`; parent alone syncs.
+No network/packages/direct git. One heavy process at a time, at most4GB.
+Current slot (21:08 UTC): certificate agent running <=60s incremental
+Toeplitz kernel for the all-eta D1=0 proof. Root next runs bounded sequential
+exception2/pivot/Z0/generic-h probes. cert_audit independently checks the new
+all-eta torsion certificate. Scope prepares other-mode generation, no heavy run.
+Do not end with any running process. Do not write result.md until the lane ends.
 
-1. Obtain an exact rational certificate for X28's eta=-1 generic system.
-   Subagent `certificate` owns `cert_*` and `certificate.md`, and currently
-   has released the heavy slot. Parent currently runs generic all-eta
-   msolve at32003 (solve_generic_p32003*,120 s). Certificate routes below
-   remain open; no exact-Q generic exclusion yet.
-   Homogeneous serial Singular modStd timed out at 240 s (no basis); this is
-   a negative computational outcome, not evidence about characteristic zero.
-   Direct conic exact-Q slimgb also timed out90s. Homogeneous modular msolve
-   is fast (~0.6s/prime), producing852 basis polynomials including t^15.
-   16-prime/479-bit reconstruction left63868 failures and is NOT a certificate.
-   New streaming128-prime attempt uses independently tested FLINT reconstruction.
-   It ended at3827bits with81/500 sample failures. Checkpoint serialization
-   failed on FLINT exponent types after redundant chunks were pruned; fixed
-   for future runs, but that CRT state was not saved. No inference is drawn.
-   Exact-Q first pressure resultants now saved (585..910 terms); direct
-   second resultant timed out90s. Next: modular second resultants with sharp
-   exact Sylvester degree bounds, or module slimgb multiplier certificate.
-   An initial library worker-socket attempt failed before algebra; subsequent
-   jobs are local/serial and set TMPDIR inside X30/runs. Modular multiplier
-   lifting and a lower-degree conic substitution are the next certificate routes.
-2. Both symbolic-eta e1 and direct normalized e2 generation completed
-   through order4. Outputs eta_mode2_e1_driver.txt and
-   audit_normalized_mode2_e2_driver.txt (the latter about8 minutes).
-   The raw 17-equation all-eta system is scope_eta_mode2_e2.json/.ms/.sing.
-3. Subagent `scope_audit` independently reviews hypotheses, exceptional
-   divisors, eta scaling, and resonance scope; no heavy computation yet.
-   It has written `scope_audit.md` and a monomial normalizer. Eta sign is gauge;
-   its magnitude is physical. Proposed exact rescaling uses y=eta^4,x=nu^2,
-   retaining all first-order divisors in a raw 17-equation polynomial system.
-4. Subagent `cert_audit` checked the full scaled-coordinate generator,
-   coefficient-for-coefficient; it also prepared a Laurent version to
-   remove expensive coefficient gcds (order2 smoke is30x faster).
+## Proved results
 
-## Evidence and inherited results
+1. `certificate.md`: original seven-polynomial X28 generic eta=-1 ideal is
+   the unit ideal over Q, with only x*w*(w-1) guard. Exact first resultants,
+   rational Toeplitz kernels prove degrees1844/2009/1857 of three second
+   resultants; a certified x^600 factor and degree-preserving mod32003
+   Bezout identity imply characteristic-zero coprimality. Independent
+   `audit_resultant_certificate.py` PASS in5.9s, saved verified JSON: exact
+   Sylvester/Bareiss, every bound/kernel, and5713 deterministic modular
+   determinant checks. Minimal reproduction: REPRODUCE_certificate.md.
+2. `scope_torsion_theorem.md`: missing eta=+/-1 pure-torsion mode2 chart
+   also obstructed, every real nu!=0; independent exact audit passes.
+3. Combining1,2 with X28's z=0,z=nu proofs proves ALL nonzero real SS
+   mode2 first curvature/torsion pairs at eta=+/-1 obstructed at eps²,
+   on the particular beta branch through radial degree3. This branch is
+   forced when m*nu not integer for m=1,2,3. Full statement: theorem.md.
+   Highest-mode lemma also allows finite first Fourier support |m|<=2.
+4. `scope_rankdrop_theorem.md`: all-eta high-profile rank-drop point
+   (y,w)=(3,2) obstructed. Both positive-real first-order branches excluded;
+   independent audit_rankdrop.py PASS, exact resultant/modular inverse.
+5. `scope_audit.md`: eta sign gauge; magnitude physical; moving-resonance
+   and highest-mode scope lemmas. All assertions retain formal/P5 limits.
+6. All-eta pure torsion: exact Q augmented-minor resultants have gcd
+   y^18*(y-1)^4; y=1 is separately excluded by coprime specialized minors.
+   Compact certificate scope_torsion_global_certificate.json produced;
+   independent audit in progress. Formal n=2 particular-beta scope only.
 
-- NEW LEMMA: the omitted pure-torsion first variation at eta=-1 is excluded
-  at epsilon squared for every real nu!=0 on the same beta branch.
-  `scope_torsion_theorem.md` gives the proof; `scope_torsion_audit.py`
-  independently checks all 11 first equations, 18 quadratic entries, two
-  augmented determinants, and a degree-preserving mod101 coprimality witness.
-  This result does not depend on the still-missing generic ideal certificate.
-- Symbolic eta e1 expansion completed. `eta_validate.py` exactly matches
-  every coefficient at eta=-1 to X28 (log eta_mode2_e1_validate.txt).
-  The normalized direct generator through degree4 matches every original
-  symbolic-eta e1 coefficient and every X28 eta=-1 e2 coefficient exactly
-  (audit_normalized_compare_n4.txt: 17 and34 identities).
-- Exact all-eta pivot factors (x=nu^2,y=eta^4,w=eta^2*z/nu): E2 loses
-  rank on w=2y-1; E3 on w=2y-2; E4 loses rank only at (y,w)=(3,2),
-  on x*y!=0. All maximal minors saved in normalized_pivots.json.
-  The convenient first E4 pivot also vanishes at w=y-1; another pivot
-  covers that divisor except the stated rank-drop point. No stratum discarded.
-- NEW LEMMA: the all-eta high-profile rank-drop point (y,w)=(3,2) is
-  excluded at epsilon squared. Its two pressure conditions give a degree12
-  polynomial in x with two positive-real roots; neither can satisfy the
-  first3 quadratic rows. Proof scope_rankdrop_theorem.md and exact
-  scope_rankdrop* artifacts; independent audit is being completed.
-- Original and conic finite-field
-  multiplier-lift probes each timed out35s. The conic substitution is exactly
-  audited and reduces max total degree19 to9; next certificate probe is
-  direct exact-Q conic slimgb, then homogeneous msolve if needed.
-- Generic first-order elimination now completed: normalized_eliminate.py
-  (default max-order3) solves stages2/3 in9s, then normalized_fast_finish.py
-  solves stage4 in8s using guarded_algebra.py exact FLINT arithmetic.
-  A straightforward stage4 SymPy substitution timed out240s first.
-  Full rational branch saved in normalized_mode2_branch_stage4.json.gz/.pkl.gz;
-  denominator guards x,y,2y-1-w,2y-2-w,y-1-w explicitly retained.
-  normalized_generic_export.py is prepared to form its six quadratic rows.
-- Both lower exceptional systems exported and independently audited:
-  scope_exception1_system (w=2y-1,6vars8eq), scope_exception2_system
-  (w=2y-2,7vars9eq). Onlyxyguard, and second case retains D=0 exactly.
-  Each .ms is27KB. Scope agent preparing the extra generic-pivot line
-  w=y-1 with guard xy(y-1)(y-3); y1 belongs to exception2 and y3 is excluded.
-- Third pivot chart has now exported and passed independent audit:
-  scope_pivotchart_system.ms,6vars8eq,28KB. All-eta pure-torsion raw chart
-  also exported/audited (scope_torsion_all_eta_system). Scope discovered
-  every first-order torsion-only datum is uniquely rational(x,y), no
-  additional denominator strata; a5-variable quadratic export is prepared.
-- Generic quadratic export completed9.8s with exact guarded arithmetic:
-  normalized_mode2_generic.ms/json,8eq7vars163KB. All6 quadratic rows
-  retained directly (no second-geometry pivot assumed). Independent audit
-  prepared. Generic solver currently working atdegree15, no decision yet.
+## Exact all-eta model and chart coverage
 
-- X28's full eta=-1 generic ideal is now CERTIFIED overQ by resultants.
-  The earlier modular/Q-msolve outputs are superseded as evidence for this
-  statement. Failed large-GB reconstruction files are not used in the proof.
-- X28 supplies written exclusions of z=0 and z=nu for real nu!=0 on its
-  particular beta branch; these require preserving all scope qualifications.
-- The reduction concerns formal P5 near-axis coefficients, unit circular
-  base, stellarator symmetry, pure first curvature mode n=2, nonzero eta/nu.
-  Other first modes and resonant homogeneous beta data are outside it.
-- In msolve input every polynomial must be expanded: parentheses can be
-  silently misparsed. In particular use sat*x*w^2-sat*x*w-1.
+Normalized x=nu²>0,y=eta⁴>0,w=eta²*z/nu. The raw17-equation source is
+runs/scope_eta_mode2_e2.json/.ms/.sing, sole xy guard. Original eta e1
+and direct normalized e2 generators completed and coefficient audits pass:
+17 symbolic-eta first equations,34 X28 eta=-1 quadratic coefficients.
+A faster Laurent generator audit_laurent_generate.py is prepared; e2n2 smoke
+matches exactly, full n4 not run yet. All filenames stay in X30.
 
-## Next
+First-order pivots: D1=2y-1-w, D2=2y-2-w; high-profile rank drops only
+(y,w)=(3,2). Convenient high pivot D3=y-1-w requires its separate chart.
+Complete coverage proof: scope_chart_cover.md.
 
-After the certificate slot releases: run normalized_generic_export.py;
-bounded modular/Q solve probes on generic and exceptional systems;
-independent exact audit of reconstructed homogeneous certificate if ready.
-Laurent generator can regenerate all-eta equations much faster and also
-generate n3/n4. Real parameters require x>0,y>0. No ongoing job may be left
-when eventually writing result.md.
+- Generic: normalized_mode2_branch_stage4.json.gz/.pkl.gz gives every lower
+  datum rational(x,y,p,w), guard xyD1D2D3. normalized_eliminate.py defaults
+  to stages2/3 (~9s); normalized_fast_finish.py does stage4 (~8s). Initial
+  naive SymPy stage4 timed out240s. guarded_algebra.py uses exact FLINT
+  numerator arithmetic with recorded denominator factors, no general gcd.
+- Generic quadratic: normalized_mode2_generic.ms/json,8eq7vars,163KB.
+  One p32003 msolve probe timed out120s atdegree16; no zero-set conclusion.
+  Independent audit_generic.py PASS (22.8s), all17 normalized source rows.
+- Further generic reduction: generic_geometry_pivot.py proves
+  A0+wB0=96*D1*Z, Z=x(y-1)(3y-2w)-y. generic_h_export.py is prepared:
+  h=T-wK2 removes one geometry unknown on Z!=0. Exported generic_h.ms,
+  7eq6vars178KB, independent audit_generic_h.py PASS. No pressure
+  pseudo-reduction: its leading coefficient has an extra nonunit factor.
+- Z=0 chart: scope_z0_system.ms,6vars8eq,109KB, guard
+  xy(y-1)G1G2G3, G1=x(y-1)(y-2)+y,
+  G2=x(y-1)(y-4)+y,G3=-x(y-1)(y+2)+y. Independent exact audit PASS0.035s;
+  two earlier SymPy audits timed out30/20s, replaced by literal parser/Horner.
+- D1=0: scope_exception1_system.ms/.json.gz,6vars8eq,27KB, xy guard only;
+  exact producer+independent audit PASS. msolve unit at32003,65521 and in
+  Q mode (~2.6s each). This is CLAIM until a Q certificate. Certificate
+  agent now investigates a resultant certificate for this family.
+- D2=0: scope_exception2_system.ms/.json.gz,7vars9eq,27KB; xy guard only,
+  extra profile determinant D=0 retained exactly. Export+audit PASS;
+  solver not run yet.
+- D3=0: scope_pivotchart_system.ms/.json.gz,6vars8eq,28KB,
+  guard xy(y-1)(y-3). Export+audit PASS; solver not run yet. y1 covered by
+  D2 chart, y3 by proved rank-drop exclusion.
+- Pure torsion, all eta: scope_torsion_reduced_system.ms/.json.gz,5vars7eq,
+  7.6KB, xy guard only. Every first-order datum uniquely rational(x,y);
+  combined high-profile determinant is a nonzero monomial in xy. Exact
+  export and independent audit PASS. msolve reports unit at32003,65521,Q;
+  direct Q slimgb timed out30s. Compact exact resultant proof now produced.
+  Raw16-variable
+  chart scope_torsion_all_eta_system also exported/audited, superseded for solving.
+
+## Failed certificate routes (not proof inputs)
+
+Old homogeneous Singular modStd240s timeout; direct conic-Q slimgb90s
+and modular lift35s twice timed out. Conic coordinate reduction independently
+proved, but not needed by the successful resultant proof. Homogeneous modular
+bases have852 polynomials including t15. 16-prime479-bit and128-prime3827-bit
+rational reconstruction were insufficient; latter also lost its CRT checkpoint
+to JSON serialization after redundant chunks were pruned. That bug is fixed,
+but no reconstruction is claimed. Exact-Q second-resultant90s timeout was
+superseded by compact degree/kernel certification. All these jobs ended.
+An incomplete1.9MB prime32003 plain basis file remains explicitly unused;
+a cleanup command was rejected, not retried. Complete proof data are separate.
+
+## Next concrete work
+
+After certificate releases: probe_charts.py runs bounded sequential
+exception2/pivot/Z0 and generic6vars probes at two primes then Q if feasible.
+D1 proof: exact first resultants, high-degree kernels complete; low-valuation
+kernel incomplete (full1275 square RREF timed out60s). Incremental extension
+uses <=75x150 matrices. Candidate residual factor3x-8 exactly verified;
+specialization x=8/3 forces y=0, excluded. No D1 Q lemma until kernel finished.
+All msolve inputs
+must be expanded (parentheses are silently misparsed). Use multiple primes,
+but never promote modular/Q-msolve emptiness alone to a Q lemma.
+Finish independent all-eta torsion audit. If all-eta core stays
+intractable, preserve precise models, outcomes and hypotheses; no claim of
+all-eta exclusion without a certificate. As time permits use Laurent generator
+for other modes3/4; asymmetric and additional resonant-beta branches remain open.

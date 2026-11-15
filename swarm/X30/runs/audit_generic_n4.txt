@@ -1,0 +1,11 @@
+RAW_NORMALIZATION_PASS 17 seconds 15.965830087661743
+FIRST_ORDER_PASS 2 seconds 15.976129055023193
+FIRST_ORDER_PASS 3 seconds 16.02467393875122
+FIRST_ORDER_PASS 4 seconds 16.40687084197998
+QUADRATIC_PASS 2 [1, 0, 2, 2] seconds 16.46153712272644
+QUADRATIC_PASS 3 [0, 2, 2, 2] seconds 16.625985383987427
+QUADRATIC_PASS 3 [2, 0, 2, 2] seconds 16.918415307998657
+QUADRATIC_PASS 4 [0, 3, 2, 2] seconds 18.81434655189514
+QUADRATIC_PASS 4 [1, 2, 2, 2] seconds 20.724660873413086
+QUADRATIC_PASS 4 [3, 0, 2, 2] seconds 22.839500427246094
+COMPLETE {'verified': True, 'max_order': 4, 'first_order_rows': 11, 'quadratic_rows': 6, 'source_normalization_rows': 17, 'export_proportionality_constants': ['3/2', '1/2', '1/2', '1/2', '1', '1/192', '1/64'], 'method': 'ordinary rational polynomial substitution, common denominators by polynomial gcd; no producer algebra imported', 'seconds': 22.84618353843689}

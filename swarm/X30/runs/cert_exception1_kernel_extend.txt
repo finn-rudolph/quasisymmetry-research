@@ -1,0 +1,4 @@
+START_KERNEL 8 59 target 75 seconds 0.43269968032836914
+EXTEND 9 nullity 63 valuation 585 seconds 3.6838560104370117
+EXTEND 10 nullity 66 valuation 588 seconds 9.35686707496643
+EXTEND 11 nullity 69 valuation 591 seconds 15.744040966033936

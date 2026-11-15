@@ -1,0 +1,2 @@
+TOEPLITZ 1275 built 0.20522046089172363
+[sw] stopped after 60s (prefix the command with SW_TIMEOUT=<seconds> for a longer limit)

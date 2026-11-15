@@ -1,0 +1,1 @@
+PASS exact common Q resultant root x=8/3; its only common finite y-root is y=0, excluded by guard; degrees [34, 39]

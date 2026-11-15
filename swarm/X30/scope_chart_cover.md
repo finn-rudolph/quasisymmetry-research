@@ -98,7 +98,57 @@ the independent argument in `scope_torsion_theorem.md`. Other y values
 remain a separate algebraic decision unless a later certificate is
 provided.
 
-## 3. Scope of the resulting cover
+## 3. A smaller equivalent all-eta torsion-only system
+
+The raw torsion-only input can be reduced globally without any additional
+divisor. The order2 matrix in (c20,c2c) has determinant -48xy. After
+solving it, the order3 matrix in (c31,c33,J,K) has rank3: its rows0,2,3
+and first three columns have determinant -331776x^2 y^5, while the unused
+row is a pressure compatibility. It uniquely fixes
+
+    p=[(85x^2+52x)y^2-(82x^2+48x+8)y+8x-3x^2]/(12y^2).
+
+No nonzero-y branch is lost. The homogeneous order3 kernel, with K
+normalized to1, is
+
+    (-(y-1)/(4y), (y-3)/(24y), (y+1)/(2y), 1).
+
+Thus the first three coefficients can be reconstructed as a particular
+rational solution plus K times this kernel. Adjoin the resulting K
+column to the four high-profile columns in the five order4 equations.
+Its determinant is
+
+    642105999360x^2 y^13.
+
+This is nonzero everywhere on xy!=0. Consequently every remaining
+scalar coefficient, including K, is a unique rational function of x,y.
+All eleven original first-order equations are satisfied identically
+after these substitutions. Conversely every first-order solution must
+have these same data, by the nonzero determinants and the pressure
+compatibility. This proves a complete first-order classification in
+this torsion-only chart, with no free scalar profiles left.
+
+`scope_torsion_reduced_export.py` substitutes these exact formulas into
+the six original quadratic equations and adjoins sat*x*y-1. The resulting
+`runs/scope_torsion_reduced_system.ms` has five variables
+(sat,T,K2,y,x), seven equations and only7.6KB of text. Matching `.sing`
+and `.json.gz` files preserve the exact coefficients and row scalings;
+the full reconstructed first-order data are in
+`runs/scope_torsion_reduced_stage4.json.gz`. No denominator other than
+powers of x,y and numerical constants is used.
+
+The independent `scope_torsion_reduced_audit.py` directly evaluates the
+original sparse coefficient rows with FLINT and a common denominator,
+without importing the producer's guarded arithmetic. It verifies all
+eleven first-order identities, all six exported quadratic rows, and the
+expanded solver input with its sole xy saturation. The producer took2.5s
+and the audit0.02s. Their complete logs are
+`runs/scope_torsion_reduced_export.txt` and
+`runs/scope_torsion_reduced_audit.txt`. This smaller system is exactly
+equivalent to the retained raw torsion-only equations on xy!=0. A
+subsequent zero-set or emptiness result still requires its own evidence.
+
+## 4. Scope of the resulting cover
 
 Every nonzero stellarator-symmetric mode2 curvature/torsion pair has
 either nonzero curvature or zero curvature and nonzero torsion. Sections1

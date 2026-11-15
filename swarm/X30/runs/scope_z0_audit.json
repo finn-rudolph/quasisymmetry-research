@@ -1,0 +1,5 @@
+{
+  "passed": true,
+  "method": "independent literal monomial parser and homogeneous Horner identities",
+  "seconds": 0.03493547439575195
+}

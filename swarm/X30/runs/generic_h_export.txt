@@ -1,0 +1,8 @@
+F pressure degree 3 leading coefficient 48*y**6*(-3*w + y - 1)*(-w + y - 1)**2
+pressure leading coefficient unit on chart False
+row 1 terms 465 -> 465 pdegree 2 seconds 0.06864070892333984
+row 2 terms 531 -> 531 pdegree 2 seconds 0.0710752010345459
+row 3 terms 1476 -> 1476 pdegree 3 seconds 0.07570648193359375
+row 4 terms 1957 -> 1957 pdegree 3 seconds 0.0821070671081543
+row 5 terms 2993 -> 2993 pdegree 4 seconds 0.09149408340454102
+COMPLETE 7 equations6variables bytes 177628 seconds 0.14652657508850098

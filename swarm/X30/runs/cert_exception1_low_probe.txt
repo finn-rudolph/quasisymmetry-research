@@ -1,0 +1,2 @@
+TOEPLITZ 225 built 0.0091705322265625
+{'pairs': ['012', '013'], 'dimension': 225, 'order': 2, 'rank': 199, 'nullity': 26, 'refined_valuation_lower': 548, 'mod_valuation': 597, 'valuation_attained': False} seconds 0.06574368476867676

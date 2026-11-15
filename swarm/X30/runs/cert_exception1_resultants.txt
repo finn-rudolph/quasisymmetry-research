@@ -1,0 +1,10 @@
+F (3, 7, 8) qleading 1920*y^7*x^2 - 768*y^6*x^2
+GLOBALPIVOT -96*y^3*x + 288*y^2*x - 96*y^2 - 192*y*x
+MINOR 012 degrees (4, 11, 12) terms 287 seconds 0.005103588104248047
+RESULTANT 012 degrees (0, 35, 26) terms 708 seconds 0.015927791595458984
+MINOR 013 degrees (5, 13, 15) terms 471 seconds 0.02013397216796875
+RESULTANT 013 degrees (0, 40, 30) terms 946 seconds 0.04205656051635742
+MINOR 014 degrees (5, 14, 15) terms 511 seconds 0.0490412712097168
+RESULTANT 014 degrees (0, 44, 32) terms 1113 seconds 0.08007955551147461
+MINOR 023 degrees (5, 14, 15) terms 516 seconds 0.09728145599365234
+RESULTANT 023 degrees (0, 43, 31) terms 1060 seconds 0.12356901168823242

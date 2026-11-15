@@ -1,0 +1,54 @@
+{
+  "prime": 32003,
+  "records": [
+    {
+      "pairs": [
+        "012",
+        "013"
+      ],
+      "degree_attained": false,
+      "valuation_attained": false
+    },
+    {
+      "pairs": [
+        "012",
+        "014"
+      ],
+      "degree_attained": false,
+      "valuation_attained": false
+    },
+    {
+      "pairs": [
+        "012",
+        "023"
+      ],
+      "degree_attained": false,
+      "valuation_attained": false
+    },
+    {
+      "pairs": [
+        "012",
+        "123"
+      ],
+      "degree_attained": false,
+      "valuation_attained": false
+    },
+    {
+      "pairs": [
+        "012",
+        "024"
+      ],
+      "degree_attained": false,
+      "valuation_attained": false
+    },
+    {
+      "pairs": [
+        "012",
+        "124"
+      ],
+      "degree_attained": false,
+      "valuation_attained": false
+    }
+  ],
+  "gcd": "x + 10665"
+}
