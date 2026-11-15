@@ -7,6 +7,7 @@ uses the explicit a != 0 chart; k != 0 is forced by W != 0.
 """
 import argparse
 import json
+import re
 import sys
 import time
 from fractions import Fraction
@@ -74,17 +75,26 @@ def tracked_eliminate(eqs, X, ctx, protected, pairs, records, lev):
 class ParametricModel(AllAModel):
     def __init__(self, L, pars, free, prime=0, localize=(), rank=True, relations=None):
         assert len(pars) == 5
-        strain_coordinates = bool(set(free) & {'s', 'omega'})
+        relations = dict(relations or {})
+        if len(free) != len(set(free)):
+            raise ValueError('duplicate free coordinate')
+        if any(not re.fullmatch(r'[A-Za-z][A-Za-z0-9_]*', name) for name in free):
+            raise ValueError('free coordinate names must be ASCII identifiers')
+        physical_labels = {'a', 'h', 'k', 'r', 't', 's', 'omega'}
+        auxiliary = [name for name in free if name not in physical_labels]
+        if any(name in {'ia', 'rankW'} or name.startswith('iv_') or
+               re.fullmatch(r'k[0-9]+v[0-9]+', name) for name in auxiliary):
+            raise ValueError('auxiliary coordinate collides with an internal name')
+        strain_coordinates = bool((set(free) | set(relations)) & {'s', 'omega'})
         labels = ['a', 'h', 'k', 's', 'omega'] if strain_coordinates else ['a', 'h', 'k', 'r', 't']
         parameter_values = list(pars)
         if strain_coordinates:
             rr, tt = map(Fraction, pars[3:])
             parameter_values[3:] = [str((rr + tt) / 2), str((rr - tt) / 2)]
-        if not set(free) <= set(labels):
-            raise ValueError('free parameters must lie in a,h,k,r,t or a,h,k,s,omega')
-        if not set(localize) <= set(labels):
-            raise ValueError('localization names must use the selected coordinates')
-        relations = dict(relations or {})
+        if not (set(free) & physical_labels) <= set(labels):
+            raise ValueError('do not mix raw r,t and strain s,omega coordinates')
+        if not set(localize) <= set(labels) | set(auxiliary):
+            raise ValueError('localization names must use physical or auxiliary low coordinates')
         if not set(relations) <= set(labels) - {'a'} - set(free):
             raise ValueError('relations may replace fixed low coordinates except a; not free coordinates')
         if set(relations) & set(localize):
@@ -106,7 +116,8 @@ class ParametricModel(AllAModel):
         # Reuse the exact bilinear assembly/parity arrays, then construct a
         # context containing only the requested low parameters.
         InvariantModel.__init__(self, L, pars, free2=False, prime=prime)
-        self.free_parameters = [name for name in labels if name in free]
+        self.free_parameters = [name for name in labels if name in free] + auxiliary
+        self.auxiliary_parameters = auxiliary
         self.fixed_parameters = {name: value for name, value in zip(labels, parameter_values)
                                  if name not in free and name not in relations}
         self.coordinate_relations = {name: str(pol.as_expr()) for name, pol in parsed_relations.items()}
@@ -273,6 +284,8 @@ class ParametricModel(AllAModel):
         data = json.loads(p.read_text())
         data['invariant_chart'].update(
             low_parameter_names=self.free_parameters,
+            independent_low_coordinates=self.free_parameters,
+            auxiliary_low_coordinates=self.auxiliary_parameters,
             selected_parameter_chart=True,
             fixed_parameters=self.fixed_parameters,
             affine_coordinate_relations=self.coordinate_relations,
@@ -292,7 +305,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--stage', type=int, default=11)
     ap.add_argument('--pars', default='1,1,1,1,1', help='fixed/reference a,h,k,r,t')
-    ap.add_argument('--free', default='h', help='subset of a,h,k,r,t OR a,h,k,s,omega (r=s+omega,t=s-omega)')
+    ap.add_argument('--free', default='h', help='physical low coordinates plus auxiliary affine coordinates, e.g. s,w')
     ap.add_argument('--prime', type=int, default=32003)
     ap.add_argument('--localize', default='', help='optional additional nonzero low parameters')
     ap.add_argument('--relations', default='', help='semicolon-separated affine maps, e.g. omega=2-s')

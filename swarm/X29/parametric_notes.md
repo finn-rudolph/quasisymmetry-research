@@ -140,3 +140,34 @@ relation removes it. Audit records are
 `runs/parametric_check_a0s_p0.json` and
 `runs/parametric_check_a0hs_p0.json`. All audit processes ended in less
 than a second of computation per chart.
+
+## Auxiliary affine coordinates: the complete h-plane at a=0,r=2
+
+Auxiliary independent low coordinates such as `w` are now allowed. They
+enter the physical second jet through the declared affine relations.
+Internal kernel/inverse names are reserved, and mixing raw r/t with
+physical strain s/omega is still rejected. For the rank-adapted plane:
+
+```sh
+--pars 0,1,1,2,1 --free s,w --localize s,w --relations 'h=2+w;omega=2-s'
+```
+
+The physical map is exactly
+
+    a=0, h=2+w, k=1, r=2, t=2s-2, W=4w.
+
+Thus `s*w!=0` excludes only zero strain and rank one in this plane;
+it **includes h=0** at w=-2. Both s and w are protected independent
+coordinates. Neither mapped h nor mapped omega is counted as fixed or
+free. Metadata distinguishes `independent_low_coordinates` from
+`auxiliary_low_coordinates` and records the complete `physical_low_map`.
+The physical second-jet map is injective on these two coordinates.
+
+An exact-Q stage-six audit passed for this chart: all 196 original
+unfiltered scalar rows vanish identically, with only the recorded
+W=4w rank-coordinate relation retained. In the audit, its inverse is
+consistently `iv_rankW=iv_w/4`. The computation ended in under one second
+and used the wrapper's 30-second/1GB limits. Records:
+`runs/parametric_check_a0sw_p0.json` and
+`runs/parametric_check_a0sw.txt`. No stage-eleven conclusion follows from
+this low-stage validation alone.

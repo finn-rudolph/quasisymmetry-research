@@ -1,0 +1,1 @@
+{"output": "swarm/X29/runs/a0_alt_Q_L10.json", "variables": ["k3v0", "k3v2", "k3v3", "k4v0", "k4v4"], "equations": 10, "eliminated": ["s", "iv_s", "rankW", "iv_rankW"], "dropped_free": [], "specializations": [{"variable": "s", "requested_rational_value": "3/2", "value_in_coefficient_field": "3/2", "added_equation": "s - 3/2", "augmented_equation_index": 13}], "verified": true}

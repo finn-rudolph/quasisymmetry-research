@@ -1,0 +1,64 @@
+MODULAR LIFT START 32003 remaining 15.0
+MODULAR LIFT END {"prime": 32003, "returncode": 0, "seconds": 0.034180641174316406, "verified": true, "input_sha256": "562d3f683ad494aa12379e0ca46053d92f4e6d7a5243164499c63e3f3ed423c0", "terms": 5}
+MODULAR LIFT START 32009 remaining 14.96
+MODULAR LIFT END {"prime": 32009, "returncode": 0, "seconds": 0.033330440521240234, "verified": true, "input_sha256": "562d3f683ad494aa12379e0ca46053d92f4e6d7a5243164499c63e3f3ed423c0", "terms": 5}
+RATIONAL ATTEMPT {"all_coefficients_reconstructed": true, "reconstructed_coefficients": 5, "exact_Q_identity_verified": true}
+{
+  "model": "swarm/X29/runs/modular_bezout_toy_model.json",
+  "input_sha256": "562d3f683ad494aa12379e0ca46053d92f4e6d7a5243164499c63e3f3ed423c0",
+  "names": [
+    "y",
+    "x"
+  ],
+  "status": "exact_rational_certificate",
+  "verified_characteristic_zero": true,
+  "used_primes": [
+    32003,
+    32009
+  ],
+  "events": [
+    {
+      "prime": 32003,
+      "returncode": 0,
+      "seconds": 0.034180641174316406,
+      "verified": true,
+      "input_sha256": "562d3f683ad494aa12379e0ca46053d92f4e6d7a5243164499c63e3f3ed423c0",
+      "terms": 5,
+      "modulus_bits": 15,
+      "support_changes": 5
+    },
+    {
+      "prime": 32009,
+      "returncode": 0,
+      "seconds": 0.033330440521240234,
+      "verified": true,
+      "input_sha256": "562d3f683ad494aa12379e0ca46053d92f4e6d7a5243164499c63e3f3ed423c0",
+      "terms": 5,
+      "modulus_bits": 30,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": true,
+        "reconstructed_coefficients": 5,
+        "exact_Q_identity_verified": true
+      }
+    }
+  ],
+  "caution": "Nonunique modular lifts may vary. Only an exact Q identity is accepted.",
+  "seconds": 0.07831621170043945,
+  "multipliers": [
+    [
+      "swarm/X29/runs/modular_bezout_toy_Q_multiplier1.part0.txt.gz"
+    ],
+    [
+      "swarm/X29/runs/modular_bezout_toy_Q_multiplier2.part0.txt.gz"
+    ],
+    [
+      "swarm/X29/runs/modular_bezout_toy_Q_multiplier3.part0.txt.gz"
+    ]
+  ],
+  "identity": "sum_i h_i*f_i=1 over Q",
+  "multiplier_terms": 5,
+  "crt_modulus_bits": 30
+}
+EXACT Q CERTIFICATE REVERIFIED swarm/X29/runs/modular_bezout_toy.json
+{"rational_reconstructions": 168, "disappearing_support_test": true, "two_prime_Singular_lift_and_exact_Q_recovery": true, "result": "PASS"}

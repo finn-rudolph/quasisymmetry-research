@@ -1,0 +1,53 @@
+{
+  "model": "swarm/X29/runs/modular_bezout_toy_model.json",
+  "input_sha256": "562d3f683ad494aa12379e0ca46053d92f4e6d7a5243164499c63e3f3ed423c0",
+  "names": [
+    "y",
+    "x"
+  ],
+  "status": "exact_rational_certificate",
+  "verified_characteristic_zero": true,
+  "used_primes": [
+    32003,
+    32009
+  ],
+  "events": [
+    {
+      "prime": 32003,
+      "reused": true,
+      "verified": true,
+      "terms": 5,
+      "modulus_bits": 15,
+      "support_changes": 5
+    },
+    {
+      "prime": 32009,
+      "reused": true,
+      "verified": true,
+      "terms": 5,
+      "modulus_bits": 30,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": true,
+        "reconstructed_coefficients": 5,
+        "exact_Q_identity_verified": true
+      }
+    }
+  ],
+  "caution": "Nonunique modular lifts may vary. Only an exact Q identity is accepted.",
+  "seconds": 0.0010309219360351562,
+  "multipliers": [
+    [
+      "swarm/X29/runs/modular_bezout_toy_Q_multiplier1.part0.txt.gz"
+    ],
+    [
+      "swarm/X29/runs/modular_bezout_toy_Q_multiplier2.part0.txt.gz"
+    ],
+    [
+      "swarm/X29/runs/modular_bezout_toy_Q_multiplier3.part0.txt.gz"
+    ]
+  ],
+  "identity": "sum_i h_i*f_i=1 over Q",
+  "multiplier_terms": 5,
+  "crt_modulus_bits": 30
+}

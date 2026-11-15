@@ -102,3 +102,16 @@ arbitrary invariant jets and a0-normalized jets:586 retained rows match,
 580 excluded parity rows zero. raw_assembly_audit.py/json (3.72s).
 The nilpotent-axis geometric route did NOT produce an exclusion;
 precise compatible one-dimensional data in a0_geometry.md.
+
+Round3 active: two-param a0 plane s,w (h=2+w,r2,k1,t=2s-2,W4w)
+building over Q with s*w!=0. SW_TIMEOUT900,5Mtermcap; root session49261,
+log runs/a0_sw_Q_build.txt. ReachedL9 (20eq,16active,1.10M Xterms,
+141s atthat stage). The broad chart includesh0 atw=-2. Helper exploring
+an explicit h=w+2 inverse for the complementary h!=0 chart, preserving
+h0 as separate branch, but no conclusion from that tool yet.
+
+Second Q lift attempt on alternate5variable10equation fixedpoint model
+also timed out180s (runs/a0_alt_Q_L10_bezout.status.json). No Q exclusion
+proved. Modular-lift/CRT-to-exact-Q verification tool now selftested:
+modular_bezout.py. It accepts only a literal rational Bezout identity,
+not prime agreement; actual attempt queued after current heavy process.

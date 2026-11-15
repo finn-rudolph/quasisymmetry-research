@@ -1,0 +1,7 @@
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 34, "seconds": 0.004624605178833008}
+{"level": 4, "compatibility_only": false, "equations": 1, "active": 2, "substitutions": 0, "max_degree": 1, "terms": 2, "Xterms": 116, "seconds": 0.009027957916259766}
+{"level": 5, "compatibility_only": false, "equations": 1, "active": 2, "substitutions": 2, "max_degree": 1, "terms": 2, "Xterms": 1074, "seconds": 0.06833124160766602}
+{"level": 6, "compatibility_only": false, "equations": 1, "active": 2, "substitutions": 2, "max_degree": 1, "terms": 2, "Xterms": 7356, "seconds": 0.36727309226989746}
+{"level": 7, "compatibility_only": false, "equations": 3, "active": 10, "substitutions": 4, "max_degree": 7, "terms": 170, "Xterms": 58976, "seconds": 3.9946706295013428}
+{"level": 8, "compatibility_only": false, "equations": 7, "active": 14, "substitutions": 4, "max_degree": 11, "terms": 1871, "Xterms": 253177, "seconds": 27.03574299812317}
+{"level": 9, "compatibility_only": false, "equations": 20, "active": 16, "substitutions": 5, "max_degree": 15, "terms": 19261, "Xterms": 1103512, "seconds": 141.38557839393616}

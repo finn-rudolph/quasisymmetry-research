@@ -1,0 +1,3 @@
+['__divmod__', '__floordiv__', '__rdivmod__', '__rfloordiv__', '__rtruediv__', '__truediv__', '_division_check']
+(w + 2, 0)
+(1, -1)

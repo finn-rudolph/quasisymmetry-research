@@ -19,6 +19,7 @@ choices = {
     'a': (['a'], []),
     'a0s': (['s'], ['s']),
     'a0hs': (['h', 's'], ['h', 's']),
+    'a0sw': (['s', 'w'], ['s', 'w']),
 }
 for case in args.cases.split(','):
     free, units = choices[case]
@@ -26,6 +27,8 @@ for case in args.cases.split(','):
     a0 = case.startswith('a0')
     pars = ['0', '1', '1', '2', '1'] if a0 else ['1'] * 5
     relations = {'omega': '2-s'} if a0 else None
+    if case == 'a0sw':
+        relations['h'] = '2+w'
     M = ParametricModel(6, pars, free, prime=args.prime, localize=units, relations=relations)
     M.span = True
     for lev in (1, 2):
@@ -36,12 +39,15 @@ for case in args.cases.split(','):
             M.use_rank_chart()
     sub = list(M.ctx.gens())
     if a0:
-        expected_W = (4 * M.ctx.gen(M.names.index('h')) - 8 if 'h' in free
-                      else M.ctx.constant(M.scalar(-4)))
+        expected_W = (4 * M.ctx.gen(M.names.index('w')) if 'w' in free else
+                      4 * M.ctx.gen(M.names.index('h')) - 8 if 'h' in free else
+                      M.ctx.constant(M.scalar(-4)))
         assert M.ranktwo() == expected_W
         sub[M.names.index('rankW')] = expected_W
         if case == 'a0s':
             sub[M.names.index('iv_rankW')] = M.ctx.constant(M.scalar('-1/4'))
+        elif case == 'a0sw':
+            sub[M.names.index('iv_rankW')] = M.scalar('1/4') * M.ctx.gen(M.names.index('iv_w'))
     red = lambda e: laurent_reduce(e.compose(*sub), M.pairs, M.ctx)
     assert not any(red(e) for e in M.eqs), [str(e) for e in M.eqs]
     # Assemble the full, unfiltered original system anew; do not use the
