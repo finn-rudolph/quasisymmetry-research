@@ -2,3 +2,8 @@ start: Z_6 float point (stage-6 lsq residual 4.1e-15), levels 7..11 least square
   Killing ratio 3.17e-01, |gradF x gradG|(0) 4.347e-01, G(0) 0.0e+00, strain ratio 0.761
 stage 7: homotopy done, |F| 8.32e-16 (start 4.54e-01), |X|max 1.0e+00; Killing 2.66e-01, |dFxdG| 1.608e-01, strain 0.735  (32s)
 stage 8: homotopy done, |F| 1.15e-15 (start 7.55e-02), |X|max 1.0e+00; Killing 2.34e-01, |dFxdG| 1.598e-01, strain 0.700  (57s)
+stage 9: homotopy done, |F| 1.66e-15 (start 7.13e-02), |X|max 1.0e+00; Killing 1.09e-01, |dFxdG| 1.105e-01, strain 0.674  (172s)
+stage 10: homotopy done, |F| 1.72e-15 (start 2.82e-02), |X|max 1.0e+00; Killing 2.01e-02, |dFxdG| 3.075e-02, strain 0.732  (487s)
+stage 11: homotopy STALLED at tau=0.5200, |F| 2.81e-02 (start 5.86e-02), |X|max 1.0e+00; Killing 1.55e-02, |dFxdG| 3.041e-02, strain 0.668  (1293s)
+saved
+[sw] 18 min since your last sync: update swarm/M19/NOTES.md, then run  swarm/sw sync M19 <TAG> "..."

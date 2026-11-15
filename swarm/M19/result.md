@@ -37,6 +37,8 @@ exactly the polynomials independent of the B0-direction.
 - **Stellarator-symmetric jets** (symmetry-line points, G = 0, outside U): genuine conditions 0,2,2,6,6,12,12,20,20 and
   transfer ranks 0,2,2,3,3,4,4,5,5 (L = 4..12), identical to M18's vacuum pattern; dim Z_6^inv = 31,
   dim pi_6(Z_10)^inv = 12, stage 11: expected dimension +1 (not overdetermined), stage 12: -10.
+- **Relation to M2's chi:** the newest transfer image lies in ker((u0.grad)(B0.grad)) (exact, L = 6..9), so [(u0.grad)(B0.grad)Phi]_{L-6}
+  (symbol (xi.u)(xi.B), M2's form with Phi for rho) survive the newest absorption.
 
 ## 3. Numerical (float64; CLAIM)
 
@@ -45,9 +47,12 @@ exactly the polynomials independent of the B0-direction.
 - `cfiber.py` (TOOL): projector-free Cartesian stage-11 objective, min over the exact stage-10 fibre over the 6-jet of
   |[Phi]_7|; at X11's endpoints 7.0e-8 / 1.8e-10 / 2.3e-7, small where X11's chart objective is small; coupling rank 17,
   with two of the 17 absorbing directions weak (1e-2 .. 1e-10) at the endpoints nearest X11's magnetic guard.
-- M2's chi: the newest transfer image lies in ker((u0.grad)(B0.grad)) (exact, L = 6..9), so [(u0.grad)(B0.grad)Phi]_{L-6}
-  (symbol (xi.u)(xi.B), M2's form with Phi for rho) survive the newest absorption.
-- Stellarator-symmetric jets (`invsolve.py`): RESULT_INV
+- Stellarator-symmetric jets (`invsolve.py`, seed 0, c0 = .6, log runs/invsolve_N11_s0.txt): stage-by-stage homotopy
+  reaches stages 7, 8, 9, 10 with |F| ~ 1e-15, O(1) coefficients, rank two (|dF x dG|(0) .16 -> .03) and not symmetric
+  (Killing ratio through degree 5: .27, .23, .11, .02 -- drifting towards the symmetric locus, as M18/X3 saw). At
+  stage 11 the homotopy stalled at tau = .52 (|F| 5.9e-2 -> 2.8e-2). So the predicted 1-parameter invariant stage-11
+  family (count +1) is NOT established numerically; one branch, no guard, inconclusive. (`inv12.py`, the stage-12 test,
+  was prepared but not run.)
 
 ## 4. Stage 11 on U: status
 
