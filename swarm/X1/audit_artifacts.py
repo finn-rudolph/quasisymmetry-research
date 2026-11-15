@@ -1,5 +1,5 @@
 """Final lane-local artifact integrity and certificate-record consistency audit."""
-import json
+import json,re
 from pathlib import Path
 from decimal import Decimal,localcontext,ROUND_CEILING
 from exact_tower import Tower
@@ -9,6 +9,11 @@ largest=max(files,key=lambda p:p.stat().st_size)
 assert largest.stat().st_size<2*1024*1024,(str(largest),largest.stat().st_size)
 json_files=[p for p in files if p.suffix=='.json']
 for path in json_files:json.loads(path.read_text())
+report=root/'result_pending.md'
+links=re.findall(r'\]\(([^)]+)\)',report.read_text()) if report.exists() else []
+for target in links:
+    assert '://' not in target,('unexpected external report link',target)
+    assert (report.parent/target.split('#')[0]).is_file(),('missing report target',target)
 records=[]
 for name,rows,fullrows in (
     ('certificate_control_K75.json',268,677),
@@ -36,6 +41,7 @@ for name,rows,fullrows in (
     records.append(dict(certificate=name,source=str(source),retained_planar_rows=rows,
         general_rows_by_reflection=fullrows,passed=True))
 result=dict(json_files_parsed=len(json_files),largest_file=str(largest),largest_bytes=largest.stat().st_size,
-    certificate_records=records,stop_flags=[str(p) for p in (root/'runs').glob('STOP*')],passed=True)
+    report_links_checked=len(links),certificate_records=records,
+    stop_flags=[str(p) for p in (root/'runs').glob('STOP*')],passed=True)
 (root/'runs'/'artifact_audit.json').write_text(json.dumps(result,indent=2))
 print('ARTIFACT AUDIT PASS',json.dumps(result),flush=True)
