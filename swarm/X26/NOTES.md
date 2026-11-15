@@ -37,3 +37,27 @@ Establish the natural parameter class and guard behavior near an elliptic
 axis. Check each claimed genericity/topology implication and independently
 audit new exact seed assembly. Sync after each notable result and at most
 10 minutes between updates. No numerical CLAIM/FOUND at present.
+
+## Round 1 result (11:14 local)
+
+Three NEW toroidal GS seeds with nonconstant I have exact rank_Q J9=673,
+nullity58. Evidence: six nonzero minors (40009,40031), X18's proved upper
+bound, and independent full polynomial Jacobian assembly agrees on all
+559215 entries per seed/prime. Exact force balance and guards pass.
+Files: `gs_examples_certificate.py`, `gs_examples_symbolic.py`,
+`examples.md`, `runs/gs_examples_{rank,independent,symbolic}.{json,txt}`.
+All six main/audit runs ended. Certificate agent is attempting an optional
+small-order axis determinant coefficient to sharpen the genericity bound.
+
+Family: psi=(R²-1)²+(cR²+d)z²+eH6,
+H6=R6-12R4z²+8R²z4-3R²+2, P'=-(8+2c), I²=Q-4d psi.
+Cases (c,d,e,Q)=(2,1,0,4),(1,-1/2,0,3/4),(2,1,1/24,43/12),
+all at R=1,z=1/2 where I=1. Compact sublevel components containing
+these centers are proved separately from finite-jet calculations.
+
+Genericity proof in preparation: automatic U near elliptic axis, fixed
+cleared Jacobian minor expanded there; coefficients are rational in
+finite CK axis/profile data. Known witness makes a finite coefficient
+polynomial nonzero. This gives open density in full analytic Cauchy data,
+and algebraic exceptional sets in arbitrary finite polynomial-data families.
+No infinite-codimension or complete exceptional classification claim.

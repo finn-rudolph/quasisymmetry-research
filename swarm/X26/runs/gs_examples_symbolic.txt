@@ -1,0 +1,4 @@
+{"case": "current_positive", "psi_center": "3/4", "Iaxis_squared": "4", "B": ["3", "1", "-1"], "gradp": ["-12", "0", "-36"], "C": "-12", "D": "-2", "F": "11", "G": "16", "cross_phi": "512", "axis_hessian": ["8", "0", "6"], "J_dot_B": "34"}
+{"case": "current_negative", "psi_center": "1/8", "Iaxis_squared": "3/4", "B": ["1/2", "1", "-1/2"], "gradp": ["-5", "0", "-5"], "C": "-10", "D": "1", "F": "3/2", "G": "9/4", "cross_phi": "215/4", "axis_hessian": ["8", "0", "1"], "J_dot_B": "17/2"}
+{"case": "shaped_current", "psi_center": "31/48", "Iaxis_squared": "43/12", "B": ["8/3", "1", "-13/24"], "gradp": ["-13/2", "0", "-32"], "C": "-12", "D": "-2", "F": "4841/576", "G": "-4895/864", "cross_phi": "2720141/1296", "axis_hessian": ["9", "0", "5"], "J_dot_B": "8297/288"}
+FULL PARAMETRIC FORCE BALANCE, GS IDENTITY, THREE EXACT GUARDS PASSED

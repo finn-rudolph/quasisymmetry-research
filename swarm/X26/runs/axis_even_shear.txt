@@ -1,0 +1,35 @@
+degree 2 complete
+degree 3 complete
+degree 4 complete
+{
+  "arithmetic": "exact symbolic over Q(axis/profile coefficients)",
+  "normalization": "R0=I0=1; psi axis value=0; even in z through degree 5; Z_R(axis)=1",
+  "steps": [
+    {
+      "degree": 2,
+      "h_coefficient": "-(-2*a**2*g + 3*a*g**2 - g + 2*w)/(2*g)",
+      "compatibility": "0"
+    },
+    {
+      "degree": 3,
+      "h_coefficient": "(6*a**4*g**2 - 30*a**3*g**3 + 30*a**2*g**4 + 15*a**2*g**2 - 12*a**2*g*w - 16*a*g**3 + 2*a*g**2*ii + 5*a*g**2*u + 17*a*g**2*w - 2*f*g - 3*g**3*u - 4*g*w + 6*w**2)/(6*g**2)",
+      "compatibility": "0"
+    },
+    {
+      "degree": 4,
+      "h_coefficient": "(24*a**6*g**3 - 198*a**5*g**4 + 576*a**4*g**5 + 90*a**4*g**3 - 72*a**4*g**2*w - 474*a**3*g**6 - 401*a**3*g**4 + 4*a**3*g**3*ii + 46*a**3*g**3*u + 268*a**3*g**3*w - 22*a**2*f*g**2 + 350*a**2*g**5 - 28*a**2*g**4*ii - 157*a**2*g**4*u - 229*a**2*g**4*w + 27*a**2*g**3 + 2*a**2*g**2*h - 116*a**2*g**2*w + 72*a**2*g*w**2 + 6*a*e*g**3 + 31*a*f*g**3 + 90*a*g**5*u - 30*a*g**4 + 6*a*g**3*ii + 52*a*g**3*u + 107*a*g**3*w - 12*a*g**2*ii*w - 42*a*g**2*u*w - 84*a*g**2*w**2 - 3*e*g**4 - 6*f*g**2 + 18*f*g*w - 22*g**4*u + 2*g**3*ii*u + 5*g**3*u**2 + 20*g**3*u*w - 2*g**2*k + 18*g*w**2 - 24*w**3)/(24*g**3)",
+      "compatibility": "-y**3*(-6*a**5*g**3 + 90*a**4*g**4 - 414*a**3*g**5 - 33*a**3*g**3 + 18*a**3*g**2*w + 330*a**2*g**6 + 249*a**2*g**4 - 12*a**2*g**3*ii - 21*a**2*g**3*u - 87*a**2*g**3*w + 21*a*f*g**2 - 168*a*g**5 + 42*a*g**4*ii + 69*a*g**4*u + 159*a*g**4*w - 9*a*g**3 - 9*a*g**2*h + 33*a*g**2*w - 18*a*g*w**2 - 3*e*g**3 - 15*f*g**3 - 30*g**5*u - 18*g**3*u - 39*g**3*w + 6*g**2*ii*w + 6*g**2*u*w + 42*g**2*w**2 - 2*g*l + 2*h*w)/(6*g)"
+    }
+  ],
+  "first_even_obstruction": "-(-6*a**5*g**3 + 90*a**4*g**4 - 414*a**3*g**5 - 33*a**3*g**3 + 18*a**3*g**2*w + 330*a**2*g**6 + 249*a**2*g**4 - 12*a**2*g**3*ii - 21*a**2*g**3*u - 87*a**2*g**3*w + 21*a*f*g**2 - 168*a*g**5 + 42*a*g**4*ii + 69*a*g**4*u + 159*a*g**4*w - 9*a*g**3 - 9*a*g**2*h + 33*a*g**2*w - 18*a*g*w**2 - 3*e*g**3 - 15*f*g**3 - 30*g**5*u - 18*g**3*u - 39*g**3*w + 6*g**2*ii*w + 6*g**2*u*w + 42*g**2*w**2 - 2*g*l + 2*h*w)/(6*g)",
+  "first_even_obstruction_GS": "(420*a**8 + 2214*a**7*ii + 2214*a**7*pp + 4824*a**6*ii**2 + 9648*a**6*ii*pp + 4824*a**6*pp**2 + 357*a**6 + 5553*a**5*ii**3 + 16659*a**5*ii**2*pp + 16659*a**5*ii*pp**2 + 1461*a**5*ii + 5553*a**5*pp**3 + 1170*a**5*pp - 72*a**5*u + 3555*a**4*ii**4 + 14220*a**4*ii**3*pp + 21330*a**4*ii**2*pp**2 + 2328*a**4*ii**2 + 14220*a**4*ii*pp**3 + 3675*a**4*ii*pp - 222*a**4*ii*u - 27*a**4*jj + 3555*a**4*pp**4 + 1320*a**4*pp**2 - 222*a**4*pp*u - 27*a**4*qq + 21*a**4 - 21*a**3*e + 1197*a**3*ii**5 + 5985*a**3*ii**4*pp + 11970*a**3*ii**3*pp**2 + 1794*a**3*ii**3 + 11970*a**3*ii**2*pp**3 + 4137*a**3*ii**2*pp - 228*a**3*ii**2*u - 66*a**3*ii*jj + 5985*a**3*ii*pp**4 + 2826*a**3*ii*pp**2 - 456*a**3*ii*pp*u - 66*a**3*ii*qq + 45*a**3*ii - 66*a**3*jj*pp + 1197*a**3*pp**5 + 483*a**3*pp**3 - 228*a**3*pp**2*u - 66*a**3*pp*qq - 186*a**3*pp - 57*a**3*u - 48*a**2*e*ii - 48*a**2*e*pp + 165*a**2*ii**6 + 990*a**2*ii**5*pp + 2475*a**2*ii**4*pp**2 + 663*a**2*ii**4 + 3300*a**2*ii**3*pp**3 + 1941*a**2*ii**3*pp - 63*a**2*ii**3*u - 51*a**2*ii**2*jj + 2475*a**2*ii**2*pp**4 + 1794*a**2*ii**2*pp**2 - 189*a**2*ii**2*pp*u - 51*a**2*ii**2*qq + 36*a**2*ii**2 - 102*a**2*ii*jj*pp + 990*a**2*ii*pp**5 + 417*a**2*ii*pp**3 - 189*a**2*ii*pp**2*u - 102*a**2*ii*pp*qq - 414*a**2*ii*pp - 102*a**2*ii*u - 51*a**2*jj*pp**2 + 165*a**2*pp**6 - 99*a**2*pp**4 - 63*a**2*pp**3*u - 51*a**2*pp**2*qq - 324*a**2*pp**2 + 15*a**2*pp*u + 8*a**2*qq + 27*a**2*u**2 - 6*a**2 - 33*a*e*ii**2 - 66*a*e*ii*pp - 33*a*e*pp**2 - a*e + 93*a*ii**5 + 309*a*ii**4*pp + 30*a*ii**4*u - 12*a*ii**3*jj + 294*a*ii**3*pp**2 + 120*a*ii**3*pp*u - 12*a*ii**3*qq + 11*a*ii**3 - 36*a*ii**2*jj*pp - 42*a*ii**2*pp**3 + 180*a*ii**2*pp**2*u - 36*a*ii**2*pp*qq - 282*a*ii**2*pp - 51*a*ii**2*u - 36*a*ii*jj*pp**2 - a*ii*jj - 195*a*ii*pp**4 + 120*a*ii*pp**3*u - 36*a*ii*pp**2*qq - 378*a*ii*pp**2 + 96*a*ii*pp*u + 9*a*ii*qq + 45*a*ii*u**2 - 9*a*ii + a*j - 12*a*jj*pp**3 - 3*a*jj*pp - 75*a*pp**5 + 30*a*pp**4*u - 12*a*pp**3*qq - 87*a*pp**3 + 147*a*pp**2*u + 7*a*pp*qq + 45*a*pp*u**2 - 15*a*pp - 6*e*ii**3 - 18*e*ii**2*pp - 18*e*ii*pp**2 - 2*e*ii - 6*e*pp**3 - 4*e*pp - e*u + 15*ii**5*u + 75*ii**4*pp*u + 150*ii**3*pp**2*u - 60*ii**3*pp - 5*ii**3*u + 150*ii**2*pp**3*u - 90*ii**2*pp**2 + 64*ii**2*pp*u + 2*ii**2*qq + 18*ii**2*u**2 + ii*j + ii*jj*u + 75*ii*pp**4*u + 144*ii*pp**2*u + 4*ii*pp*qq + 36*ii*pp*u**2 + ii*qq*u + 5*ii*u + j*pp + jj*pp*u + 15*pp**5*u + 30*pp**4 + 75*pp**3*u + 2*pp**2*qq + 18*pp**2*u**2 + pp*qq*u + 9*pp*u + 2*u**2)/(3*(a + ii + pp))",
+  "GS_relations": {
+    "g": "-a - ii - pp",
+    "w": "a - 2*pp - u",
+    "f": "-a*(ii**2 + jj + qq) - 2*a - e - 2*pp + u",
+    "h": "-f - g*(ii**2 + jj + qq) + w",
+    "k": "-6*a*qq + 6*a + e - j - u*(ii**2 + jj + qq) - 3*u",
+    "l": "f - 2*g*qq - k - w*(ii**2 + jj + qq) - w"
+  },
+  "GS_residual_check": "zero through degree three"
+}

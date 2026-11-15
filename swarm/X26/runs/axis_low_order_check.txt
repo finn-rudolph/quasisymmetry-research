@@ -1,0 +1,7 @@
+{
+  "arithmetic": "exact symbolic over Q(rho,I0,axis derivatives,lambda)",
+  "invariant_closure_x": "2*v",
+  "invariant_closure_y": "(-2*alpha**2*gamma*rho**2 + 3*alpha*gamma**2*rho**2 + 2*gamma*h*i0**2*rho - gamma*i0**2 + 2*i0**2*rho*w)/(i0**2*rho)",
+  "general_mode_first_compatibility": "-av*(2*alpha - 2*gamma)*(lam**2 + 1)/(i0*rho) - 2*beta*cv*lam**2/(i0*rho) + cv*lam*(lam**2 + 2)/rho**2 - shear*(2*beta/i0 + lam/rho)",
+  "checks": "all identities passed"
+}
