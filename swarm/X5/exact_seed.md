@@ -78,6 +78,16 @@ numerical rank3, with singular values 5.28e-5,1.81e-5,2.47e-6, then <=9.04e-14.
 Thus this is a coincidence of the new conditions, not singularity of Z10.
 The tangent count is a float64 CLAIM, not part of the analytic proof.
 
+At stage12, the affine high rank is805 and the compatibility rank on the
+54-dimensional tangent to Z6 is49, leaving a five-dimensional low base.
+The active top fiber has rank272; all five singular values of the remaining
+stage12 differential are <=1.04e-13. Thus stage12 adds no detected *linear*
+condition on these five directions. The explicit analytic family accounts for
+three independent low directions (singular values1.55,.732,.449).
+Two extra tangent directions need a nonlinear extension test; a tangent
+surviving two stages is not an actual branch of solutions. See `seed_tangent.py`
+and `runs/seed_tangent.txt`.
+
 ## Why this is not the requested toroidal field
 
 B is invariant under translation in physical z. Pressure is not: p_z=A² alpha

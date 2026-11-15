@@ -93,3 +93,28 @@ after our normalisations (v0, alpha*r0, k); float parameter tangents have rank3 
 the stage11 tangent kernel to numerical accuracy.
 Running `seed_tangent.py` (stages11/12); then `check_scaling.py` and positive-v high-precision
 control. Finish with result.md after these finite audits; X4 owns genuine symmetry breaking.
+
+R7 (19:45): stage12 tangent audit complete: high rank805 (gap8.36), compatibility rank49
+(gap8.08) leaves5 base directions. Top fiber rank272 (gap8.45); new differential singular
+values all <=1.04e-13. Thus the stage11 kernel5 survives linearly to12; analytic family
+accounts for3. Preparing a float AD quadratic-obstruction test of the two extra directions,
+with analytic-family and mixed-direction controls. No claim of actual extra branches.
+
+R8: scaling audit complete (`runs/check_scaling.txt`). Explicit physical rescaling agrees
+with weighted fiber objective to1.9e-11 relative (k=.99186), 2.6e-9 (k=1.4). The normalised
+AD Hessian-vector agrees with FD to1.3e-5 /4.4e-5 at h=.002/.0005; gradient errors2.3e-4/1.3e-5.
+On b1's 8-step raw run, raw residual3.9286e-5 ->2.0028e-5 but normalised4.2235e-5 ->6.2389e-5;
+normalised coefficient-growth proxy4.476 ->5.975, e_s/u^4 1.033 ->1.567. No zero or positive
+minimum on that branch, and no asymptotic degeneration conclusion from8 steps.
+Normalised continuation code is ready but no longer necessary for existence of a chart zero.
+
+R9 (19:47): stage11 quadratic obstruction of two extra low tangents is rank ONE and indefinite
+(float exact-AD, not proof): Q3 singular values1.42e-6,1.20e-13,2.80e-14; leading form matrix
+eigenvalues-.06962,.97583. Thus two real null combinations survive this quadratic test.
+Analytic-family and mixed controls are <=1.02e-13. Data/code `seed_quadratic.py`, runs/seed_quadratic*.
+Do not infer actual branches: inherited and new stage12 quadratic conditions must both be included.
+Running `seed_quadratic_full.py --N 12` with the FULL Jacobian cokernel, not a smooth-Z11 assumption.
+
+Positive-v independent control completed: v0=+3/4, h=(296/125)^1/4, C/u=16/45,
+e_s/u^4=1480/6561, beta0>0, stage12 full residual2.28e-70 at70 digits.
+This is another regular branch/invariant point, still translation-symmetric.
