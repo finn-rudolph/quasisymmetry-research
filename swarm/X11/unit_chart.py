@@ -72,6 +72,7 @@ def unit_metrics(Bk,y,D):
     growth=[float(np.max(np.abs(normal[:,A.deg==k]))) for k in range(1,S.N+1)]
     m=magnetic_metrics(y,S)
     rec=dict(beta0=float(be[0]),C0=float(C[0]),D0=float(dd[0]),u0=float(un),C_over_u=float(C[0]/un),
+             Cprime_over_u=float(A.d(C,0)[0]/un),D_over_u=float(dd[0]/un),
              es_over_u4=es/un**4,beta_over_u=float(be[0]/un),strain=float(np.linalg.norm(strain)),
              strain_normal=float(np.linalg.norm(strain)/un**2),strain_mod_flux=float(np.linalg.norm(sg)/un**2),
              Xq_condition=float(np.linalg.cond(xq)),normal_growth=(growth[9]/growth[3])**(1/6),

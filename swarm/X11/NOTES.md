@@ -438,3 +438,12 @@ Prepared cartesian_audit.py: runs M19 cfiber read-only, then checks the generic
 676/17 ranks with singular gaps, forced rank and column/row equilibration,
 and direct equation/Phi recomputation. This will resolve the observed rank
 cutoff issue without changing M19 files or claiming norm equivalence.
+
+unit_D_new2 ends17 steps/428s: f1.36125457e-8,c8.30e-13,
+E .18929,G .44851,K4 .00086473,C/u .0205551,es .15665,
+growth5.49/6.87,s46relative4.837e-10. Closest guard is the EXTRA C floor,
+not U. Numerical gradient/value18.09, not stationary. Continue as unit_D_new3
+with --C-min 0, keeping kfloor .0003, absolute sigma_min .05, all other guards.
+C0=0 at one point does not mean C(p) identicallyzero or zero parallel current;
+track C',D0 and pressure_curvature as well as rank gaps. This is an explicit
+guard sensitivity, not a change to the equations or normalized objective.
