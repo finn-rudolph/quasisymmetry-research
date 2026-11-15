@@ -18,7 +18,8 @@
       ],
       "exact_degree": 116,
       "quotient_degree": 94,
-      "flint_to_stored_resultant_sign": 1
+      "flint_to_stored_resultant_sign": 1,
+      "sylvester_to_stored_resultant_sign": 1
     },
     {
       "pair": [
@@ -27,7 +28,8 @@
       ],
       "exact_degree": 110,
       "quotient_degree": 88,
-      "flint_to_stored_resultant_sign": -1
+      "flint_to_stored_resultant_sign": -1,
+      "sylvester_to_stored_resultant_sign": -1
     },
     {
       "pair": [
@@ -36,7 +38,8 @@
       ],
       "exact_degree": 115,
       "quotient_degree": 93,
-      "flint_to_stored_resultant_sign": -1
+      "flint_to_stored_resultant_sign": -1,
+      "sylvester_to_stored_resultant_sign": -1
     }
   ],
   "y1_specializations": [
@@ -53,5 +56,5 @@
   ],
   "conclusion": "exact characteristic-zero exclusion of reduced pure-torsion chart on x*y!=0",
   "source_reduction_scope": "first-order uniqueness uses proved determinant chain in scope_chart_cover.md section3",
-  "seconds": 0.09954977035522461
+  "seconds": 0.4717395305633545
 }

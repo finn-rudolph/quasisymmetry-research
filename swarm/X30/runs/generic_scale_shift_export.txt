@@ -1,0 +1,31 @@
+{'row': 0, 'source_terms': 509, 'terms': 479, 'degree': 17, 'pdegree': 3, 'removed_y': 6, 'rational_multiplier': '1/1'}
+{'row': 1, 'source_terms': 465, 'terms': 430, 'degree': 16, 'pdegree': 2, 'removed_y': 4, 'rational_multiplier': '1/1'}
+{'row': 2, 'source_terms': 531, 'terms': 547, 'degree': 16, 'pdegree': 2, 'removed_y': 4, 'rational_multiplier': '1/1'}
+{'row': 3, 'source_terms': 1476, 'terms': 1489, 'degree': 21, 'pdegree': 3, 'removed_y': 6, 'rational_multiplier': '1/1'}
+{'row': 4, 'source_terms': 1957, 'terms': 1954, 'degree': 23, 'pdegree': 3, 'removed_y': 6, 'rational_multiplier': '1/1'}
+{'row': 5, 'source_terms': 2993, 'terms': 2828, 'degree': 24, 'pdegree': 4, 'removed_y': 8, 'rational_multiplier': '1/1'}
+{'row': 6, 'source_terms': 30, 'terms': 19, 'degree': 9, 'pdegree': 0, 'removed_y': 0, 'rational_multiplier': '1/1'}
+Traceback (most recent call last):
+  File "/home/d92/Code/mhd/swarm/X30/generic_coordinates.py", line 39, in <module>
+    Path(stem+'.json').write_text(json.dumps(meta,indent=2));print('COMPLETE',stem,'bytes',len(text),'seconds',time.time()-start)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/__init__.py", line 238, in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+  File "/home/d92/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/encoder.py", line 202, in encode
+    chunks = list(chunks)
+             ^^^^^^^^^^^^
+  File "/home/d92/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/home/d92/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/home/d92/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/encoder.py", line 326, in _iterencode_list
+    yield from chunks
+  File "/home/d92/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/home/d92/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/encoder.py", line 439, in _iterencode
+    o = _default(o)
+        ^^^^^^^^^^^
+  File "/home/d92/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type fmpz is not JSON serializable

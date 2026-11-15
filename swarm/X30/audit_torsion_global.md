@@ -1,8 +1,9 @@
 # Independent audit of the all-eta pure-torsion obstruction
 
-Status: the verifier is prepared; this file asserts a successful audit only
-when `runs/audit_torsion_global.json` records `verified: true` and its log ends
-in `EXACT_ALL_ETA_TORSION_AUDIT_PASS`.
+Status: **PASS, exact arithmetic.** `runs/audit_torsion_global.json` records
+`verified: true` and the log ends in `EXACT_ALL_ETA_TORSION_AUDIT_PASS`.
+The initial complete replay took 0.100 seconds. The strengthened replay,
+adding direct exact Sylvester determinants, also passed in under one second.
 
 The target theorem is `scope_torsion_global_theorem.md`: on the circular,
 stellarator-symmetric, particular-beta formal branch with nonzero eta and nu,
@@ -36,8 +37,14 @@ prescribed-guard rational algebra. It performs the following exact checks.
    monomial and nonzero rational content.
 4. It recomputes each of the three exact Q resultants using FLINT's
    multivariate resultant backend; the producer used SymPy's Q[y]
-   polynomial resultant. It compares the complete exact polynomials,
-   without evaluation at sampled y values.
+   polynomial resultant. It additionally assembles each fixed-size
+   Sylvester matrix and computes its exact determinant by fraction-free
+   Bareiss elimination over Q[y], independently of both resultant routines.
+   Complete exact polynomials are compared up to an explicitly checked
+   sign; no sampled y values are used. The initial strict equality test
+   exposed a sign difference for the odd-degree pairs02 and04. A nonzero
+   constant has no effect on resultant vanishing or this proof; both
+   backend and direct-determinant signs are saved in the audit JSON.
 5. It checks the complete quotient identities, all five univariate degree
    preservation claims modulo101, both explicit modular Bezout identities,
    and the exact y=1 specialization, including every removed factor.

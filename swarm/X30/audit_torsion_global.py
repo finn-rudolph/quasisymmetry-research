@@ -7,7 +7,7 @@ certificates. No producer module or guarded algebra is imported.
 """
 import gzip,json,itertools,time,hashlib
 from pathlib import Path
-from flint import fmpq_mpoly_ctx,fmpq_mpoly,fmpq,nmod_poly
+from flint import fmpq_mpoly_ctx,fmpq_mpoly,fmpq,fmpq_poly,nmod_poly
 
 start=time.time();base=Path('swarm/X30/runs')
 load=lambda p:json.load(gzip.open(p,'rt') if str(p).endswith('.gz') else open(p))
@@ -111,6 +111,27 @@ print('AUGMENTED_MINORS_PASS',[saved['minors'][i]['rows'] for i in minors],flush
 
 def from_ascending(values,variable):
     return sum((B.constant(c)*variable**i for i,c in enumerate(values)),B.constant(0))
+def sylvester_determinant(f,g):
+    def coefficients(h):
+        terms=h.to_dict();m=int(h.degrees()[0]);d=int(h.degrees()[1])
+        return [fmpq_poly([terms.get((j,i),0) for i in range(d+1)]) for j in range(m,-1,-1)]
+    fc,gc=coefficients(f),coefficients(g);m,n=len(fc)-1,len(gc)-1
+    z=fmpq_poly([])
+    matrix=[[z]*i+fc+[z]*(n-i-1) for i in range(n)]
+    matrix += [[z]*i+gc+[z]*(m-i-1) for i in range(m)]
+    previous=fmpq_poly([1]);sign=1;N=m+n
+    for k in range(N-1):
+        if not matrix[k][k]:
+            j=next(i for i in range(k+1,N) if matrix[i][k])
+            matrix[k],matrix[j]=matrix[j],matrix[k];sign=-sign
+        pivot=matrix[k][k]
+        for i in range(k+1,N):
+            for j in range(k+1,N):
+                q,r=divmod(pivot*matrix[i][j]-matrix[i][k]*matrix[k][j],previous)
+                assert not r;matrix[i][j]=q
+        for i in range(k+1,N):matrix[i][k]=z
+        previous=pivot
+    return from_ascending(list(sign*matrix[-1][-1]),by)
 guard=by**18*(by-1)**4
 assert fmpq_mpoly(cert['resultant_guard'].replace('**','^'),B)==guard
 quotients=[];resultants=[]
@@ -121,6 +142,9 @@ for meta,(i,j) in zip(cert['resultants'],((0,1),(0,2),(0,4))):
     expected=fmpq_mpoly(record['resultant'].replace('**','^'),B)
     assert (actual==expected or actual==-expected) and all(m[0]==0 for m in actual.monoms())
     resultant_sign=1 if actual==expected else -1
+    determinant=sylvester_determinant(minors[i],minors[j])
+    assert determinant==expected or determinant==-expected
+    determinant_sign=1 if determinant==expected else -1
     quotient=from_ascending(meta['quotient_ascending'],by)
     assert expected==fmpq(meta['removed_content'])*guard*quotient
     assert actual and fmpq(meta['removed_content'])!=0
@@ -128,7 +152,8 @@ for meta,(i,j) in zip(cert['resultants'],((0,1),(0,2),(0,4))):
     assert q==nmod_poly(meta['mod_ascending'],prime)
     assert q.degree()==quotient.degrees()[1]==meta['quotient_degree']
     quotients.append(q);resultants.append({'pair':[i,j],'exact_degree':int(actual.degrees()[1]),'quotient_degree':q.degree(),
-                                          'flint_to_stored_resultant_sign':resultant_sign})
+                                          'flint_to_stored_resultant_sign':resultant_sign,
+                                          'sylvester_to_stored_resultant_sign':determinant_sign})
     print('EXACT_RESULTANT_PASS',i,j,'seconds',time.time()-start,flush=True)
 assert len(cert['resultants'])==3
 bezout=[nmod_poly(v,prime) for v in cert['resultant_bezout_ascending']]

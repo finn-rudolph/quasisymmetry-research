@@ -1,0 +1,7 @@
+{'row': 0, 'source_terms': 509, 'terms': 452, 'degree': 25, 'clear_n': 3, 'clear_y': 0, 'remove_n': 0, 'remove_y': 0, 'rational_multiplier': '1/1'}
+{'row': 1, 'source_terms': 465, 'terms': 416, 'degree': 21, 'clear_n': 1, 'clear_y': 0, 'remove_n': 0, 'remove_y': 0, 'rational_multiplier': '1/1'}
+{'row': 2, 'source_terms': 531, 'terms': 497, 'degree': 22, 'clear_n': 2, 'clear_y': 0, 'remove_n': 0, 'remove_y': 0, 'rational_multiplier': '1/1'}
+{'row': 3, 'source_terms': 1476, 'terms': 1279, 'degree': 29, 'clear_n': 3, 'clear_y': 0, 'remove_n': 0, 'remove_y': 0, 'rational_multiplier': '1/1'}
+{'row': 4, 'source_terms': 1957, 'terms': 1537, 'degree': 32, 'clear_n': 4, 'clear_y': 0, 'remove_n': 0, 'remove_y': 0, 'rational_multiplier': '1/1'}
+{'row': 5, 'source_terms': 2993, 'terms': 2615, 'degree': 35, 'clear_n': 5, 'clear_y': 0, 'remove_n': 0, 'remove_y': 0, 'rational_multiplier': '1/1'}
+COMPLETE bytes 146646 seconds 0.3566403388977051

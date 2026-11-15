@@ -1,0 +1,5 @@
+012 gcddegree (0, 0, 39, 24) terms 744
+013 gcddegree (0, 0, 3, 0) terms 4
+014 gcddegree (0, 0, 2, 0) terms 3
+023 gcddegree (0, 0, 2, 0) terms 3
+finalgcd (1, [(y - 1, 2)])

@@ -1,0 +1,16 @@
+015 removed 2 degrees (28, 41) terms 894
+024 removed 3 degrees (28, 41) terms 876
+025 removed 3 degrees (27, 41) terms 866
+034 removed 3 degrees (31, 45) terms 1089
+035 removed 3 degrees (31, 43) terms 1065
+045 removed 2 degrees (32, 48) terms 1154
+123 removed 4 degrees (35, 51) terms 1409
+124 removed 4 degrees (36, 54) terms 1506
+125 removed 4 degrees (36, 56) terms 1533
+134 removed 4 degrees (39, 58) terms 1757
+135 removed 4 degrees (39, 58) terms 1757
+145 removed 3 degrees (40, 61) terms 1866
+234 removed 4 degrees (39, 56) terms 1728
+235 removed 4 degrees (39, 58) terms 1756
+245 removed 4 degrees (40, 61) terms 1840
+345 removed 4 degrees (43, 65) terms 2142

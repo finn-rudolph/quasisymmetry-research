@@ -1,0 +1,20 @@
+{
+  "source": "swarm/X30/runs/scope_exception2_system.ms",
+  "prime": 65521,
+  "command": [
+    "msolve",
+    "-f",
+    "swarm/X30/runs/probe_exception2_p65521.ms",
+    "-o",
+    "swarm/X30/runs/probe_exception2_p65521.answer.txt",
+    "-t",
+    "6",
+    "-v",
+    "2",
+    "-g",
+    "1"
+  ],
+  "rc": 0,
+  "seconds": 22.240474462509155,
+  "extra": []
+}

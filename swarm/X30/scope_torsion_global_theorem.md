@@ -92,15 +92,18 @@ the four listed are needed below.
 
 ## 3. Three exact resultants force y=1
 
-Form the characteristic-zero univariate resultants
+Form the characteristic-zero univariate signed resultants
 
-    R01(y)=Res_x(f0,f1),
-    R02(y)=Res_x(f0,f2),
-    R04(y)=Res_x(f0,f4).
+    R01(y)= Res_x(f0,f1),
+    R02(y)=-Res_x(f0,f2),
+    R04(y)=-Res_x(f0,f4).
 
 They are stored exactly, including all integer coefficients, in
 `runs/scope_torsion_resultant_x_0_1.json`, `_0_2.json`, `_0_4.json`.
-The producer `scope_torsion_resultants.py` computes over Q[y], with no
+The signs above are relative to the conventional Sylvester determinant
+and were independently checked by direct exact Sylvester/Bareiss
+determinants. They record the returned polynomial convention of the
+producer `scope_torsion_resultants.py`, which computes over Q[y], with no
 specialization of y. Each run took about1.9s. A common x root of the
 four minors forces all three resultants to vanish: this is the defining
 Sylvester determinant property and remains necessary if a leading
@@ -172,11 +175,12 @@ All computations use the lane runner and write only X30 artifacts.
 
 The source extraction and full first-order/quadratic coefficient
 substitution have independent audits. The separate global audit
-`audit_torsion_global.py` passed in 0.100 seconds, as recorded in
+`audit_torsion_global.py` passed in 0.472 seconds, as recorded in
 `runs/audit_torsion_global.json` and `.txt`; its written argument is
 `audit_torsion_global.md`. It checks the raw 17-row extraction, all
 11 first-order and six quadratic substitution identities, the four
-selected augmented minors, three rational resultants using FLINT,
+selected augmented minors, three rational resultants using FLINT and
+direct exact 15-by-15 or 16-by-16 Sylvester determinants,
 the exact quotient identities, preserved degrees, and both modular
 Bezout certificates. It also explicitly verifies the possible sign
 convention between the two resultant implementations; multiplication

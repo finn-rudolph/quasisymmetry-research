@@ -1,0 +1,88 @@
+{
+  "source": "generic_h.json.gz",
+  "variables": [
+    "sat",
+    "H",
+    "v",
+    "s",
+    "n",
+    "y"
+  ],
+  "rows": [
+    {
+      "row": 0,
+      "source_terms": 509,
+      "terms": 452,
+      "degree": 25,
+      "clear_n": 3,
+      "clear_y": 0,
+      "remove_n": 0,
+      "remove_y": 0,
+      "rational_multiplier": "1/1"
+    },
+    {
+      "row": 1,
+      "source_terms": 465,
+      "terms": 416,
+      "degree": 21,
+      "clear_n": 1,
+      "clear_y": 0,
+      "remove_n": 0,
+      "remove_y": 0,
+      "rational_multiplier": "1/1"
+    },
+    {
+      "row": 2,
+      "source_terms": 531,
+      "terms": 497,
+      "degree": 22,
+      "clear_n": 2,
+      "clear_y": 0,
+      "remove_n": 0,
+      "remove_y": 0,
+      "rational_multiplier": "1/1"
+    },
+    {
+      "row": 3,
+      "source_terms": 1476,
+      "terms": 1279,
+      "degree": 29,
+      "clear_n": 3,
+      "clear_y": 0,
+      "remove_n": 0,
+      "remove_y": 0,
+      "rational_multiplier": "1/1"
+    },
+    {
+      "row": 4,
+      "source_terms": 1957,
+      "terms": 1537,
+      "degree": 32,
+      "clear_n": 4,
+      "clear_y": 0,
+      "remove_n": 0,
+      "remove_y": 0,
+      "rational_multiplier": "1/1"
+    },
+    {
+      "row": 5,
+      "source_terms": 2993,
+      "terms": 2615,
+      "degree": 35,
+      "clear_n": 5,
+      "clear_y": 0,
+      "remove_n": 0,
+      "remove_y": 0,
+      "rational_multiplier": "1/1"
+    }
+  ],
+  "substitution": {
+    "x": "n^2",
+    "w": "y-1+s/n",
+    "h": "H/n",
+    "p": "v/y^2"
+  },
+  "guard": "s*n^5*y^5 - 4*s^2*n^4*y^4 + 5*s^3*n^3*y^3 + 3*s^2*n^4*y^3 - 3*s*n^5*y^3 - 2*s^4*n^2*y^2 - 5*s^3*n^3*y^2 + 3*s^2*n^4*y^2 + 2*s*n^5*y^2 - s*n^3*y^4 + 2*s^4*n^2*y - 2*s^2*n^4*y + 2*s^2*n^2*y^3 + s*n^3*y^3 - s^3*n*y^2 - s^2*n^2*y^2",
+  "seconds": 0.35640907287597656,
+  "evidence": "exact algebraic covering; no solve asserted"
+}

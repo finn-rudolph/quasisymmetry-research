@@ -1,3 +1,23 @@
 BEGIN exception2 32003 cap 90
 END exception2 32003 rc 0 unit True seconds 22.187
 BEGIN exception2 65521 cap 90
+END exception2 65521 rc 0 unit True seconds 22.24
+BEGIN exception2 0 cap 45
+END exception2 0 rc 0 unit True seconds 23.188
+BEGIN pivotchart 32003 cap 90
+END pivotchart 32003 rc 0 unit True seconds 4.284
+BEGIN pivotchart 65521 cap 90
+END pivotchart 65521 rc 0 unit True seconds 4.232
+BEGIN pivotchart 0 cap 45
+END pivotchart 0 rc 0 unit True seconds 4.333
+BEGIN z0 32003 cap 90
+END z0 32003 rc 124 unit False seconds 90.086
+BEGIN z0 65521 cap 90
+END z0 65521 rc 124 unit False seconds 90.084
+BEGIN generic_h 32003 cap 90
+END generic_h 32003 rc 124 unit False seconds 90.094
+BEGIN generic_h 65521 cap 90
+END generic_h 65521 rc 124 unit False seconds 90.089
+BEGIN raw 32003 cap 90
+END raw 32003 rc 124 unit False seconds 90.072
+BEGIN raw 65521 cap 90

@@ -1,0 +1,4 @@
+BOUNDS 012 013 5668 908 seconds 0.04546213150024414
+MOD_RESULTANT 5658 1025 attained False False gcddegree (0, 4633, 0) seconds 8.830806493759155
+BOUNDS 012 014 6269 1017 seconds 8.871970653533936
+[sw] stopped after 10s (prefix the command with SW_TIMEOUT=<seconds> for a longer limit)

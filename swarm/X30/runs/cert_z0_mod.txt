@@ -1,0 +1,2 @@
+BOUNDS 012 013 7508 2748 seconds 0.0989232063293457
+[sw] stopped after 10s (prefix the command with SW_TIMEOUT=<seconds> for a longer limit)

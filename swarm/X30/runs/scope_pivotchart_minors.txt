@@ -1,0 +1,11 @@
+row 0 terms 31 p_degree 1
+row 1 terms 191 p_degree 1
+row 2 terms 191 p_degree 1
+row 3 terms 355 p_degree 1
+row 4 terms 536 p_degree 1
+row 5 terms 536 p_degree 1
+minor (0, 1, 2) terms 227 degrees [11, 17, 1]
+minor (0, 1, 3) terms 314 degrees [13, 20, 1]
+minor (0, 1, 4) terms 424 degrees [14, 24, 1]
+minor (0, 2, 3) terms 368 degrees [14, 22, 1]
+EXACT PIVOT-CHART NECESSARY ELIMINATION EXPORTED 10 xy polynomials 90164 compressed bytes 0.12801742553710938 seconds

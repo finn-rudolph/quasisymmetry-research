@@ -1,0 +1,4 @@
+012 removed 3 degrees (24, 36) terms 669
+013 removed 3 degrees (26, 38) terms 764
+014 removed 2 degrees (28, 41) terms 894
+023 removed 3 degrees (27, 38) terms 819

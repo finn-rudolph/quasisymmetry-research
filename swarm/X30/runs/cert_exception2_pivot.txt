@@ -1,0 +1,5 @@
+a1 -480*y^6*x^2 + 960*y^5*x^2 - 480*y^4*x^2 F_atpivot (0, 0, 6, 4) 29 B_atpivot (0, 0, 10, 6) 65
+PIVOT_PROJECTION_MOD_DEGREE (0, 0, 0, 47) valuation 20
+GCD_WITH_PROJECTION (0, 0, 0, 41) COMMON_DEGREE (0, 0, 0, 169)
+COMMON_FACTOR_DEGREES [(1, 2), (1, 4), (3, 1), (40, 4)]
+SECONDS 0.0058214664459228516

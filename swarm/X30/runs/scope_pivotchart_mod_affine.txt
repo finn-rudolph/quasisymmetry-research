@@ -1,0 +1,6 @@
+BOUNDS 0 4 degree 706 guard valuations {'0': 110, '1': 4, '3': 0}
+MODULAR 0 4 degree 706 degree_gap 0 valuation_gaps {'0': 66, '1': 0, '3': 0} common_gcd_degree (0, 526) seconds 0.11220622062683105
+BOUNDS 0 5 degree 788 guard valuations {'0': 121, '1': 4, '3': 0}
+MODULAR 0 5 degree 754 degree_gap 34 valuation_gaps {'0': 102, '1': 16, '3': 0} common_gcd_degree (0, 298) seconds 0.25717854499816895
+BOUNDS 0 6 degree 752 guard valuations {'0': 121, '1': 4, '3': 0}
+MODULAR 0 6 degree 752 degree_gap 0 valuation_gaps {'0': 82, '1': 0, '3': 0} common_gcd_degree (0, 245) seconds 0.44662952423095703

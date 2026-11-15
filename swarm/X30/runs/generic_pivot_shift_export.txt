@@ -1,0 +1,8 @@
+{'row': 0, 'source_terms': 509, 'terms': 460, 'degree': 17, 'pdegree': 3, 'removed_y': 6, 'rational_multiplier': '1/8'}
+{'row': 1, 'source_terms': 465, 'terms': 429, 'degree': 16, 'pdegree': 2, 'removed_y': 4, 'rational_multiplier': '1/4'}
+{'row': 2, 'source_terms': 531, 'terms': 562, 'degree': 16, 'pdegree': 2, 'removed_y': 4, 'rational_multiplier': '1/4'}
+{'row': 3, 'source_terms': 1476, 'terms': 1525, 'degree': 21, 'pdegree': 3, 'removed_y': 6, 'rational_multiplier': '1/8'}
+{'row': 4, 'source_terms': 1957, 'terms': 2019, 'degree': 23, 'pdegree': 3, 'removed_y': 6, 'rational_multiplier': '1/8'}
+{'row': 5, 'source_terms': 2993, 'terms': 2728, 'degree': 24, 'pdegree': 4, 'removed_y': 8, 'rational_multiplier': '1/16'}
+{'row': 6, 'source_terms': 30, 'terms': 19, 'degree': 9, 'pdegree': 0, 'removed_y': 0, 'rational_multiplier': '1/1'}
+COMPLETE swarm/X30/runs/generic_pivot_shift bytes 167082 seconds 0.26007986068725586

@@ -8,12 +8,16 @@ No exact nonsymmetric field and no universal field nonexistence theorem.
 
 Write only X30. Python only through `swarm/sw run X30`; parent alone syncs.
 No network/packages/direct git. One heavy process at a time, at most4GB.
-Current slot (21:12 UTC): root session63014 runs probe_charts.py sequentially
-on exception2,pivot/Z0/generic-h/raw at32003,65521, then Q if completed.
-Each modular cap90s,Q45s, whole runner1200s, all output probe_charts.txt.
-All-eta torsion independent audit PASS0.10s. D1 low-kernel certificate
-completed84s (order15 nullity75), proof/audit being assembled. Scope prepares
-other-mode generation; next slot after root probes. No other heavy run.
+Current slot (21:22 UTC): root session63014 finishing probe_charts.py,
+now raw17-variable p65521 (last probe); each modular cap90s. Other probes:
+D2 and alternate-high-pivot unit at32003,65521,Q; Z0 and generic-h timed
+out90s at both primes, raw p32003 timed out90s. All are CLAIM/undecided,
+not Q certificates. Output probe_charts.txt. Root also has a bounded10s
+light Z0 modular resultant probe, session98979; poll/close it.
+Next heavy slot: cert_audit full D1 low-kernel check <=60s. Then scope
+Laurent mode2 validation / pivot certificate. Certificate investigates D2.
+All-eta torsion audit now stronger PASS0.472s incl exact Sylvester/Bareiss.
+D1 partial independent audit PASS9.1s; low kernel alone pending.
 Do not end with any running process. Do not write result.md until the lane ends.
 
 ## Proved results
@@ -82,10 +86,16 @@ Complete coverage proof: scope_chart_cover.md.
   agent now investigates a resultant certificate for this family.
 - D2=0: scope_exception2_system.ms/.json.gz,7vars9eq,27KB; xy guard only,
   extra profile determinant D=0 retained exactly. Export+audit PASS;
-  solver not run yet.
+  unit reported32003,65521,Q in22/22/23s. Certificate agent constructed
+  four necessary bivariate resultants without dividing D. Their common
+  (y-1)^2 factor requires a split: y=1 now has compact exact certificate
+  cert_exception2_y1.json.gz (independent audit pending). Other y open.
 - D3=0: scope_pivotchart_system.ms/.json.gz,6vars8eq,28KB,
-  guard xy(y-1)(y-3). Export+audit PASS; solver not run yet. y1 covered by
-  D2 chart, y3 by proved rank-drop exclusion.
+  guard xy(y-1)(y-3). Export+audit PASS; unit reported32003,65521,Q in4s
+  each. Scope prepared and independently checked pressure-pseudo-reduced
+  augmented minors, then x,y resultants. Modular projected gcd1 obtained;
+  degree/valuation gaps require exact kernels before Q proof. y1 covered
+  by D2 chart, y3 by proved rank-drop exclusion.
 - Pure torsion, all eta: scope_torsion_reduced_system.ms/.json.gz,5vars7eq,
   7.6KB, xy guard only. Every first-order datum uniquely rational(x,y);
   combined high-profile determinant is a nonzero monomial in xy. Exact
@@ -121,7 +131,16 @@ must be expanded (parentheses are silently misparsed). Use multiple primes,
 but never promote modular/Q-msolve emptiness alone to a Q lemma.
 Finish independent D1 audit. Generic pressure coordinate exporter
 generic_coordinates.py is prepared (scale p*y^2 or use first geometry pivot,
-optional shift W=w-2y+2), not run. If all-eta core stays
+optional shift W=w-2y+2) ran: generic_scale_shift.ms and generic_pivot_shift.ms,
+0.1/0.3s; first export metadata fmpz serialization error fixed. Polynomial
+degrees remain17..24, so no obvious degree gain. generic_axis_coordinates.py
+uses x=n^2,w=y-1+s/n,h=H/n,p=v/y^2; export succeeded0.36s, degrees grow25..35.
+partial_export.py retains high profiles after stage2 or3, both exact export
+assertions PASS, degrees still17 or20; solver not yet run on these variants.
+Root cert_z0_prepare.py produces four necessary augmented-minor pressure
+resultants in1.7s, bidegrees up to(54,95). Second projection eliminating y
+timed out10s; eliminating x has bound5668, valuation908, probe ongoing.
+No new Z0 guard introduced. If all-eta core stays
 intractable, preserve precise models, outcomes and hypotheses; no claim of
 all-eta exclusion without a certificate. As time permits use Laurent generator
 for other modes3/4; asymmetric and additional resonant-beta branches remain open.

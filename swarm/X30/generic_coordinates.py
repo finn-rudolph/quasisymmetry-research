@@ -29,7 +29,7 @@ for i,txt in enumerate(d['equations']):
  den=math.lcm(*(int(c.q) for c in g.coeffs()));g*=den
  content=math.gcd(*(abs(int(c.p)) for c in g.coeffs()));g/=content
  polys.append(str(g));records.append({'row':i,'source_terms':len(f),'terms':len(g),'degree':int(g.total_degree()),
-  'pdegree':pd,'removed_y':ym,'rational_multiplier':str(den)+'/'+str(content)})
+  'pdegree':int(pd),'removed_y':int(ym),'rational_multiplier':str(den)+'/'+str(content)})
  print(records[-1],flush=True)
 stem='swarm/X30/runs/generic_'+a.pressure+('_shift' if a.shift_axis else '')
 text=','.join(names)+'\n0\n'+',\n'.join(polys)+'\n';assert len(text)<1900000
