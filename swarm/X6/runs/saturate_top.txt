@@ -1,0 +1,8 @@
+PASS full symbolic graph identity Z=FR R+FH H, all 18 background coefficients
+PASS denominators divide nonzero rational constants times shear norm squared
+PASS independent aligned matrix inverse agrees
+FH row 0 [-a*(q + r)/(p**2 - 2*p*t + q**2 + 2*q*r + r**2 + t**2), (a*p - a*t + b*q + b*r)/(4*(p**2 - 2*p*t + q**2 + 2*q*r + r**2 + t**2)), -(a*q + a*r + b*p - b*t)/(6*(p**2 - 2*p*t + q**2 + 2*q*r + r**2 + t**2)), (a*p - a*t + b*q + b*r)/(4*(p**2 - 2*p*t + q**2 + 2*q*r + r**2 + t**2)), -b*(p - t)/(p**2 - 2*p*t + q**2 + 2*q*r + r**2 + t**2)]
+FH row 1 [-3*a*(p - t)/(p**2 - 2*p*t + q**2 + 2*q*r + r**2 + t**2), 3*(-a*q - a*r + b*p - b*t)/(4*(p**2 - 2*p*t + q**2 + 2*q*r + r**2 + t**2)), -(a*p - a*t - b*q - b*r)/(2*(p**2 - 2*p*t + q**2 + 2*q*r + r**2 + t**2)), 3*(-a*q - a*r + b*p - b*t)/(4*(p**2 - 2*p*t + q**2 + 2*q*r + r**2 + t**2)), 3*b*(q + r)/(p**2 - 2*p*t + q**2 + 2*q*r + r**2 + t**2)]
+FH row 2 [3*a*(q + r)/(p**2 - 2*p*t + q**2 + 2*q*r + r**2 + t**2), -3*(a*p - a*t + b*q + b*r)/(4*(p**2 - 2*p*t + q**2 + 2*q*r + r**2 + t**2)), (a*q + a*r + b*p - b*t)/(2*(p**2 - 2*p*t + q**2 + 2*q*r + r**2 + t**2)), -3*(a*p - a*t + b*q + b*r)/(4*(p**2 - 2*p*t + q**2 + 2*q*r + r**2 + t**2)), 3*b*(p - t)/(p**2 - 2*p*t + q**2 + 2*q*r + r**2 + t**2)]
+FH row 3 [a*(p - t)/(p**2 - 2*p*t + q**2 + 2*q*r + r**2 + t**2), -(-a*q - a*r + b*p - b*t)/(4*(p**2 - 2*p*t + q**2 + 2*q*r + r**2 + t**2)), (a*p - a*t - b*q - b*r)/(6*(p**2 - 2*p*t + q**2 + 2*q*r + r**2 + t**2)), -(-a*q - a*r + b*p - b*t)/(4*(p**2 - 2*p*t + q**2 + 2*q*r + r**2 + t**2)), -b*(q + r)/(p**2 - 2*p*t + q**2 + 2*q*r + r**2 + t**2)]
+FR maximum polynomial degree after multiplying by shear norm squared 3
