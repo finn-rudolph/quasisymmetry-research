@@ -1,12 +1,13 @@
-grad psi - u x B : Matrix([[0], [0], [0]])
-B.grad t - 1 : (-x**2 - y**2 + sqrt(x**4 + 2*x**2*y**2 + y**4))/(x**2 + y**2)
-u.grad t : 0
-det(grad psi, grad chi, grad t) - 1 : (x**2 + y**2 - sqrt(x**4 + 2*x**2*y**2 + y**4))/sqrt(x**4 + 2*x**2*y**2 + y**4)
-p - |grad psi|^2 : x**2 + y**2 - sqrt(x**4 + 2*x**2*y**2 + y**4)
-mu p - grad psi.grad t : (x**4 - x**2*sqrt(x**4 + 2*x**2*y**2 + y**4) - y**4 + y**2*sqrt(x**4 + 2*x**2*y**2 + y**4))/(2*x*y*(x**2 + y**2))
-F : x**2 + y**2 - sqrt(x**4 + 2*x**2*y**2 + y**4)
-g^tt : (-x**4 - 2*x**2*y**2 + x**2*sqrt(x**4 + 2*x**2*y**2 + y**4) + x**2 - y**4 + y**2*sqrt(x**4 + 2*x**2*y**2 + y**4) + y**2 - sqrt(x**4 + 2*x**2*y**2 + y**4))/(4*x**2*y**2*(sqrt(x**4 + 2*x**2*y**2 + y**4) + 1))
-g^chi t - 1 : (-x**2 - y**2 + sqrt(x**4 + 2*x**2*y**2 + y**4))/(x**2 + y**2)
-g^chi psi : 0
-ALL RICCI ZERO
-[sw] 26 min since your last sync: update swarm/M20/NOTES.md, then run  swarm/sw sync M20 <TAG> "..."
+(A) all six Ricci components vanish: True
+(B)
+    grad psi - u x B : [0, 0, 0]
+    B.grad t - 1 : 0
+    u.grad t : 0
+    det(grad psi, grad chi, grad t) - 1 : 0
+    p - |grad psi|^2 : 0
+    mu p - grad psi.grad t : 0
+    F - |B|^2 : 0
+    g^tt - |grad t|^2 : 0
+    grad chi.grad t - 1 : 0
+    grad chi.grad psi : 0
+(C) flow form Y_t x Y_psi - Y_t - F Y_chi = [0, 0, 0] ; det(Y_psi, Y_chi, Y_t) - 1 = 0
