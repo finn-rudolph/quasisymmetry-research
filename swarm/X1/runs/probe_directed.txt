@@ -1,0 +1,29 @@
+Traceback (most recent call last):
+  File "/home/d92/Code/mhd/swarm/X1/probe_interval.py", line 15, in <module>
+    r,J=operator_jacobian(tw,xf,orders=differential_orders(tw))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/swarm/X1/operator_jacobian.py", line 33, in operator_jacobian
+    res,probe=tw.residual(xf,D)
+              ^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/swarm/X1/exact_tower.py", line 331, in residual
+    B=self.build(xf,directions); vals=[]; ders=[]; groups=[]; labels=[]
+      ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/swarm/X1/exact_tower.py", line 273, in build
+    self.sk,self.st=sig*kap,sig*tau
+                    ~~~^~~~
+  File "/home/d92/Code/mhd/swarm/X1/exact_tower.py", line 104, in __mul__
+    c = r.conv(a.c, b.c)
+        ^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/swarm/X1/exact_tower.py", line 62, in conv
+    return self.mat(self.toe(a), b[..., None])[..., 0]
+                    ^^^^^^^^^^^
+  File "/home/d92/Code/mhd/swarm/X1/exact_tower.py", line 58, in toe
+    return a[..., self.idx] * self.mask
+           ~~~~~~~~~~~~~~~~~^~~~~~~~~~~
+  File "/home/d92/Code/mhd/swarm/X1/directed_interval.py", line 48, in __mul__
+    if not isinstance(b,DI):b=DI(b)
+                              ^^^^^
+  File "/home/d92/Code/mhd/swarm/X1/directed_interval.py", line 30, in __init__
+    self.lo=self.hi=x if isinstance(x,Decimal) else Decimal(str(x))
+                                                    ^^^^^^^^^^^^^^^
+decimal.InvalidOperation: [<class 'decimal.ConversionSyntax'>]

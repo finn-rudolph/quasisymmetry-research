@@ -56,7 +56,7 @@ def operator_jacobian(tw,xf,include_constants=True,orders=None):
                             fac=math.factorial(j)//math.factorial(j-d)
                             # Reduce combinatorial integers before multiplying field representatives.
                             fac=ring.scalar(fac % tw.p if tw.p else fac)
-                            t[sh:]=ring.red(t[sh:]-ring.red(fac*A[d,:v-sh]))
+                            t[sh:]=ring.red(t[sh:]-ring.red(A[d,:v-sh]*fac))
                     A[j]=ring.red(t*ring.invscalar(math.factorial(j)))
                 tw.operator_coeffs[(tag,harm,nm)]=A
                 for k in range(L):
@@ -68,7 +68,7 @@ def operator_jacobian(tw,xf,include_constants=True,orders=None):
                         if sh<v:
                             fac=math.factorial(k)//math.factorial(k-d)
                             fac=ring.scalar(fac % tw.p if tw.p else fac)
-                            y[sh:]=ring.red(y[sh:]+ring.red(fac*A[d,:v-sh]))
+                            y[sh:]=ring.red(y[sh:]+ring.red(A[d,:v-sh]*fac))
                     J[rows,lookup[col]]=ring.red(y*ring.invscalar(np.arange(1,v+1)))
         off+=size
     return res,J

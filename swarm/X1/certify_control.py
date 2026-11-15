@@ -4,7 +4,7 @@ Every asserted bound uses outward mpmath intervals or decimal rounding bounds.
 The center and the computed preconditioner are exact finite decimal rationals.
 No claim about an infinite formal series follows from a PASS.
 """
-import sys,json,time
+import sys,json,time,os
 from decimal import Decimal,getcontext,localcontext,ROUND_CEILING
 import numpy as np
 import mpmath as mp
@@ -41,12 +41,17 @@ with localcontext() as ctx:
     u=Decimal(10)**(1-digits);gamma=(2*n+4)*u/(1-(2*n+4)*u)
     eta=2*(err+gamma*cn*an+u)
 print('PRECONDITIONER',dict(norm=str(cn),point_defect_bound=str(eta),seconds=round(time.monotonic()-t,2)),flush=True)
-itw=IntervalTower(N,K,True,digits=digits);iv=mp.iv
-xi=np.array([iv.mpf(str(v)) for v in x],dtype=object)
+if os.environ.get('X1_DIRECTED','0')=='1':
+    from directed_interval import DirectedTower
+    itw=DirectedTower(N,K,True,digits=digits)
+else:itw=IntervalTower(N,K,True,digits=digits)
+iv=mp.iv;bscalar=itw.r.scalar
+xi=np.array([bscalar(str(v)) for v in x],dtype=object)
 fi,_=itw.residual(xi)
 
 def upper_abs(v):
     """Exact binary endpoints -> nonnegative upward-rounded decimal bound."""
+    if hasattr(v,'lo'):return max(v.lo.copy_abs(),v.hi.copy_abs())
     ans=[]
     for sign,man,exp,bc in v._mpi_:
         if bc<0:raise ArithmeticError('nonfinite interval endpoint')
@@ -55,9 +60,9 @@ def upper_abs(v):
             ans.append(Decimal(man)*(Decimal(2)**exp))
     return max(ans)
 
-fmax=max(upper_abs(v*iv.mpf(str(s))) for v,s in zip(fi,rs))
-box=xi.copy();ball=iv.mpf([str(-radius),str(radius)])
-for i,sc in zip(cols,cs):box[i]+=iv.mpf(str(sc))*ball
+fmax=max(upper_abs(v*bscalar(str(s))) for v,s in zip(fi,rs))
+box=xi.copy();ball=bscalar([str(-radius),str(radius)])
+for i,sc in zip(cols,cs):box[i]+=bscalar(str(sc))*ball
 _,Ji=operator_jacobian(itw,box,orders=differential_orders(itw))
 lookup={int(i):j for j,i in enumerate(itw.ifree)}
 with localcontext() as ctx:
@@ -66,12 +71,12 @@ with localcontext() as ctx:
     for i in range(n):
         total=Decimal(0)
         for j,c in enumerate(cols):
-            dij=Ji[i,lookup[int(c)]]*iv.mpf(str(rs[i]))*iv.mpf(str(cs[j]))-iv.mpf(str(A[i,j]))
+            dij=Ji[i,lookup[int(c)]]*bscalar(str(rs[i]))*bscalar(str(cs[j]))-bscalar(str(A[i,j]))
             total+=upper_abs(dij)
         emax=max(emax,total)
     q=eta+cn*emax;beta=cn*fmax;selfmap=beta+q*radius
 passed=q<Decimal('0.5') and selfmap<radius
-record=dict(source=source,N=N,K=K,digits=digits,rows=n,radius=str(radius),scaled_residual_bound=str(fmax),
+record=dict(source=source,N=N,K=K,digits=digits,backend='directed_decimal' if os.environ.get('X1_DIRECTED','0')=='1' else 'mpmath_iv',rows=n,radius=str(radius),scaled_residual_bound=str(fmax),
     preconditioner_norm_bound=str(cn),point_defect_bound=str(eta),jacobian_box_difference_bound=str(emax),
     contraction_bound=str(q),newton_displacement_bound=str(beta),selfmap_bound=str(selfmap),
     selected_full_columns=[int(v) for v in cols],passed=passed,seconds=round(time.monotonic()-t,2))

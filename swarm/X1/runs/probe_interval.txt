@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/home/d92/Code/mhd/swarm/X1/probe_interval.py", line 11, in <module>
+    r,J=operator_jacobian(tw,xf,orders=differential_orders(tw))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/swarm/X1/operator_jacobian.py", line 59, in operator_jacobian
+    t[sh:]=ring.red(t[sh:]-ring.red(fac*A[d,:v-sh]))
+                                    ~~~^~~~~~~~~~~
+  File "/home/d92/Code/mhd/.venv/lib/python3.12/site-packages/mpmath/ctx_iv.py", line 257, in lop_real
+    if not isinstance(t, ctx._types): t = ctx.convert(t)
+                                          ^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/.venv/lib/python3.12/site-packages/mpmath/ctx_iv.py", line 435, in convert
+    a = convert_mpf_(a, ctx.prec, round_floor)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/.venv/lib/python3.12/site-packages/mpmath/ctx_iv.py", line 35, in convert_mpf_
+    raise NotImplementedError
+NotImplementedError

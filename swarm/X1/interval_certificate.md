@@ -57,6 +57,22 @@ construction supplies only the rational center/preconditioner choices. Those
 choices do not need rigorous error estimates: the outward bounds subsequently
 verify their adequacy.
 
+The optional faster `directed_interval.py` backend performs every elementary
+lower endpoint operation with an independent Decimal ROUND_FLOOR context and
+every upper operation with ROUND_CEILING. Multiplication selects the minimum
+of four downward products and maximum of four upward products, with equivalent
+two-product shortcuts when both input signs are known. Reciprocal endpoints
+are 1/upper (down) and 1/lower (up), and intervals containing zero are rejected.
+Negation uses exact `copy_negate`. Fourier constants are initialized by the
+mpmath interval construction above, then their exact binary rational endpoints
+are divided in the appropriate directed decimal context. No ordinary rounded
+transcendental value enters this backend. The inclusion proof therefore follows
+by induction through the same expression tree. `check_interval_arithmetic.py`
+also compares1000 random sign cases against exact Fractions, and the complete
+K14 backend check compares all residual and Jacobian entries against higher
+precision decimal evaluations. These tests supplement, not replace, the
+directed-arithmetic argument.
+
 ## Scope
 
 Even a successful certificate establishes only this finite radial/Taylor jet.

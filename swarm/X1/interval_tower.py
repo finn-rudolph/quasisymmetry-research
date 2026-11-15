@@ -34,6 +34,7 @@ class IntervalRing(Ring):
         super().__init__(K,0);mp.iv.dps=digits;self.digits=digits
     def scalar(self,x):
         if hasattr(x,'_mpi_'):return x
+        if isinstance(x,(tuple,list)):return mp.iv.mpf([str(v) for v in x])
         if isinstance(x,Fraction):return mp.iv.mpf(x.numerator)/x.denominator
         return mp.iv.mpf(str(x))
     def vector(self,x):

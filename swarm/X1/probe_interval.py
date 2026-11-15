@@ -1,12 +1,16 @@
 """Small enclosure/timing test before attempting a contraction certificate."""
-import json,time
+import json,time,os
 from decimal import Decimal
 import numpy as np
 from interval_tower import IntervalTower
 from decimal_tower import DecimalTower
 from operator_jacobian import operator_jacobian,differential_orders
 d=json.load(open('swarm/X1/runs/decimal_N4_K14_pl1_s1.json'))
-t=time.monotonic();tw=IntervalTower(4,14,True,digits=120)
+t=time.monotonic()
+if os.environ.get('X1_DIRECTED','0')=='1':
+    from directed_interval import DirectedTower
+    tw=DirectedTower(4,14,True,digits=120)
+else:tw=IntervalTower(4,14,True,digits=120)
 xf=np.array([tw.r.scalar(v) for v in d['xf']],dtype=object)
 r,J=operator_jacobian(tw,xf,orders=differential_orders(tw))
 print('INTERVAL seconds',time.monotonic()-t,'shape',J.shape,flush=True)

@@ -12,8 +12,9 @@ from operator_jacobian import operator_jacobian,differential_orders
 from decimal_linear import solve as linear_solve
 
 N,K,planar,seed,steps=map(int,sys.argv[1:6]); planar=bool(planar);digits=int(os.environ.get('X1_DIGITS','100'))
+infl=os.environ.get('X1_INFL','0')=='1'
 mp.mp.dps=digits;getcontext().prec=digits
-tw=DecimalTower(N,K,planar,digits=digits); mod=Tower(N,K,65537,planar)
+tw=DecimalTower(N,K,planar,infl,digits=digits); mod=Tower(N,K,65537,planar,infl)
 xf=np.full(tw.nfull,Decimal(0),dtype=object)
 source=sys.argv[6] if len(sys.argv)>6 else ''
 if source.endswith('.npz'):
@@ -23,7 +24,7 @@ if source.endswith('.npz'):
             ns=tw.sl[nm];L=min(sl.stop-sl.start,ns.stop-ns.start)
             xf[ns.start:ns.start+L]=[Decimal(str(v)) for v in dd['xf'][sl.start:sl.start+L]]
 elif source.endswith('.json'):
-    dd=json.load(open(source));old=Tower(dd['N'],dd['K'],0,dd['planar'])
+    dd=json.load(open(source));old=Tower(dd['N'],dd['K'],0,dd['planar'],dd.get('infl',False))
     for nm,sl in old.sl.items():
         if nm in tw.sl:
             ns=tw.sl[nm];L=min(sl.stop-sl.start,ns.stop-ns.start)
@@ -35,8 +36,9 @@ else:
         for j in range(sz):xf[sl.start+j]=Decimal(int(rng.integers(-3,4)))/Decimal(10)**(j+1 if sz==K+1 else 1)
     xf[~tw.free]=Decimal(0);xf[tw.sl['sig'].start]=Decimal(1);xf[tw.sl['sig'].start+1]=Decimal(1)
     xf[tw.sl['kap'].start]=Decimal(1);xf[tw.sl['j1'].start]=Decimal(1);xf[tw.sl['P1'].start]=Decimal(1)
-norm_slots={'sig1':tw.sl['sig'].start+1,'kap0':tw.sl['kap'].start,'j1':tw.sl['j1'].start,'P1':tw.sl['P1'].start}
-fixed={norm_slots[nm] for nm in os.environ.get('X1_FIX','sig1,kap0,j1,P1').split(',') if nm}
+    if infl:xf[tw.sl['sig'].start+1]=Decimal(0);xf[tw.sl['sig'].start+2]=Decimal(1)
+norm_slots={('sig2' if infl else 'sig1'):tw.sl['sig'].start+(2 if infl else 1),'kap0':tw.sl['kap'].start,'j1':tw.sl['j1'].start,'P1':tw.sl['P1'].start}
+fixed={norm_slots[nm] for nm in os.environ.get('X1_FIX',('sig2' if infl else 'sig1')+',kap0,j1,P1').split(',') if nm}
 guard=Decimal(os.environ.get('X1_GUARD','0'))
 _,Jm=mod.jacobian(mod.random(seed));live=set(mod.ifree[np.any(Jm,axis=0)])
 idx=np.array([i for i in tw.ifree if i not in fixed and i in live]); D=np.full((tw.nfull,len(idx)),Decimal(0),dtype=object);D[idx,np.arange(len(idx))]=Decimal(1)
@@ -50,25 +52,30 @@ opcols=[lookup[int(i)] for i in idx]
 start=time.monotonic(); rs=None
 reuse=int(os.environ.get('X1_REUSE','0')); last_j=-100000; refresh=True; cached_j=None
 target=Decimal(os.environ.get('X1_TARGET','1e-65'))
-out=f'swarm/X1/runs/decimal_N{N}_K{K}_pl{int(planar)}_s{seed}.json'
+out=f'swarm/X1/runs/decimal_N{N}_K{K}_pl{int(planar)}_s{seed}'+('_infl' if infl else '')+'.json'
 
 def norm(r):return sum(v*v for v in r).sqrt()
 def save(status,r):
-    with open(out,'w') as f:json.dump(dict(N=N,K=K,planar=planar,digits=digits,seed=seed,status=status,rawmax=str(max(abs(v) for v in r)),xf=[str(v) for v in xf]),f,indent=2)
+    with open(out,'w') as f:json.dump(dict(N=N,K=K,planar=planar,infl=infl,digits=digits,seed=seed,status=status,rawmax=str(max(abs(v) for v in r)),xf=[str(v) for v in xf]),f,indent=2)
 
 for it in range(steps+1):
     t=time.monotonic()
     fresh=refresh or not reuse or it-last_j>=reuse
     if not fresh:
         r,_=tw.residual(xf);J=cached_j
-    elif os.environ.get('X1_OPERATOR','1')=='1':
+    elif not infl and os.environ.get('X1_OPERATOR','1')=='1':
         r,J=operator_jacobian(tw,xf,include_constants='X1_FREE_MIN' not in os.environ,orders=differential_orders(tw));J=J[:,opcols]
     else:
         r,J=tw.residual(xf,D)
     # Decimal arithmetic throughout, including zeros that originated in unused tangent blocks.
     J=np.array([[tw.r.scalar(v) for v in row] for row in J],dtype=object)
     if fresh:cached_j=J;last_j=it;refresh=False
-    if rs is None:rs=np.array([Decimal(1)/max(Decimal(1),abs(v),max(abs(a) for a in row)) for v,row in zip(r,J)],dtype=object)
+    if rs is None:
+        Jscale=J
+        if os.environ.get('X1_LSQ','0')=='1':
+            cs0=np.array([max(Decimal(1),abs(xf[i])) for i in idx],dtype=object)
+            Jscale=J*cs0[None,:]
+        rs=np.array([Decimal(1)/max(Decimal(1),abs(v),max(abs(a) for a in row)) for v,row in zip(r,Jscale)],dtype=object)
     nr=norm(r*rs);raw=max(abs(v) for v in r)
     print('ITER',it,'scaled',f'{nr:.8E}','rawmax',f'{raw:.8E}','fresh_jac',fresh,'eval_seconds',round(time.monotonic()-t,2),'elapsed',round(time.monotonic()-start,2),flush=True)
     save('running',r)
@@ -76,7 +83,7 @@ for it in range(steps+1):
     if it==steps:save('iteration_limit',r);break
     sc=np.array([max(Decimal(1),abs(xf[i])) for i in idx],dtype=object)
     A=J*sc[None,:]
-    row=np.array([Decimal(1)/max(max(abs(v) for v in vrow),Decimal('1e-90')) for vrow in A],dtype=object)
+    row=rs if os.environ.get('X1_LSQ','0')=='1' else np.array([Decimal(1)/max(max(abs(v) for v in vrow),Decimal('1e-90')) for vrow in A],dtype=object)
     A=A*row[:,None];b=r*row
     diagnostic={};threshold=Decimal(os.environ['X1_RANK_TOL']) if 'X1_RANK_TOL' in os.environ else None
     zz,linrank,pivcols=linear_solve(A,-b,return_pivots=True,threshold=threshold,diagnostics=diagnostic)
