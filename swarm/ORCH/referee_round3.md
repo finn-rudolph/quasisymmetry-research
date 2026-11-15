@@ -393,3 +393,37 @@ directions are invisible one level up) and L - 3 at the axisymmetric seed. As re
 - Reading: vacuum class (b) jets, if generic, end one stage before M2/M9's MHS class-(b) jets. Turning the count into
   a theorem would give local (formal) nonexistence of non-symmetric weakly QS vacuum fields with C != 0.
 - Near-axis tower about a 3D axis (second aim): not run.
+
+## X2 (Codex; Theorem C, general form: Lemma D3), ended 14 Nov
+
+Read `swarm/X2/theorem.md` completely; Sections 2-8 checked by hand except the expansion behind (5.3)/(5.5), which is
+a symbolic identity. Rerun here: `symbolic_high.py` (sympy, arbitrary functions chi, eta, W1, W2, f1 and arbitrary
+traceless M with a0 = (1, 0, d), arbitrary Q, e): [z^4] zeta2 = v_xx/8, [z^4] div zeta2 = 0, R4 = 0,
+R3 + 5 G_x = 0 identically; `operator_identity.py`: (5.4) is an identity for arbitrary B and symmetric h (literal
+zero); `certify.py` at a third prime p = 16777213: seeds A, C, D and the truncated non-symmetric solution jet all give
+top-1..3 nullities [17, 30, 36], 6 survivors equal to the full depth-three leading space, ALL CHECKS PASSED.
+
+**Lemma D3 and Theorem C (general form): ACCEPTED.**
+- Correction of the orchestrator's brief: the seed value needed is 36 (top three blocks), not 37 (top four). X2 is
+  right.
+- Curvature-lift lemma (Sec. 3): correct and the key new tool. At a flat background in Cartesian coordinates the
+  linearised Ricci operator has constant coefficients, so an allowed jet satisfying the rows is S(zeta); the trace
+  defect of the forced next-degree lift, corrected by k = -(T/2) delta_perp (still allowed), has Raychaudhuri value
+  dRic_zz(k) = d_z^2 div zeta_{q+2}, which equals the (lift-independent) Raychaudhuri residual of the original jet.
+  So div zeta_{q+2} is z-affine and can be removed with the free transverse fields.
+- X0 = {zeta0 = (rot chi, -chi_y/d)}: a0.zeta0 = 0 makes the level-1 Raychaudhuri symbol vanish identically (not only
+  harmonic); dim m + 3 = 10; U = -(1/2) d_x zeta0 (checked by hand from M12 5b(2)), so the z^2 residual at level 2
+  vanishes. Pair space >= (m + 3) + (m + 9).
+- Cubic cancellation (Sec. 5): checked that `symbolic_high.py` implements exactly h(B,B) = 0 at degree m + 2 and
+  L_B sigma = 0 at degree m + 1 with the true 2-jet of B, that the parametrisation of zeta1 (U forced, V_perp =
+  (f, 0) + rot eta, V_z = -g.Kr, W arbitrary) is the general divergence-free first lift plus the frozen kernel, and
+  that every term it drops (the 3-jet of B, H(r), the low integration constants, a_2, M_2) only affects z-degree
+  <= 2 of the residual. G = [z^3] div zeta2 vanishes because the pair satisfies the level-2 Raychaudhuri rows
+  (curvature-lift lemma), hence R3 = R4 = 0.
+- Count (Sec. 6): (2m + 12) - m + (m + 10) = 2m + 22 = 36 at N = 9; the z^2 residual mod t-affine is independent of
+  the lift choices. Over-Q argument (7.1): the seven relabelling vectors plus D3 give dim_Q ker M9 >= 43, the modular
+  minor gives <= 43; correct. Section 8 = M12 Section 2 with K = 6.
+- Hypotheses as stated: C^12 adapted coefficients, adapted 11-jet near A, C, D (or the Zariski-open set of Sec. 7:
+  C0 != 0, a.B != 0, a_perp != 0, frozen Raychaudhuri ranks 15, 17 at degrees 8, 9, the 507-minor), grad p != 0.
+- With M12, class (c) near the Solov'ev seeds is now locally rigid in both forms (Boozer and symmetry-field /
+  general). Not covered: jets away from the open set, C = 0.
