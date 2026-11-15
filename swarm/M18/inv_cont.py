@@ -135,37 +135,38 @@ def diagnostics(S, X, cm, rm):
                 lev2=float(np.linalg.norm(X[S.collev == 2])), maxcoef=float(np.abs(X).max()))
 
 
-S = Stage(Lstart, None)
-cm, rm = masks(S)
-X = np.zeros(S.nunk)
-X[cm] = rng.normal(size=cm.sum())
-X[cm & (S.collev >= 3)] *= 0.3
-X, ok, nG = gn(S, X, cm, rm, maxit=80)
-print(f"stage {Lstart}: converged {ok} |F| {nG:.2e}", flush=True)
-if os.environ.get('M18_FIXCROSS'):
-    CROSS['c2'] = cross2(S, X)
-    print(f"fixing |dF x dG|^2(0) = {CROSS['c2']:.4f}", flush=True)
-log = []
-for L in range(Lstart, Lmax + 1):
-    if L > Lstart:
-        S2 = Stage(L, None)
-        cm2, rm2 = masks(S2)
-        Xp = np.zeros(S2.nunk)
-        Xp[S2.collev < L] = X            # same ordering of lower-level unknowns
-        F0 = S2.residual(Xp)
-        okall = True
-        for tau in np.linspace(0, 1, 11)[1:]:
-            Xp, ok, nG = gn(S2, Xp, cm2, rm2, F0=F0, tau=tau)
-            if not ok:
-                okall = False
-        Xp, ok, nG = gn(S2, Xp, cm2, rm2, maxit=60)
-        S, cm, rm, X = S2, cm2, rm2, Xp
-        print(f"stage {L}: homotopy ok {okall}, final converged {ok} |F| {nG:.2e}", flush=True)
-    d = diagnostics(S, X, cm, rm)
-    d['L'] = L
-    log.append(d)
-    print(f"  L={L}: res {d['res_all']:.1e} (anti rows {d['res_anti']:.1e}), dim T Z_inv {d['dim_inv_tangent']} "
-          f"gap {d['gap'][0]:.1e}|{d['gap'][1]:.1e}, sigma {d['sigma']:.3f}, G0 {d['G0']:.1e}, |dFxdG| {d['FxG']:.3f}, "
-          f"lev2 {d['lev2']:.2f}, max {d['maxcoef']:.1f}", flush=True)
-    np.save(os.path.join(OUT, f"inv_s{seed}_L{L}.npy"), X)
-json.dump(log, open(os.path.join(OUT, f"inv_cont_s{seed}.json"), 'w'), indent=1)
+if __name__ == '__main__':
+    S = Stage(Lstart, None)
+    cm, rm = masks(S)
+    X = np.zeros(S.nunk)
+    X[cm] = rng.normal(size=cm.sum())
+    X[cm & (S.collev >= 3)] *= 0.3
+    X, ok, nG = gn(S, X, cm, rm, maxit=80)
+    print(f"stage {Lstart}: converged {ok} |F| {nG:.2e}", flush=True)
+    if os.environ.get('M18_FIXCROSS'):
+        CROSS['c2'] = cross2(S, X)
+        print(f"fixing |dF x dG|^2(0) = {CROSS['c2']:.4f}", flush=True)
+    log = []
+    for L in range(Lstart, Lmax + 1):
+        if L > Lstart:
+            S2 = Stage(L, None)
+            cm2, rm2 = masks(S2)
+            Xp = np.zeros(S2.nunk)
+            Xp[S2.collev < L] = X            # same ordering of lower-level unknowns
+            F0 = S2.residual(Xp)
+            okall = True
+            for tau in np.linspace(0, 1, 11)[1:]:
+                Xp, ok, nG = gn(S2, Xp, cm2, rm2, F0=F0, tau=tau)
+                if not ok:
+                    okall = False
+            Xp, ok, nG = gn(S2, Xp, cm2, rm2, maxit=60)
+            S, cm, rm, X = S2, cm2, rm2, Xp
+            print(f"stage {L}: homotopy ok {okall}, final converged {ok} |F| {nG:.2e}", flush=True)
+        d = diagnostics(S, X, cm, rm)
+        d['L'] = L
+        log.append(d)
+        print(f"  L={L}: res {d['res_all']:.1e} (anti rows {d['res_anti']:.1e}), dim T Z_inv {d['dim_inv_tangent']} "
+              f"gap {d['gap'][0]:.1e}|{d['gap'][1]:.1e}, sigma {d['sigma']:.3f}, G0 {d['G0']:.1e}, |dFxdG| {d['FxG']:.3f}, "
+              f"lev2 {d['lev2']:.2f}, max {d['maxcoef']:.1f}", flush=True)
+        np.save(os.path.join(OUT, f"inv_s{seed}_L{L}.npy"), X)
+    json.dump(log, open(os.path.join(OUT, f"inv_cont_s{seed}.json"), 'w'), indent=1)

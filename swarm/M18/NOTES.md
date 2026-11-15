@@ -49,3 +49,11 @@ u_{k-1} -> k; stage L = levels <= L. Tools: import swarm/M16/vj.py (exact mod p 
     2-jet; stage 9: [3,7,9,9,9,9,9,12,19] (same structure as M16's generic jets). Jets: runs/inv_s1_L*.npy.
   => CLAIM (numerical, clean ranks): non-symmetric, rank-two, stellarator-symmetric vacuum witness jets exist through
     stage 10, at G = 0 (outside U). Stage-10 overdetermination is beaten on the invariant locus.
+- inv_branch.py (float, clean gaps) at X9 = stage-9 truncation of the invariant stage-10 jet (runs/inv_s1_L10.npy):
+  full Z_9 smooth there with the GENERIC dimension 33 (gap 6.4e-9|1.4e-15): the invariant jets lie on M16's generic
+  component. dPhi_6 is equivariant: invariant block 12 conditions on 19 tangent dims, rank 12 (kernel 7 = family 1
+  + inv gauge 3 + inv junk 3); anti-invariant block 16 conditions on 14 dims, rank 10, kernel 4 (= rotations about
+  y,z + 2 anti-invariant junk), gap 3.1e-4|2.4e-14. => the stage-10 zero set near the family is exactly its
+  gauge/junk orbit (Zariski tangent dim 11 = orbit dim, so locally irreducible and smooth); G(0) = 0 on all of it:
+  NO stage-10 jets on U near the stellarator family (CLAIM, float). Any proof that stage 10 forces symmetry must
+  use G != 0 (dF^dG != 0 and sigma != 0 are not enough).
