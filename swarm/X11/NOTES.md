@@ -544,3 +544,30 @@ fiber-gap guard4 persists; weak negative curvature (~-7e-16 versus maximum
 6.6e-12) is not yet validated. After this round, check endpoint with tighter
 stage10 retractions and FD before calling it either a floor or a saddle.
 Then C/x5 continuations. Current sole active job52661; no other jobs.
+
+01:11 ET: M2_equil2 completed22 accepted steps, f1.100626259e-8,
+c1.98e-12,E=.0170395,G=.186220,K4=.0603232,es=.612606,C/u=.630073,
+growth1.776/6.000,s46/s1=4.308e-11. Final M10/fiber gaps4.357/5.227;
+the latter fluctuates strongly between checkpoints, so it is not itself a
+geometric invariant. Relativegradient6.33, smallestH~-3.61e-16 vsmax6.82e-12.
+M2_endpoint_fd now active, session84521, tighter initialtol1e-14 and FD.
+unit_chart check now respects a tighter --tol while retaining old default1e-12.
+
+01:14 ET: M2_endpoint_fd ended. Weak-direction HVP errors30.8x/53.6x;
+scalar curvatures -7.59e-16/-4.12e-16 vsAD-3.65e-16. Strong-direction
+errors2.22%/2.12%. The weak Hessian is not controlled; cannot classify a
+minimum. Tight targetdoesnotachieve tighter constraint after fiber reopt:
+c stays~1.6e-12. Test one final internal row+column scaling variant,
+M2_rowcol_fd, to see whether the remaining inverse conditioning is fixable.
+Rows of the actual residual/objective are unchanged; multipliers use R U
+instead of U, consistent with P=D V S^-1 U^T R. No other active job.
+
+01:16 ET: M2 row/column audit complete. Norm1.100626426e-8 agrees with the
+saved endpoint to1.5e-7 relative. Weak scalar curvatures remain negative
+(-3.77e-16/-2.86e-16 vsAD-3.58e-16), but full HVP errors .495/1.289
+remain large; strong direction is much better. Row scaling raises M10 gap
+to5.51 but lowers the numerical fiber gap to3.64, below the chosen guard4.
+No positive stationary minimum; derivative precision remains inadequate
+for the weak directions. M2 continuation is left unresolved, not classified
+as an unavoidable physical boundary. Next current job unit_C_equil, 600s
+budget/1200s hard limit, same original physical guards, column scaling only.

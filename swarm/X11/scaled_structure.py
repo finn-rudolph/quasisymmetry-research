@@ -9,7 +9,7 @@ import numpy as np
 from m15lib import gap_at,gap_rank,RANKS
 
 
-def structure(Bk,y,base_dim=None,verbose=False,ranks=RANKS):
+def structure(Bk,y,base_dim=None,verbose=False,ranks=RANKS,row_equilibrate=False):
     St=Bk.St;F=St.F(y);J=St.J(y)
     cL,cH,cZ,rlo,rhi,rnew=Bk.cL,Bk.cH,Bk.cZ,Bk.rlo,Bk.rhi,Bk.rnew
     u,s,vt=np.linalg.svd(J[np.ix_(rlo,cL)],full_matrices=True)
@@ -17,8 +17,14 @@ def structure(Bk,y,base_dim=None,verbose=False,ranks=RANKS):
     M=J[np.ix_(rhi,cH)]
     mn=np.linalg.norm(M,axis=0)
     mc=np.where(mn>0,1/np.maximum(mn,1e-12),1.)
-    u1,s1,v1t=np.linalg.svd(M*mc[None,:],full_matrices=True)
-    k10=ranks['m10'];U10=u1[:,:k10];U10p=u1[:,k10:];S10v=s1[:k10]
+    T=M*mc[None,:];rw=np.ones(len(M))
+    if row_equilibrate:
+        rn=np.linalg.norm(T,axis=1)
+        rw=1/np.maximum(rn,max(np.max(rn)*1e-4,1e-12))
+    u1,s1,v1t=np.linalg.svd(rw[:,None]*T,full_matrices=True)
+    # P = D V S^-1 U^T R. Store R U so the original-row correction
+    # and multiplier formulas remain valid. R U_null spans ker(M^T).
+    k10=ranks['m10'];U10=rw[:,None]*u1[:,:k10];U10p=rw[:,None]*u1[:,k10:];S10v=s1[:k10]
     V10=mc[:,None]*v1t[:k10].T;N10=mc[:,None]*v1t[k10:].T
     JhL=J[np.ix_(rhi,cL)];Bc=U10p.T@JhL@T6
     u2,s2,v2t=np.linalg.svd(Bc,full_matrices=True)
@@ -45,7 +51,9 @@ def structure(Bk,y,base_dim=None,verbose=False,ranks=RANKS):
                 gaps=dict(lo=(klo,gap_at(s,klo)),m10=(k10,gap_at(s1,k10),s1[k10-1]/s1[0]),
                           cond=(k2,g2,s2[k2-1],s2[k2] if k2<len(s2) else 0),f=(kf,gap_at(sf,kf))),
                 base_sv=s2[k2:],cond_sv=s2,
-                scaling=dict(m10_range=[float(min(mc)),float(max(mc))],
+                scaling=dict(row_equilibrated=bool(row_equilibrate),
+                             m10_range=[float(min(mc)),float(max(mc))],
+                             row_range=[float(min(rw)),float(max(rw))],
                              fiber_range=[float(min(fc)),float(max(fc))],
                              m10_null_error=float(np.linalg.norm(M@N10)),
                              fiber_null_relative=float(sf[kf]/sf[0])))

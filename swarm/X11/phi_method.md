@@ -113,3 +113,13 @@ Extremal AD Hessian values are -.06855808/.32010657. Negative-direction HVP
 errors at h=.001/.00025 are .545%/1.535%; positive errors .296%/2.416%.
 Thus scaling is helpful but does not supply a precision certificate or remove
 the compatibility fiber's conditioning issue. See phi_D_scaled_check.txt.
+
+The optional internal row variant takes R M D=U S V^T with diagonal positive
+R. Use P=D V_1 S^-1 U_1^T R and N=D V_0. Then MP is a projection onto
+range M, MN=0, and R U_0 spans ker(M^T). Storing R U_1 and R U_0 in the
+original formulas gives both the original-row correction and multiplier
+solves; the residual function differentiated by AD is unchanged. Indeed
+P^T G_high is a particular multiplier whenever G_high is in range M^T,
+and the remaining multiplier is expanded in R U_0. This proves algebraic
+equivalence at exact constant rank. Numerical errors and row-scaled singular
+ratios still require separate audits. The CLI flag is --equilibrate-rows.

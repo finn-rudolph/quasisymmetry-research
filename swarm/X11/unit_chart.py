@@ -104,6 +104,7 @@ def main():
     p.add_argument('--strain-min',type=float,default=.005)
     p.add_argument('--predict-correction',action='store_true')
     p.add_argument('--equilibrate',action='store_true')
+    p.add_argument('--equilibrate-rows',action='store_true')
     p.add_argument('--tol',type=float,default=3e-12);p.add_argument('--accept-tol',type=float,default=1e-10)
     p.add_argument('--polish-strong',type=int,default=0)
     p.add_argument('--seconds',type=float,default=0)
@@ -133,10 +134,11 @@ def main():
     else:St=base
     Bk=Blocks(St);Bk.ranks=dict(lo=197+int(args.es_gauge)+int(args.E_face is not None),m10=572,f=233)
     Bk.base_dim=7 if args.E_face is not None else 8;EH=ExactHessian(Bk)
-    if args.equilibrate:
+    if args.equilibrate or args.equilibrate_rows:
         from scaled_structure import structure as eq_structure
-        search._eh_module.structure=eq_structure
-        print('COLUMN_EQUILIBRATION enabled; row norms and physical guards unchanged',flush=True)
+        search._eh_module.structure=functools.partial(eq_structure,row_equilibrate=args.equilibrate_rows)
+        print('COLUMN_EQUILIBRATION enabled; internal row scaling',args.equilibrate_rows,
+              '; original residual norms and physical guards unchanged',flush=True)
     search.all_metrics=unit_metrics
     original_guards=search.guards
     def run_guards(rec):
@@ -152,7 +154,7 @@ def main():
         return out
     search.guards=run_guards
     if args.check:
-        y,nc,D=feasible_optimal(Bk,y,tol=1e-12,its=6)
+        y,nc,D=feasible_optimal(Bk,y,tol=min(args.tol,1e-12),its=6)
         rec=unit_metrics(Bk,y,D);g,H,hi=EH(y,D)
         rec.update(constraint=nc,gradient=float(np.linalg.norm(g)),hessian_eigenvalues=np.linalg.eigvalsh(H).tolist())
         print('UNIT_CHECK',json.dumps(rec),flush=True)
