@@ -1,6 +1,6 @@
 # X11 notes
 
-Status: active (2026-11-15, 03:45 ET). Two fresh feasible stage10 branches
+Status: active (2026-11-15, 03:56 ET). Two fresh feasible stage10 branches
 completed; B/E/near-seed paths approach chosen guards. D guard sensitivity
 escapes its first magnetic ratio guard and stalls near fiber conditioning.
 No stage11 zero or inactive-guard positive minimum. M2 and C followups and
@@ -13,10 +13,12 @@ ended. Scaled Phi adds13 accepted steps, .01334->.00110486, ending near
 the fiber-gap guard with7 explicit gap rejections. Its QR-basis control
 failed and ended. X5 round4 ended14 steps at3.23986e-8,E.279531,
 K4.012599,relativegradient3.376/Newtonnorm.839: not stationary. Current
-sole heavy job41423 tests original-chart descent from the improved Phi
-endpoint (300s budget, same weak K4/absolute-sigma guards as D).
-Then resume X5 with tighter stage10 target and a longer monitored round
-to seek an actual guard encounter or numerical stall. All prior jobs ended.
+D/Phi restart ended two tiny steps at3.97694e-9 near its fiber-gap guard;
+block scaling control failed to improve the gap/derivatives. All D/Phi
+jobs ended. Starting unit_x5_equil5 with tighter stage10 target3e-14,
+3000s outer checkpoint budget/SW_TIMEOUT3600, unchanged acceptance/physical
+guards. Seek an actual guard encounter or numerical stall; keep polling
+and sync at most10min apart. All prior jobs ended.
 Do not declare the lane finished while these
 paths still yield useful accepted descent. Rebuild tables/plot and write
 result.md only when the remaining routes have been resolved or stalled.
@@ -953,3 +955,21 @@ job50621 from the fixed phi_to_chart_check source, with block scaling,
 12 corrections,target1e-14,FD base step.01 plus adaptive scaling and
 energy-curvature output. No adoption before value/gap/derivative control.
 All other jobs closed; next is tighter-correction X5 continuation.
+
+03:54 ET: block scaling does NOT improve the D/Phi bottleneck: gap4.02158
+versus4.02183, c1.42e-12, objective3.98548590e-9 (4.5e-6 relative change).
+First weak HVP error.991; scalar energy curvature-8.58e-16 vsAD-7.66e-16
+at h=.00720. Remaining controls active. Algebraic basis invariance is useful
+but does not establish adequate precision here. No new descent uses it yet.
+
+03:56 ET: D_blockscale_check ENDED. Weak HVP errors.991/1.284; strong
+.135/.616. Energy-curvature signs agree with AD, but magnitudes differ
+8--18%; full weak derivative not controlled. Gap unchanged4.0216: reject
+this as a remedy, retain the algebraic basis-invariance proof. D/Phi route
+is limited by numerical conditioning; its two tiny chart restart steps
+do not establish a minimum or exact obstruction.
+Start X5 round5 from round4 source, tr.1875 cap1.5,12 corrections/four
+stiff modes/six rounds/hold-signs, target3e-14 instead of2e-11. Acceptance
+stays1e-10. Planned3000s checkpoint/hard3600s gives room to reach an actual
+guard or practical numerical stall. Record every accepted decrease; do not
+claim a floor from an absolute tiny gradient or an isolated PD Hessian.
