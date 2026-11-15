@@ -973,3 +973,16 @@ stiff modes/six rounds/hold-signs, target3e-14 instead of2e-11. Acceptance
 stays1e-10. Planned3000s checkpoint/hard3600s gives room to reach an actual
 guard or practical numerical stall. Record every accepted decrease; do not
 claim a floor from an absolute tiny gradient or an isolated PD Hessian.
+
+03:59 ET: unit_x5_equil5 initial tighter-correction audit reproduces
+f3.239861806e-8 versus3.239861085e-8 (relative2.23e-7), c1.23e-12,
+E.279531,K4.012599. The requested3e-14 is a corrector target, not achieved
+post-fiber error. First trial still active; sole heavy job34789. Next sync
+due by04:06 ET at latest. Final artifacts/result.md remain pending.
+
+04:04 ET: tighter-correction X5 round5 has accepted2 steps,3.23986e-8->
+1.63236341e-8,c2.27e-12,E.17257,G.67789,K4.01333,es.26015,
+growth3.48/6.87,s46/s1=7.315e-9. The apparent initial delay was a long
+trial sequence, not a stall. Keep current settings; no stop requested.
+Only job34789 active. A consolidation draft is in report_draft.md, explicitly
+not final; update it and move to result.md only after the active lane ends.

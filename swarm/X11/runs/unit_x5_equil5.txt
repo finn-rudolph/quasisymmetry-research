@@ -1,1 +1,8 @@
 COLUMN_EQUILIBRATION enabled; internal row scaling False ; original residual norms and physical guards unchanged
+unit_x5_equil5 0: f=3.239861806e-08 c=1.23e-12 E=0.27953 G=0.80855 K4=0.0126 C/u=0.37092 es/u4=0.27455 growth=4.64/6.24 s46rel=5.982e-09 min_guard=fiber_gap:1.56 t=23.5
+  accepted=True eig=+1.913e-15..6.170e-10 grad=1.772e-15 trials=1 tr=0.188 last={'radius': 0.1875, 'ratio': 1.0427588993759507, 'constraint': 1.8234383815970166e-12, 'objective': 2.4094506357466194e-08, 'guards_violated': {}, 'polish_steps': 6, 'within_tr': True}
+unit_x5_equil5 1: f=2.409450636e-08 c=1.82e-12 E=0.21589 G=0.73232 K4=0.0134 C/u=0.36443 es/u4=0.27455 growth=4.06/6.47 s46rel=7.437e-09 min_guard=fiber_gap:1.6 t=171.4
+/home/d92/Code/mhd/.venv/lib/python3.12/site-packages/numpy/linalg/_linalg.py:2784: RuntimeWarning: overflow encountered in dot
+  sqnorm = x.dot(x)
+  accepted=True eig=+1.594e-15..4.518e-10 grad=1.660e-15 trials=2 tr=0.188 last={'radius': 0.1875, 'ratio': 0.8749918448083503, 'constraint': 2.271205818860584e-12, 'objective': 1.6323634115621113e-08, 'guards_violated': {}, 'polish_steps': 3, 'within_tr': True}
+unit_x5_equil5 2: f=1.632363412e-08 c=2.27e-12 E=0.17257 G=0.67789 K4=0.01333 C/u=0.3379 es/u4=0.26015 growth=3.48/6.87 s46rel=7.315e-09 min_guard=fiber_gap:1.78 t=297.3
