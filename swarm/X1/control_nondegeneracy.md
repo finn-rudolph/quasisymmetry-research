@@ -89,3 +89,10 @@ Hess(|B|)[B0,B0]=2, and D^2B[B0,B0] has nonzero normal component-2.
 Together with nonzero P1,j1, these data satisfy the stated finite-jet test.
 This conditional statement does not establish an inflection solution;
 residual checks and any existence certificates are separate evidence.
+
+The exact normalization values are not needed. With sig0=1, sig1=0 and
+any nonzero sig2,nu0,j1,P1, one has sig''(0)=2 sig2 and
+kap'(0)=-2 sig2 nu0. Thus the same curvature-zero finite-jet test applies
+to the free-physical-parameter controls. Likewise, at a generic point it
+suffices that sig1,kap0,j1,P1 are nonzero; this includes the separate S5K14
+certificate with negative P1. Pressure's sign does not enter either proof.

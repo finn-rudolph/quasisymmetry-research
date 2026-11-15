@@ -15,6 +15,7 @@ for p in (65537,786433):
         for nm,sz in tw.lay:
             if sz==K+1 and np.any(tw.free[tw.sl[nm]]):
                 xx[tw.sl[nm].start+29:tw.sl[nm].stop]=rng.integers(0,p,K-28)
+        tw.residual(xx)
         idx,J=high_matrix(tw,cache,K-14)
         D=np.zeros((tw.nfull,len(idx)),dtype=int);D[idx,np.arange(len(idx))]=1
         r,exact=tw.residual(xx,D)

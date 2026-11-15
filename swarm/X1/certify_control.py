@@ -21,6 +21,9 @@ x=np.array([Decimal(v) for v in data['xf']],dtype=object)
 
 def full_jacobian(tower,center):
     if not infl:return operator_jacobian(tower,center,orders=differential_orders(tower))
+    if N==4 and os.environ.get('X1_INFL_OPERATOR','0')=='1':
+        from inflection_jacobian import inflection_jacobian
+        return inflection_jacobian(tower,center,int(os.environ.get('X1_JAC_CHUNK','64')))
     # Keep interval tangent storage within the lane's memory allocation.
     chunk=int(os.environ.get('X1_JAC_CHUNK','48'));blocks=[]
     for start in range(0,len(tower.ifree),chunk):

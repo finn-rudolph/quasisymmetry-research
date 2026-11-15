@@ -36,8 +36,8 @@ for K in range(K0+1,target+1):
     idx=np.array([tw.sl[nm].start+k for nm,sz in tw.lay
         if sz==K+1 and np.any(tw.free[tw.sl[nm]]) for k in range(h,K+1)])
     if cache is not None:
-        cached_idx,J=high_matrix(tw,cache,h);assert np.array_equal(idx,cached_idx)
         r,_=tw.residual(xx)
+        cached_idx,J=high_matrix(tw,cache,h);assert np.array_equal(idx,cached_idx)
     else:
         D=np.zeros((tw.nfull,len(idx)),dtype=int);D[idx,np.arange(len(idx))]=1
         r,J=tw.residual(xx,D)

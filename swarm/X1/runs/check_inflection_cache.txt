@@ -1,0 +1,6 @@
+PASS {'prime': 65537, 'K': 43, 'rows': 141, 'columns': 60, 'seconds': 2.8114592549973167}
+PASS {'prime': 65537, 'K': 60, 'rows': 209, 'columns': 60, 'seconds': 5.319931259000441}
+PASS {'prime': 65537, 'K': 75, 'rows': 269, 'columns': 60, 'seconds': 8.601599467998312}
+PASS {'prime': 786433, 'K': 43, 'rows': 141, 'columns': 60, 'seconds': 11.402732221999031}
+PASS {'prime': 786433, 'K': 60, 'rows': 209, 'columns': 60, 'seconds': 13.839528368000174}
+PASS {'prime': 786433, 'K': 75, 'rows': 269, 'columns': 60, 'seconds': 17.126748232003592}

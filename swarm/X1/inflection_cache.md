@@ -60,3 +60,25 @@ The proof also holds over the two finite fields used here: all involved
 integer denominators are units, and their characteristic exceeds all
 Taylor degrees. Numerical cached continuation remains numerical evidence
 until independent residual verification and an existence certificate.
+
+## Full Jacobian at a fixed background
+
+The polynomial argument also recovers every full Jacobian column without
+fixing a low-data cache across backgrounds. Compute columns of degrees0..29
+and all profile constants by direct differentiation at the actual degreeK
+background (omitting structurally fixed coordinates). For a missing column
+j>=30, each required diagonal d=k-j satisfies d>=-R_n and
+d<=K-R_n-30. All fifteen probe entries at degrees15+a+d are available:
+their minimum is1 and maximum is29+d<=K-R_n-1. Thus the same polynomial
+interpolation recovers the missing entry. All point-row entries in those
+columns vanish. This proves `inflection_jacobian.py` for the full S4 map,
+including its general nonplanar version; no lower equation must vanish.
+It also justifies interval use, since every exact Jacobian in the input
+box obeys the same fixed linear reconstruction, and interval operations
+enclose that linear combination.
+
+Exact implementation checks passed at both primes65537 and786433:
+`check_inflection_cache.py` compares every tail entry at K43/60/75 after
+arbitrary background changes above degree28 and verifies finite affinity;
+`check_inflection_jacobian.py` compares every full entry at planarK34/75
+and nonplanarK43. Logs are in `runs/` under the corresponding names.

@@ -103,6 +103,9 @@ for it in range(steps+1):
         r=values(xf);J=cached_j
     elif not infl and os.environ.get('X1_OPERATOR','1')=='1':
         r,J=operator_jacobian(jac_tw,xf,include_constants='X1_FREE_MIN' not in os.environ,orders=differential_orders(jac_tw));J=J[:,opcols]
+    elif infl and N==4 and os.environ.get('X1_INFL_OPERATOR','0')=='1':
+        from inflection_jacobian import inflection_jacobian
+        r,J=inflection_jacobian(jac_tw,xf,int(os.environ.get('X1_JAC_CHUNK','64')));J=J[:,opcols]
     elif 'X1_JAC_CHUNK' in os.environ:
         blocks=[];chunk=int(os.environ['X1_JAC_CHUNK'])
         for offset in range(0,D.shape[1],chunk):
