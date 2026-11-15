@@ -63,21 +63,39 @@ Complete proof: `multipole_theorem.md`; independent proof/code audit:
 Reproduction: `multipole_certificate.py`; 16 cases recorded in
 `runs/multipole_certificates.json`. No finite jet is asserted to be a field.
 
-## 3. Entire separable vacuum family: invariant sector
+## 3. Entire separable vacuum family: full strain space
 
 **Theorem D.** Every additively separable axisymmetric harmonic profile
 
     chi=C phi+g(R)+h(z)
 
-on U has only axial Killing fields in its rotation-invariant V(B).
+on U has V(B) equal to the six-dimensional Euclidean Killing algebra,
+for all local analytic and formal modes, without angular-invariance,
+spectral, polynomial, or periodicity restrictions.
 Equivalently, harmonicity gives
 
     chi=C phi+a(z^2-R^2/2)+b z+d log R+e,
 
 and the result holds for all real parameters with aC!=0 (the other
-parameter branches have W=0). It applies to local C^6 modes and formal
-germs. No nonzero or generalized angular mode is excluded by this
-statement alone.
+parameter branches have W=0).
+
+For the normalized family phi+z^2-R^2/2+d log R, two selected stage9
+553-minor polynomials at spatial centers(1,1) and(2,1) have exact gcd
+(d^2+1)^2 overQ. Thus every real d admits a spatial center with a regular
+rank. The propagation lemma from Theorem C proves the full statement.
+The gcd proof combines exact rational matrix-power ranks, exact Q(i)
+nullities, and degree-preserving modular polynomial gcd; it does not
+infer real-root exclusion from modular positivity.
+
+Proof: `full_separable_theorem.md`; independent audit:
+`full_separable_audit.md`. Evidence: exact characteristic-zero rank and
+polynomial certificate, with independent equation assembly checked at
+eight center/parameter combinations. Reproduction and saved outputs:
+`full_separable_*.py`, `runs/full_separable_*`.
+
+There is also an independent smaller proof for the invariant sector,
+which applies even to local C^6 modes and formal germs. It gives only
+the two axial Killing fields in that sector:
 
 The invariant Taylor matrix through degree6 is84 by84; two exact Killing
 vectors and a universal top-degree tail bound its rank by81. Exact
@@ -85,7 +103,7 @@ vectors and a universal top-degree tail bound its rank by81. Exact
 For each parameter at least one center therefore has the required rank;
 moving-center identities prove the actual/formal germ conclusion.
 
-Proof: `vacuum_profiles.md`. Evidence: exact Q polynomial determinants,
+Invariant-sector proof: `vacuum_profiles.md`. Evidence: exact Q polynomial determinants,
 gcd, symbolic strain/guard identities and written proof. Reproduction:
 `vacuum_separable_certificate.py` and `vacuum_separable_check.py`; outputs
 under `runs/vacuum_separable_*`.
@@ -139,6 +157,6 @@ No codimension or finite-union theorem for the full exceptional locus is
 proved. The new finite differential criterion reduces the vacuum question
 but does not solve its nonlinear coefficient identities.
 
-One bounded follow-up is currently testing a full-mode extension of
-Theorem D. Its outcome will be recorded in result.md and, if proved,
-in an additional theorem here before the lane ends.
+The full-mode extension of the separable theorem is included above.
+All bounded computations have completed; final audit files and result.md
+record the finished lane state.

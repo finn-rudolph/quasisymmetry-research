@@ -1,0 +1,43 @@
+{
+  "records": [
+    {
+      "R0": 1,
+      "z0": 1,
+      "rank_A1_Q": 316,
+      "interpolation_degree_bound": 320,
+      "exact_parameter_seed_residuals_zero": true,
+      "independent_assembly_parameters": [
+        0,
+        1,
+        7,
+        13403
+      ],
+      "withheld_interpolation_parameters": [
+        -1,
+        577,
+        39992
+      ],
+      "passed": true
+    },
+    {
+      "R0": 2,
+      "z0": 1,
+      "rank_A1_Q": 316,
+      "interpolation_degree_bound": 321,
+      "exact_parameter_seed_residuals_zero": true,
+      "independent_assembly_parameters": [
+        0,
+        1,
+        7,
+        13403
+      ],
+      "withheld_interpolation_parameters": [
+        -1,
+        577,
+        39992
+      ],
+      "passed": true
+    }
+  ],
+  "seconds": 3.0269124507904053
+}

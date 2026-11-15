@@ -13,6 +13,7 @@ print('built',time.time()-start,flush=True)
 M0=fmpq_mat(B0);M1=fmpq_mat(B1)
 print('begin solve',flush=True)
 N=M0.solve(M1)
+assert M0*N==M1
 print('solved',time.time()-start,flush=True)
 Nk=N;records=[]
 for k in range(1,args.powers+1):

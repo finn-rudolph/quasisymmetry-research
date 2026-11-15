@@ -1,0 +1,19 @@
+{
+  "records": [
+    {
+      "R0": 1,
+      "z0": 1,
+      "rank_minor_mod": 551,
+      "rank_full_mod": 553,
+      "rank_Qi": 551
+    },
+    {
+      "R0": 2,
+      "z0": 1,
+      "rank_minor_mod": 551,
+      "rank_full_mod": 553,
+      "rank_Qi": 551
+    }
+  ],
+  "seconds": 4.063580751419067
+}

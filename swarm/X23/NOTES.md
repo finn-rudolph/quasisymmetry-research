@@ -1,8 +1,8 @@
 # X23 working memory
 
-Status: active, 2026-11-15. Three new exact classification exclusions and
-a finite vacuum differential criterion proved; final strengthening running.
-No nonsymmetric field candidate.
+Status: FINISHED, 2026-11-15. Exact partial classification completed;
+result.md and theorem.md are the handoff. No nonsymmetric field candidate.
+All runs ended normally; all agents completed; no active process.
 
 ## Scope and protocol
 
@@ -81,11 +81,34 @@ even at shear-zero centers. General pressure finite type remains open.
 `vacuum_finite_audit.md` independently accepts all finite-criterion proofs
 under their precise scope. No general pressure finite type imported.
 
-Current single heavy job: pressure_classification agent tries full-stage9
-parameter-polynomial minors for separable+d logR family (all V modes),
-each run capped180s. First553 determinant has degree277 mod40009; exactQ
-ranks of N=(A0^-1 A1) powers1..8 are316,297,287,281,279,278,277,277,
-so true degree<=277 and reduction preserves degree. Second center(2,1)
-computed degree279 mod40009. Modular gcd pending; if1, Gauss lemma will
-certify coprimality overQ and every real parameter. Finite-type agent
-independently audits this route. No other run active.
+Full separable extension SUCCEEDED, all runs ended: two stage9 553-minor
+polynomials at(1,1),(2,1) have exact gcdQ=(d²+1)², hence no real common
+zero. First determinant degree277 mod40009 is preserved: exactQ ranks
+of N=(A0^-1 A1) powers1..8 are316,297,287,281,279,278,277,277.
+Modular gcd degree4 bounds rational gcd degree4. Both minors have exact
+rank551 overQ(i), so both contain(d²+1)²; this identifies gcd exactly.
+For each real d, a minor is nonzero at one spatial center; nearby U
+centers exist densely, and the propagation lemma proves ALL modes
+analytic/formal are Killing. Non-invariant/generalized modes covered.
+
+Audit checks PASS: exact d0,d1,d2 seed residuals zero; independent dense
+Jacobian matches at d=0,1,7,13403 at both centers; withheld determinant
+evaluations match. Exact rankQ A1=316 at both centers independently
+justifies interpolation lengths320/321, without relying on SciPy's
+assignment calculation for a proof bound. All files<2MB.
+
+Final full-separable proof and independent audit completed and accepted:
+`full_separable_theorem.md`, `full_separable_audit.md`. theorem.md and
+result.md consolidate all statements and distinguish complete restricted
+classifications from the remaining general problem. NO run active.
+
+## End state / open limits
+
+Every real separable axisymmetric harmonic profile is nonexceptional
+for unrestricted analytic/formal V modes;8 homogeneous classes excluded;
+separated-meridional MHS modes force only known hyperboloids; vacuum
+finite differential criterion and no-open-umbilic theorem proved.
+General nonseparable axisymmetric profiles, full pressure finite type,
+codimension/finite-union classification, and general helical data remain
+open. No claim that the known exceptional families are exhaustive.
+No numerical field candidate, no finite-jet-to-field existence inference.

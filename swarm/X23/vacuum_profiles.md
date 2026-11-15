@@ -189,8 +189,14 @@ separable family is absent from the exceptional set defined by full V(B).
 The root agent's independent multipole certificate handles the full V(B)
 for the d=0 quadrupole subfamily and other homogeneous examples.
 
-Arbitrary nonseparable harmonic profiles, non-invariant modes in (1),
-and a general invariant-sector differential classification remain open.
+Subsequent X23 work closes the non-invariant gap for (1):
+`full_separable_theorem.md` and `full_separable_audit.md` prove full
+analytic/formal V(B)=Killing for every real parameter by two larger
+stage9 polynomial minors. The proof above remains an independent,
+smaller invariant-sector argument with a C^6 conclusion.
+
+Arbitrary nonseparable harmonic profiles and a general invariant-sector
+differential classification remain open.
 The angular profiles of X17/X19 are nonseparable and remain the known
 invariant vacuum exceptions. No new exceptional family was obtained here.
 

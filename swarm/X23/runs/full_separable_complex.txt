@@ -1,0 +1,6 @@
+center 1 1 rank_minor_mod 551 rank_full_mod 553 seconds 1.090280532836914
+begin realification rank
+rank_Qi 551 seconds 2.0282669067382812
+center 2 1 rank_minor_mod 551 rank_full_mod 553 seconds 3.1365511417388916
+begin realification rank
+rank_Qi 551 seconds 4.0635175704956055
