@@ -171,3 +171,42 @@ levels 8, 9, 10 for fixed lower levels and the level-10 unknowns do not enter Ph
 Check (exact mod p = 67108837, random normal-form 3-jets, `split_check.py`, n = 6, 8, 9): the span of the linearised
 level-(n+2) condition values over all kernel vectors of the (n, n+1) block equals the explicit space A (dimensions
 12, 14, 15), which confirms all five rows of the table of C2 at these points, including the J4 row.
+
+## Lemma F (the rank-one family at X7's cylindrical germs is isolated from U at stages 9 and 10; X15-type)
+
+Seeds (exact rational): chi = log r + d phi + z about the point (1, 0, 0), d in {0, 2, 3}, with X7's witness
+u = f0 d_phi + g0 d_z + F(v)(d_phi - d d_z), v = d(phi - d log r) + z - r^2/2, F(v) = 3 + 2v + 5v^2 + 7v^3 + ... (integer
+Taylor coefficients, non-constant: u is not Killing; W = 0, G != 0, S_u(0) != 0).  Let s_L be the stage-L jet, L in {9, 10}.
+(i) rank_Q J_L(s_L) = n_L - (2L + 16)   (560 of 594 at L = 9, 744 of 780 at L = 10).
+(ii) There is a neighbourhood V of s_L with  Z_L cap V = N_L cap V,  where N_L is the set of stage-L jets whose
+     (L-2)-jet is the (L-2)-jet of a member of X7's translation-invariant family (magnetic field of type V0 or V1 of
+     X7 `vacuum_translation.md` Theorem V, with any of its witnesses).  N_L is a smooth manifold of dimension 2L + 16.
+(iii) Hence every stage-9 or stage-10 jet in V has rank-one invariants to the order of its (L-2)-jet (dF ^ dG = 0, W = 0
+     at the base point): Z_9 and Z_10 have no point of U near s_L, and no solution germ on U has a stage-9 jet in V.
+Proof.  (a) The family.  X7 Theorem V: the translation-invariant vacuum fields with a transverse witness are, in terms
+of the planar complex potential w and log|grad chi_planar|^2 = Re F(w), exactly F = L0 + sigma w (V0: cylindrical) and
+F = L0' + eta exp(-k w) (V1); both are contained in the analytic family F_k(w) = L0 + sigma (1 - e^(-k w))/k (sigma complex,
+k real, k = 0 allowed), and for c != 0 every member has witnesses depending on one arbitrary function F(v) with dv != 0.
+At the seed the magnetic parameters at a marked point are a, d, c, the axis (4) and k: eight.  Their chi-derivatives at
+the seed are log r, phi, z, d_x chi0, d_y chi0, the two tilts (y d_z - z d_y) chi0, (z d_x - x d_z) chi0, and for k:
+Re(w^2)/2 with w = (1 - i d) log(x + i y) (from d zeta/dw = exp(-F_k/2) to first order in k, modulo the previous ones).
+`x7_rigidity.py` checks (exact mod p) that the jets of these eight harmonic functions through degree L-2 are linearly
+independent.  With the L-2 Taylor coefficients of F through order L-3 (independent in the u-jet at fixed field, X7
+Lemma 6) the (L-2)-jets of the family form an immersed submanifold of dimension 8 + (L-2) = L + 6.
+(b) Tails.  Stage L is affine in the levels L-1 and L for a fixed (L-2)-jet.  Over a family jet b, relative to the jet of
+the exact solution, the level-(L-1) part varies in ker T_L(b) inside K_{L-1}; T_L depends on the 2-jet only and has its
+maximal rank L-1 at the seed (junk dimension 5, exact), hence nearby; the level-L part adds K_L (dimension L+5).  So
+N_L is a smooth embedded family of exact stage-L jets of dimension (L+6) + 5 + (L+5) = 2L + 16, and rank J_L <= n_L - (2L+16).
+(c) Exact ranks.  The seed is rational; its Jacobian reduced mod p = 67108859 and mod p = 67108837 has rank n_L - (2L+16)
+for L = 9, 10 and d = 0, 2 (d = 3: first prime), so rank_Q J_L >= n_L - (2L+16).  With (b): equality.
+(d) Conclusion as in X15 Theorem 1: n_L - (2L+16) independent rows cut out a manifold M of dimension 2L+16 containing
+Z_L near s_L; N_L is an embedded submanifold of M of the same dimension, so N_L = M = Z_L near s_L.  (iii): members of
+the family have a magnetic Killing field independent of u, so dF ^ dG = 0 identically (X7 Lemma 2); a germ on U has
+W != 0 at every point, while its stage-9 jets at nearby points would stay in V.  QED.
+Logs: `runs/x7_rigidity.txt`.  Additional exact facts (CLAIM, same script and `x7_tangent.py`):
+- at stages 6, 7, 8 the nullities at these seeds are 40, 42, 40, the generic dimensions of Z_L, and tangent vectors with
+  delta W0 != 0 exist: the isolation starts at stage 9;
+- the member d = 1 (a = d = c = 1) is exceptional: nullity 2L + 17 at L = 9, 10 (one more tangent direction, a ninth
+  magnetic one), still with delta W0 = 0 on the whole kernel; its nonlinear status was not analysed;
+- at all these seeds the level-n junk surviving two generations is one-dimensional (the ridge direction, n = 5..8),
+  in agreement with Lemma C1 at W0 = 0: it is the free function F of X7's witnesses.

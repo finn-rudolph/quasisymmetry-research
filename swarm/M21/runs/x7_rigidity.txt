@@ -1,0 +1,12 @@
+L 9 p 67108859  n_L 594 rank J_L 560 nullity 34  2L+16 = 34  | proj to levels<=L-2: 15 (L+6 = 15 ) chi-part: 8  | explicit magnetic directions: rank 8 of 8 in projection: True  | junk at level L-1: 5
+L 10 p 67108859  n_L 780 rank J_L 744 nullity 36  2L+16 = 36  | proj to levels<=L-2: 16 (L+6 = 16 ) chi-part: 8  | explicit magnetic directions: rank 8 of 8 in projection: True  | junk at level L-1: 5
+L 9 p 67108859  n_L 594 rank J_L 560 nullity 34  2L+16 = 34  | proj to levels<=L-2: 15 (L+6 = 15 ) chi-part: 8  | explicit magnetic directions: rank 8 of 8 in projection: True  | junk at level L-1: 5
+L 10 p 67108859  n_L 780 rank J_L 744 nullity 36  2L+16 = 36  | proj to levels<=L-2: 16 (L+6 = 16 ) chi-part: 8  | explicit magnetic directions: rank 8 of 8 in projection: True  | junk at level L-1: 5
+L 9 p 67108859  n_L 594 rank J_L 560 nullity 34  2L+16 = 34  | proj to levels<=L-2: 15 (L+6 = 15 ) chi-part: 8  | explicit magnetic directions: rank 8 of 8 in projection: True  | junk at level L-1: 5
+L 10 p 67108859  n_L 780 rank J_L 744 nullity 36  2L+16 = 36  | proj to levels<=L-2: 16 (L+6 = 16 ) chi-part: 8  | explicit magnetic directions: rank 8 of 8 in projection: True  | junk at level L-1: 5
+L 9 p 67108837  n_L 594 rank J_L 560 nullity 34  2L+16 = 34  | proj to levels<=L-2: 15 (L+6 = 15 ) chi-part: 8  | explicit magnetic directions: rank 8 of 8 in projection: True  | junk at level L-1: 5
+L 10 p 67108837  n_L 780 rank J_L 744 nullity 36  2L+16 = 36  | proj to levels<=L-2: 16 (L+6 = 16 ) chi-part: 8  | explicit magnetic directions: rank 8 of 8 in projection: True  | junk at level L-1: 5
+L 9 p 67108837  n_L 594 rank J_L 560 nullity 34  2L+16 = 34  | proj to levels<=L-2: 15 (L+6 = 15 ) chi-part: 8  | explicit magnetic directions: rank 8 of 8 in projection: True  | junk at level L-1: 5
+L 10 p 67108837  n_L 780 rank J_L 744 nullity 36  2L+16 = 36  | proj to levels<=L-2: 16 (L+6 = 16 ) chi-part: 8  | explicit magnetic directions: rank 8 of 8 in projection: True  | junk at level L-1: 5
+L 9 p 67108859  n_L 594 rank J_L 559 nullity 35  2L+16 = 34  | proj to levels<=L-2: 16 (L+6 = 15 ) chi-part: 9  | explicit magnetic directions: rank 8 of 8 in projection: True  | junk at level L-1: 5
+L 10 p 67108859  n_L 780 rank J_L 743 nullity 37  2L+16 = 36  | proj to levels<=L-2: 17 (L+6 = 16 ) chi-part: 9  | explicit magnetic directions: rank 8 of 8 in projection: True  | junk at level L-1: 5

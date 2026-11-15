@@ -7,7 +7,14 @@ only), Cor. D (finite type), Cor. E (28 = A_14 + 14 genuine conditions, explicit
 decided. swarm/M21/result.md exists as an INTERIM write-up (written before the pause; it is current up to Cor. E and
 does not contain the X7 tangent test below); it is not a final result.
 
-## RESUME HERE (state at the pause)
+## After the resume (15 Nov, later)
+- Item 1 DONE: Lemma F in theorem.md (x7_rigidity.py, runs/x7_rigidity.txt). At the cylindrical seeds d = 0, 2, 3:
+  rank J_9 = 560, rank J_10 = 744 (two primes), nullity = 2L+16 = dim of the tail-extended translation-invariant family
+  V0 + V1 of X7 (the extra magnetic direction is V1's, chi-derivative Re(w^2)/2); so Z_9, Z_10 coincide with it near
+  the seed and contain no point of U there. d = 1 (a = d = c) is exceptional (nullity 2L+17, delta W0 = 0 on the kernel).
+  x7_gens.py: surviving junk after two generations is 1 (ridge) at these seeds.
+
+## RESUME HERE (state at the pause; item 1 is done, see above)
 Established (files): theorem.md (all statements above, with proofs / evidence levels); result.md (interim summary);
 checks: e1_check.py, lemmaA_check.py (Lemma A, A' identities, exact), lemmaB_check.py, ridge_check.py, iso_check.py,
 iso4_fit.py, split_check.py, t2_jet2.py (+ runs/t2_jet2_n7_s3.txt, n8_s4.txt), umb_rank.py, e2/e3/e4 (float).
