@@ -10,6 +10,7 @@
     "0"
   ],
   "free2": false,
+  "chart_substitution": {},
   "invert": [],
   "fixed3": {},
   "kernel_coordinates": {
@@ -280,7 +281,7 @@
       "max_degree": 0,
       "terms": 0,
       "Xterms": 38,
-      "seconds": 0.00656580924987793
+      "seconds": 0.006533384323120117
     },
     {
       "level": 4,
@@ -291,7 +292,7 @@
       "max_degree": 0,
       "terms": 0,
       "Xterms": 153,
-      "seconds": 0.013478279113769531
+      "seconds": 0.01325368881225586
     }
   ],
   "variables": [

@@ -96,3 +96,21 @@ A better rank-two chart is prepared: W=2*k3v6-12*k3v0 replaces k3v6;
 localizing W is valid on the requested stratum. The stage-7 remaining
 equation has coefficient -W/2 on k5v3, enabling an additional exact
 elimination. This has not yet been run through stage 10.
+
+The rank-chart all-row check now PASSES through stage 7 over F_32003,
+with all third-order data free (`runs/rankchart_audit.txt`). The first
+attempt exposed zero coefficients retained by modular from_dict after
+Laurent cancellation; explicit reduction/filtering fixes this. No result
+from that failed attempt was used. The nonlocalized models and the Q
+Bezout proof do not use that modular Laurent path.
+
+The one-parameter third-jet slice has saturated stage-10 unit ideals at
+32003, 32009 and 65521 (msolve, all exact finite-field calculations).
+This is not yet a Q exclusion of the entire one-parameter family.
+`runs/solve_line3_p32009.txt`, `runs/solve_line3_p65521.txt`.
+
+Active job: optimized retry of full fixed-second-jet mod-32003 assembly,
+600s/6GB, `runs/model_full2_retry.txt`. All other jobs have ended.
+Next, in order: solve this saved full model; localize its already-built
+equations with `localize_model.py` if needed (avoids rebuilding high jets);
+check the smaller one-parameter stage-9/10 systems as time/resources allow.

@@ -25,6 +25,14 @@ chi_1,chi_2,chi_3,u_0,u_1,u_2 to which this applies. Stage 8 has a
 nonempty complex variety of dimension 3; real solvability is not implied
 by that dimension.
 
+The saved explicit certificate needs no Groebner computation to verify:
+
+    SW_TIMEOUT=30 swarm/sw run X13 swarm/X13/bezout.py swarm/X13/runs/point3_span_L9.json --verify-only > swarm/X13/runs/bezout_recheck.txt 2>&1
+
+It independently checks the exact rational polynomial identity
+sum h_i*f_i=1 from the ten compressed coefficient files. The source system
+is also reproducible with the model command above plus `--span --stage 9`.
+
 ## Less restricted fixed-second-jet experiments
 
     SW_TIMEOUT=600 SW_MEM_GB=6 swarm/sw run X13 swarm/X13/model.py --stage 10 --prime 32003 --span --tag full2_p32003_recheck > swarm/X13/runs/full2_recheck.txt 2>&1

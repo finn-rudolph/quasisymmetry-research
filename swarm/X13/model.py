@@ -23,6 +23,9 @@ def laurent_reduce(f,pairs,ctx):
         for a,b in pairs:
             k=min(mm[a],mm[b]);mm[a]-=k;mm[b]-=k
         mm=tuple(mm);data[mm]=data.get(mm,0)+c
+    if hasattr(ctx,'modulus'):
+        p=ctx.modulus();data={m:c%p for m,c in data.items() if c%p}
+    else:data={m:c for m,c in data.items() if c}
     return ctx.from_dict(data)
 
 def span_reduce(eqs,ctx,prime=0,cap=12000):
@@ -54,6 +57,7 @@ def constant_eliminate(eqs, X, ctx, protected=(),invert=(),pairs=()):
             if pairs:
                 units={j for ab in pairs for j in ab};d=e.to_dict();candidates={};bad=set()
                 for m,c in d.items():
+                    if not c:continue
                     support=[j for j,v in enumerate(m) if v and j not in units]
                     if len(support)==1 and m[support[0]]==1:
                         j=support[0];mm=list(m);mm[j]=0
@@ -66,6 +70,7 @@ def constant_eliminate(eqs, X, ctx, protected=(),invert=(),pairs=()):
                 continue
             dd=e.to_dict(); candidates={}; bad=set()
             for m,c in dd.items():
+                if not c:continue
                 support=[j for j,v in enumerate(m) if v]
                 if len(support)==1 and m[support[0]]==1:
                     candidates[support[0]]=c

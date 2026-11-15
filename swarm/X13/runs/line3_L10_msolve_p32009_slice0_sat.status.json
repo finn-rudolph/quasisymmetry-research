@@ -1,0 +1,17 @@
+{
+  "command": [
+    "msolve",
+    "-f",
+    "swarm/X13/runs/line3_L10_msolve_p32009_slice0_sat.ms",
+    "-o",
+    "swarm/X13/runs/line3_L10_msolve_p32009_slice0_sat.answer.txt",
+    "-t",
+    "8",
+    "-v",
+    "2",
+    "-g",
+    "1"
+  ],
+  "returncode": 0,
+  "seconds": 0.16517019271850586
+}

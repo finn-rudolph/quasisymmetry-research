@@ -1,0 +1,16 @@
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 38, "seconds": 0.0016071796417236328}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 1, "max_degree": 0, "terms": 0, "Xterms": 154, "seconds": 0.005016803741455078}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 3, "max_degree": 0, "terms": 0, "Xterms": 878, "seconds": 0.020849227905273438}
+LOCAL PIVOT DEBUG 12 (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0) 0 <class 'int'>
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+  File "/home/d92/Code/mhd/swarm/X13/model.py", line 237, in step
+    self.eqs,self.X,nsub=constant_eliminate(self.eqs,self.X,C,protected,self.invert,self.pairs)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/swarm/X13/model.py", line 83, in constant_eliminate
+    try:ip=ctx.from_dict({tuple(mm):1})/coef
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~
+  File "flint/flint_base/flint_base.pyx", line 774, in flint.flint_base.flint_base.flint_mpoly.__truediv__
+  File "flint/types/nmod_mpoly.pyx", line 267, in flint.types.nmod_mpoly.nmod_mpoly._division_check
+  File "flint/flint_base/flint_base.pyx", line 583, in flint.flint_base.flint_base.flint_mpoly._division_check
+ZeroDivisionError: nmod_mpoly division by zero

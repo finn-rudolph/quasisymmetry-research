@@ -95,7 +95,10 @@ Exact computation and its logical use:
 1. `model.py --stage 10 --keep3 7 --values3 1,0,0,0,0,0,0,0
    --tag point3` fixes the displayed second jet. At stage 3 it leaves
    q=[y^2]u_z free and fixes six other symbol coordinates to zero and
-   [y^3]chi=1. Stage 4 forces q=-1, giving exactly the pieces above.
+   [y^3]chi=1. Direct calculation gives the constant compatibility
+   Delta(u.grad F)(0)=-8(q+1). The potential level-4 contribution is
+   harmonic and has zero Laplacian. Hence stage 4 forces q=-1, giving
+   exactly the pieces above.
 2. Lemma 1, without any localization, reduces stage 9 to the 23 explicit
    polynomials in five variables in `runs/point3_L9.json`. Every possible
    higher coefficient is either a free symbol coordinate or is recovered
