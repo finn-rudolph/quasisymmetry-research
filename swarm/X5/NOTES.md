@@ -1,6 +1,6 @@
 # X5 notes
 
-STATUS: active; deriving and validating an exact reduced Hessian before valley continuation.
+STATUS: active; exact Hessian validated at b1, finer check running before valley continuation.
 
 Scope: class-(b) QS-MHS in M2's s-gauge chart, stage 10 imposed and stage-11 residual minimised; e_s(0)=1,
 C0 and |u0| free unless stated. Only this directory is writable; Python runs via `swarm/sw run X5`.
@@ -20,4 +20,19 @@ Implementation observation to audit: M15 correct_fresh corrects stage-10 constra
 reoptimise the high fiber afterwards. Its projected gradient is an envelope derivative only at fiber-optimal
 representatives. X5 will enforce this and compare before drawing conclusions.
 
-No runs yet; no new mathematical result.
+R1 (19:24): exact reduced Lagrangian Hessian derived (`reduced_hessian.md`, complete calculus proof)
+and implemented (`exact_hessian.py`). At M15 nt_b1: warm AD Hessian 0.18s, vs M15 ~4min
+finite differences; eigenvalues min -1.278e-9, max 4.957e-7. Corrected projected FD at h=.002
+agrees in Frobenius norm to 4.43e-5 relative; gradient agrees to 8.23e-4. Finer h=.0005 pending.
+Numerical, not interval-certified; all expected rank truncations retained.
+
+R2: M15's saved nt_b1 representative needs a high-fiber move of norm .01146 to be optimal.
+The objective is unchanged (3.92861598e-5), but the projected gradient changes by 81.4%.
+This confirms the implementation observation above: feasible points must be fiber-optimised
+before using the envelope derivative. Negative curvature persists after correction.
+
+Files: `validate.py`, `runs/validate.txt`, `runs/validation_*.npz`; `continue.py` is the new
+trust-region driver (not yet run). `diagnostics.md` defines scale-invariant quantities and
+finite-degree growth proxies; no finite jet is called a certified convergence radius.
+Running: `SW_TIMEOUT=1800 swarm/sw run X5 swarm/X5/validate.py > swarm/X5/runs/validate.txt 2>&1`.
+Next: finish h=.0005 check, start b1 continuation, inspect invariant drift and new minima.

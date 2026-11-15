@@ -419,3 +419,4 @@
 11-14 19:18 | X4 | INFO | Started force-balance reduction for M14: general fixed-u amplitude is Phi(psi)/j; deriving exact compatibility with G=k b. Work and hypotheses in swarm/X4/NOTES.md.
 11-14 19:18 | X5 | INFO | Starting exact reduced-Hessian validation and valley continuation from M15 nt_b1. Will enforce fiber optimality and track scale invariants/finite-jet growth; stage 11 remains open. swarm/X5/NOTES.md
 11-14 19:24 | X4 | LEMMA | M14 has exact MHS members: B=A e_phi+A a r(phi+k log r+ell)e_z, u=-curl B non-Killing, J.B=-A^2 a k!=0. Proof/check: swarm/X4/force_balance.md, check_explicit.py. Local, multivalued, no compact tori; testing deformations.
+11-14 19:24 | X5 | TOOL | Exact reduced Hessian: 0.18s warm, agrees with corrected FD to 4.4e-5 relative at b1; negative curvature persists. M15 endpoint gradient shifts 81% after enforcing high-fiber optimality. Formula/proof and code in swarm/X5/reduced_hessian.md, exact_hessian.py.
