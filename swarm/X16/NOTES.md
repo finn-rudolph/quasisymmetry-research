@@ -52,3 +52,24 @@ look for obstructions that apply to several proposed ansatz families.
 
 Next: review homogeneous proof; audit finite-type translation result; pursue
 degree-zero/logarithmic homothety and screw special cases if promising.
+
+## Round 3: two-parameter case decided, degree-zero rigidity
+
+- Parent reviewed `homogeneous.md` H2: all real chi=r^m exp(k phi)f(theta),
+  k!=0 are excluded, allowing arbitrary witnesses. Formal germs on U are
+  excluded as well (harmonic ODE convergence plus rational reconstruction).
+  Analytic continuation is used only for a denominator-free scalar identity;
+  no global continuation of u is assumed. No finite jet cutoff is claimed.
+- H3 proves pure degree-zero homogeneous chi has Killing u on G!=0 (on U,
+  witness homogeneity is automatic). Proof uses harmonic sphere coordinates,
+  curvature one and a one-dimensional annihilator argument; checked by parent.
+- `theorem.md` cross-references these proofs. Together with Lemma 3, H2
+  excludes every effective 2D spatial-similarity+affine-chi reduction that
+  could avoid Euclidean symmetry, within the specified symmetry group.
+- Translation symbol is full rank on a dense real regular locus, but this
+  alone is not formal integrability. A smaller exact system in phi=log|f|
+  and planar V=chi u is now being checked: Delta phi=-R, div V=1,
+  det(grad phi,V)=constant, V(R)=-2R, R=1+|grad phi|².
+- Rotation subagent has extended the affine subclass obstruction to nonzero
+  screw pitch; proof/check underway. Homogeneous subagent exploring additive
+  log branch. No long computation currently pending.

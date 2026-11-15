@@ -143,7 +143,38 @@ logarithmic homothety solutions are retained by this reduction.
 
 These formulas alone do not prove formal involutivity or existence.
 
-## Further results
+## Theorem 5. The two-parameter case is excluded over the reals
 
-The full two-parameter obstruction and bounded one-parameter obstructions
-are documented in the companion proof files as they are completed.
+No nonzero harmonic potential chi=r^m exp(k phi)f(theta), real m and real
+k!=0, admits any normalized E witness on a nonempty open patch. In
+particular no real formal germ on U exists in the only effective
+two-dimensional similarity reduction of Lemma 3.
+
+The complete proof is `homogeneous.md`, Theorem H2. It uses the invariant
+ratio H F/G^2, whose dilation and rotation weights both vanish. E forces
+that ratio to be constant. The separated harmonic ODE has infinitely many
+simple zeros approaching a pole. At a zero with s=cot(theta), the ratio is
+
+    (k^2+4)/2+[k^2+(m-1)^2]/(2s^2),
+
+which cannot be constant for real k!=0. Analytic continuation is applied
+only to the scalar ODE identity, not to u or to the U chart. A formal
+germ converges because the scalar harmonic equation is a linear analytic
+ODE and u is reconstructed rationally on U. This is an all-orders germ
+obstruction; a sharp first inconsistent finite jet order is not asserted.
+
+## Theorem 6. Degree-zero homogeneity is rigid on U
+
+If chi is homogeneous of degree zero and E holds on U, then u is Killing.
+The proof in `homogeneous.md`, Theorem H3, uses harmonic conjugate
+coordinates on the unit sphere and its curvature-one equation. It treats
+arbitrary local angular functions. Witness homogeneity follows from
+uniqueness on U. This does not include chi=c log r+f(n), c!=0.
+
+## Theorem 7. A bounded rotation/screw family is excluded
+
+For real k!=0, harmonic potentials exp(k phi)[A(log r)z+B(log r)]
+admit no normalized E witness. The complete proof and coefficient
+identities are in `rotation.md`, Section 3. This uses a fourth-derivative
+necessary invariant determinant, with polynomial coefficient extraction.
+It does not specify a sharp finite-jet stage for unrestricted potentials.

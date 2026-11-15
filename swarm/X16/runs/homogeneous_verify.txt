@@ -1,0 +1,5 @@
+H2: zero-crossing R,T,V identities: exact PASS
+H2: dilation/rotation invariant-weight determinant: exact PASS
+H3: transport and curvature identities: exact PASS
+H2: rational witness reconstruction: exact PASS
+All short exact identities passed. The analytic continuation and rank arguments are in homogeneous.md.

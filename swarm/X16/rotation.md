@@ -145,20 +145,100 @@ coefficient extraction in z. It is not an exhaustive classification of
 arbitrary `f(r,z)`, and the polynomial-coefficient argument should not be
 reported as a sharp stage-4 or stage-10 obstruction for arbitrary jets.
 
-## 4. Limits
+## 4. Complete obstruction for potentials affine in the screw quotient (proved)
+
+**Theorem.** For all real `h` and real `k!=0`, no nonzero harmonic potential
+
+    chi=e^(k phi)[A(log r)(z-h phi)+B(log r)]                    (6)
+
+admits any normalized E witness on a nonempty open cylindrical patch.
+
+**Proof.** The case `h=0` is Section 3. Put `q=z-hphi`, `t=log r`,
+`R=e^(-2t)`, and keep `a,b,c,d` as in Section 3. Harmonicity gives
+
+    a'=c, c'=-k^2 a, b'=d, d'=-k^2 b+2kh a.
+
+Three useful quantities are
+
+    L=k^2a^2+c^2,       M=cd+k^2ab-kha^2,      W=ad-bc,
+    L'=M'=0,           W'=2kh a^2.                              (7)
+
+Assume `A` is not identically zero, so `L>0`. Write
+
+    F=e^(2ks)P,  G=e^(3ks)Q,  H=e^(4ks)S,
+
+where the degrees of `P,Q,S` in q are respectively at most 2,3,4. Let
+their highest two coefficients be `P2,P1`, `Q3,Q2`, `S4,S3`. By the exact
+screw metric in Section 1,
+
+    P2=R L,                    P1=2R M,
+    Q3=R[c P2'+2k^2a P2],
+    Q2=R[c P1'+d P2'+2k^2a P1+(2k^2b-4kh a)P2],
+    S4=R[c Q3'+3k^2a Q3],
+    S3=R[c Q2'+d Q3'+3k^2a Q2+(3k^2b-6kh a)Q3].                (8)
+
+These formulas are obtained by applying to `e^(nks)V(t,q)` the normalized
+field operator
+
+    D_n V=R(cq+d)V_t+nkR[k(aq+b)-ha]V
+              +[(1+h^2R)a-hkR(aq+b)]V_q.
+
+After removing the nonzero factor `e^(9ks)`, (T) is the same determinant
+as (2), with q in place of z. Its degree-eight coefficient cancels. In
+fact replacing its second column by `column2-kq column3` shows directly
+that its degree-seven coefficient is
+
+    [q^7]T0=k det [[P2',P1,2P2],
+                   [Q3',Q2,3Q3],
+                   [S4',S3,4S4]]
+       =-16 k^2 R^6 L^3(1+k^2)c [kW+h(L+2ac)].                (9)
+
+For a short hand reduction of the last equality, put
+
+    E=k^2a-c,   J=(k^2+4)c-3k^2a,
+    V=(k^2+4)c^2-6k^2ac+3k^4a^2,
+    E2=k^2b-d-2hka,
+    V2=2(k^2+4)cd-6k^2(bc+ad)+6k^4ab
+                             -2hk c^2+12hk ac-12hk^3a^2.
+
+Then `Q3=2R^2LE`, `Q2=2R^2(2ME+LE2)`,
+`S4=2R^3LV`, `S3=2R^3(2MV+LV2)`. Use
+`J+3E=(1+k^2)c` and `V'-2V=4(1+k^2)c(k^2a-2c)` in the determinant.
+The remaining factor is
+
+    V2-4(k^2a-2c)E2+(M/L)[4(k^2a-2c)E-2V]
+       =-2k[kW+h(L+2ac)],
+
+which proves (9) using (7). The tiny exact script
+`rotation_screw_top.py` verifies (7)-(9) independently in rational polynomial
+arithmetic; its recorded run took less than one second.
+
+Equation (T) now forces `kW+h(L+2ac)=0`, since `c!=0` on a dense open
+set. But by (7) its derivative is
+
+    [kW+h(L+2ac)]'=2h c^2.                                    (10)
+
+For `h!=0`, this forces `c=0` identically, contradicting `L>0` and
+`a''=-k^2a`. Finally if `A=0`, (6) is independent of z and is exactly
+the planar case already excluded by (5). This completes the proof.
+
+This theorem also allows arbitrary witnesses u; neither their screw covariance
+nor their strain is assumed. There are no real normalized E solutions in this
+affine quotient subclass, regardless of whether the point lies in U.
+
+## 5. Limits
 
 The general two-variable rotation and screw systems in Section 1 remain
-undecided. The affine screw subclass has `f=A(t)q+B(t)` and
-
-    A''+k^2 A=0,       B''+k^2 B=2hk A,
-
-so the oscillator proof above does not apply without new terms. No all-orders
-formal construction, full symbol-dimension sequence, or complete obstruction
-for this screw subclass is claimed.
+undecided. No all-orders formal construction, full symbol-dimension sequence,
+or complete obstruction for arbitrary analytic `f(r,q)` is claimed.
 
 Exact reproducibility:
 
     swarm/sw run X16 swarm/X16/rotation_affine.py
 
 Output is recorded in `rotation_affine.txt`; no numerical approximation is
-used in the identities.
+used in the identities. The screw extension is reproduced by
+
+    swarm/sw run X16 swarm/X16/rotation_screw_top.py
+
+with compact output `rotation_screw_top.txt`.

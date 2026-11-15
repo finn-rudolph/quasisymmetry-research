@@ -1,0 +1,3 @@
+Affine screw leading obstruction identity: exact PASS
+D_t[k W+h(L+2ac)]=2 h c^2: exact PASS
+No floating point or numerical rank tests used.
