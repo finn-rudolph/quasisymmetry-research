@@ -45,3 +45,35 @@ ordinary powers/exp/quadratic-cubic gave no new exceptional U points.
 Outputs `runs/profile_scan.*`. Parent now builds rational Taylor/rank
 and second-order nonlinear compatibility checks for the inverse-Gaussian
 background. Subagents independently audit and pursue nonlinear terms.
+
+## Round 2: exact ranks and a quadratic obstruction
+
+`gaussian.py` completed L6..12 mod32003. At L9..12 ranks are
+552,735,953,1209, exactly one below X15's maximum. The explicit N_L
+family plus the analytic extra mode gives the matching Q upper bound.
+`gaussian_certificate.py` independently assembles all rational equations
+and certifies nonzero minors at L9,10 and primes32003,32009. It also
+certifies augmented ranks553,736 for the mode's quadratic forcing.
+Hence the SPECIFIED (f,v) has no order-two correction, already at L9,
+even with arbitrary new spatial coefficients. This conclusion is exact
+Q/real, not based on numerical rank. Data: runs/gaussian_certificates.*.
+
+Scope caveat: arbitrary symmetric first-order additions matter. The mixed
+cokernel Hessian has rank9 at L9 and contains the pure forcing (modp),
+so pure-mode obstruction alone cannot rule out general transverse paths.
+At L10 the mixed image has rank14 and adding pure forcing raises rank15
+at both primes. This stronger observation awaits a Q upper-rank bound.
+Potential IFT route: construct a dimension30 exceptional family in the
+stage10 tail manifold, then compare with the divided LS equations.
+
+`translation.md` classifies the z-independent sector exactly: in harmonic
+coordinates w=H+iPsi, a=d_w log q=alpha+i beta, extra strains exist iff
+alpha=P(H)Q(Psi), P''=kappa P,Q''=-kappa Q. This describes an explicit
+subset of Exc, not all Exc. `screw.md` independently audits the mode and
+excludes the restricted affine-z nonlinear continuation by a determinant
+coefficient. No nonlinear nonsymmetric germ has been constructed.
+
+All runs currently ended. Next: analytic parameter count, singular-tail
+geometry, exact mixed-map audit, then either nonlinear local rigidity or
+an explicit remaining branch equation. More general exceptional profiles
+must not be conflated with the single Gaussian seed.
