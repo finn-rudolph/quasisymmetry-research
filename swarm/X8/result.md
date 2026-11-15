@@ -1,6 +1,6 @@
 # X8: vacuum near-axis tower about a nonplanar closed axis
 
-Working report; final numerical checks are still active. Evidence labels below are intentional.
+Final report, 2026-11-14. All runs have ended. Evidence labels below distinguish written proofs from numerical results.
 
 ## Outcome and scope
 
@@ -33,7 +33,7 @@ The nominal function count in `function_count.md` gives cumulative balances +1,-
 ## Controls and numerical validation (CLAIM / TOOL)
 
 - Random norm/JVP tests at N2..5 agree with raw P2 to <=4.5e-16 relative; doubling the angular grid changes compressed residuals by <=2.4e-15 (`runs/validate_projection.txt`). No modes within the known polynomial support are omitted.
-- Terminal cancellation/reconstruction at N2..5 agrees to <=2.4e-15; the odd-transform identity agrees to <=6.4e-16 (`verify_terminal.py`, `runs/verify_terminal.txt`). These numerical audits support the separate written proofs.
+- Terminal cancellation/reconstruction at N2..5 agrees to <=2.4e-15; the odd-transform identity agrees to <=6.4e-16 and the highest C harmonic vanishes to <=7.7e-16 (`verify_terminal.py`, `runs/verify_terminal_final.txt`). Prescribed-QS-B_N completion separately agrees to <=6.9e-14, with the binormal map having rank N in every tested case (`verify_qs_completion.py`, corresponding run log). These numerical audits support the separate written proofs.
 - Circular control P3/P4/P5 residuals are <=1.7e-15. Perturbing iota to .3 returns to |iota|<=1.7e-16 in one Newton step (`runs/circular_control.txt`).
 - Fixed QA first-order controls reproduce P2's iota=.4183069102 to6.5e-8, and the literature seed gives iota=-.4237226 (opposite orientation to the rounded reference +.424). A mild-axis first-order construction reaches9.98e-11. These are controls, not second-order QS solutions.
 
@@ -55,8 +55,8 @@ At fixed a=a0 the terminal N4 sequence is:
 
 | nf | residual | residual in toroidal modes >nf |
 |---:|---:|---:|
-| 5 | 1.3168e-4 | see summary.csv |
-| 7 | 1.6312e-5 | see summary.csv |
+| 5 | 1.3168e-4 | 8.31e-5 |
+| 7 | 1.6312e-5 | 3.44e-6 |
 | 9 | 1.28008749e-5 | 3.20e-7 |
 | 13 | 1.27826206e-5 | 4.29e-9 |
 | 17 | 1.27826178e-5 | 6.83e-11 |
@@ -65,7 +65,9 @@ The nf13 exact-AD Hessian of (1/2)||R||^2 is numerically positive: minimum eigen
 
 The amplitude continuation is not monotone: F(.10)=5.9726e-6, F(.12)=7.6579e-6, F(.14)=8.9494e-6, F(.21)=1.7048e-5, F(.25)=1.2926e-5 (nf17), F(.27)=5.8401e-6. Toward a=.10 the transform drops to-.10055 and higher coefficients grow to6.06. Toward a=.2912 the residual rises to6.48e-5 and coefficients grow to9.68, so that continuation was stopped. The failed large jump .14->.10 is excluded; the reported .10 result uses small-step continuation.
 
-An envelope-gradient solve with all axis amplitudes free finds a=.2669485658 and F=4.636596e-6 at nf17, with full gradient~7e-14, iota=-.69629, eta=.58237, min curvature.295 and max coefficient1.48. Its531-variable objective Hessian has no negative eigenvalues numerically. The unscaled minimum5.09e-11 is small compared with the maximum5.36e4, so the scaled audit matters: scaling by inverse Jacobian-column norms gives minimum2.78e-12 and maximum6.07. The physical curvature in its weakest scaled direction is5.5054e-10, independently matched by residual finite differences to7e-16 at step.001. This supports a shallow local minimum; it is not an interval certificate. The nf21 resolution check is pending.
+An envelope-gradient solve with all axis amplitudes free finds a=.2669485658 and F=4.636596e-6 at nf17, with full gradient~7e-14, iota=-.69629, eta=.58237, min curvature.295 and max coefficient1.48. Its531-variable objective Hessian has no negative eigenvalues numerically. The unscaled minimum5.09e-11 is small compared with the maximum5.36e4, so the scaled audit matters: scaling by inverse Jacobian-column norms gives minimum2.78e-12 and maximum6.07. The physical curvature in its weakest scaled direction is5.5054e-10, independently matched by residual finite differences to7e-16 at step.001. This supports a shallow local minimum; it is not an interval certificate.
+
+At **nf21**, the free-amplitude residual is **4.63569970e-6**, only0.0193% lower, with tail>nf4.83e-9 and gradient infinity6.20e-14. The651-variable Hessian is again numerically positive: scaled minimum4.14e-13, maximum6.07; weakest tested physical curvature1.3942e-10 agrees with finite differences to1.02e-15 at step.001 (`audit_N4_profile_nf21.txt`). Doubled-grid residual coefficients agree to3.35e-15. Geometry remains bounded: max coefficient1.48, min sampled curvature.2939, min section Jacobian1.054836, eta=.58237, iota=-.69629. This establishes a resolved positive **local numerical residual in the tested SS basin**, not the absence of third-order solutions elsewhere.
 
 ## Fourth order (numerical CLAIM; unresolved)
 
@@ -79,19 +81,43 @@ At fixed a=a0 the total terminal N5 residuals are:
 | 13 | .0116262999 | .000889 |
 | 17 | .0107460501 | .001367 |
 | 21 | .00826544961 | .001434 |
+| 25 | .00687825864 | .000924 |
 
-The nf13 Hessian is numerically positive (minimum7.91e-7, maximum3.88e5;615 variables; gradient norm1.85e-8), with directional checks agreeing to3e-10 absolute (`audit_N5_nf13.txt`). A local minimum at one truncation is not evidence of convergence as nf increases. The larger-resolution fits use progressively more short-wavelength geometry. Final nf21/nf25 and amplitude diagnostics pending. An exact-Hessian trust-region experiment at nf21 reduced the objective but remained nonstationary after30 steps; TRF was resumed from its improved checkpoint. No stopped optimizer run is labelled a resolved minimum.
+The nf13 Hessian is numerically positive (minimum7.91e-7, maximum3.88e5;615 variables; gradient norm1.85e-8), with directional checks agreeing to3e-10 absolute (`audit_N5_nf13.txt`). The final high-resolution fits are also stationary with numerically positive scaled Hessians:
+
+| nf | variables | gradient infinity norm | scaled Hessian minimum | scaled Hessian maximum | weakest-direction FD error at step .001 |
+|---:|---:|---:|---:|---:|---:|
+| 21 | 975 | 4.08e-10 | 2.30e-9 | 9.29 | 1.72e-12 |
+| 25 | 1155 | 5.15e-11 | 7.27e-11 | 9.43 | 2.54e-12 |
+
+See `audit_N5_nf21.txt` and `audit_N5_nf25.txt`. The nf25 unscaled Hessian is very ill-conditioned; the scaled spectrum and direct weak-direction check are essential numerical cross-checks, not a rigorous certificate. A local minimum at one truncation is not evidence of convergence as nf increases. An exact-Hessian trust-region experiment at nf21 reduced the objective but remained nonstationary after30 steps; TRF subsequently settled the improved state. The final nf25 gradient check terminates in one evaluation, confirming that its preceding very tight-tolerance run had already become stationary. No interrupted descent is substituted for these final fits.
 
 The measured derivative norms concern the coordinate coefficients of the formal expansion. Their growth is evidence against identifying the tested sequence with one resolved smooth expansion; it is not by itself a coordinate-invariant field-singularity theorem or proof of an unbounded limit.
 
-| nf | x4 L2 norm | first derivative L2 norm | third derivative L2 norm | mean toroidal mode | max axis torsion |
+| nf | x4 L2 norm | first derivative L2 norm | third derivative L2 norm | mean toroidal mode | sampled max axis torsion |
 |---:|---:|---:|---:|---:|---:|
 | 9 | 2.725 | 8.216 | 674 | .970 | 2.249 |
 | 13 | 3.001 | 17.658 | 4266 | 1.716 | 2.889 |
 | 17 | 4.020 | 48.046 | 14611 | 4.588 | 4.181 |
 | 21 | 5.358 | 93.763 | 42228 | 7.626 | 5.962 |
+| 25 | 6.342 | 147.131 | 120164 | 10.317 | 8.101 |
 
-The derivatives include the rotating-frame connection and are with respect to physical Boozer phi. Mean toroidal mode is weighted by Fourier L2 energy, with harmonic k corresponding to k*nfp. The nf21 fit is stationary (gradient infinity4.08e-10). Its lower total residual therefore reflects an actual change of the optimized geometry as harmonics are added. These residuals remain far above the third-order control's positive residual and do not reveal a third-order root.
+The derivatives are those of Cartesian vectors with respect to the Boozer angle phi, including the rotating-frame connection. Mean toroidal mode is weighted by Fourier L2 energy, with harmonic k corresponding to k*nfp. Torsion maxima here use the original sampling; doubling the grid gives6.066 at nf21 and8.101 at nf25. At nf25, the upper-half Fourier-band L2 norm is61% of the total (37% of its squared norm). The reduction in residual therefore accompanies a substantial change in optimized geometry, not just more accurate evaluation of a fixed smooth expansion.
+
+The doubled-grid coefficient differences are5.84e-14 (nf21) and1.12e-13 (nf25), while their residual norms agree to about2e-16 absolute. The decrease is not an angular-aliasing artifact. The sampled nf25 geometry has min curvature.5087, min section Jacobian1.05355, eta=.70864, iota=-.39788, and axis cylindrical radius>=.8459 with azimuth derivative>=.837. No axis/section collapse is observed, but the high derivatives do not stabilize. Its axis-speed variation is still about1e-4: lower-order equations are not held exact, reinforcing the limit on assigning this total residual purely to fourth order.
+
+The amplitude sensitivity at **nf9**, which is explicitly underresolved, gives:
+
+| fixed amplitude | terminal N5 residual |
+|---:|---:|
+| .14 | .0120806122 |
+| .1744956196 | .0120750445 |
+| .21 | .0113138511 |
+| .25 | .0136916462 |
+| .27 | .0135979831 |
+| .286875 | .0136410456 |
+
+Accepted gradients are <=1e-8. Intermediate points show additional small extrema, so no monotone amplitude law is claimed. The continuation was ended at its last accepted.286875 checkpoint: trials at.29 stayed near.01357 but failed the gradient or step-size acceptance guards. No.29 state is reported as accepted, and this termination is not a proof of a fold or an algebraic obstruction. This wider amplitude check did not reveal a low-residual fourth-order branch.
 
 ## Comparison with M13
 
@@ -99,9 +125,9 @@ M13's final QA radius scan reports quartic-dominant behavior at its sampled mode
 
 ## Reproduction and remaining questions
 
-Use only `swarm/sw run X8` from the repository. Heavy commands set `MALLOC_ARENA_MAX=2`, which avoids virtual-address allocation failures under the unchanged3GB cap; sw sets the core/thread limits. Scripts and logs are all in this directory. `chain1.sh`..`chain11.sh` preserve the experiments, including deliberately interrupted/failed attempts; they are history, not a single unattended successful pipeline. The authoritative selected data are `runs/summary.json` / `.csv`, and the plotted comparison is `runs/floors.png` / `.pdf`.
+Use only `swarm/sw run X8` from the repository. Heavy commands set `MALLOC_ARENA_MAX=2`, which avoids virtual-address allocation failures under the unchanged3GB cap; sw sets the core/thread limits. Scripts and logs are all in this directory. The `chain*.sh` files preserve the experiments, including deliberately interrupted/failed attempts; they are history, not a single unattended successful pipeline. `chain12.sh` completed the final validation. The authoritative selected data are `runs/summary.json` / `.csv`; figures are `runs/floors.png` / `.pdf` and `runs/regularity.png` / `.pdf`. Final independent checks are in `runs/validate_final.txt`, `runs/verify_terminal_final.txt`, `runs/verify_qs_completion.txt`, and the Hessian logs above.
 
-Remaining open: exact existence of third-order solutions outside the tested basin or on exceptional strata; a smooth bounded limit of the falling N5 sequence; fourth-order compatibility after genuinely solving the lower orders; axis-only symbolic elimination of the C5 conditions; analytic convergence and the complete physical acceptance tests. No candidate reaches the latter tests, so no FOUND is reported.
+Remaining open: exact existence of third-order solutions outside the tested basin or on exceptional strata; a smooth bounded limit of the falling N5 sequence; fourth-order compatibility after genuinely solving the lower orders; axis-only symbolic elimination of the C5 conditions; analytic convergence and the complete physical acceptance tests. A useful next approach would control an analytic/Sobolev norm or start from a genuinely third-order root. Simply continuing the observed high-mode drift cannot establish a pure fourth-order obstruction. The requested measurement and formal reduction work is complete with these negative/unresolved conclusions. No candidate reaches the full physical acceptance tests, so no FOUND is reported.
 
 Representative rechecks (all outputs remain in X8):
 
