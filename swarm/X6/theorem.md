@@ -94,3 +94,58 @@ For curves of generic top rank the limit is exactly E. At a generic curvature-ze
 Proof. The top block can be reduced by invertible analytic row/column operations to constant frozen pivots plus T and zero blocks. Lemmas X6.1–2 give a constant-rank analytic bundle containing its image; undo these operations. In bases adapted to Q0, eliminate Q11. This maps Ehat_Q analytically to a rank-(rank Ehat_Q-rank Q0) bundle in the fixed cokernel, containing im G. At 0 the fibre is E as stated. Limits of subspaces contained in this continuous bundle remain in its fibre. Generic-rank curves attain its full dimension, hence equality. The dimension differences 6 and 2 follow from the critical/shear top ranks; deeper intersections may have larger E. QED
 
 This proves the curve-containment part of M11's proposed criterion for both separate degeneracies, including curves within or tangent to the accident locus. It does NOT prove E cap im O=0 or exclude simultaneous curvature and shear zero.
+
+## 4. A finite transversality certificate and generic local regularity
+
+**Lemma X6.4 (augmented-image criterion).** Let A8(n) be M8's matrix, split into the columns of zeta-degree <=5 and >=6. Suppose at a real base jet the top block has an analytic containing image bundle Ehat_Q of rank 310. If
+
+    rank [A8(n0) | a basis of Ehat_Q(n0)] = 472,                 (4.1)
+
+then n0 has a neighborhood among ALL direction-field 7-jets on which every A8 kernel vector has zero strain at the base point. In particular a symmetric QS equilibrium jet satisfying (4.1) is locally regular, without needing M11's hypothesis R2.
+
+Proof. There are 168 low-degree columns and 327 top-degree columns. Six fixed independent low-degree vectors are the Euclidean translations and rotations; they belong to the kernel for every B. Choose a constant 162-dimensional complement to these Killing vectors in the low columns. The top image is contained in the rank-310 analytic bundle. After choosing an analytic frame of that bundle, the augmented matrix has 162+310=472 columns. Condition (4.1) says they are independent at n0, and a fixed nonzero minor keeps them independent nearby. If A8(n) zeta=0, its low non-Killing part maps into Ehat_Q(n), so independence makes it zero. The remaining low part is Killing and the top part has zero strain at 0. Thus P holds throughout that neighborhood. QED
+
+**Exact certificates.** `certify_limits.py` reuses the GS families and original Cartesian matrices of M11, with FLINT only replacing exact finite-field elimination. It obtains a basis of Ehat_Q/im Q0 by computing the first three curve defects. Corollary X6.3 proves these lie in the containing space, and their dimensions equal its entire dimension, so they span it; arbitrary-curve sampling is no longer an inference in this step. Results:
+
+| stratum | prime | seed | rank Q0 | rank A8 | dim E | dim im O | rank augmented |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| curvature=0 | 67108859 | 21 | 304 | 466 | 6 | 22 | 472 |
+| curvature=0 | 33554393 | 22 | 304 | 466 | 6 | 22 | 472 |
+| shear=0 | 67108859 | 23 | 308 | 470 | 2 | 22 | 472 |
+| shear=0 | 33554393 | 24 | 308 | 470 | 2 | 22 | 472 |
+
+In all four cases E cap im O=0. The full/reduced matrix calibration also passes 15 independently generated jets at EACH prime, including intersections of the accident and shear strata.
+
+For the transfer from modular nonzero minors to characteristic zero, the required upper bounds are structural, not inferred from modular ranks:
+
+- The frozen elimination gives rank Q=294+rank T. Lemmas X6.1–2 give a containing image of rank 294+16=310.
+- At curvature zero and shear nonzero, R on harmonic f is an isomorphism onto the two-dimensional space of harmonic degree-4 polynomials. At degree 7 its rank is similarly 2, leaving 9 terminal modes. The two harmonic chi degree-7 modes have R=0 and H independent of z and harmonic of degree 5; their H can therefore be cancelled by terminal f-modes. Hence ker T has dimension at least 9+2=11, and rank Q<=304. The harmonic H identity is verified with all coefficients symbolic in `critical_rank.py`.
+- At shear zero and nonzero curvature, the terminal Ray map is onto binary degree 5, leaving 5 modes. Both harmonic chi leading modes have R=0 and no z-dependent H, identically (`shear_rank.py`), so they also extend. Thus dim ker T>=7 and rank Q<=308.
+
+The matching modular ranks therefore fix the ranks over Q at rational lifts of the sample parameters. The lifts mean: lift the unsolved Cauchy/profile parameters as integers, then solve the two defining critical/shear equations OVER Q for f2,g1. The solved residue representatives must NOT be treated as exact rational roots. The affine solve has nonzero determinant at the recorded primes, so these rational lifts exist and reduce to the displayed points. Ehat_Q is the uniquely extended generic image, defined algebraically over Q; its saturated fibre also reduces at these points (the curvature/shear chart denominators are checked nonzero). Consequently each augmented modular 472-minor is the nonzero reduction of a rational minor, and proves (4.1) at that rational real jet. Its independence persists on a nonempty relatively Zariski-open subset of the respective GS stratum. This is an algebraic certificate of non-emptiness and generic regularity, not a claim that one modular sample proves a universal identity.
+
+The regular GS parameter strata used here are affine codimension two in the two free harmonic Hessian components, at fixed lower data. For curvature zero, the change in the two poloidal components of (B.grad)B is an invertible trace-free-Hessian action on the nonzero poloidal B. For shear zero, choose the poloidal gradient frame with B=(0,T,V), T!=0 and V!=0. A trace-free Hessian variation gives a symmetric poloidal derivative block proportional to [[-h2,h1],[h1,h2]]. In B-perp, with basis e_x and (0,V,-T)/sqrt(T^2+V^2), its traceless symmetric components are proportional to
+
+    -(1+T^2/(T^2+V^2)) h2/2,  -T h1/sqrt(T^2+V^2),
+
+an invertible map. Here T!=0 is C!=0 and V!=0 is grad psi!=0. The coefficient rescalings used to pass from B to its direction are nonzero and do not change this assertion. Thus on these regular parameter charts each stratum is an irreducible rational graph. The complement of the certified regular open subset is a proper algebraic subset of that codimension-two stratum, hence has codimension at least three in the parameter chart.
+
+**Scope.** This proves generic local regularity on the two axisymmetric GS degeneracy strata, and explicitly strengthens the previous curve-wise numerical evidence. It does not show the exceptional subsets are empty, does not cover simultaneous curvature and shear zero, and is not a proof of weak G1. The all-direction-field neighborhood at a certified nondegenerate critical jet supplies B2'(b) near that jet, but not near every critical jet in the theorem's scope.
+
+## 5. Why critical-point regularity cannot be unconditional
+
+**Lemma X6.5 (degenerate critical counterexample).** Near x=0 in Cartesian space, set
+
+    B=(0,1+x,1), p=-((1+x)^2+1)/2, u=(0,0,-1).
+
+Then div B=0, J=curl B=(0,0,1)=-u, J cross B=grad p, B cross u=grad p, u.B=-1, and u(|B|)=0. Thus C=-1!=0, D=0 and grad p!=0. The normalized symmetry is Killing and J.B=1, so this example is not in the excluded zero-parallel-current class.
+
+Total pressure P=p+|B|^2/2 is identically zero. The field-line curvature vanishes. At 0 take e_x and (0,1,-1)/sqrt(2) as a transverse orthonormal basis. The off-diagonal transverse derivative of n=B/|B| is nonzero (the derivative of n in the e_x direction has a component along the second basis vector), so its traceless symmetric shear is nonzero.
+
+Nevertheless
+
+    zeta=(0,x,-x-x^2/2)
+
+is an exact V(B) vector: div zeta=0 and (D zeta+D zeta^T)B=0, since (1+x) zeta_y'+zeta_z'=0. Its strain at 0 is nonzero. Hence P fails at every finite prolongation order, and this critical symmetric seed is not locally regular in the sense of the rank criterion.
+
+All identities follow by the displayed one-variable derivatives. This example is isodynamic: |B| is constant on each pressure plane. It has no compact tori and its critical set of total pressure is degenerate with interior. It therefore does not contradict Corollary B2' with nondegenerate critical orbits, and is not an equilibrium meeting the search goal. It demonstrates why the generic regularity result in Section 4 cannot be promoted to all critical symmetric jets without an added hypothesis. It does not by itself refute E cap im O=0 under R1; here R1 already fails.
