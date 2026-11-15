@@ -43,6 +43,8 @@ for radius in ('1e-20','1e-16','1e-12','1e-10','1e-8','1e-6','1e-4','1e-3','1e-2
         old_displacement=max(max(Decimal(1),x[i].copy_abs())*Decimal(cert['radius']) for i in cert['selected_full_columns'] if i in relevant_old)
     contains=old_displacement<Decimal(radius)
     record=dict(radius=radius,passed=passed,minor=str(minor),residual_lower_bound=str(lower),
+        minor_lower_binary=[str(v) for v in minor.lower().man_exp()],
+        minor_upper_binary=[str(v) for v in minor.upper().man_exp()],
         residual_lower_bound_binary=[str(v) for v in lower.man_exp()],
         contains_certified_S4_box=contains,seconds=time.monotonic()-start)
     records.append(record);print(json.dumps(record),flush=True)

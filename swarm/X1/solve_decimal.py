@@ -75,6 +75,10 @@ def values(x):
 
 for it in range(steps+1):
     t=time.monotonic()
+    stop_file=os.environ.get('X1_STOP_FILE','')
+    if stop_file and os.path.exists(stop_file):
+        stopped=values(xf);save('stopped_at_checkpoint',stopped)
+        print('STOPPED AT CHECKPOINT',out,flush=True);break
     if it and jac_tw is not tw and os.environ.get('X1_ARB_VALUES','0')=='1':
         precheck=values(xf)
         if max(abs(v) for v in precheck)<target:
@@ -108,6 +112,8 @@ for it in range(steps+1):
         rs=np.array([Decimal(1)/max(Decimal(1),abs(v),max(abs(a) for a in row)) for v,row in zip(r,Jscale)],dtype=object)
     nr=norm(r*rs);raw=max(abs(v) for v in r)
     print('ITER',it,'scaled',f'{nr:.8E}','rawmax',f'{raw:.8E}','fresh_jac',fresh,'eval_seconds',round(time.monotonic()-t,2),'elapsed',round(time.monotonic()-start,2),flush=True)
+    if any(i not in fixed for i in norm_slots.values()):
+        print('UNITS',{name:f'{xf[i]:.8E}' for name,i in norm_slots.items()},flush=True)
     save('running',r)
     if raw<target:
         if jac_tw is not tw:

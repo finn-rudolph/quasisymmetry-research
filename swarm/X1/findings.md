@@ -122,4 +122,13 @@ universal incompatibility follows. Column-equilibrated searches remain
 promising because the affine c4 adjustments have a much larger natural
 scale than their starting values.
 
+The validated exclusion has also been enlarged to a neighborhood allowing
+ALL lower planar free coordinates to vary, including sig1,kap0,j1,P1, with
+sig0=1. At raw infinity radius1e-20 around the K75 center's K14 projection,
+every c4,c5,j5 extension leaves one of three Phi6 coefficients with absolute
+residual>8.18e7 (`phi6_neighborhood.md`,
+`runs/certificate_phi6_neighborhood.json`). The prior S4 existence box lies
+inside. The1e-16 enclosure failed and establishes nothing at that radius.
+This remains a local planar exclusion, not a universal obstruction.
+
 `planar_rank_drop.md` gives a proved upper bound634 for the full general K75 Jacobian on EVERY reflection-planar input point. This follows from reflection blocks and19 identically unused high f2/f3/f4 coefficients. Thus the off-stratum witness rank648 cannot persist on that stratum, independently of the remaining nonlinear equations.
