@@ -1,6 +1,14 @@
 # X14 memory
 
-Status: ACTIVE. Read protocol, SEARCH_INSTRUCTIONS, mission, X1 result/reproduction guide and relevant notes, L2 closed-line equations, and ORCH referee M7/X1. No active computation yet.
+Status (2026-11-15 11:30 UTC): ACTIVE. Planar S5 K16 and K17 are now VALIDATED (Arb contraction, independent general checks, rank-two boxes). K30 remains open. Sole heavy run: nonlinear S4-corrected K18 continuation, session81996, logs runs/chain_s4.txt and runs/chain_s4_K18.txt. All earlier searches, certificates and tests ended and were polled. Do not end while this run is active; no result.md yet.
+
+Current validated sources: runs/decimal_N5_K16_pl1_s103.json and runs/decimal_N5_K17_pl1_s2017.json; certificates runs/certificate_control_N5_K16.json and ...K17.json. Latest numerical failed ordinary K18 point: runs/decimal_N5_K18_pl1_s2018.json. The active new trial writes seed3018 and chain_s4_index.json; only independently checked converged stages may be advanced.
+
+New proved structure: radial_gauge.md (j3=0); scale_normalization.md (sigma1=+/-1); solution_rank_bound.md (rank<=4K-6 AT EVERY regular zero, obstructing the existing full-row square certificate forK>=26); circular_profile_obstruction.md (all g2/order2-3 constants on sigma=1/(1+s),constant real curvature implyP1=0); reduced_chart.md (exact K30 quotient:99 rational expressions in89 normalized lower variables on a pivot chart, NOT solved). Exact implementation checks passed; the full arctangent Phi4 expansion timed out and is not needed by its proof.
+
+Pending after current run: assess progress and extend a near-root/capped improving stage; otherwise the separately tested X1 affine order4 projection is an untried K18 fallback. Highest new successful stage needs Arb certificate/general/rank-two checks. Final artifact audit, result.md and final sync remain. All work stays in X14 and all Python uses sw.
+
+Reading complete: protocol, SEARCH_INSTRUCTIONS, mission, X1 result/reproduction guide and relevant notes, L2 closed-line equations, and ORCH referee M7/X1.
 
 Scope: reflection-planar S5 (map through radial order 5 plus Phi6), regular generic axis point with varying B0, weak QS (W). Prior accepted certificates reach K15; K30 is open. Finite Taylor jets are not fields or periodic tori. Do not infer obstruction from generic off-solution rank or failed Newton runs.
 
@@ -66,3 +74,9 @@ Next: certify K17; validate a nonlinear S4 correction before using it. The prepa
 
 Round 8 validated advance: K17 Arb certificate PASSED at220digits, radius1e-55, q<2.799e-31, selfmap<2.799e-86; all46 planar/122 general equations. Independent300-digit raw1.121e-98. Entire existence-box rank-two H0~-89.7458560 excludes zero (radius<7.80e-50). Files certificate_control_N5_K17.json, certificate_K17.txt, rank_two_K17.txt. Certificate process ended/polled. This advances X1's validatedK15 to validatedK17, still finite jets only.
 Current sole heavy process: check_s4_correction.py (session12833), actual-tower tangent perturbation and right-inverse check atK17 before use. No K18 search is currently running. All earlier chain runs ended; the next search method has not been used yet.
+
+Round 9 preparation: actual S4-correction test PASSED (session12833 ended/polled): right-inverse defect1.31e-148; a tangent perturbation of the K17 zero had weightedS4 residual2.639e-11 and corrected to3.426e-75 in17 cached corrections; Phi6 remained7.486e-8, so no spurious S5 zero. Files check_s4_correction.json/.txt; formula s4_correction.md.
+Next sole heavy run: chain_s4 from failedK18 checkpoint, all six normalizations,180digits,16outer steps/stage, up to6 actual S4 corrections per trial, acceptance on ALL S5 rows. No affine projection is combined. Source/outputs are distinct (seedbase3000), with each successful stage independently checked before advancing. If a capped stage is still rapidly improving, resume rather than treat the cap as obstruction.
+
+Round 9 progress: active S4-corrected K18 run now accepts alpha1/4 (steps10/11), weighted merit1.85e-4 ->1.02e-4. Raw is not monotone (~1.5e10 ->2.1e10), so no zero claimed. Physical units remain nonzero; P1 is moving toward zero but currently~-5.35, j1~.440,kappa0~1.31. If the16-step cap arrives while improvement accelerates, resume the saved point rather than call it stuck.
+Directed certificate_unit_bounds.json confirms nonzero sig1,kap0,j1,P1 on both complete existence boxes. Exact inactive-column audit PASSED K16/25/26/30 at both primes; it verifies the implementation agrees with the written18-column proof and row counts, not a new sample-based rank theorem. Short audit process96588 ended/polled; only heavy search81996 remains active.
