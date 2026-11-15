@@ -33,3 +33,26 @@ steps (.002,.0005) together so the larger step is at most
 0.05*f/sqrt(abs(lambda)) in the tested eigen-direction. This keeps the
 quadratic predicted objective perturbation local while preserving the
 4:1 step-size comparison. Default derivative controls are unchanged.
+
+## Negative numerical result and Euclidean cleanup
+
+At C_polish4, the weighted reset increased the high norm from 9931 to
+27962, and constraint error from 1.13e-10 to 1.77e-10. The quotient value
+changed relatively by 1.21e-6. Weak Hessian finite differences were not
+controlled (full-vector relative errors 5.4e4 and 2.4e5); adaptive strong
+checks had errors 6.8% and 8.7%. This reset is rejected for this search.
+Algebraic equivalence does not imply improved floating point conditioning.
+
+There is a different exact minimum-norm construction. With N spanning
+ker M, put A_f=[A N,T], and let V_0 span ker A_f. The columns of
+W=diag(N,I)V_0 span precisely the high directions preserving both the
+constraint vector and the full objective vector. Indeed every high
+constraint-preserving direction is (N a,z), and its objective change is
+A_f(a,z). Both implications follow, and injectivity of diag(N,I) gives
+the stated rank. If U is an orthonormal basis for range W, all equivalent
+high vectors are h+U a. Their squared norms equal
+||(I-UU^T)h||^2+||U^T h+a||^2. The unique smallest high vector is therefore
+h-UU^T h. This preserves the low jet and every residual in exact arithmetic.
+On a constant-rank patch it also preserves the scalar quotient function
+and its derivatives. `minimum_high_norm.py` implements this construction;
+its numerical adequacy requires the same independent checks.

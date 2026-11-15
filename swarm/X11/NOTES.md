@@ -710,3 +710,12 @@ m15lib, retained failed log C_canonical_fd.txt, and rerun as C_canonical_fd2.
 Also log low correction separately, so the high reset's value comparison
 is explicitly at the same CORRECTED low jet, not falsely at the untouched
 source. No other jobs active once failed session71345 was closed.
+
+02:21 ET: C_canonical_fd2 finished. Weighted reset FAILED: high norm
+9931->27962, c1.77e-10 exceeds acceptance, weak-HVP errors 5.4e4/2.4e5;
+strong adaptive errors 6.8%/8.7%. Reject for search. Implemented a distinct
+orthogonal joint-nullspace cleanup minimizing actual Euclidean high norm;
+proof in canonical_fiber.md. Test this at C, then bounded X5 continuation
+and scaled-Phi endpoint audit, then consolidate final unresolved result.
+No active job until the next launch. The prior compacted patch did not
+apply; files were inspected and the cleanup was created in this round.

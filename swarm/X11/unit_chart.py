@@ -87,6 +87,7 @@ def unit_metrics(Bk,y,D):
     rec['column_equilibration']='scaling' in D
     if 'scaling' in D:rec['scaling']=D['scaling']
     if 'canonical_fiber' in D:rec['canonical_fiber']=D['canonical_fiber']
+    if 'minimum_high_norm' in D:rec['minimum_high_norm']=D['minimum_high_norm']
     return rec
 
 def main():
@@ -107,6 +108,7 @@ def main():
     p.add_argument('--equilibrate',action='store_true')
     p.add_argument('--equilibrate-rows',action='store_true')
     p.add_argument('--canonical-fiber',action='store_true')
+    p.add_argument('--minimize-high-norm',action='store_true')
     p.add_argument('--tol',type=float,default=3e-12);p.add_argument('--accept-tol',type=float,default=1e-10)
     p.add_argument('--polish-strong',type=int,default=0)
     p.add_argument('--polish-rounds',type=int,default=2)
@@ -142,6 +144,11 @@ def main():
         from canonical_fiber import feasible_optimal as cf_feasible
         search._original_feasible=cf_feasible
         print('CANONICAL_FIBER enabled; zero-high particular solution then active-fiber optimum',flush=True)
+    if args.minimize_high_norm:
+        if args.canonical_fiber:raise ValueError('Choose one high-representative variant')
+        from minimum_high_norm import feasible_optimal as mh_feasible
+        search._original_feasible=mh_feasible
+        print('MINIMUM_HIGH_NORM enabled; orthogonal joint-nullspace projection',flush=True)
     if args.equilibrate or args.equilibrate_rows:
         from scaled_structure import structure as eq_structure
         search._eh_module.structure=functools.partial(eq_structure,row_equilibrate=args.equilibrate_rows)
