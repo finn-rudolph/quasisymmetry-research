@@ -1,0 +1,4 @@
+N=7 form=general bg=random:3 p=50331653 top-1 (cols deg>=7): nullity 15 [total 123, ext-free 108 (expect 108)] 0.3s
+N=7 form=general bg=random:3 p=50331653 top-2 (cols deg>=6): nullity 26 [total 134, ext-free 108 (expect 108)] 0.8s
+N=7 form=general bg=random:3 p=50331653 top-3 (cols deg>=5): nullity 32 [total 140, ext-free 108 (expect 108)] 1.4s
+top-k nullities: [15, 26, 32]
