@@ -1,6 +1,6 @@
 # M21 NOTES (vacuum stage 10 on U: structure / identity among the 28 conditions)
 
-Status (15 Nov, PAUSED by the orchestrator, lane NOT finished; resume from "RESUME HERE" below): proved and written in
+Status (15 Nov, RESUMED after the pause; working through "RESUME HERE" items 1, 2, then the msolve export of the core requested by the orchestrator, then final result.md): proved and written in
 theorem.md: Lemma A, A' (strain form of the conditions, linear in S), Lemma B (non-absorbed conditions), Lemma C1 (ridge
 junk, pivot W0), Prop. C2 (second generation in closed form; injective iff a Q kappa W0 != 0; A-part row exact mod p
 only), Cor. D (finite type), Cor. E (28 = A_14 + 14 genuine conditions, explicit). Stage 10 on U with S_u(0) != 0 is NOT
