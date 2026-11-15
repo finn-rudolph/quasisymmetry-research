@@ -1,7 +1,8 @@
 # X23 working memory
 
-Status: active, 2026-11-15. First exact classification exclusions proved;
-independent audit underway. No nonsymmetric field candidate.
+Status: active, 2026-11-15. Three new exact classification exclusions and
+a finite vacuum differential criterion proved; final strengthening running.
+No nonsymmetric field candidate.
 
 ## Scope and protocol
 
@@ -53,7 +54,31 @@ force only the known hyperboloids on U; b/R term excluded by real
 Frobenius obstruction. Files pressure_classification.md and
 pressure_affine_check.py; symbolic run passed. Parent audit pending.
 
-Vacuum subagent is now computing one bounded polynomial determinant for
-quadrupole+d log R invariant modes. It owns heavy slot until completion.
-Finite-type subagent developing 36-variable connection criterion and
-proof T cannot vanish identically on a vacuum W!=0 patch.
+`multipole_audit.md` independently accepts the full-mode propagation proof.
+It can even extend to non-U centers of these fixed profiles; the main
+theorem deliberately retains mission-relevant U scope.
+
+`pressure_classification.md` audited independently in
+`finite_pressure_audit.md`: complete separated-meridional pressure
+classification; new b/R term impossible over the reals. Symbolic checks
+pass, with exact everywhere-on-patch G,W guards.
+
+`vacuum_profiles.md`: ALL additively separable harmonic axisymmetric
+profiles have only axial Killing rotation-invariant V modes on U.
+Normalized profile phi+z²-R²/2+d logR, arbitrary real d. Exact81-minor
+polynomials at3 spatial centers have gcd1 overQ, covering all d.
+These are invariant modes only; non-invariant/generalized modes not yet
+excluded for d!=0. All its runs finished; independent symbolic checker
+passes. Output JSONs saved.
+
+`finite_criterion.md`: vacuum W,T!=0 -> rank36 analytic connection with
+constraints; covariant row closure stabilizes by30 because6 Killing
+solutions remain. Exception iff all30-minors vanish IDENTICALLY as
+functions (differential order<=43 in B). No universal pointwise jet bound
+claimed. T cannot vanish on an open W!=0 patch; analytic/formal dimV<=36
+even at shear-zero centers. General pressure finite type remains open.
+
+Current single heavy job: pressure_classification agent tries full-stage9
+parameter-polynomial minors for separable+d logR family (all V modes),
+each run capped180s. Files full_separable_*. Parent will poll and audit.
+Vacuum agent independently audits finite_criterion. No other run active.
