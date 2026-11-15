@@ -4,3 +4,15 @@ unit_C_polish4 0: f=1.415628964e-05 c=2.04e-11 E=0.26726 G=0.57711 K4=0.01683 C/
 unit_C_polish4 1: f=1.336220346e-05 c=2.77e-11 E=0.26489 G=0.57767 K4=0.01713 C/u=-0.54065 es/u4=0.53859 growth=6.98/5.98 s46rel=6.370e-09 min_guard=fiber_gap:1.57 t=31.6
   accepted=True eig=+1.009e-12..1.120e-05 grad=1.326e-11 trials=1 tr=2 last={'radius': 2.0, 'ratio': 1.0012528151721976, 'constraint': 2.300828023163189e-11, 'objective': 1.1776215532318696e-05, 'guards_violated': {}, 'polish_steps': 4, 'within_tr': True}
 unit_C_polish4 2: f=1.177621553e-05 c=2.30e-11 E=0.25898 G=0.57887 K4=0.0178 C/u=-0.5398 es/u4=0.52953 growth=6.92/5.95 s46rel=7.012e-09 min_guard=fiber_gap:1.31 t=66.7
+  accepted=True eig=+9.536e-13..1.160e-05 grad=1.182e-11 trials=1 tr=3 last={'radius': 3.0, 'ratio': 1.0050484626288927, 'constraint': 1.7966770717828703e-11, 'objective': 9.368713933500055e-06, 'guards_violated': {}, 'polish_steps': 4, 'within_tr': True}
+unit_C_polish4 3: f=9.368713934e-06 c=1.80e-11 E=0.24661 G=0.58317 K4=0.01895 C/u=-0.5373 es/u4=0.51374 growth=6.84/6.1 s46rel=8.588e-09 min_guard=fiber_gap:1.43 t=106.6
+  accepted=True eig=+8.392e-13..1.350e-05 grad=1.026e-11 trials=2 tr=1.5 last={'radius': 1.5, 'ratio': 1.0071409366136201, 'constraint': 1.2375339291034788e-11, 'objective': 8.099812430331383e-06, 'guards_violated': {}, 'polish_steps': 5, 'within_tr': True}
+unit_C_polish4 4: f=8.099812430e-06 c=1.24e-11 E=0.23662 G=0.59207 K4=0.01954 C/u=-0.53384 es/u4=0.50335 growth=6.81/6.28 s46rel=1.024e-08 min_guard=fiber_gap:1.36 t=161.4
+/home/d92/Code/mhd/.venv/lib/python3.12/site-packages/numpy/linalg/_linalg.py:2784: RuntimeWarning: overflow encountered in dot
+  sqnorm = x.dot(x)
+  accepted=True eig=+5.512e-13..1.752e-05 grad=9.272e-12 trials=3 tr=0.75 last={'radius': 0.75, 'ratio': 1.0105585015605163, 'constraint': 2.665865920208566e-11, 'objective': 7.41005998132774e-06, 'guards_violated': {}, 'polish_steps': 2, 'within_tr': True}
+unit_C_polish4 5: f=7.410059981e-06 c=2.67e-11 E=0.22727 G=0.60287 K4=0.01976 C/u=-0.5302 es/u4=0.49624 growth=6.82/6.33 s46rel=1.178e-08 min_guard=m10_gap:1.24 t=213.3
+  accepted=True eig=-6.527e-13..2.502e-05 grad=9.027e-12 trials=3 tr=0.375 last={'radius': 0.375, 'ratio': 1.0063004190512637, 'constraint': 1.4363388232210086e-11, 'objective': 7.031443258986895e-06, 'guards_violated': {}, 'polish_steps': 4, 'within_tr': True}
+unit_C_polish4 6: f=7.031443259e-06 c=1.44e-11 E=0.21812 G=0.61218 K4=0.01978 C/u=-0.52707 es/u4=0.49161 growth=6.83/6.41 s46rel=1.299e-08 min_guard=fiber_gap:1.44 t=275.7
+  accepted=True eig=-4.376e-12..4.014e-05 grad=9.366e-12 trials=2 tr=0.375 last={'radius': 0.375, 'ratio': 1.002621029344271, 'constraint': 1.804694989917393e-11, 'objective': 6.600677336793329e-06, 'guards_violated': {}, 'polish_steps': 3, 'within_tr': True}
+unit_C_polish4 7: f=6.600677337e-06 c=1.80e-11 E=0.2017 G=0.62488 K4=0.01967 C/u=-0.52236 es/u4=0.48581 growth=6.88/6.88 s46rel=1.466e-08 min_guard=fiber_gap:1.25 t=324.3

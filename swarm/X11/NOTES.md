@@ -672,3 +672,14 @@ failure of endpoint feasibility. Guard checks are pointwise at trial/accepted
 jets. Do not use the C curve as proof of continuous interior descent or of
 unavoidable boundary behavior. Other lineage signs are being audited.
 Current heavy jobC_polish4 session37253; same equations/acceptance guards.
+
+01:58 ET: C_polish4 accepts larger steps up to3 and reaches7.03144e-6
+after6 steps (E=.21812,G=.61218,K4=.01978,es=.49161,c1.44e-11).
+The positive-Hessian region has ended: minH~-6.53e-13 at previouspoint,
+so it did NOT converge to a stationary positive minimum. Continued descent
+and nonzero relativegradient reinforce that conclusion. Let this round finish,
+then assess its endpoint and run X5. No proof of boundary-only descent.
+
+Other sign-audit checkpoints (rank_sign_audit.txt) preserve their observed
+initial/final signs: D and B negative; E,M2,X5,near-seed positive. This does
+not certify every intermediate path; it only records sampled coefficient signs.
