@@ -1,0 +1,236 @@
+{
+  "prime": 0,
+  "pars": [
+    "0",
+    "1",
+    "1",
+    "2",
+    "1"
+  ],
+  "free2": true,
+  "chart_substitution": {
+    "description": "W=rankW via explicit relation and optional unit pivot; see pivot_records",
+    "substituted": false
+  },
+  "invert": [],
+  "fixed3": {},
+  "kernel_coordinates": {
+    "3": [
+      {
+        "name": "k3v0",
+        "column": 25,
+        "descriptor": [
+          "chi",
+          3,
+          14
+        ]
+      },
+      {
+        "name": "k3v1",
+        "column": 33,
+        "descriptor": [
+          "u",
+          3,
+          1,
+          4
+        ]
+      },
+      {
+        "name": "k3v2",
+        "column": 36,
+        "descriptor": [
+          "u",
+          3,
+          1,
+          7
+        ]
+      },
+      {
+        "name": "k3v3",
+        "column": 42,
+        "descriptor": [
+          "u",
+          3,
+          2,
+          7
+        ]
+      }
+    ],
+    "4": [
+      {
+        "name": "k4v0",
+        "column": 50,
+        "descriptor": [
+          "chi",
+          4,
+          21
+        ]
+      },
+      {
+        "name": "k4v1",
+        "column": 60,
+        "descriptor": [
+          "u",
+          4,
+          0,
+          16
+        ]
+      },
+      {
+        "name": "k4v2",
+        "column": 64,
+        "descriptor": [
+          "u",
+          4,
+          1,
+          10
+        ]
+      },
+      {
+        "name": "k4v3",
+        "column": 67,
+        "descriptor": [
+          "u",
+          4,
+          1,
+          13
+        ]
+      },
+      {
+        "name": "k4v4",
+        "column": 77,
+        "descriptor": [
+          "u",
+          4,
+          2,
+          13
+        ]
+      }
+    ]
+  },
+  "stage": 4,
+  "stats": [
+    {
+      "level": 3,
+      "compatibility_only": false,
+      "equations": 0,
+      "active": 0,
+      "substitutions": 0,
+      "max_degree": 0,
+      "terms": 0,
+      "Xterms": 34,
+      "seconds": 0.0020904541015625
+    },
+    {
+      "level": 4,
+      "compatibility_only": false,
+      "equations": 1,
+      "active": 2,
+      "substitutions": 0,
+      "max_degree": 1,
+      "terms": 2,
+      "Xterms": 116,
+      "seconds": 0.0050089359283447266
+    }
+  ],
+  "variables": [
+    "s",
+    "w",
+    "iv_s",
+    "iv_w",
+    "rankW",
+    "iv_rankW",
+    "iv_poly0"
+  ],
+  "equations": [
+    "w - 1/4*rankW",
+    "s*iv_s - 1",
+    "w*iv_w - 1",
+    "rankW*iv_rankW - 1",
+    "w*iv_poly0 + 2*iv_poly0 - 1"
+  ],
+  "ranktwo": "4*w",
+  "invariant_chart": {
+    "involution": "(x,y,z)->(x,-y,-z); chi odd; u anti-invariant",
+    "B0": [
+      0,
+      0,
+      1
+    ],
+    "u0": [
+      0,
+      "0",
+      1
+    ],
+    "freea": false,
+    "free2": true,
+    "unit_k": false,
+    "zero_h": false,
+    "strain_coordinates": true,
+    "generic_localization": false,
+    "low_parameter_names": [
+      "s",
+      "w"
+    ],
+    "low_parameter_note": "Only low_parameter_names are free; fixed_parameters are exact rational values.",
+    "localized_units": [
+      "s",
+      "w",
+      "rankW"
+    ],
+    "inverse_relations": [
+      "s*iv_s=1",
+      "w*iv_w=1",
+      "rankW*iv_rankW=1",
+      "w*iv_poly0 + 2*iv_poly0 - 1=0"
+    ],
+    "independent_low_coordinates": [
+      "s",
+      "w"
+    ],
+    "auxiliary_low_coordinates": [
+      "w"
+    ],
+    "selected_parameter_chart": true,
+    "fixed_parameters": {
+      "a": "0",
+      "k": "1"
+    },
+    "affine_coordinate_relations": {
+      "h": "w + 2",
+      "omega": "2 - s"
+    },
+    "physical_low_map": {
+      "a": "0",
+      "h": "w + 2",
+      "k": "1",
+      "r": "2",
+      "t": "2*s - 2"
+    },
+    "a_zero_covered": true,
+    "symbol_denominators": {
+      "3": [
+        "1",
+        "2",
+        "4"
+      ],
+      "4": [
+        "1",
+        "12",
+        "2",
+        "3",
+        "4",
+        "6"
+      ]
+    },
+    "pivot_records": [],
+    "projection_note": "Low parameters are protected from all affine substitutions.",
+    "polynomial_units": [
+      "w + 2"
+    ],
+    "polynomial_inverse_relations": [
+      "w*iv_poly0 + 2*iv_poly0 - 1=0"
+    ],
+    "polynomial_unit_scope": "Only points where every displayed polynomial unit is nonzero. Its zero locus must be treated separately."
+  }
+}

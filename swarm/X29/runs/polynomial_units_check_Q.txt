@@ -1,0 +1,6 @@
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 34, "seconds": 0.002912282943725586}
+{"level": 4, "compatibility_only": false, "equations": 1, "active": 2, "substitutions": 0, "max_degree": 1, "terms": 2, "Xterms": 116, "seconds": 0.00706028938293457}
+{"level": 5, "compatibility_only": false, "equations": 1, "active": 2, "substitutions": 2, "max_degree": 1, "terms": 2, "Xterms": 1074, "seconds": 0.06305742263793945}
+{"level": 6, "compatibility_only": false, "equations": 1, "active": 2, "substitutions": 2, "max_degree": 1, "terms": 2, "Xterms": 7356, "seconds": 0.3599069118499756}
+{"level": 7, "compatibility_only": false, "equations": 1, "active": 2, "substitutions": 6, "max_degree": 1, "terms": 2, "Xterms": 85036, "seconds": 7.7764928340911865}
+EXACT Q STAGE7 POLYNOMIAL-UNIT AUDIT PASSED: 308 original rows

@@ -115,3 +115,15 @@ also timed out180s (runs/a0_alt_Q_L10_bezout.status.json). No Q exclusion
 proved. Modular-lift/CRT-to-exact-Q verification tool now selftested:
 modular_bezout.py. It accepts only a literal rational Bezout identity,
 not prime agreement; actual attempt queued after current heavy process.
+
+Broad two-param plane reachedL10:40eq18active,158272 equation terms,
+3.35M reconstruction terms; L10 took566s. FinalL11 compatibility step
+is running against the original900s total cap (no conclusion yet).
+Alternative polynomial-unit chart s*w*(w+2)!=0 is implemented and
+audited throughL7: all308 raw rows exactly zero,6pivots instead of4,
+only W=4w remains. Proof polynomial_units_notes.md. This excludesh0
+explicitly, which remains a separate branch; not yet run toL11.
+
+Helper constructing a rational Killing-witness point and local Jacobian
+check for the actual s0_1 models whose GB runs timed out. No assertion
+of full active-core dimension until that calculation is complete.

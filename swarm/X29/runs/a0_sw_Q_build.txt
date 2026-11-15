@@ -5,3 +5,8 @@
 {"level": 7, "compatibility_only": false, "equations": 3, "active": 10, "substitutions": 4, "max_degree": 7, "terms": 170, "Xterms": 58976, "seconds": 3.9946706295013428}
 {"level": 8, "compatibility_only": false, "equations": 7, "active": 14, "substitutions": 4, "max_degree": 11, "terms": 1871, "Xterms": 253177, "seconds": 27.03574299812317}
 {"level": 9, "compatibility_only": false, "equations": 20, "active": 16, "substitutions": 5, "max_degree": 15, "terms": 19261, "Xterms": 1103512, "seconds": 141.38557839393616}
+{"level": 10, "compatibility_only": false, "equations": 40, "active": 18, "substitutions": 5, "max_degree": 20, "terms": 158272, "Xterms": 3353184, "seconds": 566.1337430477142}
+FLINT exception (General error):
+    Unable to allocate memory (43295936).
+timeout: the monitored command dumped core
+swarm/sw: line 98:    16 Aborted                    taskset -c "$cores" timeout "$t" "$py" "$@"
