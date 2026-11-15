@@ -21,12 +21,14 @@ X2 proves the same conclusion for the general form, allowing $c$ to vary between
 coefficients and an adapted 11-jet near those seeds. In particular $C_0\ne0$ is required; jets away from the
 certified neighbourhoods are not covered. The proofs also extend to the certified Zariski-open seed sets in
 M12 and X2, not to all symmetric seeds. For X2 these require $C_0\ne0$, $a\cdot\B\ne0$, $a_\perp\ne0$
-($a=\nabla_\B\B$), frozen Raychaudhuri ranks 15 and 17 at degrees 8 and 9, and its non-zero 507-minor.
+($a=\nabla_{\B}\B$), frozen Raychaudhuri ranks 15 and 17 at degrees 8 and 9, and its non-zero 507-minor.
 The new step is the structural bound 36 for the kernel in the top three blocks at $N=9$ (Lemma D3).
 The curvature-lift argument uses that on allowed variations the second-order part of $R_{tt}$ vanishes:
 the other five rows carry the full curvature symbol. Symbolic cubic cancellations and a third-prime
 certificate were reproduced. This is a local theorem, not an exclusion of all closed-line solutions.
 \item[Theorem B: generic interfaces, with exceptions (M6, M11, X6, each \path{theorem.md}).]
+Here the equilibrium is $C^9$ on a connected region, $C\ne0$, $\nabla p\ne0$, $\B\ne0$, with the normalised
+adapted label of Theorem B.
 M6 proves that boundary jets of a Killing region are formally symmetric, without a Cauchy--Kovalevskaya step.
 M11 proves the previously sampled accident identity (A3): away from zero curvature and zero transverse shear,
 the accident scalar is
@@ -41,7 +43,10 @@ through a generic accident satisfying M6's (A1), (A2), (A4) and non-zero transve
 Possible boundary jets remain in $\{\nabla P=0\}\cup\{\sigma=0\}\cup(A\setminus A^*)\cup G$, with
 $P=p+B^2/2$; $G$ denotes the remaining deep kernel events. The first two strata have codimension two in the
 symmetric data, and $A\setminus A^*$ has codimension at least two; this does not control their spatial preimages.
-The global conclusion still needs the exceptional set to have the topology required by Theorem B.
+If the boundary lies in a closed set with empty interior and connected complement, a non-empty Killing region
+extends throughout the domain. The repaired B2' also requires its bad set on finitely many non-degenerate critical
+orbits of $P_0$, and local regularity of nearby formally symmetric jets with $\nabla P\ne0$; this last hypothesis
+has not been established universally.
 \item[Limits at critical and shear-zero jets (X6, \path{theorem.md}, Lemmas X6.1--X6.4).]
 The reduced polynomial top block has an analytic rank-16 containing image bundle across curvature zero with
 shear non-zero, or shear zero with curvature non-zero. Every curve limit lies in its fibre; generic-rank
@@ -68,7 +73,8 @@ This implication has no converse asserting that a non-Killing $\uu$ excludes eve
 Conjecture T is false: translation-invariant strong-QS direction fields admit non-Killing generators while
 twist, curvature and divergence of the unit direction field are all non-zero. These local examples have graph
 surfaces. Lemma F supplies the global restriction: for a strong-QS field on a solid torus with nested flux tori
-around a closed axis, dense irrational tori, and $\nabla\cdot\mathbf n$ and $\uu\cdot\mathbf n$ not identically
+around a closed axis, independent tangent fields $\B,\uu$, dense irrational tori, and
+$\nabla\cdot\mathbf n$ and $\uu\cdot\mathbf n$ not identically
 zero on a dense set of tori, every globally defined frame symmetry is a constant multiple of $\uu$.
 Here a frame symmetry preserves $\mathbf n$, its Euclidean dual one-form and volume. Hence a non-zero Killing
 symmetry of $\mathbf n$ forces $\uu$ to be Killing. For analytic $\mathbf n$ a local Killing symmetry extends
@@ -146,6 +152,8 @@ M15's exact two-prime counts give $15,25,32,45,64$ conditions on the 6-jet at st
 free), not a nonexistence theorem. Along six branches the residual decreased by factors 1.3--16; no positive
 minimum or new zero was established. X5's exact reduced Hessian is a validated tool, but its b1 continuation
 lowered the raw residual from $3.9\times10^{-5}$ to $2.0\times10^{-5}$ while the $|\uu_0|$-normalised value rose.
+The high fibre must be reoptimised after a stage-10 correction: at M15's b1 endpoint this changes the projected
+gradient by 81\%, correcting the earlier reduced derivative.
 \item[Hidden condition and torus route (M2, M4, M8).]
 The principal symbol $(\xi\cdot\uu)(\xi\cdot\B)$ of the chart's third-order hidden condition is identified
 numerically, not in closed form including lower terms. M4's linear surface tests at symmetric seeds with
@@ -158,8 +166,11 @@ Twelve M16 continuation paths found no magnetically non-symmetric stage-10 zero.
 ended inconclusively, best residual $2.5\times10^{-6}$, with attraction to degenerate boundaries.
 Strong witness strain alone is not a reliable measure of magnetic non-symmetry or non-degeneracy.
 \item[Near-axis obstruction vector (M3, M10).]
-At a fixed axisymmetric bifurcation seed, the second-order obstruction is
-$o=\operatorname{proj}_{\operatorname{coker}J_{2n}}R''[v,v]/2$; for first-order modes $0,\pm n$ it is exactly
+At a fixed axisymmetric bifurcation seed, the second-order obstruction is the vector
+\[
+ o=\operatorname{proj}_{\operatorname{coker}J_{2n}}R''[v,v]/2.
+\]
+For first-order modes $0,\pm n$ the amplitude-dependent obstruction is exactly
 $a^2o$ in amplitude $a$. The unrestricted multimode reduction was not proved. M3 reproduced
 $|o|=0.09557$ near P2's family, and found a third-order zero to $7.8\times10^{-13}$, but no bounded fourth-order
 zero from two seeds. M10's derivative tests at three stellarator-symmetric $n=2$ points suggest $o\in\mathbb R^4$
@@ -169,7 +180,7 @@ bases remain untested. The vacuum tower about a genuinely three-dimensional axis
 \item[QA and QH optimisation (M5, M13).]
 M5's axis-relative validation gave QA maximum breaking mode $\le7\times10^{-8}$ and rms $\le1.3\times10^{-7}$
 on six surfaces up to $\rho=0.3$, with a 1.05\% field change. Its positive Hessian test covered ten
-residual-carrying directions, not all directions. M13's one-basin floors were
+residual-carrying directions, not all directions. M13's one-basin, six-line objective floors were
 $2.47\times10^{-7},1.85\times10^{-8},1.26\times10^{-9},1.05\times10^{-10}$ at
 $\rho_{\max}=0.3,0.15,0.075,0.0375$. Rescaled optima and mode scaling support a near-axis fourth-order
 obstruction in that basin, roughly $3\times10^{-5}\rho^4$; doubling source modes lowers the floor only 4--11\%.
@@ -207,6 +218,8 @@ The latter statements were referee/bulletin notes, not sentences already in the 
 M4 retracts ``the Frobenius defect cannot vanish on a torus'': a quasi-periodic coefficient was treated as periodic.
 M3's general multimode lemma needs the mode-support restriction stated above. M16 withdraws rank 27 from a
 frozen projector and a residual decrease obtained by sending coefficients to infinity; X3 corrects its affine cutoff.
+M10 numerically explains M3's codimension nine as a $5+4$ symmetric split, and attributes the reported
+linear step of about 640 to near-zero singular values from asymmetry and gauges.
 X2 needs 36 top-three-block kernel elements, not the brief's 37. X6 disproves universal critical transversality,
 not Theorem B. M13's claim that $(1,2)$ scales cubically like $(1,-2)$ is corrected to fourth order.
 These were not report sentences at this snapshot; their corrected forms are used throughout this section.
