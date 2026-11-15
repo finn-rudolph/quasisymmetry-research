@@ -1,0 +1,65 @@
+{
+  "source": "swarm/X12/runs/fixedk_fresh0.json",
+  "curvature": [
+    {
+      "eps": 0.01,
+      "second_difference": 1.2804795273928258e-10,
+      "gradient_difference": 1.289659601960518e-10,
+      "analytic": 1.2667252208191446e-10,
+      "feasible": [
+        true,
+        true
+      ],
+      "constraint_errors": [
+        1.3389540055026661e-12,
+        1.5501979935809535e-12
+      ]
+    },
+    {
+      "eps": 0.003,
+      "second_difference": 1.2681133522065477e-10,
+      "gradient_difference": 1.26805914543114e-10,
+      "analytic": 1.2667252208191446e-10,
+      "feasible": [
+        true,
+        true
+      ],
+      "constraint_errors": [
+        5.904288747853868e-13,
+        3.5169408272584743e-12
+      ]
+    },
+    {
+      "eps": 0.001,
+      "second_difference": 1.267940287209787e-10,
+      "gradient_difference": 1.26649757735874e-10,
+      "analytic": 1.2667252208191446e-10,
+      "feasible": [
+        true,
+        true
+      ],
+      "constraint_errors": [
+        1.967050247510737e-12,
+        8.003281101071042e-13
+      ]
+    }
+  ],
+  "release": {
+    "gradient9": 1.394213011542589e-09,
+    "objective_slope_per_K": 2.646030694582372e-08,
+    "residual_start": 1.532444659919588e-05,
+    "residual_end": 1.532153191624986e-05,
+    "objective_change": -4.46616554714654e-14,
+    "K_start": 0.0075317538090060344,
+    "K_end": 0.007529494034078152,
+    "guards_end": [
+      -2.220446049250313e-16,
+      47.928975120903736,
+      32.65695625122959,
+      6.472383626698475,
+      0.0013999239679041045
+    ],
+    "correction_ok": true,
+    "constraints": 1.0316228650929114e-12
+  }
+}
