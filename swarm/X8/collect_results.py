@@ -20,12 +20,17 @@ if os.path.exists('swarm/X8/runs/term_N4_a025_nf17.pkl'):
     selected.append(('amplitude','swarm/X8/runs/term_N4_a025_nf17.pkl'))
 if os.path.exists('swarm/X8/runs/scan4_upper_last.pkl'):
     selected.append(('amplitude','swarm/X8/runs/scan4_upper_last.pkl'))
+if os.path.exists('swarm/X8/runs/scan5_upper_last.pkl'):
+    selected.append(('amplitude','swarm/X8/runs/scan5_upper_last.pkl'))
 for fn in sorted(glob.glob('swarm/X8/runs/term_N4_profile_nf*.pkl')):
     selected.append(('free-amplitude',fn))
-rows=[]
+rows=[];seen=set()
 for series,fn in selected:
     m=pickle.load(open(fn,'rb'))['meta']
     a=m['args'];nf=a['nf']
+    key=(series,a['N'],nf,round(m['axis_cos'],12))
+    if key in seen:continue
+    seen.add(key)
     low=sum(v*v for k,v in m['toroidal'].items() if int(k)<=nf)**.5
     tail=sum(v*v for k,v in m['toroidal'].items() if int(k)>nf)**.5
     rows.append(dict(series=series,order=a['N']-1,N=a['N'],nf=nf,amp=m['axis_cos'],

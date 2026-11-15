@@ -65,7 +65,7 @@ The nf13 exact-AD Hessian of (1/2)||R||^2 is numerically positive: minimum eigen
 
 The amplitude continuation is not monotone: F(.10)=5.9726e-6, F(.12)=7.6579e-6, F(.14)=8.9494e-6, F(.21)=1.7048e-5, F(.25)=1.2926e-5 (nf17), F(.27)=5.8401e-6. Toward a=.10 the transform drops to-.10055 and higher coefficients grow to6.06. Toward a=.2912 the residual rises to6.48e-5 and coefficients grow to9.68, so that continuation was stopped. The failed large jump .14->.10 is excluded; the reported .10 result uses small-step continuation.
 
-An envelope-gradient solve with all axis amplitudes free finds a=.2669485658 and F=4.636596e-6 at nf17, with full gradient~7e-14, iota=-.69629, eta=.58237, min curvature.295 and max coefficient1.48. Hessian and nf21 checks pending.
+An envelope-gradient solve with all axis amplitudes free finds a=.2669485658 and F=4.636596e-6 at nf17, with full gradient~7e-14, iota=-.69629, eta=.58237, min curvature.295 and max coefficient1.48. Its531-variable objective Hessian has no negative eigenvalues numerically. The unscaled minimum5.09e-11 is small compared with the maximum5.36e4, so the scaled audit matters: scaling by inverse Jacobian-column norms gives minimum2.78e-12 and maximum6.07. The physical curvature in its weakest scaled direction is5.5054e-10, independently matched by residual finite differences to7e-16 at step.001. This supports a shallow local minimum; it is not an interval certificate. The nf21 resolution check is pending.
 
 ## Fourth order (numerical CLAIM; unresolved)
 

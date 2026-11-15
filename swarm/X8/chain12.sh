@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -eu
+MALLOC_ARENA_MAX=2 SW_TIMEOUT=1800 swarm/sw run X8 swarm/X8/audit_stationary.py swarm/X8/runs/term_N4_profile_nf21.pkl --free-amplitude > swarm/X8/runs/audit_N4_profile_nf21.txt 2>&1
 MALLOC_ARENA_MAX=2 SW_TIMEOUT=1800 swarm/sw run X8 swarm/X8/audit_stationary.py swarm/X8/runs/term_lit_N5_nf21.pkl > swarm/X8/runs/audit_N5_nf21.txt 2>&1
 MALLOC_ARENA_MAX=2 SW_TIMEOUT=1800 swarm/sw run X8 swarm/X8/audit_stationary.py swarm/X8/runs/term_lit_N5_nf25.pkl > swarm/X8/runs/audit_N5_nf25.txt 2>&1
 MALLOC_ARENA_MAX=2 SW_TIMEOUT=1800 swarm/sw run X8 swarm/X8/verify_qs_completion.py > swarm/X8/runs/verify_qs_completion.txt 2>&1
