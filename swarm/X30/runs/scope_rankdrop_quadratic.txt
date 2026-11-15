@@ -1,0 +1,6 @@
+row 2 (1, 0, 2, 2) elapsed 0.39470624923706055
+row 3 (0, 2, 2, 2) elapsed 5.61075496673584
+row 3 (2, 0, 2, 2) elapsed 10.272138357162476
+gcd R,det mod101 1
+PASS characteristic-zero nonvanishing at every branch via degree-preserving modular resultant
+elapsed 10.276700973510742

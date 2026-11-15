@@ -97,3 +97,42 @@ closure, or consistency of all discarded Fourier sectors. It generates
 necessary base/linear and doubled-harmonic equations in the same formal
 P5, pure-mode, particular-beta setting as X28. Formal coefficients are
 not spatial magnetic fields.
+
+## First two exact exceptional divisors
+
+For mode `n=2`, the order-2 constant and first-harmonic equations have
+coefficient matrix in `(c20,c2c)` equal to `nu/(3y)` times
+
+    [ 2y-6,          6y-6       ]
+    [ 4w-6y-2,       12w-18y+6  ].
+
+Subtracting three times its first column from its second gives the
+constant second column `(12,12)^T`. Thus its determinant is
+
+    16nu²*(2y-w-1)/(3y²).
+
+The four order-3 equations have coefficient matrix in `(c31,c33,J,K)`
+equal to `nu/(4y)` times
+
+    [ 4y+4,       -12y+12,       3y+1,       -4 ]
+    [ -4y+4,       12y+12,       -3y+1,       0 ]
+    [ 4y-12,       12y-12,        y+3,       -4 ]
+    [ 8w-12y-4,    24w-36y+12,   2w-3y+5,    0 ].
+
+Expansion along the fourth column after subtracting the first row from
+the third gives determinant `6144*y*(w-2y+2)` for the displayed integer
+matrix. Restoring the prefactor gives
+
+    -24nu⁴*(2y-w-2)/y³.
+
+These coefficients follow by extracting the indicated unknowns from the
+proved recurrence; no solution of a lower equation is needed to identify
+the matrices. Both matrices were extracted and their determinants checked
+exactly in `audit_normalized_determinants.py`, with outputs in
+`runs/audit_normalized_determinants_n3.json` / `.txt`.
+
+Consequently the two generic lower-profile divisions are exactly
+`w!=2y-1` and `w!=2y-2`, when `y*nu!=0`. The shifted coordinate
+`W=w-2y+2` sends these two exceptional divisors to `W=1` and `W=0`.
+At `y=1` these are precisely X28's `z=nu` and `z=0` after `w=z/nu`.
+This determinant calculation does not itself exclude either divisor.

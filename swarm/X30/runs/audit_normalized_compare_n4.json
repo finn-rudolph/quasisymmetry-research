@@ -1,0 +1,12 @@
+{
+  "verified": true,
+  "mode": 2,
+  "physical_order": 4,
+  "epsilon_degree": 2,
+  "method": "exact rational monomial substitutions and sparse coefficient equality",
+  "counts": {
+    "symbolic_eta_linear": 17,
+    "eta_minus_one_quadratic": 34
+  },
+  "seconds": 11.301014423370361
+}

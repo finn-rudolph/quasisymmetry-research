@@ -1,0 +1,3 @@
+PASS symbolic eta: every epsilon<=1 coefficient exactly matches 17
+PASS eta=-1: every retained X28 quadratic coefficient exactly matches 34
+COMPLETE seconds 11.301014423370361

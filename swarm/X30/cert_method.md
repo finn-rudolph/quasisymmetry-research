@@ -39,3 +39,20 @@ The corrected serial script uses variable `s0`, `system("--cpus",1)`, and no
 network. Only the corrected timeout is recorded in the current status JSON;
 it is not an inconsistency certificate. The modular-lift alternative is prepared
 but not yet executed.
+
+At the next compute slot, original and conic finite-field Singular lifts each
+reached their35-second bound without returning a multiplier matrix. The conic
+transformation itself is exact and independently audited:
+
+- `cert_conic.py` and `runs/cert_conic.json/.sing` map the six nonsaturation
+  generators by y=xw, q=xw^2 and multiplication by x powers2,1,1,1,2,2.
+- Maximum generator degrees drop13,11,11,16,19,19 to7,6,6,8,9,9.
+- The conic and its saturation imply x!=0, so the change is reversible; see
+  the independent proof in `audit_certificate.md` and `audit_conic.json`.
+- `cert_conic_gb.py` prepares bounded exact-Q slimgb/std attempts.
+- `cert_homog_msolve.py` prepares a homogeneous conic modular basis and
+  `cert_reconstruct.py` prepares CRT/rational candidate reconstruction.
+  These last approaches have not yet run and claim no certificate.
+
+All listed unsuccessful solver processes have ended. The parent coordinates
+the lane-wide single heavy-computation slot.

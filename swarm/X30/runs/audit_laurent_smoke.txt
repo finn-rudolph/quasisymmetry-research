@@ -1,0 +1,4 @@
+order 2 time 0.1728520393371582 terms [16, 14, 14] residual 6
+equation 2 (1, 0, 0, 0) 2*c20*nu/3 - 2*c20*nu/y + 2*c2c*nu - 2*c2c*nu/y + 2*nu**3/3 - 4*nu**3/(3*y) + nu*p/3 - nu*p/y - 2*nu/3 + 7*nu/(3*y) - 2*p/(3*nu)
+equation 2 (1, 0, 1, 1) 4*c20*nu*w/(3*y) - 2*c20*nu - 2*c20*nu/(3*y) + 4*c2c*nu*w/y - 6*c2c*nu + 2*c2c*nu/y + 5*nu**3*w/(3*y) - nu**3*w/y**2 - 8*nu**3/3 + 4*nu**3/(3*y) + 2*nu*p*w/(3*y) - nu*p - nu*p/(3*y) - 4*nu*w/y + 8*nu*w/(3*y**2) + 20*nu/3 - 11*nu/(3*y) - 4/(3*nu*y)
+saved swarm/X30/runs/audit_laurent_mode2_e2_n2 bytes 1037

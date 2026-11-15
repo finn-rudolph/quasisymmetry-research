@@ -1,0 +1,21 @@
+normalized 2 (1, 0, 0, 0) terms 11 eta_power 0 nu_power 0 elapsed 0.391
+normalized 2 (1, 0, 1, 1) terms 18 eta_power 0 nu_power 0 elapsed 0.408
+normalized 2 (1, 0, 2, 2) terms 62 eta_power 0 nu_power 0 elapsed 0.458
+normalized 3 (0, 2, 0, 0) terms 37 eta_power 0 nu_power 0 elapsed 0.491
+normalized 3 (0, 2, 1, 1) terms 72 eta_power 0 nu_power 0 elapsed 0.55
+normalized 3 (0, 2, 2, 2) terms 249 eta_power 0 nu_power 0 elapsed 0.783
+normalized 3 (2, 0, 0, 0) terms 41 eta_power 0 nu_power 0 elapsed 0.818
+normalized 3 (2, 0, 1, 1) terms 80 eta_power 0 nu_power 0 elapsed 0.885
+normalized 3 (2, 0, 2, 2) terms 269 eta_power 0 nu_power 0 elapsed 1.117
+normalized 4 (0, 3, 1, 1) terms 249 eta_power 0 nu_power 0 elapsed 1.388
+normalized 4 (0, 3, 2, 2) terms 833 eta_power 0 nu_power 0 elapsed 2.364
+normalized 4 (1, 2, 0, 0) terms 130 eta_power 0 nu_power 0 elapsed 2.485
+normalized 4 (1, 2, 1, 1) terms 264 eta_power 0 nu_power 0 elapsed 2.734
+normalized 4 (1, 2, 2, 2) terms 884 eta_power 0 nu_power 0 elapsed 3.617
+normalized 4 (3, 0, 0, 0) terms 132 eta_power 0 nu_power 0 elapsed 3.747
+normalized 4 (3, 0, 1, 1) terms 275 eta_power 0 nu_power 0 elapsed 4.015
+normalized 4 (3, 0, 2, 2) terms 907 eta_power 0 nu_power 0 elapsed 5.01
+EXACT NORMALIZATION PASS: 17 equations; guard eta*nu != 0 only
+REAL INTERPRETATION: x>0, y>0, all remaining variables real
+w=0 and exceptional triangular divisors retained
+complete elapsed 14.161
