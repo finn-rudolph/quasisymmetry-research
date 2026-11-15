@@ -1,0 +1,2 @@
+{"p": 65537, "rows": 124, "affine": 25, "lower": 48, "compatibility": 99, "determinant": 51493, "nonzero_compatibility": 99, "checks": "PASS"}
+{"p": 786433, "rows": 124, "affine": 25, "lower": 48, "compatibility": 99, "determinant": 515730, "nonzero_compatibility": 99, "checks": "PASS"}

@@ -92,6 +92,9 @@ linear_rows=np.any(Jm[:,opcols],axis=1)
 start=time.monotonic(); rs=None
 reuse=int(os.environ.get('X1_REUSE','0')); last_j=-100000; refresh=True; cached_j=None
 projection_enabled=N==5 and os.environ.get('X1_ORDER4_PROJECT','0')=='1'
+s4_correct=os.environ.get('X14_S4_CORRECT','0')=='1'
+assert not (s4_correct and projection_enabled),'test these search changes separately'
+s4_rows=np.array([i for i,label in enumerate(mod.labels) if label[0] in ('phi3','phi4','phi5')])
 chord_after=Decimal(os.environ.get('X1_CHORD_AFTER','1e-20' if projection_enabled else '0'))
 target=Decimal(os.environ.get('X1_TARGET','1e-65'))
 out=f'swarm/X14/runs/decimal_N{N}_K{K}_pl{int(planar)}_s{seed}'+('_infl' if infl else '')+'.json'
@@ -200,6 +203,10 @@ for it in range(steps+1):
     dx=zz*sc
     bn=norm(b);linres=norm(A@zz+b)/bn if bn else Decimal(0)
     print('LINEAR rank',linrank,'rows',len(b),'full_rows',len(r),'relative residual',f'{linres:.5E}',flush=True)
+    if s4_correct:
+        from s4_correction import right_inverse,correct
+        B4=right_inverse(J,sc,rs,s4_rows,digits)
+        target4=max(Decimal('1e-120'),min(nr*nr,nr/100))
     accepted=False
     trust=Decimal(os.environ.get('X1_TRUST','0'))
     trust_values=zz
@@ -210,6 +217,11 @@ for it in range(steps+1):
         alpha=alpha0/(Decimal(2)**ls);trial=xf.copy();trial[idx]=xf[idx]+alpha*dx
         if guard and any(abs(trial[i])<guard for i in norm_slots.values()):continue
         rt=values(trial)
+        if s4_correct:
+            guard_ok=lambda z: not guard or all(abs(z[i])>=guard for i in norm_slots.values())
+            trial,rt,repair_info=correct(trial,rt,idx,B4,s4_rows,rs,values,target4,guard_ok,
+                int(os.environ.get('X14_S4_STEPS','6')))
+            print('S4 CORRECTION',repair_info,flush=True)
         nt=norm(rt*rs)
         if nt<nr:
             xf=trial;accepted=True;print('STEP alpha',str(alpha),'scaled',f'{nt:.8E}','dxmax',f'{max(abs(v) for v in dx):.3E}',flush=True);break
