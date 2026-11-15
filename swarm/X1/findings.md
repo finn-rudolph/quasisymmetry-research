@@ -205,9 +205,12 @@ refinements. The drivers were checkpointed cleanly. A separate full
 projected-Jacobian derivative validation passed three actual tower
 directions below4e-62. Eight full projected Newton corrections ended at
 weighted3.05e-4,raw1.30e9, independently checked in all107 general rows.
-A proper trust-region least-squares variant is now in progress and has
-reduced the same weighted merit to1.56e-6 after four corrections. No K16
-zero is established. The methods and proofs are in `separable_search.md`
-and `projected_trust.md`. No failed search is a universal obstruction.
+Eight proper trust-region corrections reduced the same weighted merit
+to3.99e-8, raw3.30e5. Forty cheaper steps with the same objective gradient
+then reached weighted2.13e-8, raw3.63e5. Both bounded runs ended without a
+zero. A separate nonlinear trial-error correction experiment is active.
+No K16 zero is established. The methods and proofs are in
+`separable_search.md` and `projected_trust.md`. No failed search is a
+universal obstruction.
 
 `planar_rank_drop.md` gives a proved upper bound634 for the full general K75 Jacobian on EVERY reflection-planar input point. This follows from reflection blocks and19 identically unused high f2/f3/f4 coefficients. Thus the off-stratum witness rank648 cannot persist on that stratum, independently of the remaining nonlinear equations.

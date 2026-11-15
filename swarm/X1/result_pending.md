@@ -155,10 +155,12 @@ zeros. The original and resumed drivers have ended cleanly. A separate
 full projected-Jacobian validation passed three actual tower directions
 below4e-62. Eight physical Newton corrections reduced weighted merit only
 from3.34e-4 to3.05e-4 and increased the raw residual to1.30e9; an independent
-general check confirms that failure. A proper trust-region least-squares
-search from this point, with identical row weights, is now making much
-better progress (weighted1.56e-6 after four corrections), but has not
-reached a zero. Its outcome remains pending. See
+general check confirms that failure. Eight proper trust-region corrections
+on identical row weights reached weighted3.99e-8, raw3.30e5. Forty cheaper
+steps using a model with the same objective gradient reached weighted
+2.13e-8, raw3.63e5. Those runs ended cleanly and produced no zero. A
+separate continuation with a bounded nonlinear trial-error correction is
+now running; its outcome remains pending. See
 [projected_trust.md](projected_trust.md),
 [homotopy_search.md](homotopy_search.md),
 [the refined point](runs/homotopy_N5_K16_s200.json), and
