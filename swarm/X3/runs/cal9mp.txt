@@ -1,0 +1,9 @@
+START cal9mp L 9 dps 90 terms 49018 rank 560 gap 3.038998933627785e-08 4.3077111167816717e-16
+it 0 max raw 7.42448625364e-12 sec 0.23
+it 1 max raw 2.78062245083e-23 sec 0.44
+it 2 max raw 6.54263819812e-35 sec 0.64
+it 3 max raw 3.53044212584e-46 sec 0.86
+it 4 max raw 5.86254905324e-57 sec 1.06
+it 5 max raw 1.56226447795e-68 sec 1.28
+it 6 max raw 3.45477386941e-79 sec 1.49
+FINAL max raw 3.45477386941e-79 metrics [ 1.          0.50310363 -0.02117251  0.1668051 ]

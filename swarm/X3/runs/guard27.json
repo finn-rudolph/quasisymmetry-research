@@ -1,0 +1,30 @@
+{
+  "tag": "guard27",
+  "stage": 10,
+  "source": "swarm/X3/runs/cal9_L9.npy",
+  "guard": 0.25,
+  "initial": 0.014887147510033834,
+  "weighted_residual": 2.5797382870019292e-06,
+  "raw_residual": 2.1531213851638547e-05,
+  "max_residual": 6.386309905931364e-06,
+  "objective": 2.5851670547180616e-06,
+  "optimality": 4.3744758669189915e-06,
+  "metrics": [
+    1.0000000167448713,
+    0.38502632514742396,
+    -0.09523189704033402,
+    0.04175012359810228
+  ],
+  "sigma": 0.3408652466082082,
+  "cosines": [
+    -0.10384690653496233,
+    0.12447671531353971,
+    0.20998729824715404
+  ],
+  "calls": 400,
+  "nfev": 400,
+  "status": 0,
+  "message": "The maximum number of function evaluations is exceeded.",
+  "seconds": 199.39286875724792,
+  "maxX": 1.2106016287534476
+}
