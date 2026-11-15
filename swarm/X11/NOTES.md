@@ -662,3 +662,13 @@ test, so continue C_polish4, cap3/initial1, six stiff corrections, 1200s
 budget/1800s hard limit. Same acceptance and physical guards. Then X5 and
 scaled-Phi endpoint audit. All previous heavy jobs ended. A short C sign
 audit reads coefficients only before the next heavy run starts.
+
+01:53 ET: C_rank_signs.txt confirms signed E changes from+.354832 at
+unit_C checkpoint to-.039404 by C_equil step20 and-.267261 at C_polish3.
+Every accepted jet passed |E|>=.003, but this discrete sequence is NOT a
+certified continuous path within U; it changes rank-sign components.
+This is an important interpretation limitation, not a stage11 zero or a
+failure of endpoint feasibility. Guard checks are pointwise at trial/accepted
+jets. Do not use the C curve as proof of continuous interior descent or of
+unavoidable boundary behavior. Other lineage signs are being audited.
+Current heavy jobC_polish4 session37253; same equations/acceptance guards.

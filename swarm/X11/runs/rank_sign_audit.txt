@@ -1,0 +1,14 @@
+{"file": "swarm/X11/runs/unit_D_new_0000_coefficients.txt", "beta": 0.4707708916469232, "beta_p": -0.6768017300378055, "signed_E": -0.3186185539180779}
+{"file": "swarm/X11/runs/unit_D_new_coefficients.txt", "beta": 0.455627131420376, "beta_p": -0.4837953443927266, "signed_E": -0.2204302849601909}
+{"file": "swarm/X11/runs/unit_D_new2_coefficients.txt", "beta": 0.4485068740243229, "beta_p": -0.42204177635036527, "signed_E": -0.18928863781857472}
+{"file": "swarm/X11/runs/unit_D_new3_coefficients.txt", "beta": 0.4436319613738152, "beta_p": -0.38642692798316164, "signed_E": -0.17143133598882804}
+{"file": "swarm/X11/runs/unit_E_new_0000_coefficients.txt", "beta": 0.9239822151645528, "beta_p": 1.4521042876475594, "signed_E": 1.3417185363505368}
+{"file": "swarm/X11/runs/unit_E_new3_coefficients.txt", "beta": 0.8705980640473047, "beta_p": 1.5834590536287856, "signed_E": 1.378556386587398}
+{"file": "swarm/X11/runs/unit_M2_0000_coefficients.txt", "beta": 0.3002102107768094, "beta_p": 0.2908187138663262, "signed_E": 0.08730674738765042}
+{"file": "swarm/X11/runs/unit_M2_equil2_coefficients.txt", "beta": 0.1862202766896626, "beta_p": 0.09150178540428593, "signed_E": 0.017039487795584257}
+{"file": "swarm/X11/runs/unit_x5_0000_coefficients.txt", "beta": 1.35979536222437, "beta_p": 2.6134845512105502, "signed_E": 3.553804171981145}
+{"file": "swarm/X11/runs/unit_x5_coefficients.txt", "beta": 1.5374105585212396, "beta_p": 1.9034602190567855, "signed_E": 2.9263998385030536}
+{"file": "swarm/X11/runs/unit_pin_0000_coefficients.txt", "beta": -0.6958920645468579, "beta_p": -0.008072353875125738, "signed_E": 0.005617487003914079}
+{"file": "swarm/X11/runs/pin_curve_coefficients.txt", "beta": -0.691380853564023, "beta_p": -0.004382543785390665, "signed_E": 0.0030300068631251022}
+{"file": "swarm/X11/runs/unit_B_fd_coefficients.txt", "beta": 0.5504018918153015, "beta_p": -0.029466834659829536, "signed_E": -0.016218601542578873}
+{"file": "swarm/X11/runs/face_B_finer_coefficients.txt", "beta": 0.5395827846906763, "beta_p": -0.007413134950725046, "signed_E": -0.004}

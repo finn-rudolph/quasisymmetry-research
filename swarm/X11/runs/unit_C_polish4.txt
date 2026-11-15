@@ -1,1 +1,6 @@
 COLUMN_EQUILIBRATION enabled; internal row scaling False ; original residual norms and physical guards unchanged
+unit_C_polish4 0: f=1.415628964e-05 c=2.04e-11 E=0.26726 G=0.57711 K4=0.01683 C/u=-0.54095 es/u4=0.54288 growth=7.01/5.99 s46rel=6.114e-09 min_guard=m10_gap:1.29 t=5.9
+  accepted=True eig=+1.038e-12..1.115e-05 grad=1.407e-11 trials=1 tr=1 last={'radius': 1.0, 'ratio': 1.0003389705245647, 'constraint': 2.7659531759890502e-11, 'objective': 1.3362203460632704e-05, 'guards_violated': {}, 'polish_steps': 2, 'within_tr': True}
+unit_C_polish4 1: f=1.336220346e-05 c=2.77e-11 E=0.26489 G=0.57767 K4=0.01713 C/u=-0.54065 es/u4=0.53859 growth=6.98/5.98 s46rel=6.370e-09 min_guard=fiber_gap:1.57 t=31.6
+  accepted=True eig=+1.009e-12..1.120e-05 grad=1.326e-11 trials=1 tr=2 last={'radius': 2.0, 'ratio': 1.0012528151721976, 'constraint': 2.300828023163189e-11, 'objective': 1.1776215532318696e-05, 'guards_violated': {}, 'polish_steps': 4, 'within_tr': True}
+unit_C_polish4 2: f=1.177621553e-05 c=2.30e-11 E=0.25898 G=0.57887 K4=0.0178 C/u=-0.5398 es/u4=0.52953 growth=6.92/5.95 s46rel=7.012e-09 min_guard=fiber_gap:1.31 t=66.7
