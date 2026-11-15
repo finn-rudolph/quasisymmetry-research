@@ -376,3 +376,8 @@ compatibilitygap9.926 decades. Still partial, but no analogous collapse.
 Resuming300s with BOTH --hold-es and --preproject-top, same freshD_fixed tag.
 M19's new exact-mod-p Phi criterion was read; counts19/27 agree. Its chart
 implementation/proof is still developing, so no change to current objective.
+
+freshD_fixed round2 ends tau .9978167216: targetc4.48e-13,
+actualstage10 error1.7068e-5, E .34329,G .49066,es .2603082,
+C/u .134621, compatibilitygap9.473 decades. Tau1 large trial failedNewton;
+accepted smaller steps remain healthy. Resume another300s, preserving flags.

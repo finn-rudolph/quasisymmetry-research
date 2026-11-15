@@ -1,4 +1,4 @@
-"""Count explicit guard rejection reasons from saved trial records."""
+"""Count explicit guard rejection reasons; one trial can flag several guards."""
 import json
 from pathlib import Path
 from collections import Counter
