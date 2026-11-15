@@ -35,6 +35,15 @@ for k in range(len(z)):
 asym=float(np.linalg.norm(H-H.T))
 Q=J.T@J+(H+H.T)/2
 eigen,vectors=np.linalg.eigh(Q)
+scale=1/np.maximum(np.linalg.norm(J,axis=0),1e-10)
+se,sv=np.linalg.eigh(Q*scale[:,None]*scale[None,:])
+weak=scale*sv[:,0];weak/=np.linalg.norm(weak)
+weak_j=float(np.linalg.norm(J@weak)**2)
+weak_ad=float(weak@np.array(hv(z,weak)))
+weak_checks=[]
+for eps in (1e-3,3e-4,1e-4):
+    val=float(np.dot(r,np.array(f(z+eps*weak))-2*r+np.array(f(z-eps*weak)))/eps**2)
+    weak_checks.append([eps,weak_j+weak_ad,weak_j+val,abs(weak_ad-val)])
 ss=np.linalg.svd(J,compute_uv=False)
 g=J.T@r
 rng=np.random.default_rng(751)
@@ -50,6 +59,8 @@ report=dict(file=args.input,nvar=len(z),F=float(np.linalg.norm(r)),
             hessian_eigen_max=float(eigen[-1]),negative_count=int(np.sum(eigen<-1e-12)),
             smallest_eigenvalues=[float(v) for v in eigen[:12]],
             J_smallest_singular=float(ss[-1]),directional_checks=checks,
+            scaled_hessian_eigen_min=float(se[0]),scaled_hessian_eigen_max=float(se[-1]),
+            weakest_direction_curvature=weak_j+weak_ad,weakest_direction_checks=weak_checks,
             elapsed=time.monotonic()-t0)
 print('RESULT',json.dumps(report),flush=True)
 out=args.input[:-4]+'_hessian'+('_freeamp' if args.free_amplitude else '')+'.npz'

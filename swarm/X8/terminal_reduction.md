@@ -92,6 +92,12 @@ equations at regular nonzero-curvature axes, including our numerical basin.
 It supplies neither a finite-nf lift nor an extra higher-order compatibility
 condition C_(N+1), and it does not assert analytic convergence.
 
+If the lower data and prescribed B_N have stellarator symmetry, the terminal
+completion can also be chosen with that symmetry. The remaining terminal
+equations are affine linear in x_N and equivariant under the symmetry
+involution. Average any completion with its transformed completion. This
+preserves all terminal equations and leaves the lower data unchanged.
+
 ## Numerical use
 
 `TerminalTower` in `vacuum_tower.py` imposes the lower equations and C_N,
