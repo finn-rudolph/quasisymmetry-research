@@ -1166,7 +1166,8 @@ specialisation on P = 2, z = nu obstructed at second order), `vacuum_near_circle
   reduced Groebner basis [1]), and msolve over Q reports no solutions ([-1], 0.5 s). Caution: msolve does not parse
   parentheses; the saturation must be expanded (sat*x*w^2 - sat*x*w - 1), otherwise it returns a spurious
   positive-dimensional basis. msolve's rational mode is multi-modular, so this is strong evidence, not a certificate;
-  an exact Singular std + lift over Q (Bezout certificate) was started. If it holds: for eta = -1 (stellarator-
+  an exact Singular std + lift over Q (Bezout certificate) ran for 1 hour and timed out without output (no decision;
+  X30 builds a certificate by other means). If it holds: for eta = -1 (stellarator-
   symmetric, unit circle, pure n = 2 first variation, non-resonant beta branch), every nearly circular deformation is
   obstructed at second order in eps, generically and on both exceptional divisors.
 - Open: other eta (only eta = -1 treated), other modes and asymmetric bases, resonant beta branches, the 3D-axis
