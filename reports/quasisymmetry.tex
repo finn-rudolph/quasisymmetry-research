@@ -1029,6 +1029,13 @@ M7's local float64 ranks through Taylor degree about 26 agree with L2's overdete
 curvature zeros. A local decision needs degree about 63. The uneliminated periodic solver converges spectrally on a control
 ($1.0\times10^{-8}$ at $M=12$), but M7's $M=12$ runs ended undecided, all residuals still falling at the
 evaluation limit ($1.9\times10^{-6}$ for the planar count-0 system, $9.5\times10^{-6}$ for planar count $-2$).
+X1 then took the local decision to exact and interval arithmetic. Computer-assisted proofs (Arb contraction
+certificates, independent checks of the general equations) give real zeros of the S4 jet system (orders up to four
+with $\Phi_5$) at Taylor degree 75, at a generic axis point and at a simple curvature zero. They lie on a
+reflection-planar stratum, where the Jacobian rank drops, so M7's extrapolation to an inconsistency near degree 63
+does not apply there. The next system S5 has a certified zero at degree 15; a neighbourhood of the S4 lower data is
+certified not to extend in planar S5 at degree 14; S5 near degree 30 is undecided. Exact ranks at two primes reproduce
+M7's generic nullities and correct one float value (planar S5 at degree 22: 30, not 34).
 M14 found three symmetry-breaking tangent directions of its strong-QS system without force balance, with
 vanishing second-order obstruction at levels 11--12 (exact mod primes); higher obstruction remains possible.
 X6's 361-point scan over $\mathbb F_{19}$ found no deep event outside known strata; this is not a proof of weak G1.
@@ -1070,8 +1077,7 @@ These were not report sentences at this snapshot; their corrected forms are used
       and B2'(b) at every non-degenerate critical orbit. X6's saddle defeats the proposed sufficient criterion.
 \item The nonlinear near-axis obstruction for bounded data, other modes and asymmetric bases; convergence of
       any formal tower. QA scaling in other basins and a converged, independently validated QH test.
-\item X1, running at the time of writing: the high-precision local closed-line decision near Taylor degree 63
-      and the unresolved periodic tests. % TODO X1
+\item Closed lines (W): the S5 decision near Taylor degree 30, non-planar strata, and a periodic closed axis.
 \item X11 and X12, running at the time of writing: the stage counts on the rank-two stratum (MHS chart stage 11,
       vacuum stage 10) with guards against the symmetric locus and the rank-one boundary. % TODO X11, X12
 \item Vacuum stage 10 on $\{dF\wedge dG\ne0,\ G\ne0\}$: exact elimination of M18's 28 cubic conditions on a
