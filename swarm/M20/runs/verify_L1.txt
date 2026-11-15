@@ -1,0 +1,6 @@
+K1 - 4 F p^2 G^chi_psi = 0 ; K2 - 4 p^2 G^chi_t = 0
+multipliers l = [F_0_0*p_0_0_0**2, F_0_0*m_0_0_0*p_0_0_0**2, F_0_0**2*m_0_0_0*p_0_0_0**2, F_0_0*(F_0_0*m_0_0_0**2*p_0_0_0**2 + 1)]
+identity residual: 0
+c_0 - 8 F^4 p^4 div(N^3 A) = 0
+Codazzi: (div k - A)_psi / K1 = 1/(4*Fs**3*ps**4)
+Codazzi: (div k - A)_t / K2 = 1/(4*Fs*ps**4)
