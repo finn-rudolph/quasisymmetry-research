@@ -80,6 +80,10 @@ def norm(r):return sum(v*v for v in r).sqrt()
 def save(status,r):
     with open(out,'w') as f:json.dump(dict(N=N,K=K,planar=planar,infl=infl,digits=digits,seed=seed,status=status,rawmax=str(max(abs(v) for v in r)),xf=[str(v) for v in xf]),f,indent=2)
 def values(x):
+    if N==5 and os.environ.get('X1_ORDER4_PROJECT','0')=='1' and rs is not None:
+        assert planar and not infl and os.environ.get('X1_ORDER4_GAUGE','0')=='1' and reuse==1
+        from order4_projection import project_order4
+        return project_order4(jac_tw,x,rs,digits)
     if jac_tw is not tw and os.environ.get('X1_ARB_VALUES','0')=='1':
         rr,_=jac_tw.residual(x)
         return np.array([Decimal(v.mid().str(digits+5,radius=False,more=True)) if hasattr(v,'mid') else Decimal(str(v)) for v in rr],dtype=object)

@@ -1,4 +1,4 @@
-# Proposed interval certificate for a finite planar control
+# Interval certificates for finite planar controls
 
 This file describes the implication checked by `certify_control.py`. A completed
 run with `passed:true` is necessary before citing a certificate. An implementation
