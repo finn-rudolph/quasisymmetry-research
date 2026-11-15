@@ -178,8 +178,9 @@ no conclusion over Q or R is inferred from this agreement.
 
 The same fixed-slice stage-eleven model was exported over Q, with
 51302 terms in the residual polynomials. Its bounded direct-Q
-Singular computation is recorded in `runs/inv_loc_Q_solve.txt`;
-the final status is listed in `result.md`.
+Singular computation is recorded in `runs/inv_loc_Q_solve.txt`:
+it timed out after180 seconds without a decision. The rational
+slice, and consequently its real points, remain undecided here.
 
 The all-a generic computation on a*h*s*W!=0,k=1 stopped at its
 explicit expansion cap after stage seven (726871 reconstruction

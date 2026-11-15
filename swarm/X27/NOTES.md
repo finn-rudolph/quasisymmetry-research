@@ -1,12 +1,14 @@
 # X27 working memory
 
-Status: ACTIVE, final bounded Q solve only, 2026-11-15.
+Status: FINISHED with partial results and documented impasse, 2026-11-15.
+Read `result.md` for the final evidence table, exact hypotheses, files,
+and unresolved questions. No run or helper process remains active.
 
-LATEST (supersedes historical running/pending entries below):
+FINAL (supersedes all historical running/pending entries below):
 - All helper tasks and all earlier runs ended. Exact-Q fixed2 stage11
   export completed (33eq/8variables plus inverse,51302terms).
-- Only active process: direct-Q Singular/slimgb, timeout180s, log
-  `runs/inv_loc_Q_solve.txt`; must close before writing result.md.
+- Final direct-Q Singular/slimgb ended at timeout180s, returncode124;
+  `runs/inv_loc_Q_solve.txt`. No Q/R exclusion was obtained.
 - Main proved results, interval certificate, two-prime restricted unit
   ideals, all-a generic growth limit, and umbilic stage9 model are in
   theorem.md. Reproduction commands are in reproduce.md.
@@ -15,6 +17,8 @@ LATEST (supersedes historical running/pending entries below):
   Zero strain propagation is open; dG-zero remains additionally open
   when that transverse flux Hessian is degenerate.
 - No candidate field or global nonexistence theorem has been found.
+- All artifacts are below2MB individually. No files outside X27 were
+  edited except git/bulletin operations performed through swarm/sw.
 
 Historical rounds follow. Read protocol, SEARCH_INSTRUCTIONS, mission,
 M18/M19 results and scripts, background, referee entries M16/M18/M19/X15/X24,
