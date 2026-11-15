@@ -58,6 +58,11 @@ Checkpoints are written as decimal coefficients as well as local numpy files,
 since numpy files are ignored by the repository. Each trial's rejection cause
 and each accepted point's diagnostics are written to JSONL.
 
+Runs launched after the X5 face continuation also print each trial as it
+finishes and check stop files between trials, preserving the last accepted
+point. Earlier runs check stop files only between outer steps; their recorded
+stopping behavior is unchanged. Wall-clock limits remain outer-step checks.
+
 ## Unit gauge and followup variations
 
 Most subsequent runs use the equivalent |u0|=1, free positive e_s0 slice.

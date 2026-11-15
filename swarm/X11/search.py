@@ -106,6 +106,7 @@ def run(Bk,EH,y,tag,args):
                    multiplier_error=float(hi['multiplier_error']),hessian_asymmetry=float(hi['asymmetry']))
         accepted=False;trials=[]
         for attempt in range(10):
+            if (OUT/(tag+'.stop')).exists():break
             polish=getattr(args,'polish_strong',0)
             step=trust_step(g,H,(.8 if polish else 1.)*tr);pred=-(g@step+.5*step@H@step)
             yt=y+EH.optimal_lift@step
@@ -143,14 +144,21 @@ def run(Bk,EH,y,tag,args):
                 okay=nct<accept_tol and act>0 and ratio>.03 and not violations and within_tr
                 trials.append(dict(radius=tr,ratio=float(ratio),constraint=float(nct),objective=float(Dt['obj']),guards_violated=violations,
                                    polish_steps=npolish,within_tr=bool(within_tr)))
+                print('TRIAL',tag,it,attempt,'radius',tr,'ratio',float(ratio),
+                      'constraint',float(nct),'objective',float(Dt['obj']),
+                      'guards',violations,'accepted',okay,flush=True)
                 if okay:accepted=True;break
             except (np.linalg.LinAlgError,ValueError,FloatingPointError) as exc:
                 trials.append(dict(radius=tr,error=str(exc)))
             tr/=2
+        if not trials:
+            reason='stop_file';trace.write(json.dumps(rec)+'\n');break
         rec.update(accepted=accepted,trials=trials,step=float(np.linalg.norm(step)))
         trace.write(json.dumps(rec)+'\n');last=rec
         print(f'  accepted={accepted} eig={w[0]:+.3e}..{w[-1]:.3e} grad={np.linalg.norm(g):.3e} trials={len(trials)} tr={tr:.3g} last={trials[-1]}',flush=True)
-        if not accepted:reason='no_accepted_step';break
+        if not accepted:
+            reason='stop_file' if (OUT/(tag+'.stop')).exists() else 'no_accepted_step'
+            break
         y,nc,D=yt,nct,Dt
         if ratio>.7 and np.linalg.norm(step)>(.7 if getattr(args,'polish_strong',0) else .8)*tr:tr=min(args.tr_max,2*tr)
         elif ratio<.2:tr/=2

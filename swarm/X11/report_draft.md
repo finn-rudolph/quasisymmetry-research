@@ -43,7 +43,7 @@ These are calculus/algebra results, not new existence or no-go theorems.
 | C |6.34951e-6|Interior, nonstationary; feasibility and weak-derivative precision limit|
 | D after Phi, chart restart |3.97694e-9|Two tiny accepted steps; fiber gap4.057 and relative gradient37.4|
 | X5, free E |4.48583e-9|E=.00307177 near.003; explicit rejected lower-E trials; K4=.02065|
-| X5, fixed E=.004 |PENDING|Tangential descent control remains active|
+| X5, fixed E=.004 |7.92614e-10 (checkpoint)|Tangential descent improves the free-E endpoint; precision controls remain active|
 
 The full endpoint diagnostics and finite sequences are generated in
 `endpoint_table.md`, `lineage_table.md`, `runs/lineages.json` and
@@ -64,6 +64,15 @@ steps prevent interpreting them as positive minima. At C the Newton norm
 was13.6--15.9 on a positive-Hessian segment. Weak finite-difference controls
 fail at later C, M2 and X5 checkpoints. These failures are reported, not
 treated as proof of a negative eigenvalue or numerical stationarity.
+
+The X5 fixed-E control is substantive: its first14 steps reduce4.54105e-9
+to7.97280e-10 while retaining E=.004. The independent60-digit audit, now
+including the fixed-E equation, reaches combined error1.98e-49 with FLOAT
+projected stage11 value7.972872e-10 (8.6e-6 relative change). Later gains
+are smaller and require precision controls. Even a stationary positive
+minimum on this seven-dimensional level set would not establish a minimum
+of the unrestricted eight-dimensional problem. The normal-E direction
+must be checked separately. Its audit and final stopping reason are pending.
 
 ## Alternative norm and negative controls
 

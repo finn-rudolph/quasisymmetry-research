@@ -1,6 +1,6 @@
 # X11 notes
 
-Status: active (2026-11-15, 04:53 ET). No stage11 zero or stationary
+Status: active (2026-11-15, 05:03 ET). No stage11 zero or stationary
 inactive-guard positive minimum. B/E/near-seed paths approach chosen guards.
 C (6.35e-6) and M2 (1.10e-8) have unresolved numerical derivative limits.
 D guard sensitivity escapes its first magnetic ratio guard; Phi improves
@@ -15,9 +15,12 @@ K4.02675,c2.07e-12. MP+face audit9282 ENDED: combined error1.98e-49,
 FLOAT projection7.97287203e-10 (8.6e-6 relative change), not a stage11zero.
 FD job19042 ENDED: weak HVP errors1.58/8.42, strong.253%/.359% but
 one strong perturbation infeasible; weak directional gradient agrees.
-ONLY active heavy job75328 is face_x5_2: E=.004, tr.015 cap.06,
-12 corrections/four stiff modes/six rounds, hold-signs,1200s soft/1800s hard.
-Measured descent remains promising; no PD face or full-space minimum claim.
+Face continuation75328 ENDED3 steps at7.92613836e-10, then10 rejected
+trials (no decrease, final2 infeasible); numerical plateau, not a minimum.
+ONLY active heavy job20590 is face_x5_row_fd: E=.004, row+column
+equilibration, adaptive FD,12 corrections. After it closes, run prepared
+face_normal.py to audit the unrestricted normal-E direction. No PD face
+or full-space minimum claim. Final report remains pending these controls.
 All earlier jobs ended. Keep polling and sync<=10min.
 
 Next: test fixed-E X5 descent (do not infer a minimum from PD Hessian alone),
@@ -1103,3 +1106,15 @@ using --check --fd --fd-adaptive (same physical guards/equations); row
 scaling was unhelpful on M2 but X5 has more fiber-gap margin. This is a
 specific remaining precision remedy before deciding the tangent route
 has stalled. No second heavy job until75328 closes.
+
+05:03 ET: job75328 CLOSED with no_accepted_step after3 accepted steps.
+Finalf7.9261383604e-10,c2.65e-12,E=.004,K4.0288161,relativegradient
+.14253,ADPD min1.7435e-17,Newtonnorm4.6865e-5. Last10 trials all
+fail decrease; first6 repeat the same unconstrained Newton step with
+ratio-80.6 (actual increase2.25e-15). Final2 smaller trials additionally
+fail feasibility at3.54e-10/4.23e-10. This is a numerical plateau with
+inactive physical guards, not a positive-minimum certificate. Launch
+row+column FD control next; normal-E audit prepared in face_normal.py.
+Future search runs log each trial and check stop files between trials;
+the ended75328 used the previous outer-only check, so its actual reason
+is no_accepted_step despite the pending stop file.
