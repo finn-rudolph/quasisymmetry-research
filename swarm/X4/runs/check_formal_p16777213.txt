@@ -1,0 +1,1 @@
+cubic F1/MHS coefficient equals independent degree-10 interpolation; prime 16777213

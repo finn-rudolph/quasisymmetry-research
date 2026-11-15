@@ -1,0 +1,10 @@
+{
+  "prime": 4194301,
+  "M": 10,
+  "L": 5,
+  "mode": "cone1",
+  "chosen": -3,
+  "F1_solvable": true,
+  "full_solvable": true,
+  "elapsed": 8.775240571001632
+}

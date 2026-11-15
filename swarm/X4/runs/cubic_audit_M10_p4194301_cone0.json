@@ -1,0 +1,22 @@
+{
+  "prime": 4194301,
+  "M": 10,
+  "mode": "cone0",
+  "family_rank": 9,
+  "equation_symmetry_rank": 8,
+  "junk_dimension": 23,
+  "nuisance_span_rank": 32,
+  "samples": 73,
+  "junk_min_degrees": {
+    "u": 10,
+    "n": 10,
+    "beta": 9
+  },
+  "affine_high_dependence_by_degree": true,
+  "high_dependence_zero": true,
+  "cubic_quotient_rank": 1,
+  "k_coefficient_rank": 1,
+  "k_gcd_degree": "0",
+  "all_nuisance_excluded": true,
+  "elapsed": 68.30660913799875
+}

@@ -1,8 +1,25 @@
 # X4 notes
 
-Status: active, round 6. Twisted M14 MHS branch classified (proved, force_balance.md E/R).
-One breaking direction survives to M14; a mixed drift extends through epsilon^2 at a split prime.
-Higher deformation orders are running. No real/genuine non-symmetric equilibrium is claimed.
+Status: COMPLETE. All runs ended; final result is `result.md`. No FOUND.
+
+## Final summary
+- PROVED: the twisted non-Killing M14 Riccati MHS branch is exactly
+  B=A e_phi+A alpha r(phi+k log r+ell)e_z, with u=-curl B and C=A^2 alpha k,D=0.
+  Eight-dimensional B family including Euclidean motions; local, z-symmetric,
+  multivalued angularly, no compact pressure tori. `force_balance.md` E/R.
+- PROVED: explicit regular (p,B^2,|grad p|^2) inverse chart, all orders.
+  `chart_seed.md`, symbolic `check_chart.py`; independently normalized/checked by X5.
+- EXACT MOD-P CLAIM: stable full/B tangent dimensions11/10, one Killing-breaking
+  direction, through M14. Two mixed drift directions pass second order but BOTH
+  fail the exhaustive cubic audit at M10 at primes16777213 and4194301. All high
+  first-order choices and all second-order lifts are included after exact-symmetry
+  quotient. `tangent.md`, `cubic_audit.md`, `runs/summary.json`.
+- Independent checks pass, including cubic evaluation versus degree-ten interpolation.
+  X5's separate real chart/AD audit agrees qualitatively. No real rigidity theorem.
+- Remaining: characteristic-zero cubic certificate, reduced-germ rigidity, other
+  parameter strata/global tori. No further runs are pending. The historical rounds
+  below retain the reasoning, discarded interpretations, and evidence progression.
+
 Read the protocol, search instructions, mission, all four M14 background documents,
 the M8/M9/M14 referee sections, and M14's family generator. No previous X4 work exists.
 
@@ -127,3 +144,6 @@ This is a BASE POINT, not FOUND. Symbolic checker: check_explicit.py.
 - Read X5/result.md: independent normalized chart has exactly the same two extra tangent
   directions, indefinite quadratic, and nonzero cubic quotient at both real roots (float AD,
   all listed freedoms, 1e-13 controls). This is an independent cross-check, not a real proof.
+- FINAL queue completed normally: both roots at p4194301 reproduce all cubic-audit
+  conclusions. `summarize.py` verifies all four cases, saved runs/summary.json/txt.
+  No live computation remains. result.md written; final sync follows.

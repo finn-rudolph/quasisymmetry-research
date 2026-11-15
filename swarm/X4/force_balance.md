@@ -159,5 +159,9 @@ describes this translation-invariant branch, not all nearby solution germs.
 
 ## 4. Deformations
 
-Exact finite-field tangent tests of the full MHS plus strong-QS system are in progress.
-No inference about convergent non-symmetric solutions follows from Lemmas E or R.
+The full-system finite-field audit is complete; see `tangent.md`, `cubic_audit.md`,
+and `result.md`. One magnetic-symmetry-breaking tangent survives to level14, and
+mixed quadratic-null directions have second-order lifts. At level10 both such
+branches fail the exhaustive cubic audit at two split primes. This does not prove
+characteristic-zero rigidity. No inference about convergent non-symmetric solutions
+follows from Lemmas E or R alone.

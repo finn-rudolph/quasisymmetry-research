@@ -76,3 +76,29 @@ finite-field formal result. Passing to a theorem over Q or R requires exact
 characteristic-zero identities or a justified specialization argument, including
 the tangent and obstruction spaces. No global toroidal claim follows. Conversely,
 a second-order lift alone does not establish a convergent or all-orders branch.
+
+## Completed results
+
+| Prime | Quadratic root | Second-order lift | Cubic high dependence | k-ideal gcd | Cubic lift |
+|---|---|---|---|---|---|
+| 16777213 | cone0 | yes | zero | 1 | excluded |
+| 16777213 | cone1 | yes | zero | 1 | excluded |
+| 4194301 | cone0 | yes | zero | 1 | excluded |
+| 4194301 | cone1 | yes | zero | 1 | excluded |
+
+Every row is at M10, uses all23 first-order high directions and all34 full kernel
+directions for changes of the second-order lift, and checks73 interpolation
+samples. The family rank is9 and the full fixed-drift nuisance rank is32 in each
+case. The projected cubic obstruction has rank1 and its k-polynomial basis is a
+nonzero constant. Detailed results and small coefficient certificates are in
+`runs/cubic_audit_M10_p<prime>_<root>.json/.npz`.
+
+For cone0 at prime16777213, the fixed-vector cubic failure is also checked at M14,
+allowing all38 homogeneous changes of the second-order lift. The M10 exhaustive
+audit already supplies the earlier finite-jet obstruction, so pushing this failed
+deformation to higher orders is unnecessary.
+
+Independent evaluator validation: `check_formal.py` compares the coefficient of
+epsilon^3 against degree-ten interpolation of the original nonlinear maps on
+random input. It passes exactly. X5's chart computation independently reports
+cubic failure at both corresponding real cone directions (float AD, not proof).

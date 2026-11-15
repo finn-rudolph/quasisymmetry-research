@@ -4,6 +4,10 @@ The base is Lemma E at A=alpha=k=1, ell=-3/4, (x,y,z)=(1,0,0), with
 u=-curl B and n=B/|B|. The amplitude |B|(0)=5/4 is rational, so all Taylor
 coefficients of B,u,n,beta are rational. Computation uses exact finite fields.
 
+At the base B=(0,1,-3/4), u=(-1,1/4,-1), n=(0,4/5,-3/5), C=1 and D=0.
+The direction invariants are tau=-16/25, div n=48/125, |kappa|^2=10496/15625,
+and n(u.n)=192/625; all required nondegeneracies hold.
+
 ## Unknowns and equations
 
 M14's F1 is imposed first:
@@ -126,3 +130,28 @@ r-1 and contributes the polarized Hessian Q(v+k)-Q(v)-Q(k) at order r. The scrip
 solves for both this freedom and the new order-r coefficient, then directly
 re-evaluates the two affected orders. This is more permissive than freezing the
 arbitrary second-order lift.
+
+## Completed higher-order result
+
+The projected dimensions (full11, B10, breaking1) are reproduced at M10 with
+primes16777213 and4194301, at M12 with primes67108859 and33554393, and at M14
+with prime16777213. At M14 the generic tangent does not close at second order,
+but a quadratic-null mixture does. That mixture fails at third order even after
+every homogeneous change of its second-order lift.
+
+The stronger exhaustive audit at M10 tests BOTH quadratic-null roots at BOTH split
+primes16777213 and4194301. Each root has a verified second-order lift. Each has a
+nonzero cubic quotient obstruction after all second-order lifts, all23 high
+first-order coefficients, and the k-family drift are included. The eight exact
+equation symmetry directions are quotiented as explained in `cubic_audit.md`.
+The high-coefficient dependence vanishes and the remaining k-polynomial ideal has
+gcd1 in all four cases. No cubic lift in this gauge-fixed problem survives.
+
+This is a CLAIM with exact finite-field evidence, not a characteristic-zero
+nonexistence theorem. X5's independent chart/AD calculation sees the corresponding
+nonzero obstruction at both real roots, with numerical controls; see its
+`result.md` Section4. The two formulations agree on the qualitative outcome.
+
+`check_formal.py` independently verifies the cubic coefficient evaluator by
+degree-ten polynomial interpolation in epsilon on random jets. `summarize.py`
+checks the complete four-case audit set. All runs ended normally.

@@ -1,0 +1,3 @@
+Completed: four exact cubic audits (two roots, two primes), all high lifts accounted for.
+Stable projected tangent dimensions 11/10, one Killing-breaking direction, through M14.
+No characteristic-zero cubic theorem and no toroidal candidate claimed.
