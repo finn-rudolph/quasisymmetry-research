@@ -1,0 +1,164 @@
+{
+  "prime": 0,
+  "pars": [
+    "1",
+    "0",
+    "0",
+    "0",
+    "1",
+    "0",
+    "0"
+  ],
+  "free2": false,
+  "invert": [],
+  "fixed3": {
+    "0": "1",
+    "1": "0",
+    "2": "0",
+    "3": "0",
+    "4": "0",
+    "5": "0",
+    "6": "0"
+  },
+  "kernel_coordinates": {
+    "3": [
+      {
+        "name": "k3v0",
+        "column": 25,
+        "descriptor": [
+          "chi",
+          3,
+          14
+        ],
+        "monomial": [
+          0,
+          3,
+          0
+        ]
+      },
+      {
+        "name": "k3v1",
+        "column": 26,
+        "descriptor": [
+          "chi",
+          3,
+          15
+        ],
+        "monomial": [
+          0,
+          2,
+          1
+        ]
+      },
+      {
+        "name": "k3v2",
+        "column": 30,
+        "descriptor": [
+          "u",
+          3,
+          0,
+          7
+        ],
+        "monomial": [
+          0,
+          2,
+          0
+        ]
+      },
+      {
+        "name": "k3v3",
+        "column": 33,
+        "descriptor": [
+          "u",
+          3,
+          1,
+          4
+        ],
+        "monomial": [
+          2,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "k3v4",
+        "column": 34,
+        "descriptor": [
+          "u",
+          3,
+          1,
+          5
+        ],
+        "monomial": [
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "name": "k3v5",
+        "column": 36,
+        "descriptor": [
+          "u",
+          3,
+          1,
+          7
+        ],
+        "monomial": [
+          0,
+          2,
+          0
+        ]
+      },
+      {
+        "name": "k3v6",
+        "column": 40,
+        "descriptor": [
+          "u",
+          3,
+          2,
+          5
+        ],
+        "monomial": [
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "name": "k3v7",
+        "column": 42,
+        "descriptor": [
+          "u",
+          3,
+          2,
+          7
+        ],
+        "monomial": [
+          0,
+          2,
+          0
+        ]
+      }
+    ]
+  },
+  "stage": 3,
+  "stats": [
+    {
+      "level": 3,
+      "compatibility_only": false,
+      "equations": 0,
+      "active": 0,
+      "substitutions": 0,
+      "max_degree": 0,
+      "terms": 0,
+      "Xterms": 38,
+      "seconds": 0.006623268127441406
+    }
+  ],
+  "variables": [
+    "dummy"
+  ],
+  "equations": [],
+  "ranktwo": "-12"
+}

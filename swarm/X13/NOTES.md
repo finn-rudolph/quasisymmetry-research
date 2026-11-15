@@ -48,3 +48,29 @@ running with the same cap. No claim of a stage-9 extension in this slice.
 
 Next: finish Q test, independent equation/reduction audits, additional
 primes, and broader slices/full fixed-second-jet model if tractable.
+
+## Round 2
+
+`audit.py` passed exact all-row identities through stage 6 over Q and
+F_32003, an independent M16 residual check, and all-row identities through
+stage 7 in the localized third-jet slice. Both archived certified stage-9
+centers satisfy the raw equations to <3.5e-79 at 100 digits; the independent
+cubic/cokernel formulas agree <8e-78 and their stage-10 obstruction is
+nonzero. `runs/audit.json`.
+
+Exact Q result: fixing k3v0=1 as well in the slice above forces k3v7=-1
+at stage 4. The explicit third jet in `theorem.md`, Proposition 3, has no
+stage-9 completion: Singular's rational std returns {1}, 5.3 seconds.
+Stage 10 independently returns {1}, 1.6 seconds. Stage 8 has complex
+dimension 3; no real-existence claim yet. This is a restricted stage-9
+exclusion, not a stage-10 theorem on all U. Evidence exact Q, currently
+trusting Singular (explicit independent Bezout witness still desired).
+
+The one-parameter line3 Q computations timed out at 120 seconds; its
+localized version (inverse of k3v0 included) still timed out at 60 seconds.
+Do not count those as exclusions. They remain distinct from point3.
+
+Active run: full fixed-second-jet model through stage 10 over F_32003,
+with exact row-span simplification. No third-jet restrictions. Limit 600s,
+6GB, log `runs/model_full2_p32003.txt`. At stage 8 it has 5 equations in
+15 active variables; constructing stage 9. Next try msolve if build fits.

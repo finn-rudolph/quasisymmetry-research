@@ -1,0 +1,7 @@
+RUN ['Singular', '-q', 'swarm/X13/runs/point3_L9_Singular_p0_slice0.sing'] timeout 60
+DONE 0 seconds 5.28256893157959
+DIM
+-1
+BASIS
+G[1]=1
+

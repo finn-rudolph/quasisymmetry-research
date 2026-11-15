@@ -7,7 +7,7 @@ import argparse, json, sys, time
 from pathlib import Path
 from fractions import Fraction
 import numpy as np
-from flint import fmpq, fmpq_mat, fmpq_mpoly_ctx,nmod_mpoly_ctx
+from flint import fmpq, fmpq_mat, fmpq_mpoly_ctx,nmod_mpoly_ctx,nmod_mat
 sys.path.insert(0, 'swarm/X12')
 from rational import assemble
 
@@ -15,14 +15,55 @@ def q(x):
     x=Fraction(x)
     return fmpq(x.numerator,x.denominator)
 
-def constant_eliminate(eqs, X, ctx, protected=()):
+def laurent_reduce(f,pairs,ctx):
+    if not pairs or not f:return f
+    data={}
+    for m,c in f.to_dict().items():
+        mm=list(m)
+        for a,b in pairs:
+            k=min(mm[a],mm[b]);mm[a]-=k;mm[b]-=k
+        mm=tuple(mm);data[mm]=data.get(mm,0)+c
+    return ctx.from_dict(data)
+
+def span_reduce(eqs,ctx,prime=0,cap=12000):
+    """Exact row operations on coefficient vectors (no ideal enlargement)."""
+    eqs=[e for e in eqs if e]
+    if not eqs:return eqs
+    dd=[e.to_dict() for e in eqs];mons=set().union(*(set(d) for d in dd))
+    if len(mons)>cap:return eqs
+    mons=sorted(mons,key=lambda m:(sum(m),m),reverse=True)
+    A=[[d.get(m,0) for m in mons] for d in dd]
+    mat=nmod_mat(A,prime) if prime else fmpq_mat(A)
+    rr,rank=mat.rref()
+    return [ctx.from_dict({m:rr[i,j] for j,m in enumerate(mons) if rr[i,j]}) for i in range(rank)]
+
+def constant_eliminate(eqs, X, ctx, protected=(),invert=(),pairs=()):
     """Use an equation c*x+f(other)=0 with constant c !=0."""
     count=0; zero=ctx.constant(0); n=ctx.nvars()
     while True:
         eqs=[e for e in eqs if e]
+        for ei,e in enumerate(eqs):
+            mm=e.monoms()
+            for j in invert:
+                power=min(m[j] for m in mm)
+                if power:e=e/(ctx.gen(j)**power)
+            eqs[ei]=e
         # Choose cheapest substitution, preferring recently introduced vars.
         best=None
         for ei,e in enumerate(eqs):
+            if pairs:
+                units={j for ab in pairs for j in ab};d=e.to_dict();candidates={};bad=set()
+                for m,c in d.items():
+                    support=[j for j,v in enumerate(m) if v and j not in units]
+                    if len(support)==1 and m[support[0]]==1:
+                        j=support[0];mm=list(m);mm[j]=0
+                        candidates.setdefault(j,[]).append((tuple(mm),c))
+                    else:bad.update(support)
+                for j,terms in candidates.items():
+                    if j in bad or j in protected or len(terms)!=1:continue
+                    key=(len(d),-j)
+                    if best is None or key<best[0]:best=(key,ei,j,terms[0])
+                continue
             dd=e.to_dict(); candidates={}; bad=set()
             for m,c in dd.items():
                 support=[j for j,v in enumerate(m) if v]
@@ -34,23 +75,32 @@ def constant_eliminate(eqs, X, ctx, protected=()):
                 key=(len(dd),-j)
                 if best is None or key<best[0]:best=(key,ei,j,c)
         if best is None:break
-        _,ei,j,c=best; e=eqs.pop(ei); rhs=-(e-c*ctx.gen(j))/c
+        _,ei,j,c=best; e=eqs.pop(ei)
+        if pairs:
+            m,coef=c;mm=list(m)
+            for a,b in pairs:mm[a],mm[b]=mm[b],mm[a]
+            cp=ctx.from_dict({m:coef});ip=ctx.from_dict({tuple(mm):1})/coef
+            rhs=laurent_reduce(-(e-cp*ctx.gen(j))*ip,pairs,ctx)
+        else:rhs=-(e-c*ctx.gen(j))/c
         # subs only supports scalar substitution; compose handles polynomials.
         subst=list(ctx.gens()); subst[j]=rhs
-        eqs=[e.compose(*subst) if e.degrees()[j]>0 else e for e in eqs]
-        X=[e.compose(*subst) if e.degrees()[j]>0 else e for e in X]
+        eqs=[laurent_reduce(e.compose(*subst),pairs,ctx) if e.degrees()[j]>0 else e for e in eqs]
+        X=[laurent_reduce(e.compose(*subst),pairs,ctx) if e.degrees()[j]>0 else e for e in X]
         count+=1
     return eqs,X,count
 
 class Model:
-    def __init__(self,L,pars,free2=False,prime=0):
-        self.L=L; self.pars=pars; self.free2=free2;self.prime=prime
+    def __init__(self,L,pars,free2=False,prime=0,localize=()):
+        self.L=L; self.pars=pars; self.free2=free2;self.prime=prime;self.invert=[];self.span=False
         self.S,self.terms,self.linear=assemble(L)
         self.names=([f'p{i}' for i in range(6)] if free2 else [])
         self.kvars={}
         for lev in range(3,L+1):
             self.kvars[lev]=list(range(len(self.names),len(self.names)+lev+5))
             self.names.extend(f'k{lev}v{i}' for i in range(lev+5))
+        self.pairs=[]
+        for name in localize:
+            j=self.names.index(name);k=len(self.names);self.names.append('iv_'+name);self.pairs.append((j,k))
         self.ctx=nmod_mpoly_ctx.get(self.names,prime,ordering='degrevlex') if prime else fmpq_mpoly_ctx.get(self.names,ordering='degrevlex')
         C=self.ctx; self.X=[C.constant(0) for _ in range(self.S.nunk)]
         a,h,b,d,s,t,w=map(self.scalar,pars)
@@ -70,7 +120,7 @@ class Model:
                     v=H[ii[0]][ii[1]]*self.scalar(Fraction(1,2 if ii[0]==ii[1] else 1))
             elif lev==1:v=[a,0,1][col[2]]
             else:v=U[col[2]][self.S.R.mons[col[3]].index(1)]
-            self.X[j]=v if hasattr(v,'compose') else C.constant(v)
+            self.X[j]=v if hasattr(v,'compose') else C.constant(self.scalar(v))
         self.eqs=[]; self.stats=[]
         self.kernel_coordinates={}
 
@@ -146,20 +196,28 @@ class Model:
         assert cols-len(piv)==lev+5,(lev,cols,len(piv))
         return M,piv,ci
 
-    def step(self,lev):
+    def step(self,lev,compatibility_only=False):
         ts=time.time(); b=self.residual(lev);M,piv,ci=self.symbol(lev)
         rank=len(piv);nc=len(ci);nr=len(b);C=self.ctx
         free=[j for j in range(nc) if j not in piv]
         self.kernel_coordinates[lev]=[dict(name=self.names[k],column=int(ci[j]),descriptor=list(self.S.cols[ci[j]]),monomial=list(self.S.R.mons[self.S.cols[ci[j]][3]]) if self.S.cols[ci[j]][0]=='u' else list(self.S.R.harmonic_basis()[2][self.S.cols[ci[j]][2]])) for j,k in zip(free,self.kvars[lev])]
-        for j,k in zip(free,self.kvars[lev]):self.X[ci[j]]=C.gen(k)
-        for i,p in enumerate(piv):
-            value=-sum((self.scalar(M[i,nc+j])*b[j] for j in range(nr) if M[i,nc+j]),C.constant(0))
-            value-=sum((self.scalar(M[i,j])*self.X[ci[j]] for j in free if M[i,j]),C.constant(0))
-            self.X[ci[p]]=value
+        if not compatibility_only:
+            for j,k in zip(free,self.kvars[lev]):self.X[ci[j]]=C.gen(k)
+            for i,p in enumerate(piv):
+                value=-sum((self.scalar(M[i,nc+j])*b[j] for j in range(nr) if M[i,nc+j]),C.constant(0))
+                value-=sum((self.scalar(M[i,j])*self.X[ci[j]] for j in free if M[i,j]),C.constant(0))
+                self.X[ci[p]]=value
         self.eqs.extend(sum((self.scalar(M[i,nc+j])*b[j] for j in range(nr) if M[i,nc+j]),C.constant(0)) for i in range(rank,nr))
-        self.eqs,self.X,nsub=constant_eliminate(self.eqs,self.X,C)
+        protected=self.invert+[j for ab in self.pairs for j in ab]
+        self.eqs,self.X,nsub=constant_eliminate(self.eqs,self.X,C,protected,self.invert,self.pairs)
+        if self.span:
+            while True:
+                self.eqs=span_reduce(self.eqs,C,self.prime)
+                self.eqs,self.X,ns=constant_eliminate(self.eqs,self.X,C,protected,self.invert,self.pairs)
+                nsub+=ns
+                if not ns:break
         active=sorted(set(j for e in self.eqs for j,d in enumerate(e.degrees()) if d>0))
-        info=dict(level=lev,equations=len(self.eqs),active=len(active),substitutions=nsub,
+        info=dict(level=lev,compatibility_only=compatibility_only,equations=len(self.eqs),active=len(active),substitutions=nsub,
                   max_degree=max([int(e.total_degree()) for e in self.eqs] or [0]),
                   terms=sum(len(e) for e in self.eqs),Xterms=sum(len(e) for e in self.X),seconds=time.time()-ts)
         self.stats.append(info);print(json.dumps(info),flush=True)
@@ -172,9 +230,10 @@ class Model:
         names=[self.names[j] for j in active]
         if not names:names=['dummy']
         lines=[str(e) for e in self.eqs]
+        for a,b in self.pairs:lines.append(str(self.ctx.gen(a)*self.ctx.gen(b)-1))
         W=self.ranktwo(); extra=set(j for j,d in enumerate(W.degrees()) if d>0)
-        active=sorted(set(active)|extra);names=[self.names[j] for j in active] or ['dummy']
-        data=dict(prime=self.prime,pars=self.pars,free2=self.free2,fixed3=getattr(self,'fixed3',{}),kernel_coordinates=self.kernel_coordinates,stage=self.stats[-1]['level'],stats=self.stats,variables=names,equations=lines,ranktwo=str(W))
+        active=sorted(set(active)|extra|{j for ab in self.pairs for j in ab});names=[self.names[j] for j in active] or ['dummy']
+        data=dict(prime=self.prime,pars=self.pars,free2=self.free2,invert=[self.names[j] for j in self.invert],fixed3=getattr(self,'fixed3',{}),kernel_coordinates=self.kernel_coordinates,stage=self.stats[-1]['level'],stats=self.stats,variables=names,equations=lines,ranktwo=str(W))
         if sum(map(len,lines))>1700000:
             data.pop('equations');data['equation_files']=[];chunk=[];size=0
             for line in lines:
@@ -193,11 +252,16 @@ def main():
     ap.add_argument('--pars',default='1,0,0,0,1,0,0');ap.add_argument('--free2',action='store_true')
     ap.add_argument('--tag',default='fixed2');ap.add_argument('--keep3',default=None)
     ap.add_argument('--prime',type=int,default=0)
+    ap.add_argument('--invert',default='')
+    ap.add_argument('--localize',default='')
+    ap.add_argument('--span',action='store_true')
     ap.add_argument('--values3',default='0,0,0,0,0,0,0,0');args=ap.parse_args()
-    pars=args.pars.split(',');M=Model(args.stage,pars,args.free2,args.prime)
+    pars=args.pars.split(',');M=Model(args.stage,pars,args.free2,args.prime,[v for v in args.localize.split(',') if v])
+    M.invert=[M.names.index(v) for v in args.invert.split(',') if v]
+    M.span=args.span
     for lev in (1,2):assert not any(M.residual(lev))
     for lev in range(3,args.stage+1):
-        M.step(lev)
+        M.step(lev,lev==args.stage and lev>=4)
         if lev==3 and args.keep3 is not None:
             M.fix3([int(v) for v in args.keep3.split(',') if v],args.values3.split(','))
         M.export(f'swarm/X13/runs/{args.tag}_L{lev}')

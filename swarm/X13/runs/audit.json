@@ -1,0 +1,36 @@
+{
+  "exact": [
+    {
+      "prime": 0,
+      "localize": false,
+      "stage": 6,
+      "all_raw_rows_zero": true
+    },
+    {
+      "prime": 32003,
+      "localize": false,
+      "stage": 6,
+      "all_raw_rows_zero": true
+    },
+    {
+      "prime": 0,
+      "localize": true,
+      "stage": 7,
+      "all_raw_rows_zero": true
+    }
+  ],
+  "archives": [
+    {
+      "source": "swarm/X3/runs/certcenter_decimal.json",
+      "stage9_residual": "3.4547739725224e-79",
+      "phi6_max": "2244.7305915354",
+      "cubic_vs_cokernel_error": "7.8792517021424e-78"
+    },
+    {
+      "source": "swarm/X12/runs/optimized_certificate_center.json",
+      "stage9_residual": "1.7768892899124e-79",
+      "phi6_max": "3.3557323895988e-6",
+      "cubic_vs_cokernel_error": "2.4595729980749e-78"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 38, "seconds": 0.0017962455749511719}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 1, "max_degree": 0, "terms": 0, "Xterms": 153, "seconds": 0.004791259765625}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 3, "max_degree": 0, "terms": 0, "Xterms": 921, "seconds": 0.01442098617553711}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 6, "max_degree": 0, "terms": 0, "Xterms": 8991, "seconds": 0.08056759834289551}
+{'prime': 0, 'localize': False, 'stage': 6, 'all_raw_rows_zero': True}
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 38, "seconds": 0.0015995502471923828}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 1, "max_degree": 0, "terms": 0, "Xterms": 153, "seconds": 0.004174470901489258}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 3, "max_degree": 0, "terms": 0, "Xterms": 921, "seconds": 0.01154780387878418}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 6, "max_degree": 0, "terms": 0, "Xterms": 8991, "seconds": 0.05148673057556152}
+{'prime': 32003, 'localize': False, 'stage': 6, 'all_raw_rows_zero': True}
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 38, "seconds": 0.002162456512451172}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 1, "max_degree": 0, "terms": 0, "Xterms": 76, "seconds": 0.006384849548339844}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 3, "max_degree": 0, "terms": 0, "Xterms": 239, "seconds": 0.01705479621887207}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 6, "max_degree": 0, "terms": 0, "Xterms": 981, "seconds": 0.06151938438415527}
+{"level": 7, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 10, "max_degree": 0, "terms": 0, "Xterms": 4172, "seconds": 0.29695844650268555}
+{'prime': 0, 'localize': True, 'stage': 7, 'all_raw_rows_zero': True}
+{'source': 'swarm/X3/runs/certcenter_decimal.json', 'stage9_residual': '3.4547739725224e-79', 'phi6_max': '2244.7305915354', 'cubic_vs_cokernel_error': '7.8792517021424e-78'}
+{'source': 'swarm/X12/runs/optimized_certificate_center.json', 'stage9_residual': '1.7768892899124e-79', 'phi6_max': '3.3557323895988e-6', 'cubic_vs_cokernel_error': '2.4595729980749e-78'}
+ALL CHECKS PASSED

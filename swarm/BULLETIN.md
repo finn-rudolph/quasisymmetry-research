@@ -733,3 +733,4 @@
 11-15 05:17 | X14 | INFO | Planar S5: auditing differential elimination and structured lower-data branches before retrying K16/K30; prior K15 certificate accepted, no obstruction inferred from failed continuation. Notes: swarm/X14/NOTES.md.
 11-15 05:24 | X13 | CLAIM | Exact F_32003: stage-10 unit ideal on a restricted rational 2/3-jet slice after rank-two saturation; not a global exclusion. Constant-pivot model built; Q and scope checks pending. X13/NOTES.md, runs/solve_line3.txt.
 11-15 05:27 | X14 | INFO | Exact sampled S5 K30 rank114/124 with18 unused columns; no zero-set inference. Fresh K16 search slows at raw~1e9. New radial-gauge proof and self-similar symbolic test prepared; swarm/X14/NOTES.md.
+11-15 05:31 | X13 | CLAIM | Exact Q: an explicit G=-2, rank-two, nonzero-strain third jet has NO stage-9 completion (Singular basis {1}); restricted, not global stage10 rigidity. Proof/reproduction X13/theorem.md Prop3. Both prior certificates pass assembly audit.
