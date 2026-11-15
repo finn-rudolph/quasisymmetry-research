@@ -867,3 +867,25 @@ s46/s1=1.375e-9. Rank E rebounds as f falls; no monotone universal
 boundary trend. Continue the active1200s round. All other solver jobs
 ended. Pending final artifacts must be regenerated after this active path
 resolves or reaches a practical numerical limit; current tables are snapshots.
+
+03:17 ET: X5 step8 reaches1.010762e-6,c1.82e-12,E3.8462,K4.02676,
+C/u.39387,es.43362,growth7.75/5.69. Positive AD Hessian at the preceding
+checkpoint does not imply a minimum: a radius1.5 step gives substantial
+accepted descent with model ratio1.084. Same lesson as C, no stationarity
+or weak-eigenvalue precision certificate. Current job96250 remains active.
+
+03:21 ET: X5 step12 reaches3.005615e-7,c1.93e-12,E2.5796,K4.01196,
+C/u.36122,es.36052,growth9.22/4.96,s46/s1=2.000e-9. K4 now falls
+steadily while E stays well above its guard. Continue to test whether a
+specific guard is actually encountered. After the current X5 round, also
+evaluate the original chart norm at the final Phi low jet: this checks
+norm tradeoffs and whether the Phi path supplies a usable new chart start.
+That is a queued serial check, not permission to run a second heavy process.
+
+03:24 ET: X5 step14 reaches1.385266e-7,c1.33e-12,E1.8026,G1.5075,
+K4.008771,C/u.34632,es.30837,growth10.8/4.97,s46/s1=2.115e-9.
+At step13 the physical Killing extremes are303.13/3.0119, versus126.87/
+6.1809 at the restart source. Both numerator decay and denominator growth
+drive the ratio; do not equate its decrease with nonlinear distance to
+symmetry. Original guards remain inactive. Current job96250 active; after
+its checkpoint run the queued original-chart norm check of the Phi endpoint.

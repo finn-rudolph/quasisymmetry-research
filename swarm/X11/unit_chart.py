@@ -118,6 +118,7 @@ def main():
     p.add_argument('--retract-iterations',type=int,default=6)
     p.add_argument('--seconds',type=float,default=0)
     p.add_argument('--check',action='store_true');p.add_argument('--fd',action='store_true')
+    p.add_argument('--fd-step',type=float,default=.002)
     p.add_argument('--fd-adaptive',action='store_true');args=p.parse_args()
     S=mk(11,args.rho,free=True) if args.es_gauge else unit_mk(11,args.rho)
     S.chunk=64
@@ -188,8 +189,8 @@ def main():
             w,V=np.linalg.eigh(H)
             for j in [0,len(w)-1]:
                 v=V[:,j]
-                hs=min(1.,.05*D['obj']/(.002*np.sqrt(max(abs(w[j]),1e-300)))) if args.fd_adaptive else 1.
-                for h in [.002*hs,.0005*hs]:
+                hs=min(1.,.05*D['obj']/(args.fd_step*np.sqrt(max(abs(w[j]),1e-300)))) if args.fd_adaptive else 1.
+                for h in [args.fd_step*hs,args.fd_step*hs/4]:
                     grads=[];vals=[];cs=[]
                     for sg in [1,-1]:
                         yp,cn,Dp=feasible_optimal(Bk,y+EH.optimal_lift@(sg*h*v),tol=3e-14,its=args.retract_iterations)
@@ -197,6 +198,7 @@ def main():
                         vals.append(.5*Dp['obj']**2);cs.append(cn)
                     hv=(grads[0]-grads[1])/(2*h)
                     print('UNIT_FD',j,h,'constraint',max(cs),'curvature',v@hv,'AD',w[j],
+                          'energy_curvature',(vals[0]+vals[1]-D['obj']**2)/(h*h),
                           'hvp_relative',np.linalg.norm(hv-H@v)/max(np.linalg.norm(H@v),1e-30),
                           'grad_FD',(vals[0]-vals[1])/(2*h),'AD',g@v,flush=True)
         np.save(OUT/(args.tag+'.npy'),y);np.savetxt(OUT/(args.tag+'_coefficients.txt'),y,fmt='%.17e')

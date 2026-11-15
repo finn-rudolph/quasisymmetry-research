@@ -169,3 +169,11 @@ responds to rejected larger trials with constraint errors around1e-6 while
 half-sized trials reach1e-12. Acceptance tolerances and signed physical
 guards are unchanged. More iterations are an algorithmic test, not evidence
 of a singular geometric limit.
+
+Later derivative controls also report the central second difference of
+half the squared minimized residual (`energy_curvature`), alongside the
+gradient-difference HVP. `--fd-step` sets the larger base step (default.002;
+the second is one quarter); adaptive strong-direction scaling still applies.
+This adds a scalar control without differentiating numerically noisy gradient
+components. Agreement is not presumed: finite retraction error, truncation,
+and objective cancellation can affect it, especially away from stationarity.
