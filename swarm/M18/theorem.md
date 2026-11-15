@@ -57,3 +57,52 @@ Remarks.
    On the "stream" part of the symbol kernel (B0 = e_z: chi_{L-1} = 0, u_{L-2} = (psi_y, -psi_x, 0), psi(x,y))
    this is 2 (H13 d_y - H23 d_x) Delta psi, onto P_{L-4}(x, y) when H B0 is not parallel to B0
    (grad F(0) = 2 H B0; in X3's normal form H13 != 0 iff G0 != 0).
+
+## Lemma 2 (the first-generation transfer; its rank is controlled by the strain at the point)
+
+Normal form (rotation and chi-scaling; X3 Lemma 4): B0 = e_z, u0 = (a, 0, 1), H = Hess chi(0), U = grad u(0) with
+sym U = [[s, t, 0], [t, -s, 0], [0, 0, 0]] (S_u B0 = 0, tr = 0), D := u0.grad = a d_x + d_z, c := sqrt(1 + a^2).
+(i) Symbol kernel. For n >= 2 the level-n symbol kernel K_n (chi_n, u_{n-1}) is the direct sum of
+   stream: chi = 0, u = (psi_y, -psi_x, 0), psi in P_n(x, y)                                   (n+1 dims)
+   A:      chi = f in P_n(x, y) with f_xx + f_yy = 0, u = (a z f_xx, a z f_xy, -a f_x)        (2 dims)
+   B:      chi = g = g(y, x - a z) harmonic (so D g = 0), u = 0                                (2 dims)
+   (each solves Delta chi = 0, div u = 0, D grad chi = d_z u, D chi + u_z = 0, by inspection; independent; total
+   n+5 = dim K_n by X12's symbol lemma, so this is all of K_n).
+(ii) Transfer. By Lemma 1, the level-(n+1) conditions depend on K_n (at fixed lower data) through
+   T(chi, u) = Delta[ 2 D(grad chi . H x) + 2 (U x).grad d_z chi + 2 u . H e_z ]  in P_{n-3}
+   (the terms of [u.grad F]_{n-1} pairing level n with the 2-jet; level n+1 enters only via 2 D d_z chi_{n+1}).
+   stream: T = 2 (H13 d_y - H23 d_x) Delta psi.  Onto P_{n-3}(x, y) if (H13, H23) != 0 (Delta: P_n(x,y) -> P_{n-2}(x,y)
+           and a non-zero constant-coefficient derivative P_{n-2}(x,y) -> P_{n-3}(x,y) are onto).
+   A:      T(A) lies in P_{n-3}(x, y): the z-dependent terms are z a d_x(H13 f_x + H23 f_y) (first term) and
+           2 a z (H13 f_xx + H23 f_xy) (third term); Delta(z h(x,y)) = z Delta h = 0 since f is 2D-harmonic.
+   B:      D grad g = grad D g = 0, so the first term is 2 (H u0).grad g, harmonic; the third vanishes; and
+           Delta((U x).grad phi) = 2 sym(U) : grad grad phi for harmonic phi. Hence
+           T(g) = 4 [ s (d_xx - d_yy) + 2 t d_xy ] d_z g.
+   With zeta = i x + c y - i a z (so g_C = zeta^n and its conjugate span B over C):
+           T(zeta^n) = -4 i a n(n-1)(n-2) [ -(a^2+2) s + 2 i c t ] zeta^(n-3).
+   For m = n-3 >= 2, alpha zeta^m + beta conj(zeta)^m in P(x, y) forces alpha = beta = 0 (set x = y = 0 and
+   differentiate in z), so modulo P_{n-3}(x, y) the B-part has rank 2 iff both factors -(a^2+2)s +- 2ict are non-zero.
+(iii) Conclusion (n >= 5, i.e. L = n+1 >= 6). If a != 0 and (H13, H23) != 0:
+   rank T_L = L-1 if the base-point strain (s, t) != (0, 0) (real data);  rank T_L = L-3 if s = t = 0.
+   Over C the rank is L-2 on the quadric (a^2+2)^2 s^2 + 4 (a^2+1) t^2 = 0 minus the origin.
+   On U: G0 = B0.grad F = 2 H33 = -2 a H13 != 0 gives a != 0 and H13 != 0. So on U the transfer has the generic rank
+   L-1 exactly where S_u(0) != 0; its kernel ("junk", 5 dims) = {psi : (H13 d_y - H23 d_x) Delta psi = 0} (3: Delta psi = 0
+   or Delta psi = phi(H13 x + H23 y)) + the A-part corrected by stream elements (2).  The B-part (the symmetric,
+   u0-invariant directions) is visible iff the strain is non-zero; at symmetric seeds it is invisible (M16's L-3).
+Checks: transfer_sym.py n = 5..9 (exact sympy in all eight parameters: A-part z-free, B-part linear in (s,t) and
+independent of h_ij, w; Gram determinant proportional to ((a^2+2)^2 s^2 + 4(a^2+1) t^2)^2 for n = 5..8; generic ranks
+n = 5..9 match M16's transfer.py). Logs runs/transfer_sym*.txt.
+Remark. Over C the system has a rank-drop locus that is invisible over R. A purely complex-algebraic (Groebner /
+Nullstellensatz over Q) nonexistence proof for stage 10 on U may therefore have to cope with complex solutions on
+that quadric; a real argument (positivity of (a^2+2)^2 s^2 + 4(a^2+1) t^2) is natural.
+
+## Lemma 3 (no discrete symmetry fixes a point of U)
+
+Let sigma in O(3) fix 0, sigma != id, and let the jet of (chi, u) at 0 be sigma-symmetric: chi o sigma = eps chi + const,
+sigma_* u = eps u (eps = +-1; the sign must agree because u.B = 1). Then 0 is not in U = {G != 0, dF^dG != 0}.
+Proof. F o sigma = F and G o sigma = eps G (G = B.grad F, B o sigma = eps dsigma B). If eps = -1, G(0) = 0. If eps = +1,
+B0, grad F(0), grad G(0) lie in V = ker(dsigma - 1), dim V <= 2. If dim V <= 1, dF ^ dG = 0. If dim V = 2 (a reflection),
+W = det(grad F, grad G, B)(0) = 0; but on {dF^dG != 0} the witness is u = (grad F x grad G)/W (u.grad F = u.grad G = 0,
+u.B = 1), so W != 0 there. In all cases 0 is not in U. QED.
+Consequence: on U no discrete symmetry can produce the coincidences that make the stage-10 conditions solvable at
+the stellarator-symmetric points (Section "stellarator" in NOTES): those points have G = 0.
