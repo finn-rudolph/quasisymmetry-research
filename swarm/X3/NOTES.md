@@ -18,3 +18,8 @@ Read remaining solver/reduction helpers, inspect saved jets, construct a gauge-c
 - `check_reduced.py`, `runs/check_reduced.txt`: residual/Jacobian match M16 to roundoff at stages 5,9,10; contracted Hessian matches; projected derivative finite differences relative 2e-10,3e-8,5e-8. Stage-10 eliminates rank620 of640 high unknowns, leaving134 nonlinear coordinates with fixed1jet; no nonlinear conditions discarded.
 - Small correction to inherited formulation: sum of levels is L+1, so affineness needs min high level h with 2h>L+1. At odd L, the statement "levels > L/2" is false (e.g. 5+5 contributes at stage9). We use high>=6 at BOTH stage9 and10.
 - Next runs: reduced stage9 calibration from disturbed d27, followed by stage10 searches with H=1 normalization and lower-bound guard penalties for strain, signed G0 and |dF wedge dG| (one quarter start magnitudes). Penalty/bounded-stratum searches only produce numerical evidence, not an obstruction proof.
+
+## Round 2 (ongoing)
+- Stage9 calibration from a .001 perturbation of d27 converged: weighted residual2.57e-12, raw1.99e-11, sigma .521, Hnorm1, strain .503, G=-.0212, eFG=.167. `runs/cal9.json`; high-precision polishing prepared in `mp_polish.py` (not yet run).
+- Stage10 `guard27` ongoing, 400-evaluation budget: weighted residual .014 -> <4e-6, sigma remains nonzero; eFG decreasing toward the explicit .0417 lower bound. No root/minimum claim; monitor to completion.
+- Written proofs: `affine_reduction.md` Lemmas1-3 establish cutoff, exact affine elimination, moving-projector derivative. Lemma4 gives all stage2 solutions in B0=ez,u0=(a,0,1), a>0: 7 free derivative parameters; G0=-2a*h13 and strain^2=2(s^2+t^2). On G0!=0 spatial scale fixes h13=1. This is a normal form, not a stage10 obstruction.
