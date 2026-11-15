@@ -752,3 +752,17 @@ residuals 5e-310 .. 1.1e-237 for Phi2..Phi5 at their valid degrees 73/70/68/65.
 - **Status:** the closed-line (W) branch is NOT excluded locally at S4 (finite zeros exist beyond the count's
   crossover); S5 near K ~ 30 is undecided; non-planar strata untested. Finite jets only: no infinite series, periodic
   axis or tori.
+
+## X11 (Codex; MHS class (b) at chart stage 11 on the rank-two stratum), ended 15 Nov (numerically stuck)
+
+Not rerun (long guarded searches). Read `result.md`, `endpoint_table.md`, `evidence.md`.
+- Lemmas (physical similarity / gauge equivalence of the normalised objective, the exact rank-cross formula
+  E = |beta beta_p| / |u0|^2, reflection between the e_s sign sectors, canonical affine fibre): ACCEPTED in outline.
+- Searches (nine lineages, exact reduced Hessian in float64, 60-digit audits of stage 10): CLAIM, undecided. No
+  stage-11 zero on U, no certified positive minimum with inactive guards. Several paths end at the chosen rank-two
+  guard E (one near X4/X5's rank-one exact seed reaches 6.2e-13 at E = .00303, i.e. at the guard) or at the magnetic
+  Killing guard; interior endpoints stop at float64 precision limits (uncontrolled weak derivatives). M19's
+  projector-free Phi objective was also tried (indefinite Hessian, fibre-gap guard). These are finite-path
+  observations, not a proof that every descent approaches a boundary.
+- Status: MHS stage 11 on U open; X11 recommends a higher-precision reduced quotient or an exact compatibility
+  obstruction as the next step.
