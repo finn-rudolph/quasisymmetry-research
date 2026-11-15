@@ -144,6 +144,15 @@ The fixed normalization uses sig2 instead of sig1. The same contraction
 argument applies, with a separate `_infl` certificate filename. No existence
 claim for this path is made until an actual run passes its inequalities.
 
+The generic-point implementation also accepts N5 sources. N5 output names
+include `_N5` to avoid replacing an N4 certificate. `X1_CERT_FIX` may specify
+which of sig1 (sig2 at an inflection),kap0,j1,P1 are held fixed; its default
+is the original four-coordinate choice. Every one of these coordinates is
+explicitly checked to exclude zero on the final box, even when it varies.
+The contraction argument still requires full row rank in all retained
+equations. A square subsystem alone cannot certify additional dependent-
+looking rows unless their exact identities have separately been proved.
+
 ## Scope
 
 Even a successful certificate establishes only this finite radial/Taylor jet.

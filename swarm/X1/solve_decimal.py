@@ -42,7 +42,19 @@ else:
     xf[tw.sl['kap'].start]=Decimal(1);xf[tw.sl['j1'].start]=Decimal(1);xf[tw.sl['P1'].start]=Decimal(1)
     if infl:xf[tw.sl['sig'].start+1]=Decimal(0);xf[tw.sl['sig'].start+2]=Decimal(1)
 norm_slots={('sig2' if infl else 'sig1'):tw.sl['sig'].start+(2 if infl else 1),'kap0':tw.sl['kap'].start,'j1':tw.sl['j1'].start,'P1':tw.sl['P1'].start}
-fixed={norm_slots[nm] for nm in os.environ.get('X1_FIX',('sig2' if infl else 'sig1')+',kap0,j1,P1').split(',') if nm}
+gauge_fixed=set()
+if os.environ.get('X1_ORDER4_GAUGE','0')=='1':
+    assert planar and N>=4
+    sig=xf[tw.sl['sig']].copy();g0=tw.sl['g4'].start;l4=tw.sl['lam4'].start
+    phase=-xf[g0]/sig[0];dilation=xf[l4]
+    shifted=np.full(K+1,Decimal(0),dtype=object);shifted[1:]=sig[:-1]
+    xf[tw.sl['g4']]+=phase*sig+dilation*shifted;xf[l4]=Decimal(0)
+    if N>=5:
+        xf[tw.sl['c5'].start+1]-=dilation
+        xf[tw.sl['j5'].start]+=dilation*xf[tw.sl['j1'].start]
+    gauge_fixed={g0,l4}
+    print('ORDER4 LOCAL GAUGE g4(0)=lam4=0',flush=True)
+fixed={norm_slots[nm] for nm in os.environ.get('X1_FIX',('sig2' if infl else 'sig1')+',kap0,j1,P1').split(',') if nm}|gauge_fixed
 guard=Decimal(os.environ.get('X1_GUARD','0'))
 _,Jm=mod.jacobian(mod.random(seed));live=set(mod.ifree[np.any(Jm,axis=0)])
 linear_rows=np.any(Jm,axis=1)

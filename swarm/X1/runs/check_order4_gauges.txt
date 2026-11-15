@@ -1,0 +1,4 @@
+EXACT ORDER4 GAUGES/HIGH ZEROS PASS {'p': 65537, 'K': 14, 'high_zero_columns': 8}
+EXACT ORDER4 GAUGES/HIGH ZEROS PASS {'p': 65537, 'K': 30, 'high_zero_columns': 8}
+EXACT ORDER4 GAUGES/HIGH ZEROS PASS {'p': 786433, 'K': 14, 'high_zero_columns': 8}
+EXACT ORDER4 GAUGES/HIGH ZEROS PASS {'p': 786433, 'K': 30, 'high_zero_columns': 8}

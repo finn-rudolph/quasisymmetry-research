@@ -1,0 +1,4 @@
+ORDER4 EXACT AFFINITY PASS {'p': 65537, 'K': 14, 'columns': 19, 'active_columns': 11, 'rank': 9}
+ORDER4 EXACT AFFINITY PASS {'p': 65537, 'K': 30, 'columns': 35, 'active_columns': 27, 'rank': 25}
+ORDER4 EXACT AFFINITY PASS {'p': 786433, 'K': 14, 'columns': 19, 'active_columns': 11, 'rank': 9}
+ORDER4 EXACT AFFINITY PASS {'p': 786433, 'K': 30, 'columns': 35, 'active_columns': 27, 'rank': 25}

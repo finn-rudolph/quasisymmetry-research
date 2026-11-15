@@ -76,6 +76,11 @@ class Series:
     def __init__(self, ring, c, v=None, d=None):
         self.r, self.c = ring, c
         self.v = ring.K if v is None else v
+        # A constant-in-angle tangent added to an angular value must be
+        # broadcast just as its value is. Otherwise a later Fourier map sees
+        # a one-row tangent beside a sixteen-row value and raises a mismatch.
+        if d is not None and d.shape[:-1] != c.shape:
+            d = np.broadcast_to(d,c.shape+(d.shape[-1],))
         self.d = d
         self.zero = d is None and ring.is_zero(c)
 
