@@ -1,0 +1,2 @@
+{"case": "rotation", "L": 14, "depth": 3, "prime": 32003, "high_columns": 1144, "high_rank": 1110, "high_kernel": 34, "augmented_rank": 1115, "constraint_rank": 5, "persistent_high_dimension": 29, "seconds": 9.206}
+{"case": "rotation", "L": 14, "depth": 3, "prime": 32009, "high_columns": 1144, "high_rank": 1110, "high_kernel": 34, "augmented_rank": 1115, "constraint_rank": 5, "persistent_high_dimension": 29, "seconds": 9.125}

@@ -407,3 +407,58 @@ elimination; repeated application on its open domain gives the same
 conclusion. The theorem imposes rotation invariance on the mode. It does
 not on its own classify arbitrary non-invariant or generalized
 `Lie_K` modes, and it makes no nonlinear branch assertion.
+
+## 9. The exceptional family's first-level map is a local diffeomorphism
+
+The family in Section 7 has six parameters and submerses onto all six
+one-system level-one data. This is stronger than its finite-jet embedding.
+
+Level-one data can equivalently be recorded as the pair `(B0,u0)`:
+
+    g0=grad p0=B0 cross u0,   c0=B0.u0,
+    u0=(c0 B0+g0 cross B0)/|B0|^2.
+
+The requirement `B0.g0=0` removes one of the seven entries `(B0,g0,c0)`.
+We give a local inverse from the six unrestricted entries `(B0,u0)` to
+the hyperboloidal family's parameters near the rational base. Put
+
+    F=B0.B0,   U=u0.u0,   C=B0.u0,
+    A=C^2/U,   H=(F-2A)/3.
+
+At the chosen base `F=7/2,U=144,C=6`, so `A=1/4,H=1` are positive.
+The geometric and amplitude variables are recovered by
+
+    t=6H/C,
+    I=t sqrt(H),   R=I/sqrt(A),
+    z=-sqrt(t^2+2R^2)/2.                           (9.1)
+
+To verify these formulas, the family satisfies
+`C=6I^2/t^3`, `U=36I^2R^2/t^6` and
+`F=2I^2/R^2+3I^2/t^2`. These identities yield (9.1) directly.
+
+For the orientations define
+
+    e_phi=u0/sqrt(U),
+    Bp=B0-(C/sqrt(U))e_phi,
+    b_R=2Iz/(Rt),   b_z=I/t,
+    n=[b_z Bp-b_R(e_phi cross Bp)]/(b_R^2+b_z^2),
+    e_R=e_phi cross n.                            (9.2)
+
+The identities in (9.1) imply `|Bp|^2=b_R^2+b_z^2`, so `n` is a unit
+vector perpendicular to `e_phi`. The two-dimensional inversion in
+(9.2) gives `Bp=b_R e_R+b_z n` and `n cross e_R=e_phi`.
+If the physical base point is `x0`, the center is
+
+    center=x0-R e_R-z n.                          (9.3)
+
+Equations (9.1)-(9.3) are analytic near the base with all square-root
+branches fixed continuously, and reconstruct a unique family member
+with the prescribed `(B0,u0)`. They are therefore an explicit analytic
+local inverse. The first-level parameter map is a local diffeomorphism.
+
+As a consequence, any smoothly varying full linearized mode along this
+family can be normalized to have zero entire level-one component by
+subtracting a uniquely chosen family tangent. Its normalized-witness
+strain remains nonzero, since family tangents have Killing normalized
+witness variations. This is the normalization needed in the finite-tail
+construction `rotational_tail_family.md`.

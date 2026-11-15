@@ -229,3 +229,36 @@ This theorem alone does NOT exclude a branch with purely symmetric
 first derivative and a later nonsymmetric term. The corank-one division
 argument needs an embedded persistent singular family of matching
 dimension. Such families and higher-stage tests are still being checked.
+
+## 7. Full mode classifications at the two pressure seeds
+
+**Theorem 7.** At both rational seeds in Theorem 5, every analytic or
+formal member of V(B) is a Euclidean Killing field plus a constant
+multiple of the displayed exceptional mode. The space has dimension
+seven; its elements are determined by their first jet, and every formal
+element converges. No invariance assumption on the mode is required.
+
+**Proof.** Complete proof in `full_spectrum.md`. The stage9 rank equality
+persists at nearby spatial centers: its nonzero minor is open, while
+the translated analytic mode and N9 give the matching upper bound.
+Thus each stage9 kernel is exactly T N9 plus that one mode. Projecting
+to the low normalized-witness jet gives, for an arbitrary v in V(B),
+
+    S_v=alpha(x) S_*,  partial_j S_v=alpha(x) partial_j S_*.
+
+The same alpha appears because both are projections of a single jet
+decomposition. A nonzero component of S_* recovers alpha analytically;
+differentiating the first equality and using the second proves it is
+constant. The remainder is Killing. Analytic minor identities can also
+be evaluated on formally translated jets, proving the formal statement.
+Normalization under pressure recentering multiplies both strain and its
+derivative by one nonzero spatially constant factor and adds a Killing
+variation, so the comparison is legitimate. QED.
+
+For rotation the complete complex Lie_K spectrum is 0 with multiplicity
+3 and +/-i with multiplicity2 each, all semisimple. For translation it
+has only eigenvalue0, two Jordan blocks of size2 and three of size1.
+These describe witness variations; their lifts need not be periodic in
+the Killing coordinate. This resolves finite determination and the full
+spectrum at these examples, without asserting a uniform finite-type
+theorem or classification at every symmetric pressure equilibrium.

@@ -235,3 +235,9 @@ persistent family, five dimensions larger than the one proved here.
 This gap must not be filled by a parameter count. At stage 11 the
 proved family has dimension 44; the corresponding sufficient ranks
 would be `1173/1197/1198`, if attained and certified over Q.
+
+The later file `translation_finite_profile.md` adds one independent
+finite pressure-profile parameter and strengthens the persistent-family
+dimension to `2L+23` for L>=7. It still does not attain the subsequently
+observed stable divided-rank dimension, so no division conclusion is
+being imported back into this file.

@@ -1,0 +1,2 @@
+{"case": "rotation", "L": 14, "prime": 32003, "rank": 2302, "nullity": 84, "normalized_base_strain_rank": 1, "tangent_dimension": 83, "pure_augmented_rank": 2303, "mixed_augmented_rank": 2347, "mixed_pure_augmented_rank": 2348, "mode_column": 58, "seconds": 23.444}
+{"case": "rotation", "L": 14, "prime": 32009, "rank": 2302, "nullity": 84, "normalized_base_strain_rank": 1, "tangent_dimension": 83, "pure_augmented_rank": 2303, "mixed_augmented_rank": 2347, "mixed_pure_augmented_rank": 2348, "mode_column": 58, "seconds": 21.419}

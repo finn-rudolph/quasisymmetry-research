@@ -111,3 +111,36 @@ No nonlinear branch or nonlinear rigidity at exceptions claimed yet.
   extra highest-pressure-profile parameters under audit, not yet proved.
 - theorem.md records proved structural/existence/rank/quadratic results;
   no full nonlinear exception rigidity claimed yet.
+
+## Round 4: higher-contact investigation
+
+- Both final Q audits finished: runs/q_mixed_rotation_L10.json and
+  translation counterpart verify every rational Jacobian/strain/Hessian
+  column against independent two-prime AD. No Q job remains active.
+- full_spectrum.md proves unrestricted V(B)=Killing6+the displayedmode
+  at BOTH seeds, using moving-center rank9 and strain+strain-derivative
+  comparison. Every formal mode converges and is first-jet determined;
+  full Lie_K spectra given. This avoids assuming generalMHS finite type.
+- Rotation D_L=L+20 proved in rotational_tail_family.md, using explicit
+  first-level inverse and seven persistent tails. Independent proof_audit.md
+  validates this and the modular-to-Q lower-bound method.
+- High-stage modular divided ranks: rotation L14 J2302,mixed2347,pure2348
+  (r46,requiredD38 vsprovedD34); L16 3353/3406/3407 (r54,requiredD40
+  vsprovedD36). Both primes agree; jobs finished. Four-dimensional gap
+  persists, so more raw stage growth is not a resolution.
+- Broader affine high-tail test high_tail_test.py at rotationL14:
+  depth3 highfiber34,constraint5,persistent29 (+base6=D35);
+  depth4 highfiber38,constraint8,persistent30 (+base6=D36).
+  These are exact MODULAR tests, not Q upper bounds or a family theorem.
+  Depth6 final bounded test active, output runs/high_tail_rotation_L14_d6.txt.
+- high_tail_family.md records the exact affine construction conditional
+  on constant high-transfer rank. Critical caveat: Euclidean covariance
+  at a fixedTaylorcenter does NOT remove varying z/R; constant rank along
+  that one-parameter geometric ratio still needs proof. No hidden closure.
+- Translation_finite_profile.md supplies a proposed extra highpressure
+  parameter giving2L+23 (one short); independent audit in progress.
+
+Current stopping assessment: exceptions and full linear spectra answered;
+nonlinear second-order obstruction exact. Higher-contact rigidity requires
+new exact rank identities/family geometry; bounded high-tail tests are the
+last concrete attempt, after which report remaining gap plainly.
