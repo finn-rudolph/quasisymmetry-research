@@ -1118,3 +1118,29 @@ row+column FD control next; normal-E audit prepared in face_normal.py.
 Future search runs log each trial and check stop files between trials;
 the ended75328 used the previous outer-only check, so its actual reason
 is no_accepted_step despite the pending stop file.
+
+05:06 ET: row+column FD job20590 CLOSED. f7.92619396e-10
+(7.0ppm above retained endpoint),c5.54e-12,M10gap9.179,fibergap6.463.
+Weak HVP2.395/7.078, weak perturbationc1.75e-10/1.90e-10 exceeds
+acceptance; strongHVP.330%/1.537%, smallerstrongc1.46e-10. Not a
+precision cure or PD certificate, no accepted continuation uses this variant.
+Next serial job face_normal.py at original column-scaled face endpoint:
+full8D gradient, tangent/normalE decomposition, and retracted +/-deltaE
+value controls. If the remaining reliable descent is toward decreasingE,
+follow it only to the already chosen rank guard before finalizing; no
+universal boundary-only claim is permitted.
+
+05:09 ET: normal-E audit finished its4 probes. Full8D sourcef7.92613575e-10,
+c2.72e-12,relativegradient.953, tangent fraction.1537; full Hessian has
+min-1.308e-20 (very weak), not positive. AD dV/dE4.3727e-19.
+Large +/-1e-5 probes have c2.48e-10/1.006e-10 (both fail acceptance)
+and central derivative6.3713e-19. Smaller +/-2.5e-6 probes are feasible
+(1.61e-12/1.33e-12), but central derivative-3.7188e-19 has opposite
+sign; both objective values exceed the source. Thus reliable remaining
+descent toward decreasing E is NOT established. Do not launch a further
+search merely from this uncontrolled weak derivative or claim boundary-only
+descent at the optimized face endpoint. This closes the last concrete
+precision remedy/normal control: the full problem remains unresolved at an
+interior numerical plateau. Final MP fixed-E value audit, artifact refresh,
+report consolidation and sync remain; no new mathematical search variant
+within these float reduced-Hessian methods is presently promising.

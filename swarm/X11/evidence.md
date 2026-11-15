@@ -303,3 +303,22 @@ energy-curvature estimate is2.61 times AD. Weak directional gradients agree
 perturbation has constraint error1.357e-10, above search acceptance.
 Thus positive definiteness is not certified; measured descent is resumed
 with a smaller initial trust radius. File runs/face_x5_fd.txt.
+
+The restart accepts3 further steps to7.9261383604e-10, c2.65e-12,
+E=.004,K4=.0288161, then fails all10 trials. First6 trials repeat the
+unconstrained Newton step and increase f by2.25e-15; the last2 smaller
+trials also fail feasibility. Final relativegradient.14253 and Newtonnorm
+4.6865e-5 are numerical diagnostics, not stationarity certificates.
+The row+column control does not cure this: value changes7.0ppm,
+weak HVP errors2.395/7.078 with both perturbed points infeasible; strong
+errors.330%/1.537% with the smaller perturbation also infeasible.
+
+The full eight-dimensional normal-E audit is likewise unresolved. It gives
+AD dV/dE4.3727e-19 and full Hessian minimum-1.308e-20. The larger +/-1e-5
+probes violate feasibility; the smaller +/-2.5e-6 probes pass feasibility,
+but their central derivative-3.7188e-19 has the opposite sign to AD and
+both objective values exceed the source. Thus these probes do not establish
+reliable descending motion toward E=0, a full positive minimum, or a zero.
+Files runs/face_x5_2.jsonl, face_x5_row_fd.txt and face_x5_normal.json.
+The optimized X5 route ends at an interior numerical precision limit, even
+though its earlier free-E segment encountered the chosen rank guard.
