@@ -2,7 +2,8 @@
 
 STATUS (14 Nov ~23:15): item 1 (Theorem C) CONFIRMED (hand re-derivation + independent Cartesian rank code).
 Item 2 (X10) hand-checked: Thm 1, Cor 2, Thm 3, Thm 4, Lemma 5, Thm 6, Cor 7, Cor 8 all re-derived, no gap found.
-Next: item 3 (X7 Lemmas 1-2, X4 Lemma R).
+Items 3-4 (X7 L1-2, X4 Lemma R, M14 Lemma F + counterexample reduction) re-derived by hand: no gap.
+Next: item 5 (X6), item 6 (X3 certificate).
 
 ## Plan (mission order)
 1. Theorem C (X2 theorem.md + M12 theorem.md Sec 1-5): curvature-lift lemma, symbolic_high.py, count, over-Q, Sec. 2 of M12, m12lib rows.
@@ -49,5 +50,26 @@ Next: item 3 (X7 Lemmas 1-2, X4 Lemma R).
   principle), Lemma 5 (pullback f_s f_tt - f_t f_st = 0; analytic continuation in t; T'=0 via f_s(s,t+T) =
   f_s(s,t) - f_t T'; A' = -T P' by Cartan), Thm 6 (collar of rational tori; rotation number constant), Cor 7
   (i_u d beta = (J x u)^flat = lambda dpsi), Cor 8 (u = fK, B(f)=K(f)=0, 2 S_{fK}B = (B.K) grad f). All correct.
+
+## Item 3 (X7 Lemmas 1-2, X4 Lemma R): re-derived by hand
+- X7 L1: L_K dp = d(Kp) = 0 so K(p) = a; a=0: dp, db independent (B(p)=0, B(b)=G!=0) so K = h u, B(h)=0 from the
+  bracket, u(h)=0 from div; strong: L_K B^flat = h L_u B^flat + C h' dp = C h' dp -> h'=0. a!=0: K(J.B) = 0 gives
+  C'+D'b = 0, B(.) gives D'G = 0. Correct.
+- X7 L2: u(G) = [u,B](b) + B(u(b)) = 0; two independent annihilators -> db^dG = 0; at rank two u = fK,
+  [fK,B] = -B(f)K, 2 S_{fK} B = B(f) K + (B.K) grad f, B.K = C/f != 0. Correct (local, where K != 0).
+- X4 Sec 1 (1): i_B d(beta alpha) with alpha = dt + c ds + q dpsi re-derived; ds-part -> G = k b; dpsi-part
+  p' = Phi^2 R - Phi Phi' H. Correct.
+- X4 Lemma R: re-derived Acal w^2 - Bcal w + Ccal = 0, w_v = w(Bcal/Acal - 2w), (K-Delta) w = N (via
+  (Bcal - 2 Acal w)^2 = Delta), the N=0 argument (D | Acal, w = f/Acal, ae = 0, d = 0, a C0 = 0), T = -a, Bcal = a,
+  Ccal = 0, the g'=0 exclusion via twist, Phi' = 0 from H' != 0. Correct, complete (not only "in outline").
+  Re-derived M14's ingredients it uses: X_st = X_ts conditions, j = -b/h, a = Fg + G, alpha_i, separation of the
+  F' identity into Riccati + ODEs (1)-(3), twist tau = -n3^2 (G/g)'/j via n^flat ^ dn^flat. Correct.
+## Item 4 (M14 Lemma F): re-derived by hand
+- Steps 1-5 correct (closure of a dense line; invariance of domain; volume of the enclosed solid torus needs xi
+  defined on all of Omega incl. the axis, as assumed; [u,n] = 0 needs u(|B|) = 0; L_{au} alpha = a L_u alpha +
+  alpha(u) da with L_u alpha = 0 for strong QS). Killing K preserving n is a frame symmetry. CONFIRMED.
+- Remark (not an error): for WEAK QS, steps 1-4 still hold and step 5 gives (C a)' = a D, i.e. xi = a(psi) u with a
+  determined by an ODE: a magnetic Killing K then gives u = K/a(psi) (flux multiple of Killing), still Euclidean
+  symmetric B. The report states Lemma F for strong QS only, which is correct as written.
 
 ## Log
