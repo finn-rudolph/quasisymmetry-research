@@ -1,8 +1,8 @@
 # X5 notes
 
-STATUS: active; X4 seed independently reproduced at stage 11, regular Z10 base and stage-11
-differential rank 3. Stage-12 70-digit check running. This supplies a chart zero, NOT a
-magnetically non-symmetric/toroidal solution. Scale audit remains queued.
+STATUS: active, finishing: exact regular all-orders chart zero proved from X4's field;
+stage12 checked at70 digits. Stage11/12 tangent comparison and independent scale audit pending.
+This is NOT a magnetically non-symmetric/toroidal solution.
 
 Scope: class-(b) QS-MHS in M2's s-gauge chart, stage 10 imposed and stage-11 residual minimised; e_s(0)=1,
 C0 and |u0| free unless stated. Only this directory is writable; Python runs via `swarm/sw run X5`.
@@ -83,3 +83,13 @@ Running: `SW_TIMEOUT=1800 swarm/sw run X5 swarm/X5/chart_seed.py --N 12 --dps 70
 to `runs/seed_mp12.txt`. Next: stage12 tangent count, positive-v variant, exact proof note,
 and final scale/Hessian validation at this new zero. The earlier raw-valley search is superseded
 for the binary question "is the chart consistent at stage 11?"; genuinely non-symmetric B remains open.
+
+R6 (19:41): stage12 at70 digits finished in14.6s, full norm1.885e-70, max5.434e-71.
+`exact_seed.md` is a complete written construction/proof using X4's field, including the
+analytic implicit-function gauge fixing. Therefore the whole chart class does NOT end at
+stage11 (or any finite stage). Translation symmetry of B and noncompact pressure surfaces
+remain explicit exclusions from FOUND. Exact seed family has 3 independent parameters
+after our normalisations (v0, alpha*r0, k); float parameter tangents have rank3 and lie in
+the stage11 tangent kernel to numerical accuracy.
+Running `seed_tangent.py` (stages11/12); then `check_scaling.py` and positive-v high-precision
+control. Finish with result.md after these finite audits; X4 owns genuine symmetry breaking.

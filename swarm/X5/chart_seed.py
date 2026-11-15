@@ -59,32 +59,33 @@ class Algebra:
         return [self.mul(x[1],y[2])-self.mul(x[2],y[1]),self.mul(x[2],y[0])-self.mul(x[0],y[2]),self.mul(x[0],y[1])-self.mul(x[1],y[0])]
 
 
-def build(S,dps=0,sign=-1):
+def build(S,dps=0,sign=-1,parameters=None):
     if dps:mp.mp.dps=dps
     T=Algebra(S.A,dps); num=T.num
-    aa=num(4)/5;v0=num(sign)*3/4
-    es0=2*aa**5*(1+v0*v0+v0)*(1+v0*v0)
-    h=mp.root(es0,4) if dps else es0**.25
-    alpha=1/h;r0=h
-    p,b,s=T.var(0),T.c(1)+T.var(1),T.var(2)
-    v=T.sqrt(b/(aa*aa)-T.c(1))*sign
-    u0=np.array([-aa*alpha,aa*alpha*(v0+1),-aa/r0],dtype=object if dps else float)
+    v0,a0,kappa=[num(str(x)) for x in parameters] if parameters is not None else [num(sign)*3/4,num(1),num(1)]
     sqrt=mp.sqrt if dps else np.sqrt
+    aa=1/sqrt(1+v0*v0)
+    es0=2*aa**5*a0*(1+v0*v0+a0*kappa*v0)*(1+v0*v0)
+    h=mp.root(es0,4) if dps else es0**.25
+    alpha=a0/h;r0=h
+    p,b,s=T.var(0),T.c(1)+T.var(1),T.var(2)
+    v=T.sqrt(b/(aa*aa)-T.c(1))*(1 if v0>0 else -1)
+    u0=np.array([-aa*alpha,aa*alpha*(v0/(alpha*r0)+kappa),-aa/r0],dtype=object if dps else float)
     norm=lambda x:sqrt(sum(z*z for z in x))
     e3=u0/norm(u0)
     vb=1/(2*aa*aa*v0)
-    xb=np.array([num(0),r0*vb, v0*vb/alpha],dtype=object if dps else float)
+    xb=np.array([num(0),vb/alpha, v0*vb/alpha],dtype=object if dps else float)
     cross=lambda x,y:np.array([x[1]*y[2]-x[2]*y[1],x[2]*y[0]-x[0]*y[2],x[0]*y[1]-x[1]*y[0]])
     e1=cross(xb,e3);e1=e1/norm(e1);e2=cross(e3,e1)
     rot=np.array([e1,e2,e3])
     def mapping(r,derivative=False):
         ir=T.inv(r);lr=T.log(r/r0)
-        phi=T.mul(v,ir)/alpha-T.c(v0)-lr
+        phi=T.mul(v,ir)/alpha-T.c(v0/(alpha*r0))-kappa*lr
         si,co=T.sincos(phi)
         z=(p/(aa*aa)+lr+(T.mul(v,v)-T.c(v0*v0))/2)/alpha
         X=[T.mul(r,co)-T.c(r0),T.mul(r,si),z]
         if not derivative:return X
-        phr=-T.mul(v,T.mul(ir,ir))/alpha-ir
+        phr=-T.mul(v,T.mul(ir,ir))/alpha-kappa*ir
         Xr=[co-T.mul(T.mul(r,si),phr),si+T.mul(T.mul(r,co),phr),ir/alpha]
         return X,Xr
     rb=T.c(r0)
@@ -96,7 +97,7 @@ def build(S,dps=0,sign=-1):
     X=mapping(rb-aa*alpha*s)
     X=[sum(rot[i,k]*X[k] for k in range(3)) for i in range(3)]
     beta=2*aa**3*alpha*v
-    C=T.c(aa*aa*alpha); D=T.c(0)
+    C=T.c(aa*aa*alpha*kappa); D=T.c(0)
     y=np.concatenate([X[k][S.xfree[k]] for k in range(3)]+[beta[S.bfree],C[S.cfree],D[S.pfree]])
     gauge=max(abs(X[2][i]) for i,m in enumerate(S.A.monos) if m[2]==0)
     return y,T,dict(A=aa,alpha=alpha,r0=r0,v0=v0,C0=C[0],u0=norm(u0),gauge=gauge)
