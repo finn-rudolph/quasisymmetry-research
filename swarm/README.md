@@ -226,3 +226,19 @@ until `swarm/X<n>/result.md` exists; `touch swarm/.state/X<n>.stop` pauses it af
 | M19 | MHS class (b): genuine integrability conditions in closed form (MHS analogue of M18's Delta(u.grad F) lemma), then stage 11 on the rank-two stratum (Claude) | prove | 14 Nov late evening (cores 12-13), ended |
 | X13 | Vacuum stage 10 on the rank-two stratum by exact elimination (M18's 28 cubic conditions on a gauge normal form; Singular / msolve over F_p and Q) | decide | 15 Nov early (cores 0-7), ended |
 | X14 | Closed lines (W): the planar S5 decision near Taylor degree 30 (continues X1) | decide | 15 Nov early (cores 8-11), ended |
+
+## Round 3, continued: Fable and GPT-6-Astra lanes on vacuum class (b) on U (from 2026-11-15)
+
+All earlier lanes have ended. On the user's request four lanes attack one question from four sides: does a
+non-symmetric vacuum class-(b) germ exist at a point of the rank-two stratum U (first open step: stage 10)? Shared
+background for them: `swarm/ORCH/vacuum_U_background.md`. Two Claude lanes run on Fable at maximum effort; two Codex
+lanes run on `gpt-6-astra` at reasoning effort `ultra` (`CODEX_MODEL=gpt-6-astra CODEX_EFFORT=ultra
+swarm/ORCH/codex_lane.sh ...`); ultra may delegate subtasks inside the lane, and those sub-agents follow the lane's
+rules. Same protocol and standards as above.
+
+| ID | Topic | Aim | Start |
+|---|---|---|---|
+| M20 | The intrinsic frame (F, G, chi): u = d/dchi, flat metrics with three fixed entries; formal integrability (Cartan-Kaehler / prolongation): rigidity, existence, or a precise reduction (Claude, Fable) | prove | 15 Nov (cores 16-19) |
+| M21 | An identity among the 28 stage-10 conditions [Delta(u.grad F)]_6 on Z_9 cap U (second-generation transfer, strain form, weights, real positivity) (Claude, Fable) | prove | 15 Nov (cores 12-15) |
+| X15 | Near the symmetric locus: linearised non-symmetric modes and Lyapunov-Schmidt at Sym cap U; local rigidity or a branch (Codex, gpt-6-astra ultra) | prove / construct | 15 Nov (cores 0-5) |
+| X16 | Solutions invariant under non-isometric groups (isometry + chi-scaling, homotheties): reduced systems in 2 variables or ODEs; exact non-symmetric germs on U or obstructions (Codex, gpt-6-astra ultra) | construct / prove | 15 Nov (cores 6-11) |

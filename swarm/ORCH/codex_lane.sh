@@ -2,6 +2,7 @@
 # Run one Codex lane of the swarm non-interactively (orchestrator only).
 #
 #   swarm/ORCH/codex_lane.sh <ID> <cores> [max_turns]      e.g.  swarm/ORCH/codex_lane.sh X1 16-19 12
+#   Model and effort: CODEX_MODEL=gpt-6-astra CODEX_EFFORT=ultra swarm/ORCH/codex_lane.sh ...  (defaults: config, xhigh)
 #
 # The lane's brief must already be in swarm/<ID>/MISSION.md. The first turn starts a Codex session; when a turn
 # ends, the session is resumed with "continue" until one of these holds:
@@ -23,8 +24,10 @@ case " X1 X2 X3 X4 X5 X6 X7 X8 X9 X10 X11 X12 X13 X14 X15 X16 " in *" $id "*) ;;
 S=swarm/.state; mkdir -p "$S"
 echo "$cores" > "$S/$id.cores"
 EFFORT=${CODEX_EFFORT:-xhigh}
+MODEL=${CODEX_MODEL:-}        # e.g. CODEX_MODEL=gpt-6-astra CODEX_EFFORT=ultra; empty = the config default model
 CFG=(-c sandbox_mode=\"workspace-write\" -c "sandbox_workspace_write.writable_roots=[\"$ROOT/.git\"]"
      -c model_reasoning_effort=\"$EFFORT\")
+[ -n "$MODEL" ] && CFG+=(-c model=\"$MODEL\")
 log() { printf '%s %s\n' "$(date '+%m-%d %H:%M:%S')" "$*" >> "$S/codex_$id.log"; }
 
 FIRST="You are agent $id of a research swarm working in this repository (git branch swarm). You are a Codex agent \
@@ -58,7 +61,7 @@ while [ "$turn" -lt "$max" ]; do
   [ -f "$S/$id.stop" ] && { log "stop file present: paused"; break; }
   turn=$((turn + 1)); t0=$(date +%s)
   if [ -z "$thread" ]; then
-    log "turn $turn: new session (effort $EFFORT, cores $cores)"
+    log "turn $turn: new session (model ${MODEL:-default}, effort $EFFORT, cores $cores)"
     codex exec -C "$ROOT" "${CFG[@]}" --json -o "$S/$id.last.md" "$FIRST" </dev/null >> "$S/codex_$id.jsonl" 2>> "$S/codex_$id.err"
     rc=$?
     thread=$(grep -m1 '"thread.started"' "$S/codex_$id.jsonl" | sed 's/.*"thread_id":"\([^"]*\)".*/\1/')
