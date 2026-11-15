@@ -94,6 +94,7 @@ def main():
     p.add_argument('--reflect-negative-es',action='store_true')
     p.add_argument('--k-min',type=float,default=.001)
     p.add_argument('--k-absolute-min',type=float,default=0.)
+    p.add_argument('--C-min',type=float,default=.02)
     p.add_argument('--E-min',type=float,default=.003)
     p.add_argument('--condition-min',type=float,default=1e-11)
     p.add_argument('--strain-min',type=float,default=.005)
@@ -137,6 +138,8 @@ def main():
                    strain=rec['strain_mod_flux']/args.strain_min)
         if args.k_absolute_min>0:
             out['killing_absolute']=rec['killing_singular_values'][-1]/args.k_absolute_min
+        if args.C_min>0:out['C']=abs(rec['C_over_u'])/args.C_min
+        else:out.pop('C',None)
         return out
     search.guards=run_guards
     if args.check:

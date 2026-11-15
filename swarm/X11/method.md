@@ -101,3 +101,24 @@ the projected value is the relevant comparison.
 All numerical findings have evidence level CLAIM. Fixed ranks, finite
 precision, finite degree, and chosen chart/guard restrictions prevent global
 conclusions about analytic germs, convergence, or toroidal equilibria.
+
+## Additional guard and Cartesian audit sensitivity
+
+After the first D run reached K4=.001 while its absolute smallest magnetic
+singular value was still .197, a followup uses K4>=.0003 together with absolute
+physical sigma_min>=.05. The original constraint and other guards remain.
+This is a documented guard sensitivity chosen after seeing the endpoint.
+Both singular values are similarity invariant: the magnetic operator uses
+ell=1/|u0| on translation columns and ell^d on degree-d Cartesian derivatives;
+these factors cancel x'=kx exactly. Field amplitude is fixed by b0=1.
+
+M19's independent Cartesian Phi audit uses a different fiber/norm, so its
+values are not identified with the chart objective or used as a Newton model.
+At fixed k, each Phi term scales k^-4 under physical similarity, and its
+degree-seven coefficient scales k^-11. Therefore multiplying the scaled
+Phi norm by k^11 returns its unit-u value for our inputs. This follows directly
+from two derivatives in u.grad (u itself scales k^-1) and two more in Lap;
+the remaining terms have the same four inverse-length factors.
+cartesian_audit.py checks expected generic matrix/coupling ranks676/17 using
+gaps, column/row scaling, and direct full residual recomputation. These are
+numerical diagnostics, not a new existence or nonextension certificate.

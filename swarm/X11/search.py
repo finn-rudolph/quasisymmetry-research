@@ -38,8 +38,11 @@ def low_metrics(S,y):
     gradG=np.asarray([float(A.d(beta,i)[0]) for i in range(3)])@inv
     cross=np.linalg.norm(np.cross(gradF,gradG))/u**3
     gf=np.linalg.norm(gradF)/u;gg=np.linalg.norm(gradG)/u**2
+    B0=np.asarray(d['B'])[:,0]
+    curvature=np.linalg.norm(np.cross(B0,gradF+2*inv[0]))/(u*float(B0@B0))
     return dict(invariant_cross=float(cross),rank_angle=float(cross/(gf*gg)),
-                G_normal=float(abs(beta[0])/u),gradF_normal=float(gf),gradG_normal=float(gg))
+                G_normal=float(abs(beta[0])/u),gradF_normal=float(gf),gradG_normal=float(gg),
+                pressure_curvature=float(curvature))
 
 def all_metrics(Bk,y,D):
     rec=diagnostics(Bk,y,D);rec.update(low_metrics(Bk.S,y))

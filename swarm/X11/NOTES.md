@@ -423,3 +423,18 @@ but automatic relative1e-10 cutoff retained rank675 instead of expected676
 accepted as a trustworthy fiber audit. Fix/audit ranks via an X11 wrapper;
 never edit M19 files. File runs/cart_D_phi.txt. Cartesian norm differs from
 the chart norm; Phi_7 coefficients scale k^-11, so normalize accordingly.
+
+D sensitivity step9: f3.43030e-8 (vs1.09594e-7 at original ratio guard),
+E .22715,G .46029,K4 .0008991,C/u .032016,es .15846,growth5.24/6.07,
+c2.22e-13. K4 and es now INCREASE slightly while residual falls; all relaxed
+physical guards are inactive. Thus the original D ratio-guard contact is
+not evidence of unavoidable approach to symmetry. Keep this qualification.
+Prepared --C-min override (defaultunchanged .02): if C guard later blocks,
+it is extra, not required by U. Added pressure-curvature diagnostic
+|B0 x grad(F+2p)|/(F0|u0|), motivated by M19 transfer lemma, to future runs.
+No C-guard relaxation has yet been used. Current unit_D_new2 session44533.
+
+Prepared cartesian_audit.py: runs M19 cfiber read-only, then checks the generic
+676/17 ranks with singular gaps, forced rank and column/row equilibration,
+and direct equation/Phi recomputation. This will resolve the observed rank
+cutoff issue without changing M19 files or claiming norm equivalence.
