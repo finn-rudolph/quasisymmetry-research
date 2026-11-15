@@ -1,0 +1,11 @@
+L=4: Ccal*Sigma=0 True, Syz*Sigma=0 True, rank Ccal 1 (C(L-2,2)=1), rank Syz 3, rank [Ccal;Syz] 4 = dim coker 4: OK
+L=5: Ccal*Sigma=0 True, Syz*Sigma=0 True, rank Ccal 3 (C(L-2,2)=3), rank Syz 6, rank [Ccal;Syz] 9 = dim coker 9: OK
+L=6: Ccal*Sigma=0 True, Syz*Sigma=0 True, rank Ccal 6 (C(L-2,2)=6), rank Syz 10, rank [Ccal;Syz] 16 = dim coker 16: OK
+L=7: Ccal*Sigma=0 True, Syz*Sigma=0 True, rank Ccal 10 (C(L-2,2)=10), rank Syz 15, rank [Ccal;Syz] 25 = dim coker 25: OK
+L=8: Ccal*Sigma=0 True, Syz*Sigma=0 True, rank Ccal 15 (C(L-2,2)=15), rank Syz 21, rank [Ccal;Syz] 36 = dim coker 36: OK
+L=9: Ccal*Sigma=0 True, Syz*Sigma=0 True, rank Ccal 21 (C(L-2,2)=21), rank Syz 28, rank [Ccal;Syz] 49 = dim coker 49: OK
+L=10: Ccal*Sigma=0 True, Syz*Sigma=0 True, rank Ccal 28 (C(L-2,2)=28), rank Syz 36, rank [Ccal;Syz] 64 = dim coker 64: OK
+identity u.gradF = B.grad(u.B-1) + B.[u,B] through degree 8 at a random jet: OK
+B0 = e_z: [Ccal; Syz] has full row rank C(L-2,2)+C(L-1,2) for L=4..10: True
+ALL OK
+[sw] 17 min since your last sync: update swarm/M18/NOTES.md, then run  swarm/sw sync M18 <TAG> "..."
