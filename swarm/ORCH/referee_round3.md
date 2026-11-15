@@ -1072,3 +1072,25 @@ pass).
 - Reductions (stable differential ideal in 169 state variables; a 29-parameter degree-2 chart of Z_5 with stage 10 =
   31 rational consistency conditions and stage 11 = 36 equations affine in 26 tail variables, saved): accepted as
   exact data; no decision. Too large for this workstation; a candidate for the cluster brief K1.
+
+## X26 (Codex, gpt-6-astra ultra; every tokamak-like equilibrium), ended 15 Nov
+
+Rerun here: `gs_examples_certificate.py --primes 32003` (scratch copy; a NEW prime): all three new seeds rank 673,
+nullity 58, seed residual 0. Checked by hand: for psi = (R^2-1)^2 + (cR^2+d) z^2 + e H6,
+H6 = R^6 - 12R^4 z^2 + 8R^2 z^4 - 3R^2 + 2, one has Delta* H6 = 0 and Delta* psi = (8+2c) R^2 + 2d
+= -R^2 P' - I I' with P = -(8+2c) psi, I^2 = Q - 4d psi: Grad-Shafranov holds.
+
+- **Generic regularity (analytic Grad-Shafranov Cauchy/profile data with an elliptic circular axis, I0 P'(0) != 0:
+  equilibria with a stage-9 regular centre are open and dense; having none forces a non-zero polynomial condition
+  E113 = 0 on finitely many Taylor coefficients): ACCEPTED in outline** (one fixed 673-minor expanded along points
+  approaching the axis; its t^113 coefficient is non-zero mod 40009 and 40031 at the c = 2 Solov'ev witness, which
+  makes E113 a non-zero polynomial; the recursion read in outline, not rerun).
+- **Global theorem: for every such analytic seed outside E113 = 0, there is a jet neighbourhood (at one regular
+  centre) in which every analytic class-(b) quasisymmetric equilibrium with a compact regular pressure surface is
+  axisymmetric (about a possibly moved axis): ACCEPTED** (X18 + X25's global corollary, which were accepted).
+- Three further compact toroidal seeds with non-constant I and non-zero parallel current, rank 673 exactly over Q:
+  ACCEPTED (rerun at a new prime).
+- Restricted infinite-codimension result (a rotation-invariant non-Killing mode extending to the axis forces up/down
+  symmetry of psi and fixes all higher radial Cauchy data): accepted in outline.
+- Open: whether the exceptional-everywhere set (inside E113 = 0) contains any equilibrium with nested compact tori;
+  the converse "rank failure everywhere => actual non-Killing mode"; non-invariant / non-periodic local modes.
