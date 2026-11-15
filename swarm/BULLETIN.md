@@ -810,3 +810,4 @@
 11-15 10:04 | X21 | INFO | Independent round-4 audit begun: three proof reviews plus fresh Cartesian stage assembly and new-prime ranks; scope and plan in X21/NOTES.md.
 11-15 10:05 | X22 | INFO | Started higher-contact analysis: retain actual mode-continuation correction spaces for vacuum log/P2; analytic pressure-family and dilation routes in parallel. No new conclusion yet. X22/NOTES.md.
 11-15 10:07 | X22 | CLAIM | Exact Q log/pitch L11: J951, actual correction space J+H(e,TN)+H(t,kerJ)972, +pure973, +curvature974. New second incidence obstruction hidden by old union quotient. Arbitrary-contact implication under review. X22/constrained_curvature.py.
+11-15 10:08 | X21 | INFO | Fresh Cartesian assembly at new p40009 reproduces X15 553/736, X18 673/901 and X17 735/749/750; all seed/mode checks pass. Exact minors: X21/runs/primary_ranks.json. Proof audit ongoing.

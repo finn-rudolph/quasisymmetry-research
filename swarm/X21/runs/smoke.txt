@@ -1,0 +1,5 @@
+START vacuum:4:simple prime 40009
+{"system": "vacuum", "L": 4, "prime": 40009, "seed": "simple", "unknowns": 84, "rows": 60, "seed_residual_zero": true, "J": {"rank": 56, "det_mod_p": 26254}, "seconds": 0.018}
+START MHS:4:rotation prime 40009
+{"system": "MHS_cleared", "L": 4, "prime": 40009, "seed": "rotation", "unknowns": 101, "rows": 70, "seed_residual_zero": true, "J": {"rank": 66, "det_mod_p": 34141}, "seconds": 0.007}
+ALL INDEPENDENT CERTIFICATES COMPLETED

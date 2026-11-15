@@ -1,0 +1,3 @@
+START vacuum:11:resonance prime 40031
+{"system": "vacuum", "L": 11, "prime": 40031, "seed": "resonance", "unknowns": 1001, "rows": 1166, "seed_residual_zero": true, "k_mod_p": 14676, "relation": "11 k^2 = 1", "J": {"rank": 953, "det_mod_p": 5922}, "J_pure": {"rank": 954, "det_mod_p": 19421}, "mode_verified": true, "TN_dimension": 47, "J_mixed": {"rank": 973, "det_mod_p": 14575}, "J_mixed_pure": {"rank": 974, "det_mod_p": 28696}, "quadratic_evaluation_check": true, "seconds": 4.259}
+ALL INDEPENDENT CERTIFICATES COMPLETED

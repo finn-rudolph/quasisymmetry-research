@@ -1,0 +1,41 @@
+START vacuum:9:simple prime 40009
+{"system": "vacuum", "L": 9, "prime": 40009, "seed": "simple", "unknowns": 594, "rows": 645, "seed_residual_zero": true, "J": {"rank": 553, "det_mod_p": 31454}, "seconds": 0.289}
+START vacuum:10:simple prime 40009
+{"system": "vacuum", "L": 10, "prime": 40009, "seed": "simple", "unknowns": 780, "rows": 880, "seed_residual_zero": true, "J": {"rank": 736, "det_mod_p": 28296}, "seconds": 0.501}
+START vacuum:9:translation prime 40009
+{"system": "vacuum", "L": 9, "prime": 40009, "seed": "translation", "unknowns": 594, "rows": 645, "seed_residual_zero": true, "J": {"rank": 553, "det_mod_p": 21957}, "seconds": 0.251}
+START vacuum:10:translation prime 40009
+{"system": "vacuum", "L": 10, "prime": 40009, "seed": "translation", "unknowns": 780, "rows": 880, "seed_residual_zero": true, "J": {"rank": 736, "det_mod_p": 30014}, "seconds": 0.485}
+START vacuum:9:generic prime 40009
+{"system": "vacuum", "L": 9, "prime": 40009, "seed": "generic", "unknowns": 594, "rows": 645, "seed_residual_zero": true, "J": {"rank": 553, "det_mod_p": 4743}, "seconds": 0.267}
+START vacuum:10:generic prime 40009
+{"system": "vacuum", "L": 10, "prime": 40009, "seed": "generic", "unknowns": 780, "rows": 880, "seed_residual_zero": true, "J": {"rank": 736, "det_mod_p": 31606}, "seconds": 0.469}
+START MHS:9:rotation prime 40009
+{"system": "MHS_cleared", "L": 9, "prime": 40009, "seed": "rotation", "unknowns": 731, "rows": 765, "seed_residual_zero": true, "J": {"rank": 673, "det_mod_p": 11675}, "seconds": 0.409}
+START MHS:10:rotation prime 40009
+{"system": "MHS_cleared", "L": 10, "prime": 40009, "seed": "rotation", "unknowns": 964, "rows": 1045, "seed_residual_zero": true, "J": {"rank": 901, "det_mod_p": 21958}, "seconds": 0.872}
+START MHS:9:screw prime 40009
+{"system": "MHS_cleared", "L": 9, "prime": 40009, "seed": "screw", "unknowns": 731, "rows": 765, "seed_residual_zero": true, "J": {"rank": 673, "det_mod_p": 26201}, "seconds": 0.415}
+START MHS:10:screw prime 40009
+{"system": "MHS_cleared", "L": 10, "prime": 40009, "seed": "screw", "unknowns": 964, "rows": 1045, "seed_residual_zero": true, "J": {"rank": 901, "det_mod_p": 5561}, "seconds": 0.82}
+START MHS:9:scaled prime 40009
+{"system": "MHS_cleared", "L": 9, "prime": 40009, "seed": "scaled", "unknowns": 731, "rows": 765, "seed_residual_zero": true, "J": {"rank": 673, "det_mod_p": 15895}, "seconds": 0.411}
+START MHS:10:scaled prime 40009
+{"system": "MHS_cleared", "L": 10, "prime": 40009, "seed": "scaled", "unknowns": 964, "rows": 1045, "seed_residual_zero": true, "J": {"rank": 901, "det_mod_p": 32272}, "seconds": 0.784}
+START vacuum:10:gaussian prime 40009
+{"system": "vacuum", "L": 10, "prime": 40009, "seed": "gaussian", "unknowns": 780, "rows": 880, "seed_residual_zero": true, "J": {"rank": 735, "det_mod_p": 7668}, "J_pure": {"rank": 736, "det_mod_p": 13096}, "mode_verified": true, "TN_dimension": 44, "J_mixed": {"rank": 749, "det_mod_p": 6050}, "J_mixed_pure": {"rank": 750, "det_mod_p": 3494}, "quadratic_evaluation_check": true, "seconds": 2.277}
+START vacuum:11:resonance prime 40009
+Traceback (most recent call last):
+  File "/home/d92/Code/mhd/swarm/X21/independent_ranks.py", line 305, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/d92/Code/mhd/swarm/X21/independent_ranks.py", line 298, in main
+    rec=run_vacuum(L,args.prime,name,name in ('gaussian','resonance')) if kind=='vacuum' else run_mhs(L,args.prime,name)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/swarm/X21/independent_ranks.py", line 250, in run_vacuum
+    ts=time.time();S=Vacuum(L,p);x,e,extra=vacuum_seed(S,name)
+                                           ^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/swarm/X21/independent_ranks.py", line 242, in vacuum_seed
+    assert roots,'Choose a prime splitting Q(sqrt(11))'
+           ^^^^^
+AssertionError: Choose a prime splitting Q(sqrt(11))

@@ -1,0 +1,9 @@
+{
+  "prime": 100019,
+  "exact_minors_recomputed": 25,
+  "strain_block_identity": true,
+  "candidate_reductions_Q": "zero",
+  "dimension_mod_p": 1,
+  "degree_mod_p": 4,
+  "seconds": 13.129
+}
