@@ -375,3 +375,87 @@ P2(c)=(3c²-1)/2 has (Y,Y')=(23/50,12/5), hence Y/Y'=23/120.
 The two complex affine points need not be actual rank-deficient points
 of the entire pencil for the real exclusion proof; showing that the
 selected-minor ideal contains only these four candidates suffices.
+
+## 7. A stronger restriction for parameter families of actual germs
+
+**Corollary B5.** Let (chi(epsilon,x),u(epsilon,x)) be a real analytic
+one-parameter family of local vacuum witness solutions through the
+rotational seed. If its strain is not identically zero as a family,
+let k be the first parameter order with a nonzero strain coefficient.
+Modulo symmetric variations, that coefficient is necessarily a pure
+logarithmic mode or a pure elementary Legendre-P2 mode. The special
+zero-base-strain combination in Theorem B4 cannot be its leading
+non-Killing germ. The same conclusion holds for a formal parameter
+series whose spatial coefficients are analytic on one neighborhood.
+
+**Proof.** Every witness coefficient below order k is Killing. The
+parameterized symmetric-family construction of X15 therefore gives an
+exact symmetric family matching all coefficients below order k:
+use their Killing coefficients and harmonic Cauchy data as the Taylor
+coefficients of the symmetric parametrization. Subtract this family.
+The order-k difference is a solution (f,v) of the full linearization
+at the original seed. X17's complete classification gives
+
+    [v]=a[e1]+b[e2]+c[e3]
+
+modulo Killing fields, with (a,b,c)!=0. The normal component of the
+stage11 curve first appears at order k in this projective direction.
+Theorem B4 and the formal-arc part of Theorem B1 force that direction
+to be logarithmic, P2, or the zero-base-strain point.
+
+Suppose it were the latter, normalized as (a,b,c)=(2/3,40/9,1).
+For a positive constant lambda sufficiently close to1, dilate the
+physical coordinates about the spherical center:
+
+    chi_new(epsilon,y)=chi(epsilon,lambda y),
+    u_new(epsilon,y)=lambda^(-1)u(epsilon,lambda y).
+
+The witness system is invariant under this transformation, and its
+background is EXACTLY the same seed: chi0 has homogeneity zero and
+K has homogeneity one. The common spatial neighborhood allows this
+transformation at points near the base. The two Legendre witness
+modes have physical homogeneity minus two, while the logarithmic
+mode has homogeneity one up to an added Killing rotation. Therefore,
+modulo Killing variations, the transformed leading amplitudes are
+
+    (lambda^(-3)a,lambda^(-3)b,c).
+
+For lambda!=1 near1 this is neither logarithmic nor zero-base-strain;
+it is not P2 because c remains nonzero. Theorem B4 excludes the
+transformed curve, a contradiction. Thus only pure logarithmic or
+pure P2 leading modes remain. The argument applies to formal epsilon
+series as well because Theorem B1 supplies an analytic ideal identity
+in each covered projective chart; the fixed spatial dilation is
+legitimate for their analytic spatial coefficients. QED.
+
+This does NOT prove that either remaining mode integrates, nor does it
+exclude arbitrary nonsymmetric germs nearby without a parameter-family
+assumption. It does not assert this dilation argument for completely
+formal spatial series, where evaluation at a displaced numerical point
+would require a separate justification. Finite stage11 branches in the
+zero-strain direction are also not excluded by this corollary unless
+they come from the stated family of actual germs.
+
+## 8. Reproduction and failed-route record
+
+From the repository root, using the root agent's exact quotient output:
+
+    swarm/sw run X19 swarm/X19/pencil_analyze.py
+    swarm/sw run X19 swarm/X19/pencil_minors.py
+    swarm/sw run X19 swarm/X19/pencil_certificate.py
+
+The last script regenerates its short Singular input from the CURRENT
+saved minors, checks all denominator units, checks the four relevant
+rational matrix ranks, verifies the Gaussian-rational candidate points,
+and reruns both the Q reductions and modular Hilbert calculation.
+All Singular subprocesses are pinned to cores0-5 and capped at60 seconds.
+No floating-point calculation is used in this certificate.
+
+The initial direct Q Groebner computation of the25 degree18 minors was
+terminated after producing no result within the bounded exploratory
+window. Its empty `runs/pencil_ideal_p0.txt` is NOT evidence. The proof
+instead combines exact Q reductions at explicit points with a modular
+homogeneous Hilbert upper bound, avoiding the slow characteristic-zero
+elimination. The three-prime candidate reconstruction was only a
+discovery step; the final proof does not assume rational reconstruction
+is correct without the direct Q checks.

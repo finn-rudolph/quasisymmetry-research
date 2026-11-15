@@ -101,10 +101,26 @@ The same argument at L12 uses D12 dimension28, dimN12=50 and mixed rank22
 in those seven directions. Stage10 mixed rank16 is insufficient for the
 same construction. The logarithmic direction [0:0:1], the
 zero-base-strain direction [2/3:40/9:1], and the elementary Legendre
-direction [23/120:1:0] have lower stage11 ranks and are not covered by
-these assertions. The last has exact mixed rank19, checked separately
-in `runs/pencil_point_check.txt`; the list of deficient directions is
-not asserted exhaustive.
+direction [23/120:1:0] have lower stage11 ranks. The final exact pencil
+certificate proves these are the ONLY deficient real directions.
+
+**Theorem 4a (complete real direction classification).** At stage11 the
+mixed rank is20 in every real projective normal direction except
+logarithmic [0:0:1], elementary P2 [23/120:1:0], and zero base strain
+[2/3:40/9:1], where the ranks are19,19,18. Thus the nonlinear cone
+exclusion of Theorem4 holds in EVERY other real direction, including
+arbitrarily high contact.
+
+Complete proof: `blowup_geometry.md`, Theorem B4. A positive quadratic
+isolates the zero-base-strain direction. Twenty-five exact rational
+maximal minors of the remaining21x18 pencil have exactly four complex
+projective common zeros, only log and P2 real. The upper bound of four
+comes from a degree-by-degree rational-versus-modular Hilbert-function
+inequality at p32003; four distinct characteristic-zero zeros are checked
+by exact Q polynomial reduction. This is a proved transfer argument,
+not extrapolation from a modular zero set. Files: `pencil_minors.py`,
+`pencil_verify_candidate.sing`, `pencil_hilbert.sing`,
+`runs/pencil_certificate.json` and their outputs.
 
 ## 3. Exact triple-kernel stratum
 
@@ -136,7 +152,12 @@ does not close the local-germ question posed in the mission.
 
 At the original k²=1 seed no full neighborhood Z_L=N_L, no unrestricted
 nonsymmetric branch, and no global compact toroidal solution is asserted.
-The remaining normal
-directions and their higher-order interaction with symmetric drift require
-additional arguments. Exact computation identifies the extra tangential
-direction in the pure-log case as helical pitch; investigation continues.
+The remaining normal directions and their higher-order interaction with
+symmetric drift require additional arguments. Exact computation identifies
+the extra tangential direction in the pure-log case as helical pitch.
+Its next curvature column lies in the mixed Hessian span at stages11/12;
+the analogous P2 profile column does so at stage11. These finite tests
+produce no further obstruction and no nonlinear branch. Saved exact
+vectors and reproduction are in `directional.py` and
+`runs/{pitch,p2}_curvature_L*.json`. A full classification of arbitrary
+exceptional harmonic axisymmetric profiles remains open.

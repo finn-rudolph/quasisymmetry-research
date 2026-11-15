@@ -13,6 +13,18 @@ D=json.loads(Path('swarm/X19/runs/pencil_minors.json').read_text())
 assert len(D['minors'])==25
 for x in D['minors']:
  for denominator in re.findall(r'/([0-9]+)',x['poly']):assert int(denominator)%p
+names=','.join(f'p{i+1}' for i in range(len(D['minors'])))
+setup=[f'poly p{i+1}={x["poly"]};' for i,x in enumerate(D['minors'])]
+candidate=['ring r=0,(a,b,c),dp;','option(redSB);',*setup,f'ideal I={names};',
+ 'ideal K=13095*b^2+249340*a-278976*b,7275*a*b-142480*a-8603*b,36375*a^2-107335*a+44244*b,c-1;',
+ 'ideal G=std(K);','print("CANDIDATE_GB");print(G);',
+ 'print("ALL_MINOR_REMAINDERS");print(reduce(I,G));',
+ 'print("INFINITY_REMAINDERS");print(reduce(I,std(ideal(c,b-1,120*a-23))));','quit;']
+hilbert=['ring r=32003,(a,b,c),dp;','option(redSB);',*setup,f'ideal I={names};','ideal G=std(I);',
+ 'print("PROJECTIVE_DIM");print(dim(G));','print("PROJECTIVE_MULT");print(mult(G));',
+ 'print("HILBERT_2");print(hilb(G,2));','quit;']
+for name,lines in [('pencil_verify_candidate',candidate),('pencil_hilbert',hilbert)]:
+ Path(f'swarm/X19/{name}.sing').write_text('\n'.join(lines)+'\n')
 P=json.loads(Path('swarm/X19/runs/pencil_L11.json').read_text());Bs=[fmpq_mat([[fmpq(x) for x in row] for row in block]) for block in P['blocks']]
 checks=[]
 for w,expected in [([0,0,1],19),([fmpq(23,120),1,0],19),([fmpq(2,3),fmpq(40,9),1],18),([1,0,0],20)]:

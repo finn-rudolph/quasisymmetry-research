@@ -41,8 +41,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--level', type=int, default=10)
     ap.add_argument('--pitch-curvature', action='store_true')
+    ap.add_argument('--p2', action='store_true', help='Use P2 instead of log in final curvature test')
     args = ap.parse_args()
     L = args.level
+    name='p2' if args.p2 else 'pitch'
     start = time.time()
     S, terms, linear = assemble(L)
     data = [seed_polys(L, initial=i) for i in [(1,0),(0,1),'third']]
@@ -128,13 +130,18 @@ def main():
     # Impose delta u=0 in every retained degree, then find which survive the
     # logarithmic mixed map but not all three mixed maps.
     urows=[j for j,col in enumerate(S.cols) if col[0]=='u']
-    constraints=fmpq_mat(arrays(blocks[2])+[[T[i,j] for j in range(nc)] for i in urows])
+    focus_block=blocks[0]*fmpq(23,120)+blocks[1] if args.p2 else blocks[2]
+    focus_D=D[0]*fmpq(23,120)+D[1] if args.p2 else D[2]
+    constraints=fmpq_mat(arrays(focus_block)+[[T[i,j] for j in range(nc)] for i in urows])
     PC,_=kernel(constraints)
     profile_candidates=[]
+    extra_coeff=None
     for kk in range(PC.ncols()):
         coeff=fmpq_mat([[PC[i,kk]] for i in range(nc)])
         if common*coeff==fmpq_mat(common.nrows(),1):
             continue
+        if extra_coeff is None:
+            extra_coeff=coeff
         tangent=T*coeff
         low=[dict(column=j,level=col[1],free_index=col[2],value=str(tangent[j,0]))
              for j,col in enumerate(S.cols) if col[0]=='c' and col[1]<=4 and tangent[j,0]]
@@ -150,11 +157,18 @@ def main():
     pr,rankpr=pitch_aug.rref()
     pivpr=[next(j for j in range(nc+1) if pr[i,j]) for i in range(rankpr)]
     pitch=dict(solvable=(nc not in pivpr))
+    if args.p2:
+        pitch['solvable']=extra_coeff is not None
     if pitch['solvable']:
         coeff=fmpq_mat(nc,1)
         for i,j in enumerate(pivpr):
-            coeff[j,0]=pr[i,nc]
-        assert constraints*coeff==fmpq_mat([[a] for a in pitch_rhs])
+            if j<nc:
+                coeff[j,0]=pr[i,nc]
+        if args.p2:
+            coeff=extra_coeff
+            assert constraints*coeff==fmpq_mat(constraints.nrows(),1)
+        else:
+            assert constraints*coeff==fmpq_mat([[a] for a in pitch_rhs])
         tangent=T*coeff
         free_mons=S.R.harmonic_basis()[2]
         pitch['potential_low']=[dict(monomial=list(free_mons[col[2]]),value=str(tangent[j,0]))
@@ -176,12 +190,12 @@ def main():
                 Dt[r,j]+=aa*tangent[k,0]
                 Dt[r,k]+=aa*tangent[j,0]
             # e(h)=e+h*e1+... along the symmetric pitch curve
-            e1=solve(A,-D[2]*tangent)
+            e1=solve(A,-focus_D*tangent)
             # s(h)=s+h*t+h^2*s2+...; keep the Killing generator affine in h.
             Au=fmpq_mat(arrays(A)+[[fmpq(int(j==i)) for j in range(S.nunk)] for i in urows])
             qt=(Dt*tangent)*fmpq(-1,2)
             s2=solve(Au,fmpq_mat([[qt[i,0]] for i in range(S.neq)]+[[fmpq(0)] for _ in urows]))
-            forcing=Dt*e1+D[2]*s2
+            forcing=Dt*e1+focus_D*s2
             MR=fmpq_mat([[M[i,j] for j in range(M.ncols())]+[forcing[i,0]] for i in range(S.neq)])
             rrf,rankR=MR.rref()
             pp=[next(j for j in range(MR.ncols()) if rrf[i,j]) for i in range(rankR)]
@@ -193,7 +207,7 @@ def main():
                                    outside_all_mixed_and_quadratic=(rankR>rank),
                                    quadratic_quotient_coordinates=list(map(str,qcoordinates)),
                                    outside_all_mixed=any(qcoordinates) or rankR>rank)
-            Path(f'swarm/X19/runs/pitch_curvature_L{L}.json').write_text(json.dumps(dict(
+            Path(f'swarm/X19/runs/{name}_curvature_L{L}.json').write_text(json.dumps(dict(
                 arithmetic='exact Q',L=L,summary=pitch['curvature'],
                 tangent=arrays(tangent),mode_first_correction=arrays(e1),symmetric_second=arrays(s2),forcing=arrays(forcing)),indent=2)+'\n')
     rec=dict(L=L,arithmetic='exact Q',nunk=S.nunk,neq=S.neq,jacobian_rank=rankA,TN_dimension=nc,
@@ -203,7 +217,8 @@ def main():
              pitch_tangent=pitch,
              mixed_blocks=[arrays(B) for B in blocks],quadratic_block=arrays(quadratic),
              seconds=time.time()-start)
-    Path(f'swarm/X19/runs/directional_L{L}.json').write_text(json.dumps(rec,indent=2)+'\n')
+    suffix='_p2' if args.p2 else ''
+    Path(f'swarm/X19/runs/directional{suffix}_L{L}.json').write_text(json.dumps(rec,indent=2)+'\n')
     print(json.dumps({k:v for k,v in rec.items() if k not in ['mixed_blocks','quadratic_block']}),flush=True)
 
 

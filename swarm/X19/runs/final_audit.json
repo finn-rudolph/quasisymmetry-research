@@ -1,0 +1,22 @@
+{
+  "python_scripts_parsed": 17,
+  "files_below_2MB": true,
+  "stages": [
+    {
+      "L": 10,
+      "saved_quotient_ranks_verified": true
+    },
+    {
+      "L": 11,
+      "saved_quotient_ranks_verified": true
+    },
+    {
+      "L": 12,
+      "saved_quotient_ranks_verified": true
+    }
+  ],
+  "finite_curvature_checks": "pitch L11/L12 and P2 L11 lie in mixed span; no extra obstruction",
+  "new_resonance_certificates_consistent": true,
+  "independent_resonance_audit_saved": true,
+  "pencil_certificate_consistent": true
+}

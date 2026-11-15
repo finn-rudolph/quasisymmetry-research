@@ -14,5 +14,4 @@ P=s.Matrix([[sum(s.Rational(str(C[k][i,j]))*[a,b,c][k] for k in range(3)) for j 
 rec={'rank':r,'pivot_columns':piv,'rows':P.rows,'nnz':sum(x!=0 for x in P),'row_nnz':[sum(x!=0 for x in P[i,:]) for i in range(P.rows)]}
 print(json.dumps(rec),flush=True)
 Path('swarm/X19/runs/pencil_L11.json').write_text(json.dumps({'blocks':[[[str(M[i,j]) for j in range(M.ncols())] for i in range(M.nrows())] for M in C],**rec},indent=2)+'\n')
-for i in range(P.rows):print(i,[(j,str(P[i,j])) for j in range(P.cols) if P[i,j]],flush=True)
 print('SECONDS',time.time()-T,flush=True)

@@ -1,7 +1,10 @@
 # X19 working memory
 
-Status: active, first round. No new theorem or candidate yet. Only X19 files
-are written; all computation uses `swarm/sw run X19`. No network/packages.
+Status: FINISHED. See `result.md` for the complete handoff and evidence.
+Original k1 rigidity is reduced to exceptional directions but unresolved;
+new k²=1/11 resonance proved nonlinearly rigid near the certified seed.
+All runs and delegated tasks ended. Only X19 files were written directly;
+all computation used `swarm/sw run X19`. No network/packages.
 
 ## Read and accepted inputs
 
@@ -153,3 +156,28 @@ homogeneous Hilbert-degree upper bound certified modp (not naive modular
 zero-set extrapolation). Seven-cone theorem remains valid and is being
 strengthened by this certificate. Root will make one final bounded P2
 profile-curvature test before the final handoff.
+
+## Final round and stopping point
+
+Complete pencil certificate passes: all REAL mixed-rank deficiencies at
+original k1 are precisely log, P2 and zero-base-strain. B4 proves every
+other direction has rank20, so the audited blow-up excludes all other
+higher-contact approaches. CorollaryB5 removes the zero-strain leading
+mode for analytic spatial field families by radial dilation, leaving
+only purelog orpureP2. It explicitly does not evaluate fully formal spatial
+series at displaced numerical points.
+
+The final bounded P2 test (L11) found an additional pure-profile tangent
+and solved its first mode correction exactly. The next curvature column,
+like log/pitch L11/L12, lies in the enlarged ALL-mixed span and gives no
+new obstruction. This quotient may exceed the actually available
+correction space: no second correction or nonlinear branch is inferred.
+Details `finite_curvature.md`; all exact vectors saved. The remaining
+nonlinear one-mode incidence needs a genuinely new reduction. Repeating
+the same matrix tests is not a promising closure, so this lane stops
+honestly with that gap recorded.
+
+`final_audit.py` passed (17 scripts parsed, all files<2MB, saved exact
+quotient ranks checked). Independent newresonance all-column/minor audit
+and exact pencil certificate audit passed. No jobs remain active. Final
+proof index `theorem.md`; complete evidence/scope/reproduction `result.md`.
