@@ -1,0 +1,3 @@
+VERIFYING EXACT Q LEFT RELATIONS 151
+EXACT Q LEFT RELATIONS PASSED; RECHECKING MINOR
+SAVED DUAL CERTIFICATE REVERIFIED {"exact_Q_left_products_zero": true, "constant_rhs_annihilated": true, "normalized_free_columns_identity": true, "complete_Q_left_kernel": true, "rational_rank": 2614, "rational_left_nullity": 151, "lower_bound_minor_prime": 32003, "lower_bound_minor_determinant": 5180, "Q_unit_ideal_certified": true, "criterion": "Complete rational left kernel annihilates constant RHS; matching nonzero modular minor certifies rational rank."}

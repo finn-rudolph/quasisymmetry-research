@@ -1,0 +1,13 @@
+{
+  "prime": 1000000009,
+  "normalization_sha256": "0de3c2e3d620809637824a40151325a5623b6bfee84836db5eb5b10a2db3f30e",
+  "input_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+  "complete_normalized_modular_basis": true,
+  "all_columns_verified": true,
+  "constant_rhs_annihilated": true,
+  "vectors": 151,
+  "nonzeros": 28877,
+  "basis_files": [
+    "swarm/X29/runs/a0_alt_dual_p1000000009_basis.part0.json.gz"
+  ]
+}

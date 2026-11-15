@@ -1,0 +1,5 @@
+DUAL AUGMENTED MATRIX 2614 2765 prime 1000000021
+DUAL MODULAR BASIS 151 nonzeros 28877
+DUAL MODULAR ALL-COLUMN CHECK PASSED
+DUAL ATTEMPT {"primes": 3, "modulus_bits": 90, "reconstructed_before_failure": 1448, "failure": {"vector": 25, "row": 1901}}
+Q UNIT CERTIFIED False seconds 3.1083574295043945

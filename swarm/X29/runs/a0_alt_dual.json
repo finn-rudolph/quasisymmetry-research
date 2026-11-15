@@ -5388,9 +5388,22 @@
     2764
   ],
   "source_Q_model": "swarm/X29/runs/a0_alt_Q_L10.json",
-  "verified_characteristic_zero": false,
+  "verified_characteristic_zero": true,
   "modular_primes": [
-    1000000007
+    1000000007,
+    1000000009,
+    1000000021,
+    1000000033,
+    1000000087,
+    1000000093,
+    1000000097,
+    1000000103,
+    1000000123,
+    1000000181,
+    1000000207,
+    1000000223,
+    1000000241,
+    1000000271
   ],
   "attempts": [
     {
@@ -5401,7 +5414,134 @@
         "vector": 2,
         "row": 1891
       }
+    },
+    {
+      "primes": 2,
+      "modulus_bits": 60,
+      "reconstructed_before_failure": 679,
+      "failure": {
+        "vector": 13,
+        "row": 1891
+      }
+    },
+    {
+      "primes": 3,
+      "modulus_bits": 90,
+      "reconstructed_before_failure": 1448,
+      "failure": {
+        "vector": 25,
+        "row": 1901
+      }
+    },
+    {
+      "primes": 4,
+      "modulus_bits": 120,
+      "reconstructed_before_failure": 1517,
+      "failure": {
+        "vector": 26,
+        "row": 2204
+      }
+    },
+    {
+      "primes": 5,
+      "modulus_bits": 150,
+      "reconstructed_before_failure": 1664,
+      "failure": {
+        "vector": 26,
+        "row": 1901
+      }
+    },
+    {
+      "primes": 6,
+      "modulus_bits": 180,
+      "reconstructed_before_failure": 3470,
+      "failure": {
+        "vector": 37,
+        "row": 2010
+      }
+    },
+    {
+      "primes": 7,
+      "modulus_bits": 210,
+      "reconstructed_before_failure": 6028,
+      "failure": {
+        "vector": 53,
+        "row": 1891
+      }
+    },
+    {
+      "primes": 8,
+      "modulus_bits": 240,
+      "reconstructed_before_failure": 6084,
+      "failure": {
+        "vector": 54,
+        "row": 2195
+      }
+    },
+    {
+      "primes": 9,
+      "modulus_bits": 270,
+      "reconstructed_before_failure": 6084,
+      "failure": {
+        "vector": 54,
+        "row": 2195
+      }
+    },
+    {
+      "primes": 10,
+      "modulus_bits": 299,
+      "reconstructed_before_failure": 8025,
+      "failure": {
+        "vector": 62,
+        "row": 1891
+      }
+    },
+    {
+      "primes": 11,
+      "modulus_bits": 329,
+      "reconstructed_before_failure": 15088,
+      "failure": {
+        "vector": 96,
+        "row": 2195
+      }
+    },
+    {
+      "primes": 12,
+      "modulus_bits": 359,
+      "reconstructed_before_failure": 15905,
+      "failure": {
+        "vector": 97,
+        "row": 1891
+      }
+    },
+    {
+      "primes": 13,
+      "modulus_bits": 389,
+      "reconstructed_before_failure": 15460,
+      "failure": {
+        "vector": 96,
+        "row": 1891
+      }
+    },
+    {
+      "primes": 14,
+      "modulus_bits": 419,
+      "reconstructed_before_failure": 28877,
+      "failure": null
     }
   ],
-  "seconds_last_run": 2.9904441833496094
+  "seconds_last_run": 6.496536731719971,
+  "exact_Q_left_products_zero": true,
+  "constant_rhs_annihilated": true,
+  "normalized_free_columns_identity": true,
+  "complete_Q_left_kernel": true,
+  "rational_rank": 2614,
+  "rational_left_nullity": 151,
+  "lower_bound_minor_prime": 32003,
+  "lower_bound_minor_determinant": 5180,
+  "Q_unit_ideal_certified": true,
+  "criterion": "Complete rational left kernel annihilates constant RHS; matching nonzero modular minor certifies rational rank.",
+  "rational_basis_files": [
+    "swarm/X29/runs/a0_alt_dual_Q_basis.part0.json.gz"
+  ]
 }

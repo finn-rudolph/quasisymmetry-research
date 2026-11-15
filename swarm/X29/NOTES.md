@@ -190,3 +190,16 @@ First dual-basis prime1000000007 completed3s:151normalizedrelations,
 reconstruction incomplete at30bits. A serial batch of atmost20further
 savedlargeprimes is nowrunning,60s perprime, stops ONLY after exactQ
 verification. Current state runs/a0_alt_dual.json (use jq, longindexlists).
+
+EXACT CHARACTERISTIC-ZERO BREAKTHROUGH: fixed second jet (0,1,1,2,1),
+W=-4, has no invariant stage10 completion. Dual certificate succeeded
+at14 primes/419bits: all151 rational normalized left relations verified
+against all3457 columns; 2765rows, rank2614, minor5180 mod32003.
+The independent --verify-only rerun PASSED. Full source-to-certificate
+proof is under helper audit before LEMMA sync. Files a0_alt_dual.json,
+a0_alt_dual_verify.txt, dual_certificate.py/md. This is a rational rank
+certificate for1 in the ideal, not an inference from modular unit ideals.
+All certificate/sweep sessions have ended. New sole heavyjob session69414:
+generic one-parameter line a=h=k=1,r=t=s,s!=0 over32003, stage11,
+600s/4GB/3Mtermcap; log generic_s_p32003_build.txt. The global locus
+of second jets remains open, and s0 real analytic germs exist.
