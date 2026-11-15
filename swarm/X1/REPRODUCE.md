@@ -30,6 +30,16 @@ The written contraction argument is in `interval_certificate.md`, and the
 general-system embedding in `planar_embedding.md`. These certify retained
 finite jets, not an analytic equilibrium or a global torus.
 
+The later S5K15 control includes Phi6 throughdegree3 and all92 general
+equations. Its source is `runs/decimal_N5_K15_pl1_s43.json`; reproduce with
+
+```
+X1_ARB=1 X1_ARB_POINT=1 X1_CERT_FIX='' SW_TIMEOUT=600 swarm/sw run X1 swarm/X1/certify_control.py swarm/X1/runs/decimal_N5_K15_pl1_s43.json 260 1e-80 > swarm/X1/runs/recheck_certificate_N5_K15.txt 2>&1
+```
+
+The independent general check and entire-box rank-two check are
+`runs/verify_phi6_K15.txt` and `runs/rank_two_N5_K15.txt`.
+
 ## Exclusions and exact structure
 
 `certify_all_order4_failure.py` verifies the strongest neighborhood exclusion;

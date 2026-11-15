@@ -90,10 +90,9 @@ proves a corresponding finite-jet Killing exclusion.
 
 At K18, a180-digit solve converged to raw residual1.24423e-136 and passed an
 independent240-digit evaluation of all96 GENERAL equations, including all12
-point rows (`runs/verify_inflection_K18.txt`). This is high-precision numerical
-evidence, not yet an interval existence certificate. Higher-degree continuation
-is in progress; its current state is in NOTES.md. `inflection_affine.md`
-provides a proved sufficient affine high-coefficient window for that work.
+point rows (`runs/verify_inflection_K18.txt`). This was the initial numerical
+control; the laterK75 result below is interval-certified. `inflection_affine.md`
+provides the proved sufficient affine high-coefficient window used in that work.
 
 K26 subsequently converged at320 digits to raw2.34916e-234, with a separate
 Decimal recheck (`runs/decimal_inflection_K26_refine.txt`). The independent
@@ -102,8 +101,8 @@ directions in the regularized tower. Exact two-prime affine identities pass
 throughK75 (`runs/check_inflection_affinity.txt`). An attempted K27 extension
 with only degrees>=21 free failed numerical compatibility; exact off-solution
 tail ranks show only three extension directions for four new equations at
-K27/35, whereas the tested K43/60/75 windows supply four. Thus nonlinear
-continuation toK34/42 is being attempted before using the later affine tail.
+K27/35, whereas the tested K43/60/75 windows supply four. This motivated
+the successful nonlinear continuation toK34/42 before the later affine tail.
 The low-degree failure is not an obstruction to other lower coefficients.
 
 Freeing all physical unit parameters, fixing only the two proved local
@@ -179,16 +178,25 @@ The entire existence box has rank-two invariant coefficient
 H(0)=-81.814127348584... +/-8.59e-55. This is validated finite-jet existence,
 with Phi6 retained through degree2; it is not the requestedK30 decision.
 Continuation toK18 lowered merit substantially but did not converge in36
-steps. Improved gauge/free-unit continuation remains in progress.
+steps. The improved gauge/free-unit continuation then produced the K15
+certificate described below.
 
 A subsequent one-degree, all-unit-free search with affine order4 refitting
-solved S5K15 to raw1.21372e-163 in an independent Decimal check
-(`runs/decimal_N5_K15_pl1_s43.json`). Its parameters are
+solved S5K15 to raw1.21372e-163. An independent260digit check confirms all92
+GENERAL equations (`runs/verify_phi6_K15.txt`). Its parameters are
 sig1~.99374,kap0~.96445,j1~.40815,P1~2.18103; thus positive pressure
-coefficient is possible at this higher finite degree too. This new result
-is numerical, pending a general-system check/certificate after continuation.
-K16 initially slowed; the ongoing separable Newton variant eliminates
-affine columns before minimizing the lower-data correction
-(`separable_search.md`). No failed search is a universal obstruction.
+coefficient is possible at this higher finite degree too.
+
+This control is now VALIDATED: `runs/certificate_control_N5_K15.json` has
+rho1e-80, q<9.1e-58 and selfmap<9.1e-138, using all34 planar equations.
+The entire existence box has H0=-19.1729536683799756... +/-5.45e-75,
+excluding zero (`runs/rank_two_N5_K15.txt`). Phi6 is retained throughdegree3.
+
+K16 remains unresolved. A separable Newton variant eliminates affine
+columns before minimizing lower-data motion (`separable_search.md`). Its
+28-step run ended with weighted1.63041e-5 but raw1.57388e7, allunitsstrict,
+so it supplies neither a zero nor a resolved floor. A conditional test
+holding the certifiedK15 values ofj1,P1 is in progress. No failed search
+is a universal obstruction.
 
 `planar_rank_drop.md` gives a proved upper bound634 for the full general K75 Jacobian on EVERY reflection-planar input point. This follows from reflection blocks and19 identically unused high f2/f3/f4 coefficients. Thus the off-stratum witness rank648 cannot persist on that stratum, independently of the remaining nonlinear equations.
