@@ -73,6 +73,8 @@ opcols=[lookup[int(i)] for i in idx]
 linear_rows=np.any(Jm[:,opcols],axis=1)
 start=time.monotonic(); rs=None
 reuse=int(os.environ.get('X1_REUSE','0')); last_j=-100000; refresh=True; cached_j=None
+projection_enabled=N==5 and os.environ.get('X1_ORDER4_PROJECT','0')=='1'
+chord_after=Decimal(os.environ.get('X1_CHORD_AFTER','1e-20' if projection_enabled else '0'))
 target=Decimal(os.environ.get('X1_TARGET','1e-65'))
 out=f'swarm/X1/runs/decimal_N{N}_K{K}_pl{int(planar)}_s{seed}'+('_infl' if infl else '')+'.json'
 
@@ -80,7 +82,7 @@ def norm(r):return sum(v*v for v in r).sqrt()
 def save(status,r):
     with open(out,'w') as f:json.dump(dict(N=N,K=K,planar=planar,infl=infl,digits=digits,seed=seed,status=status,rawmax=str(max(abs(v) for v in r)),xf=[str(v) for v in xf]),f,indent=2)
 def values(x):
-    if N==5 and os.environ.get('X1_ORDER4_PROJECT','0')=='1' and rs is not None:
+    if projection_enabled and rs is not None:
         assert planar and not infl and os.environ.get('X1_ORDER4_GAUGE','0')=='1' and reuse==1
         from order4_projection import project_order4
         return project_order4(jac_tw,x,rs,digits)
@@ -140,6 +142,9 @@ for it in range(steps+1):
             print('DECIMAL RECHECK rawmax',f'{raw:.8E}',flush=True)
         if raw<target:save('converged',r);print('CONVERGED',out,flush=True);break
     if it==steps:save('iteration_limit',r);break
+    if projection_enabled and chord_after>0 and raw<chord_after:
+        projection_enabled=False;reuse=int(os.environ.get('X1_CHORD_REUSE','32'))
+        print('NEAR ROOT: disable affine projection and reuse Jacobian',reuse,flush=True)
     sc=np.array([max(Decimal(1),abs(xf[i])) for i in idx],dtype=object)
     if os.environ.get('X1_COL_EQUIL','0')=='1':
         norms=np.array([max(abs(v) for v in col) for col in (J*rs[:,None]).T],dtype=object)

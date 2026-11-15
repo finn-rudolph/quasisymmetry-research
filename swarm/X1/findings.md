@@ -109,9 +109,23 @@ The low-degree failure is not an obstruction to other lower coefficients.
 Freeing all physical unit parameters, fixing only the two proved local
 order4 coordinate gauges, and scaling columns by derivative size resolved
 K34: raw1.54624e-163 after a separate Decimal recheck
-(`runs/decimal_N4_K34_pl1_s27_infl.json`). K42 continuation is now near a
-zero and under refinement. These are still numerical results pending the
-full general-system check and interval certificate at the final degree.
+(`runs/decimal_N4_K34_pl1_s27_infl.json`). K42 then converged to5.36e-221;
+the proved cached affine continuation reachedK75 with raw1.53110e-224.
+EveryK43..75 step had four extension directions and checked all point rows.
+
+The K75 curvature-zero control is now VALIDATED. An independent380digit
+Decimal evaluation checks all666 general equations, including all12 point
+conditions, with rawmax1.53111e-224. The320digitArb certificate has
+rho1e-120, q<7.10e-86 and selfmap<7.10e-206. All264 nonidentity planar rows
+are included; five remaining point rows vanish identically by reflection.
+All physical units exclude zero. The entire existence box has
+H0=-21.82761799600435... +/-5.07e-117, so this is also a rank-two finite jet.
+Files: `runs/decimal_N4_K75_pl1_infl_extended.json`,
+`runs/verify_inflection_K75.txt`, `runs/certificate_control_K75_infl.json`,
+`runs/rank_two_K75_infl.txt`; complete proof argument in
+`interval_certificate.md`. The retained Phi degrees are74/69/66/61.
+This is separate local data from the generic-point control, with no claim
+of a common axis, infinite radial series, analytic equilibrium or global tori.
 
 `inflection_cache.md` proves two useful accelerations. Tail Jacobians for
 K>=43 depend only on background jets through28, and their entries along

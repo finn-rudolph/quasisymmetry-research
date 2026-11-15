@@ -1,0 +1,34 @@
+GAUGED STAGE {'K': 18, 'seed': 42, 'source': 'swarm/X1/runs/decimal_N5_K18_pl1_s41.json', 'elapsed': 6.199989002197981e-07}
+ORDER4 LOCAL GAUGE g4(0)=lam4=0
+ITER 0 scaled 2.93499351E-4 rawmax 6.58083908E+10 fresh_jac True eval_seconds 21.31 elapsed 21.31
+UNITS {'sig1': '9.88951289E-1', 'kap0': '1.04655117E+0', 'j1': '1.00000000E+0', 'P1': '3.31894341E+0'}
+JACOBIAN COLUMN SCALES 1.000E+0 1.937E+11
+PIVOT EXPONENTS [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, -1, -1, -1, -1, -1, -1, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -2, -2, -2, -2, -3, -3, -3, -4, -4, -4, -4, -4, -4, -4, -5, -5, -5, -6, -6]
+FULL ROW MINIMUM NORM STEP
+LINEAR rank 52 rows 52 full_rows 52 relative residual 3.65691E-193
+STEP alpha 1 scaled 2.75504249E-4 dxmax 2.132E+6
+ITER 1 scaled 2.75504249E-4 rawmax 1.35667353E+10 fresh_jac True eval_seconds 29.46 elapsed 52.72
+UNITS {'sig1': '9.89750588E-1', 'kap0': '1.04711050E+0', 'j1': '1.00936514E+0', 'P1': '3.58620517E+0'}
+JACOBIAN COLUMN SCALES 8.904E-1 1.918E+11
+PIVOT EXPONENTS [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, -1, 0, -1, -1, -1, -1, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -2, -2, -2, -2, -3, -3, -3, -4, -4, -4, -4, -4, -4, -5, -5, -5, -6, -6, -6]
+FULL ROW MINIMUM NORM STEP
+LINEAR rank 52 rows 52 full_rows 52 relative residual 1.24916E-191
+STEP alpha 0.0078125 scaled 2.74729142E-4 dxmax 2.109E+7
+ITER 2 scaled 2.74729142E-4 rawmax 1.35579617E+10 fresh_jac True eval_seconds 29.6 elapsed 99.15
+UNITS {'sig1': '9.89612509E-1', 'kap0': '1.04710407E+0', 'j1': '1.00852042E+0', 'P1': '3.59485293E+0'}
+JACOBIAN COLUMN SCALES 8.979E-1 1.920E+11
+PIVOT EXPONENTS [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -2, -2, -2, -2, -2, -3, -3, -3, -4, -4, -4, -4, -4, -4, -5, -5, -5, -6, -6, -6]
+FULL ROW MINIMUM NORM STEP
+LINEAR rank 52 rows 52 full_rows 52 relative residual 6.86524E-192
+STEP alpha 0.0078125 scaled 2.74060383E-4 dxmax 2.136E+7
+ITER 3 scaled 2.74060383E-4 rawmax 1.35521776E+10 fresh_jac True eval_seconds 29.56 elapsed 145.64
+UNITS {'sig1': '9.89472448E-1', 'kap0': '1.04709817E+0', 'j1': '1.00766135E+0', 'P1': '3.60349642E+0'}
+JACOBIAN COLUMN SCALES 9.057E-1 1.921E+11
+PIVOT EXPONENTS [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -2, -2, -2, -2, -2, -3, -3, -3, -4, -4, -4, -4, -4, -4, -5, -5, -5, -6, -6, -6]
+FULL ROW MINIMUM NORM STEP
+LINEAR rank 52 rows 52 full_rows 52 relative residual 1.00811E-191
+STEP alpha 0.0078125 scaled 2.73503338E-4 dxmax 2.163E+7
+STOPPED AT CHECKPOINT swarm/X1/runs/decimal_N5_K18_pl1_s42.json
+DONE elapsed 165.53
+STAGE OUTCOME {'K': 18, 'status': 'stopped_at_checkpoint', 'rawmax': '13549558346.871636029930126396598907125468879109766321832204992859622190600925000074435823268451196277764632787133365977035671056118179988290486237438153537337028393566078865517538454802350990578105445'}
+GAUGED CHAIN DONE 166.46111624699552

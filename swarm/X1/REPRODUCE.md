@@ -50,7 +50,23 @@ and proofs for the invariant-rank and nonsymmetry checks. For the S5 box:
 SW_TIMEOUT=300 swarm/sw run X1 swarm/X1/check_saved_rank_two.py swarm/X1/runs/decimal_N5_K14_pl1_s41.json swarm/X1/runs/certificate_control_N5_K14.json > swarm/X1/runs/recheck_rank_two_N5_K14.txt 2>&1
 ```
 
-Curvature-zero and higher-degree S5 search outcomes are tracked in
+## Curvature-zero K75 certificate
+
+The saved source is `runs/decimal_N4_K75_pl1_infl_extended.json`. Its
+independent general check is `runs/verify_inflection_K75.txt` (all666 rows).
+Reproduce the certificate with
+
+```
+X1_ARB=1 X1_ARB_POINT=1 X1_CERT_FIX='' X1_INFL_OPERATOR=1 X1_JAC_CHUNK=64 SW_TIMEOUT=2400 swarm/sw run X1 swarm/X1/certify_control.py swarm/X1/runs/decimal_N4_K75_pl1_infl_extended.json 320 1e-120 > swarm/X1/runs/recheck_certificate_K75_infl.txt 2>&1
+```
+
+`inflection_cache.md` proves the Laurent reconstruction used here. All
+nonidentity Phi and point rows are retained. The box keeps sig2,nu0,j1,P1
+nonzero and has invariant coefficientH0 excluding zero
+(`runs/rank_two_K75_infl.txt`). This is separate local data from the generic
+control, not two pieces certified to lie on one common axis.
+
+Higher-degree S5 search outcomes are tracked in
 `NOTES.md`; only a status of converged plus the independent Decimal check
 counts as a numerical zero. Iteration limits, no-descent exits and failed
 interval enclosures are not nonexistence evidence.

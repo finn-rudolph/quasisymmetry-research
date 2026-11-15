@@ -10,7 +10,7 @@ seed=int(sys.argv[3]) if len(sys.argv)>3 else 42
 steps=int(sys.argv[4]) if len(sys.argv)>4 else 28
 os.environ.update(X1_DIGITS='200',X1_TARGET='1e-100',X1_ARB_JAC='1',X1_ARB_VALUES='1',
     X1_LSQ='1',X1_MIN_NORM='1',X1_RANK_TOL='1e-40',X1_TRUST='1',X1_REUSE='1',
-    X1_GUARD='0.05',X1_FIX='',X1_COL_EQUIL='1',X1_ORDER4_GAUGE='1')
+    X1_GUARD='0.05',X1_FIX=os.environ.get('X1_GAUGED_FIX',''),X1_COL_EQUIL='1',X1_ORDER4_GAUGE='1')
 for name in ('X1_FREE_MIN','X1_INFL'):os.environ.pop(name,None)
 start=time.monotonic()
 for K in degrees:
