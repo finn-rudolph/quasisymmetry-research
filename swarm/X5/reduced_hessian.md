@@ -50,6 +50,19 @@ It evaluates R V by JAX forward-over-reverse differentiation with fixed weights
 (r,-lambda). The Hessian formula is exact; float64 arithmetic and singular-rank
 decisions still require numerical validation and are not interval-certified.
 
+## Why the high representative matters for the gradient
+
+Projecting f onto the cokernel of the active high block gives the correct value
+at every representative of a feasible high fiber. It does NOT make the projected
+Jacobian at an arbitrary representative the derivative of that value. The block
+itself depends on L. One can differentiate its projector, or evaluate Df at the
+fiber-optimal representative and use the envelope theorem. X5 uses the latter.
+M15's constraint corrector generally leaves that representative; it must be
+followed by a new fiber optimisation before differentiating. At the saved b1
+endpoint, the high correction is 0.01146 and the gradient changes by 81.4%, even
+though the projected objective value is unchanged. This is a numerical audit
+of that endpoint, not a bound on every M15 gradient.
+
 ## Application limits
 
 The expected stage-10 ranks are assumed (lo=198, M10=572, conditions=46, active

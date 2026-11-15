@@ -21,12 +21,13 @@ p.add_argument('--fixed-input',action='store_true')
 p.add_argument('--C0',type=float,default=.7); p.add_argument('--u0',type=float,default=1.)
 p.add_argument('--its',type=int,default=150); p.add_argument('--tr',type=float,default=.05)
 p.add_argument('--tr-max',type=float,default=.5)
+p.add_argument('--normalize',action='store_true')
 args=p.parse_args()
 out=os.path.join(os.path.dirname(__file__),'runs')
 t0=time.time()
 S=mk(11,args.rho,free=True); S.chunk=64
 So=mk(args.input_stage,args.input_rho or args.rho,free=not args.fixed_input,C0=args.C0,Xe0=args.u0)
-Bk=Blocks(Stage(S)); EH=ExactHessian(Bk)
+Bk=Blocks(NormalizedStage(S) if args.normalize else Stage(S)); EH=ExactHessian(Bk)
 y=rescale(So,load_vec(args.start),S)
 y,nc,D=feasible_optimal(Bk,y)
 tr=args.tr
@@ -36,6 +37,7 @@ for it in range(args.its+1):
     info.update(it=it,obj=float(D['obj']),constraint=float(nc),seconds=time.time()-t0,tr=tr)
     if it%10==0:
         np.save(os.path.join(out,f'{args.tag}_{it:04d}.npy'),y)
+        np.savetxt(os.path.join(out,f'{args.tag}_{it:04d}_coefficients.txt'),y,fmt='%.17e')
     np.save(os.path.join(out,args.tag+'.npy'),y)
     print(f'[{args.tag}] {it}: obj={D["obj"]:.10e} c={nc:.1e} C/u={info["C_over_u"]:.5f} es/u4={info["es_over_u4"]:.5f} '
           f'beta={info["beta0"]:.4f} growth={info["chart_growth"]:.3f}/{info["normal_growth"]:.3f} '
@@ -78,4 +80,5 @@ for it in range(args.its+1):
         break
 trace.close()
 np.save(os.path.join(out,args.tag+'.npy'),y)
+np.savetxt(os.path.join(out,args.tag+'_coefficients.txt'),y,fmt='%.17e')
 print(f'END {args.tag} obj={D["obj"]:.12e} c={nc:.2e} elapsed={time.time()-t0:.1f}s',flush=True)

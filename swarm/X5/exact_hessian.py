@@ -15,6 +15,42 @@ from m15lib import (mk, load_vec, rescale, Stage, Blocks, structure,
                     correct_fresh, base_step, fiber_opt, coef_by_deg)
 
 
+def row_scaling_powers(S):
+    A=S.A; s1=A.monos[:S.n1,2]; s2=A.monos[:S.n2,2]
+    return np.concatenate([-2*s1,-2*s1,1-2*s2,-1-2*s2,-1-2*s2,[-4]])
+
+
+class NormalizedStage(Stage):
+    """The same constraints, objective measured after physical rescaling to |u0|=1.
+
+Weights depend on low variables and are differentiated, not frozen.
+"""
+    normalized=True
+    def __init__(self,S):
+        super().__init__(S)
+        keep=np.where(self.keep)[0]
+        power=row_scaling_powers(S)[self.keep]
+        power=np.where(self.lv==S.N,power,0)
+        ui=S.off[2]+int(np.where(S.xfree[2]==S.ie)[0][0])
+        def residual(y):
+            un=jnp.abs(y[ui])/S.A.rho
+            return S.residual(y)[keep]*un**power
+        self.residual_ad=residual
+        self._F=jax.jit(residual)
+        self._J=jax.jit(lambda y,V:jax.vmap(lambda v:jax.jvp(residual,(y,),(v,))[1])(V))
+
+    def F(self,y):
+        return np.asarray(self._F(jnp.asarray(y)))
+
+    def J(self,y):
+        cols=[]
+        for s in range(0,self.S.ny,self.S.chunk):
+            n=min(self.S.chunk,self.S.ny-s)
+            V=np.zeros((self.S.chunk,self.S.ny)); V[np.arange(n),s+np.arange(n)]=1
+            cols.append(np.asarray(self._J(jnp.asarray(y),jnp.asarray(V)))[:n])
+        return np.concatenate(cols).T
+
+
 def feasible_optimal(Bk, y, nb=8, its=6, tol=3e-12):
     """Retract to stage 10, then exactly minimise the affine high fiber."""
     y, nc, D = correct_fresh(Bk, y, nb, its=its, tol=tol)
@@ -67,8 +103,9 @@ class ExactHessian:
     def __init__(self, Bk):
         self.Bk = Bk
         keep = np.where(Bk.St.keep)[0]
+        residual = getattr(Bk.St,'residual_ad',lambda y:Bk.S.residual(y)[keep])
         def weighted(y, weights):
-            return jnp.dot(weights, Bk.S.residual(y)[keep])
+            return jnp.dot(weights, residual(y))
         grad = jax.grad(weighted, argnums=0)
         self.hvp = jax.jit(lambda y, w, v: jax.jvp(lambda z: grad(z, w), (y,), (v,))[1])
 
@@ -150,19 +187,26 @@ def diagnostics(Bk, y, D):
     rawrate = (c1[9]/c1[3])**(1/6)
     # Residual in the physically rescaled problem x'=|u0| x, u0'=1.
     # s'=|u0|^2 s; R1,R2 scale k^-2l, R3pb k^(1-2l), R3ps/bs k^(-1-2l).
-    s1=A.monos[:S.n1,2]; s2=A.monos[:S.n2,2]
-    powers=np.concatenate([-2*s1,-2*s1,1-2*s2,-1-2*s2,-1-2*s2,[-4]])
+    powers=row_scaling_powers(S)
     scale=un**powers[Bk.St.keep][Bk.rnew]
-    au,ass,avt=np.linalg.svd(scale[:,None]*D['Af'],full_matrices=False)
-    fw=scale*D['f']; uf=au[:,:233]
-    normal_obj=float(np.linalg.norm(fw-uf@(uf.T@fw)))
+    if getattr(Bk.St,'normalized',False):
+        au,ass,avt=np.linalg.svd(D['Af']/scale[:,None],full_matrices=False)
+        fw=D['f']/scale; uf=au[:,:233]
+        raw_obj=float(np.linalg.norm(fw-uf@(uf.T@fw)))
+        normal_obj=float(D['obj'])
+    else:
+        au,ass,avt=np.linalg.svd(scale[:,None]*D['Af'],full_matrices=False)
+        fw=scale*D['f']; uf=au[:,:233]
+        normal_obj=float(np.linalg.norm(fw-uf@(uf.T@fw)))
+        raw_obj=float(D['obj'])
     return dict(beta0=float(beta[0]), C0=float(C[0]), D0=float(profD[0]), u0=float(un),
                 C_over_u=float(C[0]/un), es_over_u4=float(S.fix_es/un**4), beta_over_u=float(beta[0]/un),
+                Cprime_over_u=float(A.d(C,0)[0]/un), D_over_u=float(profD[0]/un),
                 strain=float(np.linalg.norm(strain)), strain_normal=float(np.linalg.norm(strain)/un**2),
                 strain_mod_flux=float(np.linalg.norm(sg)/un**2), Xq_condition=float(np.linalg.cond(Xq)),
                 chart_growth=rawrate, normal_growth=rate, normal_coefficients=growth,
                 normal_growth_low=(growth[5]/growth[2])**(1/3),
-                normal_objective=normal_obj, gradp_margin=float(1-(C[0]/un)**2),
+                normal_objective=normal_obj,raw_objective=raw_obj,gradp_margin=float(1-(C[0]/un)**2),
                 max_coefficients=coefs, s46=float(D['gaps']['cond'][2]),
                 gap_m10=float(D['gaps']['m10'][1]), gap_fiber=float(D['gaps']['f'][1]),
                 multiplier_fiber_residual=float(D['fiber_residual']))

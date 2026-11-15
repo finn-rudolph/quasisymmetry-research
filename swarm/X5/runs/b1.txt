@@ -1,0 +1,11 @@
+[b1] 0: obj=3.9286159809e-05 c=2.0e-12 C/u=0.65666 es/u4=1.03324 beta=1.2909 growth=4.763/4.476 strain=1.2874 s46=4.32e-08 t=12.4
+  step ok=True ratio=1.006 tr=6.00e-02 eig=-1.278e-09..4.957e-07 |g|=1.280e-09 Hess=2.94s attempts=1
+[b1] 1: obj=3.7599104724e-05 c=1.8e-12 C/u=0.65291 es/u4=1.04887 beta=1.3002 growth=4.797/4.507 strain=1.2962 s46=4.13e-08 t=39.7
+  step ok=True ratio=1.013 tr=1.20e-01 eig=-9.041e-10..5.091e-07 |g|=9.970e-10 Hess=0.20s attempts=1
+[b1] 2: obj=3.4887921119e-05 c=1.2e-12 C/u=0.64440 es/u4=1.08385 beta=1.3178 growth=4.862/4.583 strain=1.3154 s46=3.84e-08 t=64.7
+  step ok=True ratio=1.043 tr=2.40e-01 eig=-7.314e-10..5.298e-07 |g|=1.604e-09 Hess=0.19s attempts=1
+[b1] 3: obj=3.1486591646e-05 c=2.2e-12 C/u=0.62666 es/u4=1.15896 beta=1.3258 growth=4.887/4.787 strain=1.3557 s46=3.47e-08 t=94.4
+  step ok=True ratio=0.985 tr=2.40e-01 eig=-2.198e-10..5.188e-07 |g|=9.026e-10 Hess=0.20s attempts=2
+[b1] 4: obj=2.9197957091e-05 c=4.3e-12 C/u=0.60560 es/u4=1.24509 beta=1.2822 growth=4.830/5.083 strain=1.3960 s46=3.12e-08 t=163.5
+  step ok=True ratio=0.938 tr=2.40e-01 eig=-4.822e-10..4.514e-07 |g|=1.312e-09 Hess=0.18s attempts=2
+[b1] 5: obj=2.6547584992e-05 c=3.0e-12 C/u=0.57767 es/u4=1.36113 beta=1.2666 growth=4.979/5.549 strain=1.4482 s46=2.89e-08 t=221.8
