@@ -192,3 +192,22 @@ same low trust ball (80% Newton radius reserves room); actual objective,
 constraint and guard checks remain mandatory. It addresses stiff valley
 curvature; this is an optimization variant, not a theorem. New telemetry logs
 polish counts and trust membership. Run pin_polish (five iterations first).
+
+Polishing test update: the initial three-direction step did not enlarge the
+radius, but later steps DID (to .001), lowering2.0807e-12 ->1.80226e-12 in4
+accepted steps. It stopped via the already-read stop file; initial commentary
+about no acceleration applied only to its first step. E=.004714,K4=.005157,
+c1.1e-15. Relative gradient263; no minimum/zero. Fourth-direction test now
+running (pin_polish4,15-step limit), motivated by separated fourth curvature
+~1.75e-15 vs remaining ~1e-20..1e-22 after the three stiff modes are relaxed.
+Remaining bulk queue is still stopped; queue_remaining.sh preserves it.
+
+Four-direction polish test (old acceptance version) lowered1.8023e-12 ->
+1.3703e-12 in5 steps; E .004714 ->.004216. Logged rejected larger trials
+actually LOWERED the objective but had negative prediction after recomputing
+it on the nonlinear polished bend. Corrected the acceptance bookkeeping to
+retain the original Newton prediction; actual within-ball displacement,
+feasibility, guard checks, and positive reduction are still required.
+New pin_curve run tests this correction (12 steps max), starting at the saved
+endpoint. It is a polishing heuristic around an exact-Hessian trust step;
+no new Hessian theorem or convergence proof is asserted.

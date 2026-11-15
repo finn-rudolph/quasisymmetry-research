@@ -89,6 +89,7 @@ def run(Bk,EH,y,tag,args):
         g,H,hi=EH(y,D);w=np.linalg.eigvalsh(H)
         rec.update(hessian_eigenvalues=w.tolist(),gradient=float(np.linalg.norm(g)),hessian_seconds=hi['seconds'],
                    gradient_over_value=float(np.linalg.norm(g)/max(.5*D['obj']**2,1e-300)),
+                   reduced_jacobian_singular_values=np.linalg.svd(D['Abt'],compute_uv=False).tolist(),
                    multiplier_error=float(hi['multiplier_error']),hessian_asymmetry=float(hi['asymmetry']))
         accepted=False;trials=[]
         for attempt in range(10):
@@ -115,8 +116,9 @@ def run(Bk,EH,y,tag,args):
                             yt,nct,Dt=yp,cp,Dp;npolish+=1
                         else:break
                     displacement=yt[Bk.cL]-y[Bk.cL]
-                    effective=D['B6'].T@displacement
-                    pred=-(g@effective+.5*effective@H@effective)
+                    # Polishing follows the curved stiff-mode valley. Keep the
+                    # original Newton prediction; re-evaluating a quadratic on
+                    # its second-order bend can reject genuine within-ball descent.
                     within_tr=np.linalg.norm(displacement)<=tr*(1+1e-6)
                 else:within_tr=True
                 act=.5*(D['obj']**2-Dt['obj']**2);ratio=act/pred if pred>0 else -1.
