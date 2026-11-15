@@ -116,3 +116,14 @@ low/high growth5.89/2.23 (decreasing), stage10 residual3.3e-15. A stop file
 requests stopping after the current step. This is finite guard contact,
 not proof of a symmetric limit. Original-gauge/finer-guard robustness and
 60-digit residual auditing are prepared for after the serial queue.
+
+Round 4 update: face_B finished intentionally at K4=.00100278, E=.004,
+normalized residual1.22840e-8, es=.0164127, c2.05e-15. Hessian remains
+indefinite; g/(f^2/2)~36, so its tiny absolute gradient is NOT stationarity.
+unit_x5 is active: after10 steps normalized residual6.2389e-5 ->2.0822e-5,
+E3.5538 ->2.6609, K4 .04854 ->.03975, low/high growth6.84/5.98 ->6.75/5.23.
+All guards inactive. This is actual normalized improvement, unlike X5's old raw
+continuation. No zero/minimum/boundary-only conclusion for this segment.
+Added high_precision.py (independent mpmath residual and optional stage10
+iterative refinement), summarize.py (trajectory tables/plot), not yet run.
+Queue 26102 still active; M2, C, pin, fresh E remain after unit_x5.

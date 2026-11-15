@@ -87,6 +87,7 @@ def run(Bk,EH,y,tag,args):
             reason='iteration_limit' if it==args.its else 'stop_file';trace.write(json.dumps(rec)+'\n');break
         g,H,hi=EH(y,D);w=np.linalg.eigvalsh(H)
         rec.update(hessian_eigenvalues=w.tolist(),gradient=float(np.linalg.norm(g)),hessian_seconds=hi['seconds'],
+                   gradient_over_value=float(np.linalg.norm(g)/max(.5*D['obj']**2,1e-300)),
                    multiplier_error=float(hi['multiplier_error']),hessian_asymmetry=float(hi['asymmetry']))
         accepted=False;trials=[]
         for attempt in range(10):
@@ -116,7 +117,9 @@ def run(Bk,EH,y,tag,args):
         if tr<1e-7:reason='trust_radius_floor';break
     final=all_metrics(Bk,y,D);final.update(reason=reason,constraint=float(nc),iterations=it,seconds=time.time()-start)
     # Evaluate final Hessian even when the iteration budget ends.
-    g,H,hi=EH(y,D);final.update(gradient=float(np.linalg.norm(g)),hessian_eigenvalues=np.linalg.eigvalsh(H).tolist(),guards=guards(final))
+    g,H,hi=EH(y,D);final.update(gradient=float(np.linalg.norm(g)),
+        gradient_over_value=float(np.linalg.norm(g)/max(.5*D['obj']**2,1e-300)),
+        hessian_eigenvalues=np.linalg.eigvalsh(H).tolist(),guards=guards(final))
     save(tag,y,final,it);trace.close()
     print('END',tag,json.dumps(final),flush=True)
     return y,final

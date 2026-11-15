@@ -1,0 +1,33 @@
+"""Summarize saved finite trajectories; no inference of limiting behavior."""
+import json
+from pathlib import Path
+import numpy as np
+import matplotlib.pyplot as plt
+out=Path('swarm/X11/runs');rows=[];fig,axs=plt.subplots(2,2,figsize=(10,7))
+keys=['normal_objective','invariant_cross','K4','normal_growth_low']
+labels=['normalized stage-11 residual','normalized invariant cross E','magnetic Killing ratio K4','low finite-jet growth proxy']
+for path in sorted(out.glob('*.jsonl')):
+    rr=[json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+    if not rr or not all(key in rr[0] for key in keys):continue
+    last_path=out/(path.stem+'_last.json')
+    last=json.loads(last_path.read_text()) if last_path.exists() else rr[-1]
+    first=rr[0]
+    rec=dict(tag=path.stem,iterations=last.get('iterations',last.get('it')),reason=last.get('reason','interrupted'),
+             start={k:first.get(k) for k in keys},end={k:last.get(k) for k in keys},
+             G=last.get('G_normal'),C_over_u=last.get('C_over_u'),es_over_u4=last.get('es_over_u4'),
+             constraint=last.get('constraint'),s46_relative=last.get('s46_relative'),
+             gradient=last.get('gradient'),hessian_eigenvalues=last.get('hessian_eigenvalues'),
+             guards=last.get('guards'),killing_singular_values=last.get('killing_singular_values'))
+    if rec['gradient'] is not None:rec['gradient_over_value']=rec['gradient']/(.5*last['normal_objective']**2)
+    rows.append(rec)
+    if last.get('normal_objective') != rr[-1].get('normal_objective'):rr.append(last)
+    for ax,key,label in zip(axs.flat,keys,labels):
+        ax.plot(np.arange(len(rr)),[x[key] for x in rr],'.-',label=path.stem,ms=3,lw=1)
+        ax.set_ylabel(label);ax.set_xlabel('saved step');ax.grid(alpha=.25)
+        if key!='normal_growth_low':ax.set_yscale('log')
+axs[0,1].axhline(.003,color='k',ls=':',lw=1);axs[1,0].axhline(.001,color='k',ls=':',lw=1)
+axs[0,0].legend(fontsize=6,ncol=2);fig.tight_layout();fig.savefig(out/'trajectories.png',dpi=150)
+(out/'summary.json').write_text(json.dumps(rows,indent=2))
+for r in rows:
+    print(r['tag'],r['iterations'],r['reason'],'f %.4e -> %.4e'%(r['start']['normal_objective'],r['end']['normal_objective']),
+          'E %.4g K4 %.4g'%(r['end']['invariant_cross'],r['end']['K4']),'relgrad',r.get('gradient_over_value'),flush=True)
