@@ -1,0 +1,15 @@
+RUN ['Singular', '-q', 'swarm/X29/runs/parameter_eliminate_smoke_model_projection_generic_p0_std_smoke.sing'] timeout 10
+DONE 0 seconds 0.03285700100241229
+GROEBNER_READY
+UNIT:1
+MODEL_DIM:-1
+BASIS_SIZE:1
+GENERIC_FIBER_ONLY
+BEZOUT_VERIFIED:1
+CERT_COEFF:1:(s)/(s^2-1)*yy+1/(s^2-1)
+CERT_COEFF:2:(-s^2)/(s^2-1)*yy+(-s)/(s^2-1)
+CERT_COEFF:3:(-s^2)/(s^2-1)
+EXCEPTION_FACTOR:(s^2-1)
+CERTIFICATE_END
+X29_COMPLETED
+

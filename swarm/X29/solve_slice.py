@@ -17,6 +17,19 @@ if args.pairs:tag+='_pairs'+str(args.pairs)
 if args.label:tag+='_'+args.label
 names=d['variables'][::-1];eqs=equations(d)
 assert d.get('prime',0) in (0,args.prime),'cannot change characteristic of modular coefficients'
+if args.prime and not d.get('prime',0):
+    # Reduce rational coefficients explicitly; never rely on a solver's
+    # finite-characteristic parser to interpret rational fractions.
+    from flint import fmpq_mpoly, fmpq_mpoly_ctx, nmod_mpoly_ctx
+    CQ=fmpq_mpoly_ctx.get(names,ordering='degrevlex')
+    CP=nmod_mpoly_ctx.get(names,args.prime,ordering='degrevlex')
+    reduced=[]
+    for eq in eqs:
+        data={}
+        for m,c in fmpq_mpoly(eq,CQ).to_dict().items():
+            data[m]=int(c.numerator)*pow(int(c.denominator),-1,args.prime)%args.prime
+        reduced.append(str(CP.from_dict(data)))
+    eqs=reduced
 if args.saturate:
     names=['sat']+names;eqs.append('sat*('+d['ranktwo']+')-1')
 # Deterministic affine slices are diagnostics only, never a global exclusion.

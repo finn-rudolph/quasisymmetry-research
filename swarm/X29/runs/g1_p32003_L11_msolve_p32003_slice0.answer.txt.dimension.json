@@ -1,0 +1,24 @@
+{
+  "characteristic": 32003,
+  "ring_variables": [
+    "iv_rankW",
+    "rankW",
+    "k4v3",
+    "k4v2",
+    "k4v1",
+    "k3v3",
+    "k3v2",
+    "k3v1"
+  ],
+  "ring_variable_count": 8,
+  "basis_generators": 1,
+  "unit_ideal": true,
+  "active_core_dimension": -1,
+  "dimension_convention": "Empty variety has dimension -1",
+  "minimum_support_hitting_set": null,
+  "maximum_coordinate_subspace_of_initial_ideal": [],
+  "evidence": "Exact combinatorics of the reported leading monomial ideal",
+  "scope": "Printed active-core polynomial ring only; no unrecorded free jet tails added",
+  "real_or_rational_existence_inferred": false,
+  "source": "swarm/X29/runs/g1_p32003_L11_msolve_p32003_slice0.answer.txt"
+}

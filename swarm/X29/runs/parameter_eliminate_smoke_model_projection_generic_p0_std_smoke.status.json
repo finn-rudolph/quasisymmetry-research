@@ -1,0 +1,42 @@
+{
+  "model": "swarm/X29/runs/parameter_eliminate_smoke_model.json",
+  "model_sha256": "947da9ff0afeffcae4b0d86f487af89910a52fd94875669bc6080ce677029581",
+  "mode": "generic",
+  "parameters": [
+    "s"
+  ],
+  "high_variables": [
+    "yy",
+    "xx"
+  ],
+  "parameter_roles": {
+    "s": "second_jet_parameter"
+  },
+  "model_characteristic": 0,
+  "calculation_characteristic": 0,
+  "q_reduced_mod_p": false,
+  "inverse_relations": [],
+  "source_sha256": "2495917a93a1d53e0310d02d9d06ea7fb20222ad10e0a92a4b9569a3af1c4722",
+  "coefficient_field": "Q(s)",
+  "interpretation": "Only the generic parameter fiber is tested. Every nonzero polynomial in the selected parameters is inverted. A generic unit ideal does not exclude special fibers. Lift denominators, if recovered, give an explicit exceptional superset.",
+  "seconds_limit": 10,
+  "certificate_requested": true,
+  "source_file": "swarm/X29/runs/parameter_eliminate_smoke_model_projection_generic_p0_std_smoke.sing",
+  "executed": true,
+  "command": [
+    "Singular",
+    "-q",
+    "swarm/X29/runs/parameter_eliminate_smoke_model_projection_generic_p0_std_smoke.sing"
+  ],
+  "returncode": 0,
+  "elapsed_seconds": 0.03285700100241229,
+  "completed": true,
+  "unit": true,
+  "bezout_identity_verified": true,
+  "certificate_complete": true,
+  "exception_factors": [
+    "(s^2-1)"
+  ],
+  "elimination_polynomials": [],
+  "model_dimension": -1
+}

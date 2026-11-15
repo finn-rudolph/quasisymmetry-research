@@ -31,12 +31,12 @@ cases = [
 ]
 report = []
 for name, chi, u, pars, expected_W in cases:
-    B = S.Matrix([S.diff(chi, q) for q in xyz])
+    B = S.Matrix([S.cancel(S.diff(chi, q)) for q in xyz])
     Hfull = B.jacobian(xyz)
     U = u.jacobian(xyz)
     residuals = [S.trace(Hfull), S.trace(U), (u.dot(B)-1)]
     residuals += list(Hfull*u-U*B)
-    residuals = [S.cancel(S.expand(e)) for e in residuals]
+    residuals = [S.cancel(e) for e in residuals]
     assert residuals == [0]*len(residuals), (name, residuals)
     B0 = B.subs(zero)
     u0 = u.subs(zero)
@@ -47,7 +47,7 @@ for name, chi, u, pars, expected_W in cases:
     assert U == S.Matrix([[0, r, a*h+k], [t, 0, 0], [-a*h-k, 0, 0]])
     assert U+U.T == S.zeros(3)
     df = 2*H*B0
-    third = S.Matrix([S.diff(chi, q, z, z).subs(zero) for q in xyz])
+    third = S.Matrix([S.diff(B[2], q, z).subs(zero) for q in xyz])
     dg = 4*H*H*B0+2*third
     cross = df.cross(dg)
     W = cross[2]
@@ -58,7 +58,7 @@ for name, chi, u, pars, expected_W in cases:
     reflected_B = B.subs({y: -y, z: -z}, simultaneous=True)
     reflected_u = u.subs({y: -y, z: -z}, simultaneous=True)
     minus_sigma = S.diag(-1, 1, 1)
-    assert all(S.cancel(S.expand(v)) == 0 for v in reflected_B-minus_sigma*B)
+    assert all(S.cancel(v) == 0 for v in reflected_B-minus_sigma*B)
     assert reflected_u == minus_sigma*u
     result = dict(case=name, second_jet=list(pars), W=int(W),
                   gradF=list(map(str, df)), gradG=list(map(str, dg)),

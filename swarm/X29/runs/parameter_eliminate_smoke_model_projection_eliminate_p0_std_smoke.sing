@@ -1,0 +1,44 @@
+ring x29ring=0,(yy,xx,s),(dp(2),dp(1));
+short=0;
+option(redSB);
+ideal I=s*xx-1,
+xx-yy,
+yy^2-1;
+ideal G=std(I);
+
+int x29unit=0;
+if (reduce(1,G) == 0) { x29unit=1; }
+print("GROEBNER_READY");
+print("UNIT:"+string(x29unit));
+print("MODEL_DIM:"+string(dim(G)));
+print("BASIS_SIZE:"+string(size(G)));
+
+ideal E=0;
+int x29i;
+int x29j;
+poly x29lowpart;
+for (x29i=1; x29i<=size(G); x29i++)
+{
+  x29lowpart=G[x29i];
+  for (x29j=1; x29j<=2; x29j++)
+  {
+    x29lowpart=subst(x29lowpart,var(x29j),0);
+  }
+  if ((x29lowpart == G[x29i]) && (G[x29i] != 0))
+  {
+    E[size(E)+1]=G[x29i];
+  }
+}
+E=std(E);
+print("ELIMINATION_BEGIN");
+print("ELIM_GENERATORS:"+string(size(E)));
+int x29edim=dim(E);
+if (x29edim != -1) { x29edim=x29edim-2; }
+print("PROJECTED_CLOSURE_DIM:"+string(x29edim));
+for (x29i=1; x29i<=size(E); x29i++)
+{
+  print("ELIM_POLY:"+string(E[x29i]));
+}
+print("ELIMINATION_END");
+print("X29_COMPLETED");
+quit;

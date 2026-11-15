@@ -1,0 +1,66 @@
+ring x29ring=(0,s),(yy,xx),dp;
+short=0;
+option(redSB);
+ideal I=s*xx-1,
+xx-yy,
+yy^2-1;
+ideal G=std(I);
+
+int x29unit=0;
+if (reduce(1,G) == 0) { x29unit=1; }
+print("GROEBNER_READY");
+print("UNIT:"+string(x29unit));
+print("MODEL_DIM:"+string(dim(G)));
+print("BASIS_SIZE:"+string(size(G)));
+print("GENERIC_FIBER_ONLY");
+
+if (x29unit == 1)
+{
+  matrix x29lift = lift(I,ideal(1));
+  poly x29check = -1;
+  int x29ci;
+  for (x29ci=1; x29ci<=size(I); x29ci++)
+  {
+    x29check = x29check + I[x29ci]*x29lift[x29ci,1];
+  }
+  if (x29check != 0)
+  {
+    print("CERTIFICATE_FAILED");
+    quit;
+  }
+  print("BEZOUT_VERIFIED:1");
+  list x29dens;
+  poly x29tmp;
+  number x29den;
+  int x29cj;
+  int x29seen;
+  for (x29ci=1; x29ci<=size(I); x29ci++)
+  {
+    if (x29lift[x29ci,1] != 0)
+    {
+      print("CERT_COEFF:"+string(x29ci)+":"+string(x29lift[x29ci,1]));
+    }
+    x29tmp=x29lift[x29ci,1];
+    while (x29tmp != 0)
+    {
+      x29den=denominator(leadcoef(x29tmp));
+      if (x29den != 1)
+      {
+        x29seen=0;
+        for (x29cj=1; x29cj<=size(x29dens); x29cj++)
+        {
+          if (x29dens[x29cj] == x29den) { x29seen=1; }
+        }
+        if (x29seen == 0) { x29dens[size(x29dens)+1]=x29den; }
+      }
+      x29tmp=x29tmp-lead(x29tmp);
+    }
+  }
+  for (x29cj=1; x29cj<=size(x29dens); x29cj++)
+  {
+    print("EXCEPTION_FACTOR:"+string(x29dens[x29cj]));
+  }
+  print("CERTIFICATE_END");
+}
+print("X29_COMPLETED");
+quit;

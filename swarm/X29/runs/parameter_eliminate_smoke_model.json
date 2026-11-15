@@ -1,0 +1,7 @@
+{
+  "prime": 0,
+  "stage": "synthetic smoke test, not a vacuum jet",
+  "variables": ["s", "xx", "yy"],
+  "equations": ["s*xx-1", "xx-yy", "yy^2-1"],
+  "invariant_chart": {"low_parameter_names": ["s"], "inverse_relations": []}
+}

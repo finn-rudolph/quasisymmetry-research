@@ -1,0 +1,43 @@
+{
+  "model": "swarm/X29/runs/parameter_eliminate_smoke_model.json",
+  "model_sha256": "947da9ff0afeffcae4b0d86f487af89910a52fd94875669bc6080ce677029581",
+  "mode": "eliminate",
+  "parameters": [
+    "s"
+  ],
+  "high_variables": [
+    "yy",
+    "xx"
+  ],
+  "parameter_roles": {
+    "s": "second_jet_parameter"
+  },
+  "model_characteristic": 0,
+  "calculation_characteristic": 0,
+  "q_reduced_mod_p": false,
+  "inverse_relations": [],
+  "source_sha256": "1a77cf13b118836c2136c94806e9d145f3561da04f55fd4768180ee5bb70486c",
+  "coefficient_field": "Q",
+  "interpretation": "Elimination ideal gives the Zariski closure of the parameter projection; its zeros need not all lift, and the specified localizations remain in force.",
+  "seconds_limit": 10,
+  "certificate_requested": false,
+  "source_file": "swarm/X29/runs/parameter_eliminate_smoke_model_projection_eliminate_p0_std_smoke.sing",
+  "executed": true,
+  "command": [
+    "Singular",
+    "-q",
+    "swarm/X29/runs/parameter_eliminate_smoke_model_projection_eliminate_p0_std_smoke.sing"
+  ],
+  "returncode": 0,
+  "elapsed_seconds": 0.11527181600104086,
+  "completed": true,
+  "unit": false,
+  "bezout_identity_verified": false,
+  "certificate_complete": false,
+  "exception_factors": [],
+  "elimination_polynomials": [
+    "s^2-1"
+  ],
+  "model_dimension": 0,
+  "projected_closure_dimension": 0
+}

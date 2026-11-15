@@ -49,3 +49,22 @@ a0 W=4k^2(h-r). Root reviewed proof; independent audit in progress.
 theorem.md indexes this and the exact rational parameter-chart audits.
 parametric_model.py and parametric_check.py: all196 original stage6
 rows vanish identically over Q for free s, free(h,s), and free a.
+
+Round1 new results: h0_1=(1,0,1,1,1) builds L11 (72eq,17vars) but
+msolve times out180s at BOTH primes; undecided, not nonunit. a0_1=
+(0,1,1,2,1), W=-4, builds L11 (41eq,8exported vars) and is UNIT at
+BOTH primes in0.12s each. This is the best near-term Q-certificate target.
+s0_1 sweep now running. Next priority after it: regenerate a0_1 over Q,
+try independently verified Bezout identity; then parametrize its t-line
+(fixed a0,h=k1,r2), whose t=-2 fiber is known to exist by Theorem B.
+
+Independent exact Cartesian audit passed all4 explicit germs in2.41s:
+degenerate_audit.py/md and runs/degenerate_audit.json. Lemma E/F now
+prove a0 first-transfer rank floor((n-2)/2), and permitted s0 L11 slices
+contain >=19-dimensional families (not exhaustive dimension). Root and
+independent helper reviewed. Active-core solver dimensions omit free tails.
+
+Tools ready and small tests passed: parameter_eliminate.py (block
+projection or generic parameter field, optional exact lift certificate),
+basis_dimension.py (completed msolve leading-ideal active dimension),
+bezout_certificate.py (Q lift verified independently with flint).

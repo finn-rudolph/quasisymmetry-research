@@ -56,7 +56,7 @@ For k!=0, it can be realized with W!=0 if and only if
 
     a!=0  OR  h!=r.                                         (B2)
 
-For a!=0 the value of W can be prescribed arbitrarily. For a=0 its
+For a*k!=0 the value of W can be prescribed arbitrarily. For a=0 its
 value is necessarily the value in (A1). Thus the zero-strain second-jet
 stratum is not an empty component of the invariant stage-eleven problem.
 
@@ -227,3 +227,88 @@ real dimension, and the stream part has floor(n/2)+1 dimensions.
 The displayed parametrization is injective for n>=2, so the invariant
 symbol dimension is floor(n/2)+3, exactly as at nonzero a. This count
 does not establish the same transfer ranks at a=0.
+
+## E. First transfer at a=0
+
+**Lemma E.** At a=0,k!=0, for n>=4 the invariant first transfer from
+level n to stage n+1 has rank floor((n-2)/2), regardless of s. Its kernel
+therefore has dimension four. This is one lower than the generic
+nonzero-strain rank at a!=0.
+
+Proof. With the notation of D, use the general transfer identity
+
+    T(P,V)=Delta[2 partial_z(grad P.Hx)
+                  +2(Ux).grad(partial_z P)+2 V.H e_z].
+
+The stream term is 2k partial_y Delta_xy psi and is onto homogeneous
+planar degree-(n-3) polynomials odd in y, of dimension floor((n-2)/2).
+For P=g and V=(grad g,0), the bracketed expression is 4k g_x, harmonic,
+so T=0. For P=z f and V=(z grad f,-f), direct multiplication gives the
+bracketed expression
+
+    2(h+r)y f_x+2(h+t)x f_y+8k z f_x.
+
+Its Laplacian is 4(2h+r+t)f_xy=8(h+s)f_xy. This is again a planar
+homogeneous polynomial odd in y and is already in the stream image.
+These are all symbol components by D, proving the rank and kernel count.
+QED.
+
+## F. Finite-stage dimensions and rationality cautions
+
+For the real s=0,k!=0 slices allowed by Theorem B, the full stage-eleven
+variety contains a smooth family of dimension **at least nineteen**.
+This is a lower bound, not an exhaustive dimension computation.
+
+Here is a direct count with its construction. Choose the transversal
+plane through zero perpendicular to u0, with coordinates (q1,q2) along
+(1,0,0) and (0,1,-a). The affine Killing flow yields coordinates in which
+
+    u=partial_tau,   sigma(q1,q2,tau)=(q1,-q2,-tau).
+
+The reduced harmonic CK equation of Theorem B is compatible with this
+reflection. Its odd solutions have f(q1,0)=0, while the analytic Cauchy
+datum partial_q2 f(q1,0) is arbitrary. The fixed two-jet fixes that datum
+through degree one. One new scalar at each degree n>=3 specifies the
+leading degree-n harmonic freedom. Degrees three through nine therefore
+give seven independent lower-jet parameters.
+
+Over any such lower jet, there are twelve independent exact affine tail
+directions supported in levels ten and eleven. The pure invariant
+level-eleven symbol has dimension eight. The invariant level-ten symbol
+has dimension eight; its first-transfer rank is four on s=0,k!=0,
+both at a!=0 (X27's stream image, with its B-part zero) and at a=0
+(Lemma E). Thus four additional level-ten directions extend through
+level eleven, by the complete compatibility theorem and parity
+averaging. These twelve directions are independent. Pairings of two
+such tail variations have level at least 10+10-1>11, so their extension
+is exactly affine, not merely tangent. The low second jet fixes this
+tail linear system, so the seven lower parameters and twelve affine
+tail parameters combine into a smooth nineteen-dimensional family.
+Its rank-two guard is open and nonempty by Theorem B.
+
+A reduced polynomial exporter may remove variables that do not occur in
+any residual equation. Therefore msolve's dimension for the **active
+core** need not be nineteen: the unused free variables must be restored
+before comparing dimensions. The extra ten finite-stage directions
+relative to the nine-parameter truncated Killing family need not extend
+to all orders, and need not give non-Killing fields.
+
+For rational a,h,k,r,t and rational choices of analytic Cauchy data, the
+CK construction can be made with rational Taylor coefficients. Indeed
+choose the rational transversal basis just displayed. The affine flow
+has rational Taylor coefficients, and its invertible rational linear
+part gives a rational inverse formal coordinate series. The reduced PDE
+then has rational Taylor coefficients with nonzero rational normal
+principal coefficient, so its coefficient recursion preserves Q. The
+analytic solution and that rational formal recursion agree by uniqueness.
+There is no assertion that its reduction works at every prime: each
+finite truncation has finitely many denominator primes, which must be
+excluded, along with primes killing the chosen W.
+
+For the explicit C1-C4 witnesses through stage eleven, the arctan/log
+series have only denominators formed from 2,3 and positive integers at
+most eleven. Their W values are -8,-3,1,4. Hence both primes 32003 and
+32009 are good primes for those explicit truncated witnesses. They give
+nonempty algebraic-closure and real characteristic-zero slices; a unit
+ideal for one of these exact guarded slices would expose an exporter or
+solver-input error.
