@@ -1,0 +1,4 @@
+initial orders 0..2 pass; prime 16777213 M 10 mode cone0
+polarized Hessian built, columns 34 elapsed 9.4
+order 3 solvable False matrix (1155, 400) rank 333 elapsed 18.9
+{"prime": 16777213, "M": 10, "mode": "cone0", "results": [{"order": 3, "solvable": false, "rank": 333}], "elapsed": 18.89289512799951}

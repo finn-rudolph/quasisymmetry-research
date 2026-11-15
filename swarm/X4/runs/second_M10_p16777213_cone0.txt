@@ -1,0 +1,7 @@
+cone direction lambda=1 omega= 4539082 root index 0
+prime 16777213 M 10 chosen -2 mode cone0
+quadratic forcing nonzero F1/MHS 1384 990
+F1 second-order solvable True rank 1870 elapsed 8.46
+full MHS second-order solvable True rank 332 elapsed 8.95
+epsilon^0, epsilon^1, epsilon^2 coefficients all verified zero
+{"prime": 16777213, "M": 10, "L": 5, "mode": "cone0", "chosen": -2, "F1_solvable": true, "full_solvable": true, "elapsed": 8.976585134998459}

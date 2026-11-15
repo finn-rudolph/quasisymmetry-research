@@ -108,3 +108,16 @@ This is a BASE POINT, not FOUND. Symbolic checker: check_explicit.py.
   statement, not yet exclusion of all symmetric admixtures or high first-order lift choices.
 - Next: locate the cubic obstruction at M10, then audit first-order nuisance choices
   (known family/gauge tangents and high-jet kernel). Second-prime replication remains pending.
+- M10 cone0 also passes second and fails third (all changes of second-order lift allowed).
+  Both runs finished (~9 s and19 s). Prepared `cubic_audit.py`: remove eight genuine equation
+  symmetry directions, retain the k modulus and all high first-order lifts; interpolate cubic
+  k-dependence and verify affine high dependence by explicit degree bounds and low-jet alignment.
+  Next long run M10,p16777213,cone0; cap3600 s, 3 GB; output runs/cubic_audit_M10_p16777213_cone0.txt.
+- Cubic audit cone0 PASSED as an EXCLUSION (exact mod16777213): all23 high first-order
+  lift choices drop out; the remaining k-modulus compatibility ideal has constant gcd.
+  Eight true equation symmetries plus k plus high kernel cover all32 nuisance directions.
+  Hence no cone0 cubic extension in this gauge-fixed finite-field problem. Proof of the
+  exhaustive polynomial audit and scope: cubic_audit.md. Run finished (~68 s).
+- Next sequential queue `repeat_cubic.sh`: other root at p16777213, then tangent and BOTH
+  roots at second split prime4194301. One process at a time, timeout3600 each, 3 GB;
+  outputs runs/{second,cubic_audit,tangent}_*.txt, overall runs/repeat_cubic.txt.
