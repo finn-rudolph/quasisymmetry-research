@@ -6,6 +6,9 @@ Weak quasisymmetry (W), in L2's local closed-line-coordinate form, on the branch
 
 The radial tower S_N means M7's algebraically eliminated equations through X_N plus all retained coefficients of Phi_2,...,Phi_{N+1} that must be independent of theta. K is Taylor degree in theta at one axis point. A high-K S_4 control is not a solution of the whole radial expansion.
 
+The generic-point and curvature-zero controls use separate local data. No
+claim is made that they lie on one common analytic or periodic axis.
+
 ## Exact modular calculations
 
 `exact_tower.py` ports both M7 towers. It uses exact finite-field Fourier algebra and Taylor arithmetic at primes65537 and786433. Floating storage is only an exact integer carrier under an explicit 2^53 bound (`arithmetic.md`). No floating rank thresholds occur. `rank_mod.py` performs integer Gaussian elimination. Inputs, residuals and Jacobians of the larger witness points are saved as compressed integer arrays.
@@ -91,6 +94,17 @@ point rows (`runs/verify_inflection_K18.txt`). This is high-precision numerical
 evidence, not yet an interval existence certificate. Higher-degree continuation
 is in progress; its current state is in NOTES.md. `inflection_affine.md`
 provides a proved sufficient affine high-coefficient window for that work.
+
+K26 subsequently converged at320 digits to raw2.34916e-234, with a separate
+Decimal recheck (`runs/decimal_inflection_K26_refine.txt`). The independent
+Arb/Decimal inclusion check also passed for values and three derivative
+directions in the regularized tower. Exact two-prime affine identities pass
+throughK75 (`runs/check_inflection_affinity.txt`). An attempted K27 extension
+with only degrees>=21 free failed numerical compatibility; exact off-solution
+tail ranks show only three extension directions for four new equations at
+K27/35, whereas the tested K43/60/75 windows supply four. Thus nonlinear
+continuation toK34/42 is being attempted before using the later affine tail.
+The low-degree failure is not an obstruction to other lower coefficients.
 
 ## The next radial condition
 

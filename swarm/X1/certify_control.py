@@ -21,9 +21,14 @@ x=np.array([Decimal(v) for v in data['xf']],dtype=object)
 
 def full_jacobian(tower,center):
     if not infl:return operator_jacobian(tower,center,orders=differential_orders(tower))
-    directions=np.zeros((tower.nfull,len(tower.ifree)),dtype=int)
-    directions[tower.ifree,np.arange(len(tower.ifree))]=1
-    return tower.residual(center,directions)
+    # Keep interval tangent storage within the lane's memory allocation.
+    chunk=int(os.environ.get('X1_JAC_CHUNK','48'));blocks=[]
+    for start in range(0,len(tower.ifree),chunk):
+        selected=tower.ifree[start:start+chunk]
+        directions=np.zeros((tower.nfull,len(selected)),dtype=int)
+        directions[selected,np.arange(len(selected))]=1
+        residual,block=tower.residual(center,directions);blocks.append(block)
+    return residual,np.concatenate(blocks,axis=1)
 
 def retained_rows(tower):
     # Proved reflection identities, never a numerical rank-based row omission.

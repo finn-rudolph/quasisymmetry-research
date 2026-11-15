@@ -54,6 +54,11 @@ if 'X1_FREE_MIN' in os.environ:
     D=np.full((tw.nfull,len(idx)),Decimal(0),dtype=object);D[idx,np.arange(len(idx))]=Decimal(1)
 lookup={int(c):j for j,c in enumerate(tw.ifree)}
 opcols=[lookup[int(i)] for i in idx]
+# Re-evaluate structural search rows after restricting the free coordinates.
+# Frozen point constraints must still pass the full residual convergence test,
+# but their identically zero restricted derivative should not force a rank-
+# deficient particular step when a full-row minimum-norm step is available.
+linear_rows=np.any(Jm[:,opcols],axis=1)
 start=time.monotonic(); rs=None
 reuse=int(os.environ.get('X1_REUSE','0')); last_j=-100000; refresh=True; cached_j=None
 target=Decimal(os.environ.get('X1_TARGET','1e-65'))
@@ -70,11 +75,23 @@ def values(x):
 
 for it in range(steps+1):
     t=time.monotonic()
+    if it and jac_tw is not tw and os.environ.get('X1_ARB_VALUES','0')=='1':
+        precheck=values(xf)
+        if max(abs(v) for v in precheck)<target:
+            confirmed,_=tw.residual(xf)
+            print('DECIMAL RECHECK BEFORE JACOBIAN rawmax',f'{max(abs(v) for v in confirmed):.8E}',flush=True)
+            if max(abs(v) for v in confirmed)<target:
+                save('converged',confirmed);print('CONVERGED',out,flush=True);break
     fresh=refresh or not reuse or it-last_j>=reuse
     if not fresh:
         r=values(xf);J=cached_j
     elif not infl and os.environ.get('X1_OPERATOR','1')=='1':
         r,J=operator_jacobian(jac_tw,xf,include_constants='X1_FREE_MIN' not in os.environ,orders=differential_orders(jac_tw));J=J[:,opcols]
+    elif 'X1_JAC_CHUNK' in os.environ:
+        blocks=[];chunk=int(os.environ['X1_JAC_CHUNK'])
+        for offset in range(0,D.shape[1],chunk):
+            r,block=jac_tw.residual(xf,D[:,offset:offset+chunk]);blocks.append(block)
+        J=np.concatenate(blocks,axis=1)
     else:
         r,J=jac_tw.residual(xf,D)
     if fresh and jac_tw is not tw:

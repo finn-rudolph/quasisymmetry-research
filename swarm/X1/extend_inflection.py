@@ -35,12 +35,15 @@ for K in range(K0+1,target+1):
     # Do not treat tiny residual-induced directions near an algebraic solution
     # stratum as genuine pivots. All rows are still tested after the correction.
     delta,rank=solve(A,b,threshold=Decimal('1e-80'))
+    tops={tag:v for tag,size,v in tw.groups}
+    oldrows=np.array([tag.startswith('pt_') or k<tops[tag] for tag,harm,k in tw.labels])[live]
+    _,oldrank=solve(A[oldrows],np.full(int(oldrows.sum()),Decimal(0),dtype=object),threshold=Decimal('1e-80'))
     defect=norm(A@delta-b)/max(norm(b),Decimal('1e-250'))
     xx[idx]+=delta;rr,_=tw.residual(xx);rr=arr(rr);raw=max(abs(v) for v in rr)
     pts=[i for i,label in enumerate(tw.labels) if label[0].startswith('pt_')]
     point=max(abs(v) for v in rr[pts])
     incompatible=defect>Decimal('1e-60') and raw>Decimal('1e-100')
-    print('EXTEND',K,'h',h,'rank',rank,'active_rows',int(live.sum()),'cols',len(idx),
+    print('EXTEND',K,'h',h,'rank',rank,'old_rank',oldrank,'extension_rank',rank-oldrank,'active_rows',int(live.sum()),'cols',len(idx),
         'linear_defect',f'{defect:.5E}','rawmax',f'{raw:.5E}',
         'point_rawmax',f'{point:.5E}','seconds',round(time.monotonic()-t,2),flush=True)
     if K in (43,50,60,65,75) or K==target or incompatible:
