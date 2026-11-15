@@ -683,3 +683,30 @@ then assess its endpoint and run X5. No proof of boundary-only descent.
 Other sign-audit checkpoints (rank_sign_audit.txt) preserve their observed
 initial/final signs: D and B negative; E,M2,X5,near-seed positive. This does
 not certify every intermediate path; it only records sampled coefficient signs.
+
+02:07 ET: C_polish4 slowed near f6.36e-6, c~8e-11 vs accepted limit1e-10,
+with trust radius~.003 and physical guards inactive. High coefficients grow.
+New numerical hypothesis: incremental fiber optimization retains inactive
+high components that can drift without affecting the quotient objective.
+Prepared canonical_fiber.py: at a corrected low jet, reset high data to the
+structured particular solution from zero, then optimize active fiber. No
+penalty or extra equation is added. Must audit value/constraint/derivatives
+before search use. Request C checkpoint stop; current session37253 must end.
+Then --check --canonical-fiber at its endpoint. This is a representation
+test, not evidence of a minimum or physical-boundary theorem.
+
+02:09 ET: C_polish4 safely ended15 steps, f6.349510195e-6,c9.13e-11,
+E=.188784,G=.632633,K4=.0195335,es=.482229,growth6.909/7.667.
+Relativegradient.891, Hessianindefinite (max.0041), not stationary.
+Started C_canonical_fd: same low jet plus fresh high representative, with
+value/feasibility/Hessian checks. Adaptive FD shrinks only steps that are
+too large relative to f/sqrt(|eigenvalue|), keeping a4:1 comparison; old
+controls remain default. Proof of exact affine reference invariance is in
+canonical_fiber.md. X5 and scaled-Phi endpoint audit still remain.
+
+02:11 ET: first canonical audit exited on an import default (eh.RANKS was
+not exported); no numerical conclusion. Fixed the read-only import from
+m15lib, retained failed log C_canonical_fd.txt, and rerun as C_canonical_fd2.
+Also log low correction separately, so the high reset's value comparison
+is explicitly at the same CORRECTED low jet, not falsely at the untouched
+source. No other jobs active once failed session71345 was closed.

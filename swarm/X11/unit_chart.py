@@ -86,6 +86,7 @@ def unit_metrics(Bk,y,D):
     rec.update(low_metrics(S,y))
     rec['column_equilibration']='scaling' in D
     if 'scaling' in D:rec['scaling']=D['scaling']
+    if 'canonical_fiber' in D:rec['canonical_fiber']=D['canonical_fiber']
     return rec
 
 def main():
@@ -105,11 +106,13 @@ def main():
     p.add_argument('--predict-correction',action='store_true')
     p.add_argument('--equilibrate',action='store_true')
     p.add_argument('--equilibrate-rows',action='store_true')
+    p.add_argument('--canonical-fiber',action='store_true')
     p.add_argument('--tol',type=float,default=3e-12);p.add_argument('--accept-tol',type=float,default=1e-10)
     p.add_argument('--polish-strong',type=int,default=0)
     p.add_argument('--polish-rounds',type=int,default=2)
     p.add_argument('--seconds',type=float,default=0)
-    p.add_argument('--check',action='store_true');p.add_argument('--fd',action='store_true');args=p.parse_args()
+    p.add_argument('--check',action='store_true');p.add_argument('--fd',action='store_true')
+    p.add_argument('--fd-adaptive',action='store_true');args=p.parse_args()
     S=mk(11,args.rho,free=True) if args.es_gauge else unit_mk(11,args.rho)
     S.chunk=64
     z=load_vec(args.start)
@@ -135,6 +138,10 @@ def main():
     else:St=base
     Bk=Blocks(St);Bk.ranks=dict(lo=197+int(args.es_gauge)+int(args.E_face is not None),m10=572,f=233)
     Bk.base_dim=7 if args.E_face is not None else 8;EH=ExactHessian(Bk)
+    if args.canonical_fiber:
+        from canonical_fiber import feasible_optimal as cf_feasible
+        search._original_feasible=cf_feasible
+        print('CANONICAL_FIBER enabled; zero-high particular solution then active-fiber optimum',flush=True)
     if args.equilibrate or args.equilibrate_rows:
         from scaled_structure import structure as eq_structure
         search._eh_module.structure=functools.partial(eq_structure,row_equilibrate=args.equilibrate_rows)
@@ -163,7 +170,8 @@ def main():
             w,V=np.linalg.eigh(H)
             for j in [0,len(w)-1]:
                 v=V[:,j]
-                for h in [.002,.0005]:
+                hs=min(1.,.05*D['obj']/(.002*np.sqrt(max(abs(w[j]),1e-300)))) if args.fd_adaptive else 1.
+                for h in [.002*hs,.0005*hs]:
                     grads=[];vals=[];cs=[]
                     for sg in [1,-1]:
                         yp,cn,Dp=feasible_optimal(Bk,y+EH.optimal_lift@(sg*h*v),tol=3e-14,its=6)

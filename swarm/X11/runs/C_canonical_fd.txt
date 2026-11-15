@@ -1,0 +1,17 @@
+CANONICAL_FIBER enabled; zero-high particular solution then active-fiber optimum
+COLUMN_EQUILIBRATION enabled; internal row scaling False ; original residual norms and physical guards unchanged
+Traceback (most recent call last):
+  File "/home/d92/Code/mhd/swarm/X11/unit_chart.py", line 187, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/d92/Code/mhd/swarm/X11/unit_chart.py", line 165, in main
+    y,nc,D=feasible_optimal(Bk,y,tol=min(args.tol,1e-12),its=6)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/swarm/X11/search.py", line 21, in feasible_optimal
+    return _original_feasible(Bk,*args,**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/swarm/X11/canonical_fiber.py", line 13, in feasible_optimal
+    ranks=getattr(Bk,'ranks',eh.RANKS)
+                             ^^^^^^^^
+AttributeError: module 'exact_hessian' has no attribute 'RANKS'
+[sw] 11 min since your last sync: update swarm/X11/NOTES.md, then run  swarm/sw sync X11 <TAG> "..."
