@@ -13,7 +13,9 @@ for path in sorted(out.glob('*.jsonl')):
            explicit_guard_rejections=dict(counts))
     if rows and 'killing_singular_values' in rows[0]:
         r['initial_K_extremes']=[rows[0]['killing_singular_values'][0],rows[0]['killing_singular_values'][-1]]
-        r['final_K_extremes']=[rows[-1]['killing_singular_values'][0],rows[-1]['killing_singular_values'][-1]]
+        last=out/(path.stem+'_last.json')
+        endpoint=json.loads(last.read_text()) if last.exists() else rows[-1]
+        r['final_K_extremes']=[endpoint['killing_singular_values'][0],endpoint['killing_singular_values'][-1]]
     records.append(r)
     print(json.dumps(r),flush=True)
 (out/'guard_rejections.json').write_text(json.dumps(records,indent=2))

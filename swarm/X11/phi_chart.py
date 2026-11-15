@@ -109,14 +109,25 @@ def main():
     p=argparse.ArgumentParser();p.add_argument('source');p.add_argument('tag')
     p.add_argument('--audit',action='store_true');p.add_argument('--check',action='store_true')
     p.add_argument('--fd',action='store_true');p.add_argument('--chunk',type=int,default=8)
+    p.add_argument('--equilibrate',action='store_true')
     p.add_argument('--its',type=int,default=30);p.add_argument('--seconds',type=float,default=420.)
     p.add_argument('--tr',type=float,default=.01);p.add_argument('--tr-max',type=float,default=.2)
     p.add_argument('--tol',type=float,default=3e-12);p.add_argument('--accept-tol',type=float,default=1e-10)
     p.add_argument('--predict-correction',action='store_true')
     args=p.parse_args();S=unit_mk(11);S.chunk=args.chunk;y=load_vec(args.source);St=PhiStage(S)
     if args.audit:audit(S,St,y,args.tag);return
+    if args.equilibrate:
+        from scaled_structure import structure as eq_structure
+        search._eh_module.structure=eq_structure
+        print('COLUMN_EQUILIBRATION enabled; row norms and physical guards unchanged',flush=True)
     Bk=Blocks(St);Bk.ranks=dict(lo=197,m10=572,f=17);Bk.base_dim=8;EH=ExactHessian(Bk)
-    search.all_metrics=unit_metrics
+    def phi_metrics(Bk,y,D):
+        rec=unit_metrics(Bk,y,D)
+        rec['objective_name']='Phi_7 physical symmetric tensor / |u0|^11'
+        rec['column_equilibration']=args.equilibrate
+        if 'scaling' in D:rec['scaling']=D['scaling']
+        return rec
+    search.all_metrics=phi_metrics
     original_guards=search.guards
     def phi_guards(rec):
         out=original_guards(rec);out.pop('C',None)
@@ -125,7 +136,7 @@ def main():
     search.guards=phi_guards
     if args.check:
         y,nc,D=feasible_optimal(Bk,y,tol=args.tol,its=6)
-        rec=unit_metrics(Bk,y,D);g,H,hi=EH(y,D);w,V=np.linalg.eigh(H)
+        rec=phi_metrics(Bk,y,D);g,H,hi=EH(y,D);w,V=np.linalg.eigh(H)
         rec.update(constraint=nc,gradient=float(np.linalg.norm(g)),gradient_over_value=float(np.linalg.norm(g)/(.5*D['obj']**2)),
                    hessian_eigenvalues=w.tolist(),objective_name='Phi_7 physical symmetric tensor / |u0|^11',gaps=D['gaps'])
         print('PHI_CHECK',json.dumps(rec),flush=True)

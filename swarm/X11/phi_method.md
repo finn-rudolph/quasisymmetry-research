@@ -74,3 +74,32 @@ with stage-10 errors about 4e-14 and projected physical unit-u Phi norm
 equilibration, retaining rank 676 gives a roughly 2.3e-4 relative discrepancy;
 the automatic threshold incorrectly drops the last nonzero singular value.
 This is evidence for numerical scaling sensitivity, not an exact rank proof.
+
+`runs/phi_D_check.txt` eliminates the new fiber at the same low jet, giving
+tensor residual .04435381063 and rank-17 gap5.629 decades. Its exact-AD Hessian
+extremes are -.0685582 and .3201203. Retracted gradient differences at h=.001
+give -.0675767 and .3200913 (full HVP errors2.09% and .295%). At h=.00025
+the errors worsen to8.34% and3.44%; constraint/fiber cancellation limits the
+float audit. The signs of these two directions are supported, but the test
+does not establish many digits or certify weak eigenvalues. Gradient divided
+by half the squared residual is18.17, so the point is not stationary.
+
+## Optional column equilibration
+
+`scaled_structure.py` changes high-variable coordinates without changing
+the residual norm. If M D=U_1 S V_1^T is the nonzero part of the column-scaled
+stage10 matrix, use P=D V_1 S^-1 U_1^T as its generalized inverse and
+N=D V_0 as its null basis. Then MP=U_1 U_1^T, MN=0; the left compatibility
+conditions and feasible base are unchanged. In particular, the derivative
+lift -P J_low is valid. The constraint multiplier solve also remains valid:
+if G_high=M^T lambda, then P^T G_high is the component of lambda in range M.
+The remaining multiplier components are solved through the unchanged left
+compatibility conditions as before.
+
+Likewise, if A_f D_f=U_f S_f V_f^T, the stored right inverse is
+D_f V_f S_f^-1, which obeys A_f D_f V_f S_f^-1=U_f. This gives the whitened
+fiber lifts used by X5's Hessian. These identities prove algebraic invariance
+of the projection at fixed low jet, assuming the same exact ranks. Floating
+point rank gaps can change, so scaled and unscaled values/derivatives must
+be compared numerically. Reported numerical conditioning is explicitly marked
+as column-equilibrated when this option is used.

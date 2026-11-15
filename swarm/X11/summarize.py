@@ -13,6 +13,9 @@ for path in sorted(out.glob('*.jsonl')):
     last_path=out/(path.stem+'_last.json')
     last=json.loads(last_path.read_text()) if last_path.exists() else rr[-1]
     first=rr[0]
+    if first.get('objective_name','').startswith('Phi_7'):
+        print('SEPARATE Phi norm',path.stem,flush=True)
+        continue
     # Infeasible homotopy outputs are failed starts, not trajectories on Z10.
     if last.get('constraint',float('inf'))>1e-10:
         print('EXCLUDED infeasible',path.stem,last.get('constraint'),flush=True)

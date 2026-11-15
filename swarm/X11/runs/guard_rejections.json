@@ -38,8 +38,23 @@
       0.03837265237431244
     ],
     "final_K_extremes": [
-      14.734651446452304,
-      0.03632206139538277
+      14.56715466511701,
+      0.03625532749926688
+    ]
+  },
+  {
+    "tag": "phi_descent_D",
+    "accepted": 4,
+    "explicit_guard_rejections": {
+      "fiber_gap": 2
+    },
+    "initial_K_extremes": [
+      182.99950916626833,
+      0.15000250983676888
+    ],
+    "final_K_extremes": [
+      185.7637975250351,
+      0.15178623499543187
     ]
   },
   {
@@ -141,6 +156,34 @@
     ]
   },
   {
+    "tag": "unit_D_new2",
+    "accepted": 17,
+    "explicit_guard_rejections": {},
+    "initial_K_extremes": [
+      196.8971411603434,
+      0.19700066769123642
+    ],
+    "final_K_extremes": [
+      187.5877101547022,
+      0.16221321970311933
+    ]
+  },
+  {
+    "tag": "unit_D_new3",
+    "accepted": 18,
+    "explicit_guard_rejections": {
+      "fiber_gap": 32
+    },
+    "initial_K_extremes": [
+      187.5877101547022,
+      0.16221321970311933
+    ],
+    "final_K_extremes": [
+      182.99950916626833,
+      0.15000250983676888
+    ]
+  },
+  {
     "tag": "unit_E",
     "accepted": 0,
     "explicit_guard_rejections": {},
@@ -217,8 +260,8 @@
       0.30667577585552813
     ],
     "final_K_extremes": [
-      3.374169759594652,
-      0.28391910137290755
+      3.458867285308815,
+      0.2828899622515124
     ]
   },
   {

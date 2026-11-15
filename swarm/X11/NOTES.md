@@ -1,11 +1,13 @@
 # X11 notes
 
-Status: active, bounded individual followups (2026-11-14, after22:59). Eight starts
-audited; B and near-exact-seed paths approach chosen physical guards. No
-stage11 zero or inactive-guard positive minimum. See latest entries below.
-queue_remaining.sh terminated143; see latest entries for active individual job.
-Next: finish freshD/E, M2/x5/C rounds, audit stationary endpoints if any,
-summarize and write result.md. No result.md yet; lane is not declared finished.
+Status: active (2026-11-15, 00:47 ET). Two fresh feasible stage10 branches
+completed; B/E/near-seed paths approach chosen guards. D guard sensitivity
+escapes its first magnetic ratio guard and stalls near fiber conditioning.
+No stage11 zero or inactive-guard positive minimum. Current job33314 tests
+M19's Phi objective in the chart (phi_descent_D, 600s checkpoint budget).
+Next: assess Phi descent and column equilibration; resolve/defer old M2/x5/C
+continuations explicitly; summarize and write result.md after all runs end.
+No result.md yet; lane is not declared finished.
 
 Read in order README, SEARCH_INSTRUCTIONS, MISSION; read the named referee sections
 and X5 result/reduced Hessian, X7 audit, X10 result. No AGENTS.md was found in the
@@ -449,7 +451,8 @@ track C',D0 and pressure_curvature as well as rank gaps. This is an explicit
 guard sensitivity, not a change to the equations or normalized objective.
 
 2026-11-15 00:37 ET: unit_D_new3 completed (no active job). Releasing the
-extra C floor gave 17 accepted steps to f=8.4795039613e-9, c=6.39e-13,
+extra C floor gave 18 accepted steps (last zero-based iteration17) to
+f=8.4795039613e-9, c=6.39e-13,
 E=.171431, G=.443632, K4=.000819688, absolute sigma_min=.150003,
 C/u=.0162799, C'/u=-.0871788, D/u=-.0406239, es/u4=.150159,
 pressure_curvature=.412176, growth=5.710/7.343. It stopped at the trust
@@ -475,3 +478,19 @@ invariant symmetric-tensor norm. It is a DIFFERENT norm from chart residuals.
 Initial Phi fiber projection has rank17 gap5.629 decades and norm.0443538
 on the original D-guard low jet. Hessianindefinite; retracted FD audit is
 running as session43925 (phi_D_check), SW_TIMEOUT900. No other active job.
+
+00:44 ET: Phi check finished. Negative/positive AD curvatures -.0685582/.3201203;
+FD h=.001 gives -.0675767/.3200913, HVP errors2.09%/.295%. At h=.00025
+errors worsen8.34%/3.44%, consistent with noisy ill-conditioned projections;
+only robust curvature signs, not high precision, are supported. Starting
+Phi-norm descent from unit_D_new3, chunk16, 600s checkpoint budget, 1200s
+hard limit. This tests whether a new metric can leave the old fiber-gap stall.
+
+00:48 ET: trace_audit.py now uses the actual final checkpoint for final
+Killing singular values (last JSONL row can precede the final accepted step).
+D_new3 has18 accepted steps, not17; the final 'iterations' field is the
+zero-based loop index on that stop path. It records32 fiber-gap rejections.
+Generated endpoint_table.md; old interior paths are explicitly labeled.
+Prepared optional column equilibration (scaled_structure.py) for M10 and
+the objective high-fiber matrix, leaving residual row norms unchanged.
+Not used yet. Need compare values and finite-difference derivatives first.

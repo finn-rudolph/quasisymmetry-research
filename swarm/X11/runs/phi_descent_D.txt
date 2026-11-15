@@ -1,0 +1,15 @@
+phi_descent_D 0: f=1.787672148e-02 c=1.50e-12 E=0.17143 G=0.44363 K4=0.0008197 C/u=0.01628 es/u4=0.15016 growth=5.71/7.28 s46rel=4.101e-10 min_guard=fiber_gap:1.04 t=13.9
+/home/d92/Code/mhd/.venv/lib/python3.12/site-packages/numpy/linalg/_linalg.py:2784: RuntimeWarning: overflow encountered in dot
+  sqnorm = x.dot(x)
+  accepted=True eig=-6.265e-02..4.092e-02 grad=4.145e-03 trials=2 tr=0.005 last={'radius': 0.005, 'ratio': 0.9958257507265834, 'constraint': 5.17503468765814e-13, 'objective': 0.016695896070094196, 'guards_violated': {}, 'polish_steps': 0, 'within_tr': True}
+phi_descent_D 1: f=1.669589607e-02 c=5.18e-13 E=0.17108 G=0.4429 K4=0.0008176 C/u=0.015972 es/u4=0.15097 growth=5.7/7.29 s46rel=4.172e-10 min_guard=fiber_gap:1.03 t=69.1
+  accepted=True eig=-5.981e-02..4.250e-02 grad=4.028e-03 trials=2 tr=0.005 last={'radius': 0.005, 'ratio': 0.9902211763876868, 'constraint': 2.4000326958335197e-12, 'objective': 0.015471330319431976, 'guards_violated': {}, 'polish_steps': 0, 'within_tr': True}
+phi_descent_D 2: f=1.547133032e-02 c=2.40e-12 E=0.17073 G=0.44216 K4=0.000817 C/u=0.015672 es/u4=0.15201 growth=5.69/7.3 s46rel=4.262e-10 min_guard=fiber_gap:1.03 t=116.0
+  accepted=True eig=-5.642e-02..4.571e-02 grad=3.933e-03 trials=4 tr=0.00125 last={'radius': 0.00125, 'ratio': 0.9967389487611058, 'constraint': 4.345453207430966e-13, 'objective': 0.015152608452537566, 'guards_violated': {}, 'polish_steps': 0, 'within_tr': True}
+phi_descent_D 3: f=1.515260845e-02 c=4.35e-13 E=0.17064 G=0.44196 K4=0.0008171 C/u=0.015598 es/u4=0.15233 growth=5.69/7.31 s46rel=4.305e-10 min_guard=fiber_gap:1.03 t=206.4
+  accepted=True eig=-5.556e-02..4.638e-02 grad=3.901e-03 trials=1 tr=0.0025 last={'radius': 0.0025, 'ratio': 0.9869967626070005, 'constraint': 2.67666652659966e-12, 'objective': 0.014508993066503167, 'guards_violated': {}, 'polish_steps': 0, 'within_tr': True}
+phi_descent_D 4: f=1.450899307e-02 c=2.68e-12 E=0.17044 G=0.44156 K4=0.0008175 C/u=0.015451 es/u4=0.15298 growth=5.68/7.33 s46rel=4.370e-10 min_guard=fiber_gap:1.02 t=225.3
+  accepted=True eig=-5.182e-02..4.885e-02 grad=3.820e-03 trials=2 tr=0.0025 last={'radius': 0.0025, 'ratio': 0.981669535644718, 'constraint': 5.484505831994226e-13, 'objective': 0.013854374442759672, 'guards_violated': {}, 'polish_steps': 0, 'within_tr': True}
+phi_descent_D 5: f=1.385437444e-02 c=5.48e-13 E=0.17024 G=0.44115 K4=0.0008184 C/u=0.01531 es/u4=0.1537 growth=5.67/7.35 s46rel=4.444e-10 min_guard=fiber_gap:1 t=272.4
+  accepted=True eig=-5.033e-02..5.144e-02 grad=3.745e-03 trials=3 tr=0.00125 last={'radius': 0.00125, 'ratio': 0.9982967509808839, 'constraint': 1.0845232185770946e-12, 'objective': 0.01351477615561481, 'guards_violated': {}, 'polish_steps': 0, 'within_tr': True}
+phi_descent_D 6: f=1.351477616e-02 c=1.08e-12 E=0.17014 G=0.44095 K4=0.0008191 C/u=0.015241 es/u4=0.1541 growth=5.67/7.36 s46rel=4.501e-10 min_guard=fiber_gap:1.03 t=332.5
