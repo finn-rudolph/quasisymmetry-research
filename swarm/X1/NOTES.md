@@ -1,6 +1,6 @@
 # X1 notes
 
-Status (2026-11-15 01:33 UTC): K75 S4 real zero and its particularPhi6 no-extension are VALIDATED. Rank-awarePhi6 trial ended at16 steps with raw1.54e15, essentially stalled; no universal conclusion. Starting final exact audits (`runs/final_rank_audits.txt`), then fresh S5 starts (`search_phi6_direct.py`) with sig1,kap0,P1 free, and a curvature-zero pilot. No FOUND or universal nonexistence proof. No old process remains active.
+Status (2026-11-15 01:35 UTC): K75 S4 zero/Phi6 particular non-extension VALIDATED. Final exact audits completed: ten generalK75 ranks648; planar-stratum GENERAL rank625/null74; inflectionK75 point rows add0 rank (both primes). A final exact-zero pruning backend check runs as session93687. Next fresh S5 batch (`search_phi6_direct.py`) with sig1,kap0,P1 free, then curvature-zeroN4K18 pilot. No FOUND/universal nonexistence proof.
 
 Key files: `exact_tower.py`, `operator_jacobian.py`, `cached_extension_proof.md`, `planar_embedding.md`, `planar_odd_constants.md`, `control_nondegeneracy.md`. General off-solutionK75 rank648/null51; inflection rank636/null62; planarPhi6K40 rank154/null24, all at two primes. K14/22/30 real controls were refined to79/83/272 raw decimal digits. The current control fails Phi6; this is not a universal obstruction. Read the most recent rounds below for active-run details.
 
@@ -132,3 +132,9 @@ All writes remain in swarm/X1; run scripts only via swarm/sw run X1. The current
 - `final_rank_audits.py` runs ten generalK75 samples at two primes, extra transition degrees, inflection point-row independence, and the full general Jacobian on planar inputs.
 - `search_phi6_direct.py` is prepared for fresh planarN5,K14 seeds11..13, followed byK18,22,24,25,26,30 only after each solve converges. It fixes onlyj1 (sig0 is structurally fixed), frees sig1,kap0,P1, and guards their magnitudes by0.05. This removes three additional physical restrictions of earlier pilots. Numerical failure still cannot be universal.
 - Curvature-zero next pilot should start atN4,K18, notK14: the inflection tower loses14 Taylor orders in Phi5, soK14 has no nonconstant Phi5 rows. Use X1_INFL=1, Arb values/Jacobian, rank cutoff to remove identically zero parity point rows, and fixed sig2=nu0=j1=P1=1 initially.
+
+## Round 19 (01:35 UTC): exact audits complete
+- `runs/final_rank_audits.txt`: all ten generalK75 samples (five seeds per prime) have rank648/null51. Extra transition samples have full row rank atK46 and row defect1 atK47.
+- Full GENERAL Jacobian at random PLANAR inputs has rank625/null74 at both primes, with32 low-jet/constant kernel directions and42 high-only. The proved upper bound634 is valid but not sharp at these samples. Thus the generic off-stratum rank and kernel cannot describe the positive control stratum.
+- InflectionK75:654 Phi rows alone have rank636; adding12 point rows leaves rank636 at both primes. AtK14/18/22 the whole matrix has full row rank, so the same point rows add12 then. This corrects any extrapolation of their low-degree independence. It does NOT show nonlinear point constraints are redundant.
+- Verified Arb Boolean behavior: even arb(0) is truthy, so earlier scalar-zero optimizations were safely missed (no invalid zero suppression). Added an exact-equality-to-zero check, including tangent-block pruning; uncertain balls containing zero are never pruned. A fullK14 inclusion check against180-digit Decimal evaluation is running before using this speedup in the fresh searches.

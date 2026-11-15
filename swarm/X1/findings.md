@@ -35,6 +35,19 @@ Calibration and high-degree samples:
 
 All high-degree endpoints are checked at both primes, except the redundant planarK60 endpoint. Exact planarS5 nullity30 atK22 corrects M7's float64 value34.
 
+`runs/final_rank_audits.txt` confirms generalK75 rank648 at ten samples (five
+per prime), with the transition from full row rank atK46 to row defect1 atK47.
+On planar inputs, the FULL general Jacobian instead has rank625/null74 at
+both primes; its kernel projects to32 low-jet/constant directions and has42
+high-only directions. This matches the proved need for a rank drop, while
+showing that the upper bound634 is not sharp at these samples.
+
+At curvature-zeroK75, the654 Phi rows alone already have rank636; appending
+the12 point rows adds no rank at either prime. AtK14,18,22 all rows have full
+row rank, so those point rows do add12 there. Their high-degree Jacobian
+dependence does not prove that their nonlinear values follow from the Phi
+equations, and the point constraints must still be imposed.
+
 The full nullity cannot be extrapolated to zero. At the generalK75 sample, 37 columns are exactly zero:34 unused high function coefficients and3 c4 constants. Of all51 kernel directions,42 are supported above degree10. The remaining9 affect ONLY last radial-order data f4,g4,c4,lam4: their projection onto the axis functions, q, all order2/3 data and P3 is zero. Thus the persistent kernel does not represent an unremoved arbitrary axis function. PlanarS4 instead has28 low-jet/constant directions and18 high-only directions.
 
 These are exact ranks at specified finite-field points, and hence rigorous generic-rank lower bounds via nonzero minors. The sampled equalities are not universal rank theorems. Most importantly, these points are not zeros of the nonlinear equations: their Jacobians are not tangent spaces to a solution variety.

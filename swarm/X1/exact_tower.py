@@ -39,6 +39,9 @@ class Ring:
     def vector(self, x):
         return x
 
+    def is_zero(self,x):
+        return not np.any(x)
+
     def invscalar(self, x):
         if not self.p:
             return 1.0 / x
@@ -74,7 +77,7 @@ class Series:
         self.r, self.c = ring, c
         self.v = ring.K if v is None else v
         self.d = d
-        self.zero = d is None and not np.any(c)
+        self.zero = d is None and ring.is_zero(c)
 
     def __add__(a, b):
         if not isinstance(b, Series):

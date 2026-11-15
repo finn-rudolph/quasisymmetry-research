@@ -23,6 +23,9 @@ class ArbRing(Ring):
         return arb(str(x))
     def vector(self,x):
         a=np.asarray(x);return np.array([self.scalar(v) for v in a.ravel()],dtype=object).reshape(a.shape)
+    def is_zero(self,x):
+        # bool(arb(0)) is True: test exact equality, never containment of zero.
+        return all(v==0 for v in np.asarray(x).ravel())
     def invscalar(self,x):
         a=np.asarray(x)
         if a.ndim==0:
@@ -72,5 +75,14 @@ class ArbTower(Tower):
             inv,dom,cod=harmonic_inverse(n)
             self.Dinv[n]=(np.array([[r.scalar(v) for v in row[:len(cod)]] for row in inv],dtype=object),dom,cod)
     def inputs(self,xf,directions=None):
-        if directions is not None:directions=self.r.vector(directions)
-        return super().inputs(self.r.vector(xf),directions)
+        r=self.r;xf=r.vector(xf);r.D=0 if directions is None else directions.shape[1]
+        if directions is not None:directions=r.vector(directions)
+        data={}
+        for nm,sz in self.lay:
+            sl=self.sl[nm]
+            if sz==self.K+1:
+                d=None if directions is None or r.is_zero(directions[sl]) else directions[sl][None,:,:]
+                data[nm]=Series(r,xf[sl][None,:],d=d)
+            else:
+                data[nm]=[r.const(xf[j],None if directions is None or r.is_zero(directions[j]) else directions[j]) for j in range(sl.start,sl.stop)]
+        return data

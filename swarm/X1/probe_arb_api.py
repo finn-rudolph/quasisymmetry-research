@@ -11,3 +11,5 @@ print('bound types',type(x.lower()),type(x.upper()))
 print('bounds manexp',x.lower().man_exp(),x.upper().man_exp())
 from flint import arb_poly
 print('poly products',[v for v in dir(arb_poly) if any(t in v for t in ('mul','trunc'))])
+print('BOOLEAN zero, radius1, smallradius:',[bool(v) for v in (arb(0),arb(0,1),arb('0 +/- 1e-100'))])
+print('EXACT ZERO comparisons:',[v==0 for v in (arb(0),arb(0,1),arb('0 +/- 1e-100'),arb(1))])

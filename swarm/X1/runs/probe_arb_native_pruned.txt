@@ -1,0 +1,2 @@
+INTERVAL seconds 3.7367657590002636 shape (24, 70)
+PASS: all higher-precision values and Jacobian entries enclosed
