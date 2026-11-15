@@ -191,6 +191,32 @@ the certified seeds, even if the new stage11 coefficients are unbounded.
 
 ## 5. Limits
 
+An explicit rational instance of the tail branch is now recorded in
+`tail_example.md`, `tail_example.py`, and `runs/tail_example.json`:
+
+    chi0=z-x^2/2+y^2-z^2/2+xy+xz-yz, u0=(1,0,1),
+    delta u8=(psi_y,-psi_x,0), psi=Re(x+i y)^9.
+
+A rational level10 correction makes chi=chi0+t delta chi10 and
+u=u0+t(delta u8+delta u9) solve every stage10 equation exactly for
+all real t. The units are G0=-2,W0=-24; S_u(0)=0 for all t. For t!=0
+the full chi10 jet has no Euclidean Killing symmetry: the low quadratic
+Hessian has three distinct eigenvalues and kernel span(1,0,1), so any
+Killing symmetry must be that translation; its derivative of delta
+chi10 has [y^8 z] coefficient -9. Nevertheless
+
+    [y^6 z] Phi7 = -20160 t,
+
+so NO t!=0 point extends to stage11, whatever the new coefficients.
+This is an exact finite-jet branch on U with magnetic asymmetry only
+in its high terms. It does not have nonzero base-point strain, does
+not answer the swarm's intended nonzero-strain stage10 question, and
+cannot represent a formal or analytic solution germ.
+
+The finite-tail assertion is thus constructive with exact rational
+checks, not merely a dimension argument. It explains why a full-jet
+interpretation of "non-symmetric stage10 on U" needs qualification.
+
 No conclusion is claimed on Exc_9, away from the covered symmetric
 neighborhoods, or for the global toroidal problem. The exceptional
 determinantal locus is the remaining near-symmetry question; rank loss

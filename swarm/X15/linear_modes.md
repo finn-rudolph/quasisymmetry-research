@@ -241,6 +241,30 @@ The affine translation seed
     chi=z+(x^2-y^2)/2, B=(x,-y,1), K=partial_z
 
 is on U at (1,2,0): F=x^2+y^2+1, G=2x^2-2y^2=-6 there,
-and grad F cross grad G=(0,0,-8xy)=(0,0,-16). It avoids the rational
+and grad F cross grad G=(0,0,-16xy)=(0,0,-32). It avoids the rational
 cylindrical coefficients and is suitable for an exact V(B) prolongation
 or witness-Jacobian certificate. This file makes no rank assertion for it.
+
+## Lemma LM6: the first nonzero strain is the correct branch variable
+
+Suppose that every formal (respectively analytic local) member of V(B0)
+is Killing. Consider a formal parameter family of exact witness solutions
+
+    B(epsilon)=B0+epsilon B1+...,
+    u(epsilon)=K+epsilon u1+... .
+
+Then every coefficient u_j is Killing; in particular the family has no
+nonzero formal strain. For a jointly analytic family the strain vanishes
+for all sufficiently small epsilon on its common local domain.
+
+Proof. The exact equations give div u_j=0 for every j. If m is the first
+index with S_{u_m} != 0, the epsilon^m coefficient of S_u B=0 is
+S_{u_m} B0=0, because every lower strain coefficient vanishes. Thus
+u_m lies in V(B0), contradicting the stated rigidity hypothesis. Equivalently
+an induction excludes each coefficient in turn. Joint analyticity makes
+the identically zero Taylor series of the strain an identically zero
+function. This argument does not claim anything about merely smooth
+parameter families flat to every order, or establish the V(B0) hypothesis
+at unspecified symmetric data. It explains why blowing up in strain is
+more intrinsic than normalizing a total jet displacement that can consist
+mostly of symmetric changes or unconstrained highest-degree coefficients.

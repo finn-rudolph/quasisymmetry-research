@@ -1,6 +1,6 @@
 # X15 working memory
 
-Status: active, round 2 (2026-11-15). Candidate local rigidity proof under audit. Read protocol,
+Status: active, round 3 (2026-11-15). Local rigidity theorem proved and synced. Read protocol,
 SEARCH_INSTRUCTIONS, mission, vacuum_U_background, M16 result/seeds/calibration,
 M18 theorem, X12 result and relevant referee/report passages in the prescribed
 order. All writes stay in X15; parent alone performs swarm/sw sync.
@@ -23,7 +23,8 @@ Evidence caveats: M16's symmetric rank 12–13 is numerical. Mod-p rank alone
 does not prove a rational upper bound. Sym_9 (jets of symmetric germs) must
 not be conflated with low-order symmetry: top-level kernel and transfer
 kernel directions may give exact nonsymmetric finite jets without any germ.
-No new lemma or obstruction is claimed yet.
+The generic local theorem is now proved; universal exceptional-data rigidity
+is not claimed.
 
 ## Round 1: exact ranks and a nonlinear manifold (not yet fully audited)
 
@@ -50,3 +51,28 @@ Literal mission case(a) needs correction: pi9(Z10) near these seeds has
 dimension29, whereas Sym9 has24; five highest-degree directions can break
 literal finite-jet symmetry with zero low strain. This is not a germ or
 the nonsymmetric branch sought by the swarm. Need state this explicitly.
+
+## Round 2: proof and independent rank certificates complete
+
+`theorem.md` proves: if rank J_L=n_L-(3L+14), all nearby stageL zeros have
+symmetric projection through L-2. This gives smooth and formal germ rigidity
+by shifting the base point. `symmetric_geometry.md` and `tail_geometry.md`
+independently audit the exact affine family and IFT step. `certify_ranks.py`
+uses independent factorial assembly; all18 certificates (three seeds,
+stages9-11, two primes) passed and save explicit nonzero minor determinants
+and row/column indices in `runs/rank_certificates.json`. The geometric upper
+bound makes these exact Q ranks, not merely modular evidence. All root runs
+finished. Theorem synced as LEMMA.
+
+Stage10 D Phi6 has exact rank12, normal dimension17, kernel5 (highest tails).
+Stage11 D Phi7 has rank13. Literal finite-jet exclusion is false universally;
+its five tail directions are eliminated one stage later near certified
+seeds. No nonzero-base-strain branch exists in these neighborhoods.
+
+`linear_modes.md` supplies exact strain/mode PDE reductions. Remaining
+near-symmetric problem is the explicit proper determinantal set Exc9 where
+all553-minors vanish. Need not solve nonlinear reduction at regular seeds.
+
+Current delegated computation: tail_audit owns sole heavy slot to construct
+an explicit rational stage10 tail curve and a stage11 obstruction. Parent
+will do a bounded exceptional-seed scan after this finishes, then consolidate.

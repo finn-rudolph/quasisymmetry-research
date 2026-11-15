@@ -1,0 +1,6 @@
+Assembled exact stage 11: 1166 1001
+Level-10 symbol rank: 171 free coordinates: 15
+G0,W0: -2 -24
+Selected Phi7 coefficient: ((0, 6, 1), -20160)
+Nonzero Phi7 coefficients: 15
+EXACT TAIL BRANCH CERTIFICATE PASSED swarm/X15/runs/tail_example.json seconds 1.802
