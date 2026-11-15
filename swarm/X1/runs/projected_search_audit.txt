@@ -1,0 +1,5 @@
+PROJECTED CHECKPOINT AUDIT PASS {'suffix': 'trust', 'corrections': 8, 'rawmax': '3.30444316E+5', 'weighted': '3.99093124E-8'}
+PROJECTED CHECKPOINT AUDIT PASS {'suffix': 'gradient', 'corrections': 40, 'rawmax': '3.63432167E+5', 'weighted': '2.12705241E-8'}
+PROJECTED CHECKPOINT AUDIT PASS {'suffix': 'curvature', 'corrections': 40, 'rawmax': '8.03344564E+5', 'weighted': '1.29202779E-8'}
+PROJECTED CHECKPOINT AUDIT PASS {'suffix': 'order2_trust', 'corrections': 40, 'rawmax': '1.04407826E+6', 'weighted': '1.06314991E-8'}
+ALL PROJECTED CHECKPOINTS PASS 4 seconds 7.11

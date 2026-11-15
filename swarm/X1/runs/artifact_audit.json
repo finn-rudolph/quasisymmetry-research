@@ -1,0 +1,31 @@
+{
+  "json_files_parsed": 126,
+  "largest_file": "swarm/X1/runs/J_N4_K75_p786433_s2_pl0_in0.npz",
+  "largest_bytes": 657865,
+  "report_links_checked": 36,
+  "certificate_records": [
+    {
+      "certificate": "certificate_control_K75.json",
+      "source": "swarm/X1/runs/decimal_N4_K75_pl1_extended.json",
+      "retained_planar_rows": 268,
+      "general_rows_by_reflection": 677,
+      "passed": true
+    },
+    {
+      "certificate": "certificate_control_K75_infl.json",
+      "source": "swarm/X1/runs/decimal_N4_K75_pl1_infl_extended.json",
+      "retained_planar_rows": 264,
+      "general_rows_by_reflection": 666,
+      "passed": true
+    },
+    {
+      "certificate": "certificate_control_N5_K15.json",
+      "source": "swarm/X1/runs/decimal_N5_K15_pl1_s43.json",
+      "retained_planar_rows": 34,
+      "general_rows_by_reflection": 92,
+      "passed": true
+    }
+  ],
+  "stop_flags": [],
+  "passed": true
+}

@@ -1,7 +1,7 @@
-# X1: local weak-QS tower — established results, pending final search outcome
+# X1: local weak-QS tower — finite S4 existence, higher S5 undecided
 
-This is a working summary. K16 continuation and refinement experiments
-are still in progress; this file is not the lane's completion signal.
+Final lane report. All computation runs have ended. Evidence levels and
+the limits of the finite-jet conclusions are stated below.
 
 ## Scope and decision
 
@@ -168,8 +168,17 @@ on identical row weights reached weighted3.99e-8, raw3.30e5. Forty cheaper
 steps using a model with the same objective gradient reached weighted
 2.13e-8, raw3.63e5. Forty further steps with a bounded nonlinear trial-error
 correction reached weighted1.29e-8, raw8.03e5. Those runs ended cleanly
-and produced no zero. A continuation in the newly normalized coordinates
-is now running; its outcome remains pending. See
+and produced no zero. Forty steps in the newly normalized coordinates
+also ended without a zero: its own weighted merit fell from1.24597e-8
+to1.06315e-8, while raw residual rose from8.09e5 to1.04408e6. Its weights
+differ from those in the preceding runs, so those weighted values are
+not directly comparable. Every physical guard remained inactive.
+
+The [260-digit endpoint audit](runs/projected_search_audit.json) recomputed
+all four trust endpoints and checked their saved weights, logs, units and
+coordinate conditions. The [final general check](runs/verify_final_K16_nonzero.txt)
+evaluated all107 K16 rows and confirms raw1.04408e6. No physical K16 zero
+has been obtained. See
 [projected_trust.md](projected_trust.md),
 [homotopy_search.md](homotopy_search.md),
 [the refined point](runs/homotopy_N5_K16_s200.json), and
@@ -178,8 +187,15 @@ is now running; its outcome remains pending. See
 Open: the S5 decision near K30; existence on a nonplanar stratum;
 compatibility through all radial orders; analytic convergence; a common
 periodic closed axis; and global toroidal realization. The optional
-periodic solver was not pursued. No FOUND or universal no-go is claimed.
+periodic solver was not pursued. The lane ends with higher S5 undecided:
+the tested continuation, projection, trust and coordinate-normalization
+routes have not supplied a successful next step. Their checkpoints are
+preserved, but none resolves a positive floor or excludes other branches.
+No FOUND or universal no-go is claimed.
 
 [REPRODUCE.md](REPRODUCE.md) gives the main validation commands.
 [NOTES.md](NOTES.md) records chronological choices and negative results.
-The final artifact integrity audit is pending until the active run ends.
+The [final artifact audit](runs/artifact_audit.json) passed JSON integrity,
+report-link checks, primary certificate/source consistency, contraction
+and self-map inequalities, and nonzero-unit bounds. All run files are
+below the protocol size limit, and no stop flag or active run remains.

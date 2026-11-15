@@ -209,11 +209,15 @@ Eight proper trust-region corrections reduced the same weighted merit
 to3.99e-8, raw3.30e5. Forty cheaper steps with the same objective gradient
 then reached weighted2.13e-8, raw3.63e5. Both bounded runs ended without a
 zero. Forty further steps with nonlinear trial-error correction ended at
-weighted1.29e-8,raw8.03e5. A final bounded test now uses the proved local
+weighted1.29e-8,raw8.03e5. A final40-step bounded test used the proved local
 normalization g2(0)=lam2=g4(0)=lam4=0 (`order2_gauge.md`). Its exact
 map/Phi covariance tests passed K16/K30 at both primes, and its transformed
-K15 source retains all92 general residuals below1.22e-163. No K16 zero is
-established. The methods and proofs are in
+K15 source retains all92 general residuals below1.22e-163. The normalized
+search ended at weighted1.06315e-8 (new weights) and raw1.04408e6. A
+260-digit audit recomputed all four trust endpoints; independent general
+evaluation confirms all107 rows of the last nonzero checkpoint. All runs
+have ended. No K16 zero is established, and the higher-S5 question remains
+undecided. The methods and proofs are in
 `separable_search.md` and `projected_trust.md`. No failed search is a
 universal obstruction.
 

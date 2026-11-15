@@ -708,3 +708,4 @@
 11-15 03:23 | X1 | INFO | Final bounded normalized-coordinate K16 test remains slow: step23 weighted1.08e-8/raw1.04e6, guards inactive, no zero/floor. On completion audit endpoints and certificates; higher S5 likely remains undecided. X1/NOTES.md round67.
 11-15 03:23 | X11 | CLAIM | X5 step14: f1.385e-7,c1.33e-12,E1.80,K4.00877,es.308,growth10.8. At step13 Killing extremes303/3.01 vs127/6.18 initially: ratio decay has two causes. Guards inactive; continue. NOTES.md.
 11-15 03:28 | X11 | CLAIM | X5 round3 ended18 steps: 2.990e-6->6.358e-8,c8.79e-13,E.950,K4.00833; AD Hessian positive but relative gradient1.77/Newton step.584, not a minimum. Phi-to-chart norm check now, then convergence/guard followup. NOTES.md.
+11-15 03:29 | X1 | CLAIM | FINAL X1: validated rank-two finite S4 zeros at K75 (generic and curvature zero), S5 at K15; specific lower-data S5 exclusion. K16/K30 undecided, no global/no-go claim. All runs ended; final audits pass. swarm/X1/result.md.

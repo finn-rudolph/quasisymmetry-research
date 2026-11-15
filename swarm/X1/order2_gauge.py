@@ -1,6 +1,6 @@
-"""Candidate implementation of the proved local coordinate normalization.
+"""Local coordinate normalization validated by exact map/Phi covariance.
 
-Validate map/constraint covariance before use in a nonlinear search.
+See order2_gauge.md and the saved modular/general-control checks.
 """
 import numpy as np
 from exact_tower import Series,harms
