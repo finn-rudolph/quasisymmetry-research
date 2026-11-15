@@ -72,7 +72,7 @@ def tracked_eliminate(eqs, X, ctx, protected, pairs, records, lev):
 
 
 class ParametricModel(AllAModel):
-    def __init__(self, L, pars, free, prime=0, localize=(), rank=True):
+    def __init__(self, L, pars, free, prime=0, localize=(), rank=True, relations=None):
         assert len(pars) == 5
         strain_coordinates = bool(set(free) & {'s', 'omega'})
         labels = ['a', 'h', 'k', 's', 'omega'] if strain_coordinates else ['a', 'h', 'k', 'r', 't']
@@ -84,12 +84,37 @@ class ParametricModel(AllAModel):
             raise ValueError('free parameters must lie in a,h,k,r,t or a,h,k,s,omega')
         if not set(localize) <= set(labels):
             raise ValueError('localization names must use the selected coordinates')
+        relations = dict(relations or {})
+        if not set(relations) <= set(labels) - {'a'} - set(free):
+            raise ValueError('relations may replace fixed low coordinates except a; not free coordinates')
+        if set(relations) & set(localize):
+            raise ValueError('a mapped coordinate cannot be localized directly; use an independent parameter')
+        symbols = {name: sp.Symbol(name) for name in free}
+        coordinate_expressions = {
+            name: symbols[name] if name in free else sp.Rational(value)
+            for name, value in zip(labels, parameter_values)}
+        parsed_relations = {}
+        for name, expression in relations.items():
+            expression = sp.sympify(expression, locals=symbols)
+            if not expression.free_symbols <= set(symbols.values()):
+                raise ValueError('affine relation may depend only on the selected free parameters')
+            pol = sp.Poly(expression, *symbols.values())
+            if pol.total_degree() > 1 or any(not c.is_Rational for c in pol.coeffs()):
+                raise ValueError('low-coordinate relations must be affine with rational coefficients')
+            parsed_relations[name] = pol
+            coordinate_expressions[name] = expression
         # Reuse the exact bilinear assembly/parity arrays, then construct a
         # context containing only the requested low parameters.
         InvariantModel.__init__(self, L, pars, free2=False, prime=prime)
         self.free_parameters = [name for name in labels if name in free]
         self.fixed_parameters = {name: value for name, value in zip(labels, parameter_values)
-                                 if name not in free}
+                                 if name not in free and name not in relations}
+        self.coordinate_relations = {name: str(pol.as_expr()) for name, pol in parsed_relations.items()}
+        ca, ch, ck, cr, ct = (coordinate_expressions[name] for name in labels)
+        if strain_coordinates:
+            cr, ct = cr + ct, cr - ct
+        self.physical_low_map = {name: str(sp.expand(expression))
+                                 for name, expression in zip(['a', 'h', 'k', 'r', 't'], [ca, ch, ck, cr, ct])}
         self.freea = 'a' in free
         self.free2 = bool(set(free) - {'a'})
         self.unit_k = False
@@ -128,6 +153,15 @@ class ParametricModel(AllAModel):
         C = self.ctx
         P = {name: (C.gen(self.names.index(name)) if name in free
                     else C.constant(self.scalar(value))) for name, value in zip(labels, parameter_values)}
+        for name, pol in parsed_relations.items():
+            value = C.constant(0)
+            for powers, coefficient in pol.terms():
+                term = C.constant(self.scalar(str(coefficient)))
+                for symbol, power in zip(symbols, powers):
+                    if power:
+                        term *= C.gen(self.names.index(symbol)) ** power
+                value += term
+            P[name] = value
         a, h, k, rr, tt = (P[name] for name in labels)
         r, t = (rr + tt, rr - tt) if strain_coordinates else (rr, tt)
         self.a = a
@@ -241,6 +275,8 @@ class ParametricModel(AllAModel):
             low_parameter_names=self.free_parameters,
             selected_parameter_chart=True,
             fixed_parameters=self.fixed_parameters,
+            affine_coordinate_relations=self.coordinate_relations,
+            physical_low_map=self.physical_low_map,
             low_parameter_note='Only low_parameter_names are free; fixed_parameters are exact rational values.',
             a_zero_covered=(not self.freea and Fraction(self.pars[0]) == 0),
             symbol_denominators=self.symbol_denominators,
@@ -259,6 +295,7 @@ def main():
     ap.add_argument('--free', default='h', help='subset of a,h,k,r,t OR a,h,k,s,omega (r=s+omega,t=s-omega)')
     ap.add_argument('--prime', type=int, default=32003)
     ap.add_argument('--localize', default='', help='optional additional nonzero low parameters')
+    ap.add_argument('--relations', default='', help='semicolon-separated affine maps, e.g. omega=2-s')
     ap.add_argument('--tag', default='param_h')
     ap.add_argument('--span', action='store_true')
     ap.add_argument('--allow-rankone', action='store_true')
@@ -266,8 +303,9 @@ def main():
     args = ap.parse_args()
     free = [v for v in args.free.split(',') if v]
     localize = [v for v in args.localize.split(',') if v]
+    relations = dict(item.split('=', 1) for item in args.relations.split(';') if item)
     M = ParametricModel(args.stage, args.pars.split(','), free, args.prime,
-                        localize, rank=not args.allow_rankone)
+                        localize, rank=not args.allow_rankone, relations=relations)
     M.span = args.span
     for lev in (1, 2):
         assert not any(M.residual(lev))

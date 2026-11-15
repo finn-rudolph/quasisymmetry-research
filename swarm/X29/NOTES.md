@@ -68,3 +68,17 @@ Tools ready and small tests passed: parameter_eliminate.py (block
 projection or generic parameter field, optional exact lift certificate),
 basis_dimension.py (completed msolve leading-ideal active dimension),
 bezout_certificate.py (Q lift verified independently with flint).
+
+Round1 completed, all8 model/solver pairs ended: generic g1 and a0_1
+unit at both primes; h0_1 and s0_1 timed out at both primes. s0_1 has
+analytic real existence by the separate theorem, but its full active
+core dimension was NOT computed. No nonunit completed basis returned.
+Summary runs/sweep1.json. Q regeneration of a0_1 is now running, then
+the smallest useful stage and exact certificate will be tested.
+
+New affine parameter charts pass exact-Q stage6 checks (196 original
+rows): a0,h=k1,r2,t=2s-2, s!=0; and h also free, h*s*W!=0.
+Command uses --free s (or h,s) --localize s (or h,s)
+--relations omega=2-s. Metadata physical_low_map records this precisely.
+Next rounds include these1/2parameter charts and seeded rational sweep
+via sweep_q.py (build each Q slice once, reduce coefficients explicitly).

@@ -1,0 +1,6 @@
+CASE a0s arithmetic Q
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 27, "seconds": 0.0033774375915527344}
+{"level": 4, "compatibility_only": false, "equations": 1, "active": 1, "substitutions": 0, "max_degree": 1, "terms": 2, "Xterms": 85, "seconds": 0.007049083709716797}
+{"level": 5, "compatibility_only": false, "equations": 1, "active": 1, "substitutions": 2, "max_degree": 1, "terms": 2, "Xterms": 463, "seconds": 0.04102063179016113}
+{"level": 6, "compatibility_only": false, "equations": 1, "active": 1, "substitutions": 2, "max_degree": 1, "terms": 2, "Xterms": 2365, "seconds": 0.12976646423339844}
+PASSED a0s 196 full original rows exactly zero

@@ -17,11 +17,16 @@ choices = {
     's': (['s'], ['s']),
     'hs': (['h', 's'], ['h', 's']),
     'a': (['a'], []),
+    'a0s': (['s'], ['s']),
+    'a0hs': (['h', 's'], ['h', 's']),
 }
 for case in args.cases.split(','):
     free, units = choices[case]
     print('CASE', case, 'arithmetic', args.prime or 'Q', flush=True)
-    M = ParametricModel(6, ['1'] * 5, free, prime=args.prime, localize=units)
+    a0 = case.startswith('a0')
+    pars = ['0', '1', '1', '2', '1'] if a0 else ['1'] * 5
+    relations = {'omega': '2-s'} if a0 else None
+    M = ParametricModel(6, pars, free, prime=args.prime, localize=units, relations=relations)
     M.span = True
     for lev in (1, 2):
         assert not any(M.residual(lev))
@@ -29,7 +34,16 @@ for case in args.cases.split(','):
         M.step(lev)
         if lev == 3:
             M.use_rank_chart()
-    assert not M.eqs, [str(e) for e in M.eqs]
+    sub = list(M.ctx.gens())
+    if a0:
+        expected_W = (4 * M.ctx.gen(M.names.index('h')) - 8 if 'h' in free
+                      else M.ctx.constant(M.scalar(-4)))
+        assert M.ranktwo() == expected_W
+        sub[M.names.index('rankW')] = expected_W
+        if case == 'a0s':
+            sub[M.names.index('iv_rankW')] = M.ctx.constant(M.scalar('-1/4'))
+    red = lambda e: laurent_reduce(e.compose(*sub), M.pairs, M.ctx)
+    assert not any(red(e) for e in M.eqs), [str(e) for e in M.eqs]
     # Assemble the full, unfiltered original system anew; do not use the
     # invariant row mask or the model's filtered equation dictionary.
     S, terms, linear = assemble(6)
@@ -41,12 +55,15 @@ for case in args.cases.split(','):
         residual[row] += M.scalar(value) * M.X[cc]
     row = S.rows.index(('dot', 1, 0, S.R.idx[(0, 0, 0)]))
     residual[row] -= 1
-    bad = [i for i, e in enumerate(residual) if laurent_reduce(e, M.pairs, M.ctx)]
+    bad = [i for i, e in enumerate(residual) if red(e)]
     assert not bad, [(i, S.rows[i]) for i in bad[:10]]
     assert not any(v['variable'] in free for v in M.pivot_records)
     rec = dict(case=case, prime=args.prime, stage=6, raw_row_count=len(residual),
-               all_original_rows_zero=True, remaining_equations=0,
+               all_original_rows_zero=True, remaining_equations_after_rank_relation=0,
+               retained_rank_relations=[str(e) for e in M.eqs],
                selected_parameters=free, fixed_parameters=M.fixed_parameters,
+               physical_low_map=M.physical_low_map,
+               affine_coordinate_relations=M.coordinate_relations,
                inverse_relations=[f'{M.names[j]}*{M.names[k]}=1' for j, k in M.pairs],
                low_parameters_never_substituted=True,
                symbol_denominators=M.symbol_denominators,

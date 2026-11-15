@@ -96,3 +96,47 @@ remained protected. Records: `runs/parametric_check_s_p0.json`,
 `runs/parametric_check_hs_p0.json`, and `runs/parametric_check_a_p0.json`.
 All these checks ended; they are validation of the stage-six algebra, not a
 stage-eleven existence or exclusion result.
+
+## Affine low-coordinate relations (added for the a=0 chart)
+
+The exporter now accepts rational affine relations among the selected
+coordinates via `--relations`, with semicolons between multiple relations.
+Targets must be fixed coordinates, cannot be a, and may depend only on the
+chosen independent free parameters. For example,
+
+```sh
+--pars 0,1,1,2,1 --free s --localize s --relations omega=2-s
+```
+
+has the exact physical low map
+
+    a=0, h=1, k=1, r=2, t=2s-2.
+
+Here `s=(r+t)/2` is the genuine strain coordinate; `omega=2-s` is derived
+and is not counted as free or fixed. The chart covers precisely the
+nonzero-strain part of the raw t line, namely t != -2. Its rank is
+W=4k^2(h-r)=-4, so rank two is automatic in characteristic zero and odd
+characteristics. The original raw line `--free t` remains available and
+includes the Killing point t=-2.
+
+The two-parameter variant `--free h,s --localize h,s --relations omega=2-s`
+has physical a=0,k=1,r=2,t=2s-2 and W=4(h-2). It excludes h=0 and s=0
+explicitly, and W localization additionally excludes h=2. To retain h=0,
+use only `--localize s`; this may have larger expressions.
+
+Metadata gives `affine_coordinate_relations` and the authoritative
+`physical_low_map` for all five physical low coordinates. Derived
+coordinates are removed from `fixed_parameters`. Every selected free
+coordinate remains protected during elimination. Mapping a is rejected
+because the current symbol solver would otherwise need a different first-
+jet parameterization. Direct localization of a mapped coordinate is also
+rejected; it requires a polynomial inverse chart not implemented here.
+
+Lightweight exact-Q stage-six checks passed for both the one-parameter
+line (`a0s`) and the two-parameter plane (`a0hs`). All 196 original
+unfiltered rows vanish identically. The only retained algebraic equation
+is the rank-coordinate relation W=-4 or W=4(h-2); substituting that exact
+relation removes it. Audit records are
+`runs/parametric_check_a0s_p0.json` and
+`runs/parametric_check_a0hs_p0.json`. All audit processes ended in less
+than a second of computation per chart.
