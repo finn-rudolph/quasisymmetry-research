@@ -86,3 +86,30 @@ Exact second-derivative formulas and proofs: hessian.md, manifold.md,
 highprec.md. The exact symbol-rank lemma and interval local exclusion are
 separate in extension_certificate.md. No finite-jet result supplies nested
 tori, convergence of an infinite formal series, or a FOUND equilibrium.
+
+## Subsequent high-precision continuation and explicit conditions
+
+hp_small (120 digits) accepted6 steps to1.09931306525e-8. It was stopped
+at a complete checkpoint to use the tangent predictor. hp_predict (80 digits)
+reproduced that checkpoint to over60 digits, then completed24 steps to
+8.66345944487e-9, lower constraints5.04e-55, G=-.114158,E=.0745111,
+K3=.00353713. The endpoint is nonstationary with an indefinite chart Hessian.
+These steps all retained the same positive G/E/K3 thresholds.
+
+M18 identified the explicit condition Phi=[Delta(u.gradF)]_6. X12's
+compatibility.md proves all-level real sufficiency without modular rank
+assumptions and derives a constant metric making28 explicit quadratic
+residuals EXACTLY equivalent to the old235-row minimized objective in the
+canonical B0=e_z gauge. projection.py implements this reduction and lifts
+saved points back to full stage10 coefficient vectors.
+
+check_projection.py PASSED at80 digits: value difference5.74e-80,
+gradient1.37e-72,Hessian1.40e-67, full reconstructed residual difference
+5.82e-80. Full runtime31.96s and explicit31.78s: no claimed speed advantage.
+An independent FD audit of the explicit representation at epsilon1e-7
+passes with relative H-vector error7.13e-5. Subsequent hp_explicit continuation
+uses the same objective and guards. Its current status is in NOTES.md.
+
+M18 also found numerical stellarator-symmetric stage10 jets at G=0 and
+reported tangent evidence against a local branch into G!=0. This is outside
+X12's requested stratum and does not settle it; M18 is working that branch.

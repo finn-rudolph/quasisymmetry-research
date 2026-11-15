@@ -145,6 +145,8 @@ class HP:
         K=V.transpose()*R*W;fiber_response=Gram.solve(K.transpose())
         H=D.transpose()*D+V.transpose()*R*V-K*fiber_response;g=D.transpose()*r
         tangent=V-W*fiber_response
+        residual_derivative=D-A*fiber_response
+        GN=residual_derivative.transpose()*residual_derivative
         phi=(r.transpose()*r)[0,0]/2
         AN=Jf*N;span=upper(AN-A*Gram.solve(A.transpose()*AN));fullorth=upper(AN.transpose()*r)
         fiber_constraint_defect=upper(C*N)
@@ -155,7 +157,7 @@ class HP:
         self.calls+=1
         return dict(q=q.copy(),x=x,phi=phi,g=g,H=H,res=arb(2*phi).sqrt(),raw=max(abs(v).upper() for v in F),constraints=upper(c),
                     orth=upper(A.transpose()*r),fiber_span_defect=span,fiber_full_orthogonality=fullorth,fiber_constraint_defect=fiber_constraint_defect,guards=guards,metrics=metrics,seconds=time.time()-started,ncorrect=ncorrect,
-                    float_g=floats(g).ravel(),float_H=floats(H),tangent=tangent)
+                    float_g=floats(g).ravel(),float_H=floats(H),float_GN=floats(GN),tangent=tangent,residual_vector=r,residual_derivative=residual_derivative)
 
 def predict(c,p):
     """First derivative of the optimized constrained graph, modulo null fiber."""
@@ -167,7 +169,7 @@ def main(args):
     out=Path('swarm/X12/runs')/tag
     def save(c,status):
         if P.projection is not None:c=P.projection.lift(P,c)
-        rec=dict(stage=10,source=source,method=f'{ctx.dps}-digit Arb polynomial graph and exact Hessian',precision_digits=ctx.dps,status=status,free_columns=P.free,
+        rec=dict(stage=10,source=source,method=f'{ctx.dps}-digit Arb polynomial graph and exact Hessian',precision_digits=ctx.dps,status=status,free_columns=P.free,step_model=os.environ.get('X12_STEP','exact'),
                  objective_representation='explicit28-equivalent-metric' if P.projection is not None else 'all235',fiber_active=P.nactive,fiber_size=P.nfiber,
                  weighted_residual=str(c['res']),max_raw_residual=str(c['raw']),constraints=c['constraints'],fiber_orthogonality=c['orth'],fiber_span_defect=c['fiber_span_defect'],fiber_full_orthogonality=c['fiber_full_orthogonality'],fiber_constraint_defect=c['fiber_constraint_defect'],
                  gradient=c['float_g'].tolist(),hessian=c['float_H'].tolist(),hessian_eigenvalues=np.linalg.eigvalsh(c['float_H']).tolist(),
@@ -181,7 +183,8 @@ def main(args):
         print('SAVE',json.dumps({k:v for k,v in rec.items() if k not in ['coefficients','history','hessian','gradient']}),flush=True)
     print('INITIAL',str(c['res']),'constraints',c['constraints'],'orth',c['orth'],'eval seconds',c['seconds'],flush=True);save(c,status)
     for it in range(budget):
-        g=c['float_g'];H=(c['float_H']+c['float_H'].T)/2
+        g=c['float_g'];hstep=c['float_GN'] if os.environ.get('X12_STEP','exact')=='gn' else c['float_H']
+        H=(hstep+hstep.T)/2
         # Remove the objective magnitude from the trust eigensolver's absolute
         # regularization floor; this is the identical quadratic subproblem.
         scale=max(np.max(abs(H)),np.linalg.norm(g),1e-300)

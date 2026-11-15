@@ -108,3 +108,12 @@ the new level10 coefficients and check the full235 residual. check_projection.py
 compares the complete objective, gradient and Hessian against the original
 implementation at the same free coordinates. Consult NOTES.md for whether
 that implementation audit has completed before relying on numerical output.
+
+An optional follow-up comparison (`X12_STEP=gn`) can use the Gauss-Newton
+trial model while still computing/reporting the exact Hessian. It is not
+the default. With Vopt defined above, the exact residual derivative is
+Dopt=Df*Vopt=D-A*G^-1*K^T (K=V^T R W), so its trial Hessian is Dopt^T Dopt.
+This variant is intended only to test whether negative-curvature graph
+steps are causing repeated costly rejections during nonstationary descent.
+It cannot certify a minimum; the exact Hessian and all original feasibility
+checks remain mandatory. At writing, no GN variant has been run.

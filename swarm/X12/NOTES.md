@@ -1,7 +1,7 @@
 # X12 memory
 
-Status: active high-precision continuation; hp_predict (session7841) is running.
-Best verified numerical stage10 weighted residual about1.010e-8, not zero.
+Status: active high-precision continuation; hp_explicit (session37892) is running.
+Best verified numerical stage10 weighted residual8.66346e-9, not zero.
 Exact symbol rank proved; interval local nonextension box radius1e-3 and raw
 residual>.33008 established. Full stage10 existence/minimum/boundary question
 remains open. Latest continuation notes are at the END of this file.
@@ -82,3 +82,5 @@ hp_predict completed24 steps (session7841 exit0): R8.66345944487e-9, rawmax3.980
 Explicit reduction AUDIT PASSED at80 digits (check_projection.txt/json): residual difference5.74e-80, gradient difference1.37e-72, Hessian difference1.40e-67; reconstructed full235 residual difference5.82e-80. Full19 fiber span defect3.67e-70, C*N1.60e-75. Runtime31.96s full vs31.78s explicit: NO material speed improvement yet; constraint solves dominate. Pointwise outward LDL finds a negative final pivot; Newton correction infinity .0338, not stationary. Next ACTIVE: explicit finite-difference audit at epsilon1e-7 (hp_explicit_hessian). After pass, continue same guarded objective using explicit form. M18's G=0 stage10 solutions and tangent analysis were read; already outside U, and M18 is handling that branch, so do not duplicate it.
 
 Explicit weakest-direction FD audit PASSED (hp_explicit_hessian.txt/json): epsilon1e-7, Hessian-vector relative error7.13e-5; directional curvature -7.19445227e-14 vs analytic -7.19445484e-14. Source hp_predict endpoint, reselected polynomial chart. Next ACTIVE: hp_explicit40, same exact objective and guard thresholds,80 digits, initial radius.0015. Full235 reconstruction and all-fiber audits now run at checkpoints; no claim of a speed gain or stationary minimum. All previous own runs have ended.
+
+hp_explicit stopped at its complete checkpoint after step5 (subsequent trials were rejected): R8.28589278659e-9, G=-.114808,E=.0729259,K3=.00349697, all strict. Exit130; artifact status explicitly says saved checkpoint and GN comparison next. Exact graph Hessian negative-curvature trials repeatedly overpredict decreases even at radius.00193; this suggests testing a different trial model, not a mathematical obstruction. Optional X12_STEP=gn implemented: Dopt=D-A G^-1 K^T, GN=Dopt^T Dopt; exact Hessian still computed/reported. ACTIVE next: check_residual_derivative.py at80 digits, eps1e-7. Only if passed, run a short GN comparison from hp_explicit. No root/minimum/boundary established.
