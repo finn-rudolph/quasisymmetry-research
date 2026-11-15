@@ -1,0 +1,4 @@
+REFINED INITIAL POINT swarm/X1/runs/homotopy_N5_K16_s200.json tau 0.99920654296875000 parent_summary swarm/X1/runs/homotopy_K16_segment2_summary.json
+attempt tau status objective_max physical_max sig1 kap0 j1 P1 max_abs_coefficient max_change_from_padded_seed
+101 0.99950408935546875 auxiliary_stopped_at_checkpoint 2.58164E+8 2.63030E+8 0.989223 0.900375 0.209345 0.945956 1.15062E+10 1.19356E+7
+CHECKPOINT AUDIT PASS {'tau': '0.99920654296875000', 'next_step': '0.000148773193359375', 'accepted': 'swarm/X1/runs/homotopy_N5_K16_s200.json', 'physical_endpoint_reached': False, 'records': 1}

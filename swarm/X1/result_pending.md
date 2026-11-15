@@ -1,7 +1,7 @@
 # X1: local weak-QS tower — established results, pending final search outcome
 
-This is a working summary. The K16 homotopy is still running; this file is
-not the lane's completion signal.
+This is a working summary. K16 continuation and refinement experiments
+are still in progress; this file is not the lane's completion signal.
 
 ## Scope and decision
 
@@ -148,10 +148,14 @@ floor. Fixing all four physical parameters at K22 caused a rank defect
 removed by freeing parameters; that defect was not a full-system
 obstruction.
 
-The residual homotopy outcome is still pending. Its auxiliary points
-satisfy F(x)=(1-tau)Fseed, so tau<1 points are not physical zeros. See
-[homotopy_search.md](homotopy_search.md) and
-[the live log](runs/phi6_homotopy_K16.txt).
+The residual homotopy reached an auxiliary point at tau=0.99920654296875
+with objective3.60e-105 but physical residual2.68913e8. Its auxiliary
+targets scale the computed seed residual, so tau<1 points are not physical
+zeros. The original and resumed drivers have ended cleanly. A separate
+full projected-Jacobian refinement is being validated; its outcome is
+pending. See [homotopy_search.md](homotopy_search.md),
+[the refined point](runs/homotopy_N5_K16_s200.json), and
+[the preserved segment summary](runs/homotopy_K16_segment3_summary.json).
 
 Open: the S5 decision near K30; existence on a nonplanar stratum;
 compatibility through all radial orders; analytic convergence; a common

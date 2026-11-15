@@ -1,0 +1,26 @@
+{
+  "status": "stopped_at_checkpoint",
+  "tau_reached": "0.99920654296875000",
+  "next_step": "0.000148773193359375",
+  "minimum_step": "1E-7",
+  "stop_reason": "stop_file",
+  "base_source": "swarm/X1/runs/decimal_N5_K15_pl1_s43.json",
+  "accepted_source": "swarm/X1/runs/homotopy_N5_K16_s200.json",
+  "records": [
+    {
+      "attempt": 101,
+      "tau_target": "0.99950408935546875",
+      "step_used": "0.00029754638671875",
+      "endpoint_gap": "0.0001",
+      "status": "auxiliary_stopped_at_checkpoint",
+      "objective_rawmax": "258163663.70466719091600298258893336913171949750562773549899263550783515472273991996452372959272405752655028099671225266280334502706553251974",
+      "physical_rawmax": "263030483.04687606373270856929381643208386282611052864448591353968278381919285971275662095576224016586857528516713211764795954433561790522134",
+      "iterations": 12
+    }
+  ],
+  "seconds": 246.76688198800548,
+  "initial_tau": "0.99920654296875000",
+  "initial_step": "0.00029754638671875",
+  "initial_source": "swarm/X1/runs/homotopy_N5_K16_s200.json",
+  "parent_summary": "swarm/X1/runs/homotopy_K16_segment2_summary.json"
+}

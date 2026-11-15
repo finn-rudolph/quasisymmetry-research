@@ -56,7 +56,11 @@ additional lower-data Jacobian per effective affine coordinate.
 `check_projected_formula.py` passed a nonzero-residual nonlinear example:
 the complete projected derivative agrees with centered differences to
 5.5e-79, and the least-squares step satisfies its normal equations below
-1e-120. This light algebra test is not a tower validation. The prepared
-`check_projected_tower.py` must pass before using the new solver; that
-heavy check is pending while the homotopy runs. No result from the new
-solver is claimed at this stage.
+1e-120. The subsequent `check_projected_tower.py` PASSED at the physical
+S5 K16 map after affine refitting: all three centered directional errors
+were below4e-62 at140-digit arithmetic, while the residual-dependent
+Jacobian correction had maximum magnitude2.405e-4. The projected residual
+was orthogonal to the affine columns to6.5e-142. This is a numerical
+derivative validation, not a zero or existence certificate. Files:
+`runs/check_projected_tower.json/.txt`. A bounded physical search with the
+new solver is now in progress; no result is claimed yet.
