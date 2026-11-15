@@ -238,7 +238,7 @@ rules. Same protocol and standards as above.
 
 | ID | Topic | Aim | Start |
 |---|---|---|---|
-| M20 | The intrinsic frame (F, G, chi): u = d/dchi, flat metrics with three fixed entries; formal integrability (Cartan-Kaehler / prolongation): rigidity, existence, or a precise reduction (Claude, Fable) | prove | 15 Nov (cores 16-19), paused ~10:05, resumed ~11:50 |
+| M20 | The intrinsic frame (F, G, chi): u = d/dchi, flat metrics with three fixed entries; formal integrability (Cartan-Kaehler / prolongation): rigidity, existence, or a precise reduction (Claude, Fable) | prove | 15 Nov (cores 16-19), paused ~10:05, resumed ~11:50, ended: normal forms, flow form, closed-form compatibility; no decision |
 | M21 | An identity among the 28 stage-10 conditions [Delta(u.grad F)]_6 on Z_9 cap U (second-generation transfer, strain form, weights, real positivity) (Claude, Fable) | prove | 15 Nov (cores 12-15), paused ~10:05, resumed ~11:50, ended: strain form, C2, finite type, Lemma F; stage 10 undecided (core at levels 3-5) |
 | X15 | Near the symmetric locus: linearised non-symmetric modes and Lyapunov-Schmidt at Sym cap U; local rigidity or a branch (Codex, gpt-6-astra ultra) | prove / construct | 15 Nov (cores 0-5), ended: rigidity near regular symmetric points |
 | X16 | Solutions invariant under non-isometric groups (isometry + chi-scaling, homotheties): reduced systems in 2 variables or ODEs; exact non-symmetric germs on U or obstructions (Codex, gpt-6-astra ultra) | construct / prove | 15 Nov (cores 6-11), ended: restricted exclusions, no candidate |

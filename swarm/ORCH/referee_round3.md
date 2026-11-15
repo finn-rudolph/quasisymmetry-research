@@ -1171,3 +1171,26 @@ specialisation on P = 2, z = nu obstructed at second order), `vacuum_near_circle
   obstructed at second order in eps, generically and on both exceptional divisors.
 - Open: other eta (only eta = -1 treated), other modes and asymmetric bases, resonant beta branches, the 3D-axis
   conditions' zero set or a sign argument.
+
+## M20 (Claude, Fable; vacuum class (b) on U in intrinsic frames), ended 15 Nov
+
+Rerun here: `check_seed.py` (normal-form relations and the flow form hold exactly on the translation seed),
+`verify_L1.py` (the first hidden condition is linear in the strain modulo Codazzi: identity residual 0; normalisations
+of the Codazzi coefficients reproduced).
+
+- **Normal forms (coordinates (psi, chi, t), grad psi = u x B, u = d_chi, unit Jacobian: g = dchi^2/F + dpsi^2/p +
+  (p/F)(dchi - F dt + F mu dpsi)^2 with two unknowns p = |u x B|^2, mu; u Killing iff p_chi = mu_chi = 0): ACCEPTED**
+  (machine Ricci checks by the lane; seed check reproduced). Confirms the orchestrator's (F, G, chi) derivation and
+  reduces its two-variable data to one free function psi(F, G).
+- Flow form (maps Y with Y_t x Y_psi = Y_t + F Y_chi, det DY = 1): ACCEPTED (seed check reproduced).
+- **Compatibility conditions in closed form: on chi-level sets the Ricci equations split into evolution, Gauss,
+  Codazzi and one condition without chi-derivatives, 2 kappa - Lap N / N = c(psi, t) (N = F^(-1/2)); the genuine
+  conditions are its chi-derivatives, the first linear in the strain modulo Codazzi (exact), the second a linear
+  elliptic equation for the strain energy on each level set: ACCEPTED in outline.** Consistent with M21's Lemma A
+  (minus the linearised Ricci(B,B)).
+- Fixed-F first-order deformations = V(B): accepted in outline. Hence rigidity on U <=> F(psi, t) determines the field
+  up to rigid motion and a discrete choice.
+- Counts: M16's dimensions recovered by hand (CLAIM, float ranks to stage 7).
+- Positivity search: negative (recorded honestly in `result.md` Sec. 4: refined Kato only; a convexity condition
+  that applies only to closed u-orbits, i.e. the toroidal problem; a Weitzenboeck form with no contradiction).
+- Status: reduction, no decision. Rigidity on U <=> emptiness of the real non-symmetric part of M21's core.
