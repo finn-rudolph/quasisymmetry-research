@@ -74,3 +74,37 @@ fiber directions, rather than235 equations on205 fiber directions. The
 active rank14 is a numerical observation to check, not an assumption of
 the lemma. Changing to this objective changes the norm on the compatibility
 cokernel and hence can change positive minima; zeros are exactly equivalent.
+
+## Preserve the original weighted objective exactly
+
+The explicit reduction need not change the objective norm. Let T=[S;C]
+be the64x235 full cokernel operator at B0=e_z, and W the original positive
+diagonal row weights. The symbol image is ker T by the proved rank statement;
+in particular it is independent of u0 as long as u0!=0. For a stage9 point
+with Phi=C b, the minimal weighted level10 residual over new coefficients is
+
+    min_y ||W (A y+b)||^2 = Phi^T H Phi,
+    H = lower-right28x28 block of (T W^(-2) T^T)^(-1).
+
+Proof. Write r=A y+b. Its constraints are T r=(0,Phi). Orthogonal least
+norm solution in the W metric is
+
+    r*=W^(-2) T^T (T W^(-2) T^T)^(-1) (0,Phi).
+
+Every other admissible r differs by an element of ker T=im A. Pythagoras
+in the positive W metric proves the formula. T has full row rank, hence
+its weighted Gram matrix and its inverse are positive definite; so is the
+stated principal block H. QED.
+
+projection.py builds integer S,C, computes this metric in Arb, and uses a
+Cholesky factor R with R^T R=H. The28 residuals R*Phi therefore represent
+the SAME squared objective as the original235 residuals after eliminating
+the186 new variables, on Z9. Only14 of the19 stage9 high directions need
+be eliminated numerically. The code reconstructs the level10 coefficients
+for saved artifacts using a171-column square symbol solve and explicitly
+checks agreement of the full235 weighted residual with the28-row objective.
+The polynomial graph Hessian remains the same Schur/Lagrange formula.
+
+The formula is proved; its implementation requires comparison against the
+independent all235 implementation before use. Current implementation and
+validation status are recorded in NOTES.md and runs/.

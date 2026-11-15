@@ -38,7 +38,7 @@ class PlainGuards:
         return np.array([m[0]**2-1,(m[1]/t[0])**2-1,self.sign*m[2]/t[1]-1,(m[3]/t[2])**2-1,(m[4]/t[3])**2-1])
 
 class HP:
-    def __init__(self,source):
+    def __init__(self,source,explicit=None):
         ctx.dps=int(os.environ.get('X12_DPS','120'));assert ctx.dps>=80
         self.ctol=10.**(-min(70,ctx.dps-30))
         self.source=source;self.E=E=Model(source);self.Q=Q=E.Q;self.S=S=Q.S;n=S.nunk
@@ -58,9 +58,18 @@ class HP:
         _,_,p=qr(Sch[rest],pivoting=True,mode='economic');self.ldep=lo[p[:126]].tolist();self.free=lo[p[126:]].tolist()
         assert len(self.free)==9 and len(self.hfree)==19
         self.dep=self.ldep+self.hdep;self.sc=[arb(float(Q.cs[i])) for i in self.free]
-        N=np.zeros((n,205));N[self.hfree,np.arange(19)]=1;N[self.hdep,:19]=-solve(C[np.ix_(self.hr,self.hdep)],C[np.ix_(self.hr,self.hfree)])
-        N[top,19+np.arange(len(top))]=1;self.top=top.tolist()
-        _,_,p=qr((Q.rs[self.fr,None]*J[self.fr])@N,pivoting=True,mode='economic');self.factive=p[:185].tolist()
+        explicit=bool(int(os.environ.get('X12_EXPLICIT','0'))) if explicit is None else explicit
+        self.projection=None
+        if explicit:
+            from projection import Explicit
+            assert np.array_equal(X[[0,1,2,4,5]],[0,0,1,0,1])
+            self.projection=Explicit(S,Q,J)
+        self.nfiber=19 if explicit else 205;self.nactive=14 if explicit else 185
+        N=np.zeros((n,self.nfiber));N[self.hfree,np.arange(19)]=1;N[self.hdep,:19]=-solve(C[np.ix_(self.hr,self.hdep)],C[np.ix_(self.hr,self.hfree)])
+        self.top=[] if explicit else top.tolist()
+        if not explicit:N[top,19+np.arange(len(top))]=1
+        FJ=self.projection.Rfloat@J[self.fr] if explicit else Q.rs[self.fr,None]*J[self.fr]
+        _,_,p=qr(FJ@N,pivoting=True,mode='economic');self.factive=p[:self.nactive].tolist()
         _,terms,linear=assemble(10)
         self.terms=[(r,c,u,arb(v.numerator)/v.denominator) for (r,c,u),v in terms.items() if v];self.linear=linear
         self.crmap={r:i for i,r in enumerate(self.cr)}
@@ -69,7 +78,10 @@ class HP:
         if 'Arb polynomial' not in data.get('method',''):
             th[3]=min(th[3],data.get('metrics',[0,0,0,0,.003])[4]/4)
         self.G=PlainGuards(E,th);self.calls=0
-        print('CHART free',self.free,'dep',len(self.dep),'rank435+126, fiber185','guards',th,flush=True)
+        print('CHART free',self.free,'dep',len(self.dep),'rank435+126, fiber',self.nactive,'of',self.nfiber,'guards',th,flush=True)
+    def objective(self,F,J):
+        if self.projection is not None:return self.projection.values(F,J)
+        return acol([F[i]*w for i,w in zip(self.fr,self.ws)]),arb_mat([[J[i,j]*w for j in range(self.n)] for i,w in zip(self.fr,self.ws)])
     def equations(self,x,jac=False):
         F=[arb(0) for _ in self.S.rows];F[0]=arb(-1);J=arb_mat(self.S.neq,self.n) if jac else None
         for r,c,u,v in self.terms:
@@ -102,18 +114,16 @@ class HP:
         raise ArithmeticError('stage9 chart corrector failed: '+str(err))
     def evaluate(self,q,guess=None):
         started=time.time();x,F,J,C,ncorrect=self.correct(q,self.start if guess is None else guess)
-        AR=sub(C,self.hr,self.hdep);Nh=AR.solve(-sub(C,self.hr,self.hfree));N=arb_mat(self.n,205)
+        AR=sub(C,self.hr,self.hdep);Nh=AR.solve(-sub(C,self.hr,self.hfree));N=arb_mat(self.n,self.nfiber)
         for k,i in enumerate(self.hfree):N[i,k]=1
         for k,i in enumerate(self.hdep):
             for l in range(19):N[i,l]=Nh[k,l]
         for k,i in enumerate(self.top):N[i,19+k]=1
         W=sub(N,range(self.n),self.factive)
-        Jf=arb_mat([[J[r,j]*w for j in range(self.n)] for r,w in zip(self.fr,self.ws)])
-        f=acol([F[r]*w for r,w in zip(self.fr,self.ws)]);A=Jf*W;Gram=A.transpose()*A
+        f,Jf=self.objective(F,J);A=Jf*W;Gram=A.transpose()*A
         alpha=Gram.solve(-A.transpose()*f);delta=W*alpha
         x=[(v+delta[i,0]).mid() for i,v in enumerate(x)]
-        F,J=self.equations(x,True);c,C=self.constraint(x,F,J);r=acol([F[i]*w for i,w in zip(self.fr,self.ws)])
-        Jf=arb_mat([[J[i,j]*w for j in range(self.n)] for i,w in zip(self.fr,self.ws)])
+        F,J=self.equations(x,True);c,C=self.constraint(x,F,J);r,Jf=self.objective(F,J)
         Cdep=sub(C,range(561),self.dep);Cf=sub(C,range(561),self.free)
         for i in range(561):
             for k in range(9):Cf[i,k]*=self.sc[k]
@@ -125,7 +135,8 @@ class HP:
         fullg=Jf.transpose()*r;lam=Cdep.transpose().solve(sub(fullg,self.dep,[0]))
         weights=[arb(0) for _ in self.S.rows]
         for k,i in enumerate(self.cr):weights[i]=-lam[k,0]
-        for k,(i,w) in enumerate(zip(self.fr,self.ws)):weights[i]=r[k,0]*w
+        fw=self.projection.rowweights(r) if self.projection is not None else acol([r[k,0]*w for k,w in enumerate(self.ws)])
+        for k,i in enumerate(self.fr):weights[i]=fw[k,0]
         R=arb_mat(self.n,self.n)
         for row,i,j,v in self.terms:
             w=weights[row]*v;R[i,j]+=w;R[j,i]+=w
@@ -155,12 +166,15 @@ def main(args):
     source,tag=args[:2];budget=int(args[2]) if len(args)>2 else 0;P=HP(source);t=time.time();c=P.evaluate(P.q0);q=P.q0.copy();radius=float(args[3]) if len(args)>3 else 1e-5;history=[];status='evaluation only'
     out=Path('swarm/X12/runs')/tag
     def save(c,status):
+        if P.projection is not None:c=P.projection.lift(P,c)
         rec=dict(stage=10,source=source,method=f'{ctx.dps}-digit Arb polynomial graph and exact Hessian',precision_digits=ctx.dps,status=status,free_columns=P.free,
+                 objective_representation='explicit28-equivalent-metric' if P.projection is not None else 'all235',fiber_active=P.nactive,fiber_size=P.nfiber,
                  weighted_residual=str(c['res']),max_raw_residual=str(c['raw']),constraints=c['constraints'],fiber_orthogonality=c['orth'],fiber_span_defect=c['fiber_span_defect'],fiber_full_orthogonality=c['fiber_full_orthogonality'],fiber_constraint_defect=c['fiber_constraint_defect'],
                  gradient=c['float_g'].tolist(),hessian=c['float_H'].tolist(),hessian_eigenvalues=np.linalg.eigvalsh(c['float_H']).tolist(),
                  metrics=c['metrics'].tolist(),thresholds=P.G.thresholds.tolist(),guards=c['guards'].tolist(),history=history,
                  coefficients=[str(v.mid()) for v in c['x']],max_coefficient=max(float(abs(v).upper()) for v in c['x']),u_perp=float(c['x'][3].mid()),
                  seconds=time.time()-t,curvature_audit=curvature_audit(c['H'],c['g']))
+        if P.projection is not None:rec.update(lift_residual=c['lift_residual'],lift_defect=c['lift_defect'])
         # Arb midpoint strings may carry display uncertainty; exact dyadic midpoint export uses 100 decimal digits.
         rec['coefficients']=[v.mid().str(110, radius=False) for v in c['x']]
         out.with_suffix('.json').write_text(json.dumps(rec,indent=2))
