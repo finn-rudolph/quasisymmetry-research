@@ -9,10 +9,14 @@ class OffsetStage(Stage):
 p=argparse.ArgumentParser();p.add_argument('source');p.add_argument('tag')
 p.add_argument('C0',type=float);p.add_argument('u0',type=float)
 p.add_argument('--seconds',type=float,default=600)
+p.add_argument('--hold-es',action='store_true',help='hold normalized e_s at its stage9 value')
 p.add_argument('--resume',action='store_true');a=p.parse_args()
 So=mk(9,.3,C0=a.C0,Xe0=a.u0);Sfree=mk(11,.3,free=True)
-z=rescale(So,load_vec(a.source),Sfree);S=unit_mk(11,.3)
-y=similarity(Sfree,z,a.u0,S);St=OffsetStage(S);Bk=Blocks(St);Bk.ranks=dict(lo=197,m10=572,f=233)
+z=rescale(So,load_vec(a.source),Sfree)
+S=sfix_chart(11,rho=.3,fix_Xe=.3,fix_C=None,fix_es=1/a.u0**4) if a.hold_es else unit_mk(11,.3)
+S.chunk=64
+y=similarity(Sfree,z,a.u0,S);St=OffsetStage(S);Bk=Blocks(St)
+Bk.ranks=dict(lo=197+int(a.hold_es),m10=572,f=233);Bk.base_dim=8-int(a.hold_es)
 F0=St.F(y);target=np.zeros_like(F0);target[St.lv==10]=F0[St.lv==10]
 print('START',a.tag,'stage9',np.linalg.norm(F0[St.lv<=9]),'stage10',np.linalg.norm(target),flush=True)
 tau,dt=0.,.1;t0=time.time();records=[];accepted=0;prior_seconds=0.
@@ -31,6 +35,8 @@ for trial in range(len(records),len(records)+90):
         good=bool(nc<1e-10 and D['gaps']['cond'][1]>3 and D['gaps']['m10'][1]>4)
         rec=dict(trial=trial,tau=tn,dt=dt,constraint=float(nc),good=good,
                  condition_gap=float(D['gaps']['cond'][1]),s46=float(D['gaps']['cond'][2]),
+                 es0=float(S.A.d(S.e_series(S.parts(jnp.asarray(yt))),2)[0]),
+                 C0=float(S.unpack(jnp.asarray(yt))[2][0]),
                  seconds=prior_seconds+time.time()-t0,**low_metrics(S,yt))
     except (ValueError,np.linalg.LinAlgError,FloatingPointError) as exc:
         good=False;rec=dict(trial=trial,tau=tn,dt=dt,error=str(exc),good=False,seconds=prior_seconds+time.time()-t0)

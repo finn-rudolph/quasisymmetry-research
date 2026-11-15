@@ -11,6 +11,15 @@ def unit_mk(N,rho=.3):
     S.free=False;S.chunk=64
     return S
 
+def reflect_unit(S,y):
+    """Exact e_s sign involution for a unit-u, free-e_s chart; see proof."""
+    assert S.fix_es is None and S.fix_C is None
+    z=y.copy()
+    for k in range(3):
+        z[S.off[k]:S.off[k+1]]*=(-1.)**(S.A.monos[S.xfree[k],2]+int(k==2))
+    z[S.off[4]:]*=-1
+    return z
+
 def similarity(Sa,ya,k,Sb):
     if Sa.fix_Xe is not None or Sa.fix_C is not None:
         Sf=mk(Sa.N,Sa.A.rho,free=True,es=Sa.fix_es)
@@ -82,6 +91,7 @@ def main():
     p.add_argument('--rho',type=float,default=.3);p.add_argument('--input-rho',type=float,default=.3)
     p.add_argument('--E-face',type=float)
     p.add_argument('--es-gauge',action='store_true')
+    p.add_argument('--reflect-negative-es',action='store_true')
     p.add_argument('--k-min',type=float,default=.001)
     p.add_argument('--E-min',type=float,default=.003)
     p.add_argument('--condition-min',type=float,default=1e-11)
@@ -103,6 +113,12 @@ def main():
     else:
         So=mk(11,args.input_rho,free=True);un=np.linalg.norm(np.asarray(So.parts(jnp.asarray(z))['Xq'])[2,:,0])
         y=rescale(So,z,S) if args.es_gauge else similarity(So,z,un,S)
+    if args.reflect_negative_es:
+        if args.es_gauge:raise ValueError('reflection requires the unit-u chart')
+        es=float(S.A.d(S.e_series(S.parts(jnp.asarray(y))),2)[0])
+        if es<0:
+            y=reflect_unit(S,y)
+            print('REFLECTED negative e_s',es,'with C,D signs reversed',flush=True)
     base=NormalizedStage(S) if args.es_gauge else Stage(S)
     if args.E_face is not None:
         beta=S.unpack(jnp.asarray(y))[1];sgn=np.sign(float(beta[0]*S.A.d(beta,0)[0]))

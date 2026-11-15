@@ -273,3 +273,31 @@ Killing tests. Therefore positive e_s0 with bothC signs covers both nonzero
 e_s sectors up to reflection. It does NOT cover e_s0=0 or justify a uniform
 positive lower guard. Proof uses explicit curl/cross and coefficient signs;
 an algebraic numerical sanity check can be added after the active job.
+
+FreshD structured homotopy round1 ended at tau .98190104 (good target residual
+5.41e-13; actual stage10 residual .2118 because tau<1). Rank-cross .2696,
+G .8124 and compatibility gap9.48 decades remain healthy. Resuming the saved
+path for another300s in structured_D_resume.txt (tool session88091).
+This remains a partial target jet, not a stage10 seed.
+
+FreshD round2 ended tau .9999705474. Its actual stage10 residual .000344667
+is NOT feasible. The final tau=1 trial had c2.4978e-9, smallest compatibility
+singular5.58e-15 and gap2.797 decades (fails3-decade criterion). This strongly
+suggests constraint degeneration on this target path; no stage11 conclusion
+is drawn from infeasible points. Inspecting geometry, then freshE remains.
+inspect_jet first attempt exposed a missing fiber_residual diagnostic key;
+fixed the diagnostic only and rerunning, without changing the saved jet.
+
+FreshD partial geometry explains the degeneration: es=.0001297,
+nonflux strain=.0001073,K4=1.460e-5, while E=.3200,G=.7882. This partial
+stage9-feasible jet is already outside the magnetic/strain guards; actual
+stage10 error is .0003447. It is not a stage11 candidate. See
+runs/freshD_partial_audit.json. Reflection sanity check passed exactly:
+coefficient/residual signs bitwise, es sign flips and E/K4 unchanged.
+
+New justified seeding variant: hold normalized es at its original positive
+value during target homotopy (D:1/1.4^4, E:1/1.2^4) to prevent the observed
+es->0 escape. Extra low equation, low rank198 and base7; C still free.
+--hold-es in structured_seed.py implements this using the chart's own es row.
+Try freshE with this variant first, then freshD; this replaces another
+unrestricted E attempt likely to repeat the now-observed collapse.
