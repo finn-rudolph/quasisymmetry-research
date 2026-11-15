@@ -12,6 +12,9 @@ def unit_mk(N,rho=.3):
     return S
 
 def similarity(Sa,ya,k,Sb):
+    if Sa.fix_Xe is not None or Sa.fix_C is not None:
+        Sf=mk(Sa.N,Sa.A.rho,free=True,es=Sa.fix_es)
+        ya=rescale(Sa,ya,Sf);Sa=Sf
     z=ya.copy();A=Sa.A
     for i in range(3):z[Sa.off[i]:Sa.off[i+1]]*=k**(1-2*A.monos[Sa.xfree[i],2])
     z[Sa.off[3]:]/=k
@@ -23,13 +26,18 @@ class InvariantFace(Stage):
     At feasible chart points |grad F cross grad G|=|beta0 beta_p|.
     Including the row in ExactHessian includes its full Lagrange curvature.
     """
-    def __init__(self,S,signed_E):
-        super().__init__(S);keep=np.where(self.keep)[0]
+    def __init__(self,S,signed_E,base=None):
+        super().__init__(S)
+        if base is None:base=Stage(S)
+        self.keep=base.keep;self.lv=base.lv
+        keep=np.where(self.keep)[0]
+        base_residual=getattr(base,'residual_ad',lambda y:S.residual(y)[keep])
         self.keep=np.r_[self.keep,True];self.lv=np.r_[self.lv,1]
         def residual(y):
-            _,beta,_,_=S.unpack(y)
-            face=beta[0]*S.A.d(beta,0)[0]-signed_E
-            return jnp.r_[S.residual(y)[keep],face]
+            X,beta,_,_=S.unpack(y)
+            un=X[2][S.ie]/S.A.rho
+            face=beta[0]*S.A.d(beta,0)[0]/un**2-signed_E
+            return jnp.r_[base_residual(y),face]
         self.residual_ad=residual;self._F=jax.jit(residual)
         self._J=jax.jit(lambda y,V:jax.vmap(lambda v:jax.jvp(residual,(y,),(v,))[1])(V))
     def F(self,y):return np.asarray(self._F(jnp.asarray(y)))
@@ -73,18 +81,26 @@ def main():
     p.add_argument('--tr-max',type=float,default=.2);p.add_argument('--unit-input',action='store_true')
     p.add_argument('--rho',type=float,default=.3);p.add_argument('--input-rho',type=float,default=.3)
     p.add_argument('--E-face',type=float)
+    p.add_argument('--es-gauge',action='store_true')
     p.add_argument('--check',action='store_true');p.add_argument('--fd',action='store_true');args=p.parse_args()
-    S=unit_mk(11,args.rho)
+    S=mk(11,args.rho,free=True) if args.es_gauge else unit_mk(11,args.rho)
+    S.chunk=64
     z=load_vec(args.start)
-    if args.unit_input:y=rescale(unit_mk(11,args.input_rho),z,S)
+    if args.unit_input:
+        So=unit_mk(11,args.input_rho)
+        if args.es_gauge:
+            es=float(So.A.d(So.e_series(So.parts(jnp.asarray(z))),2)[0])
+            y=similarity(So,z,es**.25,S)
+        else:y=rescale(So,z,S)
     else:
         So=mk(11,args.input_rho,free=True);un=np.linalg.norm(np.asarray(So.parts(jnp.asarray(z))['Xq'])[2,:,0])
-        y=similarity(So,z,un,S)
+        y=rescale(So,z,S) if args.es_gauge else similarity(So,z,un,S)
+    base=NormalizedStage(S) if args.es_gauge else Stage(S)
     if args.E_face is not None:
         beta=S.unpack(jnp.asarray(y))[1];sgn=np.sign(float(beta[0]*S.A.d(beta,0)[0]))
-        St=InvariantFace(S,sgn*args.E_face)
-    else:St=Stage(S)
-    Bk=Blocks(St);Bk.ranks=dict(lo=198 if args.E_face is not None else 197,m10=572,f=233)
+        St=InvariantFace(S,sgn*args.E_face,base)
+    else:St=base
+    Bk=Blocks(St);Bk.ranks=dict(lo=197+int(args.es_gauge)+int(args.E_face is not None),m10=572,f=233)
     Bk.base_dim=7 if args.E_face is not None else 8;EH=ExactHessian(Bk)
     search.all_metrics=unit_metrics
     original_guards=search.guards
@@ -96,7 +112,7 @@ def main():
         print('UNIT_CHECK',json.dumps(rec),flush=True)
         if args.fd:
             w,V=np.linalg.eigh(H)
-            for j in [0,7]:
+            for j in [0,len(w)-1]:
                 v=V[:,j]
                 for h in [.002,.0005]:
                     grads=[];vals=[];cs=[]

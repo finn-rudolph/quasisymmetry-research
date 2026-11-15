@@ -90,3 +90,22 @@ Serial queue now active: unit-B Hessian FD; B along fixed E=.004 (exact extra
 low constraint); unit-gauge X5 b1, M2, C, pinned endpoint; fresh negative-C
 seed E and guarded Newton on any successful fresh stage10 points. Every Python
 uses sw run X11 and each job is capped at 3600s. Logs/last checkpoints in runs/.
+
+## Round 3 numerical checks / current run
+- Unit-B Hessian FD finished: leading negative curvature reproduced to
+  0.14-0.19% scalar relative; full H-vector differences 0.29%-0.68%.
+  Largest positive curvature agrees to 0.1%-0.21%; full-vector errors
+  0.14%-0.31%. Smaller h loses accuracy from ill-conditioned tangent bases.
+  Negative curvature sign is robust; weak eigenvalues are not certified.
+  File runs/unit_B_fd.txt. This is CLAIM, not interval validation.
+- Along E=.004, B residual has fallen 2.8812e-8 -> 2.0246e-8 in five steps;
+  K4 .002038 -> .001530, es .03451 -> .02521; growth proxies decline.
+  Hence residual decrease does not require further rank-one approach on this
+  segment. Magnetic symmetry/strain and numerical conditioning are next guards.
+- Added optional original es-gauge with invariant E constraint to unit_chart.py;
+  it will distinguish unit-chart conditioning from physical degeneration if needed.
+- structured_seed.py prepared: stage9 -> 10 homotopy with the separated low/high
+  inverse, target forcing only at level10, checkpoints after every accepted step.
+  Not run yet; use after current serial queue, first at freshD stage9.
+- Active serial shell tool session: 26102. Queue log runs/queue.txt. Do not launch
+  another heavy Python process before it ends. All programs save decimal vectors.

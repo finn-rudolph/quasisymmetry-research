@@ -1,0 +1,40 @@
+"""Extend a fixed stage9 seed to stage10 by structured target homotopy.
+Uses the low/high separated constraint inverse, unlike full-J branch15.
+"""
+from unit_chart import *
+class OffsetStage(Stage):
+    def __init__(self,S):
+        super().__init__(S);self.target=np.zeros(len(self.lv))
+    def F(self,y):return super().F(y)-self.target
+p=argparse.ArgumentParser();p.add_argument('source');p.add_argument('tag')
+p.add_argument('C0',type=float);p.add_argument('u0',type=float)
+p.add_argument('--seconds',type=float,default=600);a=p.parse_args()
+So=mk(9,.3,C0=a.C0,Xe0=a.u0);Sfree=mk(11,.3,free=True)
+z=rescale(So,load_vec(a.source),Sfree);S=unit_mk(11,.3)
+y=similarity(Sfree,z,a.u0,S);St=OffsetStage(S);Bk=Blocks(St);Bk.ranks=dict(lo=197,m10=572,f=233)
+F0=St.F(y);target=np.zeros_like(F0);target[St.lv==10]=F0[St.lv==10]
+print('START',a.tag,'stage9',np.linalg.norm(F0[St.lv<=9]),'stage10',np.linalg.norm(target),flush=True)
+tau,dt=0.,.1;t0=time.time();records=[];accepted=0
+for trial in range(90):
+    tn=min(1.,tau+dt);St.target=(1-tn)*target
+    try:
+        yt,nc,D=feasible_optimal(Bk,y,tol=1e-12,its=8)
+        good=nc<1e-10 and D['gaps']['cond'][1]>3 and D['gaps']['m10'][1]>4
+        rec=dict(trial=trial,tau=tn,dt=dt,constraint=float(nc),good=good,
+                 condition_gap=float(D['gaps']['cond'][1]),s46=float(D['gaps']['cond'][2]),
+                 seconds=time.time()-t0,**low_metrics(S,yt))
+    except (ValueError,np.linalg.LinAlgError,FloatingPointError) as exc:
+        good=False;rec=dict(trial=trial,tau=tn,dt=dt,error=str(exc),good=False,seconds=time.time()-t0)
+    records.append(rec);print(json.dumps(rec),flush=True)
+    (OUT/(a.tag+'_homotopy.json')).write_text(json.dumps(records,indent=2))
+    if good:
+        y=yt;tau=tn;accepted+=1;dt=min(.2,dt*1.5)
+        np.save(OUT/(a.tag+'_partial.npy'),y)
+        np.savetxt(OUT/(a.tag+'_partial_coefficients.txt'),y,fmt='%.17e')
+    else:dt/=3
+    if tau==1 or dt<1e-6 or time.time()-t0>a.seconds:break
+St.target*=0
+F=St.F(y);cn=np.linalg.norm(F[St.lv<=10]);print('FINAL',a.tag,'tau',tau,'stage10',cn,'seconds',time.time()-t0,flush=True)
+if tau==1 and cn<1e-10:
+    np.save(OUT/(a.tag+'_unitN10.npy'),y)
+    np.savetxt(OUT/(a.tag+'_unitN10_coefficients.txt'),y,fmt='%.17e')

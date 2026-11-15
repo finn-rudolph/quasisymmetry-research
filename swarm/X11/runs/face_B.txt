@@ -1,0 +1,13 @@
+face_B 0: f=2.881200175e-08 c=2.11e-15 E=0.004 G=0.55125 K4=0.002038 C/u=0.32082 es/u4=0.034511 growth=6.19/2.34 s46rel=5.637e-11 min_guard=rank_cross:1.33 t=15.7
+  accepted=True eig=-1.008e-13..2.260e-13 grad=1.080e-14 trials=2 tr=0.005 last={'radius': 0.005, 'ratio': 1.007700989439643, 'constraint': 2.2797698992754678e-12, 'objective': 2.694696309199741e-08, 'guards_violated': {}}
+face_B 1: f=2.694696309e-08 c=2.28e-12 E=0.004 G=0.55128 K4=0.001938 C/u=0.32034 es/u4=0.032475 growth=6.16/2.34 s46rel=5.258e-11 min_guard=rank_cross:1.33 t=44.1
+  accepted=True eig=-8.553e-14..2.158e-13 grad=9.847e-15 trials=2 tr=0.005 last={'radius': 0.005, 'ratio': 0.9994202036472873, 'constraint': 1.4140595816378753e-13, 'objective': 2.5147777202808155e-08, 'guards_violated': {}}
+face_B 2: f=2.514777720e-08 c=1.41e-13 E=0.004 G=0.55127 K4=0.001835 C/u=0.3198 es/u4=0.03051 growth=6.13/2.33 s46rel=4.850e-11 min_guard=rank_cross:1.33 t=78.0
+  accepted=True eig=-7.386e-14..2.126e-13 grad=8.909e-15 trials=2 tr=0.005 last={'radius': 0.005, 'ratio': 0.9872542737063923, 'constraint': 6.003523298777446e-14, 'objective': 2.3431723811711904e-08, 'guards_violated': {}}
+face_B 3: f=2.343172381e-08 c=6.00e-14 E=0.004 G=0.55121 K4=0.001731 C/u=0.31917 es/u4=0.028649 growth=6.11/2.32 s46rel=4.424e-11 min_guard=rank_cross:1.33 t=118.9
+  accepted=True eig=-6.730e-14..2.108e-13 grad=7.989e-15 trials=2 tr=0.005 last={'radius': 0.005, 'ratio': 0.9820088929577, 'constraint': 9.162092918909814e-15, 'objective': 2.1796901495103964e-08, 'guards_violated': {}}
+face_B 4: f=2.179690150e-08 c=9.16e-15 E=0.004 G=0.55107 K4=0.001629 C/u=0.31845 es/u4=0.02688 growth=6.08/2.31 s46rel=3.988e-11 min_guard=rank_cross:1.33 t=157.9
+  accepted=True eig=-6.400e-14..2.047e-13 grad=7.093e-15 trials=2 tr=0.005 last={'radius': 0.005, 'ratio': 0.9802826154252607, 'constraint': 2.8793724135674764e-15, 'objective': 2.0246102438673772e-08, 'guards_violated': {}}
+face_B 5: f=2.024610244e-08 c=2.88e-15 E=0.004 G=0.55084 K4=0.00153 C/u=0.31767 es/u4=0.025205 growth=6.06/2.3 s46rel=3.565e-11 min_guard=rank_cross:1.33 t=198.2
+  accepted=True eig=-6.156e-14..1.918e-13 grad=6.252e-15 trials=2 tr=0.005 last={'radius': 0.005, 'ratio': 0.9804722274406154, 'constraint': 3.379357254147512e-15, 'objective': 1.8778529408082145e-08, 'guards_violated': {}}
+face_B 6: f=1.877852941e-08 c=3.38e-15 E=0.004 G=0.55053 K4=0.001435 C/u=0.31685 es/u4=0.023621 growth=6.03/2.28 s46rel=3.171e-11 min_guard=rank_cross:1.33 t=234.9
