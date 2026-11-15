@@ -20,9 +20,10 @@ E1 through N-1 and E2/E3/E4 through N exist if and only if
     C_N = E2_N|_(x_N=0) - (1/N) d_theta E1_(N-1)|_(x_N=0) = 0.
 
 Thus quasisymmetry through order N-1 has a necessary and sufficient terminal
-completion test without the still-free functions x_N,B_N. This test is weaker
-than requiring B_N itself to be QS; no finite-Fourier equivalence to the
-original P2 implementation is asserted.
+completion test without the still-free functions x_N,B_N. This statement alone
+does not require B_N to be QS. Under the additional nonzero-curvature hypothesis
+below, even an arbitrarily prescribed B_N can be completed. No finite-Fourier
+equivalence to the original P2 implementation is asserted.
 
 ## Proof
 
@@ -55,6 +56,41 @@ Finally B_N enters E3_N with the nonzero coefficient 2G0^2, since
 equation (I=beta=0, and E4_N uses (B^{-2})_(N-1)). E3_N therefore uniquely
 defines B_N. This B_N has the correct theta degree and parity, but need
 not be independent of phi. All lower equations are unchanged. QED.
+
+## Strengthening when the axis curvature never vanishes
+
+Under the preceding hypotheses, suppose also that the axis curvature is
+nonzero everywhere. Then B_N may be prescribed arbitrarily as a smooth
+periodic homogeneous coefficient, in particular with constant QS Fourier
+coefficients. The same C_N=0 is necessary and sufficient for completion.
+
+Proof: put q=t.x_N=-L1/N, and w=t_phi-(t_phi.t)t/|t|^2. The hypothesis says
+w never vanishes. The x_N-dependent part of E3_N is
+
+    2 t.x_(N,phi) + iota0 t.x_(N,theta)
+      = 2 q_phi + iota0 q_theta - 2 t_phi.x_N.
+
+Here physical derivatives include the rotating-frame connection. Once B_N
+is prescribed, this equation algebraically fixes the projection of the normal
+x_N onto w. After imposing it and q, the remaining displacement is b H(v),
+where b=(t cross w)/|t cross w| is a smooth periodic unit binormal and H is
+a degree-N homogeneous polynomial in v. It changes neither E1, E2 nor E3.
+Its E4 contribution, up to the same nonzero scalar as before, is
+
+    c.grad_v H,    c=A^{-1}b != 0.
+
+This map onto degree-(N-1) polynomials has a smooth periodic right inverse:
+use eta=(c.v)/|c|^2 and zeta=(Jc).v, where J is the fixed quarter-turn in the
+v plane. Then c.grad eta=1 and c.grad zeta=0; integrate each monomial of the
+known polynomial forcing with respect to eta. The resulting H is homogeneous
+of degree N and its coefficients depend smoothly and periodically on phi.
+Thus E4 can be satisfied after E3, with one kernel coefficient (zeta^N)
+left over. Necessity of C_N is unchanged. QED.
+
+This strengthening supplies a smooth completion into the original QS P_N
+equations at regular nonzero-curvature axes, including our numerical basin.
+It supplies neither a finite-nf lift nor an extra higher-order compatibility
+condition C_(N+1), and it does not assert analytic convergence.
 
 ## Numerical use
 

@@ -2,7 +2,7 @@
 
 Status: active. Second-order vacuum QS control reaches3.62e-11 at nf17. Third-order stationary floor1.27826e-5 is resolved at nf13/17 in one SS QA basin, with positive numerical Hessian at fixed axis amplitude. Formal reduction identities proved/audited. Fourth-order residual still falls with resolution and its geometry grows rougher; chain10 is testing nf21 and a free-amplitude N4 minimum. No exact field or universal obstruction established.
 
-Active execution: tool session15677, `bash swarm/X8/chain10.sh` (started~21:20). N4 free amplitude, then N5 nf21. Poll logs and this session; do not start another heavy process until it ends. Next planned checks: finite-nf N5 amplitude dependence, final audits/report. No result.md yet.
+Active execution: tool session71724, restarted `bash swarm/X8/chain10.sh` with profile minimization. N4 profile solve has ended; N5 nf21 is active. Poll logs and this session; do not start another heavy process until it ends. Next: chain11 (N4 free-amplitude Hessian, finite-nf N5 amplitude dependence, N4 nf21), then chain12 (final audits/plots). No result.md yet.
 
 ## Scope and decisions
 - Only writes in swarm/X8; Python exclusively via swarm/sw run X8; no network/packages.
@@ -109,3 +109,9 @@ M1 accepted geometric reduction; M3/M10 numerical bifurcation facts apply to MHS
 - Chain10, serial: N4 nf17 free-amplitude solve from.27; N5 nf21 refinement at the baseline fixed amplitude. Both have per-10-step checkpoints, 3600s caps, MALLOC_ARENA_MAX=2 and unchanged3GB limit. Then finite-resolution N5 amplitude checks and final audits/report. No full-field or nonexistence claim.
 - Free-amplitude TRF trial stopped at a~.2697,F~5.6e-6: slow shallow-valley descent, not stationary. Replaced first chain10 step with `profile_minimize.py`: solve fixed-amplitude inner fits to gradient<=1e-10, find zero of the exact envelope gradient r.dR/da in [.265,.270]. This determines free-amplitude stationarity efficiently. N5 nf21 had not started when stopped.
 - Profile solve reaches a=.26694856, F=4.63659597e-6, all-variable gradient~7.4e-14 including amplitude. Bounded regular geometry: max coefficient1.48, min curvature.295, section Jacobian1.054836, iota=-.69629, eta=.58237. This is stationary numerical evidence; free-amplitude Hessian and nf21 refinement still pending.
+- N5 nf21 checkpoint37 F=.0097363, still descending and ~9% below nf17. Because this is a further material drop, extend once more to nf25 before interpreting the resolution trend. Added as first chain11 step (400 evals,3600s). N5 amplitude checks use nf9 and accepted gradient<=1e-8, explicitly an underresolved sensitivity test; default N4 continuation tolerance remains1e-10.
+
+## R15: strengthened terminal lemma and nf25 continuation planned
+- Extended `terminal_reduction.md`: if curvature is everywhere nonzero, B_N can be prescribed arbitrarily, including QS constants. After E1 sets tangent, E3 sets curvature-normal projection; the remaining binormal displacement solves E4 through an onto directional derivative on homogeneous polynomials. C_N remains the sole terminal condition. Complete written proof provided. This strengthens the smooth completion to full QS P_N; finite-nf equivalence is still NOT asserted.
+- `verify_qs_completion.py` prepared for an independent pointwise coefficient/rank audit at N2..5. It is queued in chain12, after the heavy jobs. Existing first completion proof did not need nonzero curvature.
+- N5 nf21 checkpoint75 F=.0093375, max coefficient2.46, still descending. Chain11 will follow to nf25, then audit the free-amplitude N4 Hessian, do nf9 N5 amplitude sensitivity, and refine N4 at nf21. `report_working.md` collects current evidence but is deliberately not the final result while runs remain active.
