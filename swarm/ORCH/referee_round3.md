@@ -471,3 +471,33 @@ component of grad F x grad G in (-.14555, -.14555), low-order (degrees 1-4) Kill
   at evaluation budgets, attracted to the guard boundaries = degenerate strata, residual 2.5e-6 at best). M16's
   "overdetermined by 5" remains a count. Observation worth keeping: d22's apparently strong strain coexists with tiny
   magnetic variation (G0 = -.0018, eFG = 2.4e-7) once normalised by the magnetic Hessian.
+
+## X5 (Codex; class (b) MHS at chart stage 11, continues M15), ended 14 Nov
+
+Independent check here (sympy, Cartesian, symbolic A, alpha, k, ell): X4's field
+B = A e_phi + A alpha r (phi + k log r + ell) e_z, p = A^2 [alpha z - log r - alpha^2 r^2 (phi + k log r + ell)^2 / 2],
+u = -curl B satisfies div B = 0, J x B - grad p = 0, div u = 0, [u, B] = 0, u.grad|B|^2 = 0, u.B = A^2 alpha k
+(constant), sym grad u != 0 at a sample point (u is not Killing), d_z B = 0. By hand: B x u = J x B = grad p, so psi = p,
+and J x u = 0 = -grad C, so it is even strongly quasisymmetric. B is translation-invariant; p_z = A^2 alpha != 0, so no
+compact pressure surfaces; phi enters explicitly, so the field is multivalued around a full annulus. Not a solution.
+
+- **Exact all-orders zero of the chart equations: ACCEPTED** (the field identities above; X5's construction of the
+  analytic (p, b, s) chart with M2's gauge fixed, `exact_seed.md`, not re-derived; float64 and 70-digit residual checks
+  at stage 11 and 12 consistent).
+- **Consequence (important; corrects the program's reading of M9/M15):** the chart's class-(b) normalisation
+  (u not Killing, C != 0) does NOT imply that B lacks Euclidean symmetry: the QS field u can be non-Killing while B has
+  a different Killing symmetry (here d_z). M8's statement stands (every non-symmetric solution lies in class (b)), but
+  its converse fails, and **class (b) jets do not end at any finite stage**: X4's family is an analytic class-(b)
+  germ. So a stage count can only exclude the MAGNETICALLY NON-SYMMETRIC part of class (b), and searches must deflate
+  the locus "B symmetric, u not Killing", just as they deflate the symmetric locus. My M15 note ("class (b) ends at
+  stage 11 is OPEN") is superseded: it does not end; the open question is whether class (b) jets WITHOUT magnetic
+  symmetry end. On nested tori this locus is excluded globally by M14's Lemma F (no Killing symmetry of n unless u
+  is Killing); locally it is not.
+- Exact reduced Hessian by AD (`reduced_hessian.md`, `exact_hessian.py`; validated against finite differences to
+  ~5e-5): ACCEPTED as a tool. The corrected envelope-derivative issue (reoptimise the high fiber after a stage-10
+  correction) is right and matters (81% change in the projected gradient at M15's b1 endpoint).
+- Tangent directions at the exact zero (5 surviving the linear stage-11/12 test: 3 along the explicit family, 2
+  extra; indefinite quadratic obstruction; both real null cones obstructed at cubic order): float64 CLAIM, consistent
+  with X4's exact mod-p finding (cone0 passes second order, fails third, for one first-order vector).
+- b1 valley: the raw stage-11 residual fell 3.9e-5 -> 2.0e-5, but the |u0|-normalised residual rose; no minimum,
+  no zero: CLAIM, undecided.
