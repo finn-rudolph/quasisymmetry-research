@@ -1,6 +1,6 @@
 # X21 working notes
 
-Status: audit complete; final consolidation and sync pending, 2026-11-15.
+Status: FINISHED, 2026-11-15. See `result.md` and `audit.md`; all runs ended.
 
 ## Scope and protocol
 
@@ -36,6 +36,11 @@ Read README, SEARCH_INSTRUCTIONS, MISSION in that order. Only X21 files are writ
 - `tail_data_audit.py` independently checks X15's saved polynomial DATA with own Fraction convolution/differentiation. All amplitude stage10 identities hold exactly, Phi7[y6z]=-20160*t, symmetry coefficient=-9, guards -2/-24. `runs/tail_data_audit.*`.
 - Combined statement-by-statement verdict and characteristic-zero rank reasoning are in `audit.md`. Main theorem proofs ACCEPTED; report wording ERROR for unqualified all-first-variation and homothety assertions; GAP in report's unqualified reduction to only two rotational directions. Precise counterexamples/fixes are given. These do not invalidate source theorems.
 - Every computation has exited. No ongoing Python/Singular process belongs to X21. No substantive theorem counterexample or nonsymmetric candidate found. Next action: write final result, final sync, stop.
+
+Final inventory passed: 27 principal stage/seed records, 21 regular records,
+37 principal nonzero minors, all auxiliary checks, and every artifact below
+2 MB. `result.md` is the final handoff. No continuation work is required.
+X22's newer announcements are explicitly outside this audit snapshot.
 
 ## Evidence policy
 

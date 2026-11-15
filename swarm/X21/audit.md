@@ -265,3 +265,8 @@ by X21. The new independent stage assembler covers all mission-specified key
 ranks, all regular seeds through stage11, both pressure exceptions, and the
 original rotational seed's decisive quotient ranks. No numerical evidence
 has been silently promoted to a theorem.
+
+All runs finished. `validate_outputs.py` confirms 27 principal stage/seed
+records, including 21 regular cases and 37 nonzero principal minors, plus
+the original-rotation quotient/directional checks. Its output is
+`runs/final_inventory.json`. Every artifact is below 2 MB.

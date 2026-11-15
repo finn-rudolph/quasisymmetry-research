@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "stage_seed_records": 27,
+  "regular_stage_seed_records": 21,
+  "principal_nonzero_minors": 37,
+  "original_rotation_rank_and_four_direction_checks": true,
+  "derivative_interpolation_check": true,
+  "all_artifacts_below_2MB": true,
+  "explanation": "Inventory/rank assertion check; the preceding exact runs generated each minor and mathematical companion audits justify characteristic-zero conclusions."
+}
