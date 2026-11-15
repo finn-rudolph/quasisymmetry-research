@@ -64,8 +64,9 @@ The problem is open in the literature (checked up to November 2026). What was fo
 \item \emph{A fourth round} (Sec.~\ref{sec:round4}, in progress) proved local rigidity near regular symmetric
       solutions as a theorem, for vacuum fields and for equilibria with pressure: a quasisymmetric equilibrium whose
       Taylor coefficients at a point are close to those of a regular axisymmetric or helical one is symmetric. It
-      also found exceptional symmetric vacuum fields with non-symmetric first-order deformations to all orders
-      (rigid at the nonlinear level where decided; the axisymmetric case is open).
+      also found exceptional symmetric fields, with and without pressure, that have non-symmetric first-order
+      deformations to all orders; where the nonlinear question has been decided they are still rigid, and two
+      directions at one axisymmetric vacuum exception and the pressure exceptions are open.
 \end{itemize}
 
 \section{Reformulations used}\label{sec:reform}
@@ -1103,7 +1104,7 @@ Four lanes attacked one question from different sides: does a vacuum class-(b) g
 Killing exist at a point of $U=\{G\ne0,\ dF\wedge dG\ne0\}$, $F=|\B|^2$, $G=\B\cdot\nabla F$? Two Claude lanes (M20,
 M21, model Fable) work on structural routes and are still running; Codex lanes (model \texttt{gpt-6-astra}, reasoning
 effort ultra) took the near-symmetric regime and invariant solutions, and their follow-ups carried the method over to
-equilibria with pressure. The ended lanes covered here are X15--X18; X19 and X20 are running. Verdicts and reruns are in
+equilibria with pressure. The ended lanes covered here are X15--X20; M20 and M21 are paused (usage window), X21 and X22 are running. Verdicts and reruns are in
 \path{swarm/ORCH/referee_round3.md}; shared background in \path{swarm/ORCH/vacuum_U_background.md}. Finite jets are
 not fields, and no torus is claimed anywhere below.
 
@@ -1131,7 +1132,19 @@ argument along the 30-dimensional family of exceptional points inside $N_{10}$, 
 $735/749/750$, gives $Z_{10}=N_{10}$ near the seed, excluding branches of any contact order; the same holds at 31
 certified seeds of a ten-parameter translation family. At the axisymmetric exception $\chi=\varphi+\operatorname{arsinh}(z/R)$
 (a six-parameter family) the linearisation has three non-Killing modes and every non-zero first variation is
-obstructed at second order (exact over $\mathbb Q$), but higher-contact branches are not excluded (open; lane X19).
+obstructed at second order (exact over $\mathbb Q$); X19 excluded branches of any contact order in every normal
+direction except two (the pure $\log R$ direction, a helical pitch, and the pure $P_2$ direction, an axisymmetric
+profile drift). X19 also found a second axisymmetric exceptional family, $\chi=C(\varphi+k\operatorname{arsinh}(z/R))$
+with $k^2=1/11$ (one mode, checked by hand), and proved complete nonlinear rigidity there; within the family
+$C(\varphi+k\operatorname{arsinh}(z/R))$ the only rotation-invariant exceptions are $k^2=1$ and $k^2=1/11$.
+\item[Exceptional symmetric equilibria with pressure (X20).]
+They exist too. At a symmetric equilibrium the linearisation reduces, modulo symmetric directions, to
+$V(\B)=\{\vec v:\nabla\cdot\vec v=0,\ (\operatorname{sym}\nabla\vec v)\B=0\}$ modulo Killing fields. Example (checked by
+hand): $t=\sqrt{4z^2-2R^2}$, $\B=\frac{2z}{Rt}e_R+\frac1R e_\varphi+\frac1t e_z$, $p=\frac32-\frac3{2t^2}$,
+$C(p)=6(1-\frac{2p}3)^{3/2}$, $D=0$ is an axisymmetric equilibrium on $U$ (its pressure surfaces are hyperboloids), and
+$\vec v=Re_R+Rq\,e_\varphi-2z\,e_z$ with $q_R=-4z/(Rt)$, $q_z=4/t$ is a non-Killing mode; X17's Gaussian exception
+continues to non-zero pressure as a one-parameter family. At both, every first variation is obstructed at second order
+(exact over $\mathbb Q$); higher-contact branches are open.
 \item[Rigidity near regular symmetric equilibria with pressure (X18).]
 For M19's one-system with free $C(p),D(p)$ and $dp(0)\ne0$, $C(0)\ne0$, $G(0)\ne0$, $dF\wedge dG(0)\ne0$: symmetric
 equilibria are $p=P(\psi)$, $\B=(K\times\nabla\psi+I(\psi)K)/|K|^2$, $\uu=P'(\psi)K$ (generalised Grad--Shafranov),
@@ -1159,8 +1172,9 @@ on $U$ has three non-symmetric first-order deformations to all orders.
 
 \subsection{Open after round 4 (so far)}
 \begin{itemize}[itemsep=2pt]
-\item The exceptional symmetric data: higher-contact branches at the axisymmetric vacuum exception (X19, running);
-      exceptional equilibria with pressure, axisymmetric first (X20, running); a classification in both cases.
+\item The exceptional symmetric data: the $\log R$ and $P_2$ directions at the vacuum exception $k^2=1$ and
+      higher-contact branches at the pressure exceptions (X22, running); a classification of exceptional symmetric
+      profiles in both cases. An independent audit of the round-4 proofs is running (X21).
 \item Vacuum stage 10 and MHS stage 11 on $U$ away from symmetry (M20: intrinsic frame $(F,G,\chi)$ and formal
       integrability; M21: identities among the 28 conditions; both running). X13's saved stage-10 models await a
       big-memory node (\path{swarm/K1/MISSION.md}, for the MIT Engaging cluster).
