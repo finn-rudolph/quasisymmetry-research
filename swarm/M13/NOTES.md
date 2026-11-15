@@ -133,6 +133,13 @@ content gives a much steeper law (p ~ 6-10 as seen outside), an optimiser/repres
   content. This bias is ORDER 0 (the same at all small rho, independent of rho_max), so it lowers the total-F
   exponent at small rho_max; scaled as h^4 it is ~7e-9 (NSTEP 128, B2), ~1.3e-9 (192, W15b), ~2.6e-11 (512, W0375).
   The m >= 1 content is clean. Conclusion: use the per-m scaling (m >= 1), or validate at >= 2x the NSTEP.
+- W0375 it-21 field (NOT yet stalled: 1.203e-10, run still -1.5%/step) validated at NSTEP 1024 (spec_W0375.jsonl;
+  line .0156 has a bad fit, res 6e-9, ignore): rms 4.4-5.8e-11 inside, 1.0e-10 at .0375; outside 2.7e-10 (.044),
+  5.8e-10 (.05), 1.8e-9 (.0625), 4.2e-9 (.075). Per-m scaling W075_end -> W0375(it21) at matched x: m0 4.0-4.1,
+  m2 3.8-4.0, m5 4.8, m4 3.4-3.5, m3 3.0-4.8, but m1 3.0 at EVERY x (2.9-3.1 inside, 3.1-3.7 outside).
+  So at the smallest radius the m=1 content scales like rho^3 (third order, compensated by rho^1 terms) while
+  .15 -> .075 gave m1 3.8-4.1. Either W0375 has not converged its m=1 content yet, or a small third-order
+  (GB) m=1 term takes over below rho ~ .05. To decide: re-validate at the W0375 stall.
 - chain6.sh: W0375 to stall (< 1% over 4 its) -> QH warm start from H1 at rho_max .125 (NSTEP 192) -> QH .0625.
 
 ## Plan
