@@ -132,7 +132,77 @@ for every unrelated nearby germ, nor Z_11=N_11 at the remaining
 zero-base-strain finite-jet direction. A separate prolongation/ideal
 argument would be required for those stronger neighborhood forms.
 
-## Pressure: current proved finite-stage identification only
+## Theorem 3: complete nonlinear rigidity at the translation pressure seed
+
+At X20's Gaussian translation pressure seed with mu=1, there is a full
+ambient stage-11 neighborhood in which
+
+    Z_11=N_11.
+
+Consequently every sufficiently regular actual solution germ whose
+stage-11 jet lies there is magnetically Euclidean-symmetric locally.
+The same holds for formal spatial solution germs. All pressure/current
+profiles remain free as in X18; this includes all contact orders.
+
+**Proof.** The complete proof is `pressure_geometry.md`. In the
+1242-dimensional ambient space, J has rank1173 and N_11 dimension68.
+Select independent original equations to obtain a69-manifold M with
+N={a=0}, and write the remaining equations E|M=aF. The exact ranks below
+give rank DF=23. The selected F-zero manifold P therefore has dimension46.
+X20's explicit persistent family D_11 has dimension45 and lies in P as
+an embedded hypersurface. It includes the additional FINITE pressure
+coefficient, seven penultimate tails, and all18 final symbol tails.
+
+The universal first screw-pair lemma in `pressure_reduction.md`, Section5,
+applies at every translation base with an invariant strain mode, without
+restricting its harmonic separation parameter or current profile.
+Its finite-error version applies to the additional pressure coefficient.
+The full finite lifting lemma in `pressure_geometry.md` retains the
+strain-error defects, and its flow integration restores the needed
+spatial order. Extending the seven-tail construction over dual numbers
+gives one additional incidence tangent transverse to D at EVERY D point.
+Thus rank DF<=23 there; the nonzero base minor gives equality after
+shrinking. This is the requisite persistent rank statement.
+
+On P, divide again: F=hG, D={h=0}. The persistent rank statement implies
+G=0 on D. Let t,s2 be the first two coefficients of the actual symmetric
+screw background curve and solve J e1=-H(t,e). Retaining the third
+derivative of the cleared MHS equation map, define
+
+    R=H(t,e1)+H(s2,e)+D^3E(t,t,e)/2, Q=H(e,e)/2.
+
+Exact Q elimination proves
+
+    rank J=1173,
+    rank[J,H(e,TN)]=1195,
+    rank[J,H(e,TN),Q]=1196,
+    rank[J,H(e,TN),Q,R]=1197.
+
+The last increase says DG!=0 in the sole direction transverse to D in P.
+Its zero manifold thus has dimension45 and contains D; the implicit
+function theorem identifies them. Every F-zero lies in D, so every
+E-zero lies in N. The geometric proof also gives a^3 in the local
+analytic equation ideal, proving the formal conclusion after substituting
+formally translated jets. For actual fields, moving the spatial center
+keeps the jet in the neighborhood and forces normalized strain zero
+at every nearby point. The normalized witness is Killing; the pressure
+witness differs from it by a nonzero flux factor. QED.
+
+Exact reproducer: `pressure_screw_curvature_q.py --level 11 --audit`,
+through the X22 wrapper. It verifies the symmetric curve in EVERY row
+through screw order2 and the first mode equation exactly, and extracts
+the curvature as the full coefficient [h^2 epsilon] rather than omitting
+the cubic terms. The entire Jacobian, every mixed Hessian column, and
+all six polynomial coefficients for the actual rational vectors agree
+with independent modular assembly at32003 and32009. Records:
+`runs/pressure_screw_curvature_Q_L11.{json,txt}`. No rank upper bound is
+inferred from vanishing modular minors.
+
+This theorem settles the specified translation pressure seed, not the
+hyperboloidal axisymmetric pressure seed or every exceptional background.
+It produces no nonsymmetric field and no compact tori.
+
+## Pressure finite-stage identification and the remaining rotation case
 
 At X20's Gaussian translation pressure seed with mu=1, stage 11 has
 the exact rational incidence-tangent dimensions
@@ -147,10 +217,18 @@ around the translation axis. All tangents of X20's proved persistent
 45-dimensional translation family have zero such derivative, so its
 one missing incidence-tangent direction is an axial screw direction.
 
-This is exact Q linear algebra in `pressure_incidence.py` and
+This identification is exact Q linear algebra in `pressure_incidence.py` and
 `runs/pressure_incidence_translation_L11.json`. At this translation
 seed the normalized Killing gradient is zero, so differentiating its
 polynomial numerator computes the gradient projection up to one fixed
-nonzero denominator. It is not a claim that an all-order screw
-continuation exists, and it does not decide nonlinear pressure rigidity.
-The axisymmetric pressure seed also remains unresolved here.
+nonzero denominator. Theorem3 supplies the separate nonlinear closure;
+there is no claimed actual family of exceptional screw backgrounds.
+
+At the axisymmetric pressure seed, the bounded stage14 computation modulo
+32003 and32009 gives low incidence dimension8 through levels2-10, while
+the known actual family has dimension6. The screw-pitch and D(0)
+projections each have rank1 and together still rank1. Thus one low
+direction couples pitch to current; a second has neither projection.
+`pressure_rotation_low.py` and `runs/pressure_rotation_low_L14.json`
+record this evidence. Modular rank upper bounds are not promoted to Q
+or to analytic families. The nonlinear rotational question remains open.

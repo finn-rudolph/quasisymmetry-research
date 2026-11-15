@@ -6,6 +6,9 @@ Lemmas 2-3 construct an all-spatial-orders first screw background/mode
 pair, with a finite-order version across X20's enlarged persistent family.
 They do not alone prove nonlinear rigidity or construct a nonsymmetric
 field or a nonlinear exceptional screw family.
+
+Use X20's Gaussian translation seed at mu=1. In its harmonic coordinates,
+
     w=H+iT, s=1-T, I=1+s=2-T,
     q=dw/dzeta=exp((w^2-(1+i)^2)/2), Q=|q|^2,
     zeta=x+i y, zeta(1+i)=0, K=partial_z,

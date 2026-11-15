@@ -1,9 +1,10 @@
 # Pressure translation seed: a new second-incidence curvature obstruction
 
-Evidence: **CLAIM, exact modulo 32003 and 32009**, with all displayed ranks
-reproduced independently at both primes. Characteristic-zero rank equalities
-and nonlinear rigidity require separate proof; this note supplies the finite
-modular calculation only. All runs ended normally.
+Evidence: **exact Q finite-dimensional linear algebra**, independently audited
+at primes 32003 and 32009. All displayed rank equalities were recomputed by
+direct rational elimination; modular ranks are not used as characteristic-zero
+upper bounds. Nonlinear rigidity still requires the separate incidence-family
+geometry. All runs ended normally.
 
 At X20's Gaussian translation seed with mu=1, use s=1-Im w(x+i y),
 I=1+s, and T=-y partial_x+x partial_y. Introduce the screw parameter h and
@@ -27,7 +28,7 @@ The associated one-system profile functions are
 
 The prescribed Cauchy problem is noncharacteristic and admits an analytic
 solution locally. In the finite calculation its Taylor coefficients are
-computed by direct Poisson recurrence, with exact finite-field divisions.
+computed by direct Poisson recurrence, over Q and over both finite fields.
 The first two coefficients of the full packed background are t and s2:
 X(h)=X0+h t+h² s2+O(h³).
 
@@ -37,7 +38,7 @@ of degrees 0,1,2 vanish. This check includes all Grad-Shafranov signs and the
 profile substitutions; it is not merely a formal appeal to symmetry.
 
 Next take J=DE(X0), H=D²E(X0), TN the zero-normalized-strain part of ker J,
-and e the extra mode. Solve exactly over each finite field
+and e the extra mode. Solve exactly over Q and each finite field
 
     J e1=-H(t,e).
 
@@ -54,7 +55,7 @@ and ALL third-derivative terms are retained. The script separately checks
 that the epsilon and h epsilon coefficients vanish. The pure column is
 Q=H(e,e)/2, with e held in the same normalization throughout.
 
-Both primes give
+Direct exact-Q elimination and both modular runs give
 
 | Matrix | Rank |
 |---|---:|
@@ -64,19 +65,29 @@ Both primes give
 | [J,H(e,TN),Q,R] | 1197 |
 
 The tangent dimension is 68. The second-incidence curvature is therefore
-independent of the allowed mixed span and the pure quadratic column at
-both tested primes. This resolves the earlier computation's overly large
+independent of the allowed mixed span and the pure quadratic column over Q
+and at both tested primes. This resolves the earlier computation's overly large
 mixed quotient for this particular analytic screw direction. It does not,
-by itself, establish a whole-neighborhood exclusion: characteristic-zero
-control and the matching persistent incidence-family geometry remain
-necessary.
+by itself, establish a whole-neighborhood exclusion: the matching persistent
+incidence-family geometry remains necessary.
+
+`pressure_screw_curvature_q.py` repeats the curve construction, all polynomial
+substitutions, and all four rank calculations over Q. It then reduces the
+ACTUAL rational kernel, mode, and first correction modulo each prime and
+independently reconstructs the entire Jacobian, every mixed Hessian column,
+and all six polynomial coefficients with the modular implementation. Every
+entry matches at both primes. These are full-column identity audits, not only
+agreements of projected ranks. The exact-Q run and both audits took 137 seconds.
 
 Reproducer:
 
+    SW_TIMEOUT=900 SW_MEM_GB=4 swarm/sw run X22 swarm/X22/pressure_screw_curvature_q.py --level 11 --audit-primes 32003,32009
     SW_TIMEOUT=900 SW_MEM_GB=4 swarm/sw run X22 swarm/X22/pressure_screw_curvature.py --level 11 --primes 32003,32009
 
 Saved outputs:
 
+- `runs/pressure_screw_curvature_Q_L11.json`
+- `runs/pressure_screw_curvature_Q_L11.txt`
 - `runs/pressure_screw_curvature_L11.json`
 - `runs/pressure_screw_curvature_L11.txt`
 - `runs/pressure_screw_curvature_L11_p32003.npz`

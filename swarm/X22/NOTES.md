@@ -115,6 +115,20 @@ quadratic-surface family is being examined for that remaining low drift.
 The older fixed-hyperboloid variable-stream ansatz was already excluded
 by X20 and will not be repeated.
 
+## Round 5: translation pressure case settled
+
+Exact-Q pressure curvature and FULL independent audits passed137s;
+process ended. Rank chain1173/1195/1196/1197. The universal first screw
+pair plus finite-error lift and dual-number tails make rank23 persist
+over D45. Second division then proves Z11=N11 near the Gaussian mu1
+pressure seed, including actual/formal germs and arbitrary contact.
+Full proof `pressure_geometry.md`, consolidated `theorem.md` Theorem3.
+
+No root computation remains active. The final independent pressure
+geometry audit is being written. Rotational homogeneous quadratic-surface
+mode follow-up has produced a restricted exclusion, not a new family;
+the remaining general rotation higher-contact step is still open.
+
 ## Known limits to preserve
 
 Finite jets are not fields. A finite modular rank gives a rational LOWER
