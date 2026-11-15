@@ -131,3 +131,17 @@ P^T G_high is a particular multiplier whenever G_high is in range M^T,
 and the remaining multiplier is expanded in R U_0. This proves algebraic
 equivalence at exact constant rank. Numerical errors and row-scaled singular
 ratios still require separate audits. The CLI flag is --equilibrate-rows.
+
+## Orthonormal high-nullspace control
+
+The optional `--orthonormal-null` computes a thin QR factorization N=Q R
+after the scaled stage10 decomposition, and stores Q in place of N. At
+constant rank N has full column rank, so R is invertible and ker M is
+unchanged. Every high direction N a equals Q(R a); conversely Q b=N(R^-1 b).
+Thus [J_new,H N,T11] and [J_new,H Q,T11] have identical images. Their
+orthogonal residual projectors, minimized scalar values, and derivatives
+in the same low coordinates agree in exact arithmetic. The constraint
+particular lift and multiplier solve are unchanged; the affine-fiber
+inverse is recomputed in the new coordinates. This is a basis-conditioning
+test, not a changed norm or weakened physical guard. Numerical comparisons
+remain necessary before adopting it for continuation.

@@ -111,6 +111,7 @@ def main():
     p.add_argument('--fd',action='store_true');p.add_argument('--chunk',type=int,default=8)
     p.add_argument('--equilibrate',action='store_true')
     p.add_argument('--equilibrate-rows',action='store_true')
+    p.add_argument('--orthonormal-null',action='store_true')
     p.add_argument('--hold-signs',action='store_true')
     p.add_argument('--its',type=int,default=30);p.add_argument('--seconds',type=float,default=420.)
     p.add_argument('--tr',type=float,default=.01);p.add_argument('--tr-max',type=float,default=.2)
@@ -119,16 +120,17 @@ def main():
     p.add_argument('--retract-iterations',type=int,default=6)
     args=p.parse_args();S=unit_mk(11);S.chunk=args.chunk;y=load_vec(args.source);St=PhiStage(S)
     if args.audit:audit(S,St,y,args.tag);return
-    if args.equilibrate or args.equilibrate_rows:
+    if args.equilibrate or args.equilibrate_rows or args.orthonormal_null:
         from scaled_structure import structure as eq_structure
-        search._eh_module.structure=functools.partial(eq_structure,row_equilibrate=args.equilibrate_rows)
+        search._eh_module.structure=functools.partial(eq_structure,row_equilibrate=args.equilibrate_rows,
+                                                     orthonormal_null=args.orthonormal_null)
         print('COLUMN_EQUILIBRATION enabled; internal row scaling',args.equilibrate_rows,
               '; original residual norms and physical guards unchanged',flush=True)
     Bk=Blocks(St);Bk.ranks=dict(lo=197,m10=572,f=17);Bk.base_dim=8;EH=ExactHessian(Bk)
     def phi_metrics(Bk,y,D):
         rec=unit_metrics(Bk,y,D)
         rec['objective_name']='Phi_7 physical symmetric tensor / |u0|^11'
-        rec['column_equilibration']=args.equilibrate or args.equilibrate_rows
+        rec['column_equilibration']=args.equilibrate or args.equilibrate_rows or args.orthonormal_null
         if 'scaling' in D:rec['scaling']=D['scaling']
         return rec
     search.all_metrics=phi_metrics

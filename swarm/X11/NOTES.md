@@ -813,3 +813,17 @@ c9.19e-13,E.16469,G.43106,K4.000767,es.15546,C/u.01139,
 growth5.84/8.19,fiber gap~4.24. It substantially improves the earlier
 checkpoint. Physical K4 starts decreasing again; conditioning remains the
 nearest guard. Neither a zero nor positive minimum is established.
+
+03:03 ET: Phi after9 accepted steps is.00110615,c1.75e-12,E.16558,
+K4.0006865,es.14178,C/u.0091604,fiber gap~4.04. Its next trial sequence
+is still active beyond the600s outer-checkpoint target (checked only between
+steps); SW_TIMEOUT1200 remains the hard cap. Do not end with this job active.
+Prepared --orthonormal-null: thin QR of the scaled M10 nullspace, same exact
+image/objective/ranks. Proof in phi_method.md. After current job ends, compare
+Phi value/derivatives at the endpoint before adopting the basis change.
+
+03:03 ET correction: current Phi job has now ENDED10 accepted steps at
+.001104857175,c1.37e-12,E.165579,K4.000686161,abs sigma_min.130658,
+es.141708,C/u.00915942,growth6.253/9.893,relgrad15.98,Hessian indefinite.
+Fiber gap4.0603, fiber stationarity3.13e-7. Only phi_orthogonal_check is
+active next. X5 resume remains pending; no result.md/final claim yet.

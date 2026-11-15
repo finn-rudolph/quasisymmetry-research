@@ -9,7 +9,7 @@ import numpy as np
 from m15lib import gap_at,gap_rank,RANKS
 
 
-def structure(Bk,y,base_dim=None,verbose=False,ranks=RANKS,row_equilibrate=False):
+def structure(Bk,y,base_dim=None,verbose=False,ranks=RANKS,row_equilibrate=False,orthonormal_null=False):
     St=Bk.St;F=St.F(y);J=St.J(y)
     cL,cH,cZ,rlo,rhi,rnew=Bk.cL,Bk.cH,Bk.cZ,Bk.rlo,Bk.rhi,Bk.rnew
     u,s,vt=np.linalg.svd(J[np.ix_(rlo,cL)],full_matrices=True)
@@ -26,6 +26,7 @@ def structure(Bk,y,base_dim=None,verbose=False,ranks=RANKS,row_equilibrate=False
     # and multiplier formulas remain valid. R U_null spans ker(M^T).
     k10=ranks['m10'];U10=rw[:,None]*u1[:,:k10];U10p=rw[:,None]*u1[:,k10:];S10v=s1[:k10]
     V10=mc[:,None]*v1t[:k10].T;N10=mc[:,None]*v1t[k10:].T
+    if orthonormal_null:N10=np.linalg.qr(N10,mode='reduced')[0]
     JhL=J[np.ix_(rhi,cL)];Bc=U10p.T@JhL@T6
     u2,s2,v2t=np.linalg.svd(Bc,full_matrices=True)
     if base_dim is None:k2,g2=gap_rank(s2,max(1,len(s2)-12),len(s2))
@@ -52,6 +53,7 @@ def structure(Bk,y,base_dim=None,verbose=False,ranks=RANKS,row_equilibrate=False
                           cond=(k2,g2,s2[k2-1],s2[k2] if k2<len(s2) else 0),f=(kf,gap_at(sf,kf))),
                 base_sv=s2[k2:],cond_sv=s2,
                 scaling=dict(row_equilibrated=bool(row_equilibrate),
+                             orthonormal_null=bool(orthonormal_null),
                              m10_range=[float(min(mc)),float(max(mc))],
                              row_range=[float(min(rw)),float(max(rw))],
                              fiber_range=[float(min(fc)),float(max(fc))],
