@@ -2,7 +2,7 @@
 No sampled angular grid and no floating arithmetic. A separate geometry check
 is required before treating the resulting compatibility equations as evidence.
 """
-import sys,json,time
+import sys,json,time,os
 from fractions import Fraction as Q
 sys.path.insert(0,'swarm/X1')
 from interval_tower import harmonic_inverse
@@ -70,11 +70,12 @@ def qmean(m,X,Xt):
  G=sum(a*dot(X[a],Xt[m+1-a]) for a in range(1,m+2)).mean()
  return -(m+1)*E+G.ds()-(P if m==1 else 0)
 X=[None,[t*co(1),A*co(1),beta*si(1)]];Xt=[[sig,Z,Z],dth(X[1])];Xz=[None,vz(X[1])];start=time.monotonic()
-for n in range(2,6):
+N=int(os.environ.get("X14_ORDER","5"));gpow=int(os.environ.get("X14_G2_POWER","2"));hpow=int(os.environ.get("X14_G4_POWER","4"))
+for n in range(2,N+1):
  Ln=sum(dot(Xt[a],Xz[n-a]) for a in range(1,n))
  T=nonmean(-Ln/sig).iz()
- if n==2:T=T+g*t*t
- if n==4:T=T+h*t*t*t*t
+ if n==2:T=T+g*var(0,gpow)
+ if n==4:T=T+h*var(0,hpow)
  xn=[T,Z,Z];xt=dth(xn)
  E=sum(dot(xt if a==n else Xt[a],xt if n-a==n else Xt[n-a]) for a in range(n+1))
  pn=nonmean(E)/(2*sig*sig*kap)
@@ -94,7 +95,7 @@ for n in range(2,6):
  assert not jac(n,X,Xt,Xz).d,('J',n)
  if n%2==0:assert not qmean(n-1,X,Xt).d,('Q',n)
 results={}
-for n in range(2,7):
+for n in range(2,N+2):
  phi=sum(m*dot(X[m],Xt[n-m]).dz()-n*dot(Xt[m],Xz[n-m]) for m in range(1,n)).ds()
  results[f'phi{n}']=phi.to_json()
  print('PHI',n,'terms',len(phi.d),'theta_powers',sorted(set(m[0] for m in phi.d)),flush=True)
@@ -103,5 +104,5 @@ for n in range(2,7):
  for m,c in phi.d.items():
   key=str(m[:2]);eqs.setdefault(key,[]).append([list(m[2:]),str(c)])
  results[f'equations{n}']=eqs
-json.dump(results,open('swarm/X14/runs/selfsimilar_equations.json','w'),indent=2)
+json.dump(results,open(os.environ.get('X14_OUTPUT','swarm/X14/runs/selfsimilar_equations.json'),'w'),indent=2)
 print('COMPLETE',round(time.monotonic()-start,2),flush=True)

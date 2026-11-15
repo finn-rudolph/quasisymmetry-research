@@ -1,0 +1,7 @@
+START t,k,j,P,A,C,c,H unit 0
+BUILT 2 seconds 0.37
+CONSTRUCTION CHECKS PASS 2
+PHI 3 nonzero harmonics [] seconds 1.89
+BUILT 3 seconds 170.04
+CONSTRUCTION CHECKS PASS 3
+PHI 3 nonzero harmonics [] seconds 249.13
