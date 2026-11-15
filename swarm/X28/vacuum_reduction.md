@@ -240,6 +240,23 @@ for n=2,3. The weight M is positive, but A2 and A3 have no sign established here
 
 The reduced axis conditions have not been shown inconsistent for every closed nonplanar axis, nor has a nonplanar axis solving all of them been constructed exactly. No universal fourth-order or all-order nonexistence theorem follows from the functional count. The resonant case nu=0 needs a separate analysis because the algebraic divisions fixing f2,f3 fail. Curvature zeros and eta=0 are outside this statement. Formal coefficients do not supply convergence, an exact field, or the full acceptance tests.
 
+### Closure when curvature and torsion are treated as the unknowns
+
+If kappa and tau are prescribed as periodic functions rather than obtained from a given closed axis, periodicity alone is insufficient. With the matrix acting on components in the ordered frame (n,b,t), define
+
+```
+Omega = [[0,-g tau,g kappa],[g tau,0,0],[-g kappa,0,0]],
+Q'=Q Omega,     Q(0)=Id.
+```
+
+The exact additional closing conditions are
+
+```
+Q(T)=Id,     integral_0^T Q(phi)e_t dphi=0.
+```
+
+Indeed the columns of Q obey the Frenet equations and are orthonormal since Omega is skew. Integrating gamma'=g Q e_t then gives a regular curve with the specified curvature and torsion. The second displayed condition closes its position, and the first closes all frame derivatives because the coefficients are periodic. Conversely any smooth closed axis of nonzero curvature has a periodic Frenet frame and satisfies both conditions. These tests give a closed parametrized curve; embeddedness must additionally be checked. The scalar QS conditions must be imposed together with this holonomy and displacement test when searching directly in (kappa,tau). No implication that the scalar conditions force these closing conditions is asserted.
+
 ## 6. Rigorous singular limit for smooth nearly circular vacuum axes
 
 Suppose `gamma_epsilon(phi)` is a C2 family in epsilon of C3 periodic regular axis curves, with constant speed `g_epsilon` and period `2pi`, and

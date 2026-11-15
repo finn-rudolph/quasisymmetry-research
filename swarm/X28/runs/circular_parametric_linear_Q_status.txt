@@ -1,0 +1,7 @@
+Final bounded exact-Q Singular slimgb attempt, ended 2026-11-15 19:54:04 UTC.
+Input: swarm/X28/runs/circular_parametric_linear_reduced.sing
+The first-row global pivot gives five equations linear in one auxiliary h.
+Saturation: sat*x*w*(w-1)-1, with no additional pivot divisor.
+Cores6-11; virtual-memory cap4194304 KiB; output cap1900 KiB; timeout300s.
+Exit status124 (timeout); stdout/stderr remained empty.
+All runs have ended. No generic complex/real-zero conclusion follows.

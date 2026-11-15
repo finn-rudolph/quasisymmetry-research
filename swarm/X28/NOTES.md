@@ -1,6 +1,6 @@
 # X28 working memory
 
-Status: active, 2026-11-15, 19:18 UTC. Formal axis reduction proved and independently audited. No exact field or universal obstruction established.
+Status: FINISHED, 2026-11-15, 19:54 UTC. Exact formal axis reductions and restricted nearly-circular exclusions proved and independently audited. Generic zero classification and universal nonexistence remain open. All computations ended. Final summary: `result.md`; main statements: `theorem.md`.
 
 ## Scope and evidence
 
@@ -69,3 +69,11 @@ Next round: finish a reusable exact recurrence/control; try the smaller circle r
 Final bounded generic variant: the first normalized matrix row has A0+w*B0=48(w-1), globally invertible under the existing guard. Setting T2=w*k2+h eliminates k2 without a new divisor; the remaining five equations are linear in h. `circular_parametric.md` proves the equivalence. Input `runs/circular_parametric_linear_reduced.sing` is only17KB, with sole saturation sat*x*w*(w-1)-1. Parent will run exact-Q slimgb on it with300s timeout,4GB and cores6-11, output `runs/circular_parametric_linear_Q.txt`; also cap output below2MB. No agent processes remain running. If this bounded final solve is undecided, report the generic zero set honestly as open and finish the lane with its proved reductions/exclusions.
 
 19:51 UTC: final one-auxiliary exact-Q solve remains running with no output; timeout has not elapsed. All three subagents completed and explicitly confirmed no remaining processes. Proof/audit files and `REPRODUCE.md` are saved. Parent checked the global-pivot export and its algebra. Clarification preserved in theorem/parametric files: all20 augmented minors are only necessary at coefficient rank<2; the one-auxiliary system is an exact affine-consistency formulation and includes that locus correctly. No nonempty/empty generic-zero conclusion is made.
+
+## Final status, 19:54 UTC
+
+- The third and final bounded exact-Q computation timed out at300s, exit124, empty output. Together with the180s `std` and180s pressure-reduced `slimgb` attempts, this leaves the generic eta=-1 zero set undecided. Status files record exact commands, limits and outcomes. No generic finite-prime emptiness inference was used.
+- Added exact frame-holonomy and displacement closing conditions to `vacuum_reduction.md` for curvature/torsion-based searches. Periodic curvature and torsion alone do not close an axis.
+- All parent and subagent processes have ended. Largest saved file is below0.5MB; all writes were within X28, apart from the authorized wrapper's own sync/run operations.
+- `result.md` distinguishes the proved recurrence, exact local/fixed-slice and exceptional-stratum exclusions, explicit algebraic exports, unsuccessful numerical interpolation, and unresolved global questions.
+- Stopping at a precise algebraic/analytic impasse: no sign-definite global compatibility or new promising closure argument was found, and the three exact generic elimination formulations did not finish. Future work can start directly from the17KB one-auxiliary exact system instead of repeating the large Fourier tower.
