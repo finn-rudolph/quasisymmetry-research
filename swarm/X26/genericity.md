@@ -104,7 +104,8 @@ explicit coefficient bound below; it changes neither the criterion nor
 the solutions near the seed.
 
 Fix the 673 rows and columns in the first record, prime40009, of
-`swarm/X25/runs/independent_solovev_audit.json`, in the independently
+`swarm/X26/runs/axis_minor_source.json` (a preserved copy of X25's
+independent certificate), in the independently
 assembled ordering specified by `swarm/X25/independent_assembly.py`.
 Their determinant is nonzero (residue5826) at
 
@@ -140,11 +141,16 @@ by at most k. Profile inverse/composition coefficients have the same
 finite-order property. Consequently all the coefficients through order N
 belong to the rational function field in free data through degree `N+10`.
 
-Here is an explicit bound which certifies that this coefficient test is
-nontrivial without expanding a very large symbolic determinant:
+Here is a concrete finite coefficient test certified by the exact
+near-axis computation in `axis_minor.md`:
 
-    N=20*673=13460,
+    N=113,
     E_N=sum_(k=0)^N delta_k^2.                            (7)
+
+In particular the test depends only on data through order123. The
+single equation `delta_113=0` is already a nontrivial necessary
+condition for exceptionality; using the sum of squares also accepts
+regularity detected by any preceding coefficient.
 
 **Lemma 1.** `E_N` is a nonzero rational function of the indicated finite
 data. Its zero set is a proper real algebraic subset relative to the
@@ -166,11 +172,22 @@ degree is at most `2k+6`. All these equation rows are truncated through
 spatial degree seven (E3 through degree eight, with no profile columns).
 Since centered p has zero constant coefficient, a profile power with
 `k>=8` cannot occur in an active row. Thus every matrix entry is a
-polynomial in t of degree at most20. Every673-square minor has degree
-at most13460. The fixed minor is nonzero at t=1/2 by the exact
-certificate. It follows that at least one of its Taylor coefficients
-`delta_0,...,delta_N` is nonzero at these axis data. Therefore `E_N` is
-not the zero rational function.
+polynomial in t of degree at most20, with integer coefficients.
+`axis_minor_valuation.py` reconstructs this matrix polynomial exactly
+by21-point finite-field interpolation and then applies exact t-adic
+Schur elimination. The same fixed minor has
+
+    [t^113] Delta = 25905 (mod40009),
+    [t^113] Delta = 18025 (mod40031).
+
+The proof of the entry bound, determinant identity, adequate series
+precision and reduction to characteristic zero is in `axis_minor.md`;
+the recorded pivot certificates are
+`runs/axis_minor_valuation_40009.json` and `_40031.json`.
+Either nonzero residue proves `delta_113!=0` in characteristic zero
+at this witness. Therefore `E_N` is not the zero rational function.
+The modular valuation113 need not equal the characteristic-zero
+valuation; only the nonvanishing of this coefficient is used.
 
 After taking a common denominator (powers of R0 and P1, and integer
 constants), its numerator is a nonzero real polynomial in the finite
@@ -188,11 +205,10 @@ centers. The minor supplies `rank J9>=673`; X18's symmetric-tail theorem
 supplies the opposite inequality673 under (H). Thus the rank equals673
 at every such center. QED.
 
-The bound N is intentionally crude. Equation (7), with the fixed minor
-and recursion above, is an explicit algebraic test, not an expanded
-polynomial or a claim that the first nontrivial coefficient occurs at
-order N. A smaller coefficient set could replace it after an additional
-exact calculation. In particular this note does not assert that
+Equation (7), with the fixed minor and recursion above, is an explicit
+algebraic test, not an expanded polynomial or a claim that the first
+nontrivial characteristic-zero coefficient occurs at order N. In
+particular this note does not assert that
 `E_N=0` is sufficient for exceptionality; it is a certified algebraic
 *superset* of the exceptional-everywhere data.
 

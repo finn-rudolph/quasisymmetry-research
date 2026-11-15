@@ -1,6 +1,6 @@
 # X26: generic tokamak regularity and the global consequence
 
-Status: proofs and certificates under final audit. Results below concern
+Status: proved results; independent proof audit recorded in `proof_audit.md`. Results below concern
 analytic equilibria with a nondegenerate circular magnetic axis. There is
 no assertion that every axisymmetric equilibrium is regular, and no
 nonsymmetric candidate is constructed.
@@ -59,14 +59,17 @@ such that E_N!=0 implies regular points arbitrarily close to the axis.
 The set with no regular point at any finite stage is contained in the
 proper algebraic cylinder E_N=0.
 
-The finite necessary condition is specified in `genericity.md`, Section3:
+The finite necessary condition uses N=113 and Cauchy/profile data through
+degree123. It is specified in `genericity.md`, Section3:
 choose the fixed673-square minor of the polynomially cleared stage9
 Jacobian whose row/column indices are recorded in X25's independently
 audited Solovev certificate, expand it along R=R0,z=t, and take the sum
 of squares of its coefficients through the explicitly bounded order N.
 The CK/profile recursion defines every coefficient rationally in finite
-axis data. The known exact nonzero witness proves this rational
-function is not identically zero. No infinite-dimensional analytic
+axis data. At the original Solovev witness the coefficient [t^113]Delta is
+25905 modulo40009 and18025 modulo40031, proving this rational function
+is not identically zero. The coefficient calculation is proved in
+`axis_minor.md`; it does not claim the earlier rational coefficients vanish. No infinite-dimensional analytic
 identity theorem or numerical rank assumption is involved.
 
 **Theorem B (proper algebraic exceptional sets in finite data families).**
@@ -174,3 +177,41 @@ in `axis_conditions.md` address an explicitly restricted mode class;
 they are not unqualified defining equations for Eall. Universal rigidity
 of EVERY tokamak seed, infinite codimension of Eall, and its complete
 real-zero classification remain open.
+
+## 6. Explicit restrictions on the invariant axis-extended mode subclass
+
+**Theorem D.** Suppose an analytic (or formal meridional) GS equilibrium
+with a definite flux Hessian at R=rho>0, z=z0 and I0!=0 admits a
+non-Killing rotation-invariant field v satisfying div v=0 and
+(sym Dv)B=0 that extends to that magnetic axis. Then psi is reflection
+symmetric about z=z0. For fixed analytic I,P and rho, the admissible
+formal flux germs are contained in a family determined by just
+f''(0),f'''(0),f''''(0), where f(x)=psi(rho+x,z0). For every m>=4 a
+necessary condition has the triangular form
+
+    f^(m+1)(0)/[3 I0 rho (m-4)!]+Q_m=0,
+
+with Q_m depending only on earlier radial derivatives and finitely many
+profile coefficients. These constraints impose unbounded codimension
+in finite Cauchy jets, even within the reflection-symmetric subclass.
+There is no convergence or existence conclusion for the forced series.
+
+**Proof outline with complete proof referenced.** Subtract the two axial
+Killing fields and normalize the unique possible invariant axis shear.
+Eliminating toroidal twist from the strain equations gives a triangular
+recurrence for the radial mode component A and the axial component Z.
+At each new flux degree the free odd Cauchy datum enters twist closure
+with nonzero coefficient; induction forces every normal Cauchy datum
+to vanish. In the resulting even sector, the coefficient of
+x^(m-4)y^3 in twist closure has the displayed nonzero coefficient of
+the new radial flux derivative, while the new free mode coefficient
+contributes only to x^(m-2)y. This proves successive determination.
+Full proof and the explicit first polynomial condition are in
+`axis_conditions.md`, Sections2-5. Independent exact symbolic recurrence
+reproduces X25's Solovev cubic. QED.
+
+In particular the first restrictions are
+psi_Rz=psi_RRz=psi_zzz=0 at the axis; all odd normal Cauchy derivatives
+must in fact vanish. This theorem concerns the invariant mode subclass
+only. It cannot replace Theorem A's proper algebraic cylinder by an
+infinite-codimension assertion about all exceptional-everywhere equilibria.

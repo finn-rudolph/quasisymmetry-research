@@ -90,3 +90,34 @@ EXTEND across the elliptic axis: psi_Rz=psi_RRz=psi_zzz=0. An all-order
 reflection/triangular extension and exact first even obstruction are under
 proof audit. These conditions are not claimed for arbitrary local off-axis
 rank exceptions. Consolidated `theorem.md` is being audited.
+
+## Round 3 completed results (11:22 local)
+
+- Both exact finite-field axis calculations completed: the SAME fixed
+  cleared minor has coefficient[t^113]25905 mod40009 and18025 mod40031.
+  `axis_minor.md` proves the algorithm and nonvanishing. `genericity.md`
+  now uses E113 and data through123; δ113=0 alone is also an explicit
+  necessary condition for no regular center. Source indices copied into
+  `runs/axis_minor_source.json`. All interpolation/Schur jobs ended.
+- `axis_conditions.md` proves a genuinely new restricted classification:
+  an invariant non-Killing strain mode extending to an elliptic circular
+  axis forces up/down reflection symmetry. With I,P,rho fixed, every
+  radial Cauchy derivative from degree5 onward is forced by f'',f''',f''''.
+  This is infinite codimension only for the invariant axis-extended mode
+  subclass, not the full exceptional-everywhere locus.
+- Root and genericity subagent independently checked the all-order
+  triangular proof and compact-torus topology. Exact degree4 symbolic
+  closure reproduces X25's independent cubic and verifies coefficient1/3
+  of the fifth radial derivative. All symbolic runs ended.
+- Consolidated `theorem.md` states genericity, exact finite-family
+  algebraicity, the fully qualified global no-nearby-QS theorem, three
+  new toroidal examples, and the restricted mode theorem. Final audit
+  file is being completed; no calculation is active.
+
+Remaining open: actual existence/classification of exceptional tokamak
+seeds, whether all-stage rank failure supplies a compatible convergent
+local mode, and local-to-axis/periodic continuation. The presented
+necessary cylinder/Noetherian ideals do not decide their real zero sets.
+No efficient further complete elimination or extension proof is available
+from this lane; additional finite rank samples would not settle these
+structural gaps. Stop after final audit/result sync, not before.

@@ -51,7 +51,17 @@ def gs(expr):
     return s.factor(expr)
 
 res=s.Poly(remainder,x,y).coeff_monomial(y**3)
+compact_H=(
+    -2*g*l-3*g**3*e+(21*a*g**2-15*g**3)*f+(-9*a*g**2+2*w)*h
+    +u*(-21*a**2*g**3+69*a*g**4-30*g**5-18*g**3+6*g**2*w)
+    +ii*(-12*a**2*g**3+42*a*g**4+6*g**2*w)
+    +w*(18*a**3*g**2-87*a**2*g**3+159*a*g**4+33*a*g**2-39*g**3)
+    +w**2*(-18*a*g+42*g**2)
+    -6*a**5*g**3+90*a**4*g**4-414*a**3*g**5+330*a**2*g**6
+    -33*a**3*g**3+249*a**2*g**4-168*a*g**5-9*a*g**3)
+assert s.expand(compact_H+6*g*res)==0
 res_gs=gs(res)
+assert s.simplify(s.diff(res_gs,j)-s.Rational(1,3))==0
 cpar=s.Symbol('c')
 solovev_res=s.factor(res.subs({a:8,g:2*cpar,u:24,w:4*cpar,e:24,
                              f:4*cpar,h:0,j:0,k:0,l:0,ii:0,jj:0}))

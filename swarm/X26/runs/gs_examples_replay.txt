@@ -1,0 +1,6 @@
+REPLAY PASSED current_positive 40009
+REPLAY PASSED current_positive 40031
+REPLAY PASSED current_negative 40009
+REPLAY PASSED current_negative 40031
+REPLAY PASSED shaped_current 40009
+REPLAY PASSED shaped_current 40031
