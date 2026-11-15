@@ -45,3 +45,16 @@ M2 endpoint (converted rho=.5 -> .3) has normalized residual 2.028e-7 and
 positive Hessian at the point (smallest 1.16e-15), but nonzero gradient and a
 very flat direction: it needs actual continuation, not a minimum declaration.
 The first continuation batch uses B, X5 b1, M2, and C (20 Newton steps each).
+
+## Round 2 in progress
+- First batch active (B, X5 b1, M2, C; 20 steps each). B after five accepted
+  steps: normalized residual 6.98e-8 -> 4.60e-8; E .01945 -> .01710,
+  K4 .002419 -> .002425. All geometric guards inactive. Some oversized trials
+  fail stage-10 feasibility; smaller steps recover ~1e-14 residuals.
+- Added unit_gauge.md, complete proof: the es0=1/free-u slice is equivalent to
+  u0=1/free-es>0 under physical similarity, and the normalized affine-fiber
+  objective equals the ordinary objective in the latter chart. unit_chart.py
+  implements this alternative; not yet numerically checked. This may improve
+  row conditioning and supplies a separate coordinate robustness audit.
+- validate.py prepared for physical-similarity and low/high Hessian-eigenvector
+  finite-difference checks. No second heavy Python job while the batch runs.

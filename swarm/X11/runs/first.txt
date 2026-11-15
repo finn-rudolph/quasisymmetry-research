@@ -1,0 +1,13 @@
+first_B 0: f=6.976307639e-08 c=9.35e-15 E=0.019453 G=0.56469 K4=0.002419 C/u=0.33776 es/u4=0.054726 growth=6.46/2.48 s46rel=1.497e-08 min_guard=fiber_gap:1.21 t=9.5
+  accepted=True eig=-1.559e-13..6.193e-13 grad=3.578e-14 trials=2 tr=0.015 last={'radius': 0.015, 'ratio': 1.0272640758143816, 'constraint': 2.6051655976639597e-12, 'objective': 6.246417704010636e-08, 'guards_violated': {}}
+first_B 1: f=6.246417704e-08 c=2.61e-12 E=0.019147 G=0.56119 K4=0.002391 C/u=0.33438 es/u4=0.05269 growth=6.47/2.46 s46rel=1.467e-08 min_guard=fiber_gap:1.2 t=44.5
+  accepted=True eig=-1.002e-13..4.783e-13 grad=2.772e-14 trials=2 tr=0.015 last={'radius': 0.015, 'ratio': 1.0365617773620515, 'constraint': 1.1095728738449171e-11, 'objective': 5.6097913845380246e-08, 'guards_violated': {}}
+first_B 2: f=5.609791385e-08 c=1.11e-11 E=0.018569 G=0.55832 K4=0.002383 C/u=0.33121 es/u4=0.050876 growth=6.49/2.44 s46rel=1.416e-08 min_guard=fiber_gap:1.19 t=84.6
+  accepted=True eig=-7.210e-14..3.654e-13 grad=2.145e-14 trials=2 tr=0.015 last={'radius': 0.015, 'ratio': 1.0292945332404824, 'constraint': 6.727942216461002e-11, 'objective': 5.065253793592368e-08, 'guards_violated': {}}
+first_B 3: f=5.065253794e-08 c=6.73e-11 E=0.017485 G=0.5563 K4=0.002398 C/u=0.3285 es/u4=0.049344 growth=6.49/2.42 s46rel=1.355e-08 min_guard=fiber_gap:1.18 t=125.3
+  accepted=True eig=-5.617e-14..2.780e-13 grad=1.676e-14 trials=3 tr=0.0075 last={'radius': 0.0075, 'ratio': 1.010200563346362, 'constraint': 2.2051683257966362e-14, 'objective': 4.82371330384001e-08, 'guards_violated': {}}
+first_B 4: f=4.823713304e-08 c=2.21e-14 E=0.01731 G=0.55499 K4=0.00241 C/u=0.32722 es/u4=0.048585 growth=6.49/2.42 s46rel=1.326e-08 min_guard=fiber_gap:1.18 t=185.2
+  accepted=True eig=-5.040e-14..2.426e-13 grad=1.488e-14 trials=2 tr=0.0075 last={'radius': 0.0075, 'ratio': 1.010458612532577, 'constraint': 1.497171358491094e-14, 'objective': 4.5982433382679014e-08, 'guards_violated': {}}
+first_B 5: f=4.598243338e-08 c=1.50e-14 E=0.017095 G=0.55375 K4=0.002425 C/u=0.32602 es/u4=0.047866 growth=6.45/2.41 s46rel=1.297e-08 min_guard=fiber_gap:1.17 t=214.3
+  accepted=True eig=-4.540e-14..2.117e-13 grad=1.325e-14 trials=2 tr=0.0075 last={'radius': 0.0075, 'ratio': 1.0106246930587708, 'constraint': 9.081853554654824e-15, 'objective': 4.387420875699471e-08, 'guards_violated': {}}
+first_B 6: f=4.387420876e-08 c=9.08e-15 E=0.016841 G=0.55257 K4=0.002444 C/u=0.32488 es/u4=0.047183 growth=6.41/2.4 s46rel=1.269e-08 min_guard=fiber_gap:1.17 t=239.4

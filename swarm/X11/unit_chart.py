@@ -1,0 +1,71 @@
+"""Alternative gauge: |u0|=1, e_s0 free. Same physical normalized family.
+This avoids very uneven row weights when original |u0| grows. It is an
+independent coordinate/conditioning check, not a different field equation.
+"""
+from search import *
+import search
+from m2lib import sfix_chart
+
+def unit_mk(N,rho=.3):
+    S=sfix_chart(N,rho=rho,fix_Xe=rho,fix_C=None,fix_es=None)
+    S.free=False;S.chunk=64
+    return S
+
+def similarity(Sa,ya,k,Sb):
+    z=ya.copy();A=Sa.A
+    for i in range(3):z[Sa.off[i]:Sa.off[i+1]]*=k**(1-2*A.monos[Sa.xfree[i],2])
+    z[Sa.off[3]:]/=k
+    # Sa in this conversion has free u0 so the scaled coefficient is present.
+    return rescale(Sa,z,Sb)
+
+def unit_metrics(Bk,y,D):
+    S=Bk.S;A=S.A;d=S.parts(jnp.asarray(y));X,be,C,dd=S.unpack(jnp.asarray(y));X=np.asarray(X)
+    xq=np.asarray(d['Xq'])[:,:,0].T;inv=np.linalg.inv(xq);u=xq[:,2];un=np.linalg.norm(u)
+    Uq=np.array([[float(A.d(A.d(jnp.asarray(X[k]),2),i)[0]) for i in range(3)] for k in range(3)])
+    ux=Uq@inv;strain=(ux+ux.T)/2;gp=inv[0];gauge=(np.outer(u,gp)+np.outer(gp,u))/2
+    sg=strain-gauge*np.sum(strain*gauge)/np.sum(gauge*gauge)
+    ee=S.e_series(d);es=float(A.d(ee,2)[0])
+    T=np.zeros((A.n,A.n));T[0,0]=1;P=inv/(un*A.rho)
+    for j in range(1,A.n):
+        m=A.monos[j].copy();ax=int(np.where(m>0)[0][0]);m[ax]-=1;prior=T[:,A.index[tuple(m)]]
+        for k in range(3):T[A.dsrc[k],j]+=P[ax,k]*prior[A.dtgt[k]]
+    normal=un*(X@T.T)
+    growth=[float(np.max(np.abs(normal[:,A.deg==k]))) for k in range(1,S.N+1)]
+    m=magnetic_metrics(y,S)
+    rec=dict(beta0=float(be[0]),C0=float(C[0]),D0=float(dd[0]),u0=float(un),C_over_u=float(C[0]/un),
+             es_over_u4=es/un**4,beta_over_u=float(be[0]/un),strain=float(np.linalg.norm(strain)),
+             strain_normal=float(np.linalg.norm(strain)/un**2),strain_mod_flux=float(np.linalg.norm(sg)/un**2),
+             Xq_condition=float(np.linalg.cond(xq)),normal_growth=(growth[9]/growth[3])**(1/6),
+             normal_growth_low=(growth[5]/growth[2])**(1/3),normal_coefficients=growth,
+             normal_objective=float(D['obj']),raw_objective=float(D['obj']),gradp_margin=float(1-(C[0]/un)**2),
+             s46=float(D['gaps']['cond'][2]),s46_relative=float(D['cond_sv'][45]/D['cond_sv'][0]),
+             condition_gap=float(D['gaps']['cond'][1]),gap_m10=float(D['gaps']['m10'][1]),
+             m10_relative=float(D['gaps']['m10'][2]),gap_fiber=float(D['gaps']['f'][1]),
+             multiplier_fiber_residual=float(D['fiber_residual']),K4=float(m['physical'][4]['ratio']),
+             K2=float(m['physical'][2]['ratio']),killing_singular_values=m['physical'][4]['sv'])
+    rec.update(low_metrics(S,y));return rec
+
+def main():
+    p=argparse.ArgumentParser();p.add_argument('start');p.add_argument('tag')
+    p.add_argument('--its',type=int,default=30);p.add_argument('--tr',type=float,default=.02)
+    p.add_argument('--tr-max',type=float,default=.2);p.add_argument('--unit-input',action='store_true')
+    p.add_argument('--rho',type=float,default=.3);p.add_argument('--input-rho',type=float,default=.3)
+    p.add_argument('--check',action='store_true');args=p.parse_args()
+    S=unit_mk(11,args.rho);Bk=Blocks(Stage(S));Bk.ranks=dict(lo=197,m10=572,f=233);EH=ExactHessian(Bk)
+    z=load_vec(args.start)
+    if args.unit_input:y=rescale(unit_mk(11,args.input_rho),z,S)
+    else:
+        So=mk(11,args.input_rho,free=True);un=np.linalg.norm(np.asarray(So.parts(jnp.asarray(z))['Xq'])[2,:,0])
+        y=similarity(So,z,un,S)
+    search.all_metrics=unit_metrics
+    original_guards=search.guards
+    search.guards=lambda rec:dict(**original_guards(rec),es_chart=rec['es_over_u4']/1e-5)
+    if args.check:
+        y,nc,D=feasible_optimal(Bk,y,tol=1e-12,its=6)
+        rec=unit_metrics(Bk,y,D);g,H,hi=EH(y,D)
+        rec.update(constraint=nc,gradient=float(np.linalg.norm(g)),hessian_eigenvalues=np.linalg.eigvalsh(H).tolist())
+        print('UNIT_CHECK',json.dumps(rec),flush=True)
+        np.save(OUT/(args.tag+'.npy'),y);np.savetxt(OUT/(args.tag+'_coefficients.txt'),y,fmt='%.17e')
+        (OUT/(args.tag+'.json')).write_text(json.dumps(rec,indent=2))
+    else:search.run(Bk,EH,y,args.tag,args)
+if __name__=='__main__':main()
