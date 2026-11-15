@@ -766,3 +766,20 @@ Not rerun (long guarded searches). Read `result.md`, `endpoint_table.md`, `evide
   observations, not a proof that every descent approaches a boundary.
 - Status: MHS stage 11 on U open; X11 recommends a higher-precision reduced quotient or an exact compatibility
   obstruction as the next step.
+
+## X13 (Codex; vacuum stage 10 on U by exact elimination), ended 15 Nov (computational impasse)
+
+Rerun here (on copies, not in X13's directory): `bezout.py point3_span_L9.json --verify-only`: sum h_i f_i = 1 verified
+in python-flint fmpq_mpoly (995 terms), independent of Singular.
+
+- **Restricted exact exclusion: ACCEPTED (exact over Q), modulo the elimination model.** For the explicit 3-jet data in
+  `result.md` (G0 = -2, grad F x grad G = (-12, 0, -12), strain diag(1, -1, 0): non-degenerate, on U, non-symmetric),
+  stage 9 reduces exactly to ten polynomials in five variables that generate the unit ideal: these data do not extend
+  to stage 9 (over C, hence over R). The reduction to those ten polynomials rests on X13's exact elimination
+  (`theorem.md` Lemmas 1-2, `model.py`, audited against M16's implementation through stage 6-7): read, not redone.
+  A single 3-jet; generic 3-jets are not expected to extend to stage 9 anyway, so this is a sample, not a trend.
+- Finite-field unit ideals on a one-parameter line through these data (three primes): CLAIM, restricted.
+- **Main fixed-second-jet model (17 variables, 59 equations, degree <= 12; 14 variables after W-localisation): undecided.**
+  msolve timed out or crashed (SIGSEGV after 506 s at a 144355 x 858516 matrix, degree 12) under the 6 GB cap.
+  Not evidence either way. The model files are saved (`runs/full2_p32003_L10.json`, `runs/full2_rank_p32003.json`)
+  for a machine with more memory.
