@@ -3,7 +3,9 @@
 STATUS (14 Nov ~23:15): item 1 (Theorem C) CONFIRMED (hand re-derivation + independent Cartesian rank code).
 Item 2 (X10) hand-checked: Thm 1, Cor 2, Thm 3, Thm 4, Lemma 5, Thm 6, Cor 7, Cor 8 all re-derived, no gap found.
 Items 3-4 (X7 L1-2, X4 Lemma R, M14 Lemma F + counterexample reduction) re-derived by hand: no gap.
-Next: item 5 (X6), item 6 (X3 certificate).
+Item 5 (X6): X6.1-X6.4 logic re-derived, X6.6 jet independently verified (x6_gs_check.py), rational_pencil.py
+logic read: no error. Item 6 (X3 certify9.py) audited line by line: CONFIRMED (outward bounds OK).
+Next: item 7 (M11 (A3), M6 B'), then audit.md/result.md and report-sentence list.
 
 ## Plan (mission order)
 1. Theorem C (X2 theorem.md + M12 theorem.md Sec 1-5): curvature-lift lemma, symbolic_high.py, count, over-Q, Sec. 2 of M12, m12lib rows.
@@ -71,5 +73,42 @@ Next: item 5 (X6), item 6 (X3 certificate).
 - Remark (not an error): for WEAK QS, steps 1-4 still hold and step 5 gives (C a)' = a D, i.e. xi = a(psi) u with a
   determined by an ODE: a magnetic Killing K then gives u = K/a(psi) (flux multiple of Killing), still Euclidean
   symmetric B. The report states Lemma F for strong QS only, which is correct as written.
+
+## Item 5 (X6)
+- X6.1: im T in {(rho, z^0 rows free, eta, F_R rho + F_H eta)}: dim 5+6+5 = 16; analytic where s2 != 0. Logic OK given
+  the symbolic identity (rerun by ORCH). X6.2 same with the 4-row annihilator (kernel 14-4 = 10, +6). X6.3: limits of
+  subspaces of a continuous constant-rank bundle stay in the fibre: OK. X6.4: re-derived (low part maps into Ehat;
+  independence of the 162 non-Killing low columns from Ehat kills it; Killing + top part have zero strain at 0). OK.
+- Structural upper bounds: rank Q = 294 + rank T, ker T >= 11 (critical: 9 terminal modes with R(k1)=0 since R at
+  a=b=0 is -2 Hess(f):M, on harmonic f multiplication by 30(u+iv) on (x+iy)^4, iso iff s2 != 0; +2 harmonic chi
+  modes) -> rank Q <= 304; shear: >= 7 -> <= 308. Mod-p ranks give the reverse inequality. OK.
+- Transfer of the augmented 472-minor (Sec 4 table): needs the mod-p E-basis to be the reduction of a rational
+  E-basis. For the curve-defect construction this is asserted (rational functions of the jet, denominators checked),
+  not shown line by line; for X6.6 it is avoided (explicit rational W). Plausible; not audited at script level.
+- X6.6: independent sympy check (x6_gs_check.py): B0 = (-1,2,2), grad P = 0 at (R,Z)=(1,0),
+  Hess P = [[361/5,96],[96,-323/5]], det -347003/25 (saddle): CONFIRMED. rational_pencil.py read: uses only Phi to
+  total degree 4 (higher Cauchy data in theorem.md only enter the mod-19 step 5); A5 k in col span [Q,W] (left
+  kernel of [Q,W] annihilates it) and not in im Q (36-dim left kernel of Q does not): correct test; the degree-<=4
+  equations of the nine modes vanish by construction (ker L0, harmonic f). Step 5 (R1 and dim = 1) re-derived:
+  rank A8 <= 495 - 23 - 6 = 466 structurally, modular 466-minor gives equality; 5854950 not divisible by 19. OK.
+
+## Item 6 (X3 stage-9 certificate): read stage9_certificate.md, certify9.py, mp_polish.py assembly
+- System: 594 unknowns (99 harmonic chi coefficients deg 1..9 + 495 u coefficients deg 0..8), 645 rows (div 120, br 360,
+  dot 165): checked by instantiating M16's Stage(9) (row 0 = ('dot',1,0,0) carries the -1 constant: correct).
+  Harmonic continuation formula re-derived (sum_k (-1)^k z^(2k+c)/(2k+c)! Delta^k f, telescoping). Bracket and dot
+  assembly read: (u.grad)B - (B.grad)u with the right coefficients.
+- 645 -> 561: div[u,B] = -B.grad(div u) for div B = 0 (re-derived); keep-filter drops exactly the 84 z-bracket rows
+  with z-exponent >= 1 (C(10,3) - C(9,2) = 84). Correct.
+- Outward bounds: f(x0) by mpmath iv at 110 digits; quadratic coefficients Fractions entered as iv(num)/den (outward),
+  linear coefficients are integers (exponents), centres iv from decimal strings: enclosure correct. E = |A0 - A|
+  via mp then float + nextafter: upper bound. Z: |I-P| + gamma/(1-gamma) fl(|C||A|) + eps(I+|P|) + fl(|C|E)/(1-gamma),
+  row sums x 1.00000001: valid for standard dot-product BLAS (no Strassen). Cnorm x 1.00000001, Hnorm = nextafter up
+  of the exact Fraction max, H counts 2|q| per quadratic term (also for squares): valid. Kantorovich/Krawczyk
+  inequalities and invertibility of C from ||I - C A0|| < 1: correct. Fmax over ALL 645 rows (conservative).
+- Degeneracy tests: G0 and grad F x grad G formulas re-derived (grad G = 4 H H b + 2 T b b). Strain test uses the 9
+  degree-1 u coefficients (c[1]==2 checked). Killing minor: [K, grad chi] = grad(K chi) for Killing K; rows = degrees
+  1..4 of K.chi, i.e. [K,B] = 0 through degree 3 uses chi through degree 5; 720-term interval determinant. Correct.
+- Not rerun by M17: certify9.py and mp_polish.py write into swarm/X3/runs (protocol: own directory only); ORCH reran it.
+- VERDICT: CONFIRMED as a computer-assisted proof (IEEE754 round-to-nearest, standard BLAS dot products).
 
 ## Log
