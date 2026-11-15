@@ -1,12 +1,12 @@
 # X11 notes
 
-Status: active (2026-11-15, 00:47 ET). Two fresh feasible stage10 branches
+Status: active (2026-11-15, 00:58 ET). Two fresh feasible stage10 branches
 completed; B/E/near-seed paths approach chosen guards. D guard sensitivity
 escapes its first magnetic ratio guard and stalls near fiber conditioning.
-No stage11 zero or inactive-guard positive minimum. Current job33314 tests
-M19's Phi objective in the chart (phi_descent_D, 600s checkpoint budget).
-Next: assess Phi descent and column equilibration; resolve/defer old M2/x5/C
-continuations explicitly; summarize and write result.md after all runs end.
+No stage11 zero or inactive-guard positive minimum. Phi descent and column
+scaling controls are complete. Current job86282 continues M2 with scaling
+(unit_M2_equil, 420s budget); follow with C/x5 under the same guards.
+Next: finish those continuations; summarize and write result.md after all runs end.
 No result.md yet; lane is not declared finished.
 
 Read in order README, SEARCH_INSTRUCTIONS, MISSION; read the named referee sections
@@ -516,3 +516,17 @@ from2.09%/8.34% to.545%/1.535% at h=.001/.00025. Check still finishing.
 Prepared --equilibrate for unit_chart.py too, with explicit metadata and
 unchanged objective/physical guards. Next finish bounded M2/C/x5 continuations
 using this supported scaling variant; old runs are interior, not boundaries.
+
+00:56 ET: scaled Phi audit ended; all four FD checks complete. Negative HVP
+errors .545%/1.535%, positive .296%/2.416% at h=.001/.00025. Current sole job
+is unit_M2_equil, session86282, 420s budget/900s hard limit. Its initial
+chart residual1.163774988e-7 agrees with saved unscaled1.163775046e-7
+to5.0e-8 relative. First accepted step gives1.123731474e-7; physical guards
+remain inactive, but its objective fiber gap is already near4 decades.
+
+01:00 ET: M2_equil at14 accepted steps gives f3.1752146e-8,
+c2.02e-12,E=.02812,G=.19995,K4=.05802,C/u=.59095,es=.85808,
+growth2.06/6.04,s46/s1=1.398e-10. K4 first fell to~.0455, then
+increased while f fell; another finite counterexample to monotone symmetry
+drift, not a counterexample to eventual boundary approach. Numerical fiber
+gaps fluctuate near4; physical guards remain inactive. Continue boundedrun.

@@ -1,0 +1,22 @@
+SEPARATE Phi norm phi_descent_D
+EXCLUDED infeasible unit_E 244.7188014293065
+face_B 11 stop_file f 2.8812e-08 -> 1.2284e-08 E 0.004 K4 0.001003 relgrad 36.32731457886243
+face_B_finer 13 stop_file f 1.2284e-08 -> 3.2868e-09 E 0.004 K4 0.0003006 relgrad 104.64473814807336
+first_B 8 interrupted f 6.9763e-08 -> 4.0046e-08 E 0.01622 K4 0.002489 relgrad None
+pin_curve 5 stop_file f 1.3703e-12 -> 6.1878e-13 E 0.00303 K4 0.004223 relgrad 201.44597421617024
+pin_polish 4 stop_file f 2.0807e-12 -> 1.8023e-12 E 0.004714 K4 0.005157 relgrad 263.23749353143245
+pin_polish4 5 stop_file f 1.8023e-12 -> 1.3703e-12 E 0.004216 K4 0.004926 relgrad 921.8676812786845
+tight_pin 15 iteration_limit f 2.4027e-12 -> 2.0807e-12 E 0.004998 K4 0.005273 relgrad 580341.6049837763
+unit_B 4 stop_file f 4.0046e-08 -> 2.8589e-08 E 0.003047 K4 0.002023 relgrad 30.65144623740482
+unit_C 15 iteration_limit f 9.3541e-04 -> 1.1083e-04 E 0.3548 K4 0.03579 relgrad 3.662246132768252
+unit_D_new 15 wall_time_limit f 2.0691e-06 -> 1.0959e-07 E 0.2204 K4 0.001001 relgrad 27.498523666529056
+unit_D_new2 17 wall_time_limit f 1.0959e-07 -> 1.3613e-08 E 0.1893 K4 0.0008647 relgrad 18.092361009333946
+unit_D_new3 17 trust_radius_floor f 1.3613e-08 -> 8.4795e-09 E 0.1714 K4 0.0008197 relgrad 19.45671624119523
+unit_E_new 15 wall_time_limit f 1.0378e-05 -> 4.7107e-08 E 1.449 K4 0.007705 relgrad 18.915793166450495
+unit_E_new2 13 wall_time_limit f 4.7107e-08 -> 5.9797e-10 E 1.382 K4 0.001035 relgrad 42.07192438294109
+unit_E_new3 3 iteration_limit f 5.9797e-10 -> 5.5817e-10 E 1.379 K4 0.001 relgrad 42.2523286569888
+unit_M2 20 iteration_limit f 2.0280e-07 -> 1.3039e-07 E 0.04451 K4 0.08368 relgrad 11.044744470470487
+unit_M2_equil 4 interrupted f 1.1638e-07 -> 9.4637e-08 E 0.04376 K4 0.0715 relgrad None
+unit_M2_more 4 interrupted f 1.3039e-07 -> 1.1638e-07 E 0.04302 K4 0.08179 relgrad None
+unit_pin 8 stop_file f 8.7401e-11 -> 2.4027e-12 E 0.005334 K4 0.005373 relgrad 1595936.0831557293
+unit_x5 20 iteration_limit f 6.2389e-05 -> 1.3747e-05 E 2.926 K4 0.03544 relgrad 12.833820230101722

@@ -103,3 +103,11 @@ of the projection at fixed low jet, assuming the same exact ranks. Floating
 point rank gaps can change, so scaled and unscaled values/derivatives must
 be compared numerically. Reported numerical conditioning is explicitly marked
 as column-equilibrated when this option is used.
+
+At the same original D low jet, the scaled check gives .04435394656 versus
+the unscaled .04435381063 (3.1e-6 relative). Stage10 error is1.57e-13;
+the M10 gap increases6.00->7.83 decades, but the fiber gap changes5.63->5.49.
+Extremal AD Hessian values are -.06855808/.32010657. Negative-direction HVP
+errors at h=.001/.00025 are .545%/1.535%; positive errors .296%/2.416%.
+Thus scaling is helpful but does not supply a precision certificate or remove
+the compatibility fiber's conditioning issue. See phi_D_scaled_check.txt.

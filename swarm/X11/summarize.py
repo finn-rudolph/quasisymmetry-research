@@ -42,9 +42,18 @@ lineages={
     'fresh D':chain('unit_D_new'),
     'fresh E':chain('unit_E_new'),
 }
+lineage_records=[]
 for label,tags in lineages.items():
     rr=[rec for tag in tags for rec in traces.get(tag,[])]
     if not rr:continue
+    first,last=rr[0],rr[-1]
+    lineage_records.append(dict(name=label,tags=[tag for tag in tags if tag in traces],
+        accepted=sum(bool(r.get('accepted')) for r in rr),
+        initial_residual=first['normal_objective'],final_residual=last['normal_objective'],
+        reduction_factor=first['normal_objective']/last['normal_objective'],
+        E=last['invariant_cross'],G=last['G_normal'],K4=last['K4'],
+        stage10_error=last['constraint'],reason=last.get('reason','checkpoint'),
+        column_equilibration=last.get('column_equilibration',False)))
     for ax,key,ylabel in zip(axs.flat,keys,labels):
         ax.plot(np.arange(len(rr)),[x[key] for x in rr],'.-',label=label,ms=3,lw=1)
         ax.set_ylabel(ylabel);ax.set_xlabel('saved step, concatenated restarts');ax.grid(alpha=.25)
@@ -53,6 +62,12 @@ axs[0,1].axhline(.003,color='k',ls=':',lw=1);axs[1,0].axhline(.001,color='k',ls=
 axs[1,0].axhline(.0003,color='gray',ls=':',lw=1)
 axs[0,0].legend(fontsize=7,ncol=2);fig.tight_layout();fig.savefig(out/'trajectories.png',dpi=150)
 (out/'summary.json').write_text(json.dumps(rows,indent=2))
+(out/'lineages.json').write_text(json.dumps(lineage_records,indent=2))
+md=['| lineage | accepted steps | initial residual | final residual | reduction | E | K4 | end |',
+    '|---|---:|---:|---:|---:|---:|---:|---|']
+for r in lineage_records:
+    md.append(f"| {r['name']} | {r['accepted']} | {r['initial_residual']:.4e} | {r['final_residual']:.4e} | {r['reduction_factor']:.3g} | {r['E']:.4g} | {r['K4']:.4g} | {r['reason']} |")
+(Path('swarm/X11')/'lineage_table.md').write_text('\n'.join(md)+'\n')
 for r in rows:
     print(r['tag'],r['iterations'],r['reason'],'f %.4e -> %.4e'%(r['start']['normal_objective'],r['end']['normal_objective']),
           'E %.4g K4 %.4g'%(r['end']['invariant_cross'],r['end']['K4']),'relgrad',r.get('gradient_over_value'),flush=True)
