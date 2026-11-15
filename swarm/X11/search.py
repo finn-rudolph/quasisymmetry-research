@@ -1,12 +1,14 @@
 """Guarded normalized stage-11 Newton. All mutations are confined to X11/runs.
 Read-only imports from X5/M15/X7. F=b=|B|^2 and G=beta in the chart.
 """
-import os,sys,time,json,argparse
+import os,sys,time,json,argparse,gc,functools
 from pathlib import Path
 sys.path.insert(0,'swarm/X5')
 sys.path.insert(0,'swarm/X7')
 from exact_hessian import *
-from audit_mhs import metrics as magnetic_metrics
+import exact_hessian as _eh_module
+_eh_module.mk=functools.lru_cache(maxsize=8)(_eh_module.mk)
+from magnetic import metrics as magnetic_metrics
 OUT=Path('swarm/X11/runs')
 
 SOURCES={
@@ -70,6 +72,7 @@ def run(Bk,EH,y,tag,args):
     tr=args.tr;trace=(OUT/(tag+'.jsonl')).open('w',buffering=1)
     reason='iteration_limit';last={}
     for it in range(args.its+1):
+        gc.collect()
         rec=all_metrics(Bk,y,D);gg=guards(rec)
         rec.update(it=it,obj=float(D['obj']),constraint=float(nc),seconds=time.time()-start,tr=tr,guards=gg)
         save(tag,y,rec,it)

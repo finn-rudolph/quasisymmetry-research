@@ -11,3 +11,39 @@ first_B 4: f=4.823713304e-08 c=2.21e-14 E=0.01731 G=0.55499 K4=0.00241 C/u=0.327
 first_B 5: f=4.598243338e-08 c=1.50e-14 E=0.017095 G=0.55375 K4=0.002425 C/u=0.32602 es/u4=0.047866 growth=6.45/2.41 s46rel=1.297e-08 min_guard=fiber_gap:1.17 t=214.3
   accepted=True eig=-4.540e-14..2.117e-13 grad=1.325e-14 trials=2 tr=0.0075 last={'radius': 0.0075, 'ratio': 1.0106246930587708, 'constraint': 9.081853554654824e-15, 'objective': 4.387420875699471e-08, 'guards_violated': {}}
 first_B 6: f=4.387420876e-08 c=9.08e-15 E=0.016841 G=0.55257 K4=0.002444 C/u=0.32488 es/u4=0.047183 growth=6.41/2.4 s46rel=1.269e-08 min_guard=fiber_gap:1.17 t=239.4
+  accepted=True eig=-4.097e-14..1.849e-13 grad=1.183e-14 trials=2 tr=0.0075 last={'radius': 0.0075, 'ratio': 1.0106338875008087, 'constraint': 8.000619669876824e-15, 'objective': 4.189934713625132e-08, 'guards_violated': {}}
+first_B 7: f=4.189934714e-08 c=8.00e-15 E=0.016548 G=0.55146 K4=0.002465 C/u=0.32381 es/u4=0.046535 growth=6.37/2.4 s46rel=1.242e-08 min_guard=fiber_gap:1.17 t=265.8
+  accepted=True eig=-3.699e-14..1.617e-13 grad=1.059e-14 trials=2 tr=0.0075 last={'radius': 0.0075, 'ratio': 1.0103994270146879, 'constraint': 8.761217215057493e-15, 'objective': 4.0045929017831685e-08, 'guards_violated': {}}
+first_B 8: f=4.004592902e-08 c=8.76e-15 E=0.016219 G=0.5504 K4=0.002489 C/u=0.32279 es/u4=0.045919 growth=6.33/2.39 s46rel=1.216e-08 min_guard=fiber_gap:1.16 t=291.7
+Traceback (most recent call last):
+  File "/home/d92/Code/mhd/swarm/X11/search.py", line 141, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/d92/Code/mhd/swarm/X11/search.py", line 139, in main
+    else:run(Bk,EH,y,args.prefix+'_'+name,args)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/swarm/X11/search.py", line 89, in run
+    yt,nct,Dt=feasible_optimal(Bk,yt,tol=3e-12,its=6)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/swarm/X5/exact_hessian.py", line 63, in feasible_optimal
+    y, nc, D = correct_fresh(Bk, y, nb, its=its, tol=tol)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/swarm/X5/../M15/m15lib.py", line 241, in correct_fresh
+    D = structure(Bk, y, base_dim=base_dim)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/swarm/X5/../M15/m15lib.py", line 155, in structure
+    F = St.F(y); J = St.J(y)
+                     ^^^^^^^
+  File "/home/d92/Code/mhd/swarm/X5/exact_hessian.py", line 50, in J
+    cols.append(np.asarray(self._J(jnp.asarray(y),jnp.asarray(V)))[:n])
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/.venv/lib/python3.12/site-packages/jax/_src/array.py", line 448, in __array__
+    return np.asarray(self._value, dtype=dtype, **kwds)  # pyrefly: ignore[no-matching-overload]
+                      ^^^^^^^^^^^
+  File "/home/d92/Code/mhd/.venv/lib/python3.12/site-packages/jax/_src/profiler.py", line 588, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/.venv/lib/python3.12/site-packages/jax/_src/array.py", line 696, in _value
+    npy_value, did_copy = self._to_np_array_did_copy()
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+jax.errors.JaxRuntimeError: RESOURCE_EXHAUSTED: Out of memory allocating 159618113 bytes.

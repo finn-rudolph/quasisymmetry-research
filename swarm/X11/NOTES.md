@@ -58,3 +58,13 @@ The first continuation batch uses B, X5 b1, M2, and C (20 Newton steps each).
   row conditioning and supplies a separate coordinate robustness audit.
 - validate.py prepared for physical-similarity and low/high Hessian-eigenvector
   finite-difference checks. No second heavy Python job while the batch runs.
+
+Round 2 interruption (numerical infrastructure, not mathematical boundary):
+The first batch hit the 3 GB cap during B step 9 and exited; later branches
+were not started. Saved B step 8 is valid: value 4.00459e-8, c=8.76e-15,
+E=.016219, K4=.002489, es/u4=.045919. Original trace first.txt records OOM.
+Cause addressed: X7's metrics also ran an unused chart-coordinate diagnostic
+that created fresh JIT charts each call; X5 diagnostics created another fresh
+rho=1 chart each call. Added magnetic.py (same physical calculation, no unused
+chart test), cached diagnostic mk, and per-step garbage collection. No memory
+cap increase. Unit-chart equivalence check now active at the saved B point.
