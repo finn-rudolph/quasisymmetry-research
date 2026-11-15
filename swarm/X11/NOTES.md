@@ -178,3 +178,17 @@ optimal high representative; reoptimizing the fiber in tight_pin recovers
 2.40268614e-12 with c7.15e-16. No interval certificate or40-digit zero claim.
 Files mp_pin.txt, pin_refined_mp.json, pin_refined_mp_coefficients.txt.
 Follow-up serial shell session97507 now on tight_pin; all outputs checkpointed.
+
+Follow-up queue97507 intentionally interrupted (exit130) after MP pin, tight
+pin and MP B audits completed, before meaningful finer-B steps, to prioritize
+the closest point. Remaining jobs copied to queue_remaining.sh (not started).
+Tight pin15 steps:2.40269e-12 ->2.08071e-12, c1.03e-15,E=.004998,K4=.005273;
+relative gradient~5.8e5 and Hessian spans ~1e-19..1e-9: no minimum claim.
+B MP audit also converged: c4.41e-49, projected stage11 value1.2284012183e-8.
+
+Short priority test: optional --polish-strong 3 performs two small GN updates
+in the three strongest low residual directions after retraction, within the
+same low trust ball (80% Newton radius reserves room); actual objective,
+constraint and guard checks remain mandatory. It addresses stiff valley
+curvature; this is an optimization variant, not a theorem. New telemetry logs
+polish counts and trust membership. Run pin_polish (five iterations first).

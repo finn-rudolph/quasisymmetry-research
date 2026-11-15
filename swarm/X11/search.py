@@ -92,7 +92,8 @@ def run(Bk,EH,y,tag,args):
                    multiplier_error=float(hi['multiplier_error']),hessian_asymmetry=float(hi['asymmetry']))
         accepted=False;trials=[]
         for attempt in range(10):
-            step=trust_step(g,H,tr);pred=-(g@step+.5*step@H@step)
+            polish=getattr(args,'polish_strong',0)
+            step=trust_step(g,H,(.8 if polish else 1.)*tr);pred=-(g@step+.5*step@H@step)
             yt=y+EH.optimal_lift@step
             try:
                 if getattr(args,'predict_correction',False):
@@ -101,14 +102,32 @@ def run(Bk,EH,y,tag,args):
                     candidate,after=correct_c(Bk,yt,D,its=2,tol=tol)
                     if np.isfinite(after) and after<before:yt=candidate
                 yt,nct,Dt=feasible_optimal(Bk,yt,tol=tol,its=6)
+                npolish=0
+                if polish and nct<accept_tol:
+                    for _ in range(2):
+                        uu,ss,vv=np.linalg.svd(Dt['Abt'],full_matrices=False)
+                        kk=min(polish,len(ss))
+                        zz=-vv[:kk].T@((uu[:,:kk].T@Dt['bt'])/ss[:kk])
+                        zz*=min(1.,.05*tr/max(np.linalg.norm(zz),1e-300))
+                        yp=base_step(Bk,yt,Dt,zz)
+                        yp,cp,Dp=feasible_optimal(Bk,yp,tol=tol,its=6)
+                        if cp<accept_tol and Dp['obj']<Dt['obj']:
+                            yt,nct,Dt=yp,cp,Dp;npolish+=1
+                        else:break
+                    displacement=yt[Bk.cL]-y[Bk.cL]
+                    effective=D['B6'].T@displacement
+                    pred=-(g@effective+.5*effective@H@effective)
+                    within_tr=np.linalg.norm(displacement)<=tr*(1+1e-6)
+                else:within_tr=True
                 act=.5*(D['obj']**2-Dt['obj']**2);ratio=act/pred if pred>0 else -1.
                 # Only compute expensive metrics for otherwise successful trials.
                 if nct<accept_tol and act>0 and ratio>.03:
                     rt=all_metrics(Bk,yt,Dt);gt=guards(rt)
                     violations={k:v for k,v in gt.items() if v<1}
                 else:violations={}
-                okay=nct<accept_tol and act>0 and ratio>.03 and not violations
-                trials.append(dict(radius=tr,ratio=float(ratio),constraint=float(nct),objective=float(Dt['obj']),guards_violated=violations))
+                okay=nct<accept_tol and act>0 and ratio>.03 and not violations and within_tr
+                trials.append(dict(radius=tr,ratio=float(ratio),constraint=float(nct),objective=float(Dt['obj']),guards_violated=violations,
+                                   polish_steps=npolish,within_tr=bool(within_tr)))
                 if okay:accepted=True;break
             except (np.linalg.LinAlgError,ValueError,FloatingPointError) as exc:
                 trials.append(dict(radius=tr,error=str(exc)))
@@ -118,7 +137,7 @@ def run(Bk,EH,y,tag,args):
         print(f'  accepted={accepted} eig={w[0]:+.3e}..{w[-1]:.3e} grad={np.linalg.norm(g):.3e} trials={len(trials)} tr={tr:.3g} last={trials[-1]}',flush=True)
         if not accepted:reason='no_accepted_step';break
         y,nc,D=yt,nct,Dt
-        if ratio>.7 and np.linalg.norm(step)>.8*tr:tr=min(args.tr_max,2*tr)
+        if ratio>.7 and np.linalg.norm(step)>(.7 if getattr(args,'polish_strong',0) else .8)*tr:tr=min(args.tr_max,2*tr)
         elif ratio<.2:tr/=2
         if tr<1e-7:reason='trust_radius_floor';break
     final=all_metrics(Bk,y,D);final.update(reason=reason,constraint=float(nc),iterations=it,seconds=time.time()-start)
@@ -140,6 +159,7 @@ def main():
     p.add_argument('--fixed-input',action='store_true')
     p.add_argument('--predict-correction',action='store_true')
     p.add_argument('--tol',type=float,default=3e-12);p.add_argument('--accept-tol',type=float,default=1e-10)
+    p.add_argument('--polish-strong',type=int,default=0)
     args=p.parse_args();S=mk(11,args.rho,free=True);S.chunk=64;Bk=Blocks(NormalizedStage(S));EH=ExactHessian(Bk)
     results=[];t0=time.time()
     for name in args.names.split(','):
