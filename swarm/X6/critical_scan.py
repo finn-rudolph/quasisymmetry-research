@@ -29,14 +29,23 @@ f=crit(0,0);J=np.column_stack([(crit(1,0)-f)%P,(crit(0,1)-f)%P]);det=int(J[0,0]*
 sol=np.array([[J[1,1],-J[0,1]],[-J[1,0],J[0,0]]]).dot(-f)%P*inv_mod(det)%P
 fc[1],gc[1]=map(int,sol);assert not crit(*sol).any()
 print('critical second data',list(sol),flush=True)
+if os.environ.get('HIGH_ZERO'):
+    fc[2:]=[0]*(len(fc)-2);gc[2:]=[0]*(len(gc)-2)
+tag='_zero' if os.environ.get('HIGH_ZERO') else ''
 X,Y,U1,U2=local_vars(L-1,R0,0);rho=U1+1
 start=time.time();counts=dict(regular=0,nontransverse=0,deep=0,uncertified=0);bad=[];hd0=0
 limit=int(os.environ.get('GRID_LIMIT',str(P)))
-for xx in range(limit):
-    for yy in range(P):
+for xx in ([int(os.environ['ONLY_F3'])] if 'ONLY_F3' in os.environ else range(limit)):
+    for yy in ([int(os.environ['ONLY_G2'])] if 'ONLY_G2' in os.environ else range(P)):
         fs=list(fc);gs=list(gc);fs[2]=xx;gs[2]=yy;B,phi=field(fs,gs)
         A,_=build(B,L,lay)
         ob=get(A,B,lay,seed=6107+xx*P+yy)
+        if os.environ.get('NORMALIZED_CHECK'):
+            from normalized_saturation import normalized,saturated_columns
+            from fast_limits import rank
+            bn=normalized(B);an,_=build(bn,L,lay);wn=saturated_columns(bn,lay)
+            assert rank(np.hstack([an,wn]))==ob['augmented_rank']
+            print('normalized saturation direct rank',rank(np.hstack([an,wn])),flush=True)
         # Total-pressure Hessian; orbit-space x,z components.
         ps=poly2(phi.a,U1,U2,L-1);pres=S3.const(0,L-1)
         for j,co in reversed(list(enumerate(pc))):pres=pres*ps+co*inv_mod(j+1)%P
@@ -50,5 +59,5 @@ for xx in range(limit):
             item=dict(f3=xx,g2=yy,hessian_det=hd,**ob);bad.append(item);print('BAD',item,flush=True)
     print('row',xx,'counts',counts,'Hessian zeros',hd0,'seconds',round(time.time()-start,1),flush=True)
 out=dict(prime=P,counts=counts,hessian_zeros=hd0,bad=bad,parameters=dict(fc=fc,gc=gc,pc=pc,qc=qc))
-with open(f'swarm/X6/runs/critical_scan_p{P}.json','w') as f:json.dump(out,f,indent=2)
+with open(f'swarm/X6/runs/critical_scan_p{P}{tag}.json','w') as f:json.dump(out,f,indent=2)
 print('FINAL',out,flush=True)

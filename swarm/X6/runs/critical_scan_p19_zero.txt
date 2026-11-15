@@ -1,0 +1,3 @@
+critical second data [np.int64(1), np.int64(2)]
+row 0 counts {'regular': 19, 'nontransverse': 0, 'deep': 0, 'uncertified': 0} Hessian zeros 0 seconds 11.2
+FINAL {'prime': 19, 'counts': {'regular': 19, 'nontransverse': 0, 'deep': 0, 'uncertified': 0}, 'hessian_zeros': 0, 'bad': [], 'parameters': {'fc': [1, 1, 0, 0, 0, 0, 0, 0], 'gc': [1, 2, 0, 0, 0, 0, 0, 0], 'pc': [1, 1, 0], 'qc': [1, 2, 0]}}

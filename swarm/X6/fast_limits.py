@@ -56,6 +56,12 @@ def get(A,B,lay=None,seed=1):
         dims.append(Dall.shape[1])
         if Dall.shape[1]==target:break
     inter=rank(Dall)+ro-rank(np.hstack([Dall,O]))
+    low_projection=[]
+    if inter or 162-(ra-rq):
+        qlow=mm(Pi,A[np.ix_(tr,lc)])
+        loweq=np.vstack([A[np.ix_(lr,lc)],mm(ker(Dall.T).T,qlow)])
+        lowker=ker(loweq)
+        low_projection=[rank(lowker[lay.coldeg[lc]<=j]) for j in range(6)]
     return dict(rankA=ra,rankQ=rq,targetE=target,foundE=rank(Dall),O=ro,intersection=inter,
                 low_deficit=162-(ra-rq),augmented_rank=ra+rank(Dall)-inter,curve_dims=dims,
-                certified=rank(Dall)==target)
+                certified=rank(Dall)==target,low_projection=low_projection)

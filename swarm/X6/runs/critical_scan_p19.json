@@ -1,7 +1,7 @@
 {
   "prime": 19,
   "counts": {
-    "regular": 18,
+    "regular": 0,
     "nontransverse": 1,
     "deep": 0,
     "uncertified": 0
@@ -23,7 +23,15 @@
       "curve_dims": [
         6
       ],
-      "certified": true
+      "certified": true,
+      "low_projection": [
+        3,
+        6,
+        6,
+        6,
+        6,
+        7
+      ]
     }
   ],
   "parameters": {
