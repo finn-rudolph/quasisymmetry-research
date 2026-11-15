@@ -36,4 +36,30 @@ All-order vacuum exceptions do not imply MHS exceptions or nonlinear branches.
   P'=0, because f''+II'+R^2 P'=0 on an open angular interval. This excludes
   fixed geometry only; the root's pressure continuation deforms the surfaces.
 
-No runs started, no numerical or exceptional-MHS claim made yet.
+## Round 1 results
+
+- Exact pressure continuation psi=-rho-lambda R^4/8: all eight tested
+  lambda=+/-1,+/-2,+/-1/2,+/-4 satisfy X18 R9 (rank673), at both32003/32009.
+  By the proved N9 upper bound these are exact Q ranks/local rigidity
+  neighborhoods, not exclusion at every parameter. Files pressure_scan.py,
+  runs/pressure_scan.{json,txt}. Initial missing output directory / Ring.L
+  attribute errors corrected; rerun successful. Process finished.
+- Translation pressure exception PROVED in translation_pressure.md:
+  Gaussian inverse w=H+iT as X17, s=1-T,I=1+mu s,
+  B=(Re w',-Im w',I),p=(1-I^2)/2,C=mu(2p-1),D=mu.
+  mu!=0,-1/5 gives H. Explicit non-Killing invariant normalized strain mode
+  lifts by a scalar Poisson equation, analytic CK. Every R_L fails.
+- Axisymmetric pressure exception found and exact full equations checked:
+  t=sqrt(4z^2-2R^2),psi=t/2,B_R=2z/(Rt),B_phi=1/R,B_z=1/t,
+  p=-3/(2t^2)+3/2,C=6(1-2p/3)^(3/2),D=0.
+  At (R,z)=(2,-3/2), G=3/4,dF cross dG=(0,-40,0), dp!=0,C=6.
+  v=R partial_R-2z partial_z+q partial_phi, q_R=-4z/(Rt),q_z=4/t
+  has divv=0,S_vB=0. General analytic lift proof being written/audited.
+- exceptional_seeds.py: both pressure seeds have exact modular ranks
+  672/900/1173 at L9/10/11, both primes32003/32009; nullities5L+14.
+  With the explicit analytic extra mode + N_L these are exact Q ranks.
+  Files runs/exceptional_ranks.{json,txt}, processes finished.
+
+Next round: prove/audit full lift and axisymmetric family; compute nonlinear
+quadratic/mixed obstructions, then investigate corank-one division geometry.
+No nonlinear branch or nonlinear rigidity at exceptions claimed yet.
