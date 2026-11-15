@@ -1,0 +1,2 @@
+{"N": 2, "cancellation": 5.551115123125783e-16, "E1_completion": 4.440892098500626e-16, "E2_completion": 5.551115123125783e-16, "E4_completion": 8.604228440844963e-16}
+{"N": 3, "cancellation": 1.1379786002407855e-15, "E1_completion": 1.1102230246251565e-16, "E2_completion": 1.6653345369377348e-16, "E4_completion": 1.6653345369377348e-15, "transform_identity": 5.112690869626957e-16, "other_transform_dependence": 0.0, "circle_F": 3.4207365914168796e-16}

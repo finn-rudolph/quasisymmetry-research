@@ -207,6 +207,10 @@ Terminal reconstruction is smooth in phi, not restricted to nf harmonics.
 def metrics(prob, p):
     r = np.array(prob.residual(p))
     g = prob.axis_geometry(p)
+    F = np.array(prob.F)
+    section = np.einsum('pk,mkc->mpc', F, np.array(p['x'][1]))
+    tangent = F @ g['c1']
+    area = np.sum(tangent*np.cross(section[0], section[1]), axis=1)
     byeq, byorder, bymode = {}, {}, {}
     for v, (eq, order, ti, mode, part) in zip(r, prob.row_labels):
         byeq[eq] = byeq.get(eq, 0.) + v*v
@@ -222,7 +226,9 @@ def metrics(prob, p):
                 maxcoef=max(float(np.max(np.abs(a))) for a in p['x']),
                 kappa_min=float(np.min(g['kappa'])),
                 kappa_var=g['kappa_var'], tau_max=g['tau_max'],
-                speed_var=g['speed_var'], nonax=prob.nonax(p))
+                speed_var=g['speed_var'], nonax=prob.nonax(p),
+                section_jac_min=float(np.min(area)),
+                iota_all=[float(x) for x in p['iota']])
 
 
 def load(fn):

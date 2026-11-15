@@ -38,6 +38,17 @@ for N in (2, 3, 4, 5):
     assert max(cancel,e1,e2,e4)<1e-11
     data = dict(N=N, cancellation=cancel, E1_completion=e1,
                 E2_completion=e2, E4_completion=e4)
+    if N>=3 and N%2:
+        pp=dict(p)
+        pp['iota']=p['iota'].at[-1].add(.7)
+        new=pr.residual_parts(pp)
+        err=float(np.max(np.abs(new['E3'][-1]-parts['E3'][-1]
+                               -.7*pr.Dtheta@parts['E1'][0])))
+        other=max(float(np.max(np.abs(new[k][j]-parts[k][j])))
+                  for k in ('E1','E2','E3','E4','E5')
+                  for j in range(len(parts[k])) if (k,j)!=('E3',N))
+        data.update(transform_identity=err,other_transform_dependence=other)
+        assert max(err,other)<1e-11
     if N>=3:
         pc = TerminalTower(N,0)
         q=pad(load('swarm/X8/runs/circle_N%d.pkl'%N),pc)

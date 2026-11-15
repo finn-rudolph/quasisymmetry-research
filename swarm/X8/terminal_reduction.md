@@ -63,3 +63,23 @@ with x_N=B_N=0 placeholders. Its residual norm is **not** the original P2
 norm. The exact terminal reconstruction must be checked separately, and
 Fourier truncation still affects the lower coefficients. It tests QS only
 through order N-1. A small terminal residual is not an all-orders field.
+
+## Explicit compatibility expression
+
+Define D_a=x_(a,phi)+sum_(2j<=a) iota_(2j) x_(a-2j,theta), including the
+rotating-frame connection in the phi derivative. Directly expanding the
+two equations gives the exact lower-order formula
+
+    N C_N = sum_(a+b=N; a,b>=1)
+              [a D_a . x_(b,theta) - b D_(a,theta) . x_b].
+
+This is also the coefficient of r^(N-1) in
+partial_r(Dx.x_theta)-partial_theta(Dx.x_r). The mixed coordinate derivatives
+cancel, leaving a compatibility condition on x_1,...,x_(N-1) and their first
+phi derivatives. For the third-order test (N=4), the pairs are (1,3),(2,2),
+(3,1); for the fourth-order test (N=5), they are (1,4),(2,3),(3,2),(4,1).
+At N=5 only iota0 and iota2 enter. This identifies the exact terminal
+conditions, but does **not** eliminate x_2,x_3,x_4 to express the remaining
+fourth-order obstructions solely in terms of the axis functions. In particular,
+it is not a factorisation or sign theorem for the three extra conditions in
+the mission's functional count.
