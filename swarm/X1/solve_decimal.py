@@ -45,6 +45,7 @@ norm_slots={('sig2' if infl else 'sig1'):tw.sl['sig'].start+(2 if infl else 1),'
 fixed={norm_slots[nm] for nm in os.environ.get('X1_FIX',('sig2' if infl else 'sig1')+',kap0,j1,P1').split(',') if nm}
 guard=Decimal(os.environ.get('X1_GUARD','0'))
 _,Jm=mod.jacobian(mod.random(seed));live=set(mod.ifree[np.any(Jm,axis=0)])
+linear_rows=np.any(Jm,axis=1)
 idx=np.array([i for i in tw.ifree if i not in fixed and i in live]); D=np.full((tw.nfull,len(idx)),Decimal(0),dtype=object);D[idx,np.arange(len(idx))]=Decimal(1)
 if 'X1_FREE_MIN' in os.environ:
     mindeg=int(os.environ['X1_FREE_MIN'])
@@ -100,11 +101,18 @@ for it in range(steps+1):
     sc=np.array([max(Decimal(1),abs(xf[i])) for i in idx],dtype=object)
     A=J*sc[None,:]
     row=rs if os.environ.get('X1_LSQ','0')=='1' else np.array([Decimal(1)/max(max(abs(v) for v in vrow),Decimal('1e-90')) for vrow in A],dtype=object)
-    A=A*row[:,None];b=r*row
+    A=(A*row[:,None])[linear_rows];b=(r*row)[linear_rows]
     diagnostic={};threshold=Decimal(os.environ['X1_RANK_TOL']) if 'X1_RANK_TOL' in os.environ else None
     zz,linrank,pivcols=linear_solve(A,-b,return_pivots=True,threshold=threshold,diagnostics=diagnostic)
     print('PIVOT EXPONENTS',diagnostic['pivot_exponents'],flush=True)
-    if os.environ.get('X1_LSQ','0')=='1' and linrank<len(b):
+    if os.environ.get('X1_LSQ','0')=='1' and linrank==len(b) and os.environ.get('X1_MIN_NORM','1')=='1':
+        from flint import arb,arb_mat,ctx as actx
+        actx.dps=digits+30
+        aq=arb_mat([[arb(str(v)) for v in row] for row in A]);at=aq.transpose()
+        qq=at*(aq*at).solve(arb_mat([[arb(str(-v))] for v in b]))
+        zz=np.array([Decimal(qq[i,0].mid().str(digits+5,radius=False,more=True)) for i in range(len(sc))],dtype=object)
+        print('FULL ROW MINIMUM NORM STEP',flush=True)
+    elif os.environ.get('X1_LSQ','0')=='1' and linrank<len(b):
         # mpmath's Householder implementation can fail on an exact zero
         # diagonal despite independent columns. Arb verifies the Gram solve;
         # the explicit pivot cutoff prevents squaring near-roundoff modes.
@@ -116,7 +124,7 @@ for it in range(steps+1):
         zz[pivcols]=[Decimal(qq[i,0].mid().str(digits+5,radius=False,more=True)) for i in range(linrank)]
     dx=zz*sc
     bn=norm(b);linres=norm(A@zz+b)/bn if bn else Decimal(0)
-    print('LINEAR rank',linrank,'rows',len(r),'relative residual',f'{linres:.5E}',flush=True)
+    print('LINEAR rank',linrank,'rows',len(b),'full_rows',len(r),'relative residual',f'{linres:.5E}',flush=True)
     accepted=False
     trust=Decimal(os.environ.get('X1_TRUST','0'))
     alpha0=min(Decimal(1),trust/max(abs(v) for v in zz)) if trust and any(zz) else Decimal(1)
