@@ -106,3 +106,25 @@ W = det(grad F, grad G, B)(0) = 0; but on {dF^dG != 0} the witness is u = (grad 
 u.B = 1), so W != 0 there. In all cases 0 is not in U. QED.
 Consequence: on U no discrete symmetry can produce the coincidences that make the stage-10 conditions solvable at
 the stellarator-symmetric points (Section "stellarator" in NOTES): those points have G = 0.
+
+## Proposition 4 (computer-assisted: a non-symmetric rank-two stage-10 jet with G = 0)
+
+There is a real stage-10 jet of the vacuum witness system (chi harmonic to degree 10, u to degree 9; ALL 980
+equations of levels <= 10 hold) which is stellarator-symmetric (chi odd, u anti-invariant under the rotation by pi
+about e_x), so G(0) = 0, and which has grad F x grad G (0) = (0, .21894..., 1.15950...) != 0, a non-zero strain
+component (sym grad u)(0) = -.105193... (so the witness is not Killing to first order), and no Euclidean Killing
+symmetry of its chi 4-jet (a 6x6 minor of the matrix of K.chi, degrees 1..4, lies in -.003950723...).
+Proof (certify_inv10.py, runs/certificate_inv10.json, 4 s): unknowns = the 390 invariant coefficients. By
+I-equivariance the anti-invariant equation components vanish identically on invariant jets. Among the 435 invariant
+rows drop the 60 z-bracket rows with positive z-exponent: by div[u,B] = u.grad(Delta chi) - B.grad(div u) = -B.grad(div u),
+vanishing div rows and x,y-bracket rows give d_z [u,B]_z = 0 through degree 8, so the dropped rows vanish too. The
+retained 375 rows have full rank at the centre; solve for 375 pivoted-QR columns, fix the other 15 invariant
+coefficients at the 60-digit decimal centre (mp_refine.py). Interval arithmetic (mpmath, 110 digits) and conservative
+IEEE754 gamma_n bounds (as in X3's accepted certify9.py): max retained residual < 1.81e-58, ||C|| < 1.81e6,
+Hessian row bound < 2.29e4, ||I - C J(centre)|| < 1.02e-5, radius 1e-40, mapping ratio 1.02e-5 < 1: the Newton map
+x -> x - C F(x) maps the box into itself and contracts, so it contains a unique zero. The diagnostics are interval
+enclosures over the whole box.  Evidence level: CLAIM, validated computer-assisted certificate (same arithmetic
+assumptions as X3's certificate); referee review requested.
+Meaning: M16's stage-10 overdetermination is a statement about U only. Non-symmetric rank-two jets reach stage 10 on
+{G = 0} (at stellarator-symmetric points), so a proof of rigidity at stage 10 must use G != 0. By inv_branch.py
+(float) the stage-10 zero set near this jet is its gauge/junk orbit, all with G = 0.

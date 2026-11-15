@@ -1,8 +1,8 @@
 # M18 NOTES (vacuum class (b), stage 10 on the rank-two stratum U: exact / structural route)
 
-Status (14 Nov ~23:35): Lemma 1 (genuine conditions = Taylor coeffs of Delta(u.grad F)) proved; transfer rank
-structure (rank L-1 iff base-point strain != 0) exact for n=5..8; stellarator-symmetric NON-symmetric stage-10 jets
-found (float, clean ranks) at G = 0. Next: high-precision refinement; does the zero set near them enter U?
+Status (15 Nov ~00:10): Lemmas 1-3 proved (theorem.md); Proposition 4 = certified non-symmetric rank-two stage-10 jet
+at G = 0 (stellarator-symmetric). Stage 10 on U still undecided. Stellarator family: no branch into U, stage-11
+obstruction > 0 in the rank-two interior (float). result.md drafted.
 
 ## Setting
 Witness system (M16, accepted): Lap chi = 0, div u = 0, [u, grad chi] = 0, u.grad chi = 1. Levels chi_k -> k,
@@ -77,3 +77,6 @@ u_{k-1} -> k; stage L = levels <= L. Tools: import swarm/M16/vj.py (exact mod p 
   (|dF x dG| .034, .024; |dF| .24, |dG| .14; max coefficient 40) and r11 -> 3.8e-7, 1.1e-7, i.e. r11 ~ |dF x dG|^3.4
   near the end. => along this family the stage-11 obstruction vanishes only at the rank-one boundary (where X7's
   exact magnetically symmetric S_b solutions live); no rank-two invariant stage-11 jet on it (CLAIM, float).
+- certify_inv10.py: CERTIFICATE PASSED (Proposition 4 in theorem.md): real invariant stage-10 jet, all 980 rows vanish,
+  G0 = 0, dF x dG = (0,.2189,1.1595), strain -.1052, Killing 6x6 minor -.00395; radius 1e-40, contraction 1.02e-5.
+- traceA (step .01, -p): ends at p = -.8257 (corrector fails |F| 8e-9) after |dF x dG| -> .024: rank-one degeneration.
