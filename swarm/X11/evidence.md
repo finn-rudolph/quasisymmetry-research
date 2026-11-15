@@ -276,3 +276,10 @@ The run was checkpointed after this guard encounter; it did not exhaust all
 possible descending directions. A final E=.004 level-set continuation is
 being tested before classifying the route's stopping reason. It is kept as
 a separate lineage, just as the earlier B face test was.
+
+The face test has already accepted10 steps,4.54105e-9->1.59069e-9,
+while keeping E=.004. Thus the first free-E guard encounter does not force
+the entire X5 route toward E=0: alternative descent at fixed positive E is
+observed. At this checkpoint K4=.03182,G=.47665,e_s=.13851,stage10 error
+2.64e-11 and growth2.29/10.1. This is an active-run checkpoint; its final
+stopping reason remains pending.

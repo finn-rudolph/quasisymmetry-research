@@ -1051,3 +1051,11 @@ Overflow warnings in a predictor calculation did not propagate to the
 accepted finite/residual/guard checks. Continue the same active job56884.
 Phi summary/plot regenerated, labels visually checked; short postprocessor
 job12833 CLOSED and was not a second heavy numerical solver.
+
+04:44 ET: face_x5 step12 f1.11100777e-9,c1.55e-12,E=.004,
+G.47969,K4.03340,C/u.22142,es.12082,growth3.24/9.81,
+s46/s1=1.678e-9. Fourfold reduction from face initial value, recent
+ratio.854 at radius.03; no new guard yet. Only job56884 active, outer
+budget1200s will checkpoint shortly; if still useful descent, continue
+serially from its final saved coefficients. Do not finalize because of a
+wall-clock checkpoint. Precision audit and final artifacts remain pending.
