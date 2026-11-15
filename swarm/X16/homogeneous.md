@@ -263,3 +263,108 @@ QED.
 This proof is local and does not require a global single-valued harmonic
 function on the sphere. It excludes degree-zero symmetry breaking on U,
 not the separate affine-character ansatz `chi=c log r+f(n)`, c!=0.
+
+## 4. Additive radial character: an exact planar Liouville reduction
+
+The separate ansatz `chi=c log r+f(n)`, c!=0, is not H3. Rescaling chi by
+`1/c` and u by c reduces to c=1. The homogeneous degree-one witness is
+`u=a partial_t+v` in `(t=log r,n)` coordinates. Direct calculation gives
+
+    Delta_S f=-1,
+    a+v(f)=1,
+    div_S v=-3a,
+    grad_S f(a)=-2a,
+    [v,grad_S f]=2a grad_S f.                            (L0)
+
+The conformal spherical metric `g_0=exp(-2f)g_S` is flat: its curvature is
+`exp(2f)(1+Delta_S f)=0`. Choose local flat coordinates (x,y) for g_0.
+Then `g_S=exp(2f)(dx^2+dy^2)`. In these coordinates (L0) is equivalent to
+
+    Delta f=-exp(2f),
+    [v,grad f]=2 grad f,
+    div v=v(f)-3,                     a=1-v(f),          (L)
+
+where all differential operations in (L) use the flat planar metric.
+
+To prove this equivalence, use
+`grad_S f=exp(-2f)grad f` and `div_S v=div v+2v(f)`. These give the
+bracket and divergence equations in (L) immediately. The remaining
+radial equation follows from them: taking flat divergence of the bracket,
+using `Delta f=-exp(2f)` and `div v=v(f)-3`, yields
+
+    grad f . grad(v(f)) = 2 exp(2f)[1-v(f)].
+
+This is precisely `grad_S f(a)=-2a`. Conversely the same calculation
+recovers all of (L0). This is a two-variable reduction, not a solution or
+an involutivity theorem.
+
+There are symmetric solutions in this class. For example
+
+    chi=log(r+z)+b phi,   b!=0,   u=(1/b) partial_phi
+
+is harmonic away from its coordinate singularities, and u is a
+normalized Killing witness. Thus the log class should not be declared
+empty. General nonsymmetric solutions of (L) remain undecided here.
+
+### A bounded ansatz in (L): affine v is rigid
+
+**Lemma H4.** If the planar vector field v in (L) is affine in the flat
+coordinates of `g_0`, then the resulting three-dimensional u is Killing.
+
+**Proof.** Write `v=A x+b`. Since `div v=tr A` is constant, (L) gives
+`v(f)=tr A+3` constant. Differentiating it and using the bracket equation
+shows
+
+    (sym A+I) grad f=0.                                  (13)
+
+If the gradients of f span the plane on the patch, (13) implies
+`sym A=-I`, `tr A=-2`, and `v(f)=1`. Hence a=0, and
+
+    L_v g_S=exp(2f)[2v(f)I+A+A^T]=0.
+
+As in H3, the angular extension u is a Euclidean Killing field.
+
+If the gradients do not span the plane, f depends only on one Cartesian
+coordinate X, after rotating the flat coordinates. Liouville gives
+`f''=-exp(2f)`, so f' cannot vanish identically. The transport equation
+then forces the X component of v to depend only on X and
+`(alpha X+beta)f'=K`, with constant `K=tr A+3`. If K=0, the X component
+vanishes on the patch and its derivative alpha is zero; then the X
+component of the bracket in (L) reads `0=2f'`, impossible. If K!=0 and
+alpha=0, f is affine and contradicts Liouville. If K alpha!=0,
+integration gives `f=(K/alpha)log|alpha X+beta|+constant`. Its second
+derivative is `-K alpha/(alpha X+beta)^2`. Equality to `-exp(2f)` forces
+`K/alpha=-1` by the power, but then `K alpha=-alpha^2<0`, the wrong sign.
+Thus the one-dimensional-gradient case is impossible. QED.
+
+Affine v is an ansatz in the intrinsically flat metric g_0; H4 is not a
+classification of arbitrary solutions of (L).
+
+### Conformal planar v is also rigid
+
+**Lemma H5.** If v in (L) is a local conformal vector field of the flat
+metric `g_0` (not necessarily affine), then u is Killing.
+
+**Proof.** Write `sym grad v=alpha I`. Then `div v=2alpha`, alpha is
+harmonic by the Cauchy–Riemann equations, and (L) gives
+`v(f)=2alpha+3`. For a gradient field,
+
+    [v,grad f]=grad(v(f))-2(sym grad v)grad f.
+
+Consequently `grad alpha=(alpha+1)grad f`, so
+`alpha+1=C exp(f)` for a constant C. If C!=0, harmonicity of alpha and
+Liouville imply `|grad f|^2=exp(2f)`. Put `h=exp(-f)>0`; then
+
+    |grad h|^2=1,   Delta h=2/h.
+
+Differentiating the first relation gives `(Hess h)grad h=0`. In two
+dimensions the other Hessian eigenvalue is `Delta h`, hence
+`|Hess h|^2=4/h^2`. The Euclidean Bochner identity now gives
+
+    0=(1/2)Delta|grad h|^2
+      =|Hess h|^2+grad h . grad(Delta h)=4/h^2-2/h^2>0,
+
+a contradiction. Therefore C=0, alpha=-1, `v(f)=1`, a=0, and
+`L_v g_S=2(v(f)+alpha)g_S=0`. The angular extension u is Killing. QED.
+
+H5 still leaves nonconformal v in (L) open.

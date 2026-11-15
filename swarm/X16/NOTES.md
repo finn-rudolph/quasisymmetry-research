@@ -73,3 +73,27 @@ degree-zero/logarithmic homothety and screw special cases if promising.
 - Rotation subagent has extended the affine subclass obstruction to nonzero
   screw pitch; proof/check underway. Homogeneous subagent exploring additive
   log branch. No long computation currently pending.
+
+## Round 4: all polynomial screw profiles and global compactness
+
+- `rotation.md` Section 5 now excludes all finite polynomial degrees in the
+  screw quotient: chi=exp(k phi)sum A_j(log r)(z-h phi)^j, real k!=0,
+  any real h. The highest coefficients exclude h!=0; at h=0 a homogeneous
+  quartic with coefficient N(8N+5)>0 excludes every N>=1. N=0 is separate.
+  Parent reviewed the recurrence/coefficient argument; exact symbolic-N
+  checks and independent N=1 full-determinant check pass.
+- `homogeneous.md` H4-H5: additive-log chi has an exact planar Liouville
+  reduction; affine or conformal planar witnesses force Killing u. The
+  general nonconformal branch remains open; symmetric examples exist.
+- `theorem.md` Theorem 9 excludes regular compact flux surfaces for every
+  nontrivial relative similarity in this lane (assuming equivariance and
+  single-valued regular flux function near the compact surface). For a
+  dilation the orbit quotient forces a sphere, contradicting nonvanishing
+  tangent B; isometries use zero divergence, unbounded orbits or angular
+  monodromy. Independently reviewed by homogeneous subagent. This global
+  limitation does not decide local nonsymmetric germs.
+- Translation Frobenius computation remains active with SW_TIMEOUT=600;
+  raw scalar obstruction has 612 terms, no simple sign/factor conclusion.
+  A sparse rewrite and kappa=0 invariant-ideal test are planned after it
+  ends. Run output is runs/translation_frobenius.txt; parent will not finish
+  until every run has ended. No other heavy job active.

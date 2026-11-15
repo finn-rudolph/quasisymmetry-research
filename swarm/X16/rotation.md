@@ -226,7 +226,102 @@ This theorem also allows arbitrary witnesses u; neither their screw covariance
 nor their strain is assumed. There are no real normalized E solutions in this
 affine quotient subclass, regardless of whether the point lies in U.
 
-## 5. Limits
+## 5. All finite polynomial degrees in the quotient are excluded (proved)
+
+**Theorem.** Let `h` be real, `k` real and nonzero, and suppose
+
+    chi=e^(k phi) sum_(j=0)^N A_j(log r)(z-h phi)^j              (11)
+
+is harmonic on a nonempty open cylindrical patch, with finite `N>=0`.
+There is no vector field u there satisfying E. Coefficients need only be
+smooth; harmonicity forces the ordinary differential equations used below.
+The conclusion does not assume that u shares the screw-scaling ansatz.
+
+**Proof for `N=0`.** This is the planar case (5).
+
+**Highest two coefficients, `N>=1`.** Let `a=A_N`, `b=A_(N-1)`,
+`c=a'`, `d=b'`. Harmonicity and `q=z-hphi` imply
+
+    a''+k^2a=0,        b''+k^2b=2khN a.                         (12)
+
+The highest two q-coefficients of `F,G,H` have degrees respectively
+`(2N,2N-1)`, `(3N,3N-1)`, `(4N,4N-1)`. Their recurrences are precisely
+(7)-(8) with h replaced by `Nh`. Terms involving `f_q^2`, or lower
+coefficients of f, first appear one degree lower and cannot enter these
+recurrences. In the determinant T0 replace its second column by
+`column2-(k/N)q column3`. The highest term cancels, and its degree-`9N-2`
+coefficient is the same determinant as in (9): the factor `1/N` from the
+second column cancels the factor N from the third. Consequently
+
+    [q^(9N-2)]T0
+      =-16k^2R^6L^3(1+k^2)c [kW+Nh(L+2ac)],                   (13)
+
+where `L=k^2a^2+c^2>0`, `W=ad-bc`, and `W'=2khN a^2`.
+For `h!=0`, (13) and its t derivative give `2Nh c^2=0`, exactly as
+in (10), contradicting the nontrivial oscillator. This proves all screw
+cases with nonzero pitch, at every finite degree.
+
+**Pure rotation, `h=0`.** Equation (13) forces `W=0`, so
+`A_(N-1)=beta A_N` for constant beta. Translate q by `beta/N` to eliminate
+the coefficient of `q^(N-1)`. This preserves the Euclidean equations. Now
+reuse `b=A_(N-2)` and `d=b'`; when `N=1`, define `b=d=0`. Harmonicity is
+
+    b''+k^2b=-N(N-1)a/R,       W'= -N(N-1)a^2/R.                (14)
+
+Let `P,Q,S` be the top coefficients of `F,G,H` after removal of their
+respective exponential factors, and `P2,Q2,S2` the coefficients two degrees
+below them. The coefficients one degree below them are zero. Direct
+differentiation gives
+
+    P=R L,   P2=2R(cd+k^2ab)+N^2a^2,
+    Q=R[cP'+2k^2aP],
+    Q2=R[cP2'+dP'+2k^2aP2+2k^2bP]+2N^2aP,
+    S=R[cQ'+3k^2aQ],
+    S2=R[cQ2'+dQ'+3k^2aQ2+3k^2bQ]+3N^2aQ.                   (15)
+
+As before, the determinant column operation now gives
+
+    [q^(9N-3)]T0 = 2k det [[P',P2,2P],
+                           [Q',Q2,3Q],
+                           [S',S2,4S]]
+       =16R^5 c k(1+k^2)L^2[-2Rk^2L W+P_N(a,c)],              (16)
+
+with the homogeneous quartic
+
+    P_N(a,c)=N^2[k^4a^4+4k^2a^3c+(2k^2+4)a^2c^2+6ac^3+c^4]
+                +N[-k^2a^3c-k^2a^2c^2+3ac^3+c^4].             (17)
+
+Equations (14)-(15), the displayed 3-by-3 determinant, and polynomial
+expansion prove (16); `rotation_poly_top.py` independently checks the identity
+with N left symbolic. It also checks the `N=1,b=d=0` specialization against
+the coefficient of the full affine-z determinant, as obtained independently
+in `rotation_affine.py`. Thus the convention for the absent negative-degree
+coefficient at N=1 causes no exception.
+
+On the dense open set `c!=0`, (T) and (16) force
+`W=P_N/(2Rk^2L)`. Differentiating and using (14) gives
+
+    R_N(a,c):=(c d_a-k^2a d_c)P_N+2P_N
+                         +2k^2L N(N-1)a^2=0.                 (18)
+
+This is a homogeneous quartic. Its `c^4` coefficient is exactly
+`N(8N+5)`, which is positive for every integer `N>=1`. It cannot vanish
+along a nontrivial real oscillator on an interval: on any subinterval with
+`a!=0`, put `v=c/a`. Then `v'=-k^2-v^2<0`, and (18) says the fixed
+polynomial `R_N(1,v)` vanishes on an interval of v values. That would force
+all its coefficients to be zero, contradicting its leading coefficient
+`N(8N+5)`. This completes every pure rotation case and the theorem.
+
+**Evidence and scope.** The proof is exact over the reals, with rational
+polynomial identities verified symbolically; it is not a numerical claim.
+It excludes every finite polynomial quotient profile (11), without a
+degree bound. It does not exclude non-polynomial analytic quotient profiles.
+The necessary invariant identity is fourth-order in chi; extracting its
+highest polynomial coefficients and differentiating them is a functional
+argument in this reduced class. No sharp first failing stage in the ambient
+3D Taylor-jet convention is asserted.
+
+## 6. Limits
 
 The general two-variable rotation and screw systems in Section 1 remain
 undecided. No all-orders formal construction, full symbol-dimension sequence,
@@ -242,3 +337,8 @@ used in the identities. The screw extension is reproduced by
     swarm/sw run X16 swarm/X16/rotation_screw_top.py
 
 with compact output `rotation_screw_top.txt`.
+The all-degree rotation identity is reproduced by
+
+    swarm/sw run X16 swarm/X16/rotation_poly_top.py
+
+with compact output `rotation_poly_top.txt`. All computations have ended.

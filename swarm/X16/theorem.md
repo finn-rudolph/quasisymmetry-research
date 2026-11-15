@@ -171,10 +171,112 @@ coordinates on the unit sphere and its curvature-one equation. It treats
 arbitrary local angular functions. Witness homogeneity follows from
 uniqueness on U. This does not include chi=c log r+f(n), c!=0.
 
-## Theorem 7. A bounded rotation/screw family is excluded
+## Theorem 7. Every polynomial rotation/screw quotient profile is excluded
 
-For real k!=0, harmonic potentials exp(k phi)[A(log r)z+B(log r)]
-admit no normalized E witness. The complete proof and coefficient
-identities are in `rotation.md`, Section 3. This uses a fourth-derivative
-necessary invariant determinant, with polynomial coefficient extraction.
-It does not specify a sharp finite-jet stage for unrestricted potentials.
+For real k!=0, arbitrary real h, and any finite integer N>=0, harmonic
+potentials
+
+    exp(k phi) sum_(j=0)^N A_j(log r)(z-h phi)^j
+
+admit no normalized E witness, even allowing witnesses outside the
+equivariant ansatz. The complete proof and coefficient identities are in
+`rotation.md`, Section 5 (Sections 3-4 give detailed lower-degree checks).
+The top coefficient of the fourth-order necessary invariant determinant
+excludes h!=0. At h=0 the next coefficient leads to a nonzero homogeneous
+quartic along an oscillator; its c^4 coefficient is N(8N+5), which
+excludes every N>=1. The planar N=0 case is excluded separately. This is
+a functional proof for the polynomial class, not a sharp ambient jet
+cutoff or an exclusion of arbitrary analytic profiles.
+
+## Lemma 8. Two tempting enlargements are not additional symmetries
+
+(a) A reparametrization chi'=h(chi) preserving harmonicity for all local
+nonconstant real harmonic chi must have h''=0: Delta h(chi)=h''(chi)F,
+and F>0 on the regular patches. Thus only affine reparametrizations arise
+this way.
+
+(b) The usual three-dimensional Kelvin transformation of harmonic
+potentials is not a transformation of E, no matter how u is reconstructed.
+Indeed chi=z, u=partial_z solves E. Its Kelvin potential is the dipole
+
+    chi_K=z/|x|^3=cos(theta)/r^2.
+
+Writing c=cos(theta), its invariants are
+
+    F=(1+3c^2)/r^6, G=6c(3+5c^2)/r^10,
+    det d_(r,c)(F,G)=36(5c^4+6c^2-3)/r^17.
+
+At r=1,c=1/2 the last expression is -171/4 and G=51/4, both
+nonzero. On a neighboring patch dF,dG span the meridional cotangent
+plane. Any E witness must annihilate both, hence must be azimuthal.
+But chi_K is azimuthally independent, contradicting u(chi_K)=1.
+So even an arbitrary witness cannot rescue this image. This excludes
+Kelvin covariance; it is not an exhaustive Lie-point-symmetry theorem.
+
+## Additional logarithmic reduction
+
+For chi=c log r+f(n) with real c!=0, the additive version of Lemma 4 gives
+
+    Delta_S f=-c,
+    c a+v(f)=1, div_S v=-3a,
+    grad_S f(a)=-2ca, [v,grad_S f]=2a grad_S f.
+
+Here u=a(n)partial_logr+v(n). It is an exact equivalent system. The
+degree-zero rigidity proof does not apply because f is no longer
+harmonic on the sphere. No existence or obstruction is inferred from
+this display alone.
+
+## Theorem 9. Regular compact flux tori are impossible for these relative similarities
+
+Suppose E holds in a connected neighborhood of a smooth connected compact
+embedded regular flux surface S={psi=psi0}, with B cross u=grad psi!=0
+there. Suppose a nonzero spatial similarity K satisfies
+
+    L_K g=2lambda0 g, [K,B]=(a-2lambda0)B, [K,u]=-a u.
+
+If lambda0!=0, or if lambda0=0 and a!=0, no such S exists. Thus even a
+local nonsymmetric germ found in one of the
+specified ansatz classes could not extend equivariantly to a regular
+compact flux torus under these hypotheses.
+
+Proof. Cross-product covariance under a homothety gives
+
+    [K,B cross u]=-lambda0 (B cross u).
+
+For a gradient, [K,grad psi]=grad(K psi)-2lambda0 grad psi.
+Consequently K psi=lambda0 psi+c for a constant c.
+
+First suppose lambda0=0. The divergence of K is zero. The divergence
+theorem on the bounded region enclosed by S, with the globally defined
+Euclidean Killing field K, gives
+
+    0=integral_S K.normal = +/- c integral_S 1/|grad psi|.
+
+The sign is constant on connected S, so c=0 and K is tangent to S.
+A translation or a screw with nonzero pitch has unbounded orbits, which
+cannot remain on compact S. A nonzero pure rotation has a common positive
+period away from its axis. Its flow is the identity after that period,
+whereas [K,B]=aB gives a nontrivial real rescaling exp(a T). Hence B=0
+at every point off the rotation axis, contradicting regularity and E.
+This proves the isometric case.
+
+If lambda0!=0, translate to the unique zero of K. Then
+K=lambda0 D+Omega x, with Omega skew. If lambda0 psi0+c=0, K is tangent
+to S. Every noncentral orbit has radius r(t)=r(0)exp(lambda0 t), again
+incompatible with compact S. If lambda0 psi0+c!=0, K is transverse to S,
+and S excludes the center. The global orbit quotient of K on punctured
+R^3 is S^2: an explicit quotient map is
+
+    P(x)=exp[-(log|x|)Omega/lambda0] x/|x|.
+
+Its derivative has kernel span(K). Thus P restricted to S is a local
+diffeomorphism. Its image is open and, by compactness, closed in S^2;
+it is therefore all S^2, and the map is a covering. Since S is connected
+and S^2 simply connected, the covering is a diffeomorphism. Thus S is
+a sphere. But B is tangent to S because B(psi)=0, and is nowhere zero
+because u.B=1. A sphere has no continuous nowhere-vanishing tangent
+vector field, a final contradiction. QED.
+
+This theorem assumes a single-valued regular flux potential in the
+neighborhood of the proposed compact surface. It makes no claim about
+degenerate B cross u=0 surfaces or a local germ with no compact extension.
