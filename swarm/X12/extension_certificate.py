@@ -105,10 +105,23 @@ for radius in ['1e-40','1e-12','1e-9','1e-7','1e-6','1e-5','1e-4','1e-3','1e-2']
     nb=(1-q)/dual0norm if q<1 else None
     if radius=='1e-4':assert nb is not None and nb>arb('5.50')
     print('Neumann q upper',str(q),'uniform residual lower bound',str(nb),flush=True)
+    weighted=None
+    if q>=1:
+        positive=np.array([[float(abs(defect[i,j]).upper()) for j in range(172)] for i in range(172)])
+        rho=float(np.max(np.abs(np.linalg.eigvals(positive))))
+        if rho<1:
+            w=np.linalg.solve(np.eye(172)-positive,np.ones(172));w/=np.min(w)
+            if np.all(w>0):
+                wa=[arb(float(x)) for x in w]
+                qw=max((sum(abs(defect[i,j])*wa[j] for j in range(172))/wa[i]).upper() for i in range(172))
+                if qw<1:
+                    bw=(1-qw)*min(wa)/sum(abs(Cfixed[171,j])*wa[j] for j in range(172))
+                    weighted=dict(q_upper=str(qw),residual_bound=str(bw),weights=w.tolist())
+        print('weighted proposal spectral radius',rho,'verified',None if weighted is None else {k:v for k,v in weighted.items() if k!='weights'},flush=True)
     results.append(dict(radius=radius,determinant=str(det),excludes_zero=ok,
                         raw_max_residual_lower_bound_interval=str(bound) if ok else None,
                         neumann_q_upper=str(q),neumann_proved=bool(q<1),
-                        neumann_residual_bound=str(nb) if nb is not None else None))
+                        neumann_residual_bound=str(nb) if nb is not None else None,weighted_neumann=weighted))
     if radius=='1e-40':assert ok
 rec=dict(source='swarm/X3/runs/certcenter_decimal.json',stage=10,precision_digits=ctx.dps,rank_upper_bound=171,
          selected_rows=rows_global.tolist(),selected_columns=cc.tolist(),results=results,seconds=time.time()-start)

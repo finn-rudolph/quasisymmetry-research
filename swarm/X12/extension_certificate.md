@@ -147,3 +147,14 @@ approximate inverse is NOT assumed; the outward defect bound checks it.
 The script records this test separately from direct determinant success.
 This can certify larger boxes even when the direct determinant interval
 contains zero. Results are in the same JSON file.
+
+A weighted variant is also checked when the ordinary infinity bound fails.
+For any fixed positive weight vector w, D=diag(w), certify
+q_w>=||D^-1 R D||_infinity. If q_w<1, the same argument gives
+
+    ||A y+b||_infinity >= (1-q_w) min(w) / sum_j |v0_j| w_j.
+
+The script proposes weights using a FLOAT calculation on entrywise upper
+bounds, but rechecks the entire weighted norm in outward Arb arithmetic.
+Only a successful outward q_w<1 is evidence. The float spectral radius is
+merely a way to choose weights and is not used in any proof inequality.
