@@ -14,7 +14,7 @@ from operator_jacobian import operator_jacobian,differential_orders
 from decimal_linear import solve
 
 source=sys.argv[1];digits=int(sys.argv[2]);radius=Decimal(sys.argv[3]);data=json.load(open(source))
-N,K=data['N'],data['K'];infl=data.get('infl',False);assert data['planar'] and N==4
+N,K=data['N'],data['K'];infl=data.get('infl',False);assert data['planar'] and N in (4,5)
 getcontext().prec=digits;mp.mp.dps=digits
 t=time.monotonic();tw=DecimalTower(N,K,True,infl,digits=digits)
 x=np.array([Decimal(v) for v in data['xf']],dtype=object)
@@ -43,7 +43,10 @@ if os.environ.get('X1_ARB_POINT','0')=='1':
 else:
     r,J=full_jacobian(tw,x);keep=retained_rows(tw)
 J=J[keep]
-fixed={tw.sl['sig'].start+(2 if infl else 1),tw.sl['kap'].start,tw.sl['j1'].start,tw.sl['P1'].start}
+norm_slots={('sig2' if infl else 'sig1'):tw.sl['sig'].start+(2 if infl else 1),
+    'kap0':tw.sl['kap'].start,'j1':tw.sl['j1'].start,'P1':tw.sl['P1'].start}
+fixed_names=os.environ.get('X1_CERT_FIX',','.join(norm_slots)).split(',')
+fixed={norm_slots[name] for name in fixed_names if name}
 allowed=np.array([j for j,i in enumerate(tw.ifree) if i not in fixed])
 cs=np.array([max(Decimal(1),abs(x[i])) for i in tw.ifree[allowed]],dtype=object)
 A=J[:,allowed]*cs[None,:]
@@ -101,6 +104,7 @@ def upper_abs(v):
 fmax=max(upper_abs(v*bscalar(str(s))) for v,s in zip(fi,rs))
 box=xi.copy();ball=bscalar([str(-radius),str(radius)])
 for i,sc in zip(cols,cs):box[i]+=bscalar(str(sc))*ball
+for name,i in norm_slots.items():assert 0 not in box[i],('unit box includes zero',name)
 _,Ji=full_jacobian(itw,box);Ji=Ji[keep]
 lookup={int(i):j for j,i in enumerate(itw.ifree)}
 with localcontext() as ctx:
@@ -114,11 +118,11 @@ with localcontext() as ctx:
         emax=max(emax,total)
     q=eta+cn*emax;beta=cn*fmax;selfmap=beta+q*radius
 passed=q<Decimal('0.5') and selfmap<radius
-record=dict(source=source,N=N,K=K,infl=infl,digits=digits,backend='arb' if os.environ.get('X1_ARB','0')=='1' else 'directed_decimal' if os.environ.get('X1_DIRECTED','0')=='1' else 'mpmath_iv',rows=n,omitted_reflection_rows=5 if infl else 0,radius=str(radius),scaled_residual_bound=str(fmax),
+record=dict(source=source,N=N,K=K,infl=infl,digits=digits,fixed_names=fixed_names,backend='arb' if os.environ.get('X1_ARB','0')=='1' else 'directed_decimal' if os.environ.get('X1_DIRECTED','0')=='1' else 'mpmath_iv',rows=n,omitted_reflection_rows=5 if infl else 0,radius=str(radius),scaled_residual_bound=str(fmax),
     preconditioner_norm_bound=str(cn),point_defect_bound=str(eta),jacobian_box_difference_bound=str(emax),
     contraction_bound=str(q),newton_displacement_bound=str(beta),selfmap_bound=str(selfmap),
     selected_full_columns=[int(v) for v in cols],passed=passed,seconds=round(time.monotonic()-t,2))
-out=f'swarm/X1/runs/certificate_control_K{K}'+('_infl' if infl else '')+'.json'
+out=f'swarm/X1/runs/certificate_control'+(f'_N{N}' if N!=4 else '')+f'_K{K}'+('_infl' if infl else '')+'.json'
 with open(out,'w') as f:json.dump(record,f,indent=2)
 print('CERTIFICATE',json.dumps(record),flush=True)
 assert passed,'enclosure too broad: no nonexistence conclusion'
