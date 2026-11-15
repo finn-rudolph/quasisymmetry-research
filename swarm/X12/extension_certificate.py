@@ -82,6 +82,12 @@ for radius in ['1e-40','1e-12','1e-9','1e-7','1e-6']:
             mat[rm[r]][-1]+=v*xx[c]
             if c in cm:mat[rm[r]][cm[c]]+=v
     M=arb_mat(mat);det=M.det();ok=not det.contains(0)
+    if radius=='1e-40':
+        expected=np.column_stack([A[np.ix_(rr,cp)],b[rr]])
+        midpoint=np.array([[float(v.mid()) for v in row] for row in mat])
+        assembly_error=float(np.max(np.abs(midpoint-expected)))
+        print('independent float assembly discrepancy',assembly_error,flush=True)
+        assert assembly_error<1e-8
     print('radius',radius,'det',str(det),'excludes_zero',ok,'seconds',time.time()-start,flush=True)
     bound=None
     if ok:
@@ -90,6 +96,7 @@ for radius in ['1e-40','1e-12','1e-9','1e-7','1e-6']:
         norm=sum(abs(dual[i,0]) for i in range(172))
         bound=1/norm
         assert bound>0
+        if radius=='1e-7':assert bound>arb('7.565')
         print('uniform raw max-residual lower bound',str(bound),flush=True)
     results.append(dict(radius=radius,determinant=str(det),excludes_zero=ok,
                         raw_max_residual_lower_bound_interval=str(bound) if ok else None))

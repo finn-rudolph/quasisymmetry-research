@@ -6,7 +6,7 @@ It is not a nonexistence theorem on the entire stage-9 family. Numerical
 instantiation belongs to evidence level CLAIM (computer-assisted certificate).
 The algebraic rank bound and implication below are proved without computation.
 
-## Lemma: universal symbol rank upper bound
+## Lemma: universal symbol rank (exact when u0!=0)
 
 At level L>=2, fix arbitrary real constant vectors B0!=0 and u0. The new
 unknowns are a harmonic homogeneous scalar h of degree L and a vector
@@ -15,8 +15,10 @@ homogeneous polynomial v of degree L-1. The homogeneous symbol equations are
     div v=0,  (u0.grad)grad h-(B0.grad)v=0,
     (u0.grad)h+B0.v=0.
 
-Their kernel has dimension at least L+5. Consequently its rank at L=10
-is at most 171 (there are 21+3*55=186 unknown coefficients).
+Their kernel has dimension at least L+5, and exactly L+5 if u0!=0.
+Consequently its rank at L=10 is at most171, and exactly171 when u0!=0
+(there are21+3*55=186 unknown coefficients). The normalized witness system
+u0.B0=1 always satisfies both nonzero hypotheses.
 
 Proof. Rotate axes so B0=b e_z, b!=0, and write E=u0.grad. Necessarily
 v_z=-Eh/b. The z bracket equation then says E partial_z h=0. Conversely,
@@ -39,6 +41,30 @@ harmonic degree-(L-2) polynomials. Those spaces have dimensions 2L+1 and
 one of those h has a lift v, with L+1-dimensional homogeneous freedom.
 The full symbol kernel has dimension at least4+L+1=L+5. Orthogonal coordinate
 changes and nonzero b do not alter dimensions. QED.
+
+For exactness when u0!=0, every nonzero real directional derivative maps
+harmonic homogeneous degree-m polynomials ONTO harmonic degree-(m-1)
+polynomials. Rotate the direction to z. For a harmonic target q integrate
+it in z to a homogeneous H0. Then partial_z Delta H0=Delta q=0, so Delta H0
+is planar of degree m-2. Add a planar homogeneous polynomial P of degree m
+with Delta_xy P=-Delta H0. Such P exists: planar Laplacian is onto in these
+degrees, since its kernel has dimension2 (real and imaginary parts of
+(x+iy)^m), its source dimension is m+1, and its target dimension is m-1.
+For m=1 the correction is unnecessary. This proves surjectivity.
+
+Both partial_z and E are therefore onto between successive harmonic
+spaces. Their composition E partial_z is onto the harmonic degree-(L-2)
+space, so its kernel has dimension EXACTLY4. The preceding lift and planar
+divergence calculation give kernel dimension exactly L+5. QED.
+
+For general L>=2, the symbol cokernel dimension is (L-2)^2. The divergence
+identity div(bracket)+B0.grad(divergence)=0 supplies C(L-1,2) independent
+relations: the map differentiating the three bracket components onto
+homogeneous degree-(L-3) polynomials is onto (integrate one component).
+The remaining cokernel dimension is C(L-2,2). Thus at L10 the count is
+36 divergence relations and28 other conditions. This is an exact
+constant-symbol count at every normalized first jet, not a nonvanishing
+theorem for the nonlinear compatibility conditions.
 
 ## Finite certificate
 
