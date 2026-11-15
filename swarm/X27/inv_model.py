@@ -5,6 +5,7 @@ through swarm/sw run X27.  Constant-pivot elimination preserves every
 component of the selected (possibly free-second-jet) slice.
 """
 import argparse
+import json
 import sys
 from fractions import Fraction
 from pathlib import Path
@@ -28,6 +29,7 @@ class InvariantModel(Model):
         rankchart=rankchart or localize_rank
         self.invert=[]; self.span=False; self.rankchart=rankchart; self.pairs=[]
         self.freea=freea; self.unit_k=unit_k; self.strain_coords=strain_coords
+        self.localize_generic=localize_generic
         self.S,self.terms,self.linear=assemble(L)
         S=self.S; R=S.R; free=R.harmonic_basis()[2]
         self.cm=np.array([parity(free[c[2]])==1 if c[0]=='chi'
@@ -123,6 +125,22 @@ class InvariantModel(Model):
             else:break
         assert nc-len(piv)==lev//2+3,(lev,nc,len(piv))
         return M,piv,ci
+
+    def export(self,stem):
+        super().export(stem)
+        path=Path(stem+'.json');data=json.loads(path.read_text())
+        data['invariant_chart']=dict(
+            involution='(x,y,z)->(x,-y,-z); chi odd; u anti-invariant',
+            B0=[0,0,1],u0=[0,'a' if self.freea else self.pars[0],1],
+            freea=self.freea,free2=self.free2,unit_k=self.unit_k,
+            strain_coordinates=self.strain_coords,generic_localization=self.localize_generic,
+            low_parameter_names=(['a'] if self.freea else [])+
+                ((['h'] if self.unit_k else ['h','k'])+
+                 (['s','omega'] if self.strain_coords else ['r','t']) if self.free2 else []),
+            low_parameter_note='pars entries corresponding to free variables are placeholders, not fixed values',
+            localized_units=[self.names[j] for j,k in self.pairs],
+            inverse_relations=[f'{self.names[j]}*{self.names[k]}=1' for j,k in self.pairs])
+        path.write_text(json.dumps(data,indent=2))
 
 
 def main():

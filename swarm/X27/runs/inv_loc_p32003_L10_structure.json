@@ -1,0 +1,218 @@
+{
+  "source": "swarm/X27/runs/inv_loc_p32003_L10.json",
+  "variables": [
+    "k3v1",
+    "k3v2",
+    "k3v3",
+    "k4v1",
+    "k4v2",
+    "k4v3",
+    "rankW",
+    "iv_rankW"
+  ],
+  "equations": [
+    {
+      "equation": 0,
+      "terms": 1868,
+      "degree": 10,
+      "degrees": {
+        "k3v1": 5,
+        "k3v2": 6,
+        "k3v3": 6,
+        "k4v1": 3,
+        "k4v2": 2,
+        "k4v3": 3,
+        "rankW": 8,
+        "iv_rankW": 2
+      },
+      "linear": []
+    },
+    {
+      "equation": 1,
+      "terms": 1616,
+      "degree": 9,
+      "degrees": {
+        "k3v1": 5,
+        "k3v2": 6,
+        "k3v3": 6,
+        "k4v1": 3,
+        "k4v2": 2,
+        "k4v3": 3,
+        "rankW": 7,
+        "iv_rankW": 2
+      },
+      "linear": []
+    },
+    {
+      "equation": 2,
+      "terms": 1574,
+      "degree": 9,
+      "degrees": {
+        "k3v1": 5,
+        "k3v2": 6,
+        "k3v3": 6,
+        "k4v1": 3,
+        "k4v2": 2,
+        "k4v3": 3,
+        "rankW": 7,
+        "iv_rankW": 2
+      },
+      "linear": []
+    },
+    {
+      "equation": 3,
+      "terms": 1366,
+      "degree": 8,
+      "degrees": {
+        "k3v1": 5,
+        "k3v2": 6,
+        "k3v3": 6,
+        "k4v1": 3,
+        "k4v2": 2,
+        "k4v3": 3,
+        "rankW": 6,
+        "iv_rankW": 2
+      },
+      "linear": []
+    },
+    {
+      "equation": 4,
+      "terms": 1320,
+      "degree": 8,
+      "degrees": {
+        "k3v1": 5,
+        "k3v2": 6,
+        "k3v3": 6,
+        "k4v1": 3,
+        "k4v2": 2,
+        "k4v3": 3,
+        "rankW": 6,
+        "iv_rankW": 2
+      },
+      "linear": []
+    },
+    {
+      "equation": 5,
+      "terms": 604,
+      "degree": 8,
+      "degrees": {
+        "k3v1": 4,
+        "k3v2": 5,
+        "k3v3": 5,
+        "k4v1": 2,
+        "k4v2": 2,
+        "k4v3": 2,
+        "rankW": 6,
+        "iv_rankW": 0
+      },
+      "linear": []
+    },
+    {
+      "equation": 6,
+      "terms": 469,
+      "degree": 7,
+      "degrees": {
+        "k3v1": 4,
+        "k3v2": 5,
+        "k3v3": 5,
+        "k4v1": 2,
+        "k4v2": 2,
+        "k4v3": 2,
+        "rankW": 5,
+        "iv_rankW": 0
+      },
+      "linear": []
+    },
+    {
+      "equation": 7,
+      "terms": 424,
+      "degree": 7,
+      "degrees": {
+        "k3v1": 3,
+        "k3v2": 4,
+        "k3v3": 5,
+        "k4v1": 2,
+        "k4v2": 2,
+        "k4v3": 2,
+        "rankW": 5,
+        "iv_rankW": 0
+      },
+      "linear": []
+    },
+    {
+      "equation": 8,
+      "terms": 483,
+      "degree": 6,
+      "degrees": {
+        "k3v1": 4,
+        "k3v2": 5,
+        "k3v3": 5,
+        "k4v1": 2,
+        "k4v2": 2,
+        "k4v3": 2,
+        "rankW": 4,
+        "iv_rankW": 1
+      },
+      "linear": [
+        {
+          "variable": "iv_rankW",
+          "coefficient_terms": 112,
+          "coefficient_degree": 5,
+          "coefficient": null
+        }
+      ]
+    },
+    {
+      "equation": 9,
+      "terms": 469,
+      "degree": 6,
+      "degrees": {
+        "k3v1": 4,
+        "k3v2": 5,
+        "k3v3": 5,
+        "k4v1": 2,
+        "k4v2": 2,
+        "k4v3": 2,
+        "rankW": 4,
+        "iv_rankW": 1
+      },
+      "linear": [
+        {
+          "variable": "iv_rankW",
+          "coefficient_terms": 112,
+          "coefficient_degree": 5,
+          "coefficient": null
+        }
+      ]
+    },
+    {
+      "equation": 10,
+      "terms": 2,
+      "degree": 2,
+      "degrees": {
+        "k3v1": 0,
+        "k3v2": 0,
+        "k3v3": 0,
+        "k4v1": 0,
+        "k4v2": 0,
+        "k4v3": 0,
+        "rankW": 1,
+        "iv_rankW": 1
+      },
+      "linear": [
+        {
+          "variable": "rankW",
+          "coefficient_terms": 1,
+          "coefficient_degree": 1,
+          "coefficient": "iv_rankW"
+        },
+        {
+          "variable": "iv_rankW",
+          "coefficient_terms": 1,
+          "coefficient_degree": 1,
+          "coefficient": "rankW"
+        }
+      ]
+    }
+  ]
+}

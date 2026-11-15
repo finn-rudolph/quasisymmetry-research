@@ -198,3 +198,23 @@ denominator triggers an explicit failure and requires another chart;
 it is never silently inverted.  Its general symbolic computations and
 any claims drawn from them require the run/audit records, not merely
 the existence of this exporter.
+
+With `--generic`, the exporter uses r=s+omega,t=s-omega and also
+localizes h,s,W, representing each inverse by a separate variable and
+its exact inverse relation.  This covers a*h*s*W!=0 (and k!=0 before
+normalization); the strata h=0, s=0, a=0 and k=0 are not covered.
+`inv_all_a_check.py` checks this chart through stage six at both primes
+32003 and 32009.  All raw equations vanish as Laurent polynomials, and
+independent M16 evaluation at random parameter values gives zero for
+every stage-six row.  The top-symbol denominators at these stages were
+all constants times a or constants alone.  The symbolic coefficient
+counts after elimination were 45,221,2344,39223 at levels three through
+six.  The audit is `runs/inv_all_a_audit.txt` and `.json`.
+
+These finite-prime audits corroborate the exporter; the symbolic
+construction explains equivalence over Q with the displayed localized
+denominators.  They do not decide higher-stage existence.  Also a^2+1=0
+can be an exceptional *complex* transfer locus even with all displayed
+guards nonzero.  It has no real points.  A complex-algebraic elimination
+may need to split or localize that locus before giving a real conclusion;
+it is not currently an extra localization in this exporter.

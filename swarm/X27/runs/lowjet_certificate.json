@@ -786,23 +786,21 @@
     {
       "radius": "1e-40",
       "determinant": "[1.85570420018075365477360152010e+266 +/- 1.92e+236]",
-      "excludes_extension": true
-    },
-    {
-      "radius": "1e-25",
-      "determinant": "[1.85570420018075e+266 +/- 5.04e+251]",
-      "excludes_extension": true
-    },
-    {
-      "radius": "1e-15",
-      "determinant": "[1.8557e+266 +/- 1.81e+261]",
+      "flux_cross": "[0.545740365728418448594063090265541276116 +/- 6.95e-40]",
       "excludes_extension": true
     },
     {
       "radius": "1e-12",
       "determinant": "[1.9e+266 +/- 5.82e+264]",
+      "flux_cross": "[0.54574036573 +/- 4.55e-12]",
       "excludes_extension": true
+    },
+    {
+      "radius": "1e-10",
+      "determinant": "[+/- 3.91e+266]",
+      "flux_cross": "[0.545740366 +/- 5.68e-10]",
+      "excludes_extension": false
     }
   ],
-  "seconds": 5.551896572113037
+  "seconds": 4.615750789642334
 }

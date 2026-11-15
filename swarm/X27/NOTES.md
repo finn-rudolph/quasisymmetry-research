@@ -71,3 +71,28 @@ Round 2:
 - Running bounded Singular/slimgb on localized fixed-slice stage10,
   timeout120s; output inv_solve_initial.txt. General-a exporter and
   rankW Laurent localization prepared; audit/run next.
+
+Round 3 status:
+- Initial Singular/slimgb stage10 run timed out120s (no result).
+- Certificate rerun passes explicit interval transversality guard;
+  low6 radius1e-12 excludes arbitrary high extension, radius1e-10
+  determinant enclosure includes0 (inconclusive, not existence).
+- Fixed2 with W Laurent localization completed stage11: stage9 five
+  equations/eight active variables, stage10 ten/eight, stage11 33/eight,
+  plus inverse relation W*ivW=1. Files inv_loc_p32003_L*.json.
+- All-a k=1 generic chart (a*h*s*W!=0) through6 passes symbolic-Laurent
+  and independent M16 checks at primes32003 and32009. It leaves all
+  first/second data variable but omits h=0 umbilic and zero-strain
+  strata. Complex a^2+1=0 may be exceptional and must not be mistaken
+  for a real point. No all-components classification yet.
+- CURRENT RUN: bounded msolve on localized fixed2 stage11,120s,
+  output inv_loc_solve.txt, solver log inv_loc_p32003_L11_msolve*.
+  Must poll and close before further heavy run or final result.
+
+Notable result: localized fixed2 stage11 msolve FINISHED in83.7s,
+returncode0, Groebner leading ideal `[1]` over F_32003. Thus the slice
+(a,h,k,r,t)=(1,1,1,1,1), W!=0 has no solution over the algebraic closure
+of this finite field. This is EXACT FINITE-FIELD CLAIM only: a modular
+unit ideal alone does NOT prove emptiness over Q/R. Second-prime and
+characteristic-zero follow-up next. No solver is currently active;
+helper performing short exact-Q all-a stage6 audit.

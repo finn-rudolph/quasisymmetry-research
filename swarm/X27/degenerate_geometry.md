@@ -83,7 +83,7 @@ point gives B cross (Dv)w=Qw for normal w, because v=0. Hence
 
     (Dv)_normal=-JQ/sqrt(F0).                                  (4)
 
-This normal-to-normal map is invertible because Q is definite. Since q
+This normal-to-normal map is invertible because Q is invertible. Since q
 is a nonzero normal vector, its transpose sends q to a nonzero normal
 covector; equivalently (Dv)^T q cannot be zero. Equation (3) proves the
 claim. No assumption about the tangential part of Dv is needed. QED.
