@@ -214,5 +214,6 @@ until `swarm/X<n>/result.md` exists; `touch swarm/.state/X<n>.stop` pauses it af
 | X3 | Vacuum class (b) at stage 10: turn M16's count (28 conditions on a 23-dim quotient) into a proof, or find the coincidence stratum (deflated high-precision search) | prove / construct | after M16 (cores 16-19), ended |
 | X4 | Force balance on M14's translation-invariant strong-QS family (Riccati branch) and on its symmetry-breaking drift deformations | construct / prove | after X2 (cores 4-7) |
 | X5 | Class (b) MHS at chart stage 11 (continues M15): exact-Hessian valley following; zero, positive infimum, or degeneration | decide | after M15 (cores 12-15), ended |
-| X6 | Theorem B: close M11's gaps (curve-independence of the limit image at grad P = 0 and sigma = 0; codimension of G1's deep events) | prove | after X3 (cores 16-19) |
+| X6 | Theorem B: close M11's gaps (curve-independence of the limit image at grad P = 0 and sigma = 0; codimension of G1's deep events) | prove | after X3 (cores 16-19), ended |
 | X7 | The locus S_b = {B Euclidean-symmetric, u not Killing} of class (b) (found by X4/X5): classify it (MHS, vacuum, force-free), locate it in the jet spaces, test whether old searches drifted to it, then search with it deflated | classify / search | after X5 (cores 12-15) |
+| X8 | Vacuum near-axis expansion about a genuinely 3D closed axis (M10 Sec. 5, never run): third-order solutions, the resolved fourth-order floor versus nf and axis amplitude | compute | after X6 (cores 16-19) |
