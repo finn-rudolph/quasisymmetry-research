@@ -10,6 +10,7 @@ p=argparse.ArgumentParser();p.add_argument('source');p.add_argument('tag')
 p.add_argument('C0',type=float);p.add_argument('u0',type=float)
 p.add_argument('--seconds',type=float,default=600)
 p.add_argument('--hold-es',action='store_true',help='hold normalized e_s at its stage9 value')
+p.add_argument('--preproject-top',action='store_true',help='eliminate affine level10 unknowns before target homotopy')
 p.add_argument('--resume',action='store_true');a=p.parse_args()
 So=mk(9,.3,C0=a.C0,Xe0=a.u0);Sfree=mk(11,.3,free=True)
 z=rescale(So,load_vec(a.source),Sfree)
@@ -17,7 +18,16 @@ S=sfix_chart(11,rho=.3,fix_Xe=.3,fix_C=None,fix_es=1/a.u0**4) if a.hold_es else 
 S.chunk=64
 y=similarity(Sfree,z,a.u0,S);St=OffsetStage(S);Bk=Blocks(St)
 Bk.ranks=dict(lo=197+int(a.hold_es),m10=572,f=233);Bk.base_dim=8-int(a.hold_es)
-F0=St.F(y);target=np.zeros_like(F0);target[St.lv==10]=F0[St.lv==10]
+F0=St.F(y)
+if a.preproject_top:
+    rr=np.where(St.lv==10)[0];cc=np.where(S.degy==10)[0]
+    uu,ss,vv=np.linalg.svd(St.J(y)[np.ix_(rr,cc)],full_matrices=False)
+    rank=int(np.sum(ss>1e-12*ss[0]))
+    before=np.linalg.norm(F0[rr]);y[cc]-=vv[:rank].T@((uu[:,:rank].T@F0[rr])/ss[:rank])
+    F0=St.F(y)
+    print('TOP_PROJECTION',before,'->',np.linalg.norm(F0[rr]),'rank',rank,
+          'gap',ss[rank-1]/max(ss[rank],1e-300),'stage9',np.linalg.norm(F0[St.lv<=9]),flush=True)
+target=np.zeros_like(F0);target[St.lv==10]=F0[St.lv==10]
 print('START',a.tag,'stage9',np.linalg.norm(F0[St.lv<=9]),'stage10',np.linalg.norm(target),flush=True)
 tau,dt=0.,.1;t0=time.time();records=[];accepted=0;prior_seconds=0.
 if a.resume:

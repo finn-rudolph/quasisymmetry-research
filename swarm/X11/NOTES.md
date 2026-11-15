@@ -301,3 +301,12 @@ es->0 escape. Extra low equation, low rank198 and base7; C still free.
 --hold-es in structured_seed.py implements this using the chart's own es row.
 Try freshE with this variant first, then freshD; this replaces another
 unrestricted E attempt likely to repeat the now-observed collapse.
+
+FreshE held-es round1: tau .9789596558, target constraint6.22e-13, healthy
+compatibility gap9.739 decades, es=.4822530864 exactly, E=.8634,G=.8576.
+Actual stage10 error1.58525 because tau<1: still not a seed. Resume for300s.
+First audit B-finer with60-digit refinement (~20s). The E continuation is
+promising and is not being abandoned at its time checkpoint.
+For D held-es retry, prepared --preproject-top: solve only affine level10
+columns before forming the target; lower stage9 equations remain unchanged.
+This removes a large unnecessary high-degree target component and logs rank/gap.

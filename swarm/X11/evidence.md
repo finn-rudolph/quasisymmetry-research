@@ -8,6 +8,12 @@ e_s0>0, positive physical similarity exchanges e_s0=1/free |u0| with
 residual on the latter slice. Complete proof: unit_gauge.md. The same file
 proves E=|beta beta_p|/|u0|^2 on feasible charts and the exact fixed-E constraint.
 
+The reflection lemma in the same file exchanges positive/negative e_s0 with
+C,D sign reversal and preserves finite-stage residual norms. The separate
+numerical sanity check runs/reflection_check.json gives zero residual-sign
+and involution errors and identical rank/Killing invariants. This check is
+supporting evidence; the explicit transformation proof establishes the lemma.
+
 ## Numerical precision audits (CLAIM)
 
 All projected residuals below still use a FLOAT fiber basis. The independent
@@ -52,3 +58,15 @@ finite trajectory evidence. They do not prove that all descent approaches
 a geometric boundary. Other sampled branches descend while all imposed
 physical guards are well inside their thresholds. Finite coefficient growth
 does not establish a convergence radius or analytic continuation.
+
+## New-seed limitations
+
+Random freshD and freshE construction reached stage9, but the original
+unstructured stage10 attempts failed/interrupted. The first structured runs
+failed on JSON serialization of a NumPy boolean; that code bug was fixed.
+FreshD's unrestricted structured target homotopy reached tau=.9999705474.
+The saved point still has stage10 error3.44667e-4 and is NOT feasible. Its
+e_s0=1.29736e-4, K4=1.46017e-5, nonflux strain1.07313e-4, E=.320018,
+G=.788183. The tau=1 trial had error2.50e-9 and a lost compatibility rank gap.
+This is a negative seeding result, not a stage11 obstruction or candidate.
+Held-e_s retries are recorded separately.
