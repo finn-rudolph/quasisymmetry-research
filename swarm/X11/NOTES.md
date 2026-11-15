@@ -127,3 +127,14 @@ continuation. No zero/minimum/boundary-only conclusion for this segment.
 Added high_precision.py (independent mpmath residual and optional stage10
 iterative refinement), summarize.py (trajectory tables/plot), not yet run.
 Queue 26102 still active; M2, C, pin, fresh E remain after unit_x5.
+
+Correction/update at 22:09: unit_x5 completed20 steps (2109s, longer than
+initial timing suggested): f6.2389e-5 ->1.37470e-5, E2.9264,K4 .03544,
+es1.008, c5.49e-12. All guards inactive. Final low growth8.011 vs6.840,
+high growth5.571 vs5.976: NOT monotonically decreasing/bounded-limit evidence.
+Hessian min -3.38e-10, gradient1.21e-9 (relative to half squared value ~12.8).
+This is unresolved interior descent, neither stationary nor a demonstrated
+boundary. Earlier round4 update quoted only step10 and is superseded here.
+Queue now on unit_M2. A polling/sync gap occurred during this long run;
+artifacts were checkpointed throughout, but the 10-minute sync protocol was
+not met on that interval. Resume frequent polling and syncs.
