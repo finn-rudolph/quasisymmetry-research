@@ -1,0 +1,4 @@
+initial orders 0..2 pass; prime 16777213 M 14 mode cone0
+polarized Hessian built, columns 38 elapsed 31.2
+order 3 solvable False matrix (3275, 801) rank 726 elapsed 94.1
+{"prime": 16777213, "M": 14, "mode": "cone0", "results": [{"order": 3, "solvable": false, "rank": 726}], "elapsed": 94.06434967200039}

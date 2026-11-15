@@ -1,0 +1,13 @@
+{
+  "prime": 16777213,
+  "M": 14,
+  "mode": "cone0",
+  "results": [
+    {
+      "order": 3,
+      "solvable": false,
+      "rank": 726
+    }
+  ],
+  "elapsed": 94.06434967200039
+}

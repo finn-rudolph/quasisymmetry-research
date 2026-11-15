@@ -1,7 +1,8 @@
 # X4 notes
 
-Status: active, round 3. Twisted M14 MHS branch classified (proved, force_balance.md E/R).
-At M=10 one symmetry-breaking tangent direction survives (exact mod 67108859, not a theorem).
+Status: active, round 6. Twisted M14 MHS branch classified (proved, force_balance.md E/R).
+One breaking direction survives to M14; a mixed drift extends through epsilon^2 at a split prime.
+Higher deformation orders are running. No real/genuine non-symmetric equilibrium is claimed.
 Read the protocol, search instructions, mission, all four M14 background documents,
 the M8/M9/M14 referee sections, and M14's family generator. No previous X4 work exists.
 
@@ -102,3 +103,8 @@ This is a BASE POINT, not FOUND. Symbolic checker: check_explicit.py.
 - Next long run: `higher_order.py 14 5 cone0` at this prime, permitting ALL kernel changes
   to the preceding correction. It tries epsilon orders3..5, with full reevaluation after each.
   cap3600 s, default3 GB, log runs/higher_M14_p16777213_cone0.txt.
+- Higher run finished (~94 s): cone0 at M14 FAILS at epsilon^3, even allowing ANY change
+  of the second-order lift (all38 kernel directions). This is a fixed-FIRST-order-vector
+  statement, not yet exclusion of all symmetric admixtures or high first-order lift choices.
+- Next: locate the cubic obstruction at M10, then audit first-order nuisance choices
+  (known family/gauge tangents and high-jet kernel). Second-prime replication remains pending.

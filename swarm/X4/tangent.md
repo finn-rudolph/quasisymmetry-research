@@ -100,6 +100,29 @@ through the two drift parameters (lambda,omega)=(A'(z),ell'(z)), after removing
 axis-translation/tilt gauges (`physical_obstruction.py`).
 
 The M10 form is anisotropic over the first tested field, but that is NOT a real
-positivity proof. Small rational reconstructions printed by the inspection scripts
-are explicitly heuristic. The M12 batch and second-prime comparison determine the
-actual finite-field exclusion statement; conclusions will be recorded below.
+positivity proof. Indeed the M12 calculation at p33554393 has the same rank-two
+obstruction, also anisotropic, whereas M10 at p16777213 reproduces the dimensions
+and has a SPLIT quadratic. Independent three-prime rational reconstruction gives
+
+    963926 lambda^2 - 4874415 lambda omega - 1598350 omega^2.       (2)
+
+The two-prime reconstruction was reproduced unchanged at the third prime. This is
+still a reconstruction, NOT an exact characteristic-zero certificate. Its real
+form is indefinite. X5 independently reports an indefinite quadratic in the chart
+at stages11/12 (bulletin19:47/49), agreeing with this interpretation.
+
+M14 at p16777213 again has full projected dimension11, B dimension10, breaking
+dimension1. Selecting lambda=1 and omega=4539082, a root of (2) in this field, gives
+a FULL second-order lift, checked coefficientwise. Thus force balance does NOT
+kill every symmetry-breaking tangent direction at second order in these truncations.
+All three orders epsilon^0, epsilon^1, epsilon^2 vanish through the cutoffs above;
+the data are `runs/second_M14_p16777213_cone0.npz`. The zero test for a random selected
+breaking vector was misleading if read as exclusion: the mixed quadratic-null
+directions must be tested instead.
+
+`higher_order.py` attempts further deformation orders. At order r it is allowed to
+change the preceding coefficient by any full kernel vector k. This preserves order
+r-1 and contributes the polarized Hessian Q(v+k)-Q(v)-Q(k) at order r. The script
+solves for both this freedom and the new order-r coefficient, then directly
+re-evaluates the two affected orders. This is more permissive than freezing the
+arbitrary second-order lift.
