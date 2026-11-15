@@ -13,6 +13,7 @@ class Constrained:
         self.h9=(S.collev>=6)&(S.collev<10);self.h10=S.collev==10
         self.h9i=np.flatnonzero(self.h9);self.h10i=np.flatnonzero(self.h10)
         self.cache=None;self.extra=None;self.ctol=float(os.environ.get('X12_CTOL','2e-11'))
+        self.rcut=float(os.environ.get('X12_LOW_CUT','1e-9'));self.ccut=float(os.environ.get('X12_CORRECT_CUT','1e-10'))
     def base(self,y):
         E=self.E;Q=self.Q;z=E.z0+E.T@y;F=Q.residual(z);J=Q.jacobian(z)
         A=J[np.ix_(self.cr,self.h9)];U,s,Vt=svd(A,full_matrices=False,check_finite=False);k=int(np.sum(s>s[0]*1e-11))
@@ -30,7 +31,7 @@ class Constrained:
         for it in range(maxit):
             c=self.base(y);err=np.linalg.norm(c['c'])
             if err<tol:return y,True,err,it
-            p=lstsq(c['Dc'],-c['c'],cond=1e-10,lapack_driver='gelsd')[0]
+            p=lstsq(c['Dc'],-c['c'],cond=self.ccut,lapack_driver='gelsd')[0]
             for bt in range(8):
                 yn=y+p*2**-bt;cn=self.base(yn)
                 if np.linalg.norm(cn['c'])<err:y=yn;break
@@ -46,7 +47,7 @@ class Constrained:
         # Constraint differential modulo the high variables, including scale.
         Cbar=np.vstack([Jl-base['U']@(base['U'].T@Jl),normgrad@E.T])
         if self.extra is not None:Cbar=np.vstack([Cbar,self.extra[0].jac(y)[self.extra[1]]])
-        Uc,sc,Vc=svd(Cbar,full_matrices=False,check_finite=False);kc=int(np.sum(sc>sc[0]*1e-9));T=Vc[kc:].T
+        Uc,sc,Vc=svd(Cbar,full_matrices=False,check_finite=False);kc=int(np.sum(sc>sc[0]*self.rcut));T=Vc[kc:].T
         V=E.T@T;V[self.h9]-=base['Ap']@Jl@T;V-=W@(U.T@Jf@V)
         D=Jf@V;grad=D.T@r;phi=.5*float(r@r)
         low_extra=np.zeros(E.T.shape[1]);Hlow=np.zeros((len(low_extra),len(low_extra)));barrier=0.
@@ -69,7 +70,7 @@ class Constrained:
         return dict(y=y.copy(),z=z,r=r,phi=phi,barrier=barrier,g=grad,H=(H+H.T)/2,T=T,V=V,W=W,D=D,
                     constraints=float(np.linalg.norm(fullc)),rank9=base['rank9'],rankfiber=k,ranklow=kc,gap9=float(base['gap9']),
                     gapfiber=float(s[-1]/s[0]),gaplow=float(sc[kc-1]/sc[0]),dim=T.shape[1],
-                    multiplier_defect=float(np.linalg.norm(normal-Cbar.T@(lam-lam0))))
+                    low_singular_tail=(sc[-15:]/sc[0]).tolist(),multiplier_defect=float(np.linalg.norm(normal-Cbar.T@(lam-lam0))))
 
 def main(args):
     source,tag=args[:2];budget=int(args[2]) if len(args)>2 else 200;frac=float(args[3]) if len(args)>3 else .25
@@ -105,7 +106,7 @@ def main(args):
         if delta<1e-9:status='trust radius collapsed';break
         if np.linalg.norm(c['r'])<2e-11:status='small residual';break
     c=M.evaluate(y);F=E.Q.residual(c['z']);ev=np.linalg.eigvalsh(c['H'])
-    data=dict(tag=tag,stage=10,source=source,status=status,iterations=it+1,rowpower=rowpower,fixed_k=fixed_k,corrector_tolerance=M.ctol,initial_residual=float(np.sqrt(2*initial)),weighted_residual=float(np.linalg.norm(F)),
+    data=dict(tag=tag,stage=10,source=source,status=status,iterations=it+1,rowpower=rowpower,fixed_k=fixed_k,corrector_tolerance=M.ctol,low_rank_cut=M.rcut,corrector_rank_cut=M.ccut,initial_residual=float(np.sqrt(2*initial)),weighted_residual=float(np.linalg.norm(F)),
               top_residual=float(np.linalg.norm(c['r'])),max_raw_residual=float(np.max(abs(F/E.Q.rs))),constraints=c['constraints'],gradient=float(np.linalg.norm(c['g'])),
               hessian_eigenvalues=ev.tolist(),metrics=G.metrics(y).tolist(),thresholds=G.thresholds.tolist(),guard_values=G.value(y).tolist(),negative_curvature_iterations=negative,
               gap9=c['gap9'],gapfiber=c['gapfiber'],gaplow=c['gaplow'],ranks=[c['rank9'],c['rankfiber'],c['ranklow']],history=hist,
