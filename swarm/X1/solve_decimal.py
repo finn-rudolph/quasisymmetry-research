@@ -61,12 +61,17 @@ out=f'swarm/X1/runs/decimal_N{N}_K{K}_pl{int(planar)}_s{seed}'+('_infl' if infl 
 def norm(r):return sum(v*v for v in r).sqrt()
 def save(status,r):
     with open(out,'w') as f:json.dump(dict(N=N,K=K,planar=planar,infl=infl,digits=digits,seed=seed,status=status,rawmax=str(max(abs(v) for v in r)),xf=[str(v) for v in xf]),f,indent=2)
+def values(x):
+    if jac_tw is not tw and os.environ.get('X1_ARB_VALUES','0')=='1':
+        rr,_=jac_tw.residual(x)
+        return np.array([Decimal(v.mid().str(digits+5,radius=False,more=True)) if hasattr(v,'mid') else Decimal(str(v)) for v in rr],dtype=object)
+    return tw.residual(x)[0]
 
 for it in range(steps+1):
     t=time.monotonic()
     fresh=refresh or not reuse or it-last_j>=reuse
     if not fresh:
-        r,_=tw.residual(xf);J=cached_j
+        r=values(xf);J=cached_j
     elif not infl and os.environ.get('X1_OPERATOR','1')=='1':
         r,J=operator_jacobian(jac_tw,xf,include_constants='X1_FREE_MIN' not in os.environ,orders=differential_orders(jac_tw));J=J[:,opcols]
     else:
@@ -108,10 +113,12 @@ for it in range(steps+1):
     bn=norm(b);linres=norm(A@zz+b)/bn if bn else Decimal(0)
     print('LINEAR rank',linrank,'rows',len(r),'relative residual',f'{linres:.5E}',flush=True)
     accepted=False
+    trust=Decimal(os.environ.get('X1_TRUST','0'))
+    alpha0=min(Decimal(1),trust/max(abs(v) for v in zz)) if trust and any(zz) else Decimal(1)
     for ls in range(16):
-        alpha=Decimal(1)/(Decimal(2)**ls);trial=xf.copy();trial[idx]=xf[idx]+alpha*dx
+        alpha=alpha0/(Decimal(2)**ls);trial=xf.copy();trial[idx]=xf[idx]+alpha*dx
         if guard and any(abs(trial[i])<guard for i in norm_slots.values()):continue
-        rt,_=tw.residual(trial)
+        rt=values(trial)
         nt=norm(rt*rs)
         if nt<nr:
             xf=trial;accepted=True;print('STEP alpha',str(alpha),'scaled',f'{nt:.8E}','dxmax',f'{max(abs(v) for v in dx):.3E}',flush=True);break

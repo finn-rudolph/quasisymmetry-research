@@ -127,3 +127,4 @@ precision), such that *self* is contained in
 contains arb.contains(self, other)
 bound types <class 'flint.types.arb.arb'> <class 'flint.types.arb.arb'>
 bounds manexp (335369713694573066721489721520044557547550443402212299005222312348699667589059759, -267) (20960607105910816670093107595002784846721902712638268687826394521793729224316235, -263)
+poly products ['__mul__', '__rmul__', 'truncate']

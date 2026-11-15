@@ -1,9 +1,14 @@
 """Rigorous Arb ball backend from the already installed python-flint package."""
 import numpy as np
+import os
 from fractions import Fraction
-from flint import arb,ctx
+from flint import arb,arb_poly,arb_mat,ctx
 from exact_tower import Ring,Series,Tower
 from interval_tower import harmonic_inverse
+
+
+class ToeplitzSeries:
+    def __init__(self,c):self.c=c
 
 
 class ArbRing(Ring):
@@ -30,7 +35,24 @@ class ArbRing(Ring):
         if tangent is not None:
             d=np.full((1,self.L,self.D),arb(0),dtype=object);d[0,0]=self.vector(tangent)
         return Series(self,c,self.K,d)
-    def mat(self,a,b):return a@b
+    def toe(self,a):
+        return super().toe(a) if os.environ.get('X1_ARB_SLOW','0')=='1' else ToeplitzSeries(a)
+    def mat(self,a,b):
+        if os.environ.get('X1_ARB_SLOW','0')=='1':return a@b
+        if isinstance(a,ToeplitzSeries):
+            # Exact truncated convolution, performed by rigorous C Arb polynomials.
+            c=a.c;nz=max(c.shape[0],b.shape[0]);D=b.shape[2]
+            out=np.full((nz,self.L,D),arb(0),dtype=object)
+            for z in range(nz):
+                pa=arb_poly(c[min(z,c.shape[0]-1)].tolist())
+                for d in range(D):
+                    pb=arb_poly(b[min(z,b.shape[0]-1),:,d].tolist());prod=pa*pb
+                    for k in range(self.L):out[z,k,d]=prod[k]
+            return out
+        if a.ndim==2 and b.ndim==2:
+            prod=arb_mat(a.tolist())*arb_mat(b.tolist())
+            return np.array([[prod[i,j] for j in range(b.shape[1])] for i in range(a.shape[0])],dtype=object)
+        return a@b
 
 
 class ArbTower(Tower):

@@ -81,6 +81,14 @@ result. `abs_upper().man_exp()` supplies an exact binary upper bound, converted
 upward to Decimal as above. Backend choice does not change the contraction
 argument. The certificate record identifies the backend actually used.
 
+The accelerated Arb backend represents a Taylor multiplication by ordinary
+`arb_poly` multiplication followed by retaining coefficients0..K. This is
+truncated convolution, with no circular convolution or aliasing. Fourier
+linear maps are evaluated using `arb_mat` products. The same directed ball
+inclusions apply to these native operations. `check_arb_products.py` checks
+both paths against exact integer products; `X1_ARB_SLOW=1` retains the scalar
+implementation for comparison.
+
 ## Completed K14 certificate
 
 `runs/certificate_control_K14.json` passed with Arb at140 digits. Safe coarse

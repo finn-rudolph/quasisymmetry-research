@@ -9,3 +9,5 @@ for nm in ('lower','upper','man_exp','str','mid_rad_10exp','contains'):
     print(nm,getattr(arb,nm,None).__doc__ if hasattr(arb,nm) else None)
 print('bound types',type(x.lower()),type(x.upper()))
 print('bounds manexp',x.lower().man_exp(),x.upper().man_exp())
+from flint import arb_poly
+print('poly products',[v for v in dir(arb_poly) if any(t in v for t in ('mul','trunc'))])
