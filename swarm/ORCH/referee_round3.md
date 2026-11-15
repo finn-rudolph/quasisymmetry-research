@@ -729,3 +729,26 @@ Z < 2.1e-111; G = -0.117533, grad F x grad G = (-0.0169, 0, -0.0377), Killing mi
 - Searches (exact Hessians, guards, many variants): the best endpoint touched the rank-two guard E; no global minimum,
   no zero, no forced degeneration: CLAIM, undecided.
 - Status: vacuum stage 10 on U is still open globally; two open regions of the stage-9 family are rigorously excluded.
+
+## X1 (Codex; closed lines (W) around a regular axis, B0 varying: the local decision), ended 15 Nov
+
+Rerun here (outputs to the orchestrator's scratch space): `certify_control.py` on the S5 K15 centre (260-digit Arb,
+radius 1e-80): passed, 34 rows, point Jacobian rank 34; `verify_saved_control.py` on the S4 K75 centre: general-equation
+residuals 5e-310 .. 1.1e-237 for Phi2..Phi5 at their valid degrees 73/70/68/65.
+
+- **Validated finite zeros: ACCEPTED as computer-assisted proofs (CLAIM level by the protocol).** The S4 system (orders
+  <= 4 plus Phi5) has real zeros at Taylor degree K = 75 at a generic axis point and at a simple curvature zero
+  (reflection-planar stratum; the planar embedding into the general equations is proved in `planar_embedding.md`,
+  read in outline), with Arb contraction certificates (radius 1e-150 / 1e-120) and independent general-equation checks.
+  **This refutes the expectation from M7's count** that the S4 jet system becomes inconsistent near degree 63: the
+  planar stratum has a rank drop (general K75 Jacobian rank <= 634 on every planar input, `planar_rank_drop.md`), so the
+  generic nullity extrapolation does not apply there. The S5 system has a validated planar zero at K = 15.
+- **Validated local exclusion: ACCEPTED as computer-assisted (CLAIM level).** In planar generic S5 at K14, lower data
+  within 1e-25 of the S4 K75 centre's projection cannot be completed for any fourth-order data (a 10 x 10 augmented
+  determinant bounded away from zero; residual >= 6.93e5).
+- Exact modular ranks (two primes) reproduce M7's S4 nullities 83, 79, 75 at K = 14, 18, 22 and correct M7's planar S5
+  float value (null 30, not 34, at K22). Rank-two invariants (H(0) != 0) and Killing exclusions on the certified boxes:
+  accepted in outline.
+- **Status:** the closed-line (W) branch is NOT excluded locally at S4 (finite zeros exist beyond the count's
+  crossover); S5 near K ~ 30 is undecided; non-planar strata untested. Finite jets only: no infinite series, periodic
+  axis or tori.
