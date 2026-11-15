@@ -1,0 +1,19 @@
+# X8 notes
+
+Status: active; protocol and mission references read. Setting up vacuum-only, stellarator-symmetric near-axis tower and validation. No numerical result yet.
+
+## Scope and decisions
+- Only writes in swarm/X8; Python exclusively via swarm/sw run X8; no network/packages.
+- Import P2 nae.py and M10 SymNAE read-only. Vacuum constraints: I=pp=beta=0, G[0] fixed positive, higher G=0. B0=1. P_N contains QS through order N-1: P3 second, P4 third, P5 fourth.
+- Start with the validated P2 QA shape R=1+0.045 cos(3 phi), Z=-0.045 sin(3 phi), eta=-0.9; first-order iota reference 0.418306910215178. Compare circular vacuum control iota=0. Use stellarator symmetry initially for cost/gauge removal; conclusions restricted to this class and basin.
+- Freeze one nonzero radial axis Fourier coefficient and G0 to prevent drift to a circle or a collapsed axis; track eta, iota, axis torsion, coefficient norms and conditioning. Axis amplitude means the rotating Boozer-frame coefficient, not geometric cylindrical Fourier amplitude.
+- Validate on an oversampled grid: P2's default 4*nf+3 phi points need not resolve the squared norm of cubic determinant terms. Compress residual by exact trigonometric projection to reduce linear algebra cost; verify norm/Jacobian against P2 before relying on it.
+- M13 update changes the premise: latest NOTES reports a small cubic m=1 term (~8e-7 rho^3) as well as quartic content (~3e-5 rho^4). Third order is NOT established solved by those finite-radius optima.
+
+## Evidence read
+M1 accepted geometric reduction; M3/M10 numerical bifurcation facts apply to MHS nearly circular regular seeds, not vacuum. P2 saw apparent floors disappear after continuation. None supplies a vacuum second/third-order free-axis solution. Need directly solve and distinguish finite-nf truncation, optimiser stagnation, degeneration and a genuine resolved obstruction.
+
+## Next
+1. Implement memory-safe, projected vacuum residual and checkpointed solver.
+2. Circular control and fixed nonplanar-axis first-order validation; then free-axis P3 nf5/7/9.
+3. Continue P4 and P5, resolve Fourier tails and amplitude scaling as feasible.
