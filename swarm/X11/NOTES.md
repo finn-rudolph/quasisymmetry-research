@@ -381,3 +381,19 @@ freshD_fixed round2 ends tau .9978167216: targetc4.48e-13,
 actualstage10 error1.7068e-5, E .34329,G .49066,es .2603082,
 C/u .134621, compatibilitygap9.473 decades. Tau1 large trial failedNewton;
 accepted smaller steps remain healthy. Resume another300s, preserving flags.
+
+M19/theorem.md L1 is now posted as a proof and was read (also cart.py).
+It gives Cartesian projector-free Phi conditions; the chart/Cartesian level
+mapping and objective metric require care, so it is not a drop-in replacement
+for our fixed-rho chart norm. No claim here relies on equating those norms.
+Current freshD_fixed resume2 is tool session67015. Latest tau .99969384;
+tau1 candidate c5.50e-8 was rejected, with rank gap9.02 still clear. Await
+completion, then start unit_D_new if a valid *_unitN10 file is written.
+
+SUCCESSFUL SECOND NEW SEED (2026-11-15, numerical stage10): freshD_fixed
+reached tau1 after899s cumulative. c4.23573e-13, E .318619,G .470771,
+es .2603082049,C/u .100544, compatibilitygap9.005 decades.
+File runs/freshD_fixed_unitN10_coefficients.txt. Start unit_D_new guarded
+stage11 search, release extra held-es constraint,8 low directions,420s round.
+All initial physical/growth/conditioning guards must be checked, not inferred
+from homotopy's partial diagnostics. Old M2/x5/C continuations still pending.

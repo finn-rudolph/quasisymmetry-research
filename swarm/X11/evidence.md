@@ -77,3 +77,9 @@ The freshE held-e_s retry SUCCEEDED at stage10: constraint6.94e-13,
 E1.34172,G .923982,e_s=.4822530864,C/u=-.192631, compatibility gap8.913
 decades. It provides a new numerical seed, not a stage11 solution.
 File runs/freshE_fixed_unitN10_coefficients.txt; logs structured_E_fixed*.txt.
+
+The freshD held-e_s/top-projected retry also SUCCEEDED at stage10:
+constraint4.24e-13,E .318619,G .470771,e_s=.2603082049,C/u=.100544,
+compatibility gap9.005 decades. File runs/freshD_fixed_unitN10_coefficients.txt;
+logs structured_D_fixed*.txt. This replaces the failed unrestricted D path
+with a distinct valid seed; subsequent stage11 tests are separate.
