@@ -65,3 +65,11 @@ version (Raychaudhuri), stage 11 on U.
   construction, then stage-by-stage homotopy F(y) = (1-tau)F(y_start) with min-norm Newton (FD Jacobian).
   Test run N=9 (seed 0): stages 7,8,9 converge to |F| ~1e-15, coefficients O(1), Killing ratio .27,.23,.11 (not
   symmetric), |dF x dG|(0) ~ .1 (rank two), G(0) = 0 (symmetry line). Run to N=11: runs/invsolve_N11_s0.txt.
+- transfer_struct.py (extended): rank (u0.grad)(B0.grad) T_L = 0 for L = 6..9 (exact): the newest transfer image lies in
+  ker((u0.grad)(B0.grad)) => [(u0.grad)(B0.grad)Phi]_{L-6} survive the newest absorption: M2's chi structure (theorem C4).
+
+## Next steps (if resumed)
+1. Finish R4: invariant stages 10, 11 (runs/invsolve_N11_s0.txt, jets runs/inv_N*_s0.npy), then inv12.py (stage 12
+   expected to fail: 11 new conditions on an expected 1-dim family). Report as CLAIM (float), cf. M18 Prop 4.
+2. result.md is drafted; fill RESULT_INV and move the M2 line to section 2 (exact).
+3. Open: stage 11 on U (19 conditions on the 8-dim family; overdetermined by 11). No exact decision method found.
