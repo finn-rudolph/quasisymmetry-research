@@ -217,4 +217,4 @@ until `swarm/X<n>/result.md` exists; `touch swarm/.state/X<n>.stop` pauses it af
 | X6 | Theorem B: close M11's gaps (curve-independence of the limit image at grad P = 0 and sigma = 0; codimension of G1's deep events) | prove | after X3 (cores 16-19), ended |
 | X7 | The locus S_b = {B Euclidean-symmetric, u not Killing} of class (b) (found by X4/X5): classify it (MHS, vacuum, force-free), locate it in the jet spaces, test whether old searches drifted to it, then search with it deflated | classify / search | after X5 (cores 12-15) |
 | X8 | Vacuum near-axis expansion about a genuinely 3D closed axis (M10 Sec. 5, never run): third-order solutions, the resolved fourth-order floor versus nf and axis amplitude | compute | after X6 (cores 16-19) |
-| X9 | Writing lane: draft the round-3 section of reports/quasisymmetry.tex from swarm/ORCH/referee_round3.md (the orchestrator reviews and merges) | write | after M13 (cores 0-3) |
+| X9 | Writing lane: draft the round-3 section of reports/quasisymmetry.tex from swarm/ORCH/referee_round3.md (the orchestrator reviews and merges) | write | after M13 (cores 0-3), ended |
