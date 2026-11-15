@@ -1,0 +1,23 @@
+bilinear structure extracted, time 31.3
+level 3 : kernel 8 rank T_4 1 junk 7 non-absorbed conditions at stage 4: 0
+level 4 : kernel 9 rank T_5 3 junk 6 non-absorbed conditions at stage 5: 0
+level 5 : kernel 10 rank T_6 5 junk 5 non-absorbed conditions at stage 6: 1
+level 6 : kernel 11 rank T_7 6 junk 5 non-absorbed conditions at stage 7: 4
+level 7 : kernel 12 rank T_8 7 junk 5 non-absorbed conditions at stage 8: 8
+level 8 : kernel 13 rank T_9 8 junk 5 non-absorbed conditions at stage 9: 13
+level 9 : kernel 14 rank T_10 9 junk 5 non-absorbed conditions at stage 10: 19
+level 3 built: max terms of a jet coefficient 6 ; stage 4 equations: 0 max terms 0 max degree 0 time 0.0
+level 4 built: max terms of a jet coefficient 37 ; stage 5 equations: 0 max terms 0 max degree 0 time 0.0
+level 5 built: max terms of a jet coefficient 160 ; stage 6 equations: 1 max terms 151 max degree 3 time 0.0
+level 6 built: max terms of a jet coefficient 589 ; stage 7 equations: 4 max terms 580 max degree 4 time 0.1
+level 7 built: max terms of a jet coefficient 1892 ; stage 8 equations: 8 max terms 1878 max degree 5 time 0.4
+level 8 built: max terms of a jet coefficient 5534 ; stage 9 equations: 13 max terms 5509 max degree 6 time 2.3
+stage 10 equations: 19 max terms 15032 max degree 7 time 5.4
+FULL MODEL: 33 variables, 45 equations, total terms 374626 max degree 7 time 39.8
+guard W0 = 31995*j3_0 + 20212*j3_2 + 5051*j3_3 + 5053*j3_4 + 20212*j3_5 + 20208*j3_6  G0 = 32001  S(0) nonzero: True
+validation V1 (random point, polynomial model vs M16 residual): True True
+V2: X7 exact jet lies in the parametrised family through level 8: True
+V2: all 45 equations vanish at the exact X7 jet: True  W0 there: 0
+written runs/core_x7_p32003_full.ms(.partK).xz [1362648] bytes;  variables used: 33
+done, total time 59.4
+[sw] 13 min since your last sync: update swarm/M21/NOTES.md, then run  swarm/sw sync M21 <TAG> "..."

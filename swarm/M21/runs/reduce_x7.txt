@@ -1,0 +1,8 @@
+level 8 : eliminated 2 variables with constant pivots; remaining level-8 variables 3 time 2.0
+level 8 : eliminated 2 variables with constant pivots; remaining level-8 variables 1 time 3.9
+level 7 : eliminated 2 variables with constant pivots; remaining level-7 variables 3 time 5.8
+level 7 : eliminated 2 variables with constant pivots; remaining level-7 variables 1 time 9.2
+level 6 : eliminated 2 variables with constant pivots; remaining level-6 variables 3 time 14.3
+level 6 : eliminated 2 variables with constant pivots; remaining level-6 variables 1 time 24.6
+level 5 : eliminated 2 variables with constant pivots; remaining level-5 variables 3 time 37.5
+level 5 : eliminated 2 variables with constant pivots; remaining level-5 variables 1 time 60.5

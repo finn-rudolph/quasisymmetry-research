@@ -18,7 +18,16 @@ does not contain the X7 tangent test below); it is not a final result.
   substituted at the end) proves the J1 and J4 rows of C2 for SYMBOLIC n in 15 s (runs/iso_sym2.txt); response
   denominators are a, n, n+1, n-1, n-2 only. Proposition C2, Corollaries D and E are now proved for all n >= 6
   (theorem.md updated; non-umbilic density on U: X23 finite_criterion.md Theorem 3). The old iso_sym.py is superseded.
-- Item 3 (msolve export of the core for a fixed rational 2-jet): in progress, see export21.py.
+- Item 3 (msolve export of the core for a fixed rational 2-jet): export21.py builds the exact polynomial model mod p with
+  python-flint nmod_mpoly: X_L = part_L + A_L a_L + J_L j_L level by level (Sigma_L, T_{L+1} constant for a fixed 2-jet),
+  absorbed coordinates a_L eliminated with constant pivots, variables = junk coordinates j_3..j_8 (7,6,5,5,5,5 = 33),
+  equations = non-absorbed conditions E_6..E_10 (1,4,8,13,19 = 45).  First run at X7's exact W = 0 solution (jet name x7,
+  validation): 374626 terms, max degree 7 (degree per level block in stage 10: 7,3,2,1,1,1); V1 (random points vs M16's
+  residual) True; V2: the exact X7 jet is a zero of all 45 equations with W0 = 0.  Degrees exceed the naive weight bound 4
+  because each constant-pivot elimination divides by a weight-1 (level-2) constant.  X13's 17 variables are the same
+  objects after further constant-pivot eliminations: 7 level-3, 5 level-4, 2 level-5 junk and the three ridge
+  coordinates of levels 6, 7, 8 (pivot W0 = their "ranktwo" form).  reduce21.py does that reduction in the adapted
+  way (constant combinations found by linear algebra); running.
 
 ## RESUME HERE (state at the pause; items 1 and 2 are done, see above)
 Established (files): theorem.md (all statements above, with proofs / evidence levels); result.md (interim summary);
