@@ -1,7 +1,8 @@
 # M18 NOTES (vacuum class (b), stage 10 on the rank-two stratum U: exact / structural route)
 
-Status (14 Nov, start): read README, MISSION, referee sections M16/X3/X7/X10, report sec:round3, X12 NOTES.
-Round 1: stellarator-symmetric (involution-invariant) reduction of M16's witness system: exact mod-p counts.
+Status (14 Nov ~23:35): Lemma 1 (genuine conditions = Taylor coeffs of Delta(u.grad F)) proved; transfer rank
+structure (rank L-1 iff base-point strain != 0) exact for n=5..8; stellarator-symmetric NON-symmetric stage-10 jets
+found (float, clean ranks) at G = 0. Next: high-precision refinement; does the zero set near them enter U?
 
 ## Setting
 Witness system (M16, accepted): Lap chi = 0, div u = 0, [u, grad chi] = 0, u.grad chi = 1. Levels chi_k -> k,
@@ -26,3 +27,25 @@ u_{k-1} -> k; stage L = levels <= L. Tools: import swarm/M16/vj.py (exact mod p 
   coefficients of Phi = Delta(u.grad F) (F = |grad chi|^2). Stage 10 = [Delta(u.grad F)]_6 = 0 on Z_9: a cubic
   polynomial map of the stage-9 jet, no projector, no level-10 unknowns. Proof complete (uses X12's symbol lemma
   + integer rank check at B0 = e_z for L <= 10). Transfer T_L read off from Phi (Remark 2).
+
+## R2 results
+- transfer_sym.py (exact symbolic, X3 normal form; log runs/transfer_sym.txt, runs/transfer_sym_n8.txt): symbol kernel
+  K_n = stream (chi=0, u=(psi_y,-psi_x,0), psi(x,y) deg n; n+1 dims) + A (chi=f(x,y) 2D-harmonic, u=(a z f_xx, a z f_xy,
+  -a f_x); 2) + B (chi=g harmonic with (u0.grad)g=0, u=0; 2) [checked n=5..9]. Transfer T_{n+1} (from Lemma 1):
+  stream part = 2(H13 d_y - H23 d_x) Delta psi, rank n-2 onto P_{n-3}(x,y) when (H13,H23) != 0; A part has ZERO
+  component modulo P_{n-3}(x,y); B part is linear in the strain (s,t), independent of h_ij and w, and its Gram
+  determinant = (positive poly in a) a^8 ((a^2+2)^2 s^2 + 4(a^2+1) t^2)^2 (n=5,6,7,8 symbolic; ranks n=9).
+  => over R: rank T = L-1 iff a != 0, (H13,H23) != 0 and S_u(0) != 0; = L-3 iff S_u(0) = 0 (symmetric seeds).
+  Junk (5) = 2D-harmonic psi (2) + Delta psi = phi(H13 x + H23 y) (1) + A corrected by stream (2).
+- No discrete-symmetry coincidence on U: if an isometry sigma != id fixes 0 and the jet (chi o sigma = eps chi,
+  sigma_* u = eps u), then eps = -1 gives G(0) = 0, eps = +1 puts B0, grad F, grad G in the fixed space of
+  d sigma, so W = det(grad F, grad G, B)(0) = 0 or dF^dG = 0. Either way the point is not in U. (proof: NOTES/theorem)
+- inv_cont.py (float continuation on the invariant subspace, apolar Gauss-Newton + homotopy):
+  * without guard (seed 1): drifts to rank one (|dF x dG| 1.18 -> 0) at stage 9 (dim 26, then 47 at stage 10).
+  * with |dF x dG|^2(0) fixed (M18_FIXCROSS=1, seed 1): stages 4..10 converge, residual 1.4e-15 on ALL rows (anti-
+    invariant rows exactly 0), sigma = |S_u(0)|/|grad u(0)| = .27, G0 = 0, |dF x dG| = 1.18. inv_spectrum.py:
+    dim T Z_inv = 16,19,23,23,24,19,15 (L=4..10) = the invariant count; stage-10 gap 1e-9 | 8e-17 (clean).
+    Projections of T Z_inv_10 onto levels<=K: [3,4,4,4,4,4,4,4,7,15]: mod gauge a 1-parameter family moving the
+    2-jet; stage 9: [3,7,9,9,9,9,9,12,19] (same structure as M16's generic jets). Jets: runs/inv_s1_L*.npy.
+  => CLAIM (numerical, clean ranks): non-symmetric, rank-two, stellarator-symmetric vacuum witness jets exist through
+    stage 10, at G = 0 (outside U). Stage-10 overdetermination is beaten on the invariant locus.

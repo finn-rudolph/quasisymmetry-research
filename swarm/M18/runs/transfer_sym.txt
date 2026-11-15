@@ -1,0 +1,33 @@
+n=6: all 11 listed kernel elements solve the symbol equations (dim K_n should be n+5 = 11)
+matrix T: 10 x 11
+generic rank: 6 (expected n = 6 )
+rank of stream part: 4 (expected n-2 = 4 when (h13,h23) != 0)
+rank of (A,B) part modulo z-free polynomials: 2
+(A,B) z-part: 6 non-zero rows of 6
+n=7: all 12 listed kernel elements solve the symbol equations (dim K_n should be n+5 = 12)
+matrix T: 15 x 12
+generic rank: 7 (expected n = 7 )
+rank of stream part: 5 (expected n-2 = 5 when (h13,h23) != 0)
+rank of (A,B) part modulo z-free polynomials: 2
+(A,B) z-part: 10 non-zero rows of 10
+n=8: all 13 listed kernel elements solve the symbol equations (dim K_n should be n+5 = 13)
+matrix T: 21 x 13
+generic rank: 8 (expected n = 8 )
+rank of stream part: 6 (expected n-2 = 6 when (h13,h23) != 0)
+rank of (A,B) part modulo z-free polynomials: 2
+(A,B) z-part: 15 non-zero rows of 15
+n=9: all 14 listed kernel elements solve the symbol equations (dim K_n should be n+5 = 14)
+matrix T: 28 x 14
+generic rank: 9 (expected n = 9 )
+rank of stream part: 7 (expected n-2 = 7 when (h13,h23) != 0)
+rank of (A,B) part modulo z-free polynomials: 2
+(A,B) z-part: 21 non-zero rows of 21
+A-part has zero z-part: True | B-part vanishes at s=t=0: True
+B-part linear in (s,t): True | independent of h11,h12,h13,h23,w: True
+det(Gram of B z-columns) = 13271040000*a**8*(a**2 + 1)*(a**2 + 4)*(a**4*s**2 + 4*a**2*s**2 + 4*a**2*t**2 + 4*s**2 + 4*t**2)**2
+A-part has zero z-part: True | B-part vanishes at s=t=0: True
+B-part linear in (s,t): True | independent of h11,h12,h13,h23,w: True
+det(Gram of B z-columns) = 477757440000*a**8*(a**2 + 1)*(a**2 + 4)*(2*a**2 + 3)*(5*a**2 + 6)*(a**4*s**2 + 4*a**2*s**2 + 4*a**2*t**2 + 4*s**2 + 4*t**2)**2
+A-part has zero z-part: True | B-part vanishes at s=t=0: True
+B-part linear in (s,t): True | independent of h11,h12,h13,h23,w: True
+det(Gram of B z-columns) = 7965941760000*a**8*(a**2 + 1)*(2*a**4 + 11*a**2 + 10)*(37*a**6 + 232*a**4 + 360*a**2 + 160)*(a**4*s**2 + 4*a**2*s**2 + 4*a**2*t**2 + 4*s**2 + 4*t**2)**2
