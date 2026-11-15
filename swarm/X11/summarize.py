@@ -20,6 +20,9 @@ for path in sorted(out.glob('*.jsonl')):
     if last.get('constraint',float('inf'))>1e-10:
         print('EXCLUDED infeasible',path.stem,last.get('constraint'),flush=True)
         continue
+    if last.get('reason')=='initial_or_accepted_guard_violation':
+        print('EXCLUDED failed initial/accepted guard',path.stem,flush=True)
+        continue
     rec=dict(tag=path.stem,iterations=last.get('iterations',last.get('it')),reason=last.get('reason','checkpoint_no_terminal_status'),
              start={k:first.get(k) for k in keys},end={k:last.get(k) for k in keys},
              G=last.get('G_normal'),C_over_u=last.get('C_over_u'),es_over_u4=last.get('es_over_u4'),
@@ -42,6 +45,7 @@ lineages={
     'C endpoint':chain('unit_C'),
     'fresh D':chain('unit_D_new'),
     'fresh E':chain('unit_E_new'),
+    'D after Phi':chain('unit_D_phi'),
 }
 lineage_records=[]
 for label,tags in lineages.items():

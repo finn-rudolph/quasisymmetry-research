@@ -109,6 +109,7 @@ def main():
     p.add_argument('--equilibrate',action='store_true')
     p.add_argument('--equilibrate-rows',action='store_true')
     p.add_argument('--orthonormal-null',action='store_true')
+    p.add_argument('--fiber-block-scale',action='store_true')
     p.add_argument('--canonical-fiber',action='store_true')
     p.add_argument('--minimize-high-norm',action='store_true')
     p.add_argument('--repair-high',type=int,default=0)
@@ -154,10 +155,11 @@ def main():
         from minimum_high_norm import feasible_optimal as mh_feasible
         search._original_feasible=functools.partial(mh_feasible,repair_high=args.repair_high)
         print('MINIMUM_HIGH_NORM enabled; orthogonal joint-nullspace projection',flush=True)
-    if args.equilibrate or args.equilibrate_rows or args.orthonormal_null:
+    if args.equilibrate or args.equilibrate_rows or args.orthonormal_null or args.fiber_block_scale:
         from scaled_structure import structure as eq_structure
         search._eh_module.structure=functools.partial(eq_structure,row_equilibrate=args.equilibrate_rows,
-                                                     orthonormal_null=args.orthonormal_null)
+                                                     orthonormal_null=args.orthonormal_null,
+                                                     fiber_block_scale=args.fiber_block_scale)
         print('COLUMN_EQUILIBRATION enabled; internal row scaling',args.equilibrate_rows,
               '; original residual norms and physical guards unchanged',flush=True)
     search.all_metrics=unit_metrics

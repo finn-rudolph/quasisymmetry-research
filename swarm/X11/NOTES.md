@@ -935,3 +935,21 @@ column scaling,12 corrections,four stiff modes/six rounds,hold signs,
 C floor0,K4 floor.0003,absolute sigma_min floor.05. After it finishes,
 resume X5 with tighter target3e-14 (acceptance unchanged1e-10) to reduce
 retraction error as the residual falls. Existing X5 descent is not exhausted.
+
+03:51 ET: D/Phi chart restart accepted one small step,3.98550e-9->
+3.97746e-9,c1.29e-12, at radius.000125 after4 trials. Fiber gap jumps
+4.02->about4.32 with tiny low motion. Per-column fiber scaling depends
+on arbitrary nullspace-basis rotations; added --fiber-block-scale to use
+one Frobenius/RMS scale on the entire N10 block, preserving exact singular
+values under N10->N10 O. Proof in phi_method.md. This retains the weighted
+null basis, avoiding the failed QR amplification. After job41423 closes,
+run a fixed-source block-scale value/gap/FD control before adopting it.
+Then resume X5 with tighter corrector target; no heavy jobs in parallel.
+
+03:53 ET: unit_D_phi_restart ENDED2 accepted steps at3.97694395e-9,
+c1.06e-12,E.165552,K4.000686043,gap4.05746,relativegradient37.42.
+This is a tiny improvement, not a minimum. Started D_blockscale_check
+job50621 from the fixed phi_to_chart_check source, with block scaling,
+12 corrections,target1e-14,FD base step.01 plus adaptive scaling and
+energy-curvature output. No adoption before value/gap/derivative control.
+All other jobs closed; next is tighter-correction X5 continuation.

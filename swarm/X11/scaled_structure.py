@@ -9,7 +9,7 @@ import numpy as np
 from m15lib import gap_at,gap_rank,RANKS
 
 
-def structure(Bk,y,base_dim=None,verbose=False,ranks=RANKS,row_equilibrate=False,orthonormal_null=False):
+def structure(Bk,y,base_dim=None,verbose=False,ranks=RANKS,row_equilibrate=False,orthonormal_null=False,fiber_block_scale=False):
     St=Bk.St;F=St.F(y);J=St.J(y)
     cL,cH,cZ,rlo,rhi,rnew=Bk.cL,Bk.cH,Bk.cZ,Bk.rlo,Bk.rhi,Bk.rnew
     u,s,vt=np.linalg.svd(J[np.ix_(rlo,cL)],full_matrices=True)
@@ -38,6 +38,10 @@ def structure(Bk,y,base_dim=None,verbose=False,ranks=RANKS,row_equilibrate=False
     Af=np.concatenate([JnH@N10,T11],axis=1)
     norms=np.linalg.norm(Af,axis=0)
     fc=np.where(norms>0,1/np.maximum(norms,max(np.max(norms)*1e-12,1e-12)),1.)
+    if fiber_block_scale:
+        nn=N10.shape[1]
+        rms=np.linalg.norm(Af[:,:nn])/np.sqrt(max(nn,1))
+        fc[:nn]=1/max(rms,1e-12)
     uf,sf,vft=np.linalg.svd(Af*fc[None,:],full_matrices=False)
     kf=ranks['f'];Uf=uf[:,:kf]
     # Stored vf includes the variable scaling, so base_step/lifts give
@@ -54,6 +58,7 @@ def structure(Bk,y,base_dim=None,verbose=False,ranks=RANKS,row_equilibrate=False
                 base_sv=s2[k2:],cond_sv=s2,
                 scaling=dict(row_equilibrated=bool(row_equilibrate),
                              orthonormal_null=bool(orthonormal_null),
+                             fiber_block_scale=bool(fiber_block_scale),
                              m10_range=[float(min(mc)),float(max(mc))],
                              row_range=[float(min(rw)),float(max(rw))],
                              fiber_range=[float(min(fc)),float(max(fc))],

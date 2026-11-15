@@ -152,3 +152,29 @@ The Phi endpoint test rejects this variant numerically: fiber gap falls
 Hessian changes and the first weak HVP control has relative error304.
 Exact image invariance therefore does not justify using this floating point
 basis. No accepted descent trajectory uses the QR variant.
+
+## Basis-invariant scaling within the high null block
+
+Per-column equilibration of J_new,H N depends on the arbitrary orthogonal
+basis returned for the nullspace of the scaled M10 matrix. At fixed low
+jet, N and N O are equally valid for any orthogonal O. Before subsequent
+per-column scaling, [J_new,H N O,T11]=[J_new,H N,T11] diag(O,I), so their
+singular values agree. Different individual column lengths can destroy
+that invariance after diagonal equilibration, although the exact objective
+image and least-squares value still agree.
+
+For example, A=diag(1,2) becomes the identity after individual column
+normalization. After a45-degree right rotation, both column lengths are
+sqrt(5/2); their normalization leaves singular-value ratio2, instead of1.
+Thus this dependence is already present in exact arithmetic, before the
+additional floating point noise in nominally zero singular values.
+
+Optional `--fiber-block-scale` uses one common scale on the N block:
+sqrt(n)/||J_new,H N||_F, with a numerical floor for a zero block. The
+Frobenius norm is invariant under O. Consequently the scaled fiber matrices
+are again related by diag(O,I), and their singular values agree in exact
+arithmetic. The fixed-coordinate T11 columns retain their individual scales.
+This preserves the weighted M10 null basis (unlike the rejected QR test),
+the original residual norm, and all physical guards. It removes this one
+arbitrary basis dependence, not every source of numerical rank uncertainty.
+Value, gap and derivative checks are still required before adoption.
