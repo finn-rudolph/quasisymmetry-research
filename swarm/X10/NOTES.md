@@ -1,6 +1,6 @@
 # X10 notes
 
-Status: active, round 1. Read protocol, search brief, mission, the requested
+Status: active, round 2. Read protocol, search brief, mission, the requested
 referee sections M8/M16/X3/X5/X7, X7 Lemma 2 (and its surrounding results),
 L4's vacuum/axis lemmas, L1's local weak-QS note, and the relevant local
 reference text. All writes stay in X10; no network or package installation.
@@ -34,4 +34,23 @@ reference text. All writes stay in X10; no network or package installation.
    MHS/vacuum force balance; provide a definite example or a precise limit.
 4. Write theorem.md, reproducible exact checks, result.md; sync results.
 
-No computations started. No negative or positive global theorem claimed yet.
+## Round 1 result
+
+PROVED: theorem.md Theorem 1, constant-range alternative for C2 regular
+weak-QS torus fibrations with dF wedge dG=0. The proof uses locally
+Lipschitz extrema, scalar ODE uniqueness, and the spanning flows of B,u;
+it does not use analyticity or rationality. Corollary 2 excludes rank one
+for a nonisodynamic family collapsing to ANY constant-F compact core.
+
+Important scope issue: on a regular magnetic axis u=h B with constant h.
+If h!=0 the core has constant F. If h=0, weak closed-line QS can have
+varying axis F; X1's lane explicitly studies this case. Need distinguish
+it from the C=c(psi) / standard nonresonant class-(b) system.
+
+Promising extensions: vacuum F is subharmonic, so the common maximum
+attained on the axis rules out rank one even with varying axis F.
+For all-closed-line analytic rank-one MHS, the common F(t) waveform
+appears to force constant line period and magnetic action; variation
+of action gives -T dp, excluding a nonzero pressure gradient.
+
+No computations started; all results so far are hand proofs.
