@@ -1,0 +1,2 @@
+COLUMN_EQUILIBRATION enabled; internal row scaling False ; original residual norms and physical guards unchanged
+unit_D_phi_restart 0: f=3.985503915e-09 c=1.61e-12 E=0.16558 G=0.42709 K4=0.0006862 C/u=0.0091594 es/u4=0.14171 growth=6.25/8.64 s46rel=2.471e-10 min_guard=fiber_gap:1.01 t=5.5

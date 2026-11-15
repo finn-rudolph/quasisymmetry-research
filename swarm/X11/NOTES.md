@@ -1,6 +1,6 @@
 # X11 notes
 
-Status: active (2026-11-15, 03:28 ET). Two fresh feasible stage10 branches
+Status: active (2026-11-15, 03:45 ET). Two fresh feasible stage10 branches
 completed; B/E/near-seed paths approach chosen guards. D guard sensitivity
 escapes its first magnetic ratio guard and stalls near fiber conditioning.
 No stage11 zero or inactive-guard positive minimum. M2 and C followups and
@@ -11,11 +11,12 @@ X5 followups reach2.98997e-6; weak HVP fails but gradient and strong HVP
 remain resolved, so actual guarded descent remains promising. All X5 jobs
 ended. Scaled Phi adds13 accepted steps, .01334->.00110486, ending near
 the fiber-gap guard with7 explicit gap rejections. Its QR-basis control
-failed and ended. X5 round3 ended18 steps at6.35767e-8, positive AD Hessian
-but relativegradient1.772/Newtonnorm.584: not stationary. Current sole
-heavy job94704 evaluates the original chart norm at the final Phi point.
-Then resume X5 to test convergence or a guard encounter; do not declare a
-minimum from positive Hessian alone. All prior solver jobs ended.
+failed and ended. X5 round4 ended14 steps at3.23986e-8,E.279531,
+K4.012599,relativegradient3.376/Newtonnorm.839: not stationary. Current
+sole heavy job41423 tests original-chart descent from the improved Phi
+endpoint (300s budget, same weak K4/absolute-sigma guards as D).
+Then resume X5 with tighter stage10 target and a longer monitored round
+to seek an actual guard encounter or numerical stall. All prior jobs ended.
 Do not declare the lane finished while these
 paths still yield useful accepted descent. Rebuild tables/plot and write
 result.md only when the remaining routes have been resolved or stalled.
@@ -924,3 +925,13 @@ is indefinite again (min-1.755e-15,max1.073e-9), so the positive-Hessian
 segment did not establish a minimum. Current trial sequence remains active
 in job60287; no new accepted point yet. After it ends, queued D/Phi chart
 restart tests the near4.022 fiber gap. All other jobs are closed.
+
+03:45 ET: unit_x5_equil4 ENDED14 steps,6.35767e-8->3.23986108e-8,
+c2.66e-12,E.279531,K4.0125987,es.274549,relativegradient3.37562,
+Newtonnorm.838633. No minimum: gradient remains nonzero and weak Hessian
+has changed sign repeatedly. Start unit_D_phi_restart job41423 now:
+original chart objective at improved Phi endpoint,300s,tr.001 cap.01,
+column scaling,12 corrections,four stiff modes/six rounds,hold signs,
+C floor0,K4 floor.0003,absolute sigma_min floor.05. After it finishes,
+resume X5 with tighter target3e-14 (acceptance unchanged1e-10) to reduce
+retraction error as the residual falls. Existing X5 descent is not exhausted.
