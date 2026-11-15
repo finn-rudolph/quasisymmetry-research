@@ -397,3 +397,29 @@ File runs/freshD_fixed_unitN10_coefficients.txt. Start unit_D_new guarded
 stage11 search, release extra held-es constraint,8 low directions,420s round.
 All initial physical/growth/conditioning guards must be checked, not inferred
 from homotopy's partial diagnostics. Old M2/x5/C continuations still pending.
+
+unit_D_new initial full audit passed: f2.06909e-6,K4 .002229,E .3186,
+G .4708,es .2603. At step14 f1.09948e-7,K4 .001001,E .2204,G .4556,
+es .15707,C/u .04804,growth5.05/5.57,c1.15e-13,s46relative1.49e-9.
+Magnetic-ratio guard is near; other physical/conditioning guards remain clear.
+Stop requested at next checkpoint. This is a finite ratio-guard encounter,
+not a proof that a limiting field is symmetric (absolute singular values are
+also retained). Follow with MP constraint audit and optional M19 read-only
+Cartesian audit at FIXED physical scale, then old M2/x5/C continuations.
+
+D initial-guard endpoint finished15 steps: f1.09594019e-7,c1.96e-13,
+K4 .001000526,E .22043,G .45563,es .15702,C/u .047994. Seven trials
+flagged the magnetic-ratio guard. sigma_max/min=196.897/.197001 versus
+217.131/.483916 initially: finite ratio reduction, not tiny absolute defect.
+60-digit audit gives c3.0131e-46 and FLOAT projected value1.0959401863e-7.
+Hence run D sensitivity at ratiofloor .0003, with NEW absolute physical
+Killing sigma_min>=.05 as well; original conditioning/other guards retained.
+Physical operator uses ell=1/|u| and b0=1, so both singular values and ratio
+are similarity invariant. This is an explicitly post-outcome guard sensitivity.
+
+Independent M19 Cartesian audit at fixed k=4 converted D with row error8.24e-15,
+but automatic relative1e-10 cutoff retained rank675 instead of expected676
+(27-dimensional fiber, consistency error1.07e-8). Its printed minimum is not
+accepted as a trustworthy fiber audit. Fix/audit ranks via an X11 wrapper;
+never edit M19 files. File runs/cart_D_phi.txt. Cartesian norm differs from
+the chart norm; Phi_7 coefficients scale k^-11, so normalize accordingly.

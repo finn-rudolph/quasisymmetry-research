@@ -1,0 +1,5 @@
+swarm/X11/runs/newD_refined_mp_coefficients.txt: inversion 1.9e-09; growth 7.69, similarity k=4.00; max|row| level<=10 after scaling 8.24e-15; max|coef| 5.23e+03
+fiber matrix (714, 702): rank 675 (sv at rank: 4.26e-09 | 1.51e-10), fiber dim 27
+stage-10 consistency over the 6-jet: |M y + h| = 1.07e-08 (|h| = 7.98e-02)
+|[Phi]_7| at the chart's representative 7.493e-06; at the min-norm fiber point 1.914e-02; MIN over the fiber 8.697e-08
+coupling P.null(M) singular values (rank = absorbed conditions): 7.7e+01 5.5e+01 3.7e+01 2.6e+01 1.9e+01 1.5e+01 1.3e+01 8.8e+00 1.4e+00 1.4e+00 2.9e-01 2.9e-01 2.1e-01 1.9e-01 8.8e-02 4.2e-08 2.4e-09 4.5e-10 2.5e-14 1.9e-14

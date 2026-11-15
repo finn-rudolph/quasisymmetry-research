@@ -11,6 +11,9 @@ for path in sorted(out.glob('*.jsonl')):
             counts.update(trial.get('guards_violated',{}).keys())
     r=dict(tag=path.stem,accepted=sum(bool(x.get('accepted')) for x in rows),
            explicit_guard_rejections=dict(counts))
+    if rows and 'killing_singular_values' in rows[0]:
+        r['initial_K_extremes']=[rows[0]['killing_singular_values'][0],rows[0]['killing_singular_values'][-1]]
+        r['final_K_extremes']=[rows[-1]['killing_singular_values'][0],rows[-1]['killing_singular_values'][-1]]
     records.append(r)
     print(json.dumps(r),flush=True)
 (out/'guard_rejections.json').write_text(json.dumps(records,indent=2))

@@ -93,6 +93,7 @@ def main():
     p.add_argument('--es-gauge',action='store_true')
     p.add_argument('--reflect-negative-es',action='store_true')
     p.add_argument('--k-min',type=float,default=.001)
+    p.add_argument('--k-absolute-min',type=float,default=0.)
     p.add_argument('--E-min',type=float,default=.003)
     p.add_argument('--condition-min',type=float,default=1e-11)
     p.add_argument('--strain-min',type=float,default=.005)
@@ -134,6 +135,8 @@ def main():
                    rank_cross=rec['invariant_cross']/args.E_min,
                    conditioning=rec['s46_relative']/args.condition_min,
                    strain=rec['strain_mod_flux']/args.strain_min)
+        if args.k_absolute_min>0:
+            out['killing_absolute']=rec['killing_singular_values'][-1]/args.k_absolute_min
         return out
     search.guards=run_guards
     if args.check:
