@@ -122,7 +122,7 @@ print('RESULTS',results,'seconds',round(time.time()-start,2),flush=True)
 left_original=null(Q.transpose()).transpose()
 assert left_original.nrows()==36
 for item in results:
-    rt=s.Rational(item['root']);kv=null(M0+M1*fq(rt));vec=kv[:,0:1] if False else flint.fmpq_mat([[kv[i,0]] for i in range(9)])
+    rt=s.Rational(item['root']);kv=null(M0+M1*fq(rt));vec=flint.fmpq_mat([[kv[i,0]] for i in range(9)])
     source=(Ac0+Ac1*fq(rt))*vec
     assert not any(v for row in (left*source).tolist() for v in row)
     ordinary=left_original*source

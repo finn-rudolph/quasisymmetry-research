@@ -3,4 +3,6 @@ seed 23: rank A_8 470, top block (340, 327), rank Q_c 308
 dim K0 = 19 (P1: 11 + frozen zeta_8: 12)
 dim C0 = 32, dim im O = 22
 curve 0 (full): 2-jet degree in eps 2; dims of sum_(m<=k) D^(m): [0, 2, 2]; dim(Im_inf cap im O) = 0; dim of the sum of all Im_inf so far = 2, its intersection with im O = 0
-CERT prime 67108859 mode sigma seed 23 rankA 470 rankQ 308 E 2 O 22 augmented rank 472 seconds 12.883232116699219
+CERT prime 67108859 mode sigma seed 23 rankA 470 rankQ 308 E 2 O 22 augmented rank 472 seconds 11.38718557357788
+denominators: beta 31722037 shear norm 0 curvature numerator norm 13297310
+FAST CHECK PASSED {'rankA': 470, 'rankQ': 308, 'targetE': 2, 'foundE': 2, 'O': 22, 'intersection': 0, 'low_deficit': 0, 'augmented_rank': 472, 'curve_dims': [2], 'certified': True, 'low_projection': []}

@@ -26,23 +26,31 @@ def saturated_columns(B,lay=None):
     sub={a:co(0,(0,0,1)),b:co(1,(0,0,1)),p:co(0,(1,0,0)),q:co(0,(0,1,0)),r:co(1,(1,0,0)),t:co(1,(0,1,0))}
     ms=[(2,0,0),(1,1,0),(0,2,0),(1,0,1),(0,1,1),(0,0,2)]
     for j,m in enumerate(ms):sub[c[j]]=co(0,m);sub[d[j]]=co(1,m)
-    den=((sub[p]-sub[t])**2+(sub[q]+sub[r])**2)%P;assert den
-    # Cancel before evaluating modulo p, using exact rational polynomial coefficients.
-    fn=obj['F'].applyfunc(lambda v:s.cancel(((p-t)**2+(q+r)**2)*v))
-    vals=fn.subs(sub)
-    F=np.array([[int(s.numer(v))%P*inv_mod(int(s.denom(v)))%P for v in vals.row(i)] for i in range(4)],dtype=np.int64)*inv_mod(den)%P
+    den=((sub[p]-sub[t])**2+(sub[q]+sub[r])**2)%P
+    def evaluate(mat):
+        vals=mat.subs(sub)
+        return np.array([[int(s.numer(v))%P*inv_mod(int(s.denom(v)))%P for v in vals.row(i)] for i in range(vals.rows)],dtype=np.int64)
+    if den:
+        fn=obj['F'].applyfunc(lambda v:s.cancel(((p-t)**2+(q+r)**2)*v))
+        F=evaluate(fn)*inv_mod(den)%P
+        G=np.vstack([np.eye(10,dtype=np.int64),F])
+    else:
+        from fast_limits import ker
+        D=pickle.load(open('swarm/X6/runs/shear_saturation.pkl','rb'))
+        G=ker(evaluate(D))
+        assert G.shape==(14,10)
     W=np.zeros((lay.nrow,16),dtype=np.int64)
     def source(mon,vec):
         mo=(mon[0],mon[1],mon[2]+2); row=3*lay.nr1+lay.rtab[mo]
         W[row]=(-vec*inv_mod((mon[2]+1)*(mon[2]+2)))%P
     # rho block, degree4 compatibility -> degree6 divergence.
     for j in range(5):
-        vec=np.zeros(16,dtype=np.int64);vec[j]=1;source((j,4-j,0),vec)
+        vec=np.zeros(16,dtype=np.int64);vec[:10]=G[j];source((j,4-j,0),vec)
     # eta block is H's z^1 coefficient.
     for j in range(5):
-        vec=np.zeros(16,dtype=np.int64);vec[5+j]=1;source((j,4-j,1),vec)
+        vec=np.zeros(16,dtype=np.int64);vec[:10]=G[5+j];source((j,4-j,1),vec)
     for j in range(4):
-        vec=np.zeros(16,dtype=np.int64);vec[:10]=F[j];source((j,3-j,2),vec)
+        vec=np.zeros(16,dtype=np.int64);vec[:10]=G[10+j];source((j,3-j,2),vec)
     # Arbitrary z-free lower compatibility.
     for j in range(6):
         vec=np.zeros(16,dtype=np.int64);vec[10+j]=1;source((j,5-j,0),vec)

@@ -1,0 +1,94 @@
+{
+  "prime": 19,
+  "counts": {
+    "regular": 359,
+    "nontransverse": 2,
+    "deep": 0,
+    "uncertified": 0
+  },
+  "hessian_zeros": 20,
+  "bad": [
+    {
+      "f3": 9,
+      "g2": 18,
+      "hessian_det": 4,
+      "rankA": 470,
+      "rankQ": 308,
+      "targetE": 2,
+      "foundE": 2,
+      "O": 22,
+      "intersection": 2,
+      "low_deficit": 0,
+      "augmented_rank": 470,
+      "curve_dims": [
+        2
+      ],
+      "certified": true,
+      "low_projection": [
+        3,
+        6,
+        6,
+        6,
+        6,
+        8
+      ]
+    },
+    {
+      "f3": 15,
+      "g2": 12,
+      "hessian_det": 15,
+      "rankA": 469,
+      "rankQ": 307,
+      "targetE": 3,
+      "foundE": 3,
+      "O": 22,
+      "intersection": 1,
+      "low_deficit": 0,
+      "augmented_rank": 471,
+      "curve_dims": [
+        3
+      ],
+      "certified": true,
+      "low_projection": [
+        3,
+        6,
+        6,
+        6,
+        6,
+        7
+      ]
+    }
+  ],
+  "parameters": {
+    "fc": [
+      1,
+      1,
+      5,
+      2,
+      14,
+      6,
+      13,
+      5
+    ],
+    "gc": [
+      1,
+      7,
+      15,
+      18,
+      14,
+      17,
+      14,
+      6
+    ],
+    "pc": [
+      1,
+      1,
+      0
+    ],
+    "qc": [
+      1,
+      2,
+      0
+    ]
+  }
+}

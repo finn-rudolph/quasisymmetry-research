@@ -1,0 +1,23 @@
+shear-zero second data [np.int64(1), np.int64(7)]
+row 0 counts {'regular': 19, 'nontransverse': 0, 'deep': 0, 'uncertified': 0} Hessian zeros 2 seconds 10.7
+row 1 counts {'regular': 38, 'nontransverse': 0, 'deep': 0, 'uncertified': 0} Hessian zeros 4 seconds 21.1
+row 2 counts {'regular': 57, 'nontransverse': 0, 'deep': 0, 'uncertified': 0} Hessian zeros 6 seconds 32.0
+row 3 counts {'regular': 76, 'nontransverse': 0, 'deep': 0, 'uncertified': 0} Hessian zeros 6 seconds 42.6
+row 4 counts {'regular': 95, 'nontransverse': 0, 'deep': 0, 'uncertified': 0} Hessian zeros 8 seconds 52.6
+row 5 counts {'regular': 114, 'nontransverse': 0, 'deep': 0, 'uncertified': 0} Hessian zeros 10 seconds 62.2
+row 6 counts {'regular': 133, 'nontransverse': 0, 'deep': 0, 'uncertified': 0} Hessian zeros 11 seconds 72.1
+row 7 counts {'regular': 152, 'nontransverse': 0, 'deep': 0, 'uncertified': 0} Hessian zeros 11 seconds 81.8
+row 8 counts {'regular': 171, 'nontransverse': 0, 'deep': 0, 'uncertified': 0} Hessian zeros 11 seconds 91.9
+BAD {'f3': 9, 'g2': 18, 'hessian_det': 4, 'rankA': 470, 'rankQ': 308, 'targetE': 2, 'foundE': 2, 'O': 22, 'intersection': 2, 'low_deficit': 0, 'augmented_rank': 470, 'curve_dims': [2], 'certified': True, 'low_projection': [3, 6, 6, 6, 6, 8]}
+row 9 counts {'regular': 189, 'nontransverse': 1, 'deep': 0, 'uncertified': 0} Hessian zeros 11 seconds 102.4
+row 10 counts {'regular': 208, 'nontransverse': 1, 'deep': 0, 'uncertified': 0} Hessian zeros 13 seconds 113.4
+row 11 counts {'regular': 227, 'nontransverse': 1, 'deep': 0, 'uncertified': 0} Hessian zeros 15 seconds 124.4
+row 12 counts {'regular': 246, 'nontransverse': 1, 'deep': 0, 'uncertified': 0} Hessian zeros 15 seconds 134.6
+row 13 counts {'regular': 265, 'nontransverse': 1, 'deep': 0, 'uncertified': 0} Hessian zeros 15 seconds 144.8
+row 14 counts {'regular': 284, 'nontransverse': 1, 'deep': 0, 'uncertified': 0} Hessian zeros 15 seconds 155.0
+BAD {'f3': 15, 'g2': 12, 'hessian_det': 15, 'rankA': 469, 'rankQ': 307, 'targetE': 3, 'foundE': 3, 'O': 22, 'intersection': 1, 'low_deficit': 0, 'augmented_rank': 471, 'curve_dims': [3], 'certified': True, 'low_projection': [3, 6, 6, 6, 6, 7]}
+row 15 counts {'regular': 302, 'nontransverse': 2, 'deep': 0, 'uncertified': 0} Hessian zeros 16 seconds 165.1
+row 16 counts {'regular': 321, 'nontransverse': 2, 'deep': 0, 'uncertified': 0} Hessian zeros 18 seconds 175.3
+row 17 counts {'regular': 340, 'nontransverse': 2, 'deep': 0, 'uncertified': 0} Hessian zeros 20 seconds 185.4
+row 18 counts {'regular': 359, 'nontransverse': 2, 'deep': 0, 'uncertified': 0} Hessian zeros 20 seconds 195.4
+FINAL {'prime': 19, 'counts': {'regular': 359, 'nontransverse': 2, 'deep': 0, 'uncertified': 0}, 'hessian_zeros': 20, 'bad': [{'f3': 9, 'g2': 18, 'hessian_det': 4, 'rankA': 470, 'rankQ': 308, 'targetE': 2, 'foundE': 2, 'O': 22, 'intersection': 2, 'low_deficit': 0, 'augmented_rank': 470, 'curve_dims': [2], 'certified': True, 'low_projection': [3, 6, 6, 6, 6, 8]}, {'f3': 15, 'g2': 12, 'hessian_det': 15, 'rankA': 469, 'rankQ': 307, 'targetE': 3, 'foundE': 3, 'O': 22, 'intersection': 1, 'low_deficit': 0, 'augmented_rank': 471, 'curve_dims': [3], 'certified': True, 'low_projection': [3, 6, 6, 6, 6, 7]}], 'parameters': {'fc': [1, 1, 5, 2, 14, 6, 13, 5], 'gc': [1, 7, 15, 18, 14, 17, 14, 6], 'pc': [1, 1, 0], 'qc': [1, 2, 0]}}

@@ -1,12 +1,12 @@
 {
   "prime": 19,
   "counts": {
-    "regular": 0,
-    "nontransverse": 1,
+    "regular": 343,
+    "nontransverse": 18,
     "deep": 0,
     "uncertified": 0
   },
-  "hessian_zeros": 0,
+  "hessian_zeros": 1,
   "bad": [
     {
       "f3": 0,
@@ -23,15 +23,296 @@
       "curve_dims": [
         6
       ],
-      "certified": true,
-      "low_projection": [
-        3,
-        6,
-        6,
-        6,
-        6,
-        7
-      ]
+      "certified": true
+    },
+    {
+      "f3": 2,
+      "g2": 0,
+      "hessian_det": 11,
+      "rankA": 466,
+      "rankQ": 304,
+      "targetE": 6,
+      "foundE": 6,
+      "O": 22,
+      "intersection": 1,
+      "low_deficit": 0,
+      "augmented_rank": 471,
+      "curve_dims": [
+        6
+      ],
+      "certified": true
+    },
+    {
+      "f3": 2,
+      "g2": 2,
+      "hessian_det": 1,
+      "rankA": 466,
+      "rankQ": 304,
+      "targetE": 6,
+      "foundE": 6,
+      "O": 22,
+      "intersection": 1,
+      "low_deficit": 0,
+      "augmented_rank": 471,
+      "curve_dims": [
+        6
+      ],
+      "certified": true
+    },
+    {
+      "f3": 3,
+      "g2": 3,
+      "hessian_det": 14,
+      "rankA": 466,
+      "rankQ": 304,
+      "targetE": 6,
+      "foundE": 6,
+      "O": 22,
+      "intersection": 1,
+      "low_deficit": 0,
+      "augmented_rank": 471,
+      "curve_dims": [
+        6
+      ],
+      "certified": true
+    },
+    {
+      "f3": 3,
+      "g2": 13,
+      "hessian_det": 4,
+      "rankA": 466,
+      "rankQ": 304,
+      "targetE": 6,
+      "foundE": 6,
+      "O": 22,
+      "intersection": 1,
+      "low_deficit": 0,
+      "augmented_rank": 471,
+      "curve_dims": [
+        6
+      ],
+      "certified": true
+    },
+    {
+      "f3": 5,
+      "g2": 8,
+      "hessian_det": 11,
+      "rankA": 466,
+      "rankQ": 304,
+      "targetE": 6,
+      "foundE": 6,
+      "O": 22,
+      "intersection": 1,
+      "low_deficit": 0,
+      "augmented_rank": 471,
+      "curve_dims": [
+        6
+      ],
+      "certified": true
+    },
+    {
+      "f3": 5,
+      "g2": 17,
+      "hessian_det": 17,
+      "rankA": 466,
+      "rankQ": 304,
+      "targetE": 6,
+      "foundE": 6,
+      "O": 22,
+      "intersection": 1,
+      "low_deficit": 0,
+      "augmented_rank": 471,
+      "curve_dims": [
+        6
+      ],
+      "certified": true
+    },
+    {
+      "f3": 6,
+      "g2": 9,
+      "hessian_det": 5,
+      "rankA": 466,
+      "rankQ": 304,
+      "targetE": 6,
+      "foundE": 6,
+      "O": 22,
+      "intersection": 1,
+      "low_deficit": 0,
+      "augmented_rank": 471,
+      "curve_dims": [
+        6
+      ],
+      "certified": true
+    },
+    {
+      "f3": 6,
+      "g2": 11,
+      "hessian_det": 8,
+      "rankA": 466,
+      "rankQ": 304,
+      "targetE": 6,
+      "foundE": 6,
+      "O": 22,
+      "intersection": 1,
+      "low_deficit": 0,
+      "augmented_rank": 471,
+      "curve_dims": [
+        6
+      ],
+      "certified": true
+    },
+    {
+      "f3": 8,
+      "g2": 5,
+      "hessian_det": 0,
+      "rankA": 460,
+      "rankQ": 298,
+      "targetE": 12,
+      "foundE": 12,
+      "O": 22,
+      "intersection": 3,
+      "low_deficit": 0,
+      "augmented_rank": 469,
+      "curve_dims": [
+        12
+      ],
+      "certified": true
+    },
+    {
+      "f3": 9,
+      "g2": 10,
+      "hessian_det": 12,
+      "rankA": 466,
+      "rankQ": 304,
+      "targetE": 6,
+      "foundE": 6,
+      "O": 22,
+      "intersection": 1,
+      "low_deficit": 0,
+      "augmented_rank": 471,
+      "curve_dims": [
+        6
+      ],
+      "certified": true
+    },
+    {
+      "f3": 9,
+      "g2": 14,
+      "hessian_det": 9,
+      "rankA": 466,
+      "rankQ": 304,
+      "targetE": 6,
+      "foundE": 6,
+      "O": 22,
+      "intersection": 1,
+      "low_deficit": 0,
+      "augmented_rank": 471,
+      "curve_dims": [
+        6
+      ],
+      "certified": true
+    },
+    {
+      "f3": 10,
+      "g2": 7,
+      "hessian_det": 7,
+      "rankA": 466,
+      "rankQ": 304,
+      "targetE": 6,
+      "foundE": 6,
+      "O": 22,
+      "intersection": 1,
+      "low_deficit": 0,
+      "augmented_rank": 471,
+      "curve_dims": [
+        6
+      ],
+      "certified": true
+    },
+    {
+      "f3": 10,
+      "g2": 12,
+      "hessian_det": 9,
+      "rankA": 466,
+      "rankQ": 304,
+      "targetE": 6,
+      "foundE": 6,
+      "O": 22,
+      "intersection": 1,
+      "low_deficit": 0,
+      "augmented_rank": 471,
+      "curve_dims": [
+        6
+      ],
+      "certified": true
+    },
+    {
+      "f3": 17,
+      "g2": 4,
+      "hessian_det": 11,
+      "rankA": 466,
+      "rankQ": 304,
+      "targetE": 6,
+      "foundE": 6,
+      "O": 22,
+      "intersection": 1,
+      "low_deficit": 0,
+      "augmented_rank": 471,
+      "curve_dims": [
+        6
+      ],
+      "certified": true
+    },
+    {
+      "f3": 17,
+      "g2": 18,
+      "hessian_det": 2,
+      "rankA": 466,
+      "rankQ": 304,
+      "targetE": 6,
+      "foundE": 6,
+      "O": 22,
+      "intersection": 1,
+      "low_deficit": 0,
+      "augmented_rank": 471,
+      "curve_dims": [
+        6
+      ],
+      "certified": true
+    },
+    {
+      "f3": 18,
+      "g2": 1,
+      "hessian_det": 18,
+      "rankA": 466,
+      "rankQ": 304,
+      "targetE": 6,
+      "foundE": 6,
+      "O": 22,
+      "intersection": 1,
+      "low_deficit": 0,
+      "augmented_rank": 471,
+      "curve_dims": [
+        6
+      ],
+      "certified": true
+    },
+    {
+      "f3": 18,
+      "g2": 16,
+      "hessian_det": 10,
+      "rankA": 466,
+      "rankQ": 304,
+      "targetE": 6,
+      "foundE": 6,
+      "O": 22,
+      "intersection": 1,
+      "low_deficit": 0,
+      "augmented_rank": 471,
+      "curve_dims": [
+        6
+      ],
+      "certified": true
     }
   ],
   "parameters": {

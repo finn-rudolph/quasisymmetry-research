@@ -1,6 +1,6 @@
 # X6: the saturated top-block image
 
-Status: Sections 1–3 are proved, using exact polynomial identities with every normalized direction-field 2-jet coefficient symbolic. The intersection with the lower obstruction image and weak G1 are still under investigation. No global rigidity theorem is claimed.
+Status: Sections 1–3 prove the saturated-image identities in all normalized direction-field 2-jet coefficients. Section 4 gives generic local regularity with exact rank certificates. Section 5 excludes unconditional degenerate-critical regularity. Section 6 gives an exact rational counterexample to universal critical transversality, even with a nondegenerate critical orbit and R1. Weak G1 remains open. No global rigidity theorem is claimed.
 
 ## 1. A small polynomial matrix equivalent to the top block
 
@@ -72,7 +72,7 @@ Define Ehat by the six free z^0 rows and the graph zeta=F_R rho+F_H eta, with al
 
 **Lemma X6.2.** Wherever (a,b)!=0, the same generic image extends as an analytic rank-16 bundle, including u=v=0 and including the accident locus.
 
-Proof. Rotate the transverse frame smoothly near the point so b=0 and a!=0. Form the polynomial four-row annihilator
+Proof. Keep both curvature components a,b. Form the polynomial four-row annihilator
 
     C=[-s2 F_R | -s2 F_H | s2 I_4].
 
@@ -83,7 +83,7 @@ Using row labels C0,...,C3, define
     D2=(v C0+u C1/3)/s2,
     D3=(-u C0+v C1/3)/s2.
 
-All entries simplify to polynomials, even at s2=0. Exact expansion gives D [R;H1;H2]=0. The determinant in columns (zeta_2,zeta_3,eta_0,eta_1) is a^2/4, identically. Consequently D has rank 4 everywhere a!=0, including u=v=0. Set Ehat to have free lower z^0 coefficients and (rho,eta,zeta) in ker D. Its rank is 6+(14-4)=16. It contains im T and agrees with the preceding Ehat on the dense overlap s2!=0, by dimension. `shear_saturation.py` proves all divisibilities, the annihilation identity and the displayed minor with all remaining coefficients symbolic. QED
+All entries simplify to polynomials, even at s2=0. Exact expansion gives D [R;H1;H2]=0. The determinants in columns (zeta_2,zeta_3,eta_0,eta_1) and (zeta_2,zeta_3,eta_1,eta_4) are respectively a^2/4 and b^2/4. Consequently D has rank 4 wherever (a,b)!=0, including u=v=0. Set Ehat to have free lower z^0 coefficients and (rho,eta,zeta) in ker D. Its rank is 6+(14-4)=16. It contains im T and agrees with the preceding Ehat on the dense overlap s2!=0, by dimension. `shear_saturation.py` proves all divisibilities, the annihilation identity and both minors with all 18 coefficients symbolic. QED
 
 **Corollary X6.3 (curve-independent containing space).** At any normalized real direction-field 2-jet where curvature and shear do not BOTH vanish, let Q be the unreduced top block, Q0 its value, and Ehat_Q the bundle obtained by undoing the analytic frozen row reductions above. Then every curve-limit image of the Schur complement is contained in the single space
 
@@ -130,7 +130,7 @@ The regular GS parameter strata used here are affine codimension two in the two 
 
 an invertible map. Here T!=0 is C!=0 and V!=0 is grad psi!=0. The coefficient rescalings used to pass from B to its direction are nonzero and do not change this assertion. Thus on these regular parameter charts each stratum is an irreducible rational graph. The complement of the certified regular open subset is a proper algebraic subset of that codimension-two stratum, hence has codimension at least three in the parameter chart.
 
-**Scope.** This proves generic local regularity on the two axisymmetric GS degeneracy strata, and explicitly strengthens the previous curve-wise numerical evidence. It does not show the exceptional subsets are empty, does not cover simultaneous curvature and shear zero, and is not a proof of weak G1. The all-direction-field neighborhood at a certified nondegenerate critical jet supplies B2'(b) near that jet, but not near every critical jet in the theorem's scope.
+**Scope.** This proves generic local regularity on the two axisymmetric GS degeneracy strata, and explicitly strengthens the previous curve-wise numerical evidence. Section 6 shows that the exceptional subset for this sufficient criterion is nonempty on the critical stratum. The argument does not cover simultaneous curvature and shear zero and is not a proof of weak G1. The all-direction-field neighborhood at a certified nondegenerate critical jet supplies B2'(b) near that jet, but not near every critical jet in the theorem's scope.
 
 ## 5. Why critical-point regularity cannot be unconditional
 
@@ -210,3 +210,34 @@ The symmetry orbit is the circle R=1,Z=0. This is a nondegenerate critical orbit
 This proves the proposition. QED
 
 The counterexample concerns a sufficient local-regularity criterion. P still holds AT this jet (R1), and no non-symmetric equilibrium near it has been constructed. Its local regularity, a possible refinement using a larger top block or higher prolongation, and B2'(b) there remain open. It is not a counterexample to Theorem B itself.
+
+## 7. Further exact samples, failed route, and the remaining gaps
+
+These are **CLAIMs from finite-field calculations**, not codimension proofs or real counterexamples unless already promoted by Section 6.
+
+- `deep_scan.py` scans all 361 pairs of second-order GS Cauchy data over F19 with fixed remaining parameters. Counts: 347 generic points, 12 accidents, one curvature-zero point, one shear-zero point, and NO deep event outside those strata. This supports weak G1 but does not bound the codimension of any component over Q or R. A finite set of samples cannot supply that conclusion.
+- `critical_scan.py` scans all 361 pairs (f3,g2) on a fixed curvature-zero GS stratum over F19. There are 343 transverse points, 17 points with intersection dimension 1 and nonzero transverse Hessian determinant, and one deeper critical point with intersection dimension 3 and degenerate Hessian. R1 holds at all sampled points. Section 6 gives the exact rational lift of one of the 17 nondegenerate exceptions.
+- `shear_scan.py` scans all 361 pairs (f3,g2) on a fixed shear-zero GS stratum over F19. There are 359 transverse points and two nontransverse points. At (9,18), Q has rank308, A8 rank470, E has dimension2 and is entirely contained in im O; the extra augmented vectors first appear at zeta-degree5. At (15,12), Q has rank307, A8 rank469 and the intersection is one-dimensional. R1 holds at both. The first exception persists with all fourth-and-higher Cauchy data zero and is reproduced by the independent normalized saturated-source calculation. No real/rational lift is asserted here.
+- A candidate explanation of the first shear exception was `directional derivative along B of the transverse shear vanishes`. `shear_derivative.py` solves that condition exactly, giving f3=-70931/8436480 and g2=-1479901/2812160 for the selected lower data. They reduce to (3,13) modulo19, which is transverse in the scan, not to (9,18). That proposed explanation is ruled out for this family.
+
+What remains open:
+
+1. Local regularity at the rational critical counterexample of Section 6. P holds at the point, but Lemma LR's proposed transversality hypothesis fails. A larger top block, a higher prolongation, or a different induction would be needed; the disproved universal hypothesis cannot simply be assumed.
+2. A universal statement or a precise exceptional-locus description for shear-zero transversality, and the simultaneous curvature/shear-zero locus. The image-extension part itself is settled off the simultaneous locus.
+3. Weak G1: codimension at least two of the deep rank-drop events in Sym away from curvature, shear and accident degeneracies. The small top-block normal form excludes only the high-degree beginnings already covered by M11; it does not control the degree<=3 vectors and their higher-jet dependence. No valid symbolic codimension argument was found here.
+
+## 8. Reproduction
+
+Run from the repository root, always through the helper. All scripts and outputs stay in swarm/X6; imported older code is read-only.
+
+    swarm/sw run X6 swarm/X6/reduced_top.py 6
+    SW_TIMEOUT=900 swarm/sw run X6 swarm/X6/graph_top.py aligned
+    swarm/sw run X6 swarm/X6/saturate_top.py
+    swarm/sw run X6 swarm/X6/shear_saturation.py
+    swarm/sw run X6 swarm/X6/critical_rank.py
+    swarm/sw run X6 swarm/X6/shear_rank.py
+    SW_TIMEOUT=900 swarm/sw run X6 swarm/X6/rational_pencil.py
+    swarm/sw run X6 swarm/X6/rational_counter_mod.py
+    M8_PRIME=33554393 P1_PRIME=33554393 swarm/sw run X6 swarm/X6/rational_counter_mod.py
+
+The first two commands regenerate the cached symbolic matrices; all caches are also committed. The rational pencil certificate takes about 10 seconds on this machine. The independent aligned symbolic inverse takes roughly 2 minutes. Redirect long-run output to a file in swarm/X6/runs as in the saved runs. The generic-stratum certificates are `certify_limits.py` (or `check_fast_limits.py`), with MODE=crit or sigma and seeds21/22 or23/24; both M8_PRIME and P1_PRIME must select the same prime. `runs/cert_*`, `runs/check_reduced_*`, `runs/rational_*`, and the three scan logs contain the completed outputs.

@@ -1,0 +1,2 @@
+PASS full rational GS counterexample, prime 67108859 f4 residue 15968258 {'rankA': 466, 'rankQ': 304, 'targetE': 6, 'foundE': 6, 'O': 22, 'intersection': 1, 'low_deficit': 0, 'augmented_rank': 471, 'curve_dims': [6], 'certified': True, 'low_projection': [3, 6, 6, 6, 6, 7]}
+nonzero real-Hessian determinant reduces to 45620144

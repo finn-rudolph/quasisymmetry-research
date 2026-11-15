@@ -1,0 +1,3 @@
+shear derivative zero data [{f3: -70931/8436480, g2: -1479901/2812160}]
+f3 mod19 3
+g2 mod19 13

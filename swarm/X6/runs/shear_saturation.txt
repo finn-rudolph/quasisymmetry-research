@@ -1,11 +1,12 @@
-PASS polynomial four-row annihilator, all background coefficients, curvature aligned
+PASS polynomial four-row annihilator, all background coefficients, arbitrary curvature components
 H/Z blocks of last two rows:
-2 [a, 0, a/6, 0, 0, q + r, p/3 - t/3, 0, 0]
-3 [0, a/4, 0, a/4, 0, -p + t, q/3 + r/3, 0, 0]
+2 [a, -b/4, a/6, -b/4, 0, q + r, p/3 - t/3, 0, 0]
+3 [0, a/4, -b/6, a/4, -b, -p + t, q/3 + r/3, 0, 0]
 sigma=0 H/Z blocks:
 0 [0, 0, 0, 0, 0, 3, 0, 1, 0]
 1 [0, 0, 0, 0, 0, 0, 1/3, 0, 1]
-2 [a, 0, a/6, 0, 0, 0, 0, 0, 0]
-3 [0, a/4, 0, a/4, 0, 0, 0, 0, 0]
+2 [a, -b/4, a/6, -b/4, 0, 0, 0, 0, 0]
+3 [0, a/4, -b/6, a/4, -b, 0, 0, 0, 0]
 rank-four minor a**2/4
-PASS rank 4 for all real a!=0, including sigma=0 and mu=0
+second rank-four minor b**2/4
+PASS rank 4 for all real (a,b)!=0, including sigma=0 and mu=0

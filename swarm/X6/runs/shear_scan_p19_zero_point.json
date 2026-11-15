@@ -1,0 +1,69 @@
+{
+  "prime": 19,
+  "counts": {
+    "regular": 0,
+    "nontransverse": 1,
+    "deep": 0,
+    "uncertified": 0
+  },
+  "hessian_zeros": 0,
+  "bad": [
+    {
+      "f3": 9,
+      "g2": 18,
+      "hessian_det": 4,
+      "rankA": 470,
+      "rankQ": 308,
+      "targetE": 2,
+      "foundE": 2,
+      "O": 22,
+      "intersection": 2,
+      "low_deficit": 0,
+      "augmented_rank": 470,
+      "curve_dims": [
+        2
+      ],
+      "certified": true,
+      "low_projection": [
+        3,
+        6,
+        6,
+        6,
+        6,
+        8
+      ]
+    }
+  ],
+  "parameters": {
+    "fc": [
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "gc": [
+      1,
+      7,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "pc": [
+      1,
+      1,
+      0
+    ],
+    "qc": [
+      1,
+      2,
+      0
+    ]
+  }
+}
