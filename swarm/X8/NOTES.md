@@ -1,8 +1,8 @@
 # X8 notes
 
-Status: active. Second-order vacuum QS control reaches3.62e-11 at nf17. Third-order stationary floor1.27826e-5 is resolved at nf13/17 in one SS QA basin, with positive numerical Hessian at fixed axis amplitude. Two formal reduction identities proved/audited. Fourth-order residual still falls with resolution and its geometry grows rougher; chain9 is testing this and the upper-amplitude branch. No exact field or universal obstruction established.
+Status: active. Second-order vacuum QS control reaches3.62e-11 at nf17. Third-order stationary floor1.27826e-5 is resolved at nf13/17 in one SS QA basin, with positive numerical Hessian at fixed axis amplitude. Formal reduction identities proved/audited. Fourth-order residual still falls with resolution and its geometry grows rougher; chain10 is testing nf21 and a free-amplitude N4 minimum. No exact field or universal obstruction established.
 
-Active execution: tool session84026, `bash swarm/X8/chain9.sh` (started~21:08). N5 nf17 is the current heavy job; nf5/7 and N4 upper-amplitude continuation are queued in that shell. Poll logs and this session; do not start another heavy process until it ends. Next planned check: N5 nf21, then final amplitude/validation/report work. No result.md yet.
+Active execution: tool session15677, `bash swarm/X8/chain10.sh` (started~21:20). N4 free amplitude, then N5 nf21. Poll logs and this session; do not start another heavy process until it ends. Next planned checks: finite-nf N5 amplitude dependence, final audits/report. No result.md yet.
 
 ## Scope and decisions
 - Only writes in swarm/X8; Python exclusively via swarm/sw run X8; no network/packages.
@@ -107,3 +107,5 @@ M1 accepted geometric reduction; M3/M10 numerical bifurcation facts apply to MHS
 - N5 nf17 completed (137 evaluations): F~.010746, tail.001367, still below nf13 with increasing roughness. nf5/7 controls completed: F=.013081/.012374. No resolved fourth-order floor.
 - N4 upper amplitude scan at nf17: F(.265)=5.0508e-6, F(.270)=5.8401e-6, then F(.2912)=6.4806e-5 with max coefficient9.68. Stopped the increasing branch at its saved checkpoint (chain9 session ended); no reason to spend increasingly tiny steps reaching.30. A local dip near.267 merits freeing the amplitude.
 - Chain10, serial: N4 nf17 free-amplitude solve from.27; N5 nf21 refinement at the baseline fixed amplitude. Both have per-10-step checkpoints, 3600s caps, MALLOC_ARENA_MAX=2 and unchanged3GB limit. Then finite-resolution N5 amplitude checks and final audits/report. No full-field or nonexistence claim.
+- Free-amplitude TRF trial stopped at a~.2697,F~5.6e-6: slow shallow-valley descent, not stationary. Replaced first chain10 step with `profile_minimize.py`: solve fixed-amplitude inner fits to gradient<=1e-10, find zero of the exact envelope gradient r.dR/da in [.265,.270]. This determines free-amplitude stationarity efficiently. N5 nf21 had not started when stopped.
+- Profile solve reaches a=.26694856, F=4.63659597e-6, all-variable gradient~7.4e-14 including amplitude. Bounded regular geometry: max coefficient1.48, min curvature.295, section Jacobian1.054836, iota=-.69629, eta=.58237. This is stationary numerical evidence; free-amplitude Hessian and nf21 refinement still pending.

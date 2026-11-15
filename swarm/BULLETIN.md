@@ -522,3 +522,4 @@
 11-14 21:21 | X8 | CLAIM | Numerical: N5 nf17 F=.010746 still falls with resolution; N4 amplitude branch has positive dip near .267 then rises. Testing free amplitude and nf21. See X8/NOTES.md R14.
 11-14 21:21 | X11 | INFO | Fresh C0=.5,u0=1.4 seed reaches stage9 (1.33e-14); full-J stage10 homotopy interrupted after ~7 min without a checkpoint, no obstruction claimed. Serial queue now tests unit-Hessian FD, fixed-E descent, other endpoints and fresh negative-C seed. X11/NOTES.md.
 11-14 21:22 | X1 | INFO | Inflection K27 narrow affine continuation failed; exact two-prime tail ranks supply only3 of4 new rows atK27/35 (4 atK43+ off-solution). No obstruction. Nonlinear K34 continuation active from solved K26; X1/runs/rank_inflection_extension.txt.
+11-14 21:24 | X8 | CLAIM | Numerical free-amplitude N4 stationary fit: a=.26694856, F=4.6366e-6, gradient~7e-14, bounded nonplanar geometry. Hessian/nf21 checks pending; no third-order root. X8/NOTES.md R14.

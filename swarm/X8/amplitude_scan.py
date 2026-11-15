@@ -15,6 +15,7 @@ ap.add_argument('prefix')
 ap.add_argument('targets',help='comma-separated amplitudes, traversed in order')
 ap.add_argument('--step',type=float,default=.005)
 ap.add_argument('--max-nfev',type=int,default=100)
+ap.add_argument('--gradient-limit',type=float,default=1e-10)
 args=ap.parse_args()
 raw=pickle.load(open(args.input,'rb'))
 a=raw['meta']['args']
@@ -49,7 +50,7 @@ for target in map(float,args.targets.split(',')):
                           method='trf',x_scale='jac',ftol=1e-14,xtol=1e-14,gtol=1e-14,
                           max_nfev=args.max_nfev)
         change=float(np.linalg.norm(sol.x-z))
-        if sol.optimality>1e-10 or change>3.:
+        if sol.optimality>args.gradient_limit or change>3.:
             step*=.5
             print('RETRY',json.dumps(dict(amp=nxt,F=float(np.linalg.norm(sol.fun)),
                   gradient=sol.optimality,change=change,next_step=step)),flush=True)
@@ -61,6 +62,7 @@ for target in map(float,args.targets.split(',')):
         q['x'][0]=q['x'][0].at[0,1,0].set(amp)
         meta=dict(args=dict(N=a['N'],nf=a['nf'],nfp=a['nfp'],terminal=True,amp=amp),
                   nfev=sol.nfev,status=sol.status,optimality=sol.optimality,
+                  accepted_gradient_limit=args.gradient_limit,
                   elapsed=time.monotonic()-t0,change=change,**metrics(pr,q))
         save(args.prefix+'_last.pkl',q,meta)
         print('CHECKPOINT',json.dumps(meta),flush=True)

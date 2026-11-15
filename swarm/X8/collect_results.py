@@ -18,6 +18,8 @@ if os.path.exists('swarm/X8/runs/term_N4_a014.pkl'):
     selected.append(('amplitude','swarm/X8/runs/term_N4_a014.pkl'))
 if os.path.exists('swarm/X8/runs/term_N4_a025_nf17.pkl'):
     selected.append(('amplitude','swarm/X8/runs/term_N4_a025_nf17.pkl'))
+for fn in sorted(glob.glob('swarm/X8/runs/term_N4_profile_nf*.pkl')):
+    selected.append(('free-amplitude',fn))
 rows=[]
 for series,fn in selected:
     m=pickle.load(open(fn,'rb'))['meta']
@@ -46,13 +48,19 @@ if os.environ.get('X8_PLOT'):
                               label=f'QS order {order}'+(' (upper bounds)' if order==2 else ''))
     for order in (3,4):
         ds=[d for d in rows if d['series']=='amplitude' and d['order']==order]
-        ds += [d for d in rows if d['series']=='resolution' and d['order']==order and d['nf']==13]
+        base_nf=13 if order==3 else 9
+        ds += [d for d in rows if d['series']=='resolution' and d['order']==order and d['nf']==base_nf]
         unique={}
         for d in ds:
             key=round(d['amp'],7)
             if key not in unique or d['nf']>unique[key]['nf']:unique[key]=d
         ds=sorted(unique.values(),key=lambda d:d['amp'])
-        if ds:axes[1].semilogy([d['amp'] for d in ds],[d['F'] for d in ds],'o-',color=colors[order],label=f'QS order {order}, nf=13–17')
+        label=f'QS order {order}, nf='+('13–17' if order==3 else '9 (unresolved)')
+        if ds:axes[1].semilogy([d['amp'] for d in ds],[d['F'] for d in ds],'o-',color=colors[order],label=label)
+    ds=[d for d in rows if d['series']=='free-amplitude']
+    if ds:
+        best=max(ds,key=lambda d:d['nf'])
+        axes[1].semilogy([best['amp']],[best['F']],'*',ms=11,color=colors[3],label='free-amplitude local minimum')
     axes[0].set_xlabel('Fourier harmonics per function')
     axes[1].set_xlabel('Fixed radial axis coefficient')
     for ax in axes:
