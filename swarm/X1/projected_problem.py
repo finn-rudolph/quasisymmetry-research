@@ -1,5 +1,5 @@
 """Physical planar S5 problem for the separate variable-projection experiment."""
-import json
+import json,os
 from decimal import Decimal,getcontext
 import numpy as np
 from arb_tower import ArbTower
@@ -39,5 +39,10 @@ class ProjectedProblem:
         norms=[max(abs(v) for v in col) for col in (J*w[:,None]).T]
         return np.array([1/v if v>Decimal('1e-60') else Decimal(1) for v in norms],dtype=object)
     def projected_jacobian(self,x,r,J,w,scales,progress=None):
+        if os.environ.get('X1_MIXED_OPERATOR','0')=='1':
+            from projected_mixed_fast import fast_projected_jacobian
+            return fast_projected_jacobian(x,J,r,self.idx,w,scales,self.affine_positions,
+                lambda y:self.evaluate(y)[1],self.digits,self.tw.sl['g4'].start,
+                list(self.tw.labels),progress)
         return full_projected_jacobian(x,J,r,self.idx,w,scales,self.affine_positions,
             lambda y:self.evaluate(y)[1],self.digits,progress)

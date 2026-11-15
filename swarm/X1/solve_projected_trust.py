@@ -3,15 +3,18 @@ import sys,os,time,json
 from decimal import Decimal
 import numpy as np
 from projected_problem import ProjectedProblem
-from projected_jacobian import minimum_norm_step
+from projected_jacobian import minimum_norm_step,projected_matrix
 from projected_trust import trust_step
 
 source=sys.argv[1];steps=int(sys.argv[2]) if len(sys.argv)>2 else 8
 digits=int(os.environ.get('X1_PROJECTED_DIGITS','140'));p=ProjectedProblem(source,digits)
 x=p.x.copy();start=time.monotonic();guard=Decimal(os.environ.get('X1_PROJECTED_GUARD','.05'))
 target=Decimal(os.environ.get('X1_PROJECTED_TARGET','1e-20'))
-radius=Decimal(os.environ.get('X1_PROJECTED_RADIUS','.1'));max_radius=Decimal(2)
-out=f'swarm/X1/runs/projected_N5_K{p.K}_trust.json'
+source_data=json.load(open(source))
+radius=Decimal(os.environ.get('X1_PROJECTED_RADIUS',source_data.get('radius','.1')));max_radius=Decimal(2)
+out=os.environ.get('X1_TRUST_OUTPUT',f'swarm/X1/runs/projected_N5_K{p.K}_trust.json')
+assert out.startswith('swarm/X1/runs/') and out!=source
+model=os.environ.get('X1_PROJECTED_MODEL','full');assert model in ('full','gradient')
 weight_source=os.environ.get('X1_WEIGHT_SOURCE',source)
 anchor=json.load(open(weight_source));assert anchor['N']==5 and anchor['K']==p.K
 anchor_x=np.array([Decimal(v) for v in anchor['xf']],dtype=object)
@@ -21,7 +24,8 @@ def squared(v):return sum(a*a for a in v)
 def save(status,r):
     with open(out,'w') as f:json.dump(dict(N=5,K=p.K,planar=True,infl=False,digits=digits,
         status=status,source=source,weight_source=weight_source,weights=[str(v) for v in w],
-        radius=str(radius),rawmax=str(max(abs(v) for v in r)),xf=[str(v) for v in x],
+        radius=str(radius),model=model,mixed_operator=os.environ.get('X1_MIXED_OPERATOR','0')=='1',
+        rawmax=str(max(abs(v) for v in r)),xf=[str(v) for v in x],
         seconds=time.monotonic()-start),f,indent=2)
 def stopped():
     path=os.environ.get('X1_STOP_FILE','');return bool(path and os.path.exists(path))
@@ -42,7 +46,12 @@ for it in range(steps+1):
             r=checked;save('near_root_needs_refinement',r);print('TRUST PHYSICAL NEAR ROOT',out,flush=True);break
     if it==steps:save('iteration_limit',r);break
     scales=p.scales(J,w)
-    try:B,lp,info=p.projected_jacobian(x,r,J,w,scales,progress)
+    try:
+        if model=='full':B,lp,info=p.projected_jacobian(x,r,J,w,scales,progress)
+        else:
+            yp=p.affine_positions;nlow=len(p.idx)-len(yp)
+            mixed=np.full((len(yp),nlow),Decimal(0),dtype=object)
+            B,lp,info=projected_matrix(J*w[:,None]*scales[None,:],wr,yp,mixed,digits)
     except StopRequested:save('stopped_at_checkpoint',r);break
     unbounded,rank=minimum_norm_step(B,wr,digits);accepted=False
     for attempt in range(16):
@@ -61,4 +70,4 @@ for it in range(steps+1):
             break
         radius/=4
     if not accepted:save('no_accepted_trust_step',r);break
-print('TRUST DONE',out,'elapsed',round(time.monotonic()-start,2),flush=True)
+print('TRUST DONE',out,'model',model,'elapsed',round(time.monotonic()-start,2),flush=True)

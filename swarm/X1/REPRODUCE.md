@@ -80,3 +80,25 @@ Higher-degree S5 search outcomes are tracked in
 `NOTES.md`; only a status of converged plus the independent Decimal check
 counts as a numerical zero. Iteration limits, no-descent exits and failed
 interval enclosures are not nonexistence evidence.
+
+## Projected S5 search checks
+
+The residual-dependent derivative formula is derived in
+`separable_search.md`; its actual tower directional test is recorded in
+`runs/check_projected_tower.json`. The constrained linear model is proved
+in `projected_trust.md` and tested by `check_projected_trust.py`. The same
+file proves that dropping the normal derivative term preserves the exact
+objective gradient after affine refitting. A nonzero-residual algebra
+test is `runs/check_projected_gradient_identity.txt`.
+
+`solve_projected_trust.py` accepts `X1_PROJECTED_MODEL=full` (default) or
+`gradient`. Both recompute the actual affine fit at every trial and use
+the ratio of actual to predicted reduction. `X1_WEIGHT_SOURCE` fixes a
+shared anchor for comparisons; restarting without it changes the weights.
+`X1_TRUST_OUTPUT` selects a distinct checkpoint path, and an inherited
+checkpoint radius is used unless `X1_PROJECTED_RADIUS` is supplied.
+`near_root_needs_refinement` is not a certified zero.
+
+The optional mixed-operator acceleration has its proof in
+`mixed_operator.md`; its modular and actual tower tests must pass before
+setting `X1_MIXED_OPERATOR=1`. This flag affects only the `full` model.

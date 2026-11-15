@@ -1,0 +1,1 @@
+PROJECTED FORMULA PASS {'centered_difference_error': '5.4114846474240000000000000000000000000000000000000000000E-79', 'gradient_identity_error': '0E-140', 'orthogonal_cross_error': '0E-150', 'normal_residual': '0', 'affine_columns': 1}

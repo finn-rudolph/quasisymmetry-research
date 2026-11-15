@@ -153,8 +153,14 @@ with objective3.60e-105 but physical residual2.68913e8. Its auxiliary
 targets scale the computed seed residual, so tau<1 points are not physical
 zeros. The original and resumed drivers have ended cleanly. A separate
 full projected-Jacobian validation passed three actual tower directions
-below4e-62; a bounded physical search with that derivative is now running.
-Its outcome is pending. See [homotopy_search.md](homotopy_search.md),
+below4e-62. Eight physical Newton corrections reduced weighted merit only
+from3.34e-4 to3.05e-4 and increased the raw residual to1.30e9; an independent
+general check confirms that failure. A proper trust-region least-squares
+search from this point, with identical row weights, is now making much
+better progress (weighted1.56e-6 after four corrections), but has not
+reached a zero. Its outcome remains pending. See
+[projected_trust.md](projected_trust.md),
+[homotopy_search.md](homotopy_search.md),
 [the refined point](runs/homotopy_N5_K16_s200.json), and
 [the preserved segment summary](runs/homotopy_K16_segment3_summary.json).
 

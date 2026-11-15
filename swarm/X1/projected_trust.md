@@ -41,3 +41,28 @@ can enlarge it after a successful boundary step. Every trial refits all
 affine variables and enforces the stated nonzero-unit guards. A near-root
 exit still requires independent high-precision refinement. A failed or
 slow run gives no universal obstruction or certified positive floor.
+
+## A cheaper gradient-exact model (optional search variant)
+
+Assume fixed positive row weights and coordinate scales, full column rank
+of the affine block, and exact unconstrained affine least-squares refitting.
+At such a point write the weighted projected residual as r,
+Y for the scaled affine block, Z=(Y^T Y)^-1 Y^T, P=I-YZ, and L for the
+scaled lower-data Jacobian before refitting. The full projected derivative
+is B=P L+C with C=-Z^T (DY)^T r. Since Y^T r=0 and C has columns in the
+range of Y, C^T r=0 and (P L)^T C=0. Consequently
+
+    B^T r = (P L)^T r,
+    B^T B = (P L)^T(P L) + C^T C.
+
+Thus the cheaper model r+P L z has exactly the correct objective gradient
+at a fully refitted point, though it omits a positive semidefinite part of
+the Gauss-Newton matrix. It is not the full residual derivative away from
+a zero. At a zero C vanishes. A trust ball and actual residual reduction
+tests still govern every trial; no convergence or existence conclusion
+follows merely from this gradient identity. This variant needs only the
+ordinary Jacobian, with no affine-shift Jacobian evaluations.
+
+`X1_PROJECTED_MODEL=gradient` enables it only in the separate trust solver.
+The default `full` retains the complete derivative. Checkpoints record the
+choice, and a candidate must pass the same independent zero checks.

@@ -1,7 +1,7 @@
 """Nonzero-residual derivative regression for the projected Jacobian formula."""
 from decimal import Decimal,getcontext
 import numpy as np
-from projected_jacobian import full_projected_jacobian,minimum_norm_step
+from projected_jacobian import full_projected_jacobian,minimum_norm_step,projected_matrix
 
 getcontext().prec=150;D=Decimal
 x=np.array([D('.3'),D('-.4'),D(0)],dtype=object)
@@ -25,4 +25,9 @@ assert worst<D('1e-75'),worst
 assert max(abs(v) for v in r)>1, 'must test away from a zero'
 z,rank=minimum_norm_step(B,r,130);normal=B.T@(B@z+r)
 assert rank==2 and max(abs(v) for v in normal)<D('1e-120')
-print('PROJECTED FORMULA PASS',dict(centered_difference_error=str(worst),**info))
+simple,_,_=projected_matrix(J*scales[None,:],r,[2],np.full((1,2),D(0),dtype=object),130)
+C=B-simple;gradient=max(abs(v) for v in C.T@r)
+cross=max(abs(v) for v in (simple.T@C).ravel())
+assert gradient<D('1e-125') and cross<D('1e-125')
+print('PROJECTED FORMULA PASS',dict(centered_difference_error=str(worst),
+    gradient_identity_error=str(gradient),orthogonal_cross_error=str(cross),**info))
