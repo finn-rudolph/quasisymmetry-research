@@ -9,12 +9,15 @@ import numpy as np
 selected=[]
 for N in (3,4,5):
     for nf in (5,7,9,13,17):
+        if N==3 and nf<9:continue
         fn=f'swarm/X8/runs/term_lit_N{N}_nf{nf}.pkl'
         if os.path.exists(fn):selected.append(('resolution',fn))
 for fn in sorted(glob.glob('swarm/X8/runs/scan[45]_*_a*.pkl')):
     selected.append(('amplitude',fn))
 if os.path.exists('swarm/X8/runs/term_N4_a014.pkl'):
     selected.append(('amplitude','swarm/X8/runs/term_N4_a014.pkl'))
+if os.path.exists('swarm/X8/runs/term_N4_a025_nf17.pkl'):
+    selected.append(('amplitude','swarm/X8/runs/term_N4_a025_nf17.pkl'))
 rows=[]
 for series,fn in selected:
     m=pickle.load(open(fn,'rb'))['meta']
@@ -44,8 +47,12 @@ if os.environ.get('X8_PLOT'):
     for order in (3,4):
         ds=[d for d in rows if d['series']=='amplitude' and d['order']==order]
         ds += [d for d in rows if d['series']=='resolution' and d['order']==order and d['nf']==13]
-        ds=sorted(ds,key=lambda d:d['amp'])
-        if ds:axes[1].semilogy([d['amp'] for d in ds],[d['F'] for d in ds],'o-',color=colors[order],label=f'QS order {order}, nf=13')
+        unique={}
+        for d in ds:
+            key=round(d['amp'],7)
+            if key not in unique or d['nf']>unique[key]['nf']:unique[key]=d
+        ds=sorted(unique.values(),key=lambda d:d['amp'])
+        if ds:axes[1].semilogy([d['amp'] for d in ds],[d['F'] for d in ds],'o-',color=colors[order],label=f'QS order {order}, nf=13–17')
     axes[0].set_xlabel('Fourier harmonics per function')
     axes[1].set_xlabel('Fixed radial axis coefficient')
     for ax in axes:
