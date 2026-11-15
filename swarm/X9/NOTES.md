@@ -1,6 +1,6 @@
 # X9 writing lane — memory
 
-Status: active, 14 November 2026. Protocol, search instructions, and mission read in order. No previous X9 work. Write only in `swarm/X9/`; no mathematical computations or new research. All git/bulletin operations through `swarm/sw`; no network or package installation.
+Status: first complete draft written, 14 November 2026; compilation and item audit next. Protocol, search instructions, and mission read in order. No previous X9 work. Write only in `swarm/X9/`; no mathematical computations or new research. All git/bulletin operations through `swarm/sw`; no network or package installation.
 
 ## Scope and decisions
 
@@ -17,10 +17,10 @@ Status: active, 14 November 2026. Protocol, search instructions, and mission rea
 - Read report preamble, round-2 structure, current open items and relevant earlier statements. No external TeX inputs or bibliography found. `latexmk` and `pdflatex` are installed.
 - Read M14's Lemma F and X2's theorem for exact hypotheses; located remaining proof files for targeted reading.
 - Searched repository and ancestor instruction files; no applicable AGENTS.md found.
+- Wrote `round3_section.tex` (229 lines) with all six requested subsections, all ended lanes, and X1/X7/X8 TODOs. Wrote `corrections.md` with report quotations, line numbers, replacements, and separately identified corrections that existed only in referee/lane/bulletin notes.
+- Read precise statements in M1, M12, M14, M16, M8, M11, X2, X4 and X6. Later sources win over superseded notes; no unrefereed updates from running lanes were added.
 
 ## Next round
 
-1. Read precise statements for M1, M6/M11/X6, M8, M16, X3, X4.
-2. Write the section and corrections; sync immediately after the draft is reviewable.
-3. Build a local copy in `swarm/X9/build/`, compile, and audit each item against the referee. Only TeX and `.gitignore` in build may be committed; generated files remain ignored.
-4. Write result and final sync. No computation is running.
+1. Build a local copy in `swarm/X9/build/`, compile, and audit each item against the referee. All build products will be ignored; retain a reproducible copy/build helper and text validation summary.
+2. Fix any wording or LaTeX defects, write result and final sync. No computation is running.
