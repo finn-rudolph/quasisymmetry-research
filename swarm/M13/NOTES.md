@@ -1,22 +1,24 @@
 # M13 notes (QA / QH Boozer-breaking floor against the radius rho_max; continues M5)
 
-Status 11-14 19:00: main QA result in SUMMARY/result.md. W0375 running (chain6.sh), its NSTEP-1024 validation running; QH warm starts queued.
+Status 11-14 20:00: QA done (result.md; W0375 stalled and validated). QH warm start rho_max .125 (QW125) running, then .0625 (chain6.sh).
 
-## SUMMARY (read first; numerical, float64, CLAIM level; details in result.md)
+## SUMMARY (read first; numerical, float64, CLAIM level; details and table in result.md)
 1. QA floor vs rho_max (warm-start continuation from M5's B2, K 200, 6 axis-relative lines, each run to a stall):
-   F(.3) 2.47e-7, F(.15) 1.854e-8, F(.075) 1.262e-9, F(.0375) <= 1.20e-10 (running at 19:00). All optima
-   validated on independent axis-relative lines (spec3.py; rms per line inside <= 1.3e-7 / 1.0e-8 / 9e-10).
-2. The optima are RESCALED COPIES: at matched x = rho/rho_max every poloidal harmonic m >= 1 scales as
-   rho_max^(3.8..4.1) (m = 3 included; B2->W15b and W15b->W075, inside and outside the optimised region;
-   mscale.py). Stall profiles have the same shape at every rho_max. Edge content always (4,4),(4,2).
-   => a FOURTH-order near-axis obstruction (third order is met; a rho^3 term is <= ~0.2 of rho^4 at .075),
-   as P2/M3/M10 found from the near-axis side. Not a representation floor (K 400: -4% at .3, -11% at .075).
-3. m = 0 scales lower (3.1-4.0) because each optimiser cancels its own RK4 error, an order-0 (on-axis) bias
-   ~4e-10 at NSTEP 256 (measured), with true m = 0 content: validate at 2x NSTEP, compare m >= 1.
-4. One basin: a clean start at rho_max .15 from the precise-QA field (C15) is still descending after 80 its
-   (2.9e-7, 0.35% field change): basin independence not shown.
-5. QH: M5's H1 (rho <= .5) validated on 7 independent lines (rms <= 2.1e-5, start 2-4e-4), far from a floor
-   (near-axis residual still m = 0/1). QH radius test (warm, rho_max .125, .0625) queued in chain6.sh.
+   F(.3) 2.47e-7, F(.15) 1.854e-8, F(.075) 1.262e-9, F(.0375) 1.054e-10 (total over 6 lines). Every optimum
+   validated on 7-18 independent axis-relative lines at 2x the optimisation NSTEP (spec3.py).
+2. The optima are RESCALED COPIES (mscale.py, matched x = rho/rho_max): m = 0, 2, 4 scale as rho_max^(3.8..4.2)
+   over .3 -> .0375; m = 1 as rho_max^(3.8..4.1) for .15 -> .075 but exactly rho_max^(2.9..3.1) at every x for
+   .075 -> .0375. => near-axis (Garren-Boozer type) obstruction: FOURTH order (~3e-5 rho^4 per line, m = 0,2,4)
+   dominates for rho_max >= .05; a small THIRD-order m = 1 term (~8e-7 rho^3) takes over below rho ~ .03.
+   Not a representation floor (K 400: -4% at .3, -11% at .075), not a fixed-level optimiser floor (F falls
+   2300x from .3 to .0375). The edge residual of every optimum is (4,4),(4,2).
+3. Measurement: each optimiser cancels its own RK4 error, an order-0 (on-axis) bias (~4e-10 in (0,1) at NSTEP 256,
+   measured): validate at >= 2x NSTEP; compare per m.
+4. One basin only: a clean start at rho_max .15 from the precise-QA field (C15) is still descending after 80 its
+   (2.9e-7, 0.35% field change), so basin independence is not shown.
+5. QH: M5's H1 (rho <= .5) validated on 7 independent lines (rms <= 2.1e-5 for rho <= .45; start 2-4e-4), far
+   from a floor. Warm start at rho_max .125 (QW125): 25x drop in one step (3.7-7.4e-6 -> 1.1-3.5e-7 per line),
+   then ~1%/step, not stalled (lin-floor ratio .26). QH radius scaling not established.
 
 ## Setup (copied from swarm/M5, read-only there)
 - `vac.py` (load() looks in swarm/M13, swarm/M5, swarm/L1; DESC data precise_QA/QH.npz read from swarm/L1),
@@ -149,6 +151,9 @@ content gives a much steeper law (p ~ 6-10 as seen outside), an optimiser/repres
   i.e. c3 ~ 7.8e-7 rho^3, against the fourth-order content (m0, m2, m4 ~5e-11 at .0375: c4 ~ 2.5e-5 rho^4,
   3-4e-5 from the totals). Crossover rho* = c3/c4 ~ .03: fourth order dominates the floor for rho_max >= .05,
   the third-order (Garren-Boozer) m=1 term below. Consistent with .15 -> .075 m1 exponents 3.8-4.1 (mixture).
+- QH QW125 (bz3_QH_W125.txt; warm from H1 end = QH_H1_end.npz, lines rho = .0208..125, K 200, NSTEP 192, 20
+  transits, nhel 1, MAXSTEP 3e-3): start per line 3.7-7.4e-6 -> it 0: 1.1-3.5e-7 (total 5.45e-7, |da| 8.8e-4)
+  -> it 1: 4.93e-7. QH near the axis was far from its floor in H1 (25x in one step).
 - chain6.sh: W0375 to stall (< 1% over 4 its) -> QH warm start from H1 at rho_max .125 (NSTEP 192) -> QH .0625.
 
 ## Plan
