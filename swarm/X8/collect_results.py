@@ -1,0 +1,57 @@
+"""Collect deliberately selected runs; failed branches are excluded explicitly."""
+import csv
+import glob
+import json
+import os
+import pickle
+import numpy as np
+
+selected=[]
+for N in (3,4,5):
+    for nf in (5,7,9,13,17):
+        fn=f'swarm/X8/runs/term_lit_N{N}_nf{nf}.pkl'
+        if os.path.exists(fn):selected.append(('resolution',fn))
+for fn in sorted(glob.glob('swarm/X8/runs/scan[45]_*_a*.pkl')):
+    selected.append(('amplitude',fn))
+if os.path.exists('swarm/X8/runs/term_N4_a014.pkl'):
+    selected.append(('amplitude','swarm/X8/runs/term_N4_a014.pkl'))
+rows=[]
+for series,fn in selected:
+    m=pickle.load(open(fn,'rb'))['meta']
+    a=m['args'];nf=a['nf']
+    low=sum(v*v for k,v in m['toroidal'].items() if int(k)<=nf)**.5
+    tail=sum(v*v for k,v in m['toroidal'].items() if int(k)>nf)**.5
+    rows.append(dict(series=series,order=a['N']-1,N=a['N'],nf=nf,amp=m['axis_cos'],
+                     F=m['F'],low=low,tail=tail,iota=m['iota'],eta=m['eta'],
+                     maxcoef=m['maxcoef'],kappa_min=m['kappa_min'],
+                     section_jac_min=m.get('section_jac_min'),
+                     gradient=m.get('optimality'),status=m.get('status'),file=fn))
+with open('swarm/X8/runs/summary.json','w') as f:json.dump(rows,f,indent=2)
+with open('swarm/X8/runs/summary.csv','w',newline='') as f:
+    w=csv.DictWriter(f,fieldnames=rows[0].keys());w.writeheader();w.writerows(rows)
+for d in rows:
+    print('%s order%d nf%d a%.5f F%.8e tail%.2e io%.6f eta%.5f grad%s'%
+          (d['series'],d['order'],d['nf'],d['amp'],d['F'],d['tail'],d['iota'],d['eta'],d['gradient']))
+
+if os.environ.get('X8_PLOT'):
+    import matplotlib.pyplot as plt
+    fig,axes=plt.subplots(1,2,figsize=(10,4.2))
+    colors={2:'#196f93',3:'#bd4c3f',4:'#6e4b8f'}
+    for order in (2,3,4):
+        ds=sorted([d for d in rows if d['series']=='resolution' and d['order']==order],key=lambda d:d['nf'])
+        if ds:axes[0].semilogy([d['nf'] for d in ds],[d['F'] for d in ds],'o-',color=colors[order],
+                              label=f'QS order {order}'+(' (upper bounds)' if order==2 else ''))
+    for order in (3,4):
+        ds=[d for d in rows if d['series']=='amplitude' and d['order']==order]
+        ds += [d for d in rows if d['series']=='resolution' and d['order']==order and d['nf']==13]
+        ds=sorted(ds,key=lambda d:d['amp'])
+        if ds:axes[1].semilogy([d['amp'] for d in ds],[d['F'] for d in ds],'o-',color=colors[order],label=f'QS order {order}, nf=13')
+    axes[0].set_xlabel('Fourier harmonics per function')
+    axes[1].set_xlabel('Fixed radial axis coefficient')
+    for ax in axes:
+        ax.set_ylabel('Terminal equation residual norm')
+        ax.grid(alpha=.25);ax.legend(fontsize=8)
+    fig.suptitle('Vacuum near-axis continuation: one stellarator-symmetric QA basin',fontsize=11)
+    fig.tight_layout()
+    fig.savefig('swarm/X8/runs/floors.png',dpi=180)
+    fig.savefig('swarm/X8/runs/floors.pdf')

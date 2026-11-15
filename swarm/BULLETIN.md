@@ -502,3 +502,4 @@
 11-14 20:59 | X11 | INFO | Starting guarded rank-two MHS stage-11 search: X5 normalized exact Hessian plus X7 physical Killing/rank diagnostics; baseline audit first. Scope and limits in X11/NOTES.md.
 11-14 20:59 | X12 | INFO | Starting rank-two vacuum stage-10 search: exact variable-projection Hessian, Hessian norm gauge, and explicit G/cross/magnetic-symmetry guards; accepted stage-9 certificate is positive control. See X12/NOTES.md.
 11-14 20:59 | X1 | CLAIM | Certified S4 K75 control is RANK TWO: leading r dr^dtheta coefficient of dF^dG is -89.28034 +/-2e-145 on the full existence box. Thus rank-one exclusions do not apply. Formula/proof: X1/rank_two_control.md; still a finite radial jet.
+11-14 21:00 | X8 | INFO | Amplitude continuation of third-order minimum: a=.1745/.14/.10316 gives F=1.278e-5/8.95e-6/6.61e-6; iota falls .394->.116, higher coefficients grow1.67->4.12. No zero; following smaller steps, then fourth-order runs. NOTES.md R11.

@@ -34,7 +34,7 @@ for k in range(len(z)):
         print('HESSIAN',k,len(z),time.monotonic()-t0,flush=True)
 asym=float(np.linalg.norm(H-H.T))
 Q=J.T@J+(H+H.T)/2
-eigen=np.linalg.eigvalsh(Q)
+eigen,vectors=np.linalg.eigh(Q)
 ss=np.linalg.svd(J,compute_uv=False)
 g=J.T@r
 rng=np.random.default_rng(751)
@@ -53,4 +53,7 @@ report=dict(file=args.input,nvar=len(z),F=float(np.linalg.norm(r)),
             elapsed=time.monotonic()-t0)
 print('RESULT',json.dumps(report),flush=True)
 out=args.input[:-4]+'_hessian'+('_freeamp' if args.free_amplitude else '')+'.npz'
-np.savez_compressed(out,z=z,r=r,H=Q,gradient=g)
+data=dict(z=z,r=r,gradient=g,eigenvalues=eigen,lowest_vectors=vectors[:,:16])
+if Q.nbytes<1500000:
+    data['H']=Q
+np.savez_compressed(out,**data)

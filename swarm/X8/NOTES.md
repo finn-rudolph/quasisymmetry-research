@@ -1,6 +1,6 @@
 # X8 notes
 
-Status: active. Second-order vacuum QS control at a nonplanar closed axis reaches terminal residual3.62e-11 at nf17 (numerical, finite order). Two formal reduction identities proved and audited. Chain4 is completing the top-order lift and testing third order at nf9. No exact field or resolved third/fourth-order obstruction established.
+Status: active. Second-order vacuum QS control reaches3.62e-11 at nf17. Third-order stationary floor1.27826e-5 is resolved at nf13/17 in one SS QA basin, with positive numerical Hessian at fixed axis amplitude. Two formal reduction identities proved/audited. Chain7 follows amplitude branches, then tests fourth order. No exact field or universal obstruction established.
 
 ## Scope and decisions
 - Only writes in swarm/X8; Python exclusively via swarm/sw run X8; no network/packages.
@@ -83,3 +83,9 @@ M1 accepted geometric reduction; M3/M10 numerical bifurcation facts apply to MHS
 - `audit_N4_nf13.txt`: N4 nf13,410 variables, gradient norm7.55e-14; AD objective Hessian minimum eigenvalue5.97e-8, maximum26896, no negative eigenvalues. Residual-Hessian symmetry error1.23e-18; directional finite differences agree1e-15..8e-14 absolute. Numerical evidence of a strict local minimum, not a rigorous interval proof. Saved Hessian archive excludes bulky J and is <2MB.
 - Next chain6: nf17 stationary-point resolution check; nf13 amplitude continuation .1745->.14->.10 and .1745->.21->.25 at fixed G0; then full-P4 affine lift and fourth-order terminal N5 nf9/nf13. Each run at most3600s, sequential; logs checkpoint every50 evaluations. Raw N5 floors include any lower-order residual.
 - Referee-facing count caveat: `function_count.md` is a nominal count, not a claim of independence at every vacuum solution. A balanced third-order exception would require an additional identity among the three C4 coefficients; none has been proved. The highest theta harmonic cancellation is exact and checked next.
+
+## R11: amplitude continuation needs small steps
+- N4 nf17 F agrees with nf13 (1.27826e-5), tail6.83e-11. At amplitude.14, nf13 stationary F=8.9494e-6, iota=-.26537, eta=.6933, zsin=.12522, maxcoef1.93.
+- Jump .14->.10 left the local basin: after250 evals F=1.35e-4, still falling, eta=.46. Stopped chain6 during that solve (remaining upper-amplitude/N5 commands had not run). This is an unfinished competing branch, not a floor.
+- Added `amplitude_scan.py`: reuse one compiled model, steps<=.005, halve failed steps, accept only stationary fits (gradient<=1e-10) with bounded step. Chain7 follows the known N4 branch down to.10 and up to.25, then lifts full P4 and runs terminal N5 nf9/13. All logs under runs, one heavy job; 3600s cap each.
+- Small-step N4 amplitude continuation currently reaches a=.10316 with F=6.61e-6, iota=-.11613, eta=.5572, maxcoef4.12. Lower amplitude reduces the floor but forces shorter steps and growing higher-order coefficients; no zero. Chain7 remains active, fourth-order runs queued behind it.
