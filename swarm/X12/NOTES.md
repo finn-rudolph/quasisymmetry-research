@@ -1,9 +1,9 @@
 # X12 memory
 
-Status: GN trial-model comparison hp_gn active (session47520); all prior runs ended.
-Best saved numerical stage10 weighted residual8.28589e-9, not zero.
-Exact symbol rank proved; interval local nonextension box radius1e-3 and raw
-residual>.33008 established. Full stage10 existence/minimum/boundary question
+Status: short guard-contact continuation hp_guard active (session79586); all prior runs ended.
+Best saved numerical stage10 weighted residual4.59332e-9, not zero.
+Exact symbol rank and explicit compatibility metric proved; interval local
+nonextension box radius1e-2 and raw residual>3.276 established. Full stage10 existence/minimum/boundary question
 remains open. Latest continuation notes are at the END of this file.
 
 Scope: vacuum C=u.B=1 witness jets, stage 10, rank-two invariant stratum. Only X12 files may be written; Python and git/bulletin through swarm/sw.
@@ -100,3 +100,5 @@ GN16 checkpoint progress: R5.14195e-9,E=.0492073,K3=.00252068,G=-.112828. The E 
 hp_gn completed20 trials (session47520 exit0): R4.59331852146e-9, rawmax3.06477e-8, constraints1.02e-75, G=-.115389,E=.0438542 (floor.0413242),K3=.00223843 (floor.000941469), max raw coefficient1.0. Exact Hessian indefinite, Newton step infinity.00592: not a minimum. Next: execute original-center direct row certificate; then a short12-step same-guard GN continuation to identify actual E-guard rejection using new trial logging, then validate final normalized stage9 point and its direct-row exclusion. All previous own runs stopped.
 
 NOTABLE VALIDATED RESULT: direct natural-row certificate passes radius1e-3 with raw residual lower endpoint4.218427 (stronger bound than old Neumann.33008). Exact cubic cancellation + centered Taylor variant PASSED radius1e-2 with raw residual lower endpoint3.276627, arbitrary186 new coefficients and all594 lower coefficients varying; radius2e-2 inconclusive. Selected monomial x*y^3*z^2, obstruction[-3536.142,-953.319], row norm<=290.946. Proof extension_certificate.md appended; files row_certificate.py, runs/row_certificate_centered.*. Added assertion of the original-center1e-2/>3.276 result and Taylor-bound logging (rerun later to archive those additions). All own runs now ended. Next: short same-guard GN continuation from hp_gn final to identify E guard, then validate_best + centered-row certificate near final point. Do not claim global nonexistence.
+
+Actual guard contact now observed in hp_guard: first accepted step R4.12651e-9,E=.0425580,K3=.00216805,G=-.116435. Next trial rejected ONLY for E: trial E=.0412989739 below unchanged .0413241755 floor (guard=-.0012193), G=-.118509 and K3=.00209742 still strict. This is positive-guard contact, not a proof of a limiting E->0 path or global case(c). New trial logging makes the cause explicit. Continue to end12-trial guard run; only session79586 active.

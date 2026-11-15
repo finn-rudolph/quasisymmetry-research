@@ -159,7 +159,7 @@ bounds, but rechecks the entire weighted norm in outward Arb arithmetic.
 Only a successful outward q_w<1 is evidence. The float spectral radius is
 merely a way to choose weights and is not used in any proof inequality.
 
-## Direct compatibility-row certificate (implementation pending validation)
+## Direct compatibility-row certificate
 
 After M18's identification of the explicit compatibility operator, there is
 also a simpler sufficient obstruction. This part does not need a symbol
