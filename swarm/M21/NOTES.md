@@ -67,6 +67,20 @@ closed form; the umbilic stratum.
   (G = 0, i.e. a H13 = 0), X7's magnetically symmetric germs (W = 0). The remaining pivot locus inside U is the umbilic
   one (codim 2): not explored by any search so far.
 
+- lemmaB_check.py (exact mod p, L = 6..10): im T_L is annihilated exactly by xi_z*(xi.u0, |xi|^2)_{m-1}; ranks 1,4,8,13,19.
+- e4_vb.py (float, clean gaps): the LINEAR problem V(B) at a fixed chi-jet (v to degree d, equations to degree d-1).
+  Projection of the solution space to the 1-jet of v: d = 4,5,6,7: 8 = 6 Killing + 2 (the base strain (s,t) is free),
+  and the 2- and 3-jets are determined by the 1-jet from d = 7 on; d = 8: 6 for a random harmonic chi (Killing only),
+  7 for X3's chi (Killing + the witness). So V(B)/Killing injects into the base strain (at most 2-dim), and for fixed chi
+  the hidden conditions are a linear map M_d(chi) on (s,t): generic chi has rank 2 at d = 8, a QS chi must have rank <= 1.
+  The condition "V(B) != Killing" alone is weak at this order (one determinant on the 80-dim space of harmonic 8-jets);
+  the bulk of E is u(chi) = 1, [u,B] = 0, not S_u B = 0.
+- X15 has exact non-symmetric stage-10 jets on U of "tail" type (symmetric 8-jet + level-9 junk + response,
+  S_u(0) = 0, X15/tail_example.md). So "Z_10 cap U inside Sym" is false as stated for jets; the meaningful question is
+  the stratum S_u(0) != 0 (equivalently: non-symmetric low jets).
+- iso_sym.py: symbolic-n computation of the second-generation images of the isotropic junk (J1 = stream w^n,
+  J4 = A-part w^n + correction); first version (sympy solve with all parameters symbolic) too slow; J1 rerun alone.
+
 ## Plan
 1. Isotropic junk (J1, J2, A-part) in closed form for all n (plane waves, sympy).
 2. What happens on the degeneracy hypersurface (third generation); exact reduced model of stage 10.

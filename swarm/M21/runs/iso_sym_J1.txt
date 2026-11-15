@@ -1,0 +1,3 @@
+level-3 free parameters: [q5, q7, q8, q9]
+J1 level-n ok: True
+J1 response found: True free params 5 time 1.6

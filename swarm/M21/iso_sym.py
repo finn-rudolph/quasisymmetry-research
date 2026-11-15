@@ -139,6 +139,8 @@ print('J1 image (z-dependent monomials w^i wb^j z^k -> coefficient):')
 for key in sorted(im1):
     print('  ', key, im1[key])
 sys.stdout.flush()
+if len(sys.argv) < 2 or sys.argv[1] != 'J4':
+    sys.exit(0)
 # J4: A-part f = w^n, u = (a z f_xx, a z f_xy, -a f_x) + stream correction psi = cpsi * wb * w^(n-1)
 Q = H11 - H22 + 2 * I * H12
 cpsi = -a * n * Q / (2 * (I * H13 - H23))
