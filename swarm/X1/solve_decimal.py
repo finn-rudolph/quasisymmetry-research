@@ -105,10 +105,15 @@ for it in range(steps+1):
     zz,linrank,pivcols=linear_solve(A,-b,return_pivots=True,threshold=threshold,diagnostics=diagnostic)
     print('PIVOT EXPONENTS',diagnostic['pivot_exponents'],flush=True)
     if os.environ.get('X1_LSQ','0')=='1' and linrank<len(b):
-        aq=mp.matrix([[str(row[j]) for j in pivcols] for row in A])
-        qq,_=mp.qr_solve(aq,mp.matrix([str(-v) for v in b]))
+        # mpmath's Householder implementation can fail on an exact zero
+        # diagonal despite independent columns. Arb verifies the Gram solve;
+        # the explicit pivot cutoff prevents squaring near-roundoff modes.
+        from flint import arb,arb_mat,ctx as actx
+        actx.dps=digits+30
+        aq=arb_mat([[arb(str(row[j])) for j in pivcols] for row in A])
+        at=aq.transpose();qq=(at*aq).solve(at*arb_mat([[arb(str(-v))] for v in b]))
         zz=np.full(len(sc),Decimal(0),dtype=object)
-        zz[pivcols]=[Decimal(str(v)) for v in qq]
+        zz[pivcols]=[Decimal(qq[i,0].mid().str(digits+5,radius=False,more=True)) for i in range(linrank)]
     dx=zz*sc
     bn=norm(b);linres=norm(A@zz+b)/bn if bn else Decimal(0)
     print('LINEAR rank',linrank,'rows',len(r),'relative residual',f'{linres:.5E}',flush=True)
