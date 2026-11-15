@@ -494,3 +494,25 @@ Generated endpoint_table.md; old interior paths are explicitly labeled.
 Prepared optional column equilibration (scaled_structure.py) for M10 and
 the objective high-fiber matrix, leaving residual row norms unchanged.
 Not used yet. Need compare values and finite-difference derivatives first.
+
+00:49 ET: Phi descent from D_new3 has5 accepted steps, .0178767 -> .0138544,
+E=.17024, G=.44115, K4=.0008184, es=.15370, stage10error5.48e-13.
+Fiber gap is again almost4 decades. Stop requested at safe checkpoint via
+phi_descent_D.stop; do not leave until session33314 ends. Then audit column
+equilibration on the SAME original D low jet as phi_D_check, including FD.
+This separates a linear-algebra artifact from a genuine geometric boundary.
+
+00:50 ET: unscaled Phi descent completed7 accepted steps, f=.0133438973,
+c7.40e-13,E=.170084,G=.440844,K4=.000819373,absoluteKmin=.153622,
+es=.154298,growth5.665/7.360,fibergap4.0635,relativegradient41.33.
+It ended by requested checkpoint stop, NOT a proved numerical impossibility.
+Hessian has robust negative directions; no stationary minimum. Active job
+is now phi_D_scaled_check (column scaling, original D low jet, FD, hard900s).
+
+00:55 ET: scaling check preserves Phi norm to3.1e-6 relative and extreme
+Hessian eigenvalues closely. M10 gap6.00->7.83 decades, but fiber gap
+5.63->5.49: scaling does not cure the latter. FD negative HVP errors improve
+from2.09%/8.34% to.545%/1.535% at h=.001/.00025. Check still finishing.
+Prepared --equilibrate for unit_chart.py too, with explicit metadata and
+unchanged objective/physical guards. Next finish bounded M2/C/x5 continuations
+using this supported scaling variant; old runs are interior, not boundaries.

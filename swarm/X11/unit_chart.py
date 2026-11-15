@@ -83,7 +83,10 @@ def unit_metrics(Bk,y,D):
              m10_relative=float(D['gaps']['m10'][2]),gap_fiber=float(D['gaps']['f'][1]),
              multiplier_fiber_residual=float(D['fiber_residual']),K4=float(m['physical'][4]['ratio']),
              K2=float(m['physical'][2]['ratio']),killing_singular_values=m['physical'][4]['sv'])
-    rec.update(low_metrics(S,y));return rec
+    rec.update(low_metrics(S,y))
+    rec['column_equilibration']='scaling' in D
+    if 'scaling' in D:rec['scaling']=D['scaling']
+    return rec
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('start');p.add_argument('tag')
@@ -100,6 +103,7 @@ def main():
     p.add_argument('--condition-min',type=float,default=1e-11)
     p.add_argument('--strain-min',type=float,default=.005)
     p.add_argument('--predict-correction',action='store_true')
+    p.add_argument('--equilibrate',action='store_true')
     p.add_argument('--tol',type=float,default=3e-12);p.add_argument('--accept-tol',type=float,default=1e-10)
     p.add_argument('--polish-strong',type=int,default=0)
     p.add_argument('--seconds',type=float,default=0)
@@ -129,6 +133,10 @@ def main():
     else:St=base
     Bk=Blocks(St);Bk.ranks=dict(lo=197+int(args.es_gauge)+int(args.E_face is not None),m10=572,f=233)
     Bk.base_dim=7 if args.E_face is not None else 8;EH=ExactHessian(Bk)
+    if args.equilibrate:
+        from scaled_structure import structure as eq_structure
+        search._eh_module.structure=eq_structure
+        print('COLUMN_EQUILIBRATION enabled; row norms and physical guards unchanged',flush=True)
     search.all_metrics=unit_metrics
     original_guards=search.guards
     def run_guards(rec):

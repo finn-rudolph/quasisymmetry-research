@@ -1,0 +1,1 @@
+COLUMN_EQUILIBRATION enabled; row norms and physical guards unchanged

@@ -122,3 +122,15 @@ the remaining terms have the same four inverse-length factors.
 cartesian_audit.py checks expected generic matrix/coupling ranks676/17 using
 gaps, column/row scaling, and direct full residual recomputation. These are
 numerical diagnostics, not a new existence or nonextension certificate.
+
+The optional `--equilibrate` flag changes the high-column coordinates used
+for structured inverses and the objective affine-fiber solve. It leaves the
+equation row norms and physical guards unchanged. Algebraic identities and
+the numerical controls are in phi_method.md. Rank-gap diagnostics from these
+runs are explicitly tagged as column-equilibrated and should not be compared
+to unscaled singular ratios as if they were geometric invariants.
+
+The search also tests M19's projector-free compatibility expression through
+phi_chart.py, using a rotationally invariant physical tensor norm. This is a
+distinct normalized objective; its trajectories are excluded from the main
+chart-residual plot. All such outputs carry objective_name in their JSON.
