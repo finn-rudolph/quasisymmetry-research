@@ -101,6 +101,13 @@ preempted, and msolve cannot checkpoint, so a preemption loses the run. Use it f
 model, with `--requeue` only if a restart from scratch is acceptable. GPU partitions are of no use: msolve and Singular
 are CPU-only.
 
+**Alternative inputs for the same question (M21, refereed).** `swarm/M21/core_export.md` describes exact
+stage-10 models over the SAME fixed second jet as X13 (`x13`), in msolve format mod 32003 (also 65521), with the
+rank-two guard W0 saturated: `swarm/M21/runs/core_x13_p32003_A63_sat.ms.xz` (63 variables, 75 equations, degree <= 4)
+and the M33 variant (33 variables, 45 equations, degree <= 7). More variables than X13's 17 but much lower degree; F4
+may behave very differently. If the X13 runs stall, run these (decompress to scratch; same msolve options); they must
+give the same answer as X13's models.
+
 **Phase 2, only if Phase 1 decides a model.** Rebuild the model at primes 32009 and 65521 (`python swarm/X13/model.py
 --stage 10 --prime 32009 --span --tag K1_full2_p32009`; check `model.py` and `localize_model.py` for the exact
 options X13 used, see `swarm/X13/NOTES.md` lines 100-160; these write into `swarm/X13/runs/` with your tag: copy the
