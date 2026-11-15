@@ -1000,3 +1000,25 @@ mixed 1195, + pure 1196, + curvature 1197.
 - X20's hyperboloidal axisymmetric pressure seed: still open (two extra low directions at stage 14, exact mod p only:
   CLAIM). Restricted exclusions (quadratic-surface backgrounds, high pressure coefficient): accepted as stated.
 - The lane caught and withdrew one of its own wrong drafts (a dropped z-derivative) before the final result.
+
+## X23 (Codex, gpt-6-astra ultra; classification of exceptional symmetric data), ended 15 Nov
+
+Rerun here (scratch copies): `multipole_certificate.py` (all eight multipole classes, rank 553 / nullity 41 at
+L = 9, primes 40009 and 40031, independent assembly agrees, U guards non-zero); `full_separable_gcd.py`: gcd of the
+two selected 553-minors mod 40009 is (d^2 + 1)^2 (factors (x + 13403)^2 (x + 26606)^2, i.e. x = +-i), degree preserved.
+
+- **Spatial propagation lemma (a regular rank certificate at one centre gives V(B) = Killing for the whole local
+  analytic or formal germ, via an analytic adjugate identity): ACCEPTED in outline.**
+- **Every separable axisymmetric vacuum profile chi = C phi + a(z^2 - R^2/2) + b z + d log R (aC != 0) is
+  non-exceptional on U: ACCEPTED** (gcd over Q = (d^2+1)^2, no real zeros; degree-preservation argument in outline).
+  Eight homogeneous multipole classes non-exceptional: ACCEPTED (ranks reproduced).
+- Finite differential-algebraic criterion (36-variable connection, closure by 30 rounds; exceptional iff all 30-minors
+  vanish identically) and the umbilic remark: accepted in outline.
+- **Pressure, separated meridional modes v = A(R) e_R + R eta e_phi + Z(z) e_z: the only non-Killing case on U is
+  X20's hyperboloidal family: ACCEPTED in outline.**
+- Open: non-separable axisymmetric profiles, general pressure data (no general pressure finite-type theorem), helical
+  and translation profiles.
+- Orchestrator's remark for the toroidal problem: axisymmetric VACUUM fields carry no nested flux tori (no current, so
+  the poloidal field cannot circulate on a closed poloidal curve), and the only Euclidean symmetry compatible with a
+  bounded solid torus is a rotation. So for compact tori the near-symmetry question that matters is axisymmetric
+  equilibria WITH pressure / current; the vacuum exceptions bear only on the local germ question.
