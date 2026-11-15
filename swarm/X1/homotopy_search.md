@@ -30,3 +30,18 @@ are still separate tasks.
 A stalled or terminated path would establish neither nonexistence nor a
 positive residual floor. A partial path with nonzero physical residual
 must be reported plainly as such.
+
+`X1_HOMOTOPY_RESUME` can name a completed summary. The original K15 source
+must still be supplied, so the base forcing is unchanged. The driver
+reconstructs its next step from all prior outcomes and allocates fresh
+attempt numbers. `X1_HOMOTOPY_ATTEMPTS` and `X1_HOMOTOPY_MIN_STEP` set the
+new run's limits. An artificial attempt or step limit is not a mathematical
+boundary; if the accepted path remains promising, continue it with a
+smaller permitted step. Resume only after the previous driver has ended.
+
+On a cautious resumed run, `X1_HOMOTOPY_ENDPOINT_GAP` can postpone another
+full endpoint attempt until the remaining gap is small. Before that, each
+increment is capped at half the remaining gap. The default value1 preserves
+the original behavior. Each new record stores the actual increment and
+endpoint-gap rule; `summarize_homotopy.py` independently checks this arithmetic,
+the accepted checkpoint, both residuals, and the auxiliary status labels.

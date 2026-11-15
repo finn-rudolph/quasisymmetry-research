@@ -1,0 +1,13 @@
+attempt tau status objective_max physical_max sig1 kap0 j1 P1
+0 0.125 auxiliary_converged 8.79089E-74 2.96549E+11 0.993318 0.964107 0.407517 2.324437
+1 0.3125 auxiliary_converged 4.79904E-61 2.33003E+11 0.992600 0.963456 0.406218 2.554286
+2 0.59375 auxiliary_converged 8.91432E-99 1.37683E+11 0.991133 0.961803 0.402450 2.924403
+3 1 iteration_limit 7.97767E+7 7.97767E+7 0.987204 0.963296 0.210919 0.407736
+4 0.796875 auxiliary_converged 7.05664E-73 6.88417E+10 0.988891 0.958661 0.394291 3.189273
+5 1 iteration_limit 1.86907E+8 1.86907E+8 0.986762 0.948085 0.220283 0.718055
+6 0.8984375 auxiliary_converged 9.38750E-53 3.44208E+10 0.987020 0.954257 0.381057 3.211923
+7 1 iteration_limit 1.60503E+8 1.60503E+8 0.986860 0.942633 0.222680 0.742021
+8 0.94921875 auxiliary_converged 3.14563E-99 1.72104E+10 0.984959 0.947695 0.360568 3.046659
+9 1 stopped_at_checkpoint 1.23080E+9 1.23080E+9 0.984130 0.938186 0.342988 2.521506
+CHECKPOINT AUDIT PASS {'tau': '0.94921875', 'next_step': '0.025390625', 'accepted': 'swarm/X1/runs/homotopy_N5_K16_s108.json', 'physical_endpoint_reached': False, 'records': 10}
+[sw] 10 min since your last sync: update swarm/X1/NOTES.md, then run  swarm/sw sync X1 <TAG> "..."
