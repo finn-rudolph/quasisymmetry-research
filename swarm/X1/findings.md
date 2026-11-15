@@ -1,0 +1,62 @@
+# X1 findings (working record; final status will be in result.md)
+
+## Scope
+
+Weak quasisymmetry (W), in L2's local closed-line-coordinate form, on the branch with a regular magnetic axis and varying B0. The generic-point calculations require sig(0), sig'(0), kap(0), j1 nonzero. The separate curvature-zero implementation has sig'(0)=0, sig''(0)!=0, nu(0)!=0. No Boozer-form equivalence, periodicity of theta, closure of the axis, or global toroidal realization is asserted.
+
+The radial tower S_N means M7's algebraically eliminated equations through X_N plus all retained coefficients of Phi_2,...,Phi_{N+1} that must be independent of theta. K is Taylor degree in theta at one axis point. A high-K S_4 control is not a solution of the whole radial expansion.
+
+## Exact modular calculations
+
+`exact_tower.py` ports both M7 towers. It uses exact finite-field Fourier algebra and Taylor arithmetic at primes65537 and786433. Floating storage is only an exact integer carrier under an explicit 2^53 bound (`arithmetic.md`). No floating rank thresholds occur. `rank_mod.py` performs integer Gaussian elimination. Inputs, residuals and Jacobians of the larger witness points are saved as compressed integer arrays.
+
+Calibration and high-degree samples:
+
+| system | K | columns | rows | rank | nullity |
+|---|---:|---:|---:|---:|---:|
+| general S4, generic point |14|150|67|67|83|
+| |18|186|107|107|79|
+| |22|222|147|147|75|
+| |46|438|387|387|51|
+| |50|474|427|423|51|
+| |75|699|677|648|51|
+| general S4, curvature zero |14|149|56|56|93|
+| |18|185|96|96|89|
+| |22|221|136|136|85|
+| |75|698|666|636|62|
+| planar S4 control |14|70|24|24|46|
+| |22|102|56|56|46|
+| |75|314|268|268|46|
+| planar S5 |18|90|52|52|38|
+| |22|106|76|76|30|
+| |30|138|124|114|24|
+| |40|178|184|154|24|
+| |60|258|304|234|24|
+
+All high-degree endpoints are checked at both primes, except the redundant planarK60 endpoint. Exact planarS5 nullity30 atK22 corrects M7's float64 value34.
+
+The full nullity cannot be extrapolated to zero. At the generalK75 sample, 37 columns are exactly zero:34 unused high function coefficients and3 c4 constants. Of all51 kernel directions,42 are supported above degree10. The remaining9 affect ONLY last radial-order data f4,g4,c4,lam4: their projection onto the axis functions, q, all order2/3 data and P3 is zero. Thus the persistent kernel does not represent an unremoved arbitrary axis function. PlanarS4 instead has28 low-jet/constant directions and18 high-only directions.
+
+These are exact ranks at specified finite-field points, and hence rigorous generic-rank lower bounds via nonzero minors. The sampled equalities are not universal rank theorems. Most importantly, these points are not zeros of the nonlinear equations: their Jacobians are not tangent spaces to a solution variety.
+
+## Validation and reusable methods
+
+- `test_port.py`: comparison of values, map coefficients and directional derivatives against M7/JAX in real mode; residual relative errors<=3.3e-13, derivatives<=9.1e-14. Exact modular geometry and harmonic identities also pass.
+- `check_cart_mod.py`: independently integrate the Frenet/v frame, transform to Cartesian components, and recompute E,g_theta,z,Jacobian,radial force and the Phi identity. Both primes pass in general, planar and curvature-zero cases, including the predicted point-condition corrections.
+- `operator_jacobian.py`: recover the finite-order Frechet differential operator from low monomial probes, then construct all Taylor-Jacobian columns. Entrywise agreement with dense forward AD at both primes throughK75. GeneralK75 evaluation takes about5s instead50s. Derivation: `operator_method.md`.
+- `affine_extension.md`: written proof of the high-coefficient affine bound for rational differential expressions. At generic S4,K75 the degree>=43 block has297 columns and rank255, leaving422 equations on402 lower variables; exact affine checks at both primes.
+- `cached_extension_proof.md`: written proof that for S4,K>=31, updates in degrees>=K-10 are affine and their Jacobian depends only on fixed input jets throughdegree19. `check_cache.py` verifies all cached entries and random affine perturbations against the full exact Jacobians at both primes.
+
+## Nonlinear positive control
+
+The planar S4 controls were solved in decimal arithmetic, holding sig(0)=sig'(0)=kap(0)=j1=P1=1. Initial float64 Newton stalled;100-digit Newton resolvedK14. Complete-pivot linear solves were needed forK22 because normal equations lost accuracy. K30 was reached by one correction with low data fixed, then refined at300 digits to raw residual1.35e-272.
+
+The proved affine-tail method then extends this same control beyond the degree63 suggested in the brief. Each stage directly recomputes every retained equation; saved coefficient strings are exact decimal inputs for independent precision checks. The final degree and independent residual will be recorded in result.md.
+
+This is NUMERICAL evidence for a finite jet, not a validated existence proof, an infinite formal series, an analytic solution, or a toroidal equilibrium. `planar_embedding.md` proves that every planar S4 zero is also a general S4 zero (all extra cosine rows vanish by reflection). Therefore the general off-solution negative function count cannot, by itself, give a universal Phi5 obstruction.
+
+`control_nondegeneracy.md` proves that these axis/pressure data cannot belong to the identically zero-parallel-current class and cannot have a continuous Euclidean symmetry in an exact realization. Reflection is only a discrete symmetry. The controls do not evade the question by making B0 constant or the axis field zero.
+
+## The next radial condition
+
+The control has a large Phi6 residual already in its first Taylor coefficients: about7.02e8 in sin2z and4.05e8 in sin4z. `planar_odd_constants.md` proves that the three new c5 sine constants and j5 do not affect Phi6 at all. The two c4 constants do affect it; their four-coefficient response is recorded in `runs/phi6_c4_probe.txt`. This is a failure of the particular lower control data, not a universal obstruction. A nonlinear decision requires varying the surviving lower constants, or deriving an identity that rules out their common zeros.

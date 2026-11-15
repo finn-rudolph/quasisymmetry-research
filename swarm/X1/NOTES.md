@@ -1,6 +1,8 @@
 # X1 notes
 
-Status (2026-11-14 23:22 UTC): implementing an exact finite-field port of M7's local tower. No new mathematical conclusion yet.
+Status (2026-11-15 00:44 UTC): exact modular ranks throughK75 and a proved affine-tail method are complete. The nonlinear planar Phi5 control reached K75 at300 digits, raw residual1.61e-238 (`runs/extend_control_75_v2.txt`); the run has ended. A360-digit verification in the general tower is running (session8868). No FOUND and no universal nonexistence proof. Next: more rank samples and a nonlinear planarPhi6 solve with lower data free.
+
+Key files: `exact_tower.py`, `operator_jacobian.py`, `cached_extension_proof.md`, `planar_embedding.md`, `planar_odd_constants.md`, `control_nondegeneracy.md`. General off-solutionK75 rank648/null51; inflection rank636/null62; planarPhi6K40 rank154/null24, all at two primes. K14/22/30 real controls were refined to79/83/272 raw decimal digits. The current control fails Phi6; this is not a universal obstruction. Read the most recent rounds below for active-run details.
 
 ## Scope and reading
 Read the protocol, SEARCH_INSTRUCTIONS, X1 mission, L2 closed_line_near_axis.md, M7 result/NOTES and the four local scripts, and referee sections L2/M7. Work concerns weak QS (W), closed toroidal lines around a regular axis with varying B0; no Boozer-form conclusion.
@@ -11,7 +13,7 @@ Read the protocol, SEARCH_INSTRUCTIONS, X1 mission, L2 closed_line_near_axis.md,
 - A full-rank Jacobian at arbitrary data is only an off-solution rank statement, not nonlinear inconsistency. Inspect degree-wise affine extension and solution-locus ranks before claiming any obstruction.
 - Planar through Phi_5 is a count-zero control, not yet a proved solvable family. A real control requires actual exact jets or a written existence argument.
 
-All writes remain in swarm/X1; run scripts only via swarm/sw run X1. No jobs currently running.
+All writes remain in swarm/X1; run scripts only via swarm/sw run X1. The current active-run status is at the top; older session entries below are historical.
 
 ## Round 1: exact port and calibration (23:26 UTC)
 - `exact_tower.py`: generic and curvature-zero towers, finite-field Fourier grid, modular Taylor operations, forward AD. BLAS float64 is used solely as an EXACT integer carrier: every dot-product sum is bounded by max(K+1,Nz)*(p-1)^2 < 2^53; modular inverses are integer pow(...,-1,p). Primes 65537 and 786433. All matrices reduced before multiplication. No numerical rank thresholds.
