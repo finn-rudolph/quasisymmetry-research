@@ -61,3 +61,32 @@ finite CK axis/profile data. Known witness makes a finite coefficient
 polynomial nonzero. This gives open density in full analytic Cauchy data,
 and algebraic exceptional sets in arbitrary finite polynomial-data families.
 No infinite-codimension or complete exceptional classification claim.
+
+## Round 2 proof and sharpening (11:21 local)
+
+`genericity.md` proves open dense stage9 regular centers for the full
+analytic elliptic-axis CK data class (profiles allowed to vary). The
+exceptional-everywhere sets are proper relative real algebraic sets in
+finite polynomial-data families by Noetherianity; in full analytic data
+they lie inside a proper finite algebraic cylinder. No classification of
+the real exceptional zeros or infinite codimension is inferred.
+
+New exact axis determinant calculation: the fixed X25 cleared673-minor
+at the original c=2 Solovev seed, centered along (1,0,t), has mod40009
+order113 and coefficient25905. This proves its rational coefficient
+[t^113]Delta is nonzero (does NOT prove lower rational coefficients zero).
+Same minor at a second prime is being replayed. Thus N=113 replaces the
+crude degree bound13460; coefficient data through123 suffice. Script:
+`axis_minor_valuation.py`, `runs/axis_minor_valuation_40009.{json,txt}`.
+
+Root inspected exact interpolation/Schur algorithm: entries degree<=20,
+21 interpolation nodes, independent extra evaluation checks; successive
+invertible-block Schur complements and division by t preserve valuation
+and leading coefficient with tracked permutation signs. Finite precision40
+is sufficient because final unit appears with16 degrees still retained.
+
+Axis-mode work yields lower-order restrictions for invariant modes that
+EXTEND across the elliptic axis: psi_Rz=psi_RRz=psi_zzz=0. An all-order
+reflection/triangular extension and exact first even obstruction are under
+proof audit. These conditions are not claimed for arbitrary local off-axis
+rank exceptions. Consolidated `theorem.md` is being audited.

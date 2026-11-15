@@ -52,6 +52,9 @@ def gs(expr):
 
 res=s.Poly(remainder,x,y).coeff_monomial(y**3)
 res_gs=gs(res)
+cpar=s.Symbol('c')
+solovev_res=s.factor(res.subs({a:8,g:2*cpar,u:24,w:4*cpar,e:24,
+                             f:4*cpar,h:0,j:0,k:0,l:0,ii:0,jj:0}))
 # Check the formulas used to specialize the exact force-balance residual.
 IP=ii+(ii**2+jj)*psi  # sufficient through degree three
 Pprime=pp+qq*psi
@@ -61,6 +64,7 @@ out={'arithmetic':'exact symbolic over Q(axis/profile coefficients)',
      'normalization':'R0=I0=1; psi axis value=0; even in z through degree 5; Z_R(axis)=1',
      'steps':steps,'first_even_obstruction':str(s.factor(res)),
      'first_even_obstruction_GS':str(res_gs),
+     'Solovev_specialization':str(solovev_res),
      'GS_relations':{str(var):str(expr) for var,expr in relations.items()},
      'GS_residual_check':'zero through degree three'}
 with open('swarm/X26/runs/axis_even_shear.json','w') as fobj:
