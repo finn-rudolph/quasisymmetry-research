@@ -1,12 +1,12 @@
 # X14 memory
 
-Status (2026-11-15 11:39 UTC): ACTIVE. Planar S5 K16 and K17 are now VALIDATED (Arb contraction, independent general checks, rank-two boxes). K30 remains open. Sole heavy run: affine-order4-projected K18 continuation, session31000, logs runs/chain_affine.txt and runs/chain_affine_K18.txt. All earlier searches, certificates and tests ended and were polled. Do not end while this run is active; no result.md yet.
+Status (2026-11-15 11:54 UTC): FINAL AUDIT. Planar S5 K16 and K17 are VALIDATED (Arb contraction, independent general checks, rank-two boxes). Every K26 zero must project to a singular K25 zero; K30 remains open on that locus. All searches, including session31000, ended and were polled. No heavy search is active. Endpoint/artifact audits, result.md and final sync remain.
 
-Current validated sources: runs/decimal_N5_K16_pl1_s103.json and runs/decimal_N5_K17_pl1_s2017.json; certificates runs/certificate_control_N5_K16.json and ...K17.json. Latest improved nonzero K18 point: runs/decimal_N5_K18_pl1_s3018.json (raw5.955e9, after S4 correction). The active new trial writes seed4018 and chain_affine_index.json; only independently checked converged stages may be advanced.
+Current validated sources: runs/decimal_N5_K16_pl1_s103.json and runs/decimal_N5_K17_pl1_s2017.json; certificates runs/certificate_control_N5_K16.json and ...K17.json. Final nonzero K18 point: runs/decimal_N5_K18_pl1_s4018.json (raw5.64631e9, after affine projection). All failed checkpoints and chain indices are preserved. Only independently checked converged stages were advanced.
 
-New proved structure: radial_gauge.md (j3=0); scale_normalization.md (sigma1=+/-1); solution_rank_bound.md (rank<=4K-6 AT EVERY regular zero, obstructing the existing full-row square certificate forK>=26); circular_profile_obstruction.md (all g2/order2-3 constants on sigma=1/(1+s),constant real curvature implyP1=0); reduced_chart.md (exact K30 quotient:99 rational expressions in89 normalized lower variables on a pivot chart, NOT solved). Exact implementation checks passed; the full arctangent Phi4 expansion timed out and is not needed by its proof.
+New proved structure: prolongation_singularity.md (K+1 zeros project to rank DF_K<=4K-7, hence K26/K30 require singular K25); radial_gauge.md (j3=0); scale_normalization.md (sigma1=+/-1); solution_rank_bound.md (rank<=4K-6 AT EVERY zero in the unit domain, obstructing the existing full-row square certificate forK>=26); circular_profile_obstruction.md (all g2/order2-3 constants on sigma=1/(1+s),constant real curvature implyP1=0); reduced_chart.md (exact K30 quotient:99 rational expressions in89 normalized lower variables on a pivot chart, NOT solved). Exact implementation checks passed; the full arctangent Phi4 expansion timed out and is not needed by its proof.
 
-Pending after current run: assess progress and extend a near-root/capped improving stage; both S4 correction and affine-order4 projection have now been attempted atK18. Highest new successful stage needs Arb certificate/general/rank-two checks. Final artifact audit, result.md and final sync remain. All work stays in X14 and all Python uses sw.
+Final scope: the mission's precise-barrier alternative is established, not general K30 existence/nonexistence. No tractable elimination on the necessary singular locus was found. Longer numerical runs remain possible; the S4-corrected cap was improving and is not called a floor. The affine trial made only small reductions and remained far from a zero. Final endpoint/artifact audits, result.md and final sync remain. All work stays in X14 and all Python uses sw.
 
 Reading complete: protocol, SEARCH_INSTRUCTIONS, mission, X1 result/reproduction guide and relevant notes, L2 closed-line equations, and ORCH referee M7/X1.
 
@@ -19,7 +19,7 @@ Plan and reasoning:
 
 Reusable facts (proved by X1): order4 block affine, with g4(0)=lam4=0 gauges; g4 above K-8 unused; c5/j5 do not enter Phi6. Order2 local gauges also allow g2(0)=lam2=0. Reflection embeds every planar zero in general system. Certified S4 lower-data neighborhood cannot extend to S5, so its extension is not a promising fixed-data search.
 
-No result claimed yet. No new packages, network, or direct git commands used.
+No global equilibrium or universal no-go claimed. No new packages, network, or direct git commands used.
 
 Round 1: exact modular audit complete (runs/structure.json/.txt).
 At both primes 65537/786433, K30 sampled planar S5 Jacobian has 124 rows, 138 columns, rank114 and 18 unused columns. Thus 6 effective kernel directions remain; 10 excess rows are not a solution-set obstruction. The six Phi components have differential orders (sig,kap,g2,g4): (5,4,3,-), (7,6,5,-), twice(9,8,7,3), twice(11,10,9,5). Fixed-profile functional correction is inconsistent at the random K24/K30 points (augmented rank rises), confirming constants cannot be frozen without loss.

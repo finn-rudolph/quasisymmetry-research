@@ -1,1 +1,3 @@
 STAGE START 18 source swarm/X14/runs/decimal_N5_K18_pl1_s3018.json log swarm/X14/runs/chain_affine_K18.txt
+STAGE END {"K": 18, "source": "swarm/X14/runs/decimal_N5_K18_pl1_s3018.json", "output": "swarm/X14/runs/decimal_N5_K18_pl1_s4018.json", "log": "swarm/X14/runs/chain_affine_K18.txt", "status": "iteration_limit", "rawmax": "5646310668.98925994471953594619171770963397394880531472141572600908782584566660198412851885853486864155964648231447372481383218824407352593379176306089098541803872525206799196113795"} elapsed 939.82
+CHAIN ENDED 939.82

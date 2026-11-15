@@ -1,4 +1,4 @@
-# Rank bound at every regular planar S5 zero
+# Rank bound at every generic-axis planar S5 zero
 
 ## Lemma
 
