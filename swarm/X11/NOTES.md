@@ -109,3 +109,10 @@ uses sw run X11 and each job is capped at 3600s. Logs/last checkpoints in runs/.
   Not run yet; use after current serial queue, first at freshD stage9.
 - Active serial shell tool session: 26102. Queue log runs/queue.txt. Do not launch
   another heavy Python process before it ends. All programs save decimal vectors.
+
+B fixed-E continuation now approaches the magnetic guard: at step10,
+E=.004 fixed, value1.24239e-8, K4=.0010119 (guard .001), es=.01657,
+low/high growth5.89/2.23 (decreasing), stage10 residual3.3e-15. A stop file
+requests stopping after the current step. This is finite guard contact,
+not proof of a symmetric limit. Original-gauge/finer-guard robustness and
+60-digit residual auditing are prepared for after the serial queue.

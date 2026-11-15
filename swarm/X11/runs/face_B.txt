@@ -11,3 +11,11 @@ face_B 4: f=2.179690150e-08 c=9.16e-15 E=0.004 G=0.55107 K4=0.001629 C/u=0.31845
 face_B 5: f=2.024610244e-08 c=2.88e-15 E=0.004 G=0.55084 K4=0.00153 C/u=0.31767 es/u4=0.025205 growth=6.06/2.3 s46rel=3.565e-11 min_guard=rank_cross:1.33 t=198.2
   accepted=True eig=-6.156e-14..1.918e-13 grad=6.252e-15 trials=2 tr=0.005 last={'radius': 0.005, 'ratio': 0.9804722274406154, 'constraint': 3.379357254147512e-15, 'objective': 1.8778529408082145e-08, 'guards_violated': {}}
 face_B 6: f=1.877852941e-08 c=3.38e-15 E=0.004 G=0.55053 K4=0.001435 C/u=0.31685 es/u4=0.023621 growth=6.03/2.28 s46rel=3.171e-11 min_guard=rank_cross:1.33 t=234.9
+  accepted=True eig=-5.853e-14..1.734e-13 grad=5.480e-15 trials=2 tr=0.005 last={'radius': 0.005, 'ratio': 0.9826646733994665, 'constraint': 3.1545801038826417e-15, 'objective': 1.7390540030777705e-08, 'guards_violated': {}}
+face_B 7: f=1.739054003e-08 c=3.15e-15 E=0.004 G=0.55012 K4=0.001345 C/u=0.31604 es/u4=0.02212 growth=6.01/2.27 s46rel=2.815e-11 min_guard=rank_cross:1.33 t=295.5
+  accepted=True eig=-5.454e-14..1.522e-13 grad=4.794e-15 trials=2 tr=0.005 last={'radius': 0.005, 'ratio': 0.9846898758311561, 'constraint': 5.9953462289714885e-15, 'objective': 1.6076577749895622e-08, 'guards_violated': {}}
+face_B 8: f=1.607657775e-08 c=6.00e-15 E=0.004 G=0.54961 K4=0.001259 C/u=0.31524 es/u4=0.020692 growth=5.98/2.26 s46rel=2.496e-11 min_guard=killing:1.26 t=339.8
+  accepted=True eig=-4.996e-14..1.312e-13 grad=4.191e-15 trials=1 tr=0.01 last={'radius': 0.01, 'ratio': 1.021129493294619, 'constraint': 5.543525179578549e-11, 'objective': 1.3574524608441082e-08, 'guards_violated': {}}
+face_B 9: f=1.357452461e-08 c=5.54e-11 E=0.004 G=0.54795 K4=0.001089 C/u=0.31392 es/u4=0.017858 growth=5.92/2.24 s46rel=1.906e-11 min_guard=killing:1.09 t=358.5
+  accepted=True eig=-4.035e-14..9.556e-14 grad=3.196e-15 trials=3 tr=0.005 last={'radius': 0.005, 'ratio': 1.0044928461559517, 'constraint': 3.288101673995155e-15, 'objective': 1.242387233197531e-08, 'guards_violated': {}}
+face_B 10: f=1.242387233e-08 c=3.29e-15 E=0.004 G=0.54723 K4=0.001012 C/u=0.31326 es/u4=0.016572 growth=5.89/2.23 s46rel=1.669e-11 min_guard=killing:1.01 t=411.7

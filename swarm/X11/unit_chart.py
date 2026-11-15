@@ -82,6 +82,10 @@ def main():
     p.add_argument('--rho',type=float,default=.3);p.add_argument('--input-rho',type=float,default=.3)
     p.add_argument('--E-face',type=float)
     p.add_argument('--es-gauge',action='store_true')
+    p.add_argument('--k-min',type=float,default=.001)
+    p.add_argument('--E-min',type=float,default=.003)
+    p.add_argument('--condition-min',type=float,default=1e-11)
+    p.add_argument('--strain-min',type=float,default=.005)
     p.add_argument('--check',action='store_true');p.add_argument('--fd',action='store_true');args=p.parse_args()
     S=mk(11,args.rho,free=True) if args.es_gauge else unit_mk(11,args.rho)
     S.chunk=64
@@ -104,7 +108,14 @@ def main():
     Bk.base_dim=7 if args.E_face is not None else 8;EH=ExactHessian(Bk)
     search.all_metrics=unit_metrics
     original_guards=search.guards
-    search.guards=lambda rec:dict(**original_guards(rec),es_chart=rec['es_over_u4']/1e-5)
+    def run_guards(rec):
+        out=original_guards(rec)
+        out.update(es_chart=rec['es_over_u4']/1e-5,killing=rec['K4']/args.k_min,
+                   rank_cross=rec['invariant_cross']/args.E_min,
+                   conditioning=rec['s46_relative']/args.condition_min,
+                   strain=rec['strain_mod_flux']/args.strain_min)
+        return out
+    search.guards=run_guards
     if args.check:
         y,nc,D=feasible_optimal(Bk,y,tol=1e-12,its=6)
         rec=unit_metrics(Bk,y,D);g,H,hi=EH(y,D)
