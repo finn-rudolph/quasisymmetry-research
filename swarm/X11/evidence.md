@@ -218,7 +218,7 @@ well resolved. The audit rules out a minimum claim, not every possible
 further descending step. A monitored continuation follows, with the same
 actual feasibility, objective-decrease and endpoint guard checks.
 
-## Scaled Phi continuation (CLAIM; basis control pending)
+## Scaled Phi continuation (CLAIM; basis controls completed)
 
 Column scaling permits13 additional accepted steps after the original
 seven-step Phi run: .01334390 -> .01134902 -> .00110485717. Final stage10

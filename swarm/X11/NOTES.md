@@ -1007,3 +1007,14 @@ guard to monitor; no claim of an encounter until explicit rejected trials.
 Only job67155 active; all other routes/audits closed. Once a guard/stall
 is established, request safe checkpoint, close the job, perform warranted
 MP endpoint audit, regenerate artifacts and finalize report_draft.md.
+
+04:22 ET: equil6 step6 f4.56170e-9,c1.90e-12,E.00518282,K4.0207792.
+The trace now contains explicit rank-cross/sign/angle guard rejections;
+larger decreasing trials are rejected, smaller trials still improve.
+Before finalizing, one concrete promising control remains: repeat the
+fixed-E face strategy already used on B, now at X5 E=.004, to test whether
+tangential descent escapes this first rank guard. This is not evidence for
+universal boundary-only descent. Finish free-E approach, checkpoint it,
+then run this face test serially; all Python remains under sw run X11.
+Do not launch the next heavy job before67155 ends. Phi basis-control and
+reproduction documents now include completed block-scaling/final-run options.

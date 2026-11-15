@@ -44,14 +44,15 @@ MALLOC_ARENA_MAX=2 SW_TIMEOUT=900 swarm/sw run X11 swarm/X11/unit_chart.py \
 This is deliberately a negative control: the coefficients compress and
 feasibility improves after repair, but the weak Hessian is not controlled.
 
-The final X5 continuation uses:
+The last X5 continuation uses the saved round5 endpoint:
 
 ```sh
-MALLOC_ARENA_MAX=2 SW_TIMEOUT=1500 swarm/sw run X11 swarm/X11/unit_chart.py \
-  swarm/X11/runs/unit_x5_coefficients.txt repro_x5 \
+MALLOC_ARENA_MAX=2 SW_TIMEOUT=3600 swarm/sw run X11 swarm/X11/unit_chart.py \
+  swarm/X11/runs/unit_x5_equil5_coefficients.txt repro_x5 \
   --unit-input --equilibrate --predict-correction --polish-strong 4 \
-  --polish-rounds 6 --hold-signs --its 100 --seconds 900 \
-  --tr .1 --tr-max 1 --tol 2e-11 > swarm/X11/runs/repro_x5.txt 2>&1
+  --polish-rounds 6 --retract-iterations 12 --hold-signs \
+  --its 100 --seconds 3000 --tr .09375 --tr-max .1875 --tol 3e-12 \
+  > swarm/X11/runs/repro_x5.txt 2>&1
 ```
 
 Wall-clock checkpoint limits can change the final iteration count. JSONL

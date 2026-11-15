@@ -178,3 +178,11 @@ This preserves the weighted M10 null basis (unlike the rejected QR test),
 the original residual norm, and all physical guards. It removes this one
 arbitrary basis dependence, not every source of numerical rank uncertainty.
 Value, gap and derivative checks are still required before adoption.
+
+The fixed D endpoint control (`runs/D_blockscale_check.json`) is complete.
+Its chart residual3.98548590e-9 differs by4.5e-6 relative from the ordinary
+column-scaled value, and the fiber gap4.02158 is essentially unchanged.
+Weak HVP relative errors are.991/1.284; strong errors.135/.616. Scalar
+energy curvatures have the AD signs, but magnitudes differ8--18%. Thus the
+exact basis-invariance improvement does not cure this numerical bottleneck.
+No accepted continuation uses block scaling.
