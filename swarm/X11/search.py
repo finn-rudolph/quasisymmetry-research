@@ -94,6 +94,11 @@ def run(Bk,EH,y,tag,args):
             step=trust_step(g,H,tr);pred=-(g@step+.5*step@H@step)
             yt=y+EH.optimal_lift@step
             try:
+                if getattr(args,'predict_correction',False):
+                    ft=Bk.St.F(yt)
+                    before=np.hypot(np.linalg.norm(ft[Bk.rlo]),np.linalg.norm(ft[Bk.rhi]))
+                    candidate,after=correct_c(Bk,yt,D,its=2,tol=3e-12)
+                    if np.isfinite(after) and after<before:yt=candidate
                 yt,nct,Dt=feasible_optimal(Bk,yt,tol=3e-12,its=6)
                 act=.5*(D['obj']**2-Dt['obj']**2);ratio=act/pred if pred>0 else -1.
                 # Only compute expensive metrics for otherwise successful trials.
@@ -132,6 +137,7 @@ def main():
     p.add_argument('--input-stage',type=int,default=11)
     p.add_argument('--input-C0',type=float,default=.7);p.add_argument('--input-u0',type=float,default=1.)
     p.add_argument('--fixed-input',action='store_true')
+    p.add_argument('--predict-correction',action='store_true')
     args=p.parse_args();S=mk(11,args.rho,free=True);S.chunk=64;Bk=Blocks(NormalizedStage(S));EH=ExactHessian(Bk)
     results=[];t0=time.time()
     for name in args.names.split(','):

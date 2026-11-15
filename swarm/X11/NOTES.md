@@ -138,3 +138,12 @@ boundary. Earlier round4 update quoted only step10 and is superseded here.
 Queue now on unit_M2. A polling/sync gap occurred during this long run;
 artifacts were checkpointed throughout, but the 10-minute sync protocol was
 not met on that interval. Resume frequent polling and syncs.
+
+M2 first run completed20 steps (505s): normalized value2.028e-7 ->1.30386e-7,
+E .08731 ->.04451, G .30021 ->.24025, K4 .08696 ->.08368; no active guard.
+Low growth1.725 ->1.635, high growth2.483 ->2.972. Final relative gradient11.0;
+weak Hessian eigenvalue -1.39e-15 vs max3.87e-10 is not sign-certified.
+Thus still nonstationary; no positive minimum follows from intermittently
+positive numerical Hessians. C branch now running. Follow-up queue prepared
+(but not running): MP B audit, finer B guard, M2/b1 with optional old-Jacobian
+normal predictor correction, structured fresh-D extension, summary plot.
