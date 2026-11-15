@@ -193,3 +193,46 @@ already certified positive row bounds to print; the actual printed bound
 is an outward Arb interval. Numerical instantiation is a CLAIM under swarm
 conventions. Consult NOTES.md and runs/row_certificate.* for execution
 status and successful radii; this section alone does not assert new radii.
+
+### Exact cubic simplification and centered bounds
+
+With X12_CENTERED=1, row_certificate.py first expands each Psi_i as a cubic
+polynomial in the594 lower variables and combines/cancels every monomial
+coefficient in exact Fraction arithmetic. For x=x0+d it then assembles
+P0=Psi_i(x0), all linear Taylor coefficients g_j, all quadratic Taylor
+coefficients h_jk (each unordered monomial counted once), and the cubic
+coefficients a_jkl. The explicit product rule includes multiplicities for
+repeated indices. If ||d||_infinity<=rho, the exact finite Taylor formula gives
+
+    |Psi_i(x)-P0| <= rho*sum|g| + rho^2*sum|h| + rho^3*sum|a|.
+
+All center coefficients and absolute sums are enclosed outward in Arb.
+Likewise ||C_i(B0(x))||_1 <= N0+rho*N1, since the row is linear in B0 and
+B0 is linear in the first three potential coefficients. A positive lower
+endpoint for |P0|-the displayed error, divided by that row-norm upper bound,
+is therefore a uniform lower bound on the raw maximum level10 residual.
+The code also checks the expanded cubic value against the independent
+C(B0)*b assembly at the center to better than1e-60.
+
+Instantiated RESULT (computer-assisted CLAIM):
+`runs/row_certificate_centered.json/txt` passes on the entire raw594-variable
+closed infinity box of radius1e-2 about X3's accepted center. The row for
+monomial x*y^3*z^2 has obstruction interval contained in
+(-3536.142,-953.319), row1-norm at most290.946, and certified residual lower
+endpoint greater than3.276627. In particular the simple uniform bound
+
+    max raw level10 residual >3.276
+
+holds for EVERY lower jet in that box and arbitrary186 new coefficients.
+The test at radius2e-2 is inconclusive. This enlarges the earlier Neumann
+box by a factor10 in radius. The natural unsimplified row evaluation also
+passes at1e-3 with lower bound>4.218; its larger-box failure was interval
+overestimation, not evidence for an extension.
+
+Reproduce the stronger certificate:
+
+    X12_CENTERED=1 SW_TIMEOUT=900 swarm/sw run X12 swarm/X12/row_certificate.py swarm/X3/runs/certcenter_decimal.json row_certificate_centered
+
+This certificate still only concerns a specified neighborhood, including
+X3's accepted exact zero. It excludes an open portion of that stage9 family,
+not the whole component, the global normalized stratum, or a toroidal field.

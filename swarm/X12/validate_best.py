@@ -7,7 +7,8 @@ from fractions import Fraction
 from math import comb,factorial
 source=sys.argv[1] if len(sys.argv)>1 else 'swarm/X12/runs/hp_gn.json'
 tag=sys.argv[2] if len(sys.argv)>2 else 'optimized_certificate'
-P=HP(source,explicit=True);c=P.evaluate(P.q0);strings=[v.mid().str(110,radius=False) for v in c['x']]
+P=HP(source,explicit=True);c=P.evaluate(P.q0);c=P.projection.lift(P,c)
+strings=[v.mid().str(110,radius=False) for v in c['x']]
 x=[arb(s) for s in strings];F,J=P.equations(x,True);f,C=P.constraint(x,F,J);A=sub(C,range(561),P.dep)
 print('VALIDATE center residual',upper(f),'starting inverse',flush=True)
 Ci=A.inv();Cfixed=arb_mat([[Ci[i,j].mid() for j in range(561)] for i in range(561)])
@@ -22,6 +23,10 @@ for a,i in enumerate(P.hids):
 H=max(v.upper() for v in hrows)*cn;rho=arb('1e-40');q=Z+H*rho;selfmap=Y+q*rho
 print('BOUNDS',json.dumps(dict(Y=str(Y),Z=str(Z),inverse_norm=str(cn),H=str(H),q=str(q),selfmap=str(selfmap))),flush=True)
 assert q<arb('.5') and selfmap<rho
+extension_box=[arb(s,'1e-40') if i<594 else arb(s) for i,s in enumerate(strings)]
+extension_F,_=P.equations(extension_box)
+extension_raw=max(abs(extension_F[i]).upper() for i in P.fr)
+extension_weighted=sum((extension_F[i]*w)**2 for i,w in zip(P.fr,P.ws)).sqrt().upper()
 xx=[arb(s,'1e-40') for s in strings[:594]]+[arb(0)]*186
 B=[arb(0) for _ in range(3)];hh=[arb(0) for _ in range(9)];tt=[arb(0) for _ in range(27)];exact_h=np.zeros_like(P.hm)
 # Exact six-column coefficients of translations/rotations acting on chi,
@@ -73,9 +78,10 @@ assert not G.contains(0) and any(not v.contains(0) for v in cross)
 Km=np.array([[float(v.mid()) for v in row] for row in K]);_,_,piv=qr(Km.T,pivoting=True,mode='economic');sel=piv[:6].tolist()
 minor=arb_mat([K[i] for i in sel]).det();assert not minor.contains(0)
 record=dict(source=source,precision_digits=ctx.dps,stage=9,radius=str(rho),Y=str(Y),Z=str(Z),inverse_norm=str(cn),H=str(H),q=str(q),selfmap=str(selfmap),
+            fixed_extension_raw_residual_upper=str(extension_raw),fixed_extension_weighted_residual_upper=str(extension_weighted),
             dependent_columns=P.dep,retained_rows=P.cr,G=str(G),cross=[str(v) for v in cross],killing_rows=[list(mons[i]) for i in sel],killing_minor=str(minor),
             proof='optimized_certificate.md',center_file='swarm/X12/runs/'+tag+'_center.json')
-Path(record['center_file']).write_text(json.dumps(dict(stage=9,source=source,coefficients=strings[:594]),indent=2))
+Path(record['center_file']).write_text(json.dumps(dict(stage=9,source=source,coefficients=strings[:594],fixed_stage10_extension=strings[594:]),indent=2))
 Path('swarm/X12/runs',tag+'.json').write_text(json.dumps(record,indent=2))
 print('METRICS',json.dumps({k:record[k] for k in ['G','cross','killing_minor']}),flush=True)
 print('NORMALIZED STAGE9 CERTIFICATE PASSED',flush=True)
