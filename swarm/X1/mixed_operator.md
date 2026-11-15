@@ -41,3 +41,11 @@ regularization, periodic series, or nonlinear solvability is made.
 exact mixed derivatives at two primes and K16/K30 in three independent
 lower-coordinate directions. Test status is recorded separately; the
 proof does not substitute for implementation validation.
+
+The exact test passed all four prime/degree cases in7.16s, including all
+8 active g4 coefficients at K16 and all22 at K30. Every retained row was
+compared for three dense lower-coordinate directions; this is not a
+claim that three directions exhaust every lower-coordinate column.
+The log is `runs/check_mixed_operator.txt`. The separate high-precision
+projected tower test checks the complete assembled derivative on actual
+affinely refitted residuals; its status is recorded in NOTES.

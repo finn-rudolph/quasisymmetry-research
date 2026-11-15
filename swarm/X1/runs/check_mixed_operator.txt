@@ -1,0 +1,4 @@
+MIXED OPERATOR EXACT PASS {'p': 65537, 'K': 16, 'directions': 3, 'rows': 40, 'g4_columns': 8, 'seconds': 0.6}
+MIXED OPERATOR EXACT PASS {'p': 65537, 'K': 30, 'directions': 3, 'rows': 124, 'g4_columns': 22, 'seconds': 3.59}
+MIXED OPERATOR EXACT PASS {'p': 786433, 'K': 16, 'directions': 3, 'rows': 40, 'g4_columns': 8, 'seconds': 4.17}
+MIXED OPERATOR EXACT PASS {'p': 786433, 'K': 30, 'directions': 3, 'rows': 124, 'g4_columns': 22, 'seconds': 7.16}
