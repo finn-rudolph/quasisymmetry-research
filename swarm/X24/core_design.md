@@ -216,3 +216,160 @@ target uniquely at t=0 and not when t!=0. A universal 26-dimensional tail
 kernel would supply the needed upper bound in the MHS stage10 block, if proved.
 This issue must be settled separately before calling the generic four-generation
 observations a finite-type theorem.
+
+## 6. Smaller stage-10 core at the generic second jet
+
+The additional CLI choice `--seed generic` uses precisely the fixed second jet
+of `rational_lowjet.py generic`:
+
+```
+p=x+x^2+2xy+3y^2-xz-yz-z^2 + higher,
+B=(x+y+2z, -4x-2y+2z, 1+x+2y+z) + higher,
+C=2+p + higher profile terms, D=3 + higher profile terms.
+```
+
+It has G0=2 and normalized strain
+`H=[[4,-1,0],[-1,-4,0],[0,0,0]]`. Its W guard is
+`84+4*B2_0_1_1-8*B2_1_0_1`. Both fixed second jets satisfy Z2 exactly.
+
+`runs/core_stage10_generic.json` and its17 compressed node chunks save this
+stage10 system. There are940 variables:145 of levels3,...,5 and795 affine
+variables of levels6,...,10. After fixed zero rows and the stated divergence
+syzygies are removed, there are116 low rows and800 high rows. All equations
+have degree<=4; all high-variable dependence is affine. The saved circuit has
+416701 nodes and1,615,720 compressed node bytes. Three random comparisons at
+each of p=32003,32009 passed, as recorded in `runs/core_stage10_generic.txt`.
+
+On the regular rank769 patch established by the main X24 finite-type argument,
+this high block has31 compatibility equations. Thus an exact nonlinear core
+is the116 low equations plus31 Schur complement equations in145 coordinates.
+If one chooses local coordinates on the regular29-dimensional fixed-second-jet
+Z5, these become31 equations on29 coordinates. The count alone proves nothing
+about their joint zero set. This file does not expand the rational coordinate
+parametrization or claim that the31 equations are algebraically independent.
+
+The universal26-dimensional tail proof and the nonzero769 minor are required
+for this statement; the previous conditional rank warning cannot be replaced
+by a rank observation alone. The root's theorem and transfer Lemma R/R10 supply
+those ingredients. The exact low fifth jet in
+`runs/rational_generic_Z5.json` certifies that the minor patch is nonempty;
+it is not asserted to satisfy the31 compatibility equations.
+
+## 7. Universal-base artifact for differentiation and all-order recurrence
+
+`--seed unfixed` leaves **all** coefficients, including levels1 and2, variable.
+`runs/core_stage10_unfixed.json` and its25 compressed chunks contain964
+variables:169 fifth-jet coordinates and795 higher affine coordinates. There
+are1045 raw rows, or125 low rows and800 high rows after syzygy removal.
+The root equation degree is at most12; the high-variable degree is at most1.
+The circuit has624900 nodes and2,331,942 compressed node bytes. Independent
+Cart comparisons at three full random jets at each of p=32003,32009 passed.
+Here random jets are deliberately not solutions of the low equations.
+
+The larger ordinary degree occurs because the formerly fixed coefficients
+have weight0 or1. For example the coefficient of `D(p)FB` may contain a
+profile coefficient, eight factors of the linear pressure coefficient and
+three field coefficients. The high-affinity weight argument is unchanged.
+
+The universal manifest also saves polynomial roots for F0,C0,G0,W0,
+`|grad p0|^2`, and a squared norm of the numerator of the normalized strain.
+Explicitly, let N=CB+grad p cross B and alpha=(C'-D)/C. The numerator is
+
+```
+Hnum_ij = C0*F0*(partial_j N_i+partial_i N_j)
+          - C0*(N_i partial_j F+N_j partial_i F)
+          - (c1-d0)*F0*(N_i partial_j p+N_j partial_i p),
+H_ij = Hnum_ij/(2*C0*F0^2).
+```
+
+All quantities in this display are evaluated at0. The norm guard is the sum
+of the nine Hnum_ij squared. These squared norms characterize nonvanishing
+over the reals; a nonzero complex or finite-field isotropic tensor may have
+zero norm, so such a saturation is a restricted complex chart. G0 and W0
+are the full variable-base polynomials, not the normal-form specializations.
+
+This universal artifact must be used for total differentiation. Differentiating
+the fixed-second-jet models as if their constants stayed fixed would incorrectly
+remove the base-point translation directions.
+
+## 8. Explicit Schur and recurrence recipe; stage11 without expansion
+
+`runs/core_recurrence_recipe.json` records the following algorithm and its
+artifact references. The retained minor is given in
+`runs/core_retained_minor.json`; the original full-row certificates are in
+`runs/finite_type_certificates.json`. All row and column indices refer to
+M19's original Cartesian row and column ordering, which is the same ordering
+used by the universal manifest.
+
+**Important row convention.** The saved polynomial roots are A=F E1 and R=F Q,
+whereas the certified minor was calculated for E1 and Q. Before using its
+selected row indices, divide these two coefficient series by F. Compute the
+inverse series by
+
+```
+I_0=1/F0,
+I_m=-(1/F0) sum_(0<a<=m) F_a I_(m-a).
+```
+
+This is a rational circuit with only F0 inverted. Multiplication by I recovers
+the original E1 and Q series. The E2 and E3 roots need no change. Dropping
+syzygy rows is an equivalence only together with the low equations, as proved
+above. Do not apply the original minor's indices directly to the cleared rows
+and assume its determinant is unchanged.
+
+Let x be the169 universal low coordinates, y the795 high coordinates, and
+write the retained high equations as M(x)y+b(x)=0. Let I,J be the selected
+769 rows and769 columns of the retained minor, K its26 complementary columns,
+and Delta=det M_IJ. Adjoin Delta!=0 and all regular-patch guards. Then
+
+```
+y_K=eta                      (26 affine tail parameters),
+y_J=-M_IJ^{-1} b_I-M_IJ^{-1} M_IK eta,
+c(x)=b_Ic-M_Ic,J M_IJ^{-1} b_I=0        (31 equations).
+```
+
+On the rank769 patch, the coefficient of eta in the31 remaining rows is zero.
+The projection of y to its93 level6 coordinates is independent of eta; these
+93 rational functions are f6(x). All93 level6 columns occur among J, because
+kernel vectors have zero projection there. This gives an exact explicit
+matrix-inverse circuit, without expanding any determinant or numerator.
+The construction uses only a nonzero pivot, so it preserves every component
+on that specified chart.
+
+For stage11, generate the universal stage11 coefficient equations with
+`build(11,'unfixed')` from the same checked builder and insert the preceding
+stage10 parametrization. Alternatively use the36 coefficients of M19's
+Phi_7, which omit the level11 unknowns exactly. Since level6 is already a
+function of x and all remaining eta directions start at level7, these36
+conditions are affine in eta:
+
+```
+q_low(x)=0, c(x)=0, A11(x) eta+b11(x)=0.
+```
+
+This is a finite exact stage11 core with169 nonlinear coordinates and26
+linear auxiliaries, or145 nonlinear coordinates on the fixed generic second
+jet slice. It does not require expanding the rational f6 or taking a
+Groebner basis. Further reduction to19 stage11 conditions requires working
+on an additional rank17 minor chart of A11; that rank statement and a chosen
+minor must be supplied if the19-equation version is used. Retaining all36
+conditions and26 affine auxiliaries preserves all rank strata and is safe.
+
+Finally define the three rational total-derivative vector fields on the169
+low coordinates. For ordinary Taylor coefficients,
+
+```
+V_i(p_m)=(m_i+1) p_(m+e_i),
+V_i(B_j,m)=(m_i+1) B_j,(m+e_i),
+V_i(c_k)=(k+1)c_(k+1) p_(e_i),
+V_i(d_k)=(k+1)d_(k+1) p_(e_i).
+```
+
+Whenever the right side has level6, substitute f6. Repeated application then
+constructs all higher coefficients. Existence still requires preservation of
+the low equations and all compatibility conditions, including commutation of
+the three vector fields. An algebraic Noetherian closure can, in principle,
+turn their differential closure into finitely many equations on a localization
+of the low-coordinate ring; neither the stabilization order nor those fully
+expanded equations have been computed here. The saved recurrence is an
+explicit handoff, not an all-order existence or nonexistence certificate.

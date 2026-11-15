@@ -68,5 +68,27 @@ packages, or direct git. Python only via `swarm/sw run X24`; at most one heavy j
 - A simpler Q2jet (the exported one) has an extra second-generation survivor: 7->2->1->0 rather than7->1->1->0.
   This is real degeneracy information; do not conflate the two fixed second jets. It is in rational_Z5.json.
 
-No live root computation. Helpers completing proof audits; next write finite-type theorem and reduce its finite
-core carefully, then decide whether a bounded elimination adds information.
+## Round 4 findings
+- **Theorem F proved, independently audited:** theorem.md Section3. At the explicitly saved nonzero769-minor
+  patch, structural tail26 gives ranktail676 and rankfull769, so level6 is rational in the5jet. Recenter using
+  `partial_i c_k=(k+1)c_(k+1)p_i` (and D), obtaining a closed rational169-state system. Formal/smooth germs on the
+  patch are uniquely determined by their fifth jet; smooth germs there are analytic. This covers an open subset
+  of Z5 with G,W,H!=0, not all U, and does not assert any actual solution enters it.
+- Independent full-column audit PASSED (`audit_finite.py`, runs/finite_type_audit.txt/json): all795 columns
+  separately computed by exact integer-convolution finite differences agree; selectedminor containsall93
+  level6columns, independent bottom-right Schurdet28933 mod32003; saved Z5 re-evaluates exactly overQ.
+- **All-order algebraic reduction proved:** all_order_core.md defines a localized ideal in169statevariables,
+  starting fromZ5,Schurconditions,507commutatorcomponents and closing under3rationalderivations. Noetherianity
+  gives finite stabilization. Guarded real zeros of the stableideal are equivalent to formal/analytic germs.
+  The stableideal is NOT computed; may be unit. Fixed2slice must be imposed AFTER differentialclosure.
+- New explicit models: generic2stage10 (145low+795high,116loweq+800higheq,degree<=4) and universal-base stage10
+  (169low+795high,125loweq+800higheq,degree<=12), each checked againstM19 at2primes. Universalrecurrence must
+  first undo clearing E1/Q byF before using certifiedrowindices. Exactrecipe + retainedminor give31literal
+  Schurconditions; files core_design.md, runs/core_recurrence_recipe.json, runs/core_retained_minor.json.
+- Stage11onpatch: 36Phi7 conditions affine in26stage10tailparameters. Retaining this affine system avoids any
+  unproved rank17 assumption. Full generation2/4 degeneracy-factor classification remains OPEN.
+- Read K1 brief as big-memory handoff model. Its vacuum14-variable Groebner job already exceeded6GB; our larger
+  undecided MHS core is prepared for handoff, not misrepresented as solved by counting or modular samples.
+
+Root has no live computation. Helper core preparing a polynomial29-parameter chart of the generic fixed2 Z5
+and its generic stage11 export; this is the last useful compactification. All mathematical proof/audit runs ended.

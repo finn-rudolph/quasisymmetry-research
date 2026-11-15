@@ -1,0 +1,36 @@
+{
+  "format": "X24 rational Schur and prolongation recipe v1",
+  "universal_stage10_manifest": "core_stage10_unfixed.json",
+  "generic_fixed_second_jet_manifest": "core_stage10_generic.json",
+  "rational_low_jet": "rational_generic_Z5.json",
+  "full_minor_certificates": "finite_type_certificates.json",
+  "retained_minor_certificate": "core_retained_minor.json",
+  "matrix": {"rows":800,"columns":795,"rank_on_patch":769,"free_tail_parameters":26},
+  "universal_low_state": {"variables":169,"retained_equations":125},
+  "fixed_generic_second_jet_low_state": {"variables":145,"retained_equations":116},
+  "row_conversion": "Reconstruct F from the variable coefficients of B. Divide the saved E1 and Q coefficient series by F using I_0=F0^-1 and I_m=-F0^-1 sum_(0<a<=m) F_a I_(m-a). E2 and E3 remain unchanged. Minor indices refer to these original M19 equations, not the saved denominator-cleared rows.",
+  "high_matrix": "M(x)=derivative of the retained level6..10 original rows with respect to level6..10 variables; b(x)=the same rows with those high variables set to zero. Affinity is exact.",
+  "schur": {
+    "I_J": "Use selected_global_rows and selected_global_columns of the retained minor certificate; interpret indices in the universal manifest ordering.",
+    "K": "The26 high columns not in J.",
+    "pivot": "Delta=det(M[I,J]) != 0",
+    "high_solution": "y[K]=eta; y[J]=-inverse(M[I,J])*(b[I]+M[I,K]*eta)",
+    "core": "b[I_complement]-M[I_complement,J]*inverse(M[I,J])*b[I]=0",
+    "core_count":31,
+    "sixth_level_recurrence": "Extract all93 level6 coordinates from high_solution. They are independent of eta on the proved rank patch. Call these rational functions f6(x)."
+  },
+  "stage11": {
+    "generator": "core_export.build(11,'unfixed'), or M19 Phi coefficients of degree7",
+    "substitution": "Insert high_solution from stage10 into the36 genuine Phi_7 coefficients; level6 is f6(x), so dependence on eta is affine.",
+    "safe_core": "low equations,31 stage10 Schur equations,36 equations A11(x)*eta+b11(x)=0 in26 affine auxiliaries",
+    "further_reduction": "A19-equation version requires an additional nonzero rank17 minor of A11; not assumed in this recipe."
+  },
+  "total_derivatives": {
+    "p_m": "V_i p_m=(m_i+1)*p_(m+e_i)",
+    "B_j_m": "V_i B_j,m=(m_i+1)*B_j,(m+e_i)",
+    "c_k": "V_i c_k=(k+1)*c_(k+1)*p_(e_i)",
+    "d_k": "V_i d_k=(k+1)*d_(k+1)*p_(e_i)",
+    "highest_level": "Replace every level6 coordinate by f6(x). Never freeze the first or second jet under total differentiation."
+  },
+  "limits": "Specified pivot chart only. Finite-type uniqueness is not existence. No Groebner decision or full differential-closure stabilization has been computed."
+}

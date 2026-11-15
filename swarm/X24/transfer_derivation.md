@@ -369,9 +369,7 @@ By Theorem T1 its next transfer is
 
     w.grad Delta psi_corr=-8 c h n t x^(n-1),
 
-which cancels (19). All lower rows remain zero. M19's complete
-extension lemma now supplies a level-(n+3) response, since its sole
-nonautomatic compatibility condition is zero. This proves Lemma R.
+which cancels (19). All lower rows remain zero. M19's symbol-cokernel decomposition now supplies a level-(n+3) response: the Ccal compatibility is zero as just shown, and the divergence syzygy is automatic. For a full solution background this is precisely M19's extension lemma. For a background known only through stage four, linearize M19 identity (I1): field and profile coefficient variations start at degree at least n-1 (the variation of F starts at n), and variations of differentiated profiles start at n-2. Background E1,E2,Q vanish through degree two, E3 through degree three, and div E1 through degree one. Therefore every product with a background residual lies above the degree-n syzygy being tested. Thus the same automatic-syzygy argument applies, and the full symbol cokernel is zero. This proves Lemma R.
 The proof does not need H nonzero; c h !=0 is already assumed in our
 normal-form regular patch, and the explicit formula (20) itself has
 no division by c h. QED.
@@ -400,3 +398,35 @@ nonzero rank minor into an open finite-type patch. A finite-field
 rank sample alone does not establish such openness, because ranks
 of the tail block could otherwise increase away from the sample.
 `runs/relabel_symbolic.txt` records the symbolic proof check.
+
+## 4. Remaining second-generation degeneracy: a bounded observation
+
+No universal factorization of the full second-generation rank is proved
+in this note. In particular, seven first-generation junk directions do
+not all die two levels later: Lemma R proves one always survives at
+least three generations. Any two-generation finite-type inference
+copied directly from the vacuum calculation is therefore false here.
+
+There is a structural reason to inspect `H(dp,dp)` as a further pivot.
+At an exact solution in the normal form, consider the infinitesimal
+pseudofamily
+
+    q=0, b=f(p)(u-CB),
+    delta C_profile=(1+C^2)f, delta D_profile=f'.
+
+Its leading vector, for `f=p^(n-1)/(n-1)`, is exactly (9).
+Direct algebra gives
+
+    delta(div B)=0, delta(B.grad p)=0,
+    delta Q=f[(1+C^2-|u|^2)/F]G.
+
+The coefficient in square brackets vanishes at the normalized base
+point. Since `|u|^2=(C^2+|grad p|^2)/F` and u annihilates p and F,
+
+    u(|u|^2)=-2 H(grad p,grad p)/F.
+
+Thus the transverse normalized strain `H11` enters the next variation
+of this residual. These are exact identities, but they are **not** a
+proof that `H11` is a factor of the reduced second-generation determinant:
+that determinant includes response corrections and quotienting by all
+other absorbed directions. Identifying those factors remains open.

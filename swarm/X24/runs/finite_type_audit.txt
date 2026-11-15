@@ -1,0 +1,12 @@
+Saved Z5 re-evaluated exactly over Q: all rows zero
+Independent finite-difference columns 100 / 795 seconds 0.22
+Independent finite-difference columns 200 / 795 seconds 0.4
+Independent finite-difference columns 300 / 795 seconds 0.58
+Independent finite-difference columns 400 / 795 seconds 0.76
+Independent finite-difference columns 500 / 795 seconds 0.95
+Independent finite-difference columns 600 / 795 seconds 1.2
+Independent finite-difference columns 700 / 795 seconds 1.38
+Independent finite-difference columns 795 / 795 seconds 1.56
+{"prime": 32003, "shape": [910, 795], "all_columns_checked": 795, "exact_integer_convolution": true, "exact_Q_low_rows_zero": true, "full_matrix_equal_to_imported_jacobian": true, "certificate_matrix_hash_matches": true, "selected_minor_dimension": 769, "selected_minor_contains_all_93_level6_columns": true, "independent_bottom_schur_determinant": 28933, "integer_safety_bound": 292900609144, "seconds": 2.326}
+PASS complete independent affine-column and selected-minor audit
+RETAINED CORE: exact rank769 minor; determinant 19223 remaining consistency rows31

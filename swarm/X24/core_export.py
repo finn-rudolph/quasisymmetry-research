@@ -131,8 +131,19 @@ class Series:
                 self.add(self.mul(a[0], b[1]), self.neg(self.mul(a[1], b[0])))]
 
 
-def fixed_value(kind, lev, comp, mon):
+def fixed_value(kind, lev, comp, mon, seed='simple'):
     """The rational Z2 seed, with all unlisted fixed coefficients zero."""
+    if seed == 'generic':
+        if kind == 'p':
+            return {(1,0,0):1,(2,0,0):1,(1,1,0):2,(0,2,0):3,
+                    (1,0,1):-1,(0,1,1):-1,(0,0,2):-1}.get(mon,0)
+        if kind == 'B':
+            data = [{(1,0,0):1,(0,1,0):1,(0,0,1):2},
+                    {(1,0,0):-4,(0,1,0):-2,(0,0,1):2},
+                    {(0,0,0):1,(1,0,0):1,(0,1,0):2,(0,0,1):1}]
+            return data[comp].get(mon,0)
+        if kind == 'c': return 2 if lev == 1 else 1
+        return 3
     if kind == 'p':
         return {(1,0,0):1, (0,1,1):-2, (0,0,2):-1}.get(mon, 0)
     if kind == 'B':
@@ -144,7 +155,7 @@ def fixed_value(kind, lev, comp, mon):
     return 0
 
 
-def build(stage):
+def build(stage, seed='simple'):
     C = Circuit(); R = Series(C, stage)
     cutoff = (stage+1)//2
     variables, coords = [], {}
@@ -155,8 +166,8 @@ def build(stage):
         columns += [('c', 0, (lev-1,))]
         if lev >= 2: columns += [('d', 0, (lev-2,))]
         for kind, comp, mon in columns:
-            if lev <= 2:
-                v = C.const(fixed_value(kind, lev, comp, mon))
+            if lev <= 2 and seed != 'unfixed':
+                v = C.const(fixed_value(kind, lev, comp, mon, seed))
             else:
                 i = len(variables)
                 name = f'{kind}{comp}_' + '_'.join(map(str, mon))
@@ -199,16 +210,40 @@ def build(stage):
             equations.append({'kind':'E3', 'level':lev, 'component':0,
                               'monomial':list(m), 'node':E3.get(m,C.zero), 'syzygy_drop':False})
     G = R.dot(B, R.grad(F))
-    W = C.add(C.mul(C.const(2), G.get((0,1,0),C.zero)),
-              C.mul(C.const(-4), G.get((1,0,0),C.zero)))
+    if seed == 'unfixed':
+        W = R.dot(B, R.cross(R.grad(F),R.grad(G))).get((0,0,0),C.zero)
+    else:
+        W = C.add(C.mul(C.const(2), G.get((0,1,0),C.zero)),
+                  C.mul(C.const(-4), G.get((1,0,0),C.zero)))
+    base = lambda f: f.get((0,0,0),C.zero)
+    F0, C0 = base(F), fields['c'][0]
+    gn = [base(v) for v in gp]
+    pn = [base(v) for v in N]
+    dF = [base(R.d(F,j)) for j in range(3)]
+    dN = [[base(R.d(N[i],j)) for j in range(3)] for i in range(3)]
+    cpminusd = C.add(fields['c'][1], C.neg(fields['d'][0]))
+    Hnum = []
+    for i in range(3):
+        for j in range(3):
+            first = C.mul(C.mul(C0,F0),C.add(dN[i][j],dN[j][i]))
+            second = C.mul(C0,C.add(C.mul(pn[i],dF[j]),C.mul(pn[j],dF[i])))
+            third = C.mul(C.mul(cpminusd,F0),C.add(C.mul(pn[i],gn[j]),C.mul(pn[j],gn[i])))
+            Hnum.append(C.add(C.add(first,C.neg(second)),C.neg(third)))
+    Hsq = C.zero
+    gsq = C.zero
+    for v in Hnum: Hsq=C.add(Hsq,C.mul(v,v))
+    for v in gn: gsq=C.add(gsq,C.mul(v,v))
+    guards = {'F0':F0,'C0':C0,'G0':base(G),'W0':W,'gradient_pressure_squared':gsq,
+              'normalized_strain_numerator_squared':Hsq,
+              'normalized_strain_numerator_entries':Hnum}
     low = [v for v in variables if v['level'] <= cutoff]
     high = [v for v in variables if v['level'] > cutoff]
-    low_eq = [e for e in equations if 2 < e['level'] <= cutoff and not e['syzygy_drop']]
+    low_eq = [e for e in equations if (0 if seed=='unfixed' else 2) < e['level'] <= cutoff and not e['syzygy_drop']]
     high_eq = [e for e in equations if e['level'] > cutoff and not e['syzygy_drop']]
     roots = [e['node'] for e in equations]
-    assert max(C.deg[r] for r in roots) <= (stage-1)//2
+    assert max(C.deg[r] for r in roots) <= (stage+2 if seed=='unfixed' else (stage-1)//2)
     assert max(C.highdeg[r] for r in roots) <= 1
-    return C, R, variables, equations, W, {
+    return C, R, variables, equations, W, guards, {
         'stage':stage, 'cutoff':cutoff, 'variables':len(variables),
         'low_variables':len(low), 'high_variables':len(high),
         'all_rows':len(equations), 'effective_low_rows':len(low_eq),
@@ -220,7 +255,7 @@ def build(stage):
     }
 
 
-def check(C, variables, equations, W, stage, prime, trials):
+def check(C, variables, equations, W, stage, prime, trials, seed='simple'):
     sys.path.insert(0, str(HERE.parent/'M19'))
     from cart import Cart
     import numpy as np
@@ -234,8 +269,9 @@ def check(C, variables, equations, W, stage, prime, trials):
         X = np.zeros(S.nunk, dtype=np.int64)
         for i, (kind,lev,comp,mi) in enumerate(S.cols):
             mon = S.R.mons[mi] if kind in ('p','B') else (mi,)
-            X[i] = (fixed_value(kind,lev,comp,mon) if lev<=2 else
+            X[i] = (fixed_value(kind,lev,comp,mon,seed) if lev<=2 and seed!='unfixed' else
                     values[vlookup[(kind,lev,comp,tuple(mon))]]) % prime
+        assert sum(int(X[S.cols.index(('B',1,j,0))])**2 for j in range(3))%prime, 'sample F0=0; change random seed'
         f = S.fields(X)
         expected = {'E1':[S.R.mul(f['F'],e) for e in f['E1']],
                     'E2':f['E2'],'E3':f['E3'],'Q':S.R.mul(f['F'],f['Q'])}
@@ -245,14 +281,17 @@ def check(C, variables, equations, W, stage, prime, trials):
             want = int(a[S.R.idx[tuple(e['monomial'])]]) % prime
             assert out[e['node']] == want, (it,e,out[e['node']],want)
         gg = S.adv(f['B'],f['F'])
-        wantW = (2*int(gg[S.R.idx[(0,1,0)]])-4*int(gg[S.R.idx[(1,0,0)]]))%prime
+        if seed == 'unfixed':
+            wantW = int(S.dot(f['B'],S.cross(S.grad(f['F']),S.grad(gg)))[0])%prime
+        else:
+            wantW = (2*int(gg[S.R.idx[(0,1,0)]])-4*int(gg[S.R.idx[(1,0,0)]]))%prime
         assert out[W] == wantW
-        assert not S.residual(X)[S.rowlev<=2].any()
+        if seed!='unfixed': assert not S.residual(X)[S.rowlev<=2].any()
     return {'prime':prime,'random_trials':trials,'all_rows_match_M19':True,
-            'ranktwo_matches':True,'fixed_Z2_verified':True}
+            'ranktwo_matches':True,'fixed_Z2_verified':seed!='unfixed'}
 
 
-def save(C, variables, equations, W, stats, checks, tag):
+def save(C, variables, equations, W, guards, stats, checks, tag, seed='simple'):
     outdir = HERE/'runs'; outdir.mkdir(exist_ok=True)
     chunks = []
     size = 25000
@@ -264,17 +303,30 @@ def save(C, variables, equations, W, stats, checks, tag):
         (outdir/fname).write_bytes(raw)
         chunks.append({'file':fname,'start':start,'count':min(size,len(C.nodes)-start),'bytes':len(raw)})
     # Compact metadata has no evaluated candidates and no solver conclusion.
+    seeddata = {'name':seed,'p':'x - 2*y*z - z^2',
+                'B':['2*y+2*z','-y+2*z','1+x+2*y+z'],
+                'C':'2','D':'0','fixed_levels':[1,2], 'G0':2,
+                'normalized_strain':'[[0,5/2,0],[5/2,0,0],[0,0,0]]'}
+    if seed == 'generic':
+        seeddata.update(p='x+x^2+2*x*y+3*y^2-x*z-y*z-z^2',
+                        B=['x+y+2*z','-4*x-2*y+2*z','1+x+2*y+z'],
+                        C='2+p', D='3',
+                        normalized_strain='[[4,-1,0],[-1,-4,0],[0,0,0]]')
+    if seed == 'unfixed':
+        seeddata = {'name':'unfixed','fixed_levels':[],
+                    'description':'All base coefficients remain variables; p(0)=0 is a pressure-origin convention, with profile coefficients recentered under translations.'}
     metadata = {
         'format':'X24 integer polynomial circuit v1',
         'coefficient_field':'Q (all circuit constants are integers)',
-        'seed':{'p':'x - 2*y*z - z^2','B':['2*y+2*z','-y+2*z','1+x+2*y+z'],
-                'C':'2','D':'0','fixed_levels':[1,2], 'G0':2,
-                'normalized_strain':'[[0,5/2,0],[5/2,0,0],[0,0,0]]'},
+        'seed':seeddata,
         'nodes':{'operations':{'c':'integer constant','v':'variable index','+':'sum of node IDs','*':'product of node IDs'},
                  'chunks':chunks},
         'variables':variables, 'equations':equations,
-        'ranktwo_guard':{'node':W,'formula':'8+4*B2_0_1_1-8*B2_1_0_1',
+        'ranktwo_guard':{'node':W,'formula':('B0 dot (grad F cross grad G)(0)' if seed=='unfixed' else ('84' if seed=='generic' else '8')+'+4*B2_0_1_1-8*B2_1_0_1'),
                          'instructions':'Adjoin one new variable sat and equation sat*W-1=0.'},
+        'regular_patch_guards':{'nodes':guards,
+                               'normalized_strain_denominator':'H_ij = numerator_ij/(2*C0*F0^2)',
+                               'instructions':'For the real regular patch require F0,C0,G0,W0,gradient_pressure_squared,normalized_strain_numerator_squared all nonzero. The squared norm guards are real equivalences; over C or F_p nonzero isotropic tensors can have zero squared norm.'},
         'affine_core':{'instructions':'Set variables with level>cutoff to zero to obtain b(z). Derivatives of roots with respect to those variables give M(z). Require low rows=0 and rank M=rank [M|-b]; no generic-rank assumption.',
                        'drop_rule':'syzygy_drop rows may be omitted only together with all lower-level equations and Q rows.'},
         'statistics':stats,'checks':checks,
@@ -290,6 +342,7 @@ def save(C, variables, equations, W, stats, checks, tag):
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument('--stage',type=int,default=11)
+    ap.add_argument('--seed',choices=['simple','generic','unfixed'],default='simple')
     ap.add_argument('--prime',type=int,default=32003)
     ap.add_argument('--also-prime',type=int,action='append',default=[])
     ap.add_argument('--trials',type=int,default=2)
@@ -298,11 +351,11 @@ def main():
     assert 4<=args.stage<=11
     assert '/' not in args.tag and '..' not in args.tag
     t=time.monotonic()
-    C,R,var,eq,W,stats=build(args.stage)
+    C,R,var,eq,W,guards,stats=build(args.stage,args.seed)
     print(json.dumps({'build':stats,'seconds':round(time.monotonic()-t,3)}),flush=True)
-    checks=[check(C,var,eq,W,args.stage,p,args.trials)
+    checks=[check(C,var,eq,W,args.stage,p,args.trials,args.seed)
             for p in [args.prime]+args.also_prime]
-    path,nbytes=save(C,var,eq,W,stats,checks,args.tag)
+    path,nbytes=save(C,var,eq,W,guards,stats,checks,args.tag,args.seed)
     print(json.dumps({'checks':checks,'manifest':path,'compressed_node_bytes':nbytes,
                       'seconds':round(time.monotonic()-t,3)}),flush=True)
 

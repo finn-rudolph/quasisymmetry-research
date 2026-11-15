@@ -1,0 +1,17 @@
+{
+  "prime": 32003,
+  "shape": [
+    910,
+    795
+  ],
+  "all_columns_checked": 795,
+  "exact_integer_convolution": true,
+  "exact_Q_low_rows_zero": true,
+  "full_matrix_equal_to_imported_jacobian": true,
+  "certificate_matrix_hash_matches": true,
+  "selected_minor_dimension": 769,
+  "selected_minor_contains_all_93_level6_columns": true,
+  "independent_bottom_schur_determinant": 28933,
+  "integer_safety_bound": 292900609144,
+  "seconds": 2.326
+}
