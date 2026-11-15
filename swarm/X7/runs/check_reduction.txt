@@ -1,0 +1,6 @@
+div True
+curl True
+a True
+force True
+helicity True
+Exact general rotation/screw reduction verified.

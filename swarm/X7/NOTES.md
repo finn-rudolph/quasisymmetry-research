@@ -1,7 +1,8 @@
 # X7 notes
 
-Status: active, round 2. Lemmas 1-3 proved in theorem.md; vacuum example checked
-symbolically. No computations running. Full S_b classification remains open.
+Status: active, round 3. Lemmas 1-4 and Proposition 5 in theorem.md; exact
+vacuum and general screw reductions checked. MHS/vacuum checkpoint audits
+finished. No computations running. Full weak/rank-one classification open.
 
 ## Scope and decisions
 - Write only in X7; Python only through `swarm/sw run X7`; no network/packages.
@@ -42,3 +43,31 @@ This does not by itself set D=0; derive the remaining geometry carefully.
 - Exact checker check_vacuum.py: all field identities passed on first run;
   the initial strain sample accidentally had F'=0. Moved the sample from
   z=0 to z=1; this is a checking-point correction, not a field change.
+
+## Round 2 results
+- Lemma 4: equivalent two-dimensional equations for ANY translational,
+  rotational or screw pressure-shifting QS-MHS germ. C,D constants;
+  strong iff D=0. General screw formulas symbolically verified by
+  check_reduction.py (all identities zero).
+- Proposition 5: the regular strong translation branch is exactly X4's
+  eight-dimensional magnetic family. New completeness step: Kp!=0 makes
+  the planar projections independent, so every such pair enters M14's
+  chart and X4's already proved Lemma R applies. Weak D!=0 not classified.
+- audit_mhs.py completed 23 checkpoints (~16 s). New Cartesian Taylor
+  Killing matrix with physical scale 1/|u0|, plus original X5 chart test.
+  Controls ~1e-15; M15/X5 valley checkpoints have substantial defects;
+  b1 endpoint falls .082 -> .049 but invariant cross grows 2.99 -> 3.55.
+  No finite saved endpoint has reached S_b. A limiting drift is not excluded.
+- audit_vacuum.py completed 10 JSON checkpoints (~2 s), |B0|=||grad B0||=1.
+  d27 defect .0285 -> .000567 while invariant cross .165 -> .0413;
+  b3 defect .000851 -> .000172 and strain .00384 -> .000959.
+  Vacuum searches show attraction towards symmetry/degeneracy; no zero,
+  and the finite endpoints remain rank two and non-Killing numerically.
+- Raw evidence: runs/{mhs,vacuum}_audit.{json,txt}. Every imported module
+  was inspected for write-on-import behavior; no other lane was modified.
+
+## Next round
+1. Finish force-free reduction and identify further exact members if possible.
+2. Test low-complexity solutions of the weak translational flatness equation.
+3. Document jet-placement bounds and the retrospective comparison clearly.
+4. Do not begin task 4's large search unless the first three tasks are finished.

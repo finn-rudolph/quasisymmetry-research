@@ -102,6 +102,120 @@ local solution is H=F(dq+cw). Conversely these conditions and vacuum
 give L_u B-flat=d(u.B)=0, hence strong QS and a local flux function.
 The arbitrary-function family is therefore exact, not an ansatz only.
 
+## Lemma 4. Complete two-dimensional reduction for transverse MHS S_b
+
+Let K be a nonzero Euclidean Killing field, L=K.K and
+tau=K.curl K (constant). On a local quotient patch every invariant
+divergence-free B has potentials H,I with KH=KI=0 and
+
+    B=(grad H cross K+I K)/L,
+    Q=J.K=-L div(grad H/L)+tau I/L,
+    J=(grad I cross K+Q K)/L,
+    b=(|grad H|^2+I^2)/L.
+
+The complete reduced equations for a pressure-shifting regular weak-QS
+MHS field are, for constants a!=0,C!=0,D,
+
+    B(I)=a,
+    d[(Q dH-I dI)/L+a K-flat/L]=0,                       (4.1)
+    (grad H.grad I+I Q)/L=-C-D b.                       (4.2)
+
+Non-Killing u=-J-D B is then an explicit condition to check. Strong QS
+is exactly D=0 in this transverse setting. These are an equivalent
+two-variable system, not its general solution or a dimension theorem.
+
+Proof. Invariance and div B=0 give curl(K cross B)=0, so locally
+K cross B=grad H and KH=0. I=B.K gives the decomposition. For a
+Killing field, curl(K/L)=tau K/L^2; differentiating the decomposition
+gives the displayed curl and Q. (Alternatively K cross J=grad I
+follows directly by differentiating I and using [K,B]=0.) Cross and
+dot multiplication give
+
+    (J cross B)-flat=(Q dH-I dI)/L+B(I) K-flat/L,
+    J.B=(grad H.grad I+I Q)/L.
+
+Lemma 1 gives B(I)=K(p)=a constant and C,D constant. Conversely
+(4.1) supplies p locally by the Poincare lemma, with Kp=a. Define
+u=-J-D B. Then div u=0, B cross u=grad p and u.B=C by (4.2).
+Curling force balance gives [u,B]=0. Also
+L_u B-flat=(J cross u)-flat+dC=-D dp; applying this to B gives
+u(b)=0. Thus the entire pressure-normalised QS system holds. QED.
+
+Explicit quotient formulas:
+
+* Translation K=partial_z: L=1, B=(H_y,-H_x,I), Q=-Delta H,
+  B(I)=H_y I_x-H_x I_y=a. Closure of the transverse force gives
+  Delta H=f(H) and p=a z-P(H)-I^2/2, P'=f. Equation (4.2) is
+  grad H.grad I=f(H)I-C-D(|grad H|^2+I^2).
+* Rotation/screw K=partial_phi+h partial_z, v=z-h phi,
+  L=r^2+h^2, tau=2h:
+
+      Q=-[H_rr+(1/r-2r/L)H_r+(L/r^2)H_vv]+2h I/L,
+      B(I)=(H_r I_v-H_v I_r)/r=a,
+      p=a phi+q(r,v),
+      dq=(Q dH-I dI+a h dv)/L,
+      grad H.grad I=H_r I_r+(L/r^2)H_v I_v.
+
+  These include pure rotation at h=0. The multivalued pressure in the
+  rotation case prevents a global extension around full Killing orbits
+  when a!=0, but it does not rule out a local germ.
+
+For translation an additional first integral is useful. Write
+W=|grad H|^2 in coordinates (H,I), valid since their Jacobian is -a.
+The Euclidean area density in these coordinates is constant, so
+
+    f(H)=Delta H=partial_H W+partial_I(grad H.grad I).
+
+Substitution gives W_H-D W_I=2D I. Equivalently
+
+    b=W+I^2=Q0(I+D H),                                  (4.3)
+
+for one function Q0. The covariant planar metric is explicitly
+
+    g=(1/a^2)[(a^2+T^2)/W dH^2-2T dH dI+W dI^2],
+    T=f(H)I-C-D(W+I^2).
+
+Its Gaussian curvature must vanish, W>0. Conversely a flat positive
+metric of this form, with (4.3), locally develops into the Euclidean
+plane and gives the reduced translational solution. Thus f,Q0 are
+subject to a scalar flatness identity, not two arbitrary free functions.
+
+## Proposition 5. X4's family is the entire regular STRONG translation branch
+
+Assume all hypotheses of Lemma 1, K=partial_z, Kp!=0, C!=0,
+strong QS and u non-Killing. Then, up to Euclidean motions and local
+coordinate branches, B is X4's family
+
+    B=A e_phi+A alpha r(phi+k log r+ell)e_z,
+    p=A^2[alpha z-log r-alpha^2 r^2(phi+k log r+ell)^2/2],
+    u=-curl B,       A alpha k!=0.
+
+Proof reducing completeness to the already proved X4 Lemma R. Lemma 1
+gives u=-J, so both u and n=B/|B| are z-independent. Their planar
+projections are independent: det(Bbar,ubar)=Kp!=0. They commute,
+ubar is divergence-free, and S_u n=0. Thus they admit precisely the
+planar (s,t) chart constructed in M14/counterexample.md. On an open
+patch where n_z!=0 choose its sign so h>1 and g=sqrt(h^2-1).
+Such patches are dense: B(B_z)=Kp!=0 prohibits B_z vanishing on
+an open set. If the M14 function F were constant on an open set,
+grad u_z=0 and Sbar nbar=0. Since Sbar is symmetric traceless in
+two dimensions and nbar!=0, Sbar=0; hence u would be Killing there.
+On the non-Killing patch F is nonconstant. The twist is
+n.curl n=(J.B)/b=-C/b!=0. Moreover u(p)=0, so all hypotheses of
+X4/force_balance.md, Lemma R, hold. That complete reduction forces
+b_M14,G_M14 constant, h g'=constant, F'=constant times F^2 and
+constant amplitude, and integrates to the displayed field. X4's
+Lemma E verifies the converse. Across B_z=0 the same explicit local
+formula extends smoothly, with constants fixed on either adjacent
+patch. This proves the claimed regular non-Killing branch. QED.
+
+Parameter count: eight for B before Euclidean quotient, three intrinsic
+constants plus a five-dimensional Euclidean orbit; pressure adds one
+irrelevant additive constant. In X5's b0=e_s0=1 chart, fixing motions
+and scale leaves its three marked-point/family parameters, whose low
+jet differential has rank three at the tested seed. This final jet-rank
+statement is numerical (X5), not an exact dimension of all S_b.
+
 ## What is not yet proved
 
 Lemmas 1-3 do not classify every pressure-shifting rotation/screw MHS
