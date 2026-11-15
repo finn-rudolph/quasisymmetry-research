@@ -212,3 +212,130 @@ chi_t=H+z(1-t Psi/2) is harmonic for every t, no assertion is made that
 it admits an exact normalized witness for t != 0. The parent lane is
 testing nonlinear compatibility; this note establishes only the exact
 linear results above.
+
+## 6. A smooth ten-parameter exceptional family through the seed
+
+**Proposition 4.** The symmetric translation germs supplied by
+Proposition 1 form, near (11), a smooth ten-dimensional family of
+normalized witness germs. Their stage-L images are embedded smooth
+ten-dimensional manifolds for L>=4. This counts the full Cartesian
+jets, before any rotation or scaling quotient. It does not assert
+that this family exhausts Exc near (11).
+
+**Proof and explicit parametrization.** First fix the nonzero
+translation K and choose a smoothly varying orthonormal frame with
+third direction along K; b=1/|K| in that frame. Suppress additive
+constants by using w=(H-H0)+i(Psi-Psi0), so the base coordinate is w=0.
+Write h=Re w and t=Im w. Normalize Q(0)=1. For five real parameters
+A,B,gamma,D,kappa define
+
+    C_k(x)=sum_{n>=0} k^n x^(2n)/(2n)!,
+    S_k(x)=sum_{n>=0} k^n x^(2n+1)/(2n+1)!,
+    T_k(x)=sum_{n>=0} k^n x^(2n+2)/(2n+2)!,
+    P(h)=A C_kappa(h)+B S_kappa(h),
+    Q(t)=C_{-kappa}(t)+gamma S_{-kappa}(t),
+    alpha=P Q.
+
+These series are analytic also when kappa crosses zero. The unique
+holomorphic a having real part alpha and imaginary part D at 0 is
+
+    a(w)=A+iD+(B-i A gamma)S_kappa(w)
+                   +(kappa A-i B gamma)T_kappa(w).     (16)
+
+One can check its real part from the addition identities for C,S;
+alternatively both real parts are harmonic and have the same Cauchy
+data at t=0. Choose an additional complex parameter q0 != 0 and set
+
+    q(w)=q0 exp(integral_0^w a(t)dt).
+
+The ODE dw/dzeta=q(w), w(0)=0 has a unique analytic solution. Its real
+part is the desired harmonic profile, with its constant suppressed.
+This gives seven real profile parameters. The original seed is
+
+    (A,B,gamma,D,kappa,q0)=(1,1,0,1,0,1).
+
+Near it A != 0, and the seven parameters are recovered analytically
+from the degree-four profile jet:
+
+    q0=w'(0),
+    A=Re a(0),   D=Im a(0),
+    B=Re a'(0),  gamma=-Im a'(0)/A,
+    kappa=Re a''(0)/A.
+
+Here a=q_w/q is computed from the profile by changing from zeta to
+w; computing a'' needs only its degree-four jet. This proves that
+the profile family is embedded and seven-dimensional. At the base,
+
+    G=2|q0|^4 A,
+    W=4b|q0|^8(A^2 gamma+D B),                         (17)
+
+so U holds on an open parameter neighborhood of the seed.
+
+Allowing arbitrary nonzero translation K adds three parameters.
+X15's witness-uniqueness lemma on U, or simply the retained u=K jet,
+recovers them. A smooth transverse orthonormal frame can be selected
+locally as K varies, and its in-plane choices merely reparametrize
+q0 and the profiles. Thus the total dimension is 3+7=10. QED.
+
+For rational A,B,gamma,D,kappa and q0 in Q(i), all Cartesian Taylor
+coefficients are rational. A convenient coefficient recurrence for
+a(w)=sum a_n w^n follows from a'''=kappa a':
+
+    a0=A+iD,  a1=B-i A gamma,
+    a2=(kappa A-i B gamma)/2,
+    a_{n+2}=kappa a_n/((n+2)(n+1)), n>=1.               (18)
+
+Combine this with dw/dzeta=q and dq/dzeta=a(w)q^2.
+No assertion about rotational or screw generators is implied by this
+translation-family count. Nor may arbitrary highest-level N_L tails
+be added to obtain an exceptional family: such finite tails can change
+the next compatibility conditions and the extra kernel.
+
+## 7. A second exact rational profile
+
+The exceptional family is not confined to alpha depending on H. Take
+absolute w0=1+i, q0=1 and
+
+    dw/dzeta=q,  dq/dzeta=-i w q^2,
+    q=exp(-i(w^2-w0^2)/2),
+    chi=z+Re w,  K=partial_z.
+
+Then a=-i w, alpha=Psi and beta=-H. An explicit non-Killing mode is
+
+    v_z=-1/Psi,
+    v_x+i v_y=1/(Psi q)+zeta,
+    h=B.v=Re(q zeta),   f=-z h.                        (19)
+
+Indeed R=-1/Psi has R'=Psi^{-2}, and in formula (7) choose C=zeta(w).
+Then q C'=1 and -R alpha=1, verifying both (6) and (8). Corollary 2
+proves all linearized equations. At the base G=2,W=4 and the mixed
+strain grad Psi/(2Psi^2) is nonzero. These are again rational Cartesian
+jets because the displayed polynomial ODE has Q(i) initial data.
+No nonlinear assertion is made for this second profile.
+
+## 8. Invariant witness variations at other Killing generators
+
+**Lemma 5.** Let K be any nonvanishing Euclidean Killing field with
+K chi=1 and Delta chi=0. Every real analytic v in V(grad chi) with
+[K,v]=0 is the witness variation of a local analytic solution of the
+full linearized system.
+
+**Proof.** Put h=B.v. The contraction identity makes h harmonic;
+Killing invariance of B,v and of the metric makes K h=0. Choose local
+analytic coordinates (y1,y2,t) with K=partial_t. Then Delta t and
+grad t.grad h are K-invariant, since [K,Delta]=0 and Lie_K g=0.
+Set f=-t h+g(y1,y2). The equation Delta f=0 reduces to
+
+    Delta g=2 grad t.grad h+h Delta t.
+
+On invariant functions this is a local analytic elliptic equation in
+the two quotient variables, with analytic invariant right side. Choose
+any analytic Cauchy data on a noncharacteristic curve; the analytic
+Cauchy-Kowalevski construction gives a local analytic g. Now Kf=-h,
+so X15 LM1 gives the full linearized system. QED.
+
+This is a generalized zero-mode statement, not a claim that such v
+exists for every rotation or screw. For the translation example (12),
+partial_z v=0 while partial_z f=-Psi/2 is a symmetric potential
+variation; thus the non-Killing infinitesimal direction is missed by
+an analysis restricted to ordinary zero eigenmodes.

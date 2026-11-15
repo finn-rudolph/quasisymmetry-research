@@ -148,3 +148,31 @@ for unrestricted deformations. The determinant used here first detects
 a ninth power of the affine-family parameter in its highest-z term;
 lower coefficients may obstruct sooner. Arbitrary harmonic corrections
 at order two or higher are not covered by this lemma.
+
+**Corollary (all affine-z formal continuations of this tangent are
+excluded).** There is no formal parameter family of E solutions whose
+potential has the form
+
+    chi_t=h_t(x,y)+z k_t(x,y),
+    chi_0=a+z,   [t]chi_t=-z b/2,
+
+even allowing arbitrary planar harmonic higher coefficients in h_t,k_t.
+
+Proof: For any planar harmonic k define
+
+    P=|grad k|², Q=grad k . grad P, R=grad k . grad Q,
+    C(k)=det [[P_x,P_y,2P],[Q_x,Q_y,3Q],[R_x,R_y,4R]].
+
+The same leading-z argument proves [z^8]T=C(k), independently of h.
+The expression C is a differential polynomial homogeneous of degree 9
+in derivatives of k, with no dependence on the additive constant of k.
+Indeed the three rows have degrees 2,3,4. Here
+
+    k_t=1-t b/2+O(t²),
+
+so C(k_t)=(-t/2)^9 C(b)+O(t^10). The lemma gives
+C(b)=-16aA^7, nonzero near a=1. Therefore the required identity T=0
+fails at parameter degree 9. This argument works for formal series and
+a fortiori for analytic parameter families. It does not constrain a
+general family whose higher coefficients acquire quadratic or higher
+z dependence.

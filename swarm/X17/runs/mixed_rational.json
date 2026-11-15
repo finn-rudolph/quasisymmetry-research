@@ -1,0 +1,11 @@
+{
+  "L": 10,
+  "jacobian_rank": 735,
+  "TN_augmented_rank": 736,
+  "TN_dimension": 44,
+  "mixed_rank": 14,
+  "mixed_augmented_rank": 15,
+  "pure_forcing_outside_mixed": true,
+  "arithmetic": "exact Q fmpq_mat",
+  "seconds": 3.116844892501831
+}

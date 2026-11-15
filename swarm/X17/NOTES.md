@@ -77,3 +77,31 @@ All runs currently ended. Next: analytic parameter count, singular-tail
 geometry, exact mixed-map audit, then either nonlinear local rigidity or
 an explicit remaining branch equation. More general exceptional profiles
 must not be conflated with the single Gaussian seed.
+
+## Round 3: nonlinear rigidity at the explicit all-order exception
+
+The proof has closed at the Gaussian seed. `mixed_rational.py` exact
+FLINT Q row reductions give J10 rank735, mixed749, mixed+pure750;
+TN dimension44. All runs ended in seconds; no numeric tolerance used.
+
+`tail30.md` constructs an exact embedded dimension30 exceptional family
+inside N10: exceptional symmetric germ family10 + persistent stream/A
+level9 tails5 + arbitrary level10 symbol15. Normalize the extra mode's
+level1 to zero by subtracting an exceptional-family tangent (its stage1
+map is onto). The only tail interaction is level10, whose transfer
+variation is z-free, hence absorbed by a stream correction. Thus every
+point of the30-family has an extra nonzero-strain kernel vector.
+
+`structural.md` TheoremS5 proves divided-equation rigidity: select735
+rows -> M45; N44 is a hypersurface a=0; remaining equations a*h.
+Dh rank15 by exact mixed/pure ranks, and its zero set contains the
+explicit30-family. IFT forces h=0 only within a=0; hence Z10=N10
+near the seed. Formal version uses a² in the analytic equation ideal.
+`theorem.md` Theorem3 consolidates every ingredient and scope.
+
+This is nonlinear rigidity at an actual point of Exc (every R_L fails),
+not merely second-order exclusion and not a universal Exc theorem.
+Parent and structural/screw subagents audited the tail argument;
+translation subagent is doing one more independent critique.
+Next: parameterized exact tests of other parts of the known exceptional
+translation family, then report what remains unclassified honestly.
