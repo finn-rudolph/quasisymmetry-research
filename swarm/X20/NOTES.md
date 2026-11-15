@@ -88,3 +88,26 @@ No nonlinear branch or nonlinear rigidity at exceptions claimed yet.
   Exact rational nonlinear assembly delegated to strain_reduction, waiting
   for exclusive heavy slot. Short symbolic invariant-mode classification
   for rotation completed; proof being appended by axisymmetric subagent.
+
+## Round 3 update
+
+- L12 modular job finished: rotation1495/1526/1527, translation1495/1520/1521
+  (J/mixed/mixed+pure, both primes). Corresponding divided dimensions42/48.
+- Exact Q L10 BOTH seeds: J900, mixed916, mixed+pure917, by independent
+  fmpq row reductions. Thus EVERY nonzero transverse first tangent is
+  obstructed at second order even allowing all symmetric tangents.
+  q_obstruction.md, q_arithmetic.py/q_mixed.py, runs/q_mixed*.
+  Complete rerun of rotation with all Hessian-column audits active under
+  subagent strain_reduction, exclusive heavy slot; root launches no Python.
+- Rotation-invariant V(B) classified exactly over Q(h): only axial
+  translation/rotation and displayed mode. 20x20 prolonged scalar system,
+  nonzero factored19-minor on whole real patch, pressure_exception.md Sec8,
+  invariant_pressure_modes.py and symbolic outputs. All its jobs ended.
+- Axis family is submersive onto6 level1 data (explicit inverse); same7
+  persistent tails should give D_L dimensionL+20. Root plans L14 modular
+  divided-rank test after exclusive Q job ends; matching rank50 there
+  would close nonlinear rotation by geometric upper bound and X17 S5.
+- Translation D_L dimension2L+22 remains two short atL11/12. Possible
+  extra highest-pressure-profile parameters under audit, not yet proved.
+- theorem.md records proved structural/existence/rank/quadratic results;
+  no full nonlinear exception rigidity claimed yet.

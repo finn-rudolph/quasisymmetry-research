@@ -39,6 +39,14 @@ def matrix(n):
 
 if '--symbolic' in sys.argv:
  from sympy.polys.matrices import DomainMatrix
+ f=s.Function('f')(R,z); t=s.sqrt(4*z*z-2*R*R)
+ zr=-R*s.diff(f,z)-(4*z*z-R*R)*s.diff(f,R)/(2*z)
+ zz=-2*f-R*s.diff(f,R)
+ qr=-4*z*f/(R*t)-(4*z*z+R*R)*s.diff(f,R)/(2*z*t)
+ qz=4*f/t+(4*z*z+R*R)*s.diff(f,R)/(R*t)
+ expressions=[sum(c*s.diff(f,R,b[0],z,b[1]) for b,c in op.items()) for op in ops]
+ assert s.simplify(2*z*z*(s.diff(zr,z)-s.diff(zz,R))-expressions[0])==0
+ assert s.simplify(2*z*z*R*R*t*(s.diff(qr,z)-s.diff(qz,R))-expressions[1])==0
  h=s.symbols('h')
  point={R:s.Integer(1),z:h}
  A,cols,names=matrix(5)

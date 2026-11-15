@@ -1,0 +1,3 @@
+Q AD profiles assembled
+Q Jacobian assembled 70 101 0.07889461517333984
+all rational Jacobian/strain columns match two independent modular AD matrices 0.23450231552124023

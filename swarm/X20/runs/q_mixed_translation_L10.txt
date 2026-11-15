@@ -1,0 +1,8 @@
+Q AD profiles assembled
+Q Jacobian assembled 1045 964 7.890517950057983
+all rational Jacobian/strain columns match two independent modular AD matrices 11.716447114944458
+Q kernel 900 64 strain rank 1 TN dimension 63 14.771878242492676
+Q AD profiles assembled
+every rational mixed/pure Hessian column matches independent modular AD at two primes 25.798403024673462
+Q mixed Hessian assembled 25.823033094406128
+{"case": "translation", "L": 10, "jacobian_rank": 900, "nullity": 64, "normalized_strain_rank": 1, "symmetric_tangent_dimension": 63, "mixed_augmented_rank": 916, "mixed_pure_augmented_rank": 917, "pure_outside_all_mixed": true, "arithmetic": "exact Q fmpq_mat", "two_prime_full_Jacobian_AD_audit": true, "two_prime_full_Hessian_AD_audit": true, "seconds": 48.70494198799133}

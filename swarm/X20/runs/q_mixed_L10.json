@@ -1,0 +1,14 @@
+{
+  "case": "rotation",
+  "L": 10,
+  "jacobian_rank": 900,
+  "nullity": 64,
+  "normalized_strain_rank": 1,
+  "symmetric_tangent_dimension": 63,
+  "mixed_augmented_rank": 916,
+  "mixed_pure_augmented_rank": 917,
+  "pure_outside_all_mixed": true,
+  "arithmetic": "exact Q fmpq_mat",
+  "two_prime_full_Jacobian_AD_audit": true,
+  "seconds": 91.49595975875854
+}

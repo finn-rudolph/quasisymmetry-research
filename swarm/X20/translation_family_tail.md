@@ -11,7 +11,7 @@ Start with any member of X17's exceptional translation harmonic family
 Write its translation generator K, `ell=|K|^2`, and use a fixed local
 orthonormal frame with `K=k e_z`, `k>0`. Its vacuum field is
 
-    B_vac=(grad H,1/k),  s=-(T-T0)/k, H+iT holomorphic,
+    B_vac=(grad H,1/k),  s=-k(T-T0), H+iT holomorphic,
     B_vac cross K=grad s, B_vac.K=1.
 
 Replace it by
