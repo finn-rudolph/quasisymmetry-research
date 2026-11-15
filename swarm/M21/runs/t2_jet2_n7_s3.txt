@@ -1,0 +1,12 @@
+n 7 block (449, 378) generic kernel 19
+selection 11 degree 103 (npts 110) time 7.7
+selection 22 degree 103 (npts 110) time 14.3
+selection 33 degree 103 (npts 110) time 20.9
+gcd degree 15
+gcd factor pattern (degree, mult): [(1, 1), (2, 1), (2, 1), (2, 2), (2, 3)]
+irreducible factors of the gcd and the candidates they divide:
+  degree 1 mult 1 -> ['W0']
+  degree 2 mult 1 -> ['disc(S|u0perp)']
+  degree 2 mult 1 -> ['W0']
+  degree 2 mult 2 -> ['disc(H|B0perp)']
+  degree 2 mult 3 -> ['K_F = |gF|^2|B|^2 - G^2']

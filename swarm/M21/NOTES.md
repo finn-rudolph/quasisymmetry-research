@@ -1,7 +1,9 @@
 # M21 NOTES (vacuum stage 10 on U: structure / identity among the 28 conditions)
 
-Status (15 Nov, R1): Lemma A found and checked (strain form of the conditions, linear in the strain). Working on the
-structure of absorbed / non-absorbed conditions and the second-generation transfer. Stage 10 on U not decided.
+Status (15 Nov, R3): theorem.md has Lemma A, A' (strain form, linear in S), Lemma B (non-absorbed conditions), Lemma C1
+(ridge junk killed at second generation iff W != 0, all n >= 5, proved), Prop. C2 (all five junk: pivots W0, strain quadric,
+umbilic, K_F; exact mod p n = 6,7,8, CLAIM), Cor. D (finite type). Stage 10 on U not decided. Next: isotropic junk in
+closed form; the umbilic stratum.
 
 ## Results so far
 - **Lemma A (strain form; proof below, numerical check e1_check.py at X3's certified stage-9 centre: |Phi_6 - Xi_6| = 9e-12
@@ -54,6 +56,17 @@ structure of absorbed / non-absorbed conditions and the second-generation transf
 - Consequence (for the levels checked): at stage n+2 the level-n unknowns are uniquely determined by the lower levels
   (the stage is affine in levels n..n+2, and the direction space projects to zero on level n).
 
+- n = 7, 8: same divisor W0 * disc(S|u0perp) * disc(H|B0perp)^2 * K_F^3 (runs/t2_jet2_n7_s3.txt, n8_s4.txt).
+- Lemma C1 proved by hand for all n >= 5 and checked exactly (ridge_check.py, n = 6, 7, 9): explicit response and
+  T2(ridge) = -(1/2) n(n-1)(n-2) |h|^2 W0 z l^(n-3) mod P(x,y).
+- umb_rank.py: at umbilic 3-jets (H11 = H22, H12 = 0 in normal form) the surviving level-n dims after 1, 2, 3
+  generations are 5, 2, 0 (n = 5..8) instead of 5, 0, 0.
+- e3_fiber.py (float): the fibre of Z_9 over a fixed 2-jet (2-dim in level-3 coordinates) is curved (off-plane
+  deviation ~ 3..30 eps^2): the 14-dim family of 3-jets has no affine structure in these coordinates.
+- Reading of the known stage-10 zeros: they all sit on pivot loci: Sym (strain quadric = 0), M18's stellarator jets
+  (G = 0, i.e. a H13 = 0), X7's magnetically symmetric germs (W = 0). The remaining pivot locus inside U is the umbilic
+  one (codim 2): not explored by any search so far.
+
 ## Plan
-1. Verify the pivots for n = 7, 8; write Lemma B (non-absorbed conditions) and the finite-type statement in theorem.md.
+1. Isotropic junk (J1, J2, A-part) in closed form for all n (plane waves, sympy).
 2. What happens on the degeneracy hypersurface (third generation); exact reduced model of stage 10.

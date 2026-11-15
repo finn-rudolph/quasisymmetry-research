@@ -82,14 +82,15 @@ def interp(pts, vals):
 
 
 degb = int((rlev[rows] == n + 1).sum()) + 2 * int((rlev[rows] == n + 2).sum())
-npts = min(degb, 2 * nc) + 5
+npts = int(os.environ.get('M21_NPTS', min(degb, 2 * nc) + 5))
 t0 = time.time()
 polys = []
 for sd in (11, 22, 33):
     pts, vals = detpoly(sd, npts)
     P_ = interp(pts, vals)
     polys.append(P_)
-    print('selection', sd, 'degree', P_.degree(), 'time', round(time.time() - t0, 1), flush=True)
+    print('selection', sd, 'degree', P_.degree(), '(npts %d)' % npts, 'time', round(time.time() - t0, 1), flush=True)
+    assert P_.degree() < npts - 3, 'increase M21_NPTS'
 g = polys[0].gcd(polys[1]).gcd(polys[2])
 print('gcd degree', g.degree())
 fac = g.factor()[1]
