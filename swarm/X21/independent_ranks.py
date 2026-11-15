@@ -147,10 +147,11 @@ class Vacuum:
         return (np.concatenate([a.v[self.R.degree<=d] for a,d in rows]),
                 np.concatenate([a.d[self.R.degree<=d] for a,d in rows]))
 
-    def strain(self):
-        return np.array([(self.R.deriv(self.maps[i+1],j)[0]+
-                          self.R.deriv(self.maps[j+1],i)[0])%self.p
-                         for i in range(3) for j in range(i,3)])
+    def strain(self,order=0):
+        sel=self.R.degree<=order
+        return np.concatenate([(self.R.deriv(self.maps[i+1],j)[sel]+
+                                self.R.deriv(self.maps[j+1],i)[sel])%self.p
+                               for i in range(3) for j in range(i,3)])
 
 
 class MHS:
@@ -167,7 +168,7 @@ class MHS:
             old[name,k,S.R.mons[m] if name in ('p','B') else m]=int(x[j])
         return np.array([old[c] for c in self.columns],dtype=np.int64)
 
-    def evaluate(self,x):
+    def evaluate(self,x,strain=False):
         R=self.R;p=self.p
         def field(name,k):
             v=R.zero();d=np.zeros((R.n,self.n),dtype=np.int64)
@@ -194,8 +195,19 @@ class MHS:
         tangent=sum(B[k]*gp[k] for k in range(3))
         qs=sum(H[k]*F.der(k) for k in range(3))
         rows=[(a,self.L-2) for a in force]+[(div,self.L-2),(qs,self.L-2),(tangent,self.L-1)]
-        return (np.concatenate([a.v[R.degree<=d] for a,d in rows]),
+        result=(np.concatenate([a.v[R.degree<=d] for a,d in rows]),
                 np.concatenate([a.d[R.degree<=d] for a,d in rows]))
+        if not strain:return result
+        Cp=(self.L-1)*parameter('c',self.L-1)
+        for k in reversed(range(1,self.L-1)):Cp=Cp*pp+k*parameter('c',k)
+        tensor=[]
+        for i in range(3):
+            for j in range(i,3):
+                tensor.append(C*F*(H[i].der(j)+H[j].der(i))
+                              -C*(H[i]*F.der(j)+H[j]*F.der(i))
+                              -F*(Cp-D)*(H[i]*gp[j]+H[j]*gp[i]))
+        assert all(a.v[0]==0 for a in tensor),'symmetric seed normalized strain'
+        return *result,np.array([a.d[0] for a in tensor])
 
 
 def ns(A,p):
@@ -273,14 +285,49 @@ def run_vacuum(L,p,name,mixed):
     return out
 
 
+def mhs_seed(S,name):
+    L,p=S.L,S.p
+    if name.startswith('exception_'):
+        sys.path.insert(0,str(ROOT/'swarm/X20'))
+        sm=module('x21_exception_seed','swarm/X20/exceptional_seeds.py')
+        old,x=(sm.rotation_seed if name=='exception_rotation' else sm.translation_seed)(L,p)
+    else:
+        seedmod=module('x21_mhs_seed','swarm/X18/seeds.py')
+        if name=='scaled':old,x=seedmod.scaled_seed(L,p)
+        elif name=='generic_screw':old,x=seedmod.seed(L,p,h='1/2',c=2,a='3/2',b='1/3',z0='1/5')
+        else:old,x=seedmod.seed(L,p,h={'rotation':0,'screw':1}[name])
+    return S.pack_seed(old,x)
+
+
+def first_weights(degree,p):
+    """Exact coefficient of t in a polynomial of degree <= degree,
+    from its evaluations at 0,...,degree (Lagrange interpolation)."""
+    return [-sum(pow(j,-1,p) for j in range(1,degree+1))%p]+[
+        (-1)**(j+1)*comb(degree,j)*pow(j,-1,p)%p for j in range(1,degree+1)]
+
+
 def run_mhs(L,p,name):
     ts=time.time();S=MHS(L,p)
-    seedmod=module('x21_mhs_seed','swarm/X18/seeds.py')
-    if name=='scaled':old,x=seedmod.scaled_seed(L,p)
-    else:old,x=seedmod.seed(L,p,h={'rotation':0,'screw':1}[name])
-    x=S.pack_seed(old,x)
-    r,J=S.evaluate(x);assert not np.any(r),'nonzero independent cleared MHS residual'
+    x=mhs_seed(S,name)
+    r,J,strain=S.evaluate(x,strain=True);assert not np.any(r),'nonzero independent cleared MHS residual'
     out=dict(system='MHS_cleared',L=L,prime=p,seed=name,unknowns=S.n,rows=len(r),seed_residual_zero=True,J=certificate(J,p))
+    if name.startswith('exception_') and L>=10:
+        V=ns(J,p);SV=(strain@V)%p
+        assert nmod_mat(SV.tolist(),p).rank()==1
+        T=(V@ns(SV,p))%p
+        e=V[:,next(j for j in range(V.shape[1]) if np.any(SV[:,j]))]
+        # The cleared equations have total polynomial degree <= L+3 in
+        # their unknowns, so J(x+t e) has degree <= L+2. Interpolation
+        # computes H(e,.) EXACTLY, independent of second-order AD code.
+        H=np.zeros_like(J)
+        for t,w in enumerate(first_weights(L+2,p)):
+            _,Jt=S.evaluate((x+t*e)%p)
+            H=(H+w*Jt)%p
+        mixed=(H@T)%p;pure=(H@e)%p
+        out.update(TN_dimension=T.shape[1],normalized_strain_rank=1,
+                   hessian_method='exact polynomial interpolation of independently assembled Jacobians')
+        out['J_mixed']=certificate(np.column_stack((J,mixed)),p)
+        out['J_mixed_pure']=certificate(np.column_stack((J,mixed,pure)),p)
     out['seconds']=round(time.time()-ts,3)
     return out
 

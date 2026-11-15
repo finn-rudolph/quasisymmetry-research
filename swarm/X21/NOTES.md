@@ -1,6 +1,6 @@
 # X21 working notes
 
-Status: active independent second audit of round 4 (X15–X20), started 2026-11-15.
+Status: audit complete; final consolidation and sync pending, 2026-11-15.
 
 ## Scope and protocol
 
@@ -21,6 +21,21 @@ Read README, SEARCH_INSTRUCTIONS, MISSION in that order. Only X21 files are writ
 
 - Independent assembly at NEW prime 40009 reproduces all three X15 regular seeds at stages 9/10: 553/736, all three X18 types (rotation, nonzero-pitch screw, flux-scaled translation): 673/901, and X17 Gaussian stage 10: J=735, J+mixed=749, J+mixed+pure=750 (pure alone 736). Seed/mode residuals and direct quadratic evaluation pass. Nonzero minors with explicit rows/columns and hashes are in `runs/primary_ranks.json`.
 - The primary batch stopped deliberately at the resonance seed because 11 is a nonsquare modulo 40009; no rank was attempted for that seed. This is a prime-selection failure, not a failed theorem. `runs/prime_selection.txt` identifies 40031 as a new split prime. Resonance is now running separately, output `runs/resonance_ranks.txt`.
+
+## Completed principal audit checks
+
+- Resonance run completed: new p40031, k=14676 satisfies 11k²=1; independent ranks 953/973/974, pure954, TN47. All residual/mode/quadratic checks pass (`runs/resonance_ranks.*`).
+- Extended independent run completed at p40009: all X15 regular stage11 ranks954; all FOUR X18 regular seeds stages9/10/11 ranks673/901/1174; both X20 exceptions stage9 rank672 and stage10 ranks900/916/917. MHS mixed Hessians were obtained by exact polynomial interpolation of the fresh first derivative, not imported second-order AD (`runs/extended_ranks.*`).
+- All three written proof reviews completed: `vacuum_proofs_audit.md`, `mhs_proofs_audit.md`, `rotation_proofs_audit.md`. Central statements ACCEPTED under source hypotheses. The condensed report needs scope corrections: transverse first variations; three finite-stage bad directions versus two for spatially analytic parameter families; homothety character and degree-zero homogeneity.
+- Independent X20 20x20 invariant prolongation over Q(h) completed, rank19 and full factorized minor reproduced (`mhs_invariant_recheck.py`, `runs/mhs_invariant_recheck.*`).
+- Final checks planned/running: derivative interpolation check, fresh original-k1 rotational Cartesian quotient ranks, and independent exact sparse check of X15's saved tail polynomial data. No long-lived process from the principal/extended runs remains.
+
+## Final completed checks and verdict
+
+- `auxiliary_checks.py` exited successfully. Stage10 MHS row-value interpolation matches the independently generated first derivative. Original k=1 vacuum seed at new p40009: J951, mixed-union974, mixed-plus-six-pure980; stacked mixed quotient rank20/common kernel27; generic/log/P2/zero-strain directional increments20/19/19/18 and pure raises each by one. Files `runs/auxiliary_checks.txt`, `runs/original_rotation_ranks.json`, `runs/derivative_check.json`.
+- `tail_data_audit.py` independently checks X15's saved polynomial DATA with own Fraction convolution/differentiation. All amplitude stage10 identities hold exactly, Phi7[y6z]=-20160*t, symmetry coefficient=-9, guards -2/-24. `runs/tail_data_audit.*`.
+- Combined statement-by-statement verdict and characteristic-zero rank reasoning are in `audit.md`. Main theorem proofs ACCEPTED; report wording ERROR for unqualified all-first-variation and homothety assertions; GAP in report's unqualified reduction to only two rotational directions. Precise counterexamples/fixes are given. These do not invalidate source theorems.
+- Every computation has exited. No ongoing Python/Singular process belongs to X21. No substantive theorem counterexample or nonsymmetric candidate found. Next action: write final result, final sync, stop.
 
 ## Evidence policy
 

@@ -1,0 +1,17 @@
+{
+  "evidence": "Exact Q arithmetic; independent sparse Cartesian polynomial assembly",
+  "input": "swarm/X15/runs/tail_example.json (chi0,u0,chi1,u1 only)",
+  "stage10_all_amplitude_coefficients_zero": true,
+  "harmonicity_exact_all_degrees": true,
+  "G0": "-2",
+  "W0": "-24",
+  "Phi7_y6z_coefficient": "-20160*t",
+  "Phi7_identity_independently_matches": true,
+  "Kgrad_chi1_y8z_coefficient": "-9",
+  "H_characteristic_polynomial": "lambda^3-6*lambda",
+  "H_kernel": [
+    1,
+    0,
+    1
+  ]
+}

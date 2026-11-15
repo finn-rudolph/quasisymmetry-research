@@ -1,0 +1,27 @@
+START MHS:9:exception_rotation prime 40009
+{"system": "MHS_cleared", "L": 9, "prime": 40009, "seed": "exception_rotation", "unknowns": 731, "rows": 765, "seed_residual_zero": true, "J": {"rank": 672, "det_mod_p": 8673}, "seconds": 0.709}
+START MHS:10:exception_rotation prime 40009
+{"system": "MHS_cleared", "L": 10, "prime": 40009, "seed": "exception_rotation", "unknowns": 964, "rows": 1045, "seed_residual_zero": true, "J": {"rank": 900, "det_mod_p": 18864}, "TN_dimension": 63, "normalized_strain_rank": 1, "hessian_method": "exact polynomial interpolation of independently assembled Jacobians", "J_mixed": {"rank": 916, "det_mod_p": 18442}, "J_mixed_pure": {"rank": 917, "det_mod_p": 14378}, "seconds": 6.821}
+START MHS:9:exception_translation prime 40009
+{"system": "MHS_cleared", "L": 9, "prime": 40009, "seed": "exception_translation", "unknowns": 731, "rows": 765, "seed_residual_zero": true, "J": {"rank": 672, "det_mod_p": 22180}, "seconds": 0.587}
+START MHS:10:exception_translation prime 40009
+{"system": "MHS_cleared", "L": 10, "prime": 40009, "seed": "exception_translation", "unknowns": 964, "rows": 1045, "seed_residual_zero": true, "J": {"rank": 900, "det_mod_p": 36500}, "TN_dimension": 63, "normalized_strain_rank": 1, "hessian_method": "exact polynomial interpolation of independently assembled Jacobians", "J_mixed": {"rank": 916, "det_mod_p": 30850}, "J_mixed_pure": {"rank": 917, "det_mod_p": 14614}, "seconds": 6.311}
+START MHS:9:generic_screw prime 40009
+{"system": "MHS_cleared", "L": 9, "prime": 40009, "seed": "generic_screw", "unknowns": 731, "rows": 765, "seed_residual_zero": true, "J": {"rank": 673, "det_mod_p": 36757}, "seconds": 0.743}
+START MHS:10:generic_screw prime 40009
+{"system": "MHS_cleared", "L": 10, "prime": 40009, "seed": "generic_screw", "unknowns": 964, "rows": 1045, "seed_residual_zero": true, "J": {"rank": 901, "det_mod_p": 36012}, "seconds": 1.325}
+START vacuum:11:simple prime 40009
+{"system": "vacuum", "L": 11, "prime": 40009, "seed": "simple", "unknowns": 1001, "rows": 1166, "seed_residual_zero": true, "J": {"rank": 954, "det_mod_p": 39518}, "seconds": 1.095}
+START vacuum:11:translation prime 40009
+{"system": "vacuum", "L": 11, "prime": 40009, "seed": "translation", "unknowns": 1001, "rows": 1166, "seed_residual_zero": true, "J": {"rank": 954, "det_mod_p": 35416}, "seconds": 1.019}
+START vacuum:11:generic prime 40009
+{"system": "vacuum", "L": 11, "prime": 40009, "seed": "generic", "unknowns": 1001, "rows": 1166, "seed_residual_zero": true, "J": {"rank": 954, "det_mod_p": 21924}, "seconds": 0.999}
+START MHS:11:rotation prime 40009
+{"system": "MHS_cleared", "L": 11, "prime": 40009, "seed": "rotation", "unknowns": 1242, "rows": 1386, "seed_residual_zero": true, "J": {"rank": 1174, "det_mod_p": 27114}, "seconds": 2.025}
+START MHS:11:screw prime 40009
+{"system": "MHS_cleared", "L": 11, "prime": 40009, "seed": "screw", "unknowns": 1242, "rows": 1386, "seed_residual_zero": true, "J": {"rank": 1174, "det_mod_p": 880}, "seconds": 2.431}
+START MHS:11:scaled prime 40009
+{"system": "MHS_cleared", "L": 11, "prime": 40009, "seed": "scaled", "unknowns": 1242, "rows": 1386, "seed_residual_zero": true, "J": {"rank": 1174, "det_mod_p": 33687}, "seconds": 2.091}
+START MHS:11:generic_screw prime 40009
+{"system": "MHS_cleared", "L": 11, "prime": 40009, "seed": "generic_screw", "unknowns": 1242, "rows": 1386, "seed_residual_zero": true, "J": {"rank": 1174, "det_mod_p": 25793}, "seconds": 2.157}
+ALL INDEPENDENT CERTIFICATES COMPLETED

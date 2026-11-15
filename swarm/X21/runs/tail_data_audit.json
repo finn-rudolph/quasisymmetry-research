@@ -1,0 +1,154 @@
+{
+  "evidence": "Exact Q arithmetic; independent sparse Cartesian polynomial assembly",
+  "input": "swarm/X15/runs/tail_example.json (chi0,u0,chi1,u1 only)",
+  "stage10_all_amplitude_coefficients_zero": true,
+  "harmonicity_exact_all_degrees": true,
+  "G0": "-2",
+  "W0": "-24",
+  "Phi7_y6z_coefficient": "-20160*t",
+  "Phi7_identity_independently_matches": true,
+  "Phi7_terms": [
+    {
+      "monomial_xyzt": [
+        0,
+        6,
+        1,
+        1
+      ],
+      "coefficient": "-20160"
+    },
+    {
+      "monomial_xyzt": [
+        0,
+        7,
+        0,
+        1
+      ],
+      "coefficient": "9792"
+    },
+    {
+      "monomial_xyzt": [
+        1,
+        5,
+        1,
+        1
+      ],
+      "coefficient": "-24192"
+    },
+    {
+      "monomial_xyzt": [
+        1,
+        6,
+        0,
+        1
+      ],
+      "coefficient": "-98784"
+    },
+    {
+      "monomial_xyzt": [
+        2,
+        4,
+        1,
+        1
+      ],
+      "coefficient": "302400"
+    },
+    {
+      "monomial_xyzt": [
+        2,
+        5,
+        0,
+        1
+      ],
+      "coefficient": "-205632"
+    },
+    {
+      "monomial_xyzt": [
+        3,
+        3,
+        1,
+        1
+      ],
+      "coefficient": "80640"
+    },
+    {
+      "monomial_xyzt": [
+        3,
+        4,
+        0,
+        1
+      ],
+      "coefficient": "493920"
+    },
+    {
+      "monomial_xyzt": [
+        4,
+        2,
+        1,
+        1
+      ],
+      "coefficient": "-302400"
+    },
+    {
+      "monomial_xyzt": [
+        4,
+        3,
+        0,
+        1
+      ],
+      "coefficient": "342720"
+    },
+    {
+      "monomial_xyzt": [
+        5,
+        1,
+        1,
+        1
+      ],
+      "coefficient": "-24192"
+    },
+    {
+      "monomial_xyzt": [
+        5,
+        2,
+        0,
+        1
+      ],
+      "coefficient": "-296352"
+    },
+    {
+      "monomial_xyzt": [
+        6,
+        0,
+        1,
+        1
+      ],
+      "coefficient": "20160"
+    },
+    {
+      "monomial_xyzt": [
+        6,
+        1,
+        0,
+        1
+      ],
+      "coefficient": "-68544"
+    },
+    {
+      "monomial_xyzt": [
+        7,
+        0,
+        0,
+        1
+      ],
+      "coefficient": "14112"
+    }
+  ],
+  "Kgrad_chi1_y8z_coefficient": "-9",
+  "H_characteristic_polynomial": "lambda^3-6*lambda",
+  "H_kernel": [
+    1,
+    0,
+    1
+  ]
+}

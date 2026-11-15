@@ -1,0 +1,5 @@
+START independent polynomial interpolation derivative check
+{"prime": 40009, "L": 10, "seed": "generic_screw", "exact_value_interpolation_matches_dual_derivative": true, "degree_bound": 13, "seconds": 3.949}
+START independent k1 Cartesian rotation assembly
+{"prime": 40009, "L": 11, "seed": "original_rotation_k1", "modes_verified": true, "TN_dimension": 47, "J": 951, "J_mixed_union": 974, "J_mixed_union_six_pure": 980, "stacked_mixed_quotient_rank": 20, "common_mixed_kernel_dimension": 27, "seconds": 10.957}
+ALL AUXILIARY CHECKS PASSED

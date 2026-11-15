@@ -322,3 +322,37 @@ claimed.
 4. No formal convergence of nonlinear B is inferred from finite-rank
    rigidity. Convergence in X20 concerns the classified *linear strain
    modes*, each explicitly a known analytic mode plus a Killing field.
+
+## 8. Completed independent invariant-mode reassembly
+
+`mhs_invariant_recheck.py` was run via `swarm/sw run X21` with a 60-second
+limit and completed in 2.18 seconds; no run remains active. It imports no
+lane code. It starts from the eliminated strain equations for Z_R,Z_z,
+Q_R,Q_z, differentiates to obtain their compatibility operators, and
+assembles the `20 x 20` prolongation by applying those operators and
+subsequent derivatives to factorial-normalized Taylor monomials about
+`R=1,z=h`. Thus neither the operators nor the prolongation matrix are
+copied from the lane's assembly routine.
+
+Exact arithmetic over `Q(h)` independently reproduced rank 19, pivots
+0,...,18, the two coordinate RREF rows for f_z and f_R, the entire
+reported RREF last column, and the factorization
+
+    14495514624 h^33 (2h^2-1)^3 (4h^2+1)^3
+        (144h^4-128h^2+31).
+
+The final factor's discriminant was independently checked to be -1472.
+Because the chosen minor is nonzero throughout the physical real domain,
+row elimination is an identity with analytic unit denominators near every
+allowed center. The f-gradient conclusion therefore applies to analytic,
+sufficiently differentiable smooth, and formal invariant modes; it is not
+a generic-rank assertion omitting exceptional real points. The remaining
+one-dimensional top symbol in this finite matrix does not imply a free
+all-order mode: the differential identities f_R=f_z=0 already force f to
+be constant as a function/germ, and the original first-order reconstruction
+then gives precisely the three invariant modes.
+
+Outputs: `runs/mhs_invariant_recheck.json` and `.txt`. This upgrades the
+invariant-mode computational input above from reviewed to independently
+reproduced exact evidence. The large Cartesian stages remain the root's
+separate computation.

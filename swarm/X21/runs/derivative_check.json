@@ -1,0 +1,8 @@
+{
+  "prime": 40009,
+  "L": 10,
+  "seed": "generic_screw",
+  "exact_value_interpolation_matches_dual_derivative": true,
+  "degree_bound": 13,
+  "seconds": 3.949
+}
