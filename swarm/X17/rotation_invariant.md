@@ -171,18 +171,92 @@ Cartesian jets. The familiar second Legendre solution contains a
 logarithm, but no logarithmic constants are needed in these normalized
 Taylor data.
 
-## 4. Scope and remaining nonlinear work
+## 4. A third invariant mode
+
+Fix any positive reference radius R0. In cylindrical components set
+
+    v_R=R z/rho,
+    v_z=-(3R^2+2z^2)/rho,
+    v_phi=2R log(R/R0),
+    h=2log(R/R0)-3,   f=-phi h.                       (12)
+
+Equivalently v_rho=-2rho c, v_theta=3rho s, while the azimuthal
+component is as above. Its spherical strain entries are
+
+    S_rhorho=-2c,
+    S_thetatheta=S_phiphi=S_thetaphi=c,
+    S_rhotheta=S_rhophi=s.                            (13)
+
+Thus the strain is trace free and its theta and phi columns agree;
+it annihilates B. The divergence is its trace and is zero, B.v=h,
+and h and f are harmonic off the axis. This proves another exact
+full linearized solution. It is independent modulo Killing fields
+of the two Legendre modes: its strain is homogeneous of degree zero
+under radial scaling, while their strains have degree minus three.
+
+Taking R0=3/5 makes every Cartesian Taylor coefficient rational at
+the base (11). No logarithmic constant is needed. Combining this
+mode with the two modes of Proposition 1 improves (9) to
+
+    dim ker J_L >= 3L+17,  L>=6.                      (14)
+
+The three modes need not have three independent base strains, since
+the trace-free strain annihilating a fixed nonzero B has dimension
+two. Their strains through degree one are independent: a constant
+linear combination whose strain and its radial derivative vanish
+has zero Legendre part by the degree-minus-three homogeneity, and
+then zero logarithmic coefficient by (13).
+
+The independently derived `rotation_spectrum.md` classifies the
+whole invariant V(B) at this background: these three modes, together
+with the axial translation and axial rotation, span it. No ordinary
+Fourier-mode completeness assumption is used in that invariant
+classification.
+
+## 5. A six-dimensional exact symmetric family carrying the modes
+
+Move the spherical center to an arbitrary point p, choose an arbitrary
+unit axis n, and choose a nonzero scalar sigma near 1. Relative to that
+center and axis set
+
+    chi=sigma[phi+asinh(z/R)],
+    K=sigma^{-1} n cross (x-p).                       (15)
+
+After suppressing the additive constant of chi, this is an embedded
+six-dimensional local family of symmetric germs on U: p contributes
+three parameters, n two, and sigma one. The affine Killing jet K
+recovers the axis line and angular speed, giving five parameters.
+The remaining location of the spherical center along its axis is
+recovered from
+
+    G=4sigma^3 z/(R^4 sqrt(R^2+z^2)),
+
+whose derivative with respect to axial displacement is nonzero at
+R>0. Thus the family is already embedded in stage 3. The two radial
+modes and the logarithmic mode transport by Euclidean changes of
+coordinates; for chi scaling by sigma, keep v and scale f by sigma^2.
+This gives three smoothly varying independent non-Killing linearized
+modes throughout the family.
+
+This six-dimensional family is a lower bound on the dimension of the
+rotational exceptional set, not a classification. Its stage-1 image
+also satisfies |B0|^2|K0|^2=2, so it does not submerse onto all five
+unrestricted stage-1 symmetric data. A tail construction which needs
+to remove a mode's level-1 component can instead use tangents to the
+full symmetric family, whose stage-1 map is a submersion.
+
+## 6. Scope and remaining nonlinear work
 
 The reduction (2)-(3) is exact for all invariant v at a pure-rotation
-background. The explicit family (7) gives two all-order infinitesimal
-directions at the special background (4); it is not an exhaustive
-classification of invariant V there, much less of every rotational
-or screw background.
+background. The explicit families (7) and (12) give three all-order
+non-Killing infinitesimal directions at the special background (4),
+with the invariant classification supplied in rotation_spectrum.md.
+This does not classify every rotational or screw background.
 
 No nonlinear branch has been established. In particular, the
 one-dimensional exceptional normal-coordinate argument used at the
 inverse-Gaussian translation seed does not automatically apply to
-this example, whose base-strain quotient already has dimension at
-least two. Nonlinear compatibility of these two directions and the
-finite-tail structure remain to be analyzed. The general screw case
-has not been reduced in this bounded follow-up.
+this example, whose normal quotient already has dimension at
+least three. Nonlinear compatibility of these three directions and
+the finite-tail structure remain to be analyzed. The general screw
+case has not been reduced in this bounded follow-up.

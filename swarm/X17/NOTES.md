@@ -150,3 +150,32 @@ Delta h, a third-order scalar bracket equation, and three commutators
 with Delta. It suggests order9 finite type and dim V<=36, with a full
 V classification at Gaussian seed from exact stage11 rank953. Auditing
 before claiming. The stage11 independent certificate is being completed.
+
+## Round 6: rotational exception has THREE modes; exact quadratic obstruction
+
+The third rotational mode was found independently by translation and
+structural subagents: with ell=log(R/R0), in cylindrical components
+v_R=Rz/r, v_z=-(3R²+2z²)/r, v_phi=2R ell,
+h=B.v=2ell-3, f=-phi*h. Its strain has homogeneity0; Legendre-mode
+strains have homogeneity-3. The three modes are independent in the
+strain one-jet. All-order nullity bound is3L+17, not3L+16.
+Full invariant classification: rotation_spectrum.md; same checked by
+translation. The ranktwo spherical seed is finite-type9 by the general
+transverse-Hessian lemma in spectral_limits.md.
+
+`rotation_seed.py` exact rational generators include all3 modes.
+Initial modp L9..12 ranks550,733,951,1207 match nullity N+3; base-strain
+kernel alone has one extra direction beyond TN. IMPORTANT: initial
+rotation_first.json label TN_dim was computed from BASE strain alone
+and is not TN (source corrected label for future runs). Correct audit
+uses strain through degree1 to recover exact TN44 at stage10.
+
+`rotation_quadratic.py` exactQ audit PASSED stage10: J rank733,
+TN44, union of all3 mixed maps adds16 ranks. Modulo J and that whole
+mixed image, all SIX normal quadratic monomials are independent:
+a²,ab,ac,b²,bc,c². Hence no nonzero normal first derivative, even after
+adding an arbitrary symmetric tangent, extends to order2. This does
+NOT by itself exclude higher-contact nonlinear branches.
+Output runs/rotation_quadratic_L10.json, all exactQ fmpq row reductions.
+Stage11 exactQ audit now running to certify full V9 classification
+and check the next obstruction. Need finish/poll before stopping.
