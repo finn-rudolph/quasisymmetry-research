@@ -652,3 +652,13 @@ gradient measures are not approaching stationarity appreciably. Complete
 this round, then X5 using the best validated correction variant. Interior
 descent here remains unresolved; do not invent a physical-boundary claim.
 Current sole session56751; last sync follows this entry.
+
+01:52 ET: C_polish3 ended13 accepted steps, f1.415628965e-5,
+c1.84e-11,E=.267261,G=.577110,K4=.0168326,es=.542883,
+growth7.010/5.995,s46/s1=6.114e-9. Positive numericalH min1.04e-12,
+relativegradient.14046, Newton norm13.5525 (down from~16). Radius1 now
+accepts with model agreement. This remains a promising finite stationary-point
+test, so continue C_polish4, cap3/initial1, six stiff corrections, 1200s
+budget/1800s hard limit. Same acceptance and physical guards. Then X5 and
+scaled-Phi endpoint audit. All previous heavy jobs ended. A short C sign
+audit reads coefficients only before the next heavy run starts.

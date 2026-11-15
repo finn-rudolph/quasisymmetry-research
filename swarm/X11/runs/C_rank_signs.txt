@@ -1,0 +1,5 @@
+{"file": "swarm/X11/runs/unit_C_coefficients.txt", "beta": 0.7340730672518325, "beta_p": 0.4833740835237507, "signed_E": 0.3548318961223232}
+{"file": "swarm/X11/runs/unit_C_equil_0000_coefficients.txt", "beta": 0.7340730671707166, "beta_p": 0.4833740856481194, "signed_E": 0.3548318976425557}
+{"file": "swarm/X11/runs/unit_C_equil_0020_coefficients.txt", "beta": 0.5648705128662301, "beta_p": -0.0697567577325642, "signed_E": -0.039403535516278905}
+{"file": "swarm/X11/runs/unit_C_equil_coefficients.txt", "beta": 0.5404754647557538, "beta_p": -0.30323153000522585, "signed_E": -0.16388920210817273}
+{"file": "swarm/X11/runs/unit_C_polish3_coefficients.txt", "beta": 0.5771103643982117, "beta_p": -0.46310154593429487, "signed_E": -0.2672607019275161}
