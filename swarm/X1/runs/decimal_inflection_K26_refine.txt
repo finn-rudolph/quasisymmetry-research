@@ -23,3 +23,12 @@ PIVOT EXPONENTS [0, 0, 0, 0, 0, 0, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1
 FULL ROW MINIMUM NORM STEP
 LINEAR rank 68 rows 68 full_rows 73 relative residual 3.66431E-305
 STEP alpha 1 scaled 5.42944243E-123 dxmax 1.957E-58
+ITER 5 scaled 5.42944243E-123 rawmax 3.26657116E-114 fresh_jac True eval_seconds 55.26 elapsed 303.85
+PIVOT EXPONENTS [0, 0, 0, 0, 0, 0, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -5, -5, -5, -5, -5]
+FULL ROW MINIMUM NORM STEP
+LINEAR rank 68 rows 68 full_rows 73 relative residual 1.46077E-305
+STEP alpha 1 scaled 5.82365548E-243 dxmax 1.469E-118
+ITER 6 scaled 5.82365548E-243 rawmax 2.34915896E-234 fresh_jac True eval_seconds 55.98 elapsed 360.79
+DECIMAL RECHECK rawmax 2.34915896E-234
+CONVERGED swarm/X1/runs/decimal_N4_K26_pl1_s24_infl.json
+DONE elapsed 365.06

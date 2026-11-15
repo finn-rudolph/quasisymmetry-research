@@ -21,7 +21,9 @@ def norm(v):return sum(a*a for a in v).sqrt()
 
 for K in range(K0+1,target+1):
     t=time.monotonic();tw=ArbTower(N,K,pl,True,digits=digits+30)
-    xx=remap(old,xf,tw)
+    # New highest slots come from the Arb tower's scalar zero. Convert them
+    # back to exact decimal center coordinates before numerical updates/saving.
+    xx=arr(remap(old,xf,tw))
     h=max(K-14,15,(K+14)//2+1)
     idx=np.array([tw.sl[nm].start+k for nm,sz in tw.lay
         if sz==K+1 and np.any(tw.free[tw.sl[nm]]) for k in range(h,K+1)])

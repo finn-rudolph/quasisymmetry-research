@@ -1,0 +1,2 @@
+EXACT INFLECTION AFFINITY PASS {'p': 65537, 'K': 19, 'planar': True, 'h': 17, 'columns': 12}
+EXACT INFLECTION AFFINITY PASS {'p': 65537, 'K': 27, 'planar': True, 'h': 21, 'columns': 28}
