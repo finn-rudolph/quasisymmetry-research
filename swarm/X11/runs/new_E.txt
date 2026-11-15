@@ -1,0 +1,4 @@
+[freshE] N=4: |F|=7.3e-16 beta0=+1.105 D0=+0.041 gauge resid 7.3e-18
+[freshE] start N0=4 rho=0.3: |F|=4.86e-16
+[freshE] N=5: tau=1.0000 (3 steps) |F|=4.67e-16 |F(y0)|=4.5e-02 s_min/s_max=nan beta0=+1.105 D0=+0.041 coef max by deg: 1.1e+00 1.5e-01 4.7e-02 9.7e-03 2.6e-04 t=2s
+[freshE] N=6: tau=1.0000 (3 steps) |F|=1.96e-16 |F(y0)|=1.5e-15 s_min/s_max=1.7e-05 beta0=+1.105 D0=+0.041 coef max by deg: 1.1e+00 1.5e-01 4.7e-02 8.9e-03 4.0e-03 2.1e-04 t=9s

@@ -58,4 +58,5 @@ for it in range(a.refine+1):
     for ii,v in zip(Bk.cL,dl):y[ii]+=scale*mp.mpf(float(v))
     for ii,v in zip(Bk.cH,dh):y[ii]+=scale*mp.mpf(float(v))
 (OUT/(a.tag+'_mp_coefficients.txt')).write_text('\n'.join(mp.nstr(v,a.dps) for v in y)+'\n')
+np.save(OUT/(a.tag+'.npy'),np.array(y,float))
 print('DONE',flush=True)

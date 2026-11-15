@@ -72,7 +72,8 @@ def save(tag,y,rec,it):
     (OUT/(tag+'_last.json')).write_text(json.dumps(rec,indent=2))
 
 def run(Bk,EH,y,tag,args):
-    start=time.time();y,nc,D=feasible_optimal(Bk,y,tol=3e-12,its=6)
+    tol=getattr(args,'tol',3e-12);accept_tol=getattr(args,'accept_tol',1e-10)
+    start=time.time();y,nc,D=feasible_optimal(Bk,y,tol=tol,its=6)
     tr=args.tr;trace=(OUT/(tag+'.jsonl')).open('w',buffering=1)
     reason='iteration_limit';last={}
     for it in range(args.its+1):
@@ -81,7 +82,7 @@ def run(Bk,EH,y,tag,args):
         rec.update(it=it,obj=float(D['obj']),constraint=float(nc),seconds=time.time()-start,tr=tr,guards=gg)
         save(tag,y,rec,it)
         print(f'{tag} {it}: f={D["obj"]:.9e} c={nc:.2e} E={rec["invariant_cross"]:.5g} G={rec["G_normal"]:.5g} K4={rec["K4"]:.4g} C/u={rec["C_over_u"]:.5g} es/u4={rec["es_over_u4"]:.5g} growth={rec["normal_growth_low"]:.3g}/{rec["normal_growth"]:.3g} s46rel={rec["s46_relative"]:.3e} min_guard={min(gg,key=gg.get)}:{min(gg.values()):.3g} t={rec["seconds"]:.1f}',flush=True)
-        if min(gg.values())<1 or nc>1e-10:
+        if min(gg.values())<1 or nc>accept_tol:
             reason='initial_or_accepted_guard_violation';trace.write(json.dumps(rec)+'\n');break
         if it==args.its or (OUT/(tag+'.stop')).exists():
             reason='iteration_limit' if it==args.its else 'stop_file';trace.write(json.dumps(rec)+'\n');break
@@ -97,16 +98,16 @@ def run(Bk,EH,y,tag,args):
                 if getattr(args,'predict_correction',False):
                     ft=Bk.St.F(yt)
                     before=np.hypot(np.linalg.norm(ft[Bk.rlo]),np.linalg.norm(ft[Bk.rhi]))
-                    candidate,after=correct_c(Bk,yt,D,its=2,tol=3e-12)
+                    candidate,after=correct_c(Bk,yt,D,its=2,tol=tol)
                     if np.isfinite(after) and after<before:yt=candidate
-                yt,nct,Dt=feasible_optimal(Bk,yt,tol=3e-12,its=6)
+                yt,nct,Dt=feasible_optimal(Bk,yt,tol=tol,its=6)
                 act=.5*(D['obj']**2-Dt['obj']**2);ratio=act/pred if pred>0 else -1.
                 # Only compute expensive metrics for otherwise successful trials.
-                if nct<1e-10 and act>0 and ratio>.03:
+                if nct<accept_tol and act>0 and ratio>.03:
                     rt=all_metrics(Bk,yt,Dt);gt=guards(rt)
                     violations={k:v for k,v in gt.items() if v<1}
                 else:violations={}
-                okay=nct<1e-10 and act>0 and ratio>.03 and not violations
+                okay=nct<accept_tol and act>0 and ratio>.03 and not violations
                 trials.append(dict(radius=tr,ratio=float(ratio),constraint=float(nct),objective=float(Dt['obj']),guards_violated=violations))
                 if okay:accepted=True;break
             except (np.linalg.LinAlgError,ValueError,FloatingPointError) as exc:
@@ -138,6 +139,7 @@ def main():
     p.add_argument('--input-C0',type=float,default=.7);p.add_argument('--input-u0',type=float,default=1.)
     p.add_argument('--fixed-input',action='store_true')
     p.add_argument('--predict-correction',action='store_true')
+    p.add_argument('--tol',type=float,default=3e-12);p.add_argument('--accept-tol',type=float,default=1e-10)
     args=p.parse_args();S=mk(11,args.rho,free=True);S.chunk=64;Bk=Blocks(NormalizedStage(S));EH=ExactHessian(Bk)
     results=[];t0=time.time()
     for name in args.names.split(','):

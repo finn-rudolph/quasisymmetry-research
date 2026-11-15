@@ -2,3 +2,5 @@ unit_B_fd exit=0 21:23:28
 face_B exit=0 21:31:57
 unit_x5 exit=0 22:07:09
 unit_M2 exit=0 22:15:35
+unit_C exit=0 22:20:21
+unit_pin exit=0 22:22:54

@@ -147,3 +147,11 @@ Thus still nonstationary; no positive minimum follows from intermittently
 positive numerical Hessians. C branch now running. Follow-up queue prepared
 (but not running): MP B audit, finer B guard, M2/b1 with optional old-Jacobian
 normal predictor correction, structured fresh-D extension, summary plot.
+
+C first run finished15 steps: f9.354e-4 ->1.10830e-4, E=.35483,K4=.03579,
+all guards inactive, Hessian min -2.14e-9, relative gradient3.66. Follow-up
+queued; no minimum. The near-seed pin run drops8.74e-11 ->2.42e-12 after7
+steps while E=.00535 and K4=.00538 remain nonzero. c~2.2e-13 is too close
+for interpreting this as an exact zero. Stop requested at next saved point;
+added configurable tol/accept-tol and queued independent60-digit residual
+with stage10 refinement BEFORE a tight1e-14 continuation. No FOUND.

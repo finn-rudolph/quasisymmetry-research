@@ -87,6 +87,7 @@ def main():
     p.add_argument('--condition-min',type=float,default=1e-11)
     p.add_argument('--strain-min',type=float,default=.005)
     p.add_argument('--predict-correction',action='store_true')
+    p.add_argument('--tol',type=float,default=3e-12);p.add_argument('--accept-tol',type=float,default=1e-10)
     p.add_argument('--check',action='store_true');p.add_argument('--fd',action='store_true');args=p.parse_args()
     S=mk(11,args.rho,free=True) if args.es_gauge else unit_mk(11,args.rho)
     S.chunk=64
