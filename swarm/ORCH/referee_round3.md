@@ -501,3 +501,31 @@ compact pressure surfaces; phi enters explicitly, so the field is multivalued ar
   with X4's exact mod-p finding (cone0 passes second order, fails third, for one first-order vector).
 - b1 valley: the raw stage-11 residual fell 3.9e-5 -> 2.0e-5, but the |u0|-normalised residual rose; no minimum,
   no zero: CLAIM, undecided.
+
+## X6 (Codex; Theorem B: the gaps left by M11), ended 14 Nov
+
+Rerun here: `saturate_top.py` (all 18 direction-field 2-jet coefficients symbolic: R I_R = Id, s2 (H2 - F_R R - F_H H1)
+= 0, s2 F_R polynomial of degree <= 3, agreement with the independent aligned inverse; all asserts pass),
+`shear_saturation.py` (four-row polynomial annihilator, rank-4 minors a^2/4 and b^2/4: PASS), `rational_pencil.py`
+(rational root f4 = 41281519/5854950 of the pencil minor, projected rank 8, degree-5 witness with zero saturated and
+non-zero original obstruction, total-pressure Hessian [[361/5, 96], [96, -323/5]], det -347003/25).
+
+- **Lemmas X6.1-X6.3 (curve-independent containing space): ACCEPTED.** M11's top block is kernel-equivalent to a
+  26 x 21 polynomial matrix T; its image lies in an analytic rank-16 bundle that extends across curvature zero (graph
+  with only s2 = |shear|^2 in denominators) and across shear zero (polynomial annihilator of rank 4 when (a, b) != 0).
+  Limits of images along any curve lie in the fibre E (equality for generic-rank curves). This proves M11's
+  curve-independence CLAIM for the two separate degeneracies (not for curvature and shear zero together).
+- **Lemma X6.4 + certificates: ACCEPTED** (criterion checked; modular 472-minors transferred to Q via structural
+  rank upper bounds from explicit kernel elements, checked in outline). Generic local regularity holds on non-empty
+  Zariski-open parts of the axisymmetric GS curvature-zero (grad P = 0) and shear-zero strata, with neighbourhoods among
+  all direction-field jets.
+- **Lemma X6.5: ACCEPTED** (checked by hand): B = (0, 1 + x, 1), p = -((1 + x)^2 + 1)/2, u = (0, 0, -1) is an
+  isodynamic symmetric seed with C = -1 and an exact non-Killing V(B) element zeta = (0, x, -x - x^2/2). Degenerate
+  (critical set with interior, isodynamic), so it only shows that some hypothesis is needed.
+- **Proposition X6.6: ACCEPTED, exact rational counterexample** to M11's proposed universal criterion E cap im O = 0 at
+  grad P = 0: a symmetric GS jet with C != 0, grad p != 0, R1, and a non-degenerate critical point of the total
+  pressure P, where dim(E cap im O) = 1. Note: the Hessian is indefinite (det < 0), i.e. a saddle of P (curvature-zero
+  point of X-point type). P (the rank criterion) still holds at the jet; only the sufficient criterion fails.
+  Whether an elliptic (extremum) critical point can also fail is not settled.
+- **Open:** unconditional Theorem B and B2'(b) at every non-degenerate critical orbit; simultaneous curvature and shear
+  zero; weak G1 (deep events; an F_19 scan of 361 points found none outside the known strata: evidence only).
