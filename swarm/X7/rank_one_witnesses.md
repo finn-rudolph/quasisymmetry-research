@@ -50,9 +50,12 @@ to solve another witness PDE after solving that magnetic system.
 
 ## Constant nonzero Beltrami parameter
 
-Suppose curl B=lambda B, lambda a nonzero constant. Then N!=0:
-otherwise B-flat would be proportional to db on an open set, implying
-B.curl B=0. Define Y=N/G. Exactly as above,
+Suppose curl B=lambda B, lambda a nonzero constant. Work on an open
+patch where N!=0. Such patches are dense: N cannot vanish on an open
+set, since B-flat proportional to db there would imply B.curl B=0.
+At a point where N=0, u(b)=0 and u.B=C!=0 are incompatible, so that
+point cannot support the regular witness considered here. Define Y=N/G.
+Exactly as above,
 
     div Y=lambda,      [B,Y]=0.
 

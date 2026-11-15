@@ -1,9 +1,10 @@
 # X7 notes
 
-Status: active, final review. Strong translational MHS and regular
-translational vacuum classified. General quotient/witness reductions,
-jet-subfamily dimensions and retrospective audits written. All runs ended.
-Full weak MHS / rotation-screw / nonzero Beltrami classification remains open.
+Status: FINISHED, partial/stuck. result.md is the handoff. Strong translational
+MHS and regular translational vacuum classified; exact quotient/witness
+reductions, jet-subfamily dimensions and saved-checkpoint audits completed.
+All runs ended. Full weak MHS / rotation-screw / nonzero Beltrami
+classification and the whole S_b dimension remain open. No task-4 search.
 
 ## Scope and decisions
 - Write only in X7; Python only through `swarm/sw run X7`; no network/packages.

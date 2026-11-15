@@ -222,6 +222,9 @@ Lemmas 1-3 do not classify every pressure-shifting rotation/screw MHS
 germ, every weak-QS translational germ with constant D!=0, or every
 rank-one vacuum/force-free field. In particular they do not give the
 dimension of the whole S_b locus in the finite jet varieties.
+The translational vacuum classification is subsequently completed in
+vacuum_translation.md; general rank-one witness constructions are in
+rank_one_witnesses.md. Rotation/screw magnetic classification is not.
 
 ## Lemma 6. Exact placement bounds in the finite jet spaces
 
