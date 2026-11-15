@@ -1,10 +1,11 @@
 # X12 memory
 
-Status: short guard-contact continuation hp_guard active (session79586); all prior runs ended.
-Best saved numerical stage10 weighted residual4.59332e-9, not zero.
+Status: FINISHED; all X12 runs ended and final artifact checks passed. See result.md.
+Best stage10 weighted residual3.82891113868e-9, certified positive with the
+validated normalized lower stage9 jet FIXED; no stage10 zero.
 Exact symbol rank and explicit compatibility metric proved; interval local
 nonextension box radius1e-2 and raw residual>3.276 established. Full stage10 existence/minimum/boundary question
-remains open. Latest continuation notes are at the END of this file.
+remains open. Final disposition is at the END of this file; earlier ACTIVE entries are historical.
 
 Scope: vacuum C=u.B=1 witness jets, stage 10, rank-two invariant stratum. Only X12 files may be written; Python and git/bulletin through swarm/sw.
 
@@ -114,3 +115,5 @@ ACTIVE next serial certificate_queue.sh: (1) sharp interval bound on optimal wei
 Certificate queue PASSED (session29992 exit0). At the VALIDATED exact normalized stage9 zero, the GLOBAL minimum over the186 new coefficients, with lower jet FIXED, lies in [3.8289111386838410821061225207e-9 +/-7.35e-38] for the stored weights. This follows from the proved explicit metric, not a nonlinear minimum claim. Code certificate_bounds.py; optimized_extension_minimum.json/txt. Direct row exclusion also passes around this center at1e-15 with raw bound>1.71259e-8; testing intermediate radii between1e-15 and1e-9 to quantify that local box more usefully. Original centered .01/>3.276 certificate rerun PASSED, including new assertion/Taylor constant output.
 
 ACTIVE final_audit_queue.sh: expanded intermediate-radius test at best center, independent float endpoint summary, nonfinite-diagnostic JSON cleanup (no coefficients changed), artifact/inequality cross-check. Then update proofs/result/notes and final sync. Optimization is ended, not to be resumed merely for a smaller approximate residual. Global existence and trichotomy remain open; local exclusions and actual guard contacts are the established conclusions.
+
+FINAL DISPOSITION (2026-11-15): FINISHED. All optimization and certificate queues ended; no own Python run remains. The final summary rerun completed, strict JSON cleanup found zero further nonfinite entries, and final_check.py PASSED all53 JSON artifacts, including finite coefficients, size limits and cross-file certificate inequalities. Historical233 nonfinite diagnostic entries were replaced by null without changing coefficients. Intermediate-radius test at optimized center proves raw residual>1.067e-8 on radius1e-10 and>5.635e-9 on2e-10;5e-10 inconclusive. Instantiated proof constants and scope were appended to optimized_certificate.md, search_evidence.md and reproduce.md. result.md is the final self-contained report with evidence levels and limitations. Pure LEMMAs: exact symbol rank, all-level compatibility sufficiency (M18 map credited), objective-preserving metric, dilation invariance. Computer-assisted CLAIMs: original radius.01 raw>3.276; exact normalized stage9 U/nonsym point and local28-dim family; fixed-lower optimal extension norm3.828911138683841e-9; optimized neighboring-box exclusion. Numerical CLAIM: actual finite E-guard contact, no zero or original-problem interior minimum. The global trichotomy remains open; no promising tractable decisive variant remains after the documented trials. Stop after final sync; do not resume optimization merely to reduce an approximate residual.

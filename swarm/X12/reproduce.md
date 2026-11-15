@@ -59,3 +59,20 @@ are insufficient without stationarity and neighborhood control.
 - summarize.py: independent FLOAT64 raw residual/metric cross-check on saved
   endpoints; this does not replace the Arb evaluations.
 - NOTES.md: current run/status and chronological reasoning.
+
+## Strongest original-center and optimized-center certificates
+
+    X12_CENTERED=1 SW_TIMEOUT=900 swarm/sw run X12 swarm/X12/row_certificate.py swarm/X3/runs/certcenter_decimal.json row_certificate_centered > swarm/X12/runs/row_certificate_centered.txt 2>&1
+
+Expected: radius.01 passes with raw residual>3.276; .02 is inconclusive.
+This supersedes the earlier Neumann box in size, with an independent proof.
+
+    MALLOC_ARENA_MAX=2 X12_DPS=120 SW_TIMEOUT=1800 swarm/sw run X12 swarm/X12/validate_best.py swarm/X12/runs/hp_guard.json optimized_certificate > swarm/X12/runs/optimized_certificate.txt 2>&1
+    bash swarm/X12/certificate_queue.sh
+
+The first command validates a normalized stage9 zero, U and nonsymmetry.
+The serial queue certifies its positive minimum over the new coefficients
+with the lower jet FIXED and the uniform neighboring-box obstruction, then
+reruns the original-center bound. Neither establishes a minimum over Z9.
+All successful proof artifacts, scope and constants are described in
+optimized_certificate.md and extension_certificate.md.

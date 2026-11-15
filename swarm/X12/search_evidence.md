@@ -113,3 +113,33 @@ uses the same objective and guards. Its current status is in NOTES.md.
 M18 also found numerical stellarator-symmetric stage10 jets at G=0 and
 reported tangent evidence against a local branch into G!=0. This is outside
 X12's requested stratum and does not settle it; M18 is working that branch.
+
+## Final numerical endpoint and rigorous follow-up
+
+The exact-Hessian explicit run reached8.28589e-9; a residual-Jacobian FD
+audit (relative3.51e-7) preceded a GN trial-model comparison that retained
+the exact Hessian in every evaluation. That comparison reached4.59332e-9.
+The final same-guard round hp_guard reached3.82891113868e-9 and repeatedly
+rejected trials solely for the invariant-cross guard. Its final metrics are
+G=-.11753282,E=.04132534956,K3=.00210121277, against floors .00530473,
+.04132417547,.000941469 respectively. Coefficients have raw maximum1;
+constraint residual3.42e-79. The exact Hessian remains indefinite and the
+Newton correction infinity norm is.12645: this is not stationary.
+
+This is actual finite positive-guard contact, not evidence that the
+unconstrained infimum requires E=0, and not a global case(c) theorem. Earlier
+independent numerical branches contacted K3 guards. Holding K3 fixed once
+produced a positive minimum only on that slice; releasing K3 explicitly
+lowered the objective. No original-problem positive interior minimum or
+stage10 zero was established. The three nearby random stage9 starts are
+from one component; coverage is not exhaustive.
+
+The final lower stage9 jet was subsequently validated as an exact real
+normalized nonsymmetric solution on U (optimized_certificate.md). Its
+minimum over new coefficients with that lower jet FIXED is rigorously
+positive at3.828911138683841e-9, and a lower-coefficient neighborhood is
+uniformly excluded. These local statements do not decide the full search.
+
+The strongest original-center exclusion is now radius.01 with raw residual
+>3.276, using exact cubic cancellation and centered interval Taylor bounds.
+The old determinant/Neumann proof remains a separate earlier certificate.

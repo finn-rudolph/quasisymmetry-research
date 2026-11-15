@@ -64,3 +64,44 @@ the five canonical constants are fixed, and561 independent constraints.
 The implicit-function theorem therefore gives a smooth28-dimensional local
 family in this normalized slice. Any certified open nonextension box around
 this point excludes an open part of that family, not just a rounded point.
+
+## Instantiated certificate and extension obstruction
+
+`runs/optimized_certificate.json/txt` PASSED at120 digits, with coarse
+outward inequalities
+
+    Y<1.290e-75, Z<2.095e-111, ||C||_infinity<1.836e7,
+    H<2.412e11, q<2.412e-29, Y+q*rho<2.412e-69, rho=1e-40.
+
+The whole box has G near-.1175328206, nonzero invariant-cross components
+near-.0168738333 and-.0377234445, and a six-row Killing minor near.0018145056,
+all interval-separated from zero. The independent exact factorial Hessian
+map check passed. Hence the normalized real rank-two nonsymmetric stage9
+zero and its smooth28-dimensional normalized local family are validated.
+
+At this fixed exact lower jet, the proved metric formula in compatibility.md
+computes the global minimum over all186 new level10 coefficients. Outward
+calculation over the entire existence box gives
+
+    min_y ||W E10||_2 in
+    [3.8289111386838410821061225207e-9 +/-7.35e-38].
+
+This is `certificate_bounds.py`, with output
+`runs/optimized_extension_minimum.json/txt`. It evaluates R*C*E10 on the
+existence box, using the constant canonical compatibility metric. At the
+exact stage9 zero the syzygies vanish, so the minimum formula applies.
+The fixed new coefficients saved in the center file give a raw maximum
+residual<3.596e-8 and weighted residual<3.8290e-9 at the actual zero.
+
+This strictly positive minimum is ONLY over the new level10 coefficients
+with the entire lower jet fixed. It is not a minimum over the stage9 family
+and does not fulfill case(b) of the mission.
+
+A separate direct-row certificate, allowing all594 lower coefficients to
+vary, proves raw maximum residual>1.067e-8 on the radius1e-10 infinity box
+about this same center, for arbitrary new186 coefficients. At radius2e-10
+it still proves>5.635e-9; radius5e-10 is inconclusive. These results are in
+`runs/optimized_row_certificate.json/txt` and follow the proof in
+extension_certificate.md. In particular the exact normalized stage9 zero
+just certified has no stage10 extension, and an open portion of its local
+normalized family is excluded too.

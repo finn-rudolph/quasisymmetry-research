@@ -4,6 +4,7 @@ Q=SparseStage(10);M=LowMetrics(Q);out=[]
 for p in sorted(Path('swarm/X12/runs').glob('*.json')):
     try:d=json.loads(p.read_text())
     except json.JSONDecodeError:continue
+    if not isinstance(d,dict):continue
     if d.get('stage')!=10 or 'status' not in d or 'coefficients' not in d:continue
     # HP artifacts use decimal strings. This is explicitly a float64 endpoint
     # cross-check; their independent Arb residual enclosures remain authoritative.

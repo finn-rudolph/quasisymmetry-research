@@ -242,7 +242,7 @@
       "constraints": 1.3353090057158978e-09,
       "delta": 0.35,
       "accepted": false,
-      "ratio": -Infinity,
+      "ratio": null,
       "min_hessian": -3.8798437031422415,
       "gradient": 16.87863710017435,
       "metrics": [
@@ -294,7 +294,7 @@
       "constraints": 1.0729355339290917e-09,
       "delta": 0.22049999999999997,
       "accepted": false,
-      "ratio": -Infinity,
+      "ratio": null,
       "min_hessian": -2.950505784986692,
       "gradient": 12.201604001770322,
       "metrics": [
@@ -372,7 +372,7 @@
       "constraints": 1.0154565130577675e-09,
       "delta": 0.25004699999999996,
       "accepted": false,
-      "ratio": -Infinity,
+      "ratio": null,
       "min_hessian": -1.6060564079560613,
       "gradient": 4.722857304776792,
       "metrics": [
@@ -398,7 +398,7 @@
       "constraints": 1.0154565130577675e-09,
       "delta": 0.08751644999999998,
       "accepted": false,
-      "ratio": -Infinity,
+      "ratio": null,
       "min_hessian": -1.6060564079560613,
       "gradient": 4.722857304776792,
       "metrics": [
@@ -450,7 +450,7 @@
       "constraints": 1.3756613606121863e-09,
       "delta": 0.05513536349999998,
       "accepted": false,
-      "ratio": -Infinity,
+      "ratio": null,
       "min_hessian": -1.4774900625308642,
       "gradient": 4.10405580678123,
       "metrics": [
@@ -502,7 +502,7 @@
       "constraints": 1.9066021617193777e-09,
       "delta": 0.03473527900499999,
       "accepted": false,
-      "ratio": -Infinity,
+      "ratio": null,
       "min_hessian": -1.3911683730383908,
       "gradient": 3.779101496148706,
       "metrics": [
@@ -554,7 +554,7 @@
       "constraints": 1.4265351169682078e-09,
       "delta": 0.02188322577314999,
       "accepted": false,
-      "ratio": -Infinity,
+      "ratio": null,
       "min_hessian": -1.3169688526547096,
       "gradient": 3.58525381144123,
       "metrics": [
@@ -632,7 +632,7 @@
       "constraints": 1.2608511311725255e-09,
       "delta": 0.02481557802675209,
       "accepted": false,
-      "ratio": -Infinity,
+      "ratio": null,
       "min_hessian": -1.6901495850880925,
       "gradient": 6.3962488336158465,
       "metrics": [
@@ -684,7 +684,7 @@
       "constraints": 9.59707333333556e-10,
       "delta": 0.015633814156853817,
       "accepted": false,
-      "ratio": -Infinity,
+      "ratio": null,
       "min_hessian": -1.7343160676166154,
       "gradient": 6.565360966680079,
       "metrics": [
@@ -892,7 +892,7 @@
       "constraints": 1.5952060667599468e-09,
       "delta": 0.33499669711868846,
       "accepted": false,
-      "ratio": -Infinity,
+      "ratio": null,
       "min_hessian": -1.0489504561784528,
       "gradient": 2.0569901769992116,
       "metrics": [
@@ -918,7 +918,7 @@
       "constraints": 1.5952060667599468e-09,
       "delta": 0.11724884399154095,
       "accepted": false,
-      "ratio": -Infinity,
+      "ratio": null,
       "min_hessian": -1.0489504561784528,
       "gradient": 2.0569901769992116,
       "metrics": [
@@ -944,7 +944,7 @@
       "constraints": 1.5952060667599468e-09,
       "delta": 0.04103709539703933,
       "accepted": false,
-      "ratio": -Infinity,
+      "ratio": null,
       "min_hessian": -1.0489504561784528,
       "gradient": 2.0569901769992116,
       "metrics": [
@@ -970,7 +970,7 @@
       "constraints": 1.5952060667599468e-09,
       "delta": 0.014362983388963763,
       "accepted": false,
-      "ratio": -Infinity,
+      "ratio": null,
       "min_hessian": -1.0489504561784528,
       "gradient": 2.0569901769992116,
       "metrics": [
@@ -1022,7 +1022,7 @@
       "constraints": 8.996694115669967e-10,
       "delta": 0.00904867953504717,
       "accepted": false,
-      "ratio": -Infinity,
+      "ratio": null,
       "min_hessian": -0.8448597584117828,
       "gradient": 1.8910269487780977,
       "metrics": [
@@ -1048,7 +1048,7 @@
       "constraints": 8.996694115669967e-10,
       "delta": 0.0031670378372665093,
       "accepted": false,
-      "ratio": -Infinity,
+      "ratio": null,
       "min_hessian": -0.8448597584117828,
       "gradient": 1.8910269487780977,
       "metrics": [
@@ -1256,7 +1256,7 @@
       "constraints": 1.4793279741613334e-09,
       "delta": 0.06786234021267795,
       "accepted": false,
-      "ratio": -Infinity,
+      "ratio": null,
       "min_hessian": -1.109503474117672,
       "gradient": 2.1478453955219075,
       "metrics": [
@@ -1308,7 +1308,7 @@
       "constraints": 1.7396814557146748e-09,
       "delta": 0.04275327433398711,
       "accepted": false,
-      "ratio": -Infinity,
+      "ratio": null,
       "min_hessian": -1.130994110025277,
       "gradient": 2.363408986630873,
       "metrics": [
@@ -1360,7 +1360,7 @@
       "constraints": 1.8845099361561834e-09,
       "delta": 0.02693456283041188,
       "accepted": false,
-      "ratio": -Infinity,
+      "ratio": null,
       "min_hessian": -1.118135170399496,
       "gradient": 2.4080125835601227,
       "metrics": [
@@ -1438,7 +1438,7 @@
       "constraints": 1.6631041157397174e-09,
       "delta": 0.03054379424968707,
       "accepted": false,
-      "ratio": -Infinity,
+      "ratio": null,
       "min_hessian": -1.1563817648656007,
       "gradient": 2.816897753374732,
       "metrics": [
@@ -1568,7 +1568,7 @@
       "constraints": 1.5754879912105323e-09,
       "delta": 0.012122831937700796,
       "accepted": false,
-      "ratio": -Infinity,
+      "ratio": null,
       "min_hessian": -1.036098470414875,
       "gradient": 1.810567413328926,
       "metrics": [
@@ -1594,7 +1594,7 @@
       "constraints": 1.5754879912105323e-09,
       "delta": 0.004242991178195279,
       "accepted": false,
-      "ratio": -Infinity,
+      "ratio": null,
       "min_hessian": -1.036098470414875,
       "gradient": 1.810567413328926,
       "metrics": [
@@ -1620,7 +1620,7 @@
       "constraints": 1.5754879912105323e-09,
       "delta": 0.0014850469123683474,
       "accepted": false,
-      "ratio": -Infinity,
+      "ratio": null,
       "min_hessian": -1.036098470414875,
       "gradient": 1.810567413328926,
       "metrics": [
@@ -1828,7 +1828,7 @@
       "constraints": 1.6117529170261748e-09,
       "delta": 0.031821141387407784,
       "accepted": false,
-      "ratio": -Infinity,
+      "ratio": null,
       "min_hessian": -1.935611011607522,
       "gradient": 7.137144990335605,
       "metrics": [
@@ -1906,7 +1906,7 @@
       "constraints": 1.9733695665338433e-09,
       "delta": 0.010023659537033451,
       "accepted": false,
-      "ratio": -Infinity,
+      "ratio": null,
       "min_hessian": -1.328659670851976,
       "gradient": 2.1791614648215347,
       "metrics": [
@@ -1932,7 +1932,7 @@
       "constraints": 1.9733695665338433e-09,
       "delta": 0.0035082808379617077,
       "accepted": false,
-      "ratio": -Infinity,
+      "ratio": null,
       "min_hessian": -1.328659670851976,
       "gradient": 2.1791614648215347,
       "metrics": [
@@ -1984,7 +1984,7 @@
       "constraints": 1.583038416480187e-09,
       "delta": 0.0022102169279158757,
       "accepted": false,
-      "ratio": -Infinity,
+      "ratio": null,
       "min_hessian": -1.1872692638538693,
       "gradient": 2.0711112657663944,
       "metrics": [
@@ -2140,7 +2140,7 @@
       "constraints": 1.9406993899177957e-09,
       "delta": 0.014617243130168508,
       "accepted": false,
-      "ratio": -Infinity,
+      "ratio": null,
       "min_hessian": -0.9376037468536134,
       "gradient": 1.4338509293622888,
       "metrics": [
@@ -2218,7 +2218,7 @@
       "constraints": 1.5674126290883895e-09,
       "delta": 0.016575953709611086,
       "accepted": false,
-      "ratio": -Infinity,
+      "ratio": null,
       "min_hessian": -2.369833134695562,
       "gradient": 9.7963255760659,
       "metrics": [
@@ -2270,7 +2270,7 @@
       "constraints": 1.4163281531914293e-09,
       "delta": 0.010442850837054984,
       "accepted": false,
-      "ratio": -Infinity,
+      "ratio": null,
       "min_hessian": -2.784352592072874,
       "gradient": 11.11233756521611,
       "metrics": [
@@ -2322,7 +2322,7 @@
       "constraints": 1.556379146006728e-09,
       "delta": 0.00657899602734464,
       "accepted": false,
-      "ratio": -Infinity,
+      "ratio": null,
       "min_hessian": -31.67929626869253,
       "gradient": 30.755138128638727,
       "metrics": [
@@ -2452,7 +2452,7 @@
       "constraints": 7.617411549196758e-10,
       "delta": 0.024172284043828582,
       "accepted": false,
-      "ratio": -Infinity,
+      "ratio": null,
       "min_hessian": -0.9747840867428109,
       "gradient": 3.74718060042649,
       "metrics": [
@@ -2504,7 +2504,7 @@
       "constraints": 9.62719813218969e-10,
       "delta": 0.015228538947612006,
       "accepted": false,
-      "ratio": -Infinity,
+      "ratio": null,
       "min_hessian": -1.1322785900614876,
       "gradient": 4.988422031249741,
       "metrics": [
@@ -2582,7 +2582,7 @@
       "constraints": 1.6492272379771009e-09,
       "delta": 0.017269163166592015,
       "accepted": false,
-      "ratio": -Infinity,
+      "ratio": null,
       "min_hessian": -0.8877443426201529,
       "gradient": 2.577969315867245,
       "metrics": [
