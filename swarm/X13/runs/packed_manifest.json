@@ -1,0 +1,20 @@
+{
+  "models": [
+    {
+      "model": "swarm/X13/runs/full2_p32003_L10.json",
+      "sha256_equations": "5b6b415f2abd30cf6438b9974447f449ed4567b6f6b4342d61bffecb8d76268b",
+      "equations": 59
+    },
+    {
+      "model": "swarm/X13/runs/full2_p32003_L9.json",
+      "sha256_equations": "79748e8ecf27c58e23cfded950e29da3f042352e869a3e87d04e4e1e86ae89d1",
+      "equations": 25
+    },
+    {
+      "model": "swarm/X13/runs/full2_rank_p32003.json",
+      "sha256_equations": "2692a80c48b9b2f2380feacbb60455b7e6a88d3afadfb67f2af2a9a123355aa2",
+      "equations": 51
+    }
+  ],
+  "removed_obsolete_chunks": []
+}

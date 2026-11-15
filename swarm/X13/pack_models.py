@@ -4,6 +4,7 @@ from pathlib import Path
 from artifacts import read_json,equations
 root=Path('swarm/X13/runs');manifest=[];used=set()
 for meta in sorted(root.glob('full2*.json')):
+    if not meta.exists():continue
     d=read_json(meta)
     if not isinstance(d,dict) or not ('equation_files' in d or 'long_equations' in d):continue
     before=hashlib.sha256('\n'.join(equations(d)).encode()).hexdigest()

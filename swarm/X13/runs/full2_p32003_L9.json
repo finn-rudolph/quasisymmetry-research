@@ -1270,8 +1270,9 @@
   ],
   "ranktwo": "31991*k3v0 + 2*k3v6",
   "equation_files": [
-    "swarm/X13/runs/full2_p32003_L9.equations_0.json",
-    "swarm/X13/runs/full2_p32003_L9.equations_1.json",
-    "swarm/X13/runs/full2_p32003_L9.equations_2.json"
-  ]
+    "swarm/X13/runs/full2_p32003_L9.equations_0.json.gz",
+    "swarm/X13/runs/full2_p32003_L9.equations_1.json.gz",
+    "swarm/X13/runs/full2_p32003_L9.equations_2.json.gz"
+  ],
+  "long_equations": []
 }

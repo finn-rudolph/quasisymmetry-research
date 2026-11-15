@@ -1,9 +1,9 @@
 # X13 notes
 
-Status: active. Explicit rational third-jet nonextension to stage 9 is
-PROVED with an independently checked Bezout identity. General stage 10
-remains undecided. A 900s exact finite-field solver is running on a fully
-saved fixed-second-jet rank-two model; see the final entries below.
+Status: FINISHED. See `result.md`. Explicit rational third-jet nonextension
+to stage 9 is PROVED with an independently checked Bezout identity.
+General stage 10 and the full fixed-second-jet finite-field case remain
+undecided after the solver's crash. ALL X13 runs have ended.
 
 Read protocol, search brief, mission, round-3 report/referee sections M16,
 X3, X7, X10, M18, X12, and the exact assembly and reduction proofs.
@@ -172,3 +172,10 @@ explicit Q third-jet exclusion, plus exact models/tools and modular
 restricted-family exclusions. Further generic parameter elimination or
 another structural identity is needed; current F4 expansions hit a
 computational impasse.
+
+Final packaging and validation: model chunks are losslessly gzipped;
+`runs/packed_manifest.json` verifies unchanged equation hashes for the
+25-row stage-9, 59-row stage-10 and 51-row localized models. The first
+packaging pass hit a deleted-file iterator entry; the idempotent retry
+passed. Final certificate-input regeneration and independent Bezout
+verification passed. No file exceeds 2MB. Result written, final sync next.

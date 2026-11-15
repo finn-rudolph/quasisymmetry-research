@@ -1507,32 +1507,32 @@
   ],
   "ranktwo": "31991*k3v0 + 2*k3v6",
   "equation_files": [
-    "swarm/X13/runs/full2_p32003_L10.equations_0.json",
-    "swarm/X13/runs/full2_p32003_L10.equations_1.json",
-    "swarm/X13/runs/full2_p32003_L10.equations_2.json",
-    "swarm/X13/runs/full2_p32003_L10.equations_3.json",
-    "swarm/X13/runs/full2_p32003_L10.equations_4.json",
-    "swarm/X13/runs/full2_p32003_L10.equations_5.json",
-    "swarm/X13/runs/full2_p32003_L10.equations_6.json",
-    "swarm/X13/runs/full2_p32003_L10.equations_7.json",
-    "swarm/X13/runs/full2_p32003_L10.equations_8.json",
-    "swarm/X13/runs/full2_p32003_L10.equations_9.json",
-    "swarm/X13/runs/full2_p32003_L10.equations_10.json",
-    "swarm/X13/runs/full2_p32003_L10.equations_11.json",
-    "swarm/X13/runs/full2_p32003_L10.equations_12.json",
-    "swarm/X13/runs/full2_p32003_L10.equations_13.json",
-    "swarm/X13/runs/full2_p32003_L10.equations_14.json",
-    "swarm/X13/runs/full2_p32003_L10.equations_15.json",
-    "swarm/X13/runs/full2_p32003_L10.equations_16.json"
+    "swarm/X13/runs/full2_p32003_L10.equations_0.json.gz",
+    "swarm/X13/runs/full2_p32003_L10.equations_1.json.gz",
+    "swarm/X13/runs/full2_p32003_L10.equations_2.json.gz",
+    "swarm/X13/runs/full2_p32003_L10.equations_3.json.gz",
+    "swarm/X13/runs/full2_p32003_L10.equations_4.json.gz",
+    "swarm/X13/runs/full2_p32003_L10.equations_5.json.gz",
+    "swarm/X13/runs/full2_p32003_L10.equations_6.json.gz",
+    "swarm/X13/runs/full2_p32003_L10.equations_7.json.gz",
+    "swarm/X13/runs/full2_p32003_L10.equations_8.json.gz",
+    "swarm/X13/runs/full2_p32003_L10.equations_9.json.gz",
+    "swarm/X13/runs/full2_p32003_L10.equations_10.json.gz",
+    "swarm/X13/runs/full2_p32003_L10.equations_11.json.gz",
+    "swarm/X13/runs/full2_p32003_L10.equations_12.json.gz",
+    "swarm/X13/runs/full2_p32003_L10.equations_13.json.gz",
+    "swarm/X13/runs/full2_p32003_L10.equations_14.json.gz",
+    "swarm/X13/runs/full2_p32003_L10.equations_15.json.gz",
+    "swarm/X13/runs/full2_p32003_L10.equations_16.json.gz"
   ],
   "long_equations": [
     [
-      "swarm/X13/runs/full2_p32003_L10.long_0_0.json",
-      "swarm/X13/runs/full2_p32003_L10.long_0_1.json"
+      "swarm/X13/runs/full2_p32003_L10.long_0_0.json.gz",
+      "swarm/X13/runs/full2_p32003_L10.long_0_1.json.gz"
     ],
     [
-      "swarm/X13/runs/full2_p32003_L10.long_1_0.json",
-      "swarm/X13/runs/full2_p32003_L10.long_1_1.json"
+      "swarm/X13/runs/full2_p32003_L10.long_1_0.json.gz",
+      "swarm/X13/runs/full2_p32003_L10.long_1_1.json.gz"
     ]
   ]
 }

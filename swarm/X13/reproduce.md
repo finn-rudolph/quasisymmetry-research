@@ -46,7 +46,7 @@ normalization and cannot generally be fixed by a Euclidean gauge.
 adds sat*W-1, where W=B0.(grad F cross grad G). JSON files record the
 characteristic and the exact data restrictions. The driver refuses to
 reuse modular coefficients at a different prime. Large models are stored
-in chunks below 2 MB; solver input is assembled in a seekable memory file
+in losslessly compressed JSON chunks below 2 MB; solver input is assembled in a seekable memory file
 when needed. A timeout, memory error, or incomplete basis is not a decision.
 
 `NOTES.md` and the final result file state which experiments actually
