@@ -78,10 +78,20 @@ At fixed a=a0 the total terminal N5 residuals are:
 | 9 | .0120750445 | .000691 |
 | 13 | .0116262999 | .000889 |
 | 17 | .0107460501 | .001367 |
+| 21 | .00826544961 | .001434 |
 
 The nf13 Hessian is numerically positive (minimum7.91e-7, maximum3.88e5;615 variables; gradient norm1.85e-8), with directional checks agreeing to3e-10 absolute (`audit_N5_nf13.txt`). A local minimum at one truncation is not evidence of convergence as nf increases. The larger-resolution fits use progressively more short-wavelength geometry. Final nf21/nf25 and amplitude diagnostics pending. An exact-Hessian trust-region experiment at nf21 reduced the objective but remained nonstationary after30 steps; TRF was resumed from its improved checkpoint. No stopped optimizer run is labelled a resolved minimum.
 
 The measured derivative norms concern the coordinate coefficients of the formal expansion. Their growth is evidence against identifying the tested sequence with one resolved smooth expansion; it is not by itself a coordinate-invariant field-singularity theorem or proof of an unbounded limit.
+
+| nf | x4 L2 norm | first derivative L2 norm | third derivative L2 norm | mean toroidal mode | max axis torsion |
+|---:|---:|---:|---:|---:|---:|
+| 9 | 2.725 | 8.216 | 674 | .970 | 2.249 |
+| 13 | 3.001 | 17.658 | 4266 | 1.716 | 2.889 |
+| 17 | 4.020 | 48.046 | 14611 | 4.588 | 4.181 |
+| 21 | 5.358 | 93.763 | 42228 | 7.626 | 5.962 |
+
+The derivatives include the rotating-frame connection and are with respect to physical Boozer phi. Mean toroidal mode is weighted by Fourier L2 energy, with harmonic k corresponding to k*nfp. The nf21 fit is stationary (gradient infinity4.08e-10). Its lower total residual therefore reflects an actual change of the optimized geometry as harmonics are added. These residuals remain far above the third-order control's positive residual and do not reveal a third-order root.
 
 ## Comparison with M13
 
