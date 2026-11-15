@@ -41,6 +41,7 @@ def low_metrics(S,y):
     B0=np.asarray(d['B'])[:,0]
     curvature=np.linalg.norm(np.cross(B0,gradF+2*inv[0]))/(u*float(B0@B0))
     return dict(invariant_cross=float(cross),rank_angle=float(cross/(gf*gg)),
+                signed_rank_cross=float(beta[0]*A.d(beta,0)[0]/u**2),
                 G_normal=float(abs(beta[0])/u),gradF_normal=float(gf),gradG_normal=float(gg),
                 pressure_curvature=float(curvature))
 

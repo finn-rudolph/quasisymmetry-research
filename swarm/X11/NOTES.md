@@ -580,3 +580,14 @@ Remaining current job79270 has600s budget. Then unit_x5_equil from its
 saved decimal checkpoint, same guards/scaling, and a short scaled-Phi-endpoint
 guard audit. Final report must retain unresolved interior paths and explicit
 precision/coverage limits rather than forcing the requested trichotomy.
+
+01:28 ET: C_equil completed29 steps, f2.78045028e-5,c3.77e-11,
+E=.163889,G=.540475,K4=.016531,absoluteKmin=6.8095,es=.644478,
+C/u=-.561266,growth6.410/4.337,s46/s1=5.440e-9. Relativegradient7.94;
+one weak negative Hessian direction remains. Physical guards inactive and
+descent continues, so restart as unit_C_equil2, 600s budget. Set correction
+target2e-11 (previous3e-12 was below observed post-fiber float error); accepted
+stage10 limit remains1e-10 and all physical guards remain unchanged. This
+is a solver-efficiency choice, not a looser acceptance test. Added signed
+beta beta_p/u^2 diagnostic for future logs; guards still check accepted points,
+not every intermediate point of a continuous interpolation.
