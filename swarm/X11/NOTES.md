@@ -1,15 +1,15 @@
 # X11 notes
 
-Status: active (2026-11-15, 02:36 ET). Two fresh feasible stage10 branches
+Status: active (2026-11-15, 02:45 ET). Two fresh feasible stage10 branches
 completed; B/E/near-seed paths approach chosen guards. D guard sensitivity
 escapes its first magnetic ratio guard and stalls near fiber conditioning.
 No stage11 zero or inactive-guard positive minimum. M2 and C followups and
 derivative audits are complete; weak-Hessian precision remains unresolved.
 C reaches6.35e-6. Its high-coefficient cleanup compresses coefficients but
 does not resolve weak derivatives. All C/M2 jobs ended.
-X5 followup reaches7.22479e-6; current job2961 (unit_x5_equil2) tests twelve
-instead of six fresh stage10 corrections at larger trust radii,600s budget.
-Next: finish X5, run the scaled Phi endpoint against its conditioning guard,
+X5 followups reach2.98997e-6; both descent jobs ended. Current job77307
+(x5_endpoint_fd) audits endpoint derivatives with twelve correction iterations.
+Next: finish the audit, run the scaled Phi endpoint against its conditioning guard,
 rebuild tables/plot, and write result.md after every job ends.
 No result.md yet; lane is not declared finished.
 
@@ -774,3 +774,12 @@ c2.33e-12,E3.5231,G1.9455,K4.03925,es.60717,growth9.47/8.00.
 K4 increases over the last several descending steps; no monotone symmetry
 approach there. Next sync records the endpoint and its FD control. Current
 job2961 is the only active heavy process and will checkpoint after600s.
+
+02:45 ET: unit_x5_equil2 ended at wall checkpoint,9 accepted steps,
+f2.989969242e-6,c3.4279e-12,E3.48537,K4.0487167,es.495400,
+relativegradient.286266,Hessian min-4.0314e-15/max8.3208e-8. Fiber gap
+rebounds6.315 decades after a lower value at the prior checkpoint; it is
+not a monotone physical invariant. All physical guards inactive. Started
+x5_endpoint_fd job77307, same column scaling,12 correction iterations,
+target1e-14/adaptive FD. Source iteration count9 is verified later from
+accepted JSONL records. No further descent until weak derivatives are audited.
