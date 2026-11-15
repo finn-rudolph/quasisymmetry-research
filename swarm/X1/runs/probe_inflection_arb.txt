@@ -1,0 +1,1 @@
+INFLECTION ARB INCLUSION PASS {'rows': 41, 'directions': 3, 'digits': 140, 'reference_digits': 210, 'seconds': 8.570269946998451}

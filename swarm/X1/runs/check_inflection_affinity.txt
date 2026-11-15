@@ -1,2 +1,8 @@
 EXACT INFLECTION AFFINITY PASS {'p': 65537, 'K': 19, 'planar': True, 'h': 17, 'columns': 12}
 EXACT INFLECTION AFFINITY PASS {'p': 65537, 'K': 27, 'planar': True, 'h': 21, 'columns': 28}
+EXACT INFLECTION AFFINITY PASS {'p': 65537, 'K': 43, 'planar': True, 'h': 29, 'columns': 60}
+EXACT INFLECTION AFFINITY PASS {'p': 65537, 'K': 75, 'planar': False, 'h': 61, 'columns': 135}
+EXACT INFLECTION AFFINITY PASS {'p': 786433, 'K': 19, 'planar': True, 'h': 17, 'columns': 12}
+EXACT INFLECTION AFFINITY PASS {'p': 786433, 'K': 27, 'planar': True, 'h': 21, 'columns': 28}
+EXACT INFLECTION AFFINITY PASS {'p': 786433, 'K': 43, 'planar': True, 'h': 29, 'columns': 60}
+EXACT INFLECTION AFFINITY PASS {'p': 786433, 'K': 75, 'planar': False, 'h': 61, 'columns': 135}

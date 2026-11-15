@@ -62,3 +62,10 @@ More generally, at any degree K>=15, the sufficient window is
 h>max(14,(K+14)/2). Thus h=max(15,floor((K+14)/2)+1) suffices before K43;
 there may then be too few active columns to solve an extension. This is
 only an affine identity, with no automatic compatibility assertion.
+
+`check_inflection_affinity.py` passed exact random finite-perturbation checks
+at both primes65537 and786433: planar K19 (h17), K27 (h21), K43 (h29),
+and general K75 (h61). In each case F(x+D delta)=F(x)+J D delta exactly
+modulo p, and every point row and its tail Jacobian was unchanged/zero.
+The log is `runs/check_inflection_affinity.txt`. These tests validate the
+implementation against the proved identity; they are not an existence proof.
