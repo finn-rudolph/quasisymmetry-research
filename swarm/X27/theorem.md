@@ -41,6 +41,17 @@ nonplanar polynomial exactly when the strain is nonzero. Taking the
 invariant part of the complete compatibility theorem is exact by
 averaging under the order-two involution. QED.
 
+**Exact-Q generic stage-six chart.** On a*k*h*(r+t)*W!=0, normalize
+k=1 by spatial/potential scaling and write r=s+omega,t=s-omega.
+The entire resulting invariant stage-six variety is rational and
+smooth of dimension twenty. This is an open chart, excluding the
+listed degeneracy strata. `invariant_algebra.md`, Section 7, proves
+the assertion by reversible symbol solves and monomial-pivot
+substitutions in the localized ring. `inv_all_a_rational_check.py`
+verifies every original equation identically over Q, with all twenty
+coordinates free. Independent evaluations against M16 at two primes
+also pass. This parametrizes finite jets only.
+
 ## 2. Local exclusion over M18's low sixth jet
 
 **Validated numerical CLAIM (Arb interval certificate).** There is no

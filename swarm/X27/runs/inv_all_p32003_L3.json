@@ -1,0 +1,128 @@
+{
+  "prime": 32003,
+  "pars": [
+    "1",
+    "0",
+    "1",
+    "0",
+    "0"
+  ],
+  "free2": true,
+  "chart_substitution": {
+    "description": "W=rankW via exact localized monomial pivot"
+  },
+  "invert": [],
+  "fixed3": {},
+  "kernel_coordinates": {
+    "3": [
+      {
+        "name": "k3v0",
+        "column": 26,
+        "descriptor": [
+          "chi",
+          3,
+          15
+        ]
+      },
+      {
+        "name": "k3v1",
+        "column": 33,
+        "descriptor": [
+          "u",
+          3,
+          1,
+          4
+        ]
+      },
+      {
+        "name": "k3v2",
+        "column": 36,
+        "descriptor": [
+          "u",
+          3,
+          1,
+          7
+        ]
+      },
+      {
+        "name": "k3v3",
+        "column": 42,
+        "descriptor": [
+          "u",
+          3,
+          2,
+          7
+        ]
+      }
+    ]
+  },
+  "stage": 3,
+  "stats": [
+    {
+      "level": 3,
+      "compatibility_only": false,
+      "equations": 0,
+      "active": 0,
+      "substitutions": 0,
+      "max_degree": 0,
+      "terms": 0,
+      "Xterms": 45,
+      "seconds": 0.04666495323181152
+    }
+  ],
+  "variables": [
+    "a",
+    "ia",
+    "h",
+    "s",
+    "iv_h",
+    "iv_s",
+    "rankW",
+    "iv_rankW"
+  ],
+  "equations": [
+    "a*ia + 32002",
+    "h*iv_h + 32002",
+    "s*iv_s + 32002",
+    "rankW*iv_rankW + 32002"
+  ],
+  "ranktwo": "rankW",
+  "invariant_chart": {
+    "involution": "(x,y,z)->(x,-y,-z); chi odd; u anti-invariant",
+    "B0": [
+      0,
+      0,
+      1
+    ],
+    "u0": [
+      0,
+      "a",
+      1
+    ],
+    "freea": true,
+    "free2": true,
+    "unit_k": true,
+    "zero_h": false,
+    "strain_coordinates": true,
+    "generic_localization": true,
+    "low_parameter_names": [
+      "a",
+      "h",
+      "s",
+      "omega"
+    ],
+    "low_parameter_note": "pars entries corresponding to free variables are placeholders, not fixed values",
+    "localized_units": [
+      "a",
+      "h",
+      "s",
+      "rankW"
+    ],
+    "inverse_relations": [
+      "a*ia=1",
+      "h*iv_h=1",
+      "s*iv_s=1",
+      "rankW*iv_rankW=1"
+    ]
+  }
+}

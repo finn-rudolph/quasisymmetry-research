@@ -218,3 +218,42 @@ can be an exceptional *complex* transfer locus even with all displayed
 guards nonzero.  It has no real points.  A complex-algebraic elimination
 may need to split or localize that locus before giving a real conclusion;
 it is not currently an extra localization in this exporter.
+
+## 7. Exact rational parametrization through stage six
+
+The generic chart of Section 6, with k=1 and a*h*s*W!=0, has a rational
+stage-six parametrization by twenty independent scalar coordinates.
+This is a finite-jet statement only.  Evidence is exact over Q, using
+`inv_all_a_rational_check.py`; no floating-point operation enters the
+polynomial identities checked there.
+
+Proof/certificate.  Initialize the exact stage-two family (1), with
+r=s+omega,t=s-omega.  At each level solve the top symbol by exact row
+operations over Q(a).  Through level six all resulting denominators are
+nonzero constants or constants times a; the complete list is saved in
+`runs/inv_all_a_rational_audit.json`.  The free symbols introduced at
+levels three, four, five, six have dimensions four, five, five, six.
+Replace one level-three symbol by W using an invertible Laurent pivot.
+The cokernel equations at levels five and six each have two invertible
+Laurent pivots, eliminated by exact substitution.  The residual check
+after all substitutions is performed on every original row, not only
+the retained or projected equations, and each row is identically zero
+in Q[a,ia,h,ih,s,is,W,iW,remaining variables] modulo the four inverse
+relations.  There are no remaining equations except those inverse
+relations.  The active-coordinate list saved by the script has twenty
+entries after excluding the four inverses, agreeing with
+
+    4 + 4 + 5 + (5-2) + (6-2) = 20.
+
+Every row operation is invertible, and every substitution solves one
+coordinate using a unit of the localized polynomial ring.  The retained
+coordinates are recoverable from the original jet, because they are
+unchanged free coefficient coordinates, except W which was introduced
+by an invertible coordinate replacement.  Therefore the algorithm is a
+rational parametrization of the entire indicated open chart, not just a
+family contained in it.  This also proves smoothness of that chart.
+
+The certificate records the normalized chart, its explicit algorithm,
+the exact arithmetic, the active coordinates, and all raw residual
+identities.  The two independent finite-prime evaluations in Section 6
+are supplementary checks using a separate equation assembly.

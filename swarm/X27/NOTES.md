@@ -96,3 +96,19 @@ of this finite field. This is EXACT FINITE-FIELD CLAIM only: a modular
 unit ideal alone does NOT prove emptiness over Q/R. Second-prime and
 characteristic-zero follow-up next. No solver is currently active;
 helper performing short exact-Q all-a stage6 audit.
+
+Exact-Q audit completed: generic normalized invariant Z6 is a rational
+20-coordinate smooth chart on a*h*s*W!=0,k=1. Every raw polynomial
+equation vanishes identically over Q (not merely mod p). Proof and
+chart scope in invariant_algebra.md Sec7; inv_all_a_rational_check.py.
+Second-prime localized fixed2 exporter finished; msolve at32009 now
+running (150s timeout), output inv_loc_solve_p32009.txt. Planned next:
+bounded all-a generic/umbilic exports to quantify remaining algebra;
+try exact-Q fixed2 only if feasible. First-prime unit basis remains
+a restricted finite-field claim, no Q/R inference.
+
+Second-prime result completed: msolve returns `[1]` also at p32009
+(91s, rc0), same W-localized fixed2 slice. Two-prime agreement still
+does not imply characteristic-zero emptiness. CURRENT RUN: all-a
+generic export through8 at32003, term cap500000, timeout300s;
+runs/inv_all_p32003.txt. Then h=0 all-a branch through9 under same cap.

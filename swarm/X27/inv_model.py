@@ -23,13 +23,14 @@ def parity(m):
 class InvariantModel(Model):
     def __init__(self, L, pars, free2=False, prime=0, rankchart=False,
                  freea=False, unit_k=False, localize_rank=False,
-                 strain_coords=False, localize_generic=False):
+                 strain_coords=False, localize_generic=False, zero_h=False):
         # pars=(a,h,k,r,t), B0=e_z, u0=(0,a,1).
         self.L=L; self.pars=pars; self.free2=free2; self.prime=prime
         rankchart=rankchart or localize_rank
         self.invert=[]; self.span=False; self.rankchart=rankchart; self.pairs=[]
         self.freea=freea; self.unit_k=unit_k; self.strain_coords=strain_coords
         self.localize_generic=localize_generic
+        self.zero_h=zero_h
         self.S,self.terms,self.linear=assemble(L)
         S=self.S; R=S.R; free=R.harmonic_basis()[2]
         self.cm=np.array([parity(free[c[2]])==1 if c[0]=='chi'
@@ -41,11 +42,12 @@ class InvariantModel(Model):
         self.names=(['a','ia'] if freea else [])
         if freea:self.pairs=[(0,1)]
         if free2:
-            self.names+=['h'] if unit_k else ['h','k']
+            if not zero_h:self.names.append('h')
+            if not unit_k:self.names.append('k')
             self.names+=['s','omega'] if strain_coords else ['r','t']
         if localize_generic:
             assert free2 and strain_coords
-            for name in ('h','s'):
+            for name in (('s',) if zero_h else ('h','s')):
                 j=self.names.index(name); k=len(self.names)
                 self.names.append('iv_'+name);self.pairs.append((j,k))
         self.kvars={}
@@ -62,7 +64,7 @@ class InvariantModel(Model):
         a,h,k,r,t=map(self.scalar,pars)
         if freea:a=C.gen(self.names.index('a'))
         if free2:
-            h=C.gen(self.names.index('h'))
+            h=C.constant(0) if zero_h else C.gen(self.names.index('h'))
             if strain_coords:
                 s=C.gen(self.names.index('s'));omega=C.gen(self.names.index('omega'))
                 r=s+omega;t=s-omega
@@ -132,10 +134,10 @@ class InvariantModel(Model):
         data['invariant_chart']=dict(
             involution='(x,y,z)->(x,-y,-z); chi odd; u anti-invariant',
             B0=[0,0,1],u0=[0,'a' if self.freea else self.pars[0],1],
-            freea=self.freea,free2=self.free2,unit_k=self.unit_k,
+            freea=self.freea,free2=self.free2,unit_k=self.unit_k,zero_h=self.zero_h,
             strain_coordinates=self.strain_coords,generic_localization=self.localize_generic,
             low_parameter_names=(['a'] if self.freea else [])+
-                ((['h'] if self.unit_k else ['h','k'])+
+                ((([] if self.zero_h else ['h'])+([] if self.unit_k else ['k']))+
                  (['s','omega'] if self.strain_coords else ['r','t']) if self.free2 else []),
             low_parameter_note='pars entries corresponding to free variables are placeholders, not fixed values',
             localized_units=[self.names[j] for j,k in self.pairs],

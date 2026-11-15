@@ -16,11 +16,13 @@ from model import Model, q, laurent_reduce, constant_eliminate, span_reduce
 
 
 class AllAModel(InvariantModel):
-    def __init__(self,L,prime=0,rankchart=False,localize_rank=False,generic=False):
+    def __init__(self,L,prime=0,rankchart=False,localize_rank=False,generic=False,umbilic=False):
+        assert not (generic and umbilic)
         super().__init__(L,['1','0','1','0','0'],free2=True,prime=prime,
                          rankchart=rankchart,freea=True,unit_k=True,
-                         localize_rank=localize_rank or generic,
-                         strain_coords=generic,localize_generic=generic)
+                         localize_rank=localize_rank or generic or umbilic,
+                         strain_coords=generic or umbilic,
+                         localize_generic=generic or umbilic,zero_h=umbilic)
         self.sym_a=sp.Symbol('a')
         self.symbol_denominators={}
 
@@ -112,7 +114,7 @@ class AllAModel(InvariantModel):
         C=self.ctx; W=self.ranktwo(); target=C.gen(self.names.index('rankW'))
         self.eqs.append(W-target)
         low_names=('a','ia','h','s','omega','rankW') if self.strain_coords else ('a','ia','h','r','t','rankW')
-        protected=[self.names.index(name) for name in low_names]
+        protected=[self.names.index(name) for name in low_names if name in self.names]
         protected+= [j for pair in self.pairs for j in pair]
         self.eqs,self.X,_=constant_eliminate(self.eqs,self.X,C,protected,[],self.pairs)
         assert laurent_reduce(self.ranktwo()-target,self.pairs,C)==0
@@ -128,9 +130,10 @@ def main():
     ap.add_argument('--localize-rank',action='store_true')
     ap.add_argument('--span',action='store_true')
     ap.add_argument('--generic',action='store_true',help='Use s,omega and localize a*h*s*W!=0')
+    ap.add_argument('--umbilic',action='store_true',help='Set h=0, use s,omega and localize a*s*W!=0')
     ap.add_argument('--stop-terms',type=int,default=300000)
     args=ap.parse_args()
-    M=AllAModel(args.stage,args.prime,args.rankchart,args.localize_rank,args.generic);M.span=args.span
+    M=AllAModel(args.stage,args.prime,args.rankchart,args.localize_rank,args.generic,args.umbilic);M.span=args.span
     for lev in (1,2):assert not any(M.residual(lev))
     Path('swarm/X27/runs').mkdir(exist_ok=True)
     for lev in range(3,args.stage+1):
