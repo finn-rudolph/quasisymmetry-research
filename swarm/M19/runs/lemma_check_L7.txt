@@ -1,0 +1,22 @@
+L=4: (I1) True, (I2) True, (I3) level-L independence True, depends on level L-1 True
+L=5: (I1) True, (I2) True, (I3) level-L independence True, depends on level L-1 True
+L=6: (I1) True, (I2) True, (I3) level-L independence True, depends on level L-1 True
+L=7: (I1) True, (I2) True, (I3) level-L independence True, depends on level L-1 True
+identities done (0s)
+L=2: Sigma (8, 17), kernel 9 (L+7=9), coker 0 ((L-2)^2=0) OK
+L=3: Sigma (21, 30), kernel 10 (L+7=10), coker 1 ((L-2)^2=1); Syz*Sig=0 True OK
+L=4: Sigma (40, 47), kernel 11 (L+7=11), coker 4 ((L-2)^2=4); Ccal*Sig=0 True, Syz*Sig=0 True, rank[Ccal;Syz] 4 (= coker True) OK
+L=5: Sigma (65, 68), kernel 12 (L+7=12), coker 9 ((L-2)^2=9); Ccal*Sig=0 True, Syz*Sig=0 True, rank[Ccal;Syz] 9 (= coker True) OK
+L=6: Sigma (96, 93), kernel 13 (L+7=13), coker 16 ((L-2)^2=16); Ccal*Sig=0 True, Syz*Sig=0 True, rank[Ccal;Syz] 16 (= coker True) OK
+L=7: Sigma (133, 122), kernel 14 (L+7=14), coker 25 ((L-2)^2=25); Ccal*Sig=0 True, Syz*Sig=0 True, rank[Ccal;Syz] 25 (= coker True) OK
+symbol done (1s)
+Z: exact point of Z_2 built (all rows of level <= 2 vanish: True)
+Z: exact point of Z_3 built (all rows of level <= 3 vanish: True)
+Z: exact point of Z_4 built (all rows of level <= 4 vanish: True)
+Z: level 5: look-ahead extension failed (kernel cannot absorb level 6)
+Z: L=4: [Phi]_(L-4)(X) == Ccal(N_L(X)) True; Syz(N_L)=0 True; Phi=0 True; level 4 solvable True
+   random kernel point of Z_3: identity True; Phi=0 False; solvable False
+Z: L=5: [Phi]_(L-4)(X) == Ccal(N_L(X)) True; Syz(N_L)=0 True; Phi=0 True; level 5 solvable True
+   random kernel point of Z_4: identity True; Phi=0 False; solvable False
+(2s)
+ALL OK
