@@ -60,6 +60,12 @@ is the authoritative final checkpoint, including any final step absent from
 an iteration's pre-step metrics. The trace audit counts accepted steps
 directly instead of interpreting the zero-based iteration index as a count.
 
+The first X5 followup was intentionally checkpointed after seven steps to
+test the retraction iteration limit. The next test starts from
+`runs/unit_x5_equil_coefficients.txt`, adds `--retract-iterations 12`, uses
+`--tr .4 --tr-max 1 --seconds 600`, and otherwise keeps the same options.
+This distinction matters: the first run did not exhaust its900s time budget.
+
 `phi_chart.py` uses a different, physical symmetric-tensor norm of M19's
 compatibility expression. Never compare its numerical residual magnitude
 with the original chart norm. Its independent Cartesian control and

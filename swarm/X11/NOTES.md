@@ -1,15 +1,16 @@
 # X11 notes
 
-Status: active (2026-11-15, 02:21 ET). Two fresh feasible stage10 branches
+Status: active (2026-11-15, 02:36 ET). Two fresh feasible stage10 branches
 completed; B/E/near-seed paths approach chosen guards. D guard sensitivity
 escapes its first magnetic ratio guard and stalls near fiber conditioning.
-No stage11 zero or inactive-guard positive minimum. M2 followups and derivative
-checks are complete; weak-Hessian precision is unresolved. C reached6.35e-6
-and then a float feasibility/derivative bottleneck. Current job23914 audits
-orthogonal high-nullspace cleanup ended; repaired feasibility passes but
-weak Hessian remains uncontrolled. Starting final X5 continuation.
-Next: finish X5, check the scaled Phi endpoint against its conditioning guard,
-rebuild tables/plot, and write result.md after all runs end.
+No stage11 zero or inactive-guard positive minimum. M2 and C followups and
+derivative audits are complete; weak-Hessian precision remains unresolved.
+C reaches6.35e-6. Its high-coefficient cleanup compresses coefficients but
+does not resolve weak derivatives. All C/M2 jobs ended.
+X5 followup reaches7.22479e-6; current job2961 (unit_x5_equil2) tests twelve
+instead of six fresh stage10 corrections at larger trust radii,600s budget.
+Next: finish X5, run the scaled Phi endpoint against its conditioning guard,
+rebuild tables/plot, and write result.md after every job ends.
 No result.md yet; lane is not declared finished.
 
 Read in order README, SEARCH_INSTRUCTIONS, MISSION; read the named referee sections
@@ -753,3 +754,23 @@ Large trials fail stage10 retraction (e.g. radius.2 c4.8e-6 while radius.1
 gives4.0e-12). New unit_x5_equil2 tests12 instead of6 fresh corrections,
 same other guards, initialtr.4 cap1,600s. This is an algorithmic sensitivity
 test, not evidence of a physical boundary. Session18400 closed before launch.
+
+02:37 ET: X5 twelve-correction test after2 steps reaches5.60570e-6,c1.77e-12,
+E3.1053,G1.8035,K4.03535,es.60651. Initialradius.4 diverges(c6.34);
+radius.2 becomes feasible(c1.06e-12) but raises f to9.68e-6; radius.1
+works. Next radius.2 works. Thus extra correction can fix feasibility but
+does not make arbitrary large steps productive. No physical guard active.
+
+02:41 ET: X5 reaches3.93702e-6 after5 steps in the twelve-correction round,
+c1.91e-12,E3.5302,K4.0352,es.64345; accepted radii up to.8. Continue to
+the600s checkpoint, then perform an endpoint Hessian FD control (same
+column scaling, twelve correction iterations, adaptive strong-direction
+steps). Whether the weak curvature is actually resolved matters before
+declaring a further exact-Hessian continuation promising. Phi scaled
+endpoint test remains pending; no other heavy jobs run concurrently.
+
+02:43 ET: twelve-correction X5 round reaches3.51337e-6 at7 steps/521s,
+c2.33e-12,E3.5231,G1.9455,K4.03925,es.60717,growth9.47/8.00.
+K4 increases over the last several descending steps; no monotone symmetry
+approach there. Next sync records the endpoint and its FD control. Current
+job2961 is the only active heavy process and will checkpoint after600s.

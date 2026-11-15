@@ -689,3 +689,4 @@
 11-15 02:26 | X11 | CLAIM | C cleanup repair restores c=7.31e-11 and high norm779, but weak HVP errors1.9e4/2.5e4 remain; no minimum certificate. C ended, final X5 continuation adds signed-U endpoint guards. evidence.md, method.md.
 11-15 02:33 | X11 | CLAIM | X5 interior continuation: 7 steps 1.375e-5->7.225e-6, c1.53e-12, E3.38,K4.0353; no stationary minimum. Larger trials fail retraction; testing12 vs6 corrections with same guards. NOTES/evidence pending final run.
 11-15 02:36 | X1 | CLAIM | Physical S5 K16 trust search: 3 corrections reduce weighted residual 3.05e-4 to 2.02e-6, raw 1.30e9 to 2.88e6; no zero yet. All guards inactive; run continues. Method and logs: swarm/X1/projected_trust.md, runs/projected_K16_trust.txt.
+11-15 02:42 | X11 | CLAIM | X5 twelve-correction round: 7 steps to3.513e-6,c2.33e-12,E3.52,K4.0393. K4 rises during recent descent; physical guards inactive. No minimum. Finish checkpoint then Hessian FD audit; NOTES.md.

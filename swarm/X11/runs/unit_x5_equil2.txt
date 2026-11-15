@@ -1,1 +1,16 @@
 COLUMN_EQUILIBRATION enabled; internal row scaling False ; original residual norms and physical guards unchanged
+unit_x5_equil2 0: f=7.224785617e-06 c=1.29e-12 E=3.3819 G=1.7875 K4=0.03525 C/u=0.55223 es/u4=0.67174 growth=9.91/6.99 s46rel=3.419e-09 min_guard=fiber_gap:1.67 t=5.5
+  accepted=True eig=-9.905e-12..5.328e-07 grad=9.162e-11 trials=3 tr=0.1 last={'radius': 0.1, 'ratio': 0.8780987238252127, 'constraint': 2.0474344858216894e-12, 'objective': 6.367794252165946e-06, 'guards_violated': {}, 'polish_steps': 6, 'within_tr': True}
+unit_x5_equil2 1: f=6.367794252e-06 c=2.05e-12 E=3.3069 G=1.8087 K4=0.03645 C/u=0.55302 es/u4=0.63069 growth=9.98/6.92 s46rel=2.597e-09 min_guard=fiber_gap:1.57 t=138.0
+  accepted=True eig=-2.669e-11..5.202e-07 grad=5.158e-11 trials=1 tr=0.2 last={'radius': 0.2, 'ratio': 0.9272560617121527, 'constraint': 1.7652596624005456e-12, 'objective': 5.605699406652768e-06, 'guards_violated': {}, 'polish_steps': 6, 'within_tr': True}
+unit_x5_equil2 2: f=5.605699407e-06 c=1.77e-12 E=3.1053 G=1.8035 K4=0.03535 C/u=0.54344 es/u4=0.60651 growth=10.2/6.92 s46rel=2.357e-09 min_guard=fiber_gap:1.52 t=185.4
+  accepted=True eig=-7.704e-12..5.196e-07 grad=2.075e-11 trials=1 tr=0.4 last={'radius': 0.4, 'ratio': 1.0768734350534364, 'constraint': 1.3872565812706203e-12, 'objective': 4.998555263564169e-06, 'guards_violated': {}, 'polish_steps': 5, 'within_tr': True}
+unit_x5_equil2 3: f=4.998555264e-06 c=1.39e-12 E=3.5083 G=1.8729 K4=0.03417 C/u=0.5216 es/u4=0.63697 growth=10.6/6.8 s46rel=2.135e-09 min_guard=fiber_gap:1.5 t=234.2
+  accepted=True eig=-1.920e-12..5.779e-07 grad=1.292e-11 trials=1 tr=0.8 last={'radius': 0.8, 'ratio': 1.0558989103658436, 'constraint': 1.3385449479103949e-12, 'objective': 4.245828698448065e-06, 'guards_violated': {}, 'polish_steps': 5, 'within_tr': True}
+unit_x5_equil2 4: f=4.245828698e-06 c=1.34e-12 E=3.6295 G=1.9181 K4=0.03397 C/u=0.49128 es/u4=0.65365 growth=10.7/6.99 s46rel=2.050e-09 min_guard=fiber_gap:1.49 t=290.6
+  accepted=True eig=-3.002e-12..5.796e-07 grad=5.396e-12 trials=2 tr=0.5 last={'radius': 0.5, 'ratio': 1.0142416051089518, 'constraint': 1.9055001474701864e-12, 'objective': 3.937020305795812e-06, 'guards_violated': {}, 'polish_steps': 5, 'within_tr': True}
+unit_x5_equil2 5: f=3.937020306e-06 c=1.91e-12 E=3.5302 G=1.9222 K4=0.0352 C/u=0.48175 es/u4=0.64345 growth=10.5/6.95 s46rel=2.152e-09 min_guard=fiber_gap:1.65 t=354.9
+  accepted=True eig=-3.675e-12..5.233e-07 grad=2.824e-12 trials=2 tr=0.5 last={'radius': 0.5, 'ratio': 0.9028670591107367, 'constraint': 1.4308445283577113e-12, 'objective': 3.669729759036949e-06, 'guards_violated': {}, 'polish_steps': 6, 'within_tr': True}
+unit_x5_equil2 6: f=3.669729759e-06 c=1.43e-12 E=3.4944 G=1.9338 K4=0.03756 C/u=0.47609 es/u4=0.62369 growth=9.91/7.54 s46rel=2.255e-09 min_guard=fiber_gap:1.63 t=434.2
+  accepted=True eig=-2.576e-12..4.483e-07 grad=2.772e-12 trials=3 tr=0.25 last={'radius': 0.25, 'ratio': 0.9725724415747622, 'constraint': 2.3323909301661267e-12, 'objective': 3.5133684137412743e-06, 'guards_violated': {}, 'polish_steps': 6, 'within_tr': True}
+unit_x5_equil2 7: f=3.513368414e-06 c=2.33e-12 E=3.5231 G=1.9455 K4=0.03925 C/u=0.47431 es/u4=0.60717 growth=9.47/8 s46rel=2.245e-09 min_guard=fiber_gap:1.43 t=521.1

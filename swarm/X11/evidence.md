@@ -184,3 +184,18 @@ weak full-HVP comparison still has relative error1.9e4 at h=.002; it does
 not provide a controlled Hessian. This is useful coefficient compression,
 not a validated continuation method or a minimum certificate. The raw and
 repaired controls are runs/C_min_high_fd.txt and C_min_high_repair_fd.txt.
+
+## X5 followup (CLAIM; final retraction test still active)
+
+The original X5 branch falls6.23890e-5->1.37470e-5 in20 accepted steps.
+Seven column-scaled, stiff-mode-polished steps then reach7.22479e-6,
+with c1.53e-12,E3.38186,G1.78752,K4=.0352515,e_s=.671741,
+growth low/high9.91/6.99. The Hessian is indefinite and relative gradient
+3.51, so this is an interior nonstationary checkpoint. The last several
+steps increase K4 while reducing the objective; there is no monotone
+approach to the symmetry diagnostic's floor in that segment.
+
+Larger trust steps fail stage10 correction, e.g. c4.8e-6 at radius.2 versus
+4.0e-12 at radius.1. The run is checkpointed to test twelve fresh correction
+iterations instead of six, with identical acceptance and physical guards.
+New X5 runs retain signs of beta and beta*beta_p at accepted endpoints.
