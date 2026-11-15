@@ -1,10 +1,19 @@
 # X17 working memory
 
-Status: ACTIVE, 2026-11-15. Read README, SEARCH_INSTRUCTIONS, mission,
+Status: FINISHED, 2026-11-15. All runs and delegated subtasks ended.
+Final handoff: result.md. Exc is NONEMPTY (analytic translation and
+rotation families). Nonlinear local rigidity proved at the Gaussian
+exception and31 additional certified translation-family parameter
+points. Finite type9 plus exact ranks classifies V fully at Gaussian
+(dimension7) and rotation (dimension9). Rotational transverse modes
+are all quadratically obstructed; higher-contact branches and full
+Exc classification remain open. No FOUND or nonsymmetric field germ.
+
+Read README, SEARCH_INSTRUCTIONS, mission,
 vacuum_U_background, X15 result/theorem/symmetric_geometry/tail_geometry/
 linear_modes/NOTES, and the X15 referee entry in the required order.
 All writes are confined to X17; Python only via swarm/sw run X17; parent
-alone syncs. No active computation yet.
+alone syncs. No active computation remains.
 
 Goal: decide the exceptional symmetric data on U where X15's rank
 criterion fails at every level, or give an honest precise reduction.
@@ -179,3 +188,28 @@ NOT by itself exclude higher-contact nonlinear branches.
 Output runs/rotation_quadratic_L10.json, all exactQ fmpq row reductions.
 Stage11 exactQ audit now running to certify full V9 classification
 and check the next obstruction. Need finish/poll before stopping.
+
+## Final audit and stopping point
+
+Stage11 rotation exactQ audit finished: rank951, TN47, mixed union+23,
+six independent normal quadratics. `rotation_nonlinear.md` gives the
+complete transverse obstruction proof and explicitly explains the
+higher-contact gap. `spectral_limits.md` and `rotation_spectrum.md`
+prove finite type9, convergence, and complete mode classifications at
+both specified germs; the rank inputs now have exactQ certificates.
+
+All three subagents finished and independently cross-checked the main
+analytic reductions. Root reviewed their proofs and scope, corrected
+legacy base-strain-kernel labels, and consolidated theorem.md/result.md.
+`audit.py` passed source syntax, certificate dimensions/counts, JSON,
+quadratic quotient identities, and every file under2MB. No failed or
+running computation remains. No writes outside X17 except authorized
+swarm/sw bookkeeping; no direct git, package install, or network.
+
+Reason to stop: the universal mission remains open specifically at the
+three-normal higher-contact rotational problem and unclassified
+symmetric profiles. Genuine all-order modes make more R_L sampling
+nondecisive; the full known mode spaces and order-two maps are already
+computed. A new singular-family/blow-up or differential-algebraic
+classification argument is needed; none complete is known in this lane.
+This is an honest mathematical impasse, not a claim of global rigidity.

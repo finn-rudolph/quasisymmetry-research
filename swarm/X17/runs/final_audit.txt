@@ -1,0 +1,2 @@
+{"status": "PASS", "syntax_files": 12, "json_files": 13, "family_counts": {"rigid_Q": 31, "outside_U_modp": 1}, "screw_counts": {"maximal_Q": 14, "outside_U_modp": 2}, "profile_counts": {"maximal_Q": 21, "outside_U_modp": 2}, "all_files_under_2MB": true, "scope": "artifact consistency; exact arithmetic reproduction in dedicated scripts"}
+[sw] 29 min since your last sync: update swarm/X17/NOTES.md, then run  swarm/sw sync X17 <TAG> "..."

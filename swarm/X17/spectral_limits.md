@@ -325,6 +325,8 @@ a combination of the displayed ones. Theorem4's injectivity completes
 the proof. QED.
 
 For the inverse-Gaussian translation seed m=1,L=11 gives rank953.
-A rotational example with two independent extra modes would require
-rank952 at L=11, as well as the transverse-Hessian condition, before
-this corollary could classify its entire V(B).
+For the rotational example in `rotation_spectrum.md`, m=3,L=11 gives
+rank951, verified exactly over Q in `runs/rotation_quadratic_L11.json`.
+The Hessian calculation in `rotation_spectrum.md` verifies the remaining
+geometric hypothesis, so the same corollary classifies its full
+nine-dimensional V(B).

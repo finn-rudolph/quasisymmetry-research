@@ -20,7 +20,7 @@
       "2": 3,
       "3": 3
     },
-    "TN_dim": 42,
+    "base_strain_kernel_dim": 42,
     "mixed_rank": 11,
     "mixed_augmented_rank": 11,
     "pure_outside_mixed": false,
@@ -47,7 +47,7 @@
       "2": 3,
       "3": 3
     },
-    "TN_dim": 45,
+    "base_strain_kernel_dim": 45,
     "mixed_rank": 17,
     "mixed_augmented_rank": 18,
     "pure_outside_mixed": true,
@@ -74,7 +74,7 @@
       "2": 3,
       "3": 3
     },
-    "TN_dim": 48,
+    "base_strain_kernel_dim": 48,
     "mixed_rank": 21,
     "mixed_augmented_rank": 22,
     "pure_outside_mixed": true,
@@ -101,7 +101,7 @@
       "2": 3,
       "3": 3
     },
-    "TN_dim": 51,
+    "base_strain_kernel_dim": 51,
     "mixed_rank": 23,
     "mixed_augmented_rank": 24,
     "pure_outside_mixed": true,

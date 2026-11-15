@@ -2,7 +2,7 @@
 
 Evidence: written analytic/formal proofs, with the final full-space
 classification using the parent's separately certified exact rational
-rank J11=951. The invariant-mode classification is purely analytic
+rank J11=951 (`runs/rotation_quadratic_L11.json`). The invariant-mode classification is purely analytic
 and does not use a rank calculation. It was independently derived by
 the X17 translation and structural subagents in different coordinates.
 
@@ -168,10 +168,11 @@ The three explicit modes above, together with X15's 47-dimensional
 N11 tangent, supply the characteristic-zero upper rank bound. Their
 independence after projection through stage9 follows either from
 Theorem1's formulas or from eight-jet injectivity and their germ
-independence modulo Killing fields. The nonzero 951-minor gives
-the opposite bound.
+independence modulo Killing fields. The independent exact-Q row reduction
+in `rotation_quadratic.py --level 11` proves equality directly; it also
+reproduces the earlier modular rank.
 
-**Theorem 2.** Subject to the separately reproduced exact rank (8),
+**Theorem 2.** Using the separately reproduced exact rank (8),
 
     V(B)=Euclidean Killing fields
            direct-sum span{the two modes(6), the mode(7)}.        (9)

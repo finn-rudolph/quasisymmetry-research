@@ -217,7 +217,37 @@ Theorem 3. Thus all-order failure of X15's sufficient rank condition
 does not imply a nonlinear branch.
 
 The full exceptional set is not classified here. The explicit family
-classifies only translation-INVARIANT v in V(B); other local modes and
-rotation/screw backgrounds require further analysis. Theorem 3 is local
-near its specified seed, not a theorem at every exceptional symmetric
-point of U. No nonsymmetric field germ or toroidal solution is claimed.
+classifies only translation-INVARIANT v in V(B). The further results
+below identify an additional rotational component and classify all modes
+at two specified backgrounds. General profiles and screw backgrounds
+still require analysis. Theorem 3 is local near its specified seed, not
+a theorem at every exceptional symmetric point of U. No nonsymmetric
+field germ or toroidal solution is claimed.
+
+## 5. Further proved results, with complete proof locations
+
+- `family_extension.md`: the same divided-equation theorem applies
+  throughout the ten-parameter exceptional translation chart whenever
+  the two exact rank tests are735 and750. Thirty-one rational U seeds
+  satisfy them, with saved nonzero-minor certificates and analytic upper
+  bounds. The family is not exhausted by this finite scan.
+- `spectral_limits.md`: if W!=0 and the tracefree restriction of
+  Hess chi to B-perpendicular is nonzero, V(B) is finite type of order9,
+  has dimension at most36, is determined by the witness eight-jet, and
+  every formal mode converges for analytic background data. All real
+  translation backgrounds on U satisfy the transverse-Hessian condition.
+  This justifies a finite spectral analysis including generalized modes.
+- `rotation_invariant.md` and `rotation_spectrum.md`: the symmetric
+  field chi=phi+asinh(z/R) on R>0,z!=0 has three independent analytic
+  non-Killing modes and fails every R_L. Its full V(B) is exactly the
+  six Killing fields plus those three modes. The Gaussian background's
+  full V(B) similarly has dimension7. The finite-type proof and exact
+  stage11 ranks951 and953, respectively, make these complete formal and
+  analytic classifications, without an unproved Fourier completeness
+  assumption.
+- `rotation_nonlinear.md`: at the rotational seed, exact Q stage10
+  elimination proves six independent normal quadratic obstructions
+  modulo every symmetric mixed correction. Thus no nonzero transverse
+  first variation has a second-order extension. The analogous stage11
+  calculation agrees. Higher-contact branches at this rotational seed
+  remain open; this quadratic result is not full nonlinear rigidity.
