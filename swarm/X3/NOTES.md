@@ -11,3 +11,10 @@ Status: active, round 1. Read protocol, search brief, mission, M16 result/notes/
 
 ## Next
 Read remaining solver/reduction helpers, inspect saved jets, construct a gauge-controlled affine reduction. Check applicable analytic reductions for a usable invariant obstruction.
+
+## Round 1 findings and implementation
+- `inspect_jets.py`, `runs/inspect_jets.txt`: after |B0|=|X2|=1, d22 has strain ratio .95 but G0=-.0018 and |dF wedge dG|=2.4e-7. Angle-only checks obscure its weak magnetic variation relative to witness derivatives. New spatial normalization: ||Hess chi(0)||=1.
+- `reduced.py`: independent sparse quadratic residual/Jacobian/Hessian, plus affine elimination of all levels > floor((L+1)/2); reduced derivative includes BOTH moving-projector terms. Fixed level 1 for initial searches (extra physical restriction, not all gauge).
+- `check_reduced.py`, `runs/check_reduced.txt`: residual/Jacobian match M16 to roundoff at stages 5,9,10; contracted Hessian matches; projected derivative finite differences relative 2e-10,3e-8,5e-8. Stage-10 eliminates rank620 of640 high unknowns, leaving134 nonlinear coordinates with fixed1jet; no nonlinear conditions discarded.
+- Small correction to inherited formulation: sum of levels is L+1, so affineness needs min high level h with 2h>L+1. At odd L, the statement "levels > L/2" is false (e.g. 5+5 contributes at stage9). We use high>=6 at BOTH stage9 and10.
+- Next runs: reduced stage9 calibration from disturbed d27, followed by stage10 searches with H=1 normalization and lower-bound guard penalties for strain, signed G0 and |dF wedge dG| (one quarter start magnitudes). Penalty/bounded-stratum searches only produce numerical evidence, not an obstruction proof.
