@@ -1,0 +1,32 @@
+# The certified control is in the rank-two invariant stratum
+
+Write F=|B|^2 and G=B dot grad F. In the closed-line chart B=lam(r) X_theta,
+E=|X_theta|^2, lam=1+lam2 r^2+..., and E=E0+E2 r^2+... with E1=0.
+Thus F0=sig^2, F2=E2+2 lam2 F0, G0=F0' and
+G2=F2'+lam2 F0'. The coefficient of r dr wedge dtheta in dF wedge dG is
+
+    H=2 [F2 F0'' - F0' F2' - lam2 (F0')^2].
+
+This follows directly by differentiating the two expansions. No quasisymmetry
+definition is strengthened or changed. A nonzero H(0) proves that the finite
+jet is not a rank-one jet; any exact local realization would have rank two
+at sufficiently small nonzero radius near that axis point.
+
+`check_rank_two.py` evaluates H(0) on the ENTIRE scaled-coordinate box of the
+K75 S4 existence certificate, using320-digit Arb arithmetic. The result is
+
+    H(0) in [-89.2803416768259302013... +/- 2.00e-145].
+
+Since the box contains an exact S4 zero, its invariant two-form jet is nonzero.
+This is a validated computational CLAIM (`runs/check_rank_two.txt`). It is
+not an analytic/global field and does not prove later radial solvability.
+
+The numerical curvature-zero K18 control also has H(0) approximately
+-23.94151304, well away from zero at its saved center. That case is not yet
+covered by an interval existence certificate.
+
+Consequently rank-one theorems requiring dF wedge dG=0, including the new
+X10 compact-torus result, do not exclude these control jets. Neither pressure
+degeneracy nor a rank-one invariant stratum explains the generic-point
+positive control. The remaining special feature used here is reflection
+planarity and the finite radial truncation.

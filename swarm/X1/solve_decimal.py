@@ -99,6 +99,10 @@ for it in range(steps+1):
         if raw<target:save('converged',r);print('CONVERGED',out,flush=True);break
     if it==steps:save('iteration_limit',r);break
     sc=np.array([max(Decimal(1),abs(xf[i])) for i in idx],dtype=object)
+    if os.environ.get('X1_COL_EQUIL','0')=='1':
+        norms=np.array([max(abs(v) for v in col) for col in (J*rs[:,None]).T],dtype=object)
+        sc=np.array([Decimal(1)/v if v>Decimal('1e-60') else old for v,old in zip(norms,sc)],dtype=object)
+        print('JACOBIAN COLUMN SCALES',f'{min(sc):.3E}',f'{max(sc):.3E}',flush=True)
     A=J*sc[None,:]
     row=rs if os.environ.get('X1_LSQ','0')=='1' else np.array([Decimal(1)/max(max(abs(v) for v in vrow),Decimal('1e-90')) for vrow in A],dtype=object)
     A=(A*row[:,None])[linear_rows];b=(r*row)[linear_rows]
