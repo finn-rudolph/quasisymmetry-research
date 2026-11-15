@@ -1,0 +1,7 @@
+   ? error occurred in or before swarm/X13/runs/point3_span_L9_bezout.sing line 13: `matrix II[1,size(I)]=I;`
+   ? wrong type declaration. type 'help matrix;'
+   ? last reserved name was `matrix`
+   skipping text from `size`
+PRODUCT
+   ? `II` is not defined
+   ? error occurred in or before swarm/X13/runs/point3_span_L9_bezout.sing line 14: `print("PRODUCT");print(II*T);`

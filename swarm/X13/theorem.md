@@ -111,8 +111,21 @@ Exact computation and its logical use:
    belongs to it, it has no zeros over any extension field of Q. Lemma 1
    transfers that conclusion back to the original jet equations.
 
-This computation trusts Singular's exact rational Groebner implementation;
-an independently checked explicit Bezout certificate is not yet supplied.
+An explicit Bezout certificate now removes reliance on the Groebner
+algorithm for the unit-ideal conclusion. With `--span`, exact polynomial
+row operations reduce the same stage-9 equations to ten polynomials in
+`runs/point3_span_L9.json`. The ten rational polynomials h_i in
+`runs/point3_span_L9_bezout_*.txt.gz` satisfy
+
+    sum_{i=1}^{10} h_i f_i = 1.
+
+`bezout.py --verify-only` independently multiplies and adds them using
+python-flint rational multivariate polynomials and checks literal equality
+to 1. There are 995 monomials in the h_i in total. Thus any common zero
+would give 0=1, proving the exclusion. The generating Singular run's
+optional diagnostic print had a syntax error; the lift coefficients were
+written successfully and the independent identity check passed. This
+print has been removed from the reproduction script.
 The all-row rational check through stage 6, the localized all-row check
 through stage 7, and the independent M16 finite-field check pass in
 `audit.py`. This is more limited than a proof that every rank-two

@@ -74,3 +74,25 @@ Active run: full fixed-second-jet model through stage 10 over F_32003,
 with exact row-span simplification. No third-jet restrictions. Limit 600s,
 6GB, log `runs/model_full2_p32003.txt`. At stage 8 it has 5 equations in
 15 active variables; constructing stage 9. Next try msolve if build fits.
+
+## Round 3 (current)
+
+Restricted exclusion strengthened: an explicit rational Bezout identity
+sum h_i f_i=1 for the ten span-reduced stage-9 equations is independently
+verified in python-flint. There are 995 coefficient monomials. This is now
+an exact computer-assisted proof rather than merely a trusted Groebner
+answer. `bezout.py`, `runs/point3_span_L9_bezout.json`, theorem.md Prop3.
+The Singular lift's optional product print had a syntax error, but its
+coefficients were written and the independent exact identity passed;
+the print is removed from the script. Certificates are losslessly gzipped.
+
+Full fixed-2-jet mod-32003 build reached stage 10: 59 equations, 17 active
+variables, degree <=12, 792222 terms. It then stopped at an artifact size
+guard (one polynomial >1.7MB), NOT an algebraic failure. No complete stage-10
+model was saved. Export now splits long polynomial strings as well; final
+assembly will also avoid substituting unused reconstructed high fields.
+
+A better rank-two chart is prepared: W=2*k3v6-12*k3v0 replaces k3v6;
+localizing W is valid on the requested stratum. The stage-7 remaining
+equation has coefficient -W/2 on k5v3, enabling an additional exact
+elimination. This has not yet been run through stage 10.

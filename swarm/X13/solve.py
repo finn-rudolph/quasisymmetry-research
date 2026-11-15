@@ -1,5 +1,5 @@
 """Run local algebra tools with bounded resources and reproducible inputs."""
-import argparse,json,subprocess,time
+import argparse,json,subprocess,time,os,resource
 from pathlib import Path
 
 ap=argparse.ArgumentParser();ap.add_argument('model');ap.add_argument('--prime',type=int,default=32003)
@@ -9,21 +9,31 @@ d=json.loads(Path(args.model).read_text());stem=Path(args.model).with_suffix('')
 tag=f'{stem}_{args.tool}_p{args.prime}_slice{args.slice}'+('_sat' if args.saturate else '')
 names=d['variables'][::-1];eqs=d.get('equations',[]).copy()
 for fname in d.get('equation_files',[]):eqs+=json.loads(Path(fname).read_text())
+for parts in d.get('long_equations',[]):eqs.append(''.join(json.loads(Path(f).read_text()) for f in parts))
 assert d.get('prime',0) in (0,args.prime),'cannot change characteristic of modular coefficients'
 if args.saturate:
     names=['sat']+names;eqs.append('sat*('+d['ranktwo']+')-1')
 # Deterministic affine slices are diagnostics only, never a global exclusion.
 for i in range(args.slice):eqs.append(f'{names[-1-i]}-({i+2})')
 if args.tool=='msolve':
-    src=tag+'.ms';Path(src).write_text(','.join(names)+'\n'+str(args.prime)+'\n'+',\n'.join(eqs)+'\n')
+    src=tag+'.ms';source_text=','.join(names)+'\n'+str(args.prime)+'\n'+',\n'.join(eqs)+'\n'
     cmd=['msolve','-f',src,'-o',tag+'.answer.txt','-t','8','-v','2','-g','1']
 else:
-    src=tag+'.sing';Path(src).write_text('ring r='+str(args.prime)+',('+','.join(names)+'),dp;\nideal I='+',\n'.join(eqs)+';\noption(redSB);\nideal G=std(I);\nprint("DIM");dim(G);\nprint("BASIS");G;\nquit;\n')
+    src=tag+'.sing';source_text='ring r='+str(args.prime)+',('+','.join(names)+'),dp;\nideal I='+',\n'.join(eqs)+';\noption(redSB);\nideal G=std(I);\nprint("DIM");dim(G);\nprint("BASIS");G;\nquit;\n'
     cmd=['Singular','-q',src]
+fds=()
+if len(source_text)<1700000:Path(src).write_text(source_text)
+else:
+    # Keep every disk artifact below 2MB. The model is already split into
+    # small JSON chunks; the external solver reads a seekable memory file.
+    fd=os.memfd_create('X13_algebra_input');os.write(fd,source_text.encode());os.lseek(fd,0,0)
+    cmd=[f'/proc/self/fd/{fd}' if s==src else s for s in cmd];fds=(fd,)
+def output_limit():resource.setrlimit(resource.RLIMIT_FSIZE,(1900000,1900000))
 ts=time.time();print('RUN',cmd,'timeout',args.seconds,flush=True)
 with open(tag+'.txt','w') as log:
-    try:r=subprocess.run(cmd,stdout=log,stderr=subprocess.STDOUT,timeout=args.seconds);rc=r.returncode
+    try:r=subprocess.run(cmd,stdout=log,stderr=subprocess.STDOUT,timeout=args.seconds,pass_fds=fds,preexec_fn=output_limit);rc=r.returncode
     except subprocess.TimeoutExpired:rc=124
 print('DONE',rc,'seconds',time.time()-ts,flush=True)
+for fd in fds:os.close(fd)
 Path(tag+'.status.json').write_text(json.dumps(dict(command=cmd,returncode=rc,seconds=time.time()-ts),indent=2))
 print(Path(tag+'.txt').read_text()[-5000:])

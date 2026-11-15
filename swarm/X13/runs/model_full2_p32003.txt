@@ -5,3 +5,15 @@
 {"level": 7, "compatibility_only": false, "equations": 1, "active": 14, "substitutions": 9, "max_degree": 6, "terms": 697, "Xterms": 95751, "seconds": 1.1868855953216553}
 {"level": 8, "compatibility_only": false, "equations": 5, "active": 15, "substitutions": 11, "max_degree": 8, "terms": 9229, "Xterms": 677368, "seconds": 12.731836557388306}
 {"level": 9, "compatibility_only": false, "equations": 25, "active": 16, "substitutions": 12, "max_degree": 10, "terms": 134395, "Xterms": 3356253, "seconds": 89.77070498466492}
+{"level": 10, "compatibility_only": true, "equations": 59, "active": 17, "substitutions": 13, "max_degree": 12, "terms": 792222, "Xterms": 6412761, "seconds": 423.3967571258545}
+Traceback (most recent call last):
+  File "/home/d92/Code/mhd/swarm/X13/model.py", line 269, in <module>
+    ap.add_argument('--tag',default='fixed2');ap.add_argument('--keep3',default=None)
+                        ^^^^^^
+  File "/home/d92/Code/mhd/swarm/X13/model.py", line 267, in main
+    ap=argparse.ArgumentParser();ap.add_argument('--stage',type=int,default=10)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/swarm/X13/model.py", line 240, in export
+    return info
+                
+RuntimeError: one polynomial exceeds storage budget

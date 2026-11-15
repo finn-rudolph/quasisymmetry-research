@@ -1,0 +1,8 @@
+{
+  "model": "swarm/X13/runs/point3_span_L9.json",
+  "identity": "sum_i h_i*f_i=1",
+  "verified": true,
+  "arithmetic": "independent python-flint fmpq_mpoly",
+  "terms": 995,
+  "seconds": 0.922736644744873
+}

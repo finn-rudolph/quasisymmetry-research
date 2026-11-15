@@ -90,7 +90,7 @@ def constant_eliminate(eqs, X, ctx, protected=(),invert=(),pairs=()):
     return eqs,X,count
 
 class Model:
-    def __init__(self,L,pars,free2=False,prime=0,localize=()):
+    def __init__(self,L,pars,free2=False,prime=0,localize=(),rankchart=False):
         self.L=L; self.pars=pars; self.free2=free2;self.prime=prime;self.invert=[];self.span=False
         self.S,self.terms,self.linear=assemble(L)
         self.names=([f'p{i}' for i in range(6)] if free2 else [])
@@ -98,6 +98,9 @@ class Model:
         for lev in range(3,L+1):
             self.kvars[lev]=list(range(len(self.names),len(self.names)+lev+5))
             self.names.extend(f'k{lev}v{i}' for i in range(lev+5))
+        self.rankchart=rankchart
+        if rankchart:
+            self.names.append('rankW');localize=list(localize)+['rankW']
         self.pairs=[]
         for name in localize:
             j=self.names.index(name);k=len(self.names);self.names.append('iv_'+name);self.pairs.append((j,k))
@@ -137,6 +140,19 @@ class Model:
             if i not in keep:sub[k]=self.ctx.constant(self.scalar(values[i]))
         self.X=[f.compose(*sub) for f in self.X]
         self.fixed3={str(i):str(values[i]) for i in range(8) if i not in keep}
+
+    def use_rank_chart(self):
+        """Replace one third-jet coordinate by W using a constant pivot."""
+        W=self.ranktwo();C=self.ctx
+        for j in self.kvars[3][::-1]:
+            coeff=W.derivative(j)
+            if coeff and coeff.is_constant():break
+        else:raise ValueError('No constant rank-chart pivot')
+        coeff=coeff.coefficient(0);wg=C.gen(self.names.index('rankW'))
+        rhs=(wg-W+coeff*C.gen(j))/coeff;sub=list(C.gens());sub[j]=rhs
+        self.X=[f.compose(*sub) for f in self.X]
+        self.chart_substitution={self.names[j]:str(rhs)}
+        assert self.ranktwo()==wg
 
     def ranktwo(self):
         # B0=e_z and u0=(a,0,1), so rank two is exactly W=e_z.(dF x dG)!=0.
@@ -208,6 +224,11 @@ class Model:
                 value-=sum((self.scalar(M[i,j])*self.X[ci[j]] for j in free if M[i,j]),C.constant(0))
                 self.X[ci[p]]=value
         self.eqs.extend(sum((self.scalar(M[i,nc+j])*b[j] for j in range(nr) if M[i,nc+j]),C.constant(0)) for i in range(rank,nr))
+        if compatibility_only:
+            # No later equations will be formed. Only the 3-jet is needed
+            # for W, so do not compose millions of unused high coefficients
+            # during the final compatibility eliminations.
+            self.X=[f if self.S.collev[j]<=3 else C.constant(0) for j,f in enumerate(self.X)]
         protected=self.invert+[j for ab in self.pairs for j in ab]
         self.eqs,self.X,nsub=constant_eliminate(self.eqs,self.X,C,protected,self.invert,self.pairs)
         if self.span:
@@ -233,11 +254,17 @@ class Model:
         for a,b in self.pairs:lines.append(str(self.ctx.gen(a)*self.ctx.gen(b)-1))
         W=self.ranktwo(); extra=set(j for j,d in enumerate(W.degrees()) if d>0)
         active=sorted(set(active)|extra|{j for ab in self.pairs for j in ab});names=[self.names[j] for j in active] or ['dummy']
-        data=dict(prime=self.prime,pars=self.pars,free2=self.free2,invert=[self.names[j] for j in self.invert],fixed3=getattr(self,'fixed3',{}),kernel_coordinates=self.kernel_coordinates,stage=self.stats[-1]['level'],stats=self.stats,variables=names,equations=lines,ranktwo=str(W))
+        data=dict(prime=self.prime,pars=self.pars,free2=self.free2,chart_substitution=getattr(self,'chart_substitution',{}),invert=[self.names[j] for j in self.invert],fixed3=getattr(self,'fixed3',{}),kernel_coordinates=self.kernel_coordinates,stage=self.stats[-1]['level'],stats=self.stats,variables=names,equations=lines,ranktwo=str(W))
         if sum(map(len,lines))>1700000:
             data.pop('equations');data['equation_files']=[];chunk=[];size=0
             for line in lines:
-                if len(line)>1700000:raise RuntimeError('one polynomial exceeds storage budget')
+                if len(line)>1700000:
+                    data.setdefault('long_equations',[]);parts=[]
+                    for pos in range(0,len(line),1500000):
+                        out=stem+f'.long_{len(data["long_equations"])}_{len(parts)}.json'
+                        Path(out).write_text(json.dumps(line[pos:pos+1500000]));parts.append(out)
+                    data['long_equations'].append(parts)
+                    continue
                 if size+len(line)>1700000:
                     out=stem+f'.equations_{len(data["equation_files"])}.json'
                     Path(out).write_text(json.dumps(chunk));data['equation_files'].append(out);chunk=[];size=0
@@ -255,8 +282,9 @@ def main():
     ap.add_argument('--invert',default='')
     ap.add_argument('--localize',default='')
     ap.add_argument('--span',action='store_true')
+    ap.add_argument('--rankchart',action='store_true')
     ap.add_argument('--values3',default='0,0,0,0,0,0,0,0');args=ap.parse_args()
-    pars=args.pars.split(',');M=Model(args.stage,pars,args.free2,args.prime,[v for v in args.localize.split(',') if v])
+    pars=args.pars.split(',');M=Model(args.stage,pars,args.free2,args.prime,[v for v in args.localize.split(',') if v],args.rankchart)
     M.invert=[M.names.index(v) for v in args.invert.split(',') if v]
     M.span=args.span
     for lev in (1,2):assert not any(M.residual(lev))
@@ -264,6 +292,7 @@ def main():
         M.step(lev,lev==args.stage and lev>=4)
         if lev==3 and args.keep3 is not None:
             M.fix3([int(v) for v in args.keep3.split(',') if v],args.values3.split(','))
+        if lev==3 and args.rankchart:M.use_rank_chart()
         M.export(f'swarm/X13/runs/{args.tag}_L{lev}')
 
 if __name__=='__main__':main()
