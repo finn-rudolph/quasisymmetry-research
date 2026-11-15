@@ -6,7 +6,8 @@ Items 3-4 (X7 L1-2, X4 Lemma R, M14 Lemma F + counterexample reduction) re-deriv
 Item 5 (X6): X6.1-X6.4 logic re-derived, X6.6 jet independently verified (x6_gs_check.py), rational_pencil.py
 logic read: no error. Item 6 (X3 certify9.py) audited line by line: CONFIRMED (outward bounds OK).
 Item 7a (M11 (A3) Sec 1-2): CONFIRMED (typo P_{m-3} -> P_{m-2} in Lemma 2). audit.md drafted (all items).
-Running: extra cart_kernel runs (N=7,8,10,11 random; seeds C, D). Next: M6 B' (7b), X6 Sec-4 transfer, result.md.
+Extra cart_kernel runs done: random B top-3 = 2N+18 for N=7..11; seeds C, D = M12's values. M6 B' (7b) CONFIRMED.
+Next: result.md, report-sentence list; then X6 Sec-4 transfer (certify_limits.py) if time.
 
 ## Plan (mission order)
 1. Theorem C (X2 theorem.md + M12 theorem.md Sec 1-5): curvature-lift lemma, symbolic_high.py, count, over-Q, Sec. 2 of M12, m12lib rows.

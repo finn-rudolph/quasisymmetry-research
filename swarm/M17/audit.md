@@ -61,7 +61,10 @@ evaluated through an auxiliary allowed h_{N+1} (its free part, (N+3)(N+2)+2(N+2)
 | Solov'ev seed A | general | 9 | 17, 30, 36, 37, 38, 39, 40, 41, 42, 43 | rank 507/550, projection [1..7, 13, 26, 43]: identical |
 | random Clebsch div-free B (no equilibrium) | general | 9 | 17, 30, 36, 36 | D3 bound 2N+18 = 36: holds, sharp |
 | random Clebsch B with psi | Boozer | 7 | 7, 11, 11 | D2 bound 11: holds |
-(Further runs at N = 7, 8, 10, 11 and seeds C, D: see Section 8 below.) This validates, in a different coordinate
+| random Clebsch B | general | 7, 8, 10, 11 | [15,26,32], [16,28,34], [18,32,38], [19,34,40] | N+8, 2N+12, 2N+18 at every N |
+| Solov'ev seeds C, D | general | 9 | 17, 30, 36, 37 (both) | identical to M12/X2 |
+| seeds C, D / random B | Boozer | 7 / 9 | [7, 11] (both seeds) / [7, 11, 11] | identical / D2 holds |
+This validates, in a different coordinate
 system and code, (i) the identification of m12lib's matrix with the stated equations, (ii) the seed ranks on which the
 upper bound rests, (iii) the structural lower bounds D2 and D3 at generic backgrounds (Monte Carlo, not a proof; the
 proof is the symbolic identity).
@@ -169,7 +172,7 @@ assembly in `mp_polish.py`; instantiated M16's `Stage(9)`.
   grad(K chi), rows = degrees 1..4 of K chi, i.e. [K, B] = 0 through degree 3, which uses chi through degree 5. Correct.
 - Not rerun by M17 (the script writes into `swarm/X3/runs/`); the orchestrator reran it.
 
-## 7. M11 (A3) (Sections 1-2) [and M6 Theorem B': see below]
+## 7. M11 (A3) (Sections 1-2) and M6 Theorem B'
 
 **Verdict (M11 Sec. 1-2): CONFIRMED**, with a degree-label typo.
 - Lemma 1 re-derived: ker L0 (dimension m+4), K L0 = 0 by substitution, dimension count
@@ -184,6 +187,21 @@ assembly in `mp_polish.py`; instantiated M16's `Stage(9)`.
   of c iff v != 0 (grad p != 0) and w^ != 0 (else w toroidal, B_phi = 0, C = 0). Correct.
 - Trusted: the polynomial identities (i), (ii) of Prop. 3 (pwave.py, pwave3.py), rerun by ORCH via gsmu.py.
 
+**Verdict (M6 Theorem B', Prop. C*, Cor. B2'): CONFIRMED** (re-derived by hand; Section 4's computations trusted).
+- Lemma 1': two Killing fields agreeing in their 1-jet coincide; the reduced equation is solved for one second
+  derivative, so finite-order symmetric jets are truncations of formal solutions. Lemma D: index count correct.
+- Prop. C*: step (0) (rank Lambda = 1 forced by T(A cap N) in ker Lambda and A4), step (1) (semialgebraic failure set,
+  curve selection, rank exactly 162 along the curve, analytic kernel bundle with fibre ker M(J0)), the induction H_n
+  (s-dependence of y_k only in degrees >= 6 so the s-free 5-jet stays on N to order n; case (i) via the constant-rank
+  kernel along a curve in A cap N, M0 b_n = -Q0 e(0) and ker M0 = ker Q0; case (ii) Lambda(delta) = 0 forces
+  d mu(delta) = 0 = c): correct.
+- Theorem B': boundary jets lie in Sym (Lemma 1') and are not locally regular; Sym cap R and A* are locally regular, so
+  Bad is in {grad P = 0} u (A \ A*) u G. Correct. Transfer "one F_p point of A where a polynomial is non-zero implies
+  it is non-zero on A over Q" is correct for points on the reduction of the rational graph A (now a proved graph by
+  M11).
+- Cor. B2': (b) forces grad P_eps = 0 at boundary points in the tube; the invertible transverse Hessian and the IFT put
+  the critical set in finitely many C^1 curves. Correct.
+
 ## 8. Reproduction (M17)
 
     swarm/sw run M17 swarm/M17/cart_kernel.py 7 boozer seedA 8
@@ -191,4 +209,6 @@ assembly in `mp_polish.py`; instantiated M16's `Stage(9)`.
     swarm/sw run M17 swarm/M17/cart_kernel.py 9 general random:1 4
     swarm/sw run M17 swarm/M17/cart_kernel.py 7 boozer random:2 3
     swarm/sw run M17 swarm/M17/x6_gs_check.py
+    (and: cart_kernel.py N general random:S 3 for N = 7, 8, 10, 11; 9 general seedC|seedD 4; 9 boozer random:7 3;
+     7 boozer seedC|seedD 2)
 Outputs in `swarm/M17/runs/`.
