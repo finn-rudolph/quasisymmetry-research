@@ -219,3 +219,13 @@ at next checkpoint;60-digit audit required because the float value is now
 below1e-12. This is NOT a FOUND: finite chart jets only, and no40-digit zero.
 The specific tested trajectory now approaches the rank-one guard while
 witness strain stays~.5 and magnetic ratio stays above its guard.
+
+pin_curve stopped cleanly at iteration5: f6.1878495294e-13, E .0030300069,
+K4 .0042230734, c7.46e-16. Independent60-digit refinement reduced stage10
+constraints to7.5973e-47; the FLOAT fiber projection remained6.1878567863e-13.
+This is numerical evidence of a nonzero residual, not a rigorous projection
+certificate and not a40-digit stage11 solution. Files mp_pin_curve.txt,
+pin_curve_refined_mp.json/.txt. No stage12 extension is warranted.
+Starting queue_remaining.sh: finer magnetic guard at fixedE forB, structured
+stage9-to10 homotopy for freshD/E, then bounded continuations of M2/x5/C.
+Only one heavy process runs at a time; poll and sync throughout.

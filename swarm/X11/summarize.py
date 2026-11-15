@@ -12,6 +12,10 @@ for path in sorted(out.glob('*.jsonl')):
     last_path=out/(path.stem+'_last.json')
     last=json.loads(last_path.read_text()) if last_path.exists() else rr[-1]
     first=rr[0]
+    # Infeasible homotopy outputs are failed starts, not trajectories on Z10.
+    if last.get('constraint',float('inf'))>1e-10:
+        print('EXCLUDED infeasible',path.stem,last.get('constraint'),flush=True)
+        continue
     rec=dict(tag=path.stem,iterations=last.get('iterations',last.get('it')),reason=last.get('reason','interrupted'),
              start={k:first.get(k) for k in keys},end={k:last.get(k) for k in keys},
              G=last.get('G_normal'),C_over_u=last.get('C_over_u'),es_over_u4=last.get('es_over_u4'),
