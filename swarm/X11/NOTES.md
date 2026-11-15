@@ -355,3 +355,15 @@ Hessian indefinite but weak signs need precision caution. About17356-fold
 decrease from the new seed; now near magnetic/conditioning guards, not rankone.
 Short unit_E_new3 run (max3 steps/180s) to log rejected guard-crossing trials,
 then60-digit audit. Do not claim a guard stopped the prior wall-time-limited run.
+
+New E finite trajectory complete at the original magnetic guard:
+unit_E_new3 f5.581739317e-10,K4 .0010001944,E1.3786,G .8706,
+es .016297,C/u=-.060462,low/high growth6.08/5.38,c5.24e-14,
+s46relative1.24547e-11. The short3-step run logged10 K-guard and1 conditioning
+guard rejections (trace_audit.py, guard_rejections.json). It ended on its
+3-step limit just above the guard; no positive minimum claim. Total31 steps
+from the NEW seed, residual reduction~18593. Guard comparisons are finite.
+Independent60-digit refinement gives stage10 error5.10567e-46 and FLOAT
+projected stage11 value5.58173864e-10; low correction8.16e-9. Thus this value
+is numerically stable/nonzero. File runs/newE_refined_mp.json.
+Next D held-es/top-projected homotopy; then outstanding old-branch continuations.

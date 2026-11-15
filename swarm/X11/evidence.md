@@ -27,6 +27,7 @@ a40-digit stage11 zero, or a proof of a positive minimum.
 | B, E=.004, first magnetic guard |4.41e-49|1.2284012e-8|runs/face_B_refined|
 | B, E=.004, lower magnetic guard |1.22e-42|3.2867491e-9|runs/face_B_finer_refined|
 | polished near-seed rank guard |7.60e-47|6.1878568e-13|runs/pin_curve_refined|
+| new E branch, magnetic guard |5.11e-46|5.5817386e-10|runs/newE_refined|
 
 Full residuals can increase upon refining constraints because the saved high
 representative is no longer optimal; the projected residual is the comparable

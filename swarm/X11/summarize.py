@@ -28,7 +28,7 @@ for path in sorted(out.glob('*.jsonl')):
     if last.get('normal_objective') != rr[-1].get('normal_objective'):rr.append(last)
     traces[path.stem]=rr
 
-chain=lambda prefix:sorted([t for t in traces if t==prefix or t.startswith(prefix+'_') or t.startswith(prefix+'2') or t.startswith(prefix+'3') or t.startswith(prefix+'4')],key=lambda t:(len(t),t))
+chain=lambda prefix:sorted([t for t in traces if t.startswith(prefix)],key=lambda t:(len(t),t))
 lineages={
     'B, free E':['first_B','unit_B'],
     'B, E=.004':['face_B','face_B_finer'],

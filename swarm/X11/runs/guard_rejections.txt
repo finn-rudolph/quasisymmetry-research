@@ -1,0 +1,17 @@
+{"tag": "face_B", "accepted": 11, "explicit_guard_rejections": {"killing": 3}}
+{"tag": "face_B_finer", "accepted": 13, "explicit_guard_rejections": {"killing": 5}}
+{"tag": "first_B", "accepted": 8, "explicit_guard_rejections": {}}
+{"tag": "pin_curve", "accepted": 5, "explicit_guard_rejections": {"rank_cross": 5}}
+{"tag": "pin_polish", "accepted": 4, "explicit_guard_rejections": {}}
+{"tag": "pin_polish4", "accepted": 5, "explicit_guard_rejections": {}}
+{"tag": "tight_pin", "accepted": 15, "explicit_guard_rejections": {}}
+{"tag": "unit_B", "accepted": 4, "explicit_guard_rejections": {"rank_cross": 6, "rank_angle": 1}}
+{"tag": "unit_C", "accepted": 15, "explicit_guard_rejections": {}}
+{"tag": "unit_E", "accepted": 0, "explicit_guard_rejections": {}}
+{"tag": "unit_E_new", "accepted": 15, "explicit_guard_rejections": {}}
+{"tag": "unit_E_new2", "accepted": 13, "explicit_guard_rejections": {}}
+{"tag": "unit_E_new3", "accepted": 3, "explicit_guard_rejections": {"killing": 10, "conditioning": 1}}
+{"tag": "unit_M2", "accepted": 20, "explicit_guard_rejections": {}}
+{"tag": "unit_M2_more", "accepted": 4, "explicit_guard_rejections": {}}
+{"tag": "unit_pin", "accepted": 8, "explicit_guard_rejections": {}}
+{"tag": "unit_x5", "accepted": 20, "explicit_guard_rejections": {}}
