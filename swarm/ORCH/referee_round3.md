@@ -978,3 +978,25 @@ Not rerun (an audit). Read `result.md` and `audit.md` Section 5.
   chi = phi + arsinh(z/R) is symmetric): the statement is X16 Lemma 11 (non-zero character on U, degree m != 0).
   Also: rigidity at the translation exceptions is near the certified points only. Density of (R_L) for X15 holds on
   all of Sym cap U (the symmetric jet manifold with K != 0 is connected), sharpening the component-wise wording.
+
+## X22 (Codex, gpt-6-astra ultra; the remaining axisymmetric exceptions), ended 15 Nov
+
+Rerun here (scratch copies): `constrained_curvature.py --case p2` and `--case pitch` (exact Q, L = 11): ranks
+J 951, + mode-mixed 970, actual correction space 972, + pure 973, + curvature 974 in both directions;
+`pressure_screw_curvature_q.py` (exact Q, L = 11, with a modular full-column audit at 32003): J 1173, tangent 68,
+mixed 1195, + pure 1196, + curvature 1197.
+
+- **Theorem 1 (vacuum k^2 = 1 seed chi = phi + arsinh(z/R): no stage-11 branch with non-symmetric low part approaches
+  in the log or P2 directions, any contact order; a second projective division along a persistent 27-dim rank-drop
+  family): ACCEPTED** (geometry read in outline; ranks reproduced). With X19 this leaves only the zero-base-strain
+  direction for finite jets.
+- **Corollary 2 (every formal parameter family of solutions through that seed is symmetric, also with wholly formal
+  spatial coefficients; formal dilation over R((tau))): ACCEPTED in outline.** Not a uniform finite-jet
+  neighbourhood theorem (Z_11 = N_11 in the zero-strain direction is not shown).
+- **Theorem 3 (X20's Gaussian translation pressure seed, mu = 1: Z_11 = N_11 near it; nearby germs magnetically
+  symmetric, any contact order): ACCEPTED** (two divisions; ranks reproduced).
+- Universal first screw continuation for translation MHS backgrounds with an invariant strain-kernel mode, analytic
+  first P2 continuation: accepted in outline (first-order statements).
+- X20's hyperboloidal axisymmetric pressure seed: still open (two extra low directions at stage 14, exact mod p only:
+  CLAIM). Restricted exclusions (quadratic-surface backgrounds, high pressure coefficient): accepted as stated.
+- The lane caught and withdrew one of its own wrong drafts (a dropped z-derivative) before the final result.

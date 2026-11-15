@@ -1104,7 +1104,7 @@ Four lanes attacked one question from different sides: does a vacuum class-(b) g
 Killing exist at a point of $U=\{G\ne0,\ dF\wedge dG\ne0\}$, $F=|\B|^2$, $G=\B\cdot\nabla F$? Two Claude lanes (M20,
 M21, model Fable) work on structural routes and are still running; Codex lanes (model \texttt{gpt-6-astra}, reasoning
 effort ultra) took the near-symmetric regime and invariant solutions, and their follow-ups carried the method over to
-equilibria with pressure. The ended lanes covered here are X15--X20; M20 and M21 are paused (usage window), X21 and X22 are running. Verdicts and reruns are in
+equilibria with pressure. The ended lanes covered here are X15--X22; M20 and M21 are paused (usage window), X23 is running. Verdicts and reruns are in
 \path{swarm/ORCH/referee_round3.md}; shared background in \path{swarm/ORCH/vacuum_U_background.md}. Finite jets are
 not fields, and no torus is claimed anywhere below.
 
@@ -1135,8 +1135,10 @@ exceptional translation background). At the axisymmetric exception $\chi=\varphi
 (a six-parameter family) the linearisation has three non-Killing modes and every non-zero transverse first
 variation (symmetric corrections allowed) is obstructed at second order (exact over $\mathbb Q$). X19 excluded
 branches of any contact order in every normal direction except three: the pure $\log R$ direction (a helical pitch),
-the pure $P_2$ direction (an axisymmetric profile drift) and the direction of zero base strain; the last is excluded
-too for jointly analytic families of fields, not for arbitrary formal jets. X19 also found a second axisymmetric exceptional family, $\chi=C(\varphi+k\operatorname{arsinh}(z/R))$
+the pure $P_2$ direction (an axisymmetric profile drift) and the direction of zero base strain. X22 then closed the
+$\log R$ and $P_2$ directions (a second division along a persistent 27-dimensional family; exact ranks
+$951/970/972/973/974$) and showed that every formal parameter family of solutions through this seed is symmetric; only a
+uniform finite-jet statement in the zero-strain direction is missing. X19 also found a second axisymmetric exceptional family, $\chi=C(\varphi+k\operatorname{arsinh}(z/R))$
 with $k^2=1/11$ (one mode, checked by hand), and proved complete nonlinear rigidity there; within the family
 $C(\varphi+k\operatorname{arsinh}(z/R))$ the only rotation-invariant exceptions are $k^2=1$ and $k^2=1/11$.
 \item[Exceptional symmetric equilibria with pressure (X20).]
@@ -1146,7 +1148,9 @@ hand): $t=\sqrt{4z^2-2R^2}$, $\B=\frac{2z}{Rt}e_R+\frac1R e_\varphi+\frac1t e_z$
 $C(p)=6(1-\frac{2p}3)^{3/2}$, $D=0$ is an axisymmetric equilibrium on $U$ (its pressure surfaces are hyperboloids), and
 $\vec v=Re_R+Rq\,e_\varphi-2z\,e_z$ with $q_R=-4z/(Rt)$, $q_z=4/t$ is a non-Killing mode; X17's Gaussian exception
 continues to non-zero pressure as a one-parameter family. At both, every non-zero transverse first variation is
-obstructed at second order (exact over $\mathbb Q$); higher-contact branches are open.
+obstructed at second order (exact over $\mathbb Q$). X22 proved complete local rigidity at the Gaussian pressure seed
+($Z_{11}=N_{11}$, any contact order; exact ranks $1173/1195/1196/1197$); at the hyperboloidal axisymmetric seed
+higher-contact branches remain open.
 \item[Rigidity near regular symmetric equilibria with pressure (X18).]
 For M19's one-system with free $C(p),D(p)$ and $dp(0)\ne0$, $C(0)\ne0$, $G(0)\ne0$, $dF\wedge dG(0)\ne0$: symmetric
 equilibria are $p=P(\psi)$, $\B=(K\times\nabla\psi+I(\psi)K)/|K|^2$, $\uu=P'(\psi)K$ (generalised Grad--Shafranov),
@@ -1176,9 +1180,10 @@ on $U$ has three non-symmetric first-order deformations to all orders.
 
 \subsection{Open after round 4 (so far)}
 \begin{itemize}[itemsep=2pt]
-\item The exceptional symmetric data: the $\log R$ and $P_2$ directions at the vacuum exception $k^2=1$ and
-      higher-contact branches at the pressure exceptions (X22, running); a classification of exceptional symmetric
-      profiles in both cases. An independent audit of the round-4 proofs is running (X21).
+\item The exceptional symmetric data: higher-contact branches at the hyperboloidal pressure exception; a
+      classification of exceptional symmetric profiles with and without pressure (X23, running). An independent
+      audit (X21) re-derived the round-4 proofs above, found no error, and reproduced every key rank at new primes
+      with its own code; its wording corrections are applied here.
 \item Vacuum stage 10 and MHS stage 11 on $U$ away from symmetry (M20: intrinsic frame $(F,G,\chi)$ and formal
       integrability; M21: identities among the 28 conditions; both running). X13's saved stage-10 models await a
       big-memory node (\path{swarm/K1/MISSION.md}, for the MIT Engaging cluster).
