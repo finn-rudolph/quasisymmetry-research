@@ -168,3 +168,13 @@ strict pin Newton (tol1e-14, acceptance3e-13);60-digit B audit; B with K floor
 .0003/strain .001/condition1e-12 at fixed E=.004; structured fresh D/E attempts;
 longer M2,b1,C continuations with optional cheap normal predictor correction;
 trajectory summary. Each Python via sw run, cap3600s/3GB, MALLOC_ARENA_MAX=2.
+
+60-digit pin audit (CLAIM) completed: stage10 residual1.31e-13 ->1.36e-46
+in four iterative-refinement updates; low-jet shift1.79e-11. Independent
+mpmath full residual evaluated throughout; the FLOAT high-fiber projection of
+its stage11 rows remains2.4026851053e-12 (not zero). Raw full stage11 residual
+changes2.40268e-12 ->9.06218e-11 because the stage10 correction changes the
+optimal high representative; reoptimizing the fiber in tight_pin recovers
+2.40268614e-12 with c7.15e-16. No interval certificate or40-digit zero claim.
+Files mp_pin.txt, pin_refined_mp.json, pin_refined_mp_coefficients.txt.
+Follow-up serial shell session97507 now on tight_pin; all outputs checkpointed.
