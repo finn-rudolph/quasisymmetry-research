@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "rank_certificates": 18,
+  "json_files": 7,
+  "quadratic_scan": {
+    "maximal": 60,
+    "outside_U_modp": 4,
+    "exception_modp": 0
+  },
+  "tail_obstruction": "-20160*t",
+  "scope": "Artifact consistency, exact identities checked by dedicated scripts; no universal exceptional-locus result."
+}

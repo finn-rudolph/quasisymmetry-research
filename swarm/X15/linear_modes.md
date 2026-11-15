@@ -268,3 +268,78 @@ parameter families flat to every order, or establish the V(B0) hypothesis
 at unspecified symmetric data. It explains why blowing up in strain is
 more intrinsic than normalizing a total jet displacement that can consist
 mostly of symmetric changes or unconstrained highest-degree coefficients.
+
+## Lemma LM7: exact scalar reduction for the affine translation seed
+
+Consider B=(x,-y,1) on xy != 0. The additional condition G != 0 is
+x^2 != y^2. A general nonzero constant third component c can be reduced
+to this case by the uniform dilation (x,y,z)=c(X,Y,Z), followed by dividing
+B by c; the equations defining V(B) are unchanged up to nonzero factors.
+No invariance or Fourier hypothesis on the unknown v is made here.
+
+Set
+
+    X=x partial_x, Y=y partial_y, Z=partial_z,
+    D=X-Y+Z, A=X+Y,
+    P=D^3+D A-2D-2Z.
+
+The named scalar operators X,Y,Z,D,A commute with one another. For a
+scalar function h define the vector-valued differential operator
+
+    V_h = ( (D^2+2D+A)h/(4x),
+            (2D-D^2-A)h/(4y),
+            (2-A-D^2)h/2 ),
+    R h = div V_h.                                (8)
+
+Then contraction v -> h=B.v is a bijection
+
+    V(B) <-> {h : P h=0, R h=0},                  (9)
+
+with inverse h -> V_h. Every solution of the two scalar equations in (9)
+is automatically harmonic. In full Euler-operator notation, with the
+multiplication factors on the left,
+
+    4R = x^(-2)(X-1)(D^2+2D+A)
+         +y^(-2)(Y-1)(2D-D^2-A)
+         +2Z(2-A-D^2).
+
+Proof. For v=(p,t,r) in V(B), let h=B.v. Equation (2) gives
+[v,B]=grad h. Hence, since F=x^2+y^2+1 and G=2x^2-2y^2,
+
+    v(F)=2 B( h )=2D h,
+    v(G)=[v,B](F)+B(v(F))=2A h+2D^2 h.
+
+The left sides are 2xp+2yt and 4xp-4yt. Solving these two equations and
+then xp-yt+r=h gives exactly (8). Conversely the dot product B.V_h=h
+holds for every h. Using D(x^(-1)q)=x^(-1)(D-1)q and
+D(y^(-1)q)=y^(-1)(D+1)q yields the exact residual identity
+
+    [V_h,B]-grad h = (P h) (-1/(4x),1/(4y),1/2).   (10)
+
+For example the first numerator is
+(2-D)(D^2+2D+A)-4X = -P; the second is
+(D+2)(D^2-2D+A)-4Y = P; the third is P/2.
+Identity (2), the dot product identity, and (10) show that S_{V_h}B=0
+if and only if P h=0. The remaining equation is precisely R h=0.
+Lemma LM2 now proves Delta h=0, completing both directions of (9).
+
+The six Killing solutions correspond to the linearly independent functions
+
+    1, x, y, xy, x(z-1), y(z+1).                  (11)
+
+This follows either by substituting in (8), or by contracting B with the
+three translations and three rotations. Thus uniform rigidity for this
+whole affine family would follow from proving that every local solution
+of the exact two-scalar system (9) belongs to the span (11).
+
+That final differential elimination is NOT proved here. The operator P
+is third order and R is also third order with rational coefficients in
+x,y; harmonicity alone does not replace R. An analysis of ordinary
+exp(nu z) modes would additionally have to control generalized modes and
+arbitrary local z dependence before giving the desired conclusion. No
+large symbolic elimination or computation was launched for this follow-up.
+The bounded analytic attempt supplies the exact reduction (9) and leaves
+its full local solution-space classification open. The parent's separately
+certified finite-jet rank criterion provides local rigidity on its stated
+open set; this reduction is not a replacement for that certificate and
+does not remove its exceptional-data set.

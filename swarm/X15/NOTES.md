@@ -1,6 +1,16 @@
 # X15 working memory
 
-Status: active, round 3 (2026-11-15). Local rigidity theorem proved and synced. Read protocol,
+Status: FINISHED (2026-11-15), mission outcome (c) with a finite-tail branch.
+All runs and delegated subtasks have ended. See result.md for the handoff.
+
+Main outcome: an exact nonlinear local rigidity theorem on an explicitly
+rank-certified open subset of symmetric U jets, not all symmetric U data.
+An exact-Q stage10 branch with magnetic asymmetry exists in the highest
+degrees, has S_u(0)=0, and is excluded at stage11 by -20160*t. No germ or
+toroidal solution was found. The exceptional symmetric determinantal set
+remains open. No further promising bounded computation was identified.
+
+Read protocol,
 SEARCH_INSTRUCTIONS, mission, vacuum_U_background, M16 result/seeds/calibration,
 M18 theorem, X12 result and relevant referee/report passages in the prescribed
 order. All writes stay in X15; parent alone performs swarm/sw sync.
@@ -9,7 +19,7 @@ Objective: decide local branches from symmetric vacuum witness jets on U,
 distinguishing actual low-order nonsymmetry from unconstrained high-order
 finite-jet tails. System: harmonic chi, div u=0, [u,grad chi]=0, u.grad chi=1.
 
-Plan/current work:
+Work allocation (completed):
 - Parent: exact finite-field linearized ranks at rational symmetric seeds;
   inspect projections to strain and lower jets before attempting nonlinear
   Lyapunov–Schmidt. Use rational certificates wherever feasible.
@@ -73,6 +83,28 @@ seeds. No nonzero-base-strain branch exists in these neighborhoods.
 near-symmetric problem is the explicit proper determinantal set Exc9 where
 all553-minors vanish. Need not solve nonlinear reduction at regular seeds.
 
-Current delegated computation: tail_audit owns sole heavy slot to construct
-an explicit rational stage10 tail curve and a stage11 obstruction. Parent
-will do a bounded exceptional-seed scan after this finishes, then consolidate.
+## Round 3: explicit tail, finite scan, final audit
+
+`tail_example.py` and `tail_example.md` construct an exact rational affine
+amplitude curve at stage10. All equation coefficients in amplitude vanish
+exactly; independent sparse Cartesian differentiation agrees with the
+factorial assembly. G=-2,W=-24,S0=0. The low Hessian forces any magnetic
+Killing field to be the old translation, and a retained coefficient -9
+breaks it when t!=0. Phi7[y^6z]=-20160*t excludes every stage11 extension
+for t!=0, without a bound on new coefficients. Final updated script rerun
+passed, including the magnetic-symmetry diagnostic.
+
+`scan_symmetric.py`:64 rational quadratic-axisymmetric seeds, 60 on U,
+all rank553 mod32003; four have G=0 and are outside U. This finite sample
+finds no exceptional point; it cannot exclude the exceptional set.
+
+`linear_modes.md` LM1-7: exact linearization into V(B), harmonic contraction,
+all-frequency mode PDEs, invariant-mode uniqueness, and first-nonzero-strain
+criterion. Bounded affine-family analytic attempt reduces V(x,-y,1) to two
+explicit scalar third-order equations. Their full local classification is
+unproved; Fourier-only checks would miss generalized/local modes. No large
+symbolic elimination was launched, and no all-data rigidity is inferred.
+
+`audit.py` passed:18 exact rank certificates, tail obstruction/magnetic
+diagnostic, scan counts, valid JSON and file-size limits. Output
+`runs/final_audit.json`. Final write/sync includes result.md. No active jobs.

@@ -1341,6 +1341,15 @@
       "coefficient": "14112"
     }
   ],
+  "magnetic_symmetry_obstruction": {
+    "low_order_Killing_algebra": "span((1,0,1)); H has distinct eigenvalues 0,+sqrt(6),-sqrt(6)",
+    "K0_grad_chi1_selected_monomial": [
+      0,
+      8,
+      1
+    ],
+    "K0_grad_chi1_selected_coefficient": "-9"
+  },
   "selected_obstruction": {
     "monomial": [
       0,
@@ -1350,6 +1359,6 @@
     "coefficient": "-20160",
     "equation": "coefficient * t = 0"
   },
-  "scope": "Stage 10 exact for every t. For t!=0 retained u is not Killing; strain0 remains zero. No stage-11 extension for t!=0, whatever the new coefficients. No magnetic asymmetry or germ claim.",
-  "seconds": 1.802
+  "scope": "Stage 10 exact for every t. For t!=0 retained u is not Killing and chi10 has no nonzero Euclidean Killing symmetry; strain0 remains zero. No stage-11 extension for t!=0, whatever the new coefficients. No quasisymmetric germ claim.",
+  "seconds": 1.789
 }
