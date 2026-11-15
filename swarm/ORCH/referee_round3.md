@@ -1195,3 +1195,36 @@ of the Codazzi coefficients reproduced).
 - Positivity search: negative (recorded honestly in `result.md` Sec. 4: refined Kato only; a convexity condition
   that applies only to closed u-orbits, i.e. the toroidal problem; a Weitzenboeck form with no contradiction).
 - Status: reduction, no decision. Rigidity on U <=> emptiness of the real non-symmetric part of M21's core.
+
+## X30 (Codex, gpt-6-astra ultra; nearly circular axes, all eta), STOPPED 15 Nov 16:32 by the Codex usage limit
+
+No result.md (the orchestrator committed the work in progress). Rerun here: `audit_resultant_certificate.py` (scratch
+copy): degree-kernel and modular-resultant grids pass, EXACT_Q_CERTIFICATE_PASS (5 s).
+
+- **Main theorem (finite formal near-axis P5, circular base, stellarator symmetry, eta = +-1, real nu != 0, the
+  non-resonant particular beta branch (m nu not an integer for m = 1, 2, 3)): every non-zero mode-2 first
+  curvature/torsion variation (a, b) cos(2 phi) is obstructed at second order in the axis amplitude, allowing
+  arbitrary second-order axis corrections and profile variations: ACCEPTED.** The generic eta = -1 ideal is (1) over
+  Q (exact resultants, Toeplitz-kernel degree certificates, degree-preserving modular coprimality; independent audit,
+  rerun here), so the orchestrator's msolve finding is now a theorem; the exceptional divisors (X28) and the pure-torsion
+  case (a = 0) complete it; eta's sign is a gauge. Extends to first variations with finite Fourier support |m| <= 2.
+- Partial all-eta results (pure torsion for every eta != 0; the order-2 exceptional divisor and a high-profile pivot
+  line for every eta; a rank-drop case eta^4 = 3): accepted in outline from the bulletin / theorem index, not rerun.
+- Open: the all-eta generic quadratic system (in progress at the stop), other |eta|, other modes, asymmetric bases,
+  resonant beta branches, infinite Fourier tails.
+
+## X29 (Codex, gpt-6-astra ultra; stellarator-symmetric vacuum stage 11 over all second jets), STOPPED 15 Nov 16:32
+## by the Codex usage limit
+
+No result.md (work in progress committed by the orchestrator). Rerun here: `rational_exclusion_audit.py` (scratch copy):
+151 rational left relations, normalised identity block, L b = 0: pass.
+
+- **Second jet (a, h, k, r, t) = (0, 1, 1, 2, 1) (strain s = 3/2, W = -4 forced) has no invariant stage-10 completion
+  over any field of characteristic zero: ACCEPTED** (dual linear-algebra certificate: rank 2614 with the constant in
+  the image; the full matrix recheck is a separate saved run).
+- **Zero-strain second jets s = 0: every real one carries exact analytic Killing-witness (symmetric) germs; a rational
+  stage-11 point on (1,1,1,1,-1) with W = -4: ACCEPTED in outline.** So emptiness including s = 0 is false for a
+  trivial reason (symmetric germs); the relevant question is non-zero strain, consistent with X27.
+- Seven generic rational slices, the a = 0 line, and the umbilic slice (1,0,1,1,1): unit ideal at 32003 and 32009 for
+  invariant stage 11: CLAIM (exact mod p).
+- Open: the full non-zero-strain locus (parametric elimination ran out of memory at stage 11 under 4 GB).
