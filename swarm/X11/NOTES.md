@@ -346,3 +346,12 @@ this contraction. At b0=1, normalized nonflux strain >=
 |es/u^4|/[2(1-(C/u)^2)]. Complete elementary proof included. This explains
 why the successful held-es seeding avoids witness-strain collapse. It does
 not give a quantitative K4 bound.
+
+unit_E_new2 finished13 more steps: f5.97973556e-10,c7.60e-14,
+E1.38167,G .87105,K4 .00103518,es .0169143,C/u=-.0609223,
+growth6.097/5.376,s46relative1.357e-11. Magnetic guard ratio1.035,
+conditioning1.357,fiber-gap1.131. Numerical relative gradient42.1;
+Hessian indefinite but weak signs need precision caution. About17356-fold
+decrease from the new seed; now near magnetic/conditioning guards, not rankone.
+Short unit_E_new3 run (max3 steps/180s) to log rejected guard-crossing trials,
+then60-digit audit. Do not claim a guard stopped the prior wall-time-limited run.
