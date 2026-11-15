@@ -131,6 +131,19 @@ swarm/X1/certify_control.py swarm/X1/runs/decimal_N4_K75_pl1_extended.json 320
 uses Arb to choose the point preconditioner and is faster; that choice is
 subsequently verified by the same enclosure inequalities.
 
+## Curvature-zero certificate path
+
+The script also accepts a saved source with infl=true. It then uses the
+regularized tower and dense forward automatic differentiation (the generic
+differential-operator cache is not used). The five sine numerator point
+rows proved identically zero in `planar_embedding.md` are omitted from the
+square subsystem. Every other Phi and point row is retained. This is an
+algebraic reflection reduction, not a numerical rank-based row selection.
+All unit inversions, including w=sig'/s, receive the same interval checks.
+The fixed normalization uses sig2 instead of sig1. The same contraction
+argument applies, with a separate `_infl` certificate filename. No existence
+claim for this path is made until an actual run passes its inequalities.
+
 ## Scope
 
 Even a successful certificate establishes only this finite radial/Taylor jet.

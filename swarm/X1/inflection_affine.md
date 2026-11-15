@@ -26,7 +26,9 @@ coefficient at a node of lossR cannot change when h>R. This proves the claim.
 ## Application to the regularized S4 inflection tower (proved)
 
 Use sig'(0)=0, sig(0)!=0, nu(0)!=0, sig''(0)!=0 and j1!=0, with
-kap=-sig' nu/sig^3. Then A=1/nu and w=sig'/s are units. Each division by s
+kap=-sig' nu/sig^3. Here kap is signed curvature in M7's regular v-frame,
+not the nonnegative norm of the curvature vector. Then A=1/nu and w=sig'/s
+are units. Each division by s
 in M7/X1 is implemented as T, and its numerator constant is separately
 imposed as a point equation. The circuit's conservative losses are
 
@@ -55,3 +57,8 @@ This justifies sequential affine attempts beginning from a solved K42 jet.
 Consistency still has to be checked at every step. Failure would exclude
 only that fixed lower seed, not all lower data. No fixed-cache formula is
 asserted for the inflection tower; its tail Jacobian can be evaluated by AD.
+
+More generally, at any degree K>=15, the sufficient window is
+h>max(14,(K+14)/2). Thus h=max(15,floor((K+14)/2)+1) suffices before K43;
+there may then be too few active columns to solve an extension. This is
+only an affine identity, with no automatic compatibility assertion.

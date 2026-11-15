@@ -70,10 +70,42 @@ The final K75 control is now VALIDATED by a320-digit Arb contraction certificate
 
 `control_nondegeneracy.md` proves that these axis/pressure data cannot belong to the identically zero-parallel-current class and cannot have a continuous Euclidean symmetry in an exact realization. Reflection is only a discrete symmetry. The controls do not evade the question by making B0 constant or the axis field zero.
 
+`rank_two_control.md` derives a further invariant check: with F=|B|^2 and
+G=B dot grad F, the leading coefficient of dF wedge dG is r H dr wedge
+dtheta. On the entire K75 existence box, H(0)=-89.2803416768... +/-2.00e-145
+by Arb evaluation (`runs/check_rank_two.txt`), so this is a rank-two finite
+jet. The newer swarm rank-one exclusion therefore does not apply. This
+weak (W) calculation imposes neither flux-function C nor strong QS.
+
+## Curvature-zero nonlinear control
+
+The regularized tower retains every numerator point equation from division
+by s. Its planar reflection embedding is proved in `planar_embedding.md`.
+The normalized data sig0=sig2=nu0=j1=P1=1, sig1=0 give a simple curvature
+zero and a nondegenerate magnetic critical point. `control_nondegeneracy.md`
+proves a corresponding finite-jet Killing exclusion.
+
+At K18, a180-digit solve converged to raw residual1.24423e-136 and passed an
+independent240-digit evaluation of all96 GENERAL equations, including all12
+point rows (`runs/verify_inflection_K18.txt`). This is high-precision numerical
+evidence, not yet an interval existence certificate. Higher-degree continuation
+is in progress; its current state is in NOTES.md. `inflection_affine.md`
+provides a proved sufficient affine high-coefficient window for that work.
+
 ## The next radial condition
 
 The control has a large Phi6 residual already in its first Taylor coefficients: about7.02e8 in sin2z and4.05e8 in sin4z. `planar_odd_constants.md` proves that the three new c5 sine constants and j5 do not affect Phi6 at all. The two c4 constants do affect it; their four-coefficient response is recorded in `runs/phi6_c4_probe.txt`. This is a failure of the particular lower control data, not a universal obstruction. A nonlinear decision requires varying the surviving lower constants, or deriving an identity that rules out their common zeros.
 
-Fitting the two first-degree Phi6 harmonics by c4 shifts leaves second-degree residuals4.07e8 and-1.80e8 (`runs/fit_phi6_c4.txt`). The3x3 augmented minor is-3.19e13. `certify_phi6_failure.py` strengthens this to a rigorous Arb exclusion on the entire certified S4 box (`phi6_extension_obstruction.md`): no c4,c5,j5-only extension can satisfy those four Phi6 coefficients. It excludes this particular lower-data box, not other lower data. A first160-digit all-lower-data Newton trial atK22 had no descent after16 halvings. Rank-aware least-squares and curvature-zero pilots remain in progress; consult NOTES.
+Fitting the two first-degree Phi6 harmonics by c4 shifts leaves second-degree residuals4.07e8 and-1.80e8 (`runs/fit_phi6_c4.txt`). The3x3 augmented minor is-3.19e13. `certify_phi6_failure.py` strengthens this to a rigorous Arb exclusion on the entire certified S4 box (`phi6_extension_obstruction.md`): no c4,c5,j5-only extension can satisfy those four Phi6 coefficients. It excludes this particular lower-data box, not other lower data.
+
+Several high-precision nonlinear Phi6 trials did not converge. In particular,
+at K22 fixing sig1,kap0,j1,P1 gave rank75 while freeing the first, second and
+fourth restored all76 rows (`runs/phi6_defect.txt`). The fixed-unit cokernel is
+therefore not a full-system obstruction. A24-step free-unit retry lowered
+the weighted merit from0.0655 to0.0324, but had large residual at its limit.
+Fresh K14 starts11..13 also did not converge. No resolved positive floor or
+universal incompatibility follows. Column-equilibrated searches remain
+promising because the affine c4 adjustments have a much larger natural
+scale than their starting values.
 
 `planar_rank_drop.md` gives a proved upper bound634 for the full general K75 Jacobian on EVERY reflection-planar input point. This follows from reflection blocks and19 identically unused high f2/f3/f4 coefficients. Thus the off-stratum witness rank648 cannot persist on that stratum, independently of the remaining nonlinear equations.

@@ -1,0 +1,25 @@
+ITER 0 scaled 1.37483320E-6 rawmax 5.06457373E+2 fresh_jac True eval_seconds 55.98 elapsed 55.98
+PIVOT EXPONENTS [0, 0, 0, 0, 0, 0, 0, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -5, -5, -5]
+FULL ROW MINIMUM NORM STEP
+LINEAR rank 68 rows 68 full_rows 73 relative residual 3.85557E-305
+STEP alpha 1 scaled 2.15261836E-10 dxmax 1.431E-2
+ITER 1 scaled 2.15261836E-10 rawmax 1.31703708E-1 fresh_jac True eval_seconds 50.33 elapsed 107.27
+PIVOT EXPONENTS [0, 0, 0, 0, 0, 0, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -5, -5, -5, -5, -5]
+FULL ROW MINIMUM NORM STEP
+LINEAR rank 68 rows 68 full_rows 73 relative residual 9.37841E-305
+STEP alpha 1 scaled 8.02044338E-18 dxmax 6.674E-6
+ITER 2 scaled 8.02044338E-18 rawmax 4.50983227E-9 fresh_jac True eval_seconds 45.26 elapsed 153.35
+PIVOT EXPONENTS [0, 0, 0, 0, 0, 0, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -5, -5, -5, -5, -5]
+FULL ROW MINIMUM NORM STEP
+LINEAR rank 68 rows 68 full_rows 73 relative residual 1.36060E-305
+STEP alpha 1 scaled 3.48837617E-33 dxmax 1.801E-13
+ITER 3 scaled 3.48837617E-33 rawmax 2.78049380E-24 fresh_jac True eval_seconds 45.45 elapsed 199.49
+PIVOT EXPONENTS [0, 0, 0, 0, 0, 0, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -5, -5, -5, -5, -5]
+FULL ROW MINIMUM NORM STEP
+LINEAR rank 68 rows 68 full_rows 73 relative residual 2.56419E-305
+STEP alpha 1 scaled 7.08085353E-63 dxmax 4.275E-28
+ITER 4 scaled 7.08085353E-63 rawmax 2.44589251E-54 fresh_jac True eval_seconds 47.44 elapsed 247.76
+PIVOT EXPONENTS [0, 0, 0, 0, 0, 0, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -3, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -4, -5, -5, -5, -5, -5]
+FULL ROW MINIMUM NORM STEP
+LINEAR rank 68 rows 68 full_rows 73 relative residual 3.66431E-305
+STEP alpha 1 scaled 5.42944243E-123 dxmax 1.957E-58

@@ -14,17 +14,31 @@ from operator_jacobian import operator_jacobian,differential_orders
 from decimal_linear import solve
 
 source=sys.argv[1];digits=int(sys.argv[2]);radius=Decimal(sys.argv[3]);data=json.load(open(source))
-N,K=data['N'],data['K'];assert data['planar'] and N==4
+N,K=data['N'],data['K'];infl=data.get('infl',False);assert data['planar'] and N==4
 getcontext().prec=digits;mp.mp.dps=digits
-t=time.monotonic();tw=DecimalTower(N,K,True,digits=digits)
+t=time.monotonic();tw=DecimalTower(N,K,True,infl,digits=digits)
 x=np.array([Decimal(v) for v in data['xf']],dtype=object)
+
+def full_jacobian(tower,center):
+    if not infl:return operator_jacobian(tower,center,orders=differential_orders(tower))
+    directions=np.zeros((tower.nfull,len(tower.ifree)),dtype=int)
+    directions[tower.ifree,np.arange(len(tower.ifree))]=1
+    return tower.residual(center,directions)
+
+def retained_rows(tower):
+    # Proved reflection identities, never a numerical rank-based row omission.
+    return np.array([i for i,(tag,h,k) in enumerate(tower.labels)
+        if not (infl and tag in ('pt_a2','pt_a3','pt_a4') and h%2==1)])
+
 if os.environ.get('X1_ARB_POINT','0')=='1':
     from arb_tower import ArbTower
-    pt=ArbTower(N,K,True,digits=digits)
-    r,J=operator_jacobian(pt,x,orders=differential_orders(pt))
+    pt=ArbTower(N,K,True,infl,digits=digits)
+    r,J=full_jacobian(pt,x);keep=retained_rows(pt)
     J=np.array([[Decimal(v.mid().str(digits+5,radius=False,more=True)) if hasattr(v,'mid') else Decimal(str(v)) for v in row] for row in J],dtype=object)
-else:r,J=operator_jacobian(tw,x,orders=differential_orders(tw))
-fixed={tw.sl['sig'].start+1,tw.sl['kap'].start,tw.sl['j1'].start,tw.sl['P1'].start}
+else:
+    r,J=full_jacobian(tw,x);keep=retained_rows(tw)
+J=J[keep]
+fixed={tw.sl['sig'].start+(2 if infl else 1),tw.sl['kap'].start,tw.sl['j1'].start,tw.sl['P1'].start}
 allowed=np.array([j for j,i in enumerate(tw.ifree) if i not in fixed])
 cs=np.array([max(Decimal(1),abs(x[i])) for i in tw.ifree[allowed]],dtype=object)
 A=J[:,allowed]*cs[None,:]
@@ -54,14 +68,14 @@ with localcontext() as ctx:
 print('PRECONDITIONER',dict(norm=str(cn),point_defect_bound=str(eta),seconds=round(time.monotonic()-t,2)),flush=True)
 if os.environ.get('X1_ARB','0')=='1':
     from arb_tower import ArbTower
-    itw=ArbTower(N,K,True,digits=digits)
+    itw=ArbTower(N,K,True,infl,digits=digits)
 elif os.environ.get('X1_DIRECTED','0')=='1':
     from directed_interval import DirectedTower
-    itw=DirectedTower(N,K,True,digits=digits)
-else:itw=IntervalTower(N,K,True,digits=digits)
+    itw=DirectedTower(N,K,True,infl,digits=digits)
+else:itw=IntervalTower(N,K,True,infl,digits=digits)
 iv=mp.iv;bscalar=itw.r.scalar
 xi=np.array([bscalar(str(v)) for v in x],dtype=object)
-fi,_=itw.residual(xi)
+fi,_=itw.residual(xi);fi=fi[keep]
 
 def upper_abs(v):
     """Exact binary endpoints -> nonnegative upward-rounded decimal bound."""
@@ -82,7 +96,7 @@ def upper_abs(v):
 fmax=max(upper_abs(v*bscalar(str(s))) for v,s in zip(fi,rs))
 box=xi.copy();ball=bscalar([str(-radius),str(radius)])
 for i,sc in zip(cols,cs):box[i]+=bscalar(str(sc))*ball
-_,Ji=operator_jacobian(itw,box,orders=differential_orders(itw))
+_,Ji=full_jacobian(itw,box);Ji=Ji[keep]
 lookup={int(i):j for j,i in enumerate(itw.ifree)}
 with localcontext() as ctx:
     ctx.prec=digits;ctx.rounding=ROUND_CEILING
@@ -95,11 +109,11 @@ with localcontext() as ctx:
         emax=max(emax,total)
     q=eta+cn*emax;beta=cn*fmax;selfmap=beta+q*radius
 passed=q<Decimal('0.5') and selfmap<radius
-record=dict(source=source,N=N,K=K,digits=digits,backend='arb' if os.environ.get('X1_ARB','0')=='1' else 'directed_decimal' if os.environ.get('X1_DIRECTED','0')=='1' else 'mpmath_iv',rows=n,radius=str(radius),scaled_residual_bound=str(fmax),
+record=dict(source=source,N=N,K=K,infl=infl,digits=digits,backend='arb' if os.environ.get('X1_ARB','0')=='1' else 'directed_decimal' if os.environ.get('X1_DIRECTED','0')=='1' else 'mpmath_iv',rows=n,omitted_reflection_rows=5 if infl else 0,radius=str(radius),scaled_residual_bound=str(fmax),
     preconditioner_norm_bound=str(cn),point_defect_bound=str(eta),jacobian_box_difference_bound=str(emax),
     contraction_bound=str(q),newton_displacement_bound=str(beta),selfmap_bound=str(selfmap),
     selected_full_columns=[int(v) for v in cols],passed=passed,seconds=round(time.monotonic()-t,2))
-out=f'swarm/X1/runs/certificate_control_K{K}.json'
+out=f'swarm/X1/runs/certificate_control_K{K}'+('_infl' if infl else '')+'.json'
 with open(out,'w') as f:json.dump(record,f,indent=2)
 print('CERTIFICATE',json.dumps(record),flush=True)
 assert passed,'enclosure too broad: no nonexistence conclusion'

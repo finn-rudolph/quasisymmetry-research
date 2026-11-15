@@ -1,6 +1,6 @@
 # Nondegeneracy of the varying-B0 planar controls
 
-All numerical controls keep sig(0)=1, sig'(0)=1, kap(0)=1, j1=1 and P1=1. Thus the axis is regular and curved at the base point; the field strength varies along it; the leading transverse Jacobian is nonzero; and pressure has a nondegenerate quadratic critical manifold at the axis. The controls are reflection-planar, which is a discrete symmetry, not a continuous Euclidean one.
+The generic-point positive S4 controls keep sig(0)=1, sig'(0)=1, kap(0)=1, j1=1 and P1=1. Thus the axis is regular and curved at the base point; the field strength varies along it; the leading transverse Jacobian is nonzero; and pressure has a nondegenerate quadratic critical manifold at the axis. The controls are reflection-planar, which is a discrete symmetry, not a continuous Euclidean one. The distinct curvature-zero normalization is treated below.
 
 ## The zero-parallel-current class is not being pursued
 
@@ -83,9 +83,9 @@ The zeroth Lie-B equation gives Omega B0=0. The second derivative along B0
 of Lie_xi B is now -Omega D^2B[B0,B0]: its other terms contain a or
 Omega B0. Hence Omega kills two independent vectors and is zero.
 
-The inflection normalization sig0=1,sig1=0,sig2=1,nu0=1 has
-kap=-sig' nu/sig^3, so kap0=0 and kap'(0)=-2. Thus DB B0=0,
+The inflection normalization sig0=1,sig1=0,sig2=1,nu0=1 has signed
+v-frame curvature kap=-sig' nu/sig^3, so kap0=0 and kap'(0)=-2. Thus DB B0=0,
 Hess(|B|)[B0,B0]=2, and D^2B[B0,B0] has nonzero normal component-2.
 Together with nonzero P1,j1, these data satisfy the stated finite-jet test.
-This conditional statement does not assert that the inflection tower has
-actually been solved; that requires a separate residual/existence check.
+This conditional statement does not establish an inflection solution;
+residual checks and any existence certificates are separate evidence.
