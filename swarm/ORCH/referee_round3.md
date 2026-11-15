@@ -802,3 +802,34 @@ was rewritten with identical content) and the K17 certificate on a copy writing 
   (sigma = 1/(1 + s), kappa constant, j1 != 0 on an interval) is a restricted family: accepted in outline.
 - Status: planar S5 near K30 undecided; the remaining problem is the singular K25 locus (an exact reduced chart of 99
   rational expressions in 89 variables at K30 is written down, not solved).
+
+## X15 (Codex, gpt-6-astra ultra; vacuum class (b) on U near the symmetric locus), ended 15 Nov
+
+Rerun here (scratch copies writing outside X15's directory): `certify_ranks.py --levels 9,10 --primes 32003`: all six
+(seed, L) pairs pass (seed solves every equation mod p, independent assembly equals M16's Jacobian, nonzero maximal
+minor of size 553 at L = 9 and 736 at L = 10 for the simple-rotation, translation and generic-rotation seeds);
+`tail_example.py`: EXACT TAIL BRANCH CERTIFICATE PASSED (G0 = -2, W0 = -24, [y^6 z] Phi_7 = -20160 t).
+
+- **Theorem 1 (local rigidity near regular symmetric points): ACCEPTED.** For L >= 6 and s in Sym_L cap U, the jets
+  with symmetric (L-2)-projection form an explicit smooth family N_L in Z_L of dimension
+  (2(L-2)+6) + 7 + (L+5) = 3L + 14 (symmetric base; the 7-dim kernel of the transfer, which has constant rank L - 3 at
+  zero strain on U by M18 Lemma 2; the level-L symbol kernel). Hence rank J_L(s) <= n_L - (3L+14), and if equality
+  (R_L) holds, the implicit-function argument gives Z_L = N_L near s. Checked the dimension count, the level
+  bookkeeping (two increments of level >= L-1 first meet at level 2L-3 > L) and the IFT step. Corollary (germs):
+  a C^L (or formal) solution germ whose L-jet lies in that neighbourhood is Euclidean-symmetric, since the strain
+  vanishes at all nearby base points (formal case via ideal membership: accepted in outline).
+- **(R_L) at three rational seeds (rotation, translation, M16's generic rotation), L = 9, 10, 11: ACCEPTED as exact
+  over Q** (nonzero modular minor = rational lower bound; N_L = upper bound). Since (R_9) is a non-vanishing minor
+  condition it holds on an open dense subset of the components of Sym_9 cap U containing these seeds (including
+  screws of small pitch near the rotation seed). The exceptional set Exc_9 is not shown empty; note that rigidity
+  near s follows from (R_L) for ANY L >= 6, so the relevant exceptional set is the one where (R_L) fails for all L.
+- **D Phi_6 has rank 12 on T_s Z_9 at the seeds** (from the exact nullities 41, 44 and the symbol kernel 15): accepted;
+  fixes M16's "12-13". The 5-dim normal kernel consists of top-level tails.
+- **Tail branch: ACCEPTED (exact).** Stage-10 jets on U with no Euclidean Killing symmetry exist arbitrarily close to
+  Sym (non-symmetric only in the top two levels; S_u(0) = 0), but they fail stage 11 ([y^6 z] Phi_7 = -20160 t). So a
+  "non-symmetric stage-10 jet" must be defined by its LOW part (as M18 and X12 did: strain, Killing minors of low
+  jets); M16's stage-10 count is about that. This is a clarification, not a change of any earlier result.
+- Linear modes (`linear_modes.md`: every non-zero Lie_K mode of the linearisation reduces to V(B) = {div v = 0,
+  S_v B = 0}; the zero mode on U has v = 0): accepted in outline; no existence or rigidity of V(B) is claimed.
+- **Status:** near-symmetry rigidity proved on an open dense part of the symmetric locus on U; open: the exceptional
+  symmetric data, and everything away from symmetry.
