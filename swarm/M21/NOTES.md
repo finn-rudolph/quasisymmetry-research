@@ -1,11 +1,12 @@
 # M21 NOTES (vacuum stage 10 on U: structure / identity among the 28 conditions)
 
-Status (15 Nov, RESUMED after the pause; working through "RESUME HERE" items 1, 2, then the msolve export of the core requested by the orchestrator, then final result.md): proved and written in
-theorem.md: Lemma A, A' (strain form of the conditions, linear in S), Lemma B (non-absorbed conditions), Lemma C1 (ridge
-junk, pivot W0), Prop. C2 (second generation in closed form; injective iff a Q kappa W0 != 0; A-part row exact mod p
-only), Cor. D (finite type), Cor. E (28 = A_14 + 14 genuine conditions, explicit). Stage 10 on U with S_u(0) != 0 is NOT
-decided. swarm/M21/result.md exists as an INTERIM write-up (written before the pause; it is current up to Cor. E and
-does not contain the X7 tangent test below); it is not a final result.
+Status (15 Nov, FINISHED; result.md is final). Proved and written in theorem.md: Lemma A, A' (strain form of the
+conditions, linear in S), Lemma B (non-absorbed conditions), Lemma C1 and Prop. C2 (second generation in closed form
+for symbolic n; injective iff a Q kappa W0 != 0), Cor. D (finite type), Cor. E (28 = A_14 + 14 genuine conditions,
+explicit), Lemma F (X7's rank-one family is isolated from U at stages 9, 10 at certified seeds). Exported for the
+cluster: exact polynomial models of stage 10 over a fixed 2-jet (core_export.md). Stage 10 on U with S_u(0) != 0 is NOT
+decided; blocked by the nonlinear core at levels 3-5 (the 14-dimensional family V_9 of 3-jets is not parametrised).
+Order of work below: results before the pause, then "After the resume", then the old "RESUME HERE" (all its items done).
 
 ## After the resume (15 Nov, later)
 - Item 1 DONE: Lemma F in theorem.md (x7_rigidity.py, runs/x7_rigidity.txt). At the cylindrical seeds d = 0, 2, 3:
@@ -29,12 +30,16 @@ does not contain the X7 tangent test below); it is not a final result.
   coordinates of levels 6, 7, 8 (pivot W0 = their "ranktwo" form).  reduce21.py does that reduction in the adapted
   way (constant combinations found by linear algebra): at each level 5..8 two + two junk coordinates go with constant
   pivots (the J1 and J4 types), one at level 4, leaving 17 variables as in X13's model, BUT the substituted system
-  explodes (> 30 MB xz at the x7 jet), so it is not exported.
+  explodes (about 25 MB xz at the x7 jet, against 1.4 MB for M33), so it is not exported.
 - Export DONE (core_export.md): two models for the 2-jets x13 (= X13's) and gen, p = 32003 (x13 also p = 65521):
   A63 (63 kernel coordinates, 75 equations, degree 4; x13: 63490 terms) and M33 (33 junk variables, 45 equations,
   degree 7; x13: 183046 terms); guard W0 (x13: -12 c3_0 + 2 c3_6, the same form as X13's "ranktwo"); _sat variants with
   the Rabinowitsch variable tW.  Validation V1 at random points for every file, V2 at X7's exact solution (jet x7);
   msolve 0.11 parses the format.
+- Local msolve attempts on the x13 _sat files (4 threads, 4 GB cap): A63 dies in the second degree-5 round, M33 in the
+  first degree-8 round, both out of memory (runs/msolve_local_attempts.txt). Not evidence either way.
+- Open ends for a successor: the exceptional member a = d = c of X7's family (nullity 2L+17); the export with the 2-jet
+  as variables; L = 11 for Lemma F; the cluster runs.
 
 ## RESUME HERE (state at the pause; items 1 and 2 are done, see above)
 Established (files): theorem.md (all statements above, with proofs / evidence levels); result.md (interim summary);

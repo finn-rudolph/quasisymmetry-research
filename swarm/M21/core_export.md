@@ -49,8 +49,8 @@ objects after further eliminations: 7 level-3 and 5 level-4 junk coordinates, 2 
 coordinates of levels 6, 7, 8 (the only junk coordinates whose pivot is not constant; the pivot is W0, X13's
 "ranktwo" form -12 k3v0 + 2 k3v6, which is the guard below in the same coordinates). I did that reduction in the
 adapted basis as well (`reduce21.py`: at every level 5..8 four junk coordinates are eliminated with constant pivots,
-one at level 4, leaving 17 variables), but the substituted system is far larger than either model above (more than
-30 MB compressed at the validation jet), so it is not exported: the elimination of the low junk variables into the
+one at level 4, leaving 17 variables), but the substituted system is far larger than either model above (about
+25 MB xz at the validation jet `x7`, against 1.4 MB for its M33), so it is not exported: the elimination of the low junk variables into the
 higher stages is what blows up, not the top of the tower. The 12-unknown form quoted in `result.md` needs in addition
 divisions by non-constant pivots and is larger still. So the gain over X13's input is in degree and size (degree 4
 and 63 490 terms, or degree 7 and 183 046 terms), not in the number of variables.
@@ -89,6 +89,12 @@ Q or R and tested at stage 11 (`export21.py` with LTOP raised).
   A63 vanish; W0 = 0 there, as it must). Logs `runs/export_x7.txt`, `runs/export_x7_A63.txt`.
 - msolve 0.11 parses the format (a zero-dimensional toy system built from the first ten A63 equations plus random
   linear forms is solved in 1 s).
+
+## Local attempts (not decisive)
+
+msolve 0.11 on this machine, 4 threads, memory capped at 4 GB (`runs/msolve_local_attempts.txt`): `x13` A63_sat stops in
+the second degree-5 round (matrix 26358 x 54339 done, 16161 pairs selected next), `x13` M33_sat in the first degree-8
+round (11242 x 82003 done at degree 7, 8387 pairs selected next), both by memory exhaustion. Not evidence either way.
 
 ## Reproduce / other primes or jets
 

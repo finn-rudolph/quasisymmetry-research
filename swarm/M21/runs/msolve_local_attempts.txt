@@ -1,0 +1,19 @@
+# local msolve 0.11 attempts, 4 threads (cores 12-15), ulimit -v 4 GB, 15 Nov
+## core_x13_p32003_A63_sat.ms
+  2       4      84      24 x 115        12.83%        4 new       0 zero         0.00 | 0.00         
+  3      62     102     371 x 1236        2.68%       62 new       0 zero         0.01 | 0.01         
+  4     545     547    3404 x 9030        1.11%      416 new     129 zero         0.26 | 0.37         
+  4      12    4605     374 x 1543        3.86%       10 new       2 zero         0.03 | 0.03         
+  5    4501    4697   26358 x 54339       0.78%     2160 new    2341 zero        21.75 | 62.81        
+  5   16161   25384timeout: the monitored command dumped core
+exit code 139
+## core_x13_p32003_M33_sat.ms
+  4       4      47      29 x 604         9.91%        4 new       0 zero         0.00 | 0.00         
+  5      18      52     249 x 2313        3.28%       17 new       1 zero         0.00 | 0.00         
+  6      73      92    1079 x 7139        2.48%       61 new      12 zero         0.03 | 0.04         
+  6       2     322     466 x 2464        2.14%        1 new       1 zero         0.01 | 0.01         
+  7     322     326    4800 x 24591       1.49%      237 new      85 zero         0.40 | 0.70         
+  7     992    1686   11242 x 82003       1.28%      866 new     126 zero         6.76 | 15.63        
+  8    8387    8482Allocating memory for hash-column lookup table failed,
+timeout: the monitored command dumped core
+exit code 139
