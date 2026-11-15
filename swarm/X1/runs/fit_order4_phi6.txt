@@ -1,0 +1,4 @@
+ORDER4 AFFINE {'K': 14, 'status': 'affine_incompatible_to_working_precision', 'rank': 9, 'rows': 12, 'columns': 19, 'defect': '1.85848E-1', 'rawmax': '4.76317E+6', 'seconds': 1.6122552640008507}
+ORDER4 AFFINE {'K': 18, 'status': 'affine_incompatible_to_working_precision', 'rank': 13, 'rows': 28, 'columns': 23, 'defect': '1.30559E+0', 'rawmax': '1.48177E+11', 'seconds': 2.6953937869984657}
+ORDER4 AFFINE {'K': 22, 'status': 'affine_incompatible_to_working_precision', 'rank': 17, 'rows': 44, 'columns': 27, 'defect': '2.12206E+0', 'rawmax': '2.55483E+15', 'seconds': 3.539148882002337}
+ORDER4 AFFINE {'K': 30, 'status': 'affine_incompatible_to_working_precision', 'rank': 25, 'rows': 76, 'columns': 35, 'defect': '1.85240E+0', 'rawmax': '6.72013E+22', 'seconds': 6.233844038000825}
