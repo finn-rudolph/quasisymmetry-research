@@ -134,7 +134,7 @@ For real lower data and n>=5:
 - If H=0, the image is exactly `P_m(x,y)`, dimension `m+1=n-2`,
   and the junk has dimension nine.
 
-Over the complex numbers (with c nonzero and `1+c^2 != 0`), the two
+Over the complex numbers (with `c(1+c^2)(1+2c^2) != 0`), the two
 extra directions are multiplied by the respective linear factors
 
     -(1+2c^2)s +/- 2i c rho t.                       (7)
@@ -216,3 +216,187 @@ equations hold: curl b_next cancels the witness increment
 `w.grad psi=0`, and d_z q_next cancels `(A x).grad psi`.
 This response is useful for an exact second-generation calculation;
 no second-generation pivot formula is asserted here.
+
+## 3. Universal pressure-relabel tail through three generations
+
+This section is a proved statement, with a symbolic-in-n exact identity
+check. It does **not** assert that the pressure-relabel tail survives a
+fourth generation.
+
+**Lemma R (three-generation tail).** In the above normal form assume
+`c A33 !=0`. Let n>=5. At any background satisfying the lower equations
+through stage four, the level-n vector
+
+    q_n=x^n, b_(n-1)=0, gamma=n c, delta=0             (12)
+
+extends through levels n+1, n+2 and n+3 in the homogeneous linearized
+high-level block. The construction is universal in the lower jets; it
+applies in particular at every actual stage-(n+3) solution. All altered
+levels are >=n, and their equations through n+3 are affine when n>=5,
+so at solution backgrounds these are exact finite affine tails.
+
+**Step 1: an exact pseudofamily identity.** At a solution background
+let f be any scalar function of p. Take the following infinitesimal
+variation of the physical fields and of the profile functions, where
+profile changes are evaluated at the old argument p:
+
+    q=f(p), b=-f(p) B,
+    gamma_profile=f'(p) C(p)-f(p) C'(p),
+    delta_profile=-C(p) f'(p)-D'(p) f(p).             (13)
+
+The profile-argument variation must be included. Thus
+`delta C_total=f'C` and `delta D_total=-C f'`. Direct differentiation
+of the algebraic witness gives
+
+    delta u=(f'+f)u, delta F=-2fF,
+    delta E2=delta E3=delta Q=0,
+    delta E1=a u,       a=2f+(1-F)f'.                (14)
+
+For example
+`curl(-fB)=-fJ-f' grad p cross B` and
+`grad p cross B=F u-CB`; inserting the profile changes proves the
+last identity. The other identities follow from `B(p)=u(p)=div B=Q=0`.
+Consequently `u(a)=0` as well, since a is a function of p and F.
+This is only a pseudofamily: a generally does not vanish. It is not
+an actual arbitrary pressure relabel symmetry of MHS.
+
+The same algebra at an off-shell background gives
+
+    delta E1=a u-f E1,
+    delta E2=-f E2-f' E3,
+    delta E3=(f'-f)E3,
+    delta Q=(f'-f)Q-2C f'E3.                        (15)
+
+These identities show that the subsequent calculation only needs a
+stage-four background: terms multiplying the lower residuals lie above
+the degrees used through level n+3. For E3, whose row degree is one
+higher, stage-four vanishing through degree three is sufficient.
+
+Set f=p^n. The leading retained terms of (13) are exactly (12).
+Because F0=1, the first nonzero a-term is homogeneous of degree n,
+so this pseudofamily already extends the vector through level n+1.
+Its first magnetic response is `B_n=-x^n e_z`, its pressure response
+is `p_(n+1)=n x^(n-1)p2`, and its new D coefficient is
+`delta d_(n-1)=-n c`.
+
+**Step 2: cancel the degree-n E1 residual.** Put
+
+    r2=1+c^2, tau=cy+z, kappa=A13-1, h=A33.
+
+The lower equations give
+
+    F1=2 kappa x+2h tau,
+    a_n=(2-2n kappa)x^n-2n h x^(n-1)tau,
+    D a_n=0,        D=u0.grad=-d_y+c d_z.
+
+Define the homogeneous degree-(n+2) polynomial
+
+    mathcalH=r2[(2-2n kappa)x^(n+2)/((n+1)(n+2))
+                 -2h x^(n+1)tau/(n+1)].             (16)
+
+It is D-invariant and satisfies `Delta mathcalH=r2 a_n`.
+Append, at level n+2, the correction
+
+    b_corr=(mathcalH_z,-c mathcalH_x/r2,
+                          -mathcalH_x/r2),
+    q_corr=-mathcalH,
+    gamma_corr=delta_corr=0.                        (17)
+
+Equivalently `b_corr=-u0 cross grad mathcalH/r2`. Its top equations
+are
+
+    curl b_corr=-a_n u0, div b_corr=0,
+    D(b_corr)_3=0, d_z q_corr=-(b_corr)_1.
+
+Thus it cancels the sole degree-n residual of (14) and extends the
+vector through level n+2. Formulae (16)-(17) are checked by direct
+differentiation, with no inversion or rank assumption.
+
+**Step 3: the next compatibility value is planar.** Let `U=Du(0)`,
+`u1=U x`. Since `u(a)=0`,
+
+    D a_(n+1)=-u1.grad a_n.
+
+The degree-(n+1) part of the old residual a u is
+`a_n u1+a_(n+1)u0`. Its contribution to the level-(n+3) complete
+compatibility functional is therefore
+
+    R_old=2[(Uu0)_2 d_x a_n-(Uu0)_1 d_y a_n
+            +(U e_x).grad a_n+u1.grad(d_x a_n)].     (18)
+
+Indeed the functional is `2D(e_z.curl e)` when E2 and Q vanish.
+Expand `e_z.curl(a_n u1+a_(n+1)u0)`, commute D with partial
+ derivatives, and use the displayed equation for D a_(n+1) to obtain
+(18). This eliminates all unknown degree-(n+1) coefficients of a.
+
+For the response b=b_corr, q=q_corr, define
+
+    v=(c b1+q_y, c b2-q_x+b3, b2-c b3),
+    e=v+d b,
+    r=v.grad F0+2D((A x).b)+2u1.grad b3.
+
+Its coupling contribution is `R_corr=Delta r+2D(e_z.curl e)`, exactly
+as in (5), now with its explicit inhomogeneous top response. Inserting
+(16)-(17) into this formula and (18) and collecting gives
+
+    R_old+R_corr
+      =4hn[2 A12 c^2-c^3-c^2d+c A13-c p_xx
+                           +c p_yy-c+C'(0)-d]x^(n-1)
+      =8 c h n t x^(n-1),                            (19)
+
+where `t=H12` is the normalized strain entry from (1). To verify the
+second equality directly, differentiation of the witness gives
+
+    2c H12=2c^2 A12-c^3-c^2d+c(p_yy-p_xx+A13-1)
+                 +C'(0)-d.
+
+All steps in (19) are identities of rational functions of n and the
+free second-jet data. `relabel_symbolic.py` implements exactly the
+four displayed expressions (16)-(19) with symbolic n and all ten
+normal-form parameters, representing the common factor x^n formally;
+its polynomial identity check returns the first line of (19) and
+identically zero z derivative. The elementary derivative identities
+in (18) and the explicit expressions make this an exact symbolic
+verification of an all-n formula, not a check at sample integer n.
+The only denominators are powers of x used for bookkeeping, r2,
+n+1 and n+2; restoring x^n gives polynomial identities for n>=5.
+
+Finally, add the pressure-stream symbol at level n+2
+
+    psi_corr=4t x^(n+2)/((n+1)(n+2)).                (20)
+
+By Theorem T1 its next transfer is
+
+    w.grad Delta psi_corr=-8 c h n t x^(n-1),
+
+which cancels (19). All lower rows remain zero. M19's complete
+extension lemma now supplies a level-(n+3) response, since its sole
+nonautomatic compatibility condition is zero. This proves Lemma R.
+The proof does not need H nonzero; c h !=0 is already assumed in our
+normal-form regular patch, and the explicit formula (20) itself has
+no division by c h. QED.
+
+**Corollary R10 (the universal tail rank bound).** At every real
+stage-ten solution on the regular patch `c G0!=0`, `H!=0`, the kernel
+of the homogeneous block consisting of levels 7,8,9,10 has dimension
+at least
+
+    17+7+1+1=26.                                    (21)
+
+The same holds for this block at any stage-four background on the
+patch, because all block coefficients and the preceding construction
+only use the lower equations specified above.
+
+Proof: K10 has dimension17. The first-transfer kernel in K9 has
+dimension7 by Theorem T2; each has a level10 response by completeness.
+Lemma R supplies a one-dimensional direction starting at level8 and
+surviving through10, and one starting at level7 and surviving
+through10. These 26 vectors are independent by their distinct lowest
+nonzero levels; at level9 and10 independence follows from their
+respective symbol bases. QED.
+
+This lower bound is the structural ingredient needed to turn a
+nonzero rank minor into an open finite-type patch. A finite-field
+rank sample alone does not establish such openness, because ranks
+of the tail block could otherwise increase away from the sample.
+`runs/relabel_symbolic.txt` records the symbolic proof check.

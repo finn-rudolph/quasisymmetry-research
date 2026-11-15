@@ -1,0 +1,4 @@
+Explicit response solves next top block for symbolic n and lower data
+Total third-generation scalar / x^n: 4*h*n*(2*b*c**2 - c**3 - c**2*d + c*k - c*pxx + c*pyy - c + cp - d)/x
+z derivative: 0
+PASS third-generation obstruction is planar, absorbed by pressure-stream transfer

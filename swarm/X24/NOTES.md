@@ -47,5 +47,26 @@ packages, or direct git. Python only via `swarm/sw run X24`; at most one heavy j
   BUT injectivity at one point alone is not an open condition if the rank of the other columns can jump. Need
   constant-rank stratum or a proved universal tail-kernel bound. Helpers auditing this before any finite-type claim.
 
-Active CPU: helper core constructing polynomial DAG export, queued after the completed strain check. Root preparing
-rational low-jet reproduction; no root process active.
+## Round 3 findings
+- **PROVED all-level first transfer:** transfer_derivation.md T1/T2 gives the complete four-term formula and image
+  P_m(x,y)+span(Re zeta^m,Im zeta^m) when normalized H!=0. Rank L-1, junk7; rank L-3,junk9 when H=0. Correct real
+  degeneracy factor is `(1+2c^2)^2 s^2+4c^2(1+c^2)t^2`. Independent proof audit underway/completed with no errors.
+- **Universal pressure-tail proof:** transfer_derivation.md Lemma R explicitly extends p_n=x^n,c_(n-1)=nc through
+  THREE generations, for all n>=5. The third-generation value is `8 c A33 n H12 x^(n-1)` and is absorbed by an
+  explicit pressure stream. relabel_symbolic.py proves the formula for symbolic n/all second-jet parameters.
+  Independent audit pending. Corollary R10 gives a universal 26-dimensional tail kernel for levels7..10.
+- **Exact Q low-jet and nonzero minors:** rational_lowjet.py constructs a genuine rational Z5 point, G=2,W=-808/9;
+  runs/rational_generic_Z5.json. At it, level6..10 block910x795 has nonzero769-minors at primes32003/32009
+  (det28933/29634); tail columns702 have rank676 in both checks. finite_type_certificate.py saves full minor indices
+  and independent dual/affine checks. With the proved tail bound this is an exact-Q certificate of an OPEN
+  fifth-jet finite-type patch; the finite-type theorem is being written. It does NOT prove any solution reaches
+  that patch, nor cover all U. Generic transfer survivors n6..8: n+7,7,1,1,0.
+- **Explicit stage11 equations saved:** core_export.py, core_design.md, runs/core_stage11.json plus25 compressed
+  node chunks. Exact polynomial DAG in1218 variables,1386 raw rows, degree<=5. After syzygy removal: 202quadratic
+  low rows in238 variables and1010x980 affine high block. U saturation W is given explicitly; fixed strain nonzero.
+  All rows matched independently at3 arbitrary full jets each at2primes. No algebraic decision claimed.
+- A simpler Q2jet (the exported one) has an extra second-generation survivor: 7->2->1->0 rather than7->1->1->0.
+  This is real degeneracy information; do not conflate the two fixed second jets. It is in rational_Z5.json.
+
+No live root computation. Helpers completing proof audits; next write finite-type theorem and reduce its finite
+core carefully, then decide whether a bounded elimination adds information.

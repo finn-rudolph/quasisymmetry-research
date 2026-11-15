@@ -6,16 +6,18 @@ All output written by the caller inside X24/runs. No global rank inference.
 import json
 import sys
 import time
+from fractions import Fraction
 import numpy as np
 sys.path.insert(0, 'swarm/M19')
 from cart import Cart, rank, nullspace, solve_affine, inv
 sys.path.insert(0, 'swarm/X18')
 from linearize import jacobian, directional
 
-prime, seed, nmin, nmax, gens = map(int, sys.argv[1:])
+prime, seed, nmin, nmax, gens = map(int, sys.argv[1:6])
+fixed = json.load(open(sys.argv[6])) if len(sys.argv)>6 else None
 rng = np.random.default_rng(seed)
 t0 = time.time()
-S0 = Cart(gens+1, prime)
+S0 = Cart(max(gens+1,fixed['level'] if fixed else 0), prime)
 X0 = np.zeros(S0.nunk, dtype=np.int64)
 for i,(name,lev,comp,m) in enumerate(S0.cols):
     if lev == 1:
@@ -24,6 +26,11 @@ for i,(name,lev,comp,m) in enumerate(S0.cols):
         elif name == 'c': X0[i] = 2
 assert 1 <= gens <= 5
 groups = ([[2], [3,4]] + ([list(range(4,gens+2))] if gens>3 else [])) if gens >=3 else [[level] for level in range(2, gens+2)]
+if fixed:
+    for i,v in enumerate(fixed['values']):
+        qv=Fraction(v);X0[i]=qv.numerator*inv(qv.denominator,prime)%prime
+    assert not S0.residual(X0)[S0.rowlev<=fixed['level']].any()
+    groups=[]
 for levels in groups:
     level=max(levels)
     rows = np.flatnonzero(np.isin(S0.rowlev,levels))

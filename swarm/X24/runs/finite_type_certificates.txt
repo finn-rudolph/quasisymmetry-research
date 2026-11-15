@@ -1,0 +1,3 @@
+{"prime": 32003, "full_shape": [910, 795], "tail_shape": [910, 702], "rank_lower_bound": 769, "tail_rank_sample": 676, "minor_determinant_mod_p": 28933, "matrix_sha256": "042ecccdd4fa529198a9abc6752e5ce6b5dc0a20ecbd5b69b429878e43b253c8", "low_rows_zero": true, "dual_check": true, "affine_finite_difference_check": true}
+{"prime": 32009, "full_shape": [910, 795], "tail_shape": [910, 702], "rank_lower_bound": 769, "tail_rank_sample": 676, "minor_determinant_mod_p": 29634, "matrix_sha256": "7e53f84494bc1a4358306462a3e28aa04f2dabd47851df80db8275cdbedf1f9e", "low_rows_zero": true, "dual_check": true, "affine_finite_difference_check": true}
+DONE two nonzero 769-minors over Q; Q upper bound requires proved 26-dimensional tail family.
