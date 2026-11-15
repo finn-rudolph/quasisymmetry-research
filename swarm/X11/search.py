@@ -10,6 +10,11 @@ import exact_hessian as _eh_module
 _eh_module.mk=functools.lru_cache(maxsize=8)(_eh_module.mk)
 from magnetic import metrics as magnetic_metrics
 OUT=Path('swarm/X11/runs')
+_original_load_vec=load_vec
+def load_vec(path):
+    """Allow tracked decimal checkpoints as well as local NumPy caches."""
+    return _original_load_vec(path) if str(path).endswith('.npy') else np.loadtxt(path)
+
 _original_feasible=feasible_optimal
 def feasible_optimal(Bk,*args,**kwargs):
     kwargs.setdefault('nb',getattr(Bk,'base_dim',8))

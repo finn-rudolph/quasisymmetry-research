@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 import numpy as np
 import matplotlib.pyplot as plt
-out=Path('swarm/X11/runs');rows=[];fig,axs=plt.subplots(2,2,figsize=(10,7))
+out=Path('swarm/X11/runs');rows=[];traces={};fig,axs=plt.subplots(2,2,figsize=(10,7))
 keys=['normal_objective','invariant_cross','K4','normal_growth_low']
 labels=['normalized stage-11 residual','normalized invariant cross E','magnetic Killing ratio K4','low finite-jet growth proxy']
 for path in sorted(out.glob('*.jsonl')):
@@ -25,12 +25,28 @@ for path in sorted(out.glob('*.jsonl')):
     if rec['gradient'] is not None:rec['gradient_over_value']=rec['gradient']/(.5*last['normal_objective']**2)
     rows.append(rec)
     if last.get('normal_objective') != rr[-1].get('normal_objective'):rr.append(last)
-    for ax,key,label in zip(axs.flat,keys,labels):
-        ax.plot(np.arange(len(rr)),[x[key] for x in rr],'.-',label=path.stem,ms=3,lw=1)
-        ax.set_ylabel(label);ax.set_xlabel('saved step');ax.grid(alpha=.25)
+    traces[path.stem]=rr
+
+lineages={
+    'B, free E':['first_B','unit_B'],
+    'B, E=.004':['face_B','face_B_finer'],
+    'near exact seed':['unit_pin','tight_pin','pin_polish','pin_polish4','pin_curve'],
+    'X5 endpoint':['unit_x5','unit_x5_more'],
+    'M2 endpoint':['unit_M2','unit_M2_more'],
+    'C endpoint':['unit_C','unit_C_more'],
+    'fresh D':['unit_D_new'],
+    'fresh E':['unit_E_new'],
+}
+for label,tags in lineages.items():
+    rr=[rec for tag in tags for rec in traces.get(tag,[])]
+    if not rr:continue
+    for ax,key,ylabel in zip(axs.flat,keys,labels):
+        ax.plot(np.arange(len(rr)),[x[key] for x in rr],'.-',label=label,ms=3,lw=1)
+        ax.set_ylabel(ylabel);ax.set_xlabel('saved step, concatenated restarts');ax.grid(alpha=.25)
         if key!='normal_growth_low':ax.set_yscale('log')
 axs[0,1].axhline(.003,color='k',ls=':',lw=1);axs[1,0].axhline(.001,color='k',ls=':',lw=1)
-axs[0,0].legend(fontsize=6,ncol=2);fig.tight_layout();fig.savefig(out/'trajectories.png',dpi=150)
+axs[1,0].axhline(.0003,color='gray',ls=':',lw=1)
+axs[0,0].legend(fontsize=7,ncol=2);fig.tight_layout();fig.savefig(out/'trajectories.png',dpi=150)
 (out/'summary.json').write_text(json.dumps(rows,indent=2))
 for r in rows:
     print(r['tag'],r['iterations'],r['reason'],'f %.4e -> %.4e'%(r['start']['normal_objective'],r['end']['normal_objective']),

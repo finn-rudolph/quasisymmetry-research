@@ -40,7 +40,7 @@ With J=X_q(0), ell=1/|u0|, grad F=J^-T e_b and
 Finite-jet growth is a proxy, not a proved radius of convergence. K4 is a
 finite linear symmetry diagnostic, not distance to a nonlinear solution set.
 
-## Guards (all imposed before seeing continuation outcomes)
+## Initial guards
 
 E>=.003; rank angle>=.001; |G| ell>=.05; K4>=.001;
 |C0|/|u0|>=.02; pressure margin>=.02; normalized non-flux strain>=.005;
@@ -57,3 +57,47 @@ rescaling checks. None is presumed.
 Checkpoints are written as decimal coefficients as well as local numpy files,
 since numpy files are ignored by the repository. Each trial's rejection cause
 and each accepted point's diagnostics are written to JSONL.
+
+## Unit gauge and followup variations
+
+Most subsequent runs use the equivalent |u0|=1, free positive e_s0 slice.
+The proof and exact row scaling are in unit_gauge.md. The low rank becomes197
+and the base remains eight-dimensional. The extra explicit guard is
+e_s0/|u0|^4>=1e-5. Fixing signed beta0 beta_p/|u0|^2 adds an exact rank-cross
+level constraint and gives seven low directions; its Lagrange curvature is
+included in the Hessian.
+
+The B followup deliberately tests weaker guard values K4>=.0003,
+s46/s1>=1e-12, strain>=.001, at fixed E=.004. These are a documented sensitivity
+test, not the original thresholds. Other guards retain their original values.
+
+Near the exact-seed locus the reduced derivative has four much stiffer modes
+than the remaining four. Optional polishing takes up to two Gauss--Newton
+steps in the first k right singular directions (k=3 or4), each bounded by
+5% of the trust radius. The original exact-Hessian step is capped at80% of
+that radius. Acceptance checks the actual low displacement, feasibility,
+physical guards and objective decrease, and uses the original Newton predicted
+reduction. Earlier tests recomputed prediction on the curved polished step;
+that rejected genuine descent and was corrected before pin_curve. This is an
+optimization heuristic, not a new convergence theorem. Ordinary unpolished
+runs use the tangent step radius, followed by nonlinear constraint retraction.
+
+Optional predictor correction uses two chord steps with the old constraint
+Jacobian, accepting them only if constraint norm improves, then uses the
+fresh structured corrector and high-fiber reoptimization as usual.
+
+## Precision audit scope
+
+high_precision.py independently evaluates rational Taylor residuals with
+mpmath at60 digits. Its stage10 iterative refinement solves each scaled
+correction with float structured inverses but accumulates coefficients in
+high precision; the final constraint norm is recomputed with mpmath.
+The stage11 affine projection still uses a float fiber basis. This supports
+numerical stability checks; it is neither a rigorous nonzero lower bound nor
+a40-digit stage11 root certificate. Full stage11 residual can increase after
+stage10 correction because that changes the optimal high representative;
+the projected value is the relevant comparison.
+
+All numerical findings have evidence level CLAIM. Fixed ranks, finite
+precision, finite degree, and chosen chart/guard restrictions prevent global
+conclusions about analytic germs, convergence, or toroidal equilibria.

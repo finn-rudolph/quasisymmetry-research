@@ -1,6 +1,11 @@
 # X11 notes
 
-Status: active, initial audit and guarded normalized Newton implementation (2026-11-14).
+Status: active, followup queue running (2026-11-14, after22:49). Eight starts
+audited; B and near-exact-seed paths approach chosen physical guards. No
+stage11 zero or inactive-guard positive minimum. See latest entries below.
+Current heavy job is queue_remaining.sh, tool session12245; stdout in
+runs/queue_remaining.txt, each job's own .txt/.jsonl. Do not duplicate it.
+Next: finish queue, audit any stationary endpoint, summarize and write result.md.
 
 Read in order README, SEARCH_INSTRUCTIONS, MISSION; read the named referee sections
 and X5 result/reduced Hessian, X7 audit, X10 result. No AGENTS.md was found in the
@@ -229,3 +234,13 @@ pin_curve_refined_mp.json/.txt. No stage12 extension is warranted.
 Starting queue_remaining.sh: finer magnetic guard at fixedE forB, structured
 stage9-to10 homotopy for freshD/E, then bounded continuations of M2/x5/C.
 Only one heavy process runs at a time; poll and sync throughout.
+
+Finer B guard sensitivity: fixedE=.004, Kfloor=.0003, conditioningfloor1e-12,
+strainfloor .001. At iteration12 f3.30006831e-9, c3.71e-15,
+K4 .0003018 (guard ratio1.006), es .0049303, s46relative1.674e-12,
+low/high growth5.43/2.15. Stop requested for next checkpoint. This is a second
+finite magnetic-guard encounter at smallerK, without rank-cross descent or
+growth blowup; no limiting-symmetry theorem. Structured freshD/E extension
+attempts follow in the already running queue.
+Updated method.md for unit gauge, altered guards, polishing and HP limitations.
+search.load_vec now accepts tracked decimal files for reproducibility.
