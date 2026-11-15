@@ -211,6 +211,7 @@ until `swarm/X<n>/result.md` exists; `touch swarm/.state/X<n>.stop` pauses it af
 |---|---|---|---|
 | X1 | Closed lines (W) around a regular axis, B0 varying: M7's local decision at Taylor degree ~63 in exact / 60-digit arithmetic (was queued as M17); M7's M = 12 runs ended undecided (still falling) | prove / compute | after M12 (cores 8-11) |
 | X2 | Theorem C, general form (class (c), C and D per line): M12's Lemma D3 (third block, 6 elements extend two levels at solution jets), by the zeta-computation one level further | prove | after M14 (cores 4-7), ended |
-| X3 | Vacuum class (b) at stage 10: turn M16's count (28 conditions on a 23-dim quotient) into a proof, or find the coincidence stratum (deflated high-precision search) | prove / construct | after M16 (cores 16-19) |
+| X3 | Vacuum class (b) at stage 10: turn M16's count (28 conditions on a 23-dim quotient) into a proof, or find the coincidence stratum (deflated high-precision search) | prove / construct | after M16 (cores 16-19), ended |
 | X4 | Force balance on M14's translation-invariant strong-QS family (Riccati branch) and on its symmetry-breaking drift deformations | construct / prove | after X2 (cores 4-7) |
 | X5 | Class (b) MHS at chart stage 11 (continues M15): exact-Hessian valley following; zero, positive infimum, or degeneration | decide | after M15 (cores 12-15) |
+| X6 | Theorem B: close M11's gaps (curve-independence of the limit image at grad P = 0 and sigma = 0; codimension of G1's deep events) | prove | after X3 (cores 16-19) |
