@@ -84,3 +84,16 @@ in `runs/extension_certificate.json`; the readable log is
 The guarantee uses python-flint/Arb's outward ball arithmetic. It is a local
 obstruction at a specified finite jet, not an obstruction for the full
 33-dimensional stage9 family, a formal infinite series, or toroidal fields.
+
+## Quantitative residual lower bound
+
+When the augmented minor M is invertible let v=M^(-T)e_172. Then v^T b=1
+and v annihilates its171 chosen A columns. Those columns span the restriction
+of ALL A columns: the augmented minor has rank172 and rank A<=171. Thus,
+for every high vector y, v^T(Ay+b)=1 on the selected172 equation rows.
+Consequently ||Ay+b||_infinity >=1/||v||_1. An outward interval solve for v
+on a coefficient box provides a uniform upper bound on ||v||_1 and hence
+a uniform positive lower bound on the raw maximum stage10 residual. The
+certificate script reports the interval enclosing this reciprocal; its lower
+endpoint is a valid uniform bound. This strengthens nonextension to a local
+quantitative bound without putting any bound on the new high coefficients.

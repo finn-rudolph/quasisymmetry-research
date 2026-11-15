@@ -83,7 +83,16 @@ for radius in ['1e-40','1e-12','1e-9','1e-7','1e-6']:
             if c in cm:mat[rm[r]][cm[c]]+=v
     M=arb_mat(mat);det=M.det();ok=not det.contains(0)
     print('radius',radius,'det',str(det),'excludes_zero',ok,'seconds',time.time()-start,flush=True)
-    results.append(dict(radius=radius,determinant=str(det),excludes_zero=ok))
+    bound=None
+    if ok:
+        rhs=arb_mat([[arb(int(i==171))] for i in range(172)])
+        dual=M.transpose().solve(rhs)
+        norm=sum(abs(dual[i,0]) for i in range(172))
+        bound=1/norm
+        assert bound>0
+        print('uniform raw max-residual lower bound',str(bound),flush=True)
+    results.append(dict(radius=radius,determinant=str(det),excludes_zero=ok,
+                        raw_max_residual_lower_bound_interval=str(bound) if ok else None))
     if radius=='1e-40':assert ok
 rec=dict(source='swarm/X3/runs/certcenter_decimal.json',stage=10,precision_digits=ctx.dps,rank_upper_bound=171,
          selected_rows=rows_global.tolist(),selected_columns=cc.tolist(),results=results,seconds=time.time()-start)
