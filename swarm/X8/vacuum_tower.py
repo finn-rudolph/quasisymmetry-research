@@ -33,6 +33,9 @@ def vacuumize(p):
     p['pp'] = p['pp'] * 0
     p['beta'] = [a * 0 for a in p['beta']]
     p['G'] = p['G'].at[1:].set(0.)
+    N = len(p['x'])-1
+    if N>=3 and N%2:
+        p['iota'] = p['iota'].at[-1].set(0.)
     return p
 
 
@@ -137,6 +140,12 @@ class VacuumTower(SymNAE):
                     ti, fi = divmod(int(flat), len(pp))
                     self.row_labels.append((eq, order, ti, (fi+1)//2, fi % 2))
 
+    def mask(self):
+        mask = super().mask()
+        if self.N>=3 and self.N%2:
+            mask['iota'][-1] = 0
+        return mask
+
     def residual(self, p):
         parts = self.residual_parts(p)
         result = []
@@ -220,7 +229,13 @@ def load(fn):
     with open(fn, 'rb') as f:
         raw = pickle.load(f)
     p = raw.get('p', raw)
-    return jax.tree_util.tree_map(jnp.array, p)
+    p = jax.tree_util.tree_map(jnp.array, p)
+    N = len(p['x'])-1
+    if N>=3 and N%2:
+        # This coefficient is not determined by an odd vacuum tower.
+        # Never seed the next order with its spurious least-squares value.
+        p['iota'] = p['iota'].at[-1].set(0.)
+    return p
 
 
 def save(fn, p, metadata):

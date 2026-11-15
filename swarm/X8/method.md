@@ -47,3 +47,22 @@ not an answer to the search problem.
 
 `circular_control.py` checks N=3,4,5 and then starts the solver at iota=.3.
 It returns |iota|<=1.7e-16 in one Newton step and residual<=1.7e-15.
+
+## Odd-order vacuum transform coefficient (proved identity)
+
+For odd N>=3, the last included transform coefficient is iota_(N-1).
+In the vacuum P_N equations it appears only in E3_N, with contribution
+iota_(N-1) x_1,theta . x_0,phi = iota_(N-1) d_theta E1_0.
+Indeed Dx_k first contains it at k=N, as iota_(N-1)x_1,theta;
+in E2_N this multiplies x_0,theta=0, E1 stops one order earlier,
+E4 has no explicit iota when I=0, and E5 is zero. This proves the identity
+and shows that the coefficient is undetermined modulo the lower equations.
+It may be fixed to zero for solving P_N, but becomes a genuine unknown at
+P_(N+1). It must not be warm-started from an arbitrary least-squares value.
+
+In the early unrestricted vacuum P3 solves it grew to 12688 (nf9) and 33917
+(nf13). It then magnified a small E1_0 violation and degraded conditioning.
+The terminal formulation removes its contribution entirely. All current
+VacuumTower masks and load/initialization paths set the undetermined odd-order
+coefficient to zero. This does not apply without modification to the MHS tower,
+where I and E5 need not vanish.
