@@ -1,0 +1,4 @@
+prime 4194301 M 10 mode cone0 family rank9; exact symmetries8; junk 23 all fixed-drift nuisance directions covered: True
+second-order lifts all exist; aligned low jets; high dependence affine by degree
+cubic evaluations 0 of 73 elapsed 20.6
+cubic evaluations 20 of 73 elapsed 29.3

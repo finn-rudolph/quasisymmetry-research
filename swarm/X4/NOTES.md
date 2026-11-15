@@ -121,3 +121,9 @@ This is a BASE POINT, not FOUND. Symbolic checker: check_explicit.py.
 - Next sequential queue `repeat_cubic.sh`: other root at p16777213, then tangent and BOTH
   roots at second split prime4194301. One process at a time, timeout3600 each, 3 GB;
   outputs runs/{second,cubic_audit,tangent}_*.txt, overall runs/repeat_cubic.txt.
+- Other root cone1 at p16777213 also passes second order and fails the COMPLETE cubic audit:
+  high dependence zero, k-ideal gcd1, same coverage. Both roots now excluded in this finite field.
+  Queue remains active, proceeding to both roots at p4194301; do not end turn until it finishes.
+- Read X5/result.md: independent normalized chart has exactly the same two extra tangent
+  directions, indefinite quadratic, and nonzero cubic quotient at both real roots (float AD,
+  all listed freedoms, 1e-13 controls). This is an independent cross-check, not a real proof.
