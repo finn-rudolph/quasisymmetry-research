@@ -1,0 +1,77 @@
+# Reproduction and artifact map
+
+Run commands from the repository root. Every Python invocation must use
+`swarm/sw run X11`; it selects the environment, affinity and thread limits.
+Do not run these examples concurrently. Outputs stay in `swarm/X11/runs/`.
+All numbers reported in this lane are numerical CLAIMs unless accompanied
+by a complete written proof. Decimal coefficient files are the persistent
+inputs; local `.npy` caches are optional.
+
+`reproduce.sh` bundles the already exercised B Hessian control, the near-seed
+and new-E mpmath constraint checks, reflection control, and summary tools.
+The individual components were run; the convenience bundle itself has not
+been re-run as a batch. It can take several minutes per numerical audit.
+
+Representative derivative control:
+
+```sh
+MALLOC_ARENA_MAX=2 SW_TIMEOUT=1800 swarm/sw run X11 swarm/X11/unit_chart.py \
+  swarm/X11/runs/unit_B_fd_coefficients.txt repro_B \
+  --unit-input --check --fd > swarm/X11/runs/repro_B.txt 2>&1
+```
+
+Independent 60-digit constraint evaluation and iterative refinement:
+
+```sh
+MALLOC_ARENA_MAX=2 SW_TIMEOUT=1800 swarm/sw run X11 swarm/X11/high_precision.py \
+  swarm/X11/runs/pin_curve_coefficients.txt repro_pin_mp \
+  --dps 60 --refine 8 > swarm/X11/runs/repro_pin_mp.txt 2>&1
+```
+
+The final projected stage-11 norm still uses a FLOAT fiber basis. This command
+is not a 40-digit stage-11 root verifier or an interval certificate.
+
+The C cleanup failure can be reproduced with:
+
+```sh
+MALLOC_ARENA_MAX=2 SW_TIMEOUT=900 swarm/sw run X11 swarm/X11/unit_chart.py \
+  swarm/X11/runs/unit_C_polish4_coefficients.txt repro_C_cleanup \
+  --unit-input --equilibrate --minimize-high-norm --repair-high 3 \
+  --check --fd --fd-adaptive --tol 5e-11 \
+  > swarm/X11/runs/repro_C_cleanup.txt 2>&1
+```
+
+This is deliberately a negative control: the coefficients compress and
+feasibility improves after repair, but the weak Hessian is not controlled.
+
+The final X5 continuation uses:
+
+```sh
+MALLOC_ARENA_MAX=2 SW_TIMEOUT=1500 swarm/sw run X11 swarm/X11/unit_chart.py \
+  swarm/X11/runs/unit_x5_coefficients.txt repro_x5 \
+  --unit-input --equilibrate --predict-correction --polish-strong 4 \
+  --polish-rounds 6 --hold-signs --its 100 --seconds 900 \
+  --tr .1 --tr-max 1 --tol 2e-11 > swarm/X11/runs/repro_x5.txt 2>&1
+```
+
+Wall-clock checkpoint limits can change the final iteration count. JSONL
+records retain every trial, rejection cause and accepted step; `_last.json`
+is the authoritative final checkpoint, including any final step absent from
+an iteration's pre-step metrics. The trace audit counts accepted steps
+directly instead of interpreting the zero-based iteration index as a count.
+
+`phi_chart.py` uses a different, physical symmetric-tensor norm of M19's
+compatibility expression. Never compare its numerical residual magnitude
+with the original chart norm. Its independent Cartesian control and
+normalization proof are described in `phi_method.md`.
+
+`summarize.py` excludes the infeasible original E attempt and separates the
+Phi objective. It produces `runs/summary.json`, `runs/lineages.json`,
+`lineage_table.md` and `runs/trajectories.png`. `trace_audit.py` produces
+`runs/guard_rejections.json`; a trial may violate multiple guards.
+`endpoint_table.py` writes selected final chart endpoints to `endpoint_table.md`.
+
+Import dependencies are read-only code in X5, X7, M15, M2 and, for the
+independent Cartesian checks, M19. No other lane's code was edited. Exact
+assumptions, guard changes and failed starts are retained in `method.md`,
+`evidence.md`, `canonical_fiber.md` and chronological `NOTES.md`.

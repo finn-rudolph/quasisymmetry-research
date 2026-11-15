@@ -116,6 +116,7 @@ def main():
     p.add_argument('--tr',type=float,default=.01);p.add_argument('--tr-max',type=float,default=.2)
     p.add_argument('--tol',type=float,default=3e-12);p.add_argument('--accept-tol',type=float,default=1e-10)
     p.add_argument('--predict-correction',action='store_true')
+    p.add_argument('--retract-iterations',type=int,default=6)
     args=p.parse_args();S=unit_mk(11);S.chunk=args.chunk;y=load_vec(args.source);St=PhiStage(S)
     if args.audit:audit(S,St,y,args.tag);return
     if args.equilibrate or args.equilibrate_rows:

@@ -162,3 +162,10 @@ jet at every accepted endpoint, with the same .05 and .003 magnitude
 floors. Earlier trajectories are not retroactively claimed to satisfy this
 extra guard. Matching endpoint signs still does not certify a continuous
 retraction path or exclude an even number of crossings between endpoints.
+
+The final X5 retraction sensitivity test allows twelve fresh stage10 Newton
+corrections (`--retract-iterations 12`), compared with the default six. This
+responds to rejected larger trials with constraint errors around1e-6 while
+half-sized trials reach1e-12. Acceptance tolerances and signed physical
+guards are unchanged. More iterations are an algorithmic test, not evidence
+of a singular geometric limit.

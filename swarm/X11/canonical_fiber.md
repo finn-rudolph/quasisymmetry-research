@@ -66,3 +66,12 @@ It tests whether roundoff from the nullspace projection can be repaired;
 the final vector need not be the numerical Euclidean minimizer. Raw cleanup
 and repaired norms/errors are logged separately. This is not a new equation
 or a relaxation of acceptance thresholds.
+
+The repaired test restores stage10 error7.31e-11 and quotient agreement
+1.12e-7 relative, with high norm779.37. It still fails the weak Hessian
+control: full HVP errors1.9e4 and2.5e4 at h=.002,.0005. The strong adaptive
+direction has errors.145% and1.125%, but the smaller-step constraint error
+1.014e-10 slightly exceeds the search threshold. Thus coefficient compression
+works approximately, while a reliable exact-Hessian continuation has not
+been established. The original C search endpoint is retained as the reported
+endpoint; these three cleanup audits are not accepted descent trajectories.

@@ -114,6 +114,7 @@ def main():
     p.add_argument('--tol',type=float,default=3e-12);p.add_argument('--accept-tol',type=float,default=1e-10)
     p.add_argument('--polish-strong',type=int,default=0)
     p.add_argument('--polish-rounds',type=int,default=2)
+    p.add_argument('--retract-iterations',type=int,default=6)
     p.add_argument('--seconds',type=float,default=0)
     p.add_argument('--check',action='store_true');p.add_argument('--fd',action='store_true')
     p.add_argument('--fd-adaptive',action='store_true');args=p.parse_args()
@@ -177,7 +178,7 @@ def main():
         return out
     search.guards=run_guards
     if args.check:
-        y,nc,D=feasible_optimal(Bk,y,tol=min(args.tol,1e-12),its=6)
+        y,nc,D=feasible_optimal(Bk,y,tol=min(args.tol,1e-12),its=args.retract_iterations)
         rec=unit_metrics(Bk,y,D);g,H,hi=EH(y,D)
         rec.update(constraint=nc,gradient=float(np.linalg.norm(g)),hessian_eigenvalues=np.linalg.eigvalsh(H).tolist())
         print('UNIT_CHECK',json.dumps(rec),flush=True)
@@ -189,7 +190,7 @@ def main():
                 for h in [.002*hs,.0005*hs]:
                     grads=[];vals=[];cs=[]
                     for sg in [1,-1]:
-                        yp,cn,Dp=feasible_optimal(Bk,y+EH.optimal_lift@(sg*h*v),tol=3e-14,its=6)
+                        yp,cn,Dp=feasible_optimal(Bk,y+EH.optimal_lift@(sg*h*v),tol=3e-14,its=args.retract_iterations)
                         grads.append(D['B6'].T@Dp['B6']@(Dp['Abt'].T@Dp['bt']))
                         vals.append(.5*Dp['obj']**2);cs.append(cn)
                     hv=(grads[0]-grads[1])/(2*h)

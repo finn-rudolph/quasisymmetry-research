@@ -61,7 +61,9 @@ for label,tags in lineages.items():
         if key!='normal_growth_low':ax.set_yscale('log')
 axs[0,1].axhline(.003,color='k',ls=':',lw=1);axs[1,0].axhline(.001,color='k',ls=':',lw=1)
 axs[1,0].axhline(.0003,color='gray',ls=':',lw=1)
-axs[0,0].legend(fontsize=7,ncol=2);fig.tight_layout();fig.savefig(out/'trajectories.png',dpi=150)
+axs[0,0].legend(fontsize=7,ncol=2)
+fig.suptitle('Finite guarded endpoint sequences; lines do not certify continuous paths',fontsize=11)
+fig.tight_layout(rect=(0,0,1,.96));fig.savefig(out/'trajectories.png',dpi=150)
 (out/'summary.json').write_text(json.dumps(rows,indent=2))
 (out/'lineages.json').write_text(json.dumps(lineage_records,indent=2))
 md=['| lineage | accepted steps | initial residual | final residual | reduction | E | K4 | end |',

@@ -745,3 +745,11 @@ Start unit_x5_equil with900s budget/100 steps, tr.1 cap1, tol2e-11,
 column scaling/predictor/four stiff modes/six rounds. New --hold-signs
 retains initial beta and beta*beta_p signs at endpoints; all magnitude
 floors unchanged. This does not retroactively repair C's component jump.
+
+02:34 ET: unit_x5_equil ended safely7 accepted steps,1.37470e-5->7.22479e-6,
+c1.53e-12,E3.38186,G1.78752,K4.0352515,es.671741,growth9.91/6.99.
+Hessian indefinite, relativegradient3.51, all physical guards inactive.
+Large trials fail stage10 retraction (e.g. radius.2 c4.8e-6 while radius.1
+gives4.0e-12). New unit_x5_equil2 tests12 instead of6 fresh corrections,
+same other guards, initialtr.4 cap1,600s. This is an algorithmic sensitivity
+test, not evidence of a physical boundary. Session18400 closed before launch.

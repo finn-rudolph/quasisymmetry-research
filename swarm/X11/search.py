@@ -82,7 +82,8 @@ def save(tag,y,rec,it):
 
 def run(Bk,EH,y,tag,args):
     tol=getattr(args,'tol',3e-12);accept_tol=getattr(args,'accept_tol',1e-10)
-    start=time.time();y,nc,D=feasible_optimal(Bk,y,tol=tol,its=6)
+    retract_its=getattr(args,'retract_iterations',6)
+    start=time.time();y,nc,D=feasible_optimal(Bk,y,tol=tol,its=retract_its)
     tr=args.tr;trace=(OUT/(tag+'.jsonl')).open('w',buffering=1)
     reason='iteration_limit';last={}
     for it in range(args.its+1):
@@ -114,7 +115,7 @@ def run(Bk,EH,y,tag,args):
                     before=np.hypot(np.linalg.norm(ft[Bk.rlo]),np.linalg.norm(ft[Bk.rhi]))
                     candidate,after=correct_c(Bk,yt,D,its=2,tol=tol)
                     if np.isfinite(after) and after<before:yt=candidate
-                yt,nct,Dt=feasible_optimal(Bk,yt,tol=tol,its=6)
+                yt,nct,Dt=feasible_optimal(Bk,yt,tol=tol,its=retract_its)
                 npolish=0
                 if polish and nct<accept_tol:
                     for _ in range(getattr(args,'polish_rounds',2)):
@@ -123,7 +124,7 @@ def run(Bk,EH,y,tag,args):
                         zz=-vv[:kk].T@((uu[:,:kk].T@Dt['bt'])/ss[:kk])
                         zz*=min(1.,.05*tr/max(np.linalg.norm(zz),1e-300))
                         yp=base_step(Bk,yt,Dt,zz)
-                        yp,cp,Dp=feasible_optimal(Bk,yp,tol=tol,its=6)
+                        yp,cp,Dp=feasible_optimal(Bk,yp,tol=tol,its=retract_its)
                         if cp<accept_tol and Dp['obj']<Dt['obj']:
                             yt,nct,Dt=yp,cp,Dp;npolish+=1
                         else:break
