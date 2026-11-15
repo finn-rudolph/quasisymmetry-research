@@ -1,0 +1,10 @@
+curlB True
+divB True
+divu True
+bracket True
+dot True
+cross True
+strainB True
+ub True
+rank_one True
+All exact checks passed; non-Killing vacuum witness, G nonzero, invariant rank one.
