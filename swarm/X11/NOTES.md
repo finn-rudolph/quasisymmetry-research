@@ -1,12 +1,13 @@
 # X11 notes
 
-Status: active (2026-11-15, 00:58 ET). Two fresh feasible stage10 branches
+Status: active (2026-11-15, 01:20 ET). Two fresh feasible stage10 branches
 completed; B/E/near-seed paths approach chosen guards. D guard sensitivity
 escapes its first magnetic ratio guard and stalls near fiber conditioning.
-No stage11 zero or inactive-guard positive minimum. Phi descent and column
-scaling controls are complete. Current job86282 continues M2 with scaling
-(unit_M2_equil, 420s budget); follow with C/x5 under the same guards.
-Next: finish those continuations; summarize and write result.md after all runs end.
+No stage11 zero or inactive-guard positive minimum. M2 followups and derivative
+checks are complete; weak-Hessian precision is unresolved. Current job79270
+continues C (unit_C_equil, 600s budget); follow with X5 under the same guards.
+Next: finish C/X5, check the scaled Phi endpoint against its conditioning guard,
+rebuild tables/plot, and write result.md after all runs end.
 No result.md yet; lane is not declared finished.
 
 Read in order README, SEARCH_INSTRUCTIONS, MISSION; read the named referee sections
@@ -571,3 +572,11 @@ No positive stationary minimum; derivative precision remains inadequate
 for the weak directions. M2 continuation is left unresolved, not classified
 as an unavoidable physical boundary. Next current job unit_C_equil, 600s
 budget/1200s hard limit, same original physical guards, column scaling only.
+
+01:22 ET: C_equil at12 accepted steps: f5.5508173e-5,E=.12720,G=.60969,
+K4=.02601,C/u=-.55916,es=.62441,growth6.47/4.80,s46/s1=9.244e-9,
+c2.54e-11. Indefinite Hessian and nonzero gradient; no positive minimum.
+Remaining current job79270 has600s budget. Then unit_x5_equil from its
+saved decimal checkpoint, same guards/scaling, and a short scaled-Phi-endpoint
+guard audit. Final report must retain unresolved interior paths and explicit
+precision/coverage limits rather than forcing the requested trichotomy.

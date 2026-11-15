@@ -129,3 +129,21 @@ Reflection covers negative e_s with reversed C,D signs; e_s0=0 is outside
 this numerical search. Generic chart-to-Cartesian rank equivalence is used
 only at C0!=0. Removing a positive C floor in D is not a proof about the
 C0=0 chart stratum. These are explicit coverage limits.
+
+## M2 continuation and precision limit (CLAIM)
+
+Two column-scaled rounds add42 accepted steps, reducing the M2 checkpoint
+from1.1637750e-7 to1.1006263e-8. Final E=.0170395,G=.186220,K4=.0603232,
+e_s/u4=.612606,C/u=.630073, low/high growth1.776/6.000. Physical guards
+remain inactive. Gradient divided by half the squared residual is6.33,
+so absolute smallness of the gradient does not imply stationarity.
+
+The endpoint's weakest AD curvature is about-3.6e-16 while the largest is
+6.8e-12. The original column-scaled HVP check has full-vector errors30.8x
+and53.6x in that weak direction. Internal row scaling improves these to.495
+and1.289, but they remain too large for a controlled weak Hessian. Scalar
+directional curvatures remain negative at both step sizes; the strong HVP
+check is accurate to.082%/.049% after row scaling. The residual itself is
+stable to1.5e-7 relative under these checks. Files M2_endpoint_fd.txt and
+M2_rowcol_fd.txt. Neither a positive stationary minimum nor a universal
+boundary obstruction is established; the interior path remains unresolved.
