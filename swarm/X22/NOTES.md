@@ -1,8 +1,12 @@
 # X22 working memory
 
-Status: active; protocol and all mission proof references read. No candidate
-and no new rigidity conclusion yet. Only X22 files may be written; Python
-uses `swarm/sw run X22`; root alone syncs. No network or installs.
+Status: FINISHED. Vacuum k^2=1 parameter families (including wholly formal
+spatial series) and the Gaussian translation pressure seed are rigid in
+the precise senses of theorem.md. The hyperboloidal pressure case remains
+open after bounded reductions; no new promising concrete continuation is
+available in this lane. No candidate, no FOUND, no running computations.
+Only X22 files were written; Python used `swarm/sw run X22`; root alone
+synced. No network or installs.
 
 ## Round 1
 
@@ -125,9 +129,28 @@ pressure seed, including actual/formal germs and arbitrary contact.
 Full proof `pressure_geometry.md`, consolidated `theorem.md` Theorem3.
 
 No root computation remains active. The final independent pressure
-geometry audit is being written. Rotational homogeneous quadratic-surface
+geometry audit is complete. Rotational homogeneous quadratic-surface
 mode follow-up has produced a restricted exclusion, not a new family;
 the remaining general rotation higher-contact step is still open.
+
+## Final audit and stopping point
+
+The pressure geometry audit supports every defect/error identity and
+dimension step (`pressure_geometry_audit.md`). All computational jobs and
+all delegated tasks ended. `final_audit.py` passes: every Python source
+and JSON artifact parses, files are below2MB, all exact rank summaries
+and independent-audit metadata agree; results in `runs/final_audit.*`.
+
+Proved results and remaining gaps are indexed in `theorem.md` and final
+`result.md`. No uniform finite-jet neighborhood theorem is claimed for the
+vacuum seed; its whole-formal-parameter-family theorem is the proved scope.
+For the Gaussian PRESSURE translation seed the full neighborhood theorem
+Z11=N11 IS proved. For the rotational pressure seed, low incidence has two
+extra directions modp, and no persistent family or higher-order reduced
+ideal for them was established. The tested quadratic-surface/homogeneous
+mode route is excluded; arbitrary nonhomogeneous shape drift and coupled
+pitch/current drift remain. Those require a new analytic or ideal-level
+argument, not repetition of the tested finite ranks or ansatz.
 
 ## Known limits to preserve
 

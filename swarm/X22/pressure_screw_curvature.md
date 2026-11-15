@@ -66,8 +66,8 @@ Direct exact-Q elimination and both modular runs give
 
 The tangent dimension is 68. The second-incidence curvature is therefore
 independent of the allowed mixed span and the pure quadratic column over Q
-and at both tested primes. This resolves the earlier computation's overly large
-mixed quotient for this particular analytic screw direction. It does not,
+and at both tested primes. This records the previously untested second
+incidence curvature for the analytic screw direction. It does not,
 by itself, establish a whole-neighborhood exclusion: the matching persistent
 incidence-family geometry remains necessary.
 

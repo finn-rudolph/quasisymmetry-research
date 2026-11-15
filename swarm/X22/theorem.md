@@ -188,7 +188,7 @@ keeps the jet in the neighborhood and forces normalized strain zero
 at every nearby point. The normalized witness is Killing; the pressure
 witness differs from it by a nonzero flux factor. QED.
 
-Exact reproducer: `pressure_screw_curvature_q.py --level 11 --audit`,
+Exact reproducer: `pressure_screw_curvature_q.py --level 11 --audit-primes 32003,32009`,
 through the X22 wrapper. It verifies the symmetric curve in EVERY row
 through screw order2 and the first mode equation exactly, and extracts
 the curvature as the full coefficient [h^2 epsilon] rather than omitting

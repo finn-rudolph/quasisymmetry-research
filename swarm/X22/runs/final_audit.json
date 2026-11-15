@@ -1,0 +1,69 @@
+{
+  "artifact_checks_passed": true,
+  "python_sources": 13,
+  "json_artifacts": 12,
+  "vacuum": [
+    {
+      "case": "pitch",
+      "ranks": [
+        951,
+        970,
+        972,
+        973,
+        974
+      ],
+      "full_column_audit_primes": [
+        32009,
+        40009
+      ]
+    },
+    {
+      "case": "p2",
+      "ranks": [
+        951,
+        970,
+        972,
+        973,
+        974
+      ],
+      "full_column_audit_primes": [
+        32009,
+        40009
+      ]
+    }
+  ],
+  "pressure_ranks": [
+    1173,
+    1195,
+    1196,
+    1197
+  ],
+  "pressure_audit_metadata": {
+    "case": "translation",
+    "L": 11,
+    "arithmetic": "exact Q",
+    "jacobian_rank": 1173,
+    "tangent_dimension": 68,
+    "mixed_total_rank": 1195,
+    "mixed_pure_total_rank": 1196,
+    "mixed_pure_curvature_total_rank": 1197,
+    "symmetric_curve_order2_verified": true,
+    "first_mode_correction_verified": true,
+    "all_cubic_terms_included": true,
+    "seconds": 137.125,
+    "independent_modular_audits": [
+      {
+        "prime": 32003,
+        "seed_and_full_jacobian_match": true,
+        "all_six_polynomial_coefficients_match": true,
+        "all_mixed_hessian_columns_match": true
+      },
+      {
+        "prime": 32009,
+        "seed_and_full_jacobian_match": true,
+        "all_six_polynomial_coefficients_match": true,
+        "all_mixed_hessian_columns_match": true
+      }
+    ]
+  }
+}

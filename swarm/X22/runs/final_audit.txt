@@ -1,0 +1,1 @@
+{"artifact_checks_passed": true, "python_sources": 13, "json_artifacts": 12, "vacuum": [{"case": "pitch", "ranks": [951, 970, 972, 973, 974], "full_column_audit_primes": [32009, 40009]}, {"case": "p2", "ranks": [951, 970, 972, 973, 974], "full_column_audit_primes": [32009, 40009]}], "pressure_ranks": [1173, 1195, 1196, 1197]}

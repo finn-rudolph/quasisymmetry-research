@@ -223,10 +223,12 @@ Lemma 1 still excludes adding the second high pressure coefficient with
 an invariant strain mode and the lower data held fixed. Lemma 2 instead
 identifies a genuine all-order mixed tangent in the axial-screw direction.
 Root's exact-Q stage-11 incidence calculation and modular stages 12-14
-independently locate this missing direction. Neither the first pair nor
-finite incidence ranks produce the persistent nonlinear singular family
-needed for division. The nonlinear pressure rigidity/branch question
-remains open.
+independently locate this missing direction. The first pair alone is not
+a nonlinear result. Its persistent dual-number extension below, combined
+with the independently certified curvature, now supplies the separate
+second-division closure in `pressure_geometry.md`: the Gaussian translation
+pressure seed is nonlinearly rigid. The rotational pressure case remains
+open.
 
 ## 5. Universal first twist lemma (the full exceptional base is covered)
 
