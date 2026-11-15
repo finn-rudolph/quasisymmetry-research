@@ -4,7 +4,7 @@ This file describes the implication checked by `certify_control.py`. A completed
 run with `passed:true` is necessary before citing a certificate. An implementation
 test, an incomplete run, or a failed bound does not establish existence.
 
-Fix a saved decimal center x0 for the planar S4 residual map F, with all unit
+Fix a saved decimal center x0 for the planar S4 or S5 residual map F, with all unit
 denominators nonzero. Choose m columns, where m is the number of retained
 equations. Hold the remaining coordinates fixed at their exact finite decimal
 values. Let S be the diagonal matrix of positive selected coordinate scales and
@@ -144,6 +144,13 @@ The fixed normalization uses sig2 instead of sig1. The same contraction
 argument applies, with a separate `_infl` certificate filename. No existence
 claim for this path is made until an actual run passes its inequalities.
 
+For S4, `X1_INFL_OPERATOR=1` replaces the dense Jacobian with the separately
+proved Laurent reconstruction in `inflection_cache.md`: low columns and
+constants use direct AD; high columns use a fixed linear interpolation of
+monomial probes. This identity preserves interval enclosure on the entire
+input box. Both exact finite-field entrywise tests and an independent
+Arb/Decimal derivative inclusion regression passed before certificate use.
+
 The generic-point implementation also accepts N5 sources. N5 output names
 include `_N5` to avoid replacing an N4 certificate. `X1_CERT_FIX` may specify
 which of sig1 (sig2 at an inflection),kap0,j1,P1 are held fixed; its default
@@ -169,7 +176,8 @@ not an analytic/global field or a higher-Taylor-degree S5 solution.
 
 Even a successful certificate establishes only this finite radial/Taylor jet.
 It proves neither an infinite formal extension nor analytic convergence,
-periodicity, axis closure, or compact nested tori. The nonzero axis and pressure
-normalizations are fixed throughout the box. Any realized equilibrium with
+periodicity, axis closure, or compact nested tori. The required axis and pressure
+parameters stay bounded away from zero throughout the box; the record identifies
+which coordinates are held fixed. Any realized equilibrium with
 these axis data would be outside the identically zero-parallel-current class
 and outside continuous Euclidean symmetry, by `control_nondegeneracy.md`.
