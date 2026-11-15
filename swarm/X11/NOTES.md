@@ -317,3 +317,12 @@ stage10 norm1.22172e-42; FLOAT projected stage11 stays3.2867491395e-9
 5.435e-7 is not reoptimized after MP correction. This supports genuine finite
 descent from the earlier1.2284e-8 endpoint; still no interval certificate.
 Files runs/mp_face_B_finer.txt,face_B_finer_refined_mp.json/.txt.
+
+SUCCESSFUL NEW SEED (numerical, stage10 only): freshE_fixed homotopy reached
+tau1, c6.93842e-13, compatibility gap8.913 decades, E1.34172,G .923982,
+es .4822530864,C/u=-.192631. Complete decimal jet:
+runs/freshE_fixed_unitN10_coefficients.txt. Total homotopy~662s across rounds.
+Now stage11 guarded Newton, tag unit_E_new, releasing the extra held-es row,
+8 low directions;420s checkpoint budget, up to1000 steps. First inspect all
+physical guards; source feasibility is established independently of those.
+Still pending D held-es/top-projected seed attempt, M2/x5/C continuation rounds.

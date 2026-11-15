@@ -71,3 +71,8 @@ e_s0=1.29736e-4, K4=1.46017e-5, nonflux strain1.07313e-4, E=.320018,
 G=.788183. The tau=1 trial had error2.50e-9 and a lost compatibility rank gap.
 This is a negative seeding result, not a stage11 obstruction or candidate.
 Held-e_s retries are recorded separately.
+
+The freshE held-e_s retry SUCCEEDED at stage10: constraint6.94e-13,
+E1.34172,G .923982,e_s=.4822530864,C/u=-.192631, compatibility gap8.913
+decades. It provides a new numerical seed, not a stage11 solution.
+File runs/freshE_fixed_unitN10_coefficients.txt; logs structured_E_fixed*.txt.
