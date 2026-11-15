@@ -214,3 +214,196 @@ The pressure exception above has hyperboloidal flux surfaces, so it is
 not excluded by this proposition. The proposition does not exclude an
 arbitrary pressure continuation of X17's vacuum seed in which its flux
 surfaces deform, nor classify all axisymmetric pressure exceptions.
+
+## 6. Classification inside the anisotropic-dilation ansatz
+
+Here the assumptions are an axisymmetric MHS equilibrium with regular
+flux, `I != 0`, together with an invariant strain mode of the form
+
+    v=R e_R-2z e_z+R q(R,z)e_phi.
+
+Adding an axial translation or rotation to `v` does not change its
+strain. The calculation in Section 4 continues to hold for nonconstant
+`I=I(psi)`: since `B(I)=0`, the divergence condition is equivalent to
+`div(B/I)=0`. Hence `q` solves the two displayed equations in that section.
+
+Set `w=sqrt(2)z`. After fixing the sign of `q_R`, write
+
+    q_R=epsilon (2/R)cosh tau,
+    q_w=epsilon (2/R)sinh tau,     epsilon in {+1,-1}.
+
+This parametrizes the real eikonal equation exactly. Equality of mixed
+derivatives, combined with `q_ww=q_RR+q_R/R`, gives
+
+    tau_R=sinh(tau)cosh(tau)/R,
+    tau_w=sinh(tau)^2/R.
+
+The branch `tau=0` is `q=epsilon 2log R+constant`. On every nonzero
+branch, differentiate `coth tau` to obtain
+
+    partial_R(coth tau)=-(coth tau)/R,
+    partial_w(coth tau)=-1/R.
+
+Therefore `coth tau=(c-w)/R` for a real constant `c`. Up to reflections
+and signs, integration gives exactly the `arcosh` primitive in Section 2,
+with an arbitrary axial center `z0=c/sqrt(2)`. A nonzero branch cannot
+cross `tau=0` unless it is identically zero, by uniqueness for either
+of the displayed analytic first-order equations.
+
+On the nondegenerate branch put `t=sqrt(4(z-z0)^2-2R^2)`. The flux relation
+is `dpsi/dt=I(psi)/2` after fixing signs. Directly,
+
+    |grad t|^2=4+12R^2/t^2,   Delta_* t=-12R^2/t^3,
+
+so Grad-Shafranov becomes
+
+    2 I I' + R^2 [3 I I'/t^2 - 6I/t^3 + P']=0.
+
+Vary `R` at fixed `t` in the local open patch. The two coefficients
+vanish separately. Since `I != 0`, this forces `I'=0` and
+`P'=6I/t^3`. Integration recovers exactly Section 1.
+
+On the logarithmic branch the flux depends only on `z`, and the same
+equation gives `2II'+R^2P'=0`. Thus `I'=P'=0`; both `F` and `G` depend
+only on `R`, so the invariant rank-two condition fails.
+
+Consequently the hyperboloidal family is the complete regular
+rank-two pressure family **within this particular mode ansatz**.
+This is not a classification of all invariant strain modes.
+
+## 7. An embedded six-parameter exceptional family
+
+Translate the hyperboloid center to an arbitrary point `c`, choose an
+arbitrary oriented unit axis `n`, and let `I` vary near its nonzero
+reference value. Express Sections 1-2 in cylindrical coordinates relative
+to this center and axis, and subtract the pressure value at the fixed
+Taylor base so that `p(0)=0`. These operations transport both the exact
+equilibrium and its non-Killing strain mode. The parameter count is
+
+    center: 3,   axis direction: 2,   I: 1.
+
+These six parameters are effective locally. Indeed X18's symmetric-jet
+recovery determines the Killing generator up to its flux normalization.
+Normalize its rotational coefficient to have unit length, choosing the
+orientation continuously. This recovers the axis direction and its axis
+line, giving four parameters. Then `I=K.B` recovers the field scale. The
+remaining center displacement along the axis is recovered from
+
+    z-z0 = R B_R/(2B_z),
+
+where `B_z != 0` here. All these operations are analytic on the indicated
+patch. They give a local analytic left inverse to the six-parameter map
+into finite symmetric jets, proving that it is embedded. The family
+therefore supplies an explicit six-dimensional subset of exceptional
+symmetric pressure germs carrying a smoothly varying non-Killing mode.
+
+The statement only supplies a lower-dimensional exact family, not the
+whole exceptional set or the dimensions of its finite-stage tail fibers.
+
+## 8. Complete rotation-invariant strain spectrum at this pressure seed
+
+This section uses an exact rational-function elimination, reproduced by
+`invariant_pressure_modes.py --symbolic`. Its output and factorized
+nonzero minor are retained in
+`runs/invariant_pressure_modes_symbolic.{json,txt}`. The elimination is
+over `Q(h)`, not a sampled numerical or finite-field rank.
+
+**Theorem.** Every local smooth or formal rotation-invariant member of
+`V(B)` at the hyperboloidal field is a constant linear combination of
+the two axial Killing fields and the mode in Section 2. In particular
+the invariant solution space has dimension three.
+
+**Reduction.** Write an arbitrary invariant field as
+
+    v=P(R,z)e_R+R Q(R,z)e_phi+Z(R,z)e_z,
+    f=P/R.
+
+The divergence and three kernel equations, using the field in Section 1
+with `I` divided out, give
+
+    Z_z=-2f-R f_R,
+    Z_R=-R f_z-(4z^2-R^2)f_R/(2z),
+    Q_R=-4z f/(Rt)-(4z^2+R^2)f_R/(2zt),
+    Q_z=4f/t+(4z^2+R^2)f_R/(Rt).                 (8.1)
+
+All divisions are legitimate: `R>0`, `t>0` implies `z != 0`.
+For clarity, the initial strain equations before eliminating `Z` are
+
+    t Q_R=-4z P_R/R-P_z-Z_R,
+    t Q_z=-2z(P_z+Z_R)/R-2Z_z,
+    2z Q_R+R Q_z=-2t P/R^2.
+
+Their substitution with `div v=0` gives (8.1). The compatibility of the
+two derivatives of `Z`, and separately of `Q`, gives the two polynomial
+operators
+
+    L1 f = 2Rz^2(f_RR-f_zz)
+           -z(4z^2-R^2)f_Rz+(2z^2-R^2)f_R = 0,
+
+    L2 f = -2z^2 R(4z^2+R^2)f_RR
+           -z R^2(4z^2+R^2)f_Rz-8z^3 R f_z
+           +(R^4-14z^2R^2+8z^4)f_R = 0.           (8.2)
+
+Conversely, (8.2) makes the one-forms in (8.1) closed, so it recovers
+`Z,Q` locally up to constants. Thus the scalar reduction is exact.
+
+**Exact elimination proof.** Differentiate each operator in (8.2) by
+every `partial_R^i partial_z^j` with `i+j<=3`. At a point normalize
+`R=1,z=h` by a simultaneous dilation of the meridional coordinates.
+This preserves the system up to nonzero row/column scale factors:
+`L1` is homogeneous of coefficient-minus-derivative degree one and
+`L2` of degree three.
+
+Use columns `f_(i,j)` in increasing total derivative order `d=1,...,5`,
+and within degree `d`, increasing `i=0,...,d`, with `j=d-i`. There are
+20 columns; `f` itself does not appear. Use the ten `L1` rows followed
+by the ten `L2` rows, each ordered by increasing differentiation degree
+and then increasing number of R derivatives. The exact matrix entries
+are given by Leibniz' rule
+
+    A_(ell,alpha),beta+gamma =
+      sum_(gamma<=alpha) binom(alpha,gamma)
+           [partial^(alpha-gamma) a_(ell,beta)](1,h),
+
+where `Lell=sum_beta a_(ell,beta) partial^beta` and repeated column
+indices are added. This formula fully specifies the finite matrix.
+
+Exact Gaussian elimination over `Q(h)` gives 19 pivot columns, precisely
+columns 0 through 18. Its first 19 rows in reduced echelon form are
+`[Identity_19 | c]`, and its last row is zero, with
+
+    c=(0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+       32h^5,-16h^4,8h^3,-4h^2,2h).
+
+The determinant of the square matrix from the first 19 rows and columns
+of the original matrix is exactly
+
+    14495514624 h^33 (2h^2-1)^3 (4h^2+1)^3
+        (144h^4-128h^2+31).                       (8.3)
+
+The script constructs all entries directly from (8.2), performs the
+rational-function row reduction, asserts that the first two echelon
+rows are the two coordinate rows, and independently computes (8.3).
+The last factor in (8.3) is strictly positive for real `h`: as a
+quadratic in `h^2` its discriminant is `-1472<0` and its leading
+coefficient is positive. The domain `t>0` gives `h^2>1/2`, so (8.3)
+does not vanish anywhere in the stated real patch. Therefore this
+elimination applies at every point, not just a sampled base point.
+In particular its first two rows give `f_z=f_R=0` exactly. The same
+rational differential identities hold in formal power series because
+their denominators are units at every allowed base point.
+
+Thus `f=a` is constant. Equations (8.1) integrate to
+
+    P=aR,   Z=-2az+c,   Q=a q+d,
+
+with constants `a,c,d` and the `q` of Section 2. These are exactly the
+claimed three fields. Every one satisfies the original equations,
+as checked in Section 2 and by the Killing property. This proves both
+directions and completes the classification. QED.
+
+For a smooth solution, five derivatives suffice for the displayed
+elimination; repeated application on its open domain gives the same
+conclusion. The theorem imposes rotation invariance on the mode. It does
+not on its own classify arbitrary non-invariant or generalized
+`Lie_K` modes, and it makes no nonlinear branch assertion.

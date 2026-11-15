@@ -222,6 +222,55 @@ The last two terms must be retained. Theorems 1-2 eliminate the lifting
 obstruction, but do not themselves bound the dimension of V(B) or
 classify every exceptional symmetric profile.
 
+### A conditional scalar reconstruction that retains the pressure terms
+
+There is nevertheless an exact two-scalar differential reduction. Put
+
+    H=F+2p, A=grad H, Cvec=grad G-A cross J,
+    Wtilde=B.(A cross Cvec).
+
+Assume Wtilde != 0, a separate condition not identified here with U.
+Let E_h,E_H,E_G be the Euclidean vector fields dual to the three
+covectors B.flat,A.flat,Cvec.flat, respectively:
+
+    E_h=(A cross Cvec)/Wtilde,
+    E_H=(Cvec cross B)/Wtilde,
+    E_G=(B cross A)/Wtilde.
+
+For a scalar h define
+
+    V_h=h E_h+2B(h)E_H
+          +(A.grad h+2B^2(h))E_G.                 (15)
+
+Then contraction v -> h=B.v is a bijection
+
+    V(B) <-> {h : P(h)=0, div V_h=0},             (16)
+    P(h)=([V_h,B]-grad h-J cross V_h).Cvec.
+
+Proof: for arbitrary v the exact gradient identity is
+
+    grad(B.v)=[v,B]+2S_vB-J cross v.
+
+When S_vB=0 and force balance holds, it gives
+`v(H)=2B(h)` because B cross J=-grad p. Also B(H)=G. Therefore
+
+    v(G)=A.grad h+v.(A cross J)+2B^2(h),
+
+which gives (15). Conversely (15) ensures B.V_h=h and
+V_h(H)=2B(h). If r=[V_h,B]-grad h-J cross V_h, the general gradient
+identity gives r=-2S_(V_h)B. The identity
+`B(h)=V_h(H)/2+S_(V_h)(B,B)` proves r.B=0. Differentiating
+V_h(H)=2B(h) along B and using the prescribed contraction with Cvec
+proves r.A=0. Hence r=P(h)E_G. Thus P(h)=0 is exactly the strain
+equation, and div V_h=0 supplies the remaining equation. The principal
+degree-three symbol of P is -2(B.xi)^3, just as in vacuum. QED.
+
+The scalar divergence equation still has order three. The displayed
+Laplacian identity has the nonzero current terms, so this reduction alone
+does not supply X17's elliptic symbol or its order-nine finite-type bound.
+For the pressure rotation seed in Section 6, H=2/R^2 and at the specified
+point A=(-1/2,0,0), Cvec=(3/2,0,-2), Wtilde=-1/2, so (15)-(16) apply.
+
 ## 6. Independent audit of the pressure rotation exception
 
 The separate file `pressure_exception.md` gives the construction and its

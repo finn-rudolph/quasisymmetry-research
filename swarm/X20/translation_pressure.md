@@ -213,6 +213,11 @@ all-order exceptional set of symmetric pressure equilibria. It is an
 actual analytic mode, not a finite top-level tail or an inference from
 a modular rank drop.
 
+X18 fixes the profile multiplier to one at the base, while (10) uses
+`a(0)=-mu`. With profiles fixed these normalized witnesses differ only
+by the fixed nonzero constant `-mu`; thus the nonzero-strain tangent
+test is identical in the two conventions.
+
 The mode changes normalized witness strain, so it is not an
 infinitesimal Euclidean motion or pressure-profile relabeling. Whether
 it admits a second-order or nonlinear extension is a separate question.

@@ -63,3 +63,28 @@ All-order vacuum exceptions do not imply MHS exceptions or nonlinear branches.
 Next round: prove/audit full lift and axisymmetric family; compute nonlinear
 quadratic/mixed obstructions, then investigate corank-one division geometry.
 No nonlinear branch or nonlinear rigidity at exceptions claimed yet.
+
+## Round 2 results and active work
+
+- General analytic/formal lifting theorem proved in strain_reduction.md:
+  full linearized MHS modulo symmetric tangent equals V(B)/Killing,
+  V(B)={divv=0,S_vB=0}. Nonzero modes explicit; invariant/generalized modes
+  lifted by one elliptic quotient GS solve. Nonvacuum finite type is NOT
+  inferred from the vacuum proof. Conditional scalar reconstruction saved.
+- Axisymmetric exception and rational guards independently audited. Complete
+  proof pressure_exception.md; anisotropic-dilation mode ansatz classified,
+  six-parameter transported family. Every R_L fails by an analytic mode.
+- quadratic.py uses independent second-order AD of polynomially cleared
+  equations F E1,E2,E3,F Q. L10, both seeds/two primes: ranks
+  J900, mixed916, mixed+pure917. L11: rotation1173/1196/1197,
+  translation1173/1195/1196. Evidence is exact modular until Q upper bounds
+  or a matching geometric family are established. Base normalized strain
+  rank1 and tangent symmetric-tail dimensions63/68 verified.
+- translation_family_tail.md constructs D_L dimension2L+22 of singular
+  zeros with extra mode: arbitrary-I Gaussian base (L+8), persistent7
+  penultimate tails, L+7 top tails. L10 D42 is five short of required47;
+  L11 D44 is two short of required46. No division conclusion yet.
+- L12 quadratic run now active, output runs/quadratic_L12.txt; root polling.
+  Exact rational nonlinear assembly delegated to strain_reduction, waiting
+  for exclusive heavy slot. Short symbolic invariant-mode classification
+  for rotation completed; proof being appended by axisymmetric subagent.

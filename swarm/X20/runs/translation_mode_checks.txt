@@ -1,0 +1,6 @@
+{"L": 9, "prime": 32003, "mu": "1", "all_linear_rows_zero": true, "dual_jacobian_agree": true, "normalized_strain_twice": [[0, 32002, 0], [32002, 0, 1], [0, 1, 0]], "poisson_checked_through": 7, "witness_checked_through": 7}
+{"L": 9, "prime": 32009, "mu": "1", "all_linear_rows_zero": true, "dual_jacobian_agree": true, "normalized_strain_twice": [[0, 32008, 0], [32008, 0, 1], [0, 1, 0]], "poisson_checked_through": 7, "witness_checked_through": 7}
+{"L": 10, "prime": 32003, "mu": "1", "all_linear_rows_zero": true, "dual_jacobian_agree": true, "normalized_strain_twice": [[0, 32002, 0], [32002, 0, 1], [0, 1, 0]], "poisson_checked_through": 8, "witness_checked_through": 8}
+{"L": 10, "prime": 32009, "mu": "1", "all_linear_rows_zero": true, "dual_jacobian_agree": true, "normalized_strain_twice": [[0, 32008, 0], [32008, 0, 1], [0, 1, 0]], "poisson_checked_through": 8, "witness_checked_through": 8}
+{"L": 11, "prime": 32003, "mu": "1", "all_linear_rows_zero": true, "dual_jacobian_agree": true, "normalized_strain_twice": [[0, 32002, 0], [32002, 0, 1], [0, 1, 0]], "poisson_checked_through": 9, "witness_checked_through": 9}
+{"L": 11, "prime": 32009, "mu": "1", "all_linear_rows_zero": true, "dual_jacobian_agree": true, "normalized_strain_twice": [[0, 32008, 0], [32008, 0, 1], [0, 1, 0]], "poisson_checked_through": 9, "witness_checked_through": 9}
