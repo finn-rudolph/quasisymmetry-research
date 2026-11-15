@@ -54,3 +54,31 @@ appears to force constant line period and magnetic action; variation
 of action gives -T dp, excluding a nonzero pressure gradient.
 
 No computations started; all results so far are hand proofs.
+
+## Round 2 results
+
+PROVED in theorem.md:
+
+- Thm3: C=c(psi) C1 to a regular closed axis forces u=h B there with
+  h!=0, hence constant axis F and rank-one exclusion (smooth). Same if
+  dense B-line tori accumulate at the axis. Proof fills the c(0)=0 gap
+  using dC=0, transverse Hessian of psi, and axis force balance.
+- Thm4: vacuum rank one is excluded on ANY compact regular weak-QS
+  torus shell, no axis or flux-C required. Constant maximum from Thm1
+  plus Delta F=2|grad B|^2 and the strong maximum principle.
+- Lemma5: analytic rank-one closed-line families with nonconstant F
+  have constant B-flow period and action integral. Pullback rank-one
+  equation gives f_s=a(s) f_t; analytic continuation handles turning
+  points. Action variation A'=-T P' excludes nonconstant pressure.
+- Thm6: analytic MHS with pressure gradient near a regular closed axis
+  is excluded even without flux-C. If u=0 on the axis, irrational tori
+  cannot accumulate there (else dC=0 and axis straight); hence all
+  nearby lines close, rational winding is fixed, and Lemma5 applies.
+
+Remaining scope: full weak force-free, all nearby lines closed,
+u=0 on axis, C not a flux function, potentially varying axis F.
+Thm3 covers the standard/strong flux-C class; the weaker exception is
+not dismissed. General MHS/force-free shell without axis also not
+settled; Thm1 fixes its range and Lemma5 excludes all-closed MHS.
+Next: audit proofs, derive precise strong/flux-C and jet consequences,
+write exact diagnostic/counterexample checks and final handoff.
