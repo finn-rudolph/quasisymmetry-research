@@ -1,6 +1,7 @@
 # X23 working memory
 
-Status: active, 2026-11-15. No candidate field or classification theorem yet.
+Status: active, 2026-11-15. First exact classification exclusions proved;
+independent audit underway. No nonsymmetric field candidate.
 
 ## Scope and protocol
 
@@ -38,6 +39,21 @@ criterion for existence. Finite jets are not solution germs.
 
 ## Runs / next steps
 
-No runs active. Build exact canonical seed, certify regular rank, write
-complete proof including formal category and propagation limitations.
-Update after every notable result and sync within ten minutes.
+Parent run ended normally: `multipole_certificate.py`, 16 cases, all
+stage9 rank553 over Q (nonzero minors at primes40009,40031 plus X15 upper
+bound); independent assemblies agree and exact U guards pass.
+`multipole_theorem.md`: one-center regular rank propagates a cleared
+analytic strain identity, including formal germs at centers where the
+minor vanishes. Similarity then excludes full unrestricted V extras in
+interior zonal degrees2–5 and exterior degrees0–3, for all nonzero a,C in
+C phi+a H, all U centers. Quadrupole permits arbitrary linear z term.
+
+Pressure subagent proved separated-meridional modes v_R=A(R),v_z=Z(z)
+force only the known hyperboloids on U; b/R term excluded by real
+Frobenius obstruction. Files pressure_classification.md and
+pressure_affine_check.py; symbolic run passed. Parent audit pending.
+
+Vacuum subagent is now computing one bounded polynomial determinant for
+quadrupole+d log R invariant modes. It owns heavy slot until completion.
+Finite-type subagent developing 36-variable connection criterion and
+proof T cannot vanish identically on a vacuum W!=0 patch.

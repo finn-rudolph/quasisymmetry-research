@@ -1,0 +1,6 @@
+Frobenius compatibility factor: PASS
+Divergence, force balance, twist closure, strain: PASS
+F = I**2*(-R**2 + 8*z**2)/(2*R**2*(-R**2 + 2*z**2))
+G = -4*sqrt(2)*I**3*z/(R**4*sqrt(-R**2 + 2*z**2))
+W = -4*sqrt(2)*I**6*(R**2 + 16*z**2)/(R**6*(-R**2 + 2*z**2)**(5/2))
+W at R=2,z=-3/2,I=1 = -20
