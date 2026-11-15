@@ -1,0 +1,6 @@
+Two augmented minors independently expanded and matched exactly.
+Pressure denominator A and incompatibility B are coprime over Q[x].
+Independent modular gcd certificate prime: 101
+Reduced polynomial degrees: 14 15 leading coefficients mod p: 82 42
+gcd mod p = 1; unchanged leading degrees imply gcd over Q is 1.
+Exact Q[x] gcd also 1. PASS.

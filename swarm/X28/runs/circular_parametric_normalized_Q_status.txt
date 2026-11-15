@@ -1,0 +1,5 @@
+Exact-Q Singular std attempt, ended 2026-11-15 19:43:42 UTC.
+Command: taskset -c 6-11 timeout 180 Singular -q swarm/X28/runs/circular_parametric_normalized.sing
+Virtual-memory cap: 4194304 KiB (4 GiB).
+Exit status: 124 (timeout); stdout/stderr file was empty.
+Evidence: computation did not finish. No conclusion about the ideal or its real zero set.

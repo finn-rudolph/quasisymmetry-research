@@ -5,6 +5,7 @@ Order-two determinant: (4*z - 1)/3
 Order-two solution: [5/32, (4*z + 19)/(4*(4*z - 1))]
 Order-three determinant: 6*z
 Order-four selected determinant: -768*(2*z + 1)/125
+Last equation equals F times: 1/(61440*z*(2*z + 1)*(4*z - 1)**3)
 Exceptional without fixing b20: 0 unit ideal: True
 Exceptional without fixing b20: 1/4 unit ideal: True
 Exceptional without fixing b20: -1/2 unit ideal: True
@@ -13,6 +14,9 @@ Rational exact branch audit starting
 All branch denominators coprime to F
 ALL base/linear residuals vanish exactly in Q[z]/F: 17
 Independent degree-eight Rabin irreducibility audit PASS
+Full 11-by-11 base/linear Jacobian determinant: [44, 25, 35, 95, 41, 106, 96, 65]
+Jacobian equals -Fprime/[5000*(4*z-1)^2] on the branch PASS
+Local analytic branch IFT nonsingularity PASS
 All 18 matrix entries independently reassembled and matched
 Coefficient 2-minor: [50, 96, 93, 91, 74, 37, 46, 43]
 Augmented 3-minor: [63, 3, 3, 81, 44, 86, 48, 53]

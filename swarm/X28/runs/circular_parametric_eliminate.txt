@@ -1,0 +1,22 @@
+order2 {b20: -(2*P*nu**2 + 2*P + 2*nu**4 - 5*nu**2)/(4*nu**2), b2c: (-4*P*nu + 2*P*z + nu**3 - nu**2*z + 4*nu)/(12*nu**2*(-nu + z))}
+order3 determinant 24*nu*z
+b31 ops 92 denominator 72*nu**4*(-nu + z)**2
+b33 ops 143 denominator 48*nu**4*z*(-nu + z)**2
+j ops 148 denominator 12*nu**3*z*(-nu + z)**2
+I4 ops 133 denominator 4*nu**3*z*(-nu + z)**2
+saved swarm/X28/runs/circular_parametric_branch_order3.json bytes 1947 time 0.868640661239624
+all order3 equations independently substituted to zero
+e4 substitute 0 ops 578 time 2.5044236183166504
+e4 substitute 1 ops 513 time 3.675259828567505
+e4 substitute 2 ops 529 time 6.602884292602539
+e4 substitute 3 ops 513 time 7.775431156158447
+e4 substitute 4 ops 617 time 10.682276487350464
+order4 pivot rows (0, 1, 2, 3) determinant -3072*nu**2*z/125
+b40 ops 605 denominator 192*nu**6*z**2*(-nu + z)**3
+b42 ops 460 denominator 288*nu**6*z**2*(-nu + z)**3
+b44 ops 399 denominator 8640*nu**6*z*(-nu + z)**3
+P2 ops 363 denominator 12*nu**4*z**2*(-nu + z)**2
+compatibility numerator degree z 8 ops 420 denominator 15*nu**3*z**2*(-nu + z)**3 time 12.651021718978882
+compatibility numerator: -18*P**3*z**3 - 4*P**2*nu**5*z**2 + 70*P**2*nu**4*z**3 - 88*P**2*nu**4*z - 84*P**2*nu**3*z**4 - 272*P**2*nu**3*z**2 + 10*P**2*nu**2*z**5 + 570*P**2*nu**2*z**3 - 12*P**2*nu**2*z + 8*P**2*nu*z**6 - 258*P**2*nu*z**4 + 84*P**2*nu*z**2 + 48*P**2*z**5 + 36*P**2*z**3 + 88*P*nu**10*z - 256*P*nu**9*z**2 - 160*P*nu**9 + 324*P*nu**8*z**3 + 560*P*nu**8*z - 194*P*nu**7*z**4 - 692*P*nu**7*z**2 - 1136*P*nu**7 - 44*P*nu**6*z**5 + 148*P*nu**6*z**3 + 1576*P*nu**6*z + 168*P*nu**5*z**6 + 550*P*nu**5*z**4 + 1164*P*nu**5*z**2 + 128*P*nu**5 - 128*P*nu**4*z**7 - 716*P*nu**4*z**5 - 3420*P*nu**4*z**3 + 824*P*nu**4*z + 42*P*nu**3*z**8 + 410*P*nu**3*z**6 + 2728*P*nu**3*z**4 - 908*P*nu**3*z**2 + 24*P*nu**3 - 100*P*nu**2*z**7 - 1060*P*nu**2*z**5 - 24*P*nu**2*z**3 - 72*P*nu**2*z + 148*P*nu*z**6 - 20*P*nu*z**4 - 168*P*nu*z**2 + 44*nu**12*z + 24*nu**11*z**2 - 80*nu**11 - 338*nu**10*z**3 - 568*nu**10*z + 400*nu**9*z**4 + 1610*nu**9*z**2 + 1112*nu**9 - 30*nu**8*z**5 - 672*nu**8*z**3 - 1648*nu**8*z - 214*nu**7*z**6 - 1036*nu**7*z**4 - 1876*nu**7*z**2 + 912*nu**7 + 156*nu**6*z**7 + 972*nu**6*z**5 + 4632*nu**6*z**3 - 256*nu**6*z - 42*nu**5*z**8 - 202*nu**5*z**6 - 2684*nu**5*z**4 - 1752*nu**5*z**2 - 400*nu**5 - 52*nu**4*z**7 + 504*nu**4*z**5 + 776*nu**4*z**3 - 368*nu**4*z + 28*nu**3*z**8 + 312*nu**3*z**4 + 792*nu**3*z**2 - 48*nu**3 - 40*nu**2*z**7 + 8*nu**2*z**5 - 24*nu**2*z**3 + 192*nu**2*z
+saved swarm/X28/runs/circular_parametric_branch_order4.json bytes 11282 time 12.698572397232056
+COMPLETE 12.701097011566162

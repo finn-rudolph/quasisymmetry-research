@@ -1,0 +1,5 @@
+order2 determinant -16*nu**2/3 solution {b20: -(2*P*nu**2 + 2*P + 2*nu**4 - 5*nu**2)/(4*nu**2), b2c: (4*P - nu**2 - 4)/(12*nu**2)}
+order3 coefficient matrix Matrix([[4*nu, 6*nu, 1/2, 0], [2*nu, 0, 1, -1], [0, -6*nu, -1/2, 0], [-2*nu, 0, 1, -1]]) rhs Matrix([[-(10*P**2 - 203*P*nu**2 + 88*P - 153*nu**6 + 571*nu**4 - 130*nu**2 - 80)/(36*nu**3)], [-(-4*P**2 - 16*P*nu**2 + 26*P - 54*nu**6 + 119*nu**4 - 74*nu**2 + 32)/(36*nu**3)], [(10*P**2 + 6*P*nu**4 + 19*P*nu**2 - 14*P - 21*nu**6 + 49*nu**4 - 58*nu**2 + 4)/(12*nu**3)], [(-16*P**2 + 18*P*nu**4 + 8*P*nu**2 + 50*P - 18*nu**6 + 53*nu**4 - 62*nu**2 - 16)/(36*nu**3)]]) rank 3
+left-nullvector [1, -1, 1, 1]
+COMPATIBILITY (2*P*nu**4 + 14*P*nu**2 - 3*P + nu**6 - 14*nu**4 - 10*nu**2 + 6)/(2*nu**3)
+parametric linear solution EmptySet

@@ -38,6 +38,15 @@ assert A3.shape==(4,4)
 sub3={variable:sub[variable] for variable in [b20,b2c,b31,b33,j,I4]}
 A4,rhs4=s.linear_eq_to_matrix([s.factor(e.subs(sub3)) for e in E[4]],[b40,b42,b44,P2])
 print('Order-four selected determinant:',s.factor(A4[list(branch['rows']),:].det()),flush=True)
+for index in range(len(E[4])):
+    if index in branch['rows']:continue
+    final_constraint=s.factor(E[4][index].subs(sub,simultaneous=True))
+    ratio=s.factor(final_constraint/F.as_expr())
+    assert s.cancel(final_constraint-ratio*F.as_expr())==0
+    num_ratio,den_ratio=s.fraction(ratio)
+    assert s.gcd(s.Poly(num_ratio,z),F).degree()==0
+    assert s.gcd(s.Poly(den_ratio,z),F).degree()==0
+    print('Last equation equals F times:',ratio,flush=True)
 
 allvars=[b20,b2c,b31,b33,j,I4,b40,b42,b44,P2]
 for exceptional in [s.Rational(0),s.Rational(1,4),s.Rational(-1,2),s.Rational(1,2)]:
@@ -109,6 +118,30 @@ def feval(expr):
             if power:term=(term*fpow(fpvalues[variable],power))%f
         result=(result+term)%f
     return result
+
+jacvars=[b20,b2c,b31,b33,j,I4,b40,b42,b44,P2,z]
+equations=E[2]+E[3]+E[4]
+assert len(equations)==len(jacvars)==11
+Jac=[[feval(s.diff(eq,variable)) for variable in jacvars] for eq in equations]
+jd=s.Poly(1,z,modulus=p)
+for col in range(11):
+    pivot=next((row for row in range(col,11) if not Jac[row][col].is_zero),None)
+    assert pivot is not None,('singular branch Jacobian',col)
+    if pivot!=col:
+        Jac[pivot],Jac[col]=Jac[col],Jac[pivot];jd=-jd
+    value=Jac[col][col];jd=(jd*value)%f
+    inverse=s.invert(value,f)
+    for row in range(col+1,11):
+        multiplier=(Jac[row][col]*inverse)%f
+        for column in range(col+1,11):
+            Jac[row][column]=(Jac[row][column]-multiplier*Jac[col][column])%f
+        Jac[row][col]=s.Poly(0,z,modulus=p)
+assert not jd.is_zero
+expected_jd=(s.Poly(-F.diff().as_expr(),z,modulus=p)*s.invert(s.Poly(5000*(4*z-1)**2,z,modulus=p),f))%f
+assert jd==expected_jd
+print('Full 11-by-11 base/linear Jacobian determinant:',[int(jd.nth(i))%p for i in range(8)],flush=True)
+print('Jacobian equals -Fprime/[5000*(4*z-1)^2] on the branch PASS',flush=True)
+print('Local analytic branch IFT nonsingularity PASS',flush=True)
 
 matrix=[];labels=[]
 for n,rs in raw2['constraints']:

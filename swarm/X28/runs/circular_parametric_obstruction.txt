@@ -1,0 +1,23 @@
+row 0 ops [11, 6, 58] time 0.22585105895996094
+saved quadratic_matrix 472 time 0.2279345989227295
+row 1 ops [109, 76, 283] time 0.5744500160217285
+saved quadratic_matrix 2119 time 0.5913486480712891
+row 2 ops [114, 121, 266] time 0.9816775321960449
+saved quadratic_matrix 3886 time 1.0040180683135986
+row 3 ops [182, 195, 379] time 3.0382602214813232
+saved quadratic_matrix 6619 time 3.062441825866699
+row 4 ops [401, 348, 715] time 4.884234666824341
+saved quadratic_matrix 12062 time 4.925557613372803
+row 5 ops [477, 435, 724] time 6.891167402267456
+saved quadratic_matrix 18133 time 6.9596168994903564
+pivot rows (0, 1) determinant (-6*P**2 + 4*P*nu**2 - 6*P*nu*z + 2*P*z**2 + 24*P - 3*nu**4 + 6*nu**3*z - 3*nu**2*z**2 + 6*nu**2 - 16*nu*z + 10*z**2 - 24)/(nu*(-nu + z)**2)
+obstruction row 2 numerator degree z 9 ops 1124 time 8.717248916625977
+saved obstruction 13060 time 8.735934019088745
+obstruction row 3 numerator degree z 12 ops 2029 time 10.75212025642395
+saved obstruction 28409 time 10.769441366195679
+obstruction row 4 numerator degree z 11 ops 2056 time 12.209217548370361
+saved obstruction 44508 time 12.227219820022583
+obstruction row 5 numerator degree z 14 ops 3128 time 13.97705602645874
+saved obstruction 69059 time 13.995813131332397
+saved Singular ideal bytes 29588 guard nu*z*(-nu + z)*(-6*P**2 + 4*P*nu**2 - 6*P*nu*z + 2*P*z**2 + 24*P - 3*nu**4 + 6*nu**3*z - 3*nu**2*z**2 + 6*nu**2 - 16*nu*z + 10*z**2 - 24) time 17.275954723358154
+COMPLETE 17.276487350463867

@@ -1,0 +1,6 @@
+swarm/X28/runs/circular_parametric_nuP_e1_n2.json 836
+swarm/X28/runs/circular_parametric_nuP_e1_n3.json 3892
+swarm/X28/runs/circular_parametric_nuP_e1_n4.json 16327
+swarm/X28/runs/circular_parametric_nuP_e2_n2.json 2015
+swarm/X28/runs/circular_parametric_nuP_e2_n3.json 12279
+swarm/X28/runs/circular_parametric_nuP_e2_n4.json 58457

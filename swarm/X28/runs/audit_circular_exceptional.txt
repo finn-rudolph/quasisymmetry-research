@@ -1,0 +1,8 @@
+Original specialized order-two equations: [(32*b20 + 505)/96, (32*b20 + 505)/96]
+Order-three determinant: 3/2
+Order-four selected determinant: -1152/125
+All base and linear rational residuals checked: 17
+Independent Sylvester resultant: 56705555436443496402870818870372122640592666624
+Augmented minor remainder: (31984524672*b2c**2 + 193943185512*b2c - 1668853623661)/8388608
+Cubic discriminant: -124375976479765319122944 exact real-root count: 1
+PASS: specialized exact branch, all nine matrix entries, determinant, gcd, and resultant.

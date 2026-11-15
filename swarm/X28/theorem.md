@@ -81,6 +81,21 @@ In the stellarator-symmetric n=2 problem about a unit circular axis, take eta=-1
 
 Proof: `circular_theorem.md`. It supplies exact branch formulas, all exceptional-denominator exclusions, and an augmented three-minor of the second-order affine compatibility system that is nonzero in Q[z]/F. Irreducibility and nonvanishing have explicit finite-field certificates at prime107; this proves nonvanishing at every conjugate root, including all four real ones. `audit_circular_certificate.py` independently verifies all17 signed base/first-mode coefficients over Q, all18 matrix entries, both relevant minors, denominator guards, irreducibility, and the exact real-root count. This is an exact algebraic exclusion on the stated slice, not numerical residual evidence. The general three-parameter zero classification remains open.
 
+The full eleven-variable first-order Jacobian has determinant -F'(z)/(5000(4z-1)^2) on the branch. Consequently each of the four real branches is an analytic graph over (eta,nu,P) near the certified point; the reduced obstruction factors through these three numbers on that branch and remains nonzero nearby. This is a local branchwise factorisation, not a globally single-valued orthogonal-residual norm.
+
+## Theorem E: exceptional divisors on the eta=-1 slice (proved)
+
+Keep a unit circular base, stellarator symmetry and a pure first curvature variation cos(2phi), and let z be its first torsion/curvature ratio. On the phi-independent particular beta branch through degree3, both exceptional strata of the generic exact elimination are excluded at second order in the deformation amplitude, for all real nu!=0:
+
+    z=nu  (first-order solvability requires P=2),
+    z=0.
+
+The particular beta branch is forced if m nu is not an integer for m=1,2,3. Additional homogeneous beta modes at the remaining resonances are outside the assertion.
+
+Proofs: `circular_exceptional.md` handles z=nu by exact cubic elimination and two augmented-minor resultants with coprime nonzero-nu factors. `audit_z0.md` handles z=0 by exact rational first-order elimination and two coprime augmented-minor numerators. Both proofs include compact finite-field Bezout certificates that preserve degrees and thereby certify coprimeness over Q, not merely a sampled modular rank. The fixed-nu exceptional branch and the z=0 determinants received independent exact checks.
+
+On the complement nu*z*(z-nu)!=0, `circular_parametric.md` gives all lower data and the four reduced obstruction components as explicit rational functions of (nu,P,z), with one degree-eight branch polynomial F(nu,P,z). The full six-row augmented matrix, all20 three-minors, and the equivalent saturated polynomial system in x=nu^2,P,w=z/nu are exported in `runs/circular_parametric_normalized.json`. This is an exact algebraic reduction; its generic real zero set is not settled by the present theorem.
+
 ## Exact validation and present limits
 
 Exact symbolic controls verify every retained equation of P4 separately: a nonclosed helical vacuum control (`vacuum_constant_control.py`) and a closed circular pressure control (`pressure_control.py`). Both have Euclidean symmetry and are finite formal controls only. Additional exact checks of the terminal variation n2..8 and pressure sources are in `audit_kernel.py` and `pressure_checks.py`; outputs are in `runs/`.

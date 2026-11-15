@@ -1,0 +1,28 @@
+normalized row 0 ops [5, 2, 51] shift 0 time 0.23402953147888184
+normalized row 1 ops [102, 78, 254] shift 0 time 0.3170318603515625
+normalized row 2 ops [111, 101, 237] shift 0 time 0.39763975143432617
+normalized row 3 ops [191, 183, 365] shift 0 time 0.5289738178253174
+normalized row 4 ops [383, 341, 660] shift 0 time 0.7803289890289307
+normalized row 5 ops [426, 393, 669] shift 0 time 1.0377399921417236
+minor (0, 1, 2) monomials 200 degrees (8, 4, 9) time 1.0577356815338135
+minor (0, 1, 3) monomials 344 degrees (10, 5, 12) time 1.0667803287506104
+minor (0, 1, 4) monomials 351 degrees (10, 5, 11) time 1.0839366912841797
+minor (0, 1, 5) monomials 520 degrees (11, 6, 14) time 1.1141855716705322
+minor (0, 2, 3) monomials 365 degrees (10, 5, 12) time 1.1236648559570312
+minor (0, 2, 4) monomials 378 degrees (10, 5, 12) time 1.1387848854064941
+minor (0, 2, 5) monomials 519 degrees (11, 6, 14) time 1.1558005809783936
+minor (0, 3, 4) monomials 607 degrees (12, 6, 15) time 1.177586555480957
+minor (0, 3, 5) monomials 648 degrees (12, 6, 15) time 1.2020177841186523
+minor (0, 4, 5) monomials 825 degrees (13, 7, 17) time 1.239823818206787
+minor (1, 2, 3) monomials 591 degrees (12, 6, 14) time 1.2633464336395264
+minor (1, 2, 4) monomials 604 degrees (12, 6, 14) time 1.2975187301635742
+minor (1, 2, 5) monomials 836 degrees (13, 7, 17) time 1.3326671123504639
+minor (1, 3, 4) monomials 917 degrees (14, 7, 17) time 1.381364345550537
+minor (1, 3, 5) monomials 988 degrees (14, 7, 18) time 1.4282643795013428
+minor (1, 4, 5) monomials 1188 degrees (15, 8, 19) time 1.5059220790863037
+minor (2, 3, 4) monomials 908 degrees (14, 7, 16) time 1.5555565357208252
+minor (2, 3, 5) monomials 992 degrees (14, 7, 18) time 1.60418701171875
+minor (2, 4, 5) monomials 1221 degrees (15, 8, 19) time 1.6745364665985107
+minor (3, 4, 5) monomials 1431 degrees (16, 8, 21) time 1.775820016860962
+normalized JSON bytes 373063
+Singular bytes 319801 COMPLETE 7.6169352531433105

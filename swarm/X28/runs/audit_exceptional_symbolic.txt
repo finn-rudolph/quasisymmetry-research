@@ -1,0 +1,8 @@
+All rational base/linear residues vanish modulo cubic: 17
+Cubic leading coefficient and linear elimination divisors are powers of nonzero nu
+All twelve matrix entries independently reassembled modulo cubic
+first Sylvester resultant reproduced; nu power 20 remaining degree 48
+second Sylvester resultant reproduced; nu power 24 remaining degree 56
+Independent QQ gcd=1 and mod101 gcd=1, degrees48/56 preserved
+PASS: every nonzero-nu specialization on P=2,z=nu is quadratically obstructed under the stated beta branch.
+[sw] 10 min since your last sync: update swarm/X28/NOTES.md, then run  swarm/sw sync X28 <TAG> "..."

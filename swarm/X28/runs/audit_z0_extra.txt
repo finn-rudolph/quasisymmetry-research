@@ -1,0 +1,4 @@
+new row (0, 3, 2, 2) seconds 3.072669744491577
+Second augmented determinant -(4961280*nu**30 + 179811552*nu**28 + 1023574688*nu**26 - 463078976*nu**24 + 4478284852*nu**22 - 105622045782*nu**20 - 654874593505*nu**18 + 2942552997584*nu**16 - 3666867442283*nu**14 - 1079159159686*nu**12 + 4544160861493*nu**10 - 1539198823275*nu**8 + 69460408332*nu**6 + 26256389760*nu**4 - 1703267352*nu**2 - 172432800)/(120*nu*(10*nu**2 + 1)**2*(2*nu**4 + 14*nu**2 - 3)**4)
+Exact numerator gcd: 1 seconds 7.711236476898193
+PASS: no finite nonzero real nu satisfying both minors; excluded pressure denominator handled separately.
