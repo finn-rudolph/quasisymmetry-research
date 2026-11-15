@@ -1,6 +1,6 @@
 # X8 notes
 
-Status: active; protocol and mission references read. Setting up vacuum-only, stellarator-symmetric near-axis tower and validation. No numerical result yet.
+Status: active. Second-order vacuum QS control at a nonplanar closed axis reaches terminal residual3.62e-11 at nf17 (numerical, finite order). Two formal reduction identities proved and audited. Chain4 is completing the top-order lift and testing third order at nf9. No exact field or resolved third/fourth-order obstruction established.
 
 ## Scope and decisions
 - Only writes in swarm/X8; Python exclusively via swarm/sw run X8; no network/packages.
@@ -65,3 +65,16 @@ M1 accepted geometric reduction; M3/M10 numerical bifurcation facts apply to MHS
 - Terminal P3 nf17 at200 evaluations: F=4.3182e-11 (resolved1.17e-11/tail4.16e-11), compared with1.88e-8 atnf13 and1.95e-6 atnf9 on this continuation. iota=-.41810, eta=.6172, zsin=.14848, max coefficient1.47. Finite formal second-order control, not an exact field or a positive obstruction. Independent doubled-grid evaluation is planned after chain4.
 - `terminal_reduction.md` now gives explicit N*C_N=sum_(a+b=N)[a D_a.x_btheta - b D_atheta.x_b], identifying third/fourth-order terminal compatibility, without claiming axis-only factorisation.
 - Chain4 remains active: finish nf17, rerun terminal/odd-transform audits, affine top lift, then third-order terminal N4 nf9. Logs persist after every50/100 evaluations.
+
+## R8: first third-order stationary point
+- Chain4 ended. Terminal P3 nf17 final F=3.6228e-11. Repeated cancellation/reconstruction audit <=2.4e-15; odd-transform identity <=6.4e-16 with all other derivatives exactly zero numerically.
+- `lift_lit_N3_nf17.txt`: bounded affine full-P3 lift has F=7.66e-8, norm17.95, high toroidal modes dominate. Affinity independently checked2.7e-15. It fixes the otherwise-undetermined iota2=0.
+- Terminal P4 nf9 from that lift converged in16 evaluations: F=1.28009e-5, gradient infinity norm1.57e-14, iota=-.393885, eta=.7154, iota2=.37386, zsin=.15542, maxcoef1.67. Tail>nf3.20e-7, much smaller than resolved1.28e-5. This is a genuine stationary numerical residual, but resolution and basin tests remain. No obstruction theorem.
+- Next chain5: independent doubled-grid N3 control audit, then P4 nf5/7/13 resolution tests from the same nf9 stationary branch. One serial heavy job, 1800s per run.
+
+## R9: resolved third-order stationary residual (CLAIM)
+- Terminal P4 stationary branch, fixed radial Boozer-frame axis amplitude .174495619564039 and G0=1.05484055, all other SS coefficients free:
+  nf5 F=1.3168e-4; nf7 1.6312e-5; nf9 1.28008749e-5; nf13 1.2783e-5 (tail4.30e-9). Fits terminate in11-16 evaluations with gradient~1e-14. nf9->13 change0.14%; this is a resolved stationary residual, not yet certified a local minimum or universal obstruction.
+- Independent doubled-grid evaluation (`validate_controls.txt`) agrees1.3e-15. Second-order control regularity: min section Jacobian1.05484055, min curvature .4744, torsion max1.717; |B| variation eta .6172.
+- `function_count.md`: direct polynomial bookkeeping gives nominal vacuum balances +1,-1,-4 at second/third/fourth order. M10's balanced third-order assertion would need an extra identity not supplied there. Highest harmonic of C_N cancels exactly; profile constants are not phi functions. This is a count, not independence/nonexistence proof.
+- Next: exact objective-Hessian audit at the N4 stationary point, amplitude scan, and N5 continuation. A nonzero N4 floor means a raw N5 floor cannot be labelled a pure fourth-order obstruction unless lower orders can be solved elsewhere.
