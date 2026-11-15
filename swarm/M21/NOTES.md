@@ -1,9 +1,41 @@
 # M21 NOTES (vacuum stage 10 on U: structure / identity among the 28 conditions)
 
-Status (15 Nov, R5): theorem.md has Lemma A, A' (strain form, linear in S), Lemma B (non-absorbed conditions), Lemma C1
-(ridge), Prop. C2 (second generation in closed form for all five junk directions; injective iff a Q kappa W0 != 0),
-Cor. D (finite type), Cor. E (28 = 14 + 14 with the explicit space A_14). Stage 10 on U (S(0) != 0) not decided: blocked
-by the nonlinear core. result.md is current.
+Status (15 Nov, PAUSED by the orchestrator, lane NOT finished; resume from "RESUME HERE" below): proved and written in
+theorem.md: Lemma A, A' (strain form of the conditions, linear in S), Lemma B (non-absorbed conditions), Lemma C1 (ridge
+junk, pivot W0), Prop. C2 (second generation in closed form; injective iff a Q kappa W0 != 0; A-part row exact mod p
+only), Cor. D (finite type), Cor. E (28 = A_14 + 14 genuine conditions, explicit). Stage 10 on U with S_u(0) != 0 is NOT
+decided. swarm/M21/result.md exists as an INTERIM write-up (written before the pause; it is current up to Cor. E and
+does not contain the X7 tangent test below); it is not a final result.
+
+## RESUME HERE (state at the pause)
+Established (files): theorem.md (all statements above, with proofs / evidence levels); result.md (interim summary);
+checks: e1_check.py, lemmaA_check.py (Lemma A, A' identities, exact), lemmaB_check.py, ridge_check.py, iso_check.py,
+iso4_fit.py, split_check.py, t2_jet2.py (+ runs/t2_jet2_n7_s3.txt, n8_s4.txt), umb_rank.py, e2/e3/e4 (float).
+In the middle of two things:
+1. X7 tangent test (NEW, exact mod p, not yet in theorem.md / result.md): `swarm/sw run M21 swarm/M21/x7_tangent.py 10 0`
+   at X7's magnetically symmetric non-Killing vacuum germ chi = log r + z, u = F(q) d_phi + d_z, q = z - r^2/2
+   (W = 0, G != 0, S != 0, F non-constant), base point (1,0,0). Output:
+     L = 6, 7, 8: nullity of the stage Jacobian 40, 42, 40 (= the GENERIC dims of Z_L), projection of the kernel to
+       3-jets has rank 19, and kernel vectors with delta W0 != 0 exist;
+     L = 9, 10: nullity 34, 36, projection to 3-jets rank 11, and delta W0 = 0 on the WHOLE kernel.
+   Reading: from stage 9 on, no tangent direction at this germ leaves the rank-one stratum W = 0 to first order (no
+   first-order branch into U there, where the earlier searches drifted). NEXT STEP: turn this into an X15-type local
+   rigidity lemma: show nullity(J_L) = dim of the explicit exact family through the jet = [X7 family of (L-2)-jets]
+   + dim ker of the two-level block (levels L-1, L) (tails are an exact affine family because stage L is affine in
+   levels L-1, L). Compute the first term as the rank of the derivatives of the seed w.r.t. (a, d, c), base-point
+   translations, rotations (M16/cont.py gauge_generators shows the rotation action on jets), the Taylor coefficients of
+   F and f0, restricted to levels <= L-2; expected totals 34 (L = 9), 36 (L = 10). Then repeat for the general family
+   with d != 0 (`x7_tangent.py 10 1`; the seed code already takes dd as second argument, not yet run) and L = 11.
+2. Symbolic-n proof of the A-part row of C2: `SW_TIMEOUT=2400 swarm/sw run M21 swarm/M21/iso_sym.py J4 >
+   swarm/M21/runs/iso_sym_J4.txt` was STOPPED at the pause after 670 s (response found in 64 s; it was stuck in
+   sp.together of the second-generation image). The J1 run is complete (runs/iso_sym_J1.txt). To finish: in
+   iso_sym.py replace laurent_terms/together by exact Laurent bookkeeping (represent f = w^(n-s) * polynomial(w, wb, z),
+   track the shift s under d/dx, d/dy), or substitute the response into the image monomial by monomial. Target to
+   confirm: T2(J4) = alpha z w^(n-3) + 4 a n(n-1)(n-2)(n-3) Q [Q z wb w^(n-4) + i kappa z^2 w^(n-4)] (already exact mod p
+   for n = 6..10, iso4_fit.py, and through split_check.py).
+After these: add the X7 statement to theorem.md / result.md, finalise result.md (remove "interim" reading), final sync.
+Not planned: brute-force elimination of the nonlinear core (levels 3, 4, 5; 12 unknowns, 24 equations per 2-jet).
+
 
 ## Results so far
 - **Lemma A (strain form; proof below, numerical check e1_check.py at X3's certified stage-9 centre: |Phi_6 - Xi_6| = 9e-12

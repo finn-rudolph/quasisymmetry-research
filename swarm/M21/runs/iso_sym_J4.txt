@@ -5,3 +5,4 @@ J1 image (z-dependent monomials w^i wb^j z^k -> coefficient):
    (-3, 0, 1) 8*n*(n - 2)*(n - 1)*(H11 + 2*I*H12 - H22)*(-I*H11 - I*H22 + H23*a)/a
 J4 level-n ok: True
 J4 response found: True free params 5 time 63.8
+Terminated                 taskset -c "$cores" timeout "$t" "$py" "$@"
