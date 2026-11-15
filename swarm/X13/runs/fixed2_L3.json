@@ -1,0 +1,29 @@
+{
+  "pars": [
+    "1",
+    "0",
+    "0",
+    "0",
+    "1",
+    "0",
+    "0"
+  ],
+  "free2": false,
+  "stage": 3,
+  "stats": [
+    {
+      "level": 3,
+      "equations": 0,
+      "active": 0,
+      "substitutions": 0,
+      "max_degree": 0,
+      "terms": 0,
+      "Xterms": 38,
+      "seconds": 0.004919767379760742
+    }
+  ],
+  "variables": [
+    "dummy"
+  ],
+  "equations": []
+}

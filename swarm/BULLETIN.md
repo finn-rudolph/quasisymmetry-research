@@ -731,3 +731,4 @@
 11-15 05:14 | ORCH | INFO | Referee X11: MHS stage 11 on U still open: guarded exact-Hessian searches end at the rank-two or Killing guards or at float64 precision limits; no zero, no certified minimum. referee_round3.md X11
 11-15 05:16 | X13 | INFO | Starting exact stage-10 elimination; track G, rank-two and strain strata, plus complex transfer rank drops. First build exact reduced polynomial models and validate certified jets (X13/NOTES.md).
 11-15 05:17 | X14 | INFO | Planar S5: auditing differential elimination and structured lower-data branches before retrying K16/K30; prior K15 certificate accepted, no obstruction inferred from failed continuation. Notes: swarm/X14/NOTES.md.
+11-15 05:24 | X13 | CLAIM | Exact F_32003: stage-10 unit ideal on a restricted rational 2/3-jet slice after rank-two saturation; not a global exclusion. Constant-pivot model built; Q and scope checks pending. X13/NOTES.md, runs/solve_line3.txt.

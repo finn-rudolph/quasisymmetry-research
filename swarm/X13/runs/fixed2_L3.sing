@@ -1,0 +1,7 @@
+ring r=0,(dummy),dp;
+ideal I=0;
+option(redSB);
+ideal G=std(I);
+print("DIM");dim(G);
+print("BASIS");G;
+quit;
