@@ -1,0 +1,2 @@
+quadratic 0 restriction to symmetric tangent rank 1 factors as breaking * second linear form: False
+second factor independent of breaking: True

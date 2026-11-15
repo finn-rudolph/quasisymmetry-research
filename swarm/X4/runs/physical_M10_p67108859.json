@@ -1,0 +1,28 @@
+[
+  {
+    "index": 0,
+    "depends_only_on_drift": true,
+    "normal": [
+      [
+        1,
+        53040987
+      ],
+      [
+        53040987,
+        4254776
+      ]
+    ],
+    "rational_guess": [
+      [
+        "1",
+        "1529/4861"
+      ],
+      [
+        "1529/4861",
+        "-477/5410"
+      ]
+    ],
+    "determinant": 13470277,
+    "isotropic": false
+  }
+]

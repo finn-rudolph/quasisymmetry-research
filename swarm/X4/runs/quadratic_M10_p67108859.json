@@ -1,0 +1,22 @@
+{
+  "prime": 67108859,
+  "M": 10,
+  "L": 5,
+  "low_dimension": 11,
+  "junk_dimension": 23,
+  "junk_min_degrees": [
+    10,
+    10,
+    9
+  ],
+  "junk_junk_zero_by_degree": true,
+  "forcing_columns": 319,
+  "F1_obstruction_rank": 0,
+  "obstruction_rank": 1,
+  "high_lift_independent": true,
+  "breaking_functionals": 1,
+  "pure_breaking_squares": [
+    false
+  ],
+  "elapsed": 98.2742652090019
+}

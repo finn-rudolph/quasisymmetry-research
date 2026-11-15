@@ -1,0 +1,2 @@
+drift coordinates lambda=A_prime, omega=ell_prime have rank 2
+obstruction 0 depends only on lambda,omega: True normalized 2x2 form [['1', '1529/4861'], ['1529/4861', '-477/5410']] isotropic over F_p: False

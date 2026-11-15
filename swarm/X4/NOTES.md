@@ -73,3 +73,8 @@ This is a BASE POINT, not FOUND. Symbolic checker: check_explicit.py.
 - Next: batch all low-low and low-junk Hessian products, to determine whether the obstruction
   is a pure square of the breaking coordinate and whether high-degree lift choices matter.
   Preparing batch_obstruction.py M12 at p33554393 (3600 s, 3 GB, output in runs/).
+- Ran the cheaper M10 complete Hessian batch first (p67108859, finished ~98 s):
+  319 low-low/low-junk products, F1 obstruction0, full obstruction rowspace rank1,
+  independent of ALL23 high-jet lift directions, but low quadratic rank2, NOT a pure square.
+  Thus the fixed-lift failure does NOT yet exclude the breaking direction; factorization next.
+  Now preparing M12 batch at p33554393, same 3600 s/3 GB caps.

@@ -73,3 +73,33 @@ a convergent real family or nested tori.
 The base has a regular all-orders L5 chart representation (`chart_seed.md`), so
 there is no chart-singularity explanation for these jets. It is itself excluded
 by the magnetic symmetry and the absence of compact pressure surfaces.
+
+## Quadratic obstruction, with all lift choices
+
+For a first-order kernel vector v, extension x=x0+epsilon v+epsilon^2 w requires
+
+    J w + Q(v,v)=0,
+
+where Q is the coefficient of epsilon^2 (not the full nonlinear residual at x0+v).
+`second_order.py` evaluates Q explicitly; `check_tangent.py` verifies it by independent
+degree-five interpolation in epsilon. The F1 and MHS maps together have degree at
+most five in the chosen n,u,beta coordinates.
+
+At M12,p33554393 the first selected breaking lift passes F1 but fails MHS. This
+does NOT exclude all lifts or all mixtures. `batch_obstruction.py` therefore picks
+an 11-dimensional complement to the high-jet kernel and computes EVERY low-low and
+low-high Hessian product. It eliminates F1 with all these right-hand sides together,
+then eliminates the amplitude/force matrix, obtaining an exact linear cokernel map.
+
+At M10,p67108859, the 23 high-kernel directions start at degrees (u,n,beta)=(10,10,9).
+All high-high products vanish by degree. There are 66+11*23=319 remaining products.
+The full quadratic obstruction has rowspace rank one and is independent of every
+high-jet choice. It is a rank-two quadratic form on the 11-dimensional low tangent,
+not the square of its symmetry-breaking coordinate. Its dependence is entirely
+through the two drift parameters (lambda,omega)=(A'(z),ell'(z)), after removing
+axis-translation/tilt gauges (`physical_obstruction.py`).
+
+The M10 form is anisotropic over the first tested field, but that is NOT a real
+positivity proof. Small rational reconstructions printed by the inspection scripts
+are explicitly heuristic. The M12 batch and second-prime comparison determine the
+actual finite-field exclusion statement; conclusions will be recorded below.
