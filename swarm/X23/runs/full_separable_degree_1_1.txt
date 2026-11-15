@@ -1,0 +1,11 @@
+built 1.0136606693267822
+begin solve
+solved 2.4721410274505615
+power 1 rank_Q 316 seconds 2.631387710571289
+power 2 rank_Q 297 seconds 3.535494804382324
+power 3 rank_Q 287 seconds 4.871540546417236
+power 4 rank_Q 281 seconds 6.60920786857605
+power 5 rank_Q 279 seconds 8.794453620910645
+power 6 rank_Q 278 seconds 11.318133115768433
+power 7 rank_Q 277 seconds 14.21786117553711
+power 8 rank_Q 277 seconds 17.57492232322693

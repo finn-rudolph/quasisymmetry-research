@@ -78,7 +78,14 @@ functions (differential order<=43 in B). No universal pointwise jet bound
 claimed. T cannot vanish on an open W!=0 patch; analytic/formal dimV<=36
 even at shear-zero centers. General pressure finite type remains open.
 
+`vacuum_finite_audit.md` independently accepts all finite-criterion proofs
+under their precise scope. No general pressure finite type imported.
+
 Current single heavy job: pressure_classification agent tries full-stage9
 parameter-polynomial minors for separable+d logR family (all V modes),
-each run capped180s. Files full_separable_*. Parent will poll and audit.
-Vacuum agent independently audits finite_criterion. No other run active.
+each run capped180s. First553 determinant has degree277 mod40009; exactQ
+ranks of N=(A0^-1 A1) powers1..8 are316,297,287,281,279,278,277,277,
+so true degree<=277 and reduction preserves degree. Second center(2,1)
+computed degree279 mod40009. Modular gcd pending; if1, Gauss lemma will
+certify coprimality overQ and every real parameter. Finite-type agent
+independently audits this route. No other run active.

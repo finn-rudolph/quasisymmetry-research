@@ -1,0 +1,10 @@
+built 0.819
+minor 553 rankA1_mod 316 matching_degree_bound 321 seconds 1.089
+evaluation 0 seconds 1.136
+evaluation 50 seconds 3.464
+evaluation 100 seconds 5.801
+evaluation 150 seconds 8.169
+evaluation 200 seconds 10.524
+evaluation 250 seconds 12.884
+evaluation 300 seconds 15.26
+DEGREE 279 seconds 16.251

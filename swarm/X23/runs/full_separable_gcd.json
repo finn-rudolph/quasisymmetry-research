@@ -1,0 +1,23 @@
+{
+  "prime": 40009,
+  "centers": [
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      1
+    ]
+  ],
+  "gcd_degree": 4,
+  "gcd_coefficients": [
+    1,
+    0,
+    2,
+    0,
+    1
+  ],
+  "first_exact_degree": 277,
+  "first_degree_preserved": true
+}

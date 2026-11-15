@@ -1,0 +1,39 @@
+{
+  "R0": 1,
+  "z0": 1,
+  "records": [
+    {
+      "power": 1,
+      "rank": 316
+    },
+    {
+      "power": 2,
+      "rank": 297
+    },
+    {
+      "power": 3,
+      "rank": 287
+    },
+    {
+      "power": 4,
+      "rank": 281
+    },
+    {
+      "power": 5,
+      "rank": 279
+    },
+    {
+      "power": 6,
+      "rank": 278
+    },
+    {
+      "power": 7,
+      "rank": 277
+    },
+    {
+      "power": 8,
+      "rank": 277
+    }
+  ],
+  "seconds": 17.574968338012695
+}
