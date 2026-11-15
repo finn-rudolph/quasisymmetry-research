@@ -8,7 +8,7 @@ import numpy as np
 
 selected=[]
 for N in (3,4,5):
-    for nf in (5,7,9,13,17):
+    for nf in (5,7,9,13,17,21):
         if N==3 and nf<9:continue
         fn=f'swarm/X8/runs/term_lit_N{N}_nf{nf}.pkl'
         if os.path.exists(fn):selected.append(('resolution',fn))

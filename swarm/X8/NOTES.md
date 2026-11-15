@@ -1,6 +1,8 @@
 # X8 notes
 
-Status: active. Second-order vacuum QS control reaches3.62e-11 at nf17. Third-order stationary floor1.27826e-5 is resolved at nf13/17 in one SS QA basin, with positive numerical Hessian at fixed axis amplitude. Two formal reduction identities proved/audited. Chain7 follows amplitude branches, then tests fourth order. No exact field or universal obstruction established.
+Status: active. Second-order vacuum QS control reaches3.62e-11 at nf17. Third-order stationary floor1.27826e-5 is resolved at nf13/17 in one SS QA basin, with positive numerical Hessian at fixed axis amplitude. Two formal reduction identities proved/audited. Fourth-order residual still falls with resolution and its geometry grows rougher; chain9 is testing this and the upper-amplitude branch. No exact field or universal obstruction established.
+
+Active execution: tool session84026, `bash swarm/X8/chain9.sh` (started~21:08). N5 nf17 is the current heavy job; nf5/7 and N4 upper-amplitude continuation are queued in that shell. Poll logs and this session; do not start another heavy process until it ends. Next planned check: N5 nf21, then final amplitude/validation/report work. No result.md yet.
 
 ## Scope and decisions
 - Only writes in swarm/X8; Python exclusively via swarm/sw run X8; no network/packages.
@@ -100,3 +102,8 @@ M1 accepted geometric reduction; M3/M10 numerical bifurcation facts apply to MHS
 - `audit_N5_nf13.txt`: total terminal N5 residual .0116263, gradient norm1.85e-8, exact-AD objective Hessian positive numerically (min7.91e-7, max3.88e5;615 variables), no negative modes. Directional residual-Hessian checks agree1e-12..3e-10. This is numerical local-minimum evidence; no interval certificate, and no pure fourth-order attribution.
 - N5 nf17 active (795 variables,2620 compressed rows). Chain9 then checks nf5/7 and follows N4's upper amplitude branch to.30. All numerical states retain fixed G0 and nonzero radial axis amplitude.
 - Fourth-order nf17 checkpoint50: F=.0108016, still descending (7% below nf13), so no resolved positive N5 floor. `regularity_provisional.jsonl`: x4 L2 norms nf9/13/17 =2.73/3.00/3.71; first phi derivative8.22/17.66/39.78; third derivative674/4266/11883; upper-half Fourier norm .367/.864/1.449. The added modes are being used strongly, not merely resolving a fixed smooth function. Axis third-derivative norm1.83/1.85/2.17 and tau_max2.25/2.89/4.04 also grow. Numerical trend only, not proof of an unbounded limit. Plan one further nf21 check with explicit regularity diagnostics.
+
+## R14: upper-amplitude dip and fourth-order nf17 result
+- N5 nf17 completed (137 evaluations): F~.010746, tail.001367, still below nf13 with increasing roughness. nf5/7 controls completed: F=.013081/.012374. No resolved fourth-order floor.
+- N4 upper amplitude scan at nf17: F(.265)=5.0508e-6, F(.270)=5.8401e-6, then F(.2912)=6.4806e-5 with max coefficient9.68. Stopped the increasing branch at its saved checkpoint (chain9 session ended); no reason to spend increasingly tiny steps reaching.30. A local dip near.267 merits freeing the amplitude.
+- Chain10, serial: N4 nf17 free-amplitude solve from.27; N5 nf21 refinement at the baseline fixed amplitude. Both have per-10-step checkpoints, 3600s caps, MALLOC_ARENA_MAX=2 and unchanged3GB limit. Then finite-resolution N5 amplitude checks and final audits/report. No full-field or nonexistence claim.
