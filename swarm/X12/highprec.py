@@ -77,6 +77,9 @@ class HP:
         for it in range(12):
             F,J=self.equations(x,True);c,C=self.constraint(x,F,J);err=upper(c)
             if it==0 or it>=2:print('HP CORRECT',it,'residual',err,flush=True)
+            if it==0:initial_error=err
+            if it>=2 and err>max(100*initial_error,1):
+                raise ArithmeticError('chart corrector diverged; shrink trial')
             if err<1e-70:return x,F,J,C,it
             step=sub(C,range(561),self.dep).solve(-c)
             for k,i in enumerate(self.dep):x[i]=(x[i]+step[k,0]).mid()
@@ -123,7 +126,7 @@ class HP:
                     float_g=floats(g).ravel(),float_H=floats(H))
 
 def main(args):
-    source,tag=args[:2];budget=int(args[2]) if len(args)>2 else 0;P=HP(source);t=time.time();c=P.evaluate(P.q0);q=P.q0.copy();radius=.005;history=[];status='evaluation only'
+    source,tag=args[:2];budget=int(args[2]) if len(args)>2 else 0;P=HP(source);t=time.time();c=P.evaluate(P.q0);q=P.q0.copy();radius=float(args[3]) if len(args)>3 else 1e-5;history=[];status='evaluation only'
     out=Path('swarm/X12/runs')/tag
     def save(c,status):
         rec=dict(stage=10,source=source,method='120-digit Arb polynomial graph and exact Hessian',status=status,free_columns=P.free,
@@ -137,7 +140,11 @@ def main(args):
         print('SAVE',json.dumps({k:v for k,v in rec.items() if k not in ['coefficients','history','hessian','gradient']}),flush=True)
     print('INITIAL',str(c['res']),'constraints',c['constraints'],'orth',c['orth'],'eval seconds',c['seconds'],flush=True);save(c,status)
     for it in range(budget):
-        g=c['float_g'];H=(c['float_H']+c['float_H'].T)/2;p,ev,shift=trust_step(H,g,radius);pred=-g@p-.5*p@H@p
+        g=c['float_g'];H=(c['float_H']+c['float_H'].T)/2
+        # Remove the objective magnitude from the trust eigensolver's absolute
+        # regularization floor; this is the identical quadratic subproblem.
+        scale=max(np.max(abs(H)),np.linalg.norm(g),1e-300)
+        p,ev,shift=trust_step(H/scale,g/scale,radius);pred=-g@p-.5*p@H@p
         ok=False;ratio=None
         try:
             cn=P.evaluate(q+p,c['x'])
