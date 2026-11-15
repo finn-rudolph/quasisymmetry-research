@@ -56,3 +56,9 @@ no controlled experiment attributes success to either one alone.
 Every positive statement is about finite jets, not a field, periodic
 closed axis, or compact nested tori. Final endpoint and evidence levels
 are recorded in result.md when the lane is complete.
+
+`check_scale.py` verifies the local physical similarity used to normalize
+sigma1. Its written proof is `scale_normalization.md`; it is distinct
+from the five coordinate gauges. `chain_scaled_index.json` preserves
+the next segment, with separate seeds/logs from `chain_index.json`.
+Only independently checked converged stages are passed to a higher K.
