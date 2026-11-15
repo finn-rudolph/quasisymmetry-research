@@ -128,3 +128,14 @@ at either stage11 or12. Files `seed_quadratic_full.py`, `runs/seed_quadratic_ful
 New promising finite test: pin 3 analytic-family coordinates and a nonzero amplitude along
 one of the two real null directions, then minimise stage11 over the remaining4 base variables.
 This prevents the optimiser from merely returning to the known exact family. No branch claim yet.
+
+R11 ongoing (19:57): pinned amplitude .05 along first quadratic-null direction, three family
+coordinates fixed. First9 Newton steps: objective1.38e-8 ->6.11e-10, still descending;
+no zero or stationary minimum. `pinned.py`, `runs/pin_a05.*`. Current process uses the
+original3e-12 constraint tolerance; source default subsequently tightened to1e-14 for
+followups. Some trial/accepted constraint errors approach2e-12, so a tiny final residual
+would require a tighter correction and high-precision validation before any existence claim.
+Prepared `killing.py` (B-only Euclidean symmetry diagnostic) and `seed_cubic.py` (full
+stage12 third-order compatibility, quotienting second-order tangent correction freedom).
+After pinned job exits, run these audits, then final result with exact chart conclusion and
+clearly labelled open magnetic-symmetry-breaking question (X4's formal lane).

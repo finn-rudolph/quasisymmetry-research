@@ -12,7 +12,7 @@ import numpy as np
 import jax
 import jax.numpy as jnp
 from m15lib import (mk, load_vec, rescale, Stage, Blocks, structure,
-                    correct_fresh, base_step, fiber_opt, coef_by_deg)
+                    correct_fresh, correct_c, base_step, fiber_opt, coef_by_deg)
 
 
 def row_scaling_powers(S):
@@ -53,10 +53,17 @@ Weights depend on low variables and are differentiated, not frozen.
 
 def feasible_optimal(Bk, y, nb=8, its=6, tol=3e-12):
     """Retract to stage 10, then exactly minimise the affine high fiber."""
-    y, nc, D = correct_fresh(Bk, y, nb, its=its, tol=tol)
+    if hasattr(Bk,'ranks'):
+        for it in range(its+1):
+            D=structure(Bk,y,base_dim=nb,ranks=Bk.ranks)
+            nc=np.hypot(np.linalg.norm(D['c_lo']),np.linalg.norm(D['c_hi']))
+            if nc<tol or it==its:break
+            y,_=correct_c(Bk,y,D,its=1,tol=tol)
+    else:
+        y, nc, D = correct_fresh(Bk, y, nb, its=its, tol=tol)
     yn = fiber_opt(Bk, y, D)
     displacement = np.linalg.norm(yn - y)
-    D = structure(Bk, yn, base_dim=nb)
+    D = structure(Bk, yn, base_dim=nb,**({'ranks':Bk.ranks} if hasattr(Bk,'ranks') else {}))
     nc = np.hypot(np.linalg.norm(D['c_lo']), np.linalg.norm(D['c_hi']))
     D['fiber_shift'] = displacement
     D['fiber_residual'] = np.linalg.norm(D['Uf'].T @ D['f'])
