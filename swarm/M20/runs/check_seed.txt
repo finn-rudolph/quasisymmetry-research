@@ -1,0 +1,12 @@
+grad psi - u x B : Matrix([[0], [0], [0]])
+B.grad t - 1 : (-x**2 - y**2 + sqrt(x**4 + 2*x**2*y**2 + y**4))/(x**2 + y**2)
+u.grad t : 0
+det(grad psi, grad chi, grad t) - 1 : (x**2 + y**2 - sqrt(x**4 + 2*x**2*y**2 + y**4))/sqrt(x**4 + 2*x**2*y**2 + y**4)
+p - |grad psi|^2 : x**2 + y**2 - sqrt(x**4 + 2*x**2*y**2 + y**4)
+mu p - grad psi.grad t : (x**4 - x**2*sqrt(x**4 + 2*x**2*y**2 + y**4) - y**4 + y**2*sqrt(x**4 + 2*x**2*y**2 + y**4))/(2*x*y*(x**2 + y**2))
+F : x**2 + y**2 - sqrt(x**4 + 2*x**2*y**2 + y**4)
+g^tt : (-x**4 - 2*x**2*y**2 + x**2*sqrt(x**4 + 2*x**2*y**2 + y**4) + x**2 - y**4 + y**2*sqrt(x**4 + 2*x**2*y**2 + y**4) + y**2 - sqrt(x**4 + 2*x**2*y**2 + y**4))/(4*x**2*y**2*(sqrt(x**4 + 2*x**2*y**2 + y**4) + 1))
+g^chi t - 1 : (-x**2 - y**2 + sqrt(x**4 + 2*x**2*y**2 + y**4))/(x**2 + y**2)
+g^chi psi : 0
+ALL RICCI ZERO
+[sw] 26 min since your last sync: update swarm/M20/NOTES.md, then run  swarm/sw sync M20 <TAG> "..."
