@@ -179,3 +179,47 @@ left-null certificates: `invariant_axis.py`,
 This is an invariant-sector theorem. The existence of off-axis local
 modes without regular axis extension, and other angular sectors for
 arbitrary c, does not follow from this finite obstruction calculation.
+
+## Theorem G: all global modes in the normalized Solovev family are Killing
+
+For every c>0 in Theorem F, every globally single-valued analytic member
+of V(B) on a connected rotational neighborhood containing the full
+circular magnetic axis is a Euclidean Killing field. In particular the
+strain space on any such open solid torus has dimension exactly six.
+This classifies ALL angular frequencies, with no ansatz on the mode.
+
+Proof: Fourier completeness and Theorem E reduce the unresolved sectors
+to |n|>=2. An unrestricted degree4 meridional Taylor matrix, with all45
+coefficients retained, gives four polynomial row identities in the three
+axis values. The first is a0+lambda b0=0. The three remaining rows yield
+three2-by2 minors in c,t=lambda², after removing the nonzero factors
+lambda²(lambda²+1)². A nonzero mode would make all three reduced minors
+vanish. Their pairwise resultants in c have gcd t^4 H18(t), with H18
+an explicit primitive integer degree18 polynomial. For t=-n² and
+n!=0, their common vanishing forces H18(-n²)=0 over characteristic zero.
+But its residues modulo7, for n=0,...,6, are
+
+    2, 6, 4, 4, 4, 4, 6.
+
+Thus no integer frequency |n|>=2 survives. The polynomial constraints
+hold at every c, including rank-singular parameter values, because the
+saved row identities have polynomial coefficients. No bivariate-gcd
+claim, numerical root calculation, or Fourier cutoff enters this proof.
+The invariant sector is Theorem F and n=+/-1 is Theorem E. Their sum
+is exactly the six-dimensional Killing algebra.
+
+Evidence: exact Q[c,lambda] polynomial identities and exact Q[t]
+resultants/gcd, plus exhaustive seven-residue arithmetic. Independent
+assembly checked all315 column identities; a second exact implementation
+recomputed the resultants as Sylvester determinants and verified gcd
+Bezout identities. Files: `solovev_nonzero_modes.py`,
+`runs/nonzero_normal_D4.json`, `runs/nonzero_elimination_D4.json`,
+`audit_nonzero_modes.py`, `audit_nonzero_elimination.py`, corresponding
+independent-audit outputs. Detailed written theorem and consequences:
+`solovev_modes.md`.
+
+This is a GLOBAL single-valued mode theorem for fields extending to the
+magnetic axis. It does not assert that every off-axis local germ extends
+there or around the rotation circle. It therefore does not replace
+Theorem C's separate finite-rank neighborhood theorem by a universal
+finite-rank assertion for every c. General GS profiles remain open.

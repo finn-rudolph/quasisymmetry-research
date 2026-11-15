@@ -1,0 +1,15 @@
+{
+  "shape": [
+    40,
+    45
+  ],
+  "assembly": "independent expanded cylindrical monomial shifts",
+  "full_certificates": 3,
+  "normal_certificates": 4,
+  "total_column_identities_verified": 315,
+  "P_degree_in_lambda_squared": 6,
+  "scaled_P_top_coefficient": "-16*(c - 4)**2",
+  "scaled_P_next_coefficient_at_c4": -1,
+  "parity_restriction": false,
+  "rank_recomputed": false
+}

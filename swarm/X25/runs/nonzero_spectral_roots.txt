@@ -1,0 +1,2 @@
+Hdegree 18 content 1
+prime 7 roots [] negative_square_roots []

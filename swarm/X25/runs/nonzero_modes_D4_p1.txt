@@ -1,0 +1,6 @@
+built 4 1 32 21 time 0.06847858428955078
+converted 0.07136297225952148
+rref done 0.0726010799407959 rank 18
+targets [(20, (2, 0, 0))] constraints [{'(2, 0, 0)': '1'}]
+CERT [c*la*(la**2 + 1)] time 0.13579773902893066
+certified 0.1382288932800293
