@@ -1,0 +1,10 @@
+{
+  "source": "swarm/X12/runs/fixedk_half_continue.json",
+  "epsilon": 1e-06,
+  "hessian_relative_error": 0.0002946662908043928,
+  "gradient_error": 4.05771955148675e-24,
+  "analytic_directional": -3.9238761854027503e-13,
+  "fd_directional": -3.923811123985735e-13,
+  "fiber_span_defect": 1.0471772470656946e-104,
+  "fiber_full_orthogonality": 1.7154460992950772e-116
+}
