@@ -7,10 +7,12 @@ No stage11 zero or inactive-guard positive minimum. M2 and C followups and
 derivative audits are complete; weak-Hessian precision remains unresolved.
 C reaches6.35e-6. Its high-coefficient cleanup compresses coefficients but
 does not resolve weak derivatives. All C/M2 jobs ended.
-X5 followups reach2.98997e-6; both descent jobs ended. Current job77307
-(x5_endpoint_fd) audits endpoint derivatives with twelve correction iterations.
-Next: finish the audit, run the scaled Phi endpoint against its conditioning guard,
-rebuild tables/plot, and write result.md after every job ends.
+X5 followups reach2.98997e-6; weak HVP fails but gradient and strong HVP
+remain resolved, so actual guarded descent remains promising. All X5 jobs
+ended. Scaled Phi endpoint test succeeds3 steps, .01334->.01135; extending
+it for600s before resuming X5. Do not declare the lane finished while these
+paths still yield useful accepted descent. Rebuild tables/plot and write
+result.md only when the remaining routes have been resolved or stalled.
 No result.md yet; lane is not declared finished.
 
 Read in order README, SEARCH_INSTRUCTIONS, MISSION; read the named referee sections
@@ -791,3 +793,10 @@ and accepted objective decreases are well resolved. Thus no minimum
 certificate is possible, but actual guarded descent remains promising.
 Run the brief scaled Phi endpoint test next, then resume X5 with existing
 acceptance checks. Do not stop merely because the bounded round ended.
+
+02:50 ET: phi_scaled_endpoint ENDED3 accepted steps,.0133439->.0113490,
+c6.97e-13,E.169470,K4.000825404,es.156914,fiber gap4.498 decades,
+relativegradient52.27. Scaling helps this endpoint; the initial guard does
+NOT fail. Extend as phi_scaled_more (600s,tr.008 cap.1,12 correction
+iterations), then return to X5. This updates the earlier pessimistic
+conditioning hypothesis; neither path is exhausted yet.

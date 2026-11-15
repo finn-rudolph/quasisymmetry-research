@@ -185,7 +185,7 @@ not provide a controlled Hessian. This is useful coefficient compression,
 not a validated continuation method or a minimum certificate. The raw and
 repaired controls are runs/C_min_high_fd.txt and C_min_high_repair_fd.txt.
 
-## X5 followup (CLAIM; endpoint derivative audit still active)
+## X5 followup (CLAIM; further monitored descent remains active)
 
 The original X5 branch falls6.23890e-5->1.37470e-5 in20 accepted steps.
 Seven column-scaled, stiff-mode-polished steps then reach7.22479e-6,
@@ -208,3 +208,12 @@ with AD Hessian extremes-4.03e-15 and8.32e-8. The checkpoint is interior
 and nonstationary. More correction iterations sometimes restore feasibility
 without restoring objective decrease, so failed larger trials remain in
 the record. The very weak curvature is being audited before further use.
+
+The endpoint audit completes with objective agreement2.2e-9 relative under
+tighter correction. Weak directional curvature is+1.91e-14/-3.85e-13 for
+h=.002/.0005 versus AD-4.06e-15; full HVP errors40.1/414. Strong adaptive
+HVP errors are1.69e-5/1.27e-4. Thus the weak Hessian is not controlled, but
+the weak directional gradient agrees to.014% and measured descent remains
+well resolved. The audit rules out a minimum claim, not every possible
+further descending step. A monitored continuation follows, with the same
+actual feasibility, objective-decrease and endpoint guard checks.
