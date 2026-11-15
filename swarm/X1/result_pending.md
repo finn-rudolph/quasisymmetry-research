@@ -66,10 +66,10 @@ Primary artifacts:
 The generic S4 control fixes sig0=sig1=kap0=j1=P1=1. The curvature-zero
 control fixes sig0=1, sig1=0, with sig2,nu0,j1,P1 all nonzero; its signed
 curvature is `kap=-sig' nu/sig^3`, so the zero is simple. The S5 K15 center
-has sig1 about0.994, kap0 about0.964, j1 about0.408 and P1 about+2.181.
+has sig1 about 0.994, kap0 about 0.964, j1 about 0.408 and P1 about +2.181.
 All relevant units exclude zero over their entire certified boxes. An
 earlier [S5 K14 certificate](runs/certificate_control_N5_K14.json) has
-P1 about-0.660, so the searches support no pressure-sign exclusion.
+P1 about -0.660, so the searches support no pressure-sign exclusion.
 
 These are **different local data**, not points on a common axis. The
 certificates establish retained finite jets, not an infinite formal series,
@@ -91,21 +91,21 @@ three existence boxes exclude zero: H(0) is approximately -89.2803,
 -21.8276 and -19.1730, respectively. These are validated rank-two finite
 jets; rank-one exclusions do not dispose of them.
 
-Exact modular Gaussian elimination at primes65537 and786433 reproduces
-M7's generic S4 nullities83,79,75 at K14,18,22. At K75, ten generic-point
-samples have rank648 of677 rows and699 columns (nullity51). The separate
-curvature-zero samples have rank636 of666 rows and698 columns (nullity62).
-Planar S4 has rank268 of268 rows and314 columns (nullity46). Planar S5
-has rank114 of124 rows and138 columns at K30 (nullity24); K22 nullity30
-corrects M7's float64 value34.
+Exact modular Gaussian elimination at primes 65537 and 786433 reproduces
+M7's generic S4 nullities 83,79,75 at K=14,18,22. At K75, ten generic-point
+samples have rank 648 of 677 rows and 699 columns (nullity 51). The separate
+curvature-zero samples have rank 636 of 666 rows and 698 columns (nullity 62).
+Planar S4 has rank 268 of 268 rows and 314 columns (nullity 46). Planar S5
+has rank 114 of 124 rows and 138 columns at K30 (nullity 24); K22 nullity 30
+corrects M7's float64 value 34.
 
 These are **exact ranks at specified off-solution points**, hence
 generic-rank lower bounds via nonzero minors. They are not universal rank
 equalities or tangent dimensions at zeros. Unused high coefficients and
 last-order freedom invalidate extrapolating total nullity to zero.
 [planar_rank_drop.md](planar_rank_drop.md) proves the full general S4 K75
-Jacobian has rank at most634 on every reflection-planar input; sampled
-rank there is625. Thus the rank648 witnesses cannot persist on that stratum.
+Jacobian has rank at most 634 on every reflection-planar input; sampled
+rank there is 625. Thus the rank 648 witnesses cannot persist on that stratum.
 See [arithmetic.md](arithmetic.md), [findings.md](findings.md), and
 [the final rank audit](runs/final_rank_audits.txt).
 
@@ -119,8 +119,8 @@ an independent Cartesian reconstruction checks the tower's geometry.
 
 ## Validated exclusion for specific lower data
 
-In planar generic S5 at K14, fix sig0=1 and put the51 axis/order1/2/3
-coordinates in raw absolute radius1e-25 of the K14 projection of the
+In planar generic S5 at K14, fix sig0=1 and put the 51 axis/order1/2/3
+coordinates in raw absolute radius 1e-25 of the K14 projection of the
 generic S4 K75 center. Permit **all** g4,c4,P3,lam4,c5,j5 data to vary
 arbitrarily. At least one of ten specified Phi5/Phi6 residuals exceeds
 6.93e5 in absolute value. If Phi5 vanishes, the bound occurs in Phi6.
@@ -134,7 +134,7 @@ Proof and hypotheses: [all_order4_exclusion.md](all_order4_exclusion.md),
 [order4_affinity.md](order4_affinity.md),
 [planar_odd_constants.md](planar_odd_constants.md).
 Artifact: [certificate_all_order4_failure.json](runs/certificate_all_order4_failure.json).
-The attempted radius1e-20 enclosure failed and establishes nothing there.
+The attempted radius 1e-20 enclosure failed and establishes nothing there.
 This result excludes neither other lower data nor nonplanar extensions.
 
 ## Search status and remaining problem

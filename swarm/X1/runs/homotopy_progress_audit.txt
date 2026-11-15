@@ -9,5 +9,5 @@ attempt tau status objective_max physical_max sig1 kap0 j1 P1
 7 1 iteration_limit 1.60503E+8 1.60503E+8 0.986860 0.942633 0.222680 0.742021
 8 0.94921875 auxiliary_converged 3.14563E-99 1.72104E+10 0.984959 0.947695 0.360568 3.046659
 9 1 stopped_at_checkpoint 1.23080E+9 1.23080E+9 0.984130 0.938186 0.342988 2.521506
-CHECKPOINT AUDIT PASS {'tau': '0.94921875', 'next_step': '0.025390625', 'accepted': 'swarm/X1/runs/homotopy_N5_K16_s108.json', 'physical_endpoint_reached': False, 'records': 10}
-[sw] 10 min since your last sync: update swarm/X1/NOTES.md, then run  swarm/sw sync X1 <TAG> "..."
+10 0.974609375 auxiliary_converged 7.24736E-84 8.60521E+9 0.982949 0.939057 0.334614 2.702113
+CHECKPOINT AUDIT PASS {'tau': '0.974609375', 'next_step': '0.025390625', 'accepted': 'swarm/X1/runs/homotopy_N5_K16_s110.json', 'physical_endpoint_reached': False, 'records': 11}

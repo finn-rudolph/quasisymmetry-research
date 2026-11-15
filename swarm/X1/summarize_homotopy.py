@@ -27,7 +27,7 @@ for r in records:
           f"{Decimal(r['physical_rawmax']):.5E}",*[f'{v:.6f}' for v in units])
     if r['status'] in ('auxiliary_converged','converged'):
         tau=target;accepted=candidate
-        if r['iterations']<=8:step=min(step*Decimal('1.5'),1-tau)
+        if tau<1 and r['iterations']<=8:step=min(step*Decimal('1.5'),1-tau)
     else:step/=2
 assert tau==Decimal(data['tau_reached'])
 if tau<1 and accepted is not None:assert accepted==data['accepted_source']
