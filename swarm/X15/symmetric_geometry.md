@@ -221,3 +221,123 @@ tail directions. A theorem concerning projected lower jets or genuine
 analytic germs would be a different statement. Dimension 19 is the
 dimension of the literal Killing locus modulo the specified gauge,
 not the dimension of all extendable finite jets near it.
+
+## 7. Exact tail family and a conditional finite-rank rigidity theorem
+
+This section independently audits the family construction proposed by the
+parent X15 agent. Its only external ingredient is M18 Lemma 2: on U, at
+S_u(0)=0, the level-L transfer from K_{L-1} to the genuine level-L
+conditions has rank L-3 for L >= 6. Here K_n is the level-n symbol
+kernel, of dimension n+5. All dimension assertions below therefore use
+the proved real transfer theorem, not sampled numerical ranks.
+
+**Lemma 4 (the exact tail family).** For L >= 6, the subset
+
+    N_L = {z in Z_L : pi_{L-2}(z) in Sym_{L-2} cap U}
+
+is locally a smooth affine bundle over Sym_{L-2} cap U. Its fiber has
+dimension (7)+(L+5)=L+12 and
+
+    dim N_L = 3L+14.
+
+Its projection to stage L-1 has dimension 2L+9, with a seven-dimensional
+fiber over Sym_{L-2}. The literal symmetric locus Sym_{L-1} has only
+a two-dimensional fiber over Sym_{L-2}, leaving five nonsymmetric
+highest-level directions.
+
+**Proof.** By Lemma 1 choose an analytic symmetric extension section
+s -> s_hat from Sym_{L-2} to Sym_L. Every possible extension of s to
+stage L-1 is uniquely s_hat+delta, where delta lies in K_{L-1}.
+
+The stage-L equations, relative to s_hat, depend affinely on delta
+and on the new level-L variables y. Indeed, products of two
+level-(L-1) increments first have equation level 2L-3>L. Products with
+a level-L increment occur at still higher levels. Consequently the
+only obstruction to solving for y is the *linear* transfer condition
+
+    T_L delta=0.
+
+At the symmetric lower jet, M18 Lemma 2 gives rank(T_L)=L-3. Thus
+
+    dim ker(T_L) = dim K_{L-1}-(L-3) = (L+4)-(L-3)=7.
+
+For each such delta, the level-L equation has an affine solution
+space modeled on K_L, of dimension L+5. The symbol and transfer have
+constant ranks locally, so their kernels and particular solutions
+can be chosen analytically. Since the base has dimension
+2(L-2)+6=2L+2, this proves the formula. Injectivity and immersion
+follow from the successive projections to levels <=L-2, L-1, and L.
+
+The same argument characterizes *all* points over the symmetric
+lower locus, not just an arbitrarily selected subfamily. Finally
+Lemma 1 gives a two-dimensional symmetric extension fiber at every
+new level. QED.
+
+**Corollary 4a (literal stage-10 rigidity is false).** Every point of
+Sym_9 cap U is approached by nonsymmetric stage-9 jets which extend
+exactly to stage 10, while their jets through level 8 agree with a
+symmetric germ. There are five independent transverse tail directions
+of this kind modulo Sym_9, even though all their low-order strains,
+including S_u(0), vanish.
+
+**Proof.** Apply Lemma 4 with L=10 and hold the stage-8 base fixed.
+The seven-dimensional extendable level-9 fiber contains the
+two-dimensional symmetric fiber. Choosing a direction outside the
+latter gives an exact affine branch with arbitrarily small parameter.
+The non-Killing part resides entirely at level 9; its lower jet is
+unchanged. QED.
+
+Thus any useful near-symmetry rigidity result must concern lower
+projections, or actual germs, rather than the literal full stage-9
+Killing locus alone.
+
+**Lemma 5 (an exact rank converts the tail family into local rigidity).**
+Let s be a symmetric real stage-L jet on U, L >= 6. If
+
+    dim ker D E_L(s) = 3L+14,                            (6)
+
+then some neighborhood V of s satisfies
+
+    Z_L cap V = N_L cap V.
+
+In particular every solution jet in V has a symmetric projection
+through level L-2. There is no nonlinear branch that changes that
+lower projection inside V.
+
+**Proof.** Let n be the number of ambient unknowns, and put
+r=n-(3L+14). Select r equations with linearly independent gradients
+at s, using (6). Their common zero set M is, by the implicit function
+theorem, a smooth manifold of dimension 3L+14 near s. We have
+
+    N_L subset Z_L subset M.
+
+By Lemma 4, N_L is an embedded manifold of exactly the same
+dimension as M. Its inclusion in M is locally a diffeomorphism,
+so it contains a neighborhood of s in M. Shrinking V proves the
+claim. This argument does not infer nonlinear rigidity merely from
+a tangent-kernel count: the exact family N_L supplies the requisite
+full-dimensional zero set. QED.
+
+For a rational seed s, (6) can be established by a rank calculation
+modulo one good prime: a nonzero rank-r minor modulo p is nonzero
+over Q, while Lemma 4 forces the opposite rank inequality. No
+multi-prime extrapolation or unproved rank reconstruction is needed.
+The actual seed, denominator check, and modular rank output must
+nevertheless be supplied as part of the certificate.
+
+**Corollary 5a (local rigidity of genuine fields).** If the rank
+hypothesis (6) holds, then every smooth solution germ of E whose
+stage-L jet at the base point belongs to a sufficiently small
+neighborhood of s is Killing on a neighborhood of its base point.
+
+**Proof.** Choose V as in Lemma 5. The stage-L jets of a smooth
+solution at nearby points, expressed in the fixed Cartesian frame,
+remain in V by continuity. Lemma 5 applies at every such point and
+sets the base-point strain to zero. Thus S_u=0 throughout a
+neighborhood, and the elementary differentiated Killing identities
+used in Lemma 1 imply that u is one affine Killing field there. QED.
+
+This last conclusion is a theorem about solution germs conditional
+on a specified exact finite-rank certificate. It does not assert
+that (6) holds at every symmetric seed; the exceptional symmetric
+data remain to be analyzed separately.
