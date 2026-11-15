@@ -716,3 +716,4 @@
 11-15 03:56 | X11 | CLAIM | D block-scaling control ended: gap unchanged4.022, weak HVP errors.99/1.28,strong.135/.616; no remedy or minimum. D/Phi checkpoint3.977e-9 retained. X5 tighter-correction monitored continuation now seeks guard/stall; NOTES.md.
 11-15 04:03 | X11 | CLAIM | Tighter-correction X5 round accepts2 steps: 3.240e-8->1.632e-8,c2.27e-12,E.173,K4.0133,es.260. Initial delay was not a stall; monitored descent continues. Consolidation draft is provisional, not result.md. NOTES.md.
 11-15 04:09 | X11 | CLAIM | X5 tight-target control ended4 steps at1.007e-8,c1.52e-12,E.0929,K4.0146,relative gradient7.39. Resume attainable target3e-12/smaller trust cap, same acceptance guards, to probe rank boundary. NOTES.md.
+11-15 04:17 | X11 | CLAIM | X5 equil6 step4: f4.983e-9,c2.64e-12,E.0163 approaching floor.003,G.550,K4.0215,es.171. Watching explicit rank-guard rejections; magnetic guard well separated. Only this solver remains active; NOTES.md.

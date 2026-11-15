@@ -1,28 +1,23 @@
 # X11 notes
 
-Status: active (2026-11-15, 03:56 ET). Two fresh feasible stage10 branches
-completed; B/E/near-seed paths approach chosen guards. D guard sensitivity
-escapes its first magnetic ratio guard and stalls near fiber conditioning.
-No stage11 zero or inactive-guard positive minimum. M2 and C followups and
-derivative audits are complete; weak-Hessian precision remains unresolved.
-C reaches6.35e-6. Its high-coefficient cleanup compresses coefficients but
-does not resolve weak derivatives. All C/M2 jobs ended.
-X5 followups reach2.98997e-6; weak HVP fails but gradient and strong HVP
-remain resolved, so actual guarded descent remains promising. All X5 jobs
-ended. Scaled Phi adds13 accepted steps, .01334->.00110486, ending near
-the fiber-gap guard with7 explicit gap rejections. Its QR-basis control
-failed and ended. X5 round4 ended14 steps at3.23986e-8,E.279531,
-K4.012599,relativegradient3.376/Newtonnorm.839: not stationary. Current
-D/Phi restart ended two tiny steps at3.97694e-9 near its fiber-gap guard;
-block scaling control failed to improve the gap/derivatives. All D/Phi
-jobs ended. Starting unit_x5_equil5 with tighter stage10 target3e-14,
-3000s outer checkpoint budget/SW_TIMEOUT3600, unchanged acceptance/physical
-guards. Seek an actual guard encounter or numerical stall; keep polling
-and sync at most10min apart. All prior jobs ended.
-Do not declare the lane finished while these
-paths still yield useful accepted descent. Rebuild tables/plot and write
-result.md only when the remaining routes have been resolved or stalled.
-No result.md yet; lane is not declared finished.
+Status: active (2026-11-15, 04:09 ET). No stage11 zero or stationary
+inactive-guard positive minimum. B/E/near-seed paths approach chosen guards.
+C (6.35e-6) and M2 (1.10e-8) have unresolved numerical derivative limits.
+D guard sensitivity escapes its first magnetic ratio guard; Phi improves
+its chart norm to3.97694e-9 but fiber conditioning stalls further progress.
+Phi/QR/block-scaling and C-cleanup controls are finished and documented.
+
+ONLY active heavy job:67155, unit_x5_equil6. Source is tight-target round5
+endpoint f1.007073965e-8,c1.52e-12,E.0928755,K4.0145537,es.232320.
+Round6 uses target3e-12,tr.09375 cap.1875,12 corrections/four stiff modes/
+six polish rounds,hold-signs,3000s outer budget/hard3600s. Accepted error
+threshold stays1e-10. All earlier jobs ended. Keep polling and sync<=10min.
+
+Next: finish X5 at an actual guard/numerical stall (do not infer a minimum
+from PD Hessian alone), then any warranted endpoint precision audit,
+regenerate tables/plots, update report_draft.md and move to result.md only
+after every job ends. Draft is explicitly provisional. No result.md yet;
+the lane is not declared finished while useful accepted descent continues.
 
 Read in order README, SEARCH_INSTRUCTIONS, MISSION; read the named referee sections
 and X5 result/reduced Hessian, X7 audit, X10 result. No AGENTS.md was found in the
@@ -1004,3 +999,11 @@ falls roughly with E on this latest segment, but no limiting claim yet.
 Started equil6, sole job67155: target3e-12,tr.09375 cap.1875,3000s/hard3600s,
 same12 correction iterations/four stiff modes/six polish rounds/hold-signs.
 All previous jobs closed. Next sync due within10min, continue polling.
+
+04:17 ET: equil6 step4 reaches4.98341033e-9,c2.64e-12,E.016283,
+G.55027,K4.02151,C/u.30074,es.17128,growth2.53/8.20,
+s46/s1=3.727e-9. Rank-cross floor.003 is now the relevant physical
+guard to monitor; no claim of an encounter until explicit rejected trials.
+Only job67155 active; all other routes/audits closed. Once a guard/stall
+is established, request safe checkpoint, close the job, perform warranted
+MP endpoint audit, regenerate artifacts and finalize report_draft.md.

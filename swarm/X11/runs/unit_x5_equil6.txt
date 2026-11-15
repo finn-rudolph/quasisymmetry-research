@@ -2,3 +2,11 @@ COLUMN_EQUILIBRATION enabled; internal row scaling False ; original residual nor
 unit_x5_equil6 0: f=1.007074823e-08 c=1.47e-12 E=0.092876 G=0.62382 K4=0.01455 C/u=0.32368 es/u4=0.23232 growth=2.83/7.38 s46rel=6.401e-09 min_guard=fiber_gap:1.79 t=5.4
 /home/d92/Code/mhd/.venv/lib/python3.12/site-packages/numpy/linalg/_linalg.py:2784: RuntimeWarning: overflow encountered in dot
   sqnorm = x.dot(x)
+  accepted=True eig=-1.057e-15..1.020e-10 grad=3.747e-16 trials=2 tr=0.0469 last={'radius': 0.046875, 'ratio': 1.0529891177754866, 'constraint': 1.5541860008117495e-12, 'objective': 8.676781215984204e-09, 'guards_violated': {}, 'polish_steps': 5, 'within_tr': True}
+unit_x5_equil6 1: f=8.676781216e-09 c=1.55e-12 E=0.068515 G=0.6134 K4=0.0162 C/u=0.32146 es/u4=0.21393 growth=2.58/7.6 s46rel=5.756e-09 min_guard=fiber_gap:1.79 t=84.9
+  accepted=True eig=-3.457e-15..6.541e-11 grad=3.221e-16 trials=2 tr=0.0469 last={'radius': 0.046875, 'ratio': 0.8021289449964821, 'constraint': 1.6398380737653014e-12, 'objective': 7.476791334977621e-09, 'guards_violated': {}, 'polish_steps': 6, 'within_tr': True}
+unit_x5_equil6 2: f=7.476791335e-09 c=1.64e-12 E=0.054197 G=0.60604 K4=0.01894 C/u=0.31905 es/u4=0.1927 growth=2.33/7.83 s46rel=4.707e-09 min_guard=fiber_gap:1.71 t=175.4
+  accepted=True eig=+2.525e-16..3.811e-11 grad=2.453e-16 trials=1 tr=0.0938 last={'radius': 0.09375, 'ratio': 0.9593221401870644, 'constraint': 2.2054869666481876e-12, 'objective': 6.115707079728941e-09, 'guards_violated': {}, 'polish_steps': 6, 'within_tr': True}
+unit_x5_equil6 3: f=6.115707080e-09 c=2.21e-12 E=0.040536 G=0.5789 K4=0.02202 C/u=0.30266 es/u4=0.17093 growth=2.7/8.12 s46rel=3.546e-09 min_guard=fiber_gap:1.75 t=273.3
+  accepted=True eig=+3.045e-16..1.473e-11 grad=2.006e-16 trials=2 tr=0.0938 last={'radius': 0.09375, 'ratio': 1.081863521671106, 'constraint': 2.6395403859288965e-12, 'objective': 4.983410330094552e-09, 'guards_violated': {}, 'polish_steps': 4, 'within_tr': True}
+unit_x5_equil6 4: f=4.983410330e-09 c=2.64e-12 E=0.016283 G=0.55027 K4=0.02151 C/u=0.30074 es/u4=0.17128 growth=2.53/8.2 s46rel=3.727e-09 min_guard=fiber_gap:1.75 t=461.2

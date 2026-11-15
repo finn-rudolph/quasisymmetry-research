@@ -244,4 +244,22 @@ with stage10 error1.48e-12. Thus the Phi decrease also improves the old
 norm, by a different factor. Its chart fiber gap is4.02183, near the same
 guard4, with indefinite Hessian and relativegradient about37.4. This is
 not a minimum or a demonstrated escape from the conditioning bottleneck.
-File runs/phi_to_chart_check.json; a short restart test is queued separately.
+File runs/phi_to_chart_check.json. The original-chart restart accepts two
+tiny steps to3.97694395e-9, with c1.06e-12,fiber gap4.05746 and relative
+gradient37.42. Block-RMS scaling then leaves the fixed-source gap at4.0216;
+weak HVP errors.991/1.284 and strong errors.135/.616 do not establish a
+precision improvement. The scalar energy-curvature signs agree with AD,
+but magnitudes differ8--18%. No accepted search uses this variant.
+
+## Extended X5 continuation (CLAIM; still active)
+
+The next18-step round lowers2.98997e-6 to6.35767e-8. Positive Hessians
+recur, but relative gradients and Newton norms remain nonzero, and
+negative eigenvalues later reappear. Fourteen further steps reach
+3.23986e-8. A tight-correction control agrees with that value to2.23e-7
+relative and accepts four steps to1.00707e-8,E=.0928755,K4=.0145537.
+The tighter requested tolerance3e-14 is not the achieved post-fiber error,
+which remains around1e-12. Subsequent monitored descent uses target3e-12,
+unchanged1e-10 acceptance, a smaller trust cap and the same physical/sign
+guards. Its endpoint remains pending; do not classify the path from an
+intermediate trend or an isolated positive Hessian.
