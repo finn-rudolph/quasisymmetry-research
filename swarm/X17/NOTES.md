@@ -128,3 +128,25 @@ reduction; structural agent examines arbitrary translation-frequency
 modes. Parent runs small regular-screw-axis rank control using exact
 new Cartesian seed family (not cylindrical chart). No universal Exc
 classification or nonsymmetric nonlinear germ claimed.
+
+## Round 5: broader exceptions and finite-type reduction
+
+Regular screw-axis control (`screw_scan.py`) finished:7 of8 parameter
+seeds on U, each maximal rank at L9 and10; one case W=0. Exact minors
+recorded. This is a finite control, not an exclusion of screw exceptions.
+
+Translation subagent's bounded follow-up found a NEW pure rotation
+exception: chi=phi+asinh(z/R),K=partial_phi, on R>0,z!=0. For every
+local Legendre degree2 solution Y(c), c=z/r, set h=Y(c)/r^3,
+v_r=-(1-c²)Y'/(2r²),v_theta=0,v_phi=sin(theta)Y/r²,f=-phi*h.
+Direct spherical strain identities show two independent nonzero-base-
+strain modes. This is outside the ten-parameter translation family.
+Proof/writeup and rational Taylor construction underway; no nonlinear
+rigidity or branch at this rotation point claimed yet.
+
+Structural subagent has a promising hand finite-type proof for arbitrary
+translation backgrounds on U using the scalar contraction h=B.v,
+Delta h, a third-order scalar bracket equation, and three commutators
+with Delta. It suggests order9 finite type and dim V<=36, with a full
+V classification at Gaussian seed from exact stage11 rank953. Auditing
+before claiming. The stage11 independent certificate is being completed.

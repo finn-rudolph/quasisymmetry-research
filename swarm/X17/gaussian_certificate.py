@@ -27,7 +27,7 @@ def ns(A,p):
 
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--levels',default='9,10');ap.add_argument('--primes',default='32003,32009')
-    args=ap.parse_args();out=[]
+    ap.add_argument('--out',default='gaussian_certificates');args=ap.parse_args();out=[]
     for L in map(int,args.levels.split(',')):
         SS,terms,linear=assemble(L);chi,K,f,v=seed_polys(L)
         xq=packq(SS,chi,K);vq=packq(SS,f,v)
@@ -52,6 +52,6 @@ def main():
                      mixed_rank=rm-lower['rank'],mixed_augmented_rank=rmc-lower['rank'],
                      pure_forcing_outside_mixed=(rmc>rm),seconds=round(time.time()-t,3))
             out.append(rec);print(json.dumps({k:v for k,v in rec.items() if k not in ['jacobian','augmented']}|dict(rank=expected,augmented_rank=expected+1)),flush=True)
-            Path('swarm/X17/runs/gaussian_certificates.json').write_text(json.dumps(out,indent=2)+'\n')
+            Path(f'swarm/X17/runs/{args.out}.json').write_text(json.dumps(out,indent=2)+'\n')
 
 if __name__=='__main__':main()

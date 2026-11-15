@@ -1,0 +1,2 @@
+{"L": 11, "prime": 32003, "independent_assembly_agrees": true, "background_residual_zero": true, "mode_residual_zero": true, "mixed_rank": 16, "mixed_augmented_rank": 17, "pure_forcing_outside_mixed": true, "seconds": 3.412, "rank": 953, "augmented_rank": 954}
+{"L": 11, "prime": 32009, "independent_assembly_agrees": true, "background_residual_zero": true, "mode_residual_zero": true, "mixed_rank": 16, "mixed_augmented_rank": 17, "pure_forcing_outside_mixed": true, "seconds": 3.357, "rank": 953, "augmented_rank": 954}
