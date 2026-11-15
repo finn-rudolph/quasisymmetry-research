@@ -280,3 +280,44 @@ vector field, a final contradiction. QED.
 This theorem assumes a single-valued regular flux potential in the
 neighborhood of the proposed compact surface. It makes no claim about
 degenerate B cross u=0 surfaces or a local germ with no compact extension.
+
+## Theorem 10. Translation scaling with zero transverse flux drift is excluded on U
+
+Let chi=exp(z)f(x,y) be real harmonic and suppose E holds on U. Then
+u is necessarily equivariant by its uniqueness. The constant
+
+    kappa=(B cross u).partial_z=partial_z psi
+
+cannot be zero. The same exclusion holds for real formal equivariant
+germs on U whose planar potential f has nonzero constant term.
+
+The complete proof is `translation_kappa_zero.md`. For phi=log|f|,
+p=|grad phi| and a=n(p), n=grad phi/p, the zero-drift equations have
+the first integral C=(p²a+(1+p²)²)/(1+p²)^(3/2), with n(C)=0 and
+G=2C F^(3/2). On U, C!=0 and its transverse derivative is nonzero.
+Integrating the planar frame in the coordinates (p,C) introduces
+log|(C-X)/X|, X=sqrt(1+p²). Flatness would force a quadratic identity
+in this logarithm with a nonzero leading rational coefficient, which
+its monodromy excludes. This argument is independent of the finite-field
+invariant-ideal experiment recorded in `translation.md`.
+
+The general kappa!=0 translation branch remains undecided. The formal
+claim here is deliberately restricted to f(0)!=0; no formal singular-chart
+extension at f(0)=0 is being asserted.
+
+## Translation formal structure and further invariant reduction
+
+`translation.md`, Section 3 gives an exact fourth-order symbol determinant
+and proves its only possible extra real degeneracy cannot hold on an open
+Helmholtz patch. Consequently the regular branch is finite type: the
+fourth derivative is determined by the third jet, with new compatibility
+relations on the next prolongation. This is not an involutivity theorem
+or a completed calculation of all solution dimensions.
+
+`rotation_invariant.md` proves for every isometry-scaling reduction on U
+
+    2F H-3G²=lambda W, with constant lambda=K(psi)/k.
+
+Together with harmonicity this replaces one fourth-order equation: for
+lambda!=0 add T=det(dF,dG,dH)=0; for lambda=0 add Q=det(dF,dG,dW)=0.
+The statements are equivalent to E on W!=0, not merely necessary.

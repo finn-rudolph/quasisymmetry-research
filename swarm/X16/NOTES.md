@@ -97,3 +97,26 @@ degree-zero/logarithmic homothety and screw special cases if promising.
   A sparse rewrite and kappa=0 invariant-ideal test are planned after it
   ends. Run output is runs/translation_frobenius.txt; parent will not finish
   until every run has ended. No other heavy job active.
+
+## Round 5: zero-drift translation proved impossible on U
+
+- `translation_kappa_zero.md` contains a complete analytic obstruction for
+  chi=exp(z)f(x,y), kappa=partial_z psi=0. Parent derived the first integral
+  and logarithmic frame formula; homogeneous subagent independently checked
+  and wrote the proof. Flatness gives an impossible rational quadratic in a
+  logarithm. No numerical evidence used. Arbitrary witnesses on U are
+  covered by uniqueness; formal statement restricted to f(0)!=0.
+- `rotation_invariant.md`: exact third-order invariant identity
+  2FH-3G²=lambda W for any isometry-scaling E germ, with constant lambda;
+  plus one fourth-order equation is equivalent to E. Parent reviewed.
+- Translation frame Frobenius run completed, no simple factor of its
+  612-term obstruction. A kappa=0 modular derivative-ideal calculation
+  stabilizes and contains a positive real polynomial (CLAIM: finite field
+  only); a rational standard-basis attempt is now active with a 300s cap.
+  Parent's analytic proof is independent of this experiment. A bounded
+  kappa=1 modular control is planned; generic kappa remains open.
+- Independent second review by rotation subagent passed the translation
+  reduction, symbol and exceptional-locus proof, and global compactness.
+
+Remaining promising computation: translation invariant ideals on nonzero
+kappa; no general analytic existence result or generic obstruction yet.

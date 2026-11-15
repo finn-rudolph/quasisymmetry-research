@@ -1,0 +1,30 @@
+initial
+7
+3
+round 1
+221
+1
+round 2
+15
+1
+round 3
+15
+1
+round 4
+15
+1
+tb-10667ab+b+10668w,
+ta+a2+b2+a,
+t2-a2-b2+2t-a+1,
+bwz-a2-7b2+bw+3t+8a+3,
+awz+10667ab+tw+aw-3b-10665w,
+b2z+b2-2t-3a-3,
+abz+10668twz+3556ab+10668wz+10668b-3556w,
+a2z-b2+t+2a+1,
+abw+16000w2z+15994a2+15970b2-15991bw-w2-15988a,
+b3+16000ab+16001tw+16001aw+16001w,
+ab2+16000a2-16001bw,
+a2b-15997ab-16000tw-16001aw-16000w,
+a3-w2z+16001a2-21b2-15996bw-w2+9a,
+w2z2+w2z-6a2-60b2+6bw-9az+58t+106a+79,
+tw2z-2a2-12b2+2bw+9a

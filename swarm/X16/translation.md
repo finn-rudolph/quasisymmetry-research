@@ -97,9 +97,10 @@ grad g=(3g/2h)grad h and hence w=0. Thus the only real exceptional factor
 of (2) is q2=p^2. At nonexceptional points the fourth jet is uniquely
 determined by the third jet; every later highest harmonic two-jet is also
 unique if it exists. Differentiating the two fourth-order equations once
-produces four equations for two fifth-order unknowns, so two compatibility
-relations first appear at that prolongation. This is a finite-type statement,
-not a claim that the compatibilities vanish or have no roots.
+produces four equations for two fifth-order unknowns; the apparent two
+compatibility relations need not be independent. The constant-kappa reduction
+below expresses the actual first Frobenius defect by one scalar. This is a
+finite-type statement, not a claim that this scalar vanishes or has no roots.
 
 The exceptional factor cannot vanish identically on any real solution patch
 of Helmholtz with f!=0 and grad f!=0. Here is a complete proof.
@@ -155,7 +156,95 @@ grad F is vertical, grad G lies in the x,z plane, and their cross product is
 parallel to d/dy, so W=0. Thus this degenerate family also supplies no E solution
 on U. The obstruction here is specifically to normalized vacuum class (b).
 
-## 5. Status
+## 5. Four-dimensional frame system with one constant parameter
+
+Work in the nonexceptional patch from Section 3. Use the following notation
+(different from the f-jet notation in that section):
+
+    p=|grad phi|>0, n=grad phi/p, t=Jn,
+    a=Hess(phi)(n,n)!=0, b=Hess(phi)(n,t), c=-1-p^2-a,
+    R=1+p^2, K=R+kappa b, v=n(b).
+
+Then n(p)=a, t(p)=b and the rotation rates of the frame are
+n(theta)=b/p, t(theta)=c/p. Solving the two algebraic equations in (1) gives
+
+    V.n = -K/(pa),  V.t = kappa/p.
+
+Its divergence is 1 exactly when
+
+    K n(a)-kappa a n(b) = (a/p)[(p^2-2)a-RK].             (3)
+
+On K!=0 put
+
+    A = kappa a v/K + a[(p^2-2)a-RK]/(pK),
+    D = -2pa+(2b^2+c^2-ca)/p.
+
+The differential system is
+
+    n(p,a,b)=(a,A,v),
+    t(p,a,b)=(b,v-Rb/p,D-A).
+
+The missing n(v),t(v) are uniquely determined by the two frame compatibility
+equations on a and b. If A_p,A_a,A_b,A_v are ordinary partial derivatives and
+Ta=v-Rb/p, Tb=D-A, define
+
+    L=2ab+Rv/p-Rba/p^2+A_p b+A_a Ta+A_b Tb-(b/p)A-(c/p)Ta,
+    M=D_p a+D_a A+D_b v-A_p a-A_a A-A_b v+(b/p)v+(c/p)Tb.
+
+Then
+
+    n(v)=(L+A_v M)/(1+A_v^2),
+    t(v)=(M-A_v L)/(1+A_v^2).                            (4)
+
+Equations (3)-(4) follow only by differentiating phi and the planar divergence
+condition; no existence assumption beyond E is added. The real denominator
+1+A_v^2 is positive. K=0 is just a chart boundary, not a new open branch:
+at a point of K=0, (3) implies
+
+    n(K)=a(p^2+2)/p !=0.
+
+Thus every candidate has a nearby patch with K!=0.
+
+Let N,T be the two rational vector fields on (p,a,b,v) specified above, treating
+kappa as a constant. The first three components of
+
+    [N,T]+(b/p)N+(c/p)T
+
+vanish identically. The last component is a rational scalar C. A necessary
+condition for an actual solution is C=0 together with every iterated N,T
+derivative of C. `translation_frobenius.py` checks the three identities exactly
+and computes C. Its numerator has 612 terms (including its scalar factor);
+its denominator is
+
+    p^3 K (K^2+kappa^2 a^2)^2.
+
+The explicit expressions, without transcription, are saved in
+`runs/translation_frame_{A,Nv,Tv,bracket_factor}.txt`. These formulas are a
+finite-dimensional rational reduction, not an existence or nonexistence claim.
+
+For kappa=0, introduce r=p^2>0 and w=pv, and use the rational vector fields
+Nbar=pN,Tbar=pT on (r,a,b,w). Their denominators divide (r+1)^2; multiplying
+both by (r+1)^2 gives polynomial derivations, saved in
+`runs/translation_k0_{N,T}.txt` (the script calls r `t`). The numerator P of
+p^3 C is saved in `runs/translation_k0_P.txt`.
+
+At the prime 32003, exact Groebner reduction of
+
+    <P, Nbar(P), Tbar(P), Nbar^2(P), Tbar Nbar(P),
+      Nbar Tbar(P), Tbar^2(P)>
+
+localized at r a(r+1), gives a one-dimensional ideal containing
+
+    r a+(r+1)^2,    r^2 b^2+(r+1)^3.
+
+Further derivative rounds 3 and 4 leave this ideal unchanged. The last
+displayed polynomial would forbid real r>0 if its characteristic-zero
+membership is certified. At present this paragraph is **CLAIM: exact modular
+evidence only**; a rational computation is in progress. Reproduction:
+`translation_k0.py` and `runs/translation_k0_p32003.sing`; output
+`runs/translation_k0_p32003.txt`.
+
+## 6. Status
 
 No candidate is found. The general finite-type compatibility equations in the
 nonexceptional translation reduction remain to be solved. The scalar reduction
