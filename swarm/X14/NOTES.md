@@ -12,3 +12,11 @@ Plan and reasoning:
 Reusable facts (proved by X1): order4 block affine, with g4(0)=lam4=0 gauges; g4 above K-8 unused; c5/j5 do not enter Phi6. Order2 local gauges also allow g2(0)=lam2=0. Reflection embeds every planar zero in general system. Certified S4 lower-data neighborhood cannot extend to S5, so its extension is not a promising fixed-data search.
 
 No result claimed yet. No new packages, network, or direct git commands used.
+
+Round 1: exact modular audit complete (runs/structure.json/.txt).
+At both primes 65537/786433, K30 sampled planar S5 Jacobian has 124 rows, 138 columns, rank114 and 18 unused columns. Thus 6 effective kernel directions remain; 10 excess rows are not a solution-set obstruction. The six Phi components have differential orders (sig,kap,g2,g4): (5,4,3,-), (7,6,5,-), twice(9,8,7,3), twice(11,10,9,5). Fixed-profile functional correction is inconsistent at the random K24/K30 points (augmented rank rises), confirming constants cannot be frozen without loss.
+Next: a fresh K16 start with all physical parameters free (unlike the inherited positive-pressure path), 120 digits, at most45 iterations; sole heavy process. Copied numerical driver writes exclusively to X14, imports X1 read-only. Independently examine a differential-order reduction and coordinate gauges; no exact zero claimed.
+
+Round 2 underway: fresh K16 seed101 initially took full steps, then slowed (iteration32 raw~1.22e9, scaled~7.43e-5, all guards inactive). Physical P1 changed sign twice; this is not a negative-pressure constrained run. Stop after its configured45 iterations unless convergence warrants refinement; a failed run is no obstruction.
+Derived radial gauge r_old=r+a*r^3, setting j3=0 when j1!=0. Written proof radial_gauge.md; exact implementation check queued behind the sole heavy search. This preserves zeros by triangular covariance, not arbitrary off-solution residuals.
+Next new structural test: self-similar circle-segment data sigma=(1+s)^(-1), kap=constant, g2=a(1+s)^2, g4=b(1+s)^4, other higher profiles zero except P1 and j1. This is a deliberately restricted family; an obstruction there would not settle general S5.
