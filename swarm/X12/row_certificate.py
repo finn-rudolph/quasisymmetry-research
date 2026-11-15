@@ -22,7 +22,11 @@ for j,r in enumerate(ri):
             if n[l]>=2:
                 mm=n.copy();mm[l]-=2;Cs[k,idx[tuple(mm)],j]+=v*n[l]*(n[l]-1)
 ops=[[(k,j,int(Cs[k,i,j])) for k in range(3) for j in range(235) if Cs[k,i,j]] for i in range(28)]
-bmap=LowMetrics(Q).b/Q.cs;assert np.max(abs(bmap-np.round(bmap)))<1e-12;bmap=np.round(bmap[:,:594]).astype(int)
+free=S.R.harmonic_basis()[2];bmap=np.zeros((3,594),int)
+for j in S.chi_cols:
+    if S.collev[j]==1:
+        m=free[S.cols[j][2]]
+        for k in range(3):bmap[k,j]=m[k]
 _,terms,linear=assemble(10)
 terms=[(rm[r],c,u,arb(v.numerator)/v.denominator) for (r,c,u),v in terms.items() if r in rm and c<594 and u<594 and v]
 linear=[(rm[r],c,v) for r,c,v in linear if r in rm and c<594]
