@@ -1,6 +1,12 @@
 # X29 working memory
 
-Status: active, beginning exact invariant vacuum stage-11 slice sweep.
+Status: active, final bounded parameter experiments and certificate audit.
+Established: exact-Q stage10 exclusion at (0,1,1,2,1); real analytic
+Killing continuations on the complete s=0 second-jet stratum; a rational
+smooth local19-dimensional L11 point on (1,1,1,1,-1). Seven generic
+fixed slices and one a=0 parameter line are unit at two finite primes.
+Open: the full nonzero-strain locus, h=0 slice, and broader parameter
+charts. Current process and next steps are recorded at the end below.
 
 Read protocol, search brief, mission, referee M18/X27, all requested X27
 files. The X27 fixed slice is excluded only over F32003/F32009. Its
@@ -203,3 +209,15 @@ All certificate/sweep sessions have ended. New sole heavyjob session69414:
 generic one-parameter line a=h=k=1,r=t=s,s!=0 over32003, stage11,
 600s/4GB/3Mtermcap; log generic_s_p32003_build.txt. The global locus
 of second jets remains open, and s0 real analytic germs exist.
+
+Written characteristic-zero proof COMPLETE and root-reviewed:
+rational_exclusion.md. Independent concrete-chain audit0.29s verifies
+physicalfiber, all30 nonzero unit pivots, all14 compaction pullbacks,
+sourcehash, 2765unique monomialrows/3457valid multipliercolumns and
+rational leftbasis normalization. New metadata guards in dual verifier
+only harden its checks; root will rerun full verification after current
+heavyjob ends. This is a computer-assisted exact rational LEMMA.
+Generic s-line reachedL9 (5eq10active,611771 reconstructionterms),
+L10building under600s cap. h0 split identified exactly: coefficients
+of k5v4 atL7 proportional to W+2. W=-2 is a smaller truefiber; helper
+preparing explicit inverse(W+2) complementary chart, with exact audit.

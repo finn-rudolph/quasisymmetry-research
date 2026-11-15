@@ -1,0 +1,42 @@
+{
+  "result": "PASS",
+  "physical_second_jet": {
+    "a": "0",
+    "h": "1",
+    "k": "1",
+    "r": "2",
+    "t": "1"
+  },
+  "stage": 10,
+  "stage10_source_has_full_symbol_solution": true,
+  "source_line": "a=0,h=k=1,omega=2-s; equivalently r=2,t=2s-2",
+  "specialized_s": "3/2",
+  "strain_s": "3/2",
+  "forced_W": "-4",
+  "localized_units_nonzero": true,
+  "exact_source_pivots_checked": 30,
+  "original_source_equations": 13,
+  "added_true_fiber_equations": 1,
+  "every_compaction_pullback_verified": true,
+  "final_equations": 10,
+  "final_variables": [
+    "k3v0",
+    "k3v2",
+    "k3v3",
+    "k4v0",
+    "k4v4"
+  ],
+  "core_equation_sha256": "a6969667c2c3986d3fb4284e0b32e32188fde6bc1d489a9e8118cf9312804bbd",
+  "support_rows": 2765,
+  "support_columns": 3457,
+  "sparse_entries": 349518,
+  "constant_rhs_row_is_zero_monomial": true,
+  "unique_nonnegative_row_and_multiplier_monomials": true,
+  "valid_source_polynomial_indices": true,
+  "all_row_supports_exactly_accounted_for": true,
+  "complete_rational_basis_vectors": 151,
+  "normalized_identity_block": true,
+  "rational_Lb_zero": true,
+  "full_LA_and_minor_recheck": "Performed separately in a0_alt_dual_verify.txt; not duplicated in this light audit",
+  "seconds": 0.27727270126342773
+}

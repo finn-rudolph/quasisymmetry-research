@@ -67,13 +67,40 @@ the rows excluded by parity. See `parametric_check.py` and
 `runs/parametric_check_{s,hs,a}_p0.json`. Higher-stage results require
 their separate computation records.
 
-## 3. Finite-field results are claims, not real exclusions
+## 3. A fixed nonzero-strain second jet is excluded in characteristic zero
+
+**Theorem (exact rational certificate).** In the normalization above, the
+second jet (a,h,k,r,t)=(0,1,1,2,1) admits no invariant stage-ten completion
+over any characteristic-zero field. In particular there is no stage-eleven
+completion or real analytic germ on this slice. Here s=3/2 and every
+stage-three completion would have W=-4, so the rank-two guard is automatic.
+
+The source-to-certificate proof is `rational_exclusion.md`; the abstract
+linear-algebra argument is `dual_certificate.md`. The five-variable,
+ten-equation exact-Q model `runs/a0_alt_Q_L10.json` is a reversible fiber
+of the a=0 parameter-line model. Its fixed multiplier matrix has 2765 rows
+and 3457 columns. A 2614-square minor has determinant 5180 modulo32003.
+All151 independent rational left relations have been reconstructed and
+verified exactly against every column; they also annihilate the constant
+right-hand side. Consequently the rational matrix has rank2614 and the
+constant is in its image: 1 belongs to the rational equation ideal.
+This is a characteristic-zero certificate, not an inference from unit
+ideals at several primes. The saved certificate passed a separate
+`--verify-only` run. It excludes this fixed second jet only.
+
+## 4. Finite-field results are claims, not real exclusions
 
 The slice (a,h,k,r,t)=(2,1,1,1,2), W!=0, has invariant stage-eleven
 unit ideal over F32003 and F32009 (exact msolve Groebner calculations).
 This is a CLAIM restricted to those algebraic closures and that slice.
 It gives no exclusion over Q or R without a characteristic-zero
 certificate. `runs/sweep1.json` records the inputs and solver status.
+
+All six seeded rational generic slices in `runs/random_sweep.json` also
+give the unit ideal at both primes (twelve completed calculations).
+The exact tuples and individual statuses are saved there. They provide
+finite-field claims on those fibers, not a classification of the generic
+second-jet locus.
 
 The entire parameter line a=0,h=k=1,r=2,t=2s-2,s!=0 (W=-4) also
 has unit invariant stage-eleven ideal over both algebraic closures.

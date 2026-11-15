@@ -1,0 +1,31 @@
+{
+  "second_jet": [
+    1,
+    0,
+    1,
+    1,
+    1
+  ],
+  "stage": 7,
+  "rows": [
+    {
+      "equation": "k3v1**2*k3v2*rankW - k3v1**2*k3v3*rankW + k3v1**2*rankW/3 + 2*k3v1*k3v2**2*rankW/3 + 46*k3v1*k3v2*k3v3*rankW/3 + 24*k3v1*k3v2*k3v3 - 14*k3v1*k3v2*rankW/9 - 448*k3v1*k3v3**2*rankW/27 - 24*k3v1*k3v3**2 - 16*k3v1*k3v3*rankW/3 + 8*k3v1*k3v3 + 8*k3v1*k4v1*rankW/9 + 56*k3v1*k4v4*rankW/27 - 10*k3v1*rankW**2/27 - 16*k3v1*rankW/27 - k3v2**3*rankW/3 + k3v2**2*k3v3*rankW/3 - 8*k3v2**2*k3v3 + k3v2**2*rankW**2 + 229*k3v2**2*rankW/27 + 448*k3v2**2/9 + 1136*k3v2*k3v3**2*rankW/27 + 440*k3v2*k3v3**2/3 - 2*k3v2*k3v3*rankW**2 - 332*k3v2*k3v3*rankW/9 - 848*k3v2*k3v3/9 - 10*k3v2*k4v1*rankW/9 - 2*k3v2*k4v2*rankW - 160*k3v2*k4v4*rankW/27 + 112*k3v2*k4v4/9 - 4*k3v2*rankW**3/9 - 43*k3v2*rankW**2/54 - 11*k3v2*rankW/3 + 224*k3v2/9 - 448*k3v3**3*rankW/9 - 800*k3v3**3/3 + 91*k3v3**2*rankW**2/27 + 1756*k3v3**2*rankW/27 + 1112*k3v3**2/9 + 38*k3v3*k4v1*rankW/3 - 64*k3v3*k4v1 + 2*k3v3*k4v2*rankW + 856*k3v3*k4v4*rankW/27 + 592*k3v3*k4v4/9 + 4*k3v3*rankW**3/9 + 37*k3v3*rankW**2/18 + 301*k3v3*rankW/9 + 568*k3v3/9 + 2*k4v1*rankW**2/3 + 202*k4v1*rankW/9 + 160*k4v1/3 - 2*k4v2*rankW/3 - 14*k4v4*rankW**2/27 - 472*k4v4*rankW/27 - 272*k4v4/9 - 64*k5v4*rankW/3 - 128*k5v4/3 - 11*rankW**3/54 - 275*rankW**2/54 - 697*rankW/27 - 224/9",
+      "highest_variable_coefficient": "-64*(rankW + 2)/3",
+      "Wminus2": "-2*(27*k3v1**2*k3v2 - 27*k3v1**2*k3v3 + 9*k3v1**2 + 18*k3v1*k3v2**2 + 90*k3v1*k3v2*k3v3 - 42*k3v1*k3v2 - 124*k3v1*k3v3**2 - 252*k3v1*k3v3 + 24*k3v1*k4v1 + 56*k3v1*k4v4 + 4*k3v1 - 9*k3v2**3 + 117*k3v2**2*k3v3 - 497*k3v2**2 - 844*k3v2*k3v3**2 + 384*k3v2*k3v3 - 30*k3v2*k4v1 - 54*k3v2*k4v2 - 328*k3v2*k4v4 - 440*k3v2 + 2256*k3v3**3 - 94*k3v3**2 + 1206*k3v3*k4v1 + 54*k3v3*k4v2 - 32*k3v3*k4v4 - 12*k3v3 - 150*k4v1 - 18*k4v2 - 36*k4v4 - 108)/27"
+    },
+    {
+      "equation": "k3v1*k3v2*rankW**2 + 16*k3v1*k3v2*rankW/3 - 32*k3v1*k3v3**2*rankW/9 - k3v1*k3v3*rankW**2 - 8*k3v1*k3v3*rankW - 8*k3v1*k4v1*rankW/3 + 16*k3v1*k4v4*rankW/9 + 13*k3v1*rankW**2/9 + 40*k3v1*rankW/9 + k3v2**2*rankW**2 - 16*k3v2**2*rankW/9 + 256*k3v2**2/3 - 32*k3v2*k3v3**2*rankW/9 + 11*k3v2*k3v3*rankW**2 - 208*k3v2*k3v3*rankW/3 - 704*k3v2*k3v3/3 - 8*k3v2*k4v1*rankW/3 + 16*k3v2*k4v4*rankW/9 - 256*k3v2*k4v4/3 + 4*k3v2*rankW**3/3 + 32*k3v2*rankW**2/9 - 16*k3v2*rankW/3 + 32*k3v2 - 128*k3v3**3*rankW/3 + 256*k3v3**3 - 172*k3v3**2*rankW**2/9 + 200*k3v3**2*rankW/9 + 320*k3v3**2 - 32*k3v3*k4v1*rankW + 192*k3v3*k4v1 + 224*k3v3*k4v4*rankW/9 - 128*k3v3*k4v4/3 - 4*k3v3*rankW**3/3 - 3*k3v3*rankW**2 - 152*k3v3*rankW/3 - 96*k3v3 - 2*k4v1*rankW**2 + 80*k4v1*rankW/3 + 64*k4v1 + 14*k4v4*rankW**2/9 + 40*k4v4*rankW/9 - 128*k4v4/3 + 64*k5v4*rankW + 128*k5v4 + 11*rankW**3/18 + rankW**2/9 - 56*rankW/9 - 32/3",
+      "highest_variable_coefficient": "64*(rankW + 2)",
+      "Wminus2": "-4*(15*k3v1*k3v2 - 16*k3v1*k3v3**2 - 27*k3v1*k3v3 - 12*k3v1*k4v1 + 8*k3v1*k4v4 + 7*k3v1 - 209*k3v2**2 - 16*k3v2*k3v3**2 + 117*k3v2*k3v3 - 12*k3v2*k4v1 + 200*k3v2*k4v4 - 104*k3v2 - 768*k3v3**3 - 448*k3v3**2 - 576*k3v3*k4v1 + 208*k3v3*k4v4 - 9*k3v3 - 6*k4v1 + 102*k4v4 + 6)/9"
+    }
+  ],
+  "elimination_relation": "32*(rankW + 2)*(18*k3v1**2*k3v2*rankW - 18*k3v1**2*k3v3*rankW + 6*k3v1**2*rankW + 12*k3v1*k3v2**2*rankW + 276*k3v1*k3v2*k3v3*rankW + 432*k3v1*k3v2*k3v3 + 6*k3v1*k3v2*rankW**2 + 4*k3v1*k3v2*rankW - 320*k3v1*k3v3**2*rankW - 432*k3v1*k3v3**2 - 6*k3v1*k3v3*rankW**2 - 144*k3v1*k3v3*rankW + 144*k3v1*k3v3 + 48*k3v1*k4v4*rankW + 2*k3v1*rankW**2 + 16*k3v1*rankW - 6*k3v2**3*rankW + 6*k3v2**2*k3v3*rankW - 144*k3v2**2*k3v3 + 24*k3v2**2*rankW**2 + 142*k3v2**2*rankW + 1408*k3v2**2 + 736*k3v2*k3v3**2*rankW + 2640*k3v2*k3v3**2 + 30*k3v2*k3v3*rankW**2 - 1080*k3v2*k3v3*rankW - 3104*k3v2*k3v3 - 36*k3v2*k4v1*rankW - 36*k3v2*k4v2*rankW - 96*k3v2*k4v4*rankW - 288*k3v2*k4v4 + 7*k3v2*rankW**2 - 98*k3v2*rankW + 640*k3v2 - 1152*k3v3**3*rankW - 3264*k3v3**3 - 54*k3v3**2*rankW**2 + 1304*k3v3**2*rankW + 4144*k3v3**2 + 36*k3v3*k4v1*rankW + 36*k3v3*k4v2*rankW + 720*k3v3*k4v4*rankW + 928*k3v3*k4v4 + 19*k3v3*rankW**2 + 298*k3v3*rankW + 560*k3v3 + 564*k4v1*rankW + 1344*k4v1 - 12*k4v2*rankW - 288*k4v4*rankW - 800*k4v4 - 91*rankW**2 - 502*rankW - 512)/9",
+  "seconds": 0.565636396408081,
+  "Wminus2_real_stage7_point": {
+    "k4v1": "1",
+    "k4v2": "-43/3",
+    "rankW": "-2",
+    "iv_rankW": "-1/2"
+  },
+  "stage7_original_rows_at_point_zero": true
+}

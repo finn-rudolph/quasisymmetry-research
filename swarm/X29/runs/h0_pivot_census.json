@@ -1,0 +1,184 @@
+{
+  "source": "swarm/X29/runs/h0_1_p32003_L11.json",
+  "variables": [
+    {
+      "variable": "k3v1",
+      "max_degree": 7,
+      "linear_occurrences": 5,
+      "small_coefficients": [
+        "14220*k3v3^3*rankW + k3v2*k3v3*rankW^2 + 32002*k3v3^2*rankW^2 + 10673*k3v2*k3v3*rankW + 31995*k3v3^2*rankW + 10665*k3v3*k4v1*rankW + 24893*k3v3*k4v4*rankW + 14225*k3v3*rankW^2 + 14228*k3v3*rankW",
+        "14220*k3v3^2*k4v4*rankW + k3v2*k4v4*rankW^2 + 32002*k3v3*k4v4*rankW^2 + 10673*k3v2*k4v4*rankW + 31995*k3v3*k4v4*rankW + 10665*k4v1*k4v4*rankW + 24893*k4v4^2*rankW + 14225*k4v4*rankW^2 + 14228*k4v4*rankW",
+        "14220*k3v3^2*rankW + k3v2*rankW^2 + 32002*k3v3*rankW^2 + 10673*k3v2*rankW + 31995*k3v3*rankW + 10665*k4v1*rankW + 24893*k4v4*rankW + 14225*rankW^2 + 14228*rankW"
+      ]
+    },
+    {
+      "variable": "k3v2",
+      "max_degree": 7,
+      "linear_occurrences": 0,
+      "small_coefficients": []
+    },
+    {
+      "variable": "k3v3",
+      "max_degree": 7,
+      "linear_occurrences": 0,
+      "small_coefficients": []
+    },
+    {
+      "variable": "k4v1",
+      "max_degree": 3,
+      "linear_occurrences": 13,
+      "small_coefficients": [
+        "2955*k3v1*k3v3*rankW + 4307*k3v2*k3v3*rankW + 2105*k3v3^2*rankW + 10217*k3v3*rankW^2 + 11261*k3v3^2 + 2607*k3v3*rankW + 17285*k3v3",
+        "28448*k3v1*k3v3*rankW + 28446*k3v2*k3v3*rankW + 21348*k3v3^2*rankW + 21336*k3v3*rankW^2 + 31939*k3v3^2 + 14246*k3v3*rankW + 10721*k3v3",
+        "28448*k3v1*k3v3*rankW + 28446*k3v2*k3v3*rankW + 21348*k3v3^2*rankW + 21336*k3v3*rankW^2 + 31939*k3v3^2 + 14246*k3v3*rankW + 10721*k3v3"
+      ]
+    },
+    {
+      "variable": "k4v2",
+      "max_degree": 3,
+      "linear_occurrences": 10,
+      "small_coefficients": [
+        "1352*k3v2*k3v3*rankW + 30651*k3v3^2*rankW + 21786*k3v3*rankW",
+        "32001*k3v2*k3v3*rankW + 2*k3v3^2*rankW + 10667*k3v3*rankW",
+        "32001*k3v2*k3v3*rankW + 2*k3v3^2*rankW + 10667*k3v3*rankW"
+      ]
+    },
+    {
+      "variable": "k4v4",
+      "max_degree": 3,
+      "linear_occurrences": 11,
+      "small_coefficients": [
+        "6895*k3v1*k3v3*rankW + 12303*k3v2*k3v3*rankW + 9386*k3v3^2*rankW + 6277*k3v3*rankW^2 + 9367*k3v2*k3v3 + 26652*k3v3^2 + 5891*k3v3*rankW + 27542*k3v3",
+        "23708*k3v1*k3v3*rankW + 23700*k3v2*k3v3*rankW + 1217*k3v3^2*rankW + 26076*k3v3*rankW^2 + 14236*k3v2*k3v3 + 24957*k3v3^2 + 5909*k3v3*rankW + 24861*k3v3",
+        "23708*k3v1*k3v3*rankW + 23700*k3v2*k3v3*rankW + 1217*k3v3^2*rankW + 26076*k3v3*rankW^2 + 14236*k3v2*k3v3 + 24957*k3v3^2 + 5909*k3v3*rankW + 24861*k3v3"
+      ]
+    },
+    {
+      "variable": "k5v1",
+      "max_degree": 2,
+      "linear_occurrences": 37,
+      "small_coefficients": [
+        "256*rankW + 11265",
+        "31907*k3v3*rankW + 15*rankW^2 + 31491*k3v2 + 256*k3v3 + 928*rankW + 1584",
+        "4*k3v1*rankW + 4*k3v2*rankW + 48*k3v3*rankW + 3*rankW^2 + 31843*k3v3 + 10809*rankW + 25229"
+      ]
+    },
+    {
+      "variable": "k5v4",
+      "max_degree": 2,
+      "linear_occurrences": 28,
+      "small_coefficients": [
+        "25089*k3v3*rankW + 18175*k3v3",
+        "21314*k3v3*rankW + 10625*k3v3",
+        "21314*k3v3*rankW + 10625*k3v3"
+      ]
+    },
+    {
+      "variable": "k6v1",
+      "max_degree": 1,
+      "linear_occurrences": 48,
+      "small_coefficients": [
+        "7638*k3v1*rankW + 7638*k3v2*rankW + 27650*k3v3*rankW + 21730*rankW^2 + 11539*k3v3 + 1593*rankW + 18449",
+        "28316*k3v1*rankW + 28316*k3v2*rankW + 19762*k3v3*rankW + 21237*rankW^2 + 15197*k3v3 + 5753*rankW + 31072",
+        "17330*k3v1*rankW + 17330*k3v2*rankW + 15942*k3v3*rankW + 28999*rankW^2 + 1785*k3v3 + 17687*rankW + 15929"
+      ]
+    },
+    {
+      "variable": "k6v5",
+      "max_degree": 1,
+      "linear_occurrences": 50,
+      "small_coefficients": [
+        "24*rankW + 48",
+        "256*k3v3 + 31995*rankW + 32",
+        "21600*k3v1*rankW + 21600*k3v2*rankW + 806*k3v3*rankW + 31637*rankW^2 + 27954*k3v2 + 13513*k3v3 + 31136*rankW + 5454"
+      ]
+    },
+    {
+      "variable": "k7v1",
+      "max_degree": 1,
+      "linear_occurrences": 18,
+      "small_coefficients": [
+        "1307*rankW + 24385",
+        "21911*k3v1*rankW + 21911*k3v2*rankW + 6908*k3v3*rankW + 24434*rankW^2 + 12349*rankW",
+        "10288*k3v1*rankW + 10288*k3v2*rankW + 27447*k3v3*rankW + 7716*rankW^2 + 19059*rankW"
+      ]
+    },
+    {
+      "variable": "k7v5",
+      "max_degree": 1,
+      "linear_occurrences": 48,
+      "small_coefficients": [
+        "13059*rankW + 26118",
+        "4720*rankW + 9440",
+        "16180*rankW + 357"
+      ]
+    },
+    {
+      "variable": "k8v1",
+      "max_degree": 1,
+      "linear_occurrences": 14,
+      "small_coefficients": [
+        "4659*k3v1*rankW + 4659*k3v2*rankW + 23905*k3v3*rankW + 11495*rankW^2 + 22984*k3v3 + 16501*rankW + 18608",
+        "20948*k3v1*rankW + 20948*k3v2*rankW + 27355*k3v3*rankW + 15711*rankW^2 + 30477*k3v3 + 23983*rankW + 13849",
+        "4865*k3v1*rankW + 4865*k3v2*rankW + 26377*k3v3*rankW + 27651*rankW^2 + 24914*k3v3 + 2879*rankW + 21453"
+      ]
+    },
+    {
+      "variable": "k8v6",
+      "max_degree": 1,
+      "linear_occurrences": 17,
+      "small_coefficients": [
+        "22703*rankW + 13403",
+        "28549*rankW + 25095",
+        "2278*rankW + 4556"
+      ]
+    },
+    {
+      "variable": "k9v6",
+      "max_degree": 1,
+      "linear_occurrences": 14,
+      "small_coefficients": [
+        "389*rankW + 778",
+        "18592*rankW + 5181",
+        "22504*rankW + 13005"
+      ]
+    }
+  ],
+  "Wminus2": {
+    "equations": 64,
+    "active": 14,
+    "variables": [
+      "k3v1",
+      "k3v2",
+      "k3v3",
+      "k4v1",
+      "k4v2",
+      "k4v4",
+      "k5v1",
+      "k5v4",
+      "k6v1",
+      "k6v5",
+      "k7v1",
+      "k7v5",
+      "k8v1",
+      "k8v6"
+    ],
+    "terms": 17201,
+    "max_degree": 7,
+    "immediate_constant_affine_pivots": [
+      {
+        "variable": "k5v1",
+        "specialized_row": 53,
+        "coefficient": "10753",
+        "terms": 71
+      },
+      {
+        "variable": "k7v1",
+        "specialized_row": 18,
+        "coefficient": "21771",
+        "terms": 286
+      }
+    ]
+  },
+  "seconds": 0.6710898876190186
+}

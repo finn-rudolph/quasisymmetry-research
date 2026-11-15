@@ -58,8 +58,8 @@ not. With no queue file the exporter performs only the requested model.
 
 The original and alternate fixed-a0 L10 rational `lift` attempts timed
 out180s. `modular_bezout.py` verifies each modular lift independently;
-`continue_modular_certificate.py` extends the prime list. Only a literal
-verified Q identity is accepted. The recorded86-prime/2514-bit attempt
+`continue_modular_certificate.py` extends the prime list. This route accepts
+only a literal verified Q identity. The recorded86-prime/2514-bit attempt
 did not recover one. `crt_diagnostic.py` and `support_census.py` explain
 why modular agreement is not promoted to a Q exclusion.
 
@@ -69,6 +69,30 @@ over one finite field proves full row rank over Q, hence proves that1
 belongs to the rational ideal. A deficient rank alone proves neither
 consistency nor inconsistency over Q. Read the actual run status and
 written proof before citing any conclusion from this route.
+
+The successful alternative is a complete **exact rational left-kernel
+certificate**. The saved matrix rank is2614, with151 normalized rational
+left relations. Every relation is verified against every column and the
+constant right-hand side. The same run independently rechecks the nonzero
+2614-square modular minor. These checks prove rational consistency and
+thus the unit ideal without storing huge primal Bezout multipliers.
+Fourteen large primes (419bits) sufficed to reconstruct the dual basis;
+the subsequent Q products, rather than reconstruction alone, prove it.
+See `rational_exclusion.md` and `dual_certificate.md` for the full proof.
+
+```sh
+SW_TIMEOUT=60 SW_MEM_GB=4 swarm/sw run X29 swarm/X29/dual_certificate.py swarm/X29/runs/a0_alt_fixed_support_p32003.json --tag a0_alt_dual --verify-only > swarm/X29/runs/a0_alt_dual_verify.txt 2>&1
+```
+
+To recreate the exact-Q five-variable source model, specialize the saved
+line model with the reversible compactor:
+
+```sh
+SW_TIMEOUT=60 SW_MEM_GB=4 swarm/sw run X29 swarm/X29/compact_model.py swarm/X29/runs/a0_s_Q_L10.json --specialize s=3/2 --tag a0_alt_Q_L10 > swarm/X29/runs/a0_alt_Q_L10_compact_driver.txt 2>&1
+```
+
+This fixed slice is (a,h,k,r,t)=(0,1,1,2,1), W=-4. The Q certificate
+does not apply to other fibers of the parameter line.
 
 ## Incomplete two-parameter model
 

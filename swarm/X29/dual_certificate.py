@@ -51,18 +51,48 @@ def input_columns(base):
     assert not model.get('prime', 0)
     strings = equations(model)
     assert hashlib.sha256(json.dumps(strings).encode()).hexdigest() == base['input_sha256']
+    assert len(base['names']) == len(set(base['names']))
+    assert set(base['names']) == set(model['variables'])
     C = fmpq_mpoly_ctx.get(base['names'], ordering='degrevlex')
     polys = [fmpq_mpoly(e, C) for e in strings]
-    rowindex = {tuple(m): j for j, m in enumerate(base['row_monomials'])}
+    nvars = len(base['names'])
+    row_monomials = [tuple(m) for m in base['row_monomials']]
+    assert len(row_monomials) == base['rows']
+    assert all(len(m) == nvars and all(isinstance(e, int) and e >= 0 for e in m)
+               for m in row_monomials)
+    assert len(set(row_monomials)) == len(row_monomials)
+    assert row_monomials == sorted(row_monomials, key=lambda m: (sum(m), m))
+    rhs_row = base['constant_rhs_row']
+    assert isinstance(rhs_row, int) and 0 <= rhs_row < len(row_monomials)
+    assert row_monomials[rhs_row] == (0,)*nvars
+    assert len(base['columns']) == base['column_count']
+    descriptors = []
+    for descriptor in base['columns']:
+        i, m = descriptor['input_polynomial'], tuple(descriptor['multiplier_monomial'])
+        assert isinstance(i, int) and 1 <= i <= len(polys)
+        assert len(m) == nvars and all(isinstance(e, int) and e >= 0 for e in m)
+        descriptors.append((i, m))
+    assert len(set(descriptors)) == len(descriptors)
+    assert descriptors == sorted(descriptors, key=lambda item: (item[0], sum(item[1]), item[1]))
+    rank = base['rank_mod_prime']
+    for key, limit in [('pivot_row_indices', len(row_monomials)),
+                       ('pivot_column_indices', len(descriptors))]:
+        indices = base[key]
+        assert len(indices) == rank and len(set(indices)) == rank
+        assert all(isinstance(i, int) and 0 <= i < limit for i in indices)
+    rowindex = {m: j for j, m in enumerate(row_monomials)}
     terms = [[(tuple(map(int, m)), coefficient) for m, coefficient in f.to_dict().items()] for f in polys]
     columns = []
+    used_rows = {rhs_row}
     for descriptor in base['columns']:
         multiplier = descriptor['multiplier_monomial']
         entries = []
         for monomial, coefficient in terms[descriptor['input_polynomial']-1]:
             product = tuple(a+b for a, b in zip(multiplier, monomial))
             entries.append((rowindex[product], coefficient))
+            used_rows.add(rowindex[product])
         columns.append(entries)
+    assert used_rows == set(range(len(row_monomials)))
     return columns
 
 
@@ -88,6 +118,7 @@ def verify_left(basis, columns, nrows, prime=None):
     row_incidence = [[] for _ in range(nrows)]
     for i, vector in enumerate(basis):
         for row, value in vector.items():
+            assert isinstance(row, int) and 0 <= row < nrows
             if value:
                 row_incidence[row].append((i, value))
     cache = {}

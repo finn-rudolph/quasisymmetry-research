@@ -31,12 +31,19 @@ class PolynomialUnitModel(ParametricModel):
         self.X = [convert(f) for f in self.X]
         self.eqs = [convert(f) for f in self.eqs]
         self.a = convert(self.a)
-        symbols = {name: sp.Symbol(name) for name in self.free_parameters}
+        # rankW is an explicitly protected chart coordinate, just like a
+        # selected low parameter. Allow guards in it without pretending it
+        # is a second-jet parameter or opening arbitrary kernel variables.
+        self.polynomial_unit_coordinates = list(self.free_parameters)
+        if self.rankchart:
+            assert self.names.index('rankW') in self.protected
+            self.polynomial_unit_coordinates.append('rankW')
+        symbols = {name: sp.Symbol(name) for name in self.polynomial_unit_coordinates}
         self.extra_units = []
         for i, source in enumerate(self.unit_specs):
             expression = sp.sympify(source, locals=symbols)
             if not expression.free_symbols <= set(symbols.values()):
-                raise ValueError('unit polynomial must involve only independent low coordinates')
+                raise ValueError('unit polynomial must involve only independent low coordinates or protected rankW')
             pol = sp.Poly(expression, *symbols.values())
             if any(not c.is_Rational for c in pol.coeffs()):
                 raise ValueError('unit polynomial must have rational coefficients')
@@ -218,6 +225,7 @@ class PolynomialUnitModel(ParametricModel):
                 if power and self.names[j] not in data['variables']:
                     data['variables'].append(self.names[j])
         data['invariant_chart']['polynomial_units'] = [str(f) for f, iv in self.extra_units]
+        data['invariant_chart']['polynomial_unit_allowed_coordinates'] = self.polynomial_unit_coordinates
         data['invariant_chart']['polynomial_inverse_relations'] = [str(e) + '=0' for e in relations]
         data['invariant_chart']['inverse_relations'] += [str(e) + '=0' for e in relations]
         data['invariant_chart']['polynomial_unit_scope'] = (
@@ -240,7 +248,7 @@ def main():
     ap.add_argument('--full-final', action='store_true', help='reconstruct final level for audit rather than compatibility only')
     args = ap.parse_args()
     relations = dict(item.split('=', 1) for item in args.relations.split(';') if item)
-    M = PolynomialUnitModel(args.stage, args.pars.split(','), args.free.split(','), prime=args.prime,
+    M = PolynomialUnitModel(args.stage, args.pars.split(','), [v for v in args.free.split(',') if v], prime=args.prime,
                             localize=[s for s in args.localize.split(',') if s], relations=relations,
                             unit_polynomials=args.unit_polynomial)
     M.span = args.span

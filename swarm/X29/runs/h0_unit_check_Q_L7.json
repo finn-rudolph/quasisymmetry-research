@@ -1,0 +1,562 @@
+{
+  "prime": 0,
+  "pars": [
+    "1",
+    "0",
+    "1",
+    "1",
+    "1"
+  ],
+  "free2": false,
+  "chart_substitution": {
+    "description": "W=rankW via explicit relation and optional unit pivot; see pivot_records",
+    "substituted": true
+  },
+  "invert": [],
+  "fixed3": {},
+  "kernel_coordinates": {
+    "3": [
+      {
+        "name": "k3v0",
+        "column": 26,
+        "descriptor": [
+          "chi",
+          3,
+          15
+        ]
+      },
+      {
+        "name": "k3v1",
+        "column": 33,
+        "descriptor": [
+          "u",
+          3,
+          1,
+          4
+        ]
+      },
+      {
+        "name": "k3v2",
+        "column": 36,
+        "descriptor": [
+          "u",
+          3,
+          1,
+          7
+        ]
+      },
+      {
+        "name": "k3v3",
+        "column": 42,
+        "descriptor": [
+          "u",
+          3,
+          2,
+          7
+        ]
+      }
+    ],
+    "4": [
+      {
+        "name": "k4v0",
+        "column": 51,
+        "descriptor": [
+          "chi",
+          4,
+          22
+        ]
+      },
+      {
+        "name": "k4v1",
+        "column": 60,
+        "descriptor": [
+          "u",
+          4,
+          0,
+          16
+        ]
+      },
+      {
+        "name": "k4v2",
+        "column": 64,
+        "descriptor": [
+          "u",
+          4,
+          1,
+          10
+        ]
+      },
+      {
+        "name": "k4v3",
+        "column": 67,
+        "descriptor": [
+          "u",
+          4,
+          1,
+          13
+        ]
+      },
+      {
+        "name": "k4v4",
+        "column": 77,
+        "descriptor": [
+          "u",
+          4,
+          2,
+          13
+        ]
+      }
+    ],
+    "5": [
+      {
+        "name": "k5v0",
+        "column": 94,
+        "descriptor": [
+          "chi",
+          5,
+          35
+        ]
+      },
+      {
+        "name": "k5v1",
+        "column": 110,
+        "descriptor": [
+          "u",
+          5,
+          1,
+          20
+        ]
+      },
+      {
+        "name": "k5v2",
+        "column": 113,
+        "descriptor": [
+          "u",
+          5,
+          1,
+          23
+        ]
+      },
+      {
+        "name": "k5v3",
+        "column": 120,
+        "descriptor": [
+          "u",
+          5,
+          1,
+          30
+        ]
+      },
+      {
+        "name": "k5v4",
+        "column": 135,
+        "descriptor": [
+          "u",
+          5,
+          2,
+          30
+        ]
+      }
+    ],
+    "6": [
+      {
+        "name": "k6v0",
+        "column": 150,
+        "descriptor": [
+          "chi",
+          6,
+          46
+        ]
+      },
+      {
+        "name": "k6v1",
+        "column": 168,
+        "descriptor": [
+          "u",
+          6,
+          0,
+          50
+        ]
+      },
+      {
+        "name": "k6v2",
+        "column": 174,
+        "descriptor": [
+          "u",
+          6,
+          1,
+          35
+        ]
+      },
+      {
+        "name": "k6v3",
+        "column": 177,
+        "descriptor": [
+          "u",
+          6,
+          1,
+          38
+        ]
+      },
+      {
+        "name": "k6v4",
+        "column": 184,
+        "descriptor": [
+          "u",
+          6,
+          1,
+          45
+        ]
+      },
+      {
+        "name": "k6v5",
+        "column": 205,
+        "descriptor": [
+          "u",
+          6,
+          2,
+          45
+        ]
+      }
+    ],
+    "7": [
+      {
+        "name": "k7v0",
+        "column": 230,
+        "descriptor": [
+          "chi",
+          7,
+          63
+        ]
+      },
+      {
+        "name": "k7v1",
+        "column": 259,
+        "descriptor": [
+          "u",
+          7,
+          1,
+          56
+        ]
+      },
+      {
+        "name": "k7v2",
+        "column": 262,
+        "descriptor": [
+          "u",
+          7,
+          1,
+          59
+        ]
+      },
+      {
+        "name": "k7v3",
+        "column": 269,
+        "descriptor": [
+          "u",
+          7,
+          1,
+          66
+        ]
+      },
+      {
+        "name": "k7v4",
+        "column": 280,
+        "descriptor": [
+          "u",
+          7,
+          1,
+          77
+        ]
+      },
+      {
+        "name": "k7v5",
+        "column": 308,
+        "descriptor": [
+          "u",
+          7,
+          2,
+          77
+        ]
+      }
+    ]
+  },
+  "stage": 7,
+  "stats": [
+    {
+      "level": 3,
+      "compatibility_only": false,
+      "equations": 0,
+      "active": 0,
+      "substitutions": 0,
+      "max_degree": 0,
+      "terms": 0,
+      "Xterms": 24,
+      "seconds": 0.0022275447845458984
+    },
+    {
+      "level": 4,
+      "compatibility_only": false,
+      "equations": 0,
+      "active": 0,
+      "substitutions": 0,
+      "max_degree": 0,
+      "terms": 0,
+      "Xterms": 72,
+      "seconds": 0.0043103694915771484
+    },
+    {
+      "level": 5,
+      "compatibility_only": false,
+      "equations": 0,
+      "active": 0,
+      "substitutions": 2,
+      "max_degree": 0,
+      "terms": 0,
+      "Xterms": 295,
+      "seconds": 0.028743743896484375
+    },
+    {
+      "level": 6,
+      "compatibility_only": false,
+      "equations": 0,
+      "active": 0,
+      "substitutions": 2,
+      "max_degree": 0,
+      "terms": 0,
+      "Xterms": 1161,
+      "seconds": 0.07744002342224121
+    },
+    {
+      "level": 7,
+      "compatibility_only": false,
+      "equations": 1,
+      "active": 7,
+      "substitutions": 5,
+      "max_degree": 4,
+      "terms": 54,
+      "Xterms": 9561,
+      "seconds": 0.602808952331543
+    }
+  ],
+  "variables": [
+    "k3v1",
+    "k3v2",
+    "k3v3",
+    "k4v1",
+    "k4v2",
+    "k4v4",
+    "rankW",
+    "iv_rankW",
+    "iv_poly0"
+  ],
+  "equations": [
+    "k3v1^2*k3v2*rankW + 2/3*k3v1*k3v2^2*rankW - 1/3*k3v2^3*rankW - k3v1^2*k3v3*rankW + 46/3*k3v1*k3v2*k3v3*rankW + 1/3*k3v2^2*k3v3*rankW - 160/9*k3v1*k3v3^2*rankW + 368/9*k3v2*k3v3^2*rankW - 64*k3v3^3*rankW + 1/3*k3v1*k3v2*rankW^2 + 4/3*k3v2^2*rankW^2 - 1/3*k3v1*k3v3*rankW^2 + 5/3*k3v2*k3v3*rankW^2 - 3*k3v3^2*rankW^2 + 24*k3v1*k3v2*k3v3 - 8*k3v2^2*k3v3 - 24*k3v1*k3v3^2 + 440/3*k3v2*k3v3^2 - 544/3*k3v3^3 + 1/3*k3v1^2*rankW + 2/9*k3v1*k3v2*rankW + 71/9*k3v2^2*rankW - 8*k3v1*k3v3*rankW - 60*k3v2*k3v3*rankW + 652/9*k3v3^2*rankW - 2*k3v2*k4v1*rankW + 2*k3v3*k4v1*rankW - 2*k3v2*k4v2*rankW + 2*k3v3*k4v2*rankW + 8/3*k3v1*k4v4*rankW - 16/3*k3v2*k4v4*rankW + 40*k3v3*k4v4*rankW + 1/9*k3v1*rankW^2 + 7/18*k3v2*rankW^2 + 19/18*k3v3*rankW^2 + 704/9*k3v2^2 + 8*k3v1*k3v3 - 1552/9*k3v2*k3v3 + 2072/9*k3v3^2 - 16*k3v2*k4v4 + 464/9*k3v3*k4v4 + 8/9*k3v1*rankW - 49/9*k3v2*rankW + 149/9*k3v3*rankW + 94/3*k4v1*rankW - 2/3*k4v2*rankW - 16*k4v4*rankW - 91/18*rankW^2 + 320/9*k3v2 + 280/9*k3v3 + 224/3*k4v1 - 400/9*k4v4 - 251/9*rankW - 256/9",
+    "rankW*iv_rankW - 1",
+    "rankW*iv_poly0 + 2*iv_poly0 - 1"
+  ],
+  "ranktwo": "rankW",
+  "invariant_chart": {
+    "involution": "(x,y,z)->(x,-y,-z); chi odd; u anti-invariant",
+    "B0": [
+      0,
+      0,
+      1
+    ],
+    "u0": [
+      0,
+      "1",
+      1
+    ],
+    "freea": false,
+    "free2": false,
+    "unit_k": false,
+    "zero_h": false,
+    "strain_coordinates": false,
+    "generic_localization": false,
+    "low_parameter_names": [],
+    "low_parameter_note": "Only low_parameter_names are free; fixed_parameters are exact rational values.",
+    "localized_units": [
+      "rankW"
+    ],
+    "inverse_relations": [
+      "rankW*iv_rankW=1",
+      "rankW*iv_poly0 + 2*iv_poly0 - 1=0"
+    ],
+    "independent_low_coordinates": [],
+    "auxiliary_low_coordinates": [],
+    "selected_parameter_chart": true,
+    "fixed_parameters": {
+      "a": "1",
+      "h": "0",
+      "k": "1",
+      "r": "1",
+      "t": "1"
+    },
+    "affine_coordinate_relations": {},
+    "physical_low_map": {
+      "a": "1",
+      "h": "0",
+      "k": "1",
+      "r": "1",
+      "t": "1"
+    },
+    "a_zero_covered": false,
+    "symbol_denominators": {
+      "3": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "4": [
+        "1",
+        "12",
+        "2",
+        "3",
+        "4",
+        "6"
+      ],
+      "5": [
+        "1",
+        "12",
+        "2",
+        "24",
+        "3",
+        "4",
+        "5",
+        "6",
+        "8"
+      ],
+      "6": [
+        "1",
+        "10",
+        "12",
+        "120",
+        "2",
+        "20",
+        "24",
+        "3",
+        "30",
+        "4",
+        "40",
+        "5",
+        "6",
+        "60",
+        "8"
+      ],
+      "7": [
+        "1",
+        "10",
+        "12",
+        "120",
+        "15",
+        "2",
+        "20",
+        "24",
+        "3",
+        "30",
+        "4",
+        "40",
+        "5",
+        "6",
+        "60",
+        "7",
+        "8"
+      ]
+    },
+    "pivot_records": [
+      {
+        "level": 3,
+        "variable": "k3v0",
+        "coefficient": "-8",
+        "inverse": "-1/8",
+        "rhs_terms": 2,
+        "explicit_polynomial_unit_chart": true
+      },
+      {
+        "level": 5,
+        "variable": "k4v0",
+        "coefficient": "8",
+        "inverse": "1/8",
+        "rhs_terms": 7,
+        "explicit_polynomial_unit_chart": true
+      },
+      {
+        "level": 5,
+        "variable": "k4v3",
+        "coefficient": "-2",
+        "inverse": "-1/2",
+        "rhs_terms": 9,
+        "explicit_polynomial_unit_chart": true
+      },
+      {
+        "level": 6,
+        "variable": "k5v0",
+        "coefficient": "-64",
+        "inverse": "-1/64",
+        "rhs_terms": 22,
+        "explicit_polynomial_unit_chart": true
+      },
+      {
+        "level": 6,
+        "variable": "k5v3",
+        "coefficient": "-8",
+        "inverse": "-1/8",
+        "rhs_terms": 28,
+        "explicit_polynomial_unit_chart": true
+      },
+      {
+        "level": 7,
+        "variable": "k6v0",
+        "coefficient": "-48",
+        "inverse": "-1/48",
+        "rhs_terms": 64,
+        "explicit_polynomial_unit_chart": true
+      },
+      {
+        "level": 7,
+        "variable": "k5v4",
+        "coefficient": "-36*rankW - 72",
+        "inverse": "-1/36*iv_poly0",
+        "rhs_terms": 74,
+        "explicit_polynomial_unit_chart": true
+      },
+      {
+        "level": 7,
+        "variable": "k5v2",
+        "coefficient": "-1/12*rankW",
+        "inverse": "-12*iv_rankW",
+        "rhs_terms": 68,
+        "explicit_polynomial_unit_chart": true
+      },
+      {
+        "level": 7,
+        "variable": "k6v4",
+        "coefficient": "-4",
+        "inverse": "-1/4",
+        "rhs_terms": 143,
+        "explicit_polynomial_unit_chart": true
+      },
+      {
+        "level": 7,
+        "variable": "k6v3",
+        "coefficient": "-1",
+        "inverse": "-1",
+        "rhs_terms": 167,
+        "explicit_polynomial_unit_chart": true
+      }
+    ],
+    "projection_note": "Low parameters are protected from all affine substitutions.",
+    "polynomial_units": [
+      "rankW + 2"
+    ],
+    "polynomial_unit_allowed_coordinates": [
+      "rankW"
+    ],
+    "polynomial_inverse_relations": [
+      "rankW*iv_poly0 + 2*iv_poly0 - 1=0"
+    ],
+    "polynomial_unit_scope": "Only points where every displayed polynomial unit is nonzero. Its zero locus must be treated separately."
+  }
+}
