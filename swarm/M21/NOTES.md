@@ -38,6 +38,22 @@ structure of absorbed / non-absorbed conditions and the second-generation transf
   c(3-jet) = 0 (expected: the ridge junk J3) and otherwise only through a factor depending on the 2-jet alone.
   So the second-generation transfer HAS a real degeneracy hypersurface on U (to be identified in closed form).
 
+- **Pivots of the second generation identified (exact mod p, n = 6, two primes, 2 seeds; t2_jet2.py):** along random lines
+  in the 2-jet (level 1 fixed, 3-jet in Z_3) the determinantal divisor of the three-level block (levels n, n+1, n+2;
+  generic kernel K_{n+2} + J_{n+1}, i.e. no level-n direction survives) is exactly
+      W0 * disc(S|u0-perp) * disc(H|B0-perp)^2 * K_F^3,     degree 3 + 2 + 4 + 6 = 15,
+  W0 = det(grad F, grad G, B)(0);  disc(S|u0-perp) = M18's quadric (a^2+2)^2 s^2 + 4(a^2+1) t^2 (zero over R iff S(0) = 0);
+  disc(H|B0-perp) = (H11-H22)^2 + 4 H12^2 (zero over R iff the level surface of chi is umbilic at the point);
+  K_F = |B|^2 |grad_perp F|^2 (non-zero on U since G != 0).  Along lines in the level-3 data the divisor is W0 alone.
+  So on U with S(0) != 0 the only real degeneracy of the second-generation transfer is the umbilic locus (codim 2);
+  the rank-two condition W != 0 is the pivot that kills the ridge junk.  (pitfall met: the stage Jacobian is affine, not
+  linear, in X (div rows are constant); first runs had a spurious factor (1+t+t^2)^k.)
+  Conceptual reason for the W-pivot: in the picture M = Q x R (Q = space of field lines with the flux area form),
+  stream directions are Hamiltonian fields X_f on Q, the ridge junk is f = phi(F|_Q), and the next order of u(F) = 0
+  gives phi' {F_0, F_1} = 0 with {F_0, F_1} proportional to W.
+- Consequence (for the levels checked): at stage n+2 the level-n unknowns are uniquely determined by the lower levels
+  (the stage is affine in levels n..n+2, and the direction space projects to zero on level n).
+
 ## Plan
-1. Closed form of c(3-jet) (ridge) and of the 2-jet factor (isotropic junk); finite-type statement.
+1. Verify the pivots for n = 7, 8; write Lemma B (non-absorbed conditions) and the finite-type statement in theorem.md.
 2. What happens on the degeneracy hypersurface (third generation); exact reduced model of stage 10.

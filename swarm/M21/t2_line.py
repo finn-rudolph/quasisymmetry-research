@@ -102,3 +102,11 @@ g = Ds[0].gcd(Ds[1]).gcd(Ds[2])
 print('deg of determinants', [d.degree() for d in Ds], 'gcd degree', g.degree())
 print('factor pattern of D1:', [(f.degree(), m) for f, m in Ds[0].factor()[1]])
 print('factor pattern of gcd:', [(f.degree(), m) for f, m in g.factor()[1]] if g.degree() > 0 else 'const')
+# compare the root of the determinant with the root of W0(tau) = det(grad F, grad G, B)(0), affine in tau
+r = Ds[0].roots()
+print('root of det:', [int(x[0]) for x in r])
+bda = base_data(S3, Xa[:S3.nunk]); bdb = base_data(S3, Xb[:S3.nunk])
+Wa, Wb = bda['W0'], bdb['W0']
+# W(tau) = Wa + tau (Wb - Wa) = 0
+tw = (-Wa) * pow((Wb - Wa) % p, p - 2, p) % p
+print('root of W0(tau):', tw, ' G0 (indep of tau):', bda['G0'], bdb['G0'])
