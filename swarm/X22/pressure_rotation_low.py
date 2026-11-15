@@ -27,6 +27,17 @@ def main():
         C=np.asarray([[int(rr[i,S.nunk+j]) for j in range(T.shape[1])]
                       for i,pc in enumerate(piv) if pc>=S.nunk],dtype=np.int64)
         U=ns(C,p);I=T@U%p
+        # At the rational rotation seed k0=(0,12,0), curl k0=(0,0,12).
+        # The normalized gradient numerator has denominator C0 F0^2.
+        # Its derivative's denominator term drops out of k0.dot(delta curl k)
+        # because k0.dot(curl k0)=0. Up to a nonzero scalar the pitch
+        # variation is C0*F0*delta H_z + delta numerator_(x,z)
+        # - delta numerator_(z,x), where u=H/F.
+        _,grad,fields=ad_fields(S,X,I,full_gradient=True)
+        F0=int(fields['F'][0][0]);C0=6
+        pitch=(C0*F0*fields['H'][2][1][0]+grad[2]-grad[6])%p
+        dj=next(j for j,c in enumerate(S.cols) if c[0]=='d' and c[3]==0)
+        D0=I[dj]
         projections=[]
         for d in range(1,args.level+1):
             jj=[j for j,c in enumerate(S.cols) if c[1]<=d]
@@ -35,6 +46,8 @@ def main():
                                     D_profile_rank=rank(I[dd],p) if dd else 0))
         rec=dict(arithmetic='exact mod p; finite-jet evidence only',L=args.level,prime=p,
                  jacobian_rank=rA,TN=T.shape[1],mixed_rank=rm-rA,incidence=I.shape[1],
+                 pitch_rank=rank(pitch[None,:],p),D0_rank=rank(D0[None,:],p),
+                 pitch_D0_joint_rank=rank(np.asarray([pitch,D0]),p),
                  projections=projections,seconds=time.time()-start)
         records.append(rec);print(json.dumps(rec),flush=True)
         Path(f'swarm/X22/runs/pressure_rotation_low_L{args.level}.json').write_text(json.dumps(records,indent=2)+'\n')

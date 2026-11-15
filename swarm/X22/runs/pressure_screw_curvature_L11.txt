@@ -1,0 +1,4 @@
+symmetric curve all equations verified 11 32003 0.069
+{"case": "translation", "L": 11, "prime": 32003, "arithmetic": "exact mod p", "jacobian_rank": 1173, "tangent_dimension": 68, "mixed_total_rank": 1195, "mixed_pure_total_rank": 1196, "mixed_pure_curvature_total_rank": 1197, "symmetric_curve_order2_verified": true, "first_mode_correction_verified": true, "all_cubic_terms_included": true, "seconds": 2.857}
+symmetric curve all equations verified 11 32009 0.069
+{"case": "translation", "L": 11, "prime": 32009, "arithmetic": "exact mod p", "jacobian_rank": 1173, "tangent_dimension": 68, "mixed_total_rank": 1195, "mixed_pure_total_rank": 1196, "mixed_pure_curvature_total_rank": 1197, "symmetric_curve_order2_verified": true, "first_mode_correction_verified": true, "all_cubic_terms_included": true, "seconds": 2.799}

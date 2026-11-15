@@ -1,0 +1,8 @@
+Q symmetric curve verified 0.769
+Q AD profiles assembled
+Q Jacobian 1173 TN 68 21.261
+Q AD profiles assembled
+Q first correction and full cubic curvature verified 54.578
+{"case": "translation", "L": 11, "arithmetic": "exact Q", "jacobian_rank": 1173, "tangent_dimension": 68, "mixed_total_rank": 1195, "mixed_pure_total_rank": 1196, "mixed_pure_curvature_total_rank": 1197, "symmetric_curve_order2_verified": true, "first_mode_correction_verified": true, "all_cubic_terms_included": true, "seconds": 134.432}
+independent modular full-column audit passed 32003 135.811
+independent modular full-column audit passed 32009 137.125

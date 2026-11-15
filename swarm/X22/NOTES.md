@@ -92,6 +92,29 @@ I=1+psi, P=(1+2h)(1-I²)/2, C=-1-2h+2p,D=1.
 Delegated modular curvature code will retain the MHS THIRD derivative
 via direct [h² epsilon] coefficient extraction, not use the vacuum formula.
 
+## Round 4: pressure translation closure in progress
+
+The corrected first screw pair is UNIVERSAL for any invariant strain mode
+at any translation symmetric MHS background, with arbitrary flux/current
+profiles. Written proof (including finite residual/lift/tail order bounds):
+`pressure_reduction.md`, Section5. Independent symbolic audit passes.
+It supplies the persistent incidence tangent across X20's entire
+45-dimensional D11, including its extra finite pressure coefficient.
+
+Modular full third-derivative curvature atL11 gives the new rank chain
+1173/1195/1196/1197 at both32003/32009. The actual symmetric screw curve
+passes EVERY equation through h², and the mixed mode equation throughh.
+`pressure_screw_curvature.py`, `runs/pressure_screw_curvature_L11.*`.
+Exact-Q promotion is currently running under the wrapper; do not end
+while it runs. Geometry is being written in `pressure_geometry.md`.
+
+Rotational low drift follow-up (modular L14): pitch and D0 projections
+each have rank1, their JOINT rank is1. Thus one low drift couples screw
+pitch to parallel-current change; another has neither. A homogeneous
+quadratic-surface family is being examined for that remaining low drift.
+The older fixed-hyperboloid variable-stream ansatz was already excluded
+by X20 and will not be repeated.
+
 ## Known limits to preserve
 
 Finite jets are not fields. A finite modular rank gives a rational LOWER

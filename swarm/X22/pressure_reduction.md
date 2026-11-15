@@ -1,12 +1,11 @@
-# X22 pressure reductions: two routes excluded
+# X22 pressure reductions: translation pressure deformation identities
 
 Evidence: **LEMMA, analytic proofs below; short exact symbolic check for
-Lemma 1.** Neither result proves nonlinear rigidity at the pressure seed.
-They exclude two specific ways to enlarge X20's persistent singular family.
-No nonsymmetric field, branch, or additional persistent family is claimed.
-
-Use X20's Gaussian translation seed at mu=1. In its harmonic coordinates,
-
+Lemma 1.** Lemma 1 excludes one proposed high pressure profile extension.
+Lemmas 2-3 construct an all-spatial-orders first screw background/mode
+pair, with a finite-order version across X20's enlarged persistent family.
+They do not alone prove nonlinear rigidity or construct a nonsymmetric
+field or a nonlinear exceptional screw family.
     w=H+iT, s=1-T, I=1+s=2-T,
     q=dw/dzeta=exp((w^2-(1+i)^2)/2), Q=|q|^2,
     zeta=x+i y, zeta(1+i)=0, K=partial_z,
@@ -210,7 +209,7 @@ the screw parameter. Such an extension is the needed next question.
 
 ## 4. Audit correction and remaining question
 
-An earlier, uncommitted version of Section 3 incorrectly excluded the
+An earlier draft of Section 3 incorrectly excluded the
 screw direction. It omitted the z derivative of `delta(v.K)` and thereby
 introduced a spurious `-|rvec|^2/2` in delta R. The independent X22
 vacuum_profiles audit identified the missing term, then supplied the
@@ -225,3 +224,179 @@ independently locate this missing direction. Neither the first pair nor
 finite incidence ranks produce the persistent nonlinear singular family
 needed for division. The nonlinear pressure rigidity/branch question
 remains open.
+
+## 5. Universal first twist lemma (the full exceptional base is covered)
+
+The Gaussian formula in Lemma 2 is a special case of the following
+stronger identity. This removes any restriction to kappa=0 or a constant
+separation factor in X17's harmonic family.
+
+**Lemma 3.** Let an arbitrary analytic translation-symmetric MHS
+background have the normalized representation
+
+    K0=partial_z, g=grad_2 s, hvec=Jg,
+    B0=(hvec,I(s)), Delta_2 s+P'(s)+I(s)I'(s)=0.
+
+Suppose `v0=(a,R(s))` is invariant, `div_2 a=0`, and `S_v0 B0=0`.
+Choose an analytic planar stream function eta with `a=J grad_2 eta`.
+No harmonicity of s or special current profile is assumed.
+
+There is a formal first-order screw deformation of the symmetric
+background with
+
+    K_epsilon=partial_z+epsilon Omega, Omega=J rvec,
+    I_epsilon=I, (delta P)'=-2I,
+    delta s on z=0 equal to zero,
+    B1 on z=0 equal to (I Omega,-rvec.g).            (11)
+
+It extends to an actual analytic symmetric background family by solving
+the helical GS equation with these parameter-dependent analytic CK data.
+Only its first parameter derivative is specified in (11).
+
+An invariant first correction of its extra mode is explicitly
+
+    (v1)_perp=R Omega+z(Ja-Da Omega),
+    (v1)_z=2eta-a.Omega-z Omega.grad_2 R.            (12)
+
+It obeys the three identities (8). Thus **every** translation-symmetric
+background with an invariant strain mode has an all-order-in-space first
+screw incidence direction. This includes arbitrary I and the entire
+seven-profile X17 separated harmonic family, not only its Gaussian point.
+
+**Proof.** Local existence of eta follows from `div a=0`, since
+`-Ja` is curl free. Screw invariance determines the first spatial z
+derivatives of B1. Direct differentiation gives
+
+    (curl B1)_perp=(Delta_2 s)Omega,
+    (curl B1)_z=2I+I' rvec.g.                      (13)
+
+For example the planar expression is
+`(J Hess(s)+Hess(s)J)rvec=(Delta s)Omega`.
+The derivative of `curl B=-P'K-I'B` with I fixed is
+
+    -(delta P)' K0-P' Omega-I' B1.
+
+Equations (11), the base GS equation, and (13) make these expressions
+identical. The magnetic cross/dot/divergence identities follow from the
+helical representation. Hence the first flux correction zero has zero
+source in the linearized quotient GS equation; zero CK data select it,
+and analytic CK supplies an actual background family with that tangent.
+
+Formula (12) gives `[K0,v1]+[Omega,v0]=0` directly. Its divergence is zero:
+`div_2(R Omega)=R' g.Omega` cancels the z derivative of the last component,
+and `div_2(Ja-Da Omega)=0` because the planar rotation preserves the
+Euclidean divergence and div a=0.
+
+It remains to check the first strain residual on z=0. Let A=sym(Da).
+The first correction there has
+
+    W=(v1)_perp=R Omega, c=(v1)_z=2eta-a.Omega,
+    partial_z(v1)_perp=Ja-Da Omega,
+    partial_z(v1)_z=-R' Omega.g,
+    grad_2 c=-2Ja+Ja-(Da)^T Omega
+             =-Ja-(Da)^T Omega.
+
+Thus its mixed planar/z strain block is `-A Omega`, while its planar
+strain block is
+`(Omega tensor grad R+grad R tensor Omega)/2`.
+The planar component of `S_v1 B0+S_v0 B1` is
+
+    (R'/2)g(Omega.hvec)-I A Omega
+            +I A Omega-(R'/2)g(rvec.g)=0,
+
+because `Omega.hvec=rvec.g`. Its vertical component is
+
+    -hvec.A Omega-I R' Omega.g+(I R'/2)g.Omega
+       =-Omega.(A hvec+I R'g/2).                  (14)
+
+The parenthesis is exactly the planar component of `S_v0 B0`, so (14)
+vanishes. The base vertical strain equation is automatically satisfied
+because `hvec(R(s))=0`. Invariance of the full residual transports this
+identity away from z=0, proving (8). QED.
+
+### Finite-order version required for X20's added pressure coefficient
+
+Assume instead that v0 is analytic, invariant, has `div a=0` exactly,
+`v0_z=R(s)` exactly, and
+
+    S_v0 B0=O(|x|^(L-1)).                          (15)
+
+X20's `translation_finite_profile.md` constructs precisely these data.
+The same formulas (11)-(12) still apply. On z=0 the planar first residual
+is zero and (14) is the negative contraction of the base planar error
+with Omega. Since Omega vanishes to first order at the Taylor origin,
+this has order at least L. Away from z=0 the first residual is its
+screw-equivariant transport. Its z-linear term is
+`z[J E_perp-DE Omega]` (and the analogous scalar component), where E is
+the base error. Each term has order at least L: differentiation loses one
+order, multiplication by Omega restores it, and multiplication by z adds
+one. Thus the new mixed strain error is O(|x|^L). Divergence and the
+linearized invariance identities remain exact.
+
+Consequently (15) gives a valid stage-L extra mode over the dual-number
+screw deformation. The original O(|x|^(L-1)) base residual already passes
+stage L; its first screw derivative passes at least the same order.
+X20's finite lifting argument (`translation_finite_profile.md`, Section
+3) is algebraic in these identities plus an analytic elliptic CK solve,
+and therefore applies over the dual numbers as well. This produces the
+full mixed original-Cartesian stage-L kernel equation, not merely the
+strain subsystem. No extra spatial convergence assumption is being added:
+the finite invariant witness is already an analytic polynomial/profile
+construction, and the exact symmetric background is supplied by CK.
+
+### Relation to the persistent tails
+
+The stage-(L-2) exceptional base in X20, including its extra finite
+pressure coefficient, has an analytic screw incidence lift by this
+lemma. Its level-one submersion persists over the dual numbers, so the
+extra mode can still be normalized to have zero level one by subtracting
+a tangent to the symmetric base. Such subtraction preserves its strain.
+
+X20's seven-dimensional persistent penultimate space and all L+7 top
+symbol directions are constructed using constant-rank analytic right
+inverses and identities valid for every symmetric second jet. Their
+proof can therefore be differentiated in this screw parameter. This
+extends the first screw incidence direction across the entire constructed
+D_L of dimension 2L+23. Its low magnetic Killing gradient has a nonzero
+axial rotational derivative, whereas all tangents to D_L have zero
+magnetic Killing gradient because their low symmetric base is a
+translation. It is consequently transverse to D_L.
+
+This last observation constructs a **persistent tangent to the incidence
+condition**, not a new embedded family of actual exceptional points. A
+second-division argument needs the separately computed curvature and a
+careful finite-dimensional geometry step; this file does not infer that
+step from the parameter count alone.
+
+### Explicit finite lift defects for the nontranslation dual-number K
+
+For completeness the finite lift is valid for the screw generator, not
+only the explicit translation lift. At any symmetric analytic background
+with Killing K and ell=|K|^2, let div v=0 and E=S_v B be a possibly nonzero
+error. Choose q by `Kq=-v(psi)` and define b by X20's exact cross/dot
+formula (8) of `strain_reduction.md`. Direct differentiation of those
+identities, retaining E, gives
+
+    r:=[K,b]+[v,B]=-2(K.E)K/ell,
+    div b=-2(K.E)/ell,
+    e cross K=2[E-(K.E)K/ell],
+    e=curl b+P'v+P''qK+I'b+I''qB,
+    div e=I' div b.                               (16)
+
+Indeed the modified Lie-v dot identity is
+`K.[v,B]-B.[K,v]=I'v(psi)-2K.E`; its combination with the unchanged
+cross identity gives the first two formulas. The one-form identity
+`L_v B^flat+L_K b^flat=r^flat+2E^flat`, followed by Cartan's formula,
+gives the cross-force equation. Divergence uses the exact cross/dot
+relations and leaves only I' div b.
+
+If E has order L-1, then `e=cK+O(|x|^(L-1))`, and its divergence implies
+`Kc=O(|x|^(L-2))`. Therefore c has a K-invariant analytic extension whose
+jet agrees through degree L-2: use coordinates along the nonvanishing K
+flow and restrict to a transverse section through the Taylor origin.
+Solve X20's invariant elliptic quotient equation (13) to cancel that
+extension. The resulting e has order L-1, and div b also has order L-1,
+so every retained force/divergence row vanishes. The exact cross/dot
+relations give the pressure-tangency rows, and the QS variation has the
+same order as E. These arguments and their analytic right inverses work
+over the dual numbers, proving the finite lifting assertion used above.

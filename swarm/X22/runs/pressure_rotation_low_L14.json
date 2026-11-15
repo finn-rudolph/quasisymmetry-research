@@ -7,6 +7,9 @@
     "TN": 83,
     "mixed_rank": 45,
     "incidence": 38,
+    "pitch_rank": 1,
+    "D0_rank": 1,
+    "pitch_D0_joint_rank": 1,
     "projections": [
       {
         "level": 1,
@@ -79,7 +82,7 @@
         "D_profile_rank": 4
       }
     ],
-    "seconds": 7.821412801742554
+    "seconds": 8.267393350601196
   },
   {
     "arithmetic": "exact mod p; finite-jet evidence only",
@@ -89,6 +92,9 @@
     "TN": 83,
     "mixed_rank": 45,
     "incidence": 38,
+    "pitch_rank": 1,
+    "D0_rank": 1,
+    "pitch_D0_joint_rank": 1,
     "projections": [
       {
         "level": 1,
@@ -161,6 +167,6 @@
         "D_profile_rank": 4
       }
     ],
-    "seconds": 7.9380810260772705
+    "seconds": 8.574360609054565
   }
 ]
