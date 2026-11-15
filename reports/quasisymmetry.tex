@@ -61,6 +61,11 @@ The problem is open in the literature (checked up to November 2026). What was fo
       field while $\B$ itself is translation-invariant: so the formal jets of class (b) never end, and counting
       arguments can only exclude its magnetically non-symmetric part. Near precise QA the symmetry breaking falls
       like the fourth power of the radius (numerical, one basin): a near-axis obstruction.
+\item \emph{A fourth round} (Sec.~\ref{sec:round4}, in progress) proved local rigidity near regular symmetric
+      solutions as a theorem, for vacuum fields and for equilibria with pressure: a quasisymmetric equilibrium whose
+      Taylor coefficients at a point are close to those of a regular axisymmetric or helical one is symmetric. It
+      also found exceptional symmetric vacuum fields with non-symmetric first-order deformations to all orders
+      (rigid at the nonlinear level where decided; the axisymmetric case is open).
 \end{itemize}
 
 \section{Reformulations used}\label{sec:reform}
@@ -1092,6 +1097,76 @@ These were not report sentences at this snapshot; their corrected forms are used
 \item The near-axis fourth order (X8 unresolved), other QA/QH basins, and the rank-one exceptions X10 leaves open.
 \end{itemize}
 
+\section{Round 4, 15 November 2026: vacuum class (b) on the rank-two stratum, and near symmetry}\label{sec:round4}
+Four lanes attacked one question from different sides: does a vacuum class-(b) germ
+($\Delta\chi=0$, $\nabla\cdot\uu=0$, $[\uu,\nabla\chi]=0$, $\uu\cdot\nabla\chi=1$, $\B=\nabla\chi$) with $\uu$ not
+Killing exist at a point of $U=\{G\ne0,\ dF\wedge dG\ne0\}$, $F=|\B|^2$, $G=\B\cdot\nabla F$? Two Claude lanes (M20,
+M21, model Fable) work on structural routes and are still running; Codex lanes (model \texttt{gpt-6-astra}, reasoning
+effort ultra) took the near-symmetric regime and invariant solutions, and their follow-ups carried the method over to
+equilibria with pressure. The ended lanes covered here are X15--X18; X19 and X20 are running. Verdicts and reruns are in
+\path{swarm/ORCH/referee_round3.md}; shared background in \path{swarm/ORCH/vacuum_U_background.md}. Finite jets are
+not fields, and no torus is claimed anywhere below.
+
+\subsection{Proved and refereed}
+\begin{description}[style=nextline, leftmargin=1.5em, itemsep=3pt]
+\item[Rigidity near regular symmetric vacuum fields (X15, \path{theorem.md}).]
+Let $s$ be the stage-$L$ jet ($L\ge6$) of a symmetric solution at a point of $U$. The stage-$L$ jets whose
+$(L-2)$-projection is symmetric form an explicit smooth family $N_L$ of dimension
+$(2(L-2)+6)+7+(L+5)=3L+14$ (symmetric base, the kernel of M18's transfer, which has rank $L-3$ at zero strain, and the
+top symbol kernel). Hence $\operatorname{rank}J_L(s)\le n_L-(3L+14)$; where equality holds, the implicit-function
+theorem gives $Z_L=N_L$ near $s$, and every smooth or formal solution germ whose $L$-jet is close to $s$ is
+Euclidean-symmetric. Equality is certified exactly over $\mathbb Q$ at a rotation, a translation and M16's generic
+rotation seed for $L=9,10,11$ (ranks $553,736,954$), so the theorem covers neighbourhoods of an open dense part of
+the symmetric locus, including helices of small pitch. The linearised stage-10 conditions have rank exactly 12 there
+(resolving M16's ``12--13''). X15 also built exact stage-10 jets on $U$ arbitrarily close to symmetry that have no
+Euclidean Killing symmetry, non-symmetric only in their top two levels; they all fail at stage 11
+($[y^6z]\Phi_7=-20160\,t$). So a ``non-symmetric stage-10 jet'' must be judged by its low part, as M18 and X12 did.
+\item[Exceptional symmetric vacuum fields exist; rigidity still holds at the translation ones (X17).]
+The rank criterion fails at every order on explicit analytic symmetric backgrounds on $U$ that carry linearised
+non-symmetric deformations to all orders. Example (checked by hand): $\chi=z+\operatorname{Re}w$, $\uu=e_z$, where $w$
+inverts $\zeta=\int_{1+i}^{w}e^{-(t^2-(1+i)^2)/2}\,dt$ ($\zeta=x+iy$); the deformation
+$v_x+iv_y=-i\bar w/(2w')$, $v_z=\operatorname{Im}w$, $f=-z\operatorname{Im}w/2$ solves the full linearisation, with
+non-zero strain at the base point ($G=2$, $W=4$). Nevertheless the nonlinear problem is rigid there: a division
+argument along the 30-dimensional family of exceptional points inside $N_{10}$, with exact ranks
+$735/749/750$, gives $Z_{10}=N_{10}$ near the seed, excluding branches of any contact order; the same holds at 31
+certified seeds of a ten-parameter translation family. At the axisymmetric exception $\chi=\varphi+\operatorname{arsinh}(z/R)$
+(a six-parameter family) the linearisation has three non-Killing modes and every non-zero first variation is
+obstructed at second order (exact over $\mathbb Q$), but higher-contact branches are not excluded (open; lane X19).
+\item[Rigidity near regular symmetric equilibria with pressure (X18).]
+For M19's one-system with free $C(p),D(p)$ and $dp(0)\ne0$, $C(0)\ne0$, $G(0)\ne0$, $dF\wedge dG(0)\ne0$: symmetric
+equilibria are $p=P(\psi)$, $\B=(K\times\nabla\psi+I(\psi)K)/|K|^2$, $\uu=P'(\psi)K$ (generalised Grad--Shafranov),
+of jet dimension $4m+5$; the jets with symmetric $(L-2)$-projection form a family of dimension $5L+13$; where
+$\operatorname{rank}J_L=n_L-(5L+13)$, every nearby solution germ is Euclidean-symmetric. Certified exactly at an
+axisymmetric, two helical and a translation-symmetric seed ($L=9,10,11$; ranks $673,901,1174$). In words: a
+quasisymmetric equilibrium of class (b) whose Taylor coefficients to order $L$ at a point of $U$ are close enough to
+those of a regular axisymmetric or helical equilibrium is itself symmetric. ``Magnetically symmetric'' here means
+$\uu=a(p)K$ with $K$ Killing, i.e.\ $\uu$ Killing up to a flux function, as in X7.
+\item[Invariant solutions under non-isometric groups (X16).]
+Solutions invariant under an isometry combined with a rescaling of $\chi$, or under homotheties, have no Euclidean
+symmetry. The two-parameter case $\chi=r^m e^{k\varphi}f(\theta)$, $k\ne0$, has no witness at all: $HF/G^2$ ($H=\B\cdot
+\nabla G$) is invariant under both actions, the equations force it to be constant, and its values at the zeros of the
+angular ODE differ. More fundamentally, solutions equivariant under such a group cannot carry a compact regular flux
+surface (a divergence-theorem and orbit argument; in the homothety case the surface would be a sphere). Finite
+polynomial rotation/screw profiles, zero-drift translation scaling and degree-zero homogeneity are also excluded;
+the remaining reductions (translation with non-zero drift, non-polynomial profiles, other degrees, spirals) are open.
+\end{description}
+
+\subsection{Correction to the outcome}
+The outcome's statement that every first-order quasisymmetric deformation of an axisymmetric or helical equilibrium is
+symmetric was checked at specific seeds. It holds at regular symmetric points, where it is now part of a nonlinear
+theorem (X15, X18), but not everywhere: X17's axisymmetric vacuum background $\chi=\varphi+\operatorname{arsinh}(z/R)$
+on $U$ has three non-symmetric first-order deformations to all orders.
+
+\subsection{Open after round 4 (so far)}
+\begin{itemize}[itemsep=2pt]
+\item The exceptional symmetric data: higher-contact branches at the axisymmetric vacuum exception (X19, running);
+      exceptional equilibria with pressure, axisymmetric first (X20, running); a classification in both cases.
+\item Vacuum stage 10 and MHS stage 11 on $U$ away from symmetry (M20: intrinsic frame $(F,G,\chi)$ and formal
+      integrability; M21: identities among the 28 conditions; both running). X13's saved stage-10 models await a
+      big-memory node (\path{swarm/K1/MISSION.md}, for the MIT Engaging cluster).
+\item The strata $C(0)=0$, $dp(0)=0$, $G(0)=0$ and the rank-one stratum, outside the near-symmetry theorems.
+\end{itemize}
+
 \section{Files}
 \begin{center}
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.52\textwidth}>{\raggedright\arraybackslash}p{0.42\textwidth}}
@@ -1119,6 +1194,7 @@ The surface-free test and its runs are in \path{swarm/ORCH/}: \texttt{screen.py}
 \texttt{swarm/sw run L<n>}, those of L1 with \texttt{SW\_VENV=desc} in addition. The referee notes are in
 \path{swarm/ORCH/referee_round2.md}. Round 3 is in \path{swarm/M1/} to \path{swarm/M16/} (Claude lanes) and
 \path{swarm/X1/} to \path{swarm/X9/} (Codex lanes, run by \path{swarm/ORCH/codex_lane.sh}), each with
-\path{result.md}; its referee notes are in \path{swarm/ORCH/referee_round3.md}.
+\path{result.md}; its referee notes are in \path{swarm/ORCH/referee_round3.md}. Round 4 is in \path{swarm/X15/} to
+\path{swarm/X20/} and \path{swarm/M20/}, \path{swarm/M21/}, refereed in the same file.
 
 \end{document}
