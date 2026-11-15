@@ -1,0 +1,10 @@
+{
+  "source": "swarm/X12/runs/mf_fresh0.json",
+  "reason": "halve only K3 guard",
+  "thresholds": [
+    0.1254690123425195,
+    0.005304729935703634,
+    0.04132417546518566,
+    0.00376211478968114
+  ]
+}

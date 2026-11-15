@@ -1,0 +1,10 @@
+{
+  "source": "swarm/X12/runs/mf_s0_retry.json",
+  "reason": "release extra base-point strain floor; preserve G/cross/K3",
+  "thresholds": [
+    1e-08,
+    0.02028607434379659,
+    0.4263256573487038,
+    0.0024754348174708765
+  ]
+}

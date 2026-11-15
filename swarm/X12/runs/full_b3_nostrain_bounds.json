@@ -1,0 +1,10 @@
+{
+  "source": "swarm/X12/runs/full_b3.json",
+  "reason": "release extra base-point strain floor; preserve G/cross/K3",
+  "thresholds": [
+    1e-08,
+    0.1348989832832703,
+    0.17430181554732027,
+    0.0002906455244700335
+  ]
+}
