@@ -596,3 +596,33 @@ invariants of rank one), `check_reduction.py` (exact rotation/screw reduction): 
   rank-one boundary (d27: degree-4 magnetic ratio .0285 -> .00057, invariant cross .165 -> .041): the guarded searches
   were being pulled to the degenerate strata, not to a rank-two zero.
 - Open: full classification (rotation/screw MHS, constant-lambda force-free), the whole S_b in the jet spaces.
+
+## X10 (Codex; the rank-one stratum dF ^ dG = 0 on nested QS tori), ended 14 Nov
+
+Rerun here: `check_identities.py` (16 exact sympy checks, including the closed-line action sign and the ABC
+control with an interior maximum of F): ALL PASSED. Read `theorem.md` Theorems 1-4, Lemma 5, Theorem 6,
+Corollaries 7-8.
+
+- **Theorem 1 (rank one on a compact weak-QS torus fibration: either every torus is isodynamic, or all tori share
+  the same min and max of F): ACCEPTED, checked line by line.** At a maximiser on a torus where M' != 0, dF is a
+  non-zero multiple of dpsi and G = 0; the local ODE f' = g(f) (G = g(F) locally where dF != 0, g C^1) keeps the B-flow
+  in the maximiser set, u(F) = 0 keeps the u-flow in it, B and u span the torus, so the set is open and closed: the
+  torus would be isodynamic. Lipschitz envelopes and connectedness finish it. Smooth, no analyticity.
+- **Corollary 2 and Theorem 3 (regular closed axis, equilibrium with p = P(psi) incl. vacuum and force-free, C = u.B
+  = c(psi) C^1 up to the axis, or dense-line tori accumulating at the axis): ACCEPTED, checked.** On the axis u = hB
+  with h constant; h = 0 is excluded: L_perp = -J Q / b is invertible, dC = 0 gives t.Lr = 0, so u(F) = 0 forces
+  grad_perp F = 0 on the axis, and the normal part of (B.grad)B = grad(p + F/2) gives F kappa = 0, impossible on a
+  closed curve. So F is constant on the axis and the tori shrink to it: rank one is excluded unless isodynamic.
+- **Theorem 4 (vacuum shell, no axis needed): ACCEPTED** (Delta F = 2 sum |grad B_j|^2 >= 0; the common maximum of
+  Theorem 1 is an interior maximum of a subharmonic function).
+- **Lemma 5, Theorem 6 (analytic, P' != 0, no flux-C hypothesis), Corollary 7 (strong force-free): ACCEPTED in
+  outline** (the transport identity f_s = a(s) f_t continued analytically through turning points, the period and
+  action constancy, and A' = -T P' by Cartan's formula are right as sketched; the rational-direction argument in the
+  collar is right).
+- **Corollary 8: ACCEPTED.** In the proved settings, for analytic fields, U = {dF ^ dG != 0, G != 0} is open and dense.
+- **Consequence for the program:** with X7's Lemma 2, a toroidal analytic solution in the standard setting (regular
+  axis, flux-C or vacuum or P' != 0) has rank-two jets on an open dense set, and at such points a magnetic symmetry
+  forces u Killing. So the stage counts on the rank-two stratum (vacuum stage 10, MHS chart stage 11) are exactly
+  the relevant local questions, and the magnetically symmetric germs (X4, X7) are no loophole for the problem.
+- Open (as X10 states): weak force-free with u = 0 on the axis and C not a flux function with all nearby lines
+  closed; general MHS/force-free shells without an axis; non-analytic closed-line cases.
