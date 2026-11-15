@@ -2,7 +2,7 @@
 Arb midpoints drive a numerical linear solve, never an existence assertion.
 Every row, including all point equations, is independently recomputed after it.
 """
-import sys,json,time
+import sys,json,time,os
 from decimal import Decimal,getcontext
 import numpy as np
 from arb_tower import ArbTower
@@ -19,6 +19,14 @@ def dec(v):return Decimal(v.mid().str(digits+5,radius=False,more=True)) if hasat
 def arr(a):return np.array([dec(v) for v in a.ravel()],dtype=object).reshape(a.shape)
 def norm(v):return sum(a*a for a in v).sqrt()
 
+cache=None
+if os.environ.get('X1_INFL_CACHE','0')=='1':
+    assert K0>=42
+    from inflection_cache import make_cache,high_matrix
+    ref=ArbTower(N,43,pl,True,digits=digits+30)
+    cache=make_cache(ref,arr(remap(old,xf,ref)))
+    print('FIXED INFLECTION CACHE READY seconds',round(time.monotonic()-start,2),flush=True)
+
 for K in range(K0+1,target+1):
     t=time.monotonic();tw=ArbTower(N,K,pl,True,digits=digits+30)
     # New highest slots come from the Arb tower's scalar zero. Convert them
@@ -27,8 +35,13 @@ for K in range(K0+1,target+1):
     h=max(K-14,15,(K+14)//2+1)
     idx=np.array([tw.sl[nm].start+k for nm,sz in tw.lay
         if sz==K+1 and np.any(tw.free[tw.sl[nm]]) for k in range(h,K+1)])
-    D=np.zeros((tw.nfull,len(idx)),dtype=int);D[idx,np.arange(len(idx))]=1
-    r,J=tw.residual(xx,D);r,J=arr(r),arr(J)
+    if cache is not None:
+        cached_idx,J=high_matrix(tw,cache,h);assert np.array_equal(idx,cached_idx)
+        r,_=tw.residual(xx)
+    else:
+        D=np.zeros((tw.nfull,len(idx)),dtype=int);D[idx,np.arange(len(idx))]=1
+        r,J=tw.residual(xx,D)
+    r,J=arr(r),arr(J)
     rownorm=np.array([max(abs(v) for v in row) for row in J],dtype=object)
     live=rownorm>Decimal(10)**(-(digits//2));A=J[live];b=-r[live]
     rs=1/rownorm[live];A=A*rs[:,None];b=b*rs
