@@ -1,0 +1,57 @@
+{
+  "verified": true,
+  "prime": 101,
+  "raw_extraction_rows": 17,
+  "first_profile_identities": 11,
+  "quadratic_profile_identities": 6,
+  "minor_indices": [
+    0,
+    1,
+    2,
+    4
+  ],
+  "resultants": [
+    {
+      "pair": [
+        0,
+        1
+      ],
+      "exact_degree": 116,
+      "quotient_degree": 94,
+      "flint_to_stored_resultant_sign": 1
+    },
+    {
+      "pair": [
+        0,
+        2
+      ],
+      "exact_degree": 110,
+      "quotient_degree": 88,
+      "flint_to_stored_resultant_sign": -1
+    },
+    {
+      "pair": [
+        0,
+        4
+      ],
+      "exact_degree": 115,
+      "quotient_degree": 93,
+      "flint_to_stored_resultant_sign": -1
+    }
+  ],
+  "y1_specializations": [
+    {
+      "minor": 0,
+      "degree": 5,
+      "removed_x_power": 0
+    },
+    {
+      "minor": 1,
+      "degree": 6,
+      "removed_x_power": 0
+    }
+  ],
+  "conclusion": "exact characteristic-zero exclusion of reduced pure-torsion chart on x*y!=0",
+  "source_reduction_scope": "first-order uniqueness uses proved determinant chain in scope_chart_cover.md section3",
+  "seconds": 0.09954977035522461
+}

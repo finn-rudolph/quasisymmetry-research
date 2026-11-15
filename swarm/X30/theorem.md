@@ -79,6 +79,28 @@ Families pinned to a resonance require separate analysis.
 
 Complete proofs and qualifications: `scope_audit.md`.
 
+## A2. Pure torsion first variation, every nonzero eta
+
+**Proved over Q.** The pure-torsion theorem in Section A holds for every
+real eta*nu!=0, with the same unit circular base, stellarator symmetry,
+mode2, and particular-beta hypotheses. Arbitrary second-order geometry
+and scalar-profile corrections remain allowed. In normalized variables
+x=nu²,y=eta⁴ the retained necessary system has no complex zero with xy!=0.
+
+Every first-order scalar datum is uniquely rational in x,y with no
+additional denominator stratum. Four augmented minors of the six
+quadratic equations give three exact rational resultants in y. After
+removing their common boundary factor y^18*(y-1)^4, a degree-preserving
+mod101 Bezout identity proves that their quotients are coprime over Q.
+Thus a possible zero must have y=1; two specialized minors there are
+also coprime by a separate degree-preserving identity. The complete
+proof and exact coefficient records are `scope_torsion_global_theorem.md`
+and `runs/scope_torsion_global_certificate.json`.
+
+The finite Fourier-support extension applies when the top mode is2 and
+its curvature coefficient is zero while its torsion coefficient is nonzero.
+The nonzero-first-curvature charts for other eta remain separate questions.
+
 ## C. Exact all-eta rescaling and linear exceptional sets
 
 The invertible real rescaling for eta*nu!=0 uses

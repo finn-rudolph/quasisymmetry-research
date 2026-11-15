@@ -9,7 +9,7 @@ ap=argparse.ArgumentParser();ap.add_argument('charts',nargs='*',default=['except
 ap.add_argument('--seconds',type=int,default=90);a=ap.parse_args()
 sources={'exception2':'scope_exception2_system','pivotchart':'scope_pivotchart_system',
          'z0':'scope_z0_system','generic_h':'generic_h','torsion':'scope_torsion_reduced_system',
-         'exception1':'scope_exception1_system'}
+         'exception1':'scope_exception1_system','raw':'scope_eta_mode2_e2'}
 rows=[];start=time.time()
 for chart in a.charts:
  source='swarm/X30/runs/'+sources[chart]+'.ms'

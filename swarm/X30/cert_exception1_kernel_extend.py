@@ -1,7 +1,7 @@
 """Extend a Toeplitz kernel using small exact coefficient constraints."""
 import argparse,json,gzip,pathlib,time
 from flint import fmpq_mpoly_ctx,fmpq_mpoly,fmpq_mat
-ap=argparse.ArgumentParser();ap.add_argument('--order',type=int,default=20);ap.add_argument('--pair',default='012_013');a=ap.parse_args();b=pathlib.Path('swarm/X30/runs');r=json.load(open(b/('cert_exception1_mod_resultant_'+a.pair+'_p32003.json')));path=b/('cert_exception1_valuation_toeplitz_'+a.pair+'.json.gz');old=json.load(gzip.open(path,'rt'));rows=old.get('nullspace')
+ap=argparse.ArgumentParser();ap.add_argument('--order',type=int,default=20);ap.add_argument('--pair',default='012_013');ap.add_argument('--resume');a=ap.parse_args();b=pathlib.Path('swarm/X30/runs');r=json.load(open(b/('cert_exception1_mod_resultant_'+a.pair+'_p32003.json')));path=b/('cert_exception1_valuation_toeplitz_'+a.pair+'.json.gz');old=json.load(open(a.resume)) if a.resume else json.load(gzip.open(path,'rt'));rows=old.get('nullspace')
 if rows is None:rows=sum([json.load(gzip.open(p,'rt')) for p in old['nullspace_chunks']],[])
 V=fmpq_mat(rows);free=old['free_coordinates'];m0=old['order'];a.order=max(a.order,m0);N=old['dimension']//(m0+1);assert N==sum(r['bounds']['w_degrees']);Q=fmpq_mpoly_ctx.get(['q','x','y'],ordering='lex');F=[fmpq_mpoly(json.load(gzip.open(b/('cert_exception1_minor_'+p+'.json.gz'),'rt'))['resultant'],Q) for p in r['pairs']];m,n=r['bounds']['w_degrees'];u=r['bounds']['valuation_lower_negative']['row_potential'];v=r['bounds']['valuation_lower_negative']['column_potential'];lower=-r['bounds']['valuation_lower_negative']['value'];target=r['mod_valuation']-lower;start=time.time()
 assert all(V[i,j]==(k==j) for k,i in enumerate(free) for j in range(len(free)))
@@ -21,7 +21,13 @@ for k in range(m0+1):
  assert S==fmpq_mat(N,V.ncols())
 print('START_KERNEL',m0,V.ncols(),'target',target,'seconds',time.time()-start,flush=True)
 order=m0
-for order in range(m0+1,a.order+1):
+def checkpoint(order,V,free):
+ chunks=[]
+ for j in range(0,V.nrows(),10):
+  rows=[[str(V[i,c]) for c in range(V.ncols())] for i in range(j,min(j+10,V.nrows()))];cp=b/('cert_exception1_kernel_m'+str(order)+'_r'+str(j//10)+'.pkl');blob=gzip.compress(json.dumps(rows).encode(),compresslevel=1,mtime=0);assert len(blob)<1900000;cp.write_bytes(blob);chunks.append(str(cp))
+ meta={'pairs':r['pairs'],'dimension':V.nrows(),'order':order,'nullity':V.ncols(),'free_coordinates':free,'nullspace_chunks':chunks,'refined_valuation_lower':lower+V.ncols(),'mod_valuation':r['mod_valuation'],'valuation_attained':lower+V.ncols()==r['mod_valuation'],'cache_only':True}
+ (b/'cert_exception1_kernel_checkpoint.json').write_text(json.dumps(meta,indent=2));print('CHECKPOINT',order,'seconds',time.time()-start,flush=True)
+for order in range(m0+1,(m0 if V.ncols()==target else a.order)+1):
  oldk=V.ncols();R=fmpq_mat(N,oldk)
  for j in range(order):R+=As[order-j]*fmpq_mat([[V[j*N+i,c] for c in range(oldk)] for i in range(N)])
  W=fmpq_mat([[R[i,j] for j in range(oldk)]+[As[0][i,j] for j in range(N)] for i in range(N)]);WR,rank=W.rref();D=oldk+N;piv=[next(j for j in range(D) if WR[i,j]) for i in range(rank)];newfree=[j for j in range(D) if j not in piv];B=fmpq_mat(D,len(newfree))
@@ -32,6 +38,7 @@ for order in range(m0+1,a.order+1):
  top=V*fmpq_mat([[B[i,j] for j in range(len(newfree))] for i in range(oldk)]);V=fmpq_mat([[top[i,j] for j in range(len(newfree))] for i in range(top.nrows())]+[[B[oldk+i,j] for j in range(len(newfree))] for i in range(N)]);choices=free+list(range(order*N,(order+1)*N));free=[choices[j] for j in newfree]
  assert all(V[i,j]==(k==j) for k,i in enumerate(free) for j in range(len(free)))
  assert len(free)<=target;print('EXTEND',order,'nullity',len(free),'valuation',lower+len(free),'seconds',time.time()-start,flush=True)
+ checkpoint(order,V,free)
  if len(free)==target:break
 out={'pairs':r['pairs'],'dimension':V.nrows(),'order':order,'rank':V.nrows()-V.ncols(),'nullity':V.ncols(),'free_coordinates':free,'nullspace':[[str(V[i,j]) for j in range(V.ncols())] for i in range(V.nrows())],'refined_valuation_lower':lower+V.ncols(),'mod_valuation':r['mod_valuation'],'valuation_attained':lower+V.ncols()==r['mod_valuation'],'method':'exact incremental kernel extension'};raw=json.dumps(out).encode();data=gzip.compress(raw,mtime=0)
 if len(data)>=1900000:

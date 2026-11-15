@@ -3,7 +3,9 @@
 CLI: audit_normalized_generate.py [epsilon_max=1] [order_max=4] [nmode=2]
 Use U=eta*u_old,V=eta*v_old,Y=eta^2*Y_old and y=eta^4.
 The metric becomes diag(1,1/y,1), while the Jacobian is unchanged.
-P=p_old/eta^2 and P2=(p_psi)_r2/eta^4 are normalized pressure data.
+Original pressure coefficients satisfy P_old=eta^2*p and P2_old=eta^4*Q.
+Python locals P and P2 below denote the normalized symbols p and Q,
+respectively, so P=P_old/eta^2 and P2=P2_old/eta^4 in this implementation.
 All writes stay in swarm/X30/runs/audit_normalized*. No run at import.
 This computes conditions, not an inconsistency or existence certificate.
 """

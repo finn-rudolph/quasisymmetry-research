@@ -8,10 +8,12 @@ No exact nonsymmetric field and no universal field nonexistence theorem.
 
 Write only X30. Python only through `swarm/sw run X30`; parent alone syncs.
 No network/packages/direct git. One heavy process at a time, at most4GB.
-Current slot (21:08 UTC): certificate agent running <=60s incremental
-Toeplitz kernel for the all-eta D1=0 proof. Root next runs bounded sequential
-exception2/pivot/Z0/generic-h probes. cert_audit independently checks the new
-all-eta torsion certificate. Scope prepares other-mode generation, no heavy run.
+Current slot (21:12 UTC): root session63014 runs probe_charts.py sequentially
+on exception2,pivot/Z0/generic-h/raw at32003,65521, then Q if completed.
+Each modular cap90s,Q45s, whole runner1200s, all output probe_charts.txt.
+All-eta torsion independent audit PASS0.10s. D1 low-kernel certificate
+completed84s (order15 nullity75), proof/audit being assembled. Scope prepares
+other-mode generation; next slot after root probes. No other heavy run.
 Do not end with any running process. Do not write result.md until the lane ends.
 
 ## Proved results
@@ -38,8 +40,11 @@ Do not end with any running process. Do not write result.md until the lane ends.
    and highest-mode scope lemmas. All assertions retain formal/P5 limits.
 6. All-eta pure torsion: exact Q augmented-minor resultants have gcd
    y^18*(y-1)^4; y=1 is separately excluded by coprime specialized minors.
-   Compact certificate scope_torsion_global_certificate.json produced;
-   independent audit in progress. Formal n=2 particular-beta scope only.
+   Complete proof scope_torsion_global_theorem.md; compact certificate
+   scope_torsion_global_certificate.json. Independent audit_torsion_global.py
+   PASS0.10s:17 source extractions,11+6 substitutions,4 minors,3 exact Q
+   resultants, and both degree-preserving Bezout identities. Formal n=2
+   particular-beta scope only. All complex xy!=0 coefficient zeros excluded.
 
 ## Exact all-eta model and chart coverage
 
@@ -107,13 +112,16 @@ a cleanup command was rejected, not retried. Complete proof data are separate.
 After certificate releases: probe_charts.py runs bounded sequential
 exception2/pivot/Z0 and generic6vars probes at two primes then Q if feasible.
 D1 proof: exact first resultants, high-degree kernels complete; low-valuation
-kernel incomplete (full1275 square RREF timed out60s). Incremental extension
-uses <=75x150 matrices. Candidate residual factor3x-8 exactly verified;
-specialization x=8/3 forces y=0, excluded. No D1 Q lemma until kernel finished.
+kernel completed with75 columns at order15, proving valuation597. Full1275
+square RREF timed out60s; incremental <=75x150 matrices completed84s with
+checkpoints. Candidate residual factor3x-8 exactly verified; specialization
+x=8/3 forces y=0, excluded. Written D1 proof and independent audit pending.
 All msolve inputs
 must be expanded (parentheses are silently misparsed). Use multiple primes,
 but never promote modular/Q-msolve emptiness alone to a Q lemma.
-Finish independent all-eta torsion audit. If all-eta core stays
+Finish independent D1 audit. Generic pressure coordinate exporter
+generic_coordinates.py is prepared (scale p*y^2 or use first geometry pivot,
+optional shift W=w-2y+2), not run. If all-eta core stays
 intractable, preserve precise models, outcomes and hypotheses; no claim of
 all-eta exclusion without a certificate. As time permits use Laurent generator
 for other modes3/4; asymmetric and additional resonant-beta branches remain open.
