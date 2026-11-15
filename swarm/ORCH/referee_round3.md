@@ -960,3 +960,21 @@ v = R e_R + R q e_phi - 2z e_z (q_R = -4z/(Rt), q_z = 4/t; the two are compatibl
   dimensions short of what the division argument needs): open.
 - Pressure continuation of X17's rotational exception through spherical surfaces forces dp = 0; eight deformed-surface
   continuations are regular (X18 rigidity applies): accepted as stated.
+
+## X21 (Codex, gpt-6-astra ultra; second referee of round 4), ended 15 Nov
+
+Not rerun (an audit). Read `result.md` and `audit.md` Section 5.
+- Independent re-derivation of X15, X17 (Theorem 3), X18, X19 (resonance rigidity, B1-B5), X20 and X16 Theorems 5, 9:
+  **no error in the source proofs**; the steps the first referee read in outline (dimensions of Sym and N_L, the
+  analytic extension sections, the persistent families D, formal ideal membership) are re-derived in
+  `vacuum_proofs_audit.md`, `mhs_proofs_audit.md`, `rotation_proofs_audit.md`.
+- Independent Cartesian assembly at new primes reproduces every key rank: X15 553/736/954 (p 40009), X18
+  673/901/1174, X17 735/749/750, X19 resonance 953/973/974 (p 40031, 11k^2 = 1), X20 900/916/917, X19 original seed
+  951/974/980 with directional increments 20/19/19/18.
+- **Report wording errors found (all fixed in `reports/quasisymmetry.tex`, sec:round4):** "every (non-zero) first
+  variation" must be "every non-zero TRANSVERSE first variation" (symmetric variations such as chi -> (1+e) chi are
+  integrable); X19 leaves THREE directions for finite-stage zeros (log, P2, zero base strain), the third removed only
+  for jointly analytic families; "homotheties have no Euclidean symmetry" was unqualified (degree-zero homogeneous
+  chi = phi + arsinh(z/R) is symmetric): the statement is X16 Lemma 11 (non-zero character on U, degree m != 0).
+  Also: rigidity at the translation exceptions is near the certified points only. Density of (R_L) for X15 holds on
+  all of Sym cap U (the symmetric jet manifold with K != 0 is connected), sharpening the component-wise wording.
