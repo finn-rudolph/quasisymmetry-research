@@ -60,3 +60,32 @@ DB B0 has magnitude sig(0)^2|kap(0)|=1. Thus any sufficiently prolonged exact
 control jet passing the local MHS equations already fails this finite-jet
 Killing test. It is unnecessary to infer a global field from a finite jet in
 order to state this nonsymmetry property.
+
+## Simple curvature-zero version (proved)
+
+At a point with B0!=0, assume MHS through first order, grad p=0 and
+ker Hess(p)=span(B0), with Hess(p) of rank2. Replace the two generic-point
+nondegeneracies above by
+
+    DB B0 = 0,
+    Hess(|B|)[B0,B0] != 0,
+    B0 cross D^2B[B0,B0] != 0.
+
+Then no nonzero Euclidean Killing field preserves the second Cartesian jet
+of B. The statement can be formulated using3-jets so all displayed Lie
+derivatives are defined.
+
+Proof. The same force-balance argument gives a=t B0. The identity
+curl B cross B=(B dot grad)B-grad(|B|^2/2), together with DB B0=0 and
+grad p=0, gives grad|B|=0 at the point. The derivative along B0 of
+xi dot grad|B|=0 is therefore t Hess(|B|)[B0,B0]=0, so a=0.
+The zeroth Lie-B equation gives Omega B0=0. The second derivative along B0
+of Lie_xi B is now -Omega D^2B[B0,B0]: its other terms contain a or
+Omega B0. Hence Omega kills two independent vectors and is zero.
+
+The inflection normalization sig0=1,sig1=0,sig2=1,nu0=1 has
+kap=-sig' nu/sig^3, so kap0=0 and kap'(0)=-2. Thus DB B0=0,
+Hess(|B|)[B0,B0]=2, and D^2B[B0,B0] has nonzero normal component-2.
+Together with nonzero P1,j1, these data satisfy the stated finite-jet test.
+This conditional statement does not assert that the inflection tower has
+actually been solved; that requires a separate residual/existence check.

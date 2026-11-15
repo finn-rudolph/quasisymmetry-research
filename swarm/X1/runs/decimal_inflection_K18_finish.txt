@@ -1,0 +1,19 @@
+ITER 0 scaled 6.41463778E-20 rawmax 1.77184374E-14 fresh_jac True eval_seconds 11.65 elapsed 11.65
+PIVOT EXPONENTS [0, 0, 0, 0, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -3, -3, -3, -3, -3, -4, -4]
+FULL ROW MINIMUM NORM STEP
+LINEAR rank 36 rows 36 full_rows 41 relative residual 1.10489E-178
+STEP alpha 1 scaled 3.30002222E-37 dxmax 3.738E-18
+ITER 1 scaled 3.30002222E-37 rawmax 1.32183489E-31 fresh_jac True eval_seconds 11.64 elapsed 23.51
+PIVOT EXPONENTS [0, 0, -1, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -3, -3, -3, -3, -3, -4, -4]
+FULL ROW MINIMUM NORM STEP
+LINEAR rank 36 rows 36 full_rows 41 relative residual 6.75926E-179
+STEP alpha 1 scaled 3.44540571E-72 dxmax 1.785E-35
+ITER 2 scaled 3.44540571E-72 rawmax 2.41267394E-66 fresh_jac True eval_seconds 11.71 elapsed 35.45
+PIVOT EXPONENTS [0, 0, -1, 0, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -3, -3, -3, -3, -3, -4, -4]
+FULL ROW MINIMUM NORM STEP
+LINEAR rank 36 rows 36 full_rows 41 relative residual 9.84638E-179
+STEP alpha 1 scaled 1.61340177E-142 dxmax 1.043E-70
+ITER 3 scaled 1.61340177E-142 rawmax 1.24422639E-136 fresh_jac True eval_seconds 11.79 elapsed 47.46
+DECIMAL RECHECK rawmax 1.24422639E-136
+CONVERGED swarm/X1/runs/decimal_N4_K18_pl1_s22_infl.json
+DONE elapsed 48.17
