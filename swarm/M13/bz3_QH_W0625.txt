@@ -1,0 +1,7 @@
+precise_QH K 200 lines s=[0.0104167, 0.0208333, 0.03125, 0.0416667, 0.0520833, 0.0625] transits 20 (T=20480) nhel 1 lam 0 RMAX 0.3; setup+eval 32s
+  start: rms breaking/line 6.52e-08 9.64e-08 1.28e-07 1.54e-07 1.72e-07 1.78e-07 | dB in/all 2.8e-02 2.9e-02 | iota [1.258497, 1.258495, 1.258493, 1.25849, 1.258486, 1.258481]
+  it 0: rms breaking/line 1.24e-08 2.00e-08 2.29e-08 1.95e-08 1.80e-08 4.28e-08 | total 6.016e-08 (lin floor 1.25e-08) | axis +0.0538 | b10 0.0017 0.0034 0.0050 0.0067 0.0084 0.0101 | dB in/all 2.77e-02 2.88e-02 | |da| 6.0e-05 mu 1e-10 (11 tries, 0 chord, cos nan, mom 0) | J 105s, 448s
+  it 1: rms breaking/line 1.22e-08 1.99e-08 2.28e-08 1.93e-08 1.76e-08 4.26e-08 | total 5.966e-08 (lin floor 1.19e-08) | axis +0.0539 | b10 0.0017 0.0034 0.0050 0.0067 0.0084 0.0101 | dB in/all 2.78e-02 2.88e-02 | |da| 3.9e-05 mu 1e-10 (4 tries, 0 chord, cos 0.89, mom 0) | J 127s, 666s
+  it 2: rms breaking/line 1.19e-08 1.98e-08 2.28e-08 1.92e-08 1.71e-08 4.23e-08 | total 5.916e-08 (lin floor 1.15e-08) | axis +0.0539 | b10 0.0017 0.0034 0.0050 0.0067 0.0084 0.0101 | dB in/all 2.78e-02 2.88e-02 | |da| 6.3e-05 mu 1e-10 (4 tries, 0 chord, cos 0.97, mom 1) | J 94s, 857s
+Terminated                 taskset -c "$cores" timeout "$t" "$py" "$@"
+[sw] 20 min since your last sync: update swarm/M13/NOTES.md, then run  swarm/sw sync M13 <TAG> "..."

@@ -1,6 +1,6 @@
 # M13 notes (QA / QH Boozer-breaking floor against the radius rho_max; continues M5)
 
-Status 11-14 20:00: QA done (result.md; W0375 stalled and validated). QH warm start rho_max .125 (QW125) running, then .0625 (chain6.sh).
+Status 11-14 20:15: HANDED BACK. QA answered (result.md). QH partial (SUMMARY 5). No jobs running.
 
 ## SUMMARY (read first; numerical, float64, CLAIM level; details and table in result.md)
 1. QA floor vs rho_max (warm-start continuation from M5's B2, K 200, 6 axis-relative lines, each run to a stall):
@@ -17,8 +17,24 @@ Status 11-14 20:00: QA done (result.md; W0375 stalled and validated). QH warm st
 4. One basin only: a clean start at rho_max .15 from the precise-QA field (C15) is still descending after 80 its
    (2.9e-7, 0.35% field change), so basin independence is not shown.
 5. QH: M5's H1 (rho <= .5) validated on 7 independent lines (rms <= 2.1e-5 for rho <= .45; start 2-4e-4), far
-   from a floor. Warm start at rho_max .125 (QW125): 25x drop in one step (3.7-7.4e-6 -> 1.1-3.5e-7 per line),
-   then ~1%/step, not stalled (lin-floor ratio .26). QH radius scaling not established.
+   from a floor. Warm starts (not stalled, lin-floor ratios .2-.26, ~0.7%/step): rho_max .125 (QW125, 7 its):
+   total 4.7e-7; rho_max .0625 (QW0625, 3 its): 5.9e-8; ratio 7.95 (k ~ 3.0 at comparable stages). QW125
+   validated (spec_QW125.jsonl): rms 0.9-2.9e-7 inside, 4.75e-7 at .125, residual m=1 (orders 1, 3) and, at the
+   edge, m=3 (2.9e-7 at .125, i.e. ~1.5e-4 rho^3): ODD orders, unlike QA. Tentative reading: QH carries a much
+   larger third-order (GB) breaking than QA (~200x per rho^3 in its own units); not converged, so not a floor.
+
+## Status of jobs at hand-back
+None running (chain6 stopped by hand after QW0625 it 2; its field QW0625_it2.npz). To resume QH:
+BZ_RMAX=0.3 BZ_NSTEP=256 BZ_MAXSTEP=3e-3 SW_TIMEOUT=10800 SW_MEM_GB=6 swarm/sw run M13 swarm/M13/boz3.py precise_QH
+swarm/M13/neu_precise_QH_48x24_o0.12.npz swarm/M13/QW0625_it2.npz 200 0.0104167,0.0208333,0.03125,0.0416667,
+0.0520833,0.0625 20 1 0 40 _QW0625b   (and the same from QW125_end.npz with rho .0208..125, NSTEP 192); stop with
+stallwait.sh (< 1% over 4 its); validate with spec3.py at 2x NSTEP (nhel 1, M N = 8 8); compare with mscale.py.
+
+## Next steps (suggested)
+1. QH to stalls at rho_max .125 / .0625 (hours each) and per-m scaling: is QH's floor third order?
+2. QA basin: continue the clean start C15 (bz3_precise_QA_K200_C15.npz, 80 its, 2.9e-7) or start from L1's other
+   fields at rho_max .075; compare c4 (and c3) with this family.
+3. QA third-order term: rho_max .01875 (NSTEP 1024, validate at 2048) to confirm m1 ~ rho^3 with the same c3.
 
 ## Setup (copied from swarm/M5, read-only there)
 - `vac.py` (load() looks in swarm/M13, swarm/M5, swarm/L1; DESC data precise_QA/QH.npz read from swarm/L1),
@@ -149,7 +165,8 @@ content gives a much steeper law (p ~ 6-10 as seen outside), an optimiser/repres
   x 1.67-2). So the m=1 cubic scaling is real at the stall: a THIRD-ORDER m=1 term (compensated by rho^1, same
   profile shape at both radii, ratio exactly 8) with a small coefficient: m1 at the edge ~4.1e-11 at rho .0375,
   i.e. c3 ~ 7.8e-7 rho^3, against the fourth-order content (m0, m2, m4 ~5e-11 at .0375: c4 ~ 2.5e-5 rho^4,
-  3-4e-5 from the totals). Crossover rho* = c3/c4 ~ .03: fourth order dominates the floor for rho_max >= .05,
+  3-4e-5 from the totals). Signed m=1 modes match one to one at matched x (x 8): (1,-2) +1.3e-10|+1.2e-10 (x .25),
+  +1.7e-10|+1.5e-10 (.583), -2.5e-10|-2.3e-10 (1); (1,3), (1,2) likewise. Crossover rho* = c3/c4 ~ .03: fourth order dominates the floor for rho_max >= .05,
   the third-order (Garren-Boozer) m=1 term below. Consistent with .15 -> .075 m1 exponents 3.8-4.1 (mixture).
 - QH QW125 (bz3_QH_W125.txt; warm from H1 end = QH_H1_end.npz, lines rho = .0208..125, K 200, NSTEP 192, 20
   transits, nhel 1, MAXSTEP 3e-3): start per line 3.7-7.4e-6 -> it 0: 1.1-3.5e-7 (total 5.45e-7, |da| 8.8e-4)

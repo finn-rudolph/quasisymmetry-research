@@ -41,7 +41,9 @@ m5 4.0. The stall profiles over the 6 lines have the same shape at every rho_max
 order rho^4 and cannot be compensated by lower orders); m = 3 is never among the top modes.
 W075 -> W0375 (validated at 2x NSTEP each): m0 3.9-4.1, m2 3.9-4.2, m4 3.8-4.0, m5 4.4-4.5, but m1 2.9-3.1 at
 every x up to 1.33 (same m=1 profile shape, amplitude ratio exactly 8): a third-order m = 1 term, compensated by
-rho^1 content, with edge amplitude ~4e-11 at rho = .0375 (c3 ~ 8e-7 rho^3) against the fourth-order content
+rho^1 content; the signed modes match one to one, e.g. (1,-2) W075 +1.3e-10/+1.7e-10/-2.5e-10 vs 8 x W0375
++1.2e-10/+1.5e-10/-2.3e-10 at x = .25/.583/1, (1,3) and (1,2) likewise), with edge amplitude ~4e-11 at
+rho = .0375 (c3 ~ 8e-7 rho^3) against the fourth-order content
 (m0, m2, m4 ~5e-11 there: c4 ~ 2.5-4e-5 rho^4). Crossover rho* = c3/c4 ~ .03.
 
 ## Caveats
@@ -55,7 +57,14 @@ rho^1 content, with edge amplitude ~4e-11 at rho = .0375 (c3 ~ 8e-7 rho^3) again
   NSTEP 256 (measured: W075_end at 256 vs 512), ~h^4. Each optimiser cancels it with true m = 0 content, which
   then shows up in validation at higher NSTEP; it is why m = 0 scales with a lower exponent (3.1-4.0) and the
   totals with 3.7-3.9. The m >= 1 content is unaffected.
-- Float64 only; nothing here is an exact solution. QH: see NOTES.md (H1 validated, radius test running).
+- Float64 only; nothing here is an exact solution.
+
+## QH (partial, not converged)
+M5's H1 field (rho <= .5) holds on 7 independent lines: rms <= 2.1e-5 for rho <= .45 (precise-QH vacuum field
+2-4e-4), with removable m = 0/1 content near the axis. Warm starts from it: rho_max .125 (7 its) 4.7e-7, rho_max
+.0625 (3 its) 5.9e-8 (totals; ratio 7.95), both still descending. The rho_max .125 optimum (validated,
+`spec_QW125.jsonl`) carries m = 1 and, at the edge, m = 3 content (~1.5e-4 rho^3): odd orders, i.e. a third-order
+(Garren-Boozer) breaking about 200x larger per rho^3 than QA's. Tentative: QH stalls were not reached.
 
 ## Reading
 The floor is a near-axis (Garren-Boozer type) obstruction, not a representation or optimiser floor: quasisymmetry
