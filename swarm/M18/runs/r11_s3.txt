@@ -1,0 +1,2 @@
+start: gauge-fixed corrector ok True |F| 3.3e-16, p = u0_y = 0.741616
+  p +0.7416: r11 3.206e-15 (max 2.2e-14), r10 1.8e-15, sigma 0.000, |dF| 0.418 |dG| 0.316 |dFxdG| 0.132, dimT 24, max 1.0

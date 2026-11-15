@@ -1,6 +1,6 @@
 # M18 NOTES (vacuum class (b), stage 10 on the rank-two stratum U: exact / structural route)
 
-Status (15 Nov ~00:10): Lemmas 1-3 proved (theorem.md); Proposition 4 = certified non-symmetric rank-two stage-10 jet
+Status (15 Nov ~00:20, FINISHED, see result.md): Lemmas 1-3 proved (theorem.md); Proposition 4 = certified non-symmetric rank-two stage-10 jet
 at G = 0 (stellarator-symmetric). Stage 10 on U still undecided. Stellarator family: no branch into U, stage-11
 obstruction > 0 in the rank-two interior (float). result.md drafted.
 
@@ -80,3 +80,9 @@ u_{k-1} -> k; stage L = levels <= L. Tools: import swarm/M16/vj.py (exact mod p 
 - certify_inv10.py: CERTIFICATE PASSED (Proposition 4 in theorem.md): real invariant stage-10 jet, all 980 rows vanish,
   G0 = 0, dF x dG = (0,.2189,1.1595), strain -.1052, Killing 6x6 minor -.00395; radius 1e-40, contraction 1.02e-5.
 - traceA (step .01, -p): ends at p = -.8257 (corrector fails |F| 8e-9) after |dF x dG| -> .024: rank-one degeneration.
+- seeds 2,3 (inv_cont + trace_inv at the endpoint): landed on the SYMMETRIC locus (sigma = 0); r11 = 4e-16, 3e-15:
+  calibration (symmetric jets extend). Seed 4: on the rank-one stratum (|dG| .008), r11 ~ r10 ~ 1e-12 (degenerate).
+## Dead ends / not done
+- Exact elimination of stage 10 on U (too large as estimated: 17 vars, 22 high-degree rational equations).
+- Stellarator reduction as a shortcut: not decisive at stage 10 (count), symmetry-line points are outside U.
+- Second-generation transfer in closed form: not attempted (next step).

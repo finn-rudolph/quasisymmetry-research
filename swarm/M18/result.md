@@ -1,9 +1,12 @@
 # M18 result: vacuum class (b) at stage 10 on the rank-two stratum, exact / structural route
 
 Status: **stage 10 on U is not decided** (neither a nonexistence proof nor a non-symmetric zero on U). What is new:
-two structural lemmas that make the stage-10 problem explicit, a third lemma ruling out discrete-symmetry coincidences
-on U, and a numerical family of non-symmetric stage-10 jets just outside U (at G = 0, stellarator-symmetric), which
-shows that any proof must use G != 0 and explains why earlier searches drifted to G0 ~ 0.
+two structural lemmas that make the stage-10 problem explicit (Lemma 1: the 28 conditions are the coefficients of
+[Delta(u.grad|grad chi|^2)]_6; Lemma 2: the transfer rank is controlled by the strain at the point), a third lemma ruling
+out discrete-symmetry coincidences on U, and a **certified** non-symmetric rank-two stage-10 jet just outside U (at
+G = 0, stellarator-symmetric; Proposition 4). So M16's overdetermination is genuinely a statement about U: any proof
+must use G != 0. The stellarator family is rigid (no branch into U) and does not reach stage 11 in the rank-two
+interior (numerical).
 
 Setting: M16's witness system (Delta chi = 0, div u = 0, [u, grad chi] = 0, u.grad chi = 1), jets at a point, M16's
 levels; U = {dF^dG != 0, G != 0}, F = |B|^2, G = B.grad F.  Proofs in `theorem.md`, details in `NOTES.md`.
@@ -44,10 +47,24 @@ decision on U.
 - It lies on M16's generic component (full T Z_9 = 33). The stage-10 conditions there: anti-invariant block rank 10
   on a 14-dim tangent with kernel = 2 rotations + 2 junk only (gap 3e-4 | 2e-14). So near this family the stage-10
   zero set is just its gauge/junk orbit, all with G = 0: no branch into U (`inv_branch.py`).
-- Stage 11: see Section 4 (in progress at the time of writing).
+- **Certified (Proposition 4, `certify_inv10.py`, computer-assisted as X3's certificate):** a real stage-10 jet (all
+  980 rows) with G0 = 0, grad F x grad G = (0, .2189, 1.1595), strain component -.1052, non-zero Killing minor of the
+  chi 4-jet; box radius 1e-40, contraction 1.02e-5. Referee review requested.
 
-## 4. Stage 11 along the stellarator family
-(filled in below)
+## 4. Stage 11 along the stellarator family (numerical CLAIM)
+Invariant stage 11: 20 conditions on a 9-dim quotient (count: overdetermined by 11). `trace_inv.py` follows the
+1-parameter family (gauge B0 = e_z, |X_2| = 1, parameter p = u0_y) and computes the exact affine least-squares
+stage-11 obstruction r11 (levels <= 8 fixed, 9..11 free). Calibration: at symmetric invariant jets (seeds 2, 3)
+r11 = 4e-16, 3e-15 (they extend). On the non-symmetric family r11 = 1e-4 .. 3e-4 in the rank-two interior; in one
+direction the family runs into strain -> 0 with blow-up (Lemma 2's singular regime), in the other r11 falls only as the
+family turns into the rank-one stratum (|dF x dG| .16 -> .024, r11 ~ |dF x dG|^3.4, coefficients blow up), where X7's
+exact magnetically symmetric solutions live. Seed 4 sits on the rank-one stratum (r11 ~ r10 ~ 1e-12, uninformative).
+No rank-two, non-zero-strain invariant stage-11 jet was found.
+Conditional consequence (not a theorem): if no invariant stage-11 jet with dF^dG != 0, S_u != 0 exists, then for an
+analytic stellarator-symmetric vacuum class-(b) field the analytic functions |dF^dG|^2 and |S_u|^2 restricted to a
+symmetry line have vanishing product, so one vanishes identically there: F constant along the line, or dG = 0 on it, or
+S_u = 0 on it (u parallel to B on the line is impossible with |B| varying on irrational tori). These degenerate cases
+were not analysed.
 
 ## 5. What this means for the stage-10 question on U
 - Known zeros of the stage-10 conditions on Z_9: the symmetric locus, and the stellarator family at G = 0. Both are
@@ -60,7 +77,15 @@ decision on U.
   quadric that has no real points, so a purely complex-algebraic (Groebner over Q) proof may meet complex solutions;
   positivity of (a^2+2)^2 s^2 + 4(a^2+1) t^2 is the natural real ingredient.
 - Not achieved: an exact elimination of the 14 net stage-10 conditions on the 9-dim quotient (sizes: 17 variables,
-  22 rational equations of high degree after the linear eliminations; not attempted beyond estimates).
+  22 rational equations of high degree after the linear eliminations; not attempted beyond estimates). Structure that
+  any such computation can use: stage-9 jets are (2-jet, 2 level-3 directions, 5 level-8 junk, level 9) with levels
+  4..7 determined (M16's projections, reproduced on the invariant family); Lemma 2 gives the level-(L-1) elimination
+  in closed form (stream part by inverting (H13 d_y - H23 d_x) Delta, B-part by a 2x2 system with determinant
+  ~ (a^2+2)^2 s^2 + 4(a^2+1) t^2).
+- Suggested next steps: (1) referee Proposition 4 and Lemmas 1-3; (2) the second-generation transfer (how the 5 junk
+  directions enter two levels up) in closed form, like Lemma 2, to see whether it has a real degeneracy locus on U;
+  (3) X12's searches: keep the G guard (the G = 0 stellarator zeros are genuine attractors) and report the strain at
+  endpoints (small strain is Lemma 2's singular regime).
 
 ## Files
 `theorem.md` (Lemmas 1-3), `NOTES.md`, `inv_counts.py`, `phi_lemma.py`, `transfer_sym.py`, `inv_cont.py`,
