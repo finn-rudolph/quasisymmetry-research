@@ -70,3 +70,22 @@ if os.environ.get('X8_PLOT'):
     fig.tight_layout()
     fig.savefig('swarm/X8/runs/floors.png',dpi=180)
     fig.savefig('swarm/X8/runs/floors.pdf')
+    fn='swarm/X8/runs/regularity_final.jsonl'
+    if os.path.exists(fn):
+        rs=[json.loads(line) for line in open(fn)]
+        rs=[d for d in rs if d['nf']>=9]
+        base=rs[0];b=base['geometry'][-1]['derivative_norms']
+        fig,ax=plt.subplots(figsize=(6.5,4.2))
+        for k,label in [(0,r'$\|x_4\|_2$'),(1,r'$\|\partial_\phi x_4\|_2$'),
+                        (3,r'$\|\partial_\phi^3 x_4\|_2$')]:
+            ax.semilogy([d['nf'] for d in rs],
+                        [d['geometry'][-1]['derivative_norms'][k]/b[k] for d in rs],
+                        'o-',label=label)
+        ax.semilogy([d['nf'] for d in rs],[d['tau_max']/base['tau_max'] for d in rs],
+                    's--',label='maximum axis torsion')
+        ax.set_xlabel('Fourier harmonics per function')
+        ax.set_ylabel('Ratio to nf=9')
+        ax.set_title('Fourth-order coordinate geometry grows rougher')
+        ax.grid(alpha=.25);ax.legend();fig.tight_layout()
+        fig.savefig('swarm/X8/runs/regularity.png',dpi=180)
+        fig.savefig('swarm/X8/runs/regularity.pdf')

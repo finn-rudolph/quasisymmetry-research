@@ -22,7 +22,7 @@ P_N tests physical QS through order N-1. The principal residual is the **termina
 
        N C_N = sum_(a+b=N; a,b>=1) [a D_a.x_(b,theta) - b D_(a,theta).x_b].
 
-   Its highest theta harmonics +/-N cancel term by term, so C_N has N-1 coefficient functions, in H_(N-2). Proofs: `terminal_reduction.md`, `function_count.md`. At N5 the pairs are (1,4),(2,3),(3,2),(4,1), involving only iota0,iota2. This identifies the exact conditions but does not eliminate lower geometry to obtain an axis-only factorization.
+   Its highest theta harmonics +/-N cancel term by term, so C_N has N-1 coefficient functions, in H_(N-2). Proofs: `terminal_reduction.md`, `function_count.md`. At N5 the pairs are (1,4),(2,3),(3,2),(4,1), involving only iota0,iota2. The proof file gives the explicit theta-mode1/mode3 equations (two complex or four real functions), independently audited to1.7e-14 by `verify_fourier.py`. This identifies the exact conditions but does not eliminate lower geometry to obtain an axis-only factorization.
 
 3. **Odd-order transform gauge.** For odd N>=3, iota_(N-1) appears in the vacuum P_N tower only as iota_(N-1)*dtheta(E1_0) in E3_N. It is undetermined on the lower constraint set and may be set to zero until the next even stage. Proof: `method.md`. Early full-P3 runs allowed this coefficient to grow to 12688/33917 and are discarded as conditioning artifacts, not obstruction evidence.
 
@@ -79,7 +79,9 @@ At fixed a=a0 the total terminal N5 residuals are:
 | 13 | .0116262999 | .000889 |
 | 17 | .0107460501 | .001367 |
 
-The nf13 Hessian is numerically positive (minimum7.91e-7, maximum3.88e5;615 variables; gradient norm1.85e-8), with directional checks agreeing to3e-10 absolute (`audit_N5_nf13.txt`). A local minimum at one truncation is not evidence of convergence as nf increases. The larger-resolution fits use progressively more short-wavelength geometry. Final nf21 and amplitude diagnostics pending.
+The nf13 Hessian is numerically positive (minimum7.91e-7, maximum3.88e5;615 variables; gradient norm1.85e-8), with directional checks agreeing to3e-10 absolute (`audit_N5_nf13.txt`). A local minimum at one truncation is not evidence of convergence as nf increases. The larger-resolution fits use progressively more short-wavelength geometry. Final nf21/nf25 and amplitude diagnostics pending. An exact-Hessian trust-region experiment at nf21 reduced the objective but remained nonstationary after30 steps; TRF was resumed from its improved checkpoint. No stopped optimizer run is labelled a resolved minimum.
+
+The measured derivative norms concern the coordinate coefficients of the formal expansion. Their growth is evidence against identifying the tested sequence with one resolved smooth expansion; it is not by itself a coordinate-invariant field-singularity theorem or proof of an unbounded limit.
 
 ## Comparison with M13
 
