@@ -1050,3 +1050,25 @@ B = (2cRz, 1/R, -4(R^2-1) - 2cz^2) in (e_R, e_phi, e_z), p = -(8+2c) psi satisfy
   accepted in outline. An open dense part of the family psi = a(R^2 - R0^2)^2 + c R^2 z^2 has a regular centre.
 - Open: arbitrary axisymmetric equilibria with nested tori; local non-periodic germs for every Solov'ev member; a
   uniform finite-jet theorem for all c.
+
+## X24 (Codex, gpt-6-astra ultra; MHS class (b) on U far from symmetry: strain form, finite type, core), ended 15 Nov
+
+Rerun here (scratch copies): `strain_check.py`: MHS raw strain identity, M21's vacuum Lemma A (universal harmonic
+3-jet, arbitrary u 2-jet), the normalised Ricci residual identity and the pressure cross term: all EXACT SYMBOLIC ZERO;
+`finite_type_certificate.py`: 769-minors of the stage-10 high block non-zero at 32003 and 32009 (dual and affine checks
+pass).
+
+- **MHS strain form (C0 != 0, a'/a = (C' - D)/C, T = sym grad(u/a), A = DB, P = p + |B|^2/2):
+  [Phi]_{L-4} = 2[a(2 grad P . div T + 2 B . grad(T : sym A) + 2 T : A A^T)]_{L-4} on Z_{L-1}: ACCEPTED** (symbolic
+  identity reproduced). Also an independent confirmation of M21's Lemma A (M21 itself not yet refereed).
+- Full first MHS transfer (rank L-1, junk 7 for non-zero normalised strain H; L-3 at H = 0; degeneracy factor
+  (1+2c^2)^2 H11^2 + 4c^2(1+c^2) H12^2): accepted in outline. Note: the right non-symmetry guard is the strain of
+  u/a(p), not of u (consistent with X18).
+- **A pressure-profile direction survives three generations for every n >= 5, so two-generation finite type (the
+  vacuum pattern of M21) is FALSE for MHS with free profiles: ACCEPTED in outline** (symbolic-n proof).
+- **Finite type on an explicit open patch (level 6 determined by level 5 near a rational Z_5 point; every smooth or
+  formal germ there is determined by its 5-jet and is analytic): ACCEPTED** (certificate reproduced; the 26-dim tail
+  upper bound read in outline). Not shown that any solution enters the patch.
+- Reductions (stable differential ideal in 169 state variables; a 29-parameter degree-2 chart of Z_5 with stage 10 =
+  31 rational consistency conditions and stage 11 = 36 equations affine in 26 tail variables, saved): accepted as
+  exact data; no decision. Too large for this workstation; a candidate for the cluster brief K1.

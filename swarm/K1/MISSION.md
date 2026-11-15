@@ -116,6 +116,15 @@ seven second-jet parameters variables (a stays fixed); freeing ONE parameter at 
 18-19 variables) and eliminating the others gives the second jets on that line that extend. Try it only if Phase 1
 was fast.
 
+**Phase 4, optional, after Phases 1-2: the MHS core of X24.** X24 (refereed, `swarm/ORCH/referee_round3.md` section
+X24; read `swarm/X24/result.md`, `core_design.md`, `core_export.py`, `chart29_export.py`) reduced MHS stage 10 at a
+generic rational second jet to 31 rational consistency conditions in the 29 parameters of a degree-2 chart of Z_5
+(`swarm/X24/runs/chart29_generic.json`, `core_stage10_generic.json` and their compressed chunks), and stage 11 to 36
+further equations affine in 26 tail variables (`core_stage11_generic.json`). Export with X24's scripts (copy them into
+`swarm/K1/` and redirect outputs to scratch), clear denominators keeping the guards as saturation variables, and run
+msolve over F_p as in Phase 1. Unit ideal = no MHS stage-10 (resp. 11) jet over this second jet on the guarded patch;
+otherwise dimension and points. This model is larger than the vacuum one: try it only if Phase 1 finished.
+
 ## 4. Deliverables and rules
 
 - `swarm/K1/NOTES.md` (status line at the top; setup, versions, every job: model, prime, command, node type, wall

@@ -1105,7 +1105,7 @@ Four lanes attacked one question from different sides: does a vacuum class-(b) g
 Killing exist at a point of $U=\{G\ne0,\ dF\wedge dG\ne0\}$, $F=|\B|^2$, $G=\B\cdot\nabla F$? Two Claude lanes (M20,
 M21, model Fable) work on structural routes and are still running; Codex lanes (model \texttt{gpt-6-astra}, reasoning
 effort ultra) took the near-symmetric regime and invariant solutions, and their follow-ups carried the method over to
-equilibria with pressure. The ended lanes covered here are X15--X25; M20 and M21 are paused (usage window), X24 and X26 are running. Verdicts and reruns are in
+equilibria with pressure. The ended lanes covered here are X15--X25; M20 and M21 are paused (usage window), X26 is running. Verdicts and reruns are in
 \path{swarm/ORCH/referee_round3.md}; shared background in \path{swarm/ORCH/vacuum_U_background.md}. Finite jets are
 not fields, and no torus is claimed anywhere below.
 
@@ -1152,6 +1152,14 @@ continues to non-zero pressure as a one-parameter family. At both, every non-zer
 obstructed at second order (exact over $\mathbb Q$). X22 proved complete local rigidity at the Gaussian pressure seed
 ($Z_{11}=N_{11}$, any contact order; exact ranks $1173/1195/1196/1197$); at the hyperboloidal axisymmetric seed
 higher-contact branches remain open.
+\item[With pressure, far from symmetry: strain form and finite type (X24).]
+M19's genuine conditions are linear in the strain of the normalised witness: with $a'/a=(C'-D)/C$,
+$T=\operatorname{sym}\nabla(\uu/a)$, $A=D\B$, $P=p+|\B|^2/2$, on the stage-$(L-1)$ solutions
+$[\Phi]_{L-4}=2\big[a\big(2\nabla P\cdot\operatorname{div}T+2\B\cdot\nabla(T:\operatorname{sym}A)+2\,T:AA^{T}\big)\big]_{L-4}$
+(exact symbolic identity; the vacuum version is M21's Lemma A, independently confirmed). Unlike vacuum, a pressure-
+profile direction survives three generations, but on an explicit open patch the system is of finite type: every
+smooth or formal solution there is analytic and determined by its 5-jet. Stage 10 and 11 reduce to a saved
+29-parameter algebraic core, not yet decided (too large for this machine).
 \item[A tokamak family: Solov'ev equilibria (X25).]
 $\psi=(R^2-1)^2+cR^2z^2$, $\B=(2cRz,\ 1/R,\ -4(R^2-1)-2cz^2)$ in $(e_R,e_\varphi,e_z)$, $p=-(8+2c)\psi$ (checked
 symbolically) is an exact axisymmetric equilibrium with compact nested flux tori $0<\psi<1$ around a circular magnetic
@@ -1207,8 +1215,8 @@ on $U$ has three non-symmetric first-order deformations to all orders.
       audit (X21) re-derived the round-4 proofs above, found no error, and reproduced every key rank at new primes
       with its own code; its wording corrections are applied here.
 \item Vacuum stage 10 and MHS stage 11 on $U$ away from symmetry (M20: intrinsic frame $(F,G,\chi)$ and formal
-      integrability; M21: identities among the 28 conditions; both running). X13's saved stage-10 models await a
-      big-memory node (\path{swarm/K1/MISSION.md}, for the MIT Engaging cluster).
+      integrability; M21: identities among the 28 conditions; both paused). X13's saved vacuum stage-10 models and
+      X24's 29-parameter MHS core await a big-memory node (\path{swarm/K1/MISSION.md}, for the MIT Engaging cluster).
 \item The strata $C(0)=0$, $dp(0)=0$, $G(0)=0$ and the rank-one stratum, outside the near-symmetry theorems.
 \end{itemize}
 
