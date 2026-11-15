@@ -251,7 +251,7 @@ weak HVP errors.991/1.284 and strong errors.135/.616 do not establish a
 precision improvement. The scalar energy-curvature signs agree with AD,
 but magnitudes differ8--18%. No accepted search uses this variant.
 
-## Extended X5 continuation (CLAIM; still active)
+## Extended X5 continuation (CLAIM; free-E complete, face test active)
 
 The next18-step round lowers2.98997e-6 to6.35767e-8. Positive Hessians
 recur, but relative gradients and Newton norms remain nonzero, and
@@ -261,5 +261,18 @@ relative and accepts four steps to1.00707e-8,E=.0928755,K4=.0145537.
 The tighter requested tolerance3e-14 is not the achieved post-fiber error,
 which remains around1e-12. Subsequent monitored descent uses target3e-12,
 unchanged1e-10 acceptance, a smaller trust cap and the same physical/sign
-guards. Its endpoint remains pending; do not classify the path from an
-intermediate trend or an isolated positive Hessian.
+guards. This last free-E run accepts8 steps, reaching4.485834535e-9,
+c1.82e-12,E=.003071768,G=.531024,K4=.0206512,absolute magnetic
+sigma_min=.277869,C/u=.293796,e_s=.170781,growth2.398/8.314,
+s46/s1=3.9007e-9 and fiber gap6.176 decades. There are80 accepted steps
+across the X5 free-E lineage. The final run records10 rank-cross,11 signed-
+rank and3 rank-angle rejection flags (overlapping, not distinct-trial counts).
+Its last accepted step follows five explicitly rejected lower-E proposals.
+Thus this finite segment approaches the chosen rank guard, with the magnetic
+guard inactive. The final AD Hessian is positive, but relative gradient3.764
+and Newton norm30.288 exclude a stationary-minimum interpretation.
+
+The run was checkpointed after this guard encounter; it did not exhaust all
+possible descending directions. A final E=.004 level-set continuation is
+being tested before classifying the route's stopping reason. It is kept as
+a separate lineage, just as the earlier B face test was.

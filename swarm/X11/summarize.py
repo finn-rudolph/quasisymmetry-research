@@ -41,6 +41,7 @@ lineages={
     'B, E=.004':['face_B','face_B_finer'],
     'near exact seed':['unit_pin','tight_pin','pin_polish','pin_polish4','pin_curve'],
     'X5 endpoint':chain('unit_x5'),
+    'X5, E=.004':chain('face_x5'),
     'M2 endpoint':chain('unit_M2'),
     'C endpoint':chain('unit_C'),
     'fresh D':chain('unit_D_new'),

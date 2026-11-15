@@ -1,20 +1,22 @@
 # X11 notes
 
-Status: active (2026-11-15, 04:09 ET). No stage11 zero or stationary
+Status: active (2026-11-15, 04:26 ET). No stage11 zero or stationary
 inactive-guard positive minimum. B/E/near-seed paths approach chosen guards.
 C (6.35e-6) and M2 (1.10e-8) have unresolved numerical derivative limits.
 D guard sensitivity escapes its first magnetic ratio guard; Phi improves
 its chart norm to3.97694e-9 but fiber conditioning stalls further progress.
 Phi/QR/block-scaling and C-cleanup controls are finished and documented.
 
-ONLY active heavy job:67155, unit_x5_equil6. Source is tight-target round5
-endpoint f1.007073965e-8,c1.52e-12,E.0928755,K4.0145537,es.232320.
-Round6 uses target3e-12,tr.09375 cap.1875,12 corrections/four stiff modes/
-six polish rounds,hold-signs,3000s outer budget/hard3600s. Accepted error
+Free-E X5 job67155 ENDED at8 steps: f4.48583453e-9,c1.82e-12,
+E.003071768,K4.0206512,relative gradient3.764,PD Newton norm30.288.
+The chosen rank guard is approached, with explicit rejected lower-E trials.
+Next sole heavy job is face_x5: E=.004 exact level constraint, otherwise
+same physical guards; target3e-12,12 corrections/four stiff modes/six rounds,
+hold-signs,tr.03 cap.12,1200s outer budget/hard1800s. Accepted constraint
 threshold stays1e-10. All earlier jobs ended. Keep polling and sync<=10min.
 
-Next: finish X5 at an actual guard/numerical stall (do not infer a minimum
-from PD Hessian alone), then any warranted endpoint precision audit,
+Next: test fixed-E X5 descent (do not infer a minimum from PD Hessian alone),
+then any warranted endpoint precision audit,
 regenerate tables/plots, update report_draft.md and move to result.md only
 after every job ends. Draft is explicitly provisional. No result.md yet;
 the lane is not declared finished while useful accepted descent continues.
@@ -1018,3 +1020,18 @@ universal boundary-only descent. Finish free-E approach, checkpoint it,
 then run this face test serially; all Python remains under sw run X11.
 Do not launch the next heavy job before67155 ends. Phi basis-control and
 reproduction documents now include completed block-scaling/final-run options.
+
+04:24 ET: free X5 step7 f4.49085522e-9,c1.02e-12,E.00316199,
+G.53121,K4.020667,C/u.29373,es.17061. Rank-cross margin1.054 is
+now near the floor; explicit rejected rank trials already recorded.
+Requested safe checkpoint with unit_x5_equil6.stop. Next serial job will
+project to E=.004 and test tangential descent (same other physical guards),
+not infer boundary-only descent from the free-E endpoint.
+
+04:27 ET: job67155 CLOSED. Free-E equil6 accepted8 steps (80 across
+X5 lineage), finalf4.485834535e-9,E.003071768. Explicit rejection flags:
+rank_cross10,signed_rank11,rank_angle3; flags overlap. Last accepted step
+has radius.0007324 after five lower-E proposals were rejected. PD Hessian
+does not imply a minimum: relativegradient3.764,Newtonnorm30.288.
+Started sole heavy job56884, face_x5, exactE=.004 with all other guards
+unchanged. Updated summary generator to keep this as a separate lineage.

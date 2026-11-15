@@ -42,7 +42,8 @@ These are calculus/algebra results, not new existence or no-go theorems.
 | M2 |1.10063e-8|Interior, nonstationary; weak Hessian not controlled|
 | C |6.34951e-6|Interior, nonstationary; feasibility and weak-derivative precision limit|
 | D after Phi, chart restart |3.97694e-9|Two tiny accepted steps; fiber gap4.057 and relative gradient37.4|
-| X5 |PENDING|Continuation remains active; do not report its checkpoint as a minimum or boundary endpoint|
+| X5, free E |4.48583e-9|E=.00307177 near.003; explicit rejected lower-E trials; K4=.02065|
+| X5, fixed E=.004 |PENDING|Tangential descent control remains active|
 
 The full endpoint diagnostics and finite sequences are generated in
 `endpoint_table.md`, `lineage_table.md`, `runs/lineages.json` and
