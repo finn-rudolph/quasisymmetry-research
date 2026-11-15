@@ -189,21 +189,23 @@ def main(args):
         # regularization floor; this is the identical quadratic subproblem.
         scale=max(np.max(abs(H)),np.linalg.norm(g),1e-300)
         p,ev,shift=trust_step(H/scale,g/scale,radius);pred=-g@p-.5*p@H@p
-        ok=False;ratio=None
+        ok=False;ratio=None;trial_guards=None;trial_metrics=None;trial_error=None
         try:
             cn=P.evaluate(q+p,predict(c,p))
+            trial_guards=cn['guards'].tolist();trial_metrics=cn['metrics'].tolist()
             if min(cn['guards'][1:])>0 and pred>0:
                 ratio=float(((c['phi']-cn['phi'])/arb(float(pred))).mid());ok=ratio>.05
-        except (ValueError,ZeroDivisionError,ArithmeticError) as exc:print('TRIAL FAILED',type(exc).__name__,str(exc)[:120],flush=True)
+        except (ValueError,ZeroDivisionError,ArithmeticError) as exc:
+            trial_error=type(exc).__name__+': '+str(exc)[:120];print('TRIAL FAILED',trial_error,flush=True)
         if ok:
             q=q+p;c=cn
             if ratio>.75 and np.linalg.norm(p)>.8*radius:radius=min(radius*1.8,.5)
             elif ratio<.25:radius*=.5
         else:radius*=.35
         row=dict(it=it,residual=str(c['res']),gradient=float(np.linalg.norm(c['float_g'])),min_hessian=float(np.min(np.linalg.eigvalsh(c['float_H']))),radius=radius,
-                 accepted=bool(ok),ratio=ratio,metrics=c['metrics'].tolist(),seconds=time.time()-t)
+                 accepted=bool(ok),ratio=ratio,metrics=c['metrics'].tolist(),trial_guards=trial_guards,trial_metrics=trial_metrics,trial_error=trial_error,seconds=time.time()-t)
         history.append(row);print(json.dumps(row),flush=True)
-        if it%5==0:save(c,'active checkpoint')
+        if ok or it%5==0:save(c,'active checkpoint')
         if radius<1e-10:status='trust radius collapsed';break
         if float(c['res'].mid())<1e-65:status='small residual';break
     else:
