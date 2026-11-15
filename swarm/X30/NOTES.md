@@ -1,11 +1,21 @@
 # X30 working memory
 
 Status: active, 2026-11-15. Protocol and brief read in the requested order.
-Restricted lemmas proved; central all-eta question open. Only X30 files may be written; Python runs use
+TASK1 COMPLETE: exact-Q eta=-1 unit ideal proved and independently audited.
+Central all-eta question remains open. Only X30 files may be written; Python runs use
 `swarm/sw run X30`; only the parent syncs. One heavy computation at a time,
 maximum 4 GB. No network or package installation.
 
 ## Current round
+
+Latest (20:54 UTC): `certificate.md` complete. Independent
+`audit_resultant_certificate.py` PASS in5.9s, exit0 and saved JSON.
+This proves the generic eta=-1 ideal is(1) overQ, not merely modulo primes.
+Together with X28's exceptional proofs and X30 pure-torsion result, eta=+/-1
+all nonzero SS mode2 curvature/torsion pairs are excluded on the stated beta
+branch; theorem.md now leads with the complete exact statement.
+Scope agent currently holds a <=60s slot for torsion-reduced andZ0 exports.
+Parent then generates/solves smaller one-h generic system, with Z0 kept.
 
 1. Obtain an exact rational certificate for X28's eta=-1 generic system.
    Subagent `certificate` owns `cert_*` and `certificate.md`, and currently
@@ -89,9 +99,9 @@ maximum 4 GB. No network or package installation.
   retained directly (no second-geometry pivot assumed). Independent audit
   prepared. Generic solver currently working atdegree15, no decision yet.
 
-- X28's full eta=-1 generic ideal is reported unit modulo 32003 and 65521;
-  msolve rational output reports no solutions. These are not yet our
-  characteristic-zero certificate.
+- X28's full eta=-1 generic ideal is now CERTIFIED overQ by resultants.
+  The earlier modular/Q-msolve outputs are superseded as evidence for this
+  statement. Failed large-GB reconstruction files are not used in the proof.
 - X28 supplies written exclusions of z=0 and z=nu for real nu!=0 on its
   particular beta branch; these require preserving all scope qualifications.
 - The reduction concerns formal P5 near-axis coefficients, unit circular

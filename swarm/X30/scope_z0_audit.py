@@ -1,0 +1,34 @@
+"""Independent SymPy coefficient/Horner audit of the Z=0 chart."""
+import json,time
+from pathlib import Path
+import sympy as s
+from flint import fmpq_mpoly_ctx,fmpq_mpoly,fmpq
+start=time.time();prefix='swarm/X30/runs/scope_z0'
+d=json.loads(Path(prefix+'_system.json').read_text())
+B=fmpq_mpoly_ctx.get(d['term_variables'],ordering='lex')
+N=fmpq_mpoly(d['w_numerator'],B);D=fmpq_mpoly(d['w_denominator'],B)
+guards=[fmpq_mpoly(v,B) for v in d['guards']]
+X,Y=[fmpq_mpoly(v,B) for v in ['x','y']]
+assert D*(2*Y-1)-N==guards[3]
+assert D*(2*Y-2)-N==guards[4]
+assert D*(Y-1)-N==guards[5]
+assert 3*X*(Y-1)*Y-N-Y==0
+w=s.Symbol('w');loc={v:s.Symbol(v) for v in d['variables']+['w']}
+for i,rec in enumerate(d['records']):
+    f=s.Poly(s.sympify(rec['source_equation'].replace('^','**'),locals=loc),w)
+    assert f.degree()==rec['w_degree']
+    coefficients=[fmpq_mpoly(str(s.expand(co)).replace('**','^'),B) for co in f.all_coeffs()]
+    value=coefficients[0]
+    for j,co in enumerate(coefficients[1:],1):value=value*N+co*D**j
+    expected=fmpq_mpoly(rec['equation'],B)*fmpq(rec['rational_content'])
+    for g,e in zip(guards,rec['removed_guard_powers']):expected*=g**e
+    assert value==expected,('chart identity',i)
+print('seven exact polynomial substitution identities independently verified PASS',flush=True)
+ms=Path(prefix+'_system.ms').read_text().splitlines()
+assert ms[0]==','.join(d['variables']) and ms[1]=='0'
+assert '\n'.join(ms[2:])+'\n'==',\n'.join(d['equations'])+'\n'
+assert '(' not in ''.join(d['equations']) and ')' not in ''.join(d['equations'])
+print('Z=0 relation, transformed guards, expanded solver text PASS',flush=True)
+Path(prefix+'_audit.json').write_text(json.dumps({'passed':True,'method':'independent symbolic w coefficients and homogeneous Horner identities',
+    'seconds':time.time()-start},indent=2))
+print('elapsed',time.time()-start,flush=True)

@@ -36,7 +36,9 @@ def bounds(f,g):
 common=None;records=[]
 for j in range(1,len(F)):
  bb=bounds(F[0],F[j]);print('BOUNDS',pairs[0],pairs[j],bb['degree_upper']['value'],-bb['valuation_lower_negative']['value'],'seconds',time.time()-start,flush=True)
- f=fmpz_mod_mpoly(str(F[0]),K);g=fmpz_mod_mpoly(str(F[j]),K);R=f.resultant(g,'w');assert R
+ f=fmpz_mod_mpoly(str(F[0]),K);g=fmpz_mod_mpoly(str(F[j]),K)
+ assert int(f.degrees()[2])==int(F[0].degrees()[2]) and int(g.degrees()[2])==int(F[j].degrees()[2])
+ R=f.resultant(g,'w');assert R
  degree=max(int(m[1]) for m in R.monoms());val=min(int(m[1]) for m in R.monoms());x=K.gens()[1];H=R//(x**val);common=H if common is None else common.gcd(H)
  rec={'pairs':[pairs[0],pairs[j]],'bounds':bb,'prime':a.prime,'mod_degree':degree,'mod_valuation':val,'degree_attained':degree==bb['degree_upper']['value'],'valuation_attained':val==-bb['valuation_lower_negative']['value'],'normalized_resultant':str(H),'common_gcd':str(common)};records.append(rec);(base/('cert_mod_resultant_'+pairs[0]+'_'+pairs[j]+'_p'+str(a.prime)+'.json')).write_text(json.dumps(rec,indent=2));print('MOD_RESULTANT',degree,val,'attained',rec['degree_attained'],rec['valuation_attained'],'gcddegree',common.degrees(),'seconds',time.time()-start,flush=True)
 (base/('cert_mod_resultants_p'+str(a.prime)+'_summary.json')).write_text(json.dumps({'prime':a.prime,'records':[{'pairs':r['pairs'],'degree_attained':r['degree_attained'],'valuation_attained':r['valuation_attained']} for r in records],'gcd':str(common)},indent=2))

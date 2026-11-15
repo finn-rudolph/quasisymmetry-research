@@ -1,9 +1,45 @@
-# X30 theorem index (work in progress)
+# X30 theorem index
 
 All statements concern finite formal near-axis P5 coefficients and their
 axis-amplitude expansion. They neither construct a convergent field nor
 prove universal quasisymmetric nonexistence. This file is updated as
 certificates finish; an unfinished solver is not a theorem.
+
+## Main theorem: every eta=+/-1 mode2 first variation is obstructed
+
+**Proved over Q, independently audited.** Normalize B0=g=kappa0=1,
+psi=r^2/2, sigma0=0 at a circular base, with eta=+/-1 and real nu!=0.
+Impose stellarator symmetry and the phi-independent particular beta
+branch through radial degree3. If the first curvature/torsion variation
+is (a,b) cos(2phi), where the real pair (a,b) is nonzero, the formal P5
+equations admit no second-order axis-amplitude extension. Arbitrary
+second-order axis corrections and scalar-profile variations are allowed.
+The beta branch is forced when m*nu is not an integer for m=1,2,3.
+Additional homogeneous beta data at those resonances are outside the result.
+
+For a!=0 normalize curvature amplitude to1. X28 reduces the generic
+case z=b/a not in{0,nu} to seven polynomials with the sole saturation
+x*w*(w-1), x=nu^2,w=z/nu. **That ideal is the unit ideal over Q.**
+`certificate.md` gives a complete proof using exact first resultants,
+small rational Toeplitz-kernel identities certifying the degrees of three
+second resultants, and degree-preserving modular coprimality. The
+independent `audit_resultant_certificate.py` recomputes the first
+resultants by Sylvester/Bareiss, all bound/kernel identities, and 5,713
+deterministic scalar determinant values certifying the modular second
+resultants; its explicit modular Bezout identity is1. All checks pass
+in `runs/audit_resultant_certificate.json` and `.txt`.
+
+X28's written proofs `circular_exceptional.md` and `audit_z0.md` cover
+z=nu and z=0 for real nu!=0 without the generic divisions. If a=0,
+the independent torsion-only theorem below covers b!=0. Eta's sign is
+gauge. These cases exhaust every nonzero real mode2 curvature/torsion
+pair, proving the main theorem.
+
+By the highest-mode lemma below, the same exclusion holds when the
+first variation has finite Fourier support |m|<=2 and its mode2 pair
+is nonzero. Infinite Fourier tails, higher top modes, asymmetric bases,
+eta=0 or nu=0, and other |eta| are not excluded. This is a finite formal
+obstruction; no universal field nonexistence or convergence claim follows.
 
 ## A. Pure torsion first variation, eta=+/-1
 
@@ -87,7 +123,6 @@ Complete proof and exact certificate: `scope_rankdrop_theorem.md`,
 
 ## Pending central questions
 
-The eta=-1 generic ideal still needs a characteristic-zero certificate.
 The all-eta quadratic system and its real zero set remain undecided.
 Other modes, asymmetric bases, and additional resonant beta branches
 are not excluded by the preceding results.

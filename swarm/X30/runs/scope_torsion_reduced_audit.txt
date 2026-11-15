@@ -1,0 +1,5 @@
+all selected original first-order equations PASS
+all six exported equations independently reconstructed PASS
+sole guard x*y, fully expanded solver text PASS
+elapsed 0.019405364990234375
+[sw] 10 min since your last sync: update swarm/X30/NOTES.md, then run  swarm/sw sync X30 <TAG> "..."

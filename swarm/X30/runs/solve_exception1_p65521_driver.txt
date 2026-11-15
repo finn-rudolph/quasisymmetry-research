@@ -1,0 +1,11 @@
+RUN ['msolve', '-f', 'swarm/X30/runs/solve_exception1_p65521.ms', '-o', 'swarm/X30/runs/solve_exception1_p65521.answer.txt', '-t', '6', '-v', '2', '-g', '1'] timeout 20
+{'source': 'swarm/X30/runs/scope_exception1_system.ms', 'prime': 65521, 'command': ['msolve', '-f', 'swarm/X30/runs/solve_exception1_p65521.ms', '-o', 'swarm/X30/runs/solve_exception1_p65521.answer.txt', '-t', '6', '-v', '2', '-g', '1'], 'rc': 0, 'seconds': 2.6327908039093018, 'extra': []}
+answer_tail #Leading ideal data
+#---
+#field characteristic: 65521
+#variable order:       sat, T, K2, q, y, x
+#monomial order:       graded reverse lexicographical
+#length of basis:      1 element
+#---
+[1]:
+

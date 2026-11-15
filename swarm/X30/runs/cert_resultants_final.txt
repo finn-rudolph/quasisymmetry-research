@@ -1,0 +1,8 @@
+PAIR 01 Eterms 228 Edegrees (2, 9, 15) seconds 0.0035164356231689453
+RESULTANT 01 terms 585 degrees (0, 24, 35) seconds 0.0069675445556640625
+PAIR 02 Eterms 330 Edegrees (2, 11, 18) seconds 0.008568286895751953
+RESULTANT 02 terms 768 degrees (0, 28, 39) seconds 0.023614883422851562
+PAIR 03 Eterms 378 Edegrees (2, 11, 20) seconds 0.02573990821838379
+RESULTANT 03 terms 910 degrees (0, 30, 43) seconds 0.0449671745300293
+PAIR 12 Eterms 357 Edegrees (2, 11, 18) seconds 0.04687356948852539
+RESULTANT 12 terms 839 degrees (0, 29, 38) seconds 0.06387448310852051

@@ -46,6 +46,12 @@ rank-drop point already excluded; all other nonzero y belong to the
 high-pivot chart. All divisions in each chart were explicitly certified
 nonzero on its stated domain. QED.
 
+The generic quadratic equations also permit a useful optional split by
+Z=x(y-1)(3y-2w)-y. The one-auxiliary formulation obtained by dividing by
+Z applies only where Z!=0; `scope_z0.md` proves the exact complementary
+six-variable substitution chart for Z=0. This is a refinement of the
+generic row of the table, not a replacement for the exceptional charts.
+
 ## 2. Zero first curvature, nonzero first torsion
 
 The preceding normalization cannot represent a vertical-only first axis

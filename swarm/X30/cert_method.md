@@ -88,3 +88,26 @@ check of1000 modular basis tail monomials found none divisible by another leadin
 monomial, and all852 polynomials are monic, so no nonreduced-basis explanation
 was found for the large apparent coefficient heights. Further huge CRT runs are
 paused in favor of exact resultant and module-slimgb certificate routes.
+
+## Successful compact certificate route
+
+The exact first-stage pressure resultants were computed in under0.1s. A direct
+second-stage rational resultant timed out90s. Modular second-stage resultants
+are instead cheap. Their exact degree preservation is certified by weighted
+Sylvester degree bounds refined by small block-Toeplitz kernel identities.
+For the three required resultants, the degree corrections14,8,12 are certified
+by exact rational kernels of matrices222,234,219 respectively. An attained
+lower-valuation bound proves x^600 divides the first resultant exactly. The
+normalized first resultant and the other two raw resultants have gcd1 modulo
+32003; leading-degree preservation promotes this to coprimality overQ by Gauss's
+lemma. Thus this route supplies a characteristic-zero emptiness proof without
+reconstructing the giant rational Groebner basis. Full proof and exact files are
+indexed in `certificate.md`; independent replay is pending at this entry.
+
+Independent audit now **PASS**, with `verified=true` in
+`runs/audit_resultant_certificate.json`. It uses independently assembled exact
+Sylvester/Bareiss determinants for all four first-stage resultants, exact
+inequality/kernel checks, deterministic verification of the three complete
+modular resultant polynomials at1845,2010,1858 points, and an explicit modular
+Bezout identity. It completes in about6seconds. The characteristic-zero generic
+eta=-1 exclusion is established. All certificate subagent runs have ended.

@@ -1,0 +1,1 @@
+{'pairs': ['01', '02'], 'dimension': 74, 'rank': 67, 'nullity': 7, 'refined_degree_upper': 1851, 'mod_degree': 1844, 'degree_attained': False, 'first_lift_augmented_rank': 70}

@@ -1,0 +1,9 @@
+row 1 terms 339 degree 28 removed [4, 1, 0, 0, 0, 0] seconds 0.003963947296142578
+row 2 terms 87 degree 12 removed [1, 0, 0, 0, 0, 0] seconds 0.0045278072357177734
+row 3 terms 478 degree 23 removed [2, 1, 0, 0, 0, 0] seconds 0.00806879997253418
+row 4 terms 420 degree 22 removed [1, 0, 0, 0, 0, 0] seconds 0.011256694793701172
+row 5 terms 718 degree 27 removed [3, 1, 0, 0, 0, 0] seconds 0.017640113830566406
+row 6 terms 1313 degree 33 removed [2, 1, 0, 0, 0, 0] seconds 0.030658245086669922
+row 7 terms 1416 degree 34 removed [3, 1, 0, 0, 0, 0] seconds 0.04410862922668457
+EXACT Z0 CHART EXPORTED 109093 bytes 0.04585695266723633 seconds
+[sw] 10 min since your last sync: update swarm/X30/NOTES.md, then run  swarm/sw sync X30 <TAG> "..."
