@@ -32,7 +32,9 @@ for K in range(K0+1,target+1):
     rownorm=np.array([max(abs(v) for v in row) for row in J],dtype=object)
     live=rownorm>Decimal(10)**(-(digits//2));A=J[live];b=-r[live]
     rs=1/rownorm[live];A=A*rs[:,None];b=b*rs
-    delta,rank=solve(A,b)
+    # Do not treat tiny residual-induced directions near an algebraic solution
+    # stratum as genuine pivots. All rows are still tested after the correction.
+    delta,rank=solve(A,b,threshold=Decimal('1e-80'))
     defect=norm(A@delta-b)/max(norm(b),Decimal('1e-250'))
     xx[idx]+=delta;rr,_=tw.residual(xx);rr=arr(rr);raw=max(abs(v) for v in rr)
     pts=[i for i,label in enumerate(tw.labels) if label[0].startswith('pt_')]

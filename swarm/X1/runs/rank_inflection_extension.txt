@@ -1,0 +1,10 @@
+{'p': 65537, 'K': 27, 'h': 21, 'columns': 28, 'rank': 10, 'old_rank': 7, 'extension_rank': 3, 'seconds': 0.5680650290014455}
+{'p': 65537, 'K': 35, 'h': 25, 'columns': 44, 'rank': 22, 'old_rank': 19, 'extension_rank': 3, 'seconds': 1.1327402759998222}
+{'p': 65537, 'K': 43, 'h': 29, 'columns': 60, 'rank': 37, 'old_rank': 33, 'extension_rank': 4, 'seconds': 1.7983747709986346}
+{'p': 65537, 'K': 60, 'h': 46, 'columns': 60, 'rank': 37, 'old_rank': 33, 'extension_rank': 4, 'seconds': 2.7885239429997455}
+{'p': 65537, 'K': 75, 'h': 61, 'columns': 60, 'rank': 37, 'old_rank': 33, 'extension_rank': 4, 'seconds': 3.6749907299999904}
+{'p': 786433, 'K': 27, 'h': 21, 'columns': 28, 'rank': 10, 'old_rank': 7, 'extension_rank': 3, 'seconds': 0.5288566880008148}
+{'p': 786433, 'K': 35, 'h': 25, 'columns': 44, 'rank': 22, 'old_rank': 19, 'extension_rank': 3, 'seconds': 1.0181232140021166}
+{'p': 786433, 'K': 43, 'h': 29, 'columns': 60, 'rank': 37, 'old_rank': 33, 'extension_rank': 4, 'seconds': 1.7205103800006327}
+{'p': 786433, 'K': 60, 'h': 46, 'columns': 60, 'rank': 37, 'old_rank': 33, 'extension_rank': 4, 'seconds': 2.7543598060001386}
+{'p': 786433, 'K': 75, 'h': 61, 'columns': 60, 'rank': 37, 'old_rank': 33, 'extension_rank': 4, 'seconds': 3.7706929449996096}

@@ -1,0 +1,3 @@
+EXTEND 27 h 21 rank 9 active_rows 15 cols 28 linear_defect 9.96822E-2 rawmax 3.08627E+5 point_rawmax 3.35044E-241 seconds 17.01
+STOP: this fixed lower seed failed numerical compatibility; no universal obstruction
+DONE elapsed 17.01
