@@ -50,7 +50,9 @@ division; the90 source matrix coefficients and five polynomial dictionaries
 were independently checked, and105 scalar determinant comparisons passed.
 Those scalar comparisons are sample checks, not a full multivariate
 determinant-identity certificate. The local safely reduced solve timed out
-at90s, without a decision. Its E=0 complement is retained separately in
+at90s. A second run capped600s ended with native rc=-11 after283.52s,
+at about109000 rows and206000 columns, without a basis or decision.
+Its E=0 complement is retained separately in
 `../resume_generic_review.md` and cannot be discarded from the full problem.
 
 The script uses the allocated SLURM CPU count, a three-hour timeout, and saves

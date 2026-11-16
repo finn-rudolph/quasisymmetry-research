@@ -1,0 +1,43 @@
+{
+  "source": "resume_generic_E0module.json.gz",
+  "eliminate": "x",
+  "requested_pairs": [
+    "01",
+    "12",
+    "13",
+    "14",
+    "23"
+  ],
+  "guards": [
+    "x",
+    "y",
+    "y - 1",
+    "5*y - 2",
+    "7*x*y^2 - 5*x*y - 2*x - 3*y",
+    "-8255*x^2*y^4 - 5050*x^2*y^3 + 33090*x^2*y^2 - 23302*x^2*y + 3517*x^2 - 41040*x*y^3 + 53136*x*y^2 - 5832*x*y + 216*x + 2916*y^2 - 972*y"
+  ],
+  "source_degrees": [
+    [
+      24,
+      41
+    ],
+    [
+      23,
+      40
+    ],
+    [
+      24,
+      42
+    ],
+    [
+      24,
+      42
+    ],
+    [
+      24,
+      42
+    ]
+  ],
+  "records": [],
+  "evidence": "exact Q necessary resultants; no solve asserted"
+}

@@ -226,3 +226,18 @@ even if they pass, are only sample checks and are not a full multivariate
 polynomial identity certificate. The preceding full module row-identity
 audit remains exact over Q. No new solver result for this four-variable
 system is asserted by this document.
+
+## 7. Subsequently completed E=0,L=0 certificate
+
+The L=0 pressure-degree-drop chart is now excluded over Q on precisely
+g0!=0. The proof in `resume_generic_E0_l0_proof.md` uses homogeneous
+linear-pressure resultants without dividing their leading coefficient,
+then independently reconstructed quadratic-norm resultants and an
+exact rational boundary check. `resume_generic_E0_l0_audit.py` passes.
+Earlier statements above describing this certificate as missing are
+chronological records of the solver probes. The E=0,L!=0 chart and the
+full generic E!=0 chart remain unresolved over Q.
+
+The minor sample audit completed successfully in1.11s, checking all90
+matrix entries, five coefficient dictionaries and105 scalar determinant
+comparisons. Its evidence remains sample verification as described above.

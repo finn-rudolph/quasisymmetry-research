@@ -16,6 +16,7 @@ guards=[fmpq_mpoly(g,C) for g in d['guards']]
 retained=1 if a.variable=='x' else 0
 units=[y,y-1,5*y-2] if a.variable=='x' else [x]
 record={'source':'resume_generic_E0module.json.gz','eliminate':a.variable,
+        'requested_pairs':a.pairs.split(','),
         'guards':d['guards'],'source_degrees':[list(map(int,f.degrees())) for f in fs],
         'records':[],'evidence':'exact Q necessary resultants; no solve asserted'}
 stem='resume_generic_E0_main_'+a.variable
@@ -67,7 +68,9 @@ for pair in a.pairs.split(','):
     if cdeg<=40:record['common_factorization']=str(common.factor())
     save();print('RESULTANT_DONE',pair,r['degree'],'common_degree',cdeg,'seconds',time.time()-t,flush=True)
     if cdeg==0:break
-assert Rlist
+if not Rlist:
+    record.update(complete=False,status='all selected pair resultants vanish identically; no univariate condition obtained',seconds=time.time()-t)
+    save();print('NO_NONZERO_ELIMINANT',time.time()-t,flush=True);raise SystemExit(0)
 # A degree-preserving finite-field Bezout certificate for the quotients
 # certifies the exact common-factor description, without giant Q multipliers.
 common,common_content=primitive_integer(common);quot=[]

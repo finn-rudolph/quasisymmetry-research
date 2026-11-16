@@ -4,17 +4,19 @@ Status 2026-11-15: TASK 1 COMPLETE. The eta=-1 generic ideal is (1) over Q,
 independently audited. TASK 2 ACTIVE: all-eta zero sets remain undecided.
 No exact nonsymmetric field and no universal field nonexistence theorem.
 
-Latest state 2026-11-16 01:35 UTC: eta=+-1, all three D1/D2/D3
+Latest state 2026-11-16 01:38 UTC: eta=+-1, all three D1/D2/D3
 exceptions, the full generic geometry-pivot divisor Z=0, and the
 pressure-degree-drop divisor E=L=0 inside the generic chart are now
 excluded over Q with independent certificates. Pure torsion is excluded
 for all eta in modes2,3,4. Generic E!=0 and E=0,L!=0 remain open.
-Root owns the sole heavy slot: session89277, safe five-minor generic
-mod32003 solve capped600s, output resume_generic_minors_extended32003*.
-Do not end a turn before polling this job to completion. Generic helper
-prepares E0 main exact projections; mode helper prepares full mode3/4
-at eta=+-1; neither has a running computation. Earlier active-job notes
-below are chronological history, not current slot assignments.
+The safe five-minor generic mod32003 solve capped600s ended with native
+rc=-11 after283.52s, no basis or answer; session89277 CLOSED. The last
+matrix had about109000 rows and206000 columns. This does not decide
+the ideal. Output: resume_generic_minors_extended32003*. Root owns no run.
+Generic helper now owns sole heavy slot for a <=35s E0main exact projection;
+mode helper next gets <=90s for full mode3/4 eta=+-1 models and safe probes.
+D2 helper prepares alternative generic coordinates read-only. Earlier
+active-job notes below are chronological history, not current assignments.
 
 New E=L=0 proof: resume_generic_E0_l0_proof.md, independent audit PASS
 0.147s. Two pivot-free homogeneous pressure resultants and exact
