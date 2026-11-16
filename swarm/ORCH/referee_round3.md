@@ -1422,3 +1422,20 @@ b = k3_7, L = a - 4b - 42, W = 216 - 8a + 16b.
 - Stage 10 undecided: the full generic and L = 0 inputs exceed the local budget. On the cluster (orchestrator):
   the off-L lift at 32003 and 32009 (X33's priority) and the four L = 0 inputs (`reduced_zero_pressure`,
   `reduced_zero_low`, both primes), 32 cores / 256 GB each.
+
+## X34 (Codex, gpt-6-astra ultra; characteristic-zero certificates for small modular unit ideals), ended 16 Nov 00:27
+
+Rerun here on a scratch copy (cores 0-5): `x30/source_audit.py 3|4` (EXACT_ETA1_MODE_AUDIT_PASS), `x30/generic_verify.py
+3|4` (GENERIC_EXACT_Q_PASS), `x30/boundary_verify.py` (ALL_FOUR_BOUNDARY_CERTIFICATES_PASS: literal Q Bezout identities,
+1563 and 4016 terms), `m22/verify_reduction.py --source` (M22_REDUCTION_CERTIFICATE_PASS), `m22/lift.py
+swarm/X34/m22/h_zero.json 1 --verify-only` (EXACT_Q_UNIT_IDEAL_PASS, 46 terms).
+- **X30's eta = +-1 mode-3 and mode-4 chart covers (generic x w (w - 1) != 0, boundaries w = 0, 1) are unit ideals
+  over Q: ACCEPTED.** With X30's pure-torsion theorem: every non-zero pure mode-3 or mode-4 first axis variation at
+  eta = +-1 is obstructed at second order (circular base, stellarator symmetry, particular beta branch). Upgrades X30's
+  CLAIM.
+- **M22's B(9) at the generic zero-strain slice (1,1,1,1,-1) on the cubic sub-slice k3v0 = 13/4 (W = -30): exact over
+  Q: ACCEPTED** (reduction certificate and Bezout identity rerun). The complementary H = 4 k3v0 - 13 != 0 part is a
+  cluster job (four-variable Q lift; Q(k3v0) parameter lift).
+- Cluster jobs submitted for X34 (`swarm/ORCH/cluster/JOBS.md`): X29's seven slices, the a = 0 line, the umbilic W = -2
+  fiber and X27's slice (degree-sorted Singular liftstd + exact verifier); X33's two slices (LLL-reduced lifts; a0 dual
+  continuation); M22's H != 0 part.
