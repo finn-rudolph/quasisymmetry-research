@@ -1,0 +1,9 @@
+engine levels 2-5 done: 63s; level-5 sizes [2439, 1487, 1429, 3220]
+A = 1.5: I2 = 0.37214321309234399214, nu = 0.75974588171884063982
+  level 2 residual with third-order constants: 1.3364e-51
+  level 3 residual with third-order constants: 1.5956e-50
+  level 4: 41 equations, 4 unknowns, rank 4, |rhs| = 1.1077, least-squares residual = 8.4719e-49
+  single-harmonic ln B test at r^4 (three values must agree): ['-0.293497457325', '-0.128546001592', '0.0364054541418']  c30 - c12 = 0.166666666667
+  level 5: 82 equations, 8 unknowns, rank 7, |rhs| = 1.8089, least-squares residual = 0.48811
+  largest level-5 residual components: [(('Q', -2, 0), '0.378'), (('c3', 1, 1), '-0.2527'), (('c2', 0, 0), '-0.111'), (('c2', 2, 0), '0.1107'), (('Q', 0, 0), '0.07289'), (('Q', -4, 0), '-0.04051')]
+time 64s

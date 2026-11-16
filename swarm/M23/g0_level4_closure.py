@@ -34,19 +34,31 @@ def lines(Av, i2, n):
     return dist, ang
 
 def branch(start, As):
+    """continuation in A with guarded Newton (fsolve) steps."""
     out = []
     z = np.array(start[1:], dtype=float)
+    Aprev = start[0]
     for Av in As:
-        z, info, ier, msg = fsolve(lambda z: [F4(z[1], Av, z[0]), D4(z[1], Av, z[0])], z, full_output=True, xtol=1e-14)
-        if ier != 1:
-            out.append((Av, np.nan, np.nan, np.nan, np.nan)); continue
+        ok = False
+        for nsub in (1, 4, 16):
+            zz = z.copy(); good = True
+            for Ai in np.linspace(Aprev, Av, nsub + 1)[1:]:
+                z2, info, ier, msg = fsolve(lambda w: [F4(w[1], Ai, w[0]), D4(w[1], Ai, w[0])], zz, full_output=True, xtol=1e-14)
+                if ier != 1 or abs(z2[1]) < 1e-2 or np.linalg.norm(z2 - zz) > 0.5 * (1 + np.linalg.norm(zz)):
+                    good = False; break
+                zz = z2
+            if good:
+                ok = True; break
+        if not ok:
+            out.append((Av, np.nan, np.nan, np.nan, np.nan)); break
+        z = zz; Aprev = Av
         d, ang = lines(Av, z[0], z[1])
         out.append((Av, z[0], z[1], d, ang / np.pi))
     return out
 
 if __name__ == '__main__':
     As_up = np.concatenate([np.arange(1.5, 3.0, 0.05), np.arange(3.0, 12.01, 0.25)])
-    As_dn = np.arange(1.5, 1.0, -0.02)
+    As_dn = np.arange(1.5, 1.0, -0.01)
     for name, start in (('branch 1', (1.5, 0.3721432131, 0.7597458817)), ('branch 2', (1.5, 0.6163276825, 3.6476538398))):
         res = branch(start, As_dn)[::-1] + branch(start, As_up)[1:]
         print(name, ': A, I2, nu, dist, angle/pi  (every 4th point)')

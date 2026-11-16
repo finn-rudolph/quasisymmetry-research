@@ -68,14 +68,22 @@ def solve_level(n, vals, unknowns, label, verbose=True):
         if lev != n: continue
         for key, row in coeff_rows(p, vals, unknowns).items():
             rows.append(row); keys.append((nm,) + key)
-    M = mp.matrix([r[:-1] for r in rows]); rhs = mp.matrix([-r[-1] for r in rows])
+    rhs = mp.matrix([-r[-1] for r in rows])
+    if not unknowns:
+        return None, mp.norm(rhs), mp.norm(rhs), 0, keys, rhs
+    M = mp.matrix([r[:-1] for r in rows])
     # scale rows
     U, S, V = mp.svd_r(M)
     S = [S[i] for i in range(len(S))]
     tol = S[0] * mp.mpf(10) ** -30
     rank = sum(1 for s in S if s > tol)
     # least squares solution and residual
-    x = mp.lu_solve(M, rhs)          # least squares for overdetermined systems
+    # least squares through the truncated SVD (the gauge direction gives a rank deficiency)
+    y = U.T * rhs
+    z = mp.matrix(M.cols, 1)
+    for i in range(len(S)):
+        z[i] = y[i] / S[i] if S[i] > tol else mp.mpf(0)
+    x = V.T * z
     res = M * x - rhs
     rn = mp.norm(res); bn = mp.norm(rhs)
     if verbose:
@@ -89,28 +97,17 @@ def point(Av, start):
     return i2, n
 
 if __name__ == '__main__':
-    br = int(sys.argv[1]) if len(sys.argv) > 1 else 1
-    start = {1: (mp.mpf('0.3721432131'), mp.mpf('0.7597458817')), 2: (mp.mpf('0.6163276825'), mp.mpf('3.6476538398'))}[br]
-    Avals = [mp.mpf(a) for a in sys.argv[2:]] or [mp.mpf('1.5')]
-    cur = start
-    for Av in Avals:
-        i2, n = point(Av, cur) if Av != mp.mpf('1.5') else point(Av, start)
-        cur = (i2, n)
+    # arguments: triples A I2guess nuguess
+    args = [mp.mpf(a) for a in sys.argv[1:]] or [mp.mpf('1.5'), mp.mpf('0.3721432131'), mp.mpf('0.7597458817')]
+    print('     A        I2           nu        |lev4 res|  rank5  |rhs5|   lev5 least-squares residual')
+    for k in range(0, len(args), 3):
+        Av, g1, g2 = args[k:k + 3]
+        i2, n = point(Av, (g1, g2))
         vals = constants_at(Av, i2, n)
-        print('A = %s: I2 = %s, nu = %s' % (mp.nstr(Av, 6), mp.nstr(i2, 20), mp.nstr(n, 20)))
-        for lev in (2, 3):
-            x, rn, bn, rank, keys, res = solve_level(lev, vals, [], 'level %d (no unknowns)' % lev, verbose=False)
-            print('  level %d residual with third-order constants: %s' % (lev, mp.nstr(mp.norm(res), 5)))
-        x4, rn, bn, rank, keys, res = solve_level(4, vals, NEW4, 'level 4')
+        x4, rn4, bn4, rank4, keys, res = solve_level(4, vals, NEW4, 'level 4', verbose=False)
         for j, nm in enumerate(NEW4):
             vals[nm] = x4[j]
-        # single-harmonic test: ln B = f0(psi) + f1(psi) cos(theta - theta0(psi)) through r^4 ?
-        v = vals
-        lam = [v['e40'] - v['c30'] - v['b20'] ** 2 / 2 + v['b20'] - mp.mpf(1) / 4,
-               (v['e22'] - v['c12'] - v['b20'] * v['b02'] + v['b02']) / 2, v['e04'] - v['b02'] ** 2 / 2]
-        print('  single-harmonic ln B test at r^4 (three values must agree):', [mp.nstr(x, 12) for x in lam],
-              ' c30 - c12 =', mp.nstr(v['c30'] - v['c12'], 12))
-        x5, rn, bn, rank, keys, res = solve_level(5, vals, NEW5, 'level 5')
-        big = sorted(range(len(keys)), key=lambda i: -abs(res[i]))[:6]
-        print('  largest level-5 residual components:', [(keys[i], mp.nstr(res[i], 4)) for i in big])
+        x5, rn5, bn5, rank5, keys, res = solve_level(5, vals, NEW5, 'level 5', verbose=False)
+        print('%8s  %+.8f  %.8f   %s   %d   %s   %s' % (mp.nstr(Av, 5), float(i2), float(n), mp.nstr(rn4, 3), rank5,
+                                                        mp.nstr(bn5, 4), mp.nstr(rn5, 6)), flush=True)
     print('time %.0fs' % (time.time() - t0))

@@ -210,3 +210,41 @@ coefficients of the ODE are 2 I2^2 nu F4 and nu (2A I2^2 - 5) F4; the remaining 
 with coefficient rank 4 and augmented determinant -70778880 A^4 nu^5 D4. At I2 = 0, F4 = -nu (2 nu^2 B^2 + 3A) != 0.
 The real variety {F4 = D4 = 0, A > 1} contains (numerically) two curves over 1.2 <= A <= 10, e.g. at A = 3/2:
 (I2, nu) = (0.3721432131, 0.7597458817) and (0.6163276825, 3.6476538398) (and their images under (I2, nu) -> -(I2, nu)).
+
+*Proof of Theorem 7.* `g0_level4.py` computes the 41 level-4 coefficient equations on the class and substitutes the
+constants of Theorem 6 (sympy, exact); `g0_level4_solve.py` solves the linear ones and factors the rest;
+`g0_level4_curve.py` finds the real points (resultant in nu, then root isolation; residuals 1e-13..1e-15 in float64,
+1e-48 at 50 digits in `g0_level5.py`). QED
+
+**Independent verification of Sections 6-7 (exact; `g0_direct.py`).** The map x = x0 + V1 + ... + V5 (V5 = V5^*),
+beta1..beta3 and the profiles are substituted directly into the five Boozer equations E1..E5 (the recurrence logic
+is not used, only its output and the derivation d/ds on the class). With all constants random rationals and nu, A
+symbolic: E1 = 0 through degree 5, E3 = 0 through degree 5, E4 = 0 through degree 4, E5 = 0 through degree 3 identically,
+[E2]_2 = 0 and [E2]_(n+1) = q {ODE_n/((n-1) nu) u^(n-1) + sum_(k>=2) c_k u^(n-1-k) v^k} for n = 2, 3, 4. So on the class
+the level-n conditions (n <= 4) are exactly the obstruction to completing P5. With the constants of Theorem 6 at the
+rational point (nu, A, I2) = (3/7, 5/3, 2/5): [E2]_k = 0 for k <= 4 and [E2]_5 != 0 (mode `solved`).
+
+## 8. Closure, and the fifth order (numerical: CLAIMS)
+
+Closure of the class. K(-s) = conj K(s) and K(pi/nu - s) = -e^{i pi I2/nu} conj K(s): the curve has 2-fold rotation
+axes l1 (through x(0), along e1(0)) and l2 (through x(pi/2nu), along -sin(c) e1 + cos(c) e2, c = pi I2/(2 nu)); the
+half-period motion is the screw motion rho_2 rho_1. The curve is closed iff l1 and l2 intersect and their angle is
+pi p/q; then it has q field periods, length q pi/nu, and nu L/2 pi = q/2 (iota_0 - N = q/2).
+
+* (CLAIM, closure to 1e-13, `g0_closed.py`, `g0_closed_I2.py`) Closed non-planar members exist: for I2 = 0 isolated
+  ones for each p/q tried (1/3, 1/4, 1/5, 2/5), e.g. q = 3: A = 1.9707331745, nu = 0.8218172004 (eta = 1), i.e. Bishop
+  curvatures (0.635267314046 cos s, -2.330735742162 sin s) in units nu = 1; for I2 != 0 a one-parameter family for each
+  p/q (q = 3: I2/nu = 0.2: A = 1.9790451859, nu = 0.8087790679; I2/nu = 0.4: A = 1.9547889908, nu = 0.8118502531).
+  By Theorem 6 (Lemma 5 in vacuum at second order) these closed axes pass third order in MHS, with
+  p_psi(0) = -0.6655, -0.3357, +0.0792 respectively (eta = B0 = 1); the pressure gradient vanishes at one member of
+  the family (a force-free case); the vacuum case pp = I2 = 0 is excluded.
+* (CLAIM, `g0_level4_closure2.py`, `g0_level4_closure3.py`) On the fourth-order locus the two symmetry axes intersect
+  at isolated points; on the branch through (A, I2, nu) = (1.5, 0.3721, 0.7597) these are
+  (1.5694991569, 0.3608938253, 0.7200682861) with angle/pi = 0.2858197287 (2/7 = 0.2857142857 is missed by 1.1e-4) and
+  (2.8830015231, 0.2740596437, 0.4409837858) with angle/pi = 0.6557252128. No closed fourth-order axis was found in
+  the class; one would need a rational angle at such a point.
+* (CLAIM, 50 digits, `g0_level5.py`, `runs/g0_level5_scan*.txt`) Fifth order (class engine extended by beta4, S5, I6,
+  iota_4; 82 coefficient equations affine in the 8 new constants, rank 7): at every sampled point of the fourth-order
+  locus the system is inconsistent; the least-squares residual has a positive minimum 0.0107 (|rhs| = 0.49) near
+  A = 2.45 on the first branch and is larger elsewhere (1.15 <= A <= 10, both branches, and the component with I2 < 0
+  near A = 1.02). So no member of the class passes fifth order (sampled; not an exact elimination).

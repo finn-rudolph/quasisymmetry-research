@@ -29,6 +29,24 @@ V5 = E.reconstruct(5)
 print('engine: %.0fs' % (time.time() - t0), flush=True)
 random.seed(int(sys.argv[1]) if len(sys.argv) > 1 else 1)
 rv = {n: fmpq(random.randint(-9, 9), random.randint(1, 7)) for n in E.cnames}
+SOLVED = len(sys.argv) > 2 and sys.argv[2] == 'solved'
+if SOLVED:
+    # Theorem 6 constants at the rational point (nu, A, I2) = (3/7, 5/3, 2/5); c21 = c03 random, higher constants random
+    from fractions import Fraction as Fr
+    nuv, Av, i2 = Fr(3, 7), Fr(5, 3), Fr(2, 5)
+    b02 = -(2*Av**2*i2**2*nuv**2 + 2*Av*i2**2 - Av*nuv**2 - 2*i2**2*nuv**2 + 4*i2*nuv - 1)/4
+    c12 = (8*Av**3*i2**4*nuv + 6*Av**3*i2**2*nuv**3 - 8*Av**2*i2**3*nuv**2 - 8*Av**2*i2**2*nuv - 3*Av**2*nuv**3 - 8*Av*i2**4*nuv
+           - 6*Av*i2**2*nuv**3 + 12*Av*i2*nuv**2 + 2*Av*nuv + 8*i2**3*nuv**2 - 8*i2**2*nuv + 8*i2 + 2*nuv**3)/(16*Av*nuv)
+    sv = {'b11': Fr(0), 'b02': b02, 'b20': b02 + Fr(1, 2), 'I2': i2,
+          'pp': nuv*(2*Av**2*i2**2*nuv - Av*nuv - 2*i2**2*nuv + 4*i2)/2,
+          'j2': -nuv*(2*Av*i2**2 - 1)/4, 'c12': c12, 'c30': c12 + Fr(1, 6),
+          'I4': (4*Av**3*i2**4*nuv - 2*Av**2*i2**3*nuv**2 - 4*Av**2*i2**2*nuv - 4*Av*i2**4*nuv - 4*Av*i2**3 + Av*i2*nuv**2
+                 + Av*nuv + 2*i2**3*nuv**2 - 4*i2**2*nuv + 6*i2)/8}
+    for k, val in sv.items():
+        rv[k] = fmpq(val.numerator, val.denominator)
+    rv['c21'] = rv['c03']
+    NUM = {'nu': fmpq(nuv.numerator, nuv.denominator), 'nui': fmpq(nuv.denominator, nuv.numerator),
+           'A': fmpq(Av.numerator, Av.denominator)}
 print('constants:', {k: str(v) for k, v in rv.items()})
 sub = lambda p: E.red(p.subs(rv))
 for n in (1, 2, 3, 4):
@@ -109,3 +127,8 @@ for n in (2, 3, 4):
     print('[E2]_%d - q*(level-%d conditions) == 0:' % (n + 1, n), diff.is_zero())
     ok = ok and diff.is_zero()
 print('ALL IDENTITIES HOLD:', ok, ' time %.0fs' % (time.time() - t0))
+if SOLVED:
+    print('--- Theorem 6 constants at (nu, A, I2) = (3/7, 5/3, 2/5): E2 by direct substitution')
+    for k in range(0, 6):
+        val = E.hom(E2, k).subs(NUM)
+        print('   [E2]_%d == 0:' % k, val.is_zero())

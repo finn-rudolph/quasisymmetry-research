@@ -110,3 +110,11 @@ d = 1/a, b = d sigma; Riccati sigma' + nu(1 + sigma^2 + a^4) + 2 g tau a^2 = 0.
   computed (to be tested at r^4 for e40, e22, e04 in g0_level5.py). In vacuum Delta(ln|B|) = -2 det(Hess_perp Phi)/|B|^2
   = |G|^2 on the axis, so G = 0 <=> Delta ln B = 0 on the axis.
 - Closure scan along F4 = D4 = 0 (`g0_level4_closure.py`): first run diverged (fsolve jumped to nu ~ 0); being fixed.
+- Round 7. `g0_direct.py 2 solved`: Theorem 6 constants at the rational point (nu, A, I2) = (3/7, 5/3, 2/5): [E2]_k = 0,
+  k <= 4, exactly; [E2]_5 != 0. Closed curves with current: `g0_closed_I2.py` (q = 3: rho = I2/nu = 0, 0.2, 0.4, -0.2).
+  Fourth-order locus: real points for A = 1.02 (I2 < 0), none for A = 1.05, 1.1, two branches for A >= 1.15
+  (`g0_level4_closure2.py`); dist = 0 at two points of branch 1, angle/pi = 0.28582 and 0.65573 (not rational with
+  small denominator): no closed fourth-order axis in the class (CLAIM). Fifth order (`engine_g0_5.py`, `g0_level5.py`):
+  inconsistent along the whole sampled locus, residual minimum 0.0107 near A = 2.45 (CLAIM, 50 digits).
+  The single-harmonic form of ln B holds through r^3 only (fails at r^4).
+- theorem.md now has Sections 6-8 (pressure). NEXT: final result.md; data file for a closed third-order example.
