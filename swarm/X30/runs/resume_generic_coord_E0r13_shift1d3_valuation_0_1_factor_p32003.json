@@ -1,0 +1,16 @@
+{
+  "prefix": "resume_generic_coord_E0r13_shift1d3",
+  "pair": "0_1",
+  "kind": "valuation",
+  "prime": 32003,
+  "order": 0,
+  "dimension": 47,
+  "nullity": 0,
+  "target": 0,
+  "attained": true,
+  "free_coordinates": [],
+  "initial": null,
+  "steps": [],
+  "representation": "injective kernel transitions",
+  "seconds": 0.01822519302368164
+}

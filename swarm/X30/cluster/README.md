@@ -22,9 +22,11 @@ The source and independent reduction audit are `../runs/generic_h.json.gz`,
 is `../runs/generic_h.ms`. A positive-dimensional or finite complex necessary
 set is not a real axis, and no truncated formal point is an exact field.
 
-The lower D1/D2/D3 divisors have separate Q exclusions. Z=0 is a separately
-retained chart. The pressure-leading E=y-1-3w divisor is also explicitly split
-in the module reduction. Do not discard these charts by a generic division.
+The lower D1/D2/D3 divisors and Z=0 now have separate Q exclusions.
+The pressure-leading E=y-1-3w divisor is also excluded over Q, by the
+two complementary E0 certificates. Their proofs and independent audits
+are indexed in `../theorem.md`; every omitted chart has been retained
+and decided separately.
 
 ## Direct modular job from a clean repository checkout
 
@@ -43,6 +45,16 @@ Alternatively run the complete five-minor generic module formulation:
 
     bash swarm/X30/cluster/run_generic.sh module
 
+The exact pressure-pseudoreduced formulation is a third option:
+
+    bash swarm/X30/cluster/run_generic.sh reduced
+
+Its safely reduced input is `../runs/resume_generic_reduced_safe32003.ms`,
+six variables with guard gE!=0. The exact row identities are checked by
+`../resume_generic_audit.py`. See the final result for its bounded local
+outcome. These are three alternative jobs, not a request to run them
+concurrently on the swarm host.
+
 This uses `../runs/resume_generic_minors_safe32003.ms`, four variables and
 six equations,1.64MB. It retains original g and E!=0 in the saturation.
 All five modular determinants were computed with exact fraction-free
@@ -52,8 +64,9 @@ Those scalar comparisons are sample checks, not a full multivariate
 determinant-identity certificate. The local safely reduced solve timed out
 at90s. A second run capped600s ended with native rc=-11 after283.52s,
 at about109000 rows and206000 columns, without a basis or decision.
-Its E=0 complement is retained separately in
-`../resume_generic_review.md` and cannot be discarded from the full problem.
+Its E=0 complement has now been excluded by the exact independent
+certificates in `../resume_generic_E0_main_proof.md` and
+`../resume_generic_E0_l0_proof.md`.
 
 The script uses the allocated SLURM CPU count, a three-hour timeout, and saves
 small logs/status/answer files under `swarm/X30/cluster/runs/`. The scheduler's

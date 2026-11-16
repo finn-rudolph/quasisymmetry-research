@@ -1,8 +1,24 @@
 # X30 working memory
 
-Status 2026-11-15: TASK 1 COMPLETE. The eta=-1 generic ideal is (1) over Q,
-independently audited. TASK 2 ACTIVE: all-eta zero sets remain undecided.
-No exact nonsymmetric field and no universal field nonexistence theorem.
+Status 2026-11-16: TASK 1 COMPLETE over Q. TASK 2 PARTIAL at a local
+computational impasse: all named exceptional divisors are now excluded
+over Q, but the generic all-eta E!=0 system remains undecided. Task3
+has all-eta pure-torsion mode3/4 theorems, complete eta=+-1 mode3/4
+reductions with two-prime unit reports, and a complete-family beta lemma.
+ALL RUNS CLOSED. Final summary: result.md. No exact nonsymmetric field
+and no universal field nonexistence theorem. Entries below are history;
+none grants a still-active computation slot.
+
+FINAL UPDATE: the exact pressure-reduced generic6-variable input on
+gE!=0 timed out90.04s, rc124, without a basis; root session37150 CLOSED.
+Output resume_generic_reduced_safe32003*. Together with the earlier
+original6-variable and5-minor native crashes and unsuccessful coordinate
+changes, this leaves no demonstrated tractable local route to the core.
+The full E0 proof resume_generic_E0_main_proof.md is now written, read
+by root and independently audited; theorem K and REPRODUCE.md updated.
+Prepared cluster script now supports original/module/reduced inputs;
+bash syntax passes, no external job was launched. All final evidence,
+scope and remaining work are consolidated in result.md.
 
 Latest state 2026-11-16 01:38 UTC: eta=+-1, all three D1/D2/D3
 exceptions, the full generic geometry-pivot divisor Z=0, and the
@@ -76,6 +92,25 @@ y=0,1,2/5,1/3 and normalized modular Bezout. Generic helper prepares
 exact y1/3 boundary gcd and independent full audit/proof read-only,
 then receives<=60s after release. Root no computation. This is now a
 tractable prospective Q certificate for the entire E0main chart.
+
+E0MAIN NOW CERTIFIED OVER Q: resume_generic_E0_main_audit.py PASS2.89s,
+verified=true in runs/resume_generic_E0_main_audit.json.gz. Independent
+source specialization/module identities, all8 signed determinants,
+exact rational transition kernels,4192 fixed-size modular Sylvester
+determinants, explicit modular Bezout and Fraction boundary identity
+all pass. R13 has degree1506; normalization by y^238*(y-1)^69*(3y-1)^3
+gives degree1196 preserved at32003, coprime to one new projection.
+At y=1/3 the eight specialized minors have gcd x; original x guard
+excludes it. Together with L0, the ENTIRE E=0 chart is excluded over Q
+on original g0!=0. Full written proof being finalized by generic helper.
+All helper computations closed; only documentation remains there.
+
+NEXT LONG RUN (root sole slot): safely reduced6-variable source
+runs/resume_generic_reduced.ms on gE!=0, capped90s with SW_TIMEOUT105,
+prefix runs/resume_generic_reduced_safe32003. This distinct audited
+pressure-pseudoreduced formulation was not previously solved. Poll to
+completion and do not end the turn with it running. If no result, the
+main generic E!=0 chart remains an honest local computational impasse.
 Earlier active-job notes below are historical, not current assignments.
 
 New E=L=0 proof: resume_generic_E0_l0_proof.md, independent audit PASS

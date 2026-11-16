@@ -5,6 +5,12 @@ problem. No cluster connection or external job was launched by this
 review. The repository checkout already contains every input; copying
 the same polynomials into another directory is unnecessary.
 
+Current decision: the entire E=0 subchart is excluded over Q under its
+original guard, by `resume_generic_E0_l0_proof.md` and
+`resume_generic_E0_main_proof.md`. Both have complete independent
+audits. Further decision work should target E!=0; the E0 inputs below
+are retained for reproducibility, not as unresolved compute targets.
+
 Use the orchestrator's cluster launch policy and an explicitly configured
 core/memory allocation. The commands below are local reproducibility
 commands preserving X30's six-core,4GB wrapper. Do not silently increase
@@ -79,5 +85,6 @@ Selected minors plus saturation gE form a necessary three-parameter
 problem. A unit ideal excludes that open chart. If it is nonempty,
 the points can be extraneous(projective geometry or inconsistent
 monomial ratios), and must be checked in the original five affine
-equations. The E=0 branch and its L=0 subdivision remain separate
-unless their full charts have also been excluded.
+equations. The complementary E=0 branch, including L=0, has now been
+excluded by the exact proofs named above, so a characteristic-zero
+decision of the gE!=0 chart would complete this mode2 chart cover.

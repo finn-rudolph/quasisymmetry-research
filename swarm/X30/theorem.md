@@ -300,3 +300,27 @@ Complete proof: `resume_generic_E0_l0_proof.md`. The independent audit
 the resultants by quadratic norms, verifies the Bezout identity and
 re-evaluates the boundary with rational Fraction arithmetic; PASS0.147s.
 The remaining E=0,L!=0 chart is not covered by this lemma.
+
+## K. The entire pressure-leading divisor E=0 is excluded
+
+**Proved over Q, independently audited.** Under the same circular,
+stellarator-symmetric mode2 and particular-beta finite P5 hypotheses,
+the entire E=y-1-3w=0 portion of the generic-h chart has no complex
+coefficient solution with its original guard g0!=0. Section J covers
+L=0; the new certificate covers L!=0 without any additional hypothesis.
+
+Complete proof: `resume_generic_E0_main_proof.md`. Eight necessary4-by4
+module minors include three omitting the first two rows. For one exact
+Sylvester resultant, support bounds and two small rational kernels prove
+divisibility by y^238*(y-1)^69*(3y-1)^3. Its quotient has degree1196,
+preserved modulo32003, and is coprime to one companion projection by an
+explicit modular Bezout identity. On the remaining y=1/3 boundary the
+eight specialized minors have exact gcd x, which violates the original
+guard. No scalar-profile or pressure rank loss is discarded.
+
+Independent `resume_generic_E0_main_audit.py` passes in2.89s, rebuilding
+the exact source/module identities, all eight signed determinants,
+rational kernel transitions,4192 fixed-size Sylvester determinant
+evaluations, the modular identity and a Fraction-checked rational
+boundary identity. This combines with Section J to close E=0 entirely.
+The generic E!=0 coefficient system remains undecided.

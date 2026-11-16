@@ -1,0 +1,5 @@
+START 0_1 valuation prime 0 order -1 nullity 0 target 9 seconds 0.0035452842712402344
+STEP 0 nullity 5 seconds 0.0054874420166015625
+STEP 1 nullity 7 seconds 0.009501218795776367
+STEP 2 nullity 9 seconds 0.013362884521484375
+FINISHED True order 2 nullity 9 seconds 0.014391422271728516

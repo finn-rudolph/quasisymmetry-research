@@ -1,0 +1,95 @@
+{
+  "prefix": "resume_generic_coord_E0r13_shift1",
+  "pair": "0_1",
+  "kind": "valuation",
+  "prime": 0,
+  "order": 2,
+  "dimension": 141,
+  "nullity": 9,
+  "target": 9,
+  "attained": true,
+  "free_coordinates": [
+    97,
+    98,
+    99,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110
+  ],
+  "initial": null,
+  "steps": [
+    {
+      "order": 0,
+      "old_nullity": 0,
+      "nullity": 5,
+      "free_rows": [
+        3,
+        11,
+        12,
+        13,
+        14
+      ],
+      "matrix_chunks": [
+        "swarm/X30/runs/resume_generic_coord_E0r13_shift1_valuation_0_1_factor_step0_r0.json.gz",
+        "swarm/X30/runs/resume_generic_coord_E0r13_shift1_valuation_0_1_factor_step0_r1.json.gz",
+        "swarm/X30/runs/resume_generic_coord_E0r13_shift1_valuation_0_1_factor_step0_r2.json.gz",
+        "swarm/X30/runs/resume_generic_coord_E0r13_shift1_valuation_0_1_factor_step0_r3.json.gz",
+        "swarm/X30/runs/resume_generic_coord_E0r13_shift1_valuation_0_1_factor_step0_r4.json.gz",
+        "swarm/X30/runs/resume_generic_coord_E0r13_shift1_valuation_0_1_factor_step0_r5.json.gz"
+      ]
+    },
+    {
+      "order": 1,
+      "old_nullity": 5,
+      "nullity": 7,
+      "free_rows": [
+        8,
+        9,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "matrix_chunks": [
+        "swarm/X30/runs/resume_generic_coord_E0r13_shift1_valuation_0_1_factor_step1_r0.json.gz",
+        "swarm/X30/runs/resume_generic_coord_E0r13_shift1_valuation_0_1_factor_step1_r1.json.gz",
+        "swarm/X30/runs/resume_generic_coord_E0r13_shift1_valuation_0_1_factor_step1_r2.json.gz",
+        "swarm/X30/runs/resume_generic_coord_E0r13_shift1_valuation_0_1_factor_step1_r3.json.gz",
+        "swarm/X30/runs/resume_generic_coord_E0r13_shift1_valuation_0_1_factor_step1_r4.json.gz",
+        "swarm/X30/runs/resume_generic_coord_E0r13_shift1_valuation_0_1_factor_step1_r5.json.gz",
+        "swarm/X30/runs/resume_generic_coord_E0r13_shift1_valuation_0_1_factor_step1_r6.json.gz"
+      ]
+    },
+    {
+      "order": 2,
+      "old_nullity": 7,
+      "nullity": 9,
+      "free_rows": [
+        10,
+        11,
+        12,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "matrix_chunks": [
+        "swarm/X30/runs/resume_generic_coord_E0r13_shift1_valuation_0_1_factor_step2_r0.json.gz",
+        "swarm/X30/runs/resume_generic_coord_E0r13_shift1_valuation_0_1_factor_step2_r1.json.gz",
+        "swarm/X30/runs/resume_generic_coord_E0r13_shift1_valuation_0_1_factor_step2_r2.json.gz",
+        "swarm/X30/runs/resume_generic_coord_E0r13_shift1_valuation_0_1_factor_step2_r3.json.gz",
+        "swarm/X30/runs/resume_generic_coord_E0r13_shift1_valuation_0_1_factor_step2_r4.json.gz",
+        "swarm/X30/runs/resume_generic_coord_E0r13_shift1_valuation_0_1_factor_step2_r5.json.gz",
+        "swarm/X30/runs/resume_generic_coord_E0r13_shift1_valuation_0_1_factor_step2_r6.json.gz"
+      ]
+    }
+  ],
+  "representation": "injective kernel transitions",
+  "seconds": 0.014286041259765625
+}

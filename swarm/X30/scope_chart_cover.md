@@ -191,8 +191,13 @@ remaining undecided set is the generic row (optionally split by Z).
 The Z=0 part of that generic row is now excluded over Q on its original
 guard by `resume_z0cert_proof.md`, with the complete independent audit
 `resume_z0cert_audit.py`. Thus the undecided nonzero-curvature mode2
-set lies in x*y*D1*D2*D3*Z!=0. The optional pressure-leading split E=0
-inside this remaining chart has a further exact exclusion: its L=0
-subchart is empty by `resume_generic_E0_l0_proof.md` and its independent
-rational audit. The complementary E=0,L!=0 subchart still has only safe
-modular and rational solver reports, pending an exact certificate.
+set initially lies in x*y*D1*D2*D3*Z!=0. The entire optional pressure-
+leading divisor E=y-1-3w=0 inside this chart is now excluded over Q.
+Its L=0 part is empty by `resume_generic_E0_l0_proof.md`; its L!=0
+part is empty by `resume_generic_E0_main_proof.md`, with complete
+independent source, rational-kernel, modular determinant-grid and
+boundary audits in `resume_generic_E0_main_audit.py`. Their union
+uses precisely the original specialized guard g0!=0. Thus the only
+undecided nonzero-curvature mode2 chart is
+x*y*D1*D2*D3*Z*E!=0. Its unresolved status is not altered by modular
+solver reports or timeouts.

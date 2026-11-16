@@ -1,0 +1,22 @@
+E0_KERNEL_PREP resume_generic_coord_E0r13_shift0 size 47 degree 1506 highgap 0 valuation 238 lowgap 13 seconds 0.02910304069519043
+START 0_1 valuation prime 32003 order -1 nullity 0 target 13 seconds 0.01625657081604004
+STEP 0 nullity 7 seconds 0.017576217651367188
+STEP 1 nullity 10 seconds 0.019198894500732422
+STEP 2 nullity 12 seconds 0.02097153663635254
+STEP 3 nullity 13 seconds 0.022830963134765625
+FINISHED True order 3 nullity 13 seconds 0.02306199073791504
+E0_KERNEL_PREP resume_generic_coord_E0r13_shift1 size 47 degree 1506 highgap 0 valuation 69 lowgap 9 seconds 0.02961564064025879
+START 0_1 valuation prime 32003 order -1 nullity 0 target 9 seconds 0.01715564727783203
+STEP 0 nullity 5 seconds 0.01840662956237793
+STEP 1 nullity 7 seconds 0.019822359085083008
+STEP 2 nullity 9 seconds 0.02136850357055664
+FINISHED True order 2 nullity 9 seconds 0.02156662940979004
+E0_KERNEL_PREP resume_generic_coord_E0r13_shift2d5 size 47 degree 1506 highgap 0 valuation 0 lowgap 0 seconds 0.035718679428100586
+START 0_1 valuation prime 32003 order -1 nullity 0 target 0 seconds 0.027558565139770508
+STEP 0 nullity 0 seconds 0.028551578521728516
+FINISHED True order 0 nullity 0 seconds 0.028768539428710938
+E0_KERNEL_PREP resume_generic_coord_E0r13_shift1d3 size 47 degree 1506 highgap 0 valuation 3 lowgap 0 seconds 0.03171110153198242
+START 0_1 valuation prime 32003 order -1 nullity 0 target 0 seconds 0.017256736755371094
+STEP 0 nullity 0 seconds 0.018215656280517578
+FINISHED True order 0 nullity 0 seconds 0.018388986587524414
+E0_FORECASTS_DONE 0.543074369430542

@@ -13,7 +13,11 @@ case "${1:-original}" in
     x30_mode=module
     x30_input=swarm/X30/runs/resume_generic_minors_safe32003.ms
     ;;
-  *) printf '%s\n' 'Usage: run_generic.sh [original|module]' >&2; exit 2 ;;
+  reduced)
+    x30_mode=reduced
+    x30_input=swarm/X30/runs/resume_generic_reduced_safe32003.ms
+    ;;
+  *) printf '%s\n' 'Usage: run_generic.sh [original|module|reduced]' >&2; exit 2 ;;
 esac
 test -f "$x30_input"
 mkdir -p swarm/X30/cluster/runs

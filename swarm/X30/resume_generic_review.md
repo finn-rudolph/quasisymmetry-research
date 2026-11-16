@@ -1,7 +1,12 @@
 # Generic pressure-module reduction and the E=0 complement
 
-Status: exact algebraic reduction, with written proof below and exact
-identity assertions in its exporters. No new emptiness claim is made here.
+Current status: the entire E=0 subchart is now excluded over Q on
+its original specialized guard. The L=0 proof is
+`resume_generic_E0_l0_proof.md`; the complementary proof is
+`resume_generic_E0_main_proof.md`, with a complete independent audit
+passing in2.89s. The E!=0 generic system remains unresolved. Sections
+below retain the chronology of earlier probes and are superseded by
+these exact certificates wherever they describe E0 as undecided.
 The finite formal P5, unit circular base, stellarator symmetry, pure mode2,
 eta*nu!=0 and particular-beta hypotheses are exactly those of
 `scope_chart_cover.md`. All real physical points have x=nu^2>0,y=eta^4>0.
@@ -354,3 +359,30 @@ attempt stopped on a JSON serialization type error after0.6s; its log
 is retained, the scalar was converted to an integer, and the complete
 rerun independently repeated every determinant check. All processes
 were closed before this entry.
+
+## 10. Complete characteristic-zero E0 decision
+
+The varied-row minor permits a compact exact certificate. Take
+R=Res_x(P1,P3) and T=Res_x(P1,N0), where N0 is the new minor on
+rows(2,3,4,5). R has exact degree1506, attained modulo32003.
+Exact rational truncated kernels give valuations238 at y=0 and69
+at y=1; a support bound gives valuation3 at y=1/3. Dividing R by
+y^238*(y-1)^69*(3y-1)^3 gives an integer polynomial H of degree1196,
+preserved modulo32003. Explicit stored field multipliers satisfy
+U*H+V*T=1. Degree preservation lifts coprimality to Q.
+
+The remaining y=1/3 specialization has exact univariate gcd x across
+the eight minors. A rational guard-membership identity is separately
+verified with Fraction arithmetic. The complete source/module/minor,
+local-kernel, degree and modular-grid audit
+`resume_generic_E0_main_audit.py` passes in2.89s. It verifies the two
+modular resultants on full fixed-size Sylvester determinant grids of
+1927 and2265 points, so these are complete polynomial identities,
+not point samples. The certificate is
+`runs/resume_generic_E0_main_audit.json.gz`, `verified=true`.
+
+The full written proof is `resume_generic_E0_main_proof.md`. Combined
+with the earlier L=0 proof, it excludes every E=0 point of the
+generic-h chart under exactly g0!=0, including all pressure-degree
+drops. The only undecided generic branch has gE!=0. No full all-eta
+nonexistence theorem or convergent-field conclusion is asserted.
