@@ -63,15 +63,19 @@ Evidence for (R*) (CLAIM level: exact mod p; exact over Q where stated):
   hypersurface are unit as well. So at a = 1 every stage-9 jet with W = 0 along the line, s != 0 and Phi = 0 has the
   helicoid chi_xxy, for ALL (h, s) in the algebraic closure of F_32003 (no complex exception on the hypersurface).
 - The generated cluster-type input (`cluster/gen_rstar.py --test xxy --onphi --pseudo all`, (h, s, omega) free, guards
-  h and the second pivot factor) is [1] for a = 1, 2, 1/2, 5/3 at BOTH primes 32003 and 65521 (105-250 s, 0.7 GB each;
-  `rstar_batch.sh`, `runs/rstar_batch_xxy.txt`; a = -3: see the last lines of that file).
+  h and the second pivot factor) is [1] for a = 1, 2, 1/2, 5/3, -3 at BOTH primes 32003 and 65521 (105-250 s, 0.7 GB
+  each; `rstar_batch.sh`, `runs/rstar_batch_xxy.txt`).
+- The umbilic stratum h = 0, (s, omega) free, no pivot guard: both tests (no jet off r = 0; helicoid chi_xxy on r = 0)
+  are [1] for a = 1, 2, 1/2, -3, 5/3 at both primes (`runs/rstar_h0_batch.txt`); with a free as well ((a, s, omega) free,
+  22 variables, 71729 terms): see `runs/rstar_h0_asw.txt` for the outcome of the local run (cluster job A2).
 - Off the hypersurface at a = 1, (h, s, omega) free, mod 32003 (`rpar_branch2.py`, `rpar_offphi.py`): the branch L1 = 0
   has exactly the exceptional set 4h^2 + 1 = 0, r = h or r = h + 1/2, t arbitrary (reduced basis: (h^2+1/4)^2,
   (h^2+1/4)(r-h-1/2), (r-h)^2 - (r-h)/2 + (h^2+1/4)/2): M22's complex locus, with its equations; with the guard 4h^2 + 1 != 0 the branch is
   empty (unit ideal, 13 s). The branch L1 != 0 was reduced to 6 polynomials M_j(z; h, s, omega) of degree 23-31
   (resultants in k3v1 after eliminating k4v2, with the factor L1 removed); msolve crashed on them (rc -11 after 535 s):
-  NO conclusion locally; this is the cluster job A3. At a = 1, h = 0, (s, omega) free: unit. The pivot locus
-  2h^2 - hs - h + s + omega = 0 off the hypersurface: see `runs/rstar_pivlocus_phi.txt` (outcome there).
+  NO conclusion locally; this is the cluster job A3. The pivot locus 2h^2 - hs - h + s + omega = 0 off the hypersurface
+  (guards s, Phi, 4h^2+1, h): unit (330 s, 1.3 GB; `runs/rstar_pivlocus_phi.txt`). So at a = 1 the only part of (R*) not
+  decided locally mod 32003 is the branch L1 != 0 off the hypersurface with h (2h^2 - hs - h + s + omega) != 0.
 - Off the hypersurface otherwise: M22's results (40 second jets exact over Q; planes over small fields; cluster: the
   (h,r)-plane at a = k = t = 1 has only the complex exceptions 4h^2 + 1 = 0).
 - The four-parameter input (a, h, s, omega free; `--pseudo monomial`) generates locally in 6 minutes: 21 variables,

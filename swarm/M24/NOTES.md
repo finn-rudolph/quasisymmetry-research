@@ -1,19 +1,28 @@
 # M24 notes (close the stellarator-symmetric vacuum case after M22 / X29)
 
-**Status (16 Nov, 00:10):** theorem.md written (Theorems 1, 2; Lemma S, S', R1, R2, K, N; Lemma 1G for pressure), all
-with hand proofs and symbolic checks (lemmaS_check.py: Parts A, C, D and B(m=5) pass, B(m=6) running; lemma1g_check.py:
-ALL OK). (R) for all L is reduced to the single stage-9 statement (R*). (R*) holds on 83 fixed second jets at two primes
-and, at a = 1, on the WHOLE helical hypersurface ((h,s) free, pivot loci included) mod 32003; more a and the second prime
-running (rstar_batch.sh). (B): the cluster's exceptional axis points are complex (h = +-i/2, omega = h); the pivot lines
-of the axis plane and the umbilic line a = 1, h = 0 are unit mod 32003. Cluster jobs: cluster/README.md (ASK posted).
-Still to write: result.md. Open: (P), (B), (R*) for all real second jets (parametric, cluster).
+**Status (16 Nov, 00:30, FINAL unless cluster results arrive):** see `result.md` (summary, evidence levels),
+`theorem.md` (statements and proofs), `cluster/README.md` (jobs; all submitted by the orchestrator).
+PROVED (hand proofs + symbolic checks): Theorems 0, 1, 2 ((P) + (B) [+ (R*)] => no stellarator-symmetric vacuum QS field
+with nested tori about a closed axis; all hypotheses explicit); Lemma S / Propositions R1, R2 ("R(L) for all L" follows
+from the single stage-9 statement (R*)); Lemma S' (unique continuation along a line); Lemma K; Lemma N; Lemma 1G with
+Corollaries 1P, 3P (pressure analogue of M22's Lemma 1 / Corollary 3).
+CLAIM (exact mod p): (R*) on 83 second jets (two primes); on the helical hypersurface with (h,s,omega) free for
+a = 1, 2, 1/2, 5/3, -3 (two primes; a = 1 including its pivot loci); on the umbilic stratum h = 0 for the same a; off the
+hypersurface at a = 1: branch L1 = 0, pivot locus and h = 0 done, branch L1 != 0 undecided (cluster A3).
+B(9): exceptional axis points are complex (h = +-ik/2, r = h); pivot lines of the axis plane and the line a = 1, h = 0 unit.
+OPEN: (P), (B), (R*) for all real second jets (cluster jobs pending; then characteristic zero); structural proofs of
+(B) and (P).
+NEXT STEPS for a successor: (1) read swarm/ORCH/cluster/JOBS.md for A1-A3, B1-B3 and M22's B_ahw; a non-unit answer
+needs the elimination ideal in the parameters (real zeros?). (2) If B_ahw + B_h0_aw are unit at two primes, (B) holds
+mod p for all a != 0, and Theorem 1 rests on (P) alone. (3) (P): no parametric route in sight; Lemma S' gives an ODE
+formulation in four functions (result.md Sec. 4).
 
 ## Setting (as M22)
 E: Delta chi = 0, div u = 0, [u, grad chi] = 0, u.grad chi = 1; sigma(x,y,z) = (x,-y,-z), chi odd, u anti-invariant,
 l = x-axis; normal form at a point of l: B0 = e_z, u0 = (0,a,1), Hess chi = [[0,h,k],[h,0,0],[k,0,0]],
 Du = [[0,r,ah+k],[t,0,0],[-ah-k,0,0]], s = (r+t)/2, F' = 2k, grad G = g(e_y - a e_z), W = 2kg.
 
-## Round 1: the structural part of (R)  (hand proofs; to be machine-checked)
+## Round 1: the structural part of (R)  (hand proofs, now in theorem.md Sec. 3; machine-checked: lemmaS_check.py)
 - **Lemma S (rigidity of agreement with a G = 0 field).** chi_h harmonic with G_h = 0 and B_h not tangent to l;
   chi = chi_h + xi harmonic; u a smooth field with u(G) = 0, u perpendicular to l and non-zero on l. If xi = O(rho^m)
   on l with m >= 4, then xi = O(rho^(m+1)). Proof: the leading normal part of G is [G]_(m-2) = 2 (B_h0 . grad_perp)^2 xi_m,
@@ -34,14 +43,14 @@ Du = [[0,r,ah+k],[t,0,0],[-ah-k,0,0]], s = (r+t)/2, F' = 2k, grad G = g(e_y - a 
   Phi = 0 (rank one) <=> B0.B0'' = 2|B0'|^2 <=> chi_xxz = 2(h^2+k^2). Model confirms: chi_xxz = h^2 - h + r + 2 at
   a = k = 1 (no free variable), which equals 2(h^2+1) iff Phi = h^2 + h - r = 0.
 
-## Round 2: R*(9) parametric, exact over Q (in progress)
+## Round 2: R*(9) parametric at a = 1, exact over Q (continued in Rounds 3, 5)
 - rpar_build.py / rpar_core.py: X29's ParametricModel + W-line conditions, over Q, a = 1, (h, s, omega) free:
   52 equations / 17 active after 3.6 s; pseudo-elimination (pivots h^j and 2h^2 - hs - h + s + omega) gives a core
   of 24 equations in (h, s, omega; k3v1, k3v3, k4v2, k5v1), 48178 terms. Helicoid target at a = 1: Phi = 0, k3v3 = 0.
 - The level-7 relation is  h L1(z) L2(z) k3v1 + B1(z) = 0  (z = k3v3; L1, L2 linear in z), and
   B1(0) = s * h * Phi * (68 terms): the strain and Phi appear as factors, as they must.
 
-## Global structure of the theorem (worked out; to be written)
+## Global structure of the theorem (written: theorem.md Sec. 4-6b)
 - Definite transverse Hessian Q at the axis (L4's "regular axis"): dF ^ dG != 0 on the axis (X27 Lemma B), so the
   normalized witness u = grad F x grad G / W is automatically analytic and anti-invariant near the axis, and case
   (3) (dG = 0 on l) cannot occur: only (P) and (B) are needed. Killing u near the axis contradicts X27 Lemma C, or
@@ -51,12 +60,10 @@ Du = [[0,r,ah+k],[t,0,0],[-ah-k,0,0]], s = (r+t)/2, F' = 2k, grad G = g(e_y - a 
 - Exceptional loci: guards that are analytic functions on l not identically zero (a, k) are harmless; the umbilic
   stratum h = 0 can hold identically on l and must be covered by (P), (B), (R*) themselves.
 
-## Plan
-1. theorem.md (setting, Lemma S, Prop R1, R*(9), the theorem and its proof, gaps).
-2. R*(9): finish the exact elimination at a = 1, then a free; else cluster jobs.
-3. (B): cluster jobs for missing loci; structure.  4. (P): cluster job specs.  5. Pressure Lemma 1.
+## Plan (done: 1, 5; partly: 2, 3; (P): only job specs / remarks)
+1. theorem.md. 2. R*(9) exact / cluster. 3. (B): cluster jobs for missing loci; structure. 4. (P). 5. Pressure Lemma 1.
 
-## Round 3 (16 Nov, 23:30-00:10): orchestrator's cluster results, pivot loci, (R*) on the hypersurface
+## Round 3 (15 Nov, about 23:15-23:50): orchestrator's cluster results, pivot loci, (R*) on the hypersurface
 - ORCH: B(9) on the axis plane a = 0, (h, omega) free, is NOT unit at both primes: exactly two points. Identified here:
   h = +- i/2, omega = h (i.e. r = h, t = -h; 4h^2 + k^2 = 0, W = 0): complex only. Check: line a = 0, h = 44909 (= i/2 mod
   65521), omega free: msolve -g 2 gives omega = 44909 with all kernel coordinates determined (runs/a0_hI.txt). ORCH's
@@ -85,7 +92,7 @@ Du = [[0,r,ah+k],[t,0,0],[-ah-k,0,0]], s = (r+t)/2, F' = 2k, grad G = g(e_y - a 
   kappa_l = e_x.(B.grad)B/|B|^2. Vacuum: F'/(2F). Force balance: P'/F, P = p + F/2. With pressure the element of V(B)
   is v = u/a(p), a'/a = (C'-D)/C. Proposition 2P, Corollary 3P. Checked: lemma1g_check.py (ALL OK).
 
-## Cluster status (orchestrator's messages, 16 Nov 00:20)
+## Cluster status (orchestrator's messages, 15 Nov about 23:55)
 - Submitted for this lane: A1 (a,h,s,omega free; phi and xxy) and A2 (h = 0) at 32003 and 65521; A3 at a = 1, 2, 1/2, -3;
   B1 (B_h0_aw), B2 (Bnp_h0_aw), B3 (B_ahw at 65521, Bnp_ahw at 32003). Results: swarm/ORCH/cluster/JOBS.md.
 - B_ahw's pivot factors are ["h"] only: (B) for all a != 0 = B_ahw (a h != 0) + B1 (h = 0). No other pivot locus.
@@ -93,7 +100,7 @@ Du = [[0,r,ah+k],[t,0,0],[-ah-k,0,0]], s = (r+t)/2, F' = 2k, grad G = g(e_y - a 
 - Axis plane a = 0 (not needed by the theorem): B(9) fails only at omega = h, 4h^2 + 1 = 0 (ORCH's full basis at 32003:
   omega - h, h^2 + 1/4); prime 65521 and the alpha_z test pending there; my local check at 65521 agrees.
 
-## Round 5 (16 Nov, 00:30-01:30): (R*) at fixed a, local runs
+## Round 5 (15/16 Nov, about 23:50-00:30): (R*) at fixed a, local runs
 - On the helical hypersurface, (h,s,omega) free, generated input (gen_rstar.py --test xxy --onphi --pseudo all): [1] for
   a = 1, 2, 1/2, 5/3 at 32003 and 65521 (runs/rstar_batch_xxy.txt). At a = 1 the pivot loci (s = 3h; h = 0) are unit
   too, so the a = 1 hypersurface is complete mod 32003.
