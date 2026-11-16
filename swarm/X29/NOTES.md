@@ -345,3 +345,11 @@ permits final-only natural20-row fallback iffullcokernel still too large.
 Helper is preparing bounded post-export constant-rowspace compaction:
 original span_reduce cap12000 suppresses row reductions for largefinal
 models even though numberofrows remains modest. No result claimed yet.
+
+NOTABLE: broad a0(s,w) fullL11 build COMPLETE under4GB; session27980
+ended0. L11 74residuals/20active,722139terms,maxdegree24,276.97s;
+allhighercoefficientsfree, s*w!=0, h=0retained. Wholebuild exactF32003,
+NOsolvabilityconclusion. restart_a0_sw_L11.json+chunks. Helperpreparing
+safeW=4w/iW=iw/4 finalcompaction with explicitideal-consequence identity.
+Nextserialqueue: tinyspan+clusterfixturechecks; genericfinalspanreduce;
+broadfinalrankcompact+boundedGB; h0exactQfiberbuild+boundedcertificate.

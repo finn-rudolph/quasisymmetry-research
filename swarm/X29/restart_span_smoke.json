@@ -1,0 +1,13 @@
+{
+  "prime": 32003,
+  "stage": 0,
+  "variables": ["x", "y", "s", "iv_s"],
+  "equations": ["x^2+y", "x^2+y+x-s", "y^2-s", "s*iv_s-1"],
+  "ranktwo": "s",
+  "invariant_chart": {
+    "independent_low_coordinates": ["s"],
+    "low_parameter_names": ["s"],
+    "inverse_relations": ["s*iv_s=1"]
+  },
+  "fixture_note": "Artificial transport test only. Elimination gives x=s,y=-s^2,s^4-s=0,s*iv_s=1."
+}
