@@ -1,9 +1,10 @@
 # M28 NOTES (a new route for the general case)
 
-**STATUS (16 Nov, round 2):** routes assessed (Section 1). R5 gives results (hand proofs, being written in theorem.md
-and machine-checked): (i) Newton form X_tt = DX x X_theta of the normal form; (ii) Theorem P: u perpendicular to a
-fixed direction e => axisymmetric (no finite-mode assumption); (iii) finite trigonometric degree K: a global fixed
-leading frame; K <= 2 => axisymmetric (K = 2 impossible). General K open. R2: no reverse inequality found.
+**STATUS (16 Nov, round 3):** routes assessed (Section 1). Proved (theorem.md, hand proofs + exact checks): Lemma N
+(Newton form), Theorem Q (symmetry orbits on parallel planes or concentric spheres => axisymmetric), Corollary Q1,
+Lemma F (finite trigonometric degree: constant leading frame), Theorem K2 (degree <= 2 => axisymmetric). General
+degree K: conjecture; float64 experiment `torus_ode.py` (per-torus system (E1), (E2)). R2 (global identities): no
+reverse inequality; reasons in Section 2. result.md written.
 
 **RESUME HERE:** Section 3 (work log) says what is running / next. Scripts: `swarm/M28/*.py`, run with
 `SW_MEM_GB=2 swarm/sw run M28 swarm/M28/<script>`.
@@ -118,6 +119,19 @@ raw material for a global argument, and to show where such an argument stops.
   to scale): the problem is a Serrin-type overdetermined problem for the domain. F = |B|^2 is subharmonic,
   d_n F = 2 F II_T(b, b) on T. No moving-plane direction, no comparison principle for the (chi, psi) system.
 
+- **G7 (the flux torus as a Cauchy surface, Lagrangian form; hand-derived, checked on chi = a phi + z only).** On one
+  torus the data are X(theta, t) with (E1), (E2): two conditions on three functions (one free function of two
+  variables: quasisymmetry on a single surface is flexible). With U = X_theta, V = X_t, N = U x V (= grad psi),
+  (E3), (E4) give X_psi = N/|N|^2 + alpha U + beta V, alpha c + beta b = W. Then d_psi(E1) is ALGEBRAIC,
+      (C1)  beta P_t = P_psi - X_tt.N/|N|^2          (so X_psi is fixed by the torus data and the function P_psi(t)),
+  and d_psi(E2) is one scalar PDE on the torus (the first compatibility condition):
+      (C2)  -(|N|^2/c) beta_t - (|U|^2 b_t/c) beta + |U|^2 W_t/c + U.d_t(N/|N|^2) + V.d_theta(N/|N|^2) = c'(psi).
+  So the first-order neighbourhood of a flux torus is the DETERMINED system {(E1), (E2), (C2)} for X(theta, t) on T^2
+  (unknown profiles b(t), P_psi(t), constants p', c'), characteristic along B; the higher psi-derivatives
+  overdetermine it (M4's "5 equations for 4 Cauchy functions" is the next level). Whether {(E1), (E2), (C2)} has
+  doubly periodic non-symmetric solutions is the cleanest open test of "global arguments on one flux torus"
+  (spectral collocation + Newton with the symmetric solutions deflated). Not done here.
+
 ## 3. Work log
 
 - Round 2 (R5). Newton form: with D := P_t d_psi - P_psi d_t (derivative along the level curves of P = p + b/2 in the
@@ -135,3 +149,23 @@ raw material for a global argument, and to show where such an argument stops.
 
 - 16 Nov, round 1: read brief, report (rounds 2-4), HANDOFF, M20/M21/M23/M25/X24/X33 results, M4, P2 lemma_ellipse.
   Derived Section 1. Next: R5 at K = 2 (exact mode equations, sympy), then general K.
+
+- Round 3. theorem.md written (Sections 0-5). Theorem P generalised to Theorem Q (planes and spheres) by a conformal
+  argument: on the leaves u = lambda1 B_T + lambda2 nu x B_T with theta-independent lambda (first integrals + tangential
+  Newton), so the projected orbit map is F(theta + Lambda(t)), F holomorphic, with pulled-back leaf metric depending on
+  Im only: F = C exp(i a sigma). Identities of Steps 2-4 checked by hand on the general axisymmetric equilibrium
+  (reduces to the R- and phi-components of (B.grad)B = grad P) and on chi = a phi + z with Q = z and Q = |x|.
+  K = 2: all sub-cases end with planar or straight field lines (k2_check.py ALL OK). Section 2 (G0-G6) written.
+- `torus_ode.py K N nstarts seed [planar_ok]`: Taylor jets in t of the per-torus system (E1), (E2), null coordinates,
+  guards for exact degree K, minimal period, non-planarity (LM, float64). Positive control K = 1: 3/4 starts converge
+  to non-planar solutions (max|eq| 2e-16). K = 2 and K = 3 runs: see result.md Section 5 and runs/torus_ode_*.txt.
+- Not done / ideas: (1) general K by the mechanism of K = 2 (modes m > 2e of (E2) have static coefficients);
+  for non-planar lines U = X_theta is determined by V = X_t: U = c V_t x (V x V_t)/|V x V_t|^2 + gam V x V_t,
+  gam = -(V_t.V_theta + c V_tt.N)/det(V, V_t, V_tt), so finite degree needs the poles in w of this rational
+  expression to cancel (zeros of |V x V_t|^2 and of det(V, V_t, V_tt) in C^*); (2) the Newton form as a jet engine
+  for the stage-10 / 11 core; (3) u(|grad P|) = 0 => symmetric?
+- Check of Theorem Q, Step 3, spherical case, by hand on the general axisymmetric equilibrium with R B_phi constant
+  (u = R e_phi, Q = |x|, origin on the axis): both sides equal (R B_z - z B_R)(R P_z - z P_R)/rho^2, using only the
+  three components of (B.grad)B = grad P. Planar case likewise (reduces to B_R P_R = B.grad(B_R^2 + B_phi^2)/2).
+- G7 added (first compatibility condition (C2) on one torus in Lagrangian form), checked on chi = a phi + z.
+- `run_torus.sh`: experiment chain K = 1, 2, 3 (LM, analytic Jacobian; logs runs/torus_ode_K*_*.txt).

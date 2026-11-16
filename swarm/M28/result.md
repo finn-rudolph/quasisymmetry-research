@@ -78,8 +78,13 @@ M23 and adds the reason.
 1. The finite-degree conjecture for all K by the static-relation mechanism (induction on the Newton polygon of the
    harmonics of B), or exactly for K = 3 by elimination of the ODE system (E1), (E2) at fixed psi (6K + 1 functions of
    t, 8K conditions).
-2. The Newton form as a jet engine: X_tt = DX x X_theta with det = 1 is second order in t with P(psi, t) as the only
-   profile; it may give a smaller model of the stage-10 / 11 core than the Cartesian or chart forms.
+2. The flux torus as a Cauchy surface in the Lagrangian form (NOTES G7): the first-order neighbourhood of a torus is
+   the determined system {(E1), (E2), (C2)} for X(theta, t) on T^2, with (C2) explicit. Decide numerically (spectral
+   collocation, symmetric solutions deflated) whether it has doubly periodic non-symmetric solutions: "no" would be a
+   rigidity statement on ONE torus (then prove it: the system is a transport system along B with dense
+   characteristics); "yes" kills every argument that uses only one torus and its first neighbourhood.
+2b. The Newton form as a jet engine (untested): det DX = 1 and "X_tt.dX is closed and annihilates d_theta" has no
+   profile functions and is at most cubic; it may give a smaller model of the stage-10 / 11 core.
 3. One-condition theorems by the conformal method of Theorem Q on the natural leaves (level sets of P): they need the
    u-invariance of |grad P| and of the angle between u and B_T; decide whether u(|grad P|) = 0 alone forces symmetry.
 4. R1a: M23's vacuum third-order flow by Taylor arithmetic along the flow (exact ranks of the tower at random rational
