@@ -1,0 +1,156 @@
+{
+  "prefix": "resume_z0cert_shift3",
+  "pair": "012_013",
+  "kind": "valuation",
+  "order_limit": 4,
+  "order": 4,
+  "nullity": 8,
+  "free_coordinates": [
+    365,
+    366,
+    367,
+    455,
+    456,
+    457,
+    458,
+    459
+  ],
+  "steps": [
+    {
+      "order": 0,
+      "old_nullity": 0,
+      "nullity": 2,
+      "free_rows": [
+        90,
+        91
+      ],
+      "matrix_chunks": [
+        "swarm/X30/runs/resume_z0cert_shift3_valuation_012_013_factor_step0_r0.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift3_valuation_012_013_factor_step0_r1.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift3_valuation_012_013_factor_step0_r2.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift3_valuation_012_013_factor_step0_r3.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift3_valuation_012_013_factor_step0_r4.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift3_valuation_012_013_factor_step0_r5.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift3_valuation_012_013_factor_step0_r6.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift3_valuation_012_013_factor_step0_r7.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift3_valuation_012_013_factor_step0_r8.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift3_valuation_012_013_factor_step0_r9.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift3_valuation_012_013_factor_step0_r10.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift3_valuation_012_013_factor_step0_r11.json.gz"
+      ]
+    },
+    {
+      "order": 1,
+      "old_nullity": 2,
+      "nullity": 4,
+      "free_rows": [
+        1,
+        91,
+        92,
+        93
+      ],
+      "matrix_chunks": [
+        "swarm/X30/runs/resume_z0cert_shift3_valuation_012_013_factor_step1_r0.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift3_valuation_012_013_factor_step1_r1.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift3_valuation_012_013_factor_step1_r2.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift3_valuation_012_013_factor_step1_r3.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift3_valuation_012_013_factor_step1_r4.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift3_valuation_012_013_factor_step1_r5.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift3_valuation_012_013_factor_step1_r6.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift3_valuation_012_013_factor_step1_r7.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift3_valuation_012_013_factor_step1_r8.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift3_valuation_012_013_factor_step1_r9.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift3_valuation_012_013_factor_step1_r10.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift3_valuation_012_013_factor_step1_r11.json.gz"
+      ]
+    },
+    {
+      "order": 2,
+      "old_nullity": 4,
+      "nullity": 6,
+      "free_rows": [
+        2,
+        3,
+        92,
+        93,
+        94,
+        95
+      ],
+      "matrix_chunks": [
+        "swarm/X30/runs/resume_z0cert_shift3_valuation_012_013_factor_step2_r0.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift3_valuation_012_013_factor_step2_r1.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift3_valuation_012_013_factor_step2_r2.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift3_valuation_012_013_factor_step2_r3.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift3_valuation_012_013_factor_step2_r4.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift3_valuation_012_013_factor_step2_r5.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift3_valuation_012_013_factor_step2_r6.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift3_valuation_012_013_factor_step2_r7.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift3_valuation_012_013_factor_step2_r8.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift3_valuation_012_013_factor_step2_r9.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift3_valuation_012_013_factor_step2_r10.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift3_valuation_012_013_factor_step2_r11.json.gz"
+      ]
+    },
+    {
+      "order": 3,
+      "old_nullity": 6,
+      "nullity": 7,
+      "free_rows": [
+        3,
+        4,
+        5,
+        94,
+        95,
+        96,
+        97
+      ],
+      "matrix_chunks": [
+        "swarm/X30/runs/resume_z0cert_shift3_valuation_012_013_factor_step3_r0.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift3_valuation_012_013_factor_step3_r1.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift3_valuation_012_013_factor_step3_r2.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift3_valuation_012_013_factor_step3_r3.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift3_valuation_012_013_factor_step3_r4.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift3_valuation_012_013_factor_step3_r5.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift3_valuation_012_013_factor_step3_r6.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift3_valuation_012_013_factor_step3_r7.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift3_valuation_012_013_factor_step3_r8.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift3_valuation_012_013_factor_step3_r9.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift3_valuation_012_013_factor_step3_r10.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift3_valuation_012_013_factor_step3_r11.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift3_valuation_012_013_factor_step3_r12.json.gz"
+      ]
+    },
+    {
+      "order": 4,
+      "old_nullity": 7,
+      "nullity": 8,
+      "free_rows": [
+        4,
+        5,
+        6,
+        94,
+        95,
+        96,
+        97,
+        98
+      ],
+      "matrix_chunks": [
+        "swarm/X30/runs/resume_z0cert_shift3_valuation_012_013_factor_step4_r0.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift3_valuation_012_013_factor_step4_r1.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift3_valuation_012_013_factor_step4_r2.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift3_valuation_012_013_factor_step4_r3.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift3_valuation_012_013_factor_step4_r4.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift3_valuation_012_013_factor_step4_r5.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift3_valuation_012_013_factor_step4_r6.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift3_valuation_012_013_factor_step4_r7.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift3_valuation_012_013_factor_step4_r8.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift3_valuation_012_013_factor_step4_r9.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift3_valuation_012_013_factor_step4_r10.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift3_valuation_012_013_factor_step4_r11.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift3_valuation_012_013_factor_step4_r12.json.gz"
+      ]
+    }
+  ],
+  "initial": null,
+  "residuals": {}
+}

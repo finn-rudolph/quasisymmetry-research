@@ -170,8 +170,8 @@ Complete proof and exact certificate: `scope_rankdrop_theorem.md`,
 ## Pending central questions
 
 The all-eta quadratic system and its real zero set remain undecided.
-Other modes, asymmetric bases, and additional resonant beta branches
-are not excluded by the preceding results.
+Nonzero-curvature modes3/4, general higher modes, asymmetric bases, and
+constant-rational-profile resonant beta alternatives remain open.
 
 ## E. The order2 exceptional divisor is excluded for every eta
 

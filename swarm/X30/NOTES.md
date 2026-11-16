@@ -134,6 +134,16 @@ y=1:125 vsbound30 (need95,order18), y=3:8 vsbound0 (need8,order4), y=-2:65
 alreadyattained by supportbound. All-complex Q proof remains possible.
 D2 helper prepares exact incremental kernels; next slot≤180s after root90s.
 
+Root generic-minor job timed out90.08s (rc124), no decision; session72771
+closed. Independent sample audit passes105 scalar6x6 comparisons and all
+90 exact matrix coefficient reductions; explicitly not a full multivariate
+determinant proof. Updated six-source Z0 audit includingM123 PASS12.83s.
+All root runs closed. D2 helper now owns≤180s exact Z0 kernel slot.
+Centering a at1/2 for y0 improves weighted valuation267→366, reducing
+needed kernel117→18; centering at1/3 for y1 improves30→81, needed95→44.
+Exact transformed-source identities retained. This simplifies the remaining
+Q certificate substantially; proof still pending exact kernels and audit.
+
 ## Protocol and current computation ownership
 
 Write only X30. Python only through `swarm/sw run X30`; parent alone syncs.

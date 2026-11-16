@@ -1,0 +1,200 @@
+{
+  "prefix": "resume_z0cert_shift0",
+  "pair": "012_013",
+  "kind": "degree",
+  "prime": 0,
+  "order": 5,
+  "dimension": 552,
+  "nullity": 10,
+  "target": 10,
+  "attained": true,
+  "free_coordinates": [
+    374,
+    463,
+    464,
+    465,
+    466,
+    467,
+    468,
+    469,
+    470,
+    471
+  ],
+  "initial": null,
+  "steps": [
+    {
+      "order": 0,
+      "old_nullity": 0,
+      "nullity": 3,
+      "free_rows": [
+        4,
+        5,
+        6
+      ],
+      "matrix_chunks": [
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step0_r0.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step0_r1.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step0_r2.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step0_r3.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step0_r4.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step0_r5.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step0_r6.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step0_r7.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step0_r8.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step0_r9.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step0_r10.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step0_r11.json.gz"
+      ]
+    },
+    {
+      "order": 1,
+      "old_nullity": 3,
+      "nullity": 5,
+      "free_rows": [
+        2,
+        7,
+        8,
+        9,
+        10
+      ],
+      "matrix_chunks": [
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step1_r0.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step1_r1.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step1_r2.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step1_r3.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step1_r4.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step1_r5.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step1_r6.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step1_r7.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step1_r8.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step1_r9.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step1_r10.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step1_r11.json.gz"
+      ]
+    },
+    {
+      "order": 2,
+      "old_nullity": 5,
+      "nullity": 7,
+      "free_rows": [
+        3,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "matrix_chunks": [
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step2_r0.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step2_r1.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step2_r2.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step2_r3.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step2_r4.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step2_r5.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step2_r6.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step2_r7.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step2_r8.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step2_r9.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step2_r10.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step2_r11.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step2_r12.json.gz"
+      ]
+    },
+    {
+      "order": 3,
+      "old_nullity": 7,
+      "nullity": 8,
+      "free_rows": [
+        4,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "matrix_chunks": [
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step3_r0.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step3_r1.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step3_r2.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step3_r3.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step3_r4.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step3_r5.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step3_r6.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step3_r7.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step3_r8.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step3_r9.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step3_r10.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step3_r11.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step3_r12.json.gz"
+      ]
+    },
+    {
+      "order": 4,
+      "old_nullity": 8,
+      "nullity": 9,
+      "free_rows": [
+        4,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "matrix_chunks": [
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step4_r0.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step4_r1.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step4_r2.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step4_r3.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step4_r4.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step4_r5.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step4_r6.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step4_r7.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step4_r8.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step4_r9.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step4_r10.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step4_r11.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step4_r12.json.gz"
+      ]
+    },
+    {
+      "order": 5,
+      "old_nullity": 9,
+      "nullity": 10,
+      "free_rows": [
+        4,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "matrix_chunks": [
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step5_r0.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step5_r1.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step5_r2.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step5_r3.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step5_r4.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step5_r5.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step5_r6.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step5_r7.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step5_r8.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step5_r9.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step5_r10.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step5_r11.json.gz",
+        "swarm/X30/runs/resume_z0cert_shift0_degree_012_013_factor_step5_r12.json.gz"
+      ]
+    }
+  ],
+  "representation": "injective kernel transitions",
+  "seconds": 0.12128114700317383
+}

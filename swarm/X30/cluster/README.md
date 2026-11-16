@@ -39,6 +39,20 @@ On an allocated cluster node with msolve available, from the repository root:
 
     bash swarm/X30/cluster/run_generic.sh
 
+Alternatively run the complete five-minor generic module formulation:
+
+    bash swarm/X30/cluster/run_generic.sh module
+
+This uses `../runs/resume_generic_minors_safe32003.ms`, four variables and
+six equations,1.64MB. It retains original g and E!=0 in the saturation.
+All five modular determinants were computed with exact fraction-free
+division; the90 source matrix coefficients and five polynomial dictionaries
+were independently checked, and105 scalar determinant comparisons passed.
+Those scalar comparisons are sample checks, not a full multivariate
+determinant-identity certificate. The local safely reduced solve timed out
+at90s, without a decision. Its E=0 complement is retained separately in
+`../resume_generic_review.md` and cannot be discarded from the full problem.
+
 The script uses the allocated SLURM CPU count, a three-hour timeout, and saves
 small logs/status/answer files under `swarm/X30/cluster/runs/`. The scheduler's
 memory allocation controls memory; no local4GB override is attempted here.

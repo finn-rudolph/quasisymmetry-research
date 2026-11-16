@@ -1,0 +1,8 @@
+START 012_013 degree prime 0 order -1 nullity 0 target 10 seconds 0.020627737045288086
+STEP 0 nullity 3 seconds 0.026358604431152344
+STEP 1 nullity 5 seconds 0.035553693771362305
+STEP 2 nullity 7 seconds 0.04656100273132324
+STEP 3 nullity 8 seconds 0.08353114128112793
+STEP 4 nullity 9 seconds 0.09319567680358887
+STEP 5 nullity 10 seconds 0.11490893363952637
+FINISHED True order 5 nullity 10 seconds 0.12292075157165527

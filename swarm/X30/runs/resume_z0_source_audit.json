@@ -55,8 +55,19 @@
         97,
         55
       ]
+    },
+    {
+      "tag": "123",
+      "pressure_degrees": [
+        3,
+        6
+      ],
+      "resultant_degrees": [
+        110,
+        64
+      ]
     }
   ],
-  "seconds": 8.963430643081665,
+  "seconds": 12.82666826248169,
   "meaning": "Exact Q necessary bivariate system; no Q zero-set conclusion"
 }
