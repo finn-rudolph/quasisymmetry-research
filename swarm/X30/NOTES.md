@@ -41,6 +41,23 @@ so no ignored pickle dependency. All D2 processes closed. Generic module
 review proposes15x6 necessary rank matrix eliminating p,h jointly on the
 pressure-leading open chart; its complement must be retained separately.
 
+01:01 UTC: Z=0 necessary bivariate system UNIT mod32003 (msolve60.32s),
+resume_z0_project120_p32003; five exact pressure resultants, saturation
+uses exactly original xy(y-1)G1G2G3. This is CLAIM mod p, no Q proof.
+Root run ended. Generic helper owns45s slot to inspect pressure-leading
+complement E=y-1-3w=0 (F drops quadratic; possible10x4 module); D2 helper
+now reviews Z0 Q-certificate strategies read-only. Next root mod65521/Q
+bounded probes. Generic module open E!=0 exported15x6 exact necessary
+rank matrix; sample modular rank6 is not a zero-set decision.
+
+Additional proved scope lemma: resume_modes_scope.md. In a complete
+formal radial or two-parameter family, a nonconstant transform profile
+forces the particular beta branch by Fourier coefficients and the
+integral-domain property of formal series. Constant rational profiles
+remain potentially resonant. Finite P5 truncations retain the stated
+beta qualification. Asymmetric-base first sigma response derived there;
+no asymmetric exclusion. Independent n3/n4 determinant chain PASS1.79s.
+
 ## Protocol and current computation ownership
 
 Write only X30. Python only through `swarm/sw run X30`; parent alone syncs.

@@ -164,3 +164,12 @@ in the first-harmonic row. This identity is stored in
 Fourier keys is not a justified transfer of the mode2 certificate;
 the unit circular base fixes a geometric scale as well. The mode3/4
 nonzero-curvature all-eta systems remain open.
+
+The separate `resume_modes_determinants.py` independently reassembles
+both source scalar matrices, their global lower pivots, the pressure
+compatibility, the kernel and the combined order4 determinant. It
+imports no producer or guarded-arithmetic module. Both modes passed
+in1.79s; `runs/resume_modes_determinants.json` and `.txt` record the
+checks. Reproduce with
+
+    PYTHONDONTWRITEBYTECODE=1 swarm/sw run X30 swarm/X30/resume_modes_determinants.py

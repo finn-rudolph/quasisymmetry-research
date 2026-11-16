@@ -92,13 +92,16 @@ text='sat,h,p,w,x,y\n0\n'+',\n'.join([str(F)]+list(map(str,rows))+[str(satrow)])
 assert len(text)<1900000;(base/'resume_generic_reduced.ms').write_text(text)
 # E=0 complement, substitute w=(y-1)/3 by exact homogeneous evaluation.
 Erows=[]
+EE=fmpq_mpoly_ctx.get(('sat','h','p','x','y'),ordering='lex')
+esat,eh,ep,ex,ey=EE.gens()
 for txt in d['equations']:
-    f=fmpq_mpoly(txt,S);ww=S.gens()[3];yy=S.gens()[5]
-    f=f.compose(*[S.gens()[i] if i!=3 else (yy-1)/3 for i in range(6)])
-    assert degree(f,3)==0
+    old=fmpq_mpoly(txt,S);powers=[((ey-1)/3)**k for k in range(degree(old,3)+1)]
+    f=EE.constant(0)
+    for m,c in old.to_dict().items():
+        f+=EE.from_dict({m[:3]+m[4:]:c})*powers[m[3]]
     den=math.lcm(*(int(c.q) for c in f.coeffs()));f*=den
     co=math.gcd(*(abs(int(c.p)) for c in f.coeffs()));f/=co
     Erows.append(str(f))
-etext='sat,h,p,w,x,y\n0\n'+',\n'.join(Erows)+'\n'
+etext='sat,h,p,x,y\n0\n'+',\n'.join(Erows)+'\n'
 assert len(etext)<1900000;(base/'resume_generic_E0.ms').write_text(etext)
 print('COMPLETE seconds',time.time()-start,flush=True)

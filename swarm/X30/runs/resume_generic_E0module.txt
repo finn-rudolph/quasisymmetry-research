@@ -1,0 +1,18 @@
+F pressure degree 2 lc factors (-36, [(y - 1, 1), (5*y - 2, 1), (8255*x^2*y^4 + 5050*x^2*y^3 - 33090*x^2*y^2 + 23302*x^2*y - 3517*x^2 + 41040*x*y^3 - 53136*x*y^2 + 5832*x*y - 216*x - 2916*y^2 + 972*y, 1), (y, 4)])
+EXTRA_LC -8255*x^2*y^4 - 5050*x^2*y^3 + 33090*x^2*y^2 - 23302*x^2*y + 3517*x^2 - 41040*x*y^3 + 53136*x*y^2 - 5832*x*y + 216*x + 2916*y^2 - 972*y
+ROW 1 0 terms 204 degree 20
+ROW 1 1 terms 543 degree 32
+ROW 2 0 terms 235 degree 21
+ROW 2 1 terms 609 degree 33
+ROW 3 0 terms 489 degree 30
+ROW 3 1 terms 991 degree 42
+ROW 4 0 terms 619 degree 34
+ROW 4 1 terms 1173 degree 46
+ROW 5 0 terms 611 degree 33
+ROW 5 1 terms 1161 degree 45
+MINOR (0, 1, 2, 3) terms 699 degree 65 seconds 0.25054478645324707
+MINOR (0, 1, 2, 4) terms 654 degree 63 seconds 0.34496307373046875
+MINOR (0, 1, 2, 6) terms 724 degree 66 seconds 0.4464900493621826
+MINOR (0, 1, 2, 8) terms 724 degree 66 seconds 0.5527060031890869
+MINOR (0, 2, 4, 6) terms 723 degree 66 seconds 0.6496260166168213
+COMPLETE seconds 0.7201051712036133
