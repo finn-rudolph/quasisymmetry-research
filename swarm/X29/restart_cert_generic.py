@@ -54,7 +54,7 @@ def main():
             continue
         # The signed shift can remove a common s factor as well as clear
         # a denominator, since s is an explicit unit in the source.
-        shift = -min(mon[si] for mon in terms)
+        shift = int(-min(mon[si] for mon in terms))
         shifted = {}
         for mon, coeff in terms.items():
             new = list(mon)

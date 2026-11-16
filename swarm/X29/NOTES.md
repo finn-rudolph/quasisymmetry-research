@@ -283,3 +283,25 @@ full X so a failed L11 need not rebuild L10. h0 complement restart is
 still in bounded msolve (session9296). New early-fixed-W exact-Q driver
 restart_cert_h0.py and Q(s) inverse-removal driver
 restart_cert_generic.py ready, not yet run. No new exclusion claimed.
+
+Restart bounded h0 complement p32003 solve ended rc124 at180s; no basis
+or exclusion. Dynamic-context Q audit through L7 PASSED, matching both
+jets and equations of the original; L6 checkpoint resume also completed.
+Exact fixed-W h0 smoke through full L6 PASSED, W=-2 and all raw rows
+identically zero. Generic Q(s) cleaner PASSED after integer serialization
+fix: ten equations, five high variables, 7632 terms; all Laurent
+pullbacks checked. Current sole heavy run session11109 is Singular
+slimgb over Q(s),180s cap, runs/restart_cert_Qs_solve.txt.
+Next queue: restart_audit.py (<10s), compacted generic s L11 build with
+checkpoints (<=900s), then reduced two-param model if it completes.
+
+NOTABLE restart: compacted generic s-line BUILD COMPLETED through L11
+under4GB (session75001 ended0). Physicalmap a=h=k=1,r=t=s,sW!=0.
+L10 unchanged39176terms/10residuals,1,877,665Xterms,117.1s (prior316.6s).
+L11 39residuals/10active,345838terms,maxdegree18,96.7s. Exact checkpoints
+L9/L10 saved. This is exporter success, NOT solvability/exclusion.
+Files restart_generic_s_L11.json with chunks; restart_generic_s_build.txt.
+Independent audit restart_audit.py passed196unfiltered rawQrows throughL6
+and exact original/compacted/resumedL7 matching. Q(s) slimgb probe ended
+rc124 at180s, no conclusion. Next root heavyjob: genericline msolve;
+then compacted a0(s,w) broadplane, h0 exactQfiber, full-line modularlift.

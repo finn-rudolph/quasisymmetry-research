@@ -1,0 +1,15 @@
+{
+  "result": "PASS",
+  "field": "Q",
+  "compacted_resumed_original_core_identical": true,
+  "semantic_core_sha256": "c508d767969fabc8a6c498490533dc1692519472edea1da8aa4b45214822b72e",
+  "raw_stage6_rows_checked": 196,
+  "all_unfiltered_original_rows_zero": true,
+  "checkpoint_exact_field_and_scope_verified": true,
+  "checkpoint_context_variables": 19,
+  "inverse_relations": [
+    "s*iv_s=1",
+    "rankW*iv_rankW=1"
+  ],
+  "scope": "a=h=k=1,r=t=s,sW!=0; finite-jet representation audit, not exclusion"
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "level": 3,
+    "equations_identical": true,
+    "jets_identical": true,
+    "context_variables": 8
+  },
+  {
+    "level": 4,
+    "equations_identical": true,
+    "jets_identical": true,
+    "context_variables": 12
+  },
+  {
+    "level": 5,
+    "equations_identical": true,
+    "jets_identical": true,
+    "context_variables": 15
+  },
+  {
+    "level": 6,
+    "equations_identical": true,
+    "jets_identical": true,
+    "context_variables": 19
+  },
+  {
+    "level": 7,
+    "equations_identical": true,
+    "jets_identical": true,
+    "context_variables": 7
+  }
+]

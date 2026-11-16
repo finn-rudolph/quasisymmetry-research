@@ -1,0 +1,42 @@
+{
+  "model": "swarm/X29/runs/restart_cert_a0_s_L10_generic.json",
+  "model_sha256": "0e16a869002e5033721e29da1f923150ae5f6f3665128a750ab35d85e86eddfe",
+  "mode": "generic",
+  "parameters": [
+    "s"
+  ],
+  "high_variables": [
+    "k4v4",
+    "k4v0",
+    "k3v3",
+    "k3v2",
+    "k3v0"
+  ],
+  "parameter_roles": {
+    "s": "second_jet_parameter"
+  },
+  "model_characteristic": 0,
+  "calculation_characteristic": 0,
+  "q_reduced_mod_p": false,
+  "inverse_relations": [],
+  "source_sha256": "0e3a2d2b4b9fb75a78576e2885dab3b550c1425c4b402b03de0672648deba8dc",
+  "coefficient_field": "Q(s)",
+  "interpretation": "Only the generic parameter fiber is tested. Every nonzero polynomial in the selected parameters is inverted. A generic unit ideal does not exclude special fibers. Lift denominators, if recovered, give an explicit exceptional superset.",
+  "seconds_limit": 180,
+  "certificate_requested": true,
+  "source_file": "swarm/X29/runs/restart_cert_a0_s_L10_generic_projection_generic_p0_slimgb_restart.sing",
+  "executed": true,
+  "command": [
+    "Singular",
+    "-q",
+    "swarm/X29/runs/restart_cert_a0_s_L10_generic_projection_generic_p0_slimgb_restart.sing"
+  ],
+  "returncode": 124,
+  "elapsed_seconds": 180.05465945099422,
+  "completed": false,
+  "unit": null,
+  "bezout_identity_verified": false,
+  "certificate_complete": false,
+  "exception_factors": [],
+  "elimination_polynomials": []
+}
