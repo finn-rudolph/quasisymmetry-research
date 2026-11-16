@@ -81,7 +81,7 @@ Neither is found. The orchestrator:
 |---|---|---|---|
 | M26 | ENDED 16 Nov ~11:50, refereed: `swarm/M26/stellarator_vacuum.tex`; Theorem A (elliptic axis) needs (P_G), (U), (S); Theorem B also (S0), (R*); report section `sec:round5` | 0-3 | `swarm/M26/result.md` |
 | M27 | (P_G), (U), (S), (R*) by structure via M25's line ODE system (weights, triangular forms, differential elimination); real exceptional solutions = FOUND | 4-11 | `swarm/M27/MISSION.md` |
-| M28 | New route for the general case (restriction to a curve as in M25, global identities on flux tori, EDS / Cartan-Kaehler, special strata); long shot | 12-15 | `swarm/M28/MISSION.md` |
+| M28 | ENDED 16 Nov ~15:00, refereed: Newton form; Theorem Q (orbits in parallel planes / on concentric spheres => axisymmetric); Theorem K2 (trigonometric degree <= 2 => axisymmetric); general case open | 12-15 | `swarm/M28/result.md` |
 
 Cores 16-19 are free (orchestrator reruns: `taskset -c 16-19`). Memory: ~7 GB free; lanes capped at 2-3 GB.
 When a lane ends: referee it (section 1), report section "Round 5" in `reports/quasisymmetry.tex` (new section after
