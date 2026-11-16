@@ -1,8 +1,9 @@
 # M27 result: the finite statements of the stellarator-symmetric vacuum case, by structure
 
-Status (16 Nov 2026, 15:00): **one structural theorem is proved; it replaces the three finite statements
+Status (16 Nov 2026, 15:15): **one structural theorem is proved; it replaces the three finite statements
 (P_G), (U), (S) of the elliptic-axis theorem by ONE pointwise statement (AX) at the axis crossing of the symmetry line,
-with two or three parameters. (AX) itself is not proved (exact mod p on slices; parametric jobs listed).** The four
+with two or three parameters. (AX) itself is not proved: exact mod p only, on slices for all three of its parts, and for
+ALL axis parameters at two primes for its last part (ii-b); the parametric runs for the parts (i), (ii-a) are on the cluster.** The four
 statements (P_G), (U), (S), (R*) as such are NOT proved for all parameters, and no real exceptional solution was found. No
 field, torus or formal non-symmetric solution was constructed. Statements and proofs: `theorem.md`; log: `NOTES.md`;
 cluster jobs: `cluster/README.md`.
