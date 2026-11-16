@@ -79,10 +79,10 @@ def main(argv=None):
     # These are presentation bounds, not dimensions or independence claims.
     if args.stage == 10:
         pressure = data.get('pressure_fourth_elimination') or {}
-        if branch == 'generic' and pressure.get('performed'):
+        if pressure.get('performed'):
             if not pressure.get('selected_equation_verified'):
                 raise AssertionError('Unverified pressure elimination')
-            variable_bound, equation_bound = 24, 26
+            variable_bound, equation_bound = (24, 26) if branch == 'generic' else (25, 29)
         else:
             variable_bound, equation_bound = (25, 27) if branch == "generic" else (26, 30)
         if data["physical_variable_count"] > variable_bound:

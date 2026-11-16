@@ -1,7 +1,9 @@
 # X33 working memory
 
-Status: active; read protocol, search brief, mission, X24 source/data descriptions,
-and the requested referee sections. No new existence or exclusion claim yet.
+Status: active; exact rank and reduction proofs established at X24's fixed
+second jet. The requested full stage10 decision remains open. GenericL
+generation needs morethan4GB; fullzeroL inputs atbothprimes are ready but
+boundedsolves undecided. Cluster ASK posted, no submission/result confirmed.
 
 ## Scope and decisions
 
@@ -28,11 +30,11 @@ and the requested referee sections. No new existence or exclusion claim yet.
 
 ## Next
 
-1. Implement polynomial sequential exporter; cross-check against saved circuits.
-2. Record sizes/degrees and restricted exact modular probes.
-3. Submit a concrete reproducible cluster generator/input with ASK, continue
-   useful local structural work while awaiting results.
-4. Finish only with result.md recording evidence and remaining limits.
+1. Finish the last cheap structural probe: extra v6/v7 third transfers onL0.
+2. Finish any active solver probe and record its actual outcome.
+3. Finalize cluster handoff/current proofs; read JOBS/bulletin for results.
+4. If no locally promising computation remains, write result.md with exact
+   evidence levels and unresolved decision, sync, stop. No result.md yet.
 
 ## Round 1 implementation (active)
 
@@ -290,3 +292,25 @@ and the requested referee sections. No new existence or exclusion claim yet.
   `pressure_on_divisor.py`, `runs/pressure_on_divisor_Q.*`; proof underway.
   Next apply verifiedconstant pressurepivot to saved zero-branch polynomials
   atbothprimes, without regenerating the highjet model.
+
+## Round 11: completed pressure-reduced inputs and the rank-drop divisor
+
+- Both fullzeroL polynomial postprocesses succeeded: constant pivot -160
+  for k6_11, selectedequation identitychecked,29eq25active,degree11.
+  Fullyguarded inputs29vars33eq, about8.72MB in5parts, in
+  `cluster/generated_reduced/reduced_zero_pressure_p{32003,32009}.solver.json`.
+  `postprocess_pressure.py` records inputmanifest andevery equationpartSHA.
+  The first reducedinput is receiving one30s boundedlocalprobe; noresultyet.
+- ExactQ L0pressureproof is complete: `pressure_on_divisor_theorem.md`,
+  all14 coefficientratios independentlychecked. It is polynomial affine
+  elimination withconstantpivot, not a claimabout fullhighrank onL0.
+- Stronger provedscope: rankM=769 exactly onL!=0. OnL0 there are at least
+  27 independenthomogeneous tails (1+2+7+17 atlevels7,8,9,10), so rankM<=768.
+  Every769minor restrictedto thepolynomial Z5chart is divisiblebyL.
+  Hence X24's namedDelta!=0 patch liesentirelyoffL. The namedminor can
+  haveadditionalzerosoffL. This is proved in pressure_fourth_theorem.md
+  CorollaryPD, not an expanded769determinant computation.
+- One remaining cheap structural variant is being prepared: the two extra
+  v6/v7 thirdtransfers onL0. It usesonlyZ4 byweight, constant first/second
+  pivots, and will receive a boundedrun. No result asserted yet. Full
+  genericstage10 still needscluster generation; no localprocess for it.

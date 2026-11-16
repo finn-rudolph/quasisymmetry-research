@@ -1,0 +1,49 @@
+Initial seed for pseudo-random number generator is 1794803925
+
+--------------- INPUT DATA ---------------
+#variables                      29
+#equations                      33
+#invalid equations               0
+field characteristic         32003
+homogeneous input?               0
+signature-based computation      0
+monomial order                 DRL
+basis hash table resetting     OFF
+linear algebra option            2
+initial hash table size     131072 (2^17)
+max pair selection             ALL
+reduce gb                        1
+#threads                         6
+info level                       2
+generate pbm files               0
+------------------------------------------
+
+Legend for f4 information
+--------------------------------------------------------
+deg       current degree of pairs selected in this round
+sel       number of pairs selected in this round
+pairs     total number of pairs in pair list
+mat       matrix dimensions (# rows x # columns)
+density   density of the matrix
+new data  # new elements for basis in this round
+          # zero reductions during linear algebra
+time(rd)  time of the current f4 round in seconds given
+          for real and cpu time
+--------------------------------------------------------
+
+deg     sel   pairs        mat          density            new data         time(rd) in sec (real|cpu)
+------------------------------------------------------------------------------------------------------
+  4       5      29      37 x 380        12.66%        5 new       0 zero         0.00 | 0.00         
+  4       1      37      38 x 129         5.75%        0 new       1 zero         0.00 | 0.00         
+  5      15      36     226 x 1553        4.57%       15 new       0 zero         0.00 | 0.00         
+  5       8      80     241 x 1510        3.68%        4 new       4 zero         0.00 | 0.00         
+  6      67      89    1500 x 7226        2.25%       45 new      22 zero         0.02 | 0.03         
+  6      25     220    1663 x 10987       2.35%       14 new      11 zero         0.02 | 0.03         
+  6       3     263    2755 x 14836       1.27%        2 new       1 zero         0.03 | 0.03         
+  7     242     272   13064 x 53143       0.65%      118 new     124 zero         0.34 | 0.57         
+  6       7     701    2429 x 13749       1.42%        6 new       1 zero         0.03 | 0.03         
+  7     138     667   17261 x 85397       0.63%       86 new      52 zero         0.69 | 1.15         
+  8    1031    1079   79164 x 359289      0.34%      455 new     576 zero        17.20 | 59.68        
+  7       9    2834    9160 x 44029       1.27%        9 new       0 zero         0.34 | 0.36         
+  7      11    2774    3526 x 32372       1.80%       10 new       1 zero         0.16 | 0.17         
+  8    1403    2526

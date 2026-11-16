@@ -113,6 +113,29 @@ be differentiated as though second jets remained frozen under translation.
 
 No inhomogeneous stage10 solution is established by these rank results.
 
+There is now an exact description of the maximum-rank-drop locus on this
+fixed-second-jet chart: **it is precisely L=0**. On that divisor, independent
+tails beginning at levels7,8,9,10 have dimensions at least1,2,7,17, so the
+high kernel has dimension at least27, full rank at most768, and tail rank
+at most675. The exact rank on the divisor may be lower and is not decided
+by this bound. Every769-minor is a polynomial overQ in the polynomial Z5
+chart and vanishes identically after a=4b+42; polynomial division therefore
+shows that each minor is divisible byL. In particular X24's named
+Delta!=0 patch is contained in L!=0, though that one minor can have
+additional zeros offL. Complete proof: `pressure_fourth_theorem.md`,
+Section6.1.
+
+On L=0 the same explicit pressure representative has a constant nonzero
+column after quotienting by T9 and the rank-five M8 image: its first entry
+is138240/17. Although the extra level-seven mode remains in these rows,
+one can still solve for the pressure coordinate using this constant
+coefficient. Thus the effective complementary branch improves to
+**29 polynomial conditions in25 variables**. No additional guard is used.
+This is an affine elimination, not a claim that pressure cannot be canceled
+by the extra mode or that the branch is finite type.
+Proof: `pressure_on_divisor_theorem.md`; all14 coefficient identities and
+matrix-annihilation checks are in `runs/pressure_on_divisor_Q.json`.
+
 ## 4. The divisor meets real earlier-compatible finite data
 
 The third-chart slice a=42,b=0 with the other seven k3 parameters zero has

@@ -282,6 +282,72 @@ minor and recentering argument: differentiating equations while artificially
 holding this fixed second jet constant would not be justified. No all-n
 transfer identity, formal solution, or global equilibrium is constructed.
 
+### 6.1. The full maximum-rank-drop locus is exactly L=0
+
+**Corollary PD.** On the same entire fixed-second-jet Z5 chart, L=0
+implies that the stage-ten 795-column high matrix has rank at most 768
+and that its 702-column tail submatrix has rank at most 675. Combined
+with Corollary P769, the locus where the full high rank drops below its
+maximum 769 is exactly L=0. This does not claim that the rank is exactly
+768 at every point of L=0.
+
+**Proof.** On L=0 construct the following homogeneous tails through
+stage ten:
+
+1. One tail starts at level seven: X24's pressure direction and its
+   three-generation extension.
+2. Two independent leading tails start at level eight: Theorem DT's
+   two-dimensional second-transfer kernel there. Their first responses
+   and their stage-ten extensions exist by the complete symbol
+   compatibility lemma. The quotient condition means that the required
+   level-nine symbol adjustment is available; all its first-transfer
+   pivots are constant.
+3. Seven independent leading tails start at level nine: its
+   first-transfer kernel, followed by a level-ten response.
+4. Seventeen independent tails consist solely of the terminal symbol K10.
+
+The hypotheses for these constructions hold at every Z5 point on the
+fixed slice. They do not require an inhomogeneous high extension. The
+distinct leading levels show that these spaces contribute independently;
+within the level-eight and level-nine contributions their leading
+vectors are independent by their respective kernel theorems. All 27
+vectors lie wholly in the levels-seven-through-ten columns. Therefore
+
+```
+dim ker A_tail >= 1+2+7+17 = 27,
+rank A_tail <= 702-27 = 675,
+rank M <= 795-27 = 768.
+```
+
+Corollary P769 gives rank 769 at every point off L, proving the stated
+rank-drop locus. Additional level-six or level-seven survivors could
+lower the rank further on L=0; this argument deliberately leaves that
+possibility open. QED.
+
+**Polynomial divisibility consequence.** Every 769-by-769 minor of the
+high matrix, restricted to the polynomial Z5 chart, is divisible by L
+in `Q[k3_1,...,k5_11]` with the retained 29 chart parameters understood.
+Indeed F0=1 on this slice, so every truncated inverse-F coefficient is
+a polynomial in the jet coordinates. The chart itself is polynomial
+over Q and has only constant denominators. Thus each such restricted
+minor Delta is a polynomial over Q, including minors using the original
+uncleared E1,Q row convention.
+
+Divide Delta by the monic linear polynomial `a-4b-42`, treating a as
+the polynomial variable. The remainder is the substitution
+`Delta(a=4b+42)`, a polynomial in the other 28 independent parameters.
+Corollary PD makes it zero at every parameter value. Hence it is the
+zero polynomial, and L divides Delta. Equivalently, the common zero
+set of all 769-minors is precisely the divisor L=0; no assertion about
+their multiplicities or a particular generator of their ideal is needed.
+
+In particular X24's specifically named nonzero-769-minor patch lies
+entirely in L!=0 at this fixed second jet. That named minor can have
+additional zeros off L; the converse inclusion is not asserted. The
+L=0 branch belongs wholly to the named minor's complement, although it
+remains necessary when seeking exclusion of the full fixed-second-jet
+problem rather than only X24's retained-minor chart.
+
 ## 7. Reproduction and independent checks
 
 `pressure_fourth.py` writes the exact force column, the 13 numerator

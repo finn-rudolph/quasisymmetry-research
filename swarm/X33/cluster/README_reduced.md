@@ -16,6 +16,15 @@ Each unsectioned local solve timedout30s at degree8 (about79k by359k F4
 matrix), with no mathematical decision. These inputs can go directly to
 larger solves; generation need not be repeated.
 
+**Prefer the further pressure-reduced inputs**
+`reduced_zero_pressure_p32003.solver.json` and
+`reduced_zero_pressure_p32009.solver.json`. They apply the verified constant
+pivot -160 to those source polynomials:29 compatibility equations in25
+active coordinates, fully guarded29variables/33equations,degree11,
+about8.72MB in five hashed parts. Source part hashes and the verified
+substitution are recorded in their model manifests. The old inputs remain
+as an equivalent intermediate cross-check.
+
 The generic L!=0 generator completedstage9 but exceeded4GB formingstage10.
 It still requires cluster generation. No X33 submission or result was
 listed in ORCH/cluster/JOBS.md at the last check; ASK requests are posted.
@@ -52,13 +61,15 @@ presentation bounds. A determinant requiring any unapproved inverse stops
 generation and saves a partial model; the wrapper does **not** present that
 partial model as a completed stage-10 solver input.
 
-The generic branch also attempts the now-proved pressure fourth-transfer
+Both branches also attempt the now-proved pressure fourth-transfer
 elimination, accepting only an explicitly verified Laurent-unit coefficient.
 The final equation substitution is checked. If its particular row basis
 has no individual permitted-unit coefficient, it records a skip and exports
-the valid25/27 intermediate core. The theoretical24/26 core needs no new
-guard (`../pressure_fourth_theorem.md`). The executable step passed a
-restricted smoke test; no fullgeneric stage10 model is yet available locally.
+the valid intermediate core. The theoretical24/26 generic and25/29 zero
+cores need no new guard (`../pressure_fourth_theorem.md` and
+`../pressure_on_divisor_theorem.md`). The generic executable step passed a
+restricted smoke test; the zero step passed on both completed full inputs.
+No fullgeneric stage10 model is yet available locally.
 
 Initial resource suggestion: generation 1 CPU / 64 GB / 2 hours; solving
 32 CPUs / 256 GB / 12 hours. These are starting allocations, not measured
@@ -111,7 +122,7 @@ It must not be dropped.
 | Branch | Substitution and inverse | Presentation before guard auxiliaries |
 |---|---|---|
 | Generic, L!=0 | `a=ell+4b+42`, `ell*ivell-1=0` | At most26 rational conditions in24 low coordinates;25/27 intermediate fallback |
-| Zero, L=0 | `a=4b+42`; only constant determinants inverted | At most30 polynomial conditions in26 effective coordinates |
+| Zero, L=0 | `a=4b+42`; only constant determinants inverted | At most29 polynomial conditions in25 effective coordinates;26/30 intermediate fallback |
 
 The bounds describe presentations, not dimensions or algebraic independence;
 zero or redundant generators can disappear. The generic model clears all
@@ -127,15 +138,17 @@ zero:    W=-16*b-120.
 The exporter also includes the harmless constant guards
 `2*satG-1`, `544*satH-1`, `480*satChart-1`. Thus the generic full export has
 up to29 variables and31 equations (30/32 if pressure elimination is
-skipped), and the zero export up to30 variables and34 equations.
+skipped), and the zero export up to29 variables and33 equations (30/34
+if its pressure step is skipped).
 Eliminating the three uniquely determined constant-guard variables leaves,
-respectively,26/28 (or27/29) and27/31 variable/equation counts.
+respectively,26/28 (or27/29) and26/30 (or27/31) variable/equation counts.
 These alternative counts include the nonconstant inverse guards and should
 not be confused with the physical-coordinate counts in the table.
 
 The earlier27-coordinate zero-branch presentation retains one terminal
 affine direction starting at level8 which is absent from all stage10
-conditions. Forgetting it gives the26 effective coordinates above.
+conditions. Forgetting it gives26 effective coordinates before the pressure
+pivot reduces that count to25.
 Restore that one-dimensional fiber if comparing those two presentations;
 other omitted terminal jet freedoms are separate.
 

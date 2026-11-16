@@ -385,6 +385,8 @@ class LocalizedModel(Model):
         eliminated = {entry['variable'] for entry in self.substitutions}
         group = [j for j, name in enumerate(self.names)
                  if name.startswith('k6_') and name not in eliminated]
+        if self.branch == 'zero':
+            group = [j for j in group if self.names[j] == 'k6_11']
         if len(group) != 1:
             raise UnsafePivot('Unexpected final pressure-survivor group')
         index = group[0]
@@ -393,7 +395,7 @@ class LocalizedModel(Model):
             coefficient = self.normalize(equation.derivative(index))
             if not coefficient:
                 continue
-            if coefficient.degrees()[index] > 0:
+            if equation.degrees()[index] != 1:
                 raise UnsafePivot('Pressure coordinate is not affine')
             try:
                 inverse, unit = self.inverse_unit(coefficient)
@@ -403,7 +405,7 @@ class LocalizedModel(Model):
                 best = len(equation), row, coefficient, inverse, unit
         if best is None:
             self.pressure_reduction = {'performed': False,
-                'reason': 'No individual permitted-unit row; retained valid 25-variable core.'}
+                'reason': 'No individual permitted-unit row; retained valid intermediate core.'}
             print('PRESSURE_REDUCTION_SKIPPED', flush=True)
             return
         _, row, coefficient, inverse, unit = best
@@ -425,7 +427,7 @@ class LocalizedModel(Model):
         if level >= 8:
             self.local_phase = f"second transfer at stage{level}"
             self.eliminate_second_transfer(level)
-        if level == 10 and self.branch == 'nonzero':
+        if level == 10:
             self.local_phase = 'pressure fourth transfer at stage10'
             self.eliminate_pressure_fourth()
         self.local_phase = f"completed stage{level}"

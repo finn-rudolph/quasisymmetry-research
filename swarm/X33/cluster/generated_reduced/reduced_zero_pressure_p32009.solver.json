@@ -1,0 +1,187 @@
+{
+  "format": "X33 safe msolve export v1",
+  "source_manifest": "runs/reduced_zero_pressure_p32009_L10.json",
+  "source_manifest_sha256": "3046906ba321d5ae20c92f85504c12e3f325b7f37b011f1f8d66db5a989b7112",
+  "source_equation_files": [
+    {
+      "file": "reduced_zero_pressure_p32009_L10.eq_000.json",
+      "bytes": 1188335,
+      "sha256": "2b2232f3021245a8b0164cd58970b5896c795ae8b3e83d9e4f081d3c7e39335a"
+    },
+    {
+      "file": "reduced_zero_pressure_p32009_L10.eq_001.json",
+      "bytes": 615438,
+      "sha256": "5f523675e8ad356237190a0e352f6611018892583fa5295affbbff3530e05ae5"
+    },
+    {
+      "file": "reduced_zero_pressure_p32009_L10.eq_002.json",
+      "bytes": 905066,
+      "sha256": "a35264e910e9dca06231d20c4b07caaea8b47cca8a14f2e36bbe12332b2ae44c"
+    },
+    {
+      "file": "reduced_zero_pressure_p32009_L10.eq_003.json",
+      "bytes": 901135,
+      "sha256": "18a90a0e1d094b5bf88217e944ff37b970a5f9768d409f732715425aea467387"
+    },
+    {
+      "file": "reduced_zero_pressure_p32009_L10.eq_004.json",
+      "bytes": 936235,
+      "sha256": "9b61e58819aa128bebe79a3f356381559fbcf25afbdd5b9a187d5ebe81cbb5bc"
+    },
+    {
+      "file": "reduced_zero_pressure_p32009_L10.eq_005.json",
+      "bytes": 904772,
+      "sha256": "3460481aaddcf6fd5c37be137f3d3b4406f6ac4d7e3c9318bc12538a4e59b5aa"
+    },
+    {
+      "file": "reduced_zero_pressure_p32009_L10.eq_006.json",
+      "bytes": 902450,
+      "sha256": "ed7b13e87b2e128eaf49cdc8aad9093c54af72256fb996c9c47a8fc7860da5fd"
+    },
+    {
+      "file": "reduced_zero_pressure_p32009_L10.eq_007.json",
+      "bytes": 930547,
+      "sha256": "f063bfd972434f458ab852c825dd31ddda1c91a3deaa0bc8b9b3257b4fe57a07"
+    },
+    {
+      "file": "reduced_zero_pressure_p32009_L10.eq_008.json",
+      "bytes": 905044,
+      "sha256": "d5ffdedabda93c11dd7bc0fdc7b9fcdd5a026eca1147ef488a454c3a6da32fa9"
+    },
+    {
+      "file": "reduced_zero_pressure_p32009_L10.eq_009.json",
+      "bytes": 1173037,
+      "sha256": "fc3c9b1315b3081ad5c6a27a1a1add076706e32504ac180f8235d347373de5dc"
+    }
+  ],
+  "prime": 32009,
+  "stage": 10,
+  "seed": "X24 generic rational Z2",
+  "scope": "Necessary finite-stage MHS conditions over the fixed X24 generic second jet, saturated by W0. The source's constant-pivot lifted model preserves all high-matrix rank strata, so no variable minor guard is required. satChart inverts the constant denominator 480 of the full Z5 chart; it is not X24's 769-minor. No field or toroidal solution is asserted. This is the zero second-transfer branch: Only L=k3_6-4*k3_7-42 =0, imposed by exact substitution k3_6=4*k3_7+42.. Its exclusion alone does not exclude the complementary branch.",
+  "evidence": "Exact modular representation, not a solver result or characteristic-zero certificate.",
+  "source_fixed": {},
+  "second_transfer_branch": "zero",
+  "second_transfer_branch_scope": "Only L=k3_6-4*k3_7-42 =0, imposed by exact substitution k3_6=4*k3_7+42.",
+  "requested_fixed": {},
+  "fixed_in_coefficient_field": {},
+  "variable_order": "high-first",
+  "variables": [
+    "k7_5",
+    "k6_5",
+    "k5_0",
+    "k5_1",
+    "k5_2",
+    "k5_3",
+    "k5_4",
+    "k5_5",
+    "k5_10",
+    "k4_2",
+    "k4_3",
+    "k4_4",
+    "k4_5",
+    "k4_6",
+    "k4_8",
+    "k4_9",
+    "k4_10",
+    "k3_1",
+    "k3_2",
+    "k3_3",
+    "k3_4",
+    "k3_5",
+    "k3_7",
+    "k3_8",
+    "k3_9",
+    "satW",
+    "satG",
+    "satH",
+    "satChart"
+  ],
+  "model_variables": [
+    "k7_5",
+    "k6_5",
+    "k5_0",
+    "k5_1",
+    "k5_2",
+    "k5_3",
+    "k5_4",
+    "k5_5",
+    "k5_10",
+    "k4_2",
+    "k4_3",
+    "k4_4",
+    "k4_5",
+    "k4_6",
+    "k4_8",
+    "k4_9",
+    "k4_10",
+    "k3_1",
+    "k3_2",
+    "k3_3",
+    "k3_4",
+    "k3_5",
+    "k3_7",
+    "k3_8",
+    "k3_9"
+  ],
+  "variable_count": 29,
+  "model_variable_count": 25,
+  "equation_count": 33,
+  "source_equation_count": 29,
+  "source_zero_equations_dropped": 0,
+  "term_count": 319959,
+  "max_degree": 11,
+  "degree_histogram": {
+    "3": 1,
+    "4": 4,
+    "5": 3,
+    "6": 4,
+    "8": 7,
+    "9": 4,
+    "11": 5,
+    "7": 1,
+    "2": 1,
+    "1": 3
+  },
+  "guards": {
+    "W0": "31993*k3_7+31889",
+    "G0": 2,
+    "normalized_strain_numerator_squared": 544,
+    "constant_chart_denominator": 480,
+    "X24_retained_minor": "Not imposed; all high-matrix rank strata retained."
+  },
+  "sections": [],
+  "section_seed": 330033,
+  "stream": {
+    "parts": [
+      {
+        "file": "reduced_zero_pressure_p32009.ms.part0000",
+        "bytes": 1790000,
+        "sha256": "67617878814c1c9f672f198eaf772ffaf495af7d5ae05f9def05e06e25c24100"
+      },
+      {
+        "file": "reduced_zero_pressure_p32009.ms.part0001",
+        "bytes": 1790000,
+        "sha256": "668f8673b7d9890d63420e3f7c84f0088adbb6b3b35b87b0a87724350f722a1a"
+      },
+      {
+        "file": "reduced_zero_pressure_p32009.ms.part0002",
+        "bytes": 1790000,
+        "sha256": "5970670c127238512daf816c51a37fd9d0ca8a24ba3a90e3325a1d3b8176ab14"
+      },
+      {
+        "file": "reduced_zero_pressure_p32009.ms.part0003",
+        "bytes": 1790000,
+        "sha256": "f443e9ab28811686358d0d0e7f5c273405cdef735b4d742eb33f062e969c9786"
+      },
+      {
+        "file": "reduced_zero_pressure_p32009.ms.part0004",
+        "bytes": 1562421,
+        "sha256": "9a7410b789dad98ecc179ab2f63b24417ec2d5b7802ffdc4b3dfd5218ae1bbf5"
+      }
+    ],
+    "bytes": 8722421,
+    "sha256": "97430d50b3dddf2267acf20d5c9e32f1197481845943c112a6782e5cb33f5150",
+    "assembly": "Concatenate parts in the listed order, with no inserted bytes."
+  },
+  "seconds": 3.96
+}

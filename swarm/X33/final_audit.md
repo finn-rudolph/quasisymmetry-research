@@ -145,6 +145,17 @@ profile derivative as 16, since an arbitrary saved junk basis may
 rescale that vector. These changes supersede the earlier counts where
 explicitly indicated; no dimension or full-branch decision follows.
 
+The separate exact L=0 computation now strengthens that branch once
+more: `pressure_on_divisor_theorem.md` proves **29 polynomial equations
+in 25 effective variables**, or 30 equations in 26 variables with the
+W inverse. Its constant pressure coefficient is 138240/17 after the
+rank-five M8 quotient. All fourteen saved numerator/minor ratios were
+independently checked by exact integer multiplication. The additional
+level-seven mode stays on the right-hand side, so this is a valid
+affine elimination even though it gives no finite-type theorem on L=0.
+The remaining coordinates are 23 low plus one extra direction each
+at levels six and seven. This supersedes the preceding L=0 count.
+
 ## Evidence and mission limits
 
 The rational Z7 control on a=42,b=0 is a finite-jet existence statement,
