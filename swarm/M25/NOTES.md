@@ -1,25 +1,28 @@
 # M25 notes: the stellarator-symmetric vacuum problem as an ODE system on the symmetry line
 
-**Status (16 Nov, 03:25; log times before 01:55 are approximate):** documents written: `theorem.md` (line system, exact
-identities, Theorem L), `result.md` (evidence table), `cluster/README.md` (jobs submitted by ORCH: U3, G1, Z1, Z3, G2; later
-added ZU, ZE). Local runs still going: generic sweep (32009), Singular over Q for the sub-branch s = 0, h = 0, msolve on the
-generic branch with s symbolic.
+**Status (16 Nov, 03:50; FINAL unless cluster answers arrive; log times before 01:55 are approximate):**
+`theorem.md` (line system, exact identities, branches, Theorem L), `result.md` (evidence table, what is open),
+`cluster/README.md` (jobs U3, G1, Z1, Z3, G2 submitted by ORCH at 03:00; UP, AX, ZU, ZE, UG added later, UP asked at 03:40).
 
-What is done (details below and in result.md):
+What is done (details in result.md and in the log below):
 - PROVED (exact over Q): chi-only form (Lemma 1); line system and its stage structure (Prop. 2); real line functions and
-  strain (Lemma 3); principal ODE 2k^2 g s' = S1 and the zero-strain identity (Prop. 4); level 3 = {g''', k'''', CA} (Prop. 5);
-  Theorem L (implication).
-- CLAIMS (mod p): generic slices unit at nominal stage 10 (8 random 4-tuples, two primes); umbilic / zero-strain / their
-  sub-branches on 10 slices x 2 primes each; umbilic with s symbolic.
-- VALIDATION: Cartesian comparison (t2), exact solution (t24), engine vs symbolic CA (t20), engine on an exact solution
-  through nominal stage 11 (t32).
-Dead ends: branch g = 0 in the chi-only system (degenerate; M24's (R*) covers it); levels <= 3 alone (do not decide U or S
-except S + umbilic); plain parametric msolve with >= 2 symbolic parameters locally (memory); Singular over Q is slow.
-NEXT (for a successor): (1) read ORCH's cluster answers (U3, G1, Z1, Z3, G2, ZU, ZE) and record them in result.md Sec. 5;
-(2) if U3 is [1] at two primes, (U) is settled mod p for all parameters; (3) (P_G) needs a 4-parameter statement at nominal
-stage 11: no route yet (see theorem.md Sec. 6, dimension count); (4) characteristic zero: the engine is modular; the symbolic
-generators (tower.py) are over Q through stage 9; (5) the W = 0 branch on the line (theorem.md Sec. 6, case W: T_3 = 0 forces
-G_3 = c l^3); (6) pressure: not started here (X36).
+  strain (Lemma 3); principal ODE 2k^2 g s' = S1, its coordinate-free form, and the zero-strain identity (Prop. 4); level 3 =
+  {g''', k'''', CA} (Prop. 5), no hidden ODE on an umbilic line; Theorem L (implication (P_G) + (U) + (S) => Killing).
+- CLAIMS (mod p, two primes unless stated): generic slices unit at nominal stage 10 (17/17 random + some prescribed);
+  umbilic line / zero-strain line / their sub-branches on 10 slices x 2 primes each (80/80); umbilic line with s symbolic;
+  X29's open pointwise umbilic slice for 10 values of W (20/20); axis-type slice unit at stage 10.
+- VALIDATION: Cartesian comparisons (t2, t33), exact solution (t24), engine vs symbolic CA (t20), engine on an exact solution
+  through nominal stage 11 (t32), coordinate-free principal ODE (t34).
+Dead ends / not done: branch W = 0 in the chi-only system (degenerate; M24's (R*) covers it); levels <= 3 alone (decide only
+zero strain + umbilic); parametric msolve with >= 2 symbolic parameters locally (memory); Singular over Q (too slow for the
+2-parameter sub-branch); pressure (not started; X36).
+NEXT (for a successor): (1) read ORCH's cluster answers and record them in result.md Sec. 5 (caveat in cluster/README.md: a
+non-unit answer with symbolic parameters means an exceptional parameter set at that stage; rerun with --L + 1);
+(2) if U3 is [1] at two primes, (U) is settled mod p for all parameters; UP closes X29's umbilic slice; AX gives "s = 0 at
+every axis crossing"; (3) (P_G) needs a 4-parameter statement at nominal stage 11: no route yet; ideas: the level-5
+conditions are 5 quadrics in (k''', g'') over the 9 stage-<=4 jets (eliminate them linearly, then work on J^4), or a
+structural argument; (4) characteristic zero: the engine is modular (a Q(i) version of pjet.py would give exact slices);
+(5) the W = 0 branch on the line (theorem.md Sec. 6, case W: T_3 = 0 forces G_3 = c l^3); (6) pressure.
 
 ## Setting (as M22 / M24)
 E: Delta chi = 0, div u = 0, [u, grad chi] = 0, u.grad chi = 1; sigma(x,y,z) = (x,-y,-z); chi odd, u anti-invariant;
@@ -190,3 +193,7 @@ On {W != 0}: E <=> Delta chi = 0, T := det(grad F, grad G, grad H) = 0, D := det
   generated in 110 s (7 variables, 21 equations); msolve running. Cluster job AX (h, g, s all symbolic) added to the README.
 - 03:45 Umbilic with automatic guards and (a, s) symbolic: one condition at stage 8 (13289 terms, degree 29), stage 9 exceeds 3 GB.
 - 03:45 Extra generic slices with prescribed parameters (sweep_generic2.sh): (1,1,1,1) and (1,-1,2,-1) unit; three more running.
+- 03:50 AXIS-TYPE LINE: a = 0, (h, g) = (3, 5), s SYMBOLIC (par_pt.py --a0 0): unit at nominal stage 10 mod 65521 (msolve 191 s,
+  650 MB; 7 variables, 21 equations) with the parameter guards s and s + 2h; the guard value s = -2h = -6 checked separately
+  on the numeric slice (unit, 5 s). So for (h, g) = (3, 5) there is no axis-type jet with s != 0 (X29 had the analogous line
+  (h, k, r) = (1, 1, 2) at stage 11). Two parameters (g, s) symbolic: generation running.

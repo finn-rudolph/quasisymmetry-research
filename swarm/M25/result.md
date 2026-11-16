@@ -1,10 +1,10 @@
 # M25 result: the stellarator-symmetric vacuum problem as an ODE system on the symmetry line
 
 Status (16 Nov 2026): **the ODE system on the symmetry line is derived explicitly and verified; its low-order structure
-is proved (exact identities over Q); the three pointwise statements (P), (B) of M24 are replaced by statements about lines
-(Theorem L), of which the special ones are small; on slices every branch covered by the chi-only system is decided by exact
-computation mod p; the generic branch is NOT decided for all second jets, and no parametric decision of M24's (B) was
-obtained.** No non-symmetric field, formal solution or torus was constructed; no unconditional non-existence theorem is
+is proved (exact identities over Q); M24's pointwise statements (P) and (B) are replaced by one pointwise statement about
+GENERIC second jets and two statements about lines (Theorem L), the latter being small problems; on slices every branch
+covered by the chi-only system is decided by exact computation mod p; the generic branch is NOT decided for all second jets,
+and no parametric decision of M24's (B) was obtained.** No non-symmetric field, formal solution or torus was constructed; no unconditional non-existence theorem is
 claimed. Statements and proofs: `theorem.md`. Working history: `NOTES.md`. Cluster jobs: `cluster/README.md`.
 
 Notation (theorem.md, Lemma 3): on the symmetry line l, at a point with |B0| = b: k = b'/b = F'/(2F), h = turning rate of B0,
@@ -45,7 +45,7 @@ exact symmetric solution: Section 4). "Slice": the listed parameters are numbers
 | U with two / three parameters symbolic | | no local answer (memory / time): cluster job U3; with automatic guards and s symbolic the system reduces to (k', k'', g'; s) and is unit | `par_h0g.py`, cluster jobs U3, UG |
 | S: zero strain (s = 0 on l), W != 0 | (h, a, g) fixed; k', h', k'', h'', k''', ... free | **U_re and U_im lie in the radical at nominal stage 9** (Rabinowitsch, 2-3 s each; not with levels <= 3 alone at stage 9) | `slice_s0.py`, `slice_branch.py --strain0 1` |
 | S, sub-branch U_re != 0 with guards | (h, a, g) fixed | with U_re as a unit and 5 automatically declared guards everything reduces to (k', U_re, k''); **unit at stage 9** | `slice_s0a.py` |
-| S and h = 0 on l | (a, g) fixed | U_re = k^2 - k' and U_im in the radical **at nominal stage 8 with levels 1, 3 alone**; (a, g) symbolic over Q: see Section 5 | `slice_s0h0.py`, `q_s0h0b.py` |
+| S and h = 0 on l | (a, g) fixed | U_re = k^2 - k' and U_im in the radical **at nominal stage 8 with levels 1, 3 alone**; (a, g) symbolic: no answer (Section 5) | `slice_s0h0.py`, `q_s0h0b.py` |
 | S and 8kh + g = 0 on l | (h, a) fixed | U_re, U_im in the radical at nominal stage 9 (0.1 s, 5 variables) | `slice_branch.py --strain0 1 --e0 1` |
 | X29's open pointwise slice: second jet (a,h,k,r,t) = (1,0,1,1,1) (h = 0 at the point only), W free | W = 2g fixed, k' = 2 + g | **unit at nominal stage 10** for W in {2, 4, 6, 10, 14, 22, -4, -6, -10, -14}, both primes (5 s each, 5 variables); W symbolic: Section 5 | `sweep_umbpt.sh`, `runs/sweep_umbpt.txt`, `par_umbpt.py` |
 | W: g = 0 on l | | not treated: the chi-only system degenerates (V00 = 0; equations non-linear in gamma_5). M24's Lemma S, (R*) cover it. | `slice_g0.py` (record of the attempt) |
@@ -79,6 +79,9 @@ g is fixed and k' is free, are not fixed).
 4. `t32_engine_on_exact.py`: see Section 5.
 5. `t9_killcheck.py`: hidden generators computed with killed high jets equal the full computation.
 6. `cluster/gen_line.py` on numeric cases reproduces the slice results ([1]).
+7. `t33_strain_check.py`: Lemma 3 with NON-zero strain against a Cartesian computation (W = 2kg b^6, u_c c_1 = 1 - ia,
+   b S_u(e_x, e_perp) = -s), exact rationals.
+8. `t34_level1_geometric.py`: the principal ODE equals e_perp.(F' Hess_perp W - W' Hess_perp F) u0 = 0 (exact over Q).
 
 ## 5. Further runs (log in NOTES.md)
 
@@ -101,9 +104,21 @@ g is fixed and k' is free, are not fixed).
   non-symmetric stage-7 jets exist over every (a, g) and are removed by the derivative conditions (stage 8, on slices).
   Singular over Q on the 8-polynomial system with (a, g) as variables did not finish in 1500 s: no exact-Q parametric
   result.
-- **Levels 1 and 3 alone** (no level-5 equations): they decide zero strain + umbilic at nominal stage 8 (slices), but for
-  the zero-strain and umbilic branches the level <= 3 systems were not unit / the targets not in the radical at nominal
-  stages 9, 10 when the pivots of the undetermined jets are not saturated; with saturation: see NOTES.
+- **Levels 1 and 3 alone** (no level-5 equations). Zero strain + umbilic: decided at nominal stage 8 (slices). Umbilic line:
+  exact over Q (`t35_umbilic_det.py`), level 3 has rank 3 and is identically consistent there (the 3x3 determinant of the
+  three g'''-free combinations vanishes identically): levels 1, 3 are a determined flow on (k, k', k'', g, g', a, s) without
+  any condition, so only level 5 decides (one condition at nominal stage 8, ten more at stage 9, after elimination with
+  guards). Zero strain: with U_re as a unit and automatic guards the level <= 3 system is NOT unit at nominal stage 9
+  (three conditions in (k', U_re, k'')): level 5 is needed for (S) as well.
+- **Axis-type points** (a = 0 at the point; not needed by Theorem L, comparison with X29): on a slice (h, g, s) = (3, 5, 7)
+  the engine reduces to (k', h', k'', g', g''); not unit at nominal stage 9 (246-element basis), unit at stage 10 (5 s).
+  With s symbolic (`par_pt.py --a0 0`, parameter guards s and 2h + s): 7 variables, 21 equations; **unit** (msolve 191 s,
+  650 MB), and the guard value s = -2h is unit on its numeric slice: for (h, g) = (3, 5) no axis-type jet with s != 0 exists
+  at nominal stage 10 (mod 65521). All of (h, g, s) symbolic: cluster job AX.
+- **More generic slices** with prescribed parameters (`sweep_generic2.sh`, appended to `runs/sweep_generic_L10.txt`):
+  (h, a, g, s) = (1, 1, 1, 1), (1, -1, 2, -1), ...: unit at nominal stage 10 (see the file for the complete list).
+- **X29's pointwise umbilic slice with W symbolic** (`par_umbpt.py`): stage 9 generated in 70 s; stage 10 exceeds the 3 GB
+  limit: cluster job UP. Guards met: g + 1 (W = -2, the value X29 had to treat separately) and two more linear factors in g.
 
 ## 6. What remains open
 
@@ -112,7 +127,9 @@ g is fixed and k' is free, are not fixed).
 2. (S) for all real (h, a, g): parametric; the cluster jobs Z1, Z3 and M22's B_ahw address it. A proof over Q of the
    sub-branch {s = 0, h = 0} is set up (Section 5).
 3. (U) with all three parameters: cluster job U3 (locally: more than 5 GB).
-4. The case W = 0 on l in the line formulation (needs the witness as an independent unknown).
+4. The case W = 0 on l in the line formulation: the chi-only system degenerates; first step by hand (theorem.md Sec. 6,
+   case W): T_3 = F' b {G_3, d_par G_3}, so G_3 is the cube of a linear form whose kernel is the direction of u0. Not pursued
+   (M24's Lemma S and (R*) cover this case).
 5. Characteristic zero for every item of Section 2 (the engine is modular; the symbolic generators of `tower.py` are over Q
    through stage 9 and could feed exact slice computations).
 6. Pressure: not started in this lane (X36 works on the pressure line statements).
