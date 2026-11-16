@@ -1,32 +1,116 @@
 # M25 result: the stellarator-symmetric vacuum problem as an ODE system on the symmetry line
 
-Status (16 Nov 2026, draft; updated at the end of the lane): **the ODE system on the line is derived explicitly and
-verified; its low-order structure is proved (exact identities over Q); on slices every branch that the chi-only system
-covers is decided by exact computation mod p; the umbilic line is decided with parameters; the generic branch is NOT
-decided for all second jets.** No non-symmetric field, formal solution or torus was constructed; no unconditional
-non-existence theorem is claimed. Statements and proofs: `theorem.md`. Working history: `NOTES.md`.
+Status (16 Nov 2026): **the ODE system on the symmetry line is derived explicitly and verified; its low-order structure
+is proved (exact identities over Q); the three pointwise statements (P), (B) of M24 are replaced by statements about lines
+(Theorem L), of which the special ones are small; on slices every branch covered by the chi-only system is decided by exact
+computation mod p; the generic branch is NOT decided for all second jets, and no parametric decision of M24's (B) was
+obtained.** No non-symmetric field, formal solution or torus was constructed; no unconditional non-existence theorem is
+claimed. Statements and proofs: `theorem.md`. Working history: `NOTES.md`. Cluster jobs: `cluster/README.md`.
 
 Notation (theorem.md, Lemma 3): on the symmetry line l, at a point with |B0| = b: k = b'/b = F'/(2F), h = turning rate of B0,
-u0 = (e_par - a e_perp)/b, W = 2 k g b^6, s = b * (strain of u on l); second jet of X27 / X29 / M22 / M24: (a, h, k, r, t) with
-r, t given by Lemma 3 (c). Dilation normalisation k = 1. "Nominal stage" = X29's stage (order of the jets of chi used).
+u0 = (e_par - a e_perp)/b, W = 2 k g b^6, s = b * (strain of u on l); these are X27's k, h, a and M22's g. The second jet
+(a, h, k, r, t) of X27 / X29 / M22 / M24 is (a, h, k) with r, t given by Lemma 3 (c) (it involves g, k', a'). Dilation
+normalisation k = 1. "Nominal stage" = X29's stage (order of the Taylor jets of chi that are used).
 
 ## 1. What is proved (LEMMA level: hand proofs and exact polynomial identities over Q)
 
 | Statement | Where | Check |
 |---|---|---|
-| **Lemma 1.** On W != 0, E <=> {Delta chi = 0, T = det(grad F, grad G, grad H) = 0, D = grad W.(grad F x grad G) = 0}, u = grad F x grad G / W. T, D are sigma-odd. | theorem.md Sec. 1 | hand proof |
-| **Proposition 2.** The line system: polynomial ODEs in lambda = c_1'/c_1, gamma_3, gamma_5, ...; (T)_{w^n} determines gamma_(n+4) with pivot -(n+4)(n+3)(n+2)(n+1) V00; the conditions are (Delta^k T)_{p,0}, (Delta^k D)_{p,0}, of stage p + 4 + k, linear in the top jets. (M24's Lemma S' made explicit.) | Sec. 2 | exact for all components of stage <= 9 (`tower.py`, `t27_pivots.py`); validated against a Cartesian computation (`t2_validate.py`) |
-| **Lemma 3.** Real line functions (k, h, a, g) and the strain: 24 gamma_3 = (-5k^2-3h^2+3k'-2ga) + i(2g-6kh+h'); 4ks = 2(ka)' + 4kh - 4(k^2+h^2)a - (1+a^2)g. | Sec. 3 | `t10`, `t11`; exact solution check `t24_exact_check.py` |
-| **Proposition 4.** Level 1 is ONE real ODE: 2k^2 g s' = S1 (48 terms, displayed). At zero strain: S1 = 2k^2(8kh+g) U_im - 4k^2(5k^2+4h^2+ga-4k') U_re, U = c_1 (u_c)''. | Sec. 4 | `t12`, `t15`, `t25_identity_S1.py`, `t28` |
-| **Proposition 5.** Level 3 is: g''' determined (pivot s a), k'''' determined (pivot h a), and ONE ODE CA = 0 of stage 5 (911 terms, linear in k''', h''', g''); the second candidate condition is a multiple of CA. Generic phase space: 12-dimensional. | Sec. 5 | `t13`-`t16` |
+| **Lemma 1.** On W != 0: E <=> {Delta chi = 0, T = det(grad F, grad G, grad H) = 0, D = grad W.(grad F x grad G) = 0}, with u = grad F x grad G / W. T and D are sigma-odd. | theorem.md Sec. 1 | hand proof |
+| **Proposition 2.** The line system: polynomial ODEs in lambda = c_1'/c_1, gamma_3, gamma_5, ...; the component w^n of T determines gamma_(n+4) (pivot -(n+4)(n+3)(n+2)(n+1) V00, V00 = -2gk(a+i)); the conditions are (Delta^k T)_{p,0}, (Delta^k D)_{p,0}, of stage p + 4 + k, linear in their top jets; n real conditions at normal level n. (M24's Lemma S' made explicit.) | Sec. 2 | exact for all components of stage <= 9 (`tower.py`, `t27_pivots.py`); validated against a Cartesian computation (`t2_validate.py`) |
+| **Lemma 3.** Real line functions (k, h, a, g): 24 gamma_3 = (-5k^2 - 3h^2 + 3k' - 2ga) + i(2g - 6kh + h'); strain: 4ks = 2(ka)' + 4kh - 4(k^2+h^2)a - (1+a^2)g. | Sec. 3 | `t10`, `t11`; exact solution `t24_exact_check.py` |
+| **Proposition 4.** Level 1 is ONE real ODE: 2 k^2 g s' = S1 (48 terms, displayed). **At zero strain S1 = 2k^2 (8kh+g) U_im - 4k^2 (5k^2+4h^2+ga-4k') U_re**, U = c_1 (u_c)'' (U = 0 <=> u restricted to l affine in x). | Sec. 4 | `t12`, `t15`, `t25_identity_S1.py`, `t28` |
+| **Proposition 5.** Level 3 is: g''' determined (pivot s a), k'''' determined (pivot h a), and ONE ODE CA = 0 of stage 5 (911 terms, linear in k''', h''', g''); the second candidate condition is a multiple of CA. Generic phase space: 12-dimensional (k,k',k'',k''',h,h',h'',g,g',g'',a,s). | Sec. 5 | `t13`-`t16`; `t20_pjet_test.py` (independent engine) |
+| **Theorem L** (line form of M24's Theorem 0; an implication). For an analytic stellarator-symmetric solution near a segment of l with F, u x B, W not identically zero on it: (P_G) + (U) + (S) => u Killing. (P_G): no real jet of nominal stage 11 over a second jet with s a h g k != 0; (U): no line with h = 0 identically and s g != 0; (S): on a line with s = 0 identically and W != 0, u0'' = 0. | Sec. 6 | hand proof |
 
-Consequence of Proposition 4 for M24's statement (B): on a symmetry line with zero strain, (B) (u0'' = 0) is equivalent to
-U_re = 0 wherever 8kh + g != 0.
+Consequences.
+1. With M24's Lemmas K and N, Theorem L gives M24's Theorem 1 (closed axis with definite transverse Hessian) with
+   (P), (B) replaced by (P_G), (U), (S). The stratum h = 0 of (P), which X29 could not decide pointwise (umbilic slice,
+   W(W+2) != 0 open), is needed only as the LINE statement (U) with three parameters (a, g, s); the axis stratum a = 0 of (P)
+   is not needed at all (the point is chosen with a != 0), in agreement with M24's remark 2.
+2. On a zero-strain line, (B) is equivalent to U_re = 0 wherever 8kh + g != 0 (Proposition 4). So (S) splits into the line
+   cases 8kh + g not identically zero (prove U_re = 0), 8kh + g = 0 identically, and h = 0 identically.
 
-## 2. What is decided by computation (CLAIM level: exact arithmetic mod p; msolve Groebner bases)
+## 2. What is decided by computation (CLAIM level: exact arithmetic mod p, msolve; i in F_p, p = 1 mod 4)
 
-(to be completed)
+All runs use the pointwise engine `pjet.py` (independent of the symbolic route; cross-checked with it and, end to end, on an
+exact symmetric solution: Section 4). "Slice": the listed parameters are numbers in F_p, every other jet is free.
 
-## 3. What remains open
+| Branch (identities along l) | Parameters | Result | Files |
+|---|---|---|---|
+| G: generic (s a h g k != 0) | (h, a, g, s) fixed, 7 free jets | **unit ideal at nominal stage 10** on 8 random 4-tuples, at p = 65521 and p = 32009 (140-330 s each; 5 independent conditions at stage 9, quadratic in (k''', g''); 14 at stage 10) | `slice.py`, `sweep_generic.sh`, `runs/sweep_generic_L10.txt`, `runs/slice_seed1_L10.txt` |
+| G with s symbolic | (h, a, g) = (5, 7, 11) | see Section 5 | `cluster/gen_line.py generic --sym s0` |
+| U: umbilic line (h = 0 on l), s g != 0 | (a, g, s) fixed | **unit at nominal stage 9** (0.1 s; 7 variables, 22 equations) | `slice_h0.py` |
+| U with s symbolic | (a, g) = (6, 20) | **unit** (guard s != 0), 3.9 s | `par_h0.py --num a0=6,g0=20` |
+| U with two / three parameters symbolic | | see Section 5 | `queueA.sh`, cluster job U3 |
+| S: zero strain (s = 0 on l), W != 0 | (h, a, g) fixed; k', h', k'', h'', k''', ... free | **U_re and U_im lie in the radical at nominal stage 9** (Rabinowitsch, 2-3 s each; not with levels <= 3 alone at stage 9) | `slice_s0.py`, `slice_branch.py --strain0 1` |
+| S, sub-branch U_re != 0 with guards | (h, a, g) fixed | with U_re as a unit and 5 automatically declared guards everything reduces to (k', U_re, k''); **unit at stage 9** | `slice_s0a.py` |
+| S and h = 0 on l | (a, g) fixed | U_re = k^2 - k' and U_im in the radical **at nominal stage 8 with levels 1, 3 alone**; (a, g) symbolic over Q: see Section 5 | `slice_s0h0.py`, `q_s0h0b.py` |
+| S and 8kh + g = 0 on l | (h, a) fixed | U_re, U_im in the radical at nominal stage 9 (0.1 s, 5 variables) | `slice_branch.py --strain0 1 --e0 1` |
+| W: g = 0 on l | | not treated: the chi-only system degenerates (V00 = 0; equations non-linear in gamma_5). M24's Lemma S, (R*) cover it. | `slice_g0.py` (record of the attempt) |
 
-(to be completed)
+Each slice of G, U, S covers a 2- or 3-parameter family of the second jets of X29 / M22 (k' and with it r, and W = 2kg where
+g is fixed and k' is free, are not fixed).
+
+## 3. What the line formulation changes, and what it does not
+
+- The pointwise statement (P) had four parameters at stage 11 and special strata (a = 0, h = 0) where the pointwise
+  problem is harder. On the line only GENERIC points are needed (case G: still four parameters (h, a, g, s), seven
+  unknowns, no parametric decision), and the strata become line statements with all derivatives imposed, which are small:
+  the umbilic line is a 3-parameter problem that is unit at nominal stage 9.
+- Dimension count for G (theorem.md Sec. 6): at nominal stage 9 every parameter value has a 2-dimensional set of jets
+  (5 equations, 7 unknowns); at stage 10 the set is empty for generic parameters, and the exceptional parameter set is
+  expected to have codimension 3; so the statement for ALL parameters must be made at nominal stage 11 (as in X29) and
+  cannot be reached by one- or two-parameter runs. A proof of (P_G) needs a new idea or a 4-parameter elimination at stage 11.
+- (S) = M24's (B) on W != 0: three parameters (h, a, g). Proposition 4 reduces it to U_re = 0. In coordinates adapted to the
+  symmetric locus (U_re, U_im and their derivatives instead of h', g', h'', g'', h''') the conditions are small polynomials
+  without constant term (3, 18, 42-57, ... terms on a slice), but with a symbolic parameter the stage-9 system is beyond
+  local resources (degree 19 in g; msolve did not finish; 3 GB generator limit).
+
+## 4. Verification
+
+1. `t2_validate.py`: line polynomials of W, T, D = Taylor coefficients of the Cartesian determinants for random polynomial
+   c_1, c_3, c_5, c_7 (sympy, exact rationals).
+2. `t24_exact_check.py`: on the exact axisymmetric stellarator-symmetric vacuum field chi = 2 atan2(y,x) + f(R,z) (f a harmonic
+   quintic, odd in z; Killing witness): a = direction of the witness, s = 0, S1 = 0, CA = 0, U = 0 exactly.
+3. `t20_pjet_test.py`: the pointwise engine reproduces the symbolic a'' (R1) and CA on a slice.
+4. `t32_engine_on_exact.py`: see Section 5.
+5. `t9_killcheck.py`: hidden generators computed with killed high jets equal the full computation.
+6. `cluster/gen_line.py` on numeric cases reproduces the slice results ([1]).
+
+## 5. Runs finished after this table was written
+
+(filled in at the end; see NOTES.md for the log)
+
+## 6. What remains open
+
+1. (P_G): the generic branch for all real (h, a, g, s) with s a h g != 0, at nominal stage 11. Only slices (and lines, if the
+   cluster jobs G1 return) are decided, mod p.
+2. (S) for all real (h, a, g): parametric; the cluster jobs Z1, Z3 and M22's B_ahw address it. A proof over Q of the
+   sub-branch {s = 0, h = 0} is set up (Section 5).
+3. (U) with all three parameters: cluster job U3 (locally: more than 5 GB).
+4. The case W = 0 on l in the line formulation (needs the witness as an independent unknown).
+5. Characteristic zero for every item of Section 2 (the engine is modular; the symbolic generators of `tower.py` are over Q
+   through stage 9 and could feed exact slice computations).
+6. Pressure: not started in this lane (X36 works on the pressure line statements).
+
+## Files (swarm/M25/)
+`theorem.md`, `result.md`, `NOTES.md`, `cluster/README.md`, `cluster/gen_line.py`;
+symbolic route (over Q): `linesys.py` (series, gauge), `tower.py` (generators, prolongation), `realvars.py`, `phase.py`,
+`t3`, `t10`-`t17`, `t25`, `t27`, `t28`, `t31` (level 1, level 3, identities, umbilic equations), `q_s0h0b.py`, `q_s0h0c.py`;
+pointwise engine (mod p): `pjet.py` (numeric parameters), `pjet2.py` (symbolic parameters, formal fractions, guards);
+drivers: `slice.py`, `sweep_generic.sh`, `slice_h0.py`, `par_h0.py`, `slice_s0.py`, `slice_s0a.py`, `par_s0.py`, `par_s0u.py`,
+`slice_s0h0.py`, `slice_branch.py`, `par_gen.py`, `msrun.sh` (msolve outside `ulimit -v`), `queueA.sh`;
+checks: `t2_validate.py`, `t9_killcheck.py`, `t20_pjet_test.py`, `t24_exact_check.py`, `t32_engine_on_exact.py`.
+
+Reproduce the central items:
+
+    swarm/sw run M25 swarm/M25/t2_validate.py 1 1                 # expansion and gauge against Cartesian (25 s)
+    swarm/sw run M25 swarm/M25/t3_level1.py                       # level 1: gamma_5, E_1 = factor * R1
+    swarm/sw run M25 swarm/M25/t13_stage6.py; swarm/sw run M25 swarm/M25/t15_CaCb.py; swarm/sw run M25 swarm/M25/t16_Cb.py   # level 3, CA
+    swarm/sw run M25 swarm/M25/t25_identity_S1.py                 # zero-strain identity (needs runs/stage6_phase.pkl from t15)
+    swarm/sw run M25 swarm/M25/t24_exact_check.py                 # exact solution
+    swarm/sw run M25 swarm/M25/t20_pjet_test.py                   # engine against the symbolic CA
+    swarm/sw run M25 swarm/M25/slice.py --L 10 --seed 1 --msfrom 10   # one generic slice (3 min)
+    swarm/sw run M25 swarm/M25/slice_h0.py --L 9 --seed 1         # umbilic line slice
+    swarm/sw run M25 swarm/M25/slice_s0.py --L 9 --seed 1         # zero-strain slice, both targets

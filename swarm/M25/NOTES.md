@@ -128,3 +128,11 @@ On {W != 0}: E <=> Delta chi = 0, T := det(grad F, grad G, grad H) = 0, D := det
   parameters; the exceptional parameter set at stage 10 is expected to have codimension about 3 (a curve), so the pointwise
   statement for ALL parameters should be made at nominal stage 11 (as X29 did), where it is expected to be empty.
   1- and 2-parameter runs at stage 10 cannot see such a curve.
+- 03:15 END-TO-END CHECK of the engine on an exact solution (t32_engine_on_exact.py, modular power series; the sympy version was
+  too slow): for chi = 2 atan2(y,x) + harmonic quintic (Killing witness), with all jets of (k,h,a,g) taken from the solution,
+  the engine solves gamma_5..gamma_11 and EVERY other Taylor coefficient of T and D vanishes at nominal stages 5..11
+  (normal levels 1, 3, 5, 7); in zero-strain mode the 3 / 8 / 22 conditions of stages 7 / 8 / 9 vanish at the solution's jets and
+  the solved jets reproduce it. ALL OK. So the engine produces no spurious equation on an actual solution.
+- 03:15 Sub-branch s = 0, h = 0 over Q by hand (q_s0h0c.py): the four stage-7 conditions are P_i = A_i k''' + B_i; A(T11_re) and
+  A(T11_im) are divisible by (k' - k^2) = -U_re; minor(T11_re, T11_im) = 64 a (k'-1) [164 terms] g^4 (1+a^2)^5 (k = 1).
+  Singular over Q on the 8-polynomial system (parameters a, g as variables): running since 03:04.
