@@ -4,7 +4,7 @@ Status (16 Nov 2026): **the document is written and the chain is audited. The th
 implication from finite algebraic statements that are verified on samples only.** No non-symmetric field, formal
 solution or torus was constructed, and no unconditional non-existence theorem is claimed.
 
-- Document: `swarm/M26/stellarator_vacuum.tex` (amsart, 33 pages, self-contained; `latexmk -pdf`; build products not
+- Document: `swarm/M26/stellarator_vacuum.tex` (amsart, 34 pages, self-contained; `latexmk -pdf`; build products not
   committed). Dependency graph and working notes: `NOTES.md`.
 - Independent checks: `checks/c01 .. c08` (own sympy code, all pass; logs in `checks/out/`).
 - New computations: `audit/` (guards of the cluster job UP; evidence for the statement (S0)); cluster job: `cluster/README.md`.
@@ -42,9 +42,14 @@ All about real invariant stage-L jets in the normal form at a point of l, second
 - (S) / (B): zero strain along the line (a k [g] != 0) => Killing 2-jet of u. Evidence: Q on the slice (1,1,1,1,-1) off the
   zeros of a degree-1338 polynomial (X34), Q on five axis-type slices; mod p on 54 + 10 slices, two lines over F_1009.
   Parametric runs: out of memory / pending.
-- (S0) (new, see 3.A1): the same for jets with W = 0 along the line. Evidence (this lane, mod p, stage 9): 14 slices at two
-  primes; (h,r) free at 17 values of a (5 at two primes) with NO guard: the only exceptional second jets are complex
-  (r^2 + 1/4 = 0 with h = r, and (r - a/2)^2 + 1/4 = 0). Three parameters: cluster job `cluster/README.md`.
+- (S0) (new, see 3.A1): the same for jets with W = 0 along the line. Evidence (this lane, stage 9, X29's exporter with
+  M22's two line conditions): exact over Q on 20 rational slices (on 17 of them the system reduces to one kernel
+  coordinate with gcd that coordinate, on one to two coordinates, on two umbilic ones no equation is left; alpha = 0 on
+  all); mod p with (h,r) free and NO guard at 17 values of a (5 at two primes): the systems are non-unit
+  with finitely many exceptional (h,r), whose r-polynomial is r^2 + 1/4 resp. (r^2 + 1/4)((r - a/2)^2 + 1/4)^2 in all 44
+  systems (machine-checked), i.e. complex only; unit with the single guard 4h^2 + k^2 at a = 1, 2, -3. Three parameters:
+  more than 1.9 GB locally, no answer: cluster job `cluster/README.md`. An exact-Q attempt for the two-parameter
+  statement at a = 1 (Singular) had not finished at the time of writing.
 - (R*): W = 0 along the line, a k s != 0 => chi_xxz = 2(h^2+k^2), k chi_xxy = 2h(h^2+k^2). Evidence: Q on 40 slices off
   the helical hypersurface (no jet); mod p on 83 slices, on the hypersurface for five values of a, on h = 0; complex-only
   exceptions 4h^2 + k^2 = 0. Four-parameter job A1 pending.
@@ -68,11 +73,18 @@ Complete tables with files, primes and what is not covered: Section 11 of the do
 - **A5 (evidence).** The cluster result for the umbilic second jet (job UP) holds off guard values of W that are recorded
   only in the cluster log. The three guards met through stage 9 (W = -2, -7/3 and one more residue) were checked here by
   numeric slices: unit at both primes. Stage-10 guards unknown.
-- **A9 (positive).** An independent stage-5 computation (c08) reproduces the first hidden condition of the base case,
-  (g+8) alpha_y = 6 (g+1) alpha_z on (1,1,1,1,-1), and it agrees with X29's exporter (M22/M24), with X34's
-  identification W = -30 at k3v0 = 13/4, and with M25's Proposition 4 (b): both model families pass this test.
-- No error was found in the proofs of X27, M22, M24, M25 (apart from A1), X29. M25's structural remark on the umbilic
-  line is disputed by M27; it is not used. The sentence "a Euclidean-symmetric vacuum field has no nested flux tori" is
+- **A9 (positive).** An independent stage-5 computation (c08) gives the first hidden condition of the base case,
+  (g+8) alpha_y = 6 (g+1) alpha_z on (1,1,1,1,-1). It coincides with the relation REPORTED by M22/M24 from X29's
+  exporter (with k3v0 = -1/2 - g/4, consistent with X34's W = -30 at k3v0 = 13/4) and with the formula stated in M25's
+  Proposition 4 (b). The lanes' code was not rerun for general g; a direct run of the exporter with both line
+  conditions (g = 0 at the point) is consistent with it (alpha_z = (4/3) alpha_y).
+- **Not audited (arrived at the end).** M27's Lemma F (bulletin 11:36; `swarm/M27/theorem.md`): unique continuation at
+  the axis crossing from M25's level-1 and level-3 line equations, which would make Theorem A conditional on ONE
+  pointwise statement at axis-type jets (cluster job AX) instead of (P_G), (U), (S). It rests on M25's polynomials,
+  which this lane did not re-derive. It is mentioned in the document (Section 14) as unchecked and is not used.
+- No error was found in the proofs of X27, M22, M24, M25, X29 that the chain uses (M25's Theorem L is correct as
+  stated; A1 concerns the remark after it and the summaries). M25's structural remark on the umbilic line is disputed by
+  M27; it is not used. The sentence "a Euclidean-symmetric vacuum field has no nested flux tori" is
   false as stated (grad phi has them, without a witness); the correct statement is Lemma K.
 - Stages 6-11 of the jet models, where the decisions are made, were not re-implemented.
 
@@ -88,11 +100,20 @@ slices.
 |---|---|
 | Theorems 0, A, B, Corollary C, Theorem P as implications; all lemmas | LEMMA (hand proofs; identities checked by c01-c08) |
 | (P_G), (U), (S), (S0), (R*) for all real second jets | OPEN (CLAIM on samples; Q on a few slices) |
+| (S0) on 20 rational slices | exact over Q, computer-assisted (X29's exporter over Q + univariate gcd), this lane |
 | (S0) at 17 values of a for all (h,r); UP guard slices | CLAIM (exact mod p, this lane) |
-| Agreement of the two jet models and an independent derivation at stage 5 | exact over Q (sympy), one slice |
+| Stage-5 hidden condition on (1,1,1,1,-1): independent derivation = the lanes' reported relations | exact over Q (sympy), one slice; lanes' code rerun only at g = 0 |
 
 ## Files (swarm/M26/)
 `stellarator_vacuum.tex`; `NOTES.md`; `result.md`; `checks/c01_identities.py`, `c02_axis.py`, `c03_lemma1.py`,
 `c04_lemmaS.py`, `c05_jets.py`, `c06_chionly.py`, `c07_lemma1G.py`, `c08_level5.py`, `nser.py`, `checks/out/*.txt`;
 `audit/up_guards.py`, `umbpt_slice.py`, `umbpt_guard_slices.txt`, `s0_sweep.py`, `s0_param.py`, `s0_analyse.py`,
-`s0_fixed_a_batch.sh` and their outputs; `cluster/README.md`.
+`s0_pattern_check.py`, `s0_exactQ.py`, `s0_fixed_a_batch.sh` and their outputs; `cluster/README.md`.
+
+## Caveats on this lane's own computations
+- The (S0) computations use the lanes' model (X29's exporter, M22's line conditions), imported read-only; they are not
+  an independent implementation. The independent implementation of this lane stops at stage 5 (c05, c08).
+- Between 10:54 and 11:35 the two long runs (three-parameter msolve; Singular over Q) made little progress: the wall
+  clock advanced 41 minutes, their CPU time a few minutes, and `timeout` did not fire. The cause was not determined. The
+  elapsed times printed by those runs are therefore not compute times. Both ended without an answer (the msolve run at
+  this lane's 1.9 GB limit; the Singular run was stopped by hand at the end) and nothing is claimed from them.

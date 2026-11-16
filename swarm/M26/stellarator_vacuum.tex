@@ -1640,10 +1640,15 @@ every identity used was re-derived with new scripts that do not import the lanes
  This is the relation $(\texttt{k3v0}-\tfrac32)\,\texttt{k3v1}+(6\,\texttt{k3v0}+\tfrac32)\,\texttt{k3v3}=0$ reported by
  \lane{M22} and \lane{M24} from \lane{X29}'s exporter (formulation J) under $\texttt{k3v1}=-\alpha_y/2$,
  $\texttt{k3v3}=\alpha_z/2$, $\texttt{k3v0}=-\tfrac12-\tfrac g4$, and the last identification agrees with \lane{X34}'s
- independent statement that $W=2g=-30$ at $\texttt{k3v0}=\tfrac{13}4$ (five equations for three unknowns). It is also
- \lane{M25}'s principal equation at zero strain (formulation C), whose coefficients $8kh+g$ and
- $5k^2+4h^2+ga-4k'$ are $g+8$ and $-3(g+1)$ here ($k'=3+g$ by~\eqref{eq:E0}). So the two model families and a third,
- independent derivation agree on the first hidden condition of the base case.
+ independent statement that $W=2g=-30$ at $\texttt{k3v0}=\tfrac{13}4$ (five equations for three unknowns). A direct
+ run of the exporter is consistent with the case $g=0$: with both line conditions on this slice (so $g=0$ at the
+ point) its constant-pivot elimination returns $\alpha_y=-2\,\texttt{k3v1}$, $\alpha_z=-\tfrac83\,\texttt{k3v1}$
+ (\texttt{audit/s0\_exactQ\_slices.txt}), i.e.\ $8\alpha_y=6\alpha_z$. The relation also agrees with the formula stated by \lane{M25} for the principal equation at
+ zero strain (formulation C), $(8kh+g)\,U_{\im}=2(5k^2+4h^2+ga-4k')\,U_{\re}$: here $8kh+g=g+8$,
+ $5k^2+4h^2+ga-4k'=-3(g+1)$ ($k'=3+g$ by~\eqref{eq:E0}), and with \lane{M25}'s conventions $U_{\re}=-\alpha_z$,
+ $U_{\im}=\alpha_y$. (The comparison with \lane{M22}, \lane{M24}, \lane{M25} for general $g$ is with the relations they
+ report, not with new runs of their code.) So formulation J, the formula of formulation C and an independent derivation
+ agree on the first hidden condition of the base case.
 \item \textbf{No error} was found in the proofs of \lane{X27} (Lemmas A, B), \lane{M22} (Lemmas 0, 1, Proposition 2,
  Corollary 3, Proposition 6\,(a)), \lane{M24} (Lemmas H, S, ODE, N, K, Propositions R1, R2, Theorems 0--2, Lemma Phi),
  \lane{M25} (Lemma 1, Lemma 3\,(c), Theorem L, apart from A1) or \lane{X29} (Lemma A).

@@ -1,15 +1,18 @@
 # M26 notes: the stellarator-symmetric vacuum theorem, written out and audited
 
-**Status (16 Nov, 11:10 workstation time):** document `stellarator_vacuum.tex` complete in draft (33 pages, compiles with
+**Status (16 Nov, 11:45 workstation time): FINISHED.** Document `stellarator_vacuum.tex` (34 pages, compiles with
 `latexmk -pdf`): all proofs written out, evidence tables, "what is not proved", audit report, smallest computations,
-pressure part, appendices. Independent checks c01-c08 ALL OK. New evidence computed for the statement (S0) that the
-audit found missing. Remaining: last proofreading, update of the evidence tables with cluster results, `result.md`.
+pressure part, appendices. Independent checks c01-c08 ALL OK. New evidence for the statement (S0) that the audit found
+missing. `result.md` written. The theorem remains CONDITIONAL on the finite statements.
 
-## RESUME HERE
-1. Before finishing: `swarm/sw read M26`, `swarm/ORCH/cluster/JOBS.md` (U3, AX, Z1/Z3, A1-A3, B_ahw, my S0 job J1) and
-   M27's bulletin lines; update Section 11 of the tex (tables) and `result.md`.
-2. Compile: copy the tex to a scratch dir, `latexmk -pdf` (or pdflatex twice). Build products are not committed.
-3. Final sync and hand-back (summary of at most 25 lines).
+## RESUME HERE (only if someone continues this lane)
+1. Cluster answers to fold into Section 11 of the tex and into `result.md`: U3, AX, Z1/Z3, ZU, ZE, G1/G2 (M25); A1-A3
+   (M24); B_ahw (M22); this lane's J1/J2 (`cluster/README.md`); the stage-10 guard list of job UP (ASK posted).
+2. M27's Lemma F (`swarm/M27/theorem.md`, posted 11:36) is NOT audited. To audit it one must first re-derive M25's
+   level-1 and level-3 line polynomials (R1, T11, D11) independently; c08 agrees with the stated formula of M25's
+   Prop. 4 (b) (R1 at zero strain) on one slice, nothing more.
+3. The exact-Q two-parameter (S0) attempt (`audit/s0_exactQ.py param 1 <dir>`, Singular over Q) did not finish here.
+4. Compile: copy the tex to a scratch dir, `latexmk -pdf`. Build products are not committed.
 
 ## Dependency graph (final form; names as in the tex)
 
@@ -87,8 +90,10 @@ direction: [x^j] d_y chi(x,0,0) = 0, 1 <= j <= L-2.
 - A9 (positive). c08: my own stage-5 computation on the slice (1,1,1,1,-1) with zero strain along the line gives exactly
   one condition on the 3-jet, (g + 8) alpha_y = 6 (g + 1) alpha_z. It equals the lanes' first hidden condition
   (k3v0 - 3/2) k3v1 + (6 k3v0 + 3/2) k3v3 = 0 (M22/M24, X29's exporter) under k3v0 = -1/2 - g/4, consistent with X34's
-  "W = -30 at k3v0 = 13/4", and it equals M25's Prop. 4 (b) (coefficients 8kh + g and 5k^2 + 4h^2 + ga - 4k' = -3(g+1)
-  with k' = 3 + g). So both model families and an independent derivation agree at the first hidden condition.
+  "W = -30 at k3v0 = 13/4", and it agrees with the formula stated in M25's Prop. 4 (b) (coefficients 8kh + g and
+  5k^2 + 4h^2 + ga - 4k' = -3(g+1) with k' = 3 + g; U_re = -alpha_z, U_im = alpha_y). For general g the comparison is
+  with the relations the lanes REPORT; a direct run of the exporter confirms the case g = 0 (alpha_z = -(8/3) k3v1,
+  alpha_y = -2 k3v1 on this slice with both line conditions, `audit/s0_exactQ_slices.txt`).
 - Also: "a Euclidean-symmetric vacuum field has no nested flux tori" is false as stated (grad phi has nested tori for an
   arbitrary psi(R,z), but no witness for them); the correct statement is Lemma K (Killing WITNESS).
 
@@ -104,7 +109,14 @@ family with s = g = 0 on l; c07 Lemma 1G (pressure); c08 level-5 hidden conditio
   * (h,r) free, no guards, a in {1,2,1/2,-3,5/3} at 32003 and 65521, 12 more a at 32003: exceptional second jets only at
     r^2 + 1/4 = 0 (h = r) [alpha_y, alpha_z] and (r - a/2)^2 + 1/4 = 0 [alpha_z]: complex only
     (`s0_param.py`, `s0_analyse.py`, `s0_fixed_a_batch.sh`, `s0_param_fixed_a*.txt`, `s0_param_more_a_p32003.txt`);
-  * (a,h,r) free: > 1.9 GB locally / msolve crash: cluster job `cluster/README.md` (ASK posted).
+  * exact over Q on 20 rational slices: univariate gcd = one kernel coordinate, alpha a multiple of it
+    (`s0_exactQ.py slice`, `s0_exactQ_slices.txt`);
+  * all 44 fixed-a systems machine-checked against the pattern (`s0_pattern_check.py`, `s0_pattern_check.txt`);
+  * with the single guard 4h^2 + k^2 != 0 the systems are unit at a = 1, 2, -3 (`s0_param.py --cguard`);
+  * (a,h,r) free: > 1.9 GB locally with and without the guard / msolve crash with pseudo-elimination: cluster job
+    `cluster/README.md` (J1, J2; ASK posted). Between 10:54 and 11:35 these long runs made little progress (wall clock
+    +41 min, CPU time a few minutes, `timeout` did not fire; cause not determined): their printed elapsed times are not
+    compute times. The Singular run was stopped by hand at the end, without an answer.
 - msolve runs of this lane: `taskset -c 0-3`, a watchdog kills them above 1.9 GB.
 
 ## Files

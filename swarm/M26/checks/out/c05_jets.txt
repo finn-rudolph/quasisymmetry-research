@@ -1,4 +1,5 @@
-(solution of levels 2..4 read from cache)
+PASS level 3: linear system consistent for all (a,h,k,r,t) and lower data (rank 12 of 16 unknowns, 4 free)
+PASS level 4: linear system consistent for all (a,h,k,r,t) and lower data (rank 15 of 20 unknowns, 5 free)
 PASS 1. Hess chi(0) = [[0,h,k],[h,0,0],[k,0,0]]
 PASS 1. Du(0) = [[0,r,ah+k],[t,0,0],[-ah-k,0,0]]
 PASS 1. free parameters at level 2: none besides (h,k,r,t)
@@ -26,5 +27,4 @@ PASS 7. zero strain on l to first order => coefficient of xy in u_x = -u0''.e_y,
 PASS 7. in general: coefficient of xz in u_x + u0''.e_z = -2 s h   (d/dx of S(e_x, e_par(x)) = 0)
 free coordinates: level 3: [c3_003, u1_2_200, u1_2_020, u2_2_020]  level 4: [c4_103, u0_3_030, u1_3_300, u1_3_120, u2_3_120]
 ALL OK
-[sw] 19 min since your last sync: update swarm/M26/NOTES.md, then run  swarm/sw sync M26 <TAG> "..."
 exit 0
