@@ -1,1 +1,7 @@
 E_A: deg 12 terms 355 ; equations linear in k4v2 without k5v1: 10
+  N = 0 (this pair is dependent modulo E_A)
+  N: deg 29 terms 5244 deg in z 8 removed factors {'h': 2, 's': 0, 'Phi': 0, 'piv': 2} 0.1 s
+  N: deg 29 terms 5244 deg in z 8 removed factors {'h': 2, 's': 0, 'Phi': 0, 'piv': 2} 0.2 s
+  N: deg 31 terms 4813 deg in z 7 removed factors {'h': 2, 's': 0, 'Phi': 0, 'piv': 2} 0.3 s
+  N: deg 31 terms 5740 deg in z 8 removed factors {'h': 2, 's': 0, 'Phi': 0, 'piv': 2} 0.4 s
+written swarm/M24/runs/offphi_a1_p32003.ms 499889 bytes; 4 polynomials in (z, omega, s, h)

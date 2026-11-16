@@ -27,6 +27,7 @@ Both together = (R*) on the parameter range of the job, off the listed guards.
     SW_TIMEOUT=10800 SW_MEM_GB=6 $G --free a,s,omega --pars 1,0,1,1,1 --prime 32003 --test phi --pseudo monomial --tag Rs_h0_asw
     SW_TIMEOUT=10800 SW_MEM_GB=6 $G --free a,s,omega --pars 1,0,1,1,1 --prime 32003 --test xxy --onphi --pseudo monomial --tag Rs_h0_asw
     # A3: fixed a (small; 9 s to generate, 1.1 MB): (h, s, omega) free.  Repeat with a = 2, 1/2, -3 in --pars.
+    #     NOTE: a negative first entry must be written with '=':  --pars=-3,1,1,1,1  (argparse reads '-3,...' as an option).
     SW_TIMEOUT=1500 $G --free h,s,omega --pars 1,1,1,1,1 --prime 32003 --test phi --cguard --pseudo all --tag Rs_hsw_a1
     SW_TIMEOUT=1500 $G --free h,s,omega --pars 1,1,1,1,1 --prime 32003 --test xxy --onphi --pseudo all --tag Rs_hsw_a1
     # A4: second prime: the same with --prime 65521 (-1 is a square there: complex loci acquire rational points)

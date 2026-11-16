@@ -61,7 +61,9 @@ for e in K4:
 ts = time.time()
 Ns = []
 base = PR[0]
-for (Pj, Rj) in PR[1:1 + npairs]:
+for (Pj, Rj) in PR[1:]:
+    if len(Ns) >= npairs:
+        break
     Pi, Ri = base
     g = Pi.gcd(Pj)
     pi, pj = divmod(Pi, g)[0], divmod(Pj, g)[0]
@@ -70,6 +72,8 @@ for (Pj, Rj) in PR[1:1 + npairs]:
     N = C.constant(0)
     for kk, ck in cg.items():
         N += ck * (-B1) ** kk * alpha ** (dd - kk)
+    if not N:
+        print('  N = 0 (this pair is dependent modulo E_A)'); continue
     # strip the obvious guard factors
     stripped = {}
     for nm, f in (('h', h), ('s', s), ('Phi', Phi), ('piv', piv)):

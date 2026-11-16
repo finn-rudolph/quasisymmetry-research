@@ -1,2 +1,4 @@
 a=1 p=65521 test=xxy | EXPORTED swarm/M24/runs/batch_in/Rs_hsw_a1_p65521_L9_xxy.ms variables 11 equations 29 terms 48178 pivot_guards ['h', 'h^2 + 32760*h*s + 32760*h + 32761*s + 32761*omega'] seconds 8.9 | msolve: 106.41s 691308KB | answer: [1]:
 a=2 p=65521 test=xxy | EXPORTED swarm/M24/runs/batch_in/Rs_hsw_a2_p65521_L9_xxy.ms variables 11 equations 32 terms 45749 pivot_guards ['h', 'h^2 + 13104*h*s + 16380*h + 49141*s + 49141*omega'] seconds 8.6 | msolve: 104.69s 715164KB | answer: [1]:
+a=1/2 p=65521 test=xxy | EXPORTED swarm/M24/runs/batch_in/Rs_hsw_a1o2_p65521_L9_xxy.ms variables 11 equations 29 terms 48233 pivot_guards ['h', 'h^2 + 52416*h*s + 65520*h + s + omega'] seconds 8.9 | msolve: 104.97s 689008KB | answer: [1]:
+a=-3 p=65521 test=xxy | gen_rstar.py: error: argument --pars: expected one argument | msolve: 0.01s 11680KB | answer: 

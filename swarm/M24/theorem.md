@@ -2,8 +2,8 @@
 
 Evidence levels. Sections 2, 3, 5, 6, 8 contain complete hand proofs (LEMMA level), with exact symbolic checks of every
 expansion used (`lemmaS_check.py`, `lemma1g_check.py`; logs in `runs/`). The three finite algebraic statements (P), (B),
-(R*) of Section 4 are NOT proved in general: they are decided by exact computation on samples (CLAIM level; Section 7 and
-`result.md`). Theorems 1 and 2 are proved implications from them. Finite jets are not fields: (P), (B), (R*) are
+(R*) of Section 4 are NOT proved in general: they are decided by exact computation on samples (CLAIM level;
+`result.md`, Sections 2-4). Theorems 1 and 2 are proved implications from them. Finite jets are not fields: (P), (B), (R*) are
 statements about finite jets, and the theorems use them only at points of one symmetry line of an actual analytic field.
 
 ## 0. Summary
@@ -240,12 +240,13 @@ such a second jet which satisfies the line conditions
     [x^j] (d_y G)(x,0,0) = 0,   0 <= j <= 5      (W = 0 along the line, to the visible order)
 satisfies   chi_xxz = 2 (h^2 + k^2)   and   k chi_xxy = 2 h (h^2 + k^2).
 (The statement is void for second jets over which no such jet exists; by M22's computations this is the case off the
-helical hypersurface Phi = 0, and given g = 0 the first equation is equivalent to Phi = 0 where a != 0: Section 7.)
+helical hypersurface Phi = 0, and given g = 0 the first equation is equivalent to Phi = 0 (exact at a = k = 1, where
+chi_xxz = h^2 - h + r + 2 on the line model: `result.md`, Section 2).)
 
 Remarks.
 1. Only real jets matter. Over C all three statements have exceptions: M18's quadric, and the locus 4h^2 + k^2 = 0
    (M22 for R(9); for B(9) the cluster found, on the axis plane a = 0, exactly the two points h = +- i k/2, r = h,
-   t = -h: `runs/a0_hI.txt`; Section 7). A proof by Groebner bases must therefore carry such sums of squares as guards.
+   t = -h: `runs/a0_hI.txt`, `result.md` Section 3). A proof by Groebner bases must therefore carry such sums of squares as guards.
 2. The axis point. (B) is NOT needed at a = 0, and is false there over C (remark 1). On the line of an actual field
    a(p) = 0 means grad psi(p) = 0; in both theorems this happens only at isolated points of the line (the axis crossing),
    alpha is continuous along the line, and (B) is applied on the dense complement (proofs of Theorems 1, 2, step 3).
@@ -339,9 +340,23 @@ does not need that hypothesis.
 
 Which instances are used: as in Theorem 1, and (R*) at second jets with s != 0, k != 0 (a != 0 if one wishes).
 
+## 6b. Theorem 0 (the local form; replaces M22's conditional theorem)
+
+**Theorem 0.** Assume (P), (B), (R*). Let (chi, u) be a real-analytic solution of E on a connected open set N containing
+an open segment I of l, stellarator-symmetric about l (chi odd on a sigma-invariant neighbourhood of I, u anti-invariant),
+with B != 0 on I, F not constant on I, and u x B not identically zero on I. Then either u is a Killing field on N, or
+B = grad chi_hel[x0, v1, v2] on N (a helicoid field d phi + c Z, G = 0, flux surfaces coaxial cylinders). In both cases B
+has a continuous Euclidean symmetry.
+Proof. a, k, s, g are analytic on I, a and k not identically zero. If s and g are both not identically zero, (P) is
+contradicted at a point with s g k != 0. If s = 0 on I: (B) on the dense set {a k != 0}, continuity of alpha, M22
+Corollary 3. If g = 0 on I and s is not identically zero: Proposition R2.  QED
+(The hypothesis u x B not identically zero on I is only used to apply (B) at points with a != 0. Theorems 1 and 2 are
+Theorem 0 plus the two facts about a closed axis: grad F != 0 at the crossing, and neither alternative is compatible with
+nested tori (Lemma K; cylinders). The conclusion "symmetric" of the brief thus sharpens to "does not exist".)
+
 ## 8. Strain propagation for arbitrary divergence-free fields; equilibria with pressure
 
-(Section 7, the evidence for (R*), (B), (P), is in `result.md`.)
+(There is no Section 7: the evidence for (R*), (B), (P) is in `result.md`, Sections 2-4.)
 
 ### Setting
 B is a smooth vector field near a segment of l with div B = 0 and
