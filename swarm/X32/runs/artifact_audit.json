@@ -1,0 +1,65 @@
+{
+  "all_files_under_2MB": true,
+  "files": 939,
+  "total_bytes": 349943890,
+  "maximum_file_bytes": 1500000,
+  "solver_records": [
+    {
+      "status": "swarm/X32/runs/beta0_L12_long32009.status.json",
+      "outcome": "timeout_no_decision",
+      "prime": 32009,
+      "input_and_output_hashes_verified": true,
+      "source_metadata_description_only_update": false
+    },
+    {
+      "status": "swarm/X32/runs/beta0_L12_solve32003.status.json",
+      "outcome": "timeout_no_decision",
+      "prime": 32003,
+      "input_and_output_hashes_verified": true,
+      "source_metadata_description_only_update": true
+    },
+    {
+      "status": "swarm/X32/runs/beta0_L12_solve32009.status.json",
+      "outcome": "timeout_no_decision",
+      "prime": 32009,
+      "input_and_output_hashes_verified": true,
+      "source_metadata_description_only_update": false
+    },
+    {
+      "status": "swarm/X32/runs/gb_simple_p32003_L10_GB.status.json",
+      "outcome": "timeout_no_decision",
+      "prime": 32003,
+      "input_and_output_hashes_verified": true,
+      "source_metadata_description_only_update": false
+    },
+    {
+      "status": "swarm/X32/runs/gb_simple_p32003_L7_GB.status.json",
+      "outcome": "completed_nonunit_full_basis",
+      "prime": 32003,
+      "input_and_output_hashes_verified": true,
+      "source_metadata_description_only_update": false
+    },
+    {
+      "status": "swarm/X32/runs/gb_simple_p32003_L8_GB.status.json",
+      "outcome": "timeout_no_decision",
+      "prime": 32003,
+      "input_and_output_hashes_verified": true,
+      "source_metadata_description_only_update": false
+    },
+    {
+      "status": "swarm/X32/runs/gb_simple_p32003_L9_GB.status.json",
+      "outcome": "timeout_no_decision",
+      "prime": 32003,
+      "input_and_output_hashes_verified": true,
+      "source_metadata_description_only_update": false
+    },
+    {
+      "status": "swarm/X32/runs/solver_smoke.status.json",
+      "outcome": "completed_nonunit_leading_basis",
+      "prime": 32003,
+      "input_and_output_hashes_verified": true,
+      "source_metadata_description_only_update": false
+    }
+  ],
+  "all_provenance_checks_pass": true
+}

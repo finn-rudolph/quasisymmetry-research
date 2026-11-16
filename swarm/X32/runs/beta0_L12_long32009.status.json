@@ -1,0 +1,281 @@
+{
+  "model": "swarm/X32/runs/syzygy_beta0_p32009_L12.json",
+  "model_sha256": "eddb9e762aa01cafa2226483069c297242ce1932622b07aff1098fb98876ad19",
+  "source_characteristic": 32009,
+  "solver_characteristic": 32009,
+  "source_input_parts": [
+    {
+      "path": "swarm/X32/runs/syzygy_beta0_p32009_L12.ms.part0",
+      "bytes": 1500000,
+      "sha256": "b5799e65206767d453dcaf65f8fc6e19e347a9886a872e9d40db8e121c18f1eb"
+    },
+    {
+      "path": "swarm/X32/runs/syzygy_beta0_p32009_L12.ms.part1",
+      "bytes": 1500000,
+      "sha256": "90b1e7f59f369f743e9f61c6944c7ab1cbb5372e62162046b639b84909421d1d"
+    },
+    {
+      "path": "swarm/X32/runs/syzygy_beta0_p32009_L12.ms.part2",
+      "bytes": 1500000,
+      "sha256": "f7dc59cd2e28653c676dad8f5aff6d954f545ea06f3b02554f45ad81d591734e"
+    },
+    {
+      "path": "swarm/X32/runs/syzygy_beta0_p32009_L12.ms.part3",
+      "bytes": 1500000,
+      "sha256": "b6081d8320fff642e791b4c7805710c136891a3285e60fba3be54b39c0e01f12"
+    },
+    {
+      "path": "swarm/X32/runs/syzygy_beta0_p32009_L12.ms.part4",
+      "bytes": 1500000,
+      "sha256": "5e23578c7b54fd0bc5d0fead0802d71c79db9b1260fbac2f421c79afb8f4293e"
+    },
+    {
+      "path": "swarm/X32/runs/syzygy_beta0_p32009_L12.ms.part5",
+      "bytes": 1500000,
+      "sha256": "d80b712c12519ae019cec01d27583845aaacd97e4e227373e1460959b2b8b2dc"
+    },
+    {
+      "path": "swarm/X32/runs/syzygy_beta0_p32009_L12.ms.part6",
+      "bytes": 1500000,
+      "sha256": "f774f2ddd27d51b84a9b5840d85abc3cbf8a211e6084775fa8991694c487b56f"
+    },
+    {
+      "path": "swarm/X32/runs/syzygy_beta0_p32009_L12.ms.part7",
+      "bytes": 1500000,
+      "sha256": "48da668895addc57d440189a5447e0750ea111f665f225e0947da0e7a1e67671"
+    },
+    {
+      "path": "swarm/X32/runs/syzygy_beta0_p32009_L12.ms.part8",
+      "bytes": 1500000,
+      "sha256": "05675c20fa982019331434db95a3071ec67b5e6292eac4d1cd33243c7b9fffbf"
+    },
+    {
+      "path": "swarm/X32/runs/syzygy_beta0_p32009_L12.ms.part9",
+      "bytes": 1500000,
+      "sha256": "1bbea08af0978d34faf09e1a69aa20d220ee6845ff184b1048ef993ec889c837"
+    },
+    {
+      "path": "swarm/X32/runs/syzygy_beta0_p32009_L12.ms.part10",
+      "bytes": 465602,
+      "sha256": "a46a6f0291eb733cf4e012a3e6b44061a86cdd7a3309315bfc6ccb1429a4aaee"
+    }
+  ],
+  "source_input_sha256": "6e5692fea47a2c95dea0cda8900d5f757cd63e9782efcfa25826053be3ac4391",
+  "source_jet_parts": [
+    {
+      "path": "swarm/X32/runs/syzygy_beta0_p32009_L12.jet0.json.gz",
+      "sha256": "6a965812757e474272a4a8b04dbd821474d6b520c451ff613de1a7b15808eeaf",
+      "bytes": 296555
+    },
+    {
+      "path": "swarm/X32/runs/syzygy_beta0_p32009_L12.jet1.json.gz",
+      "sha256": "2a8e9cef75c2aebd4b9da971c83b79c6a26ef82d5ccee9dc952269e09219e22f",
+      "bytes": 290290
+    },
+    {
+      "path": "swarm/X32/runs/syzygy_beta0_p32009_L12.jet2.json.gz",
+      "sha256": "ddafb250fdeabc74006348cf2bd91a1019cbe59c0eb2977c7158663de241020e",
+      "bytes": 284189
+    },
+    {
+      "path": "swarm/X32/runs/syzygy_beta0_p32009_L12.jet3.json.gz",
+      "sha256": "7b16be2afc6044056a79359960ff750ca952e21516838a5c2aa34d8c8db05f86",
+      "bytes": 281112
+    },
+    {
+      "path": "swarm/X32/runs/syzygy_beta0_p32009_L12.jet4.json.gz",
+      "sha256": "956dc0813de3a2212141aef49437cadba7b45b0ca5adbeb21d09c9656176f8c1",
+      "bytes": 285258
+    },
+    {
+      "path": "swarm/X32/runs/syzygy_beta0_p32009_L12.jet5.json.gz",
+      "sha256": "69b4f1b12ecbe43681e1daeec91bfdb649e32960c3a0cca66bef09f4ced2224a",
+      "bytes": 279157
+    },
+    {
+      "path": "swarm/X32/runs/syzygy_beta0_p32009_L12.jet6.json.gz",
+      "sha256": "6c26d705e8847fc4b6c3ec3d124755b76a15146980cb4d7e25e37b8fe3bac940",
+      "bytes": 279283
+    },
+    {
+      "path": "swarm/X32/runs/syzygy_beta0_p32009_L12.jet7.json.gz",
+      "sha256": "3b0cd1f8626eef0f729d929963d0a5d1ea4230d0f196c473c41448ee6f16eccc",
+      "bytes": 275753
+    },
+    {
+      "path": "swarm/X32/runs/syzygy_beta0_p32009_L12.jet8.json.gz",
+      "sha256": "4175320a68a426ad1593417ca9731a4572ca6f9bfc3d0ea43866a28225eeba9f",
+      "bytes": 275860
+    },
+    {
+      "path": "swarm/X32/runs/syzygy_beta0_p32009_L12.jet9.json.gz",
+      "sha256": "fda181915d0a7d3115581420674f23896acdb5daf011c7df46e39fa7654a757a",
+      "bytes": 278334
+    },
+    {
+      "path": "swarm/X32/runs/syzygy_beta0_p32009_L12.jet10.json.gz",
+      "sha256": "d79e5dcd62bf3d4bce1e26fce4c40811e3bec42fa1554ac782ada92dc02458d2",
+      "bytes": 273641
+    },
+    {
+      "path": "swarm/X32/runs/syzygy_beta0_p32009_L12.jet11.json.gz",
+      "sha256": "b751d91e6b389abd157f675cb89760518215a99a96cfbec5b67cd111d1e11f69",
+      "bytes": 9593
+    }
+  ],
+  "stage": 12,
+  "target": 12,
+  "pars": [
+    "1",
+    "0",
+    "-1",
+    "0",
+    "0",
+    "0",
+    "0"
+  ],
+  "free": [],
+  "saturated_rank_two": true,
+  "saturated_nonzero_normalized_strain": true,
+  "guard_data": {
+    "rank": {
+      "formula": "B0 dot (grad F cross grad(B.grad F))",
+      "normal_form_formula": "4*delta*(alpha*(2*delta+1)+Bz_yz_coefficient)",
+      "independent_normal_form_crosscheck": true,
+      "low_expression": "256064*k3v3",
+      "no_W_value_fixed": true
+    },
+    "strain": {
+      "formula": "(c*(alpha+gamma)+q-r+delta+(c1-d)/c)/2",
+      "tensor": "[[0,t,0],[t,0,0],[0,0,0]]",
+      "low_expression": "32008",
+      "normalization": "a_prime/a=(C_prime-D)/C; strain=sym Du-kappa sym(u tensor dp)"
+    },
+    "selected": [
+      "rank",
+      "strain"
+    ],
+    "inverse_variable": "ivGuard",
+    "product_expression": "8196096512*k3v3",
+    "note": "Rank guard already contains delta; no separate delta inversion is needed."
+  },
+  "variables": [
+    "k3v0",
+    "k3v1",
+    "k3v2",
+    "k3v3",
+    "k3v4",
+    "k3v5",
+    "k4v0",
+    "k4v1",
+    "k4v2",
+    "k4v5",
+    "k4v6",
+    "k5v0",
+    "k5v1",
+    "k5v2",
+    "k5v5",
+    "k5v6",
+    "k6v0",
+    "k6v1",
+    "k6v2",
+    "k6v3",
+    "k6v6",
+    "k6v7",
+    "k7v0",
+    "k7v1",
+    "k7v2",
+    "k7v3",
+    "k7v6",
+    "k7v7",
+    "k8v0",
+    "k8v1",
+    "k8v2",
+    "k8v3",
+    "k8v4",
+    "k8v7",
+    "k8v8",
+    "k9v0",
+    "k9v1",
+    "k9v2",
+    "k9v3",
+    "k9v4",
+    "k9v7",
+    "k9v8",
+    "k10v0",
+    "k10v1",
+    "k10v2",
+    "k10v3",
+    "k10v4",
+    "k10v5",
+    "k10v8",
+    "k10v9",
+    "ivGuard"
+  ],
+  "equations": 65,
+  "source_scope": "All invariant higher coefficients free. Exactly the automatic divergence syzygy rows are omitted, by an ideal-preserving triangular reconstruction. No rank-two guard imposed.",
+  "prepared_input_sha256": "04246587a6b34b8eb53193d679fe4154590776263df3bfec9b6a8e9cab45ee66",
+  "prepared_input_bytes": 15465632,
+  "all_polynomials_expanded": true,
+  "modular_coefficients_canonical": true,
+  "literal_input_reparse_passed": true,
+  "no_additional_slices": true,
+  "input_parts": [
+    "swarm/X32/runs/beta0_L12_long32009.input.part0000.txt",
+    "swarm/X32/runs/beta0_L12_long32009.input.part0001.txt",
+    "swarm/X32/runs/beta0_L12_long32009.input.part0002.txt",
+    "swarm/X32/runs/beta0_L12_long32009.input.part0003.txt",
+    "swarm/X32/runs/beta0_L12_long32009.input.part0004.txt",
+    "swarm/X32/runs/beta0_L12_long32009.input.part0005.txt",
+    "swarm/X32/runs/beta0_L12_long32009.input.part0006.txt",
+    "swarm/X32/runs/beta0_L12_long32009.input.part0007.txt",
+    "swarm/X32/runs/beta0_L12_long32009.input.part0008.txt",
+    "swarm/X32/runs/beta0_L12_long32009.input.part0009.txt",
+    "swarm/X32/runs/beta0_L12_long32009.input.part0010.txt",
+    "swarm/X32/runs/beta0_L12_long32009.input.part0011.txt"
+  ],
+  "command": [
+    "msolve",
+    "-f",
+    "/proc/self/fd/3",
+    "-o",
+    "/proc/self/fd/4",
+    "-t",
+    "6",
+    "-v",
+    "2",
+    "-g",
+    "1",
+    "-m",
+    "100"
+  ],
+  "threads": 6,
+  "groebner_output": 1,
+  "pair_cap": 100,
+  "timeout_seconds": 300,
+  "returncode": 124,
+  "timed_out": true,
+  "seconds": 300.09742033600924,
+  "outcome": "timeout_no_decision",
+  "expected_completed_basis_format": false,
+  "unit_ideal_certified": false,
+  "answer_parts": [
+    "swarm/X32/runs/beta0_L12_long32009.answer.part0000.txt"
+  ],
+  "diagnostic_parts": [
+    "swarm/X32/runs/beta0_L12_long32009.solver.part0000.txt"
+  ],
+  "answer_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "answer_bytes": 0,
+  "diagnostic_sha256": "9bf709ffabd820b1333dfe3c713f73fc9bdea982eb740c0de2f0b795c1069b5c",
+  "diagnostic_bytes": 5999,
+  "inherited_affinity": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "memory_limit_inherited": true
+}

@@ -110,3 +110,34 @@ Use the same `solve_export.py --saturate rank,strain` procedure on each
 final JSON. The raw generic local L11 equation input is complete, but its
 large jet snapshot aborted at4GB; metadata explicitly forbids restoring
 its partial `.jet` chunks. Prefer clean generation to those partial chunks.
+
+## Final local status and recommended order
+
+All X32 local jobs have ended. There is NO completed stage12 ideal decision.
+The smaller complete beta0 input at the second prime is
+`runs/syzygy_beta0_p32009_L12.json`:64 equations,50 active variables,
+538,076 terms before localization. Its30s solve and the300s solve with
+`--pair-cap 100` both timed out. The longer run ended atdegree7 with about
+19,600 pending pairs and matrices around38,000 x219,000. This is an
+algebraic work backlog, not an exclusion or positive solution.
+
+Priority1, solve the already generated smaller model with more memory:
+
+    python -B swarm/X32/solve_export.py swarm/X32/runs/syzygy_beta0_p32009_L12.json --saturate rank,strain --threads 16 --pair-cap 100 --timeout 10800 --tag cluster_beta0_small32009
+
+Priority2, clean generation and solution of the GENERIC syzygy stage12
+model (commands above). Local stage11 completed, but stage12 assembly
+hit4GB; request at least128GB for generation and192-256GB for the solve.
+Priority3, the complete r-line with both guards, then beta0_sub. The shifted
+W-2/3 representation is mathematically valid for all real rank-two points
+of beta0_sub but computationally worse; raw/syzygy generation is preferred.
+
+The solver supports `--threads N` up to the inherited affinity, default6;
+`--pair-cap N` is optional and changes solver strategy only. For a completed
+unit, regenerate at the other prime, then obtain a genuine rational
+certificate. Neither matching modular units nor equation counts prove
+characteristic-zero emptiness. For a nonunit basis, retain all components
+and distinguish real from complex solutions.
+
+At local closure, no X32 launch was recorded in ORCH/cluster/JOBS.md.
+The ASK and subsequent concrete-model updates are already on the bulletin.

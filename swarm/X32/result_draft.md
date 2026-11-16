@@ -1,4 +1,6 @@
-# X32 result draft — work still active
+# X32 historical draft — superseded by result.md
+
+This draft is retained as working history. The final status and evidence are in `result.md`.
 
 The nonzero-normalized-strain invariant MHS stage-12 question is not decided.
 No nonsymmetric equilibrium, formal germ, or nested-torus example is claimed.

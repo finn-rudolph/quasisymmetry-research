@@ -1,6 +1,8 @@
 # X32 working memory
 
-Status: active; building invariant pressure prolongation on the complete X27 second-jet normal form. No stage-12 decision yet.
+Status: FINISHED LOCALLY, honestly stuck on the nonzero-strain algebraic decision under the permitted resources. All local runs have ended. Final result: `result.md`; next work: `cluster/README.md`.
+
+Final summary: Theorem Z proves every real normalized t=0 second jet (c!=0) has an analytic symmetric continuation, rank-two if delta!=0. An independent exact Phi identity excludes the real W=2/3 boundary on beta0_sub at stage5. Complete beta0 stage12 models exist at32003 and32009; both30s solves and a300s/100-pair-batch solve remain undecided. Generic stage12 construction hits4GB even after exact syzygy reduction. No modular emptiness claim or whole-second-jet Q certificate. Artifact audit passes (all files<2MB, eight solver provenance records). Cluster requests posted, but no X32 launch is recorded in JOBS.md at closure. History below explains every attempt; do not repeat the local memory-limited runs without a new idea.
 
 Read protocol/SEARCH/MISSION in order; read referee M19/X24/X27/X29, X27 pressure derivations and beta0 certificate, M19 Cartesian engine/invariant solver, X24 circuit/chart architecture, X29 compact/projected pipeline. Internal helpers audit pressure foundations and compaction, confined to X32.
 
@@ -43,3 +45,5 @@ Current last model run: independent beta0 generation at32009 via syzygy_model.py
 
 Second-prime beta0 stage12 COMPLETE at32009: exact syzygy model64 equations/50active/538076terms/degree9, `runs/syzygy_beta0_p32009_L12.json`; final step67.75s. Rank+strain solve timed out30s as at32003. The two models represent the same original fixed-Z2 problem (full vs provably equivalent syzygy form); neither returned a unit or nonunit basis.
 Diagnostics explain the growth: the full32003 run reached a55,650 x244,832 F4 matrix atdegree7 after4,586 pairs selected together. Last local solver variant planned: the smaller32009 model, pair batches capped at100, timeout300s/outer480/mem4GB (`beta0_L12_long32009`), to give a longer run without the giant all-pairs batch. This changes only solver strategy, no equations or guards. After closure, audit artifacts and finalize local result/handoff if still undecided.
+
+FINAL closure: the32009 solve with100-pair batches timed out at300.10s, still atdegree7 with about19,600 pending pairs and matrices around38,000 x219,000. No basis and no existence/emptiness conclusion. `runs/beta0_L12_long32009.status.json` and diagnostics are complete. `artifact_audit.py` PASSED:939 files checked, maximum1,500,000bytes, eight solver records' input/output/source hashes verified; the sole descriptive metadata clarification was explicitly recognized. All owned execution sessions have returned. No X32 job appears in ORCH/cluster/JOBS.md; handoff is requested, not falsely reported launched.
