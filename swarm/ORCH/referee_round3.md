@@ -1589,3 +1589,37 @@ the smooth-witness proposition (Prop. 35). The remaining lemma proofs were spot-
   reader; it rests on five finite statements, each verified only on samples (some exactly over Q). (P_G) (four
   parameters) is the weakest link. No error was found in the proofs the chain uses; the jet models of stages 6-11 were
   not re-implemented (only level 5, which agrees).
+
+## M28 (Claude, Fable; a new route for the general case), ended 16 Nov ~15:00
+
+Rerun here on a scratch copy (cores 16-19): `k2_check.py` (mode formulas (1)-(4), the case reductions of Theorem K2,
+the case-A family against all modes of (E1), (E2), null-coordinate algebra against Cartesian components: ALL OK),
+`k2_caseA.py` and `modes.py` (symbolic output as logged; the conclusion from k2_caseA's output is by hand). Read in
+full: theorem.md Sections 0-5.
+
+Setting: C6 / P2's normal form (psi, theta, t) with X_theta = u (2 pi-periodic), X_t = B, unit Jacobian; (H1) analytic,
+C != 0; (H2) |B| not constant along field lines; (H3) compact embedded tori; (D) where stated: dense field lines on a
+dense set of tori. Vacuum fields included. Actual fields, not jets.
+- **Lemma N (Newton form: X_tt = grad P = DX x X_theta, D = P_t d_psi - P_psi d_t, P = p + |B|^2/2 a function of
+  (psi, t); and the converse): ACCEPTED.**
+- **Theorem Q: if every symmetry orbit lies in a plane perpendicular to a fixed e (no (D) needed), or on a sphere about
+  a fixed x0 (with (D)), the equilibrium is axisymmetric. Equivalently det(grad p, grad|B|, e) = 0, resp.
+  det(grad p, grad|B|, x - x0) = 0. ACCEPTED** (proof read step by step: tangential force, the invariants beta, gamma,
+  the holomorphic map F(sigma) with a translation-invariant pulled-back metric, classification of one-parameter isometry
+  groups of the plane / sphere, exceptional sets via analyticity and compactness; then P2's Lemma R).
+- **Corollary Q1 (with (D)): B.e constant along the symmetry orbits => axisymmetric. ACCEPTED.**
+- **Lemma F (orbits of finite trigonometric degree K: the top t-dependent harmonic is a null vector in a CONSTANT
+  frame): ACCEPTED in outline.**
+- **Theorem K2 (with (D)): orbits of trigonometric degree <= 2 force axisymmetry; exact degree 2 is impossible
+  (K = 1 reproves P2's Lemma E). ACCEPTED** (case analysis read; the mode identities rerun).
+- **Lemma T (with (D)): the two-harmonic families zeta = Z_{-p} w^{-p} + Z_q w^q, z = H_0 + H_m w^m + c.c. are excluded
+  by the vertical component of Newton's equation. ACCEPTED.**
+- Conjecture (finite degree K forces axisymmetry for every K): CLAIM evidence only (float64 Taylor jets in t: K = 3,
+  2/100 starts converge, both in Lemma T's families). The lane's first guess (the one-torus argument of K = 2 extends)
+  was wrong and is corrected in its files.
+- Route assessment (NOTES Sec. 1-2): restriction to a curve (axis, closed u-orbit, G = 0 curves), exterior differential
+  systems, special strata, global identities on a torus (lower bounds on non-symmetry only), Serrin-type
+  overdetermination: no traction; recorded with reasons.
+- Status: restricted-class theorems about actual fields (no jets, no stage-10/11 conditions). They say that a
+  non-symmetric QS equilibrium must have det(grad p, grad|B|, e) != 0 somewhere for every direction e and every centre,
+  and that its symmetry orbits cannot have trigonometric degree <= 2. The general case stays open.
