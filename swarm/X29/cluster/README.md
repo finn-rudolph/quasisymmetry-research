@@ -18,6 +18,12 @@ claim. A timeout or memory failure is inconclusive.
 | `a0_sw_p32003` | a=0, h=2+w, k=1, r=2, t=2s-2 | s w != 0, W=4w | clean build below; use its completed L11 model only |
 | second-prime replicas | same physical maps | same guards | rebuild at 32009, or explicitly reduce a Q source; never reinterpret modular coefficients at another prime |
 
+The saved full generic-s model built successfully in the local 4 GB
+budget. Its local msolve run at 32003 with pair cap 1000 terminated by
+SIGSEGV after about 233 seconds; the last reported matrix was
+119455 by 248632. The cause is undetermined. This is neither a unit nor
+a nonunit result, and this package does not label it a memory failure.
+
 The parameter plane includes the earlier a=0 line at w=-1 and the h=0
 stratum at w=-2. It does **not** invert h=w+2. It excludes zero strain
 s=0, where exact Killing continuations are already known. No statement
@@ -156,7 +162,28 @@ characteristic-zero argument is independently verified.
 
 ## Package validation
 
+The actual generic-s solver input has been expanded: 11,596,330 bytes,
+41 equations and 10 variables in nine bounded chunks. An independent
+byte inspection of that input and 22 earlier saved X29 modular inputs
+passed: every explicit coefficient literal is below its prime, there
+are no fraction tokens, and every equation parses in FLINT's exact
+modular ring. Hashes and exact audited file scope are saved in
+`swarm/X29/runs/restart_cert_parser_audit.json`. Historical anonymous
+inputs whose bytes were not saved are outside that audit's scope.
+
 The C source passed `cc -std=c11 -Wall -Wextra -fsyntax-only`; the shell
 launcher passed `bash -n`. This does not replace an end-to-end tiny
 solver smoke test. The root lane schedules that test serially before
 any cluster handoff. No cluster job has been launched by this package.
+
+The supplied artificial smoke fixture is the inconsistent pair
+`x=0, x-1=0` over F32003. Prepare and run it with:
+
+```sh
+SW_TIMEOUT=20 SW_MEM_GB=1 swarm/sw run X29 swarm/X29/cluster/prepare_msolve.py \
+  swarm/X29/cluster/smoke_model.json --tag smoke --prime 32003
+X29_CLUSTER_SECONDS=20 bash swarm/X29/cluster/run_msolve.sh smoke
+```
+
+The expected complete answer is the unit basis and exit zero. This
+validates transport and execution only, and has no research meaning.

@@ -329,3 +329,10 @@ a0,h=2+w,k1,r2,t=2s-2, s*w!=0, W=4w; includes h0 atw=-2,
 no h inverse. F32003 fullL11 build1200s/4GB, checkpointsL9/L10;
 runs/restart_a0_sw_build.txt. Cluster generic input11.6MB in9smallchunks
 prepared; executable tiny smoke still pending, no external job submitted.
+
+SCOPE CORRECTION for ORCH/referee_round3 X29 wording: the saved umbilic
+secondjet(1,0,1,1,1) exclusion atbothprimes is ONLY on the W=-2 fiber.
+The complementW+2!=0 was interrupted in the oldsession; restarted
+p32003 run timedout180s. Thus fullumbilicslice exclusion is NOT established.
+The referee's unqualified wording must not be used; result will explicitly
+correct it. This does not affect the exactQfixeda0 theorem or s0 witnesses.

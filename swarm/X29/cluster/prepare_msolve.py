@@ -51,8 +51,9 @@ def main():
     for i,offset in enumerate(range(0,len(source),1400000)):
         path=out/f'{args.tag}.ms.part{i:04d}.txt'
         path.write_bytes(source[offset:offset+1400000]);paths.append(path)
-    (out/f'{args.tag}.parts.list').write_text(''.join(str(p)+'\n' for p in paths))
-    (out/f'{args.tag}.sha256').write_text(''.join(digest(p)+'  '+str(p)+'\n' for p in paths))
+    listfile=out/f'{args.tag}.parts.list'
+    listfile.write_text(''.join(str(p)+'\n' for p in paths))
+    (out/f'{args.tag}.sha256').write_text(''.join(digest(p)+'  '+str(p)+'\n' for p in paths+[listfile]))
     sourcefiles=[model]+[Path(p) for p in d.get('equation_files',[])]
     sourcefiles += [Path(p) for pieces in d.get('long_equations',[]) for p in pieces]
     manifest=dict(model=str(model),source_model_files={str(p):digest(p) for p in sourcefiles},
