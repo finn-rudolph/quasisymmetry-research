@@ -213,3 +213,28 @@ unit-speed Euler reduction, but its open nonsymmetric branch has a
 non-flux parallel-current invariant and is not automatically available
 in the present one-system class. A modular exclusion off (3), if obtained,
 must be reported at its actual finite stage and coefficient field.
+
+## 6. A rational normal-form control for the invariant model
+
+A rescaled, rotated member of Section 2 has entirely rational Taylor
+coefficients. In Cartesian X32 coordinates put
+
+    R=sqrt((3/2-x)^2+(z-y)^2/2),
+    B=((z-y)/3,(R-3/2+x)/3,(R+3/2-x)/3),
+    p=3/4-R^2/3,
+    C(p)=-(1/3)*sqrt(1-4*p/3), D(p)=0.
+
+Use the positive square root near the origin. This is analytic there,
+and comes from `f=g=(sqrt(2)/3)R` at physical radius `R0=3/2` with
+local e_x pointing inward. Its X32 parameters are
+
+    (c,alpha,delta,d,c1,r,q)
+      =(-1/3,-1/3,-2/3,0,2/9,-2/3,-1/3),
+    beta=1/3, gamma=0, t=-4/9.
+
+In particular the normalized strain is nonzero, while G and W vanish
+identically. The total-pressure derivative in local x is 1/3. All
+finite stages of the original invariant equations must accept the
+Taylor jet of this germ, including every `W=0` line derivative.
+The explicit equations and low data are checked symbolically in
+`pressure_r_check.py`; output: `runs/pressure_r_check.txt`.

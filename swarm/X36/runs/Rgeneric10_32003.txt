@@ -1,0 +1,33 @@
+{"level": 3, "final": false, "rows": 10, "cols": 16, "symbol_rank": 10, "kernel": 6, "equations": 0, "substitutions": 0, "active": 0, "context": 6, "terms": 0, "Xterms": 39, "maxdegree": 0, "seconds": 0.0034346580505371094}
+{"level": 3, "line": true, "equations": 0, "substitutions": 1, "terms": 0, "Xterms": 29, "context": 5, "targets": {"cylinder_cone": "10"}}
+EXPORTED swarm/X36/runs/Rgeneric10_p32003_L3.json
+EXPORTED swarm/X36/runs/Rgeneric10_p32003_L3_cylinder_cone.input.json
+{"level": 4, "final": false, "rows": 18, "cols": 25, "symbol_rank": 18, "kernel": 7, "equations": 0, "substitutions": 0, "active": 0, "context": 12, "terms": 0, "Xterms": 111, "maxdegree": 0, "seconds": 0.005597591400146484}
+{"level": 4, "line": true, "equations": 0, "substitutions": 1, "terms": 0, "Xterms": 94, "context": 11, "targets": {"cylinder_cone": "10"}}
+EXPORTED swarm/X36/runs/Rgeneric10_p32003_L4.json
+EXPORTED swarm/X36/runs/Rgeneric10_p32003_L4_cylinder_cone.input.json
+{"level": 5, "final": false, "rows": 30, "cols": 35, "symbol_rank": 28, "kernel": 7, "equations": 0, "substitutions": 2, "active": 0, "context": 16, "terms": 0, "Xterms": 337, "maxdegree": 0, "seconds": 0.015527009963989258}
+{"level": 5, "line": true, "equations": 0, "substitutions": 1, "terms": 0, "Xterms": 311, "context": 15, "targets": {"cylinder_cone": "10"}}
+EXPORTED swarm/X36/runs/Rgeneric10_p32003_L5.json
+EXPORTED swarm/X36/runs/Rgeneric10_p32003_L5_cylinder_cone.input.json
+{"level": 6, "final": false, "rows": 42, "cols": 48, "symbol_rank": 40, "kernel": 8, "equations": 0, "substitutions": 2, "active": 0, "context": 21, "terms": 0, "Xterms": 1074, "maxdegree": 0, "seconds": 0.02887129783630371}
+{"level": 6, "line": true, "equations": 0, "substitutions": 1, "terms": 0, "Xterms": 1049, "context": 20, "targets": {"cylinder_cone": "10"}}
+EXPORTED swarm/X36/runs/Rgeneric10_p32003_L6.json
+EXPORTED swarm/X36/runs/Rgeneric10_p32003_L6_cylinder_cone.input.json
+{"level": 7, "final": false, "rows": 60, "cols": 62, "symbol_rank": 54, "kernel": 8, "equations": 1, "substitutions": 5, "active": 5, "context": 23, "terms": 20, "Xterms": 3511, "maxdegree": 3, "seconds": 0.08072471618652344}
+{"level": 7, "line": true, "equations": 1, "substitutions": 1, "terms": 20, "Xterms": 3607, "context": 22, "targets": {"cylinder_cone": "10"}}
+EXPORTED swarm/X36/runs/Rgeneric10_p32003_L7.json
+EXPORTED swarm/X36/runs/Rgeneric10_p32003_L7_cylinder_cone.input.json
+{"level": 8, "final": false, "rows": 76, "cols": 79, "symbol_rank": 70, "kernel": 9, "equations": 3, "substitutions": 4, "active": 8, "context": 27, "terms": 102, "Xterms": 9688, "maxdegree": 4, "seconds": 0.1786022186279297}
+{"level": 8, "line": true, "equations": 3, "substitutions": 1, "terms": 102, "Xterms": 10107, "context": 26, "targets": {"cylinder_cone": "10"}}
+EXPORTED swarm/X36/runs/Rgeneric10_p32003_L8.json
+EXPORTED swarm/X36/runs/Rgeneric10_p32003_L8_cylinder_cone.input.json
+{"level": 9, "final": false, "rows": 100, "cols": 97, "symbol_rank": 88, "kernel": 9, "equations": 10, "substitutions": 5, "active": 11, "context": 30, "terms": 646, "Xterms": 24749, "maxdegree": 5, "seconds": 0.4560530185699463}
+{"level": 9, "line": true, "equations": 10, "substitutions": 1, "terms": 646, "Xterms": 26266, "context": 29, "targets": {"cylinder_cone": "10"}}
+EXPORTED swarm/X36/runs/Rgeneric10_p32003_L9.json
+EXPORTED swarm/X36/runs/Rgeneric10_p32003_L9_cylinder_cone.input.json
+{"level": 10, "final": true, "rows": 120, "cols": 118, "symbol_rank": 108, "kernel": 10, "equations": 17, "substitutions": 5, "active": 14, "context": 14, "terms": 2061, "Xterms": 30, "maxdegree": 6, "seconds": 0.5402545928955078}
+EXPORTED swarm/X36/runs/Rgeneric10_p32003_L10.json
+EXPORTED swarm/X36/runs/Rgeneric10_p32003_L10_cylinder_cone.input.json
+SOLVE cylinder_cone {"returncode": 0, "seconds": 0.026806468988070264, "unit": false, "answer": "riable order:       T, k7v7, k6v7, k6v6, k6v0, k5v6, k5v5, k5v0, k4v6, k4v5, k4v0, k3v5, k3v4, k3v1, k3v0\n#monomial order:       graded reverse lexicographical\n#length of basis:      7 elements sorted by increasing leading monomials\n#---\n[k3v1^1,\nk3v5^1,\nk4v6^1,\nk5v6^1,\nk6v7^1,\nT^1,\nk3v4^1*k3v0^1]:\n"}
+FINISHED

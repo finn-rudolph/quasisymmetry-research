@@ -142,9 +142,9 @@ class MHSModel:
             for i,j in enumerate(piv):self.X[ci[j]]=-transformed[i]-sum((self.scalar(M[i,k])*self.X[ci[k]] for k in free if M[i,k]),z)
             self.eqs+=transformed[rank:]
         del base, transformed
-        if final:self.X=[v if self.S.collev[j]<=3 else z for j,v in enumerate(self.X)]
+        if final:self.X=[v if self.S.collev[j]<=getattr(self,'retain_level',3) else z for j,v in enumerate(self.X)]
         n=self.eliminate(lev)
-        if final:self.X=[v if self.S.collev[j]<=3 else z for j,v in enumerate(self.X)]
+        if final:self.X=[v if self.S.collev[j]<=getattr(self,'retain_level',3) else z for j,v in enumerate(self.X)]
         self.compact()
         info=dict(level=lev,final=final,rows=nr,cols=nc,symbol_rank=rank,kernel=nc-rank,equations=len(self.eqs),substitutions=n,
                   active=len({n for e in self.eqs for n,d in zip(self.names,e.degrees()) if d>0}),context=len(self.names),

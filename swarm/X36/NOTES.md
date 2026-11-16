@@ -66,3 +66,21 @@ Only a finite jet, no field. Proof/audit documentation in progress.
 Bbasic first run ended: p32003 L3-6 target saturations nonunit; L7/8 each
 30s timeout. Stage10 relaxed-final model is complete (28eq/28active,47680terms,
 degree7; line through x^7); 90s target solves active under the 900s run cap.
+
+## Round 3
+
+Bbasic stage10 completed; both 90s target solves timed out, no decision.
+Rgeneric second jet (1,2,1,1,2,1,3), normalized t=3, off cylinder cone:
+exact mod32003 stage10 dG-line model complete (17eq,14active,2061terms);
+saturated cone target NONUNIT, fast Groebner completion. Thus no claimed
+stage10 cone exclusion; this does not establish a real field or even a Q jet.
+Current root local runs ended. model_audit subagent owns a bounded exact-Q
+solve for a tiny stage9 obstruction after fixing nonzero third witness data.
+
+New proof under independent review: pressure_uniqueness.md gives analytic
+same-profile uniqueness from the transverse two-jet of (B,p) along the line,
+provided P is nonconstant. Leading homogeneous difference satisfies
+2P_x * d_eta^3(delta p_m)=0 for m>=3. pressure_global is deriving a genuinely
+finite cylindrical matching target (rank1 pressure Hessian, Riccati line law,
+and transverse B second derivatives), with this uniqueness lemma as closure.
+Do not claim the finite target holds until tested/proved.

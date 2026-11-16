@@ -1,11 +1,11 @@
 # Conditional pressure symmetry theorems, and the extra gap in the non-Morse case
 
 Evidence: complete characteristic-zero proofs of the implications below.
-The universal finite statements `(P_p)` and `(B_p)` are hypotheses, not
-asserted computational results. The line alternative `(R_line,p)` below
-is also a hypothesis. Unlike its vacuum counterpart, it has not here
-been reduced to one finite statement: Section 6 states precisely the
-additional continuation issue. No finite jet is identified with a field.
+The universal finite statements `(P_p)`, `(B_p)`, and `(R*_p)` below are
+hypotheses, not asserted computational results. Section 6 gives a
+complete matching and continuation argument making `(R*_p)` sufficient
+for the line alternative. The uniqueness lemma it uses is proved in
+`pressure_uniqueness.md`. No finite jet is identified with a field.
 
 ## 1. Setting and finite hypotheses
 
@@ -228,35 +228,139 @@ If the assumptions only furnish a different flux label `psi` with
 settle `C=0`, the zero-parallel-current lane, or a singular pressure
 normalization.
 
-## 6. Why this is not yet a three-finite-statement pressure reduction
+## 6. A sufficient finite `(R*_p)` and its complete continuation proof
 
-In vacuum, M24 proves a special continuation lemma using harmonicity:
-matching the helicoid line data to finite transverse order forces the
-whole harmonic potential to be the helicoid. That analytic step turns
-its finite `(R*)` into the field-level line alternative.
+The pressure family is broader than the vacuum helicoid. Its exact
+solutions `B=f(R)e_phi+g(R)e_Z`, `p=p(R)` contain arbitrary radial
+functions subject to the equilibrium and profile equations; see
+`pressure_r.md`. The correct matching identities can therefore be
+expressed using their fixed cylindrical geometry, rather than the
+vacuum ODE for `B0`.
 
-With pressure, curl B is generally nonzero and there is no harmonic
-potential. The exact `G=0` cylindrical pressure families also contain
-arbitrary analytic radial profiles (see `pressure_r.md`), so their
-line data need not obey the vacuum helicoid ODE. Therefore simply
-replacing the vacuum finite jets by X32's pressure jets in M24 `(R*)`
-is not justified.
+At a line point where `p_x!=0`, use its fixed orthogonal splitting
+`R e_x + ell^perp`, and define the symmetric normal matrix
 
-One exact possible route is to identify integers `L,m` and prove both:
+```
+H=(Hess_perp p)/p_x,
+B0(x)=B(x,0,0),   H'=d_x H,   B0'=d_x B0.
+```
 
-1. a universal real finite statement `(R_p[L,m])`: invariant stage-L
-   jets with nonzero normalized line strain, the stated nondegeneracy
-   guards, and every visible derivative of `W|ell` zero, have the
-   normal Taylor coefficients of `G` through order `m-1` equal to zero;
-2. a pressure continuation statement `(PC_p[m])`: an analytic solution
-   under those guards with `G=O(rho^m)` on a line interval must have
-   `G=0` nearby.
+Both `H` and `H'` are genuine line tensors. There is no derivative of
+a rotating frame in this definition; the normal plane is a fixed
+Euclidean plane. `H'` is obtained by differentiating the quotient,
+so it depends only on the third pressure jet. In normalized X32 data,
+`H=[[q,-alpha],[-alpha,-beta]]`, and `det H=0` is exactly
+`alpha^2+beta*q=0`.
 
-Their combination, applied at the dense set where the guards hold and
-continued analytically, proves `(R_line,p)`. Alternatively one may
-force finite agreement with a suitable exact `G=0` family and prove
-uniqueness of that agreement. Neither a suitable finite `m` nor that
-pressure continuation theorem is established in this note. A finite
-second-jet hypersurface alone, however many samples support it, is
-insufficient for Theorem P2. Theorem P1 is the clean pressure reduction
-which needs only the two finite assertions `(P_p)` and `(B_p)`.
+For some finite stage `L_R>=4`, consider the following *universal real*
+finite statement:
+
+**`(R*_p[L_R])`.** Every real invariant X32 stage-`L_R` jet with
+`C0!=0`, `T0!=0`, `p_x!=0`, `F_x!=0`, and `P_x!=0`, satisfying all
+visible line conditions `[x^j]W(x,0,0)=0`, `0<=j<=L_R-3`, obeys
+
+```
+det H=0,                                                   (R1)
+H'+H^2=0,                                                  (R2)
+partial_a partial_b B=H_ab (B0'-H B0),   a,b in ell^perp.    (R3)
+```
+
+Here `H B0` is a normal vector and the right side of (R3) is a full
+three-vector with zero line component. The denominators can be cleared
+by powers of the guarded quantity `p_x`; in X32 normalization it is 1.
+The targets use only the third pressure jet and second magnetic jet.
+The indicated visible `W` range follows because a stage-L jet has
+magnetic degree L-1, so `grad G` and `W` are unambiguously determined
+through degree L-3. Shorter imposed lists would give stronger finite
+statements and may also suffice. No sufficient stage or universal
+validity of this statement is claimed here.
+
+**Lemma CM (cylindrical matching).** Let an actual analytic solution in
+the Section 1 setting satisfy `p_x P_x!=0` on a line interval `J` and
+the three identities (R1)-(R3) throughout `J`. Then it agrees near `J`
+with an exact cylindrical `G=0` solution with the *same* profiles `C,D`.
+
+Proof. First differentiate `B(p)=0` in normal directions on the line.
+Parity gives `B_x=0`, `grad_perp p=0`, and the only possibly nonzero
+first normal magnetic derivatives are those of `B_x`. Therefore
+
+```
+partial_a B=-e_x (H B0)_a.                                (7)
+```
+
+The line component of force balance `(B.grad)B=grad P` now gives
+`P_x=-B0.H.B0`. Since `P_x!=0`, `H` is nonzero. Being real symmetric
+and satisfying (R1), it has rank one. Put `lambda=tr H!=0`.
+Equation (R2) and the rank-one identity `H^2=lambda H` give
+`lambda'=-lambda^2` and `(H/lambda)'=0`. On a shorter interval if
+necessary there is a fixed unit normal vector `w` and a constant `xc`
+with
+
+```
+H=w w^T/(x-xc).                                           (8)
+```
+
+Let `n=e_x cross w` and write the analytic line functions as
+`B0=f(x)w+g(x)n`, `p0=p(x,0,0)`. Define a cylindrical extension about
+the fixed line `xc e_x+R n` by using signed radial coordinate
+`s=x-xc` on `J`. One may assume `s>0` after choosing its radial
+orientation; alternatively use the analytic signed square root
+`r=sign(s0)*sqrt((x-xc)^2+y^2)` in the `(e_x,w)` plane. In these
+coordinates set
+
+```
+B_h=f(xc+r)e_phi+g(xc+r)n,
+p_h=p0(xc+r),
+```
+
+where `e_phi=(-y e_x+(x-xc)w)/r`; at the line it equals `w`.
+This gives `B_h=B0`, `p_h=p0` on the line. Its first normal magnetic
+jet is (7), its normal pressure Hessian is `p_x H`, and its second
+normal magnetic jet is precisely
+
+```
+(B_h)_{ab}=H_ab(B0'-H B0).
+```
+
+All first normal pressure derivatives vanish and all remaining jets
+of these orders agree by parity. Hence `(B_h,p_h)` and `(B,p)` have
+the same complete normal two-jet along `J` by (R3).
+
+It remains to verify that the constructed extension is an actual
+solution with the given profiles; it is not enough to match jets.
+By its cylindrical form `div B_h=0`, `B_h(p_h)=0`, and the algebraic
+witness `u_h` is tangential to its cylinders, hence `u_h(F_h)=0`.
+The curl equation residual
+`curl B_h+u_h+D(p_h)B_h` has cylindrical components depending only on
+`r`. It vanishes at every point of the radial interval `J`, because
+the original solution obeys it and this equation uses only first
+jets of `B,p` and values of the same `C,D`, all of which agree there.
+Consequently every radial coefficient vanishes and the residual is
+zero in a neighborhood of `J`. This proves the full one-system for
+the model with exactly the prescribed profiles.
+
+Finally Theorem U_p of `pressure_uniqueness.md` applies: the fields
+share those profiles, agree through normal order two, and their
+common line total pressure is nonconstant. They agree near `J`.
+The cylindrical model has `G=0`, giving the conclusion. QED.
+
+**Proposition RP.** `(R*_p[L_R])` implies `(R_line,p)`.
+
+Proof. In the hypotheses of `(R_line,p)`, the analytic scalar functions
+`p_x`, `F_x`, `P_x` and at least one component of `T|I` are not
+identically zero. Choose a nonempty interval `J` where all guards
+hold. The actual stage-`L_R` jet at each point satisfies all visible
+line conditions, since `grad G=0` on the entire line. Applying
+`(R*_p[L_R])` gives (R1)-(R3) on `J`. Lemma CM gives `G=0` on an open
+neighborhood of `J`, and analyticity extends this to connected `N`.
+QED.
+
+Thus Theorems P0b and P2 are proved conditional consequences of three
+finite algebraic assertions: `(P_p)`, `(B_p[L])`, and the explicit
+`(R*_p[L_R])` above. Their *universal validity*, including exceptional
+real second jets, remains open. The pressure continuation step is
+proved, while finding a sufficient stage and proving the finite
+cylindrical matching targets is the outstanding algebraic issue.
+In particular the cone (R1) alone does not suffice: it neither fixes
+a common cylinder axis along the line nor supplies the normal
+magnetic two-jet required by the uniqueness theorem.

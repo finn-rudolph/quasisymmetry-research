@@ -1,0 +1,15 @@
+{
+  "returncode": 0,
+  "seconds": 0.06564035599876661,
+  "source_sha256": "d4a1e07fccdcb73ad056b2189131c69dba4f64a7c0a620ec0f072cc7e8a8f240",
+  "singular_sha256": "6790750b7618e924e599dab338924b105a27563b95c1ccd1141bc59fd1a9c832",
+  "unit": true,
+  "exact_identity_verified": true,
+  "multiplier_terms": [
+    3,
+    3,
+    6,
+    6,
+    6
+  ]
+}

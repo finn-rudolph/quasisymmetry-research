@@ -28,3 +28,26 @@ cp=s.diff(C,R).subs(subs)
 expected=f0*gpp-g0*fpp-g0*fp/R-f0*gp/R+g0*f0/R**2-d*2*(f0*fp+g0*gp)-Dr*(f0*f0+g0*g0)
 assert s.simplify(cp-expected)==0
 print('PRESSURE_R_EXACT_IDENTITIES_PASS')
+# Exact Cartesian rational Taylor control in Section 6.
+x,y,z=s.symbols('x y z', real=True)
+rr=s.sqrt((s.Rational(3,2)-x)**2+(z-y)**2/2)
+xyz=(x,y,z)
+BB=s.Matrix([(z-y)/3,(rr-s.Rational(3,2)+x)/3,(rr+s.Rational(3,2)-x)/3])
+pp=s.Rational(3,4)-rr**2/3
+FF=s.simplify(BB.dot(BB))
+def grad(h): return s.Matrix([s.diff(h,a) for a in xyz])
+JJ=s.Matrix([s.diff(BB[2],y)-s.diff(BB[1],z),s.diff(BB[0],z)-s.diff(BB[2],x),s.diff(BB[1],x)-s.diff(BB[0],y)])
+uu=-JJ
+CC=-2*rr/9
+assert all(s.simplify(a)==0 for a in JJ.cross(BB)-grad(pp))
+assert s.simplify(sum(s.diff(BB[i],xyz[i]) for i in range(3)))==0
+assert s.simplify(BB.dot(grad(FF)))==0
+assert s.simplify(uu.dot(BB)-CC)==0
+origin={x:0,y:0,z:0}
+expectedDB=s.Matrix([[0,-s.Rational(1,3),s.Rational(1,3)],[0,0,0],[-s.Rational(2,3),0,0]])
+assert BB.jacobian(xyz).subs(origin)==expectedDB
+vv=uu/(2*rr/3)
+SS=(vv.jacobian(xyz)+vv.jacobian(xyz).T)/2
+assert s.simplify(SS[0,1].subs(origin))==-s.Rational(4,9)
+assert s.diff(pp+FF/2,x).subs(origin)==s.Rational(1,3)
+print('PRESSURE_R_CARTESIAN_CONTROL_PASS')

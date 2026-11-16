@@ -1,0 +1,2747 @@
+{
+  "stage": 8,
+  "pars": [
+    "1",
+    "0",
+    "1",
+    "0",
+    "0",
+    "0",
+    "0"
+  ],
+  "free_assignment": {
+    "k4v0": "0",
+    "k4v1": "0",
+    "k4v2": "0",
+    "k5v0": "0",
+    "k6v0": "0",
+    "k6v6": "0",
+    "k7v0": "0",
+    "k7v1": "0",
+    "k7v2": "0",
+    "k7v3": "0",
+    "k7v6": "0",
+    "k8v0": "0",
+    "k8v1": "0",
+    "k8v2": "0",
+    "k8v3": "0",
+    "k8v4": "0",
+    "k8v5": "0",
+    "k8v6": "0",
+    "k8v7": "0"
+  },
+  "original_rows": 540,
+  "original_rows_all_zero": true,
+  "line_strain_coefficients": 14,
+  "normalized_witness_second_derivative": {
+    "vyxx": "-120",
+    "vzxx": "6"
+  },
+  "W": "24",
+  "terms": [
+    {
+      "name": "p",
+      "level": 1,
+      "component": 0,
+      "monomial": [
+        1,
+        0,
+        0
+      ],
+      "value": "1"
+    },
+    {
+      "name": "B",
+      "level": 1,
+      "component": 2,
+      "monomial": [
+        0,
+        0,
+        0
+      ],
+      "value": "1"
+    },
+    {
+      "name": "c",
+      "level": 1,
+      "component": 0,
+      "monomial": 0,
+      "value": "1"
+    },
+    {
+      "name": "p",
+      "level": 2,
+      "component": 0,
+      "monomial": [
+        0,
+        0,
+        2
+      ],
+      "value": "-1"
+    },
+    {
+      "name": "B",
+      "level": 2,
+      "component": 0,
+      "monomial": [
+        0,
+        0,
+        1
+      ],
+      "value": "2"
+    },
+    {
+      "name": "B",
+      "level": 2,
+      "component": 1,
+      "monomial": [
+        1,
+        0,
+        0
+      ],
+      "value": "-1"
+    },
+    {
+      "name": "B",
+      "level": 2,
+      "component": 2,
+      "monomial": [
+        1,
+        0,
+        0
+      ],
+      "value": "1"
+    },
+    {
+      "name": "p",
+      "level": 3,
+      "component": 0,
+      "monomial": [
+        1,
+        2,
+        0
+      ],
+      "value": "63"
+    },
+    {
+      "name": "p",
+      "level": 3,
+      "component": 0,
+      "monomial": [
+        1,
+        1,
+        1
+      ],
+      "value": "6"
+    },
+    {
+      "name": "p",
+      "level": 3,
+      "component": 0,
+      "monomial": [
+        1,
+        0,
+        2
+      ],
+      "value": "4"
+    },
+    {
+      "name": "B",
+      "level": 3,
+      "component": 0,
+      "monomial": [
+        1,
+        1,
+        0
+      ],
+      "value": "-6"
+    },
+    {
+      "name": "B",
+      "level": 3,
+      "component": 0,
+      "monomial": [
+        1,
+        0,
+        1
+      ],
+      "value": "-6"
+    },
+    {
+      "name": "B",
+      "level": 3,
+      "component": 1,
+      "monomial": [
+        2,
+        0,
+        0
+      ],
+      "value": "-61/2"
+    },
+    {
+      "name": "B",
+      "level": 3,
+      "component": 1,
+      "monomial": [
+        0,
+        1,
+        1
+      ],
+      "value": "6"
+    },
+    {
+      "name": "B",
+      "level": 3,
+      "component": 1,
+      "monomial": [
+        0,
+        0,
+        2
+      ],
+      "value": "4"
+    },
+    {
+      "name": "B",
+      "level": 3,
+      "component": 2,
+      "monomial": [
+        2,
+        0,
+        0
+      ],
+      "value": "-3"
+    },
+    {
+      "name": "B",
+      "level": 3,
+      "component": 2,
+      "monomial": [
+        0,
+        2,
+        0
+      ],
+      "value": "3"
+    },
+    {
+      "name": "B",
+      "level": 3,
+      "component": 2,
+      "monomial": [
+        0,
+        1,
+        1
+      ],
+      "value": "6"
+    },
+    {
+      "name": "d",
+      "level": 3,
+      "component": 0,
+      "monomial": 1,
+      "value": "57"
+    },
+    {
+      "name": "p",
+      "level": 4,
+      "component": 0,
+      "monomial": [
+        2,
+        1,
+        1
+      ],
+      "value": "40281/59"
+    },
+    {
+      "name": "p",
+      "level": 4,
+      "component": 0,
+      "monomial": [
+        2,
+        0,
+        2
+      ],
+      "value": "-17489/59"
+    },
+    {
+      "name": "p",
+      "level": 4,
+      "component": 0,
+      "monomial": [
+        0,
+        3,
+        1
+      ],
+      "value": "-17998/59"
+    },
+    {
+      "name": "p",
+      "level": 4,
+      "component": 0,
+      "monomial": [
+        0,
+        2,
+        2
+      ],
+      "value": "7695/118"
+    },
+    {
+      "name": "p",
+      "level": 4,
+      "component": 0,
+      "monomial": [
+        0,
+        1,
+        3
+      ],
+      "value": "7049/59"
+    },
+    {
+      "name": "p",
+      "level": 4,
+      "component": 0,
+      "monomial": [
+        0,
+        0,
+        4
+      ],
+      "value": "6105/236"
+    },
+    {
+      "name": "B",
+      "level": 4,
+      "component": 0,
+      "monomial": [
+        2,
+        1,
+        0
+      ],
+      "value": "-33201/59"
+    },
+    {
+      "name": "B",
+      "level": 4,
+      "component": 0,
+      "monomial": [
+        2,
+        0,
+        1
+      ],
+      "value": "34506/59"
+    },
+    {
+      "name": "B",
+      "level": 4,
+      "component": 0,
+      "monomial": [
+        0,
+        3,
+        0
+      ],
+      "value": "17998/59"
+    },
+    {
+      "name": "B",
+      "level": 4,
+      "component": 0,
+      "monomial": [
+        0,
+        2,
+        1
+      ],
+      "value": "-14775/59"
+    },
+    {
+      "name": "B",
+      "level": 4,
+      "component": 0,
+      "monomial": [
+        0,
+        1,
+        2
+      ],
+      "value": "-21147/59"
+    },
+    {
+      "name": "B",
+      "level": 4,
+      "component": 0,
+      "monomial": [
+        0,
+        0,
+        3
+      ],
+      "value": "-6577/59"
+    },
+    {
+      "name": "B",
+      "level": 4,
+      "component": 1,
+      "monomial": [
+        3,
+        0,
+        0
+      ],
+      "value": "3985530984029/53468160"
+    },
+    {
+      "name": "B",
+      "level": 4,
+      "component": 1,
+      "monomial": [
+        1,
+        2,
+        0
+      ],
+      "value": "54171/59"
+    },
+    {
+      "name": "B",
+      "level": 4,
+      "component": 1,
+      "monomial": [
+        1,
+        1,
+        1
+      ],
+      "value": "-29550/59"
+    },
+    {
+      "name": "B",
+      "level": 4,
+      "component": 1,
+      "monomial": [
+        1,
+        0,
+        2
+      ],
+      "value": "-17784/59"
+    },
+    {
+      "name": "B",
+      "level": 4,
+      "component": 2,
+      "monomial": [
+        3,
+        0,
+        0
+      ],
+      "value": "19523/118"
+    },
+    {
+      "name": "B",
+      "level": 4,
+      "component": 2,
+      "monomial": [
+        1,
+        2,
+        0
+      ],
+      "value": "-18315/59"
+    },
+    {
+      "name": "B",
+      "level": 4,
+      "component": 2,
+      "monomial": [
+        1,
+        1,
+        1
+      ],
+      "value": "-41940/59"
+    },
+    {
+      "name": "B",
+      "level": 4,
+      "component": 2,
+      "monomial": [
+        1,
+        0,
+        2
+      ],
+      "value": "-19731/59"
+    },
+    {
+      "name": "c",
+      "level": 4,
+      "component": 0,
+      "monomial": 3,
+      "value": "-3992427017309/26734080"
+    },
+    {
+      "name": "d",
+      "level": 4,
+      "component": 0,
+      "monomial": 2,
+      "value": "-3996121757789/17822720"
+    },
+    {
+      "name": "p",
+      "level": 5,
+      "component": 0,
+      "monomial": [
+        3,
+        2,
+        0
+      ],
+      "value": "-4539774279275/1336704"
+    },
+    {
+      "name": "p",
+      "level": 5,
+      "component": 0,
+      "monomial": [
+        3,
+        1,
+        1
+      ],
+      "value": "-85933760417/167088"
+    },
+    {
+      "name": "p",
+      "level": 5,
+      "component": 0,
+      "monomial": [
+        3,
+        0,
+        2
+      ],
+      "value": "-13390979/708"
+    },
+    {
+      "name": "p",
+      "level": 5,
+      "component": 0,
+      "monomial": [
+        1,
+        4,
+        0
+      ],
+      "value": "4794670775167/2673408"
+    },
+    {
+      "name": "p",
+      "level": 5,
+      "component": 0,
+      "monomial": [
+        1,
+        3,
+        1
+      ],
+      "value": "83190102061/167088"
+    },
+    {
+      "name": "p",
+      "level": 5,
+      "component": 0,
+      "monomial": [
+        1,
+        2,
+        2
+      ],
+      "value": "12640715/472"
+    },
+    {
+      "name": "p",
+      "level": 5,
+      "component": 0,
+      "monomial": [
+        1,
+        1,
+        3
+      ],
+      "value": "11756699/708"
+    },
+    {
+      "name": "p",
+      "level": 5,
+      "component": 0,
+      "monomial": [
+        1,
+        0,
+        4
+      ],
+      "value": "15288803/2832"
+    },
+    {
+      "name": "B",
+      "level": 5,
+      "component": 0,
+      "monomial": [
+        3,
+        1,
+        0
+      ],
+      "value": "86464811393/167088"
+    },
+    {
+      "name": "B",
+      "level": 5,
+      "component": 0,
+      "monomial": [
+        3,
+        0,
+        1
+      ],
+      "value": "14032949/354"
+    },
+    {
+      "name": "B",
+      "level": 5,
+      "component": 0,
+      "monomial": [
+        1,
+        3,
+        0
+      ],
+      "value": "-83078980045/167088"
+    },
+    {
+      "name": "B",
+      "level": 5,
+      "component": 0,
+      "monomial": [
+        1,
+        2,
+        1
+      ],
+      "value": "-13128863/236"
+    },
+    {
+      "name": "B",
+      "level": 5,
+      "component": 0,
+      "monomial": [
+        1,
+        1,
+        2
+      ],
+      "value": "-12915131/236"
+    },
+    {
+      "name": "B",
+      "level": 5,
+      "component": 0,
+      "monomial": [
+        1,
+        0,
+        3
+      ],
+      "value": "-14911547/708"
+    },
+    {
+      "name": "B",
+      "level": 5,
+      "component": 1,
+      "monomial": [
+        4,
+        0,
+        0
+      ],
+      "value": "-224036452130051309063/32303323545600"
+    },
+    {
+      "name": "B",
+      "level": 5,
+      "component": 1,
+      "monomial": [
+        2,
+        2,
+        0
+      ],
+      "value": "-83354094685/111392"
+    },
+    {
+      "name": "B",
+      "level": 5,
+      "component": 1,
+      "monomial": [
+        2,
+        1,
+        1
+      ],
+      "value": "-13209575/236"
+    },
+    {
+      "name": "B",
+      "level": 5,
+      "component": 1,
+      "monomial": [
+        2,
+        0,
+        2
+      ],
+      "value": "-4485828894429/17822720"
+    },
+    {
+      "name": "B",
+      "level": 5,
+      "component": 1,
+      "monomial": [
+        0,
+        4,
+        0
+      ],
+      "value": "81737771867/668352"
+    },
+    {
+      "name": "B",
+      "level": 5,
+      "component": 1,
+      "monomial": [
+        0,
+        3,
+        1
+      ],
+      "value": "12558731/1416"
+    },
+    {
+      "name": "B",
+      "level": 5,
+      "component": 1,
+      "monomial": [
+        0,
+        2,
+        2
+      ],
+      "value": "10810355/944"
+    },
+    {
+      "name": "B",
+      "level": 5,
+      "component": 1,
+      "monomial": [
+        0,
+        1,
+        3
+      ],
+      "value": "13585715/1416"
+    },
+    {
+      "name": "B",
+      "level": 5,
+      "component": 1,
+      "monomial": [
+        0,
+        0,
+        4
+      ],
+      "value": "14869811/5664"
+    },
+    {
+      "name": "B",
+      "level": 5,
+      "component": 2,
+      "monomial": [
+        4,
+        0,
+        0
+      ],
+      "value": "1501302831903/17822720"
+    },
+    {
+      "name": "B",
+      "level": 5,
+      "component": 2,
+      "monomial": [
+        2,
+        2,
+        0
+      ],
+      "value": "-12970571/472"
+    },
+    {
+      "name": "B",
+      "level": 5,
+      "component": 2,
+      "monomial": [
+        2,
+        1,
+        1
+      ],
+      "value": "-13181003/236"
+    },
+    {
+      "name": "B",
+      "level": 5,
+      "component": 2,
+      "monomial": [
+        2,
+        0,
+        2
+      ],
+      "value": "-14856323/472"
+    },
+    {
+      "name": "B",
+      "level": 5,
+      "component": 2,
+      "monomial": [
+        0,
+        4,
+        0
+      ],
+      "value": "12126779/5664"
+    },
+    {
+      "name": "B",
+      "level": 5,
+      "component": 2,
+      "monomial": [
+        0,
+        3,
+        1
+      ],
+      "value": "11366171/1416"
+    },
+    {
+      "name": "B",
+      "level": 5,
+      "component": 2,
+      "monomial": [
+        0,
+        2,
+        2
+      ],
+      "value": "13698995/944"
+    },
+    {
+      "name": "B",
+      "level": 5,
+      "component": 2,
+      "monomial": [
+        0,
+        1,
+        3
+      ],
+      "value": "15019907/1416"
+    },
+    {
+      "name": "B",
+      "level": 5,
+      "component": 2,
+      "monomial": [
+        0,
+        0,
+        4
+      ],
+      "value": "16237379/5664"
+    },
+    {
+      "name": "c",
+      "level": 5,
+      "component": 0,
+      "monomial": 4,
+      "value": "84568181096816381101/5383887257600"
+    },
+    {
+      "name": "d",
+      "level": 5,
+      "component": 0,
+      "monomial": 3,
+      "value": "230633133027025655303/8075830886400"
+    },
+    {
+      "name": "p",
+      "level": 6,
+      "component": 0,
+      "monomial": [
+        4,
+        2,
+        0
+      ],
+      "value": "-209234321174777480111/807583088640"
+    },
+    {
+      "name": "p",
+      "level": 6,
+      "component": 0,
+      "monomial": [
+        4,
+        1,
+        1
+      ],
+      "value": "-3793988167347405229/100947886080"
+    },
+    {
+      "name": "p",
+      "level": 6,
+      "component": 0,
+      "monomial": [
+        4,
+        0,
+        2
+      ],
+      "value": "82864040253891/142581760"
+    },
+    {
+      "name": "p",
+      "level": 6,
+      "component": 0,
+      "monomial": [
+        2,
+        4,
+        0
+      ],
+      "value": "227076894407157632243/807583088640"
+    },
+    {
+      "name": "p",
+      "level": 6,
+      "component": 0,
+      "monomial": [
+        2,
+        3,
+        1
+      ],
+      "value": "3270848554771774249/50473943040"
+    },
+    {
+      "name": "p",
+      "level": 6,
+      "component": 0,
+      "monomial": [
+        2,
+        2,
+        2
+      ],
+      "value": "1901216982006139/142581760"
+    },
+    {
+      "name": "p",
+      "level": 6,
+      "component": 0,
+      "monomial": [
+        2,
+        1,
+        3
+      ],
+      "value": "-742287980138501/213872640"
+    },
+    {
+      "name": "p",
+      "level": 6,
+      "component": 0,
+      "monomial": [
+        2,
+        0,
+        4
+      ],
+      "value": "-1121250365121541/855490560"
+    },
+    {
+      "name": "p",
+      "level": 6,
+      "component": 0,
+      "monomial": [
+        0,
+        6,
+        0
+      ],
+      "value": "-44655787916326829939/2422749265920"
+    },
+    {
+      "name": "p",
+      "level": 6,
+      "component": 0,
+      "monomial": [
+        0,
+        5,
+        1
+      ],
+      "value": "-3063665660717862007/504739430400"
+    },
+    {
+      "name": "p",
+      "level": 6,
+      "component": 0,
+      "monomial": [
+        0,
+        4,
+        2
+      ],
+      "value": "-4914598961991419/1710981120"
+    },
+    {
+      "name": "p",
+      "level": 6,
+      "component": 0,
+      "monomial": [
+        0,
+        3,
+        3
+      ],
+      "value": "373420250244101/1283235840"
+    },
+    {
+      "name": "p",
+      "level": 6,
+      "component": 0,
+      "monomial": [
+        0,
+        2,
+        4
+      ],
+      "value": "1162295802909701/1710981120"
+    },
+    {
+      "name": "p",
+      "level": 6,
+      "component": 0,
+      "monomial": [
+        0,
+        1,
+        5
+      ],
+      "value": "1126212315493381/4277452800"
+    },
+    {
+      "name": "p",
+      "level": 6,
+      "component": 0,
+      "monomial": [
+        0,
+        0,
+        6
+      ],
+      "value": "1070310411119621/25664716800"
+    },
+    {
+      "name": "B",
+      "level": 6,
+      "component": 0,
+      "monomial": [
+        4,
+        1,
+        0
+      ],
+      "value": "2212214955808820077/100947886080"
+    },
+    {
+      "name": "B",
+      "level": 6,
+      "component": 0,
+      "monomial": [
+        4,
+        0,
+        1
+      ],
+      "value": "-135442819627699/71290880"
+    },
+    {
+      "name": "B",
+      "level": 6,
+      "component": 0,
+      "monomial": [
+        2,
+        3,
+        0
+      ],
+      "value": "-2937990437625794089/50473943040"
+    },
+    {
+      "name": "B",
+      "level": 6,
+      "component": 0,
+      "monomial": [
+        2,
+        2,
+        1
+      ],
+      "value": "-349084427786939/71290880"
+    },
+    {
+      "name": "B",
+      "level": 6,
+      "component": 0,
+      "monomial": [
+        2,
+        1,
+        2
+      ],
+      "value": "958614883273221/71290880"
+    },
+    {
+      "name": "B",
+      "level": 6,
+      "component": 0,
+      "monomial": [
+        2,
+        0,
+        3
+      ],
+      "value": "1130950439991301/213872640"
+    },
+    {
+      "name": "B",
+      "level": 6,
+      "component": 0,
+      "monomial": [
+        0,
+        5,
+        0
+      ],
+      "value": "3054427389258534007/504739430400"
+    },
+    {
+      "name": "B",
+      "level": 6,
+      "component": 0,
+      "monomial": [
+        0,
+        4,
+        1
+      ],
+      "value": "620945002682153/285163520"
+    },
+    {
+      "name": "B",
+      "level": 6,
+      "component": 0,
+      "monomial": [
+        0,
+        3,
+        2
+      ],
+      "value": "-260384329995607/142581760"
+    },
+    {
+      "name": "B",
+      "level": 6,
+      "component": 0,
+      "monomial": [
+        0,
+        2,
+        3
+      ],
+      "value": "-1168261489299461/427745280"
+    },
+    {
+      "name": "B",
+      "level": 6,
+      "component": 0,
+      "monomial": [
+        0,
+        1,
+        4
+      ],
+      "value": "-378755718611287/285163520"
+    },
+    {
+      "name": "B",
+      "level": 6,
+      "component": 0,
+      "monomial": [
+        0,
+        0,
+        5
+      ],
+      "value": "-364035589490007/1425817600"
+    },
+    {
+      "name": "B",
+      "level": 6,
+      "component": 1,
+      "monomial": [
+        5,
+        0,
+        0
+      ],
+      "value": "1449902274824077628017/32303323545600"
+    },
+    {
+      "name": "B",
+      "level": 6,
+      "component": 1,
+      "monomial": [
+        3,
+        2,
+        0
+      ],
+      "value": "-487791492072171173/10094788608"
+    },
+    {
+      "name": "B",
+      "level": 6,
+      "component": 1,
+      "monomial": [
+        3,
+        1,
+        1
+      ],
+      "value": "-41032527174331/21387264"
+    },
+    {
+      "name": "B",
+      "level": 6,
+      "component": 1,
+      "monomial": [
+        3,
+        0,
+        2
+      ],
+      "value": "269946054491766531463/8075830886400"
+    },
+    {
+      "name": "B",
+      "level": 6,
+      "component": 1,
+      "monomial": [
+        1,
+        4,
+        0
+      ],
+      "value": "3042296939851386487/100947886080"
+    },
+    {
+      "name": "B",
+      "level": 6,
+      "component": 1,
+      "monomial": [
+        1,
+        3,
+        1
+      ],
+      "value": "622184601253673/71290880"
+    },
+    {
+      "name": "B",
+      "level": 6,
+      "component": 1,
+      "monomial": [
+        1,
+        2,
+        2
+      ],
+      "value": "-781658595782661/142581760"
+    },
+    {
+      "name": "B",
+      "level": 6,
+      "component": 1,
+      "monomial": [
+        1,
+        1,
+        3
+      ],
+      "value": "-1169679048032261/213872640"
+    },
+    {
+      "name": "B",
+      "level": 6,
+      "component": 1,
+      "monomial": [
+        1,
+        0,
+        4
+      ],
+      "value": "-315228409580423/285163520"
+    },
+    {
+      "name": "B",
+      "level": 6,
+      "component": 2,
+      "monomial": [
+        5,
+        0,
+        0
+      ],
+      "value": "-56790012890135734957/10767774515200"
+    },
+    {
+      "name": "B",
+      "level": 6,
+      "component": 2,
+      "monomial": [
+        3,
+        2,
+        0
+      ],
+      "value": "325186490803621/213872640"
+    },
+    {
+      "name": "B",
+      "level": 6,
+      "component": 2,
+      "monomial": [
+        3,
+        1,
+        1
+      ],
+      "value": "320257774791011/35645440"
+    },
+    {
+      "name": "B",
+      "level": 6,
+      "component": 2,
+      "monomial": [
+        3,
+        0,
+        2
+      ],
+      "value": "1017819553637849/213872640"
+    },
+    {
+      "name": "B",
+      "level": 6,
+      "component": 2,
+      "monomial": [
+        1,
+        4,
+        0
+      ],
+      "value": "145050108327913/285163520"
+    },
+    {
+      "name": "B",
+      "level": 6,
+      "component": 2,
+      "monomial": [
+        1,
+        3,
+        1
+      ],
+      "value": "-294651136230487/71290880"
+    },
+    {
+      "name": "B",
+      "level": 6,
+      "component": 2,
+      "monomial": [
+        1,
+        2,
+        2
+      ],
+      "value": "-1168384948187141/142581760"
+    },
+    {
+      "name": "B",
+      "level": 6,
+      "component": 2,
+      "monomial": [
+        1,
+        1,
+        3
+      ],
+      "value": "-378523723587927/71290880"
+    },
+    {
+      "name": "B",
+      "level": 6,
+      "component": 2,
+      "monomial": [
+        1,
+        0,
+        4
+      ],
+      "value": "-364073943983447/285163520"
+    },
+    {
+      "name": "d",
+      "level": 6,
+      "component": 0,
+      "monomial": 4,
+      "value": "-38858180929927441339/161516617728"
+    },
+    {
+      "name": "p",
+      "level": 7,
+      "component": 0,
+      "monomial": [
+        5,
+        1,
+        1
+      ],
+      "value": "755842505844093512051061967/4764740222976000"
+    },
+    {
+      "name": "p",
+      "level": 7,
+      "component": 0,
+      "monomial": [
+        5,
+        0,
+        2
+      ],
+      "value": "306977216357759939683508969/4764740222976000"
+    },
+    {
+      "name": "p",
+      "level": 7,
+      "component": 0,
+      "monomial": [
+        3,
+        3,
+        1
+      ],
+      "value": "-49773847394253241904511463/158824674099200"
+    },
+    {
+      "name": "p",
+      "level": 7,
+      "component": 0,
+      "monomial": [
+        3,
+        2,
+        2
+      ],
+      "value": "-152737141146100288894887869/476474022297600"
+    },
+    {
+      "name": "p",
+      "level": 7,
+      "component": 0,
+      "monomial": [
+        3,
+        1,
+        3
+      ],
+      "value": "-153691531117091482134170989/714711033446400"
+    },
+    {
+      "name": "p",
+      "level": 7,
+      "component": 0,
+      "monomial": [
+        3,
+        0,
+        4
+      ],
+      "value": "-153855002931056983316248429/2858844133785600"
+    },
+    {
+      "name": "p",
+      "level": 7,
+      "component": 0,
+      "monomial": [
+        1,
+        5,
+        1
+      ],
+      "value": "147782436832971178943371729/2382370111488000"
+    },
+    {
+      "name": "p",
+      "level": 7,
+      "component": 0,
+      "monomial": [
+        1,
+        4,
+        2
+      ],
+      "value": "151595920465730309513828749/1905896089190400"
+    },
+    {
+      "name": "p",
+      "level": 7,
+      "component": 0,
+      "monomial": [
+        1,
+        3,
+        3
+      ],
+      "value": "153553127091577908857656429/1429422066892800"
+    },
+    {
+      "name": "p",
+      "level": 7,
+      "component": 0,
+      "monomial": [
+        1,
+        2,
+        4
+      ],
+      "value": "51263046904950523420685903/635298696396800"
+    },
+    {
+      "name": "p",
+      "level": 7,
+      "component": 0,
+      "monomial": [
+        1,
+        1,
+        5
+      ],
+      "value": "153873915904222363176329069/4764740222976000"
+    },
+    {
+      "name": "p",
+      "level": 7,
+      "component": 0,
+      "monomial": [
+        1,
+        0,
+        6
+      ],
+      "value": "153913247473066452920732909/28588441337856000"
+    },
+    {
+      "name": "B",
+      "level": 7,
+      "component": 0,
+      "monomial": [
+        5,
+        1,
+        0
+      ],
+      "value": "-94370761348035794242157189/595592527872000"
+    },
+    {
+      "name": "B",
+      "level": 7,
+      "component": 0,
+      "monomial": [
+        5,
+        0,
+        1
+      ],
+      "value": "-38394471281164534848201433/297796263936000"
+    },
+    {
+      "name": "B",
+      "level": 7,
+      "component": 0,
+      "monomial": [
+        3,
+        3,
+        0
+      ],
+      "value": "49977578005979466220040703/158824674099200"
+    },
+    {
+      "name": "B",
+      "level": 7,
+      "component": 0,
+      "monomial": [
+        3,
+        2,
+        1
+      ],
+      "value": "153294113140687916902048789/238237011148800"
+    },
+    {
+      "name": "B",
+      "level": 7,
+      "component": 0,
+      "monomial": [
+        3,
+        1,
+        2
+      ],
+      "value": "153786349214536089271422509/238237011148800"
+    },
+    {
+      "name": "B",
+      "level": 7,
+      "component": 0,
+      "monomial": [
+        3,
+        0,
+        3
+      ],
+      "value": "153856406209871438450332909/714711033446400"
+    },
+    {
+      "name": "B",
+      "level": 7,
+      "component": 0,
+      "monomial": [
+        1,
+        5,
+        0
+      ],
+      "value": "-147971708023698561909130789/2382370111488000"
+    },
+    {
+      "name": "B",
+      "level": 7,
+      "component": 0,
+      "monomial": [
+        1,
+        4,
+        1
+      ],
+      "value": "-152716525014610280546562749/952948044595200"
+    },
+    {
+      "name": "B",
+      "level": 7,
+      "component": 0,
+      "monomial": [
+        1,
+        3,
+        2
+      ],
+      "value": "-153701143839734067874112749/476474022297600"
+    },
+    {
+      "name": "B",
+      "level": 7,
+      "component": 0,
+      "monomial": [
+        1,
+        2,
+        3
+      ],
+      "value": "-51275307821215882970906063/158824674099200"
+    },
+    {
+      "name": "B",
+      "level": 7,
+      "component": 0,
+      "monomial": [
+        1,
+        1,
+        4
+      ],
+      "value": "-51290326441912334037002703/317649348198400"
+    },
+    {
+      "name": "B",
+      "level": 7,
+      "component": 0,
+      "monomial": [
+        1,
+        0,
+        5
+      ],
+      "value": "-153900295499774224058790509/4764740222976000"
+    },
+    {
+      "name": "B",
+      "level": 7,
+      "component": 1,
+      "monomial": [
+        6,
+        0,
+        0
+      ],
+      "value": "117331528710253994815456381/7147110334464000"
+    },
+    {
+      "name": "B",
+      "level": 7,
+      "component": 1,
+      "monomial": [
+        4,
+        2,
+        0
+      ],
+      "value": "149096327538255069869614301/635298696396800"
+    },
+    {
+      "name": "B",
+      "level": 7,
+      "component": 1,
+      "monomial": [
+        4,
+        1,
+        1
+      ],
+      "value": "153234304826031308327522407/476474022297600"
+    },
+    {
+      "name": "B",
+      "level": 7,
+      "component": 1,
+      "monomial": [
+        4,
+        0,
+        2
+      ],
+      "value": "153456241233922882153757941/952948044595200"
+    },
+    {
+      "name": "B",
+      "level": 7,
+      "component": 1,
+      "monomial": [
+        2,
+        4,
+        0
+      ],
+      "value": "-148033754580888971946991189/952948044595200"
+    },
+    {
+      "name": "B",
+      "level": 7,
+      "component": 1,
+      "monomial": [
+        2,
+        3,
+        1
+      ],
+      "value": "-152755989774190442853977789/476474022297600"
+    },
+    {
+      "name": "B",
+      "level": 7,
+      "component": 1,
+      "monomial": [
+        2,
+        2,
+        2
+      ],
+      "value": "-153701577218092049083720429/317649348198400"
+    },
+    {
+      "name": "B",
+      "level": 7,
+      "component": 1,
+      "monomial": [
+        2,
+        1,
+        3
+      ],
+      "value": "-51271607134942480904753103/158824674099200"
+    },
+    {
+      "name": "B",
+      "level": 7,
+      "component": 1,
+      "monomial": [
+        2,
+        0,
+        4
+      ],
+      "value": "-51314440464417987832464137/635298696396800"
+    },
+    {
+      "name": "B",
+      "level": 7,
+      "component": 1,
+      "monomial": [
+        0,
+        6,
+        0
+      ],
+      "value": "48697439624056245421011823/6352986963968000"
+    },
+    {
+      "name": "B",
+      "level": 7,
+      "component": 1,
+      "monomial": [
+        0,
+        5,
+        1
+      ],
+      "value": "50547249898791954033474863/3176493481984000"
+    },
+    {
+      "name": "B",
+      "level": 7,
+      "component": 1,
+      "monomial": [
+        0,
+        4,
+        2
+      ],
+      "value": "153556638130063802046810349/3811792178380800"
+    },
+    {
+      "name": "B",
+      "level": 7,
+      "component": 1,
+      "monomial": [
+        0,
+        3,
+        3
+      ],
+      "value": "153778554544793328357436909/2858844133785600"
+    },
+    {
+      "name": "B",
+      "level": 7,
+      "component": 1,
+      "monomial": [
+        0,
+        2,
+        4
+      ],
+      "value": "153843873467556334768832749/3811792178380800"
+    },
+    {
+      "name": "B",
+      "level": 7,
+      "component": 1,
+      "monomial": [
+        0,
+        1,
+        5
+      ],
+      "value": "153873375352070240134956269/9529480445952000"
+    },
+    {
+      "name": "B",
+      "level": 7,
+      "component": 1,
+      "monomial": [
+        0,
+        0,
+        6
+      ],
+      "value": "153893921218382129479961069/57176882675712000"
+    },
+    {
+      "name": "B",
+      "level": 7,
+      "component": 2,
+      "monomial": [
+        6,
+        0,
+        0
+      ],
+      "value": "-155240753368691905119780549/6352986963968000"
+    },
+    {
+      "name": "B",
+      "level": 7,
+      "component": 2,
+      "monomial": [
+        4,
+        2,
+        0
+      ],
+      "value": "153475525318978479337089289/952948044595200"
+    },
+    {
+      "name": "B",
+      "level": 7,
+      "component": 2,
+      "monomial": [
+        4,
+        1,
+        1
+      ],
+      "value": "307677108169521144328414609/952948044595200"
+    },
+    {
+      "name": "B",
+      "level": 7,
+      "component": 2,
+      "monomial": [
+        4,
+        0,
+        2
+      ],
+      "value": "153921465423284970458089057/952948044595200"
+    },
+    {
+      "name": "B",
+      "level": 7,
+      "component": 2,
+      "monomial": [
+        2,
+        4,
+        0
+      ],
+      "value": "-153215359082540280208952069/1905896089190400"
+    },
+    {
+      "name": "B",
+      "level": 7,
+      "component": 2,
+      "monomial": [
+        2,
+        3,
+        1
+      ],
+      "value": "-153730692892037252086383949/476474022297600"
+    },
+    {
+      "name": "B",
+      "level": 7,
+      "component": 2,
+      "monomial": [
+        2,
+        2,
+        2
+      ],
+      "value": "-153832236507185390950119789/317649348198400"
+    },
+    {
+      "name": "B",
+      "level": 7,
+      "component": 2,
+      "monomial": [
+        2,
+        1,
+        3
+      ],
+      "value": "-51290373736993376486374863/158824674099200"
+    },
+    {
+      "name": "B",
+      "level": 7,
+      "component": 2,
+      "monomial": [
+        2,
+        0,
+        4
+      ],
+      "value": "-153897991014915434186406509/1905896089190400"
+    },
+    {
+      "name": "B",
+      "level": 7,
+      "component": 2,
+      "monomial": [
+        0,
+        6,
+        0
+      ],
+      "value": "50879325381316163125398943/19058960891904000"
+    },
+    {
+      "name": "B",
+      "level": 7,
+      "component": 2,
+      "monomial": [
+        0,
+        5,
+        1
+      ],
+      "value": "153609875478288038847416749/9529480445952000"
+    },
+    {
+      "name": "B",
+      "level": 7,
+      "component": 2,
+      "monomial": [
+        0,
+        4,
+        2
+      ],
+      "value": "153791300332844698992700909/3811792178380800"
+    },
+    {
+      "name": "B",
+      "level": 7,
+      "component": 2,
+      "monomial": [
+        0,
+        3,
+        3
+      ],
+      "value": "153845649549404333701415149/2858844133785600"
+    },
+    {
+      "name": "B",
+      "level": 7,
+      "component": 2,
+      "monomial": [
+        0,
+        2,
+        4
+      ],
+      "value": "153873292382501969467999469/3811792178380800"
+    },
+    {
+      "name": "B",
+      "level": 7,
+      "component": 2,
+      "monomial": [
+        0,
+        1,
+        5
+      ],
+      "value": "153898085183917669453183469/9529480445952000"
+    },
+    {
+      "name": "B",
+      "level": 7,
+      "component": 2,
+      "monomial": [
+        0,
+        0,
+        6
+      ],
+      "value": "153927215647478207982624749/57176882675712000"
+    },
+    {
+      "name": "d",
+      "level": 7,
+      "component": 0,
+      "monomial": 5,
+      "value": "-1222769138268815688903884021/4764740222976000"
+    },
+    {
+      "name": "p",
+      "level": 8,
+      "component": 0,
+      "monomial": [
+        6,
+        1,
+        1
+      ],
+      "value": "-3556539884614568772063950183/3176493481984000"
+    },
+    {
+      "name": "p",
+      "level": 8,
+      "component": 0,
+      "monomial": [
+        6,
+        0,
+        2
+      ],
+      "value": "-6143485490735303242502096953/9529480445952000"
+    },
+    {
+      "name": "p",
+      "level": 8,
+      "component": 0,
+      "monomial": [
+        4,
+        3,
+        1
+      ],
+      "value": "31644263376645982345303019/9690997063680"
+    },
+    {
+      "name": "p",
+      "level": 8,
+      "component": 0,
+      "monomial": [
+        4,
+        2,
+        2
+      ],
+      "value": "11842015047213492868874240473/1905896089190400"
+    },
+    {
+      "name": "p",
+      "level": 8,
+      "component": 0,
+      "monomial": [
+        4,
+        1,
+        3
+      ],
+      "value": "27890597986422579237298805/9529480445952"
+    },
+    {
+      "name": "p",
+      "level": 8,
+      "component": 0,
+      "monomial": [
+        4,
+        0,
+        4
+      ],
+      "value": "585732349421689043887071649/1143537653514240"
+    },
+    {
+      "name": "p",
+      "level": 8,
+      "component": 0,
+      "monomial": [
+        2,
+        5,
+        1
+      ],
+      "value": "-3562941979514176763262565187/4764740222976000"
+    },
+    {
+      "name": "p",
+      "level": 8,
+      "component": 0,
+      "monomial": [
+        2,
+        4,
+        2
+      ],
+      "value": "-463612543205204997119738463/127059739279360"
+    },
+    {
+      "name": "p",
+      "level": 8,
+      "component": 0,
+      "monomial": [
+        2,
+        3,
+        3
+      ],
+      "value": "-5139652500079323156042610237/1429422066892800"
+    },
+    {
+      "name": "p",
+      "level": 8,
+      "component": 0,
+      "monomial": [
+        2,
+        2,
+        4
+      ],
+      "value": "-4476342748821745026257899321/1905896089190400"
+    },
+    {
+      "name": "p",
+      "level": 8,
+      "component": 0,
+      "monomial": [
+        2,
+        1,
+        5
+      ],
+      "value": "-2926631478612067598660862871/4764740222976000"
+    },
+    {
+      "name": "p",
+      "level": 8,
+      "component": 0,
+      "monomial": [
+        2,
+        0,
+        6
+      ],
+      "value": "-1077960196999364928422189243/28588441337856000"
+    },
+    {
+      "name": "p",
+      "level": 8,
+      "component": 0,
+      "monomial": [
+        0,
+        7,
+        1
+      ],
+      "value": "-32776154793730968658923221/22235454373888000"
+    },
+    {
+      "name": "p",
+      "level": 8,
+      "component": 0,
+      "monomial": [
+        0,
+        6,
+        2
+      ],
+      "value": "877459071010515511159481791/6352986963968000"
+    },
+    {
+      "name": "p",
+      "level": 8,
+      "component": 0,
+      "monomial": [
+        0,
+        5,
+        3
+      ],
+      "value": "1101115857765696621900168923/5717688267571200"
+    },
+    {
+      "name": "p",
+      "level": 8,
+      "component": 0,
+      "monomial": [
+        0,
+        4,
+        4
+      ],
+      "value": "5722872411060280174733396353/22870753070284800"
+    },
+    {
+      "name": "p",
+      "level": 8,
+      "component": 0,
+      "monomial": [
+        0,
+        3,
+        5
+      ],
+      "value": "4468377139048747865027791961/28588441337856000"
+    },
+    {
+      "name": "p",
+      "level": 8,
+      "component": 0,
+      "monomial": [
+        0,
+        2,
+        6
+      ],
+      "value": "2925550219248385321152947351/57176882675712000"
+    },
+    {
+      "name": "p",
+      "level": 8,
+      "component": 0,
+      "monomial": [
+        0,
+        1,
+        7
+      ],
+      "value": "1077576227777770840102196603/200119089364992000"
+    },
+    {
+      "name": "p",
+      "level": 8,
+      "component": 0,
+      "monomial": [
+        0,
+        0,
+        8
+      ],
+      "value": "-1077335469089820225400597883/1600952714919936000"
+    },
+    {
+      "name": "B",
+      "level": 8,
+      "component": 0,
+      "monomial": [
+        6,
+        1,
+        0
+      ],
+      "value": "8266700672320996881575890357/5717688267571200"
+    },
+    {
+      "name": "B",
+      "level": 8,
+      "component": 0,
+      "monomial": [
+        6,
+        0,
+        1
+      ],
+      "value": "18754428340801914291792181753/14294220668928000"
+    },
+    {
+      "name": "B",
+      "level": 8,
+      "component": 0,
+      "monomial": [
+        4,
+        3,
+        0
+      ],
+      "value": "-1096932818323258823225256399/317649348198400"
+    },
+    {
+      "name": "B",
+      "level": 8,
+      "component": 0,
+      "monomial": [
+        4,
+        2,
+        1
+      ],
+      "value": "-2982031949265638339801346341/238237011148800"
+    },
+    {
+      "name": "B",
+      "level": 8,
+      "component": 0,
+      "monomial": [
+        4,
+        1,
+        2
+      ],
+      "value": "-3706420371005540442929161811/381179217838080"
+    },
+    {
+      "name": "B",
+      "level": 8,
+      "component": 0,
+      "monomial": [
+        4,
+        0,
+        3
+      ],
+      "value": "-13553253623787650585075272927/5717688267571200"
+    },
+    {
+      "name": "B",
+      "level": 8,
+      "component": 0,
+      "monomial": [
+        2,
+        5,
+        0
+      ],
+      "value": "3254658097151449270287744989/4764740222976000"
+    },
+    {
+      "name": "B",
+      "level": 8,
+      "component": 0,
+      "monomial": [
+        2,
+        4,
+        1
+      ],
+      "value": "1388040224381689147532924461/190589608919040"
+    },
+    {
+      "name": "B",
+      "level": 8,
+      "component": 0,
+      "monomial": [
+        2,
+        3,
+        2
+      ],
+      "value": "5723084929716247982345362433/476474022297600"
+    },
+    {
+      "name": "B",
+      "level": 8,
+      "component": 0,
+      "monomial": [
+        2,
+        2,
+        3
+      ],
+      "value": "77035923410208110208213877/7444906598400"
+    },
+    {
+      "name": "B",
+      "level": 8,
+      "component": 0,
+      "monomial": [
+        2,
+        1,
+        4
+      ],
+      "value": "3540573955362429136156633387/952948044595200"
+    },
+    {
+      "name": "B",
+      "level": 8,
+      "component": 0,
+      "monomial": [
+        2,
+        0,
+        5
+      ],
+      "value": "461776352750941443241281167/1191185055744000"
+    },
+    {
+      "name": "B",
+      "level": 8,
+      "component": 0,
+      "monomial": [
+        0,
+        7,
+        0
+      ],
+      "value": "37660334076658076405998463/66706363121664000"
+    },
+    {
+      "name": "B",
+      "level": 8,
+      "component": 0,
+      "monomial": [
+        0,
+        6,
+        1
+      ],
+      "value": "-85746559767462858650383601/317649348198400"
+    },
+    {
+      "name": "B",
+      "level": 8,
+      "component": 0,
+      "monomial": [
+        0,
+        5,
+        2
+      ],
+      "value": "-6366437255845269829843627189/9529480445952000"
+    },
+    {
+      "name": "B",
+      "level": 8,
+      "component": 0,
+      "monomial": [
+        0,
+        4,
+        3
+      ],
+      "value": "-154173327357608484126408589/142942206689280"
+    },
+    {
+      "name": "B",
+      "level": 8,
+      "component": 0,
+      "monomial": [
+        0,
+        3,
+        4
+      ],
+      "value": "-564478204438385778387467493/635298696396800"
+    },
+    {
+      "name": "B",
+      "level": 8,
+      "component": 0,
+      "monomial": [
+        0,
+        2,
+        5
+      ],
+      "value": "-461736666891823212585052487/1191185055744000"
+    },
+    {
+      "name": "B",
+      "level": 8,
+      "component": 0,
+      "monomial": [
+        0,
+        1,
+        6
+      ],
+      "value": "-2000717549947333797175651337/28588441337856000"
+    },
+    {
+      "name": "B",
+      "level": 8,
+      "component": 0,
+      "monomial": [
+        0,
+        0,
+        7
+      ],
+      "value": "60657163302553/374277120"
+    },
+    {
+      "name": "B",
+      "level": 8,
+      "component": 1,
+      "monomial": [
+        7,
+        0,
+        0
+      ],
+      "value": "-852969848151279246480953287935909/671688605726408704000"
+    },
+    {
+      "name": "B",
+      "level": 8,
+      "component": 1,
+      "monomial": [
+        5,
+        2,
+        0
+      ],
+      "value": "-2832065374446077137957735007/1191185055744000"
+    },
+    {
+      "name": "B",
+      "level": 8,
+      "component": 1,
+      "monomial": [
+        5,
+        1,
+        1
+      ],
+      "value": "-12058111971435585476095968481/2382370111488000"
+    },
+    {
+      "name": "B",
+      "level": 8,
+      "component": 1,
+      "monomial": [
+        5,
+        0,
+        2
+      ],
+      "value": "-20937327979356357527720104757/9529480445952000"
+    },
+    {
+      "name": "B",
+      "level": 8,
+      "component": 1,
+      "monomial": [
+        3,
+        4,
+        0
+      ],
+      "value": "2719331956820527549332543869/1905896089190400"
+    },
+    {
+      "name": "B",
+      "level": 8,
+      "component": 1,
+      "monomial": [
+        3,
+        3,
+        1
+      ],
+      "value": "194423845855011815139540961/19853084262400"
+    },
+    {
+      "name": "B",
+      "level": 8,
+      "component": 1,
+      "monomial": [
+        3,
+        2,
+        2
+      ],
+      "value": "3817586464502131260620083889/317649348198400"
+    },
+    {
+      "name": "B",
+      "level": 8,
+      "component": 1,
+      "monomial": [
+        3,
+        1,
+        3
+      ],
+      "value": "9861439797121600780211670433/1429422066892800"
+    },
+    {
+      "name": "B",
+      "level": 8,
+      "component": 1,
+      "monomial": [
+        3,
+        0,
+        4
+      ],
+      "value": "1417481971763306971832976323/1143537653514240"
+    },
+    {
+      "name": "B",
+      "level": 8,
+      "component": 1,
+      "monomial": [
+        1,
+        5,
+        1
+      ],
+      "value": "-257184721110216095652842851/158824674099200"
+    },
+    {
+      "name": "B",
+      "level": 8,
+      "component": 1,
+      "monomial": [
+        1,
+        4,
+        2
+      ],
+      "value": "-6366124940408909847338653429/1905896089190400"
+    },
+    {
+      "name": "B",
+      "level": 8,
+      "component": 1,
+      "monomial": [
+        1,
+        3,
+        3
+      ],
+      "value": "-154169332935527053673912629/35735551672320"
+    },
+    {
+      "name": "B",
+      "level": 8,
+      "component": 1,
+      "monomial": [
+        1,
+        2,
+        4
+      ],
+      "value": "-1693477749603214324963917679/635298696396800"
+    },
+    {
+      "name": "B",
+      "level": 8,
+      "component": 1,
+      "monomial": [
+        1,
+        1,
+        5
+      ],
+      "value": "-461776352750941443241281167/595592527872000"
+    },
+    {
+      "name": "B",
+      "level": 8,
+      "component": 1,
+      "monomial": [
+        1,
+        0,
+        6
+      ],
+      "value": "-2000298139747880658703487357/28588441337856000"
+    },
+    {
+      "name": "B",
+      "level": 8,
+      "component": 2,
+      "monomial": [
+        7,
+        0,
+        0
+      ],
+      "value": "9065060231252366945546460420673997/12090394903075356672000"
+    },
+    {
+      "name": "B",
+      "level": 8,
+      "component": 2,
+      "monomial": [
+        5,
+        2,
+        0
+      ],
+      "value": "-4549310718677186848893868973/1905896089190400"
+    },
+    {
+      "name": "B",
+      "level": 8,
+      "component": 2,
+      "monomial": [
+        5,
+        1,
+        1
+      ],
+      "value": "-18676980366036367304217571729/4764740222976000"
+    },
+    {
+      "name": "B",
+      "level": 8,
+      "component": 2,
+      "monomial": [
+        5,
+        0,
+        2
+      ],
+      "value": "-279013182056930367320675553/198530842624000"
+    },
+    {
+      "name": "B",
+      "level": 8,
+      "component": 2,
+      "monomial": [
+        3,
+        4,
+        0
+      ],
+      "value": "4460904599761392576966197441/1905896089190400"
+    },
+    {
+      "name": "B",
+      "level": 8,
+      "component": 2,
+      "monomial": [
+        3,
+        3,
+        1
+      ],
+      "value": "154490598124761015600759781/19058960891904"
+    },
+    {
+      "name": "B",
+      "level": 8,
+      "component": 2,
+      "monomial": [
+        3,
+        2,
+        2
+      ],
+      "value": "308054334142633000886369423/29779626393600"
+    },
+    {
+      "name": "B",
+      "level": 8,
+      "component": 2,
+      "monomial": [
+        3,
+        1,
+        3
+      ],
+      "value": "1769835615380327108196389347/357355516723200"
+    },
+    {
+      "name": "B",
+      "level": 8,
+      "component": 2,
+      "monomial": [
+        3,
+        0,
+        4
+      ],
+      "value": "615302304444341634143933749/952948044595200"
+    },
+    {
+      "name": "B",
+      "level": 8,
+      "component": 2,
+      "monomial": [
+        1,
+        6,
+        0
+      ],
+      "value": "-309233191652923120791609353/1191185055744000"
+    },
+    {
+      "name": "B",
+      "level": 8,
+      "component": 2,
+      "monomial": [
+        1,
+        5,
+        1
+      ],
+      "value": "-3254658097151449270287744989/2382370111488000"
+    },
+    {
+      "name": "B",
+      "level": 8,
+      "component": 2,
+      "monomial": [
+        1,
+        4,
+        2
+      ],
+      "value": "-154121515262760215143598977/47647402229760"
+    },
+    {
+      "name": "B",
+      "level": 8,
+      "component": 2,
+      "monomial": [
+        1,
+        3,
+        3
+      ],
+      "value": "-1693348306341195372450690479/476474022297600"
+    },
+    {
+      "name": "B",
+      "level": 8,
+      "component": 2,
+      "monomial": [
+        1,
+        2,
+        4
+      ],
+      "value": "-461728109885694494961858887/238237011148800"
+    },
+    {
+      "name": "B",
+      "level": 8,
+      "component": 2,
+      "monomial": [
+        1,
+        1,
+        5
+      ],
+      "value": "-2000714661915215297421513737/4764740222976000"
+    },
+    {
+      "name": "d",
+      "level": 8,
+      "component": 0,
+      "monomial": 6,
+      "value": "9128693606476428042072027746069453/863599635933954048000"
+    }
+  ],
+  "scope": "Exact rational finite jet; not a field or formal germ."
+}

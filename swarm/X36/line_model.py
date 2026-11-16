@@ -81,6 +81,39 @@ class LineModel(SyzygyModel):
         return info
 
 
+class WLineModel(LineModel):
+    def __init__(self,*args,**kwargs):
+        super().__init__(*args,**kwargs)
+        self.retain_level=4
+
+    def line_conditions(self,lev):
+        if lev<3:return []
+        R,f=self.raw(lev);G=R.dot(f['B'],R.grad(f['F']))
+        return [v for j in (1,2) for m,v in R.d(G,j).items()
+                if m[1:]==(0,0) and m[0]<=lev-3 and v]
+
+    def targets(self):
+        _,f=self.raw(2);z=self.ctx.constant(0)
+        alpha=f['B'][0].get((0,1,0),z)
+        beta=f['B'][0].get((0,0,1),z)
+        q=2*f['p'].get((0,2,0),z)
+        out=dict(cylinder_cone=alpha*alpha+beta*q)
+        # For p_x(0)=1, the finite cylinder matching equations are
+        # H_x+H^2=0 and B_ab=H_ab(B_x-H B0), H=p_ab/p_x.
+        R,f=self.raw(3);p=f['p'];B=f['B']
+        H=[[R.d(R.d(p,i),j).get((0,0,0),z) for j in (1,2)] for i in (1,2)]
+        px2=R.d(R.d(p,0),0).get((0,0,0),z)
+        V=[R.d(B[i],0).get((0,0,0),z)-H[i-1][1] for i in (1,2)]
+        for ai,i in enumerate((1,2)):
+            for aj,j in enumerate((1,2)):
+                if j<i:continue
+                hprime=R.d(R.d(R.d(p,i),j),0).get((0,0,0),z)-px2*H[ai][aj]
+                out[f'riccati_{i}{j}']=hprime+sum(H[ai][k]*H[k][aj] for k in (0,1))
+                for k in (1,2):
+                    out[f'match_B{k}_{i}{j}']=R.d(R.d(B[k],i),j).get((0,0,0),z)-H[ai][aj]*V[k-1]
+        return out
+
+
 def write_test(M,stem,target=None,rank=False):
     eq=list(M.eqs); names=list(M.names); extras=[]
     if target is not None and target: extras.append(('T',target))
@@ -117,13 +150,27 @@ def main():
     ap.add_argument('--prime',type=int,default=32003)
     ap.add_argument('--pars',default='1,0,1,0,0,0,0')
     ap.add_argument('--free',default='');ap.add_argument('--tag',default='B')
+    ap.add_argument('--mode',choices=['B','R'],default='B')
     ap.add_argument('--solve',type=int,default=0);ap.add_argument('--rank',action='store_true')
     ap.add_argument('--compat-final',action='store_true',help='Final MHS compatibility only; line constraints stop at L-3')
     ap.add_argument('--solve-final-only',action='store_true')
+    ap.add_argument('--tests',default='',help='Comma-separated target names; default all')
+    ap.add_argument('--zero-param',action='store_true',help='In mode B set q=r-delta-(c1-d)/c-c*(2alpha-c-d), including free parameters')
     ap.add_argument('--cap',type=int,default=1500000)
     args=ap.parse_args();assert re.fullmatch(r'[A-Za-z0-9_-]+',args.tag)
-    M=LineModel(args.stage,args.pars.split(','),args.prime,list(filter(None,args.free.split(','))))
-    assert not any(M.residual(2,True)[1]);assert not M.line_conditions(2),'Z2 must have normalized t=0'
+    cls=LineModel if args.mode=='B' else WLineModel
+    M=cls(args.stage,args.pars.split(','),args.prime,list(filter(None,args.free.split(','))))
+    if args.zero_param:
+        assert args.mode=='B' and 'q' not in M.free
+        _,f=M.raw(2);z=M.ctx.constant(0)
+        c=f['cv'][0];c1=f['cv'].get(1,z);d=f['dv'].get(0,z)
+        alpha=f['B'][0].get((0,1,0),z);delta=f['B'][2].get((1,0,0),z)
+        r=2*f['p'].get((2,0,0),z)
+        q=r-delta-(c1-d)/c-c*(2*alpha-c-d)
+        for j,col in enumerate(M.S.cols):
+            if col[0]=='p' and M.S.R.mons[col[3]]==(0,2,0):M.X[j]=q*M.scalar('1/2')
+        M.history.append(dict(zero_strain_parameterization='q=r-delta-(c1-d)/c-c*(2alpha-c-d)',q=str(q)))
+    assert not any(M.residual(2,True)[1]);assert not M.line_conditions(2),'Z2 must have normalized t=0 in mode B'
     records=[]
     for lev in range(3,args.stage+1):
         if args.compat_final and lev==args.stage:
@@ -135,6 +182,7 @@ def main():
         targets=M.targets()
         item=dict(stage=lev,targets={k:str(v) for k,v in targets.items()},W=str(M.W()),tests={})
         for name,target in targets.items():
+            if args.tests and name not in args.tests.split(','):continue
             ss=str(stem)+'_'+name;meta=write_test(M,ss,target,args.rank)
             if args.solve and (not args.solve_final_only or lev==args.stage) and meta['bytes']<1900000 and args.prime:
                 ts=time.monotonic()

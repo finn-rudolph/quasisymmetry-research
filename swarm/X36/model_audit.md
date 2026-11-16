@@ -43,10 +43,20 @@ so no missing higher coefficient can influence the retained constraints.
 `line_step(L)` performs a full symbol solve even at the last stage,
 then appends the line equations and applies only constant pivots.
 Using X32's final-cokernel shortcut here would omit new line equations;
-the implementation correctly avoids it. Assuming X32's accepted
+the default implementation correctly avoids it. Assuming X32's accepted
 symbol and syzygy equivalence, the resulting model is equivalent to
 the original invariant stage `L` plus the degree `0..L-2` line strain
 conditions, with all higher coefficients at that stage retained.
+
+The later `--compat-final` option intentionally uses the full MHS
+cokernel at its final stage, with line constraints only through `L-3`.
+This is a weaker finite model: every actual field with zero strain on
+the line still projects into it. Consequently a target-vanishing result
+for this weaker model is sufficient for the field base case, while a
+nonunit result cannot be reported as a completion with line strain
+through `L-2`. Its full final-level coordinates are existentially
+quantified by the cokernel; saved high `X` placeholders are not zeros
+imposed on the unknown jet.
 
 ## 3. Targets
 
@@ -92,3 +102,71 @@ the line equations are appended. The actual `equation_count`, saved
 equations and separate `line=True` log record contain the post-line
 data. This does not change the equations; summaries should use the
 post-line record to avoid a misleading equation count.
+
+## 5. Exact rational counterexample at stage six
+
+**Computer-assisted proposition.** In the real second-jet slice
+`(c,alpha,delta,d,c1,r,q)=(1,0,1,0,0,0,0)`, the stage-six base-case
+assertion is false, even with `W!=0` and nonzero total-pressure
+gradient. There is an exact rational invariant stage-six MHS jet
+whose normalized strain vanishes along the line through degree four,
+but `v|_line''=(-120,6)` in its `(y,z)` components. Its `W` is `24`
+and `(p+F/2)'(0)=beta=2`.
+
+**Finite proof and certificate.** `low_stage_counterexample.py`
+constructs X32's complete constant-symbol model over Q and appends
+the polynomial line conditions (1) at each stage three through six.
+The final second retained compatibility equation is
+
+    a c+5 b c-7 c^2+a+19 b-42 c-63=0,
+    a=k3v1, b=k3v2, c=k3v3.
+
+Here the temporary scalar `c=k3v3` is unrelated to `C(0)=1`.
+Choose `k3v1=63`, `k4v3=54171/59`, and all other remaining free
+coordinates zero. Direct rational evaluation makes every retained
+compatibility equation zero. Substitution in the rational reconstructed
+jet gives the complete coefficient list in
+`runs/Bbasic_Q_L6_counterexample.json` (ordinary Taylor coefficients).
+
+For an independent residual check, the script converts this list into
+M19's original `Cart` system with `ExactRing` rational coefficients;
+it does not use the cleared or reduced rows for this check. All 231
+original stage-six rows vanish exactly. It separately constructs
+`u=(CB+grad p cross B)/F` and `kappa=(C'-D)/C` in the original series
+ring and checks all ten coefficients of
+
+    partial_i u_j+partial_j u_i
+        -kappa(u_i partial_j p+u_j partial_i p),
+    (i,j)=(x,y),(x,z), degree x^0 through x^4.
+
+Each is exactly zero. Since `a` is a formal unit, these are precisely
+the desired line-strain coefficients. Finally formula (2) gives
+`v_yxx=-120`, `v_zxx=6`, and the independent original-series construction
+of `1/a=1-kappa(0)p+(kappa(0)^2-kappa_p(0))p^2/2+O(p^3)` gives the
+same two numbers. The cross-product definition gives `W=24`.
+These finite rational substitutions certify every assertion; no
+floating-point tolerance or modular-to-Q inference is used. QED.
+
+This is a finite jet, not a formal or analytic field. In fact the
+specific third and fourth jet just displayed has no stage-seven
+extension: with all those low coefficients fixed and every level
+five through seven coefficient free, the exact model reduces to the
+constant equation `1=0` (`low_stage7_probe.py`,
+`runs/low_stage7_probe.txt`). That stronger nonextension claim is
+restricted to the full specified low jet, not to its second jet.
+
+**Stronger stage-seven counterexample.** Keeping the same third jet
+(`k3v1=63`, other surviving `k3v*=0`) while leaving the fourth jet free
+does admit stage-seven continuations. Exact constant-pivot elimination
+leaves no retained equations and seventeen free coordinates. Setting
+those seventeen coordinates to zero gives the rational coefficient list
+`runs/Bbasic_Q_L7_counterexample.json`. The command
+
+    swarm/sw run X36 swarm/X36/low_stage_counterexample.py --stage7
+
+independently verifies all 364 original M19 rows, the twelve line-strain
+coefficients through degree five, both target values `(-120,6)`, and
+`W=24`, all over Q. Thus the same finite proof establishes that
+`B_p(7)` is false, and any valid universal base stage must be at least
+eight. The fourth jet differs from that in the preceding stage-six
+example, so this does not conflict with its fixed-fourth-jet obstruction.

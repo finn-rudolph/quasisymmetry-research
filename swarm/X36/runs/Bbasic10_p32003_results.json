@@ -61,5 +61,27 @@
     },
     "W": "8*k3v3 + 24",
     "tests": {}
+  },
+  {
+    "stage": 10,
+    "targets": {
+      "vyxx": "32001*k3v1 + 2*k3v2 + 2*k3v3 + 6",
+      "vzxx": "32001*k3v2 + 2*k3v3 + 6"
+    },
+    "W": "8*k3v3 + 24",
+    "tests": {
+      "vyxx": {
+        "returncode": 124,
+        "seconds": 90.06680369700189,
+        "unit": false,
+        "answer": ""
+      },
+      "vzxx": {
+        "returncode": 124,
+        "seconds": 90.05513815900485,
+        "unit": false,
+        "answer": ""
+      }
+    }
   }
 ]
