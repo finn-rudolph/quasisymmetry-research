@@ -1,0 +1,32 @@
+general supports (d = 2, e = 1)
+  E1[2] = Z0_t Y2_t + H1_t^2: OK
+  E1[1] = Z0_t Y1_t + Zm1_t Y2_t + 2 H0_t H1_t: OK
+  E2[3] = Y2_t Z1 + 4 H1_t H2: OK
+  E2[2] = Y1_t Z1 + 2 Z0_t Y2 + 2 H1_t H1 + 4 H0_t H2: OK
+case B: Y2 = -mu^2 Z0 + s2, H1 = -mu Z0 + s1, mu = -4 H2/Z1
+  E2[3] = 0: OK
+  E1[2] = 0: OK
+  E2[2] = Y1_t Z1 + 2 (s2 - mu s1) Z0_t + 4 H2 H0_t: OK
+  E1[1] = Z0_t (Y1_t - mu^2 Zm1_t - 2 mu H0_t): OK
+case A: Z1 = Ym1 = H2 = Hm2 = 0, H1 = kap Y2, Z0 = s0 - kap^2 Y2 (and conjugates)
+  E1[2] = 0: OK
+  E2[2] = 0: OK
+  E1[1] = Y2_t (Zm1_t - kap^2 Y1_t + 2 kap H0_t): OK
+  E2[1] = -Y2_t (Zm1 + kap^2 Y1) + 2 Y2 (Zm1_t + kap H0_t): OK
+  E1[0] = (1 + kap kapb)^2 Y2_t Zm2_t + Zm1_t Y1_t + H0_t^2: OK
+case A, static Zm1, Y1, H0 with Zm1 = -kap^2 Y1
+  E1[1] = 0: OK
+  E2[1] = 0: OK
+  E1[2] = 0: OK
+  E2[2] = 0: OK
+  E1[3] = 0: OK
+  E2[3] = 0: OK
+  E1[4] = 0: OK
+  E2[4] = 0: OK
+  E2[0] = 2 (1 + kap kapb)(Zm2_t Y2 - Y2_t Zm2): OK
+null coordinates
+  cross component 0: OK
+  cross component 1: OK
+  cross component 2: OK
+  dot: OK
+ALL OK
