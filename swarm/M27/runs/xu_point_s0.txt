@@ -1,0 +1,12 @@
+== stage 10 second jet (0,-1,1,2,-2) p=32003
+alpha_y = 23272*k3v3^2 + 11638*k3v1 + 14553*k3v3 | alpha_z = 2*k3v3 | W = 31991
+TEST ux_110 {"rc": 0, "seconds": 3.3, "unit": true, "leading": "[1]:"}
+TEST ux_101 {"rc": 0, "seconds": 2.1, "unit": true, "leading": "[1]:"}
+== stage 10 second jet (0,2,1,-3,3) p=65521
+alpha_y = 31202*k3v3^2 + 34321*k3v1 + 21831*k3v3 | alpha_z = 2*k3v3 | W = 20
+TEST ux_110 {"rc": 0, "seconds": 2.7, "unit": true, "leading": "[1]:"}
+TEST ux_101 {"rc": 0, "seconds": 3.4, "unit": true, "leading": "[1]:"}
+== stage 9 second jet (0,1,1,-2,2) p=32003
+alpha_y = 8731*k3v3^2 + 11638*k3v1 + 17450*k3v3 | alpha_z = 2*k3v3 | W = 12
+TEST ux_110 {"rc": 0, "seconds": 5.4, "unit": false, "leading": "[T2^1,T^1*k3v3^2,T^1*k4v3^1*k3v3^1,T^1*k3v3^1*k3v1^1*k3v0^1,T^1*k4v0^1*k3v3^1*k3v0^1,T^1*k4v1^1*k3v3^1*k3v0^1,k6v0^1*k5v0^1*k4v0^1*k3v0
+TEST ux_101 {"rc": 0, "seconds": 4.2, "unit": false, "leading": "[T2^1,T^1*k3v3^1,T^1*k4v3^1*k3v1^1,k3v3^3,T^1*k3v1^2*k3v0^1,k4v3^1*k3v3^2*k3v0^1,T^1*k6v0^1*k4v1^1*k3v0^1,T^2*k4v1^1*k3v0^1,k4v3^3*k3v0

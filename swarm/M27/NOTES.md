@@ -116,3 +116,8 @@ fx*.py (Lemma F). msolve only via msrun.sh from the plain shell; kill processes 
 - 12:55 (ii-b) on the line 16h0+g0 = 0, stage 10, p = 65521 (ax9_post.py --n2zero 1 --g0 '*-16'): target s1: [1] (149 s, 2.3 GB);
   target s2: msolve killed at 3.1 GB after 2 h 8 min (no answer): cluster job AXPA. (A blocking wait on this run cost two hours.)
 - 13:00 axb_loci.sh 32009 (runs/axb_loci.txt): generic [1]; h0 = 0: all targets identically zero; 8h0+g0 = 0: [1]; C3 = 0: [1].
+- 14:50 After the two-hour gap: axb_loci.sh was stuck on an msolve that ignored SIGTERM (msrun.sh now uses timeout -k 10);
+  killed. Guard points of (ii-b) on the lines 8h0+g0 = 0 and 16h0+g0 = 0 (h0 = +-24920, +-31174 mod 65521): (ii) decided on
+  the four slices (ax_sweep.txt). xu_point_s0.py (copy of M22's point_s0.py, (chi,u) jet model, no line conditions):
+  alpha_y, alpha_z in the radical at stage 10 on three axis-type zero-strain second jets (two primes), not at stage 9
+  (runs/xu_point_s0.txt): independent confirmation of (AX)(ii-a) on slices. Bulletin: no cluster answers yet (14:47).

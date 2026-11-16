@@ -6,7 +6,7 @@ in=$1; to=${2:-600}; maxgb=${3:-3}; g=${4:-2}; th=${5:-8}; cores=${6:-4-11}
 out=$in.out
 rm -f "$out"
 t0=$(date +%s)
-taskset -c "$cores" timeout "$to" msolve -g "$g" -t "$th" -f "$in" -o "$out" > /dev/null 2>&1 &
+taskset -c "$cores" timeout -k 10 "$to" msolve -g "$g" -t "$th" -f "$in" -o "$out" > /dev/null 2>&1 &
 pid=$!
 peak=0
 while kill -0 $pid 2>/dev/null; do

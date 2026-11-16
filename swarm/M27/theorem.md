@@ -217,7 +217,15 @@ parameters symbolic already at nominal stage 9 (Section 4); (i) and (ii-a) need 
   g, h, 16h + g, 8h + g, 192 h^3 - 72 h^2 g - 17 h g^2 - g. On the guard lines: h = 0: all targets vanish identically;
   8h + g = 0: `[1]`; 16h + g = 0: not decided at stage 9 (the slice (1, -16) is decided at stage 10).
   So, mod p and for generic (h, g): s(x0) = 0 and U(x0) = 0 already imply the hypothesis of Lemma F.
-- Parametric versions of the remaining parts (U(x0) = 0 itself, and s(x0) = 0): cluster jobs (`cluster/README.md`); `result.md`.
+  Both primes (65521, 32009) for the generic part and the loci h = 0, 8h + g = 0, C3 = 0 (`axb_loci.sh`, `runs/axb_loci.txt`);
+  the sub-guard points on the guard lines (four points mod 65521) are decided on slices. On the line 16h + g = 0 at stage 10
+  (`ax9_post.py --n2zero 1 --g0 '*-16'`): target s_1 `[1]`; target s_2 exceeded 3 GB (cluster job AXPA).
+- Independent model: in the (chi, u) jet model of X29 / M22 (`xu_point_s0.py`, a copy of M22's `point_s0.py`; no line
+  conditions) the Killing 2-jet (alpha_y = alpha_z = 0, i.e. U(x0) = 0) lies in the radical at stage 10 over the axis-type
+  zero-strain second jets (0,1,1,-2,2), (0,-1,1,2,-2) (p = 32003) and (0,2,1,-3,3) (p = 65521), and not at stage 9
+  (`runs/xu_point_s0.txt`): the same answers as M25's engine, at the same stages.
+- Parametric versions of the remaining parts (U(x0) = 0 itself, and s(x0) = 0): generated locally for part (ii)
+  (`ax9_post.py`: 25 conditions in 11 variables, guards g, h, 8h + g), msolve on the cluster (jobs AXP2, AXP1, AX; `cluster/README.md`).
 
 ## 5. The line statements (U) and (S) depend on the levels 1 and 3 only (CLAIM, slices)
 
