@@ -36,3 +36,19 @@ second jets; parametric elimination can.
    reconstruction where it gives guarantees), produce it for the slices and, if possible, the parametric result.
 4. Write `swarm/X29/NOTES.md`, `swarm/X29/theorem.md` for proved statements, `swarm/X29/result.md` with each claim's
    evidence level. Finite jets are not fields: say so.
+
+## Restart (15 Nov evening, after the Codex usage-limit stop)
+
+Your previous session was cut off at 16:32 by the Codex usage limit; the orchestrator committed its work (f143f25) and
+refereed it (`swarm/ORCH/referee_round3.md`, section X29: the exact-Q exclusion at (0,1,1,2,1) and the s = 0 Killing
+continuations accepted; the mod-p slices are CLAIMs). This is a fresh session with no memory of the old one: read
+`swarm/X29/NOTES.md` completely and that referee section, check `swarm/X29/runs/` for runs that were killed mid-way,
+and continue from the recorded next steps. Do not redo finished work.
+
+Priorities: (1) the non-zero-strain locus: the parametric elimination (one parameter freed at a time) ran out of
+memory at stage 11 under the 4 GB cap, so reduce the model first (eliminate the linear variables, use the compact
+model, smaller charts, or a dual linear-algebra certificate per line as for (0,1,1,2,1)); (2) the h = 0 slice and the
+other strata; (3) Q certificates for the mod-p slices. The memory rule is unchanged (at most 4 GB, one heavy job).
+
+New lane alongside you: M22 (Claude) works on what your sweep leaves, zero strain along the whole symmetry line. Post
+each result on the bulletin promptly so M22 can use it, and read its lines (`swarm/sw read X29`).

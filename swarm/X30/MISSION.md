@@ -36,3 +36,18 @@ order in eps; what is missing is a characteristic-zero certificate, and every ot
    includes sigma), and the resonant beta branches X28 set aside.
 4. Write `swarm/X30/NOTES.md`, `swarm/X30/theorem.md` for proved statements, `swarm/X30/result.md` with each claim's
    evidence level (exact over Q / exact mod p at several primes / numerical). Formal expansions are not fields: say so.
+
+## Restart (15 Nov evening, after the Codex usage-limit stop)
+
+Your previous session was cut off at 16:32 by the Codex usage limit; the orchestrator committed its work (4225281) and
+refereed it (`swarm/ORCH/referee_round3.md`, section X30: the eta = +-1 mode-2 theorem accepted, exact over Q; the
+all-eta partial results accepted in outline). This is a fresh session with no memory of the old one: read
+`swarm/X30/NOTES.md` completely and that referee section, check `swarm/X30/runs/` for runs that were killed mid-way,
+and continue from the recorded next steps. Do not redo finished work.
+
+Priorities: (1) task 2, the generic all-eta system (and the Z0 / generic-h charts that timed out); (2) modes 3 and 4;
+(3) asymmetric bases and the resonant beta branches. The memory rule is unchanged (at most 4 GB, one heavy job).
+
+New lane alongside you: M23 (Claude) looks for a general (Fredholm / sign) argument for X28's axis conditions about a
+genuinely 3D axis and will use your nearly circular results as a test case. Post each result on the bulletin promptly
+and read its lines (`swarm/sw read X30`).
