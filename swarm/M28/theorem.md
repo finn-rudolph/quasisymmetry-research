@@ -18,7 +18,9 @@ with force balance (B.grad)B = grad P, P := p(psi) + b(psi,t)/2 (vacuum and forc
 
 - (H1) the equilibrium is real-analytic; c != 0 (C = u.B != 0);
 - (H2) |B| is not constant along the field lines (P_t = b_t/2 is not identically zero);
-- (H3) the flux tori are compact embedded surfaces;
+- (H3) the flux tori are compact embedded surfaces in R^3, so X is 2 pi-periodic in theta as a map into R^3 (in a
+  periodic cylinder the u-orbits of a helical equilibrium are not closed and the statements below change: Corollary
+  Q1 would then allow screw motions);
 - (D)  (only where stated) a dense set of flux tori carries a dense field line.
 
 "Axisymmetric" means: u is the rotation field about a fixed line (then B, p are invariant under these rotations).

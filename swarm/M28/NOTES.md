@@ -77,7 +77,46 @@ Rellich / Pohozaev identities) were tried on paper: Rellich identities with inva
 
 ## 2. Exact structures found (hand-derived; to be machine-checked where marked)
 
-(to be filled as they are verified)
+All by hand (short proofs); none is used in theorem.md except G0. They are recorded because they are the natural
+raw material for a global argument, and to show where such an argument stops.
+
+- **G0 (Newton form).** X_tt = grad P = DX x X_theta, D = P_t d_psi - P_psi d_t (theorem.md Lemma N). The invariant frame
+  E = (X_psi, X_theta, X_t) solves the Jacobi equation E_tt = Hess P(X) E along field lines and E_theta = (grad u) E
+  along u-orbits (monodromy 1). In vacuum the Gram matrix g = E^T E obeys g_tt = g_t g^-1 g_t / 2 + Hess F(E_i, E_j).
+- **G1 (what the unknown is).** (mu, B, alpha = B^flat) are u-invariant; a compatible metric is a conformal structure
+  on B-perp = ker alpha, a section of an H^2-bundle; the t-row slice {g : g e_t = (W, c, b), det g = 1} is totally
+  geodesic in SL(3)/SO(3). u Killing <=> the structure is theta-independent <=> (vacuum) the flow of u maps the level
+  surfaces of chi conformally onto each other. For J.B != 0, (B-perp, rotation by 90 degrees) is a CR structure and
+  u is Killing iff it is an infinitesimal CR automorphism. (M20 has the H^2 picture.)
+- **G2 (two averaged metrics).** For theta-averages <.> along a u-orbit of the frame components: g-hat := <g> and
+  g-check := <g^-1>^-1 are u-invariant, both have t-row (W, c, b), and g-hat >= g-check (operator convexity of the
+  inverse), det g-hat >= 1 >= det g-check, with equality iff g is constant on the orbit, i.e. iff u is Killing there.
+  For invariant f: <Laplace f> = d_a(<g^{ab}> d_b f): invariant functions only see g-check. g-hat is the metric induced
+  by the equivariant map x -> (theta -> X(phi_theta x)) of the region into L^2(S^1; R^3), where u becomes the
+  restriction of the linear Killing field d/dtheta. Joint convexity of (g, V) -> tr(g^-1 V g^-1 V) gives, in vacuum,
+  d_a(<g^{ab}> d_b F) >= 2 |Hess_{g-hat} chi|^2_{g-hat}. All these inequalities bound the non-symmetry from BELOW only.
+- **G3 (vector area).** A(psi,t) := (1/2) oint X x X_theta dtheta satisfies d_t A = -2 pi <grad psi>, d_psi A = 2 pi <grad t>
+  (ribbon formula). Isoperimetric: oint |u|^2 dtheta >= 2 |A|, equality iff the orbit is a uniformly traversed round
+  circle. Force and torque balance of a flux torus read, for a QS field, int A d_t P dt = 0 and
+  int (oint |X|^2 dX) d_t P dt = 0 over a period of t (because P depends on (psi, t) only).
+- **G4 (integral identities tried; all vacuous or sign-indefinite).** Orbit averages of S(V, W) for invariant V, W
+  vanish (trivial). Rellich identities for the Maxwell stress T with the invariant fields: T : grad u = 0,
+  T : grad(B/|B|^2) = 0 (trivial). Null Lagrangians of v in V(B): int |S|^2 = (1/2) int |omega|^2 - oint II(u,u) and
+  int omega.S omega = boundary term (no sign: S has eigenvalues (sigma, -sigma, 0)). The mean-configuration trick
+  (two solutions X, X' with the same data: D = X' - X is a field on M = (X + X')/2 with S_D M_t = 0 exactly and
+  div D = -(1/16) omega_D . S_D omega_D) has no convexity to feed on. Second derivatives in theta of Bochner's formula
+  are theta-derivatives of identities. M20's hyperbolic convexity needs the sign of the forcing a_c, which is not
+  available.
+- **G5 (why R2 stops).** Every lower bound above is sharp exactly at symmetric solutions; a proof needs ONE upper
+  bound on <|u|^2> (or on <g^{tt}>), i.e. an extremal characterisation of u or of psi. The quasisymmetric
+  Grad-Shafranov equation (BKM) is variational in psi only for a GIVEN Killing u; for non-Killing u it carries the
+  extra terms 2 S(u, grad psi) + C u.curl u. Flatness enters the kinematic identities only through integrability
+  conditions that are five generations deep (certified real non-symmetric jets exist through stage 9: X3, X12), so no
+  pointwise identity of order <= 8 can give the bound; an integral identity is not excluded by this, but none was
+  found, in agreement with M4, M20, M23.
+- **G6 (vacuum, R6).** A vacuum field with a flux torus T is the harmonic field of the domain bounded by T (unique up
+  to scale): the problem is a Serrin-type overdetermined problem for the domain. F = |B|^2 is subharmonic,
+  d_n F = 2 F II_T(b, b) on T. No moving-plane direction, no comparison principle for the (chi, psi) system.
 
 ## 3. Work log
 
