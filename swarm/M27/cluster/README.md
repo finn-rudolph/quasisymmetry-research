@@ -74,3 +74,8 @@ in the lane's 3 GB.
 | AXP1 | `python3 swarm/M27/ax9_post.py --L 10 --p 65521 --s0 sym --tag AXP1_p65521`, then `msolve -g 2` on `..._base.ms` (three parameters; generator untested locally, expect a few GB and < 1 h) | `[1]`: part (i) |
 
 If AXP2 / AXP1 run, AXL2 / AXL1 (same statements through `ax8_lazy.py`, 160G generator) and AXA are redundant.
+
+Guard line 16 h0 + g0 = 0 of the sub-case U(x0) = 0 (the only locus of that sub-case not decided locally; one parameter):
+`python3 swarm/M27/ax9_post.py --L 10 --p 65521 --n2zero 1 --g0 '*-16' --tag AXPA_p65521` (15 s), then `msolve -g 2` on
+`swarm/M27/runs/AXPA_p65521_L10_{s1v,s2v}.ms` (9 variables, 28 equations of at most 1142 terms; more than 2 GB locally):
+expected `[1]` for both.

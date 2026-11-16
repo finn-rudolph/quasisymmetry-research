@@ -1,23 +1,30 @@
 # M27 notes: the finite statements (P_G), (U), (S), (R*) by structure
 
-**Status (16 Nov 11:40):**
-- **PROVED (theorem.md Lemma F; exact symbolic identities + hand argument + check on the nonlinear equations):** unique
-  continuation at an axis-type point. If (k,h,a,g) solve M25's levels 1 and 3 (R1, T11, D11) near x0 with a(x0) = 0,
-  k(x0) g(x0) != 0, and s, U vanish to 2nd order at x0, then s = U = 0 identically. Indicial factors are universal
-  ((j-2)(j-1)j(j+1)(j+2)), no parameter resonances, no condition on h(x0), a'(x0).
-- **Theorem A (proved implication):** Theorem 1 of M24 (elliptic axis) follows from ONE pointwise statement at the axis
-  crossing: (AX) = "at an axis-type second jet with W != 0, nominal stage 10 forces s = s' = 0, U = U' = 0 at the point".
-  (P_G), (U), (S) are not needed for Theorem 1. (AX): 3 parameters (h,g,s) for s = 0, then 2 parameters (h,g).
-- (AX) evidence (CLAIM, mod p): s = 0 forced (M25: slices, one s-line); given s = 0 all of s_1..s_6, U_0..U_5 in the radical
-  at stage 10 on 5 slices (4 at two primes). Parametric runs: in progress (ax2_par.py; h symbolic generated).
-- Other findings (CLAIMs unless said): (U), (S) decided by levels 1, 3 alone at nominal stage 11 (slices); umbilic hidden
-  condition C8 exact (32799 terms; corrects M25's remark); no self-similar solution with s != 0; complex locus explained.
+**Status (16 Nov 12:50):**
+- **PROVED (theorem.md Lemma F; exact symbolic identities + hand induction + exact check on the nonlinear equations +
+  independent confirmation by M25's engine):** unique continuation at an axis-type point: if (k,h,a,g) solve M25's levels
+  1 and 3 near x0 with a(x0) = 0, k(x0) g(x0) != 0 and s, U vanish to 2nd order at x0, then s = U = 0 identically.
+- **Theorem A (proved implication):** M24's Theorem 1 (elliptic axis; more generally W != 0 at the crossing) follows from ONE
+  pointwise statement (AX) at the axis crossing; (P_G), (U), (S) are not needed for it.
+  (AX) = (i) s(x0) = 0; (ii-a) then U(x0) = 0; (ii-b) then s'(x0) = U'(x0) = 0  (nominal stage 10; adapted variables s_j, n_j, a_j).
+- (AX) evidence, all mod p (CLAIM): slices: (i) 30 x 2 primes + guard locus; (ii) 13 pairs (10 at two primes), incl. special
+  values. PARAMETRIC: (ii-b) with (h0,g0) symbolic: [1] at stage 9 off the guards g0, h0, 16h0+g0, 8h0+g0, C3; loci h0 = 0,
+  8h0+g0 = 0, C3 = 0: [1]; locus 16h0+g0 = 0 at stage 10: msolve needs > 2 GB (running with 3 GB / cluster job AXPA).
+  (ii-a): reduced system generated locally (ax9_post.py: 25 conditions, 11 variables, guards g0, h0, 8h0+g0), msolve needs the
+  cluster (job AXP2). (i): M25's job AX + AXP1 on the cluster.
+- Other: (U), (S) decided by levels 1, 3 alone at nominal stage 11 (slices); umbilic hidden condition C8 exact (32799 terms;
+  corrects M25's remark); no self-similar line solution with s != 0; complex locus 4h^2+k^2 = 0 explained; (L13) alone does
+  NOT give (AX) (non-symmetric formal jets of the level<=3 system exist at the axis point through stage 13).
 
-**RESUME HERE:** (1) run msolve (msrun.sh, plain shell) on runs/ax2h_L10_*.ms (h symbolic, g0 = 5, s0 = 0; targets s1, Ure0,
-Uim0, Ure1, Uim1 expected UNIT); then g symbolic, then both ((h,g)-plane), then s symbolic (AX first assertion), cluster
-job if too big; (2) result.md; (3) Theorem 2 side: W = 0 at the crossing ((R*), (S0)) not covered by Theorem A;
-(4) exact Q certificate for (AX) if feasible. NOTE: ax2_par.py with h symbolic took 40 min (stage 9): run it in the
-background. msolve only via swarm/M27/msrun.sh from the plain shell. Never pkill by a pattern that matches other lanes.
+**RESUME HERE:** (1) read the bulletin for the cluster answers: AXP2 (three targets, expected [1]), AXP1, AX (M25), AXPA, and
+the older AXA / AXL1 / AXL2 (superseded); record them in result.md Sec. 4 and theorem.md Sec. 4. If all are [1] at two primes,
+(AX) holds mod p off the guards; then run the guard loci of (ii-a) (h0 = 0: `ax9_post.py --h0 0`; 8h0+g0 = 0:
+`--g0 '*-8'`) and of (i) (h0 = 0, s0 = -2h0, see cluster/README.md). (2) Characteristic zero for (AX): plan in result.md
+Sec. 4 (evaluate M25's exact generators at the adapted jets over Q(i); (ii-b) is small). (3) Not covered by Theorem A: a
+crossing with W = 0 (degenerate axis), the local theorem without an axis point, (R*), (S0).
+Tools: ax9_post.py (best parametric generator), ax8_lazy.py (sub-cases at stage 9), ax1_run.sh / ax_sweep.sh (slices),
+fx*.py (Lemma F). msolve only via msrun.sh from the plain shell; kill processes by PID or with a bracket pattern
+(pgrep -f "nam[e]"), never by a pattern that matches other lanes or the calling shell.
 
 ## Plan / ideas
 - Flat-metric form (hand, not machine-checked here; cf. M20 Lemma 1): coordinates (psi, t, chi) with u = d_t + d_chi, B = F d_chi,
@@ -98,3 +105,9 @@ background. msolve only via swarm/M27/msrun.sh from the plain shell. Never pkill
 - 12:30 ax9_post.py (generate without elimination, then eliminate inside the conditions, fraction-free): numeric slice OK
   (targets [1]); (h0,g0) symbolic at stage 10: running, < 0.6 GB, max terms ~33k, decreasing (runs/ax9hg_L10_gen.txt).
   ORCH 12:20: AXL2 / AXL1 submitted (160G generators) at both primes, AXA kept.
+- 12:40 ax9_post.py with (h0,g0) symbolic, stage 10, part (ii): done in 633 s (< 0.6 GB): 25 conditions (402 - 23198 terms,
+  degree <= 30) in (h0,g0,a2..a6,s1,nr2,nr3), guards g0, h0, 8h0+g0; 6.3 MB inputs (not committed: > 2 MB; regenerate).
+  msolve not attempted locally at this size (the 9-variable locus system below already needs > 2 GB). ASK posted: AXP2, AXP1.
+- 12:45 (ii-b) on the line 16h0+g0 = 0 at stage 10 (ax9_post.py --n2zero 1 --g0 '*-16': 14 s; 28 conditions <= 1142 terms,
+  unknowns s1, s2; guards h0, h0 = +-31174): msolve > 2 GB after 136 s; retry with 3 GB running (runs/ax9A_L10_msolve.txt);
+  cluster job AXPA.
