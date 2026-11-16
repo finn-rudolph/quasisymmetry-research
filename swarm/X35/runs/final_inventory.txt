@@ -1,0 +1,37 @@
+{
+  "verified": true,
+  "certificate_jobs": 10,
+  "files_checked": 213,
+  "max_file_bytes": 1607156,
+  "target_Q_unit_certified": false,
+  "run_outcomes": {
+    "module_p32003": {
+      "rc": 124,
+      "seconds": 60.00932246199227,
+      "completed": false
+    },
+    "module_toric_p32003": {
+      "wrapper_exit_code": 1,
+      "completed": false
+    },
+    "toric_msolve_p32003": {
+      "rc": 0,
+      "seconds": 131.6075656414032
+    },
+    "toric_Q_lift": {
+      "returncode": 124,
+      "seconds": 180.01811289787292
+    },
+    "rank2_mod32003": {
+      "rc": 124,
+      "seconds": 90.0114332660014,
+      "completed": false
+    },
+    "toric_guard2_Q_direct": {
+      "returncode": 124,
+      "seconds": 120.01504254341125
+    }
+  },
+  "source_copies_and_job_hashes_checked": true,
+  "note": "Synthetic smoke identities are not certificates for the generic target."
+}

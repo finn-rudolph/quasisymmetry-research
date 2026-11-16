@@ -1,0 +1,38 @@
+{
+  "source": "swarm/X35/toric_generic_Q.ms",
+  "source_sha256": "34539111a3aad19423a7cf64ed24337c4656d3831f5e6bb9ca2c6276ae273ff1",
+  "names": [
+    "sat",
+    "H",
+    "P",
+    "W",
+    "X",
+    "Y"
+  ],
+  "generator_count": 7,
+  "generator_terms": [
+    509,
+    465,
+    531,
+    1476,
+    1957,
+    2993,
+    30
+  ],
+  "method": "lift",
+  "order": "degree",
+  "permutation": [
+    1,
+    2,
+    0,
+    3,
+    4,
+    5,
+    6
+  ],
+  "prime": 0,
+  "guard_power": 2,
+  "script": "swarm/X35/runs/toric_guard2_Q_direct.sing",
+  "script_sha256": "25e0ce82b379b67376a3510c2c980e54edd64141207c7d083a40ad48ccf214ba",
+  "Q_unit_ideal_certified": false
+}

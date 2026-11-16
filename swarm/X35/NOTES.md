@@ -1,7 +1,10 @@
 # X35 working memory
 
-Status: active; exact degree-reducing equivalence proved and audited. Toric
-system UNIT mod32003 in131.55s under4GB. No new Q exclusion yet.
+Status: FINISHED at local computational impasse; result.md written. Exact
+degree-reducing equivalence proved and audited; toric system UNIT mod32003
+in131.55s under4GB. No generic Q certificate, no all-eta theorem promoted.
+All local and helper computations closed. Cluster handoff requested, not
+launched by this lane; no external X35 result received at completion.
 
 ## Task and evidence boundary
 
@@ -73,3 +76,45 @@ Singular writes corrupt repeated prefixes; helper is fixing them and
 regenerating exports. A fresh local prefix is safe in the meantime.
 Rank2 module over Q[P,W,X,Y] (five affine-H rows plus F*e1,F*e2) being
 prepared as another smaller proof-producing route. No new guard needed.
+
+## Round 2 results
+
+- Toric Q lift CLOSED at180s timeout, no certificate. Rank2 module std
+  mod32003 CLOSED at90s timeout before basis, no membership claim.
+- `theorem.md` now states the exact algebraic reduction, sufficient
+  certificate criteria, and the fully scoped CONDITIONAL all-eta theorem.
+  No assumption that modular units imply rational unit was introduced.
+- `cluster/README.md` is a concrete prioritized handoff; ASK synced for
+  64GB/3h exact toric lift and five-variable guard-power fallback.
+- Independent code review `source_audit/certificate_review.md` checked
+  permutations, guard-power identity and toric scheme equivalence. The
+  append-mode bug, replay primality check and timing provenance were fixed;
+  repeated-prefix positive/modular/guard smoke tests passed.
+- Regenerating the toric pressure module does not reduce its row supports;
+  rank2 formulation avoids that quotient inflation but its bounded std
+  probe did not finish. D3 divisor coordinates and further Laurent scalings
+  did not lower degrees. Simple W->V+Y-1 reduces terms but not degrees.
+
+Last local probe CLOSED: `runs/toric_guard2_Q_direct*`, exact-Q lift of G^2
+in six nonsaturation rows (five variables),120s/4GB timeout, no certificate.
+No mixed-mode/asymmetric search was started while the primary certificate
+remains unresolved.
+
+## Final handoff
+
+- `result.md` is the authoritative outcome/evidence inventory.
+- `theorem.md` explicitly distinguishes the proved coordinate equivalence
+  and certificate criteria from the CONDITIONAL all-eta physical statement.
+- `cluster/README.md` prioritizes the toric exact-Q lift, guard-power method,
+  then optional rank2 method. ASK was synced; orchestrator must launch.
+- `structure_review.md` records all useful and negative structural probes.
+- The independent rank2 synthetic control passed twice at the same prefix
+  and saved identical coefficient hashes. Its Q=true flag is ONLY for the
+  synthetic source, never for generic_h. All target Q flags remain false.
+- `runs/final_inventory.json` passed: input/job hashes match, source copies
+  agree, Python scripts compile, all artifacts below2MB. Exact source and
+  toric audits plus independent certificate-code review already passed.
+
+Resume only with a new substantive exact elimination idea or external
+certificate result; do not repeat the listed bounded timeouts or treat
+another modular unit as a characteristic-zero proof.

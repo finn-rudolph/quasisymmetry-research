@@ -56,5 +56,25 @@ ideal**, without adding an E or y-1 guard. The finite formal all-eta theorem
 would then follow from the chart cover in `../scope_audit.md`; no field
 construction or universal nonexistence theorem follows.
 
-Optional smaller module formulations are being probed locally. Add them as
-alternative jobs only after their exact producer/verifier is complete.
+## Optional rank-two module route
+
+`rank2_module.py` avoids both H and the pressure quotient: it uses seven
+module generators in rank two over Q[P,W,X,Y]. Its sufficient membership
+criterion and explicit conversion to a saturated Bezout identity are proved
+in `../rank2_method.md`. A local modular standard-basis probe timed out90s;
+this route is an alternative, not a demonstrated speedup over the toric ideal.
+
+```
+python swarm/X35/rank2_module.py --prime 0 --seconds 10800 --power 8 --lift \
+  --prefix swarm/X35/runs/cluster_rank2_Q \
+  > swarm/X35/runs/cluster_rank2_Q_driver.txt 2>&1
+python swarm/X35/rank2_audit.py swarm/X35/runs/cluster_rank2_Q \
+  > swarm/X35/runs/cluster_rank2_Q_audit.txt 2>&1
+```
+
+Success requires the independent audit's `Q_unit_ideal_certified=true`;
+failure or a nonzero remainder supplies no ideal decision, since the
+criterion is sufficient only. The prescribed guard is exactly G, not G*E.
+The simpler exporter caps each individual multiplier file at1.9MB; if that
+cap truncates a large identity, use the chunked ideal-lift route above or
+extend the module writer before rerunning. Never accept incomplete output.

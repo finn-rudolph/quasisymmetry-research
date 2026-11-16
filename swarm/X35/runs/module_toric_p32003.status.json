@@ -1,0 +1,13 @@
+{
+  "source": "swarm/X30/runs/resume_generic_module.json.gz",
+  "prime": 32003,
+  "toric": true,
+  "configured_solver_seconds": 60,
+  "wrapper_exit_code": 1,
+  "completed": false,
+  "verified_identity": false,
+  "failure": "After the bounded solver probe, status serialization raised TypeError because a row-scaling exponent was a FLINT integer. Fixed in module_probe.py by explicit int conversion.",
+  "original_traceback": "swarm/X35/runs/module_toric_p32003_driver.txt",
+  "solver_output": "MODULE_STD_BEGIN only; no standard basis or membership was returned.",
+  "evidence": "No algebraic conclusion; all processes closed. Do not treat a missing basis as nonmembership."
+}

@@ -15,15 +15,15 @@ vector target=[0,1]; vector v=reduce(target,K); int k=0; int found=0;
 if(v==0){found=1;}
 while(found==0 && k<8){k++; target=gg*target; v=reduce(gg*v,K); if(v==0){found=1;} print("RANK2_POWER_"+string(k)+" size="+string(size(v)));}
 if(found==1){print("RANK2_MEMBERSHIP_POWER_"+string(k));
-matrix QQ=lift(K,module(target)); matrix CC=TT*QQ; module check=M*CC-module(target); if(check!=0){ERROR("representation verification failed");} else {
-write("swarm/X35/runs/rank2_Q_template.coef0.txt",string(CC[1,1]));
-write("swarm/X35/runs/rank2_Q_template.coef1.txt",string(CC[2,1]));
-write("swarm/X35/runs/rank2_Q_template.coef2.txt",string(CC[3,1]));
-write("swarm/X35/runs/rank2_Q_template.coef3.txt",string(CC[4,1]));
-write("swarm/X35/runs/rank2_Q_template.coef4.txt",string(CC[5,1]));
-write("swarm/X35/runs/rank2_Q_template.coef5.txt",string(CC[6,1]));
-write("swarm/X35/runs/rank2_Q_template.coef6.txt",string(CC[7,1]));
-write("swarm/X35/runs/rank2_Q_template.power.txt",string(k)); print("RANK2_CERTIFICATE_WRITTEN");}
+matrix qlift=lift(K,module(target)); matrix certmat=TT*qlift; module check=M*certmat-module(target); if(check!=0){ERROR("representation verification failed");} else {
+write(":w swarm/X35/runs/rank2_Q_template.coef0.txt",string(certmat[1,1]));
+write(":w swarm/X35/runs/rank2_Q_template.coef1.txt",string(certmat[2,1]));
+write(":w swarm/X35/runs/rank2_Q_template.coef2.txt",string(certmat[3,1]));
+write(":w swarm/X35/runs/rank2_Q_template.coef3.txt",string(certmat[4,1]));
+write(":w swarm/X35/runs/rank2_Q_template.coef4.txt",string(certmat[5,1]));
+write(":w swarm/X35/runs/rank2_Q_template.coef5.txt",string(certmat[6,1]));
+write(":w swarm/X35/runs/rank2_Q_template.coef6.txt",string(certmat[7,1]));
+write(":w swarm/X35/runs/rank2_Q_template.power.txt",string(k)); print("RANK2_CERTIFICATE_WRITTEN");}
 }
 print("RANK2_COMPLETE");
 quit;

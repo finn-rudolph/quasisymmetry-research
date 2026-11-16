@@ -1,0 +1,18 @@
+{
+  "source": "swarm/X35/runs/rank2_control_input.ms",
+  "source_sha256": "dc8653b71410b549afdc002557187e2c823027477e17fddcc584e455698bb97b",
+  "prime": 0,
+  "guard": "2*W^4*X*Y^2 - 2*W^4*X*Y + W^3*X^2*Y^2 - 13*W^3*X*Y^3 + 21*W^3*X*Y^2 - 8*W^3*X*Y - 5*W^2*X^2*Y^3 + 4*W^2*X^2*Y^2 + 31*W^2*X*Y^4 - 69*W^2*X*Y^3 + 48*W^2*X*Y^2 - 10*W^2*X*Y + 8*W*X^2*Y^4 - 13*W*X^2*Y^3 + 5*W*X^2*Y^2 - 32*W*X*Y^5 + 91*W*X*Y^4 - 90*W*X*Y^3 + 35*W*X*Y^2 - 4*W*X*Y - 4*X^2*Y^5 + 10*X^2*Y^4 - 8*X^2*Y^3 + 2*X^2*Y^2 + 12*X*Y^6 - 42*X*Y^5 + 54*X*Y^4 - 30*X*Y^3 + 6*X*Y^2",
+  "target": "G^k*e2",
+  "lift": true,
+  "max_power": 2,
+  "verified_Q_identity": false,
+  "evidence": "exact source module export; no membership claim",
+  "rc": 0,
+  "seconds": 0.034020043996861205,
+  "completed": true,
+  "membership_lines": [
+    "RANK2_MEMBERSHIP_POWER_1"
+  ],
+  "certificate_written": true
+}

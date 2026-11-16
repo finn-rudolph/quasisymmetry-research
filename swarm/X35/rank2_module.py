@@ -4,8 +4,8 @@ Use only via sw run X35. --export-only launches no Singular process.
 import argparse,gzip,hashlib,json,resource,subprocess,time
 from pathlib import Path
 from flint import fmpq_mpoly_ctx,fmpq_mpoly,fmpz_mod_mpoly_ctx
-ap=argparse.ArgumentParser();ap.add_argument('--prime',type=int,default=32003);ap.add_argument('--seconds',type=int,default=60);ap.add_argument('--power',type=int,default=8);ap.add_argument('--lift',action='store_true');ap.add_argument('--export-only',action='store_true');ap.add_argument('--prefix',required=True);a=ap.parse_args();base=Path(a.prefix);assert base.is_relative_to(Path('swarm/X35'));base.parent.mkdir(parents=True,exist_ok=True)
-source=Path('swarm/X35/toric_generic_Q.ms');lines=source.read_text().splitlines();texts=[s.strip() for s in '\n'.join(lines[2:]).split(',')];O=fmpq_mpoly_ctx.get(('sat','H','P','W','X','Y'),ordering='lex');C=fmpq_mpoly_ctx.get(('P','W','X','Y'),ordering='lex');P,W,X,Y=C.gens();old=[fmpq_mpoly(t,O) for t in texts];matrix=[]
+ap=argparse.ArgumentParser();ap.add_argument('--prime',type=int,default=32003);ap.add_argument('--seconds',type=int,default=60);ap.add_argument('--power',type=int,default=8);ap.add_argument('--lift',action='store_true');ap.add_argument('--export-only',action='store_true');ap.add_argument('--prefix',required=True);ap.add_argument('--source',default='swarm/X35/toric_generic_Q.ms');a=ap.parse_args();base=Path(a.prefix);assert base.is_relative_to(Path('swarm/X35'));base.parent.mkdir(parents=True,exist_ok=True)
+source=Path(a.source);lines=source.read_text().splitlines();assert lines[0]=='sat,H,P,W,X,Y' and lines[1]=='0';texts=[s.strip() for s in '\n'.join(lines[2:]).split(',')];O=fmpq_mpoly_ctx.get(('sat','H','P','W','X','Y'),ordering='lex');C=fmpq_mpoly_ctx.get(('P','W','X','Y'),ordering='lex');P,W,X,Y=C.gens();old=[fmpq_mpoly(t,O) for t in texts];assert len(old)==7;matrix=[]
 def part(f,k):return C.from_dict({m[2:]:c for m,c in f.to_dict().items() if m[1]==k})
 F=part(old[0],0);assert old[0].degrees()[0]==old[0].degrees()[1]==0
 for f in old[1:6]:
@@ -25,9 +25,9 @@ script+='print("RANK2_STD_END "+string(size(K)));\nvector target=[0,1]; vector v
 script+='while(found==0 && k<'+str(a.power)+'){k++; target=gg*target; v=reduce(gg*v,K); if(v==0){found=1;} print("RANK2_POWER_"+string(k)+" size="+string(size(v)));}\n'
 script+='if(found==1){print("RANK2_MEMBERSHIP_POWER_"+string(k));\n'
 if a.lift:
- script+='matrix QQ=lift(K,module(target)); matrix CC=TT*QQ; module check=M*CC-module(target); if(check!=0){ERROR("representation verification failed");} else {\n'
- for i in range(7):script+='write("'+str(base)+'.coef'+str(i)+'.txt",string(CC['+str(i+1)+',1]));\n'
- script+='write("'+str(base)+'.power.txt",string(k)); print("RANK2_CERTIFICATE_WRITTEN");}\n'
+ script+='matrix qlift=lift(K,module(target)); matrix certmat=TT*qlift; matrix checkmat=M*certmat; if(checkmat[1,1]!=target[1] || checkmat[2,1]!=target[2]){ERROR("representation verification failed");} else {\n'
+ for i in range(7):script+='write(":w '+str(base)+'.coef'+str(i)+'.txt",string(certmat['+str(i+1)+',1]));\n'
+ script+='write(":w '+str(base)+'.power.txt",string(k)); print("RANK2_CERTIFICATE_WRITTEN");}\n'
 script+='}\nprint("RANK2_COMPLETE");\nquit;\n';assert len(script)<1900000;base.with_suffix('.sing').write_text(script)
 record={'source':str(source),'source_sha256':hashlib.sha256(source.read_bytes()).hexdigest(),'prime':a.prime,'guard':str(g),'generators':[[str(f) for f in row] for row in matrix],'target':'G^k*e2','lift':a.lift,'max_power':a.power,'verified_Q_identity':False,'evidence':'exact source module export; no membership claim'}
 base.with_suffix('.sources.json.gz').write_bytes(gzip.compress(json.dumps(record).encode(),mtime=0))

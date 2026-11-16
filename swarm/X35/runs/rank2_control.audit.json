@@ -1,0 +1,17 @@
+{
+  "verified_identity": true,
+  "prime": 0,
+  "Q_unit_ideal_certified": true,
+  "power": 1,
+  "source_sha256": "dc8653b71410b549afdc002557187e2c823027477e17fddcc584e455698bb97b",
+  "multiplier_terms": [
+    0,
+    0,
+    0,
+    29,
+    0,
+    0,
+    0
+  ],
+  "seconds": 0.0008175373077392578
+}

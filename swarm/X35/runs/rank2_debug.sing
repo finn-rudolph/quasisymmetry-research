@@ -1,0 +1,8 @@
+ring r=0,(P,W,X,Y),(dp,C);
+short=0;
+module M=[P,1],[P+1,1],[P,1],[P+1,1],[P,1],[P+1,1],[P,1];
+matrix TT; module K=liftstd(M,TT);
+vector target=[0,1];
+matrix qlift=lift(K,module(target)); matrix certmat=TT*qlift;
+print("M"); print(M); print("K"); print(K); print("TT"); print(TT); print("lift"); print(qlift); print("cert"); print(certmat); print("MK"); print(M*certmat); print("target"); print(module(target)); print("diff"); print(M*certmat-module(target));
+quit;

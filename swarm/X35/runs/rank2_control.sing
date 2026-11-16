@@ -1,0 +1,29 @@
+ring r=0,(P,W,X,Y),(dp,C);
+short=0;
+module M=[1,0],
+[0,W],
+[0,X],
+[0,Y],
+[1,W],
+[P,0],
+[0,P];
+poly gg=2*W^4*X*Y^2 - 2*W^4*X*Y + W^3*X^2*Y^2 - 13*W^3*X*Y^3 + 21*W^3*X*Y^2 - 8*W^3*X*Y - 5*W^2*X^2*Y^3 + 4*W^2*X^2*Y^2 + 31*W^2*X*Y^4 - 69*W^2*X*Y^3 + 48*W^2*X*Y^2 - 10*W^2*X*Y + 8*W*X^2*Y^4 - 13*W*X^2*Y^3 + 5*W*X^2*Y^2 - 32*W*X*Y^5 + 91*W*X*Y^4 - 90*W*X*Y^3 + 35*W*X*Y^2 - 4*W*X*Y - 4*X^2*Y^5 + 10*X^2*Y^4 - 8*X^2*Y^3 + 2*X^2*Y^2 + 12*X*Y^6 - 42*X*Y^5 + 54*X*Y^4 - 30*X*Y^3 + 6*X*Y^2;
+print("RANK2_STD_BEGIN");
+matrix TT; module K=liftstd(M,TT);
+print("RANK2_STD_END "+string(size(K)));
+vector target=[0,1]; vector v=reduce(target,K); int k=0; int found=0;
+if(v==0){found=1;}
+while(found==0 && k<2){k++; target=gg*target; v=reduce(gg*v,K); if(v==0){found=1;} print("RANK2_POWER_"+string(k)+" size="+string(size(v)));}
+if(found==1){print("RANK2_MEMBERSHIP_POWER_"+string(k));
+matrix qlift=lift(K,module(target)); matrix certmat=TT*qlift; matrix checkmat=M*certmat; if(checkmat[1,1]!=target[1] || checkmat[2,1]!=target[2]){ERROR("representation verification failed");} else {
+write(":w swarm/X35/runs/rank2_control.coef0.txt",string(certmat[1,1]));
+write(":w swarm/X35/runs/rank2_control.coef1.txt",string(certmat[2,1]));
+write(":w swarm/X35/runs/rank2_control.coef2.txt",string(certmat[3,1]));
+write(":w swarm/X35/runs/rank2_control.coef3.txt",string(certmat[4,1]));
+write(":w swarm/X35/runs/rank2_control.coef4.txt",string(certmat[5,1]));
+write(":w swarm/X35/runs/rank2_control.coef5.txt",string(certmat[6,1]));
+write(":w swarm/X35/runs/rank2_control.coef6.txt",string(certmat[7,1]));
+write(":w swarm/X35/runs/rank2_control.power.txt",string(k)); print("RANK2_CERTIFICATE_WRITTEN");}
+}
+print("RANK2_COMPLETE");
+quit;
