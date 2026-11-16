@@ -118,3 +118,7 @@ d = 1/a, b = d sigma; Riccati sigma' + nu(1 + sigma^2 + a^4) + 2 g tau a^2 = 0.
   inconsistent along the whole sampled locus, residual minimum 0.0107 near A = 2.45 (CLAIM, 50 digits).
   The single-harmonic form of ln B holds through r^3 only (fails at r^4).
 - theorem.md now has Sections 6-8 (pressure). NEXT: final result.md; data file for a closed third-order example.
+- Round 8. `g0_rigidity.py` (exact): linearised third-order MHS tower about a G = 0 solution at a rational point:
+  nullity 6 for all M >= 15, of which one is the unconstrained top jet dT_M; true solution space = class (4) + gauge
+  (1). The class is isolated (Lemma 9). `closed_example.py` -> runs/closed_examples.json (three closed 3-period axes
+  with all third-order constants). result.md written. theorem.md Sections 0-9.

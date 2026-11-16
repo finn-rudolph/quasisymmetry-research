@@ -248,3 +248,19 @@ pi p/q; then it has q field periods, length q pi/nu, and nu L/2 pi = q/2 (iota_0
   locus the system is inconsistent; the least-squares residual has a positive minimum 0.0107 (|rhs| = 0.49) near
   A = 2.45 on the first branch and is larger elsewhere (1.15 <= A <= 10, both branches, and the component with I2 < 0
   near A = 1.02). So no member of the class passes fifth order (sampled; not an exact elimination).
+
+## 9. The class is isolated among third-order MHS solutions (exact: `g0_rigidity.py`)
+
+**Lemma 9.** At the point (nu, I2, kappa, kappa') = (3/7, 2/5, 5/4, 1/3) of the class of Theorem 6 (A = 90961/64800)
+the linearisation of X28's third-order pressure system (Q2, C3, Q3 with the Riccati equation (K); unknowns: the
+perturbations of P, T, kappa, nu and of all constants I2, pp, I4, b2, b3, iota_2) has, together with all its
+derivatives along the axis, exactly the 5-dimensional solution space spanned by the tangent to the class
+(d kappa, d kappa', d nu, d I2, the constants following) and the gauge d c21 = d c03: the nullity of the prolonged
+system on jets of order M is 5 for M = 16, 20, 26 after removing the one unconstrained top jet (exact rational ranks;
+the linearised Q2, C3, Q3 have orders (1,0), (3,2), (4,3) in (dP, dT)). Hence there is no first-order deformation
+of the class into third-order solutions with P or T non-zero, at this point and, by semicontinuity of the rank, on a
+non-empty Zariski-open subset of the class.
+
+*Proof.* `g0_rigidity.py`: derivatives of the three conditions (from `engine_p.py`) with respect to every jet variable
+and constant, restricted to the class (polynomials in kappa, 1/kappa, kappa'), prolonged with the derivation of the
+class and the linearised (K), evaluated at the base point; ranks with `fmpq_mat`. QED
