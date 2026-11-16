@@ -68,6 +68,11 @@ The problem is open in the literature (checked up to November 2026). What was fo
       deformations to all orders; where the nonlinear question has been decided they are still rigid. For the
       Solov'ev tokamak equilibria, and then for generic tokamak-like equilibria (an open dense set of analytic
       Grad--Shafranov data), it proved that no quasisymmetric equilibrium lies next to them in this sense.
+\item \emph{A fifth round} (Sec.~\ref{sec:round5}, in progress) wrote the stellarator-symmetric vacuum case out as
+      one self-contained, audited document: no stellarator-symmetric vacuum field that is quasisymmetric with nested
+      flux tori about a closed magnetic axis exists, \emph{provided} five finite algebraic statements about Taylor
+      coefficients at one point of a symmetry line hold. These are verified on samples, some exactly, but not in
+      general.
 \end{itemize}
 
 \section{Reformulations used}\label{sec:reform}
@@ -1308,6 +1313,53 @@ on $U$ has three non-symmetric first-order deformations to all orders.
       X24's 29-parameter MHS core await a big-memory node (\path{swarm/K1/MISSION.md}, for the MIT Engaging cluster).
 \item The strata $C(0)=0$, $dp(0)=0$, $G(0)=0$ and the rank-one stratum, outside the near-symmetry theorems.
 \end{itemize}
+
+\section{Round 5, 16 November 2026: the stellarator-symmetric vacuum theorem}\label{sec:round5}
+
+Three Claude lanes (Fable): M26 wrote the stellarator-symmetric vacuum case out in full and audited it; M27 attacks its
+finite statements by structure; M28 looks for a new route in the general case. Referee notes:
+\path{swarm/ORCH/referee_round3.md}; cluster jobs: \path{swarm/ORCH/cluster/JOBS.md}.
+
+\subsection{The theorem, conditional on finite statements (M26)}
+\path{swarm/M26/stellarator_vacuum.tex} (34 pages, self-contained, every proof written out; the identities re-derived
+with independent code). Setting: a vacuum field $\B=\nabla\chi$ near a closed magnetic axis $\Gamma$, stellarator-symmetric
+about a line $l$ ($\sigma_*\B=-\B$ for the rotation $\sigma$ by $\pi$ about $l$), with a normalised witness $\uu$
+($\nabla\cdot\uu=0$, $[\uu,\B]=0$, $\uu\cdot\B=1$), flux function $\nabla\psi=\B\times\uu$.
+\begin{description}[itemsep=2pt]
+\item[Theorem A (elliptic axis).] If $\uu\in C^2$ and the transverse Hessian of $\psi$ is definite on $\Gamma$, then
+(P$_G$), (U) and (S) imply that no such field exists.
+\item[Theorem B (degenerate axis allowed).] If $\uu$ is smooth and the flux surfaces are regular and nested about
+$\Gamma$, then (P$_G$), (U), (S), (S$_0$) and (R$^*$) imply that no such field exists (no analyticity of $\uu$ needed).
+\item[Corollary C.] The same for the usual and the Boozer definitions of quasisymmetry, when $C=\uu\cdot\B$ is constant
+on flux surfaces and either the axis is elliptic or $C\neq0$ on it. Not covered: a degenerate axis with $C=0$ on it,
+$C$ not a flux function (field lines closed on an open set), witnesses singular on the axis, shells without an axis.
+\end{description}
+The finite statements concern real invariant jets at one point of $l$ (second jet $(a,h,k,r,t)$, strain $s$, $W=2kg$):
+(P$_G$) no jet with $s\,a\,h\,g\,k\neq0$ (stage 11); (U) none with $\B$ of constant direction along the line and
+$s\,a\,g\,k\neq0$; (S) zero strain along the line with $akg\neq0$ forces a Killing 2-jet of $\uu$; (S$_0$) the same with
+$W=0$ along the line; (R$^*$) $W=0$ along the line with $aks\neq0$ forces the helicoid values of $\chi_{xxz},\chi_{xxy}$.
+\emph{Correction:} the earlier summary ``(P$_G$), (U), (S), (R$^*$)'' (M25) omits (S$_0$), which Theorem B needs; M24's
+formulation with (P), (B), (R$^*$) was correct. Also proved: a short rank-two lemma near the axis ($W\not\equiv0$),
+replacing X10 in this setting, and a version of the zero-strain propagation for smooth witnesses. The pressure part
+(X36: (P$_p$) and (B$_p$) imply axisymmetry) is written out as an implication.
+
+\subsection{Evidence for the finite statements (claims unless marked exact)}
+\begin{itemize}[itemsep=2pt]
+\item (P$_G$): exact over $\mathbb Q$ on one second jet; modulo primes on about twenty slices and one line; four
+      parameters and no parametric result: the weakest link.
+\item (U) and the umbilic stratum: X29's umbilic second jet $(1,0,1,1,1)$ is excluded at stage 10 for every $W$ modulo
+      32009 and 65521, including the three guard values $W=-2,-7/3$ and one more (cluster, M25's formulation, and M26's
+      slices). The three-parameter job U3 is pending.
+\item (S): M22's B(9) at the second jet $(1,1,1,1,-1)$ has an exact certificate over $\mathbb Q(k_{3,0})$ (X34, verified
+      on the cluster by exact multiplication): it holds for every value of the remaining parameter except the roots of
+      one polynomial of degree 1338, about 100 of them real; a second certificate with another variable order, to
+      remove them, is running.
+\item (S$_0$) (new): exact over $\mathbb Q$ on 20 rational slices; with $(h,r)$ free at 17 values of $a$, only complex
+      exceptional points; three parameters on the cluster.
+\item (R$^*$): on the umbilic stratum $h=0$ with $(a,s,\omega)$ free, the $\chi_{xxy}$ test is a unit ideal modulo
+      32003 and 65521; the four-parameter jobs are running.
+\end{itemize}
+No unconditional non-existence result is claimed; finite jets are not fields.
 
 \section{Files}
 \begin{center}

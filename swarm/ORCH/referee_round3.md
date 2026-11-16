@@ -1554,8 +1554,8 @@ stratum X29 left open (X29 had only W = -2).
 Rerun here on a scratch copy (cores 16-19): `checks/c01_identities.py` to `c08_level5.py` (the lane's own sympy
 re-derivations, independent of the lanes' code): ALL OK in each (c05 193 s, c07 103 s, c03 90 s). The document
 `stellarator_vacuum.tex` compiles (34 pages, no undefined references). Read in full: Sections 9 (finite statements),
-10 (Theorems 0, A, B, Corollary C, Remark on when (S0), (R*) are needed); read: the new rank-two lemma (Lemma 5.5) and
-the smooth-witness proposition (Prop. 7.4). The remaining lemma proofs were spot-checked against the lanes' versions.
+10 (Theorems 0, A, B, Corollary C, Remark on when (S0), (R*) are needed); read: the new rank-two lemma (Lemma 21) and
+the smooth-witness proposition (Prop. 35). The remaining lemma proofs were spot-checked against the lanes' versions.
 
 - **Theorem A (elliptic axis; C^2 normalised witness; definite transverse Hessian of psi): (P_G) + (U) + (S) => no
   stellarator-symmetric vacuum field with a normalised witness and a closed axis. ACCEPTED** (as an implication).
@@ -1563,14 +1563,14 @@ the smooth-witness proposition (Prop. 7.4). The remaining lemma proofs were spot
   case A at the axis crossing with l, Lemma K.
 - **Theorem B (degenerate axis; smooth witness; regular nested flux surfaces): (P_G) + (U) + (S) + (S0) + (R*) => no
   such field; M24's analytic variant likewise. ACCEPTED** (as an implication). New: analyticity and anti-invariance of
-  the witness are not assumed (Lemma 5.5 gives W not identically 0; uniqueness gives anti-invariance).
+  the witness are not assumed (Lemma 21 gives W not identically 0; uniqueness gives anti-invariance).
 - **Correction to M25 / the brief: Theorem L's replacement of (P), (B) by (P_G), (U), (S) loses the case "s = 0 and
   g = 0 identically on the line" (W = 0 with zero strain), which M24's (B) covered. It needs the new statement (S0)
   (M24's (B) restricted to W = 0 along the line). ACCEPTED.** M24's own formulation (P), (B), (R*) was correct. Only
   Theorem B / M24's Theorem 2 are affected; Theorem A is not (W != 0 there).
-- **Lemma 5.5 (rank two near the axis: W is not identically 0 near a closed axis with regular nested flux surfaces):
+- **Lemma 21 (rank two near the axis: W is not identically 0 near a closed axis with regular nested flux surfaces):
   ACCEPTED** (short self-contained proof via F's values on both sides of F0 on every torus; replaces the use of X10).
-- **Prop. 7.4 (smooth witnesses: zero strain to second order on a segment gives a Killing normalised witness, equal to u
+- **Prop. 35 (smooth witnesses: zero strain to second order on a segment gives a Killing normalised witness, equal to u
   on the closure of {W != 0}): ACCEPTED.**
 - Stage formulations: M25's chi-only "nominal stage L" implies the (chi, u) jet statement at L where W != 0 (proved in
   the document); the converse is not claimed. ACCEPTED.
