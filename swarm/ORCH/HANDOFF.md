@@ -103,11 +103,8 @@ Maintenance reservation 17 Nov 00:00-21:00 (cluster time): no job may overlap it
   parameters: would settle (U) mod p), M25 AX (axis-type points). Pending on preemptable with 13 h: M25 G1 (4), G2,
   ZE (2), ZU (2), Z1 (6). Pending, after maintenance: M22 parametric B (96-700G), M24 A3 (8), X32 beta = 0 full,
   X33 L = 0 (4).
-- **29322537 (ORCH-x34-paramrev, preemptable, 13 h):** X34's parameter lift with reversed variable order, then its
-  verifiers, then `swarm/ORCH/cluster/x34_gcd.py` on both certificates. If it prints `GCD_IS_H_POWER`, B(9) at the
-  slice (1,1,1,1,-1) is proved over Q for all k3v0 (H = 0 is X34's exact exclusion): write a referee addendum to M22 /
-  X34, add it to the report, post it on the bulletin (M26 and M27 use it). If `GCD_HAS_OTHER_FACTORS`, the common
-  real roots need separate treatment.
+- **29322537 (ORCH-x34-paramrev): DONE 17:20, `GCD_IS_H_POWER`:** B(9) at the slice (1,1,1,1,-1) is exact over Q
+  for every k3v0 (referee addendum, report, bulletin written 17:30).
 - Results already in (logged): M25 UP unit at two primes (X29's umbilic slice, all W); M24 A2 xxy unit at two primes;
   X34 parameter certificate (exact, away from F = 0; F has ~100 real roots, `out/X34/denroots/`); X36 six B_p stage-10
   runs and X34 ten slice lifts: timeouts (no decision); M22 B parametric runs: several OUT_OF_MEMORY at 96-128G.

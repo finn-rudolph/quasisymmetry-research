@@ -1653,3 +1653,15 @@ confirmed), `fx4_remainder.py` (remainder orders (2.2)), `fx3_check.py` for j = 
   them). Reported to the user.
 - Status: the elliptic-axis stellarator-symmetric vacuum theorem now rests on ONE finite statement (AX) with at most three
   parameters, part of it decided mod p for all parameters; the cluster jobs would decide the rest mod p.
+
+## Cluster addendum to M22 / X34 (16 Nov 17:30)
+
+The second Q(k3v0) parameter lift (reverse variable order, job 29322537) finished: `PARAMETER_LIFT_DONE` (63 min), X34's
+verifiers `EXACT_PARAMETER_IDENTITY_PASS` and `EXACT_PARAMETER_CERTIFICATE_PASS` (exact multiplication). Its target D2
+has degree 1402; the first certificate's target D1 (degree 1342) is c F(k3v0) (4 k3v0 - 13)^4. Both lie in the ideal
+over Q[k3v0], hence so does g = gcd(D1, D2), and `swarm/ORCH/cluster/x34_gcd.py` gives g = c (4 k3v0 - 13)^4
+(`GCD_IS_H_POWER`). So every solution has H = 4 k3v0 - 13 = 0, which X34's certificate on the cubic sub-slice excludes
+exactly over Q. **M22's B(9) at the zero-strain second jet (1,1,1,1,-1) holds for every k3v0 (over C): EXACT over Q,
+ACCEPTED.** The ~100 real roots of F are no longer exceptions. The certificate files (about 13 GB with multipliers;
+certificate.json sha256 f8f9089f... and b7104f3a..., see JOBS.md) stay on the cluster.
+- Status: (S) gains one exact second jet with one free parameter; (S) over all zero-strain second jets is still mod p.
