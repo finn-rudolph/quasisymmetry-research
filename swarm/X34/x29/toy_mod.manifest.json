@@ -1,0 +1,22 @@
+{
+  "model": "swarm/X34/x29/toy.json",
+  "prime": 32003,
+  "names": [
+    "y",
+    "x"
+  ],
+  "permutation": [
+    1,
+    0
+  ],
+  "input_equations_sha256": "0a72bbd893910ceeb49c4d2c68e3b6deaf53f890bf7628a6660fad980c741224",
+  "source_sha256": "3e216454a9e01aaf4497d4745b0cb1d2f3d56ea79ade86dfaa2b09cb82f3f0c6",
+  "source_parts": [
+    "swarm/X34/x29/toy_mod.sing.part0000"
+  ],
+  "stem": "swarm/X34/x29/toy_mod",
+  "method": "liftstd",
+  "target": "1",
+  "certificate_verified": false,
+  "scope": "Precisely source model, no additional slices or guards"
+}

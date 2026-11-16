@@ -7,7 +7,7 @@ from pathlib import Path
 from flint import fmpq_mpoly_ctx,fmpq_mpoly,fmpq_mat,nmod_poly,nmod_mat
 ap=argparse.ArgumentParser();ap.add_argument('mode',type=int);a=ap.parse_args();base=Path('swarm/X34/x30/runs');stem=f'resume_modes_eta1_n{a.mode}';start=time.time();prime=32003
 A=fmpq_mpoly_ctx.get(['h','p','w','x'],ordering='lex');C=fmpq_mpoly_ctx.get(['p','w','x'],ordering='lex');p,w,x=C.gens()
-d=json.loads((base/(stem+'_h.json')).read_text());assert d['guards']==['x','w','w-1'];assert d['equations'][-1]=='sat*w^2*x - sat*w*x - 1' or fmpq_mpoly(d['equations'][-1],fmpq_mpoly_ctx.get(['sat','w','x']))==fmpq_mpoly('sat*x*w*(w-1)-1',fmpq_mpoly_ctx.get(['sat','w','x']))
+d=json.loads((base/(stem+'_h.json')).read_text());assert d==json.loads((Path('swarm/X30/runs')/(stem+'_h.json')).read_text());assert d['guards']==['x','w','w-1'];assert d['equations'][-1]=='sat*w^2*x - sat*w*x - 1' or fmpq_mpoly(d['equations'][-1],fmpq_mpoly_ctx.get(['sat','w','x']))==fmpq_mpoly('sat*x*w*(w-1)-1',fmpq_mpoly_ctx.get(['sat','w','x']))
 original=[fmpq_mpoly(v,A) for v in d['equations'][:-1]]
 def drop(f,k):return C.from_dict({tuple(m[1:]):v for m,v in f.to_dict().items() if m[0]==k})
 assert all(m[0]==0 for m in original[0].monoms());assert all(m[0]<=1 for f in original[1:] for m in f.monoms());F=drop(original[0],0);rows=[(drop(f,1),drop(f,0)) for f in original[1:]]

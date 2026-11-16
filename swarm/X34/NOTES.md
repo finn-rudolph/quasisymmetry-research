@@ -40,8 +40,12 @@ artifact below 2MB and record unsuccessful attempts explicitly.
   `x30/theorem.md`; certificates and source audits in `x30/runs/`.
 - LEMMA: their w=0 boundary charts (x!=0) have literal rational Bezout
   identities, 1563 terms each, independently multiplied exactly.
-- The w=1 calculation returned multipliers but hit a per-file output cap;
-  no exclusion claimed yet. Chunked output is being prepared.
+- COMPLETE target 2: both w=1 charts now have chunked literal rational
+  Bezout identities (4016 terms each), independently replayed along with
+  the w=0 identities. Full chart cover and source audits PASS; proof
+  `x30/theorem.md`. With X30's accepted pure-torsion result this excludes
+  all nonzero pure-mode3/4 first axis variations at eta=+-1 on the stated
+  particular-beta finite P5 branch. General modes/eta/resonance open.
 - X33: regenerated a=0 slice without final RREF, 19eq/8vars, degree5.
   Coefficients still large (421 bits primitive). Trying no span RREF at
   all levels before a bounded lift. Source copy `x33_model.py`, driver
@@ -51,3 +55,7 @@ artifact below 2MB and record unsuccessful attempts explicitly.
   This is a reduction only; exact unit step pending. `m22/reduction.md`.
 - X29: sorted-generator lift jobs for nine rational targets exported;
   no new target certificate yet. Heavy pilot queued.
+- X33 no-span generation halved the primitive coefficient bound to213
+  bits. New exact directional-pivot reduction prepared: a rational vector
+  v with v.grad(f_i) constant permits a polynomial coordinate change and
+  constant-coefficient elimination, without losing exceptional strata.

@@ -1,0 +1,44 @@
+{
+  "model": "swarm/X34/x30/runs/resume_modes_eta1_n3_w1.json",
+  "input_sha256": "9bd074d979e6f589a837a9d858efa24def66f7fdb15a9592c22d787e17c33908",
+  "selected": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "variables": [
+    "sat",
+    "K2",
+    "T",
+    "q",
+    "x"
+  ],
+  "scales": [
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1"
+  ],
+  "method": "lift",
+  "target": "1",
+  "input_terms": 222,
+  "degrees": [
+    6,
+    3,
+    5,
+    5,
+    6,
+    7,
+    7,
+    2
+  ]
+}

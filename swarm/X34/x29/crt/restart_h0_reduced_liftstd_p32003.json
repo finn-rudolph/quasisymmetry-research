@@ -1,0 +1,75 @@
+{
+  "prime": 32003,
+  "names": [
+    "k5v4",
+    "k4v4",
+    "k4v2",
+    "k4v1",
+    "k3v3",
+    "k3v2",
+    "k3v1"
+  ],
+  "input_sha256": "8e1e6b5459f39bebdbeba6837920fa0fb412866f7907a154df2f33b614729e36",
+  "verified_modular_identity": true,
+  "multipliers": [
+    [
+      "swarm/X29/runs/restart_h0_reduced_liftstd_p32003_multiplier1.part0.txt.gz"
+    ],
+    [
+      "swarm/X29/runs/restart_h0_reduced_liftstd_p32003_multiplier2.part0.txt.gz"
+    ],
+    [
+      "swarm/X29/runs/restart_h0_reduced_liftstd_p32003_multiplier3.part0.txt.gz"
+    ],
+    [
+      "swarm/X29/runs/restart_h0_reduced_liftstd_p32003_multiplier4.part0.txt.gz"
+    ],
+    [
+      "swarm/X29/runs/restart_h0_reduced_liftstd_p32003_multiplier5.part0.txt.gz"
+    ],
+    [
+      "swarm/X29/runs/restart_h0_reduced_liftstd_p32003_multiplier6.part0.txt.gz"
+    ],
+    [
+      "swarm/X29/runs/restart_h0_reduced_liftstd_p32003_multiplier7.part0.txt.gz"
+    ],
+    [
+      "swarm/X29/runs/restart_h0_reduced_liftstd_p32003_multiplier8.part0.txt.gz"
+    ],
+    [
+      "swarm/X29/runs/restart_h0_reduced_liftstd_p32003_multiplier9.part0.txt.gz"
+    ],
+    [
+      "swarm/X29/runs/restart_h0_reduced_liftstd_p32003_multiplier10.part0.txt.gz"
+    ],
+    [
+      "swarm/X29/runs/restart_h0_reduced_liftstd_p32003_multiplier11.part0.txt.gz"
+    ],
+    [
+      "swarm/X29/runs/restart_h0_reduced_liftstd_p32003_multiplier12.part0.txt.gz"
+    ],
+    [
+      "swarm/X29/runs/restart_h0_reduced_liftstd_p32003_multiplier13.part0.txt.gz"
+    ],
+    [
+      "swarm/X29/runs/restart_h0_reduced_liftstd_p32003_multiplier14.part0.txt.gz"
+    ]
+  ],
+  "identity": "sum_i h_i*f_i=1 in F_p[x]",
+  "terms": [
+    90,
+    90,
+    364,
+    780,
+    780,
+    788,
+    978,
+    0,
+    1336,
+    2256,
+    2256,
+    2256,
+    5576,
+    5576
+  ]
+}

@@ -1,0 +1,4 @@
+EXPORTED swarm/X34/x29/toy_mod.manifest.json variables 2 equations 2 source_bytes 489
+{"returncode": 0, "seconds": 0.1160283088684082, "manifest": "swarm/X34/x29/toy_mod.manifest.json", "certificate_verified": false}
+NEXT swarm/sw run X34 swarm/X34/x29/verify_lift.py swarm/X34/x29/toy_mod.manifest.json
+EXACT_IDENTITY_VERIFIED F_32003 2 2 seconds 0.0007760524749755859

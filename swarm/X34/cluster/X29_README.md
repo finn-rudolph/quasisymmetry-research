@@ -62,3 +62,33 @@ exclude other second jets or prove global toroidal nonexistence.
 `NOT_UNIT`, timeout, crash, missing multiplier, or a failed identity means
 no certificate. A solver `[1]` alone is not accepted. A successful lift over
 F_p has only finite-field scope and is never called a Q proof.
+
+## Optional cheaper CRT continuation on the smaller h0 fiber
+
+```
+python swarm/X34/cluster/x29_crt_continue.py
+```
+
+This is a distinct route: continue the existing **unsorted** 14-generator
+`liftstd` computation at up to 30 primes, at most 180 seconds per prime and
+7,000 seconds overall. The first three verified modular certificates are
+reused read-only from X29; every newly produced file is in X34/x29/crt.
+Estimated typical cost from the two existing large-prime timings is about
+35 minutes, though actual time/space can change. Use one CPU and initially
+8 GB. The exact source order/method is unchanged, which is required for
+consistent reconstruction; this job is not combined with sorted lifts.
+
+All 23,126 multiplier supports agreed across the three saved primes. A
+75-bit CRT modulus only reconstructs rationals of roughly 37-bit height;
+the earlier successful a0 dual certificate needed 419 bits. Thus absence
+of reconstruction at three primes is not evidence that this continuation
+must fail. Equally, stable support does **not** guarantee the modular
+representatives are reductions of a common rational vector. No amount of
+CRT agreement is accepted without literal exact-Q multiplication.
+
+The driver prints `exact_rational_certificate` only after the copied,
+audited X29 routine verifies all multipliers against the original rational
+source. It immediately repeats that verification without Singular. If the
+run stops before this condition it is still inconclusive, even if every
+finite-field identity is valid. The output theorem would cover only
+(a,h,k,r,t)=(1,0,1,1,1), W=-2, stage10, as in the table above.

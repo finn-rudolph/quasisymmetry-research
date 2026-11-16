@@ -1,0 +1,123 @@
+{
+  "format": "X33 exact rational Bezout certificate v1",
+  "model": "swarm/X34/x30/runs/resume_modes_eta1_n4_w1.json",
+  "input_sha256": "e39c9f98233427cac504aa943c28bc95ce1b421f9f599b5d7d37109e6200f1e1",
+  "identity": "sum_i h_i * scale_i * original_f_i = 1",
+  "characteristic": 0,
+  "verified": true,
+  "arithmetic": "independent python-flint fmpq_mpoly",
+  "variables": [
+    "sat",
+    "K2",
+    "T",
+    "q",
+    "x"
+  ],
+  "input_equations": 8,
+  "selected_equations": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "multipliers": [
+    {
+      "input_index_zero_based": 0,
+      "scale": "1",
+      "multiplier_chunks": [
+        "runs/x30_n4_w1_m1_part0.txt.gz",
+        "runs/x30_n4_w1_m1_part1.txt.gz"
+      ],
+      "terms": 183,
+      "sha256": "e07add7d7afd3185c214ecba5794ca295b12c9317d0d6d3d2bc3255901f19e2b"
+    },
+    {
+      "input_index_zero_based": 1,
+      "scale": "1",
+      "multiplier_chunks": [
+        "runs/x30_n4_w1_m2_part0.txt.gz",
+        "runs/x30_n4_w1_m2_part1.txt.gz",
+        "runs/x30_n4_w1_m2_part2.txt.gz",
+        "runs/x30_n4_w1_m2_part3.txt.gz",
+        "runs/x30_n4_w1_m2_part4.txt.gz",
+        "runs/x30_n4_w1_m2_part5.txt.gz"
+      ],
+      "terms": 986,
+      "sha256": "ff7c7816a6c41aacd4ffc7504e09399d4a7fdf18e72b0448dde29fb6bbf71d90"
+    },
+    {
+      "input_index_zero_based": 2,
+      "scale": "1",
+      "multiplier_chunks": [
+        "runs/x30_n4_w1_m3_part0.txt.gz",
+        "runs/x30_n4_w1_m3_part1.txt.gz",
+        "runs/x30_n4_w1_m3_part2.txt.gz"
+      ],
+      "terms": 475,
+      "sha256": "74c06291331aa29fbe34693e01ac77bc19e7be1bb88943594688eaff736f8644"
+    },
+    {
+      "input_index_zero_based": 3,
+      "scale": "1",
+      "multiplier_chunks": [
+        "runs/x30_n4_w1_m4_part0.txt.gz",
+        "runs/x30_n4_w1_m4_part1.txt.gz",
+        "runs/x30_n4_w1_m4_part2.txt.gz"
+      ],
+      "terms": 475,
+      "sha256": "1cbbf65fae4623480d4b87d8c1fe6ebdee3288bfa2266911a09de9ee6b644cf6"
+    },
+    {
+      "input_index_zero_based": 4,
+      "scale": "1",
+      "multiplier_chunks": [
+        "runs/x30_n4_w1_m5_part0.txt.gz"
+      ],
+      "terms": 50,
+      "sha256": "ee5127e62034f9dc758e28f846623d00431ed6dae9b385e096a2d08d2385ffcc"
+    },
+    {
+      "input_index_zero_based": 5,
+      "scale": "1",
+      "multiplier_chunks": [
+        "runs/x30_n4_w1_m6_part0.txt.gz"
+      ],
+      "terms": 50,
+      "sha256": "53f2050ae84c98d04e04f23e8dc3ed3c178521a19553d9c4aeea6534a057448b"
+    },
+    {
+      "input_index_zero_based": 6,
+      "scale": "1",
+      "multiplier_chunks": [
+        "runs/x30_n4_w1_m7_part0.txt.gz"
+      ],
+      "terms": 50,
+      "sha256": "a0f7e8860b7fa55a578b36914a81e113361d8e8189e8c9f72926235fc6d05324"
+    },
+    {
+      "input_index_zero_based": 7,
+      "scale": "1",
+      "multiplier_chunks": [
+        "runs/x30_n4_w1_m8_part0.txt.gz",
+        "runs/x30_n4_w1_m8_part1.txt.gz",
+        "runs/x30_n4_w1_m8_part2.txt.gz",
+        "runs/x30_n4_w1_m8_part3.txt.gz",
+        "runs/x30_n4_w1_m8_part4.txt.gz",
+        "runs/x30_n4_w1_m8_part5.txt.gz",
+        "runs/x30_n4_w1_m8_part6.txt.gz",
+        "runs/x30_n4_w1_m8_part7.txt.gz",
+        "runs/x30_n4_w1_m8_part8.txt.gz",
+        "runs/x30_n4_w1_m8_part9.txt.gz",
+        "runs/x30_n4_w1_m8_part10.txt.gz"
+      ],
+      "terms": 1747,
+      "sha256": "bfc04897c6f9f3bc763383e5c4b896b83c6f80155e0b42937c6826b8d1431ffa"
+    }
+  ],
+  "multiplier_terms": 4016,
+  "seconds": 6.952
+}
