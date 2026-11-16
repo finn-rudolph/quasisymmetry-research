@@ -16,3 +16,17 @@ polynomials in kappa, tau, sigma). No result yet.
 ## Conventions (X28's)
 Frame (n, b, t), t' = g kappa n, n' = -g kappa t + g tau b, b' = -g tau n; V1 = (a u, b u + d v, 0), a = eta/kappa,
 d = 1/a, b = d sigma; Riccati sigma' + nu(1 + sigma^2 + a^4) + 2 g tau a^2 = 0.
+
+## Log
+- 15 Nov, round 1: `engine.py` (exact jet engine, python-flint; g = eta = 1) reproduces X28's helical control (V2,
+  R3 = 0, R4 baseline) in 0.6 s. Explicit Q2: 57 terms, order (3,2) in (kappa, tau), linear in kappa''' and tau''
+  (`show2.py`). C3: 326 terms, order (5,4); Q3: 942 terms, order (6,5) (`separants.py`).
+- KEY OBSERVATION (exact): the separants of Q2, C3, Q3 are all proportional to (kappa' - nu kappa sigma, nu + kappa^2 tau)
+  = kappa^2 (d/dkappa', d/dtau) Theta, Theta := [(kappa'/kappa - nu sigma)^2 + (tau + nu/kappa^2)^2]/2 = |D1s|^2/(2 d^2)
+  (D1s = sin-theta part of the field-line derivative of x1). So the top-order parts cancel in pairs and the
+  differential elimination collapses to low order. Being explored (`structure.py`).
+- Riccati <-> Hill: with E = exp(nu int sigma), E'' + V E = 0, V = nu^2 (1 + a^4) + 2 nu tau a^2
+  = nu^2 - tau^2 + (tau + nu a^2)^2; periodic sigma <-> positive Floquet solution; M = a^2 E^2 is X28's weight.
+- Linearisation about helices (`helix_lin.py`): for 4 random rational helices the 2x2 minors of the reduced 3x2
+  symbol matrix have gcd (lambda + 2 nu sigma) only, which is an artefact of eliminating dsigma (to be redone with
+  the 4x3 matrix): no non-trivial exponent, the helix is linearly isolated (exact rational arithmetic, 4 points).
