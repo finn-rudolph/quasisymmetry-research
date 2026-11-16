@@ -20,6 +20,7 @@ PYTHONDONTWRITEBYTECODE=1 SW_TIMEOUT=10 swarm/sw run X30 swarm/X30/audit_excepti
 PYTHONDONTWRITEBYTECODE=1 SW_TIMEOUT=10 swarm/sw run X30 swarm/X30/resume_modes_torsion.py 3 audit
 PYTHONDONTWRITEBYTECODE=1 SW_TIMEOUT=10 swarm/sw run X30 swarm/X30/resume_modes_torsion.py 4 audit
 PYTHONDONTWRITEBYTECODE=1 SW_TIMEOUT=10 swarm/sw run X30 swarm/X30/resume_modes_determinants.py
+PYTHONDONTWRITEBYTECODE=1 SW_TIMEOUT=90 SW_MEM_GB=4 swarm/sw run X30 swarm/X30/resume_z0cert_audit.py
 ```
 
 For the eta=+-1 certificate's producer chain and precise data dependencies,

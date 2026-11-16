@@ -251,3 +251,29 @@ Complete proof and smooth/finite-truncation distinctions:
 `resume_modes_scope.md`. This supplies the particular-beta hypothesis
 when the finite obstruction is applied to such complete families. It
 does not remove resonant freedoms from a standalone P5 truncation.
+
+## I. The generic geometry-pivot zero set Z=0 is excluded
+
+**Proved over Q, independently audited.** In the nonzero-curvature
+mode2 chart with x*y*D1*D2*D3!=0, the entire set
+
+    Z=x(y-1)(3y-2w)-y=0
+
+has no quadratic coefficient extension. The equivalent source ideal
+`runs/scope_z0_system.ms` is (1) over Q with exactly its original guard
+x*y*(y-1)*G1*G2*G3. This is an all-complex algebraic exclusion under the
+same circular, stellarator-symmetric, particular-beta P5 hypotheses.
+
+Complete proof: `resume_z0cert_proof.md`. Six augmented minors (including
+one omitting the possibly zero first row) give exact pressure resultants.
+An invertible coordinate change and two affine centers reduce the required
+determinant certificates to four small rational kernels. One projection
+quotient has preserved degree2831; its modular Bezout identity with four
+raw companions proves Q coprimality. Exact y=3 and y=-2 boundary identities
+exclude the two factors that are not already source guards.
+
+The complete independent `resume_z0cert_audit.py` passes in43.46s, checking
+all source/transform/kernel identities,19,326 deterministic modular
+Sylvester determinants and both rational boundary Bezout identities.
+The earlier incorrect msolve modular unit reports are not proof inputs.
+The remaining generic Z!=0 coefficient system is still undecided.

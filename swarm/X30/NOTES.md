@@ -144,6 +144,29 @@ needed kernel117→18; centering at1/3 for y1 improves30→81, needed95→44.
 Exact transformed-source identities retained. This simplifies the remaining
 Q certificate substantially; proof still pending exact kernels and audit.
 
+Z0 ALL REQUIRED EXACT KERNELS NOW COMPLETE. High-degree kernel10 atorder5;
+y3 kernel8 atorder4; centered y0 kernel18 atorder1; centered y1 kernel44
+atorder9. Each finished≤1.25s using exact transition matrices, all saved as
+JSON/JSON.gz. y=-2 valuation65 is already the support bound. Thus R012,013
+has certified degree3413 and factors y^384(y-1)^125(y-3)^8(y+2)^65;
+the prospective degree-preserved quotient has degree2831. No Q lemma posted
+yet: D2 helper assembles complete independent source/transform/kernel/grid/
+coprimality/boundary audit and written proof. Its slot reserved≤90s once ready.
+Generic helper read-only prepares a final E0 exact-certificate alternative.
+
+01:26 UTC: Z0 COMPLETE over Q. Full independent audit PASS43.46s, all six
+source minors/Bareiss resultants, chart/center identities, exact rational
+kernel transitions,19326 modular determinant values, Bezout1 and exact
+y3/-2 boundary identities. Complete proof resume_z0cert_proof.md; replay
+resume_z0cert_audit.py; evidence runs/resume_z0cert_audit.json.gz/.txt.
+Only original xy(y-1)G1G2G3 guard; no hidden E or pressure pivot assumption.
+All D2/Z0 helper processes closed. Remaining all-eta nonzero-curvature
+mode2 core is x*y*D1*D2*D3*Z!=0. Its original and module probes failed
+within local resources; cluster handoff prepared, no job submitted.
+Generic helper currently owns≤30s final E0 L0 exact-elimination probe;
+root no active run. Finish that bounded route, then consolidate honest
+partial result with generic core and other stated variants still open.
+
 ## Protocol and current computation ownership
 
 Write only X30. Python only through `swarm/sw run X30`; parent alone syncs.

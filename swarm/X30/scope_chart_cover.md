@@ -187,3 +187,10 @@ The entire order3 exception w=2y-2 is now also excluded over Q with sole
 guard xy!=0. See `resume_d2_proof.md` and the complete independent audit
 `resume_d2_audit.py`. Thus among the nonzero-first-curvature charts the
 remaining undecided set is the generic row (optionally split by Z).
+
+The Z=0 part of that generic row is now excluded over Q on its original
+guard by `resume_z0cert_proof.md`, with the complete independent audit
+`resume_z0cert_audit.py`. Thus the undecided nonzero-curvature mode2
+set lies in x*y*D1*D2*D3*Z!=0. The optional pressure-leading split E=0
+inside this remaining chart has safe modular solver evidence only; it
+has not yet received a characteristic-zero exclusion certificate.
