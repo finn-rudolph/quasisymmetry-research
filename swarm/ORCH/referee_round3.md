@@ -1315,3 +1315,31 @@ beta branch), arclength, eta = 1.
 - Consequence: third order is NOT a universal near-axis obstruction for closed axes with pressure; a near-axis
   nonexistence proof has to work at order >= 4 (within the class: fifth). No sign / Fredholm argument found; the
   secondary flux-torus identity was not pursued. Nearly circular members are resonant (2 nu integer), outside X30.
+
+## X31 (Codex, gpt-6-astra ultra; near-axis about 3D closed axes after M23), ended 15 Nov 22:11
+
+Rerun here on a scratch copy (cores 6-11, 4.5 GB): `closure_arb.py` (CERTIFIED_THREE_CLOSED_AXES: interval Newton,
+radius 1e-35 boxes), `embedding_arb.py` (CERTIFIED_THREE_EMBEDDED_CLOSED_AXES), `p2_pointwise_mp.py` (P2's independent
+E1-E5 assembly at 80 digits on M23's examples: residuals < 2e-79, DIRECT_80_DIGIT_P2_E1_E5_PASS),
+`fifth_certificate_check.py` (generators regenerated, rational Bezout identity multiplied out: EXACT_Q_BEZOUT_PASS,
+93 s), `fourth_complete_rur.py` (EXACT_RUR_STURM_ONE_PHYSICAL_ROOT_PASS), `pressure_fifth_exact.py --audit`
+(C54 coefficient in [8.509e-5 +/- 6e-27]: CERTIFIED_NEW_FAMILY_FIFTH_ORDER_OBSTRUCTION), `vacuum_zero_audit.py`
+(VACUUM_SINGULAR_SLICE_CERTIFICATE_PASS).
+
+Setting: X28's formal hierarchy, regular axis, kappa > 0, eta = 1; with pressure on the particular beta branch.
+- **M23's three closed examples (rho = I2/nu = 0, 1/5, 2/5): closed, embedded, non-planar regular axes, certified
+  (Arb + interval Newton); independent P2 assembly confirms third order: ACCEPTED** (computer-assisted proof of closure;
+  third order exact on the class). They fail fourth order (F4 separated from zero).
+- **New third-order MHS component outside zero quadrupole (curvature frequency omega independent of nu; P, T != 0):
+  third order iff one explicit polynomial H = 0; seven certified branches on the certified closed axes: ACCEPTED in
+  outline** (exact identities by the lane; fifth-order audit rerun).
+- **On that component fourth order forces nu = 2 omega (exact), which excludes all seven closed branches; on
+  nu = 2 omega exactly one physical point (exact RUR + Sturm), certified non-closing (non-zero screw pitch), and it fails
+  fifth order (certified non-zero coefficient): ACCEPTED.** So no member of the new component passes fifth order.
+- **M23's entire non-constant zero-quadrupole class fails fifth order for every A > 1, nu != 0, I2, even on open arcs
+  (rational Bezout identity over Q): ACCEPTED.** Supersedes M23's numerical fifth-order statement.
+- Vacuum: complementary P != 0 flow chart; formal rigidity at one normalised stellarator-symmetric zero-quadrupole slice
+  (analytic germs there are helices); constant-quadrupole and matching-frequency ellipse ansaetze excluded: accepted in
+  outline. The general vacuum third-order question on closed axes is open.
+- Consequence: both known explicit families of closed axes passing third order with pressure die by fifth order.
+  Other MHS components and the general vacuum question remain open; no all-order statement.
