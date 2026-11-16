@@ -29,6 +29,7 @@ def main():
     ap.add_argument('--nostrain', action='store_true', help='impose only W = 0 along the line')
     ap.add_argument('--out', default='')
     ap.add_argument('--solve', default='', help='scratch directory: run the msolve tests there (needs --prime > 0)')
+    ap.add_argument('--export', default='', help='directory: write the msolve inputs of the two tests there and stop')
     ap.add_argument('--seconds', type=int, default=900)
     ap.add_argument('--noguards', action='store_true', help='do not add the pivot guards to the msolve tests')
     ap.add_argument('--quiet', action='store_true')
@@ -91,6 +92,8 @@ def main():
         if i < 40 and not A.quiet:
             print('  eq %2d: %d terms; kernel factors %s; parameter factors %s' % (i, len(e), kern, parf), flush=True)
     print('COMMON kernel factors of all core equations:', sorted(common) if common is not None else None)
+    if A.export and not A.solve:
+        A.solve = A.export
     if A.solve:
         import subprocess
         from line_model import poly_str, write_ms
@@ -110,6 +113,10 @@ def main():
             vs = ['T'] + [n for n, _ in guards] + [names[j] for j in sorted(used) if names[j] not in parnames][::-1] + parnames
             src = os.path.join(A.solve, '%s_%s_p%d.ms' % (tag, test, A.prime))
             write_ms(src, vs, A.prime, es)
+            if A.export:
+                print('EXPORTED', src, 'variables', len(vs), 'of which parameters (last)', len(parnames),
+                      'equations', len(es), '; eliminate to the parameters with: msolve -e', len(vs) - len(parnames), flush=True)
+                continue
             out = src + '.out'
             if os.path.exists(out):
                 os.remove(out)

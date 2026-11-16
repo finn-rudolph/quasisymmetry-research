@@ -92,9 +92,9 @@ $(\curl\B)\times\B=\grad p$, $\dv\B=0$, whose flux surfaces are tori nested arou
 Axisymmetric equilibria are quasisymmetric with $\uu$ a rotation field. Whether there is a quasisymmetric equilibrium
 with nested tori and \emph{no} continuous Euclidean symmetry is open (Garren and Boozer's near-axis count suggests that
 there is none). This document concerns the \emph{vacuum} case $\curl\B=0$, $p$ constant, where no solution at all is
-known, symmetric or not: a Euclidean-symmetric vacuum field has no nested flux tori about a closed axis
-(Lemma~\ref{lem:K}), so in vacuum ``non-symmetric quasisymmetric field with nested tori'' and ``quasisymmetric field with
-nested tori'' are the same question.
+known, symmetric or not: a vacuum field whose symmetry field $\uu$ is a Killing field has no flux tori nested about a
+closed axis (Lemma~\ref{lem:K}). So in vacuum a rigidity theorem (``$\uu$ is a Killing field'') is a non-existence
+theorem.
 
 Practical stellarator designs are \emph{stellarator-symmetric}: $\B$ changes sign under the rotation $\sigma$ by $\pi$
 about a line $l$ that crosses the magnetic axis. The points of $l$ are special: there the field strength has a critical
@@ -113,8 +113,9 @@ part) has no real solution, or that every real solution satisfies two further eq
 \item \textbf{Theorem~\ref{thm:A}} (elliptic axis). If the flux function $\psi$ of the witness has a definite
  transverse Hessian on the axis, then \PG, \Ust\ and \Sst\ imply that no stellarator-symmetric vacuum field with a
  $C^2$ normalised witness and such an axis exists.
-\item \textbf{Theorem~\ref{thm:B}} (degenerate axis allowed). If the axis is only a strict local extremum set of $\psi$,
- and the witness is smooth, then \PG, \Ust, \Sst, \Szero\ and \Rst\ imply the same conclusion.
+\item \textbf{Theorem~\ref{thm:B}} (degenerate axis allowed). If the flux surfaces are regular and nested about the
+ axis, with no condition on the Hessian, and the witness is smooth, then \PG, \Ust, \Sst, \Szero\ and \Rst\ imply the
+ same conclusion.
 \item \textbf{Corollary~\ref{cor:C}} translates this to the usual definition of quasisymmetry (a symmetry field
  $\uu$ with $\B\times\uu=\grad\psi$, or Boozer coordinates), under two extra hypotheses that are stated explicitly:
  $\uu\cdot\B$ is constant on the flux surfaces (automatic unless the rotational transform is rational on an open set
@@ -135,7 +136,7 @@ part) has no real solution, or that every real solution satisfies two further eq
 
 \subsection{How the argument runs}
 Let $x_0$ be a point where the axis $\Gamma$ crosses the symmetry line $l$, and $I\subset l$ a small interval around it.
-Along $I$ three real-analytic functions matter: the \emph{strain} $s$ of $\uu$ (the single component of
+Along $I$ three functions matter: the \emph{strain} $s$ of $\uu$ (the single component of
 $\sym\grad\uu$ that parity allows on $l$), the function $g$ with $\grad G=g\,(\cdots)$ and $W=2kg$ measuring the
 independence of $F=|\B|^2$ and $G=\B\cdot\grad F$, and the turning rate $h$ of $\B$ along $l$.
 \begin{enumerate}[leftmargin=2em,label=(\arabic*)]
@@ -253,7 +254,7 @@ $\{\psi=c\}$, $0<|c-\psi(\Gamma)|<\varepsilon$, in the connected component $N''$
 $\{|\psi-\psi(\Gamma)|<\varepsilon\}$ containing $\Gamma$ are connected compact surfaces carrying the nowhere vanishing
 tangent field $\B$, hence tori: $\psi$ is a proper submersion of $N''\setminus\Gamma$ onto an interval, so a fibre
 bundle, and its fibre is connected because $N''\setminus\Gamma$ is. This is the hypothesis of the question (``flux
-surfaces continuously nested around one closed axis''); the theorems use only (c).
+surfaces continuously nested around one closed axis'').
 (iii) In a normal plane of $\Gamma$ at a point $x_0$, a strict local extremum set means: $\psi-\psi(\Gamma)$ has one
 sign on a punctured neighbourhood of $x_0$ in the plane (a punctured disc is connected).
 \end{remark}
@@ -844,8 +845,7 @@ $S_{\uu}=\Ord(\rho^2)$ on $l$, and $\uu$ is not Killing (\lane{X27}); here $c=4$
 (iii) The step fails for $n=1$: $\chi=z$, $\uu=(xy,-(x^2+y^2)/2,1)$ lies in $V(\B)$, is anti-invariant, and
 $S_{\uu}=y\operatorname{diag}(1,-1,0)$ vanishes on $l$ but is not $\Ord(\rho^2)$. For $n=1$ the matrix $D\vv$ need not
 be constant along $l$; this is the base case, Proposition~\ref{prop:base}.
-(iv) Only finitely many derivatives are used: if $\vv\in C^{n+3}$ and $S_{\vv}=\Ord(\rho^n)$, the conclusion
-$S_{\vv}=\Ord(\rho^{n+1})$ holds.
+(iv) Each step uses only finitely many derivatives of $\vv$ (of order at most $n+3$).
 \end{remark}
 
 \begin{proposition}[what zero strain on the line means; \lane{M22}, Proposition~2]\label{prop:base}
@@ -976,8 +976,9 @@ $\chi_{\mathrm{hel}}=d\,\phi+c\,Z$ ($|d|=|\vec v_1|$, $c\,\vec e_2=\vec v_2$), s
 \end{equation}
 $\chi_{\mathrm{hel}}$ is harmonic and odd under $\sigma$. The field~\eqref{eq:hel} is invariant under the rotations about
 $A$ and the translations along $A$; we call it a \emph{helicoid field}. It has normalised witnesses that are not
-Killing: $\uu=\alpha(R)\,\partial_\phi+\beta(R)\,\partial_Z$ with $\alpha d+\beta c=1$ and $\alpha$ arbitrary
-(\lane{M22}, Proposition~4), with flux function a function of $R$: the flux surfaces are coaxial cylinders.
+Killing: $\uu=\alpha(R)\,\partial_\phi+\beta(R)\,\partial_Z$ with $\alpha d+\beta c=1$, one of the two functions being
+arbitrary (\lane{M22}, Proposition~4); their flux functions are functions of $R$: the flux surfaces are coaxial
+cylinders.
 
 \begin{lemma}[which restrictions to $l$ are helicoidal]\label{lem:ODE}
 Let $\B_0:I\to\R^2$ be $C^2$ on an interval with $\B_0\cdot\B_0'\neq0$. Then $\B_0=\vec v_1/(x-x_0)+\vec v_2$ on $I$ with
@@ -1021,11 +1022,11 @@ $N$ (in fact $A\cap N=\emptyset$, since $\grad\chi_{\mathrm{hel}}$ is unbounded 
 
 \begin{proposition}[\lane{M24}, Proposition R2]\label{prop:R2}
 Assume the finite statement \Rst\ of Section~\ref{sec:finite}, for some stage $L$. In the setting $(\Sigma)$ with
-$\uu\in C^{L-1}$, suppose that $g=0$ on $I$ and that $s\neq0$, $k\ne0$ at every point of $I$. Then $\B$ is a helicoid
-field on $N$.
+$\uu\in C^{L-1}$, suppose that $g=0$ on $I$ and that $a\neq0$, $s\neq0$, $k\ne0$ at every point of $I$. Then $\B$ is
+a helicoid field on $N$.
 \end{proposition}
 \begin{proof}
-At $p\in I$ the stage-$L$ jet in normal form is a real invariant jet with $ks\neq0$ and $W=0$ along the line
+At $p\in I$ the stage-$L$ jet in normal form is a real invariant jet with $aks\neq0$ and $W=0$ along the line
 (Lemma~\ref{lem:linecond}). By \Rst, $\chi_{xxz}=2(h^2+k^2)$ and $k\chi_{xxy}=2h(h^2+k^2)$ at $p$, i.e.~\eqref{eq:ODE}
 holds at $p$ (Lemma~\ref{lem:ODE}). So $\B_0$ solves~\eqref{eq:ODE} on $I$, where $\B_0\cdot\B_0'=kb^2\neq0$; hence
 $\B_0=\vec v_1/(x-x_0)+\vec v_2$ on $I$, with $\vec v_1\neq0$ because $F'\neq0$. Proposition~\ref{prop:R1}.
@@ -1058,14 +1059,15 @@ Every jet with $akg\neq0$ and zero strain along the line has $\alpha_y=\alpha_z=
 Every jet with $ak\neq0$, zero strain along the line and $W=0$ along the line has $\alpha_y=\alpha_z=0$.
 \end{statement}
 \begin{statement}[\Rst${}_L$; \lane{M24}]\label{st:R}
-Every jet with $ks\neq0$ and $W=0$ along the line satisfies $\chi_{xxz}=2(h^2+k^2)$ and $k\,\chi_{xxy}=2h(h^2+k^2)$.
+Every jet with $aks\neq0$ and $W=0$ along the line satisfies $\chi_{xxz}=2(h^2+k^2)$ and
+$k\,\chi_{xxy}=2h(h^2+k^2)$. (\lane{M24} states this also for $a=0$; only $a\neq0$ is needed.)
 \end{statement}
 We say that \Pst\ (etc.) \emph{holds} if \Pst${}_L$ holds for some $L$. The lanes worked with $L=11$ for \Pst\ (and
 $L=10$ on special parameter values), $L=9$ for \Bst\ and \Rst, and with the formulation of Section~\ref{sec:chionly}
 at ``nominal stages'' $9$ and $10$ for \PG, \Ust, \Sst.
 
 \begin{lemma}\label{lem:relations}
-(a) Each of the statements at stage $L$ implies the same statement at stage $L+1$.
+(a) Each of the statements at stage $L\ge4$ implies the same statement at stage $L+1$.
 (b) \Pst${}_L$ implies \PG${}_L$ and \Ust${}_L$; \Bst${}_L$ implies \Sst${}_L$ and \Szero${}_L$.
 (c) In every statement one may assume $k=1$.
 \end{lemma}
@@ -1302,8 +1304,8 @@ is: elliptic axis with $\iota(0)\neq N/M$.
 \section{Evidence for the finite statements}\label{sec:evidence}
 
 None of the five statements is proved. This section lists, for each, what has been computed, by which lane, in which
-formulation, over which field, and what is not covered. State of the cluster jobs: 16 November 2026, about 14:00 (the
-log is \texttt{swarm/ORCH/cluster/JOBS.md}).
+formulation, over which field, and what is not covered. State of the cluster jobs: 16 November 2026, 10:30 workstation
+time (the log is \texttt{swarm/ORCH/cluster/JOBS.md}).
 
 \subsection{Reading the tables}
 \begin{itemize}[leftmargin=2em]
@@ -1351,8 +1353,8 @@ $(1,0,1,1,1)$, $W$ symbolic & $L=10$, C, $\F_{32009}$, $\F_{65521}$ & unit, off 
  the generator. Cluster job UP (\lane{M25} \texttt{par\_umbpt.py}). Numeric slices: ten values of $W$ (\lane{M25}) and
  the three guard values met through stage 9, $W=-2,-\tfrac73$ and one more residue (this audit, Section~\ref{sec:audit},
  A5): unit at both primes. The guards declared at stage 10 are not recorded in the repository & mod $p$\\
-22 C-slices $(h,a,g,s)$, $sahg\neq0$: 17 random (8 at two primes, 1 at one), 5 prescribed & $L=10$, C, $\F_{65521}$
- (and $\F_{32009}$) & unit on each (7 variables, 19 equations; 140--390 s). \lane{M25}
+14 C-slices $(h,a,g,s)$, $sahg\neq0$: 9 random (8 of them at two primes), 5 prescribed; 22 runs & $L=10$, C,
+ $\F_{65521}$ (and $\F_{32009}$) & unit on each (7 variables, 19 equations; 140--390 s). \lane{M25}
  \texttt{runs/sweep\_generic\_L10.txt} & mod $p$\\
 axis type $a=0$: $(h,g)=(3,5)$, $s$ symbolic & $L=10$, C, $\F_{65521}$ & unit off $s(s+2h)=0$; $s=-2h$ unit on its
  slice. \lane{M25} & mod $p$\\
@@ -1383,9 +1385,12 @@ $(a,g,s)$ all symbolic (job U3) & $L=9$, C, two primes & submitted; no answer at
 second jet $(1,0,1,1,1)$ (only $h=0$ at the point) & see \Pst & the pointwise rows above imply \Ust\ over this second
  jet & mod $p$\\
 \midrule
-\multicolumn{4}{@{}p{0.97\textwidth}@{}}{\emph{Structure (exact over $\Q$, \lane{M25}).} On a line with $h\equiv0$ the
-conditions of normal level 3 have rank 3 and give no hidden equation; the decision comes from normal level 5 (one
-condition at nominal stage 8, ten more at stage 9, on slices).}\\
+\multicolumn{4}{@{}p{0.97\textwidth}@{}}{\emph{Structure.} \lane{M25} reported (exact over $\Q$) that on a line with
+$h\equiv0$ the conditions of normal level 3 have rank 3 and give no hidden equation, so that the decision comes from
+normal level 5 (one condition at nominal stage 8, ten more at stage 9, on slices). \lane{M27} (16 November, in
+progress) reports the opposite: level 3 determines $g''$, $k'''$ and $g'''$, their compatibility is a hidden condition,
+and levels 1 and 3 alone decide \Ust\ at nominal stage 11 on 8 slices at two primes. Neither statement was examined
+here, and neither is used.}\\
 \multicolumn{4}{@{}p{0.97\textwidth}@{}}{\emph{Not covered.} All $(a,g,s)$ (U3 would give it modulo $p$);
 characteristic 0.}\\
 \bottomrule
@@ -1405,7 +1410,8 @@ $(1,1,1,1,-1)$, third-jet coordinate \texttt{k3v0} free & $L=9$, J, $\Q$ & $\alp
 five axis-type second jets ($a=0$): $(0,1,1,2,-2)$, $(0,1,1,1,-1)$, $(0,2,1,2,-2)$, $(0,1,1,0,0)$, $(0,1,1,-3,3)$ &
  $L=9$, J, $\Q$ & $\alpha_y,\alpha_z$ in the ideal (lift identities verified with python-flint). Not needed by the
  theorems ($a=0$). \lane{M22} Prop.~5 & $\Q$\\
-54 zero-strain second jets (16 special, 38 random rational) & $L=9$, J, $\F_{32003}$; 46 of them also $\F_{65521}$ &
+54 zero-strain second jets (16 special, 30 seeded random rational, 8 more) & $L=9$, J, $\F_{32003}$; the first 46
+ also $\F_{65521}$ &
  $\alpha_y=\alpha_z=0$ on each; on generic slices the ideal is the linear ideal of the Killing family. \lane{M22}
  \texttt{runs/sweep2\_L9\_*} & mod $p$\\
 six of these slices & $L=9$, J, char-0 msolve & unit (probabilistic). \lane{M22} & \textsc{claim}\\
@@ -1422,10 +1428,19 @@ axis plane $a=0$, $(h,\omega)$ free & $L=9$, J, both primes & \emph{not} unit: e
  $h=\pm ik/2$, $r=h$ (complex; basis contains $\omega-h$, $h^2+\tfrac14$). Cluster; \lane{M24}. Harmless: complex, and
  $a=0$ & mod $p$\\
 \midrule
-\multicolumn{4}{@{}p{0.97\textwidth}@{}}{\emph{\Szero.} The J-slices above leave the third jet free, so they contain the
-jets with $W=0$ along the line: \Szero\ has the same slice evidence as \Bst. The C-computations (which need $g\neq0$)
-say nothing about \Szero. No computation has been made of \Szero\ with symbolic parameters; with both sets of line
-conditions imposed it is a smaller problem than \Bst\ (Section~\ref{sec:smallest}).}\\
+\multicolumn{4}{@{}p{0.97\textwidth}@{}}{\emph{\Szero\ (new in this audit; all results modulo $p$, formulation J, stage 9,
+both sets of line conditions; \texttt{swarm/M26/audit/}).} The J-slices above leave the third jet free, so they contain
+the jets with $W=0$ along the line: \Szero\ has at least the slice evidence of \Bst; the C-computations (which need
+$g\neq0$) say nothing about it. In addition:}\\
+14 zero-strain second jets (5 on $\Phi=0$, one from a non-helicoid axisymmetric field, 2 umbilic, 6 generic) & $L=9$,
+ J, $\F_{32003}$, $\F_{65521}$ & on every slice the jets with both line conditions form a single point (reduced, except
+ at $(1,0,1,0,0)$), with $\alpha_y=\alpha_z=0$. \texttt{s0\_sweep.py} & mod $p$\\
+$(h,r)$ free, $t=-r$, $k=1$, at $a\in\{1,2,\tfrac12,-3,\tfrac53\}$ (both primes) and 12 further values of $a$
+ ($\F_{32003}$); no guard & $L=9$, J & $\alpha_y=0$ except where $r^2+\tfrac14=0$, $h=r$; $\alpha_z=0$ except where
+ $(r^2+\tfrac14)\,((r-\tfrac a2)^2+\tfrac14)=0$: \emph{no real exceptional second jet}. \texttt{s0\_param.py},
+ \texttt{s0\_analyse.py} & mod $p$\\
+$(a,h,r)$ free & $L=9$, J & no answer locally (more than 1.9\,GB without pseudo-elimination; msolve crash with it):
+ cluster job \texttt{swarm/M26/cluster/README.md} & --\\
 \multicolumn{4}{@{}p{0.97\textwidth}@{}}{\emph{Pending or failed.} Parametric \Bst\ in formulation J
 (\lane{M22}'s \texttt{B\_h}, \texttt{B\_a}, \texttt{B\_hw}, \texttt{B\_ahw}; $h=0$: B1, B2): out of memory at
 96--128\,GB around F4 degree 15--16; reruns with 360--700\,GB wait for the end of a maintenance window. In
@@ -1561,8 +1576,10 @@ every identity used was re-derived with new scripts that do not import the lanes
  (2) and uses \Bst\ at jets with $W=0$. Hence the list ``\PG, \Ust, \Sst, \Rst'' (with \Sst${}={}$\Bst\ on $W\neq0$) of the
  orchestrator's summary is not sufficient for Theorem~2 of \lane{M24} / Theorem~\ref{thm:B} here: the statement
  \Szero\ is needed in addition. \lane{M24}'s own formulation (\Pst, \Bst, \Rst) is correct, and
- Theorem~\ref{thm:A} is not affected. The evidence for \Szero\ is the slice evidence for \Bst\ in formulation J; the
- computations in formulation C do not cover it.
+ Theorem~\ref{thm:A} is not affected. The evidence for \Szero\ is the slice evidence for \Bst\ in formulation J (the
+ computations in formulation C do not cover it), and the new computations of this audit: with both line conditions
+ the problem is small, and for 17 values of $a$ and all $(h,r)$ the only exceptional second jets are complex
+ (Section~\ref{sec:evidence}).
 \item \textbf{Two formulations, one implication (gap closed).} The computations of \lane{M25} decide statements about
  $\chi$-only jets (``nominal stage $L$''); those of \lane{X27}, \lane{X29}, \lane{M22}, \lane{M24} about $(\chi,\uu)$
  jets of stage $L$. The lanes identified the two stages without proof. Proposition~\ref{prop:chionly}\,(b) proves the
@@ -1616,9 +1633,12 @@ Statement & Smallest decisive computation & Honest feasibility\\
  degree 15--16, matrices $3.5\cdot10^6\times4.7\cdot10^6$); 700\,GB reruns pending. In formulation C untested with three
  parameters; one parameter did not finish locally. Modulo $p$: possible but not assured. Over $\Q$: on one slice the
  one-parameter certificate has 13\,GB; a three-parameter certificate is out of reach by lifting.\\
-\Szero & new job: formulation J, stage 9, both line conditions, $(a,h,\omega)$ symbolic ($t=-r$) & Not attempted
- before this audit. Expected to be much smaller than \texttt{B\_ahw} (the $W$-line conditions remove one free
- coordinate per level).\\
+\Szero & formulation J, stage 9, both line conditions, $(a,h,\omega)$ symbolic ($t=-r$): 19 variables, 58 equations
+ without pseudo-elimination; 3 kernel variables and $2.9\cdot10^5$ terms with it &
+ Small. With $a$ fixed it takes one second and gives the complete answer (only complex exceptional points:
+ Section~\ref{sec:evidence}). With $a$ free it needed more than 2\,GB locally; a cluster job of a few GB should decide
+ it modulo $p$ (\texttt{swarm/M26/cluster/README.md}). Over $\Q$: the exceptional set is so simple
+ ($4r^2+k^2=0$ or $(2r-ak)^2+k^2=0$) that a certificate with these two sums of squares as guards is realistic.\\
 \Rst & jobs A1 (four parameters: 21 variables, 40 equations, 693\,126 terms) + A2 ($h=0$) & A2: half done (unit for one
  test in seconds). A1: generated in 6 min; the solve was stopped locally at 2.75\,GB; on the cluster pending. A3 (fixed
  $a$) is the fallback. Modulo $p$: plausible. Over $\Q$: the structure found by \lane{M24} (every equation divisible by
@@ -1806,6 +1826,10 @@ swarm/sw run M25 swarm/M25/slice_s0.py --L 9 --seed 1           # zero-strain sl
 # this audit
 swarm/sw run M26 swarm/M26/audit/up_guards.py --L 9 --p 65521   # guards of the job UP
 swarm/sw run M26 swarm/M26/audit/umbpt_slice.py --p 65521 --g0 10919 --out <dir>   # then msolve -g 2
+swarm/sw run M26 swarm/M26/audit/s0_sweep.py --prime 32003 --scratch <dir>          # (S0) on 14 slices
+swarm/sw run M26 swarm/M26/audit/s0_param.py --pars 1,1,1,1,-1 --free h,omega --prime 32003 \
+     --quiet --nopseudo --solve <dir>                                               # (S0), (h,r) free
+swarm/sw run M26 swarm/M26/audit/s0_analyse.py <dir>/s0par_*.ms                     # exceptional parameters
 \end{verbatim}
 }
 \subsection{Files and hashes}

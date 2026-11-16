@@ -1,0 +1,60 @@
+=== a = 3, (h, omega) free, t = -r, k = 1, stage 9, zero strain and W = 0 along the line, no guards, p = 32003
+TEST ux_110 guards none variables ['T', 'k7v5', 'k7v1', 'k6v5', 'k6v1', 'k5v4', 'k5v1', 'k4v4', 'k4v1', 'k3v3', 'k3v1', 'h', 'omega'] -> NON-UNIT [1*h^1+32002*o
+TEST ux_101 guards none variables ['T', 'k7v5', 'k7v1', 'k6v5', 'k6v1', 'k5v4', 'k5v1', 'k4v4', 'k4v1', 'k3v3', 'k3v1', 'h', 'omega'] -> NON-UNIT [1*k4v4^1+1454
+s0par_3_1_1_1_m1_homega_ux_110_p32003.ms -> p=32003: elimination polynomial in omega of degree 2 = (omega**2 + 1/4)^1 [real roots: 0]
+s0par_3_1_1_1_m1_homega_ux_101_p32003.ms -> p=32003: elimination polynomial in omega of degree 6 = (omega**2 + 1/4)^1 [real roots: 0] * (omega**2 - 3*omega + 5/2)^2 [real roots: 0]
+=== a = -1, (h, omega) free, t = -r, k = 1, stage 9, zero strain and W = 0 along the line, no guards, p = 32003
+TEST ux_110 guards none variables ['T', 'k7v5', 'k7v1', 'k6v5', 'k6v1', 'k5v4', 'k5v1', 'k4v4', 'k4v1', 'k3v3', 'k3v1', 'h', 'omega'] -> NON-UNIT [1*h^1+32002*o
+TEST ux_101 guards none variables ['T', 'k7v5', 'k7v1', 'k6v5', 'k6v1', 'k5v4', 'k5v1', 'k4v4', 'k4v1', 'k3v3', 'k3v1', 'h', 'omega'] -> NON-UNIT [1*k4v4^1+1066
+s0par_m1_1_1_1_m1_homega_ux_110_p32003.ms -> p=32003: elimination polynomial in omega of degree 2 = (omega**2 + 1/4)^1 [real roots: 0]
+s0par_m1_1_1_1_m1_homega_ux_101_p32003.ms -> p=32003: elimination polynomial in omega of degree 6 = (omega**2 + 1/4)^1 [real roots: 0] * (omega**2 + omega + 1/2)^2 [real roots: 0]
+=== a = -2, (h, omega) free, t = -r, k = 1, stage 9, zero strain and W = 0 along the line, no guards, p = 32003
+TEST ux_110 guards none variables ['T', 'k7v5', 'k7v1', 'k6v5', 'k6v1', 'k5v4', 'k5v1', 'k4v4', 'k4v1', 'k3v3', 'k3v1', 'h', 'omega'] -> NON-UNIT [1*h^1+32002*o
+TEST ux_101 guards none variables ['T', 'k7v5', 'k7v1', 'k6v5', 'k6v1', 'k5v4', 'k5v1', 'k4v4', 'k4v1', 'k3v3', 'k3v1', 'h', 'omega'] -> NON-UNIT [1*k4v4^1+2933
+s0par_m2_1_1_1_m1_homega_ux_110_p32003.ms -> p=32003: elimination polynomial in omega of degree 2 = (omega**2 + 1/4)^1 [real roots: 0]
+s0par_m2_1_1_1_m1_homega_ux_101_p32003.ms -> p=32003: elimination polynomial in omega of degree 6 = (omega**2 + 1/4)^1 [real roots: 0] * (omega**2 + 2*omega + 5/4)^2 [real roots: 0]
+=== a = 1/3, (h, omega) free, t = -r, k = 1, stage 9, zero strain and W = 0 along the line, no guards, p = 32003
+TEST ux_110 guards none variables ['T', 'k7v5', 'k7v1', 'k6v5', 'k6v1', 'k5v4', 'k5v1', 'k4v4', 'k4v1', 'k3v3', 'k3v1', 'h', 'omega'] -> NON-UNIT [1*h^1+32002*o
+TEST ux_101 guards none variables ['T', 'k7v5', 'k7v1', 'k6v5', 'k6v1', 'k5v4', 'k5v1', 'k4v4', 'k4v1', 'k3v3', 'k3v1', 'h', 'omega'] -> NON-UNIT [1*k4v4^1+2357
+s0par_1o3_1_1_1_m1_homega_ux_110_p32003.ms -> p=32003: elimination polynomial in omega of degree 2 = (omega**2 + 1/4)^1 [real roots: 0]
+s0par_1o3_1_1_1_m1_homega_ux_101_p32003.ms -> p=32003: elimination polynomial in omega of degree 6 = (omega**2 + 1/4)^1 [real roots: 0] * (omega**2 - omega/3 + 5/18)^2 [real roots: 0]
+=== a = 3/2, (h, omega) free, t = -r, k = 1, stage 9, zero strain and W = 0 along the line, no guards, p = 32003
+TEST ux_110 guards none variables ['T', 'k7v5', 'k7v1', 'k6v5', 'k6v1', 'k5v4', 'k5v1', 'k4v4', 'k4v1', 'k3v3', 'k3v1', 'h', 'omega'] -> NON-UNIT [1*h^1+32002*o
+TEST ux_101 guards none variables ['T', 'k7v5', 'k7v1', 'k6v5', 'k6v1', 'k5v4', 'k5v1', 'k4v4', 'k4v1', 'k3v3', 'k3v1', 'h', 'omega'] -> NON-UNIT [1*k4v4^1+4705
+s0par_3o2_1_1_1_m1_homega_ux_110_p32003.ms -> p=32003: elimination polynomial in omega of degree 2 = (omega**2 + 1/4)^1 [real roots: 0]
+s0par_3o2_1_1_1_m1_homega_ux_101_p32003.ms -> p=32003: elimination polynomial in omega of degree 6 = (omega**2 + 1/4)^1 [real roots: 0] * (omega**2 - 3*omega/2 + 13/16)^2 [real roots: 0]
+=== a = 4, (h, omega) free, t = -r, k = 1, stage 9, zero strain and W = 0 along the line, no guards, p = 32003
+TEST ux_110 guards none variables ['T', 'k7v5', 'k7v1', 'k6v5', 'k6v1', 'k5v4', 'k5v1', 'k4v4', 'k4v1', 'k3v3', 'k3v1', 'h', 'omega'] -> NON-UNIT [1*h^1+32002*o
+TEST ux_101 guards none variables ['T', 'k7v5', 'k7v1', 'k6v5', 'k6v1', 'k5v4', 'k5v1', 'k4v4', 'k4v1', 'k3v3', 'k3v1', 'h', 'omega'] -> NON-UNIT [1*k4v4^1+9778
+s0par_4_1_1_1_m1_homega_ux_110_p32003.ms -> p=32003: elimination polynomial in omega of degree 2 = (omega**2 + 1/4)^1 [real roots: 0]
+s0par_4_1_1_1_m1_homega_ux_101_p32003.ms -> p=32003: elimination polynomial in omega of degree 6 = (omega**2 + 1/4)^1 [real roots: 0] * (omega**2 - 4*omega + 17/4)^2 [real roots: 0]
+=== a = -1/2, (h, omega) free, t = -r, k = 1, stage 9, zero strain and W = 0 along the line, no guards, p = 32003
+TEST ux_110 guards none variables ['T', 'k7v5', 'k7v1', 'k6v5', 'k6v1', 'k5v4', 'k5v1', 'k4v4', 'k4v1', 'k3v3', 'k3v1', 'h', 'omega'] -> NON-UNIT [1*h^1+32002*o
+TEST ux_101 guards none variables ['T', 'k7v5', 'k7v1', 'k6v5', 'k6v1', 'k5v4', 'k5v1', 'k4v4', 'k4v1', 'k3v3', 'k3v1', 'h', 'omega'] -> NON-UNIT [1*k4v4^1+3022
+s0par_m1o2_1_1_1_m1_homega_ux_110_p32003.ms -> p=32003: elimination polynomial in omega of degree 2 = (omega**2 + 1/4)^1 [real roots: 0]
+s0par_m1o2_1_1_1_m1_homega_ux_101_p32003.ms -> p=32003: elimination polynomial in omega of degree 6 = (omega**2 + 1/4)^1 [real roots: 0] * (omega**2 + omega/2 + 5/16)^2 [real roots: 0]
+=== a = 7/3, (h, omega) free, t = -r, k = 1, stage 9, zero strain and W = 0 along the line, no guards, p = 32003
+TEST ux_110 guards none variables ['T', 'k7v5', 'k7v1', 'k6v5', 'k6v1', 'k5v4', 'k5v1', 'k4v4', 'k4v1', 'k3v3', 'k3v1', 'h', 'omega'] -> NON-UNIT [1*h^1+32002*o
+TEST ux_101 guards none variables ['T', 'k7v5', 'k7v1', 'k6v5', 'k6v1', 'k5v4', 'k5v1', 'k4v4', 'k4v1', 'k3v3', 'k3v1', 'h', 'omega'] -> NON-UNIT [1*k4v4^1+1432
+s0par_7o3_1_1_1_m1_homega_ux_110_p32003.ms -> p=32003: elimination polynomial in omega of degree 2 = (omega**2 + 1/4)^1 [real roots: 0]
+s0par_7o3_1_1_1_m1_homega_ux_101_p32003.ms -> p=32003: elimination polynomial in omega of degree 6 = (omega**2 + 1/4)^1 [real roots: 0] * (omega**2 - 7*omega/3 + 29/18)^2 [real roots: 0]
+=== a = 5, (h, omega) free, t = -r, k = 1, stage 9, zero strain and W = 0 along the line, no guards, p = 32003
+TEST ux_110 guards none variables ['T', 'k7v5', 'k7v1', 'k6v5', 'k6v1', 'k5v4', 'k5v1', 'k4v4', 'k4v1', 'k3v3', 'k3v1', 'h', 'omega'] -> NON-UNIT [1*h^1+32002*o
+TEST ux_101 guards none variables ['T', 'k7v5', 'k7v1', 'k6v5', 'k6v1', 'k5v4', 'k5v1', 'k4v4', 'k4v1', 'k3v3', 'k3v1', 'h', 'omega'] -> NON-UNIT [1*k4v4^1+2252
+s0par_5_1_1_1_m1_homega_ux_110_p32003.ms -> p=32003: elimination polynomial in omega of degree 2 = (omega**2 + 1/4)^1 [real roots: 0]
+s0par_5_1_1_1_m1_homega_ux_101_p32003.ms -> p=32003: elimination polynomial in omega of degree 6 = (omega**2 + 1/4)^1 [real roots: 0] * (omega**2 - 5*omega + 13/2)^2 [real roots: 0]
+=== a = -5/4, (h, omega) free, t = -r, k = 1, stage 9, zero strain and W = 0 along the line, no guards, p = 32003
+TEST ux_110 guards none variables ['T', 'k7v5', 'k7v1', 'k6v5', 'k6v1', 'k5v4', 'k5v1', 'k4v4', 'k4v1', 'k3v3', 'k3v1', 'h', 'omega'] -> NON-UNIT [1*h^1+32002*o
+TEST ux_101 guards none variables ['T', 'k7v5', 'k7v1', 'k6v5', 'k6v1', 'k5v4', 'k5v1', 'k4v4', 'k4v1', 'k3v3', 'k3v1', 'h', 'omega'] -> NON-UNIT [1*k4v4^1+9824
+s0par_m5o4_1_1_1_m1_homega_ux_110_p32003.ms -> p=32003: elimination polynomial in omega of degree 2 = (omega**2 + 1/4)^1 [real roots: 0]
+s0par_m5o4_1_1_1_m1_homega_ux_101_p32003.ms -> p=32003: elimination polynomial in omega of degree 6 = (omega**2 + 1/4)^1 [real roots: 0] * (degree 2 factor, coefficients mod p [14502, 8002, 1], not recognised)^2
+=== a = 2/5, (h, omega) free, t = -r, k = 1, stage 9, zero strain and W = 0 along the line, no guards, p = 32003
+TEST ux_110 guards none variables ['T', 'k7v5', 'k7v1', 'k6v5', 'k6v1', 'k5v4', 'k5v1', 'k4v4', 'k4v1', 'k3v3', 'k3v1', 'h', 'omega'] -> NON-UNIT [1*h^1+32002*o
+TEST ux_101 guards none variables ['T', 'k7v5', 'k7v1', 'k6v5', 'k6v1', 'k5v4', 'k5v1', 'k4v4', 'k4v1', 'k3v3', 'k3v1', 'h', 'omega'] -> NON-UNIT [1*k4v4^1+1748
+s0par_2o5_1_1_1_m1_homega_ux_110_p32003.ms -> p=32003: elimination polynomial in omega of degree 2 = (omega**2 + 1/4)^1 [real roots: 0]
+s0par_2o5_1_1_1_m1_homega_ux_101_p32003.ms -> p=32003: elimination polynomial in omega of degree 6 = (omega**2 + 1/4)^1 [real roots: 0] * (degree 2 factor, coefficients mod p [18242, 25602, 1], not recognised)^2
+=== a = 10, (h, omega) free, t = -r, k = 1, stage 9, zero strain and W = 0 along the line, no guards, p = 32003
+TEST ux_110 guards none variables ['T', 'k7v5', 'k7v1', 'k6v5', 'k6v1', 'k5v4', 'k5v1', 'k4v4', 'k4v1', 'k3v3', 'k3v1', 'h', 'omega'] -> NON-UNIT [1*h^1+32002*o
+TEST ux_101 guards none variables ['T', 'k7v5', 'k7v1', 'k6v5', 'k6v1', 'k5v4', 'k5v1', 'k4v4', 'k4v1', 'k3v3', 'k3v1', 'h', 'omega'] -> NON-UNIT [1*k4v4^1+2619
+s0par_10_1_1_1_m1_homega_ux_110_p32003.ms -> p=32003: elimination polynomial in omega of degree 2 = (omega**2 + 1/4)^1 [real roots: 0]
+s0par_10_1_1_1_m1_homega_ux_101_p32003.ms -> p=32003: elimination polynomial in omega of degree 6 = (omega**2 + 1/4)^1 [real roots: 0] * (degree 2 factor, coefficients mod p [8026, 31993, 1], not recognised)^2
