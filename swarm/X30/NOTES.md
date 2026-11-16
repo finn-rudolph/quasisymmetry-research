@@ -49,6 +49,33 @@ resume_modes_eta1_report.md. Pure torsion remains proved separately over Q.
 D2 now owns<=20s E0 guard diagnosis; after explicit release generic helper
 owns<=10s bivariate guard-power membership plus<=30s saturated exact lift.
 No root run; mode helper is finished. No full mode3/4 Q theorem is asserted.
+
+E0 certificate update: exact guard diagnosis completed0.087s. The x=0
+boundary gcd is(3y-1)^2; the L boundary gcd has degree100 and accounts
+for the remaining projected factors, including degree92. Zhat boundary
+gcd is1. This locates all residual projected supports on images of
+forbidden boundaries but does NOT prove that another common x at those
+y values has xL=0. The exact bivariate guard-power lift timed out10.02s;
+the smaller3-variable saturated lift timed out30.01s. Both rc124,
+verified_identity=false; all closed. Data: resume_generic_coord_E0guards*,
+resume_generic_E0_guard_power*, resume_generic_E0minors_lift*.
+
+Current sole slot: generic helper<=20s for additional exact4x4 minors
+omitting the first row, plus modular projections. Original five minors
+all contained row0; this is a structural check before further kernels.
+D2 helper prepares only. No root job.
+
+STRUCTURAL BREAKTHROUGH: three additional4x4 minors omit rows0,1 and
+pass independent24-term determinant audits (2.50s). The first, rows
+[2,3,4,5], reduces projected common degree162 to62; after original y1
+and5y-2 guards, only(3y-1)^2 remains. The former degree92 factor was
+an artifact of the selected minors. Source/resultants saved separately
+in resume_generic_E0_more_minors*. No Q exclusion asserted yet.
+Current sole slot: D2 helper<=90s to certify R13 local valuations at
+y=0,1,2/5,1/3 and normalized modular Bezout. Generic helper prepares
+exact y1/3 boundary gcd and independent full audit/proof read-only,
+then receives<=60s after release. Root no computation. This is now a
+tractable prospective Q certificate for the entire E0main chart.
 Earlier active-job notes below are historical, not current assignments.
 
 New E=L=0 proof: resume_generic_E0_l0_proof.md, independent audit PASS

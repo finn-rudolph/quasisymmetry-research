@@ -1,0 +1,19 @@
+EXACT_MINOR (2, 3, 4, 5) degrees (29, 48) terms 1009 seconds 0.1843430995941162
+PROJECT 1 (2, 3, 4, 5) degree 1764 valuation 253 common 62 seconds 0.40672969818115234
+PROJECT 2 (2, 3, 4, 5) degree 1845 valuation 257 common 62 seconds 0.6453557014465332
+Traceback (most recent call last):
+  File "/home/d92/Code/mhd/swarm/X30/resume_generic_E0_more_minors.py", line 93, in <module>
+    blob=gzip.compress(json.dumps(out).encode(),mtime=0)
+                       ^^^^^^^^^^^^^^^
+  File "/home/d92/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/__init__.py", line 231, in dumps
+    return _default_encoder.encode(obj)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/encoder.py", line 200, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/encoder.py", line 258, in iterencode
+    return _iterencode(o, 0)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/d92/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type fmpz is not JSON serializable

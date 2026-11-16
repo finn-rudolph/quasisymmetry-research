@@ -307,3 +307,50 @@ lift on the smaller three-variable necessary input
 `runs/resume_generic_E0minors.ms` is prepared via
 `resume_generic_lift.py`; the earlier lift timeouts used the five-variable
 full source inputs, not this smaller ideal.
+
+The smaller exact attempts are now completed, also without a
+certificate. `resume_generic_E0_guard_power.py` forms a bivariate
+`liftstd` trace and would test powers1,2,4,8,16 of the full original
+g0*L guard; its10s attempt ended before a basis was returned. The
+three-variable `resume_generic_lift.py` attempt on E0minors ended at30s.
+Their status files both record rc124 and `verified_identity=false`:
+`runs/resume_generic_E0_guard_power.status.json` and
+`runs/resume_generic_E0minors_lift.status.json`. Both subprocesses are
+closed. These bounds establish neither an ideal-membership relation
+nor failure of one.
+
+The D2 helper's separate exact guard diagnosis in
+`runs/resume_generic_coord_E0guards.json.gz` identifies x=0 and L=0
+boundary projection polynomials of degrees2 and100; their reductions
+cover101 degrees of the102-degree modular residual. The last degree
+is reported as a repeated linear multiplicity. Zhat's common guard
+projection is1. This is a useful forecast, but it does not yet show
+that an arbitrary solution sharing one of those y values must itself
+have x=0 or L=0. It is not used to assert an E0 main exclusion.
+
+## 9. Varied-row minors remove the degree100 artifact
+
+`resume_generic_E0_more_minors.py` adds row groups(2,3,4,5),
+(2,3,6,7),(4,5,6,7), each omitting both first rows. Their exact-Q
+bidegrees are(29,48),(30,50),(35,59), with1009,1066,1491 terms.
+For each, a Bareiss determinant agrees identically with an independent
+sum of all24 signed permutation products. Removed factors are checked
+by exact multiplication and belong to the same original g0*L guard.
+The original five-minor file is unchanged.
+
+The first new minor already reduces the common normalized modular
+projection degree162 to62. Removing y=1 and y=2/5 guard factors now
+leaves degree2, rather than102. The other two varied-row minors retain
+degree2. D2's exact x=0 projection is(3y-1)^2, providing a simple
+candidate remaining boundary instead of the degree92 number field.
+This is still a finite-field projection forecast, not a rational
+classification. Exact valuation/factor certificates are still needed
+before that candidate boundary is forced over Q.
+
+The completed run took2.50s; its exact minor and modular projection
+coefficients are in `runs/resume_generic_E0_more_minors.json.gz` and
+its log is `runs/resume_generic_E0_more_minors_retry.txt`. The first
+attempt stopped on a JSON serialization type error after0.6s; its log
+is retained, the scalar was converted to an integer, and the complete
+rerun independently repeated every determinant check. All processes
+were closed before this entry.

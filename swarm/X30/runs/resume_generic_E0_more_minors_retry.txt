@@ -1,0 +1,13 @@
+EXACT_MINOR (2, 3, 4, 5) degrees (29, 48) terms 1009 seconds 0.18582892417907715
+PROJECT 1 (2, 3, 4, 5) degree 1764 valuation 253 common 62 seconds 0.40761613845825195
+PROJECT 2 (2, 3, 4, 5) degree 1845 valuation 257 common 62 seconds 0.6465203762054443
+GUARD_STRIPPED_COMMON 2
+EXACT_MINOR (2, 3, 6, 7) degrees (30, 50) terms 1066 seconds 0.8596274852752686
+PROJECT 1 (2, 3, 6, 7) degree 1850 valuation 300 common 62 seconds 1.1068313121795654
+PROJECT 2 (2, 3, 6, 7) degree 1914 valuation 305 common 62 seconds 1.3630564212799072
+GUARD_STRIPPED_COMMON 2
+EXACT_MINOR (4, 5, 6, 7) degrees (35, 59) terms 1491 seconds 1.7754080295562744
+PROJECT 1 (4, 5, 6, 7) degree 2177 valuation 335 common 62 seconds 2.1181869506835938
+PROJECT 2 (4, 5, 6, 7) degree 2277 valuation 340 common 62 seconds 2.473594903945923
+GUARD_STRIPPED_COMMON 2
+COMPLETE 2.5015337467193604
