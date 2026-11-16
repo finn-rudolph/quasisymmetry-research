@@ -79,13 +79,18 @@ Neither is found. The orchestrator:
 
 | ID | Topic | Cores | Brief |
 |---|---|---|---|
-| M26 | Self-contained LaTeX write-up of the stellarator-symmetric vacuum theorem (`swarm/M26/stellarator_vacuum.tex`), dependency graph, every proof complete or gap stated, audit with independent code | 0-3 | `swarm/M26/MISSION.md` |
+| M26 | ENDED 16 Nov ~11:50, refereed: `swarm/M26/stellarator_vacuum.tex`; Theorem A (elliptic axis) needs (P_G), (U), (S); Theorem B also (S0), (R*); report section `sec:round5` | 0-3 | `swarm/M26/result.md` |
 | M27 | (P_G), (U), (S), (R*) by structure via M25's line ODE system (weights, triangular forms, differential elimination); real exceptional solutions = FOUND | 4-11 | `swarm/M27/MISSION.md` |
 | M28 | New route for the general case (restriction to a curve as in M25, global identities on flux tori, EDS / Cartan-Kaehler, special strata); long shot | 12-15 | `swarm/M28/MISSION.md` |
 
 Cores 16-19 are free (orchestrator reruns: `taskset -c 16-19`). Memory: ~7 GB free; lanes capped at 2-3 GB.
 When a lane ends: referee it (section 1), report section "Round 5" in `reports/quasisymmetry.tex` (new section after
 `sec:round4`; not yet written), roster line in `swarm/README.md` (Round 5 table), tell the user.
+
+**Update 16 Nov 12:00:** M27's Lemma F reduces Theorem A (elliptic axis) to ONE pointwise statement (AX) at the axis
+crossing of the symmetry line (a = 0): M25's job AX (s0 != 0; 65521 pending, 32009 being generated) and M27's AXA
+(s0 = 0; 29338931-32). These are now the top-priority cluster jobs; AX's guard loci 2h0 + s0 = 0 and h0 = 0 are not
+covered by AX. M26's (S0) jobs: 29337732-35.
 
 ## 5. Cluster jobs (16 Nov 09:49 cluster time = US Eastern)
 
