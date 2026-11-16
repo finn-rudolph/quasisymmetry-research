@@ -1,0 +1,665 @@
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 29, "seconds": 0.0028438568115234375}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 76, "seconds": 0.0037336349487304688}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 215, "seconds": 0.020689964294433594}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 549, "seconds": 0.021961212158203125}
+{"level": 7, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 5, "max_degree": 3, "terms": 14, "Xterms": 1230, "seconds": 0.06089973449707031}
+{"level": 8, "compatibility_only": false, "equations": 9, "active": 3, "substitutions": 4, "max_degree": 4, "terms": 85, "Xterms": 2483, "seconds": 0.07808446884155273}
+{"level": 9, "compatibility_only": true, "equations": 27, "active": 4, "substitutions": 5, "max_degree": 5, "terms": 365, "Xterms": 26, "seconds": 0.13094878196716309}
+0 special ['1', '1', '1', '1', '1'] Phi!=0 | base: unit | xxy: unit | xxz: unit
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 26, "seconds": 0.002799510955810547}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 72, "seconds": 0.003751516342163086}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 296, "seconds": 0.01665496826171875}
+{"level": 6, "compatibility_only": false, "equations": 2, "active": 3, "substitutions": 1, "max_degree": 4, "terms": 18, "Xterms": 948, "seconds": 0.017885446548461914}
+{"level": 7, "compatibility_only": false, "equations": 8, "active": 4, "substitutions": 4, "max_degree": 6, "terms": 98, "Xterms": 2808, "seconds": 0.06576824188232422}
+{"level": 8, "compatibility_only": false, "equations": 18, "active": 5, "substitutions": 4, "max_degree": 7, "terms": 328, "Xterms": 7048, "seconds": 0.11661887168884277}
+{"level": 9, "compatibility_only": true, "equations": 39, "active": 6, "substitutions": 5, "max_degree": 10, "terms": 1184, "Xterms": 33, "seconds": 0.25700855255126953}
+1 special ['0', '1', '1', '1', '1'] Phi=0 | base: nonunit [k3v3^1,k4v0^1,k4v1^1]: | xxy: unit | xxz: unit
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 26, "seconds": 0.002810239791870117}
+{"level": 4, "compatibility_only": false, "equations": 1, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 1, "Xterms": 77, "seconds": 0.003823518753051758}
+{"level": 5, "compatibility_only": false, "equations": 1, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 1, "Xterms": 383, "seconds": 0.016778945922851562}
+{"level": 6, "compatibility_only": false, "equations": 1, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 1, "Xterms": 1247, "seconds": 0.023067951202392578}
+{"level": 7, "compatibility_only": false, "equations": 3, "active": 4, "substitutions": 5, "max_degree": 3, "terms": 33, "Xterms": 3709, "seconds": 0.07696962356567383}
+{"level": 8, "compatibility_only": false, "equations": 7, "active": 4, "substitutions": 5, "max_degree": 4, "terms": 125, "Xterms": 10423, "seconds": 0.14580655097961426}
+{"level": 9, "compatibility_only": true, "equations": 22, "active": 4, "substitutions": 6, "max_degree": 7, "terms": 1037, "Xterms": 38, "seconds": 0.31967878341674805}
+2 special ['0', '1', '1', '2', '1'] Phi!=0 | base: unit (constant equation) | xxy: unit | xxz: unit
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 24, "seconds": 0.0028121471405029297}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 58, "seconds": 0.0037691593170166016}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 135, "seconds": 0.016724824905395508}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 316, "seconds": 0.020402193069458008}
+{"level": 7, "compatibility_only": false, "equations": 2, "active": 1, "substitutions": 5, "max_degree": 2, "terms": 6, "Xterms": 554, "seconds": 0.052527427673339844}
+{"level": 8, "compatibility_only": false, "equations": 6, "active": 1, "substitutions": 5, "max_degree": 3, "terms": 20, "Xterms": 872, "seconds": 0.06851649284362793}
+{"level": 9, "compatibility_only": true, "equations": 21, "active": 1, "substitutions": 6, "max_degree": 4, "terms": 84, "Xterms": 18, "seconds": 0.09673857688903809}
+3 special ['1', '0', '1', '1', '1'] Phi!=0 | base: unit | xxy: unit | xxz: unit
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 21, "seconds": 0.0027616024017333984}
+{"level": 4, "compatibility_only": false, "equations": 1, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 1, "Xterms": 58, "seconds": 0.0037441253662109375}
+{"level": 5, "compatibility_only": false, "equations": 1, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 1, "Xterms": 229, "seconds": 0.015862464904785156}
+{"level": 6, "compatibility_only": false, "equations": 1, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 1, "Xterms": 815, "seconds": 0.0213165283203125}
+{"level": 7, "compatibility_only": false, "equations": 7, "active": 6, "substitutions": 3, "max_degree": 5, "terms": 121, "Xterms": 2906, "seconds": 0.05367565155029297}
+{"level": 8, "compatibility_only": false, "equations": 16, "active": 8, "substitutions": 3, "max_degree": 6, "terms": 465, "Xterms": 7782, "seconds": 0.1021418571472168}
+{"level": 9, "compatibility_only": true, "equations": 35, "active": 10, "substitutions": 4, "max_degree": 8, "terms": 1904, "Xterms": 26, "seconds": 0.26514720916748047}
+4 special ['0', '0', '1', '1', '1'] Phi!=0 | base: unit (constant equation) | xxy: unit | xxz: unit
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 29, "seconds": 0.002878427505493164}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 77, "seconds": 0.0038259029388427734}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 215, "seconds": 0.02124762535095215}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 551, "seconds": 0.022223711013793945}
+{"level": 7, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 5, "max_degree": 3, "terms": 14, "Xterms": 1231, "seconds": 0.06133127212524414}
+{"level": 8, "compatibility_only": false, "equations": 9, "active": 3, "substitutions": 4, "max_degree": 4, "terms": 85, "Xterms": 2492, "seconds": 0.07974076271057129}
+{"level": 9, "compatibility_only": true, "equations": 27, "active": 4, "substitutions": 5, "max_degree": 5, "terms": 367, "Xterms": 26, "seconds": 0.13242506980895996}
+5 special ['2', '1', '1', '1', '2'] Phi!=0 | base: unit | xxy: unit | xxz: unit
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 28, "seconds": 0.0028433799743652344}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 75, "seconds": 0.00380706787109375}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 214, "seconds": 0.020795583724975586}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 548, "seconds": 0.022394180297851562}
+{"level": 7, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 5, "max_degree": 3, "terms": 14, "Xterms": 1231, "seconds": 0.06110334396362305}
+{"level": 8, "compatibility_only": false, "equations": 9, "active": 3, "substitutions": 4, "max_degree": 4, "terms": 85, "Xterms": 2483, "seconds": 0.07810497283935547}
+{"level": 9, "compatibility_only": true, "equations": 27, "active": 4, "substitutions": 5, "max_degree": 5, "terms": 366, "Xterms": 25, "seconds": 0.14078712463378906}
+6 special ['1', '1', '1', '1', '0'] Phi!=0 | base: unit | xxy: unit | xxz: unit
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 27, "seconds": 0.002991914749145508}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 67, "seconds": 0.003788471221923828}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 223, "seconds": 0.016757965087890625}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 566, "seconds": 0.022116661071777344}
+{"level": 7, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 5, "max_degree": 3, "terms": 14, "Xterms": 1255, "seconds": 0.07901859283447266}
+{"level": 8, "compatibility_only": false, "equations": 9, "active": 3, "substitutions": 4, "max_degree": 4, "terms": 85, "Xterms": 2518, "seconds": 0.08002328872680664}
+{"level": 9, "compatibility_only": true, "equations": 27, "active": 4, "substitutions": 5, "max_degree": 5, "terms": 367, "Xterms": 25, "seconds": 0.1326429843902588}
+7 special ['1', '1', '1', '0', '1'] Phi!=0 | base: unit | xxy: unit | xxz: unit
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 25, "seconds": 0.002877950668334961}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 74, "seconds": 0.003800630569458008}
+{"level": 5, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 1, "max_degree": 2, "terms": 12, "Xterms": 325, "seconds": 0.01262807846069336}
+{"level": 6, "compatibility_only": false, "equations": 6, "active": 4, "substitutions": 1, "max_degree": 3, "terms": 56, "Xterms": 1156, "seconds": 0.019075393676757812}
+{"level": 7, "compatibility_only": false, "equations": 15, "active": 5, "substitutions": 4, "max_degree": 4, "terms": 212, "Xterms": 4386, "seconds": 0.08405756950378418}
+{"level": 8, "compatibility_only": false, "equations": 25, "active": 6, "substitutions": 4, "max_degree": 5, "terms": 604, "Xterms": 14024, "seconds": 0.175642728805542}
+{"level": 9, "compatibility_only": true, "equations": 46, "active": 7, "substitutions": 5, "max_degree": 7, "terms": 2433, "Xterms": 30, "seconds": 0.4466543197631836}
+8 special ['0', '2', '1', '2', '0'] Phi=0 | base: nonunit [k3v0^1,k3v2^1,k4v0^1,k4v1^1]: | xxy: unit | xxz: unit
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 26, "seconds": 0.0028917789459228516}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 75, "seconds": 0.0038285255432128906}
+{"level": 5, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 1, "max_degree": 2, "terms": 12, "Xterms": 289, "seconds": 0.012419462203979492}
+{"level": 6, "compatibility_only": false, "equations": 6, "active": 4, "substitutions": 1, "max_degree": 3, "terms": 56, "Xterms": 1032, "seconds": 0.019078731536865234}
+{"level": 7, "compatibility_only": false, "equations": 15, "active": 5, "substitutions": 4, "max_degree": 4, "terms": 212, "Xterms": 3768, "seconds": 0.08064651489257812}
+{"level": 8, "compatibility_only": false, "equations": 25, "active": 6, "substitutions": 4, "max_degree": 5, "terms": 601, "Xterms": 12591, "seconds": 0.17735648155212402}
+{"level": 9, "compatibility_only": true, "equations": 46, "active": 7, "substitutions": 5, "max_degree": 7, "terms": 2420, "Xterms": 33, "seconds": 0.45035529136657715}
+9 special ['0', '1', '1', '1', '-3'] Phi=0 | base: nonunit [k3v0^1,k3v2^1,k4v0^1,k4v1^1]: | xxy: unit | xxz: unit
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 27, "seconds": 0.002907276153564453}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 71, "seconds": 0.003813505172729492}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 215, "seconds": 0.020941972732543945}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 547, "seconds": 0.02208852767944336}
+{"level": 7, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 5, "max_degree": 3, "terms": 14, "Xterms": 1230, "seconds": 0.06093549728393555}
+{"level": 8, "compatibility_only": false, "equations": 9, "active": 3, "substitutions": 4, "max_degree": 4, "terms": 85, "Xterms": 2491, "seconds": 0.0783236026763916}
+{"level": 9, "compatibility_only": true, "equations": 27, "active": 4, "substitutions": 5, "max_degree": 5, "terms": 366, "Xterms": 24, "seconds": 0.13121342658996582}
+10 special ['1', '1', '-1', '1', '1'] Phi!=0 | base: unit | xxy: unit | xxz: unit
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 29, "seconds": 0.0029349327087402344}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 77, "seconds": 0.0038902759552001953}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 230, "seconds": 0.017302989959716797}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 574, "seconds": 0.022708654403686523}
+{"level": 7, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 5, "max_degree": 3, "terms": 14, "Xterms": 1262, "seconds": 0.06305551528930664}
+{"level": 8, "compatibility_only": false, "equations": 9, "active": 3, "substitutions": 4, "max_degree": 4, "terms": 85, "Xterms": 2531, "seconds": 0.07967138290405273}
+{"level": 9, "compatibility_only": true, "equations": 27, "active": 4, "substitutions": 5, "max_degree": 5, "terms": 367, "Xterms": 27, "seconds": 0.14711427688598633}
+11 special ['1/5', '1', '1', '2', '3'] Phi!=0 | base: unit | xxy: unit | xxz: unit
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 29, "seconds": 0.0029349327087402344}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 77, "seconds": 0.003866910934448242}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 231, "seconds": 0.0170443058013916}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 575, "seconds": 0.0228579044342041}
+{"level": 7, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 5, "max_degree": 3, "terms": 14, "Xterms": 1263, "seconds": 0.062165021896362305}
+{"level": 8, "compatibility_only": false, "equations": 9, "active": 3, "substitutions": 4, "max_degree": 4, "terms": 85, "Xterms": 2532, "seconds": 0.07992839813232422}
+{"level": 9, "compatibility_only": true, "equations": 27, "active": 4, "substitutions": 5, "max_degree": 5, "terms": 367, "Xterms": 27, "seconds": 0.13384652137756348}
+12 special ['3', '-2', '1', '1', '1'] Phi!=0 | base: unit | xxy: unit | xxz: unit
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 26, "seconds": 0.002905130386352539}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 73, "seconds": 0.0038361549377441406}
+{"level": 5, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 1, "max_degree": 2, "terms": 12, "Xterms": 329, "seconds": 0.012840032577514648}
+{"level": 6, "compatibility_only": false, "equations": 6, "active": 4, "substitutions": 1, "max_degree": 3, "terms": 56, "Xterms": 1163, "seconds": 0.019203901290893555}
+{"level": 7, "compatibility_only": false, "equations": 15, "active": 5, "substitutions": 4, "max_degree": 4, "terms": 212, "Xterms": 4394, "seconds": 0.08477377891540527}
+{"level": 8, "compatibility_only": false, "equations": 25, "active": 6, "substitutions": 4, "max_degree": 5, "terms": 604, "Xterms": 14065, "seconds": 0.17821168899536133}
+{"level": 9, "compatibility_only": true, "equations": 46, "active": 7, "substitutions": 5, "max_degree": 7, "terms": 2432, "Xterms": 33, "seconds": 0.4494483470916748}
+13 special ['0', '1', '1', '1', '2'] Phi=0 | base: nonunit [k3v0^1,k3v2^1,k4v0^1,k4v1^1]: | xxy: unit | xxz: unit
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 28, "seconds": 0.0031082630157470703}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 76, "seconds": 0.0046155452728271484}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 229, "seconds": 0.01941990852355957}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 568, "seconds": 0.025504350662231445}
+{"level": 7, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 5, "max_degree": 3, "terms": 14, "Xterms": 1263, "seconds": 0.07559704780578613}
+{"level": 8, "compatibility_only": false, "equations": 9, "active": 3, "substitutions": 4, "max_degree": 4, "terms": 85, "Xterms": 2523, "seconds": 0.08323478698730469}
+{"level": 9, "compatibility_only": true, "equations": 27, "active": 4, "substitutions": 5, "max_degree": 5, "terms": 365, "Xterms": 27, "seconds": 0.13409423828125}
+14 special ['1', '1', '1', '2', '1'] Phi=0 | base: nonunit [k3v2^1]: | xxy: unit | xxz: unit (target identically zero)
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 28, "seconds": 0.0029060840606689453}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 76, "seconds": 0.00386810302734375}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 229, "seconds": 0.016971588134765625}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 570, "seconds": 0.022388696670532227}
+{"level": 7, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 5, "max_degree": 3, "terms": 14, "Xterms": 1263, "seconds": 0.062079429626464844}
+{"level": 8, "compatibility_only": false, "equations": 9, "active": 3, "substitutions": 4, "max_degree": 4, "terms": 85, "Xterms": 2520, "seconds": 0.0792996883392334}
+{"level": 9, "compatibility_only": true, "equations": 27, "active": 4, "substitutions": 5, "max_degree": 5, "terms": 367, "Xterms": 27, "seconds": 0.13488984107971191}
+15 special ['1', '1', '1', '2', '-5'] Phi=0 | base: nonunit [k3v2^1]: | xxy: unit | xxz: unit (target identically zero)
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 28, "seconds": 0.002908945083618164}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 76, "seconds": 0.0038352012634277344}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 230, "seconds": 0.016942739486694336}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 574, "seconds": 0.022432565689086914}
+{"level": 7, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 5, "max_degree": 3, "terms": 14, "Xterms": 1247, "seconds": 0.062032222747802734}
+{"level": 8, "compatibility_only": false, "equations": 9, "active": 3, "substitutions": 4, "max_degree": 4, "terms": 85, "Xterms": 2528, "seconds": 0.08011698722839355}
+{"level": 9, "compatibility_only": true, "equations": 27, "active": 4, "substitutions": 5, "max_degree": 5, "terms": 367, "Xterms": 26, "seconds": 0.1327831745147705}
+16 special ['2', '1', '1', '3', '0'] Phi=0 | base: nonunit [k3v2^1]: | xxy: unit | xxz: unit (target identically zero)
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 29, "seconds": 0.002930879592895508}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 77, "seconds": 0.0038785934448242188}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 231, "seconds": 0.01699542999267578}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 575, "seconds": 0.02243781089782715}
+{"level": 7, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 5, "max_degree": 3, "terms": 14, "Xterms": 1263, "seconds": 0.06223344802856445}
+{"level": 8, "compatibility_only": false, "equations": 9, "active": 3, "substitutions": 4, "max_degree": 4, "terms": 85, "Xterms": 2532, "seconds": 0.07936882972717285}
+{"level": 9, "compatibility_only": true, "equations": 27, "active": 4, "substitutions": 5, "max_degree": 5, "terms": 367, "Xterms": 27, "seconds": 0.13331961631774902}
+17 special ['1/2', '3', '2', '21/4', '1'] Phi=0 | base: nonunit [k3v2^1]: | xxy: unit | xxz: unit (target identically zero)
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 22, "seconds": 0.002866983413696289}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 47, "seconds": 0.003773212432861328}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 95, "seconds": 0.016446590423583984}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 205, "seconds": 0.020604848861694336}
+{"level": 7, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 5, "max_degree": 0, "terms": 0, "Xterms": 161, "seconds": 0.05127549171447754}
+{"level": 8, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 4, "max_degree": 0, "terms": 0, "Xterms": 195, "seconds": 0.05474591255187988}
+{"level": 9, "compatibility_only": true, "equations": 0, "active": 0, "substitutions": 5, "max_degree": 0, "terms": 0, "Xterms": 10, "seconds": 0.0822303295135498}
+18 special ['1', '0', '1', '0', '1'] Phi=0 | base: nonunit  | xxy: unit (target identically zero) | xxz: unit (target identically zero)
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 22, "seconds": 0.0028793811798095703}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 48, "seconds": 0.003790140151977539}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 95, "seconds": 0.016394615173339844}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 207, "seconds": 0.02084827423095703}
+{"level": 7, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 5, "max_degree": 0, "terms": 0, "Xterms": 161, "seconds": 0.052392005920410156}
+{"level": 8, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 4, "max_degree": 0, "terms": 0, "Xterms": 196, "seconds": 0.06489396095275879}
+{"level": 9, "compatibility_only": true, "equations": 0, "active": 0, "substitutions": 5, "max_degree": 0, "terms": 0, "Xterms": 10, "seconds": 0.07476258277893066}
+19 special ['2', '0', '1', '0', '-3'] Phi=0 | base: nonunit  | xxy: unit (target identically zero) | xxz: unit (target identically zero)
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 26, "seconds": 0.002904176712036133}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 75, "seconds": 0.003889322280883789}
+{"level": 5, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 1, "max_degree": 2, "terms": 12, "Xterms": 332, "seconds": 0.013334035873413086}
+{"level": 6, "compatibility_only": false, "equations": 6, "active": 4, "substitutions": 1, "max_degree": 3, "terms": 56, "Xterms": 1168, "seconds": 0.02904367446899414}
+{"level": 7, "compatibility_only": false, "equations": 15, "active": 5, "substitutions": 4, "max_degree": 4, "terms": 212, "Xterms": 4399, "seconds": 0.08614945411682129}
+{"level": 8, "compatibility_only": false, "equations": 25, "active": 6, "substitutions": 4, "max_degree": 5, "terms": 604, "Xterms": 14082, "seconds": 0.17636394500732422}
+{"level": 9, "compatibility_only": true, "equations": 46, "active": 7, "substitutions": 5, "max_degree": 7, "terms": 2432, "Xterms": 33, "seconds": 0.45003414154052734}
+20 special ['0', '2', '1', '2', '5'] Phi=0 | base: nonunit [k3v0^1,k3v2^1,k4v0^1,k4v1^1]: | xxy: unit | xxz: unit
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 22, "seconds": 0.0029418468475341797}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 60, "seconds": 0.003837108612060547}
+{"level": 5, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 1, "max_degree": 2, "terms": 10, "Xterms": 305, "seconds": 0.012867450714111328}
+{"level": 6, "compatibility_only": false, "equations": 6, "active": 4, "substitutions": 1, "max_degree": 3, "terms": 52, "Xterms": 1141, "seconds": 0.020758628845214844}
+{"level": 7, "compatibility_only": false, "equations": 15, "active": 5, "substitutions": 4, "max_degree": 4, "terms": 204, "Xterms": 4367, "seconds": 0.08541369438171387}
+{"level": 8, "compatibility_only": false, "equations": 25, "active": 6, "substitutions": 4, "max_degree": 5, "terms": 592, "Xterms": 14024, "seconds": 0.18706512451171875}
+{"level": 9, "compatibility_only": true, "equations": 46, "active": 7, "substitutions": 5, "max_degree": 7, "terms": 2411, "Xterms": 32, "seconds": 0.4541618824005127}
+21 special ['0', '-1', '2', '-1', '1'] Phi=0 | base: nonunit [k3v0^1,k3v2^1,k4v0^1,k4v1^1]: | xxy: unit | xxz: unit
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 19, "seconds": 0.0028955936431884766}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 51, "seconds": 0.003876209259033203}
+{"level": 5, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 1, "max_degree": 2, "terms": 10, "Xterms": 231, "seconds": 0.01337885856628418}
+{"level": 6, "compatibility_only": false, "equations": 5, "active": 5, "substitutions": 1, "max_degree": 3, "terms": 54, "Xterms": 928, "seconds": 0.02079463005065918}
+{"level": 7, "compatibility_only": false, "equations": 14, "active": 8, "substitutions": 2, "max_degree": 4, "terms": 339, "Xterms": 3489, "seconds": 0.05837368965148926}
+{"level": 8, "compatibility_only": false, "equations": 26, "active": 11, "substitutions": 2, "max_degree": 5, "terms": 1229, "Xterms": 11038, "seconds": 0.13823390007019043}
+{"level": 9, "compatibility_only": true, "equations": 48, "active": 14, "substitutions": 3, "max_degree": 6, "terms": 4578, "Xterms": 25, "seconds": 0.407177209854126}
+22 special ['0', '0', '1', '0', '1'] Phi=0 | base: nonunit [k3v0^1,k3v2^1,k4v0^1,k4v3^1,k5v0^1,k5v2^1,k6v0^1,k6 | xxy: unit | xxz: unit
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 29, "seconds": 0.004546165466308594}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 77, "seconds": 0.0064885616302490234}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 231, "seconds": 0.020875930786132812}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 575, "seconds": 0.026861190795898438}
+{"level": 7, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 5, "max_degree": 3, "terms": 14, "Xterms": 1263, "seconds": 0.06773090362548828}
+{"level": 8, "compatibility_only": false, "equations": 9, "active": 3, "substitutions": 4, "max_degree": 4, "terms": 85, "Xterms": 2532, "seconds": 0.08343100547790527}
+{"level": 9, "compatibility_only": true, "equations": 27, "active": 4, "substitutions": 5, "max_degree": 5, "terms": 367, "Xterms": 27, "seconds": 0.14029788970947266}
+23 off ['-4', '-2', '1', '1/4', '1/4'] Phi!=0 | base: unit | xxy: unit | xxz: unit
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 28, "seconds": 0.0030775070190429688}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 75, "seconds": 0.005261421203613281}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 230, "seconds": 0.019287824630737305}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 574, "seconds": 0.02429962158203125}
+{"level": 7, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 5, "max_degree": 3, "terms": 14, "Xterms": 1262, "seconds": 0.06504535675048828}
+{"level": 8, "compatibility_only": false, "equations": 9, "active": 3, "substitutions": 4, "max_degree": 4, "terms": 85, "Xterms": 2531, "seconds": 0.08418631553649902}
+{"level": 9, "compatibility_only": true, "equations": 27, "active": 4, "substitutions": 5, "max_degree": 5, "terms": 367, "Xterms": 26, "seconds": 0.13466167449951172}
+24 off ['3', '-5/4', '1', '-3/2', '0'] Phi!=0 | base: unit | xxy: unit | xxz: unit
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 29, "seconds": 0.0029861927032470703}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 77, "seconds": 0.004906654357910156}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 231, "seconds": 0.0180966854095459}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 575, "seconds": 0.023932218551635742}
+{"level": 7, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 5, "max_degree": 3, "terms": 14, "Xterms": 1263, "seconds": 0.06379532814025879}
+{"level": 8, "compatibility_only": false, "equations": 9, "active": 3, "substitutions": 4, "max_degree": 4, "terms": 85, "Xterms": 2532, "seconds": 0.08131599426269531}
+{"level": 9, "compatibility_only": true, "equations": 27, "active": 4, "substitutions": 5, "max_degree": 5, "terms": 367, "Xterms": 27, "seconds": 0.13814854621887207}
+25 off ['5/4', '-1', '1', '3', '-1'] Phi!=0 | base: unit | xxy: unit | xxz: unit
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 27, "seconds": 0.0029845237731933594}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 76, "seconds": 0.004012584686279297}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 230, "seconds": 0.017782211303710938}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 574, "seconds": 0.03322577476501465}
+{"level": 7, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 5, "max_degree": 3, "terms": 14, "Xterms": 1262, "seconds": 0.06311607360839844}
+{"level": 8, "compatibility_only": false, "equations": 9, "active": 3, "substitutions": 4, "max_degree": 4, "terms": 85, "Xterms": 2531, "seconds": 0.08966231346130371}
+{"level": 9, "compatibility_only": true, "equations": 27, "active": 4, "substitutions": 5, "max_degree": 5, "terms": 367, "Xterms": 26, "seconds": 0.1337146759033203}
+26 off ['2', '3/2', '1', '-2', '0'] Phi!=0 | base: unit | xxy: unit | xxz: unit
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 29, "seconds": 0.0029861927032470703}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 77, "seconds": 0.004462003707885742}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 231, "seconds": 0.017931461334228516}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 575, "seconds": 0.023730754852294922}
+{"level": 7, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 5, "max_degree": 3, "terms": 14, "Xterms": 1263, "seconds": 0.06414675712585449}
+{"level": 8, "compatibility_only": false, "equations": 9, "active": 3, "substitutions": 4, "max_degree": 4, "terms": 85, "Xterms": 2532, "seconds": 0.08205723762512207}
+{"level": 9, "compatibility_only": true, "equations": 27, "active": 4, "substitutions": 5, "max_degree": 5, "terms": 367, "Xterms": 27, "seconds": 0.13802695274353027}
+27 off ['-4/3', '-5/3', '1', '5/4', '1'] Phi!=0 | base: unit | xxy: unit | xxz: unit
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 29, "seconds": 0.0030536651611328125}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 77, "seconds": 0.00478363037109375}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 231, "seconds": 0.018035888671875}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 575, "seconds": 0.023601531982421875}
+{"level": 7, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 5, "max_degree": 3, "terms": 14, "Xterms": 1260, "seconds": 0.06368517875671387}
+{"level": 8, "compatibility_only": false, "equations": 9, "active": 3, "substitutions": 4, "max_degree": 4, "terms": 85, "Xterms": 2532, "seconds": 0.08419132232666016}
+{"level": 9, "compatibility_only": true, "equations": 27, "active": 4, "substitutions": 5, "max_degree": 5, "terms": 367, "Xterms": 27, "seconds": 0.1440746784210205}
+28 off ['-2/3', '3/4', '1', '1/2', '3'] Phi!=0 | base: unit | xxy: unit | xxz: unit
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 27, "seconds": 0.002939939498901367}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 76, "seconds": 0.004079580307006836}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 228, "seconds": 0.01758885383605957}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 574, "seconds": 0.023386478424072266}
+{"level": 7, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 5, "max_degree": 3, "terms": 14, "Xterms": 1258, "seconds": 0.07277035713195801}
+{"level": 8, "compatibility_only": false, "equations": 9, "active": 3, "substitutions": 4, "max_degree": 4, "terms": 85, "Xterms": 2531, "seconds": 0.08232593536376953}
+{"level": 9, "compatibility_only": true, "equations": 27, "active": 4, "substitutions": 5, "max_degree": 5, "terms": 367, "Xterms": 26, "seconds": 0.13507962226867676}
+29 off ['1/2', '5/4', '1', '0', '-1/3'] Phi!=0 | base: unit | xxy: unit | xxz: unit
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 29, "seconds": 0.0030350685119628906}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 77, "seconds": 0.004887104034423828}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 231, "seconds": 0.018205642700195312}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 575, "seconds": 0.02405381202697754}
+{"level": 7, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 5, "max_degree": 3, "terms": 14, "Xterms": 1263, "seconds": 0.06451702117919922}
+{"level": 8, "compatibility_only": false, "equations": 9, "active": 3, "substitutions": 4, "max_degree": 4, "terms": 85, "Xterms": 2532, "seconds": 0.08494949340820312}
+{"level": 9, "compatibility_only": true, "equations": 27, "active": 4, "substitutions": 5, "max_degree": 5, "terms": 367, "Xterms": 27, "seconds": 0.1372394561767578}
+30 off ['-5/4', '4', '1', '3', '1/2'] Phi!=0 | base: unit | xxy: unit | xxz: unit
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 29, "seconds": 0.002994060516357422}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 77, "seconds": 0.004732370376586914}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 231, "seconds": 0.018227338790893555}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 575, "seconds": 0.0328676700592041}
+{"level": 7, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 5, "max_degree": 3, "terms": 14, "Xterms": 1263, "seconds": 0.06427526473999023}
+{"level": 8, "compatibility_only": false, "equations": 9, "active": 3, "substitutions": 4, "max_degree": 4, "terms": 85, "Xterms": 2532, "seconds": 0.08242106437683105}
+{"level": 9, "compatibility_only": true, "equations": 27, "active": 4, "substitutions": 5, "max_degree": 5, "terms": 367, "Xterms": 27, "seconds": 0.13785314559936523}
+31 off ['-1/4', '5', '1', '1', '-1/2'] Phi!=0 | base: unit | xxy: unit | xxz: unit
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 29, "seconds": 0.0029726028442382812}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 76, "seconds": 0.004780292510986328}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 231, "seconds": 0.017863988876342773}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 575, "seconds": 0.023819684982299805}
+{"level": 7, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 5, "max_degree": 3, "terms": 14, "Xterms": 1263, "seconds": 0.06408429145812988}
+{"level": 8, "compatibility_only": false, "equations": 9, "active": 3, "substitutions": 4, "max_degree": 4, "terms": 85, "Xterms": 2532, "seconds": 0.08124589920043945}
+{"level": 9, "compatibility_only": true, "equations": 27, "active": 4, "substitutions": 5, "max_degree": 5, "terms": 367, "Xterms": 27, "seconds": 0.13514113426208496}
+32 off ['2', '-2', '1', '-3', '1'] Phi!=0 | base: unit | xxy: unit | xxz: unit
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 26, "seconds": 0.002928495407104492}
+{"level": 4, "compatibility_only": false, "equations": 1, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 1, "Xterms": 77, "seconds": 0.003992557525634766}
+{"level": 5, "compatibility_only": false, "equations": 1, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 1, "Xterms": 383, "seconds": 0.018036603927612305}
+{"level": 6, "compatibility_only": false, "equations": 1, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 1, "Xterms": 1250, "seconds": 0.02411937713623047}
+{"level": 7, "compatibility_only": false, "equations": 3, "active": 4, "substitutions": 5, "max_degree": 3, "terms": 33, "Xterms": 3712, "seconds": 0.07929539680480957}
+{"level": 8, "compatibility_only": false, "equations": 7, "active": 4, "substitutions": 5, "max_degree": 4, "terms": 125, "Xterms": 10425, "seconds": 0.14813637733459473}
+{"level": 9, "compatibility_only": true, "equations": 22, "active": 4, "substitutions": 6, "max_degree": 7, "terms": 1037, "Xterms": 38, "seconds": 0.3412153720855713}
+33 off ['0', '1', '1', '1/3', '4'] Phi!=0 | base: unit (constant equation) | xxy: unit | xxz: unit
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 24, "seconds": 0.002905607223510742}
+{"level": 4, "compatibility_only": false, "equations": 1, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 1, "Xterms": 72, "seconds": 0.0038874149322509766}
+{"level": 5, "compatibility_only": false, "equations": 1, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 1, "Xterms": 378, "seconds": 0.017516136169433594}
+{"level": 6, "compatibility_only": false, "equations": 1, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 1, "Xterms": 1244, "seconds": 0.03317070007324219}
+{"level": 7, "compatibility_only": false, "equations": 3, "active": 4, "substitutions": 5, "max_degree": 3, "terms": 33, "Xterms": 3707, "seconds": 0.07769393920898438}
+{"level": 8, "compatibility_only": false, "equations": 7, "active": 4, "substitutions": 5, "max_degree": 4, "terms": 125, "Xterms": 10424, "seconds": 0.1477067470550537}
+{"level": 9, "compatibility_only": true, "equations": 22, "active": 4, "substitutions": 6, "max_degree": 7, "terms": 1037, "Xterms": 37, "seconds": 0.3187110424041748}
+34 off ['0', '1', '1', '0', '1/3'] Phi!=0 | base: unit (constant equation) | xxy: unit | xxz: unit
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 28, "seconds": 0.0029451847076416016}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 76, "seconds": 0.0043582916259765625}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 228, "seconds": 0.017902851104736328}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 572, "seconds": 0.02377486228942871}
+{"level": 7, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 5, "max_degree": 3, "terms": 14, "Xterms": 1260, "seconds": 0.06392931938171387}
+{"level": 8, "compatibility_only": false, "equations": 9, "active": 3, "substitutions": 4, "max_degree": 4, "terms": 85, "Xterms": 2529, "seconds": 0.08079361915588379}
+{"level": 9, "compatibility_only": true, "equations": 27, "active": 4, "substitutions": 5, "max_degree": 5, "terms": 367, "Xterms": 24, "seconds": 0.13640570640563965}
+35 off ['3/2', '1/2', '1', '1/3', '0'] Phi!=0 | base: unit | xxy: unit | xxz: unit
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 29, "seconds": 0.0029625892639160156}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 74, "seconds": 0.004428863525390625}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 230, "seconds": 0.017279386520385742}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 574, "seconds": 0.02350616455078125}
+{"level": 7, "compatibility_only": false, "equations": 4, "active": 3, "substitutions": 4, "max_degree": 3, "terms": 26, "Xterms": 1356, "seconds": 0.05630207061767578}
+{"level": 8, "compatibility_only": false, "equations": 13, "active": 4, "substitutions": 4, "max_degree": 4, "terms": 114, "Xterms": 2853, "seconds": 0.08515620231628418}
+{"level": 9, "compatibility_only": true, "equations": 33, "active": 5, "substitutions": 5, "max_degree": 5, "terms": 472, "Xterms": 26, "seconds": 0.14832615852355957}
+36 off ['-2', '1', '1', '3', '2'] Phi!=0 | base: unit | xxy: unit | xxz: unit
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 29, "seconds": 0.0029468536376953125}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 77, "seconds": 0.0045130252838134766}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 231, "seconds": 0.017725706100463867}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 575, "seconds": 0.023732662200927734}
+{"level": 7, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 5, "max_degree": 3, "terms": 14, "Xterms": 1263, "seconds": 0.06341767311096191}
+{"level": 8, "compatibility_only": false, "equations": 9, "active": 3, "substitutions": 4, "max_degree": 4, "terms": 85, "Xterms": 2532, "seconds": 0.09855127334594727}
+{"level": 9, "compatibility_only": true, "equations": 27, "active": 4, "substitutions": 5, "max_degree": 5, "terms": 367, "Xterms": 27, "seconds": 0.13399243354797363}
+37 off ['1', '-5/3', '1', '-6', '-5'] Phi!=0 | base: unit | xxy: unit | xxz: unit
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 29, "seconds": 0.003221273422241211}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 77, "seconds": 0.005716800689697266}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 231, "seconds": 0.020245075225830078}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 575, "seconds": 0.026215076446533203}
+{"level": 7, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 5, "max_degree": 3, "terms": 14, "Xterms": 1263, "seconds": 0.06788158416748047}
+{"level": 8, "compatibility_only": false, "equations": 9, "active": 3, "substitutions": 4, "max_degree": 4, "terms": 85, "Xterms": 2524, "seconds": 0.08484339714050293}
+{"level": 9, "compatibility_only": true, "equations": 27, "active": 4, "substitutions": 5, "max_degree": 5, "terms": 368, "Xterms": 27, "seconds": 0.13666653633117676}
+38 off ['1', '2', '1', '-1', '-5/2'] Phi!=0 | base: unit | xxy: unit | xxz: unit
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 29, "seconds": 0.0030164718627929688}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 77, "seconds": 0.00405120849609375}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 231, "seconds": 0.017760038375854492}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 574, "seconds": 0.023523330688476562}
+{"level": 7, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 5, "max_degree": 3, "terms": 14, "Xterms": 1262, "seconds": 0.06293582916259766}
+{"level": 8, "compatibility_only": false, "equations": 9, "active": 3, "substitutions": 4, "max_degree": 4, "terms": 85, "Xterms": 2531, "seconds": 0.07947373390197754}
+{"level": 9, "compatibility_only": true, "equations": 27, "active": 4, "substitutions": 5, "max_degree": 5, "terms": 367, "Xterms": 27, "seconds": 0.13426542282104492}
+39 off ['-1/3', '-5/2', '1', '-4/3', '1'] Phi!=0 | base: unit | xxy: unit | xxz: unit
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 29, "seconds": 0.0031862258911132812}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 77, "seconds": 0.004136562347412109}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 231, "seconds": 0.01727604866027832}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 575, "seconds": 0.022710800170898438}
+{"level": 7, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 5, "max_degree": 3, "terms": 14, "Xterms": 1262, "seconds": 0.06268572807312012}
+{"level": 8, "compatibility_only": false, "equations": 9, "active": 3, "substitutions": 4, "max_degree": 4, "terms": 85, "Xterms": 2531, "seconds": 0.07944154739379883}
+{"level": 9, "compatibility_only": true, "equations": 27, "active": 4, "substitutions": 5, "max_degree": 5, "terms": 367, "Xterms": 27, "seconds": 0.13605189323425293}
+40 off ['4/3', '4/3', '1', '1/3', '1/4'] Phi!=0 | base: unit | xxy: unit | xxz: unit
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 29, "seconds": 0.0030422210693359375}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 77, "seconds": 0.0040585994720458984}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 229, "seconds": 0.017226457595825195}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 573, "seconds": 0.022586345672607422}
+{"level": 7, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 5, "max_degree": 3, "terms": 14, "Xterms": 1258, "seconds": 0.06225728988647461}
+{"level": 8, "compatibility_only": false, "equations": 9, "active": 3, "substitutions": 4, "max_degree": 4, "terms": 85, "Xterms": 2527, "seconds": 0.07932615280151367}
+{"level": 9, "compatibility_only": true, "equations": 27, "active": 4, "substitutions": 5, "max_degree": 5, "terms": 367, "Xterms": 25, "seconds": 0.13642525672912598}
+41 off ['-5', '-1/2', '1', '-1/4', '3'] Phi!=0 | base: unit | xxy: unit | xxz: unit
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 29, "seconds": 0.0031163692474365234}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 77, "seconds": 0.004079341888427734}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 231, "seconds": 0.017178773880004883}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 575, "seconds": 0.022614479064941406}
+{"level": 7, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 5, "max_degree": 3, "terms": 14, "Xterms": 1263, "seconds": 0.06234002113342285}
+{"level": 8, "compatibility_only": false, "equations": 9, "active": 3, "substitutions": 4, "max_degree": 4, "terms": 85, "Xterms": 2532, "seconds": 0.08080410957336426}
+{"level": 9, "compatibility_only": true, "equations": 27, "active": 4, "substitutions": 5, "max_degree": 5, "terms": 367, "Xterms": 27, "seconds": 0.1330244541168213}
+42 off ['-2', '-1', '1', '3/4', '-3'] Phi!=0 | base: unit | xxy: unit | xxz: unit
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 29, "seconds": 0.0031273365020751953}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 77, "seconds": 0.004067897796630859}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 231, "seconds": 0.017234325408935547}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 575, "seconds": 0.022771358489990234}
+{"level": 7, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 5, "max_degree": 3, "terms": 14, "Xterms": 1263, "seconds": 0.06229686737060547}
+{"level": 8, "compatibility_only": false, "equations": 9, "active": 3, "substitutions": 4, "max_degree": 4, "terms": 85, "Xterms": 2532, "seconds": 0.07941627502441406}
+{"level": 9, "compatibility_only": true, "equations": 27, "active": 4, "substitutions": 5, "max_degree": 5, "terms": 367, "Xterms": 27, "seconds": 0.1361222267150879}
+43 on ['-3/2', '-4', '5/2', '-68/5', '1/4'] Phi=0 | base: nonunit [k3v2^1]: | xxy: unit | xxz: unit (target identically zero)
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 28, "seconds": 0.003074169158935547}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 76, "seconds": 0.0040247440338134766}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 228, "seconds": 0.017153024673461914}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 571, "seconds": 0.022526025772094727}
+{"level": 7, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 5, "max_degree": 3, "terms": 14, "Xterms": 1261, "seconds": 0.062041282653808594}
+{"level": 8, "compatibility_only": false, "equations": 9, "active": 3, "substitutions": 4, "max_degree": 4, "terms": 85, "Xterms": 2527, "seconds": 0.07998776435852051}
+{"level": 9, "compatibility_only": true, "equations": 27, "active": 4, "substitutions": 5, "max_degree": 5, "terms": 367, "Xterms": 26, "seconds": 0.1343989372253418}
+44 on ['1', '1', '-3', '2/3', '0'] Phi=0 | base: nonunit [k3v2^1]: | xxy: unit | xxz: unit (target identically zero)
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 28, "seconds": 0.0029268264770507812}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 76, "seconds": 0.003974199295043945}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 229, "seconds": 0.016963481903076172}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 568, "seconds": 0.022324323654174805}
+{"level": 7, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 5, "max_degree": 3, "terms": 14, "Xterms": 1263, "seconds": 0.06194496154785156}
+{"level": 8, "compatibility_only": false, "equations": 9, "active": 3, "substitutions": 4, "max_degree": 4, "terms": 85, "Xterms": 2523, "seconds": 0.07956647872924805}
+{"level": 9, "compatibility_only": true, "equations": 27, "active": 4, "substitutions": 5, "max_degree": 5, "terms": 365, "Xterms": 27, "seconds": 0.13375067710876465}
+45 on ['1', '-2', '-2', '-4', '-2'] Phi=0 | base: nonunit [k3v2^1]: | xxy: unit | xxz: unit (target identically zero)
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 25, "seconds": 0.0033867359161376953}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 74, "seconds": 0.004346609115600586}
+{"level": 5, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 1, "max_degree": 2, "terms": 12, "Xterms": 326, "seconds": 0.015254497528076172}
+{"level": 6, "compatibility_only": false, "equations": 6, "active": 4, "substitutions": 1, "max_degree": 3, "terms": 56, "Xterms": 1158, "seconds": 0.022344112396240234}
+{"level": 7, "compatibility_only": false, "equations": 15, "active": 5, "substitutions": 4, "max_degree": 4, "terms": 212, "Xterms": 4387, "seconds": 0.09116697311401367}
+{"level": 8, "compatibility_only": false, "equations": 25, "active": 6, "substitutions": 4, "max_degree": 5, "terms": 604, "Xterms": 14025, "seconds": 0.18273019790649414}
+{"level": 9, "compatibility_only": true, "equations": 46, "active": 7, "substitutions": 5, "max_degree": 7, "terms": 2433, "Xterms": 30, "seconds": 0.44191551208496094}
+46 on ['0', '-2/3', '5/2', '-2/3', '0'] Phi=0 | base: nonunit [k3v0^1,k3v2^1,k4v0^1,k4v1^1]: | xxy: unit | xxz: unit
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 22, "seconds": 0.0030279159545898438}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 48, "seconds": 0.003930807113647461}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 95, "seconds": 0.016614198684692383}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 207, "seconds": 0.020813465118408203}
+{"level": 7, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 5, "max_degree": 0, "terms": 0, "Xterms": 161, "seconds": 0.05225372314453125}
+{"level": 8, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 4, "max_degree": 0, "terms": 0, "Xterms": 196, "seconds": 0.054672956466674805}
+{"level": 9, "compatibility_only": true, "equations": 0, "active": 0, "substitutions": 5, "max_degree": 0, "terms": 0, "Xterms": 10, "seconds": 0.07565999031066895}
+47 on ['-4', '0', '3/2', '0', '3/4'] Phi=0 | base: nonunit  | xxy: unit (target identically zero) | xxz: unit (target identically zero)
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 22, "seconds": 0.0030455589294433594}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 48, "seconds": 0.00391077995300293}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 95, "seconds": 0.016616106033325195}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 207, "seconds": 0.02085137367248535}
+{"level": 7, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 5, "max_degree": 0, "terms": 0, "Xterms": 161, "seconds": 0.05196785926818848}
+{"level": 8, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 4, "max_degree": 0, "terms": 0, "Xterms": 196, "seconds": 0.055127859115600586}
+{"level": 9, "compatibility_only": true, "equations": 0, "active": 0, "substitutions": 5, "max_degree": 0, "terms": 0, "Xterms": 10, "seconds": 0.07610440254211426}
+48 on ['-4', '0', '-1', '0', '-3/4'] Phi=0 | base: nonunit  | xxy: unit (target identically zero) | xxz: unit (target identically zero)
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 29, "seconds": 0.0031023025512695312}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 77, "seconds": 0.004045009613037109}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 231, "seconds": 0.01731586456298828}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 575, "seconds": 0.022577524185180664}
+{"level": 7, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 5, "max_degree": 3, "terms": 14, "Xterms": 1263, "seconds": 0.06237530708312988}
+{"level": 8, "compatibility_only": false, "equations": 9, "active": 3, "substitutions": 4, "max_degree": 4, "terms": 85, "Xterms": 2532, "seconds": 0.07963109016418457}
+{"level": 9, "compatibility_only": true, "equations": 27, "active": 4, "substitutions": 5, "max_degree": 5, "terms": 367, "Xterms": 27, "seconds": 0.13517141342163086}
+49 on ['3/2', '1', '1', '5/2', '-1/2'] Phi=0 | base: nonunit [k3v2^1]: | xxy: unit | xxz: unit (target identically zero)
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 29, "seconds": 0.0030803680419921875}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 77, "seconds": 0.0040438175201416016}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 231, "seconds": 0.017190933227539062}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 575, "seconds": 0.022612810134887695}
+{"level": 7, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 5, "max_degree": 3, "terms": 14, "Xterms": 1263, "seconds": 0.062187910079956055}
+{"level": 8, "compatibility_only": false, "equations": 9, "active": 3, "substitutions": 4, "max_degree": 4, "terms": 85, "Xterms": 2532, "seconds": 0.07970714569091797}
+{"level": 9, "compatibility_only": true, "equations": 27, "active": 4, "substitutions": 5, "max_degree": 5, "terms": 367, "Xterms": 27, "seconds": 0.13265752792358398}
+50 on ['-2', '3/4', '-2', '21/16', '-2'] Phi=0 | base: nonunit [k3v2^1]: | xxy: unit | xxz: unit (target identically zero)
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 26, "seconds": 0.003059864044189453}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 75, "seconds": 0.004021406173706055}
+{"level": 5, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 1, "max_degree": 2, "terms": 12, "Xterms": 332, "seconds": 0.012784957885742188}
+{"level": 6, "compatibility_only": false, "equations": 6, "active": 4, "substitutions": 1, "max_degree": 3, "terms": 56, "Xterms": 1168, "seconds": 0.01923513412475586}
+{"level": 7, "compatibility_only": false, "equations": 15, "active": 5, "substitutions": 4, "max_degree": 4, "terms": 212, "Xterms": 4366, "seconds": 0.08353734016418457}
+{"level": 8, "compatibility_only": false, "equations": 25, "active": 6, "substitutions": 4, "max_degree": 5, "terms": 604, "Xterms": 14001, "seconds": 0.17627596855163574}
+{"level": 9, "compatibility_only": true, "equations": 46, "active": 7, "substitutions": 5, "max_degree": 7, "terms": 2425, "Xterms": 33, "seconds": 0.45678234100341797}
+51 on ['0', '-1/4', '-1', '-1/4', '4'] Phi=0 | base: nonunit [k3v0^1,k3v2^1,k4v0^1,k4v1^1]: | xxy: unit | xxz: unit
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 19, "seconds": 0.0030279159545898438}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 51, "seconds": 0.0039479732513427734}
+{"level": 5, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 1, "max_degree": 2, "terms": 10, "Xterms": 231, "seconds": 0.012441873550415039}
+{"level": 6, "compatibility_only": false, "equations": 5, "active": 5, "substitutions": 1, "max_degree": 3, "terms": 55, "Xterms": 930, "seconds": 0.018695831298828125}
+{"level": 7, "compatibility_only": false, "equations": 14, "active": 8, "substitutions": 2, "max_degree": 4, "terms": 342, "Xterms": 3498, "seconds": 0.05682826042175293}
+{"level": 8, "compatibility_only": false, "equations": 26, "active": 11, "substitutions": 2, "max_degree": 5, "terms": 1238, "Xterms": 11047, "seconds": 0.12967705726623535}
+{"level": 9, "compatibility_only": true, "equations": 48, "active": 14, "substitutions": 3, "max_degree": 6, "terms": 4595, "Xterms": 25, "seconds": 0.39216089248657227}
+52 on ['0', '0', '3', '0', '-5'] Phi=0 | base: nonunit [k3v0^1,k3v2^1,k4v0^1,k4v3^1,k5v0^1,k5v2^1,k6v0^1,k6 | xxy: unit | xxz: unit
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 29, "seconds": 0.0030851364135742188}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 77, "seconds": 0.004044055938720703}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 231, "seconds": 0.017326831817626953}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 575, "seconds": 0.022594451904296875}
+{"level": 7, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 5, "max_degree": 3, "terms": 14, "Xterms": 1263, "seconds": 0.06240653991699219}
+{"level": 8, "compatibility_only": false, "equations": 9, "active": 3, "substitutions": 4, "max_degree": 4, "terms": 85, "Xterms": 2532, "seconds": 0.0801842212677002}
+{"level": 9, "compatibility_only": true, "equations": 27, "active": 4, "substitutions": 5, "max_degree": 5, "terms": 367, "Xterms": 27, "seconds": 0.1376204490661621}
+53 on ['-5/2', '-2', '1', '-12', '-2/3'] Phi=0 | base: nonunit [k3v2^1]: | xxy: unit | xxz: unit (target identically zero)
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 29, "seconds": 0.002955913543701172}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 77, "seconds": 0.003926515579223633}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 230, "seconds": 0.017201900482177734}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 569, "seconds": 0.022460460662841797}
+{"level": 7, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 5, "max_degree": 2, "terms": 10, "Xterms": 1263, "seconds": 0.0619049072265625}
+{"level": 8, "compatibility_only": false, "equations": 9, "active": 3, "substitutions": 4, "max_degree": 4, "terms": 73, "Xterms": 2530, "seconds": 0.07978582382202148}
+{"level": 9, "compatibility_only": true, "equations": 27, "active": 4, "substitutions": 5, "max_degree": 5, "terms": 353, "Xterms": 27, "seconds": 0.13068556785583496}
+54 on ['1', '-1/3', '-1', '-4/9', '-1'] Phi=0 | base: nonunit [k3v2^1]: | xxy: unit | xxz: unit (target identically zero)
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 28, "seconds": 0.0034198760986328125}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 76, "seconds": 0.005300998687744141}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 230, "seconds": 0.018773555755615234}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 574, "seconds": 0.025326251983642578}
+{"level": 7, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 5, "max_degree": 3, "terms": 14, "Xterms": 1262, "seconds": 0.06693458557128906}
+{"level": 8, "compatibility_only": false, "equations": 9, "active": 3, "substitutions": 4, "max_degree": 4, "terms": 85, "Xterms": 2531, "seconds": 0.08241033554077148}
+{"level": 9, "compatibility_only": true, "equations": 27, "active": 4, "substitutions": 5, "max_degree": 5, "terms": 367, "Xterms": 26, "seconds": 0.1376333236694336}
+55 on ['3/4', '-4', '-1', '-16', '0'] Phi=0 | base: nonunit [k3v2^1]: | xxy: unit | xxz: unit (target identically zero)
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 26, "seconds": 0.0030870437622070312}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 75, "seconds": 0.0040132999420166016}
+{"level": 5, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 1, "max_degree": 2, "terms": 12, "Xterms": 332, "seconds": 0.012827157974243164}
+{"level": 6, "compatibility_only": false, "equations": 6, "active": 4, "substitutions": 1, "max_degree": 3, "terms": 56, "Xterms": 1167, "seconds": 0.019419193267822266}
+{"level": 7, "compatibility_only": false, "equations": 15, "active": 5, "substitutions": 4, "max_degree": 4, "terms": 212, "Xterms": 4399, "seconds": 0.08401989936828613}
+{"level": 8, "compatibility_only": false, "equations": 25, "active": 6, "substitutions": 4, "max_degree": 5, "terms": 604, "Xterms": 14083, "seconds": 0.17653250694274902}
+{"level": 9, "compatibility_only": true, "equations": 46, "active": 7, "substitutions": 5, "max_degree": 7, "terms": 2433, "Xterms": 33, "seconds": 0.4616355895996094}
+56 on ['0', '-4/3', '-5/4', '-4/3', '-5/2'] Phi=0 | base: nonunit [k3v0^1,k3v2^1,k4v0^1,k4v1^1]: | xxy: unit | xxz: unit
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 22, "seconds": 0.003080129623413086}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 48, "seconds": 0.0039730072021484375}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 95, "seconds": 0.016620397567749023}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 207, "seconds": 0.0208742618560791}
+{"level": 7, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 5, "max_degree": 0, "terms": 0, "Xterms": 161, "seconds": 0.051758766174316406}
+{"level": 8, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 4, "max_degree": 0, "terms": 0, "Xterms": 196, "seconds": 0.05479836463928223}
+{"level": 9, "compatibility_only": true, "equations": 0, "active": 0, "substitutions": 5, "max_degree": 0, "terms": 0, "Xterms": 10, "seconds": 0.07303524017333984}
+57 on ['3', '0', '-2', '0', '1/3'] Phi=0 | base: nonunit  | xxy: unit (target identically zero) | xxz: unit (target identically zero)
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 29, "seconds": 0.0032279491424560547}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 77, "seconds": 0.0040988922119140625}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 231, "seconds": 0.01732945442199707}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 575, "seconds": 0.02366161346435547}
+{"level": 7, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 5, "max_degree": 3, "terms": 14, "Xterms": 1263, "seconds": 0.06295943260192871}
+{"level": 8, "compatibility_only": false, "equations": 9, "active": 3, "substitutions": 4, "max_degree": 4, "terms": 85, "Xterms": 2532, "seconds": 0.08069014549255371}
+{"level": 9, "compatibility_only": true, "equations": 27, "active": 4, "substitutions": 5, "max_degree": 5, "terms": 367, "Xterms": 27, "seconds": 0.13698196411132812}
+58 on ['-5', '-2', '3', '-26/3', '-5/4'] Phi=0 | base: nonunit [k3v2^1]: | xxy: unit | xxz: unit (target identically zero)
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 29, "seconds": 0.0031061172485351562}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 77, "seconds": 0.004108905792236328}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 231, "seconds": 0.01723766326904297}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 575, "seconds": 0.02260875701904297}
+{"level": 7, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 5, "max_degree": 3, "terms": 14, "Xterms": 1263, "seconds": 0.06227374076843262}
+{"level": 8, "compatibility_only": false, "equations": 9, "active": 3, "substitutions": 4, "max_degree": 4, "terms": 85, "Xterms": 2532, "seconds": 0.0803978443145752}
+{"level": 9, "compatibility_only": true, "equations": 27, "active": 4, "substitutions": 5, "max_degree": 5, "terms": 367, "Xterms": 27, "seconds": 0.1362144947052002}
+59 on ['-5', '-3/2', '3/2', '-9', '-4'] Phi=0 | base: nonunit [k3v2^1]: | xxy: unit | xxz: unit (target identically zero)
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 27, "seconds": 0.0033257007598876953}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 75, "seconds": 0.004847526550292969}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 228, "seconds": 0.018782615661621094}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 572, "seconds": 0.025328874588012695}
+{"level": 7, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 5, "max_degree": 3, "terms": 14, "Xterms": 1256, "seconds": 0.06621909141540527}
+{"level": 8, "compatibility_only": false, "equations": 9, "active": 3, "substitutions": 4, "max_degree": 4, "terms": 85, "Xterms": 2528, "seconds": 0.08204936981201172}
+{"level": 9, "compatibility_only": true, "equations": 27, "active": 4, "substitutions": 5, "max_degree": 5, "terms": 367, "Xterms": 24, "seconds": 0.13396787643432617}
+60 on ['1/2', '2', '-4', '3/2', '0'] Phi=0 | base: nonunit [k3v2^1]: | xxy: unit | xxz: unit (target identically zero)
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 26, "seconds": 0.0029726028442382812}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 75, "seconds": 0.003916263580322266}
+{"level": 5, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 1, "max_degree": 2, "terms": 12, "Xterms": 330, "seconds": 0.021382570266723633}
+{"level": 6, "compatibility_only": false, "equations": 6, "active": 4, "substitutions": 1, "max_degree": 3, "terms": 56, "Xterms": 1168, "seconds": 0.019557952880859375}
+{"level": 7, "compatibility_only": false, "equations": 15, "active": 5, "substitutions": 4, "max_degree": 4, "terms": 212, "Xterms": 4399, "seconds": 0.11870336532592773}
+{"level": 8, "compatibility_only": false, "equations": 25, "active": 6, "substitutions": 4, "max_degree": 5, "terms": 602, "Xterms": 14072, "seconds": 0.21474933624267578}
+{"level": 9, "compatibility_only": true, "equations": 46, "active": 7, "substitutions": 5, "max_degree": 7, "terms": 2421, "Xterms": 33, "seconds": 0.44647669792175293}
+61 on ['0', '2/3', '5/4', '2/3', '-1'] Phi=0 | base: nonunit [k3v0^1,k3v2^1,k4v0^1,k4v1^1]: | xxy: unit | xxz: unit
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 22, "seconds": 0.003038167953491211}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 48, "seconds": 0.003943681716918945}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 95, "seconds": 0.016655921936035156}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 207, "seconds": 0.02090144157409668}
+{"level": 7, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 5, "max_degree": 0, "terms": 0, "Xterms": 161, "seconds": 0.05147242546081543}
+{"level": 8, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 4, "max_degree": 0, "terms": 0, "Xterms": 196, "seconds": 0.05605292320251465}
+{"level": 9, "compatibility_only": true, "equations": 0, "active": 0, "substitutions": 5, "max_degree": 0, "terms": 0, "Xterms": 10, "seconds": 0.07642722129821777}
+62 on ['-1', '0', '-2', '0', '5/3'] Phi=0 | base: nonunit  | xxy: unit (target identically zero) | xxz: unit (target identically zero)
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 29, "seconds": 0.003104686737060547}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 77, "seconds": 0.004068851470947266}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 231, "seconds": 0.01763010025024414}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 575, "seconds": 0.022634506225585938}
+{"level": 7, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 5, "max_degree": 3, "terms": 14, "Xterms": 1263, "seconds": 0.06281661987304688}
+{"level": 8, "compatibility_only": false, "equations": 9, "active": 3, "substitutions": 4, "max_degree": 4, "terms": 85, "Xterms": 2532, "seconds": 0.08071327209472656}
+{"level": 9, "compatibility_only": true, "equations": 27, "active": 4, "substitutions": 5, "max_degree": 5, "terms": 367, "Xterms": 27, "seconds": 0.13692021369934082}
+63 on ['1/4', '-1/4', '-5', '-81/320', '-1/4'] Phi=0 | base: nonunit [k3v2^1]: | xxy: unit | xxz: unit (target identically zero)
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 29, "seconds": 0.00312042236328125}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 77, "seconds": 0.004076719284057617}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 231, "seconds": 0.017435550689697266}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 575, "seconds": 0.023099660873413086}
+{"level": 7, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 5, "max_degree": 3, "terms": 14, "Xterms": 1263, "seconds": 0.06347179412841797}
+{"level": 8, "compatibility_only": false, "equations": 9, "active": 3, "substitutions": 4, "max_degree": 4, "terms": 85, "Xterms": 2532, "seconds": 0.08123421669006348}
+{"level": 9, "compatibility_only": true, "equations": 27, "active": 4, "substitutions": 5, "max_degree": 5, "terms": 367, "Xterms": 27, "seconds": 0.143585205078125}
+64 on ['-5/3', '-3/4', '4/3', '-93/64', '-1'] Phi=0 | base: nonunit [k3v2^1]: | xxy: unit | xxz: unit (target identically zero)
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 28, "seconds": 0.0031125545501708984}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 76, "seconds": 0.004182100296020508}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 229, "seconds": 0.017294883728027344}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 571, "seconds": 0.022944211959838867}
+{"level": 7, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 5, "max_degree": 3, "terms": 14, "Xterms": 1263, "seconds": 0.06323051452636719}
+{"level": 8, "compatibility_only": false, "equations": 9, "active": 3, "substitutions": 4, "max_degree": 4, "terms": 85, "Xterms": 2523, "seconds": 0.0796670913696289}
+{"level": 9, "compatibility_only": true, "equations": 27, "active": 4, "substitutions": 5, "max_degree": 5, "terms": 367, "Xterms": 27, "seconds": 0.13131284713745117}
+65 on ['1', '-1', '-1', '-2', '-5/3'] Phi=0 | base: nonunit [k3v2^1]: | xxy: unit | xxz: unit (target identically zero)
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 26, "seconds": 0.003004312515258789}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 75, "seconds": 0.004075288772583008}
+{"level": 5, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 1, "max_degree": 2, "terms": 12, "Xterms": 332, "seconds": 0.012736797332763672}
+{"level": 6, "compatibility_only": false, "equations": 6, "active": 4, "substitutions": 1, "max_degree": 3, "terms": 56, "Xterms": 1168, "seconds": 0.01911449432373047}
+{"level": 7, "compatibility_only": false, "equations": 15, "active": 5, "substitutions": 4, "max_degree": 4, "terms": 212, "Xterms": 4399, "seconds": 0.08379507064819336}
+{"level": 8, "compatibility_only": false, "equations": 25, "active": 6, "substitutions": 4, "max_degree": 5, "terms": 604, "Xterms": 14082, "seconds": 0.17526721954345703}
+{"level": 9, "compatibility_only": true, "equations": 46, "active": 7, "substitutions": 5, "max_degree": 7, "terms": 2433, "Xterms": 33, "seconds": 0.44190120697021484}
+66 on ['0', '-5/3', '-3/4', '-5/3', '-2'] Phi=0 | base: nonunit [k3v0^1,k3v2^1,k4v0^1,k4v1^1]: | xxy: unit | xxz: unit
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 22, "seconds": 0.002900838851928711}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 48, "seconds": 0.003823518753051758}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 95, "seconds": 0.016395092010498047}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 206, "seconds": 0.020591020584106445}
+{"level": 7, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 5, "max_degree": 0, "terms": 0, "Xterms": 161, "seconds": 0.0526270866394043}
+{"level": 8, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 4, "max_degree": 0, "terms": 0, "Xterms": 196, "seconds": 0.05411839485168457}
+{"level": 9, "compatibility_only": true, "equations": 0, "active": 0, "substitutions": 5, "max_degree": 0, "terms": 0, "Xterms": 10, "seconds": 0.07277822494506836}
+67 on ['-1/2', '0', '-1', '0', '-5'] Phi=0 | base: nonunit  | xxy: unit (target identically zero) | xxz: unit (target identically zero)
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 28, "seconds": 0.0029439926147460938}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 76, "seconds": 0.003871440887451172}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 231, "seconds": 0.017095565795898438}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 575, "seconds": 0.02233266830444336}
+{"level": 7, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 5, "max_degree": 3, "terms": 14, "Xterms": 1263, "seconds": 0.06179618835449219}
+{"level": 8, "compatibility_only": false, "equations": 9, "active": 3, "substitutions": 4, "max_degree": 4, "terms": 85, "Xterms": 2532, "seconds": 0.07999634742736816}
+{"level": 9, "compatibility_only": true, "equations": 27, "active": 4, "substitutions": 5, "max_degree": 5, "terms": 367, "Xterms": 27, "seconds": 0.13599205017089844}
+68 on ['-3/2', '-3', '-2', '15/4', '5'] Phi=0 | base: nonunit [k3v2^1]: | xxy: unit | xxz: unit (target identically zero)
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 29, "seconds": 0.002947568893432617}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 77, "seconds": 0.003894329071044922}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 231, "seconds": 0.017009735107421875}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 575, "seconds": 0.022475481033325195}
+{"level": 7, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 5, "max_degree": 3, "terms": 14, "Xterms": 1263, "seconds": 0.061704158782958984}
+{"level": 8, "compatibility_only": false, "equations": 9, "active": 3, "substitutions": 4, "max_degree": 4, "terms": 85, "Xterms": 2532, "seconds": 0.07981181144714355}
+{"level": 9, "compatibility_only": true, "equations": 27, "active": 4, "substitutions": 5, "max_degree": 5, "terms": 367, "Xterms": 27, "seconds": 0.13571667671203613}
+69 on ['-6', '-2/3', '1/4', '-34/3', '-4'] Phi=0 | base: nonunit [k3v2^1]: | xxy: unit | xxz: unit (target identically zero)
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 29, "seconds": 0.0030875205993652344}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 77, "seconds": 0.0040471553802490234}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 231, "seconds": 0.017199993133544922}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 575, "seconds": 0.022706270217895508}
+{"level": 7, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 5, "max_degree": 3, "terms": 14, "Xterms": 1263, "seconds": 0.06186342239379883}
+{"level": 8, "compatibility_only": false, "equations": 9, "active": 3, "substitutions": 4, "max_degree": 4, "terms": 85, "Xterms": 2532, "seconds": 0.07889342308044434}
+{"level": 9, "compatibility_only": true, "equations": 27, "active": 4, "substitutions": 5, "max_degree": 5, "terms": 367, "Xterms": 27, "seconds": 0.13421201705932617}
+70 on ['2/3', '-5/2', '-2', '-55/12', '-4/3'] Phi=0 | base: nonunit [k3v2^1]: | xxy: unit | xxz: unit (target identically zero)
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 26, "seconds": 0.0030820369720458984}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 75, "seconds": 0.004024505615234375}
+{"level": 5, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 1, "max_degree": 2, "terms": 12, "Xterms": 332, "seconds": 0.01286172866821289}
+{"level": 6, "compatibility_only": false, "equations": 6, "active": 4, "substitutions": 1, "max_degree": 3, "terms": 56, "Xterms": 1168, "seconds": 0.019323348999023438}
+{"level": 7, "compatibility_only": false, "equations": 15, "active": 5, "substitutions": 4, "max_degree": 4, "terms": 212, "Xterms": 4399, "seconds": 0.08449006080627441}
+{"level": 8, "compatibility_only": false, "equations": 25, "active": 6, "substitutions": 4, "max_degree": 5, "terms": 604, "Xterms": 14083, "seconds": 0.1760871410369873}
+{"level": 9, "compatibility_only": true, "equations": 46, "active": 7, "substitutions": 5, "max_degree": 7, "terms": 2432, "Xterms": 33, "seconds": 0.46514344215393066}
+71 on ['0', '5/3', '-2', '5/3', '-4'] Phi=0 | base: nonunit [k3v0^1,k3v2^1,k4v0^1,k4v1^1]: | xxy: unit | xxz: unit
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 22, "seconds": 0.003094911575317383}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 48, "seconds": 0.003991603851318359}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 95, "seconds": 0.016627788543701172}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 207, "seconds": 0.02084517478942871}
+{"level": 7, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 5, "max_degree": 0, "terms": 0, "Xterms": 161, "seconds": 0.05205678939819336}
+{"level": 8, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 4, "max_degree": 0, "terms": 0, "Xterms": 196, "seconds": 0.05485367774963379}
+{"level": 9, "compatibility_only": true, "equations": 0, "active": 0, "substitutions": 5, "max_degree": 0, "terms": 0, "Xterms": 10, "seconds": 0.07335543632507324}
+72 on ['-3', '0', '1', '0', '3/2'] Phi=0 | base: nonunit  | xxy: unit (target identically zero) | xxz: unit (target identically zero)
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 29, "seconds": 0.0031385421752929688}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 77, "seconds": 0.00410008430480957}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 231, "seconds": 0.01744675636291504}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 573, "seconds": 0.02279973030090332}
+{"level": 7, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 5, "max_degree": 3, "terms": 14, "Xterms": 1263, "seconds": 0.06261730194091797}
+{"level": 8, "compatibility_only": false, "equations": 9, "active": 3, "substitutions": 4, "max_degree": 4, "terms": 85, "Xterms": 2532, "seconds": 0.0797724723815918}
+{"level": 9, "compatibility_only": true, "equations": 27, "active": 4, "substitutions": 5, "max_degree": 5, "terms": 367, "Xterms": 27, "seconds": 0.1352550983428955}
+73 on ['2/3', '1/2', '1/2', '5/6', '-3/2'] Phi=0 | base: nonunit [k3v2^1]: | xxy: unit | xxz: unit (target identically zero)
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 29, "seconds": 0.0031342506408691406}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 77, "seconds": 0.004092693328857422}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 231, "seconds": 0.017333984375}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 575, "seconds": 0.03260970115661621}
+{"level": 7, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 5, "max_degree": 3, "terms": 14, "Xterms": 1263, "seconds": 0.06321477890014648}
+{"level": 8, "compatibility_only": false, "equations": 9, "active": 3, "substitutions": 4, "max_degree": 4, "terms": 85, "Xterms": 2532, "seconds": 0.08157873153686523}
+{"level": 9, "compatibility_only": true, "equations": 27, "active": 4, "substitutions": 5, "max_degree": 5, "terms": 367, "Xterms": 27, "seconds": 0.13523316383361816}
+74 on ['-1/2', '-1/2', '-3/2', '-5/12', '3'] Phi=0 | base: nonunit [k3v2^1]: | xxy: unit | xxz: unit (target identically zero)
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 29, "seconds": 0.003023862838745117}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 77, "seconds": 0.003972291946411133}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 231, "seconds": 0.025943756103515625}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 575, "seconds": 0.023338794708251953}
+{"level": 7, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 5, "max_degree": 3, "terms": 14, "Xterms": 1263, "seconds": 0.06285810470581055}
+{"level": 8, "compatibility_only": false, "equations": 9, "active": 3, "substitutions": 4, "max_degree": 4, "terms": 85, "Xterms": 2532, "seconds": 0.09974002838134766}
+{"level": 9, "compatibility_only": true, "equations": 27, "active": 4, "substitutions": 5, "max_degree": 5, "terms": 367, "Xterms": 27, "seconds": 0.15308904647827148}
+75 on ['-2', '3/2', '3/2', '-3/2', '-4/3'] Phi=0 | base: nonunit [k3v2^1]: | xxy: unit | xxz: unit (target identically zero)
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 26, "seconds": 0.002916574478149414}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 75, "seconds": 0.00388336181640625}
+{"level": 5, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 1, "max_degree": 2, "terms": 12, "Xterms": 331, "seconds": 0.012640953063964844}
+{"level": 6, "compatibility_only": false, "equations": 6, "active": 4, "substitutions": 1, "max_degree": 3, "terms": 56, "Xterms": 1166, "seconds": 0.01919102668762207}
+{"level": 7, "compatibility_only": false, "equations": 15, "active": 5, "substitutions": 4, "max_degree": 4, "terms": 212, "Xterms": 4372, "seconds": 0.08433127403259277}
+{"level": 8, "compatibility_only": false, "equations": 25, "active": 6, "substitutions": 4, "max_degree": 5, "terms": 604, "Xterms": 14068, "seconds": 0.17637085914611816}
+{"level": 9, "compatibility_only": true, "equations": 46, "active": 7, "substitutions": 5, "max_degree": 7, "terms": 2431, "Xterms": 33, "seconds": 0.4479951858520508}
+76 on ['0', '2/3', '1/2', '2/3', '2'] Phi=0 | base: nonunit [k3v0^1,k3v2^1,k4v0^1,k4v1^1]: | xxy: unit | xxz: unit
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 22, "seconds": 0.002926349639892578}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 48, "seconds": 0.0038275718688964844}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 95, "seconds": 0.016463518142700195}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 207, "seconds": 0.02074146270751953}
+{"level": 7, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 5, "max_degree": 0, "terms": 0, "Xterms": 161, "seconds": 0.052869319915771484}
+{"level": 8, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 4, "max_degree": 0, "terms": 0, "Xterms": 196, "seconds": 0.05526328086853027}
+{"level": 9, "compatibility_only": true, "equations": 0, "active": 0, "substitutions": 5, "max_degree": 0, "terms": 0, "Xterms": 10, "seconds": 0.08221626281738281}
+77 on ['-1', '0', '-3/4', '0', '-1/3'] Phi=0 | base: nonunit  | xxy: unit (target identically zero) | xxz: unit (target identically zero)
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 29, "seconds": 0.0029191970825195312}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 77, "seconds": 0.0038909912109375}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 231, "seconds": 0.016894102096557617}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 575, "seconds": 0.02284383773803711}
+{"level": 7, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 5, "max_degree": 3, "terms": 14, "Xterms": 1263, "seconds": 0.062185049057006836}
+{"level": 8, "compatibility_only": false, "equations": 9, "active": 3, "substitutions": 4, "max_degree": 4, "terms": 85, "Xterms": 2532, "seconds": 0.08877325057983398}
+{"level": 9, "compatibility_only": true, "equations": 27, "active": 4, "substitutions": 5, "max_degree": 5, "terms": 367, "Xterms": 27, "seconds": 0.13253569602966309}
+78 on ['2', '-6', '2', '30', '-2'] Phi=0 | base: nonunit [k3v2^1]: | xxy: unit | xxz: unit (target identically zero)
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 29, "seconds": 0.003103971481323242}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 77, "seconds": 0.00424504280090332}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 231, "seconds": 0.017193078994750977}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 575, "seconds": 0.023216724395751953}
+{"level": 7, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 5, "max_degree": 3, "terms": 14, "Xterms": 1263, "seconds": 0.06281471252441406}
+{"level": 8, "compatibility_only": false, "equations": 9, "active": 3, "substitutions": 4, "max_degree": 4, "terms": 85, "Xterms": 2532, "seconds": 0.08116841316223145}
+{"level": 9, "compatibility_only": true, "equations": 27, "active": 4, "substitutions": 5, "max_degree": 5, "terms": 367, "Xterms": 27, "seconds": 0.13483738899230957}
+79 on ['-2/3', '5/3', '2/3', '-10/9', '-1'] Phi=0 | base: nonunit [k3v2^1]: | xxy: unit | xxz: unit (target identically zero)
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 29, "seconds": 0.003114938735961914}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 77, "seconds": 0.0040912628173828125}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 231, "seconds": 0.017208099365234375}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 575, "seconds": 0.02253890037536621}
+{"level": 7, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 5, "max_degree": 3, "terms": 14, "Xterms": 1263, "seconds": 0.06216168403625488}
+{"level": 8, "compatibility_only": false, "equations": 9, "active": 3, "substitutions": 4, "max_degree": 4, "terms": 85, "Xterms": 2532, "seconds": 0.07937097549438477}
+{"level": 9, "compatibility_only": true, "equations": 27, "active": 4, "substitutions": 5, "max_degree": 5, "terms": 367, "Xterms": 27, "seconds": 0.13244414329528809}
+80 on ['3', '-5/4', '-2', '-115/32', '-1/2'] Phi=0 | base: nonunit [k3v2^1]: | xxy: unit | xxz: unit (target identically zero)
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 25, "seconds": 0.003124237060546875}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 74, "seconds": 0.003929853439331055}
+{"level": 5, "compatibility_only": false, "equations": 2, "active": 2, "substitutions": 1, "max_degree": 2, "terms": 12, "Xterms": 326, "seconds": 0.01278066635131836}
+{"level": 6, "compatibility_only": false, "equations": 6, "active": 4, "substitutions": 1, "max_degree": 3, "terms": 56, "Xterms": 1158, "seconds": 0.019255638122558594}
+{"level": 7, "compatibility_only": false, "equations": 15, "active": 5, "substitutions": 4, "max_degree": 4, "terms": 212, "Xterms": 4387, "seconds": 0.0846555233001709}
+{"level": 8, "compatibility_only": false, "equations": 25, "active": 6, "substitutions": 4, "max_degree": 5, "terms": 604, "Xterms": 14025, "seconds": 0.17751812934875488}
+{"level": 9, "compatibility_only": true, "equations": 46, "active": 7, "substitutions": 5, "max_degree": 7, "terms": 2433, "Xterms": 30, "seconds": 0.4655001163482666}
+81 on ['0', '1/4', '5/3', '1/4', '0'] Phi=0 | base: nonunit [k3v0^1,k3v2^1,k4v0^1,k4v1^1]: | xxy: unit | xxz: unit
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 22, "seconds": 0.0030965805053710938}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 47, "seconds": 0.003966331481933594}
+{"level": 5, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 95, "seconds": 0.016628026962280273}
+{"level": 6, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 2, "max_degree": 0, "terms": 0, "Xterms": 206, "seconds": 0.020843982696533203}
+{"level": 7, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 5, "max_degree": 0, "terms": 0, "Xterms": 161, "seconds": 0.05231022834777832}
+{"level": 8, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 4, "max_degree": 0, "terms": 0, "Xterms": 195, "seconds": 0.054637908935546875}
+{"level": 9, "compatibility_only": true, "equations": 0, "active": 0, "substitutions": 5, "max_degree": 0, "terms": 0, "Xterms": 10, "seconds": 0.07346820831298828}
+82 on ['2', '0', '2', '0', '4'] Phi=0 | base: nonunit  | xxy: unit (target identically zero) | xxz: unit (target identically zero)
+DONE 83 slices, 108 s; R*(9) holds on 83 ; failures or undecided: []

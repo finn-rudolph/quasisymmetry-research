@@ -35,20 +35,21 @@ def H_of(chi):
 
 
 def lowest(expr, upto):
-    """coefficients of e^j, j <= upto, after y -> e y, z -> e z (Taylor in e)"""
-    f = expr.subs({y: e * y, z: e * z}, simultaneous=True)
-    out = []
-    for j in range(upto + 1):
-        cj = sp.diff(f, e, j).subs(e, 0) / sp.factorial(j)
-        out.append(sp.simplify(cj))
-    return out
+    """homogeneous parts of degree j <= upto in (y, z) of a polynomial expression in y, z (coefficients: functions of x)"""
+    P = sp.Poly(sp.expand(expr), y, z)
+    out = [sp.Integer(0)] * (upto + 1)
+    for (i, j), cf in P.terms():
+        if i + j <= upto:
+            out[i + j] += cf * y**i * z**j
+    return [sp.simplify(sp.expand(v)) for v in out]
 
 
 print('Part A (helicoid background)')
 p = sp.Function('p')(x); q = sp.Function('q')(x)
 w = y + sp.I * z
-chih = d * sp.atan(y / x) + c * z
-assert sp.simplify(G_of(chih)) == 0
+chih_exact = d * sp.atan(y / x) + c * z
+assert sp.simplify(G_of(chih_exact)) == 0
+chih = d * sum((-1)**j * (y / x)**(2 * j + 1) / (2 * j + 1) for j in range(4)) + c * z   # Taylor polynomial, error O(y^9)
 for m in (3, 4, 5):
     extra = sum(sp.Function(f'r{m}_{j}')(x) * y**j * z**(m + 1 - j) for j in range(m + 2))
     xi = sp.re(sp.expand((p + sp.I * q) * w**m)) + extra

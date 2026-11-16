@@ -1,0 +1,1413 @@
+[
+ {
+  "kind": "special",
+  "pars": [
+   "1",
+   "1",
+   "1",
+   "1",
+   "1"
+  ],
+  "Phi": "1",
+  "two_s": "2",
+  "base": "unit",
+  "xxy": "unit",
+  "xxz": "unit",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "special",
+  "pars": [
+   "0",
+   "1",
+   "1",
+   "1",
+   "1"
+  ],
+  "Phi": "0",
+  "two_s": "2",
+  "base": "nonunit [k3v3^1,k4v0^1,k4v1^1]:",
+  "xxy": "unit",
+  "xxz": "unit",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "special",
+  "pars": [
+   "0",
+   "1",
+   "1",
+   "2",
+   "1"
+  ],
+  "Phi": "-1",
+  "two_s": "3",
+  "base": "unit (constant equation)",
+  "xxy": "unit",
+  "xxz": "unit",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "special",
+  "pars": [
+   "1",
+   "0",
+   "1",
+   "1",
+   "1"
+  ],
+  "Phi": "-1",
+  "two_s": "2",
+  "base": "unit",
+  "xxy": "unit",
+  "xxz": "unit",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "special",
+  "pars": [
+   "0",
+   "0",
+   "1",
+   "1",
+   "1"
+  ],
+  "Phi": "-1",
+  "two_s": "2",
+  "base": "unit (constant equation)",
+  "xxy": "unit",
+  "xxz": "unit",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "special",
+  "pars": [
+   "2",
+   "1",
+   "1",
+   "1",
+   "2"
+  ],
+  "Phi": "2",
+  "two_s": "3",
+  "base": "unit",
+  "xxy": "unit",
+  "xxz": "unit",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "special",
+  "pars": [
+   "1",
+   "1",
+   "1",
+   "1",
+   "0"
+  ],
+  "Phi": "1",
+  "two_s": "1",
+  "base": "unit",
+  "xxy": "unit",
+  "xxz": "unit",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "special",
+  "pars": [
+   "1",
+   "1",
+   "1",
+   "0",
+   "1"
+  ],
+  "Phi": "2",
+  "two_s": "1",
+  "base": "unit",
+  "xxy": "unit",
+  "xxz": "unit",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "special",
+  "pars": [
+   "0",
+   "2",
+   "1",
+   "2",
+   "0"
+  ],
+  "Phi": "0",
+  "two_s": "2",
+  "base": "nonunit [k3v0^1,k3v2^1,k4v0^1,k4v1^1]:",
+  "xxy": "unit",
+  "xxz": "unit",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "special",
+  "pars": [
+   "0",
+   "1",
+   "1",
+   "1",
+   "-3"
+  ],
+  "Phi": "0",
+  "two_s": "-2",
+  "base": "nonunit [k3v0^1,k3v2^1,k4v0^1,k4v1^1]:",
+  "xxy": "unit",
+  "xxz": "unit",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "special",
+  "pars": [
+   "1",
+   "1",
+   "-1",
+   "1",
+   "1"
+  ],
+  "Phi": "1",
+  "two_s": "2",
+  "base": "unit",
+  "xxy": "unit",
+  "xxz": "unit",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "special",
+  "pars": [
+   "1/5",
+   "1",
+   "1",
+   "2",
+   "3"
+  ],
+  "Phi": "-4/5",
+  "two_s": "5",
+  "base": "unit",
+  "xxy": "unit",
+  "xxz": "unit",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "special",
+  "pars": [
+   "3",
+   "-2",
+   "1",
+   "1",
+   "1"
+  ],
+  "Phi": "9",
+  "two_s": "2",
+  "base": "unit",
+  "xxy": "unit",
+  "xxz": "unit",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "special",
+  "pars": [
+   "0",
+   "1",
+   "1",
+   "1",
+   "2"
+  ],
+  "Phi": "0",
+  "two_s": "3",
+  "base": "nonunit [k3v0^1,k3v2^1,k4v0^1,k4v1^1]:",
+  "xxy": "unit",
+  "xxz": "unit",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "special",
+  "pars": [
+   "1",
+   "1",
+   "1",
+   "2",
+   "1"
+  ],
+  "Phi": "0",
+  "two_s": "3",
+  "base": "nonunit [k3v2^1]:",
+  "xxy": "unit",
+  "xxz": "unit (target identically zero)",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "special",
+  "pars": [
+   "1",
+   "1",
+   "1",
+   "2",
+   "-5"
+  ],
+  "Phi": "0",
+  "two_s": "-3",
+  "base": "nonunit [k3v2^1]:",
+  "xxy": "unit",
+  "xxz": "unit (target identically zero)",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "special",
+  "pars": [
+   "2",
+   "1",
+   "1",
+   "3",
+   "0"
+  ],
+  "Phi": "0",
+  "two_s": "3",
+  "base": "nonunit [k3v2^1]:",
+  "xxy": "unit",
+  "xxz": "unit (target identically zero)",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "special",
+  "pars": [
+   "1/2",
+   "3",
+   "2",
+   "21/4",
+   "1"
+  ],
+  "Phi": "0",
+  "two_s": "25/4",
+  "base": "nonunit [k3v2^1]:",
+  "xxy": "unit",
+  "xxz": "unit (target identically zero)",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "special",
+  "pars": [
+   "1",
+   "0",
+   "1",
+   "0",
+   "1"
+  ],
+  "Phi": "0",
+  "two_s": "1",
+  "base": "nonunit ",
+  "xxy": "unit (target identically zero)",
+  "xxz": "unit (target identically zero)",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "special",
+  "pars": [
+   "2",
+   "0",
+   "1",
+   "0",
+   "-3"
+  ],
+  "Phi": "0",
+  "two_s": "-3",
+  "base": "nonunit ",
+  "xxy": "unit (target identically zero)",
+  "xxz": "unit (target identically zero)",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "special",
+  "pars": [
+   "0",
+   "2",
+   "1",
+   "2",
+   "5"
+  ],
+  "Phi": "0",
+  "two_s": "7",
+  "base": "nonunit [k3v0^1,k3v2^1,k4v0^1,k4v1^1]:",
+  "xxy": "unit",
+  "xxz": "unit",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "special",
+  "pars": [
+   "0",
+   "-1",
+   "2",
+   "-1",
+   "1"
+  ],
+  "Phi": "0",
+  "two_s": "0",
+  "base": "nonunit [k3v0^1,k3v2^1,k4v0^1,k4v1^1]:",
+  "xxy": "unit",
+  "xxz": "unit",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "special",
+  "pars": [
+   "0",
+   "0",
+   "1",
+   "0",
+   "1"
+  ],
+  "Phi": "0",
+  "two_s": "1",
+  "base": "nonunit [k3v0^1,k3v2^1,k4v0^1,k4v3^1,k5v0^1,k5v2^1,k6v0^1,k6v3^1,k7v2^1]:",
+  "xxy": "unit",
+  "xxz": "unit",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "off",
+  "pars": [
+   "-4",
+   "-2",
+   "1",
+   "1/4",
+   "1/4"
+  ],
+  "Phi": "-73/4",
+  "two_s": "1/2",
+  "base": "unit",
+  "xxy": "unit",
+  "xxz": "unit",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "off",
+  "pars": [
+   "3",
+   "-5/4",
+   "1",
+   "-3/2",
+   "0"
+  ],
+  "Phi": "79/16",
+  "two_s": "-3/2",
+  "base": "unit",
+  "xxy": "unit",
+  "xxz": "unit",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "off",
+  "pars": [
+   "5/4",
+   "-1",
+   "1",
+   "3",
+   "-1"
+  ],
+  "Phi": "-11/4",
+  "two_s": "2",
+  "base": "unit",
+  "xxy": "unit",
+  "xxz": "unit",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "off",
+  "pars": [
+   "2",
+   "3/2",
+   "1",
+   "-2",
+   "0"
+  ],
+  "Phi": "8",
+  "two_s": "-2",
+  "base": "unit",
+  "xxy": "unit",
+  "xxz": "unit",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "off",
+  "pars": [
+   "-4/3",
+   "-5/3",
+   "1",
+   "5/4",
+   "1"
+  ],
+  "Phi": "-715/108",
+  "two_s": "9/4",
+  "base": "unit",
+  "xxy": "unit",
+  "xxz": "unit",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "off",
+  "pars": [
+   "-2/3",
+   "3/4",
+   "1",
+   "1/2",
+   "3"
+  ],
+  "Phi": "-1/8",
+  "two_s": "7/2",
+  "base": "unit",
+  "xxy": "unit",
+  "xxz": "unit",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "off",
+  "pars": [
+   "1/2",
+   "5/4",
+   "1",
+   "0",
+   "-1/3"
+  ],
+  "Phi": "65/32",
+  "two_s": "-1/3",
+  "base": "unit",
+  "xxy": "unit",
+  "xxz": "unit",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "off",
+  "pars": [
+   "-5/4",
+   "4",
+   "1",
+   "3",
+   "1/2"
+  ],
+  "Phi": "-19",
+  "two_s": "7/2",
+  "base": "unit",
+  "xxy": "unit",
+  "xxz": "unit",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "off",
+  "pars": [
+   "-1/4",
+   "5",
+   "1",
+   "1",
+   "-1/2"
+  ],
+  "Phi": "-9/4",
+  "two_s": "1/2",
+  "base": "unit",
+  "xxy": "unit",
+  "xxz": "unit",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "off",
+  "pars": [
+   "2",
+   "-2",
+   "1",
+   "-3",
+   "1"
+  ],
+  "Phi": "9",
+  "two_s": "-2",
+  "base": "unit",
+  "xxy": "unit",
+  "xxz": "unit",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "off",
+  "pars": [
+   "0",
+   "1",
+   "1",
+   "1/3",
+   "4"
+  ],
+  "Phi": "2/3",
+  "two_s": "13/3",
+  "base": "unit (constant equation)",
+  "xxy": "unit",
+  "xxz": "unit",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "off",
+  "pars": [
+   "0",
+   "1",
+   "1",
+   "0",
+   "1/3"
+  ],
+  "Phi": "1",
+  "two_s": "1/3",
+  "base": "unit (constant equation)",
+  "xxy": "unit",
+  "xxz": "unit",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "off",
+  "pars": [
+   "3/2",
+   "1/2",
+   "1",
+   "1/3",
+   "0"
+  ],
+  "Phi": "13/24",
+  "two_s": "1/3",
+  "base": "unit",
+  "xxy": "unit",
+  "xxz": "unit",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "off",
+  "pars": [
+   "-2",
+   "1",
+   "1",
+   "3",
+   "2"
+  ],
+  "Phi": "-4",
+  "two_s": "5",
+  "base": "unit",
+  "xxy": "unit",
+  "xxz": "unit",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "off",
+  "pars": [
+   "1",
+   "-5/3",
+   "1",
+   "-6",
+   "-5"
+  ],
+  "Phi": "64/9",
+  "two_s": "-11",
+  "base": "unit",
+  "xxy": "unit",
+  "xxz": "unit",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "off",
+  "pars": [
+   "1",
+   "2",
+   "1",
+   "-1",
+   "-5/2"
+  ],
+  "Phi": "7",
+  "two_s": "-7/2",
+  "base": "unit",
+  "xxy": "unit",
+  "xxz": "unit",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "off",
+  "pars": [
+   "-1/3",
+   "-5/2",
+   "1",
+   "-4/3",
+   "1"
+  ],
+  "Phi": "-13/4",
+  "two_s": "-1/3",
+  "base": "unit",
+  "xxy": "unit",
+  "xxz": "unit",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "off",
+  "pars": [
+   "4/3",
+   "4/3",
+   "1",
+   "1/3",
+   "1/4"
+  ],
+  "Phi": "91/27",
+  "two_s": "7/12",
+  "base": "unit",
+  "xxy": "unit",
+  "xxz": "unit",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "off",
+  "pars": [
+   "-5",
+   "-1/2",
+   "1",
+   "-1/4",
+   "3"
+  ],
+  "Phi": "-3/2",
+  "two_s": "11/4",
+  "base": "unit",
+  "xxy": "unit",
+  "xxz": "unit",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "off",
+  "pars": [
+   "-2",
+   "-1",
+   "1",
+   "3/4",
+   "-3"
+  ],
+  "Phi": "-15/4",
+  "two_s": "-9/4",
+  "base": "unit",
+  "xxy": "unit",
+  "xxz": "unit",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "on",
+  "pars": [
+   "-3/2",
+   "-4",
+   "5/2",
+   "-68/5",
+   "1/4"
+  ],
+  "Phi": "0",
+  "two_s": "-267/20",
+  "base": "nonunit [k3v2^1]:",
+  "xxy": "unit",
+  "xxz": "unit (target identically zero)",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "on",
+  "pars": [
+   "1",
+   "1",
+   "-3",
+   "2/3",
+   "0"
+  ],
+  "Phi": "0",
+  "two_s": "2/3",
+  "base": "nonunit [k3v2^1]:",
+  "xxy": "unit",
+  "xxz": "unit (target identically zero)",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "on",
+  "pars": [
+   "1",
+   "-2",
+   "-2",
+   "-4",
+   "-2"
+  ],
+  "Phi": "0",
+  "two_s": "-6",
+  "base": "nonunit [k3v2^1]:",
+  "xxy": "unit",
+  "xxz": "unit (target identically zero)",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "on",
+  "pars": [
+   "0",
+   "-2/3",
+   "5/2",
+   "-2/3",
+   "0"
+  ],
+  "Phi": "0",
+  "two_s": "-2/3",
+  "base": "nonunit [k3v0^1,k3v2^1,k4v0^1,k4v1^1]:",
+  "xxy": "unit",
+  "xxz": "unit",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "on",
+  "pars": [
+   "-4",
+   "0",
+   "3/2",
+   "0",
+   "3/4"
+  ],
+  "Phi": "0",
+  "two_s": "3/4",
+  "base": "nonunit ",
+  "xxy": "unit (target identically zero)",
+  "xxz": "unit (target identically zero)",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "on",
+  "pars": [
+   "-4",
+   "0",
+   "-1",
+   "0",
+   "-3/4"
+  ],
+  "Phi": "0",
+  "two_s": "-3/4",
+  "base": "nonunit ",
+  "xxy": "unit (target identically zero)",
+  "xxz": "unit (target identically zero)",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "on",
+  "pars": [
+   "3/2",
+   "1",
+   "1",
+   "5/2",
+   "-1/2"
+  ],
+  "Phi": "0",
+  "two_s": "2",
+  "base": "nonunit [k3v2^1]:",
+  "xxy": "unit",
+  "xxz": "unit (target identically zero)",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "on",
+  "pars": [
+   "-2",
+   "3/4",
+   "-2",
+   "21/16",
+   "-2"
+  ],
+  "Phi": "0",
+  "two_s": "-11/16",
+  "base": "nonunit [k3v2^1]:",
+  "xxy": "unit",
+  "xxz": "unit (target identically zero)",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "on",
+  "pars": [
+   "0",
+   "-1/4",
+   "-1",
+   "-1/4",
+   "4"
+  ],
+  "Phi": "0",
+  "two_s": "15/4",
+  "base": "nonunit [k3v0^1,k3v2^1,k4v0^1,k4v1^1]:",
+  "xxy": "unit",
+  "xxz": "unit",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "on",
+  "pars": [
+   "0",
+   "0",
+   "3",
+   "0",
+   "-5"
+  ],
+  "Phi": "0",
+  "two_s": "-5",
+  "base": "nonunit [k3v0^1,k3v2^1,k4v0^1,k4v3^1,k5v0^1,k5v2^1,k6v0^1,k6v3^1,k7v2^1]:",
+  "xxy": "unit",
+  "xxz": "unit",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "on",
+  "pars": [
+   "-5/2",
+   "-2",
+   "1",
+   "-12",
+   "-2/3"
+  ],
+  "Phi": "0",
+  "two_s": "-38/3",
+  "base": "nonunit [k3v2^1]:",
+  "xxy": "unit",
+  "xxz": "unit (target identically zero)",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "on",
+  "pars": [
+   "1",
+   "-1/3",
+   "-1",
+   "-4/9",
+   "-1"
+  ],
+  "Phi": "0",
+  "two_s": "-13/9",
+  "base": "nonunit [k3v2^1]:",
+  "xxy": "unit",
+  "xxz": "unit (target identically zero)",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "on",
+  "pars": [
+   "3/4",
+   "-4",
+   "-1",
+   "-16",
+   "0"
+  ],
+  "Phi": "0",
+  "two_s": "-16",
+  "base": "nonunit [k3v2^1]:",
+  "xxy": "unit",
+  "xxz": "unit (target identically zero)",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "on",
+  "pars": [
+   "0",
+   "-4/3",
+   "-5/4",
+   "-4/3",
+   "-5/2"
+  ],
+  "Phi": "0",
+  "two_s": "-23/6",
+  "base": "nonunit [k3v0^1,k3v2^1,k4v0^1,k4v1^1]:",
+  "xxy": "unit",
+  "xxz": "unit",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "on",
+  "pars": [
+   "3",
+   "0",
+   "-2",
+   "0",
+   "1/3"
+  ],
+  "Phi": "0",
+  "two_s": "1/3",
+  "base": "nonunit ",
+  "xxy": "unit (target identically zero)",
+  "xxz": "unit (target identically zero)",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "on",
+  "pars": [
+   "-5",
+   "-2",
+   "3",
+   "-26/3",
+   "-5/4"
+  ],
+  "Phi": "0",
+  "two_s": "-119/12",
+  "base": "nonunit [k3v2^1]:",
+  "xxy": "unit",
+  "xxz": "unit (target identically zero)",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "on",
+  "pars": [
+   "-5",
+   "-3/2",
+   "3/2",
+   "-9",
+   "-4"
+  ],
+  "Phi": "0",
+  "two_s": "-13",
+  "base": "nonunit [k3v2^1]:",
+  "xxy": "unit",
+  "xxz": "unit (target identically zero)",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "on",
+  "pars": [
+   "1/2",
+   "2",
+   "-4",
+   "3/2",
+   "0"
+  ],
+  "Phi": "0",
+  "two_s": "3/2",
+  "base": "nonunit [k3v2^1]:",
+  "xxy": "unit",
+  "xxz": "unit (target identically zero)",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "on",
+  "pars": [
+   "0",
+   "2/3",
+   "5/4",
+   "2/3",
+   "-1"
+  ],
+  "Phi": "0",
+  "two_s": "-1/3",
+  "base": "nonunit [k3v0^1,k3v2^1,k4v0^1,k4v1^1]:",
+  "xxy": "unit",
+  "xxz": "unit",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "on",
+  "pars": [
+   "-1",
+   "0",
+   "-2",
+   "0",
+   "5/3"
+  ],
+  "Phi": "0",
+  "two_s": "5/3",
+  "base": "nonunit ",
+  "xxy": "unit (target identically zero)",
+  "xxz": "unit (target identically zero)",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "on",
+  "pars": [
+   "1/4",
+   "-1/4",
+   "-5",
+   "-81/320",
+   "-1/4"
+  ],
+  "Phi": "0",
+  "two_s": "-161/320",
+  "base": "nonunit [k3v2^1]:",
+  "xxy": "unit",
+  "xxz": "unit (target identically zero)",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "on",
+  "pars": [
+   "-5/3",
+   "-3/4",
+   "4/3",
+   "-93/64",
+   "-1"
+  ],
+  "Phi": "0",
+  "two_s": "-157/64",
+  "base": "nonunit [k3v2^1]:",
+  "xxy": "unit",
+  "xxz": "unit (target identically zero)",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "on",
+  "pars": [
+   "1",
+   "-1",
+   "-1",
+   "-2",
+   "-5/3"
+  ],
+  "Phi": "0",
+  "two_s": "-11/3",
+  "base": "nonunit [k3v2^1]:",
+  "xxy": "unit",
+  "xxz": "unit (target identically zero)",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "on",
+  "pars": [
+   "0",
+   "-5/3",
+   "-3/4",
+   "-5/3",
+   "-2"
+  ],
+  "Phi": "0",
+  "two_s": "-11/3",
+  "base": "nonunit [k3v0^1,k3v2^1,k4v0^1,k4v1^1]:",
+  "xxy": "unit",
+  "xxz": "unit",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "on",
+  "pars": [
+   "-1/2",
+   "0",
+   "-1",
+   "0",
+   "-5"
+  ],
+  "Phi": "0",
+  "two_s": "-5",
+  "base": "nonunit ",
+  "xxy": "unit (target identically zero)",
+  "xxz": "unit (target identically zero)",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "on",
+  "pars": [
+   "-3/2",
+   "-3",
+   "-2",
+   "15/4",
+   "5"
+  ],
+  "Phi": "0",
+  "two_s": "35/4",
+  "base": "nonunit [k3v2^1]:",
+  "xxy": "unit",
+  "xxz": "unit (target identically zero)",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "on",
+  "pars": [
+   "-6",
+   "-2/3",
+   "1/4",
+   "-34/3",
+   "-4"
+  ],
+  "Phi": "0",
+  "two_s": "-46/3",
+  "base": "nonunit [k3v2^1]:",
+  "xxy": "unit",
+  "xxz": "unit (target identically zero)",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "on",
+  "pars": [
+   "2/3",
+   "-5/2",
+   "-2",
+   "-55/12",
+   "-4/3"
+  ],
+  "Phi": "0",
+  "two_s": "-71/12",
+  "base": "nonunit [k3v2^1]:",
+  "xxy": "unit",
+  "xxz": "unit (target identically zero)",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "on",
+  "pars": [
+   "0",
+   "5/3",
+   "-2",
+   "5/3",
+   "-4"
+  ],
+  "Phi": "0",
+  "two_s": "-7/3",
+  "base": "nonunit [k3v0^1,k3v2^1,k4v0^1,k4v1^1]:",
+  "xxy": "unit",
+  "xxz": "unit",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "on",
+  "pars": [
+   "-3",
+   "0",
+   "1",
+   "0",
+   "3/2"
+  ],
+  "Phi": "0",
+  "two_s": "3/2",
+  "base": "nonunit ",
+  "xxy": "unit (target identically zero)",
+  "xxz": "unit (target identically zero)",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "on",
+  "pars": [
+   "2/3",
+   "1/2",
+   "1/2",
+   "5/6",
+   "-3/2"
+  ],
+  "Phi": "0",
+  "two_s": "-2/3",
+  "base": "nonunit [k3v2^1]:",
+  "xxy": "unit",
+  "xxz": "unit (target identically zero)",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "on",
+  "pars": [
+   "-1/2",
+   "-1/2",
+   "-3/2",
+   "-5/12",
+   "3"
+  ],
+  "Phi": "0",
+  "two_s": "31/12",
+  "base": "nonunit [k3v2^1]:",
+  "xxy": "unit",
+  "xxz": "unit (target identically zero)",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "on",
+  "pars": [
+   "-2",
+   "3/2",
+   "3/2",
+   "-3/2",
+   "-4/3"
+  ],
+  "Phi": "0",
+  "two_s": "-17/6",
+  "base": "nonunit [k3v2^1]:",
+  "xxy": "unit",
+  "xxz": "unit (target identically zero)",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "on",
+  "pars": [
+   "0",
+   "2/3",
+   "1/2",
+   "2/3",
+   "2"
+  ],
+  "Phi": "0",
+  "two_s": "8/3",
+  "base": "nonunit [k3v0^1,k3v2^1,k4v0^1,k4v1^1]:",
+  "xxy": "unit",
+  "xxz": "unit",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "on",
+  "pars": [
+   "-1",
+   "0",
+   "-3/4",
+   "0",
+   "-1/3"
+  ],
+  "Phi": "0",
+  "two_s": "-1/3",
+  "base": "nonunit ",
+  "xxy": "unit (target identically zero)",
+  "xxz": "unit (target identically zero)",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "on",
+  "pars": [
+   "2",
+   "-6",
+   "2",
+   "30",
+   "-2"
+  ],
+  "Phi": "0",
+  "two_s": "28",
+  "base": "nonunit [k3v2^1]:",
+  "xxy": "unit",
+  "xxz": "unit (target identically zero)",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "on",
+  "pars": [
+   "-2/3",
+   "5/3",
+   "2/3",
+   "-10/9",
+   "-1"
+  ],
+  "Phi": "0",
+  "two_s": "-19/9",
+  "base": "nonunit [k3v2^1]:",
+  "xxy": "unit",
+  "xxz": "unit (target identically zero)",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "on",
+  "pars": [
+   "3",
+   "-5/4",
+   "-2",
+   "-115/32",
+   "-1/2"
+  ],
+  "Phi": "0",
+  "two_s": "-131/32",
+  "base": "nonunit [k3v2^1]:",
+  "xxy": "unit",
+  "xxz": "unit (target identically zero)",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "on",
+  "pars": [
+   "0",
+   "1/4",
+   "5/3",
+   "1/4",
+   "0"
+  ],
+  "Phi": "0",
+  "two_s": "1/4",
+  "base": "nonunit [k3v0^1,k3v2^1,k4v0^1,k4v1^1]:",
+  "xxy": "unit",
+  "xxz": "unit",
+  "Rstar": true,
+  "consistent_with_M22": true
+ },
+ {
+  "kind": "on",
+  "pars": [
+   "2",
+   "0",
+   "2",
+   "0",
+   "4"
+  ],
+  "Phi": "0",
+  "two_s": "4",
+  "base": "nonunit ",
+  "xxy": "unit (target identically zero)",
+  "xxz": "unit (target identically zero)",
+  "Rstar": true,
+  "consistent_with_M22": true
+ }
+]

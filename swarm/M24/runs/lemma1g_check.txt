@@ -1,0 +1,6 @@
+Part A: I1' [0, 0, 0]  C1 0  C2 0
+Part B, n = 2: residual of claim 1: 0; residual of claim 2: 0; rhs is a multiple of eta^n: True; e_x.(B.grad)B - b b_zeta on l: 0
+Part B, n = 3: residual of claim 1: 0; residual of claim 2: 0; rhs is a multiple of eta^n: True; e_x.(B.grad)B - b b_zeta on l: 0
+Part B, n = 4: residual of claim 1: 0; residual of claim 2: 0; rhs is a multiple of eta^n: True; e_x.(B.grad)B - b b_zeta on l: 0
+ALL OK
+[sw] 10 min since your last sync: update swarm/M24/NOTES.md, then run  swarm/sw sync M24 <TAG> "..."

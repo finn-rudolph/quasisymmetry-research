@@ -1,0 +1,5 @@
+Part A (helicoid background)
+  m = 3: G = O(rho^1) and [G]_1 = 2 m (m-1) Re(C beta_c^2 w^1): True
+  m = 4: G = O(rho^2) and [G]_2 = 2 m (m-1) Re(C beta_c^2 w^2): True
+  m = 5: G = O(rho^3) and [G]_3 = 2 m (m-1) Re(C beta_c^2 w^3): True
+Part B (general background, leading parts of G - G_h and H - H_h)
