@@ -58,10 +58,11 @@ g is fixed and k' is free, are not fixed).
   problem is harder. On the line only GENERIC points are needed (case G: still four parameters (h, a, g, s), seven
   unknowns, no parametric decision), and the strata become line statements with all derivatives imposed, which are small:
   the umbilic line is a 3-parameter problem that is unit at nominal stage 9.
-- Dimension count for G (theorem.md Sec. 6): at nominal stage 9 every parameter value has a 2-dimensional set of jets
-  (5 equations, 7 unknowns); at stage 10 the set is empty for generic parameters, and the exceptional parameter set is
-  expected to have codimension 3; so the statement for ALL parameters must be made at nominal stage 11 (as in X29) and
-  cannot be reached by one- or two-parameter runs. A proof of (P_G) needs a new idea or a 4-parameter elimination at stage 11.
+- Parameters. A slice result says nothing about exceptional parameter values: at nominal stage 9 every generic parameter
+  value carries a 2-dimensional set of jets (5 independent equations, 7 unknowns), at stage 10 none; whether an exceptional
+  parameter set survives at stage 10 is open (crude count: codimension 3 if only the first derivatives of the 5 conditions
+  were new), so (P_G) is stated at nominal stage 11 as in X29. A proof of (P_G) needs a new idea or a 4-parameter
+  elimination; one- and two-parameter runs are evidence on lines and planes only.
 - (S) = M24's (B) on W != 0: three parameters (h, a, g). Proposition 4 reduces it to U_re = 0. In coordinates adapted to the
   symmetric locus (U_re, U_im and their derivatives instead of h', g', h'', g'', h''') the conditions are small polynomials
   without constant term (3, 18, 42-57, ... terms on a slice), but with a symbolic parameter the stage-9 system is beyond

@@ -8,6 +8,13 @@ It prints `EXPORTED <file>` for each msolve input. Then: `msolve -g 2 -t <thread
 under `ulimit -v`). The prime must be 1 mod 4: use 65521 and 32009 (2147483629 as a third one).
 Notation: `swarm/M25/theorem.md` (Lemma 3); k0 = 1 is the dilation normalisation; "nominal stage" = X29's stage.
 
+CAVEAT on "Expected `[1]`". On slices (all parameters numeric) the answers are `[1]` at the stated stage (verified locally, two
+primes). With symbolic parameters `[1]` is the generic answer, but an exceptional parameter set of positive codimension can
+survive at the same stage (dimension count for the generic branch in `../theorem.md`, Sec. 6: codimension about 3 at nominal
+stage 10). So a NON-unit answer is not a contradiction with the slice results: it would exhibit the exceptional parameter set
+at that stage (please send the elimination ideal in the parameters if msolve can produce it), and the job should then be
+repeated one stage higher (`--L 10` for umbilic / zerostrain, `--L 11` for generic).
+
 Meaning of the answers. `[1]` (the reduced Groebner basis is the single element 1): for all values of the symbolic parameters
 in the algebraic closure of F_p at which the declared units (g0, a0, a0^2 + 1, s0, h0, 8h0 + g0, whichever are symbolic) do
 not vanish, there is no jet of the stated kind (generic, umbilic) / the target vanishes on every jet (zerostrain). A non-unit

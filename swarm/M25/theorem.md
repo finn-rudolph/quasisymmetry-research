@@ -161,7 +161,14 @@ The three pointwise loci of M24 are: s = 0 (zero strain), g = 0 (W = 0, dG = 0 o
 Proof. Exact polynomial identities: `t3_level1.py`, `t10_R1real.py`, `t12_R1s.py`, `t15_CaCb.py` (S1), `t28_show_S1.py`
 (the collected form), `t25_identity_S1.py` ((b): 2 S1|_(s=0) = (8kh+g)(4k^2 U_im) - 4k(5k^2+4h^2+ga-4k')(2k U_re)).  QED
 
-Remarks. 1. (E1) is the only condition of stage <= 5 on (k, h, a, g): the complex equation E_1 = 0 is one real equation (the
+Remarks. 0. (Coordinate-free form of level 1; hand derivation.) For a sigma-even function Phi with u(Phi) = 0, the first
+normal derivative of u(Phi) = 0 on l reads Hess_perp(Phi) u0 + Phi' d_perp u_x = 0 (grad Phi = Phi' e_x on l). With Phi = F
+this defines d_perp u_x = -M u0, M := Hess_perp F / F' (M22 Proposition 2 (d)). With Phi = H it is the pair of real equations
+T_{1,0} = 0 that determines gamma_5; with Phi = W it is D at level 1, whose e_par-component holds automatically (B(div u) = 0),
+so that the principal ODE is  e_perp . (F' Hess_perp W - W' Hess_perp F) u0 = 0  on l.  (Machine check, exact: `t34_level1_geometric.py`:
+after elimination of gamma_5 the vector (F' Hess_perp W - W' Hess_perp F) u0 has zero e_par-component and its e_perp-component
+is a unit multiple of R1.)
+1. (E1) is the only condition of stage <= 5 on (k, h, a, g): the complex equation E_1 = 0 is one real equation (the
 other part is the automatic one of the Count above). 2. s = 0 is not preserved by (E1): S1|_(s=0) != 0 in general. 3. In
 (b) the coefficient 8kh + g is a new pointwise guard on the zero-strain line: where it is non-zero, U_re = 0 implies U_im = 0.
 
@@ -230,10 +237,13 @@ Structure of case G beyond level 3 (CLAIM: exact mod p on slices, `slice.py`, `t
   is 2-dimensional (fixing two more jets leaves a zero-dimensional system, fixing three gives the unit ideal). So invariant
   jets with non-zero strain exist through nominal stage 9 over every generic second jet;
 - nominal stage 10: 14 linearly independent conditions, unit ideal on every slice tested.
-Dimension count: the 5 conditions of stage 9 leave fibres of dimension 2; their first derivatives along the line (stage 10)
-are 5 more conditions, so the set of parameters (h, a, g, s) over which stage-10 jets exist is expected to have codimension 3;
-it disappears (codimension > 4) only at nominal stage 11. This is why (P_G) is stated at stage 11 although every slice is
-already empty at stage 10, and why runs with one or two free parameters cannot decide it.
+Caveat (parameters). A slice result says nothing about exceptional parameter values. A crude count: the 5 conditions of
+stage 9 leave fibres of dimension 2 over the 4-dimensional parameter space; if stage 10 contributed only their 5 first
+derivatives along the line, jets of stage 10 would survive over a parameter set of codimension 3, which would disappear
+only at stage 11. The count is not reliable (at nominal stage 9 some level-5 equations still contain jets that are
+determined only at stage 10, and the F_p-linear rank of the conditions grows by 9, not 5), so whether the parametric
+stage-10 system is the unit ideal is open; (P_G) is therefore stated at nominal stage 11, as X29's (P), and runs with one or
+two free parameters are evidence on lines and planes only.
 
 ### Theorem L (the line form of M24's Theorem 0; a proved implication)
 Let (chi, u) be a real-analytic stellarator-symmetric solution of E on a connected open set N containing a segment I of l,
@@ -264,3 +274,9 @@ gives M24's Theorem 1 with (P), (B) replaced by (P_G), (U), (S).)
 4. `pjet.py` (pointwise engine, arithmetic mod p with i in F_p, Taylor series in x instead of the derivation): on a slice
    its solution for a'' equals (E1) and its first condition is proportional to CA (`t20_pjet_test.py`). The two
    implementations share only the formulas of Section 2.
+5. `t32_engine_on_exact.py` (mod p, power series in x): with the line jets of the exact solution of item 2 every Taylor
+   coefficient of T and D vanishes at nominal stages 5..11 (normal levels 1, 3, 5, 7) once gamma_5, ..., gamma_11 are solved
+   for, and in zero-strain mode all conditions of stages 7-9 vanish at the solution: the engine imposes no spurious equation.
+6. `t33_strain_check.py` (sympy, exact): for a harmonic odd chi that is NOT a solution (random polynomial c_1, c_3) and
+   u := grad F x grad G / W: W = 2kg b^6, u_c c_1 = 1 - ia and b S_u(e_x, e_perp) = -s on l, with s given by (E0): Lemma 3 with
+   non-zero strain, including the sign conventions.

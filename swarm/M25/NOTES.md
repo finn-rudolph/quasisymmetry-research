@@ -156,3 +156,15 @@ On {W != 0}: E <=> Delta chi = 0, T := det(grad F, grad G, grad H) = 0, D := det
   ulimit, 201 s). Stage 11 running. So (S) genuinely uses level 5.
 - 03:18 Umbilic with automatic guards (par_h0g.py, numeric slice): reduces to (k', k'', g'): 1 condition at stage 8 (230 terms),
   11 at stage 9, unit; 4 guards (two of them of degree 2-3 in (k', k'', g'), two linear in k').
+- 03:28 Umbilic plane (a0, s0) symbolic: msolve no answer in 1500 s (2.5 GB); queueA stopped (the cluster has U3).
+  Sub-branch s = 0, h = 0 with (a, g) symbolic, levels <= 3 at stage 8 (q_s0h0b/d): msolve mod p no answer in 600 s (1.6 GB);
+  Singular over Q still running. Structure (exact over Q, q_s0h0c.py, q_s0h0e.py, q_s0h0f.py): on k' = k^2 (U_re = 0) all eight
+  level-3 polynomials AND U_im vanish identically (symmetric family, two parameters (a, g)); for k' != k^2 the resultants in k''
+  of the stage-7 minors have the common factor R1196(k'; a, g) (1196 terms): non-symmetric stage-7 jets exist over every (a, g)
+  and must be killed by the derivative conditions (stage 8 on slices). So with symbolic parameters a higher stage may be needed.
+- 03:28 CAVEAT added to cluster/README.md: with symbolic parameters a non-unit answer at the slice stage is possible (exceptional
+  parameter sets); then rerun one stage higher. theorem.md / result.md: the dimension count for (P_G) is stated as a crude
+  count, not a claim.
+- 03:28 More exact checks: t33_strain_check.py (Lemma 3 with non-zero strain against Cartesian: W = 2kg b^6, u_c c_1 = 1 - ia,
+  b S_u(e_x, e_perp) = -s), t34_level1_geometric.py (principal ODE = e_perp.(F' Hess_perp W - W' Hess_perp F) u0 = 0; the
+  e_par component vanishes modulo T_10).
