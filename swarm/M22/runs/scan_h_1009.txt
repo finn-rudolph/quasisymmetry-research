@@ -2,3 +2,6 @@ built 52 equations 3.3 s; target 1007*k3v1 + 930*k3v3 pairs []
 progress 200 bad [] fails [] 602 s
 progress 400 bad [] fails [] 1019 s
 progress 600 bad [] fails [] 1637 s
+progress 800 bad [] fails [] 2134 s
+progress 1000 bad [] fails [] 2551 s
+SCAN DONE stage 9 pars ['1', '1', '1', '1', '-1'] free h prime 1009 range 0 1009 NOT UNIT at [] msolve failures at [] seconds 2568

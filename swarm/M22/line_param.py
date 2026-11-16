@@ -57,6 +57,7 @@ def main():
     ap.add_argument('--seconds', type=int, default=300)
     ap.add_argument('--tests', default='base,ux_110,ux_101')
     ap.add_argument('--keep', action='store_true')
+    ap.add_argument('--export', default='', help='directory: write the msolve inputs there and do not solve')
     args = ap.parse_args()
     pars = args.pars.split(','); free = [v for v in args.free.split(',') if v]
     ts = time.time()
@@ -84,6 +85,11 @@ def main():
             eqs.append(poly_str(g, names, prefix='T') + '+' + str(args.prime - 1))
             used |= {j for j, d in enumerate(g.degrees()) if d > 0}
         vs = (['T'] if g is not None else []) + [names[j] for j in sorted(used)][::-1]
+        if args.export:
+            out = f'{args.export}/{args.tag}_p{args.prime}_L{args.stage}_{k}.ms'
+            write_ms(out, vs, args.prime, eqs)
+            print('EXPORTED', out, 'variables', len(vs), 'equations', len(eqs), flush=True)
+            continue
         src = f'{stem}_{k}.ms'
         write_ms(src, vs, args.prime, eqs)
         rc, sec, txt = run_msolve(src, f'{stem}_{k}.answer.txt', args.seconds)

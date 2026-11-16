@@ -69,3 +69,51 @@ job is non-unit: rerun with `-g 2` (or eliminate the kernel variables) and repor
 parameters; a generator without real zeros (a sum of squares such as 4h^2 + 1) is the expected outcome, and the
 real statement then follows on the complement. A purely complex-algebraic certificate is not enough; cf. M18's
 quadric.
+
+## Further jobs (added 15 Nov ~22:00, after the first batch B_h, B_a, B_hw, R_hr was submitted by the orchestrator)
+
+EXPECTATIONS, corrected. The unguarded R_hr job is expected to be NON-unit over the algebraic closure of F_32003:
+the complex-only locus 4 h^2 + k^2 = 0 (k = 1: h = +-i/2, two values of r on each line; established by
+`scan_wlines.py` at p = 101, 65521 and absent at p = 103, 107, where -1 is a non-square) lies in its zero set. Its
+leading ideal is still useful (please keep it, and if feasible the `-g 2` basis). The statement to test is the one
+WITH the extra guard T3*(4h^2 + k^2) - 1 (`--cguard`): expected answer [1]. For the B jobs no complex locus is
+known (the F_1009 scan of the line (1,h,1,1,-1), every h, found none, and -1 is a square mod 1009), so [1] is
+expected; if a B job is non-unit, the elimination ideal in the parameters is the finding.
+
+    mkdir -p swarm/M22/cluster/in
+    # R(9), (h, r) free, complex guard: 11 variables                     expected [1]
+    SW_TIMEOUT=1500 SW_MEM_GB=2 swarm/sw run M22 swarm/M22/wline_param.py --stage 9 --pars 1,1,1,1,1 --free h,r \
+        --prime 32003 --tag R_hr_c --cguard --export swarm/M22/cluster/in
+    # R(9), (h, s, omega) free (r = s + omega, t = s - omega), complex guard                 expected [1]
+    SW_TIMEOUT=3000 SW_MEM_GB=4 swarm/sw run M22 swarm/M22/wline_param.py --stage 9 --pars 1,1,1,1,1 --free h,s,omega \
+        --prime 32003 --tag R_hsw_c --cguard --export swarm/M22/cluster/in
+    # R(9), (a, h, r) free at t = 1 (chart a != 0; symbol over Q(a), slower build), complex guard    expected [1]
+    SW_TIMEOUT=10800 SW_MEM_GB=6 swarm/sw run M22 swarm/M22/wline_param.py --stage 9 --pars 1,1,1,1,1 --free a,h,r \
+        --prime 32003 --tag R_ahr_c --cguard --export swarm/M22/cluster/in
+    # B(9), (a, h, omega) free: the full base-case statement on a != 0 (as in the first list)   expected [1]
+    SW_TIMEOUT=10800 SW_MEM_GB=6 swarm/sw run M22 swarm/M22/core_param.py --stage 9 --pars 1,1,1,1,-1 --free a,h,omega \
+        --prime 32003 --tag B_ahw --tests ux_110,ux_101 --export swarm/M22/cluster/in
+
+Pivot-factor loci. The pseudo-elimination excludes the zero sets of its pivots (guards G0, G1, ...; for B_h, B_hw
+the only factor is h; for R_hr: h and one conic-like curve). Instead of treating each locus separately, run the
+variants WITHOUT pseudo-elimination (parameters protected, constant pivots only: no locus is excluded; more
+variables, lower degree):
+
+    # B(9), (h, omega) free, no pivot guards: 18 variables, 53 equations, degree <= 11      expected [1]
+    SW_TIMEOUT=1500 SW_MEM_GB=2 swarm/sw run M22 swarm/M22/line_param.py --stage 9 --pars 1,1,1,1,-1 --free h,omega \
+        --prime 32003 --tag Bnp_hw --tests ux_110,ux_101 --export swarm/M22/cluster/in
+    # B(9), h free, no pivot guards (covers the umbilic point h = 0 of the line)             expected [1]
+    SW_TIMEOUT=1500 SW_MEM_GB=2 swarm/sw run M22 swarm/M22/line_param.py --stage 9 --pars 1,1,1,1,-1 --free h \
+        --prime 32003 --tag Bnp_h --tests ux_110,ux_101 --export swarm/M22/cluster/in
+    # R(9), (h, r) free, no pivot guards, complex guard: 19 variables, 55 equations          expected [1]
+    SW_TIMEOUT=1500 SW_MEM_GB=2 swarm/sw run M22 swarm/M22/wline_param.py --stage 9 --pars 1,1,1,1,1 --free h,r \
+        --prime 32003 --tag Rnp_hr_c --cguard --nopseudo --export swarm/M22/cluster/in
+
+Second prime: the same commands with `--prime 65521` (note: -1 is a square mod 65521 and a non-square mod 32003;
+this matters only for where complex loci have rational points, not for the answers over the algebraic closure).
+Other base points: replace the fixed entries of `--pars` (a,h,k,r,t), e.g. `--pars 2,1,1,1,-1` with `--free h,omega`
+(B needs t = -r in the fixed entries; with omega free the zero strain is built in).
+
+What the answers mean: B_ahw = [1] and Bnp_hw = [1] (two primes) would establish B(9) for all second jets with
+a != 0 over the algebraic closures (CLAIM level; with M22's Lemma 1: zero strain along a symmetry line => u
+Killing). R_ahr_c / R_hsw_c = [1] would establish R(9) off the helical hypersurface and off 4h^2 + k^2 = 0.

@@ -163,3 +163,12 @@ checked against X13's W = ranktwo()), `sweep3.py`, `wline_gb.py`, `wline_family.
   coordinate slices, so no bound on dim E follows; E could still be a thin set.)
 - The exhaustive F_1009 point scans of two parameter lines for B(9) (`scan_line.py`): see the SCAN DONE lines in
   `runs/scan_h_1009.txt`, `runs/scan_omega_1009.txt` (slow: about 1.5 s per value).
+- F_1009 exhaustive scan of the line (a,h,k,r,t) = (1,h,1,1,-1), EVERY h in F_1009 (fixed-slice model specialised
+  from the parametric one, Killing-potential coordinates free, target alpha_y + c alpha_z): B(9) holds at all 1009
+  points, no msolve failure (`runs/scan_h_1009.txt`, 2568 s). -1 is a square mod 1009, so a complex locus of the
+  type 4h^2 + k^2 = 0 would have shown up: none for B on this line. The omega-line scan was started after it
+  (`runs/scan_omega_1009.txt`, outcome there if it finished).
+- 22:00: the orchestrator runs the parametric jobs (B_h, B_a, B_hw, R_hr) on the cluster (swarm/ORCH/cluster/JOBS.md);
+  not rerun locally. Added to `cluster/README.md`: the corrected expectation for R_hr (non-unit because of the complex
+  locus), the guarded variants (`--cguard`), variants without pseudo-elimination (`--nopseudo`, `line_param.py
+  --export`: no pivot locus excluded), R with a free, and the 65521 replicas. ASK posted.

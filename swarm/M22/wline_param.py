@@ -30,6 +30,10 @@ def main():
     ap.add_argument('--nosolve', action='store_true')
     ap.add_argument('--keep', action='store_true')
     ap.add_argument('--export', default='', help='directory: write the msolve input there and do not solve')
+    ap.add_argument('--nopseudo', action='store_true',
+                    help='skip the pseudo-elimination: more variables, but no pivot loci are excluded')
+    ap.add_argument('--cguard', action='store_true',
+                    help='add the guard T3*(4h^2+k^2) - 1 (the complex-only exceptional locus found by scan_wlines.py)')
     args = ap.parse_args()
     pars = args.pars.split(','); free = [v for v in args.free.split(',') if v]
     L = args.stage; ts = time.time()
@@ -47,7 +51,10 @@ def main():
     eqs = [e for e in M.eqs if e]
     par_idx = [names.index(n) for n in M.free_parameters] + [j for ab in M.pairs for j in ab]
     print('BUILT', len(eqs), 'equations', round(time.time() - ts, 1), 's', 'terms', sum(len(e) for e in eqs), flush=True)
-    eqs, pivots = pseudo_eliminate(eqs, None, C, names, par_idx, set())
+    if args.nopseudo:
+        pivots = []
+    else:
+        eqs, pivots = pseudo_eliminate(eqs, None, C, names, par_idx, set())
     facs = {}
     for v, P in pivots:
         for g, k in P.factor()[1]:
@@ -87,6 +94,9 @@ def main():
     vs = ['T1']
     if not args.onlys:
         es.append(poly_str(Phi, names, prefix='T2') + '+' + p1); vs.append('T2')
+    if args.cguard:
+        cg = 4 * val['h'] ** 2 + val['k'] ** 2
+        es.append(poly_str(cg, names, prefix='T3') + '+' + p1); vs.append('T3')
     for i, (sname, g) in enumerate(sorted(facs.items())):
         es.append(poly_str(g, names, prefix=f'G{i}') + '+' + p1); vs.append(f'G{i}')
     used = set(active) | set(par_idx)
