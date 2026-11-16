@@ -1,7 +1,11 @@
 E_A: deg 12 terms 355 ; equations linear in k4v2 without k5v1: 10
   N = 0 (this pair is dependent modulo E_A)
-  N: deg 29 terms 5244 deg in z 8 removed factors {'h': 2, 's': 0, 'Phi': 0, 'piv': 2} 0.1 s
-  N: deg 29 terms 5244 deg in z 8 removed factors {'h': 2, 's': 0, 'Phi': 0, 'piv': 2} 0.2 s
-  N: deg 31 terms 4813 deg in z 7 removed factors {'h': 2, 's': 0, 'Phi': 0, 'piv': 2} 0.3 s
-  N: deg 31 terms 5740 deg in z 8 removed factors {'h': 2, 's': 0, 'Phi': 0, 'piv': 2} 0.4 s
-written swarm/M24/runs/offphi_a1_p32003.ms 499889 bytes; 4 polynomials in (z, omega, s, h)
+  N: deg 25 terms 3232 deg in z 7 removed factors {'h': 2, 's': 0, 'Phi': 0, 'piv': 2, 'L1': 1} 0.1 s
+  (duplicate)
+  N: deg 23 terms 1692 deg in z 5 removed factors {'h': 2, 's': 0, 'Phi': 0, 'piv': 2, 'L1': 2} 0.3 s
+  N: deg 27 terms 3600 deg in z 7 removed factors {'h': 2, 's': 0, 'Phi': 0, 'piv': 2, 'L1': 1} 0.4 s
+  (duplicate)
+  N: deg 29 terms 3943 deg in z 7 removed factors {'h': 2, 's': 0, 'Phi': 0, 'piv': 2, 'L1': 1} 0.6 s
+  N: deg 29 terms 3943 deg in z 7 removed factors {'h': 2, 's': 0, 'Phi': 0, 'piv': 2, 'L1': 1} 0.7 s
+  N: deg 31 terms 4917 deg in z 7 removed factors {'h': 2, 's': 0, 'Phi': 0, 'piv': 2, 'L1': 1} 0.9 s
+written swarm/M24/runs/offphi_a1_p32003.ms 498040 bytes; 6 polynomials in (z, omega, s, h)

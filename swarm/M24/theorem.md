@@ -240,8 +240,17 @@ such a second jet which satisfies the line conditions
     [x^j] (d_y G)(x,0,0) = 0,   0 <= j <= 5      (W = 0 along the line, to the visible order)
 satisfies   chi_xxz = 2 (h^2 + k^2)   and   k chi_xxy = 2 h (h^2 + k^2).
 (The statement is void for second jets over which no such jet exists; by M22's computations this is the case off the
-helical hypersurface Phi = 0, and given g = 0 the first equation is equivalent to Phi = 0 (exact at a = k = 1, where
-chi_xxz = h^2 - h + r + 2 on the line model: `result.md`, Section 2).)
+helical hypersurface Phi = 0.)
+
+Lemma Phi (the first equation of (R*) is the hypersurface). For an invariant jet of stage >= 3 with g = 0 and a != 0:
+    chi_xxz = h^2 + 2 k^2 + k (r - h)/a,     so     chi_xxz - 2 (h^2 + k^2) = -Phi / a.
+Proof. On l, Hess_perp F = 2 B0' (x) B0' + 2 (d_m d_n grad chi) . B0, hence (using Delta chi = 0) its trace is
+2 |B0'|^2 - 2 B0 . B0''. The first derivatives of B(F) = G and u(F) = 0 on l give, with M := Hess_perp F / F':
+M B0 = -B0' + grad_perp G / F' and M u0 = u0' - 2 s e_perp (M22 Proposition 4, proof). In the normal form (B0 = (0,1),
+u0 = (a,1), B0' = (h,k), u0' = (t, -ah-k), e_perp = (1,0) in the (y,z)-plane, F' = 2k) and with g = 0: M_yz = -h,
+M_zz = -k, a M_yy + M_yz = t - 2s = -r, so tr M = (h - r)/a - k and 2k ((h - r)/a - k) = 2 (h^2 + k^2) - 2 chi_xxz.  QED
+(The parametric model reproduces chi_xxz = h^2 - h + r + 2 at a = k = 1 with no free variable: `rpar_build.py`.)
+So (R*) <=> "jets with W = 0 along the line and s != 0 exist only on Phi = 0, and there k chi_xxy = 2h(h^2+k^2)".
 
 Remarks.
 1. Only real jets matter. Over C all three statements have exceptions: M18's quadric, and the locus 4h^2 + k^2 = 0

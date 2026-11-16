@@ -1,0 +1,8 @@
+{"symbol_level": 3, "denominators": ["1", "2", "3*a", "4", "a"]}
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 45, "seconds": 0.09744691848754883}
+{"symbol_level": 4, "denominators": ["1", "12", "2", "3", "3*a", "4", "6"]}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 183, "seconds": 0.17931461334228516}
+{"symbol_level": 5, "denominators": ["1", "12", "2", "24", "3", "4", "5*a", "6", "8", "a"]}
+{"level": 5, "compatibility_only": false, "equations": 2, "active": 6, "substitutions": 1, "max_degree": 4, "terms": 18, "Xterms": 1178, "seconds": 0.9884061813354492}
+{"symbol_level": 6, "denominators": ["1", "10", "12", "120", "2", "24", "3", "3*a", "30", "4", "40", "5", "5*a", "6", "60", "8"]}
+{"level": 6, "compatibility_only": false, "equations": 7, "active": 10, "substitutions": 1, "max_degree": 8, "terms": 346, "Xterms": 6600, "seconds": 2.6088569164276123}

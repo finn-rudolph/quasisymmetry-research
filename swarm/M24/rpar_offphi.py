@@ -8,8 +8,9 @@ Elimination, with polynomial multipliers only (every result lies in the ideal):
    Gamma_ij = P_i R_j - P_j R_i  (after removing the common factor of P_i, P_j)      [k4v2 eliminated]
    N_ij     = Res_{k3v1}(E_A, Gamma_ij) = sum_k Gamma^(k) (-B1)^k alpha^(d-k)          [k3v1 eliminated]
 Then msolve on  {N_ij} + <T * s * Phi * (4h^2+1) * h * piv - 1>  in the variables (T, z, omega, s, h).
-A unit ideal proves (mod p): for all (h, s, omega) with s, Phi, 4h^2+1, h, piv != 0 there is NO stage-9 jet with W = 0
-along the line (the N_ij vanish on every solution).
+The factor L1 is removed from every N_ij (N_ij = L1^e M_ij) and L1 is added to the guard: a unit ideal proves (mod p) that
+for all (h, s, omega) with s, Phi, 4h^2+1, h, piv != 0 there is NO stage-9 jet with W = 0 along the line and L1 != 0
+(the M_ij vanish on every such solution). The branch L1 = 0 is rpar_branch2.py.
 Usage: swarm/sw run M24 swarm/M24/rpar_offphi.py swarm/M24/runs/core_hsw_p32003_L9.json 32003 [npairs]
 """
 import json, re, subprocess, sys, time
@@ -76,7 +77,8 @@ for (Pj, Rj) in PR[1:]:
         print('  N = 0 (this pair is dependent modulo E_A)'); continue
     # strip the obvious guard factors
     stripped = {}
-    for nm, f in (('h', h), ('s', s), ('Phi', Phi), ('piv', piv)):
+    L1 = 8 * h * z + Phi * (4 * r + 4 * h * h - 1)
+    for nm, f in (('h', h), ('s', s), ('Phi', Phi), ('piv', piv), ('L1', L1)):
         cnt = 0
         while True:
             q, rem = divmod(N, f)
@@ -84,12 +86,15 @@ for (Pj, Rj) in PR[1:]:
                 break
             N = q; cnt += 1
         stripped[nm] = cnt
+    N = N * pow(int(N.leading_coefficient()), -1, p)
+    if any(N == M0 for M0 in Ns):
+        print('  (duplicate)'); continue
     Ns.append(N)
     print('  N: deg', N.total_degree(), 'terms', len(N), 'deg in z', deg(N, 'k3v3'), 'removed factors', stripped,
           round(time.time() - ts, 1), 's', flush=True)
 Ns.append(monic(EA) * 0 + B1 * 0)   # placeholder (ignored below)
 Ns = [N for N in Ns if N]
-guard = s * Phi * (4 * h * h + 1) * h * piv
+guard = s * Phi * (4 * h * h + 1) * h * piv * (8 * h * z + Phi * (4 * r + 4 * h * h - 1))
 vs = ['T', 'k3v3', 'omega', 's', 'h']
 
 

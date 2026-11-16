@@ -85,6 +85,14 @@ Evidence for (R*) (CLAIM level: exact mod p; exact over Q where stated):
 - For the theorems the axis plane is irrelevant (theorem.md Sec. 4, remark 2). If B_ahw or B_h0_aw is non-unit, the
   elimination ideal in the parameters decides; a real exceptional CURVE of second jets would be the jet curve of a
   candidate zero-line-strain solution and would have to be followed to higher stages.
+- Is B(9) linear-algebraic in the Killing 2-jet (question in the brief)? No. On (1,1,1,1,-1), exactly over Q
+  (`show_b.py`): only the first hidden condition (level 5) is linear in the non-Killing coordinates,
+  8 k3v0 k3v1 + 48 k3v0 k3v3 - 12 k3v1 + 12 k3v3 = 0 (k3v1 = -alpha_y/2, k3v3 = alpha_z/2, k3v0 the Killing-potential
+  coordinate); the level-6 conditions are already quadratic in (k3v1, k3v3) and involve the level-4 non-Killing
+  coordinates (k4v1, k4v2) linearly; at level 9 the degrees are 4-5 in (k3v1, k3v3), 2 in (k4v1, k4v2) and up to 8 in
+  k3v0. The parametric problem therefore has 4 unknowns and 8 parameters (a, h, omega; k3v0, k4v0, k5v0, k6v0, k7v0):
+  this, not the number of variables, is why it is heavy (M22's runs with the Killing-potential coordinates
+  specialised took seconds). On a = 0 the exceptional set in these 8 parameters is the pair of complex points above.
 - No structural proof of (B) was found. What was tried: the n = 1 analogue of Lemma 1 (the leading part of u - K is not
   c eta^2 e_x, which parity forbids, but the turning of the osculating Killing field); Lemma S' with a symmetric
   comparison field (needs u0 affine, which is the claim); the level-set formulation of M20 (Codazzi is inhomogeneous).
