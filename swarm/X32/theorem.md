@@ -80,3 +80,35 @@ and the validation logs for independent M19 residual comparisons.
 Computational outcomes and any exclusions will be listed with their
 arithmetic field and fixed low data; no general nonexistence statement
 follows from a finite list of slices.
+
+## 4. Complete zero-strain second-jet stratum (Theorem Z)
+
+Every real second jet in X27's invariant normal form with c!=0 and
+normalized t=0 has an invariant analytic Euclidean-symmetric MHS
+continuation. If delta!=0 the continuation can be chosen rank-two.
+All six low parameters and the low profile data are unrestricted subject
+to t=0. In particular beta=0 is included. Complete characteristic-zero
+proof: `zero_strain_theorem.md`; independent proof audit:
+`zero_strain_audit.md`. This is existence of at least one continuation;
+zero strain at one point does not force every continuation to be symmetric.
+
+## 5. Exact real exclusion of a pressure-degenerate third-jet boundary
+
+Fix (c,alpha,delta,d,c1,r,q)=(1,1/2,-1,0,0,0,0), so beta=0,
+2alpha-c-d=0 and t=-1/2. Let A=p_xyy(0)/2, K=(B_y)_yy(0)/2,
+and W=B0.(grad F cross grad G). Every invariant stage-five completion
+must satisfy
+
+    P=W^2-12WA+40WK+64K^2-3W+8A-32K+3=0.
+
+This identity uses no W inverse. In the original M19 equations, after
+the full stage-four solve, Phi_z-Phi_y=P/2. Both original Phi formulas
+agree exactly, with every fourth-level coefficient still free. The
+independent rational derivation is `beta0_sub_certificate.py`, successful
+output `runs/beta0_sub_certificate.txt`; the complete proof and physical
+third-jet coordinates are `beta0_sub_boundary.md`.
+
+At W=2/3, P=64(K-1/24)^2+4/3>0 for real K. Thus that boundary has no
+real invariant stage-five jet. This is a characteristic-zero real
+exclusion, not a complex/Q-unit-ideal statement and not exclusion of
+the entire fixed second jet. The complement W!=2/3 remains undecided.

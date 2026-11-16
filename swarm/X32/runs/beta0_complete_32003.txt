@@ -1,16 +1,2 @@
 RESTORED {"source": "swarm/X32/runs/beta0_p32003_L11.json", "stage": 11, "target": 12, "coefficients": 1569, "terms": 1962456}
-Traceback (most recent call last):
-  File "/home/d92/Code/mhd/swarm/X32/resume_model.py", line 24, in <module>
-    info=M.step(lev,lev==M.L)
-         ^^^^^^^^^^^^^^^^^^^^
-  File "/home/d92/Code/mhd/swarm/X32/mhs_model.py", line 137, in step
-    n=self.eliminate(lev)
-      ^^^^^^^^^^^^^^^^^^^
-  File "/home/d92/Code/mhd/swarm/X32/mhs_model.py", line 120, in eliminate
-    self.eqs=span_reduce(self.eqs,self.ctx,self.prime,cap=8000)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/d92/Code/mhd/swarm/X13/model.py", line 35, in span_reduce
-    dd=[e.to_dict() for e in eqs];mons=set().union(*(set(d) for d in dd))
-        ^^^^^^^^^^^
-  File "flint/flint_base/flint_base.pyx", line 579, in flint.flint_base.flint_base.flint_mpoly.to_dict
-MemoryError
+{"level": 12, "final": true, "rows": 204, "cols": 165, "symbol_rank": 154, "kernel": 11, "equations": 121, "substitutions": 2, "active": 50, "context": 50, "terms": 1044883, "Xterms": 26, "maxdegree": 9, "seconds": 91.4083731174469}

@@ -1,0 +1,455 @@
+{
+  "stage": 12,
+  "target": 12,
+  "pars": [
+    "1",
+    "0",
+    "-1",
+    "0",
+    "0",
+    "0",
+    "0"
+  ],
+  "free": [],
+  "prime": 32003,
+  "variables": [
+    "k3v0",
+    "k3v1",
+    "k3v2",
+    "k3v3",
+    "k3v4",
+    "k3v5",
+    "k4v0",
+    "k4v1",
+    "k4v2",
+    "k4v5",
+    "k4v6",
+    "k5v0",
+    "k5v1",
+    "k5v2",
+    "k5v5",
+    "k5v6",
+    "k6v0",
+    "k6v1",
+    "k6v2",
+    "k6v3",
+    "k6v6",
+    "k6v7",
+    "k7v0",
+    "k7v1",
+    "k7v2",
+    "k7v3",
+    "k7v6",
+    "k7v7",
+    "k8v0",
+    "k8v1",
+    "k8v2",
+    "k8v3",
+    "k8v4",
+    "k8v7",
+    "k8v8",
+    "k9v0",
+    "k9v1",
+    "k9v2",
+    "k9v3",
+    "k9v4",
+    "k9v7",
+    "k9v8",
+    "k10v0",
+    "k10v1",
+    "k10v2",
+    "k10v3",
+    "k10v4",
+    "k10v5",
+    "k10v8",
+    "k10v9"
+  ],
+  "equation_count": 121,
+  "stats": [
+    {
+      "level": 3,
+      "final": false,
+      "rows": 10,
+      "cols": 16,
+      "symbol_rank": 10,
+      "kernel": 6,
+      "equations": 0,
+      "substitutions": 0,
+      "active": 0,
+      "context": 6,
+      "terms": 0,
+      "Xterms": 26,
+      "maxdegree": 0,
+      "seconds": 0.004861116409301758
+    },
+    {
+      "level": 4,
+      "final": false,
+      "rows": 20,
+      "cols": 25,
+      "symbol_rank": 18,
+      "kernel": 7,
+      "equations": 0,
+      "substitutions": 0,
+      "active": 0,
+      "context": 13,
+      "terms": 0,
+      "Xterms": 87,
+      "maxdegree": 0,
+      "seconds": 0.007346630096435547
+    },
+    {
+      "level": 5,
+      "final": false,
+      "rows": 32,
+      "cols": 35,
+      "symbol_rank": 28,
+      "kernel": 7,
+      "equations": 0,
+      "substitutions": 2,
+      "active": 0,
+      "context": 18,
+      "terms": 0,
+      "Xterms": 425,
+      "maxdegree": 0,
+      "seconds": 0.02093219757080078
+    },
+    {
+      "level": 6,
+      "final": false,
+      "rows": 48,
+      "cols": 48,
+      "symbol_rank": 40,
+      "kernel": 8,
+      "equations": 0,
+      "substitutions": 2,
+      "active": 0,
+      "context": 24,
+      "terms": 0,
+      "Xterms": 2718,
+      "maxdegree": 0,
+      "seconds": 0.04568076133728027
+    },
+    {
+      "level": 7,
+      "final": false,
+      "rows": 66,
+      "cols": 62,
+      "symbol_rank": 54,
+      "kernel": 8,
+      "equations": 4,
+      "substitutions": 2,
+      "active": 16,
+      "context": 30,
+      "terms": 391,
+      "Xterms": 12787,
+      "maxdegree": 4,
+      "seconds": 0.17901873588562012
+    },
+    {
+      "level": 8,
+      "final": false,
+      "rows": 88,
+      "cols": 79,
+      "symbol_rank": 70,
+      "kernel": 9,
+      "equations": 8,
+      "substitutions": 2,
+      "active": 22,
+      "context": 37,
+      "terms": 1833,
+      "Xterms": 55643,
+      "maxdegree": 5,
+      "seconds": 0.8768081665039062
+    },
+    {
+      "level": 9,
+      "final": false,
+      "rows": 112,
+      "cols": 97,
+      "symbol_rank": 88,
+      "kernel": 9,
+      "equations": 22,
+      "substitutions": 2,
+      "active": 28,
+      "context": 44,
+      "terms": 14108,
+      "Xterms": 198325,
+      "maxdegree": 6,
+      "seconds": 3.811676502227783
+    },
+    {
+      "level": 10,
+      "final": false,
+      "rows": 140,
+      "cols": 118,
+      "symbol_rank": 108,
+      "kernel": 10,
+      "equations": 45,
+      "substitutions": 2,
+      "active": 35,
+      "context": 52,
+      "terms": 58584,
+      "Xterms": 661187,
+      "maxdegree": 7,
+      "seconds": 15.852957963943481
+    },
+    {
+      "level": 11,
+      "final": false,
+      "rows": 170,
+      "cols": 140,
+      "symbol_rank": 130,
+      "kernel": 10,
+      "equations": 79,
+      "substitutions": 2,
+      "active": 42,
+      "context": 60,
+      "terms": 310061,
+      "Xterms": 1962456,
+      "maxdegree": 8,
+      "seconds": 56.04900860786438
+    },
+    {
+      "level": 12,
+      "final": true,
+      "rows": 204,
+      "cols": 165,
+      "symbol_rank": 154,
+      "kernel": 11,
+      "equations": 121,
+      "substitutions": 2,
+      "active": 50,
+      "context": 50,
+      "terms": 1044883,
+      "Xterms": 26,
+      "maxdegree": 9,
+      "seconds": 91.4083731174469
+    }
+  ],
+  "pivots": [
+    {
+      "level": 5,
+      "variable": "k4v4",
+      "coefficient": "31999",
+      "inverse": "24002",
+      "rhs_terms": 7
+    },
+    {
+      "level": 5,
+      "variable": "k4v3",
+      "coefficient": "21336",
+      "inverse": "16003",
+      "rhs_terms": 9
+    },
+    {
+      "level": 6,
+      "variable": "k5v4",
+      "coefficient": "32",
+      "inverse": "21002",
+      "rhs_terms": 33
+    },
+    {
+      "level": 6,
+      "variable": "k5v3",
+      "coefficient": "31995",
+      "inverse": "12001",
+      "rhs_terms": 37
+    },
+    {
+      "level": 7,
+      "variable": "k6v5",
+      "coefficient": "31995",
+      "inverse": "12001",
+      "rhs_terms": 118
+    },
+    {
+      "level": 7,
+      "variable": "k6v4",
+      "coefficient": "6401",
+      "inverse": "16004",
+      "rhs_terms": 133
+    },
+    {
+      "level": 8,
+      "variable": "k7v5",
+      "coefficient": "160",
+      "inverse": "10601",
+      "rhs_terms": 360
+    },
+    {
+      "level": 8,
+      "variable": "k7v4",
+      "coefficient": "31963",
+      "inverse": "21602",
+      "rhs_terms": 414
+    },
+    {
+      "level": 9,
+      "variable": "k8v6",
+      "coefficient": "31991",
+      "inverse": "29336",
+      "rhs_terms": 971
+    },
+    {
+      "level": 9,
+      "variable": "k8v5",
+      "coefficient": "9144",
+      "inverse": "16005",
+      "rhs_terms": 1164
+    },
+    {
+      "level": 10,
+      "variable": "k9v6",
+      "coefficient": "448",
+      "inverse": "6072",
+      "rhs_terms": 2437
+    },
+    {
+      "level": 10,
+      "variable": "k9v5",
+      "coefficient": "31891",
+      "inverse": "7715",
+      "rhs_terms": 3046
+    },
+    {
+      "level": 11,
+      "variable": "k10v7",
+      "coefficient": "31987",
+      "inverse": "22002",
+      "rhs_terms": 5551
+    },
+    {
+      "level": 11,
+      "variable": "k10v6",
+      "coefficient": "7112",
+      "inverse": "16006",
+      "rhs_terms": 7352
+    },
+    {
+      "level": 12,
+      "variable": "k11v7",
+      "coefficient": "960",
+      "inverse": "28436",
+      "rhs_terms": 12148
+    },
+    {
+      "level": 12,
+      "variable": "k11v6",
+      "coefficient": "31763",
+      "inverse": "14268",
+      "rhs_terms": 17082
+    }
+  ],
+  "history": [
+    {
+      "next_level": 4,
+      "old": 6,
+      "new": 13
+    },
+    {
+      "next_level": 5,
+      "old": 13,
+      "new": 20
+    },
+    {
+      "next_level": null,
+      "old": 20,
+      "new": 18
+    },
+    {
+      "next_level": 6,
+      "old": 18,
+      "new": 26
+    },
+    {
+      "next_level": null,
+      "old": 26,
+      "new": 24
+    },
+    {
+      "next_level": 7,
+      "old": 24,
+      "new": 32
+    },
+    {
+      "next_level": null,
+      "old": 32,
+      "new": 30
+    },
+    {
+      "next_level": 8,
+      "old": 30,
+      "new": 39
+    },
+    {
+      "next_level": null,
+      "old": 39,
+      "new": 37
+    },
+    {
+      "next_level": 9,
+      "old": 37,
+      "new": 46
+    },
+    {
+      "next_level": null,
+      "old": 46,
+      "new": 44
+    },
+    {
+      "next_level": 10,
+      "old": 44,
+      "new": 54
+    },
+    {
+      "next_level": null,
+      "old": 54,
+      "new": 52
+    },
+    {
+      "next_level": 11,
+      "old": 52,
+      "new": 62
+    },
+    {
+      "next_level": null,
+      "old": 62,
+      "new": 60
+    },
+    {
+      "next_level": 12,
+      "old": 60,
+      "new": 71
+    },
+    {
+      "next_level": null,
+      "old": 71,
+      "new": 50
+    }
+  ],
+  "input_parts": [
+    "swarm/X32/runs/beta0_complete_p32003_L12.ms.part0",
+    "swarm/X32/runs/beta0_complete_p32003_L12.ms.part1",
+    "swarm/X32/runs/beta0_complete_p32003_L12.ms.part2",
+    "swarm/X32/runs/beta0_complete_p32003_L12.ms.part3",
+    "swarm/X32/runs/beta0_complete_p32003_L12.ms.part4",
+    "swarm/X32/runs/beta0_complete_p32003_L12.ms.part5",
+    "swarm/X32/runs/beta0_complete_p32003_L12.ms.part6",
+    "swarm/X32/runs/beta0_complete_p32003_L12.ms.part7",
+    "swarm/X32/runs/beta0_complete_p32003_L12.ms.part8",
+    "swarm/X32/runs/beta0_complete_p32003_L12.ms.part9",
+    "swarm/X32/runs/beta0_complete_p32003_L12.ms.part10",
+    "swarm/X32/runs/beta0_complete_p32003_L12.ms.part11",
+    "swarm/X32/runs/beta0_complete_p32003_L12.ms.part12",
+    "swarm/X32/runs/beta0_complete_p32003_L12.ms.part13",
+    "swarm/X32/runs/beta0_complete_p32003_L12.ms.part14",
+    "swarm/X32/runs/beta0_complete_p32003_L12.ms.part15",
+    "swarm/X32/runs/beta0_complete_p32003_L12.ms.part16",
+    "swarm/X32/runs/beta0_complete_p32003_L12.ms.part17",
+    "swarm/X32/runs/beta0_complete_p32003_L12.ms.part18",
+    "swarm/X32/runs/beta0_complete_p32003_L12.ms.part19",
+    "swarm/X32/runs/beta0_complete_p32003_L12.ms.part20"
+  ],
+  "coverage": "All invariant higher jet/profile coefficients free; constant pivots only; no rank-two guard imposed."
+}

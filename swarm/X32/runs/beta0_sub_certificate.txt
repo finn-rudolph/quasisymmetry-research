@@ -1,0 +1,7 @@
+PASS full original stage3 rows; W=-2*G_y=-2*G_z, A=p_xyy/2, B=(B_y)_yy/2
+PASS complete stage3 affine family: invariant kernel dimension six, six independent physical parameters
+PASS full original stage4 rows; affine block (40, 25), free fourth-level directions=7
+PASS original Phi identity: (-1)*Phi_y+(1)*Phi_z = (1/2)*P
+P = -12*A*W + 8*A + 64*B**2 + 40*B*W - 32*B + W**2 - 3*W + 3
+PASS W=2/3: P=64*(B-1/24)^2+4/3 > 0 over R
+PASS characteristic-zero certificate; elapsed 2.540s

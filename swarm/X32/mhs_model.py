@@ -10,10 +10,16 @@ sys.path.insert(0,'swarm/M19')
 from cart import Cart
 sys.path.insert(0,'swarm/X29')
 from parametric_model import tracked_eliminate
-from model import span_reduce
+from model import span_reduce as reference_span_reduce
 from symbol import invariant_symbol, invariant_masks
 
 ROOT=Path('swarm/X32')
+def span_reduce(eqs,ctx,prime=0,cap=12000):
+    # Avoid eagerly converting millions of terms to Python tuples merely
+    # to discover that the dense row-reduction cap is exceeded.
+    if sum(len(f) for f in eqs)>4*cap:return [f for f in eqs if f]
+    return reference_span_reduce(eqs,ctx,prime,cap)
+
 
 def fq(x):
     q=Fraction(str(x));return fmpq(q.numerator,q.denominator)
@@ -134,6 +140,7 @@ class MHSModel:
             for j,n in zip(free,self.knames[lev]):self.X[ci[j]]=self.ctx.gen(self.names.index(n))
             for i,j in enumerate(piv):self.X[ci[j]]=-transformed[i]-sum((self.scalar(M[i,k])*self.X[ci[k]] for k in free if M[i,k]),z)
             self.eqs+=transformed[rank:]
+        if final:self.X=[v if self.S.collev[j]<=3 else z for j,v in enumerate(self.X)]
         n=self.eliminate(lev)
         if final:self.X=[v if self.S.collev[j]<=3 else z for j,v in enumerate(self.X)]
         self.compact()
