@@ -1,1 +1,16 @@
 written swarm/M22/runs/certb_0s1s1s1sm1_L9.sing variables ['k3v0', 'k3v3', 'k4v0', 'k4v1', 'k4v2', 'k5v0', 'k6v0'] equations 39 targets ['4*k3v3^2 + 7/2*k3v3', '2*k3v3']
+0,1,1,1,-1 (lift 103s): target 1: 4*k3v3^2 + 7/2*k3v3  used 14 generators  identity holds over Q: True
+0,1,1,1,-1 (lift 103s): target 2: 2*k3v3  used 14 generators  identity holds over Q: True
+0,1,1,1,-1 (lift 103s): CERTIFICATE PASSED
+written swarm/M22/runs/certb_0s2s1s2sm2_L9.sing variables ['k3v0', 'k3v3', 'k4v0', 'k4v1', 'k4v2', 'k5v0', 'k6v0'] equations 39 targets ['2*k3v3^2 + 31/4*k3v3', '2*k3v3']
+0,2,1,2,-2 (lift 182s): target 1: 2*k3v3^2 + 31/4*k3v3  used 14 generators  identity holds over Q: True
+0,2,1,2,-2 (lift 182s): target 2: 2*k3v3  used 14 generators  identity holds over Q: True
+0,2,1,2,-2 (lift 182s): CERTIFICATE PASSED
+written swarm/M22/runs/certb_0s1s1s0s0_L9.sing variables ['k3v0', 'k3v3', 'k4v0', 'k4v1', 'k4v2', 'k5v0', 'k6v0'] equations 39 targets ['16/5*k3v3^2 - 2/5*k3v3', '2*k3v3']
+0,1,1,0,0 (lift 169s): target 1: 16/5*k3v3^2 - 2/5*k3v3  used 12 generators  identity holds over Q: True
+0,1,1,0,0 (lift 169s): target 2: 2*k3v3  used 12 generators  identity holds over Q: True
+0,1,1,0,0 (lift 169s): CERTIFICATE PASSED
+written swarm/M22/runs/certb_0s1s1sm3s3_L9.sing variables ['k3v0', 'k3v3', 'k4v0', 'k4v1', 'k4v2', 'k5v0', 'k6v0'] equations 39 targets ['2*k3v3^2 - 25/4*k3v3', '2*k3v3']
+0,1,1,-3,3 (lift 200s): target 1: 2*k3v3^2 - 25/4*k3v3  used 12 generators  identity holds over Q: True
+0,1,1,-3,3 (lift 200s): target 2: 2*k3v3  used 12 generators  identity holds over Q: True
+0,1,1,-3,3 (lift 200s): CERTIFICATE PASSED

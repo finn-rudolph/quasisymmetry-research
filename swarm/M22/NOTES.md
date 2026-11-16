@@ -179,3 +179,9 @@ checked against X13's W = ranktwo()), `sweep3.py`, `wline_gb.py`, `wline_family.
   variables, 39 equations; multipliers with 6500-digit coefficients), both identities verified with flint
   (`slice_cert.py`, `runs/cert_a0_L9.verify.json`). On a != 0 slices (9 variables) Singular does not finish.
   theorem.md Proposition 5.
+- B(9) exact over Q on four more axis slices: (0,1,1,1,-1), (0,2,1,2,-2) (h = r: singular Q, W = 0), (0,1,1,0,0),
+  (0,1,1,-3,3): all lift identities verified (`cert_batch_b.sh`, `runs/cert_batch_b_a0.txt`). A 45-minute lift on
+  the generic slice (1,1,1,1,-1) was started (`runs/cert_batch_b_generic.txt`).
+- Axis plane a = 0 with (h, omega) and ALL kernel coordinates free (`core_param.py --pars 0,1,1,1,-1 --free h,omega`,
+  p = 32003): core 45 equations, 9 variables, 22390 terms; msolve rc -11 after 370 s (alpha_z test) and timeout at
+  400 s (alpha_y test): undecided locally (`runs/core_a0_hw_p32003_L9.txt`); added to cluster/README.md.

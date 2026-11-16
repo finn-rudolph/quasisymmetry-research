@@ -215,7 +215,9 @@ W = 4k^2(h - r) = -4, zero strain): alpha_z = 2 k3v3 and alpha_y = (16/3) k3v3^2
 generated over Q by the 39 stage-9 compatibility equations with the line conditions (identities
 target = sum_i T_i E_i verified). Hence every invariant stage-9 jet over this second jet with zero strain along the
 line (to the visible order) has a Killing 2-jet of u, over any field of characteristic 0.
-(Further axis slices: `runs/cert_batch_b_a0.txt`, where completed.)
+The same holds, with the same kind of verified identities, on the axis-type second jets (0,1,1,1,-1) and
+(0,2,1,2,-2) (both with h = r, i.e. W = 0 and singular Q: the dG = 0 case), (0,1,1,0,0) and (0,1,1,-3,3)
+(`runs/cert_batch_b_a0.txt`; Singular lift 100-200 s each).
 Proof. The equations E_i are produced over Q by X29's exporter (`swarm/X29/inv_model.py`, exact rational symbol
 solves and substitutions that divide only by non-zero constants, so no component is lost and none is added) with
 the line conditions appended as linear resp. polynomial equations (`line_model.py`, `wline_model.py`). The

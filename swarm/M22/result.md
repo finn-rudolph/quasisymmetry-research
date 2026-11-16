@@ -134,7 +134,7 @@ The implication "(B), (R) => (2), (3)" is proved (theorem.md, Conditional theore
   not prove it. The full parametric msolve runs (parameters and all kernel coordinates free; 10-13 variables,
   15k-130k terms) crash under the 2 GB cap (rc -11) or time out; generator commands and expected answers for the
   cluster are in `cluster/README.md` (ASK posted; note the caveat on complex-only loci there).
-- Q certificates: obtained for R(9) on 40 slices and for B(9) on axis slices (a = 0) (theorem.md Proposition 5).
+- Q certificates: obtained for R(9) on 40 slices and for B(9) on 5 axis slices (a = 0) (theorem.md Proposition 5).
   On slices with a != 0 the B(9) system (9 variables) is too large for Singular's lift / std (no result in 25 min);
   msolve in characteristic 0 says unit there (probabilistic).
 - (R) at all stages: needs a structural proof (presumably via M21's ridge formula: the x-jet of the line strain IS
@@ -150,7 +150,7 @@ The implication "(B), (R) => (2), (3)" is proved (theorem.md, Conditional theore
 | Proposition 4 (helical family, hypersurface a h^2 = k(r-h)) | exact (sympy) | helical_check.py |
 | Conditional theorem (B, R => cases (2), (3)); Proposition 6 (geometry of dG = 0) | proved | theorem.md Sec. 5, Prop. 6 |
 | R(9) on 40 second jets (strain != 0, off the hypersurface): no jet, over any field of characteristic 0 | exact over Q: Bezout identities / constant equations, verified with flint | cert_batch_w.py, runs/cert_batch_w_L9.json |
-| B(9) on the axis slice (0,1,1,2,-2): alpha_y, alpha_z in the ideal over Q (further axis slices: runs/cert_batch_b_a0.txt) | exact over Q: lift identities verified with flint | slice_cert.py, cert_batch_b.sh |
+| B(9) on 5 axis-type second jets (a = 0): (0,1,1,2,-2), (0,1,1,1,-1), (0,2,1,2,-2), (0,1,1,0,0), (0,1,1,-3,3): alpha_y, alpha_z in the ideal over Q | exact over Q: lift identities verified with flint | slice_cert.py, cert_batch_b.sh, runs/cert_batch_b_a0.txt |
 | B(9) on 54 zero-strain second jets | CLAIM: exact mod p (46 slices at two primes); 6 slices char 0 (msolve, probabilistic) | sweep2.py, sweep_line.py, slice_q.py |
 | B(7) false (dimension 3, degree 32 on one slice) | CLAIM: exact mod p (Singular, msolve) | to_singular.py, elim_ms.py |
 | R(9) on 44 + 7 second jets; exceptional set = {s = 0} + helical hypersurface on 6 planes (every h in F_p, r over the closure); complex locus 4h^2 + k^2 = 0 | CLAIM: exact mod p | sweep3.py, wline_param.py, scan_wlines.py |

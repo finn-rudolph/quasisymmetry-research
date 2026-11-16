@@ -117,3 +117,20 @@ Other base points: replace the fixed entries of `--pars` (a,h,k,r,t), e.g. `--pa
 What the answers mean: B_ahw = [1] and Bnp_hw = [1] (two primes) would establish B(9) for all second jets with
 a != 0 over the algebraic closures (CLAIM level; with M22's Lemma 1: zero strain along a symmetry line => u
 Killing). R_ahr_c / R_hsw_c = [1] would establish R(9) off the helical hypersurface and off 4h^2 + k^2 = 0.
+
+## One more job (22:20): the axis plane a = 0
+
+At the crossing of the symmetry line with the magnetic axis a = 0 (u parallel to B). The fixed-slice results there
+are exact over Q on 5 second jets (theorem.md Proposition 5). The whole plane a = 0, (h, omega = r) free, all kernel
+coordinates free, exceeds the local cap (core: 45 equations, 9 variables + T + 2 guards, 22390 terms; msolve rc -11
+after 370 s / timeout at 400 s):
+
+    # B(9) on the axis plane a = 0: (h, omega) free                                     expected [1]
+    SW_TIMEOUT=1500 SW_MEM_GB=2 swarm/sw run M22 swarm/M22/core_param.py --stage 9 --pars 0,1,1,1,-1 --free h,omega \
+        --prime 32003 --tag B_a0_hw --tests ux_110,ux_101 --export swarm/M22/cluster/in
+    # the same without pseudo-elimination (no pivot locus excluded)
+    SW_TIMEOUT=1500 SW_MEM_GB=2 swarm/sw run M22 swarm/M22/line_param.py --stage 9 --pars 0,1,1,1,-1 --free h,omega \
+        --prime 32003 --tag Bnp_a0_hw --tests ux_110,ux_101 --export swarm/M22/cluster/in
+
+(At a = 0 the model uses the constant symbol, so the build takes seconds. alpha_y is a polynomial in k3v3 there;
+both tests are still the right ones.)

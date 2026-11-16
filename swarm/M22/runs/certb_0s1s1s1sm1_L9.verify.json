@@ -1,0 +1,25 @@
+{
+ "stage": 9,
+ "pars": [
+  "0",
+  "1",
+  "1",
+  "1",
+  "-1"
+ ],
+ "variables": [
+  "k3v0",
+  "k3v3",
+  "k4v0",
+  "k4v1",
+  "k4v2",
+  "k5v0",
+  "k6v0"
+ ],
+ "equations": 39,
+ "targets": [
+  "4*k3v3^2 + 7/2*k3v3",
+  "2*k3v3"
+ ],
+ "passed": true
+}
