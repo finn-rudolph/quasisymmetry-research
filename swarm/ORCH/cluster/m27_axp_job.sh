@@ -1,13 +1,15 @@
 #!/bin/bash
 # Orchestrator: M27's jobs AXP2 / AXP1 / AXPA (swarm/M27/cluster/README.md, "Update 12:45", ax9_post.py): generate at
 # nominal stage 10, then msolve -g 2 on the target files. Run from the repository root (conda env qs, msolve on PATH),
-# e.g. through shell_job.sbatch:  swarm/ORCH/cluster/m27_axp_job.sh <prime> <AXP2|AXP1|AXPA> <outdir>
+# e.g. through shell_job.sbatch:  swarm/ORCH/cluster/m27_axp_job.sh <prime> <AXP2|AXP1|AXPA|AXP2h|AXP2b> <outdir>
 set -u
 P=$1; J=$2; O=$3; mkdir -p "$O"
 case $J in
   AXP2) args=""; targets="nr2 s1v nr3" ;;
   AXP1) args="--s0 sym"; targets="base" ;;
   AXPA) args="--n2zero 1 --g0 *-16"; targets="s1v s2v" ;;
+  AXP2h) args="--h0 0"; targets="nr2 s1v nr3" ;;     # guard locus h0 = 0 of AXP2
+  AXP2b) args="--g0 *-8"; targets="nr2 s1v nr3" ;;   # guard locus 8 h0 + g0 = 0 of AXP2
   *) echo "unknown job $J"; exit 2 ;;
 esac
 /usr/bin/time -v python -B swarm/M27/ax9_post.py --L 10 --p "$P" $args --tag "${J}_p$P" > "$O/gen.log" 2>&1
