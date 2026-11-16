@@ -61,3 +61,4 @@ with `G=2`); for M22's R jobs complex-only components are possible (M22's README
 | 16 Nov 05:13 | 29262602 | M22 R_hsw (h, s, omega free) at 32003: OUT_OF_MEMORY at 96G after 7 h 15 min | | no decision |
 | 16 Nov 05:23 | 29276643 | X34 X33 a0 LLL lift: Singular lift timed out at 10800 s (returncode 124): no certificate | | no decision |
 | 16 Nov 05:20 | (Z3b) | M25 Z3 generator resubmitted with 128G (first: OUT_OF_MEMORY at 32G after 31 min) | preemptable | |
+| 16 Nov 05:45 | 29276647 -> 29304555 | X34 M22 parameter lift over Q(k3v0): Singular finished (PARAMETER_LIFT_DONE, 77 min) but the orchestrator ran it from swarm/X34/m22 while the script writes to repo-root-relative paths, so the multipliers were lost and verification failed (orchestrator error). Rerun from the repository root on the normal partition | normal, 1 CPU, 64G, 4 h | |
