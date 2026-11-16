@@ -1,0 +1,22 @@
+PASS chi harmonic through normal degree 2 (enough below), order of Lap chi = 3
+PASS grad F = F' e_x on l
+PASS n=2 (i): solution space of [S_w B]_n = [div w]_n = 0 is c(x) eta^(n+1) e_x (free functions: 1, no x-derivatives: True)
+PASS n=2 (ii): f = w.B = O(rho^(n+2))
+PASS n=2 (ii): f_(n+2) = c eta^(n+1)(h' eta + k' zeta) + b W
+PASS n=2 (ii): [w(F) - 2B(f)]_(n+1) = -2 b^2 d_zeta W  (lower parts vanish: True)
+PASS n=2 (iii): [Lap f]_n = (n+2)(n+1)(c h' + b d) eta^n + (n+1) n c k' eta^(n-1) zeta
+PASS n=3 (i): solution space of [S_w B]_n = [div w]_n = 0 is c(x) eta^(n+1) e_x (free functions: 1, no x-derivatives: True)
+PASS n=3 (ii): f = w.B = O(rho^(n+2))
+PASS n=3 (ii): f_(n+2) = c eta^(n+1)(h' eta + k' zeta) + b W
+PASS n=3 (ii): [w(F) - 2B(f)]_(n+1) = -2 b^2 d_zeta W  (lower parts vanish: True)
+PASS n=3 (iii): [Lap f]_n = (n+2)(n+1)(c h' + b d) eta^n + (n+1) n c k' eta^(n-1) zeta
+PASS n=4 (i): solution space of [S_w B]_n = [div w]_n = 0 is c(x) eta^(n+1) e_x (free functions: 1, no x-derivatives: True)
+PASS n=4 (ii): f = w.B = O(rho^(n+2))
+PASS n=4 (ii): f_(n+2) = c eta^(n+1)(h' eta + k' zeta) + b W
+PASS n=4 (ii): [w(F) - 2B(f)]_(n+1) = -2 b^2 d_zeta W  (lower parts vanish: True)
+PASS n=4 (iii): [Lap f]_n = (n+2)(n+1)(c h' + b d) eta^n + (n+1) n c k' eta^(n-1) zeta
+PASS Prop 2: S_v = 0 on l
+PASS Prop 2: the quadratic normal parts of v_y, v_z are determined (all 6 unknowns solved)
+PASS Prop 2: first normal part of S_v = alpha (e_x e_x - e_perp e_perp), alpha = -v0''.(y,z)
+PASS Prop 2: v_2 has div 0 and strain alpha (e_x e_x - e_perp e_perp); v_2 on l = -(alpha_y e_perp + alpha_z e_par) X^2/2
+ALL OK

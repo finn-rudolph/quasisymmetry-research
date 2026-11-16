@@ -1,0 +1,26 @@
+PASS m=3: G(chi_h+xi) - G(chi_h) = O(rho^(m-2))
+PASS m=3: its leading part is 2 (beta.grad_perp)^2 xi_m
+PASS m=3: 2 (beta.grad_perp)^2 xi_m = 2 m (m-1) Re(C beta_c^2 w^(m-2))
+PASS m=3: the leading part is a harmonic polynomial of degree m-2 in (y,z)
+PASS m=4: G(chi_h+xi) - G(chi_h) = O(rho^(m-2))
+PASS m=4: its leading part is 2 (beta.grad_perp)^2 xi_m
+PASS m=4: 2 (beta.grad_perp)^2 xi_m = 2 m (m-1) Re(C beta_c^2 w^(m-2))
+PASS m=4: the leading part is a harmonic polynomial of degree m-2 in (y,z)
+PASS m=5: G(chi_h+xi) - G(chi_h) = O(rho^(m-2))
+PASS m=5: its leading part is 2 (beta.grad_perp)^2 xi_m
+PASS m=5: 2 (beta.grad_perp)^2 xi_m = 2 m (m-1) Re(C beta_c^2 w^(m-2))
+PASS m=5: the leading part is a harmonic polynomial of degree m-2 in (y,z)
+PASS Lemma H: Lap(lambda^2) = 2 (l1^2+l2^2) lambda^0
+PASS Lemma H: Lap(lambda^3) = 6 (l1^2+l2^2) lambda^1
+PASS Lemma H: Lap(lambda^4) = 12 (l1^2+l2^2) lambda^2
+PASS Lemma H: Lap(lambda^5) = 20 (l1^2+l2^2) lambda^3
+PASS Lemma H: Lap(lambda^6) = 30 (l1^2+l2^2) lambda^4
+PASS helicoid: harmonic
+PASS helicoid: G = grad chi . grad |grad chi|^2 = 0
+PASS helicoid: odd under (y,z) -> -(y,z)
+PASS helicoid: grad chi on l = d e1 / X + c e2   (v1 = d e1, v2 = c e2, v1.v2 = 0)
+PASS helicoid: |B|^2 = d^2/R^2 + c^2 with R^2 = X^2 + (e1.(y,z))^2
+PASS Lemma ODE (=>): B0 = v1/X + v2 solves B0'' = 2|B0'|^2 B0'/(B0.B0')
+PASS Lemma ODE (<=): X1 = -b0.b1/|b1|^2, v1 = -b1 X1^2, v2 = b0 + b1 X1 fit the initial values, v1.v2 = 0
+PASS Lemma ODE in the normal form: chi_xxy = 2h(h^2+k^2)/k, chi_xxz = 2(h^2+k^2)
+ALL OK

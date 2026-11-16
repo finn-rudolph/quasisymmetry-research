@@ -1,7 +1,8 @@
 # M26 notes: the stellarator-symmetric vacuum theorem, written out and audited
 
-**Status (16 Nov, ~11:00):** reading done; dependency graph v1 below; first audit findings (A1-A4 below).
-Next: independent checks (`checks/`), then the LaTeX document `stellarator_vacuum.tex`.
+**Status (16 Nov, ~12:30):** dependency graph v1 below; audit findings A1-A4; independent checks c01-c05 written and
+ALL OK (logs `checks/out/`); LaTeX document: Sections 1-5 written (intro, definitions, identities, reduction from the
+usual definitions, axis lemmas incl. a self-contained rank-two lemma); Sections 6-13 and appendices to write.
 
 ## RESUME HERE
 1. `checks/` : my own sympy scripts re-deriving every identity (list in "Check plan"); run each with
@@ -82,12 +83,22 @@ FINITE STATEMENTS (all about REAL invariant stage-L jets in the normal form; eac
   axis the normalised witness is singular on the axis and neither theorem applies. Also not covered: C not a flux function
   (all lines closed on an open set, class (c)).
 
-## Check plan (own code, sympy / python-flint)
-- c01_identities.py: N0, N6 (I1-I3), N15, BAC-CAB step of N13, Lemma 0G.
-- c02_axis.py: N2-N5 on explicit fields (Lemma B formula on an axisymmetric equilibrium; Lemma K operator).
-- c03_line.py: N7 (Lemma 1 expansions, n = 2,3,4), N8 (v_2), Lemma S ([G]_(m-2)), helicoid, Lemma ODE.
-- c04_jets.py: own invariant jet engine to low stage: normal form, N10, Lemma Phi, Lemma 3(c), X29 Lemma A, symmetries.
-- c05_chi_only.py: N13 on random polynomial data; M25 Lemma 1.
+## Checks done (own code; `swarm/sw run M26 swarm/M26/checks/<name>.py`; logs in `checks/out/`)
+- c01_identities.py (ALL OK): N0, N6 (I1-I3), Lemma 0G, N15, curl(B x u), the algebra of N13 and of Lemma 1 (M25), 2nd
+  derivatives from the strain, Killing fields.
+- c02_axis.py (ALL OK): Lemma B and the W formula of Lemma N on an axisymmetric field with arbitrary polynomial Psi (signs:
+  with grad psi = u x B: grad G = +(h sqrt F0)^(-1) Q J grad F, W = +(1/h)(Jq).Q(Jq); with grad psi = B x u both signs flip);
+  Lemma A on I0 grad phi; Lemma K on an axisymmetric vacuum field (u = R e_phi / I0 = grad F x grad G / W, Delta* psi = 0).
+- c03_lemma1.py (ALL OK): Lemma 1 for n = 2,3,4 with arbitrary B0(x) (solution space c eta^(n+1) e_x; the two expansions);
+  Prop 2 (first normal part of the strain, v_2).
+- c04_lemmaS.py (ALL OK): leading part of G(chi_h + xi) - G(chi_h) for m = 3,4,5 (chi_h arbitrary); Lemma H; helicoid
+  functions; Lemma ODE.
+- c05_jets.py (ALL OK; 8 min, or seconds with M26_CACHE=<pickle>): own invariant jet computation, stages 2-4, second jet
+  symbolic: normal form; grad G = g(e_y - a e_z), W = 2kg, H = -ag; 2a chi_xxz = 2a(h^2+2k^2) + 2k(r-h) + (1+a^2)g
+  (Lemma Phi for g != 0, = M25 Lemma 3 (c)); a = 0: g = 2k(h-r), Hess psi = diag(h-t, r-h) for grad psi = B x u; k' = chi_xxz
+  + h^2 - k^2, a' = t - h + ka, (E0); kernel dimensions 4, 5 at levels 3, 4; Prop 2 coefficients.
+  Convention fixed for the document: e_perp = e_par x e_x (= e_y in the normal form), grad psi = B x u.
+- still to do: c06 (chi-only reduction N13 on a truncated example), c07 (smooth Killing step / helical family jets).
 
 ## Document outline
 1 Introduction and statement; 2 Definitions (vacuum QS: Boozer, weak witness, normalised witness; nested tori; closed

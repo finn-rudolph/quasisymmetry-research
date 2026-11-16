@@ -1,0 +1,15 @@
+PASS (1) setting: div B = 0, [u,B] = 0, u(F) = 0
+PASS (1) u x B = grad psi with psi = c Psi
+PASS (1) u = h B at the axis point, u x B = 0 there
+PASS (1) Hess(psi) t = 0 on the axis
+PASS (1) Lemma B: grad G = (h sqrt F0)^(-1) Q J grad F
+PASS (1) Lemma N: W = (1/h) (Jq).Q(Jq)
+    Q on the normal plane (e_R, e_z): 8*c*e1 2*c*(e2 + e3)  W = 8*I0**5*(e2 + e3)
+PASS (3) Delta^* Psi = 0 for the test Psi
+PASS (3) vacuum: curl B = 0, div B = 0
+PASS (3) witness system E for u = R e_phi / I0
+PASS (3) uniqueness: grad F x grad G = W u
+    W not identically zero: True
+PASS (3) u x B = grad(Psi)/I0   (psi = Psi/I0, so Delta^* psi = 0)
+PASS (2) Lemma A: grad F = 2 F kappa on every circular field line of I0 grad phi
+ALL OK

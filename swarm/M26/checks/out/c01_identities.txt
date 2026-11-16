@@ -1,0 +1,21 @@
+PASS N0  u(F) = B(u.B) + B.[u,B]   (curl-free B)
+PASS I1  [v,B] = grad(v.B) - 2 S_v B   (curl-free B)
+PASS I3  div[v,B] = v(div B) - B(div v)   (any fields)
+PASS I2  v(F) = 2 S_v(B,B) + 2 B.[v,B]   (any fields)
+PASS 0G-1  [w,B] = grad(w.B) + J x w - 2 S B
+PASS 0G-2  w(F) = 2 B(w.B) - 2 w.(J x B) - 2 S(B,B)
+PASS 0G-3  Lap(w.B) = J.curl w - w.curl J + w(div B) - B(div w) + 2 div(S B)
+PASS N15a  [f u, B] = f [u,B] - B(f) u
+PASS N15b  div(f u) = f div u + u(f)
+PASS curl(B x u) = B div u - u div B + [u,B]
+PASS BAC-CAB  (u.B) n - (n.B) u = B x (n x u)
+PASS (gF x gG) x u = gG (gF.u) - gF (gG.u)
+PASS T u = (u.gF)(gG x gH) + (u.gG)(gH x gF) + (u.gH)(gF x gG)
+PASS u(B(f)) - B(u(f)) = [u,B].grad f
+PASS div(grad f x grad g) = 0
+PASS d_i d_j v_k = d_i S_jk + d_j S_ik - d_k S_ij
+PASS (B.grad)B = grad(F)/2   (curl-free B)
+PASS grad(u(F)) = (Du)^T grad F + Hess(F) u
+PASS Killing field a + omega x q: strain 0
+PASS n/W . B = 1, n.gF = n.gG = 0  (n = gF x gG, W = B.n)
+ALL OK

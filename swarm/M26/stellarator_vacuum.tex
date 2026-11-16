@@ -1,0 +1,605 @@
+\documentclass[11pt]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{statement}[theorem]{Finite statement}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\renewcommand{\vec}{\boldsymbol}
+\newcommand{\B}{\vec B}
+\newcommand{\uu}{\vec u}
+\newcommand{\vv}{\vec v}
+\newcommand{\ww}{\vec w}
+\newcommand{\K}{\vec K}
+\newcommand{\ex}{\vec e_x}
+\newcommand{\ey}{\vec e_y}
+\newcommand{\ez}{\vec e_z}
+\newcommand{\epar}{\vec e_\parallel}
+\newcommand{\eperp}{\vec e_\perp}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\grad}{\nabla}
+\newcommand{\gperp}{\nabla_{\!\perp}}
+\newcommand{\Lap}{\Delta}
+\newcommand{\dv}{\operatorname{div}}
+\newcommand{\curl}{\operatorname{curl}}
+\newcommand{\sym}{\operatorname{sym}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\Ord}{O}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\sysE}{\mathcal E}
+\newcommand{\PG}{$(\mathrm{P_G})$}
+\newcommand{\Pst}{$(\mathrm P)$}
+\newcommand{\Ust}{$(\mathrm U)$}
+\newcommand{\Bst}{$(\mathrm B)$}
+\newcommand{\Sst}{$(\mathrm S)$}
+\newcommand{\Szero}{$(\mathrm{S_0})$}
+\newcommand{\Rst}{$(\mathrm R^*)$}
+\newcommand{\lane}[1]{\textsf{#1}}
+
+\title[Stellarator-symmetric quasisymmetric vacuum fields]{Stellarator-symmetric quasisymmetric vacuum fields with nested
+flux tori:\\ a conditional non-existence theorem, with complete proofs and an audit}
+\author{Lane M26 of the quasisymmetry swarm (AI-written; not yet checked by a human)}
+\date{16 November 2026. Sources: lanes X10, X27, X29, M18, M22, M24, M25 of the repository (branch \texttt{swarm}).}
+
+\begin{document}
+
+\begin{abstract}
+A vacuum magnetic field is \emph{quasisymmetric} if its strength is invariant under a divergence-free vector field
+$\uu$ that commutes with the field and spans, together with it, the tangent planes of the flux surfaces. All known
+examples have a Euclidean symmetry, and none of them has nested toroidal flux surfaces. We collect, in one place and
+with complete proofs, a chain of results obtained by several automated lanes: \emph{a stellarator-symmetric vacuum field
+with a regular quasisymmetry field and flux tori nested about a closed magnetic axis does not exist, provided a short
+list of finite algebraic statements about Taylor polynomials at one point of a symmetry line holds.} The implication is
+proved here in full (Theorems~\ref{thm:A} and~\ref{thm:B}); the finite statements are \emph{not} proved: they have been verified by exact
+computation on samples (a few of them over $\Q$, most of them modulo primes), and each is stated with its evidence. The
+document also records the result of an independent audit of the chain: one case that the summaries of the chain had
+dropped (and the additional finite statement it needs), a missing link between two families of computer models, two
+hypotheses that can be weakened, and the cases that are not covered.
+\end{abstract}
+
+\maketitle
+\tableofcontents
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+Let $\B$ be a magnetic field on a solid torus $\Omega\subset\R^3$ in magnetohydrostatic equilibrium,
+$(\curl\B)\times\B=\grad p$, $\dv\B=0$, whose flux surfaces are tori nested around one closed magnetic axis. The field is
+\emph{quasisymmetric} if in Boozer coordinates $|\B|=b(\psi,M\vartheta-N\varphi)$ for integers $(M,N)$; equivalently
+(precise statements in Section~\ref{sec:defs}) if there is a vector field $\uu$ with
+\[
+ \dv\uu=0,\qquad \B\times\uu=\grad\psi,\qquad \uu\cdot\grad|\B|=0 .
+\]
+Axisymmetric equilibria are quasisymmetric with $\uu$ a rotation field. Whether there is a quasisymmetric equilibrium
+with nested tori and \emph{no} continuous Euclidean symmetry is open (Garren and Boozer's near-axis count suggests that
+there is none). This document concerns the \emph{vacuum} case $\curl\B=0$, $p$ constant, where no solution at all is
+known, symmetric or not: a Euclidean-symmetric vacuum field has no nested flux tori about a closed axis
+(Lemma~\ref{lem:K}), so in vacuum ``non-symmetric quasisymmetric field with nested tori'' and ``quasisymmetric field with
+nested tori'' are the same question.
+
+Practical stellarator designs are \emph{stellarator-symmetric}: $\B$ changes sign under the rotation $\sigma$ by $\pi$
+about a line $l$ that crosses the magnetic axis. The points of $l$ are special: there the field strength has a critical
+point along each field line, and the Taylor coefficients of the field obey parity rules that halve the size of the
+local problem. The chain of results below uses only the Taylor expansion of the field at points of $l$.
+
+\subsection{What is proved, and what is not}
+Throughout, $\B=\grad\chi$ is a vacuum field and $\uu$ a \emph{normalised witness}: $\dv\uu=0$, $[\uu,\B]=0$,
+$\uu\cdot\B=1$ (Definition~\ref{def:witness}; Section~\ref{sec:reduction} explains how this arises from the usual
+definitions and what is lost on the way). The finite statements \PG, \Ust, \Sst, \Szero, \Rst\ are defined in
+Section~\ref{sec:finite}; each asserts that a certain system of polynomial equations in finitely many Taylor
+coefficients (an ``invariant jet'' at a point of $l$, with five real parameters $(a,h,k,r,t)$ describing its second-order
+part) has no real solution, or that every real solution satisfies two further equations.
+
+\begin{itemize}[leftmargin=2em]
+\item \textbf{Theorem~\ref{thm:A}} (elliptic axis). If the flux function $\psi$ of the witness has a definite
+ transverse Hessian on the axis, then \PG, \Ust\ and \Sst\ imply that no stellarator-symmetric vacuum field with a
+ $C^2$ normalised witness and such an axis exists.
+\item \textbf{Theorem~\ref{thm:B}} (degenerate axis allowed). If the axis is only a strict local extremum set of $\psi$,
+ and the witness is smooth, then \PG, \Ust, \Sst, \Szero\ and \Rst\ imply the same conclusion.
+\item \textbf{Corollary~\ref{cor:C}} translates this to the usual definition of quasisymmetry (a symmetry field
+ $\uu$ with $\B\times\uu=\grad\psi$, or Boozer coordinates), under two extra hypotheses that are stated explicitly:
+ $\uu\cdot\B$ is constant on the flux surfaces (automatic unless the rotational transform is rational on an open set
+ of surfaces), and $\uu$ is regular up to the axis.
+\end{itemize}
+
+\noindent\textbf{Status of each ingredient.}
+\begin{itemize}[leftmargin=2em]
+\item \emph{Proved} (hand proofs, written out here, every identity re-derived with independent computer algebra):
+ all lemmas and the two implications. Evidence level: \textsc{lemma}.
+\item \emph{Not proved}: the five finite statements. Each has been decided by exact computation on finitely many
+ parameter values or parameter families: over $\Q$ in a few cases, modulo one or two primes in most
+ (Section~\ref{sec:evidence}). Evidence level: \textsc{claim}. The statement with the weakest evidence is \PG\ (four free
+ parameters; only isolated parameter values and a few parameter lines have been computed).
+\item \emph{Therefore}: there is at present \textbf{no unconditional theorem}. A finite jet is not a field: none of the
+ computations constructs or excludes a field by itself; they enter only through the implications proved here.
+\end{itemize}
+
+\subsection{How the argument runs}
+Let $x_0$ be a point where the axis $\Gamma$ crosses the symmetry line $l$, and $I\subset l$ a small interval around it.
+Along $I$ three real-analytic functions matter: the \emph{strain} $s$ of $\uu$ (the single component of
+$\sym\grad\uu$ that parity allows on $l$), the function $g$ with $\grad G=g\,(\cdots)$ and $W=2kg$ measuring the
+independence of $F=|\B|^2$ and $G=\B\cdot\grad F$, and the turning rate $h$ of $\B$ along $l$.
+\begin{enumerate}[leftmargin=2em,label=(\arabic*)]
+\item On the axis $|\B|$ is constant and $\grad F=2F\vec\kappa\neq0$ ($\vec\kappa$ the curvature of the axis), so $F$
+ is not constant on $I$ (Lemma~\ref{lem:A}). If the transverse Hessian of $\psi$ is definite, also $W\ne0$ on the axis
+ (Lemma~\ref{lem:N}), and where $W\neq0$ the witness is $\uu=\grad F\times\grad G/W$: analytic, unique,
+ anti-invariant.
+\item If $s$ and $g$ are both not identically zero on $I$, a point of $I$ carries an invariant jet excluded by
+ \PG\ or, if $h\equiv0$ on $I$, by \Ust.
+\item If $s\equiv0$ on $I$: \Sst\ (or \Szero\ if also $g\equiv 0$) says that the quadratic part of $\uu$ at the points of
+ $I$ is that of a Killing field; the \emph{propagation lemma} (Lemma~\ref{lem:prop}) then shows that the strain of $\uu$
+ vanishes to infinite order on $I$, so $\uu$ is a Killing field (Corollary~\ref{cor:killing},
+ Proposition~\ref{prop:smoothK}). But a Killing witness makes $\psi$ a solution of
+ $\psi_{RR}-\psi_R/R+\psi_{ZZ}=0$, which has no extremum on the axis (Lemma~\ref{lem:K}).
+\item If $g\equiv0$ on $I$ and $s\not\equiv 0$: \Rst\ says that $\B$ restricted to $I$ is the restriction of a
+ helicoid field $d\,\grad\varphi+c\,\grad Z$; a rigidity lemma (Lemma~\ref{lem:S}) then shows that $\B$ \emph{is}
+ that helicoid field, whose flux surfaces are cylinders (Propositions~\ref{prop:R1},~\ref{prop:R2}).
+\end{enumerate}
+
+\subsection{Sources, and the audit}
+The statements come from the lanes named on the title page: the axis lemmas from \lane{X27}, the pointwise jet
+computations from \lane{X27}, \lane{X29}, the propagation lemma and the base case from \lane{M22}, the closing of the
+case $g\equiv0$ and Theorems 1, 2 from \lane{M24}, the reformulation on the line and the refinement \PG, \Ust, \Sst\ from
+\lane{M25}. The proofs here are written afresh and checked line by line; every identity that a proof uses was
+re-derived with new, independent scripts (\texttt{swarm/M26/checks/}, Appendix~\ref{app:checks}). The findings of the
+audit are collected in Section~\ref{sec:audit}; in brief:
+\begin{itemize}[leftmargin=2em]
+\item no error was found in the proofs of the lanes;
+\item the summaries of the chain (``\PG${}+{}$\Ust${}+{}$\Sst${}+{}$\Rst'') omit the case in which $s$ and $g$ both vanish
+ identically on the line; Theorem~\ref{thm:B} needs one more finite statement, \Szero\ (Section~\ref{sec:audit}, item A1);
+\item the computations of \lane{M25} use a different finite formulation from those of \lane{X29}, \lane{M22},
+ \lane{M24}; the implication between them that the evidence needs is proved in Proposition~\ref{prop:chionly} (item A2);
+\item analyticity of the witness, assumed in \lane{M24}'s Theorem~2, is not needed (item A3);
+\item the cases not covered are listed in Section~\ref{sec:notproved}.
+\end{itemize}
+
+\subsection{Conventions}\label{sec:conv}
+Vectors are in $\R^3$ with Cartesian coordinates $(x,y,z)$; $(D\vv)_{ij}=\partial_jv_i$;
+$S_{\vv}=\sym D\vv=\tfrac12(D\vv+D\vv^{T})$ is the \emph{strain} of $\vv$; $\vv(f)=\vv\cdot\grad f$;
+$[\uu,\B]=(\uu\cdot\grad)\B-(\B\cdot\grad)\uu$. A \emph{Killing field} is $\K(q)=\vec a+\vec\omega\times q$
+(equivalently $S_{\K}=0$ on a connected open set: differentiating $S=0$ and permuting indices gives $D^2\K=0$).
+For a field $\B$:
+\[
+ F=|\B|^2,\qquad G=\B\cdot\grad F,\qquad H=\B\cdot\grad G,\qquad W=\det(\grad F,\grad G,\B)=\B\cdot(\grad F\times\grad G).
+\]
+``Smooth'' means $C^\infty$; ``analytic'' means real-analytic. Evidence levels: \textsc{lemma} = complete hand proof
+(possibly with exact identities over $\Q$ checked by computer algebra); \textsc{claim} = exact computation modulo
+primes, validated numerics, or exact computation on samples only.
+
+\section{Definitions}\label{sec:defs}
+
+\subsection{Vacuum fields}
+A \emph{vacuum field} on an open set $N\subset\R^3$ is a vector field $\B$ with $\curl\B=0$, $\dv\B=0$. Its components
+are harmonic, so $\B$ is real-analytic, and so are $F,G,H,W$. Locally $\B=\grad\chi$ with $\Lap\chi=0$; on a solid
+torus $\chi$ is in general multivalued, but $\B$ and all quantities below are single-valued.
+
+\subsection{Quasisymmetry: three forms}\label{sec:qsforms}
+\begin{definition}[weak witness]\label{def:weak}
+Let $\B$ be a vacuum field on $N$ and $\psi$ a function on $N$. A \emph{weak witness} for $(\B,\psi)$ is a $C^1$ vector
+field $\uu$ on $N$ with
+\begin{equation}\label{eq:weak}
+ \dv\uu=0,\qquad \B\times\uu=\grad\psi,\qquad \uu(F)=0 .
+\end{equation}
+\end{definition}
+Then $\B\cdot\grad\psi=\uu\cdot\grad\psi=0$: where $\grad\psi\neq0$, $\B$ and $\uu$ span the tangent planes of the level
+sets of $\psi$ (the flux surfaces). This is the ``symmetry field'' form of quasisymmetry
+\cite{BKM20,RHB20}; for equilibria with pressure one takes $\psi=p$.
+
+\begin{definition}[normalised witness]\label{def:witness}
+A \emph{normalised witness} for a vacuum field $\B$ on $N$ is a $C^1$ vector field $\uu$ on $N$ with
+\begin{equation}\label{eq:E}
+ \dv\uu=0,\qquad [\uu,\B]=0,\qquad \uu\cdot\B=1 .
+\end{equation}
+With a local potential, the \emph{witness system} $\sysE$ for the pair $(\chi,\uu)$ is
+\[
+ \sysE:\qquad \Lap\chi=0,\quad \dv\uu=0,\quad [\uu,\grad\chi]=0,\quad \uu\cdot\grad\chi=1 .
+\]
+Its \emph{flux function} is a function $\psi$ with $\grad\psi=\B\times\uu$ (it exists locally because
+$\curl(\B\times\uu)=\B\,\dv\uu-\uu\,\dv\B+[\uu,\B]=0$).
+\end{definition}
+A normalised witness is a weak witness for its flux function, by Lemma~\ref{lem:id}\,(a) below ($\uu(F)=0$). The
+converse direction and the relation to Boozer coordinates are the subject of Section~\ref{sec:reduction}: a weak witness
+$\uu$ for which $C:=\uu\cdot\B$ is non-zero and constant on the flux surfaces gives the normalised witness $\uu/C$.
+The system $\sysE$ is invariant under isometries of $\R^3$ (proper or not), under the dilations
+$(\chi,\uu)(q)\mapsto(\lambda^{-1}\chi(\lambda q),\uu(\lambda q))$, and under
+$(\chi,\uu)\mapsto(\chi/\mu,\mu\uu)$, $\mu\ne0$.
+
+\begin{definition}[Boozer form]\label{def:boozer}
+Suppose that on $N\setminus\Gamma$ there are Boozer coordinates $(\psi_t,\vartheta,\varphi)$ for a vacuum field:
+$\B=\grad\psi_t\times\grad\vartheta+\iota(\psi_t)\grad\varphi\times\grad\psi_t=G_0\grad\varphi+K\grad\psi_t$
+with a constant $G_0$ (the covariant $\vartheta$-component vanishes in vacuum). The field is \emph{quasisymmetric in the
+Boozer sense} with helicity $(M,N)\in\mathbb Z^2\setminus\{0\}$ if $|\B|=b(\psi_t,M\vartheta-N\varphi)$.
+\end{definition}
+
+\subsection{The axis and the flux tori}
+\begin{definition}\label{def:axis}
+Let $\B$ be a vacuum field with a normalised witness $\uu$ on an open set $N$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item A \emph{closed axis} is an embedded closed $C^2$ curve $\Gamma\subset N$ such that on $\Gamma$: $\B\neq0$, $\B$
+ is tangent to $\Gamma$, and $\uu\times\B=0$. Then $\grad\psi=0$ on $\Gamma$, $\psi$ is constant on $\Gamma$, and
+ $\psi$ is single-valued on a tubular neighbourhood of $\Gamma$ (its period around $\Gamma$ is
+ $\oint_\Gamma\grad\psi\cdot d\vec x=0$).
+\item The \emph{transverse Hessian} $Q$ of $\psi$ at a point of $\Gamma$ is the restriction of $\Hess\psi$ to the
+ normal plane of $\Gamma$ (the tangent of $\Gamma$ is in the kernel of $\Hess\psi$, because $\grad\psi=0$ along
+ $\Gamma$). The axis is \emph{elliptic} if $Q$ is definite at every point of $\Gamma$.
+\item The flux surfaces are \emph{nested about $\Gamma$} if $\Gamma$ is a strict local extremum set of $\psi$:
+ there is a neighbourhood $N'$ of $\Gamma$ with $\psi\ne\psi(\Gamma)$ on $N'\setminus\Gamma$. They are
+ \emph{regular} if moreover $\grad\psi\neq0$ on $N'\setminus\Gamma$.
+\end{enumerate}
+\end{definition}
+\begin{remark}\label{rem:tori}
+(i) An elliptic axis is a strict local extremum set with $\grad\psi\neq0$ nearby, so (b) implies (c) with regularity.
+(ii) If the flux surfaces are regular and nested about $\Gamma$, then for small $\varepsilon$ the level sets
+$\{\psi=c\}$, $0<|c-\psi(\Gamma)|<\varepsilon$, in the connected component $N''$ of
+$\{|\psi-\psi(\Gamma)|<\varepsilon\}$ containing $\Gamma$ are connected compact surfaces carrying the nowhere vanishing
+tangent field $\B$, hence tori: $\psi$ is a proper submersion of $N''\setminus\Gamma$ onto an interval, so a fibre
+bundle, and its fibre is connected because $N''\setminus\Gamma$ is. This is the hypothesis of the question (``flux
+surfaces continuously nested around one closed axis''); the theorems use only (c).
+(iii) In a normal plane of $\Gamma$ at a point $x_0$, a strict local extremum set means: $\psi-\psi(\Gamma)$ has one
+sign on a punctured neighbourhood of $x_0$ in the plane (a punctured disc is connected).
+\end{remark}
+
+\subsection{Stellarator symmetry}
+Let $l$ be a straight line and $\sigma$ the rotation by $\pi$ about $l$; in coordinates with $l$ the $x$-axis,
+$\sigma(x,y,z)=(x,-y,-z)$. For a vector field $\vv$, $(\sigma_*\vv)(q)=D\sigma\,\vv(\sigma^{-1}q)$.
+\begin{definition}\label{def:stell}
+A vacuum field $\B$ on a $\sigma$-invariant open set $N$ is \emph{stellarator-symmetric about $l$} if
+$\sigma_*\B=-\B$, i.e.\ $B_x(\sigma q)=-B_x(q)$, $B_y(\sigma q)=B_y(q)$, $B_z(\sigma q)=B_z(q)$. A pair $(\B,\uu)$ is
+stellarator-symmetric if moreover $\sigma_*\uu=-\uu$.
+\end{definition}
+In cylindrical coordinates $(R,\phi,Z)$ with $l=\{\phi=0,Z=0\}$ this is the usual definition
+$B_R(R,-\phi,-Z)=-B_R(R,\phi,Z)$, $B_\phi(R,-\phi,-Z)=B_\phi(R,\phi,Z)$, $B_Z(R,-\phi,-Z)=B_Z(R,\phi,Z)$.
+\begin{lemma}\label{lem:stell}
+Let $\B$ be stellarator-symmetric about $l$ on $N$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item $F\circ\sigma=F$, $G\circ\sigma=-G$, $H\circ\sigma=H$, $W\circ\sigma=W$. On $l\cap N$: $\B\perp l$, $G=0$,
+ $\grad F\parallel l$, $\grad G\perp l$.
+\item If $V\subset N$ is $\sigma$-invariant, simply connected and meets $l$ in a connected set containing a point $p$,
+ the potential $\chi$ on $V$ with $\chi(p)=0$ satisfies $\chi\circ\sigma=-\chi$.
+\item If $\uu$ is a normalised witness on $N$, so is $-\sigma_*\uu$, and so is the anti-invariant field
+ $\tfrac12(\uu-\sigma_*\uu)$; its flux function is $\tfrac12(\psi+\psi\circ\sigma)$.
+\item If a closed curve $\Gamma$ is tangent to $\B$, $\B\ne0$ on $\Gamma$ and $\sigma(\Gamma)=\Gamma$, then $\Gamma$
+ meets $l$ in exactly two points, and crosses $l$ orthogonally there.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) $F\circ\sigma=|D\sigma\B\circ\sigma|^2=|\B|^2$. For a function $f$ with $f\circ\sigma=\epsilon f$:
+$(\B\cdot\grad f)\circ\sigma=\B(\sigma q)\cdot D\sigma\grad(f\circ\sigma)(q)\,\epsilon^{-1}\cdot\epsilon^2$; more simply,
+$\grad(f\circ\sigma)=D\sigma(\grad f)\circ\sigma$ and $\B\circ\sigma=-D\sigma\B$ give
+$(\B\cdot\grad f)\circ\sigma=-\B\cdot\grad(f\circ\sigma)=-\epsilon\,\B\cdot\grad f$. So $G$ is odd and $H$ even.
+$W\circ\sigma=\det(D\sigma\grad F,-D\sigma\grad G,-D\sigma\B)=\det(D\sigma)\,W=W$. On $l$ the fixed vectors of
+$D\sigma$ are parallel to $l$ and the vectors with $D\sigma\vv=-\vv$ are perpendicular to $l$: $\B=-D\sigma\B$,
+$\grad F=D\sigma\grad F$, $\grad G=-D\sigma\grad G$ there, and $G=-G$.
+(b) $\grad(\chi\circ\sigma+\chi)=D\sigma\,\B\circ\sigma+\B=0$, so $\chi\circ\sigma+\chi$ is constant on $V$, equal to
+$2\chi(p)=0$.
+(c) $\sigma_*$ preserves divergence, brackets and scalar products, and $\sigma_*\B=-\B$: $[-\sigma_*\uu,\B]=
+\sigma_*[\uu,\B]=0$, $(-\sigma_*\uu)\cdot\B=(\uu\cdot\B)\circ\sigma^{-1}=1$. The system~\eqref{eq:E} is affine in
+$\uu$, so the mean of two normalised witnesses is one. $\B\times(-\sigma_*\uu)=\sigma_*(\B\times\uu)=
+D\sigma(\grad\psi)\circ\sigma^{-1}=\grad(\psi\circ\sigma^{-1})$.
+(d) $\sigma|_\Gamma$ is a homeomorphism of a circle that reverses the direction of $\B$, hence the orientation; an
+orientation-reversing homeomorphism of the circle has exactly two fixed points. Fixed points of $\sigma$ lie on
+$l$, and $\B\perp l$ there.
+\end{proof}
+
+\subsection{Orders along a line}\label{sec:orders}
+Let $l$ be the $x$-axis, $\rho=(y^2+z^2)^{1/2}$, $w=y+iz$. For a smooth function (or field) $f$ near a segment of
+$l$ and an integer $m\ge0$, \emph{$f=\Ord(\rho^m)$ on $l$} means that $f$ and all its derivatives of order $<m$ vanish
+on $l$. Then
+\[
+ f=[f]_m+\Ord(\rho^{m+1}),\qquad [f]_m(x;y,z)=\sum_{i+j=m}\frac{\partial_y^i\partial_z^jf(x,0,0)}{i!\,j!}\,y^iz^j ,
+\]
+the \emph{normal part of degree $m$}: a homogeneous polynomial of degree $m$ in $(y,z)$ with coefficients smooth in
+$x$. The rules are: $\partial_x$ preserves the order; $\partial_y,\partial_z$ lower it by one and
+$[\partial_yf]_{m-1}=\partial_y[f]_m$; the order of a product is the sum of the orders and the leading parts multiply.
+$\gperp=(\partial_y,\partial_z)$, $\Lap_\perp=\partial_y^2+\partial_z^2$. A function is \emph{flat} on $l$ if it is
+$\Ord(\rho^m)$ for every $m$.
+
+\section{Identities}\label{sec:identities}
+
+All identities of this section are checked for generic functions in \texttt{checks/c01\_identities.py}.
+
+\begin{lemma}\label{lem:id}
+Let $\B$ be a $C^2$ field and $\uu,\vv$ be $C^1$ fields on an open set. With $F=|\B|^2$:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item if $\curl\B=0$:\quad $\uu(F)=\B\cdot\grad(\uu\cdot\B)+\B\cdot[\uu,\B]$;
+\item if $\curl\B=0$:\quad $[\vv,\B]=\grad(\vv\cdot\B)-2S_{\vv}\B$;
+\item $\vv(F)=2S_{\vv}(\B,\B)+2\B\cdot[\vv,\B]$;
+\item $\dv[\vv,\B]=\vv(\dv\B)-\B(\dv\vv)$ \quad($\vv\in C^2$);
+\item $\uu(\B(f))-\B(\uu(f))=[\uu,\B](f)$ for $f\in C^2$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(b) $\partial_i(v_jB_j)-(\partial_iv_j+\partial_jv_i)B_j=v_j\partial_iB_j-B_j\partial_jv_i
+=v_j\partial_jB_i-B_j\partial_jv_i$, using $\partial_iB_j=\partial_jB_i$.
+(c) $\B\cdot[\vv,\B]=v_jB_i\partial_jB_i-B_iB_j\partial_jv_i=\tfrac12\vv(F)-S_{\vv}(\B,\B)$.
+(a) By (b) and (c), $\uu(F)=2S_{\uu}(\B,\B)+2\B\cdot[\uu,\B]$ and $\B\cdot[\uu,\B]=\B\cdot\grad(\uu\cdot\B)-2S_{\uu}(\B,\B)$;
+eliminate $S_{\uu}(\B,\B)$. (d) and (e) are the usual properties of the Lie bracket.
+\end{proof}
+
+\begin{corollary}\label{cor:uF}
+Let $\uu$ be a normalised witness of a vacuum field $\B$ (Definition~\ref{def:witness}). Then
+\[
+ \uu(F)=0,\qquad \uu(G)=0,\qquad \uu(H)=0,\qquad S_{\uu}\B=0 .
+\]
+\end{corollary}
+\begin{proof}
+$\uu(F)=0$ by Lemma~\ref{lem:id}\,(a). Then $\uu(G)=\uu(\B(F))=\B(\uu(F))+[\uu,\B](F)=0$ by (e), and likewise
+$\uu(H)=0$. $S_{\uu}\B=0$ by (b).
+\end{proof}
+
+\begin{lemma}[the witness is unique where $W\neq0$]\label{lem:unique}
+Let $\uu$ be a normalised witness of a vacuum field $\B$ on $N$. Then
+\[
+ \grad F\times\grad G=W\,\uu\qquad\text{on }N .
+\]
+Hence: (a) on the open set $\{W\neq0\}$, $\uu=\grad F\times\grad G/W$ is real-analytic and is the only normalised
+witness; two normalised witnesses of $\B$ on $N$ coincide on the closure of $\{W\ne0\}$ in $N$.
+(b) $W\equiv0$ on an open set if and only if $\grad F\times\grad G\equiv0$ there.
+(c) If $\B$ is stellarator-symmetric about $l$, then $\sigma_*\uu=-\uu$ on the closure of $\{W\neq0\}$.
+\end{lemma}
+\begin{proof}
+Put $\vec n=\grad F\times\grad G$. For any three vectors,
+$(\uu\cdot\B)\,\vec n-(\vec n\cdot\B)\,\uu=\B\times(\vec n\times\uu)$, and
+$\vec n\times\uu=\grad G\,(\grad F\cdot\uu)-\grad F\,(\grad G\cdot\uu)=0$ by Corollary~\ref{cor:uF}. With $\uu\cdot\B=1$
+and $\vec n\cdot\B=W$ this is the claim. (a), (b) follow ($\uu\neq0$ because $\uu\cdot\B=1$). (c) $-\sigma_*\uu$ is a
+normalised witness (Lemma~\ref{lem:stell}\,(c)) and $\{W\ne0\}$ is $\sigma$-invariant (Lemma~\ref{lem:stell}\,(a)).
+\end{proof}
+
+\begin{definition}\label{def:VB}
+For a vector field $\B$, $V(\B)$ is the linear space of $C^2$ fields $\vv$ with $\dv\vv=0$ and $S_{\vv}\B=0$.
+\end{definition}
+$V(\B)$ contains every Killing field, and every normalised witness of a vacuum field $\B$ (Corollary~\ref{cor:uF}).
+
+\begin{lemma}[three facts about $V(\B)$; \lane{M22}, Lemma~0]\label{lem:VB}
+Let $\B$ be a vacuum field, $\vv\in V(\B)$ and $f=\vv\cdot\B$. Then
+\[
+ \text{(F1)}\ \ [\vv,\B]=\grad f,\qquad \text{(F2)}\ \ \Lap f=0,\qquad \text{(F3)}\ \ \vv(F)=2\,\B(f).
+\]
+\end{lemma}
+\begin{proof}
+(F1) is Lemma~\ref{lem:id}\,(b). (F2): $\Lap f=\dv[\vv,\B]=\vv(\dv\B)-\B(\dv\vv)=0$ by (d). (F3): by (c),
+$\vv(F)=2\B\cdot[\vv,\B]=2\B(f)$.
+\end{proof}
+For a normalised witness $f=1$; for a Killing field $\K$ that is not a symmetry of $\B$, $f=\K\cdot\B$ is a non-constant
+harmonic function.
+
+\section{From the usual definitions to the normalised witness}\label{sec:reduction}
+
+This section is not used in the proofs of Theorems~\ref{thm:A} and~\ref{thm:B}; it explains which fields those
+theorems are about (Corollary~\ref{cor:C}).
+
+\begin{proposition}[Boozer form $\Rightarrow$ weak witness]\label{prop:boozer}
+In the situation of Definition~\ref{def:boozer} let $\vec e_\vartheta=\partial\vec x/\partial\vartheta$,
+$\vec e_\varphi=\partial\vec x/\partial\varphi$ and $\uu:=N\vec e_\vartheta+M\vec e_\varphi$. Then
+\[
+ \dv\uu=0,\qquad \uu(|\B|)=0,\qquad \B\times\uu=(\iota M-N)\,\grad\psi_t,\qquad \uu\cdot\B=MG_0 .
+\]
+So $\uu$ is a weak witness for the flux function $\psi=\int(\iota M-N)\,d\psi_t$, with $C=\uu\cdot\B=MG_0$ constant.
+\end{proposition}
+\begin{proof}
+Let $\sqrt g=(\grad\psi_t\times\grad\vartheta\cdot\grad\varphi)^{-1}$. Then
+$\grad\psi_t\times\grad\vartheta=\vec e_\varphi/\sqrt g$, $\grad\varphi\times\grad\psi_t=\vec e_\vartheta/\sqrt g$,
+$\vec e_\vartheta\times\vec e_\varphi=\sqrt g\,\grad\psi_t$, so $\B=(\vec e_\varphi+\iota\vec e_\vartheta)/\sqrt g$, and
+$|\B|^2=\B\cdot(G_0\grad\varphi+K\grad\psi_t)=G_0/\sqrt g$. Thus $\sqrt g=G_0/|\B|^2$ is a function of
+$(\psi_t,M\vartheta-N\varphi)$, which the derivation $\uu=N\partial_\vartheta+M\partial_\varphi$ annihilates:
+$\uu(|\B|)=0$ and $\dv\uu=(\sqrt g)^{-1}(\partial_\vartheta(\sqrt gN)+\partial_\varphi(\sqrt gM))=\uu(\sqrt g)/\sqrt g=0$.
+Further $\B\times\uu=(\sqrt g)^{-1}(N\vec e_\varphi\times\vec e_\vartheta+\iota M\vec e_\vartheta\times\vec e_\varphi)
+=(\iota M-N)\grad\psi_t$ and $\uu\cdot\B=(N\vec e_\vartheta+M\vec e_\varphi)\cdot(G_0\grad\varphi+K\grad\psi_t)=MG_0$.
+\end{proof}
+\begin{remark}\label{rem:boozer}
+(i) $G_0\ne0$: otherwise $\B=\grad\chi$ with $\chi$ single-valued on a compact invariant torus, which is impossible
+because $\B\cdot\grad\chi=|\B|^2>0$ there.
+(ii) $M=0$ (quasi-poloidal symmetry) gives $C\equiv0$: there is no normalised witness; this case is excluded near an
+elliptic axis by Lemma~\ref{lem:Cnonzero}.
+(iii) $M\neq0$: $\uu/(MG_0)$ is a normalised witness with flux function $\tilde\psi=\int(\iota M-N)\,d\psi_t/(MG_0)$.
+Its transverse Hessian on the axis is $(\iota(0)M-N)/(MG_0)$ times that of $\psi_t$: the axis is elliptic for
+$\tilde\psi$ iff it is elliptic for the toroidal flux and $\iota(0)\neq N/M$ (Theorem~\ref{thm:A}). If $\iota(0)=N/M$ but
+$\iota\not\equiv N/M$ near the axis, the axis is still a strict extremum set of $\tilde\psi$ (Theorem~\ref{thm:B}).
+If $\iota\equiv N/M$, then $\uu\parallel\B$ and $|\B|$ is constant along the field lines; a vacuum field with this
+property on a connected open set is a helicoid field (\lane{C7}, \texttt{swarm/C7/resonant\_vacuum\_lemma.md}; not
+re-proved here), so it has no flux tori.
+(iv) Boozer coordinates are singular on the axis. Theorems~\ref{thm:A},~\ref{thm:B} require the witness to be $C^2$,
+resp.\ smooth, in a full neighbourhood of the axis; by Lemma~\ref{lem:norm}\,(b) this is a condition on the flux label
+$\tilde\psi$: $\grad\tilde\psi$ must be $C^2$, resp.\ smooth, across the axis.
+\end{remark}
+
+\begin{lemma}[weak witness $\Rightarrow$ normalised witness]\label{lem:norm}
+Let $\uu$ be a weak witness for $(\B,\psi)$ on $N$, $\B$ a vacuum field without zeros, and $C:=\uu\cdot\B$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item $[\uu,\B]=0$ and $\B(C)=0$.
+\item $\uu=(C\,\B+\grad\psi\times\B)/F$.
+\item If $C$ has no zeros and $\uu(C)=0$, then $\tilde\uu:=\uu/C$ is a normalised witness, with
+ $\B\times\tilde\uu=\grad\psi/C$, and $\tilde\uu$ is as regular as $\uu$.
+\item $\uu(C)=0$ holds if $C$ is constant on each level set of $\psi$ and $\{\grad\psi\ne0\}$ is dense. $C$ is constant
+ on every compact level set on which a field line of $\B$ is dense; so it suffices that such level sets are dense.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) $0=\curl\grad\psi=\curl(\B\times\uu)=\B\,\dv\uu-\uu\,\dv\B+[\uu,\B]=[\uu,\B]$; then Lemma~\ref{lem:id}\,(a) and
+$\uu(F)=0$ give $\B(C)=0$. (b) $\B\times\grad\psi=\B\times(\B\times\uu)=C\B-F\uu$.
+(c) $[\uu/C,\B]=[\uu,\B]/C-\B(1/C)\,\uu=0$, $\dv(\uu/C)=-\uu(C)/C^2=0$, $(\uu/C)\cdot\B=1$.
+(d) Where $\grad\psi\ne0$, $\grad C\parallel\grad\psi$ and $\uu\cdot\grad\psi=0$; by continuity $\uu(C)=0$ everywhere.
+The second statement follows from $\B(C)=0$ and continuity.
+\end{proof}
+If all field lines are closed on an open set of flux surfaces, $C$ need not be constant on them, and no normalised
+witness need exist: this is the class called (c) in the repository's reports; it is outside this document
+(Section~\ref{sec:notproved}).
+
+\begin{lemma}[$C\neq0$ on an elliptic axis; \lane{L4} Lemma~2, \lane{X10} Theorem~3]\label{lem:Cnonzero}
+Let $\Gamma$ be an embedded closed $C^2$ curve, $\B$ a vacuum field near $\Gamma$ with $\B\neq0$ tangent to $\Gamma$,
+$\psi\in C^2$ with $\grad\psi=0$ on $\Gamma$ and definite transverse Hessian $Q$ on $\Gamma$, and $\uu$ a weak
+witness for $(\B,\psi)$ near $\Gamma$ such that $C=\uu\cdot\B$ is constant on each level set of $\psi$ near $\Gamma$.
+Then $C$ is a non-zero constant on $\Gamma$.
+\end{lemma}
+\begin{proof}
+On $\Gamma$, $\B\times\uu=0$, so $\uu=\vartheta\B$ with $\vartheta=C/F$. As in the proof of Lemma~\ref{lem:A} below,
+$[\uu,\B]=0$ gives $\B(\vartheta)=0$ on $\Gamma$: $\vartheta$ is constant on $\Gamma$. Suppose $\vartheta=0$, so
+$\uu=0$ and $C=0$ on $\Gamma$. Fix $x\in\Gamma$; let $\vec t=\B/b$, $b=|\B(x)|$, $P$ the normal plane, $Jw=\vec t\times w$
+for $w\in P$, and $L=D\uu(x)$; $L\vec t=0$.
+
+\emph{$dC(x)=0$.} Let $\vec e\in P$ be a unit vector and $\tau>0$ small. Since $Q$ is definite, $\psi-\psi(\Gamma)$ has
+one sign near $x$ in $P\setminus\{x\}$, and there is $\tau'>0$, $\tau'=\tau(1+o(1))$, with
+$\psi(x-\tau'\vec e)=\psi(x+\tau\vec e)$. These two points lie on one level set of $\psi$ (the level sets near $\Gamma$
+are connected, Remark~\ref{rem:tori}), so $C(x+\tau\vec e)=C(x-\tau'\vec e)$, i.e.\
+$\tau\,dC(x)\vec e+o(\tau)=-\tau'\,dC(x)\vec e+o(\tau)$. Hence $dC(x)\vec e=0$; also $dC(x)\vec t=0$.
+
+\emph{Consequences.} Differentiating $\B\times\uu=\grad\psi$ at $x$ in a direction $r\in P$ (with $\uu(x)=0$):
+$b\,J(Lr)_\perp=Qr$, so $(Lr)_\perp=-JQr/b$; differentiating $C=\uu\cdot\B$: $0=dC(x)r=(Lr)\cdot\B$. So $L$ maps $P$
+bijectively onto $P$. Differentiating $\uu(F)=0$ at $x$: $(Lr)\cdot\grad F(x)=0$ for all $r\in P$, so
+$\grad F(x)\perp P$. For a vacuum field $(\B\cdot\grad)\B=\grad F/2$, and along $\Gamma$
+$(\B\cdot\grad)\B=b\,(b\vec t)'=bb'\vec t+b^2\vec\kappa$ (derivative with respect to arclength, $\vec\kappa$ the
+curvature vector). So $\vec\kappa(x)=0$. This holds for every $x\in\Gamma$: $\Gamma$ is a straight line, which is not
+closed.
+\end{proof}
+
+\section{The magnetic axis}\label{sec:axis}
+
+In this section $\Gamma$ is an embedded closed $C^2$ curve and $\B$ a vacuum field on a neighbourhood of $\Gamma$ with
+$\B\ne0$ on $\Gamma$ and $\B$ tangent to $\Gamma$. For $x\in\Gamma$: $\vec t=\B/|\B|$, $P$ = normal plane,
+$J:P\to P$, $Jw=\vec t\times w$ (so $J^2=-1$, $J^T=-J$, and $\vec t\cdot(w_1\times w_2)=(Jw_1)\cdot w_2$ for $w_i\in P$).
+
+\begin{lemma}[\lane{X27}, Lemma A]\label{lem:A}
+Let $\uu$ be a $C^1$ field near $\Gamma$ with $[\uu,\B]=0$, $\uu(F)=0$, and $\uu=\vartheta\B$ on $\Gamma$ with a function
+$\vartheta$ without zeros. Then $\vartheta$ and $F$ are constant on $\Gamma$, $F=F_0>0$, and
+\[
+ \grad F=2F_0\,\vec\kappa\neq0\qquad\text{at every point of }\Gamma,
+\]
+where $\vec\kappa$ is the curvature vector of $\Gamma$. In particular $\grad F$ is normal to $\Gamma$, and the curvature
+of $\Gamma$ has no zeros. For a normalised witness on a closed axis (Definition~\ref{def:axis}) the hypotheses hold with
+$\vartheta=1/F_0$.
+\end{lemma}
+\begin{proof}
+On $\Gamma$, $(\uu\cdot\grad)\B=\vartheta(\B\cdot\grad)\B$, and $(\B\cdot\grad)\uu$ is a derivative along $\Gamma$, where
+$\uu=\vartheta\B$: $(\B\cdot\grad)\uu=\B(\vartheta)\B+\vartheta(\B\cdot\grad)\B$. So $0=[\uu,\B]=-\B(\vartheta)\B$ and
+$\vartheta$ is constant on the connected curve $\Gamma$. Then $0=\uu(F)=\vartheta\B(F)$: $F$ is constant on $\Gamma$.
+
+Differentiating the identity $\uu(F)=0$ (valid near $\Gamma$): $(D\uu)^T\grad F+\Hess(F)\uu=0$. On $\Gamma$,
+$\Hess(F)\uu=\vartheta(\B\cdot\grad)\grad F$. So $\vec q:=\grad F$ restricted to an integral curve
+$\tau\mapsto\gamma(\tau)$ of $\B$ in $\Gamma$ solves the linear homogeneous equation
+$d\vec q/d\tau=-\vartheta^{-1}(D\uu)^T\vec q$ with continuous coefficients. If $\vec q$ vanished at one point of
+$\Gamma$, it would vanish on $\Gamma$.
+
+For a vacuum field $(\B\cdot\grad)\B=\grad F/2$; on $\Gamma$, $\B=\sqrt{F_0}\,\vec t$ with constant $F_0$, so
+$(\B\cdot\grad)\B=F_0\vec\kappa$. Hence $\grad F=2F_0\vec\kappa$ on $\Gamma$. If this vanished identically, $\Gamma$
+would be a straight line.
+
+For a normalised witness on a closed axis, $\uu\times\B=0$ and $\uu\cdot\B=1$ give $\uu=\B/F$ on $\Gamma$, and
+$[\uu,\B]=0$, $\uu(F)=0$ hold by definition and Corollary~\ref{cor:uF}; $F$ is then constant, so $\vartheta=1/F_0$.
+\end{proof}
+
+\begin{lemma}[\lane{X27}, Lemma B]\label{lem:Bx27}
+In the situation of Lemma~\ref{lem:A} let $\psi\in C^2$ with $\grad\psi=\B\times\uu$ near $\Gamma$, and $Q$ its
+transverse Hessian on $\Gamma$. Then on $\Gamma$
+\[
+ \grad G=-\frac{1}{\vartheta\sqrt{F_0}}\;Q\,J\,\grad F .
+\]
+\end{lemma}
+\begin{proof}
+Put $\vv=\uu-\vartheta\B$ with the constant $\vartheta$ of Lemma~\ref{lem:A}. Then $\vv=0$ on $\Gamma$,
+$\vv(F)=-\vartheta G$ and $\B\times\vv=\grad\psi$ near $\Gamma$. Differentiate at $x\in\Gamma$, using $\vv(x)=0$:
+\[
+ (D\vv)^T\grad F=-\vartheta\,\grad G,\qquad \B\times(D\vv\,r)=\Hess\psi\,r\quad(r\in\R^3).
+\]
+$D\vv\,\vec t=0$ because $\vv=0$ along $\Gamma$. For $r\in P$ the second identity reads $\sqrt{F_0}\,J(D\vv\,r)_\perp=Qr$,
+i.e.\ $(D\vv\,r)_\perp=-JQr/\sqrt{F_0}$. Since $\grad F\in P$ (Lemma~\ref{lem:A}), for $r\in P$:
+$r\cdot(D\vv)^T\grad F=(D\vv\,r)_\perp\cdot\grad F=-(JQr)\cdot\grad F/\sqrt{F_0}=r\cdot QJ\grad F/\sqrt{F_0}$, and
+$\vec t\cdot(D\vv)^T\grad F=(D\vv\,\vec t)\cdot\grad F=0$. So $(D\vv)^T\grad F=QJ\grad F/\sqrt{F_0}$.
+\end{proof}
+
+\begin{lemma}[\lane{M24}, Lemma N\,(a)]\label{lem:N}
+In the situation of Lemma~\ref{lem:Bx27}, on $\Gamma$
+\[
+ W=-\vartheta^{-1}\,(J\grad F)\cdot Q\,(J\grad F).
+\]
+In particular, if $Q$ is definite at $x\in\Gamma$ then $W(x)\neq0$.
+\end{lemma}
+\begin{proof}
+$W=\B\cdot(\grad F\times\grad G)=\sqrt{F_0}\,(J\grad F)\cdot\grad G$, since $\grad F,\grad G\in P$; insert
+Lemma~\ref{lem:Bx27}. $J\grad F\neq0$ by Lemma~\ref{lem:A}.
+\end{proof}
+The formulas of Lemmas~\ref{lem:Bx27} and~\ref{lem:N} are checked on an axisymmetric field with an arbitrary polynomial
+flux function in \texttt{checks/c02\_axis.py} (there with the opposite sign convention $\grad\psi=\uu\times\B$).
+
+\begin{lemma}[a Killing witness has no extremal flux surface; \lane{M24}, Lemma K]\label{lem:K}
+Let $\B$ be a vacuum field with a normalised witness $\uu$ on a neighbourhood $N_1$ of a closed axis $\Gamma$, and
+suppose that $\uu$ is a Killing field on $N_1$. Then $\uu$ is a rotation field about a line $A$, $\Gamma$ is a circle
+about $A$, and in cylindrical coordinates $(R,\phi,Z)$ about $A$ the flux function is a function of $(R,Z)$ near
+$\Gamma$ with
+\[
+ \Delta^*\psi:=\psi_{RR}-\psi_R/R+\psi_{ZZ}=0 .
+\]
+Consequently $\Gamma$ is not a strict local extremum set of $\psi$; in particular the axis is not elliptic.
+\end{lemma}
+\begin{proof}
+$\uu=\vec a+\vec\omega\times q$. On $\Gamma$, $\uu=\B/F$ is tangent and non-zero, so $\Gamma$ is a closed orbit of
+$\uu$. A translation ($\vec\omega=0$) and a screw motion ($\vec a\cdot\vec\omega\neq0$) have no closed orbits; so
+$\uu=\omega\,\partial_\phi=\omega R\,\vec e_\phi$ is a rotation field about a line $A$, $\omega\ne0$, and $\Gamma$ is
+a circle $R=R_0,Z=Z_0$, $R_0>0$. Let $D$ be a small disc around $P_0=(R_0,Z_0)$ in a meridional half-plane; the solid
+torus $D\times S^1$ lies in $N_1$ and is invariant under the rotations.
+$[\uu,\B]=0$ says that the cylindrical components $(B_R,B_\phi,B_Z)$ do not depend on $\phi$. Then $\dv\B=0$ reads
+$\partial_R(RB_R)+\partial_Z(RB_Z)=0$, so there is $\Psi(R,Z)$ on $D$ with $RB_R=-\Psi_Z$, $RB_Z=\Psi_R$, and
+$(\curl\B)_\phi=\partial_ZB_R-\partial_RB_Z=-\Delta^*\Psi/R=0$. Finally
+$\B\times\uu=\omega R\,(B_R\vec e_Z-B_Z\vec e_R)=-\omega\grad\Psi$, so $\psi=-\omega\Psi+\text{const}$ and
+$\Delta^*\psi=0$ on $D$.
+
+$\Delta^*$ is uniformly elliptic on $D$ with bounded coefficients and no zeroth-order term, so by the strong maximum
+principle a solution with a local extremum at the interior point $P_0$ is constant near $P_0$. If $\Gamma$ were a strict
+local extremum set of $\psi$, then $\psi|_D$ would have a strict local extremum at $P_0$
+(Remark~\ref{rem:tori}\,(iii); $D$ is a normal plane of $\Gamma$): contradiction.
+\end{proof}
+
+\begin{lemma}[rank two near the axis]\label{lem:rank}
+Let $\B$ be a vacuum field with a $C^1$ normalised witness $\uu$ on a neighbourhood of a closed axis $\Gamma$, and
+suppose that the flux surfaces are regular and nested about $\Gamma$ (Definition~\ref{def:axis}\,(c)). Then $W$ does not
+vanish identically on any neighbourhood of $\Gamma$.
+\end{lemma}
+This is the special case that is needed here of \lane{X10}'s theorem that $dF\wedge dG\not\equiv0$ for vacuum
+quasisymmetric fields on toroidal shells; near an axis the proof is short.
+\begin{proof}
+Suppose $W\equiv0$ on a connected neighbourhood $N_1$ of $\Gamma$. By Lemma~\ref{lem:unique},
+$\grad F\times\grad G\equiv0$ on $N_1$. By Lemma~\ref{lem:A}, $F=F_0$ and $G=\B(F)=0$ on $\Gamma$, and $\grad F\neq0$ on
+$\Gamma$.
+
+\emph{Step 1: $G=\phi\circ F$ near $\Gamma$.} Each $x\in\Gamma$ has a neighbourhood $V_x$ with analytic coordinates
+$(F,y_1,y_2)$ onto a box; there $dG\wedge dF=0$ makes $G$ a function of $F$ alone, $G=\phi_x(F)$, $\phi_x$ analytic on
+an interval around $F_0$. If $V_x\cap V_{x'}$ contains a point of $\Gamma$, then $F(V_x\cap V_{x'})$ contains a
+neighbourhood of $F_0$, on which $\phi_x=\phi_{x'}$. Covering $\Gamma$ by finitely many such sets, consecutive ones
+overlapping on $\Gamma$, we get one analytic $\phi$ on an interval $J\ni F_0$ and a neighbourhood $V$ of $\Gamma$ with
+$F(V)\subset J$ and $G=\phi\circ F$ on $V$.
+
+\emph{Step 2: $F$ takes values on both sides of $F_0$ on every flux torus near $\Gamma$.} Let $T_c$ be the level set
+$\{\psi=c\}$ in the component $N''$ of Remark~\ref{rem:tori}\,(ii): a compact connected surface, contained in $V$ if
+$c$ is close to $\psi(\Gamma)$. Fix $x_0\in\Gamma$ and $\hat q=\grad F(x_0)/|\grad F(x_0)|$, a normal vector. On the two
+rays $x_0\pm\tau\hat q$, $0<\tau\le\delta$, the function $|\psi-\psi(\Gamma)|$ is continuous, positive, and at
+$\tau=\delta$ at least $m_\delta>0$; so for $|c-\psi(\Gamma)|<m_\delta$ there are $\tau,\tau'\in(0,\delta)$ with
+$x_0+\tau\hat q,\ x_0-\tau'\hat q\in T_c$, and for small $\delta$
+$F(x_0+\tau\hat q)>F_0>F(x_0-\tau'\hat q)$.
+
+\emph{Step 3: $\phi\equiv0$.} At a point of $T_c$ where $F|_{T_c}$ is maximal or minimal, $G=\B(F)=0$ ($\B$ is tangent
+to $T_c$), so $\phi(\max_{T_c}F)=\phi(\min_{T_c}F)=0$. By Step 2, $\max_{T_c}F>F_0$, and it tends to $F_0$ as
+$c\to\psi(\Gamma)$. So the analytic function $\phi$ has zeros accumulating at $F_0$: $\phi\equiv0$, and $G\equiv0$ on
+$V$.
+
+\emph{Step 4.} Now $\B(F)=0$ and $\uu(F)=0$ on $V$. On $T_c$ the fields $\B,\uu$ are tangent and independent
+($\B\times\uu=\grad\psi\ne0$), so $F$ is constant on the connected surface $T_c$, contradicting Step~2.
+\end{proof}
+
