@@ -266,3 +266,14 @@ rules. Same protocol and standards as above.
 | M25 | The stellarator-symmetric vacuum problem as an overdetermined ODE system on the symmetry line (M24's Lemma S'): derive it, decide it by differential elimination, replacing (P), (B), (R*) by one statement on the line (Claude, Fable) | prove | 16 Nov early (cores 16-19), ended ~03:55: line ODE system derived and validated; Theorem L ((P_G)+(U)+(S) => Killing); all branches unit on slices mod p; parametric jobs on the cluster |
 | X35 | Q certificate for X30's generic all-eta mode-2 system (unit mod 32003 and 65521 on the cluster): resultant chains / Bezout lift / dual certificate; then the all-eta mode-2 theorem (Codex, gpt-6-astra ultra) | certify | 16 Nov early (cores 6-11), ended 02:40: exact toric reduction (degrees 24 -> 18); Q lifts on the cluster |
 | X36 | Stellarator symmetry with pressure along the line: the analogues of (B) and (R*) on X32's invariant MHS model, and the pressure version of M24's Theorems 1-2 (Codex, gpt-6-astra ultra) | decide / prove | 16 Nov early (cores 0-5), ended 03:19: B_p false through stage 8 (exact); vacuum-form R*_p false (stage 14), weaker G = 0 target; conditional pressure theorem (axisymmetry); jobs on the cluster |
+
+## Round 5: three Claude lanes (from 2026-11-16)
+
+The user dropped the three-lane cap for Claude lanes (16 Nov) and asked for these three, Fable, maximum effort. The
+orchestrator stays on the workstation; state summary in `swarm/ORCH/HANDOFF.md`.
+
+| ID | Topic | Aim | Start |
+|---|---|---|---|
+| M26 | The stellarator-symmetric vacuum theorem written out in full (self-contained LaTeX, dependency graph, every proof complete or its gap stated) and audited with independent code (Claude, Fable) | write / audit | 16 Nov (cores 0-3) |
+| M27 | The finite statements (P_G), (U), (S), (R*) of the stellarator-symmetric vacuum case by structure, using M25's line ODE system (Claude, Fable) | prove | 16 Nov (cores 4-11) |
+| M28 | A new route for the general case far from symmetry (restriction to a curve, global identities on flux tori, exterior differential systems, special strata); long shot (Claude, Fable) | prove / construct | 16 Nov (cores 12-15) |
