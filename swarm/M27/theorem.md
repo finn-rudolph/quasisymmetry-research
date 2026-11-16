@@ -3,7 +3,8 @@
 Evidence levels. Lemma F (Section 2) is proved: a hand argument whose inputs are exact polynomial identities over Q
 verified by the scripts named (python-flint `fmpq_mpoly`), plus an independent exact check on the full nonlinear
 equations. Theorem A (Section 3) is a proved implication from ONE finite statement (AX) about jets at an axis point;
-(AX) itself is NOT proved (exact mod p on slices: CLAIM, Section 4). Sections 5-7 collect further structural facts with
+(AX) itself is NOT proved (exact mod p: on slices, and with both parameters symbolic for one of its three parts: CLAIM,
+Section 4). Sections 5-7 collect further structural facts with
 their levels. Finite jets and formal solutions are not fields.
 
 Notation: `swarm/M25/theorem.md` (Lemma 3). l = symmetry line (x-axis), sigma = rotation by pi about l. Line functions:
@@ -192,6 +193,9 @@ parameters symbolic already at nominal stage 9 (Section 4); (i) and (ii-a) need 
 
 - s = 0: M25 (`result.md` Section 5): unit ideal at nominal stage 10 on the slice (h, g, s) = (3, 5, 7), and with s
   symbolic for (h, g) = (3, 5) (65521; guards s, s + 2h, the latter checked separately). Not unit at nominal stage 9.
+  One instance is exact over Q: X29's accepted exclusion of the second jet (a, h, k, r, t) = (0, 1, 1, 2, 1), i.e.
+  (h, g, s) = (1, -2, 3/2), at stage 10 (dual certificate over Q); M25's engine reproduces it (unit at nominal stage 10,
+  not at 9), a cross-check of the engine against the (chi, u) jet model at an axis-type point.
 - s' = U = U' = 0 given s = 0: `ax1_axis_orders.py` / `ax1_run.sh`: at nominal stage 10 the conditions are consistent
   (3-element Groebner basis) and ALL Taylor coefficients s_1..s_6, U_0..U_5 at the point lie in the radical, for
   (h, g) = (3, 5), (1, 6), (-1, -6), (2, 10), (5, -3) at p = 65521 and (except the first) p = 32009

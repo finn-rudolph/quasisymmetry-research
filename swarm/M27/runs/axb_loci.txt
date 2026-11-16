@@ -1,0 +1,4 @@
+p=32009 (ii-b) generic (h0,g0): targets identically zero after elimination: 1; s2v: UNIT [1]; nr3: UNIT [1]; ni3: UNIT [1]; GUARDS (units): ['g0', 'h0 + 14004*g0', 'h0 + 28008*g0', 'h0', 'h0^3 + 12003*h0^2*g0 + 12170*h0*g0^2 + 30842*g0']
+p=32009 (ii-b) locus h0=0: targets identically zero after elimination: 4; GUARDS (units): ['g0']
+p=32009 (ii-b) locus 8h0+g0=0: targets identically zero after elimination: 1; s2v: UNIT [1]; nr3: UNIT [1]; ni3: UNIT [1]; GUARDS (units): ['h0', 'h0 + 3293', 'h0 + 28716']
+p=32009 (ii-b) locus C3=0: targets identically zero after elimination: 1; s2v: UNIT [1]; nr3: UNIT [1]; ni3: UNIT [1]; GUARDS (units): ['g0', 'h0 + 14004*g0', 'h0 + 28008*g0', 'h0']

@@ -111,3 +111,8 @@ fx*.py (Lemma F). msolve only via msrun.sh from the plain shell; kill processes 
 - 12:45 (ii-b) on the line 16h0+g0 = 0 at stage 10 (ax9_post.py --n2zero 1 --g0 '*-16': 14 s; 28 conditions <= 1142 terms,
   unknowns s1, s2; guards h0, h0 = +-31174): msolve > 2 GB after 136 s; retry with 3 GB running (runs/ax9A_L10_msolve.txt);
   cluster job AXPA.
+- 12:50 (ii-b) generic part also at p = 32009: [1] (8 s), same guards. Cross-check: X29's exact-Q exclusion (0,1,1,2,1) =
+  (h,g,s) = (1,-2,3/2): the engine gives unit at stage 10, non-unit at stage 9.
+- 12:55 (ii-b) on the line 16h0+g0 = 0, stage 10, p = 65521 (ax9_post.py --n2zero 1 --g0 '*-16'): target s1: [1] (149 s, 2.3 GB);
+  target s2: msolve killed at 3.1 GB after 2 h 8 min (no answer): cluster job AXPA. (A blocking wait on this run cost two hours.)
+- 13:00 axb_loci.sh 32009 (runs/axb_loci.txt): generic [1]; h0 = 0: all targets identically zero; 8h0+g0 = 0: [1]; C3 = 0: [1].
