@@ -1,0 +1,365 @@
+{
+  "format": "X33 safe msolve export v1",
+  "source_manifest": "runs/reduced_zero_low_p32003_L10.json",
+  "source_manifest_sha256": "433a178fa797d205b32e1796dd21b9094373cd28f8d905d3e6d6ed0b0409f771",
+  "source_equation_files": [
+    {
+      "file": "reduced_zero_low_p32003_L10.eq_000.json",
+      "bytes": 1420045,
+      "sha256": "6da7105b7e0336892989cd239806a75d9959b012942cf0dd0988e05f29b045ee"
+    },
+    {
+      "file": "reduced_zero_low_p32003_L10.eq_001.json",
+      "bytes": 1318493,
+      "sha256": "00e4d83953930e07c70387a2a8e1c14294fe7efccc2222106f315122f7192ddf"
+    },
+    {
+      "file": "reduced_zero_low_p32003_L10.eq_002.json",
+      "bytes": 1399492,
+      "sha256": "bc9e14dd9a0a44c8d58658ce36c8a32cb1621f7c26ef24b6a1e686cdeaaa0bd0"
+    },
+    {
+      "file": "reduced_zero_low_p32003_L10.long_000_000.txt",
+      "bytes": 1500000,
+      "sha256": "cec63e031310af61c390c53da8a0dc8dc14d6adc139d2e29a3a934bc0bc105e6"
+    },
+    {
+      "file": "reduced_zero_low_p32003_L10.long_000_001.txt",
+      "bytes": 293756,
+      "sha256": "230fa5f3c1a7be9237404aa58cdaeb27762ce0904118e4cdc640bf94b13d14f2"
+    },
+    {
+      "file": "reduced_zero_low_p32003_L10.long_001_000.txt",
+      "bytes": 1500000,
+      "sha256": "5ff00fb520100f9e1a3faddf7377c5c31fe5220485e086a8dc11a66f1f3edddb"
+    },
+    {
+      "file": "reduced_zero_low_p32003_L10.long_001_001.txt",
+      "bytes": 1500000,
+      "sha256": "d719e1981261e41a4b2ed811c60bf7ca0a5e6703616918e3a5c06e959e75a353"
+    },
+    {
+      "file": "reduced_zero_low_p32003_L10.long_001_002.txt",
+      "bytes": 1500000,
+      "sha256": "c72d417e809cdfbe99dc7a068fb658d7ec7ad5654068630f7178313c5cfa5b85"
+    },
+    {
+      "file": "reduced_zero_low_p32003_L10.long_001_003.txt",
+      "bytes": 1500000,
+      "sha256": "ab8c18a765ae39a1717800da58c575ce816dc919c3678cfcc6fffcc5c6e36db4"
+    },
+    {
+      "file": "reduced_zero_low_p32003_L10.long_001_004.txt",
+      "bytes": 493725,
+      "sha256": "72232f002e442f8ea3ee7f10bb4f02d53b312000314e54dbfb98783034bbb6c9"
+    },
+    {
+      "file": "reduced_zero_low_p32003_L10.long_002_000.txt",
+      "bytes": 1500000,
+      "sha256": "62b4b4153fbd803dc5ad578d0cbdbc850c685626755fdba013b363e48bfdb250"
+    },
+    {
+      "file": "reduced_zero_low_p32003_L10.long_002_001.txt",
+      "bytes": 293397,
+      "sha256": "5c1bde22205c9e6e20a3b91d7ff6b2f63848b4a0783ee386f01e50dc31036154"
+    },
+    {
+      "file": "reduced_zero_low_p32003_L10.long_003_000.txt",
+      "bytes": 1500000,
+      "sha256": "48a6b23d3f5fc24763f5a0e8a7e8476a37a0c760891ffbfc5e5323557e3d7e45"
+    },
+    {
+      "file": "reduced_zero_low_p32003_L10.long_003_001.txt",
+      "bytes": 1500000,
+      "sha256": "e914773ea177de34e7ad3aeeda946485abf9465eaa18c9063be4461543fc467e"
+    },
+    {
+      "file": "reduced_zero_low_p32003_L10.long_003_002.txt",
+      "bytes": 1500000,
+      "sha256": "1199a19325e712f1d32eec50f49492f88719ec87315568cfafeb0ea1e7c13c99"
+    },
+    {
+      "file": "reduced_zero_low_p32003_L10.long_003_003.txt",
+      "bytes": 1500000,
+      "sha256": "0da04c3f5ec7dd1e0365db6fb6ed6043215976540017dc1552977961c9977214"
+    },
+    {
+      "file": "reduced_zero_low_p32003_L10.long_003_004.txt",
+      "bytes": 493661,
+      "sha256": "de923b5c133540cd5319da1589ede545e65cadb07825f2482f81effb5c25f929"
+    },
+    {
+      "file": "reduced_zero_low_p32003_L10.long_004_000.txt",
+      "bytes": 1500000,
+      "sha256": "65477dbfef1d5a303dcead7c5863053a5f201f1ff2a9159d5e22edd460439730"
+    },
+    {
+      "file": "reduced_zero_low_p32003_L10.long_004_001.txt",
+      "bytes": 1500000,
+      "sha256": "cdb690da3b365597714d7a851a9c905137e70643e32f9b1b307ba592f8339522"
+    },
+    {
+      "file": "reduced_zero_low_p32003_L10.long_004_002.txt",
+      "bytes": 1500000,
+      "sha256": "cda7149b928693367876fabcb3d71a331227088094eb35fb1c74fecc3bf55fa3"
+    },
+    {
+      "file": "reduced_zero_low_p32003_L10.long_004_003.txt",
+      "bytes": 1500000,
+      "sha256": "c836673c2062bce6a703826d24eee19366d08717894b428a20e27477ebfb025c"
+    },
+    {
+      "file": "reduced_zero_low_p32003_L10.long_004_004.txt",
+      "bytes": 493448,
+      "sha256": "c9be3eeeab40d16a7d1c8a99d1ff091f4bf4e50f803766fa6b305cf93b093d44"
+    },
+    {
+      "file": "reduced_zero_low_p32003_L10.long_005_000.txt",
+      "bytes": 1500000,
+      "sha256": "ef36bb67375852632e1356c1fb62a5424ac9ab2aaf24fd1e48a8c70f8db1f86e"
+    },
+    {
+      "file": "reduced_zero_low_p32003_L10.long_005_001.txt",
+      "bytes": 293412,
+      "sha256": "9ee9de311170cd10d0bf57fb676c5727b59c4de19ab659883d81a27c4877e4ce"
+    },
+    {
+      "file": "reduced_zero_low_p32003_L10.long_006_000.txt",
+      "bytes": 1500000,
+      "sha256": "352b23d43ba1c12c07d2528ca0047756ad8fc3b720464579478b71c43fcac52f"
+    },
+    {
+      "file": "reduced_zero_low_p32003_L10.long_006_001.txt",
+      "bytes": 1500000,
+      "sha256": "a94854348d3e5a8e4cc342a6b7ae1b0c7aec61f0d48742aa2802fde71d04e108"
+    },
+    {
+      "file": "reduced_zero_low_p32003_L10.long_006_002.txt",
+      "bytes": 1500000,
+      "sha256": "a06900876870f8308a2759f08f6612269c02535b66a416d6523a806471e53664"
+    },
+    {
+      "file": "reduced_zero_low_p32003_L10.long_006_003.txt",
+      "bytes": 1500000,
+      "sha256": "39750d65f95ff2b67e9a1d057d8d20609b2ee834d1363e00e148d89b23e37e30"
+    },
+    {
+      "file": "reduced_zero_low_p32003_L10.long_006_004.txt",
+      "bytes": 493625,
+      "sha256": "9226b28879111e21dc2b4f2d599a034dd88e76e591e3703049d1a0b679a67f76"
+    },
+    {
+      "file": "reduced_zero_low_p32003_L10.long_007_000.txt",
+      "bytes": 1500000,
+      "sha256": "3f9fd65a99c20f0ee44a753a9e2cc7800fc1d4c695a0d5484b17ac9579ebbe4f"
+    },
+    {
+      "file": "reduced_zero_low_p32003_L10.long_007_001.txt",
+      "bytes": 293625,
+      "sha256": "adaea63729a083de73bd7bcfabf34b9cc5dba70493a533e90e2515a8038dc2b5"
+    }
+  ],
+  "prime": 32003,
+  "stage": 10,
+  "seed": "X24 generic rational Z2",
+  "scope": "Necessary finite-stage MHS conditions over the fixed X24 generic second jet, saturated by W0. The source's constant-pivot lifted model preserves all high-matrix rank strata, so no variable minor guard is required. satChart inverts the constant denominator 480 of the full Z5 chart; it is not X24's 769-minor. No field or toroidal solution is asserted. This is the zero second-transfer branch: Only L=k3_6-4*k3_7-42 =0, imposed by exact substitution k3_6=4*k3_7+42.. Its exclusion alone does not exclude the complementary branch.",
+  "evidence": "Exact modular representation, not a solver result or characteristic-zero certificate.",
+  "source_fixed": {},
+  "second_transfer_branch": "zero",
+  "second_transfer_branch_scope": "Only L=k3_6-4*k3_7-42 =0, imposed by exact substitution k3_6=4*k3_7+42.",
+  "off_L_guard": false,
+  "requested_fixed": {},
+  "fixed_in_coefficient_field": {},
+  "variable_order": "high-first",
+  "variables": [
+    "k5_0",
+    "k5_1",
+    "k5_2",
+    "k5_3",
+    "k5_4",
+    "k5_5",
+    "k5_10",
+    "k4_2",
+    "k4_3",
+    "k4_4",
+    "k4_5",
+    "k4_6",
+    "k4_8",
+    "k4_9",
+    "k4_10",
+    "k3_1",
+    "k3_2",
+    "k3_3",
+    "k3_4",
+    "k3_5",
+    "k3_7",
+    "k3_8",
+    "k3_9",
+    "satW",
+    "satG",
+    "satH",
+    "satChart"
+  ],
+  "model_variables": [
+    "k5_0",
+    "k5_1",
+    "k5_2",
+    "k5_3",
+    "k5_4",
+    "k5_5",
+    "k5_10",
+    "k4_2",
+    "k4_3",
+    "k4_4",
+    "k4_5",
+    "k4_6",
+    "k4_8",
+    "k4_9",
+    "k4_10",
+    "k3_1",
+    "k3_2",
+    "k3_3",
+    "k3_4",
+    "k3_5",
+    "k3_7",
+    "k3_8",
+    "k3_9"
+  ],
+  "variable_count": 27,
+  "model_variable_count": 23,
+  "equation_count": 31,
+  "source_equation_count": 27,
+  "source_zero_equations_dropped": 0,
+  "term_count": 1118821,
+  "max_degree": 13,
+  "degree_histogram": {
+    "3": 1,
+    "4": 4,
+    "5": 3,
+    "6": 4,
+    "9": 6,
+    "7": 1,
+    "10": 4,
+    "13": 4,
+    "2": 1,
+    "1": 3
+  },
+  "guards": {
+    "W0": "31987*k3_7+31883",
+    "G0": 2,
+    "normalized_strain_numerator_squared": 544,
+    "constant_chart_denominator": 480,
+    "L_nonzero": null,
+    "X24_retained_minor": "Not imposed; all high-matrix rank strata within source scope retained."
+  },
+  "sections": [],
+  "section_seed": 330033,
+  "stream": {
+    "parts": [
+      {
+        "file": "reduced_zero_low_p32003.ms.part0000",
+        "bytes": 1790000,
+        "sha256": "a3515271b1ae9aff3484716b31f70dfd1c36cfe92a3aa7eb76ee63d5d27515c0"
+      },
+      {
+        "file": "reduced_zero_low_p32003.ms.part0001",
+        "bytes": 1790000,
+        "sha256": "8e38954593a5c6ee329877bc4207f9ccb406ff1831a269e142a12da3218350f7"
+      },
+      {
+        "file": "reduced_zero_low_p32003.ms.part0002",
+        "bytes": 1790000,
+        "sha256": "45eaa303115cf327d81a9ffd14700fba1257c4a6faaa0a518dcdb85e65bf0434"
+      },
+      {
+        "file": "reduced_zero_low_p32003.ms.part0003",
+        "bytes": 1790000,
+        "sha256": "7529cec64315cb125e9c55960610b12123286b2718c2e480e22ba94e38cfbb53"
+      },
+      {
+        "file": "reduced_zero_low_p32003.ms.part0004",
+        "bytes": 1790000,
+        "sha256": "25712366ee7cd2ad2591423f6b9f6e8ae984f592167f1bed4fc750fbddfd1ff8"
+      },
+      {
+        "file": "reduced_zero_low_p32003.ms.part0005",
+        "bytes": 1790000,
+        "sha256": "f85b9516070a9e36150a441dd465ef2bc2dfbdf1b8f9234ec93e1b44342cba06"
+      },
+      {
+        "file": "reduced_zero_low_p32003.ms.part0006",
+        "bytes": 1790000,
+        "sha256": "2a05682ef42e09441ffa24670f563893eb622ce1dffa661842bac5d91af8f8df"
+      },
+      {
+        "file": "reduced_zero_low_p32003.ms.part0007",
+        "bytes": 1790000,
+        "sha256": "a40fee57b6c692681dfa370cb4ff3564084bb5076446e8ad5870b6105c67b197"
+      },
+      {
+        "file": "reduced_zero_low_p32003.ms.part0008",
+        "bytes": 1790000,
+        "sha256": "93bb5b1a18cf2f1d16d09c386822a068d0af16f6fe6fa1941192d851731aacf3"
+      },
+      {
+        "file": "reduced_zero_low_p32003.ms.part0009",
+        "bytes": 1790000,
+        "sha256": "da22e932fcbfa52ef29006fe6bb3f205a433c462cdddc641ebe8d73110c42b63"
+      },
+      {
+        "file": "reduced_zero_low_p32003.ms.part0010",
+        "bytes": 1790000,
+        "sha256": "7177e4cd80ddd92841374b2f94e78fe631053bf7fe5e2b1c73c81f31c6176584"
+      },
+      {
+        "file": "reduced_zero_low_p32003.ms.part0011",
+        "bytes": 1790000,
+        "sha256": "671cd3a19d4608fc32097b77061c9b32ec3624dd8c4f6f1a6a28eb11c840cb11"
+      },
+      {
+        "file": "reduced_zero_low_p32003.ms.part0012",
+        "bytes": 1790000,
+        "sha256": "ae1b6d1a98c625c46f6a2d51ef82e40b57b427b5f791f78f75065303e5071d21"
+      },
+      {
+        "file": "reduced_zero_low_p32003.ms.part0013",
+        "bytes": 1790000,
+        "sha256": "1479723e9672b4f7d6c0a79c2f8d2b75d8625ab7b3b9238027bccc9a0239150d"
+      },
+      {
+        "file": "reduced_zero_low_p32003.ms.part0014",
+        "bytes": 1790000,
+        "sha256": "89b592cd42000f6fd6de6f1fc7c3534d6b59ba4f89cc894d471ba8328de7e67d"
+      },
+      {
+        "file": "reduced_zero_low_p32003.ms.part0015",
+        "bytes": 1790000,
+        "sha256": "f5b667173f9c04c2c1e156c9289615f3be805b03591eef1fd813b8e0155c4508"
+      },
+      {
+        "file": "reduced_zero_low_p32003.ms.part0016",
+        "bytes": 1790000,
+        "sha256": "5f11892101281264ec08cc46dc94fe56f0691e0f7af4d931ed38a390be4b1170"
+      },
+      {
+        "file": "reduced_zero_low_p32003.ms.part0017",
+        "bytes": 1790000,
+        "sha256": "4a1de2b3985b66aa9753872879716ff91a3e7f95ae1e2bf90ec3a2f911ee35db"
+      },
+      {
+        "file": "reduced_zero_low_p32003.ms.part0018",
+        "bytes": 1790000,
+        "sha256": "1b6ffa7b631454ae1b2c25cf2d4a459c62ac778195165007fe212daf06ded4b1"
+      },
+      {
+        "file": "reduced_zero_low_p32003.ms.part0019",
+        "bytes": 1039387,
+        "sha256": "5d6292380796a19543ca774e34b97ed96000464cb55f06f741fb5e9081e0f57a"
+      }
+    ],
+    "bytes": 35049387,
+    "sha256": "d22526875de77dbf6174525bcd64809a2b4056df0b9e79c23ca77208b8328463",
+    "assembly": "Concatenate parts in the listed order, with no inserted bytes."
+  },
+  "seconds": 14.426
+}

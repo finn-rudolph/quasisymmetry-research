@@ -1,0 +1,13 @@
+EXTRA_TAIL_VERIFIED 6 through 8
+EXPORTED /home/d92/Code/mhd/swarm/X33/runs/extra_third_L0_Q_n6.column.json
+EXPORTED /home/d92/Code/mhd/swarm/X33/runs/extra_third_L0_Q_n6.tail.json
+EXPORTED /home/d92/Code/mhd/swarm/X33/runs/extra_third_L0_Q_n6.factors.json
+EXPORTED /home/d92/Code/mhd/swarm/X33/runs/extra_third_L0_Q_n6.json
+EXTRA_THIRD_DONE 6 {"nonzero_coefficients": 5, "active_variables": ["k3_1", "k3_3", "k3_4", "k3_5", "k3_7", "k3_9", "k4_8"], "max_degree": 2, "gcd_monic": "1", "seconds": 0.888}
+EXTRA_TAIL_VERIFIED 7 through 9
+EXPORTED /home/d92/Code/mhd/swarm/X33/runs/extra_third_L0_Q_n7.column.json
+EXPORTED /home/d92/Code/mhd/swarm/X33/runs/extra_third_L0_Q_n7.tail.json
+EXPORTED /home/d92/Code/mhd/swarm/X33/runs/extra_third_L0_Q_n7.factors.json
+EXPORTED /home/d92/Code/mhd/swarm/X33/runs/extra_third_L0_Q_n7.json
+EXTRA_THIRD_DONE 7 {"nonzero_coefficients": 11, "active_variables": ["k3_1", "k3_3", "k3_4", "k3_5", "k3_7", "k3_9", "k4_8"], "max_degree": 2, "gcd_monic": "1", "seconds": 1.301}
+EXPORTED /home/d92/Code/mhd/swarm/X33/runs/extra_third_L0_Q.json

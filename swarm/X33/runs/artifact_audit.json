@@ -1,0 +1,105 @@
+{
+  "all_files_below_2MB": true,
+  "files_checked": 670,
+  "largest_file_bytes": 1790000,
+  "all_solver_stream_hashes_verified": true,
+  "all_source_manifest_and_equation_hashes_verified": true,
+  "solver_streams": [
+    {
+      "manifest": "cluster/generated/offL_lift_smoke7.solver.json",
+      "bytes": 39916,
+      "parts": 1,
+      "verified": true
+    },
+    {
+      "manifest": "cluster/generated/smoke_p32003.solver.json",
+      "bytes": 39865,
+      "parts": 1,
+      "verified": true
+    },
+    {
+      "manifest": "cluster/generated/smoke_p32003_section1.solver.json",
+      "bytes": 40130,
+      "parts": 1,
+      "verified": true
+    },
+    {
+      "manifest": "cluster/generated_reduced/reduced_package_smoke8.solver.json",
+      "bytes": 111695,
+      "parts": 1,
+      "verified": true
+    },
+    {
+      "manifest": "cluster/generated_reduced/reduced_zero_fast_p32003.solver.json",
+      "bytes": 9308937,
+      "parts": 6,
+      "verified": true
+    },
+    {
+      "manifest": "cluster/generated_reduced/reduced_zero_fast_p32009.solver.json",
+      "bytes": 9308139,
+      "parts": 6,
+      "verified": true
+    },
+    {
+      "manifest": "cluster/generated_reduced/reduced_zero_low_p32003.solver.json",
+      "bytes": 35049387,
+      "parts": 20,
+      "verified": true
+    },
+    {
+      "manifest": "cluster/generated_reduced/reduced_zero_low_p32009.solver.json",
+      "bytes": 35048507,
+      "parts": 20,
+      "verified": true
+    },
+    {
+      "manifest": "cluster/generated_reduced/reduced_zero_pressure_p32003.solver.json",
+      "bytes": 8723278,
+      "parts": 5,
+      "verified": true
+    },
+    {
+      "manifest": "cluster/generated_reduced/reduced_zero_pressure_p32009.solver.json",
+      "bytes": 8722421,
+      "parts": 5,
+      "verified": true
+    },
+    {
+      "manifest": "cluster/lineW_p32003.solver.json",
+      "bytes": 382982,
+      "parts": 1,
+      "verified": true
+    },
+    {
+      "manifest": "cluster/slice0_L9_p32003.solver.json",
+      "bytes": 14568,
+      "parts": 1,
+      "verified": true
+    },
+    {
+      "manifest": "cluster/slice0_p32003.solver.json",
+      "bytes": 77508,
+      "parts": 1,
+      "verified": true
+    },
+    {
+      "manifest": "cluster/slice0_p32009.solver.json",
+      "bytes": 77542,
+      "parts": 1,
+      "verified": true
+    },
+    {
+      "manifest": "cluster/sliceL0_p32003.solver.json",
+      "bytes": 103226,
+      "parts": 1,
+      "verified": true
+    },
+    {
+      "manifest": "cluster/sliceL0_p32009.solver.json",
+      "bytes": 103300,
+      "parts": 1,
+      "verified": true
+    }
+  ]
+}

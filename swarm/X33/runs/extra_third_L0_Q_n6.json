@@ -1,0 +1,81 @@
+{
+  "format": "X33 exact-Q extra third transfer on L0 v1",
+  "n": 6,
+  "target_stage": 9,
+  "variables": [
+    "k3_1",
+    "k3_2",
+    "k3_3",
+    "k3_4",
+    "k3_5",
+    "k3_6",
+    "k3_7",
+    "k3_8",
+    "k3_9",
+    "k4_2",
+    "k4_3",
+    "k4_4",
+    "k4_5",
+    "k4_6",
+    "k4_8",
+    "k4_9",
+    "k4_10",
+    "k5_0",
+    "k5_1",
+    "k5_2",
+    "k5_3",
+    "k5_4",
+    "k5_5",
+    "k5_6",
+    "k5_7",
+    "k5_8",
+    "k5_9",
+    "k5_10",
+    "k5_11"
+  ],
+  "branch": "k3_6=4*k3_7+42",
+  "earlier_original_rows_all_zero": [
+    6,
+    7,
+    8
+  ],
+  "first_quotient_rank": 8,
+  "second_quotient_rank": 5,
+  "quotient_dimensions": [
+    21,
+    13,
+    8
+  ],
+  "five_minor_constant": "-59880970911744000",
+  "full_second_image_annihilated": true,
+  "nonzero_coefficients": 5,
+  "active_variables": [
+    "k3_1",
+    "k3_3",
+    "k3_4",
+    "k3_5",
+    "k3_7",
+    "k3_9",
+    "k4_8"
+  ],
+  "no_fifth_jet_dependence": true,
+  "max_degree": 2,
+  "terms": 55,
+  "constant_unit_row_combination": {
+    "row_weights": {
+      "7": -136,
+      "8": 12,
+      "9": -27
+    },
+    "value": -7680
+  },
+  "simultaneous_pressure_extra_certificate": null,
+  "new_guard_required": false,
+  "scope": "One extra leading direction tested one generation after its second survival, onL0. No inhomogeneous solution or universal-n statement.",
+  "full_Model_exact_Q_difference_check": true,
+  "gcd_monic": "1",
+  "individual_coefficients_invertible_on_W_nonzero": [],
+  "all_coefficients_identically_zero": false,
+  "seconds": 0.888,
+  "interpretation": "The recorded constant row combination gives a polynomial affine elimination everywhere onL0. For n7 the simultaneous certificate additionally separates this mode from the n6 pressure mode. No extra guard and no stage-ten existence conclusion."
+}

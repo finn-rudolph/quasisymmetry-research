@@ -1,0 +1,12 @@
+EXTRA_CONSTANT_ROW_ELIMINATION_PASS {"variable": "k6_5", "row_multipliers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 10651, 31928, 0, 100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "dropped_row": 9, "dropped_multiplier": 10651, "constant_coefficient_identity_verified": true, "substituted_combination_zero_verified": true, "remaining_equations": 28}
+EXTRA_CONSTANT_ROW_ELIMINATION_PASS {"variable": "k7_5", "row_multipliers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 31978, 28361, 0, 0, 21402, 0, 0, 0, 0, 0, 0, 0], "dropped_row": 16, "dropped_multiplier": 31978, "constant_coefficient_identity_verified": true, "substituted_combination_zero_verified": true, "remaining_equations": 27}
+EXPORTED /home/d92/Code/mhd/swarm/X33/runs/reduced_zero_low_p32003_L10.json
+EXPORTED /home/d92/Code/mhd/swarm/X33/cluster/generated_reduced/reduced_zero_low_p32003.solver.json
+{"variables": 27, "equations": 31, "max_degree": 13, "parts": 20, "bytes": 35049387, "seconds": 14.426}
+LOW_CORE_POSTPROCESS_PASS 32003 27 23
+EXTRA_CONSTANT_ROW_ELIMINATION_PASS {"variable": "k6_5", "row_multipliers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 3551, 31984, 0, 10703, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "dropped_row": 9, "dropped_multiplier": 3551, "constant_coefficient_identity_verified": true, "substituted_combination_zero_verified": true, "remaining_equations": 28}
+EXTRA_CONSTANT_ROW_ELIMINATION_PASS {"variable": "k7_5", "row_multipliers": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 21331, 13012, 0, 0, 17805, 0, 0, 0, 0, 0, 0, 0], "dropped_row": 16, "dropped_multiplier": 21331, "constant_coefficient_identity_verified": true, "substituted_combination_zero_verified": true, "remaining_equations": 27}
+EXPORTED /home/d92/Code/mhd/swarm/X33/runs/reduced_zero_low_p32009_L10.json
+EXPORTED /home/d92/Code/mhd/swarm/X33/cluster/generated_reduced/reduced_zero_low_p32009.solver.json
+{"variables": 27, "equations": 31, "max_degree": 13, "parts": 20, "bytes": 35048507, "seconds": 14.442}
+LOW_CORE_POSTPROCESS_PASS 32009 27 23

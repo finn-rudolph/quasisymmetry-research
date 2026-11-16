@@ -1,0 +1,25 @@
+{
+  "manifest": "cluster/generated_reduced/reduced_zero_low_p32003.solver.json",
+  "input_sha256": "d22526875de77dbf6174525bcd64809a2b4056df0b9e79c23ca77208b8328463",
+  "prime": 32003,
+  "command": [
+    "timeout",
+    "30",
+    "msolve",
+    "-f",
+    "/proc/self/fd/3",
+    "-o",
+    "/home/d92/Code/mhd/swarm/X33/runs/reduced_zero_low_p32003_probe.gb.txt",
+    "-g",
+    "1",
+    "-t",
+    "6",
+    "-v",
+    "2"
+  ],
+  "returncode": 124,
+  "seconds": 30.009,
+  "log": "runs/reduced_zero_low_p32003_probe.solve.txt",
+  "basis": "runs/reduced_zero_low_p32003_probe.gb.txt",
+  "interpretation": "Inspect basis and status; timeout/crash is no decision. Input scope remains that of manifest."
+}

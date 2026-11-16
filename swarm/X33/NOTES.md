@@ -324,3 +324,55 @@ boundedsolves undecided. Cluster ASK posted, no submission/result confirmed.
   This avoids expandedLaurent highdegrees. Fullpipeline stage7 smoke passed
   in0.327s, exact Lguard correct; `runs/offL_lift_smoke7.txt`. L0jobs concern
   the largerfixedZ2 problem's complement and must not delay originaltarget.
+
+## Extra third-transfer proof (structure subagent; root owns executions/sync)
+
+- `extra_third_on_divisor.py` completed exact-Q n6/n7 column calculations
+  in under3 seconds total, retaining all29 lowparameters before proving
+  independence ofk5. All original rows through8/9 respectively and full
+  nonlinear finite-difference crosschecks passed. Sources/results:
+  `runs/extra_third_L0_Q_n{6,7}.*`.
+- Stronger than gcd1: exact constant row identities are
+  `-136q7+12q8-27q9=-7680` for n6 and
+  `408q7-16q8+31q9=53760` for n7 (q labels are quotient_rows).
+  Atstage10, two constant functionals send [pressure6,extra7] to
+  diag(-9600,53760), resolving their possible cancellation. Strengthened
+  script rerun passed and saved the exact row-weight certificates.
+- `extra_third_on_divisor_theorem.md` proves23lowvariables/27polynomial
+  conditions onL0, no newguard; rankM exactly768, ranktail675,
+  dimkernel27, zero6projection at every fixed-seedZ5 point onL0.
+  `theorem.md` and pressure-fourth corollary now point to this result.
+- Explicit limitation: fixed-second-jet ranks onL0 do not prove ambient
+  finite type, because nearbytailrank canincrease676. No nonlinear low
+  zero set has been decided. The current larger zero-branch exports stay
+  valid; root has now implemented the combinations as recorded below.
+
+## Round 12: final low cores, audit, and external handoff
+
+- `postprocess_extra.py` applied invertible constant row combinations to
+  both full zero-branch inputs. Every chosen coefficient equals1 exactly,
+  every substituted combination vanishes, and each removed row has a
+  nonzero scalar multiplier. This preserves the ideals over each prime.
+- Completed `reduced_zero_low_p32003` and `reduced_zero_low_p32009`:
+  27 equations in23 low coordinates,degree13. With all four guard inverses:
+  31 equations in27 variables, about35MB in20 hashed input parts each.
+  These trade fewer variables for larger degrees/term counts; retain the
+  25-variable/degree11 pressure-reduced alternatives for cluster comparison.
+- The final23-variable local probe timedout30s before any F4 progress was
+  reported (only initial seed printed). No unit ideal, dimension, or
+  nonemptiness conclusion. All local runs have ended.
+- Independent final audit passed (`extra_third_on_divisor_audit.md`,
+  `final_audit.md`): six whole polynomial identities and postprocessing
+  row-operation equivalence independently verified. The tested rows are
+  all unprojected CLEARED rows; equivalence to original E1/Q is justified
+  by triangular F multiplication and the order bounds, not merely asserted.
+- `artifact_audit.py` passes: every artifact below2,000,000bytes; all16
+  solver streams, their parts, source manifests and equation-source hashes
+  agree. Audit summary/log in runs/artifact_audit.*.
+- ORCH/cluster/JOBS.md now lists X33 priority generators at23:50 (no jobIDs
+  or mathematical outcome yet): degree<=7 lift withL saturation at both
+  primes,48GB generators and256GB solves. These are orchestrator-owned
+  external jobs; no local process remains. All promising small affine
+  reductions have now been exhausted; remaining cores are nonlinear.
+- Final report is being prepared. Full stage10 remains undecided; no
+  stage11 continuation, second generic second jet, or fullQ certificate.

@@ -1,0 +1,530 @@
+{
+  "variables": [
+    "k3_1",
+    "k3_2",
+    "k3_3",
+    "k3_4",
+    "k3_5",
+    "k3_6",
+    "k3_7",
+    "k3_8",
+    "k3_9",
+    "k4_2",
+    "k4_3",
+    "k4_4",
+    "k4_5",
+    "k4_6",
+    "k4_8",
+    "k4_9",
+    "k4_10",
+    "k5_0",
+    "k5_1",
+    "k5_2",
+    "k5_3",
+    "k5_4",
+    "k5_5",
+    "k5_6",
+    "k5_7",
+    "k5_8",
+    "k5_9",
+    "k5_10",
+    "k5_11"
+  ],
+  "background": "X24 Z5 witha=4b+42",
+  "direction": [
+    {
+      "column": 262,
+      "polynomial": "1"
+    },
+    {
+      "column": 263,
+      "polynomial": "7"
+    },
+    {
+      "column": 265,
+      "polynomial": "21"
+    },
+    {
+      "column": 268,
+      "polynomial": "35"
+    },
+    {
+      "column": 272,
+      "polynomial": "35"
+    },
+    {
+      "column": 277,
+      "polynomial": "21"
+    },
+    {
+      "column": 283,
+      "polynomial": "7"
+    },
+    {
+      "column": 290,
+      "polynomial": "1"
+    },
+    {
+      "column": 384,
+      "polynomial": "-63/2*k3_7 - 949/4"
+    },
+    {
+      "column": 385,
+      "polynomial": "-180*k3_7 - 1367"
+    },
+    {
+      "column": 386,
+      "polynomial": "21"
+    },
+    {
+      "column": 387,
+      "polynomial": "-441*k3_7 - 6643/2"
+    },
+    {
+      "column": 388,
+      "polynomial": "133"
+    },
+    {
+      "column": 389,
+      "polynomial": "-14"
+    },
+    {
+      "column": 390,
+      "polynomial": "-630*k3_7 - 5061"
+    },
+    {
+      "column": 391,
+      "polynomial": "357"
+    },
+    {
+      "column": 392,
+      "polynomial": "-84"
+    },
+    {
+      "column": 394,
+      "polynomial": "-945/2*k3_7 - 17395/4"
+    },
+    {
+      "column": 395,
+      "polynomial": "525"
+    },
+    {
+      "column": 396,
+      "polynomial": "-210"
+    },
+    {
+      "column": 399,
+      "polynomial": "-126*k3_7 - 1344"
+    },
+    {
+      "column": 400,
+      "polynomial": "455"
+    },
+    {
+      "column": 401,
+      "polynomial": "-280"
+    },
+    {
+      "column": 406,
+      "polynomial": "231"
+    },
+    {
+      "column": 407,
+      "polynomial": "-210"
+    },
+    {
+      "column": 413,
+      "polynomial": "63"
+    },
+    {
+      "column": 414,
+      "polynomial": "-84"
+    },
+    {
+      "column": 421,
+      "polynomial": "7"
+    },
+    {
+      "column": 422,
+      "polynomial": "-14"
+    },
+    {
+      "column": 501,
+      "polynomial": "-1"
+    },
+    {
+      "column": 502,
+      "polynomial": "-7"
+    },
+    {
+      "column": 504,
+      "polynomial": "-21"
+    },
+    {
+      "column": 507,
+      "polynomial": "-35"
+    },
+    {
+      "column": 511,
+      "polynomial": "-35"
+    },
+    {
+      "column": 516,
+      "polynomial": "-21"
+    },
+    {
+      "column": 522,
+      "polynomial": "-7"
+    },
+    {
+      "column": 529,
+      "polynomial": "-1"
+    },
+    {
+      "column": 541,
+      "polynomial": "7/2*k3_4 + 7*k3_5 - 440*k3_7 + 27/8*k3_9 - 26671/8"
+    },
+    {
+      "column": 543,
+      "polynomial": "14*k3_4 + 56*k3_5 - 2180*k3_7 + 20*k3_9 - 16239"
+    },
+    {
+      "column": 544,
+      "polynomial": "439*k3_7 + 3539"
+    },
+    {
+      "column": 546,
+      "polynomial": "7*k3_4 + 182*k3_5 - 4830*k3_7 + 105/2*k3_9 - 79961/2"
+    },
+    {
+      "column": 547,
+      "polynomial": "2065*k3_7 + 16499"
+    },
+    {
+      "column": 548,
+      "polynomial": "-28/3*k3_7 - 1036/3"
+    },
+    {
+      "column": 550,
+      "polynomial": "-56*k3_4 + 308*k3_5 - 4564*k3_7 + 70*k3_9 - 47474"
+    },
+    {
+      "column": 551,
+      "polynomial": "4305*k3_7 + 35196"
+    },
+    {
+      "column": 552,
+      "polynomial": "-56*k3_7 - 1904"
+    },
+    {
+      "column": 553,
+      "polynomial": "84"
+    },
+    {
+      "column": 555,
+      "polynomial": "-140*k3_4 + 280*k3_5 - 280*k3_7 + 175/4*k3_9 - 47635/4"
+    },
+    {
+      "column": 556,
+      "polynomial": "4655*k3_7 + 44450"
+    },
+    {
+      "column": 557,
+      "polynomial": "-140*k3_7 - 4340"
+    },
+    {
+      "column": 558,
+      "polynomial": "420"
+    },
+    {
+      "column": 561,
+      "polynomial": "-154*k3_4 + 112*k3_5 + 1596*k3_7 + 14*k3_9 + 11921"
+    },
+    {
+      "column": 562,
+      "polynomial": "1505*k3_7 + 20895"
+    },
+    {
+      "column": 563,
+      "polynomial": "-560/3*k3_7 - 15680/3"
+    },
+    {
+      "column": 564,
+      "polynomial": "840"
+    },
+    {
+      "column": 568,
+      "polynomial": "-91*k3_4 - 14*k3_5 + 574*k3_7 + 7/2*k3_9 + 10185/2"
+    },
+    {
+      "column": 569,
+      "polynomial": "-609*k3_7 - 2457"
+    },
+    {
+      "column": 570,
+      "polynomial": "-140*k3_7 - 3500"
+    },
+    {
+      "column": 571,
+      "polynomial": "840"
+    },
+    {
+      "column": 576,
+      "polynomial": "-28*k3_4 - 28*k3_5 + 28*k3_7 + 84"
+    },
+    {
+      "column": 577,
+      "polynomial": "-329*k3_7 - 2310"
+    },
+    {
+      "column": 578,
+      "polynomial": "-56*k3_7 - 1232"
+    },
+    {
+      "column": 579,
+      "polynomial": "420"
+    },
+    {
+      "column": 585,
+      "polynomial": "-7/2*k3_4 - 7*k3_5 - 1/8*k3_9 - 99/8"
+    },
+    {
+      "column": 586,
+      "polynomial": "-47*k3_7 - 268"
+    },
+    {
+      "column": 587,
+      "polynomial": "-28/3*k3_7 - 532/3"
+    },
+    {
+      "column": 588,
+      "polynomial": "84"
+    },
+    {
+      "column": 594,
+      "polynomial": "1/8*k3_9 - 21/8"
+    },
+    {
+      "column": 595,
+      "polynomial": "k3_9 - 19"
+    },
+    {
+      "column": 596,
+      "polynomial": "-81"
+    },
+    {
+      "column": 597,
+      "polynomial": "28"
+    },
+    {
+      "column": 598,
+      "polynomial": "126*k3_7 + 1330"
+    },
+    {
+      "column": 600,
+      "polynomial": "42"
+    },
+    {
+      "column": 601,
+      "polynomial": "1617"
+    },
+    {
+      "column": 604,
+      "polynomial": "35/4*k3_9 - 735/4"
+    },
+    {
+      "column": 605,
+      "polynomial": "-630*k3_7 - 6790"
+    },
+    {
+      "column": 609,
+      "polynomial": "7*k3_9 - 133"
+    },
+    {
+      "column": 610,
+      "polynomial": "-2835"
+    },
+    {
+      "column": 615,
+      "polynomial": "28"
+    },
+    {
+      "column": 616,
+      "polynomial": "378*k3_7 + 3990"
+    },
+    {
+      "column": 622,
+      "polynomial": "6"
+    },
+    {
+      "column": 623,
+      "polynomial": "539"
+    },
+    {
+      "column": 630,
+      "polynomial": "1/8*k3_9 - 21/8"
+    },
+    {
+      "column": 631,
+      "polynomial": "-18*k3_7 - 194"
+    },
+    {
+      "column": 639,
+      "polynomial": "2"
+    },
+    {
+      "column": 640,
+      "polynomial": "-k3_9 + 41"
+    },
+    {
+      "column": 641,
+      "polynomial": "18*k3_7 + 190"
+    },
+    {
+      "column": 642,
+      "polynomial": "-7/2*k3_9 + 259/2"
+    },
+    {
+      "column": 643,
+      "polynomial": "539"
+    },
+    {
+      "column": 645,
+      "polynomial": "56"
+    },
+    {
+      "column": 646,
+      "polynomial": "-378*k3_7 - 4074"
+    },
+    {
+      "column": 649,
+      "polynomial": "70"
+    },
+    {
+      "column": 650,
+      "polynomial": "-2835"
+    },
+    {
+      "column": 654,
+      "polynomial": "-7*k3_9 + 231"
+    },
+    {
+      "column": 655,
+      "polynomial": "630*k3_7 + 6650"
+    },
+    {
+      "column": 660,
+      "polynomial": "-7/2*k3_9 + 203/2"
+    },
+    {
+      "column": 661,
+      "polynomial": "1617"
+    },
+    {
+      "column": 668,
+      "polynomial": "-126*k3_7 - 1358"
+    },
+    {
+      "column": 676,
+      "polynomial": "-81"
+    },
+    {
+      "column": 684,
+      "polynomial": "63/2*k3_7 + 1823/8"
+    },
+    {
+      "column": 685,
+      "polynomial": "198*k3_7 + 1564"
+    },
+    {
+      "column": 686,
+      "polynomial": "-20"
+    },
+    {
+      "column": 687,
+      "polynomial": "441*k3_7 + 3619"
+    },
+    {
+      "column": 688,
+      "polynomial": "-126"
+    },
+    {
+      "column": 689,
+      "polynomial": "14"
+    },
+    {
+      "column": 690,
+      "polynomial": "504*k3_7 + 3766"
+    },
+    {
+      "column": 691,
+      "polynomial": "-336"
+    },
+    {
+      "column": 692,
+      "polynomial": "84"
+    },
+    {
+      "column": 694,
+      "polynomial": "945/2*k3_7 + 7455/2"
+    },
+    {
+      "column": 695,
+      "polynomial": "-490"
+    },
+    {
+      "column": 696,
+      "polynomial": "210"
+    },
+    {
+      "column": 699,
+      "polynomial": "252*k3_7 + 2751"
+    },
+    {
+      "column": 700,
+      "polynomial": "-420"
+    },
+    {
+      "column": 701,
+      "polynomial": "280"
+    },
+    {
+      "column": 705,
+      "polynomial": "623/2"
+    },
+    {
+      "column": 706,
+      "polynomial": "-210"
+    },
+    {
+      "column": 707,
+      "polynomial": "210"
+    },
+    {
+      "column": 712,
+      "polynomial": "-18*k3_7 - 181"
+    },
+    {
+      "column": 713,
+      "polynomial": "-56"
+    },
+    {
+      "column": 714,
+      "polynomial": "84"
+    },
+    {
+      "column": 720,
+      "polynomial": "-67/8"
+    },
+    {
+      "column": 721,
+      "polynomial": "-6"
+    },
+    {
+      "column": 722,
+      "polynomial": "14"
+    }
+  ],
+  "zero_rows_through": 9,
+  "column_order": "M19 Cart10"
+}

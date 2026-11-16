@@ -1,7 +1,8 @@
 # Next cheap check on L=0: third transfer of the extra direction
 
-This is an analysis of a remaining local avenue, not a computed result.
-No script or job was created for this note.
+This records the rationale for a remaining local avenue. The exact
+one-column implementation is `extra_third_on_divisor.py`; its bounded
+execution is coordinated by the lane root. No result is assumed here.
 
 ## Why it is smaller than the full nonlinear core
 
@@ -77,6 +78,18 @@ or a new fourth-jet divisor is currently unknown.
   presentation and eliminating all intrinsic high-kernel freedom is
   essential.
 
-This avenue remains promising until its one-column calculations are made.
-It is not justified to label it computationally inaccessible merely
-because the full nonlinear jet expansion was expensive.
+## Resolved outcome
+
+Both exact-Q columns were computed in under three seconds total. No
+individual coefficient is a constant-times-W power, but constant row
+combinations give -7680 for n6 and 53760 for n7. A further constant row
+combination separates the n7 extra column from the completed n6 pressure
+column, producing the diagonal matrix diag(-9600,53760). Thus all three
+remaining high coordinates can be eliminated with constant pivots and
+the L=0 presentation reduces to23 low variables and27 equations.
+
+The complete proof, including exact quotient conventions and the
+pointwise rank768/tail675 consequence, is
+`extra_third_on_divisor_theorem.md`. The symbolic output is
+`runs/extra_third_L0_Q_n{6,7}.*`. No ambient finite-type conclusion onL0
+is inferred, and the remaining nonlinear low system is undecided.

@@ -291,6 +291,12 @@ with Corollary P769, the locus where the full high rank drops below its
 maximum 769 is exactly L=0. This does not claim that the rank is exactly
 768 at every point of L=0.
 
+Subsequent exact third-transfer calculations do prove equality everywhere
+on this divisor: `extra_third_on_divisor_theorem.md` gives full rank768,
+tail rank675, and zero level-six kernel projection. Its proof uses
+additional constant row identities beyond the lower bound proved here.
+It explicitly does not infer an ambient finite-type theorem on L=0.
+
 **Proof.** On L=0 construct the following homogeneous tails through
 stage ten:
 

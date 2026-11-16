@@ -1,0 +1,108 @@
+{
+  "format": "X33 exact-Q extra third transfer on L0 v1",
+  "n": 7,
+  "target_stage": 10,
+  "variables": [
+    "k3_1",
+    "k3_2",
+    "k3_3",
+    "k3_4",
+    "k3_5",
+    "k3_6",
+    "k3_7",
+    "k3_8",
+    "k3_9",
+    "k4_2",
+    "k4_3",
+    "k4_4",
+    "k4_5",
+    "k4_6",
+    "k4_8",
+    "k4_9",
+    "k4_10",
+    "k5_0",
+    "k5_1",
+    "k5_2",
+    "k5_3",
+    "k5_4",
+    "k5_5",
+    "k5_6",
+    "k5_7",
+    "k5_8",
+    "k5_9",
+    "k5_10",
+    "k5_11"
+  ],
+  "branch": "k3_6=4*k3_7+42",
+  "earlier_original_rows_all_zero": [
+    7,
+    8,
+    9
+  ],
+  "first_quotient_rank": 9,
+  "second_quotient_rank": 5,
+  "quotient_dimensions": [
+    28,
+    19,
+    14
+  ],
+  "five_minor_constant": "-2934167574675456000",
+  "full_second_image_annihilated": true,
+  "nonzero_coefficients": 11,
+  "active_variables": [
+    "k3_1",
+    "k3_3",
+    "k3_4",
+    "k3_5",
+    "k3_7",
+    "k3_9",
+    "k4_8"
+  ],
+  "no_fifth_jet_dependence": true,
+  "max_degree": 2,
+  "terms": 121,
+  "constant_unit_row_combination": {
+    "row_weights": {
+      "7": 408,
+      "8": -16,
+      "9": 31
+    },
+    "value": 53760
+  },
+  "simultaneous_pressure_extra_certificate": {
+    "pressure_row_weights": {
+      "7": -9,
+      "14": 5
+    },
+    "extra_row_weights": {
+      "7": 192,
+      "8": -16,
+      "9": 31,
+      "14": 120
+    },
+    "two_column_matrix": [
+      [
+        -9600,
+        0
+      ],
+      [
+        0,
+        53760
+      ]
+    ],
+    "column_order": [
+      "completed n6 pressure",
+      "completed n7 extra"
+    ],
+    "source_pressure_certificate": "pressure_on_divisor_Q.json",
+    "new_guard_required": false
+  },
+  "new_guard_required": false,
+  "scope": "One extra leading direction tested one generation after its second survival, onL0. No inhomogeneous solution or universal-n statement.",
+  "full_Model_exact_Q_difference_check": true,
+  "gcd_monic": "1",
+  "individual_coefficients_invertible_on_W_nonzero": [],
+  "all_coefficients_identically_zero": false,
+  "seconds": 1.301,
+  "interpretation": "The recorded constant row combination gives a polynomial affine elimination everywhere onL0. For n7 the simultaneous certificate additionally separates this mode from the n6 pressure mode. No extra guard and no stage-ten existence conclusion."
+}

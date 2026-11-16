@@ -5,6 +5,13 @@ linear-algebra proof below. The computation is `pressure_on_divisor.py`;
 its completed certificate is `runs/pressure_on_divisor_Q.json` (0.241
 seconds). This theorem concerns X24's fixed generic second jet only.
 
+This is a valid intermediate reduction. The later
+`extra_third_on_divisor_theorem.md` resolves the two remaining directions
+and strengthens the result to 27 polynomial equations in 23 low
+variables. Its simultaneous diagonal certificate also resolves the
+possible pressure/level-seven cancellation discussed below. No ambient
+finite-type conclusion on L=0 is inferred by either result.
+
 ## Statement
 
 In X24's Z5 chart put a=k3_6, b=k3_7 and impose
@@ -147,7 +154,11 @@ prevent interpreting g as the complete fourth-transfer obstruction
 after all possible later corrections. A combination of pressure
 and the level-seven extra direction might still lie in the full
 homogeneous kernel. The extra level-six direction also remains
-unanalysed at its later transfers.
+unanalysed at its later transfers by this pressure-only computation.
+The subsequent extra-transfer theorem removes the n6 extra at stage
+nine and supplies a constant two-row left inverse for the n6 pressure
+and n7 extra columns at stage ten, so this possible cancellation is
+now excluded by that additional certificate.
 
 Therefore no full high-block rank, finite type, stage-ten emptiness,
 formal extension, real field or compact flux surface follows from

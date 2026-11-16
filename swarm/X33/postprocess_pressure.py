@@ -14,12 +14,11 @@ from export_solver import input_strings, read_polynomial, main as solver_export
 HERE = Path(__file__).resolve().parent
 
 
-def process(prime):
-    source = HERE / 'runs' / f'reduced_zero_fast_p{prime}_L10.json'
+def load_completed_zero(source):
     data = json.loads(source.read_text())
+    prime = data['prime']
     assert data['branch'] == 'zero' and data['stage'] == 10 and data['prime'] == prime
     assert data['localization']['phase'] == 'completed stage10'
-    assert data['localized_equation_count_without_inverse_guard'] == 30
     model = LocalizedModel.__new__(LocalizedModel)
     model.branch, model.prime, model.stage = 'zero', prime, 10
     model.names = data['all_variables']
@@ -39,7 +38,14 @@ def process(prime):
     model.skip_jet_export = True
     model.local_phase = 'completed stage10'
     model.localization_steps = data['localization']['steps']
-    model.pressure_reduction = None
+    model.pressure_reduction = data.get('pressure_fourth_elimination')
+    return model, data, files
+
+
+def process(prime):
+    source = HERE / 'runs' / f'reduced_zero_fast_p{prime}_L10.json'
+    model, data, files = load_completed_zero(source)
+    assert data['prime'] == prime and data['localized_equation_count_without_inverse_guard'] == 30
     model.eliminate_pressure_fourth()
     assert model.pressure_reduction['performed']
     assert model.pressure_reduction['unit']['ell_power'] == 0

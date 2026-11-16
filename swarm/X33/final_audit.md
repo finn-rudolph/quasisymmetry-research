@@ -12,7 +12,8 @@ external referee. Existing exact artifacts were read.
 No mathematical blocker was found in the fixed-seed rank theorem, the
 pressure-tail gauges, or the complete two-branch **reduction**. There is
 still no decision of either full stage-ten branch. A complete L=0
-stage-ten polynomial export has now been obtained locally modulo 32003;
+stage-ten polynomial export has now been obtained locally modulo 32003
+and 32009, reduced to 23 low variables and 27 equations;
 the full off-L export is still unfinished. Structural existence of a
 small presentation, a completed export and a solver decision are distinct.
 The exact pressure fourth-transfer result also strengthens the off-L
@@ -155,6 +156,28 @@ level-seven mode stays on the right-hand side, so this is a valid
 affine elimination even though it gives no finite-type theorem on L=0.
 The remaining coordinates are 23 low plus one extra direction each
 at levels six and seven. This supersedes the preceding L=0 count.
+
+## Final update: all higher affine variables eliminated on L=0
+
+`extra_third_on_divisor_audit.md` records the source audit and independent
+coefficient checks of the strengthened n6/n7 certificates. Six full
+sparse-polynomial identities were verified again by exact integer
+arithmetic, including the simultaneous pressure/extra diagonal matrix
+diag(-9600,53760). The result strengthens L=0 to **27 polynomial
+equations in 23 effective low variables**, with only the W guard.
+The full and tail ranks are exactly 768 and 675 on this slice, the
+kernel dimension is 27, and its level-six projection is zero.
+No ambient finite-type assertion follows on L=0.
+
+The final modular postprocessor is also sound: it verifies a constant
+row combination with variable coefficient one, drops a row whose
+combination multiplier is nonzero, and checks the solved combination
+vanishes after substitution. Replacing that row is an invertible
+constant row operation, so the remaining equations after substitution
+preserve the original extension problem. Both full modular low cores
+at 32003 and 32009 have been exported with 23 variables, 27 equations,
+maximum degree 13; completed export remains distinct from a solver
+decision. This supersedes the earlier intermediate L=0 sizes.
 
 ## Evidence and mission limits
 

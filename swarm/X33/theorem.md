@@ -117,8 +117,8 @@ There is now an exact description of the maximum-rank-drop locus on this
 fixed-second-jet chart: **it is precisely L=0**. On that divisor, independent
 tails beginning at levels7,8,9,10 have dimensions at least1,2,7,17, so the
 high kernel has dimension at least27, full rank at most768, and tail rank
-at most675. The exact rank on the divisor may be lower and is not decided
-by this bound. Every769-minor is a polynomial overQ in the polynomial Z5
+at most675. The later extra-transfer theorem below proves equality in
+these bounds everywhere on the divisor. Every769-minor is a polynomial overQ in the polynomial Z5
 chart and vanishes identically after a=4b+42; polynomial division therefore
 shows that each minor is divisible byL. In particular X24's named
 Delta!=0 patch is contained in L!=0, though that one minor can have
@@ -135,6 +135,26 @@ This is an affine elimination, not a claim that pressure cannot be canceled
 by the extra mode or that the branch is finite type.
 Proof: `pressure_on_divisor_theorem.md`; all14 coefficient identities and
 matrix-annihilation checks are in `runs/pressure_on_divisor_Q.json`.
+
+The remaining extra level-six and level-seven directions have now also
+been resolved exactly. Their third-transfer columns admit constant row
+combinations -7680 at stage9 and 53760 at stage10. At stage10 the
+completed level-six pressure and level-seven extra columns admit a
+constant two-row left inverse with diagonal entries -9600 and 53760.
+Thus all three remaining effective higher coordinates can be eliminated
+polynomially onL=0, with **27 polynomial conditions in23 low variables**
+and no additional guard. Both modular inputs have now been explicitly
+postprocessed with verified constant row operations to this23-variable
+form; larger intermediate inputs remain available for lower-degree solves.
+
+The same identities prove full high rank exactly768, tail rank exactly675,
+kernel dimension27, and zero level-six kernel projection at EVERY Z5
+point onL=0 over this fixed second jet. Together with the offL theorem,
+the full high rank is exactly769 offL and768 onL. These pointwise
+fixed-base ranks do not establish an ambient finite-type germ theorem
+onL=0: nearby tail rank can increase to676. Proof and explicit constant
+identities: `extra_third_on_divisor_theorem.md`; exact symbolic certificates
+and all unprojected cleared-row checks: `runs/extra_third_L0_Q_n{6,7}.*`.
 
 ## 4. The divisor meets real earlier-compatible finite data
 

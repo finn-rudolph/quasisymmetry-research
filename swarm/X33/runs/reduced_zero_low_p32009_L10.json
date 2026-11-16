@@ -1,0 +1,804 @@
+{
+  "format": "X33 L-branch localized MHS polynomial system v1",
+  "prime": 32009,
+  "stage": 10,
+  "seed": "X24 generic rational Z2",
+  "variables": [
+    "k3_1",
+    "k3_2",
+    "k3_3",
+    "k3_4",
+    "k3_5",
+    "k3_7",
+    "k3_8",
+    "k3_9",
+    "k4_2",
+    "k4_3",
+    "k4_4",
+    "k4_5",
+    "k4_6",
+    "k4_8",
+    "k4_9",
+    "k4_10",
+    "k5_0",
+    "k5_1",
+    "k5_2",
+    "k5_3",
+    "k5_4",
+    "k5_5",
+    "k5_10"
+  ],
+  "all_variables": [
+    "k3_1",
+    "k3_2",
+    "k3_3",
+    "k3_4",
+    "k3_5",
+    "k3_7",
+    "k3_8",
+    "k3_9",
+    "k4_2",
+    "k4_3",
+    "k4_4",
+    "k4_5",
+    "k4_6",
+    "k4_8",
+    "k4_9",
+    "k4_10",
+    "k5_0",
+    "k5_1",
+    "k5_2",
+    "k5_3",
+    "k5_4",
+    "k5_5",
+    "k5_10",
+    "k6_5",
+    "k6_11",
+    "k7_5"
+  ],
+  "fixed": {},
+  "compact": true,
+  "latest": true,
+  "pressure_gauge": true,
+  "ranktwo": "31993*k3_7 + 31889",
+  "constant_guards": {
+    "F0": 1,
+    "C0": 2,
+    "G0": 2,
+    "dp_norm2": 1,
+    "normalized_strain_norm2": 34
+  },
+  "minor_guard": "L=0 imposed by substitution. All subsequent inverses are nonzero constants.",
+  "stats": [
+    {
+      "level": 6,
+      "final": false,
+      "equations": 1,
+      "active": 13,
+      "substitutions": 5,
+      "max_degree": 3,
+      "terms": 59,
+      "Xterms": 11768,
+      "seconds": 0.105
+    },
+    {
+      "level": 7,
+      "final": false,
+      "equations": 5,
+      "active": 23,
+      "substitutions": 6,
+      "max_degree": 4,
+      "terms": 1236,
+      "Xterms": 70894,
+      "seconds": 0.43
+    },
+    {
+      "level": 8,
+      "final": false,
+      "equations": 13,
+      "active": 30,
+      "substitutions": 8,
+      "max_degree": 5,
+      "terms": 9993,
+      "Xterms": 346634,
+      "seconds": 2.313,
+      "second_transfer": {
+        "stage": 8,
+        "source_level": 6,
+        "rank": 5,
+        "matrix_shape": [
+          7,
+          7
+        ],
+        "selected_rows": [
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "selected_variables": [
+          "k6_0",
+          "k6_1",
+          "k6_2",
+          "k6_3",
+          "k6_4"
+        ],
+        "surviving_group": [
+          "k6_5",
+          "k6_11"
+        ],
+        "determinant": "14656",
+        "unit": {
+          "constant": "14656",
+          "ell_power": 0
+        },
+        "adjugate_identity_verified": true,
+        "selected_equations_verified": true,
+        "equations_after_elimination": 8,
+        "terms_after_elimination": 4399,
+        "seconds": 0.705
+      }
+    },
+    {
+      "level": 9,
+      "final": false,
+      "equations": 21,
+      "active": 31,
+      "substitutions": 9,
+      "max_degree": 8,
+      "terms": 78807,
+      "Xterms": 2520985,
+      "seconds": 21.777,
+      "second_transfer": {
+        "stage": 9,
+        "source_level": 7,
+        "rank": 5,
+        "matrix_shape": [
+          9,
+          6
+        ],
+        "selected_rows": [
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "selected_variables": [
+          "k7_0",
+          "k7_1",
+          "k7_2",
+          "k7_3",
+          "k7_4"
+        ],
+        "surviving_group": [
+          "k7_5"
+        ],
+        "determinant": "408",
+        "unit": {
+          "constant": "408",
+          "ell_power": 0
+        },
+        "adjugate_identity_verified": true,
+        "selected_equations_verified": true,
+        "equations_after_elimination": 16,
+        "terms_after_elimination": 45565,
+        "seconds": 5.266
+      }
+    },
+    {
+      "level": 10,
+      "final": true,
+      "equations": 35,
+      "active": 32,
+      "substitutions": 9,
+      "max_degree": 11,
+      "terms": 498818,
+      "Xterms": 0,
+      "seconds": 25.689,
+      "second_transfer": {
+        "stage": 10,
+        "source_level": 8,
+        "rank": 5,
+        "matrix_shape": [
+          11,
+          6
+        ],
+        "selected_rows": [
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "selected_variables": [
+          "k8_0",
+          "k8_1",
+          "k8_2",
+          "k8_3",
+          "k8_4"
+        ],
+        "surviving_group": [
+          "k8_5"
+        ],
+        "determinant": "3808",
+        "unit": {
+          "constant": "3808",
+          "ell_power": 0
+        },
+        "adjugate_identity_verified": true,
+        "selected_equations_verified": true,
+        "equations_after_elimination": 30,
+        "terms_after_elimination": 341201,
+        "seconds": 4.476
+      }
+    }
+  ],
+  "kernel_coordinates": {
+    "6": [
+      {
+        "name": "k6_0",
+        "column": 169
+      },
+      {
+        "name": "k6_1",
+        "column": 170
+      },
+      {
+        "name": "k6_2",
+        "column": 172
+      },
+      {
+        "name": "k6_3",
+        "column": 175
+      },
+      {
+        "name": "k6_4",
+        "column": 179
+      },
+      {
+        "name": "k6_5",
+        "column": 184
+      },
+      {
+        "name": "k6_6",
+        "column": 190
+      },
+      {
+        "name": "k6_7",
+        "column": 228
+      },
+      {
+        "name": "k6_8",
+        "column": 233
+      },
+      {
+        "name": "k6_9",
+        "column": 253
+      },
+      {
+        "name": "k6_10",
+        "column": 259
+      },
+      {
+        "name": "k6_11",
+        "column": 260
+      },
+      {
+        "name": "k6_12",
+        "column": 261
+      }
+    ],
+    "7": [
+      {
+        "name": "k7_0",
+        "column": 262
+      },
+      {
+        "name": "k7_1",
+        "column": 263
+      },
+      {
+        "name": "k7_2",
+        "column": 265
+      },
+      {
+        "name": "k7_3",
+        "column": 268
+      },
+      {
+        "name": "k7_4",
+        "column": 272
+      },
+      {
+        "name": "k7_5",
+        "column": 277
+      },
+      {
+        "name": "k7_6",
+        "column": 283
+      },
+      {
+        "name": "k7_7",
+        "column": 290
+      },
+      {
+        "name": "k7_8",
+        "column": 341
+      },
+      {
+        "name": "k7_9",
+        "column": 347
+      },
+      {
+        "name": "k7_10",
+        "column": 374
+      },
+      {
+        "name": "k7_11",
+        "column": 381
+      },
+      {
+        "name": "k7_12",
+        "column": 382
+      },
+      {
+        "name": "k7_13",
+        "column": 383
+      }
+    ],
+    "8": [
+      {
+        "name": "k8_0",
+        "column": 384
+      },
+      {
+        "name": "k8_1",
+        "column": 385
+      },
+      {
+        "name": "k8_2",
+        "column": 387
+      },
+      {
+        "name": "k8_3",
+        "column": 390
+      },
+      {
+        "name": "k8_4",
+        "column": 394
+      },
+      {
+        "name": "k8_5",
+        "column": 399
+      },
+      {
+        "name": "k8_6",
+        "column": 405
+      },
+      {
+        "name": "k8_7",
+        "column": 412
+      },
+      {
+        "name": "k8_8",
+        "column": 420
+      },
+      {
+        "name": "k8_9",
+        "column": 486
+      },
+      {
+        "name": "k8_10",
+        "column": 493
+      },
+      {
+        "name": "k8_11",
+        "column": 528
+      },
+      {
+        "name": "k8_12",
+        "column": 536
+      },
+      {
+        "name": "k8_13",
+        "column": 537
+      },
+      {
+        "name": "k8_14",
+        "column": 538
+      }
+    ],
+    "9": [
+      {
+        "name": "k9_0",
+        "column": 539
+      },
+      {
+        "name": "k9_1",
+        "column": 540
+      },
+      {
+        "name": "k9_2",
+        "column": 542
+      },
+      {
+        "name": "k9_3",
+        "column": 545
+      },
+      {
+        "name": "k9_4",
+        "column": 549
+      },
+      {
+        "name": "k9_5",
+        "column": 554
+      },
+      {
+        "name": "k9_6",
+        "column": 560
+      },
+      {
+        "name": "k9_7",
+        "column": 567
+      },
+      {
+        "name": "k9_8",
+        "column": 575
+      },
+      {
+        "name": "k9_9",
+        "column": 584
+      },
+      {
+        "name": "k9_10",
+        "column": 667
+      },
+      {
+        "name": "k9_11",
+        "column": 675
+      },
+      {
+        "name": "k9_12",
+        "column": 719
+      },
+      {
+        "name": "k9_13",
+        "column": 728
+      },
+      {
+        "name": "k9_14",
+        "column": 729
+      },
+      {
+        "name": "k9_15",
+        "column": 730
+      }
+    ]
+  },
+  "limits": "Finite jets only, restricted to the indicated L branch. All selected determinant and adjugate identities are verified exactly in the coefficient field.",
+  "equation_files": [
+    "reduced_zero_low_p32009_L10.eq_000.json",
+    "reduced_zero_low_p32009_L10.eq_001.json",
+    "reduced_zero_low_p32009_L10.eq_002.json"
+  ],
+  "long_equations": [
+    [
+      "reduced_zero_low_p32009_L10.long_000_000.txt",
+      "reduced_zero_low_p32009_L10.long_000_001.txt"
+    ],
+    [
+      "reduced_zero_low_p32009_L10.long_001_000.txt",
+      "reduced_zero_low_p32009_L10.long_001_001.txt",
+      "reduced_zero_low_p32009_L10.long_001_002.txt",
+      "reduced_zero_low_p32009_L10.long_001_003.txt",
+      "reduced_zero_low_p32009_L10.long_001_004.txt"
+    ],
+    [
+      "reduced_zero_low_p32009_L10.long_002_000.txt",
+      "reduced_zero_low_p32009_L10.long_002_001.txt"
+    ],
+    [
+      "reduced_zero_low_p32009_L10.long_003_000.txt",
+      "reduced_zero_low_p32009_L10.long_003_001.txt",
+      "reduced_zero_low_p32009_L10.long_003_002.txt",
+      "reduced_zero_low_p32009_L10.long_003_003.txt",
+      "reduced_zero_low_p32009_L10.long_003_004.txt"
+    ],
+    [
+      "reduced_zero_low_p32009_L10.long_004_000.txt",
+      "reduced_zero_low_p32009_L10.long_004_001.txt",
+      "reduced_zero_low_p32009_L10.long_004_002.txt",
+      "reduced_zero_low_p32009_L10.long_004_003.txt",
+      "reduced_zero_low_p32009_L10.long_004_004.txt"
+    ],
+    [
+      "reduced_zero_low_p32009_L10.long_005_000.txt",
+      "reduced_zero_low_p32009_L10.long_005_001.txt"
+    ],
+    [
+      "reduced_zero_low_p32009_L10.long_006_000.txt",
+      "reduced_zero_low_p32009_L10.long_006_001.txt",
+      "reduced_zero_low_p32009_L10.long_006_002.txt",
+      "reduced_zero_low_p32009_L10.long_006_003.txt",
+      "reduced_zero_low_p32009_L10.long_006_004.txt"
+    ],
+    [
+      "reduced_zero_low_p32009_L10.long_007_000.txt",
+      "reduced_zero_low_p32009_L10.long_007_001.txt"
+    ]
+  ],
+  "branch": "zero",
+  "branch_scope": "Only L=k3_6-4*k3_7-42 =0, imposed by exact substitution k3_6=4*k3_7+42.",
+  "localization": {
+    "branch": "zero",
+    "original_polynomial": "k3_6-4*k3_7-42",
+    "substitution": "k3_6=4*k3_7+42",
+    "guard": "none",
+    "inverse_only_of": "nonzero constants",
+    "phase": "completed stage10",
+    "steps": [
+      {
+        "stage": 8,
+        "source_level": 6,
+        "rank": 5,
+        "matrix_shape": [
+          7,
+          7
+        ],
+        "selected_rows": [
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "selected_variables": [
+          "k6_0",
+          "k6_1",
+          "k6_2",
+          "k6_3",
+          "k6_4"
+        ],
+        "surviving_group": [
+          "k6_5",
+          "k6_11"
+        ],
+        "determinant": "14656",
+        "unit": {
+          "constant": "14656",
+          "ell_power": 0
+        },
+        "adjugate_identity_verified": true,
+        "selected_equations_verified": true,
+        "equations_after_elimination": 8,
+        "terms_after_elimination": 4399,
+        "seconds": 0.705
+      },
+      {
+        "stage": 9,
+        "source_level": 7,
+        "rank": 5,
+        "matrix_shape": [
+          9,
+          6
+        ],
+        "selected_rows": [
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "selected_variables": [
+          "k7_0",
+          "k7_1",
+          "k7_2",
+          "k7_3",
+          "k7_4"
+        ],
+        "surviving_group": [
+          "k7_5"
+        ],
+        "determinant": "408",
+        "unit": {
+          "constant": "408",
+          "ell_power": 0
+        },
+        "adjugate_identity_verified": true,
+        "selected_equations_verified": true,
+        "equations_after_elimination": 16,
+        "terms_after_elimination": 45565,
+        "seconds": 5.266
+      },
+      {
+        "stage": 10,
+        "source_level": 8,
+        "rank": 5,
+        "matrix_shape": [
+          11,
+          6
+        ],
+        "selected_rows": [
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "selected_variables": [
+          "k8_0",
+          "k8_1",
+          "k8_2",
+          "k8_3",
+          "k8_4"
+        ],
+        "surviving_group": [
+          "k8_5"
+        ],
+        "determinant": "3808",
+        "unit": {
+          "constant": "3808",
+          "ell_power": 0
+        },
+        "adjugate_identity_verified": true,
+        "selected_equations_verified": true,
+        "equations_after_elimination": 30,
+        "terms_after_elimination": 341201,
+        "seconds": 4.476
+      }
+    ],
+    "denominators_cleared_by_units": true
+  },
+  "physical_variable_count": 23,
+  "localized_equation_count_without_inverse_guard": 27,
+  "pressure_fourth_elimination": {
+    "performed": true,
+    "variable": "k6_11",
+    "row": 26,
+    "coefficient": "31849",
+    "unit": {
+      "constant": "31849",
+      "ell_power": 0
+    },
+    "selected_equation_verified": true,
+    "remaining_equations": 29
+  },
+  "extra_third_transfer_eliminations": [
+    {
+      "variable": "k6_5",
+      "row_multipliers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3551,
+        31984,
+        0,
+        10703,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "dropped_row": 9,
+      "dropped_multiplier": 3551,
+      "constant_coefficient_identity_verified": true,
+      "substituted_combination_zero_verified": true,
+      "remaining_equations": 28
+    },
+    {
+      "variable": "k7_5",
+      "row_multipliers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        21331,
+        13012,
+        0,
+        0,
+        17805,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "dropped_row": 16,
+      "dropped_multiplier": 21331,
+      "constant_coefficient_identity_verified": true,
+      "substituted_combination_zero_verified": true,
+      "remaining_equations": 27
+    }
+  ],
+  "extra_postprocess_provenance": {
+    "source": "runs/reduced_zero_pressure_p32009_L10.json",
+    "source_sha256": "3046906ba321d5ae20c92f85504c12e3f325b7f37b011f1f8d66db5a989b7112",
+    "equation_source_parts": [
+      {
+        "file": "reduced_zero_pressure_p32009_L10.eq_000.json",
+        "bytes": 1188335,
+        "sha256": "2b2232f3021245a8b0164cd58970b5896c795ae8b3e83d9e4f081d3c7e39335a"
+      },
+      {
+        "file": "reduced_zero_pressure_p32009_L10.eq_001.json",
+        "bytes": 615438,
+        "sha256": "5f523675e8ad356237190a0e352f6611018892583fa5295affbbff3530e05ae5"
+      },
+      {
+        "file": "reduced_zero_pressure_p32009_L10.eq_002.json",
+        "bytes": 905066,
+        "sha256": "a35264e910e9dca06231d20c4b07caaea8b47cca8a14f2e36bbe12332b2ae44c"
+      },
+      {
+        "file": "reduced_zero_pressure_p32009_L10.eq_003.json",
+        "bytes": 901135,
+        "sha256": "18a90a0e1d094b5bf88217e944ff37b970a5f9768d409f732715425aea467387"
+      },
+      {
+        "file": "reduced_zero_pressure_p32009_L10.eq_004.json",
+        "bytes": 936235,
+        "sha256": "9b61e58819aa128bebe79a3f356381559fbcf25afbdd5b9a187d5ebe81cbb5bc"
+      },
+      {
+        "file": "reduced_zero_pressure_p32009_L10.eq_005.json",
+        "bytes": 904772,
+        "sha256": "3460481aaddcf6fd5c37be137f3d3b4406f6ac4d7e3c9318bc12538a4e59b5aa"
+      },
+      {
+        "file": "reduced_zero_pressure_p32009_L10.eq_006.json",
+        "bytes": 902450,
+        "sha256": "ed7b13e87b2e128eaf49cdc8aad9093c54af72256fb996c9c47a8fc7860da5fd"
+      },
+      {
+        "file": "reduced_zero_pressure_p32009_L10.eq_007.json",
+        "bytes": 930547,
+        "sha256": "f063bfd972434f458ab852c825dd31ddda1c91a3deaa0bc8b9b3257b4fe57a07"
+      },
+      {
+        "file": "reduced_zero_pressure_p32009_L10.eq_008.json",
+        "bytes": 905044,
+        "sha256": "d5ffdedabda93c11dd7bc0fdc7b9fcdd5a026eca1147ef488a454c3a6da32fa9"
+      },
+      {
+        "file": "reduced_zero_pressure_p32009_L10.eq_009.json",
+        "bytes": 1173037,
+        "sha256": "fc3c9b1315b3081ad5c6a27a1a1add076706e32504ac180f8235d347373de5dc"
+      }
+    ],
+    "meaning": "Two invertible constant row operations and affine unit pivots; no new guard."
+  }
+}

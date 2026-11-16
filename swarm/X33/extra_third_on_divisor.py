@@ -160,6 +160,30 @@ def run(n, tag, point_check=True):
     values = [poly/det.coefficient(0) for poly in numerators]
     expected = 8 if n == 6 else 14
     assert len(values) == expected
+    by_row = dict(zip(remaining, values))
+    unit_weights = ({7: -136, 8: 12, 9: -27} if n == 6
+                    else {7: 408, 8: -16, 9: 31})
+    unit_value = -7680 if n == 6 else 53760
+    assert sum((weight*by_row[row] for row, weight in unit_weights.items()), D.zero) == unit_value
+    simultaneous = None
+    if n == 7:
+        pressure = json.loads((HERE/'runs'/'pressure_on_divisor_Q.json').read_text())
+        assert pressure['quotient_rows'] == remaining
+        assert pressure['five_minor'] == str(det)
+        pressure_by_row = dict(zip(remaining, map(fmpq, pressure['pressure_column'])))
+        # The first functional isolates pressure; the second isolates the
+        # extra n7 mode. Their diagonal entries are nonzero constants.
+        pressure_weights = {7: -9, 14: 5}
+        extra_weights = {7: 192, 8: -16, 9: 31, 14: 120}
+        assert not sum((weight*by_row[row] for row, weight in pressure_weights.items()), D.zero)
+        assert sum((weight*pressure_by_row[row] for row, weight in pressure_weights.items()), fmpq(0)) == -9600
+        assert sum((weight*by_row[row] for row, weight in extra_weights.items()), D.zero) == 53760
+        assert not sum((weight*pressure_by_row[row] for row, weight in extra_weights.items()), fmpq(0))
+        simultaneous = {'pressure_row_weights': pressure_weights, 'extra_row_weights': extra_weights,
+                        'two_column_matrix': [[-9600, 0], [0, 53760]],
+                        'column_order': ['completed n6 pressure', 'completed n7 extra'],
+                        'source_pressure_certificate': 'pressure_on_divisor_Q.json',
+                        'new_guard_required': False}
     support = sorted({j for poly in values for j, degree in enumerate(poly.degrees()) if degree > 0})
     prefix = HERE/'runs'/f'{tag}_n{n}'
     record = {'format': 'X33 exact-Q extra third transfer on L0 v1', 'n': n, 'target_stage': n+3,
@@ -173,6 +197,9 @@ def run(n, tag, point_check=True):
               'no_fifth_jet_dependence': all(not D.names[j].startswith('k5_') for j in support),
               'max_degree': max((int(poly.total_degree()) for poly in values if poly), default=0),
               'terms': sum(len(poly) for poly in values),
+              'constant_unit_row_combination': {'row_weights': unit_weights, 'value': unit_value},
+              'simultaneous_pressure_extra_certificate': simultaneous,
+              'new_guard_required': False,
               'scope': 'One extra leading direction tested one generation after its second survival, onL0. No inhomogeneous solution or universal-n statement.'}
     write_json(Path(str(prefix)+'.column.json'), {'variables': D.names, 'quotient_rows': remaining,
                'minor': str(det), 'coefficients': [str(poly) for poly in values],
@@ -216,9 +243,9 @@ def run(n, tag, point_check=True):
     record['individual_coefficients_invertible_on_W_nonzero'] = units
     record['all_coefficients_identically_zero'] = not any(values)
     record['seconds'] = round(time.time()-started, 3)
-    record['interpretation'] = ('Extra direction extends through the tested stage on the whole L0 chart; this is not a field.'
-                                if not any(values) else
-                                'A listed constant-times-W-power coefficient gives a safe elimination onW!=0; absent such a row, no new guard is implicitly assumed.')
+    record['interpretation'] = ('The recorded constant row combination gives a polynomial affine elimination everywhere onL0. '
+                                'For n7 the simultaneous certificate additionally separates this mode from the n6 pressure mode. '
+                                'No extra guard and no stage-ten existence conclusion.')
     write_json(Path(str(prefix)+'.factors.json'), {'variables': [D.names[j] for j in support],
                'W': str(W.as_expr()), 'gcd_monic': record['gcd_monic'], 'factors': factors,
                'caution': 'A gcd alone is not a description of the common-zero locus.'})
