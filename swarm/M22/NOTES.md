@@ -44,3 +44,22 @@ Tools: `line_model.py` (X29's InvariantModel + the line conditions [x^j](d_y u_x
   family (free: k3v0, k4v0, k5v0, k6v0, k7v0). T*alpha_y - 1 and T*alpha_z - 1 give the unit ideal. Same on
   (2,1,1,-1/2), (1,-3,1/2,-2), (3,1/2,1,2/3), (1/2,2,1,-3), (-1,1,1,5), the umbilic (1,0,1,1) and the axis slice
   (0,1,1,2) (msolve < 1.5 s each). File runs/sweep_sw1_p32003_L9.json.
+- Second prime, seeded sweep (`sweep2.py`, runs/sweep2_L9_p65521_seed1.{txt,json}): 46 zero-strain second jets at
+  stage 9, p = 65521 (16 special: a = 0 incl. W = 0, h = 0, r = 0, k = -1, a = h = r = 0; 30 random rational):
+  alpha_y and alpha_z in the radical on ALL of them (unit ideals), 168 s in total.
+- POSITIVE CONTROL: on the slices (a,0,0,0) (k = 0, F' = 0) the explicit non-Killing solution chi = z,
+  u = (xy, a - (x^2+y^2)/2, 1) with zero line strain exists, and the model finds it: T*alpha_y - 1 is NOT unit there
+  (alpha_z still forced to 0). So the unit ideals are not an artefact of the line conditions.
+- Which equations matter (slice (1,1,1,1,-1)): the equations of degree <= 6 are not enough, degree <= 7 (42 of 46)
+  suffice; the first 29 equations in order of generation suffice. No small subsystem.
+- Parametric attempt 1 (`line_param.py`, a = 1, h and omega = r free, X29's ParametricModel, protected parameters):
+  52 equations, 17 variables, degree <= 11, 21704 terms; msolve crashed (rc -11) / timed out at 300 s. With h
+  localised the pure-python build exceeds 300 s. No conclusion. Parametric pivots at stage 7 are multiples of h.
+- Exact-Q attempt on the slice (1,1,1,1,-1): Singular `lift` over Q did not finish in 100 s (`slice_cert.py`).
+
+## Remark on what the base case needs (for a field)
+A field with S = 0 on l and u not Killing has alpha != 0 on a dense open subset of l (Lemma 1), so its real stage-9
+line jets are non-Killing at all those points; B(9) must therefore hold for EVERY real second jet (a,h,r) (k = 1 by
+scaling; k != 0 near the axis by X27 Lemma A): a parametric statement, or an exceptional parameter set shown empty.
+Note: u Killing already means that B is Euclidean-symmetric ([u,B] = 0), so for the search (no non-symmetric QS
+field) Lemma C of X27 is not even needed once zero line strain => Killing.

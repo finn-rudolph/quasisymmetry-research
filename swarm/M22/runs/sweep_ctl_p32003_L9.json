@@ -1,0 +1,179 @@
+[
+ {
+  "pars": [
+   "0",
+   "0",
+   "0",
+   "0",
+   "0"
+  ],
+  "stage": 9,
+  "prime": 32003,
+  "equations": 49,
+  "active": [
+   "k3v0",
+   "k3v1",
+   "k3v3",
+   "k4v0",
+   "k4v1",
+   "k4v2",
+   "k4v4",
+   "k5v0",
+   "k5v1",
+   "k5v3",
+   "k5v4",
+   "k6v0",
+   "k6v1",
+   "k6v2",
+   "k6v4",
+   "k6v5",
+   "k7v0",
+   "k7v1",
+   "k7v3",
+   "k7v4",
+   "k7v5"
+  ],
+  "build_seconds": 1.01,
+  "W": "0",
+  "alpha_y": "32001*k3v1",
+  "alpha_z": "2*k3v3",
+  "tests": {
+   "base": {
+    "returncode": 0,
+    "seconds": 16.27,
+    "unit": false,
+    "leading": "[k3v3^1*k3v1^1,k3v3^2,k4v2^1*k3v3^1,k4v4^1*k3v3^1,k4v4^2,k3v1^1*k3v0^2,k3v3^1*k3v0^2,k3v1^2*k3v0^1,k4v2^1*k3v1^1*k3v0^1,k4v0^1*k3v3^1*k3v0^1,k4v1^1*k3v3^1*k3v0^1,k5v4^1*k3v3^1*k3v0^1,k6v5^1*k3v3^1*k3v0^1,k5v4^1*k4v4^1*k3v0^1,k4v0^1*k3v1^2,k4v4^1*k3v1^2,k4v0^2*k3v1^1,k4v1^1*k4v0^1*k3v1^1,k4v2^1*k4v0^"
+   },
+   "ux_110": {
+    "returncode": 0,
+    "seconds": 0.03,
+    "unit": false,
+    "leading": "[k3v3^1,k4v4^1,k3v0^2,k3v1^1*k3v0^1,k4v0^1*k3v0^1,k5v0^1*k3v0^1,k5v4^1*k3v0^1,k6v5^1*k3v0^1,k7v5^1*k3v0^1,k4v0^1*k3v1^1,T^1*k3v1^1,k4v0^2,k4v1^1*k4v0^1,k5v4^1*k4v0^1,k6v5^1*k4v0^1,k5v4^1*k5v0^1,k6v5^1*k5v0^1,k5v4^2,k6v5^1*k5v4^1,k7v5^1*k5v4^1,T^1*k5v4^1,k6v5^2,T^1*k4v2^1*k3v0^1,k5v0^1*k3v1^2,T^1*k7v"
+   },
+   "ux_101": {
+    "returncode": 0,
+    "seconds": 0.02,
+    "unit": true,
+    "leading": "[1]:"
+   }
+  }
+ },
+ {
+  "pars": [
+   "2",
+   "0",
+   "0",
+   "0",
+   "0"
+  ],
+  "stage": 9,
+  "prime": 32003,
+  "equations": 51,
+  "active": [
+   "k3v0",
+   "k3v1",
+   "k3v3",
+   "k4v0",
+   "k4v1",
+   "k4v2",
+   "k4v4",
+   "k5v0",
+   "k5v1",
+   "k5v3",
+   "k5v4",
+   "k6v0",
+   "k6v1",
+   "k6v2",
+   "k6v4",
+   "k6v5",
+   "k7v0",
+   "k7v1",
+   "k7v3",
+   "k7v4",
+   "k7v5"
+  ],
+  "build_seconds": 1.04,
+  "W": "0",
+  "alpha_y": "32001*k3v1",
+  "alpha_z": "2*k3v3",
+  "tests": {
+   "base": {
+    "returncode": 0,
+    "seconds": 45.54,
+    "unit": false,
+    "leading": "[k3v3^1*k3v0^1,k3v3^2,k4v0^1*k3v3^1,k4v4^1*k3v3^1,k5v4^1*k3v3^1,k4v1^1*k4v0^1,k4v2^1*k4v0^1,k4v4^1*k4v0^1,k4v4^2,k5v0^1*k4v4^1,k5v4^1*k4v4^1,k6v0^1*k4v4^1,k6v5^1*k4v4^1,k5v1^1*k5v0^1,k5v3^1*k5v0^1,k5v4^1*k5v0^1,k5v4^2,k3v1^1*k3v0^2,k4v1^1*k3v0^2,k4v2^1*k3v0^2,k4v4^1*k3v0^2,k5v1^1*k3v0^2,k5v3^1*k3v0^"
+   },
+   "ux_110": {
+    "returncode": 0,
+    "seconds": 0.1,
+    "unit": false,
+    "leading": "[k3v0^1,k4v0^1,k5v0^1,k6v0^1,k7v0^1,T^1*k3v1^1,k3v3^2,k4v4^1*k3v3^1,k5v4^1*k3v3^1,k6v5^1*k3v3^1,k7v5^1*k3v3^1,k4v4^2,k5v4^1*k4v4^1,k6v5^1*k4v4^1,k5v4^2]:"
+   },
+   "ux_101": {
+    "returncode": 0,
+    "seconds": 0.04,
+    "unit": true,
+    "leading": "[1]:"
+   }
+  }
+ },
+ {
+  "pars": [
+   "1",
+   "0",
+   "0",
+   "0",
+   "0"
+  ],
+  "stage": 9,
+  "prime": 32003,
+  "equations": 51,
+  "active": [
+   "k3v0",
+   "k3v1",
+   "k3v3",
+   "k4v0",
+   "k4v1",
+   "k4v2",
+   "k4v4",
+   "k5v0",
+   "k5v1",
+   "k5v3",
+   "k5v4",
+   "k6v0",
+   "k6v1",
+   "k6v2",
+   "k6v4",
+   "k6v5",
+   "k7v0",
+   "k7v1",
+   "k7v3",
+   "k7v4",
+   "k7v5"
+  ],
+  "build_seconds": 1.05,
+  "W": "0",
+  "alpha_y": "32001*k3v1",
+  "alpha_z": "2*k3v3",
+  "tests": {
+   "base": {
+    "returncode": 0,
+    "seconds": 39.42,
+    "unit": false,
+    "leading": "[k3v3^1*k3v0^1,k3v3^2,k4v0^1*k3v3^1,k4v4^1*k3v3^1,k5v4^1*k3v3^1,k4v1^1*k4v0^1,k4v2^1*k4v0^1,k4v4^1*k4v0^1,k4v4^2,k5v0^1*k4v4^1,k5v4^1*k4v4^1,k6v0^1*k4v4^1,k6v5^1*k4v4^1,k5v1^1*k5v0^1,k5v3^1*k5v0^1,k5v4^1*k5v0^1,k5v4^2,k3v1^1*k3v0^2,k4v1^1*k3v0^2,k4v2^1*k3v0^2,k4v4^1*k3v0^2,k5v1^1*k3v0^2,k5v3^1*k3v0^"
+   },
+   "ux_110": {
+    "returncode": 0,
+    "seconds": 0.1,
+    "unit": false,
+    "leading": "[k3v0^1,k4v0^1,k5v0^1,k6v0^1,k7v0^1,T^1*k3v1^1,k3v3^2,k4v4^1*k3v3^1,k5v4^1*k3v3^1,k6v5^1*k3v3^1,k7v5^1*k3v3^1,k4v4^2,k5v4^1*k4v4^1,k6v5^1*k4v4^1,k5v4^2]:"
+   },
+   "ux_101": {
+    "returncode": 0,
+    "seconds": 0.03,
+    "unit": true,
+    "leading": "[1]:"
+   }
+  }
+ }
+]
