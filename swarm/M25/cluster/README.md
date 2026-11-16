@@ -34,7 +34,10 @@ last (complex-only exceptional loci are possible; M22 / M24 found 4h^2 + k^2 = 0
 
 | UG | `python3 swarm/M25/par_h0g.py --L 9 --sym a0,g0,s0 --msolve 0 --tag UG` (prints `EXPORTED swarm/M25/runs/UG_L9.ms`): umbilic line with automatic guards, reduced to the unknowns (k1, k2, g1) | with s0 alone symbolic: generation 5 min, 5 variables, msolve `[1]` in seconds; with three symbolic parameters the generation needs much more than 3 GB | `[1]` on the open set where the printed guards do not vanish (weaker than U3; use if U3's msolve does not finish) |
 
-Priorities: U3 (it would settle the umbilic line mod p for all parameters), then G1a-d, Z1a-c, then Z3, G2, ZU, ZE, UG.
+| UP | `python3 swarm/M25/par_umbpt.py --L 10 --p 65521 --tag UP_p65521` (and `--p 32009`); prints `EXPORTED swarm/M25/runs/UP_p65521_L10.ms`: X29's open POINTWISE umbilic slice (a,h,k,r,t) = (1,0,1,1,1) with W = 2g symbolic | W numeric: `[1]` at nominal stage 10 for ten values of W at two primes (5 s each); W symbolic: generation exceeds 3 GB at stage 10 (stage 9 in 70 s). The generator prints the guards it declares (polynomials in g0, among them g0 + 1, i.e. W = -2, X29's special value) | `[1]`: the slice is empty for all W outside the printed guard values |
+
+Priorities: U3 (it would settle the umbilic line mod p for all parameters), UP (closes X29's umbilic slice), then G1a-d, Z1a-c,
+then Z3, G2, ZU, ZE, UG.
 (ZU and ZE were added after the first ASK; they are the two special line cases of the zero-strain branch, theorem.md Sec. 6.)
 What each would give:
 - U3 `[1]` at two primes: no stellarator-symmetric vacuum QS solution with W != 0 has B0 of constant direction along a symmetry

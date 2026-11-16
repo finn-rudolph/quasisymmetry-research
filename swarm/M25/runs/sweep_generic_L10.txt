@@ -13,3 +13,4 @@ slice: p=32009  k0=1 h0=21 a0=10 g0=25 s0=13  fixed {} | rc 0, 382.3 s, basis: 1
 slice: p=32009  k0=1 h0=27 a0=20 g0=28 s0=4  fixed {} | rc 0, 330.4 s, basis: 1 element | first element: [1]:
 slice: p=32009  k0=1 h0=12 a0=6 g0=14 s0=22  fixed {} | rc 0, 313.2 s, basis: 1 element | first element: [1]:
 slice: p=32009  k0=1 h0=9 a0=13 g0=14 s0=6  fixed {} | rc 0, 347.6 s, basis: 1 element | first element: [1]:
+slice: p=32009  k0=1 h0=16 a0=21 g0=13 s0=10  fixed {} | rc 0, 301.9 s, basis: 1 element | first element: [1]:

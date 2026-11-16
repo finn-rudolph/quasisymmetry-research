@@ -47,6 +47,7 @@ exact symmetric solution: Section 4). "Slice": the listed parameters are numbers
 | S, sub-branch U_re != 0 with guards | (h, a, g) fixed | with U_re as a unit and 5 automatically declared guards everything reduces to (k', U_re, k''); **unit at stage 9** | `slice_s0a.py` |
 | S and h = 0 on l | (a, g) fixed | U_re = k^2 - k' and U_im in the radical **at nominal stage 8 with levels 1, 3 alone**; (a, g) symbolic over Q: see Section 5 | `slice_s0h0.py`, `q_s0h0b.py` |
 | S and 8kh + g = 0 on l | (h, a) fixed | U_re, U_im in the radical at nominal stage 9 (0.1 s, 5 variables) | `slice_branch.py --strain0 1 --e0 1` |
+| X29's open pointwise slice: second jet (a,h,k,r,t) = (1,0,1,1,1) (h = 0 at the point only), W free | W = 2g fixed, k' = 2 + g | **unit at nominal stage 10** for W in {2, 4, 6, 10, 14, 22, -4, -6, -10, -14}, both primes (5 s each, 5 variables); W symbolic: Section 5 | `sweep_umbpt.sh`, `runs/sweep_umbpt.txt`, `par_umbpt.py` |
 | W: g = 0 on l | | not treated: the chi-only system degenerates (V00 = 0; equations non-linear in gamma_5). M24's Lemma S, (R*) cover it. | `slice_g0.py` (record of the attempt) |
 
 Each slice of G, U, S covers a 2- or 3-parameter family of the second jets of X29 / M22 (k' and with it r, and W = 2kg where

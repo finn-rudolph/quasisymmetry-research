@@ -179,3 +179,9 @@ On {W != 0}: E <=> Delta chi = 0, T := det(grad F, grad G, grad H) = 0, D := det
   running (sweep_umbpt.sh -> runs/sweep_umbpt.txt); W symbolic: par_umbpt.py running.
 - 03:36 Stopped for memory: generic branch with s symbolic (msolve 3.35 GB after 18 CPU-min, no answer; cluster job G1a);
   Singular over Q for s = 0, h = 0 gave no answer in 1500 s.
+- 03:40 GENERIC SWEEP COMPLETE: 8 random (h0, a0, g0, s0) x primes 65521, 32009 (+ seed 1 at 65521): 17/17 unit at nominal
+  stage 10 (165-384 s each). runs/sweep_generic_L10.txt.
+- 03:40 X29's pointwise umbilic slice (1,0,1,1,1): unit at nominal stage 10 for W in {2,4,6,10,14,22,-4,-6,-10,-14} at both
+  primes (20/20; runs/sweep_umbpt.txt); NOT unit at nominal stage 9 (403-element basis). W symbolic (par_umbpt.py): stage 9
+  generated in 70 s, stage 10 exceeds 3 GB; guards met: g0 + 1 (W = -2, X29's special value) and two more linear factors in g0.
+  Added as cluster job UP.
