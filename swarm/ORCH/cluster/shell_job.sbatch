@@ -1,0 +1,20 @@
+#!/bin/bash
+#SBATCH -N 1
+#SBATCH --exclude=node1305
+# Orchestrator: run a shell command line on a compute node with the conda env "qs" (python-flint, sympy, numpy,
+# Singular) and the node's msolve build on PATH. Usage, from the root of a checkout of branch swarm:
+#   sbatch -p mit_preemptable -c 1 --mem=64G -t 03:30:00 -J <name> -o <out> swarm/ORCH/cluster/shell_job.sbatch <lane> '<cmd>'
+set -u
+LANE=$1; shift
+source /etc/profile.d/modules.sh 2>/dev/null || true
+module load miniforge >/dev/null 2>&1
+eval "$(conda shell.bash hook)"; conda activate qs
+PREFIX=${MSOLVE_PREFIX:-$HOME/opt}
+if grep -q AuthenticAMD /proc/cpuinfo && grep -q avx512f /proc/cpuinfo; then B=znver4
+elif grep -q GenuineIntel /proc/cpuinfo && grep -q avx512ifma /proc/cpuinfo && grep -q amx_tile /proc/cpuinfo; then B=spr
+else B=v3; fi
+export PATH=$PREFIX/msolve-0.11.0-$B/bin:$PATH
+export PYTHONPATH=$PWD/src:$PWD/swarm/$LANE PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=${SLURM_CPUS_PER_TASK:-1}
+echo "host $(hostname) job ${SLURM_JOB_ID:-none} start $(date -Is): $*"
+bash -c "$*"; rc=$?
+echo "rc=$rc end $(date -Is)"
