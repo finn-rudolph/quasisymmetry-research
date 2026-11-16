@@ -1477,3 +1477,16 @@ no non-zero mode-2 first variation of a circular stellarator-symmetric base pass
 for any eta nu != 0 (particular beta branch).** A Q certificate is the remaining step (lane X35).
 
 Report fix: an earlier insertion into the X30 paragraph had turned "\ne" into a line break (Python escape); repaired.
+
+## X35 (Codex, gpt-6-astra ultra; Q certificate for X30's generic all-eta system), ended 16 Nov 02:40
+
+Rerun here: `toric_audit.py` (TORIC_EXACT_INVERSE_AND_SATURATION_PASS). A local msolve of the toric input at 32003 under
+a 4.5 GB cap with 6 threads segfaulted at 115 s (memory); the toric form is being solved on the cluster at 32003 and
+65521 instead.
+- **The saturated generic-h algebra is isomorphic over Q to a lower-degree toric model (X = 1/x, Y = y, W = w, H = h/x,
+  P = p y^2/x^2, t = s x^3; no new guard; degrees 17-24 -> 11-18): ACCEPTED** (exact inverse and saturation identities
+  rerun). So a Q certificate for the toric ideal settles X30's original generic ideal, including E = 0 and y = 1.
+- Guard-power and rank-two module criteria that would give a full Q Bezout identity: accepted in outline (sufficient
+  conditions; membership not established).
+- No Q certificate yet. Cluster: exact-Q Singular liftstd of the toric input (saturated and guard power 2, 3.5 h each,
+  X35's verifier by exact multiplication), and the toric input mod 32003 / 65521 (msolve).
