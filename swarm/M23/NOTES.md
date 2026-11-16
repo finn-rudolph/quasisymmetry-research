@@ -30,3 +30,19 @@ d = 1/a, b = d sigma; Riccati sigma' + nu(1 + sigma^2 + a^4) + 2 g tau a^2 = 0.
 - Linearisation about helices (`helix_lin.py`): for 4 random rational helices the 2x2 minors of the reduced 3x2
   symbol matrix have gcd (lambda + 2 nu sigma) only, which is an artefact of eliminating dsigma (to be redone with
   the 4x3 matrix): no non-trivial exponent, the helix is linearly isolated (exact rational arithmetic, 4 points).
+- Round 2 (exact, engine2.py / engine3.py / xi.py): quadrupole variables. P := kappa'/kappa - nu sigma,
+  T := tau + nu/kappa^2 are the components of the transverse Hessian of the vacuum potential on the axis in the Frenet
+  frame, G = [[-P,-T],[-T,P]] (D1_perp = G x1; checked by hand with the Riccati equation). In (kappa, P, T):
+  Riccati <=> kappa'' = 2P kappa' - (P^2 - P' + nu^2) kappa + nu^2/kappa^3 - 2 nu T/kappa;
+  Q2 = (8/3)(P P'' + T T'' + P'^2 + T'^2) + R1(kappa, kappa', P, P', T, T'; nu, b2)   (44 terms);
+  modulo Q2 (T'' eliminated): C3-hat = (2Theta/T) P''' + ..., Q3-hat = 2 sigma (2Theta/T) P'''' + ...; so
+  Xi := Q3-hat - 2 sigma D(C3-hat) has P-order 3 and Xi-hat := prem(Xi, C3-hat) is a polynomial constraint (1698 terms)
+  on the 7-dim state (kappa, kappa', P, P', P'', T, T').
+  => third-order vacuum QS <=> orbit of an explicit polynomial (rational) flow on a 7-dim state space that stays in
+  {Xi-hat = 0}. Polynomials saved in runs/xi_polys.txt (xi_load.py parses them).
+- The constants enter linearly: Q2 in (b20,b11,b02); C3, Q3 in (c30, c12, c21 - c03, j2) (c21 + c03 is the gauge
+  theta -> theta + const*psi). const_coeffs.py.
+- Counting (extended space = 7 state + 8 constants; helix family 7-dim): the tower xi_k = D^k Xi-hat gives one
+  condition per order; generic count leaves isolated points only at Taylor order ~ 15-20. Exact classification by
+  elimination is out of reach here; plan: (B) rank at helices (local rigidity), (C) numerical search for non-helical
+  local solutions, (D) global / sign attempts, (E) pressure.
