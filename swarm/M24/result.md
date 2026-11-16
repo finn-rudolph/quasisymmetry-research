@@ -45,9 +45,9 @@ xi = O(rho^3); g = 0 kills the cubic harmonic part; Lemma S kills every higher o
 C7's classification of G = 0 fields is not needed either.
 
 Evidence for (R*) (CLAIM level: exact mod p; exact over Q where stated):
-- 83 fixed second jets (23 of M22's special ones, 20 random off and 40 random on the helical hypersurface, including
-  a = 0, h = r and h = 0, r = 0), stage 9, at p = 32003 AND 65521: off the hypersurface no jet at all (M22's R(9)), on
-  it both targets lie in the radical of the ideal (msolve, Rabinowitsch). `rstar_sweep.py`,
+- 83 fixed second jets (M22's special ones and seeded random ones: 30 off the helical hypersurface, 53 on it, of
+  which 16 have a = 0, h = r and 12 have h = 0, r = 0), stage 9, at p = 32003 AND 65521: off the hypersurface no jet
+  at all (M22's R(9)), on it both targets lie in the radical of the ideal (msolve, Rabinowitsch). `rstar_sweep.py`,
   `runs/rstar_sweep_L9_p{32003,65521}_seed1.{txt,json}`.
 - Random points of the stage-9 variety on (1,1,1,2,1): chi equals the Taylor polynomial of the helicoid function of
   (h,k) in degrees 1..7 (all levels that stage 9 determines); the free coordinates are the jet of the witness's
@@ -61,13 +61,22 @@ Evidence for (R*) (CLAIM level: exact mod p; exact over Q where stated):
 - The whole helical hypersurface at a = 1, (h, s) free (mod p): the system of cofactors (core equations / z on Phi = 0)
   with the guards s, z, h, 3h - s != 0 is the unit ideal at 32003 (65 s); the pivot loci s = 3h and h = 0 on the
   hypersurface are unit as well. So at a = 1 every stage-9 jet with W = 0 along the line, s != 0 and Phi = 0 has the
-  helicoid chi_xxy, for ALL (h, s) in the algebraic closure of F_32003. The generated cluster-type input
-  (`cluster/gen_rstar.py --test xxy --onphi`) is [1] at 32003 and 65521 (106 s, 0.7 GB); the same for
-  a = 2, 1/2, -3, 5/3: see `runs/rstar_batch_xxy.txt` (final lines of this file list the outcome).
-- Off the hypersurface: M22's results (40 second jets exact over Q; planes over small fields; cluster: the (h,r)-plane
-  at a = k = t = 1 has only the complex exceptions 4h^2 + 1 = 0). At a = 1, h = 0, (s, omega) free: unit (this lane).
-- NOT done: (R*) with all four parameters free (cluster jobs A1, A2 submitted by the orchestrator), and any
-  characteristic-zero parametric certificate.
+  helicoid chi_xxy, for ALL (h, s) in the algebraic closure of F_32003 (no complex exception on the hypersurface).
+- The generated cluster-type input (`cluster/gen_rstar.py --test xxy --onphi --pseudo all`, (h, s, omega) free, guards
+  h and the second pivot factor) is [1] for a = 1, 2, 1/2, 5/3 at BOTH primes 32003 and 65521 (105-250 s, 0.7 GB each;
+  `rstar_batch.sh`, `runs/rstar_batch_xxy.txt`; a = -3: see the last lines of that file).
+- Off the hypersurface at a = 1, (h, s, omega) free, mod 32003 (`rpar_branch2.py`, `rpar_offphi.py`): the branch L1 = 0
+  has exactly the exceptional set 4h^2 + 1 = 0, r = h or r = h + 1/2, t arbitrary (reduced basis: (h^2+1/4)^2,
+  (h^2+1/4)(r-h-1/2), (r-h)^2 - (r-h)/2 + (h^2+1/4)/2): M22's complex locus, with its equations; with the guard 4h^2 + 1 != 0 the branch is
+  empty (unit ideal, 13 s). The branch L1 != 0 was reduced to 6 polynomials M_j(z; h, s, omega) of degree 23-31
+  (resultants in k3v1 after eliminating k4v2, with the factor L1 removed); msolve crashed on them (rc -11 after 535 s):
+  NO conclusion locally; this is the cluster job A3. At a = 1, h = 0, (s, omega) free: unit. The pivot locus
+  2h^2 - hs - h + s + omega = 0 off the hypersurface: see `runs/rstar_pivlocus_phi.txt` (outcome there).
+- Off the hypersurface otherwise: M22's results (40 second jets exact over Q; planes over small fields; cluster: the
+  (h,r)-plane at a = k = t = 1 has only the complex exceptions 4h^2 + 1 = 0).
+- The four-parameter input (a, h, s, omega free; `--pseudo monomial`) generates locally in 6 minutes: 21 variables,
+  40 equations, 693126 terms, pivot guards h and s. NOT solved locally: cluster jobs A1, A2 (submitted).
+- NOT done: (R*) with all four parameters free, and any characteristic-zero parametric certificate.
 
 ## 3. (B): status
 

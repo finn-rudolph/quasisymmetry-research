@@ -1,7 +1,7 @@
 # M24: the stellarator-symmetric vacuum case. Theorem, structural lemmas, proofs
 
-Evidence levels. Sections 2, 3, 5, 6, 8 contain complete hand proofs (LEMMA level), with exact symbolic checks of every
-expansion used (`lemmaS_check.py`, `lemma1g_check.py`; logs in `runs/`). The three finite algebraic statements (P), (B),
+Evidence levels. Sections 3, 3b, 5, 6, 6b, 8 contain complete hand proofs (LEMMA level; Section 2 lists what is used
+from other lanes), with exact symbolic checks of every expansion used (`lemmaS_check.py`, `lemma1g_check.py`; logs in `runs/`). The three finite algebraic statements (P), (B),
 (R*) of Section 4 are NOT proved in general: they are decided by exact computation on samples (CLAIM level;
 `result.md`, Sections 2-4). Theorems 1 and 2 are proved implications from them. Finite jets are not fields: (P), (B), (R*) are
 statements about finite jets, and the theorems use them only at points of one symmetry line of an actual analytic field.

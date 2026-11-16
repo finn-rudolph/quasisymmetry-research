@@ -6,3 +6,18 @@
 {"level": 5, "compatibility_only": false, "equations": 2, "active": 6, "substitutions": 1, "max_degree": 4, "terms": 18, "Xterms": 1178, "seconds": 0.9884061813354492}
 {"symbol_level": 6, "denominators": ["1", "10", "12", "120", "2", "24", "3", "3*a", "30", "4", "40", "5", "5*a", "6", "60", "8"]}
 {"level": 6, "compatibility_only": false, "equations": 7, "active": 10, "substitutions": 1, "max_degree": 8, "terms": 346, "Xterms": 6600, "seconds": 2.6088569164276123}
+{"symbol_level": 7, "denominators": ["1", "10", "12", "120", "2", "20", "24", "3", "30", "4", "40", "5", "6", "60", "7*a", "8", "a"]}
+{"level": 7, "compatibility_only": false, "equations": 19, "active": 15, "substitutions": 2, "max_degree": 10, "terms": 4249, "Xterms": 34499, "seconds": 10.680256128311157}
+{"symbol_level": 8, "denominators": ["1", "10", "12", "120", "14", "140", "2", "20", "210", "24", "280", "3", "30", "4", "40", "420", "5", "6", "60", "7", "7*a", "70", "8", "84", "840", "a"]}
+{"level": 8, "compatibility_only": false, "equations": 32, "active": 18, "substitutions": 2, "max_degree": 14, "terms": 20927, "Xterms": 151481, "seconds": 41.147785902023315}
+{"symbol_level": 9, "denominators": ["1", "10", "112", "12", "14", "15", "16", "2", "20", "21", "24", "28", "280", "3", "3*a", "336", "35", "4", "42", "5", "56", "6", "60", "7", "70", "8", "84", "9*a", "a"]}
+{"level": 9, "compatibility_only": true, "equations": 56, "active": 23, "substitutions": 3, "max_degree": 18, "terms": 113658, "Xterms": 48, "seconds": 77.70326924324036}
+BUILT 56 equations 113658 terms 136.3 s; target xxy = 32001*h^3 + 32002*h^2*ia + 2*h*s*ia + 2*h*omega*ia + h*ia^2 + 32002*s*ia^2 + 32002*omega*ia^2 + 2*ia*k3v3 ; target xxz = 32002*h^2 + 32002*h*ia + s*ia + omega*ia
+{"eliminated": "k3v2", "pivot": "31987*h", "equations": 49, "terms": 174815}
+{"eliminated": "k6v0", "pivot": "4096*a^3*h^2*s", "equations": 46, "terms": 312221}
+{"eliminated": "k5v4", "pivot": "13861*a*h^3", "equations": 43, "terms": 669076}
+{"eliminated": "k5v2", "pivot": "23554*a^2*h^4", "equations": 36, "terms": 881313}
+{"eliminated": "k8v0", "pivot": "5822*a^7*h^5*s^2", "equations": 35, "terms": 805441}
+{"eliminated": "k7v5", "pivot": "26134*a^5*h^6*s", "equations": 34, "terms": 913504}
+{"eliminated": "k7v2", "pivot": "9932*a^6*h^7*s", "equations": 33, "terms": 693126}
+EXPORTED /tmp/claude-1000/-home-d92-Code-mhd/0e6a3276-44be-4af9-8274-8821eef5b649/scratchpad/in/t_ahsw_p32003_L9_xxy.ms variables 21 equations 40 terms 693126 pivot_guards ['h', 's'] seconds 360.8

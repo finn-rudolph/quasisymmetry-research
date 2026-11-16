@@ -9,3 +9,4 @@ E_A: deg 12 terms 355 ; equations linear in k4v2 without k5v1: 10
   N: deg 29 terms 3943 deg in z 7 removed factors {'h': 2, 's': 0, 'Phi': 0, 'piv': 2, 'L1': 1} 0.7 s
   N: deg 31 terms 4917 deg in z 7 removed factors {'h': 2, 's': 0, 'Phi': 0, 'piv': 2, 'L1': 1} 0.9 s
 written swarm/M24/runs/offphi_a1_p32003.ms 498040 bytes; 6 polynomials in (z, omega, s, h)
+msolve rc -11 sec 534.9 answer 

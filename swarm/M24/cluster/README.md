@@ -32,6 +32,10 @@ Both together = (R*) on the parameter range of the job, off the listed guards.
     SW_TIMEOUT=1500 $G --free h,s,omega --pars 1,1,1,1,1 --prime 32003 --test xxy --onphi --pseudo all --tag Rs_hsw_a1
     # A4: second prime: the same with --prime 65521 (-1 is a square there: complex loci acquire rational points)
 
+Sizes (tested here at 32003): A1 xxy generates in 6 minutes under 3 GB: 21 variables, 40 equations, 693126 terms, pivot
+guards h and s. A3 xxy: 11 variables, 48178 terms, [1] in 106 s / 0.7 GB with 4 threads (run here for a = 1, 2, 1/2, 5/3).
+msolve must not be run under `ulimit -v` (it exits silently with an empty answer).
+
 Guards. Every input lists its pivot guards in the EXPORTED line (`pivot_guards [...]`): the job says nothing on the
 zero set of a guard. For `--pseudo monomial` the guards are among a, h, s (a != 0 is the chart, s != 0 is in (R*),
 h = 0 is job A2). For `--pseudo all` (A3) one extra factor appears (at a = 1: 2h^2 - hs - h + s + omega); its zero set
@@ -39,8 +43,9 @@ is a surface in parameter space and needs the same job restricted to it, or use 
 If A1 is too large: A3 for several a, plus M22's `R_hsw_c`, `R_ahr_c` (swarm/M22/cluster/README.md), give evidence
 on slices; the full statement needs A1 + A2 (and the same on any further guard locus).
 
-Local evidence (this lane): (R*) holds on 83 fixed second jets at 32003 and 65521 (23 off + 60 on the hypersurface,
-incl. a = 0 and h = 0); the a = 1 core over Q has the structure described in `swarm/M24/result.md`.
+Local evidence (this lane): (R*) holds on 83 fixed second jets at 32003 and 65521 (30 off the hypersurface: no jet;
+53 on it, incl. 16 with a = 0 and 12 with h = 0); at a = 1 on the whole hypersurface (pivot loci included); see
+`swarm/M24/result.md`, Section 2.
 
 ## B. (B): what is still missing after M22's jobs (generators of swarm/M22/cluster/README.md)
 

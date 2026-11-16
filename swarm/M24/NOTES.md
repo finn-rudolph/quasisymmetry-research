@@ -92,3 +92,19 @@ Du = [[0,r,ah+k],[t,0,0],[-ah-k,0,0]], s = (r+t)/2, F' = 2k, grad G = g(e_y - a 
 - Still running there: M22's B_h, B_a, B_hw, B_ahw (32003), the 65521 replicas, R_hsw; X29's two (P) models.
 - Axis plane a = 0 (not needed by the theorem): B(9) fails only at omega = h, 4h^2 + 1 = 0 (ORCH's full basis at 32003:
   omega - h, h^2 + 1/4); prime 65521 and the alpha_z test pending there; my local check at 65521 agrees.
+
+## Round 5 (16 Nov, 00:30-01:30): (R*) at fixed a, local runs
+- On the helical hypersurface, (h,s,omega) free, generated input (gen_rstar.py --test xxy --onphi --pseudo all): [1] for
+  a = 1, 2, 1/2, 5/3 at 32003 and 65521 (runs/rstar_batch_xxy.txt). At a = 1 the pivot loci (s = 3h; h = 0) are unit
+  too, so the a = 1 hypersurface is complete mod 32003.
+- Off the hypersurface at a = 1, branch L1 = 0 (rpar_branch2.py, mod 32003), without the complex guard the reduced
+  basis in (h, r = s + omega) is
+      (h^2 + 1/4)^2,   (h^2 + 1/4)(r - h - 1/2),   (r - h)^2 - (r - h)/2 + (h^2 + 1/4)/2,
+  with s free and (k3v1, k4v2, k5v1) free: the complex locus is 4h^2 + 1 = 0, r = h or r = h + 1/2, any t. With the
+  guard 4h^2 + 1 the branch is empty (13 s).
+- Branch L1 != 0 (rpar_offphi.py): the resultants N_ij = L1^e M_ij; six M_ij of degree 23-31 (z-degree 5-7) in
+  (z, h, s, omega); msolve with the product guard: rc -11 after 535 s (first attempt without removing L1: 1.7 GB after
+  12 min, stopped). No conclusion; cluster job A3 phi covers it.
+- Four-parameter generator (monomial pivots): 361 s, 21 variables, 40 equations, 693126 terms, guards h, s.
+- B(9) structure on (1,1,1,1,-1) over Q (show_b.py): linear in the non-Killing coordinates only at level 5.
+- Bug to remember: `--pars -3,...` is rejected by argparse; use `--pars=-3,...`.
