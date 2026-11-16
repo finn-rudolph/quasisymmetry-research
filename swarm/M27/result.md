@@ -1,6 +1,6 @@
 # M27 result: the finite statements of the stellarator-symmetric vacuum case, by structure
 
-Status (16 Nov 2026, draft kept current): **one structural theorem is proved; it replaces the three finite statements
+Status (16 Nov 2026, 15:00): **one structural theorem is proved; it replaces the three finite statements
 (P_G), (U), (S) of the elliptic-axis theorem by ONE pointwise statement (AX) at the axis crossing of the symmetry line,
 with two or three parameters. (AX) itself is not proved (exact mod p on slices; parametric jobs listed).** The four
 statements (P_G), (U), (S), (R*) as such are NOT proved for all parameters, and no real exceptional solution was found. No
@@ -30,17 +30,20 @@ the crossing) still needs (P_G), (U), (S), (S0), (R*) as in M24 / M26.
 
 ## 2. Decided by computation (CLAIM level: exact arithmetic mod p; msolve)
 
+(AX) in three parts (adapted Taylor coefficients at the axis point, Section 4): (i) s(x0) = 0; (ii-a) then U(x0) = 0;
+(ii-b) then s'(x0) = 0, U'(x0) = 0.
+
 | Statement | Parameters | Result | Files |
 |---|---|---|---|
-| (AX), second part: s = 0 at the point => s_1 = U_0 = U_1 = 0 | (h, g) fixed | at nominal stage 10: conditions consistent, and ALL of s_1..s_6, U_0..U_5 in the radical, on (3,5), (1,6), (-1,-6), (2,10), (5,-3) (p = 65521; the last four also p = 32009). Not at stage 9. With levels <= 3 alone nothing is forced at stages 9, 10 | `ax1_axis_orders.py`, `ax1_run.sh`, `runs/ax_slices_L10.txt` |
-| same, adapted variables (a_j, s_j, n_j) | (h, g) = (1, 6) | the stage-10 ideal IS the linear ideal (s_1..s_6, n_2..n_7): the symmetric jets, reduced (33 s, 23 variables) | `ax3_adapted.py` |
-| (AX), first part: s != 0 excluded | M25: (3,5,7) slice; (3,5) with s symbolic | unit at nominal stage 10 (M25 result.md Sec. 5) | M25 `par_pt.py`; cluster job AX (all three parameters) pending |
+| (AX)(ii) on slices: s(x0) = 0 => s_1 = U_0 = U_1 = 0 | (h, g) fixed | nominal stage 10: conditions consistent and ALL of s_1..s_6, U_0..U_5 in the radical on (3,5), (1,6), (-1,-6), (2,10), (5,-3); the five targets on 13 more pairs incl. h = 0, 16h + g = 0, 8h + g = 0, g = 4h and four guard points (10 pairs at two primes). Not at stage 9. With levels <= 3 alone: not forced, even at stage 13 on special a-jets | `ax1_axis_orders.py`, `ax1_run.sh`, `ax_sweep.sh`, `runs/ax_slices_L10.txt`, `runs/ax_sweep.txt` |
+| same in the adapted variables | (h, g) = (1, 6) | the stage-10 ideal IS the linear ideal (s_1..s_6, n_2..n_7): the symmetric jets, reduced | `ax3_adapted.py` |
+| (AX)(ii-a) in the independent (chi, u) jet model (X29 exporter, no line conditions) | 3 axis-type zero-strain second jets, two primes | Killing 2-jet (alpha_y, alpha_z) in the radical at stage 10, not at stage 9: same answers and stages as M25's engine | `xu_point_s0.py`, `runs/xu_point_s0.txt` |
+| **(AX)(ii-b), both parameters (h, g) symbolic** | two parameters | one unknown s_2 after linear elimination; `[1]` at nominal stage 9 at 65521 and 32009 off the guards g, h, 16h + g, 8h + g, C3 = 192h^3 - 72h^2 g - 17hg^2 - g; loci h = 0, 8h + g = 0, C3 = 0: decided (both primes); line 16h + g = 0 at stage 10: target s_1 `[1]`, target s_2 beyond 3 GB (cluster AXPA); guard points: slices | `ax8_lazy.py`, `axb_loci.sh`, `ax9_post.py`, `runs/axb_loci.txt` |
+| (AX)(i) on slices: s(x0) != 0 impossible | (h, g, s) fixed | unit at nominal stage 10: 30 triples x 2 primes, 4 triples on the locus s = -2h x 2 primes (and M25: (3,5,7), the s-line at (3,5)); exact over Q at (1, -2, 3/2) by X29 (reproduced by the engine) | `ax_sweep.sh`, `runs/ax_sweep.txt` |
 | (U) with LEVELS 1, 3 ONLY | (a, g, s) fixed, 4 slices x 2 primes | solution set of dimension 2, 1, 0 at nominal stages 8, 9, 10; EMPTY at stage 11 | `u3_umb_dim.py`, `runs/sweep_ml3.txt` |
-| (S), non-symmetric sub-branch, LEVELS 1, 3 ONLY | (h, a, g) = (6, 20, 29) | unit at nominal stage 11 (1, 3, 8, 13 conditions on (k', U_re, k'') at stages 8-11) | `s2_s0a.py` |
-| Self-similar line solutions (k, h ~ 1/x, g ~ 1/x^2, a const) with s a g k != 0 | all four constants are unknowns | none: unit ideal mod 65521 with the generators of actual stage <= 7; with levels 1, 3 alone they exist | `ss1_selfsimilar.py`, `ss2_solve.py` |
-| (S) at the complex locus h = +- i/2 (4h^2 + k^2 = 0), W != 0 | (a, g) = (20, 29) | U_re, U_im still in the radical at stage 9: the locus is not exceptional there | `e1_s0_complex.py` |
-
-Parametric (AX) runs: see Section 4.
+| (S), non-symmetric sub-branch, LEVELS 1, 3 ONLY | (h, a, g) = (6, 20, 29) | unit at nominal stage 11 | `s2_s0a.py` |
+| Self-similar line solutions with s a g k != 0 | all four constants unknown | none (unit mod 65521, generators of actual stage <= 7); with levels 1, 3 alone they exist | `ss1_selfsimilar.py`, `ss2_solve.py` |
+| (S) at the complex locus h = +- i/2, W != 0 | (a, g) = (20, 29) | U still in the radical at stage 9 | `e1_s0_complex.py` |
 
 ## 3. What the structure says about the four statements
 
