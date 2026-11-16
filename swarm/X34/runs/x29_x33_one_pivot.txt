@@ -1,0 +1,21 @@
+derivative_stats [(0, 1, 0), (1, 1, 0), (2, 1, 0), (3, 1, 0), (4, 1, 0), (5, 1, 0), (6, 5, 1), (7, 5, 1), (8, 5, 1), (9, 5, 1), (10, 5, 1), (11, 7, 1), (12, 7, 1), (13, 7, 1), (14, 7, 1), (15, 17, 2), (16, 17, 2), (17, 27, 2), (18, 27, 2)]
+pivot 0 coefficient 252407942439726393216000 rhs_terms 70 rhs_degree 3
+after 0 terms 0 degree -1
+after 1 terms 72 degree 3
+after 2 terms 87 degree 3
+after 3 terms 87 degree 3
+after 4 terms 87 degree 3
+after 5 terms 87 degree 3
+after 6 terms 172 degree 4
+after 7 terms 172 degree 4
+after 8 terms 211 degree 4
+after 9 terms 211 degree 4
+after 10 terms 211 degree 4
+after 11 terms 214 degree 4
+after 12 terms 214 degree 4
+after 13 terms 214 degree 4
+after 14 terms 214 degree 4
+after 15 terms 360 degree 5
+after 16 terms 360 degree 5
+after 17 terms 444 degree 5
+after 18 terms 444 degree 5

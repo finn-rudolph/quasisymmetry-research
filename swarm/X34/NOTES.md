@@ -64,3 +64,22 @@ artifact below 2MB and record unsuccessful attempts explicitly.
   bits. New exact directional-pivot reduction prepared: a rational vector
   v with v.grad(f_i) constant permits a polynomial coordinate change and
   constant-coefficient elimination, without losing exceptional strata.
+
+## Round 3: M22 boundary theorem; X29 bounded negative
+
+- LEMMA: at M22 second jet(1,1,1,1,-1), with its zero-strain-line
+  conditions and additional cubic k3v0=13/4 (W=-30), every stage9 jet
+  has zero quadratic part of u. Proof `m22/theorem.md`; independent full
+  source rebuild/reduction PASS; final two-variable ideal has a literal
+  46-term rational Bezout identity, independently multiplied.
+- Complement H=4*k3v0-13!=0 reduces to10eq/4vars; an unsaturated rational
+  lift timed out110s. Full generic B(9) remains open. No local M22 run
+  active; original cluster lift remains unduplicated.
+- X29 ascending-generator modular liftstd pilot timed out180s, no
+  multipliers; no new Q result. `x29/STATUS.md`, completed cluster jobs.
+- X33 all-equation constant-direction matrix is fullrank, but the first
+  cubic admits a constant directional pivot in k4_9+k5_1. Generalizing
+  preprocessing to one pivot polynomial (arbitrary other polynomials
+  substituted exactly) can remove a variable without any new guard.
+  Second rational slice a42 nospan generation currently running with90s
+  cap, output `runs/x33_a42_nospan_generate.txt`; root polls to completion.

@@ -1,0 +1,8 @@
+{
+  "source": "swarm/X34/m22/h_zero.json",
+  "verified": true,
+  "identity": "sum_i h_i*f_i=1",
+  "arithmetic": "python-flint fmpq_mpoly",
+  "terms": 46,
+  "seconds": 0.03925824165344238
+}

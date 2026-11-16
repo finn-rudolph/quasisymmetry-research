@@ -1,0 +1,2 @@
+7 multiplier 32400*k3v0*k3v1 - 183960*k3v0 - 48600*k3v1 - 510469 terms 0 factor (0, [])
+8 multiplier 90*k3v0 + 721 terms 0 factor (0, [])

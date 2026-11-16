@@ -46,10 +46,20 @@ umbilic W=-2 fiber retain their previous evidence level pending exact
 identities. The already proved a=0,s=3/2 exclusion belongs to X29 and is
 not counted as a new X34 theorem.
 
-## 4. M22 generic zero-strain B(9): reduction in progress
+## 4. M22 B(9): exact cubic-slice theorem and remaining reduction
 
-The target is `(a,h,k,r,t)=(1,1,1,1,-1)`. Two coprime-coefficient
-polynomial coordinate eliminations reduce the nonzero-alpha branch,
-and a further divisor split lowers its variable count. No new B(9)
-vanishing theorem is claimed until all branches have exact certificates.
-The existing cluster lift job is not duplicated.
+**LEMMA (computer-assisted exact proof over Q).** At second jet
+`(a,h,k,r,t)=(1,1,1,1,-1)`, impose M22's zero-strain-line conditions and
+the additional cubic condition `k3v0=13/4`, equivalently W=-30. Every
+invariant stage9 vacuum witness jet then has zero quadratic part of u.
+This is a finite-jet vanishing theorem, not emptiness of the whole slice.
+
+Complete proof: [m22/theorem.md](m22/theorem.md). Two polynomial changes
+using coprime coefficients and exact constant-pivot elimination reduce
+the presumed nonzero-alpha branch to an eight-generator bivariate ideal.
+Its literal rational Bezout identity has46 terms and passes independent
+multiplication; the full source assembly and all reductions also pass.
+
+The complement `4*k3v0-13!=0` reduces to10 equations in4 variables;
+a110-second rational lift timed out. Thus the full generic B(9) fiber
+remains open. The existing full-fiber cluster lift is not duplicated.

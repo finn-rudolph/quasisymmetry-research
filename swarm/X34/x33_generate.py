@@ -29,7 +29,7 @@ active=sorted(set(j for f in eqs for j,d in enumerate(f.degrees()) if d))
 record=dict(prime=0,stage=10,variables=[m.names[j] for j in active],
             equations=list(map(str,eqs)),fixed=fix,ranktwo=str(m.W),
             source='swarm/X33/model.py copied as x33_model.py',
-            final_span_RREF=False,all_span_RREF=not args.no_span,
+            final_span_RREF=False,earlier_span_RREF=not args.no_span,
             limits='Fixed third jet over X24 generic second jet; finite stage 10 only.')
 path=Path('swarm/X34/runs')/(tag+'.json')
 path.write_text(json.dumps(record,indent=2)+'\n')
