@@ -1,0 +1,24 @@
+generated: 53 conditions, max terms 857 (3.8s)
+   stage 6: eliminated ni3; 52 conditions, max terms 826 (4.6s)
+   stage 7: eliminated ni4; 51 conditions, max terms 836 (5.2s)
+   stage 7: eliminated nr4; 50 conditions, max terms 800 (5.9s)
+   [guard] h0 + 31174   (pivot of nr3)
+   [guard] h0 + 34347   (pivot of nr3)
+   stage 7: eliminated nr3; 48 conditions, max terms 1661 (6.7s)
+   stage 7: eliminated s3v; 44 conditions, max terms 1472 (7.9s)
+   stage 8: eliminated ni5; 43 conditions, max terms 1414 (8.8s)
+   stage 8: eliminated nr5; 42 conditions, max terms 1318 (9.6s)
+   stage 8: eliminated s4v; 38 conditions, max terms 1249 (10.4s)
+   stage 9: eliminated ni6; 37 conditions, max terms 1232 (11.2s)
+   stage 9: eliminated nr6; 36 conditions, max terms 1195 (12.0s)
+   stage 9: eliminated s5v; 35 conditions, max terms 1174 (12.7s)
+   stage 10: eliminated ni7; 34 conditions, max terms 1169 (13.2s)
+   stage 10: eliminated nr7; 33 conditions, max terms 1156 (13.7s)
+   stage 10: eliminated s6v; 32 conditions, max terms 1142 (14.2s)
+reduced: 28 conditions; (stage, terms, degree): [(8, 41, 11), (9, 473, 21), (9, 328, 19), (9, 328, 19), (9, 473, 21), (9, 473, 21), (9, 473, 21), (9, 140, 15), (9, 140, 15), (9, 473, 21), (9, 473, 21), (9, 473, 21), (9, 473, 21), (10, 1142, 27), (10, 1142, 27), (10, 672, 23), (10, 672, 23), (10, 1142, 27), (10, 1142, 27), (10, 1142, 27), (10, 1142, 27), (10, 407, 21), (10, 407, 21), (10, 1142, 27), (10, 1142, 27), (10, 1142, 27), (10, 140, 15), (10, 1142, 27)]
+unknowns left: ['s1v', 's2v']
+GUARDS: ['h0', 'h0 + 31174', 'h0 + 34347']
+EXPORTED /home/d92/Code/mhd/swarm/M27/runs/ax9A_L10_base.ms variables 9 ['h0', 'a2v', 'a3v', 'a4v', 'a5v', 'a6v', 's1v', 's2v', 'gd']
+EXPORTED /home/d92/Code/mhd/swarm/M27/runs/ax9A_L10_s1v.ms
+EXPORTED /home/d92/Code/mhd/swarm/M27/runs/ax9A_L10_s2v.ms
+done (14.3s)

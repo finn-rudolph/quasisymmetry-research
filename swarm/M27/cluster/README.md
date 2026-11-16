@@ -60,3 +60,17 @@ Guard loci of M25's AX (posted by ORCH 11:54: g0, 2 h0 + s0, h0, s0):
  - h0 = 0: `python3 swarm/M25/par_pt.py --L 10 --p 65521 --h0 0 --a0 0 --g0 sym --s0 sym --tag AXh0_p65521` (M25's script), expected `[1]`;
  - s0 = -2 h0: `python3 swarm/M27/ax2_par.py --L 10 --p 65521 --h0 sym --g0 sym --s0 m2h --tag AXm2h_p65521`, base file expected `[1]`.
 Numeric slices on both loci are unit (h0 = 0: 6 slices x 2 primes; s0 = -2 h0: 4 slices x 2 primes; `runs/ax_sweep.txt`).
+
+## Update 12:45: AXP (best formulation so far): `ax9_post.py`
+
+Generate without elimination (as AXA), then eliminate INSIDE the conditions (fraction-free), so the generator stays small:
+locally, (h0, g0) symbolic at nominal stage 10: 633 s, < 0.6 GB; result: 25 conditions (402 - 23198 terms, degree <= 30) in
+11 variables (h0, g0, a2v..a6v, s1v, nr2, nr3, gd), guards g0, h0, 8 h0 + g0; 6.3 MB per file. msolve on it does not fit
+in the lane's 3 GB.
+
+| Job | Command (repository root) | Expected |
+|---|---|---|
+| AXP2 | `python3 swarm/M27/ax9_post.py --L 10 --p 65521 --tag AXP2_p65521` (and `--p 32009 --tag AXP2_p32009`), then `msolve -g 2` on the three target files `swarm/M27/runs/AXP2_p65521_L10_{nr2,s1v,nr3}.ms` | `[1]` for each (nr2 first: it is U(x0) = 0). Together with the local results for the sub-case U(x0) = 0 this is part (ii) of (AX) for all (h0, g0) off the guards g0, h0, 8 h0 + g0 |
+| AXP1 | `python3 swarm/M27/ax9_post.py --L 10 --p 65521 --s0 sym --tag AXP1_p65521`, then `msolve -g 2` on `..._base.ms` (three parameters; generator untested locally, expect a few GB and < 1 h) | `[1]`: part (i) |
+
+If AXP2 / AXP1 run, AXL2 / AXL1 (same statements through `ax8_lazy.py`, 160G generator) and AXA are redundant.

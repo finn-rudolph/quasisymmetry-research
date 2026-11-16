@@ -183,6 +183,10 @@ contradiction. What Theorem A does not cover is a crossing with W(x0) = 0 (dG = 
 Theorem 2 still needs its other statements.
 2. (AX) has three parameters (h, g, s) for its first assertion and two (h, g) for the others, against four parameters
 and seven unknowns for (P_G). In M25's cluster list the first assertion is job AX.
+3. In the adapted variables of Section 1 (a = a_1 X + a_2 X^2 + ..., m = 1 + p X + n_2 X^2 + ..., s = s_0 + s_1 X + ...)
+(AX) reads: (i) s_0 = 0; (ii-a) s_0 = 0 => n_2 = 0 (U(x0) = 0); (ii-b) s_0 = n_2 = 0 => s_1 = 0, n_3 = 0. By Lemma F the
+conclusion of (ii-b) gives everything. (ii-b) is a ONE-unknown problem after linear elimination and holds, mod p, with both
+parameters symbolic already at nominal stage 9 (Section 4); (i) and (ii-a) need nominal stage 10.
 
 ## 4. Evidence for (AX) (CLAIM level: exact arithmetic mod p on slices)
 
