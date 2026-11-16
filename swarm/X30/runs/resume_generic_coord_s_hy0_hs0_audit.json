@@ -1,0 +1,39 @@
+{
+  "verified": true,
+  "stem": "resume_generic_coord_s_hy0_hs0",
+  "rows": [
+    {
+      "row": 0,
+      "inverse_clear_y": 6,
+      "inverse_clear_s": 0
+    },
+    {
+      "row": 1,
+      "inverse_clear_y": 6,
+      "inverse_clear_s": 0
+    },
+    {
+      "row": 2,
+      "inverse_clear_y": 6,
+      "inverse_clear_s": 0
+    },
+    {
+      "row": 3,
+      "inverse_clear_y": 8,
+      "inverse_clear_s": 0
+    },
+    {
+      "row": 4,
+      "inverse_clear_y": 8,
+      "inverse_clear_s": 0
+    },
+    {
+      "row": 5,
+      "inverse_clear_y": 9,
+      "inverse_clear_s": 0
+    }
+  ],
+  "guard_identity": "old_guard=y^2*new_guard under forward map",
+  "seconds": 0.31078171730041504,
+  "scope": "exact equivalent equations only on original generic guard and y!=1; no zero-set assertion"
+}

@@ -227,6 +227,39 @@ polynomial identity certificate. The preceding full module row-identity
 audit remains exact over Q. No new solver result for this four-variable
 system is asserted by this document.
 
+## 7. Exact L=0 exclusion and the remaining E0 main impasse
+
+The E=0,L=0 subchart is now **excluded over Q**, superseding its earlier
+uncertified solver reports and lift timeout. Complete proof:
+`resume_generic_E0_l0_proof.md`. Two exact pressure/x resultants force
+y=1/3 by a degree-preserving modular Bezout identity. The remaining
+nonzero-x rational specialization gives a nonzero geometric determinant.
+No pressure leading coefficient was inverted before its nonvanishing
+was proved at the final point. The independent quadratic-norm and
+source/boundary audit passes in0.147s; its certificate is
+`runs/resume_generic_E0_l0_certificate.json`, `verified=true`.
+
+The complementary E=0,L!=0 branch remains undecided over Q. A bounded
+exact projection attempt `resume_generic_E0_main_project.py` reached
+its35s cap while computing its first Res_x, without producing a
+resultant. Its five source bidegrees(x,y) are(24,41),(23,40),(24,42),
+(24,42),(24,42). The first classical resultant degree bound in y is
+24*40+23*41=1903, explaining why the L0 quadratic-norm shortcut does
+not transfer directly. Logs/status are
+`runs/resume_generic_E0_main_project.txt` and `.status.txt`; the
+partial metadata `runs/resume_generic_E0_main_x_summary.json` has no
+completed resultant record. This timeout establishes no zero or
+nonexistence conclusion.
+
+For continuation, `resume_generic_E0_pair_gcds.py` is a prepared cheap
+pair-factor diagnostic before another costly projection. If the first
+pair has a common factor, use a coprime pair or a generic linear
+combination rather than repeating the zero-resultant computation.
+Otherwise the source and bounded projection exporter are ready for a
+longer approved job. The exporter checkpoints large exact coefficients
+in chunks below2MB, retains every original g0L guard, and would reduce
+the system by any certified common univariate projection factor.
+
 ## 7. Subsequently completed E=0,L=0 certificate
 
 The L=0 pressure-degree-drop chart is now excluded over Q on precisely

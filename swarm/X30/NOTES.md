@@ -15,8 +15,21 @@ matrix had about109000 rows and206000 columns. This does not decide
 the ideal. Output: resume_generic_minors_extended32003*. Root owns no run.
 Generic helper now owns sole heavy slot for a <=35s E0main exact projection;
 mode helper next gets <=90s for full mode3/4 eta=+-1 models and safe probes.
-D2 helper prepares alternative generic coordinates read-only. Earlier
-active-job notes below are chronological history, not current assignments.
+D2 helper prepares alternative generic coordinates read-only. The E0main
+exact projection subsequently timed out35s on its first pair, without
+an eliminant; source bidegrees are(24,41),(23,40),(24,42),(24,42),(24,42).
+Generic helper released its session44568. Mode helper now has the sole
+slot for eta=+-1 n3/4 models/audits/probes. Generic helper prepares a
+bounded modular projection/degree-certificate alternative read-only.
+Mode helper completed and released: generic n3/n4 eta=+-1 exports and
+independent audits PASS; safe mod32003 solvers report unit in0.62/0.82s
+(CLAIM only). All four w=0,1 boundary models have sole x guard and
+independent17-source-row audits PASS; those boundary zero sets have not
+been probed yet. Files resume_modes_eta1_n{3,4}_*. D2 helper now owns
+<=35s for generic y-1 factor checks and coordinate export comparisons.
+Generic helper next prepares E0 modular projection; mode helper prepares
+first-resultant adaptation read-only. No root run. Earlier active-job
+notes below are historical, not current assignments.
 
 New E=L=0 proof: resume_generic_E0_l0_proof.md, independent audit PASS
 0.147s. Two pivot-free homogeneous pressure resultants and exact

@@ -1,0 +1,11 @@
+RUN ['msolve', '-f', 'swarm/X30/runs/resume_modes_eta1_n3_probe_p32003.ms', '-o', 'swarm/X30/runs/resume_modes_eta1_n3_probe_p32003.answer.txt', '-t', '6', '-v', '2', '-g', '1'] timeout 10
+{'source': 'swarm/X30/runs/resume_modes_eta1_n3_h.ms', 'source_sha256': '7edaa425cd1ba7aa8da2d35875ec793511b2e3e344dd08300850b9de5e23f086', 'original_polynomials_sha256': '5323913d172f12b299f624730cb7b413e720d3582d18b47ce31b5214c1d5010b', 'prime': 32003, 'command': ['msolve', '-f', 'swarm/X30/runs/resume_modes_eta1_n3_probe_p32003.ms', '-o', 'swarm/X30/runs/resume_modes_eta1_n3_probe_p32003.answer.txt', '-t', '6', '-v', '2', '-g', '1'], 'rc': 0, 'seconds': 0.6172745227813721, 'extra': [], 'modular_coefficient_audit': 'swarm/X30/runs/resume_modes_eta1_n3_probe_p32003.coefficient_audit.json'}
+answer_tail #Leading ideal data
+#---
+#field characteristic: 32003
+#variable order:       sat, h, p, w, x
+#monomial order:       graded reverse lexicographical
+#length of basis:      1 element
+#---
+[1]:
+

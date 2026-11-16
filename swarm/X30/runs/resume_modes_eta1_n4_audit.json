@@ -1,0 +1,12 @@
+{
+  "verified": true,
+  "mode": 4,
+  "source_rows": 17,
+  "first_rows": 11,
+  "quadratic_rows": 6,
+  "pivot": "768*w - 768",
+  "pressure_degree": 3,
+  "pressure_leading_unit": true,
+  "seconds": 1.0186352729797363,
+  "conclusion": "equivalent eta^4=1 retained equations on sole x*w*(w-1)!=0 guard; no solve asserted"
+}

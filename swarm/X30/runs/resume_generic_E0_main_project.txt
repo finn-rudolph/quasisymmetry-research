@@ -1,2 +1,3 @@
 SOURCE_DEGREES [[24, 41], [23, 40], [24, 42], [24, 42], [24, 42]]
 BEGIN_RESULTANT 01 elapsed 0.007502555847167969
+[sw] stopped after 35s (prefix the command with SW_TIMEOUT=<seconds> for a longer limit)

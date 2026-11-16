@@ -1,0 +1,7 @@
+ROW 0 terms 509 -> 829 degree 17 -> 28 clear 0 6 seconds 0.006815910339355469
+ROW 1 terms 465 -> 672 degree 16 -> 24 clear 0 6 seconds 0.011898517608642578
+ROW 2 terms 531 -> 801 degree 16 -> 24 clear 0 6 seconds 0.01757526397705078
+ROW 3 terms 1476 -> 2438 degree 21 -> 34 clear 0 8 seconds 0.042369842529296875
+ROW 4 terms 1957 -> 2764 degree 23 -> 34 clear 0 8 seconds 0.08033871650695801
+ROW 5 terms 2993 -> 4841 degree 24 -> 40 clear 0 9 seconds 0.14957356452941895
+EXPORTED resume_generic_coord_s_hy0_hs0 bytes 290072 seconds 0.22163176536560059
