@@ -1,0 +1,11 @@
+F 16636*x^3 + 3167*x^2 + 13386*x + 5303 FACTORS (16636, [(x + 8980, 1), (x^2 + 11402*x + 7102, 1)])
+ALL_MINOR_COMMON_GCD (1, [])
+COMBO ('012', '013') 1 F_gcd 1
+COMBO ('012', '013') 2 F_gcd 1
+COMBO ('012', '013') 3 F_gcd 1
+COMBO ('012', '014') 1 F_gcd 1
+COMBO ('012', '014') 2 F_gcd 1
+COMBO ('012', '014') 3 F_gcd 1
+COMBO ('013', '014') 1 F_gcd 1
+COMBO ('013', '014') 2 F_gcd 1
+COMBO ('013', '014') 3 F_gcd 1

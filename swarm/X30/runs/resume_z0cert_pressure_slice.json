@@ -1,0 +1,198 @@
+{
+  "prime": 32003,
+  "x": 22119,
+  "y": 17860,
+  "F": [
+    5303,
+    13386,
+    3167,
+    16636
+  ],
+  "F_factorization": "(16636, [(x + 8980, 1), (x^2 + 11402*x + 7102, 1)])",
+  "minor_records": [
+    {
+      "tag": "012",
+      "F_gcd": "(1, [(x + 8980, 1)])",
+      "common_degree": 1
+    },
+    {
+      "tag": "013",
+      "F_gcd": "(1, [(x + 8980, 1)])",
+      "common_degree": 1
+    },
+    {
+      "tag": "014",
+      "F_gcd": "(1, [(x + 8980, 1)])",
+      "common_degree": 1
+    },
+    {
+      "tag": "015",
+      "F_gcd": "(1, [(x + 8980, 1)])",
+      "common_degree": 1
+    },
+    {
+      "tag": "023",
+      "F_gcd": "(1, [(x + 8980, 1)])",
+      "common_degree": 1
+    },
+    {
+      "tag": "024",
+      "F_gcd": "(1, [(x + 8980, 1)])",
+      "common_degree": 1
+    },
+    {
+      "tag": "025",
+      "F_gcd": "(1, [(x + 8980, 1)])",
+      "common_degree": 1
+    },
+    {
+      "tag": "034",
+      "F_gcd": "(1, [(x + 8980, 1)])",
+      "common_degree": 1
+    },
+    {
+      "tag": "035",
+      "F_gcd": "(1, [(x + 8980, 1)])",
+      "common_degree": 1
+    },
+    {
+      "tag": "045",
+      "F_gcd": "(1, [(x + 8980, 1)])",
+      "common_degree": 1
+    },
+    {
+      "tag": "123",
+      "F_gcd": "(1, [])",
+      "common_degree": 0
+    },
+    {
+      "tag": "124",
+      "F_gcd": "(1, [])",
+      "common_degree": 0
+    },
+    {
+      "tag": "125",
+      "F_gcd": "(1, [])",
+      "common_degree": 0
+    },
+    {
+      "tag": "134",
+      "F_gcd": "(1, [])",
+      "common_degree": 0
+    },
+    {
+      "tag": "135",
+      "F_gcd": "(1, [])",
+      "common_degree": 0
+    },
+    {
+      "tag": "145",
+      "F_gcd": "(1, [])",
+      "common_degree": 0
+    },
+    {
+      "tag": "234",
+      "F_gcd": "(1, [])",
+      "common_degree": 0
+    },
+    {
+      "tag": "235",
+      "F_gcd": "(1, [])",
+      "common_degree": 0
+    },
+    {
+      "tag": "245",
+      "F_gcd": "(1, [])",
+      "common_degree": 0
+    },
+    {
+      "tag": "345",
+      "F_gcd": "(1, [])",
+      "common_degree": 0
+    }
+  ],
+  "common_gcd_factorization": "(1, [])",
+  "pair_tests": [
+    {
+      "pair": [
+        "012",
+        "013"
+      ],
+      "coefficient": 1,
+      "common_gcd_degree": 1,
+      "gcd": "(1, [(x + 8980, 1)])"
+    },
+    {
+      "pair": [
+        "012",
+        "013"
+      ],
+      "coefficient": 2,
+      "common_gcd_degree": 1,
+      "gcd": "(1, [(x + 8980, 1)])"
+    },
+    {
+      "pair": [
+        "012",
+        "013"
+      ],
+      "coefficient": 3,
+      "common_gcd_degree": 1,
+      "gcd": "(1, [(x + 8980, 1)])"
+    },
+    {
+      "pair": [
+        "012",
+        "014"
+      ],
+      "coefficient": 1,
+      "common_gcd_degree": 1,
+      "gcd": "(1, [(x + 8980, 1)])"
+    },
+    {
+      "pair": [
+        "012",
+        "014"
+      ],
+      "coefficient": 2,
+      "common_gcd_degree": 1,
+      "gcd": "(1, [(x + 8980, 1)])"
+    },
+    {
+      "pair": [
+        "012",
+        "014"
+      ],
+      "coefficient": 3,
+      "common_gcd_degree": 1,
+      "gcd": "(1, [(x + 8980, 1)])"
+    },
+    {
+      "pair": [
+        "013",
+        "014"
+      ],
+      "coefficient": 1,
+      "common_gcd_degree": 1,
+      "gcd": "(1, [(x + 8980, 1)])"
+    },
+    {
+      "pair": [
+        "013",
+        "014"
+      ],
+      "coefficient": 2,
+      "common_gcd_degree": 1,
+      "gcd": "(1, [(x + 8980, 1)])"
+    },
+    {
+      "pair": [
+        "013",
+        "014"
+      ],
+      "coefficient": 3,
+      "common_gcd_degree": 1,
+      "gcd": "(1, [(x + 8980, 1)])"
+    }
+  ]
+}

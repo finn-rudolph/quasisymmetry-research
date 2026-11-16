@@ -1,0 +1,1 @@
+PROJECTION 012_123 removed [525, 172] degree (3836, 0) common (73, 0) (1, [(y + 32000, 8), (y + 2, 65)]) seconds 3.33903431892395

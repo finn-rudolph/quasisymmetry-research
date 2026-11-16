@@ -23,12 +23,12 @@ record={'source':a.source,'rc':rc,'seconds':time.time()-t,'verified_identity':Fa
 text=output.read_text()
 if rc==0 and 'UNIT_CERTIFICATE_END' in text:
     C=fmpq_mpoly_ctx.get(tuple(names.split(',')),ordering='lex')
-    inputs=[fmpq_mpoly(s,C) for s in polys.split(',')]
+    inputs=[fmpq_mpoly(s.strip().replace('\n',''),C) for s in polys.split(',')]
     multipliers=[]
     for i in range(1,len(inputs)+1):
         begin='MULTIPLIER_BEGIN_'+str(i)+'\n'
         part=text.split(begin,1)[1].split('MULTIPLIER_END',1)[0].strip()
-        multipliers.append(fmpq_mpoly(part,C))
+        multipliers.append(fmpq_mpoly(''.join(part.splitlines()),C))
     result=sum((f*g for f,g in zip(inputs,multipliers)),C.constant(0));assert result==1
     record.update(verified_identity=True,multipliers=len(inputs),evidence='exact rational Bezout identity rechecked in FLINT')
 base.with_suffix('.status.json').write_text(json.dumps(record,indent=2));print(record,flush=True)

@@ -168,10 +168,17 @@ Both complementary E0 systems report the unit ideal at primes32003 and
 |Five necessary minors, g0L!=0|2.2s|reported basis[1]|
 |Full source with L=0, g0!=0|0.4s|reported basis[1]|
 
-Complete inputs, status records and logs have prefixes
-`runs/resume_generic_E0minors_p32003`, `_p65521`, `_Q` and
-`runs/resume_generic_E0lc0_p32003`, `_p65521`, `_Q`.
-This is a CLAIM: exact modular computations and rational multimodular
-solver output. No rational ideal-membership certificate has yet been
-produced, so no characteristic-zero E0 exclusion is asserted.
+The authoritative modular runs use prefixes
+`runs/resume_generic_E0minors_safe32003`, `_safe65521` and
+`runs/resume_generic_E0lc0_safe32003`, `_safe65521`. These explicitly
+reduce all coefficients modulo the prime before solver input and verify
+every emitted monomial independently. The earlier unreduced `_p32003`
+and `_p65521` outputs are obsolete because the installed msolve reader
+has a confirmed large-integer finite-field input error; see
+`resume_generic_parser_issue.md` for the decisive one-variable example.
+The rational-mode outputs have suffix `_Q` and remain solver reports.
+This is a CLAIM: verified modular inputs with unit solver output and
+rational multimodular solver output. No rational ideal-membership
+certificate has yet been produced, so no characteristic-zero E0
+exclusion is asserted.
 All these solver processes ended normally before this entry was written.

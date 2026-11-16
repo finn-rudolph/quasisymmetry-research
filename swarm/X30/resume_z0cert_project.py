@@ -9,7 +9,7 @@ from flint import fmpz_mod_mpoly_ctx,fmpz_mod_mpoly
 ap=argparse.ArgumentParser();ap.add_argument('--pairs',default='013_014,013_023,014_023');ap.add_argument('--prime',type=int,default=32003);args=ap.parse_args()
 base=Path('swarm/X30/runs');start=time.time();C=fmpz_mod_mpoly_ctx.get(['y','a'],args.prime,ordering='lex');y,a=C.gens()
 fs={}
-for t in ['012','013','014','023','015']:
+for t in sorted(set(['012','013','014','023','015']+[v for pair in args.pairs.split(',') for v in pair.split('_')])):
     d=json.load(gzip.open(base/('resume_z0cert_scaled_'+t+'.json.gz'),'rt'));fs[t]=fmpz_mod_mpoly(d['resultant'],C)
 old=json.load(open(base/'cert_z0_projected_gcd_with_015.json'));common=fmpz_mod_mpoly(old['remaining'],C) if args.prime==32003 else None
 records=[]

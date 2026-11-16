@@ -7,12 +7,12 @@ No unit-ideal or characteristic-zero exclusion is inferred here.
 import argparse,gzip,json,math,time
 from pathlib import Path
 from flint import fmpq_mpoly_ctx,fmpq_mpoly
-ap=argparse.ArgumentParser(); ap.add_argument('--boundaries',action='store_true'); ap.add_argument('--scale-y',action='store_true'); args=ap.parse_args()
+ap=argparse.ArgumentParser(); ap.add_argument('--boundaries',action='store_true'); ap.add_argument('--scale-y',action='store_true'); ap.add_argument('--tags',default='012,013,014,023,015'); ap.add_argument('--export-tag',default=''); args=ap.parse_args()
 base=Path('swarm/X30/runs'); start=time.time()
 prefix='resume_z0cert_scaled' if args.scale_y else 'resume_z0cert_transformed'
 C=fmpq_mpoly_ctx.get(['y','x'],ordering='lex'); y,x=C.gens()
 D=fmpq_mpoly_ctx.get(['y','a'],ordering='lex'); Y,a=D.gens()
-tags=['012','013','014','023','015']; transformed={}; records={}
+tags=args.tags.split(','); transformed={}; records={}
 rhs=D.constant(1) if args.scale_y else Y
 guards=[a,Y,Y-1,a*(Y-2)+rhs,a*(Y-4)+rhs,-a*(Y+2)+rhs]
 for tag in tags:
@@ -77,7 +77,7 @@ for m,c in zip(guard.monoms(),guard.coeffs()):
     if m[1]:term+='*a^'+str(int(m[1]))
     terms.append(term)
 text=names+'\n0\n'+',\n'.join(str(f) for f in transformed.values())+',\n'+'+'.join(terms).replace('+-','-')+'-1\n'
-assert len(text)<1900000;(base/(prefix+'.ms')).write_text(text)
-(base/(prefix+'.json')).write_text(json.dumps({'records':records,'guard':str(guard),'seconds':time.time()-start,
+assert len(text)<1900000;(base/(prefix+args.export_tag+'.ms')).write_text(text)
+(base/(prefix+args.export_tag+'.json')).write_text(json.dumps({'records':records,'guard':str(guard),'seconds':time.time()-start,
     'coordinate':'a=x*(y-1)/y' if args.scale_y else 'a=x*(y-1)'},indent=2))
 print('SAVED_TRANSFORM',len(text),'seconds',time.time()-start,flush=True)

@@ -40,7 +40,7 @@ def resultant(f,g):
     M+=[[zero]*i+gc+[zero]*(m-1-i) for i in range(m)]
     return determinant(M)
 records=[]
-for tag in ('012','013','014','023','015'):
+for tag in ('012','013','014','023','015','123'):
     d=json.loads(gzip.decompress((base/('cert_z0_minor_'+tag+'.json.gz')).read_bytes()))
     assert F==fmpq_mpoly(d['F'],C)
     i,j,k=map(int,tag);a,b,c=rows[i];dd,e,f=rows[j];g,h,ii=rows[k]

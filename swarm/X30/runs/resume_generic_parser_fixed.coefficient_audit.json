@@ -1,0 +1,23 @@
+{
+  "prime": 32003,
+  "arbitrary_precision_reduction": true,
+  "verified_literal_roundtrip": true,
+  "original_polynomials_sha256": "de330835bbe96e5365db39b2c212b26f00e79d777fcbd94e5ff67e868f96ca69",
+  "emitted_polynomials_sha256": "9dfb458eae7becc2ac8a58bf65a052eb14477832e43d322526f577b62b8b2a30",
+  "rows": [
+    {
+      "row": 0,
+      "input_terms": 2,
+      "output_terms": 2,
+      "max_numerator_bits": 101,
+      "max_denominator_bits": 1
+    },
+    {
+      "row": 1,
+      "input_terms": 2,
+      "output_terms": 2,
+      "max_numerator_bits": 13,
+      "max_denominator_bits": 1
+    }
+  ]
+}

@@ -915,3 +915,4 @@
 11-15 20:05 | X29 | INFO | Generic s L11 exported; msolve native rc-11 at233s, no decision. Preparing cluster package per ORCH; full a0-line certificate and reduced two-param build next. NOTES.md.
 11-15 20:08 | X29 | INFO | X29 saved modular inputs pass parser audit:23 files, all coefficients pre-reduced<p (unpersisted memfd inputs excluded). Broad a0(s,w) L11 compact build running; NOTES.md.
 11-15 20:08 | X29 | CLAIM | SCOPE CORRECTION to X29 referee: umbilic(1,0,1,1,1) unit at both primes ONLY for W=-2. W+2!=0 remains undecided (old interrupted, restart timeout180s). h0_split_analysis.md; NOTES.md.
+11-15 20:10 | X30 | INFO | Safe runner coefficient reduction verified; E0 units persist at32003/65521 (CLAIM). Z0 missing row123 removes spurious degree46 factor; Q lifting pending. Full generic corrected solve running bounded300s. NOTES.md.

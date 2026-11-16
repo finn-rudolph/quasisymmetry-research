@@ -41,7 +41,8 @@ so no ignored pickle dependency. All D2 processes closed. Generic module
 review proposes15x6 necessary rank matrix eliminating p,h jointly on the
 pressure-leading open chart; its complement must be retained separately.
 
-01:01 UTC: Z=0 necessary bivariate system UNIT mod32003 (msolve60.32s),
+Restart Z0 probe (subsequently retracted below): necessary bivariate system
+reported UNIT mod32003 (msolve60.32s),
 resume_z0_project120_p32003; five exact pressure resultants, saturation
 uses exactly original xy(y-1)G1G2G3. This is CLAIM mod p, no Q proof.
 Root run ended. Generic helper owns45s slot to inspect pressure-leading
@@ -58,7 +59,7 @@ remain potentially resonant. Finite P5 truncations retain the stated
 beta qualification. Asymmetric-base first sigma response derived there;
 no asymmetric exclusion. Independent n3/n4 determinant chain PASS1.79s.
 
-01:07 UTC: Z0 projected system also unit mod65521 (61.18s). Rational
+Next Z0 probe (also retracted below): reported unit mod65521 (61.18s). Rational
 msolve -g1 finished42.73s but returned21 leading monomials rather than1
 (initial prime1138350509), unlike the two small-prime results. This is
 an unresolved solver discrepancy; NO Q conclusion, no reported rational
@@ -67,7 +68,7 @@ D2 helper next15s coordinate b=x(y-1)/y + exact guard-boundary gcd probe;
 generic helper then120s E0 independent audit and modular main/L0 probes.
 Root exact source-to-Z0-first-resultant audit prepared, not yet run.
 
-IMPORTANT CORRECTION, 01:15 UTC: the Z0 modular UNIT reports are FALSE
+IMPORTANT CORRECTION: the Z0 modular UNIT reports are FALSE
 for the exported input. A pure-Python literal parser evaluates all6 actual
 input equations to ZERO at p32003,(sat,y,x)=(6222,17860,22119), with all
 guard factors nonzero. Reproducer resume_z0cert_witness_literal.py; JSON
@@ -88,6 +89,27 @@ exact certificates never depended on these solver results and remain valid.
 Generic helper fixes solve_local to reduce every coefficient exactly before
 modular export, with independent literal roundtrip. Do not silently reuse
 old *.status.json conclusions.
+
+Corrected runner now records exact modular coefficient dictionaries and
+independent literal roundtrip; regression passes. Both complementary E0
+charts still report unit at32003,65521 with safely reduced coefficients,
+prefixes resume_generic_E0{minors,lc0}_safe{32003,65521}. These remain
+CLAIMs, with no Q certificate yet; rational msolve also reports1.
+Full source E0simple is the next exact-Q lift target (both L strata at once).
+
+Z0 diagnosis resolved: old five augmented minors ALL contain row0. At the
+guarded modular witness row0 vanishes; their shared pressure root passes
+them but fails every omitted-row0 minor. Exact Res_p(F,M123) now generated.
+Its additional scaled projection removes the whole degree46 spurious factor;
+common modular gcd after y,y-1 guards is (y-3)^8(y+2)^65. This is a
+promising certificate route, not yet a Q exclusion. Data and rationale in
+resume_z0cert_strategy.md and runs/resume_z0cert_project123.txt.
+
+Current heavy slot: root corrected full generic_h solve at32003, capped300s,
+session38280; output resume_generic_full_safe32003*. One process only.
+After it ends: generic helper≤90s full E0 exact-Q lift, then generic6x6
+minors; D2 helper prepares exact Z0 projection/kernel/boundary proof read-only.
+REPRODUCE.md now indexes all completed independent audits and parser regression.
 
 ## Protocol and current computation ownership
 

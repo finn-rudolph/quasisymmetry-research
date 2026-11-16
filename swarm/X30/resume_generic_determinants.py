@@ -14,8 +14,8 @@ if a.prime:
 else:
     C=fmpq_mpoly_ctx.get(('w','x','y'),ordering='lex');constructor=fmpq_mpoly
 sets=[list(map(int,a.rows.split(',')))] if not a.batch else [
-    [0,1,2,5,6,4],[0,1,2,5,6,3],[0,1,2,5,6,7],
-    [0,1,3,5,6,8],[0,5,10,1,6,11]]
+    [0,1,2,5,6,4],[1,2,3,6,7,4],[2,3,4,7,8,9],
+    [0,5,10,1,6,11],[0,1,2,5,6,7]]
 records=[]
 for ids in sets:
     assert len(set(ids))==6
