@@ -1,0 +1,20 @@
+{
+  "source": "swarm/X30/runs/resume_z0_project.ms",
+  "prime": 65521,
+  "command": [
+    "msolve",
+    "-f",
+    "swarm/X30/runs/resume_z0_project120_p65521.ms",
+    "-o",
+    "swarm/X30/runs/resume_z0_project120_p65521.answer.txt",
+    "-t",
+    "6",
+    "-v",
+    "2",
+    "-g",
+    "1"
+  ],
+  "rc": 0,
+  "seconds": 61.18054413795471,
+  "extra": []
+}

@@ -235,3 +235,19 @@ boundary alternatives force the prohibited y=0. The y=1 chart has its
 own independent certificate. The independent `resume_d2_audit.py` passed
 in14.37s, including9,328 deterministic Sylvester evaluations and all
 source, kernel, Bezout and boundary identities.
+
+## H. Complete families with nonconstant transform force the beta branch
+
+**Proved.** For complete formal radial series with doubly periodic
+angle coefficients, nonconstant iota(r) eliminates all nonconstant
+periodic homogeneous beta data, even if iota(0) is rational. The same
+holds for formal two-parameter families with iota depending on either
+parameter, and for constant irrational transform. The proof takes the
+Fourier coefficient of the homogeneous magnetic differential equation:
+[k+m*iota]h_mk=0 in an integral domain. Only a constant rational profile
+can support the extra resonant data. The mean is a flux gauge.
+
+Complete proof and smooth/finite-truncation distinctions:
+`resume_modes_scope.md`. This supplies the particular-beta hypothesis
+when the finite obstruction is applied to such complete families. It
+does not remove resonant freedoms from a standalone P5 truncation.

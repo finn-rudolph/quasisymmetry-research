@@ -1,0 +1,62 @@
+{
+  "verified": true,
+  "records": [
+    {
+      "tag": "012",
+      "pressure_degrees": [
+        3,
+        4
+      ],
+      "resultant_degrees": [
+        76,
+        43
+      ]
+    },
+    {
+      "tag": "013",
+      "pressure_degrees": [
+        3,
+        5
+      ],
+      "resultant_degrees": [
+        88,
+        49
+      ]
+    },
+    {
+      "tag": "014",
+      "pressure_degrees": [
+        3,
+        5
+      ],
+      "resultant_degrees": [
+        95,
+        54
+      ]
+    },
+    {
+      "tag": "023",
+      "pressure_degrees": [
+        3,
+        5
+      ],
+      "resultant_degrees": [
+        90,
+        53
+      ]
+    },
+    {
+      "tag": "015",
+      "pressure_degrees": [
+        3,
+        6
+      ],
+      "resultant_degrees": [
+        97,
+        55
+      ]
+    }
+  ],
+  "seconds": 8.963430643081665,
+  "meaning": "Exact Q necessary bivariate system; no Q zero-set conclusion"
+}

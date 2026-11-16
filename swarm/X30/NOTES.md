@@ -58,6 +58,27 @@ remain potentially resonant. Finite P5 truncations retain the stated
 beta qualification. Asymmetric-base first sigma response derived there;
 no asymmetric exclusion. Independent n3/n4 determinant chain PASS1.79s.
 
+01:07 UTC: Z0 projected system also unit mod65521 (61.18s). Rational
+msolve -g1 finished42.73s but returned21 leading monomials rather than1
+(initial prime1138350509), unlike the two small-prime results. This is
+an unresolved solver discrepancy; NO Q conclusion, no reported rational
+solution. Logs resume_z0_project120_Q.* retained. Root batch ended.
+D2 helper next15s coordinate b=x(y-1)/y + exact guard-boundary gcd probe;
+generic helper then120s E0 independent audit and modular main/L0 probes.
+Root exact source-to-Z0-first-resultant audit prepared, not yet run.
+
+IMPORTANT CORRECTION, 01:15 UTC: the Z0 modular UNIT reports are FALSE
+for the exported input. A pure-Python literal parser evaluates all6 actual
+input equations to ZERO at p32003,(sat,y,x)=(6222,17860,22119), with all
+guard factors nonzero. Reproducer resume_z0cert_witness_literal.py; JSON
+includes input SHA. This is an extraneous point of the necessary bivariate
+system, not a P5 solution. Cause under investigation: solve_local changes
+characteristic without first reducing huge integer coefficients, likely
+overflow in msolve's finite-field parser. E0 modular units also suspended.
+All theorem/certificate proofs remain independent of msolve and unaffected.
+Exact source-to-Z0-resultant audit PASS8.96s (resume_z0_source_audit.py).
+Generic helper prepares safe modular exporter and tiny parser reproducer.
+
 ## Protocol and current computation ownership
 
 Write only X30. Python only through `swarm/sw run X30`; parent alone syncs.

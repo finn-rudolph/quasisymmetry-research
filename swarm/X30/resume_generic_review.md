@@ -1,0 +1,177 @@
+# Generic pressure-module reduction and the E=0 complement
+
+Status: exact algebraic reduction, with written proof below and exact
+identity assertions in its exporters. No new emptiness claim is made here.
+The finite formal P5, unit circular base, stellarator symmetry, pure mode2,
+eta*nu!=0 and particular-beta hypotheses are exactly those of
+`scope_chart_cover.md`. All real physical points have x=nu^2>0,y=eta^4>0.
+
+The previously audited generic-h chart has the guard
+
+    g=x*y*D1*D2*D3*Z !=0,
+    D1=2y-1-w, D2=2y-2-w, D3=y-1-w,
+    Z=x(y-1)(3y-2w)-y.
+
+It consists of a cubic F(p,w,x,y) and five equations
+u_i(p,w,x,y)h+v_i(p,w,x,y)=0. The exact coefficients are in
+`runs/generic_h.json.gz`; they define F and the five rows without an
+unwritten truncation. The pressure leading coefficient is exactly
+
+    lc_p(F)=48*y^6*(y-1-3w)*D3^2.
+
+Thus the only new divisor needed for pressure reduction is E=y-1-3w.
+Pressure reduction alone is not a substantial total-degree improvement:
+the resulting five equations have pressure degree2, but total degrees
+16,16,23,25,24, with465,531,1955,2557,2462 terms. The useful consequence
+is a simultaneous elimination of p and h by a small coefficient matrix.
+
+## 1. Six-column module on E!=0
+
+Work over A=Q[w,x,y,1/(gE)] and put a=lc_p(F), a unit of A.
+For each original row f_i, ordinary polynomial pseudo-division gives
+
+    a^k*f_i=Q_i*F+r_i,     degree_p(r_i)<=2.
+
+Since F is independent of h, every r_i remains affine in h. The
+exporter removes only nonzero rational constants and powers of the
+declared guard factors; all such factors are units of A. It verifies
+the displayed identities by polynomial subtraction. Consequently
+F=0 together with these reduced rows is exactly equivalent to the
+original generic-h system on gE!=0. The input is
+`runs/resume_generic_reduced.ms`, seven equations in six variables.
+
+Also reduce p*r_i and p^2*r_i modulo F, clearing only powers of a and
+the same units. Extract their coefficients in the six monomials
+
+    (h*p^2, h*p, h, p^2, p, 1).
+
+This gives a15-by6 matrix M(w,x,y). At any solution the nonzero vector
+(hp^2,hp,h,p^2,p,1) is in its kernel, so every6-by6 minor of M vanishes.
+This is a necessary condition with no new geometry-column pivot.
+It need not be sufficient: arbitrary kernel vectors need not have the
+specified monomial form, and a projective h solution may be at infinity.
+For an exclusion by a unit ideal, this weakening causes no problem.
+
+`resume_generic_module.py` saves all exact row identities and the
+matrix in `runs/resume_generic_module.json.gz`. At three guarded points
+over F_32003, the matrix has rank6 and the row tuple(0,1,2,5,6,4) is
+independent. These are exact modular point checks, not an exclusion of
+the parameter variety. A next elimination can use a few small minors
+in w,x,y; computing every one of the5005 maximal minors is unnecessary.
+
+## 2. Complete E=0 specialization
+
+If E=0, then w=(y-1)/3. Direct identities give
+
+    D1=(5y-2)/3, D2=5(y-1)/3, D3=2(y-1)/3,
+    3Z=Zhat=x(y-1)(7y+2)-3y.
+
+Therefore the original generic guard becomes exactly
+
+    g0=x*y*(y-1)*(5y-2)*Zhat !=0.
+
+Substitution uses the constant denominator3, so it discards no finite
+point. It specializes every original equation, including all five
+geometric rows. The full branch is
+`runs/resume_generic_E0simple.ms`, with five variables(sat,h,p,x,y).
+The larger original specialized saturation in `resume_generic_E0.ms`
+is equivalent to the simpler one because both assert precisely g0!=0;
+the saturation variable itself has no physical meaning.
+
+The specialized F has pressure degree2 and leading coefficient
+
+    -36*y^4*(y-1)*(5y-2)*L(x,y),
+
+where
+
+    L=8255*x^2*y^4+5050*x^2*y^3-33090*x^2*y^2
+      +23302*x^2*y-3517*x^2+41040*x*y^3-53136*x*y^2
+      +5832*x*y-216*x-2916*y^2+972*y.
+
+The split L!=0 / L=0 is retained explicitly. The full L=0 branch is
+`runs/resume_generic_E0lc0.ms`; it has the original E0 equations,
+the equation L=0(up to a nonzero sign), and saturation only by g0.
+No L=0 point is discarded on the grounds that a generic pressure
+coefficient was inverted.
+
+## 3. Four-column module on E=0,L!=0
+
+On g0*L!=0, repeat the preceding exact pseudo-division, now by the
+quadratic F. Reducing each of the five original rows and its product
+by p gives a10-by4 matrix N(x,y), in monomials
+
+    (h*p,h,p,1).
+
+Every actual solution gives a nonzero kernel vector, so every4-by4
+minor vanishes. The following five minors were computed exactly over Q:
+
+| Rows(zero-based) | Nonzero terms | Total degree after guard removal |
+|---|---:|---:|
+|0,1,2,3|699|65|
+|0,1,2,4|654|63|
+|0,1,2,6|724|66|
+|0,1,2,8|724|66|
+|0,2,4,6|723|66|
+
+The four-column matrices use ordinary polynomial coefficients. The
+exporter computes each determinant by fraction-free elimination with
+an exact zero-remainder assertion at every division, then removes
+only factors of g0*L and nonzero rational content. Removing these
+factors preserves the necessary zero condition on the declared chart.
+The exact polynomials, full matrix, source-row labels, pseudo-division
+identities and removed factors are in
+`runs/resume_generic_E0module.json.gz`. The three-variable necessary
+system is `runs/resume_generic_E0minors.ms`; its saturation is g0*L.
+The complete generation took0.72s. No solve result is asserted here.
+
+These minors are a smaller target than the generic trivariate module:
+they involve only x,y and can use the exact resultant/degree-certificate
+method already successful on D1,D2 and D3. If the necessary ideal is
+nonempty, those points still need testing in the original full branch.
+An emptiness result for this chart must be combined with the separately
+retained L=0 branch before declaring E=0 excluded.
+
+The separate `resume_generic_audit.py` completed in0.40s. It checks five
+initial and fifteen multiplied generic row identities, independently
+specializes all seven source equations by a Horner recurrence, verifies
+the exact E0 guard relation, checks all ten four-column module identities,
+and reconstructs all five determinants by their24 signed products.
+Every polynomial equality holds over Q. Its authoritative results are
+`runs/resume_generic_audit.json` and `.txt`, with `verified=true`.
+
+## 4. Recommended next work and replay
+
+All commands run from the repository root through `swarm/sw run X30`,
+with `PYTHONDONTWRITEBYTECODE=1`; source paths are under X30 only.
+
+1. `resume_generic_module.py` rebuilds the generic matrix, exact
+   pressure-reduced main chart and exact E=0 specialization.
+2. `resume_generic_E0module.py --minors` rebuilds the E0 charts and
+   five bivariate necessary minors.
+3. Use `solve_local.py` on `runs/resume_generic_E0minors.ms` and
+   `runs/resume_generic_E0lc0.ms`, with independent prefixes and bounded
+   time/memory, to decide which branch deserves a Q certificate.
+4. The full generic system remains `runs/generic_h.ms`. Its module
+   matrix may be used to eliminate p,h simultaneously; no full generic
+   determinant or solve was completed in this review.
+
+The unresolved generic set, the zero-transform limit, asymmetric bases
+and additional resonant-beta branches are not settled by these reductions.
+
+## 5. Bounded solver probes after the reduction
+
+Both complementary E0 systems report the unit ideal at primes32003 and
+65521, and in msolve's rational mode:
+
+| System | Typical elapsed time | Outcome |
+|---|---:|---|
+|Five necessary minors, g0L!=0|2.2s|reported basis[1]|
+|Full source with L=0, g0!=0|0.4s|reported basis[1]|
+
+Complete inputs, status records and logs have prefixes
+`runs/resume_generic_E0minors_p32003`, `_p65521`, `_Q` and
+`runs/resume_generic_E0lc0_p32003`, `_p65521`, `_Q`.
+This is a CLAIM: exact modular computations and rational multimodular
+solver output. No rational ideal-membership certificate has yet been
+produced, so no characteristic-zero E0 exclusion is asserted.
+All these solver processes ended normally before this entry was written.

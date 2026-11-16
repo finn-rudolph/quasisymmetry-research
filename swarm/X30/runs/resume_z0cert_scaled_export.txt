@@ -1,0 +1,14 @@
+TRANSFORM 012 [76, 43] [53, 43] removed [0, 28, 38, 0, 0, 0] seconds 0.12649917602539062
+TRANSFORM 013 [88, 49] [62, 49] removed [0, 32, 43, 0, 0, 0] seconds 0.32250356674194336
+TRANSFORM 014 [95, 54] [66, 54] removed [0, 36, 47, 0, 0, 0] seconds 0.6069798469543457
+TRANSFORM 023 [90, 53] [67, 53] removed [0, 33, 43, 0, 0, 0] seconds 0.8530778884887695
+TRANSFORM 015 [97, 55] [67, 55] removed [0, 37, 48, 0, 0, 0] seconds 1.1816706657409668
+RESULTANT_TRANSFORM 013 exact_y1_power 1604 exact_y_power 641
+RESULTANT_TRANSFORM 014 exact_y1_power 1751 exact_y_power 738
+RESULTANT_TRANSFORM 023 exact_y1_power 1584 exact_y_power 624
+RESULTANT_TRANSFORM 015 exact_y1_power 1789 exact_y_power 766
+BOUNDARY_GCD a0 degree (5, 0) (1, [(y - 1, 5)])
+BOUNDARY_GCD G1 degree (9, 0) (1, [(y, 9)])
+BOUNDARY_GCD G2 degree (8, 0) (1, [(y - 1, 8)])
+BOUNDARY_GCD G3 degree (28, 0) (1, [(y - 3, 2), (y + 2, 7), (y - 1, 8), (y, 11)])
+SAVED_TRANSFORM 543204 seconds 1.4343888759613037

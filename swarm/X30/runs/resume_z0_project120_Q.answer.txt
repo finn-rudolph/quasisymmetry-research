@@ -1,0 +1,28 @@
+#Leading ideal data
+#---
+#field characteristic: 0
+#variable order:       sat, y, x
+#monomial order:       graded reverse lexicographical
+#length of basis:      21 elements sorted by increasing leading monomials
+#---
+[sat*y^3*x, 
+sat^2*y^2*x, 
+sat^3*y*x, 
+sat^4*x, 
+y^5, 
+sat*y^4, 
+sat^2*y^3, 
+sat^3*y^2, 
+sat^4*y, 
+sat^5, 
+x^6, 
+y*x^5, 
+sat*x^5, 
+y^2*x^4, 
+sat*y*x^4, 
+sat^2*x^4, 
+y^3*x^3, 
+sat*y^2*x^3, 
+sat^2*y*x^3, 
+sat^3*x^3, 
+y^4*x^2]:

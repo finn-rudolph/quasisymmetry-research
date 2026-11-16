@@ -1,0 +1,9 @@
+GENERIC15_MODULE_IDENTITIES_PASS
+E0_ALL_SOURCE_HORNER_AND_GUARDS_PASS
+E0_TEN_MODULE_IDENTITIES_PASS
+SIGNED_MINOR_PASS [0, 1, 2, 3]
+SIGNED_MINOR_PASS [0, 1, 2, 4]
+SIGNED_MINOR_PASS [0, 1, 2, 6]
+SIGNED_MINOR_PASS [0, 1, 2, 8]
+SIGNED_MINOR_PASS [0, 2, 4, 6]
+{'verified': True, 'generic_initial_identities': 5, 'generic_module_identities': 15, 'E0_source_specializations': 7, 'E0_module_identities': 10, 'signed_four_minors': 5, 'seconds': 0.39957475662231445, 'evidence': 'exact Q identities; no ideal emptiness assertion'}

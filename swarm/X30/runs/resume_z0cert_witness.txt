@@ -1,0 +1,1 @@
+{'prime': 32003, 'coordinate_a': 13325, 'point_sat_y_x': [6222, 17860, 22119], 'guards_x_y_y1_G1_G2_G3': [22119, 17860, 17859, 25535, 5151, 1420], 'source': 'swarm/X30/runs/resume_z0_project120_p32003.ms', 'residuals': [0, 0, 0, 0, 0, 0], 'all_zero': True}

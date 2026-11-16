@@ -1,0 +1,11 @@
+RUN ['msolve', '-f', 'swarm/X30/runs/resume_generic_E0lc0_Q.ms', '-o', 'swarm/X30/runs/resume_generic_E0lc0_Q.answer.txt', '-t', '6', '-v', '2', '-g', '1'] timeout 20
+{'source': 'swarm/X30/runs/resume_generic_E0lc0.ms', 'prime': 0, 'command': ['msolve', '-f', 'swarm/X30/runs/resume_generic_E0lc0_Q.ms', '-o', 'swarm/X30/runs/resume_generic_E0lc0_Q.answer.txt', '-t', '6', '-v', '2', '-g', '1'], 'rc': 0, 'seconds': 0.26496219635009766, 'extra': []}
+answer_tail #Leading ideal data
+#---
+#field characteristic: 0
+#variable order:       sat, h, p, x, y
+#monomial order:       graded reverse lexicographical
+#length of basis:      1 element
+#---
+[1]:
+
