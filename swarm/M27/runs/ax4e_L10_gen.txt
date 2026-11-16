@@ -5,3 +5,5 @@ stage 5: 2 new conditions (raw), pending [] (0.0s)
 stage 6: 2 new conditions (raw), pending [] (1.2s)
    eliminated ['ni3']; remaining unknowns ['s1v', 's2v', 's3v', 's4v', 's5v', 's6v', 's7v', 'nr2', 'nr3', 'nr4', 'nr5', 'nr6', 'nr7', 'nr8', 'nr9', 'nr10', 'ni4', 'ni5', 'ni6', 'ni7', 'ni8', 'ni9', 'ni10'] (6.8s)
 stage 7: 8 new conditions (raw), pending [] (20.2s)
+   [guard] new unit (for nr4): h0
+   eliminated ['ni4', 'nr4', 's3v', 's2v']; remaining unknowns ['s1v', 's4v', 's5v', 's6v', 's7v', 'nr2', 'nr3', 'nr5', 'nr6', 'nr7', 'nr8', 'nr9', 'nr10', 'ni5', 'ni6', 'ni7', 'ni8', 'ni9', 'ni10'] (93.7s)
