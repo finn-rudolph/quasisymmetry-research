@@ -1,0 +1,4 @@
+PASS X27 beta=0, nonzero-strain Z6: all 231 original rows through stage 6 vanish over Q; grad F=[-2, 0, 0], grad G=[0, 4, 4], Hxy=-1; 0.02s
+PASS t=0, beta=2 polynomial germ: all 1794 original rows through stage 12 vanish over Q; grad F=[2, 0, 0], grad G=[0, 12, 12], Hxy=0; 0.02s
+PASS t=0, beta=0 polynomial germ: all 1794 original rows through stage 12 vanish over Q; grad F=[-2, 0, 0], grad G=[0, -1, -1], Hxy=0; 0.04s
+PASS independent controls; no extension of X27's nonzero-strain Z6 is asserted

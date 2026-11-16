@@ -1,0 +1,9 @@
+Z2_PASS
+{"level": 3, "final": false, "rows": 10, "cols": 16, "symbol_rank": 10, "kernel": 6, "equations": 0, "substitutions": 0, "active": 0, "context": 6, "terms": 0, "Xterms": 39, "maxdegree": 0, "seconds": 0.001352071762084961}
+EXPORTED swarm/X32/runs/generic_p0_L3.json
+{"level": 4, "final": false, "rows": 20, "cols": 25, "symbol_rank": 18, "kernel": 7, "equations": 0, "substitutions": 0, "active": 0, "context": 13, "terms": 0, "Xterms": 138, "maxdegree": 0, "seconds": 0.002885580062866211}
+EXPORTED swarm/X32/runs/generic_p0_L4.json
+{"level": 5, "final": false, "rows": 32, "cols": 35, "symbol_rank": 28, "kernel": 7, "equations": 0, "substitutions": 2, "active": 0, "context": 18, "terms": 0, "Xterms": 802, "maxdegree": 0, "seconds": 0.013433456420898438}
+EXPORTED swarm/X32/runs/generic_p0_L5.json
+{"level": 6, "final": false, "rows": 48, "cols": 48, "symbol_rank": 40, "kernel": 8, "equations": 0, "substitutions": 2, "active": 0, "context": 24, "terms": 0, "Xterms": 4765, "maxdegree": 0, "seconds": 0.05572938919067383}
+EXPORTED swarm/X32/runs/generic_p0_L6.json

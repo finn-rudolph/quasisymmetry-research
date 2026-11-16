@@ -1,0 +1,15 @@
+FIELDS {"stage": 3, "prime": 32003, "all_original_rows": 30, "matched": true}
+FIELDS {"stage": 6, "prime": 32003, "all_original_rows": 231, "matched": true}
+FIELDS {"stage": 12, "prime": 32003, "all_original_rows": 1794, "matched": true}
+SYMBOL {"stage": 3, "prime": 32003, "rows": 10, "columns": 16, "rank": 10, "kernel": 6, "all_columns_matched": true}
+SYMBOL {"stage": 6, "prime": 32003, "rows": 48, "columns": 48, "rank": 40, "kernel": 8, "all_columns_matched": true}
+SYMBOL {"stage": 12, "prime": 32003, "rows": 204, "columns": 165, "rank": 154, "kernel": 11, "all_columns_matched": true}
+CHART {"prime": 32003, "trials": 3, "chart_parameters": 24, "all_original_rows": 231, "exact_Q_chart_modular_specializations_match": true}
+FIELDS {"stage": 3, "prime": 32009, "all_original_rows": 30, "matched": true}
+FIELDS {"stage": 6, "prime": 32009, "all_original_rows": 231, "matched": true}
+FIELDS {"stage": 12, "prime": 32009, "all_original_rows": 1794, "matched": true}
+SYMBOL {"stage": 3, "prime": 32009, "rows": 10, "columns": 16, "rank": 10, "kernel": 6, "all_columns_matched": true}
+SYMBOL {"stage": 6, "prime": 32009, "rows": 48, "columns": 48, "rank": 40, "kernel": 8, "all_columns_matched": true}
+SYMBOL {"stage": 12, "prime": 32009, "rows": 204, "columns": 165, "rank": 154, "kernel": 11, "all_columns_matched": true}
+CHART {"prime": 32009, "trials": 3, "chart_parameters": 24, "all_original_rows": 231, "exact_Q_chart_modular_specializations_match": true}
+ALL_PIPELINE_AUDITS_PASS 2.998074531555176

@@ -1,0 +1,114 @@
+{
+  "cleared_fields": [
+    {
+      "stage": 3,
+      "prime": 32003,
+      "all_original_rows": 30,
+      "matched": true
+    },
+    {
+      "stage": 6,
+      "prime": 32003,
+      "all_original_rows": 231,
+      "matched": true
+    },
+    {
+      "stage": 12,
+      "prime": 32003,
+      "all_original_rows": 1794,
+      "matched": true
+    },
+    {
+      "stage": 3,
+      "prime": 32009,
+      "all_original_rows": 30,
+      "matched": true
+    },
+    {
+      "stage": 6,
+      "prime": 32009,
+      "all_original_rows": 231,
+      "matched": true
+    },
+    {
+      "stage": 12,
+      "prime": 32009,
+      "all_original_rows": 1794,
+      "matched": true
+    }
+  ],
+  "symbols": [
+    {
+      "stage": 3,
+      "prime": 32003,
+      "rows": 10,
+      "columns": 16,
+      "rank": 10,
+      "kernel": 6,
+      "all_columns_matched": true
+    },
+    {
+      "stage": 6,
+      "prime": 32003,
+      "rows": 48,
+      "columns": 48,
+      "rank": 40,
+      "kernel": 8,
+      "all_columns_matched": true
+    },
+    {
+      "stage": 12,
+      "prime": 32003,
+      "rows": 204,
+      "columns": 165,
+      "rank": 154,
+      "kernel": 11,
+      "all_columns_matched": true
+    },
+    {
+      "stage": 3,
+      "prime": 32009,
+      "rows": 10,
+      "columns": 16,
+      "rank": 10,
+      "kernel": 6,
+      "all_columns_matched": true
+    },
+    {
+      "stage": 6,
+      "prime": 32009,
+      "rows": 48,
+      "columns": 48,
+      "rank": 40,
+      "kernel": 8,
+      "all_columns_matched": true
+    },
+    {
+      "stage": 12,
+      "prime": 32009,
+      "rows": 204,
+      "columns": 165,
+      "rank": 154,
+      "kernel": 11,
+      "all_columns_matched": true
+    }
+  ],
+  "rational_chart": [
+    {
+      "prime": 32003,
+      "trials": 3,
+      "chart_parameters": 24,
+      "all_original_rows": 231,
+      "exact_Q_chart_modular_specializations_match": true
+    },
+    {
+      "prime": 32009,
+      "trials": 3,
+      "chart_parameters": 24,
+      "all_original_rows": 231,
+      "exact_Q_chart_modular_specializations_match": true
+    }
+  ],
+  "seconds": 2.998074531555176,
+  "counts_reconciled": "24 at fixed second jet + 6 second-jet coordinates + 1 C0 = M19 31"
+}
