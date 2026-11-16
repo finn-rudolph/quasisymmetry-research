@@ -4,3 +4,21 @@ Part A (helicoid background)
   m = 5: G = O(rho^3) and [G]_3 = 2 m (m-1) Re(C beta_c^2 w^3): True
 Part B (general background, leading parts of G - G_h and H - H_h)
   m = 5: [G-G_h]_3 = 2 (beta.grad)^2 xi_m: True;  [H-H_h]_2 = 2 (beta.grad)^3 xi_m: True
+  m = 6: [G-G_h]_4 = 2 (beta.grad)^2 xi_m: True;  [H-H_h]_3 = 2 (beta.grad)^3 xi_m: True
+Part C (harmonic and constant along a real direction => zero; derivative formula)
+  n = 2: only the zero polynomial (generic rank 3, 3 = 3): True
+  n = 3: only the zero polynomial (generic rank 4, 4 = 4): True
+  n = 4: only the zero polynomial (generic rank 5, 5 = 5): True
+  n = 5: only the zero polynomial (generic rank 6, 6 = 6): True
+  n = 6: only the zero polynomial (generic rank 7, 7 = 7): True
+  n = 7: only the zero polynomial (generic rank 8, 8 = 8): True
+  n = 8: only the zero polynomial (generic rank 9, 9 = 9): True
+  n = 9: only the zero polynomial (generic rank 10, 10 = 10): True
+  n = 2, direction (1, a2): gcd of the maximal minors = 4*(a2**2 + 1)  (zero only for a2^2 = -1)
+  n = 3, direction (1, a2): gcd of the maximal minors = 36*(a2**2 + 1)  (zero only for a2^2 = -1)
+  n = 4, direction (1, a2): gcd of the maximal minors = 288*(a2**2 + 1)  (zero only for a2^2 = -1)
+  (beta.grad)^k Re(C w^m) = m!/(m-k)! Re(C beta_c^k w^(m-k)) for m <= 9, k <= 3: True
+Part D (helicoid ODE and normal-form values)
+  B0 = v1/(x-x0) + v2 (v1.v2 = 0) solves B0'' = 2|B0'|^2 B0'/(B0.B0'): True
+  normal form: chi_xxy = 2*h*(h**2 + k**2)/k , chi_xxz = 2*h**2 + 2*k**2
+ALL OK

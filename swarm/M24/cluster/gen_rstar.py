@@ -15,6 +15,7 @@ the irreducible factors of the pivots of the pseudo-elimination:
   --pseudo none      no pseudo-elimination (no pivot locus excluded; more variables)
   --pseudo monomial  only pivots whose irreducible factors are among the free parameters (and their inverses)
   --pseudo all       M22's pseudo-elimination (all parameter-only pivots)
+  --extra "s-3*h"    extra polynomial equations in the free parameters (to restrict to a pivot locus)
 Output: <out>/<tag>_p<prime>_L<stage>_<test>.ms, and a line  EXPORTED <file> ...
 Run from the repository root (branch swarm):
   swarm/sw run M24 swarm/M24/cluster/gen_rstar.py --free a,h,s,omega --pars 1,1,1,1,1 --prime 32003 --test xxy \
@@ -109,6 +110,7 @@ def main():
     ap.add_argument('--onphi', action='store_true', help='add the equation Phi = 0 (restrict to the helical hypersurface)')
     ap.add_argument('--cguard', action='store_true')
     ap.add_argument('--pseudo', default='monomial', choices=['none', 'monomial', 'all'])
+    ap.add_argument('--extra', default='', help='extra polynomial equations in the free parameters, separated by ;, e.g. "s-3*h" (a pivot locus)')
     ap.add_argument('--tag', default='Rs')
     ap.add_argument('--out', default='swarm/M24/cluster/in')
     args = ap.parse_args()
@@ -157,6 +159,16 @@ def main():
         used |= {j for j, d in enumerate(g.degrees()) if d > 0}
     if args.onphi:
         es.append(poly_str(Phi, names))
+    for item in [v for v in args.extra.split(';') if v]:
+        e = sp.Poly(sp.sympify(item), *[sp.Symbol(n) for n in M.free_parameters])
+        acc = C.constant(0)
+        for powers, coeff in e.terms():
+            term = C.constant(M.scalar(str(coeff)))
+            for n, pw in zip(M.free_parameters, powers):
+                if pw:
+                    term *= env[n] ** pw
+            acc += term
+        es.append(poly_str(acc, names))
     if args.cguard:
         es.append(poly_str(4 * h * h + k * k, names, prefix='T3') + '+' + p1); vs.append('T3')
     gl = []

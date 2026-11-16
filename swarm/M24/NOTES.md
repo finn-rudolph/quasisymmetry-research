@@ -1,9 +1,12 @@
 # M24 notes (close the stellarator-symmetric vacuum case after M22 / X29)
 
-**Status (15 Nov, 23:50):** working. New structural result for (R) (hand proof, to be written in theorem.md):
-Lemma S + Proposition R1 below reduce "R(L) for all L" to ONE finite statement R*(9) at stage 9 (two level-3
-identities). R*(9) confirmed on the slice (1,1,1,2,1) mod 32003; exact parametric elimination over Q in progress
-(a = 1, (h,s,omega) free: core of 24 equations in 4 kernel variables built in 4 s).
+**Status (16 Nov, 00:10):** theorem.md written (Theorems 1, 2; Lemma S, S', R1, R2, K, N; Lemma 1G for pressure), all
+with hand proofs and symbolic checks (lemmaS_check.py: Parts A, C, D and B(m=5) pass, B(m=6) running; lemma1g_check.py:
+ALL OK). (R) for all L is reduced to the single stage-9 statement (R*). (R*) holds on 83 fixed second jets at two primes
+and, at a = 1, on the WHOLE helical hypersurface ((h,s) free, pivot loci included) mod 32003; more a and the second prime
+running (rstar_batch.sh). (B): the cluster's exceptional axis points are complex (h = +-i/2, omega = h); the pivot lines
+of the axis plane and the umbilic line a = 1, h = 0 are unit mod 32003. Cluster jobs: cluster/README.md (ASK posted).
+Still to write: result.md. Open: (P), (B), (R*) for all real second jets (parametric, cluster).
 
 ## Setting (as M22)
 E: Delta chi = 0, div u = 0, [u, grad chi] = 0, u.grad chi = 1; sigma(x,y,z) = (x,-y,-z), chi odd, u anti-invariant,
@@ -52,3 +55,32 @@ Du = [[0,r,ah+k],[t,0,0],[-ah-k,0,0]], s = (r+t)/2, F' = 2k, grad G = g(e_y - a 
 1. theorem.md (setting, Lemma S, Prop R1, R*(9), the theorem and its proof, gaps).
 2. R*(9): finish the exact elimination at a = 1, then a free; else cluster jobs.
 3. (B): cluster jobs for missing loci; structure.  4. (P): cluster job specs.  5. Pressure Lemma 1.
+
+## Round 3 (16 Nov, 23:30-00:10): orchestrator's cluster results, pivot loci, (R*) on the hypersurface
+- ORCH: B(9) on the axis plane a = 0, (h, omega) free, is NOT unit at both primes: exactly two points. Identified here:
+  h = +- i/2, omega = h (i.e. r = h, t = -h; 4h^2 + k^2 = 0, W = 0): complex only. Check: line a = 0, h = 44909 (= i/2 mod
+  65521), omega free: msolve -g 2 gives omega = 44909 with all kernel coordinates determined (runs/a0_hI.txt). ORCH's
+  full basis at 32003 confirms omega - h and h^2 + 1/4. The theorem never uses a = 0 (theorem.md Sec. 4, remark 2).
+- Pivot loci of that job (factors h and 5h - omega): lines a = 0, h = 0 (omega free) and a = 0, omega = 5h (h free):
+  unit for both tests at 32003 (bline_probe.py with --relations; 1-2 s). Umbilic line a = 1, h = 0, omega free, all
+  kernel coordinates free, no pivot guard: unit for both tests at 32003 (106 s, 322 s).
+- (R*) sweep (rstar_sweep.py): 83 second jets (23 special + 20 random off + 40 random on the hypersurface, incl. a = 0
+  and h = 0), p = 32003 and 65521: (R*) holds on all (off: no jet at all; on: both targets in the radical).
+- Exact over Q at a = 1 (rpar_core.py, rpar_r1.py, rpar_branch.py, rpar_onphi.py): core 24 equations in
+  (h,s,omega; z = k3v3, k3v1, k4v2, k5v1). chi_xxz = h^2 - h + r + 2 (no free variable), so target_xxz = -Phi;
+  k chi_xxy - 2h(h^2+1) = 2z - (2h-1) Phi. Level-7 relation: h L1 L2 k3v1 + B1(z) = 0 with
+  L1 = 8 h z + Phi (4r + 4h^2 - 1), B1(0) = s h Phi (68 terms); L1 divides the coefficients of k4v2, k5v1 in all other
+  equations. On Phi = 0 EVERY core equation is divisible by z (exact), and the cofactor system with guards s, z, h,
+  3h - s != 0 is the unit ideal mod 32003 (65 s): on the whole a = 1 hypersurface the only W-line jets with s != 0
+  have z = 0, the helicoid value. Pivot loci on it: s = 3h (unit, with guard h) and h = 0 (unit): done mod 32003.
+  Without the pivot guards the cofactor system is not unit (spurious solutions at h = 0 from the pseudo-elimination).
+- The generated job Rs_hsw_a1 (cluster/gen_rstar.py --test xxy --onphi --pseudo all) is [1] in 106 s / 0.7 GB locally;
+  batch for a = 1, 2, 1/2, -3, 5/3 at 65521 and 32003 running (runs/rstar_batch_xxy.txt).
+- msolve must NOT be run under `ulimit -v` (it reserves virtual memory; it then exits silently with an empty answer).
+- 4-parameter build over Q (a,h,s,omega): 56 equations, 23 active variables, 113658 terms in 79 s; M22's full
+  pseudo-elimination blows up (3.7 M terms at the 9th pivot; stopped). gen_rstar.py --pseudo monomial avoids it.
+
+## Round 4: pressure (theorem.md Sec. 8)
+- Lemma 1G: M22's Lemma 1 for any divergence-free B with the parity structure (L'); conclusion c * kappa_l = 0,
+  kappa_l = e_x.(B.grad)B/|B|^2. Vacuum: F'/(2F). Force balance: P'/F, P = p + F/2. With pressure the element of V(B)
+  is v = u/a(p), a'/a = (C'-D)/C. Proposition 2P, Corollary 3P. Checked: lemma1g_check.py (ALL OK).
