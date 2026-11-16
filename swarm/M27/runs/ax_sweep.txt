@@ -96,3 +96,8 @@
 (ii) p=65521 (h0,g0)=(31174,-498784) s0=0: base:non-unit, length of basis:      3; s1:UNIT [1]; Uim0:UNIT [1]; Uim1:UNIT [1]; Ure0:UNIT [1]; Ure1:UNIT [1];
 (ii) p=65521 (h0,g0)=(34347,-549552) s0=0: base:non-unit, length of basis:      3; s1:UNIT [1]; Uim0:UNIT [1]; Uim1:UNIT [1]; Ure0:UNIT [1]; Ure1:UNIT [1];
 ## sweep done 14:48
+(ii) p=32009 (h0,g0)=(2299,-36784) s0=0: base:non-unit, length of basis:      3; s1:UNIT [1]; Uim0:UNIT [1]; Uim1:UNIT [1]; Ure0:UNIT [1]; Ure1:UNIT [1];
+(ii) p=32009 (h0,g0)=(29710,-475360) s0=0: base:non-unit, length of basis:      3; s1:UNIT [1]; Uim0:UNIT [1]; Uim1:UNIT [1]; Ure0:UNIT [1]; Ure1:UNIT [1];
+(ii) p=32009 (h0,g0)=(3293,-26344) s0=0: base:non-unit, length of basis:      3; s1:UNIT [1]; Uim0:UNIT [1]; Uim1:UNIT [1]; Ure0:UNIT [1]; Ure1:UNIT [1];
+(ii) p=32009 (h0,g0)=(28716,-229728) s0=0: base:non-unit, length of basis:      3; s1:UNIT [1]; Uim0:UNIT [1]; Uim1:UNIT [1]; Ure0:UNIT [1]; Ure1:UNIT [1];
+## sweep done 15:07

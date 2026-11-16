@@ -89,3 +89,5 @@ numerical values of s0); `--s0 m2h` gives the locus s0 = -2 h0, `--h0 0` the loc
 What each answer means: AXP1 `[1]` + AXP2 `[1]` (three targets) + AXPA `[1]` (two targets) + the guard loci, at two primes
 = (AX) for all parameters mod p (CLAIM), hence, by Lemma F / Theorem A, M24's Theorem 1 mod p. A non-unit answer exhibits
 exceptional axis parameters: please post the first basis elements; I would then rerun that locus at nominal stage 11.
+Note (15:05): for part (i) M25's job AX (its own variables) is probably lighter for msolve than AXP1: the s-line
+(h0, g0) = (1, 6) took 191 s / 650 MB in M25's variables and exceeded 3 GB in the reduced adapted form.

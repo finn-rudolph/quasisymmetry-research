@@ -9,7 +9,8 @@
   (AX) = (i) s(x0) = 0; (ii-a) then U(x0) = 0; (ii-b) then s'(x0) = U'(x0) = 0  (nominal stage 10; adapted variables s_j, n_j, a_j).
 - (AX) evidence, all mod p (CLAIM): slices: (i) 30 x 2 primes + guard locus; (ii) 13 pairs (10 at two primes), incl. special
   values. PARAMETRIC: (ii-b) with (h0,g0) symbolic: [1] at stage 9 off the guards g0, h0, 16h0+g0, 8h0+g0, C3; loci h0 = 0,
-  8h0+g0 = 0, C3 = 0: [1]; locus 16h0+g0 = 0 at stage 10: msolve needs > 2 GB (running with 3 GB / cluster job AXPA).
+  8h0+g0 = 0, C3 = 0: [1]; locus 16h0+g0 = 0 at stage 10: target s1 [1] (2.3 GB), then target s2 [1] with s1 = 0 added;
+  guard points on slices. So (ii-b) is decided mod p for ALL (h0, g0), g0 != 0.
   (ii-a): reduced system generated locally (ax9_post.py: 25 conditions, 11 variables, guards g0, h0, 8h0+g0), msolve needs the
   cluster (job AXP2). (i): M25's job AX + AXP1 on the cluster.
 - Other: (U), (S) decided by levels 1, 3 alone at nominal stage 11 (slices); umbilic hidden condition C8 exact (32799 terms;
@@ -130,3 +131,10 @@ fx*.py (Lemma F). msolve only via msrun.sh from the plain shell; kill processes 
 - 14:55 xu_exactQ.py: exact-Q check of (AX)(ii-a) in the (chi,u) jet model at the second jet (0,1,1,-2,2), stage 10
   (39 equations, 9 variables; Singular std over Q, then powers of alpha in the ideal and lifts; verify mode checks the
   identities with python-flint): Singular running since 14:50 (runs/xuQ.sing -> runs/xuQ.out).
+- 15:05 s-line (1,6,s0) of part (i) in the reduced adapted form: msolve killed at 3.1 GB after 311 s (M25's variables did the
+  same line in 191 s / 650 MB: for part (i) M25's job AX is the better formulation; AXP1 may need much memory).
+  So locally: parametric (ii-b) done; parametric (ii-a) and (i) only through the cluster.
+- 15:10 (ii-b) on the line 16h0+g0 = 0, stage 10, p = 65521: with the proved relation s1 = 0 added, target s2: [1] in 2 s.
+  Same at 32009 and the guard points at 32009: running (runs/ax9Aq_L10_msolve.txt, runs/ax_sweep.txt).
+- 15:10 Line 16h0+g0 = 0 at 32009: s1 [1] (150 s), s2 [1] with s1 = 0; guard points at 32009 (h0 = +-2299 on that line,
+  +-3293 on 8h0+g0 = 0): slices decided. (ii-b) is complete at BOTH primes for all (h0, g0), g0 != 0.

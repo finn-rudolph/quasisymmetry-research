@@ -38,7 +38,7 @@ the crossing) still needs (P_G), (U), (S), (S0), (R*) as in M24 / M26.
 | (AX)(ii) on slices: s(x0) = 0 => s_1 = U_0 = U_1 = 0 | (h, g) fixed | nominal stage 10: conditions consistent and ALL of s_1..s_6, U_0..U_5 in the radical on (3,5), (1,6), (-1,-6), (2,10), (5,-3); the five targets on 13 more pairs incl. h = 0, 16h + g = 0, 8h + g = 0, g = 4h and four guard points (10 pairs at two primes). Not at stage 9. With levels <= 3 alone: not forced, even at stage 13 on special a-jets | `ax1_axis_orders.py`, `ax1_run.sh`, `ax_sweep.sh`, `runs/ax_slices_L10.txt`, `runs/ax_sweep.txt` |
 | same in the adapted variables | (h, g) = (1, 6) | the stage-10 ideal IS the linear ideal (s_1..s_6, n_2..n_7): the symmetric jets, reduced | `ax3_adapted.py` |
 | (AX)(ii-a) in the independent (chi, u) jet model (X29 exporter, no line conditions) | 3 axis-type zero-strain second jets, two primes | Killing 2-jet (alpha_y, alpha_z) in the radical at stage 10, not at stage 9: same answers and stages as M25's engine | `xu_point_s0.py`, `runs/xu_point_s0.txt` |
-| **(AX)(ii-b), both parameters (h, g) symbolic** | two parameters | one unknown s_2 after linear elimination; `[1]` at nominal stage 9 at 65521 and 32009 off the guards g, h, 16h + g, 8h + g, C3 = 192h^3 - 72h^2 g - 17hg^2 - g; loci h = 0, 8h + g = 0, C3 = 0: decided (both primes); line 16h + g = 0 at stage 10: target s_1 `[1]`, target s_2 beyond 3 GB (cluster AXPA); guard points: slices | `ax8_lazy.py`, `axb_loci.sh`, `ax9_post.py`, `runs/axb_loci.txt` |
+| **(AX)(ii-b), both parameters (h, g) symbolic** | two parameters | one unknown s_2 after linear elimination; `[1]` at nominal stage 9 at 65521 and 32009 off the guards g, h, 16h + g, 8h + g, C3 = 192h^3 - 72h^2 g - 17hg^2 - g; loci h = 0, 8h + g = 0, C3 = 0: decided (both primes); line 16h + g = 0 at stage 10: target s_1 `[1]`, then target s_2 `[1]` with s_1 = 0 added (both primes); guard points: slices (both primes). So (ii-b) is decided for ALL (h, g), g != 0, at two primes | `ax8_lazy.py`, `axb_loci.sh`, `ax9_post.py`, `runs/axb_loci.txt` |
 | (AX)(i) on slices: s(x0) != 0 impossible | (h, g, s) fixed | unit at nominal stage 10: 30 triples x 2 primes, 4 triples on the locus s = -2h x 2 primes (and M25: (3,5,7), the s-line at (3,5)); exact over Q at (1, -2, 3/2) by X29 (reproduced by the engine) | `ax_sweep.sh`, `runs/ax_sweep.txt` |
 | (U) with LEVELS 1, 3 ONLY | (a, g, s) fixed, 4 slices x 2 primes | solution set of dimension 2, 1, 0 at nominal stages 8, 9, 10; EMPTY at stage 11 | `u3_umb_dim.py`, `runs/sweep_ml3.txt` |
 | (S), non-symmetric sub-branch, LEVELS 1, 3 ONLY | (h, a, g) = (6, 20, 29) | unit at nominal stage 11 | `s2_s0a.py` |
@@ -81,8 +81,8 @@ Bezout certificate over Q is realistic there; (i) and (ii-a) are of the size of 
 
 ## 5. Open
 
-1. (AX) for all real (h, g, s), g != 0. Status mod p: part (ii-b) decided with both parameters symbolic (two primes) except
-   the line 16h + g = 0 (target s_2, cluster job AXPA); parts (ii-a) and (i): slices only so far; reduced parametric system
+1. (AX) for all real (h, g, s), g != 0. Status mod p: part (ii-b) decided with both parameters symbolic, guard loci and
+   guard points included, at 65521 and 32009; parts (ii-a) and (i): slices only so far; reduced parametric system
    for (ii) generated (`ax9_post.py`), msolve on the cluster (AXP2, AXP1; M25's AX for (i)); guard loci g, h, 8h + g of
    AXP2 and h, 2h + s of AX to be run afterwards (one- and two-parameter runs, listed in `cluster/README.md`).
    Then a characteristic-zero certificate (Section 4, last paragraph).

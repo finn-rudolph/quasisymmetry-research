@@ -223,7 +223,9 @@ parameters symbolic already at nominal stage 9 (Section 4); (i) and (ii-a) need 
   So, mod p and for generic (h, g): s(x0) = 0 and U(x0) = 0 already imply the hypothesis of Lemma F.
   Both primes (65521, 32009) for the generic part and the loci h = 0, 8h + g = 0, C3 = 0 (`axb_loci.sh`, `runs/axb_loci.txt`);
   the sub-guard points on the guard lines (four points mod 65521) are decided on slices. On the line 16h + g = 0 at stage 10
-  (`ax9_post.py --n2zero 1 --g0 '*-16'`): target s_1 `[1]`; target s_2 exceeded 3 GB (cluster job AXPA).
+  (`ax9_post.py --n2zero 1 --g0 '*-16'`): target s_1 `[1]` (149 s, 2.3 GB); then, with the relation s_1 = 0 added to the
+  system, target s_2 `[1]` (2 s); same at 32009, where the guard points are decided on slices too. So this sub-case is decided
+  for ALL (h, g) with g != 0, at both primes.
 - Independent model: in the (chi, u) jet model of X29 / M22 (`xu_point_s0.py`, a copy of M22's `point_s0.py`; no line
   conditions) the Killing 2-jet (alpha_y = alpha_z = 0, i.e. U(x0) = 0) lies in the radical at stage 10 over the axis-type
   zero-strain second jets (0,1,1,-2,2), (0,-1,1,2,-2) (p = 32003) and (0,2,1,-3,3) (p = 65521), and not at stage 9
