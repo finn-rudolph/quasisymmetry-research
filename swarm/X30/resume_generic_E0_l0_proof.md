@@ -166,8 +166,11 @@ Fraction arithmetic, independently of the producer's FLINT arithmetic.
 The complete work requires no msolve result and is unaffected by the
 large-integer input-reader defect documented elsewhere in X30.
 
-The E=0,L!=0 chart remains a separate problem. Its safe modular unit
-reports are not used in this proof. The Zhat=0 intersection belongs to
-the separate Z=0 chart. Lower D1,D2,D3 exceptions likewise retain their
-own proofs. Formal compatibility does not supply an exact spatial
-equilibrium or a general no-existence theorem.
+The complementary E=0,L!=0 chart is now separately excluded by
+`resume_generic_E0_main_proof.md` and its complete independent audit.
+Together the two proofs exclude the entire E=0 chart on g0!=0; no
+uncertified solver report is used in either conclusion. The Zhat=0
+intersection belongs to the separate Z=0 chart. Lower D1,D2,D3
+exceptions likewise retain their own proofs. Formal compatibility
+does not supply an exact spatial equilibrium or a general
+nonexistence theorem.
