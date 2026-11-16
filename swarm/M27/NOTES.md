@@ -68,3 +68,15 @@ background. msolve only via swarm/M27/msrun.sh from the plain shell. Never pkill
   nothing at stages 9, 10 (the start needs level 5).
 - 11:35 ax2_par.py --h0 sym --g0 5 --s0 0: generated in 40 min (stage 9 slow): 26 conditions (<= 3038 terms), variables
   (h0,k1,h1,k2,h3,g1,g2,g4,g5,gd), only guard h0; inputs runs/ax2h_L10_*.ms.
+- 11:50 Lemma F confirmed by M25's pointwise engine (independent code path), adapted variables, LEVELS <= 3 only, start (H_2)
+  imposed (ax3_adapted.py --maxlevel 3 --start2 1): (h0,g0) = (1,6): the ideal at nominal stage L = 9, 10, 11 is the linear
+  ideal (s_2..s_(L-4), n_4..n_(L-3)); (0,5) [h(x0) = 0]: (s_2..s_(L-5), nr_4..nr_(L-3), ni_4..ni_(L-4), s_(L-4) + (L-3) ni_(L-3)),
+  exactly the relation 2 sig_1 = -(j+2) n_i of the proof before its last step.
+- 11:55 Parametric (AX) attempts, local: M25's variables with h symbolic (ax2_par.py; generation 40 min): msolve > 3 GB after
+  177 s (killed). Adapted variables (ax4_adapted_par.py): (h0,g0) symbolic generated in 40 s (55 conditions <= 9030 terms,
+  degree <= 15, 26 variables, 4.1 MB): cluster job AXA (cluster/README.md, ASK posted 11:50). s symbolic at (1,6): msolve
+  2.4 GB after 217 s, stopped (M25 has this line in its variables). Linear elimination with parameter-only pivots
+  (--elim 1; guards 8h0+g0, h0, ...) reduces a slice to 8 variables (a2..a6; s1, nr2, nr3), 24 conditions (<= 384 terms),
+  but with (h0,g0) symbolic the substitutions exceed 2 GB at stage 8 (stopped).
+- 12:00 ax_sweep.sh running: both parts of (AX) on 10 slices incl. special values (h0 = 0, 16h0+g0 = 0, 8h0+g0 = 0, g0 = 4h0),
+  two primes -> runs/ax_sweep.txt.

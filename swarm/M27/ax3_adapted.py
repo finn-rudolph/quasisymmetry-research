@@ -16,6 +16,8 @@ ap.add_argument('--s0', default='0')            # integer or 'sym'
 ap.add_argument('--tag', default='ax3')
 ap.add_argument('--show', type=int, default=0)
 ap.add_argument('--elim', type=int, default=0)
+ap.add_argument('--maxlevel', type=int, default=10**6)
+ap.add_argument('--start2', type=int, default=0)     # 1: impose s1 = 0, n2 = n3 = 0 (hypothesis of Lemma F)
 A = ap.parse_args()
 p, L = A.p, A.L
 half = pow(2, -1, p)
@@ -36,6 +38,8 @@ a = a[:T + 1]
 mre = [one, E.c(-1)] + [g['nr%d' % i] for i in range(2, T + 1)]
 mim = [zero, pim] + [g['ni%d' % i] for i in range(2, T + 1)]
 s = [s0] + [g['s%dv' % i] for i in range(1, NK)]
+if A.start2:
+    s[1] = zero; mre[2] = mre[3] = zero; mim[2] = mim[3] = zero
 def mul(x, y, n=T):
     return E.xs_mul(x, y, n)
 def add(x, y, c=1):
@@ -66,6 +70,7 @@ for j in range(1, L - 2):
     E.val['a%d' % j] = a[j] * (factorial(j) % p)
     E.val['g%d' % j] = gg[j] * (factorial(j) % p)
 E.core = [v for v in ev if v != 'tt']
+E.max_level = A.maxlevel
 t0 = time.time()
 def desc(f):
     dg = dict(zip(E.names, f.degrees()))

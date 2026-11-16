@@ -3,6 +3,7 @@ integer or 'sym'.  M25's parametric engine (pjet2.Eng2; pivots that are polynomi
 units = guards and printed).  Exports
    runs/<tag>_L<L>_base.ms            conditions + guard (unit ideal expected when s0 != 0)
    runs/<tag>_L<L>_<target>.ms        Rabinowitsch inputs for the targets s_1, U_re0, U_im0, U_re1, U_im1 (when s0 = 0)
+--s0 m2h: s0 = -2 h0 (a parameter guard locus of M25's job AX; base expected unit).
 Run msolve on them with msrun.sh (from the plain shell)."""
 import sys, time, argparse
 from m27lib import *
@@ -29,10 +30,15 @@ if 'g0' in sym:
     units.append(('zg', lambda g, E: g['g0']))
 if 's0' in sym:
     units.append(('zs', lambda g, E: g['s0']))
+if spec['s0'] == 'm2h' and 'h0' in sym:
+    units.append(('zh', lambda g, E: g['h0']))
 E = Eng2(p, A.L, num, [n for n in sym if n != 's0'], core, units, extra_vars=['s0', 'gd', 'tt'] + spare, verbose=True)
 E.params = list(sym)
 E.spare_z = list(spare); E.auto_guard = A.auto; E.auto_guard_params_only = True
-s0 = E.gen['s0'] if 's0' in sym else E.c(int(spec['s0']))
+if spec['s0'] == 'm2h':            # the guard locus s0 = -2 h0 of M25's job AX
+    s0 = E.val['h0'] * (p - 2)
+else:
+    s0 = E.gen['s0'] if 's0' in sym else E.c(int(spec['s0']))
 h0, g0 = E.val['h0'], E.val['g0']
 E.val['a1'] = (s0 * 4 - h0 * 4 + g0) * pow(2, -1, p)          # (E0) at a = 0, k = 1
 print('axis point, parametric: p=%d h0=%s g0=%s s0=%s L=%d' % (p, A.h0, A.g0, A.s0, A.L), flush=True)

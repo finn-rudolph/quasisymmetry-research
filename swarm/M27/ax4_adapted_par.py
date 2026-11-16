@@ -16,6 +16,8 @@ ap.add_argument('--h0', default='sym'); ap.add_argument('--g0', default='sym'); 
 ap.add_argument('--tag', default='ax4')
 ap.add_argument('--elim', type=int, default=0)     # 1: eliminate adapted variables that occur linearly with a pivot in the parameters only (guards)
 ap.add_argument('--auto', type=int, default=24)
+ap.add_argument('--maxlevel', type=int, default=10**6)
+ap.add_argument('--n2zero', type=int, default=0)   # 1: impose n2 = 0 (U(x0) = 0): sub-case j = 1 of (AX)
 A = ap.parse_args()
 p, L = A.p, A.L
 half = pow(2, -1, p)
@@ -34,6 +36,7 @@ for n, v in (('h0', A.h0), ('g0', A.g0)):
 units = [('zg', lambda g, E: g['g0'])] if 'g0' in params else []
 E = Eng2(p, L, num, params, [], units, extra_vars=ev, verbose=False)
 E.spare_z = list(spare); E.auto_guard = A.auto
+E.max_level = A.maxlevel
 g = E.gen
 PARS = set(params) | ({'s0'} if A.s0 == 'sym' else set())
 
@@ -78,7 +81,7 @@ def elim_params_only(order):
     return done
 
 h0, g0 = E.val['h0'], E.val['g0']
-s0 = g['s0'] if A.s0 == 'sym' else E.c(int(A.s0))
+s0 = g['s0'] if A.s0 == 'sym' else (h0 * (p - 2) if A.s0 == 'm2h' else E.c(int(A.s0)))      # m2h: s0 = -2 h0
 zero, one = E.zero, E.one
 a1 = g0 * half - h0 * 2 + s0 * 2
 pim = h0 - g0 * half - s0 * 2
@@ -86,6 +89,8 @@ a = ([zero, a1] + [g['a%dv' % i] for i in range(2, T + 1)])[:T + 1]
 mre = [one, E.c(-1)] + [g['nr%d' % i] for i in range(2, T + 1)]
 mim = [zero, pim] + [g['ni%d' % i] for i in range(2, T + 1)]
 s = [s0] + [g['s%dv' % i] for i in range(1, NK)]
+if A.n2zero:
+    mre[2] = zero; mim[2] = zero
 def mul(x, y, n=T):
     return E.xs_mul(x, y, n)
 def add(x, y, c=1):
@@ -113,7 +118,7 @@ for j in range(1, L - 2):
     E.val['a%d' % j] = a[j] * (factorial(j) % p)
     E.val['g%d' % j] = gg[j] * (factorial(j) % p)
 print('jets built: sizes k %s, g %s (%.1fs)' % ([len(x) for x in k[:L - 1]], [len(x) for x in gg[:L - 2]], time.time() - t0), flush=True)
-E.core = [v for v in ev if v[0] in 'sn' and v != 's0'] if A.elim else []
+E.core = [v for v in ev if v[0] in 'sn' and v != 's0' and not (A.n2zero and v in ('nr2', 'ni2'))] if A.elim else []
 def vkey(n):
     j = int(''.join(ch for ch in n if ch.isdigit()))
     return (-j, n)
@@ -132,6 +137,8 @@ for z, fj in E.units:
     guard = guard * fj
 if A.s0 == 'sym':
     guard = guard * g['s0']
+if A.s0 == 'm2h' and 'h0' in params:
+    guard = guard * g['h0']
 print('GUARDS (units):', [str(fj)[:120] for z, fj in E.units], flush=True)
 base = [f for st, f in conds] + ([guard * g['gd'] - 1] if not guard.is_constant() else [])
 path = os.path.join(RUNS, '%s_L%d_base.ms' % (A.tag, L))
@@ -139,6 +146,8 @@ vs = write_msolve(path, E.names, base, p)
 print('EXPORTED', path, 'variables', len(vs), vs, flush=True)
 if A.s0 == '0':
     for nm in ('s1v', 'nr2', 'ni2', 'nr3', 'ni3'):
+        if A.n2zero and nm in ('nr2', 'ni2'):
+            continue
         tgt = g[nm] if nm not in E.val else E.numerator(E.cnf(E.val[nm]))
         if nm in E.val and nm not in E.core and A.elim:
             print('   target %s was eliminated: its numerator has %d terms' % (nm, len(tgt)))
