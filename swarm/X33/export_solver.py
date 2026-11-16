@@ -337,6 +337,11 @@ def main(argv=None):
             " Random affine sections are restricted exact calculations. Their emptiness "
             "does not certify a dimension upper bound without a genericity argument."
         )
+    branch=data.get('branch')
+    branch_scope=data.get('branch_scope')
+    if branch is not None:
+        scope += (' This is the '+str(branch)+' second-transfer branch: '+str(branch_scope)+
+                  '. Its exclusion alone does not exclude the complementary branch.')
     report = {
         "format": "X33 safe msolve export v1",
         "source_manifest": str(path.relative_to(HERE)),
@@ -349,6 +354,8 @@ def main(argv=None):
         "evidence": ("Exact modular representation, not a solver result or characteristic-zero certificate."
                      if prime else "Exact rational representation, not a solver result."),
         "source_fixed": data.get("fixed", {}),
+        "second_transfer_branch": branch,
+        "second_transfer_branch_scope": branch_scope,
         "requested_fixed": fixed_request,
         "fixed_in_coefficient_field": fixed_serial,
         "variable_order": args.order,

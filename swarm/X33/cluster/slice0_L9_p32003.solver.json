@@ -1,0 +1,83 @@
+{
+  "format": "X33 safe msolve export v1",
+  "source_manifest": "runs/slice0_p32003_L9.json",
+  "source_manifest_sha256": "4a2ef8d785a1a199b8e1969fe0ca7cc550c2d10aa020219ecc62adcbb3cd7867",
+  "source_equation_files": [],
+  "prime": 32003,
+  "stage": 9,
+  "seed": "X24 generic rational Z2",
+  "scope": "Necessary finite-stage MHS conditions over the fixed X24 generic second jet, saturated by W0. The source's constant-pivot lifted model preserves all high-matrix rank strata, so no variable minor guard is required. satChart inverts the constant denominator 480 of the full Z5 chart; it is not X24's 769-minor. No field or toroidal solution is asserted.",
+  "evidence": "Exact modular representation, not a solver result or characteristic-zero certificate.",
+  "source_fixed": {
+    "k3_1": 0,
+    "k3_2": 0,
+    "k3_3": 0,
+    "k3_4": 0,
+    "k3_5": 0,
+    "k3_6": 0,
+    "k3_7": 0,
+    "k3_8": 0,
+    "k3_9": 0
+  },
+  "requested_fixed": {},
+  "fixed_in_coefficient_field": {},
+  "variable_order": "high-first",
+  "variables": [
+    "k5_1",
+    "k4_2",
+    "k4_3",
+    "k4_4",
+    "k4_5",
+    "k4_6",
+    "k4_9",
+    "k4_10",
+    "satW",
+    "satG",
+    "satH",
+    "satChart"
+  ],
+  "model_variables": [
+    "k5_1",
+    "k4_2",
+    "k4_3",
+    "k4_4",
+    "k4_5",
+    "k4_6",
+    "k4_9",
+    "k4_10"
+  ],
+  "variable_count": 12,
+  "model_variable_count": 8,
+  "equation_count": 11,
+  "source_equation_count": 7,
+  "source_zero_equations_dropped": 0,
+  "term_count": 824,
+  "max_degree": 4,
+  "degree_histogram": {
+    "4": 2,
+    "3": 5,
+    "1": 4
+  },
+  "guards": {
+    "W0": "216",
+    "G0": 2,
+    "normalized_strain_numerator_squared": 544,
+    "constant_chart_denominator": 480,
+    "X24_retained_minor": "Not imposed; all high-matrix rank strata retained."
+  },
+  "sections": [],
+  "section_seed": 330033,
+  "stream": {
+    "parts": [
+      {
+        "file": "slice0_L9_p32003.ms",
+        "bytes": 14568,
+        "sha256": "f10b1b0a7a43deb4fbfab2754234728208aa8eedd5186ecd6b61b8ab5b8c0f41"
+      }
+    ],
+    "bytes": 14568,
+    "sha256": "f10b1b0a7a43deb4fbfab2754234728208aa8eedd5186ecd6b61b8ab5b8c0f41",
+    "assembly": "Concatenate parts in the listed order, with no inserted bytes."
+  },
+  "seconds": 0.009
+}

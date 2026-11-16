@@ -244,6 +244,9 @@ chart, providing an independent check that the order truncation used
 by the direct engine omits nothing. The certificate is established
 only when the saved result records
 `full_Model_affine_interpolation_certificate.verified=true`.
+The saved n=6,7,8 summaries now each record this successful certificate:
+all 210 exact rational vector comparisons passed, in approximately
+5.2,7.8,10.9 seconds for the respective levels.
 
 Reproduction, with output saved and the parent coordinating the lane's
 single heavy-process slot:
@@ -315,3 +318,77 @@ component-preserving finite-stage reduction.
 
 No assertion about real roots, formal extensions, smooth solution
 germs, or toroidal flux surfaces follows from the count alone.
+
+## 6. Complementary L=0 branch: a polynomial 27-variable presentation
+
+The complementary branch has a component-preserving presentation with
+30 polynomial equations in 27 variables over Q, before the W saturation
+variable is adjoined. On this branch
+
+```
+a=4b+42,
+W=216-8a+16b=-16b-120.
+```
+
+Thus the geometric guard is `b!=-15/2`. This is a nonempty parameter
+open set; for example a=42,b=0 gives W=-120. No existence of a stage-ten
+jet at that parameter value is implied.
+
+Proof. Start from the 45-equation, 43-variable presentation before
+second-transfer eliminations in Section 5. Its two n=7,8 pressure-tail
+gauges have already been imposed. There are 24 low parameters and 19
+effective higher affine coordinates. Add the branch equation L=0 and
+solve it for the low coordinate a with its constant coefficient one.
+This gives 45 equations in 42 variables, with 23 low parameters and
+the same 19 higher coordinates.
+
+On L=0 the second-transfer rank is exactly five for n=6,7,8. The
+five-square minors in Section 3 are nonzero rational constants on the
+whole branch, including every b. Hence five affine coordinates can be
+solved at each of the three levels using only constant denominators.
+The same triangular-by-level argument as in Section 5 shows that these
+are reversible operations on the entire branch; the surviving lower
+junk does not alter the coefficient matrices for the subsequent
+second-transfer blocks. No extra nonconstant minor guard is needed.
+Fifteen variable/equation eliminations give
+
+```
+42-15=27 variables,
+45-15=30 retained equations.                        (5)
+```
+
+The higher-coordinate count can be checked separately. The level-six
+junk retains two directions on L=0, one pressure tail and the additional
+direction v6. The level-seven and level-eight junk each retain two
+directions before gauges, and one additional direction after removing
+their pressure tails by c6=c7=0. Thus there are
+
+```
+23 low parameters + 2 level-six + 1 level-seven + 1 level-eight = 27.
+```
+
+The unreduced constant-pivot model is polynomial. Substitution of
+a=4b+42 is polynomial, and each new affine solve has a matrix inverse
+given by its polynomial adjugate divided by a nonzero rational constant.
+The resulting 30 equations are therefore polynomial over Q, unlike the
+generic off-L presentation which may have powers of L in denominators.
+Adjoining `sW*(-16b-120)-1=0` gives a guarded polynomial presentation
+with **28 variables and 31 equations**. This is the reason for a possible
+27-versus-28 count: 27 counts the physical finite-jet core coordinates;
+28 also counts the one Rabinowitsch guard coordinate. Fixed nonzero
+constant guards have uniquely determined inverse coordinates and may
+be omitted by exact substitution.
+
+These counts describe a presentation, not dimension or independence.
+The branch equation L=0 may already hold on a component of the stage-ten
+zero set. This does not change the argument: add L=0 and solve it for a
+regardless of whether it was implied by some prior equations. Earlier
+generators may then become zero or redundant; retaining them still
+gives the 30-equation presentation in (5), and removing them can only
+shorten it. Likewise further reversible eliminations may reduce the
+variable count, but none are assumed here.
+
+The disjoint union of this L=0 branch and the L!=0 branch covers the
+entire W!=0 finite-stage problem over the fixed second jet. Neither
+branch has been decided by this reduction theorem. It establishes
+no field, formal continuation, or compact nested tori.

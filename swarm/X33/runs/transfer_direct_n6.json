@@ -90,7 +90,26 @@
     6
   ],
   "selected_five_determinant_on_divisor": "-319365178195968",
-  "full_Model_exact_Q_finite_difference_check": true,
-  "seconds": 0.38,
+  "full_Model_affine_interpolation_certificate": {
+    "verified": true,
+    "field": "Q",
+    "affine_parameters": [
+      "k3_1",
+      "k3_2",
+      "k3_3",
+      "k3_4",
+      "k3_5",
+      "k3_6",
+      "k3_7",
+      "k3_8",
+      "k3_9"
+    ],
+    "points": "origin and each of the nine unit coordinate vectors",
+    "point_count": 10,
+    "junk_response_directions": 7,
+    "exact_vector_comparisons": 70,
+    "degree_argument": "High variation starts at weight n-1; rows have weight <=n+1. Coupling depends only on Z3 and is affine in its nine parameters. Responses are constant."
+  },
+  "seconds": 5.21,
   "limits": "No symbolic-n assertion. Selected minors and exact polynomial identities determine only their stated rank patches."
 }

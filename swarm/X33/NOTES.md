@@ -161,3 +161,24 @@ and the requested referee sections. No new existence or exclusion claim yet.
  70 exactQ checks per level. This uses proven affinity to check identities,
   not random numerical sampling. Cluster request remains posted; no X33
   submission/result yet listed in ORCH/cluster/JOBS.md at last read.
+
+## Round 7: executable branch reductions
+
+- All210 exactQ affine-interpolation comparisons passed (70 for eachn6/7/8).
+  These are exhaustive for the affine third-jet operator, not random tests.
+  `runs/transfer_direct_all.txt` and updated direct-transfer certificates.
+- ComplementaryL0 branch has a polynomial30eq/27var presentation before
+  saturation (23low+4affine higher), proved in direct_transfer_theorem.md Sec6.
+- `localized_model.py` implements both branches with determinant/adjugate
+  identities checked at every elimination. NonzeroL uses ell,ivell and
+  explicit ell*ivell-1; zeroL permits only constant inverses. All other
+  equations retained. An unrecognized pivot stops with a partial checkpoint.
+- First nonzeroL stage8 smoke passed: pivot19099*ell mod32003,6eliminations,
+ 7 remaining equations,5509terms;87.3s. Replacing Python termwise
+  substitutions by exact FLINT composition reduced same smoke to15.0s.
+- Further normalization uses polynomial remainder modulo the monic singleton
+  Groebner basis(ell*ivell-1), exactly the same canonical Laurent reduction.
+  A full nonzeroL stage10 export is now running,300s/4GB, log
+  `runs/localized_full_p32003.txt`; no solver launched for it yet.
+- A bounded F4 stage9 dimension probe on k3=0 timedout30s as well (degree17),
+  no dimension inference. No further undirected stage9 basis runs planned.

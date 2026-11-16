@@ -1,0 +1,36 @@
+MATRIX 6 {"first_rank": 6, "next_first_rank": 7, "junk_dimension": 7, "quotient_rows": 8} variables ['k3_6', 'k3_7'] seconds 0.244
+INTERPOLATION 6 point 0 directions 7
+INTERPOLATION 6 point 1 directions 7
+INTERPOLATION 6 point 2 directions 7
+INTERPOLATION 6 point 3 directions 7
+INTERPOLATION 6 point 4 directions 7
+INTERPOLATION 6 point 5 directions 7
+INTERPOLATION 6 point 6 directions 7
+INTERPOLATION 6 point 7 directions 7
+INTERPOLATION 6 point 8 directions 7
+INTERPOLATION 6 point 9 directions 7
+RESULT {"first_rank": 6, "next_first_rank": 7, "junk_dimension": 7, "quotient_rows": 8, "n": 6, "variables": ["k3_6", "k3_7"], "matrix_file": "transfer_direct_n6.matrix.json", "constant_kernel_dimension": 1, "rank_upper_bound": 6, "selected_six_rows": [0, 1, 2, 3, 4, 5], "selected_six_columns": [0, 1, 2, 3, 4, 6], "selected_six_determinant": "-27052109211893760*(k3_6 - 4*k3_7 - 42)", "rank_at_origin": 6, "known_n6_divisor": "k3_6 - 4*k3_7 - 42", "six_minor_divisible_by_known_divisor": true, "six_minor_divisor_quotient": "-27052109211893760", "constant_kernel_on_known_divisor": [["15", "6", "1", "0", "0", "0", "0"], ["0", "0", "0", "0", "0", "1", "0"]], "constant_kernel_dimension_on_known_divisor": 2, "pointwise_rank_upper_bound_on_known_divisor": 5, "explicit_kernel_on_known_divisor": [[0, 0, 0, 0, 0, 1, 0], [15, 6, 1, 0, 0, 0, 0]], "rank_over_function_field_on_known_divisor": 5, "selected_five_rows": [0, 1, 2, 3, 4], "selected_five_columns": [0, 1, 3, 4, 6], "selected_five_determinant_on_divisor": "-319365178195968", "full_Model_affine_interpolation_certificate": {"verified": true, "field": "Q", "affine_parameters": ["k3_1", "k3_2", "k3_3", "k3_4", "k3_5", "k3_6", "k3_7", "k3_8", "k3_9"], "points": "origin and each of the nine unit coordinate vectors", "point_count": 10, "junk_response_directions": 7, "exact_vector_comparisons": 70, "degree_argument": "High variation starts at weight n-1; rows have weight <=n+1. Coupling depends only on Z3 and is affine in its nine parameters. Responses are constant."}, "seconds": 5.21, "limits": "No symbolic-n assertion. Selected minors and exact polynomial identities determine only their stated rank patches."}
+MATRIX 7 {"first_rank": 7, "next_first_rank": 8, "junk_dimension": 7, "quotient_rows": 13} variables ['k3_6', 'k3_7'] seconds 0.336
+INTERPOLATION 7 point 0 directions 7
+INTERPOLATION 7 point 1 directions 7
+INTERPOLATION 7 point 2 directions 7
+INTERPOLATION 7 point 3 directions 7
+INTERPOLATION 7 point 4 directions 7
+INTERPOLATION 7 point 5 directions 7
+INTERPOLATION 7 point 6 directions 7
+INTERPOLATION 7 point 7 directions 7
+INTERPOLATION 7 point 8 directions 7
+INTERPOLATION 7 point 9 directions 7
+RESULT {"first_rank": 7, "next_first_rank": 8, "junk_dimension": 7, "quotient_rows": 13, "n": 7, "variables": ["k3_6", "k3_7"], "matrix_file": "transfer_direct_n7.matrix.json", "constant_kernel_dimension": 1, "rank_upper_bound": 6, "selected_six_rows": [0, 1, 2, 3, 4, 5], "selected_six_columns": [0, 1, 2, 3, 4, 6], "selected_six_determinant": "-35505893340610560000*(k3_6 - 4*k3_7 - 42)", "rank_at_origin": 6, "known_n6_divisor": "k3_6 - 4*k3_7 - 42", "six_minor_divisible_by_known_divisor": true, "six_minor_divisor_quotient": "-35505893340610560000", "constant_kernel_on_known_divisor": [["21", "7", "1", "0", "0", "0", "0"], ["0", "0", "0", "0", "0", "1", "0"]], "constant_kernel_dimension_on_known_divisor": 2, "pointwise_rank_upper_bound_on_known_divisor": 5, "explicit_kernel_on_known_divisor": [[0, 0, 0, 0, 0, 1, 0], [21, 7, 1, 0, 0, 0, 0]], "rank_over_function_field_on_known_divisor": 5, "selected_five_rows": [0, 1, 2, 3, 4], "selected_five_columns": [0, 1, 3, 4, 6], "selected_five_determinant_on_divisor": "-59880970911744000", "full_Model_affine_interpolation_certificate": {"verified": true, "field": "Q", "affine_parameters": ["k3_1", "k3_2", "k3_3", "k3_4", "k3_5", "k3_6", "k3_7", "k3_8", "k3_9"], "points": "origin and each of the nine unit coordinate vectors", "point_count": 10, "junk_response_directions": 7, "exact_vector_comparisons": 70, "degree_argument": "High variation starts at weight n-1; rows have weight <=n+1. Coupling depends only on Z3 and is affine in its nine parameters. Responses are constant."}, "seconds": 7.784, "limits": "No symbolic-n assertion. Selected minors and exact polynomial identities determine only their stated rank patches."}
+MATRIX 8 {"first_rank": 8, "next_first_rank": 9, "junk_dimension": 7, "quotient_rows": 19} variables ['k3_6', 'k3_7'] seconds 0.511
+INTERPOLATION 8 point 0 directions 7
+INTERPOLATION 8 point 1 directions 7
+INTERPOLATION 8 point 2 directions 7
+INTERPOLATION 8 point 3 directions 7
+INTERPOLATION 8 point 4 directions 7
+INTERPOLATION 8 point 5 directions 7
+INTERPOLATION 8 point 6 directions 7
+INTERPOLATION 8 point 7 directions 7
+INTERPOLATION 8 point 8 directions 7
+INTERPOLATION 8 point 9 directions 7
+RESULT {"first_rank": 8, "next_first_rank": 9, "junk_dimension": 7, "quotient_rows": 19, "n": 8, "variables": ["k3_6", "k3_7"], "matrix_file": "transfer_direct_n8.matrix.json", "constant_kernel_dimension": 1, "rank_upper_bound": 6, "selected_six_rows": [0, 1, 2, 3, 4, 5], "selected_six_columns": [0, 1, 2, 3, 4, 6], "selected_six_determinant": "-6959155094759669760000*(k3_6 - 4*k3_7 - 42)", "rank_at_origin": 6, "known_n6_divisor": "k3_6 - 4*k3_7 - 42", "six_minor_divisible_by_known_divisor": true, "six_minor_divisor_quotient": "-6959155094759669760000", "constant_kernel_on_known_divisor": [["28", "8", "1", "0", "0", "0", "0"], ["0", "0", "0", "0", "0", "1", "0"]], "constant_kernel_dimension_on_known_divisor": 2, "pointwise_rank_upper_bound_on_known_divisor": 5, "explicit_kernel_on_known_divisor": [[0, 0, 0, 0, 0, 1, 0], [28, 8, 1, 0, 0, 0, 0]], "rank_over_function_field_on_known_divisor": 5, "selected_five_rows": [0, 1, 2, 3, 4], "selected_five_columns": [0, 1, 3, 4, 6], "selected_five_determinant_on_divisor": "-2934167574675456000", "full_Model_affine_interpolation_certificate": {"verified": true, "field": "Q", "affine_parameters": ["k3_1", "k3_2", "k3_3", "k3_4", "k3_5", "k3_6", "k3_7", "k3_8", "k3_9"], "points": "origin and each of the nine unit coordinate vectors", "point_count": 10, "junk_response_directions": 7, "exact_vector_comparisons": 70, "degree_argument": "High variation starts at weight n-1; rows have weight <=n+1. Coupling depends only on Z3 and is affine in its nine parameters. Responses are constant."}, "seconds": 10.862, "limits": "No symbolic-n assertion. Selected minors and exact polynomial identities determine only their stated rank patches."}
