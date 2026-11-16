@@ -146,3 +146,19 @@ checked against X13's W = ranktwo()), `sweep3.py`, `wline_gb.py`, `wline_family.
   (1,5,1,5,1) is unit at 32003, 65521, 103 and non-unit only at 101. Consequence: a parametric certificate for R (and
   possibly B) must be real-algebraic or carry such sum-of-squares guards (as for M18's quadric); added to
   cluster/README.md.
+- The complex locus depends on k as 4 h^2 + k^2 = 0: p = 101, (a,k,t) = (2,1,1): h = 5, 96; (1,2,1): h = 10, 91
+  (`runs/scanwl_101_a2.txt`, `scanwl_101_k2.txt`). More planes with -1 a non-square: p = 103, (a,k,t) = (3,1,2);
+  p = 107, (1/2,1,-3), (-2,1,5), (5,1,0), (7,-1,1/3): no exceptional line (`runs/scanwl_103_a3t2.txt`,
+  `runs/scanwl_107_*.txt`; see the DONE lines).
+- BASE CASE with the Killing-potential coordinates SPECIALISED (`core_kappa.py`; k3v0, k4v0, ... set to random field
+  elements, the low parameters free, pseudo-elimination, msolve with T*(alpha_y + c alpha_z) - 1 and pivot guards):
+    h free (a = r = 1), p = 32003: unit (0.1 s; core in (h, k3v1, k3v3, k4v4));
+    (h, omega) free: unit at a = 1 (p = 32003, 12 s), a = 1/2, a = 0, a = 3 with k = -1 (p = 65521, 3-13 s);
+    (h, omega, k3v0) free: msolve rc -11 after 382 s; (a, h, omega) free: 549659 terms, rc -11 after 307 s (memory).
+  So: for the chosen Killing-potential values, B(9) holds for ALL (h, r) in the algebraic closure off the guard curves
+  (h = 0 and one conic-like curve depending on the chosen values), at each of the four a's. Together with the
+  fixed-slice runs (Killing-potential coordinates free) this bounds the dimension of a possible exceptional set in
+  the 8-dimensional space (a, h, r; k3v0..k7v0) by 5 from the first kind and by 2 from the second kind of slice
+  (generic slices of dimension d meet every component of dimension >= 8 - d): at most 2-dimensional, if at all.
+- The exhaustive F_1009 point scans of two parameter lines for B(9) (`scan_line.py`): see the SCAN DONE lines in
+  `runs/scan_h_1009.txt`, `runs/scan_omega_1009.txt` (slow: about 1.5 s per value).

@@ -1,0 +1,4 @@
+BUILT 52 equations 66.0 s; kappa values {'k3v0': 4403, 'k4v0': 18652, 'k5v0': 27769, 'k6v0': 26289, 'k7v0': 25028, 'k8v0': 2068, 'k9v0': 8359} ; target 32001*k3v1 + 7730*k3v3
+CORE 45 equations, active ['a', 'h', 'omega', 'ia', 'k3v1', 'k3v3', 'k4v4'] terms 549659 degrees up to 40 pivot factors ['a*h^2 + 8806*a + 31998*h + omega', 'h']
+TEST {"stage": 9, "pars": ["1", "1", "1", "1", "-1"], "free": ["a", "h", "omega"], "prime": 32003, "seed": 1, "rc": -11, "seconds": 307.0, "unit": false, "leading": "", "variables": ["T", "G0", "G1", "k4v4", "k3v3", "k3v1", "ia", "omega", "h", "a"], "pivot_factors": ["a*h^2 + 8806*a + 31998*h + omega", "h"]}
+[sw] 12 min since your last sync: update swarm/M22/NOTES.md, then run  swarm/sw sync M22 <TAG> "..."

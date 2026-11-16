@@ -1,0 +1,6 @@
+built 52 equations at prime 107
+progress h < 25 bad [] 35 s
+progress h < 50 bad [] 75 s
+progress h < 75 bad [] 136 s
+progress h < 100 bad [] 184 s
+DONE prime 107 h range 0 107 non-unit lines / slices: [] seconds 206

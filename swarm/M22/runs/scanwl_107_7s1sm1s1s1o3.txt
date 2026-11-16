@@ -1,0 +1,3 @@
+built 52 equations at prime 107
+progress h < 25 bad [] 26 s
+progress h < 50 bad [] 53 s
