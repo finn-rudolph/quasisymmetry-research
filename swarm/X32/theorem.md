@@ -112,3 +112,21 @@ At W=2/3, P=64(K-1/24)^2+4/3>0 for real K. Thus that boundary has no
 real invariant stage-five jet. This is a characteristic-zero real
 exclusion, not a complex/Q-unit-ideal statement and not exclusion of
 the entire fixed second jet. The complement W!=2/3 remains undecided.
+
+## 6. Exact removal of automatic curl rows
+
+`syzygy_reduction.md` proves finite-stage ideal equivalence after omitting
+only E1*_z monomials with positive z exponent, where E1*=F E1 and Q*=F Q.
+The exact identity is
+
+    F div E1* = -Q* + (grad F-grad p).E1*
+      +(FC+F²D)E2 +(F C'+F D+C+F²D')E3.
+
+Since F0=1, induction in Taylor degree reconstructs each omitted z row
+from retained x/y rows and lower equations, dividing only by a positive
+integer <=L. Thus all columns remain free and no branch is localized.
+At stage12 the symbol is174x165, rank154 and genuine cokernel dimension20.
+The exact-Q original-row audit through stage6 and the off-shell reconstruction
+checks at32003/32009 pass (`runs/syzygy_audit.json`). Computational results
+from the smaller generator must still be recorded separately; removing
+redundancy alone is not an exclusion theorem.

@@ -1,0 +1,19 @@
+Z2_PASS
+{"level": 3, "final": false, "rows": 10, "cols": 16, "symbol_rank": 10, "kernel": 6, "equations": 0, "substitutions": 0, "active": 0, "context": 6, "terms": 0, "Xterms": 26, "maxdegree": 0, "seconds": 0.004866600036621094}
+EXPORTED swarm/X32/runs/syzygy_beta0_p32009_L3.json
+{"level": 4, "final": false, "rows": 18, "cols": 25, "symbol_rank": 18, "kernel": 7, "equations": 0, "substitutions": 0, "active": 0, "context": 13, "terms": 0, "Xterms": 87, "maxdegree": 0, "seconds": 0.007935523986816406}
+EXPORTED swarm/X32/runs/syzygy_beta0_p32009_L4.json
+{"level": 5, "final": false, "rows": 30, "cols": 35, "symbol_rank": 28, "kernel": 7, "equations": 0, "substitutions": 2, "active": 0, "context": 18, "terms": 0, "Xterms": 425, "maxdegree": 0, "seconds": 0.02114129066467285}
+EXPORTED swarm/X32/runs/syzygy_beta0_p32009_L5.json
+{"level": 6, "final": false, "rows": 42, "cols": 48, "symbol_rank": 40, "kernel": 8, "equations": 0, "substitutions": 2, "active": 0, "context": 24, "terms": 0, "Xterms": 2718, "maxdegree": 0, "seconds": 0.0490269660949707}
+EXPORTED swarm/X32/runs/syzygy_beta0_p32009_L6.json
+{"level": 7, "final": false, "rows": 60, "cols": 62, "symbol_rank": 54, "kernel": 8, "equations": 4, "substitutions": 2, "active": 16, "context": 30, "terms": 391, "Xterms": 12895, "maxdegree": 4, "seconds": 0.18221020698547363}
+EXPORTED swarm/X32/runs/syzygy_beta0_p32009_L7.json
+{"level": 8, "final": false, "rows": 76, "cols": 79, "symbol_rank": 70, "kernel": 9, "equations": 8, "substitutions": 2, "active": 22, "context": 37, "terms": 1833, "Xterms": 55679, "maxdegree": 5, "seconds": 0.7633471488952637}
+EXPORTED swarm/X32/runs/syzygy_beta0_p32009_L8.json
+{"level": 9, "final": false, "rows": 100, "cols": 97, "symbol_rank": 88, "kernel": 9, "equations": 18, "substitutions": 2, "active": 28, "context": 44, "terms": 13768, "Xterms": 199911, "maxdegree": 6, "seconds": 3.417337417602539}
+EXPORTED swarm/X32/runs/syzygy_beta0_p32009_L9.json
+{"level": 10, "final": false, "rows": 120, "cols": 118, "symbol_rank": 108, "kernel": 10, "equations": 28, "substitutions": 2, "active": 35, "context": 52, "terms": 45974, "Xterms": 664977, "maxdegree": 7, "seconds": 12.920517921447754}
+EXPORTED swarm/X32/runs/syzygy_beta0_p32009_L10.json
+{"level": 11, "final": false, "rows": 150, "cols": 140, "symbol_rank": 130, "kernel": 10, "equations": 46, "substitutions": 2, "active": 42, "context": 60, "terms": 188828, "Xterms": 1988416, "maxdegree": 8, "seconds": 50.19428610801697}
+EXPORTED swarm/X32/runs/syzygy_beta0_p32009_L11.json

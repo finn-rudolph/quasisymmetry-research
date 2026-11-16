@@ -91,3 +91,22 @@ Run directly:
 
 The generic and r-line generators are still requested. A local30s beta0
 solve is being benchmarked; its status log is `runs/beta0_L12_solve32003.txt`.
+
+## Exact syzygy reduction (preferred alternate generator)
+
+`syzygy_model.py` is now validated (`runs/syzygy_audit.json`) and drops
+only automatic E1_z rows. Its solution scheme is identical to the full
+model: proof `syzygy_reduction.md`. At stage12 the final matrix is174x165
+with rank154, so it directly retains20 genuine conditions instead of50
+raw cokernel rows. All pressure/field/profile columns remain present.
+It saves the final guard jet automatically and avoids enormous intermediate
+snapshots unless `--savejet` is explicitly requested.
+
+    python -B swarm/X32/syzygy_model.py --stage 12 --prime 32003 --pars 1,2,1,1,2,1,3 --tag cluster_syzygy_generic --stop-terms 1000000000
+    python -B swarm/X32/syzygy_model.py --stage 12 --prime 32009 --pars 1,0,-1,0,0,0,0 --tag cluster_syzygy_beta0 --stop-terms 1000000000
+    python -B swarm/X32/syzygy_model.py --stage 12 --prime 32003 --pars 1,2,1,1,2,1,3 --free r --tag cluster_syzygy_rline --stop-terms 1000000000
+
+Use the same `solve_export.py --saturate rank,strain` procedure on each
+final JSON. The raw generic local L11 equation input is complete, but its
+large jet snapshot aborted at4GB; metadata explicitly forbids restoring
+its partial `.jet` chunks. Prefer clean generation to those partial chunks.
