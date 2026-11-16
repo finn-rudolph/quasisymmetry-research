@@ -1,0 +1,642 @@
+[
+ {
+  "pars": [
+   "1",
+   "1",
+   "1",
+   "1",
+   "1"
+  ],
+  "unit": true,
+  "rc": 0,
+  "seconds": 0.22,
+  "equations": 27,
+  "active": 4,
+  "leading": "[1]:"
+ },
+ {
+  "pars": [
+   "0",
+   "1",
+   "1",
+   "1",
+   "1"
+  ],
+  "unit": false,
+  "rc": 0,
+  "seconds": 0.15,
+  "equations": 39,
+  "active": 6,
+  "leading": "[k3v3^1,k4v0^1,k4v1^1]:"
+ },
+ {
+  "pars": [
+   "0",
+   "1",
+   "1",
+   "2",
+   "1"
+  ],
+  "unit": true,
+  "how": "constant equation during elimination"
+ },
+ {
+  "pars": [
+   "1",
+   "0",
+   "1",
+   "1",
+   "1"
+  ],
+  "unit": true,
+  "rc": 0,
+  "seconds": 0.13,
+  "equations": 21,
+  "active": 1,
+  "leading": "[1]:"
+ },
+ {
+  "pars": [
+   "0",
+   "0",
+   "1",
+   "1",
+   "1"
+  ],
+  "unit": true,
+  "how": "constant equation during elimination"
+ },
+ {
+  "pars": [
+   "2",
+   "1",
+   "1",
+   "1",
+   "2"
+  ],
+  "unit": true,
+  "rc": 0,
+  "seconds": 0.18,
+  "equations": 27,
+  "active": 4,
+  "leading": "[1]:"
+ },
+ {
+  "pars": [
+   "1",
+   "1",
+   "1",
+   "1",
+   "0"
+  ],
+  "unit": true,
+  "rc": 0,
+  "seconds": 0.18,
+  "equations": 27,
+  "active": 4,
+  "leading": "[1]:"
+ },
+ {
+  "pars": [
+   "1",
+   "1",
+   "1",
+   "0",
+   "1"
+  ],
+  "unit": true,
+  "rc": 0,
+  "seconds": 0.17,
+  "equations": 27,
+  "active": 4,
+  "leading": "[1]:"
+ },
+ {
+  "pars": [
+   "0",
+   "2",
+   "1",
+   "2",
+   "0"
+  ],
+  "unit": false,
+  "rc": 0,
+  "seconds": 0.29,
+  "equations": 46,
+  "active": 7,
+  "leading": "[k3v0^1,k3v2^1,k4v0^1,k4v1^1]:"
+ },
+ {
+  "pars": [
+   "0",
+   "1",
+   "1",
+   "1",
+   "-3"
+  ],
+  "unit": false,
+  "rc": 0,
+  "seconds": 0.11,
+  "equations": 46,
+  "active": 7,
+  "leading": "[k3v0^1,k3v2^1,k4v0^1,k4v1^1]:"
+ },
+ {
+  "pars": [
+   "1",
+   "1",
+   "-1",
+   "1",
+   "1"
+  ],
+  "unit": true,
+  "rc": 0,
+  "seconds": 0.17,
+  "equations": 27,
+  "active": 4,
+  "leading": "[1]:"
+ },
+ {
+  "pars": [
+   "1/5",
+   "1",
+   "1",
+   "2",
+   "3"
+  ],
+  "unit": true,
+  "rc": 0,
+  "seconds": 0.02,
+  "equations": 27,
+  "active": 4,
+  "leading": "[1]:"
+ },
+ {
+  "pars": [
+   "3",
+   "-2",
+   "1",
+   "1",
+   "1"
+  ],
+  "unit": true,
+  "rc": 0,
+  "seconds": 0.02,
+  "equations": 27,
+  "active": 4,
+  "leading": "[1]:"
+ },
+ {
+  "pars": [
+   "0",
+   "1",
+   "1",
+   "1",
+   "2"
+  ],
+  "unit": false,
+  "rc": 0,
+  "seconds": 0.03,
+  "equations": 46,
+  "active": 7,
+  "leading": "[k3v0^1,k3v2^1,k4v0^1,k4v1^1]:"
+ },
+ {
+  "pars": [
+   "-4",
+   "-2",
+   "1",
+   "1/4",
+   "1/4"
+  ],
+  "unit": true,
+  "rc": 0,
+  "seconds": 0.02,
+  "equations": 27,
+  "active": 4,
+  "leading": "[1]:"
+ },
+ {
+  "pars": [
+   "3",
+   "-5/4",
+   "1",
+   "-3/2",
+   "0"
+  ],
+  "unit": true,
+  "rc": 0,
+  "seconds": 0.16,
+  "equations": 27,
+  "active": 4,
+  "leading": "[1]:"
+ },
+ {
+  "pars": [
+   "5/4",
+   "-1",
+   "1",
+   "3",
+   "-1"
+  ],
+  "unit": true,
+  "rc": 0,
+  "seconds": 0.16,
+  "equations": 27,
+  "active": 4,
+  "leading": "[1]:"
+ },
+ {
+  "pars": [
+   "2",
+   "3/2",
+   "1",
+   "-2",
+   "0"
+  ],
+  "unit": true,
+  "rc": 0,
+  "seconds": 0.02,
+  "equations": 27,
+  "active": 4,
+  "leading": "[1]:"
+ },
+ {
+  "pars": [
+   "-4/3",
+   "-5/3",
+   "1",
+   "5/4",
+   "1"
+  ],
+  "unit": true,
+  "rc": 0,
+  "seconds": 0.02,
+  "equations": 27,
+  "active": 4,
+  "leading": "[1]:"
+ },
+ {
+  "pars": [
+   "-2/3",
+   "3/4",
+   "1",
+   "1/2",
+   "3"
+  ],
+  "unit": true,
+  "rc": 0,
+  "seconds": 0.03,
+  "equations": 27,
+  "active": 4,
+  "leading": "[1]:"
+ },
+ {
+  "pars": [
+   "1/2",
+   "5/4",
+   "1",
+   "0",
+   "-1/3"
+  ],
+  "unit": true,
+  "rc": 0,
+  "seconds": 0.04,
+  "equations": 27,
+  "active": 4,
+  "leading": "[1]:"
+ },
+ {
+  "pars": [
+   "-5/4",
+   "4",
+   "1",
+   "3",
+   "1/2"
+  ],
+  "unit": true,
+  "rc": 0,
+  "seconds": 0.16,
+  "equations": 27,
+  "active": 4,
+  "leading": "[1]:"
+ },
+ {
+  "pars": [
+   "-1/4",
+   "5",
+   "1",
+   "1",
+   "-1/2"
+  ],
+  "unit": true,
+  "rc": 0,
+  "seconds": 0.17,
+  "equations": 27,
+  "active": 4,
+  "leading": "[1]:"
+ },
+ {
+  "pars": [
+   "2",
+   "-2",
+   "1",
+   "-3",
+   "1"
+  ],
+  "unit": true,
+  "rc": 0,
+  "seconds": 0.17,
+  "equations": 27,
+  "active": 4,
+  "leading": "[1]:"
+ },
+ {
+  "pars": [
+   "0",
+   "1",
+   "1",
+   "1/3",
+   "4"
+  ],
+  "unit": true,
+  "how": "constant equation during elimination"
+ },
+ {
+  "pars": [
+   "0",
+   "1",
+   "1",
+   "0",
+   "1/3"
+  ],
+  "unit": true,
+  "how": "constant equation during elimination"
+ },
+ {
+  "pars": [
+   "3/2",
+   "1/2",
+   "1",
+   "1/3",
+   "0"
+  ],
+  "unit": true,
+  "rc": 0,
+  "seconds": 0.04,
+  "equations": 27,
+  "active": 4,
+  "leading": "[1]:"
+ },
+ {
+  "pars": [
+   "-2",
+   "1",
+   "1",
+   "3",
+   "2"
+  ],
+  "unit": true,
+  "rc": 0,
+  "seconds": 0.04,
+  "equations": 33,
+  "active": 5,
+  "leading": "[1]:"
+ },
+ {
+  "pars": [
+   "1",
+   "-5/3",
+   "1",
+   "-6",
+   "-5"
+  ],
+  "unit": true,
+  "rc": 0,
+  "seconds": 0.02,
+  "equations": 27,
+  "active": 4,
+  "leading": "[1]:"
+ },
+ {
+  "pars": [
+   "1",
+   "2",
+   "1",
+   "-1",
+   "-5/2"
+  ],
+  "unit": true,
+  "rc": 0,
+  "seconds": 0.02,
+  "equations": 27,
+  "active": 4,
+  "leading": "[1]:"
+ },
+ {
+  "pars": [
+   "-1/3",
+   "-5/2",
+   "1",
+   "-4/3",
+   "1"
+  ],
+  "unit": true,
+  "rc": 0,
+  "seconds": 0.02,
+  "equations": 27,
+  "active": 4,
+  "leading": "[1]:"
+ },
+ {
+  "pars": [
+   "4/3",
+   "4/3",
+   "1",
+   "1/3",
+   "1/4"
+  ],
+  "unit": true,
+  "rc": 0,
+  "seconds": 0.02,
+  "equations": 27,
+  "active": 4,
+  "leading": "[1]:"
+ },
+ {
+  "pars": [
+   "-5",
+   "-1/2",
+   "1",
+   "-1/4",
+   "3"
+  ],
+  "unit": true,
+  "rc": 0,
+  "seconds": 0.02,
+  "equations": 27,
+  "active": 4,
+  "leading": "[1]:"
+ },
+ {
+  "pars": [
+   "-2",
+   "-1",
+   "1",
+   "3/4",
+   "-3"
+  ],
+  "unit": true,
+  "rc": 0,
+  "seconds": 0.03,
+  "equations": 27,
+  "active": 4,
+  "leading": "[1]:"
+ },
+ {
+  "pars": [
+   "-3/2",
+   "-4",
+   "1",
+   "5/2",
+   "1/4"
+  ],
+  "unit": true,
+  "rc": 0,
+  "seconds": 0.02,
+  "equations": 27,
+  "active": 4,
+  "leading": "[1]:"
+ },
+ {
+  "pars": [
+   "1",
+   "1",
+   "1",
+   "-3",
+   "0"
+  ],
+  "unit": true,
+  "rc": 0,
+  "seconds": 0.02,
+  "equations": 27,
+  "active": 4,
+  "leading": "[1]:"
+ },
+ {
+  "pars": [
+   "1",
+   "-2",
+   "1",
+   "-2",
+   "-2"
+  ],
+  "unit": true,
+  "rc": 0,
+  "seconds": 0.02,
+  "equations": 27,
+  "active": 4,
+  "leading": "[1]:"
+ },
+ {
+  "pars": [
+   "-5",
+   "-2/3",
+   "1",
+   "5/2",
+   "0"
+  ],
+  "unit": true,
+  "rc": 0,
+  "seconds": 0.02,
+  "equations": 27,
+  "active": 4,
+  "leading": "[1]:"
+ },
+ {
+  "pars": [
+   "-4",
+   "2",
+   "1",
+   "3/2",
+   "3/4"
+  ],
+  "unit": true,
+  "rc": 0,
+  "seconds": 0.02,
+  "equations": 27,
+  "active": 4,
+  "leading": "[1]:"
+ },
+ {
+  "pars": [
+   "-4",
+   "0",
+   "1",
+   "-1",
+   "-3/4"
+  ],
+  "unit": true,
+  "rc": 0,
+  "seconds": 0.02,
+  "equations": 28,
+  "active": 3,
+  "leading": "[1]:"
+ },
+ {
+  "pars": [
+   "3/2",
+   "1",
+   "1",
+   "1",
+   "-1/2"
+  ],
+  "unit": true,
+  "rc": 0,
+  "seconds": 0.02,
+  "equations": 27,
+  "active": 4,
+  "leading": "[1]:"
+ },
+ {
+  "pars": [
+   "-2",
+   "3/4",
+   "1",
+   "-2",
+   "-2"
+  ],
+  "unit": true,
+  "rc": 0,
+  "seconds": 0.02,
+  "equations": 27,
+  "active": 4,
+  "leading": "[1]:"
+ },
+ {
+  "pars": [
+   "-1/2",
+   "-1/4",
+   "1",
+   "-1",
+   "4"
+  ],
+  "unit": true,
+  "rc": 0,
+  "seconds": 0.02,
+  "equations": 27,
+  "active": 4,
+  "leading": "[1]:"
+ },
+ {
+  "pars": [
+   "0",
+   "1",
+   "1",
+   "3",
+   "-5"
+  ],
+  "unit": true,
+  "how": "constant equation during elimination"
+ }
+]

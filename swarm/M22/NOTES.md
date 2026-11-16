@@ -106,3 +106,21 @@ checked against X13's W = ranktwo()), `sweep3.py`, `wline_gb.py`, `wline_family.
   + Rabinowitsch guards): (a,h,k,t) = (1,1,1,1), r free, stage 9, p = 32003: core 29 equations in (r, 4 kernel
   coordinates); with the guards s != 0 (r + 1), Phi != 0 (r - 2) and the pivot factor (r - 17/4) the ideal is (1)
   (0.95 s). The pivot slice r = 17/4 is unit by itself. So on this line the exceptional set is exactly r = 2.
+
+## Round 4: second primes, parametric attempts, cluster package
+- Both sweeps repeated at the other prime on the same slice lists: B(9) on 46 slices at 32003 AND 65521 (all ok;
+  `runs/sweep2_L9_p{32003,65521}_seed1.txt`); R(9) on 44 slices at both primes (40 unit; the same 4 slices with
+  a = 0, h = r non-unit; `runs/sweep3_L9_p{32003,65521}_seed1.txt`).
+- Parametric B(9), `core_param.py` (pseudo-elimination with parameter-only pivots, content in the pivot factors
+  stripped, Rabinowitsch guards): h free (a = r = 1): core 46 equations, 10 variables, 52443 terms, pivots = powers
+  of h; msolve rc -11 after ~280 s under the 2 GB cap (both tests). (h, omega) free: 11 variables, 131812 terms, rc -11
+  after 70 s. a free (h = r = 1, chart a != 0, symbol solved over Q(a), 108 s build): 11 variables, 87437 terms, no
+  further pivots; not solved locally. No conclusion from any of these: memory, not mathematics.
+- Parametric R(9), `wline_param.py`: line r (a = h = k = t = 1): UNIT with guards s, Phi, pivot (r - 17/4); the pivot
+  slice is unit by itself. Plane (h, r): core 24 equations in 6 variables, 15200 terms, pivot factors h and
+  h^2 + ... ; msolve timed out at 400 s (no crash). Linearisation in the monomials of the kernel variables is rank
+  deficient (11 of 22), so maximal minors give nothing (`wline_minors.py`).
+- Exact Q on the slice (1,1,1,1,-1): Singular `lift` (Q and F_p) does not finish in 100 s; `std` over Q was given
+  25 min (see below for the outcome). msolve's F4 needs 0.4 s mod p, Singular's Buchberger is the bottleneck.
+- Cluster package: `cluster/README.md` (generator commands for the msolve inputs of the parametric B and R jobs,
+  expected answer [1] for each). ASK posted.

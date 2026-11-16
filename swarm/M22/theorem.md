@@ -130,11 +130,48 @@ the whole axis is incompatible with a definite transverse flux Hessian): a stell
 field with nested tori about a regular closed axis with definite Q cannot have S_u = O(rho^2) on an axis-crossing
 symmetry line. What remains for "S_u = 0 on l => contradiction" is the base case: S_u = 0 on l => u|_l affine.
 
-## 4. The base case (status: CLAIM, exact mod p on fixed second jets; see result.md)
+## Proposition 4 (the helical rank-one family; exact)
 
-Statement B(L): for an invariant stage-L jet of E at a point p of l (normal form of X27: B0 = e_z, u0 = (0,a,1),
-second jet (a,h,k,r,t)) which satisfies the line conditions [x^j] S_xy(x,0,0) = 0 for 0 <= j <= L-3 (so t = -r),
-the quadratic part of u vanishes (alpha_y = alpha_z = 0).
-B(7) is false, B(9) holds on every second jet tested (exact computations over F_p; `result.md`).
-If B(L) holds for all real second jets met along l (some L), then for a solution with S_u = 0 on l the 2-jet of u at
-every point of l is Killing, and Corollary 3 applies.
+In cylindrical coordinates (R, phi, Z) about an axis A, for constants c, d (c != 0) and an arbitrary smooth function
+alpha(R), with beta := (1 - alpha d)/c:
+    chi = d phi + c Z,      u = alpha(R) d_phi + beta(R) d_Z
+solve E (Delta chi = 0, div u = 0, [u, B] = 0, u.B = alpha d + beta c = 1). F = c^2 + d^2/R^2, G = B.grad F = 0
+identically (|B| is constant along field lines), hence W = 0. chi is odd and u anti-invariant under the rotation by
+pi about every line l through A perpendicular to A in the plane Z = 0 (and its screw images). On l:
+ - the strain is s = (R^2 c^2 + d^2) alpha'(R) / (2 R c): non-zero unless alpha' = 0, i.e. unless u is Killing;
+ - in X27's normal form (|B0| = 1 after scaling chi) the second jet satisfies  a h^2 = k (r - h);
+ - equivalently (given g = 0): the normal Hessian of F on l has rank one (F = F(R)).
+The limit c -> 0 with w = beta fixed is the purely toroidal field chi = phi, u = d_phi + w(R) d_Z (h = 0, r = 0).
+B is helically (Euclidean-) symmetric; the flux function psi (grad psi = u x B) is a function of R.
+Proof. Direct computation: `helical_check.py` (sympy, exact), log `runs/helical_check.txt`. The rank-one statement:
+with g = 0 the level-2 relations on l are Hess_perp(F) u0 = F'(u0' - 2 s e_perp) and Hess_perp(F) B0 = -F' B0'
+(first derivatives of u(F) = 0 and B(F) = G on l), which determine Hess_perp F when a != 0; its determinant
+vanishes iff a h^2 = k (r - h) (b = 1).  QED
+
+## 5. The two algebraic statements used for fields (status: CLAIM, exact mod p on fixed second jets; result.md)
+
+Statement B(L) (base case): for an invariant stage-L jet of E at a point p of l (normal form of X27: B0 = e_z,
+u0 = (0,a,1), second jet (a,h,k,r,t), k != 0) which satisfies the line conditions [x^j] S_xy(x,0,0) = 0 for
+0 <= j <= L-3 (so t = -r), the quadratic part of u vanishes (alpha_y = alpha_z = 0).
+B(7) is false; B(9) holds on every second jet tested.
+
+Statement R(L) (the dG = 0 alternative): an invariant stage-L jet at p with [x^j] d_y G(x,0,0) = 0 for
+0 <= j <= L-4 (W = 0 along l) and strain s = (r+t)/2 != 0 has a h^2 = k (r - h) and G = B.grad F = 0 through the
+degree determined by its levels <= L-2. R(9), R(11), R(13) hold on every second jet tested (off the hypersurface
+there is no such jet; on it the jets found are of the type of Proposition 4).
+
+**Conditional theorem.** Let (chi, u) be a real-analytic solution of E on a connected neighbourhood of a segment of
+l, stellarator-symmetric about l (chi odd, u anti-invariant), with F not constant on l and B != 0 on l. Assume
+B(L0) for some L0 and all real zero-strain second jets with k != 0, and R(L) for all L and all real second jets with
+k != 0. Then:
+ (2) if S_u = 0 on l, then u is a Killing field (B is Euclidean-symmetric);
+ (3) if dG = 0 on l, then either S_u = 0 on l (and (2) applies) or G = 0 identically (|B| constant on field lines).
+Proof. (2): F' is analytic and not identically zero on l, so k != 0 on a dense open subset l' of l. At p in l' the
+stage-L0 jet of (chi, u) is an invariant jet satisfying the line conditions, so alpha(p) = 0 by B(L0). alpha is
+continuous on l, so alpha = 0 on l, i.e. S_u = O(rho^2) on l (Proposition 2), and Corollary 3 applies.
+(3): if s(p) != 0 at some p in l', then for every L the stage-L jet at p satisfies the W-line conditions, so by R(L)
+all Taylor coefficients of G at p vanish; G is analytic, so G = 0.  QED
+With X27's Lemma A (F' != 0 at the crossing of l with a regular closed axis) and the pointwise statement
+(P) "no real invariant stage-11 jet with W != 0 and s != 0" (X29's lane) this would give: an analytic
+stellarator-symmetric vacuum QS field with nested tori about a regular closed axis is Euclidean-symmetric or has |B|
+constant on field lines; no assumption on the Hessian of the flux function. (P), B, R are not proved in general.

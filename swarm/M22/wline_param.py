@@ -29,6 +29,7 @@ def main():
     ap.add_argument('--onlys', action='store_true')
     ap.add_argument('--nosolve', action='store_true')
     ap.add_argument('--keep', action='store_true')
+    ap.add_argument('--export', default='', help='directory: write the msolve input there and do not solve')
     args = ap.parse_args()
     pars = args.pars.split(','); free = [v for v in args.free.split(',') if v]
     L = args.stage; ts = time.time()
@@ -90,6 +91,11 @@ def main():
         es.append(poly_str(g, names, prefix=f'G{i}') + '+' + p1); vs.append(f'G{i}')
     used = set(active) | set(par_idx)
     vs += [names[j] for j in sorted(used)][::-1]
+    if args.export:
+        out = f'{args.export}/{args.tag}_p{args.prime}_L{L}.ms'
+        write_ms(out, vs, args.prime, es)
+        print('EXPORTED', out, 'variables', len(vs), 'equations', len(es), flush=True)
+        return
     src = f'{stem}.ms'; write_ms(src, vs, args.prime, es)
     rc, sec, txt = run_msolve(src, f'{stem}.answer.txt', args.seconds)
     a = answer(txt)

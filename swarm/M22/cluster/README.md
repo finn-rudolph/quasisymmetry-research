@@ -1,0 +1,62 @@
+# M22 cluster jobs: the parametric versions of B(9) and R(9)
+
+Purpose. Locally (2 GB cap, msolve crashes with rc -11 or times out) the statements
+  B(9): zero strain along the symmetry line  =>  quadratic part of u = 0   (base case; M22/theorem.md Sec. 5),
+  R(9): W = 0 along the line and strain != 0  =>  second jet on a h^2 = k (r - h)   (route 4),
+are established only on fixed second jets (54 resp. 44 slices, two primes). A field needs them for ALL real second
+jets (a, h, k = 1, r[, t]). The jobs below are the same computations with second-jet parameters as variables.
+All are msolve Groebner-basis runs over F_p; the EXPECTED answer of every job is the unit ideal `[1]`.
+A unit ideal means: no solution over the algebraic closure of F_p with alpha != 0 (resp. s != 0 and Phi != 0) and
+all listed guards non-zero. A non-unit answer is a finding: please keep the output (leading ideal) and run the same
+input with `-g 2`.
+
+Inputs are produced from a clean checkout (branch swarm) by the commands below (each prints `EXPORTED <file>`);
+the files are plain msolve inputs (variables / prime / expanded polynomials, coefficients reduced mod p).
+The largest ones exceed 2 MB and are therefore not committed.
+
+## Generating the inputs (a few minutes each, < 2 GB)
+
+    mkdir -p swarm/M22/cluster/in
+    # B(9), one parameter h (a = 1, r = 1):                 12 variables, ~52k terms
+    SW_TIMEOUT=1500 SW_MEM_GB=2 swarm/sw run M22 swarm/M22/core_param.py --stage 9 --pars 1,1,1,1,-1 --free h \
+        --prime 32003 --tag B_h --tests ux_110,ux_101 --export swarm/M22/cluster/in
+    # B(9), one parameter a (h = r = 1; chart a != 0):       13 variables, ~87k terms
+    SW_TIMEOUT=1500 SW_MEM_GB=2 swarm/sw run M22 swarm/M22/core_param.py --stage 9 --pars 1,1,1,1,-1 --free a \
+        --prime 32003 --tag B_a --tests ux_110,ux_101 --export swarm/M22/cluster/in
+    # B(9), two parameters h, omega = r (a = 1):             13 variables, ~132k terms
+    SW_TIMEOUT=1500 SW_MEM_GB=2 swarm/sw run M22 swarm/M22/core_param.py --stage 9 --pars 1,1,1,1,-1 --free h,omega \
+        --prime 32003 --tag B_hw --tests ux_110,ux_101 --export swarm/M22/cluster/in
+    # B(9), three parameters a, h, omega (the full statement on a != 0; build may need more than 2 GB / 1 h)
+    SW_TIMEOUT=10800 SW_MEM_GB=6 swarm/sw run M22 swarm/M22/core_param.py --stage 9 --pars 1,1,1,1,-1 --free a,h,omega \
+        --prime 32003 --tag B_ahw --tests ux_110,ux_101 --export swarm/M22/cluster/in
+    # R(9), two parameters h, r (a = 1, t = 1):              10 variables, ~15k terms (timed out locally at 400 s)
+    SW_TIMEOUT=1500 SW_MEM_GB=2 swarm/sw run M22 swarm/M22/wline_param.py --stage 9 --pars 1,1,1,1,1 --free h,r \
+        --prime 32003 --tag R_hr --export swarm/M22/cluster/in
+    # R(9), three parameters h, s, omega (a = 1):  r = s + omega, t = s - omega
+    SW_TIMEOUT=3000 SW_MEM_GB=2 swarm/sw run M22 swarm/M22/wline_param.py --stage 9 --pars 1,1,1,1,1 --free h,s,omega \
+        --prime 32003 --tag R_hsw --export swarm/M22/cluster/in
+
+Repeat with `--prime 65521` for a second prime.
+
+## Running
+
+    for f in swarm/M22/cluster/in/*.ms; do msolve -f $f -o ${f%.ms}.answer -t 16 -g 1; done
+
+Expected in every `.answer`: `[1]:` after the header lines.
+
+## Meaning of the variables / guards
+- `T` (B jobs): Rabinowitsch variable, T*alpha_y - 1 or T*alpha_z - 1 (alpha_y = -2 k3v1, alpha_z = 2 k3v3 are the
+  two numbers that determine the quadratic part of u at the line point; alpha = 0 <=> Killing 2-jet).
+- `G0, G1, ...`: Rabinowitsch variables for the irreducible factors of the parameter-only pivots used in the
+  pseudo-elimination (printed as `pivot_factors` by the generator; for the B jobs with h free the only factor is h).
+  The loci where a pivot factor vanishes are separate, lower-dimensional jobs (same generator with that relation
+  imposed; h = 0 is the umbilic line, covered on fixed slices only).
+- `T1` (R jobs): 2s = r + t != 0; `T2`: Phi = a h^2 - k (r - h) != 0 (the helical hypersurface, where solutions
+  exist: Proposition 4 of theorem.md).
+- `ia`: inverse of a (chart a != 0; a = 0 is the axis point, covered on fixed slices).
+- k3v0, k4v0, ...: X29's kernel coordinates (level 3, 4, ...), see swarm/X29/parametric_notes.md.
+
+## What a positive outcome would prove (still mod p; CLAIM level)
+B_ahw unit at two primes: B(9) for all second jets with a h != 0 over the algebraic closures; with M22's Lemma 1
+this is "zero strain along a symmetry line => u Killing" up to the loci a = 0, h = 0 (met at isolated points of
+the line unless identically) and the usual mod-p caveat. A Q certificate would be a separate job.

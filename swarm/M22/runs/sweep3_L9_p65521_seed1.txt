@@ -30,3 +30,16 @@
 {"pars": ["1", "2", "1", "-1", "-5/2"], "unit": true, "rc": 0, "seconds": 0.02, "equations": 27, "active": 4, "leading": "[1]:"}
 {"pars": ["-1/3", "-5/2", "1", "-4/3", "1"], "unit": true, "rc": 0, "seconds": 0.02, "equations": 27, "active": 4, "leading": "[1]:"}
 {"pars": ["4/3", "4/3", "1", "1/3", "1/4"], "unit": true, "rc": 0, "seconds": 0.02, "equations": 27, "active": 4, "leading": "[1]:"}
+{"pars": ["-5", "-1/2", "1", "-1/4", "3"], "unit": true, "rc": 0, "seconds": 0.02, "equations": 27, "active": 4, "leading": "[1]:"}
+{"pars": ["-2", "-1", "1", "3/4", "-3"], "unit": true, "rc": 0, "seconds": 0.03, "equations": 27, "active": 4, "leading": "[1]:"}
+{"pars": ["-3/2", "-4", "1", "5/2", "1/4"], "unit": true, "rc": 0, "seconds": 0.02, "equations": 27, "active": 4, "leading": "[1]:"}
+{"pars": ["1", "1", "1", "-3", "0"], "unit": true, "rc": 0, "seconds": 0.02, "equations": 27, "active": 4, "leading": "[1]:"}
+{"pars": ["1", "-2", "1", "-2", "-2"], "unit": true, "rc": 0, "seconds": 0.02, "equations": 27, "active": 4, "leading": "[1]:"}
+{"pars": ["-5", "-2/3", "1", "5/2", "0"], "unit": true, "rc": 0, "seconds": 0.02, "equations": 27, "active": 4, "leading": "[1]:"}
+{"pars": ["-4", "2", "1", "3/2", "3/4"], "unit": true, "rc": 0, "seconds": 0.02, "equations": 27, "active": 4, "leading": "[1]:"}
+{"pars": ["-4", "0", "1", "-1", "-3/4"], "unit": true, "rc": 0, "seconds": 0.02, "equations": 28, "active": 3, "leading": "[1]:"}
+{"pars": ["3/2", "1", "1", "1", "-1/2"], "unit": true, "rc": 0, "seconds": 0.02, "equations": 27, "active": 4, "leading": "[1]:"}
+{"pars": ["-2", "3/4", "1", "-2", "-2"], "unit": true, "rc": 0, "seconds": 0.02, "equations": 27, "active": 4, "leading": "[1]:"}
+{"pars": ["-1/2", "-1/4", "1", "-1", "4"], "unit": true, "rc": 0, "seconds": 0.02, "equations": 27, "active": 4, "leading": "[1]:"}
+{"pars": ["0", "1", "1", "3", "-5"], "unit": true, "how": "constant equation during elimination"}
+SUMMARY stage 9 prime 65521 slices 44 NOT unit 4 [['0', '1', '1', '1', '1'], ['0', '2', '1', '2', '0'], ['0', '1', '1', '1', '-3'], ['0', '1', '1', '1', '2']] seconds 94
