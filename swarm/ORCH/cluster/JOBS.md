@@ -59,3 +59,5 @@ with `G=2`); for M22's R jobs complex-only components are possible (M22's README
 | 16 Nov 05:20 | (lift3) | X34 X29/X27 lifts resubmitted again through `memfd_shim.py` (second attempt failed: conda Python lacks os.memfd_create) | preemptable, 1 CPU, 64G, 3.5 h | |
 | 16 Nov 05:20 | 29275220 | X34 h0 (W = -2) CRT continuation: 52 min, modulus 882 bits, no multiplier vector fully reconstructed: no Q certificate (inconclusive; non-convergence at this height, not impossibility) | | no decision |
 | 16 Nov 05:13 | 29262602 | M22 R_hsw (h, s, omega free) at 32003: OUT_OF_MEMORY at 96G after 7 h 15 min | | no decision |
+| 16 Nov 05:23 | 29276643 | X34 X33 a0 LLL lift: Singular lift timed out at 10800 s (returncode 124): no certificate | | no decision |
+| 16 Nov 05:20 | (Z3b) | M25 Z3 generator resubmitted with 128G (first: OUT_OF_MEMORY at 32G after 31 min) | preemptable | |
