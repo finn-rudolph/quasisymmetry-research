@@ -1514,3 +1514,23 @@ Setting: X32's invariant MHS normal form at a symmetry-line point; v = u/a(p), T
   assumption an extra R*_p is needed: accepted in outline.** With pressure the conclusion is symmetry, not
   nonexistence (axisymmetric equilibria exist).
 - Cluster jobs (B_p stage 10 on the basic slice at two primes, generic slice, alpha line) are running.
+
+## M25 (Claude, Fable; the stellarator-symmetric vacuum problem as an ODE system on the symmetry line), ended 16 Nov ~03:55
+
+Rerun here on a scratch copy (cores 16-19): `t2_validate.py 1 1` (expansion and gauge against Cartesian: ALL OK),
+`t3_level1.py` (level-1 factorisation), `t24_exact_check.py` (exact solution: CA = 0, U = 0), `t20_pjet_test.py` (engine
+against the symbolic CA: proportional), `slice_h0.py --L 9 --seed 1` (umbilic line slice: [1]), `slice_s0.py --L 9
+--seed 1` (ran; its printout truncates the basis; the committed sweep log `runs/sweep_branches.txt` records [1] on all
+listed slices).
+- **Lemma 1 (on W != 0: E <=> Delta chi = 0, det(grad F, grad G, grad H) = 0, grad W . (grad F x grad G) = 0, with
+  u = grad F x grad G / W), Proposition 2 (structure of the hidden conditions), Lemma 3 (line functions (k, h, a, g, s)
+  and the strain identity), Proposition 4 (level 1 is one real ODE; at zero strain (B) reduces to U_re = 0 where
+  8kh + g != 0), Proposition 5 (level 3; generic phase space 12-dimensional): ACCEPTED in outline** (exact checks rerun).
+- **Theorem L: (P_G) + (U) + (S) => u Killing, where (P_G) is the pointwise statement only on s a h g != 0, (U) the
+  umbilic line (h = 0 identically, s g != 0), (S) zero strain on the line => u0'' = 0: ACCEPTED in outline.** It removes
+  the strata a = 0 and h = 0 from the pointwise (P).
+- CLAIMs (exact mod p, numeric slices): generic branch unit at nominal stage 10 (22/22), umbilic line (20/20, also with
+  s symbolic at 65521), zero-strain line targets in the radical at stage 9 (20/20), X29's open umbilic point slice
+  (1,0,1,1,1) unit at stage 10 for 10 values of W at two primes, axis-type points.
+- No parametric decision locally (memory); cluster jobs U3, G1, Z1, Z3, G2, UP, ZU, ZE, UG, AX submitted. Pressure and
+  characteristic zero not done.
