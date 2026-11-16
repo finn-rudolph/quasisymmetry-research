@@ -66,3 +66,4 @@ with `G=2`); for M22's R jobs complex-only components are possible (M22's README
 | 16 Nov 05:44 | 29262601 | M22 B_h ux_101 at 65521: OUT_OF_MEMORY at 96G after 7 h 45 min | | no decision |
 | 16 Nov 03:10 | 29291102 | X35 toric generic input over Q (msolve characteristic 0, -g 1) | normal, 16, 64G | **[1]** in 90 s, 1.9 GB (msolve's char-0 mode is multi-modular: strong evidence, not a certificate) |
 | 16 Nov 05:55 | 29293939-40 | X36 B_p stage 10 basic slice at 32003 (vyxx, vzxx): both timed out at 9000 s (X36's solve.py limit) | | no decision |
+| 16 Nov 06:15 | 29276644 | X34 X33 a42 LLL lift: Singular lift timed out at 10800 s: no certificate | | no decision |
