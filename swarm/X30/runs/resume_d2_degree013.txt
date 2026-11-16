@@ -1,0 +1,4 @@
+START 012_013 degree prime 0 order 13 nullity 64 target 65 seconds 0.06763076782226562
+STEP 14 nullity 65 seconds 16.68626642227173
+FINISHED True order 14 nullity 65 seconds 16.70046353340149
+[sw] 194 min since your last sync: update swarm/X30/NOTES.md, then run  swarm/sw sync X30 <TAG> "..."

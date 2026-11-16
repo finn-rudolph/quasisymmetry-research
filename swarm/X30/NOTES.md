@@ -4,6 +4,21 @@ Status 2026-11-15: TASK 1 COMPLETE. The eta=-1 generic ideal is (1) over Q,
 independently audited. TASK 2 ACTIVE: all-eta zero sets remain undecided.
 No exact nonsymmetric field and no universal field nonexistence theorem.
 
+## Fresh restart, 15 Nov evening
+
+Read protocol, search brief, mission, saved notes and referee acceptance.
+No root-owned computation was left running. Existing artifacts include later
+D2 certificate checkpoints and mode3/4 raw generation beyond the last note.
+Parent owns generic/Z=0 investigation and synchronization. Helper d2_audit
+audits/completes D2; helper mode_scope checks mode3/4 reductions and possible
+pure-torsion extensions. All helpers obey X30 paths and wrapper rules.
+The D2 helper currently owns the sole heavy slot (bounded180s); parent and
+mode helper only inspect/prepare. New observation under audit: preserving
+the degree of ONE projected resultant suffices to bound the common rational
+factor by the full modular gcd; this may avoid three unnecessary kernels.
+Next root round: inspect the Z=0 geometry pivot for a smaller elimination,
+then probe reduced generic models. Do not infer Q exclusion from msolve alone.
+
 ## Protocol and current computation ownership
 
 Write only X30. Python only through `swarm/sw run X30`; parent alone syncs.

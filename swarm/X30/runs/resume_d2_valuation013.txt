@@ -1,0 +1,6 @@
+START 012_013 valuation prime 0 order -1 nullity 0 target 5 seconds 0.0058667659759521484
+STEP 0 nullity 3 seconds 0.009196043014526367
+STEP 1 nullity 4 seconds 0.015282869338989258
+STEP 2 nullity 5 seconds 0.021162748336791992
+FINISHED True order 2 nullity 5 seconds 0.02213764190673828
+[sw] 194 min since your last sync: update swarm/X30/NOTES.md, then run  swarm/sw sync X30 <TAG> "..."
