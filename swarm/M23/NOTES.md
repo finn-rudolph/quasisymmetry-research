@@ -1,6 +1,6 @@
 # M23 working memory
 
-**Status (15 Nov, start):** reading done (X28 theorem/vacuum/higher/pressure/audit, referee M1 M3 M4 M10 X8 X28 X30,
+**Status: FINISHED 15 Nov (result.md, theorem.md Sections 0-9).** Structure theorem for the vacuum conditions (flow on 7 numbers + one constraint); explicit zero-quadrupole axes: closed ones pass order 2 (vacuum) and order 3 (MHS), open arcs order 4, none order 5; the class is isolated; no global sign argument; vacuum third order on general axes open.
 X8 result, reference Sec. 2). Building an exact jet-variable engine for X28's recurrence (Q2, Q3 as differential
 polynomials in kappa, tau, sigma). No result yet.
 
@@ -122,3 +122,23 @@ d = 1/a, b = d sigma; Riccati sigma' + nu(1 + sigma^2 + a^4) + 2 g tau a^2 = 0.
   nullity 6 for all M >= 15, of which one is the unconstrained top jet dT_M; true solution space = class (4) + gauge
   (1). The class is isolated (Lemma 9). `closed_example.py` -> runs/closed_examples.json (three closed 3-period axes
   with all third-order constants). result.md written. theorem.md Sections 0-9.
+
+## Reproduce (all with `SW_MEM_GB=2 swarm/sw run M23 swarm/M23/<script>`; seconds unless noted)
+- engine.py (self-test vs X28 helix control); show2.py, separants.py, const_coeffs.py (explicit Q2, separants, constants)
+- engine2.py (quadrupole variables), engine3.py + xi.py (reduction mod Q2, Xi-hat -> runs/xi_polys.txt), xi_load.py
+- helix_lin.py, helix_rigidity.py [n seed] (Lemma 4)
+- g0_class.py, g0_check.py, g0_verify.py (Lemma 5; g0_verify ~1 min), g0_closed.py p q (closed vacuum curves, ~5 min)
+- engine_p.py (pressure engine + controls), engine_g0.py, engine_g0_5.py (class engines, levels 2-5, ~1 min)
+- g0_pressure.py, g0_pressure_solve.py (Theorem 6), g0_level4.py -> g0_level4_solve.py -> g0_level4_curve.py (Theorem 7)
+- g0_direct.py [seed] [solved] (independent exact check through P5, ~90 s)
+- g0_closed_I2.py p q [rho..], g0_level4_closure2.py [A..], g0_level4_closure3.py (closure, Section 8)
+- g0_level5.py A I2guess nuguess ... (fifth order at points of the locus, ~70 s), outputs in runs/g0_level5_scan*.txt
+- g0_rigidity.py [M] (Lemma 9), closed_example.py (runs/closed_examples.json)
+- flow_np.py, search_local.py, refine_local.py (float64 search for vacuum third-order solutions; inconclusive)
+- superseded / not to be used as evidence: flow_num.py (jax, needs > 2 GB virtual), g0p_verify.py (out of memory),
+  g0_level4_verify.py (slow sympy version with a bug), g0_level4_closure.py main (continuation diverges; its
+  function lines() is used by the others)
+
+## Status line
+FINISHED 15 Nov: see result.md. Not done: vacuum third order on general axes (reduced to the tower of Theorem 3),
+exact elimination for the fifth order on the class, the secondary flux-torus item.
