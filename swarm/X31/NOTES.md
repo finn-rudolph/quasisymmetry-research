@@ -1,6 +1,10 @@
 # X31 working memory
 
-Status: ACTIVE. Read protocol, search brief, mission, referee X8/X28/X30/M23, M23 theorem/result/notes and X28 reductions; inspected P2 NAE, X8 terminal code, M23 class engine and closure data. Formal expansions only; no field candidate.
+Status: FINISHED. All runs ended. Final report: `result.md`; theorem index: `theorem.md`.
+
+Established: certified embedded closed axes and independent80-digit E1-E5 checks; a new third-order MHS component with seven certified closed-axis branches; complete fourth-order classification and nonclosure for that component; rigorous fifth-order exclusions for both it and M23's nonconstant G0 class; restricted pressure and vacuum rigidity results. General vacuum third order on closed axes remains open. These are finite formal expansions, not exact fields.
+
+The entries below are a historical work log. Pending/run references in earlier rounds have all been resolved or superseded by the final verification entry.
 
 ## Work allocation and constraints
 Parent handles independent closure and P2 E1-E5 cross-check of M23's three closed examples. Delegates (all writing X31 only, parent alone syncs): vacuum_flow (singular charts/restricted vacuum families); fifth_order (exact fifth-order class elimination); pressure_families (other MHS families/restricted classification). One heavy run at a time, coordinated by parent; fifth_order holds the first slot. Python only via swarm/sw run X31, SW_MEM_GB <=4. No network/install/direct git.
@@ -57,3 +61,4 @@ Parent handles independent closure and P2 E1-E5 cross-check of M23's three close
 - Parent independently reran exactQ fourth quotient dimension58, the rational-univariate/Sturm complete real classification, and the new-family fifth Arb coefficient replay: PASS. The old-class rational Bezout proof also independently reran PASS109s.
 - Entire new component: unique physical fourth-order triple, certified nonclosed; fifth-order C54[kappa^4] lies in [8.509375280072112197767e-5 +/-6.39e-27], so every new-component member fails fifth order. Proof `pressure_new_family.md` Sections1-7 + `fourth_complete_theorem.md`; exact source `pressure_fifth_exact.py` and fast `--audit`.
 - Main vacuum decision still OPEN: two7D charts cover nonzero quadrupoles; a singular normalized SS slice is rigid, but the invariant set for general axis/profile constants is not classified. No further tractable global elimination/closure argument emerged. This lane stops with that honest limitation and the completed constructive/restricted classification results. Final result.md being assembled now; historical progress lines above describe earlier stages, not remaining jobs.
+- FINAL: `result.md` and final `theorem.md` written; all proof links reviewed, no retained file exceeds2MB, every independent verification flag checked. All three delegated agents completed and confirmed no live runs. No further work planned in this lane; stop after final sync.

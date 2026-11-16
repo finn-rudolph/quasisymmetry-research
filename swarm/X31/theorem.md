@@ -18,7 +18,10 @@ Physical orders3,4,5 correspond to formal problems P4,P5,P6, respectively.
    member of this new component must have nu=2omega; the resulting three
    polynomial equations have a certified physical root, whose axis cannot
    close because its screw pitch is nonzero. Proof: `pressure_new_family.md`.
-   Completeness of the fourth-order real-root classification is in progress.
+   Exact Q quotient dimension, verified univariate representation and Sturm
+   signs prove that this is the only physical fourth-order point:
+   `fourth_complete_theorem.md`. A rigorously nonzero fifth-order coefficient
+   at that point excludes every member of the new component at fifth order.
 3. **Fifth-order exclusion of the entire nonconstant M23 class.** Exact Q
    Bezout inconsistency for every A>1,real nu!=0, arbitrary I2, including
    the I2=0 boundary and all scalar coefficients. Open arcs as well as
