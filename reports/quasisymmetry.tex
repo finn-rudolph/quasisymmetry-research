@@ -1105,7 +1105,7 @@ Four lanes attacked one question from different sides: does a vacuum class-(b) g
 Killing exist at a point of $U=\{G\ne0,\ dF\wedge dG\ne0\}$, $F=|\B|^2$, $G=\B\cdot\nabla F$? Two Claude lanes (M20,
 M21, model Fable) work on structural routes and are still running; Codex lanes (model \texttt{gpt-6-astra}, reasoning
 effort ultra) took the near-symmetric regime and invariant solutions, and their follow-ups carried the method over to
-equilibria with pressure. The lanes covered here are X15--X30, M20 and M21 (X29 and X30 were stopped by the Codex usage limit). Verdicts and reruns are in
+equilibria with pressure. The lanes covered here are X15--X30, M20 and M21 (X29 and X30 were stopped by the Codex usage limit and later restarted). Verdicts and reruns are in
 \path{swarm/ORCH/referee_round3.md}; shared background in \path{swarm/ORCH/vacuum_U_background.md}. Finite jets are
 not fields, and no torus is claimed anywhere below.
 
@@ -1195,7 +1195,17 @@ explicit ODEs on the axis (exact elimination in a Frenet frame; no sign argument
 exceptional divisors are obstructed at second order in $\varepsilon$ (exact). X30 then proved (exact certificate over $\mathbb Q$, independently audited): for $\bar\eta=\pm1$, a circular base,
 stellarator symmetry and the non-resonant branch of the pressure-related coefficient, every non-zero mode-2 first
 curvature/torsion variation is obstructed at second order in the axis amplitude, whatever the second-order corrections.
-Other $\bar\eta$, other modes and asymmetric bases are open (X30 was stopped by the Codex usage limit).
+After a restart X30 extended this, all exact over $\mathbb Q$ with independent audits (rerun by the referee), in the
+same setting (circular base, stellarator symmetry, non-resonant branch, quadratic extension in the axis amplitude) and
+for every $\bar\eta\nu\ne0$: pure-torsion first variations of modes 2, 3 and 4 are obstructed; for mode 2 with
+non-zero curvature variation, in the variables $x=\nu^2$, $y=\bar\eta^4$, $w=\bar\eta^2\tau_1/\nu$, the divisors
+$D_1=2y-1-w$, $D_2=2y-2-w$, $D_3=y-1-w$, $Z=x(y-1)(3y-2w)-y$ and $E=y-1-3w$ are all excluded. What remains is the
+generic set $xyD_1D_2D_3ZE
+e0$, $y
+e1$: neither existence nor emptiness is known (local solves crashed or timed
+out; inputs prepared for the cluster). At $ar\eta=\pm1$ the full non-zero-curvature mode-3 and mode-4 chart covers
+are unit ideals at two primes (modular evidence only). Asymmetric bases, mixed Fourier support and resonant branches
+are open.
 \item[With pressure, far from symmetry: strain form and finite type (X24).]
 M19's genuine conditions are linear in the strain of the normalised witness: with $a'/a=(C'-D)/C$,
 $T=\operatorname{sym}\nabla(\uu/a)$, $A=D\B$, $P=p+|\B|^2/2$, on the stage-$(L-1)$ solutions

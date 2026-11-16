@@ -1239,3 +1239,28 @@ occur only in X30's own `resume_*` / `scope_*` files (X30 withdrew the affected 
 pre-reduces); X13's models (at most 55 bits, hence also the K1 cluster runs), M21's A63/M33 exports, X27's slice and
 X29's files are unaffected. Inputs that were generated in memory and never saved could not be scanned. Rule from now
 on: reduce every coefficient mod p before writing a modular msolve input.
+
+## X30, restarted 15 Nov 19:46 (fresh session), ended 20:59 with result.md
+
+Rerun here on a scratch copy (cores 6-11, 4.5 GB): `resume_d2_audit.py` (EXACT_D2_CERTIFICATE_PASS, 14 s),
+`resume_modes_torsion.py 3|4 audit` (EXACT_ALL_ETA_TORSION_AUDIT_PASS), `resume_modes_determinants.py`
+(ALL_DETERMINANTS_PASS), `resume_z0cert_audit.py` (EXACT_Q_Z0_CERTIFICATE_PASS, 45 s), `resume_generic_E0_l0_audit.py`
+(EXACT_Q_E0_L0_EXCLUSION_PASS), `resume_generic_E0_main_audit.py` (EXACT_Q_E0_MAIN_CERTIFICATE_PASS). Method as in the
+accepted eta = +-1 theorem (exact resultants / Sylvester determinants, degree-preserving modular coprimality, exact
+boundary checks).
+
+Setting of all items: finite formal P5 about a unit circular base, stellarator symmetry, eta nu != 0 real, the
+particular (non-resonant) beta branch, obstruction to a quadratic extension in the axis amplitude. Variables x = nu^2,
+y = eta^4, w = eta^2 tau1/nu (curvature amplitude normalised to 1).
+
+- **Pure-torsion first variations of modes 2, 3, 4 obstructed for every eta nu != 0: ACCEPTED.**
+- **Mode 2, non-zero curvature: the divisors D1 = 2y-1-w, D2 = 2y-2-w, D3 = y-1-w, Z = x(y-1)(3y-2w) - y and
+  E = y-1-3w (including the pressure degree drop L = 0) are excluded: ACCEPTED** (D3 with its special points handled
+  by the earlier pivot-chart / rank-drop proofs).
+- Remaining: the generic set x y D1 D2 D3 Z E != 0, y != 1: undecided (native msolve crashes rc -11 at about 5 min and
+  timeouts under 4 GB; cluster package `swarm/X30/cluster/`, not submitted).
+- Modes 3 and 4 at eta = +-1, full non-zero-curvature chart cover: unit at 32003 and 65521 with reduced coefficients:
+  CLAIM (exact mod p). Asymmetric first sigma response derived, no exclusion. Mixed / infinite Fourier support,
+  resonant branches, sigma0 != 0 open.
+- X30 found the msolve modular parser defect (section above) and withdrew its own affected Z0 modular report; the Q
+  theorems never used solver reports.
