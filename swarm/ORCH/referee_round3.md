@@ -1264,3 +1264,25 @@ y = eta^4, w = eta^2 tau1/nu (curvature amplitude normalised to 1).
   resonant branches, sigma0 != 0 open.
 - X30 found the msolve modular parser defect (section above) and withdrew its own affected Z0 modular report; the Q
   theorems never used solver reports.
+
+## X29, restarted 15 Nov 19:46 (fresh session), ended 21:22 with result.md
+
+Rerun here on a scratch copy (cores 0-5, 4.5 GB): msolve on the saved a = 0 line inputs
+`runs/a0_s_Q_L11_compact_msolve_p{32003,32009}_slice0.ms` (7 variables incl. s and 1/s): [1] at both primes;
+`restart_h0_redundancy.py` (the 8 quartics are affine combinations of 2 retained cubics, both primes: pass);
+`restart_audit.py`, `restart_h0_chain_audit.py`: pass (representation / provenance audits, not exclusions).
+
+- **The whole line a = 0, h = k = 1, r = 2, t = 2s - 2, s != 0 (W = -4): no invariant stage-11 point over the algebraic
+  closures of F_32003 and F_32009: CLAIM (exact mod p), reproduced.** First result for a family rather than a slice.
+- Seven fixed slices (W != 0): unchanged, CLAIM (exact mod p).
+- Umbilic slice (1,0,1,1,1): only with W = -2 (an extra third-jet condition): stage 10 unit at both primes, and literal
+  verified modular Bezout identities at 32003, 1e9+7, 1e9+9 for the reduced 14-generator ideal: CLAIM (exact mod p,
+  with certificates). The complement W(W+2) != 0 is undecided. Q recovery by CRT did not converge at 75 bits; the
+  dense route needs > 6.2 GB.
+- Two parameter models completed under 4 GB (generic-s line a = h = k = 1, r = t = s: 37 eq / 10 var; a = 0 plane in
+  (s, w): 71 eq / 19 var); no basis locally (SIGSEGV / timeouts at 180-900 s). Cluster package `swarm/X29/cluster/`
+  (chunked inputs, checksums, a memfd launcher), not submitted.
+- Characteristic zero: unchanged (the (0,1,1,2,1) exclusion and the s = 0 Killing continuations, accepted earlier).
+  Scope fix by X29: arbitrary W on s = 0 needs a k != 0; at a = 0, W = 4k^2(h - r) is forced.
+- Status: the non-zero-strain locus over all second jets is open. Together with M22 (zero strain along the line), this
+  is the stellarator-symmetric route.
