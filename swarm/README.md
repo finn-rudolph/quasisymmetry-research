@@ -274,6 +274,6 @@ orchestrator stays on the workstation; state summary in `swarm/ORCH/HANDOFF.md`.
 
 | ID | Topic | Aim | Start |
 |---|---|---|---|
-| M26 | The stellarator-symmetric vacuum theorem written out in full (self-contained LaTeX, dependency graph, every proof complete or its gap stated) and audited with independent code (Claude, Fable) | write / audit | 16 Nov (cores 0-3) |
+| M26 | The stellarator-symmetric vacuum theorem written out in full (self-contained LaTeX, dependency graph, every proof complete or its gap stated) and audited with independent code (Claude, Fable) | write / audit | 16 Nov (cores 0-3), ended 16 Nov ~11:50: `swarm/M26/stellarator_vacuum.tex` (34 pp); Theorems A, B accepted as implications; correction: (S0) needed for Theorem B |
 | M27 | The finite statements (P_G), (U), (S), (R*) of the stellarator-symmetric vacuum case by structure, using M25's line ODE system (Claude, Fable) | prove | 16 Nov (cores 4-11) |
 | M28 | A new route for the general case far from symmetry (restriction to a curve, global identities on flux tori, exterior differential systems, special strata); long shot (Claude, Fable) | prove / construct | 16 Nov (cores 12-15) |

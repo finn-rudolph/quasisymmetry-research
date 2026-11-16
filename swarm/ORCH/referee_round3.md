@@ -1548,3 +1548,44 @@ M25's `par_umbpt.py --L 10` (X29's umbilic second jet (1,0,1,1,1) with W a symbo
 automatic guards) is the UNIT ideal mod 32009 and mod 65521 (msolve -g 2, 42-46 min, 13 GB). **CLAIM (exact mod p at two
 primes): over the umbilic second jet there is no invariant stage-10 jet for any admissible W.** This closes, mod p, the
 stratum X29 left open (X29 had only W = -2).
+
+## M26 (Claude, Fable; the stellarator-symmetric vacuum theorem written out in full and audited), ended 16 Nov ~11:50
+
+Rerun here on a scratch copy (cores 16-19): `checks/c01_identities.py` to `c08_level5.py` (the lane's own sympy
+re-derivations, independent of the lanes' code): ALL OK in each (c05 193 s, c07 103 s, c03 90 s). The document
+`stellarator_vacuum.tex` compiles (34 pages, no undefined references). Read in full: Sections 9 (finite statements),
+10 (Theorems 0, A, B, Corollary C, Remark on when (S0), (R*) are needed); read: the new rank-two lemma (Lemma 5.5) and
+the smooth-witness proposition (Prop. 7.4). The remaining lemma proofs were spot-checked against the lanes' versions.
+
+- **Theorem A (elliptic axis; C^2 normalised witness; definite transverse Hessian of psi): (P_G) + (U) + (S) => no
+  stellarator-symmetric vacuum field with a normalised witness and a closed axis. ACCEPTED** (as an implication).
+  Proof: Lemma A, Lemma N (W != 0 on the axis), analyticity of the witness on {W != 0} (uniqueness lemma), Theorem 0
+  case A at the axis crossing with l, Lemma K.
+- **Theorem B (degenerate axis; smooth witness; regular nested flux surfaces): (P_G) + (U) + (S) + (S0) + (R*) => no
+  such field; M24's analytic variant likewise. ACCEPTED** (as an implication). New: analyticity and anti-invariance of
+  the witness are not assumed (Lemma 5.5 gives W not identically 0; uniqueness gives anti-invariance).
+- **Correction to M25 / the brief: Theorem L's replacement of (P), (B) by (P_G), (U), (S) loses the case "s = 0 and
+  g = 0 identically on the line" (W = 0 with zero strain), which M24's (B) covered. It needs the new statement (S0)
+  (M24's (B) restricted to W = 0 along the line). ACCEPTED.** M24's own formulation (P), (B), (R*) was correct. Only
+  Theorem B / M24's Theorem 2 are affected; Theorem A is not (W != 0 there).
+- **Lemma 5.5 (rank two near the axis: W is not identically 0 near a closed axis with regular nested flux surfaces):
+  ACCEPTED** (short self-contained proof via F's values on both sides of F0 on every torus; replaces the use of X10).
+- **Prop. 7.4 (smooth witnesses: zero strain to second order on a segment gives a Killing normalised witness, equal to u
+  on the closure of {W != 0}): ACCEPTED.**
+- Stage formulations: M25's chi-only "nominal stage L" implies the (chi, u) jet statement at L where W != 0 (proved in
+  the document); the converse is not claimed. ACCEPTED.
+- Corollary C (usual / Boozer definitions, C constant on flux surfaces, elliptic axis or C != 0 on the axis): accepted.
+  Not covered: a degenerate axis with u.B = 0 there; C not a flux function (lines closed on an open set); a witness
+  singular on the axis; shells without an axis.
+- Pressure part (X36's P0a + P1: (P_p) + (B_p) => axisymmetry): accepted in outline (implication only; X32's jet model
+  and X36's counterexamples not re-examined).
+- New evidence for (S0) at stage 9: exact over Q on 20 rational slices; mod p with (h, r) free at 17 values of a, only
+  complex exceptional points (r^2 + 1/4 = 0 resp. times ((r - a/2)^2 + 1/4)^2): CLAIM. Three parameters: cluster jobs
+  29337732-35 (M26's ASK).
+- UP's guard values (M26's ASK, answered from the cluster logs): g0 = -1, -7/6 and g* (-21797/12770 by rational
+  reconstruction from two primes), the same at L = 9 and L = 10; M26's stage-10 slices at all three are [1] at both
+  primes, so X29's umbilic slice is excluded at stage 10 mod both primes including the guard values (CLAIM).
+- Status: the stellarator-symmetric vacuum non-existence theorem is complete as an implication, written for a human
+  reader; it rests on five finite statements, each verified only on samples (some exactly over Q). (P_G) (four
+  parameters) is the weakest link. No error was found in the proofs the chain uses; the jet models of stages 6-11 were
+  not re-implemented (only level 5, which agrees).
