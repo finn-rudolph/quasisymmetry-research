@@ -55,9 +55,8 @@ Needed for "all real zero-strain second jets with a != 0":
     SW_TIMEOUT=10800 SW_MEM_GB=6 swarm/sw run M22 swarm/M22/line_param.py --stage 9 --pars 1,0,1,1,-1 --free a,omega \
         --prime 32003 --tag Bnp_h0_aw --tests ux_110,ux_101 --export swarm/M22/cluster/in
     # B3: B_ahw at the second prime (65521), and Bnp_ahw (line_param.py --free a,h,omega --export ...) if feasible
-    # B4: for every factor printed as `pivot_factors` by the B_ahw generator other than a and h: the same job with
-    #     that relation imposed (if the factor is affine in a free parameter, use bline_probe.py --relations;
-    #     otherwise add it as an equation by hand). Please send me the pivot_factors line of the B_ahw generator log.
+    # B4: RESOLVED (orchestrator, 16 Nov 00:20): the B_ahw generator prints pivot_factors ["h"] only (a is the chart
+    #     a != 0). So B_ahw + B1 (h = 0) cover all zero-strain second jets with a != 0; no further pivot locus.
 
 Complex loci: if B_ahw is non-unit, eliminate the kernel variables; the expected generator of the elimination ideal
 has no real zeros (the known one is 4h^2 + k^2 together with omega = h at a = 0).

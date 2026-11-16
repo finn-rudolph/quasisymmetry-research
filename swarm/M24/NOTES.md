@@ -84,3 +84,11 @@ Du = [[0,r,ah+k],[t,0,0],[-ah-k,0,0]], s = (r+t)/2, F' = 2k, grad G = g(e_y - a 
 - Lemma 1G: M22's Lemma 1 for any divergence-free B with the parity structure (L'); conclusion c * kappa_l = 0,
   kappa_l = e_x.(B.grad)B/|B|^2. Vacuum: F'/(2F). Force balance: P'/F, P = p + F/2. With pressure the element of V(B)
   is v = u/a(p), a'/a = (C'-D)/C. Proposition 2P, Corollary 3P. Checked: lemma1g_check.py (ALL OK).
+
+## Cluster status (orchestrator's messages, 16 Nov 00:20)
+- Submitted for this lane: A1 (a,h,s,omega free; phi and xxy) and A2 (h = 0) at 32003 and 65521; A3 at a = 1, 2, 1/2, -3;
+  B1 (B_h0_aw), B2 (Bnp_h0_aw), B3 (B_ahw at 65521, Bnp_ahw at 32003). Results: swarm/ORCH/cluster/JOBS.md.
+- B_ahw's pivot factors are ["h"] only: (B) for all a != 0 = B_ahw (a h != 0) + B1 (h = 0). No other pivot locus.
+- Still running there: M22's B_h, B_a, B_hw, B_ahw (32003), the 65521 replicas, R_hsw; X29's two (P) models.
+- Axis plane a = 0 (not needed by the theorem): B(9) fails only at omega = h, 4h^2 + 1 = 0 (ORCH's full basis at 32003:
+  omega - h, h^2 + 1/4); prime 65521 and the alpha_z test pending there; my local check at 65521 agrees.
