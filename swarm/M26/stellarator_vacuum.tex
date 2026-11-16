@@ -1270,6 +1270,13 @@ alone, so $\psi=\psi(\Gamma)$ on a piece of the cylinder $R=R_0$, which contains
 (B4$'$).
 \end{proof}
 
+\begin{remark}[when \Szero\ and \Rst\ are needed]\label{rem:whenS0}
+By Lemma~\ref{lem:stell}\,(d) the axis crosses $l$ at two points, and the proof of Theorem~\ref{thm:B} can be run at
+either of them (and, for a field with several field periods, on each of its symmetry lines). If $W\not\equiv0$ on $l$
+near one crossing, Theorem~\ref{thm:0} gives alternative (i) there with \PG, \Ust, \Sst\ only. So \Szero\ and \Rst\ are
+needed only for fields with $\grad G\equiv0$ on every symmetry line near every crossing with the axis.
+\end{remark}
+
 \begin{corollary}[in terms of the symmetry-field definition]\label{cor:C}
 Let $\Gamma$, $N$, $\sigma$, $l$ be as in Theorem~\ref{thm:B}, $\B$ a vacuum field on $N$ with $\sigma_*\B=-\B$,
 $\B\neq0$ tangent to $\Gamma$. Let $\psi\in C^\infty(N)$ with $\grad\psi=0$ on $\Gamma$, $\grad\psi\ne0$ and
@@ -1305,7 +1312,7 @@ is: elliptic axis with $\iota(0)\neq N/M$.
 \section{Evidence for the finite statements}\label{sec:evidence}
 
 None of the five statements is proved. This section lists, for each, what has been computed, by which lane, in which
-formulation, over which field, and what is not covered. State of the cluster jobs: 16 November 2026, 10:30 workstation
+formulation, over which field, and what is not covered. State of the cluster jobs: 16 November 2026, 11:40 workstation
 time (the log is \texttt{swarm/ORCH/cluster/JOBS.md}).
 
 \subsection{Reading the tables}
@@ -1433,15 +1440,27 @@ axis plane $a=0$, $(h,\omega)$ free & $L=9$, J, both primes & \emph{not} unit: e
 both sets of line conditions; \texttt{swarm/M26/audit/}).} The J-slices above leave the third jet free, so they contain
 the jets with $W=0$ along the line: \Szero\ has at least the slice evidence of \Bst; the C-computations (which need
 $g\neq0$) say nothing about it. In addition:}\\
-14 zero-strain second jets (5 on $\Phi=0$, one from a non-helicoid axisymmetric field, 2 umbilic, 6 generic) & $L=9$,
- J, $\F_{32003}$, $\F_{65521}$ & on every slice the jets with both line conditions form a single point (reduced, except
- at $(1,0,1,0,0)$), with $\alpha_y=\alpha_z=0$. \texttt{s0\_sweep.py} & mod $p$\\
+20 rational zero-strain second jets (5 on $\Phi=0$, one of them umbilic; one from a non-helicoid axisymmetric
+ field; 2 umbilic off $\Phi=0$; 12 others) & $L=9$, J, $\Q$ & with both line conditions the exporter (run over $\Q$) leaves, on 17 slices, univariate
+ polynomials in one kernel coordinate whose gcd is that coordinate (its square at $(1,0,1,0,0)$), and
+ $\alpha_y,\alpha_z$ are multiples of it; on one slice a two-variable system with Gr\"obner basis two coordinates; on two
+ umbilic slices no equation and $\alpha_y=\alpha_z=0$ identically. So \Szero${}_9$ holds on these slices over every
+ field of characteristic 0. \texttt{s0\_exactQ.py}, \texttt{s0\_exactQ\_slices.txt} & $\Q$\\
+14 of these slices & $L=9$, J, $\F_{32003}$, $\F_{65521}$ & the same with msolve: the jets with both line conditions form a
+ single point with $\alpha_y=\alpha_z=0$. \texttt{s0\_sweep.py} & mod $p$\\
 $(h,r)$ free, $t=-r$, $k=1$, at $a\in\{1,2,\tfrac12,-3,\tfrac53\}$ (both primes) and 12 further values of $a$
- ($\F_{32003}$); no guard & $L=9$, J & $\alpha_y=0$ except where $r^2+\tfrac14=0$, $h=r$; $\alpha_z=0$ except where
- $(r^2+\tfrac14)\,((r-\tfrac a2)^2+\tfrac14)=0$: \emph{no real exceptional second jet}. \texttt{s0\_param.py},
- \texttt{s0\_analyse.py} & mod $p$\\
-$(a,h,r)$ free & $L=9$, J & no answer locally (more than 1.9\,GB without pseudo-elimination; msolve crash with it):
- cluster job \texttt{swarm/M26/cluster/README.md} & --\\
+ ($\F_{32003}$); no guard & $L=9$, J & the Rabinowitsch systems are not unit, with finitely many exceptional $(h,r)$;
+ the elimination polynomial in $r$ is $r^2+\tfrac14$ for $\alpha_y$ and
+ $(r^2+\tfrac14)\,((r-\tfrac a2)^2+\tfrac14)^2$ for $\alpha_z$ in all 44 systems (checked by
+ \texttt{s0\_pattern\_check.py}): \emph{no real exceptional second jet}. \texttt{s0\_param.py}, \texttt{s0\_analyse.py}
+ & mod $p$\\
+the same with the single guard $4h^2+k^2\neq0$, $a\in\{1,2,-3\}$ & $L=9$, J, $\F_{32003}$ & unit for both targets: at
+ these $a$ every exceptional second jet lies on the complex locus $4h^2+k^2=0$ (the locus found by \lane{M22},
+ \lane{M24} for \Rst\ and for \Bst\ at $a=0$) & mod $p$\\
+$(a,h,r)$ free & $L=9$, J & no answer locally: msolve exceeded the 1.9\,GB limit of this lane with and without the
+ guard, and crashed on the pseudo-eliminated system (3 kernel variables, $2.9\cdot10^5$ terms). Cluster job
+ \texttt{swarm/M26/cluster/README.md}. An attempt to obtain the two-parameter result at $a=1$ over $\Q$ with Singular
+ had not finished when this was written & --\\
 \multicolumn{4}{@{}p{0.97\textwidth}@{}}{\emph{Pending or failed.} Parametric \Bst\ in formulation J
 (\lane{M22}'s \texttt{B\_h}, \texttt{B\_a}, \texttt{B\_hw}, \texttt{B\_ahw}; $h=0$: B1, B2): out of memory at
 96--128\,GB around F4 degree 15--16; reruns with 360--700\,GB wait for the end of a maintenance window. In
@@ -1666,6 +1685,17 @@ Statement & Smallest decisive computation & Honest feasibility\\
  natural starting point.\\
 \bottomrule
 \end{longtable}
+\noindent\textbf{A reduction reported while this document was being finished (not audited).} Lane \lane{M27}
+(\texttt{swarm/M27/theorem.md}, Lemma~F, 16 November 11:36) reports a unique-continuation lemma at the axis crossing in
+formulation C: if the line functions satisfy the equations of normal levels 1 and 3 of the line system near a point
+$x_0$ with $a(x_0)=0$, $k(x_0)g(x_0)\neq0$, and if $s$ and $\uu_0''$ vanish to second order at $x_0$, then $s\equiv0$ and
+$\uu_0''\equiv0$ near $x_0$. With it, Theorem~\ref{thm:A} would be conditional on a single pointwise statement about
+jets at axis-type second jets ($a=0$, $W\neq0$: nominal stage 10 forces $s=s'=0$ and $\uu_0''=\uu_0'''=0$ at the point)
+instead of \PG, \Ust\ and \Sst; that statement has three parameters and is the subject of the cluster job AX. This
+lemma rests on \lane{M25}'s level-1 and level-3 polynomials, which were not re-derived here
+(Appendix~\ref{app:linesys}); it has not been checked in this audit and is not used in this document.
+
+\medskip
 \noindent A cheaper intermediate goal that would already be a theorem: the statements over $\Q$ on an \emph{open set}
 of second jets near axis-type jets with definite $Q$ would give Theorem~\ref{thm:A} for fields whose jets at the
 crossing lie in that set. No such open-set result exists yet either.
@@ -1847,6 +1877,9 @@ swarm/sw run M26 swarm/M26/audit/s0_sweep.py --prime 32003 --scratch <dir>      
 swarm/sw run M26 swarm/M26/audit/s0_param.py --pars 1,1,1,1,-1 --free h,omega \
      --prime 32003 --quiet --nopseudo --solve <dir>                             # (S0), (h,r) free
 swarm/sw run M26 swarm/M26/audit/s0_analyse.py <dir>/s0par_*.ms         # exceptional parameters
+python3 swarm/M26/audit/s0_pattern_check.py swarm/M26/audit/s0_param_fixed_a_analysis.txt \
+     swarm/M26/audit/s0_param_more_a_p32003.txt                         # the 44 systems
+swarm/sw run M26 swarm/M26/audit/s0_exactQ.py slice "1,1,1,1;2,-1,1,3"  # (S0) over Q on slices
 \end{verbatim}
 }
 \subsection{Files and hashes}

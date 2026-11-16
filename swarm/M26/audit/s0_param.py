@@ -33,6 +33,7 @@ def main():
     ap.add_argument('--seconds', type=int, default=900)
     ap.add_argument('--noguards', action='store_true', help='do not add the pivot guards to the msolve tests')
     ap.add_argument('--quiet', action='store_true')
+    ap.add_argument('--cguard', action='store_true', help='add the guard Gc*(4h^2+1) - 1 (k = 1): the complex locus 4h^2 + k^2 = 0')
     ap.add_argument('--nopseudo', action='store_true', help='skip the pseudo-elimination: no pivot locus is excluded')
     A = ap.parse_args()
     pars = A.pars.split(','); free = [v for v in A.free.split(',') if v]
@@ -110,7 +111,11 @@ def main():
             es = list(base) + [poly_str(g, names, prefix='T') + '+' + str(A.prime - 1)] + [q for _, q in guards]
             used = set(active) | set(par_idx) | {j for j, d in enumerate(g.degrees()) if d > 0}
             parnames = [names[j] for j in sorted(set(par_idx))]
-            vs = ['T'] + [n for n, _ in guards] + [names[j] for j in sorted(used) if names[j] not in parnames][::-1] + parnames
+            extra = []
+            if A.cguard:
+                es.append('4*Gc*h^2+1*Gc+%d' % (A.prime - 1))
+                extra = ['Gc']
+            vs = ['T'] + extra + [n for n, _ in guards] + [names[j] for j in sorted(used) if names[j] not in parnames][::-1] + parnames
             src = os.path.join(A.solve, '%s_%s_p%d.ms' % (tag, test, A.prime))
             write_ms(src, vs, A.prime, es)
             if A.export:

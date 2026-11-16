@@ -22,8 +22,15 @@ So no real exceptional second jet at these values of a. The job below is the sam
     msolve -e <n> -g 2 -t 16 -f <file> -o <file>.out          # for each of the two files (do NOT use ulimit -v)
     # second prime: the same with --prime 65521
 
-Locally J1 exceeded 1.9 GB after 3 minutes (4 threads) and was stopped; no answer. A variant with pseudo-elimination
-(drop `--nopseudo`; 3 kernel variables, 293948 terms, guards a, a^2+1, h) crashed msolve (rc -11) after 150 s.
+    # J2 (the cleaner one, EXPECTED [1]): the same with the guard 4h^2 + 1 != 0 (k = 1: the complex locus 4h^2 + k^2 = 0)
+    python3 swarm/M26/audit/s0_param.py --pars 1,1,1,1,-1 --free a,h,omega --prime 32003 --quiet --nopseudo --cguard \
+        --export swarm/M26/cluster/in
+    msolve -g 2 -t 16 -f <file> -o <file>.out                # for each of the two files; then --prime 65521
+
+Locally J1 exceeded 1.9 GB after 3 minutes (4 threads) and was stopped; J2 exceeded 1.9 GB after 2 minutes; no answer.
+A variant with pseudo-elimination (drop `--nopseudo`; 3 kernel variables, 293948 terms, guards a, a^2+1, h) crashed
+msolve (rc -11) after 150 s. With a FIXED (a = 1, 2, -3; `--free h,omega`) J2 is `[1]` in 2 s: at these a every
+exceptional second jet has 4h^2 + 1 = 0.
 
 ## Expected answer and what each outcome means
 
@@ -36,4 +43,7 @@ zero with a != 0; for the alpha_y test the ideal should contain 4 omega^2 + 1, f
 - Elimination ideal with a real component (a curve or surface of second jets): a finding. It would be a family of
   stage-9 jets with zero strain and W = 0 along the line whose quadratic part of u is not Killing; the job must then be
   repeated at stage 10 or 11 (`--stage 10`), and the component reported.
-- `[1]` (unit): not expected (it would contradict the fixed-a runs); check the input.
+- J1 `[1]` (unit): not expected (it would contradict the fixed-a runs); check the input.
+- J2 `[1]` at both primes: (S0) at stage 9 holds for all (a,h,r) in the algebraic closure of F_p with a != 0 and
+  4h^2 + 1 != 0, in particular at the reduction of every real second jet with a != 0 (CLAIM, mod p).
+  J2 non-unit: a finding; please run it with `-e <n>` and post the elimination ideal.

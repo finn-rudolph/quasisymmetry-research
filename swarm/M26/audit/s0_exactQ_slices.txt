@@ -1,0 +1,20 @@
+{'pars': ['1', '-3', '1', '-2', '2'], 'equations': 27, 'active': ['k3v1'], 'seconds': 0.6, 'gcd': 'k3v1', 'alpha_y': '-2*k3v1', 'alpha_z': '8*k3v1/13', 'S0_over_Q': True}
+{'pars': ['1', '1', '1', '2', '-2'], 'equations': 27, 'active': ['k3v1'], 'seconds': 0.6, 'gcd': 'k3v1', 'alpha_y': '-2*k3v1', 'alpha_z': '-8*k3v1/7', 'S0_over_Q': True}
+{'pars': ['2', '1', '1', '3', '-3'], 'equations': 27, 'active': ['k3v1'], 'seconds': 0.6, 'gcd': 'k3v1', 'alpha_y': '-2*k3v1', 'alpha_z': '-8*k3v1/7', 'S0_over_Q': True}
+{'pars': ['1/2', '2', '1', '4', '-4'], 'equations': 27, 'active': ['k3v1'], 'seconds': 0.6, 'gcd': 'k3v1', 'alpha_y': '-2*k3v1', 'alpha_z': '-16*k3v1/31', 'S0_over_Q': True}
+{'pars': ['-1', '1', '1', '0', '0'], 'equations': 27, 'active': ['k3v1'], 'seconds': 0.6, 'gcd': 'k3v1', 'alpha_y': '-2*k3v1', 'alpha_z': '-8*k3v1/7', 'S0_over_Q': True}
+{'pars': ['1', '0', '1', '0', '0'], 'equations': 18, 'active': ['k3v1'], 'seconds': 0.6, 'gcd': 'k3v1**2', 'alpha_y': '-2*k3v1', 'alpha_z': '0', 'S0_over_Q': True}
+{'pars': ['1', '1', '1', '1', '-1'], 'equations': 27, 'active': ['k3v1'], 'seconds': 0.7, 'gcd': 'k3v1', 'alpha_y': '-2*k3v1', 'alpha_z': '-8*k3v1/3', 'S0_over_Q': True}
+{'pars': ['2', '-1', '1', '3', '-3'], 'equations': 27, 'active': ['k3v1'], 'seconds': 0.6, 'gcd': 'k3v1', 'alpha_y': '-2*k3v1', 'alpha_z': '8*k3v1/11', 'S0_over_Q': True}
+{'pars': ['1/2', '3', '1', '-2', '2'], 'equations': 27, 'active': ['k3v1'], 'seconds': 0.7, 'gcd': 'k3v1', 'alpha_y': '-2*k3v1', 'alpha_z': '24*k3v1/5', 'S0_over_Q': True}
+{'pars': ['3', '1/2', '1', '2/3', '-2/3'], 'equations': 27, 'active': ['k3v1'], 'seconds': 0.7, 'gcd': 'k3v1', 'alpha_y': '-2*k3v1', 'alpha_z': '-18*k3v1', 'S0_over_Q': True}
+{'pars': ['-2', '1', '1', '5', '-5'], 'equations': 33, 'active': ['k3v1', 'k4v1'], 'seconds': 0.7, 'groebner': ['k3v1', 'k4v1'], 'alpha_y': '-2*k3v1', 'alpha_z': '8*k3v1/5', 'S0_over_Q': True}
+{'pars': ['1', '2', '1', '-1', '1'], 'equations': 27, 'active': ['k3v1'], 'seconds': 0.6, 'gcd': 'k3v1', 'alpha_y': '-2*k3v1', 'alpha_z': '-16*k3v1/3', 'S0_over_Q': True}
+{'pars': ['1', '0', '1', '1', '-1'], 'equations': 0, 'active': [], 'seconds': 0.6, 'variety': 'no equation left (all coordinates eliminated)', 'alpha_y': '0', 'alpha_z': '0', 'S0_over_Q': True}
+{'pars': ['2', '0', '1', '-3', '3'], 'equations': 0, 'active': [], 'seconds': 0.6, 'variety': 'no equation left (all coordinates eliminated)', 'alpha_y': '0', 'alpha_z': '0', 'S0_over_Q': True}
+{'pars': ['5/3', '-7/2', '1', '11/4', '-11/4'], 'equations': 27, 'active': ['k3v1'], 'seconds': 0.7, 'gcd': 'k3v1', 'alpha_y': '-2*k3v1', 'alpha_z': '4*k3v1/9', 'S0_over_Q': True}
+{'pars': ['-3/4', '2/5', '1', '-9/7', '9/7'], 'equations': 27, 'active': ['k3v1'], 'seconds': 0.7, 'gcd': 'k3v1', 'alpha_y': '-2*k3v1', 'alpha_z': '-1680*k3v1/4531', 'S0_over_Q': True}
+{'pars': ['7', '3', '1', '1/9', '-1/9'], 'equations': 27, 'active': ['k3v1'], 'seconds': 0.7, 'gcd': 'k3v1', 'alpha_y': '-2*k3v1', 'alpha_z': '-1512*k3v1/2101', 'S0_over_Q': True}
+{'pars': ['1/5', '-1/3', '1', '2', '-2'], 'equations': 27, 'active': ['k3v1'], 'seconds': 0.7, 'gcd': 'k3v1', 'alpha_y': '-2*k3v1', 'alpha_z': '24*k3v1/415', 'S0_over_Q': True}
+{'pars': ['4/3', '5/2', '-1', '3/7', '-3/7'], 'equations': 27, 'active': ['k3v1'], 'seconds': 0.7, 'gcd': 'k3v1', 'alpha_y': '-2*k3v1', 'alpha_z': '280*k3v1/423', 'S0_over_Q': True}
+{'pars': ['-5/2', '-1/4', '2', '6', '-6'], 'equations': 27, 'active': ['k3v1'], 'seconds': 0.7, 'gcd': 'k3v1', 'alpha_y': '-2*k3v1', 'alpha_z': '-16*k3v1/95', 'S0_over_Q': True}
