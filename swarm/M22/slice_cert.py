@@ -11,6 +11,7 @@ Usage:
    swarm/sw run M22 swarm/M22/slice_cert.py verify 9 1,1,1,1,-1 swarm/M22/runs/cert_s0_1_L9
 """
 import sys, json, re
+sys.set_int_max_str_digits(0)
 sys.path.insert(0, 'swarm/M22')
 from fractions import Fraction
 from line_model import build, u2_coords
@@ -76,7 +77,7 @@ def main():
         if s in ('0', ''):
             return C.constant(0)
         s2 = re.sub(r'(?<![\w.])(\d+)/(\d+)', r'Q(\1,\2)', s)
-        s2 = re.sub(r'(?<![\w.,(])(\d+)(?![\d,)])', r'Q(\1,1)', s2)
+        s2 = re.sub(r'(?<![\w.,(^])(\d+)(?![\d,)])', r'Q(\1,1)', s2)
         s2 = s2.replace('^', '**')
         return eval(s2, {'Q': lambda a, b: C.constant(fmpq(a, b)), **env})
     ok = True

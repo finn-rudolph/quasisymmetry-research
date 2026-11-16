@@ -1,0 +1,41 @@
+['1', '1', '1', '1', '1'] certificate PASSED multipliers 9 terms 18 sec 0.1
+['0', '1', '1', '2', '1'] unit: non-zero constant equation in the exact elimination over Q
+['1', '0', '1', '1', '1'] certificate PASSED multipliers 3 terms 4 sec 0.1
+['0', '0', '1', '1', '1'] unit: non-zero constant equation in the exact elimination over Q
+['2', '1', '1', '1', '2'] certificate PASSED multipliers 9 terms 18 sec 0.1
+['1', '1', '1', '1', '0'] certificate PASSED multipliers 9 terms 18 sec 0.1
+['1', '1', '1', '0', '1'] certificate PASSED multipliers 9 terms 18 sec 0.1
+['1', '1', '-1', '1', '1'] certificate PASSED multipliers 9 terms 18 sec 0.1
+['1/5', '1', '1', '2', '3'] certificate PASSED multipliers 9 terms 18 sec 0.1
+['3', '-2', '1', '1', '1'] certificate PASSED multipliers 9 terms 18 sec 0.1
+['-4', '-2', '1', '1/4', '1/4'] certificate PASSED multipliers 9 terms 18 sec 0.1
+['3', '-5/4', '1', '-3/2', '0'] certificate PASSED multipliers 9 terms 18 sec 0.1
+['5/4', '-1', '1', '3', '-1'] certificate PASSED multipliers 9 terms 18 sec 0.1
+['2', '3/2', '1', '-2', '0'] certificate PASSED multipliers 9 terms 18 sec 0.1
+['-4/3', '-5/3', '1', '5/4', '1'] certificate PASSED multipliers 9 terms 18 sec 0.1
+['-2/3', '3/4', '1', '1/2', '3'] certificate PASSED multipliers 9 terms 18 sec 0.1
+['1/2', '5/4', '1', '0', '-1/3'] certificate PASSED multipliers 9 terms 18 sec 0.1
+['-5/4', '4', '1', '3', '1/2'] certificate PASSED multipliers 9 terms 18 sec 0.1
+['-1/4', '5', '1', '1', '-1/2'] certificate PASSED multipliers 9 terms 18 sec 0.1
+['2', '-2', '1', '-3', '1'] certificate PASSED multipliers 9 terms 18 sec 0.1
+['0', '1', '1', '1/3', '4'] unit: non-zero constant equation in the exact elimination over Q
+['0', '1', '1', '0', '1/3'] unit: non-zero constant equation in the exact elimination over Q
+['3/2', '1/2', '1', '1/3', '0'] certificate PASSED multipliers 9 terms 18 sec 0.1
+['-2', '1', '1', '3', '2'] certificate PASSED multipliers 9 terms 40 sec 0.1
+['1', '-5/3', '1', '-6', '-5'] certificate PASSED multipliers 9 terms 18 sec 0.1
+['1', '2', '1', '-1', '-5/2'] certificate PASSED multipliers 9 terms 18 sec 0.1
+['-1/3', '-5/2', '1', '-4/3', '1'] certificate PASSED multipliers 9 terms 18 sec 0.1
+['4/3', '4/3', '1', '1/3', '1/4'] certificate PASSED multipliers 9 terms 18 sec 0.1
+['-5', '-1/2', '1', '-1/4', '3'] certificate PASSED multipliers 9 terms 18 sec 0.1
+['-2', '-1', '1', '3/4', '-3'] certificate PASSED multipliers 9 terms 18 sec 0.1
+['-3/2', '-4', '1', '5/2', '1/4'] certificate PASSED multipliers 9 terms 18 sec 0.1
+['1', '1', '1', '-3', '0'] certificate PASSED multipliers 9 terms 18 sec 0.1
+['1', '-2', '1', '-2', '-2'] certificate PASSED multipliers 9 terms 18 sec 0.1
+['-5', '-2/3', '1', '5/2', '0'] certificate PASSED multipliers 9 terms 18 sec 0.1
+['-4', '2', '1', '3/2', '3/4'] certificate PASSED multipliers 9 terms 18 sec 0.1
+['-4', '0', '1', '-1', '-3/4'] certificate PASSED multipliers 5 terms 13 sec 0.1
+['3/2', '1', '1', '1', '-1/2'] certificate PASSED multipliers 9 terms 18 sec 0.1
+['-2', '3/4', '1', '-2', '-2'] certificate PASSED multipliers 9 terms 18 sec 0.1
+['-1/2', '-1/4', '1', '-1', '4'] certificate PASSED multipliers 9 terms 18 sec 0.1
+['0', '1', '1', '3', '-5'] unit: non-zero constant equation in the exact elimination over Q
+SUMMARY stage 9 slices 44 exact-Q certificates passed 35 unit by constant equation 5 skipped (hypersurface) 4 failed/undecided 0

@@ -172,3 +172,10 @@ checked against X13's W = ranktwo()), `sweep3.py`, `wline_gb.py`, `wline_family.
   not rerun locally. Added to `cluster/README.md`: the corrected expectation for R_hr (non-unit because of the complex
   locus), the guarded variants (`--cguard`), variants without pseudo-elimination (`--nopseudo`, `line_param.py
   --export`: no pivot locus excluded), R with a free, and the 65521 replicas. ASK posted.
+- EXACT Q (22:05): R(9) on all 40 off-hypersurface slices of the sweep: Singular `lift(I, 1)` is instant on these
+  small systems (4 kernel variables, 27 equations); identities 1 = sum T_i E_i verified with flint on 35 slices, a
+  non-zero rational constant equation on 5 (`cert_batch_w.py`, `runs/cert_batch_w_L9.{txt,json}`; single slice:
+  `slice_cert_w.py`). B(9) on the axis slice (0,1,1,2,-2): Singular lift over Q finishes in under 2 min (7 kernel
+  variables, 39 equations; multipliers with 6500-digit coefficients), both identities verified with flint
+  (`slice_cert.py`, `runs/cert_a0_L9.verify.json`). On a != 0 slices (9 variables) Singular does not finish.
+  theorem.md Proposition 5.

@@ -1,0 +1,20 @@
+{
+ "stage": 9,
+ "pars": [
+  "1",
+  "1",
+  "1",
+  "1",
+  "1"
+ ],
+ "variables": [
+  "k3v1",
+  "k3v2",
+  "k4v2",
+  "k5v1"
+ ],
+ "equations": 27,
+ "multipliers": 9,
+ "multiplier_terms": 18,
+ "passed": true
+}

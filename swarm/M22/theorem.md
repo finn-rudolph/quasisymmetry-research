@@ -176,3 +176,28 @@ With X27's Lemma A (F' != 0 at the crossing of l with a regular closed axis) and
 (P) "no real invariant stage-11 jet with W != 0 and s != 0" (X29's lane) this would give: an analytic
 stellarator-symmetric vacuum QS field with nested tori about a regular closed axis is Euclidean-symmetric or has |B|
 constant on field lines; no assumption on the Hessian of the flux function. (P), B, R are not proved in general.
+
+## Proposition 5 (exact rational certificates on fixed second jets; computer-assisted)
+
+(a) R(9), exact over Q. For each of the 40 second jets with non-zero strain off the helical hypersurface listed in
+`runs/cert_batch_w_L9.json` (the 14 special and 30 seeded random slices of `sweep3.py`, minus the 4 on the
+hypersurface): there is NO invariant stage-9 vacuum jet over that second jet with W = 0 along the line
+([x^j] d_y G(x,0,0) = 0, j <= 5), over any field of characteristic 0. On 5 of them a non-zero rational constant
+appears among the compatibility equations after the exact constant-pivot elimination; on the other 35 an explicit
+identity  1 = sum_i T_i E_i  with rational polynomial multipliers T_i (9 non-zero multipliers, 18 terms in total on
+the generic slices) is verified.
+(b) B(9), exact over Q, on the axis-type second jet (a,h,k,r,t) = (0,1,1,2,-2) (u parallel to B at the point,
+W = 4k^2(h - r) = -4, zero strain): alpha_z = 2 k3v3 and alpha_y = (16/3) k3v3^2 + 10 k3v3 lie in the ideal I
+generated over Q by the 39 stage-9 compatibility equations with the line conditions (identities
+target = sum_i T_i E_i verified). Hence every invariant stage-9 jet over this second jet with zero strain along the
+line (to the visible order) has a Killing 2-jet of u, over any field of characteristic 0.
+(Further axis slices: `runs/cert_batch_b_a0.txt`, where completed.)
+Proof. The equations E_i are produced over Q by X29's exporter (`swarm/X29/inv_model.py`, exact rational symbol
+solves and substitutions that divide only by non-zero constants, so no component is lost and none is added) with
+the line conditions appended as linear resp. polynomial equations (`line_model.py`, `wline_model.py`). The
+multipliers are computed by Singular (`lift`) and the identities are then checked independently with python-flint
+(fmpq_mpoly, exact): `cert_batch_w.py` for (a), `slice_cert.py` / `cert_batch_b.sh` for (b). The multiplier files
+of (b) are large (33 MB of rational coefficients with up to 6500 digits) and are regenerated in about two minutes.
+QED
+These are statements about finite jets over single second jets; they are the exact versions of the mod-p results
+on the same slices, not parametric statements.

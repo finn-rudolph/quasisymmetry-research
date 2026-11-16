@@ -1,0 +1,1 @@
+built 46 equations 4.0 s; target 1007*k3v1 + 930*k3v3 pairs []
