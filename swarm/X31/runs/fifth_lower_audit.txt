@@ -1,0 +1,2 @@
+lower levels (level,total rows,nonzero F4/D4 multiples): [(2, 3, 0), (3, 14, 0), (4, 41, 3)]
+LOWER_SUBSTITUTION_EXACT_AUDIT_PASS 5.41

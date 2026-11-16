@@ -1,0 +1,4 @@
+engine output built 32.37
+DIRECT_E2_DEGREE6_IDENTITY_PASS
+rational seed 31 A 5/3 nu 3/7 I2 2/5 seconds 32.44
+E2 degree6 is nonzero for arbitrary parameters: True

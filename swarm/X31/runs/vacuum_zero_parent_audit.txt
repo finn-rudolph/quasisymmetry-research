@@ -1,0 +1,4 @@
+cross exceptional pivot value: 152962999/5760000
+cross EXACT_Q_PASS; degrees 7 8 Bezout verified
+flat EXACT_Q_PASS; degrees 4 6 Bezout verified
+VACUUM_SINGULAR_SLICE_CERTIFICATE_PASS

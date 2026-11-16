@@ -1,8 +1,8 @@
 # Validated closure of the three M23 axes
 
 Scope: curves and finite formal near-axis expansions, not existence of an
-exact magnetic field. The proof below becomes a computer-assisted existence
-proof when `closure_arb.py` finishes with `CERTIFIED_THREE_CLOSED_AXES`.
+exact magnetic field. The proof below is a computer-assisted existence
+proof: `closure_arb.py` finished with `CERTIFIED_THREE_CLOSED_AXES`.
 The independent non-validated refinement is `closure_mp.py`.
 
 ## Dimensionless equations and closing map
