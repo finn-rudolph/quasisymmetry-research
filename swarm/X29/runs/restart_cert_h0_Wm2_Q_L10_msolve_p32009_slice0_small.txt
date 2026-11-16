@@ -1,0 +1,84 @@
+Initial seed for pseudo-random number generator is 1794793015
+
+--------------- INPUT DATA ---------------
+#variables                       7
+#equations                      22
+#invalid equations               0
+field characteristic         32009
+homogeneous input?               0
+signature-based computation      0
+monomial order                 DRL
+basis hash table resetting     OFF
+linear algebra option            2
+initial hash table size     131072 (2^17)
+max pair selection             ALL
+reduce gb                        1
+#threads                         4
+info level                       2
+generate pbm files               0
+------------------------------------------
+
+Legend for f4 information
+--------------------------------------------------------
+deg       current degree of pairs selected in this round
+sel       number of pairs selected in this round
+pairs     total number of pairs in pair list
+mat       matrix dimensions (# rows x # columns)
+density   density of the matrix
+new data  # new elements for basis in this round
+          # zero reductions during linear algebra
+time(rd)  time of the current f4 round in seconds given
+          for real and cpu time
+--------------------------------------------------------
+
+deg     sel   pairs        mat          density            new data         time(rd) in sec (real|cpu)
+------------------------------------------------------------------------------------------------------
+  3       1      21       2 x 30         81.67%        1 new       0 zero         0.00 | 0.00         
+  4       9      21      18 x 83         39.09%        1 new       8 zero         0.00 | 0.00         
+  5       4      13      29 x 146        29.45%        4 new       0 zero         0.00 | 0.00         
+  6      10      16      81 x 286        19.85%        8 new       2 zero         0.00 | 0.00         
+  6      31      37     130 x 580        18.15%       28 new       3 zero         0.00 | 0.00         
+  6      56     111     241 x 843        20.45%       42 new      14 zero         0.00 | 0.00         
+  6      16     228     278 x 1066       20.04%       16 new       0 zero         0.00 | 0.00         
+  7     284     288    1087 x 2185       14.30%      122 new     162 zero         0.02 | 0.03         
+  6      21     482     252 x 890        31.32%       21 new       0 zero         0.00 | 0.00         
+  6      66     504     426 x 1179       26.64%       52 new      14 zero         0.01 | 0.01         
+  6     134     582     590 x 1294       26.74%       95 new      39 zero         0.01 | 0.02         
+  6     223     815     821 x 1369       27.83%      196 new      28 zero         0.03 | 0.05         
+  6     541    1428    1410 x 1457       27.85%      420 new     137 zero         0.12 | 0.18         
+  5    1288    1766    1929 x 769        20.00%      128 new    1160 zero         0.05 | 0.07         
+------------------------------------------------------------------------------------------------------
+reduce final basis        1 x 1         100.00%        1 new       0 zero         0.00 | 0.00         
+------------------------------------------------------------------------------------------------------
+
+---------------- TIMINGS ----------------
+overall(elapsed)        0.25 sec
+overall(cpu)            0.38 sec
+select                  0.03 sec  12.4%
+symbolic prep.          0.02 sec   8.3%
+update                  0.14 sec  58.3%
+convert                 0.00 sec   1.2%
+linear algebra          0.05 sec  19.4%
+reduce gb               0.00 sec   0.0%
+-----------------------------------------
+
+---------- COMPUTATIONAL DATA -----------
+size of basis                     1
+#terms in basis                   1
+#pairs reduced                 2684
+#GM criterion                664029
+#redundant elements            1155
+#rows reduced                  5403
+#zero reductions               1567
+max. matrix data               1087 x 2185 (14.304%)
+max. symbolic hash table size  2^12
+max. basis hash table size     2^16
+-----------------------------------------
+
+Grobner basis has a single element
+No solution
+
+
+------------------------------------------------------------------------------------
+msolve overall time           0.25 sec (elapsed) /  0.38 sec (cpu)
+------------------------------------------------------------------------------------

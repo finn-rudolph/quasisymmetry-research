@@ -14,8 +14,9 @@ claim. A timeout or memory failure is inconclusive.
 
 | Job | Exact physical second jet | Guards | Input |
 |---|---|---|---|
-| `generic_s_p32003` | a=h=k=1, r=t=s | s W != 0 | `swarm/X29/runs/restart_generic_s_L11.json` and its equation chunks |
-| `a0_sw_p32003` | a=0, h=2+w, k=1, r=2, t=2s-2 | s w != 0, W=4w | clean build below; use its completed L11 model only |
+| **`generic_s_reduced_p32003`** | a=h=k=1, r=t=s | s W != 0 | `swarm/X29/runs/restart_generic_s_span.json`; 37 equations, 10 variables, 229159 terms |
+| **`a0_sw_reduced_p32003`** | a=0, h=2+w, k=1, r=2, t=2s-2 | s w != 0, W=4w | `swarm/X29/runs/restart_a0_sw_span.json`; 71 equations, 19 variables, 461510 terms |
+| `generic_s_p32003` (archived larger input) | a=h=k=1, r=t=s | s W != 0 | `swarm/X29/runs/restart_generic_s_L11.json` and its equation chunks; 41 equations |
 | second-prime replicas | same physical maps | same guards | rebuild at 32009, or explicitly reduce a Q source; never reinterpret modular coefficients at another prime |
 
 The saved full generic-s model built successfully in the local 4 GB
@@ -23,6 +24,21 @@ budget. Its local msolve run at 32003 with pair cap 1000 terminated by
 SIGSEGV after about 233 seconds; the last reported matrix was
 119455 by 248632. The cause is undetermined. This is neither a unit nor
 a nonunit result, and this package does not label it a memory failure.
+
+The unsplit two-parameter model has also completed full stage eleven
+under 4 GB. Exact post-export transformations give the two recommended
+smaller inputs. `swarm/X29/restart_span.md` proves that the saved
+invertible scalar row transformations preserve the generated ideal;
+every resulting polynomial identity is verified. On the a=0 plane,
+`swarm/X29/restart_rank_compact.md` first removes the two redundant graph
+coordinates W=4w and iv_W=iv_w/4 by an explicitly verified consequence
+of the original equations. It adds no guard and preserves s,w,
+including h=0 at w=-2. These models are equivalent to their full L11
+exported systems; they are not the separate necessary-only fallback.
+
+Both reduced models remain undecided: their bounded 180-second
+msolve runs at 32003, with pair caps 500 and 250 respectively, timed
+out without a completed basis. These are the recommended cluster jobs.
 
 The parameter plane includes the earlier a=0 line at w=-1 and the h=0
 stratum at w=-2. It does **not** invert h=w+2. It excludes zero strain
@@ -70,7 +86,7 @@ Build the unsplit two-parameter a=0 plane:
 bash swarm/X29/cluster/build_model.sh a0-sw 32003
 ```
 
-The expected completed outputs are respectively
+The expected completed outputs of these reproduction commands are respectively
 `swarm/X29/runs/cluster_generic_s_p32003_L11.json` and
 `swarm/X29/runs/cluster_a0_sw_p32003_L11.json`, including all equation
 chunks named by those files. Each nonfinal stage nine or ten also saves
@@ -89,9 +105,35 @@ The earlier exact saved generic model can be used directly without
 repeating its finished build. Do not mistake an L10 checkpoint for a
 completed L11 export.
 
+For fresh reproductions, the same optional post-export reductions are
+available in `restart_rank_compact.py` and `restart_span.py`. Their
+proofs and commands are in the two Markdown files cited above. The
+already saved recommended reduced models may be used directly.
+
 ## Expand exact solver input into small plain chunks
 
-For the already saved generic-s L11 model:
+Prepare the recommended generic-s reduced input:
+
+```sh
+SW_TIMEOUT=120 SW_MEM_GB=4 swarm/sw run X29 swarm/X29/cluster/prepare_msolve.py \
+  swarm/X29/runs/restart_generic_s_span.json \
+  --tag generic_s_reduced_p32003 --prime 32003 \
+  > swarm/X29/runs/cluster_prepare_generic_s_reduced_p32003.txt 2>&1
+```
+
+Prepare the recommended unsplit two-parameter reduced input:
+
+```sh
+SW_TIMEOUT=120 SW_MEM_GB=4 swarm/sw run X29 swarm/X29/cluster/prepare_msolve.py \
+  swarm/X29/runs/restart_a0_sw_span.json \
+  --tag a0_sw_reduced_p32003 --prime 32003 \
+  > swarm/X29/runs/cluster_prepare_a0_sw_reduced_p32003.txt 2>&1
+```
+
+The manifests determine whether preparation has actually completed;
+the examples alone do not claim that these new chunks already exist.
+
+The archived larger generic-s L11 input was prepared with:
 
 ```sh
 SW_TIMEOUT=120 SW_MEM_GB=4 swarm/sw run X29 swarm/X29/cluster/prepare_msolve.py \
@@ -100,7 +142,7 @@ SW_TIMEOUT=120 SW_MEM_GB=4 swarm/sw run X29 swarm/X29/cluster/prepare_msolve.py 
   > swarm/X29/runs/cluster_prepare_generic_s_p32003.txt 2>&1
 ```
 
-After the a=0 plane finishes:
+For an unreduced fresh-build a=0 plane, use:
 
 ```sh
 SW_TIMEOUT=120 SW_MEM_GB=4 swarm/sw run X29 swarm/X29/cluster/prepare_msolve.py \
@@ -129,7 +171,7 @@ No expanded input larger than 2 MB is written as one disk file.
 Local bounded command (4 GB, four threads, cores 0-5):
 
 ```sh
-X29_CLUSTER_SECONDS=10800 bash swarm/X29/cluster/run_msolve.sh generic_s_p32003
+X29_CLUSTER_SECONDS=10800 bash swarm/X29/cluster/run_msolve.sh generic_s_reduced_p32003
 ```
 
 Prepared external-allocation example (replace the core range with its
@@ -138,7 +180,7 @@ actual assigned CPUs; no scheduler or SSH command is included):
 ```sh
 X29_CLUSTER_EXTERNAL_ALLOCATION=1 X29_CLUSTER_CORES=0-5 \
   X29_CLUSTER_SECONDS=10800 X29_CLUSTER_THREADS=4 \
-  bash swarm/X29/cluster/run_msolve.sh generic_s_p32003
+  bash swarm/X29/cluster/run_msolve.sh generic_s_reduced_p32003
 ```
 
 The shell verifies every input checksum, compiles the small provided C
@@ -149,7 +191,10 @@ files. On exit, it saves them as plain chunks no larger than 1.4 MB
 inside `swarm/X29/cluster/results/`. Thus input/output expansion does not
 create oversized disk artifacts. Each anonymous output has a 64 MiB
 limit; exceeding it is an output-resource failure, not a mathematical
-answer. The shell also records its wrapper exit status. SIGTERM is
+answer. The launcher requires a fresh output tag to avoid mixing old
+and new chunks; supply it as an optional second argument. Compiler
+temporary files stay in `swarm/X29/cluster/tmp/`. The shell also records
+its wrapper exit status. SIGTERM is
 forwarded to the solver and attempts a final bounded-output save;
 SIGKILL or node loss may leave no final status.
 
@@ -172,9 +217,11 @@ modular ring. Hashes and exact audited file scope are saved in
 inputs whose bytes were not saved are outside that audit's scope.
 
 The C source passed `cc -std=c11 -Wall -Wextra -fsyntax-only`; the shell
-launcher passed `bash -n`. This does not replace an end-to-end tiny
-solver smoke test. The root lane schedules that test serially before
-any cluster handoff. No cluster job has been launched by this package.
+launcher passed `bash -n`. The root's end-to-end artificial unit-ideal
+smoke test also passed: return zero, complete unit basis, bounded output
+chunks. The launcher received additional cancellation, fresh-tag,
+local-core, and own-directory temporary-file checks. No external
+cluster job has been launched by this package.
 
 The supplied artificial smoke fixture is the inconsistent pair
 `x=0, x-1=0` over F32003. Prepare and run it with:

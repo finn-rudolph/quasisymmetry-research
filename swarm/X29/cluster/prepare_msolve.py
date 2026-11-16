@@ -33,7 +33,7 @@ def main():
     assert all(re.fullmatch(r'[A-Za-z][A-Za-z0-9_]*',name) for name in names)
     eqs=equations(d)
     rational_hash=hashlib.sha256(json.dumps(eqs).encode()).hexdigest()
-    if args.prime and not char:
+    if args.prime:
         from flint import fmpq_mpoly,fmpq_mpoly_ctx,nmod_mpoly_ctx
         Q=fmpq_mpoly_ctx.get(names,ordering='degrevlex')
         P=nmod_mpoly_ctx.get(names,args.prime,ordering='degrevlex')
@@ -60,6 +60,7 @@ def main():
                   original_equation_list_sha256=rational_hash,
                   source_characteristic=char,solver_characteristic=args.prime,
                   explicit_rational_reduction=(char==0 and args.prime!=0),
+                  all_modular_coefficients_reduced_explicitly=bool(args.prime),
                   variables=names,equations=len(eqs),bytes=len(source),
                   expanded_msolve_sha256=hashlib.sha256(source).hexdigest(),
                   input_parts=[str(p) for p in paths],

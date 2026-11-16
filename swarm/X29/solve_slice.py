@@ -1,5 +1,5 @@
 """Run local algebra tools with bounded resources and reproducible inputs."""
-import argparse,json,subprocess,time,os,resource,sys
+import argparse,json,subprocess,time,os,resource,sys,hashlib
 from pathlib import Path
 sys.path.insert(0,'swarm/X13')
 from artifacts import read_json,equations
@@ -17,9 +17,9 @@ if args.pairs:tag+='_pairs'+str(args.pairs)
 if args.label:tag+='_'+args.label
 names=d['variables'][::-1];eqs=equations(d)
 assert d.get('prime',0) in (0,args.prime),'cannot change characteristic of modular coefficients'
-if args.prime and not d.get('prime',0):
-    # Reduce rational coefficients explicitly; never rely on a solver's
-    # finite-characteristic parser to interpret rational fractions.
+if args.prime:
+    # Canonicalize every modular input, including already modular models.
+    # Never rely on the solver to parse large integers or fractions.
     from flint import fmpq_mpoly, fmpq_mpoly_ctx, nmod_mpoly_ctx
     CQ=fmpq_mpoly_ctx.get(names,ordering='degrevlex')
     CP=nmod_mpoly_ctx.get(names,args.prime,ordering='degrevlex')
@@ -57,5 +57,9 @@ with open(tag+'.txt','w') as log:
     except subprocess.TimeoutExpired:rc=124
 print('DONE',rc,'seconds',time.time()-ts,flush=True)
 for fd in fds:os.close(fd)
-Path(tag+'.status.json').write_text(json.dumps(dict(command=cmd,returncode=rc,seconds=time.time()-ts),indent=2))
+Path(tag+'.status.json').write_text(json.dumps(dict(command=cmd,returncode=rc,seconds=time.time()-ts,
+    model=args.model,model_characteristic=d.get('prime',0),solver_characteristic=args.prime,
+    modular_coefficients_reduced_explicitly=bool(args.prime),
+    solver_input_sha256=hashlib.sha256(source_text.encode()).hexdigest(),
+    solver_input_bytes=len(source_text.encode())),indent=2))
 print(Path(tag+'.txt').read_text()[-5000:])

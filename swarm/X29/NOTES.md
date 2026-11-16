@@ -373,3 +373,21 @@ selftestQ/32003/32009 passes. Solecurrentheavyjob session74614:
 restart_a0_sw_span.json msolvep32003,-m250,180s;
 log restart_a0_sw_span_solve.txt. Next h0Qfiberbuild/certificate attempt;
 cluster input preparation for completed reducedmodels; final evidenceaudit.
+
+Broad reducedGB session74614 ENDED timeout180s, no completebasis, at
+~55k x142k sparsematrices (p32003,-m250). Both parameter loci remain
+undecided despite completed fullmodels. Current soleheavy session81393:
+earlyfixedW=-2 umbilic exactQ L11 build (600s/4GB),
+restart_cert_h0_Wm2_Q_build.txt. Afterit: directQ/verifiedmodularcertificate
+probe iftractable; emit clusterinputs for both reducedparammodels and
+finalevidence audit. Future solve_slice and clusteremitter now explicitly
+canonicalize EVERY modular coefficient, evenalreadymodularsources;
+futurestatus stores inputhash. Oldsavedinput23caseaudit unchanged.
+
+NOTABLE h0fiber: earlyW=-2 exactQbuilder completedL11 in~13s,
+7activevars/47eq/26485terms. Its L10 is7vars/22eq/5985terms and
+UNIT at32003 AND32009 in0.3s each, with explicitlyreducedinputshashes.
+This strengthens ONLY the W=-2 fixedfiber toL10 (CLAIMfinitefield),
+notfullh0slice and notQyet. Currentsoleheavy session42006 directQ
+Singular lift onL10,90s; restart_h0_L10_Q_bezout_driver.txt. Ifnoidentity,
+trymodularsupport/dual route withstrictsmallmatrixgate thenfinalize.
