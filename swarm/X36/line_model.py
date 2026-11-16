@@ -118,20 +118,25 @@ def main():
     ap.add_argument('--pars',default='1,0,1,0,0,0,0')
     ap.add_argument('--free',default='');ap.add_argument('--tag',default='B')
     ap.add_argument('--solve',type=int,default=0);ap.add_argument('--rank',action='store_true')
+    ap.add_argument('--compat-final',action='store_true',help='Final MHS compatibility only; line constraints stop at L-3')
+    ap.add_argument('--solve-final-only',action='store_true')
     ap.add_argument('--cap',type=int,default=1500000)
     args=ap.parse_args();assert re.fullmatch(r'[A-Za-z0-9_-]+',args.tag)
     M=LineModel(args.stage,args.pars.split(','),args.prime,list(filter(None,args.free.split(','))))
     assert not any(M.residual(2,True)[1]);assert not M.line_conditions(2),'Z2 must have normalized t=0'
     records=[]
     for lev in range(3,args.stage+1):
-        info=M.line_step(lev)
+        if args.compat_final and lev==args.stage:
+            info=M.step(lev,True)
+        else:
+            info=M.line_step(lev)
         stem=ROOT/'runs'/f'{args.tag}_p{args.prime}_L{lev}'
         M.export(stem,True)
         targets=M.targets()
         item=dict(stage=lev,targets={k:str(v) for k,v in targets.items()},W=str(M.W()),tests={})
         for name,target in targets.items():
             ss=str(stem)+'_'+name;meta=write_test(M,ss,target,args.rank)
-            if args.solve and meta['bytes']<1900000 and args.prime:
+            if args.solve and (not args.solve_final_only or lev==args.stage) and meta['bytes']<1900000 and args.prime:
                 ts=time.monotonic()
                 with open(ss+'.solver.txt','w') as log:
                     result=subprocess.run(['timeout',str(args.solve),'msolve','-f',ss+'.ms','-o',ss+'.answer','-t','6','-g','1'],stdout=log,stderr=subprocess.STDOUT)

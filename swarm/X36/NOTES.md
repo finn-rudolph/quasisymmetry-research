@@ -41,3 +41,28 @@ Run Bbasic_32003.txt is active (600s cap, 4GB); poll until ended.
 Analytic findings pending full proof review: pressure G=0 cylinders allow
 arbitrary radial field profiles (vacuum helicoid values cannot transfer).
 Conditional global pressure result should conclude symmetry, not nonexistence.
+
+## Notable proved results (reviewed)
+
+pressure_r.md: exact cylindrical G=0 pressure family with arbitrary analytic
+radial f,g, nonzero dp and C; explicit non-Killing normalized witness f=g=R.
+Its real X32 second jets are exactly alpha^2+(delta+1)q=0 away from the cone
+apex (within this ansatz only), with arbitrary c!=0,d,c1,r. Hand proof reviewed;
+pressure_r_check.py exact symbolic PASS. This is a symmetric/isodynamic control,
+not a FOUND. No necessity claim for general G=0 pressure fields.
+
+pressure_global.md: complete conditional pressure theorem: universal real P_p
+(stage12) plus B_p implies axisymmetry near a regular closed analytic axis with
+definite transverse Hessian of p, C!=0. Without Morse an additional FIELD-level
+R_line,p is required; no pressure version of vacuum harmonic continuation has
+been established. Correct conclusion is symmetry, not pressure nonexistence.
+
+Independent original-M19 exact-Q audit finds B_p(6) false even on U:
+second jet (1,0,1,0,0,0,0), W=24, P'=2, v_yxx=-120,v_zxx=6;
+all 231 M19 rows and line strain through x^4 vanish. Full rational jet:
+runs/Bbasic_Q_L6_counterexample.json; low_stage_counterexample.py and log.
+Only a finite jet, no field. Proof/audit documentation in progress.
+
+Bbasic first run ended: p32003 L3-6 target saturations nonunit; L7/8 each
+30s timeout. Stage10 relaxed-final model is complete (28eq/28active,47680terms,
+degree7; line through x^7); 90s target solves active under the 900s run cap.

@@ -37,3 +37,7 @@ SOLVE vzxx {"returncode": 124, "seconds": 30.03058748600597, "unit": false, "ans
 {"level": 8, "line": true, "equations": 10, "substitutions": 1, "terms": 2013, "Xterms": 89977, "context": 33, "targets": {"vyxx": "32001*k3v1 + 2*k3v2 + 2*k3v3 + 6", "vzxx": "32001*k3v2 + 2*k3v3 + 6"}}
 EXPORTED swarm/X36/runs/Bbasic_p32003_L8.json
 EXPORTED swarm/X36/runs/Bbasic_p32003_L8_vyxx.input.json
+SOLVE vyxx {"returncode": 124, "seconds": 30.04416560899699, "unit": false, "answer": ""}
+EXPORTED swarm/X36/runs/Bbasic_p32003_L8_vzxx.input.json
+SOLVE vzxx {"returncode": 124, "seconds": 30.045617283001775, "unit": false, "answer": ""}
+FINISHED
