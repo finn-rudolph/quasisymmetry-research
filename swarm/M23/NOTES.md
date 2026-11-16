@@ -46,3 +46,16 @@ d = 1/a, b = d sigma; Riccati sigma' + nu(1 + sigma^2 + a^4) + 2 g tau a^2 = 0.
   condition per order; generic count leaves isolated points only at Taylor order ~ 15-20. Exact classification by
   elimination is out of reach here; plan: (B) rank at helices (local rigidity), (C) numerical search for non-helical
   local solutions, (D) global / sign attempts, (E) pressure.
+- Round 3. (B) `helix_rigidity.py` (exact Q): at 6 random rational helices the observability matrix
+  [dXi; dXi A; ..; dXi A^6] (A = DX at the fixed point) has rank 7 => generic helices are isolated: near such a helix (in
+  state x constants) the only third-order solutions are helices. LEMMA-grade (exact rational arithmetic).
+- (G0) `g0_class.py` (exact): the class G = 0 (P = T = 0: no quadrupole; tau = -nu/kappa^2, sigma = kappa'/(nu kappa),
+  kappa^2 = A + B cos(2 nu s), A^2 - B^2 = 1 for eta = 1; equivalently the Bishop curvature vector runs on a centred
+  ellipse k = alpha cos(nu s) e1 - (1/alpha) sin(nu s) e2) satisfies Q2 IDENTICALLY with b2 = (1/2) u^2
+  (b20 = 1/2, b11 = b02 = 0) and for no other b2 unless kappa' = 0; third order: C3 = 0 is solvable by constants, but
+  Q3 = nu^2/kappa^2 + c1 kappa^2 + c2 + c3 kappa kappa' cannot vanish unless B = 0 (helix). So G = 0 axes pass second
+  order exactly (explicit curves) and never third order.
+- Compact first-order form in a parallel (Bishop) frame, complex notation K = k1 + i k2 (Hasimoto), M = x1c, Gamma =
+  quadrupole: K' = -Gamma conj(K) - i nu M, M' = Gamma conj(M) - i nu K, Re(K conj M) = eta^2; equivalently
+  K = (e^{-i nu s} w+ + e^{i nu s} w-)/2 with w+' = -Gamma conj(w-), w-' = -Gamma conj(w+) (an su(1,1) AKNS system).
+- (C) numerical search for non-helical local solutions (flow_np.py, search_local.py) running.
