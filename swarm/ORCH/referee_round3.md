@@ -1379,3 +1379,25 @@ Setting: analytic vacuum QS witness (chi harmonic, B = grad chi, [u, B] = 0, u.B
   X29's pointwise one (s != 0, W != 0), B(9) for all real zero-strain second jets, R(L) for all L (structural proof
   needed). Parametric B / R runs continue on the cluster (`swarm/ORCH/cluster/JOBS.md`). A 45-min Singular lift for
   B(9) at (1,1,1,1,-1) (a != 0) was still running when M22 ended.
+
+## X32 (Codex, gpt-6-astra ultra; stellarator-symmetric equilibria with pressure: invariant MHS stage 12), ended 15 Nov 23:25
+
+Rerun here on a scratch copy (cores 6-11): `beta0_sub_certificate.py` (Phi_z - Phi_y = P/2 from the original rows, and
+P = 64(K - 1/24)^2 + 4/3 > 0 at W = 2/3: PASS), `validate_controls.py` (X27's beta = 0 non-zero-strain Z_6 and two
+t = 0 polynomial germs through stage 12: all original rows vanish over Q: PASS), `pipeline_validate.py` (model rows and
+symbols against M19 at stages 6 and 12, both primes; Q chart: ALL_PIPELINE_AUDITS_PASS), `low_chart_audit.py`
+(ALL_LOW_CHARTS_EXACT_Q_PASS).
+
+Setting: X27's invariant normal form with pressure at a symmetry-line point, (c, alpha, delta, d, c1, r, q), normalised
+strain H_xy = t; localisation by W and t; all higher coefficients free.
+- **Every real zero-strain second jet (c != 0, t = 0) has an analytic stellarator-invariant symmetric MHS continuation,
+  rank two if delta != 0: ACCEPTED in outline** (Killing / Grad-Shafranov / Cauchy-Kovalevskaya proof with an
+  independent audit by the lane; controls rerun). As in vacuum, pointwise zero strain cannot be excluded; the
+  zero-strain-along-the-line argument (M22's Lemma 1 with pressure) is needed.
+- **At the fixed second jet (1, 1/2, -1, 0, 0, 0, 0) every invariant stage-5 completion satisfies an explicit quadratic
+  P = 0, and the real boundary W = 2/3 has no stage-5 jet: ACCEPTED** (certificate rerun).
+- **Exact invariant polynomial reduction with complete tails, and the removal of automatic curl rows (syzygy: stage 12
+  becomes 174 x 165 of rank 154, 20 genuine conditions): ACCEPTED in outline** (pipeline audits rerun).
+- No stage-12 decision: the beta = 0 models (complete at two primes) and the generic model exceed the local budget.
+  Cluster jobs submitted by the orchestrator (`swarm/ORCH/cluster/JOBS.md`): beta = 0 solves at 32009 (syzygy) and 32003
+  (full), generic and r-line syzygy generators.

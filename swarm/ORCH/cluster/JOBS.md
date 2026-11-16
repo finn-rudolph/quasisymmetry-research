@@ -21,3 +21,7 @@ Expected answer for all: `[1]` (unit ideal mod 32003, CLAIM level). A non-unit l
 with `G=2`); for M22's R jobs complex-only components are possible (M22's README caveat).
 | 15 Nov 22:55 | 29267105-08 (generators) | M22 B(9) on the axis plane a = 0, (h, omega) free: `B_a0_hw` (pseudo-eliminated) and `Bnp_a0_hw` (no pivot locus excluded), at 32003 and 65521 (M22's ASK 22:16) | preemptable; solves 16 / 96G / 24 h | |
 | 15 Nov 22:55 | 29267109 | M22 exact-Q certificate for B(9) at the generic slice (1,1,1,1,-1): Singular lift of `swarm/M22/runs/certb_1s1s1s1sm1_L9.sing` (timed out locally at 45 min), then M22's `slice_cert.py verify` (python-flint) | preemptable, 2 cores, 200G, 20 h (`singular_cert.sbatch`) | |
+| 15 Nov 23:35 | 29271060 | X32 beta = 0 invariant MHS stage 12, syzygy model at 32009 (64 eq, 50 vars), `solve_export.py --saturate rank,strain --pair-cap 100` | preemptable, 16, 192G, 6 h (`python_job.sbatch`) | |
+| 15 Nov 23:35 | 29271061 | X32 beta = 0 invariant MHS stage 12, full model at 32003 (121 eq, 50 vars) | preemptable, 16, 192G, 6 h | |
+| 15 Nov 23:35 | 29271062-63 | X32 generators: generic syzygy stage 12 at 32003; r-line (r free) syzygy stage 12 | preemptable, 8, 160G, 8 h | |
+| 15 Nov 23:20 | 29269372-73, 29270429-30 | M22 axis plane a = 0: eliminations to (h, omega) and full bases of the ux_110 jobs (all eight axis-plane jobs were NOT unit: finitely many exceptional (h, omega), 2 for ux_110, 6 for ux_101) | quicktest / preemptable | |
