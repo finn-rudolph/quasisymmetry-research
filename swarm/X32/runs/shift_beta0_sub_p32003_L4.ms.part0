@@ -1,0 +1,5 @@
+rankW,ivW,jvW
+32003
+1*rankW*ivW+32002,
+1*rankW*jvW+10667*jvW+32002,
+1*ivW*jvW+16003*ivW+16000*jvW

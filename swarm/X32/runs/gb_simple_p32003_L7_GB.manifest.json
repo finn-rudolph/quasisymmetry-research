@@ -1,0 +1,57 @@
+{
+  "model": "swarm/X32/runs/gb_simple_p32003_L7_beforeGB.json",
+  "model_sha256": "5c577070981aaecb9ff4a1ec9c155624f90e7e966655ce4b16b2b1f1abb27e1d",
+  "source_characteristic": 32003,
+  "solver_characteristic": 32003,
+  "source_input_parts": [
+    {
+      "path": "swarm/X32/runs/gb_simple_p32003_L7_beforeGB.ms.part0",
+      "bytes": 6893,
+      "sha256": "8cf2c9f53e2dba88f23dadd24184e4ab4df8bf0b9d1b9e8cfde954bcdcb366d8"
+    }
+  ],
+  "source_input_sha256": "8cf2c9f53e2dba88f23dadd24184e4ab4df8bf0b9d1b9e8cfde954bcdcb366d8",
+  "source_jet_parts": [],
+  "stage": 7,
+  "target": 12,
+  "pars": [
+    "1",
+    "0",
+    "1",
+    "0",
+    "0",
+    "0",
+    "1"
+  ],
+  "free": [],
+  "saturated_rank_two": false,
+  "saturated_nonzero_normalized_strain": false,
+  "guard_data": null,
+  "variables": [
+    "k3v0",
+    "k3v1",
+    "k3v2",
+    "k3v3",
+    "k3v4",
+    "k3v5",
+    "k4v0",
+    "k4v1",
+    "k4v2",
+    "k4v5",
+    "k4v6",
+    "k5v0",
+    "k5v5",
+    "k5v6"
+  ],
+  "equations": 1,
+  "source_scope": "All invariant higher jet/profile coefficients free; constant pivots only; no rank-two guard imposed.",
+  "prepared_input_sha256": "8cf2c9f53e2dba88f23dadd24184e4ab4df8bf0b9d1b9e8cfde954bcdcb366d8",
+  "prepared_input_bytes": 6893,
+  "all_polynomials_expanded": true,
+  "modular_coefficients_canonical": true,
+  "literal_input_reparse_passed": true,
+  "no_additional_slices": true,
+  "input_parts": [
+    "swarm/X32/runs/gb_simple_p32003_L7_GB.input.part0000.txt"
+  ]
+}

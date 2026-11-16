@@ -256,3 +256,45 @@ and reduction pass; a failed pass does not replace the model. This is an
 optional representation strategy, not an assertion that stage twelve
 becomes tractable. The helper was supplied without launching a run; root
 schedules its smoke tests and any production computations.
+
+## Negative result: shifted-unit substitution growth
+
+Root independently proved the beta0_sub W=2/3 real boundary exclusion
+with the original Phi equations (`beta0_sub_boundary.md` and
+`beta0_sub_certificate.py`). `shift_rank_model.py` implements the
+resulting W*(W-2/3)!=0 chart with explicit inverse variables and exact
+unit-factor certificates. Root's exact-Q stage-six smoke passed after
+converting FLINT integer denominator exponents to ordinary integers for
+JSON serialization. The affine W-2/3 pivot correctly eliminates k3v1
+at stage five without fixing W or any other physical coefficient.
+
+The modular production experiment at 32003 nevertheless showed a major
+representation failure. Stage eight completed in about 2.50 seconds
+with 7 retained equations, 19 active coordinates, 5,040 equation terms,
+168,882 reconstructed-jet terms and maximum equation degree 15. Stage
+nine then needed about 165 seconds and expanded to 20 equations,
+22 active coordinates, 833,543 equation terms, 7,026,593 jet terms and
+maximum degree 34. Arithmetic completed, but the large JSON checkpoint
+raised MemoryError. Its solver input and metadata had already been
+written; root is responsible for repairing the coverage metadata whose
+post-export wrapper had not yet run. This is a computational growth
+result, not an algebraic emptiness or existence conclusion.
+
+A read-only audit of the saved stage-eight pivot history found every
+accepted coefficient was a constant or an affine polynomial in W with
+at most two terms; all inverse-denominator clearing powers were zero.
+Thus those records do not support attributing the slowdown primarily
+to complicated coefficient factorization. The accepted stage-eight
+substitution right sides already had 687, 979 and 796 terms. Global
+composition of those expressions into all older coefficients, followed
+by nonlinear series products and shifted-unit normal forms, is the
+concrete source of substantial expression growth. No profiler was run,
+so the relative CPU costs are not independently isolated.
+
+Skipping large affine substitutions while retaining their equations
+would preserve every component, but would also retain more variables;
+a coefficient-only term cap would not prevent the observed large-right-
+side substitutions. No further subclass or retry was made. Root chose
+the raw generic resume and larger cluster solves as the next path. The
+shifted localization remains a valid chart and real-coverage reduction;
+it was not an effective local size reduction in this production run.

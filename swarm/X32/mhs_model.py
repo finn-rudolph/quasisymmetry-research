@@ -172,10 +172,26 @@ class MHSModel:
                   input_parts=chunks,coverage='All invariant higher jet/profile coefficients free; constant pivots only; no rank-two guard imposed.')
         Path(stem+'.json').write_text(json.dumps(meta,indent=2)+'\n')
         if savejet:
-            data=dict(names=self.names,X=[str(f) for f in self.X],equations=[str(f) for f in eqs])
-            raw=json.dumps(data,separators=(',',':'))
-            for i in range(0,len(raw),1500000):
-                with gzip.open(stem+'.jet'+str(i//1500000)+'.json.gz','wt') as f:f.write(raw[i:i+1500000])
+            # Stream the same JSON format: avoid a second whole-jet string
+            # alongside millions of polynomial terms in memory.
+            def pieces():
+                yield '{"names":'+json.dumps(self.names)+',"X":['
+                for i,f in enumerate(self.X):
+                    yield (',' if i else '')+json.dumps(str(f))
+                yield '],"equations":['
+                for i,f in enumerate(eqs):
+                    yield (',' if i else '')+json.dumps(str(f))
+                yield ']}'
+            buf='';part=0
+            for piece in pieces():
+                while piece:
+                    take=min(1500000-len(buf),len(piece))
+                    buf+=piece[:take];piece=piece[take:]
+                    if len(buf)==1500000:
+                        with gzip.open(stem+'.jet'+str(part)+'.json.gz','wt') as f:f.write(buf)
+                        buf='';part+=1
+            if buf:
+                with gzip.open(stem+'.jet'+str(part)+'.json.gz','wt') as f:f.write(buf)
         print('EXPORTED '+stem+'.json',flush=True)
 
 def main():

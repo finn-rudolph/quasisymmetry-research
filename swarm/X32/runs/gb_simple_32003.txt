@@ -1,0 +1,38 @@
+Z2_PASS
+QUOTIENT {"level": 3, "jet_coefficients_changed": 0, "jet_terms_saved": 0, "equations": 0}
+{"level": 3, "final": false, "rows": 10, "cols": 16, "symbol_rank": 10, "kernel": 6, "equations": 0, "substitutions": 0, "active": 0, "context": 6, "terms": 0, "Xterms": 38, "maxdegree": 0, "seconds": 0.0050029754638671875}
+EXPORTED swarm/X32/runs/gb_simple_p32003_L3.json
+QUOTIENT {"level": 4, "jet_coefficients_changed": 0, "jet_terms_saved": 0, "equations": 0}
+{"level": 4, "final": false, "rows": 20, "cols": 25, "symbol_rank": 18, "kernel": 7, "equations": 0, "substitutions": 0, "active": 0, "context": 13, "terms": 0, "Xterms": 131, "maxdegree": 0, "seconds": 0.007630825042724609}
+EXPORTED swarm/X32/runs/gb_simple_p32003_L4.json
+QUOTIENT {"level": 5, "jet_coefficients_changed": 0, "jet_terms_saved": 0, "equations": 0}
+{"level": 5, "final": false, "rows": 32, "cols": 35, "symbol_rank": 28, "kernel": 7, "equations": 0, "substitutions": 2, "active": 0, "context": 18, "terms": 0, "Xterms": 805, "maxdegree": 0, "seconds": 0.02346348762512207}
+EXPORTED swarm/X32/runs/gb_simple_p32003_L5.json
+QUOTIENT {"level": 6, "jet_coefficients_changed": 0, "jet_terms_saved": 0, "equations": 0}
+{"level": 6, "final": false, "rows": 48, "cols": 48, "symbol_rank": 40, "kernel": 8, "equations": 0, "substitutions": 2, "active": 0, "context": 24, "terms": 0, "Xterms": 4747, "maxdegree": 0, "seconds": 0.06240224838256836}
+EXPORTED swarm/X32/runs/gb_simple_p32003_L6.json
+QUOTIENT {"level": 7, "jet_coefficients_changed": 42, "jet_terms_saved": 2646, "equations": 1}
+{"level": 7, "final": false, "rows": 66, "cols": 62, "symbol_rank": 54, "kernel": 8, "equations": 1, "substitutions": 5, "active": 14, "context": 27, "terms": 342, "Xterms": 33382, "maxdegree": 6, "seconds": 0.42252063751220703}
+EXPORTED swarm/X32/runs/gb_simple_p32003_L7_beforeGB.json
+RUN {"command": ["msolve", "-f", "/proc/self/fd/3", "-o", "/proc/self/fd/4", "-t", "6", "-v", "2", "-g", "2"], "timeout_seconds": 30}
+EARLY_GROEBNER {"level": 7, "status": "swarm/X32/runs/gb_simple_p32003_L7_GB.status.json", "solver_outcome": "completed_nonunit_full_basis", "applied": true, "source_equations": 1, "source_terms": 342, "all_old_generators_reduce_to_zero": true, "reverse_direct_division_completed": true, "reverse_inclusion_independently_certified": true, "evidence_level": "Exact modular ideal equality by both division checks.", "basis_elements": 1, "basis_terms": 342, "affine_substitutions": 0, "jet_coefficients_changed": 0, "jet_terms_saved": 0, "equations": 1, "equation_terms": 342, "context": 27, "seconds": 0.03926659299759194}
+EXPORTED swarm/X32/runs/gb_simple_p32003_L7.json
+QUOTIENT {"level": 8, "jet_coefficients_changed": 138, "jet_terms_saved": 16887, "equations": 2}
+{"level": 8, "final": false, "rows": 88, "cols": 79, "symbol_rank": 70, "kernel": 9, "equations": 2, "substitutions": 5, "active": 17, "context": 31, "terms": 1392, "Xterms": 165027, "maxdegree": 7, "seconds": 2.3719897270202637}
+EXPORTED swarm/X32/runs/gb_simple_p32003_L8_beforeGB.json
+RUN {"command": ["msolve", "-f", "/proc/self/fd/3", "-o", "/proc/self/fd/4", "-t", "6", "-v", "2", "-g", "2"], "timeout_seconds": 30}
+EARLY_GROEBNER {"level": 8, "status": "swarm/X32/runs/gb_simple_p32003_L8_GB.status.json", "solver_outcome": "timeout_no_decision", "applied": false, "source_equations": 2, "source_terms": 1392, "reason_original_model_retained": "No completed expected basis output", "seconds": 30.066633708003792}
+EXPORTED swarm/X32/runs/gb_simple_p32003_L8.json
+QUOTIENT {"level": 9, "jet_coefficients_changed": 175, "jet_terms_saved": 109959, "equations": 8}
+{"level": 9, "final": false, "rows": 112, "cols": 97, "symbol_rank": 88, "kernel": 9, "equations": 8, "substitutions": 6, "active": 20, "context": 34, "terms": 14475, "Xterms": 630119, "maxdegree": 9, "seconds": 13.063466548919678}
+EXPORTED swarm/X32/runs/gb_simple_p32003_L9_beforeGB.json
+RUN {"command": ["msolve", "-f", "/proc/self/fd/3", "-o", "/proc/self/fd/4", "-t", "6", "-v", "2", "-g", "2"], "timeout_seconds": 30}
+EARLY_GROEBNER {"level": 9, "status": "swarm/X32/runs/gb_simple_p32003_L9_GB.status.json", "solver_outcome": "timeout_no_decision", "applied": false, "source_equations": 8, "source_terms": 14475, "reason_original_model_retained": "No completed expected basis output", "seconds": 30.411265406990424}
+EXPORTED swarm/X32/runs/gb_simple_p32003_L9.json
+QUOTIENT {"level": 10, "jet_coefficients_changed": 142, "jet_terms_saved": 51447, "equations": 19}
+{"level": 10, "final": false, "rows": 140, "cols": 118, "symbol_rank": 108, "kernel": 10, "equations": 19, "substitutions": 6, "active": 23, "context": 38, "terms": 79385, "Xterms": 2370157, "maxdegree": 11, "seconds": 56.505593061447144}
+EXPORTED swarm/X32/runs/gb_simple_p32003_L10_beforeGB.json
+RUN {"command": ["msolve", "-f", "/proc/self/fd/3", "-o", "/proc/self/fd/4", "-t", "6", "-v", "2", "-g", "2"], "timeout_seconds": 30}
+EARLY_GROEBNER {"level": 10, "status": "swarm/X32/runs/gb_simple_p32003_L10_GB.status.json", "solver_outcome": "timeout_no_decision", "applied": false, "source_equations": 19, "source_terms": 79385, "reason_original_model_retained": "No completed expected basis output", "seconds": 32.21235440298915}
+EXPORTED swarm/X32/runs/gb_simple_p32003_L10.json
+TERM_CAP_UNDECIDED

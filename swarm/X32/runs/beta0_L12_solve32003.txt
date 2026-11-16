@@ -1,0 +1,25 @@
+EXPORTED swarm/X32/runs/beta0_L12_solve32003.manifest.json
+EXPORTED swarm/X32/runs/beta0_L12_solve32003.input.part0000.txt
+EXPORTED swarm/X32/runs/beta0_L12_solve32003.input.part0001.txt
+EXPORTED swarm/X32/runs/beta0_L12_solve32003.input.part0002.txt
+EXPORTED swarm/X32/runs/beta0_L12_solve32003.input.part0003.txt
+EXPORTED swarm/X32/runs/beta0_L12_solve32003.input.part0004.txt
+EXPORTED swarm/X32/runs/beta0_L12_solve32003.input.part0005.txt
+EXPORTED swarm/X32/runs/beta0_L12_solve32003.input.part0006.txt
+EXPORTED swarm/X32/runs/beta0_L12_solve32003.input.part0007.txt
+EXPORTED swarm/X32/runs/beta0_L12_solve32003.input.part0008.txt
+EXPORTED swarm/X32/runs/beta0_L12_solve32003.input.part0009.txt
+EXPORTED swarm/X32/runs/beta0_L12_solve32003.input.part0010.txt
+EXPORTED swarm/X32/runs/beta0_L12_solve32003.input.part0011.txt
+EXPORTED swarm/X32/runs/beta0_L12_solve32003.input.part0012.txt
+EXPORTED swarm/X32/runs/beta0_L12_solve32003.input.part0013.txt
+EXPORTED swarm/X32/runs/beta0_L12_solve32003.input.part0014.txt
+EXPORTED swarm/X32/runs/beta0_L12_solve32003.input.part0015.txt
+EXPORTED swarm/X32/runs/beta0_L12_solve32003.input.part0016.txt
+EXPORTED swarm/X32/runs/beta0_L12_solve32003.input.part0017.txt
+EXPORTED swarm/X32/runs/beta0_L12_solve32003.input.part0018.txt
+EXPORTED swarm/X32/runs/beta0_L12_solve32003.input.part0019.txt
+EXPORTED swarm/X32/runs/beta0_L12_solve32003.input.part0020.txt
+EXPORTED swarm/X32/runs/beta0_L12_solve32003.input.part0021.txt
+RUN {"command": ["msolve", "-f", "/proc/self/fd/3", "-o", "/proc/self/fd/4", "-t", "6", "-v", "2", "-g", "1"], "timeout_seconds": 30}
+SOLVER_STATUS {"status": "swarm/X32/runs/beta0_L12_solve32003.status.json", "outcome": "timeout_no_decision", "returncode": 124, "seconds": 30.075728760988568, "unit_ideal_certified": false}

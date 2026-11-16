@@ -1,0 +1,104 @@
+{
+  "model": "swarm/X32/runs/gb_simple_p32003_L9_beforeGB.json",
+  "model_sha256": "cbb121f269bcaeaebf6c8b87b6230ed5a10d29ab25624163f64d5078ef4d6b04",
+  "source_characteristic": 32003,
+  "solver_characteristic": 32003,
+  "source_input_parts": [
+    {
+      "path": "swarm/X32/runs/gb_simple_p32003_L9_beforeGB.ms.part0",
+      "bytes": 343787,
+      "sha256": "248c67ee08cacd5cec01e85678f00e8178b8c29f379d643294421083ee90533e"
+    }
+  ],
+  "source_input_sha256": "248c67ee08cacd5cec01e85678f00e8178b8c29f379d643294421083ee90533e",
+  "source_jet_parts": [],
+  "stage": 9,
+  "target": 12,
+  "pars": [
+    "1",
+    "0",
+    "1",
+    "0",
+    "0",
+    "0",
+    "1"
+  ],
+  "free": [],
+  "saturated_rank_two": false,
+  "saturated_nonzero_normalized_strain": false,
+  "guard_data": null,
+  "variables": [
+    "k3v0",
+    "k3v1",
+    "k3v2",
+    "k3v3",
+    "k3v4",
+    "k3v5",
+    "k4v0",
+    "k4v1",
+    "k4v2",
+    "k4v5",
+    "k4v6",
+    "k5v0",
+    "k5v5",
+    "k5v6",
+    "k6v0",
+    "k6v6",
+    "k6v7",
+    "k7v0",
+    "k7v6",
+    "k7v7"
+  ],
+  "equations": 8,
+  "source_scope": "All invariant higher jet/profile coefficients free; constant pivots only; no rank-two guard imposed.",
+  "prepared_input_sha256": "248c67ee08cacd5cec01e85678f00e8178b8c29f379d643294421083ee90533e",
+  "prepared_input_bytes": 343787,
+  "all_polynomials_expanded": true,
+  "modular_coefficients_canonical": true,
+  "literal_input_reparse_passed": true,
+  "no_additional_slices": true,
+  "input_parts": [
+    "swarm/X32/runs/gb_simple_p32003_L9_GB.input.part0000.txt"
+  ],
+  "command": [
+    "msolve",
+    "-f",
+    "/proc/self/fd/3",
+    "-o",
+    "/proc/self/fd/4",
+    "-t",
+    "6",
+    "-v",
+    "2",
+    "-g",
+    "2"
+  ],
+  "threads": 6,
+  "groebner_output": 2,
+  "timeout_seconds": 30,
+  "returncode": 124,
+  "timed_out": true,
+  "seconds": 30.071139456005767,
+  "outcome": "timeout_no_decision",
+  "expected_completed_basis_format": false,
+  "unit_ideal_certified": false,
+  "answer_parts": [
+    "swarm/X32/runs/gb_simple_p32003_L9_GB.answer.part0000.txt"
+  ],
+  "diagnostic_parts": [
+    "swarm/X32/runs/gb_simple_p32003_L9_GB.solver.part0000.txt"
+  ],
+  "answer_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "answer_bytes": 0,
+  "diagnostic_sha256": "bbad745ca3ebb004f73cda81092b8edd55428f82d508f8db44bab583f43b8272",
+  "diagnostic_bytes": 2422,
+  "inherited_affinity": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "memory_limit_inherited": true
+}

@@ -1,0 +1,37 @@
+Z2_PASS
+{"level": 3, "final": false, "rows": 10, "cols": 16, "symbol_rank": 10, "kernel": 6, "equations": 0, "substitutions": 0, "active": 0, "context": 9, "terms": 0, "Xterms": 34, "maxdegree": 0, "seconds": 0.005926847457885742}
+RANK_CHART {"substitutions": 1, "equations": 0, "W_fixed": false}
+EXPORTED swarm/X32/runs/shift_beta0_sub_p32003_L3.json
+{"level": 4, "final": false, "rows": 20, "cols": 25, "symbol_rank": 18, "kernel": 7, "equations": 0, "substitutions": 0, "active": 0, "context": 15, "terms": 0, "Xterms": 116, "maxdegree": 0, "seconds": 0.00820159912109375}
+EXPORTED swarm/X32/runs/shift_beta0_sub_p32003_L4.json
+{"level": 5, "final": false, "rows": 32, "cols": 35, "symbol_rank": 28, "kernel": 7, "equations": 0, "substitutions": 2, "active": 0, "context": 20, "terms": 0, "Xterms": 720, "maxdegree": 0, "seconds": 0.025601863861083984}
+EXPORTED swarm/X32/runs/shift_beta0_sub_p32003_L5.json
+{"level": 6, "final": false, "rows": 48, "cols": 48, "symbol_rank": 40, "kernel": 8, "equations": 1, "substitutions": 1, "active": 9, "context": 27, "terms": 58, "Xterms": 4512, "maxdegree": 6, "seconds": 0.06468558311462402}
+EXPORTED swarm/X32/runs/shift_beta0_sub_p32003_L6.json
+{"level": 7, "final": false, "rows": 66, "cols": 62, "symbol_rank": 54, "kernel": 8, "equations": 3, "substitutions": 4, "active": 14, "context": 31, "terms": 546, "Xterms": 31805, "maxdegree": 9, "seconds": 0.4166436195373535}
+EXPORTED swarm/X32/runs/shift_beta0_sub_p32003_L7.json
+{"level": 8, "final": false, "rows": 88, "cols": 79, "symbol_rank": 70, "kernel": 9, "equations": 7, "substitutions": 3, "active": 19, "context": 37, "terms": 5040, "Xterms": 168882, "maxdegree": 15, "seconds": 2.5003790855407715}
+EXPORTED swarm/X32/runs/shift_beta0_sub_p32003_L8.json
+{"level": 9, "final": false, "rows": 112, "cols": 97, "symbol_rank": 88, "kernel": 9, "equations": 20, "substitutions": 5, "active": 22, "context": 41, "terms": 833543, "Xterms": 7026593, "maxdegree": 34, "seconds": 165.38558340072632}
+Traceback (most recent call last):
+  File "/home/d92/Code/mhd/swarm/X32/shift_rank_model.py", line 226, in <module>
+    if __name__=='__main__': main()
+                             ^^^^^^
+  File "/home/d92/Code/mhd/swarm/X32/shift_rank_model.py", line 219, in main
+    model.export(ROOT/'runs'/f'{args.tag}_p{args.prime}_L{lev}',args.savejet)
+  File "/home/d92/Code/mhd/swarm/X32/shift_rank_model.py", line 166, in export
+    try: MHSModel.export(self,stem,savejet)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/swarm/X32/mhs_model.py", line 176, in export
+    raw=json.dumps(data,separators=(',',':'))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/__init__.py", line 238, in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+  File "/home/d92/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/encoder.py", line 200, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/encoder.py", line 258, in iterencode
+    return _iterencode(o, 0)
+           ^^^^^^^^^^^^^^^^^
+MemoryError

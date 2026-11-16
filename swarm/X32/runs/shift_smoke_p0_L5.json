@@ -1,0 +1,181 @@
+{
+  "stage": 5,
+  "target": 6,
+  "pars": [
+    "1",
+    "1/2",
+    "-1",
+    "0",
+    "0",
+    "0",
+    "0"
+  ],
+  "free": [],
+  "prime": 0,
+  "variables": [
+    "rankW",
+    "ivW",
+    "jvW"
+  ],
+  "equation_count": 3,
+  "stats": [
+    {
+      "level": 3,
+      "final": false,
+      "rows": 10,
+      "cols": 16,
+      "symbol_rank": 10,
+      "kernel": 6,
+      "equations": 0,
+      "substitutions": 0,
+      "active": 0,
+      "context": 9,
+      "terms": 0,
+      "Xterms": 34,
+      "maxdegree": 0,
+      "seconds": 0.001489877700805664
+    },
+    {
+      "level": 4,
+      "final": false,
+      "rows": 20,
+      "cols": 25,
+      "symbol_rank": 18,
+      "kernel": 7,
+      "equations": 0,
+      "substitutions": 0,
+      "active": 0,
+      "context": 15,
+      "terms": 0,
+      "Xterms": 116,
+      "maxdegree": 0,
+      "seconds": 0.0028717517852783203
+    },
+    {
+      "level": 5,
+      "final": false,
+      "rows": 32,
+      "cols": 35,
+      "symbol_rank": 28,
+      "kernel": 7,
+      "equations": 0,
+      "substitutions": 2,
+      "active": 0,
+      "context": 20,
+      "terms": 0,
+      "Xterms": 720,
+      "maxdegree": 0,
+      "seconds": 0.014597177505493164
+    }
+  ],
+  "pivots": [
+    {
+      "level": 3,
+      "variable": "k3v3",
+      "coefficient": "-8",
+      "inverse": "-1/8",
+      "rhs_terms": 1,
+      "allowed_unit_factorization": {
+        "scalar": "-8",
+        "W_exponent": 0,
+        "W_minus_shift_exponent": 0,
+        "denominator_clearing_powers": [
+          0,
+          0
+        ],
+        "inverse_product_verified": true
+      }
+    },
+    {
+      "level": 5,
+      "variable": "k4v4",
+      "coefficient": "-2",
+      "inverse": "-1/2",
+      "rhs_terms": 9,
+      "allowed_unit_factorization": {
+        "scalar": "-2",
+        "W_exponent": 0,
+        "W_minus_shift_exponent": 0,
+        "denominator_clearing_powers": [
+          0,
+          0
+        ],
+        "inverse_product_verified": true
+      }
+    },
+    {
+      "level": 5,
+      "variable": "k3v1",
+      "coefficient": "1/2*rankW - 1/3",
+      "inverse": "2*jvW",
+      "rhs_terms": 6,
+      "allowed_unit_factorization": {
+        "scalar": "1/2",
+        "W_exponent": 0,
+        "W_minus_shift_exponent": 1,
+        "denominator_clearing_powers": [
+          0,
+          0
+        ],
+        "inverse_product_verified": true
+      }
+    }
+  ],
+  "history": [
+    {
+      "next_level": 3,
+      "old": 6,
+      "new": 9
+    },
+    {
+      "next_level": null,
+      "old": 9,
+      "new": 8
+    },
+    {
+      "next_level": 4,
+      "old": 8,
+      "new": 15
+    },
+    {
+      "next_level": 5,
+      "old": 15,
+      "new": 22
+    },
+    {
+      "next_level": null,
+      "old": 22,
+      "new": 20
+    }
+  ],
+  "input_parts": [
+    "swarm/X32/runs/shift_smoke_p0_L5.ms.part0"
+  ],
+  "coverage": "Every higher invariant field, pressure and profile coefficient remains free on W*(W-2/3)!=0 at the fixed beta0_sub second jet. All real rank-two stage-L completions for L>=5 lie in this chart by beta0_sub_boundary.md. Complex and finite-field coverage is only this explicit localized chart.",
+  "shift_rank_chart": {
+    "fixed_second_jet": [
+      "1",
+      "1/2",
+      "-1",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "shift": "2/3",
+    "W_fixed": false,
+    "W_definition": "B0 dot (grad F cross grad(B.grad F))",
+    "inverse_relations": [
+      "rankW*ivW-1",
+      "(rankW-2/3)*jvW-1"
+    ],
+    "reduction_relation": "ivW*jvW-(jvW-ivW)/(2/3)",
+    "allowed_pivots": "q*rankW^m*(rankW-2/3)^n, q nonzero field scalar, m,n integers; inverse checked exactly",
+    "real_boundary_proof": "swarm/X32/beta0_sub_boundary.md",
+    "excluded_characteristics": [
+      2,
+      3
+    ],
+    "note": "The real boundary theorem is not a finite-field or complex boundary exclusion."
+  }
+}

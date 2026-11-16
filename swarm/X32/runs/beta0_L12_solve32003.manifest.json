@@ -1,0 +1,347 @@
+{
+  "model": "swarm/X32/runs/beta0_complete_p32003_L12.json",
+  "model_sha256": "473f157dbb265240d8890b24c0a520c9470e975822d8566cab2b6c0fa0a28de5",
+  "source_characteristic": 32003,
+  "solver_characteristic": 32003,
+  "source_input_parts": [
+    {
+      "path": "swarm/X32/runs/beta0_complete_p32003_L12.ms.part0",
+      "bytes": 1500000,
+      "sha256": "5284a5b311e5c502a1bdd16faf59c0773810537854fdd78a9c0f35e839f3d336"
+    },
+    {
+      "path": "swarm/X32/runs/beta0_complete_p32003_L12.ms.part1",
+      "bytes": 1500000,
+      "sha256": "6d9331b6b8d0a97976e1d7f6861d004c555f298115d3cbd6bf526c206abbe4e7"
+    },
+    {
+      "path": "swarm/X32/runs/beta0_complete_p32003_L12.ms.part2",
+      "bytes": 1500000,
+      "sha256": "e646285948fe25612ab21d1b2f1a75ceb173b4bfa6d0c7651ca423ec2126ff25"
+    },
+    {
+      "path": "swarm/X32/runs/beta0_complete_p32003_L12.ms.part3",
+      "bytes": 1500000,
+      "sha256": "c6ec0b0f62445f8f5b876ecd9abaf2ec0a8224267b45a0316395154cd7f16d2b"
+    },
+    {
+      "path": "swarm/X32/runs/beta0_complete_p32003_L12.ms.part4",
+      "bytes": 1500000,
+      "sha256": "461e15828828519ecbf46180e7bb3d65e8a5fb74319f555166fc03f28241c7f8"
+    },
+    {
+      "path": "swarm/X32/runs/beta0_complete_p32003_L12.ms.part5",
+      "bytes": 1500000,
+      "sha256": "4e01afa569bc7d4006f929bb4709805334bf0e6b7e2f73b035150db6ca9fdc7e"
+    },
+    {
+      "path": "swarm/X32/runs/beta0_complete_p32003_L12.ms.part6",
+      "bytes": 1500000,
+      "sha256": "40617f1ed3b9ca164be443b6bc4b0cc6559c37ef10bf2cb8cd2c8adcb0d3945f"
+    },
+    {
+      "path": "swarm/X32/runs/beta0_complete_p32003_L12.ms.part7",
+      "bytes": 1500000,
+      "sha256": "76e68d0e8eaa4e7aaab21062740861f2b902a1af274757cbd2e76e4874aae23e"
+    },
+    {
+      "path": "swarm/X32/runs/beta0_complete_p32003_L12.ms.part8",
+      "bytes": 1500000,
+      "sha256": "ac32e9c7be16ada215b696277641035b1b75292ac9af7625a64e11d950c256b5"
+    },
+    {
+      "path": "swarm/X32/runs/beta0_complete_p32003_L12.ms.part9",
+      "bytes": 1500000,
+      "sha256": "44aa60fb24bc82144de90c6c7446cbd997168d6e275b74e9031cb20a54e82f9f"
+    },
+    {
+      "path": "swarm/X32/runs/beta0_complete_p32003_L12.ms.part10",
+      "bytes": 1500000,
+      "sha256": "c92c3781ef5bc5c9571db1add87aace6b87bb6546fb210fbdff2772bf6f35288"
+    },
+    {
+      "path": "swarm/X32/runs/beta0_complete_p32003_L12.ms.part11",
+      "bytes": 1500000,
+      "sha256": "9c21aa0e15feae6b36117097292e04ef84e14c86cd5de17e6519dcb3e420674b"
+    },
+    {
+      "path": "swarm/X32/runs/beta0_complete_p32003_L12.ms.part12",
+      "bytes": 1500000,
+      "sha256": "b947a6d4cff90777a8a48b5ec93e7e3684ee00a2f85eee4dee62296293c8deb6"
+    },
+    {
+      "path": "swarm/X32/runs/beta0_complete_p32003_L12.ms.part13",
+      "bytes": 1500000,
+      "sha256": "d976f85c1f6cef60e2cd35ac45e8d1701b04057fdca0a0ce07fb860db252f9b7"
+    },
+    {
+      "path": "swarm/X32/runs/beta0_complete_p32003_L12.ms.part14",
+      "bytes": 1500000,
+      "sha256": "679f6b63add22e56a149c12615922abf3ba2403d5aced71149f9eba7fb93b5da"
+    },
+    {
+      "path": "swarm/X32/runs/beta0_complete_p32003_L12.ms.part15",
+      "bytes": 1500000,
+      "sha256": "144d876763a6fb73af2ae311e815e3df5e14ee99c7fa54c57bd14794664eadb1"
+    },
+    {
+      "path": "swarm/X32/runs/beta0_complete_p32003_L12.ms.part16",
+      "bytes": 1500000,
+      "sha256": "de152a8c78d53e6600461dfcc6f671dfe4638776ea6a91a04c78780abc04ca9e"
+    },
+    {
+      "path": "swarm/X32/runs/beta0_complete_p32003_L12.ms.part17",
+      "bytes": 1500000,
+      "sha256": "8c3dc55d2d12ab9cf335e4d85894c4c93122883efa87085a995a37d637f8bdbb"
+    },
+    {
+      "path": "swarm/X32/runs/beta0_complete_p32003_L12.ms.part18",
+      "bytes": 1500000,
+      "sha256": "967c4e8e7b699f3f886d884fc41f5d28319f17a35398a3301e7d2287a35f19d5"
+    },
+    {
+      "path": "swarm/X32/runs/beta0_complete_p32003_L12.ms.part19",
+      "bytes": 1500000,
+      "sha256": "698080f1bb25d22d1933421fd507d2963ab45448d4ee3ae8a6407cbedc65353c"
+    },
+    {
+      "path": "swarm/X32/runs/beta0_complete_p32003_L12.ms.part20",
+      "bytes": 206505,
+      "sha256": "f97ddf98180b8fc9fbaa444774f1dfdc10302c2a2cc52eba3655e8a8963fb8c3"
+    }
+  ],
+  "source_input_sha256": "711d8933fec6ac5a8a56eadf7ca798600dfef6ee366a071d63be117a095efc55",
+  "source_jet_parts": [
+    {
+      "path": "swarm/X32/runs/beta0_complete_p32003_L12.jet0.json.gz",
+      "sha256": "f07971675ffccd21a661bc40f82bdc0ebcea60ca749ca2b9a8a5b1641e09b906",
+      "bytes": 303119
+    },
+    {
+      "path": "swarm/X32/runs/beta0_complete_p32003_L12.jet1.json.gz",
+      "sha256": "89a9dc01020bdf038d657a7aa02d1d309ff64e6ab04445f8febd73f0134940ac",
+      "bytes": 292709
+    },
+    {
+      "path": "swarm/X32/runs/beta0_complete_p32003_L12.jet2.json.gz",
+      "sha256": "389086216b63eb90450c2f13e7c38b355e68ee61e2a8a7b23b7351c196b306dc",
+      "bytes": 285110
+    },
+    {
+      "path": "swarm/X32/runs/beta0_complete_p32003_L12.jet3.json.gz",
+      "sha256": "ab6910cd4bc518b88ed5cd99c7557b46565c5bf12aac017a1103f864dde04ffb",
+      "bytes": 282522
+    },
+    {
+      "path": "swarm/X32/runs/beta0_complete_p32003_L12.jet4.json.gz",
+      "sha256": "be367333fdb10394f0b91d03e1553599739f111d5656b7a837fbf581fdb859b5",
+      "bytes": 291332
+    },
+    {
+      "path": "swarm/X32/runs/beta0_complete_p32003_L12.jet5.json.gz",
+      "sha256": "719d3b7015a95fa714772ec9d98b6e541a66c570c51df4d859b6ee2890831cef",
+      "bytes": 284547
+    },
+    {
+      "path": "swarm/X32/runs/beta0_complete_p32003_L12.jet6.json.gz",
+      "sha256": "fb7c09ae6dd685dc513ee9d9cd8996a056aa5e2a8f81f01274010a950033acf5",
+      "bytes": 282751
+    },
+    {
+      "path": "swarm/X32/runs/beta0_complete_p32003_L12.jet7.json.gz",
+      "sha256": "2cd7e58bebeef0e51b77581768ab5f3549deade50bc82968d5c8c8a2d71b3a15",
+      "bytes": 281001
+    },
+    {
+      "path": "swarm/X32/runs/beta0_complete_p32003_L12.jet8.json.gz",
+      "sha256": "6e65ae5d1281003e420983941715bcfc3c8a6ce6ea07ba126780abbf232a34ca",
+      "bytes": 277478
+    },
+    {
+      "path": "swarm/X32/runs/beta0_complete_p32003_L12.jet9.json.gz",
+      "sha256": "4e414633da9a026e9f950bb56f3203b3529f331d14f73224d5bf2a38fa3ca208",
+      "bytes": 277604
+    },
+    {
+      "path": "swarm/X32/runs/beta0_complete_p32003_L12.jet10.json.gz",
+      "sha256": "979213865f63b6ec0a86d5d3eeedd364cbfabe3fe0acddec72cb8a0dd5dfe321",
+      "bytes": 276381
+    },
+    {
+      "path": "swarm/X32/runs/beta0_complete_p32003_L12.jet11.json.gz",
+      "sha256": "589f29735a630dcbfa3af5130c4da87f00af8ec4345854d4315684b9196aa5dd",
+      "bytes": 274749
+    },
+    {
+      "path": "swarm/X32/runs/beta0_complete_p32003_L12.jet12.json.gz",
+      "sha256": "0a9ed0ebfa5431ef2ad16b01d23beacae77d7438c080c98691d11bf9ac1dff0e",
+      "bytes": 275042
+    },
+    {
+      "path": "swarm/X32/runs/beta0_complete_p32003_L12.jet13.json.gz",
+      "sha256": "539d37b674f6df635714f2c74b0a6b2674c71a3024c23e9190c5e182da0403fe",
+      "bytes": 279909
+    },
+    {
+      "path": "swarm/X32/runs/beta0_complete_p32003_L12.jet14.json.gz",
+      "sha256": "c552873309a0fb067618ea3a411f4faadf34903bdd92be63e2a242bfc845e245",
+      "bytes": 279601
+    },
+    {
+      "path": "swarm/X32/runs/beta0_complete_p32003_L12.jet15.json.gz",
+      "sha256": "5806a9357658a9cf8ea81da7d079a82d696084aea124190db7e5885a89180e47",
+      "bytes": 283527
+    },
+    {
+      "path": "swarm/X32/runs/beta0_complete_p32003_L12.jet16.json.gz",
+      "sha256": "379cbef6fc3d49ffff797e3cda7501bca7f5f5fcf6e0c6f8d23bbd61bbe72a8b",
+      "bytes": 278328
+    },
+    {
+      "path": "swarm/X32/runs/beta0_complete_p32003_L12.jet17.json.gz",
+      "sha256": "07199e86853a8c1c05bd1f3bf30dd0197f2de7910c02feed36869e4d175af003",
+      "bytes": 277775
+    },
+    {
+      "path": "swarm/X32/runs/beta0_complete_p32003_L12.jet18.json.gz",
+      "sha256": "25dd62c41cde2bc28c1092d284aedc8a2f6b2954e14db5fae3abc2f7dc502f6d",
+      "bytes": 275473
+    },
+    {
+      "path": "swarm/X32/runs/beta0_complete_p32003_L12.jet19.json.gz",
+      "sha256": "396fa0ac233386ba9f5bd772df8080ea0f0404b40d98f945cd5be2108dd386a0",
+      "bytes": 275740
+    },
+    {
+      "path": "swarm/X32/runs/beta0_complete_p32003_L12.jet20.json.gz",
+      "sha256": "767bdc9859a42c759e453f5685c8f55ff75bd82521c5f396a16680a5ec72c39f",
+      "bytes": 275901
+    },
+    {
+      "path": "swarm/X32/runs/beta0_complete_p32003_L12.jet21.json.gz",
+      "sha256": "957b3698c76f442001bdaa2c9bfa1f45a1f0fe4f645f6550599cdec7d9fbc990",
+      "bytes": 146173
+    }
+  ],
+  "stage": 12,
+  "target": 12,
+  "pars": [
+    "1",
+    "0",
+    "-1",
+    "0",
+    "0",
+    "0",
+    "0"
+  ],
+  "free": [],
+  "saturated_rank_two": true,
+  "saturated_nonzero_normalized_strain": true,
+  "guard_data": {
+    "rank": {
+      "formula": "B0 dot (grad F cross grad(B.grad F))",
+      "normal_form_formula": "4*delta*(alpha*(2*delta+1)+Bz_yz_coefficient)",
+      "independent_normal_form_crosscheck": true,
+      "low_expression": "256016*k3v3",
+      "no_W_value_fixed": true
+    },
+    "strain": {
+      "formula": "(c*(alpha+gamma)+q-r+delta+(c1-d)/c)/2",
+      "tensor": "[[0,t,0],[t,0,0],[0,0,0]]",
+      "low_expression": "32002",
+      "normalization": "a_prime/a=(C_prime-D)/C; strain=sym Du-kappa sym(u tensor dp)"
+    },
+    "selected": [
+      "rank",
+      "strain"
+    ],
+    "inverse_variable": "ivGuard",
+    "product_expression": "8193024032*k3v3",
+    "note": "Rank guard already contains delta; no separate delta inversion is needed."
+  },
+  "variables": [
+    "k3v0",
+    "k3v1",
+    "k3v2",
+    "k3v3",
+    "k3v4",
+    "k3v5",
+    "k4v0",
+    "k4v1",
+    "k4v2",
+    "k4v5",
+    "k4v6",
+    "k5v0",
+    "k5v1",
+    "k5v2",
+    "k5v5",
+    "k5v6",
+    "k6v0",
+    "k6v1",
+    "k6v2",
+    "k6v3",
+    "k6v6",
+    "k6v7",
+    "k7v0",
+    "k7v1",
+    "k7v2",
+    "k7v3",
+    "k7v6",
+    "k7v7",
+    "k8v0",
+    "k8v1",
+    "k8v2",
+    "k8v3",
+    "k8v4",
+    "k8v7",
+    "k8v8",
+    "k9v0",
+    "k9v1",
+    "k9v2",
+    "k9v3",
+    "k9v4",
+    "k9v7",
+    "k9v8",
+    "k10v0",
+    "k10v1",
+    "k10v2",
+    "k10v3",
+    "k10v4",
+    "k10v5",
+    "k10v8",
+    "k10v9",
+    "ivGuard"
+  ],
+  "equations": 122,
+  "source_scope": "All invariant higher jet/profile coefficients free; constant pivots only; no rank-two guard imposed.",
+  "prepared_input_sha256": "7ae824bb9227a6887b60f1b5c82c1c3fd6e2bb8432c5f2ee1bdee6dbae77ad58",
+  "prepared_input_bytes": 30206535,
+  "all_polynomials_expanded": true,
+  "modular_coefficients_canonical": true,
+  "literal_input_reparse_passed": true,
+  "no_additional_slices": true,
+  "input_parts": [
+    "swarm/X32/runs/beta0_L12_solve32003.input.part0000.txt",
+    "swarm/X32/runs/beta0_L12_solve32003.input.part0001.txt",
+    "swarm/X32/runs/beta0_L12_solve32003.input.part0002.txt",
+    "swarm/X32/runs/beta0_L12_solve32003.input.part0003.txt",
+    "swarm/X32/runs/beta0_L12_solve32003.input.part0004.txt",
+    "swarm/X32/runs/beta0_L12_solve32003.input.part0005.txt",
+    "swarm/X32/runs/beta0_L12_solve32003.input.part0006.txt",
+    "swarm/X32/runs/beta0_L12_solve32003.input.part0007.txt",
+    "swarm/X32/runs/beta0_L12_solve32003.input.part0008.txt",
+    "swarm/X32/runs/beta0_L12_solve32003.input.part0009.txt",
+    "swarm/X32/runs/beta0_L12_solve32003.input.part0010.txt",
+    "swarm/X32/runs/beta0_L12_solve32003.input.part0011.txt",
+    "swarm/X32/runs/beta0_L12_solve32003.input.part0012.txt",
+    "swarm/X32/runs/beta0_L12_solve32003.input.part0013.txt",
+    "swarm/X32/runs/beta0_L12_solve32003.input.part0014.txt",
+    "swarm/X32/runs/beta0_L12_solve32003.input.part0015.txt",
+    "swarm/X32/runs/beta0_L12_solve32003.input.part0016.txt",
+    "swarm/X32/runs/beta0_L12_solve32003.input.part0017.txt",
+    "swarm/X32/runs/beta0_L12_solve32003.input.part0018.txt",
+    "swarm/X32/runs/beta0_L12_solve32003.input.part0019.txt",
+    "swarm/X32/runs/beta0_L12_solve32003.input.part0020.txt",
+    "swarm/X32/runs/beta0_L12_solve32003.input.part0021.txt"
+  ]
+}

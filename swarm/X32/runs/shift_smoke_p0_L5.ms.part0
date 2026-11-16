@@ -1,0 +1,5 @@
+rankW,ivW,jvW
+0
+1*rankW*ivW-1,
+1*rankW*jvW-2/3*jvW-1,
+1*ivW*jvW+3/2*ivW-3/2*jvW

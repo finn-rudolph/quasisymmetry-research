@@ -1,0 +1,67 @@
+{
+  "stage": 4,
+  "target": 12,
+  "pars": [
+    "1",
+    "0",
+    "1",
+    "0",
+    "0",
+    "0",
+    "1"
+  ],
+  "free": [],
+  "prime": 32003,
+  "variables": [
+    "k3v0"
+  ],
+  "equation_count": 0,
+  "stats": [
+    {
+      "level": 3,
+      "final": false,
+      "rows": 10,
+      "cols": 16,
+      "symbol_rank": 10,
+      "kernel": 6,
+      "equations": 0,
+      "substitutions": 0,
+      "active": 0,
+      "context": 6,
+      "terms": 0,
+      "Xterms": 38,
+      "maxdegree": 0,
+      "seconds": 0.0050029754638671875
+    },
+    {
+      "level": 4,
+      "final": false,
+      "rows": 20,
+      "cols": 25,
+      "symbol_rank": 18,
+      "kernel": 7,
+      "equations": 0,
+      "substitutions": 0,
+      "active": 0,
+      "context": 13,
+      "terms": 0,
+      "Xterms": 131,
+      "maxdegree": 0,
+      "seconds": 0.007630825042724609
+    }
+  ],
+  "pivots": [],
+  "history": [
+    {
+      "next_level": 4,
+      "old": 6,
+      "new": 13
+    }
+  ],
+  "input_parts": [
+    "swarm/X32/runs/gb_simple_p32003_L4.ms.part0"
+  ],
+  "coverage": "All invariant higher jet/profile coefficients free; constant pivots only; no rank-two guard imposed.",
+  "early_groebner_history": [],
+  "evidence_level": "Exact modular CLAIM; accepted full bases use trusted msolve with independent forward inclusion checks."
+}

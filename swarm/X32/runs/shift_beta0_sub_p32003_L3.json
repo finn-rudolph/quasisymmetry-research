@@ -1,0 +1,100 @@
+{
+  "stage": 3,
+  "target": 12,
+  "pars": [
+    "1",
+    "1/2",
+    "-1",
+    "0",
+    "0",
+    "0",
+    "0"
+  ],
+  "free": [],
+  "prime": 32003,
+  "variables": [
+    "rankW",
+    "ivW",
+    "jvW"
+  ],
+  "equation_count": 3,
+  "stats": [
+    {
+      "level": 3,
+      "final": false,
+      "rows": 10,
+      "cols": 16,
+      "symbol_rank": 10,
+      "kernel": 6,
+      "equations": 0,
+      "substitutions": 0,
+      "active": 0,
+      "context": 9,
+      "terms": 0,
+      "Xterms": 34,
+      "maxdegree": 0,
+      "seconds": 0.005926847457885742
+    }
+  ],
+  "pivots": [
+    {
+      "level": 3,
+      "variable": "k3v3",
+      "coefficient": "31995",
+      "inverse": "12001",
+      "rhs_terms": 1,
+      "allowed_unit_factorization": {
+        "scalar": "31995",
+        "W_exponent": 0,
+        "W_minus_shift_exponent": 0,
+        "denominator_clearing_powers": [
+          0,
+          0
+        ],
+        "inverse_product_verified": true
+      }
+    }
+  ],
+  "history": [
+    {
+      "next_level": 3,
+      "old": 6,
+      "new": 9
+    },
+    {
+      "next_level": null,
+      "old": 9,
+      "new": 8
+    }
+  ],
+  "input_parts": [
+    "swarm/X32/runs/shift_beta0_sub_p32003_L3.ms.part0"
+  ],
+  "coverage": "Every higher invariant field, pressure and profile coefficient remains free on W*(W-2/3)!=0 at the fixed beta0_sub second jet. All real rank-two stage-L completions for L>=5 lie in this chart by beta0_sub_boundary.md. Complex and finite-field coverage is only this explicit localized chart.",
+  "shift_rank_chart": {
+    "fixed_second_jet": [
+      "1",
+      "1/2",
+      "-1",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "shift": "2/3",
+    "W_fixed": false,
+    "W_definition": "B0 dot (grad F cross grad(B.grad F))",
+    "inverse_relations": [
+      "rankW*ivW-1",
+      "(rankW-2/3)*jvW-1"
+    ],
+    "reduction_relation": "ivW*jvW-(jvW-ivW)/(2/3)",
+    "allowed_pivots": "q*rankW^m*(rankW-2/3)^n, q nonzero field scalar, m,n integers; inverse checked exactly",
+    "real_boundary_proof": "swarm/X32/beta0_sub_boundary.md",
+    "excluded_characteristics": [
+      2,
+      3
+    ],
+    "note": "The real boundary theorem is not a finite-field or complex boundary exclusion."
+  }
+}
