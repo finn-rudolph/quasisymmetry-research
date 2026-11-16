@@ -1,5 +1,8 @@
 # Orchestrator handoff, 16 Nov 2026 ~08:00
 
+**Update 16 Nov ~08:40: the move was called off (cluster maintenance 17 Nov). The orchestrator stays on the
+workstation; this file remains the current summary of rules, state and open directions.**
+
 From the workstation orchestrator (Claude Code, Opus 5.5; 13-16 Nov) to the next orchestrator, which runs on MIT
 Engaging. The user moved the role to the cluster because the workstation's SSH session to Engaging lapsed (new logins
 need Duo) and the cluster is where the remaining work runs.
@@ -30,9 +33,9 @@ The orchestrator:
 - "if agents come to an end, it is fine, don't restart them": a lane that ends is refereed, not relaunched. A lane cut
   off by an API error or a usage limit (not finished) may be resumed; ask the user if unsure.
 - "let's not do the zero-parallel-current step": the J . B = 0 step left open by C2 and C6 is not pursued.
-- Claude lanes: "get the number of concurrent agents down to 3 long term". Later (15 Nov) the user said Claude has no
-  5-hour limit any more and asked for "simultaneous high reasoning and compute"; since then one or two Claude lanes
-  (model fable, effort max) ran alongside Codex lanes. Keep Claude lanes at 3 or fewer.
+- Claude lanes: the earlier cap ("get the number of concurrent agents down to 3 long term", 14 Nov) was dropped by the
+  user on 16 Nov ("we can drop the rule of at most 3 claude lanes"). Claude has no 5-hour limit any more; lanes run
+  as model fable, effort max.
 - Codex lanes (`swarm/ORCH/codex_lane.sh`, `CODEX_MODEL=gpt-6-astra CODEX_EFFORT=ultra`) run on the user's workstation
   with the user's ChatGPT-logged-in `codex` CLI. As far as I know it is not set up on the cluster: ask the user before
   planning Codex lanes there.
