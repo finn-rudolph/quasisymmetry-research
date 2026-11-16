@@ -1,0 +1,26 @@
+{
+  "prime": 32003,
+  "variables": [
+    "T",
+    "k5v3",
+    "k5v2",
+    "k5v1",
+    "k4v5",
+    "k4v3",
+    "k4v2",
+    "k4v1",
+    "k4v0",
+    "k3v4",
+    "k3v3",
+    "k3v2",
+    "k3v1",
+    "k3v0"
+  ],
+  "equations": 7,
+  "parts": [
+    "swarm/X36/runs/Bbasic_p32003_L7_vyxx.ms.part0"
+  ],
+  "rank_guard": false,
+  "target": "32001*k3v1 + 2*k3v2 + 2*k3v3 + 6",
+  "bytes": 7673
+}

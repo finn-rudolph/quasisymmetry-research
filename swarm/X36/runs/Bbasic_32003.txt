@@ -1,0 +1,39 @@
+{"level": 3, "final": false, "rows": 10, "cols": 16, "symbol_rank": 10, "kernel": 6, "equations": 0, "substitutions": 0, "active": 0, "context": 6, "terms": 0, "Xterms": 37, "maxdegree": 0, "seconds": 0.0021848678588867188}
+{"level": 3, "line": true, "equations": 0, "substitutions": 1, "terms": 0, "Xterms": 43, "context": 5, "targets": {"vyxx": "32001*k3v1 + 2*k3v2 + 2*k3v3 + 6", "vzxx": "32001*k3v2 + 2*k3v3 + 6"}}
+EXPORTED swarm/X36/runs/Bbasic_p32003_L3.json
+EXPORTED swarm/X36/runs/Bbasic_p32003_L3_vyxx.input.json
+SOLVE vyxx {"returncode": 0, "seconds": 0.011959317009313963, "unit": false, "answer": "#Leading ideal data\n#---\n#field characteristic: 32003\n#variable order:       T, k3v3, k3v2, k3v1\n#monomial order:       graded reverse lexicographical\n#length of basis:      1 element\n#---\n[T^1*k3v3^1]:\n"}
+EXPORTED swarm/X36/runs/Bbasic_p32003_L3_vzxx.input.json
+SOLVE vzxx {"returncode": 0, "seconds": 0.01191253899014555, "unit": false, "answer": "#Leading ideal data\n#---\n#field characteristic: 32003\n#variable order:       T, k3v3, k3v2\n#monomial order:       graded reverse lexicographical\n#length of basis:      1 element\n#---\n[T^1*k3v3^1]:\n"}
+{"level": 4, "final": false, "rows": 18, "cols": 25, "symbol_rank": 18, "kernel": 7, "equations": 0, "substitutions": 0, "active": 0, "context": 12, "terms": 0, "Xterms": 135, "maxdegree": 0, "seconds": 0.004419565200805664}
+{"level": 4, "line": true, "equations": 0, "substitutions": 1, "terms": 0, "Xterms": 144, "context": 11, "targets": {"vyxx": "32001*k3v1 + 2*k3v2 + 2*k3v3 + 6", "vzxx": "32001*k3v2 + 2*k3v3 + 6"}}
+EXPORTED swarm/X36/runs/Bbasic_p32003_L4.json
+EXPORTED swarm/X36/runs/Bbasic_p32003_L4_vyxx.input.json
+SOLVE vyxx {"returncode": 0, "seconds": 0.010549669008469209, "unit": false, "answer": "#Leading ideal data\n#---\n#field characteristic: 32003\n#variable order:       T, k3v3, k3v2, k3v1\n#monomial order:       graded reverse lexicographical\n#length of basis:      1 element\n#---\n[T^1*k3v3^1]:\n"}
+EXPORTED swarm/X36/runs/Bbasic_p32003_L4_vzxx.input.json
+SOLVE vzxx {"returncode": 0, "seconds": 0.010693094998714514, "unit": false, "answer": "#Leading ideal data\n#---\n#field characteristic: 32003\n#variable order:       T, k3v3, k3v2\n#monomial order:       graded reverse lexicographical\n#length of basis:      1 element\n#---\n[T^1*k3v3^1]:\n"}
+{"level": 5, "final": false, "rows": 30, "cols": 35, "symbol_rank": 28, "kernel": 7, "equations": 1, "substitutions": 1, "active": 3, "context": 17, "terms": 7, "Xterms": 682, "maxdegree": 2, "seconds": 0.013826131820678711}
+{"level": 5, "line": true, "equations": 1, "substitutions": 1, "terms": 7, "Xterms": 712, "context": 16, "targets": {"vyxx": "32001*k3v1 + 2*k3v2 + 2*k3v3 + 6", "vzxx": "32001*k3v2 + 2*k3v3 + 6"}}
+EXPORTED swarm/X36/runs/Bbasic_p32003_L5.json
+EXPORTED swarm/X36/runs/Bbasic_p32003_L5_vyxx.input.json
+SOLVE vyxx {"returncode": 0, "seconds": 0.011458312001195736, "unit": false, "answer": "#Leading ideal data\n#---\n#field characteristic: 32003\n#variable order:       T, k3v3, k3v2, k3v1\n#monomial order:       graded reverse lexicographical\n#length of basis:      3 elements sorted by increasing leading monomials\n#---\n[k3v3^2,\nT^1*k3v3^1,\nT^1*k3v2^2]:\n"}
+EXPORTED swarm/X36/runs/Bbasic_p32003_L5_vzxx.input.json
+SOLVE vzxx {"returncode": 0, "seconds": 0.010941122003714554, "unit": false, "answer": "#Leading ideal data\n#---\n#field characteristic: 32003\n#variable order:       T, k3v3, k3v2, k3v1\n#monomial order:       graded reverse lexicographical\n#length of basis:      3 elements sorted by increasing leading monomials\n#---\n[k3v3^2,\nT^1*k3v3^1,\nT^1*k3v2^2]:\n"}
+{"level": 6, "final": false, "rows": 42, "cols": 48, "symbol_rank": 40, "kernel": 8, "equations": 2, "substitutions": 1, "active": 8, "context": 23, "terms": 44, "Xterms": 4088, "maxdegree": 3, "seconds": 0.04576826095581055}
+{"level": 6, "line": true, "equations": 2, "substitutions": 1, "terms": 44, "Xterms": 4162, "context": 22, "targets": {"vyxx": "32001*k3v1 + 2*k3v2 + 2*k3v3 + 6", "vzxx": "32001*k3v2 + 2*k3v3 + 6"}}
+EXPORTED swarm/X36/runs/Bbasic_p32003_L6.json
+EXPORTED swarm/X36/runs/Bbasic_p32003_L6_vyxx.input.json
+SOLVE vyxx {"returncode": 0, "seconds": 0.01254338800208643, "unit": false, "answer": "#Leading ideal data\n#---\n#field characteristic: 32003\n#variable order:       T, k4v3, k4v2, k4v1, k3v4, k3v3, k3v2, k3v1, k3v0\n#monomial order:       graded reverse lexicographical\n#length of basis:      8 elements sorted by increasing leading monomials\n#---\n[k3v3^2,\nT^1*k3v3^1,\nk3v3^1*k3v2^2,\nT^1*k"}
+EXPORTED swarm/X36/runs/Bbasic_p32003_L6_vzxx.input.json
+SOLVE vzxx {"returncode": 0, "seconds": 0.01150222000433132, "unit": false, "answer": "#Leading ideal data\n#---\n#field characteristic: 32003\n#variable order:       T, k4v3, k4v2, k4v1, k3v4, k3v3, k3v2, k3v1, k3v0\n#monomial order:       graded reverse lexicographical\n#length of basis:      8 elements sorted by increasing leading monomials\n#---\n[k3v3^2,\nT^1*k3v3^1,\nk3v3^1*k3v2^2,\nT^1*k"}
+{"level": 7, "final": false, "rows": 60, "cols": 62, "symbol_rank": 54, "kernel": 8, "equations": 6, "substitutions": 2, "active": 13, "context": 28, "terms": 470, "Xterms": 21138, "maxdegree": 4, "seconds": 0.23636865615844727}
+{"level": 7, "line": true, "equations": 6, "substitutions": 1, "terms": 470, "Xterms": 21367, "context": 27, "targets": {"vyxx": "32001*k3v1 + 2*k3v2 + 2*k3v3 + 6", "vzxx": "32001*k3v2 + 2*k3v3 + 6"}}
+EXPORTED swarm/X36/runs/Bbasic_p32003_L7.json
+EXPORTED swarm/X36/runs/Bbasic_p32003_L7_vyxx.input.json
+SOLVE vyxx {"returncode": 124, "seconds": 30.029110568997567, "unit": false, "answer": ""}
+EXPORTED swarm/X36/runs/Bbasic_p32003_L7_vzxx.input.json
+SOLVE vzxx {"returncode": 124, "seconds": 30.03058748600597, "unit": false, "answer": ""}
+{"level": 8, "final": false, "rows": 76, "cols": 79, "symbol_rank": 70, "kernel": 9, "equations": 10, "substitutions": 2, "active": 18, "context": 34, "terms": 2013, "Xterms": 89318, "maxdegree": 5, "seconds": 1.1336066722869873}
+{"level": 8, "line": true, "equations": 10, "substitutions": 1, "terms": 2013, "Xterms": 89977, "context": 33, "targets": {"vyxx": "32001*k3v1 + 2*k3v2 + 2*k3v3 + 6", "vzxx": "32001*k3v2 + 2*k3v3 + 6"}}
+EXPORTED swarm/X36/runs/Bbasic_p32003_L8.json
+EXPORTED swarm/X36/runs/Bbasic_p32003_L8_vyxx.input.json

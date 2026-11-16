@@ -1,0 +1,147 @@
+"""Pressure line jets; all writes X36; Python via swarm/sw run X36.
+
+All original invariant MHS coefficients and profiles remain free. Add
+the entire available line strain, with only constant-pivot substitutions.
+"""
+import argparse
+import json
+import re
+import subprocess
+import time
+from pathlib import Path
+
+from syzygy_model import SyzygyModel
+from mhs_model import Series, ROOT
+
+
+class LineModel(SyzygyModel):
+    def raw(self, lev):
+        C=self.ctx; z=C.constant(0); R=Series(C,lev-1)
+        p={}; B=[{},{},{}]; cv={}; dv={}
+        for j,(kind,n,comp,mi) in enumerate(self.S.cols):
+            v=self.X[j]
+            if not v or n>lev: continue
+            if kind=='p': p[self.S.R.mons[mi]]=v
+            elif kind=='B': B[comp][self.S.R.mons[mi]]=v
+            elif kind=='c': cv[mi]=v
+            else: dv[mi]=v
+        powers=[{(0,0,0):C.constant(1)}]
+        for k in range(1,lev): powers.append(R.mul(powers[-1],p))
+        cp=R.add(*(R.scale(powers[k],v) for k,v in cv.items()))
+        dp=R.add(*(R.scale(powers[k],v) for k,v in dv.items()))
+        cprime=R.add(*(R.scale(powers[k-1],k*v) for k,v in cv.items() if k))
+        F=R.dot(B,B); gp=R.grad(p)
+        N=[R.add(R.mul(cp,b),v) for b,v in zip(B,R.cross(gp,B))]
+        return R,dict(p=p,B=B,C=cp,D=dp,Cprime=cprime,F=F,N=N,cv=cv,dv=dv)
+
+    def strain_numerator(self,lev):
+        R,f=self.raw(lev); F,N,C=f['F'],f['N'],f['C']
+        gp=R.grad(f['p']); gF=R.grad(F)
+        k_num=R.add(f['Cprime'],R.scale(f['D'],-1))
+        out={}
+        for i,j in ((0,1),(0,2)):
+            a=R.add(R.mul(F,R.add(R.d(N[j],i),R.d(N[i],j))),
+                    R.scale(R.add(R.mul(N[j],gF[i]),R.mul(N[i],gF[j])),-1))
+            b=R.mul(F,R.mul(k_num,R.add(R.mul(N[j],gp[i]),R.mul(N[i],gp[j]))))
+            out[i,j]=R.add(R.mul(C,a),R.scale(b,-1))
+        return R,out
+
+    def line_conditions(self,lev):
+        _,H=self.strain_numerator(lev)
+        # Include both off-diagonal components; the second is redundant
+        # on solution jets but this avoids assuming a truncated identity.
+        return [v for f in H.values() for m,v in f.items()
+                if m[1:]==(0,0) and m[0]<=lev-2 and v]
+
+    def targets(self):
+        R,f=self.raw(3); C=self.ctx; z=C.constant(0); one={(0,0,0):C.constant(1)}
+        F=f['F']; h=R.add(F,R.scale(one,-1))
+        inv=R.add(one,R.scale(h,-1),R.mul(h,h))
+        u=[R.mul(n,inv) for n in f['N']]
+        cv,dv=f['cv'],f['dv']; c=cv[0]; c1=cv.get(1,z); d=dv.get(0,z)
+        # C0 is fixed and nonzero, so all these are constant divisions.
+        k=(c1-d)/c
+        kp=(2*cv.get(2,z)-dv.get(1,z))/c-(c1-d)*c1/(c*c)
+        r=2*f['p'].get((2,0,0),z)
+        return {f'v{"yz"[j-1]}xx':2*u[j].get((2,0,0),z)-2*k*u[j].get((1,0,0),z)
+                +(k*k-kp-k*r)*u[j].get((0,0,0),z) for j in (1,2)}
+
+    def W(self):
+        R,f=self.raw(3); G=R.dot(f['B'],R.grad(f['F']))
+        return R.cross(R.grad(f['F']),R.grad(G))[2].get((0,0,0),self.ctx.constant(0))
+
+    def line_step(self,lev):
+        super().step(lev,False)
+        self.eqs+=self.line_conditions(lev)
+        n=self.eliminate(lev);self.compact()
+        info=dict(level=lev,line=True,equations=len(self.eqs),substitutions=n,
+                  terms=sum(map(len,self.eqs)),Xterms=sum(map(len,self.X)),context=len(self.names),
+                  targets={k:str(v) for k,v in self.targets().items()})
+        print(json.dumps(info),flush=True)
+        return info
+
+
+def write_test(M,stem,target=None,rank=False):
+    eq=list(M.eqs); names=list(M.names); extras=[]
+    if target is not None and target: extras.append(('T',target))
+    elif target is not None: eq.append(M.ctx.constant(1))
+    if rank:extras.append(('RW',M.W()))
+    used=sorted({j for f in eq+[v for _,v in extras] for j,d in enumerate(f.degrees()) if d>0},reverse=True)
+    vs=[n for n,_ in extras]+[names[j] for j in used]
+    if not vs:vs=['dummy']
+    def expr(f,prefix=None):
+        out=[]
+        for m,c in f.to_dict().items():
+            cc=int(c)%M.prime if M.prime else c
+            term=[str(cc)]+([prefix] if prefix else [])
+            term += [names[j]+('^'+str(m[j]) if m[j]>1 else '') for j in used if m[j]]
+            out.append('*'.join(term))
+        return '+'.join(out) or '0'
+    minus_one='+'+str(M.prime-1) if M.prime else '-1'
+    es=[expr(f) for f in eq]+[expr(v,n)+minus_one for n,v in extras]
+    text=','.join(vs)+'\n'+str(M.prime)+'\n'+',\n'.join(es or ['0'])+'\n'
+    parts=[]
+    for i in range(0,len(text),1500000):
+        fn=str(stem)+'.ms.part'+str(len(parts));Path(fn).write_text(text[i:i+1500000]);parts.append(fn)
+    # Small direct inputs are convenient for bounded local solver runs.
+    if len(text)<1900000:Path(str(stem)+'.ms').write_text(text)
+    meta=dict(prime=M.prime,variables=vs,equations=len(es),parts=parts,rank_guard=rank,
+              target=str(target) if target is not None else None,bytes=len(text))
+    Path(str(stem)+'.input.json').write_text(json.dumps(meta,indent=2)+'\n')
+    print('EXPORTED '+str(stem)+'.input.json',flush=True)
+    return meta
+
+
+def main():
+    ap=argparse.ArgumentParser();ap.add_argument('--stage',type=int,default=8)
+    ap.add_argument('--prime',type=int,default=32003)
+    ap.add_argument('--pars',default='1,0,1,0,0,0,0')
+    ap.add_argument('--free',default='');ap.add_argument('--tag',default='B')
+    ap.add_argument('--solve',type=int,default=0);ap.add_argument('--rank',action='store_true')
+    ap.add_argument('--cap',type=int,default=1500000)
+    args=ap.parse_args();assert re.fullmatch(r'[A-Za-z0-9_-]+',args.tag)
+    M=LineModel(args.stage,args.pars.split(','),args.prime,list(filter(None,args.free.split(','))))
+    assert not any(M.residual(2,True)[1]);assert not M.line_conditions(2),'Z2 must have normalized t=0'
+    records=[]
+    for lev in range(3,args.stage+1):
+        info=M.line_step(lev)
+        stem=ROOT/'runs'/f'{args.tag}_p{args.prime}_L{lev}'
+        M.export(stem,True)
+        targets=M.targets()
+        item=dict(stage=lev,targets={k:str(v) for k,v in targets.items()},W=str(M.W()),tests={})
+        for name,target in targets.items():
+            ss=str(stem)+'_'+name;meta=write_test(M,ss,target,args.rank)
+            if args.solve and meta['bytes']<1900000 and args.prime:
+                ts=time.monotonic()
+                with open(ss+'.solver.txt','w') as log:
+                    result=subprocess.run(['timeout',str(args.solve),'msolve','-f',ss+'.ms','-o',ss+'.answer','-t','6','-g','1'],stdout=log,stderr=subprocess.STDOUT)
+                answer=Path(ss+'.answer').read_text() if Path(ss+'.answer').exists() else ''
+                item['tests'][name]=dict(returncode=result.returncode,seconds=time.monotonic()-ts,
+                                        unit=result.returncode==0 and bool(re.search(r'\[\s*1\s*\]\s*:\s*$',answer)),answer=answer[-300:])
+                print('SOLVE',name,json.dumps(item['tests'][name]),flush=True)
+        records.append(item)
+        (ROOT/'runs'/f'{args.tag}_p{args.prime}_results.json').write_text(json.dumps(records,indent=2)+'\n')
+        if info['terms']+info['Xterms']>args.cap:print('TERM_CAP_UNDECIDED',flush=True);break
+    print('FINISHED',flush=True)
+
+if __name__=='__main__':main()

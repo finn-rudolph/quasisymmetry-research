@@ -1,0 +1,112 @@
+[
+  {
+    "stage": 3,
+    "targets": {
+      "vyxx": "32001*k3v1 + 2*k3v2 + 2*k3v3 + 6",
+      "vzxx": "32001*k3v2 + 2*k3v3 + 6"
+    },
+    "W": "8*k3v3 + 24",
+    "tests": {
+      "vyxx": {
+        "returncode": 0,
+        "seconds": 0.011959317009313963,
+        "unit": false,
+        "answer": "#Leading ideal data\n#---\n#field characteristic: 32003\n#variable order:       T, k3v3, k3v2, k3v1\n#monomial order:       graded reverse lexicographical\n#length of basis:      1 element\n#---\n[T^1*k3v3^1]:\n"
+      },
+      "vzxx": {
+        "returncode": 0,
+        "seconds": 0.01191253899014555,
+        "unit": false,
+        "answer": "#Leading ideal data\n#---\n#field characteristic: 32003\n#variable order:       T, k3v3, k3v2\n#monomial order:       graded reverse lexicographical\n#length of basis:      1 element\n#---\n[T^1*k3v3^1]:\n"
+      }
+    }
+  },
+  {
+    "stage": 4,
+    "targets": {
+      "vyxx": "32001*k3v1 + 2*k3v2 + 2*k3v3 + 6",
+      "vzxx": "32001*k3v2 + 2*k3v3 + 6"
+    },
+    "W": "8*k3v3 + 24",
+    "tests": {
+      "vyxx": {
+        "returncode": 0,
+        "seconds": 0.010549669008469209,
+        "unit": false,
+        "answer": "#Leading ideal data\n#---\n#field characteristic: 32003\n#variable order:       T, k3v3, k3v2, k3v1\n#monomial order:       graded reverse lexicographical\n#length of basis:      1 element\n#---\n[T^1*k3v3^1]:\n"
+      },
+      "vzxx": {
+        "returncode": 0,
+        "seconds": 0.010693094998714514,
+        "unit": false,
+        "answer": "#Leading ideal data\n#---\n#field characteristic: 32003\n#variable order:       T, k3v3, k3v2\n#monomial order:       graded reverse lexicographical\n#length of basis:      1 element\n#---\n[T^1*k3v3^1]:\n"
+      }
+    }
+  },
+  {
+    "stage": 5,
+    "targets": {
+      "vyxx": "32001*k3v1 + 2*k3v2 + 2*k3v3 + 6",
+      "vzxx": "32001*k3v2 + 2*k3v3 + 6"
+    },
+    "W": "8*k3v3 + 24",
+    "tests": {
+      "vyxx": {
+        "returncode": 0,
+        "seconds": 0.011458312001195736,
+        "unit": false,
+        "answer": "#Leading ideal data\n#---\n#field characteristic: 32003\n#variable order:       T, k3v3, k3v2, k3v1\n#monomial order:       graded reverse lexicographical\n#length of basis:      3 elements sorted by increasing leading monomials\n#---\n[k3v3^2,\nT^1*k3v3^1,\nT^1*k3v2^2]:\n"
+      },
+      "vzxx": {
+        "returncode": 0,
+        "seconds": 0.010941122003714554,
+        "unit": false,
+        "answer": "#Leading ideal data\n#---\n#field characteristic: 32003\n#variable order:       T, k3v3, k3v2, k3v1\n#monomial order:       graded reverse lexicographical\n#length of basis:      3 elements sorted by increasing leading monomials\n#---\n[k3v3^2,\nT^1*k3v3^1,\nT^1*k3v2^2]:\n"
+      }
+    }
+  },
+  {
+    "stage": 6,
+    "targets": {
+      "vyxx": "32001*k3v1 + 2*k3v2 + 2*k3v3 + 6",
+      "vzxx": "32001*k3v2 + 2*k3v3 + 6"
+    },
+    "W": "8*k3v3 + 24",
+    "tests": {
+      "vyxx": {
+        "returncode": 0,
+        "seconds": 0.01254338800208643,
+        "unit": false,
+        "answer": "#Leading ideal data\n#---\n#field characteristic: 32003\n#variable order:       T, k4v3, k4v2, k4v1, k3v4, k3v3, k3v2, k3v1, k3v0\n#monomial order:       graded reverse lexicographical\n#length of basis:      8 elements sorted by increasing leading monomials\n#---\n[k3v3^2,\nT^1*k3v3^1,\nk3v3^1*k3v2^2,\nT^1*k"
+      },
+      "vzxx": {
+        "returncode": 0,
+        "seconds": 0.01150222000433132,
+        "unit": false,
+        "answer": "#Leading ideal data\n#---\n#field characteristic: 32003\n#variable order:       T, k4v3, k4v2, k4v1, k3v4, k3v3, k3v2, k3v1, k3v0\n#monomial order:       graded reverse lexicographical\n#length of basis:      8 elements sorted by increasing leading monomials\n#---\n[k3v3^2,\nT^1*k3v3^1,\nk3v3^1*k3v2^2,\nT^1*k"
+      }
+    }
+  },
+  {
+    "stage": 7,
+    "targets": {
+      "vyxx": "32001*k3v1 + 2*k3v2 + 2*k3v3 + 6",
+      "vzxx": "32001*k3v2 + 2*k3v3 + 6"
+    },
+    "W": "8*k3v3 + 24",
+    "tests": {
+      "vyxx": {
+        "returncode": 124,
+        "seconds": 30.029110568997567,
+        "unit": false,
+        "answer": ""
+      },
+      "vzxx": {
+        "returncode": 124,
+        "seconds": 30.03058748600597,
+        "unit": false,
+        "answer": ""
+      }
+    }
+  }
+]

@@ -23,3 +23,21 @@ runs no heavy computation. Their findings remain unreviewed until incorporated.
 
 Next: inspect X32 implementation; build exact line constraints and audit the
 normalization against the original M19 equations; advance stage by stage.
+
+## Round 2 (model implementation / first probe)
+
+Private X32 copies mhs_model.py, syzygy_model.py, symbol.py now write X36.
+line_model.py implements polynomial line numerator
+2 C F^2 a S_v = C(F sym_2 DN - sym_2(N tensor dF))
+               -F(C'-D) sym_2(N tensor dp), v=u/a.
+At level L it adds both xy/xz line coefficients through x^(L-2),
+retains full top coefficients, and tracks v_y,xx and v_z,xx. Constant
+pivots only. Independent subagent audit confirms formulas/truncations;
+full audit pending. Initial fixed slice (1,0,1,0,0,0,0), t=0, P'=2:
+mod32003 saturated targets nonunit through L6; L7 first solve timeout30s.
+This is not yet a characteristic-zero counterexample or a failed B_p theorem.
+Run Bbasic_32003.txt is active (600s cap, 4GB); poll until ended.
+
+Analytic findings pending full proof review: pressure G=0 cylinders allow
+arbitrary radial field profiles (vacuum helicoid values cannot transfer).
+Conditional global pressure result should conclude symmetry, not nonexistence.

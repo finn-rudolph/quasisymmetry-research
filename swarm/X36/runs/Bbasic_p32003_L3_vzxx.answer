@@ -1,0 +1,8 @@
+#Leading ideal data
+#---
+#field characteristic: 32003
+#variable order:       T, k3v3, k3v2
+#monomial order:       graded reverse lexicographical
+#length of basis:      1 element
+#---
+[T^1*k3v3^1]:
