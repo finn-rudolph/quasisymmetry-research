@@ -129,3 +129,19 @@ Subagents are doing analytic direct-G propagation review and preparing a bounded
 G003 target probe; no parallel heavy run. Cluster solver/generator smoke tests
 still needed before final ASK. Added matching checks in pressure_r_check.py
 remain unexecuted after its update; rerun when heavy slot free.
+
+## Round 6: weaker R target succeeds on a full second-jet slice
+
+r_cubic_g_probe.py retains level5 for the exact cubic G target while
+keeping all third and higher jets free. On genericsecondjet(1,2,1,1,2,1,3),
+stage10 with dG-line throughx6 forces G003=0 at32003 AND65521 (unit0.04s).
+Exact target -32*k3v1/15+120; full cubic is target*(y+z)^3. This is a CLAIM
+(exact finite characteristic) on a whole second-jet slice, not a field.
+A bounded60s exact-Q saturated-ideal certificate attempt is active under
+model_audit; root has no local process running. Qstage10input exported.
+
+B basic secondprime65521: both30s solves timed out. B generic t0stage10
+p32003 complete:25eq25active97221terms, degree11; saturated inputs exceed
+1.9MB, so local solve deliberately skipped and chunked handoff retained.
+No B_p fullslice exclusion claimed. ClusterREADME updated with R14 exact
+failure and the better direct cubic-G parametric target. Smoke tests pending.

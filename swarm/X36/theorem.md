@@ -67,6 +67,15 @@ verifies the vector identities symbolically.
 
 ## 4. LEMMA: explicit finite matching targets suffice for pressure continuation
 
+Important limit: the cylindrical targets below are FALSE as a consequence
+of the full stage14 dG-line equations, even over Q. A rational jet on
+(1,2,1,1,2,1,3) passes all2835 original rows and24 line conditions, has
+normalized strain3 and cone residual10. It is isodynamic to visible order:
+G=0 through degree12 and F=f(p) throughdegree13. See model_audit.md Section7
+and runs/RQ_L14_counterexample.json. This is a finite counterexample, not
+an analytic solution; it leaves a weaker G=0 line alternative open.
+The matching implication itself is the proved statement that follows.
+
 At p_x!=0 on the line, let H=(Hess_perp p)/p_x in the fixed normal
 plane and B0=B|line. If an actual analytic solution satisfies
 

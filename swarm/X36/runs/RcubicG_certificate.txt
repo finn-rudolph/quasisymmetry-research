@@ -1,0 +1,1 @@
+CUBIC_G_Q_CERTIFICATE {"returncode": 124, "seconds": 60.004118259996176, "output_limit": false, "output_parts": [], "source_sha256": "c24170baf2338e3a8341f607a39426667299a81f083db1aab498fb84a4c3bae9", "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "unit": false, "exact_identity_verified": false}

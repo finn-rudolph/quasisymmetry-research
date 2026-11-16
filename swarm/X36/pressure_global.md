@@ -1,5 +1,19 @@
 # Conditional pressure symmetry theorems, and the extra gap in the non-Morse case
 
+**Scope update after exact stage-fourteen computation.** The cylindrical
+finite candidate `(R*_p[L_R])` in Section 6 is false for every
+`4<=L_R<=14`. The rational jet in
+`runs/RQ_L14_counterexample.json` satisfies all 2835 original M19 rows
+and the direct line conditions, with `T0!=0`, `F_x=P_x=2`, but has
+`alpha^2+beta*q=10`, violating (R1). It is isodynamic through every
+reliably retained bulk order. See `model_audit.md`, Section 7, for the
+complete exact audit. No analytic field is asserted. Section 6 remains
+a proved **conditional sufficient route**, not a surviving low-stage
+claim or a classification of the pressure `G=0` class; there is no
+assertion that it becomes true at a higher stage. The broader target
+and the remaining propagation gap are stated in
+`pressure_isodynamic_gap.md`.
+
 Evidence: complete characteristic-zero proofs of the implications below.
 The universal finite statements `(P_p)`, `(B_p)`, and `(R*_p)` below are
 hypotheses, not asserted computational results. Section 6 gives a

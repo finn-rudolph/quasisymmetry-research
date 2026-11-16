@@ -1,5 +1,13 @@
 # Pressure continuation from a transverse two-jet along a symmetry line
 
+Scope update: the uniqueness theorem below is unaffected by the exact
+off-cylinder stage-fourteen jet in `model_audit.md`. That computation
+does invalidate the proposed cylindrical finite matching assertions
+through stage fourteen. An isodynamic comparison solution need not be
+cylindrical, and existence of such a same-profile comparison solution
+does not follow from the uniqueness theorem. See
+`pressure_isodynamic_gap.md` for the direct propagation issue.
+
 Evidence: complete characteristic-zero proof. This is a theorem about
 actual analytic solutions with the **same** profiles. It does not assert
 that finite jets extend to fields or that finite line conditions force

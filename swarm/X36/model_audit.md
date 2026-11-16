@@ -353,3 +353,36 @@ The generic unspecialized stage-twelve Groebner calculation over Q
 timed out at sixty seconds (`RgenericQ_probe.txt`). It was followed
 by exact reconstruction and direct verification of the rational
 specialized jets above. The timeout is not evidence of nonexistence.
+
+## 8. A broader finite R target: the first nonzero normal part of G
+
+For an actual stellarator-symmetric equilibrium, `G=B.grad F` is
+odd in `(y,z)`, `u(G)=0`, and on a `dG=0` symmetry-line segment the
+normal linear part of G vanishes identically. Its first possible
+normal part is therefore cubic. At the normalized point
+`u0=(0,-1,c)`. The normal-degree-two part of `u(G)=0` is
+
+    (-partial_y+c partial_z) G3=0.
+
+Thus `G3=gamma*(c*y+z)^3`, and `gamma` is precisely the ordinary
+coefficient `G003=[z^3]G(0,y,z)`. This is a complete elementary
+proof of the target choice; no cylindrical geometry is assumed.
+
+`r_cubic_g_probe.py` tests this target on the complete invariant
+pressure model with `dG=0` along the line. Since G is first order in
+B, its spatial cubic part needs B through degree four, or weighted
+level five. The subclass therefore retains **level five** when using
+the final MHS-cokernel shortcut. A shorter retained jet would silently
+set genuine target terms to zero. Its metadata records this retained
+order and the exact line-condition order: `L-4` in compatibility-final
+mode, or `L-3` in full-final mode. All third and higher coefficients
+are free; optional `--free` arguments additionally free selected
+second-jet parameters.
+
+A unit ideal after adjoining `T*G003-1` would prove that the cubic
+part vanishes on the tested finite jet variety, over that arithmetic
+field and with any listed guards. This does not by itself prove
+`G=0` for an analytic field: a pressure analogue of the vacuum
+continuation argument, or further finite conditions controlling the
+higher normal parts, is still required. A nonunit ideal alone also
+does not establish a real jet or a field.

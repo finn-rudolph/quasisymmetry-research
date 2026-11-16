@@ -11,6 +11,7 @@ ap.add_argument('--case',choices=['basic','generic','alpha','full','Rgeneric'],d
 ap.add_argument('--stage',type=int,default=10)
 ap.add_argument('--prime',type=int,default=32003)
 args=ap.parse_args()
+assert args.stage>=3
 configs={
     'basic':('1,0,1,0,0,0,0',''),
     'generic':('1,2,1,1,2,7,3',''),

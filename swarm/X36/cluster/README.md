@@ -96,3 +96,33 @@ SIGSEGV, empty output or a nonunit basis are distinct outcomes.
 Characteristic-zero lifts should be requested only after useful modular
 results. `low9_certificate.py` is the existing independent exact-Q
 Bezout-verification example for the much smaller fixed-third-jet core.
+
+## Updated R result and better target (supersedes the stage12-only note)
+
+A FULL exact-Q stage14 jet on Rgeneric passes all2835 original equations,
+all24 dG-line coefficients throughx11, with t=3 and cone=10. Its bulk
+G vanishes throughdegree12 and F=f(p) throughdegree13. Hence cylindrical
+R*_p is FALSE throughstage14, not merely undecided. Increasing the cone
+exclusion stage has low priority. This is still a finite jet, not a germ.
+
+The more useful direct target is cubic normal G. On the whole generic
+second-jet slice, with all higher jets free, stage10 forces G003=0 over
+both algebraic closures F32003 and F65521 (unit in0.04s). Here G3 is
+G003*(y+z)^3 and G003=-32*k3v1/15+120. See r_cubic_g_probe.py and
+runs/RcubicG_p{32003,65521}_L10_result.json. A Q certificate is attempted
+locally; consult result.md for its actual outcome before duplicating.
+
+A parameter extension is prepared (fixed c=1, alpha free; other low
+parameters generic). Guard strain, total pressure and F_x explicitly:
+
+    swarm/sw run X36 swarm/X36/r_cubic_g_probe.py --stage 10 --prime 32003 \
+      --free alpha --guards pressure,flux,strain --seconds 0 --cap 1000000000 --tag RcubicG_alpha
+
+Then solve the emitted G003.input.json with solve.py. A unit is only a
+finite cubic-G result; it does not establish an analytic G-propagation
+lemma. Complex or exceptional real components must be reported if nonunit.
+The same generator accepts --free alpha,delta,d,c1,r,q at fixed c=1;
+start with the one-parameter job, not the full expensive family.
+
+Local smoke tests of the solver must use --threads 6 (or fewer); the
+16-thread commands above are cluster allocation examples only.

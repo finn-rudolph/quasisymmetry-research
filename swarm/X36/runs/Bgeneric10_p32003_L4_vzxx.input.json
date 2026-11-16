@@ -1,0 +1,16 @@
+{
+  "prime": 32003,
+  "variables": [
+    "T",
+    "k3v3",
+    "k3v2"
+  ],
+  "equations": 1,
+  "parts": [
+    "swarm/X36/runs/Bgeneric10_p32003_L4_vzxx.ms.part0"
+  ],
+  "rank_guard": false,
+  "guards": [],
+  "target": "32001*k3v2 + 2*k3v3 + 22",
+  "bytes": 51
+}

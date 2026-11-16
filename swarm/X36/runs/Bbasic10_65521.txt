@@ -36,3 +36,7 @@ EXPORTED swarm/X36/runs/Bbasic10_p65521_L9_vzxx.input.json
 {"level": 10, "final": true, "rows": 120, "cols": 118, "symbol_rank": 108, "kernel": 10, "equations": 28, "substitutions": 3, "active": 28, "context": 28, "terms": 47680, "Xterms": 43, "maxdegree": 7, "seconds": 6.720731258392334}
 EXPORTED swarm/X36/runs/Bbasic10_p65521_L10.json
 EXPORTED swarm/X36/runs/Bbasic10_p65521_L10_vyxx.input.json
+SOLVE vyxx {"returncode": 124, "seconds": 30.032075957002235, "unit": false, "answer": ""}
+EXPORTED swarm/X36/runs/Bbasic10_p65521_L10_vzxx.input.json
+SOLVE vzxx {"returncode": 124, "seconds": 30.035831572997267, "unit": false, "answer": ""}
+FINISHED
