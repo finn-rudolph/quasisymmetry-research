@@ -6,8 +6,11 @@ decide existence of a stage10 jet, a solution germ, or nested flux tori.
 
 ## 1. Polynomial lifting with no lost high-matrix rank stratum
 
-Over Q, the guarded stage10 locus at this second jet has a set-theoretically
-equivalent polynomial lifting with45 equations in45 effective parameters.
+Over Q, the guarded stage10 extension problem at this second jet has a
+set-theoretically equivalent polynomial lifting with45 equations in45
+effective parameters: it preserves the extension/existence locus after
+forgetting terminal free coordinates, rather than identifying the entire
+stage10 jet variety with that smaller zero set.
 Its equations have degree at most7;21 parameters occur jointly affinely.
 The universal finite pressure tails permit the gauge c6=c7=0, giving43
 effective parameters,19 jointly affine. Only constant nonzero pivots are
@@ -41,11 +44,13 @@ The reduced level6-to-level8 second-transfer matrix has rank6 exactly when
 L!=0, and rank5 everywhere on L=0. Its generic constant kernel is the
 pressure direction `(1,0,0,0,0,0,12)`. On L=0 the independent additional
 kernel vector is `(0,1,5/2,10/3,5/2,1,-2)` in the named junk coordinates.
-The maximal-minor ideal is precisely `(L)` over Q.
+The ideal of its6-by-6 minors is precisely `(L)` over Q. Its7-by-7 minors
+all vanish, since the matrix has rank at most six.
 
 Complete elementary proof, exact matrix, kernel identities and determinant
 coefficient: `second_transfer_theorem.md`. Its saved exact-Q extraction is
-`runs/second_transfer_Q.matrix.json`, with all28 maximal minors in the
+`runs/second_transfer_Q.matrix.json`, with all28 six-minors after deleting
+the redundant pressure-kernel column in the
 corresponding `.minors.json`. Two are nonzero constants times L; the other26
 vanish identically. The written row reduction proves there is no further
 rank drop on L=0. The fixed-seed identity
@@ -102,7 +107,8 @@ F_32009**, according to safe-input msolve unit bases. These are restricted
 modular CLAIMs for characteristic-zero purposes. No rational Bezout
 certificate has been obtained: two bounded Singular attempts timed out.
 
-The full43-parameter system is not decided locally. The generator and
-interpretation of cluster results are in `cluster/README.md`. Random affine
+The full43-parameter system and both smaller branches are not decided
+locally. The generators and interpretation of cluster results are in
+`cluster/README.md` and `cluster/README_reduced.md`. Random affine
 sections alone do not certify a dimension bound, and finite jets do not
 construct fields.

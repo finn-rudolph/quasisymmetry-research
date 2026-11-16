@@ -94,7 +94,8 @@ class Model:
         active=sorted(set(active)|{j for l,ii in self.kvars.items() if l>newest for j in ii})
         names=[self.names[j] for j in active];ren={j:i for i,j in enumerate(active)}
         ctx=nmod_mpoly_ctx.get(names,self.prime,ordering='degrevlex') if self.prime else fmpq_mpoly_ctx.get(names,ordering='degrevlex')
-        def cv(f):return ctx.from_dict({tuple(m[j] for j in active):c for m,c in f.to_dict().items()})
+        images=[ctx.gen(ren[j]) if j in ren else ctx.constant(0) for j in range(len(self.names))]
+        def cv(f):return f.compose(*images)
         self.X=[cv(f) for f in self.X];self.eqs=[cv(f) for f in self.eqs];self.W=cv(self.W);self.chart_map=[cv(f) for f in self.chart_map]
         self.kvars={l:[ren[j] for j in ii if j in ren] for l,ii in self.kvars.items()}
         self.names,self.C=names,ctx
@@ -200,6 +201,12 @@ class Model:
             new=[sum((self.scalar(M[i,nc+j])*b[j] for j in range(nr) if M[i,nc+j]),z) for i in range(rank,nr)]
         self.eqs.extend(e for e in new if e)
         print(json.dumps({'phase':'raw','level':lev,'equations':len(self.eqs),'terms':sum(len(e) for e in self.eqs),'seconds':round(time.time()-t,2)}),flush=True)
+        if final and lev == 10 and self.skip_jet_export:
+            # The complete terminal compatibility equations are now formed.
+            # No later symbol solve, pressure gauge, or jet export reads X.
+            # Avoid substituting into millions of unused reconstruction terms.
+            self.X=[]
+            print('TERMINAL_RECONSTRUCTION_RELEASED',lev,flush=True)
         allowed={i for i,n in enumerate(self.names) if n.startswith(f'k{lev-1}_')} if self.latest else None
         nsub=self.eliminate(allowed)
         if self.span:

@@ -228,8 +228,11 @@ class LocalizedModel(Model):
         names = [self.names[j] for j in active]
         new_index = {j: i for i, j in enumerate(active)}
         ctx = self.make_context(names)
+        images = [ctx.gen(new_index[j]) if j in new_index else ctx.constant(0)
+                  for j in range(len(self.names))]
         def convert(poly):
-            return ctx.from_dict({tuple(m[j] for j in active): c for m, c in poly.to_dict().items()})
+            # A generator renaming in FLINT avoids large Python term dictionaries.
+            return poly.compose(*images)
         self.X = [convert(f) for f in self.X]
         self.eqs = [convert(f) for f in self.eqs]
         self.W = convert(self.W)

@@ -17,3 +17,9 @@ EXPORTED /home/d92/Code/mhd/swarm/X33/runs/reduced_zero_local_p32003_L8.json
 {"level": 9, "final": false, "equations": 21, "active": 31, "substitutions": 9, "max_degree": 8, "terms": 78804, "Xterms": 2520959, "seconds": 30.436}
 {"phase": "verified_local_pivot", "stage": 9, "rank": 5, "unit": {"constant": "2589", "ell_power": 0}, "selected_rows": [8, 9, 10, 11, 12], "selected_variables": ["k7_0", "k7_1", "k7_2", "k7_3", "k7_4"]}
 {"phase": "second_transfer_eliminated", "stage": 9, "source_level": 7, "rank": 5, "matrix_shape": [9, 6], "selected_rows": [8, 9, 10, 11, 12], "selected_variables": ["k7_0", "k7_1", "k7_2", "k7_3", "k7_4"], "surviving_group": ["k7_5"], "determinant": "2589", "unit": {"constant": "2589", "ell_power": 0}, "adjugate_identity_verified": true, "selected_equations_verified": true, "equations_after_elimination": 16, "terms_after_elimination": 45566, "seconds": 5.382}
+{"phase": "localized_compress", "variables": 48}
+EXPORTED /home/d92/Code/mhd/swarm/X33/runs/reduced_zero_local_p32003_L9.json
+{"phase": "raw", "level": 10, "equations": 44, "terms": 921395, "seconds": 22.29}
+{"level": 10, "final": true, "equations": 35, "active": 32, "substitutions": 9, "max_degree": 11, "terms": 498824, "Xterms": 5612173, "seconds": 196.801}
+{"phase": "verified_local_pivot", "stage": 10, "rank": 5, "unit": {"constant": "24164", "ell_power": 0}, "selected_rows": [16, 17, 18, 19, 20], "selected_variables": ["k8_0", "k8_1", "k8_2", "k8_3", "k8_4"]}
+[sw] stopped after 300s (prefix the command with SW_TIMEOUT=<seconds> for a longer limit)

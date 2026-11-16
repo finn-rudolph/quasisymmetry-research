@@ -199,3 +199,18 @@ and the requested referee sections. No new existence or exclusion claim yet.
   preserve branch scope and produce hashed bounded solver input streams.
 - Next bounded run: full zeroL package,300s/4GB, log
   `runs/reduced_zero_local_p32003.txt`. Generic package stage8 smoke follows.
+- ZeroL reached and exported stage9 (16eq/24active/45566terms), then formed
+  the stage10 raw equations (44eq/921395terms) before its300s timeout,
+  exit124. No stage10 export/solve resulted. Process ended.
+- Found a concrete bottleneck: final stage10 elimination still substituted
+  millions of unused reconstruction terms. Model now releases X after all
+  terminal equations are formed, only for final stage10 with jet export
+  disabled. Independent source audit and exact before/after small-slice
+  comparison passed (all equations/guards/substitutions identical).
+- Context compression now uses FLINT cross-context composition instead of
+  Python term dictionaries. Exact polynomial checks pass overQ,32003,32009.
+  `optimization_check.py`, `runs/optimization_check.txt`, `final_audit.md`.
+- Retrying zeroL generation with these justified optimizations,600s/4GB;
+  log `runs/reduced_zero_fast_p32003.txt`. A fourth-transfer one-column
+  calculation for the remaining pressure direction is also being derived
+  independently; no result or rank claim yet.
