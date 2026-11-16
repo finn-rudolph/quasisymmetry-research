@@ -1,5 +1,6 @@
 #!/bin/bash
 #SBATCH -N 1
+#SBATCH --exclude=node1305
 # Orchestrator: generate lane inputs with a lane's Python generator on a compute node, then submit one
 # msolve_job.sbatch per exported .ms file. Usage, from the root of a checkout of branch swarm:
 #   sbatch -p mit_preemptable -c 4 --mem=32G -t 04:00:00 -J gen-<tag> -o <outdir>/gen_<tag>.out \

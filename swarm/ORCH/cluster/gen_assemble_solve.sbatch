@@ -1,5 +1,6 @@
 #!/bin/bash
 #SBATCH -N 1
+#SBATCH --exclude=node1305
 # Orchestrator: run a lane's generator (prints "EXPORTED <manifest>.solver.json" lines whose manifests list chunked
 # msolve inputs under key "stream"), assemble and hash-check each input, and submit one msolve_job.sbatch per input.
 # Usage, from the root of a checkout of branch swarm:
