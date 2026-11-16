@@ -1,0 +1,2 @@
+RESULTANT 0 2 eliminate x
+resultant factors [(1, 2), (1, 4), (1, 21), (18, 1), (68, 1)] elapsed 1.9066603183746338

@@ -1,0 +1,21 @@
+minor (0, 1, 2) terms 59 bidegrees 7 9
+minor (0, 1, 3) terms 87 bidegrees 8 11
+minor (0, 1, 4) terms 89 bidegrees 9 11
+minor (0, 1, 5) terms 89 bidegrees 9 11
+minor (0, 2, 3) terms 83 bidegrees 9 10
+minor (0, 2, 4) terms 89 bidegrees 9 11
+minor (0, 2, 5) terms 83 bidegrees 9 10
+minor (0, 3, 4) terms 125 bidegrees 11 13
+minor (0, 3, 5) terms 118 bidegrees 11 12
+minor (0, 4, 5) terms 125 bidegrees 11 13
+minor (1, 2, 3) terms 125 bidegrees 11 13
+minor (1, 2, 4) terms 136 bidegrees 11 14
+minor (1, 2, 5) terms 136 bidegrees 11 14
+minor (1, 3, 4) terms 179 bidegrees 13 16
+minor (1, 3, 5) terms 179 bidegrees 13 16
+minor (1, 4, 5) terms 180 bidegrees 13 16
+minor (2, 3, 4) terms 172 bidegrees 13 15
+minor (2, 3, 5) terms 172 bidegrees 13 15
+minor (2, 4, 5) terms 180 bidegrees 13 16
+minor (3, 4, 5) terms 230 bidegrees 15 18
+MINORS EXACT EXPORT 20 elapsed 0.019814729690551758

@@ -1,0 +1,3 @@
+EXACT TORSION-ONLY ALL-ETA EXTRACTION PASS 16 variables 18 equations 35042 bytes
+No nonzero curvature assumption; first torsion amplitude normalized by epsilon rescaling.
+elapsed 0.015143156051635742

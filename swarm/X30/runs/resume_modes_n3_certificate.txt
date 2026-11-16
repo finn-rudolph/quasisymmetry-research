@@ -1,0 +1,5 @@
+three resultant quotients degrees [94, 91, 93]
+degree-preserving modular three-polynomial Bezout identity PASS
+special y=1 minors degrees [5, 6] removed x powers [0, 0]
+degree-preserving y=1 Bezout identity PASS
+EXACT CHARACTERISTIC-ZERO EXCLUSION: all x*y != 0 0.23489952087402344 seconds

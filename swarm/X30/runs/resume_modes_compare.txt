@@ -1,0 +1,2 @@
+mode 3 order2 differences ['0', '5*(-2*w*x*y + 2*w*x + 3*x*y**2 - 3*x*y - y)']
+mode 4 order2 differences ['0', '12*(-2*w*x*y + 2*w*x + 3*x*y**2 - 3*x*y - y)']

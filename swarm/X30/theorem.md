@@ -108,6 +108,27 @@ Full audit: `audit_torsion_global.md`.
 
 ## C. Exact all-eta rescaling and linear exceptional sets
 
+### A3. Pure torsion first variation, modes3 and4, every nonzero eta
+
+**Proved over Q, independently audited.** Section A2's pure-torsion
+obstruction holds also for each leading mode n=3 and n=4, with the same
+unit circular base, stellarator symmetry, eta*nu!=0 and particular-beta
+hypotheses. The first curvature variation is zero and the first torsion
+variation is a nonzero multiple of cos(n phi). Arbitrary second-order
+geometry and profile corrections remain allowed. The highest-mode lemma
+extends each exclusion to finite first Fourier support with that top
+mode and pure-torsion top coefficient.
+
+Complete proof: `resume_modes_torsion_theorem.md`. Each mode has a global
+rational scalar reconstruction with only xy denominators; four augmented
+minors and three exact rational resultants force y=1, which two coprime
+specialized minors exclude. Degree-preserving Bezout identities modulo1009
+certify both characteristic-zero conclusions. Independent source-to-Bareiss
+audits pass for both modes. This does not exclude their nonzero-curvature
+charts, asymmetric bases, or extra resonant beta data.
+
+### C continued
+
 The invertible real rescaling for eta*nu!=0 uses
 
     y=eta^4>0, x=nu^2>0, w=eta^2*z/nu,

@@ -1,0 +1,92 @@
+{
+  "prefix": "cert_exception2",
+  "pair": "012_013",
+  "kind": "valuation",
+  "prime": 0,
+  "order": 2,
+  "dimension": 222,
+  "nullity": 5,
+  "target": 5,
+  "attained": true,
+  "free_coordinates": [
+    189,
+    190,
+    219,
+    220,
+    221
+  ],
+  "initial": null,
+  "steps": [
+    {
+      "order": 0,
+      "old_nullity": 0,
+      "nullity": 3,
+      "free_rows": [
+        42,
+        72,
+        73
+      ],
+      "matrix_chunks": [
+        "swarm/X30/runs/cert_exception2_valuation_012_013_factor_step0_r0.json.gz",
+        "swarm/X30/runs/cert_exception2_valuation_012_013_factor_step0_r1.json.gz",
+        "swarm/X30/runs/cert_exception2_valuation_012_013_factor_step0_r2.json.gz",
+        "swarm/X30/runs/cert_exception2_valuation_012_013_factor_step0_r3.json.gz",
+        "swarm/X30/runs/cert_exception2_valuation_012_013_factor_step0_r4.json.gz",
+        "swarm/X30/runs/cert_exception2_valuation_012_013_factor_step0_r5.json.gz",
+        "swarm/X30/runs/cert_exception2_valuation_012_013_factor_step0_r6.json.gz",
+        "swarm/X30/runs/cert_exception2_valuation_012_013_factor_step0_r7.json.gz",
+        "swarm/X30/runs/cert_exception2_valuation_012_013_factor_step0_r8.json.gz",
+        "swarm/X30/runs/cert_exception2_valuation_012_013_factor_step0_r9.json.gz"
+      ]
+    },
+    {
+      "order": 1,
+      "old_nullity": 3,
+      "nullity": 4,
+      "free_rows": [
+        44,
+        45,
+        75,
+        76
+      ],
+      "matrix_chunks": [
+        "swarm/X30/runs/cert_exception2_valuation_012_013_factor_step1_r0.json.gz",
+        "swarm/X30/runs/cert_exception2_valuation_012_013_factor_step1_r1.json.gz",
+        "swarm/X30/runs/cert_exception2_valuation_012_013_factor_step1_r2.json.gz",
+        "swarm/X30/runs/cert_exception2_valuation_012_013_factor_step1_r3.json.gz",
+        "swarm/X30/runs/cert_exception2_valuation_012_013_factor_step1_r4.json.gz",
+        "swarm/X30/runs/cert_exception2_valuation_012_013_factor_step1_r5.json.gz",
+        "swarm/X30/runs/cert_exception2_valuation_012_013_factor_step1_r6.json.gz",
+        "swarm/X30/runs/cert_exception2_valuation_012_013_factor_step1_r7.json.gz",
+        "swarm/X30/runs/cert_exception2_valuation_012_013_factor_step1_r8.json.gz",
+        "swarm/X30/runs/cert_exception2_valuation_012_013_factor_step1_r9.json.gz"
+      ]
+    },
+    {
+      "order": 2,
+      "old_nullity": 4,
+      "nullity": 5,
+      "free_rows": [
+        45,
+        46,
+        75,
+        76,
+        77
+      ],
+      "matrix_chunks": [
+        "swarm/X30/runs/cert_exception2_valuation_012_013_factor_step2_r0.json.gz",
+        "swarm/X30/runs/cert_exception2_valuation_012_013_factor_step2_r1.json.gz",
+        "swarm/X30/runs/cert_exception2_valuation_012_013_factor_step2_r2.json.gz",
+        "swarm/X30/runs/cert_exception2_valuation_012_013_factor_step2_r3.json.gz",
+        "swarm/X30/runs/cert_exception2_valuation_012_013_factor_step2_r4.json.gz",
+        "swarm/X30/runs/cert_exception2_valuation_012_013_factor_step2_r5.json.gz",
+        "swarm/X30/runs/cert_exception2_valuation_012_013_factor_step2_r6.json.gz",
+        "swarm/X30/runs/cert_exception2_valuation_012_013_factor_step2_r7.json.gz",
+        "swarm/X30/runs/cert_exception2_valuation_012_013_factor_step2_r8.json.gz",
+        "swarm/X30/runs/cert_exception2_valuation_012_013_factor_step2_r9.json.gz"
+      ]
+    }
+  ],
+  "representation": "injective kernel transitions",
+  "seconds": 0.022060632705688477
+}

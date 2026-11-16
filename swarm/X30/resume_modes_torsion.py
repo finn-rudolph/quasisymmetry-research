@@ -26,6 +26,7 @@ code=code.replace('scope_torsion_',f'resume_modes_n{a.mode}_torsion_')
 code=code.replace('audit_torsion_global',f'resume_modes_n{a.mode}_audit_torsion_global')
 code=code.replace('scope_eta_mode2_e2',f'scope_eta_mode{a.mode}_e2')
 code=code.replace('cos(2phi)',f'cos({a.mode}phi)')
+code=code.replace('prime=101','prime=1009').replace('prime==101','prime==1009')
 # All inherited scripts use only these fixed X30 paths; transformed copies
 # operate on mutually disjoint mode-specific artifacts.
 sys.argv=[str(source)]

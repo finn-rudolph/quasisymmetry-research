@@ -1,0 +1,11 @@
+order2 solved -48*x*y 0.295001745223999
+order3 particular solved -331776*x**2*y**5 0.515174150466919
+combined determinant 642105999360*x**2*y**13
+ALL ELEVEN FIRST-ORDER EQUATIONS IDENTICALLY ZERO 1.1462781429290771
+quadratic 2 [1, 0, 2, 2] terms 14 seconds 1.1537179946899414
+quadratic 3 [0, 2, 2, 2] terms 48 seconds 1.2088775634765625
+quadratic 3 [2, 0, 2, 2] terms 45 seconds 1.2708463668823242
+quadratic 4 [0, 3, 2, 2] terms 77 seconds 1.749342918395996
+quadratic 4 [1, 2, 2, 2] terms 110 seconds 2.2642407417297363
+quadratic 4 [3, 0, 2, 2] terms 110 seconds 2.8720593452453613
+EXACT REDUCED TORSION-ONLY EXPORT PASS 8175 bytes 2.8729467391967773 seconds

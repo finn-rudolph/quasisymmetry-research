@@ -1,0 +1,14 @@
+{
+  "3": {
+    "raw_order2_differences": [
+      "0",
+      "5*(-2*w*x*y + 2*w*x + 3*x*y**2 - 3*x*y - y)"
+    ]
+  },
+  "4": {
+    "raw_order2_differences": [
+      "0",
+      "12*(-2*w*x*y + 2*w*x + 3*x*y**2 - 3*x*y - y)"
+    ]
+  }
+}

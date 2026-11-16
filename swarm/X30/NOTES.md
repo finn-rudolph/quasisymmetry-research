@@ -19,6 +19,18 @@ factor by the full modular gcd; this may avoid three unnecessary kernels.
 Next root round: inspect the Z=0 geometry pivot for a smaller elimination,
 then probe reduced generic models. Do not infer Q exclusion from msolve alone.
 
+Restart progress 2026-11-16 00:51 UTC: pure-torsion modes3 AND4 now proved
+obstructed for all eta*nu!=0 over Q, same formal/symmetry/beta scope.
+Complete proof resume_modes_torsion_theorem.md; all source substitutions,
+four minors, three exact Sylvester/Bareiss resultants and two degree-
+preserving mod1009 Bezout certificates independently audited for each mode.
+The modes do not trivially rescale to mode2: explicit forcing difference
+in resume_modes_compare.json. Nonzero-curvature modes3/4 remain open.
+D2 degree+valuation kernels finished; full independent audit currently owns
+sole heavy slot <=90s. Root Z=0 five bivariate necessary pressure resultants
+with the original guard timed out30s at32003 (resume_z0_project*); outcome
+undecided. Root will try120s once after independent audits. No root run active.
+
 ## Protocol and current computation ownership
 
 Write only X30. Python only through `swarm/sw run X30`; parent alone syncs.
