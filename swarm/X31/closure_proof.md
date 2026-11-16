@@ -109,3 +109,9 @@ the same argument across the end of the parameter interval. This proves
 injectivity modulo the full period whenever every pair check passes.
 The interval quantity labelled diagnostic minimum is not used in the proof;
 the individual strict separation inequalities are the certificate.
+
+The final run passed all inequalities with256 cells for rho=0 and1/5,
+and512 cells for rho=2/5; `runs/embedding_arb.txt` ends
+`CERTIFIED_THREE_EMBEDDED_CLOSED_AXES`. Thus all three certified curves
+are embedded. Earlier statements above restricted to immersed curves
+refer only to the closure argument before this additional injectivity test.

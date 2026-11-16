@@ -1,0 +1,8 @@
+level 2 terms [2] seconds 0.022602366007049568
+level 3 terms [4, 6] seconds 0.0758108970039757
+level 4 terms [7, 5, 9] seconds 0.28166382999916095
+level 5 terms [20, 17, 17, 26] seconds 0.9870688369992422
+lower max coefficient 2 2.601856033e-51
+lower max coefficient 3 6.469877155e-51
+lower max coefficient 4 3.751012575e-50
+{"digits": 50, "rows": 48, "rank": 7, "rhs_norm": "2.36185793730791644646433380755", "residual_norm": "0.223352513695812101610928870078", "singular_values": ["14.064448267879", "12.1484856777236", "4.56274695111725", "4.5046052443957", "2.56613080379968", "1.73030689927704", "0.484235079913332", "9.84899762115821e-76"], "seconds": 1.0260170480032684, "evidence": "numerical at rounded high-precision certified point"}

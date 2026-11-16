@@ -9,11 +9,13 @@ from flint import fmpq_mpoly_ctx, Ordering, fmpq
 from engine_g0 import EngineG0
 
 class EngineEllipse(EngineG0):
-    def __init__(self, frequency=False, D_one=False):
+    def __init__(self, frequency=False, D_one=False, fifth=False):
         self.D_one=D_one
         names = ['k1','L','nui','omi','u','v','k0','nu','om','A','D'] if frequency else ['k1','L','nui','u','v','k0','nu','A','D']
         self.cnames = ['b20','b11','b02','c30','c21','c12','c03',
                        'e40','e31','e22','e13','e04','j2','j4','I2','pp','I4','pp2']
+        if fifth:
+            self.cnames += ['g50','g41','g32','g23','g14','g05','I6']
         names += self.cnames
         self.names = names
         self.ctx = fmpq_mpoly_ctx.get(names, Ordering.lex)
