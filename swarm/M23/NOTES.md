@@ -59,3 +59,22 @@ d = 1/a, b = d sigma; Riccati sigma' + nu(1 + sigma^2 + a^4) + 2 g tau a^2 = 0.
   quadrupole: K' = -Gamma conj(K) - i nu M, M' = Gamma conj(M) - i nu K, Re(K conj M) = eta^2; equivalently
   K = (e^{-i nu s} w+ + e^{i nu s} w-)/2 with w+' = -Gamma conj(w-), w-' = -Gamma conj(w+) (an su(1,1) AKNS system).
 - (C) numerical search for non-helical local solutions (flow_np.py, search_local.py) running.
+- Round 4. (C) local numerical search (search_local.py, refine_local.py; float64, Xi-hat sampled on an orbit segment of
+  length 1): least squares reaches 1e-6..4e-7 at non-helical points (runs/refine_s1_6.txt) but the Jacobian has three
+  singular values < 1e-7 and the residual only creeps down: the sampled conditions have numerical rank ~12 < 15
+  unknowns, as the count predicts (isolated points need xi_0..xi_14). INCONCLUSIVE by construction; stopped. A decision
+  needs Taylor order ~15-20 in exact arithmetic, i.e. an elimination that is out of reach here (see result.md).
+- (G0, closed) `g0_closed.py`: closed curves exist in the class G = 0. Bishop curvatures (alpha cos s, -beta sin s)
+  (nu = 1, eta^2 = alpha beta): the curve has 2-fold rotation axes at s = 0 and s = pi/2; it closes after q half-periods
+  iff the two axes meet at angle pi p/q. Solutions (closure 1e-13, DOP853 rtol 1e-12):
+    p/q = 1/3: (alpha, beta) = (0.635267314046, 2.330735742162), L = 3 pi, int tau = -3 pi
+    p/q = 1/4: (0.939829371787, 2.237473992682);  2/5: (0.383786595945, 2.378216720325);
+    p/q = 1/5: (1.115133847412, 2.163266407287);  further branches with larger alpha (8.548.., 1.2448..), ...
+  (p/q = 1/2 degenerates to the planar figure-eight, alpha = 0, beta = j_{0,1} = 2.4048.)
+  On these closed non-planar axes the formal vacuum expansion is quasisymmetric through second order
+  (B = 1 + eta r cos + (eta r cos)^2/2), with nu L/2 pi = q/2 (iota_0 - N = q/2), elongation ~13 at q = 3.
+- `g0_verify.py`: direct substitution (sympy, 50 digits) of x = x0 + r V1 + r^2 V2 + r^3 V3 on a G = 0 axis into the
+  Boozer equations: E1 = O(r^3), E2, E3, E4 = O(r^4) for b20 = 1/2; E2 = O(r^3) only for b20 = 3/5. Independent of the
+  recurrence logic: validates engine.py/engine2.py on a non-helical axis.
+- NEXT: pressure/current engine (X28 (P2)-(P9)); the class G = 0 with current (tau = I2 - nu/kappa^2: Hasimoto function
+  with two frequencies I2 +- nu) at third order: can I2, p2, I4 cancel the nu^2/kappa^2 term of Q3?

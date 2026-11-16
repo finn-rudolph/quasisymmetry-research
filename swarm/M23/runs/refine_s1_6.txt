@@ -1,0 +1,4 @@
+round 0: res=1.370e-06 speed=2.807e+00 xmax=1.86 nfev=400  smallest scaled sv: 3.7e-10 9.6e-09 6.2e-08  t=101s
+round 1: res=7.388e-07 speed=2.753e+00 xmax=1.85 nfev=400  smallest scaled sv: 3.7e-10 1.9e-08 3.5e-08  t=190s
+round 2: res=4.742e-07 speed=2.636e+00 xmax=1.84 nfev=400  smallest scaled sv: 3.6e-10 1.9e-08 2.4e-08  t=289s
+round 3: res=3.709e-07 speed=2.546e+00 xmax=1.84 nfev=400  smallest scaled sv: 3.3e-10 1.6e-08 1.9e-08  t=391s
