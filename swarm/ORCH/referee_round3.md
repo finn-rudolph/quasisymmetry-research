@@ -1343,3 +1343,39 @@ Setting: X28's formal hierarchy, regular axis, kappa > 0, eta = 1; with pressure
   outline. The general vacuum third-order question on closed axes is open.
 - Consequence: both known explicit families of closed axes passing third order with pressure die by fifth order.
   Other MHS components and the general vacuum question remain open; no all-order statement.
+
+## M22 (Claude, Fable; stellarator-symmetric vacuum: zero strain / dG = 0 along a symmetry line), ended 15 Nov ~22:20
+
+Rerun here on a scratch copy (cores 16-19): `lemma1_check.py` (Parts A, B for n = 2, 3, 4: ALL OK), `helical_check.py`
+(ALL OK), `sweep_line.py 9 32003 chk 1,1,1,1` (B(9) on (1,1,1,1,-1): alpha_y, alpha_z in the ideal mod 32003; base ideal =
+linear Killing ideal), `wline_model.py --stage 9 --pars 1,1,1,1,1` (R(9) unit), and one exact-Q certificate regenerated
+from scratch: Singular lift of `runs/certb_0s1s1s1sm1_L9.sing` (103 s, 22 MB output, not kept) then
+`slice_cert.py verify`: both targets in the ideal over Q, CERTIFICATE PASSED.
+
+Setting: analytic vacuum QS witness (chi harmonic, B = grad chi, [u, B] = 0, u.B = 1, div u = 0), stellarator symmetric
+(chi odd, u anti-invariant under the rotation by pi about the line l).
+- **Lemma 1 / Corollary 3 (inductive step): if F' != 0 on a dense subset of l and the strain of v in V(B) vanishes to
+  second order on l (S_v = O(rho^2)), then it vanishes to infinite order on l; for analytic solutions u is Killing:
+  ACCEPTED** (hand proof; exact checks rerun). Fails at first order and when F' = 0 (explicit examples).
+- Proposition 2 (zero strain on l <=> osculating Killing fields; the base case is "the quadratic part of u vanishes on
+  l", alpha_y = alpha_z = 0): accepted in outline.
+- **Proposition 4 (exact helical family chi = d phi + c Z, u = alpha(R) d_phi + beta(R) d_Z, stellarator symmetric,
+  G = W = 0, second jets exactly the hypersurface a h^2 = k(r - h)): ACCEPTED.** Proposition 6 (dG = 0 on l <=> W = 0
+  <=> B(B(F)) = 0 where a != 0; at the axis crossing <=> Q_perp,perp = 0, then det Q = 0 along the axis): accepted in
+  outline.
+- Conditional theorem: B(9) for all real zero-strain second jets => zero strain along l implies u Killing (hence B
+  symmetric; X27's Lemma C not needed); R(L) for all L => dG = 0 on l implies zero strain on l or G = 0 identically.
+  No Morse hypothesis. Accepted in outline.
+- **Exact over Q (Proposition 5): R(9) on 40 non-zero-strain second jets off the hypersurface (Bezout identities or
+  constant equations, verified by the lane with python-flint); B(9) on 5 axis-type second jets (a = 0, incl. singular
+  Q): ACCEPTED** (one B(9) certificate regenerated and verified here).
+- CLAIMs (exact mod p): B(9) on 54 zero-strain second jets (46 at two primes), on every point of two lines over F_1009,
+  and for all (h, r) at fixed a with specialised Killing-potential coordinates; R(9) on 44 + 7 second jets and six whole
+  (h, r)-planes over small fields; complex-only exceptional locus 4h^2 + k^2 = 0. **Cluster (orchestrator, job 29262218 +
+  elimination 29263378): R(9) with (h, r) free at a = k = t = 1, p = 32003, guards s != 0, Phi != 0 and the pivot factors:
+  NOT unit; the elimination ideal in (h, r) contains (h^2 + 1/4)^2, i.e. every exceptional second jet on that plane has
+  4h^2 + 1 = 0: none is real.** Consistent with M22's complex locus.
+- Status: the stellarator-symmetric vacuum route reduces to three finite algebraic statements, each decided on samples:
+  X29's pointwise one (s != 0, W != 0), B(9) for all real zero-strain second jets, R(L) for all L (structural proof
+  needed). Parametric B / R runs continue on the cluster (`swarm/ORCH/cluster/JOBS.md`). A 45-min Singular lift for
+  B(9) at (1,1,1,1,-1) (a != 0) was still running when M22 ended.
