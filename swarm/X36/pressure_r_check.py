@@ -51,3 +51,20 @@ SS=(vv.jacobian(xyz)+vv.jacobian(xyz).T)/2
 assert s.simplify(SS[0,1].subs(origin))==-s.Rational(4,9)
 assert s.diff(pp+FF/2,x).subs(origin)==s.Rational(1,3)
 print('PRESSURE_R_CARTESIAN_CONTROL_PASS')
+# All finite cylinder-matching targets: cone, matrix Riccati, magnetic
+# normal Hessian. Evaluate at the exact rational normal-form origin.
+normal=(y,z)
+px0=s.diff(pp,x).subs(origin)
+HH=s.Matrix([[s.diff(pp,aa,bb).subs(origin)/px0 for bb in normal] for aa in normal])
+HHprime=s.Matrix([[(s.diff(pp,aa,bb,x)/s.diff(pp,x)-s.diff(pp,aa,bb)*s.diff(pp,x,2)/s.diff(pp,x)**2).subs(origin) for bb in normal] for aa in normal])
+assert HH.det()==0
+assert s.simplify(HHprime+HH*HH)==s.zeros(2)
+Bline0=BB.subs(origin)
+Blineprime=BB.diff(x).subs(origin)
+HB0=s.Matrix([0,*(HH*s.Matrix([Bline0[1],Bline0[2]]))])
+for ai,aa in enumerate(normal):
+    for bi,bb in enumerate(normal):
+        lhs=BB.diff(aa,bb).subs(origin)
+        rhs=HH[ai,bi]*(Blineprime-HB0)
+        assert all(s.simplify(v)==0 for v in lhs-rhs)
+print('PRESSURE_R_FINITE_MATCHING_TARGETS_PASS')

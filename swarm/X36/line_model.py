@@ -78,13 +78,22 @@ class LineModel(SyzygyModel):
                   terms=sum(map(len,self.eqs)),Xterms=sum(map(len,self.X)),context=len(self.names),
                   targets={k:str(v) for k,v in self.targets().items()})
         print(json.dumps(info),flush=True)
+        self.line_through=lev-(3 if isinstance(self,WLineModel) else 2)
         return info
+
+    def export(self,stem,savejet=False):
+        super().export(stem,savejet)
+        path=Path(str(stem)+'.json');meta=json.loads(path.read_text())
+        meta['line_conditions']=dict(kind='grad_G' if isinstance(self,WLineModel) else 'normalized_strain',
+                                    through_x_degree=getattr(self,'line_through',0),
+                                    last_stage_compatibility_only=self.stats[-1]['final'])
+        path.write_text(json.dumps(meta,indent=2)+'\n')
 
 
 class WLineModel(LineModel):
     def __init__(self,*args,**kwargs):
         super().__init__(*args,**kwargs)
-        self.retain_level=4
+        self.retain_level=3
 
     def line_conditions(self,lev):
         if lev<3:return []
@@ -119,6 +128,13 @@ def write_test(M,stem,target=None,rank=False):
     if target is not None and target: extras.append(('T',target))
     elif target is not None: eq.append(M.ctx.constant(1))
     if rank:extras.append(('RW',M.W()))
+    for name in getattr(M,'test_guards',[]):
+        _,f=M.raw(2);z=M.ctx.constant(0)
+        if name=='pressure':factor=f['B'][0].get((0,0,1),z)
+        elif name=='flux':factor=f['B'][2].get((1,0,0),z)
+        elif name=='strain':factor=M.strain_numerator(2)[1][(0,1)].get((0,0,0),z)
+        else:raise ValueError(name)
+        extras.append(('guard_'+name,factor))
     used=sorted({j for f in eq+[v for _,v in extras] for j,d in enumerate(f.degrees()) if d>0},reverse=True)
     vs=[n for n,_ in extras]+[names[j] for j in used]
     if not vs:vs=['dummy']
@@ -138,7 +154,7 @@ def write_test(M,stem,target=None,rank=False):
         fn=str(stem)+'.ms.part'+str(len(parts));Path(fn).write_text(text[i:i+1500000]);parts.append(fn)
     # Small direct inputs are convenient for bounded local solver runs.
     if len(text)<1900000:Path(str(stem)+'.ms').write_text(text)
-    meta=dict(prime=M.prime,variables=vs,equations=len(es),parts=parts,rank_guard=rank,
+    meta=dict(prime=M.prime,variables=vs,equations=len(es),parts=parts,rank_guard=rank,guards=getattr(M,'test_guards',[]),
               target=str(target) if target is not None else None,bytes=len(text))
     Path(str(stem)+'.input.json').write_text(json.dumps(meta,indent=2)+'\n')
     print('EXPORTED '+str(stem)+'.input.json',flush=True)
@@ -156,10 +172,12 @@ def main():
     ap.add_argument('--solve-final-only',action='store_true')
     ap.add_argument('--tests',default='',help='Comma-separated target names; default all')
     ap.add_argument('--zero-param',action='store_true',help='In mode B set q=r-delta-(c1-d)/c-c*(2alpha-c-d), including free parameters')
+    ap.add_argument('--guards',default='',help='Optional explicit nonzero guards: pressure,flux,strain')
     ap.add_argument('--cap',type=int,default=1500000)
     args=ap.parse_args();assert re.fullmatch(r'[A-Za-z0-9_-]+',args.tag)
     cls=LineModel if args.mode=='B' else WLineModel
     M=cls(args.stage,args.pars.split(','),args.prime,list(filter(None,args.free.split(','))))
+    M.test_guards=list(filter(None,args.guards.split(',')))
     if args.zero_param:
         assert args.mode=='B' and 'q' not in M.free
         _,f=M.raw(2);z=M.ctx.constant(0)

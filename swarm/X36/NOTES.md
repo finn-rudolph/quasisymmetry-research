@@ -84,3 +84,30 @@ provided P is nonconstant. Leading homogeneous difference satisfies
 finite cylindrical matching target (rank1 pressure Hessian, Riccati line law,
 and transverse B second derivatives), with this uniqueness lemma as closure.
 Do not claim the finite target holds until tested/proved.
+
+## Round 4: exact failures and proved continuation
+
+B_p: model_audit.md now contains complete proofs. Rational full stage8
+jet passes all540 original M19 rows plus14 strain coefficients; v0''=(-120,6),
+W24,P'2. Its complete fixed third-jet branch has no stage9 completion:
+five bivariate degree<=4 equations, 24-term exact Q Bezout=1 independently
+verified. Thus any universal B_p stage is >=9; B_p9 itself remains open.
+
+R_p: generic off-cylinder second jet (1,2,1,1,2,1,3) has a FULL rational
+stage12 dG-line jet, not merely a modular nonunit answer. k3v0=k3v4=0,
+k3v1=225/4,k3v5=178/11; remaining coordinates zero after complete reconstruction.
+All1794 original M19 rows and20 dG-line coefficients through x^9 vanish,
+t=3, cylinder cone10, P'=F'=2. Therefore the proposed cylindrical R*_p
+fails at stage12. Fulljet: runs/RQ_L12_counterexample.json;
+r_q_counterexample.py --audit. Subagent checking higher-stage persistence
+and whether bulk G already vanishes to available order; no analytic field claimed.
+
+pressure_uniqueness.md, pressure_global.md and pressure_r.md independently
+reviewed by pressure_proof_audit.md. Complete conditional pressure theorem
+now uses explicit finite R*_p cylinder-matching targets plus proved analytic
+same-profile uniqueness, not an unproved field-level continuation assumption.
+Finite universal B_p/P_p/R*_p remain hypotheses; R*_p12 is now disproved.
+
+Cluster handoff prepared in cluster/README.md, generate.py, solve.py.
+Priority basic B_p stage10 then alpha parameter line; full five-parameter
+zero-strain chart available at fixed C0=1. No jobs submitted by this lane.

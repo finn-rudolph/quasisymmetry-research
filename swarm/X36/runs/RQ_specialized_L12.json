@@ -1,0 +1,838 @@
+{
+  "stage": 12,
+  "target": 12,
+  "pars": [
+    "1",
+    "2",
+    "1",
+    "1",
+    "2",
+    "1",
+    "3"
+  ],
+  "free": [],
+  "prime": 0,
+  "variables": [
+    "k4v0"
+  ],
+  "equation_count": 0,
+  "stats": [
+    {
+      "level": 3,
+      "final": false,
+      "rows": 10,
+      "cols": 16,
+      "symbol_rank": 10,
+      "kernel": 6,
+      "equations": 0,
+      "substitutions": 0,
+      "active": 0,
+      "context": 6,
+      "terms": 0,
+      "Xterms": 39,
+      "maxdegree": 0,
+      "seconds": 0.00880885124206543
+    },
+    {
+      "level": 4,
+      "final": false,
+      "rows": 18,
+      "cols": 25,
+      "symbol_rank": 18,
+      "kernel": 7,
+      "equations": 0,
+      "substitutions": 0,
+      "active": 0,
+      "context": 8,
+      "terms": 0,
+      "Xterms": 88,
+      "maxdegree": 0,
+      "seconds": 0.00636601448059082
+    },
+    {
+      "level": 5,
+      "final": false,
+      "rows": 30,
+      "cols": 35,
+      "symbol_rank": 28,
+      "kernel": 7,
+      "equations": 0,
+      "substitutions": 2,
+      "active": 0,
+      "context": 12,
+      "terms": 0,
+      "Xterms": 183,
+      "maxdegree": 0,
+      "seconds": 0.01736617088317871
+    },
+    {
+      "level": 6,
+      "final": false,
+      "rows": 42,
+      "cols": 48,
+      "symbol_rank": 40,
+      "kernel": 8,
+      "equations": 0,
+      "substitutions": 2,
+      "active": 0,
+      "context": 17,
+      "terms": 0,
+      "Xterms": 400,
+      "maxdegree": 0,
+      "seconds": 0.02723860740661621
+    },
+    {
+      "level": 7,
+      "final": false,
+      "rows": 60,
+      "cols": 62,
+      "symbol_rank": 54,
+      "kernel": 8,
+      "equations": 0,
+      "substitutions": 6,
+      "active": 0,
+      "context": 18,
+      "terms": 0,
+      "Xterms": 528,
+      "maxdegree": 0,
+      "seconds": 0.06409955024719238
+    },
+    {
+      "level": 8,
+      "final": false,
+      "rows": 76,
+      "cols": 79,
+      "symbol_rank": 70,
+      "kernel": 9,
+      "equations": 0,
+      "substitutions": 5,
+      "active": 0,
+      "context": 21,
+      "terms": 0,
+      "Xterms": 803,
+      "maxdegree": 0,
+      "seconds": 0.08590316772460938
+    },
+    {
+      "level": 9,
+      "final": false,
+      "rows": 100,
+      "cols": 97,
+      "symbol_rank": 88,
+      "kernel": 9,
+      "equations": 0,
+      "substitutions": 6,
+      "active": 0,
+      "context": 23,
+      "terms": 0,
+      "Xterms": 1189,
+      "maxdegree": 0,
+      "seconds": 0.13536596298217773
+    },
+    {
+      "level": 10,
+      "final": false,
+      "rows": 120,
+      "cols": 118,
+      "symbol_rank": 108,
+      "kernel": 10,
+      "equations": 0,
+      "substitutions": 6,
+      "active": 0,
+      "context": 26,
+      "terms": 0,
+      "Xterms": 1743,
+      "maxdegree": 0,
+      "seconds": 0.21088480949401855
+    },
+    {
+      "level": 11,
+      "final": false,
+      "rows": 150,
+      "cols": 140,
+      "symbol_rank": 130,
+      "kernel": 10,
+      "equations": 0,
+      "substitutions": 7,
+      "active": 0,
+      "context": 28,
+      "terms": 0,
+      "Xterms": 2534,
+      "maxdegree": 0,
+      "seconds": 0.350250244140625
+    },
+    {
+      "level": 12,
+      "final": false,
+      "rows": 174,
+      "cols": 165,
+      "symbol_rank": 154,
+      "kernel": 11,
+      "equations": 0,
+      "substitutions": 7,
+      "active": 0,
+      "context": 31,
+      "terms": 0,
+      "Xterms": 3625,
+      "maxdegree": 0,
+      "seconds": 0.5387074947357178
+    }
+  ],
+  "pivots": [
+    {
+      "level": 3,
+      "variable": "k3v3",
+      "coefficient": "4",
+      "inverse": "1/4",
+      "rhs_terms": 1
+    },
+    {
+      "level": 3,
+      "variable": "k3v4",
+      "coefficient": "1",
+      "inverse": "1",
+      "rhs_terms": 0
+    },
+    {
+      "level": 3,
+      "variable": "k3v0",
+      "coefficient": "1",
+      "inverse": "1",
+      "rhs_terms": 0
+    },
+    {
+      "level": 3,
+      "variable": "k3v5",
+      "coefficient": "1",
+      "inverse": "1",
+      "rhs_terms": 1
+    },
+    {
+      "level": 3,
+      "variable": "k3v1",
+      "coefficient": "1",
+      "inverse": "1",
+      "rhs_terms": 1
+    },
+    {
+      "level": 4,
+      "variable": "k4v4",
+      "coefficient": "4",
+      "inverse": "1/4",
+      "rhs_terms": 1
+    },
+    {
+      "level": 5,
+      "variable": "k3v2",
+      "coefficient": "-40",
+      "inverse": "-1/40",
+      "rhs_terms": 1
+    },
+    {
+      "level": 5,
+      "variable": "k4v3",
+      "coefficient": "-4/3",
+      "inverse": "-3/4",
+      "rhs_terms": 3
+    },
+    {
+      "level": 5,
+      "variable": "k5v4",
+      "coefficient": "-48",
+      "inverse": "-1/48",
+      "rhs_terms": 1
+    },
+    {
+      "level": 6,
+      "variable": "k4v2",
+      "coefficient": "-240",
+      "inverse": "-1/240",
+      "rhs_terms": 2
+    },
+    {
+      "level": 6,
+      "variable": "k5v3",
+      "coefficient": "16",
+      "inverse": "1/16",
+      "rhs_terms": 5
+    },
+    {
+      "level": 6,
+      "variable": "k6v5",
+      "coefficient": "-16",
+      "inverse": "-1/16",
+      "rhs_terms": 2
+    },
+    {
+      "level": 7,
+      "variable": "k4v1",
+      "coefficient": "-192/5",
+      "inverse": "-5/192",
+      "rhs_terms": 1
+    },
+    {
+      "level": 7,
+      "variable": "k5v2",
+      "coefficient": "12",
+      "inverse": "1/12",
+      "rhs_terms": 3
+    },
+    {
+      "level": 7,
+      "variable": "k5v1",
+      "coefficient": "-32/3",
+      "inverse": "-3/32",
+      "rhs_terms": 2
+    },
+    {
+      "level": 7,
+      "variable": "k4v6",
+      "coefficient": "990",
+      "inverse": "1/990",
+      "rhs_terms": 1
+    },
+    {
+      "level": 7,
+      "variable": "k6v4",
+      "coefficient": "-4/5",
+      "inverse": "-5/4",
+      "rhs_terms": 4
+    },
+    {
+      "level": 7,
+      "variable": "k6v3",
+      "coefficient": "120",
+      "inverse": "1/120",
+      "rhs_terms": 5
+    },
+    {
+      "level": 7,
+      "variable": "k7v5",
+      "coefficient": "240",
+      "inverse": "1/240",
+      "rhs_terms": 1
+    },
+    {
+      "level": 8,
+      "variable": "k6v2",
+      "coefficient": "24",
+      "inverse": "1/24",
+      "rhs_terms": 4
+    },
+    {
+      "level": 8,
+      "variable": "k6v1",
+      "coefficient": "-128/3",
+      "inverse": "-3/128",
+      "rhs_terms": 3
+    },
+    {
+      "level": 8,
+      "variable": "k5v6",
+      "coefficient": "990",
+      "inverse": "1/990",
+      "rhs_terms": 2
+    },
+    {
+      "level": 8,
+      "variable": "k7v4",
+      "coefficient": "24",
+      "inverse": "1/24",
+      "rhs_terms": 5
+    },
+    {
+      "level": 8,
+      "variable": "k7v3",
+      "coefficient": "40",
+      "inverse": "1/40",
+      "rhs_terms": 6
+    },
+    {
+      "level": 8,
+      "variable": "k8v6",
+      "coefficient": "48",
+      "inverse": "1/48",
+      "rhs_terms": 2
+    },
+    {
+      "level": 9,
+      "variable": "k7v2",
+      "coefficient": "36",
+      "inverse": "1/36",
+      "rhs_terms": 5
+    },
+    {
+      "level": 9,
+      "variable": "k7v1",
+      "coefficient": "-320/3",
+      "inverse": "-3/320",
+      "rhs_terms": 4
+    },
+    {
+      "level": 9,
+      "variable": "k6v7",
+      "coefficient": "990",
+      "inverse": "1/990",
+      "rhs_terms": 4
+    },
+    {
+      "level": 9,
+      "variable": "k8v5",
+      "coefficient": "-4/7",
+      "inverse": "-7/4",
+      "rhs_terms": 5
+    },
+    {
+      "level": 9,
+      "variable": "k8v4",
+      "coefficient": "336",
+      "inverse": "1/336",
+      "rhs_terms": 6
+    },
+    {
+      "level": 9,
+      "variable": "k8v3",
+      "coefficient": "20",
+      "inverse": "1/20",
+      "rhs_terms": 7
+    },
+    {
+      "level": 9,
+      "variable": "k9v6",
+      "coefficient": "-896",
+      "inverse": "-1/896",
+      "rhs_terms": 2
+    },
+    {
+      "level": 10,
+      "variable": "k8v2",
+      "coefficient": "48",
+      "inverse": "1/48",
+      "rhs_terms": 6
+    },
+    {
+      "level": 10,
+      "variable": "k8v1",
+      "coefficient": "-640/3",
+      "inverse": "-3/640",
+      "rhs_terms": 5
+    },
+    {
+      "level": 10,
+      "variable": "k9v5",
+      "coefficient": "32",
+      "inverse": "1/32",
+      "rhs_terms": 6
+    },
+    {
+      "level": 10,
+      "variable": "k7v7",
+      "coefficient": "990",
+      "inverse": "1/990",
+      "rhs_terms": 6
+    },
+    {
+      "level": 10,
+      "variable": "k9v4",
+      "coefficient": "112",
+      "inverse": "1/112",
+      "rhs_terms": 7
+    },
+    {
+      "level": 10,
+      "variable": "k9v3",
+      "coefficient": "12",
+      "inverse": "1/12",
+      "rhs_terms": 8
+    },
+    {
+      "level": 10,
+      "variable": "k10v7",
+      "coefficient": "-128",
+      "inverse": "-1/128",
+      "rhs_terms": 3
+    },
+    {
+      "level": 11,
+      "variable": "k9v2",
+      "coefficient": "60",
+      "inverse": "1/60",
+      "rhs_terms": 7
+    },
+    {
+      "level": 11,
+      "variable": "k9v1",
+      "coefficient": "-1120/3",
+      "inverse": "-3/1120",
+      "rhs_terms": 6
+    },
+    {
+      "level": 11,
+      "variable": "k10v6",
+      "coefficient": "-4/9",
+      "inverse": "-9/4",
+      "rhs_terms": 6
+    },
+    {
+      "level": 11,
+      "variable": "k10v5",
+      "coefficient": "720",
+      "inverse": "1/720",
+      "rhs_terms": 7
+    },
+    {
+      "level": 11,
+      "variable": "k10v4",
+      "coefficient": "56",
+      "inverse": "1/56",
+      "rhs_terms": 8
+    },
+    {
+      "level": 11,
+      "variable": "k8v8",
+      "coefficient": "990",
+      "inverse": "1/990",
+      "rhs_terms": 8
+    },
+    {
+      "level": 11,
+      "variable": "k10v3",
+      "coefficient": "8",
+      "inverse": "1/8",
+      "rhs_terms": 9
+    },
+    {
+      "level": 11,
+      "variable": "k11v7",
+      "coefficient": "2880",
+      "inverse": "1/2880",
+      "rhs_terms": 3
+    },
+    {
+      "level": 12,
+      "variable": "k10v2",
+      "coefficient": "72",
+      "inverse": "1/72",
+      "rhs_terms": 8
+    },
+    {
+      "level": 12,
+      "variable": "k10v1",
+      "coefficient": "-1792/3",
+      "inverse": "-3/1792",
+      "rhs_terms": 7
+    },
+    {
+      "level": 12,
+      "variable": "k11v6",
+      "coefficient": "40",
+      "inverse": "1/40",
+      "rhs_terms": 7
+    },
+    {
+      "level": 12,
+      "variable": "k11v5",
+      "coefficient": "240",
+      "inverse": "1/240",
+      "rhs_terms": 8
+    },
+    {
+      "level": 12,
+      "variable": "k11v4",
+      "coefficient": "168/5",
+      "inverse": "5/168",
+      "rhs_terms": 9
+    },
+    {
+      "level": 12,
+      "variable": "k9v8",
+      "coefficient": "990",
+      "inverse": "1/990",
+      "rhs_terms": 12
+    },
+    {
+      "level": 12,
+      "variable": "k11v3",
+      "coefficient": "40/7",
+      "inverse": "7/40",
+      "rhs_terms": 10
+    },
+    {
+      "level": 12,
+      "variable": "k12v8",
+      "coefficient": "320",
+      "inverse": "1/320",
+      "rhs_terms": 4
+    }
+  ],
+  "history": [
+    {
+      "next_level": null,
+      "old": 6,
+      "new": 5
+    },
+    {
+      "next_level": null,
+      "old": 5,
+      "new": 1
+    },
+    {
+      "next_level": 4,
+      "old": 1,
+      "new": 8
+    },
+    {
+      "next_level": null,
+      "old": 8,
+      "new": 7
+    },
+    {
+      "next_level": 5,
+      "old": 7,
+      "new": 14
+    },
+    {
+      "next_level": null,
+      "old": 14,
+      "new": 12
+    },
+    {
+      "next_level": null,
+      "old": 12,
+      "new": 11
+    },
+    {
+      "next_level": 6,
+      "old": 11,
+      "new": 19
+    },
+    {
+      "next_level": null,
+      "old": 19,
+      "new": 17
+    },
+    {
+      "next_level": null,
+      "old": 17,
+      "new": 16
+    },
+    {
+      "next_level": 7,
+      "old": 16,
+      "new": 24
+    },
+    {
+      "next_level": null,
+      "old": 24,
+      "new": 18
+    },
+    {
+      "next_level": null,
+      "old": 18,
+      "new": 17
+    },
+    {
+      "next_level": 8,
+      "old": 17,
+      "new": 26
+    },
+    {
+      "next_level": null,
+      "old": 26,
+      "new": 21
+    },
+    {
+      "next_level": null,
+      "old": 21,
+      "new": 20
+    },
+    {
+      "next_level": 9,
+      "old": 20,
+      "new": 29
+    },
+    {
+      "next_level": null,
+      "old": 29,
+      "new": 23
+    },
+    {
+      "next_level": null,
+      "old": 23,
+      "new": 22
+    },
+    {
+      "next_level": 10,
+      "old": 22,
+      "new": 32
+    },
+    {
+      "next_level": null,
+      "old": 32,
+      "new": 26
+    },
+    {
+      "next_level": null,
+      "old": 26,
+      "new": 25
+    },
+    {
+      "next_level": 11,
+      "old": 25,
+      "new": 35
+    },
+    {
+      "next_level": null,
+      "old": 35,
+      "new": 28
+    },
+    {
+      "next_level": null,
+      "old": 28,
+      "new": 27
+    },
+    {
+      "next_level": 12,
+      "old": 27,
+      "new": 38
+    },
+    {
+      "next_level": null,
+      "old": 38,
+      "new": 31
+    },
+    {
+      "next_level": null,
+      "old": 31,
+      "new": 30
+    }
+  ],
+  "input_parts": [
+    "swarm/X36/runs/RQ_specialized_L12.ms.part0"
+  ],
+  "coverage": "All invariant higher coefficients free. Exactly the automatic divergence syzygy rows are omitted, by an ideal-preserving triangular reconstruction. No rank-two guard imposed.",
+  "jet_snapshot_scope": "Full reconstructed jet through the listed stage; entries at future uncomputed stages are placeholders.",
+  "automatic_syzygy_reduction": {
+    "dropped": "E1_z cleared-row monomials with z exponent >=1",
+    "proof": "swarm/X32/syzygy_reduction.md",
+    "all_columns_retained": true,
+    "records": [
+      {
+        "level": 3,
+        "full_invariant_rows": 10,
+        "kept_rows": 10,
+        "removed_automatic_rows": 0,
+        "all_invariant_columns": 16,
+        "rank": 10,
+        "kernel": 6,
+        "genuine_cokernel": 0,
+        "full_and_reduced_rank_agree": true
+      },
+      {
+        "level": 4,
+        "full_invariant_rows": 20,
+        "kept_rows": 18,
+        "removed_automatic_rows": 2,
+        "all_invariant_columns": 25,
+        "rank": 18,
+        "kernel": 7,
+        "genuine_cokernel": 0,
+        "full_and_reduced_rank_agree": true
+      },
+      {
+        "level": 5,
+        "full_invariant_rows": 32,
+        "kept_rows": 30,
+        "removed_automatic_rows": 2,
+        "all_invariant_columns": 35,
+        "rank": 28,
+        "kernel": 7,
+        "genuine_cokernel": 2,
+        "full_and_reduced_rank_agree": true
+      },
+      {
+        "level": 6,
+        "full_invariant_rows": 48,
+        "kept_rows": 42,
+        "removed_automatic_rows": 6,
+        "all_invariant_columns": 48,
+        "rank": 40,
+        "kernel": 8,
+        "genuine_cokernel": 2,
+        "full_and_reduced_rank_agree": true
+      },
+      {
+        "level": 7,
+        "full_invariant_rows": 66,
+        "kept_rows": 60,
+        "removed_automatic_rows": 6,
+        "all_invariant_columns": 62,
+        "rank": 54,
+        "kernel": 8,
+        "genuine_cokernel": 6,
+        "full_and_reduced_rank_agree": true
+      },
+      {
+        "level": 8,
+        "full_invariant_rows": 88,
+        "kept_rows": 76,
+        "removed_automatic_rows": 12,
+        "all_invariant_columns": 79,
+        "rank": 70,
+        "kernel": 9,
+        "genuine_cokernel": 6,
+        "full_and_reduced_rank_agree": true
+      },
+      {
+        "level": 9,
+        "full_invariant_rows": 112,
+        "kept_rows": 100,
+        "removed_automatic_rows": 12,
+        "all_invariant_columns": 97,
+        "rank": 88,
+        "kernel": 9,
+        "genuine_cokernel": 12,
+        "full_and_reduced_rank_agree": true
+      },
+      {
+        "level": 10,
+        "full_invariant_rows": 140,
+        "kept_rows": 120,
+        "removed_automatic_rows": 20,
+        "all_invariant_columns": 118,
+        "rank": 108,
+        "kernel": 10,
+        "genuine_cokernel": 12,
+        "full_and_reduced_rank_agree": true
+      },
+      {
+        "level": 11,
+        "full_invariant_rows": 170,
+        "kept_rows": 150,
+        "removed_automatic_rows": 20,
+        "all_invariant_columns": 140,
+        "rank": 130,
+        "kernel": 10,
+        "genuine_cokernel": 20,
+        "full_and_reduced_rank_agree": true
+      },
+      {
+        "level": 12,
+        "full_invariant_rows": 204,
+        "kept_rows": 174,
+        "removed_automatic_rows": 30,
+        "all_invariant_columns": 165,
+        "rank": 154,
+        "kernel": 11,
+        "genuine_cokernel": 20,
+        "full_and_reduced_rank_agree": true
+      }
+    ],
+    "characteristic_condition": "Q, or characteristic greater than target stage; symbol denominators must also remain units"
+  },
+  "line_conditions": {
+    "kind": "grad_G",
+    "through_x_degree": 9,
+    "last_stage_compatibility_only": false
+  }
+}

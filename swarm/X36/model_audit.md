@@ -242,3 +242,77 @@ Consequently the universal pressure base-case stage, if one exists,
 cannot be below nine. The example does not establish `B_p(9)` for its
 entire second-jet slice or for all second jets: it excludes only the
 displayed fixed non-Killing third jet and all its higher completions.
+
+## 7. The cylindrical pressure R statement fails at stage twelve
+
+**Computer-assisted proposition.** There exists an exact rational
+invariant stage-twelve MHS jet in the slice
+
+    (c,alpha,delta,d,c1,r,q)=(1,2,1,1,2,1,3)
+
+such that `dG=0` along the symmetry line through degree nine and
+the normalized strain is nonzero (`t=3`), but
+
+    alpha^2+(delta+1)q=10 != 0.
+
+Every circular-cylinder pressure family has that expression zero.
+Consequently the stage-twelve version of a pressure R statement
+forcing those cylindrical second jets is false over R and Q. This
+does not refute a broader R statement forcing `G=0` in a germ.
+
+**Proof and reproducible certificate.** Use the complete `WLineModel`
+with the stated fixed second jet. At stage three prescribe
+
+    k3v0=0, k3v1=225/4, k3v4=0, k3v5=178/11.
+
+The remaining stage-three coordinate is retained and is subsequently
+determined by the genuine equations. Every stage through twelve has
+a full symbol solve, then both components of `dG` on the line are
+imposed through degree `L-3`. This is the full-final model, not the
+weaker compatibility-only shortcut. Constant-pivot elimination leaves
+zero retained equations and thirty free coordinates at stage twelve.
+Set these thirty coordinates to zero. The complete rational coefficient
+list is `runs/RQ_L12_counterexample.json`.
+
+Run
+
+    swarm/sw run X36 swarm/X36/r_q_counterexample.py --audit
+
+It reconstructs every field and profile coefficient over Q and checks
+all 1794 original M19 rows with the independent `ExactRing` evaluator.
+It separately constructs `G=B.grad F` in that evaluator, differentiates
+in `y,z`, and checks all twenty pure-x coefficients of degrees zero
+through nine. All vanish exactly. Direct differentiation of the original
+algebraic witness gives the normalized strain `t=3`; the second jet
+gives the cylindrical-cone residual `10`. The denominators are all
+nonzero rational constants. This proves the proposition. QED.
+
+The third jet in physical coefficients has
+
+    p3=(225/4)*x*y^2-35*x*y*z,
+    Bx2=35*x*y,
+    By2=(185/22)*x^2-(29/2)*y^2+6*y*z-2*z^2,
+    Bz2=-(1/2)*y^2-6*y*z-3*z^2,
+    C2=0, D1=178/11.
+
+The suffixes denote homogeneous spatial degrees for p and B and
+ordinary profile powers for C,D. The proof uses the exact rational
+jet and original equations, not the two-prime reconstruction that
+suggested the choice of low numbers.
+
+The R implementation is also correctly truncated: `raw(L)` gives
+`F` through degree `L-1`, so `grad(B.grad F)` is valid through degree
+`L-3`. Both transverse components are imposed. Parity gives `G=0`
+on the line, hence its tangential derivative vanishes automatically.
+At `delta!=0` this is equivalent to `W=0` on the line, using `u(G)=0`
+for an actual solution; the explicit `dG` formulation used here
+does not require dividing by delta in a finite jet.
+
+For completeness, the additional cylindrical targets in the code are
+correct. Let `H_ab=p_ab/p_x` on the line for `a,b in {y,z}`. At the
+normalized point, `H=[[q,-alpha],[-alpha,-beta]]`, so
+`det H=-(alpha^2+beta q)`. Along a circular cylinder,
+`H_x+H^2=0` and
+`B_ab=H_ab(B_x-H B0)` in the normal block. Differentiating the quotient
+at `p_x=1` gives `H_x=p_xab-r H`, exactly the code's formula. All
+these targets depend only on the stored third jet.
