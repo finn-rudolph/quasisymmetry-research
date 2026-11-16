@@ -280,7 +280,7 @@ def read_fd(fd):
     return b''.join(pieces)
 
 
-def run_solver(prepared,stem,seconds,prime,groebner=1,threads=6):
+def run_solver(prepared,stem,seconds,prime,groebner=1,threads=6,pair_cap=None):
     assert groebner in (1,2)
     descriptors=[]
     try:
@@ -291,6 +291,7 @@ def run_solver(prepared,stem,seconds,prime,groebner=1,threads=6):
         os.lseek(infd,0,os.SEEK_SET)
         command=['msolve','-f',f'/proc/self/fd/{infd}','-o',f'/proc/self/fd/{outfd}',
                  '-t',str(threads),'-v','2','-g',str(groebner)]
+        if pair_cap is not None: command += ['-m',str(pair_cap)]
         started=time.monotonic();timed_out=False
         print('RUN',json.dumps(dict(command=command,timeout_seconds=seconds)),flush=True)
         try:
@@ -316,7 +317,7 @@ def run_solver(prepared,stem,seconds,prime,groebner=1,threads=6):
         elif expected_basis: outcome=('completed_nonunit_leading_basis' if groebner==1 else
                                      'completed_nonunit_full_basis')
         else: outcome='unexpected_output_no_decision'
-        return dict(command=command,threads=threads,groebner_output=groebner,timeout_seconds=seconds,returncode=rc,
+        return dict(command=command,threads=threads,groebner_output=groebner,pair_cap=pair_cap,timeout_seconds=seconds,returncode=rc,
                     timed_out=timed_out,seconds=elapsed,outcome=outcome,
                     expected_completed_basis_format=bool(rc==0 and expected_basis),
                     unit_ideal_certified=unit,answer_parts=answer_paths,diagnostic_parts=log_paths,
@@ -337,12 +338,14 @@ def main():
     ap.add_argument('--prime',type=int)
     ap.add_argument('--groebner',type=int,choices=[1,2],default=1)
     ap.add_argument('--threads',type=int,default=6)
+    ap.add_argument('--pair-cap',type=int)
     ap.add_argument('--tag')
     ap.add_argument('--export-only',action='store_true')
     args=ap.parse_args()
     assert args.model.resolve().is_relative_to(ROOT.resolve())
     assert 1<=args.timeout<=10800
     assert 1<=args.threads<=len(os.sched_getaffinity(0))
+    assert args.pair_cap is None or args.pair_cap>=1
     tag=args.tag or args.model.stem+'_solve'+('_sat_'+args.saturate.replace(',','_') if args.saturate else '')
     assert re.fullmatch(r'[A-Za-z0-9_-]+',tag)
     stem=ROOT/'runs'/tag
@@ -355,7 +358,7 @@ def main():
     if args.export_only:
         print('EXPORT_ONLY_NO_SOLVER_DECISION',flush=True)
         return
-    solver=run_solver(prepared,stem,args.timeout,record['solver_characteristic'],args.groebner,args.threads)
+    solver=run_solver(prepared,stem,args.timeout,record['solver_characteristic'],args.groebner,args.threads,args.pair_cap)
     record.update(solver)
     status=Path(str(stem)+'.status.json')
     bounded_write(status,json.dumps(record,indent=2)+'\n')
