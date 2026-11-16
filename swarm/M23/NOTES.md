@@ -78,3 +78,23 @@ d = 1/a, b = d sigma; Riccati sigma' + nu(1 + sigma^2 + a^4) + 2 g tau a^2 = 0.
   recurrence logic: validates engine.py/engine2.py on a non-helical axis.
 - NEXT: pressure/current engine (X28 (P2)-(P9)); the class G = 0 with current (tau = I2 - nu/kappa^2: Hasimoto function
   with two frequencies I2 +- nu) at third order: can I2, p2, I4 cancel the nu^2/kappa^2 term of Q3?
+- Round 5 (pressure and current). `engine_p.py`: X28's pressure recurrence ((P2)-(P9), particular beta branch) in
+  quadrupole variables, T := tau - I2 + nu/kappa^2 (same equation (K)); reproduces X28's circular pressure control
+  (V2, V3, beta, all level-2/3 terminal coefficients zero) and reduces to engine2 in vacuum (exact).
+  `engine_g0.py`: the same recurrence specialised to the class G = 0 (P = T = 0: tau = I2 - nu/kappa^2,
+  kappa^2 = A + B cos(2 nu s); Bishop curvature K = e^{i I2 s}(alpha cos nu s - (i/alpha) sin nu s)); everything is a
+  Laurent polynomial in kappa, linear in kappa'; levels 2-4 in 2 s (level 4 with beta3 = X28's control value).
+- RESULT (exact symbolic, `g0_pressure.py`, `g0_pressure_solve.py`, `g0_level4.py`): on the class G = 0 with B != 0
+    * Q2 = 0 identically iff b11 = 0, b20 = b02 + 1/2, b02 = -(2A^2 I2^2 nu^2 + 2A I2^2 - A nu^2 - 2 I2^2 nu^2 + 4 I2 nu - 1)/4
+      given pp;
+    * C3 = Q3 = 0 identically iff pp = nu (2A^2 I2^2 nu - A nu - 2 I2^2 nu + 4 I2)/2, c21 = c03 and explicit
+      (c30, c12, j2 = -nu(2A I2^2 - 1)/4, I4): THE CLASS PASSES THIRD ORDER for every (nu, A, I2) (with pressure; in
+      vacuum pp = I2 = 0 the kappa^-2 coefficient nu^2 of Q3 cannot be cancelled: Lemma 5). At I2 = 0 the axes are the
+      vacuum G0 curves (closed ones exist) with p_psi(0) = -A nu^2/2 (eta = 1).
+    * Level 4: of 41 coefficient equations 30 vanish identically; 4 are solved by e13 = e31 = c03; 5 are linear in
+      (e40, e22, e04, pp2) with one compatibility determinant D4(nu, A, I2); 2 are multiples of one polynomial
+      F4(nu, A, I2). So the class passes FOURTH order iff F4 = D4 = 0. Real solution curves exist (`g0_level4_curve.py`),
+      e.g. A = 3/2: (I2, nu) = (0.3721432131, 0.7597458817) and (0.6163276825, 3.6476538398); F4 != 0 at I2 = 0 and at
+      the mode-2 circle point (1, 1, 1) (consistent with X30).
+  Direct-substitution checks: third order `g0p_verify.py` (first version ran out of memory in the general engine;
+  superseded), fourth order `g0_level4_verify.py` (running).

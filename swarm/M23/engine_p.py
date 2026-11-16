@@ -80,6 +80,8 @@ class EngineP(Engine):
         GI4 = g['j2'] * g['I2'] / 2 - (pp / 4) * (fmpq(3, 2) - g['b20'] - g['b02'] - pp / 2) - g['pp2'] / 4
         self.G4 = GI4 - nu * g['I4'] - g['j2'] * g['I2']
         self.S = {0: self.one, 1: Q[1], 2: Q[2] + h2 * q, 3: Q[3] + h2 * q * Q[1], 4: Q[4] + h2 * q * Q[2] + GI4 * q * q}
+        if 5 in Q:
+            self.S[5] = Q[5] + h2 * q * Q[3] + GI4 * q * q * Q[1]
         b2c = (g['b20'] - g['b02']) / 2
         b2s = g['b11'] / 2
         beta1 = self.red(-2 * pp * nui * v)
@@ -89,6 +91,8 @@ class EngineP(Engine):
         self.bS = {-1: self.zero, 0: self.zero, 1: beta1, 2: self.red(beta2 + beta1 * S[1])}
         self.GS = {1: S[1], 2: S[2] + self.G2 * q, 3: S[3] + self.G2 * q * S[1],
                    4: S[4] + self.G2 * q * S[2] + self.G4 * q * q}
+        if 5 in S:
+            self.GS[5] = S[5] + self.G2 * q * S[3] + self.G4 * q * q * S[1]
         I2, I4 = g['I2'], g['I4']
         self.IS = {2: I2 * q, 3: I2 * q * S[1], 4: I2 * q * S[2] + I4 * q * q}
 
