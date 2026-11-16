@@ -43,6 +43,14 @@ specialization and10-by4 module, and five signed4-by4 determinants.
 These are exact necessary-system reductions; successful replays do not
 assert emptiness or construct fields.
 
+For the eta=+-1 mode3/4 extensions, the generic audits are
+`resume_modes_eta1_audit.py 3` and `resume_modes_eta1_audit.py 4`.
+The four exceptional-chart audits are
+`resume_modes_eta1_exceptional_audit.py n w`, with n in {3,4} and
+w in {0,1}. Run each through the same wrapper with SW_TIMEOUT=10.
+All six audits pass; `resume_modes_eta1_report.md` proves their chart
+coverage and distinguishes solver reports from rational exclusions.
+
 ## Solver-input regression and superseded outputs
 
 ```

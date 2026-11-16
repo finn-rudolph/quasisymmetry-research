@@ -1,0 +1,23 @@
+{
+  "source": "swarm/X30/runs/resume_modes_eta1_n3_w0.ms",
+  "source_sha256": "e5aa1447e27325e7db19a98571f3c1eb57ac1e1f991bce791b9774e3a4dc9c63",
+  "original_polynomials_sha256": "f32382a94f02dffd527bbf889d1ce6645053212d1725a214a8661c596a9b2e6f",
+  "prime": 32003,
+  "command": [
+    "msolve",
+    "-f",
+    "swarm/X30/runs/resume_modes_eta1_n3_w0_probe_p32003.ms",
+    "-o",
+    "swarm/X30/runs/resume_modes_eta1_n3_w0_probe_p32003.answer.txt",
+    "-t",
+    "6",
+    "-v",
+    "2",
+    "-g",
+    "1"
+  ],
+  "rc": 0,
+  "seconds": 0.01750469207763672,
+  "extra": [],
+  "modular_coefficient_audit": "swarm/X30/runs/resume_modes_eta1_n3_w0_probe_p32003.coefficient_audit.json"
+}

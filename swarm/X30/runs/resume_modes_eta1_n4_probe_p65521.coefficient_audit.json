@@ -1,0 +1,58 @@
+{
+  "prime": 65521,
+  "arbitrary_precision_reduction": true,
+  "verified_literal_roundtrip": true,
+  "original_polynomials_sha256": "a74442252eded683bedcaa02f41e221e53203995eaf4c693ef23392722c5c475",
+  "emitted_polynomials_sha256": "16894f109ddfc15360d18530685ff7c52d43941f70d3f471d33269884957caf6",
+  "rows": [
+    {
+      "row": 0,
+      "input_terms": 82,
+      "output_terms": 82,
+      "max_numerator_bits": 17,
+      "max_denominator_bits": 1
+    },
+    {
+      "row": 1,
+      "input_terms": 63,
+      "output_terms": 63,
+      "max_numerator_bits": 20,
+      "max_denominator_bits": 1
+    },
+    {
+      "row": 2,
+      "input_terms": 89,
+      "output_terms": 89,
+      "max_numerator_bits": 21,
+      "max_denominator_bits": 1
+    },
+    {
+      "row": 3,
+      "input_terms": 216,
+      "output_terms": 216,
+      "max_numerator_bits": 33,
+      "max_denominator_bits": 1
+    },
+    {
+      "row": 4,
+      "input_terms": 277,
+      "output_terms": 277,
+      "max_numerator_bits": 33,
+      "max_denominator_bits": 1
+    },
+    {
+      "row": 5,
+      "input_terms": 277,
+      "output_terms": 277,
+      "max_numerator_bits": 34,
+      "max_denominator_bits": 1
+    },
+    {
+      "row": 6,
+      "input_terms": 3,
+      "output_terms": 3,
+      "max_numerator_bits": 1,
+      "max_denominator_bits": 1
+    }
+  ]
+}

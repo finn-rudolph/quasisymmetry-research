@@ -1,0 +1,8 @@
+#Leading ideal data
+#---
+#field characteristic: 65521
+#variable order:       sat, h, p, w, x
+#monomial order:       graded reverse lexicographical
+#length of basis:      1 element
+#---
+[1]:

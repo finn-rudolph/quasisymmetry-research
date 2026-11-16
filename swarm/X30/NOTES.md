@@ -28,8 +28,21 @@ independent17-source-row audits PASS; those boundary zero sets have not
 been probed yet. Files resume_modes_eta1_n{3,4}_*. D2 helper now owns
 <=35s for generic y-1 factor checks and coordinate export comparisons.
 Generic helper next prepares E0 modular projection; mode helper prepares
-first-resultant adaptation read-only. No root run. Earlier active-job
-notes below are historical, not current assignments.
+first-resultant adaptation read-only. Subsequent generic coordinate test
+was NEGATIVE: total degrees grew17..24 to24..40 and best input grew178KB
+to290KB; inverse-substitution audit passed, no solver run justified.
+No generic modular minor has a y-1 factor. See resume_generic_coord_plan.md.
+
+E0main modular projection completed in0.83s, mixed pairs in1.12s. Four
+resultant degrees attain exact support bounds (first degree1483); low
+valuation gaps13..18 remain. The common projected degree162 leaves
+degree102 after y-1,5y-2 removal, factors1^3,2,5,92; mixed pairs do not
+remove it. No exclusion yet. Generic helper prepares exact L/Zhat guard
+diagnosis plus a bounded exact lift on the smaller3-variable necessary
+system (previous failed lifts used the5-variable full source).
+Mode helper currently owns<=30s for final safe n3/4 probes; generic helper
+next<=60s, D2 helper supports certificate work read-only. No root run.
+Earlier active-job notes below are historical, not current assignments.
 
 New E=L=0 proof: resume_generic_E0_l0_proof.md, independent audit PASS
 0.147s. Two pivot-free homogeneous pressure resultants and exact

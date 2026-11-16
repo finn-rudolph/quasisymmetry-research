@@ -47,6 +47,109 @@
   "all_original_minors_vanish_identically_at_y1": false,
   "guard": "old gE times y-1",
   "bytes": 1638412,
-  "seconds": 0.13692593574523926,
-  "scope": "Necessary determinant model restricted to y!=1; no Q factor or ideal emptiness claim"
+  "seconds": 0.14131784439086914,
+  "scope": "Necessary determinant model restricted to y!=1; no Q factor or ideal emptiness claim",
+  "specialized_y1_rows": [
+    {
+      "removed_x_w_wminus1": [
+        0,
+        0,
+        0
+      ],
+      "remaining_degrees": [
+        0,
+        27,
+        20,
+        0
+      ],
+      "terms": 395,
+      "common_gcd_degrees": [
+        0,
+        27,
+        20,
+        0
+      ]
+    },
+    {
+      "removed_x_w_wminus1": [
+        0,
+        1,
+        0
+      ],
+      "remaining_degrees": [
+        0,
+        31,
+        24,
+        0
+      ],
+      "terms": 557,
+      "common_gcd_degrees": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "removed_x_w_wminus1": [
+        0,
+        1,
+        0
+      ],
+      "remaining_degrees": [
+        0,
+        40,
+        30,
+        0
+      ],
+      "terms": 885,
+      "common_gcd_degrees": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "removed_x_w_wminus1": [
+        0,
+        2,
+        0
+      ],
+      "remaining_degrees": [
+        0,
+        35,
+        24,
+        0
+      ],
+      "terms": 585,
+      "common_gcd_degrees": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "removed_x_w_wminus1": [
+        0,
+        2,
+        0
+      ],
+      "remaining_degrees": [
+        0,
+        29,
+        22,
+        0
+      ],
+      "terms": 465,
+      "common_gcd_degrees": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "specialized_y1_guard_stripped_gcd": "1"
 }

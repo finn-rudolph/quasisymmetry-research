@@ -1,0 +1,23 @@
+{
+  "mode": 4,
+  "pairs": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      3
+    ],
+    [
+      0,
+      4
+    ]
+  ],
+  "evidence": "exact necessary bivariate projections; no zero-set decision",
+  "seconds": 0.08217644691467285
+}

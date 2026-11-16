@@ -25,5 +25,23 @@ out={'source':str(path),'source_sha256':hashlib.sha256(text.encode()).hexdigest(
      'all_original_minors_vanish_identically_at_y1':all(r['removed_y_minus_one']>0 for r in records),
      'guard':'old gE times y-1','bytes':len(new),'seconds':time.time()-start,
      'scope':'Necessary determinant model restricted to y!=1; no Q factor or ideal emptiness claim'}
+special=[];common=None
+for f in old[:-1]:
+    terms={}
+    for m,c in zip(f.monoms(),f.coeffs()):
+        mon=tuple(m[:3])+(0,);terms[mon]=(terms.get(mon,0)+int(c))%p
+    z=C.from_dict(terms);removed=[]
+    for unit in [x,w,w-1]:
+        k=0
+        while z:
+            q,r=divmod(z,unit)
+            if r:break
+            z=q;k+=1
+        removed.append(k)
+    assert z
+    common=z if common is None else common.gcd(z)
+    special.append({'removed_x_w_wminus1':removed,'remaining_degrees':list(map(int,z.degrees())),'terms':len(z),'common_gcd_degrees':list(map(int,common.degrees()))})
+out['specialized_y1_rows']=special;out['specialized_y1_guard_stripped_gcd']=str(common)
+print('SPECIALIZED_Y1_GCD',str(common),'degrees',common.degrees(),flush=True)
 (b/'resume_generic_coord_minors_y1_p32003.json').write_text(json.dumps(out,indent=2))
 print('EXPORTED_MINOR_Y1',out['bytes'],'all_y1_component',out['all_original_minors_vanish_identically_at_y1'],'seconds',out['seconds'],flush=True)

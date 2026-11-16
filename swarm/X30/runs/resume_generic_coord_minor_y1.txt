@@ -3,4 +3,5 @@ MINOR_Y1 {'row': 1, 'removed_y_minus_one': 0, 'old_terms': 14014, 'terms': 14014
 MINOR_Y1 {'row': 2, 'removed_y_minus_one': 0, 'old_terms': 27019, 'terms': 27019, 'old_total_degree': 88, 'total_degree': 88}
 MINOR_Y1 {'row': 3, 'removed_y_minus_one': 0, 'old_terms': 15731, 'terms': 15731, 'old_total_degree': 73, 'total_degree': 73}
 MINOR_Y1 {'row': 4, 'removed_y_minus_one': 0, 'old_terms': 11562, 'terms': 11562, 'old_total_degree': 66, 'total_degree': 66}
-EXPORTED_MINOR_Y1 1638412 all_y1_component False seconds 0.13692593574523926
+SPECIALIZED_Y1_GCD 1 degrees (0, 0, 0, 0)
+EXPORTED_MINOR_Y1 1638412 all_y1_component False seconds 0.14131784439086914

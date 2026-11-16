@@ -69,6 +69,7 @@ for pair in a.pairs.split(','):
     print('PROJECTED',pair,'degree',degree,'highgap',rec['degree_gap'],'valuation',valuation,
           'lowgap',rec['valuation_gap'],'common_degree',common.degree(),'seconds',time.time()-t,flush=True)
     summary={'source':'resume_generic_E0module.json.gz','prime':a.prime,
+             'combination_definitions':{'5':'minor1+minor2','6':'minor3+minor4'},
              'records':[{k:v for k,v in r.items() if k!='raw_resultant_ascending'} for r in records],
              'common_normalized_mod_ascending':list(map(int,common.coeffs())),
              'evidence':'exact finite-field resultants plus exact Q support bounds; Q degree/valuation cancellations not yet certified'}
