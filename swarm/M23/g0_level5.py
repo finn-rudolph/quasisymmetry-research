@@ -104,6 +104,12 @@ if __name__ == '__main__':
         x4, rn, bn, rank, keys, res = solve_level(4, vals, NEW4, 'level 4')
         for j, nm in enumerate(NEW4):
             vals[nm] = x4[j]
+        # single-harmonic test: ln B = f0(psi) + f1(psi) cos(theta - theta0(psi)) through r^4 ?
+        v = vals
+        lam = [v['e40'] - v['c30'] - v['b20'] ** 2 / 2 + v['b20'] - mp.mpf(1) / 4,
+               (v['e22'] - v['c12'] - v['b20'] * v['b02'] + v['b02']) / 2, v['e04'] - v['b02'] ** 2 / 2]
+        print('  single-harmonic ln B test at r^4 (three values must agree):', [mp.nstr(x, 12) for x in lam],
+              ' c30 - c12 =', mp.nstr(v['c30'] - v['c12'], 12))
         x5, rn, bn, rank, keys, res = solve_level(5, vals, NEW5, 'level 5')
         big = sorted(range(len(keys)), key=lambda i: -abs(res[i]))[:6]
         print('  largest level-5 residual components:', [(keys[i], mp.nstr(res[i], 4)) for i in big])

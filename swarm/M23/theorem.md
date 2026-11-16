@@ -156,3 +156,57 @@ axis with G = 0 satisfies the third-order conditions only if it is a helix.
 level-2 and level-3 outputs of `engine2.py`; kappa'^2 is then eliminated by the energy integral (by hand: the
 1/kappa^2 coefficient of C3 vanishes identically, that of Q3 is nu^2). For B != 0 the functions 1, cos, sin of
 2 nu s and 1/(A + B cos) are linearly independent. QED
+
+## 6. Pressure and current: the zero-quadrupole class passes third order (exact; `engine_p.py`, `engine_g0.py`, `g0_pressure_solve.py`, `g0_level4.py`)
+
+Setting: X28's Theorem B on the phi-independent particular beta branch (it solves E5 exactly; at resonances it is one
+admissible branch), profiles G = 1 + G2 r^2 + G4 r^4, I = I2 r^2 + I4 r^4, iota = nu + j2 r^2, p_psi = pp + pp2 r^2,
+G2 + nu I2 = -pp/2, beta1, beta2, beta3 and the mean conditions as in `swarm/X28/pressure_terminal.md`. With current the
+quadrupole variables are P = kappa'/kappa - nu sigma, T = tau - I2 + nu/kappa^2 and (K) is unchanged.
+`engine_p.py` reproduces X28's circular pressure control exactly (V2, V3, beta1, beta2, all terminal coefficients) and
+reduces to `engine2.py` in vacuum; `engine_g0.py` is its specialisation to P = T = 0, where every function on the axis is
+a Laurent polynomial in kappa, at most linear in kappa' (kappa'^2 = 2 nu^2 A - nu^2 kappa^2 - nu^2/kappa^2), and
+reproduces X28's beta3 on the control.
+
+**Theorem 6.** Let A > 1, B = sqrt(A^2 - 1), nu != 0 and I2 real, and let the axis satisfy
+
+    kappa^2 = A + B cos(2 nu (s - s0)),      tau = I2 - nu/kappa^2                    (eta = 1)
+
+(Bishop curvature K = e^{i I2 s} (alpha cos(nu s) - (i/alpha) sin(nu s)), alpha^2 = A + B; sigma = kappa'/(nu kappa)).
+Then Q2 = C3 = Q3 = 0 hold identically along the axis if and only if
+
+    b11 = 0,   b20 = b02 + 1/2,   c21 = c03,
+    b02 = -(2A^2 I2^2 nu^2 + 2A I2^2 - A nu^2 - 2 I2^2 nu^2 + 4 I2 nu - 1)/4,
+    pp  = nu (2A^2 I2^2 nu - A nu - 2 I2^2 nu + 4 I2)/2 = nu^2 B^2 I2^2 + 2 nu I2 - A nu^2/2,
+    j2  = -nu (2A I2^2 - 1)/4,     c30 = c12 + 1/6,
+    c12 = (8A^3 I2^4 nu + 6A^3 I2^2 nu^3 - 8A^2 I2^3 nu^2 - 8A^2 I2^2 nu - 3A^2 nu^3 - 8A I2^4 nu - 6A I2^2 nu^3
+           + 12A I2 nu^2 + 2A nu + 8 I2^3 nu^2 - 8 I2^2 nu + 8 I2 + 2 nu^3)/(16 A nu),
+    I4  = (4A^3 I2^4 nu - 2A^2 I2^3 nu^2 - 4A^2 I2^2 nu - 4A I2^4 nu - 4A I2^3 + A I2 nu^2 + A nu + 2 I2^3 nu^2
+           - 4 I2^2 nu + 6 I2)/8.
+
+So on every such axis the formal MHS near-axis expansion is quasisymmetric through third order (P4 complete), with
+ln B = r cos theta + b02 r^2 + r^3 [(c12 - b02) cos theta + c03 sin theta] + O(r^4): a flux function plus a first
+harmonic. In vacuum (pp = I2 = I4 = 0) the conditions cannot be met (Lemma 5). At I2 = 0 the axes are those of Lemma 5
+and pp = -A nu^2/2 < 0.
+
+*Proof.* `g0_pressure.py` / `g0_level4.py`: Q2, C3, Q3 on the class are combinations of kappa^(2m) and
+kappa^(2m) kappa kappa' (m integer) with coefficients polynomial in the constants; for B != 0 these functions are
+linearly independent, so each coefficient must vanish. The 17 coefficient equations are solved as displayed (b11 = 0
+from Q2; then b20, b02; the kappa^-2 coefficient of Q3 is linear in pp; four equations linear in (c30, c12, j2, I4)
+with non-zero determinant), and all 17 vanish identically after substitution (sympy, exact). QED
+
+## 7. Fourth order on the class (exact; `g0_level4.py`, `g0_level4_solve.py`, `g0_level4_curve.py`)
+
+**Theorem 7.** In the setting of Theorem 6 with its constants, the level-4 conditions (c2 = c3 = 0 and the ODE) hold
+identically along the axis for suitable (B4, pp2) if and only if F4(nu, A, I2) = 0 and D4(nu, A, I2) = 0, where
+
+    F4 = B^2 [12 A I2^4 nu + 4 A I2^2 nu^3 - 8 I2^3 nu^2 + 8 I2^2 nu - 2 nu^3] - 3 A nu + 8 I2,      B^2 = A^2 - 1,
+    D4 = 72A^5 I2^6 nu - 72A^4 I2^5 nu^2 - 36A^4 I2^4 nu + 48A^4 I2^2 nu^3 - 144A^3 I2^6 nu - 10A^3 I2^2 nu - 24A^3 nu^3
+         + 144A^2 I2^5 nu^2 - 60A^2 I2^4 nu + 144A^2 I2^3 - 6A^2 I2^2 nu^3 + 114A^2 I2 nu^2 + 5A^2 nu + 72A I2^6 nu
+         - 72A I2^3 nu^2 + 10A I2^2 nu - 56A I2 - 21A nu^3 - 72 I2^5 nu^2 + 72 I2^4 nu - 72 I2^3 - 18 I2^2 nu^3.
+
+Of the 41 coefficient equations 30 vanish identically; four give e13 = e31 = c03; the kappa^-4 and kappa^-2
+coefficients of the ODE are 2 I2^2 nu F4 and nu (2A I2^2 - 5) F4; the remaining five are linear in (e40, e22, e04, pp2)
+with coefficient rank 4 and augmented determinant -70778880 A^4 nu^5 D4. At I2 = 0, F4 = -nu (2 nu^2 B^2 + 3A) != 0.
+The real variety {F4 = D4 = 0, A > 1} contains (numerically) two curves over 1.2 <= A <= 10, e.g. at A = 3/2:
+(I2, nu) = (0.3721432131, 0.7597458817) and (0.6163276825, 3.6476538398) (and their images under (I2, nu) -> -(I2, nu)).

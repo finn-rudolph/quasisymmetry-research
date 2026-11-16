@@ -98,3 +98,15 @@ d = 1/a, b = d sigma; Riccati sigma' + nu(1 + sigma^2 + a^4) + 2 g tau a^2 = 0.
       the mode-2 circle point (1, 1, 1) (consistent with X30).
   Direct-substitution checks: third order `g0p_verify.py` (first version ran out of memory in the general engine;
   superseded), fourth order `g0_level4_verify.py` (running).
+- Round 6. `g0_direct.py` (exact, flint; independent of the recurrence logic): on the class G = 0 with pressure and
+  current, x = x0 + V1 + .. + V5, beta1..beta3 substituted directly into E1..E5 (all constants random rationals, nu and A
+  symbolic): E1 = 0 through degree 5, E3 through 5, E4 through 4, E5 through 3 identically, and
+  [E2]_(n+1) = q {ODE_n/((n-1) nu) u^(n-1) + sum_(k>=2) c_k u^(n-1-k) v^k} for n = 2, 3, 4. So the level conditions are
+  exactly the obstruction to P5 on this class: Theorems 6 and 7 are verified end to end (89 s).
+  (The earlier sympy/50-digit version `g0_level4_verify.py` was too slow and had a bug; superseded. `g0p_verify.py`
+  ran out of memory in the general engine; superseded.)
+- Observation: on the class the solved constants give ln B = r cos(theta) + b02 r^2 + r^3[(c12 - b02) cos + c03 sin] +
+  ..., i.e. c30 - c12 = 1/6, e13 = e31 = c03: ln B = f0(psi) + f1(psi) cos(theta - theta0(psi)) through the orders
+  computed (to be tested at r^4 for e40, e22, e04 in g0_level5.py). In vacuum Delta(ln|B|) = -2 det(Hess_perp Phi)/|B|^2
+  = |G|^2 on the axis, so G = 0 <=> Delta ln B = 0 on the axis.
+- Closure scan along F4 = D4 = 0 (`g0_level4_closure.py`): first run diverged (fsolve jumped to nu ~ 0); being fixed.
