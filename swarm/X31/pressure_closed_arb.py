@@ -47,9 +47,12 @@ for branch in json.loads((OUT/'pressure_closed_branches.json').read_text()):
     assert derivative>0 or derivative<0
     assert interval>0 and (interval-ov>0 or interval-ov<0)
     assert av>1
+    fourth=-4*(interval-2*ov)*(interval-ov)**2/5
+    assert fourth>0 or fourth<0
     row=dict(rho=branch['rho'],nu_center=branch['nu'],nu_radius='1e-25',
              H_at_left=str(left),H_at_right=str(right),H_nu_on_box=str(derivative),
-             nu_minus_omega=str(interval-ov),A_box=str(av),omega_box=str(ov),certified=True)
+             nu_minus_omega=str(interval-ov),A_box=str(av),omega_box=str(ov),
+             fourth_C42_kappa4=str(fourth),fourth_order_obstructed=True,certified=True)
     out.append(row)
     print(json.dumps(row),flush=True)
 (OUT/'pressure_closed_arb.json').write_text(json.dumps(out,indent=2)+'\n')

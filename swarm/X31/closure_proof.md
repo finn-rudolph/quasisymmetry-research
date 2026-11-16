@@ -91,3 +91,21 @@ Together with the half-turn argument, this proves one closed regular
 nonplanar axis for each of the three stated rho values. The formal MHS
 third-order expansion on each follows from M23 Theorem 6 (independently
 cross-checked by X31's P2 computation); no convergence claim follows.
+
+## Embeddedness certificate
+
+`embedding_arb.py` subdivides [0,3pi] into equal cells, integrating their
+centers rigorously in the certified (a,b) boxes. It uses the same Taylor
+argument above with degree64, h<1/25 and tail bound
+B exp(12)(2/25)^65/(1-2/25). Each true curve segment is inside the ball
+of radius h/2 about its true center, because |X'|=|T|=1 exactly.
+For every non-neighboring pair of cells the code checks rigorously that
+the squared center distance exceeds h^2. Such segments cannot meet.
+For points in the same or cyclically neighboring cells, parameter separation
+is <2h. Since |T'|=|k|<=a<3, projection onto the tangent at one endpoint
+has strictly positive derivative throughout that arc: T(t).T(t0) >=
+1-(6h)^2/2>0. These points cannot coincide either. Exact closure permits
+the same argument across the end of the parameter interval. This proves
+injectivity modulo the full period whenever every pair check passes.
+The interval quantity labelled diagnostic minimum is not used in the proof;
+the individual strict separation inequalities are the certificate.

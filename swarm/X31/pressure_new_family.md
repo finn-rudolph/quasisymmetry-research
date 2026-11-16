@@ -160,3 +160,52 @@ certified geometry and the unique certified H root.
 
 No statement about global embeddedness, nested tori, convergence, or an
 exact quasisymmetric equilibrium follows from this finite formal result.
+
+## 4. Fourth order: seven closed branches excluded, one divisor remains
+
+**Proposition.** In the family of Section 1, fourth-order completion on
+the stated beta branch requires nu=2omega. Consequently none of the seven
+certified branches in Section 3 extends through fourth physical order.
+
+**Proof.** Extend the exact sinusoidal-curvature reconstruction by one
+level, including beta3 and all new scalar profiles. After substitution of
+the third-order profiles in Section 1, three terminal coefficients are
+
+    C42[kappa^4] = -4(nu-2omega)(nu-omega)^2/5,
+    C43[kappa^3 kappa'] = 4(nu-2omega)(nu-omega)^2/(15omega),
+    Q4[kappa^4] = 4(nu-2omega)(nu-omega)^2(3nu+2omega)/5.
+
+Here C42 and C43 are the v^2 and v^3 coefficients of the degree-three
+terminal polynomial at level4, and Q4 is its scalar ODE condition.
+`pressure_frequency_fourth.py` derives the displayed identities by exact
+arithmetic, with no remaining unknown fourth-order coefficient in them.
+The Laurent coefficients vanish separately by the same periodicity
+argument as in Section 1. Since nu != omega, the first identity forces
+nu=2omega. Finally `pressure_closed_arb.py` evaluates the first expression
+on each of the seven certified boxes and verifies it avoids zero.
+Its interval value is saved as `fourth_C42_kappa4` in
+`runs/pressure_closed_arb.json`. QED.
+
+The special divisor nu=2omega requires the lower fourth-order conditions
+as well; the top-coefficient calculation alone does not decide it.
+
+## 5. Exact finite reduction on the remaining fourth-order divisor
+
+On nu=2omega the remaining lower fourth-order calculation has been
+completed algebraically by `pressure_frequency_double.py`. After the
+third-order profiles are inserted, the eleven nonzero coefficient
+equations are affine in (e40,e31,e22,e13,e04,pp2). The six rows
+
+    C42[kappa^0], C42[kappa*kappa'], C42[kappa^2],
+    C43[kappa^0], C43[kappa*kappa'], Q4[kappa^2]
+
+have determinant -1327104 A omega^3/625, nonzero on A>1,omega>0.
+Their unique solution is stored exactly as `solutions` in
+`runs/pressure_frequency_double.json`. Substitution leaves exactly two
+possibly nonzero residuals, `residuals[0]` and `residuals[1]`, in the same
+file; the exact third-order polynomial is its `H` entry. Consequently
+fourth-order completion in this divisor is equivalent to those **three
+explicit polynomials** in A,J,omega vanishing, with A>1,omega>0.
+This algebraic reduction is exact; its real zero set has not yet been
+decided. In particular no additional closed fourth-order branch has been
+established by this computation.

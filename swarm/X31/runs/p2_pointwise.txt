@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/d92/Code/mhd/swarm/X31/p2_pointwise_mp.py", line 119, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/d92/Code/mhd/swarm/X31/p2_pointwise_mp.py", line 113, in main
+    row=point(E,ex,mp.mpf(theta),mp.mpf(s));out.append(row);print(json.dumps(row),flush=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/swarm/X31/p2_pointwise_mp.py", line 57, in point
+    V={j:[reduce_parameters(E,c,vals) for c in E.V[j]] for j in range(1,5)}
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/swarm/X31/p2_pointwise_mp.py", line 26, in reduce_parameters
+    if e and name not in ('k0','L','k1','u','v'):coef*=vals[name]**e
+                                                       ~~~~~~~~~~^^~
+TypeError: unsupported operand type(s) for ** or pow(): 'mpf' and 'flint.types.fmpz.fmpz'

@@ -20,7 +20,13 @@ for name,poly in [('C42',c4[2]),('C43',c4[3]),('Q4',q4)]:
         p=coeff[key]
         expr=s.sympify(str(p),locals=z).subs({z['omi']:1/om,z['nui']:1/nu,I:J+(nu-om)*A})
         expr=s.factor(expr.subs(profiles))
+        expected={('C42',(4,0)):-4*(nu-2*om)*(nu-om)**2/5,
+                  ('C43',(3,1)):4*(nu-2*om)*(nu-om)**2/(15*om),
+                  ('Q4',(4,0)):4*(nu-2*om)*(nu-om)**2*(3*nu+2*om)/5}
+        if (name,key) in expected:
+            assert s.expand(expr-expected[(name,key)])==0
         saved[name+str(key)]=str(expr)
         print(name,key,expr,flush=True)
 Path('swarm/X31/runs/pressure_frequency_fourth.json').write_text(json.dumps(saved,indent=2))
+print('EXACT_Q_FREQUENCY_FOURTH_COEFFICIENTS_PASS',flush=True)
 print('seconds',time.monotonic()-t0,flush=True)

@@ -1,0 +1,10 @@
+{"rho": "0", "cells": 256, "cell_width": "[0.036815538909255389513234102147806674424185578898927021339550131941107223511166512 +/- 4.50e-82]", "pairs_checked": 32384, "diagnostic_min_distance_squared_over_h_squared": "[3.990195375101239419843373176062 +/- 4.77e-31]", "tangent_monotonicity_lower": "[0.97560308970677984472272968228180028558470429528849780149110469667133106596020643 +/- 3.63e-81]", "certified_embedded": true}
+{"rho": "0.2", "cells": 256, "cell_width": "[0.036815538909255389513234102147806674424185578898927021339550131941107223511166512 +/- 4.50e-82]", "pairs_checked": 32384, "diagnostic_min_distance_squared_over_h_squared": "[3.989827430065956210609762619804 +/- 5.75e-31]", "tangent_monotonicity_lower": "[0.97560308970677984472272968228180028558470429528849780149110469667133106596020643 +/- 3.63e-81]", "certified_embedded": true}
+Traceback (most recent call last):
+  File "/home/d92/Code/mhd/swarm/X31/embedding_arb.py", line 60, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/d92/Code/mhd/swarm/X31/embedding_arb.py", line 53, in main
+    assert not failed,failed[:10]
+           ^^^^^^^^^^
+AssertionError: [[42, 128, '[0.00104194707724237736119495459564 +/- 4.44e-33]'], [127, 213, '[0.001041947077242377361194954596 +/- 4.76e-31]']]

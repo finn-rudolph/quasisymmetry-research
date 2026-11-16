@@ -31,8 +31,9 @@ def step(y,a,b,rho,t,h,order=64):
     return out
 
 def main():
-    rows=[];M=256;h=3*arb.pi()/M
+    rows=[]
     for ex in json.load(open('swarm/X31/runs/closure_mp.json')):
+        M=512 if ex['rho']=='0.4' else 256;h=3*arb.pi()/M
         a=arb(ex['a'],'1e-35');b=arb(ex['b'],'1e-35');rho=arb(ex['rho'])
         assert 0<b and b<a and a<3 and abs(rho)<arb('1/2')
         y=[arb(z) for z in [0,0,0,0,0,1,1,0,0,0,1,0]]

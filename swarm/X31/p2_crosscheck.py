@@ -61,8 +61,14 @@ def fit(arr,thmat,phmat):
 
 def test(E,ex,nf):
     N=4;pr=NAE(N,nf,nphi=6*nf+3,nfp=1)
-    A,nu,I2=(float(ex[k]) for k in ['A','nu','I2']);vals=constants(A,nu,I2)
-    xyz,frame,k,kp,g,end=bishop(A,nu,I2,pr.ph)
+    A,nu,I2=(float(ex[k]) for k in ['A','nu','I2'])
+    vals=constants(A,nu,I2)
+    geomnu,geomI=nu,I2
+    if 'profiles' in ex:
+        geomnu,geomI=float(ex['omega']),float(ex['J'])
+        vals.update({k:float(v) for k,v in ex['profiles'].items()})
+        vals.update(om=geomnu,omi=1/geomnu,D=1.)
+    xyz,frame,k,kp,g,end=bishop(A,geomnu,geomI,pr.ph)
     env={n:vals.get(n,0.) for n in E.names};env.update(k0=k[None,:],L=1/k[None,:],k1=kp[None,:])
     u=np.cos(pr.th)[:,None];v=np.sin(pr.th)[:,None]
     ct=np.cos(pr.ph);st=np.sin(pr.ph)
@@ -83,7 +89,7 @@ def test(E,ex,nf):
     parts=pr.residual_parts(p)
     res={eq:[float(np.max(np.abs(a))) for a in seq] for eq,seq in parts.items()}
     F4=(A*A-1)*(12*A*I2**4*nu+4*A*I2**2*nu**3-8*I2**3*nu**2+8*I2**2*nu-2*nu**3)-3*A*nu+8*I2
-    return dict(rho=ex['rho'],nf=nf,nphi=pr.nphi,residuals=res,max_residual=max(max(x) for x in res.values()),F4=F4,closure_dx=float(np.linalg.norm(end[:3])),g=g,coefficient_max=[float(np.max(np.abs(a))) for a in p['x']])
+    return dict(rho=ex['rho'],nu=nu,nf=nf,nphi=pr.nphi,residuals=res,max_residual=max(max(x) for x in res.values()),F4=F4 if 'profiles' not in ex else None,new_family_fourth_coefficient=-4*(nu-2*geomnu)*(nu-geomnu)**2/5 if 'profiles' in ex else None,closure_dx=float(np.linalg.norm(end[:3])),g=g,coefficient_max=[float(np.max(np.abs(a))) for a in p['x']])
 
 def main():
     E=EngineG0();E.setB();E.first_order();E.level(2);E.level(3);E.V[4]=E.reconstruct(4)

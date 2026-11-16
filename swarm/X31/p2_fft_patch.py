@@ -24,12 +24,24 @@ def fit_fft(arr,thmat,phmat):
     out[np.abs(out)<3e-15*scale]=0
     return np.asarray(out,dtype=float)
 
-pc.fit=fit_fft
-E=pc.EngineG0();E.setB();E.first_order();E.level(2);E.level(3);E.V[4]=E.reconstruct(4)
-exs=json.load(open('swarm/X31/runs/closure_mp.json'))
-rows=[]
-for ex in exs:
-    for nf in ([int(x) for x in sys.argv[1:]] or [192,256]):
-        row=pc.test(E,ex,nf);row['projection']='FFT, coefficient cutoff3e-15 times max(1,coefficient max)'
-        rows.append(row);print(json.dumps(row),flush=True)
-        Path('swarm/X31/runs/p2_fft.json').write_text(json.dumps(rows,indent=2)+'\n')
+def main():
+    pc.fit=fit_fft
+    new='--new' in sys.argv
+    if new:
+        from pressure_ellipse_class import EngineEllipse
+        E=EngineEllipse(frequency=True,D_one=True)
+        exs=json.load(open('swarm/X31/runs/pressure_closed_branches.json'))
+        # One moderate-transform branch per certified geometry.
+        exs=[exs[0],exs[3],exs[6]]
+    else:
+        E=pc.EngineG0()
+        exs=json.load(open('swarm/X31/runs/closure_mp.json'))
+    E.setB();E.first_order();E.level(2);E.level(3);E.V[4]=E.reconstruct(4)
+    rows=[]
+    for ex in exs:
+        for nf in ([int(x) for x in sys.argv[1:] if x!='--new'] or [192,256]):
+            row=pc.test(E,ex,nf);row['projection']='FFT, coefficient cutoff3e-15 times max(1,coefficient max)'
+            rows.append(row);print(json.dumps(row),flush=True)
+            name='p2_fft_new.json' if new else 'p2_fft.json'
+            Path('swarm/X31/runs',name).write_text(json.dumps(rows,indent=2)+'\n')
+if __name__=='__main__':main()
