@@ -1,0 +1,4 @@
+{"trial": 0, "W": 28091, "low_chart_coefficients_equal": 169, "cleared_rows_agree_all_three_engines": 364, "symbol_levels_directionally_checked": [6, 7], "raw_original_residual_nonzeros": 113, "point_is_not_claimed_to_be_a_solution": true}
+{"trial": 1, "W": 4402, "low_chart_coefficients_equal": 169, "cleared_rows_agree_all_three_engines": 364, "symbol_levels_directionally_checked": [6, 7], "raw_original_residual_nonzeros": 113, "point_is_not_claimed_to_be_a_solution": true}
+{"trial": 2, "W": 18580, "low_chart_coefficients_equal": 169, "cleared_rows_agree_all_three_engines": 364, "symbol_levels_directionally_checked": [6, 7], "raw_original_residual_nonzeros": 113, "point_is_not_claimed_to_be_a_solution": true}
+VALIDATED /home/d92/Code/mhd/swarm/X33/runs/validation_initial7.json

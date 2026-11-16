@@ -70,3 +70,25 @@ and the requested referee sections. No new existence or exclusion claim yet.
   300s/4GB, `runs/compressed_p32003.txt`.
 - `validate.py` independent parser/circuit/M19 checks prepared, pending run.
   Next: validate, run restricted slices, prepare cluster generator/solves.
+
+## Round 3: validated slice and cluster handoff
+
+- All full local generation attempts have ended: compressed variant also
+  exceeded4GB at stage10. It completed stage9. No full-stage10 solve yet.
+- `validation_initial7.json`:3 exact random tests at32003 compare all364
+  rows through7 against X24 circuit and M19,169 chart coefficients and
+  symbol directions. PASS. `validation_slice0_Q10_p32009.json`:3 further
+  tests at32009 on exact-Q reconstructed data compare all1045 rows through10
+  and symbols6,10. PASS. These random points are NOT claimed solutions.
+- Restricted slice `k3_1=...=k3_9=0` (W=216): stage10 reduces to19 equations
+  in8 effective variables, degree5,3961 terms. Models saved over32003 andQ.
+  Safe msolve inputs from `export_solver.py`; both32003 and32009 give [1]
+  in about0.05s. This is a restricted modular CLAIM only. Exact-Q Bezout
+  certificate implementation delegated to audit, no heavy agent jobs.
+- `cluster/generate.py` and `cluster/README.md`: full model at32003 and32009,
+  plus optional random sections;48GB generator /256GB solve suggested.
+  Smoke run stage7 passed including guarded safe solver input export.
+  The full polynomial lift includes Delta=0, so its exclusion would imply
+  the requested guarded-chart exclusion without expanding Delta.
+- Next: post ASK for these concrete cluster jobs; obtain/check rational
+  restricted certificate; broaden cheap third-jet slices while jobs run.

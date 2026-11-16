@@ -13,3 +13,9 @@ EXPORTED /home/d92/Code/mhd/swarm/X33/runs/compressed_p32003_L7.json
 EXPORTED /home/d92/Code/mhd/swarm/X33/runs/compressed_p32003_L8.json
 {"phase": "raw", "level": 9, "equations": 34, "terms": 163780, "seconds": 4.17}
 {"level": 9, "final": false, "equations": 26, "active": 37, "substitutions": 9, "max_degree": 6, "terms": 103985, "Xterms": 2541774, "seconds": 31.657}
+{"phase": "compress", "variables": 59}
+EXPORTED /home/d92/Code/mhd/swarm/X33/runs/compressed_p32003_L9.json
+FLINT exception (General error):
+    Unable to allocate memory (386368).
+timeout: the monitored command dumped core
+swarm/sw: line 98:    16 Aborted                    taskset -c "$cores" timeout "$t" "$py" "$@"

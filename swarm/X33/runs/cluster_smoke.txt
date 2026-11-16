@@ -1,0 +1,14 @@
+CHART_IDENTITY_PASS 32003
+{"phase": "raw", "level": 6, "equations": 6, "terms": 672, "seconds": 0.03}
+{"level": 6, "final": false, "equations": 1, "active": 14, "substitutions": 5, "max_degree": 3, "terms": 93, "Xterms": 19179, "seconds": 0.097}
+MODEL swarm/X33/runs/smoke_p32003_L6.json
+{"phase": "raw", "level": 7, "equations": 11, "terms": 5449, "seconds": 0.1}
+{"level": 7, "final": true, "equations": 5, "active": 24, "substitutions": 6, "max_degree": 4, "terms": 2103, "Xterms": 52709, "seconds": 0.296}
+MODEL swarm/X33/runs/smoke_p32003_L7.json
+EXPORTED /home/d92/Code/mhd/swarm/X33/cluster/generated/smoke_p32003.solver.json
+EXPORTED /home/d92/Code/mhd/swarm/X33/cluster/generated/smoke_p32003.ms
+{"variables": 28, "equations": 9, "max_degree": 4, "parts": 1, "bytes": 39865, "seconds": 0.023}
+EXPORTED /home/d92/Code/mhd/swarm/X33/cluster/generated/smoke_p32003_section1.solver.json
+EXPORTED /home/d92/Code/mhd/swarm/X33/cluster/generated/smoke_p32003_section1.ms
+{"variables": 28, "equations": 10, "max_degree": 4, "parts": 1, "bytes": 40130, "seconds": 0.023}
+GENERATION_DONE seconds 0.48

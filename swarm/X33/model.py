@@ -59,6 +59,8 @@ class Model:
     def __init__(self,stage=10,prime=32003,fix=None,span=True,compact=False,latest=False,gauge=False):
         self.stage,self.prime,self.span=stage,prime,span
         self.compact,self.latest,self.gauge=compact,latest,gauge
+        assert not gauge or stage<=10,'The pressure-tail gauges are proved only through stage10.'
+        self.skip_jet_export=False
         chart=json.loads(Path('swarm/X24/runs/chart29_generic.json').read_text())
         self.names=chart['parameters'][:];self.kvars={}
         for lev in range(6,stage):
@@ -222,16 +224,23 @@ class Model:
         out=HERE/'runs';out.mkdir(exist_ok=True)
         eq=[str(e) for e in self.eqs];active=sorted(set(j for e in self.eqs+[self.W] for j,d in enumerate(e.degrees()) if d>0))
         data={'format':'X33 constant-pivot MHS polynomial system v1','prime':self.prime,'stage':self.stats[-1]['level'],'seed':'X24 generic rational Z2','variables':[self.names[j] for j in active],'all_variables':self.names,'fixed':self.fix,'compact':self.compact,'latest':self.latest,'pressure_gauge':self.gauge,'equations':eq,'ranktwo':str(self.W),'constant_guards':{'F0':1,'C0':2,'G0':2,'dp_norm2':1,'normalized_strain_norm2':34},'minor_guard':'None needed: this lifted model preserves all high-matrix rank strata. X24 minor restriction is a subset.','stats':self.stats,'kernel_coordinates':self.kernel_coordinates,'limits':'Finite jets only. Constant-pivot elimination preserves algebraic zero sets over stated coefficient field.'}
-        parts=[];chunk=[];size=0
+        parts=[];chunk=[];size=0;longs=[]
         for line in eq:
             if len(line)>1500000:
-                raise RuntimeError('Single equation too large; use cluster generator/checkpoint')
+                pp=[]
+                for start in range(0,len(line),1500000):
+                    fn=f'{tag}.long_{len(longs):03d}_{len(pp):03d}.txt';(out/fn).write_text(line[start:start+1500000]);pp.append(fn)
+                longs.append(pp);continue
             if size+len(line)>1500000:
                 fn=f'{tag}.eq_{len(parts):03d}.json';(out/fn).write_text(json.dumps(chunk));parts.append(fn);chunk=[];size=0
             chunk.append(line);size+=len(line)
-        if parts:
+        if parts or longs:
             fn=f'{tag}.eq_{len(parts):03d}.json';(out/fn).write_text(json.dumps(chunk));parts.append(fn);data.pop('equations');data['equation_files']=parts
+        if longs:data['long_equations']=longs
         (out/f'{tag}.json').write_text(json.dumps(data,indent=2)+'\n')
+        if self.skip_jet_export:
+            print('EXPORTED',str(out/f'{tag}.json'),flush=True)
+            return
         # Checkpoints retain reconstruction for validation, split into small chunks.
         blocks=[];buf=[];size=0
         for i,v in enumerate(self.X):
@@ -248,11 +257,14 @@ class Model:
         print('EXPORTED',str(out/f'{tag}.json'),flush=True)
 
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--stage',type=int,default=10);ap.add_argument('--prime',type=int,default=32003);ap.add_argument('--tag',default='generic');ap.add_argument('--fix',default='{}');ap.add_argument('--no-span',action='store_true');ap.add_argument('--compact',action='store_true');ap.add_argument('--latest',action='store_true');ap.add_argument('--gauge',action='store_true')
+    ap=argparse.ArgumentParser();ap.add_argument('--stage',type=int,default=10);ap.add_argument('--prime',type=int,default=32003);ap.add_argument('--tag',default='generic');ap.add_argument('--fix',default='{}');ap.add_argument('--no-span',action='store_true');ap.add_argument('--compact',action='store_true');ap.add_argument('--latest',action='store_true');ap.add_argument('--gauge',action='store_true');ap.add_argument('--skip-jet-export',action='store_true');ap.add_argument('--compress',action='store_true')
     a=ap.parse_args();m=Model(a.stage,a.prime,json.loads(a.fix),not a.no_span,a.compact,a.latest,a.gauge)
+    m.skip_jet_export=a.skip_jet_export
     for l in range(3,6):assert not any(m.residual(l)),f'chart residual level{l}'
     print('CHART verified identically',flush=True)
     for l in range(6,a.stage+1):
-        m.step(l,l==a.stage);m.compress();m.export(f'{a.tag}_L{l}')
+        m.step(l,l==a.stage)
+        if a.compress:m.compress()
+        m.export(f'{a.tag}_L{l}')
 
 if __name__=='__main__':main()

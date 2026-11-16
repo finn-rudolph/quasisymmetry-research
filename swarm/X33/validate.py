@@ -85,11 +85,15 @@ def main():
     ap.add_argument('--trials', type=int, default=3)
     ap.add_argument('--seed', type=int, default=330033)
     ap.add_argument('--report', default='validation.json')
+    ap.add_argument('--prime', type=int, default=None, help='Reduce an exact-Q artifact at this prime')
     args = ap.parse_args()
     started = time.time()
     path = Path(args.manifest)
     data = json.loads(path.read_text())
     prime, stage = int(data['prime']), int(data['stage'])
+    if args.prime is not None:
+        assert prime in (0,args.prime),'Cannot reinterpret a different modular artifact'
+        prime=args.prime
     assert prime > 11, 'This validator is for modular exports.'
     reconstruction_path = path.with_suffix('.reconstruction.json')
     if reconstruction_path.exists():
@@ -101,7 +105,10 @@ def main():
     assert names == data['all_variables']
     jet_strings = []
     for filename in reconstruction['jet_files']:
-        jet_strings.extend(json.loads((path.parent / filename).read_text()))
+        jp=path.parent / filename
+        if not jp.exists() and Path(str(jp)+'.gz').exists():jp=Path(str(jp)+'.gz')
+        raw=gzip.decompress(jp.read_bytes()).decode() if jp.suffix=='.gz' else jp.read_text()
+        jet_strings.extend(json.loads(raw))
     assert [i for i, _ in jet_strings] == list(range(len(jet_strings)))
     jet = [parse_polynomial(s, names, prime) for _, s in jet_strings]
     chart_map = [parse_polynomial(s, names, prime) for s in reconstruction['chart_map']]
@@ -180,7 +187,7 @@ def main():
         assert all(int(cleared[row]) == cv[root] for root, row, _ in root_rows), ('M19/X24 residual mismatch', trial)
         proxy.X = [C.constant(v) for v in values]
         for lev in range(2, stage + 1):
-            direct = [int(v.coefficient(0)) for v in proxy.residual(lev)]
+            direct = [int(v.coefficient(0)) if v else 0 for v in proxy.residual(lev)]
             rr = S.level_rows(lev)
             assert direct == cleared[rr].tolist(), ('Model/X24 cleared residual mismatch', trial, lev)
         # A directional test of every selected symbol row operation, without

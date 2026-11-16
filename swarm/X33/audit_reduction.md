@@ -232,6 +232,21 @@ kernel parameter. Setting the raw profile coefficients c6,c7 is safe;
 setting unrelated coordinates with similar names is not justified by
 this argument.
 
+These gauges are not justified at stage eleven: the n=7 tail is only
+guaranteed through stage ten. They must be removed or rederived before
+using a stage-ten parametrization to decide stage-eleven existence.
+
+If one also eliminates the first-transfer image of the level-five
+kernel, its constant rank five removes five of the original 29 chart
+parameters. Starting with 29 parameters and K6,...,K9 (58 coordinates),
+the five consecutive first-transfer ranks sum to
+`5+6+7+8+9=35`. Of the resulting 52 coordinates, seven level-nine junk
+coordinates are absent. This gives 45 equations in 45 effective variables
+before the two profile gauges, and 45 equations in 43 effective variables
+after them. These are structural size predictions for this elimination
+choice; an export must record its actual ranks and counts. Further
+constant pivots or redundant equations can change its final presentation.
+
 ## 5. Limits of dimension and modular conclusions
 
 Suppose a variety V of dimension d in affine space is intersected with
