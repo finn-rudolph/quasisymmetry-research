@@ -90,7 +90,7 @@ def main():
     # Engine.setB stores B as a list/dict of homogeneous forms.
     exs=json.load(open(OUT/'closure_mp.json'))
     nfs=[int(n) for n in sys.argv[1:]] or [16,32,64,96]
-    allrows=[]
+    allrows=json.load(open(OUT/'p2_crosscheck.json')) if (OUT/'p2_crosscheck.json').exists() else []
     for ex in exs:
         for nf in nfs:
             row=test(E,ex,nf);allrows.append(row);print(json.dumps(row),flush=True)

@@ -43,7 +43,7 @@ if __name__=='__main__':
  c3,Q3=E.level(3);C3=c3[2]
  print('Q2=0; C3 terms',len(C3),'T order',E.torder(C3),'Q3 terms',len(Q3),'T order',E.torder(Q3),flush=True)
  sep=E.red(C3.derivative(E.idx['T3']));print('C3 separant',sep,flush=True)
- assert sep == -E.g['Pi']*(E.g['P0']**2+E.g['T0']**2) if False else True
+ assert sep == E.red(-E.g['Pi']*(E.g['P0']**2+E.g['T0']**2))
  Xi=E.red(Q3-2*E.sig*E.dphi(C3));print('Xi terms',len(Xi),'T order',E.torder(Xi),flush=True)
  print('Q3 top coeff',E.red(Q3.derivative(E.idx['T4'])),flush=True)
  print('Xi T3 degree',Xi.degrees()[E.idx['T3']],flush=True)

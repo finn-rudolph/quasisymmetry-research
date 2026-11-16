@@ -1,0 +1,4 @@
+F= 4*(2*nu - om)*(J**2 + nu**2 - 2*nu*om + om**2)*(3*J**2 + 6*nu**2 - 8*nu*om + 3*om**2)
+G= -2*(8*J**3*nu*om - 4*J**3*om**2 - 6*J**2*nu + 2*J**2*om + 8*J*nu**3*om - 20*J*nu**2*om**2 + 16*J*nu*om**3 - 4*J*om**4 + 20*nu**3 - 43*nu**2*om + 32*nu*om**2 - 8*om**3)
+Fcoeff J {0: 4*(nu - om)**2*(2*nu - om)*(6*nu**2 - 8*nu*om + 3*om**2), 2: 4*(2*nu - om)*(9*nu**2 - 14*nu*om + 6*om**2), 4: 12*(2*nu - om)}
+Gcoeff J {0: -2*(20*nu**3 - 43*nu**2*om + 32*nu*om**2 - 8*om**3), 1: -8*om*(nu - om)**2*(2*nu - om), 2: 4*(3*nu - om), 3: -8*om*(2*nu - om)}

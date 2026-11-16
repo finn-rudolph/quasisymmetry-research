@@ -81,6 +81,7 @@ def main():
         j=[[arb(z) for z in row] for row in ex['jacobian']]
         det=j[0][0]*j[1][1]-j[0][1]*j[1][0]
         Y=[[j[1][1]/det,-j[0][1]/det],[-j[1][0]/det,j[0][0]/det]]
+        Y=[[z.mid() for z in row] for row in Y]
         image=[];rowsums=[]
         for i in range(2):
             move=abs(sum((Y[i][k]*f[k] for k in range(2)),arb(0)))
