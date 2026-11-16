@@ -282,10 +282,10 @@ Let $\B$ be stellarator-symmetric about $l$ on $N$.
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-(a) $F\circ\sigma=|D\sigma\B\circ\sigma|^2=|\B|^2$. For a function $f$ with $f\circ\sigma=\epsilon f$:
-$(\B\cdot\grad f)\circ\sigma=\B(\sigma q)\cdot D\sigma\grad(f\circ\sigma)(q)\,\epsilon^{-1}\cdot\epsilon^2$; more simply,
-$\grad(f\circ\sigma)=D\sigma(\grad f)\circ\sigma$ and $\B\circ\sigma=-D\sigma\B$ give
-$(\B\cdot\grad f)\circ\sigma=-\B\cdot\grad(f\circ\sigma)=-\epsilon\,\B\cdot\grad f$. So $G$ is odd and $H$ even.
+(a) $F\circ\sigma=|D\sigma\B|^2=|\B|^2$. Let $f\circ\sigma=\epsilon f$, $\epsilon=\pm1$. From
+$\grad(f\circ\sigma)=D\sigma\,(\grad f)\circ\sigma$ and $\B\circ\sigma=-D\sigma\B$:
+$(\B\cdot\grad f)\circ\sigma=-(D\sigma\B)\cdot(D\sigma\grad(f\circ\sigma))=-\epsilon\,\B\cdot\grad f$.
+So $G$ is odd and $H$ even.
 $W\circ\sigma=\det(D\sigma\grad F,-D\sigma\grad G,-D\sigma\B)=\det(D\sigma)\,W=W$. On $l$ the fixed vectors of
 $D\sigma$ are parallel to $l$ and the vectors with $D\sigma\vv=-\vv$ are perpendicular to $l$: $\B=-D\sigma\B$,
 $\grad F=D\sigma\grad F$, $\grad G=-D\sigma\grad G$ there, and $G=-G$.
@@ -602,4 +602,700 @@ $V$.
 \emph{Step 4.} Now $\B(F)=0$ and $\uu(F)=0$ on $V$. On $T_c$ the fields $\B,\uu$ are tangent and independent
 ($\B\times\uu=\grad\psi\ne0$), so $F$ is constant on the connected surface $T_c$, contradicting Step~2.
 \end{proof}
+
+\section{The symmetry line}\label{sec:line}
+
+\subsection{Setting, parity, line functions}\label{sec:setting}
+\textbf{Setting $(\Sigma)$.} $N\subset\R^3$ is open and connected, $l$ is the $x$-axis, $I\subset l\cap N$ an open
+segment, $\B$ a vacuum field on $N$ with a normalised witness $\uu\in C^m(N)$ ($m\ge2$, specified where needed),
+$(\B,\uu)$ stellarator-symmetric about $l$ on a $\sigma$-invariant neighbourhood of $I$, and $\B\neq0$ on $I$. On a
+convex $\sigma$-invariant neighbourhood $V$ of a compact subsegment, $\chi$ is the potential with $\chi=0$ on $l$
+(Lemma~\ref{lem:stell}\,(b)), so $(\chi,\uu)$ solves $\sysE$ on $V$ with $\chi\circ\sigma=-\chi$, $\sigma_*\uu=-\uu$.
+
+\emph{Parity.} A derivative of $\chi$ vanishes on $l$ if it contains an even number of normal indices ($y$ or $z$); a
+derivative of $u_x$ likewise; a derivative of $u_y$ or $u_z$ vanishes on $l$ if it contains an odd number of normal
+indices. In particular, on $l$: $\B\perp l$, $\uu\perp l$, and
+\begin{equation}\label{eq:L}\tag{L}
+ \B\neq0,\qquad \B\perp l,\qquad \partial_m\partial_n\chi=0\ \ (m,n\in\{y,z\})\qquad\text{on }l .
+\end{equation}
+Property~\eqref{eq:L} (which makes sense without any symmetry) implies $\partial_x^2\chi=0$ on $l$ and
+\begin{equation}\label{eq:gradF}
+ \grad F=F'\,\ex\quad\text{on }l,\qquad F':=\frac{d}{dx}F(x,0,0),
+\end{equation}
+because $\grad F=2\Hess\chi\,\B$ and on $l$ only the entries $(x,m)$ of $\Hess\chi$ are non-zero.
+
+\emph{The frame.} For $x\in I$ let $\B_0(x)=\B(x,0,0)$, $\uu_0(x)=\uu(x,0,0)$ (vectors in the normal plane),
+\[
+ b=|\B_0|,\qquad \epar=\B_0/b,\qquad \eperp=\epar\times\ex,\qquad \eta=(y,z)\cdot\eperp,\quad \zeta=(y,z)\cdot\epar .
+\]
+$(\ex,\eperp,\epar)$ is a right-handed orthonormal frame, which may turn with $x$; $\eta,\zeta$ are the normal
+coordinates in it.
+
+\begin{definition}[line functions]\label{def:linefn}
+In the setting $(\Sigma)$, on $I$:
+\[
+ k=\frac{b'}{b}=\frac{F'}{2F},\qquad h=\frac{\eperp\cdot\B_0'}{b},\qquad a=b\,\uu_0\cdot\eperp,\qquad
+ s=b\,S_{\uu}(\ex,\eperp),\qquad g=\frac{\eperp\cdot\grad G}{b^3} .
+\]
+\end{definition}
+\begin{lemma}\label{lem:linefn}
+In the setting $(\Sigma)$, on $I$:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item $\B_0'=b\,(k\,\epar+h\,\eperp)$;\quad $\uu_0=(\epar+a\,\eperp)/b$;\quad $\grad\psi=\B\times\uu=-a\,\ex$. So $a=0$ at a
+ point of $I$ iff $\uu\times\B=0$ there.
+\item $S_{\uu}=(s/b)\,(\ex\otimes\eperp+\eperp\otimes\ex)$: the strain has a single component on $l$.
+\item $\grad G=g\,b^3\,(\eperp-a\,\epar)$,\quad $W=2kg\,b^6$,\quad $H=-ag\,b^4$. So where $k\neq0$:
+ $\grad G=0\iff g=0\iff W=0$.
+\item $b,k,h,g$ are real-analytic on $I$ (they depend on $\B$ only); $a,s$ are as regular as $\uu$, $D\uu$, and
+ real-analytic on the open subset of $I$ where $W\neq0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) $\epar\cdot\B_0'=b'$ since $\B_0=b\,\epar$; $\uu_0\cdot\B_0=1$; $\epar\times\eperp=-\ex$.
+(b) By parity $D\uu$ has only the entries $(x,m)$, $(m,x)$ on $l$, so $S_{\uu}$ has only the components
+$S(\ex,\eperp)$, $S(\ex,\epar)$; and $S_{\uu}\B_0=0$ (Corollary~\ref{cor:uF}) kills the second.
+(c) $G$ is odd, so $G=0$ on $l$, and $\grad G\perp l$ (Lemma~\ref{lem:stell}). $\uu(G)=0$ gives $\uu_0\cdot\grad G=0$,
+so $\grad G$ is a multiple of $\eperp-a\,\epar$; the multiple is $gb^3$ by definition. With~\eqref{eq:gradF},
+$W=\det(2kb^2\ex,\ gb^3(\eperp-a\epar),\ b\,\epar)=2kgb^6$ and $H=\B_0\cdot\grad G=-agb^4$.
+(d) Lemma~\ref{lem:unique}.
+\end{proof}
+
+\subsection{The normal form at a point}\label{sec:nf}
+Let $p\in I$. Translate $p$ to the origin, rotate about $l$ so that $\epar(p)=\ez$ (then $\eperp(p)=\ey$), and replace
+$(\chi,\uu)$ by $(\chi/b(p),\,b(p)\uu)$. These operations preserve $\sysE$ and the symmetry about $l$. The result is in
+\emph{normal form at $p$}: $\B(0)=\ez$.
+
+\begin{lemma}[second jet; \lane{X27}]\label{lem:nf}
+In normal form at $p$: $\uu(0)=(0,a,1)$ and
+\begin{equation}\label{eq:nf}
+ \Hess\chi(0)=\begin{pmatrix}0&h&k\\ h&0&0\\ k&0&0\end{pmatrix},\qquad
+ D\uu(0)=\begin{pmatrix}0&r&ah+k\\ t&0&0\\ -ah-k&0&0\end{pmatrix},\qquad s=\frac{r+t}{2},
+\end{equation}
+where $a,h,k,s$ are the values at $p$ of the line functions and $r:=\partial_yu_x(0)$, $t:=\partial_xu_y(0)$. The five
+real numbers $(a,h,k,r,t)$ are the \emph{second jet} at $p$.
+\end{lemma}
+\begin{proof}
+$\uu(0)\perp l$ and $\uu(0)\cdot\ez=1$. Parity leaves only the displayed entries. The value at $0$ of $[\uu,\B]=0$ is
+$D\uu\,\ez=\Hess\chi\,\uu(0)=(ah+k,0,0)$; the gradient at $0$ of $\uu\cdot\B=1$ is $D\uu^T\ez=-\Hess\chi\,\uu(0)$.
+$\B_0'(0)=(\chi_{xy},\chi_{xz})=(h,k)$ in the frame $(\ey,\ez)=(\eperp,\epar)$, and $b(0)=1$.
+\end{proof}
+
+\begin{lemma}[third-order relations]\label{lem:third}
+In normal form at $p$ (with $\chi\in C^3$, $\uu\in C^2$), at the origin:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item $\grad F=2k\,\ex$,\quad $\grad G=g\,(\ey-a\,\ez)$,\quad $W=2kg$,\quad $H=-ag$.
+\item $2a\,\chi_{xxz}=2a\,(h^2+2k^2)+2k\,(r-h)+(1+a^2)\,g$.
+\item If $a=0$: $g=2k(h-r)$, $W=4k^2(h-r)$, and $\Hess\psi(0)=\operatorname{diag}(h-t,\ r-h,\ 0)$.
+\item Along the line: $k'=\chi_{xxz}+h^2-k^2$ and $a'=t-h+ka$, hence
+\begin{equation}\label{eq:E0}
+ 4ks=2(ka)'+4kh-4(k^2+h^2)\,a-(1+a^2)\,g,\qquad
+ r=h-ka-\frac{a(2h^2-k')}{k}-\frac{(1+a^2)\,g}{2k}\quad(k\neq0).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Lemma~\ref{lem:linefn}\,(c) with $b=1$.
+(b) Let $M$ be the normal block of $\Hess F(0)$, a symmetric $2\times2$ matrix in the coordinates $(y,z)$. Differentiate
+$G=\B\cdot\grad F$ and $\uu(F)=0$ at $0$ in a normal direction $m$, using~\eqref{eq:gradF}:
+\[
+ \partial_mG=(\partial_mB_x)F'+(M\B_0)_m,\qquad 0=(\partial_mu_x)F'+(M\uu_0)_m .
+\]
+Here $\partial_mB_x=\partial_x B_m=(\B_0')_m$, $\B_0=(0,1)$, $\uu_0=(a,1)$, $\B_0'=(h,k)$, $F'=2k$,
+$\gperp G=g(1,-a)$, $\gperp u_x=(r,ah+k)$. The first identity gives $M_{yz}=g-2kh$, $M_{zz}=-ag-2k^2$; the first
+component of the second gives $aM_{yy}+M_{yz}=-2kr$, i.e.\ $aM_{yy}=2k(h-r)-g$ (its second component is then an
+identity). On the other hand
+$\operatorname{tr}M=\Lap_\perp F=2\sum_{m,i}(\partial_m\partial_i\chi)^2+2\sum_i\partial_i\chi\,\Lap_\perp\partial_i\chi
+=2(h^2+k^2)-2\,\B_0\cdot\B_0''=2(h^2+k^2)-2\chi_{xxz}$ at $0$, since $\Lap_\perp=-\partial_x^2$ on harmonic functions.
+Multiplying the trace by $a$ and inserting $M_{yy}$, $M_{zz}$ gives (b).
+(c) For $a=0$ the relation $aM_{yy}=2k(h-r)-g$ reads $g=2k(h-r)$. Differentiating $\grad\psi=\B\times\uu$ at $0$:
+$\partial_j\grad\psi=\partial_j\B\times\uu(0)+\ez\times\partial_j\uu$, which by~\eqref{eq:nf} is
+$(h-ka-t,0,0)$, $(0,r-h,ah)$, $(0,ah,ka)$ for $j=x,y,z$.
+(d) In the frame $(\ey,\ez)$: $\B_0(x)=(hx+\tfrac12\chi_{xxy}x^2,\ 1+kx+\tfrac12\chi_{xxz}x^2)+\Ord(x^3)$, so
+$\log b=kx+\tfrac12(h^2-k^2+\chi_{xxz})x^2+\Ord(x^3)$; $\eperp(x)=(1,-hx)+\Ord(x^2)$,
+$\uu_0(x)=(a+tx,\ 1-(ah+k)x)+\Ord(x^2)$, so $a(x)=b\,\uu_0\cdot\eperp=a+(t-h+ka)x+\Ord(x^2)$. Insert
+$\chi_{xxz}=k'-h^2+k^2$ in (b) to get $r$, and add $t=a'+h-ka$.
+\end{proof}
+Lemmas~\ref{lem:nf} and~\ref{lem:third} are reproduced by an independent symbolic jet computation
+(\texttt{checks/c05\_jets.py}). Relation (b) with $g=0$ is \lane{M24}'s ``Lemma Phi'', (c) is \lane{X29}'s Lemma~A, (d) is
+\lane{M25}'s Lemma~3\,(c). By (d), a second jet $(a,h,k,r,t)$ with $k\ne0$ can be traded for $(a,h,k,s,\cdot)$ together
+with the third-order data $g$, $k'$: the lanes \lane{X27}, \lane{X29}, \lane{M22}, \lane{M24} parametrise by
+$(a,h,k,r,t)$, \lane{M25} by $(h,a,g,s)$ with $k=1$ and $k'$ free.
+
+\begin{remark}[symmetries of the normal form]\label{rem:sym}
+The reflection $y\mapsto-y$ maps a solution in normal form to one in normal form with second jet $(-a,-h,k,-r,-t)$;
+the rotation $(x,y,z)\mapsto(-x,-y,z)$ gives $(-a,h,-k,r,t)$; the dilation $q\mapsto\lambda q$, $\lambda>0$, gives
+$(a,\lambda h,\lambda k,\lambda r,\lambda t)$, and multiplies $g$ by $\lambda^2$. So where $k\neq0$ one may assume
+$k=1$.
+\end{remark}
+
+\subsection{Jets}\label{sec:jets}
+For a polynomial $f$ in $(x,y,z)$, $[f]_d$ denotes its homogeneous part of degree $d$.
+\begin{definition}[stage-$L$ jets]\label{def:jet}
+Let $L\ge2$. A \emph{stage-$L$ jet} is a pair $(\chi,\uu)$ of a real polynomial $\chi$ of degree $\le L$ with $\chi(0)=0$
+and a real polynomial vector field $\uu$ of degree $\le L-1$ such that
+\[
+ \Lap\chi=0,\qquad [\dv\uu]_d=0,\quad \big[[\uu,\grad\chi]\big]_d=0\quad(d\le L-2),\qquad [\uu\cdot\grad\chi-1]_d=0\quad(d\le L-1).
+\]
+It is \emph{invariant} if $\chi\circ\sigma=-\chi$ and $\sigma_*\uu=-\uu$, and \emph{in normal form} if
+$\grad\chi(0)=\ez$. Complex jets (complex coefficients) are defined in the same way.
+\end{definition}
+The homogeneous parts $\chi_n$ ($n\le L$) and $\uu_{n-1}$ are said to have \emph{level} $n$; the equations listed are
+exactly those that involve only levels $\le L$ (the degree-$d$ parts of $[\uu,\grad\chi]$ and $\dv\uu$ involve levels
+$\le d+2$, that of $\uu\cdot\grad\chi$ levels $\le d+1$); the equations of level $n$ are linear in the unknowns of level
+$n$. Hence:
+\begin{lemma}\label{lem:jets}
+(a) If $(\chi,\uu)$ is a stage-$(L+1)$ jet, its truncation ($\chi$ to degree $L$, $\uu$ to degree $L-1$) is a stage-$L$
+jet. (b) In the setting $(\Sigma)$ with $\uu\in C^{L-1}$, put the solution in normal form at $p\in I$; then the Taylor
+polynomials at $0$ of $\chi$ (degree $L$) and $\uu$ (degree $L-1$) form a real invariant stage-$L$ jet in normal form.
+\end{lemma}
+For an invariant stage-$L$ jet in normal form the second jet $(a,h,k,r,t)$ and $s$ are defined by~\eqref{eq:nf}
+(Lemma~\ref{lem:nf} holds for jets, with the same proof), and for $L\ge3$ also
+\[
+ g:=\partial_yG(0),\qquad \alpha_y:=\partial_x\partial_yu_x(0),\qquad \alpha_z:=\partial_x\partial_zu_x(0),\qquad
+ \chi_{xxy},\ \chi_{xxz},
+\]
+where $G$ is computed from the polynomial $\chi$; Lemma~\ref{lem:third} holds for jets of stage $\ge3$ (its proof uses
+the equations of level $\le3$ only), so $W(0)=2kg$.
+
+\begin{definition}[line conditions]\label{def:linecond}
+For an invariant stage-$L$ jet in normal form define the polynomials in $x$
+\[
+ \varsigma(x)=(\partial_yu_x+\partial_xu_y)(x,0,0),\qquad \gamma(x)=\partial_yG(x,0,0),\qquad \beta(x)=\partial_y\chi(x,0,0).
+\]
+The jet has \emph{zero strain along the line} if $[x^j]\varsigma=0$ for $0\le j\le L-3$; \emph{$W=0$ along the line} if
+$[x^j]\gamma=0$ for $0\le j\le L-4$; \emph{constant direction of $\B$ along the line} if $[x^j]\beta=0$ for
+$1\le j\le L-2$.
+\end{definition}
+The ranges of $j$ are those for which the coefficient involves no unknown of the top level $L$ (the lanes' computer
+models eliminate the top level). For the jet of a solution: $\varsigma=2S_{\uu}(\ex,\ey)$ on $l$, which vanishes
+identically iff $s\equiv0$ near $p$ on $l$ (by Lemma~\ref{lem:linefn}\,(b), $S_{\uu}$ on $l$ is a multiple of
+$\ex\otimes\eperp+\eperp\otimes\ex$ and $\eperp(x)\cdot\ey\neq0$ near $p$); $\gamma\equiv0$ if $g\equiv0$ near $p$ on
+$l$; and $\beta\equiv0$ iff $\B_0$ has constant direction near $p$, i.e.\ iff $h\equiv0$ near $p$ on $l$. So:
+\begin{lemma}\label{lem:linecond}
+In the situation of Lemma~\ref{lem:jets}\,(b): if $s\equiv0$ (resp.\ $g\equiv0$, resp.\ $h\equiv0$) on a neighbourhood of
+$p$ in $I$, then the stage-$L$ jet at $p$ has zero strain along the line (resp.\ $W=0$ along the line, resp.\ constant
+direction of $\B$ along the line), for every $L$ for which it is defined.
+\end{lemma}
+
+\section{Zero strain along the line}\label{sec:strain}
+
+This section is \lane{M22}'s (Lemma~1, Proposition~2, Corollary~3), with one addition (Proposition~\ref{prop:smoothK}).
+The first two results do not use the witness equation $\uu\cdot\B=1$: they are statements about $V(\B)$.
+
+\begin{lemma}[propagation of zero strain from second order on]\label{lem:prop}
+Let $\B=\grad\chi$ be a vacuum field near an open segment $I$ of $l$ satisfying~\eqref{eq:L} on $I$, and let
+$\vv\in V(\B)$ be smooth. Suppose $S_{\vv}=\Ord(\rho^n)$ on $I$ for some $n\ge2$. Then:
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item there is a Killing field $\K$ such that $\ww:=\vv-\K=\Ord(\rho^{n+1})$ on $I$, and
+ $[\ww]_{n+1}=c(x)\,\eta^{n+1}\,\ex$ with a smooth function $c$ on $I$;
+\item $c\,F'=0$ on $I$.
+\end{enumerate}
+Consequently, if $F'\neq0$ on a dense subset of $I$, then $S_{\vv}=\Ord(\rho^{n+1})$ on $I$.
+\end{lemma}
+\begin{proof}
+(i) $\partial_i\partial_jv_k=\partial_iS_{jk}+\partial_jS_{ik}-\partial_kS_{ij}=\Ord(\rho^{n-1})$, and $n\ge2$, so
+$D^2\vv=0$ on $I$. Hence $D\vv$ is constant along $I$, equal to a matrix $A$ which is skew because $S_{\vv}=0$ on $I$,
+and $\vv(x,0,0)=\vv(p_0)+A(x-x_0)\ex$ for a base point $p_0=(x_0,0,0)\in I$. Let $\K(q)=\vv(p_0)+A(q-p_0)$, a Killing
+field, and $\ww=\vv-\K$. Then $\ww=0$, $D\ww=0$ on $I$ and $D^2\ww=D^2\vv=\Ord(\rho^{n-1})$, i.e.\
+$\ww=\Ord(\rho^{n+1})$; moreover $\ww\in V(\B)$ and $S_{\ww}=S_{\vv}$.
+
+Let $(w_1,w_2,w_3)$ be the components of $[\ww]_{n+1}$ in the frame $(\ex,\eperp,\epar)$ at $x$, as polynomials in
+$(\eta,\zeta)$. An $x$-derivative of $\ww$ is still $\Ord(\rho^{n+1})$, so the normal part of degree $n$ of $S_{\ww}$ is
+the symmetrised gradient of $[\ww]_{n+1}$ with respect to the normal variables only:
+\[
+ S_{xx}=0,\quad S_{x\perp}=\tfrac12\partial_\eta w_1,\quad S_{x\parallel}=\tfrac12\partial_\zeta w_1,\quad
+ S_{\perp\perp}=\partial_\eta w_2,\quad S_{\parallel\parallel}=\partial_\zeta w_3,\quad
+ S_{\perp\parallel}=\tfrac12(\partial_\eta w_3+\partial_\zeta w_2).
+\]
+The normal part of degree $n$ of $S_{\ww}\B=0$ is $[S_{\ww}]_n\B_0=0$, i.e.\ $\partial_\zeta w_1=0$,
+$\partial_\eta w_3+\partial_\zeta w_2=0$, $\partial_\zeta w_3=0$; the normal part of degree $n$ of $\dv\ww=0$ is
+$\partial_\eta w_2+\partial_\zeta w_3=0$, so $\partial_\eta w_2=0$. Therefore $w_1=c\,\eta^{n+1}$,
+$w_2=e\,\zeta^{n+1}$, $w_3=g_1\eta^{n+1}$ with $(n+1)(g_1\eta^n+e\,\zeta^n)=0$, so $e=g_1=0$.
+
+(ii) Put $f=\ww\cdot\B$. By~\eqref{eq:L}, near $(x,0,0)$
+\[
+ \B=\B_0(x)+\big((y,z)\cdot\B_0'(x)\big)\,\ex+\Ord(\rho^2)=\B_0+(\tilde h\,\eta+b'\zeta)\,\ex+\Ord(\rho^2),
+ \qquad \tilde h:=\eperp\cdot\B_0',
+\]
+($\partial_mB_x=\partial_xB_m$ and $\partial_mB_n=0$ on $l$ for normal $m,n$), and $F'=2bb'$. Since $[\ww]_{n+1}$ is
+parallel to $\ex$ and $\B_0\perp\ex$, $f=\Ord(\rho^{n+2})$ with
+\[
+ [f]_{n+2}=c\,\eta^{n+1}(\tilde h\,\eta+b'\zeta)+b\,\omega,\qquad \omega:=\epar\cdot[\ww]_{n+2}.
+\]
+(F3) of Lemma~\ref{lem:VB}, $\ww(F)=2\B(f)$, at normal degree $n+1$: by~\eqref{eq:gradF},
+$[\ww(F)]_{n+1}=c\,F'\eta^{n+1}$, and $[2\B(f)]_{n+1}=2b\,\partial_\zeta[f]_{n+2}=2bb'c\,\eta^{n+1}+2b^2\partial_\zeta\omega$
+(the term $B_x\partial_xf$ is $\Ord(\rho^{n+3})$). With $F'=2bb'$ the terms in $c$ cancel and
+$\partial_\zeta\omega=0$: $\omega=d(x)\,\eta^{n+2}$.
+(F2), $\Lap f=0$, at normal degree $n$ (where $\partial_x^2f=\Ord(\rho^{n+2})$ does not contribute):
+\[
+ 0=\Lap_\perp[f]_{n+2}=(n+2)(n+1)\,(c\,\tilde h+b\,d)\,\eta^n+(n+1)\,n\;c\,b'\,\eta^{n-1}\zeta .
+\]
+The coefficient of $\eta^{n-1}\zeta$ gives $c\,b'=0$, i.e.\ $c\,F'=0$.
+
+If $F'\ne0$ on a dense subset, $c=0$ on $I$ by continuity, so $\ww=\Ord(\rho^{n+2})$ and
+$S_{\vv}=S_{\ww}=\Ord(\rho^{n+1})$.
+\end{proof}
+\begin{remark}\label{rem:prop}
+(i) (Check.) \texttt{checks/c03\_lemma1.py} verifies, for $n=2,3,4$ and arbitrary functions $\B_0(x)$: that the
+solution space of $[S_{\ww}\B]_n=[\dv\ww]_n=0$ is $\{c\,\eta^{n+1}\ex\}$, the formula for $[f]_{n+2}$,
+$[\ww(F)-2\B(f)]_{n+1}=-2b^2\partial_\zeta\omega$, and the displayed formula for $\Lap_\perp[f]_{n+2}$.
+(ii) $F'\neq0$ cannot be dropped: $\chi=z$, $\uu=(4y^3,0,1)$ solves $\sysE$ with the parity of $(\Sigma)$,
+$S_{\uu}=\Ord(\rho^2)$ on $l$, and $\uu$ is not Killing (\lane{X27}); here $c=4$, $F'=0$.
+(iii) The step fails for $n=1$: $\chi=z$, $\uu=(xy,-(x^2+y^2)/2,1)$ lies in $V(\B)$, is anti-invariant, and
+$S_{\uu}=y\operatorname{diag}(1,-1,0)$ vanishes on $l$ but is not $\Ord(\rho^2)$. For $n=1$ the matrix $D\vv$ need not
+be constant along $l$; this is the base case, Proposition~\ref{prop:base}.
+(iv) Only finitely many derivatives are used: if $\vv\in C^{n+3}$ and $S_{\vv}=\Ord(\rho^n)$, the conclusion
+$S_{\vv}=\Ord(\rho^{n+1})$ holds.
+\end{remark}
+
+\begin{proposition}[what zero strain on the line means; \lane{M22}, Proposition~2]\label{prop:base}
+In the setting $(\Sigma)$ let $\vv\in V(\B)$ be $C^3$ and anti-invariant ($\sigma_*\vv=-\vv$), with $S_{\vv}=0$ on $I$;
+put $\vv_0(x)=\vv(x,0,0)$. Then on $I$:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item $D\vv=\vec\omega(x)\times{}$ with $\vec\omega=\ex\times\vv_0'$, perpendicular to $l$;
+\item $[S_{\vv}]_1=\alpha\,(\ex\otimes\ex-\eperp\otimes\eperp)$ with $\alpha(x;y,z)=-\vv_0''(x)\cdot(y,z)$, and
+ $\partial_x\partial_mv_x=-(\vv_0'')_m$ for $m\in\{y,z\}$;
+\item $S_{\vv}=\Ord(\rho^2)$ on $I$ $\iff$ $\vv_0''=0$ on $I$ ($\vv$ restricted to $l$ is affine) $\iff$
+ $\partial_x\partial_yv_x=\partial_x\partial_zv_x=0$ on $I$.
+\end{enumerate}
+In normal form at a point, with $\alpha_y=\partial_x\partial_yv_x(0)$, $\alpha_z=\partial_x\partial_zv_x(0)$, the quadratic
+part of $\vv$ is
+\[
+ \vv_2=\Big(x(\alpha_yy+\alpha_zz),\ -\tfrac12\alpha_y(x^2+y^2)-\alpha_zyz,\ \tfrac12\alpha_z(y^2-x^2)\Big),
+\]
+the unique quadratic field with strain $(\alpha_yy+\alpha_zz)(\ex\otimes\ex-\ey\otimes\ey)$.
+\end{proposition}
+\begin{proof}
+On $I$, $D\vv$ is skew, so $D\vv\,q=\vec\omega\times q$ for a vector $\vec\omega(x)$.
+(a) $\vv_0'=D\vv\,\ex=\vec\omega\times\ex$, so $\ex\times\vv_0'=\vec\omega-(\vec\omega\cdot\ex)\ex$, and
+$\vec\omega\cdot\ex=\partial_yv_z=0$ on $l$ by parity.
+(b) Differentiating along $I$: $\partial_x\partial_jv_i=(\vec\omega'\times)_{ij}$ on $I$. For normal indices $m,n$:
+$\partial_mS_{xx}=\partial_m\partial_xv_x=(\vec\omega'\times)_{xm}$, i.e.\
+$[S_{xx}]_1=-\omega_z'y+\omega_y'z=-\vv_0''\cdot(y,z)$ because $\vv_0''=\vec\omega'\times\ex=(0,\omega_z',-\omega_y')$;
+$\partial_mS_{xn}=\tfrac12((\vec\omega'\times)_{nm}+\partial_m\partial_nv_x)=0$ because $\omega_x'=0$ and $v_x$ is odd
+in $(y,z)$. Since $S_{\vv}=0$ on $I$ and $S_{\vv}\B=0$ everywhere, $(\partial_mS_{\vv})\B_0=0$ on $I$: the entries
+$(x,\parallel)$, $(\perp,\parallel)$, $(\parallel,\parallel)$ of $\partial_mS_{\vv}$ vanish; the entry $(x,\perp)$
+vanishes by the above; and $\operatorname{tr}S_{\vv}=0$ gives $\partial_mS_{\perp\perp}=-\partial_mS_{xx}$.
+(c) Given $S_{\vv}=0$ on $I$ (hence $\partial_xS_{\vv}=0$ on $I$), $S_{\vv}=\Ord(\rho^2)$ iff $[S_{\vv}]_1=0$ iff
+$\alpha=0$.
+The 2-jet of $\vv$ at a point is determined by the 1-jet of $S_{\vv}$
+($\partial_i\partial_jv_k=\partial_iS_{jk}+\partial_jS_{ik}-\partial_kS_{ij}$); the displayed $\vv_2$ has zero
+divergence and the stated strain.
+\end{proof}
+
+\begin{corollary}[\lane{M22}, Corollary~3]\label{cor:killing}
+In the setting $(\Sigma)$ let $\uu$ be real-analytic on $N$ and $F$ not constant on $I$. If $S_{\uu}=\Ord(\rho^2)$ on
+$I$ (equivalently, by Proposition~\ref{prop:base}: $s=0$ on $I$ and $\partial_x\partial_yu_x=\partial_x\partial_zu_x=0$
+on $I$), then $\uu$ is a Killing field on $N$.
+\end{corollary}
+\begin{proof}
+$F'$ is analytic and not identically zero on $I$, so $F'\neq0$ on a dense subset. Lemma~\ref{lem:prop} with
+$n=2,3,\dots$ gives that $S_{\uu}$ is flat on $I$. $S_{\uu}$ is analytic on the connected set $N$ and all its
+derivatives vanish at a point: $S_{\uu}=0$.
+\end{proof}
+
+\begin{proposition}[smooth witnesses]\label{prop:smoothK}
+In the setting $(\Sigma)$ let $\uu\in C^\infty(N)$ and $F$ not constant on $I$. If $S_{\uu}=\Ord(\rho^2)$ on $I$, then
+there is a Killing field $\K$ which is a normalised witness of $\B$ on $N$ (so $\B$ is invariant under $\K$), and
+$\uu=\K$ on the closure in $N$ of $\{W\neq0\}$. In particular, if $W\not\equiv0$ on $N$ then $\uu=\K$ is a Killing
+field on $N$.
+\end{proposition}
+\begin{proof}
+As in Corollary~\ref{cor:killing}, $S_{\uu}$ is flat on $I$, hence so is $D^2\uu$. With $\K$ as in the proof of
+Lemma~\ref{lem:prop}\,(i), $\ww=\uu-\K$ satisfies $\ww=0$, $D\ww=0$ on $I$ and $D^2\ww$ flat on $I$: $\ww$ is flat on
+$I$. Then $[\K,\B]=[\uu,\B]-[\ww,\B]=-[\ww,\B]$ and $\K\cdot\B-1=-\ww\cdot\B$ are flat on $I$. They are real-analytic
+on the connected set $N$ ($\K$ is affine, $\B$ is analytic), so they vanish identically; and $\dv\K=0$. So $\K$ is a
+normalised witness of $\B$ on $N$. By Lemma~\ref{lem:unique}\,(a), $\uu=\K$ on the closure of $\{W\ne0\}$; if
+$W\not\equiv0$, that set is dense in $N$ because $W$ is analytic.
+\end{proof}
+
+\section{The case \texorpdfstring{$\grad G=0$}{grad G = 0} along the line}\label{sec:dG}
+
+This section is \lane{M24}'s (Section~3 there). The identities are checked in \texttt{checks/c04\_lemmaS.py}.
+Throughout, $G(\chi):=\grad\chi\cdot\grad|\grad\chi|^2=2\,\Hess\chi(\grad\chi,\grad\chi)$, a cubic differential
+polynomial in $\chi$.
+
+\begin{lemma}[harmonic and constant along a real direction]\label{lem:H}
+Let $P(y,z)$ be a real homogeneous polynomial of degree $n\ge2$ with $\Lap_\perp P=0$ and $(\vec e\cdot\gperp)P=0$ for a
+real vector $\vec e\ne0$. Then $P=0$.
+\end{lemma}
+\begin{proof}
+$P$ is constant along $\vec e$ and homogeneous, so $P=c\,\lambda^n$ with $\lambda$ a real linear form vanishing on
+$\vec e$; and $\Lap_\perp\lambda^n=n(n-1)|\grad\lambda|^2\lambda^{n-2}\neq0$ for $n\ge2$ unless $c=0$.
+\end{proof}
+(Over $\C$ the statement fails exactly for isotropic $\vec e$, $\vec e\cdot\vec e=0$: then $\lambda^n$ is harmonic. This
+is one source of the complex exceptional solutions of the finite statements, Remark~\ref{rem:complex}.)
+
+\begin{lemma}[rigidity of agreement with a field of constant strength along its lines; \lane{M24}, Lemma~S]\label{lem:S}
+Let $I$ be an open segment of $l$. Let $\chi_h$ be harmonic near $I$ with $G(\chi_h)\equiv0$, and such that the normal
+component $\vec\beta(x)$ of $\grad\chi_h$ on $I$ has no zeros. Let $\chi=\chi_h+\xi$ be harmonic near $I$, and $\uu$ a
+$C^1$ vector field near $I$ with $\uu(G(\chi))=0$, whose normal component $\uu_0(x)$ on $I$ has no zeros. If
+$\xi=\Ord(\rho^m)$ on $I$ for some $m\ge4$, then $\xi=\Ord(\rho^{m+1})$ on $I$. Consequently $\xi=\Ord(\rho^4)$ on $I$
+implies $\chi=\chi_h$ near $I$.
+\end{lemma}
+No parity is assumed.
+\begin{proof}
+(1) The normal part of degree $m-2$ of $\Lap\xi=0$ is $\Lap_\perp[\xi]_m=0$ (as $\partial_x^2\xi=\Ord(\rho^m)$). So
+$[\xi]_m=\re(C(x)w^m)$ with a complex function $C$.
+(2) With $\B_h=\grad\chi_h$,
+\[
+ G(\chi)-G(\chi_h)=2B_h^iB_h^j\,\partial_i\partial_j\xi+4B_h^i\,(\partial_j\xi)\,\partial_i\partial_j\chi_h
+ +(\text{terms quadratic and cubic in }\xi).
+\]
+The first term is $\Ord(\rho^{m-2})$ with normal part of degree $m-2$ equal to $2(\vec\beta\cdot\gperp)^2[\xi]_m$ (only
+two normal derivatives lower the order by two, and $\B_h=\vec\beta+B_{h,x}\ex$ on $l$); the second is
+$\Ord(\rho^{m-1})$; the others are $\Ord(\rho^{2m-3})$, and $2m-3\ge m-1$. As $G(\chi_h)=0$:
+\[
+ G(\chi)=\Ord(\rho^{m-2}),\qquad [G(\chi)]_{m-2}=2(\vec\beta\cdot\gperp)^2[\xi]_m=2m(m-1)\,\re\big(C\beta_c^2\,w^{m-2}\big),
+ \qquad \beta_c=\beta_y+i\beta_z ,
+\]
+a harmonic homogeneous polynomial of degree $m-2$ in $(y,z)$.
+(3) The normal part of degree $m-3$ of $\uu(G)=0$: $u_x\partial_xG=\Ord(\rho^{m-2})$ and
+$(\uu_\perp-\uu_0)\cdot\gperp G=\Ord(\rho^{m-2})$ (as $\uu\in C^1$), so $(\uu_0\cdot\gperp)[G]_{m-2}=0$.
+(4) By Lemma~\ref{lem:H} (degree $m-2\ge2$), $[G]_{m-2}=0$, so $C\beta_c^2=0$ and $C=0$.
+Thus $[\xi]_m=0$. The harmonic functions $\chi,\chi_h$ are analytic; by induction $\xi$ is flat on $I$, so $\xi=0$.
+\end{proof}
+\begin{remark}\label{rem:m3}
+For $m=3$ the computation in (2) still holds: $G(\chi)=\Ord(\rho)$ and $[G(\chi)]_1=12\,\re(C\beta_c^2w)$, a linear form,
+and (3) only says that it is a multiple of the linear form with kernel $\uu_0$: one real condition on $C$. This is why
+the hypothesis $\grad G=0$ on $l$ enters Proposition~\ref{prop:R1}.
+\end{remark}
+
+\subsection*{Helicoid fields}
+For $x_0\in\R$ and vectors $\vec v_1\neq0,\vec v_2$ in the normal plane with $\vec v_1\cdot\vec v_2=0$ let
+$\vec e_1=\vec v_1/|\vec v_1|$ and
+\[
+ \chi_{\mathrm{hel}}[x_0,\vec v_1,\vec v_2]:=|\vec v_1|\arctan\frac{\vec e_1\cdot(y,z)}{x-x_0}+\vec v_2\cdot(y,z)\qquad(x\ne x_0).
+\]
+Let $A$ be the line through $(x_0,0,0)$ with direction $\vec e_2:=\ex\times\vec e_1$, which is perpendicular to $l$. In
+cylindrical coordinates $(R,\phi,Z)$ about $A$ with $\phi=0$ on $l\cap\{x>x_0\}$,
+$\chi_{\mathrm{hel}}=d\,\phi+c\,Z$ ($|d|=|\vec v_1|$, $c\,\vec e_2=\vec v_2$), so
+\begin{equation}\label{eq:hel}
+ \B=\grad\chi_{\mathrm{hel}}=\frac dR\,\vec e_\phi+c\,\vec e_Z,\qquad F=\frac{d^2}{R^2}+c^2,\qquad G=0,\qquad
+ \grad\chi_{\mathrm{hel}}=\frac{\vec v_1}{x-x_0}+\vec v_2\ \text{ on }l .
+\end{equation}
+$\chi_{\mathrm{hel}}$ is harmonic and odd under $\sigma$. The field~\eqref{eq:hel} is invariant under the rotations about
+$A$ and the translations along $A$; we call it a \emph{helicoid field}. It has normalised witnesses that are not
+Killing: $\uu=\alpha(R)\,\partial_\phi+\beta(R)\,\partial_Z$ with $\alpha d+\beta c=1$ and $\alpha$ arbitrary
+(\lane{M22}, Proposition~4), with flux function a function of $R$: the flux surfaces are coaxial cylinders.
+
+\begin{lemma}[which restrictions to $l$ are helicoidal]\label{lem:ODE}
+Let $\B_0:I\to\R^2$ be $C^2$ on an interval with $\B_0\cdot\B_0'\neq0$. Then $\B_0=\vec v_1/(x-x_0)+\vec v_2$ on $I$ with
+$\vec v_1\cdot\vec v_2=0$, $x_0\notin I$, if and only if
+\begin{equation}\label{eq:ODE}
+ \B_0''=\frac{2\,|\B_0'|^2}{\B_0\cdot\B_0'}\,\B_0'\qquad\text{on }I .
+\end{equation}
+In normal form at a point,~\eqref{eq:ODE} reads\quad $\chi_{xxz}=2(h^2+k^2)$,\quad $k\,\chi_{xxy}=2h(h^2+k^2)$.
+\end{lemma}
+\begin{proof}
+For $\B_0=\vec v_1/X+\vec v_2$, $X=x-x_0$: $\B_0'=-\vec v_1/X^2$, $\B_0''=2\vec v_1/X^3$,
+$\B_0\cdot\B_0'=-|\vec v_1|^2/X^3$, $|\B_0'|^2=|\vec v_1|^2/X^4$, so~\eqref{eq:ODE} holds. Conversely,~\eqref{eq:ODE}
+is a regular second-order system where $\B_0\cdot\B_0'\neq0$. Given initial values $(\vec b_0,\vec b_1)$ at $x_1\in I$,
+$\vec b_0\cdot\vec b_1\ne0$, put $X_1=-\vec b_0\cdot\vec b_1/|\vec b_1|^2$, $\vec v_1=-\vec b_1X_1^2$,
+$\vec v_2=\vec b_0+\vec b_1X_1$, $x_0=x_1-X_1$: then $\vec v_1\cdot\vec v_2=0$ and $\vec v_1/(x-x_0)+\vec v_2$ has
+these initial values. By uniqueness $\B_0$ equals it on the maximal subinterval of $I$ around $x_1$ not containing
+$x_0$; since $\B_0$ is bounded near every point of $I$, $x_0\notin I$. In normal form $\B_0=(0,1)$, $\B_0'=(h,k)$,
+$\B_0''=(\chi_{xxy},\chi_{xxz})$, $\B_0\cdot\B_0'=k$;~\eqref{eq:ODE} is invariant under rotations and homogeneous of
+degree one in $\B_0$, so it can be read in the normal form.
+\end{proof}
+
+\begin{proposition}[\lane{M24}, Proposition R1]\label{prop:R1}
+In the setting $(\Sigma)$ with $\uu\in C^1$, suppose that on $I$
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item $\grad G=0$ (i.e.\ $g=0$), and
+\item $\B=\vec v_1/(x-x_0)+\vec v_2$ with constant vectors $\vec v_1\cdot\vec v_2=0$, $\vec v_1\ne0$.
+\end{enumerate}
+Then $\B=\grad\chi_{\mathrm{hel}}[x_0,\vec v_1,\vec v_2]$ on $N$: $\B$ is a helicoid field, and $G\equiv0$, $W\equiv0$
+on $N$.
+\end{proposition}
+\begin{proof}
+Near $I$ let $\chi$ be the odd potential and $\xi=\chi-\chi_{\mathrm{hel}}$, harmonic and odd. Then $\xi=0$ on $l$,
+$\grad\xi=0$ on $I$ by (ii) and~\eqref{eq:hel}, and the second derivatives of $\xi$ vanish on $I$: those with an even
+number of normal indices by parity, and $\partial_x\partial_m\xi=\partial_x(\partial_m\xi|_l)=0$. So
+$\xi=\Ord(\rho^3)$ on $I$. By Remark~\ref{rem:m3}, $[G(\chi)]_1=12\re(C\beta_c^2w)$ with $\vec\beta=\B|_I\neq0$; by (i)
+and $G=0$ on $l$, $[G(\chi)]_1=0$, so $C=0$ and $\xi=\Ord(\rho^4)$. Lemma~\ref{lem:S} applies ($\uu(G)=0$ by
+Corollary~\ref{cor:uF}; $\uu_0=\uu|_I\neq0$ because $\uu\cdot\B=1$): $\chi=\chi_{\mathrm{hel}}$ near $I$. The analytic
+fields $\B$ and $\grad\chi_{\mathrm{hel}}$ agree on an open set, hence on the connected set $N\setminus A$, hence on
+$N$ (in fact $A\cap N=\emptyset$, since $\grad\chi_{\mathrm{hel}}$ is unbounded near $A$).
+\end{proof}
+
+\begin{proposition}[\lane{M24}, Proposition R2]\label{prop:R2}
+Assume the finite statement \Rst\ of Section~\ref{sec:finite}, for some stage $L$. In the setting $(\Sigma)$ with
+$\uu\in C^{L-1}$, suppose that $g=0$ on $I$ and that $s\neq0$, $k\ne0$ at every point of $I$. Then $\B$ is a helicoid
+field on $N$.
+\end{proposition}
+\begin{proof}
+At $p\in I$ the stage-$L$ jet in normal form is a real invariant jet with $ks\neq0$ and $W=0$ along the line
+(Lemma~\ref{lem:linecond}). By \Rst, $\chi_{xxz}=2(h^2+k^2)$ and $k\chi_{xxy}=2h(h^2+k^2)$ at $p$, i.e.~\eqref{eq:ODE}
+holds at $p$ (Lemma~\ref{lem:ODE}). So $\B_0$ solves~\eqref{eq:ODE} on $I$, where $\B_0\cdot\B_0'=kb^2\neq0$; hence
+$\B_0=\vec v_1/(x-x_0)+\vec v_2$ on $I$, with $\vec v_1\neq0$ because $F'\neq0$. Proposition~\ref{prop:R1}.
+\end{proof}
+
+\section{The finite statements}\label{sec:finite}
+
+\subsection{Statements}
+All statements concern \emph{real invariant stage-$L$ jets in normal form} (Definition~\ref{def:jet}), with second
+jet $(a,h,k,r,t)$, $s=(r+t)/2$, and $g,\alpha_y,\alpha_z,\chi_{xxy},\chi_{xxz}$ as in Section~\ref{sec:jets}; the line
+conditions are those of Definition~\ref{def:linecond}. Each statement is a statement about the real zeros of an explicit
+system of polynomial equations with rational coefficients in finitely many unknowns (the coefficients of the jet).
+
+\begin{statement}[\Pst${}_L$; \lane{X29}]\label{st:P}
+There is no jet with $s\neq0$ and $kg\neq0$ (i.e.\ with non-zero strain and $W\neq0$ at the point).
+\end{statement}
+\begin{statement}[\PG${}_L$; \lane{M25}]\label{st:PG}
+There is no jet with $s\,a\,h\,g\,k\neq0$.
+\end{statement}
+\begin{statement}[\Ust${}_L$; \lane{M25}]\label{st:U}
+There is no jet with constant direction of $\B$ along the line and $s\,a\,g\,k\neq0$.
+\end{statement}
+\begin{statement}[\Bst${}_L$; \lane{M22}, \lane{M24}]\label{st:B}
+Every jet with $ak\neq0$ and zero strain along the line has $\alpha_y=\alpha_z=0$.
+\end{statement}
+\begin{statement}[\Sst${}_L$; \lane{M25}]\label{st:S}
+Every jet with $akg\neq0$ and zero strain along the line has $\alpha_y=\alpha_z=0$.
+\end{statement}
+\begin{statement}[\Szero${}_L$; this document]\label{st:S0}
+Every jet with $ak\neq0$, zero strain along the line and $W=0$ along the line has $\alpha_y=\alpha_z=0$.
+\end{statement}
+\begin{statement}[\Rst${}_L$; \lane{M24}]\label{st:R}
+Every jet with $ks\neq0$ and $W=0$ along the line satisfies $\chi_{xxz}=2(h^2+k^2)$ and $k\,\chi_{xxy}=2h(h^2+k^2)$.
+\end{statement}
+We say that \Pst\ (etc.) \emph{holds} if \Pst${}_L$ holds for some $L$. The lanes worked with $L=11$ for \Pst\ (and
+$L=10$ on special parameter values), $L=9$ for \Bst\ and \Rst, and with the formulation of Section~\ref{sec:chionly}
+at ``nominal stages'' $9$ and $10$ for \PG, \Ust, \Sst.
+
+\begin{lemma}\label{lem:relations}
+(a) Each of the statements at stage $L$ implies the same statement at stage $L+1$.
+(b) \Pst${}_L$ implies \PG${}_L$ and \Ust${}_L$; \Bst${}_L$ implies \Sst${}_L$ and \Szero${}_L$.
+(c) In every statement one may assume $k=1$.
+\end{lemma}
+\begin{proof}
+(a) The truncation of a stage-$(L+1)$ jet is a stage-$L$ jet (Lemma~\ref{lem:jets}); the quantities
+$a,h,k,r,t,g,\alpha_y,\alpha_z,\chi_{xxy},\chi_{xxz}$ and the coefficients $[x^j]$ of $\varsigma,\gamma,\beta$ in the
+ranges of Definition~\ref{def:linecond} for stage $L$ are unchanged by the truncation (they involve only levels $<L$),
+and the ranges for stage $L+1$ contain those for stage $L$. (b) The jets excluded in \PG\ and \Ust\ have $s\ne0$ and
+$kg\neq0$; the jets in \Sst\ and \Szero\ are among those in \Bst. (c) Remark~\ref{rem:sym}: all hypotheses and
+conclusions are invariant under the dilations and the rotation by $\pi$ about $\ez$.
+\end{proof}
+
+\begin{remark}[how the statements are used]\label{rem:use}
+By Lemmas~\ref{lem:jets} and~\ref{lem:linecond}, for a solution in the setting $(\Sigma)$ with enough derivatives:
+\Pst, \PG\ say that certain points $p\in I$ cannot occur; \Ust\ that $h\equiv0$ near $p$ on $I$ is impossible if
+$sagk\ne0$ at $p$; \Bst, \Sst, \Szero\ that $s\equiv0$ near $p$ (and $g\equiv 0$ near $p$, for \Szero) forces
+$\partial_x\partial_yu_x=\partial_x\partial_zu_x=0$ at $p$; \Rst\ that $g\equiv0$ near $p$ and $s(p)\neq0$ force the
+equation~\eqref{eq:ODE} at $p$. Nothing else about the statements is used. In particular any other finite statement
+with the same consequences for solutions would do, for instance one with fewer or more line conditions, or one in the
+$\chi$-only formulation below.
+\end{remark}
+
+\begin{remark}[real versus complex]\label{rem:complex}
+The statements are about real jets, and they are false over $\C$: there are complex invariant jets violating them on
+loci without real points. Known ones: the quadric $(a^2+2)^2s^2+4(a^2+1)t^2=0$ on which the transfer rank of the jet
+equations drops (\lane{M18}, Lemma~2); for \Rst\ and for \Bst\ at $a=0$, second jets with $4h^2+k^2=0$ (\lane{M22},
+\lane{M24}, cluster computations; Section~\ref{sec:evidence}). A certificate by Gr\"obner bases therefore needs such
+sums of squares as guards (denominators), or must be real-algebraic.
+\end{remark}
+
+\begin{remark}[guard loci]\label{rem:guards}
+A computation with symbolic parameters decides a statement only off the zero sets of the polynomials it has divided
+by or declared invertible (``guards''). A guard that cannot vanish identically along the line of a solution with the
+relevant properties is harmless, because the statements are used at the points of a dense subset of an interval and the
+conclusions are closed conditions; this is why the stratum $a=0$ is absent from \PG, \Bst, \Sst, \Szero: on a line
+with $a\equiv0$ the flux function is constant. A guard that \emph{can} vanish identically along a line (such as $h$,
+or a pivot polynomial of a parametric elimination) defines a new line condition, and the statement has to be proved on
+that locus as well, with the additional line condition imposed. \Ust\ is the instance $h\equiv0$ of this for \PG; for
+\Sst, \Szero, \Rst\ the locus $h=0$ is part of the statement.
+\end{remark}
+
+\subsection{The \texorpdfstring{$\chi$}{chi}-only formulation and its relation to jets}\label{sec:chionly}
+On $\{W\ne0\}$ the witness is determined by $\chi$ (Lemma~\ref{lem:unique}), so $\sysE$ can be written as a system for
+$\chi$ alone. Put
+\[
+ T:=\det(\grad F,\grad G,\grad H),\qquad D:=\grad W\cdot(\grad F\times\grad G),\qquad
+ \uu^\chi:=\frac{\grad F\times\grad G}{W}.
+\]
+$T$ and $D$ are differential polynomials of order $4$ in $\chi$; $T=0$ alone is the ``surface-free'' test of weak
+quasisymmetry.
+
+\begin{proposition}[\lane{M25}, Lemma~1, and its version for jets]\label{prop:chionly}
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+\item Let $\chi$ be harmonic on an open set where $W\neq0$. Then $\B=\grad\chi$ has a normalised witness there if and
+ only if $T=0$ and $D=0$; the witness is $\uu^\chi$.
+\item Let $(\chi,\uu)$ be a stage-$L$ jet, $L\ge4$, real or complex, with $W(0)\neq0$. Then, as formal power series,
+ \[
+ [T]_d=[D]_d=0\quad(d\le L-4),\qquad [\uu]_d=[\uu^\chi]_d\quad(d\le L-3).
+ \]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) Necessity: $\uu(F)=\uu(G)=\uu(H)=0$ (Corollary~\ref{cor:uF}) and $\uu\neq0$ give $T=0$;
+$\grad F\times\grad G=W\uu$ (Lemma~\ref{lem:unique}) is divergence-free, so $0=\uu(W)+W\dv\uu=\uu(W)$ and
+$D=W\,\uu(W)=0$. Sufficiency: let $\uu=\uu^\chi$. Then $\uu\cdot\B=1$, $\uu(F)=\uu(G)=0$, $\uu(H)=T/W=0$. By
+Lemma~\ref{lem:id}\,(e), $[\uu,\B](F)=\uu(G)-\B(\uu(F))=0$ and $[\uu,\B](G)=\uu(H)-\B(\uu(G))=0$; the common kernel
+of $dF$, $dG$ is spanned by $\uu$, so $[\uu,\B]=\nu\uu$, and $\nu=\B\cdot[\uu,\B]=\uu(F)-\B(\uu\cdot\B)=0$ by
+Lemma~\ref{lem:id}\,(a). Finally $\dv\uu=-\grad W\cdot(\grad F\times\grad G)/W^2=-D/W^2=0$.
+
+(b) Write $f=\Ord_d$ if $[f]_j=0$ for all $j<d$. By definition of a jet,
+$\vec E_1:=[\uu,\B]=\Ord_{L-1}$, $E_2:=\uu\cdot\B-1=\Ord_L$, $E_3:=\dv\uu=\Ord_{L-1}$, and $\B=\grad\chi$ is exactly
+curl- and divergence-free. The identities of Lemma~\ref{lem:id} hold for polynomials, so
+\[
+ \uu(F)=\B(E_2)+\B\cdot\vec E_1=\Ord_{L-1},\quad
+ \uu(G)=\B(\uu(F))+\vec E_1(F)=\Ord_{L-2},\quad
+ \uu(H)=\B(\uu(G))+\vec E_1(G)=\Ord_{L-3}.
+\]
+With $\vec n=\grad F\times\grad G$, the vector identity of Lemma~\ref{lem:unique} gives
+$(1+E_2)\vec n-W\uu=\B\times\big(\grad G\,\uu(F)-\grad F\,\uu(G)\big)=\Ord_{L-2}$, so $\vec R:=\vec n-W\uu=\Ord_{L-2}$,
+and $\uu-\uu^\chi=-\vec R/W=\Ord_{L-2}$ because $W(0)\neq0$. Then $T=\grad H\cdot\vec n=W\uu(H)+\grad H\cdot\vec R=\Ord_{L-3}$.
+Since $\dv\vec n=0$: $0=\uu(W)+WE_3+\dv\vec R$, so $\uu(W)=\Ord_{L-3}$ and
+$D=\grad W\cdot\vec n=W\uu(W)+\grad W\cdot\vec R=\Ord_{L-3}$.
+\end{proof}
+\begin{definition}\label{def:chijet}
+A \emph{$\chi$-only stage-$L$ jet} is a harmonic polynomial $\chi$ of degree $\le L$ with $\chi(0)=0$, $W(0)\neq0$ and
+$[T]_d=[D]_d=0$ for $d\le L-4$ (these coefficients depend on the $L$-jet of $\chi$ only). Its witness jet is
+$\uu^\chi$ truncated at degree $L-3$. (This is what \lane{M25} calls ``nominal stage $L$''.)
+\end{definition}
+\begin{corollary}\label{cor:chionly}
+For each of the statements \PG, \Ust, \Sst, the analogous statement about real $\sigma$-odd $\chi$-only stage-$L$ jets
+in normal form (with $a,r,t,s,\alpha_y,\alpha_z$ and the strain line conditions computed from the witness jet
+$\uu^\chi$, to the orders available, at most those of Definition~\ref{def:linecond}) implies the statement itself at
+stage $L$.
+\end{corollary}
+\begin{proof}
+By Proposition~\ref{prop:chionly}\,(b) an invariant stage-$L$ jet $(\chi,\uu)$ with $W(0)=2kg\neq0$ yields the
+$\chi$-only stage-$L$ jet $\chi$, and $\uu$ agrees with $\uu^\chi$ through degree $L-3$; the quantities
+$a,r,t,\alpha_y,\alpha_z$ are coefficients of $\uu$ of degree $\le2\le L-3$, and $[x^j]\varsigma$ involves $\uu$ up to
+degree $j+1$. So the hypotheses of the statement for $(\chi,\uu)$ imply those of the $\chi$-only statement for $\chi$,
+and the conclusions coincide.
+\end{proof}
+The converse implication is not claimed (and not needed): a $\chi$-only stage-$L$ jet determines $\uu$ only through
+degree $L-3$, and the two missing levels of $\uu$ carry further conditions in Definition~\ref{def:jet}. The structure of
+the $\chi$-only system along the line (\lane{M25}) is summarised in Appendix~\ref{app:linesys}.
+
+\section{The theorems}\label{sec:theorems}
+
+\begin{theorem}[local alternative; \lane{M24} Theorem~0, \lane{M25} Theorem~L]\label{thm:0}
+Assume \PG, \Ust, \Sst, \Szero\ and \Rst. In the setting $(\Sigma)$ (Section~\ref{sec:setting}) with $\uu\in C^\infty(N)$,
+suppose that $F$ is not constant on $I$ and that $\uu\times\B\neq0$ at some point of $I$. Then one of the following
+holds.
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item There is a Killing field $\K$ which is a normalised witness of $\B$ on $N$, and $\uu=\K$ on the closure in $N$
+ of $\{W\neq0\}$.
+\item $\B$ is a helicoid field~\eqref{eq:hel} on $N$; in particular $G\equiv0$ and $W\equiv0$ on $N$.
+\end{enumerate}
+If $W\not\equiv0$ on $I$, alternative {\rm(i)} holds, and only \PG, \Ust, \Sst\ are needed. If $\uu$ is real-analytic,
+alternative {\rm(i)} can be replaced by: $\uu$ is a Killing field on $N$.
+\end{theorem}
+\begin{proof}
+The functions $b,k,h,g$ and $W|_I=2kgb^6$ are real-analytic on $I$, and $k\not\equiv0$. The set
+$I_a=\{x\in I:a(x)\neq0\}$ is open and non-empty.
+
+\emph{Case A: $W\not\equiv0$ on $I$.} The zeros of $W|_I$ are isolated, so there is an open interval $J\subset I_a$ on
+which $W\neq0$, hence $k\neq0$, $g\ne0$. Near $J$ the witness is analytic (Lemma~\ref{lem:unique}), so $s$ and $a$ are
+analytic on $J$. Suppose $s\not\equiv0$ on $J$. If $h\not\equiv0$ on $J$, there is $p\in J$ with $s\,a\,h\,g\,k\neq0$,
+and the stage-$L$ jet at $p$ (Lemma~\ref{lem:jets}) contradicts \PG${}_L$. If $h\equiv0$ on $J$, take $p\in J$ with
+$s(p)\neq0$: its stage-$L$ jet has constant direction of $\B$ along the line (Lemma~\ref{lem:linecond}) and
+$s\,a\,g\,k\neq0$, contradicting \Ust${}_L$. Hence $s\equiv0$ on $J$. Then for every $p\in J$ the stage-$L$ jet has
+zero strain along the line and $akg\neq0$, so by \Sst${}_L$: $\partial_x\partial_yu_x=\partial_x\partial_zu_x=0$ at
+$p$ (these two numbers are $\alpha_y,\alpha_z$ up to the normal form transformation, which acts on them by an
+invertible linear map). By Proposition~\ref{prop:base}\,(c), $S_{\uu}=\Ord(\rho^2)$ on $J$, and
+Proposition~\ref{prop:smoothK}, applied with the segment $J$, gives (i). If $\uu$ is analytic,
+Corollary~\ref{cor:killing} gives that $\uu$ is Killing on $N$.
+
+\emph{Case B: $W\equiv0$ on $I$.} Then $kg\equiv0$ and, $g$ being analytic and $k\not\equiv0$, $g\equiv0$ on $I$. Choose
+an open interval $J\subset I_a$ on which $k\neq0$. If $s\not\equiv0$ on $J$, shrink $J$ so that $s\neq0$ on $J$;
+Proposition~\ref{prop:R2} (with $J$ in place of $I$) gives (ii). If $s\equiv0$ on $J$, then for every $p\in J$ the
+stage-$L$ jet has zero strain along the line, $W=0$ along the line and $ak\neq0$; by \Szero${}_L$,
+$\alpha_y=\alpha_z=0$ at $p$, and (i) follows as in Case A.
+\end{proof}
+
+\begin{theorem}[elliptic axis]\label{thm:A}
+Let $\Gamma\subset\R^3$ be an embedded closed $C^2$ curve, $N$ an open neighbourhood of $\Gamma$, and $\sigma$ the
+rotation by $\pi$ about a line $l$, with $\sigma(N)=N$ and $\sigma(\Gamma)=\Gamma$. Suppose:
+\begin{enumerate}[label=(A\arabic*),leftmargin=3em]
+\item $\B$ is a vacuum field on $N$ ($\curl\B=0$, $\dv\B=0$), stellarator-symmetric about $l$: $\sigma_*\B=-\B$;
+\item $\uu\in C^2(N)$ is a normalised witness: $\dv\uu=0$, $[\uu,\B]=0$, $\uu\cdot\B=1$;
+\item $\Gamma$ is a closed axis: $\B\neq0$ and $\B$ is tangent on $\Gamma$, and $\uu\times\B=0$ on $\Gamma$;
+\item the transverse Hessian of the flux function $\psi$ ($\grad\psi=\B\times\uu$) is definite at every point of
+ $\Gamma$.
+\end{enumerate}
+If \PG, \Ust\ and \Sst\ hold, these hypotheses are contradictory: no such field exists.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:A}, $\uu=\B/F_0$ on $\Gamma$, and by Lemma~\ref{lem:N}, $W\neq0$ on $\Gamma$. Let $N_0$ be the
+connected component of $\{W\neq0\}$ that contains $\Gamma$; it is open and $\sigma$-invariant ($W\circ\sigma=W$,
+$\sigma(\Gamma)=\Gamma$). On $N_0$ the witness is real-analytic and anti-invariant (Lemma~\ref{lem:unique}). By
+Lemma~\ref{lem:stell}\,(d) there is $x_0\in\Gamma\cap l$, and $l\perp\Gamma$ at $x_0$. Let $I$ be the connected
+component of $l\cap N_0$ containing $x_0$. Then $(N_0,I)$ is in the setting $(\Sigma)$ ($\B\ne0$ on $I$ since
+$W\neq0$). $F$ is not constant on $I$: $\grad F(x_0)\neq0$ (Lemma~\ref{lem:A}) is parallel to $l$
+(Lemma~\ref{lem:stell}\,(a)). $\uu\times\B\not\equiv0$ on $I$: otherwise $\grad\psi=0$ and $\psi$ is constant on $I$,
+but $I$ lies in the normal plane of $\Gamma$ at $x_0$, in which $\psi$ has a strict local extremum at $x_0$ by (A4).
+Since $W\neq0$ on $I$, Theorem~\ref{thm:0} gives a Killing field $\K$ with $\uu=\K$ on the closure of $\{W\ne0\}$ in
+$N_0$, which is $N_0$. So $\uu$ is a Killing field on the neighbourhood $N_0$ of $\Gamma$, and by Lemma~\ref{lem:K}
+the axis is not elliptic, contradicting (A4).
+\end{proof}
+
+\begin{theorem}[degenerate axis allowed]\label{thm:B}
+Let $\Gamma$, $N$, $\sigma$, $l$ be as in Theorem~\ref{thm:A}, with $N$ connected. Suppose {\rm(A1)}, {\rm(A3)} and
+\begin{enumerate}[label=(B\arabic*),leftmargin=3em]
+\setcounter{enumi}{1}
+\item $\uu\in C^\infty(N)$ is a normalised witness;
+\setcounter{enumi}{3}
+\item the flux surfaces are regular and nested about $\Gamma$: $\psi\neq\psi(\Gamma)$ and $\grad\psi\neq0$ on
+ $N\setminus\Gamma$.
+\end{enumerate}
+If \PG, \Ust, \Sst, \Szero\ and \Rst\ hold, these hypotheses are contradictory.
+
+The same is true if {\rm(B2)}, {\rm(B4)} are replaced by: {\rm(B2$'$)} $\uu$ is a real-analytic normalised witness on
+$N$ with $\sigma_*\uu=-\uu$, and {\rm(B4$'$)} $\Gamma$ is a strict local extremum set of $\psi$
+(\lane{M24}'s Theorem~2).
+\end{theorem}
+\begin{proof}
+\emph{First version.} By Lemma~\ref{lem:rank}, $W\not\equiv0$ on $N$; $W$ is analytic and $N$ connected, so $\{W\neq0\}$
+is dense in $N$, and $\sigma_*\uu=-\uu$ on $N$ by Lemma~\ref{lem:unique}\,(c). Let $x_0\in\Gamma\cap l$ and $I$ an open
+interval of $l\cap N$ around $x_0$ on which $\B\neq0$: the setting $(\Sigma)$. As in the proof of Theorem~\ref{thm:A},
+$F$ is not constant on $I$ and $\uu\times\B\not\equiv0$ on $I$ (by (B4) and Remark~\ref{rem:tori}\,(iii)). By
+Theorem~\ref{thm:0} either $\B$ is a helicoid field, so $W\equiv0$ on $N$, contradicting Lemma~\ref{lem:rank}; or
+$\uu=\K$ on the closure of $\{W\neq0\}$, which is $N$, and then Lemma~\ref{lem:K} contradicts (B4).
+
+\emph{Second version.} The setting $(\Sigma)$ holds on $(N,I)$ as before, with $\uu$ analytic. By Theorem~\ref{thm:0},
+either $\uu$ is a Killing field on $N$, contradicting (B4$'$) by Lemma~\ref{lem:K}; or
+$\B=(d/R)\,\vec e_\phi+c\,\vec e_Z$ in cylindrical coordinates about a line $A$, $d\neq0$. In the second case
+$\Gamma$ is a closed field line, so $c=0$ (otherwise $Z$ is strictly monotone along the field lines) and $\Gamma$ is a
+circle $R=R_0$, $Z=Z_0$. Then $F=d^2/R^2$, and $\uu(F)=0$ gives $\uu\cdot\vec e_R=0$, so
+$\grad\psi=\B\times\uu=(d/R)\,u_Z\,\vec e_R$: on a tubular neighbourhood of $\Gamma$, $\psi$ is a function of $R$
+alone, so $\psi=\psi(\Gamma)$ on a piece of the cylinder $R=R_0$, which contains points off $\Gamma$. This contradicts
+(B4$'$).
+\end{proof}
+
+\begin{corollary}[in terms of the symmetry-field definition]\label{cor:C}
+Let $\Gamma$, $N$, $\sigma$, $l$ be as in Theorem~\ref{thm:B}, $\B$ a vacuum field on $N$ with $\sigma_*\B=-\B$,
+$\B\neq0$ tangent to $\Gamma$. Let $\psi\in C^\infty(N)$ with $\grad\psi=0$ on $\Gamma$, $\grad\psi\ne0$ and
+$\psi\neq\psi(\Gamma)$ on $N\setminus\Gamma$, and let $\uu\in C^\infty(N)$ be a weak witness for $(\B,\psi)$
+(Definition~\ref{def:weak}) such that
+\begin{enumerate}[label=(C\arabic*),leftmargin=3em]
+\item $C=\uu\cdot\B$ is constant on each flux surface $\{\psi=c\}$ (automatic if the flux surfaces on which a field line
+ is dense are dense), and
+\item either the transverse Hessian of $\psi$ is definite on $\Gamma$, or $C\neq0$ on $\Gamma$.
+\end{enumerate}
+If \PG, \Ust, \Sst, \Szero\ and \Rst\ hold, no such field exists. In the first case of {\rm(C2)}, \PG, \Ust, \Sst\ suffice.
+\end{corollary}
+\begin{proof}
+In the first case of (C2), $C\neq0$ on $\Gamma$ by Lemma~\ref{lem:Cnonzero}. Replace $N$ by a connected
+$\sigma$-invariant neighbourhood of $\Gamma$ on which $C\neq0$ and the level sets of $\psi$ are connected
+(Remark~\ref{rem:tori}). By Lemma~\ref{lem:norm}, $\uu(C)=0$ and $\tilde\uu=\uu/C$ is a smooth normalised witness with
+$\tilde\uu\times\B=0$ on $\Gamma$ and $\grad\tilde\psi=\B\times\tilde\uu=\grad\psi/C$. So $\grad\tilde\psi\ne0$ off
+$\Gamma$; $\tilde\psi$ is single-valued near $\Gamma$ (Definition~\ref{def:axis}\,(a)), constant on the level sets of
+$\psi$ and strictly monotone as a function of $\psi$ ($C$ is a function of $\psi$ of constant sign), so
+$\tilde\psi\neq\tilde\psi(\Gamma)$ off $\Gamma$. Thus (A1), (A3), (B2), (B4) hold for $(\B,\tilde\uu)$, and
+Theorem~\ref{thm:B} applies. In the first case of (C2) the transverse Hessian of $\tilde\psi$ on $\Gamma$ is that of
+$\psi$ divided by the constant $C|_\Gamma$, hence definite, and Theorem~\ref{thm:A} applies.
+\end{proof}
+\begin{remark}[Boozer form]\label{rem:boozercor}
+By Proposition~\ref{prop:boozer} and Remark~\ref{rem:boozer}, a vacuum field that is quasisymmetric in the Boozer sense
+with helicity $(M,N)$, $M\neq0$, $\iota\not\equiv N/M$, is covered by Corollary~\ref{cor:C} with
+$\psi=\int(\iota M-N)\,d\psi_t$ and $C=MG_0$, provided the field $\uu=N\vec e_\vartheta+M\vec e_\varphi$ extends
+smoothly to the axis and $\psi$ has no critical points off the axis (i.e.\ $\iota\neq N/M$ off the axis) --- or, if
+$\iota=N/M$ on isolated surfaces, provided the theorem is applied inside the first such surface. The first case of (C2)
+is: elliptic axis with $\iota(0)\neq N/M$.
+\end{remark}
 

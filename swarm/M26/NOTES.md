@@ -1,6 +1,6 @@
 # M26 notes: the stellarator-symmetric vacuum theorem, written out and audited
 
-**Status (16 Nov, ~12:30):** dependency graph v1 below; audit findings A1-A4; independent checks c01-c05 written and
+**Status (16 Nov, ~14:00):** dependency graph v1 below; audit findings A1-A4; independent checks c01-c05 ALL OK (logs `checks/out/`); LaTeX document: Sections 1-10 written and compiling (definitions, identities, reduction, axis lemmas, symmetry line, zero strain, dG = 0, finite statements + chi-only reduction, Theorems 0, A, B, Cor C); to write: evidence tables (Sec. 11), not proved (12), audit (13), appendices, pressure part.
 ALL OK (logs `checks/out/`); LaTeX document: Sections 1-5 written (intro, definitions, identities, reduction from the
 usual definitions, axis lemmas incl. a self-contained rank-two lemma); Sections 6-13 and appendices to write.
 
