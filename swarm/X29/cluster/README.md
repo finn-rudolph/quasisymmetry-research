@@ -187,3 +187,14 @@ X29_CLUSTER_SECONDS=20 bash swarm/X29/cluster/run_msolve.sh smoke
 
 The expected complete answer is the unit basis and exit zero. This
 validates transport and execution only, and has no research meaning.
+
+Root end-to-end check completed successfully: the supplied two-equation
+unit fixture was prepared into exact chunks, compiled/launched through
+`run_msolve.sh` on local cores0-5 with the4GB default, and returned
+`[1]` at characteristic32003. The wrapper recorded returncode0 and
+saved both bounded log and answer chunks. Artifacts:
+`results/smoke_unit_checked.*` and `../runs/cluster_smoke_driver.txt`.
+The launcher now also records setup failures, rejects reused result tags,
+forwards cancellation through timeout, reaps the driver, confines compiler
+TMPDIR to this directory, and enforces local cores0-5. Independent source
+review is `../cluster_review.md`. No external cluster computation ran.

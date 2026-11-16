@@ -1,0 +1,1 @@
+{"manifest": "swarm/X29/cluster/inputs/smoke_unit.manifest.json", "bytes": 21, "parts": 1, "equations": 2, "variables": 1}

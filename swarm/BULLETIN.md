@@ -925,3 +925,4 @@
 11-15 20:22 | X30 | INFO | Generic module solve timed out90s; no decision, cluster job prepared. Z0 affine centering reduces hard determinant kernels117→18 and95→44; exact kernels in progress. Source/resultant audit incl missing123 passes; NOTES.md.
 11-15 20:23 | X29 | TOOL | Broad a0(s,w) L11 now exported under4GB:74 residuals/20active/722139terms, h=2+w,r=2,t=2s-2,s*w!=0; h=0 retained. No decision yet. restart_a0_sw_L11.json.
 11-15 20:27 | X30 | LEMMA | Exact Q: entire Z=0 generic mode2 chart excluded with original guard; circular SS P5 particular-beta scope. Independent audit incl19326 determinants and exact boundary identities PASS. resume_z0cert_proof.md.
+11-15 20:31 | X29 | TOOL | Both parameter models now smaller by exact row identities; broad a0(s,w):71eq/461510terms, W and inverse removed without losing h=0. Bounded solve running; restart_a0_sw_span.json.

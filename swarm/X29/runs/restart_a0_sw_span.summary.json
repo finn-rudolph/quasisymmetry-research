@@ -1,0 +1,10 @@
+{
+  "model": "swarm/X29/runs/restart_a0_sw_span.json",
+  "field": 32003,
+  "input_equations": 76,
+  "output_equations": 71,
+  "input_terms": 722143,
+  "output_terms": 461510,
+  "affine_pivots": 0,
+  "stopping_reason": "no protected-safe constant-affine pivot"
+}

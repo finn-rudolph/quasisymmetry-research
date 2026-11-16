@@ -1,0 +1,8 @@
+{
+  "model": "swarm/X29/runs/restart_a0_sw_rank_compact.json",
+  "variables": 19,
+  "equations": 76,
+  "terms": 722143,
+  "all_original_pullbacks_retained_or_zero": true,
+  "literal_ideal_consequence_verified": true
+}

@@ -1,0 +1,19 @@
+{
+  "command": [
+    "msolve",
+    "-f",
+    "/proc/self/fd/3",
+    "-o",
+    "swarm/X29/runs/restart_generic_s_span_msolve_p32003_slice0_pairs500_reduced.answer.txt",
+    "-t",
+    "4",
+    "-v",
+    "2",
+    "-g",
+    "1",
+    "-m",
+    "500"
+  ],
+  "returncode": 124,
+  "seconds": 180.1034450531006
+}

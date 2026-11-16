@@ -1,0 +1,196 @@
+{
+  "prime": 32003,
+  "stage": 0,
+  "variables": [
+    "s",
+    "iv_s"
+  ],
+  "ranktwo": "s",
+  "invariant_chart": {
+    "independent_low_coordinates": [
+      "s"
+    ],
+    "low_parameter_names": [
+      "s"
+    ],
+    "inverse_relations": [
+      "s*iv_s=1"
+    ]
+  },
+  "fixture_note": "Artificial transport test only. Elimination gives x=s,y=-s^2,s^4-s=0,s*iv_s=1.",
+  "equations": [
+    "s^4 + 32002*s",
+    "s*iv_s + 32002"
+  ],
+  "compaction": {
+    "kind": "exact scalar rowspace and protected constant-affine substitutions",
+    "source": "swarm/X29/restart_span_smoke.json",
+    "source_equations_sha256": "06bbbfd0e3e4a78f33de92c91390db21c414366898a943659163e665294fd00e",
+    "input_equations": 4,
+    "output_equations": 2,
+    "field": 32003,
+    "input_terms": 10,
+    "output_terms": 4,
+    "original_variables": [
+      "x",
+      "y",
+      "s",
+      "iv_s"
+    ],
+    "protected_coordinates": [
+      "iv_s",
+      "s"
+    ],
+    "low_parameters_unchanged": true,
+    "no_new_guards": true,
+    "eliminated_variables": [
+      "y",
+      "x"
+    ],
+    "pivots": [
+      {
+        "round": 0,
+        "variable": "y",
+        "coefficient": "1",
+        "pivot_row": 0,
+        "verified_row_combination": [
+          "1",
+          "0",
+          "0",
+          "0"
+        ],
+        "pivot_polynomial": "x^2 + y",
+        "rhs": "32002*x^2",
+        "rhs_terms": 1
+      },
+      {
+        "round": 1,
+        "variable": "x",
+        "coefficient": "1",
+        "pivot_row": 2,
+        "verified_row_combination": [
+          "1",
+          "0",
+          "0"
+        ],
+        "pivot_polynomial": "x + 32002*s",
+        "rhs": "s",
+        "rhs_terms": 1
+      }
+    ],
+    "reconstruction": {
+      "x": "s",
+      "y": "32002*s^2",
+      "s": "s",
+      "iv_s": "iv_s"
+    },
+    "rowspace_rounds": [
+      {
+        "input_rows": 4,
+        "columns": 7,
+        "input_terms": 10,
+        "output_rank": 4,
+        "rref_terms": 8,
+        "augmented_cells": 44,
+        "estimated_peak_bytes": 268440032,
+        "transformation": [
+          [
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "32002",
+            "1",
+            "0",
+            "0"
+          ]
+        ],
+        "transformation_determinant": "1",
+        "all_polynomial_row_identities_verified": true,
+        "seconds": 0.00018858909606933594,
+        "round": 0,
+        "action": "apply discovered affine pivot to original sparse equations",
+        "selected_pivot_row": 0,
+        "terms_after_substitution": 6
+      },
+      {
+        "input_rows": 3,
+        "columns": 5,
+        "input_terms": 6,
+        "output_rank": 3,
+        "rref_terms": 6,
+        "augmented_cells": 24,
+        "estimated_peak_bytes": 268438208,
+        "transformation": [
+          [
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "0",
+            "0"
+          ]
+        ],
+        "transformation_determinant": "1",
+        "all_polynomial_row_identities_verified": true,
+        "seconds": 6.842613220214844e-05,
+        "round": 1,
+        "action": "apply discovered affine pivot to original sparse equations",
+        "selected_pivot_row": 2,
+        "terms_after_substitution": 4
+      },
+      {
+        "input_rows": 2,
+        "columns": 4,
+        "input_terms": 4,
+        "output_rank": 2,
+        "rref_terms": 4,
+        "augmented_cells": 12,
+        "estimated_peak_bytes": 268437216,
+        "transformation": [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "transformation_determinant": "1",
+        "all_polynomial_row_identities_verified": true,
+        "seconds": 4.57763671875e-05,
+        "round": 2,
+        "action": "keep original sparse equations; RREF did not help"
+      }
+    ],
+    "omitted_absent_coordinates": [
+      "x",
+      "y"
+    ],
+    "dimension_note": "Absent unconstrained coordinates are omitted free factors; pivot-eliminated coordinates are recovered from reconstruction. No full-jet dimension is asserted.",
+    "stopping_reason": "no protected-safe constant-affine pivot",
+    "interpretation": "Equivalent ideal after displayed graph substitutions; coefficient field unchanged; no existence claim"
+  }
+}

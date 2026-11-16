@@ -1,0 +1,3 @@
+swarm/X29/cluster/inputs/smoke_unit.ms.part0000.txt: OK
+swarm/X29/cluster/inputs/smoke_unit.parts.list: OK
+msolve rc=0, elapsed=0.010, log_parts=1, answer_parts=1

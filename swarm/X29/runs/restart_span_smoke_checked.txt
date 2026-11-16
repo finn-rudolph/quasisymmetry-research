@@ -1,0 +1,15 @@
+{"phase": "rowspace_allocation", "rows": 4, "columns": 7, "augmented_cells": 44, "input_terms": 10, "estimated_peak_bytes": 268440032}
+{"round": 0, "pivot": "y", "rhs_terms": 1, "remaining_equations": 3, "remaining_terms": 6}
+{"phase": "rowspace_allocation", "rows": 3, "columns": 5, "augmented_cells": 24, "input_terms": 6, "estimated_peak_bytes": 268438208}
+{"round": 1, "pivot": "x", "rhs_terms": 1, "remaining_equations": 2, "remaining_terms": 4}
+{"phase": "rowspace_allocation", "rows": 2, "columns": 4, "augmented_cells": 12, "input_terms": 4, "estimated_peak_bytes": 268437216}
+{
+  "model": "swarm/X29/runs/restart_span_smoke_checked.json",
+  "field": 32003,
+  "input_equations": 4,
+  "output_equations": 2,
+  "input_terms": 10,
+  "output_terms": 4,
+  "affine_pivots": 2,
+  "stopping_reason": "no protected-safe constant-affine pivot"
+}

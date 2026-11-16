@@ -1,0 +1,44 @@
+[
+  {
+    "prime": 0,
+    "result": "PASS",
+    "output_equations": [
+      "5*w*iv_w - 5",
+      "7*w*iv_w - 7",
+      "s*iv_s - 1",
+      "w*iv_w + x^2 + s"
+    ],
+    "guards": [
+      "s*iv_s=1",
+      "w*iv_w=1"
+    ]
+  },
+  {
+    "prime": 32003,
+    "result": "PASS",
+    "output_equations": [
+      "5*w*iv_w + 31998",
+      "7*w*iv_w + 31996",
+      "s*iv_s + 32002",
+      "w*iv_w + x^2 + s"
+    ],
+    "guards": [
+      "s*iv_s=1",
+      "w*iv_w=1"
+    ]
+  },
+  {
+    "prime": 32009,
+    "result": "PASS",
+    "output_equations": [
+      "5*w*iv_w + 32004",
+      "7*w*iv_w + 32002",
+      "s*iv_s + 32008",
+      "w*iv_w + x^2 + s"
+    ],
+    "guards": [
+      "s*iv_s=1",
+      "w*iv_w=1"
+    ]
+  }
+]

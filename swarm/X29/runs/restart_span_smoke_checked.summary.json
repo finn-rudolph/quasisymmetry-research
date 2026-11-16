@@ -1,0 +1,10 @@
+{
+  "model": "swarm/X29/runs/restart_span_smoke_checked.json",
+  "field": 32003,
+  "input_equations": 4,
+  "output_equations": 2,
+  "input_terms": 10,
+  "output_terms": 4,
+  "affine_pivots": 2,
+  "stopping_reason": "no protected-safe constant-affine pivot"
+}

@@ -1,0 +1,11 @@
+{"phase": "rowspace_allocation", "rows": 41, "columns": 20463, "augmented_cells": 840664, "input_terms": 345842, "estimated_peak_bytes": 388665584}
+{
+  "model": "swarm/X29/runs/restart_generic_s_span.json",
+  "field": 32003,
+  "input_equations": 41,
+  "output_equations": 37,
+  "input_terms": 345842,
+  "output_terms": 229159,
+  "affine_pivots": 0,
+  "stopping_reason": "no protected-safe constant-affine pivot"
+}

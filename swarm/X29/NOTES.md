@@ -353,3 +353,23 @@ NOsolvabilityconclusion. restart_a0_sw_L11.json+chunks. Helperpreparing
 safeW=4w/iW=iw/4 finalcompaction with explicitideal-consequence identity.
 Nextserialqueue: tinyspan+clusterfixturechecks; genericfinalspanreduce;
 broadfinalrankcompact+boundedGB; h0exactQfiberbuild+boundedcertificate.
+
+Cluster end-to-end tinyunit smoke PASSED: return0, [1], boundedanswer/log
+chunks; rootfixedcancellation, reusedtag, localcores, ownTMPDIR issues
+from independentreview. No externaljob. Genericfinal exactrowspace
+reduction PASSED:41->37eq,345842->229159terms,noaffinepivot,
+verifiedinvertibleT andallpolynomialidentities. Nowsoleheavy session41531
+runs thisreducedgenericline msolve p32003,-m500,180s;
+restart_generic_s_span_solve.txt. Helper ready restart_rank_compact.py:
+W=4w,iW=iw/4 via explicitidealconsequence, preserves s,w; notrunyet.
+Aftergeneric ends: rankcompactselftest+actualbroad; h0Qbuild; boundedGB
+and lift probes; preparebroadclusterchunks. No new mathematicalexclusion.
+
+Generic reducedGB session41531 ENDED timeout180s (rc124), no basis.
+Targeted broad W/iW compaction PASSED exactsourceconsequence and all
+pullbacks: removes2graphcoordinates, s,w unchanged. Further exactspan
+reduction 76->71eq and722143->461510terms, noaffinepivot. Independent
+selftestQ/32003/32009 passes. Solecurrentheavyjob session74614:
+restart_a0_sw_span.json msolvep32003,-m250,180s;
+log restart_a0_sw_span_solve.txt. Next h0Qfiberbuild/certificate attempt;
+cluster input preparation for completed reducedmodels; final evidenceaudit.

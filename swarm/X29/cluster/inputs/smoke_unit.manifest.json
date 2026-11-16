@@ -1,0 +1,24 @@
+{
+  "model": "swarm/X29/cluster/smoke_model.json",
+  "source_model_files": {
+    "swarm/X29/cluster/smoke_model.json": "3e931684b41e47db5f98641a8f616292ecd1b2b001515804c5ca06670208661e"
+  },
+  "original_equation_list_sha256": "09589e3d3f3f10e489c9260e4b087d18a816b80dd202ad14b09fea67b5f2336e",
+  "source_characteristic": 32003,
+  "solver_characteristic": 32003,
+  "explicit_rational_reduction": false,
+  "variables": [
+    "x"
+  ],
+  "equations": 2,
+  "bytes": 21,
+  "expanded_msolve_sha256": "95a37fddec4a831846627c4f5e1ee65db4411b291ae1bb23da73e4076251c907",
+  "input_parts": [
+    "swarm/X29/cluster/inputs/smoke_unit.ms.part0000.txt"
+  ],
+  "physical_low_map": null,
+  "inverse_relations": null,
+  "final_condition_scope": null,
+  "no_additional_slicing": true,
+  "interpretation": "The exact input ideal only; finite characteristic is not Q."
+}
