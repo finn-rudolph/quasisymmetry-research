@@ -1,0 +1,8 @@
+#Leading ideal data
+#---
+#field characteristic: 32003
+#variable order:       k5_1, k4_2, k4_3, k4_4, k4_5, k4_6, k4_9, k4_10, satW, satG, satH, satChart
+#monomial order:       graded reverse lexicographical
+#length of basis:      1 element
+#---
+[1]:

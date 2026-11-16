@@ -1,0 +1,3 @@
+EXPORTED /home/d92/Code/mhd/swarm/X33/runs/pressure_on_divisor_Q.json
+CONSTANT_PIVOT_ROWS [5, 6, 7, 13, 14, 15, 16, 17, 18] SECONDS 0.241
+[sw] 10 min since your last sync: update swarm/X33/NOTES.md, then run  swarm/sw sync X33 <TAG> "..."

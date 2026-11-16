@@ -1,0 +1,154 @@
+{
+  "format": "X33 completed pressure column modulo late-tail images on L=0 v1",
+  "field": "Q",
+  "branch": "k3_6=4*k3_7+42",
+  "physical_guard": "-16*k3_7-120 != 0",
+  "variables": [
+    "k3_1",
+    "k3_2",
+    "k3_3",
+    "k3_4",
+    "k3_5",
+    "k3_6",
+    "k3_7",
+    "k3_8",
+    "k3_9"
+  ],
+  "five_minor": "-2934167574675456000",
+  "selected_rows": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "selected_columns": [
+    0,
+    1,
+    3,
+    4,
+    6
+  ],
+  "quotient_rows": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+  ],
+  "pressure_numerators": [
+    "-23859960324890296320000",
+    "-13255533513827942400000",
+    "-1656941689228492800000",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "-4241770724424941568000",
+    "2651106702765588480000",
+    "3534808937020784640000",
+    "1325553351382794240000",
+    "265110670276558848000",
+    "22092555856379904000"
+  ],
+  "pressure_column": [
+    "138240/17",
+    "76800/17",
+    "9600/17",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "24576/17",
+    "-15360/17",
+    "-20480/17",
+    "-7680/17",
+    "-1536/17",
+    "-128/17"
+  ],
+  "nonzero_constant_rows": [
+    5,
+    6,
+    7,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+  ],
+  "all_M8_columns_annihilated_exactly": true,
+  "augmented_rank_six_everywhere_certified": true,
+  "gcd_of_nonzero_numerators": "1",
+  "factors": [
+    {
+      "row": 5,
+      "factorization": "-23859960324890296320000"
+    },
+    {
+      "row": 6,
+      "factorization": "-13255533513827942400000"
+    },
+    {
+      "row": 7,
+      "factorization": "-1656941689228492800000"
+    },
+    {
+      "row": 8,
+      "zero": true
+    },
+    {
+      "row": 9,
+      "zero": true
+    },
+    {
+      "row": 10,
+      "zero": true
+    },
+    {
+      "row": 11,
+      "zero": true
+    },
+    {
+      "row": 12,
+      "zero": true
+    },
+    {
+      "row": 13,
+      "factorization": "-4241770724424941568000"
+    },
+    {
+      "row": 14,
+      "factorization": "2651106702765588480000"
+    },
+    {
+      "row": 15,
+      "factorization": "3534808937020784640000"
+    },
+    {
+      "row": 16,
+      "factorization": "1325553351382794240000"
+    },
+    {
+      "row": 17,
+      "factorization": "265110670276558848000"
+    },
+    {
+      "row": 18,
+      "factorization": "22092555856379904000"
+    }
+  ],
+  "scope": "Only quotient by T9 and M8; extra K7 image not removed. A constant row permits affine pressure elimination but alone proves no full high-block rank or finite-type statement.",
+  "seconds": 0.241
+}

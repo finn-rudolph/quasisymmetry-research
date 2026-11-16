@@ -78,7 +78,13 @@ def main(argv=None):
         raise AssertionError("Missing explicit generic-branch guard")
     # These are presentation bounds, not dimensions or independence claims.
     if args.stage == 10:
-        variable_bound, equation_bound = (25, 27) if branch == "generic" else (27, 30)
+        pressure = data.get('pressure_fourth_elimination') or {}
+        if branch == 'generic' and pressure.get('performed'):
+            if not pressure.get('selected_equation_verified'):
+                raise AssertionError('Unverified pressure elimination')
+            variable_bound, equation_bound = 24, 26
+        else:
+            variable_bound, equation_bound = (25, 27) if branch == "generic" else (26, 30)
         if data["physical_variable_count"] > variable_bound:
             raise AssertionError("Unexpected extra physical coordinate after reduction")
         if data["localized_equation_count_without_inverse_guard"] > equation_bound:
@@ -98,6 +104,7 @@ def main(argv=None):
                "physical_variable_count": data["physical_variable_count"],
                "compatibility_equations_without_inverse_guard": data["localized_equation_count_without_inverse_guard"],
                "second_transfer_certificates": steps,
+               "pressure_fourth_elimination": data.get('pressure_fourth_elimination'),
                "solver_manifests": reports,
                "scope": "One complementary branch over the fixed generic second jet. The other branch is needed for a full-slice exclusion. Finite jets only.",
                "seconds": round(time.time() - started, 3)}

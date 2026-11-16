@@ -67,6 +67,7 @@ class LocalizedModel(Model):
             raise ValueError("Unknown branch")
         self.branch = branch
         self.localization_steps = []
+        self.pressure_reduction = None
         self.local_phase = "initializing"
         super().__init__(stage=stage, prime=prime, span=False,
                          compact=True, latest=True, gauge=True)
@@ -374,12 +375,59 @@ class LocalizedModel(Model):
         self.stats[-1]["second_transfer"] = record
         print(json.dumps({"phase": "second_transfer_eliminated", **record}), flush=True)
 
+    def eliminate_pressure_fourth(self):
+        """Use a verified Laurent-unit row for the final pressure survivor.
+
+        The direct theorem proves a nonzero constant in a specific quotient
+        basis. If this implementation's row basis has no individual unit,
+        retain the already valid 25-variable presentation without a new guard.
+        """
+        eliminated = {entry['variable'] for entry in self.substitutions}
+        group = [j for j, name in enumerate(self.names)
+                 if name.startswith('k6_') and name not in eliminated]
+        if len(group) != 1:
+            raise UnsafePivot('Unexpected final pressure-survivor group')
+        index = group[0]
+        best = None
+        for row, equation in enumerate(self.eqs):
+            coefficient = self.normalize(equation.derivative(index))
+            if not coefficient:
+                continue
+            if coefficient.degrees()[index] > 0:
+                raise UnsafePivot('Pressure coordinate is not affine')
+            try:
+                inverse, unit = self.inverse_unit(coefficient)
+            except UnsafePivot:
+                continue
+            if best is None or len(equation) < best[0]:
+                best = len(equation), row, coefficient, inverse, unit
+        if best is None:
+            self.pressure_reduction = {'performed': False,
+                'reason': 'No individual permitted-unit row; retained valid 25-variable core.'}
+            print('PRESSURE_REDUCTION_SKIPPED', flush=True)
+            return
+        _, row, coefficient, inverse, unit = best
+        equation = self.eqs[row]
+        rhs = self.product(-self.normalize(equation-coefficient*self.C.gen(index)), inverse)
+        assert not self.substitute_one(equation, index, rhs)
+        self.apply_one(index, rhs)
+        self.eqs = [self.normalize(equation) for equation in self.eqs if self.normalize(equation)]
+        self.substitutions.append({'variable': self.names[index], 'rhs': str(rhs),
+                                   'reason': 'verified final pressure fourth-transfer unit pivot'})
+        self.pressure_reduction = {'performed': True, 'variable': self.names[index],
+            'row': row, 'coefficient': str(coefficient), 'unit': unit,
+            'selected_equation_verified': True, 'remaining_equations': len(self.eqs)}
+        print('PRESSURE_REDUCTION_VERIFIED', json.dumps(self.pressure_reduction), flush=True)
+
     def step(self, level, final=False):
         self.local_phase = f"ordinary stage{level}"
         super().step(level, final)
         if level >= 8:
             self.local_phase = f"second transfer at stage{level}"
             self.eliminate_second_transfer(level)
+        if level == 10 and self.branch == 'nonzero':
+            self.local_phase = 'pressure fourth transfer at stage10'
+            self.eliminate_pressure_fourth()
         self.local_phase = f"completed stage{level}"
 
     def export(self, tag):
@@ -431,6 +479,7 @@ class LocalizedModel(Model):
             active = data["variables"]
             data["physical_variable_count"] = len(active) - int("ivell" in active)
             data["localized_equation_count_without_inverse_guard"] = len(export_equations) - int(self.branch == "nonzero")
+            data['pressure_fourth_elimination'] = self.pressure_reduction
             raw = json.dumps(data, indent=2) + "\n"
             if len(raw.encode()) >= 1_800_000:
                 raise ValueError("Localized manifest exceeds lane file limit")

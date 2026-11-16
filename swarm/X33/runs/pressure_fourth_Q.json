@@ -1,0 +1,54 @@
+{
+  "format": "X33 pressure fourth-transfer exact-Q probe v1",
+  "status": "completed exact-Q coefficient extraction; zero set and consequences require interpretation",
+  "scope": "n6 pressure tail tested atstage10, off L only. Coefficient column, not full inhomogeneous equations.",
+  "all_linearized_rows_through9_zero": true,
+  "level9_forcing_terms": 50,
+  "level9_response_terms": 50,
+  "raw_phi_terms": 21,
+  "raw_phi_active_variables": [
+    "k3_1",
+    "k3_2",
+    "k3_3",
+    "k3_4",
+    "k3_5",
+    "k3_6",
+    "k3_7"
+  ],
+  "quotient_dimensions": [
+    28,
+    19,
+    13
+  ],
+  "M8_minor": "-6959155094759669760000*k3_6 + 27836620379038679040000*k3_7 + 292284513979906129920000",
+  "numerator_terms": 27,
+  "numerator_max_degree": 1,
+  "numerator_active_variables": [
+    "k3_6",
+    "k3_7"
+  ],
+  "all_higher_chart_dependence_cancelled": true,
+  "nonzero_numerators": 9,
+  "reference_L": "166/9",
+  "reference_W": "-808/9",
+  "reference_nonzero_numerators": 9,
+  "reference_numerator_values": [
+    "-1971575032712712840806400000",
+    "-246446879089089105100800000",
+    "-5914725098138138522419200000",
+    "0",
+    "0",
+    "0",
+    "0",
+    "-2523616041872272436232192000",
+    "-197157503271271284080640000",
+    "525753342056723424215040000",
+    "197157503271271284080640000",
+    "39431500654254256816128000",
+    "3285958387854521401344000"
+  ],
+  "full_Model_Q_finite_difference_check_levels9_10": true,
+  "gcd_of_nonzero_numerators": "k3_6 - 4*k3_7 - 42",
+  "phase": "complete",
+  "seconds": 1.308
+}

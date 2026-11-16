@@ -11,15 +11,16 @@ external referee. Existing exact artifacts were read.
 
 No mathematical blocker was found in the fixed-seed rank theorem, the
 pressure-tail gauges, or the complete two-branch **reduction**. There is
-still no decision of either full stage-ten branch. A complete full-stage-ten
-polynomial export has not yet been obtained locally, so the structural
-existence of a small presentation must remain distinguished from a
-completed export or a solver decision.
+still no decision of either full stage-ten branch. A complete L=0
+stage-ten polynomial export has now been obtained locally modulo 32003;
+the full off-L export is still unfinished. Structural existence of a
+small presentation, a completed export and a solver decision are distinct.
+The exact pressure fourth-transfer result also strengthens the off-L
+presentation to 24 variables and 26 equations, as audited below.
 
-One wording correction is required if not already made: in `theorem.md`
-Section 2, replace “the maximal-minor ideal is precisely (L)” by “the
-ideal of six-by-six minors is precisely (L)” or explicitly refer to the
-eight-by-six matrix after removing the dependent pressure column. The
+The requested wording correction has been made in `theorem.md`
+Section 2: it now states “the ideal of six-by-six minors is precisely
+(L)” and explains that all seven-by-seven minors vanish. The
 displayed eight-by-seven matrix has rank at most six, so its literal
 seven-by-seven maximal minors all vanish. The detailed theorem already
 uses the correct six-column quotient and has no underlying rank error.
@@ -84,9 +85,9 @@ pressure tails are fixed by gauge.
    and 27 rational equations on LW!=0. The remaining parameters are
    the 24 low coordinates and one level-six pressure-tail coordinate.
    The operations are triangular by level, so solving an earlier block
-   does not change the later leading junk coefficient matrix. No
-   justification for removing the remaining level-six pressure coordinate
-   has been supplied; the theorem correctly does not claim 24 variables.
+   does not change the later leading junk coefficient matrix. The
+   justification for removing this last coordinate came from the later
+   pressure fourth-transfer calculation: see the update below.
    With separate L and W inverse variables, the polynomial presentation
    has 27 variables and 29 equations before any further simplification.
 
@@ -109,8 +110,40 @@ pressure tails are fixed by gauge.
    compatibility does not remove it. The division-free larger lift
    retains all high-matrix rank strata, so omitting X24's Delta guard
    is mathematically justified for this stronger existence problem.
-   A solution component in that larger model would still need to be
-   checked for Delta!=0 before applying the finite-type theorem.
+   The later fourth-transfer theorem proves that every off-L point
+   belongs to some finite-type minor chart; it does not establish
+   nonvanishing of the particular saved Delta. On L=0 no corresponding
+   finite-type conclusion has yet been proved.
+
+## Update: exact fourth transfer and terminal fiber
+
+The independent source/result audit is `pressure_fourth_audit.md`,
+Sections 6--8. All thirteen saved numerator polynomials were checked
+again by exact integer arithmetic against the claimed constant vector
+times the saved determinant. The first ratio is exactly 15360. This
+globally eliminates the n=6 pressure coordinate on L!=0, with no extra
+guard, giving **26 rational equations in 24 effective variables**.
+The remaining denominators are powers of L; W is the physical guard.
+Separate L,W inverse variables give 26 variables and 28 equations.
+
+The same exact result and the already certified n=7,8 ranks prove
+rank(M)=769, rank(A_tail)=676 and zero level-six kernel projection at
+every fixed-seed Z5 point with L!=0. Thus the union of full-variable-base
+finite-type minor charts covers this entire slice branch. This neither
+asserts existence nor permits differentiation while artificially fixing
+the second jet. The number 15360 refers to the normalized q6=x6 source
+and the specified quotient basis; the invariant assertion is the
+nowhere-zero one-dimensional fourth-transfer map.
+
+On L=0, the extra n=8 second-transfer kernel survives to the terminal
+stage and can be forgotten after the pressure gauge. This reduces the
+earlier retained presentation from 27 variables to at most 26 active
+effective variables, still with 30 equations. The proof is Section 6.1
+of `direct_transfer_theorem.md`; the modular completed export agrees.
+Use the n=8 pressure vector normalized by q8=x8 when writing its
+profile derivative as 16, since an arbitrary saved junk basis may
+rescale that vector. These changes supersede the earlier counts where
+explicitly indicated; no dimension or full-branch decision follows.
 
 ## Evidence and mission limits
 

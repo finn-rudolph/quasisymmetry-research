@@ -1,0 +1,24 @@
+{"phase": "raw", "level": 6, "equations": 6, "terms": 650, "seconds": 0.17}
+{"level": 6, "final": false, "equations": 1, "active": 14, "substitutions": 5, "max_degree": 3, "terms": 88, "Xterms": 18217, "seconds": 0.28}
+{"phase": "localized_compress", "variables": 60}
+{"phase": "raw", "level": 7, "equations": 11, "terms": 100, "seconds": 0.24}
+{"level": 7, "final": false, "equations": 5, "active": 1, "substitutions": 6, "max_degree": 4, "terms": 24, "Xterms": 1913, "seconds": 0.27}
+{"phase": "localized_compress", "variables": 54}
+{"phase": "raw", "level": 8, "equations": 20, "terms": 277, "seconds": 0.45}
+{"level": 8, "final": false, "equations": 13, "active": 8, "substitutions": 8, "max_degree": 5, "terms": 122, "Xterms": 4771, "seconds": 0.515}
+{"phase": "verified_local_pivot", "stage": 8, "rank": 6, "unit": {"constant": "19099", "ell_power": 1}, "selected_rows": [5, 6, 7, 8, 9, 10], "selected_variables": ["k6_0", "k6_1", "k6_2", "k6_3", "k6_4", "k6_5"]}
+{"phase": "second_transfer_eliminated", "stage": 8, "source_level": 6, "rank": 6, "matrix_shape": [7, 7], "selected_rows": [5, 6, 7, 8, 9, 10], "selected_variables": ["k6_0", "k6_1", "k6_2", "k6_3", "k6_4", "k6_5"], "surviving_group": ["k6_11"], "determinant": "19099*ell", "unit": {"constant": "19099", "ell_power": 1}, "adjugate_identity_verified": true, "selected_equations_verified": true, "equations_after_elimination": 7, "terms_after_elimination": 36, "seconds": 0.043}
+{"phase": "localized_compress", "variables": 40}
+{"phase": "raw", "level": 9, "equations": 28, "terms": 444, "seconds": 0.73}
+{"level": 9, "final": false, "equations": 20, "active": 9, "substitutions": 9, "max_degree": 8, "terms": 221, "Xterms": 7592, "seconds": 0.798}
+{"phase": "verified_local_pivot", "stage": 9, "rank": 6, "unit": {"constant": "28405", "ell_power": 1}, "selected_rows": [7, 8, 9, 10, 11, 12], "selected_variables": ["k7_0", "k7_1", "k7_2", "k7_3", "k7_4", "k7_5"]}
+{"phase": "second_transfer_eliminated", "stage": 9, "source_level": 7, "rank": 6, "matrix_shape": [9, 6], "selected_rows": [7, 8, 9, 10, 11, 12], "selected_variables": ["k7_0", "k7_1", "k7_2", "k7_3", "k7_4", "k7_5"], "surviving_group": [], "determinant": "28405*ell", "unit": {"constant": "28405", "ell_power": 1}, "adjugate_identity_verified": true, "selected_equations_verified": true, "equations_after_elimination": 14, "terms_after_elimination": 89, "seconds": 0.041}
+{"phase": "localized_compress", "variables": 25}
+{"phase": "raw", "level": 10, "equations": 42, "terms": 684, "seconds": 1.04}
+TERMINAL_RECONSTRUCTION_RELEASED 10
+{"level": 10, "final": true, "equations": 33, "active": 9, "substitutions": 9, "max_degree": 10, "terms": 393, "Xterms": 0, "seconds": 1.054}
+{"phase": "verified_local_pivot", "stage": 10, "rank": 6, "unit": {"constant": "13634", "ell_power": 1}, "selected_rows": [14, 15, 16, 17, 18, 20], "selected_variables": ["k8_0", "k8_1", "k8_2", "k8_3", "k8_4", "k8_5"]}
+{"phase": "second_transfer_eliminated", "stage": 10, "source_level": 8, "rank": 6, "matrix_shape": [11, 6], "selected_rows": [14, 15, 16, 17, 18, 20], "selected_variables": ["k8_0", "k8_1", "k8_2", "k8_3", "k8_4", "k8_5"], "surviving_group": [], "determinant": "13634*ell", "unit": {"constant": "13634", "ell_power": 1}, "adjugate_identity_verified": true, "selected_equations_verified": true, "equations_after_elimination": 27, "terms_after_elimination": 224, "seconds": 0.017}
+PRESSURE_REDUCTION_VERIFIED {"performed": true, "variable": "k6_11", "row": 23, "coefficient": "31843", "unit": {"constant": "31843", "ell_power": 0}, "selected_equation_verified": true, "remaining_equations": 26}
+{"phase": "localized_compress", "variables": 2}
+PRESSURE_FINAL_ELIMINATION_SMOKE_PASS {'performed': True, 'variable': 'k6_11', 'row': 23, 'coefficient': '31843', 'unit': {'constant': '31843', 'ell_power': 0}, 'selected_equation_verified': True, 'remaining_equations': 26}

@@ -1,0 +1,25 @@
+{
+  "manifest": "cluster/slice0_p32003.solver.json",
+  "input_sha256": "c9cccf2130c7ca7602bf00f51e0407a2165c923b9b584b4eb91f38a9d817c25d",
+  "prime": 32003,
+  "command": [
+    "timeout",
+    "10",
+    "msolve",
+    "-f",
+    "/dev/stdin",
+    "-o",
+    "/home/d92/Code/mhd/swarm/X33/runs/stdin_control.gb.txt",
+    "-g",
+    "1",
+    "-t",
+    "6",
+    "-v",
+    "2"
+  ],
+  "returncode": 1,
+  "seconds": 0.01,
+  "log": "runs/stdin_control.solve.txt",
+  "basis": "runs/stdin_control.gb.txt",
+  "interpretation": "Inspect basis and status; timeout/crash is no decision. Input scope remains that of manifest."
+}

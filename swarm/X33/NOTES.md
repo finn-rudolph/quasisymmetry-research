@@ -235,3 +235,58 @@ and the requested referee sections. No new existence or exclusion claim yet.
 - Next: full genericL package at32003,600s/4GB; log
   `runs/reduced_generic_fast_p32003.txt`. Full zeroL msolve and independent
   pressure fourth-transfer probe follow, one heavy job at a time.
+- GenericL full generation reached a completedstage9 checkpoint, then
+  exhausted4GB formingstage10 (FLINT allocation14680064 failed,exit134).
+  No stage10 solver input; process ended. This branch needscluster memory.
+- The one-column pressure fourth-transfer calculation is now running
+  overQ with110s internal alarm/120s wrapper cap, log
+  `runs/pressure_fourth_Q.txt`. Derivation independently reviewed in
+  `pressure_fourth_audit.md`; it retains all29 Z5 parameters and checks
+  claimed high-jet cancellations rather than assuming them.
+- SUCCESS: pressure_fourth.py finished1.308s overQ. All full linearized
+  rows6..9 vanish exactly; completeModel finite differences at9/10 match
+  at X24's rational reference. The13 final numerator entries are zero or
+  nonzero constants timesL; selected quotient denominator is also c*L.
+  Thus this is stronger than a gcd observation: an individual coefficient
+  is a nonzero constant after division, throughoutL!=0. Higherchart
+  dependence cancels identically. Saved pressure_fourth_Q.*; independent
+  audit and complete consequence proof being written. No field exists
+  merely from this coefficient calculation.
+- Next localsolver checks: validate /dev/stdin handling on knownunit slice0,
+  then30s probe of the complete zeroL branch using `solve_parts.py` with
+  exact input part/whole hashes and1.8MB output-file cap. Afterwards generate
+  the fullzeroL branch at32009 under600s/4GB with fast pivots.
+- msolve requires seekable input: the initial /dev/stdin control failed
+  parser-format checks, not mathematics. `solve_parts.py` now uses an
+  anonymous seekable Linux memory file, preserving all hashes and saving
+  no oversized disk artifact. Knownunit slice0 control reproduced[1]
+  in0.063s (`runs/memfd_control.*`).
+- Full zeroL32003 unsectioned solve timedout30s,exit124. F4 reached degree8
+  with a79164x359289 matrix; no basis/no dimension/no exclusion. Saved
+  `runs/reduced_zero_p32003_probe.*`; this is a cluster-sized solve.
+- All local jobs ended. Starting full zeroL32009 generation now,600s/4GB,
+  log `runs/reduced_zero_fast_p32009.txt`, with verified faster pivot rule.
+
+## Round 10: fourth-transfer proof and both zero-branch inputs
+
+- `pressure_fourth_theorem.md` and independent `pressure_fourth_audit.md`
+  prove exact24variables/26conditions offL, no extra denominatorguard.
+  They also prove stage10 rank769, tailrank676, kernel26 with zerolevel6
+  projection at EVERY fixed-seed Z5 point withL!=0. This uses some ambient
+  nonzero minor for any finite-type implication, not X24's namedDelta or
+  differentiation with secondjets artificially frozen.
+- Full zeroL32009 generation succeeded82.8s:30eq/26active degree11,
+  341201terms, fullyguarded30var34eq,9.3MB in6parts. Its30s unsectioned
+  msolve probe also timedout at degree8; no exclusion/dimension result.
+- Optional exact-unit pressure elimination added to generic exporter and
+  passed restricted smoke: coefficient31843=-160 mod32003 for k6_11,
+  selected equation vanishes,26conditions remain. A missing individual
+  unit row safely leaves the25/27 intermediate system. Smoke log
+  `runs/pressure_elimination_smoke.txt`; fullgeneric stage10 remainsunbuilt.
+- Another exactQ0.241s probe onL0 found a CONSTANT nonzero pressurecolumn
+  afterquotienting T9 and M8: first138240/17. This allows an additional
+  affine pressureelimination even though remainingK7 junk remains in the
+  equation; it alone is not an intrinsic obstruction or fullrank theorem.
+  `pressure_on_divisor.py`, `runs/pressure_on_divisor_Q.*`; proof underway.
+  Next apply verifiedconstant pressurepivot to saved zero-branch polynomials
+  atbothprimes, without regenerating the highjet model.

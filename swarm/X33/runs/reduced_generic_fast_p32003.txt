@@ -1,0 +1,25 @@
+LOCALIZED_CHART_IDENTITY_PASS nonzero 32003
+{"phase": "raw", "level": 6, "equations": 6, "terms": 650, "seconds": 0.17}
+{"level": 6, "final": false, "equations": 1, "active": 14, "substitutions": 5, "max_degree": 3, "terms": 88, "Xterms": 18217, "seconds": 0.279}
+{"phase": "localized_compress", "variables": 83}
+EXPORTED /home/d92/Code/mhd/swarm/X33/runs/reduced_generic_fast_p32003_L6.json
+{"phase": "raw", "level": 7, "equations": 11, "terms": 5299, "seconds": 0.45}
+{"level": 7, "final": false, "equations": 5, "active": 24, "substitutions": 6, "max_degree": 4, "terms": 2044, "Xterms": 114684, "seconds": 0.979}
+{"phase": "localized_compress", "variables": 77}
+EXPORTED /home/d92/Code/mhd/swarm/X33/runs/reduced_generic_fast_p32003_L7.json
+{"phase": "raw", "level": 8, "equations": 20, "terms": 31907, "seconds": 1.5}
+{"level": 8, "final": false, "equations": 13, "active": 31, "substitutions": 8, "max_degree": 5, "terms": 17047, "Xterms": 581469, "seconds": 4.798}
+{"phase": "verified_local_pivot", "stage": 8, "rank": 6, "unit": {"constant": "19099", "ell_power": 1}, "selected_rows": [5, 6, 7, 8, 9, 10], "selected_variables": ["k6_0", "k6_1", "k6_2", "k6_3", "k6_4", "k6_5"]}
+{"phase": "second_transfer_eliminated", "stage": 8, "source_level": 6, "rank": 6, "matrix_shape": [7, 7], "selected_rows": [5, 6, 7, 8, 9, 10], "selected_variables": ["k6_0", "k6_1", "k6_2", "k6_3", "k6_4", "k6_5"], "surviving_group": ["k6_11"], "determinant": "19099*ell", "unit": {"constant": "19099", "ell_power": 1}, "adjugate_identity_verified": true, "selected_equations_verified": true, "equations_after_elimination": 7, "terms_after_elimination": 5509, "seconds": 1.955}
+{"phase": "localized_compress", "variables": 63}
+EXPORTED /home/d92/Code/mhd/swarm/X33/runs/reduced_generic_fast_p32003_L8.json
+{"phase": "raw", "level": 9, "equations": 28, "terms": 406446, "seconds": 19.5}
+{"level": 9, "final": false, "equations": 20, "active": 32, "substitutions": 9, "max_degree": 8, "terms": 205373, "Xterms": 6488430, "seconds": 77.822}
+{"phase": "verified_local_pivot", "stage": 9, "rank": 6, "unit": {"constant": "28405", "ell_power": 1}, "selected_rows": [7, 8, 9, 10, 11, 13], "selected_variables": ["k7_0", "k7_1", "k7_2", "k7_3", "k7_4", "k7_5"]}
+{"phase": "second_transfer_eliminated", "stage": 9, "source_level": 7, "rank": 6, "matrix_shape": [9, 6], "selected_rows": [7, 8, 9, 10, 11, 13], "selected_variables": ["k7_0", "k7_1", "k7_2", "k7_3", "k7_4", "k7_5"], "surviving_group": [], "determinant": "28405*ell", "unit": {"constant": "28405", "ell_power": 1}, "adjugate_identity_verified": true, "selected_equations_verified": true, "equations_after_elimination": 14, "terms_after_elimination": 70241, "seconds": 20.233}
+{"phase": "localized_compress", "variables": 48}
+EXPORTED /home/d92/Code/mhd/swarm/X33/runs/reduced_generic_fast_p32003_L9.json
+FLINT exception (General error):
+    Unable to allocate memory (14680064).
+timeout: the monitored command dumped core
+swarm/sw: line 98:    16 Aborted                    taskset -c "$cores" timeout "$t" "$py" "$@"

@@ -73,15 +73,47 @@ passed over Q, certifying the linearized operator identities by the proved
 affine third-jet degree bound. There is still no assertion for arbitrary n.
 
 Consequently the entire W-guarded problem splits exactly into two smaller
-presentations: **27 rational equations in25 physical variables on LW!=0**,
-and **30 polynomial equations in27 variables on L=0,W!=0**. Inverse guards
+intermediate presentations: **27 rational equations in25 physical variables
+on LW!=0**, and **30 polynomial equations in27 variables on L=0,W!=0**.
+On the latter branch one terminal affine coordinate is absent from all
+conditions, giving **26 effective variables** after forgetting that fiber.
+Inverse guards
 add one variable and equation each. These are presentation counts, not
 dimensions or independence claims; both branches must be decided for a
 full fixed-second-jet exclusion. The proofs and count bookkeeping are in
 Sections5--6 of `direct_transfer_theorem.md`. The full stage10 finite-type
 minor has not been assumed nonzero in either branch.
 
-## 3. The divisor meets real earlier-compatible finite data
+## 3. Exact fourth obstruction and uniform finite-type rank off L
+
+The surviving level-six pressure direction, normalized by delta p6=x^6
+and delta c5=12, has a constant nonzero fourth-transfer column at stage10
+after quotienting the K9 first transfer and J8 second transfer on L!=0.
+The first coefficient is15360. Every saved adjugate numerator equals the
+verified determinant times its stated rational constant; no gcd inference
+or sampled nonvanishing argument is used.
+
+Complete proof and explicit13-vector: `pressure_fourth_theorem.md`;
+independent source and identity audit: `pressure_fourth_audit.md`.
+`pressure_fourth.py` retains the full29-parameter Z5 chart and checks every
+linearized row through9 overQ; its stage10 coefficient extraction and
+independent full-Model checks are in `runs/pressure_fourth_Q.*`.
+
+It follows that the offL problem has **26 rational conditions in24 low
+coordinates**, with denominators only powers ofL and nonzero constants.
+This solves for the last pressure coordinate without a new guard.
+Moreover EVERY Z5 point over this fixed second jet with L!=0 has full
+stage10 homogeneous rank769, tail rank676, kernel dimension26, and zero
+level-six kernel projection. This statement needs noW guard for its linear
+algebra. It does not assert that X24's particular named769-minor is
+nonzero everywhere, only that some maximal-rank minor is nonzero at each
+point. The appropriate ambient-minor continuity gives the finite-type
+germ implication as explained in the proof; a fixed-base chart must not
+be differentiated as though second jets remained frozen under translation.
+
+No inhomogeneous stage10 solution is established by these rank results.
+
+## 4. The divisor meets real earlier-compatible finite data
 
 The third-chart slice a=42,b=0 with the other seven k3 parameters zero has
 L=0 and W=-120. It admits a rational polynomial family of stage7 jets over

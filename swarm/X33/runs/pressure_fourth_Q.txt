@@ -1,0 +1,5 @@
+PRESSURE_TAIL_VERIFIED_THROUGH9 50 50
+EXPORTED /home/d92/Code/mhd/swarm/X33/runs/pressure_fourth_Q.forcing.json
+EXPORTED /home/d92/Code/mhd/swarm/X33/runs/pressure_fourth_Q.numerators.json
+EXPORTED /home/d92/Code/mhd/swarm/X33/runs/pressure_fourth_Q.factors.json
+EXPORTED /home/d92/Code/mhd/swarm/X33/runs/pressure_fourth_Q.json

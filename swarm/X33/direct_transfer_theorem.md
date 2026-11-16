@@ -302,9 +302,11 @@ L!=0. Three such blocks remove 18 variables and 18 equations, leaving
 The remaining variables can be taken as the 24 low parameters and
 the surviving pressure-tail coordinate beginning at n=6. The known
 n=7 and n=8 pressure tails were removed by the preceding gauges.
-Claiming a 24-variable core would require one additional justified
-elimination of the n=6 survivor; its fourth-generation coefficient
-and any resulting guard have not been established by this theorem.
+The subsequent exact fourth-transfer calculation in
+`pressure_fourth_theorem.md` supplies a nonzero constant coefficient for
+the n=6 survivor. It therefore improves this presentation to 26 rational
+equations in 24 variables on the same L!=0 patch, without a new guard.
+The 25/27 presentation remains a valid intermediate implementation.
 
 Only L and nonzero rational constants have been inverted in these
 second-transfer steps. W remains the rank-two geometric guard. Clearing
@@ -392,3 +394,46 @@ The disjoint union of this L=0 branch and the L!=0 branch covers the
 entire W!=0 finite-stage problem over the fixed second jet. Neither
 branch has been decided by this reduction theorem. It establishes
 no field, formal continuation, or compact nested tori.
+
+### 6.1. Forgetting a free terminal coordinate on L=0
+
+The 27-coordinate presentation above has one additional free terminal
+fiber coordinate. It can be omitted to give an effective core of at most
+**26 variables and 30 polynomial equations**, or 27 variables and 31
+equations when only the W inverse guard is adjoined. This does not alter
+the stated 27-coordinate presentation; it distinguishes that retained
+coordinate space from its quotient by an irrelevant terminal fiber.
+
+Proof. The n=8 first-transfer junk has dimension seven. On L=0 its
+second-transfer kernel is the two-dimensional constant span of the
+pressure vector e and the extra vector v8 in Theorem DT. The c7=0 gauge
+removes the pressure direction transversely: on the pressure vector
+normalized by delta p8=x^8 its derivative is 8*C0=16, a nonzero constant
+(a different normalization of e changes this nonzero scalar only).
+The restricted second-transfer map therefore
+has a one-dimensional kernel. One can take a constant leading generator
+`v8-e*(dc7(v8)/dc7(e))`, which lies in the gauge hyperplane and is nonzero.
+
+This surviving direction starts at level eight. Its first-transfer
+compatibility at stage nine vanishes by the definition of junk, and its
+second-transfer compatibility at stage ten vanishes by Theorem DT.
+The entire stage-ten high block is affine in directions starting at
+level eight. Thus it admits the required symbol responses through ten,
+and adding any scalar multiple is an exact affine translation of every
+nonempty stage-ten fiber. All earlier conditions and the low data,
+including W, stay unchanged. There is no stage-eleven condition in the
+problem currently being represented.
+
+After the five independent n=8 coordinates have been solved at stage ten,
+the remaining gauge-compatible coordinate is therefore absent from every
+retained compatibility equation. Forgetting it preserves emptiness and
+the projection to the other finite-jet coordinates, and each nonempty
+fiber of this last projection is an affine line. The particular exporter
+leaves k8_5 as this unused coordinate, as its completed p=32003 calculation
+records; the proof of the removable terminal fiber is the rank theorem
+and affine-level argument, not that sample computation. QED.
+
+Dimension statements must retain this distinction: a dimension computed
+for the 26-coordinate effective zero set must be increased by one when
+referring to this 27-coordinate retained presentation. Other omitted
+terminal jet freedoms are separate and are not counted by this corollary.
