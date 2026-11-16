@@ -9,8 +9,9 @@ from flint import fmpq_mpoly_ctx, Ordering, fmpq
 from engine_g0 import EngineG0
 
 class EngineEllipse(EngineG0):
-    def __init__(self):
-        names = ['k1','L','nui','u','v','k0','nu','A','D']
+    def __init__(self, frequency=False, D_one=False):
+        self.D_one=D_one
+        names = ['k1','L','nui','omi','u','v','k0','nu','om','A','D'] if frequency else ['k1','L','nui','u','v','k0','nu','A','D']
         self.cnames = ['b20','b11','b02','c30','c21','c12','c03',
                        'e40','e31','e22','e13','e04','j2','j4','I2','pp','I4','pp2']
         names += self.cnames
@@ -22,22 +23,37 @@ class EngineEllipse(EngineG0):
         L,k,w,nu,ni,D,A = [g[n] for n in ['L','k0','k1','nu','nui','D','A']]
         self.relL=L*k-1
         self.relnu=ni*nu-1
-        self.relE=w*w+nu*nu*k*k+nu*nu*D*L*L-2*nu*nu*A
+        om = g['om'] if frequency else nu
+        oi = g['omi'] if frequency else ni
+        if frequency:
+            self.relom=oi*om-1
+        self.relE=w*w+om*om*k*k+om*om*D*L*L-2*om*om*A
         self.one=self.ctx.from_dict({tuple([0]*len(names)): fmpq(1)})
         self.zero=self.one-self.one
         self.eta=fmpq(1)
         self.u,self.v=g['u'],g['v']
         self.q=self.u*self.u+self.v*self.v
-        self.dtab={'k0':w,'k1':self.red(-nu*nu*k+nu*nu*D*L**3),'L':self.red(-L*L*w)}
+        self.dtab={'k0':w,'k1':self.red(-om*om*k+om*om*D*L**3),'L':self.red(-L*L*w)}
         self.a=L
         self.d=k
-        self.sig=self.red(L*w*ni)
+        self.sig=self.red(L*w*oi)
         self.b=self.red(k*self.sig)
         self.kap=k
-        self.tau=self.red(g['I2']-nu*(1+D)*L*L/2)
+        self.tau=self.red(g['I2']+(om-nu)*A+((nu-2*om)*D-nu)*L*L/2)
         self.nu,self.nui=nu,ni
         self.iota={0:nu,2:g['j2'],4:g['j4']}
         self.V,self.f,self.cond={},{},{}
+
+    def red(self,p):
+        while True:
+            old=p
+            p=EngineG0.red(self,p)
+            if hasattr(self,'relom'):
+                p=divmod(p,self.relom)[1]
+            if self.D_one:
+                p=p.subs({'D':1})
+            if p==old:
+                return p
 
 if __name__ == '__main__':
     import time
