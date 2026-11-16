@@ -1551,10 +1551,11 @@ fibration theorem in Remark~\ref{rem:tori}, the classification of Killing fields
 \item Results with symbolic parameters hold off their guards (Remark~\ref{rem:guards}); for one cluster job the guard
  list is not recorded (Section~\ref{sec:audit}, A5).
 \item The computer models themselves (two independent families, Appendix~\ref{app:models}) have not been re-implemented
- in this audit. They have been cross-checked against each other on the conclusions for zero-strain and umbilic slices,
- against exact symmetric solutions and the exact helicoid family (by the lanes), and, at stages 2--4, against the
- independent symbolic computation \texttt{checks/c05\_jets.py} (normal form, kernel dimensions $4,5$, the relations of
- Lemma~\ref{lem:third}).
+ in this audit beyond stage 5. They have been cross-checked against each other on the conclusions for zero-strain and
+ umbilic slices, against exact symmetric solutions and the exact helicoid family (by the lanes), and here against
+ independent symbolic computations at stages 2--5: \texttt{checks/c05\_jets.py} (normal form, kernel dimensions $4,5$,
+ the relations of Lemma~\ref{lem:third}) and \texttt{checks/c08\_level5.py} (the first hidden condition of the base
+ case; Section~\ref{sec:audit}, A9). Stages 6--11, where the decisions are made, rest on the lanes' implementations.
 \item Finite jets and formal solutions are not fields. In particular the existence of invariant jets of some stage with
  non-zero strain (they exist through stage 10 at special second jets, \lane{M18}, and through nominal stage 9 over every
  generic second jet, \lane{M25}) says nothing about fields, and the non-existence of jets at stage $L$ is used here only
@@ -1609,6 +1610,20 @@ every identity used was re-derived with new scripts that do not import the lanes
 \item \textbf{Statements that were weakened.} \Rst\ is needed only at jets with $a\neq0$ (the proof of
  Theorem~\ref{thm:0} chooses the interval inside $\{a\ne0\}$), like \Bst; \lane{M24} states it for all $a$. \Ust\ and
  \PG\ are needed only where $W\neq0$.
+\item \textbf{An independent test of the jet models (passed).} On the second jet $(1,1,1,1,-1)$ with zero strain along
+ the line, an independent symbolic computation through level 5 (\texttt{checks/c08\_level5.py}) finds two
+ compatibility conditions at level 5 (as \lane{X27}'s count $j(j+1)$ predicts) and, after elimination of the level-4
+ coordinates, exactly one condition on the 3-jet:
+ \[
+ (g+8)\,\alpha_y=6\,(g+1)\,\alpha_z .
+ \]
+ This is the relation $(\texttt{k3v0}-\tfrac32)\,\texttt{k3v1}+(6\,\texttt{k3v0}+\tfrac32)\,\texttt{k3v3}=0$ reported by
+ \lane{M22} and \lane{M24} from \lane{X29}'s exporter (formulation J) under $\texttt{k3v1}=-\alpha_y/2$,
+ $\texttt{k3v3}=\alpha_z/2$, $\texttt{k3v0}=-\tfrac12-\tfrac g4$, and the last identification agrees with \lane{X34}'s
+ independent statement that $W=2g=-30$ at $\texttt{k3v0}=\tfrac{13}4$ (five equations for three unknowns). It is also
+ \lane{M25}'s principal equation at zero strain (formulation C), whose coefficients $8kh+g$ and
+ $5k^2+4h^2+ga-4k'$ are $g+8$ and $-3(g+1)$ here ($k'=3+g$ by~\eqref{eq:E0}). So the two model families and a third,
+ independent derivation agree on the first hidden condition of the base case.
 \item \textbf{No error} was found in the proofs of \lane{X27} (Lemmas A, B), \lane{M22} (Lemmas 0, 1, Proposition 2,
  Corollary 3, Proposition 6\,(a)), \lane{M24} (Lemmas H, S, ODE, N, K, Propositions R1, R2, Theorems 0--2, Lemma Phi),
  \lane{M25} (Lemma 1, Lemma 3\,(c), Theorem L, apart from A1) or \lane{X29} (Lemma A).
@@ -1884,8 +1899,13 @@ Script & What it verifies (exactly, for generic functions or symbolic parameters
 \texttt{c05\_jets.py} & An independent invariant jet computation at stages 2--4 with symbolic second jet:
  Lemma~\ref{lem:nf}, Lemma~\ref{lem:third}\,(a)--(d) (also separately at $a=0$), kernel dimensions $4$ and $5$ at levels
  $3$, $4$ and the absence of compatibility conditions there, the coefficients of Proposition~\ref{prop:base}. (8 minutes.)\\
-\texttt{c06\_chionly.py} & Proposition~\ref{prop:chionly}\,(b) on explicit truncated data, and the non-helicoid
- axisymmetric fields with $s\equiv g\equiv0$ of Section~\ref{sec:notproved}.\\
+\texttt{c06\_chionly.py} & Proposition~\ref{prop:chionly}\,(b) on a stage-6 jet that is not the truncation of a
+ solution (the orders $L-4$, $L-3$ are sharp), and the non-helicoid axisymmetric fields with $s\equiv g\equiv0$ of
+ Section~\ref{sec:notproved}.\\
+\texttt{c07\_lemma1G.py} & The expansions in the proof of Lemma~\ref{lem:1G} for $n=2,3$ and a generic field with
+ (L$'$).\\
+\texttt{c08\_level5.py} & The first hidden condition of the zero-strain base case, derived from scratch on the second
+ jet $(1,1,1,1,-1)$ (Section~\ref{sec:audit}, A9).\\
 \bottomrule
 \end{longtable}
 

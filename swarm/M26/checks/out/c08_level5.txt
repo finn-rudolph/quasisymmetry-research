@@ -1,0 +1,16 @@
+level 2: 2 unknowns, 0 free after the line condition: []
+level 3: 16 unknowns, 3 free after the line condition: [c3_003, u1_2_020, u2_2_020]
+level 4: 20 unknowns, 4 free after the line condition: [c4_103, u0_3_030, u1_3_120, u2_3_120]
+PASS free coordinates at levels 3, 4 with the line conditions: 3 and 4 (kernel dimensions 4, 5 minus one each)
+level 5: 36 unknowns, 37 equations, rank 31, left kernel 6, non-trivial compatibility conditions: 2
+rank of the compatibility conditions as polynomials: 2 (X27: j(j+1) = 2 genuine conditions at stage 5)
+PASS number of independent level-5 conditions is 2
+alpha_y = -2*u1_2_020 ;  alpha_z = 2*u2_2_020 ;  g = -12*c3_003 - 4
+conditions on the 3-jet alone (elimination of the level-4 coordinates): 1
+PASS the three free level-3 coordinates are (alpha_y, alpha_z, g) up to an invertible affine map
+   3-jet condition: (alpha_y*g + 8*alpha_y - 6*alpha_z*g - 6*alpha_z)/24
+PASS the 3-jet condition is linear in (alpha_y, alpha_z) and bilinear with g, without constant term
+   fit of k3v0 = p + q g to the lanes' relation and to W(k3v0 = 13/4) = -30: [{lam: 1/6, p: -1/2, q: -1/4}]
+PASS the independent level-5 condition equals the lanes' relation (a consistent affine map k3v0 = p + q g exists)
+ALL OK
+exit 0
