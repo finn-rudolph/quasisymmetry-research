@@ -182,3 +182,47 @@ rational multimodular solver output. No rational ideal-membership
 certificate has yet been produced, so no characteristic-zero E0
 exclusion is asserted.
 All these solver processes ended normally before this entry was written.
+
+## 6. Further bounded exact-Q attempts and generic modular minors
+
+`resume_generic_lift.py` attempted an exact rational Singular `liftstd`
+certificate for the full E0simple input and then the separate E0,L=0
+input. Each reached its30s bound without any certificate output. The
+logs and status files have prefixes `runs/resume_generic_E0simple_lift`
+and `runs/resume_generic_E0lc0_lift`. Their recorded result is rc124,
+`verified_identity=false`; neither timeout implies emptiness or a point.
+
+The full generic matrix's five selected6-by6 determinants were then
+computed exactly over F_32003 in27.24s, including removal only of declared
+gE factors. Their row sets and output degrees are:
+
+| Rows | Terms | Degrees(w,x,y) |
+|---|---:|---|
+|0,1,2,5,6,4|8179|(27,22,37)|
+|1,2,3,6,7,4|14014|(32,26,44)|
+|2,3,4,7,8,9|27019|(41,32,56)|
+|0,5,10,1,6,11|15731|(37,26,47)|
+|0,1,2,5,6,7|11562|(31,24,42)|
+
+The choices include a group omitting the first source equation and
+another omitting both first source equations. They therefore do not
+all depend on a common first row. This does not establish that their
+vanishing is sufficient for the original system.
+
+`runs/resume_generic_minors_p32003.ms` is the resulting four-variable,
+six-equation necessary system, with all five minors and saturation by
+gE. Its size is1638185bytes, below the2MB artifact limit. Individual
+compressed files use prefix `runs/resume_generic_minor_` followed by
+their row indices and prime; they record every removed guard power.
+`resume_generic_determinants.py --prime 32003 --batch` reproduces them.
+Each fraction-free division was checked exactly for zero remainder.
+No characteristic-zero determinant lifting is inferred from this run.
+
+The independent `resume_generic_minor_samples.py` is prepared to check
+the arbitrary-precision coefficient reduction of every matrix entry
+and all five minors, and to compare105 determinant values at21 guarded
+points using a distinct scalar matrix determinant. Those point checks,
+even if they pass, are only sample checks and are not a full multivariate
+polynomial identity certificate. The preceding full module row-identity
+audit remains exact over Q. No new solver result for this four-variable
+system is asserted by this document.

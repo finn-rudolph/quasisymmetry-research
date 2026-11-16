@@ -52,13 +52,19 @@ in(w,x,y). This matrix is a substantially different formulation from
 another six-variable Groebner run. The independent source audit is
 `resume_generic_audit.py`.
 
-`resume_generic_determinants.py` is an optional, initially untested
-bounded exporter for one6-by6 minor. It supports `--prime 32003` or
+`resume_generic_determinants.py` is a bounded exporter for6-by6 minors.
+Its finite-field batch completed in27.24s; the rational mode remains
+untested. It supports `--prime 32003` or
 `--prime 0`, and a six-element `--rows` list. Its default rows
 0,1,2,5,6,4 have nonzero determinant at three guarded modular points.
 It prints intermediate term counts and writes compressed output only
-after exact fraction-free divisions pass. It has not supplied any
-proof input in this review. A timeout is not an emptiness result.
+after exact fraction-free divisions pass. `--batch` selects five varied
+row groups, including groups omitting the first one or two original
+equations. The completed necessary input is
+`runs/resume_generic_minors_p32003.ms`(four variables, six equations,
+1638185bytes); it contains coefficients already reduced modulo32003.
+The five individual compressed determinant files are retained too.
+A timeout is not an emptiness result.
 
 For example, under the same resource wrapper:
 

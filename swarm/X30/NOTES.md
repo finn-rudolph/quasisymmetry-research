@@ -111,6 +111,29 @@ After it ends: generic helper≤90s full E0 exact-Q lift, then generic6x6
 minors; D2 helper prepares exact Z0 projection/kernel/boundary proof read-only.
 REPRODUCE.md now indexes all completed independent audits and parser regression.
 
+01:14 UTC: corrected full generic_h mod32003 run ended natively rc=-11
+after299.23s, just before300s timeout; no basis or zero-set conclusion.
+Source/coefficient audit hashes and crash log retained as
+resume_generic_full_safe32003*. Root session38280 closed. Generic helper
+now owns≤100s for full E0 exact-Q lift, fallback L0, generic6x6 determinants;
+D2 helper next owns Z0 exact shifted kernel setup/forecast. Root no active job.
+
+Next round: both bounded E0 exact-Q lift attempts (full E0simple and L0)
+timed out30s without certificates. Generic15x6 module yielded five exact
+F32003 minors (8179/14014/27019/15731/11562 terms), with varied row groups;
+expanded4-variable6-equation input resume_generic_minors_p32003.ms is1.64MB.
+Root now runs it safely at32003 capped90s, session72771; no other heavy run.
+Cluster/README.md and cluster/run_generic.sh prepare an external job for
+the larger original system; no job submitted, shell syntax checked.
+
+Z0 exactQ boundary audit PASS: at y=3 the common gcd of all strengthened
+projections is proportional to (5a-1)^2, which is forbidden by G3; at y=-2
+the gcd is1. Chosen scaled R012,013 has degree3413 vsbound3423 (needkernel10,
+forecastorder5); valuations at y=0:384 vsbound267 (need117,order18),
+y=1:125 vsbound30 (need95,order18), y=3:8 vsbound0 (need8,order4), y=-2:65
+alreadyattained by supportbound. All-complex Q proof remains possible.
+D2 helper prepares exact incremental kernels; next slot≤180s after root90s.
+
 ## Protocol and current computation ownership
 
 Write only X30. Python only through `swarm/sw run X30`; parent alone syncs.

@@ -1,0 +1,31 @@
+ROWS [0, 1, 2, 5, 6, 4] PIVOT 0 remaining_terms 12927 seconds 0.0362699031829834
+ROWS [0, 1, 2, 5, 6, 4] PIVOT 1 remaining_terms 24497 seconds 0.06064176559448242
+ROWS [0, 1, 2, 5, 6, 4] PIVOT 2 remaining_terms 54102 seconds 0.1427760124206543
+ROWS [0, 1, 2, 5, 6, 4] PIVOT 3 remaining_terms 55641 seconds 0.710554838180542
+ROWS [0, 1, 2, 5, 6, 4] PIVOT 4 remaining_terms 29298 seconds 1.5585343837738037
+COMPLETE_MINOR [0, 1, 2, 5, 6, 4] 8179 [27, 22, 37] 1.604386806488037
+ROWS [1, 2, 3, 6, 7, 4] PIVOT 0 remaining_terms 21667 seconds 1.6961123943328857
+ROWS [1, 2, 3, 6, 7, 4] PIVOT 1 remaining_terms 54832 seconds 1.784822702407837
+ROWS [1, 2, 3, 6, 7, 4] PIVOT 2 remaining_terms 94745 seconds 2.129868745803833
+ROWS [1, 2, 3, 6, 7, 4] PIVOT 3 remaining_terms 86931 seconds 3.94233775138855
+ROWS [1, 2, 3, 6, 7, 4] PIVOT 4 remaining_terms 47042 seconds 6.14930272102356
+COMPLETE_MINOR [1, 2, 3, 6, 7, 4] 14014 [32, 26, 44] 6.229480743408203
+ROWS [2, 3, 4, 7, 8, 9] PIVOT 0 remaining_terms 57420 seconds 6.423637628555298
+ROWS [2, 3, 4, 7, 8, 9] PIVOT 1 remaining_terms 116163 seconds 6.5954554080963135
+ROWS [2, 3, 4, 7, 8, 9] PIVOT 2 remaining_terms 170821 seconds 7.9750657081604
+ROWS [2, 3, 4, 7, 8, 9] PIVOT 3 remaining_terms 174243 seconds 13.463433504104614
+ROWS [2, 3, 4, 7, 8, 9] PIVOT 4 remaining_terms 90882 seconds 22.100796699523926
+COMPLETE_MINOR [2, 3, 4, 7, 8, 9] 27019 [41, 32, 56] 22.281399726867676
+ROWS [0, 5, 10, 1, 6, 11] PIVOT 0 remaining_terms 21039 seconds 22.493587732315063
+ROWS [0, 5, 10, 1, 6, 11] PIVOT 1 remaining_terms 35883 seconds 22.533282041549683
+ROWS [0, 5, 10, 1, 6, 11] PIVOT 2 remaining_terms 73768 seconds 22.64262557029724
+ROWS [0, 5, 10, 1, 6, 11] PIVOT 3 remaining_terms 79491 seconds 23.395657777786255
+ROWS [0, 5, 10, 1, 6, 11] PIVOT 4 remaining_terms 51822 seconds 24.99620270729065
+COMPLETE_MINOR [0, 5, 10, 1, 6, 11] 15731 [37, 26, 47] 25.086544513702393
+ROWS [0, 1, 2, 5, 6, 7] PIVOT 0 remaining_terms 16437 seconds 25.221667766571045
+ROWS [0, 1, 2, 5, 6, 7] PIVOT 1 remaining_terms 29406 seconds 25.252965211868286
+ROWS [0, 1, 2, 5, 6, 7] PIVOT 2 remaining_terms 61319 seconds 25.344650745391846
+ROWS [0, 1, 2, 5, 6, 7] PIVOT 3 remaining_terms 64033 seconds 25.99338674545288
+ROWS [0, 1, 2, 5, 6, 7] PIVOT 4 remaining_terms 38232 seconds 27.099581241607666
+COMPLETE_MINOR [0, 1, 2, 5, 6, 7] 11562 [31, 24, 42] 27.161741495132446
+BATCH_COMPLETE 5 seconds 27.241411924362183

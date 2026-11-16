@@ -1,0 +1,25 @@
+{
+  "prefix": "resume_z0cert_shift3",
+  "pair": "012_013",
+  "kind": "valuation",
+  "prime": 32003,
+  "order": 4,
+  "dimension": 460,
+  "nullity": 8,
+  "target": 8,
+  "attained": true,
+  "free_coordinates": [
+    365,
+    366,
+    367,
+    455,
+    456,
+    457,
+    458,
+    459
+  ],
+  "initial": null,
+  "steps": [],
+  "representation": "injective kernel transitions",
+  "seconds": 0.0916604995727539
+}

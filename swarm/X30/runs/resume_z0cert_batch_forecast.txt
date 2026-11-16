@@ -1,0 +1,69 @@
+EXACT_BOUNDARY 3 gcd (1/25, [(5*a - 1, 2)]) degrees {'012': 43, '013': 49, '014': 54, '023': 53, '015': 55, '123': 64} excluded True seconds 0.03365969657897949
+EXACT_BOUNDARY -2 gcd (1, []) degrees {'012': 36, '013': 41, '014': 46, '023': 45, '015': 47, '123': 55} excluded True seconds 0.0456235408782959
+EXACT_BOUNDARY 0 gcd (1/6144, [(12*a + 1, 1), (2*a - 1, 9)]) degrees {'012': 25, '013': 28, '014': 33, '023': 26, '015': 34, '123': 35} excluded False seconds 0.05550670623779297
+EXACT_BOUNDARY 1 gcd (1/177147, [(a, 5), (3*a - 1, 11)]) degrees {'012': 43, '013': 49, '014': 54, '023': 53, '015': 55, '123': 64} excluded False seconds 0.06714010238647461
+PREPARED resume_z0cert_shift0 degree 3413 upper 3423 highgap 10 valuation 384 lower 267 lowgap 117 seconds 0.13167762756347656
+PREPARED resume_z0cert_shift1 degree 3413 upper 3423 highgap 10 valuation 125 lower 30 lowgap 95 seconds 0.14272594451904297
+PREPARED resume_z0cert_shift3 degree 3413 upper 3423 highgap 10 valuation 8 lower 0 lowgap 8 seconds 0.1441783905029297
+PREPARED resume_z0cert_shiftm2 degree 3413 upper 3423 highgap 10 valuation 65 lower 65 lowgap 0 seconds 0.14465832710266113
+START 012_013 degree prime 32003 order -1 nullity 0 target 10 seconds 0.07059288024902344
+STEP 0 nullity 3 seconds 0.07447338104248047
+STEP 1 nullity 5 seconds 0.07862377166748047
+STEP 2 nullity 7 seconds 0.0831155776977539
+STEP 3 nullity 8 seconds 0.08778834342956543
+STEP 4 nullity 9 seconds 0.09254741668701172
+STEP 5 nullity 10 seconds 0.09745359420776367
+FINISHED True order 5 nullity 10 seconds 0.0977025032043457
+START 012_013 valuation prime 32003 order -1 nullity 0 target 117 seconds 0.06790018081665039
+STEP 0 nullity 23 seconds 0.07392549514770508
+STEP 1 nullity 36 seconds 0.08314085006713867
+STEP 2 nullity 45 seconds 0.09456682205200195
+STEP 3 nullity 53 seconds 0.1076955795288086
+STEP 4 nullity 61 seconds 0.12247204780578613
+STEP 5 nullity 68 seconds 0.13894176483154297
+STEP 6 nullity 75 seconds 0.15691852569580078
+STEP 7 nullity 81 seconds 0.1761469841003418
+STEP 8 nullity 87 seconds 0.19674444198608398
+STEP 9 nullity 92 seconds 0.21857094764709473
+STEP 10 nullity 97 seconds 0.24127483367919922
+STEP 11 nullity 101 seconds 0.2647385597229004
+STEP 12 nullity 105 seconds 0.28867006301879883
+STEP 13 nullity 108 seconds 0.31302928924560547
+STEP 14 nullity 111 seconds 0.3375740051269531
+STEP 15 nullity 113 seconds 0.36224865913391113
+STEP 16 nullity 115 seconds 0.3869442939758301
+STEP 17 nullity 116 seconds 0.41142845153808594
+STEP 18 nullity 117 seconds 0.4354989528656006
+FINISHED True order 18 nullity 117 seconds 0.43581604957580566
+START 012_013 valuation prime 32003 order -1 nullity 0 target 95 seconds 0.06943106651306152
+STEP 0 nullity 11 seconds 0.0739753246307373
+STEP 1 nullity 22 seconds 0.08045744895935059
+STEP 2 nullity 31 seconds 0.08873987197875977
+STEP 3 nullity 40 seconds 0.09884142875671387
+STEP 4 nullity 48 seconds 0.11056828498840332
+STEP 5 nullity 56 seconds 0.12382292747497559
+STEP 6 nullity 62 seconds 0.13855910301208496
+STEP 7 nullity 68 seconds 0.1546919345855713
+STEP 8 nullity 73 seconds 0.17171239852905273
+STEP 9 nullity 78 seconds 0.1895437240600586
+STEP 10 nullity 82 seconds 0.2082350254058838
+STEP 11 nullity 85 seconds 0.22740387916564941
+STEP 12 nullity 87 seconds 0.24674773216247559
+STEP 13 nullity 89 seconds 0.2661318778991699
+STEP 14 nullity 91 seconds 0.2857370376586914
+STEP 15 nullity 92 seconds 0.3053162097930908
+STEP 16 nullity 93 seconds 0.32459020614624023
+STEP 17 nullity 94 seconds 0.3436450958251953
+STEP 18 nullity 95 seconds 0.3624908924102783
+FINISHED True order 18 nullity 95 seconds 0.36275815963745117
+START 012_013 valuation prime 32003 order -1 nullity 0 target 8 seconds 0.07097744941711426
+STEP 0 nullity 2 seconds 0.07461023330688477
+STEP 1 nullity 4 seconds 0.07852840423583984
+STEP 2 nullity 6 seconds 0.08267855644226074
+STEP 3 nullity 7 seconds 0.08709573745727539
+STEP 4 nullity 8 seconds 0.09163713455200195
+FINISHED True order 4 nullity 8 seconds 0.0919182300567627
+START 012_013 valuation prime 32003 order -1 nullity 0 target 0 seconds 0.07086467742919922
+STEP 0 nullity 0 seconds 0.07420516014099121
+FINISHED True order 0 nullity 0 seconds 0.07444143295288086
+FORECAST_BATCH_FINISHED 2.0314226150512695

@@ -1,0 +1,16 @@
+{
+  "prefix": "resume_z0cert_shiftm2",
+  "pair": "012_013",
+  "kind": "valuation",
+  "prime": 32003,
+  "order": 0,
+  "dimension": 92,
+  "nullity": 0,
+  "target": 0,
+  "attained": true,
+  "free_coordinates": [],
+  "initial": null,
+  "steps": [],
+  "representation": "injective kernel transitions",
+  "seconds": 0.07423591613769531
+}

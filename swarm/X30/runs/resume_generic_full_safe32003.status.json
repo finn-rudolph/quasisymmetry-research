@@ -1,0 +1,23 @@
+{
+  "source": "swarm/X30/runs/generic_h.ms",
+  "source_sha256": "419be6e3b7da796fb57161e4847dc10e5d0275412cf1d96d17c7209d1491029b",
+  "original_polynomials_sha256": "e9d03acdbdf51dda0ff8cf07b13e32d4bd803c2f5137200fb6f572fdab480151",
+  "prime": 32003,
+  "command": [
+    "msolve",
+    "-f",
+    "swarm/X30/runs/resume_generic_full_safe32003.ms",
+    "-o",
+    "swarm/X30/runs/resume_generic_full_safe32003.answer.txt",
+    "-t",
+    "6",
+    "-v",
+    "2",
+    "-g",
+    "1"
+  ],
+  "rc": -11,
+  "seconds": 299.23086380958557,
+  "extra": [],
+  "modular_coefficient_audit": "swarm/X30/runs/resume_generic_full_safe32003.coefficient_audit.json"
+}

@@ -47,6 +47,21 @@ pressure roots. Nor does a finite-field point prove a real or rational
 solution. The original Z0 chart, its real locus and its characteristic-zero
 status remain undecided by this calculation.
 
+The subsequent specialized pressure check identifies the precise defect here:
+all ten augmented minors containing row 0 vanish at the **same** pressure
+p=23023, whereas every augmented minor omitting row 0 is nonzero there.
+Thus the augmented row 0 is zero, but the other augmented rows span dimension
+3, making the geometry equations inconsistent. The five original bivariate
+resultants all used row 0, so they missed this degeneration. This is checked
+exactly in `resume_z0cert_pressure_slice.py` and its JSON output. It is not
+the different-pressure-root phenomenon in this particular witness.
+
+Adding the necessary resultant `Res_p(F,M123)` removes this witness. In the
+full modular projection, `Res_b(G012,G123)` removes the entire unexplained
+degree-46 common factor; the remaining nonguard gcd is
+`(y-3)^8*(y+2)^65` modulo 32003. This is a modular reduction, not yet its
+characteristic-zero certificate. See `runs/resume_z0cert_project123.txt`.
+
 Reproduction:
 
     PYTHONDONTWRITEBYTECODE=1 SW_TIMEOUT=10 swarm/sw run X30 swarm/X30/resume_z0cert_witness_literal.py
