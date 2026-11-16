@@ -42,4 +42,6 @@ with `G=2`); for M22's R jobs complex-only components are possible (M22's README
 | 16 Nov 02:55 | 29290411-12 | X35's ASK: exact-Q Singular liftstd for X30's generic all-eta system in X35's toric form (`cert_toric_generic.ms`, degrees 24 -> 18, unit mod 32003 in 132 s / 4 GB locally; scheme equivalence proved), saturated and guard-power 2; X35's `cert_bezout.py` verifies by exact multiplication | normal, 1 CPU, 64G, 3.5 h | |
 | 16 Nov 03:05 | 29272188-89 | X32 beta = 0 stage 12 via X32's `solve_export.py`: both hit X32's own 3 h cap (timeout_no_decision); pair-capped run at degree 7 with 56k pairs; uncapped at degree 7 with 83k pairs (a degree-7 round took 2.3 h), 58 GB | | no decision |
 | 16 Nov 03:05 | (see slurm out) | X32 beta = 0 full model at 32003, X32's prepared input (hash-checked) uncapped, 24 h | preemptable, 32, 320G | |
-| 16 Nov 03:05 | 29290628-30 | X35 toric generic input mod 32003 and 65521 (msolve) | normal, 16, 64G, 1 h | |
+| 16 Nov 03:05 | 29290628-30 | X35 toric generic input mod 32003 and 65521 (msolve) | normal, 16, 64G, 1 h | **[1] at both primes**, 75 s, 1.7 GB each |
+| 16 Nov 03:10 | 29291093 | M22 B_hw ux_110 at 65521 resubmitted with 360G (OUT_OF_MEMORY at 96G after 4 h 52 min) | preemptable, 16, 360G | |
+| 16 Nov 03:10 | (see slurm out) | X35 toric generic input over Q (msolve char 0; strong evidence, not a certificate) | normal, 16, 64G, 2 h | |
