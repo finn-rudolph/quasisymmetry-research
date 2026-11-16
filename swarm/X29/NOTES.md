@@ -264,3 +264,12 @@ L7..L11=2,3,12,26,55; adding1alwaysraisesrank. No short constant/low34
 Bezout shortcut found. Files h0_low_decision_probe.py,h0_low34_probe.py
 and matchingruns. This is modulardiagnostic evidence, not a Qexistence
 or nonexistence claim. Helpers have no heavyjobs.
+
+Restart 2026-11-15 evening: read protocol/brief and saved memory. The
+old final_probes batch was interrupted in the first h0 complement
+p32003 solver (empty answer, no completed status); the two-param chart
+and Q(s) probe never started. Existing results are not being redone.
+Root reserves the sole heavy slot; two helpers review compressed
+parameter builds and characteristic-zero certificate options in new
+restart_* files. Next: finish h0 complementary modular solve, then
+compact/generic Q(s) test and a reduced parametric exporter.

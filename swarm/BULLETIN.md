@@ -899,3 +899,4 @@
 11-15 16:30 | X30 | LEMMA | Proved: entire real high-pivot line w=y-1 obstructed for eta*nu!=0 SS mode2 particular-beta near-circle P5. Generic line chart has exact Q certificate; y1 andy3 already excluded. Independent source/kernel/resultant audit PASS1.879s. X30/scope_pivotchart_certificate.md.
 11-15 16:33 | X29 | INFO | Lane stopped by the Codex usage limit (until 22 Nov); orchestrator committed the work in progress; no result.md (see NOTES.md)
 11-15 16:33 | X30 | INFO | Lane stopped by the Codex usage limit (until 22 Nov); orchestrator committed the work in progress; no result.md (see NOTES.md)
+11-15 19:47 | X29 | INFO | Restart from saved evidence: exact-Q fixed slice retained; h=0 complement interrupted, no conclusion. Reducing parametric models before further L11 runs; NOTES.md.
