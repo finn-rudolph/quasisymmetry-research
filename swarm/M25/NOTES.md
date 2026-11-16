@@ -88,3 +88,14 @@ On {W != 0}: E <=> Delta chi = 0, T := det(grad F, grad G, grad H) = 0, D := det
   in k'), a quartic (k', u1, k''; linear in k''), two polynomials k' u1 + c u1 + c', one more linear in k'.
 - 02:35 Generic sweep started (sweep_generic.sh, seeds 2-9, primes 65521 and 32009, nominal stage 10, cores 18-19).
   First result: seed 2 (h0=29, a0=29, g0=3, s0=4): unit, 165 s.
+- 02:40 (after an API interruption; orchestrator asked to continue) State: sweep_generic.sh still running (4 of 16 slices
+  done, all unit at nominal stage 10). Finished meanwhile:
+  * par_h0.py with ALL THREE parameters (a0, g0, s0) symbolic, p = 65521: engine 347 s, 22 conditions (up to 17263 terms,
+    degree 34) in 11 variables; msolve died with rc -11 after 253 s. CAUSE (probable): msolve was started from inside
+    `swarm/sw run`, i.e. under `ulimit -v 3 GB` (M24's note: msolve must not run under ulimit -v). Same for the rc -11 of the
+    level-<=3 test at stage 10. To redo from the plain shell (taskset + timeout).
+  * slice_s0a.py --sym g0 (zero strain, U_re != 0, one symbolic parameter, automatic guards): after nominal stage 8 ONE
+    condition in (k', u1, k''; g0) (3821 terms, degree 25); stage 9 ran out of memory (3 GB). Guards met: pivot of k'''
+    (k' + c1 g0 + c2), a 63-term polynomial in (k', k'', g0, u1), three more of degree 2-3.
+  * cluster/gen_line.py written (standalone generator for the orchestrator: generic / umbilic / zerostrain with symbolic
+    parameters, prints EXPORTED); not yet tested.
