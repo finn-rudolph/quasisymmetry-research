@@ -53,3 +53,16 @@ quotient equations. A finite-field unit ideal alone is insufficient.
 Current evidence: algebraic reduction only; no characteristic-zero B(9)
 certificate is asserted by this note before completion of the final
 unit-ideal step and independent verification.
+
+## Completed exact work
+
+The independent exact replay and full source regeneration pass in
+`verify_reduction.txt`. The boundary `4*k3v0-13=0` now has a checked
+46-term Bezout identity over Q, proving the finite-jet vanishing result
+stated with its full hypotheses in `theorem.md`.
+The complementary necessary ideal has ten equations in four variables;
+a direct rational Singular lift timed out at 110 seconds. This timeout
+proves nothing. Its low-degree structure is better seen over
+Q(k3v0): three polynomial variables of degree at most four. The separate
+parameter-lift tool and cluster job retain denominators so that any
+result has an explicit exceptional cubic locus.

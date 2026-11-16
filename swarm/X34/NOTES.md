@@ -83,3 +83,30 @@ artifact below 2MB and record unsuccessful attempts explicitly.
   substituted exactly) can remove a variable without any new guard.
   Second rational slice a42 nospan generation currently running with90s
   cap, output `runs/x33_a42_nospan_generate.txt`; root polls to completion.
+
+## Round 4: X33 exact preprocessing and modular certificate supports
+
+- Both Q slice generations ended. Pivot-specific polynomial shears remove
+  1 coordinate at a0 (18eq/7vars) and3 at a42 (21eq/9vars), retaining
+  degree5 and all branches. Complete proof and independent replay PASS:
+  `x30/x33_pivot_lemma.md`, `x30/x33_generation_audit.md`,
+  `x30/x33_affine_audit.py`; models `runs/x33_a{0,42}_pivot.json`.
+- Literal modular Bezout identities at32003 produced/verified for BOTH
+  models, in3.9s/6.2s. These remain CLAIMs, not Q certificates. a0 uses
+  6386 multiplier monomials, defining a6398x6386 rational Bezout matrix.
+- Root now computes the rank and a fixed nonsingular modular minor for
+  that matrix,180s/4GB cap, `runs/x33_a0_rank.txt`. Poll until completion.
+  If the rational left kernel is cheaply reconstructible, its exact
+  annihilation plus this minor could prove Q membership by duality.
+- ORCH confirmed all9 X29/X27 exact lifts and optional CRT job submitted
+  to cluster (bulletin00:12). Do not duplicate these jobs locally.
+- a0 support rank completed:4594, nonzero minor19591 mod32003,
+  leftnullity1804. This is only a Q rank LOWER bound; no consistency
+  inference. Existing dense dual recovery may be expensive at this size.
+- Exact unimodular LLL changed the a0 generator basis, reducing maximum
+  coefficient bits213->184 without changing the ideal (U*A=B, detU=-1).
+  Applied to a42 too. Independent polynomial-combination verifier runs
+  before using either model. One180s exact lift of the improved a0 basis
+  is next, log `runs/x33_a0_lll_lift_driver.txt`; must poll to completion.
+- M22 Q(u)3var lift also timed out60s; no generic identity obtained.
+  Improved reduced cluster alternatives being finalized; fullB9 open.

@@ -71,5 +71,6 @@ if '--source' in sys.argv:
     assert raw==rebuilt
     uv=u2_coords(M);assert P(str(uv['ux_110']))==-2*t and P(str(uv['ux_101']))==2*w
     assert P(str(M.ranktwo()))==-8*u-4
+    za=list(gens);za[1]=C.constant(0);za[2]=C.constant(0);assert all(not P(str(f)).compose(*za) for f in uv.values())
     print('SOURCE_REGENERATION_PASS',len(raw),flush=True)
 print('M22_REDUCTION_CERTIFICATE_PASS',flush=True)

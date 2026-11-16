@@ -32,12 +32,30 @@ doubled second-order axis corrections remain free. Additional resonant
 homogeneous beta data, mixed Fourier modes, other eta, and field-level
 existence/convergence are outside this result.
 
-## 2. X33 two MHS slices: not yet certified
+## 2. X33 two MHS slices: exact reductions, exclusion not yet certified
 
 Targets fix X24's generic rational second jet and k3_1,...,k3_9=0,
 except k3_6=a with a=0 or42. They have W=216 or-120 and L=-42 or0.
 The prior modular unit ideals do not yet imply a rational exclusion.
-Equivalent smaller-height rational generating sets are being constructed.
+
+**LEMMA (exact preprocessing).** The regenerated rational models reduce
+by global polynomial graph substitutions to18eq/7vars for a0 and
+21eq/9vars for a42, both degree<=5. All parameter strata are preserved.
+An integer unimodular generator change then reduces coefficient heights
+from213bits to184/173bits. The exact polynomial equalities and detU=-1
+have been independently verified for both cases. Proofs:
+[x30/x33_pivot_lemma.md](x30/x33_pivot_lemma.md),
+[x29/x33_lll_proof.md](x29/x33_lll_proof.md).
+
+**CLAIM, exact finite-field scope only.** Literal modular Bezout identities
+for both reduced ideals were checked at32003. For a0 their support gives
+a6398x6386 rational matrix A with a nonzero4594-square minor modulo32003
+(determinant19591). This proves rank_Q A>=4594, but does not prove the
+constant vector belongs to its image. The corresponding modular left
+nullity1804 is not promoted to a characteristic-zero rank statement.
+
+Exact-Q lift jobs and the fully specified rational-dual alternative are
+documented in [cluster/X33_README.md](cluster/X33_README.md).
 
 ## 3. X29/X27 invariant vacuum slices: not yet newly certified
 

@@ -1,0 +1,4 @@
+PIVOT 0 equation 0 coordinate k5_1 remaining_variables 11 equations 23 terms 5566 degree 5
+PIVOT 1 equation 6 coordinate k6_1 remaining_variables 10 equations 22 terms 5224 degree 5
+PIVOT 2 equation 19 coordinate k7_1 remaining_variables 9 equations 21 terms 4763 degree 5
+EXPORTED swarm/X34/runs/x33_a42_pivot.json vars 9 eqs 21 steps 3 seconds 0.17704296112060547

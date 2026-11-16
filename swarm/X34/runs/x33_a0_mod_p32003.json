@@ -1,0 +1,91 @@
+{
+  "prime": 32003,
+  "names": [
+    "k4_10",
+    "k4_9",
+    "k4_6",
+    "k4_5",
+    "k4_4",
+    "k4_3",
+    "k4_2"
+  ],
+  "input_sha256": "c886c03356593d7fdb25e7611a2d90d7e4d26d6b8c4d9b7b06e02c33f63a1f95",
+  "verified_modular_identity": true,
+  "multipliers": [
+    [
+      "swarm/X34/runs/x33_a0_mod_p32003_multiplier1.part0.txt.gz"
+    ],
+    [
+      "swarm/X34/runs/x33_a0_mod_p32003_multiplier2.part0.txt.gz"
+    ],
+    [
+      "swarm/X34/runs/x33_a0_mod_p32003_multiplier3.part0.txt.gz"
+    ],
+    [
+      "swarm/X34/runs/x33_a0_mod_p32003_multiplier4.part0.txt.gz"
+    ],
+    [
+      "swarm/X34/runs/x33_a0_mod_p32003_multiplier5.part0.txt.gz"
+    ],
+    [
+      "swarm/X34/runs/x33_a0_mod_p32003_multiplier6.part0.txt.gz"
+    ],
+    [
+      "swarm/X34/runs/x33_a0_mod_p32003_multiplier7.part0.txt.gz"
+    ],
+    [
+      "swarm/X34/runs/x33_a0_mod_p32003_multiplier8.part0.txt.gz"
+    ],
+    [
+      "swarm/X34/runs/x33_a0_mod_p32003_multiplier9.part0.txt.gz"
+    ],
+    [
+      "swarm/X34/runs/x33_a0_mod_p32003_multiplier10.part0.txt.gz"
+    ],
+    [
+      "swarm/X34/runs/x33_a0_mod_p32003_multiplier11.part0.txt.gz"
+    ],
+    [
+      "swarm/X34/runs/x33_a0_mod_p32003_multiplier12.part0.txt.gz"
+    ],
+    [
+      "swarm/X34/runs/x33_a0_mod_p32003_multiplier13.part0.txt.gz"
+    ],
+    [
+      "swarm/X34/runs/x33_a0_mod_p32003_multiplier14.part0.txt.gz"
+    ],
+    [
+      "swarm/X34/runs/x33_a0_mod_p32003_multiplier15.part0.txt.gz"
+    ],
+    [
+      "swarm/X34/runs/x33_a0_mod_p32003_multiplier16.part0.txt.gz"
+    ],
+    [
+      "swarm/X34/runs/x33_a0_mod_p32003_multiplier17.part0.txt.gz"
+    ],
+    [
+      "swarm/X34/runs/x33_a0_mod_p32003_multiplier18.part0.txt.gz"
+    ]
+  ],
+  "identity": "sum_i h_i*f_i=1 in F_p[x]",
+  "terms": [
+    681,
+    526,
+    681,
+    681,
+    681,
+    296,
+    296,
+    296,
+    296,
+    296,
+    290,
+    290,
+    290,
+    290,
+    139,
+    139,
+    109,
+    109
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "model": "swarm/X34/runs/x33_a42_pivot.json",
+  "input_sha256": "f94c757b6a0096daf4ee45a1ed849df5dd5337779155e7f6693bb90a04246ecc",
+  "names": [
+    "k6_0",
+    "k5_0",
+    "k4_10",
+    "k4_9",
+    "k4_6",
+    "k4_5",
+    "k4_4",
+    "k4_3",
+    "k4_2"
+  ],
+  "method": "lift",
+  "status": "inconclusive_no_rational_certificate",
+  "verified_characteristic_zero": false,
+  "used_primes": [
+    32003
+  ],
+  "events": [
+    {
+      "prime": 32003,
+      "method": "lift",
+      "returncode": 0,
+      "seconds": 5.988704442977905,
+      "verified": true,
+      "input_sha256": "f94c757b6a0096daf4ee45a1ed849df5dd5337779155e7f6693bb90a04246ecc",
+      "terms": 13031,
+      "modulus_bits": 15,
+      "support_changes": 13031,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 2
+      }
+    }
+  ],
+  "caution": "Nonunique modular lifts may vary. Only an exact Q identity is accepted.",
+  "seconds": 6.1453330516815186,
+  "crt_modulus_bits": 15
+}

@@ -1,0 +1,2 @@
+LLL_START 21 rows 461 columns maxbits 213
+EXPORTED swarm/X34/runs/x33_a42_lll.json rows 21 maxbits 173 det -1 seconds 0.11830520629882812

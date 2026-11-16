@@ -1,0 +1,55 @@
+{
+  "prime": 0,
+  "variables": [
+    "x",
+    "y"
+  ],
+  "equations": [
+    "x + 2",
+    "x^2 + y"
+  ],
+  "lll_reduction": {
+    "source": "swarm/X34/x29/x33_lll_toy.json",
+    "source_equations_sha256": "c11b831465716b7cd6e0d5602b760703d92f305e868b68b44be07b579ac2ba27",
+    "input_scales": [
+      "1/100001",
+      "1/200002",
+      "1/300003"
+    ],
+    "transformation_U": [
+      [
+        "-1",
+        "1",
+        "0"
+      ],
+      [
+        "1",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "1"
+      ]
+    ],
+    "determinant": -1,
+    "output_rows": [
+      2,
+      1
+    ],
+    "output_scales": [
+      "1",
+      "1"
+    ],
+    "removed_zero_rows": [
+      0
+    ],
+    "exact_matrix_identity_checked": true,
+    "input_rows": 3,
+    "monomial_columns": 4,
+    "input_max_bits": 2,
+    "output_max_bits": 2,
+    "arithmetic": "fmpz_mat exact integer identities"
+  }
+}

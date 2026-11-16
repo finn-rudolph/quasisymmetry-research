@@ -1,0 +1,13 @@
+{
+  "result": "EXACT_Q_GENERATOR_SPAN_EQUALITY_PASS",
+  "source": "swarm/X34/runs/x33_a0_pivot.json",
+  "target": "swarm/X34/runs/x33_a0_lll.json",
+  "all_polynomial_identities_checked": true,
+  "unimodular_determinant": -1,
+  "input_generators": 18,
+  "output_generators": 18,
+  "coefficient_height_before_bits": 213,
+  "coefficient_height_after_bits": 184,
+  "no_solver_and_no_new_exclusion": true,
+  "seconds": 0.01449441909790039
+}

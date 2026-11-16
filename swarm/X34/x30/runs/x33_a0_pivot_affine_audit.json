@@ -1,0 +1,27 @@
+{
+  "verified": true,
+  "source": "swarm/X34/runs/x33_a0_nospan.json",
+  "reduced_model": "swarm/X34/runs/x33_a0_pivot.json",
+  "source_sha256": "6231c45383828f7691b7232b7f346d563ae44756e7c33c7a12d4ee2223382e51",
+  "reduced_sha256": "47d5d15e368a0a1402efea2a2fa40db7d80d1270f707f1884a74598efdc8902a",
+  "steps": [
+    {
+      "step": 0,
+      "direction_scope": "pivot",
+      "coordinate": "k5_1",
+      "pivot": 0,
+      "equations_after": 18
+    }
+  ],
+  "remaining_variables": [
+    "k4_2",
+    "k4_3",
+    "k4_4",
+    "k4_5",
+    "k4_6",
+    "k4_9",
+    "k4_10"
+  ],
+  "meaning": "Global zero-set equivalence over every characteristic-zero field via invertible linear shears and nonzero constant pivots; no parameter localization added.",
+  "seconds": 0.06448864936828613
+}

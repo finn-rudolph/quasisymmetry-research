@@ -1,0 +1,1 @@
+EXACT_Q_UNIT_IDEAL_PASS {'source': 'swarm/X34/m22/h_zero.json', 'verified': True, 'identity': 'sum_i h_i*f_i=1', 'arithmetic': 'python-flint fmpq_mpoly', 'terms': 46, 'seconds': 0.03763437271118164}

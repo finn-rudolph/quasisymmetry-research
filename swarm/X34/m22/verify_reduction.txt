@@ -1,11 +1,11 @@
 EXACT_BRANCH_REDUCTION_PASS h_zero
 EXACT_BRANCH_REDUCTION_PASS h_nonzero
-{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 25, "seconds": 0.0014493465423583984}
-{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 59, "seconds": 0.001992464065551758}
-{"level": 5, "compatibility_only": false, "equations": 2, "active": 3, "substitutions": 1, "max_degree": 2, "terms": 8, "Xterms": 247, "seconds": 0.006454944610595703}
-{"level": 6, "compatibility_only": false, "equations": 6, "active": 6, "substitutions": 1, "max_degree": 3, "terms": 48, "Xterms": 940, "seconds": 0.010112524032592773}
-{"level": 7, "compatibility_only": false, "equations": 15, "active": 7, "substitutions": 4, "max_degree": 5, "terms": 269, "Xterms": 5933, "seconds": 0.06157207489013672}
-{"level": 8, "compatibility_only": false, "equations": 25, "active": 8, "substitutions": 4, "max_degree": 7, "terms": 1203, "Xterms": 25474, "seconds": 0.23611879348754883}
-{"level": 9, "compatibility_only": true, "equations": 46, "active": 9, "substitutions": 5, "max_degree": 9, "terms": 7744, "Xterms": 25, "seconds": 0.5755853652954102}
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 25, "seconds": 0.0014274120330810547}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 59, "seconds": 0.001851797103881836}
+{"level": 5, "compatibility_only": false, "equations": 2, "active": 3, "substitutions": 1, "max_degree": 2, "terms": 8, "Xterms": 247, "seconds": 0.0062046051025390625}
+{"level": 6, "compatibility_only": false, "equations": 6, "active": 6, "substitutions": 1, "max_degree": 3, "terms": 48, "Xterms": 940, "seconds": 0.00970005989074707}
+{"level": 7, "compatibility_only": false, "equations": 15, "active": 7, "substitutions": 4, "max_degree": 5, "terms": 269, "Xterms": 5933, "seconds": 0.060570478439331055}
+{"level": 8, "compatibility_only": false, "equations": 25, "active": 8, "substitutions": 4, "max_degree": 7, "terms": 1203, "Xterms": 25474, "seconds": 0.22504901885986328}
+{"level": 9, "compatibility_only": true, "equations": 46, "active": 9, "substitutions": 5, "max_degree": 9, "terms": 7744, "Xterms": 25, "seconds": 0.5612359046936035}
 SOURCE_REGENERATION_PASS 46
 M22_REDUCTION_CERTIFICATE_PASS

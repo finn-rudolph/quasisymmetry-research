@@ -1,0 +1,4 @@
+EXACT_AFFINE_STEP_PASS {'step': 0, 'direction_scope': 'pivot', 'coordinate': 'k5_1', 'pivot': 0, 'equations_after': 23}
+EXACT_AFFINE_STEP_PASS {'step': 1, 'direction_scope': 'pivot', 'coordinate': 'k6_1', 'pivot': 6, 'equations_after': 22}
+EXACT_AFFINE_STEP_PASS {'step': 2, 'direction_scope': 'pivot', 'coordinate': 'k7_1', 'pivot': 19, 'equations_after': 21}
+X33_AFFINE_EXACT_AUDIT_PASS 0.17079544067382812
