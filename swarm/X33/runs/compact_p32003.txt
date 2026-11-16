@@ -1,0 +1,17 @@
+CHART verified identically
+{"phase": "raw", "level": 6, "equations": 6, "terms": 672, "seconds": 0.04}
+{"level": 6, "final": false, "equations": 1, "active": 14, "substitutions": 5, "max_degree": 3, "terms": 93, "Xterms": 19179, "seconds": 0.149}
+EXPORTED /home/d92/Code/mhd/swarm/X33/runs/compact_p32003_L6.json
+{"phase": "raw", "level": 7, "equations": 11, "terms": 5449, "seconds": 0.13}
+{"level": 7, "final": false, "equations": 5, "active": 24, "substitutions": 6, "max_degree": 4, "terms": 2103, "Xterms": 118610, "seconds": 0.891}
+EXPORTED /home/d92/Code/mhd/swarm/X33/runs/compact_p32003_L7.json
+{"phase": "raw", "level": 8, "equations": 20, "terms": 32684, "seconds": 0.68}
+{"level": 8, "final": false, "equations": 13, "active": 31, "substitutions": 8, "max_degree": 5, "terms": 17447, "Xterms": 594538, "seconds": 6.388}
+EXPORTED /home/d92/Code/mhd/swarm/X33/runs/compact_p32003_L8.json
+{"phase": "raw", "level": 9, "equations": 34, "terms": 163780, "seconds": 4.63}
+{"level": 9, "final": false, "equations": 26, "active": 37, "substitutions": 9, "max_degree": 6, "terms": 103985, "Xterms": 2541774, "seconds": 37.323}
+EXPORTED /home/d92/Code/mhd/swarm/X33/runs/compact_p32003_L9.json
+FLINT exception (General error):
+    Unable to allocate memory (2491896).
+timeout: the monitored command dumped core
+swarm/sw: line 98:    16 Aborted                    taskset -c "$cores" timeout "$t" "$py" "$@"

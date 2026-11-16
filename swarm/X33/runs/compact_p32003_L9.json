@@ -1,0 +1,440 @@
+{
+  "format": "X33 constant-pivot MHS polynomial system v1",
+  "prime": 32003,
+  "stage": 9,
+  "seed": "X24 generic rational Z2",
+  "variables": [
+    "k3_1",
+    "k3_2",
+    "k3_3",
+    "k3_4",
+    "k3_5",
+    "k3_6",
+    "k3_7",
+    "k3_8",
+    "k3_9",
+    "k4_2",
+    "k4_3",
+    "k4_4",
+    "k4_5",
+    "k4_6",
+    "k4_8",
+    "k4_9",
+    "k4_10",
+    "k5_0",
+    "k5_1",
+    "k5_2",
+    "k5_3",
+    "k5_4",
+    "k5_5",
+    "k5_10",
+    "k6_0",
+    "k6_1",
+    "k6_2",
+    "k6_3",
+    "k6_4",
+    "k6_5",
+    "k6_11",
+    "k7_0",
+    "k7_1",
+    "k7_2",
+    "k7_3",
+    "k7_4",
+    "k7_5"
+  ],
+  "all_variables": [
+    "k3_1",
+    "k3_2",
+    "k3_3",
+    "k3_4",
+    "k3_5",
+    "k3_6",
+    "k3_7",
+    "k3_8",
+    "k3_9",
+    "k4_2",
+    "k4_3",
+    "k4_4",
+    "k4_5",
+    "k4_6",
+    "k4_8",
+    "k4_9",
+    "k4_10",
+    "k5_0",
+    "k5_1",
+    "k5_2",
+    "k5_3",
+    "k5_4",
+    "k5_5",
+    "k5_6",
+    "k5_7",
+    "k5_8",
+    "k5_9",
+    "k5_10",
+    "k5_11",
+    "k6_0",
+    "k6_1",
+    "k6_2",
+    "k6_3",
+    "k6_4",
+    "k6_5",
+    "k6_6",
+    "k6_7",
+    "k6_8",
+    "k6_9",
+    "k6_10",
+    "k6_11",
+    "k6_12",
+    "k7_0",
+    "k7_1",
+    "k7_2",
+    "k7_3",
+    "k7_4",
+    "k7_5",
+    "k7_6",
+    "k7_7",
+    "k7_8",
+    "k7_9",
+    "k7_10",
+    "k7_11",
+    "k7_12",
+    "k7_13",
+    "k8_0",
+    "k8_1",
+    "k8_2",
+    "k8_3",
+    "k8_4",
+    "k8_5",
+    "k8_6",
+    "k8_7",
+    "k8_8",
+    "k8_9",
+    "k8_10",
+    "k8_11",
+    "k8_12",
+    "k8_13",
+    "k8_14",
+    "k9_0",
+    "k9_1",
+    "k9_2",
+    "k9_3",
+    "k9_4",
+    "k9_5",
+    "k9_6",
+    "k9_7",
+    "k9_8",
+    "k9_9",
+    "k9_10",
+    "k9_11",
+    "k9_12",
+    "k9_13",
+    "k9_14",
+    "k9_15"
+  ],
+  "fixed": {},
+  "compact": true,
+  "latest": true,
+  "pressure_gauge": true,
+  "ranktwo": "31995*k3_6 + 16*k3_7 + 216",
+  "constant_guards": {
+    "F0": 1,
+    "C0": 2,
+    "G0": 2,
+    "dp_norm2": 1,
+    "normalized_strain_norm2": 34
+  },
+  "minor_guard": "None needed: this lifted model preserves all high-matrix rank strata. X24 minor restriction is a subset.",
+  "stats": [
+    {
+      "level": 6,
+      "final": false,
+      "equations": 1,
+      "active": 14,
+      "substitutions": 5,
+      "max_degree": 3,
+      "terms": 93,
+      "Xterms": 19179,
+      "seconds": 0.149
+    },
+    {
+      "level": 7,
+      "final": false,
+      "equations": 5,
+      "active": 24,
+      "substitutions": 6,
+      "max_degree": 4,
+      "terms": 2103,
+      "Xterms": 118610,
+      "seconds": 0.891
+    },
+    {
+      "level": 8,
+      "final": false,
+      "equations": 13,
+      "active": 31,
+      "substitutions": 8,
+      "max_degree": 5,
+      "terms": 17447,
+      "Xterms": 594538,
+      "seconds": 6.388
+    },
+    {
+      "level": 9,
+      "final": false,
+      "equations": 26,
+      "active": 37,
+      "substitutions": 9,
+      "max_degree": 6,
+      "terms": 103985,
+      "Xterms": 2541774,
+      "seconds": 37.323
+    }
+  ],
+  "kernel_coordinates": {
+    "6": [
+      {
+        "name": "k6_0",
+        "column": 169
+      },
+      {
+        "name": "k6_1",
+        "column": 170
+      },
+      {
+        "name": "k6_2",
+        "column": 172
+      },
+      {
+        "name": "k6_3",
+        "column": 175
+      },
+      {
+        "name": "k6_4",
+        "column": 179
+      },
+      {
+        "name": "k6_5",
+        "column": 184
+      },
+      {
+        "name": "k6_6",
+        "column": 190
+      },
+      {
+        "name": "k6_7",
+        "column": 228
+      },
+      {
+        "name": "k6_8",
+        "column": 233
+      },
+      {
+        "name": "k6_9",
+        "column": 253
+      },
+      {
+        "name": "k6_10",
+        "column": 259
+      },
+      {
+        "name": "k6_11",
+        "column": 260
+      },
+      {
+        "name": "k6_12",
+        "column": 261
+      }
+    ],
+    "7": [
+      {
+        "name": "k7_0",
+        "column": 262
+      },
+      {
+        "name": "k7_1",
+        "column": 263
+      },
+      {
+        "name": "k7_2",
+        "column": 265
+      },
+      {
+        "name": "k7_3",
+        "column": 268
+      },
+      {
+        "name": "k7_4",
+        "column": 272
+      },
+      {
+        "name": "k7_5",
+        "column": 277
+      },
+      {
+        "name": "k7_6",
+        "column": 283
+      },
+      {
+        "name": "k7_7",
+        "column": 290
+      },
+      {
+        "name": "k7_8",
+        "column": 341
+      },
+      {
+        "name": "k7_9",
+        "column": 347
+      },
+      {
+        "name": "k7_10",
+        "column": 374
+      },
+      {
+        "name": "k7_11",
+        "column": 381
+      },
+      {
+        "name": "k7_12",
+        "column": 382
+      },
+      {
+        "name": "k7_13",
+        "column": 383
+      }
+    ],
+    "8": [
+      {
+        "name": "k8_0",
+        "column": 384
+      },
+      {
+        "name": "k8_1",
+        "column": 385
+      },
+      {
+        "name": "k8_2",
+        "column": 387
+      },
+      {
+        "name": "k8_3",
+        "column": 390
+      },
+      {
+        "name": "k8_4",
+        "column": 394
+      },
+      {
+        "name": "k8_5",
+        "column": 399
+      },
+      {
+        "name": "k8_6",
+        "column": 405
+      },
+      {
+        "name": "k8_7",
+        "column": 412
+      },
+      {
+        "name": "k8_8",
+        "column": 420
+      },
+      {
+        "name": "k8_9",
+        "column": 486
+      },
+      {
+        "name": "k8_10",
+        "column": 493
+      },
+      {
+        "name": "k8_11",
+        "column": 528
+      },
+      {
+        "name": "k8_12",
+        "column": 536
+      },
+      {
+        "name": "k8_13",
+        "column": 537
+      },
+      {
+        "name": "k8_14",
+        "column": 538
+      }
+    ],
+    "9": [
+      {
+        "name": "k9_0",
+        "column": 539
+      },
+      {
+        "name": "k9_1",
+        "column": 540
+      },
+      {
+        "name": "k9_2",
+        "column": 542
+      },
+      {
+        "name": "k9_3",
+        "column": 545
+      },
+      {
+        "name": "k9_4",
+        "column": 549
+      },
+      {
+        "name": "k9_5",
+        "column": 554
+      },
+      {
+        "name": "k9_6",
+        "column": 560
+      },
+      {
+        "name": "k9_7",
+        "column": 567
+      },
+      {
+        "name": "k9_8",
+        "column": 575
+      },
+      {
+        "name": "k9_9",
+        "column": 584
+      },
+      {
+        "name": "k9_10",
+        "column": 667
+      },
+      {
+        "name": "k9_11",
+        "column": 675
+      },
+      {
+        "name": "k9_12",
+        "column": 719
+      },
+      {
+        "name": "k9_13",
+        "column": 728
+      },
+      {
+        "name": "k9_14",
+        "column": 729
+      },
+      {
+        "name": "k9_15",
+        "column": 730
+      }
+    ]
+  },
+  "limits": "Finite jets only. Constant-pivot elimination preserves algebraic zero sets over stated coefficient field.",
+  "equation_files": [
+    "compact_p32003_L9.eq_000.json",
+    "compact_p32003_L9.eq_001.json"
+  ]
+}

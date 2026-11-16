@@ -1,0 +1,14 @@
+CHART verified identically
+{"phase": "raw", "level": 6, "equations": 9, "terms": 1053, "seconds": 0.03}
+{"level": 6, "final": false, "equations": 1, "active": 14, "substitutions": 5, "max_degree": 3, "terms": 93, "Xterms": 19179, "seconds": 0.157}
+EXPORTED /home/d92/Code/mhd/swarm/X33/runs/full_p32003_L6.json
+{"phase": "raw", "level": 7, "equations": 18, "terms": 8912, "seconds": 0.12}
+{"level": 7, "final": false, "equations": 3, "active": 21, "substitutions": 8, "max_degree": 5, "terms": 1786, "Xterms": 242520, "seconds": 2.254}
+EXPORTED /home/d92/Code/mhd/swarm/X33/runs/full_p32003_L7.json
+{"phase": "raw", "level": 8, "equations": 31, "terms": 107772, "seconds": 1.18}
+{"level": 8, "final": false, "equations": 9, "active": 24, "substitutions": 11, "max_degree": 7, "terms": 17010, "Xterms": 1950676, "seconds": 34.451}
+EXPORTED /home/d92/Code/mhd/swarm/X33/runs/full_p32003_L8.json
+FLINT exception (General error):
+    Unable to allocate memory (167552).
+timeout: the monitored command dumped core
+swarm/sw: line 98:    16 Aborted                    taskset -c "$cores" timeout "$t" "$py" "$@"
