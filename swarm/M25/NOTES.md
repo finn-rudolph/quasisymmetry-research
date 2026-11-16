@@ -61,3 +61,14 @@ On {W != 0}: E <=> Delta chi = 0, T := det(grad F, grad G, grad H) = 0, D := det
   nominal stage 9: 7 conditions (degree 8, ~330 terms each, quadratic in (k3, g2)); nominal stage 10: 19 conditions (deg <= 10);
   msolve: UNIT ideal at nominal stage 10 (141 s). runs/slice_seed1_L10.txt, runs/slice_L10.ms. [CLAIM, exact mod p]
   So in these variables the pointwise statement (P) is a 4-parameter family (h0, a0, g0, s0) of 7-variable systems.
+- 02:05 Zero-strain branch on a slice (slice_s0.py; k0=1, h0=6, a0=20, g0=29 numeric; a(x) from (E0) with s = 0; all other
+  jets free): engine to nominal stage 9 in 0.4 s; BOTH targets U_re, U_im (U := c_1 (u_c)'' = -i a'' + 2 i lam a' + (lam^2-lam')(1-ia);
+  U = 0 <=> u restricted to l affine in x) lie in the radical of the stage-9 ideal (msolve Rabinowitsch: [1], 2-3 s each;
+  vars k1,h1,k2,h2,k3,k4,k5,tt). This is (B) on a 2-parameter family of M22's slices (r and W free). [CLAIM mod 65521]
+  At s = 0: S1|s=0 = (8kh+g) k [2a k'' - (1+a^2) g'] + ..., T11 loses g''' (its coefficient is s*...).
+- 02:08 pjet2.py: parametric engine (parameters symbolic, unit pivots via inverse variables z_j f_j = 1). With ONE parameter (g0)
+  symbolic the zero-strain stage-9 system has 24 conditions up to 3900 terms, degree 19 in g0; msolve did not finish in 4 min
+  (killed). Plain parametric Groebner does not scale; plan: line-wise sub-branching (U_re == 0 or not), then smaller systems.
+- 02:12 EXACT-SOLUTION CHECK (t24_exact_check.py): axisymmetric stellarator-symmetric vacuum field chi = 2 atan2(y,x) + f(R,z)
+  (f a harmonic quintic polynomial odd in z), Killing witness: a equals X f_z/d (direction of u), s = 0, S1 = 0, CA = 0, U = 0,
+  all exactly (sympy rationals). Confirms the dictionary (lambda, gamma_3) <-> (k,h,a,g), the strain formula, R1 and CA.
