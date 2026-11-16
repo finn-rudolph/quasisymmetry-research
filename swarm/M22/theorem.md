@@ -1,8 +1,10 @@
 # M22: proved statements (zero strain along a stellarator symmetry line)
 
 Evidence levels: Lemma 0, Lemma 1, Proposition 2, Corollary 3 have complete hand proofs below, with exact symbolic
-checks (`lemma1_check.py`, sympy, generic functions; output `runs/lemma1_check.txt`). The base case (Section 4) is
-NOT proved here in general; its status is stated there and in `result.md`.
+checks (`lemma1_check.py`, sympy, generic functions; output `runs/lemma1_check.txt`); Proposition 4 is an exact
+family verified symbolically (`helical_check.py`). The two algebraic statements B(L), R(L) of Section 5 are NOT
+proved in general (exact computations on fixed second jets only: CLAIM); the "Conditional theorem" there is a proved
+implication from them.
 
 ## Setting and notation
 
@@ -83,13 +85,13 @@ Remarks.
 
 ## Proposition 2 (what zero strain on the line means; the base case)
 
-Let chi satisfy (L) and v in V(B) with v perpendicular to l on l and S_v = 0 on l (for a stellarator-symmetric
-solution: S_u has on l only the component S(e_x, e_perp), so this is ONE scalar condition s(x) = 0). Put
-v0(x) := v(x,0,0). Then
- (a) Dv = omega(x) x  on l, with omega = e_x x v0'(x)  (omega perpendicular to l). The osculating Killing field
+Let chi be harmonic and odd under sigma, B != 0 on l, and let v in V(B) be anti-invariant (sigma_* v = -v) with
+S_v = 0 on l. (On l an anti-invariant v is perpendicular to l, Dv has only the entries (x,perp), (perp,x), (x,par),
+(par,x), and S_v has only the component S(e_x, e_perp) =: s, because S_v B = 0; so S_v = 0 on l is ONE scalar
+condition s(x) = 0.) Put v0(x) := v(x,0,0). Then
+ (a) Dv = omega(x) x  on l, with omega = e_x x v0'(x), perpendicular to l. The osculating Killing field
      K_x(q) = v0(x) + omega(x) x (q - (x,0,0)) satisfies d K_x / dx = omega'(x) x (q - (x,0,0)).
- (b) Let moreover v be anti-invariant (sigma_* v = -v; then omega is perpendicular to l). The first normal part
-     of S_v is
+ (b) The first normal part of S_v is
      S_1 = alpha (e_x e_x - e_perp e_perp),   alpha = -v0''(x) . (y, z),
      and the quadratic part of v at p = (x0,0,0) is, with X = x - x0, alpha_y = -v0''.e_perp, alpha_z = -v0''.e_par,
      and (eta, zeta) the normal coordinates at p,
@@ -99,10 +101,9 @@ v0(x) := v(x,0,0). Then
      on x  <=>  the 2-jet of v at every point of l is the 2-jet of a Killing field.
  (d) For the witness u of a solution with F' != 0:  u0' = (Hess_perp F / F') u0  on l (Hess_perp F the normal
      block of Hess F on l), so the base case reads [(Hess_perp F / F')' + (Hess_perp F / F')^2] u0 = 0.
-Proof. (a) On l, Dv is skew, so Dv = omega x; v0' = Dv e_x = omega x e_x, hence omega = e_x x v0' + (omega.e_x) e_x.
-For anti-invariant v the matrix Dv on l has only the entries (x,perp), (perp,x), (x,par), (par,x), so omega.e_x = 0
-(in general the e_x-component of omega is carried along in K_x; the statement of (a) with omega = e_x x v0' is for
-anti-invariant v). d K_x/dx = v0' - omega x e_x + omega' x (q - p_x) = omega' x (q - p_x).
+Proof. (a) On l, Dv is skew, so Dv = omega x; v0' = Dv e_x = omega x e_x, hence omega = e_x x v0' + (omega.e_x) e_x,
+and omega.e_x = 0 because the (perp,par) entry of Dv vanishes on l.
+d K_x/dx = v0' - omega x e_x + omega' x (q - p_x) = omega' x (q - p_x).
 (b) d_x(Dv)|_l = omega' x, i.e. d_x d_j v_i = (omega' x)_ij on l. For m, n in {y, z}: d_m S_xx = d_m d_x v_x =
 (omega' x)_xm, which is alpha = -omega'_3 y + omega'_2 z = -v0''.(y,z) (v0'' = omega' x e_x);
 d_m S_xn = ((omega' x)_nm + d_m d_n v_x)/2 = 0 (omega'_1 = 0, and v_x is odd in (y,z)). S = 0 on l and S B = 0 give
