@@ -274,3 +274,36 @@ full generic E!=0 chart remain unresolved over Q.
 The minor sample audit completed successfully in1.11s, checking all90
 matrix entries, five coefficient dictionaries and105 scalar determinant
 comparisons. Its evidence remains sample verification as described above.
+
+## 8. E0 main modular projection forecast
+
+The exact support bound is substantially sharper than the first
+classical bound1903. `resume_generic_E0_mod_projection.py` computes
+Sylvester assignment bounds with integral primal/dual certificates,
+then constructs each modular polynomial by arbitrary-precision
+coefficient reduction. This bypasses the defective msolve reader.
+For pairs01,12,13,14, the resultant degrees over F32003 are respectively
+1483,1506,1506,1506, exactly attaining their characteristic-zero upper
+bounds. Thus these four degrees are preserved. Their modular valuations
+at y=0 exceed the proved support lower bounds by18,15,13,18 respectively;
+the missing vanishing coefficients are not yet certified over Q.
+
+The five original pair resultants01,12,13,14,23 have normalized common
+modular factor of degree162. Removing only known y=1 and y=2/5 guard
+factors leaves degree102, factoring over F32003 into degrees1 (power3),
+2,5,92. Additional mixed pairs05 and56, with minor5=minor1+minor2 and
+minor6=minor3+minor4, leave this common factor unchanged. The complete
+mixed run finished in1.12s and its process closed normally; log
+`runs/resume_generic_E0_mod_projection_mixed.txt`, per-pair exact finite
+field data `runs/resume_generic_E0_mod_<pair>_p32003.json`, and summary
+`runs/resume_generic_E0_mod_projection.json`. The first summary is
+preserved separately with suffix `_initial.json`.
+
+These are exact finite-field computations and degree bounds, not an
+E0 exclusion over Q. A continuation must identify the residual factors
+(possibly projected L=0 or Zhat=0 points), certify any required valuation
+cancellations, and keep all original guards. A separate bounded exact-Q
+lift on the smaller three-variable necessary input
+`runs/resume_generic_E0minors.ms` is prepared via
+`resume_generic_lift.py`; the earlier lift timeouts used the five-variable
+full source inputs, not this smaller ideal.

@@ -1,6 +1,6 @@
 # Eta = +/-1, curvature-nonzero modes3 and4: exact reductions
 
-Status: exact equivalent reductions and one-prime inconsistency evidence;
+Status: exact equivalent reductions and two-prime inconsistency evidence;
 **no characteristic-zero exclusion yet**. This extends the saved mode3/4
 raw models into small usable systems. It does not transfer the proved
 mode2 exclusion to other modes by a change of frequency.
@@ -95,24 +95,25 @@ substitutions, determinant chains and models are
 and each global pivot, including the pressure compatibility at w=1.
 All four audits passed in1.0-1.1s. Thus these two exceptional charts
 and the generic one exhaust curvature-nonzero eta=+/-1 mode3/4 data
-with x!=0. None of these boundary models has yet been solved.
+with x!=0. All four boundary models subsequently returned the unit ideal at both
+32003 and65521; characteristic-zero exclusions remain unproved.
 
 ## Solver evidence, separate from the exact reductions
 
 For each generic h model, msolve returned the reduced basis[1] modulo
-32003, in0.62s(n=3) and0.82s(n=4). `solve_local.py` first reduces every
+32003 and subsequently65521, in0.62s(n=3) and0.82s(n=4). `solve_local.py` first reduces every
 integer coefficient with arbitrary-precision arithmetic and checks the
 emitted polynomial with an independent literal parser, avoiding the
 known external-parser overflow issue. The solver inputs, answers,
 coefficient audits, statuses and logs are
 `runs/resume_modes_eta1_n{3,4}_probe_p32003.*`.
 
-**Evidence level: CLAIM, exact mod32003 only.** This does not prove
-emptiness in characteristic zero. No additional prime, rational-mode
-probe, or characteristic-zero certificate has been executed in this
-batch. No nonsymmetric formal candidate was obtained.
+**Evidence level: CLAIM, exact mod32003 and65521 only.** This does not
+prove emptiness in characteristic zero. No rational-mode probe or
+characteristic-zero certificate was attempted. No nonsymmetric formal
+candidate was obtained.
 
-`resume_modes_eta1_resultants.py` is prepared (unrun): it eliminates h
+`resume_modes_eta1_resultants.py` completed both mode projections: it eliminates h
 by selected two-row minors, reduces pressure by its already invertible
 cubic leading coefficient, and computes exact first resultants in p.
 It retains all potential rank losses and removes only the declared
@@ -120,3 +121,40 @@ unit factors. A subsequent certificate would still need to eliminate
 the remaining(x,w) variables with a characteristic-zero argument and
 separately handle the two exceptional charts. The all-eta generic
 problem remains open independently of this slice.
+
+## Final bounded probe update
+
+The final batch adds a second prime, probes every boundary chart, and
+computes the first exact pressure projections.
+`resume_modes_eta1_probes.sh` completed all ten requested followups in3s,
+without reaching any resource bound. The generic n=3 and n=4 h systems
+both return[1] modulo65521 as well as32003. All four exceptional
+(n,w)=(3,0),(3,1),(4,0),(4,1) systems also return[1] at both32003 and65521.
+Each call uses the safe arbitrary-precision coefficient reduction and
+literal-parser audit in `solve_local.py`. Detailed records use
+`runs/resume_modes_eta1_n{3,4}_probe_p65521.*` and
+`runs/resume_modes_eta1_n{3,4}_w{0,1}_probe_p{32003,65521}.*`;
+the batch log is `runs/resume_modes_eta1_probes.txt`.
+
+Consequently the entire finite chart cover for nonzero-curvature
+eta=+/-1 mode3 or4 is inconsistent at both primes. **Evidence remains
+CLAIM, exact mod p only; no characteristic-zero exclusion follows
+without a separate certificate.** The pure-torsion charts are already
+excluded over Q by `resume_modes_torsion_theorem.md`.
+
+The optional `resume_modes_eta1_resultants.py` computation also completed,
+in about0.08s per mode. It constructs the necessary h-pair minors for
+pairs01,02,03,04, records and verifies exact pressure pseudo-division
+identities, and computes four exact pressure resultants. After removing
+only constants and powers of x,w,w-1, their bidegrees(w,x) for both
+modes are respectively
+
+    (35,24), (39,28), (43,30), (43,30).
+
+The saved polynomials and identities are
+`runs/resume_modes_eta1_n{3,4}_resultant_p_{01,02,03,04}.json`, with
+bivariate solver inputs `_resultants.ms` and provenance manifests.
+These exact necessary projections are ready for a later bounded
+certificate search. No second projection, exact generic Q certificate,
+or independent Sylvester reassembly of these first projections was
+attempted in this final batch. All processes have ended.

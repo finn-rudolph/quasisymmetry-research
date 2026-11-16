@@ -40,8 +40,15 @@ degree102 after y-1,5y-2 removal, factors1^3,2,5,92; mixed pairs do not
 remove it. No exclusion yet. Generic helper prepares exact L/Zhat guard
 diagnosis plus a bounded exact lift on the smaller3-variable necessary
 system (previous failed lifts used the5-variable full source).
-Mode helper currently owns<=30s for final safe n3/4 probes; generic helper
-next<=60s, D2 helper supports certificate work read-only. No root run.
+Mode helper final batch CLOSED: complete nonzero-curvature n3/n4 eta=+-1
+chart cover (generic plus w0,w1) reports unit at32003 AND65521 with
+independently audited coefficient reduction. This is CLAIM, not Q proof.
+Four exact first pressure resultants per mode are saved; independent
+Sylvester reassembly and second projections remain undone. See
+resume_modes_eta1_report.md. Pure torsion remains proved separately over Q.
+D2 now owns<=20s E0 guard diagnosis; after explicit release generic helper
+owns<=10s bivariate guard-power membership plus<=30s saturated exact lift.
+No root run; mode helper is finished. No full mode3/4 Q theorem is asserted.
 Earlier active-job notes below are historical, not current assignments.
 
 New E=L=0 proof: resume_generic_E0_l0_proof.md, independent audit PASS

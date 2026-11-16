@@ -5,7 +5,7 @@ itself a proof that those factors lift or exhaust actual common zeros.
 """
 import gzip,json,math,time
 from pathlib import Path
-from flint import fmpq_mpoly_ctx,fmpq_mpoly,nmod_poly
+from flint import fmpq,fmpq_mpoly_ctx,fmpq_mpoly,nmod_poly
 base=Path('swarm/X30/runs');start=time.time();d=json.load(gzip.open(base/'resume_generic_E0module.json.gz','rt'))
 C=fmpq_mpoly_ctx.get(['x','y'],ordering='lex');x,y=C.gens();F=[fmpq_mpoly(r['poly'],C) for r in d['minors']]
 L=fmpq_mpoly(d['extra_lc'],C);Z=x*(y-1)*(7*y+2)-3*y;guards=[y,y-1,5*y-2]
@@ -30,7 +30,7 @@ out={'source':'resume_generic_E0module.json.gz','boundaries':{},'prime':prime,'r
 for label,G in [('x0',x),('Z',Z),('L',L)]:
     records=[];common=None
     for idx,f in list(enumerate(F))+[('01sum',F[0]+F[1]),('01sum2',F[0]+2*F[1]),('12sum',F[1]+F[2])]:
-        raw=G.resultant(f,'x');r,powers,scale=clean(raw);restored=r/C.constant(scale)
+        raw=G.resultant(f,'x');r,powers,scale=clean(raw);restored=r/fmpq(scale)
         for u,k in zip(guards,powers):restored*=u**k
         assert restored==raw
         common=r if common is None else common.gcd(r)
