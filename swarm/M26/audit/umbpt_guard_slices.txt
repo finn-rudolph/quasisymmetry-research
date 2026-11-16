@@ -1,0 +1,6 @@
+p=65521 g0=-7/6 (residue 10919): after stage 10: eliminated []; core ['k2', 'k3', 'h1', 'h2', 'g1', 'g2']; 27 conditions (0.4s) | #length of basis: 1 element | basis: [1]:
+p=65521 g0=g* (residue 29434): after stage 10: eliminated []; core ['k2', 'h1', 'h2', 'g1', 'g2']; 18 conditions (0.5s) | #length of basis: 1 element | basis: [1]:
+p=65521 g0=-1 (residue 65520): after stage 10: eliminated []; core ['k2', 'h1', 'h2', 'h3', 'g1', 'g2']; 28 conditions (0.3s) | #length of basis: 1 element | basis: [1]:
+p=32009 g0=-7/6 (residue 26673): after stage 10: eliminated []; core ['k2', 'k3', 'h1', 'h2', 'g1', 'g2']; 27 conditions (0.4s) | #length of basis: 1 element | basis: [1]:
+p=32009 g0=g* (residue 24846): after stage 10: eliminated []; core ['k2', 'h1', 'h2', 'g1', 'g2']; 18 conditions (0.5s) | #length of basis: 1 element | basis: [1]:
+p=32009 g0=-1 (residue 32008): after stage 10: eliminated []; core ['k2', 'h1', 'h2', 'h3', 'g1', 'g2']; 28 conditions (0.3s) | #length of basis: 1 element | basis: [1]:

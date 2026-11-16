@@ -1,0 +1,10 @@
+after stage 5: eliminated []; core ['k2', 'k3', 'h1', 'h2', 'h3', 'g1', 'g2']; 0 conditions (0.0s)
+after stage 6: eliminated []; core ['k2', 'k3', 'h1', 'h2', 'h3', 'g1', 'g2']; 0 conditions (0.0s)
+after stage 7: eliminated []; core ['k2', 'k3', 'h1', 'h2', 'h3', 'g1', 'g2']; 3 conditions (0.1s)
+after stage 8: eliminated ['k3', 'h3']; core ['k2', 'h1', 'h2', 'g1', 'g2']; 0 conditions (1.1s)
+after stage 9: eliminated []; core ['k2', 'h1', 'h2', 'g1', 'g2']; 9 conditions (21.0s)
+GUARDS declared automatically at L = 9, p = 65521:
+    g0 + 36087
+    g0 + 1
+    g0 + 54602
+exit 0
