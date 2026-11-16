@@ -203,13 +203,18 @@ not identically zero on l) falls into exactly one of the following cases, each d
      phase space of Section 5 and satisfy all higher conditions.
  U (umbilic line): h = 0 on I, s and g not identically zero.
  S (zero strain): s = 0 on I, g not identically zero. Claim to prove: U = 0 on I ((B) of M22 / M24).
- W: g = 0 on I (W = 0 on l). Here T = D = 0 no longer determine the witness; M24's Lemma S and (R*) treat this case in the
-     (chi, u) formulation; the chi-only line system degenerates (V00 = 0: no pivot for gamma_5) and was not used.
+ W: g = 0 on I (W = 0 on l). Here T = D = 0 no longer determine the witness from the 3-jet; M24's Lemma S and (R*) treat this
+     case in the (chi, u) formulation; the chi-only line system degenerates (V00 = 0: no pivot for gamma_5) and was not used.
+     What the chi-only system says there (hand computation, not machine-checked): G = G_3 + O(rho^5) on l, H = b d_par G_3 +
+     O(rho^4), and the first non-trivial part of T is T_3 = F' b {G_3, d_par G_3} (Poisson bracket in the normal plane), so
+     T_3 = 0 iff G_3 = c l^3 is the cube of a real linear form l. If c != 0 the kernel of l is the direction of u0 (u(G) = 0),
+     so a is then determined by the jets of (k, h) of order <= 3 through the w^2 wbar coefficient of G, and gamma_5 by its w^3
+     coefficient: the system closes on the two functions (k, h). If c = 0 on I one is in the situation of M24's Lemma S.
 
 In case G the pointwise statement needed is
 
  (P_G): for all real (h, a, g, s) with s a h g != 0 (k = 1), the conditions on the remaining seven phase-space coordinates
-        (k', k'', k''', h', h'', g', g'') coming from the jets of nominal stage <= 10 have no common zero.
+        (k', k'', k''', h', h'', g', g'') coming from the jets of nominal stage <= 11 have no common real zero.
 
 This is a 4-parameter family of 7-variable polynomial systems. It is X29's / M24's statement (P) restricted to second jets
 with a h != 0 (the second jet (a,h,k,r,t) is (a, h, s) and one relation between g and k', Lemma 3 (c); W = 2kg is free in
@@ -217,6 +222,18 @@ with a h != 0 (the second jet (a,h,k,r,t) is (a, h, s) and one relation between 
 The stratum h = 0 of (P), which X29 could not decide pointwise, is needed only for lines of case U, where h = 0 holds with
 all its derivatives; that is a much smaller problem (three parameters (a, g, s), unknowns k', k'', k''', g', g'').
 Results: `result.md`.
+
+Structure of case G beyond level 3 (CLAIM: exact mod p on slices, `slice.py`, `t22_rank.py`, `t29_level5_struct.py`). With
+(h, a, g, s) fixed in F_p (k = 1) and h''' eliminated by CA, the unknowns are (k', k'', k''', h', h'', g', g''):
+- nominal stage 9 (level 5): exactly 5 independent conditions (the engine returns 7 polynomials of F_p-linear rank 5), each of
+  degree 2 in (k''', g'') with five linearly independent quadratic parts; the solution set over a generic parameter value
+  is 2-dimensional (fixing two more jets leaves a zero-dimensional system, fixing three gives the unit ideal). So invariant
+  jets with non-zero strain exist through nominal stage 9 over every generic second jet;
+- nominal stage 10: 14 linearly independent conditions, unit ideal on every slice tested.
+Dimension count: the 5 conditions of stage 9 leave fibres of dimension 2; their first derivatives along the line (stage 10)
+are 5 more conditions, so the set of parameters (h, a, g, s) over which stage-10 jets exist is expected to have codimension 3;
+it disappears (codimension > 4) only at nominal stage 11. This is why (P_G) is stated at stage 11 although every slice is
+already empty at stage 10, and why runs with one or two free parameters cannot decide it.
 
 ### Theorem L (the line form of M24's Theorem 0; a proved implication)
 Let (chi, u) be a real-analytic stellarator-symmetric solution of E on a connected open set N containing a segment I of l,

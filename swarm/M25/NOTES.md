@@ -1,12 +1,25 @@
 # M25 notes: the stellarator-symmetric vacuum problem as an ODE system on the symmetry line
 
-**Status (16 Nov, 02:40):** theorem.md written (explicit line system, exact identities over Q). Decisions so far (all exact
-mod p unless stated): generic branch: unit ideal at nominal stage 10 on random 4-parameter slices (sweep running, 2 primes);
-zero-strain branch: U (u0'') in the radical at nominal stage 9 on slices; exact identity S1|s=0 = 2k^2(8kh+g)U_im - 4k^2(...)U_re
-(over Q); umbilic line h = 0: unit at nominal stage 9, also with s symbolic; all three parameters symbolic: running.
-Branch g = 0 (W = 0 on l): the chi-only system degenerates, not treated (M24's (R*)).
-NEXT: (1) result.md; (2) finish parametric umbilic branch (two primes); (3) zero-strain sub-branch S.a (U_re != 0) with
-automatic guards, parametric; (4) cluster job specs (parametric generic lines; 3-parameter zero strain).
+**Status (16 Nov, 03:25; log times before 01:55 are approximate):** documents written: `theorem.md` (line system, exact
+identities, Theorem L), `result.md` (evidence table), `cluster/README.md` (jobs submitted by ORCH: U3, G1, Z1, Z3, G2; later
+added ZU, ZE). Local runs still going: generic sweep (32009), Singular over Q for the sub-branch s = 0, h = 0, msolve on the
+generic branch with s symbolic.
+
+What is done (details below and in result.md):
+- PROVED (exact over Q): chi-only form (Lemma 1); line system and its stage structure (Prop. 2); real line functions and
+  strain (Lemma 3); principal ODE 2k^2 g s' = S1 and the zero-strain identity (Prop. 4); level 3 = {g''', k'''', CA} (Prop. 5);
+  Theorem L (implication).
+- CLAIMS (mod p): generic slices unit at nominal stage 10 (8 random 4-tuples, two primes); umbilic / zero-strain / their
+  sub-branches on 10 slices x 2 primes each; umbilic with s symbolic.
+- VALIDATION: Cartesian comparison (t2), exact solution (t24), engine vs symbolic CA (t20), engine on an exact solution
+  through nominal stage 11 (t32).
+Dead ends: branch g = 0 in the chi-only system (degenerate; M24's (R*) covers it); levels <= 3 alone (do not decide U or S
+except S + umbilic); plain parametric msolve with >= 2 symbolic parameters locally (memory); Singular over Q is slow.
+NEXT (for a successor): (1) read ORCH's cluster answers (U3, G1, Z1, Z3, G2, ZU, ZE) and record them in result.md Sec. 5;
+(2) if U3 is [1] at two primes, (U) is settled mod p for all parameters; (3) (P_G) needs a 4-parameter statement at nominal
+stage 11: no route yet (see theorem.md Sec. 6, dimension count); (4) characteristic zero: the engine is modular; the symbolic
+generators (tower.py) are over Q through stage 9; (5) the W = 0 branch on the line (theorem.md Sec. 6, case W: T_3 = 0 forces
+G_3 = c l^3); (6) pressure: not started here (X36).
 
 ## Setting (as M22 / M24)
 E: Delta chi = 0, div u = 0, [u, grad chi] = 0, u.grad chi = 1; sigma(x,y,z) = (x,-y,-z); chi odd, u anti-invariant;
