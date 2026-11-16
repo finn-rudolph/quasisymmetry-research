@@ -1,0 +1,1 @@
+{"manifest": "swarm/X29/cluster/inputs/generic_s_p32003.manifest.json", "bytes": 11596330, "parts": 9, "equations": 41, "variables": 10}

@@ -1,0 +1,14 @@
+CONTEXT {"next_level": 3, "old_variables": 62, "new_variables": 10, "seconds": 0.20552754402160645}
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 34, "seconds": 0.0038423538208007812, "projected_bilinear_terms": 81}
+CONTEXT {"next_level": 4, "old_variables": 10, "new_variables": 15, "seconds": 0.0009005069732666016}
+{"level": 4, "compatibility_only": false, "equations": 1, "active": 2, "substitutions": 0, "max_degree": 1, "terms": 2, "Xterms": 116, "seconds": 0.005393505096435547, "projected_bilinear_terms": 191}
+CONTEXT {"next_level": 5, "old_variables": 15, "new_variables": 20, "seconds": 0.001409769058227539}
+{"level": 5, "compatibility_only": false, "equations": 1, "active": 2, "substitutions": 2, "max_degree": 1, "terms": 2, "Xterms": 1074, "seconds": 0.027391433715820312, "projected_bilinear_terms": 840}
+CONTEXT {"next_level": null, "old_variables": 20, "new_variables": 18, "seconds": 0.009224414825439453}
+CONTEXT {"next_level": 6, "old_variables": 18, "new_variables": 24, "seconds": 0.00667572021484375}
+{"level": 6, "compatibility_only": false, "equations": 1, "active": 2, "substitutions": 2, "max_degree": 1, "terms": 2, "Xterms": 7356, "seconds": 0.1302354335784912, "projected_bilinear_terms": 1629}
+CONTEXT {"next_level": null, "old_variables": 24, "new_variables": 22, "seconds": 0.044356346130371094}
+CONTEXT {"next_level": 7, "old_variables": 22, "new_variables": 28, "seconds": 0.0445559024810791}
+{"level": 7, "compatibility_only": false, "equations": 3, "active": 10, "substitutions": 4, "max_degree": 7, "terms": 170, "Xterms": 58976, "seconds": 1.6844005584716797, "projected_bilinear_terms": 4219}
+CONTEXT {"next_level": null, "old_variables": 28, "new_variables": 24, "seconds": 0.36530518531799316}
+CONTEXT {"next_level": 8, "old_variables": 24, "new_variables": 31, "seconds": 0.38656020164489746}

@@ -316,3 +316,16 @@ Natural final compatibility operator exactQaudit PASSED (all20 rows
 annihilate top symbol); proof restart_genuine.md. Current sole job
 session36733: full a0_s L11 modular Bezout lift at32003,60s/4GB,
 restart_cert_a0_line_lift_driver.txt. Next compacted broad a0(s,w) build.
+
+Full-line a0_s modular lift ENDED timeout60s, no verified modular
+identity, so no support matrix or rational proof attempted. X30 reports
+an msolve huge-integer parserbug; X29 solve_slice.py already explicitly
+reduces rational coefficients. Independent saved-input audit PASSED:
+23 persisted modular inputs including cluster generic chunks, coefficient
+literals<p and no fractions. Actual hashes in restart_cert_parser_audit.json;
+old unpersisted memfd inputs are explicitly outside this audit.
+Current sole heavyjob session27980: compacted BROAD a0(s,w) plane,
+a0,h=2+w,k1,r2,t=2s-2, s*w!=0, W=4w; includes h0 atw=-2,
+no h inverse. F32003 fullL11 build1200s/4GB, checkpointsL9/L10;
+runs/restart_a0_sw_build.txt. Cluster generic input11.6MB in9smallchunks
+prepared; executable tiny smoke still pending, no external job submitted.

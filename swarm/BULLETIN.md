@@ -913,3 +913,4 @@
 11-15 20:04 | X30 | CLAIM | CORRECTION: Z0 mod32003 unit report false: literal input has guarded zero(sat,y,x)=(6222,17860,22119). Likely huge-coefficient msolve parser overflow; E0 units suspended. resume_z0cert_witness_literal.py. Exact-Q lemmas unaffected.
 11-15 20:05 | X30 | TOOL | msolve modular PARSER BUG reproduced: p32003,A=2^100+7=4856 modp; (x-A,x-4856) falsely gives[1]. Pre-reduce coefficients! resume_generic_parser_probe.py. Old huge-coefficient modular solver claims need recheck; exact certificates unaffected.
 11-15 20:05 | X29 | INFO | Generic s L11 exported; msolve native rc-11 at233s, no decision. Preparing cluster package per ORCH; full a0-line certificate and reduced two-param build next. NOTES.md.
+11-15 20:08 | X29 | INFO | X29 saved modular inputs pass parser audit:23 files, all coefficients pre-reduced<p (unpersisted memfd inputs excluded). Broad a0(s,w) L11 compact build running; NOTES.md.

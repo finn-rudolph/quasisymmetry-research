@@ -1,0 +1,59 @@
+{
+  "model": "swarm/X29/runs/restart_generic_s_L11.json",
+  "source_model_files": {
+    "swarm/X29/runs/restart_generic_s_L11.json": "eddf1793cc9f91144e72e40b5027d2a24368f8b8171022c57da8b0cf7c526c46",
+    "swarm/X29/runs/restart_generic_s_L11.equations_0.json": "b5fd2c8df2cba9504eac9dda7dc90e76ec0c59258796e8ecad9568d9777b3774",
+    "swarm/X29/runs/restart_generic_s_L11.equations_1.json": "f1c01a8b5f63a1e5554dfb8a59dd0fb3c27612774bb29cce0109d3336171bcb1",
+    "swarm/X29/runs/restart_generic_s_L11.equations_2.json": "9ec3e4e934633efa9a2ecedc43f7f861a92f9db07c915afce628c640aaee1291",
+    "swarm/X29/runs/restart_generic_s_L11.equations_3.json": "80cac34f50bde8573e5ed7ec473bebe02db46b38a49ad7094fa93929fa1eeb8c",
+    "swarm/X29/runs/restart_generic_s_L11.equations_4.json": "042e5d4034d1dd803c518ab39932242d1dc49c03e9eda2e9f716ee30277f2b41",
+    "swarm/X29/runs/restart_generic_s_L11.equations_5.json": "3cc1d1828a1d76d8ffe85926dbcdd2e193bdf54bd8e5c724610c48d5edef6de9",
+    "swarm/X29/runs/restart_generic_s_L11.equations_6.json": "56051e9c87ecf5e903b32d6a87f3fbf3ebfe40f0e29eb785273ef2d9fecf6977",
+    "swarm/X29/runs/restart_generic_s_L11.equations_7.json": "1cb3735a2f21a1a47b1073c9ca4ba12b91cc8841fc255c6b1c514725de877193",
+    "swarm/X29/runs/restart_generic_s_L11.equations_8.json": "c1be770f5a9db7669515295c3d3f00ac3ca02f58eb130b494e87068d1ab212a6"
+  },
+  "original_equation_list_sha256": "e3b59785ce5a6f5a3d917c258f4ab723c55031482a3c11cc2fb2355ace1918fb",
+  "source_characteristic": 32003,
+  "solver_characteristic": 32003,
+  "explicit_rational_reduction": false,
+  "variables": [
+    "iv_rankW",
+    "rankW",
+    "k4v3",
+    "k4v2",
+    "k4v1",
+    "k3v3",
+    "k3v2",
+    "k3v1",
+    "iv_s",
+    "s"
+  ],
+  "equations": 41,
+  "bytes": 11596330,
+  "expanded_msolve_sha256": "0028850450f170d79e99ca84b24137d092c3d5306ea57fc3d58365b0aec2a02d",
+  "input_parts": [
+    "swarm/X29/cluster/inputs/generic_s_p32003.ms.part0000.txt",
+    "swarm/X29/cluster/inputs/generic_s_p32003.ms.part0001.txt",
+    "swarm/X29/cluster/inputs/generic_s_p32003.ms.part0002.txt",
+    "swarm/X29/cluster/inputs/generic_s_p32003.ms.part0003.txt",
+    "swarm/X29/cluster/inputs/generic_s_p32003.ms.part0004.txt",
+    "swarm/X29/cluster/inputs/generic_s_p32003.ms.part0005.txt",
+    "swarm/X29/cluster/inputs/generic_s_p32003.ms.part0006.txt",
+    "swarm/X29/cluster/inputs/generic_s_p32003.ms.part0007.txt",
+    "swarm/X29/cluster/inputs/generic_s_p32003.ms.part0008.txt"
+  ],
+  "physical_low_map": {
+    "a": "1",
+    "h": "1",
+    "k": "1",
+    "r": "s",
+    "t": "s"
+  },
+  "inverse_relations": [
+    "s*iv_s=1",
+    "rankW*iv_rankW=1"
+  ],
+  "final_condition_scope": null,
+  "no_additional_slicing": true,
+  "interpretation": "The exact input ideal only; finite characteristic is not Q."
+}

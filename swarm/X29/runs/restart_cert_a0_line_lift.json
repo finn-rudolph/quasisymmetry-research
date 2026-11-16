@@ -1,0 +1,28 @@
+{
+  "model": "swarm/X29/runs/a0_s_Q_L11_compact.json",
+  "input_sha256": "d850023f83a363195805a49a49aa6eceb0806f828b56fece40675e85f37fe683",
+  "names": [
+    "k4v4",
+    "k4v0",
+    "k3v3",
+    "k3v2",
+    "k3v0",
+    "iv_s",
+    "s"
+  ],
+  "status": "inconclusive_no_rational_certificate",
+  "verified_characteristic_zero": false,
+  "used_primes": [],
+  "events": [
+    {
+      "prime": 32003,
+      "returncode": 124,
+      "seconds": 60.02578806877136,
+      "verified": false,
+      "input_sha256": "d850023f83a363195805a49a49aa6eceb0806f828b56fece40675e85f37fe683"
+    }
+  ],
+  "caution": "Nonunique modular lifts may vary. Only an exact Q identity is accepted.",
+  "seconds": 60.16106343269348,
+  "crt_modulus_bits": 1
+}
