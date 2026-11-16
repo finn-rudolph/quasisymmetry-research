@@ -5,7 +5,11 @@
 every line point vanishes): TRUE at invariant stage 9 on 8 fixed zero-strain second jets, exact mod 32003 (msolve:
 ideal + T*alpha - 1 is the unit ideal; base ideal = the linear Killing ideal), incl. the umbilic slice h = 0 and the
 axis slice a = 0. At stage 7 it is FALSE (non-Killing components, dim 3, degree 32; 3-jet projection = one relation).
-Parametric version (h, r free; then a free) running. See Round 2 below.
+See Round 2. (3) ROUTE 4 (dG = 0, i.e. W = 0 along the line, strain not assumed zero): at stage 9 the jets with
+non-zero strain exist only on the hypersurface a h^2 = k (r - h) of second jets (40 of 40 slices off it: unit ideal;
+9 of 9 on it: non-unit), and there they have G = B.grad F = 0 to the visible order: the helical rank-one family
+chi = d phi + c Z, u = alpha(R) d_phi + beta(R) d_Z (exact solutions, B symmetric, |B| constant on field lines).
+See Round 3. Parametric core for the base case (h, r free at a = 1) running.
 
 ## Setting
 E: Delta chi = 0, div u = 0, [u, grad chi] = 0, u.grad chi = 1. sigma(x,y,z) = (x,-y,-z), chi odd, u anti-invariant,
@@ -63,3 +67,32 @@ line jets are non-Killing at all those points; B(9) must therefore hold for EVER
 scaling; k != 0 near the axis by X27 Lemma A): a parametric statement, or an exceptional parameter set shown empty.
 Note: u Killing already means that B is Euclidean-symmetric ([u,B] = 0), so for the search (no non-symmetric QS
 field) Lemma C of X27 is not even needed once zero line strain => Killing.
+
+## Round 3: route 4, the dG = 0 alternative (W = 0 along the line), CLAIM level (exact mod p) + exact family
+Tools: `wline_model.py` (InvariantModel + the conditions [x^j] d_y G (x,0,0) = 0, j <= L-4; formula
+d_y G = 4 chi_xy (B_y chi_xy + B_z chi_xz) + 2 (B_y^2 chi_yyy + 2 B_y B_z chi_yyz + B_z^2 chi_yzz) on the line,
+checked against X13's W = ranktwo()), `sweep3.py`, `wline_gb.py`, `wline_family.py`, `helical_check.py`.
+- dG = 0 along l  <=>  g(x) = 0  <=>  W = 0 on l  <=>  H = B(B(F)) = 0 on l (in M20's chart F_tt(psi,0) = 0: the
+  field strength along every field line through l has a degenerate critical point there).
+  At the axis crossing: grad_perp G = -2 F0^(3/2) Q J kappa (X27 (3),(4)), so dG = 0 there iff Q_perp,perp = 0
+  (Q is diagonal in (e_x, e_perp) by parity); by M1's transport of Q the rank of Q is constant along the axis.
+- Sweep (stage 9, p = 32003, `runs/sweep3_L9_p32003_seed1.txt`): second jets (a,h,k,r,t) with strain s != 0 and
+  W = 0 along the line: 40 slices unit (no such jet), 4 non-unit, all with a = 0, h = r (where W = 4k^2(h-r) = 0
+  is forced by the 2-jet). Their varieties are LINEAR with one free coordinate per level, also at stages 10, 11.
+- Explanation: the helical family chi = d phi + c Z (cylindrical coordinates about an axis A perpendicular to l),
+  u = alpha(R) d_phi + beta(R) d_Z with alpha d + beta c = 1 and alpha(R) ARBITRARY: exact solutions of E,
+  stellarator-symmetric about every radial line through A, G = 0 identically (so W = 0), strain on the line
+  s = (R^2 c^2 + d^2) alpha'(R)/(2 R c) != 0 unless u is Killing. Its second jets fill the hypersurface
+      a h^2 = k (r - h)      (normal form with |B0| = 1; `helical_check.py`, exact sympy).
+  At a = 0 this is h = r; at h = 0 (purely toroidal, c = 0 limit: chi = phi, u = d_phi + w(R) d_Z) it is r = 0.
+- Confirmed: slices on the hypersurface with a != 0 ((1,1,1,2,1), (1,1,1,2,-5), (2,1,1,3,0), (1/2,3,2,21/4,1),
+  (1,0,1,0,1), (2,0,1,0,-3)) are non-unit; (1,1,1,2001/1000,1) is unit.
+- On the hypersurface the stage-L W-line variety (L = 9, 11) is linear and at random points of it (random values
+  of ALL free kernel coordinates) G = B.grad F vanishes identically through the computed degree (7 at L = 9 for
+  (1,1,1,2,1); 9 at L = 11 for (1/2,3,2,21/4,1); 6 of 7 at the axis slice (0,2,1,2,0)), W likewise
+  (`wline_family.py`). So with s != 0 the W-line jets are jets of fields with |B| constant along field lines.
+- Positive controls for the W-line model: (a,0,0,r,t) (constant B, u = (psi_y, -psi_x, 1)) and (a,0,1,0,t)
+  (purely toroidal with u = d_phi + w(R) d_Z) are non-unit, as they must be.
+- Consequence (CLAIM): a stellarator-symmetric vacuum QS field with dG = 0 along l has either zero strain along l
+  (then Round 2 + Lemma 1: u Killing), or G = 0 identically near the line points with s != 0 (to every order
+  tested), i.e. |B| constant along field lines: on tori with dense lines |B| is then constant on the tori.

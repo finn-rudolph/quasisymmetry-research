@@ -1,0 +1,27 @@
+{
+ "stage": 9,
+ "pars": [
+  "2",
+  "0",
+  "1",
+  "0",
+  "-3"
+ ],
+ "prime": 32003,
+ "wline": "all",
+ "sline": false,
+ "equations": 0,
+ "active": [],
+ "W": "0",
+ "degrees": [],
+ "build_seconds": 1.1,
+ "constant_equation": false,
+ "tests": {
+  "base": {
+   "returncode": 0,
+   "seconds": 0.02,
+   "unit": false,
+   "leading": ""
+  }
+ }
+}

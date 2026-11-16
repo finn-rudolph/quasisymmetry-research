@@ -1,0 +1,33 @@
+{
+ "stage": 7,
+ "pars": [
+  "1",
+  "1",
+  "1",
+  "1",
+  "1"
+ ],
+ "prime": 32003,
+ "wline": "all",
+ "sline": false,
+ "equations": 2,
+ "active": [
+  "k3v1",
+  "k3v2"
+ ],
+ "W": "0",
+ "degrees": [
+  3,
+  3
+ ],
+ "build_seconds": 0.3,
+ "constant_equation": false,
+ "tests": {
+  "base": {
+   "returncode": 0,
+   "seconds": 0.02,
+   "unit": false,
+   "leading": "[k3v2^3]:"
+  }
+ }
+}

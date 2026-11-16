@@ -1,0 +1,9 @@
+lap chi = 0 ; div u = 0 ; [u,B] = [0, 0, 0] ; u.B = 1 ; F = (X**2*c**2 + Y**2*c**2 + d**2)/(X**2 + Y**2) ; G = 0
+a = (R0**2*c**2*alpha(R0) + d*(d*alpha(R0) - 1))/(R0*c)
+h = -c*d/(R0**2*c**2 + d**2) ; k = -d**2/(R0*(R0**2*c**2 + d**2))
+r = -c*alpha(R0)
+t = R0*c*Derivative(alpha(R0), R0) + c*alpha(R0) + d**2*Derivative(alpha(R0), R0)/(R0*c)
+a h^2 - k (r - h) = 0
+line strain s = (r+t)/2 = (R0**2*c**2 + d**2)*Derivative(alpha(R0), R0)/(2*R0*c)  (zero iff alpha' = 0, i.e. u Killing)
+ALL OK
+[sw] 10 min since your last sync: update swarm/M22/NOTES.md, then run  swarm/sw sync M22 <TAG> "..."
