@@ -15,7 +15,7 @@ OUT.mkdir(exist_ok=True)
 t0=time.time()
 nu,A,I2,c03=sp.symbols('nu A I2 c03')
 sol3={sp.Symbol(k):sp.sympify(v) for k,v in pickle.load(open('swarm/M23/runs/g0_level3_sol.pkl','rb')).items()}
-sol3[c03]=0
+sol3[c03]=sp.Integer(0)
 for _ in range(4):
     sol3={k:sp.factor(v.subs(sol3)) for k,v in sol3.items()}
 sol3.update({sp.Symbol(n):sp.Integer(0) for n in ('c21','e31','e13')})

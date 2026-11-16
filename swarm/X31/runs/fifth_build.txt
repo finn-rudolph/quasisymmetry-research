@@ -1,0 +1,34 @@
+fourth pivots (0, 1, 2, 3) det 70778880*A**5*nu**5
+fourth denominators {'e40': '480*A**2*nu', 'e22': '240*A**2*nu', 'e04': '1440*A**2*nu', 'pp2': '8*A'}
+built level 2 seconds 0.8
+built level 3 seconds 0.82
+built level 4 seconds 1.86
+built level 5 seconds 31.77
+row ('c2', 1, 1) terms 2 new ['g41', 'g23']
+row ('c2', -6, 0) terms 12 new []
+row ('c2', -4, 0) terms 33 new []
+row ('c2', -2, 0) terms 57 new []
+row ('c2', 0, 0) terms 69 new ['g32', 'g14', 'j4', 'I6']
+row ('c2', 2, 0) terms 60 new ['g50', 'g32', 'g14']
+row ('c2', 4, 0) terms 22 new []
+row ('c3', -3, 1) terms 12 new []
+row ('c3', -1, 1) terms 19 new []
+row ('c3', 1, 1) terms 60 new ['g32', 'g14', 'j4']
+row ('c3', 3, 1) terms 22 new []
+row ('c3', 0, 0) terms 2 new ['g23', 'g05']
+row ('c3', 2, 0) terms 3 new ['g41', 'g23', 'g05']
+row ('c4', 1, 1) terms 2 new ['g23', 'g05']
+row ('c4', -2, 0) terms 12 new []
+row ('c4', 0, 0) terms 68 new ['g14', 'j4', 'I6']
+row ('c4', 4, 0) terms 22 new []
+row ('c4', 2, 0) terms 60 new ['g32', 'g14', 'j4']
+row ('Q5', 1, 1) terms 2 new ['g41', 'g23']
+row ('Q5', -10, 0) terms 12 new []
+row ('Q5', -8, 0) terms 25 new []
+row ('Q5', -6, 0) terms 39 new []
+row ('Q5', -4, 0) terms 51 new []
+row ('Q5', -2, 0) terms 50 new []
+row ('Q5', 0, 0) terms 69 new ['g50', 'g32', 'j4', 'I6']
+row ('Q5', 4, 0) terms 22 new []
+row ('Q5', 2, 0) terms 59 new ['g32', 'j4']
+MODEL_WRITTEN 27 seconds 31.87

@@ -1,0 +1,6 @@
+Q2=0; C3 terms 283 T order 3 Q3 terms 1898 T order 4
+C3 separant -Pi*T0^2 - P0
+Xi terms 1206 T order 3
+Q3 top coeff -2*L*nui*Pi*k1*T0^2 - 2*L*nui*k1*P0 + 2*nui*P0^2 + 2*nui*T0^2
+Xi T3 degree 1
+Xihat terms 1604 time 0.2871525287628174

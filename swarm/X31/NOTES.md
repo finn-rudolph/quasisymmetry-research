@@ -14,3 +14,9 @@ Parent handles independent closure and P2 E1-E5 cross-check of M23's three close
 1. Independent high-precision Bishop integration/root refinement, preferably interval certificate if feasible.
 2. Build V1..V4 from class recurrence, independently insert into P2 NAE and check Fourier convergence of P4 residual; P5 obstruction via F4,D4.
 3. Act on delegate results; keep hypotheses and exact/numerical evidence distinct.
+
+## Round 1 results
+- `closure_mp.py` independently integrates the Bishop ODE by analytic Taylor stepping (no M23 imports), refines all three rho=I2/nu=0,1/5,2/5 examples, and verifies full position/tangent/Frenet-normal return after 3*pi/nu. At 60 digits, residuals ~1e-60 and changing steps/order agrees ~1e-60. CLAIM (high precision, no error enclosure yet); data `runs/closure_mp.json`, stdout `runs/closure_mp.txt`. All this run has ended.
+- Independent P2 residual script `p2_crosscheck.py` prepared, not yet run; uses M23 coordinate output but P2's independently assembled E1-E5 with all arclength conversion factors explicit.
+- Delegates: complementary vacuum chart P!=0 constructed exactly; constant-P,T periodic MHS axes restricted to helix/G0; sinusoidal-kappa-squared extension restricted to G0 already at level2. Proof/audits in progress.
+- Fifth-order delegate extracted small necessary F,D,H,J in (A,I2^2,nu/I2) and holds heavy slot for bounded elimination. Parent preparing an Arb interval closure certificate next.
