@@ -1,0 +1,11 @@
+#Leading ideal data
+#---
+#field characteristic: 32003
+#variable order:       k7v0, k6v0, k5v0, k4v2, k4v1, k4v0, k3v3, k3v1, k3v0
+#monomial order:       graded reverse lexicographical
+#length of basis:      4 elements sorted by increasing leading monomials
+#---
+[k3v1^1,
+k3v3^1,
+k4v1^1,
+k4v2^1]:

@@ -1,9 +1,11 @@
 # M22 notes (stellarator-symmetric vacuum QS: zero strain along the symmetry line)
 
-**Status (15 Nov, start):** reading done; first structural finding (hand, to be written up and machine-checked):
-the propagation splits into an easy INDUCTIVE STEP (order >= 2, closed by M21's Lop at leading normal order, needs
-only F' != 0 on the line) and a BASE CASE (zero strain on the line => first normal derivative of the strain zero,
-equivalently u restricted to the line is affine in x), which is open and is the real content.
+**Status (15 Nov, 20:35):** (1) INDUCTIVE STEP proved by hand (Lemma 1: S_u = O(rho^2) on the line and F' != 0
+=> u Killing; write-up in theorem.md in progress). (2) BASE CASE (zero strain on the line => quadratic part of u at
+every line point vanishes): TRUE at invariant stage 9 on 8 fixed zero-strain second jets, exact mod 32003 (msolve:
+ideal + T*alpha - 1 is the unit ideal; base ideal = the linear Killing ideal), incl. the umbilic slice h = 0 and the
+axis slice a = 0. At stage 7 it is FALSE (non-Killing components, dim 3, degree 32; 3-jet projection = one relation).
+Parametric version (h, r free; then a free) running. See Round 2 below.
 
 ## Setting
 E: Delta chi = 0, div u = 0, [u, grad chi] = 0, u.grad chi = 1. sigma(x,y,z) = (x,-y,-z), chi odd, u anti-invariant,
@@ -27,3 +29,18 @@ line l = x-axis. On l: B perp l, u perp l, grad F parallel l, G = 0, S_u has the
 - base case: exact jet computation at a line point (invariant stage-L system + line conditions s^(j) = 0),
   first over fixed zero-strain second jets (mod p), then structure / parametric; M20's level-set form
   (Codazzi + L1 on the level set chi = 0, reflection across l) as the second angle.
+
+## Round 2 (exact computations, mod p; CLAIM level)
+Tools: `line_model.py` (X29's InvariantModel + the line conditions [x^j](d_y u_x + d_x u_y)(x,0,0) = 0 for levels
+3..L-1, top level compatibility-only), `sweep_line.py` (msolve over slices), `show_eqs.py`, `elim7.py`,
+`to_singular.py`, `line_param.py` (X29's ParametricModel + line conditions; free subset of a, h, omega = r).
+- Level 3 with the line condition: 3 kernel coordinates k3v0 (Killing potential freedom; W = -8 k3v0 - 4 on the
+  slice (1,1,1,1,-1)), k3v1 = -alpha_y/2, k3v3 = alpha_z/2; u_2 is determined by (alpha_y, alpha_z) as predicted:
+  u_2 = (x(alpha_y y + alpha_z z), -alpha_y (x^2+y^2)/2 - alpha_z y z, alpha_z (y^2 - x^2)/2).
+- Stage 5: ONE relation, linear in alpha: (k3v0 - 3/2) k3v1 + (6 k3v0 + 3/2) k3v3 = 0 on that slice (the relation (*)).
+- Stage 7 (slice (1,1,1,1,-1), p = 32003): 15 equations in 7 active variables, dimension 3, degree 32; the
+  elimination ideal in the level-3 coordinates is (*) alone. So non-Killing zero-line-strain jets exist at stage 7.
+- Stage 9: 46 equations, 9 active variables; leading ideal [k3v1, k3v3, k4v1, k4v2]: the variety is the Killing
+  family (free: k3v0, k4v0, k5v0, k6v0, k7v0). T*alpha_y - 1 and T*alpha_z - 1 give the unit ideal. Same on
+  (2,1,1,-1/2), (1,-3,1/2,-2), (3,1/2,1,2/3), (1/2,2,1,-3), (-1,1,1,5), the umbilic (1,0,1,1) and the axis slice
+  (0,1,1,2) (msolve < 1.5 s each). File runs/sweep_sw1_p32003_L9.json.

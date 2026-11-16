@@ -1,0 +1,143 @@
+{
+ "stage": 9,
+ "pars": [
+  "1",
+  "1",
+  "1",
+  "1",
+  "-1"
+ ],
+ "prime": 32003,
+ "line": true,
+ "equations": 46,
+ "active": [
+  "k3v0",
+  "k3v1",
+  "k3v3",
+  "k4v0",
+  "k4v1",
+  "k4v2",
+  "k5v0",
+  "k6v0",
+  "k7v0"
+ ],
+ "degrees": [
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  2,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  4,
+  4,
+  4,
+  4,
+  5,
+  5,
+  5,
+  5,
+  5,
+  6,
+  7,
+  7,
+  7,
+  7,
+  7,
+  7,
+  7,
+  7,
+  7,
+  7,
+  7,
+  7,
+  7,
+  8,
+  8,
+  9,
+  9
+ ],
+ "terms": 7743,
+ "build_seconds": 2.233757972717285,
+ "u2": {
+  "ux_110": "32001*k3v1",
+  "ux_101": "2*k3v3",
+  "uy_200": "k3v1",
+  "uy_020": "k3v1",
+  "uy_011": "32001*k3v3",
+  "uy_002": "0",
+  "uz_200": "32002*k3v3",
+  "uz_020": "k3v3",
+  "uz_011": "0",
+  "uz_002": "0"
+ },
+ "W": "31995*k3v0 + 31999",
+ "tests": {
+  "base": {
+   "returncode": 0,
+   "seconds": 0.25,
+   "unit": false,
+   "answer_head": "#Leading ideal data\n#---\n#field characteristic: 32003\n#variable order:       k7v0, k6v0, k5v0, k4v2, k4v1, k4v0, k3v3, k3v1, k3v0\n#monomial order:       graded reverse lexicographical\n#length of basis"
+  },
+  "ux_110": {
+   "returncode": 0,
+   "seconds": 0.39,
+   "unit": false,
+   "answer_head": "#Leading ideal data\n#---\n#field characteristic: 32003\n#variable order:       T, k7v0, k6v0, k5v0, k4v2, k4v1, k4v0, k3v3, k3v1, k3v0\n#monomial order:       graded reverse lexicographical\n#length of ba"
+  },
+  "ux_101": {
+   "returncode": 0,
+   "seconds": 0.4,
+   "unit": false,
+   "answer_head": "#Leading ideal data\n#---\n#field characteristic: 32003\n#variable order:       T, k7v0, k6v0, k5v0, k4v2, k4v1, k4v0, k3v3, k3v1, k3v0\n#monomial order:       graded reverse lexicographical\n#length of ba"
+  },
+  "uy_200": {
+   "returncode": 0,
+   "seconds": 0.39,
+   "unit": false,
+   "answer_head": "#Leading ideal data\n#---\n#field characteristic: 32003\n#variable order:       T, k7v0, k6v0, k5v0, k4v2, k4v1, k4v0, k3v3, k3v1, k3v0\n#monomial order:       graded reverse lexicographical\n#length of ba"
+  },
+  "uy_020": {
+   "returncode": 0,
+   "seconds": 0.38,
+   "unit": false,
+   "answer_head": "#Leading ideal data\n#---\n#field characteristic: 32003\n#variable order:       T, k7v0, k6v0, k5v0, k4v2, k4v1, k4v0, k3v3, k3v1, k3v0\n#monomial order:       graded reverse lexicographical\n#length of ba"
+  },
+  "uy_011": {
+   "returncode": 0,
+   "seconds": 0.4,
+   "unit": false,
+   "answer_head": "#Leading ideal data\n#---\n#field characteristic: 32003\n#variable order:       T, k7v0, k6v0, k5v0, k4v2, k4v1, k4v0, k3v3, k3v1, k3v0\n#monomial order:       graded reverse lexicographical\n#length of ba"
+  },
+  "uz_200": {
+   "returncode": 0,
+   "seconds": 0.4,
+   "unit": false,
+   "answer_head": "#Leading ideal data\n#---\n#field characteristic: 32003\n#variable order:       T, k7v0, k6v0, k5v0, k4v2, k4v1, k4v0, k3v3, k3v1, k3v0\n#monomial order:       graded reverse lexicographical\n#length of ba"
+  },
+  "uz_020": {
+   "returncode": 0,
+   "seconds": 0.4,
+   "unit": false,
+   "answer_head": "#Leading ideal data\n#---\n#field characteristic: 32003\n#variable order:       T, k7v0, k6v0, k5v0, k4v2, k4v1, k4v0, k3v3, k3v1, k3v0\n#monomial order:       graded reverse lexicographical\n#length of ba"
+  },
+  "W": {
+   "returncode": 0,
+   "seconds": 0.32,
+   "unit": false,
+   "answer_head": "#Leading ideal data\n#---\n#field characteristic: 32003\n#variable order:       T, k7v0, k6v0, k5v0, k4v2, k4v1, k4v0, k3v3, k3v1, k3v0\n#monomial order:       graded reverse lexicographical\n#length of ba"
+  }
+ }
+}
