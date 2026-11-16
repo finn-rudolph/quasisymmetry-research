@@ -1,11 +1,12 @@
 # M25 notes: the stellarator-symmetric vacuum problem as an ODE system on the symmetry line
 
-**Status (16 Nov, 01:55; earlier log times below are approximate, about 40 min too late):** the line system is explicit, validated, and reduced to real line functions (k, h, a, g; strain s).
-Found (exact, symbolic over Q): (E0) a' = N1/(2k) [definition of s]; (E1) s' = S1/(2 k^2 g), S1 = 48 terms [the principal
-stage-5 ODE R1]; stage 6 (level-3 hidden conditions (Delta T)_10, (Delta D)_10) gives exactly: g''' determined (pivot s a),
-k'''' determined (pivot h a), and ONE new stage-5 ODE CA (911 terms, linear in k''', h''', g''); the two candidates agree
-(C_b = s a^2 (...) CA). Generic phase space: (k,k',k'',k''',h,h',h'',g,g',g'',a,s), 12-dim (h''' from CA). Next: stage 7+
-conditions as functions on this phase space; slices mod p; branches s = 0, g = 0.
+**Status (16 Nov, 02:40):** theorem.md written (explicit line system, exact identities over Q). Decisions so far (all exact
+mod p unless stated): generic branch: unit ideal at nominal stage 10 on random 4-parameter slices (sweep running, 2 primes);
+zero-strain branch: U (u0'') in the radical at nominal stage 9 on slices; exact identity S1|s=0 = 2k^2(8kh+g)U_im - 4k^2(...)U_re
+(over Q); umbilic line h = 0: unit at nominal stage 9, also with s symbolic; all three parameters symbolic: running.
+Branch g = 0 (W = 0 on l): the chi-only system degenerates, not treated (M24's (R*)).
+NEXT: (1) result.md; (2) finish parametric umbilic branch (two primes); (3) zero-strain sub-branch S.a (U_re != 0) with
+automatic guards, parametric; (4) cluster job specs (parametric generic lines; 3-parameter zero strain).
 
 ## Setting (as M22 / M24)
 E: Delta chi = 0, div u = 0, [u, grad chi] = 0, u.grad chi = 1; sigma(x,y,z) = (x,-y,-z); chi odd, u anti-invariant;
@@ -72,3 +73,18 @@ On {W != 0}: E <=> Delta chi = 0, T := det(grad F, grad G, grad H) = 0, D := det
 - 02:12 EXACT-SOLUTION CHECK (t24_exact_check.py): axisymmetric stellarator-symmetric vacuum field chi = 2 atan2(y,x) + f(R,z)
   (f a harmonic quintic polynomial odd in z), Killing witness: a equals X f_z/d (direction of u), s = 0, S1 = 0, CA = 0, U = 0,
   all exactly (sympy rationals). Confirms the dictionary (lambda, gamma_3) <-> (k,h,a,g), the strain formula, R1 and CA.
+- 02:15 theorem.md (Lemma 1, Prop. 2, Lemma 3, Prop. 4, Prop. 5, branches, verification). Pivots of gamma_(n+4): -(n+4)(n+3)(n+2)(n+1) V00
+  for n = 1, 3, 5 (t27_pivots.py). S1 displayed in collected form (t28_show_S1.py).
+- 02:20 Branch g = 0 (slice_g0.py): no pivots (V00 = 0), equations nonlinear in gamma_5; 19 variables, msolve timeouts. Dropped.
+- 02:25 Zero-strain slice with levels <= 3 only (max_level option): at nominal stage 9 U is NOT in the radical (816-element basis);
+  nominal stage 10: msolve crashed (rc -11). So level 5 is used at stage 9; whether levels <= 3 alone suffice later is open.
+- 02:28 Structure on the zero-strain slice (t26_s0a_struct.py): with u1 := 2k U_re as coordinate instead of h', the three stage-7
+  conditions are c_i = u1 A_i(k') k''' + B_i h'' + C_i and vanish on {u1 = 0, D u1 = 0}; k''' is free on the symmetric locus.
+- 02:30 Umbilic line h = 0 (slice_h0.py, par_h0.py): random (a0, g0, s0): unit at nominal stage 9 in 0.1 s (7 vars, 22 conds);
+  with s0 symbolic (a0 = 6, g0 = 20): unit with guard s0 != 0 (3.9 s). All three symbolic: running (2.6 GB).
+- 02:33 pjet2.py: formal-fraction engine (canon), automatic guards (new units = factors of non-unit pivots; each is a sub-branch).
+  Sub-branch S.a (zero strain, U_re != 0) on a numeric slice: with 5 automatic guards everything is eliminated down to
+  (k', u1, k''): 1 condition at nominal stage 8 (252 terms), 11 at stage 9; unit ideal (2.9 s). Guards: pivot of k''' (linear
+  in k'), a quartic (k', u1, k''; linear in k''), two polynomials k' u1 + c u1 + c', one more linear in k'.
+- 02:35 Generic sweep started (sweep_generic.sh, seeds 2-9, primes 65521 and 32009, nominal stage 10, cores 18-19).
+  First result: seed 2 (h0=29, a0=29, g0=3, s0=4): unit, 165 s.

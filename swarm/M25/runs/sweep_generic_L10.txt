@@ -1,0 +1,1 @@
+slice: p=65521  k0=1 h0=29 a0=29 g0=3 s0=4  fixed {} | rc 0, 165.3 s, basis: 1 element | first element: [1]:

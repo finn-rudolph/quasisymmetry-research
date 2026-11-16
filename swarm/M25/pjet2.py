@@ -24,6 +24,9 @@ class Eng2(Eng):
             self.units.append((z, fn(self.gen, self)))
         self.zidx = [self.ix[z] for z, f in self.units]
         self.guard_log = []
+        self.auto_guard = 0          # number of further units that may be declared automatically (needs spare z's)
+        self.spare_z = []            # names of pre-allocated spare inverse variables
+        self.auto_units = []         # (zname, polynomial) declared automatically: the guards of the branch
 
     # ---- canonical form N * z^E ----
     def canon(self, f):
@@ -131,6 +134,31 @@ class Eng2(Eng):
                         continue
                     if best is None or len(f) < len(eqs[best[0]]):
                         best = (r, cf, inv)
+                if best is None and self.auto_guard > 0 and self.spare_z:
+                    # declare the factors of the smallest available pivot as new units (guards) and retry this unknown
+                    cand = None
+                    for r, f in enumerate(eqs):
+                        if f.is_zero() or f.degrees()[iu] != 1:
+                            continue
+                        cf = self.numerator(f.derivative(iu))
+                        if cf.is_zero():
+                            continue
+                        if any(cf.degrees()[self.ix[v]] > 0 for v in remaining):
+                            continue        # pivot must not involve unknowns still to be solved
+                        if cand is None or len(cf) < len(cand):
+                            cand = cf
+                    if cand is not None:
+                        newf = [q for q, e in cand.factor()[1]]
+                        if len(newf) <= len(self.spare_z) and len(newf) <= self.auto_guard:
+                            for q in newf:
+                                z = self.spare_z.pop(0)
+                                self.units.append((z, q)); self.zidx.append(self.ix[z])
+                                self.auto_units.append((z, q)); self.auto_guard -= 1
+                                if self.verbose:
+                                    sq = str(q)
+                                    print('   [guard] new unit for %s: %s' % (u, sq if len(sq) < 300 else '%d terms in %s' % (len(q), [n for n, dd in zip(self.names, q.degrees()) if dd])), flush=True)
+                            progress = True
+                            break
                 if best is None:
                     for r, f in enumerate(eqs):
                         if f.is_zero() or f.degrees()[iu] != 1:
@@ -211,6 +239,50 @@ class Eng2(Eng):
                             break
                 if changed:
                     break
+        return elim
+
+    def solve_core_auto(self, order, maxterms=10**9):
+        """eliminate, in the given order, variables that occur linearly in some condition, declaring the factors of the
+        (smallest) pivot as new units when necessary.  Returns the list of eliminated variables."""
+        elim = []
+        for n in order:
+            if n not in self.pending and n not in self.core:
+                continue
+            iu = self.ix[n]
+            cand = None
+            for st, f in self.conditions:
+                if f.is_zero() or f.degrees()[iu] != 1:
+                    continue
+                cf = f.derivative(iu)
+                inv = self.unit_inverse(cf)
+                if inv is not None:
+                    cand = (f, cf, inv, None); break
+                num = self.numerator(cf)
+                if cand is None or (cand[3] is not None and len(num) < len(cand[3])):
+                    cand = (f, cf, None, num)
+            if cand is None:
+                continue
+            f, cf, inv, num = cand
+            if inv is None:
+                newf = [q for q, e in num.factor()[1]]
+                if len(num) > maxterms or len(newf) > len(self.spare_z) or len(newf) > self.auto_guard:
+                    continue
+                for q in newf:
+                    z = self.spare_z.pop(0)
+                    self.units.append((z, q)); self.zidx.append(self.ix[z])
+                    self.auto_units.append((z, q)); self.auto_guard -= 1
+                    if self.verbose:
+                        sq = str(q)
+                        print('   [guard] new unit for %s: %s' % (n, sq if len(sq) < 300 else '%d terms in %s' % (len(q), [v for v, dd in zip(self.names, q.degrees()) if dd])), flush=True)
+                inv = self.unit_inverse(cf)
+                assert inv is not None
+            expr = self.cnf((self.gen[n] * cf - f) * inv)
+            if n in self.pending:
+                self.pending.remove(n)
+            if n in self.core:
+                self.core.remove(n)
+            self.subs_everywhere(n, expr)
+            elim.append(n)
         return elim
 
     def clean_conditions(self):

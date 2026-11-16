@@ -46,9 +46,14 @@ def write_msolve(path, E, conds, p):
     return vs
 
 
-def run_msolve(path, threads=4, timeout=600, g=2):
+def run_msolve(path, threads=None, timeout=600, g=2):
     out = path + '.out'
-    cmd = ['taskset', '-c', '16-19', 'timeout', str(timeout), 'msolve', '-g', str(g), '-t', str(threads), '-f', path, '-o', out]
+    cores = os.environ.get('M25_CORES', '16-19')
+    if threads is None:
+        threads = int(os.environ.get('M25_THREADS', '4'))
+    if os.path.exists(out):
+        os.remove(out)
+    cmd = ['taskset', '-c', cores, 'timeout', str(timeout), 'msolve', '-g', str(g), '-t', str(threads), '-f', path, '-o', out]
     t0 = time.time()
     r = subprocess.run(cmd, capture_output=True, text=True)
     dt = time.time() - t0
