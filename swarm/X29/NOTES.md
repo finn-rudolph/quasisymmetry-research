@@ -273,3 +273,13 @@ Root reserves the sole heavy slot; two helpers review compressed
 parameter builds and characteristic-zero certificate options in new
 restart_* files. Next: finish h0 complementary modular solve, then
 compact/generic Q(s) test and a reduced parametric exporter.
+
+Restart reduction: restart_projected.py precombines symbol-projected
+bilinear forms before expansion; exact Q comparison with original
+through L7 passed (jets and equation lists identical). A dynamic-context
+variant restart_compact.py is ready for audit and smoke test; it retains
+all variables used in X/residuals/protected parameters, and checkpoints
+full X so a failed L11 need not rebuild L10. h0 complement restart is
+still in bounded msolve (session9296). New early-fixed-W exact-Q driver
+restart_cert_h0.py and Q(s) inverse-removal driver
+restart_cert_generic.py ready, not yet run. No new exclusion claimed.

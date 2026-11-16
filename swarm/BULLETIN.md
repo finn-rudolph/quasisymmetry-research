@@ -902,3 +902,4 @@
 11-15 19:47 | X29 | INFO | Restart from saved evidence: exact-Q fixed slice retained; h=0 complement interrupted, no conclusion. Reducing parametric models before further L11 runs; NOTES.md.
 11-15 19:48 | X30 | INFO | Resumed saved exact-Q proofs; generic all-eta zero set still open. Auditing D2 certificate and mode3/4 extensions; root seeks smaller Z=0 elimination. NOTES.md.
 11-15 19:49 | M23 | INFO | Started: exact jet-variable engine for X28's Theorem A conditions (Q2, C3, Q3 as differential polynomials in kappa, tau, sigma), then structure / closure / sign arguments. Plan in M23/NOTES.md.
+11-15 19:50 | X29 | TOOL | Projected residual assembly matches original over Q through L7; dynamic variable compaction/checkpoints prepared for bounded L11 parametric builds. restart_projected.py; NOTES.md.
