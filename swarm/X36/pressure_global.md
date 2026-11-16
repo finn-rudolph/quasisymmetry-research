@@ -47,8 +47,8 @@ coefficient retained by the indicated stage.
   `beta=0`. Modular or fixed-slice exclusions do not prove this statement.
 * `(B_p[L])`: fix a finite stage `L>=4`. For every real invariant X32
   stage-L jet with `C0!=0`, `P_x(0)!=0` and `dp0=e_x`, impose vanishing
-  of the visible line coefficients of `T`, for example
-  `[x^j]T(x,0,0)=0` for `0<=j<=L-2`. Then
+  of the retained line coefficients of `T`, namely
+  `[x^j]T(x,0,0)=0` for `0<=j<=L-3`. Then
   `(d_x^2 v)(0)=0`.
 
 The latter is one precise sufficient finite formulation. A generator
@@ -183,7 +183,8 @@ the pressure equation has source terms and admits flux extrema.
 
 Here is a precise line alternative which would finish that case:
 
-**`(R_line,p)` (unproved in this note).** In the Section 1 analytic
+**`(R_line,p)` (conditional on the sufficient candidate `(R*_p)` of
+Section 6; not proved unconditionally).** In the Section 1 analytic
 setting on a connected domain containing a line interval `I`, suppose
 `p|I`, `F|I`, and `P|I` are nonconstant, `grad G=0` on `I`, and
 `T|I` is not identically zero. Then `G=0` on the domain.
@@ -253,11 +254,14 @@ so it depends only on the third pressure jet. In normalized X32 data,
 `alpha^2+beta*q=0`.
 
 For some finite stage `L_R>=4`, consider the following *universal real*
-finite statement:
+finite candidate statement. It is sufficient for the theorem; neither
+its truth at a stage nor existence of a stage making it true is asserted:
 
 **`(R*_p[L_R])`.** Every real invariant X32 stage-`L_R` jet with
-`C0!=0`, `T0!=0`, `p_x!=0`, `F_x!=0`, and `P_x!=0`, satisfying all
-visible line conditions `[x^j]W(x,0,0)=0`, `0<=j<=L_R-3`, obeys
+`C0!=0`, `T0!=0`, `p_x!=0`, `F_x!=0`, and `P_x!=0`, satisfying the
+direct line conditions
+`[x^j]partial_y G(x,0,0)=[x^j]partial_z G(x,0,0)=0`,
+`0<=j<=L_R-4`, obeys
 
 ```
 det H=0,                                                   (R1)
@@ -269,11 +273,14 @@ Here `H B0` is a normal vector and the right side of (R3) is a full
 three-vector with zero line component. The denominators can be cleared
 by powers of the guarded quantity `p_x`; in X32 normalization it is 1.
 The targets use only the third pressure jet and second magnetic jet.
-The indicated visible `W` range follows because a stage-L jet has
-magnetic degree L-1, so `grad G` and `W` are unambiguously determined
-through degree L-3. Shorter imposed lists would give stronger finite
-statements and may also suffice. No sufficient stage or universal
-validity of this statement is claimed here.
+A complete stage-L jet has magnetic degree L-1, so `grad G` is
+unambiguously determined through degree L-3. We use the shorter range
+through L-4, which is visible already in the retained stage-(L-1) jet
+when the last extension is imposed only by its full cokernel. No finite
+equivalence between the direct `grad G` constraints and `W` constraints
+is needed or claimed. For actual fields their line equivalence under
+the guards was proved in Theorem P0b. No sufficient stage or universal
+validity of this candidate statement is claimed here.
 
 **Lemma CM (cylindrical matching).** Let an actual analytic solution in
 the Section 1 setting satisfy `p_x P_x!=0` on a line interval `J` and
@@ -349,14 +356,14 @@ The cylindrical model has `G=0`, giving the conclusion. QED.
 Proof. In the hypotheses of `(R_line,p)`, the analytic scalar functions
 `p_x`, `F_x`, `P_x` and at least one component of `T|I` are not
 identically zero. Choose a nonempty interval `J` where all guards
-hold. The actual stage-`L_R` jet at each point satisfies all visible
+hold. The actual stage-`L_R` jet at each point satisfies all the direct
 line conditions, since `grad G=0` on the entire line. Applying
 `(R*_p[L_R])` gives (R1)-(R3) on `J`. Lemma CM gives `G=0` on an open
 neighborhood of `J`, and analyticity extends this to connected `N`.
 QED.
 
 Thus Theorems P0b and P2 are proved conditional consequences of three
-finite algebraic assertions: `(P_p)`, `(B_p[L])`, and the explicit
+finite algebraic candidate assertions: `(P_p)`, `(B_p[L])`, and the explicit
 `(R*_p[L_R])` above. Their *universal validity*, including exceptional
 real second jets, remains open. The pressure continuation step is
 proved, while finding a sufficient stage and proving the finite

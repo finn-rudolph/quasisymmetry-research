@@ -19,7 +19,8 @@ print('AFTER_FIXED',len(M.eqs),flush=True)
 for lev in range(7,stage+1):info=M.line_step(lev)
 print('SPECIALIZED_REMAINING',len(M.eqs),[str(f) for f in M.eqs],flush=True)
 M.export(Path(f'swarm/X36/runs/low{stage}_free4' if free4 else f'swarm/X36/runs/low{stage}_specialized'),True)
-assert all(f.total_degree()<=1 for f in M.eqs),'NOT_LINEAR'
-syms=sp.symbols(M.names);eqs=[sp.sympify(str(f).replace('^','**'),locals=dict(zip(M.names,syms))) for f in M.eqs]
-sol=sp.linsolve(eqs,syms) if eqs else 'All remaining coordinates free'
-print('EXACT_LINEAR_SOLUTION',str(sol),flush=True)
+if all(f.total_degree()<=1 for f in M.eqs):
+    syms=sp.symbols(M.names);eqs=[sp.sympify(str(f).replace('^','**'),locals=dict(zip(M.names,syms))) for f in M.eqs]
+    sol=sp.linsolve(eqs,syms) if eqs else 'All remaining coordinates free'
+    print('EXACT_LINEAR_SOLUTION',str(sol),flush=True)
+else:print('NONLINEAR_CORE_EXPORTED; no linear solve attempted',flush=True)

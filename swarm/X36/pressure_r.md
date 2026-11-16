@@ -201,8 +201,11 @@ The required analytic continuation statement is
 
 under the nondegeneracy hypotheses listed in the main X36 theorem.
 It has NOT been proved here. Neither `G=dG=0` on a line nor
-analyticity alone proves it. A finite-stage version needs an additional
-pressure continuation argument, analogous to M24's vacuum Lemma S.
+analyticity alone proves it. The companion `pressure_uniqueness.md` now proves the needed pressure
+continuation theorem from agreement of complete normal two-jets with
+the same profiles. `pressure_global.md` supplies explicit finite
+cylindrical matching targets and proves that those targets imply the
+line alternative. Their universal algebraic validity remains open.
 
 In particular, the cone (3) is a complete characterization only for
 the displayed cylindrical family. It is an exact surviving locus and

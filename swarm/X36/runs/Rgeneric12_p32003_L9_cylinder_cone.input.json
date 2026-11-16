@@ -1,0 +1,24 @@
+{
+  "prime": 32003,
+  "variables": [
+    "T",
+    "k6v7",
+    "k5v6",
+    "k5v5",
+    "k5v0",
+    "k4v6",
+    "k4v5",
+    "k4v0",
+    "k3v5",
+    "k3v4",
+    "k3v1",
+    "k3v0"
+  ],
+  "equations": 11,
+  "parts": [
+    "swarm/X36/runs/Rgeneric12_p32003_L9_cylinder_cone.ms.part0"
+  ],
+  "rank_guard": false,
+  "target": "10",
+  "bytes": 10704
+}

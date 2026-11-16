@@ -1,0 +1,6 @@
+normal degree 3 : curl/div/QS-Laplacian EXACT ZERO
+normal degree 4 : curl/div/QS-Laplacian EXACT ZERO
+normal degree 5 : curl/div/QS-Laplacian EXACT ZERO
+normal degree 6 : curl/div/QS-Laplacian EXACT ZERO
+normal degree 7 : curl/div/QS-Laplacian EXACT ZERO
+ALL_PRESSURE_UNIQUENESS_IDENTITIES_PASS

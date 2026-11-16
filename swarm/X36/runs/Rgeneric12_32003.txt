@@ -1,0 +1,41 @@
+{"level": 3, "final": false, "rows": 10, "cols": 16, "symbol_rank": 10, "kernel": 6, "equations": 0, "substitutions": 0, "active": 0, "context": 6, "terms": 0, "Xterms": 39, "maxdegree": 0, "seconds": 0.005148172378540039}
+{"level": 3, "line": true, "equations": 0, "substitutions": 1, "terms": 0, "Xterms": 29, "context": 5, "targets": {"cylinder_cone": "10", "riccati_11": "2*k3v1 + 10", "match_B1_11": "2*k3v2 + 31997", "match_B2_11": "31993", "riccati_12": "2*k3v2 + 31997", "match_B1_12": "10", "match_B2_12": "0", "riccati_22": "10", "match_B1_22": "0", "match_B2_22": "0"}}
+EXPORTED swarm/X36/runs/Rgeneric12_p32003_L3.json
+EXPORTED swarm/X36/runs/Rgeneric12_p32003_L3_cylinder_cone.input.json
+{"level": 4, "final": false, "rows": 18, "cols": 25, "symbol_rank": 18, "kernel": 7, "equations": 0, "substitutions": 0, "active": 0, "context": 12, "terms": 0, "Xterms": 111, "maxdegree": 0, "seconds": 0.007827997207641602}
+{"level": 4, "line": true, "equations": 0, "substitutions": 1, "terms": 0, "Xterms": 94, "context": 11, "targets": {"cylinder_cone": "10", "riccati_11": "2*k3v1 + 10", "match_B1_11": "2*k3v2 + 31997", "match_B2_11": "31993", "riccati_12": "2*k3v2 + 31997", "match_B1_12": "10", "match_B2_12": "0", "riccati_22": "10", "match_B1_22": "0", "match_B2_22": "0"}}
+EXPORTED swarm/X36/runs/Rgeneric12_p32003_L4.json
+EXPORTED swarm/X36/runs/Rgeneric12_p32003_L4_cylinder_cone.input.json
+{"level": 5, "final": false, "rows": 30, "cols": 35, "symbol_rank": 28, "kernel": 7, "equations": 0, "substitutions": 2, "active": 0, "context": 16, "terms": 0, "Xterms": 337, "maxdegree": 0, "seconds": 0.020289897918701172}
+{"level": 5, "line": true, "equations": 0, "substitutions": 1, "terms": 0, "Xterms": 311, "context": 15, "targets": {"cylinder_cone": "10", "riccati_11": "2*k3v1 + 10", "match_B1_11": "19201*k3v1 + 10", "match_B2_11": "31993", "riccati_12": "19201*k3v1 + 10", "match_B1_12": "10", "match_B2_12": "0", "riccati_22": "10", "match_B1_22": "0", "match_B2_22": "0"}}
+EXPORTED swarm/X36/runs/Rgeneric12_p32003_L5.json
+EXPORTED swarm/X36/runs/Rgeneric12_p32003_L5_cylinder_cone.input.json
+{"level": 6, "final": false, "rows": 42, "cols": 48, "symbol_rank": 40, "kernel": 8, "equations": 0, "substitutions": 2, "active": 0, "context": 21, "terms": 0, "Xterms": 1074, "maxdegree": 0, "seconds": 0.03468036651611328}
+{"level": 6, "line": true, "equations": 0, "substitutions": 1, "terms": 0, "Xterms": 1049, "context": 20, "targets": {"cylinder_cone": "10", "riccati_11": "2*k3v1 + 10", "match_B1_11": "19201*k3v1 + 10", "match_B2_11": "31993", "riccati_12": "19201*k3v1 + 10", "match_B1_12": "10", "match_B2_12": "0", "riccati_22": "10", "match_B1_22": "0", "match_B2_22": "0"}}
+EXPORTED swarm/X36/runs/Rgeneric12_p32003_L6.json
+EXPORTED swarm/X36/runs/Rgeneric12_p32003_L6_cylinder_cone.input.json
+{"level": 7, "final": false, "rows": 60, "cols": 62, "symbol_rank": 54, "kernel": 8, "equations": 1, "substitutions": 5, "active": 5, "context": 23, "terms": 20, "Xterms": 3511, "maxdegree": 3, "seconds": 0.0912482738494873}
+{"level": 7, "line": true, "equations": 1, "substitutions": 1, "terms": 20, "Xterms": 3607, "context": 22, "targets": {"cylinder_cone": "10", "riccati_11": "2*k3v1 + 10", "match_B1_11": "19201*k3v1 + 10", "match_B2_11": "31993", "riccati_12": "19201*k3v1 + 10", "match_B1_12": "10", "match_B2_12": "0", "riccati_22": "10", "match_B1_22": "0", "match_B2_22": "0"}}
+EXPORTED swarm/X36/runs/Rgeneric12_p32003_L7.json
+EXPORTED swarm/X36/runs/Rgeneric12_p32003_L7_cylinder_cone.input.json
+{"level": 8, "final": false, "rows": 76, "cols": 79, "symbol_rank": 70, "kernel": 9, "equations": 3, "substitutions": 4, "active": 8, "context": 27, "terms": 102, "Xterms": 9688, "maxdegree": 4, "seconds": 0.21733736991882324}
+{"level": 8, "line": true, "equations": 3, "substitutions": 1, "terms": 102, "Xterms": 10107, "context": 26, "targets": {"cylinder_cone": "10", "riccati_11": "2*k3v1 + 10", "match_B1_11": "19201*k3v1 + 10", "match_B2_11": "31993", "riccati_12": "19201*k3v1 + 10", "match_B1_12": "10", "match_B2_12": "0", "riccati_22": "10", "match_B1_22": "0", "match_B2_22": "0"}}
+EXPORTED swarm/X36/runs/Rgeneric12_p32003_L8.json
+EXPORTED swarm/X36/runs/Rgeneric12_p32003_L8_cylinder_cone.input.json
+{"level": 9, "final": false, "rows": 100, "cols": 97, "symbol_rank": 88, "kernel": 9, "equations": 10, "substitutions": 5, "active": 11, "context": 30, "terms": 646, "Xterms": 24749, "maxdegree": 5, "seconds": 0.47046518325805664}
+{"level": 9, "line": true, "equations": 10, "substitutions": 1, "terms": 646, "Xterms": 26266, "context": 29, "targets": {"cylinder_cone": "10", "riccati_11": "2*k3v1 + 10", "match_B1_11": "19201*k3v1 + 10", "match_B2_11": "31993", "riccati_12": "19201*k3v1 + 10", "match_B1_12": "10", "match_B2_12": "0", "riccati_22": "10", "match_B1_22": "0", "match_B2_22": "0"}}
+EXPORTED swarm/X36/runs/Rgeneric12_p32003_L9.json
+EXPORTED swarm/X36/runs/Rgeneric12_p32003_L9_cylinder_cone.input.json
+{"level": 10, "final": false, "rows": 120, "cols": 118, "symbol_rank": 108, "kernel": 10, "equations": 17, "substitutions": 5, "active": 14, "context": 34, "terms": 2061, "Xterms": 62168, "maxdegree": 6, "seconds": 1.1986382007598877}
+{"level": 10, "line": true, "equations": 17, "substitutions": 1, "terms": 2061, "Xterms": 66124, "context": 33, "targets": {"cylinder_cone": "10", "riccati_11": "2*k3v1 + 10", "match_B1_11": "19201*k3v1 + 10", "match_B2_11": "31993", "riccati_12": "19201*k3v1 + 10", "match_B1_12": "10", "match_B2_12": "0", "riccati_22": "10", "match_B1_22": "0", "match_B2_22": "0"}}
+EXPORTED swarm/X36/runs/Rgeneric12_p32003_L10.json
+EXPORTED swarm/X36/runs/Rgeneric12_p32003_L10_cylinder_cone.input.json
+{"level": 11, "final": false, "rows": 150, "cols": 140, "symbol_rank": 130, "kernel": 10, "equations": 31, "substitutions": 6, "active": 17, "context": 37, "terms": 7454, "Xterms": 142826, "maxdegree": 7, "seconds": 3.145425319671631}
+{"level": 11, "line": true, "equations": 31, "substitutions": 1, "terms": 7454, "Xterms": 153408, "context": 36, "targets": {"cylinder_cone": "10", "riccati_11": "2*k3v1 + 10", "match_B1_11": "19201*k3v1 + 10", "match_B2_11": "31993", "riccati_12": "19201*k3v1 + 10", "match_B1_12": "10", "match_B2_12": "0", "riccati_22": "10", "match_B1_22": "0", "match_B2_22": "0"}}
+EXPORTED swarm/X36/runs/Rgeneric12_p32003_L11.json
+EXPORTED swarm/X36/runs/Rgeneric12_p32003_L11_cylinder_cone.input.json
+{"level": 12, "final": true, "rows": 174, "cols": 165, "symbol_rank": 154, "kernel": 11, "equations": 45, "substitutions": 6, "active": 20, "context": 20, "terms": 18705, "Xterms": 136, "maxdegree": 8, "seconds": 3.7759969234466553}
+EXPORTED swarm/X36/runs/Rgeneric12_p32003_L12.json
+EXPORTED swarm/X36/runs/Rgeneric12_p32003_L12_cylinder_cone.input.json
+SOLVE cylinder_cone {"returncode": 0, "seconds": 0.055116457006079145, "unit": false, "answer": ", k4v5, k4v0, k3v5, k3v4, k3v1, k3v0\n#monomial order:       graded reverse lexicographical\n#length of basis:      12 elements sorted by increasing leading monomials\n#---\n[k3v1^1,\nk3v5^1,\nk4v6^1,\nk5v6^1,\nk6v7^1,\nT^1,\nk3v4^1*k3v0^1,\nk4v0^1*k3v4^1,\nk3v0^3,\nk4v5^1*k3v0^2,\nk5v0^1*k3v4^2,\nk4v5^2*k4v0^1]:\n"}
+FINISHED

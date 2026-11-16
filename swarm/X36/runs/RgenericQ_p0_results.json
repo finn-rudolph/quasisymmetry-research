@@ -1,0 +1,172 @@
+[
+  {
+    "stage": 3,
+    "targets": {
+      "cylinder_cone": "10",
+      "riccati_11": "2*k3v1 + 10",
+      "match_B1_11": "2*k3v2 - 6",
+      "match_B2_11": "-10",
+      "riccati_12": "2*k3v2 - 6",
+      "match_B1_12": "10",
+      "match_B2_12": "0",
+      "riccati_22": "10",
+      "match_B1_22": "0",
+      "match_B2_22": "0"
+    },
+    "W": "0",
+    "tests": {}
+  },
+  {
+    "stage": 4,
+    "targets": {
+      "cylinder_cone": "10",
+      "riccati_11": "2*k3v1 + 10",
+      "match_B1_11": "2*k3v2 - 6",
+      "match_B2_11": "-10",
+      "riccati_12": "2*k3v2 - 6",
+      "match_B1_12": "10",
+      "match_B2_12": "0",
+      "riccati_22": "10",
+      "match_B1_22": "0",
+      "match_B2_22": "0"
+    },
+    "W": "0",
+    "tests": {}
+  },
+  {
+    "stage": 5,
+    "targets": {
+      "cylinder_cone": "10",
+      "riccati_11": "2*k3v1 + 10",
+      "match_B1_11": "-4/5*k3v1 + 10",
+      "match_B2_11": "-10",
+      "riccati_12": "-4/5*k3v1 + 10",
+      "match_B1_12": "10",
+      "match_B2_12": "0",
+      "riccati_22": "10",
+      "match_B1_22": "0",
+      "match_B2_22": "0"
+    },
+    "W": "0",
+    "tests": {}
+  },
+  {
+    "stage": 6,
+    "targets": {
+      "cylinder_cone": "10",
+      "riccati_11": "2*k3v1 + 10",
+      "match_B1_11": "-4/5*k3v1 + 10",
+      "match_B2_11": "-10",
+      "riccati_12": "-4/5*k3v1 + 10",
+      "match_B1_12": "10",
+      "match_B2_12": "0",
+      "riccati_22": "10",
+      "match_B1_22": "0",
+      "match_B2_22": "0"
+    },
+    "W": "0",
+    "tests": {}
+  },
+  {
+    "stage": 7,
+    "targets": {
+      "cylinder_cone": "10",
+      "riccati_11": "2*k3v1 + 10",
+      "match_B1_11": "-4/5*k3v1 + 10",
+      "match_B2_11": "-10",
+      "riccati_12": "-4/5*k3v1 + 10",
+      "match_B1_12": "10",
+      "match_B2_12": "0",
+      "riccati_22": "10",
+      "match_B1_22": "0",
+      "match_B2_22": "0"
+    },
+    "W": "0",
+    "tests": {}
+  },
+  {
+    "stage": 8,
+    "targets": {
+      "cylinder_cone": "10",
+      "riccati_11": "2*k3v1 + 10",
+      "match_B1_11": "-4/5*k3v1 + 10",
+      "match_B2_11": "-10",
+      "riccati_12": "-4/5*k3v1 + 10",
+      "match_B1_12": "10",
+      "match_B2_12": "0",
+      "riccati_22": "10",
+      "match_B1_22": "0",
+      "match_B2_22": "0"
+    },
+    "W": "0",
+    "tests": {}
+  },
+  {
+    "stage": 9,
+    "targets": {
+      "cylinder_cone": "10",
+      "riccati_11": "2*k3v1 + 10",
+      "match_B1_11": "-4/5*k3v1 + 10",
+      "match_B2_11": "-10",
+      "riccati_12": "-4/5*k3v1 + 10",
+      "match_B1_12": "10",
+      "match_B2_12": "0",
+      "riccati_22": "10",
+      "match_B1_22": "0",
+      "match_B2_22": "0"
+    },
+    "W": "0",
+    "tests": {}
+  },
+  {
+    "stage": 10,
+    "targets": {
+      "cylinder_cone": "10",
+      "riccati_11": "2*k3v1 + 10",
+      "match_B1_11": "-4/5*k3v1 + 10",
+      "match_B2_11": "-10",
+      "riccati_12": "-4/5*k3v1 + 10",
+      "match_B1_12": "10",
+      "match_B2_12": "0",
+      "riccati_22": "10",
+      "match_B1_22": "0",
+      "match_B2_22": "0"
+    },
+    "W": "0",
+    "tests": {}
+  },
+  {
+    "stage": 11,
+    "targets": {
+      "cylinder_cone": "10",
+      "riccati_11": "2*k3v1 + 10",
+      "match_B1_11": "-4/5*k3v1 + 10",
+      "match_B2_11": "-10",
+      "riccati_12": "-4/5*k3v1 + 10",
+      "match_B1_12": "10",
+      "match_B2_12": "0",
+      "riccati_22": "10",
+      "match_B1_22": "0",
+      "match_B2_22": "0"
+    },
+    "W": "0",
+    "tests": {}
+  },
+  {
+    "stage": 12,
+    "targets": {
+      "cylinder_cone": "10",
+      "riccati_11": "2*k3v1 + 10",
+      "match_B1_11": "-4/5*k3v1 + 10",
+      "match_B2_11": "-10",
+      "riccati_12": "-4/5*k3v1 + 10",
+      "match_B1_12": "10",
+      "match_B2_12": "0",
+      "riccati_22": "10",
+      "match_B1_22": "0",
+      "match_B2_22": "0"
+    },
+    "W": "0",
+    "tests": {}
+  }
+]

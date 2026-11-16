@@ -170,3 +170,75 @@ coefficients through degree five, both target values `(-120,6)`, and
 `B_p(7)` is false, and any valid universal base stage must be at least
 eight. The fourth jet differs from that in the preceding stage-six
 example, so this does not conflict with its fixed-fourth-jet obstruction.
+
+## 6. Stage eight survives; the fixed cubic branch ends at stage nine
+
+**Computer-assisted proposition.** There is a rational, rank-two,
+invariant stage-eight MHS jet with zero normalized strain along the
+line through degree six and nonzero normalized-witness quadratic part.
+The entire third-jet branch containing this example has no stage-nine
+completion with the corresponding line-strain conditions.
+
+The fixed third jet in physical Cartesian coefficients is
+
+    p = x-z^2+63*x*y^2+6*x*y*z+4*x*z^2+O(|x|^4),
+    Bx = 2*z-6*x*y-6*x*z+O(|x|^3),
+    By = -x-(61/2)*x^2+6*y*z+4*z^2+O(|x|^3),
+    Bz = 1+x-3*x^2+3*y^2+6*y*z+O(|x|^3),
+    C(p) = 1+O(p^3), D(p) = 57*p+O(p^2).
+
+Here `|x|` denotes the norm of the three Cartesian coordinates in the
+remainder notation. All coefficients not displayed through the stated
+orders are zero. The next orders of all fields and both profiles remain
+free for the nonextension assertion.
+
+**Proof.** Construct the stage-six line model over Q, specialize all
+surviving cubic coordinates to zero except `k3v1=63`, and apply only
+the recorded constant-pivot substitutions. Continue the full model
+through stages seven and eight. Both stages retain zero equations;
+there are nineteen free coordinates after stage eight. Their zero
+specialization gives `runs/Bbasic_Q_L8_counterexample.json`.
+`low_stage_counterexample.py --stage 8` independently verifies every
+one of the 540 original M19 rows and all fourteen line-strain
+coefficients through degree six, with `v_yxx=-120`, `v_zxx=6` and
+`W=24`. The same original-series `1/a` computation described above
+checks the normalized-witness quadratic target independently.
+Thus `B_p(8)` is false even on the real rank-two locus with `P'(0)=2`.
+
+For nonextension, continue the unspecialized fourth and higher jet
+through stage nine. The complete symbol solve and the line conditions
+leave five polynomial equations in only `k4v1,k4v2`; all other remaining
+coordinates are unconstrained or rationally reconstructed by constant
+pivots. The equations have 46 monomial terms in total, degree at most
+four, and are saved verbatim over Q in `runs/low9_free4.ms.part0`.
+The complete elimination and pivot history is in `low9_free4.json`.
+
+`low9_certificate.py` computes five rational polynomial multipliers
+using Singular and independently multiplies them by those five saved
+equations using python-flint. Their sum is exactly `1`, not merely
+zero modulo a prime or small in a floating-point norm. The multipliers
+are saved in `runs/low9_certificate.singular.txt`; their term counts
+are `3,3,6,6,6`. Thus the remaining ideal is the unit ideal over Q,
+and therefore over every characteristic-zero extension, including R.
+Since all prior substitutions divided only by nonzero rational
+constants and every original higher coefficient was kept, no
+completion of the displayed third jet was omitted. This proves the
+stage-nine nonextension. QED.
+
+The generator command is
+
+    swarm/sw run X36 swarm/X36/low_stage7_probe.py --free4 --stage 9
+
+and the certificate command is
+
+    swarm/sw run X36 swarm/X36/low9_certificate.py
+
+The generator skips its optional linear solve when the remaining
+equations are nonlinear; the complete stage-nine export is already
+written before that diagnostic. The certificate does not treat that
+diagnostic as an exclusion.
+
+Consequently the universal pressure base-case stage, if one exists,
+cannot be below nine. The example does not establish `B_p(9)` for its
+entire second-jet slice or for all second jets: it excludes only the
+displayed fixed non-Killing third jet and all its higher completions.

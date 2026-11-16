@@ -1,0 +1,179 @@
+[
+  {
+    "stage": 3,
+    "targets": {
+      "cylinder_cone": "10",
+      "riccati_11": "2*k3v1 + 10",
+      "match_B1_11": "2*k3v2 + 31997",
+      "match_B2_11": "31993",
+      "riccati_12": "2*k3v2 + 31997",
+      "match_B1_12": "10",
+      "match_B2_12": "0",
+      "riccati_22": "10",
+      "match_B1_22": "0",
+      "match_B2_22": "0"
+    },
+    "W": "0",
+    "tests": {}
+  },
+  {
+    "stage": 4,
+    "targets": {
+      "cylinder_cone": "10",
+      "riccati_11": "2*k3v1 + 10",
+      "match_B1_11": "2*k3v2 + 31997",
+      "match_B2_11": "31993",
+      "riccati_12": "2*k3v2 + 31997",
+      "match_B1_12": "10",
+      "match_B2_12": "0",
+      "riccati_22": "10",
+      "match_B1_22": "0",
+      "match_B2_22": "0"
+    },
+    "W": "0",
+    "tests": {}
+  },
+  {
+    "stage": 5,
+    "targets": {
+      "cylinder_cone": "10",
+      "riccati_11": "2*k3v1 + 10",
+      "match_B1_11": "19201*k3v1 + 10",
+      "match_B2_11": "31993",
+      "riccati_12": "19201*k3v1 + 10",
+      "match_B1_12": "10",
+      "match_B2_12": "0",
+      "riccati_22": "10",
+      "match_B1_22": "0",
+      "match_B2_22": "0"
+    },
+    "W": "0",
+    "tests": {}
+  },
+  {
+    "stage": 6,
+    "targets": {
+      "cylinder_cone": "10",
+      "riccati_11": "2*k3v1 + 10",
+      "match_B1_11": "19201*k3v1 + 10",
+      "match_B2_11": "31993",
+      "riccati_12": "19201*k3v1 + 10",
+      "match_B1_12": "10",
+      "match_B2_12": "0",
+      "riccati_22": "10",
+      "match_B1_22": "0",
+      "match_B2_22": "0"
+    },
+    "W": "0",
+    "tests": {}
+  },
+  {
+    "stage": 7,
+    "targets": {
+      "cylinder_cone": "10",
+      "riccati_11": "2*k3v1 + 10",
+      "match_B1_11": "19201*k3v1 + 10",
+      "match_B2_11": "31993",
+      "riccati_12": "19201*k3v1 + 10",
+      "match_B1_12": "10",
+      "match_B2_12": "0",
+      "riccati_22": "10",
+      "match_B1_22": "0",
+      "match_B2_22": "0"
+    },
+    "W": "0",
+    "tests": {}
+  },
+  {
+    "stage": 8,
+    "targets": {
+      "cylinder_cone": "10",
+      "riccati_11": "2*k3v1 + 10",
+      "match_B1_11": "19201*k3v1 + 10",
+      "match_B2_11": "31993",
+      "riccati_12": "19201*k3v1 + 10",
+      "match_B1_12": "10",
+      "match_B2_12": "0",
+      "riccati_22": "10",
+      "match_B1_22": "0",
+      "match_B2_22": "0"
+    },
+    "W": "0",
+    "tests": {}
+  },
+  {
+    "stage": 9,
+    "targets": {
+      "cylinder_cone": "10",
+      "riccati_11": "2*k3v1 + 10",
+      "match_B1_11": "19201*k3v1 + 10",
+      "match_B2_11": "31993",
+      "riccati_12": "19201*k3v1 + 10",
+      "match_B1_12": "10",
+      "match_B2_12": "0",
+      "riccati_22": "10",
+      "match_B1_22": "0",
+      "match_B2_22": "0"
+    },
+    "W": "0",
+    "tests": {}
+  },
+  {
+    "stage": 10,
+    "targets": {
+      "cylinder_cone": "10",
+      "riccati_11": "2*k3v1 + 10",
+      "match_B1_11": "19201*k3v1 + 10",
+      "match_B2_11": "31993",
+      "riccati_12": "19201*k3v1 + 10",
+      "match_B1_12": "10",
+      "match_B2_12": "0",
+      "riccati_22": "10",
+      "match_B1_22": "0",
+      "match_B2_22": "0"
+    },
+    "W": "0",
+    "tests": {}
+  },
+  {
+    "stage": 11,
+    "targets": {
+      "cylinder_cone": "10",
+      "riccati_11": "2*k3v1 + 10",
+      "match_B1_11": "19201*k3v1 + 10",
+      "match_B2_11": "31993",
+      "riccati_12": "19201*k3v1 + 10",
+      "match_B1_12": "10",
+      "match_B2_12": "0",
+      "riccati_22": "10",
+      "match_B1_22": "0",
+      "match_B2_22": "0"
+    },
+    "W": "0",
+    "tests": {}
+  },
+  {
+    "stage": 12,
+    "targets": {
+      "cylinder_cone": "10",
+      "riccati_11": "2*k3v1 + 10",
+      "match_B1_11": "19201*k3v1 + 10",
+      "match_B2_11": "31993",
+      "riccati_12": "19201*k3v1 + 10",
+      "match_B1_12": "10",
+      "match_B2_12": "0",
+      "riccati_22": "10",
+      "match_B1_22": "0",
+      "match_B2_22": "0"
+    },
+    "W": "0",
+    "tests": {
+      "cylinder_cone": {
+        "returncode": 0,
+        "seconds": 0.055116457006079145,
+        "unit": false,
+        "answer": ", k4v5, k4v0, k3v5, k3v4, k3v1, k3v0\n#monomial order:       graded reverse lexicographical\n#length of basis:      12 elements sorted by increasing leading monomials\n#---\n[k3v1^1,\nk3v5^1,\nk4v6^1,\nk5v6^1,\nk6v7^1,\nT^1,\nk3v4^1*k3v0^1,\nk4v0^1*k3v4^1,\nk3v0^3,\nk4v5^1*k3v0^2,\nk5v0^1*k3v4^2,\nk4v5^2*k4v0^1]:\n"
+      }
+    }
+  }
+]

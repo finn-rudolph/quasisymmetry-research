@@ -1,0 +1,13 @@
+{
+  "prime": 0,
+  "variables": [
+    "T"
+  ],
+  "equations": 1,
+  "parts": [
+    "swarm/X36/runs/RgenericQ_p0_L3_cylinder_cone.ms.part0"
+  ],
+  "rank_guard": false,
+  "target": "10",
+  "bytes": 11
+}
