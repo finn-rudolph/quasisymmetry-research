@@ -72,6 +72,7 @@ if __name__ == '__main__':
     ap.add_argument('--msfrom', type=int, default=0)     # run msolve only from this nominal stage on
     ap.add_argument('--timeout', type=int, default=600)
     ap.add_argument('--tag', default='slice')
+    ap.add_argument('--export', type=int, default=0)
     A = ap.parse_args()
     random.seed(A.seed)
     p = A.p
@@ -93,6 +94,10 @@ if __name__ == '__main__':
         E.conditions = conds
         print('   after stage %d: eliminated %s; core %s; pending %s; %d conditions, terms %s, degrees %s (%.1fs)'
               % (w, el, E.core, E.pending, len(conds), [len(f) for st, f in conds][:12], [f.total_degree() for st, f in conds][:12], time.time() - t0), flush=True)
+        if conds and A.export and w == A.L:
+            path = 'swarm/M25/runs/%s_L%d.ms' % (A.tag, w)
+            vs = write_msolve(path, E, conds, p)
+            print('   EXPORTED', path, 'vars', vs, flush=True)
         if conds and A.msolve and w >= A.msfrom:
             path = 'swarm/M25/runs/%s_L%d.ms' % (A.tag, w)
             vs = write_msolve(path, E, conds, p)

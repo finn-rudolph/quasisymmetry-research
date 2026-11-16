@@ -127,7 +127,9 @@ Then, with ' = d/dx,
       and the strain s := (r + t)/2 (b times the component S_u(e_x, -e_perp), the only component of the strain on l) is
             4 k s = 2 (k a)' + 4 k h - 4 (k^2 + h^2) a - (1 + a^2) g.                                        (E0)
 Proof. (a), (b): Om00 and V00 of 2.2 with lambda = k + ih: Om00 = 2ik(3hk - h'/2 + 12 Im gamma_3) =: 2ikg defines g
-consistently with Om = iW, and -V00/Om00 = u_c on l (c_1 = 1) =: 1 - ia gives V00 = -2gk(a+i), whose real part is (b).
+consistently with Om = iW (imaginary part of (b)); V00 = -k Q with Q := lambda^2 - 4 lambda lambdabar - 2 lambdabar^2 +
+lambda' + 2 lambdabar' - 24 gammabar_3, and -V00/Om00 = u_c on l (c_1 = 1) =: 1 - ia gives Q = 2g(a + i), i.e.
+V00 = -2gk(a+i); the real part of Q = 2g(a+i) is the real part of (b), its imaginary part is again 2g.
 (c): u_x = J/Om to first normal order, J_{10} = (g/2)(2k^2 a + 4h^2 a + a^2 g - 2kh - 2k'a + g) + i g k (ha + k)
 (`t11_strain.py`), d_y(nf) = -d_z, and d_x(u_c) = d_x((1 - ia)/c_1).  QED
 (Checked on an exact solution: Section 7.)
@@ -196,6 +198,14 @@ with Phi_g, Phi_k rational (denominators 8 s a (1+a^2) g k^4 and 64 (1+a^2) g h 
 12-dimensional space with coordinates (k, k', k'', k''', h, h', h'', g, g', g'', a, s) (h''' eliminated by CA); 11-dimensional
 after the dilation normalisation k = 1.
 Proof. Exact polynomial identities over Q: `t13_stage6.py`, `t14_stage6b.py`, `t15_CaCb.py`, `t16_Cb.py`.  QED
+
+Remark (umbilic line; exact over Q, `t31_umbilic_sym.py`, `t35_umbilic_det.py`). If h = 0 identically on l, the pivot of
+k'''' vanishes and T11, D11 are four real equations linear in (g''', k''', g''). Their three g'''-free combinations are linear
+in (k''', g'') and the 3x3 determinant of this system vanishes IDENTICALLY: level 3 has rank 3 there, it determines g''',
+k''', g'' (pivot: a 96-term polynomial in (k, k', k'', g, g', a, s) times a^3 k^4) and gives no hidden ODE. So on an umbilic
+line the solutions of levels 1, 3 are the integral curves of a vector field on the 7-dimensional space (k, k', k'', g, g', a, s),
+and everything is decided by level 5 (one condition at nominal stage 8 and ten more at stage 9 on slices, after elimination
+with guards; unit ideal).
 
 The conditions of level 5, 7, ... (five, seven, ... real ODEs) become, after substitution of the determined derivatives,
 rational functions on this phase space which must vanish along a solution together with all their derivatives along the

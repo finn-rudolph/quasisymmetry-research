@@ -14,6 +14,7 @@ ap.add_argument('--timeout', type=int, default=300)
 ap.add_argument('--auto', type=int, default=8)
 ap.add_argument('--tag', default='s0a')
 ap.add_argument('--msolve', type=int, default=1)
+ap.add_argument('--maxlevel', type=int, default=10**6)
 A = ap.parse_args()
 p = A.p
 vals = dict(zip(('h0', 'a0', 'g0'), [int(v) for v in A.pars.split(',')]))
@@ -32,6 +33,7 @@ if 'h0' in sym or 'g0' in sym:
 spare = ['zz%d' % i for i in range(A.auto)]
 E = Eng2(p, A.L, num, sym, core, units, extra_vars=['u1', 'tt'] + spare, verbose=True)
 E.spare_z = list(spare); E.auto_guard = A.auto
+E.max_level = A.maxlevel
 E.strain_zero = True
 k1, u1 = E.gen['k1'], E.gen['u1']
 h0, a0, g0 = E.val['h0'], E.val['a0'], E.val['g0']

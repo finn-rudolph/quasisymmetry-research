@@ -14,6 +14,7 @@ ap.add_argument('--auto', type=int, default=10)
 ap.add_argument('--tag', default='h0g')
 ap.add_argument('--msolve', type=int, default=1)
 ap.add_argument('--timeout', type=int, default=600)
+ap.add_argument('--maxlevel', type=int, default=10**6)
 A = ap.parse_args()
 p = A.p
 vals = dict(zip(('a0', 'g0', 's0'), [int(v) for v in A.pars.split(',')]))
@@ -34,6 +35,7 @@ jetpars = [n for n in sym if n != 's0']
 E = Eng2(p, A.L, num, jetpars, core, units, extra_vars=['s0', 'gd'] + spare, verbose=True)
 E.params = list(sym)
 E.spare_z = list(spare); E.auto_guard = A.auto
+E.max_level = A.maxlevel
 s0 = E.gen['s0'] if 's0' in sym else E.c(vals['s0'])
 a0, g0, k1 = E.val['a0'], E.val['g0'], E.val['k1']
 E.val['a1'] = (s0 * 4 + a0 * 4 + (a0 * a0 + 1) * g0 - k1 * a0 * 2) * pow(2, -1, p)

@@ -168,3 +168,14 @@ On {W != 0}: E <=> Delta chi = 0, T := det(grad F, grad G, grad H) = 0, D := det
 - 03:28 More exact checks: t33_strain_check.py (Lemma 3 with non-zero strain against Cartesian: W = 2kg b^6, u_c c_1 = 1 - ia,
   b S_u(e_x, e_perp) = -s), t34_level1_geometric.py (principal ODE = e_perp.(F' Hess_perp W - W' Hess_perp F) u0 = 0; the
   e_par component vanishes modulo T_10).
+- 03:36 Umbilic line over Q (t35_umbilic_det.py): the three g'''-free combinations of T11, D11 at h = 0 are linear in (k''', g'') and
+  their 3x3 determinant vanishes identically: level 3 gives no hidden ODE on an umbilic line (phase space (k,k',k'',g,g',a,s));
+  everything is decided by level 5. With automatic guards and s symbolic (par_h0g.py --sym s0): reduced to (k', k'', g'; s),
+  11 conditions (<= 3774 terms), msolve [1] in seconds; (a, s) symbolic: running.
+- 03:36 Zero strain, non-symmetric sub-branch with guard saturation and levels <= 3 only (slice_s0a.py --maxlevel 3): NOT unit at
+  nominal stage 9 (3 conditions in (k', u1, k''); msolve 279 s): level 5 is needed for (S) also after saturation.
+- 03:36 X29's open POINTWISE umbilic slice (a,h,k,r,t) = (1,0,1,1,1), W = 2g free, i.e. h = 0 at the point only, k' = 2 + g:
+  unit at nominal stage 10 for W = 10 (msolve 5 s, 5 variables); sweep over W in {2,4,6,10,14,22,-6,-10,-4,-14} at two primes
+  running (sweep_umbpt.sh -> runs/sweep_umbpt.txt); W symbolic: par_umbpt.py running.
+- 03:36 Stopped for memory: generic branch with s symbolic (msolve 3.35 GB after 18 CPU-min, no answer; cluster job G1a);
+  Singular over Q for s = 0, h = 0 gave no answer in 1500 s.

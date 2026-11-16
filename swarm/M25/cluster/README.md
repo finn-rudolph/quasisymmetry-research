@@ -32,7 +32,9 @@ last (complex-only exceptional loci are possible; M22 / M24 found 4h^2 + k^2 = 0
 | ZU | `zerostrain --umbilic 1 --sym a0,g0 --p 65521 --out ZU_p65521` (zero strain and h = 0 on the line) | generation 2.5 min; input 1.2 MB, 9 variables; msolve above 2.3 GB after 11 CPU-min (stopped) | `[1]`, `[1]` |
 | ZE | `zerostrain --e0 1 --sym h0,a0 --p 65521 --out ZE_p65521` (zero strain and 8kh + g = 0 on the line) | generation needs more than 3 GB | `[1]`, `[1]` |
 
-Priorities: U3 (it would settle the umbilic line mod p for all parameters), then G1a-d, Z1a-c, then Z3, G2, ZU, ZE.
+| UG | `python3 swarm/M25/par_h0g.py --L 9 --sym a0,g0,s0 --msolve 0 --tag UG` (prints `EXPORTED swarm/M25/runs/UG_L9.ms`): umbilic line with automatic guards, reduced to the unknowns (k1, k2, g1) | with s0 alone symbolic: generation 5 min, 5 variables, msolve `[1]` in seconds; with three symbolic parameters the generation needs much more than 3 GB | `[1]` on the open set where the printed guards do not vanish (weaker than U3; use if U3's msolve does not finish) |
+
+Priorities: U3 (it would settle the umbilic line mod p for all parameters), then G1a-d, Z1a-c, then Z3, G2, ZU, ZE, UG.
 (ZU and ZE were added after the first ASK; they are the two special line cases of the zero-strain branch, theorem.md Sec. 6.)
 What each would give:
 - U3 `[1]` at two primes: no stellarator-symmetric vacuum QS solution with W != 0 has B0 of constant direction along a symmetry

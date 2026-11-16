@@ -1,0 +1,8 @@
+p=65521 (a,h,k,r,t)=(1,0,1,1,1) g0=1 W=2 k1=3 : msrun: swarm/M25/runs/umbpt_575396_L10.ms rc 0, 5 s, peak RSS 0 MB #length of basis:      1 element #--- [1]: 
+p=65521 (a,h,k,r,t)=(1,0,1,1,1) g0=2 W=4 k1=4 : msrun: swarm/M25/runs/umbpt_575396_L10.ms rc 0, 6 s, peak RSS 0 MB #length of basis:      1 element #--- [1]: 
+p=65521 (a,h,k,r,t)=(1,0,1,1,1) g0=3 W=6 k1=5 : msrun: swarm/M25/runs/umbpt_575396_L10.ms rc 0, 5 s, peak RSS 0 MB #length of basis:      1 element #--- [1]: 
+p=65521 (a,h,k,r,t)=(1,0,1,1,1) g0=5 W=10 k1=7 : msrun: swarm/M25/runs/umbpt_575396_L10.ms rc 0, 5 s, peak RSS 0 MB #length of basis:      1 element #--- [1]: 
+p=65521 (a,h,k,r,t)=(1,0,1,1,1) g0=7 W=14 k1=9 : msrun: swarm/M25/runs/umbpt_575396_L10.ms rc 0, 5 s, peak RSS 0 MB #length of basis:      1 element #--- [1]: 
+p=65521 (a,h,k,r,t)=(1,0,1,1,1) g0=11 W=22 k1=13 : msrun: swarm/M25/runs/umbpt_575396_L10.ms rc 0, 5 s, peak RSS 0 MB #length of basis:      1 element #--- [1]: 
+p=65521 (a,h,k,r,t)=(1,0,1,1,1) g0=-3 W=-6 k1=-1 : msrun: swarm/M25/runs/umbpt_575396_L10.ms rc 0, 5 s, peak RSS 0 MB #length of basis:      1 element #--- [1]: 
+p=65521 (a,h,k,r,t)=(1,0,1,1,1) g0=-5 W=-10 k1=-3 : msrun: swarm/M25/runs/umbpt_575396_L10.ms rc 0, 5 s, peak RSS 0 MB #length of basis:      1 element #--- [1]: 

@@ -79,9 +79,30 @@ g is fixed and k' is free, are not fixed).
 5. `t9_killcheck.py`: hidden generators computed with killed high jets equal the full computation.
 6. `cluster/gen_line.py` on numeric cases reproduces the slice results ([1]).
 
-## 5. Runs finished after this table was written
+## 5. Further runs (log in NOTES.md)
 
-(filled in at the end; see NOTES.md for the log)
+- **Branch sweep** (`sweep_branches.sh`, `runs/sweep_branches.txt`): 10 random slices x 2 primes (65521, 32009), nominal
+  stage 9: zero strain: U_re, U_im in the radical 20/20; umbilic line (s != 0): unit ideal 20/20; zero strain + umbilic 20/20;
+  zero strain + (8kh + g = 0) 20/20. No failure.
+- **Engine on an exact solution** (`t32_engine_on_exact.py`): with the line jets of chi = 2 atan2(y,x) + harmonic quintic all
+  Taylor coefficients of T and D vanish at nominal stages 5..11 and all zero-strain conditions vanish at the solution. ALL OK.
+- **Stage-9 fibre dimension** (generic branch, one slice): fixing two more jets leaves a zero-dimensional system (134-element
+  basis), fixing three gives the unit ideal: 2-dimensional fibres at nominal stage 9.
+- **Symbolic parameters, local attempts** (all mod 65521): umbilic with (a, s) symbolic: msolve no answer in 1500 s (2.5 GB);
+  umbilic with all three: msolve above 5 GB after 12 min; zero strain with g symbolic: no answer in 4 min; zero strain +
+  umbilic with (a, g) symbolic: no answer in 600 s (reduced level <= 3 system) resp. above 2.3 GB (full system); generic with
+  s symbolic (9 variables, 22 equations, 0.8 MB): see NOTES. These are the cluster jobs U3, Z1, Z3, ZU, G1 (submitted by the
+  orchestrator; answers will be posted on the bulletin, to be read with the caveat of `cluster/README.md`: with symbolic
+  parameters a non-unit answer at the slice stage is possible and means "one stage higher").
+- **Zero strain + umbilic over Q, structure** (`q_s0h0c.py`, `q_s0h0e.py`, `q_s0h0f.py`; exact): the four stage-7 conditions are
+  P_i = A_i k''' + B_i; on k' = k^2 (U_re = 0) the eight level-3 polynomials and U_im vanish identically (the symmetric
+  two-parameter family); for k' != k^2 the k''-resultants of the minors A_i B_j - A_j B_i have the common factor R1196(k'; a, g):
+  non-symmetric stage-7 jets exist over every (a, g) and are removed by the derivative conditions (stage 8, on slices).
+  Singular over Q on the 8-polynomial system with (a, g) as variables did not finish in 1500 s: no exact-Q parametric
+  result.
+- **Levels 1 and 3 alone** (no level-5 equations): they decide zero strain + umbilic at nominal stage 8 (slices), but for
+  the zero-strain and umbilic branches the level <= 3 systems were not unit / the targets not in the radical at nominal
+  stages 9, 10 when the pivots of the undetermined jets are not saturated; with saturation: see NOTES.
 
 ## 6. What remains open
 
