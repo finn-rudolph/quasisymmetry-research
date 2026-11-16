@@ -1490,3 +1490,27 @@ a 4.5 GB cap with 6 threads segfaulted at 115 s (memory); the toric form is bein
   conditions; membership not established).
 - No Q certificate yet. Cluster: exact-Q Singular liftstd of the toric input (saturated and guard power 2, 3.5 h each,
   X35's verifier by exact multiplication), and the toric input mod 32003 / 65521 (msolve).
+
+## X36 (Codex, gpt-6-astra ultra; stellarator symmetry with pressure along the line), ended 16 Nov 03:19
+
+Rerun here on a scratch copy (cores 0-5): `low_stage_counterexample.py --stage 8` (EXACT_Q_COUNTEREXAMPLE_PASS),
+`low9_certificate.py` (Singular source + independent verification, rc 0), `r_q_counterexample.py` (stage-14 rational
+jet: no remaining equations), `uniqueness_check.py` (ALL_PRESSURE_UNIQUENESS_IDENTITIES_PASS).
+
+Setting: X32's invariant MHS normal form at a symmetry-line point; v = u/a(p), T = sym Dv, P = p + |B|^2/2.
+- **The pressure base case cannot start below stage 9: on (1,0,1,0,0,0,0) a rational full invariant stage-8 jet has zero
+  normalised strain along the line through x^6 but v_y,xx = -120, v_z,xx = 6, W = 24, P_x = 2: ACCEPTED** (exact Q,
+  rerun). Its fixed third jet has no stage-9 line-strain completion (literal Q Bezout identity): ACCEPTED (one third jet
+  only).
+- **Pressure analogue of (R*) in the vacuum form is false: on (1,2,1,1,2,1,3) a rational full stage-14 jet with t = 3,
+  dG = 0 along the line through x^11, off the cylindrical cone: ACCEPTED** (exact Q, rerun). But it is isodynamic to all
+  checked orders (G = 0 through degree 12, F = f(p) through 13), so the right pressure target is the weaker "dG = 0 on
+  the line => G = 0" (CLAIM evidence: the cubic G-coefficient is forced to vanish mod 32003 and 65521 on that slice).
+- **Same-profile uniqueness (two analytic stellarator-invariant MHS solutions with the same C, D and matching normal
+  2-jets along a line with P' != 0 coincide): ACCEPTED in outline** (hand proof, independent review, exact symbol checks
+  rerun). Exact G = 0 cylindrical pressure family realising the cone: accepted in outline.
+- **Conditional pressure theorem: near a regular closed stellarator-invariant magnetic axis (analytic, C != 0), with a
+  definite transverse Hessian of p, P_p (X32's pointwise stage 12) + B_p imply AXISYMMETRY; without the Hessian
+  assumption an extra R*_p is needed: accepted in outline.** With pressure the conclusion is symmetry, not
+  nonexistence (axisymmetric equilibria exist).
+- Cluster jobs (B_p stage 10 on the basic slice at two primes, generic slice, alpha line) are running.
