@@ -4,8 +4,8 @@ Evidence: Sections 1-3 contain complete hand proofs. The finite
 `R_iso[L,m]` and analytic `PC_iso[m]` in Section 4 are separately
 stated candidate assertions. They are not asserted universally.
 The fixed-slice modular cubic result in Section 5 is computational
-CLAIM evidence; its exact-Q lift was in progress when this note was
-written. Finite jets are not fields.
+CLAIM evidence; its bounded exact-Q lift timed out without a
+certificate. Finite jets are not fields.
 
 The cylindrical finite target in `pressure_global.md` is now disproved
 through stage fourteen by an exact real jet: low data
@@ -190,8 +190,10 @@ higher jet coefficients free subject to the complete stage-ten
 compatibility conditions and the direct dG-line conditions through
 `x^6`. This is exact modular CLAIM evidence on one second-jet slice.
 It is neither a universal real finite assertion nor an analytic
-propagation proof. The exact-Q lift is reported separately in
-`model_audit.md` when completed.
+propagation proof. The bounded sixty-second exact-Q Singular lift
+timed out without producing a basis or certificate, as recorded in
+`model_audit.md`; no characteristic-zero conclusion follows from
+the modular calculation or that timeout.
 
 ## 6. Why the existing uniqueness theorem does not close this gap
 

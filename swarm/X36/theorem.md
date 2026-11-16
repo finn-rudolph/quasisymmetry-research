@@ -132,3 +132,25 @@ compatibility-only last stage omits its last line derivative and
 existentially quantifies all final-level coefficients; that relaxed
 scope is recorded separately. `model_audit.md` proves the formulas
 and truncations. Computational outcomes are recorded in result.md.
+
+## 7. LEMMA reduction and CLAIM: the broader isodynamic target
+
+The exact identity grad p cross grad F=G u implies, at p_x!=0 on a
+symmetry line, that if f is defined by F0=f(p0), then
+
+    G=O(rho^m) iff F-f(p)=O(rho^(m+1)).
+
+The first nonzero normal G term must be A*(z+(C/p_x)y)^m in a frame
+B0=b e_z. With dG=0 on the line, parity makes the first possible term
+cubic. Complete proof and the remaining analytic gap:
+[pressure_isodynamic_gap.md](pressure_isodynamic_gap.md).
+
+CLAIM (exact modular): on second jet (1,2,1,1,2,1,3), all invariant
+stage10 jets with dG-line throughx6 have A=G003=0 over algebraic closures
+of F32003 and F65521; target -32*k3v1/15+120, all higher coefficients
+free. The saturated ideal is unit at both primes. The bounded60s Q lift
+timed out, so no characteristic-zero statement is asserted here.
+Implementation and saved inputs: r_cubic_g_probe.py; exact-Q handoff:
+r_cubic_g_certificate.py. Even universal cubic vanishing would still
+need an analytic propagation lemma G=O(rho^5)=>G=0, or an actual
+isodynamic comparison-field realization theorem. Neither is proved here.

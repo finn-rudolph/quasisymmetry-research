@@ -161,3 +161,15 @@ and direct analytic G-propagation from its finite cubic vanishing. Parameter
 jobs and exactQ cubicG lift are concrete cluster handoffs; not submittedbyX36.
 No further promising local large solve under4GB; analytical directG review
 is finishing and must state the remaining comparison-field gap honestly.
+
+## Final status
+
+FINISHED LOCALLY. result.md and theorem.md give the complete evidence index,
+proof links, failed attempts, exact finite counterexamples, modular claim,
+and open hypotheses. All root/subagent runs have ended. No FOUND field and
+no unconditional symmetry/nonexistence theorem. General B_p>=9 and P_p open;
+cylinder R_p false<=14, weaker G cubic succeeds on one slice at2primes but
+Q lift and analytic G-propagation open. Cluster handoff requested, notsubmitted.
+Next meaningful work: cluster basic B/cubic-Q jobs; broader isodynamic
+comparison or direct G propagation lemma, not another unjustified
+cylindrical classification. No further local run is planned.
