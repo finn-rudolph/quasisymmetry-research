@@ -110,3 +110,11 @@ artifact below 2MB and record unsuccessful attempts explicitly.
   is next, log `runs/x33_a0_lll_lift_driver.txt`; must poll to completion.
 - M22 Q(u)3var lift also timed out60s; no generic identity obtained.
   Improved reduced cluster alternatives being finalized; fullB9 open.
+- Improved a0 exact-Q lift timed out180.018s with no multipliers. This
+  does not disprove existence of a smaller Q certificate. The concrete
+  two-slice improved lifts are ready in `cluster/X33_README.md`.
+- Final distinct local attempt: first normalized modular dual basis for
+  a0 at1000000007,180s/4GB cap, `runs/x33_a0_dual_p1000000007.txt`.
+  This measures left-kernel sparsity/recovery feasibility; only exact Q
+  left-product identities plus the fixed minor could prove membership.
+  Root must poll this run until it ends.

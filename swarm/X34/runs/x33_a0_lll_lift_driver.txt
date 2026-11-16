@@ -1,1 +1,9 @@
 EXPORTED /home/d92/Code/mhd/swarm/X34/runs/x33_a0_lll_lift.sing {"model": "swarm/X34/runs/x33_a0_lll.json", "input_sha256": "e634e7bdc50e91793dcbc4ecfc20efadf073e745170f0b9e37207f9cc2d7362f", "selected": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17], "variables": ["k4_10", "k4_9", "k4_6", "k4_5", "k4_4", "k4_3", "k4_2"], "scales": ["1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1", "1"], "method": "lift", "target": "1", "input_terms": 3792, "degrees": [3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5]}
+SINGULAR {"returncode": 124, "seconds": 180.018, "verified": false, "source": "/home/d92/Code/mhd/swarm/X34/runs/x33_a0_lll_lift.sing", "input_sha256": "e634e7bdc50e91793dcbc4ecfc20efadf073e745170f0b9e37207f9cc2d7362f"}
+Traceback (most recent call last):
+  File "/home/d92/Code/mhd/swarm/X34/x33_certify.py", line 207, in <module>
+    main()
+  File "/home/d92/Code/mhd/swarm/X34/x33_certify.py", line 201, in main
+    assert status == 0, 'No certificate: process failed or reached resource limits.'
+           ^^^^^^^^^^^
+AssertionError: No certificate: process failed or reached resource limits.
