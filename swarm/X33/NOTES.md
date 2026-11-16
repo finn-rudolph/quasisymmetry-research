@@ -113,3 +113,22 @@ and the requested referee sections. No new existence or exclusion claim yet.
   Local msolve timed out120s at degree8 (matrix53738x153885), no decision.
 - Rational lift of the fixed k3=0 slice timed out120s; no Q certificate.
   Its theorem file remains explicitly conditional, not an exclusion lemma.
+
+## Round 5: proof, real finite control, and a degenerate slice
+
+- ST6 now has a complete hand proof in `second_transfer_theorem.md`:
+  rank6 offL, rank5 onL, explicit two kernel directions and minor ideal(L).
+  Fixed-seed scalar expression4L=G0^2-B0 dot(grad(p+F/2) cross gradG0).
+- `degenerate_control.py` independently re-evaluates EVERY residual polynomial
+  through7 overQ on a42,b0, all otherk3=0: exact identities zero. Hence L0
+  really meets rationalZ7, W=-120. Saved polynomial reconstruction and log.
+- That prescribed third jet still has no stage10 extension mod32003/32009:
+ 21eq/9 effective variables/degree5/5148terms, unit bases in~0.07s each.
+  This does not exclude the whole L0 divisor, and is not a Q exclusion.
+- k3=0 slice positiveZ7 control passes3 random tests at32009 with zero
+  original residuals; full1045-row reconstruction check also passed earlier.
+- Second rational certificate attempt (primitive integer generators, low
+  degree first) timed out90s. No more undirected Q lifts planned locally.
+- Consolidated exact statements/limits: `theorem.md`. Independent general-n
+  direct transfer script is being prepared (audit agent, no run yet); aim
+  to check n7/n8 without expanding the full nonlinear high jet.

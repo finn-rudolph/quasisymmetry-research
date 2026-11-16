@@ -1,0 +1,6 @@
+{"phase": "raw", "level": 6, "equations": 6, "terms": 76, "seconds": 0.03}
+{"level": 6, "final": false, "equations": 0, "active": 0, "substitutions": 6, "max_degree": 0, "terms": 0, "Xterms": 1766, "seconds": 0.067}
+{"phase": "raw", "level": 7, "equations": 10, "terms": 300, "seconds": 0.06}
+{"level": 7, "final": false, "equations": 0, "active": 0, "substitutions": 10, "max_degree": 0, "terms": 0, "Xterms": 6663, "seconds": 0.229}
+EXPORTED /home/d92/Code/mhd/swarm/X33/runs/sliceL0_Q_Z7.json
+{"field": "Q", "identity": "All cleared residual coefficient polynomials through stage7 vanish identically", "fixed_third_chart_coordinates": {"k3_1": 0, "k3_2": 0, "k3_3": 0, "k3_4": 0, "k3_5": 0, "k3_6": 42, "k3_7": 0, "k3_8": 0, "k3_9": 0}, "W": -120, "L": 0, "limits": "A nonempty rational Z7 family, not a stage10 completion or field.", "seconds": 0.419}

@@ -1,0 +1,19 @@
+{
+  "field": "Q",
+  "identity": "All cleared residual coefficient polynomials through stage7 vanish identically",
+  "fixed_third_chart_coordinates": {
+    "k3_1": 0,
+    "k3_2": 0,
+    "k3_3": 0,
+    "k3_4": 0,
+    "k3_5": 0,
+    "k3_6": 42,
+    "k3_7": 0,
+    "k3_8": 0,
+    "k3_9": 0
+  },
+  "W": -120,
+  "L": 0,
+  "limits": "A nonempty rational Z7 family, not a stage10 completion or field.",
+  "seconds": 0.419
+}
