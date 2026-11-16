@@ -1,0 +1,60 @@
+{
+ "stage": 9,
+ "pars": [
+  "1",
+  "5",
+  "1",
+  "5",
+  "1"
+ ],
+ "prime": 103,
+ "wline": "all",
+ "sline": false,
+ "equations": 27,
+ "active": [
+  "k3v1",
+  "k3v2",
+  "k4v2",
+  "k5v1"
+ ],
+ "W": "0",
+ "degrees": [
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  3,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  4,
+  5,
+  5,
+  5,
+  5,
+  5,
+  5
+ ],
+ "build_seconds": 1.7,
+ "constant_equation": false,
+ "tests": {
+  "base": {
+   "returncode": 0,
+   "seconds": 0.02,
+   "unit": true,
+   "leading": "[1]:"
+  }
+ }
+}

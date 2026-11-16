@@ -60,3 +60,12 @@ Expected in every `.answer`: `[1]:` after the header lines.
 B_ahw unit at two primes: B(9) for all second jets with a h != 0 over the algebraic closures; with M22's Lemma 1
 this is "zero strain along a symmetry line => u Killing" up to the loci a = 0, h = 0 (met at isolated points of
 the line unless identically) and the usual mod-p caveat. A Q certificate would be a separate job.
+
+## Caveat found after writing this file (complex-only exceptional loci)
+A small-field scan (F_101, where -1 is a square) found that the R(9) system has solutions with s != 0 off the
+helical hypersurface at COMPLEX second jets (first seen at a = 1, h^2 = -1/4; see NOTES.md Round 5). So the R jobs
+(and possibly the B jobs) need not return [1] over the algebraic closure although the real statement holds. If a
+job is non-unit: rerun with `-g 2` (or eliminate the kernel variables) and report the elimination ideal in the
+parameters; a generator without real zeros (a sum of squares such as 4h^2 + 1) is the expected outcome, and the
+real statement then follows on the complement. A purely complex-algebraic certificate is not enough; cf. M18's
+quadric.

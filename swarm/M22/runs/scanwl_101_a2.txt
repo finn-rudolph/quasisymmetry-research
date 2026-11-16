@@ -1,0 +1,8 @@
+built 52 equations at prime 101
+NON-UNIT LINE h = 5 rc 0 leading [k3v3^1,G0^1,T2^1,T1^1,r^2]: pivot factors ['r + 8']
+progress h < 25 bad [(5, '[k3v3^1,G0^1,T2^1,T1^1,r^2]:')] 24 s
+progress h < 50 bad [(5, '[k3v3^1,G0^1,T2^1,T1^1,r^2]:')] 49 s
+progress h < 75 bad [(5, '[k3v3^1,G0^1,T2^1,T1^1,r^2]:')] 74 s
+NON-UNIT LINE h = 96 rc 0 leading [k3v3^1,G0^1,T2^1,T1^1,r^2]: pivot factors ['r + 2']
+progress h < 100 bad [(5, '[k3v3^1,G0^1,T2^1,T1^1,r^2]:'), (96, '[k3v3^1,G0^1,T2^1,T1^1,r^2]:')] 98 s
+DONE prime 101 h range 0 101 non-unit lines / slices: [(5, '[k3v3^1,G0^1,T2^1,T1^1,r^2]:'), (96, '[k3v3^1,G0^1,T2^1,T1^1,r^2]:')] seconds 99

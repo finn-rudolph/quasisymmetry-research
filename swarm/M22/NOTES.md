@@ -124,3 +124,25 @@ checked against X13's W = ranktwo()), `sweep3.py`, `wline_gb.py`, `wline_family.
   25 min (see below for the outcome). msolve's F4 needs 0.4 s mod p, Singular's Buchberger is the bottleneck.
 - Cluster package: `cluster/README.md` (generator commands for the msolve inputs of the parametric B and R jobs,
   expected answer [1] for each). ASK posted.
+
+## Round 5: characteristic 0, small-field exhaustive scans, a complex-only exceptional locus
+- Characteristic 0 (msolve, multi-modular GB over Q, probabilistic): B(9) unit on (1,1,1,1), (2,1,1,-1/2), (0,1,1,2),
+  (1,0,1,1), (1/2,2,1,-3), (3,1/2,1,2/3); R(9) unit on (1,1,1,1,1), (2,1,1,1,2), (1/2,-1,1,3,1) and non-unit
+  ([k3v2]) on the helical slice (1,1,1,2,1) (`slice_q.py`, `runs/slice_q.jsonl`).
+- B(9) also holds on zero-strain slices lying ON the helical hypersurface ((1,1,1,2), (2,1,1,3), (1/2,3,2,21/4),
+  (0,2,1,2)): the ideal is the linear Killing ideal there too.
+- Singular std over Q on (1,1,1,1,-1): no result in 25 min. No exact-Q certificate.
+- Side question (zero strain at ONE point, no line conditions, W != 0 guard, stage 9): msolve timed out (200 s),
+  undecided (`point_s0.py`).
+- ROUTE 4, exhaustive line scans (`scan_wlines.py`): model with (h, r) free, (a,k,t) = (1,1,1); for EVERY h in F_p
+  the r-line is decided over the algebraic closure (guards s != 0, Phi != 0, pivot factors; pivot slices checked
+  separately).
+    p = 103 (-1 a non-square): no non-unit line at all (`runs/scanwl_103.txt`).
+    p = 101 (-1 = 10^2): non-unit exactly at h = 5 and h = 96, i.e. 4 h^2 + 1 = 0 (`runs/scanwl_101.txt`);
+    p = 65521: h = 44909 = i/2 is non-unit, its 19 neighbours are unit (`runs/scanwl_65521.txt`).
+  So R(9) has a COMPLEX-ONLY exceptional locus (at a = 1: h = +-i/2, two values of r on each): jets with W = 0 along
+  the line, s != 0, off the helical hypersurface exist over C but not over R (as far as tested). First seen as the
+  deviations (5,5), (5,56) of a point scan over F_101^2 (`scan_wplane.py`, stopped), where the rational slice
+  (1,5,1,5,1) is unit at 32003, 65521, 103 and non-unit only at 101. Consequence: a parametric certificate for R (and
+  possibly B) must be real-algebraic or carry such sum-of-squares guards (as for M18's quadric); added to
+  cluster/README.md.

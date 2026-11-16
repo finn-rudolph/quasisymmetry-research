@@ -1,0 +1,3 @@
+built 52 equations at prime 101
+NON-UNIT LINE h = 10 rc 0 leading [k3v3^1,G0^1,T2^1,T1^1,r^2]: pivot factors ['r + 9']
+progress h < 25 bad [(10, '[k3v3^1,G0^1,T2^1,T1^1,r^2]:')] 25 s

@@ -1,0 +1,188 @@
+[
+ {
+  "pars": [
+   "1",
+   "1",
+   "1",
+   "2",
+   "-2"
+  ],
+  "stage": 9,
+  "prime": 32003,
+  "equations": 46,
+  "active": [
+   "k3v0",
+   "k3v1",
+   "k3v3",
+   "k4v0",
+   "k4v1",
+   "k4v2",
+   "k5v0",
+   "k6v0",
+   "k7v0"
+  ],
+  "build_seconds": 2.44,
+  "W": "31995*k3v0 + 31995",
+  "alpha_y": "32001*k3v1",
+  "alpha_z": "2*k3v3",
+  "tests": {
+   "base": {
+    "returncode": 0,
+    "seconds": 0.27,
+    "unit": false,
+    "leading": "[k3v1^1,k3v3^1,k4v1^1,k4v2^1]:"
+   },
+   "ux_110": {
+    "returncode": 0,
+    "seconds": 0.44,
+    "unit": true,
+    "leading": "[1]:"
+   },
+   "ux_101": {
+    "returncode": 0,
+    "seconds": 0.48,
+    "unit": true,
+    "leading": "[1]:"
+   }
+  }
+ },
+ {
+  "pars": [
+   "2",
+   "1",
+   "1",
+   "3",
+   "-3"
+  ],
+  "stage": 9,
+  "prime": 32003,
+  "equations": 46,
+  "active": [
+   "k3v0",
+   "k3v1",
+   "k3v3",
+   "k4v0",
+   "k4v1",
+   "k4v2",
+   "k5v0",
+   "k6v0",
+   "k7v0"
+  ],
+  "build_seconds": 2.45,
+  "W": "31987*k3v0 + 31987",
+  "alpha_y": "32001*k3v1",
+  "alpha_z": "2*k3v3",
+  "tests": {
+   "base": {
+    "returncode": 0,
+    "seconds": 0.38,
+    "unit": false,
+    "leading": "[k3v1^1,k3v3^1,k4v1^1,k4v2^1]:"
+   },
+   "ux_110": {
+    "returncode": 0,
+    "seconds": 0.52,
+    "unit": true,
+    "leading": "[1]:"
+   },
+   "ux_101": {
+    "returncode": 0,
+    "seconds": 0.48,
+    "unit": true,
+    "leading": "[1]:"
+   }
+  }
+ },
+ {
+  "pars": [
+   "1/2",
+   "3",
+   "2",
+   "21/4",
+   "-21/4"
+  ],
+  "stage": 9,
+  "prime": 32003,
+  "equations": 46,
+  "active": [
+   "k3v0",
+   "k3v1",
+   "k3v3",
+   "k4v0",
+   "k4v1",
+   "k4v2",
+   "k5v0",
+   "k6v0",
+   "k7v0"
+  ],
+  "build_seconds": 2.45,
+  "W": "31995*k3v0 + 31931",
+  "alpha_y": "32001*k3v1",
+  "alpha_z": "2*k3v3",
+  "tests": {
+   "base": {
+    "returncode": 0,
+    "seconds": 0.36,
+    "unit": false,
+    "leading": "[k3v1^1,k3v3^1,k4v1^1,k4v2^1]:"
+   },
+   "ux_110": {
+    "returncode": 0,
+    "seconds": 0.52,
+    "unit": true,
+    "leading": "[1]:"
+   },
+   "ux_101": {
+    "returncode": 0,
+    "seconds": 0.53,
+    "unit": true,
+    "leading": "[1]:"
+   }
+  }
+ },
+ {
+  "pars": [
+   "0",
+   "2",
+   "1",
+   "2",
+   "-2"
+  ],
+  "stage": 9,
+  "prime": 32003,
+  "equations": 39,
+  "active": [
+   "k3v0",
+   "k3v3",
+   "k4v0",
+   "k4v1",
+   "k4v2",
+   "k5v0",
+   "k6v0"
+  ],
+  "build_seconds": 1.49,
+  "W": "0",
+  "alpha_y": "2*k3v3^2 + 24010*k3v3",
+  "alpha_z": "2*k3v3",
+  "tests": {
+   "base": {
+    "returncode": 0,
+    "seconds": 0.02,
+    "unit": false,
+    "leading": "[k3v3^1,k4v1^1,k4v2^1]:"
+   },
+   "ux_110": {
+    "returncode": 0,
+    "seconds": 0.03,
+    "unit": true,
+    "leading": "[1]:"
+   },
+   "ux_101": {
+    "returncode": 0,
+    "seconds": 0.02,
+    "unit": true,
+    "leading": "[1]:"
+   }
+  }
+ }
+]

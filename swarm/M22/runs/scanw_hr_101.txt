@@ -1,0 +1,3 @@
+built 52 equations; free ['h', 'r'] fixed {'a': '1', 'k': '1', 't': '1'}
+DEVIATION (5, 5, 'nonunit', 's2=6', 'Phi=25')
+DEVIATION (5, 56, 'nonunit', 's2=57', 'Phi=75')
