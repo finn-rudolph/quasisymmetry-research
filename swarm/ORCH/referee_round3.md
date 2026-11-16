@@ -1465,3 +1465,15 @@ proofs read in full.
 - Status: **the stellarator-symmetric vacuum case is reduced to three finite algebraic statements (P), (B), (R*) about
   invariant jets at one point of a symmetry line, each verified on samples (some exactly over Q); parametric cluster runs
   for (B) and (R*) are in progress; (P) has four parameters at stage 11 and no parametric route yet.**
+
+## Cluster addendum to X30 (16 Nov 02:20)
+
+X30's remaining generic all-eta mode-2 system (6 variables, X30's `generic_h`): `resume_generic_full_safe32003.ms` is the
+UNIT ideal mod 32003 (msolve -g 1, exact LA, 34 min, 24 GB); the same exact Q source reduced mod 65521 by
+`swarm/ORCH/cluster/reduce_ms.py` (its 32003 reduction equals X30's safe input polynomial-wise) is unit too (32 min);
+the equivalent pressure-reduced form `resume_generic_reduced_safe32003.ms` is unit (54 min, 33 GB). **CLAIM (exact mod p
+at two primes, two equivalent formulations): with X30's exact exclusions of D1, D2, D3, Z, E and the eta = +-1 theorem,
+no non-zero mode-2 first variation of a circular stellarator-symmetric base passes second order in the axis amplitude,
+for any eta nu != 0 (particular beta branch).** A Q certificate is the remaining step (lane X35).
+
+Report fix: an earlier insertion into the X30 paragraph had turned "\ne" into a line break (Python escape); repaired.
