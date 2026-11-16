@@ -1,0 +1,25 @@
+{
+  "source": "swarm/X35/toric_generic_Q.ms",
+  "source_sha256": "34539111a3aad19423a7cf64ed24337c4656d3831f5e6bb9ca2c6276ae273ff1",
+  "original_polynomials_sha256": "5d6bce74e50aaabaa2b0c4d7904fae8a282cefa72f17c3bf81b332b1362852fe",
+  "prime": 32003,
+  "command": [
+    "msolve",
+    "-f",
+    "swarm/X35/runs/toric_msolve_p32003.ms",
+    "-o",
+    "swarm/X35/runs/toric_msolve_p32003.answer.txt",
+    "-t",
+    "6",
+    "-v",
+    "2",
+    "-g",
+    "1",
+    "-m",
+    "100"
+  ],
+  "rc": 0,
+  "seconds": 131.6075656414032,
+  "extra": [],
+  "modular_coefficient_audit": "swarm/X35/runs/toric_msolve_p32003.coefficient_audit.json"
+}

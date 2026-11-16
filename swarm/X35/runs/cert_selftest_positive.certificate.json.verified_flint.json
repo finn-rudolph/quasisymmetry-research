@@ -4,12 +4,13 @@
   "prime": 0,
   "backend": "flint",
   "source": "swarm/X35/runs/cert_selftest_positive.ms",
-  "source_sha256": "967a73e21dc7bea23f682a306f08d33e13037c00030a3e711a8cf8111285dcba",
+  "source_sha256": "5f616a014958fb5c79baacd49ee60461a3f7a15e9d19d181401d6abee11f6eb9",
   "certificate": "swarm/X35/runs/cert_selftest_positive.certificate.json",
-  "certificate_sha256": "573b8c9fa5030b8ddc20f00d8ff475915867343c9696127e19d0cb4143acb2bf",
-  "seconds": 0.0213930606842041,
+  "certificate_sha256": "823955cf6f555b0403171ec669a6ef7daeb4e087ee6cc9eb8db136a1d538e97e",
+  "seconds": 0.024045228958129883,
   "identity": "sum_i h_i*f_i=1 over Q",
   "multiplier_terms": [
+    1,
     1,
     1
   ]

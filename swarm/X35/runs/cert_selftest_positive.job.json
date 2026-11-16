@@ -19,7 +19,8 @@
     2
   ],
   "prime": 0,
+  "guard_power": 0,
   "script": "swarm/X35/runs/cert_selftest_positive.sing",
-  "script_sha256": "ab8613da06666ca3b41e5678e834f3e3a2aa38292b669cbddb0633c6f332eaa7",
+  "script_sha256": "3f227a11bd8fa7798da0205ab31615eb780c59167b2463b97618c794329b3426",
   "Q_unit_ideal_certified": false
 }

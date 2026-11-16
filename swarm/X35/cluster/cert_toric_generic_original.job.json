@@ -33,6 +33,6 @@
   "prime": 0,
   "guard_power": 0,
   "script": "swarm/X35/cluster/cert_toric_generic_original.sing",
-  "script_sha256": "d003779d7c96c05792e23b64ef378751d9142621ca2beec531e27b8c86d065cc",
+  "script_sha256": "238d648395b3eca85bf6e9b8a27d07fc0ae91f11b741b1d0ab96d6d15aa5d19f",
   "Q_unit_ideal_certified": false
 }

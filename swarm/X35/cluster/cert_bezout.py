@@ -158,8 +158,8 @@ def export_job(source: Path, prefix: Path, method: str, order: str = "original",
     body += ('for(i=1;i<=nrows(T);i++){s=string(T[i,1]);k=0;'
              f'for(j=1;j<=size(s);j=j+{CHUNK}){{n=size(s)-j+1;'
              f'if(n>{CHUNK}){{n={CHUNK};}}'
-             f'write("{prefix}_m"+string(i)+"_part"+string(k)+".txt",s[j,n]);k++;}}'
-             f'write("{prefix}_m"+string(i)+"_nparts.txt",string(k));}}\n'
+             f'write(":w {prefix}_m"+string(i)+"_part"+string(k)+".txt",s[j,n]);k++;}}'
+             f'write(":w {prefix}_m"+string(i)+"_nparts.txt",string(k));}}\n'
              'print("ALL_MULTIPLIERS_WRITTEN");\nquit;\n')
     script = own_path(str(prefix) + ".sing")
     if len(body.encode()) >= 1900000:

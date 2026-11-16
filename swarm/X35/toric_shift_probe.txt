@@ -1,0 +1,26 @@
+COMPOSE_DOC fmpq_mpoly.compose(self, *args, ctx=None) -> fmpq_mpoly
+
+Compose this polynomial with other fmpq_mpolys. All arguments must share the same context, it may different
+from this polynomials context.
+
+    >>> ctx = fmpq_mpoly_ctx.get(('x',), 'lex')
+    >>> ctx1 = fmpq_mpoly_ctx.get(('y', 2), 'lex')
+    >>> f = ctx.from_dict({(2,): 1})
+    >>> g = ctx1.from_dict({(1, 0): 1, (0, 1): 1})
+    >>> f
+    x^2
+    >>> g
+    y0 + y1
+    >>> f.compose(g)
+    y0^2 + 2*y0*y1 + y1^2
+BEST {'w': [1, -1], 'y_shift': 0, 'terms': [452, 416, 497, 1279, 1537, 2615], 'degrees': [12, 11, 11, 15, 17, 18]}
+BEST {'w': [2, -1], 'y_shift': 0, 'terms': [439, 420, 523, 1380, 1800, 2650], 'degrees': [12, 11, 11, 15, 17, 18]}
+BEST {'w': [2, 0], 'y_shift': 0, 'terms': [464, 437, 514, 1426, 1908, 2771], 'degrees': [12, 11, 11, 15, 17, 18]}
+BEST {'w': [-2, -1], 'y_shift': 0, 'terms': [479, 453, 540, 1437, 1847, 2859], 'degrees': [12, 11, 11, 15, 17, 18]}
+BEST {'w': [0, -1], 'y_shift': 0, 'terms': [483, 452, 539, 1432, 1846, 2871], 'degrees': [12, 11, 11, 15, 17, 18]}
+BEST {'w': [-1, -1], 'y_shift': 0, 'terms': [483, 453, 539, 1432, 1846, 2871], 'degrees': [12, 11, 11, 15, 17, 18]}
+BEST {'w': [1, 0], 'y_shift': 0, 'terms': [501, 457, 519, 1442, 1879, 2894], 'degrees': [12, 11, 11, 15, 17, 18]}
+BEST {'w': [2, -2], 'y_shift': 0, 'terms': [479, 430, 547, 1489, 1954, 2828], 'degrees': [12, 11, 11, 15, 17, 18]}
+BEST {'w': [2, 1], 'y_shift': 0, 'terms': [479, 456, 548, 1492, 1953, 2830], 'degrees': [12, 11, 11, 15, 17, 18]}
+BEST {'w': [2, 2], 'y_shift': 0, 'terms': [479, 459, 549, 1490, 1955, 2828], 'degrees': [12, 11, 11, 15, 17, 18]}
+DONE 0.4232323169708252

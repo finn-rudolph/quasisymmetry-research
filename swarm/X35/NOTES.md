@@ -1,7 +1,7 @@
 # X35 working memory
 
-Status: active; exact degree-reducing equivalence proved and audited. No new
-Q exclusion yet. Toric msolve probe active, bounded at180s.
+Status: active; exact degree-reducing equivalence proved and audited. Toric
+system UNIT mod32003 in131.55s under4GB. No new Q exclusion yet.
 
 ## Task and evidence boundary
 
@@ -62,7 +62,14 @@ Do not state the all-eta claim as proved without an exact certificate.
   Target jobs currently exported, not executed. Agent adding toric input
   and guard-power membership variant.
 
-Current heavy run: `runs/toric_msolve_p32003_driver.txt`, wrapper210s /
-subprocess180s /4GB, pair cap100. Poll and close before any further heavy run.
-Next: finish toric quotient simplification; test a bounded proof-producing
-route; submit a concrete cluster ASK if resources require it.
+The toric msolve probe CLOSED normally: unit mod32003,131.55s, maximum
+matrix82409x84968, pair cap100. Exact modular CLAIM only. Files
+`runs/toric_msolve_p32003.{status.json,answer.txt,txt}` and coefficient audit.
+Original cluster solve needed34min/24GB, so this changes the compute route.
+
+Next heavy run: exact-Q degree-sorted toric lift,180s subprocess/4GB,
+`runs/toric_Q_lift*`. Independent cluster-script review found append-mode
+Singular writes corrupt repeated prefixes; helper is fixing them and
+regenerating exports. A fresh local prefix is safe in the meantime.
+Rank2 module over Q[P,W,X,Y] (five affine-H rows plus F*e1,F*e2) being
+prepared as another smaller proof-producing route. No new guard needed.

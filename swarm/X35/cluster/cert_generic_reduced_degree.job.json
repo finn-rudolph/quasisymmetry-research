@@ -33,6 +33,6 @@
   "prime": 0,
   "guard_power": 0,
   "script": "swarm/X35/cluster/cert_generic_reduced_degree.sing",
-  "script_sha256": "6fe2bdab2b95a6375993363ce0bf0a3b93361e4bf6dfd5638de73440f0daef48",
+  "script_sha256": "94815c73b11bfe4222a2b8d586ae4b1806fef2862d8baf7e7d401cb036c2c732",
   "Q_unit_ideal_certified": false
 }

@@ -1,6 +1,18 @@
 {
   "returncode": 0,
-  "seconds": 0.0330045223236084,
-  "Q_unit_ideal_certified": false,
-  "failure": "invalid literal for int() with base 10: '1\\n1'"
+  "seconds": 0.024045228958129883,
+  "Q_unit_ideal_certified": true,
+  "modular_identity_verified": false,
+  "prime": 0,
+  "backend": "flint",
+  "source": "swarm/X35/runs/cert_selftest_positive.ms",
+  "source_sha256": "5f616a014958fb5c79baacd49ee60461a3f7a15e9d19d181401d6abee11f6eb9",
+  "certificate": "swarm/X35/runs/cert_selftest_positive.certificate.json",
+  "certificate_sha256": "823955cf6f555b0403171ec669a6ef7daeb4e087ee6cc9eb8db136a1d538e97e",
+  "identity": "sum_i h_i*f_i=1 over Q",
+  "multiplier_terms": [
+    1,
+    1,
+    1
+  ]
 }
