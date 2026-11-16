@@ -52,3 +52,4 @@ with `G=2`); for M22's R jobs complex-only components are possible (M22's README
 | 16 Nov 04:00 | (see slurm out) | M22 B_ahw ux_110 at 32003 resubmitted with 700G, 32 cores (OUT_OF_MEMORY at 128G after 5 h 50 min) | preemptable | |
 | 16 Nov 04:10 | 29272965 | X33 off-L lift at 32009: OUT_OF_MEMORY at 256G after 4 h 17 min, in a degree-9 F4 round with 99k pairs (previous degree-8 rounds 279k x 1.9M); the 32003 run follows the same trace. Same pair explosion as K1 and X32 beta = 0: not resubmitted with more memory | | no decision |
 | 16 Nov 04:05 | 29297298 | M22 B_hw ux_110 at 32003 resubmitted with 360G (OUT_OF_MEMORY at 96G after 6 h) | preemptable | |
+| 16 Nov 04:16 | 29262675 | M22 B_a ux_110 at 65521: OUT_OF_MEMORY at 96G after 6 h 15 min. Parametric B jobs run out of memory around F4 degree 15-16; three are rerunning at 360G, the rest wait for their outcome (M25's line form Z1/Z3 is the alternative) | | no decision |
