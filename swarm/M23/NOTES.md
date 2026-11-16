@@ -1,8 +1,6 @@
 # M23 working memory
 
 **Status: FINISHED 15 Nov (result.md, theorem.md Sections 0-9).** Structure theorem for the vacuum conditions (flow on 7 numbers + one constraint); explicit zero-quadrupole axes: closed ones pass order 2 (vacuum) and order 3 (MHS), open arcs order 4, none order 5; the class is isolated; no global sign argument; vacuum third order on general axes open.
-X8 result, reference Sec. 2). Building an exact jet-variable engine for X28's recurrence (Q2, Q3 as differential
-polynomials in kappa, tau, sigma). No result yet.
 
 ## Plan
 1. `engine.py`: X28's recurrence (RZ, RX, RY, terminal R_N) with kappa, tau, sigma as jet variables (g = 1, i.e.

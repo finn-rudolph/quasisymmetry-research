@@ -85,7 +85,8 @@ In the original variables Q2 has order 3 in kappa and 2 in tau and is linear in 
 (8/3) kappa^-2 (kappa' - nu kappa sigma, nu + kappa^2 tau) (`show2.py`, `separants.py`).
 
 *Proof.* `engine2.py` runs X28's recurrence with the derivation defined by (K); its output Q2 (44 terms) is the
-displayed expression term by term (the grouping is checked in `NOTES.md`/by expansion). QED
+displayed expression; `check_thm2.py` rebuilds the display in the same ring and finds the difference identically zero
+(it also checks Lemma 1 (i) inside the engine). QED
 
 ## 3. Third order: a flow on a seven-dimensional state space and one constraint (exact: `engine3.py`, `xi.py`)
 
