@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Orchestrator watcher for the WORKSTATION: polls the cluster over ssh (needs the user's live ControlMaster connection,
+# see swarm/ORCH/HANDOFF.md). Run it from the repository root as a background task; restart it after every wake-up.
+# Exit (and print) when one of the orchestrator's cluster jobs leaves the queue (ignoring generators/exports that
+# COMPLETED normally), or when a new ASK line appears on the bulletin.
+B=swarm/BULLETIN.md   # run from the repository root
+q() { timeout 90 ssh -o BatchMode=yes engaging 'squeue --me -h -o "%i %j %T"' 2>/dev/null | grep -v " K1-" | sort; }
+nask=$(grep -c '| ASK |' $B)
+prev=$(q)
+while true; do
+  sleep 300
+  n=$(grep -c '| ASK |' $B)
+  if [ "$n" -gt "$nask" ]; then echo "$(date +%H:%M) new ASK on the bulletin:"; grep '| ASK |' $B | tail -n $((n - nask)) | cut -c1-600; exit 0; fi
+  cur=$(q) || continue
+  [ -z "$cur" ] && continue
+  gone=$(comm -23 <(echo "$prev" | awk '{print $1" "$2}' | sort) <(echo "$cur" | awk '{print $1" "$2}' | sort))
+  prev=$cur
+  [ -z "$gone" ] && continue
+  ids=$(echo "$gone" | awk '{print $1}' | tr '\n' ',')
+  info=$(timeout 90 ssh -o BatchMode=yes engaging "sacct -j ${ids%,} -X -n -o JobID,JobName%40,State,Elapsed 2>/dev/null" 2>&1)
+  interesting=$(echo "$info" | awk '!(($2 ~ /^gen-/ || $2 ~ /export/) && $3 == "COMPLETED")' | grep -v '^\s*$')
+  if [ -n "$interesting" ]; then
+    echo "$(date +%H:%M) finished:"; echo "$interesting"
+    echo "still queued: $(echo "$cur" | wc -l) jobs"
+    exit 0
+  fi
+done

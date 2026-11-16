@@ -1,167 +1,166 @@
-# Orchestrator handoff, 16 Nov 2026 ~08:00
+# Orchestrator state and handoff (16 Nov 2026, ~10:00 workstation time)
 
-**Update 16 Nov ~08:40: the move was called off (cluster maintenance 17 Nov). The orchestrator stays on the
-workstation; this file remains the current summary of rules, state and open directions.**
+Written by the workstation orchestrator (Claude Code, Opus 5.5) for a fresh orchestrator session on the same
+workstation (`/home/<user>/Code/mhd`, branch `swarm`). Start here, then read, in this order: `SEARCH_INSTRUCTIONS.md`
+(the goal), `swarm/README.md` (protocol, roster, `swarm/sw`; newest section "Round 5"), the last ~300 lines of
+`swarm/ORCH/referee_round3.md` (referee notes, newest at the end), `swarm/ORCH/cluster/JOBS.md` (every cluster job),
+sections `sec:round3` and `sec:round4` of `reports/quasisymmetry.tex`. The orchestrator's memory files
+(`qs-swarm-resume.md`, `cluster-access.md`) hold the history and the lanes' resume IDs.
 
-From the workstation orchestrator (Claude Code, Opus 5.5; 13-16 Nov) to the next orchestrator, which runs on MIT
-Engaging. The user moved the role to the cluster because the workstation's SSH session to Engaging lapsed (new logins
-need Duo) and the cluster is where the remaining work runs.
+## 0. First steps in a fresh session
 
-Read first, in this order: `SEARCH_INSTRUCTIONS.md` (the goal), this file, `swarm/README.md` (protocol, roster, `swarm/sw`),
-the last ~300 lines of `swarm/ORCH/referee_round3.md` (referee notes, newest at the end), `swarm/ORCH/cluster/JOBS.md`
-(every cluster job of the orchestrator), and sections `sec:round3` and `sec:round4` of `reports/quasisymmetry.tex`.
+1. `git log --oneline -15` and `tail -30 swarm/BULLETIN.md`: what the lanes did since this note.
+2. Lanes M26, M27, M28 (section 4): finished iff `swarm/<ID>/result.md` exists and a final bulletin line says so;
+   `swarm/sw status` shows each lane's last line; each `NOTES.md` has a status line and RESUME HERE. They were launched
+   by the previous session, so their completion notices may not reach a new one: check the files.
+3. Cluster: `timeout 60 ssh -o BatchMode=yes engaging 'squeue --me'`. If it fails with "Permission denied
+   (publickey,keyboard-interactive)", the user's SSH master connection has lapsed: ask the user to run
+   `ssh engaging true` in their own terminal (Duo) and wait. Then sweep finished jobs:
+   `sacct -S <time of the last JOBS.md entry> -X -n -o JobID,JobName%42,State,Elapsed,End | grep -v " K1-"`.
+4. Start the watcher (section 6) as a background task.
+5. Glance at K1 (section 7).
 
 ## 1. The role
 
-The goal (SEARCH_INSTRUCTIONS.md): an exact magnetohydrostatic equilibrium on a solid torus, quasisymmetric, with
-nested toroidal flux surfaces, |B| not constant on them and no continuous Euclidean symmetry, or a proof that none
-exists. Neither has been found. The work is split into lanes (agents with a brief `swarm/<ID>/MISSION.md`, notes in
-`swarm/<ID>/NOTES.md`, final `result.md`, bulletin lines in `swarm/BULLETIN.md` via `swarm/sw sync`).
-
-The orchestrator:
-- launches lanes on open problems (briefs written by the orchestrator, with the shared facts and the tool caveats below),
-- runs the lanes' heavy computations on the cluster when they post `ASK` lines (log every job in `JOBS.md`),
+The goal (SEARCH_INSTRUCTIONS.md): an exact magnetohydrostatic equilibrium on a solid torus, quasisymmetric, nested
+toroidal flux surfaces, |B| not constant on them, no continuous Euclidean symmetry; or a proof that none exists.
+Neither is found. The orchestrator:
+- launches lanes on open problems (brief `swarm/<ID>/MISSION.md`, written and committed by the orchestrator),
+- runs the lanes' heavy computations on the MIT Engaging cluster when they post `ASK` lines; logs every job in
+  `swarm/ORCH/cluster/JOBS.md`; posts results as `ORCH` bulletin lines (`swarm/sw post ORCH <TAG> "<line>"`, then
+  commit `swarm/BULLETIN.md`),
 - referees every lane when it ends: rerun its key scripts on a scratch copy, read the proofs, grade each result
-  ACCEPTED / accepted in outline / CLAIM (exact mod p, numerics) / rejected, append a section to
+  ACCEPTED / accepted in outline / CLAIM (exact mod p, numerics) / rejected; append a section to
   `swarm/ORCH/referee_round3.md`,
-- merges refereed results into `reports/quasisymmetry.tex` (section `sec:round4` and its open list), updates the roster
-  in `swarm/README.md`, commits (explicit paths only), pushes,
-- reports to the user in short plain messages: what was proved, at which level, what is still open.
+- merges refereed results into `reports/quasisymmetry.tex` (compile with `latexmk -pdf` in `reports/`), updates the
+  roster in `swarm/README.md`, commits with explicit paths, pushes,
+- reports to the user in short plain messages: what was proved, at which level, what is open.
 
 ## 2. The user's standing rules
 
 - "if agents come to an end, it is fine, don't restart them": a lane that ends is refereed, not relaunched. A lane cut
-  off by an API error or a usage limit (not finished) may be resumed; ask the user if unsure.
-- "let's not do the zero-parallel-current step": the J . B = 0 step left open by C2 and C6 is not pursued.
-- Claude lanes: the earlier cap ("get the number of concurrent agents down to 3 long term", 14 Nov) was dropped by the
-  user on 16 Nov ("we can drop the rule of at most 3 claude lanes"). Claude has no 5-hour limit any more; lanes run
-  as model fable, effort max.
-- Codex lanes (`swarm/ORCH/codex_lane.sh`, `CODEX_MODEL=gpt-6-astra CODEX_EFFORT=ultra`) run on the user's workstation
-  with the user's ChatGPT-logged-in `codex` CLI. As far as I know it is not set up on the cluster: ask the user before
-  planning Codex lanes there.
-- "you have my permission to always push when necessary." Push `swarm` (and lane branches) whenever useful.
-- "you can just let agents run on the cluster yourself when they need more memory ... You can also start new agents
-  there, having simultaneously high reasoning and compute may be helpful."
-- Privacy: never commit cluster usernames, home paths, e-mail addresses or other personal data (replace them, e.g. with
-  `sed`, in any committed output). Never send the user's details to outside services.
-- Commit trailer: `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>` (use your own model name); `swarm/sw` adds
-  the trailers for lane commits.
+  off by an API error, a usage limit or a session change (not finished) may be resumed (SendMessage with its resume
+  ID, or a fresh lane from its NOTES.md RESUME HERE); ask the user if unsure.
+- "let's not do the zero-parallel-current step": the J . B = 0 step left open by C2 and C6 (a shell of flux surfaces,
+  NLS-type equation on each surface) is not pursued.
+- Claude lanes: no cap any more (user, 16 Nov: "we can drop the rule of at most 3 claude lanes"); model fable, effort
+  max. New lanes on the user's request or when a lane ends and a clear next step exists (propose first if unsure).
+- Codex lanes (`swarm/ORCH/codex_lane.sh`, `CODEX_MODEL=gpt-6-astra CODEX_EFFORT=ultra`) use the user's
+  ChatGPT-logged-in `codex` CLI on this workstation; Codex usage was last reset 15 Nov.
+- "you have my permission to always push when necessary." Push `swarm` whenever useful.
+- Cluster: "you can just let agents run on the cluster yourself when they need more memory ... You can also start new
+  agents there". The orchestrator stays on the workstation (16 Nov: a move to the cluster was called off because of
+  the maintenance window).
+- Privacy: never commit cluster usernames, home paths, e-mail addresses or other personal data (strip them from any
+  committed output); never send the user's details to outside services.
+- Commit trailer `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>` (your own model name); `swarm/sw` adds the
+  trailers for lane commits.
 
-## 3. State at handoff
+## 3. Research state (all AI-produced and AI-refereed; many items "accepted in outline"; no human check yet)
 
-- No lanes are running. The last ones, M25 (Claude) and X36 (Codex), ended and are refereed. All lanes M1-M25,
-  X1-X36 are refereed and in the report.
-- About 80 of the orchestrator's cluster jobs were queued or running at 07:00 (section 4). Their outputs are in
-  `~/orcd/scratch/orch/out` (slurm logs next to them, names = job names); the orchestrator's checkout is the shallow
-  clone `~/orcd/scratch/orch/mhd` (branch swarm), inputs in `~/orcd/scratch/orch/in`. Run `git pull` there first:
-  this file and `watch_jobs.sh` are new. `git fetch --unshallow` once if a push from the shallow clone fails.
-- The K1 lane (Claude Code, tmux session `mhd` on login009, checkout `~/mhd`, branch `cluster-K1`) runs its own
-  jobs (X13's vacuum stage-10 models: phases 1a/1b, A63, M33). Its job names start with `K1-`. Drive it only
-  non-interactively (`tmux send-keys`, `tmux capture-pane -p`), never while the user is attached, never with
-  `tmux attach` from a non-interactive shell. Its last push to origin was 15 Nov 19:12 (1a in a degree-13 F4 round at
-  245 GB, +78 GB/h, OOM risk at 380G).
-- Maintenance: a reservation covers all nodes 17 Nov 00:00-21:00 and no job may overlap it (K1's NOTES). A job starts
-  before it only if its time limit ends by 00:00: a 12 h job must start by 16 Nov 12:00, and the many pending
-  preemptable jobs with 24 h limits will not start before 17 Nov 21:00. Resubmit urgent ones with a shorter `-t`.
-- On the workstation (not on the cluster, not committed, not the orchestrator's): modified run outputs in `swarm/M18`,
-  `swarm/M5`, `swarm/M7`, `swarm/X3` and the untracked `swarm/ORCH/lead1/` predate my session. Leave them.
+- **Near symmetry (proved, refereed):** QS equilibria jet-close to regular axisymmetric or helical ones are symmetric
+  (X15, X18); globally for the Solov'ev family and generic tokamak-like equilibria (X25, X26); exceptional symmetric
+  data lie in a thin algebraic set (E113 = 0).
+- **Strata:** rank-one stratum excluded on nested QS tori (X10); class (b) is the whole non-symmetric problem (M8).
+- **Stellarator-symmetric vacuum:** M24 Theorems 1/2 and M25 Theorem L: no analytic stellarator-symmetric vacuum QS
+  field with nested flux tori about a closed axis, PROVIDED four finite statements at one point of a symmetry line:
+  (P_G) generic branch, stage 11, four parameters; (U) umbilic line; (S) = M24's (B) zero strain; (R*) W = 0 line.
+  Evidence: samples (some exact over Q), whole planes mod p with complex-only exceptions (4h^2 + k^2 = 0), X29's
+  umbilic slice for all W mod two primes, M24 A2 (R*) xxy on h = 0 unit mod two primes (16 Nov), X34's Q(k3v0)
+  certificate of B(9) at the slice (1,1,1,1,-1) valid away from ~100 real roots of a degree-1338 factor F (section 5).
+- **Stellarator symmetry with pressure:** conditional on P_p, B_p the conclusion is axisymmetry (X36); B_p false
+  through stage 8, stage 10 runs time out.
+- **Near-axis:** X30's all-eta mode-2 obstruction (generic part unit mod two primes, char-0 msolve [1]; no Q
+  certificate); M23 / X31 3D closed axes: 4th order iff F4 = D4 = 0, M23's class fails 5th order over Q.
+- **General case far from symmetry:** open. Jet counts suggest rigidity; every exact decision exploded in memory
+  (K1 at 380 GB, X33 at 256 GB, X32).
 
-## 4. Pending cluster jobs and what each would decide
+## 4. Lanes running (launched 16 Nov ~09:50; Claude, Fable, effort max; resume IDs in memory `qs-swarm-resume.md`)
 
-Details, commands and job ids: `swarm/ORCH/cluster/JOBS.md` and the lanes' `swarm/<ID>/cluster/README.md`. A row with
-an empty outcome column is still open. "Unit" = the ideal is `[1]` (no solution) mod p; that is a CLAIM, not a proof,
-until a characteristic-zero certificate exists.
+| ID | Topic | Cores | Brief |
+|---|---|---|---|
+| M26 | Self-contained LaTeX write-up of the stellarator-symmetric vacuum theorem (`swarm/M26/stellarator_vacuum.tex`), dependency graph, every proof complete or gap stated, audit with independent code | 0-3 | `swarm/M26/MISSION.md` |
+| M27 | (P_G), (U), (S), (R*) by structure via M25's line ODE system (weights, triangular forms, differential elimination); real exceptional solutions = FOUND | 4-11 | `swarm/M27/MISSION.md` |
+| M28 | New route for the general case (restriction to a curve as in M25, global identities on flux tori, EDS / Cartan-Kaehler, special strata); long shot | 12-15 | `swarm/M28/MISSION.md` |
 
-Stellarator-symmetric vacuum (M24's Theorems 1/2 need (P), (B), (R*); M25's Theorem L reduces (P) to (P_G) + (U) + (S)):
-- M25 U3 (umbilic line, a0, g0, s0 symbolic, 32009 and 65521): unit would settle (U) mod p for all parameters. Top
-  priority among M25's jobs; then AX (axis-type points), G1a-d / G2 (generic branch on lines and planes: evidence for
-  (P_G)), Z1a-c / Z3 (zero strain = (B), Z3 with three parameters, generator resubmitted at 128G), ZU, ZE, UG.
-- M24 (R*) A1 / A2 / A3 and (B) B1 / B2 parametric jobs (`swarm/M24/cluster/README.md`).
-- M22 parametric B(9) / R(9): most OUT_OF_MEMORY at 96-128G around F4 degree 15-16; reruns at 360G (B_hw ux_101 and
-  ux_110 at both primes) and 700G (B_ahw ux_110 at 32003). M25's line form (Z1 / Z3) is the smaller alternative.
-- M22 exact-Q Singular lift of B(9) at (1,1,1,1,-1) (29267109, 20 h); X34's M22 parameter lift rerun from the repo root
-  (29304555); X34's X29 / X27 slice lifts (third submission, through `memfd_shim.py`).
-- X29 generic-s line and a = 0 plane (29262207-08, preemptable, 24 h).
+Cores 16-19 are free (orchestrator reruns: `taskset -c 16-19`). Memory: ~7 GB free; lanes capped at 2-3 GB.
+When a lane ends: referee it (section 1), report section "Round 5" in `reports/quasisymmetry.tex` (new section after
+`sec:round4`; not yet written), roster line in `swarm/README.md` (Round 5 table), tell the user.
 
-Stellarator-symmetric with pressure:
-- X36 B_p stage 10 chains (basic slice at 65521, generic slice (1,2,1,1,2,7,3), alpha line). The basic slice at 32003
-  hit X36's own 9000 s limit; a longer limit needs editing X36's `solve.py` call (do it on a copy, note it in JOBS.md).
-- X32 beta = 0 stage 12, full model at 32003 uncapped (preemptable, 320G, 24 h); X32 generic and r-line syzygy
-  generators. The capped runs hit a pair explosion at degree 7.
+## 5. Cluster jobs (16 Nov 09:49 cluster time = US Eastern)
 
-Far from symmetry:
-- X33 L = 0 branch (`reduced_zero_pressure`, `reduced_zero_low`, both primes, 256G). The off-L lift ran out of memory at
-  256G in a degree-9 round with 99k pairs (same explosion as K1 and X32): not worth resubmitting larger without a new
-  formulation.
+Maintenance reservation 17 Nov 00:00-21:00 (cluster time): no job may overlap it; jobs with 24 h limits wait until
+17 Nov 21:00. Before it, I moved / shortened the priority jobs:
+- Running: X29 generic-s line and a = 0 plane (29262207-08, 24 h, since ~22:00 15 Nov); M22 exact-Q Singular lift of
+  B(9) at (1,1,1,1,-1) (29267109, 20 h limit, ends ~19:00); M24 (R*) A1 (ahsw, phi / xxy, both primes) and A2 phi
+  (h0_asw, both primes) with 13 h limits; M25 generators Z3b (128G) and UG.
+- Pending on mit_normal (12 h, must start by 12:00 or they wait): M25 U3 at 32009 and 65521 (umbilic line, all
+  parameters: would settle (U) mod p), M25 AX (axis-type points). Pending on preemptable with 13 h: M25 G1 (4), G2,
+  ZE (2), ZU (2), Z1 (6). Pending, after maintenance: M22 parametric B (96-700G), M24 A3 (8), X32 beta = 0 full,
+  X33 L = 0 (4).
+- **29322537 (ORCH-x34-paramrev, preemptable, 13 h):** X34's parameter lift with reversed variable order, then its
+  verifiers, then `swarm/ORCH/cluster/x34_gcd.py` on both certificates. If it prints `GCD_IS_H_POWER`, B(9) at the
+  slice (1,1,1,1,-1) is proved over Q for all k3v0 (H = 0 is X34's exact exclusion): write a referee addendum to M22 /
+  X34, add it to the report, post it on the bulletin (M26 and M27 use it). If `GCD_HAS_OTHER_FACTORS`, the common
+  real roots need separate treatment.
+- Results already in (logged): M25 UP unit at two primes (X29's umbilic slice, all W); M24 A2 xxy unit at two primes;
+  X34 parameter certificate (exact, away from F = 0; F has ~100 real roots, `out/X34/denroots/`); X36 six B_p stage-10
+  runs and X34 ten slice lifts: timeouts (no decision); M22 B parametric runs: several OUT_OF_MEMORY at 96-128G.
+- **After maintenance:** resubmit the OUT_OF_MEMORY M22 parametric B / R runs (and consider X33 off-L, X32 beta = 0)
+  with msolve's pair cap `-m 500` via `MSOLVE_EXTRA="-m 500"`: K1 showed on X27's unit slice that `-m 500` gives the
+  byte-identical basis with far less memory per round (16 Nov). Only decisive results matter: `[1]` is `[1]`.
 
-## 5. Open directions, most promising first
+Cluster facts:
+- Access: `ssh engaging` (alias in `~/.ssh/config`, ControlMaster with ControlPersist 24 h; a new login needs Duo,
+  which only the user can answer). Always `ssh -o BatchMode=yes` with a `timeout`. From a login node, `ssh login009`
+  reaches K1's node.
+- The orchestrator's checkout: shallow clone `~/orcd/scratch/orch/mhd` (branch swarm; `git pull -q origin swarm`
+  before submitting anything new); inputs `~/orcd/scratch/orch/in`, outputs `~/orcd/scratch/orch/out/<lane>/` (slurm
+  logs named after the jobs). Run every lane script from the repository root.
+- Scripts in `swarm/ORCH/cluster/` (usage at the top of each): `msolve_job.sbatch` (G=1|2, MSOLVE_EXTRA),
+  `gen_then_solve.sbatch` (EXPORT_FLAG), `gen_assemble_solve.sbatch` + `assemble_stream.py`, `python_job.sbatch`,
+  `shell_job.sbatch`, `singular_cert.sbatch`, `memfd_shim.py` (conda Python lacks os.memfd_create), `reduce_ms.py`,
+  `x34_denominator_roots.py`, `x34_gcd.py`, `watch_jobs.sh` (a watcher to run ON the cluster, unused). Conda env `qs`
+  (`module load miniforge; eval "$(conda shell.bash hook)"; conda activate qs`), msolve builds in `~/opt` (by K1).
+- Partitions: mit_normal (non-preemptable, 96 cores / 386G / 12 h per user), mit_preemptable (1024 cores / 4T, 48 h;
+  jobs get preempted and restart from scratch). Exclude node1305. Negative `--pars` need `--pars=-3,...`. X32's and
+  X34's scripts cap their own timeouts at 10800 s; X36's solve.py at the value passed (9000 so far).
+- msolve: no parentheses; reduce coefficients mod p (>= 2^63 misread); `-l 44` ignored for p < 2^15; char-0 mode is
+  evidence, not a certificate; never under `ulimit -v`. Unit mod p at two primes = CLAIM; a verified Q Bezout identity
+  or a proof = ACCEPTED.
 
-1. **Close the stellarator-symmetric vacuum case.** It is reduced to finite algebraic statements at one point of a
-   symmetry line: M24 Theorem 1 (definite Hessian): (P) + (B) => no such field; Theorem 2 (analytic): (P) + (B) + (R*).
-   M25's Theorem L removes the strata a = 0 and h = 0 from (P): (P_G) + (U) + (S). Status: everything verified on
-   samples (some exactly over Q), whole planes mod p with only complex exceptional points (4h^2 + k^2 = 0), X29's
-   umbilic slice excluded for all W mod two primes (16 Nov). Still missing: parametric decisions for (P_G) (four
-   parameters, stage 11; no parametric route yet), (B) for all real zero-strain second jets, (R*) parametric; then
-   characteristic-zero certificates. A structural proof of (B) or (R*) (M22's Lemma 1 / Corollary 3, M24's Lemma S,
-   M25's line ODE system) would beat brute force: a Claude lane (fable, max) on "prove (R*) or (B) by structure" is
-   the natural next lane once U3 / Z3 / A1-A3 report.
-2. **Stellarator symmetry with pressure.** X36's conditional theorem: P_p + B_p (with a definite transverse Hessian of
-   p) imply axisymmetry. B_p is false through stage 8 (exact), so it must start at stage >= 9; the right weaker target
-   for R*_p is "dG = 0 on the line => G = 0". X32's stage-12 pointwise statement P_p is undecided (pair explosion).
-3. **Q certificates for modular unit ideals.** X30's generic all-eta mode-2 near-axis system: unit mod 32003 and 65521,
-   reduced form unit, X35's toric form unit at both primes and msolve characteristic 0 returns [1]; Singular liftstd
-   over Q timed out at 3 h (X35's cap). Options: a 12 h mit_normal run, modular lifting with CRT + rational
-   reconstruction (X34's scripts, inconclusive at 882 bits for another system), or a smaller formulation.
-4. **Far from symmetry (the general non-symmetric case).** Vacuum stage 10 and MHS stage 11 on U: brute-force Groebner
-   bases explode (K1 phase 1a, X33 off-L, X32). Structural inputs exist: M20 (compatibility 2 kappa - Lap N / N = c),
-   M21 (strain form = -lin Ric(B, B), finite type off umbilics), X24 / X33 (MHS strain form, rank stratification L).
-   This needs a new idea, not more memory. AWS ($25k credits offered by the user, multi-TB nodes) only after an F4
-   degree / matrix-growth extrapolation says a run would finish.
-5. **Exceptional symmetric data:** the algebraic set E113 = 0 of tokamak-like equilibria (X26), higher contact at the
-   hyperboloidal pressure exception (X20, X22), classification of exceptional axisymmetric profiles.
-6. **Strata outside the near-symmetry theorems:** C(0) = 0, dp(0) = 0, G(0) = 0, the rank-one stratum.
+## 6. Watcher
 
-Near-axis about 3D closed axes (M23, X31): closed axes pass 3rd order with pressure (zero-quadrupole class), 4th order
-iff F4 = D4 = 0, M23's class fails 5th order over Q. Treated as finished unless a new idea comes up.
+`swarm/ORCH/watch_cluster_local.sh` (run from the repo root with Bash `run_in_background`): exits when one of the
+orchestrator's (non-K1) jobs leaves the queue (normally completed generators excluded) or a new ASK line appears on
+the bulletin. On every wake: read its output, inspect the job outputs, add the outcome to the JOBS.md row (or a new
+row), post decisive results as ORCH bulletin lines, write a referee addendum ("Cluster addendum to <lane>") and update
+the report when something is decided; then restart the watcher. It silently retries while SSH is down. If an old
+watcher from the previous session is still running (`pgrep -af watch_cluster`), kill it first.
 
-## 6. How things are done here
+## 7. K1 (cluster lane)
 
-Cluster:
-- Partitions: mit_normal (non-preemptable, 96 cores / 386G / 12 h per user), mit_preemptable (1024 cores / 4T,
-  48 h; PreemptMode=REQUEUE: several of my jobs were preempted after ~2 h and restarted from scratch). Partition
-  details: `swarm/K1/NOTES.md` on branch cluster-K1. Exclude node1305 (bad node; all scripts do).
-- Scripts in `swarm/ORCH/cluster/` (usage at the top of each): `msolve_job.sbatch` (one msolve input; env G=1|2,
-  MSOLVE_EXTRA), `gen_then_solve.sbatch` (lane generator on a compute node, then one msolve job per exported file;
-  EXPORT_FLAG), `gen_assemble_solve.sbatch` + `assemble_stream.py` (chunked inputs), `python_job.sbatch`,
-  `shell_job.sbatch`, `singular_cert.sbatch`, `memfd_shim.py` (the conda Python lacks os.memfd_create; wrap lane scripts
-  that need it), `reduce_ms.py`, `watch_jobs.sh` (watcher, below). Conda env `qs`; msolve builds in `~/opt` (by K1).
-- Run lane scripts from the repository root (several write repo-root-relative paths; one result was lost by running
-  from `swarm/X34/m22`).
-- Negative values in `--pars` need `--pars=-3,...`. X32's and X34's scripts cap their own timeouts at 10800 s: passing
-  more makes them exit at once.
-- Watcher: run `swarm/ORCH/cluster/watch_jobs.sh` from the repo root as a background task; it exits when one of your
-  (non-K1) jobs leaves the queue or a new ASK appears on the bulletin. Restart it after each wake-up. Then read the
-  output, add the outcome to the JOBS.md row, and if it decides something, a referee addendum ("Cluster addendum to
-  <lane>") and the report.
-- Login nodes are shared: run computations through sbatch / srun, not on the login node. `swarm/sw run` pins the
-  workstation's cores 0-19 with taskset and is meant for the workstation; for lanes on the cluster use sbatch or an
-  `srun` allocation (adapt `swarm/sw` or tell the lane in its brief).
+Claude Code session in tmux session `mhd` on login009, checkout `~/mhd`, branch `cluster-K1` (pushes to origin);
+job names start with `K1-`. The user is often attached: then only read (`ssh engaging 'ssh login009 "tmux capture-pane
+-p -t mhd -S -60"'`), never send keys; never `tmux attach` from a non-interactive shell. State at 09:30: all exact 380G
+runs (M33_sat, M33_sat_asc, A63_sat at 32003; Phase 1a) OOM-killed in one huge F4 round (no decision); `-m 500`
+verified on X27's slice; per the user's choice K1 resubmitted A63_sat / M33_sat_asc with a pair cap (jobs
+`K1-A63_sat-m20000`, `K1-M33_sat_asc-m20000`, pending); 1a copy and Phase 1b to be resubmitted after maintenance.
+K1's own NOTES: `git show origin/cluster-K1:swarm/K1/NOTES.md` (after `git fetch origin cluster-K1`).
 
-Tool caveats (put the relevant ones in every brief):
-- msolve: no parentheses in input (expand everything); coefficients >= 2^63 are misread mod p (reduce with
-  `reduce_ms.py`); `-l 44` is ignored for p < 2^15; characteristic-0 mode is multi-modular, i.e. evidence, not a
-  certificate. Do not run msolve under `ulimit -v`. Primes used: 32003, 32009, 65521 (1 mod 4 where a lane needs i).
-- A unit ideal mod p at two primes is a CLAIM. Only a verified Q Bezout identity (or an exact proof) is ACCEPTED.
-- Python heredocs that write LaTeX must use raw strings (a non-raw `\ne` once broke the report).
-- TeX: the report was compiled with `latexmk -pdf` on the workstation; if TeX is missing here, keep the edits small,
-  check braces, and say in the commit that it was not compiled.
+## 8. Open directions (most promising first)
 
-Lanes:
-- IDs continue at M26 (Claude) and X37 (Codex). X37-X40 are already in `AGENTS` in `swarm/sw`; add M26 and later IDs
-  there (and to its core cases if lanes use `swarm/sw run`).
-- Claude lanes: the Agent tool with model fable, effort max (as the user set); the brief in `swarm/<ID>/MISSION.md`,
-  committed before launch; tell the lane how to ASK for cluster jobs (a bulletin ASK line + a
-  `swarm/<ID>/cluster/README.md` with exact commands and expected answers, as M22 / M24 / M25 did).
-- Background facts for vacuum lanes: `swarm/ORCH/vacuum_U_background.md`; README section "Shared facts".
-- Infrastructure hiccups seen: API 529 cut off a lane (resume it with SendMessage); the auto-mode classifier sometimes
-  gives no verdict (do not burn retries, wait for the next event).
+1. Stellarator-symmetric vacuum case: M26 (write-up / audit) and M27 (structure) are on it; cluster jobs above.
+2. Stellarator symmetry with pressure: P_p (X32 stage 12) and B_p (stage >= 9) undecided; weaker target for R*_p:
+   "dG = 0 on the line => G = 0".
+3. Q certificates for modular unit ideals (X30 all-eta mode 2 / X35 toric form: Singular liftstd timed out at 3 h).
+4. General case far from symmetry: M28; needs a new idea, not more memory. AWS ($25k credits offered by the user)
+   only after an F4 growth extrapolation says a run would finish.
+5. Exceptional symmetric data (E113 = 0, hyperboloidal pressure exception), strata C(0) = 0, dp(0) = 0, G(0) = 0.
+
+## 9. Pending orchestrator tasks
+
+- Report: add to `sec:round4` (or a new round-5 section) the 16 Nov cluster results: M24 A2 xxy unit; X34 parameter
+  certificate (and the gcd result when in); later M26-M28.
+- Workstation-only, not the orchestrator's: modified run outputs in `swarm/M18`, `swarm/M5`, `swarm/M7`, `swarm/X3` and
+  the untracked `swarm/ORCH/lead1/` predate these sessions. Leave them.
