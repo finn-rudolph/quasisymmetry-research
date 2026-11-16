@@ -1,0 +1,39 @@
+{
+  "model": "swarm/X29/runs/restart_h0_redundant_reduced.json",
+  "prime": 0,
+  "names": [
+    "k5v4",
+    "k4v4",
+    "k4v2",
+    "k4v1",
+    "k3v3",
+    "k3v2",
+    "k3v1"
+  ],
+  "permutation": [
+    13,
+    12,
+    10,
+    9,
+    11,
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1,
+    0
+  ],
+  "input_equations_sha256": "8e1e6b5459f39bebdbeba6837920fa0fb412866f7907a154df2f33b614729e36",
+  "source_sha256": "a5d346dbce76e8f763ed04e852100ca60c54aebb9f50e2b37c990705b61a632f",
+  "source_parts": [
+    "swarm/X34/x29/cluster_h0_Wm2.sing.part0000"
+  ],
+  "stem": "swarm/X34/x29/cluster_h0_Wm2",
+  "method": "liftstd",
+  "target": "1",
+  "certificate_verified": false,
+  "scope": "Precisely source model, no additional slices or guards"
+}

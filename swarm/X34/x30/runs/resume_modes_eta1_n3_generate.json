@@ -1,0 +1,24 @@
+{
+  "mode": 3,
+  "records": [
+    {
+      "pair": "01_02",
+      "degree": 1844,
+      "valuation": 600,
+      "kernel_nullity": 14
+    },
+    {
+      "pair": "01_03",
+      "degree": 2009,
+      "valuation": 690,
+      "kernel_nullity": 8
+    },
+    {
+      "pair": "01_12",
+      "degree": 1857,
+      "valuation": 545,
+      "kernel_nullity": 12
+    }
+  ],
+  "seconds": 1.4589347839355469
+}

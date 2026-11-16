@@ -1,0 +1,13 @@
+BOUNDS 01_02 1858 600 seconds 0.02304863929748535
+RESULTANT 01_02 degree 1844 valuation 600 gcddegree (0, 0, 1244) seconds 0.4131813049316406
+KERNEL 01_02 order 1 dim 148 nullity 11 upper 1847 wanted 1844 seconds 0.42670488357543945
+KERNEL 01_02 order 2 dim 222 nullity 14 upper 1844 wanted 1844 seconds 0.47495388984680176
+BOUNDS 01_03 2017 645 seconds 0.4931051731109619
+RESULTANT 01_03 degree 2009 valuation 690 gcddegree (0, 0, 59) seconds 0.9635560512542725
+KERNEL 01_03 order 1 dim 156 nullity 7 upper 2010 wanted 2009 seconds 0.9788734912872314
+KERNEL 01_03 order 2 dim 234 nullity 8 upper 2009 wanted 2009 seconds 1.0164189338684082
+BOUNDS 01_12 1869 543 seconds 1.030172348022461
+RESULTANT 01_12 degree 1857 valuation 545 gcddegree (0, 0, 0) seconds 1.408585786819458
+KERNEL 01_12 order 1 dim 146 nullity 10 upper 1859 wanted 1857 seconds 1.4203300476074219
+KERNEL 01_12 order 2 dim 219 nullity 12 upper 1857 wanted 1857 seconds 1.4558768272399902
+GENERIC_GENERATION_PASS 3 1.4590401649475098

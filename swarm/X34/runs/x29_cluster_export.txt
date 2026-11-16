@@ -1,0 +1,9 @@
+EXPORTED swarm/X34/x29/cluster_x27_generic.manifest.json variables 8 equations 34 source_bytes 2232975
+EXPORTED swarm/X34/x29/cluster_a0_line.manifest.json variables 7 equations 33 source_bytes 1901590
+EXPORTED swarm/X34/x29/cluster_h0_Wm2.manifest.json variables 7 equations 14 source_bytes 206063
+EXPORTED swarm/X34/x29/cluster_random1.manifest.json variables 8 equations 34 source_bytes 3319497
+EXPORTED swarm/X34/x29/cluster_random2.manifest.json variables 8 equations 34 source_bytes 3608468
+EXPORTED swarm/X34/x29/cluster_random3.manifest.json variables 8 equations 34 source_bytes 3902629
+EXPORTED swarm/X34/x29/cluster_random4.manifest.json variables 8 equations 34 source_bytes 3869009
+EXPORTED swarm/X34/x29/cluster_random5.manifest.json variables 8 equations 34 source_bytes 3599833
+EXPORTED swarm/X34/x29/cluster_random6.manifest.json variables 8 equations 34 source_bytes 3934442

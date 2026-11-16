@@ -1,0 +1,2 @@
+LIFT 4 0 0 0.5177414417266846
+BOUNDARY_LIFT_PASS {'mode': 4, 'w': 0, 'guard': 'x!=0', 'verified': True, 'identity': 'sum_i h_i*f_i=1 over Q', 'terms': 1563, 'seconds': 0.6966514587402344}

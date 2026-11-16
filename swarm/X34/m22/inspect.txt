@@ -1,0 +1,2 @@
+timeout: the monitored command dumped core
+swarm/sw: line 98:    17 Segmentation fault         taskset -c "$cores" timeout "$t" "$py" "$@"

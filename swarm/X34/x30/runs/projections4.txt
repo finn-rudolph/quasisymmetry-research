@@ -1,0 +1,9 @@
+PAIR 01 pressure-reduced terms 228 degrees [2, 15, 9]
+EXACT RESULTANT 01 terms 585 degrees [0, 35, 24] seconds 0.015354394912719727
+PAIR 02 pressure-reduced terms 330 degrees [2, 18, 11]
+EXACT RESULTANT 02 terms 768 degrees [0, 39, 28] seconds 0.03429150581359863
+PAIR 03 pressure-reduced terms 378 degrees [2, 20, 11]
+EXACT RESULTANT 03 terms 910 degrees [0, 43, 30] seconds 0.058531761169433594
+PAIR 12 pressure-reduced terms 357 degrees [2, 18, 11]
+EXACT RESULTANT 12 terms 839 degrees [0, 38, 29] seconds 0.08006095886230469
+EXACT FIRST PROJECTIONS COMPLETE 0.08027410507202148

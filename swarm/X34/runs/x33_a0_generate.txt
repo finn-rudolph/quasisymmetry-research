@@ -1,0 +1,17 @@
+{"phase": "raw", "level": 6, "equations": 6, "terms": 76, "seconds": 0.03}
+{"level": 6, "final": false, "equations": 0, "active": 0, "substitutions": 6, "max_degree": 0, "terms": 0, "Xterms": 1764, "seconds": 0.096}
+EXPORTED /home/d92/Code/mhd/swarm/X34/runs/x33_a0_small_L6.json
+{"phase": "raw", "level": 7, "equations": 10, "terms": 300, "seconds": 0.06}
+{"level": 7, "final": false, "equations": 0, "active": 0, "substitutions": 10, "max_degree": 0, "terms": 0, "Xterms": 6667, "seconds": 0.318}
+EXPORTED /home/d92/Code/mhd/swarm/X34/runs/x33_a0_small_L7.json
+{"phase": "raw", "level": 8, "equations": 15, "terms": 1128, "seconds": 0.17}
+{"level": 8, "final": false, "equations": 1, "active": 8, "substitutions": 14, "max_degree": 3, "terms": 75, "Xterms": 23133, "seconds": 1.194}
+EXPORTED /home/d92/Code/mhd/swarm/X34/runs/x33_a0_small_L8.json
+{"phase": "raw", "level": 9, "equations": 22, "terms": 3810, "seconds": 0.55}
+{"level": 9, "final": false, "equations": 7, "active": 8, "substitutions": 15, "max_degree": 4, "terms": 816, "Xterms": 115418, "seconds": 4.542}
+EXPORTED /home/d92/Code/mhd/swarm/X34/runs/x33_a0_small_L9.json
+{"phase": "raw", "level": 10, "equations": 35, "terms": 17962, "seconds": 2.35}
+TERMINAL_RECONSTRUCTION_RELEASED 10
+{"level": 10, "final": true, "equations": 19, "active": 8, "substitutions": 16, "max_degree": 5, "terms": 4216, "Xterms": 0, "seconds": 3.283}
+EXPORTED /home/d92/Code/mhd/swarm/X34/runs/x33_a0_small_L10.json
+EXPORTED swarm/X34/runs/x33_a0_small.json equations 19 variables 8 maxbits 421 terms 4216 seconds 9.592519760131836

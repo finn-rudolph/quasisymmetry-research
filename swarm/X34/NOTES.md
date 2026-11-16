@@ -29,3 +29,25 @@ result proves a magnetic field, a full second-jet locus, or nested tori.
 Next: inspect reduced X33 ideal structure; try bounded exact certification;
 give serial heavy slots to the later-target preparations; keep every
 artifact below 2MB and record unsuccessful attempts explicitly.
+
+## Round 2: first characteristic-zero success
+
+- LEMMA: X30 eta=+-1 modes 3 and 4, generic x*w*(w-1)!=0 charts,
+  are unit ideals over Q. Exact first resultants, rational Toeplitz-kernel
+  identities, proved degree/valuation bounds, exhaustive finite-field
+  interpolation and degree-preserving coprimality prove this. Independent
+  verifier passes for both modes (~5 seconds each). Complete proof:
+  `x30/theorem.md`; certificates and source audits in `x30/runs/`.
+- LEMMA: their w=0 boundary charts (x!=0) have literal rational Bezout
+  identities, 1563 terms each, independently multiplied exactly.
+- The w=1 calculation returned multipliers but hit a per-file output cap;
+  no exclusion claimed yet. Chunked output is being prepared.
+- X33: regenerated a=0 slice without final RREF, 19eq/8vars, degree5.
+  Coefficients still large (421 bits primitive). Trying no span RREF at
+  all levels before a bounded lift. Source copy `x33_model.py`, driver
+  `x33_generate.py`. No X33 Q exclusion yet.
+- M22: two globally valid polynomial coordinate changes and division on
+  the nonzero-alpha branch reduce generic B(9) from46eq/9vars to14eq/6vars.
+  This is a reduction only; exact unit step pending. `m22/reduction.md`.
+- X29: sorted-generator lift jobs for nine rational targets exported;
+  no new target certificate yet. Heavy pilot queued.

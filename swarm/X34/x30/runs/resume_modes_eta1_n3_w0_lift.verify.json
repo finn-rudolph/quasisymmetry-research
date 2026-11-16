@@ -1,0 +1,9 @@
+{
+  "mode": 3,
+  "w": 0,
+  "guard": "x!=0",
+  "verified": true,
+  "identity": "sum_i h_i*f_i=1 over Q",
+  "terms": 1563,
+  "seconds": 0.6882271766662598
+}

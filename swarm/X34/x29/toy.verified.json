@@ -1,0 +1,17 @@
+{
+  "manifest": "swarm/X34/x29/toy.manifest.json",
+  "exact_identity": "sum_i h_i*f_i=1",
+  "field": "Q",
+  "source_equation_count": 2,
+  "multiplier_terms": 2,
+  "certificate_verified": true,
+  "seconds": 0.0006601810455322266,
+  "multiplier_chunks": [
+    [
+      "swarm/X34/x29/toy_m1_part0.txt.gz"
+    ],
+    [
+      "swarm/X34/x29/toy_m2_part0.txt.gz"
+    ]
+  ]
+}
