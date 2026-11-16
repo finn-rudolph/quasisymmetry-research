@@ -97,6 +97,8 @@ for nm in EQ:
     low = next((i for i, c in enumerate(pv[nm]) if c != 0), None)
     print('  %-7s lowest non-zero order X^%s (j%+d)' % (nm, low, low - j))
 for (nm, e), val in pred.items():
+    if e < 0:
+        continue                      # void entry (negative power of X)
     got = pv[nm][e]
     lower = all(c == 0 for c in pv[nm][:e])
     good = (got == val) and lower

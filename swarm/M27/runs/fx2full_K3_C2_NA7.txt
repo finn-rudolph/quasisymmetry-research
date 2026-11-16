@@ -3,8 +3,8 @@
   background check T11_im : X^0..X^2 coefficients zero: [True, True, True]
   background check D11_re : X^0..X^2 coefficients zero: [True, True, True]
   background check D11_im : X^0..X^2 coefficients zero: [True, True, True]
-(45.4s)
-R1_im: leading exponent j-1  (45.5s)
+(44.7s)
+R1_im: leading exponent j-1  (44.8s)
    X^(j-1):
         sig0  * 4*(16*h0 + g0)*(j)
    X^(j+0):
@@ -20,7 +20,7 @@ R1_im: leading exponent j-1  (45.5s)
         nr1   * 8*(8*h0^2 - 4*h0*g0 - 1)*(j + 2)*(j + 3)
         ni1   * 4*(8*h0 + g0)*(j + 2)*(j + 3)
         sig2  * 4*(16*h0 + g0)*(j + 2)
-T11_re: leading exponent j-3  (76.0s)
+T11_re: leading exponent j-3  (74.7s)
    X^(j-3):
    X^(j-2):
         sig0  * 16*(g0)*(64*h0^2 - 8*h0*g0 - 1)*(j)*(j - 1)
@@ -31,7 +31,7 @@ T11_re: leading exponent j-3  (76.0s)
         ni0   * -8*(g0)*(j)*(j + 1)*(j + 2)*(4*j*h0^2 - 52*h0^2 + 5*h0*g0 + 1)
         sig1  * 16*(g0)*(64*h0^2 - 8*h0*g0 - 1)*(j)*(j + 1)
         nr1   * 32*(g0)*(h0)*(j)*(j + 1)*(j + 2)*(j + 3)
-T11_im: leading exponent j-3  (113.5s)
+T11_im: leading exponent j-3  (108.6s)
    X^(j-3):
    X^(j-2):
         sig0  * 64*(g0)*(h0)*(j)*(j - 1)
@@ -40,7 +40,7 @@ T11_im: leading exponent j-3  (113.5s)
         nr0   * 8*(g0)*(j)*(j + 1)*(j + 2)*(16*j*h0^2 - 4*j*h0*g0 + 16*h0^2 - 13*h0*g0 - 1)
         ni0   * 32*(g0)*(h0)*(j)*(j + 1)*(j + 2)
         sig1  * 64*(g0)*(h0)*(j)*(j + 1)
-D11_re: leading exponent j-3  (159.6s)
+D11_re: leading exponent j-3  (147.0s)
    X^(j-3):
    X^(j-2):
         sig0  * 16*(g0)*(j)*(j - 1)*(16*j*h0^2 - 4*j*h0*g0 + 16*h0^2 - h0*g0 - 1)
@@ -51,7 +51,7 @@ D11_re: leading exponent j-3  (159.6s)
         ni0   * 8*(g0)*(j)*(j + 1)*(j + 2)*(12*j*h0^2 - 4*j*h0*g0 + 20*h0^2 - 3*h0*g0 - 1)
         sig1  * 16*(g0)*(j)*(j + 1)*(16*j*h0^2 - 4*j*h0*g0 + 32*h0^2 - 5*h0*g0 - 1)
         nr1   * 32*(g0)*(h0)*(j)*(j + 1)*(j + 2)*(j + 3)
-D11_im: leading exponent j-3  (212.8s)
+D11_im: leading exponent j-3  (189.7s)
    X^(j-3):
         sig0  * -64*(g0)*(h0)*(j)*(j - 2)*(j - 1)
    X^(j-2):
@@ -67,5 +67,5 @@ D11_im: leading exponent j-3  (212.8s)
         nr1   * -8*(g0)*(24*h0^2 - 3*h0*g0 - 1)*(j)*(j + 1)*(j + 2)*(j + 3)
         ni1   * -32*(g0)*(h0)*(j)*(j + 1)*(j + 2)*(j + 3)
         sig2  * -64*(g0)*(h0)*(j)*(j + 1)*(j + 2)
-done (212.9s)
-[sw] 20 min since your last sync: update swarm/M27/NOTES.md, then run  swarm/sw sync M27 <TAG> "..."
+done (189.7s)
+[sw] 10 min since your last sync: update swarm/M27/NOTES.md, then run  swarm/sw sync M27 <TAG> "..."

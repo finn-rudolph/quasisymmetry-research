@@ -138,3 +138,5 @@ fx*.py (Lemma F). msolve only via msrun.sh from the plain shell; kill processes 
   Same at 32009 and the guard points at 32009: running (runs/ax9Aq_L10_msolve.txt, runs/ax_sweep.txt).
 - 15:10 Line 16h0+g0 = 0 at 32009: s1 [1] (150 s), s2 [1] with s1 = 0; guard points at 32009 (h0 = +-2299 on that line,
   +-3293 on 8h0+g0 = 0): slices decided. (ii-b) is complete at BOTH primes for all (h0, g0), g0 != 0.
+- 15:20 lemmaF_check.sh (all machine checks of Lemma F) rerun as a regression: log runs/lemmaF_check.txt. fx3_check.py now
+  skips the void entry (negative power of X) at j = 2.
