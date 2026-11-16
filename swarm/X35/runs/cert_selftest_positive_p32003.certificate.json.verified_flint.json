@@ -1,0 +1,17 @@
+{
+  "Q_unit_ideal_certified": false,
+  "modular_identity_verified": true,
+  "prime": 32003,
+  "backend": "flint",
+  "source": "swarm/X35/runs/cert_selftest_positive_p32003.ms",
+  "source_sha256": "5f616a014958fb5c79baacd49ee60461a3f7a15e9d19d181401d6abee11f6eb9",
+  "certificate": "swarm/X35/runs/cert_selftest_positive_p32003.certificate.json",
+  "certificate_sha256": "a09e395e7d439ce8c136ac969a1eb85fc74e498b58ea4cea3918e1b6005430b7",
+  "seconds": 0.0005733966827392578,
+  "identity": "sum_i h_i*f_i=1 over F_32003",
+  "multiplier_terms": [
+    1,
+    1,
+    1
+  ]
+}

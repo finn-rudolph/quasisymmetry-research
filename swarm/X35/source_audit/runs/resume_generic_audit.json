@@ -1,0 +1,10 @@
+{
+  "verified": true,
+  "generic_initial_identities": 5,
+  "generic_module_identities": 15,
+  "E0_source_specializations": 7,
+  "E0_module_identities": 10,
+  "signed_four_minors": 5,
+  "seconds": 0.39498209953308105,
+  "evidence": "exact Q identities; no ideal emptiness assertion"
+}

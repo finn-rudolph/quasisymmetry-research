@@ -1,0 +1,16 @@
+{
+  "Q_unit_ideal_certified": true,
+  "modular_identity_verified": false,
+  "prime": 0,
+  "backend": "fraction",
+  "source": "swarm/X35/runs/cert_selftest_positive.ms",
+  "source_sha256": "967a73e21dc7bea23f682a306f08d33e13037c00030a3e711a8cf8111285dcba",
+  "certificate": "swarm/X35/runs/cert_selftest_positive.certificate.json",
+  "certificate_sha256": "573b8c9fa5030b8ddc20f00d8ff475915867343c9696127e19d0cb4143acb2bf",
+  "seconds": 0.0003008842468261719,
+  "identity": "sum_i h_i*f_i=1 over Q",
+  "multiplier_terms": [
+    1,
+    1
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "verified": true,
+  "max_order": 4,
+  "first_order_rows": 11,
+  "quadratic_rows": 6,
+  "source_normalization_rows": 17,
+  "export_proportionality_constants": [
+    "3/2",
+    "1/2",
+    "1/2",
+    "1/2",
+    "1",
+    "1/192",
+    "1/64"
+  ],
+  "method": "ordinary rational polynomial substitution, common denominators by polynomial gcd; no producer algebra imported",
+  "seconds": 20.575182676315308
+}

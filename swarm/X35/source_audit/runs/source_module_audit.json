@@ -1,0 +1,144 @@
+{
+  "verified": true,
+  "evidence": "Exact characteristic-zero polynomial identities; no emptiness inference",
+  "original_guard": "x*y*(2*y-1-w)*(2*y-2-w)*(y-1-w)*(x*(y-1)*(3*y-2*w)-y)",
+  "module_extra_guard": "E=y-1-3*w",
+  "module_rows": 15,
+  "module_columns": 6,
+  "initial_pseudoreductions": 5,
+  "all_source_powers": [
+    [
+      1,
+      0
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      3,
+      0
+    ],
+    [
+      4,
+      0
+    ],
+    [
+      5,
+      0
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      3,
+      1
+    ],
+    [
+      4,
+      1
+    ],
+    [
+      5,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      3,
+      2
+    ],
+    [
+      4,
+      2
+    ],
+    [
+      5,
+      2
+    ]
+  ],
+  "coefficient_ring": "Q[w,x,y]",
+  "kernel_vector": [
+    "h*p^2",
+    "h*p",
+    "h",
+    "p^2",
+    "p",
+    "1"
+  ],
+  "original_and_reduced_ms_verified": true,
+  "hashes": {
+    "swarm/X30/runs/scope_eta_mode2_e2.json": {
+      "sha256": "7f2668151a0b51298e5d078285b28870b7fbb47a8584ad3db606b154e69a7d4d",
+      "bytes": 292944
+    },
+    "swarm/X30/runs/normalized_mode2_generic.json": {
+      "sha256": "d66a14854b889d0f99af53863d4c395b4223f3cd9b98c3b7adc6c12ff6fb5446",
+      "bytes": 165247
+    },
+    "swarm/X30/runs/normalized_mode2_generic.ms": {
+      "sha256": "f85598900bbd5841b3fd45795aea4c14cbc39f86cd18e69907e9d2cafa67174f",
+      "bytes": 163373
+    },
+    "swarm/X30/runs/normalized_mode2_branch_stage4.pkl.gz": {
+      "sha256": "267c618bcd3697f5a4b3751163d75fb65eced1023e7b18cdf0ac3b75d89b1933",
+      "bytes": 27175
+    },
+    "swarm/X30/runs/generic_h.json.gz": {
+      "sha256": "f27520a2d52efb9d700431a45a67214a2e757277a83b00d842f283163d24f048",
+      "bytes": 54882
+    },
+    "swarm/X30/runs/generic_h.ms": {
+      "sha256": "419be6e3b7da796fb57161e4847dc10e5d0275412cf1d96d17c7209d1491029b",
+      "bytes": 177628
+    },
+    "swarm/X30/runs/resume_generic_module.json.gz": {
+      "sha256": "a3d51b1175c09bd1e872adf98ae7c75c749e7f3fbbd0187a609e7c0881b8aa20",
+      "bytes": 927616
+    },
+    "swarm/X30/runs/resume_generic_reduced.ms": {
+      "sha256": "f0c83e8ed90151bf01ce63735de8374381647e226105ae3e31912939f1d49100",
+      "bytes": 196390
+    },
+    "swarm/X30/runs/resume_generic_E0.ms": {
+      "sha256": "52e756e3eb406d1c894937e196ccecaa3ea0d6bb1c49eb80422f5e78755682cc",
+      "bytes": 36774
+    },
+    "swarm/X30/runs/resume_generic_E0module.json.gz": {
+      "sha256": "257dd9148aea7d4fe74996ca678cc0a900f01a11a311f810d74818beaf2be957",
+      "bytes": 215532
+    },
+    "swarm/X30/runs/audit_normalized_mode2_e2_n4.pkl.gz": {
+      "sha256": "dd98a551e0bced5234a82e64da18cce3bf022a6d752b10e204191ab2ebf2f392",
+      "bytes": 42676
+    },
+    "swarm/X35/source_audit/audit_generic.py": {
+      "sha256": "01fa724ab27affa5d5214dfc26aa94a2000c41d1be70677d0f19e90993799fb8",
+      "bytes": 6275
+    },
+    "swarm/X35/source_audit/audit_generic_h.py": {
+      "sha256": "4c2f861316b19eee08df1e2c75ea2767ee33db202ebc971f3760331524d598a8",
+      "bytes": 4455
+    },
+    "swarm/X35/source_audit/resume_generic_audit.py": {
+      "sha256": "1055f52a1bb77f8dc0328bf18b5422a31a79d0d121f9586d400523d528269e44",
+      "bytes": 4060
+    },
+    "swarm/X35/source_audit/verify_source_module.py": {
+      "sha256": "c0ca8ce2d30801ced10b968bb455ea8f9d7eef05d95182332b0ff11ad99c3d04",
+      "bytes": 5902
+    }
+  },
+  "seconds": 21.444249391555786
+}

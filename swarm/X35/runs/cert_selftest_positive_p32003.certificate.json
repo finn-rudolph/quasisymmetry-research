@@ -1,0 +1,54 @@
+{
+  "source": "swarm/X35/runs/cert_selftest_positive_p32003.ms",
+  "source_sha256": "5f616a014958fb5c79baacd49ee60461a3f7a15e9d19d181401d6abee11f6eb9",
+  "names": [
+    "x",
+    "y"
+  ],
+  "generator_count": 3,
+  "generator_terms": [
+    2,
+    1,
+    2
+  ],
+  "method": "liftstd",
+  "order": "degree",
+  "permutation": [
+    1,
+    0,
+    2
+  ],
+  "prime": 32003,
+  "script": "swarm/X35/runs/cert_selftest_positive_p32003.sing",
+  "script_sha256": "4c4454fd862aeaf613c672bb98d99d605414b8e667f95508d740e7ea1909988c",
+  "Q_unit_ideal_certified": false,
+  "multipliers": [
+    {
+      "terms": 1,
+      "chunks": [
+        {
+          "path": "swarm/X35/runs/cert_selftest_positive_p32003_multiplier2.part0.txt.gz",
+          "sha256": "9fcf35f5ef7808a2512c4a74f5c2eb2e87cfb859868577e65b78cded2bc54a67"
+        }
+      ]
+    },
+    {
+      "terms": 1,
+      "chunks": [
+        {
+          "path": "swarm/X35/runs/cert_selftest_positive_p32003_multiplier1.part0.txt.gz",
+          "sha256": "a3d34a71a8d5f0306dad3ae925fed937a750465e87ed9b7c85ad31ceaedfe9ee"
+        }
+      ]
+    },
+    {
+      "terms": 1,
+      "chunks": [
+        {
+          "path": "swarm/X35/runs/cert_selftest_positive_p32003_multiplier3.part0.txt.gz",
+          "sha256": "a3d34a71a8d5f0306dad3ae925fed937a750465e87ed9b7c85ad31ceaedfe9ee"
+        }
+      ]
+    }
+  ]
+}

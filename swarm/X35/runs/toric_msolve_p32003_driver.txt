@@ -1,0 +1,1 @@
+RUN ['msolve', '-f', 'swarm/X35/runs/toric_msolve_p32003.ms', '-o', 'swarm/X35/runs/toric_msolve_p32003.answer.txt', '-t', '6', '-v', '2', '-g', '1', '-m', '100'] timeout 180

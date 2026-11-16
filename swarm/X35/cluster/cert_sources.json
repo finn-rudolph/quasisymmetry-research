@@ -1,0 +1,394 @@
+{
+  "generic_h": {
+    "original": {
+      "source": "swarm/X35/cluster/cert_generic_h.ms",
+      "source_sha256": "419be6e3b7da796fb57161e4847dc10e5d0275412cf1d96d17c7209d1491029b",
+      "names": [
+        "sat",
+        "h",
+        "p",
+        "w",
+        "x",
+        "y"
+      ],
+      "generator_count": 7,
+      "generator_terms": [
+        509,
+        465,
+        531,
+        1476,
+        1957,
+        2993,
+        30
+      ],
+      "method": "liftstd",
+      "order": "original",
+      "permutation": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "prime": 0,
+      "guard_power": 0,
+      "script": "swarm/X35/cluster/cert_generic_h_original.sing",
+      "script_sha256": "6fdf5e153888f0095db6fa6f0461480932e0a7bd62cead0f5e862f11697d318e",
+      "Q_unit_ideal_certified": false
+    },
+    "copy": "swarm/X35/cluster/cert_generic_h.ms",
+    "sha256": "419be6e3b7da796fb57161e4847dc10e5d0275412cf1d96d17c7209d1491029b",
+    "degree": {
+      "source": "swarm/X35/cluster/cert_generic_h.ms",
+      "source_sha256": "419be6e3b7da796fb57161e4847dc10e5d0275412cf1d96d17c7209d1491029b",
+      "names": [
+        "sat",
+        "h",
+        "p",
+        "w",
+        "x",
+        "y"
+      ],
+      "generator_count": 7,
+      "generator_terms": [
+        509,
+        465,
+        531,
+        1476,
+        1957,
+        2993,
+        30
+      ],
+      "method": "liftstd",
+      "order": "degree",
+      "permutation": [
+        6,
+        1,
+        2,
+        0,
+        3,
+        4,
+        5
+      ],
+      "prime": 0,
+      "guard_power": 0,
+      "script": "swarm/X35/cluster/cert_generic_h_degree.sing",
+      "script_sha256": "62d80d6cd856128c9f637e77b8d6f308de196b9187f1cecdd9b3f278886f65cf",
+      "Q_unit_ideal_certified": false
+    }
+  },
+  "generic_reduced": {
+    "original": {
+      "source": "swarm/X35/cluster/cert_generic_reduced.ms",
+      "source_sha256": "f0c83e8ed90151bf01ce63735de8374381647e226105ae3e31912939f1d49100",
+      "names": [
+        "sat",
+        "h",
+        "p",
+        "w",
+        "x",
+        "y"
+      ],
+      "generator_count": 7,
+      "generator_terms": [
+        509,
+        465,
+        531,
+        1955,
+        2557,
+        2462,
+        42
+      ],
+      "method": "liftstd",
+      "order": "original",
+      "permutation": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "prime": 0,
+      "guard_power": 0,
+      "script": "swarm/X35/cluster/cert_generic_reduced_original.sing",
+      "script_sha256": "eb1f795415060d20372aedbacd75fdc45b02f49478b4e9bc0f240ef31575b99f",
+      "Q_unit_ideal_certified": false
+    },
+    "copy": "swarm/X35/cluster/cert_generic_reduced.ms",
+    "sha256": "f0c83e8ed90151bf01ce63735de8374381647e226105ae3e31912939f1d49100",
+    "degree": {
+      "source": "swarm/X35/cluster/cert_generic_reduced.ms",
+      "source_sha256": "f0c83e8ed90151bf01ce63735de8374381647e226105ae3e31912939f1d49100",
+      "names": [
+        "sat",
+        "h",
+        "p",
+        "w",
+        "x",
+        "y"
+      ],
+      "generator_count": 7,
+      "generator_terms": [
+        509,
+        465,
+        531,
+        1955,
+        2557,
+        2462,
+        42
+      ],
+      "method": "liftstd",
+      "order": "degree",
+      "permutation": [
+        6,
+        1,
+        2,
+        0,
+        3,
+        5,
+        4
+      ],
+      "prime": 0,
+      "guard_power": 0,
+      "script": "swarm/X35/cluster/cert_generic_reduced_degree.sing",
+      "script_sha256": "6fe2bdab2b95a6375993363ce0bf0a3b93361e4bf6dfd5638de73440f0daef48",
+      "Q_unit_ideal_certified": false
+    }
+  },
+  "toric_generic": {
+    "original": {
+      "source": "swarm/X35/cluster/cert_toric_generic.ms",
+      "source_sha256": "34539111a3aad19423a7cf64ed24337c4656d3831f5e6bb9ca2c6276ae273ff1",
+      "names": [
+        "sat",
+        "H",
+        "P",
+        "W",
+        "X",
+        "Y"
+      ],
+      "generator_count": 7,
+      "generator_terms": [
+        509,
+        465,
+        531,
+        1476,
+        1957,
+        2993,
+        30
+      ],
+      "method": "liftstd",
+      "order": "original",
+      "permutation": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "prime": 0,
+      "guard_power": 0,
+      "script": "swarm/X35/cluster/cert_toric_generic_original.sing",
+      "script_sha256": "d003779d7c96c05792e23b64ef378751d9142621ca2beec531e27b8c86d065cc",
+      "Q_unit_ideal_certified": false
+    },
+    "copy": "swarm/X35/cluster/cert_toric_generic.ms",
+    "sha256": "34539111a3aad19423a7cf64ed24337c4656d3831f5e6bb9ca2c6276ae273ff1",
+    "degree": {
+      "source": "swarm/X35/cluster/cert_toric_generic.ms",
+      "source_sha256": "34539111a3aad19423a7cf64ed24337c4656d3831f5e6bb9ca2c6276ae273ff1",
+      "names": [
+        "sat",
+        "H",
+        "P",
+        "W",
+        "X",
+        "Y"
+      ],
+      "generator_count": 7,
+      "generator_terms": [
+        509,
+        465,
+        531,
+        1476,
+        1957,
+        2993,
+        30
+      ],
+      "method": "liftstd",
+      "order": "degree",
+      "permutation": [
+        6,
+        1,
+        2,
+        0,
+        3,
+        4,
+        5
+      ],
+      "prime": 0,
+      "guard_power": 0,
+      "script": "swarm/X35/cluster/cert_toric_generic_degree.sing",
+      "script_sha256": "c80a3446349c528348c6edc623e47f4081ce27b80f5c57f40a9121ae7bd8166f",
+      "Q_unit_ideal_certified": false
+    },
+    "guard1": {
+      "source": "swarm/X35/cluster/cert_toric_generic.ms",
+      "source_sha256": "34539111a3aad19423a7cf64ed24337c4656d3831f5e6bb9ca2c6276ae273ff1",
+      "names": [
+        "sat",
+        "H",
+        "P",
+        "W",
+        "X",
+        "Y"
+      ],
+      "generator_count": 7,
+      "generator_terms": [
+        509,
+        465,
+        531,
+        1476,
+        1957,
+        2993,
+        30
+      ],
+      "method": "liftstd",
+      "order": "degree",
+      "permutation": [
+        1,
+        2,
+        0,
+        3,
+        4,
+        5,
+        6
+      ],
+      "prime": 0,
+      "guard_power": 1,
+      "script": "swarm/X35/cluster/cert_toric_generic_guard1.sing",
+      "script_sha256": "1415e0a61a4323647e50e09c1e5a34151af58cb7a0b7e0f9c380e7e908b926a3",
+      "Q_unit_ideal_certified": false
+    },
+    "guard2": {
+      "source": "swarm/X35/cluster/cert_toric_generic.ms",
+      "source_sha256": "34539111a3aad19423a7cf64ed24337c4656d3831f5e6bb9ca2c6276ae273ff1",
+      "names": [
+        "sat",
+        "H",
+        "P",
+        "W",
+        "X",
+        "Y"
+      ],
+      "generator_count": 7,
+      "generator_terms": [
+        509,
+        465,
+        531,
+        1476,
+        1957,
+        2993,
+        30
+      ],
+      "method": "liftstd",
+      "order": "degree",
+      "permutation": [
+        1,
+        2,
+        0,
+        3,
+        4,
+        5,
+        6
+      ],
+      "prime": 0,
+      "guard_power": 2,
+      "script": "swarm/X35/cluster/cert_toric_generic_guard2.sing",
+      "script_sha256": "1a26521726860b10c870cedc186002575841999189cb437c90727cceecb705d6",
+      "Q_unit_ideal_certified": false
+    },
+    "guard4": {
+      "source": "swarm/X35/cluster/cert_toric_generic.ms",
+      "source_sha256": "34539111a3aad19423a7cf64ed24337c4656d3831f5e6bb9ca2c6276ae273ff1",
+      "names": [
+        "sat",
+        "H",
+        "P",
+        "W",
+        "X",
+        "Y"
+      ],
+      "generator_count": 7,
+      "generator_terms": [
+        509,
+        465,
+        531,
+        1476,
+        1957,
+        2993,
+        30
+      ],
+      "method": "liftstd",
+      "order": "degree",
+      "permutation": [
+        1,
+        2,
+        0,
+        3,
+        4,
+        5,
+        6
+      ],
+      "prime": 0,
+      "guard_power": 4,
+      "script": "swarm/X35/cluster/cert_toric_generic_guard4.sing",
+      "script_sha256": "8bc3650ad6c56310738b331d1f5b9aa2912f28e7f777eb19c24a5f6421f8d3cb",
+      "Q_unit_ideal_certified": false
+    },
+    "guard8": {
+      "source": "swarm/X35/cluster/cert_toric_generic.ms",
+      "source_sha256": "34539111a3aad19423a7cf64ed24337c4656d3831f5e6bb9ca2c6276ae273ff1",
+      "names": [
+        "sat",
+        "H",
+        "P",
+        "W",
+        "X",
+        "Y"
+      ],
+      "generator_count": 7,
+      "generator_terms": [
+        509,
+        465,
+        531,
+        1476,
+        1957,
+        2993,
+        30
+      ],
+      "method": "liftstd",
+      "order": "degree",
+      "permutation": [
+        1,
+        2,
+        0,
+        3,
+        4,
+        5,
+        6
+      ],
+      "prime": 0,
+      "guard_power": 8,
+      "script": "swarm/X35/cluster/cert_toric_generic_guard8.sing",
+      "script_sha256": "9069001a76dd05abf904df45177809c6d5fc4f158c5c8569fa1a93c2e4587c9a",
+      "Q_unit_ideal_certified": false
+    }
+  }
+}

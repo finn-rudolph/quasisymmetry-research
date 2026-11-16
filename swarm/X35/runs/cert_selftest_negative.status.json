@@ -1,0 +1,6 @@
+{
+  "returncode": 0,
+  "seconds": 0.032944679260253906,
+  "Q_unit_ideal_certified": false,
+  "failure": "Solver did not finish writing a complete certificate"
+}

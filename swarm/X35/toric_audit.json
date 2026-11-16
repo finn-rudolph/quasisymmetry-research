@@ -1,0 +1,65 @@
+{
+  "verified": true,
+  "original_sha256": "419be6e3b7da796fb57161e4847dc10e5d0275412cf1d96d17c7209d1491029b",
+  "new_sha256": "34539111a3aad19423a7cf64ed24337c4656d3831f5e6bb9ca2c6276ae273ff1",
+  "rows": [
+    {
+      "row": 0,
+      "inverse_multiplier_x": 6,
+      "old_degree": 17,
+      "new_degree": 12,
+      "terms": 509
+    },
+    {
+      "row": 1,
+      "inverse_multiplier_x": 6,
+      "old_degree": 16,
+      "new_degree": 11,
+      "terms": 465
+    },
+    {
+      "row": 2,
+      "inverse_multiplier_x": 6,
+      "old_degree": 16,
+      "new_degree": 11,
+      "terms": 531
+    },
+    {
+      "row": 3,
+      "inverse_multiplier_x": 8,
+      "old_degree": 21,
+      "new_degree": 15,
+      "terms": 1476
+    },
+    {
+      "row": 4,
+      "inverse_multiplier_x": 8,
+      "old_degree": 23,
+      "new_degree": 17,
+      "terms": 1957
+    },
+    {
+      "row": 5,
+      "inverse_multiplier_x": 9,
+      "old_degree": 24,
+      "new_degree": 18,
+      "terms": 2993
+    }
+  ],
+  "saturation_inverse_exact": true,
+  "pressure_lc_exact": true,
+  "modular_input_checks": [
+    {
+      "prime": 32003,
+      "rows": 7,
+      "sha256": "ec4baff66be581adec75c3ac374b6350a8932ba0875b845e9efc23d1866c7dea"
+    },
+    {
+      "prime": 65521,
+      "rows": 7,
+      "sha256": "fbfb0b6d6fa55eb5a03bd36cd6b0aa10fd61cb1a36c3778b58ec5ecaf1eddae2"
+    }
+  ],
+  "seconds": 0.10926175117492676,
+  "evidence": "exact rational bijective Laurent identities, including saturation; no unit-ideal conclusion"
+}

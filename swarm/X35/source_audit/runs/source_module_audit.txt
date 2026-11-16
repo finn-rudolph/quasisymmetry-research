@@ -1,0 +1,29 @@
+REPLAY audit_generic.py
+RAW_NORMALIZATION_PASS 17 seconds 14.88375735282898
+FIRST_ORDER_PASS 2 seconds 14.893113374710083
+FIRST_ORDER_PASS 3 seconds 14.938872575759888
+FIRST_ORDER_PASS 4 seconds 15.309942960739136
+QUADRATIC_PASS 2 [1, 0, 2, 2] seconds 15.360339879989624
+QUADRATIC_PASS 3 [0, 2, 2, 2] seconds 15.520593881607056
+QUADRATIC_PASS 3 [2, 0, 2, 2] seconds 15.77155065536499
+QUADRATIC_PASS 4 [0, 3, 2, 2] seconds 17.294692754745483
+QUADRATIC_PASS 4 [1, 2, 2, 2] seconds 18.864813327789307
+QUADRATIC_PASS 4 [3, 0, 2, 2] seconds 20.568912267684937
+COMPLETE {'verified': True, 'max_order': 4, 'first_order_rows': 11, 'quadratic_rows': 6, 'source_normalization_rows': 17, 'export_proportionality_constants': ['3/2', '1/2', '1/2', '1/2', '1', '1/192', '1/64'], 'method': 'ordinary rational polynomial substitution, common denominators by polynomial gcd; no producer algebra imported', 'seconds': 20.575182676315308}
+REPLAY audit_generic_h.py
+GENERIC_ONE_GEOMETRY_AUDIT_PASS 0.0388946533203125
+REPLAY resume_generic_audit.py
+GENERIC15_MODULE_IDENTITIES_PASS
+E0_ALL_SOURCE_HORNER_AND_GUARDS_PASS
+E0_TEN_MODULE_IDENTITIES_PASS
+SIGNED_MINOR_PASS [0, 1, 2, 3]
+SIGNED_MINOR_PASS [0, 1, 2, 4]
+SIGNED_MINOR_PASS [0, 1, 2, 6]
+SIGNED_MINOR_PASS [0, 1, 2, 8]
+SIGNED_MINOR_PASS [0, 2, 4, 6]
+{'verified': True, 'generic_initial_identities': 5, 'generic_module_identities': 15, 'E0_source_specializations': 7, 'E0_module_identities': 10, 'signed_four_minors': 5, 'seconds': 0.39498209953308105, 'evidence': 'exact Q identities; no ideal emptiness assertion'}
+X35_EXACT_SOURCE_MODULE_AUDIT_PASS 21.444
+generic_h.ms 419be6e3b7da796fb57161e4847dc10e5d0275412cf1d96d17c7209d1491029b
+generic_h.json.gz f27520a2d52efb9d700431a45a67214a2e757277a83b00d842f283163d24f048
+resume_generic_module.json.gz a3d51b1175c09bd1e872adf98ae7c75c749e7f3fbbd0187a609e7c0881b8aa20
+resume_generic_reduced.ms f0c83e8ed90151bf01ce63735de8374381647e226105ae3e31912939f1d49100

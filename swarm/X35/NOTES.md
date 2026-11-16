@@ -1,6 +1,7 @@
 # X35 working memory
 
-Status: active; protocol and mission references read. No new Q exclusion yet.
+Status: active; exact degree-reducing equivalence proved and audited. No new
+Q exclusion yet. Toric msolve probe active, bounded at180s.
 
 ## Task and evidence boundary
 
@@ -38,3 +39,30 @@ Inspect original low-degree pressure/geometry structure, select a bounded
 local probe that can produce a useful certificate, and prepare a fully
 reviewable cluster package if the exact-Q core exceeds local resources.
 Do not state the all-eta claim as proved without an exact certificate.
+
+## Round 1 results
+
+- LEMMA: original saturated generic_h ideal is scheme-isomorphic over Q to
+  `toric_generic_Q.ms` via X=1/x,H=h/x,P=p*y^2/x^2,t=s*x^3. Degrees drop
+  (17,16,16,21,23,24) to (12,11,11,15,17,18); no extra divisor. Complete
+  proof `toric_equivalence.md`, independently checked `toric_audit.py`
+  (`toric_audit.json`, verified=true). This is a reduction, not emptiness.
+- Exact source/module audit passed21.444s: `source_audit/README.md`,
+  `source_audit/runs/source_module_audit.json`. Checks full raw-to-generic
+  provenance, five pressure reductions, fifteen module rows, solver input
+  equality and guards g vs gE. No missing row or extra pivot discovered.
+- Direct elimination of h increases rows to1734--5585 terms; no simple
+  common h-column factor. Existing quotient module is preferable.
+- Original 15x6 module std at32003 timed out60s, no decision. Toric pullback
+  also did not return a basis at60s; writing its status then failed on an
+  FLINT-integer JSON value (fixed by int conversion). Its solver is closed,
+  log contains only MODULE_STD_BEGIN. This failure is not algebraic evidence.
+- `cluster/cert_bezout.py` implements bounded exact-Q lifts and independent
+  FLINT/Fraction verification; small unit/nonunit/modular smoke tests pass.
+  Target jobs currently exported, not executed. Agent adding toric input
+  and guard-power membership variant.
+
+Current heavy run: `runs/toric_msolve_p32003_driver.txt`, wrapper210s /
+subprocess180s /4GB, pair cap100. Poll and close before any further heavy run.
+Next: finish toric quotient simplification; test a bounded proof-producing
+route; submit a concrete cluster ASK if resources require it.

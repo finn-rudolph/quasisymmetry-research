@@ -1,0 +1,23 @@
+{
+  "source": "swarm/X35/runs/cert_selftest_negative.ms",
+  "source_sha256": "20f334e64b8aa08aad8cf83fad24408a9c356bd52e9e9d418e578b3f50e9f3b1",
+  "names": [
+    "x",
+    "y"
+  ],
+  "generator_count": 2,
+  "generator_terms": [
+    2,
+    1
+  ],
+  "method": "liftstd",
+  "order": "original",
+  "permutation": [
+    0,
+    1
+  ],
+  "prime": 0,
+  "script": "swarm/X35/runs/cert_selftest_negative.sing",
+  "script_sha256": "839138acd5f494454c5869f0cf1558db9cedf1793166e4f4c9fbf3923e98929b",
+  "Q_unit_ideal_certified": false
+}

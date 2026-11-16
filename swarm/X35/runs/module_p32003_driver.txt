@@ -1,0 +1,30 @@
+{
+  "source": "swarm/X30/runs/resume_generic_module.json.gz",
+  "source_sha256": "a3d51b1175c09bd1e872adf98ae7c75c749e7f3fbbd0187a609e7c0881b8aa20",
+  "prime": 32003,
+  "parameter_y": false,
+  "saturate": false,
+  "generator_order": [
+    0,
+    1,
+    2,
+    5,
+    6,
+    4,
+    3,
+    7,
+    10,
+    11,
+    9,
+    8,
+    12,
+    14,
+    13
+  ],
+  "script_bytes": 1607156,
+  "verified_identity": false,
+  "rc": 124,
+  "seconds": 60.00932246199227,
+  "completed": false,
+  "membership_lines": []
+}

@@ -1,0 +1,44 @@
+{
+  "source": "swarm/X35/runs/cert_selftest_guard.ms",
+  "source_sha256": "69612880f7883df0a154d9d46fa3f8c1ec4cea7a154c56704a1657bb61cfd185",
+  "names": [
+    "sat",
+    "x"
+  ],
+  "generator_count": 2,
+  "generator_terms": [
+    1,
+    2
+  ],
+  "method": "liftstd",
+  "order": "degree",
+  "permutation": [
+    0,
+    1
+  ],
+  "prime": 0,
+  "guard_power": 2,
+  "script": "swarm/X35/runs/cert_selftest_guard.sing",
+  "script_sha256": "b6ef7eb36ad9e8bb06000cc3e6dabb312b31b15982f89889e15c0dce7b751630",
+  "Q_unit_ideal_certified": false,
+  "multipliers": [
+    {
+      "terms": 1,
+      "chunks": [
+        {
+          "path": "swarm/X35/runs/cert_selftest_guard_multiplier1.part0.txt.gz",
+          "sha256": "bf8a4bf6037335346f041743027e65210837749c19225d2cbb6d77fd37591fe5"
+        }
+      ]
+    },
+    {
+      "terms": 2,
+      "chunks": [
+        {
+          "path": "swarm/X35/runs/cert_selftest_guard_multiplier2.part0.txt.gz",
+          "sha256": "4816d81c534e9fd2ab83196e3ea39fae8beb0c240cf6fdb1c5f04a0b7e5f37fb"
+        }
+      ]
+    }
+  ]
+}

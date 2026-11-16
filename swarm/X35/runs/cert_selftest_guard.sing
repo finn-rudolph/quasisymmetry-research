@@ -1,0 +1,24 @@
+system("--cpus",1);
+ring rs=0,(x),dp;
+short=0;
+ideal IS=1*x^2;
+poly guard=(1*x);
+poly target=guard^2;
+matrix C;ideal G=liftstd(IS,C);matrix V=lift(G,ideal(target));matrix U=C*V;
+matrix VS=matrix(IS)*U;
+if(VS[1,1]!=target){print("GUARD_IDENTITY_FAILED");quit;}
+ring r=0,(sat,x),dp;
+short=0;
+matrix Ufull=imap(rs,U);poly fullguard=imap(rs,guard);
+matrix T[2][1];
+int t;for(t=1;t<2;t++){T[t,1]=sat^2*Ufull[t,1];}
+T[2,1]=0;for(t=0;t<2;t++){T[2,1]=T[2,1]-(sat*fullguard)^t;}
+ideal I=1*x^2,
+1*sat*x-1;
+matrix V=matrix(I)*T;
+if(V[1,1]!=1){print("SINGULAR_IDENTITY_FAILED");quit;}
+print("SINGULAR_IDENTITY_PASS");
+int i,j,n,k;string s;
+for(i=1;i<=nrows(T);i++){s=string(T[i,1]);k=0;for(j=1;j<=size(s);j=j+1000000){n=size(s)-j+1;if(n>1000000){n=1000000;}write("swarm/X35/runs/cert_selftest_guard_m"+string(i)+"_part"+string(k)+".txt",s[j,n]);k++;}write("swarm/X35/runs/cert_selftest_guard_m"+string(i)+"_nparts.txt",string(k));}
+print("ALL_MULTIPLIERS_WRITTEN");
+quit;

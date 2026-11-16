@@ -1,0 +1,38 @@
+{
+  "source": "swarm/X35/cluster/cert_toric_generic.ms",
+  "source_sha256": "34539111a3aad19423a7cf64ed24337c4656d3831f5e6bb9ca2c6276ae273ff1",
+  "names": [
+    "sat",
+    "H",
+    "P",
+    "W",
+    "X",
+    "Y"
+  ],
+  "generator_count": 7,
+  "generator_terms": [
+    509,
+    465,
+    531,
+    1476,
+    1957,
+    2993,
+    30
+  ],
+  "method": "liftstd",
+  "order": "degree",
+  "permutation": [
+    1,
+    2,
+    0,
+    3,
+    4,
+    5,
+    6
+  ],
+  "prime": 0,
+  "guard_power": 8,
+  "script": "swarm/X35/cluster/cert_toric_generic_guard8.sing",
+  "script_sha256": "9069001a76dd05abf904df45177809c6d5fc4f158c5c8569fa1a93c2e4587c9a",
+  "Q_unit_ideal_certified": false
+}
