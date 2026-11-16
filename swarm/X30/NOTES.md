@@ -4,6 +4,26 @@ Status 2026-11-15: TASK 1 COMPLETE. The eta=-1 generic ideal is (1) over Q,
 independently audited. TASK 2 ACTIVE: all-eta zero sets remain undecided.
 No exact nonsymmetric field and no universal field nonexistence theorem.
 
+Latest state 2026-11-16 01:35 UTC: eta=+-1, all three D1/D2/D3
+exceptions, the full generic geometry-pivot divisor Z=0, and the
+pressure-degree-drop divisor E=L=0 inside the generic chart are now
+excluded over Q with independent certificates. Pure torsion is excluded
+for all eta in modes2,3,4. Generic E!=0 and E=0,L!=0 remain open.
+Root owns the sole heavy slot: session89277, safe five-minor generic
+mod32003 solve capped600s, output resume_generic_minors_extended32003*.
+Do not end a turn before polling this job to completion. Generic helper
+prepares E0 main exact projections; mode helper prepares full mode3/4
+at eta=+-1; neither has a running computation. Earlier active-job notes
+below are chronological history, not current slot assignments.
+
+New E=L=0 proof: resume_generic_E0_l0_proof.md, independent audit PASS
+0.147s. Two pivot-free homogeneous pressure resultants and exact
+quadratic-norm projections force y=1/3 by a preserved-degree modular
+Bezout identity; exact boundary equations exclude the sole guarded x.
+The identically-zero pressure equation is retained. Root read the proof;
+D2 helper independently reviewed the guards and degree-drop logic.
+theorem.md J and REPRODUCE.md index this new LEMMA.
+
 ## Fresh restart, 15 Nov evening
 
 Read protocol, search brief, mission, saved notes and referee acceptance.
@@ -166,6 +186,21 @@ within local resources; cluster handoff prepared, no job submitted.
 Generic helper currently owns≤30s final E0 L0 exact-elimination probe;
 root no active run. Finish that bounded route, then consolidate honest
 partial result with generic core and other stated variants still open.
+
+01:33 UTC: E0,L0 subchart exactQ certificate completed by generic helper.
+Independent audit PASS0.147s: two quadratic-norm resultant identities,
+degree-preserving mod1009 Bezout, exact y=1/3 then x=13446/4367 boundary
+contradiction. Proof being finalized; certificate
+runs/resume_generic_E0_l0_certificate.json verified=true. D2's separate
+read-only review found no lost leading-coefficient branch or hidden guard.
+
+Root now runs extended600s safe generic five-minor solve, session89277,
+resume_generic_minors_extended32003*. It is the sole heavy process, capped
+4GB, output saved. Earlier90s run still progressed, so this extended attempt
+tests the smaller core before declaring a local computational impasse.
+Generic helper read-only prepares E0 main certificate alternative; mode
+helper read-only prepares full n3/n4 eta=±1 reductions. Neither may compute
+until root releases the slot. Do not end the turn with this job running.
 
 ## Protocol and current computation ownership
 

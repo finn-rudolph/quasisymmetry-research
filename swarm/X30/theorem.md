@@ -277,3 +277,26 @@ all source/transform/kernel identities,19,326 deterministic modular
 Sylvester determinants and both rational boundary Bezout identities.
 The earlier incorrect msolve modular unit reports are not proof inputs.
 The remaining generic Z!=0 coefficient system is still undecided.
+
+## J. The pressure-degree-drop subchart E=L=0 is excluded
+
+**Proved over Q, independently audited.** Under the same finite formal P5,
+stellarator-symmetric mode2 and particular-beta hypotheses, put
+E=y-1-3w and specialize w=(y-1)/3. Within the original generic-h guard
+g0=x*y*(y-1)*(5y-2)*[x*(y-1)*(7y+2)-3y]!=0, the entire locus L=0
+has no quadratic extension. Here L is the explicitly written polynomial
+in `resume_generic_E0_l0_proof.md`; it is the remaining factor of the
+quadratic pressure leading coefficient. The retained ideal has no complex
+zero. No pressure or geometry leading coefficient is silently inverted.
+
+Two homogeneous linear-pressure resultants, followed by exact quadratic
+norm resultants in x, force y=1/3. Degree-preserving reduction and an explicit
+mod1009 Bezout identity prove the rational coprimality used in that step.
+At y=1/3, the sole guarded root x=13446/4367 fixes a rational pressure at
+which two affine geometry equations have a nonzero determinant.
+
+Complete proof: `resume_generic_E0_l0_proof.md`. The independent audit
+`resume_generic_E0_l0_audit.py` checks all source identities, reconstructs
+the resultants by quadratic norms, verifies the Bezout identity and
+re-evaluates the boundary with rational Fraction arithmetic; PASS0.147s.
+The remaining E=0,L!=0 chart is not covered by this lemma.
