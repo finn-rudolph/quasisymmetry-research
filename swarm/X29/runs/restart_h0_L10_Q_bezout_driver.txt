@@ -1,0 +1,8 @@
+Singular lift {'returncode': 124, 'elapsed_seconds': 90.01095151901245, 'command': ['Singular', '-q', 'swarm/X29/runs/restart_h0_L10_Q_bezout.sing'], 'generated_only': True}
+Traceback (most recent call last):
+  File "/home/d92/Code/mhd/swarm/X29/bezout_certificate.py", line 115, in <module>
+    main()
+  File "/home/d92/Code/mhd/swarm/X29/bezout_certificate.py", line 87, in main
+    assert rc == 0, 'No certificate: solver failed or reached a resource limit'
+           ^^^^^^^
+AssertionError: No certificate: solver failed or reached a resource limit

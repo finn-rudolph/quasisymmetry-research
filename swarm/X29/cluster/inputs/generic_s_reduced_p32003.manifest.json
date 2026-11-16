@@ -1,0 +1,54 @@
+{
+  "model": "swarm/X29/runs/restart_generic_s_span.json",
+  "source_model_files": {
+    "swarm/X29/runs/restart_generic_s_span.json": "c1366a8c4a1f0b930732931d29ce8261ce56610a87e079575c797040fa6360b9",
+    "swarm/X29/runs/restart_generic_s_span.equations_0.json": "2f106a8de43d00dde5e2d43598e87560a93914f0f53b831bdb6fa0181bd3df0d",
+    "swarm/X29/runs/restart_generic_s_span.equations_1.json": "dc6f997d4a2d1658377e97b24e7f595ae28afd173906541bfdd92036a300a369",
+    "swarm/X29/runs/restart_generic_s_span.equations_2.json": "9c540956cc52b6770c4a9b67407defb96fba46d3f61c4747147e69cd211ab537",
+    "swarm/X29/runs/restart_generic_s_span.equations_3.json": "d2eb74aab50e4898d0f651f4f8aa94b678cf20f493a9bb5b8c819485dec270e0",
+    "swarm/X29/runs/restart_generic_s_span.equations_4.json": "4c5d9b6bbe25d1ef3104ac898126b88e355d33883907bfdf6d3c68ec6ac473be",
+    "swarm/X29/runs/restart_generic_s_span.equations_5.json": "c92a5cbb29632ff0feeda021a69b0de7b67c1c393c70235ece5f7ecefa739a7f"
+  },
+  "original_equation_list_sha256": "f2a7e30c57e7d8abc9b30113636e4d2d2207507d1bb21c8362e22e3e84820ad4",
+  "source_characteristic": 32003,
+  "solver_characteristic": 32003,
+  "explicit_rational_reduction": false,
+  "all_modular_coefficients_reduced_explicitly": true,
+  "variables": [
+    "iv_rankW",
+    "rankW",
+    "k4v3",
+    "k4v2",
+    "k4v1",
+    "k3v3",
+    "k3v2",
+    "k3v1",
+    "iv_s",
+    "s"
+  ],
+  "equations": 37,
+  "bytes": 7560056,
+  "expanded_msolve_sha256": "afb13f401f3f82afaeb5ca11e50824483b9b0e6dddd1db6d6197496b53976d15",
+  "input_parts": [
+    "swarm/X29/cluster/inputs/generic_s_reduced_p32003.ms.part0000.txt",
+    "swarm/X29/cluster/inputs/generic_s_reduced_p32003.ms.part0001.txt",
+    "swarm/X29/cluster/inputs/generic_s_reduced_p32003.ms.part0002.txt",
+    "swarm/X29/cluster/inputs/generic_s_reduced_p32003.ms.part0003.txt",
+    "swarm/X29/cluster/inputs/generic_s_reduced_p32003.ms.part0004.txt",
+    "swarm/X29/cluster/inputs/generic_s_reduced_p32003.ms.part0005.txt"
+  ],
+  "physical_low_map": {
+    "a": "1",
+    "h": "1",
+    "k": "1",
+    "r": "s",
+    "t": "s"
+  },
+  "inverse_relations": [
+    "s*iv_s=1",
+    "rankW*iv_rankW=1"
+  ],
+  "final_condition_scope": null,
+  "no_additional_slicing": true,
+  "interpretation": "The exact input ideal only; finite characteristic is not Q."
+}

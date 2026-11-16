@@ -1,0 +1,26 @@
+{
+  "prime": 32009,
+  "names": [
+    "y",
+    "x"
+  ],
+  "input_sha256": "562d3f683ad494aa12379e0ca46053d92f4e6d7a5243164499c63e3f3ed423c0",
+  "verified_modular_identity": true,
+  "multipliers": [
+    [
+      "swarm/X29/runs/restart_liftstd_smoke_p32009_multiplier1.part0.txt.gz"
+    ],
+    [
+      "swarm/X29/runs/restart_liftstd_smoke_p32009_multiplier2.part0.txt.gz"
+    ],
+    [
+      "swarm/X29/runs/restart_liftstd_smoke_p32009_multiplier3.part0.txt.gz"
+    ]
+  ],
+  "identity": "sum_i h_i*f_i=1 in F_p[x]",
+  "terms": [
+    2,
+    2,
+    1
+  ]
+}

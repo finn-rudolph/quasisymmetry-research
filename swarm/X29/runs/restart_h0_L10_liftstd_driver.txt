@@ -1,0 +1,32 @@
+MODULAR LIFT START 32003 remaining 65.0
+MODULAR LIFT END {"prime": 32003, "method": "liftstd", "returncode": 124, "seconds": 60.02337980270386, "verified": false, "input_sha256": "39a3d0ec827a69cd107785d52e46da4e0443f2fd0840f023694c00dab995744e"}
+{
+  "model": "swarm/X29/runs/restart_cert_h0_Wm2_Q_L10.json",
+  "input_sha256": "39a3d0ec827a69cd107785d52e46da4e0443f2fd0840f023694c00dab995744e",
+  "names": [
+    "k5v4",
+    "k4v4",
+    "k4v2",
+    "k4v1",
+    "k3v3",
+    "k3v2",
+    "k3v1"
+  ],
+  "method": "liftstd",
+  "status": "inconclusive_no_rational_certificate",
+  "verified_characteristic_zero": false,
+  "used_primes": [],
+  "events": [
+    {
+      "prime": 32003,
+      "method": "liftstd",
+      "returncode": 124,
+      "seconds": 60.02337980270386,
+      "verified": false,
+      "input_sha256": "39a3d0ec827a69cd107785d52e46da4e0443f2fd0840f023694c00dab995744e"
+    }
+  ],
+  "caution": "Nonunique modular lifts may vary. Only an exact Q identity is accepted.",
+  "seconds": 60.04528188705444,
+  "crt_modulus_bits": 1
+}

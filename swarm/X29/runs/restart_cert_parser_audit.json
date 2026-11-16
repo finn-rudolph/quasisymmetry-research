@@ -266,6 +266,42 @@
       "every_equation_parses_exactly_as_nmod_polynomial": true
     },
     {
+      "input": "swarm/X29/runs/restart_cert_h0_Wm2_Q_L10_msolve_p32003_slice0_small.ms",
+      "characteristic": 32003,
+      "bytes": 143341,
+      "sha256": "e259e1a4438fcf07d769be3e47cd3bdee08109473a4b9c8383092f8635673d94",
+      "equations": 22,
+      "explicit_coefficient_tokens": 5956,
+      "maximum_coefficient_literal": 32002,
+      "all_coefficient_literals_below_prime": true,
+      "no_rational_fraction_tokens": true,
+      "every_equation_parses_exactly_as_nmod_polynomial": true
+    },
+    {
+      "input": "swarm/X29/runs/restart_cert_h0_Wm2_Q_L10_msolve_p32009_slice0_small.ms",
+      "characteristic": 32009,
+      "bytes": 143252,
+      "sha256": "38098262acedbab535d89b8e1663550a0263233226552ecfd63d15c93890995e",
+      "equations": 22,
+      "explicit_coefficient_tokens": 5956,
+      "maximum_coefficient_literal": 32008,
+      "all_coefficient_literals_below_prime": true,
+      "no_rational_fraction_tokens": true,
+      "every_equation_parses_exactly_as_nmod_polynomial": true
+    },
+    {
+      "input": "swarm/X29/cluster/inputs/a0_sw_reduced_p32003.manifest.json",
+      "characteristic": 32003,
+      "bytes": 13718115,
+      "sha256": "3d6283ac89e6be28f0a3a5eb33685c06e1d49a0905e150bb1d2e8225efba3c12",
+      "equations": 71,
+      "explicit_coefficient_tokens": 461219,
+      "maximum_coefficient_literal": 32002,
+      "all_coefficient_literals_below_prime": true,
+      "no_rational_fraction_tokens": true,
+      "every_equation_parses_exactly_as_nmod_polynomial": true
+    },
+    {
       "input": "swarm/X29/cluster/inputs/generic_s_p32003.manifest.json",
       "characteristic": 32003,
       "bytes": 11596330,
@@ -276,9 +312,33 @@
       "all_coefficient_literals_below_prime": true,
       "no_rational_fraction_tokens": true,
       "every_equation_parses_exactly_as_nmod_polynomial": true
+    },
+    {
+      "input": "swarm/X29/cluster/inputs/generic_s_reduced_p32003.manifest.json",
+      "characteristic": 32003,
+      "bytes": 7560056,
+      "sha256": "afb13f401f3f82afaeb5ca11e50824483b9b0e6dddd1db6d6197496b53976d15",
+      "equations": 37,
+      "explicit_coefficient_tokens": 229076,
+      "maximum_coefficient_literal": 32002,
+      "all_coefficient_literals_below_prime": true,
+      "no_rational_fraction_tokens": true,
+      "every_equation_parses_exactly_as_nmod_polynomial": true
+    },
+    {
+      "input": "swarm/X29/cluster/inputs/smoke_unit.manifest.json",
+      "characteristic": 32003,
+      "bytes": 21,
+      "sha256": "95a37fddec4a831846627c4f5e1ee65db4411b291ae1bb23da73e4076251c907",
+      "equations": 2,
+      "explicit_coefficient_tokens": 1,
+      "maximum_coefficient_literal": 32002,
+      "all_coefficient_literals_below_prime": true,
+      "no_rational_fraction_tokens": true,
+      "every_equation_parses_exactly_as_nmod_polynomial": true
     }
   ],
-  "modular_inputs": 23,
+  "modular_inputs": 28,
   "scope": "Only listed saved solver bytes and prepared input chunks were audited. Unpersisted historical memfd inputs cannot be byte-audited by this run.",
   "no_solver_run": true
 }

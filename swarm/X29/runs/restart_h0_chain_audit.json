@@ -1,0 +1,386 @@
+{
+  "result": "PASS",
+  "physical_second_jet": {
+    "a": "1",
+    "h": "0",
+    "k": "1",
+    "r": "1",
+    "t": "1"
+  },
+  "additional_third_jet_constraint": "W=-2",
+  "initial_fiber_coordinate": "k3v0=-1/4",
+  "fixed_rank_constraint_is_not_a_second_jet_condition": true,
+  "stage": 10,
+  "L10_is_full_step_in_completed_L11_run": true,
+  "L10_constant_affine_pivots": 28,
+  "L11_constant_affine_pivots": 36,
+  "all_36_pivots_nonzero_and_inverse_identities_checked_over_Q_and_both_primes": true,
+  "pivot_checks": [
+    {
+      "level": 3,
+      "variable": "k3v0",
+      "coefficient": "-8",
+      "inverse": "-1/8",
+      "valid_in_Q_and_both_primes": true
+    },
+    {
+      "level": 5,
+      "variable": "k4v0",
+      "coefficient": "8",
+      "inverse": "1/8",
+      "valid_in_Q_and_both_primes": true
+    },
+    {
+      "level": 5,
+      "variable": "k4v3",
+      "coefficient": "-2",
+      "inverse": "-1/2",
+      "valid_in_Q_and_both_primes": true
+    },
+    {
+      "level": 6,
+      "variable": "k5v0",
+      "coefficient": "-64",
+      "inverse": "-1/64",
+      "valid_in_Q_and_both_primes": true
+    },
+    {
+      "level": 6,
+      "variable": "k5v3",
+      "coefficient": "-8",
+      "inverse": "-1/8",
+      "valid_in_Q_and_both_primes": true
+    },
+    {
+      "level": 7,
+      "variable": "k6v0",
+      "coefficient": "16",
+      "inverse": "1/16",
+      "valid_in_Q_and_both_primes": true
+    },
+    {
+      "level": 7,
+      "variable": "k5v2",
+      "coefficient": "1/6",
+      "inverse": "6",
+      "valid_in_Q_and_both_primes": true
+    },
+    {
+      "level": 7,
+      "variable": "k6v4",
+      "coefficient": "-4",
+      "inverse": "-1/4",
+      "valid_in_Q_and_both_primes": true
+    },
+    {
+      "level": 7,
+      "variable": "k6v3",
+      "coefficient": "-1",
+      "inverse": "-1",
+      "valid_in_Q_and_both_primes": true
+    },
+    {
+      "level": 8,
+      "variable": "k7v0",
+      "coefficient": "-320",
+      "inverse": "-1/320",
+      "valid_in_Q_and_both_primes": true
+    },
+    {
+      "level": 8,
+      "variable": "k5v1",
+      "coefficient": "8",
+      "inverse": "1/8",
+      "valid_in_Q_and_both_primes": true
+    },
+    {
+      "level": 8,
+      "variable": "k6v2",
+      "coefficient": "1",
+      "inverse": "1",
+      "valid_in_Q_and_both_primes": true
+    },
+    {
+      "level": 8,
+      "variable": "k7v4",
+      "coefficient": "12",
+      "inverse": "1/12",
+      "valid_in_Q_and_both_primes": true
+    },
+    {
+      "level": 8,
+      "variable": "k7v3",
+      "coefficient": "-8/3",
+      "inverse": "-3/8",
+      "valid_in_Q_and_both_primes": true
+    },
+    {
+      "level": 9,
+      "variable": "k8v0",
+      "coefficient": "-120",
+      "inverse": "-1/120",
+      "valid_in_Q_and_both_primes": true
+    },
+    {
+      "level": 9,
+      "variable": "k6v5",
+      "coefficient": "-8/3",
+      "inverse": "-3/8",
+      "valid_in_Q_and_both_primes": true
+    },
+    {
+      "level": 9,
+      "variable": "k6v1",
+      "coefficient": "20",
+      "inverse": "1/20",
+      "valid_in_Q_and_both_primes": true
+    },
+    {
+      "level": 9,
+      "variable": "k7v2",
+      "coefficient": "1/15",
+      "inverse": "15",
+      "valid_in_Q_and_both_primes": true
+    },
+    {
+      "level": 9,
+      "variable": "k8v4",
+      "coefficient": "-2",
+      "inverse": "-1/2",
+      "valid_in_Q_and_both_primes": true
+    },
+    {
+      "level": 9,
+      "variable": "k8v5",
+      "coefficient": "-6",
+      "inverse": "-1/6",
+      "valid_in_Q_and_both_primes": true
+    },
+    {
+      "level": 9,
+      "variable": "k8v3",
+      "coefficient": "-2/3",
+      "inverse": "-3/2",
+      "valid_in_Q_and_both_primes": true
+    },
+    {
+      "level": 10,
+      "variable": "k9v0",
+      "coefficient": "4480",
+      "inverse": "1/4480",
+      "valid_in_Q_and_both_primes": true
+    },
+    {
+      "level": 10,
+      "variable": "k7v5",
+      "coefficient": "16",
+      "inverse": "1/16",
+      "valid_in_Q_and_both_primes": true
+    },
+    {
+      "level": 10,
+      "variable": "k7v1",
+      "coefficient": "24",
+      "inverse": "1/24",
+      "valid_in_Q_and_both_primes": true
+    },
+    {
+      "level": 10,
+      "variable": "k8v2",
+      "coefficient": "1",
+      "inverse": "1",
+      "valid_in_Q_and_both_primes": true
+    },
+    {
+      "level": 10,
+      "variable": "k9v5",
+      "coefficient": "112",
+      "inverse": "1/112",
+      "valid_in_Q_and_both_primes": true
+    },
+    {
+      "level": 10,
+      "variable": "k9v4",
+      "coefficient": "-4",
+      "inverse": "-1/4",
+      "valid_in_Q_and_both_primes": true
+    },
+    {
+      "level": 10,
+      "variable": "k9v3",
+      "coefficient": "-8/35",
+      "inverse": "-35/8",
+      "valid_in_Q_and_both_primes": true
+    },
+    {
+      "level": 11,
+      "variable": "k10v0",
+      "coefficient": "2240",
+      "inverse": "1/2240",
+      "valid_in_Q_and_both_primes": true
+    },
+    {
+      "level": 11,
+      "variable": "k8v6",
+      "coefficient": "4",
+      "inverse": "1/4",
+      "valid_in_Q_and_both_primes": true
+    },
+    {
+      "level": 11,
+      "variable": "k8v1",
+      "coefficient": "-42",
+      "inverse": "-1/42",
+      "valid_in_Q_and_both_primes": true
+    },
+    {
+      "level": 11,
+      "variable": "k9v2",
+      "coefficient": "1/28",
+      "inverse": "28",
+      "valid_in_Q_and_both_primes": true
+    },
+    {
+      "level": 11,
+      "variable": "k10v3",
+      "coefficient": "-1/2",
+      "inverse": "-2",
+      "valid_in_Q_and_both_primes": true
+    },
+    {
+      "level": 11,
+      "variable": "k10v6",
+      "coefficient": "-8",
+      "inverse": "-1/8",
+      "valid_in_Q_and_both_primes": true
+    },
+    {
+      "level": 11,
+      "variable": "k10v5",
+      "coefficient": "-3",
+      "inverse": "-1/3",
+      "valid_in_Q_and_both_primes": true
+    },
+    {
+      "level": 11,
+      "variable": "k10v4",
+      "coefficient": "-4/3",
+      "inverse": "-3/4",
+      "valid_in_Q_and_both_primes": true
+    }
+  ],
+  "symbol_denominators": [
+    "1",
+    "10",
+    "1008",
+    "105",
+    "11",
+    "112",
+    "12",
+    "120",
+    "126",
+    "1260",
+    "14",
+    "140",
+    "144",
+    "15",
+    "16",
+    "168",
+    "18",
+    "180",
+    "2",
+    "20",
+    "21",
+    "210",
+    "24",
+    "252",
+    "28",
+    "280",
+    "3",
+    "30",
+    "3024",
+    "315",
+    "336",
+    "35",
+    "36",
+    "360",
+    "4",
+    "40",
+    "42",
+    "420",
+    "45",
+    "48",
+    "5",
+    "504",
+    "5040",
+    "56",
+    "560",
+    "6",
+    "60",
+    "63",
+    "7",
+    "70",
+    "72",
+    "720",
+    "756",
+    "8",
+    "84",
+    "840",
+    "9",
+    "90"
+  ],
+  "all_symbol_denominators_invertible_at_both_primes": true,
+  "source_equation_sha256": "39a3d0ec827a69cd107785d52e46da4e0443f2fd0840f023694c00dab995744e",
+  "artifact_hashes": {
+    "swarm/X29/runs/restart_cert_h0_Wm2_Q_L3.json": "9ea921db0d477b62f5774783180fad7869d4f332d7759d11aded66e8336c5327",
+    "swarm/X29/runs/restart_cert_h0_Wm2_Q_L4.json": "0c1787b1b379e1f978885685cb32fa2e603f2efa33f63309b2e1df7cb53e9a88",
+    "swarm/X29/runs/restart_cert_h0_Wm2_Q_L5.json": "12fbd904278371d0bbcb825b1f239e5bd1dd364b6ce9583a9dc71196518dfe99",
+    "swarm/X29/runs/restart_cert_h0_Wm2_Q_L6.json": "ed46b33c292b4a9d3a105a0fe9d9bf5af432c35cba9f2bbf3c75e9a7d83d500e",
+    "swarm/X29/runs/restart_cert_h0_Wm2_Q_L7.json": "0a883cb9e8399624def1e327e89727134f2825b8db46a0494b4acff23b152fa4",
+    "swarm/X29/runs/restart_cert_h0_Wm2_Q_L8.json": "45b9b3342c66e5c66f165dd3bd8f8c55c1f4dda5f2db2f26e1075d45f4235fd1",
+    "swarm/X29/runs/restart_cert_h0_Wm2_Q_L9.json": "9eb48a911d2abbb53a9421d8a58c2a45220bbbde0c35be509bbb7fa26a33c1e2",
+    "swarm/X29/runs/restart_cert_h0_Wm2_Q_L10.json": "960ac4504019d2296447652be422481c8454370208d0de4ae871801c888828ea",
+    "swarm/X29/runs/restart_cert_h0_Wm2_Q_L11.json": "32cc493767746552a0bfd7b1b97ddb1de07a4b577583370d300108cac5d1aac3"
+  },
+  "source_code_hashes": {
+    "swarm/X29/restart_cert_h0.py": "c28510ea1ddac810cdc59a6457dbf89d83a840abebee79951f0ab63690e12af3",
+    "swarm/X29/parametric_model.py": "59efdbaedc2b5e8ce5a5183fd06a7471d272f49ef8fef31e209f4d9dcc1f012c",
+    "swarm/X29/inv_model.py": "cf427ea814e2f4232f2ef60c638046fa8f54a2039c9f6d747c7cc61d726e6a3f",
+    "swarm/X13/model.py": "310f1b8e2310d661e00ca0d959fc4fc364f6fc6c2979f1f968fc87091d2be323",
+    "swarm/X12/rational.py": "98b57b12fb5ddc7fdf7d7d95fa5bd03a9e798fd3d67e133bd48278336a3b9109"
+  },
+  "solver_input_audits": [
+    {
+      "prime": 32003,
+      "input": "swarm/X29/runs/restart_cert_h0_Wm2_Q_L10_msolve_p32003_slice0_small.ms",
+      "bytes": 143341,
+      "input_sha256": "e259e1a4438fcf07d769be3e47cd3bdee08109473a4b9c8383092f8635673d94",
+      "equations": 22,
+      "every_coefficient_explicitly_reduced_from_Q": true,
+      "actual_bytes_equal_canonical_reduction": true,
+      "source_variable_order_preserved_reversed": true,
+      "no_extra_slice_or_guard": true,
+      "solver_returncode": 0,
+      "answer_unit_basis": true,
+      "answer_sha256": "97512a1c7a12224e4d69f141f98dc6838dc0e124ba8dc9384e5a5af2aa996adc"
+    },
+    {
+      "prime": 32009,
+      "input": "swarm/X29/runs/restart_cert_h0_Wm2_Q_L10_msolve_p32009_slice0_small.ms",
+      "bytes": 143252,
+      "input_sha256": "38098262acedbab535d89b8e1663550a0263233226552ecfd63d15c93890995e",
+      "equations": 22,
+      "every_coefficient_explicitly_reduced_from_Q": true,
+      "actual_bytes_equal_canonical_reduction": true,
+      "source_variable_order_preserved_reversed": true,
+      "no_extra_slice_or_guard": true,
+      "solver_returncode": 0,
+      "answer_unit_basis": true,
+      "answer_sha256": "72403df88a5943618605f6991ef14e40e78d352d2d0b507a91149e9bae2e6a52"
+    }
+  ],
+  "Q_exclusion_certified": false,
+  "evidence_scope": "Exact source/field-reduction audit and two modular unit outputs; no rational ideal certificate is checked here.",
+  "limitations": "Does not rebuild the full jet or replay all eliminated equations; relies on the proved exporter algorithm and checks its saved pivots/provenance.",
+  "seconds": 0.06487250328063965
+}

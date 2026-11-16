@@ -1,0 +1,72 @@
+{
+  "model": "swarm/X29/runs/restart_a0_sw_span.json",
+  "source_model_files": {
+    "swarm/X29/runs/restart_a0_sw_span.json": "ec63c835d871b2859d8b14bcc6ac520b92854b6fc2d0c1e12996bd38004681b3",
+    "swarm/X29/runs/restart_a0_sw_span.equations_0.json": "eca64db1f78e9ec8fc9084a20e809f62c20ddbf6e18a3d232a1c06bc4947ec71",
+    "swarm/X29/runs/restart_a0_sw_span.equations_1.json": "8e2cdf45fa00bc8056db43e1a06aafa22ec3f719b1da819982b0695374374d7a",
+    "swarm/X29/runs/restart_a0_sw_span.equations_2.json": "899e4dd6863cfd60af45d7978b4556f4bd1174027c009091c0ef60518c410c1f",
+    "swarm/X29/runs/restart_a0_sw_span.equations_3.json": "cb5637a5db125326d21d47e7a61782e65f996fa759da0da4de3708713f7cc2e3",
+    "swarm/X29/runs/restart_a0_sw_span.equations_4.json": "166b9d784d1d382bd0c0a8ccd5f7e44e893a8021ef317a7250bdc2c8a64ec311",
+    "swarm/X29/runs/restart_a0_sw_span.equations_5.json": "c17aab8e4681ff844cb96806085e0c9d96ee32109d4c155bc3525e3ac61abdc7",
+    "swarm/X29/runs/restart_a0_sw_span.equations_6.json": "8dbec6c4d3b8f18df956c096ea56c8bb56b71610ce2016b2e000149139dcc183",
+    "swarm/X29/runs/restart_a0_sw_span.equations_7.json": "14d41dd59bbe7820deea53c45d0a099306854fd2d5e2c576f33e9be245530fe9",
+    "swarm/X29/runs/restart_a0_sw_span.equations_8.json": "533b38defcb6b62359ae6beaad08b54fecb052d942c2f910af7e1dd73cc9c583",
+    "swarm/X29/runs/restart_a0_sw_span.equations_9.json": "b485339616231fa833b5b121002140da70e5f409172150386dcd57c9edfe9f7c",
+    "swarm/X29/runs/restart_a0_sw_span.equations_10.json": "b908738991f1e3e4e6285354e47fc5664484b6f52ed8eebfbcd3c7367a29d1b0"
+  },
+  "original_equation_list_sha256": "7ebc259e4d92fafe7b8e0a59f54b41e39462fb8f0f65b929e7526acd929b4661",
+  "source_characteristic": 32003,
+  "solver_characteristic": 32003,
+  "explicit_rational_reduction": false,
+  "all_modular_coefficients_reduced_explicitly": true,
+  "variables": [
+    "k9v6",
+    "k8v6",
+    "k8v1",
+    "k7v5",
+    "k7v1",
+    "k6v5",
+    "k6v1",
+    "k5v4",
+    "k5v1",
+    "k4v4",
+    "k4v1",
+    "k4v0",
+    "k3v3",
+    "k3v2",
+    "k3v0",
+    "iv_w",
+    "iv_s",
+    "w",
+    "s"
+  ],
+  "equations": 71,
+  "bytes": 13718115,
+  "expanded_msolve_sha256": "3d6283ac89e6be28f0a3a5eb33685c06e1d49a0905e150bb1d2e8225efba3c12",
+  "input_parts": [
+    "swarm/X29/cluster/inputs/a0_sw_reduced_p32003.ms.part0000.txt",
+    "swarm/X29/cluster/inputs/a0_sw_reduced_p32003.ms.part0001.txt",
+    "swarm/X29/cluster/inputs/a0_sw_reduced_p32003.ms.part0002.txt",
+    "swarm/X29/cluster/inputs/a0_sw_reduced_p32003.ms.part0003.txt",
+    "swarm/X29/cluster/inputs/a0_sw_reduced_p32003.ms.part0004.txt",
+    "swarm/X29/cluster/inputs/a0_sw_reduced_p32003.ms.part0005.txt",
+    "swarm/X29/cluster/inputs/a0_sw_reduced_p32003.ms.part0006.txt",
+    "swarm/X29/cluster/inputs/a0_sw_reduced_p32003.ms.part0007.txt",
+    "swarm/X29/cluster/inputs/a0_sw_reduced_p32003.ms.part0008.txt",
+    "swarm/X29/cluster/inputs/a0_sw_reduced_p32003.ms.part0009.txt"
+  ],
+  "physical_low_map": {
+    "a": "0",
+    "h": "w + 2",
+    "k": "1",
+    "r": "2",
+    "t": "2*s - 2"
+  },
+  "inverse_relations": [
+    "s*iv_s=1",
+    "w*iv_w=1"
+  ],
+  "final_condition_scope": null,
+  "no_additional_slicing": true,
+  "interpretation": "The exact input ideal only; finite characteristic is not Q."
+}

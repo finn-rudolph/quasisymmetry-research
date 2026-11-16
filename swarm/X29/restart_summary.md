@@ -23,7 +23,7 @@ algebraic closure, subject to the explicitly included guards.
 |---|---|---|
 | Generic fixed second jets: (2,1,1,1,2) and six saved seeded rational tuples | L11 unit at 32003 and 32009, W!=0 | `runs/sweep1.json`, `runs/random_sweep.json`, corresponding answers/statuses |
 | Entire line a=0,h=k=1,r=2,t=2s-2, s!=0, W=-4 | L11 unit at both primes; seven-coordinate, 33-equation compact model | `runs/a0_s_Q_L11_compact.json`, matching two completed msolve answers |
-| Umbilic fixed second jet (1,0,1,1,1), **additionally W=-2** | L11 unit at both primes; 62 equations, 12 coordinates after constant compaction | `runs/h0_Wm2_p32003.json`, `runs/h0_Wm2_p32009.json`, matching answers |
+| Umbilic fixed second jet (1,0,1,1,1), **additionally W=-2** | Strengthened during restart: **L10** unit at both primes in about 0.3 seconds; exact-Q source has 22 equations, 7 coordinates, 5985 terms. The earlier L11 exclusions are consistent with this. | `runs/restart_cert_h0_Wm2_Q_L10.json`, matching two `msolve_*_small` answers/statuses, `runs/restart_h0_chain_audit.json` |
 
 **Critical scope correction:** the last row does not exclude the full
 umbilic second jet. The W*(W+2)!=0 complement remains undecided. Its
@@ -38,7 +38,7 @@ was too broad; X29 posted a correction and does not rely on it.
 | `runs/restart_generic_s_L11.json` | F32003; a=h=k=1,r=t=s,sW!=0; full L11 compatibility, 41 equations, 10 variables, 345842 terms including guards | msolve with pair cap 1000 exited by SIGSEGV after about 233 seconds; last reported matrix 119455 by 248632. Cause undetermined; no basis or mathematical decision. |
 | `runs/restart_generic_s_span.json` | Equivalent scalar row reduction of that full model; 37 equations, 10 variables, 229159 terms | Pair cap 500 timed out at 180 seconds; no completed basis. |
 | `runs/restart_a0_sw_L11.json` | F32003; a=0,h=2+w,k=1,r=2,t=2s-2,s*w!=0,W=4w. Full unsplit L11; h=0 at w=-2 retained. | Build completed under 4 GB. Completion of the model alone proves neither existence nor emptiness. |
-| `runs/restart_a0_sw_span.json` | Equivalent rank-coordinate graph removal then scalar row reduction; 71 equations, 19 variables, 461510 terms. Only s and w inverse guards remain. | Pair cap 250 timed out at 180 seconds; no completed basis. |
+| `runs/restart_a0_sw_span.json` | Equivalent rank-coordinate graph removal then scalar row reduction; 71 equations, 19 variables, 461510 terms. Only s and w inverse guards remain. | Pair cap 250 timed out at 180 seconds; no completed basis. **A longer retry with pair cap 100, 900-second solver cap, same F32003 ideal and 4 GB limit is pending (root session 8711).** |
 
 These completed parameter builds resolve the previous exporter resource
 failure, but not the algebraic decision. The reduced models are the
@@ -54,10 +54,14 @@ recommended external solver jobs in `cluster/README.md`.
   L11 model timed out without a verified identity. No support matrix or
   rational dual certificate was inferred from it.
 * `restart_cert_h0.py` imposes the true W=-2 fiber before high-stage
-  expansion. Its exact-Q smoke through full stage six passed all raw
-  equations and W=-2 identities. The root's production Q build and
-  possible certificate work were **pending when this ledger was
-  written**; consult their later statuses before any final claim.
+  expansion. Its exact-Q full L11 model completed in about 13 seconds:
+  47 equations, 7 active variables, 26485 terms. The smaller L10 source
+  gave the two-prime exclusion recorded above. The independent source
+  audit checked all 36 affine pivots over Q and both primes, identified
+  the 28 already used through L10, and verified actual solver-input
+  hashes. Direct Q lift (90 seconds), modular lift (60 seconds), and
+  `liftstd` (60 seconds) all timed out without a verified identity or
+  support. **No new characteristic-zero exclusion was obtained.**
 * `restart_reduction.md` and `restart_cert_reduction_audit.md` justify
   preprojecting bilinear coefficients and deleting unused polynomial
   coordinates without changing equations or guards. Independent audits
@@ -74,9 +78,9 @@ recommended external solver jobs in `cluster/README.md`.
 
 ## Parser audit and cluster handoff
 
-`runs/restart_cert_parser_audit.json` records exact hashes for 23 actual
-stored modular solver inputs, including the first expanded generic-s
-cluster input. Every explicit coefficient literal was below its prime,
+`runs/restart_cert_parser_audit.json` now records exact hashes for 28 actual
+stored modular solver inputs, including both reduced parameter models'
+expanded cluster inputs and the new umbilic L10 inputs. Every explicit coefficient literal was below its prime,
 there were no fraction tokens, and every equation parsed exactly in the
 modular polynomial ring. Historical anonymous solver inputs whose bytes
 were not saved are outside this audit. This evidence must not be
@@ -87,9 +91,14 @@ manifests, and a Linux memfd C launcher. The tiny end-to-end artificial
 unit example passed. All local limits remain 4 GB; the checked-in
 Python runner's own 6 GB hard clamp is documented. External solver jobs
 may use an already authorized cluster allocation without Python, but
-this lane has not submitted or launched an external job. New reduced
-input chunks are to be emitted by the root; their manifests, not this
-draft, establish successful preparation.
+this lane has not submitted or launched an external job. Both recommended
+reduced inputs have been emitted and audited: generic-s is 7,560,056
+bytes in six chunks; the unsplit a=0 plane is 13,718,115 bytes in ten
+chunks. Their manifests and checksums are under `cluster/inputs/`.
+
+The longer broad-plane solver retry is the only pending mathematical
+decision in this ledger. Its eventual completion, timeout, or resource
+failure must be recorded before the lane's final `result.md` is written.
 
 ## What remains open
 

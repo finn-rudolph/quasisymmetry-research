@@ -39,6 +39,19 @@ exported systems; they are not the separate necessary-only fallback.
 Both reduced models remain undecided: their bounded 180-second
 msolve runs at 32003, with pair caps 500 and 250 respectively, timed
 out without a completed basis. These are the recommended cluster jobs.
+One longer local retry of the broad model is currently pending with
+pair cap 100 and a 900-second solver limit, on the same F32003 ideal
+under the unchanged 4 GB cap. A pending run supplies no result; the
+final lane report must record its eventual status.
+
+Separately, the exact-Q early-fixed-W source
+`swarm/X29/runs/restart_cert_h0_Wm2_Q_L10.json` has completed and gives
+unit ideals over both F32003 and F32009 already at L10. It fixes
+(a,h,k,r,t)=(1,0,1,1,1) **and W=-2**; it has seven variables and 22
+equations. `runs/restart_h0_chain_audit.json` verifies the source/pivot
+chain and actual solver-input hashes. No Q certificate was recovered,
+and the full umbilic second jet remains undecided. This narrower result
+does not decide either recommended parameter model.
 
 The parameter plane includes the earlier a=0 line at w=-1 and the h=0
 stratum at w=-2. It does **not** invert h=w+2. It excludes zero strain
@@ -130,8 +143,10 @@ SW_TIMEOUT=120 SW_MEM_GB=4 swarm/sw run X29 swarm/X29/cluster/prepare_msolve.py 
   > swarm/X29/runs/cluster_prepare_a0_sw_reduced_p32003.txt 2>&1
 ```
 
-The manifests determine whether preparation has actually completed;
-the examples alone do not claim that these new chunks already exist.
+Both recommended preparations have completed. The generic-s input is
+7,560,056 bytes in six chunks; the unsplit a=0 plane input is
+13,718,115 bytes in ten chunks. Their exact manifests, ordered lists,
+and checksums are present under `inputs/` with the displayed tags.
 
 The archived larger generic-s L11 input was prepared with:
 
@@ -207,10 +222,12 @@ characteristic-zero argument is independently verified.
 
 ## Package validation
 
-The actual generic-s solver input has been expanded: 11,596,330 bytes,
-41 equations and 10 variables in nine bounded chunks. An independent
-byte inspection of that input and 22 earlier saved X29 modular inputs
-passed: every explicit coefficient literal is below its prime, there
+The archived unreduced generic-s solver input is 11,596,330 bytes,
+41 equations and 10 variables in nine bounded chunks. The recommended
+reduced inputs have the sizes given above. An independent final byte
+inspection of **28 actual saved inputs**, including both recommended
+jobs and the strengthened umbilic L10 calculations, passed: every
+explicit coefficient literal is below its prime, there
 are no fraction tokens, and every equation parses in FLINT's exact
 modular ring. Hashes and exact audited file scope are saved in
 `swarm/X29/runs/restart_cert_parser_audit.json`. Historical anonymous

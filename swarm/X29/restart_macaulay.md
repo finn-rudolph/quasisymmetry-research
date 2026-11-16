@@ -1,0 +1,89 @@
+# Bounded-degree Macaulay route to a rational certificate
+
+The failed Singular lifts do not exhaust tractable certificate routes.
+`restart_macaulay.py` constructs a degree-bounded linear Bezout problem
+directly from the exact Q h=0,W=-2 stage-ten model. Census is the default;
+the optional rank job is heavy and must occupy root's sole compute slot.
+The implementing helper has not run either mode.
+
+## Exact linear-algebra question
+
+Let `f_i` be the source equations over a field K, with total degrees d_i.
+For a chosen D, define
+
+    M_D : direct_sum_i K[x]_(<=D-d_i) -> K[x]_(<=D),
+          (h_i)_i -> sum_i h_i*f_i.
+
+A summand with D-d_i negative is zero. Columns are coefficient vectors
+of all monomial multiples `x^alpha*f_i` with `|alpha|<=D-d_i`; rows are
+their union of monomial supports, with the constant monomial included.
+Thus a certificate on this support exists exactly when
+
+    rank([M_D | 1]) = rank(M_D).
+
+One exact modular RREF of the augmented matrix gives both ranks: the
+rank increases precisely when its last column is a pivot. If it does
+not, set free multiplier coefficients to zero and read off a particular
+solution from the last RREF column. The script reconstructs every h_i
+and independently verifies the literal polynomial identity
+`sum_i h_i*f_i=1` in F_p before accepting or saving anything.
+
+A negative result excludes only this degree-bounded support over that
+prime. It does not show that the ideal is nonunit: higher-degree
+identities may exist. It also does not prove the corresponding Q rank
+comparison, since rank can change on reduction modulo a prime.
+A positive modular identity likewise is not a Q certificate.
+
+## Why degree nine is plausible locally
+
+Before computing the actual degree histogram, a schematic distribution
+of two cubics, one quintic, seven septics and twelve nonics would give
+the following maximum-support sizes in seven variables:
+
+| D | Multiplier columns | All monomials of degree <=D |
+|---|---:|---:|
+| 7 | 703 | 3,432 |
+| 8 | 1,760 | 6,435 |
+| 9 | 4,026 | 11,440 |
+
+These are planning estimates, **not measured degrees of the saved
+equations**. The actual census records the exact degree histogram,
+column count and sparse support union. At the schematic D=9 size, one
+augmented native word matrix occupies about 369 MB. The implementation
+assigns sparse entries directly to FLINT, avoiding a dense Python list
+of millions of boxed integers. It therefore appears worth testing under
+4 GB before declaring the Q-certificate route locally exhausted.
+
+The pre-allocation gate requires at most 90 million dense entries,
+20,000 rows/columns, 3 million sparse products, and a peak-memory planning
+estimate below 2,800 MiB. The estimate is a scheduling heuristic, not a
+formal memory bound; the runner's 4 GB cap remains mandatory. A failed
+gate is inconclusive and performs no dense allocation.
+
+## Saved support and next exact step
+
+A consistent rank result saves bounded compressed multiplier files and
+a manifest compatible with `restart_cert_support.py` and
+`fixed_support_rank.py`. The free-zero particular solution may use far
+fewer columns than the initial Macaulay map. Census that actual support
+before starting further dense work. Existing fixed-support minor and
+normalized left-relation machinery can then attempt a genuine Q
+certificate. Only its exact rational verification would upgrade the
+finite-prime evidence.
+
+The `*_D9_rank.json` record describes the full Macaulay support. For the
+existing recovery tools use the separate `*.lift_manifest.json`, whose
+associated modular multipliers have already passed a literal identity
+check. Do not feed the raw census/rank record to the old dual verifier.
+
+Commands, scheduled serially by root:
+
+```sh
+SW_TIMEOUT=30 SW_MEM_GB=1 swarm/sw run X29 swarm/X29/restart_macaulay.py swarm/X29/runs/restart_cert_h0_Wm2_Q_L10.json --tag restart_h0_macaulay --degrees 7,8,9 > swarm/X29/runs/restart_h0_macaulay_census.txt 2>&1
+SW_TIMEOUT=600 SW_MEM_GB=4 swarm/sw run X29 swarm/X29/restart_macaulay.py swarm/X29/runs/restart_cert_h0_Wm2_Q_L10.json --tag restart_h0_macaulay --degrees 9 --rank-degree 9 --prime 32003 > swarm/X29/runs/restart_h0_macaulay_rank.txt 2>&1
+```
+
+The second command first repeats the small census and refuses dense work
+if its gate fails. No new equations, saturation or geometric assumptions
+are introduced. The original physical scope remains fixed second jet
+`(1,0,1,1,1)` with the additional **third-jet fiber W=-2**.

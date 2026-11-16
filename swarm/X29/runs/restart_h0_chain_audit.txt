@@ -1,0 +1,54 @@
+{
+  "result": "PASS",
+  "physical_second_jet": {
+    "a": "1",
+    "h": "0",
+    "k": "1",
+    "r": "1",
+    "t": "1"
+  },
+  "additional_third_jet_constraint": "W=-2",
+  "initial_fiber_coordinate": "k3v0=-1/4",
+  "fixed_rank_constraint_is_not_a_second_jet_condition": true,
+  "stage": 10,
+  "L10_is_full_step_in_completed_L11_run": true,
+  "L10_constant_affine_pivots": 28,
+  "L11_constant_affine_pivots": 36,
+  "all_36_pivots_nonzero_and_inverse_identities_checked_over_Q_and_both_primes": true,
+  "all_symbol_denominators_invertible_at_both_primes": true,
+  "source_equation_sha256": "39a3d0ec827a69cd107785d52e46da4e0443f2fd0840f023694c00dab995744e",
+  "solver_input_audits": [
+    {
+      "prime": 32003,
+      "input": "swarm/X29/runs/restart_cert_h0_Wm2_Q_L10_msolve_p32003_slice0_small.ms",
+      "bytes": 143341,
+      "input_sha256": "e259e1a4438fcf07d769be3e47cd3bdee08109473a4b9c8383092f8635673d94",
+      "equations": 22,
+      "every_coefficient_explicitly_reduced_from_Q": true,
+      "actual_bytes_equal_canonical_reduction": true,
+      "source_variable_order_preserved_reversed": true,
+      "no_extra_slice_or_guard": true,
+      "solver_returncode": 0,
+      "answer_unit_basis": true,
+      "answer_sha256": "97512a1c7a12224e4d69f141f98dc6838dc0e124ba8dc9384e5a5af2aa996adc"
+    },
+    {
+      "prime": 32009,
+      "input": "swarm/X29/runs/restart_cert_h0_Wm2_Q_L10_msolve_p32009_slice0_small.ms",
+      "bytes": 143252,
+      "input_sha256": "38098262acedbab535d89b8e1663550a0263233226552ecfd63d15c93890995e",
+      "equations": 22,
+      "every_coefficient_explicitly_reduced_from_Q": true,
+      "actual_bytes_equal_canonical_reduction": true,
+      "source_variable_order_preserved_reversed": true,
+      "no_extra_slice_or_guard": true,
+      "solver_returncode": 0,
+      "answer_unit_basis": true,
+      "answer_sha256": "72403df88a5943618605f6991ef14e40e78d352d2d0b507a91149e9bae2e6a52"
+    }
+  ],
+  "Q_exclusion_certified": false,
+  "evidence_scope": "Exact source/field-reduction audit and two modular unit outputs; no rational ideal certificate is checked here.",
+  "limitations": "Does not rebuild the full jet or replay all eliminated equations; relies on the proved exporter algorithm and checks its saved pivots/provenance.",
+  "seconds": 0.06487250328063965
+}

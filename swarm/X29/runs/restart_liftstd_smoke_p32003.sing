@@ -1,0 +1,12 @@
+ring r=32003,(y,x),dp;
+short=0;
+ideal I=3*y + 2*x + 31998,
+32001*y + 3*x + 1,
+y^2 + x^2 + 1;
+matrix T; ideal G=liftstd(I,T);
+if(size(G)!=1 || G[1]!=1){print("NOT_UNIT_BASIS");quit;}
+print("LIFT_RETURNED");
+int i,j,n,k;string s;
+for(i=1;i<=nrows(T);i++){s=string(T[i,1]);k=0;for(j=1;j<=size(s);j=j+1400000){n=size(s)-j+1;if(n>1400000){n=1400000;}write("swarm/X29/runs/restart_liftstd_smoke_p32003_m"+string(i)+"_part"+string(k)+".txt",s[j,n]);k++;}write("swarm/X29/runs/restart_liftstd_smoke_p32003_m"+string(i)+"_nparts.txt",string(k));}
+print("ALL_MULTIPLIERS_WRITTEN");
+quit;

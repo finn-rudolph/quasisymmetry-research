@@ -111,7 +111,7 @@ def verify_modular(paths, polys, C):
 
 
 def generate_modular_lift(qpolys, names, prime, stem, seconds, input_hash, reuse=True,
-                          allow_generate=True):
+                          allow_generate=True, method='lift'):
     C, polys = modular_polynomials(qpolys, names, prime)
     manifest_path = Path(f'{stem}_p{prime}.json')
     if reuse and manifest_path.exists():
@@ -132,7 +132,13 @@ def generate_modular_lift(qpolys, names, prime, stem, seconds, input_hash, reuse
         path.unlink()
     body = f'ring r={prime},('+','.join(names)+'),dp;\nshort=0;\n'
     body += 'ideal I='+',\n'.join(map(str, polys))+';\n'
-    body += 'matrix T=lift(I,ideal(1));\nprint("LIFT_RETURNED");\n'
+    if method == 'liftstd':
+        body += 'matrix T; ideal G=liftstd(I,T);\n'
+        body += 'if(size(G)!=1 || G[1]!=1){print("NOT_UNIT_BASIS");quit;}\n'
+    else:
+        assert method == 'lift'
+        body += 'matrix T=lift(I,ideal(1));\n'
+    body += 'print("LIFT_RETURNED");\n'
     body += 'int i,j,n,k;string s;\n'
     body += ('for(i=1;i<=nrows(T);i++){s=string(T[i,1]);k=0;'
              f'for(j=1;j<=size(s);j=j+{CHUNK}){{n=size(s)-j+1;'
@@ -164,7 +170,7 @@ def generate_modular_lift(qpolys, names, prime, stem, seconds, input_hash, reuse
             rc = 124
     for fd in descriptors:
         os.close(fd)
-    status = dict(prime=prime, returncode=rc, seconds=time.time()-started,
+    status = dict(prime=prime, method=method, returncode=rc, seconds=time.time()-started,
                   verified=False, input_sha256=input_hash)
     Path(prefix+'.status.json').write_text(json.dumps(status, indent=2))
     if rc != 0:
@@ -225,7 +231,8 @@ def attempt_rational(crt, modulus, C, qpolys):
                             exact_Q_identity_verified=True)
 
 
-def recover(model, tag, primes, per_prime_seconds, total_seconds, min_primes=2, recover_only=False):
+def recover(model, tag, primes, per_prime_seconds, total_seconds, min_primes=2, recover_only=False,
+            method='lift'):
     data = read_json(model)
     assert not data.get('prime', 0), 'Rational source model required'
     names = data['variables'][::-1]
@@ -240,7 +247,7 @@ def recover(model, tag, primes, per_prime_seconds, total_seconds, min_primes=2, 
     modulus = 1
     used = []
     events = []
-    result = dict(model=model, input_sha256=input_hash, names=names,
+    result = dict(model=model, input_sha256=input_hash, names=names, method=method,
                   status='inconclusive_no_rational_certificate',
                   verified_characteristic_zero=False, used_primes=used, events=events,
                   caution='Nonunique modular lifts may vary. Only an exact Q identity is accepted.')
@@ -259,7 +266,7 @@ def recover(model, tag, primes, per_prime_seconds, total_seconds, min_primes=2, 
         try:
             multipliers, event = generate_modular_lift(qpolys, names, prime, stem,
                 min(per_prime_seconds, remaining), input_hash, reuse=True,
-                allow_generate=not recover_only)
+                allow_generate=not recover_only, method=method)
         except (ValueError, ZeroDivisionError) as error:
             events.append(dict(prime=prime, failure=str(error)))
             continue
@@ -344,6 +351,7 @@ def main():
     ap.add_argument('--total-seconds', type=int, default=300)
     ap.add_argument('--min-primes', type=int, default=2)
     ap.add_argument('--recover-only', action='store_true')
+    ap.add_argument('--method', choices=['lift', 'liftstd'], default='lift')
     ap.add_argument('--verify-only', metavar='MANIFEST')
     ap.add_argument('--self-test', action='store_true')
     args = ap.parse_args()
@@ -359,7 +367,7 @@ def main():
         else:
             recover(args.model, args.tag, list(map(int, args.primes.split(','))),
                     args.per_prime_seconds, args.total_seconds,
-                    args.min_primes, args.recover_only)
+                    args.min_primes, args.recover_only, args.method)
     elif not args.self_test:
         ap.error('provide a rational model or --self-test')
 

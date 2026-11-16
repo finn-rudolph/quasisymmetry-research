@@ -391,3 +391,23 @@ This strengthens ONLY the W=-2 fixedfiber toL10 (CLAIMfinitefield),
 notfullh0slice and notQyet. Currentsoleheavy session42006 directQ
 Singular lift onL10,90s; restart_h0_L10_Q_bezout_driver.txt. Ifnoidentity,
 trymodularsupport/dual route withstrictsmallmatrixgate thenfinalize.
+
+Allshortcertificate probes ended: h0directQlift90s timeout; modularlift
+andliftstd each60s timeout, noidentity/support. Sourcechainaudit PASSED
+all36pivotsQandbothprimes,28L10pivots, actualinputbytehashes. Finalparser
+audit PASSED28actualsavedinputs, includingbothreducedcluster jobs.
+Preparedclusterinputs: genericreduced7,560,056bytes/6chunks; broadreduced
+13,718,115bytes/10chunks. No externaljob.
+Decision beforeclosing: broadGB wasstillprogressing atthe180s cutoff,
+so a longer allowedlocal run is promising enough not tocallimpasseyet.
+Restart once with smallerpaircap100 for memory,900s solver/930s wrapper,
+F32003sameideal and4GB. NoGBcheckpoint exists; priorboundedrunhasno
+finishedbasis, so thisextendsunfinishedwork. Recordsuccessor activeID
+in nextupdate. Result.md deliberately NOTwritten untilthis ends.
+
+Extended broadGB active session8711 (900s,-m100,4GB), log
+restart_a0_sw_span_extended_solve.txt. This is the ONLYheavyjob.
+Helperreviewing a lastsmallh0certificate option: boundedMacaulay support
+bytotaldegree, instead ofSingularmultiplierlift. No helperheavycomputation
+allowed while8711runs. Ifmanageable under4GB, only aboundedranktest is
+proposed; allrationalclaims stillrequirecompleteexactcertificate.

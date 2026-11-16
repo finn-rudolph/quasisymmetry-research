@@ -1,0 +1,9 @@
+{
+  "prime": 32003,
+  "method": "liftstd",
+  "returncode": 0,
+  "seconds": 0.03324079513549805,
+  "verified": true,
+  "input_sha256": "562d3f683ad494aa12379e0ca46053d92f4e6d7a5243164499c63e3f3ed423c0",
+  "terms": 5
+}
