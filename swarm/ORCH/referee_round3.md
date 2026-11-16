@@ -1401,3 +1401,24 @@ strain H_xy = t; localisation by W and t; all higher coefficients free.
 - No stage-12 decision: the beta = 0 models (complete at two primes) and the generic model exceed the local budget.
   Cluster jobs submitted by the orchestrator (`swarm/ORCH/cluster/JOBS.md`): beta = 0 solves at 32009 (syzygy) and 32003
   (full), generic and r-line syzygy generators.
+
+## X33 (Codex, gpt-6-astra ultra; MHS stage 10 far from symmetry at X24's generic second jet), ended 15 Nov 23:59
+
+Rerun here on a scratch copy (cores 0-5): `degenerate_control.py` (exact rational Z_7 family on L = 0 with W = -120: all
+cleared residuals through stage 7 vanish identically over Q), `artifact_audit.py` (ARTIFACT_AUDIT_PASS, 671 files, 16
+solver streams), msolve on `cluster/slice0_p32003.ms` and `cluster/sliceL0_p32009.ms`: [1] both.
+
+Setting: X24's fixed generic rational second jet (C = 2 + p + ..., D = 3 + ...), the 29-parameter Z_5 chart; a = k3_6,
+b = k3_7, L = a - 4b - 42, W = 216 - 8a + 16b.
+- **Exact rank stratification over Q: off L the core is 24 low coordinates with 26 rational compatibility conditions
+  (high rank 769); on L = 0, 23 coordinates with 27 polynomial conditions (rank 768); every 769-minor is divisible by L,
+  so X24's named-minor patch lies inside L != 0; second-transfer rank 6 off L, 5 on L at n = 6, 7, 8; the identity
+  4L = G0^2 - B0 . (grad(p + F/2)_0 x grad G0): ACCEPTED in outline** (written proofs with independent audits by the
+  lane; controls rerun). Presentation counts, not dimensions.
+- A degree <= 7 polynomial lift (45 equations, 43 effective variables, 19 jointly affine), equivalent on the extension
+  locus: accepted in outline (audits by the lane).
+- Two prescribed third jets ((a, b) = (0, 0) and (42, 0), other k3 zero): stage 10 unit at 32003 and 32009 (and in
+  Singular): CLAIM (exact mod p, slices only; reproduced).
+- Stage 10 undecided: the full generic and L = 0 inputs exceed the local budget. On the cluster (orchestrator):
+  the off-L lift at 32003 and 32009 (X33's priority) and the four L = 0 inputs (`reduced_zero_pressure`,
+  `reduced_zero_low`, both primes), 32 cores / 256 GB each.
