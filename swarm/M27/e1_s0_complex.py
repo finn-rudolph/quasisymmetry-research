@@ -10,7 +10,8 @@ ap.add_argument('--h0', default='I/2')      # 'I/2', '-I/2' or an integer
 ap.add_argument('--a0', type=int, default=20)
 ap.add_argument('--g0', type=int, default=29)
 ap.add_argument('--timeout', type=int, default=600)
-ap.add_argument('--tag', default='e1')
+ap.add_argument("--tag", default="e1")
+ap.add_argument("--maxlevel", type=int, default=10**6)
 A = ap.parse_args()
 p = A.p
 I = sqrtm1(p)
@@ -24,6 +25,7 @@ print('zero-strain slice: p=%d k0=1 h0=%s (=%d; 4h0^2+1 = %d) a0=%d g0=%d' % (p,
 core = ['k1', 'h1', 'g1', 'k2', 'h2', 'g2', 'k3', 'h3']
 E = Eng(p, A.L, {'k0': 1, 'h0': h0, 'a0': a0, 'g0': g0}, core, extra_vars=['tt'], verbose=True)
 E.strain_zero = True
+E.max_level = A.maxlevel
 t0 = time.time()
 for w in range(5, A.L + 1):
     E.solve_stage(w)

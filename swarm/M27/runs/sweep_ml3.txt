@@ -1,0 +1,47 @@
+## umbilic maxlevel 3, p=65521 (a0,g0,s0)=7,11,13
+maxlevel 3 stage 8: 8 conditions; fix0: nonunit(4s); fix1: nonunit(1s); fix2: nonunit(1s); fix3: UNIT(1s)  (7.2s)
+maxlevel 3 stage 9: 14 conditions; fix0: nonunit(1s); fix1: nonunit(1s); fix2: UNIT(1s)  (10.3s)
+maxlevel 3 stage 10: 20 conditions; fix0: nonunit(2s); fix1: UNIT(1s)  (13.5s)
+maxlevel 3 stage 11: 26 conditions; fix0: UNIT(3s)  (17.0s)
+## umbilic maxlevel 3, p=65521 (a0,g0,s0)=3,5,2
+maxlevel 3 stage 8: 8 conditions; fix0: nonunit(4s); fix1: nonunit(1s); fix2: nonunit(1s); fix3: UNIT(1s)  (7.2s)
+maxlevel 3 stage 9: 14 conditions; fix0: nonunit(1s); fix1: nonunit(1s); fix2: UNIT(1s)  (10.3s)
+maxlevel 3 stage 10: 20 conditions; fix0: nonunit(2s); fix1: UNIT(1s)  (13.5s)
+maxlevel 3 stage 11: 26 conditions; fix0: UNIT(3s)  (16.9s)
+## umbilic maxlevel 3, p=65521 (a0,g0,s0)=20,29,4
+maxlevel 3 stage 8: 8 conditions; fix0: nonunit(4s); fix1: nonunit(1s); fix2: nonunit(1s); fix3: UNIT(1s)  (7.2s)
+maxlevel 3 stage 9: 14 conditions; fix0: nonunit(1s); fix1: nonunit(1s); fix2: UNIT(1s)  (10.3s)
+maxlevel 3 stage 10: 20 conditions; fix0: nonunit(2s); fix1: UNIT(1s)  (13.5s)
+maxlevel 3 stage 11: 26 conditions; fix0: UNIT(3s)  (17.0s)
+## umbilic maxlevel 3, p=65521 (a0,g0,s0)=2,9,17
+maxlevel 3 stage 8: 8 conditions; fix0: nonunit(4s); fix1: nonunit(1s); fix2: nonunit(1s); fix3: UNIT(1s)  (7.2s)
+maxlevel 3 stage 9: 14 conditions; fix0: nonunit(1s); fix1: nonunit(1s); fix2: UNIT(1s)  (10.3s)
+maxlevel 3 stage 10: 20 conditions; fix0: nonunit(2s); fix1: UNIT(1s)  (13.5s)
+maxlevel 3 stage 11: 26 conditions; fix0: UNIT(3s)  (16.9s)
+## umbilic maxlevel 3, p=32009 (a0,g0,s0)=7,11,13
+maxlevel 3 stage 8: 8 conditions; fix0: nonunit(4s); fix1: nonunit(1s); fix2: nonunit(1s); fix3: UNIT(1s)  (7.2s)
+maxlevel 3 stage 9: 14 conditions; fix0: nonunit(1s); fix1: nonunit(1s); fix2: UNIT(1s)  (10.4s)
+maxlevel 3 stage 10: 20 conditions; fix0: nonunit(2s); fix1: UNIT(1s)  (13.6s)
+maxlevel 3 stage 11: 26 conditions; fix0: UNIT(3s)  (17.2s)
+## umbilic maxlevel 3, p=32009 (a0,g0,s0)=3,5,2
+maxlevel 3 stage 8: 8 conditions; fix0: nonunit(5s); fix1: nonunit(1s); fix2: nonunit(1s); fix3: UNIT(1s)  (8.2s)
+maxlevel 3 stage 9: 14 conditions; fix0: nonunit(1s); fix1: nonunit(1s); fix2: UNIT(1s)  (11.3s)
+maxlevel 3 stage 10: 20 conditions; fix0: nonunit(2s); fix1: UNIT(1s)  (14.5s)
+maxlevel 3 stage 11: 26 conditions; fix0: UNIT(3s)  (18.0s)
+## umbilic maxlevel 3, p=32009 (a0,g0,s0)=20,29,4
+maxlevel 3 stage 8: 8 conditions; fix0: nonunit(4s); fix1: nonunit(1s); fix2: nonunit(1s); fix3: UNIT(1s)  (7.2s)
+maxlevel 3 stage 9: 14 conditions; fix0: nonunit(1s); fix1: nonunit(1s); fix2: UNIT(1s)  (10.4s)
+maxlevel 3 stage 10: 20 conditions; fix0: nonunit(2s); fix1: UNIT(1s)  (13.6s)
+maxlevel 3 stage 11: 26 conditions; fix0: UNIT(4s)  (18.1s)
+## umbilic maxlevel 3, p=32009 (a0,g0,s0)=2,9,17
+maxlevel 3 stage 8: 8 conditions; fix0: nonunit(5s); fix1: nonunit(1s); fix2: nonunit(1s); fix3: UNIT(1s)  (8.3s)
+maxlevel 3 stage 9: 14 conditions; fix0: nonunit(1s); fix1: nonunit(1s); fix2: UNIT(1s)  (11.5s)
+maxlevel 3 stage 10: 20 conditions; fix0: nonunit(2s); fix1: UNIT(1s)  (14.7s)
+maxlevel 3 stage 11: 26 conditions; fix0: UNIT(3s)  (18.3s)
+## zero strain maxlevel 3 stage 11, p=65521 (h0,a0,g0)=6 20 29
+   base ideal: vars ['k1', 'h1', 'k2', 'h2', 'k3', 'k4', 'k5', 'k6', 'k7'] rc -11 59.1s unit=False basis 0
+   Rabinowitsch U_re: vars ['k1', 'h1', 'k2', 'h2', 'k3', 'k4', 'k5', 'k6', 'k7', 'tt'] rc -11 53.7s unit=False -> 
+   Rabinowitsch U_im: vars ['k1', 'h1', 'k2', 'h2', 'k3', 'k4', 'k5', 'k6', 'k7', 'tt'] rc -11 56.8s unit=False -> 
+## zero strain maxlevel 3 stage 11, p=65521 (h0,a0,g0)=3 7 11
+   base ideal: vars ['k1', 'h1', 'k2', 'h2', 'k3', 'k4', 'k5', 'k6', 'k7'] rc -11 50.7s unit=False basis 0
+   Rabinowitsch U_re: vars ['k1', 'h1', 'k2', 'h2', 'k3', 'k4', 'k5', 'k6', 'k7', 'tt'] rc -11 54.8s unit=False -> 
