@@ -154,3 +154,10 @@ solver on the known cubic-G unit input, and final artifact audit passed:
 `runs/cluster_generator_smoke.txt`, `cluster_solver_smoke.txt`,
 `final_audit.json`. This verifies packaging/transport, not the undecided
 higher-stage mathematics. All artifacts are below2MB.
+
+## Orchestrator submission confirmation
+
+At X36's final sync ORCH confirmed jobs29293939-43 for priority basic32003
+vyxx/vzxx and generator/solve chains basic65521,generic32003,alpha32003.
+`swarm/ORCH/cluster/JOBS.md` records16cores/64GB/3h. Outcomes pending.
+No exact-Q cubic-G lift launch was confirmed in this lane's record.

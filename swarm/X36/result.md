@@ -5,6 +5,10 @@ All local and subagent computations have ended.** No exact nonsymmetric
 quasisymmetric field, compact nested tori, universal nonexistence theorem,
 or infinite extension is claimed. Cluster inputs and standalone generators
 are prepared and requested through swarm/sw; X36 did not submit jobs.
+At the final sync the orchestrator confirmed submission of jobs29293939-43:
+basic B_p32003 target solves and generator/solve chains for basic65521,
+generic32003 and alpha32003. Outcomes are pending in
+`swarm/ORCH/cluster/JOBS.md`; these are not X36 local runs.
 
 The main theorem/evidence index is [theorem.md](theorem.md). Normalization:
 X32's (c,alpha,delta,d,c1,r,q), B0=e_z,dp0=e_x,C0=c!=0;
@@ -164,8 +168,10 @@ line derivatives and independent original-row verification instead.
 both primes/two targets; the alpha parameter line and a full five-parameter
 zero-strain chart at fixed C0=1; the cubic-G exact-Q lift and a parameter
 extension of the weaker cubic target. Inputs are already prepared or
-have clean-checkout generators. Jobs are requested through ASK, not
-reported submitted. The orchestrator controls MIT-cluster launches.
+have clean-checkout generators. The orchestrator confirmed the B_p jobs
+listed at the top after the final sync. Other requested jobs, including
+the exact-Q cubic-G lift, have no confirmed launch in this lane's record.
+The orchestrator controls MIT-cluster launches.
 
 `cluster/generate.py`, `cluster/solve.py` smoke tests passed. Modular
 coefficients are expanded and reduced before solver use. Input/output

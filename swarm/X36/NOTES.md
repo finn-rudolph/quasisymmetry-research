@@ -173,3 +173,8 @@ Q lift and analytic G-propagation open. Cluster handoff requested, notsubmitted.
 Next meaningful work: cluster basic B/cubic-Q jobs; broader isodynamic
 comparison or direct G propagation lemma, not another unjustified
 cylindrical classification. No further local run is planned.
+
+Final-sync bulletin update: ORCH confirmed B_p priority jobs29293939-43
+(basic32003 vyxx/vzxx; chainsbasic65521,generic32003,alpha32003), recorded
+in swarm/ORCH/cluster/JOBS.md. Outcomes pending. X36 has no local runs;
+Q cubic-G lift has no confirmed launch. result.md updated accordingly.
