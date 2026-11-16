@@ -2,9 +2,10 @@
 
 **STATUS (16 Nov, round 3):** routes assessed (Section 1). Proved (theorem.md, hand proofs + exact checks): Lemma N
 (Newton form), Theorem Q (symmetry orbits on parallel planes or concentric spheres => axisymmetric), Corollary Q1,
-Lemma F (finite trigonometric degree: constant leading frame), Theorem K2 (degree <= 2 => axisymmetric). General
-degree K: conjecture; float64 experiment `torus_ode.py` (per-torus system (E1), (E2)). R2 (global identities): no
-reverse inequality; reasons in Section 2. result.md written.
+Lemma F (finite trigonometric degree: constant leading frame), Theorem K2 (degree <= 2 => axisymmetric), Lemma T
+(two-harmonic families excluded by Newton's equation). General degree K: conjecture; the one-torus mechanism of K = 2
+fails at K = 3 (float64 experiment `torus_ode.py`, analysed exactly). R2 (global identities): no reverse inequality;
+reasons in Section 2. result.md written.
 
 **RESUME HERE:** Section 3 (work log) says what is running / next. Scripts: `swarm/M28/*.py`, run with
 `SW_MEM_GB=2 swarm/sw run M28 swarm/M28/<script>`.
@@ -169,3 +170,24 @@ raw material for a global argument, and to show where such an argument stops.
   three components of (B.grad)B = grad P. Planar case likewise (reduces to B_R P_R = B.grad(B_R^2 + B_phi^2)/2).
 - G7 added (first compatibility condition (C2) on one torus in Lagrangian form), checked on chi = a phi + z.
 - `run_torus.sh`: experiment chain K = 1, 2, 3 (LM, analytic Jacobian; logs runs/torus_ode_K*_*.txt).
+- Round 4 (experiment, CLAIM level). `torus_ode.py` rewritten with an analytic Jacobian (self-test 9e-9); chain 1
+  (`run_torus.sh`): K = 1 control 22/60 non-planar; K = 2: no non-planar jet (only straight-line jets, which fool the
+  normalised-torsion guard through round-off); K = 3: one non-planar jet, harmonics zeta {-3, 1}, z {+-2}, and one with
+  zeta {-3, -1}, z {+-1} (`torus_probe.py` prints the mode tables). Exact analysis: two-harmonic families
+  zeta = conj(a) w^-p + b1 w^q, z = h w^m + c.c., p + q = 2m: (E1), (E2) <=> b1' a' + h'^2 = 0,
+  q a' b1 + p b1' a + 2m h' h = 0, c const (1 free real function unless q = 0, where h/a is constant: planar).
+  So my conjectured mechanism ("(E1), (E2) force planar lines for all K >= 2") was WRONG for K = 3; corrected in
+  theorem.md Remark 2 and result.md. Lemma T: Newton's e3-equation z_tt = [zetabar, zeta]/2 has harmonics 0, +-(p+q)
+  only, so H_{m,tt} = 0 (or H_{m,t} = 0 from (E1) if m = |p+q|), z bounded => H_{m,t} = 0 => Corollary Q1 => H_m = 0.
+  Chain 2 (`run_torus2.sh`, rank guard 'rk'): see result.md Section 5.
+- Pitfalls met: pkill -f with a pattern that also matches the calling shell (use a script file); cut/tail buffer
+  output when redirected; scipy 'lm' with a finite-difference Jacobian counts iterations x (n+1) evaluations; JAX needs
+  more than 2 GB of virtual memory (bad_alloc under ulimit -v), so the Jacobian was coded by hand.
+- Chain 2 results (rank guard): K = 1: 15/40 non-planar; K = 2: 0/80 (best 1e-6); K = 3: 2/100, both the family
+  zeta {-3, 1}, z {+-2} (Lemma T). Logs runs/torus_ode_K*_rk.txt. FINAL: result.md, theorem.md complete.
+
+## RESUME HERE (if the lane is continued)
+1. K = 3 exactly: classify the solutions of (E1), (E2) at fixed psi (19 functions of t; `modes.py 3`, `torus_ode.py`
+   for numerical guidance), then exclude each family with Newton's equation as in Lemma T (supports of
+   zeta_tt = [zeta, z], z_tt = [zetabar, zeta]/2 are sum sets). 2. The one-torus system {(E1), (E2), (C2)} of G7:
+   spectral test for doubly periodic non-symmetric solutions. 3. Nothing is running; all logs are in runs/.
