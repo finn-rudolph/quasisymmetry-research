@@ -71,6 +71,7 @@ def main():
     ap.add_argument('--L', type=int, default=0)
     ap.add_argument('--out', default='')
     ap.add_argument('--umbilic', type=int, default=0)   # zerostrain only: also h = 0 identically (parameters a0, g0)
+    ap.add_argument('--e0', type=int, default=0)        # zerostrain only: also 8kh + g = 0 identically (parameters h0, a0)
     A = ap.parse_args()
     p = A.p
     assert p % 4 == 1, 'the prime must be 1 mod 4'
@@ -81,7 +82,7 @@ def main():
     elif A.mode == 'umbilic':
         names = ('a0', 'g0', 's0'); L = A.L or 9
     else:
-        names = ('a0', 'g0') if A.umbilic else ('h0', 'a0', 'g0'); L = A.L or 9
+        names = ('a0', 'g0') if A.umbilic else (('h0', 'a0') if A.e0 else ('h0', 'a0', 'g0')); L = A.L or 9
     default = {'h0': 5, 'a0': 7, 'g0': 11, 's0': 13}
     vals = dict(default)
     if A.pars:
@@ -129,10 +130,30 @@ def main():
             for j in range(L):
                 num['h%d' % j] = 0
             core = ['k1', 'g1', 'k2', 'g2', 'k3']
-        units = unit_list(sym, with_s=False, with_e=not A.umbilic)
+        units = unit_list(sym, with_s=False, with_e=not (A.umbilic or A.e0))
+        if A.e0:
+            core = [c for c in core if c[0] != 'g']
+            num.pop('g0', None)
         E = Eng2(p, L, num, sym, core, units, extra_vars=['tt', 'gd'], verbose=True)
         E.strain_zero = True
+        from math import comb
+
+        def set_g(j):
+            tot = E.zero
+            for i in range(j + 1):
+                tot = tot + E.val['k%d' % i] * E.val['h%d' % (j - i)] * comb(j, i)
+            E.val['g%d' % j] = tot * (p - 8)
+        if A.e0:
+            for j in range(0, 3):
+                set_g(j)
         for w in range(5, L + 1):
+            if A.e0 and w - 3 >= 3:
+                for nm in ('k%d' % (w - 3), 'h%d' % (w - 3)):
+                    if nm not in E.val:
+                        E.val[nm] = E.gen[nm]
+                        if nm not in E.pending:
+                            E.pending.append(nm)
+                set_g(w - 3)
             E.solve_stage(w)
             el = E.solve_core_linear()
             print('   after stage %d: eliminated %s; core %s; pending %s; %d conditions (%.1fs)' % (w, el, E.core, E.pending, len(E.conditions), time.time() - t0), flush=True)

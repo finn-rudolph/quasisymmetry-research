@@ -1,1 +1,4 @@
 == GEN umbilic a0,s0 7,11,13 65521 swarm/M25/runs/cl_umb_as_p65521
+conditions: 22, terms [178, 179, 261, 1258, 1260, 1104, 1260, 353, 1260, 1824, 4632, 4315, 4327, 4803, 4846, 1824, 4399, 5273, 5065, 5078, 5321, 5374]
+EXPORTED swarm/M25/runs/cl_umb_as_p65521.ms
+done in 101.2 s

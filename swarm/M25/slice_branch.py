@@ -22,6 +22,8 @@ ap.add_argument('--e0', type=int, default=0)
 ap.add_argument('--timeout', type=int, default=300)
 ap.add_argument('--tag', default='br')
 ap.add_argument('--quiet', type=int, default=1)
+ap.add_argument('--keep', type=int, default=0)   # only export the Rabinowitsch inputs (run msolve separately, outside ulimit)
+ap.add_argument('--maxlevel', type=int, default=10**6)
 A = ap.parse_args()
 p = A.p
 random.seed(A.seed)
@@ -45,6 +47,7 @@ desc = 'k0=1 h0=%d a0=%d g0=%d' % (h0, a0, g0) + ('' if A.strain0 else ' s0=%d' 
 print('branch slice [%s%s%s] p=%d %s' % ('s=0 ' if A.strain0 else '', 'h=0 ' if A.h0 else '', '8kh+g=0 ' if A.e0 else '', p, desc), flush=True)
 E = Eng(p, A.L, num, core, extra_vars=['tt'], verbose=not A.quiet)
 E.strain_zero = bool(A.strain0)
+E.max_level = A.maxlevel
 if not A.strain0:
     k1 = E.val['k1']
     E.val['a1'] = (E.c(4 * s0 - 4 * h0 + 4 * (1 + h0 * h0) * a0 + (1 + a0 * a0) * g0) - k1 * (2 * a0)) * pow(2, -1, p)
@@ -89,6 +92,8 @@ if A.strain0:
         cl = list(E.conditions) + [(0, U * tt - 1)]
         path = 'swarm/M25/runs/%s_%s_L%d.ms' % (A.tag, nm, A.L)
         vs = write_msolve(path, E, cl, p)
+        if A.keep:
+            print('   EXPORTED', path, 'vars', vs, flush=True); continue
         rc, dt, txt = run_msolve(path, timeout=A.timeout)
         tail = txt.strip().replace('\n', ' ')
         print('   RESULT %s in radical: %s (rc %d, %.1fs, %d vars)' % (nm, 'YES [1]' if tail.endswith('[1]:') and 'length of basis:      1 element' in tail else 'NO/UNDECIDED: ' + tail[-80:], rc, dt, len(vs)), flush=True)

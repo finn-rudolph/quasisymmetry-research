@@ -110,3 +110,21 @@ On {W != 0}: E <=> Delta chi = 0, T := det(grad F, grad G, grad H) = 0, D := det
   With (a0, g0) both symbolic: input generated (137 s, 9 variables, 1.2 MB per target); msolve running.
 - 03:00 theorem.md: Theorem L added (line form: (P_G) + (U) + (S) => Killing; proved implication). cluster/README.md,
   cluster/gen_line.py (tested on small cases: [1] as expected), slice_branch.py (branch slices), msrun.sh (msolve outside ulimit).
+- 03:00 ORCH: cluster ASK submitted: U3 (65521, 32009), G1 (s0 / h0 / a0 / g0 symbolic, --pars 5,7,11,13, L = 10), Z1 (g0 / h0 / a0
+  symbolic, --pars 6,20,29), Z3 (h0,a0,g0), G2 (a0,s0). Generators: 2 cores / 32 GB; msolve -g 2, 16 cores / 128 GB, no ulimit,
+  up to 24 h, preemptable. Answers will be messaged. ORCH also reports (other lanes' jobs): R(9) (h,r)-plane and B(9) axis
+  plane a = 0 have only complex exceptional points (4h^2 + k^2 = 0); X30 generic all-eta unit at two primes.
+- 03:00 Zero strain with 8kh + g = 0 along the line (slice_branch.py --strain0 1 --e0 1): both targets in the radical (5 variables,
+  0.1 s). With (h0, a0) symbolic the generator ran out of memory at stage 9 (3 GB): there R1 reads (5k^2+4h^2+ga-4k') U_re = 0,
+  not used by the engine as a pivot. gen_line.py has the options --umbilic 1 and --e0 1 for these two sub-branches.
+- 03:05 Sub-branch zero strain AND umbilic (s = 0, h = 0 on l): levels 1 and 3 ALONE give U in the radical at nominal stage 8
+  (slice_branch.py --strain0 1 --h0 1 --maxlevel 3 --L 8; not at stage 7). So this sub-branch can be done over Q with the small
+  symbolic polynomials: q_s0h0b.py eliminates g', g'', g''' with Z1 = S1|(h=0,s=0) and its derivatives (pivot (1+a^2) g) and
+  writes 8 polynomials (240-815 terms) in (k', k'', k''', k''''; a, g) for Singular over Q (Rabinowitsch for U_re = k^2 - k'
+  and U_im, saturation by a g (1+a^2)); running (runs/q_s0h0b.sing -> runs/q_s0h0b.txt). The symmetric solutions of this
+  sub-branch are X17's family chi = d phi + c asinh(z/R) (no free function: a is constant, g/k^2 a function of a).
+- 03:05 Dimension count for (P_G) (to state it correctly): at nominal stage 9 the generic slice system is 5 equations in 7 unknowns
+  (fibres of dimension 2 over the 4-dim parameter space); stage 10 adds the derivatives, and the fibre is empty for generic
+  parameters; the exceptional parameter set at stage 10 is expected to have codimension about 3 (a curve), so the pointwise
+  statement for ALL parameters should be made at nominal stage 11 (as X29 did), where it is expected to be empty.
+  1- and 2-parameter runs at stage 10 cannot see such a curve.
