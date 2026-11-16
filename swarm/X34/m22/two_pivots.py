@@ -25,14 +25,15 @@ assert all(min(m[1] for m in f.monoms())>=1 for f in ps)
 ps=[f/t for f in ps]
 sys.path.insert(0,'swarm/X13')
 from model import span_reduce,constant_eliminate
+from exact_reduce import eliminate
 ps=span_reduce(ps,C)
 print('QUOTIENT',len(ps),'eq',sum(len(f) for f in ps),'terms',flush=True)
 for i,f in enumerate(ps):
  if len(f)<45:print(i,str(f),flush=True)
-ps,x,n=constant_eliminate(ps,list(C.gens()),C,protected=[0,1])
+basis=list(ps);ps,x,trace=eliminate(ps,C);n=len(trace)
 print('AFTER_CONST',len(ps),'eq',sum(len(f) for f in ps),'terms','subs',n,flush=True)
 active=sorted({j for f in ps for j,e in enumerate(f.degrees()) if e})
-d=dict(source=str(S),source_sha256=hashlib.sha256(S.read_bytes()).hexdigest(),variables=names,active=[names[j] for j in active],equations=[str(f) for f in ps],prime=0,substitutions=[str(f) for f in x],guard='new k3v1 != 0',transforms=[[str(f) for f in sub],[str(f) for f in sub2],[str(f) for f in sub3]])
+d=dict(source=str(S),source_sha256=hashlib.sha256(S.read_bytes()).hexdigest(),variables=names,active=[names[j] for j in active],equations=[str(f) for f in ps],prime=0,substitutions=[str(f) for f in x],guard='new k3v1 != 0',basis=[str(f) for f in basis],elimination_trace=trace,transforms=[[str(f) for f in sub],[str(f) for f in sub2],[str(f) for f in sub3]])
 Path('swarm/X34/m22/two_pivots.json').write_text(json.dumps(d,indent=2))
 print('ACTIVE',d['active'],flush=True)
 # Do not run a solver: export a small standalone exact or modular ideal.

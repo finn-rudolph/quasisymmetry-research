@@ -32,7 +32,7 @@ while True:
     pivot=next((i for i,f in enumerate(new) if f.derivative(k)),None)
     rec={'direction':[str(z) for z in v],'coordinate':k,'pivot':pivot}
     if pivot is not None:
-        e=new[pivot];c=e.derivative(k).constant_coefficient();rhs=-(e-c*gens[k])/c
+        e=new[pivot];c=e.derivative(k).to_dict()[(0,)*len(names)];rhs=-(e-c*gens[k])/c
         sub2=list(gens);sub2[k]=rhs
         assert not e.compose(*sub2)
         fs=[f.compose(*sub2) for i,f in enumerate(new) if i!=pivot]

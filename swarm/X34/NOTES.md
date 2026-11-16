@@ -54,7 +54,12 @@ artifact below 2MB and record unsuccessful attempts explicitly.
   the nonzero-alpha branch reduce generic B(9) from46eq/9vars to14eq/6vars.
   This is a reduction only; exact unit step pending. `m22/reduction.md`.
 - X29: sorted-generator lift jobs for nine rational targets exported;
-  no new target certificate yet. Heavy pilot queued.
+  no new target certificate yet. Heavy modular a0 pilot active,180s cap,
+  log `runs/x29_a0_sorted_mod.txt`; delegate polls until ended. Exact-Q
+  cluster jobs and independent replay: `cluster/X29_README.md`.
+  Optional h0 CRT continuation reuses three modular identities and accepts
+  only an exact rational multiplication identity (support agreement alone
+  is insufficient); package `cluster/x29_crt_continue.py`.
 - X33 no-span generation halved the primitive coefficient bound to213
   bits. New exact directional-pivot reduction prepared: a rational vector
   v with v.grad(f_i) constant permits a polynomial coordinate change and

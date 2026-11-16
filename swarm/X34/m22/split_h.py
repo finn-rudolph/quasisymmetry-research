@@ -5,6 +5,7 @@ from fractions import Fraction
 from flint import fmpq_mpoly_ctx,fmpq_mpoly,fmpq
 sys.path.insert(0,'swarm/X13')
 from model import constant_eliminate,span_reduce
+from exact_reduce import eliminate
 D=json.loads(Path('swarm/X34/m22/two_pivots.json').read_text());names=D['variables'];C=fmpq_mpoly_ctx.get(names,ordering='degrevlex');es=[fmpq_mpoly(e,C) for e in D['equations']];u=C.gen(0);H=4*u-13
 
 def prim(f):
@@ -19,9 +20,9 @@ def strip(f):
  return prim(f)
 
 def save(tag,fs,steps):
- fs=[prim(f) for f in fs if f]; fs=span_reduce(fs,C);fs,x,n=constant_eliminate(fs,list(C.gens()),C,protected=[0,1]);fs=[prim(f) for f in fs if f]
+ fs=[prim(f) for f in fs if f]; fs=span_reduce(fs,C);basis=list(fs);fs,x,trace=eliminate(fs,C);n=len(trace);fs=[prim(f) for f in fs if f]
  active=sorted({j for f in fs for j,d in enumerate(f.degrees()) if d});vs=[names[j] for j in active][::-1]
- data=dict(variables=names,active=[names[j] for j in active],equations=[str(f) for f in fs],prime=0,steps=steps,substitutions=[str(f) for f in x],branch=tag)
+ data=dict(variables=names,active=[names[j] for j in active],equations=[str(f) for f in fs],prime=0,steps=steps,substitutions=[str(f) for f in x],branch=tag,basis=[str(f) for f in basis],elimination_trace=trace)
  Path(f'swarm/X34/m22/{tag}.json').write_text(json.dumps(data,indent=2))
  Path(f'swarm/X34/m22/{tag}.sing').write_text('ring r=0,('+','.join(vs)+'),dp;\nideal I='+',\n'.join(map(str,fs))+';\noption(redSB);ideal G=std(I);G;quit;\n')
  print(tag,'equations',len(fs),'active',data['active'],'terms',sum(len(f) for f in fs),'degrees',[int(f.total_degree()) for f in fs],flush=True)
