@@ -1,9 +1,11 @@
 # X32 exact invariant MHS pipeline audit
 
-Status: architecture audited; `symbol.py` implemented. The independent
-`pipeline_validate.py` audit is supplied for the root's sequential run.
-No existence or exclusion conclusion is made in this note. This helper
-performs no synchronization.
+Status: architecture audited; `symbol.py` implemented. Root ran the
+independent `pipeline_validate.py` audit successfully at both primes
+(about three seconds). All original rows and every top-symbol column
+matched at stages 3, 6 and 12; six modular specializations of the exact-Q
+generic Z6 chart passed. No existence or exclusion conclusion follows.
+This helper performs no synchronization.
 
 ## The recommended algebraic model
 
@@ -186,3 +188,42 @@ must be a nonzero rational or listed unit on that fiber, the source
 must retain all higher coefficients existentially, and the certificate
 must hash the precise supplied equations. A rational unit certificate
 on a further W=w fiber excludes only that third-jet fiber.
+
+## Saved-export solver and explicit guard selection
+
+`solve_export.py` postprocesses `mhs_model.py` metadata plus literal
+`.ms.partN` input and optional `.jetN.json.gz` reconstructed coefficients.
+It computes W by independently differentiating the saved low magnetic
+field and checks
+
+    W = 4*delta*(alpha*(2*delta+1)+Bz_yz_coefficient).
+
+The latter check is over the source coefficient field: modular integer
+representatives need not satisfy the normal-form identity literally
+over Q. It reconstructs normalized t from the saved low field, pressure
+and profile coefficients, rather than using placeholder parameter values.
+
+Use `--saturate rank` (or the flag alone) for W!=0; explicitly use
+`--saturate rank,strain` for W*t!=0. The zero-strain control is therefore
+never removed implicitly. A single fresh inverse variable imposes the
+product inverse equation. W already contains delta, so a separate delta
+inverse is unnecessary. No numerical value of W is fixed. For the free-r
+line (c,alpha,delta,d,c1,q)=(1,2,1,1,2,3), t=(7-r)/2 as requested.
+
+`--prime` may reduce a rational source or retain its modular
+characteristic; it cannot change an already modular source to another
+prime. Every emitted polynomial is expanded and coefficients are
+canonical residues before reaching msolve. The literal emitted input is
+reparsed and checked against the intended polynomials. Source, prepared
+input and solver output hashes are saved. Free low coordinates absent
+from the ideal are preserved as projection coordinates.
+
+`--export-only` creates a cluster-ready manifest and input chunks, prints
+each `EXPORTED` path, and makes no solver decision. Otherwise the script
+runs msolve with six threads and the inherited sw affinity/memory limits,
+with `--timeout` (default 60 seconds). Input, answer and diagnostics use
+anonymous seekable descriptors, then are saved in chunks below 1.4 MB.
+All persistent output remains within X32. A unit result requires return
+code zero, a complete expected output format with the matching field,
+and the literal leading basis `[1]`. Timeouts, native failures and
+unexpected outputs have explicit nondecision statuses.
