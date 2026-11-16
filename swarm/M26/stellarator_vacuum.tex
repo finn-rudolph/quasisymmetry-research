@@ -61,6 +61,7 @@ flux tori:\\ a conditional non-existence theorem, with complete proofs and an au
 \date{16 November 2026. Sources: lanes X10, X27, X29, M18, M22, M24, M25 of the repository (branch \texttt{swarm}).}
 
 \begin{document}
+\emergencystretch=4em
 
 \begin{abstract}
 A vacuum magnetic field is \emph{quasisymmetric} if its strength is invariant under a divergence-free vector field
@@ -1825,26 +1826,27 @@ solution (\texttt{t20}, \texttt{t32}).
 
 \subsection{Commands}
 From the repository root (branch \texttt{swarm}); \texttt{swarm/sw run <lane> <script>} runs the project Python.
-{\small
+{\footnotesize
 \begin{verbatim}
-# (P): X27's slice, X29's sweep
-taskset -c 0-3 msolve -g 1 -t 4 -f swarm/X27/runs/inv_loc_p32003_L11_msolve_p32003_slice0.ms -o out.txt
-swarm/sw run X29 swarm/X29/rational_exclusion_audit.py         # the exact-Q exclusion at (0,1,1,2,1)
+# (P): X27's slice, X29's exact-Q exclusion at (0,1,1,2,1)
+taskset -c 0-3 msolve -g 1 -t 4 -o out.txt \
+     -f swarm/X27/runs/inv_loc_p32003_L11_msolve_p32003_slice0.ms
+swarm/sw run X29 swarm/X29/rational_exclusion_audit.py
 # (B), (R*): M22 / M24
-swarm/sw run M22 swarm/M22/sweep_line.py 9 32003 chk 1,1,1,1    # B(9) on (1,1,1,1,-1)
-swarm/sw run M22 swarm/M22/wline_model.py --stage 9 --pars 1,1,1,1,1     # no jet with W = 0 on the line
-swarm/sw run M24 swarm/M24/rstar_sweep.py 9 32003 1 20 40       # (R*) on 83 second jets
+swarm/sw run M22 swarm/M22/sweep_line.py 9 32003 chk 1,1,1,1            # B(9) on (1,1,1,1,-1)
+swarm/sw run M22 swarm/M22/wline_model.py --stage 9 --pars 1,1,1,1,1    # no jet with W = 0 on the line
+swarm/sw run M24 swarm/M24/rstar_sweep.py 9 32003 1 20 40               # (R*) on 83 second jets
 # (P_G), (U), (S): M25
-swarm/sw run M25 swarm/M25/slice.py --L 10 --seed 1 --msfrom 10 # one generic slice
-swarm/sw run M25 swarm/M25/slice_h0.py --L 9 --seed 1           # umbilic line slice
-swarm/sw run M25 swarm/M25/slice_s0.py --L 9 --seed 1           # zero-strain slice
-# this audit
-swarm/sw run M26 swarm/M26/audit/up_guards.py --L 9 --p 65521   # guards of the job UP
-swarm/sw run M26 swarm/M26/audit/umbpt_slice.py --p 65521 --g0 10919 --out <dir>   # then msolve -g 2
-swarm/sw run M26 swarm/M26/audit/s0_sweep.py --prime 32003 --scratch <dir>          # (S0) on 14 slices
-swarm/sw run M26 swarm/M26/audit/s0_param.py --pars 1,1,1,1,-1 --free h,omega --prime 32003 \
-     --quiet --nopseudo --solve <dir>                                               # (S0), (h,r) free
-swarm/sw run M26 swarm/M26/audit/s0_analyse.py <dir>/s0par_*.ms                     # exceptional parameters
+swarm/sw run M25 swarm/M25/slice.py --L 10 --seed 1 --msfrom 10         # one generic slice
+swarm/sw run M25 swarm/M25/slice_h0.py --L 9 --seed 1                   # umbilic line slice
+swarm/sw run M25 swarm/M25/slice_s0.py --L 9 --seed 1                   # zero-strain slice
+# this audit (msolve inputs go to a scratch directory <dir>)
+swarm/sw run M26 swarm/M26/audit/up_guards.py --L 9 --p 65521           # guards of the job UP
+swarm/sw run M26 swarm/M26/audit/umbpt_slice.py --p 65521 --g0 10919 --out <dir>
+swarm/sw run M26 swarm/M26/audit/s0_sweep.py --prime 32003 --scratch <dir>      # (S0), 14 slices
+swarm/sw run M26 swarm/M26/audit/s0_param.py --pars 1,1,1,1,-1 --free h,omega \
+     --prime 32003 --quiet --nopseudo --solve <dir>                             # (S0), (h,r) free
+swarm/sw run M26 swarm/M26/audit/s0_analyse.py <dir>/s0par_*.ms         # exceptional parameters
 \end{verbatim}
 }
 \subsection{Files and hashes}
@@ -1866,7 +1868,7 @@ First 16 hexadecimal digits of the SHA-256 of the files quoted in Section~\ref{s
 2d2dd2096192e451  swarm/M22/runs/cert_batch_b_a0.txt
 2c552e0ce4f8a42a  swarm/M22/runs/sweep3_L9_p32003_seed1.txt
 cbe944f13cd729ba  swarm/M22/runs/sweep3_L9_p65521_seed1.txt
-329e0bdb3e863c83  swarm/M24/runs/rstar_sweep_L9_p32003_seed1.json   (same summary at p = 65521)
+329e0bdb3e863c83  swarm/M24/runs/rstar_sweep_L9_p32003_seed1.json  (and p65521)
 4e00a247e92186ac  swarm/M24/runs/rstar_batch_xxy.txt
 be0c145a703cfae9  swarm/M24/runs/rstar_h0_batch.txt
 688dbaa45ee824ad  swarm/M24/runs/a0_hI.txt
@@ -1874,7 +1876,7 @@ c202436c4146305b  swarm/M25/runs/sweep_generic_L10.txt
 e0c63e805f61b2b9  swarm/M25/runs/sweep_branches.txt
 21cbac6a2d19b898  swarm/M25/runs/sweep_umbpt.txt
 e02eb14bd974c1bf  swarm/X34/m22/h_zero.certificate.json
-f8f9089f72ec672a  X34's Q(k3v0) certificate.json (on the cluster, 13 GB, not in the repository)
+f8f9089f72ec672a  X34's Q(k3v0) certificate.json (cluster only, 13 GB)
 \end{verbatim}
 }
 
