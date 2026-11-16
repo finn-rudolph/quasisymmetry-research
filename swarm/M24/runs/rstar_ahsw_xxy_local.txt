@@ -1,0 +1,1 @@
+A1-type xxy (a,h,s,omega free, on Phi=0, cguard, monomial pivots), p=32003: rc 143 killed at 2753336 KB | answer: 

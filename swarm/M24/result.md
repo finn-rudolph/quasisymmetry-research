@@ -82,7 +82,8 @@ Evidence for (R*) (CLAIM level: exact mod p; exact over Q where stated):
 - Off the hypersurface otherwise: M22's results (40 second jets exact over Q; planes over small fields; cluster: the
   (h,r)-plane at a = k = t = 1 has only the complex exceptions 4h^2 + 1 = 0).
 - The four-parameter input (a, h, s, omega free; `--pseudo monomial`) generates locally in 6 minutes: 21 variables,
-  40 equations, 693126 terms, pivot guards h and s. NOT solved locally: cluster jobs A1, A2 (submitted).
+  40 equations, 693126 terms, pivot guards h and s. The on-hypersurface test on it was stopped locally at 2.75 GB
+  (no conclusion; `runs/rstar_ahsw_xxy_local.txt`): cluster jobs A1, A2 (submitted).
 - NOT done: (R*) with all four parameters free, and any characteristic-zero parametric certificate.
 
 ## 3. (B): status
