@@ -39,10 +39,10 @@ exported systems; they are not the separate necessary-only fallback.
 Both reduced models remain undecided: their bounded 180-second
 msolve runs at 32003, with pair caps 500 and 250 respectively, timed
 out without a completed basis. These are the recommended cluster jobs.
-One longer local retry of the broad model is currently pending with
-pair cap 100 and a 900-second solver limit, on the same F32003 ideal
-under the unchanged 4 GB cap. A pending run supplies no result; the
-final lane report must record its eventual status.
+A longer local retry of the broad model with pair cap 100 also timed
+out at 900.104 seconds, on the same F32003 ideal under the unchanged
+4 GB cap. Its saved status has return code 124 and no completed basis.
+All local X29 runs have ended; `swarm/X29/result.md` records the outcome.
 
 Separately, the exact-Q early-fixed-W source
 `swarm/X29/runs/restart_cert_h0_Wm2_Q_L10.json` has completed and gives

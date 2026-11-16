@@ -4,7 +4,8 @@ The failed Singular lifts do not exhaust tractable certificate routes.
 `restart_macaulay.py` constructs a degree-bounded linear Bezout problem
 directly from the exact Q h=0,W=-2 stage-ten model. Census is the default;
 the optional rank job is heavy and must occupy root's sole compute slot.
-The implementing helper has not run either mode.
+The root completed the controls, censuses and bounded rank tests;
+the actual outcomes are recorded at the end of this note.
 
 ## Exact linear-algebra question
 
@@ -106,3 +107,29 @@ The final command first repeats the small census and refuses dense work
 if its gate fails. No new equations, saturation or geometric assumptions
 are introduced. The original physical scope remains fixed second jet
 `(1,0,1,1,1)` with the additional **third-jet fiber W=-2**.
+
+## Completed outcomes
+
+Both artificial controls passed after native-integer serialization of
+FLINT exponents was fixed. The actual source degree histogram differs
+from the planning sketch above. Its D8 matrix has 5150 rows and 4717
+columns; at F32003 the ranks are 1999 and 2000 after adjoining 1.
+Its unreduced D9 matrix has 9619 rows and 11236 columns, exceeding the
+original gate. D10 exceeds the initial column cap.
+
+Exact quartic redundancy elimination, proved in
+`restart_h0_redundancy_proof.md`, leaves 14 generators with the same
+degree-bounded span. The resulting D9 matrix has 9619 rows and 4900
+columns and passes the original gate. It completed in 27.98 seconds,
+with ranks 4608 and 4609 over F32003. Thus neither tested support
+contains an identity at that prime. This is not a nonunit-ideal or Q
+conclusion. The reduced D10 estimate is 4.772 GB and no matrix was
+allocated. Actual D9 command:
+
+```sh
+SW_TIMEOUT=180 SW_MEM_GB=4 swarm/sw run X29 swarm/X29/restart_macaulay.py swarm/X29/runs/restart_h0_redundant_reduced.json --tag restart_h0_reduced_D9 --degrees 9 --rank-degree 9 --prime 32003 > swarm/X29/runs/restart_h0_reduced_D9_rank.txt 2>&1
+```
+
+A separate reduced-generator liftstd subsequently produced verified
+modular identities on a larger support. Its Q recovery remained
+inconclusive; see `result.md` and `runs/restart_h0_reduced_liftstd.json`.

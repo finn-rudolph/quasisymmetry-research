@@ -114,11 +114,33 @@ recommended external solver jobs in `cluster/README.md`.
   cleanup was rerun successfully against the final script. Degree ten
   was not allocated because its planning estimate fails the resource
   gate.
-* **A final modular `liftstd` probe on the equivalent 14-generator
-  reduced ideal is pending** at 32003 (root session 99673, 90-second
-  solver cap). This tests a new representation relative to the earlier
-  unsuccessful 22-generator lift attempts. No identity or rational
-  certificate is asserted from the pending run.
+* The modular `liftstd` probe on the equivalent 14-generator reduced
+  ideal **succeeded** at 32003 in approximately 70.7 seconds. Its 23126
+  multiplier terms satisfy a literal independently verified modular
+  Bezout identity. This is stronger certificate data for the already
+  known finite-field unit ideal, **not a rational certificate**. Saved
+  identity: `runs/restart_h0_reduced_liftstd_p32003.json` and its bounded
+  compressed multiplier files.
+* A census of that verified multiplier support stopped at its two-million
+  product cap after reaching 16759 monomial rows and 4827 columns; this
+  is a **partial census**, not the complete support size. Its already
+  approximately 5.823 GB planning estimate fails the local gate. No dense
+  fixed-support matrix was allocated. Record:
+  `runs/restart_cert_h0_reduced_support.json`.
+* The bounded low-memory CRT attempt **completed**. Both 1000000007 and
+  1000000009 produced verified 23126-term modular identities in about
+  77 seconds each, with unchanged support. The combined 75-bit modulus
+  did not reconstruct a rational identity. An all-coefficient diagnostic
+  found no unchanged rational candidates between prefixes: all candidates
+  reconstructed at 15 and 45 bits failed at the next prime. This is no
+  observed convergence, not a proof of impossibility. Records:
+  `runs/restart_h0_reduced_liftstd.json` and
+  `runs/restart_h0_crt_progress.json`.
+* The dense-support obstacle is stronger than the planning estimate:
+  23126 full support columns and at least 16759 rows require at least
+  3100549072 bytes for one native matrix, or 6201098144 bytes for the
+  existing matrix-plus-RREF path before overhead. No such allocation
+  was attempted under the 4 GB cap.
 
 ## Parser audit and cluster handoff
 
@@ -140,12 +162,11 @@ reduced inputs have been emitted and audited: generic-s is 7,560,056
 bytes in six chunks; the unsplit a=0 plane is 13,718,115 bytes in ten
 chunks. Their manifests and checksums are under `cluster/inputs/`.
 
-The longer broad-plane solver retry and both Macaulay rank tests have
-ended; the exact quartic-generator reduction is complete. The modular
-`liftstd` probe on the reduced 14-generator ideal is the only remaining
-running certificate experiment in this ledger. Its actual outcome must
-be recorded before the lane's final `result.md` is written; a modular
-identity alone would still need separate exact rational verification.
+All local runs have ended, including the extended broad-plane solve,
+both Macaulay ranks, the reduced-generator lifts and the CRT diagnostic.
+The lane closes at a documented computational impasse. `result.md`
+records the completed evidence and open questions; finite-prime
+identities alone do not settle Q.
 
 ## What remains open
 

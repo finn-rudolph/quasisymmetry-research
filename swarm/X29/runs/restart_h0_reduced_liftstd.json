@@ -14,22 +14,51 @@
   "status": "inconclusive_no_rational_certificate",
   "verified_characteristic_zero": false,
   "used_primes": [
-    32003
+    32003,
+    1000000007,
+    1000000009
   ],
   "events": [
     {
       "prime": 32003,
-      "method": "liftstd",
-      "returncode": 0,
-      "seconds": 70.70014214515686,
+      "reused": true,
       "verified": true,
-      "input_sha256": "8e1e6b5459f39bebdbeba6837920fa0fb412866f7907a154df2f33b614729e36",
       "terms": 23126,
       "modulus_bits": 15,
       "support_changes": 23126
+    },
+    {
+      "prime": 1000000007,
+      "method": "liftstd",
+      "returncode": 0,
+      "seconds": 76.1273741722107,
+      "verified": true,
+      "input_sha256": "8e1e6b5459f39bebdbeba6837920fa0fb412866f7907a154df2f33b614729e36",
+      "terms": 23126,
+      "modulus_bits": 45,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 0
+      }
+    },
+    {
+      "prime": 1000000009,
+      "method": "liftstd",
+      "returncode": 0,
+      "seconds": 76.96836018562317,
+      "verified": true,
+      "input_sha256": "8e1e6b5459f39bebdbeba6837920fa0fb412866f7907a154df2f33b614729e36",
+      "terms": 23126,
+      "modulus_bits": 75,
+      "support_changes": 0,
+      "rational_attempt": {
+        "all_coefficients_reconstructed": false,
+        "reconstructed_before_failure": 4
+      }
     }
   ],
   "caution": "Nonunique modular lifts may vary. Only an exact Q identity is accepted.",
-  "seconds": 70.98708295822144,
-  "crt_modulus_bits": 15
+  "seconds": 153.87278604507446,
+  "crt_modulus_bits": 75
 }

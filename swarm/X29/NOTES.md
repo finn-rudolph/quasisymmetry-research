@@ -1,12 +1,17 @@
 # X29 working memory
 
-Status: active, final bounded parameter experiments and certificate audit.
+Status: FINISHED LOCALLY at a documented computational impasse, evening
+15 November 2026. All X29 runs have ended. Final report: result.md.
 Established: exact-Q stage10 exclusion at (0,1,1,2,1); real analytic
 Killing continuations on the complete s=0 second-jet stratum; a rational
 smooth local19-dimensional L11 point on (1,1,1,1,-1). Seven generic
 fixed slices and one a=0 parameter line are unit at two finite primes.
 Open: the full nonzero-strain locus, h=0 slice, and broader parameter
-charts. Current process and next steps are recorded at the end below.
+charts. Completed parameter artifacts and solver/certificate limits are
+recorded in result.md; concrete follow-up is a new sparse certificate
+method or the prepared larger-allocation solver jobs. No external job
+was submitted. The chronology below is historical; the final entry
+records the closed state.
 
 Read protocol, search brief, mission, referee M18/X27, all requested X27
 files. The X27 fixed slice is excluded only over F32003/F32009. Its
@@ -482,3 +487,49 @@ restart_h0_reduced_liftstd.json and_p32003.json/chunked multipliers.
 This is finite-field evidence ONLY, notQ. Exact14gen reduction was useful.
 Next bounded support census before any rank/dual allocation; likely too
 large but measure explicitly. SourceSHA8e1e6b5459f39bebdbeba6837920fa0fb412866f7907a154df2f33b614729e36.
+
+Support census session74202 ENDED: gate FAIL before complete support,
+already16759rows/4827columns at2,000,072products, conservative peak
+estimate5.823GB. No dense rank/dual allocated. This blocks the existing
+fixed-support rational-dual route under4GB, not algebraic existence.
+There is one remaining low-memory option using the new modular identity:
+CRT reconstruction of repeat liftstd multipliers. Try two large primes,
+120s each, retaining old32003 lift; accept ONLY literalQidentity. This
+new option depends on the verified reduced representation, so it was not
+available after the earlier failedlifts. Nonunique/unstable multipliers
+may prevent recovery. Bounded total250s, wrapper270s/4GB, serial.
+
+Independent feasibility review strengthens the dense-stop conclusion:
+full modularsupport has23126columns, partialQsupport already16759rows.
+Thus one native matrix needs at least3,100,549,072bytes; the existing
+A+RREF path needs at least6,201,098,144bytes before overhead. It cannot
+fit4GB. No verified support trimming is known; D9negative prevents
+simplydiscardinghighdegree terms. SparseCRT is the appropriate remaining
+existingtool. Helper confirms samegeneratororder/method/tag and prior
+prime inclusion are needed; active21252 command satisfies these.
+
+FINAL CLOSED STATE (15 Nov evening). CRT session21252 ENDED153.87s;
+both newlargeprimes completed in76.13/76.97s with literal verified
+23126-term modularidentities and0supportchanges. Combinedmodulus75bits,
+noQidentity. Full-coefficient diagnostic ENDED0.48s: all23126coordinates
+scanned at15/45/75bits. ZERO candidates unchanged at either transition;
+all14061 candidates from15bits and all14082 from45bits failnextprime.
+At75bits9175coefficients do not reconstruct. This is no observed
+convergence, not proofthat moreprimes/canonicalnormalization cannotwork.
+No tractable next existinglocalmethod is identified; dense recovery has
+strict6.20GB two-matrixlowerbound above4GBcap. Further methods/allocations
+are explicitlyopen. All longruns and childcompute haveended.
+
+result.md WRITTEN: exactacceptedQfixedslice, complete real s0projection,
+rationalL11point, finiteprimeCLAIMs withW=-2umbilic scope correction,
+completedparametermodels butundecidedloci, exactreductions, alltimeouts,
+modularidentity/negativebounded-support/CRTdata,28inputparseraudit and
+preparedclusterjobs. theorem/reproduce/ledger aligned. Finalfilesizeaudit
+findsno artifact over2MB. Finalindependentscopereview then swsyncandstop.
+
+Final independent read-only review PASSED with no blockers: exactguards,
+CRT diagnostic,6.20GB memorylowerbound, broadtimeoutstatus, finite-field
+vsQ scope and localpartialstoppingstate all match evidence. Corrected
+stale pending language in clusterREADME and Macaulaynote; reproducibility
+commands nowinclude finalreduction/support/CRTdiagnostics. Allrunsclosed.
+Final swsync follows; no furtherlocal experiments are queued.

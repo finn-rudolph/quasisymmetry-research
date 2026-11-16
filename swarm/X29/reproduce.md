@@ -187,3 +187,22 @@ linear-algebra route, including artificial controls, resource gates,
 and degree-support interpretation, is documented in
 `restart_macaulay.md`. Read the saved outcome before inferring anything
 from the availability of those commands.
+
+Final umbilic reduction and saved-data diagnostics (all serial):
+
+```sh
+SW_TIMEOUT=20 SW_MEM_GB=1 swarm/sw run X29 swarm/X29/restart_h0_redundancy.py --tag restart_h0_redundant_reduced > swarm/X29/runs/restart_h0_redundant_reduced_verify.txt 2>&1
+SW_TIMEOUT=30 SW_MEM_GB=1 swarm/sw run X29 swarm/X29/restart_cert_support.py swarm/X29/runs/restart_h0_reduced_liftstd.json --tag restart_cert_h0_reduced_support > swarm/X29/runs/restart_cert_h0_reduced_support.txt 2>&1
+SW_TIMEOUT=30 SW_MEM_GB=1 swarm/sw run X29 swarm/X29/restart_h0_crt_progress.py > swarm/X29/runs/restart_h0_crt_progress.txt 2>&1
+```
+
+The final modular lift/CRT run used the same tag and generator ordering
+throughout, reusing saved verified identities when present:
+
+```sh
+SW_TIMEOUT=270 SW_MEM_GB=4 swarm/sw run X29 swarm/X29/modular_bezout.py swarm/X29/runs/restart_h0_redundant_reduced.json --tag restart_h0_reduced_liftstd --primes 32003,1000000007,1000000009 --per-prime-seconds 120 --total-seconds 250 --method liftstd > swarm/X29/runs/restart_h0_reduced_liftstd_crt_driver.txt 2>&1
+```
+
+The saved outcome verifies all three modular identities but no Q
+identity. The support census is partial and rejects dense allocation.
+All runs ended before `result.md` was finalized.

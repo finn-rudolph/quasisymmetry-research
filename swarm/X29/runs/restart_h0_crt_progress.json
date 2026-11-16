@@ -1,0 +1,1217 @@
+{
+  "source_manifest": "swarm/X29/runs/restart_h0_reduced_liftstd.json",
+  "input_sha256": "8e1e6b5459f39bebdbeba6837920fa0fb412866f7907a154df2f33b614729e36",
+  "source_Q_model": "swarm/X29/runs/restart_h0_redundant_reduced.json",
+  "names": [
+    "k5v4",
+    "k4v4",
+    "k4v2",
+    "k4v1",
+    "k3v3",
+    "k3v2",
+    "k3v1"
+  ],
+  "input_degrees": [
+    9,
+    9,
+    8,
+    7,
+    7,
+    7,
+    6,
+    6,
+    6,
+    5,
+    5,
+    5,
+    3,
+    3
+  ],
+  "primes": [
+    32003,
+    1000000007,
+    1000000009
+  ],
+  "proposed_next_prime_checks": [
+    {
+      "value": 1000000021,
+      "flint_is_prime": true,
+      "within_signed_31_bit": true,
+      "already_used": false
+    },
+    {
+      "value": 1000000033,
+      "flint_is_prime": true,
+      "within_signed_31_bit": true,
+      "already_used": false
+    },
+    {
+      "value": 1000000087,
+      "flint_is_prime": true,
+      "within_signed_31_bit": true,
+      "already_used": false
+    },
+    {
+      "value": 1000000093,
+      "flint_is_prime": true,
+      "within_signed_31_bit": true,
+      "already_used": false
+    }
+  ],
+  "prime_profiles": [
+    {
+      "prime": 32003,
+      "modular_manifest": "swarm/X29/runs/restart_h0_reduced_liftstd_p32003.json",
+      "modular_manifest_sha256": "c312c5f4f2113d92317b585080b3a40dd4f5a0368f6ed70c41e3b64838c101de",
+      "total_multiplier_terms": 23126,
+      "support_changes_vs_first": 0,
+      "support_changes_vs_previous": 0,
+      "per_multiplier_support_changes_vs_first": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "per_multiplier_support_changes_vs_previous": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "multiplier_degree_profiles": [
+        {
+          "multiplier": 1,
+          "terms": 90,
+          "minimum_degree": 0,
+          "maximum_degree": 3,
+          "degree_histogram": {
+            "0": 1,
+            "1": 7,
+            "2": 27,
+            "3": 55
+          },
+          "maximum_product_degree": 12
+        },
+        {
+          "multiplier": 2,
+          "terms": 90,
+          "minimum_degree": 0,
+          "maximum_degree": 3,
+          "degree_histogram": {
+            "0": 1,
+            "1": 7,
+            "2": 27,
+            "3": 55
+          },
+          "maximum_product_degree": 12
+        },
+        {
+          "multiplier": 3,
+          "terms": 364,
+          "minimum_degree": 0,
+          "maximum_degree": 5,
+          "degree_histogram": {
+            "0": 1,
+            "1": 7,
+            "2": 27,
+            "3": 70,
+            "4": 137,
+            "5": 122
+          },
+          "maximum_product_degree": 13
+        },
+        {
+          "multiplier": 4,
+          "terms": 780,
+          "minimum_degree": 0,
+          "maximum_degree": 6,
+          "degree_histogram": {
+            "0": 1,
+            "1": 7,
+            "2": 28,
+            "3": 80,
+            "4": 163,
+            "5": 264,
+            "6": 237
+          },
+          "maximum_product_degree": 13
+        },
+        {
+          "multiplier": 5,
+          "terms": 780,
+          "minimum_degree": 0,
+          "maximum_degree": 6,
+          "degree_histogram": {
+            "0": 1,
+            "1": 7,
+            "2": 28,
+            "3": 80,
+            "4": 163,
+            "5": 264,
+            "6": 237
+          },
+          "maximum_product_degree": 13
+        },
+        {
+          "multiplier": 6,
+          "terms": 788,
+          "minimum_degree": 0,
+          "maximum_degree": 6,
+          "degree_histogram": {
+            "0": 1,
+            "1": 7,
+            "2": 28,
+            "3": 80,
+            "4": 163,
+            "5": 267,
+            "6": 242
+          },
+          "maximum_product_degree": 13
+        },
+        {
+          "multiplier": 7,
+          "terms": 978,
+          "minimum_degree": 0,
+          "maximum_degree": 7,
+          "degree_histogram": {
+            "0": 1,
+            "1": 7,
+            "2": 28,
+            "3": 80,
+            "4": 163,
+            "5": 267,
+            "6": 276,
+            "7": 156
+          },
+          "maximum_product_degree": 13
+        },
+        {
+          "multiplier": 8,
+          "terms": 0,
+          "minimum_degree": null,
+          "maximum_degree": null,
+          "degree_histogram": {},
+          "maximum_product_degree": null
+        },
+        {
+          "multiplier": 9,
+          "terms": 1336,
+          "minimum_degree": 0,
+          "maximum_degree": 7,
+          "degree_histogram": {
+            "0": 1,
+            "1": 7,
+            "2": 28,
+            "3": 80,
+            "4": 177,
+            "5": 317,
+            "6": 404,
+            "7": 322
+          },
+          "maximum_product_degree": 13
+        },
+        {
+          "multiplier": 10,
+          "terms": 2256,
+          "minimum_degree": 0,
+          "maximum_degree": 8,
+          "degree_histogram": {
+            "0": 1,
+            "1": 7,
+            "2": 28,
+            "3": 83,
+            "4": 197,
+            "5": 370,
+            "6": 564,
+            "7": 575,
+            "8": 431
+          },
+          "maximum_product_degree": 13
+        },
+        {
+          "multiplier": 11,
+          "terms": 2256,
+          "minimum_degree": 0,
+          "maximum_degree": 8,
+          "degree_histogram": {
+            "0": 1,
+            "1": 7,
+            "2": 28,
+            "3": 83,
+            "4": 197,
+            "5": 370,
+            "6": 564,
+            "7": 575,
+            "8": 431
+          },
+          "maximum_product_degree": 13
+        },
+        {
+          "multiplier": 12,
+          "terms": 2256,
+          "minimum_degree": 0,
+          "maximum_degree": 8,
+          "degree_histogram": {
+            "0": 1,
+            "1": 7,
+            "2": 28,
+            "3": 83,
+            "4": 197,
+            "5": 370,
+            "6": 564,
+            "7": 575,
+            "8": 431
+          },
+          "maximum_product_degree": 13
+        },
+        {
+          "multiplier": 13,
+          "terms": 5576,
+          "minimum_degree": 0,
+          "maximum_degree": 10,
+          "degree_histogram": {
+            "0": 1,
+            "1": 7,
+            "2": 28,
+            "3": 84,
+            "4": 206,
+            "5": 430,
+            "6": 755,
+            "7": 1146,
+            "8": 1238,
+            "9": 1005,
+            "10": 676
+          },
+          "maximum_product_degree": 13
+        },
+        {
+          "multiplier": 14,
+          "terms": 5576,
+          "minimum_degree": 0,
+          "maximum_degree": 10,
+          "degree_histogram": {
+            "0": 1,
+            "1": 7,
+            "2": 28,
+            "3": 84,
+            "4": 206,
+            "5": 430,
+            "6": 755,
+            "7": 1146,
+            "8": 1238,
+            "9": 1005,
+            "10": 676
+          },
+          "maximum_product_degree": 13
+        }
+      ]
+    },
+    {
+      "prime": 1000000007,
+      "modular_manifest": "swarm/X29/runs/restart_h0_reduced_liftstd_p1000000007.json",
+      "modular_manifest_sha256": "6c75d715d0826ecf9cacce2259c4c02b6498fbdbf09b96a6789158588f00d87b",
+      "total_multiplier_terms": 23126,
+      "support_changes_vs_first": 0,
+      "support_changes_vs_previous": 0,
+      "per_multiplier_support_changes_vs_first": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "per_multiplier_support_changes_vs_previous": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "multiplier_degree_profiles": [
+        {
+          "multiplier": 1,
+          "terms": 90,
+          "minimum_degree": 0,
+          "maximum_degree": 3,
+          "degree_histogram": {
+            "0": 1,
+            "1": 7,
+            "2": 27,
+            "3": 55
+          },
+          "maximum_product_degree": 12
+        },
+        {
+          "multiplier": 2,
+          "terms": 90,
+          "minimum_degree": 0,
+          "maximum_degree": 3,
+          "degree_histogram": {
+            "0": 1,
+            "1": 7,
+            "2": 27,
+            "3": 55
+          },
+          "maximum_product_degree": 12
+        },
+        {
+          "multiplier": 3,
+          "terms": 364,
+          "minimum_degree": 0,
+          "maximum_degree": 5,
+          "degree_histogram": {
+            "0": 1,
+            "1": 7,
+            "2": 27,
+            "3": 70,
+            "4": 137,
+            "5": 122
+          },
+          "maximum_product_degree": 13
+        },
+        {
+          "multiplier": 4,
+          "terms": 780,
+          "minimum_degree": 0,
+          "maximum_degree": 6,
+          "degree_histogram": {
+            "0": 1,
+            "1": 7,
+            "2": 28,
+            "3": 80,
+            "4": 163,
+            "5": 264,
+            "6": 237
+          },
+          "maximum_product_degree": 13
+        },
+        {
+          "multiplier": 5,
+          "terms": 780,
+          "minimum_degree": 0,
+          "maximum_degree": 6,
+          "degree_histogram": {
+            "0": 1,
+            "1": 7,
+            "2": 28,
+            "3": 80,
+            "4": 163,
+            "5": 264,
+            "6": 237
+          },
+          "maximum_product_degree": 13
+        },
+        {
+          "multiplier": 6,
+          "terms": 788,
+          "minimum_degree": 0,
+          "maximum_degree": 6,
+          "degree_histogram": {
+            "0": 1,
+            "1": 7,
+            "2": 28,
+            "3": 80,
+            "4": 163,
+            "5": 267,
+            "6": 242
+          },
+          "maximum_product_degree": 13
+        },
+        {
+          "multiplier": 7,
+          "terms": 978,
+          "minimum_degree": 0,
+          "maximum_degree": 7,
+          "degree_histogram": {
+            "0": 1,
+            "1": 7,
+            "2": 28,
+            "3": 80,
+            "4": 163,
+            "5": 267,
+            "6": 276,
+            "7": 156
+          },
+          "maximum_product_degree": 13
+        },
+        {
+          "multiplier": 8,
+          "terms": 0,
+          "minimum_degree": null,
+          "maximum_degree": null,
+          "degree_histogram": {},
+          "maximum_product_degree": null
+        },
+        {
+          "multiplier": 9,
+          "terms": 1336,
+          "minimum_degree": 0,
+          "maximum_degree": 7,
+          "degree_histogram": {
+            "0": 1,
+            "1": 7,
+            "2": 28,
+            "3": 80,
+            "4": 177,
+            "5": 317,
+            "6": 404,
+            "7": 322
+          },
+          "maximum_product_degree": 13
+        },
+        {
+          "multiplier": 10,
+          "terms": 2256,
+          "minimum_degree": 0,
+          "maximum_degree": 8,
+          "degree_histogram": {
+            "0": 1,
+            "1": 7,
+            "2": 28,
+            "3": 83,
+            "4": 197,
+            "5": 370,
+            "6": 564,
+            "7": 575,
+            "8": 431
+          },
+          "maximum_product_degree": 13
+        },
+        {
+          "multiplier": 11,
+          "terms": 2256,
+          "minimum_degree": 0,
+          "maximum_degree": 8,
+          "degree_histogram": {
+            "0": 1,
+            "1": 7,
+            "2": 28,
+            "3": 83,
+            "4": 197,
+            "5": 370,
+            "6": 564,
+            "7": 575,
+            "8": 431
+          },
+          "maximum_product_degree": 13
+        },
+        {
+          "multiplier": 12,
+          "terms": 2256,
+          "minimum_degree": 0,
+          "maximum_degree": 8,
+          "degree_histogram": {
+            "0": 1,
+            "1": 7,
+            "2": 28,
+            "3": 83,
+            "4": 197,
+            "5": 370,
+            "6": 564,
+            "7": 575,
+            "8": 431
+          },
+          "maximum_product_degree": 13
+        },
+        {
+          "multiplier": 13,
+          "terms": 5576,
+          "minimum_degree": 0,
+          "maximum_degree": 10,
+          "degree_histogram": {
+            "0": 1,
+            "1": 7,
+            "2": 28,
+            "3": 84,
+            "4": 206,
+            "5": 430,
+            "6": 755,
+            "7": 1146,
+            "8": 1238,
+            "9": 1005,
+            "10": 676
+          },
+          "maximum_product_degree": 13
+        },
+        {
+          "multiplier": 14,
+          "terms": 5576,
+          "minimum_degree": 0,
+          "maximum_degree": 10,
+          "degree_histogram": {
+            "0": 1,
+            "1": 7,
+            "2": 28,
+            "3": 84,
+            "4": 206,
+            "5": 430,
+            "6": 755,
+            "7": 1146,
+            "8": 1238,
+            "9": 1005,
+            "10": 676
+          },
+          "maximum_product_degree": 13
+        }
+      ]
+    },
+    {
+      "prime": 1000000009,
+      "modular_manifest": "swarm/X29/runs/restart_h0_reduced_liftstd_p1000000009.json",
+      "modular_manifest_sha256": "be9fd315d643f7b930206b32f1638b628fd0e2296f5c42c8bec72815926f934d",
+      "total_multiplier_terms": 23126,
+      "support_changes_vs_first": 0,
+      "support_changes_vs_previous": 0,
+      "per_multiplier_support_changes_vs_first": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "per_multiplier_support_changes_vs_previous": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "multiplier_degree_profiles": [
+        {
+          "multiplier": 1,
+          "terms": 90,
+          "minimum_degree": 0,
+          "maximum_degree": 3,
+          "degree_histogram": {
+            "0": 1,
+            "1": 7,
+            "2": 27,
+            "3": 55
+          },
+          "maximum_product_degree": 12
+        },
+        {
+          "multiplier": 2,
+          "terms": 90,
+          "minimum_degree": 0,
+          "maximum_degree": 3,
+          "degree_histogram": {
+            "0": 1,
+            "1": 7,
+            "2": 27,
+            "3": 55
+          },
+          "maximum_product_degree": 12
+        },
+        {
+          "multiplier": 3,
+          "terms": 364,
+          "minimum_degree": 0,
+          "maximum_degree": 5,
+          "degree_histogram": {
+            "0": 1,
+            "1": 7,
+            "2": 27,
+            "3": 70,
+            "4": 137,
+            "5": 122
+          },
+          "maximum_product_degree": 13
+        },
+        {
+          "multiplier": 4,
+          "terms": 780,
+          "minimum_degree": 0,
+          "maximum_degree": 6,
+          "degree_histogram": {
+            "0": 1,
+            "1": 7,
+            "2": 28,
+            "3": 80,
+            "4": 163,
+            "5": 264,
+            "6": 237
+          },
+          "maximum_product_degree": 13
+        },
+        {
+          "multiplier": 5,
+          "terms": 780,
+          "minimum_degree": 0,
+          "maximum_degree": 6,
+          "degree_histogram": {
+            "0": 1,
+            "1": 7,
+            "2": 28,
+            "3": 80,
+            "4": 163,
+            "5": 264,
+            "6": 237
+          },
+          "maximum_product_degree": 13
+        },
+        {
+          "multiplier": 6,
+          "terms": 788,
+          "minimum_degree": 0,
+          "maximum_degree": 6,
+          "degree_histogram": {
+            "0": 1,
+            "1": 7,
+            "2": 28,
+            "3": 80,
+            "4": 163,
+            "5": 267,
+            "6": 242
+          },
+          "maximum_product_degree": 13
+        },
+        {
+          "multiplier": 7,
+          "terms": 978,
+          "minimum_degree": 0,
+          "maximum_degree": 7,
+          "degree_histogram": {
+            "0": 1,
+            "1": 7,
+            "2": 28,
+            "3": 80,
+            "4": 163,
+            "5": 267,
+            "6": 276,
+            "7": 156
+          },
+          "maximum_product_degree": 13
+        },
+        {
+          "multiplier": 8,
+          "terms": 0,
+          "minimum_degree": null,
+          "maximum_degree": null,
+          "degree_histogram": {},
+          "maximum_product_degree": null
+        },
+        {
+          "multiplier": 9,
+          "terms": 1336,
+          "minimum_degree": 0,
+          "maximum_degree": 7,
+          "degree_histogram": {
+            "0": 1,
+            "1": 7,
+            "2": 28,
+            "3": 80,
+            "4": 177,
+            "5": 317,
+            "6": 404,
+            "7": 322
+          },
+          "maximum_product_degree": 13
+        },
+        {
+          "multiplier": 10,
+          "terms": 2256,
+          "minimum_degree": 0,
+          "maximum_degree": 8,
+          "degree_histogram": {
+            "0": 1,
+            "1": 7,
+            "2": 28,
+            "3": 83,
+            "4": 197,
+            "5": 370,
+            "6": 564,
+            "7": 575,
+            "8": 431
+          },
+          "maximum_product_degree": 13
+        },
+        {
+          "multiplier": 11,
+          "terms": 2256,
+          "minimum_degree": 0,
+          "maximum_degree": 8,
+          "degree_histogram": {
+            "0": 1,
+            "1": 7,
+            "2": 28,
+            "3": 83,
+            "4": 197,
+            "5": 370,
+            "6": 564,
+            "7": 575,
+            "8": 431
+          },
+          "maximum_product_degree": 13
+        },
+        {
+          "multiplier": 12,
+          "terms": 2256,
+          "minimum_degree": 0,
+          "maximum_degree": 8,
+          "degree_histogram": {
+            "0": 1,
+            "1": 7,
+            "2": 28,
+            "3": 83,
+            "4": 197,
+            "5": 370,
+            "6": 564,
+            "7": 575,
+            "8": 431
+          },
+          "maximum_product_degree": 13
+        },
+        {
+          "multiplier": 13,
+          "terms": 5576,
+          "minimum_degree": 0,
+          "maximum_degree": 10,
+          "degree_histogram": {
+            "0": 1,
+            "1": 7,
+            "2": 28,
+            "3": 84,
+            "4": 206,
+            "5": 430,
+            "6": 755,
+            "7": 1146,
+            "8": 1238,
+            "9": 1005,
+            "10": 676
+          },
+          "maximum_product_degree": 13
+        },
+        {
+          "multiplier": 14,
+          "terms": 5576,
+          "minimum_degree": 0,
+          "maximum_degree": 10,
+          "degree_histogram": {
+            "0": 1,
+            "1": 7,
+            "2": 28,
+            "3": 84,
+            "4": 206,
+            "5": 430,
+            "6": 755,
+            "7": 1146,
+            "8": 1238,
+            "9": 1005,
+            "10": 676
+          },
+          "maximum_product_degree": 13
+        }
+      ]
+    }
+  ],
+  "CRT_prefixes": [
+    {
+      "prime_just_added": 32003,
+      "prefix_primes": [
+        32003
+      ],
+      "modulus_bits": 15,
+      "all_coefficient_coordinates_scanned": 23126,
+      "reconstructed": 14061,
+      "not_reconstructed": 9065,
+      "all_coefficients_reconstructable": false,
+      "comparisons_with_previous_prefix": {},
+      "previous_prefix_candidates_tested_at_new_prime": {},
+      "reconstructed_max_height_bits": 7,
+      "reconstructed_height_bit_histogram": {
+        "1": 2,
+        "2": 8,
+        "3": 41,
+        "4": 175,
+        "5": 739,
+        "6": 2629,
+        "7": 10467
+      },
+      "reconstructed_by_multiplier": [
+        {
+          "multiplier": 1,
+          "union_support_terms": 90,
+          "reconstructed": 47,
+          "not_reconstructed": 43
+        },
+        {
+          "multiplier": 2,
+          "union_support_terms": 90,
+          "reconstructed": 54,
+          "not_reconstructed": 36
+        },
+        {
+          "multiplier": 3,
+          "union_support_terms": 364,
+          "reconstructed": 211,
+          "not_reconstructed": 153
+        },
+        {
+          "multiplier": 4,
+          "union_support_terms": 780,
+          "reconstructed": 476,
+          "not_reconstructed": 304
+        },
+        {
+          "multiplier": 5,
+          "union_support_terms": 780,
+          "reconstructed": 464,
+          "not_reconstructed": 316
+        },
+        {
+          "multiplier": 6,
+          "union_support_terms": 788,
+          "reconstructed": 491,
+          "not_reconstructed": 297
+        },
+        {
+          "multiplier": 7,
+          "union_support_terms": 978,
+          "reconstructed": 584,
+          "not_reconstructed": 394
+        },
+        {
+          "multiplier": 8,
+          "union_support_terms": 0,
+          "reconstructed": 0,
+          "not_reconstructed": 0
+        },
+        {
+          "multiplier": 9,
+          "union_support_terms": 1336,
+          "reconstructed": 819,
+          "not_reconstructed": 517
+        },
+        {
+          "multiplier": 10,
+          "union_support_terms": 2256,
+          "reconstructed": 1339,
+          "not_reconstructed": 917
+        },
+        {
+          "multiplier": 11,
+          "union_support_terms": 2256,
+          "reconstructed": 1379,
+          "not_reconstructed": 877
+        },
+        {
+          "multiplier": 12,
+          "union_support_terms": 2256,
+          "reconstructed": 1384,
+          "not_reconstructed": 872
+        },
+        {
+          "multiplier": 13,
+          "union_support_terms": 5576,
+          "reconstructed": 3458,
+          "not_reconstructed": 2118
+        },
+        {
+          "multiplier": 14,
+          "union_support_terms": 5576,
+          "reconstructed": 3355,
+          "not_reconstructed": 2221
+        }
+      ]
+    },
+    {
+      "prime_just_added": 1000000007,
+      "prefix_primes": [
+        32003,
+        1000000007
+      ],
+      "modulus_bits": 45,
+      "all_coefficient_coordinates_scanned": 23126,
+      "reconstructed": 14082,
+      "not_reconstructed": 9044,
+      "all_coefficients_reconstructable": false,
+      "comparisons_with_previous_prefix": {
+        "changed_rational_candidate": 8554,
+        "newly_reconstructable": 5528,
+        "both_unreconstructable": 3537,
+        "lost_reconstruction": 5507
+      },
+      "previous_prefix_candidates_tested_at_new_prime": {
+        "fail": 14061
+      },
+      "reconstructed_max_height_bits": 22,
+      "reconstructed_height_bit_histogram": {
+        "16": 3,
+        "17": 18,
+        "18": 37,
+        "19": 184,
+        "20": 701,
+        "21": 2884,
+        "22": 10255
+      },
+      "reconstructed_by_multiplier": [
+        {
+          "multiplier": 1,
+          "union_support_terms": 90,
+          "reconstructed": 56,
+          "not_reconstructed": 34
+        },
+        {
+          "multiplier": 2,
+          "union_support_terms": 90,
+          "reconstructed": 60,
+          "not_reconstructed": 30
+        },
+        {
+          "multiplier": 3,
+          "union_support_terms": 364,
+          "reconstructed": 222,
+          "not_reconstructed": 142
+        },
+        {
+          "multiplier": 4,
+          "union_support_terms": 780,
+          "reconstructed": 446,
+          "not_reconstructed": 334
+        },
+        {
+          "multiplier": 5,
+          "union_support_terms": 780,
+          "reconstructed": 490,
+          "not_reconstructed": 290
+        },
+        {
+          "multiplier": 6,
+          "union_support_terms": 788,
+          "reconstructed": 472,
+          "not_reconstructed": 316
+        },
+        {
+          "multiplier": 7,
+          "union_support_terms": 978,
+          "reconstructed": 621,
+          "not_reconstructed": 357
+        },
+        {
+          "multiplier": 8,
+          "union_support_terms": 0,
+          "reconstructed": 0,
+          "not_reconstructed": 0
+        },
+        {
+          "multiplier": 9,
+          "union_support_terms": 1336,
+          "reconstructed": 831,
+          "not_reconstructed": 505
+        },
+        {
+          "multiplier": 10,
+          "union_support_terms": 2256,
+          "reconstructed": 1394,
+          "not_reconstructed": 862
+        },
+        {
+          "multiplier": 11,
+          "union_support_terms": 2256,
+          "reconstructed": 1347,
+          "not_reconstructed": 909
+        },
+        {
+          "multiplier": 12,
+          "union_support_terms": 2256,
+          "reconstructed": 1354,
+          "not_reconstructed": 902
+        },
+        {
+          "multiplier": 13,
+          "union_support_terms": 5576,
+          "reconstructed": 3381,
+          "not_reconstructed": 2195
+        },
+        {
+          "multiplier": 14,
+          "union_support_terms": 5576,
+          "reconstructed": 3408,
+          "not_reconstructed": 2168
+        }
+      ]
+    },
+    {
+      "prime_just_added": 1000000009,
+      "prefix_primes": [
+        32003,
+        1000000007,
+        1000000009
+      ],
+      "modulus_bits": 75,
+      "all_coefficient_coordinates_scanned": 23126,
+      "reconstructed": 13951,
+      "not_reconstructed": 9175,
+      "all_coefficients_reconstructable": false,
+      "comparisons_with_previous_prefix": {
+        "lost_reconstruction": 5593,
+        "changed_rational_candidate": 8489,
+        "both_unreconstructable": 3582,
+        "newly_reconstructable": 5462
+      },
+      "previous_prefix_candidates_tested_at_new_prime": {
+        "fail": 14082
+      },
+      "reconstructed_max_height_bits": 37,
+      "reconstructed_height_bit_histogram": {
+        "29": 1,
+        "30": 1,
+        "31": 2,
+        "32": 9,
+        "33": 62,
+        "34": 209,
+        "35": 772,
+        "36": 3141,
+        "37": 9754
+      },
+      "reconstructed_by_multiplier": [
+        {
+          "multiplier": 1,
+          "union_support_terms": 90,
+          "reconstructed": 51,
+          "not_reconstructed": 39
+        },
+        {
+          "multiplier": 2,
+          "union_support_terms": 90,
+          "reconstructed": 54,
+          "not_reconstructed": 36
+        },
+        {
+          "multiplier": 3,
+          "union_support_terms": 364,
+          "reconstructed": 206,
+          "not_reconstructed": 158
+        },
+        {
+          "multiplier": 4,
+          "union_support_terms": 780,
+          "reconstructed": 481,
+          "not_reconstructed": 299
+        },
+        {
+          "multiplier": 5,
+          "union_support_terms": 780,
+          "reconstructed": 472,
+          "not_reconstructed": 308
+        },
+        {
+          "multiplier": 6,
+          "union_support_terms": 788,
+          "reconstructed": 495,
+          "not_reconstructed": 293
+        },
+        {
+          "multiplier": 7,
+          "union_support_terms": 978,
+          "reconstructed": 600,
+          "not_reconstructed": 378
+        },
+        {
+          "multiplier": 8,
+          "union_support_terms": 0,
+          "reconstructed": 0,
+          "not_reconstructed": 0
+        },
+        {
+          "multiplier": 9,
+          "union_support_terms": 1336,
+          "reconstructed": 793,
+          "not_reconstructed": 543
+        },
+        {
+          "multiplier": 10,
+          "union_support_terms": 2256,
+          "reconstructed": 1367,
+          "not_reconstructed": 889
+        },
+        {
+          "multiplier": 11,
+          "union_support_terms": 2256,
+          "reconstructed": 1313,
+          "not_reconstructed": 943
+        },
+        {
+          "multiplier": 12,
+          "union_support_terms": 2256,
+          "reconstructed": 1394,
+          "not_reconstructed": 862
+        },
+        {
+          "multiplier": 13,
+          "union_support_terms": 5576,
+          "reconstructed": 3355,
+          "not_reconstructed": 2221
+        },
+        {
+          "multiplier": 14,
+          "union_support_terms": 5576,
+          "reconstructed": 3370,
+          "not_reconstructed": 2206
+        }
+      ]
+    }
+  ],
+  "all_saved_coefficients_scanned": true,
+  "no_solver_or_dense_matrix": true,
+  "no_Q_identity_test_performed": true,
+  "seconds": 0.478426456451416,
+  "interpretation": "Diagnostic only. Small-bound rational reconstruction often returns spurious fractions, so reconstructable counts alone are not convergence evidence. Unchanged candidates and new-prime prediction are more informative, but neither replaces exact verification of sum(h_i*f_i)=1 over Q. Support stability does not remove nonuniqueness of Bezout representations."
+}

@@ -1,0 +1,65 @@
+{
+  "source": "swarm/X29/runs/restart_h0_redundant_reduced.json",
+  "support_manifest": "swarm/X29/runs/restart_h0_reduced_liftstd_p32003.json",
+  "input_sha256": "8e1e6b5459f39bebdbeba6837920fa0fb412866f7907a154df2f33b614729e36",
+  "prime": 32003,
+  "complete": false,
+  "stopped_reason": "explicit sparse census column/product cap",
+  "rows": 16759,
+  "columns": 4827,
+  "product_nnz_before_cancellation": 2000072,
+  "dense_entries": 80895693,
+  "dense_one_matrix_bytes": 647165544,
+  "conservative_peak_bytes_heuristic": 5823560512,
+  "permits_bounded_dense_rank_attempt_under_4GB": false,
+  "scheduling_note": "All dimensions exact only if complete. Never run the dense rank tool if this scheduling gate is false. A true gate is still a heuristic: retain the runner 4GB cap.",
+  "polynomial_support_details": [
+    {
+      "input_polynomial": 1,
+      "polynomial_terms": 1340,
+      "multiplier_support": 90
+    },
+    {
+      "input_polynomial": 2,
+      "polynomial_terms": 1183,
+      "multiplier_support": 90
+    },
+    {
+      "input_polynomial": 3,
+      "polynomial_terms": 699,
+      "multiplier_support": 364
+    },
+    {
+      "input_polynomial": 4,
+      "polynomial_terms": 478,
+      "multiplier_support": 780
+    },
+    {
+      "input_polynomial": 5,
+      "polynomial_terms": 476,
+      "multiplier_support": 780
+    },
+    {
+      "input_polynomial": 6,
+      "polynomial_terms": 400,
+      "multiplier_support": 788
+    },
+    {
+      "input_polynomial": 7,
+      "polynomial_terms": 268,
+      "multiplier_support": 978
+    },
+    {
+      "input_polynomial": 8,
+      "polynomial_terms": 207,
+      "multiplier_support": 0
+    },
+    {
+      "input_polynomial": 9,
+      "polynomial_terms": 206,
+      "multiplier_support": 1336
+    }
+  ],
+  "no_dense_matrix_allocated": true,
+  "seconds": 1.735748291015625
+}
