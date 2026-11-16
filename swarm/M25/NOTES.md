@@ -99,3 +99,14 @@ On {W != 0}: E <=> Delta chi = 0, T := det(grad F, grad G, grad H) = 0, D := det
     (k' + c1 g0 + c2), a 63-term polynomial in (k', k'', g0, u1), three more of degree 2-3.
   * cluster/gen_line.py written (standalone generator for the orchestrator: generic / umbilic / zerostrain with symbolic
     parameters, prints EXPORTED); not yet tested.
+- 02:55 msolve on the 3-parameter umbilic input from the plain shell: above 5 GB after 714 s (killed by the watchdog of
+  msrun.sh). So U3 goes to the cluster (cluster/README.md); locally: the three coordinate planes (two parameters symbolic)
+  at two primes (queueA.sh, log runs/queueA.txt), then the generic branch with s0 symbolic (input generated in 75 s:
+  9 variables, 22 equations, 0.8 MB).
+- 02:55 Levels <= 3 alone do NOT decide the umbilic line at nominal stages 8-10 (slice_h0.py --maxlevel 3: non-unit): the level-5
+  conditions are used. Umbilic equations over Q (t31_umbilic_sym.py): S1|h=0 has 18 terms; T11, D11 at h = 0 are linear in
+  (g''', k''', g''); three g'''-free combinations (CA, T11_re + D11_re, 2 T11_re + a D11_im) are linear in (k''', g'').
+- 02:57 Zero strain AND umbilic (slice_s0h0.py): U_re = k^2 - k' there; both targets in the radical at nominal stage 9 (0.0 s).
+  With (a0, g0) both symbolic: input generated (137 s, 9 variables, 1.2 MB per target); msolve running.
+- 03:00 theorem.md: Theorem L added (line form: (P_G) + (U) + (S) => Killing; proved implication). cluster/README.md,
+  cluster/gen_line.py (tested on small cases: [1] as expected), slice_branch.py (branch slices), msrun.sh (msolve outside ulimit).

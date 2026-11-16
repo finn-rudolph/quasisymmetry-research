@@ -206,11 +206,32 @@ not identically zero on l) falls into exactly one of the following cases, each d
  W: g = 0 on I (W = 0 on l). Here T = D = 0 no longer determine the witness; M24's Lemma S and (R*) treat this case in the
      (chi, u) formulation; the chi-only line system degenerates (V00 = 0: no pivot for gamma_5) and was not used.
 
-In case G the pointwise statement (P) is: for all real (h, a, g, s) with s a h g != 0 (k = 1), the conditions on the
-remaining seven phase-space coordinates (k', k'', k''', h', h'', g', g'') have no common zero. This is a statement about a
-4-parameter family of 7-variable polynomial systems; it follows from, and is slightly weaker than, X29's (P) restricted to
-h != 0 (second jets (a,h,k,r,t) with W free correspond to (a, h, s) and one relation between g and k').
+In case G the pointwise statement needed is
+
+ (P_G): for all real (h, a, g, s) with s a h g != 0 (k = 1), the conditions on the remaining seven phase-space coordinates
+        (k', k'', k''', h', h'', g', g'') coming from the jets of nominal stage <= 10 have no common zero.
+
+This is a 4-parameter family of 7-variable polynomial systems. It is X29's / M24's statement (P) restricted to second jets
+with a h != 0 (the second jet (a,h,k,r,t) is (a, h, s) and one relation between g and k', Lemma 3 (c); W = 2kg is free in
+(P) and is a parameter here), and it is all that case G needs: on a line of case G a point with s a h g k != 0 exists.
+The stratum h = 0 of (P), which X29 could not decide pointwise, is needed only for lines of case U, where h = 0 holds with
+all its derivatives; that is a much smaller problem (three parameters (a, g, s), unknowns k', k'', k''', g', g'').
 Results: `result.md`.
+
+### Theorem L (the line form of M24's Theorem 0; a proved implication)
+Let (chi, u) be a real-analytic stellarator-symmetric solution of E on a connected open set N containing a segment I of l,
+with B != 0 on I, F not constant on I, u x B not identically zero on I, and W not identically zero on I. Assume
+ (P_G) as above;
+ (U)   no real solution of the line system with h = 0 identically, s g a k != 0 at a point (three parameters);
+ (S)   on a line with s = 0 identically and g != 0 at a point: U = 0 identically (M24's (B) where W != 0).
+Then u is a Killing field on N.
+Proof. k, a, g, s, h are real-analytic on I (g = W/(2kb^6) where k != 0, and W != 0 on a dense open subset of I, so the
+u of Lemma 1 (b) is the given witness and Lemma 3 applies there); k, a, g are not identically zero. If s is not identically
+zero: either h is not identically zero, and at a point with s a h g k != 0 the jets contradict (P_G); or h = 0 on I, which
+contradicts (U). So s = 0 on I, U = 0 on I by (S), i.e. u restricted to I is affine and S_u = O(rho^2) on I (M22
+Proposition 2), and M22's Corollary 3 gives the claim.  QED
+(The case W = 0 on I is M24's case (3): Lemma S, Propositions R1, R2 and (R*). With M24's Lemmas K and N, Theorem L
+gives M24's Theorem 1 with (P), (B) replaced by (P_G), (U), (S).)
 
 ## 7. Verification
 

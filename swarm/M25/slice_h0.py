@@ -11,6 +11,7 @@ ap.add_argument('--k1', type=int, default=None)
 ap.add_argument('--timeout', type=int, default=600)
 ap.add_argument('--msfrom', type=int, default=7)
 ap.add_argument('--tag', default='h0')
+ap.add_argument('--maxlevel', type=int, default=10**6)
 A = ap.parse_args()
 p = A.p
 random.seed(A.seed)
@@ -23,6 +24,7 @@ if A.k1 is not None:
     num['k1'] = A.k1; core.remove('k1')
 print('umbilic slice: p=%d k0=1 h=0 a0=%d g0=%d s0=%d k1=%s' % (p, a0, g0, s0, A.k1), flush=True)
 E = Eng(p, A.L, num, core, verbose=True)
+E.max_level = A.maxlevel
 k1 = E.val['k1']
 h0 = 0
 E.val['a1'] = (E.c(4 * s0 - 4 * h0 + 4 * (1 + h0 * h0) * a0 + (1 + a0 * a0) * g0) - k1 * (2 * a0)) * pow(2, -1, p)

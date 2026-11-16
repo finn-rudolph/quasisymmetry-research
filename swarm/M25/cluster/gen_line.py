@@ -70,6 +70,7 @@ def main():
     ap.add_argument('--p', type=int, default=65521)
     ap.add_argument('--L', type=int, default=0)
     ap.add_argument('--out', default='')
+    ap.add_argument('--umbilic', type=int, default=0)   # zerostrain only: also h = 0 identically (parameters a0, g0)
     A = ap.parse_args()
     p = A.p
     assert p % 4 == 1, 'the prime must be 1 mod 4'
@@ -80,7 +81,7 @@ def main():
     elif A.mode == 'umbilic':
         names = ('a0', 'g0', 's0'); L = A.L or 9
     else:
-        names = ('h0', 'a0', 'g0'); L = A.L or 9
+        names = ('a0', 'g0') if A.umbilic else ('h0', 'a0', 'g0'); L = A.L or 9
     default = {'h0': 5, 'a0': 7, 'g0': 11, 's0': 13}
     vals = dict(default)
     if A.pars:
@@ -124,7 +125,11 @@ def main():
         print('EXPORTED', path, flush=True)
     else:
         core = ['k1', 'h1', 'g1', 'k2', 'h2', 'g2', 'k3', 'h3']
-        units = unit_list(sym, with_s=False, with_e=True)
+        if A.umbilic:
+            for j in range(L):
+                num['h%d' % j] = 0
+            core = ['k1', 'g1', 'k2', 'g2', 'k3']
+        units = unit_list(sym, with_s=False, with_e=not A.umbilic)
         E = Eng2(p, L, num, sym, core, units, extra_vars=['tt', 'gd'], verbose=True)
         E.strain_zero = True
         for w in range(5, L + 1):
@@ -143,6 +148,8 @@ def main():
         Uim = E.numerator(-a_2 + a_1 * k_0 * 2 + (k_0 * h_0 * 2 - h_1) - (k_0 * k_0 - h_0 * h_0 - k_1) * a_0)
         sat = [saturation(E)] if E.units else []
         for nm, U in (('re', Ure), ('im', Uim)):
+            if U.is_zero():
+                print('target', nm, 'vanishes identically'); continue
             path = out + '.%s.ms' % nm
             vs = write_ms(path, E, conds + [U * E.gen['tt'] - 1] + sat, p)
             print('variables:', vs)

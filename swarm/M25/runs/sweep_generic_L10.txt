@@ -2,3 +2,7 @@ slice: p=65521  k0=1 h0=29 a0=29 g0=3 s0=4  fixed {} | rc 0, 165.3 s, basis: 1 e
 slice: p=65521  k0=1 h0=9 a0=20 g0=19 s0=6  fixed {} | rc 0, 174.0 s, basis: 1 element | first element: [1]:
 slice: p=65521  k0=1 h0=9 a0=11 g0=5 s0=25  fixed {} | rc 0, 196.5 s, basis: 1 element | first element: [1]:
 slice: p=65521  k0=1 h0=21 a0=10 g0=25 s0=13  fixed {} | rc 0, 176.1 s, basis: 1 element | first element: [1]:
+slice: p=65521  k0=1 h0=27 a0=20 g0=28 s0=4  fixed {} | rc 0, 180.2 s, basis: 1 element | first element: [1]:
+slice: p=65521  k0=1 h0=12 a0=6 g0=14 s0=22  fixed {} | rc 0, 190.6 s, basis: 1 element | first element: [1]:
+slice: p=65521  k0=1 h0=9 a0=13 g0=14 s0=6  fixed {} | rc 0, 224.4 s, basis: 1 element | first element: [1]:
+slice: p=65521  k0=1 h0=16 a0=21 g0=13 s0=10  fixed {} | rc 0, 208.0 s, basis: 1 element | first element: [1]:
