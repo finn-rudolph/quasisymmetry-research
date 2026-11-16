@@ -1,0 +1,33 @@
+{
+  "input_manifest": "swarm/X36/runs/RcubicG_p32003_L10_G003.input.json",
+  "source_sha256": "445153b20320daeb990368cb28c48136573eb44bd42f17311a8e8f5e5761fcfc",
+  "prime": 32003,
+  "command": [
+    "timeout",
+    "20",
+    "msolve",
+    "-f",
+    "/proc/self/fd/3",
+    "-o",
+    "/proc/self/fd/4",
+    "-t",
+    "6",
+    "-g",
+    "1"
+  ],
+  "returncode": 0,
+  "seconds": 0.03503030400315765,
+  "unit": true,
+  "answer": {
+    "parts": [
+      "swarm/X36/runs/RcubicG_p32003_L10_G003.solve_g1.answer.part0"
+    ],
+    "sha256": "48643e15c0a868de064667fbaf911f581e5ad886467e354fbd41ca9a807dff8a",
+    "tail": "#Leading ideal data\n#---\n#field characteristic: 32003\n#variable order:       T, k7v7, k6v7, k6v6, k6v0, k5v6, k5v5, k5v0, k4v6, k4v5, k4v0, k3v5, k3v4, k3v1, k3v0\n#monomial order:       graded reverse lexicographical\n#length of basis:      1 element\n#---\n[1]:\n"
+  },
+  "log": {
+    "parts": [],
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tail": ""
+  }
+}

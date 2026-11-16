@@ -386,3 +386,26 @@ field and with any listed guards. This does not by itself prove
 continuation argument, or further finite conditions controlling the
 higher normal parts, is still required. A nonunit ideal alone also
 does not establish a real jet or a field.
+
+**Computed evidence on the generic fixed second jet.** For
+`(c,alpha,delta,d,c1,r,q)=(1,2,1,1,2,1,3)`, the complete stage-ten
+compatibility-final model (all higher jets free, `dG` line coefficients
+through degree six) gives identically
+
+    G3=gamma*(y+z)^3,
+    gamma=-32*k3v1/15+120.
+
+The ideal obtained by adding `T*gamma-1` is the unit ideal at both
+primes 32003 and 65521. This is an exact modular CLAIM, on that fixed
+second jet. It is consistent with the rational isodynamic stage-fourteen
+jets above, whose `k3v1=225/4` makes gamma zero.
+
+The unspecialized characteristic-zero model is exported in
+`runs/RcubicG_p0_L10_G003.input.json`. The bounded sixty-second
+Singular lift in `r_cubic_g_certificate.py` timed out before producing
+a basis or certificate; `runs/RcubicG_certificate.json` records
+return code 124 and the exact input hash. Consequently no rational
+or real target-vanishing theorem is claimed from this computation.
+The same script can run a longer lift and verifies a resulting literal
+rational Bezout identity independently with python-flint. Its output
+is streamed into chunks of at most 1.5 MB.

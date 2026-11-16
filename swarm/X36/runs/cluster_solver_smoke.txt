@@ -1,0 +1,1 @@
+{"input_manifest": "swarm/X36/runs/RcubicG_p32003_L10_G003.input.json", "returncode": 0, "seconds": 0.03503030400315765, "unit": true}

@@ -1,0 +1,29 @@
+[
+  {
+    "stage": 3,
+    "targets": {
+      "vyxx": "32002*alpha^2 + 32001*alpha + 32001*k3v1 + 2*k3v2 + 2*k3v3 + 6",
+      "vzxx": "32000*alpha^2 + 32001*alpha + 32001*k3v2 + 2*k3v3 + 6"
+    },
+    "W": "8*k3v3 + 24",
+    "tests": {}
+  },
+  {
+    "stage": 4,
+    "targets": {
+      "vyxx": "32002*alpha^2 + 32001*alpha + 32001*k3v1 + 2*k3v2 + 2*k3v3 + 6",
+      "vzxx": "32000*alpha^2 + 32001*alpha + 32001*k3v2 + 2*k3v3 + 6"
+    },
+    "W": "8*k3v3 + 24",
+    "tests": {}
+  },
+  {
+    "stage": 5,
+    "targets": {
+      "vyxx": "32002*alpha^2 + 32001*alpha + 32001*k3v1 + 2*k3v2 + 2*k3v3 + 6",
+      "vzxx": "32000*alpha^2 + 32001*alpha + 32001*k3v2 + 2*k3v3 + 6"
+    },
+    "W": "8*k3v3 + 24",
+    "tests": {}
+  }
+]

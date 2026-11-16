@@ -126,3 +126,31 @@ start with the one-parameter job, not the full expensive family.
 
 Local smoke tests of the solver must use --threads 6 (or fewer); the
 16-thread commands above are cluster allocation examples only.
+
+## Final local outcomes and ready exact-Q job
+
+- Basic B stage10 at65521 is now prepared too:
+  `runs/Bbasic10_p65521_L10_{vyxx,vzxx}.input.json`.
+  Both local30s solves timed out. The matching32003 runs timed out90s.
+- Generic B t=0 slice at32003 is complete:
+  `runs/Bgeneric10_p32003_L10_{vyxx,vzxx}.input.json`;
+  25eq/25active before saturation,97221terms,degree11. Inputs exceed the
+  direct local1.9MB threshold and are already safely chunked. No local
+  solver was launched on these larger inputs.
+- The exact-Q cubic-G lift hit60s timeout, no basis/certificate. A longer
+  self-contained lift+independent-verifier command is ready:
+
+    swarm/sw run X36 swarm/X36/r_cubic_g_certificate.py --seconds 9000
+
+  Suggested priority alongside basic B jobs:16cores/64GB/<=3h, using the
+  environment Python directly under the orchestrator's allocation if
+  appropriate. Source input already saved in
+  `runs/RcubicG_p0_L10_G003.input.json`. A successful result must pass
+  the independent exact rational multiplication, not only report std=1.
+  The script chunks output below2MB and records timeout distinctly.
+
+The alpha-stage5 generator, modular-coefficient checks, anonymous-file
+solver on the known cubic-G unit input, and final artifact audit passed:
+`runs/cluster_generator_smoke.txt`, `cluster_solver_smoke.txt`,
+`final_audit.json`. This verifies packaging/transport, not the undecided
+higher-stage mathematics. All artifacts are below2MB.

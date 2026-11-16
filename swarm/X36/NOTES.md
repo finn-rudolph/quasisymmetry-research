@@ -145,3 +145,19 @@ p32003 complete:25eq25active97221terms, degree11; saturated inputs exceed
 1.9MB, so local solve deliberately skipped and chunked handoff retained.
 No B_p fullslice exclusion claimed. ClusterREADME updated with R14 exact
 failure and the better direct cubic-G parametric target. Smoke tests pending.
+
+## Round 7 / closure preparation
+
+All local runs ended. Q cubic-G certificate hit60s timeout (no Qclaim),
+script r_cubic_g_certificate.py and exact source input ready forcluster.
+pressure_r_check.py rerun after added matching tests: all3checksPASS.
+cluster/generate alpha stage5 smokePASS; cluster/solve on known cubicGunit
+returnsunit with source/output hashes; final_audit.py passes97inputmanifests,
+3exactcertificate records, allfiles<2MB. Latest sources/outputs committednext.
+
+Locally unresolved after bounded approaches: universal B_p atstage>=9,
+pointwise P_p inheritedfromX32, classification of all pressure dG-line jets,
+and direct analytic G-propagation from its finite cubic vanishing. Parameter
+jobs and exactQ cubicG lift are concrete cluster handoffs; not submittedbyX36.
+No further promising local large solve under4GB; analytical directG review
+is finishing and must state the remaining comparison-field gap honestly.

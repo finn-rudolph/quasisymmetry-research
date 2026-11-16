@@ -1,0 +1,132 @@
+{
+  "stage": 4,
+  "target": 5,
+  "pars": [
+    "1",
+    "0",
+    "1",
+    "0",
+    "0",
+    "0",
+    "0"
+  ],
+  "free": [
+    "alpha"
+  ],
+  "prime": 32003,
+  "variables": [
+    "alpha"
+  ],
+  "equation_count": 0,
+  "stats": [
+    {
+      "level": 3,
+      "final": false,
+      "rows": 10,
+      "cols": 16,
+      "symbol_rank": 10,
+      "kernel": 6,
+      "equations": 0,
+      "substitutions": 0,
+      "active": 0,
+      "context": 7,
+      "terms": 0,
+      "Xterms": 56,
+      "maxdegree": 0,
+      "seconds": 0.0012583732604980469
+    },
+    {
+      "level": 4,
+      "final": false,
+      "rows": 18,
+      "cols": 25,
+      "symbol_rank": 18,
+      "kernel": 7,
+      "equations": 0,
+      "substitutions": 0,
+      "active": 0,
+      "context": 13,
+      "terms": 0,
+      "Xterms": 246,
+      "maxdegree": 0,
+      "seconds": 0.002924203872680664
+    }
+  ],
+  "pivots": [
+    {
+      "level": 3,
+      "variable": "k3v5",
+      "coefficient": "32001",
+      "inverse": "16001",
+      "rhs_terms": 7
+    },
+    {
+      "level": 4,
+      "variable": "k4v6",
+      "coefficient": "32001",
+      "inverse": "16001",
+      "rhs_terms": 16
+    }
+  ],
+  "history": [
+    {
+      "zero_strain_parameterization": "q=r-delta-(c1-d)/c-c*(2alpha-c-d)",
+      "q": "32001*alpha"
+    },
+    {
+      "next_level": null,
+      "old": 7,
+      "new": 6
+    },
+    {
+      "next_level": 4,
+      "old": 6,
+      "new": 13
+    },
+    {
+      "next_level": null,
+      "old": 13,
+      "new": 12
+    }
+  ],
+  "input_parts": [
+    "swarm/X36/runs/cluster_alpha_p32003_L4.ms.part0"
+  ],
+  "coverage": "All invariant higher coefficients free. Exactly the automatic divergence syzygy rows are omitted, by an ideal-preserving triangular reconstruction. No rank-two guard imposed.",
+  "jet_snapshot_scope": "Full reconstructed jet through the listed stage; entries at future uncomputed stages are placeholders.",
+  "automatic_syzygy_reduction": {
+    "dropped": "E1_z cleared-row monomials with z exponent >=1",
+    "proof": "swarm/X32/syzygy_reduction.md",
+    "all_columns_retained": true,
+    "records": [
+      {
+        "level": 3,
+        "full_invariant_rows": 10,
+        "kept_rows": 10,
+        "removed_automatic_rows": 0,
+        "all_invariant_columns": 16,
+        "rank": 10,
+        "kernel": 6,
+        "genuine_cokernel": 0,
+        "full_and_reduced_rank_agree": true
+      },
+      {
+        "level": 4,
+        "full_invariant_rows": 20,
+        "kept_rows": 18,
+        "removed_automatic_rows": 2,
+        "all_invariant_columns": 25,
+        "rank": 18,
+        "kernel": 7,
+        "genuine_cokernel": 0,
+        "full_and_reduced_rank_agree": true
+      }
+    ],
+    "characteristic_condition": "Q, or characteristic greater than target stage; symbol denominators must also remain units"
+  },
+  "line_conditions": {
+    "kind": "normalized_strain",
+    "through_x_degree": 2,
+    "last_stage_compatibility_only": false
+  }
+}

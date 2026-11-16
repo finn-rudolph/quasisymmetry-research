@@ -1,0 +1,20 @@
+{
+  "prime": 32003,
+  "variables": [
+    "T",
+    "guard_pressure",
+    "k3v3",
+    "k3v2",
+    "alpha"
+  ],
+  "equations": 2,
+  "parts": [
+    "swarm/X36/runs/cluster_alpha_p32003_L3_vzxx.ms.part0"
+  ],
+  "rank_guard": false,
+  "guards": [
+    "pressure"
+  ],
+  "target": "32000*alpha^2 + 32001*alpha + 32001*k3v2 + 2*k3v3 + 6",
+  "bytes": 125
+}

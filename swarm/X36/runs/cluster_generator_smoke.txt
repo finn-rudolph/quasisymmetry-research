@@ -1,0 +1,15 @@
+{"level": 3, "final": false, "rows": 10, "cols": 16, "symbol_rank": 10, "kernel": 6, "equations": 0, "substitutions": 0, "active": 0, "context": 7, "terms": 0, "Xterms": 56, "maxdegree": 0, "seconds": 0.0012583732604980469}
+{"level": 3, "line": true, "equations": 0, "substitutions": 1, "terms": 0, "Xterms": 64, "context": 6, "targets": {"vyxx": "32002*alpha^2 + 32001*alpha + 32001*k3v1 + 2*k3v2 + 2*k3v3 + 6", "vzxx": "32000*alpha^2 + 32001*alpha + 32001*k3v2 + 2*k3v3 + 6"}}
+EXPORTED swarm/X36/runs/cluster_alpha_p32003_L3.json
+EXPORTED swarm/X36/runs/cluster_alpha_p32003_L3_vyxx.input.json
+EXPORTED swarm/X36/runs/cluster_alpha_p32003_L3_vzxx.input.json
+{"level": 4, "final": false, "rows": 18, "cols": 25, "symbol_rank": 18, "kernel": 7, "equations": 0, "substitutions": 0, "active": 0, "context": 13, "terms": 0, "Xterms": 246, "maxdegree": 0, "seconds": 0.002924203872680664}
+{"level": 4, "line": true, "equations": 0, "substitutions": 1, "terms": 0, "Xterms": 264, "context": 12, "targets": {"vyxx": "32002*alpha^2 + 32001*alpha + 32001*k3v1 + 2*k3v2 + 2*k3v3 + 6", "vzxx": "32000*alpha^2 + 32001*alpha + 32001*k3v2 + 2*k3v3 + 6"}}
+EXPORTED swarm/X36/runs/cluster_alpha_p32003_L4.json
+EXPORTED swarm/X36/runs/cluster_alpha_p32003_L4_vyxx.input.json
+EXPORTED swarm/X36/runs/cluster_alpha_p32003_L4_vzxx.input.json
+{"level": 5, "final": true, "rows": 30, "cols": 35, "symbol_rank": 28, "kernel": 7, "equations": 1, "substitutions": 1, "active": 4, "context": 6, "terms": 16, "Xterms": 64, "maxdegree": 4, "seconds": 0.007650136947631836}
+EXPORTED swarm/X36/runs/cluster_alpha_p32003_L5.json
+EXPORTED swarm/X36/runs/cluster_alpha_p32003_L5_vyxx.input.json
+EXPORTED swarm/X36/runs/cluster_alpha_p32003_L5_vzxx.input.json
+FINISHED
