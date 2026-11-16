@@ -1534,3 +1534,10 @@ listed slices).
   (1,0,1,1,1) unit at stage 10 for 10 values of W at two primes, axis-type points.
 - No parametric decision locally (memory); cluster jobs U3, G1, Z1, Z3, G2, UP, ZU, ZE, UG, AX submitted. Pressure and
   characteristic zero not done.
+
+## Cluster addendum to X30 / X35 (16 Nov 05:50)
+
+X35's toric form of X30's generic all-eta system: unit mod 32003 and 65521 (75 s, 1.7 GB each) and msolve in
+characteristic 0 returns [1] (90 s; multi-modular, not a certificate). Exact Q `liftstd` (saturated and guard power 2)
+timed out at 3 h. Status unchanged: the generic part of the all-eta mode-2 statement is a CLAIM (two primes, two
+equivalent formulations, char-0 msolve); a Q certificate is still missing.

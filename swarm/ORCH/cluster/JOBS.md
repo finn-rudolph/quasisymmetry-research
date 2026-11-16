@@ -64,3 +64,4 @@ with `G=2`); for M22's R jobs complex-only components are possible (M22's README
 | 16 Nov 05:45 | 29276647 -> 29304555 | X34 M22 parameter lift over Q(k3v0): Singular finished (PARAMETER_LIFT_DONE, 77 min) but the orchestrator ran it from swarm/X34/m22 while the script writes to repo-root-relative paths, so the multipliers were lost and verification failed (orchestrator error). Rerun from the repository root on the normal partition | normal, 1 CPU, 64G, 4 h | |
 | 16 Nov 05:44 | 29290411-12 | X35 toric exact-Q liftstd (saturated, guard power 2): both timed out at X35's 10800 s cap: no Q certificate | | no decision |
 | 16 Nov 05:44 | 29262601 | M22 B_h ux_101 at 65521: OUT_OF_MEMORY at 96G after 7 h 45 min | | no decision |
+| 16 Nov 03:10 | 29291102 | X35 toric generic input over Q (msolve characteristic 0, -g 1) | normal, 16, 64G | **[1]** in 90 s, 1.9 GB (msolve's char-0 mode is multi-modular: strong evidence, not a certificate) |
