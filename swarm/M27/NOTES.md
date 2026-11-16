@@ -1,26 +1,23 @@
 # M27 notes: the finite statements (P_G), (U), (S), (R*) by structure
 
-**Status (16 Nov 10:50):** structural findings so far (all mod-p statements are CLAIMs on slices):
-1. (U) and (S) are decided by the normal levels 1 and 3 ALONE (the five explicit ODEs E1, T11, D11 of M25), at nominal
-   stage 11 (umbilic: 8 slices x 2 primes; zero strain, non-symmetric sub-branch: 1 slice). Mechanism (umbilic, exact over Q):
-   level 3 determines g'', k''' AND g''' algebraically on the phase space (k,k',k'',g,g',a,s), so g''' = X(g'') is a
-   compatibility condition C8 (irreducible, 32799 terms, u4_C8.py); M25's remark "levels 1,3 give a flow without condition
-   on the umbilic line" is not correct. Same mechanism on the zero-strain branch (h'' and h''' both determined).
-2. The complex locus 4h^2+k^2 = 0 is (lambda - 3 lambdabar)(3 lambda - lambdabar) = 0: where the helicoid ODE
-   lambda' = lambda^2 (3 lambdabar - lambda)/(lambda + lambdabar) has lambda' = 0 or lambdabar' = 0; it is not exceptional
-   for (S) at W != 0 (one slice). Along a real line it would force |c_1| constant, i.e. k = 0.
-3. Self-similar line solutions (k, h ~ 1/x, g ~ 1/x^2, a const): none with s a g k != 0 (mod 65521, all four constants as
-   unknowns, generators of actual stage <= 7; ss1/ss2).
-4. AXIS POINT (a = 0): at nominal stage 10 with s(x0) = 0 the pointwise conditions force ALL tested Taylor coefficients of
-   s and U at x0 to vanish (s_1..s_3, U_0..U_3; (h,g) = (3,5), p = 65521; ax1_axis_orders.py). Idea being pursued:
-   Fuchsian analysis of the line ODE system at the axis crossing (induction on the x-order), which would replace
-   (P_G)+(U)+(S) in Theorem 1 by pointwise statements at the axis point (2-3 parameters).
+**Status (16 Nov 11:40):**
+- **PROVED (theorem.md Lemma F; exact symbolic identities + hand argument + check on the nonlinear equations):** unique
+  continuation at an axis-type point. If (k,h,a,g) solve M25's levels 1 and 3 (R1, T11, D11) near x0 with a(x0) = 0,
+  k(x0) g(x0) != 0, and s, U vanish to 2nd order at x0, then s = U = 0 identically. Indicial factors are universal
+  ((j-2)(j-1)j(j+1)(j+2)), no parameter resonances, no condition on h(x0), a'(x0).
+- **Theorem A (proved implication):** Theorem 1 of M24 (elliptic axis) follows from ONE pointwise statement at the axis
+  crossing: (AX) = "at an axis-type second jet with W != 0, nominal stage 10 forces s = s' = 0, U = U' = 0 at the point".
+  (P_G), (U), (S) are not needed for Theorem 1. (AX): 3 parameters (h,g,s) for s = 0, then 2 parameters (h,g).
+- (AX) evidence (CLAIM, mod p): s = 0 forced (M25: slices, one s-line); given s = 0 all of s_1..s_6, U_0..U_5 in the radical
+  at stage 10 on 5 slices (4 at two primes). Parametric runs: in progress (ax2_par.py; h symbolic generated).
+- Other findings (CLAIMs unless said): (U), (S) decided by levels 1, 3 alone at nominal stage 11 (slices); umbilic hidden
+  condition C8 exact (32799 terms; corrects M25's remark); no self-similar solution with s != 0; complex locus explained.
 
-**RESUME HERE:** (a) finish the axis-point experiments (ax1_run.sh, levels <= 3 vs all levels, stages 9-12);
-(b) Fuchsian / indicial analysis at a = 0 of the linearised line system on symmetric backgrounds (variables (pi, a; s, U),
-pi = m'/m with m = u_c on l; symmetric iff pi' = -pi^2 and s = 0); (c) exact Q certificate for the self-similar statement;
-(d) W = 0 branch ((R*), (S0)). NOTE: run msolve via swarm/M27/msrun.sh from the plain shell (not inside `swarm/sw run`:
-rc -11 on larger inputs). Never use pkill with a pattern that can match other lanes (msolve!).
+**RESUME HERE:** (1) run msolve (msrun.sh, plain shell) on runs/ax2h_L10_*.ms (h symbolic, g0 = 5, s0 = 0; targets s1, Ure0,
+Uim0, Ure1, Uim1 expected UNIT); then g symbolic, then both ((h,g)-plane), then s symbolic (AX first assertion), cluster
+job if too big; (2) result.md; (3) Theorem 2 side: W = 0 at the crossing ((R*), (S0)) not covered by Theorem A;
+(4) exact Q certificate for (AX) if feasible. NOTE: ax2_par.py with h symbolic took 40 min (stage 9): run it in the
+background. msolve only via swarm/M27/msrun.sh from the plain shell. Never pkill by a pattern that matches other lanes.
 
 ## Plan / ideas
 - Flat-metric form (hand, not machine-checked here; cf. M20 Lemma 1): coordinates (psi, t, chi) with u = d_t + d_chi, B = F d_chi,
@@ -62,3 +59,12 @@ rc -11 on larger inputs). Never use pkill with a pattern that can match other la
 - 10:40 ax1_axis_orders.py / ax1_run.sh: axis-type point a0 = 0, s0 = 0, (h0,g0) = (3,5), p = 65521, all levels, nominal stage 10:
   conditions consistent (3-element basis) and s_1, s_2, s_3, U_re,0..3, U_im,0..3 ALL in the radical. With levels <= 3 only at
   stage 9: none of them in the radical (stages 10-12 running).
+- 10:50 IDEA: Fuchsian analysis at the axis crossing. fx1_fuchs.py (rational background, j symbolic), fx2_fuchs_sym.py
+  (h0, g0, j and all a_i symbolic), fx3_check.py (exact check on the nonlinear equations, j = 2,3,4,6,7), fx4_remainder.py
+  (orders of the nonlinear remainder), fx5_h0zero.py (case h(x0) = 0), fx6_symmetric_identity.py (the symmetric family
+  (a(x) free, m affine, s = 0) satisfies R1, T11, D11 identically: exact). Result: Lemma F, Theorem A (theorem.md).
+- 11:00 ax1 slices: (AX) second part on (1,6), (-1,-6), (2,10), (5,-3) at 65521 and 32009 and (3,5) at 65521, nominal
+  stage 10: s_1..s_6, U_0..U_5 all in the radical; at stage 9 none (runs/ax_slices_L10.txt). Levels <= 3 alone force
+  nothing at stages 9, 10 (the start needs level 5).
+- 11:35 ax2_par.py --h0 sym --g0 5 --s0 0: generated in 40 min (stage 9 slow): 26 conditions (<= 3038 terms), variables
+  (h0,k1,h1,k2,h3,g1,g2,g4,g5,gd), only guard h0; inputs runs/ax2h_L10_*.ms.
