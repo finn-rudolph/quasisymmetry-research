@@ -1,0 +1,105 @@
+{
+  "format": "X33 exact-Q second-transfer analysis v1",
+  "status": "completed exact-Q extraction and factorization",
+  "scope": "One fixed generic rational second jet. No field or finite-stage existence conclusion.",
+  "model_options": {
+    "stage": 9,
+    "prime": 0,
+    "compact": true,
+    "latest": true,
+    "gauge": false,
+    "span": false
+  },
+  "stage_statistics": [
+    {
+      "level": 6,
+      "final": false,
+      "equations": 1,
+      "active": 14,
+      "substitutions": 5,
+      "max_degree": 3,
+      "terms": 93,
+      "Xterms": 19179,
+      "seconds": 0.272
+    },
+    {
+      "level": 7,
+      "final": false,
+      "equations": 5,
+      "active": 24,
+      "substitutions": 6,
+      "max_degree": 4,
+      "terms": 2103,
+      "Xterms": 118613,
+      "seconds": 1.681
+    },
+    {
+      "level": 8,
+      "final": false,
+      "equations": 13,
+      "active": 31,
+      "substitutions": 7,
+      "max_degree": 5,
+      "terms": 17447,
+      "Xterms": 594570,
+      "seconds": 11.683
+    }
+  ],
+  "matrix_shape": [
+    8,
+    7
+  ],
+  "columns": [
+    "k6_0",
+    "k6_1",
+    "k6_2",
+    "k6_3",
+    "k6_4",
+    "k6_5",
+    "k6_11"
+  ],
+  "coefficient_variables": [
+    "k3_6",
+    "k3_7"
+  ],
+  "matrix_entries_affine_in_third_jet": true,
+  "old_rows_have_zero_derivative": 5,
+  "W": "-8*k3_6 + 16*k3_7 + 216",
+  "constant_coefficient_matrix_shape": [
+    15,
+    7
+  ],
+  "constant_kernel_dimension": 1,
+  "constant_kernel_basis": [
+    [
+      "1/12",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1"
+    ]
+  ],
+  "dropped_column": "k6_0",
+  "kept_columns": [
+    "k6_1",
+    "k6_2",
+    "k6_3",
+    "k6_4",
+    "k6_5",
+    "k6_11"
+  ],
+  "dropped_null_coordinate": "1/12",
+  "selected_columns_preserve_rank_at_every_parameter_value": true,
+  "rank_upper_bound": 6,
+  "maximal_minor_count": 28,
+  "nonzero_maximal_minor_count": 2,
+  "gcd_of_nonzero_minors_monic": "k3_6 - 4*k3_7 - 42",
+  "common_W_divisibility_order": 0,
+  "pure_W_minor_certificates": [],
+  "rank_six_everywhere_W_nonzero": null,
+  "interpretation": "The maximal-minor polynomials and their gcd are exact, but no individual pure-W minor was found. A gcd result alone does not exclude an extra higher-codimension rank-drop locus.",
+  "phase": "complete",
+  "seconds": 13.707
+}

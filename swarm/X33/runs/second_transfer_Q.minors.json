@@ -1,0 +1,381 @@
+{
+  "variables": [
+    "k3_6",
+    "k3_7"
+  ],
+  "kept_columns": [
+    "k6_1",
+    "k6_2",
+    "k6_3",
+    "k6_4",
+    "k6_5",
+    "k6_11"
+  ],
+  "W": "-8*k3_6 + 16*k3_7 + 216",
+  "minors": [
+    {
+      "rows": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "polynomial": "-15028949562163200*k3_6 + 60115798248652800*k3_7 + 631215881610854400",
+      "terms": 3,
+      "degree": 1
+    },
+    {
+      "rows": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "polynomial": "0",
+      "terms": 0,
+      "degree": null
+    },
+    {
+      "rows": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        7
+      ],
+      "polynomial": "0",
+      "terms": 0,
+      "degree": null
+    },
+    {
+      "rows": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6
+      ],
+      "polynomial": "0",
+      "terms": 0,
+      "degree": null
+    },
+    {
+      "rows": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        7
+      ],
+      "polynomial": "0",
+      "terms": 0,
+      "degree": null
+    },
+    {
+      "rows": [
+        0,
+        1,
+        2,
+        3,
+        6,
+        7
+      ],
+      "polynomial": "0",
+      "terms": 0,
+      "degree": null
+    },
+    {
+      "rows": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6
+      ],
+      "polynomial": "0",
+      "terms": 0,
+      "degree": null
+    },
+    {
+      "rows": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        7
+      ],
+      "polynomial": "0",
+      "terms": 0,
+      "degree": null
+    },
+    {
+      "rows": [
+        0,
+        1,
+        2,
+        4,
+        6,
+        7
+      ],
+      "polynomial": "0",
+      "terms": 0,
+      "degree": null
+    },
+    {
+      "rows": [
+        0,
+        1,
+        2,
+        5,
+        6,
+        7
+      ],
+      "polynomial": "0",
+      "terms": 0,
+      "degree": null
+    },
+    {
+      "rows": [
+        0,
+        1,
+        3,
+        4,
+        5,
+        6
+      ],
+      "polynomial": "-15028949562163200*k3_6 + 60115798248652800*k3_7 + 631215881610854400",
+      "terms": 3,
+      "degree": 1
+    },
+    {
+      "rows": [
+        0,
+        1,
+        3,
+        4,
+        5,
+        7
+      ],
+      "polynomial": "0",
+      "terms": 0,
+      "degree": null
+    },
+    {
+      "rows": [
+        0,
+        1,
+        3,
+        4,
+        6,
+        7
+      ],
+      "polynomial": "0",
+      "terms": 0,
+      "degree": null
+    },
+    {
+      "rows": [
+        0,
+        1,
+        3,
+        5,
+        6,
+        7
+      ],
+      "polynomial": "0",
+      "terms": 0,
+      "degree": null
+    },
+    {
+      "rows": [
+        0,
+        1,
+        4,
+        5,
+        6,
+        7
+      ],
+      "polynomial": "0",
+      "terms": 0,
+      "degree": null
+    },
+    {
+      "rows": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "polynomial": "0",
+      "terms": 0,
+      "degree": null
+    },
+    {
+      "rows": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        7
+      ],
+      "polynomial": "0",
+      "terms": 0,
+      "degree": null
+    },
+    {
+      "rows": [
+        0,
+        2,
+        3,
+        4,
+        6,
+        7
+      ],
+      "polynomial": "0",
+      "terms": 0,
+      "degree": null
+    },
+    {
+      "rows": [
+        0,
+        2,
+        3,
+        5,
+        6,
+        7
+      ],
+      "polynomial": "0",
+      "terms": 0,
+      "degree": null
+    },
+    {
+      "rows": [
+        0,
+        2,
+        4,
+        5,
+        6,
+        7
+      ],
+      "polynomial": "0",
+      "terms": 0,
+      "degree": null
+    },
+    {
+      "rows": [
+        0,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "polynomial": "0",
+      "terms": 0,
+      "degree": null
+    },
+    {
+      "rows": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "polynomial": "0",
+      "terms": 0,
+      "degree": null
+    },
+    {
+      "rows": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7
+      ],
+      "polynomial": "0",
+      "terms": 0,
+      "degree": null
+    },
+    {
+      "rows": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7
+      ],
+      "polynomial": "0",
+      "terms": 0,
+      "degree": null
+    },
+    {
+      "rows": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7
+      ],
+      "polynomial": "0",
+      "terms": 0,
+      "degree": null
+    },
+    {
+      "rows": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7
+      ],
+      "polynomial": "0",
+      "terms": 0,
+      "degree": null
+    },
+    {
+      "rows": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "polynomial": "0",
+      "terms": 0,
+      "degree": null
+    },
+    {
+      "rows": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "polynomial": "0",
+      "terms": 0,
+      "degree": null
+    }
+  ]
+}

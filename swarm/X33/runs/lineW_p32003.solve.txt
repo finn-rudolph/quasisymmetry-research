@@ -1,0 +1,65 @@
+Initial seed for pseudo-random number generator is 1794800157
+
+--------------- INPUT DATA ---------------
+#variables                      23
+#equations                      32
+#invalid equations               0
+field characteristic         32003
+homogeneous input?               0
+signature-based computation      0
+monomial order                 DRL
+basis hash table resetting     OFF
+linear algebra option            2
+initial hash table size     131072 (2^17)
+max pair selection             ALL
+reduce gb                        1
+#threads                         6
+info level                       2
+generate pbm files               0
+------------------------------------------
+
+Legend for f4 information
+--------------------------------------------------------
+deg       current degree of pairs selected in this round
+sel       number of pairs selected in this round
+pairs     total number of pairs in pair list
+mat       matrix dimensions (# rows x # columns)
+density   density of the matrix
+new data  # new elements for basis in this round
+          # zero reductions during linear algebra
+time(rd)  time of the current f4 round in seconds given
+          for real and cpu time
+--------------------------------------------------------
+
+deg     sel   pairs        mat          density            new data         time(rd) in sec (real|cpu)
+------------------------------------------------------------------------------------------------------
+  7       2      31      85 x 375         3.01%        2 new       0 zero         0.00 | 0.00         
+  6       2      35      67 x 248         3.91%        1 new       1 zero         0.00 | 0.00         
+  6       1      34      70 x 217         3.59%        0 new       1 zero         0.00 | 0.00         
+  8      13      33     392 x 1941        1.76%       13 new       0 zero         0.00 | 0.00         
+  7      18      52     262 x 1422        3.31%       15 new       3 zero         0.00 | 0.00         
+  6      16      74     234 x 1280        3.81%       13 new       3 zero         0.00 | 0.00         
+  6      16      95     432 x 2267        3.43%        6 new      10 zero         0.00 | 0.00         
+  6       5     106     345 x 1618        4.51%        4 new       1 zero         0.00 | 0.00         
+  6       7     113     212 x 1226        7.08%        6 new       1 zero         0.00 | 0.00         
+  7     108     130    1689 x 6278        2.64%       54 new      54 zero         0.02 | 0.03         
+  6      16     254     431 x 2428        7.01%       14 new       2 zero         0.00 | 0.01         
+  6      17     270     377 x 1916        7.34%       15 new       2 zero         0.00 | 0.00         
+  6       6     294     683 x 3492        5.44%        6 new       0 zero         0.01 | 0.01         
+  6       2     318     784 x 3460        4.38%        1 new       1 zero         0.01 | 0.01         
+  7     301     323    3045 x 11476       3.08%      166 new     135 zero         0.08 | 0.15         
+  6      16     734     906 x 4323        9.78%       13 new       3 zero         0.02 | 0.02         
+  6       7     775     928 x 4969        9.43%        6 new       1 zero         0.02 | 0.02         
+  7     666     797    5115 x 17362       5.08%      318 new     348 zero         0.41 | 1.06         
+  7     246    1890    6223 x 25411       4.29%      121 new     127 zero         0.44 | 0.89         
+  7     176    2373    6937 x 27420       4.56%       90 new      86 zero         0.57 | 1.16         
+  8    2736    2756   33670 x 87209       2.43%      776 new    1967 zero        12.01 | 48.06        
+  6       8    4486     879 x 4545       10.72%        8 new       0 zero         0.03 | 0.03         
+  6       9    4543     717 x 4405        8.81%        8 new       1 zero         0.02 | 0.03         
+  7     140    4599    4597 x 20169       5.06%       76 new      66 zero         0.33 | 0.47         
+  7     484    4265    8584 x 32646       6.71%      236 new     252 zero         1.59 | 3.99         
+  7     220    4455    8483 x 32613       6.44%      122 new      98 zero         1.25 | 2.52         
+  7      88    4985    8361 x 32443       6.28%       45 new      43 zero         1.00 | 1.46         
+  7      29    5176    8332 x 32421       6.29%       10 new      19 zero         0.92 | 1.16         
+  8    4934    5224   45173 x 115896      3.67%     1138 new    3821 zero        62.86 | 309.04       
+  8    3422    8420   53738 x 153885      3.71%

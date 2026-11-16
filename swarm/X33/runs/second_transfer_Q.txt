@@ -1,0 +1,19 @@
+{"phase": "raw", "level": 6, "equations": 6, "terms": 672, "seconds": 0.05}
+{"level": 6, "final": false, "equations": 1, "active": 14, "substitutions": 5, "max_degree": 3, "terms": 93, "Xterms": 19179, "seconds": 0.272}
+{"phase": "raw", "level": 7, "equations": 11, "terms": 5449, "seconds": 0.15}
+{"level": 7, "final": false, "equations": 5, "active": 24, "substitutions": 6, "max_degree": 4, "terms": 2103, "Xterms": 118613, "seconds": 1.681}
+{"phase": "raw", "level": 8, "equations": 20, "terms": 32684, "seconds": 0.87}
+{"level": 8, "final": false, "equations": 13, "active": 31, "substitutions": 7, "max_degree": 5, "terms": 17447, "Xterms": 594570, "seconds": 11.683}
+EXPORTED /home/d92/Code/mhd/swarm/X33/runs/second_transfer_Q.matrix.json
+EXPORTED /home/d92/Code/mhd/swarm/X33/runs/second_transfer_Q.nullspace.json
+{"phase": "exterior", "columns": 1, "nonzero_minors": 7, "terms": 15}
+{"phase": "exterior", "columns": 2, "nonzero_minors": 20, "terms": 68}
+{"phase": "exterior", "columns": 3, "nonzero_minors": 30, "terms": 166}
+{"phase": "exterior", "columns": 4, "nonzero_minors": 25, "terms": 115}
+{"phase": "exterior", "columns": 5, "nonzero_minors": 11, "terms": 39}
+{"phase": "exterior", "columns": 6, "nonzero_minors": 2, "terms": 6}
+EXPORTED /home/d92/Code/mhd/swarm/X33/runs/second_transfer_Q.minors.json
+{"phase": "factored_minor", "rows": [0, 1, 2, 3, 4, 5], "degree": 1, "W_order": 0, "pure_W": false}
+{"phase": "factored_minor", "rows": [0, 1, 3, 4, 5, 6], "degree": 1, "W_order": 0, "pure_W": false}
+EXPORTED /home/d92/Code/mhd/swarm/X33/runs/second_transfer_Q.factors.json
+EXPORTED /home/d92/Code/mhd/swarm/X33/runs/second_transfer_Q.json

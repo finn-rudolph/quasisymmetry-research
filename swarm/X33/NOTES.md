@@ -92,3 +92,24 @@ and the requested referee sections. No new existence or exclusion claim yet.
   the requested guarded-chart exclusion without expanding Delta.
 - Next: post ASK for these concrete cluster jobs; obtain/check rational
   restricted certificate; broaden cheap third-jet slices while jobs run.
+
+## Round 4: second-transfer divisor (exact Q)
+
+- `second_transfer.py` completed exact extraction of the8x7 level6-junk
+  transfer into the eight new stage8 conditions. The only two coefficient
+  variables are a=k3_6,b=k3_7. Constant kernel is(1/12,0,0,0,0,0,1).
+- After dropping the first column, exactly2 of28 maximal minors are nonzero;
+  both are nonzero constants times L=a-4b-42. Thus rank6 iff L!=0.
+  Elementary row reduction gives rank5 everywhere L=0 (proof being written
+  in second_transfer_theorem.md). This is a new divisor INSIDE W!=0, since
+  W=-8a+16b+216; for example a=42,b=0 has L=0,W=-120.
+  Do not equate the second-transfer pivot to W, and do not infer full
+  stage10 rank or all-level transfer statements from this n=6 result.
+- Data: `runs/second_transfer_Q.{matrix,nullspace,minors,factors}.json`;
+  extraction+factorization13.7s, exactQ. Initial run failed only on JSON
+  serialization of integer monomials; corrected and completed.
+- `lineW_p32003_L10.json` (only k3_6 free, other8 k3=0):28 equations,
+  19 effective variables, degree14; safe guarded input in cluster/.
+  Local msolve timed out120s at degree8 (matrix53738x153885), no decision.
+- Rational lift of the fixed k3=0 slice timed out120s; no Q certificate.
+  Its theorem file remains explicitly conditional, not an exclusion lemma.
