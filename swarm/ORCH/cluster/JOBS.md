@@ -45,3 +45,4 @@ with `G=2`); for M22's R jobs complex-only components are possible (M22's README
 | 16 Nov 03:05 | 29290628-30 | X35 toric generic input mod 32003 and 65521 (msolve) | normal, 16, 64G, 1 h | **[1] at both primes**, 75 s, 1.7 GB each |
 | 16 Nov 03:10 | 29291093 | M22 B_hw ux_110 at 65521 resubmitted with 360G (OUT_OF_MEMORY at 96G after 4 h 52 min) | preemptable, 16, 360G | |
 | 16 Nov 03:10 | (see slurm out) | X35 toric generic input over Q (msolve char 0; strong evidence, not a certificate) | normal, 16, 64G, 2 h | |
+| 16 Nov 03:15 | 29291697-707 (generators) | M25's ASK (swarm/M25/cluster/README.md, `gen_line.py`): U3 umbilic line, all parameters (a0, g0, s0) symbolic, at 65521 and 32009; G1 (one symbolic parameter s0 / h0 / a0 / g0, stage 10); Z1 (zero strain, g0 / h0 / a0 symbolic); Z3 (h0, a0, g0); G2 (a0, s0); msolve -g 2 | generators 2 / 32G / 3 h; solves 16 / 128G / 24 h | |
