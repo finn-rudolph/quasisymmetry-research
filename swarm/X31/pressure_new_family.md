@@ -161,6 +161,15 @@ outside the zero-quadrupole component. The full decimal profiles in
 their exact definitions are the rational functions evaluated at the
 certified geometry and the unique certified H root.
 
+The same interval certificate verifies that 3m*nu/(2omega) lies strictly
+between consecutive integers for every m=1,2,3,4. Since the full axis
+length is 3pi/omega, these are precisely the nonresonance conditions
+exp(i*m*nu*L)!=1 for the magnetic differential equation. Thus the
+phi-independent beta branch is forced, up to the fixed flux gauge,
+through the orders used by the third- and fourth-order tests on these
+seven closed examples; additional resonant homogeneous beta modes
+cannot remove their fourth-order obstructions.
+
 Embeddedness of the three axes has been certified separately. No claim
 about a convergent field, nested invariant flux tori, or an exact
 quasisymmetric equilibrium follows from this finite formal result.
@@ -210,6 +219,166 @@ possibly nonzero residuals, `residuals[0]` and `residuals[1]`, in the same
 file; the exact third-order polynomial is its `H` entry. Consequently
 fourth-order completion in this divisor is equivalent to those **three
 explicit polynomials** in A,J,omega vanishing, with A>1,omega>0.
-This algebraic reduction is exact; its real zero set has not yet been
-decided. In particular no additional closed fourth-order branch has been
-established by this computation.
+This algebraic reduction is exact. Its real zero set is decided by the
+separate audit `fourth_complete_theorem.md`: exactly one solution satisfies
+A>1,omega>0 (with omega recovered as sqrt(x)). Its existence and
+nonclosure are proved in Section 6 below.
+
+## 6. A certified new fourth-order solution, and its nonclosure
+
+The system of Section 5 has a real solution with
+
+    A = 1.1047775668716118005494241909451722346...,
+    r = J/omega = 0.4640089048251498499689478336286053348...,
+    x = omega^2 = 0.02261280232429792647395858467661515306...,
+    nu = 2omega.
+
+**Proposition.** There is exactly one solution of the three equations in
+the radius-10^-30 cube about the exact decimal center recorded in
+`runs/pressure_fourth_candidate_cert.json`. It satisfies A>1,x>0 and
+therefore defines a real nonzero-quadrupole fourth-order formal solution.
+Its axis is not closed for any number of curvature periods.
+
+**Proof of the algebraic existence assertion.** Substitute J=r*omega
+into the three equations and divide their nonzero overall powers of
+omega. Every remaining omega power is even, so replacing omega^2 by x
+gives the three integer polynomials in
+`runs/pressure_double_reduced.json`. `pressure_double_reduce.py` performs
+this exact coefficient transformation, saving the divided factors. The
+three multidegrees in (A,r,x) are (3,4,2), (3,6,3), (4,6,3).
+
+Let c be the exact decimal center and R=10^-30. The certificate script
+`pressure_fourth_candidate_cert.py` evaluates those polynomials and
+their symbolic Jacobian using Arb balls at 100 decimal digits. It forms
+a fixed approximate inverse Y of the center Jacobian and verifies
+
+    ||Y f(c)||_infinity + R ||Id-Y Df(c+[-R,R]^3)||_infinity < R,
+    ||Id-Y Df(c+[-R,R]^3)||_infinity < 1.
+
+The rowwise upper bounds for the image radius are 5.16e-57, 4.43e-57,
+9.60e-59; the contraction bounds are 5.16e-27, 4.43e-27, 9.60e-29.
+Thus z -> z-Y f(z) is a strict contraction of the cube into itself.
+Banach's theorem supplies a unique zero. The same interval arithmetic
+checks A>1 and x>0, so all denominator conditions in Sections 1 and 5
+hold. Their exact reconstruction therefore supplies the stated finite
+formal expansion. This argument does not rely on msolve's enumeration
+being complete; msolve was only used to locate the center.
+
+**Proof of nonclosure.** Map the whole certified cube to
+
+    omega=sqrt(x), J=r*omega,
+    alpha=sqrt(A+sqrt(A^2-1)), a=alpha/omega, b=1/(alpha*omega).
+
+Use dimensionless time t=omega*s and position X=omega*x_axis. The Bishop
+curvatures are exp(i*r*t)(a cos t-i b sin t). The mapped intervals obey
+0<b<a<9, b<6, |r|<1/2. Integrate the twelve position/frame equations in
+`closure_proof.md` to t=pi/2, starting with its standard orthonormal frame.
+The script uses sixteen Taylor steps h=pi/32, degree90, with rigorous
+tail bounds as follows.
+
+On the complex disk of radius 1/2 around each real step center, each
+sine/cosine of frequency r+-1 has magnitude at most exp(3/4). Hence
+|k1|+|k2| <= 2a exp(3/4) < 40. The full linear position/frame ODE has
+matrix infinity norm <40 on the disk (position rows have norm1). If B
+is a power of two bounding every initial component at the step, Gronwall
+along complex radial paths gives a norm bound B exp(20). Cauchy's
+estimate bounds the omitted tail by
+
+    B exp(20) (1/5)^91/(1-1/5),
+
+because h/(1/2)<1/5. A ball of that radius is added to every updated
+component. This includes the propagated parameter/initial uncertainty,
+Taylor truncation and floating-point rounding. The sum of these explicit
+tail allowances is below 2.56e-54.
+
+At t=pi/2, let d=-sin(r*pi/2)E1+cos(r*pi/2)E2. The validated result is
+
+    -X_y d_z + X_z d_y
+        in [-0.136857309935188853614410 +/- 7.93e-25].
+
+This nonzero scalar triple product proves that the two curvature-normal
+lines at t=0 and t=pi/2 are skew. As in `closure_proof.md`, evenness of
+curvature and torsion about these two points gives half-turn symmetries
+about the respective normal lines. Their product advances the curve by
+one curvature period pi. The product of half-turns about skew lines is a
+screw motion with nonzero axial translation (twice the signed distance
+between the lines), so none of its positive powers has a fixed point.
+Since A>1 the nonconstant curvature has fundamental period pi in t.
+Any closing length would be a positive integer multiple of this period,
+contradicting the preceding screw-motion statement. QED.
+
+The exact audit `fourth_complete_theorem.md` proves that the reduced
+saturated system has precisely ten real roots and only this one
+satisfying A>1,x>0. It combines exact Q quotient dimension58, exact
+substitution of a squarefree degree58 rational univariate representation,
+and exact Sturm/sign tests. Consequently **no member of the entire new
+family in Section 1 has a closed fourth-order axis**. This conclusion is
+restricted to the explicit family and the beta branch stated there.
+
+## 7. Fifth order excludes the entire new family
+
+Evidence: exact rational-polynomial coefficient extraction, the exact
+fourth-order classification, and rigorous Arb evaluation on the certified
+algebraic-point box. This is a computer-assisted proof, not an inference
+from a floating-point residual.
+
+**Theorem.** No member of the family in Section 1 (A>1, omega>0,
+real J, nu != 0,omega) extends through fifth physical order on the
+specified phi-independent particular beta branch, regardless of whether
+the axis closes.
+
+**Proof.** Fifth-order completion implies fourth-order completion. By
+Section 4 and `fourth_complete_theorem.md`, the only possible parameters
+are nu=2omega and the single physical algebraic triple of Section 6.
+It therefore suffices to exclude that triple at fifth order.
+
+`pressure_fifth_exact.py` extends the exact frequency-separated engine
+through level5. It uses the same derivation and energy identity as the
+preceding levels, plus the full pressure sources beta4, S5, [IS]_6 and
+the additional scalar constants (B5,j4,I6). The beta4 equation is solved
+with its zero-mean primitive; the mean fixes the next flux-profile
+combination, as in M23's `EngineG05`. No unknown fifth-order constant
+is assigned a numerical value in this construction.
+
+After the nu=2omega substitution, the script extracts the Laurent
+coefficient multiplying kappa^4 in C54, where C54 is the v^4 coefficient
+of the degree-four terminal polynomial at level5. Denote it by R.
+It is an explicitly saved rational polynomial of 87 terms in the lower
+parameters/profile constants, recorded as `C54_k4` in
+`runs/pressure_fifth_exact_coefficients.json`. The exact engine checks
+that every exponent of
+
+    g50,g41,g32,g23,g14,g05,j4,I6
+
+in R is zero. Thus this compatibility coefficient cannot be changed by
+any new fifth-order freedom. Three other saved coefficients provide
+independent nonzero checks, but R alone suffices.
+
+For its rigorous evaluation, use the radius-10^-30 cube in (A,r,x)
+proved to contain the unique physical root in Section 6. Compute
+omega=sqrt(x), J=r*omega, nu=2omega, I2=J+omega*A by interval operations.
+Every lower profile is then evaluated as its exact rational function
+from `pressure_frequency_solutions.json` and
+`pressure_frequency_double.json`. All denominators avoid zero on the
+box. Finally evaluate every monomial of the exact polynomial R using
+Arb at 100 decimal digits. The resulting enclosure is
+
+    R in [0.00008509375280072112197767 +/- 6.39e-27],
+
+which is strictly positive. The precise interval and the three other
+nonzero coefficient enclosures are recorded in
+`runs/pressure_fifth_exact_certificate.json`. Therefore R is nonzero
+at the exact algebraic root, violating a necessary fifth-order
+compatibility equation. This excludes the unique fourth-order point,
+and hence the entire family. QED.
+
+An earlier numerical check (`pressure_new_fifth.py` at 50 and 70 digits)
+gave rank7 for the 48-by-8 affine fifth-order system and least-squares
+residual 0.22335251369581210161, while all lower coefficient defects were
+below 4.7e-70 in the 70-digit run. Those numerical results are consistent
+with, but are superseded for exclusion by, the interval proof above.
+
+For a fast independent replay, the exact saved coefficient polynomials
+and rational lower profiles can be evaluated over the saved certified
+box without regenerating level5. Regeneration from X28's recurrence is
+`pressure_fifth_exact.py` (about 71 seconds in the recorded run).

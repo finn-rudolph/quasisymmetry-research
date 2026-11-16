@@ -1,0 +1,6 @@
+BASIS_SIZE
+35
+QUOTIENT_DIMENSION
+58
+EXACT_Q_DIMENSION58_PASS
+[sw] 12 min since your last sync: update swarm/X31/NOTES.md, then run  swarm/sw sync X31 <TAG> "..."

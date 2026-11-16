@@ -1,0 +1,19 @@
+RUR_SQUAREFREE_DEGREE58 0.13
+EXACT_Q_DIMENSION_INPUT_MATCHES_FOUR_GENERATORS
+EXACT_RUR_IDEAL_RESIDUAL_ZERO 0 0.3
+EXACT_RUR_IDEAL_RESIDUAL_ZERO 1 0.37
+EXACT_RUR_IDEAL_RESIDUAL_ZERO 2 0.47
+EXACT_RUR_IDEAL_RESIDUAL_ZERO 3 0.48
+EXACT_STURM_TOTAL_REAL_ROOTS 10 0.58
+STURM_BOX 0 xpositive False Aabove1 False physical False refinements 0
+STURM_BOX 1 xpositive False Aabove1 False physical False refinements 0
+STURM_BOX 2 xpositive False Aabove1 False physical False refinements 0
+STURM_BOX 3 xpositive False Aabove1 False physical False refinements 0
+STURM_BOX 4 xpositive False Aabove1 False physical False refinements 0
+STURM_BOX 5 xpositive True Aabove1 False physical False refinements 0
+STURM_BOX 6 xpositive True Aabove1 True physical True refinements 0
+STURM_BOX 7 xpositive True Aabove1 False physical False refinements 0
+STURM_BOX 8 xpositive True Aabove1 False physical False refinements 0
+STURM_BOX 9 xpositive True Aabove1 False physical False refinements 0
+EXACT_RUR_STURM_ONE_PHYSICAL_ROOT_PASS 0.65
+[sw] 12 min since your last sync: update swarm/X31/NOTES.md, then run  swarm/sw sync X31 <TAG> "..."

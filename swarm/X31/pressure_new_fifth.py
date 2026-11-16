@@ -68,6 +68,9 @@ for name,p in conditions[5]:
             row[slot]+=mpq(c)
         rows.append(row);labels.append([name,*key])
 M=mp.matrix([r[:-1] for r in rows]);rhs=mp.matrix([-r[-1] for r in rows])
+profile_free=[{'label':label,'constant':mp.nstr(row[-1],30)} for label,row in zip(labels,rows)
+              if all(v==0 for v in row[:-1]) and abs(row[-1])>mp.mpf('1e-20')]
+print('profile-free fifth rows',json.dumps(profile_free),flush=True)
 U,S,V=mp.svd_r(M);cut=max(S)*mp.mpf(10)**(-digits//2)
 rank=sum(v>cut for v in S)
 y=U.T*rhs;z=mp.matrix(8,1)
@@ -75,6 +78,7 @@ for i in range(8):z[i]=y[i]/S[i] if S[i]>cut else 0
 solution=V.T*z;res=M*solution-rhs
 result={'digits':digits,'rows':len(rows),'rank':rank,'rhs_norm':mp.nstr(mp.norm(rhs),30),
         'residual_norm':mp.nstr(mp.norm(res),30),'singular_values':[mp.nstr(v,15) for v in S],
-        'seconds':time.monotonic()-t0,'evidence':'numerical at rounded high-precision certified point'}
+        'profile_free_rows':profile_free,'seconds':time.monotonic()-t0,
+        'evidence':'numerical at rounded high-precision certified point'}
 print(json.dumps(result),flush=True)
 (OUT/f'pressure_new_fifth_{digits}.json').write_text(json.dumps(result,indent=2)+'\n')

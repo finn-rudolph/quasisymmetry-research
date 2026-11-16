@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 from flint import arb,ctx
 import sympy as s
+import math
 
 ctx.dps=100
 OUT=Path('swarm/X31/runs')
@@ -49,10 +50,17 @@ for branch in json.loads((OUT/'pressure_closed_branches.json').read_text()):
     assert av>1
     fourth=-4*(interval-2*ov)*(interval-ov)**2/5
     assert fourth>0 or fourth<0
+    transform=3*interval/(2*ov)
+    nonresonance=[]
+    for m in range(1,5):
+        val=m*transform;k=math.floor(float(val.mid()))
+        assert val>k and val<k+1
+        nonresonance.append({'m':m,'value':str(val),'strict_integer_interval':[k,k+1]})
     row=dict(rho=branch['rho'],nu_center=branch['nu'],nu_radius='1e-25',
              H_at_left=str(left),H_at_right=str(right),H_nu_on_box=str(derivative),
              nu_minus_omega=str(interval-ov),A_box=str(av),omega_box=str(ov),
-             fourth_C42_kappa4=str(fourth),fourth_order_obstructed=True,certified=True)
+             fourth_C42_kappa4=str(fourth),fourth_order_obstructed=True,
+             beta_nonresonance=nonresonance,certified=True)
     out.append(row)
     print(json.dumps(row),flush=True)
 (OUT/'pressure_closed_arb.json').write_text(json.dumps(out,indent=2)+'\n')

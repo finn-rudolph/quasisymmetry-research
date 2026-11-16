@@ -38,7 +38,7 @@ for i in range(3):
 assert all(z<radius for z in image) and all(z<1 for z in contract)
 av,rho,xv=box;ov=xv.sqrt();alpha=(av+(av*av-1).sqrt()).sqrt()
 a=alpha/ov;b=1/(alpha*ov)
-assert av>1 and xv>0 and a>0 and b>0 and a<9 and b<6 and abs(rho)<arb('1/2')
+assert av>1 and xv>0 and a>b and b>0 and a<9 and b<6 and abs(rho)<arb('1/2')
 
 def trig(w,t,N):
     cc=[(w*t).cos()];ss=[(w*t).sin()]
