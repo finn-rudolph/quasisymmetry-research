@@ -1,0 +1,13 @@
+PASS truncated chi is harmonic
+PASS the perturbed pair is a stage-6 jet (all equations of level <= 6 hold)
+PASS it is not the truncation of the exact solution, and the unperturbed truncation is a jet too
+PASS W(0) != 0 at the base point (W(0) = 419478832/3215625)
+PASS [T]_d = 0 for d <= L-4
+PASS [D]_d = 0 for d <= L-4
+PASS [W u - grad F x grad G]_d = 0 for d <= L-3
+   sharpness: [T]_(L-3) != 0: True;  [W u - n]_(L-2) != 0: True
+PASS (2) f = q z + f3 z^3 is harmonic to first order in z
+PASS (2) d_z G on z = 0 equals -2d^2 q'/R^3 + 4 q q'^2 - 2 q^2 q'' - 2 q^2 q'/R
+PASS (2) q = const (helicoid field) solves it; G = 0 on z = 0
+ALL OK
+exit 0

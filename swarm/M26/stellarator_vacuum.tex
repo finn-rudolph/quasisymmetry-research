@@ -1348,8 +1348,9 @@ line $a=0$, $h=k=1$, $r=2$, $t=2s-2$, $s\neq0$ ($W=-4$) & $L=11$, J, both primes
 $(1,0,1,1,1)$ with $W=-2$ & $L=10$, J, both primes & unit; literal Bezout identities modulo $32003$, $10^9+7$, $10^9+9$.
  \lane{X29} & mod $p$\\
 $(1,0,1,1,1)$, $W$ symbolic & $L=10$, C, $\F_{32009}$, $\F_{65521}$ & unit, off the guard values of $W$ declared by
- the generator ($W=-2$ and others, see Section~\ref{sec:audit}, A5). Cluster job UP (\lane{M25} \texttt{par\_umbpt.py});
- ten numeric values of $W$ at two primes locally & mod $p$\\
+ the generator. Cluster job UP (\lane{M25} \texttt{par\_umbpt.py}). Numeric slices: ten values of $W$ (\lane{M25}) and
+ the three guard values met through stage 9, $W=-2,-\tfrac73$ and one more residue (this audit, Section~\ref{sec:audit},
+ A5): unit at both primes. The guards declared at stage 10 are not recorded in the repository & mod $p$\\
 22 C-slices $(h,a,g,s)$, $sahg\neq0$: 17 random (8 at two primes, 1 at one), 5 prescribed & $L=10$, C, $\F_{65521}$
  (and $\F_{32009}$) & unit on each (7 variables, 19 equations; 140--390 s). \lane{M25}
  \texttt{runs/sweep\_generic\_L10.txt} & mod $p$\\
@@ -1474,3 +1475,424 @@ with parameters.}\\
 \bottomrule
 \end{longtable}
 
+\section{What is not proved}\label{sec:notproved}
+
+\subsection{Conditional steps}
+The theorems are implications. Their hypotheses \PG, \Ust, \Sst\ (Theorem~\ref{thm:A}) and in addition \Szero, \Rst\
+(Theorem~\ref{thm:B}) are open; Section~\ref{sec:evidence} gives the evidence. No step of the proofs of the
+implications is left in outline: Sections~\ref{sec:identities}--\ref{sec:theorems} are complete, and the only results
+used without proof are standard (analyticity of harmonic functions, uniqueness for linear ordinary differential
+equations, the strong maximum principle for a uniformly elliptic operator without zeroth-order term, Ehresmann's
+fibration theorem in Remark~\ref{rem:tori}, the classification of Killing fields of $\R^3$).
+
+\subsection{Fields that the theorems do not cover}
+\begin{enumerate}[leftmargin=2em,label=(\alph*)]
+\item \textbf{Pressure.} Vacuum only. With pressure the conclusion can only be ``axisymmetric'' (tokamaks exist), the
+ analogue of \Rst\ is false as stated, and the base case starts at a higher stage (\lane{X36}); see
+ Section~\ref{sec:pressure}.
+\item \textbf{No stellarator symmetry.} The method lives on a symmetry line. Without the symmetry the corresponding
+ local problem (vacuum jets at a point with $G\neq0$ and $dF\wedge dG\ne0$) is open in the repository.
+\item \textbf{All field lines closed.} Corollary~\ref{cor:C} needs $\uu\cdot\B$ constant on the flux surfaces. If the
+ rotational transform is rational on an open set of surfaces this can fail, and then no normalised witness need exist
+ (class (c) of the repository's reports).
+\item \textbf{Witness singular on the axis.} The theorems need the normalised witness to be $C^2$ (Theorem~\ref{thm:A})
+ or smooth (Theorem~\ref{thm:B}) in a full neighbourhood of the axis. For a weak witness that is regular on the axis
+ this is guaranteed only if $\uu\cdot\B\neq0$ on the axis, which is proved only for an elliptic axis
+ (Lemma~\ref{lem:Cnonzero}). \emph{Not covered:} a degenerate axis (singular transverse Hessian of $\psi$) on which the
+ weak witness vanishes ($C=0$ on $\Gamma$). There the proof of Lemma~\ref{lem:Cnonzero} only gives that the transverse
+ Hessian has rank $\le1$ with the binormal in its kernel wherever the curvature is non-zero.
+\item \textbf{Finite regularity} of the witness in Theorem~\ref{thm:B}: the proof uses jets of order $L-1$ and, in
+ Proposition~\ref{prop:smoothK}, all orders.
+\item \textbf{Zero-field or non-closed axis.} $\B\ne0$ on $\Gamma$ and $\Gamma$ closed are used in Lemma~\ref{lem:A}
+ (the curvature of a closed curve is not identically zero) and in Lemma~\ref{lem:K}.
+\item \textbf{Toroidal shells without the axis} (currents inside the innermost surface). Theorem~\ref{thm:0} still
+ applies on every segment of a symmetry line inside the shell on which $F$ is not constant and gives ``$\uu$ Killing or
+ $\B$ helicoidal''; but a Killing witness is then no contradiction: the vacuum field outside an axisymmetric coil has
+ nested flux tori around the coil. So for shells the conditional conclusion is axisymmetry, and the case ``$F$ constant
+ along the symmetry line'' (excluded at an axis by Lemma~\ref{lem:A}) would have to be treated separately. Not done.
+\end{enumerate}
+
+\subsection{Hypotheses that might be removable, and what was tried}
+\begin{itemize}[leftmargin=2em]
+\item \emph{Analyticity of the witness} (assumed in \lane{M24}'s Theorem~2): removed here
+ (Proposition~\ref{prop:smoothK}), at the price of assuming regular flux surfaces in the smooth version, used only in
+ Lemma~\ref{lem:rank}.
+\item \emph{Definite transverse Hessian}: not needed in Theorem~\ref{thm:B}, at the price of two more finite statements.
+\item \emph{$\uu\cdot\B\ne0$ on a degenerate axis}: see (d). A proof that $C\neq0$ without the Hessian hypothesis would
+ make Corollary~\ref{cor:C} cover every regular axis.
+\item \emph{The statement \Szero.} It is needed only for a line on which both $s$ and $g$ vanish identically. A structural
+ proof (or a parametric computation: Section~\ref{sec:smallest}) would remove it. Note that it cannot be replaced by
+ ``$\B$ is helicoidal on the line'': axisymmetric vacuum fields $d\,\grad\phi+\grad f(R,Z)$, $f$ odd in $Z$, with
+ $q(R)=f_Z(R,0)$ a non-constant solution of $2q^2q''=-2d^2q'/R^3+4qq'^2-2q^2q'/R$ have $s\equiv0$ and $g\equiv0$ on the
+ symmetry line (their witness is the Killing field $R\,\vec e_\phi/d$) and are not helicoid fields.
+\item \emph{Density of field lines, Morse conditions}: not used in Theorems~\ref{thm:A},~\ref{thm:B}. Density of field
+ lines enters only as a sufficient condition for (C1) in Corollary~\ref{cor:C}.
+\end{itemize}
+
+\subsection{Limits of the evidence}
+\begin{itemize}[leftmargin=2em]
+\item A unit ideal modulo $p$ is not a proof over $\Q$ or $\R$; only the rows marked $\Q$ in
+ Section~\ref{sec:evidence} are theorems, and they concern single second jets.
+\item Results with symbolic parameters hold off their guards (Remark~\ref{rem:guards}); for one cluster job the guard
+ list is not recorded (Section~\ref{sec:audit}, A5).
+\item The computer models themselves (two independent families, Appendix~\ref{app:models}) have not been re-implemented
+ in this audit. They have been cross-checked against each other on the conclusions for zero-strain and umbilic slices,
+ against exact symmetric solutions and the exact helicoid family (by the lanes), and, at stages 2--4, against the
+ independent symbolic computation \texttt{checks/c05\_jets.py} (normal form, kernel dimensions $4,5$, the relations of
+ Lemma~\ref{lem:third}).
+\item Finite jets and formal solutions are not fields. In particular the existence of invariant jets of some stage with
+ non-zero strain (they exist through stage 10 at special second jets, \lane{M18}, and through nominal stage 9 over every
+ generic second jet, \lane{M25}) says nothing about fields, and the non-existence of jets at stage $L$ is used here only
+ to exclude points on the symmetry line of an actual field.
+\end{itemize}
+
+\section{Audit report}\label{sec:audit}
+
+\subsection{What was checked}
+Every proof in the chain was read against its source and rewritten (Sections~\ref{sec:identities}--\ref{sec:theorems});
+every identity used was re-derived with new scripts that do not import the lanes' code
+(Appendix~\ref{app:checks}; all pass). The Gr\"obner computations were not rerun, except the audit runs named in A5.
+
+\subsection{Findings}
+\begin{enumerate}[leftmargin=2.6em,label=A\arabic*.]
+\item \textbf{A case missing from the summaries of the chain (correction).} \lane{M25}'s Theorem~L assumes
+ $W\not\equiv0$ on the line and refers the case $W\equiv0$ on the line to ``\lane{M24}'s case (3)'', which is
+ ``$g\equiv0$ \emph{and} $s\not\equiv0$''. The case $s\equiv0$ and $g\equiv0$ on the line is part of \lane{M24}'s case
+ (2) and uses \Bst\ at jets with $W=0$. Hence the list ``\PG, \Ust, \Sst, \Rst'' (with \Sst${}={}$\Bst\ on $W\neq0$) of the
+ orchestrator's summary is not sufficient for Theorem~2 of \lane{M24} / Theorem~\ref{thm:B} here: the statement
+ \Szero\ is needed in addition. \lane{M24}'s own formulation (\Pst, \Bst, \Rst) is correct, and
+ Theorem~\ref{thm:A} is not affected. The evidence for \Szero\ is the slice evidence for \Bst\ in formulation J; the
+ computations in formulation C do not cover it.
+\item \textbf{Two formulations, one implication (gap closed).} The computations of \lane{M25} decide statements about
+ $\chi$-only jets (``nominal stage $L$''); those of \lane{X27}, \lane{X29}, \lane{M22}, \lane{M24} about $(\chi,\uu)$
+ jets of stage $L$. The lanes identified the two stages without proof. Proposition~\ref{prop:chionly}\,(b) proves the
+ implication that the evidence needs (C at nominal stage $L$ $\Rightarrow$ J at stage $L$, on $W\neq0$); the converse is
+ not claimed.
+\item \textbf{Analyticity of the witness is not needed (improvement).} Proposition~\ref{prop:smoothK} and
+ Theorem~\ref{thm:B}: on $\{W\neq0\}$ the witness is analytic anyway, and where $W$ vanishes on the line the
+ infinite-order vanishing of the strain produces a Killing witness $\K$ by analytic continuation of $[\K,\B]$ and
+ $\K\cdot\B$. The anti-invariance of the witness need not be assumed either (Lemma~\ref{lem:unique}\,(c) with
+ Lemma~\ref{lem:rank}).
+\item \textbf{A case not covered by either theorem} (Section~\ref{sec:notproved}\,(d)): degenerate axis with
+ $\uu\cdot\B=0$ on it. The remark in \lane{M24}'s Lemma~N\,(c) that $c(0)\neq0$ follows from \lane{L4}'s Lemma~2 is correct
+ only for an invertible (here: definite) transverse Hessian; the argument needs $dC=0$ on the axis, which is supplied
+ in Lemma~\ref{lem:Cnonzero}.
+\item \textbf{Guards of the cluster job UP.} The result ``the umbilic second jet $(1,0,1,1,1)$ is excluded for every
+ admissible $W$'' holds off the guard values of $W=2g_0$ declared automatically by the generator; the cluster log with
+ that list is not in the repository. Rerunning the generator through stage 9 (\texttt{audit/up\_guards.py}) gives the
+ guards $g_0+1$, $g_0+\tfrac76$ and one further linear factor ($g_0+36087$ modulo $65521$, $g_0+7163$ modulo $32009$; no
+ small rational value). Numeric slices at these three values with \lane{M25}'s engine are unit at nominal stage 10 at
+ both primes (\texttt{audit/umbpt\_guard\_slices.txt}). Guards that appear only at stage 10 are not known here.
+\item \textbf{Sign conventions.} The lanes use $\grad\psi=\B\times\uu$ (\lane{X27}, \lane{X29}) and
+ $\grad\psi=\uu\times\B$ (\lane{M24}, \lane{M25}), and $\eperp=\ex\times\epar$ (\lane{M22}, \lane{M25}) and
+ $\eperp=\epar\times\ex$ (\lane{M24}, Section~8). Nothing depends on the choice, but the formulas of
+ Lemmas~\ref{lem:Bx27},~\ref{lem:N} and~\ref{lem:third}\,(c) change sign with the first one. This document uses
+ $\grad\psi=\B\times\uu$ and $\eperp=\epar\times\ex$ throughout; the signs were fixed by the checks
+ \texttt{c02}, \texttt{c05}.
+\item \textbf{Statements that were weakened.} \Rst\ is needed only at jets with $a\neq0$ (the proof of
+ Theorem~\ref{thm:0} chooses the interval inside $\{a\ne0\}$), like \Bst; \lane{M24} states it for all $a$. \Ust\ and
+ \PG\ are needed only where $W\neq0$.
+\item \textbf{No error} was found in the proofs of \lane{X27} (Lemmas A, B), \lane{M22} (Lemmas 0, 1, Proposition 2,
+ Corollary 3, Proposition 6\,(a)), \lane{M24} (Lemmas H, S, ODE, N, K, Propositions R1, R2, Theorems 0--2, Lemma Phi),
+ \lane{M25} (Lemma 1, Lemma 3\,(c), Theorem L, apart from A1) or \lane{X29} (Lemma A).
+ Not audited, because not used: \lane{M24}'s Lemma S$'$, \lane{M25}'s Propositions 2, 4, 5 (the structure of the line
+ system, used only to organise computations), \lane{M22}'s Proposition 6\,(b),(c), \lane{M18}'s Lemmas 2, 3.
+\end{enumerate}
+
+\section{The smallest computations that would remove the conditions}\label{sec:smallest}
+
+Sizes and times are those reported by the lanes (workstation: 4 cores, 2--4\,GB; cluster nodes up to 700\,GB).
+\begin{longtable}{@{}p{0.13\textwidth}p{0.36\textwidth}p{0.45\textwidth}@{}}
+\toprule
+Statement & Smallest decisive computation & Honest feasibility\\
+\midrule
+\endhead
+\Ust & job U3: $(a,g,s)$ symbolic, C, stage 9: 11 variables, 23 equations, degree $\le34$, 4.4\,MB input; two primes &
+ Modulo $p$: plausible on the cluster (locally $>5$\,GB after 12 min); running. Over $\Q$: no route known for three
+ parameters; with automatic guards the system reduces to three unknowns $(k',k'',g')$ and three parameters (degree about
+ 29 with one parameter symbolic), where a resultant chain with certified guards might work. Estimate: weeks, uncertain.\\
+\Sst & job Z3: $(h,a,g)$ symbolic, C, stage 9, with ZU ($h\equiv0$) and ZE ($8kh+g\equiv0$); or \lane{M22}'s
+ \texttt{B\_ahw} + B1 in formulation J & In formulation J the three-parameter job ran out of memory at 128\,GB (F4
+ degree 15--16, matrices $3.5\cdot10^6\times4.7\cdot10^6$); 700\,GB reruns pending. In formulation C untested with three
+ parameters; one parameter did not finish locally. Modulo $p$: possible but not assured. Over $\Q$: on one slice the
+ one-parameter certificate has 13\,GB; a three-parameter certificate is out of reach by lifting.\\
+\Szero & new job: formulation J, stage 9, both line conditions, $(a,h,\omega)$ symbolic ($t=-r$) & Not attempted
+ before this audit. Expected to be much smaller than \texttt{B\_ahw} (the $W$-line conditions remove one free
+ coordinate per level).\\
+\Rst & jobs A1 (four parameters: 21 variables, 40 equations, 693\,126 terms) + A2 ($h=0$) & A2: half done (unit for one
+ test in seconds). A1: generated in 6 min; the solve was stopped locally at 2.75\,GB; on the cluster pending. A3 (fixed
+ $a$) is the fallback. Modulo $p$: plausible. Over $\Q$: the structure found by \lane{M24} (every equation divisible by
+ $z$ on $\Phi=0$) suggests that a structural proof is the realistic route.\\
+\PG & four parameters $(h,a,g,s)$, seven unknowns, stage 10 or 11 & A slice takes 140--390\,s; one symbolic parameter
+ exceeded 3.35\,GB without an answer; four parameters by Gr\"obner bases is out of reach at any memory size tried in
+ this project (similar systems exploded at F4 degree 9 with $10^5$ pairs). \textbf{Needs a structural idea}; the
+ line system of \lane{M25} (a vector field on a 12-dimensional phase space with five conditions at level 5) is the
+ natural starting point.\\
+\bottomrule
+\end{longtable}
+\noindent A cheaper intermediate goal that would already be a theorem: the statements over $\Q$ on an \emph{open set}
+of second jets near axis-type jets with definite $Q$ would give Theorem~\ref{thm:A} for fields whose jets at the
+crossing lie in that set. No such open-set result exists yet either.
+
+\section{Equilibria with pressure: the analogous conditional statement}\label{sec:pressure}
+
+This section is shorter and has a weaker status: the implication is proved to the same standard as in the vacuum case,
+but the jet model behind the two finite statements (\lane{X32}) and the exact counterexamples of \lane{X36} quoted below
+were not re-examined in this audit, and there is almost no positive evidence for the finite statements yet. With
+pressure the conclusion can only be \emph{axisymmetry} (tokamak equilibria are quasisymmetric), not non-existence.
+
+\subsection{Setting}
+$N\subset\R^3$ is open and connected; $\B$ and $p$ are real-analytic on $N$; $C,D$ are real-analytic functions on an
+interval containing $p(N)$; $\B$ and $C(p)$ have no zeros. The \emph{one-system form} of a quasisymmetric equilibrium is
+\begin{equation}\label{eq:onesystem}
+ \curl\B=-\uu-D(p)\,\B,\qquad \uu:=\frac{C(p)\,\B+\grad p\times\B}{F},\qquad \dv\B=0,\qquad \B\cdot\grad p=0,\qquad \uu(F)=0 .
+\end{equation}
+\begin{lemma}\label{lem:P1}
+Let~\eqref{eq:onesystem} hold. Then $(\curl\B)\times\B=\grad p$, $\B\times\uu=\grad p$, $\uu\cdot\B=C(p)$, $\dv\uu=0$,
+$[\uu,\B]=0$, $\uu(p)=0$ and $S_{\uu}\B=\tfrac12(C'-D)\grad p$. If $a$ is a solution without zeros of $a'/a=(C'-D)/C$,
+then $\vv:=\uu/a(p)$ satisfies $\dv\vv=0$, $S_{\vv}\B=0$ (i.e.\ $\vv\in V(\B)$), $[\vv,\B]=0$ and $\vv(p)=0$.
+\end{lemma}
+\begin{proof}
+$\B\times(\grad p\times\B)=F\grad p-(\B\cdot\grad p)\B=F\grad p$ gives $\B\times\uu=\grad p$ and
+$(\curl\B)\times\B=-\uu\times\B=\grad p$; $\uu\cdot\B=C$; $\uu(p)=\uu\cdot(\B\times\uu)=0$.
+$0=\dv\curl\B=-\dv\uu-D'\,\B\cdot\grad p-D\,\dv\B=-\dv\uu$.
+$0=\curl\grad p=\curl(\B\times\uu)=[\uu,\B]$. For arbitrary fields,
+$[\ww,\B]=\grad(\ww\cdot\B)+(\curl\B)\times\ww-2S_{\ww}\B$ (\texttt{checks/c01}); with $\ww=\uu$ and
+$(\curl\B)\times\uu=-D\,\B\times\uu=-D\grad p$ this is $0=(C'-D)\grad p-2S_{\uu}\B$.
+Finally $\dv(\uu/a)=-\uu(a)/a^2=0$, $[\uu/a,\B]=-\B(1/a)\uu=0$, and
+$S_{\vv}\B=S_{\uu}\B/a-\tfrac{a'}{2a^2}\big(\uu\,(\B\cdot\grad p)+\grad p\,(\uu\cdot\B)\big)
+=\tfrac1{2a}\big((C'-D)-\tfrac{a'}aC\big)\grad p=0$.
+\end{proof}
+Stellarator symmetry about $l$: $p\circ\sigma=p$ and $\sigma_*\B=-\B$; then $\uu$ and $\vv$ are anti-invariant, $F$ and
+$P:=p+F/2$ are even, $G$ is odd. On $l$: $\B\perp l$, and $\partial_m B_n=0$ for normal indices $m,n$ ($B_y,B_z$ are
+even); we call this property (L$'$).
+
+\subsection{Propagation of zero strain without an equation for the current}
+\begin{lemma}[\lane{M24}, Lemma 1G]\label{lem:1G}
+Let $\B$ be a smooth divergence-free field near a segment $I$ of $l$ with {\rm(L$'$)}: on $I$, $\B\neq0$, $\B\perp l$ and
+$\partial_mB_n=0$ for $m,n\in\{y,z\}$. Let $\kappa_l:=\ex\cdot(\B\cdot\grad)\B/|\B|^2$ on $I$ (the component along $l$
+of the curvature vector of the field line). Let $\vv\in V(\B)$ be smooth with $S_{\vv}=\Ord(\rho^n)$ on $I$, $n\ge2$.
+Then there is a Killing field $\K$ with $\vv-\K=\Ord(\rho^{n+1})$ and $[\vv-\K]_{n+1}=c(x)\eta^{n+1}\ex$, and
+$c\,\kappa_l=0$ on $I$. Hence, if $\kappa_l\neq0$ on a dense subset of $I$, $S_{\vv}=\Ord(\rho^{n+1})$ on $I$.
+\end{lemma}
+\begin{proof}
+The first part is word for word the proof of Lemma~\ref{lem:prop}\,(i), which uses only $D^2\vv=\Ord(\rho^{n-1})$,
+$[S_{\ww}]_n\B_0=0$ and $\dv\ww=0$. For the second, put $\ww=\vv-\K\in V(\B)$, $f=\ww\cdot\B$, $\vec J=\curl\B$. By
+(L$'$), $\B=\B_0(x)+(b_\eta\eta+b_\zeta\zeta)\ex+\Ord(\rho^2)$ with $b_\eta=\partial_\eta B_x$,
+$b_\zeta=\partial_\zeta B_x$ on $l$, and $b\,b_\zeta=\ex\cdot(\B\cdot\grad)\B=b^2\kappa_l$. As before
+$f=\Ord(\rho^{n+2})$, $[f]_{n+2}=c\,\eta^{n+1}(b_\eta\eta+b_\zeta\zeta)+b\,\omega$, $\omega=\epar\cdot[\ww]_{n+2}$.
+The component $(\parallel,\parallel)$ of $[S_{\ww}]_{n+1}$ is $\partial_\zeta\omega$, and
+$[S_{\ww}(\B,\B)]_{n+1}=b^2\partial_\zeta\omega$ must vanish, so $\omega=d(x)\eta^{n+2}$.
+For arbitrary fields (\texttt{checks/c01})
+\[
+ \Lap(\ww\cdot\B)=\vec J\cdot\curl\ww-\ww\cdot\curl\vec J+\ww(\dv\B)-\B(\dv\ww)+2\dv(S_{\ww}\B),
+\]
+so here $\Lap f=\vec J\cdot\curl\ww-\ww\cdot\curl\vec J$. At normal degree $n$ the left side is
+$\Lap_\perp[f]_{n+2}=(n+2)(n+1)(c\,b_\eta+b\,d)\eta^n+(n+1)n\,c\,b_\zeta\,\eta^{n-1}\zeta$, and the right side is
+$\vec J\cdot(\gperp(c\eta^{n+1})\times\ex)=-(n+1)c\,(\vec J\cdot\epar)\,\eta^n$. The coefficient of $\eta^{n-1}\zeta$
+gives $c\,b_\zeta=0$.
+\end{proof}
+(Checked for $n=2,3$ with a generic field satisfying (L$'$) in \texttt{checks/c07\_lemma1G.py}.) In vacuum
+$\kappa_l=F'/(2F)$ and this is Lemma~\ref{lem:prop}; with force balance $(\B\cdot\grad)\B=\grad P$, so
+$\kappa_l=P'/F$ with $P=p+F/2$ the total pressure. Proposition~\ref{prop:base} holds verbatim for an anti-invariant
+$\vv\in V(\B)$ and any $\B$ with (L$'$): its proof uses only the anti-invariance of $\vv$, $S_{\vv}\B=0$ and
+$\operatorname{tr}S_{\vv}=0$. Therefore:
+\begin{corollary}[\lane{M24}, Corollary 3P]\label{cor:3P}
+Let~\eqref{eq:onesystem} hold on $N$, stellarator-symmetric about $l$, and let $I\subset l\cap N$ be a segment on which
+$P$ is not constant. If $S_{\vv}=\Ord(\rho^2)$ on $I$ (equivalently: $S_{\vv}=0$ on $I$ and $\vv$ restricted to $I$ is
+affine in $x$), then $\vv$ is a Killing field on $N$: $\uu=a(p)\K$, and $\B$, $p$ are invariant under $\K$.
+\end{corollary}
+
+\subsection{The axis}
+Let $\Gamma\subset N$ be an embedded closed curve with $\B$ tangent to $\Gamma$ and $\grad p=0$ on $\Gamma$. Then
+$\uu=\vartheta\B$ on $\Gamma$ with $\vartheta=C(p_0)/F$, and the proofs of Lemmas~\ref{lem:A}, \ref{lem:Bx27},
+\ref{lem:N} apply with $\psi=p$ and with $(\B\cdot\grad)\B=\grad P$ in place of $\grad F/2$ (on $\Gamma$, $\grad p=0$,
+so again $\grad F=2F_0\vec\kappa$): $F$ is constant on $\Gamma$, $\grad F\neq0$ is normal to $\Gamma$, and
+$W=-\vartheta^{-1}(J\grad F)\cdot Q(J\grad F)$ with $Q$ the transverse Hessian of $p$. So at a crossing $x_0$ of
+$\Gamma$ with a symmetry line: $F'(x_0)\neq0$ and $P'(x_0)=F'(x_0)/2\neq0$; if $Q$ is definite, also $W(x_0)\neq0$ and
+$p''(x_0)\neq0$.
+
+\subsection{The conditional theorem}
+The finite statements are formulated in \lane{X32}'s normal form at a point of $l$ with $\grad p\neq0$
+($\B(0)=\ez$, $\grad p(0)=\ex$, $C(p(0))=c\neq0$; seven second-jet parameters), for invariant jets of the system
+\eqref{eq:onesystem} including the Taylor coefficients of the profiles:
+\begin{itemize}[leftmargin=2em]
+\item $(\mathrm P_p)$: every real invariant stage-12 jet with $W(0)\neq0$ has $S_{\vv}(0)=0$.
+\item $(\mathrm B_p)_L$: every real invariant stage-$L$ jet with $P_x(0)\neq0$ and zero normalised strain along the line
+ ($[x^j]S_{\vv}(x,0,0)=0$, $0\le j\le L-3$) has $\partial_x^2\vv(0)=0$.
+\end{itemize}
+\begin{theorem}[\lane{X36}, Theorems P0a and P1]\label{thm:P}
+Let~\eqref{eq:onesystem} hold on $N$ with $p\circ\sigma=p$, $\sigma_*\B=-\B$, and let $\Gamma\subset N$ be an embedded
+closed analytic curve with $\sigma(\Gamma)=\Gamma$, $\B$ tangent to $\Gamma$, $\grad p=0$ on $\Gamma$ and definite
+transverse Hessian of $p$ on $\Gamma$. If $(\mathrm P_p)$ and $(\mathrm B_p)_L$ hold for some $L$, then $\uu=a(p)\K$ with
+$\K$ a rotation field, $\Gamma$ is a circle about its axis, and $\B$, $p$ are axisymmetric on $N$.
+\end{theorem}
+\begin{proof}
+As in Lemma~\ref{lem:stell}\,(d) there is $x_0\in\Gamma\cap l$. By the previous subsection $F'$, $P'$, $W$ and $p''$ are
+non-zero at $x_0$; let $I$ be an interval of $l$ around $x_0$ on which $F'P'W\neq0$ and $p'\neq0$ off $x_0$. At every
+point of $I\setminus\{x_0\}$ the stage-12 jet is defined ($\grad p=p'\ex\neq0$) and has $W\neq0$, so
+$S_{\vv}=0$ there by $(\mathrm P_p)$, hence on $I$ by continuity. Then the line conditions of $(\mathrm B_p)_L$ hold at
+every point of $I\setminus\{x_0\}$, so $\partial_x^2\vv=0$ there, hence on $I$; by Proposition~\ref{prop:base}\,(c),
+$S_{\vv}=\Ord(\rho^2)$ on $I$, and Corollary~\ref{cor:3P} gives that $\vv$ is a Killing field on $N$, non-zero because
+$\vv\cdot\B=C/a\neq0$. On $\Gamma$, $\vv$ is tangent and non-zero, so $\Gamma$ is a closed orbit of $\vv$; as in
+Lemma~\ref{lem:K}, $\vv$ is a rotation field and $\Gamma$ a circle about its axis. $[\vv,\B]=0$ and $\vv(p)=0$ are the
+axisymmetry.
+\end{proof}
+Without the Hessian hypothesis one needs, as in Theorem~\ref{thm:B}, a statement for lines on which $\grad G=0$.
+The vacuum form of \Rst\ is false with pressure (\lane{X36}: an exact rational stage-14 jet off the ``cylindrical''
+second jets), and the natural target, ``$\grad G=0$ on the line implies $G\equiv0$'', is open.
+
+\subsection{Status of the finite statements with pressure}
+\begin{itemize}[leftmargin=2em]
+\item $(\mathrm B_p)_L$ is false for $L\le8$: on \lane{X32}'s second jet $(1,0,1,0,0,0,0)$ there is an exact rational
+ stage-8 jet with zero normalised strain along the line and $\partial_x^2\vv(0)\neq0$, $W=24$, $P_x=2$ (\lane{X36}, exact
+ over $\Q$, rerun by the orchestrator). Its third jet has no stage-9 completion (a verified Bezout identity over $\Q$);
+ this is one third jet, not a slice. Stage 10 on slices: every cluster run hit its time limit. No positive evidence
+ for any $L$.
+\item $(\mathrm P_p)$: \lane{X32}'s stage-12 computations did not finish (pair explosion at F4 degree 7); exact
+ reductions only. No evidence either way beyond the vacuum limit.
+\item So Theorem~\ref{thm:P} is, at present, a reduction and not evidence of rigidity; it shows which two finite
+ statements would give ``stellarator-symmetric quasisymmetric equilibria with pressure near an elliptic axis are
+ axisymmetric''. The hypotheses $C\neq0$ and analyticity of $\B,p,C,D$ are part of the setting; $C=0$ (zero parallel
+ current on a surface) is not covered.
+\end{itemize}
+
+\appendix
+
+\section{The computer models and how to reproduce the computations}\label{app:models}
+
+\subsection{Formulation J: invariant \texorpdfstring{$(\chi,\uu)$}{(chi,u)} jets}
+\emph{Exporter.} \texttt{swarm/X29/inv\_model.py} (class \texttt{InvariantModel}, built on \texttt{swarm/X13/model.py}).
+Unknowns: the coefficients of the $\sigma$-odd harmonic parts $\chi_n$ and of the anti-invariant parts $\uu_{n-1}$,
+$n\le L$, with the first two levels set to the normal form~\eqref{eq:nf} (numbers, or symbols \texttt{h,k,r,t} / \texttt{s,omega}
+with $r=s+\omega$, $t=s-\omega$). The equations of level $n$ are linear in the unknowns of level $n$; at each level the
+exporter solves this linear system exactly over $\Q$, writing the solution as a particular solution plus kernel
+coordinates \texttt{k<n>v<j>} ($\lfloor n/2\rfloor+3$ of them for $a\neq0$), and keeps the compatibility conditions
+(polynomials in the kernel coordinates of lower levels). Equations of the form $c\,x+f=0$ with a non-zero constant $c$
+are used to eliminate $x$ (``constant-pivot elimination''), so no component is lost and none is added. The top level
+$L$ is eliminated, which is why the line conditions stop one or two orders early (Definition~\ref{def:linecond}).
+\emph{Line conditions.} \texttt{swarm/M22/line\_model.py} (zero strain), \texttt{swarm/M22/wline\_model.py} ($W=0$ along the
+line; option \texttt{--sline} imposes both). \emph{Parameters.} \texttt{swarm/M22/core\_param.py},
+\texttt{wline\_param.py}, \texttt{swarm/M24/cluster/gen\_rstar.py}: pseudo-elimination with pivots that are polynomials
+in the parameters; the pivot factors are printed and are the guards of the job.
+\emph{Solver.} msolve (reduced Gr\"obner basis modulo $p$); Singular \texttt{lift} over $\Q$ with verification of the
+identity by python-flint (\texttt{swarm/M22/slice\_cert.py}, \texttt{cert\_batch\_w.py}, \texttt{swarm/X34/m22/}).
+
+\subsection{Formulation C: \texorpdfstring{$\chi$}{chi}-only jets in line variables}
+\emph{Engine.} \texttt{swarm/M25/pjet.py} (numeric parameters, arithmetic modulo a prime $p\equiv1\pmod 4$ with
+$i\in\F_p$), \texttt{pjet2.py} (symbolic parameters, formal fractions, declared units), generator
+\texttt{swarm/M25/cluster/gen\_line.py}. Unknowns: Taylor coefficients in $x$ of the line functions $k,h,a,g$ and of
+$\gamma_5,\gamma_7,\dots$ (Appendix~\ref{app:linesys}); at stage $w$ the engine expands $T$ and $D$ to total degree
+$w-4$ in $(x,w,\bar w)$, solves the coefficients of degree $w-4$ for the stage-$w$ jets with constant pivots and keeps
+the remaining equations. The symbolic route \texttt{linesys.py}, \texttt{tower.py} (over $\Q$) was validated against a
+Cartesian computation (\texttt{t2\_validate.py}) and the engine against the symbolic route and on an exact axisymmetric
+solution (\texttt{t20}, \texttt{t32}).
+
+\subsection{Commands}
+From the repository root (branch \texttt{swarm}); \texttt{swarm/sw run <lane> <script>} runs the project Python.
+{\small
+\begin{verbatim}
+# (P): X27's slice, X29's sweep
+taskset -c 0-3 msolve -g 1 -t 4 -f swarm/X27/runs/inv_loc_p32003_L11_msolve_p32003_slice0.ms -o out.txt
+swarm/sw run X29 swarm/X29/rational_exclusion_audit.py         # the exact-Q exclusion at (0,1,1,2,1)
+# (B), (R*): M22 / M24
+swarm/sw run M22 swarm/M22/sweep_line.py 9 32003 chk 1,1,1,1    # B(9) on (1,1,1,1,-1)
+swarm/sw run M22 swarm/M22/wline_model.py --stage 9 --pars 1,1,1,1,1     # no jet with W = 0 on the line
+swarm/sw run M24 swarm/M24/rstar_sweep.py 9 32003 1 20 40       # (R*) on 83 second jets
+# (P_G), (U), (S): M25
+swarm/sw run M25 swarm/M25/slice.py --L 10 --seed 1 --msfrom 10 # one generic slice
+swarm/sw run M25 swarm/M25/slice_h0.py --L 9 --seed 1           # umbilic line slice
+swarm/sw run M25 swarm/M25/slice_s0.py --L 9 --seed 1           # zero-strain slice
+# this audit
+swarm/sw run M26 swarm/M26/audit/up_guards.py --L 9 --p 65521   # guards of the job UP
+swarm/sw run M26 swarm/M26/audit/umbpt_slice.py --p 65521 --g0 10919 --out <dir>   # then msolve -g 2
+\end{verbatim}
+}
+\subsection{Files and hashes}
+First 16 hexadecimal digits of the SHA-256 of the files quoted in Section~\ref{sec:evidence} (repository state of
+16 November 2026).
+{\small
+\begin{verbatim}
+5554266d11372e92  swarm/X27/runs/inv_loc_p32003_L11_msolve_p32003_slice0.ms
+08df892f321ac3a1  swarm/X27/runs/lowjet_certificate.json
+29d0b8476a82ebce  swarm/X29/runs/sweep1.json
+1a774ca6e6eef989  swarm/X29/runs/random_sweep.json
+2d86fa2e91acdb14  swarm/X29/runs/a0_s_Q_L11_compact.json
+7ca87be4ad4058a9  swarm/X29/runs/a0_alt_Q_L10.json
+07938eba5e9db5b7  swarm/X29/runs/a0_alt_dual.json
+960ac4504019d229  swarm/X29/runs/restart_cert_h0_Wm2_Q_L10.json
+46e83706199365da  swarm/M22/runs/sweep2_L9_p32003_seed1.json
+86eea12d67b96216  swarm/M22/runs/sweep2_L9_p65521_seed1.json
+3cb5f2d9600ec5e1  swarm/M22/runs/cert_batch_w_L9.json
+2d2dd2096192e451  swarm/M22/runs/cert_batch_b_a0.txt
+2c552e0ce4f8a42a  swarm/M22/runs/sweep3_L9_p32003_seed1.txt
+cbe944f13cd729ba  swarm/M22/runs/sweep3_L9_p65521_seed1.txt
+329e0bdb3e863c83  swarm/M24/runs/rstar_sweep_L9_p32003_seed1.json   (same summary at p = 65521)
+4e00a247e92186ac  swarm/M24/runs/rstar_batch_xxy.txt
+be0c145a703cfae9  swarm/M24/runs/rstar_h0_batch.txt
+688dbaa45ee824ad  swarm/M24/runs/a0_hI.txt
+c202436c4146305b  swarm/M25/runs/sweep_generic_L10.txt
+e0c63e805f61b2b9  swarm/M25/runs/sweep_branches.txt
+21cbac6a2d19b898  swarm/M25/runs/sweep_umbpt.txt
+e02eb14bd974c1bf  swarm/X34/m22/h_zero.certificate.json
+f8f9089f72ec672a  X34's Q(k3v0) certificate.json (on the cluster, 13 GB, not in the repository)
+\end{verbatim}
+}
+
+\section{Independent checks made for this document}\label{app:checks}
+All scripts are in \texttt{swarm/M26/checks/}, written for this document, and use only sympy; logs in
+\texttt{checks/out/}. Run: \texttt{SW\_MEM\_GB=2 swarm/sw run M26 swarm/M26/checks/<name>.py}.
+\begin{longtable}{@{}p{0.2\textwidth}p{0.75\textwidth}@{}}
+\toprule
+Script & What it verifies (exactly, for generic functions or symbolic parameters)\\
+\midrule
+\endhead
+\texttt{c01\_identities.py} & Lemma~\ref{lem:id}; the identities (F1)--(F3); their generalisation to fields with
+ current (Section~\ref{sec:pressure}); rescaling of a witness (Lemma~\ref{lem:norm}); $\curl(\B\times\uu)$; the vector
+ identities of Lemma~\ref{lem:unique} and Proposition~\ref{prop:chionly}; second derivatives from the strain.\\
+\texttt{c02\_axis.py} & Lemmas~\ref{lem:Bx27},~\ref{lem:N} on an axisymmetric field with arbitrary polynomial flux function;
+ Lemma~\ref{lem:A} on $\grad\phi$; Lemma~\ref{lem:K} on an axisymmetric vacuum field (the witness is
+ $\grad F\times\grad G/W$, $\Delta^*\psi=0$).\\
+\texttt{c03\_lemma1.py} & Lemma~\ref{lem:prop} for $n=2,3,4$ with arbitrary $\B_0(x)$ (solution space of the leading
+ equations; both expansions); Proposition~\ref{prop:base}.\\
+\texttt{c04\_lemmaS.py} & The leading part of $G(\chi_h+\xi)-G(\chi_h)$ for $m=3,4,5$ and arbitrary $\chi_h$;
+ Lemma~\ref{lem:H}; the helicoid functions~\eqref{eq:hel}; Lemma~\ref{lem:ODE}.\\
+\texttt{c05\_jets.py} & An independent invariant jet computation at stages 2--4 with symbolic second jet:
+ Lemma~\ref{lem:nf}, Lemma~\ref{lem:third}\,(a)--(d) (also separately at $a=0$), kernel dimensions $4$ and $5$ at levels
+ $3$, $4$ and the absence of compatibility conditions there, the coefficients of Proposition~\ref{prop:base}. (8 minutes.)\\
+\texttt{c06\_chionly.py} & Proposition~\ref{prop:chionly}\,(b) on explicit truncated data, and the non-helicoid
+ axisymmetric fields with $s\equiv g\equiv0$ of Section~\ref{sec:notproved}.\\
+\bottomrule
+\end{longtable}
+
+\section{The line system (summary of \lane{M25})}\label{app:linesys}
+This appendix is not used in the proofs; it describes the objects in which part of the evidence is expressed. A
+$\sigma$-odd harmonic function near $l$ is determined by complex functions $c_1(x),c_3(x),c_5(x),\dots$:
+\[
+ \chi=\re\sum_{m\ \mathrm{odd}}\ \sum_{j\ge0}\frac{(-1)^j\,m!}{4^j\,j!\,(j+m)!}\,|w|^{2j}\,c_m^{(2j)}(x)\,w^m,
+ \qquad c_1=B_y-iB_z\ \text{on }l .
+\]
+With $\lambda=c_1'/c_1=k+ih$ (in \lane{M25}'s orientation of the frame) and the gauge-invariant functions
+$\gamma_m=c_m\bar c_1^{(m-1)/2}/c_1^{(m+1)/2}$, the equations $T=0$, $D=0$ become polynomial differential equations
+along $l$: the coefficient of $w^n$ in $T$ determines $\gamma_{n+4}$ with pivot proportional to $gk(a+i)$ (so
+$\gamma_5,\gamma_7,\dots$ are functions of the jets of $\lambda,\gamma_3$ where $W\neq0$), and the remaining coefficients
+are conditions on the four real functions $k,h,a,g$, where $24\gamma_3=(-5k^2-3h^2+3k'-2ga)+i(2g-6kh+h')$. At normal
+level 1 there is one real equation, $2k^2g\,s'=S_1$ (with $s$ given by~\eqref{eq:E0}); at level 3 two derivatives are
+determined and one further equation appears; where $sahgk\neq0$ the solutions of levels 1 and 3 are integral curves of
+a vector field on a 12-dimensional phase space, and levels $5,7,\dots$ impose $5,7,\dots$ more conditions. On $s=0$,
+$S_1$ is a linear combination of the two components of $\uu_0''$ with coefficients $8kh+g$ and $5k^2+4h^2+ga-4k'$,
+which is why $8kh+g$ appears as a guard in the zero-strain computations. These statements are exact identities over
+$\Q$ verified by \lane{M25}'s scripts; they were not re-derived here.
+
+\begin{thebibliography}{9}
+\bibitem{BKM20} J.~W. Burby, N. Kallinikos, R.~S. MacKay, \emph{Some mathematics for quasi-symmetry}, J. Math. Phys.
+ \textbf{61} (2020) 093503; arXiv:1912.06468. (Coordinate-free definition by a symmetry field.)
+\bibitem{RHB20} E. Rodr\'iguez, P. Helander, A. Bhattacharjee, \emph{Necessary and sufficient conditions for
+ quasisymmetry}, Phys. Plasmas \textbf{27} (2020) 062501; arXiv:2004.11431.
+\bibitem{GB91} D.~A. Garren, A.~H. Boozer, \emph{Existence of quasihelically symmetric stellarators}, Phys. Fluids B
+ \textbf{3} (1991) 2822. (Near-axis expansion; overdetermination at third order.)
+\bibitem{repo} Repository of the project, branch \texttt{swarm}: lane files \texttt{swarm/<lane>/theorem.md},
+ \texttt{result.md}; referee notes \texttt{swarm/ORCH/referee\_round3.md}; report \texttt{reports/quasisymmetry.tex}.
+\end{thebibliography}
+
+\end{document}
