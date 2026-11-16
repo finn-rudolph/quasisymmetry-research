@@ -22,7 +22,11 @@ last (complex-only exceptional loci are possible; M22 / M24 found 4h^2 + k^2 = 0
 | G1a-d | `generic --sym s0 --pars 5,7,11,13 --p 65521 --L 10 --out G1s` ; same with `--sym h0`, `--sym a0`, `--sym g0` | fixed parameters: 7 variables, 19 equations, msolve 140-200 s, < 1 GB; one symbolic parameter: see NOTES | `[1]` |
 | G2 | `generic --sym a0,s0 --pars 5,7,11,13 --p 65521 --L 10 --out G2as` | not attempted | `[1]` |
 
-Priorities: U3 (it would settle the umbilic line mod p for all parameters), then G1a-d, Z1a-c, then Z3, G2.
+| ZU | `zerostrain --umbilic 1 --sym a0,g0 --p 65521 --out ZU_p65521` (zero strain and h = 0 on the line) | generation 2.5 min; input 1.2 MB, 9 variables; msolve above 2.3 GB after 11 CPU-min (stopped) | `[1]`, `[1]` |
+| ZE | `zerostrain --e0 1 --sym h0,a0 --p 65521 --out ZE_p65521` (zero strain and 8kh + g = 0 on the line) | generation needs more than 3 GB | `[1]`, `[1]` |
+
+Priorities: U3 (it would settle the umbilic line mod p for all parameters), then G1a-d, Z1a-c, then Z3, G2, ZU, ZE.
+(ZU and ZE were added after the first ASK; they are the two special line cases of the zero-strain branch, theorem.md Sec. 6.)
 What each would give:
 - U3 `[1]` at two primes: no stellarator-symmetric vacuum QS solution with W != 0 has B0 of constant direction along a symmetry
   line with non-zero strain (CLAIM, mod p), for ALL second jets of that stratum; the pointwise version of this stratum was left

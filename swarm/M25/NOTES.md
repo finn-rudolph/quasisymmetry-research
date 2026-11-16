@@ -136,3 +136,10 @@ On {W != 0}: E <=> Delta chi = 0, T := det(grad F, grad G, grad H) = 0, D := det
 - 03:15 Sub-branch s = 0, h = 0 over Q by hand (q_s0h0c.py): the four stage-7 conditions are P_i = A_i k''' + B_i; A(T11_re) and
   A(T11_im) are divisible by (k' - k^2) = -U_re; minor(T11_re, T11_im) = 64 a (k'-1) [164 terms] g^4 (1+a^2)^5 (k = 1).
   Singular over Q on the 8-polynomial system (parameters a, g as variables): running since 03:04.
+- 03:17 BRANCH SWEEP (sweep_branches.sh, runs/sweep_branches.txt): 10 random slices x 2 primes (65521, 32009) for each of
+  S (zero strain), U (umbilic, s != 0), S+h=0, S+(8kh+g=0), nominal stage 9: all 80 runs positive (U_re, U_im in the radical:
+  60/60; unit ideal for U: 20/20).
+- 03:17 Zero strain with levels <= 3 only: U_re NOT in the radical at nominal stage 10 either (605-element basis; msolve outside
+  ulimit, 201 s). Stage 11 running. So (S) genuinely uses level 5.
+- 03:18 Umbilic with automatic guards (par_h0g.py, numeric slice): reduces to (k', k'', g'): 1 condition at stage 8 (230 terms),
+  11 at stage 9, unit; 4 guards (two of them of degree 2-3 in (k', k'', g'), two linear in k').
