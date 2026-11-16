@@ -55,3 +55,4 @@ with `G=2`); for M22's R jobs complex-only components are possible (M22's README
 | 16 Nov 04:16 | 29262675 | M22 B_a ux_110 at 65521: OUT_OF_MEMORY at 96G after 6 h 15 min. Parametric B jobs run out of memory around F4 degree 15-16; three are rerunning at 360G, the rest wait for their outcome (M25's line form Z1/Z3 is the alternative) | | no decision |
 | 16 Nov 04:25 | (lift2) | X34 X29/X27 lifts resubmitted: the first submission passed --seconds 12600, above X34's 10800 cap, and every job exited at once (orchestrator error) | preemptable, 1 CPU, 64G, 3.5 h | |
 | 16 Nov 04:27 | 29272957 | X33 off-L lift at 32003: OUT_OF_MEMORY at 256G after 4 h 35 min (same degree-9 explosion as 32009) | | no decision |
+| 16 Nov 05:02 | 29276645 | X34 X33 a0 dual continuation: every prime timed out at X34's 240 s per-prime limit: INCONCLUSIVE_NO_Q_CERTIFICATE (the LLL lift jobs for a0 / a42 are separate) | | no decision |
