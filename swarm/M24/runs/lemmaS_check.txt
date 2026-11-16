@@ -3,3 +3,4 @@ Part A (helicoid background)
   m = 4: G = O(rho^2) and [G]_2 = 2 m (m-1) Re(C beta_c^2 w^2): True
   m = 5: G = O(rho^3) and [G]_3 = 2 m (m-1) Re(C beta_c^2 w^3): True
 Part B (general background, leading parts of G - G_h and H - H_h)
+  m = 5: [G-G_h]_3 = 2 (beta.grad)^2 xi_m: True;  [H-H_h]_2 = 2 (beta.grad)^3 xi_m: True

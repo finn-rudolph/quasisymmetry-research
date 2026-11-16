@@ -6,7 +6,9 @@ Usage: swarm/sw run M24 swarm/M24/bline_probe.py --pars 0,44909,1,1,-1 --free om
 import argparse, json, subprocess, sys, time
 from pathlib import Path
 sys.path.insert(0, 'swarm/M22'); sys.path.insert(0, 'swarm/X29'); sys.path.insert(0, 'swarm/X13')
-from line_param import build, answer
+from line_param import answer
+from parametric_model import ParametricModel
+from line_model import line_condition
 from line_model import u2_coords, poly_str, write_ms
 from core_param import pseudo_eliminate
 
@@ -21,10 +23,22 @@ ap.add_argument('--tests', default='ux_110,ux_101')
 ap.add_argument('--g', type=int, default=1)
 ap.add_argument('--nopseudo', action='store_true')
 ap.add_argument('--noguards', action='store_true')
+ap.add_argument('--relations', default='', help='affine relations, e.g. omega=5*h')
 args = ap.parse_args()
 pars = args.pars.split(','); free = [v for v in args.free.split(',') if v]
 ts = time.time()
-M = build(args.stage, pars, free, args.prime, [], False, False, verbose=False)
+relations = dict(item.split('=', 1) for item in args.relations.split(';') if item)
+M = ParametricModel(args.stage, pars, free, args.prime, [], rank=False, relations=relations)
+M.span = False
+for lev in (1, 2):
+    assert not any(M.residual(lev))
+assert not line_condition(M, 2), 'zero strain required: t = -r'
+for lev in range(3, args.stage + 1):
+    last = (lev == args.stage and lev >= 4)
+    M.step(lev, last)
+    if not last:
+        M.eqs.append(line_condition(M, lev))
+        M.eliminate(lev)
 C = M.ctx; names = list(M.names)
 u2 = u2_coords(M)
 par_idx = [names.index(n) for n in M.free_parameters] + [j for ab in M.pairs for j in ab]

@@ -45,13 +45,13 @@ def lowest(expr, upto):
 
 
 print('Part A (helicoid background)')
-p = sp.Function('p')(x); q = sp.Function('q')(x)
+p = sp.Function('p', real=True)(x); q = sp.Function('q', real=True)(x)
 w = y + sp.I * z
 chih_exact = d * sp.atan(y / x) + c * z
 assert sp.simplify(G_of(chih_exact)) == 0
 chih = d * sum((-1)**j * (y / x)**(2 * j + 1) / (2 * j + 1) for j in range(4)) + c * z   # Taylor polynomial, error O(y^9)
 for m in (3, 4, 5):
-    extra = sum(sp.Function(f'r{m}_{j}')(x) * y**j * z**(m + 1 - j) for j in range(m + 2))
+    extra = sum(sp.Function(f'r{m}_{j}', real=True)(x) * y**j * z**(m + 1 - j) for j in range(m + 2))
     xi = sp.re(sp.expand((p + sp.I * q) * w**m)) + extra
     G = G_of(chih + xi)
     parts = lowest(G, m - 2)
@@ -63,8 +63,8 @@ for m in (3, 4, 5):
     print(f'  m = {m}: G = O(rho^{m-2}) and [G]_{m-2} = 2 m (m-1) Re(C beta_c^2 w^{m-2}):', good)
 
 print('Part B (general background, leading parts of G - G_h and H - H_h)')
-b1 = sp.Function('b1')(x); b2 = sp.Function('b2')(x)
-cub = sum(sp.Function(f'g{j}')(x) * y**j * z**(3 - j) for j in range(4))
+b1 = sp.Function('b1', real=True)(x); b2 = sp.Function('b2', real=True)(x)
+cub = sum(sp.Function(f'g{j}', real=True)(x) * y**j * z**(3 - j) for j in range(4))
 chih2 = b1 * y + b2 * z + cub
 for m in (5, 6):
     xi = sp.re(sp.expand((p + sp.I * q) * w**m))
