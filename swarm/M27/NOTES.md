@@ -52,7 +52,7 @@ fx*.py (Lemma F). msolve only via msrun.sh from the plain shell; kill processes 
   lambda' = lambda^2 (3 lambdabar - lambda)/(lambda + lambdabar); (lambda - 3 lambdabar)(3 lambda - lambdabar) = -4(k^2 + 4h^2).
 - 10:10 u2_umb_slice.py: umbilic slice reproduces M25 (3 conds at nominal stage 7, 8 at 8, 22 at 9; unit at 9).
 - 10:15 u3_umb_dim.py: umbilic slice with LEVELS <= 3 ONLY: solution set in (k1,k2,g1) of dimension 2, 1, 0 at nominal stages
-  8, 9, 10 and EMPTY at stage 11 (8 slices x {65521, 32009}: runs/sweep_ml3.txt). u4_C8.py (exact over Q, 1 s): Delta (96 terms
+  8, 9, 10 and EMPTY at stage 11 (4 slices x {65521, 32009}: runs/sweep_ml3.txt). u4_C8.py (exact over Q, 1 s): Delta (96 terms
   times a^2 k^2), k3 = Nk/Delta (806 terms), g2 = Ng/Delta (483), g3 = N3r/(s g a^2 k^3 Delta) (1850); C8 := numerator of
   g3 - X(g2) = Delta_core * (irreducible, 32799 terms, degree 46; degrees k1 13, k2 5, g0 17, g1 8, a0 29, s0 8). runs/umb_C8.pkl.
 - 10:20 s2_s0a.py (M25's slice_s0a with levels <= 3): zero strain, U_re != 0: conditions on (k1,u1,k2): 1 at stage 8 (252 terms),

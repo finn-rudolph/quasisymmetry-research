@@ -234,13 +234,13 @@ parameters symbolic already at nominal stage 9 (Section 4); (i) and (ii-a) need 
 ## 5. The line statements (U) and (S) depend on the levels 1 and 3 only (CLAIM, slices)
 
 - Umbilic line (h = 0 identically, s g a k != 0). EXACT (over Q, `u4_C8.py`): on h = 0 the four level-3 equations are
-  linear in (g''', k''', g'') of rank 3 and consistent, so that k''' = Nk/Delta, g'' = Ng/Delta AND g''' = N3/(s g a^2 k^3
-  Delta) are functions on the phase space (k, k', k'', g, g', a, s) (Delta = a^2 k^2 x (96 terms); Nk, Ng, N3: 806, 483,
-  1850 terms). The compatibility g''' = X(g'') along the flow X is a non-trivial condition C8 = 0, C8 irreducible with
+  linear in (g''', k''', g'') of rank 3 and consistent, so that k''' = Nk/Delta, g'' = Ng/Delta AND g''' = N3/(s g k Delta)
+  are functions on the phase space (k, k', k'', g, g', a, s) (Delta = a^2 k^2 Delta_0, Delta_0 of 96 terms; Nk, Ng, N3: 806,
+  483, 1850 terms). The compatibility g''' = X(g'') along the flow X is a non-trivial condition C8 = 0, C8 irreducible with
   32799 terms (degree 46). So levels 1, 3 are NOT a free flow on the umbilic line (correction to the remark after
   Proposition 5 of M25's theorem.md); C8 is the single condition seen by M25's engine at nominal stage 8.
   CLAIM (mod p, slices): with the levels <= 3 alone the solution set over a fixed (a, g, s) has dimension 2, 1, 0 at
-  nominal stages 8, 9, 10 and is empty at nominal stage 11 (8 slices x 2 primes, `u3_umb_dim.py`, `runs/sweep_ml3.txt`).
+  nominal stages 8, 9, 10 and is empty at nominal stage 11 (4 slices x 2 primes, `u3_umb_dim.py`, `runs/sweep_ml3.txt`).
 - Zero-strain line, non-symmetric sub-branch (U_re != 0 with M25's automatic guards): with the levels <= 3 alone the
   conditions on (k', U_re, k'') are 1, 3, 8, 13 at nominal stages 8, 9, 10, 11 and the ideal is the unit ideal at
   nominal stage 11 (one slice, `s2_s0a.py`). Same mechanism (h'' and h''' are both determined at level 3).

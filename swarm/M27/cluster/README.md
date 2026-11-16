@@ -79,3 +79,13 @@ Guard line 16 h0 + g0 = 0 of the sub-case U(x0) = 0 (the only locus of that sub-
 `python3 swarm/M27/ax9_post.py --L 10 --p 65521 --n2zero 1 --g0 '*-16' --tag AXPA_p65521` (15 s), then `msolve -g 2` on
 `swarm/M27/runs/AXPA_p65521_L10_{s1v,s2v}.ms` (9 variables, 28 equations of at most 1142 terms; more than 2 GB locally):
 expected `[1]` for both.
+
+Guard loci of AXP2 (known from the local generation: g0, h0, 8 h0 + g0), one parameter each, same script:
+ - h0 = 0:        `python3 swarm/M27/ax9_post.py --L 10 --p 65521 --h0 0 --tag AXP2h_p65521`, msolve on the target files, expected `[1]`;
+ - 8 h0 + g0 = 0: `python3 swarm/M27/ax9_post.py --L 10 --p 65521 --g0 '*-8' --tag AXP2b_p65521`, same.
+(Locally a one-parameter line of this kind already needs more than 3 GB in msolve: `--g0 6` was killed at 3.1 GB after 244 s.)
+Guard loci of AXP1: whatever its generator prints in `GUARDS:` (on the s-line (h0, g0) = (1, 6) it printed s0 and four
+numerical values of s0); `--s0 m2h` gives the locus s0 = -2 h0, `--h0 0` the locus h0 = 0.
+What each answer means: AXP1 `[1]` + AXP2 `[1]` (three targets) + AXPA `[1]` (two targets) + the guard loci, at two primes
+= (AX) for all parameters mod p (CLAIM), hence, by Lemma F / Theorem A, M24's Theorem 1 mod p. A non-unit answer exhibits
+exceptional axis parameters: please post the first basis elements; I would then rerun that locus at nominal stage 11.
