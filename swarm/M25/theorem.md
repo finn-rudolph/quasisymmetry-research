@@ -24,9 +24,13 @@ solution, and (on W != 0) it is also sufficient for a formal solution along l (L
   (k''', h''', g'') with dCA/dh''' = -32 (1+a^2) h a^2 k^5. Hence on the branch s a h g k != 0 the solutions of the line
   system are curves in a 12-dimensional phase space (k,k',k'',k''',h,h',h'',g,g',g'',a,s), on which the conditions of level
   5, 7, ... are 5, 7, ... further equations.
-- **What is decided (Section 6):** see `result.md`. In short: on slices of the phase space every branch is decided by
-  exact computation mod p (generic branch: no jet at nominal stage 10; zero-strain branch: u0'' = 0 at nominal stage 9);
-  no parametric (all-second-jets) decision of the generic branch was obtained.
+- **Branches and Theorem L (Section 6).** A line falls into one of the cases G (generic), U (h = 0 on the line), S (s = 0 on
+  the line), W (W = 0 on the line). Theorem L: (P_G) + (U) + (S) => u Killing, where only (P_G) is a pointwise statement about
+  generic second jets (4 parameters) and (U), (S) are line statements (3 parameters each, small systems).
+- **What is decided:** see `result.md`. In short: on slices every branch covered by the chi-only system is decided by exact
+  computation mod p (generic: no jet at nominal stage 10; umbilic line: none at stage 9; zero-strain line: u0'' = 0 at stage 9);
+  X29's open pointwise umbilic slice is empty at nominal stage 10 for the values of W tried; no parametric (all-second-jets)
+  decision of the generic branch or of the zero-strain branch was obtained.
 
 ## 1. Setting. The chi-only form of the witness system
 

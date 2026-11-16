@@ -36,7 +36,9 @@ last (complex-only exceptional loci are possible; M22 / M24 found 4h^2 + k^2 = 0
 
 | UP | `python3 swarm/M25/par_umbpt.py --L 10 --p 65521 --tag UP_p65521` (and `--p 32009`); prints `EXPORTED swarm/M25/runs/UP_p65521_L10.ms`: X29's open POINTWISE umbilic slice (a,h,k,r,t) = (1,0,1,1,1) with W = 2g symbolic | W numeric: `[1]` at nominal stage 10 for ten values of W at two primes (5 s each); W symbolic: generation exceeds 3 GB at stage 10 (stage 9 in 70 s). The generator prints the guards it declares (polynomials in g0, among them g0 + 1, i.e. W = -2, X29's special value) | `[1]`: the slice is empty for all W outside the printed guard values |
 
-Priorities: U3 (it would settle the umbilic line mod p for all parameters), UP (closes X29's umbilic slice), then G1a-d, Z1a-c,
+| AX | `python3 swarm/M25/par_pt.py --L 10 --p 65521 --h0 sym --a0 0 --g0 sym --s0 sym --tag AX_p65521` (prints `EXPORTED swarm/M25/runs/AX_p65521_L10.ms` and the parameter guards it declared): axis-type points (a = 0) with ALL parameters (h, g, s) symbolic; the analogue of X29's a = 0 plane in 8 variables | (h, g) = (3, 5) numeric, s symbolic: generation 110 s, 7 variables, 21 equations, 0.4 MB; msolve: see NOTES. Numeric slice: `[1]` at nominal stage 10 in 5 s | `[1]`: the strain vanishes at every axis crossing (a = 0, W != 0) outside the printed guards (s, 2h + s, ...) |
+
+Priorities: U3 (it would settle the umbilic line mod p for all parameters), UP (closes X29's umbilic slice), AX, then G1a-d, Z1a-c,
 then Z3, G2, ZU, ZE, UG.
 (ZU and ZE were added after the first ASK; they are the two special line cases of the zero-strain branch, theorem.md Sec. 6.)
 What each would give:

@@ -145,6 +145,9 @@ class Eng2(Eng):
                             continue
                         if any(cf.degrees()[self.ix[v]] > 0 for v in remaining):
                             continue        # pivot must not involve unknowns still to be solved
+                        if getattr(self, 'auto_guard_params_only', False) and \
+                                any(d > 0 and self.names[i] not in self.params for i, d in enumerate(cf.degrees())):
+                            continue        # only pivots that are polynomials in the parameters
                         if cand is None or len(cf) < len(cand):
                             cand = cf
                     if cand is not None:

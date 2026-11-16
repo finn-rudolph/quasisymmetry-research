@@ -185,3 +185,8 @@ On {W != 0}: E <=> Delta chi = 0, T := det(grad F, grad G, grad H) = 0, D := det
   primes (20/20; runs/sweep_umbpt.txt); NOT unit at nominal stage 9 (403-element basis). W symbolic (par_umbpt.py): stage 9
   generated in 70 s, stage 10 exceeds 3 GB; guards met: g0 + 1 (W = -2, X29's special value) and two more linear factors in g0.
   Added as cluster job UP.
+- 03:45 Axis-type points (a = 0; slice.py --pars 3,0,5,7): the engine reduces to (k', h', k'', g', g''); NOT unit at nominal stage 9
+  (246-element basis), unit at stage 10 (5 s). With s symbolic (par_pt.py --a0 0, automatic parameter guards s, 2h + s):
+  generated in 110 s (7 variables, 21 equations); msolve running. Cluster job AX (h, g, s all symbolic) added to the README.
+- 03:45 Umbilic with automatic guards and (a, s) symbolic: one condition at stage 8 (13289 terms, degree 29), stage 9 exceeds 3 GB.
+- 03:45 Extra generic slices with prescribed parameters (sweep_generic2.sh): (1,1,1,1) and (1,-1,2,-1) unit; three more running.
