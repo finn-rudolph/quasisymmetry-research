@@ -81,10 +81,19 @@ Bezout certificate over Q is realistic there; (i) and (ii-a) are of the size of 
 
 ## 5. Open
 
-1. (AX) for all real (h, g, s), g != 0: mod p for all parameters (cluster jobs AX of M25 and AXA of this lane), then a
-   characteristic-zero certificate. In the adapted variables the expected answer is the linear ideal (s_j, n_j).
-2. A crossing with W = 0 (degenerate axis): Lemma F does not apply (g(x0) = 0); a degenerate version was not attempted.
-3. (P_G), (U), (S) on lines without an axis-type point, (R*), (S0): as before.
+1. (AX) for all real (h, g, s), g != 0. Status mod p: part (ii-b) decided with both parameters symbolic (two primes) except
+   the line 16h + g = 0 (target s_2, cluster job AXPA); parts (ii-a) and (i): slices only so far; reduced parametric system
+   for (ii) generated (`ax9_post.py`), msolve on the cluster (AXP2, AXP1; M25's AX for (i)); guard loci g, h, 8h + g of
+   AXP2 and h, 2h + s of AX to be run afterwards (one- and two-parameter runs, listed in `cluster/README.md`).
+   Then a characteristic-zero certificate (Section 4, last paragraph).
+2. A crossing with W = 0 (degenerate axis, det Q = 0 along the whole axis by M22 Prop. 6): Lemma F does not apply
+   (g(x0) = 0); M24's Theorem 2 still needs (P_G), (U), (S), (S0), (R*) there. A degenerate version of Lemma F (g with a
+   zero at x0) was not attempted.
+3. (P_G), (U), (S) as statements on lines WITHOUT an axis-type point (M24's local Theorem 0), (R*), (S0): as before.
+   No structural proof found; for (U), (S) the reduction to levels 1, 3 and the hidden condition C8 are in Section 5 of
+   theorem.md.
+4. Equilibria with pressure: the mechanism of Lemma F (the level-1 / level-3 ODEs have a regular singular point at the
+   axis crossing, with universal indicial factors) suggests the same route for X36's pressure line system; not attempted.
 
 ## Files (swarm/M27/)
 `theorem.md`, `result.md`, `NOTES.md`, `cluster/README.md`;

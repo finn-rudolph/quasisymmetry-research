@@ -121,3 +121,12 @@ fx*.py (Lemma F). msolve only via msrun.sh from the plain shell; kill processes 
   the four slices (ax_sweep.txt). xu_point_s0.py (copy of M22's point_s0.py, (chi,u) jet model, no line conditions):
   alpha_y, alpha_z in the radical at stage 10 on three axis-type zero-strain second jets (two primes), not at stage 9
   (runs/xu_point_s0.txt): independent confirmation of (AX)(ii-a) on slices. Bulletin: no cluster answers yet (14:47).
+- 14:55 ORCH (14:49): AXP2 / AXP1 / AXPA submitted at both primes, AXA cancelled, AXL kept as fallback; none of the axis-point
+  jobs had started (cluster busy; limits 8.5 h; maintenance 17 Nov 00:00-21:00). Lemma F table asserted by machine
+  (fx7_assert.py: ALL OK; lemmaF_check.sh runs every check). One-parameter line g0 = 6 of part (ii) (ax9_post.py --g0 6: 93 s,
+  28 conditions <= 3300 terms, 10 variables, guards h0, 8h0+6, 16h0+6): msolve on the target nr2 exceeds 3 GB after 244 s:
+  parametric (ii-a) is a cluster matter. s-line (1,6,s0) of part (i) with ax9_post.py --s0 sym: generated (124 s; guards
+  s0 and four values of s0), msolve running with the 3 GB cap (runs/ax9s_L10_msolve.txt).
+- 14:55 xu_exactQ.py: exact-Q check of (AX)(ii-a) in the (chi,u) jet model at the second jet (0,1,1,-2,2), stage 10
+  (39 equations, 9 variables; Singular std over Q, then powers of alpha in the ideal and lifts; verify mode checks the
+  identities with python-flint): Singular running since 14:50 (runs/xuQ.sing -> runs/xuQ.out).
