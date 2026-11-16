@@ -1,0 +1,7 @@
+jets built: sizes k [1, 4, 10, 23, 42, 83, 140, 251, 404], g [1, 10, 27, 66, 146, 301, 590, 1130] (0.0s)
+stage 5: 2 new conditions (raw), pending [] (0.0s)
+   [guard] new unit (for ni2): h0 + 57331*g0
+   eliminated ['ni2']; remaining unknowns ['s1v', 's2v', 's3v', 's4v', 's5v', 's6v', 's7v', 'nr2', 'nr3', 'nr4', 'nr5', 'nr6', 'nr7', 'nr8', 'nr9', 'nr10', 'ni3', 'ni4', 'ni5', 'ni6', 'ni7', 'ni8', 'ni9', 'ni10'] (0.6s)
+stage 6: 2 new conditions (raw), pending [] (1.2s)
+   eliminated ['ni3']; remaining unknowns ['s1v', 's2v', 's3v', 's4v', 's5v', 's6v', 's7v', 'nr2', 'nr3', 'nr4', 'nr5', 'nr6', 'nr7', 'nr8', 'nr9', 'nr10', 'ni4', 'ni5', 'ni6', 'ni7', 'ni8', 'ni9', 'ni10'] (6.8s)
+stage 7: 8 new conditions (raw), pending [] (20.2s)

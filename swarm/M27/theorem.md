@@ -22,7 +22,9 @@ The level-1 and level-3 equations of M25's line system, as polynomials in the je
 (R1: 42 terms, the principal ODE; T11, D11: real and imaginary parts of (Delta T)_{1,0}, (Delta D)_{1,0} after the
 elimination of gamma_5, about 1150-1500 terms each; exact over Q, file `swarm/M25/runs/stage6_real.pkl`, produced by
 `swarm/M25/t13_stage6.py`). They hold on every segment of l on which an analytic stellarator-symmetric solution of E has
-W != 0 and B != 0 (M25 Lemma 1, Proposition 2; the elimination divides by V00 = -2 g k (a + i) only).
+W != 0 and B != 0 (M25 Lemma 1, Proposition 2: T = 0 and D = 0 hold identically; the elimination of gamma_5 is
+polynomial, and only powers of k and g were removed from the results, so (L13) holds wherever k g != 0, with no
+condition on a).
 
 ## 1. The variables (m, a, s)
 
@@ -164,8 +166,9 @@ respectively (P_G), (U), (S) of M25, are not needed.
 
 Proof. Shrink I so that B != 0, F' != 0, W != 0 on I. Then k, g != 0 on I, the witness is u = grad F x grad G / W, the
 line functions k, h, a, g are real-analytic on I (M25 Lemma 3), and (L13) holds on I (M25 Propositions 2, 4, 5: the
-equations are the components of T = 0, D = 0; their derivation divides only by V00 = -2gk(a+i) and by powers of k, g,
-1 + a^2; a factor a, if any was removed, is restored by continuity). a(x0) = 0. The 10-jet of (chi, u) at x0 in normal
+equations are the components of T = 0, D = 0; R1, T11, D11 are obtained from them by the polynomial elimination of
+gamma_5 and by removing the factors g, k^2 g^4, k^3 g^4 respectively, and nothing else: `swarm/M25/t13_stage6.py`,
+rerun here on a scratch copy with identical output). a(x0) = 0. The 10-jet of (chi, u) at x0 in normal
 form is a real invariant stage-10 jet over an axis-type second jet with W != 0, and the jets of the line functions at
 x0 satisfy all conditions of nominal stage <= 10; by (AX): s = s' = 0, U = U' = 0 at x0. Lemma F: s = 0 and U = 0 on I.
 So S_u = 0 on I and u restricted to I is affine, i.e. S_u = O(rho^2) on I (M22 Proposition 2), and M22's Corollary 3
