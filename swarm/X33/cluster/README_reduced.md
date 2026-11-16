@@ -32,9 +32,23 @@ about8.72MB in five hashed parts. Source part hashes and the verified
 substitution are recorded in their model manifests. The old inputs remain
 as an equivalent intermediate cross-check.
 
+The fully reduced low-coordinate alternatives are also complete:
+`reduced_zero_low_p32003.solver.json` and
+`reduced_zero_low_p32009.solver.json`. These have27 compatibility equations
+in23 low coordinates; with all four guard inverses they have31 equations
+in27 variables. Degree rises to13 and each input is about35MB in20 hashed
+parts. `postprocess_extra.py` verifies the invertible constant row
+combinations and records source hashes. Compare these with the smaller
+degree11 pressure-reduced inputs rather than assuming fewer variables
+must be faster. The local32003 low-core probe timedout30s before reporting
+any F4 progress; no decision was obtained.
+
 The generic L!=0 generator completedstage9 but exceeded4GB formingstage10.
-It still requires cluster generation. No X33 submission or result was
-listed in ORCH/cluster/JOBS.md at the last check; ASK requests are posted.
+It still requires cluster generation. ORCH confirmed submission of the
+priority `generate.py --off-L` jobs at both primes in its23:43 bulletin
+message; JOBS.md lists them at23:50. No outcome was recorded at the final
+local check on15Nov2026 at23:56EST. These external jobs belong to the
+orchestrator; all X33 local runs have ended.
 
 Use a clean checkout of branch `swarm`, from the repository root. The
 prepared cluster Python needs `python-flint` and `numpy`; the scripts use
@@ -129,7 +143,7 @@ It must not be dropped.
 | Branch | Substitution and inverse | Presentation before guard auxiliaries |
 |---|---|---|
 | Generic, L!=0 | `a=ell+4b+42`, `ell*ivell-1=0` | At most26 rational conditions in24 low coordinates;25/27 intermediate fallback |
-| Zero, L=0 | `a=4b+42`; only constant determinants inverted | At most29 polynomial conditions in25 effective coordinates;26/30 intermediate fallback |
+| Zero, L=0 | `a=4b+42`; only constant determinants inverted | At most27 polynomial conditions in23 low coordinates after extra-transfer postprocessing;25/29 default-generator intermediate |
 
 The bounds describe presentations, not dimensions or algebraic independence;
 zero or redundant generators can disappear. The generic model clears all
@@ -151,6 +165,9 @@ Eliminating the three uniquely determined constant-guard variables leaves,
 respectively,26/28 (or27/29) and26/30 (or27/31) variable/equation counts.
 These alternative counts include the nonconstant inverse guards and should
 not be confused with the physical-coordinate counts in the table.
+The further23/27 zero-core postprocessing has27 guarded variables and31
+equations; eliminating its three constant inverses leaves24 variables and
+28 equations including W's inverse.
 
 The earlier27-coordinate zero-branch presentation retains one terminal
 affine direction starting at level8 which is absent from all stage10
@@ -162,6 +179,10 @@ other omitted terminal jet freedoms are separate.
 The additional zero-branch pressure elimination is justified separately in
 `../pressure_on_divisor_theorem.md`. It does not assert fullhighrank onL=0;
 indeed that branch has at least27 homogeneous tails and rank at most768.
+The later `../extra_third_on_divisor_theorem.md` proves equality everywhere:
+rank768, tail675, kernel27, with zero level-six projection. It provides the
+additional constant row identities used by `postprocess_extra.py`, and
+explicitly makes no ambient finite-type inference on this rank-drop branch.
 
 No X24 769-minor guard is imposed: these two reductions retain every high
 matrix rank stratum in their respective L branches. Their disjoint union

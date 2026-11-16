@@ -1,9 +1,10 @@
 # X33 working memory
 
-Status: active; exact rank and reduction proofs established at X24's fixed
-second jet. The requested full stage10 decision remains open. GenericL
-generation needs morethan4GB; fullzeroL inputs atbothprimes are ready but
-boundedsolves undecided. Cluster ASK posted, no submission/result confirmed.
+Status: locally finished at a computational impasse; see result.md. Exact
+rank and reduction proofs are complete. The requested full stage10 decision
+remains open. All local runs have ended. ORCH confirmed submission of the
+two priority offL cluster generators; no outcome was recorded as of
+2026-11-15 23:56EST. Complementary low-core inputs at both primes are ready.
 
 ## Scope and decisions
 
@@ -30,11 +31,13 @@ boundedsolves undecided. Cluster ASK posted, no submission/result confirmed.
 
 ## Next
 
-1. Finish the last cheap structural probe: extra v6/v7 third transfers onL0.
-2. Finish any active solver probe and record its actual outcome.
-3. Finalize cluster handoff/current proofs; read JOBS/bulletin for results.
-4. If no locally promising computation remains, write result.md with exact
-   evidence levels and unresolved decision, sync, stop. No result.md yet.
+1. ORCH owns the external cluster computations and their later interpretation.
+2. If a full offL unit ideal is obtained at both primes, report it at CLAIM
+   level for characteristic zero; retain hashes and seek a Q certificate.
+3. If nonunit, analyze components and X24's named minors before claiming
+   a point in its specific chart. Restore finite pressure-tail freedoms
+   before attempting stage11; the stage10 gauges are not justified there.
+4. Do not repeat the bounded local failures recorded below without new evidence.
 
 ## Round 1 implementation (active)
 
@@ -370,9 +373,10 @@ boundedsolves undecided. Cluster ASK posted, no submission/result confirmed.
   solver streams, their parts, source manifests and equation-source hashes
   agree. Audit summary/log in runs/artifact_audit.*.
 - ORCH/cluster/JOBS.md now lists X33 priority generators at23:50 (no jobIDs
-  or mathematical outcome yet): degree<=7 lift withL saturation at both
+  or mathematical outcome yet), and ORCH's23:43 bulletin confirms submission:
+  degree<=7 lift withL saturation at both
   primes,48GB generators and256GB solves. These are orchestrator-owned
   external jobs; no local process remains. All promising small affine
   reductions have now been exhausted; remaining cores are nonlinear.
-- Final report is being prepared. Full stage10 remains undecided; no
+- Final report is result.md. Full stage10 remains undecided; no
   stage11 continuation, second generic second jet, or fullQ certificate.
