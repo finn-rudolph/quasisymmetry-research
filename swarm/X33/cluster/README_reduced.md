@@ -5,6 +5,13 @@ second-transfer reductions to lower the variable count. It must solve
 **both** branches below to exclude the full rank-two slice over X24's fixed
 generic second jet.
 
+For the original X24 retained-minor target, prioritize the generic branch:
+the exact rank-drop theorem proves Delta!=0 implies L!=0 at this fixed
+second jet. The L=0 jobs address its complement and are necessary only for
+excluding the larger full W-guarded slice. The lower-degree43-variable lift
+with `generate.py --off-L` is another preferred original-target job; see
+`README.md`. It keeps degree<=7 rather than expanding Laurent Schur rows.
+
 ## Inputs already generated locally
 
 Both full L=0 stage10 inputs are ready in `generated_reduced/`:
@@ -151,6 +158,10 @@ conditions. Forgetting it gives26 effective coordinates before the pressure
 pivot reduces that count to25.
 Restore that one-dimensional fiber if comparing those two presentations;
 other omitted terminal jet freedoms are separate.
+
+The additional zero-branch pressure elimination is justified separately in
+`../pressure_on_divisor_theorem.md`. It does not assert fullhighrank onL=0;
+indeed that branch has at least27 homogeneous tails and rank at most768.
 
 No X24 769-minor guard is imposed: these two reductions retain every high
 matrix rank stratum in their respective L branches. Their disjoint union

@@ -7,6 +7,27 @@ from X24/M19 are read-only. The generator writes only below `swarm/X33/`.
 
 ## First jobs
 
+For the **original X24 nonzero-769-minor target**, prefer the same lower-
+degree lift with an explicit L saturation:
+
+```
+python swarm/X33/cluster/generate.py --prime 32003 --off-L
+python swarm/X33/cluster/generate.py --prime 32009 --off-L
+```
+
+These default to `cluster_full_offL_p32003` and `cluster_full_offL_p32009`.
+The new exact rank theorem proves that every769minor is divisible by
+`L=k3_6-4*k3_7-42` at this fixed seed. Thus X24's namedminor patch lies
+inside L!=0. Adding `satL*L-1` to this45eq/43var lift gives50 equations in
+48 variables with the five explicit guards, retaining degree<=7. It avoids
+the higher degrees of rational second-transfer elimination and may be the
+best original-target cluster job. The fullpipeline stage7 smoke passed;
+see `runs/offL_lift_smoke7.txt`. No stage10 solve is claimed.
+
+The unsaturated-by-L commands below additionally cover the rank-drop
+complement. A nonunit result there could come entirely from L=0, and would
+not settle the originally requested namedminor patch.
+
 Give generation initially **48 GB / 1 CPU / 2 hours**. Local generation reaches
 stage 9 in about one minute; expanding the final compatibility rows exceeds
 the workstation's 4 GB cap. This is a memory failure, not a solver result.

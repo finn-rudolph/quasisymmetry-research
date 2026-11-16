@@ -1,0 +1,56 @@
+{
+  "format": "X33 reduced branch cluster package v1",
+  "branch": "generic",
+  "prime": 32003,
+  "stage": 8,
+  "source_manifest": "runs/reduced_package_smoke8_L8.json",
+  "branch_scope": "Only L=k3_6-4*k3_7-42 !=0, explicitly imposed by ell*ivell-1; L=0 is a separate branch.",
+  "physical_variable_count": 24,
+  "compatibility_equations_without_inverse_guard": 7,
+  "second_transfer_certificates": [
+    {
+      "stage": 8,
+      "source_level": 6,
+      "rank": 6,
+      "matrix_shape": [
+        7,
+        7
+      ],
+      "selected_rows": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "selected_variables": [
+        "k6_0",
+        "k6_1",
+        "k6_2",
+        "k6_3",
+        "k6_4",
+        "k6_5"
+      ],
+      "surviving_group": [
+        "k6_11"
+      ],
+      "determinant": "19099*ell",
+      "unit": {
+        "constant": "19099",
+        "ell_power": 1
+      },
+      "adjugate_identity_verified": true,
+      "selected_equations_verified": true,
+      "equations_after_elimination": 7,
+      "terms_after_elimination": 5509,
+      "seconds": 0.496
+    }
+  ],
+  "pressure_fourth_elimination": null,
+  "solver_manifests": [
+    "cluster/generated_reduced/reduced_package_smoke8.solver.json"
+  ],
+  "scope": "One complementary branch over the fixed generic second jet. The other branch is needed for a full-slice exclusion. Finite jets only.",
+  "seconds": 4.518
+}

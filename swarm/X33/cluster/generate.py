@@ -18,8 +18,9 @@ def main():
     ap.add_argument('--fix',default='{}')
     ap.add_argument('--sections',default='0')
     ap.add_argument('--seed',type=int,default=330033)
+    ap.add_argument('--off-L',action='store_true')
     a=ap.parse_args();assert 7<=a.stage<=10
-    tag=a.tag or f'cluster_full_p{a.prime}'
+    tag=a.tag or f'cluster_full_{"offL_" if a.off_L else ""}p{a.prime}'
     assert '/' not in tag and '..' not in tag
     start=time.time()
     m=Model(a.stage,a.prime,json.loads(a.fix),False,True,True,a.stage==10)
@@ -43,7 +44,7 @@ def main():
     for n in [int(t) for t in a.sections.split(',') if t]:
         export_main([source,'--tag',tag+(f'_section{n}' if n else ''),
                      '--sections',str(n),'--seed',str(a.seed),
-                     '--output-dir','swarm/X33/cluster/generated'])
+                     '--output-dir','swarm/X33/cluster/generated']+(['--off-L'] if a.off_L else []))
     print('GENERATION_DONE seconds',round(time.time()-start,3),flush=True)
 
 if __name__=='__main__':main()

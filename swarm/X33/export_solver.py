@@ -233,6 +233,7 @@ def main(argv=None):
     ap.add_argument("--sections", type=int, default=0)
     ap.add_argument("--seed", type=int, default=330033)
     ap.add_argument("--order", choices=("high-first", "low-first", "source"), default="high-first")
+    ap.add_argument('--off-L', action='store_true', help='Add L!=0 to an unrestricted constant-pivot lifting')
     args = ap.parse_args(argv)
     path = within_lane(args.manifest)
     raw_manifest = path.read_bytes()
@@ -253,17 +254,20 @@ def main(argv=None):
             not all(isinstance(name, str) and NAME.fullmatch(name) for name in all_names) or
             len(set(active)) != len(active) or not set(active) <= set(all_names)):
         raise ValueError("Invalid or duplicate source variable names")
-    if set(all_names) & ({"satW"} | set(GUARDS)):
+    if set(all_names) & ({"satW", "satL"} | set(GUARDS)):
         raise ValueError("Source variables collide with saturation variable names")
     fixed_request = json.loads(args.fix)
     if not isinstance(fixed_request, dict) or not set(fixed_request) <= set(active):
         raise ValueError("--fix keys must name active source variables")
     fixed = {name: scalar(value, prime) for name, value in fixed_request.items()}
+    if args.off_L and (data.get('fixed') or data.get('branch') is not None or
+                      not {'k3_6', 'k3_7'} <= set(active)):
+        raise ValueError('--off-L requires an unrestricted source with both original L coordinates active')
     fixed_serial = {name: int(value) if prime else str(value) for name, value in fixed.items()}
     free = variable_order([name for name in active if name not in fixed], args.order)
     if args.sections < 0 or args.sections > len(free):
         raise ValueError("--sections must be between zero and the remaining model variable count")
-    names = free + ["satW", "satG", "satH", "satChart"]
+    names = free + ["satW", "satG", "satH", "satChart"] + (['satL'] if args.off_L else [])
     index = {name: i for i, name in enumerate(names)}
     ctx = (nmod_mpoly_ctx.get(names, prime, ordering="degrevlex") if prime
            else fmpq_mpoly_ctx.get(names, ordering="degrevlex"))
@@ -307,6 +311,9 @@ def main(argv=None):
     emit(ctx.gen(index["satW"]) * W - 1)
     for name, value in GUARDS.items():
         emit((value % prime if prime else value) * ctx.gen(index[name]) - 1)
+    L = parse('k3_6-4*k3_7-42') if args.off_L else None
+    if L is not None:
+        emit(ctx.gen(index['satL'])*L-1)
     rng = random.Random(args.seed)
     sections = []
     for _ in range(args.sections):
@@ -332,6 +339,10 @@ def main(argv=None):
     )
     if fixed:
         scope += " This is a restricted fixed-coordinate slice; emptiness does not exclude the unspecialized model."
+    if args.off_L:
+        scope += (' The additional satL equation restricts to L=k3_6-4*k3_7-42!=0. '
+                  'This contains X24\'s named nonzero-769-minor patch at the fixed seed, '
+                  'by the proved rank-drop divisor. It excludes the separate L=0 branch.')
     if sections:
         scope += (
             " Random affine sections are restricted exact calculations. Their emptiness "
@@ -356,6 +367,7 @@ def main(argv=None):
         "source_fixed": data.get("fixed", {}),
         "second_transfer_branch": branch,
         "second_transfer_branch_scope": branch_scope,
+        'off_L_guard': args.off_L,
         "requested_fixed": fixed_request,
         "fixed_in_coefficient_field": fixed_serial,
         "variable_order": args.order,
@@ -372,7 +384,9 @@ def main(argv=None):
         "guards": {"W0": expanded_text(W, names, prime), "G0": 2,
                    "normalized_strain_numerator_squared": 544,
                    "constant_chart_denominator": 480,
-                   "X24_retained_minor": "Not imposed; all high-matrix rank strata retained."},
+                   'L_nonzero': expanded_text(L, names, prime) if L is not None else None,
+                   "X24_retained_minor": ("Not imposed; L!=0 implies maximal high rank but not necessarily this named minor."
+                                          if args.off_L else "Not imposed; all high-matrix rank strata within source scope retained.")},
         "sections": sections,
         "section_seed": args.seed,
         "stream": stream,

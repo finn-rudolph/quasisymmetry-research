@@ -300,7 +300,9 @@ boundedsolves undecided. Cluster ASK posted, no submission/result confirmed.
   Fullyguarded inputs29vars33eq, about8.72MB in5parts, in
   `cluster/generated_reduced/reduced_zero_pressure_p{32003,32009}.solver.json`.
   `postprocess_pressure.py` records inputmanifest andevery equationpartSHA.
-  The first reducedinput is receiving one30s boundedlocalprobe; noresultyet.
+  The first reducedinput's30s boundedlocalprobe timedout,exit124, at the
+  same degree8 F4 matrix (79164x359289). No dimension/exclusion. No further
+  equivalent localbasis runs planned; the largercluster solve remainsnext.
 - ExactQ L0pressureproof is complete: `pressure_on_divisor_theorem.md`,
   all14 coefficientratios independentlychecked. It is polynomial affine
   elimination withconstantpivot, not a claimabout fullhighrank onL0.
@@ -314,3 +316,11 @@ boundedsolves undecided. Cluster ASK posted, no submission/result confirmed.
   v6/v7 thirdtransfers onL0. It usesonlyZ4 byweight, constant first/second
   pivots, and will receive a boundedrun. No result asserted yet. Full
   genericstage10 still needscluster generation; no localprocess for it.
+- Generic reducedpackage stage8 smoke passed after the final exporter
+  changes (`runs/reduced_package_smoke8.txt`). All localjobs are nowclosed.
+- Clusterpriority improved using exactrankdivisor: the original X24Delta!=0
+  target liesoffL, so `cluster/generate.py --off-L` exports the lowdegree
+  45eq/43var lift with satL inadditiontoW/constants (guarded50eq48var,degree<=7).
+  This avoids expandedLaurent highdegrees. Fullpipeline stage7 smoke passed
+  in0.327s, exact Lguard correct; `runs/offL_lift_smoke7.txt`. L0jobs concern
+  the largerfixedZ2 problem's complement and must not delay originaltarget.
