@@ -79,6 +79,16 @@ All theorem/certificate proofs remain independent of msolve and unaffected.
 Exact source-to-Z0-resultant audit PASS8.96s (resume_z0_source_audit.py).
 Generic helper prepares safe modular exporter and tiny parser reproducer.
 
+PARSER BUG CONFIRMED: p=32003,A=2^100+7=4856(modp). msolve reports[1]
+for x-A,x-4856, but[x] for the explicitly reduced identical equations.
+Tiny0.02s reproducer resume_generic_parser_probe.py and saved JSON.
+Every prior unreduced large-integer finite-field msolve result must be
+treated as unvalidated, including E0 and Z0 units. Independent FLINT/literal
+exact certificates never depended on these solver results and remain valid.
+Generic helper fixes solve_local to reduce every coefficient exactly before
+modular export, with independent literal roundtrip. Do not silently reuse
+old *.status.json conclusions.
+
 ## Protocol and current computation ownership
 
 Write only X30. Python only through `swarm/sw run X30`; parent alone syncs.

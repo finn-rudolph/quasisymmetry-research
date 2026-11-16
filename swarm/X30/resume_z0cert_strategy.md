@@ -1,8 +1,10 @@
 # Exact coordinate strategy for the Z0 resultant certificate
 
-This is a prepared certificate route, not an exclusion claim. The bivariate
-necessary system has been reported unit modulo primes by the parent lane;
-characteristic-zero proof remains separate until a certificate is checked.
+This is a prepared certificate route, not an exclusion claim. **The reported
+unit ideal modulo 32003 has been refuted by an exact finite-field zero of the
+literal input; see `resume_z0cert_witness.md`.** Characteristic-zero proof
+and the full original Z0 chart remain undecided. The coordinate transformations
+and exact guard-boundary gcds below remain valid.
 
 The old bivariate variables are x,y, with guard
 
