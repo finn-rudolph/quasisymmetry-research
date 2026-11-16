@@ -133,7 +133,9 @@ Machine verification of the inputs.
 1. Fact 1: `fx6_symmetric_identity.py` (exact; all five polynomials vanish identically on the symmetric family).
 2. Coefficients (iv): `fx2_fuchs_sym.py --K 2 --C 1 --NA 6` and `--K 3 --C 2 --NA 7` (exact; j, h0, g0 and all a_i that can
    occur are indeterminates; logs `runs/fx2*.txt`, pickles `runs/fx2*.pkl`); `fx5_h0zero.py` prints the case h0 = 0.
-   Independent first implementation with rational backgrounds and j symbolic: `fx1_fuchs.py`.
+   Independent first implementation with rational backgrounds and j symbolic: `fx1_fuchs.py`. `fx7_assert.py` compares
+   every coefficient used above with the fully symbolic output and checks which unknowns occur at each order used
+   ("ALL OK"); `lemmaF_check.sh` runs all the checks of this list.
 3. Remainder orders (2.2): `fx4_remainder.py` (exact, from the monomials).
 4. End-to-end check on the NONLINEAR equations (`fx3_check.py`, exact rationals): for random rational (h0, g0, a_2, ...),
    random n, n', sig_0, sig_1 and j = 2, 3, 4, 6, 7, the data (m_s + n X^(j+2) + n' X^(j+3), a, sig_0 X^j + sig_1 X^(j+1))
@@ -189,7 +191,7 @@ and seven unknowns for (P_G). In M25's cluster list the first assertion is job A
 conclusion of (ii-b) gives everything. (ii-b) is a ONE-unknown problem after linear elimination and holds, mod p, with both
 parameters symbolic already at nominal stage 9 (Section 4); (i) and (ii-a) need nominal stage 10.
 
-## 4. Evidence for (AX) (CLAIM level: exact arithmetic mod p on slices)
+## 4. Evidence for (AX) (CLAIM level: exact arithmetic mod p; slices, and one part with both parameters symbolic)
 
 - s = 0: M25 (`result.md` Section 5): unit ideal at nominal stage 10 on the slice (h, g, s) = (3, 5, 7), and with s
   symbolic for (h, g) = (3, 5) (65521; guards s, s + 2h, the latter checked separately). Not unit at nominal stage 9.
@@ -201,7 +203,9 @@ parameters symbolic already at nominal stage 9 (Section 4); (i) and (ii-a) need 
   (h, g) = (3, 5), (1, 6), (-1, -6), (2, 10), (5, -3) at p = 65521 and (except the first) p = 32009
   (`runs/ax_slices_L10.txt`). This is what Lemma F predicts once s_0 = s_1 = U_0 = U_1 = 0: at nominal stage L the
   level-1 equation is available to x-order L - 5 and the level-3 equations to x-order L - 7.
-  With the levels <= 3 alone nothing is forced at nominal stages 9, 10: the start of the induction uses level 5.
+  With the levels <= 3 alone nothing is forced at nominal stages 9, 10: the start of the induction uses level 5. (The
+  level <= 3 system (L13) alone has non-symmetric jets at an axis-type point with s(x0) = U(x0) = 0 through nominal stage
+  13 at least, with a_2, a_3, ... determined instead of free: `ax4_adapted_par.py --n2zero 1 --elim 1 --maxlevel 3`.)
 - Both parts on more slices (`ax_sweep.sh`, `runs/ax_sweep.txt`): part (ii) on 13 pairs (h, g), among them h = 0, 16h + g = 0,
   8h + g = 0, g = 4h (a'(x0) = 0), 10 of them at two primes: all five targets in the radical; part (i) on 30 triples at two
   primes and on 4 triples of the locus s = -2h (a parameter guard of M25's job AX): unit.

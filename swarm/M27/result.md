@@ -96,9 +96,11 @@ helpers: `m27lib.py` (M25's engine by path), `msrun.sh` (msolve outside `ulimit 
 
 Reproduce the central items:
 
+    swarm/M27/lemmaF_check.sh                                                # all machine checks behind Lemma F (5 min)
     swarm/sw run M27 swarm/M27/fx6_symmetric_identity.py                     # Fact 1 (exact, 1 s)
     swarm/sw run M27 swarm/M27/fx2_fuchs_sym.py --K 3 --C 2 --NA 7           # Lemma F: all coefficients symbolic (4 min)
     swarm/sw run M27 swarm/M27/fx5_h0zero.py swarm/M27/runs/fx2_K3_C2_NA7.pkl   # the case h(x0) = 0
+    swarm/sw run M27 swarm/M27/fx7_assert.py swarm/M27/runs/fx2_K3_C2_NA7.pkl   # table of Lemma F asserted
     swarm/sw run M27 swarm/M27/fx4_remainder.py                              # orders of the nonlinear remainder
     for j in 2 3 4 6; do swarm/sw run M27 swarm/M27/fx3_check.py $j 1; swarm/sw run M27 swarm/M27/fx3_check.py $j 2 2; done
     swarm/M27/ax1_run.sh 10 1 6 65521 --jmax 7                               # (AX) second part on a slice
