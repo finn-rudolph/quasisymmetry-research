@@ -1,6 +1,6 @@
 # M25 notes: the stellarator-symmetric vacuum problem as an ODE system on the symmetry line
 
-**Status (16 Nov, 03:50; FINAL unless cluster answers arrive; log times before 01:55 are approximate):**
+**Status (16 Nov, 03:55; FINAL unless cluster answers arrive; log times before 01:55 are approximate):**
 `theorem.md` (line system, exact identities, branches, Theorem L), `result.md` (evidence table, what is open),
 `cluster/README.md` (jobs U3, G1, Z1, Z3, G2 submitted by ORCH at 03:00; UP, AX, ZU, ZE, UG added later, UP asked at 03:40).
 
@@ -8,9 +8,10 @@ What is done (details in result.md and in the log below):
 - PROVED (exact over Q): chi-only form (Lemma 1); line system and its stage structure (Prop. 2); real line functions and
   strain (Lemma 3); principal ODE 2k^2 g s' = S1, its coordinate-free form, and the zero-strain identity (Prop. 4); level 3 =
   {g''', k'''', CA} (Prop. 5), no hidden ODE on an umbilic line; Theorem L (implication (P_G) + (U) + (S) => Killing).
-- CLAIMS (mod p, two primes unless stated): generic slices unit at nominal stage 10 (17/17 random + some prescribed);
-  umbilic line / zero-strain line / their sub-branches on 10 slices x 2 primes each (80/80); umbilic line with s symbolic;
-  X29's open pointwise umbilic slice for 10 values of W (20/20); axis-type slice unit at stage 10.
+- CLAIMS (mod p, two primes unless stated): generic slices unit at nominal stage 10 (22/22: 8 random tuples at two primes, a
+  ninth and 5 prescribed ones at 65521); umbilic line / zero-strain line / their sub-branches on 10 slices x 2 primes each
+  (80/80); umbilic line with s symbolic (65521); X29's open pointwise umbilic slice for 10 values of W (20/20); axis-type
+  points: unit at stage 10 with s symbolic for (h, g) = (3, 5) (65521), and s = 0 at such a point forces s' = 0, U = 0 (9/9).
 - VALIDATION: Cartesian comparisons (t2, t33), exact solution (t24), engine vs symbolic CA (t20), engine on an exact solution
   through nominal stage 11 (t32), coordinate-free principal ODE (t34).
 Dead ends / not done: branch W = 0 in the chi-only system (degenerate; M24's (R*) covers it); levels <= 3 alone (decide only

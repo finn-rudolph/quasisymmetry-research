@@ -4,8 +4,9 @@ Status (16 Nov 2026): **the ODE system on the symmetry line is derived explicitl
 is proved (exact identities over Q); M24's pointwise statements (P) and (B) are replaced by one pointwise statement about
 GENERIC second jets and two statements about lines (Theorem L), the latter being small problems; on slices every branch
 covered by the chi-only system is decided by exact computation mod p; the generic branch is NOT decided for all second jets,
-and no parametric decision of M24's (B) was obtained.** No non-symmetric field, formal solution or torus was constructed; no unconditional non-existence theorem is
-claimed. Statements and proofs: `theorem.md`. Working history: `NOTES.md`. Cluster jobs: `cluster/README.md`.
+and no parametric decision of M24's (B) was obtained.** No non-symmetric field, formal solution or torus was constructed;
+no unconditional non-existence theorem is claimed. Statements and proofs: `theorem.md`. Working history: `NOTES.md`.
+Cluster jobs (submitted by the orchestrator, answers pending at the time of writing): `cluster/README.md`.
 
 Notation (theorem.md, Lemma 3): on the symmetry line l, at a point with |B0| = b: k = b'/b = F'/(2F), h = turning rate of B0,
 u0 = (e_par - a e_perp)/b, W = 2 k g b^6, s = b * (strain of u on l); these are X27's k, h, a and M22's g. The second jet
