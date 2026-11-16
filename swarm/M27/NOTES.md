@@ -20,3 +20,12 @@ look for factorisations / weights / first integrals; (3) zero-strain line (S) in
 
 ## Log
 - 09:30 start; reading.
+- 10:40 m27lib.py (drivers on M25's engine, outputs in M27/runs). e1_s0_complex.py: zero-strain slice at the COMPLEX locus
+  h0 = +-i/2 (4h^2+k^2 = 0), a0 = 20, g0 = 29, p = 65521: U_re, U_im still in the radical at nominal stage 9. So with W != 0 the
+  locus 4h^2+k^2 = 0 is not exceptional for (S) on this slice (CLAIM, one slice). All known complex exceptional points (M22: R(9);
+  M24: B(9) on a = 0 with r = h, i.e. g = 0) have W = 0.
+- 10:45 Hand: G_10 (coefficient of w in G) = -(1/4) conj(Q) c_1^2 conj(c_1), Q := lambda^2 - 4 lambda lambdabar - 2 lambdabar^2
+  + lambda' + 2 lambdabar' - 24 gammabar_3 = 2g(a+i). Helicoid ODE (M24 Lemma ODE) in complex form:
+  lambda' = lambda^2 (3 lambdabar - lambda)/(lambda + lambdabar); (3 lambdabar - lambda)(3 lambda - lambdabar) = 4(k^2 + 4h^2)... CHECK:
+  (lambda - 3 lambdabar)(3 lambda - lambdabar) = -4(k^2 + 4h^2)?? (to be recomputed carefully; M22's locus is 4h^2 + k^2).
+- 10:50 u2_umb_slice.py: umbilic slice reproduces M25 (3 conds at nominal stage 7, 8 at 8, 22 at 9; unit at 9).
