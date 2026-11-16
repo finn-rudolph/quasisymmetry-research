@@ -106,9 +106,7 @@ reconstructs all source substitutions, selected augmented minors, and
 exact Sylvester/Bareiss resultants, and checks both Bezout certificates.
 Full audit: `audit_torsion_global.md`.
 
-## C. Exact all-eta rescaling and linear exceptional sets
-
-### A3. Pure torsion first variation, modes3 and4, every nonzero eta
+## A3. Pure torsion first variation, modes3 and4, every nonzero eta
 
 **Proved over Q, independently audited.** Section A2's pure-torsion
 obstruction holds also for each leading mode n=3 and n=4, with the same
@@ -127,7 +125,7 @@ certify both characteristic-zero conclusions. Independent source-to-Bareiss
 audits pass for both modes. This does not exclude their nonzero-curvature
 charts, asymmetric bases, or extra resonant beta data.
 
-### C continued
+## C. Exact all-eta rescaling and linear exceptional sets
 
 The invertible real rescaling for eta*nu!=0 uses
 
@@ -220,3 +218,20 @@ For real eta*nu!=0, the whole line w=y-1 is therefore excluded: y=1
 belongs to the eta=+/-1 main theorem, and y=3 is Section D's rank-drop
 case. Arbitrary second-order geometry and scalar-profile corrections
 remain allowed. This still does not decide the remaining generic charts.
+
+## G. The order3 exceptional divisor is excluded for every eta
+
+**Proved over Q, independently audited.** The entire divisor w=2y-2
+is obstructed on xy!=0 in the same circular, stellarator-symmetric,
+pure-mode2, particular-beta model. No pressure or high-profile pivot
+is excluded. The ideal `runs/scope_exception2_system.ms` is (1) over Q.
+
+Complete proof: `resume_d2_proof.md`. Four augmented minors and one
+additional geometry-pair resultant retain the profile-pivot zero set.
+Only one univariate projection needs degree preservation to bound the
+rational gcd by the modular gcd. Exact Toeplitz kernels certify that
+projection; the common degree5 factor is known exactly, and its two
+boundary alternatives force the prohibited y=0. The y=1 chart has its
+own independent certificate. The independent `resume_d2_audit.py` passed
+in14.37s, including9,328 deterministic Sylvester evaluations and all
+source, kernel, Bezout and boundary identities.

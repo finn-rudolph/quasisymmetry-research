@@ -1,6 +1,13 @@
 # All-eta lower divisor w=2y-2: certificate construction
 
-**Status: partial exact certificate; projection degree certificates unfinished.**
+**Historical partial plan, superseded by the completed exact proof in
+`resume_d2_proof.md`.** The full D2 chart is now excluded over Q, independently
+checked by `resume_d2_audit.py` (14.37 s) plus `audit_exception2_y1.py`.
+Only the first projection needs degree preservation: a primitive common
+factor divides that degree-preserved polynomial, so its own degree survives
+modulo the prime. The remaining three costly degree kernels are unnecessary.
+
+The rest of this file retains the earlier partial certificate plan.
 This document records the proof structure, completed boundary arguments, and the
 specific missing step. It does not yet assert emptiness of the full D2 ideal.
 

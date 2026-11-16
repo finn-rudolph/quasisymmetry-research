@@ -1,0 +1,32 @@
+{
+  "verified": true,
+  "modes": {
+    "3": {
+      "det2": "-48*x*y",
+      "det3_pivot": "-331776*x^2*y^5",
+      "pressure_compatibility": "-12*p*y**2 + x**2*(85*y**2 - 82*y - 3) + x*(132*y**2 - 138*y + 18) - 18*y",
+      "kernel": [
+        "(1 - y)/(4*y)",
+        "(y - 3)/(24*y)",
+        "(y + 1)/(2*y)",
+        "1"
+      ],
+      "det4_combined": "10273695989760*x**2*y**13",
+      "verified": true
+    },
+    "4": {
+      "det2": "-48*x*y",
+      "det3_pivot": "-331776*x^2*y^5",
+      "pressure_compatibility": "-12*p*y**2 + x**2*(85*y**2 - 82*y - 3) + x*(244*y**2 - 264*y + 32) - 32*y",
+      "kernel": [
+        "(1 - y)/(4*y)",
+        "(y - 3)/(24*y)",
+        "(y + 1)/(2*y)",
+        "1"
+      ],
+      "det4_combined": "642105999360*x**2*y**13",
+      "verified": true
+    }
+  },
+  "seconds": 1.791637659072876
+}

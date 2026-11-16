@@ -182,3 +182,8 @@ exception w=2y-1 is also empty with its sole xy guard:
 already excluded in `scope_rankdrop_theorem.md`. These proofs do not
 decide the other charts; their current solver/certificate status is
 recorded in `NOTES.md` and the final theorem index.
+
+The entire order3 exception w=2y-2 is now also excluded over Q with sole
+guard xy!=0. See `resume_d2_proof.md` and the complete independent audit
+`resume_d2_audit.py`. Thus among the nonzero-first-curvature charts the
+remaining undecided set is the generic row (optionally split by Z).

@@ -31,6 +31,16 @@ sole heavy slot <=90s. Root Z=0 five bivariate necessary pressure resultants
 with the original guard timed out30s at32003 (resume_z0_project*); outcome
 undecided. Root will try120s once after independent audits. No root run active.
 
+00:55 UTC: D2=0 FINISHED over Q, including its full profile-pivot divisor.
+Proof resume_d2_proof.md; independent resume_d2_audit.py PASS14.37s checks
+source signed minors, exact first Sylvester/Bareiss resultants, one complete
+degree/valuation kernel,9328 modular determinant values, exact degree5 gcd
+and both boundary exclusions. y=1 independent audit freshly passed. Sole
+guard xy; no removed D branch. Initial kernel chunks published as json.gz,
+so no ignored pickle dependency. All D2 processes closed. Generic module
+review proposes15x6 necessary rank matrix eliminating p,h jointly on the
+pressure-leading open chart; its complement must be retained separately.
+
 ## Protocol and current computation ownership
 
 Write only X30. Python only through `swarm/sw run X30`; parent alone syncs.
