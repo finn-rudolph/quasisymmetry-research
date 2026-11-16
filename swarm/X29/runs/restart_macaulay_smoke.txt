@@ -1,0 +1,25 @@
+{"complete": true, "degree": 2, "rows": 4, "columns": 4, "full_degree_monomial_bound": 6, "sparse_products": 5, "augmented_cells": 20, "one_dense_matrix_bytes": 160, "estimated_peak_bytes": 268436896, "degree_histogram": {"1": 1, "2": 1}, "dense_rank_gate_passes": true}
+{"phase": "dense_filled", "rows": 4, "columns": 4, "seconds": 9.799003601074219e-05}
+{
+  "prime": 32003,
+  "degree": 2,
+  "source_Q_model": "swarm/X29/restart_macaulay_smoke.json",
+  "input_sha256": "72b5593be89af0237363725486d5e7c39106664b70a340a85dc542225eb051ff",
+  "names": [
+    "x",
+    "y"
+  ],
+  "rows": 4,
+  "column_count": 4,
+  "constant_rhs_row": 0,
+  "rank_mod_prime": 4,
+  "augmented_rank_mod_prime": 4,
+  "degree_bounded_identity_exists_mod_prime": true,
+  "verified_characteristic_zero": false,
+  "Q_unit_ideal_certified": false,
+  "verified_modular_identity": true,
+  "multiplier_terms": 2,
+  "lift_manifest": "swarm/X29/runs/restart_macaulay_smoke.lift_manifest.json",
+  "interpretation": "A bounded-degree identity is verified over this finite field only; rational dual recovery is a separate next step.",
+  "seconds": 0.0004868507385253906
+}

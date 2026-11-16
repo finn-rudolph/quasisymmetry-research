@@ -1,0 +1,85 @@
+{
+  "prime": 32003,
+  "degree": 2,
+  "source_Q_model": "swarm/X29/restart_macaulay_smoke.json",
+  "input_sha256": "72b5593be89af0237363725486d5e7c39106664b70a340a85dc542225eb051ff",
+  "names": [
+    "x",
+    "y"
+  ],
+  "rows": 4,
+  "column_count": 4,
+  "row_monomials": [
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      0
+    ]
+  ],
+  "columns": [
+    [
+      0,
+      [
+        0,
+        0
+      ]
+    ],
+    [
+      0,
+      [
+        0,
+        1
+      ]
+    ],
+    [
+      0,
+      [
+        1,
+        0
+      ]
+    ],
+    [
+      1,
+      [
+        0,
+        0
+      ]
+    ]
+  ],
+  "constant_rhs_row": 0,
+  "rank_mod_prime": 4,
+  "augmented_rank_mod_prime": 4,
+  "pivot_column_indices": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "degree_bounded_identity_exists_mod_prime": true,
+  "verified_characteristic_zero": false,
+  "Q_unit_ideal_certified": false,
+  "verified_modular_identity": true,
+  "multiplier_terms": 2,
+  "multiplier_files": [
+    [
+      "swarm/X29/runs/restart_macaulay_smoke_p32003_multiplier1.part0.txt.gz"
+    ],
+    [
+      "swarm/X29/runs/restart_macaulay_smoke_p32003_multiplier2.part0.txt.gz"
+    ]
+  ],
+  "lift_manifest": "swarm/X29/runs/restart_macaulay_smoke.lift_manifest.json",
+  "interpretation": "A bounded-degree identity is verified over this finite field only; rational dual recovery is a separate next step.",
+  "seconds": 0.0004868507385253906
+}

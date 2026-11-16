@@ -1,0 +1,23 @@
+{"complete": true, "degree": 2, "rows": 3, "columns": 2, "full_degree_monomial_bound": 6, "sparse_products": 2, "augmented_cells": 9, "one_dense_matrix_bytes": 72, "estimated_peak_bytes": 268436056, "degree_histogram": {"2": 2}, "dense_rank_gate_passes": true}
+{"phase": "dense_filled", "rows": 3, "columns": 2, "seconds": 9.942054748535156e-05}
+{
+  "prime": 32003,
+  "degree": 2,
+  "source_Q_model": "swarm/X29/restart_macaulay_nonunit_smoke.json",
+  "input_sha256": "c007e68f18ad78d94491a2d1e5353302ea3912f52e280d03ff4654de9531cd58",
+  "names": [
+    "x",
+    "y"
+  ],
+  "rows": 3,
+  "column_count": 2,
+  "constant_rhs_row": 0,
+  "rank_mod_prime": 2,
+  "augmented_rank_mod_prime": 3,
+  "degree_bounded_identity_exists_mod_prime": false,
+  "verified_characteristic_zero": false,
+  "Q_unit_ideal_certified": false,
+  "verified_modular_identity": false,
+  "interpretation": "No identity on this total-degree support over this prime. Does not prove a nonunit ideal or Q inconsistency; higher degree and characteristic-zero rank may differ.",
+  "seconds": 0.00014495849609375
+}

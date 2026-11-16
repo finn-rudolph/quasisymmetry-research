@@ -50,7 +50,7 @@ def census(polys,nvars,D,max_products,max_rows,max_columns):
         products+=len(support)*len(f)
         if products>max_products:
             return dict(complete=False,stop='sparse product cap',degree=D),None,None
-        fs=list(f.to_dict())
+        fs=[tuple(map(int,mon)) for mon in f.to_dict()]
         for mon in support:
             columns.append((i,mon))
             rows.update(tuple(a+b for a,b in zip(mon,m)) for m in fs)
@@ -78,7 +78,7 @@ def rank_attempt(polys,names,prime,rows,columns,D,stem,source,input_hash):
     coeffs=[f.to_dict() for f in reduced]
     for j,(i,mon) in enumerate(columns):
         for term,coefficient in coeffs[i].items():
-            product=tuple(a+b for a,b in zip(mon,term))
+            product=tuple(a+int(b) for a,b in zip(mon,term))
             A[byrow[product],j]=coefficient
     rhsrow=byrow[(0,)*len(names)];A[rhsrow,len(columns)]=1
     print(json.dumps(dict(phase='dense_filled',rows=len(rows),columns=len(columns),

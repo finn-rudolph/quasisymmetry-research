@@ -1,0 +1,15 @@
+{
+  "model": "swarm/X29/restart_macaulay_smoke.json",
+  "names": [
+    "x",
+    "y"
+  ],
+  "input_sha256": "72b5593be89af0237363725486d5e7c39106664b70a340a85dc542225eb051ff",
+  "used_primes": [
+    32003
+  ],
+  "verified_characteristic_zero": false,
+  "source": "degree-bounded Macaulay RREF",
+  "degree": 2,
+  "notes": "Verified modular multiplier support only; no Q identity inferred."
+}

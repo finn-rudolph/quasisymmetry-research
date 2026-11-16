@@ -1,0 +1,22 @@
+{
+  "prime": 32003,
+  "input_sha256": "72b5593be89af0237363725486d5e7c39106664b70a340a85dc542225eb051ff",
+  "multipliers": [
+    [
+      "swarm/X29/runs/restart_macaulay_smoke_p32003_multiplier1.part0.txt.gz"
+    ],
+    [
+      "swarm/X29/runs/restart_macaulay_smoke_p32003_multiplier2.part0.txt.gz"
+    ]
+  ],
+  "verified_modular_identity": true,
+  "method": "exact degree-bounded Macaulay RREF",
+  "degree": 2,
+  "names": [
+    "x",
+    "y"
+  ],
+  "source_Q_model": "swarm/X29/restart_macaulay_smoke.json",
+  "multiplier_terms": 2,
+  "seconds": 0.00032210350036621094
+}

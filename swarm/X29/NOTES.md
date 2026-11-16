@@ -424,3 +424,17 @@ caches. Tiny positive/negative controls, exact h0 source census, then a
 bounded rank attempt if its 4GB scheduling gate passes are next, serially.
 Current broad solver 8711 remains sole heavy job, nearing 900s cap with
 no completed basis and a rising pending-pair count.
+
+Extended broad solver 8711 ENDED normally at driver level; actual solver
+status is timeout124 after900.104s, no basis. Last completed matrix was
+85880 by192911, with roughly12900 pairs still pending. The two-parameter
+locus is undecided. Prepared cluster-input SHA matches saved solver-input
+hash 3d6283ac89e6be28f0a3a5eb33685c06e1d49a0905e150bb1d2e8225efba3c12.
+
+Macaulay positive/negative tiny controls now PASS. First control exposed
+FLINT exponent serialization; converted exponents to native ints before
+saving, reran both branches successfully. Actual h0 source census differs
+from planning sketch: D7=2561x1755, D8=5150x4717, D9=9619x11236. D8
+passes original memory gate (~893MB estimate); D9 fails it (~2.974GB,
+108m entries), D10 exceeds columncap. Next sole heavy job is D8 rank,
+180s/4GB. Degree bounds come from Q source even if degree drops modp.
