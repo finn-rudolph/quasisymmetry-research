@@ -144,8 +144,8 @@ Claude Code session in tmux session `mhd` on login009, checkout `~/mhd`, branch 
 job names start with `K1-`. The user is often attached: then only read (`ssh engaging 'ssh login009 "tmux capture-pane
 -p -t mhd -S -60"'`), never send keys; never `tmux attach` from a non-interactive shell. State at 09:30: all exact 380G
 runs (M33_sat, M33_sat_asc, A63_sat at 32003; Phase 1a) OOM-killed in one huge F4 round (no decision); `-m 500`
-verified on X27's slice; per the user's choice K1 resubmitted A63_sat / M33_sat_asc with a pair cap (jobs
-`K1-A63_sat-m20000`, `K1-M33_sat_asc-m20000`, pending); 1a copy and Phase 1b to be resubmitted after maintenance.
+verified on X27's slice; per the user's choice K1 resubmitted A63_sat / M33_sat_asc with a pair cap (job names
+`K1-A63_sat-m20000`, `K1-M33_sat_asc-m20000`, i.e. probably `-m 20000`; pending); 1a copy and Phase 1b to be resubmitted after maintenance.
 K1's own NOTES: `git show origin/cluster-K1:swarm/K1/NOTES.md` (after `git fetch origin cluster-K1`).
 
 ## 8. Open directions (most promising first)
