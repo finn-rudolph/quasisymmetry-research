@@ -121,6 +121,11 @@ This latter check uses dictionary convolution with standard-library exact
 manifests bind all compressed chunks by hash. Raw and compressed multiplier
 chunks remain individually below 2 MB. No huge unsplit multiplier file is
 created. The solver cannot create a single file above 1.9 MB.
+Every Singular chunk/count write explicitly uses `:w` overwrite mode; repeated
+executions at the same prefix were tested and pass both rational verifiers.
+Old files beyond the new declared chunk count are ignored. Solver and verifier
+durations are recorded separately. Both export and replay validate a nonzero
+characteristic by exact integer trial division (supported primes below 2^32).
 
 ## Outcomes and limits
 

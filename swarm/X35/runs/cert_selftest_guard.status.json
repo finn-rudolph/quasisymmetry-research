@@ -1,6 +1,7 @@
 {
   "returncode": 0,
-  "seconds": 0.023433685302734375,
+  "seconds": 0.033307790756225586,
+  "solver_seconds": 0.033307790756225586,
   "Q_unit_ideal_certified": true,
   "modular_identity_verified": false,
   "prime": 0,
@@ -9,6 +10,7 @@
   "source_sha256": "69612880f7883df0a154d9d46fa3f8c1ec4cea7a154c56704a1657bb61cfd185",
   "certificate": "swarm/X35/runs/cert_selftest_guard.certificate.json",
   "certificate_sha256": "9ffc66db1a07f262d3dc8653f6dbd7e375ab948d76d2e95972b62fa552cf63f3",
+  "verification_seconds": 0.02371954917907715,
   "identity": "sum_i h_i*f_i=1 over Q",
   "multiplier_terms": [
     1,

@@ -19,8 +19,9 @@
     2
   ],
   "prime": 32003,
+  "guard_power": 0,
   "script": "swarm/X35/runs/cert_selftest_positive_p32003.sing",
-  "script_sha256": "4c4454fd862aeaf613c672bb98d99d605414b8e667f95508d740e7ea1909988c",
+  "script_sha256": "a07e25ca49b2654cc73ffdfd5aa46df9932be9f8680a479b7a63bdfa73e4c01f",
   "Q_unit_ideal_certified": false,
   "multipliers": [
     {

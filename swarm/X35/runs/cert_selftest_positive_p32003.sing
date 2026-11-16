@@ -10,6 +10,6 @@ matrix V=matrix(I)*T;
 if(V[1,1]!=1){print("SINGULAR_IDENTITY_FAILED");quit;}
 print("SINGULAR_IDENTITY_PASS");
 int i,j,n,k;string s;
-for(i=1;i<=nrows(T);i++){s=string(T[i,1]);k=0;for(j=1;j<=size(s);j=j+1000000){n=size(s)-j+1;if(n>1000000){n=1000000;}write("swarm/X35/runs/cert_selftest_positive_p32003_m"+string(i)+"_part"+string(k)+".txt",s[j,n]);k++;}write("swarm/X35/runs/cert_selftest_positive_p32003_m"+string(i)+"_nparts.txt",string(k));}
+for(i=1;i<=nrows(T);i++){s=string(T[i,1]);k=0;for(j=1;j<=size(s);j=j+1000000){n=size(s)-j+1;if(n>1000000){n=1000000;}write(":w swarm/X35/runs/cert_selftest_positive_p32003_m"+string(i)+"_part"+string(k)+".txt",s[j,n]);k++;}write(":w swarm/X35/runs/cert_selftest_positive_p32003_m"+string(i)+"_nparts.txt",string(k));}
 print("ALL_MULTIPLIERS_WRITTEN");
 quit;

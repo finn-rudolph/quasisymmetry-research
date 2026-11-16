@@ -11,6 +11,7 @@ from fractions import Fraction
 import gzip
 import hashlib
 import json
+from math import isqrt
 import os
 from pathlib import Path
 import re
@@ -24,6 +25,19 @@ CHUNK = 1000000
 
 def sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
+
+
+def validate_prime(prime: int):
+    """Exact, CAS-independent validation for the supported 32-bit field path."""
+    if type(prime) is not int or not 0 <= prime < 2**32:
+        raise ValueError("Characteristic must be zero or a 32-bit prime")
+    if prime == 0:
+        return
+    if prime < 2 or (prime != 2 and prime % 2 == 0):
+        raise ValueError("Composite characteristic")
+    for divisor in range(3, isqrt(prime)+1, 2):
+        if prime % divisor == 0:
+            raise ValueError("Composite characteristic")
 
 
 def own_path(value: str | Path) -> Path:
@@ -100,10 +114,8 @@ def export_job(source: Path, prefix: Path, method: str, order: str = "original",
         permutation.sort(key=lambda i: (max(map(sum, polys[i]), default=0), len(polys[i]), i))
     elif order != "original":
         raise ValueError(order)
+    validate_prime(prime)
     if prime:
-        from flint import fmpz
-        if not fmpz(prime).is_prime():
-            raise ValueError("Characteristic must be prime")
         reduced = []
         for poly in polys:
             reduced.append({m: c.numerator * pow(c.denominator, -1, prime) % prime
@@ -210,10 +222,11 @@ def collect(prefix: Path, record: dict):
 def verify_manifest(path: Path, backend: str = "flint"):
     started = time.time()
     manifest = json.loads(path.read_text())
+    validate_prime(manifest.get("prime", 0))
     raw, names, generators = read_input(Path(manifest["source"]))
     if sha(raw) != manifest["source_sha256"] or list(names) != manifest["names"]:
         raise ValueError("Certificate input mismatch")
-    if len(generators) != len(manifest["multipliers"]):
+    if len(generators) != len(manifest["multipliers"]) or len(generators) != manifest["generator_count"]:
         raise ValueError("Wrong multiplier count")
     multipliers = []
     for entry in manifest["multipliers"]:
@@ -263,7 +276,7 @@ def verify_manifest(path: Path, backend: str = "flint"):
     report = dict(Q_unit_ideal_certified=not bool(prime), modular_identity_verified=bool(prime),
                   prime=prime, backend=backend, source=manifest["source"],
                   source_sha256=manifest["source_sha256"], certificate=str(path),
-                  certificate_sha256=sha(path.read_bytes()), seconds=time.time()-started,
+                  certificate_sha256=sha(path.read_bytes()), verification_seconds=time.time()-started,
                   identity="sum_i h_i*f_i=1 over " + ("F_" + str(prime) if prime else "Q"),
                   multiplier_terms=list(map(len, multipliers)))
     own_path(str(path) + ".verified_" + backend + ".json").write_text(json.dumps(report, indent=2))
@@ -330,7 +343,8 @@ def main():
                                 preexec_fn=limits).returncode
         except subprocess.TimeoutExpired:
             rc = 124
-    status = dict(returncode=rc, seconds=time.time()-started, Q_unit_ideal_certified=False)
+    elapsed = time.time()-started
+    status = dict(returncode=rc, seconds=elapsed, solver_seconds=elapsed, Q_unit_ideal_certified=False)
     if rc == 0:
         try:
             status.update(verify_manifest(collect(prefix, record), args.backend))

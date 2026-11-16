@@ -7,7 +7,7 @@
   "source_sha256": "69612880f7883df0a154d9d46fa3f8c1ec4cea7a154c56704a1657bb61cfd185",
   "certificate": "swarm/X35/runs/cert_selftest_guard.certificate.json",
   "certificate_sha256": "9ffc66db1a07f262d3dc8653f6dbd7e375ab948d76d2e95972b62fa552cf63f3",
-  "seconds": 0.0003039836883544922,
+  "verification_seconds": 0.00032448768615722656,
   "identity": "sum_i h_i*f_i=1 over Q",
   "multiplier_terms": [
     1,
