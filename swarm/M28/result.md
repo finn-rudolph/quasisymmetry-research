@@ -38,8 +38,8 @@ dense field line.
    **Corollary Q1.** If B.e is constant along the symmetry orbits for a fixed e (with (D)): axisymmetric.
 3. **Lemma F.** If the symmetry orbits are trigonometric curves of degree K in the u-time (finitely many harmonics),
    there is a constant frame (nu0, e3) such that the top harmonic of B along the orbits is a null vector parallel to
-   nu0 and the top harmonic of X lies in span(nu0, e3): all complexified u-orbits meet the absolute conic at one
-   point at infinity.
+   nu0 and the top harmonic of X lies in span(nu0, e3): along every complexified u-orbit the direction of B tends
+   to one and the same point of the absolute conic at infinity.
 4. **Theorem K2.** With (D): symmetry orbits of trigonometric degree K <= 2 imply axisymmetry; exact degree 2 is
    impossible (it would force planar field lines). K = 1 is P2's Lemma E, reproved independently.
 

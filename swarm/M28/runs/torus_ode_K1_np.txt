@@ -1,0 +1,24 @@
+start   0: max|eq| = 1.1e-16 guard = 4.6e-44 |det| = 0.415 span sv = 1.4e+01 2.4e+00 1.0e+00 5.7e-16 nfev = 87 SOLUTION NON-PLANAR
+start   1: max|eq| = 8.6e-07 guard = 3.5e-11 |det| = 0.050 span sv = 6.5e+00 1.6e+00 5.3e-02 7.9e-04 nfev = 67 
+start   2: max|eq| = 8.0e-23 guard = 3.5e-41 |det| = 0.936 span sv = 1.8e+01 1.1e+00 5.2e-01 6.2e-16 nfev = 600 SOLUTION NON-PLANAR
+start  10: max|eq| = 2.2e-16 guard = 3.9e-37 |det| = 0.146 span sv = 1.0e+01 9.0e+00 5.7e+00 7.3e-16 nfev = 90 SOLUTION NON-PLANAR
+start  11: max|eq| = 1.1e-14 guard = 2.2e-16 |det| = 0.223 span sv = 5.6e+01 3.3e+01 8.4e-01 1.0e-14 nfev = 94 SOLUTION NON-PLANAR
+start  12: max|eq| = 5.6e-17 guard = 2.2e-38 |det| = 0.054 span sv = 1.3e+01 1.2e+00 2.7e-02 7.2e-16 nfev = 105 SOLUTION NON-PLANAR
+start  14: max|eq| = 5.6e-16 guard = 5.0e-34 |det| = 0.053 span sv = 7.9e+00 2.1e+00 1.7e-01 1.5e-14 nfev = 78 SOLUTION NON-PLANAR
+start  16: max|eq| = 1.8e-15 guard = 7.2e-35 |det| = 0.254 span sv = 5.2e+01 4.8e+00 2.2e+00 3.2e-12 nfev = 121 SOLUTION NON-PLANAR
+start  17: max|eq| = 1.1e-16 guard = 4.0e-39 |det| = 0.064 span sv = 1.9e+00 1.4e+00 1.1e-01 6.1e-17 nfev = 70 SOLUTION NON-PLANAR
+start  18: max|eq| = 4.4e-16 guard = 1.1e-35 |det| = 0.051 span sv = 5.6e+01 1.7e+00 4.6e-01 6.6e-16 nfev = 85 SOLUTION NON-PLANAR
+start  21: max|eq| = 4.4e-16 guard = 0.0e+00 |det| = 0.053 span sv = 1.1e+01 2.4e+00 1.5e-01 3.1e-16 nfev = 69 SOLUTION NON-PLANAR
+start  24: max|eq| = 6.7e-16 guard = 7.1e-38 |det| = 0.050 span sv = 7.5e+00 3.9e+00 6.0e-02 3.7e-16 nfev = 341 SOLUTION NON-PLANAR
+start  25: max|eq| = 1.1e-16 guard = 5.7e-41 |det| = 0.501 span sv = 4.8e+00 1.4e+00 1.0e+00 3.6e-16 nfev = 93 SOLUTION NON-PLANAR
+start  31: max|eq| = 8.9e-16 guard = 1.7e-39 |det| = 0.084 span sv = 1.5e+01 2.0e+00 6.8e-01 1.8e-16 nfev = 70 SOLUTION NON-PLANAR
+start  32: max|eq| = 6.7e-16 guard = 1.5e-35 |det| = 0.050 span sv = 1.9e+01 1.2e+01 4.8e+00 1.6e-10 nfev = 72 SOLUTION NON-PLANAR
+start  34: max|eq| = 1.1e-16 guard = 1.3e-43 |det| = 0.051 span sv = 8.5e+00 3.7e+00 2.9e-01 4.8e-16 nfev = 90 SOLUTION NON-PLANAR
+start  37: max|eq| = 4.4e-16 guard = 2.3e-37 |det| = 0.052 span sv = 1.8e+01 2.3e+00 7.8e-02 1.9e-10 nfev = 110 SOLUTION NON-PLANAR
+start  44: max|eq| = 2.8e-17 guard = 3.3e-40 |det| = 0.051 span sv = 4.0e+00 1.2e+00 7.2e-03 8.1e-17 nfev = 70 SOLUTION NON-PLANAR
+start  45: max|eq| = 3.0e-15 guard = 2.1e-33 |det| = 0.747 span sv = 1.7e+01 1.4e+00 9.1e-01 1.4e-08 nfev = 174 SOLUTION NON-PLANAR
+start  46: max|eq| = 2.2e-16 guard = 2.2e-39 |det| = 0.063 span sv = 4.7e+01 1.3e+00 6.0e-01 7.0e-11 nfev = 76 SOLUTION NON-PLANAR
+start  52: max|eq| = 4.4e-16 guard = 0.0e+00 |det| = 0.051 span sv = 5.9e+00 2.2e+00 2.3e-01 3.6e-16 nfev = 72 SOLUTION NON-PLANAR
+start  54: max|eq| = 2.2e-16 guard = 1.5e-38 |det| = 0.052 span sv = 2.0e+01 1.4e+00 1.0e-01 1.0e-16 nfev = 80 SOLUTION NON-PLANAR
+start  58: max|eq| = 4.4e-16 guard = 1.8e-35 |det| = 0.597 span sv = 6.9e+00 2.3e+00 9.0e-01 5.2e-16 nfev = 95 SOLUTION NON-PLANAR
+K = 1, N = 7, 56 unknowns, 70 residuals, mode = np, maxit = 600: 22/60 converged, of which 0 planar (harmonics of B span <= 2 real dims); best residual+guard of all starts = 8.0e-23

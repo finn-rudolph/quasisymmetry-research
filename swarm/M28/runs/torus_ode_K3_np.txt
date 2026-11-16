@@ -1,0 +1,9 @@
+start   0: max|eq| = 1.1e-04 guard = 8.5e-09 |det| = 0.936 span sv = 1.8e+00 1.7e-03 1.5e-03 5.2e-04 nfev = 600 
+start   1: max|eq| = 1.4e-03 guard = 1.0e-05 |det| = 0.050 span sv = 5.3e+00 2.6e+00 8.0e-01 5.8e-01 nfev = 600 
+start   2: max|eq| = 2.1e-05 guard = 1.6e-07 |det| = 0.986 span sv = 7.5e+00 1.3e+00 5.2e-01 4.0e-01 nfev = 600 
+start  23: max|eq| = 5.6e-17 guard = 1.7e-52 |det| = 0.321 span sv = 6.1e-01 8.1e-17 1.8e-17 4.7e-18 nfev = 401 SOLUTION planar
+start  30: max|eq| = 5.6e-15 guard = 3.3e-36 |det| = 0.093 span sv = 4.0e-01 2.3e-01 1.6e-01 8.7e-03 nfev = 587 SOLUTION NON-PLANAR
+start  71: max|eq| = 5.6e-17 guard = 8.1e-35 |det| = 0.601 span sv = 6.8e-01 2.0e-17 6.0e-18 2.7e-18 nfev = 92 SOLUTION planar
+start  76: max|eq| = 2.8e-17 guard = 5.1e-37 |det| = 0.195 span sv = 7.0e-01 1.1e-17 2.4e-18 1.4e-18 nfev = 99 SOLUTION planar
+K = 3, N = 7, 152 unknowns, 182 residuals, mode = np, maxit = 600: 4/80 converged, of which 3 planar (harmonics of B span <= 2 real dims); best residual+guard of all starts = 2.8e-17
+[sw] 18 min since your last sync: update swarm/M28/NOTES.md, then run  swarm/sw sync M28 <TAG> "..."

@@ -1,0 +1,13 @@
+start   0: max|eq| = 6.6e-06 guard = 1.2e-08 |det| = 0.942 span sv = 7.0e+00 1.9e+00 1.7e+00 6.6e-02 nfev = 600 
+start   1: max|eq| = 1.3e-03 guard = 4.3e-07 |det| = 0.050 span sv = 2.2e+00 1.4e+00 8.1e-01 6.3e-01 nfev = 600 
+start   2: max|eq| = 1.1e-03 guard = 1.6e-06 |det| = 0.050 span sv = 8.3e-01 5.7e-01 8.9e-03 9.6e-04 nfev = 600 
+start   5: max|eq| = 1.5e-15 guard = 2.2e-16 |det| = 0.733 span sv = 1.8e+00 8.2e-16 2.7e-16 6.9e-17 nfev = 119 SOLUTION planar
+start  18: max|eq| = 4.0e-11 guard = 2.2e-16 |det| = 0.050 span sv = 2.4e+00 3.1e-10 1.2e-10 5.9e-11 nfev = 238 SOLUTION planar
+start  23: max|eq| = 5.6e-17 guard = 5.9e-37 |det| = 0.294 span sv = 7.5e-01 3.2e-17 6.1e-18 5.3e-18 nfev = 54 SOLUTION planar
+start  24: max|eq| = 8.9e-16 guard = 2.4e-25 |det| = 0.143 span sv = 1.8e+00 1.7e-16 3.0e-17 1.3e-17 nfev = 59 SOLUTION planar
+start  30: max|eq| = 2.8e-17 guard = 3.4e-36 |det| = 0.860 span sv = 7.1e-01 4.5e-18 2.0e-18 2.2e-19 nfev = 60 SOLUTION planar
+start  32: max|eq| = 2.3e-11 guard = 9.2e-30 |det| = 0.050 span sv = 7.7e-01 2.0e-10 1.6e-11 3.1e-12 nfev = 89 SOLUTION planar
+start  40: max|eq| = 2.2e-16 guard = 1.2e-38 |det| = 0.443 span sv = 5.9e-01 7.9e-20 3.9e-20 6.1e-21 nfev = 98 SOLUTION planar
+start  50: max|eq| = 2.7e-16 guard = 5.6e-36 |det| = 0.731 span sv = 6.0e-01 3.5e-15 7.0e-16 2.1e-16 nfev = 119 SOLUTION planar
+start  53: max|eq| = 3.2e-11 guard = 2.2e-16 |det| = 0.055 span sv = 6.7e-01 6.9e-10 4.4e-11 8.8e-12 nfev = 460 SOLUTION planar
+K = 2, N = 7, 104 unknowns, 126 residuals, mode = np, maxit = 600: 9/80 converged, of which 9 planar (harmonics of B span <= 2 real dims); best residual+guard of all starts = 2.8e-17

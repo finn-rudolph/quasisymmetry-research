@@ -222,17 +222,39 @@ algebra against Cartesian components. `k2_caseA.py` (independent of the planarit
 in the coordinates (psi, theta, P) and inserted in the unit-Jacobian and Newton equations; by hand from its output
 either |Phi| is constant or (TPhi')_P = 0, and in both cases b is constant along the field lines, against (H2).
 
+## 4b. Lemma T (two-harmonic families; needed from K = 3 on)
+
+For K = 3 the per-torus system (E1), (E2) alone does NOT force planar field lines: `torus_ode.py` finds solution jets
+of the form below with (p, q, m) = (3, 1, 2) and (3, -1, 1) (float64, Section 5 of result.md), and for these supports
+(E1), (E2) are only 5 real ODEs for 6 real functions of t. They are excluded by Newton's equation:
+
+**Lemma T.** Assume (H1)-(H3) and (D). There is no equilibrium for which, in the null coordinates of some fixed frame,
+zeta = Z_{-p} w^{-p} + Z_q w^q (two harmonics, -p != q) and z = H_0 + H_m w^m + conj(H_m) w^{-m} with m >= 1 and H_m
+not identically zero (H_0 arbitrary).
+
+Proof. By Lemma N, z_tt = (1/2)[zetabar, zeta], and [zetabar, zeta] has harmonics in {0, +-(p+q)} only (products of the
+harmonics p, -q of zetabar with -p, q of zeta). Case m != |p + q|: the harmonic m of z_tt vanishes, H_{m,tt} = 0, so
+H_{m,t} = eta(psi) and z(theta, t) - z(theta', t) = z(theta, 0) - z(theta', 0) + 2 t Re(eta (e^{i m theta} - e^{i m theta'}));
+z is bounded along field lines, so eta = 0. Case m = |p + q|: the harmonic 2m of (E1) is H_{m,t}^2 (zeta_t zetabar_t has
+harmonics 0, +-m only), so again H_{m,t} = 0. In both cases B.e3 = z_t = H_{0,t} is constant along the u-orbits, and
+Corollary Q1 gives axisymmetry about a line parallel to e3; then u.e3 = 0, i.e. z does not depend on theta: H_m = 0.  QED
+
+The same computation with (p, q, m) = (2, 0, 1) is a second proof of the sub-case Z_{-1} = 0 of case A of Theorem K2.
+
 ## 5. Remarks and limits
 
-1. Theorem K2 for K = 2 uses only (E1), (E2) on one torus, the t-part of Lemma F and (D): it is a statement about a
-   torus foliated by curves t -> X(theta, t) with |X_t| and X_t.X_theta constant along the theta-circles. At fixed psi
-   these are 8K real ODE conditions on 6K + 3 functions of t, overdetermined for K >= 2. For infinitely many modes the
-   count is 2 conditions on 3 functions of 2 variables: no such rigidity. So finite degree is a strong restriction,
-   and Theorem K2 says nothing about fields whose symmetry orbits have infinitely many harmonics.
+1. Theorem K2 for K = 2 uses only (E1), (E2) on one torus, the t-part of Lemma F, Corollary Q1 (for e = 0) and (D):
+   apart from the case e = 0 it is a statement about a torus foliated by curves t -> X(theta, t) with |X_t| and
+   X_t.X_theta constant along the theta-circles. At fixed psi these are 8K + 1 real ODE conditions on 6K + 1 functions
+   of t (leading frame fixed), overdetermined for generic supports (not for special ones: Lemma T). For infinitely
+   many modes the count is 2 conditions on 3 functions of 2 variables: no such rigidity. So finite degree is a strong
+   restriction, and Theorem K2 says nothing about fields whose symmetry orbits have infinitely many harmonics.
 2. General K is open. Known for every K: Lemma F; e = 0 (B.e3 constant on the u-orbits; in particular d = 1) implies
-   axisymmetry (Corollary Q1); for e >= 1 the modes m > 2e of (E2) are linear relations among the modes of B with
-   static coefficients (zeta_t has modes in [-d, 2e-d]), which is the mechanism of the K = 2 proof. Conjecture: for
-   every K >= 2 they force the modes of B into a real space of dimension <= 2 (planar field lines).
+   axisymmetry (Corollary Q1); Lemma T. The mechanism of the K = 2 proof (the modes m > 2e of (E2) are linear relations
+   among the harmonics of B with static coefficients, which confine B to a plane) does NOT extend to K = 3: the
+   per-torus system has non-planar two-harmonic solutions there (Lemma T's families), and Newton's equation is needed.
+   Conjecture (finite degree): for every K, symmetry orbits of trigonometric degree K force axisymmetry; a proof
+   would combine a classification of the per-torus solutions with the support (Newton polygon) argument of Lemma T.
 3. Theorem Q is a one-condition theorem like C6's Lemmas 2 and 3: a non-symmetric solution must have
    det(grad p, grad|B|, e) != 0 somewhere for every direction e, and det(grad p, grad|B|, x - x0) != 0 somewhere for
    every centre x0 (analytic case). The smooth non-analytic case is not covered (the exceptional sets of Step 7).

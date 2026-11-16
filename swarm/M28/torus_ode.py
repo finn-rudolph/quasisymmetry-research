@@ -8,7 +8,7 @@ a mode with index not divisible by K present (minimal period; excludes the K-fol
 'np' the normalised torsion |det(V, V', V'')|/(|V||V'||V''|) >= 0.05 of the field line through (theta, t) = (0, 0).
 For each converged start: singular values of the matrix of Taylor coefficients of all harmonics of B (their real
 span over t); sv3/sv1 < 1e-8 means B along every field line stays in a fixed plane ("planar").
-usage: torus_ode.py K N nstarts seed np|eq|planar_ok [maxit]   (eq: normalised torsion = 0.2 at (0,0); selftest: nstarts = 0)
+usage: torus_ode.py K N nstarts seed np|eq|rk|planar_ok [maxit]   (eq: normalised torsion = 0.2 at (0,0); rk: third\n       singular value of the B-harmonic matrix >= 0.05 of the first; selftest: nstarts = 0)
 """
 import sys
 import numpy as np
@@ -80,7 +80,22 @@ def guards(p):
         g.append(max(0.0, 0.05 - abs(det)))
     elif sys.argv[5] == 'eq':
         g.append(det - 0.2)
+    elif sys.argv[5] == 'rk':                # rank guard: third singular value of the B-harmonic Taylor matrix
+        sv = bsv(p)
+        g.append(max(0.0, 0.05 - sv[2]/sv[0]))
     return np.array(g), det
+
+def bsv(p):
+    """singular values of the Taylor matrix of all harmonics of B (last Taylor column dropped: truncation junk)"""
+    M = np.concatenate([(TZ @ p).reshape(R, N)[:, :N - 1], (TH @ p).reshape(R, N)[:, :N - 1]])
+    return np.linalg.svd(np.concatenate([M.real, M.imag]), compute_uv=False)
+
+def supports(p, tol=1e-6):
+    Z = np.abs((LZ @ p).reshape(R, N + 1))[:, :N]; H = np.abs((LH @ p).reshape(R, N + 1))[:, :N]
+    top = max(Z.max(), H.max())
+    dZ = np.abs((TZ @ p).reshape(R, N))[:, :N - 1]; dH = np.abs((TH @ p).reshape(R, N))[:, :N - 1]
+    f = lambda A: [k - K for k in range(R) if A[k].max() > tol*top]
+    return f(Z), f(H), f(dZ), f(dH)
 
 def eqs(p, jac=False):
     dZ, dY, dH = TZ @ p, TY @ p, TH @ p
@@ -123,14 +138,16 @@ if __name__ == '__main__':
         sol = least_squares(fun, p0, jac=jacf, method='lm', xtol=1e-15, ftol=1e-15, gtol=1e-15, max_nfev=maxit)
         r = eqs(sol.x); g, det = guards(sol.x)
         conv = np.abs(r).max() < 1e-10 and np.abs(g).max() < 1e-10
-        M = np.concatenate([(TZ @ sol.x).reshape(R, N), (TH @ sol.x).reshape(R, N)])
-        sv = np.linalg.svd(np.concatenate([M.real, M.imag]), compute_uv=False)
+        sv = bsv(sol.x)
         planar = sv[2] < 1e-8*sv[0]
         nconv += conv; nplanar += (conv and planar)
         if conv or s < 3:
             print(f'start {s:3d}: max|eq| = {np.abs(r).max():.1e} guard = {np.abs(g).max():.1e} |det| = {abs(det):.3f} '
                   f'span sv = {sv[0]:.1e} {sv[1]:.1e} {sv[2]:.1e} {sv[3]:.1e} nfev = {sol.nfev} '
                   f'{"SOLUTION " + ("planar" if planar else "NON-PLANAR") if conv else ""}', flush=True)
+            if conv and not planar:
+                sz, sh, dz, dh = supports(sol.x)
+                print(f'      harmonics present: zeta {sz}, z {sh};  time-dependent: zeta {dz}, z {dh}', flush=True)
         best = min(best, np.abs(r).max() + np.abs(g).max())
     print(f'K = {K}, N = {N}, {npar} unknowns, {len(fun(np.zeros(npar) + 0.1))} residuals, mode = {sys.argv[5]}, '
           f'maxit = {maxit}: {nconv}/{nstarts} converged, of which {nplanar} planar (harmonics of B span <= 2 real dims); '
