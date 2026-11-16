@@ -1,0 +1,5 @@
+stage 13 pars ['1', '1', '1', '2', '1'] active ['k3v1', 'k3v2', 'k4v2', 'k5v1', 'k6v2', 'k7v1', 'k8v2', 'k9v1'] GB elements 1
+   GB: 1*k3v2^1+16003
+GB leading terms all linear: True
+point 0: lap chi = 0: True; u.B - 1 lowest degree: None (exact through 12); div u lowest: None; 2*strain S_xy(0) = 3; G vanishes through degree 11 (computed to 11); W through 10 (to 10)
+point 1: lap chi = 0: True; u.B - 1 lowest degree: None (exact through 12); div u lowest: None; 2*strain S_xy(0) = 3; G vanishes through degree 11 (computed to 11); W through 10 (to 10)

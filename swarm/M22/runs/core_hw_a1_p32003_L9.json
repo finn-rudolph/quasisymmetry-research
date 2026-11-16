@@ -105,5 +105,27 @@
   "h"
  ],
  "seconds": 15.0,
- "tests": {}
+ "tests": {
+  "ux_110": {
+   "returncode": -11,
+   "seconds": 70.32,
+   "unit": false,
+   "leading": "",
+   "variables": [
+    "T",
+    "G0",
+    "k7v0",
+    "k6v0",
+    "k5v0",
+    "k4v4",
+    "k4v1",
+    "k4v0",
+    "k3v3",
+    "k3v1",
+    "k3v0",
+    "omega",
+    "h"
+   ]
+  }
+ }
 }

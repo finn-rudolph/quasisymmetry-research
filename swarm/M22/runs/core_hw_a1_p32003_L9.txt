@@ -1,0 +1,9 @@
+BUILT 52 equations 2.7 s; alpha_y = 32001*k3v1 ; alpha_z = 2*k3v3
+{"eliminated": "k5v4", "pivot": "31907*h", "equations": 51, "terms": 43880}
+{"eliminated": "k5v1", "pivot": "22787*h^2", "equations": 50, "terms": 70952}
+{"eliminated": "k6v5", "pivot": "11103*h^3", "equations": 49, "terms": 104625}
+{"eliminated": "k6v1", "pivot": "5265*h^4", "equations": 48, "terms": 143848}
+{"eliminated": "k7v5", "pivot": "15122*h^5", "equations": 47, "terms": 153120}
+{"eliminated": "k7v1", "pivot": "9277*h^6", "equations": 46, "terms": 131812}
+CORE {"equations": 46, "active": ["h", "omega", "k3v0", "k3v1", "k3v3", "k4v0", "k4v1", "k4v4", "k5v0", "k6v0", "k7v0"], "degrees": [3, 3, 3, 3, 3, 3, 3, 4, 4, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 8, 9, 11, 11, 11, 11, 11, 16, 16, 16, 16, 16, 16, 17, 17, 17, 17, 18, 18, 19, 19, 23, 23], "terms": 131812, "pivot_factors": ["h"], "seconds": 15.0}
+TEST ux_110 {"returncode": -11, "seconds": 70.32, "unit": false, "leading": "", "variables": ["T", "G0", "k7v0", "k6v0", "k5v0", "k4v4", "k4v1", "k4v0", "k3v3", "k3v1", "k3v0", "omega", "h"]}

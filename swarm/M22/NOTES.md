@@ -96,3 +96,13 @@ checked against X13's W = ranktwo()), `sweep3.py`, `wline_gb.py`, `wline_family.
 - Consequence (CLAIM): a stellarator-symmetric vacuum QS field with dG = 0 along l has either zero strain along l
   (then Round 2 + Lemma 1: u Killing), or G = 0 identically near the line points with s != 0 (to every order
   tested), i.e. |B| constant along field lines: on tori with dense lines |B| is then constant on the tori.
+- Stage 13 on (1,1,1,2,1): the W-line variety is still linear (k3v2 = -3/2, free k3v1, k4v2, k5v1, k6v2, k7v1,
+  k8v2, k9v1) and G vanishes identically through degree 11 (all computed) at random points
+  (`runs/wline_family_L13.txt`). So (R) holds at L = 9, 11, 13 on the exceptional slices tested.
+- The hypersurface is the degeneracy of the normal Hessian of F: with g = 0 on l the level-2 relations give
+  Hess_perp(F) u0 = F'(u0' - 2 s e_perp), Hess_perp(F) B0 = -F' B0', and det Hess_perp(F) = 0 <=> a h^2 = k (r - h).
+  (For the helical family F = F(R), so Hess_perp F has rank one.)
+- PARAMETRIC along a line (`wline_param.py`, X29's ParametricModel + pseudo-elimination with parameter-only pivots
+  + Rabinowitsch guards): (a,h,k,t) = (1,1,1,1), r free, stage 9, p = 32003: core 29 equations in (r, 4 kernel
+  coordinates); with the guards s != 0 (r + 1), Phi != 0 (r - 2) and the pivot factor (r - 17/4) the ideal is (1)
+  (0.95 s). The pivot slice r = 17/4 is unit by itself. So on this line the exceptional set is exactly r = 2.
