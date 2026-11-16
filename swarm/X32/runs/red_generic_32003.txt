@@ -1,0 +1,23 @@
+Z2_PASS
+QUOTIENT {"level": 3, "jet_coefficients_changed": 0, "jet_terms_saved": 0, "equations": 0}
+{"level": 3, "final": false, "rows": 10, "cols": 16, "symbol_rank": 10, "kernel": 6, "equations": 0, "substitutions": 0, "active": 0, "context": 6, "terms": 0, "Xterms": 39, "maxdegree": 0, "seconds": 0.005210161209106445}
+EXPORTED swarm/X32/runs/red_generic_p32003_L3.json
+QUOTIENT {"level": 4, "jet_coefficients_changed": 0, "jet_terms_saved": 0, "equations": 0}
+{"level": 4, "final": false, "rows": 20, "cols": 25, "symbol_rank": 18, "kernel": 7, "equations": 0, "substitutions": 0, "active": 0, "context": 13, "terms": 0, "Xterms": 138, "maxdegree": 0, "seconds": 0.00785374641418457}
+EXPORTED swarm/X32/runs/red_generic_p32003_L4.json
+QUOTIENT {"level": 5, "jet_coefficients_changed": 0, "jet_terms_saved": 0, "equations": 0}
+{"level": 5, "final": false, "rows": 32, "cols": 35, "symbol_rank": 28, "kernel": 7, "equations": 0, "substitutions": 2, "active": 0, "context": 18, "terms": 0, "Xterms": 802, "maxdegree": 0, "seconds": 0.02395772933959961}
+EXPORTED swarm/X32/runs/red_generic_p32003_L5.json
+QUOTIENT {"level": 6, "jet_coefficients_changed": 0, "jet_terms_saved": 0, "equations": 0}
+{"level": 6, "final": false, "rows": 48, "cols": 48, "symbol_rank": 40, "kernel": 8, "equations": 0, "substitutions": 2, "active": 0, "context": 24, "terms": 0, "Xterms": 4765, "maxdegree": 0, "seconds": 0.06369733810424805}
+EXPORTED swarm/X32/runs/red_generic_p32003_L6.json
+QUOTIENT {"level": 7, "jet_coefficients_changed": 42, "jet_terms_saved": 2640, "equations": 1}
+{"level": 7, "final": false, "rows": 66, "cols": 62, "symbol_rank": 54, "kernel": 8, "equations": 1, "substitutions": 5, "active": 14, "context": 27, "terms": 342, "Xterms": 33253, "maxdegree": 6, "seconds": 0.42542290687561035}
+EXPORTED swarm/X32/runs/red_generic_p32003_L7.json
+QUOTIENT {"level": 8, "jet_coefficients_changed": 138, "jet_terms_saved": 16907, "equations": 2}
+{"level": 8, "final": false, "rows": 88, "cols": 79, "symbol_rank": 70, "kernel": 9, "equations": 2, "substitutions": 5, "active": 17, "context": 31, "terms": 1392, "Xterms": 165573, "maxdegree": 7, "seconds": 2.4005260467529297}
+EXPORTED swarm/X32/runs/red_generic_p32003_L8.json
+QUOTIENT {"level": 9, "jet_coefficients_changed": 174, "jet_terms_saved": 110482, "equations": 8}
+{"level": 9, "final": false, "rows": 112, "cols": 97, "symbol_rank": 88, "kernel": 9, "equations": 8, "substitutions": 6, "active": 20, "context": 34, "terms": 14469, "Xterms": 629070, "maxdegree": 9, "seconds": 13.437838554382324}
+EXPORTED swarm/X32/runs/red_generic_p32003_L9.json
+QUOTIENT {"level": 10, "jet_coefficients_changed": 142, "jet_terms_saved": 52739, "equations": 19}

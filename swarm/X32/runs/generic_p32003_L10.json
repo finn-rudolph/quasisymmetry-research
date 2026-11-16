@@ -1,0 +1,428 @@
+{
+  "stage": 10,
+  "target": 12,
+  "pars": [
+    "1",
+    "2",
+    "1",
+    "1",
+    "2",
+    "1",
+    "3"
+  ],
+  "free": [],
+  "prime": 32003,
+  "variables": [
+    "k3v0",
+    "k3v1",
+    "k3v2",
+    "k3v3",
+    "k3v4",
+    "k3v5",
+    "k4v0",
+    "k4v1",
+    "k4v2",
+    "k4v5",
+    "k4v6",
+    "k5v0",
+    "k5v5",
+    "k5v6",
+    "k6v0",
+    "k6v6",
+    "k6v7",
+    "k7v0",
+    "k7v6",
+    "k7v7",
+    "k8v0",
+    "k8v7",
+    "k8v8"
+  ],
+  "equation_count": 23,
+  "stats": [
+    {
+      "level": 3,
+      "final": false,
+      "rows": 10,
+      "cols": 16,
+      "symbol_rank": 10,
+      "kernel": 6,
+      "equations": 0,
+      "substitutions": 0,
+      "active": 0,
+      "context": 6,
+      "terms": 0,
+      "Xterms": 39,
+      "maxdegree": 0,
+      "seconds": 0.004986286163330078
+    },
+    {
+      "level": 4,
+      "final": false,
+      "rows": 20,
+      "cols": 25,
+      "symbol_rank": 18,
+      "kernel": 7,
+      "equations": 0,
+      "substitutions": 0,
+      "active": 0,
+      "context": 13,
+      "terms": 0,
+      "Xterms": 138,
+      "maxdegree": 0,
+      "seconds": 0.00784921646118164
+    },
+    {
+      "level": 5,
+      "final": false,
+      "rows": 32,
+      "cols": 35,
+      "symbol_rank": 28,
+      "kernel": 7,
+      "equations": 0,
+      "substitutions": 2,
+      "active": 0,
+      "context": 18,
+      "terms": 0,
+      "Xterms": 802,
+      "maxdegree": 0,
+      "seconds": 0.023995637893676758
+    },
+    {
+      "level": 6,
+      "final": false,
+      "rows": 48,
+      "cols": 48,
+      "symbol_rank": 40,
+      "kernel": 8,
+      "equations": 0,
+      "substitutions": 2,
+      "active": 0,
+      "context": 24,
+      "terms": 0,
+      "Xterms": 4765,
+      "maxdegree": 0,
+      "seconds": 0.06360888481140137
+    },
+    {
+      "level": 7,
+      "final": false,
+      "rows": 66,
+      "cols": 62,
+      "symbol_rank": 54,
+      "kernel": 8,
+      "equations": 1,
+      "substitutions": 5,
+      "active": 14,
+      "context": 27,
+      "terms": 342,
+      "Xterms": 35893,
+      "maxdegree": 6,
+      "seconds": 0.44179463386535645
+    },
+    {
+      "level": 8,
+      "final": false,
+      "rows": 88,
+      "cols": 79,
+      "symbol_rank": 70,
+      "kernel": 9,
+      "equations": 2,
+      "substitutions": 5,
+      "active": 17,
+      "context": 31,
+      "terms": 1600,
+      "Xterms": 182484,
+      "maxdegree": 8,
+      "seconds": 2.504674196243286
+    },
+    {
+      "level": 9,
+      "final": false,
+      "rows": 112,
+      "cols": 97,
+      "symbol_rank": 88,
+      "kernel": 9,
+      "equations": 9,
+      "substitutions": 6,
+      "active": 20,
+      "context": 34,
+      "terms": 18389,
+      "Xterms": 739072,
+      "maxdegree": 10,
+      "seconds": 13.734033823013306
+    },
+    {
+      "level": 10,
+      "final": false,
+      "rows": 140,
+      "cols": 118,
+      "symbol_rank": 108,
+      "kernel": 10,
+      "equations": 23,
+      "substitutions": 6,
+      "active": 23,
+      "context": 38,
+      "terms": 121406,
+      "Xterms": 2528047,
+      "maxdegree": 12,
+      "seconds": 55.05936002731323
+    }
+  ],
+  "pivots": [
+    {
+      "level": 5,
+      "variable": "k4v4",
+      "coefficient": "12",
+      "inverse": "2667",
+      "rhs_terms": 13
+    },
+    {
+      "level": 5,
+      "variable": "k4v3",
+      "coefficient": "21334",
+      "inverse": "8000",
+      "rhs_terms": 16
+    },
+    {
+      "level": 6,
+      "variable": "k5v4",
+      "coefficient": "31907",
+      "inverse": "3667",
+      "rhs_terms": 59
+    },
+    {
+      "level": 6,
+      "variable": "k5v3",
+      "coefficient": "16",
+      "inverse": "10001",
+      "rhs_terms": 56
+    },
+    {
+      "level": 7,
+      "variable": "k6v5",
+      "coefficient": "24",
+      "inverse": "17335",
+      "rhs_terms": 205
+    },
+    {
+      "level": 7,
+      "variable": "k5v2",
+      "coefficient": "16",
+      "inverse": "10001",
+      "rhs_terms": 165
+    },
+    {
+      "level": 7,
+      "variable": "k5v1",
+      "coefficient": "8",
+      "inverse": "20002",
+      "rhs_terms": 231
+    },
+    {
+      "level": 7,
+      "variable": "k6v4",
+      "coefficient": "19201",
+      "inverse": "24001",
+      "rhs_terms": 423
+    },
+    {
+      "level": 7,
+      "variable": "k6v3",
+      "coefficient": "60",
+      "inverse": "6934",
+      "rhs_terms": 497
+    },
+    {
+      "level": 8,
+      "variable": "k7v5",
+      "coefficient": "31523",
+      "inverse": "7134",
+      "rhs_terms": 681
+    },
+    {
+      "level": 8,
+      "variable": "k6v2",
+      "coefficient": "32",
+      "inverse": "21002",
+      "rhs_terms": 726
+    },
+    {
+      "level": 8,
+      "variable": "k6v1",
+      "coefficient": "64",
+      "inverse": "10501",
+      "rhs_terms": 935
+    },
+    {
+      "level": 8,
+      "variable": "k7v4",
+      "coefficient": "80",
+      "inverse": "21202",
+      "rhs_terms": 1862
+    },
+    {
+      "level": 8,
+      "variable": "k7v3",
+      "coefficient": "12",
+      "inverse": "2667",
+      "rhs_terms": 1971
+    },
+    {
+      "level": 9,
+      "variable": "k8v6",
+      "coefficient": "120",
+      "inverse": "3467",
+      "rhs_terms": 1834
+    },
+    {
+      "level": 9,
+      "variable": "k7v2",
+      "coefficient": "19197",
+      "inverse": "9334",
+      "rhs_terms": 2638
+    },
+    {
+      "level": 9,
+      "variable": "k7v1",
+      "coefficient": "21330",
+      "inverse": "2000",
+      "rhs_terms": 3208
+    },
+    {
+      "level": 9,
+      "variable": "k8v5",
+      "coefficient": "13715",
+      "inverse": "7999",
+      "rhs_terms": 5716
+    },
+    {
+      "level": 9,
+      "variable": "k8v4",
+      "coefficient": "560",
+      "inverse": "30460",
+      "rhs_terms": 5984
+    },
+    {
+      "level": 9,
+      "variable": "k8v3",
+      "coefficient": "4",
+      "inverse": "8001",
+      "rhs_terms": 6672
+    },
+    {
+      "level": 10,
+      "variable": "k9v6",
+      "coefficient": "30659",
+      "inverse": "29979",
+      "rhs_terms": 4600
+    },
+    {
+      "level": 10,
+      "variable": "k8v2",
+      "coefficient": "31939",
+      "inverse": "21502",
+      "rhs_terms": 8016
+    },
+    {
+      "level": 10,
+      "variable": "k8v1",
+      "coefficient": "31843",
+      "inverse": "21402",
+      "rhs_terms": 9420
+    },
+    {
+      "level": 10,
+      "variable": "k9v5",
+      "coefficient": "224",
+      "inverse": "12144",
+      "rhs_terms": 17963
+    },
+    {
+      "level": 10,
+      "variable": "k9v4",
+      "coefficient": "112",
+      "inverse": "24288",
+      "rhs_terms": 17559
+    },
+    {
+      "level": 10,
+      "variable": "k9v3",
+      "coefficient": "22861",
+      "inverse": "18669",
+      "rhs_terms": 19109
+    }
+  ],
+  "history": [
+    {
+      "next_level": 4,
+      "old": 6,
+      "new": 13
+    },
+    {
+      "next_level": 5,
+      "old": 13,
+      "new": 20
+    },
+    {
+      "next_level": null,
+      "old": 20,
+      "new": 18
+    },
+    {
+      "next_level": 6,
+      "old": 18,
+      "new": 26
+    },
+    {
+      "next_level": null,
+      "old": 26,
+      "new": 24
+    },
+    {
+      "next_level": 7,
+      "old": 24,
+      "new": 32
+    },
+    {
+      "next_level": null,
+      "old": 32,
+      "new": 27
+    },
+    {
+      "next_level": 8,
+      "old": 27,
+      "new": 36
+    },
+    {
+      "next_level": null,
+      "old": 36,
+      "new": 31
+    },
+    {
+      "next_level": 9,
+      "old": 31,
+      "new": 40
+    },
+    {
+      "next_level": null,
+      "old": 40,
+      "new": 34
+    },
+    {
+      "next_level": 10,
+      "old": 34,
+      "new": 44
+    },
+    {
+      "next_level": null,
+      "old": 44,
+      "new": 38
+    }
+  ],
+  "input_parts": [
+    "swarm/X32/runs/generic_p32003_L10.ms.part0",
+    "swarm/X32/runs/generic_p32003_L10.ms.part1",
+    "swarm/X32/runs/generic_p32003_L10.ms.part2"
+  ],
+  "coverage": "All invariant higher jet/profile coefficients free; constant pivots only; no rank-two guard imposed."
+}

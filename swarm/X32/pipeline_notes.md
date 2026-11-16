@@ -1,8 +1,9 @@
 # X32 exact invariant MHS pipeline audit
 
-Status: architecture audited; `symbol.py` implemented without a production
-computation. No existence or exclusion conclusion is made in this note.
-This helper writes only its two X32 files and performs no synchronization.
+Status: architecture audited; `symbol.py` implemented. The independent
+`pipeline_validate.py` audit is supplied for the root's sequential run.
+No existence or exclusion conclusion is made in this note. This helper
+performs no synchronization.
 
 ## The recommended algebraic model
 
@@ -70,19 +71,19 @@ characteristic-zero proof for L>=5 in X27 P2. Levels 3 and 4 should be
 checked directly against M19. The helper asserts this formula so that
 a wrong parity or symbol term cannot silently remove parameters.
 
-### Dimension accounting caution
+### Dimension accounting reconciled
 
 The six level-two parameters plus top kernels 6,7,7,8 at levels 3..6
 give 34 parameters before genuine conditions. The genuine invariant
-counts at levels 4,5,6 are 0,2,2. If the latter four equations are
-independent on the chart, this gives dimension 30 at fixed c=C0, or
-31 when c is included as a free first-jet parameter. Accordingly the
-mission's dimension 31 must not be used as an unconditional fixed-c
-assertion. The implementation should record the actual free-coordinate
-count and independent compatibility equations; dependence and low
-exceptional levels must be checked rather than forced to match a count.
-For a fixed complete second jet the corresponding regular count would
-be 24. This is an accounting warning, not a new proved dimension result.
+counts at levels 4,5,6 are 0,2,2. Root's exact-Q generic stage-six chart
+eliminates all four equations with nonzero constant pivots, leaving
+24 coordinates at a fixed complete second jet. Adding its six low
+coordinates gives 30 at fixed c=C0; adding c gives 31. This is exactly
+M19's convention: `swarm/M19/zcount.py` line79 explicitly sets
+`dim3 = 1 + k2 + Nk.shape[1]`, where the leading 1 counts c0, and
+`swarm/M19/theorem.md` C1 describes c0 as a parameter. Thus there is no
+dimension discrepancy. Independence/regularity on special low strata
+still requires its own calculation.
 
 ## What to reuse from X29
 

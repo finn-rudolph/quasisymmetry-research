@@ -1,0 +1,67 @@
+# X32 invariant MHS stage-12 cluster jobs
+
+Run from a clean checkout of branch swarm. Dependencies already provided on
+cluster: python-flint, sympy, numpy, msolve. No install/network step. All
+artifacts stay under swarm/X32/. Do not run the production jobs on the local
+4-GB workstation. This is an explicit ASK handoff to ORCH.
+
+## Priority generators (128 GB, 6-16 cores, up to 2 h initially)
+
+    python -B swarm/X32/cluster/generate.py --case generic --prime 32003
+    python -B swarm/X32/cluster/generate.py --case beta0 --prime 32003
+
+Each preserves EVERY higher pressure/field/profile coefficient. At the last
+stage the full constant-symbol cokernel is retained, which quantifies all
+last-level coefficients. No generic second-jet pivot is used. Model parity,
+raw rows and symbols were independently checked against M19 at both primes;
+proof `swarm/X32/theorem.md`, checks `runs/pipeline_validate.json`.
+
+Generic fixed Z2: (c,alpha,delta,d,c1,r,q)=(1,2,1,1,2,1,3), beta=2,t=3.
+Beta0 fixed Z2: (1,0,-1,0,0,0,0), beta=0,t=-1, the X27 second jet with a
+verified rank-two nonzero-strain Z6 completion. Local unoptimized generators
+completed stage10/11 respectively, then stopped at explicit term caps (not
+memory exhaustion and not algebraic decisions). See NOTES.md.
+
+Generation prints `EXPORTED <metadata.json>` after each stage and
+`FINAL_MODEL <metadata.json>` at completion. Metadata points to chunked,
+expanded, canonically coefficient-reduced `.ms.partN` input files; the final
+saved jet chunks allow exact W localization. Each file is below2MB. There
+is deliberately no truncation or zero-fixing of higher coordinates.
+
+## Solves after generators (192 GB, 16-32 cores, 6 h initially)
+
+Use X32's `solve_export.py` on FINAL_MODEL with rank saturation, keeping
+nonzero strain too for a parameter line. It assembles input and solver output
+in memory-backed files and saves bounded chunks; msolve parses only expanded
+polynomials whose modular coefficients are already in [0,p). Do not pass
+unreduced Q coefficients to a finite-field msolve input.
+
+A completed `[1]` proves emptiness ONLY over the algebraic closure of the
+specified finite field. Reproduce each unit at prime32009 by REGENERATING
+the model at that prime (do not change only the header of a32003 input).
+A nonunit ideal is not a solution: retain the basis and dimension for analysis.
+A crash/timeout is undecided. A fixed-slice exclusion does not imply a theorem
+for all second jets, formal germs, or compact tori.
+
+## Next jobs once the fixed slices run
+
+    python -B swarm/X32/cluster/generate.py --case rline --prime 32003
+    python -B swarm/X32/cluster/generate.py --case beta0_sub --prime 32003
+
+The whole r-line holds c=1,alpha=2,delta=1,d=1,c1=2,q=3 fixed and leaves r
+free; t=(7-r)/2. A nonzero-strain decision MUST saturate by t as well as W:
+r=7 has symmetric continuations. beta0_sub also has 2alpha-c-d=0, the extra
+first-transfer rank drop; t=-1/2 remains nonzero. Neither stratum is removed
+by an implicit inverse. Repeat at32009 only after a completed first answer.
+
+An optional `--reduce` uses polynomial remainders modulo already-retained
+equations to reduce intermediate expression size. This preserves the same
+ideal without localization; root is benchmarking it locally. Default raw
+jobs provide the simplest independent architecture.
+
+## Characteristic zero
+
+If a small fixed-slice model is unit at both primes, regenerate with
+`--prime 0`, then compute a rational Bezout/dual certificate. Do not infer
+Q emptiness solely from modular units. X29's rational dual method is the
+reference; a characteristic-zero certificate is still outstanding for X32.
