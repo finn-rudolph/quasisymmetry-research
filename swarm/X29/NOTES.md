@@ -305,3 +305,14 @@ Independent audit restart_audit.py passed196unfiltered rawQrows throughL6
 and exact original/compacted/resumedL7 matching. Q(s) slimgb probe ended
 rc124 at180s, no conclusion. Next root heavyjob: genericline msolve;
 then compacted a0(s,w) broadplane, h0 exactQfiber, full-line modularlift.
+
+Generic s-line msolve p32003 with -m1000 ENDED native rc-11 after233.3s,
+lastmatrix119455x248632, no completed basis. This is a solver failure,
+NOT exclusion/nonunit or proved memoryexhaustion. Status/source/log
+restart_generic_s_L11_msolve_p32003_slice0_pairs1000_restart.*.
+ORCH bulletin offers external cluster memory; helper preparing clean
+job package in cluster/, no network/submission and local cap unchanged.
+Natural final compatibility operator exactQaudit PASSED (all20 rows
+annihilate top symbol); proof restart_genuine.md. Current sole job
+session36733: full a0_s L11 modular Bezout lift at32003,60s/4GB,
+restart_cert_a0_line_lift_driver.txt. Next compacted broad a0(s,w) build.
