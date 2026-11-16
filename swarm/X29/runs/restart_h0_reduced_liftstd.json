@@ -1,0 +1,35 @@
+{
+  "model": "swarm/X29/runs/restart_h0_redundant_reduced.json",
+  "input_sha256": "8e1e6b5459f39bebdbeba6837920fa0fb412866f7907a154df2f33b614729e36",
+  "names": [
+    "k5v4",
+    "k4v4",
+    "k4v2",
+    "k4v1",
+    "k3v3",
+    "k3v2",
+    "k3v1"
+  ],
+  "method": "liftstd",
+  "status": "inconclusive_no_rational_certificate",
+  "verified_characteristic_zero": false,
+  "used_primes": [
+    32003
+  ],
+  "events": [
+    {
+      "prime": 32003,
+      "method": "liftstd",
+      "returncode": 0,
+      "seconds": 70.70014214515686,
+      "verified": true,
+      "input_sha256": "8e1e6b5459f39bebdbeba6837920fa0fb412866f7907a154df2f33b614729e36",
+      "terms": 23126,
+      "modulus_bits": 15,
+      "support_changes": 23126
+    }
+  ],
+  "caution": "Nonunique modular lifts may vary. Only an exact Q identity is accepted.",
+  "seconds": 70.98708295822144,
+  "crt_modulus_bits": 15
+}

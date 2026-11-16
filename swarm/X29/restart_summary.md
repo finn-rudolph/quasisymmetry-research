@@ -90,10 +90,35 @@ recommended external solver jobs in `cluster/README.md`.
   is not a nonunit-ideal result, not a Q rank comparison, and not an
   exclusion of higher-degree identities. Exact-Q scalar-span inspection
   of the 22-equation source found no affine pivot and retained its 5985
-  terms unchanged. A possible degree-nine follow-up remains under
-  consideration, including deleting explicitly redundant quartic
-  generators before allocating the larger matrix; no degree-nine rank
-  conclusion has yet been recorded here.
+  terms unchanged.
+* A stronger exact-Q generator cleanup then succeeded:
+  `restart_h0_redundancy.py` verified that all eight quartics are affine
+  polynomial multiples/combinations of the two retained cubics. Its
+  144-by-16 rational coefficient system has rank 16, and every recovered
+  identity was checked literally. Deleting exactly those eight rows
+  leaves an equivalent 14-equation Q ideal in the same seven variables.
+  The degree bounds prove equality of every total-degree-D Macaulay
+  column span for D>=4, so no certificate power is lost. Both finite
+  primes pass the witness denominator checks. Proof and exact identities:
+  `restart_h0_redundancy_proof.md` and
+  `runs/restart_h0_redundant_reduced.certificate.json`.
+* The reduced degree-nine census is 9619 rows by 4900 columns, 47142719
+  augmented entries and a 1467005608-byte planning estimate, within the
+  original gates. The degree-ten estimate is approximately 4.772 GB and
+  fails. The reduced degree-nine rank calculation at 32003 completed
+  in about 27.98 seconds, with rank 4608 and augmented rank 4609: no
+  identity exists on that degree-nine support over this prime. Since the
+  deleted quartics preserve the full degree-nine span, this is also the
+  outcome for the original 22-generator degree-nine support. It gives no
+  Q rank conclusion and does not prove that the ideal is nonunit. The
+  cleanup was rerun successfully against the final script. Degree ten
+  was not allocated because its planning estimate fails the resource
+  gate.
+* **A final modular `liftstd` probe on the equivalent 14-generator
+  reduced ideal is pending** at 32003 (root session 99673, 90-second
+  solver cap). This tests a new representation relative to the earlier
+  unsuccessful 22-generator lift attempts. No identity or rational
+  certificate is asserted from the pending run.
 
 ## Parser audit and cluster handoff
 
@@ -115,11 +140,12 @@ reduced inputs have been emitted and audited: generic-s is 7,560,056
 bytes in six chunks; the unsplit a=0 plane is 13,718,115 bytes in ten
 chunks. Their manifests and checksums are under `cluster/inputs/`.
 
-The longer broad-plane solver retry has ended inconclusively. The
-degree-nine Macaulay/support-reduction follow-up is the remaining planned
-certificate experiment in this ledger. Its actual outcome, or a stated
-decision not to run it, must be recorded before the lane's final
-`result.md` is written. No active process is implied by this paragraph.
+The longer broad-plane solver retry and both Macaulay rank tests have
+ended; the exact quartic-generator reduction is complete. The modular
+`liftstd` probe on the reduced 14-generator ideal is the only remaining
+running certificate experiment in this ledger. Its actual outcome must
+be recorded before the lane's final `result.md` is written; a modular
+identity alone would still need separate exact rational verification.
 
 ## What remains open
 

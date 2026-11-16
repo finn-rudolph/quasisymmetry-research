@@ -1,0 +1,28 @@
+{"complete": true, "degree": 9, "rows": 9619, "columns": 4900, "full_degree_monomial_bound": 11440, "sparse_products": 349713, "augmented_cells": 47142719, "one_dense_matrix_bytes": 377141752, "estimated_peak_bytes": 1467005608, "degree_histogram": {"9": 2, "8": 1, "7": 3, "6": 3, "5": 3, "3": 2}, "dense_rank_gate_passes": true}
+{"phase": "dense_filled", "rows": 9619, "columns": 4900, "seconds": 0.39476466178894043}
+{
+  "prime": 32003,
+  "degree": 9,
+  "source_Q_model": "swarm/X29/runs/restart_h0_redundant_reduced.json",
+  "input_sha256": "8e1e6b5459f39bebdbeba6837920fa0fb412866f7907a154df2f33b614729e36",
+  "names": [
+    "k3v1",
+    "k3v2",
+    "k3v3",
+    "k4v1",
+    "k4v2",
+    "k4v4",
+    "k5v4"
+  ],
+  "rows": 9619,
+  "column_count": 4900,
+  "constant_rhs_row": 0,
+  "rank_mod_prime": 4608,
+  "augmented_rank_mod_prime": 4609,
+  "degree_bounded_identity_exists_mod_prime": false,
+  "verified_characteristic_zero": false,
+  "Q_unit_ideal_certified": false,
+  "verified_modular_identity": false,
+  "interpretation": "No identity on this total-degree support over this prime. Does not prove a nonunit ideal or Q inconsistency; higher degree and characteristic-zero rank may differ.",
+  "seconds": 27.98231816291809
+}

@@ -9,14 +9,14 @@ third-jet constraint W=-2**.
 
 Let f_i denote those 22 source polynomials over Q. The last two, f_20
 and f_21, have degree three; f_12,...,f_19 have degree four.
-Four explicit proposed identities, checked literally by the script, are
+Four explicit identities, checked literally by the completed run, are
 
     f_15 = k4v4 * f_20,
     f_17 = k3v2 * f_21,
     f_18 = (k3v3-27/16) * f_21,
     f_19 = k4v4 * f_21.                              (1)
 
-The optional tiny rational linear solve seeks the remaining quartics in
+The tiny rational linear solve places all remaining quartics in
 the span of the 16 polynomials `m*f_20,m*f_21`, with m equal to one or
 one of the seven variables. Each successful solve is accepted only
 after the reconstructed polynomial identity is independently checked
@@ -47,28 +47,46 @@ reduced column span; the reverse containment is immediate. QED.
 
 All identities also hold at primes not dividing any source or witness
 denominator. The script explicitly verifies this condition for 32003
-and 32009. There is no polynomial division, parameter inversion, new
+and 32009. Finite-field span comparisons use the fixed Q-source degree
+bounds, as in `restart_macaulay.py`; no assumption that polynomial
+degrees survive reduction is needed. There is no polynomial division, parameter inversion, new
 guard, or affine-variable specialization. The seven original variables
 and the geometric scope remain unchanged.
 
-## Expected resource effect, conditional on verified deletion
+## Completed certificate and measured resource effect
+
+The completed exact-Q solve has 144 monomial rows and 16 independent
+basis columns. **All eight quartics passed**, with every reconstructed
+membership verified literally and every multiplier of degree at most
+one. Both primes 32003 and 32009 passed the denominator checks. The
+saved model has 14 equations in the same seven variables; rows 12
+through 19 are exactly the deleted rows.
 
 At D=9 in seven variables, each quartic contributes
-`binomial(7+5,7)=792` multiplier columns. The four identities (1) would
-remove 3168 columns from the measured 11236-column matrix, leaving
-8068. If all eight quartics pass the affine-span test, only 4900 columns
-remain. The monomial row count cannot grow from its measured bound 9619.
-Both outcomes fit beneath the original 90-million-entry gate without
-weakening the degree-nine certificate search.
+`binomial(7+5,7)=792` multiplier columns. Removing all eight lowers the
+measured column count from 11236 to 4900. The actual reduced census
+retains 9619 monomial rows, about 47.14 million augmented entries and a
+1.467 GB planning estimate, passing the original gates. This preserves
+the entire degree-nine certificate space by the lemma; it is not a
+restriction to a smaller certificate ansatz. The degree-ten planning
+estimate is about 4.772 GB and fails the gate. These estimates remain
+scheduling heuristics under the runner's actual 4 GB cap.
 
-The root must execute the checks before reporting which deletions pass:
+Reproduce the completed exact deletion checks with:
 
 ```sh
 SW_TIMEOUT=20 SW_MEM_GB=1 swarm/sw run X29 swarm/X29/restart_h0_redundancy.py --tag restart_h0_redundant_reduced > swarm/X29/runs/restart_h0_redundant_reduced.txt 2>&1
 ```
 
-The helper implementing this script has not run it. Success creates an
-exact reduced Q model and `*.certificate.json` containing every literal
-membership identity, source indices, degree checks, denominator checks,
-and hashes. A subsequent Macaulay computation still requires its own
-completed rank/identity evidence.
+Root executed these checks successfully. The exact reduced Q model is
+`runs/restart_h0_redundant_reduced.json`; its accompanying
+`.certificate.json` contains every literal membership identity, source
+index, degree/denominator check, and hash. Its readable execution log
+is `runs/restart_h0_redundant_reduced.txt`. Root also reran the cleanup
+successfully against the final script. The subsequent degree-nine
+Macaulay rank calculation is separate evidence: at 32003 it returned
+rank 4608 and augmented rank 4609, so this degree-nine support has no
+identity over that prime. The equality of column spans proved above
+transfers that bounded-support result to the original 22-generator
+model. It is neither a Q rank comparison nor an ideal nonunit proof.
+No rational ideal exclusion follows just from this generator reduction.

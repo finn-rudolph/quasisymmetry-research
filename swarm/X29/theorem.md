@@ -164,3 +164,24 @@ timed out after180seconds. The unqualified umbilic wording in the
 orchestrator's pre-restart X29 referee summary is therefore too strong;
 a correction was posted on the bulletin. No full umbilic exclusion is
 used in this lane's conclusions.
+
+## 7. Exact generator reduction in the W=-2 fiber
+
+`restart_h0_redundancy_proof.md` proves a separate ideal-equivalence
+lemma for the exact-Q stage-ten source of Section4. All eight quartic
+generators are affine polynomial combinations of its two retained cubic
+generators. The literal rational identities are saved in
+`runs/restart_h0_redundant_reduced.certificate.json` and passed a second
+execution. Deleting them reduces twenty-two generators to fourteen,
+preserving the ideal over Q and at both recorded good primes. It also
+preserves every degree-D Macaulay column span for D>=4, using the fixed
+Q-source degree bounds also in finite fields, because the
+replacement multiplier has degree at most one. No coordinate is fixed
+and no new polynomial is inverted.
+
+This lemma is a representation result, not a new exclusion. Bounded
+Macaulay computations over F32003 found ranks 1999 versus 2000 at D8
+and 4608 versus 4609 at D9 after adjoining the constant column. Thus
+these supports do not contain an identity over that prime. Neither a
+nonunit ideal nor a characteristic-zero conclusion follows. The known
+finite-field unit computation can require a higher-degree identity.

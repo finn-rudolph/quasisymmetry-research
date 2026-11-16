@@ -463,3 +463,22 @@ model shrinks22->14equations, unchangedideal and unchangedD>=4Macaulay
 columnspan overQ and bothprimes. D9 now9619rows4900columns, estimate
 1.467GB; passes originalgate. D10 estimate4.772GB fails, notattempted.
 Next sole heavy job: reducedD9rank180s/4GB (no limit increase).
+
+Reduced D9 rank session52094 ENDED in27.98s: rank4608 versus
+augmented4609 at32003. No degree<=9 bounded identity for this Q-degree
+support over that prime. By exact quartic cleanup, this is the same D9
+span as all22 original generators. Higher-degree and Q questions remain
+open; D10 exceeds memory scheduling gate (4.772GB estimate) and is notrun.
+Tiny cleanup rerun passed after helper added defensive assertions; source
+hash unchanged8e1e6b5459f39bebdbeba6837920fa0fb412866f7907a154df2f33b614729e36.
+One last direct multiplier attempt is justified by this NEW14-generator
+ideal representation: liftstd over32003,90s/4GB. If no verified support,
+no tractable next local certificate route is identified; finalize partial
+lane with all open loci/resource failures explicit. NoQpromotion.
+
+NOTABLE reduced liftstd SUCCEEDED (session99673 ended): verified literal
+modular Bezout identity at32003 in70.70s,23126 multiplier terms. Saved
+restart_h0_reduced_liftstd.json and_p32003.json/chunked multipliers.
+This is finite-field evidence ONLY, notQ. Exact14gen reduction was useful.
+Next bounded support census before any rank/dual allocation; likely too
+large but measure explicitly. SourceSHA8e1e6b5459f39bebdbeba6837920fa0fb412866f7907a154df2f33b614729e36.
