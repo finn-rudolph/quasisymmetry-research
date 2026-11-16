@@ -118,3 +118,8 @@ artifact below 2MB and record unsuccessful attempts explicitly.
   This measures left-kernel sparsity/recovery feasibility; only exact Q
   left-product identities plus the fixed minor could prove membership.
   Root must poll this run until it ends.
+- Final dual attempt COMPLETED in78.708s: all modular left products and
+  constant RHS passed;1804 vectors,2,113,596 nonzeros. Reconstruction
+  failed at30bits. This is NOT a rational certificate. Complete modular
+  basis saved in bounded gzipchunks. Optional cluster continuation
+  `cluster/x33_dual_continue.py` reuses it; no active local run remains.

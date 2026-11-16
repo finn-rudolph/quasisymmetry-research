@@ -89,3 +89,22 @@ That replay exactly checks all rational left products, full normalization,
 the constant RHS, and the nonsingular modular minor. This is the complete
 dual criterion proved in X29's `dual_certificate.md`, not an assumption
 that characteristic-zero rank equals modular rank.
+
+The first prime1000000007 completed locally in78.7seconds. Its1804
+normalized left vectors have2,113,596 nonzero entries; every column and
+the constant RHS passed the exact modular checks. Rational reconstruction
+at30bits failed, so there is no Q certificate yet. The complete modular
+basis is saved in bounded compressed chunks under `runs/x33_a0_dual*`.
+
+An optional standalone continuation reuses that completed record and
+tries at most30 primes,240seconds per prime and7000seconds overall:
+
+```
+python swarm/X34/cluster/x33_dual_continue.py
+```
+
+Use16--32GB and one CPU, up to2hours. This is an alternative to the a0
+Singular lift, not a requirement to run both. A completed rational proof
+must end `EXACT_Q_DUAL_CERTIFICATE_REPLAYED`. Timeout, failed-prime,
+modular-basis, CRT and coefficient-reconstruction outcomes are all
+inconclusive unless the full exact products and independent replay pass.

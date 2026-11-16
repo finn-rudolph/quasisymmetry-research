@@ -56,6 +56,10 @@ nullity1804 is not promoted to a characteristic-zero rank statement.
 
 Exact-Q lift jobs and the fully specified rational-dual alternative are
 documented in [cluster/X33_README.md](cluster/X33_README.md).
+The improved a0 rational lift timed out180.018seconds locally. The first
+normalized modular dual basis has1804 vectors and2,113,596 nonzero entries;
+its size makes local rational recovery substantially more expensive than
+the earlier X29 success. Neither observation decides the rational ideal.
 
 ## 3. X29/X27 invariant vacuum slices: not yet newly certified
 
@@ -63,6 +67,11 @@ The seven fixed second-jet fibers, the a=0 parameter line, and optional
 umbilic W=-2 fiber retain their previous evidence level pending exact
 identities. The already proved a=0,s=3/2 exclusion belongs to X29 and is
 not counted as a new X34 theorem.
+The ascending-generator a=0 modular liftstd pilot timed out180seconds
+without multipliers. Nine rational lift jobs and an optional CRT
+continuation have been submitted by the orchestrator; sources, exact
+fibers and independent multiplication verifiers are documented in
+[cluster/X29_README.md](cluster/X29_README.md).
 
 ## 4. M22 B(9): exact cubic-slice theorem and remaining reduction
 
@@ -81,3 +90,6 @@ multiplication; the full source assembly and all reductions also pass.
 The complement `4*k3v0-13!=0` reduces to10 equations in4 variables;
 a110-second rational lift timed out. Thus the full generic B(9) fiber
 remains open. The existing full-fiber cluster lift is not duplicated.
+A different Q(k3v0) coefficient-field lift timed out60seconds. Smaller
+cluster alternatives retain all denominator roots for later analysis;
+see [cluster/m22_README.md](cluster/m22_README.md).
