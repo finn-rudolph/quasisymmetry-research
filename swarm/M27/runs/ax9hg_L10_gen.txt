@@ -19,8 +19,8 @@ generated: 55 conditions, max terms 9030 (29.6s)
 reduced: 25 conditions; (stage, terms, degree): [(8, 402, 13), (9, 4412, 20), (9, 4302, 20), (9, 4382, 20), (9, 2428, 19), (9, 4408, 20), (9, 8363, 24), (9, 8350, 24), (9, 8365, 24), (9, 8368, 24), (9, 8368, 24), (9, 4399, 20), (9, 2428, 19), (9, 4372, 20), (10, 13522, 26), (10, 13368, 26), (10, 13456, 26), (10, 8271, 25), (10, 13515, 26), (10, 23198, 30), (10, 23191, 30), (10, 23195, 30), (10, 13514, 26), (10, 8271, 25), (10, 13456, 26)]
 unknowns left: ['s1v', 'nr2', 'nr3']
 GUARDS: ['g0', 'h0 + 57331*g0', 'h0']
-EXPORTED /home/d92/Code/mhd/swarm/M27/runs/ax9hg_L10_base.ms variables 11 ['h0', 'g0', 'a2v', 'a3v', 'a4v', 'a5v', 'a6v', 's1v', 'nr2', 'nr3', 'gd']
-EXPORTED /home/d92/Code/mhd/swarm/M27/runs/ax9hg_L10_s1v.ms
-EXPORTED /home/d92/Code/mhd/swarm/M27/runs/ax9hg_L10_nr2.ms
-EXPORTED /home/d92/Code/mhd/swarm/M27/runs/ax9hg_L10_nr3.ms
+EXPORTED swarm/M27/runs/ax9hg_L10_base.ms variables 11 ['h0', 'g0', 'a2v', 'a3v', 'a4v', 'a5v', 'a6v', 's1v', 'nr2', 'nr3', 'gd']
+EXPORTED swarm/M27/runs/ax9hg_L10_s1v.ms
+EXPORTED swarm/M27/runs/ax9hg_L10_nr2.ms
+EXPORTED swarm/M27/runs/ax9hg_L10_nr3.ms
 done (633.3s)

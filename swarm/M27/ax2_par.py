@@ -58,7 +58,7 @@ for z, fj in E.units:
 base = [f for st, f in conds] + ([prod * E.gen['gd'] - 1] if E.units else [])
 path = os.path.join(RUNS, '%s_L%d_base.ms' % (A.tag, A.L))
 vs = write_msolve(path, E.names, base, p)
-print('EXPORTED', path, 'variables', vs, flush=True)
+print('EXPORTED', relp(path), 'variables', vs, flush=True)
 if A.s0 == '0':
     def have(basename):
         n = 0
@@ -90,5 +90,5 @@ if A.s0 == '0':
                 print('   %s_%d is identically 0' % (nm, j)); continue
             path = os.path.join(RUNS, '%s_L%d_%s%d.ms' % (A.tag, A.L, nm, j))
             write_msolve(path, E.names, base + [f * tt - 1], p)
-            print('EXPORTED', path, '(target numerator: %d terms)' % len(f), flush=True)
+            print('EXPORTED', relp(path), '(target numerator: %d terms)' % len(f), flush=True)
 print('done (%.1fs)' % (time.time() - t0))

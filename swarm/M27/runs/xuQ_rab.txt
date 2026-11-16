@@ -1,0 +1,9 @@
+Exact-Q attempts for (AX)(ii-a) in the (chi,u) jet model at the second jet (0,1,1,-2,2), nominal stage 10 (39 equations,
+9 variables; targets alpha_y = (32/11) k3v3^2 + (6/11) k3v1 - (68/11) k3v3 and alpha_z = 2 k3v3), 16 Nov 2026:
+ - Singular std over Q of the ideal itself (xu_exactQ.py export): no result after 38 min, 1.6 GB (stopped).
+ - Rabinowitsch form (xu_exactQ.py rab): Singular std over Q: no result after 397 s (0.12 - 0.24 GB; stopped by the lane's
+   memory watchdog when msolve needed the memory); slimgb over Q: above 0.45 - 0.7 GB after 2 - 3 min (stopped).
+ - The Rabinowitsch system of the target alpha_z mod 32003 in Singular: std = 1 in 2 s; mod 2147483629: lift(J, 1) returns
+   40 multipliers with 74850 terms in 117 s (1 GB) and the identity sum T_i J_i = 1 is confirmed by Singular.
+So: decided mod p (msolve at 32003, Singular at 32003 and 2147483629), NOT certified over Q. A characteristic-zero
+certificate would need a multi-modular lift as in swarm/X29/modular_bezout.py (about 2 min and 1 GB per prime here).

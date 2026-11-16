@@ -10,9 +10,9 @@ conditions: 10; (stage, terms, degree): [(8, 13, 6), (9, 78, 12), (9, 78, 12), (
 unknowns left in the conditions: []
 GUARDS (units): ['g0', 'h0 + 61426*g0', 'h0 + 57331*g0', 'h0']
 restricted to the locus C : 192*h0^3 + 65449*h0^2*g0 + 65504*h0*g0^2 + 65520*g0
-EXPORTED /home/d92/Code/mhd/swarm/M27/runs/ax8C_L9_base.ms variables 7 ['h0', 'g0', 'a2v', 'a3v', 'a4v', 'nr3', 'gd']
+EXPORTED swarm/M27/runs/ax8C_L9_base.ms variables 7 ['h0', 'g0', 'a2v', 'a3v', 'a4v', 'nr3', 'gd']
    target s1v: identically 0 after the elimination
-EXPORTED /home/d92/Code/mhd/swarm/M27/runs/ax8C_L9_nr3.ms (target numerator 1 terms)
-EXPORTED /home/d92/Code/mhd/swarm/M27/runs/ax8C_L9_ni3.ms (target numerator 4 terms)
-EXPORTED /home/d92/Code/mhd/swarm/M27/runs/ax8C_L9_s2v.ms (target numerator 4 terms)
+EXPORTED swarm/M27/runs/ax8C_L9_nr3.ms (target numerator 1 terms)
+EXPORTED swarm/M27/runs/ax8C_L9_ni3.ms (target numerator 4 terms)
+EXPORTED swarm/M27/runs/ax8C_L9_s2v.ms (target numerator 4 terms)
 done (17.8s)

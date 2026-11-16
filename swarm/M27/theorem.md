@@ -207,8 +207,9 @@ parameters symbolic already at nominal stage 9 (Section 4); (i) and (ii-a) need 
   level <= 3 system (L13) alone has non-symmetric jets at an axis-type point with s(x0) = U(x0) = 0 through nominal stage
   13 at least, with a_2, a_3, ... determined instead of free: `ax4_adapted_par.py --n2zero 1 --elim 1 --maxlevel 3`.)
 - Both parts on more slices (`ax_sweep.sh`, `runs/ax_sweep.txt`): part (ii) on 13 pairs (h, g), among them h = 0, 16h + g = 0,
-  8h + g = 0, g = 4h (a'(x0) = 0), 10 of them at two primes: all five targets in the radical; part (i) on 30 triples at two
-  primes and on 4 triples of the locus s = -2h (a parameter guard of M25's job AX): unit.
+  8h + g = 0, g = 4h (a'(x0) = 0), 10 of them at two primes, and on the 8 guard points of the sub-case below (4 mod each
+  prime): all five targets in the radical; part (i) on 30 triples at two primes and on 4 triples of the locus s = -2h (a
+  parameter guard of M25's job AX): unit.
 - Adapted variables (a_j, s_j, n_j: Taylor coefficients of a, s and m = u_c at the point; `ax3_adapted.py`): on the slice
   (h, g) = (1, 6) the ideal of the nominal-stage-10 conditions with s(x0) = 0 IS the linear ideal (s_1, .., s_6, n_2, .., n_7):
   exactly the symmetric jets, reduced.
@@ -222,7 +223,8 @@ parameters symbolic already at nominal stage 9 (Section 4); (i) and (ii-a) need 
   8h + g = 0: `[1]`; 16h + g = 0: not decided at stage 9 (the slice (1, -16) is decided at stage 10).
   So, mod p and for generic (h, g): s(x0) = 0 and U(x0) = 0 already imply the hypothesis of Lemma F.
   Both primes (65521, 32009) for the generic part and the loci h = 0, 8h + g = 0, C3 = 0 (`axb_loci.sh`, `runs/axb_loci.txt`);
-  the sub-guard points on the guard lines (four points mod 65521) are decided on slices. On the line 16h + g = 0 at stage 10
+  the sub-guard points on the guard lines (the points where they meet C3 = 0: h^2 = 1/40 on 8h + g = 0 and h^2 = 1/188 on
+  16h + g = 0; four points mod 65521) are decided on slices. On the line 16h + g = 0 at stage 10
   (`ax9_post.py --n2zero 1 --g0 '*-16'`): target s_1 `[1]` (149 s, 2.3 GB); then, with the relation s_1 = 0 added to the
   system, target s_2 `[1]` (2 s); same at 32009, where the guard points are decided on slices too. So this sub-case is decided
   for ALL (h, g) with g != 0, at both primes.
@@ -230,8 +232,11 @@ parameters symbolic already at nominal stage 9 (Section 4); (i) and (ii-a) need 
   conditions) the Killing 2-jet (alpha_y = alpha_z = 0, i.e. U(x0) = 0) lies in the radical at stage 10 over the axis-type
   zero-strain second jets (0,1,1,-2,2), (0,-1,1,2,-2) (p = 32003) and (0,2,1,-3,3) (p = 65521), and not at stage 9
   (`runs/xu_point_s0.txt`): the same answers as M25's engine, at the same stages.
-- Parametric versions of the remaining parts (U(x0) = 0 itself, and s(x0) = 0): generated locally for part (ii)
-  (`ax9_post.py`: 25 conditions in 11 variables, guards g, h, 8h + g), msolve on the cluster (jobs AXP2, AXP1, AX; `cluster/README.md`).
+- Parametric versions of the remaining parts (U(x0) = 0 itself, and s(x0) = 0): NOT decided. Generated locally for part (ii)
+  (`ax9_post.py`: 25 conditions in 11 variables, guards g, h, 8h + g); msolve needs more than the lane's 3 GB even on a
+  one-parameter line (g = 6, any order of the three targets): cluster jobs AXP2, AXP1, AX (`cluster/README.md`).
+- Characteristic zero: none of the above is certified over Q. An exact run on one slice of the independent model did not
+  finish (`xu_exactQ.py`, `runs/xuQ_rab.txt`).
 
 ## 5. The line statements (U) and (S) depend on the levels 1 and 3 only (CLAIM, slices)
 

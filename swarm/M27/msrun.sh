@@ -1,12 +1,14 @@
 #!/usr/bin/env bash
 # msolve from the plain shell (NOT under `swarm/sw run`: its ulimit -v makes msolve crash with rc -11), pinned to the
 # lane's cores, with a timeout and an RSS watchdog.
-# usage: msrun.sh <input.ms> [timeout s=600] [max RSS GB=3] [g=2] [threads=8] [cores=4-11]
+# usage: msrun.sh <input.ms> [timeout s=600] [max RSS GB=3, or MB if > 64] [g=2] [threads=8] [cores=4-11]
+#        extra msolve options through the environment variable MSOPTS (e.g. MSOPTS="-m 3000 -u 20 -l 44")
 in=$1; to=${2:-600}; maxgb=${3:-3}; g=${4:-2}; th=${5:-8}; cores=${6:-4-11}
+if [ "$maxgb" -gt 64 ]; then lim=$((maxgb * 1024)); lab="${maxgb} MB"; else lim=$((maxgb * 1024 * 1024)); lab="${maxgb} GB"; fi
 out=$in.out
 rm -f "$out"
 t0=$(date +%s)
-taskset -c "$cores" timeout -k 10 "$to" msolve -g "$g" -t "$th" -f "$in" -o "$out" > /dev/null 2>&1 &
+taskset -c "$cores" timeout -k 10 "$to" msolve -g "$g" -t "$th" $MSOPTS -f "$in" -o "$out" > /dev/null 2>&1 &
 pid=$!
 peak=0
 while kill -0 $pid 2>/dev/null; do
@@ -16,8 +18,8 @@ while kill -0 $pid 2>/dev/null; do
   rss=$(ps -o rss= -p $mp 2>/dev/null | tr -d ' ')
   [ -z "$rss" ] && continue
   [ "$rss" -gt "$peak" ] && peak=$rss
-  if [ "$rss" -gt $((maxgb * 1024 * 1024)) ]; then
-    echo "msrun: RSS $((rss / 1024)) MB above ${maxgb} GB: killed"; kill $mp $pid 2>/dev/null; break
+  if [ "$rss" -gt "$lim" ]; then
+    echo "msrun: RSS $((rss / 1024)) MB above ${lab}: killed"; kill $mp $pid 2>/dev/null; break
   fi
 done
 wait $pid; rc=$?

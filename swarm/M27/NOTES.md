@@ -1,31 +1,41 @@
 # M27 notes: the finite statements (P_G), (U), (S), (R*) by structure
 
-**Status (16 Nov 12:50):**
+**Status (16 Nov 15:45, FINAL for this session):**
 - **PROVED (theorem.md Lemma F; exact symbolic identities + hand induction + exact check on the nonlinear equations +
-  independent confirmation by M25's engine):** unique continuation at an axis-type point: if (k,h,a,g) solve M25's levels
-  1 and 3 near x0 with a(x0) = 0, k(x0) g(x0) != 0 and s, U vanish to 2nd order at x0, then s = U = 0 identically.
+  independent confirmation by M25's engine; regression `lemmaF_check.sh`, log runs/lemmaF_check.txt: all OK):** unique
+  continuation at an axis-type point: if (k,h,a,g) solve M25's levels 1 and 3 near x0 with a(x0) = 0, k(x0) g(x0) != 0 and
+  s, U vanish to 2nd order at x0, then s = U = 0 identically.
 - **Theorem A (proved implication):** M24's Theorem 1 (elliptic axis; more generally W != 0 at the crossing) follows from ONE
   pointwise statement (AX) at the axis crossing; (P_G), (U), (S) are not needed for it.
   (AX) = (i) s(x0) = 0; (ii-a) then U(x0) = 0; (ii-b) then s'(x0) = U'(x0) = 0  (nominal stage 10; adapted variables s_j, n_j, a_j).
-- (AX) evidence, all mod p (CLAIM): slices: (i) 30 x 2 primes + guard locus; (ii) 13 pairs (10 at two primes), incl. special
-  values. PARAMETRIC: (ii-b) with (h0,g0) symbolic: [1] at stage 9 off the guards g0, h0, 16h0+g0, 8h0+g0, C3; loci h0 = 0,
-  8h0+g0 = 0, C3 = 0: [1]; locus 16h0+g0 = 0 at stage 10: target s1 [1] (2.3 GB), then target s2 [1] with s1 = 0 added;
-  guard points on slices. So (ii-b) is decided mod p for ALL (h0, g0), g0 != 0.
-  (ii-a): reduced system generated locally (ax9_post.py: 25 conditions, 11 variables, guards g0, h0, 8h0+g0), msolve needs the
-  cluster (job AXP2). (i): M25's job AX + AXP1 on the cluster.
+- (AX) evidence, all mod p (CLAIM):
+  slices: (i) 30 triples x 2 primes + guard locus s0 = -2h0; (ii) 13 pairs + 8 guard points, incl. special values;
+  independent (chi,u) model: (ii-a) on 3 second jets.
+  PARAMETRIC: **(ii-b) is decided for ALL (h0, g0), g0 != 0, at 65521 and 32009** (generic part at stage 9; loci h0 = 0,
+  8h0+g0 = 0, C3 = 0 at stage 9; line 16h0+g0 = 0 at stage 10; guard points on slices).
+  (ii-a): NOT decided parametrically: reduced system generated locally (ax9_post.py: 25 conditions, 11 variables, guards
+  g0, h0, 8h0+g0); msolve exceeds the lane's 3 GB even on a one-parameter line (g0 = 6: all three targets, also with
+  -m 3000 -u 20 -l 44). Cluster job AXP2. (i): cluster, M25's job AX / AXP1.
+- Not achieved: a characteristic-zero certificate for any part of (AX) (exact-Q attempts on one slice did not finish:
+  runs/xuQ_rab.txt); (P_G), (U), (S), (R*), (S0) as statements about arbitrary lines; the degenerate crossing W = 0.
 - Other: (U), (S) decided by levels 1, 3 alone at nominal stage 11 (slices); umbilic hidden condition C8 exact (32799 terms;
   corrects M25's remark); no self-similar line solution with s != 0; complex locus 4h^2+k^2 = 0 explained; (L13) alone does
   NOT give (AX) (non-symmetric formal jets of the level<=3 system exist at the axis point through stage 13).
 
-**RESUME HERE:** (1) read the bulletin for the cluster answers: AXP2 (three targets, expected [1]), AXP1, AX (M25), AXPA, and
-the older AXA / AXL1 / AXL2 (superseded); record them in result.md Sec. 4 and theorem.md Sec. 4. If all are [1] at two primes,
-(AX) holds mod p off the guards; then run the guard loci of (ii-a) (h0 = 0: `ax9_post.py --h0 0`; 8h0+g0 = 0:
-`--g0 '*-8'`) and of (i) (h0 = 0, s0 = -2h0, see cluster/README.md). (2) Characteristic zero for (AX): plan in result.md
-Sec. 4 (evaluate M25's exact generators at the adapted jets over Q(i); (ii-b) is small). (3) Not covered by Theorem A: a
-crossing with W = 0 (degenerate axis), the local theorem without an axis point, (R*), (S0).
+**RESUME HERE:** (1) read the bulletin for the cluster answers: AXP2 (three targets, expected [1]; nr2 first; then add nr2
+to the systems of the other two targets), M25's AX or AXP1 (part (i)); AXPA is obsolete (decided locally); AXA / AXL1 / AXL2
+are superseded. Record the answers in result.md Sec. 4 and theorem.md Sec. 4. If all are [1] at two primes, (AX) holds mod p
+off the guards; then run the guard loci of (ii-a) (h0 = 0: `ax9_post.py --h0 0`; 8h0+g0 = 0: `--g0 '*-8'`) and of (i)
+(h0 = 0, s0 = -2h0, see cluster/README.md); a one-parameter line needs more than 3 GB in msolve, so these are cluster jobs
+too. (2) Characteristic zero for (AX): plan in result.md Sec. 4 (evaluate M25's exact generators at the adapted jets over
+Q(i); (ii-b) is small); for a single slice a multi-modular lift as in swarm/X29/modular_bezout.py (2 min, 1 GB per prime in
+the (chi,u) model at stage 10). (3) Not covered by Theorem A: a crossing with W = 0 (degenerate axis), the local theorem
+without an axis point, (R*), (S0).
 Tools: ax9_post.py (best parametric generator), ax8_lazy.py (sub-cases at stage 9), ax1_run.sh / ax_sweep.sh (slices),
-fx*.py (Lemma F). msolve only via msrun.sh from the plain shell; kill processes by PID or with a bracket pattern
-(pgrep -f "nam[e]"), never by a pattern that matches other lanes or the calling shell.
+fx*.py + lemmaF_check.sh (Lemma F). msolve only via msrun.sh from the plain shell, Singular via sgrun.sh (both with an RSS
+watchdog); kill processes by PID or with a bracket pattern (pgrep -f "nam[e]"), never by a pattern that matches other lanes
+or the calling shell. Trick that saved a cluster job: once a target is known to be in the radical, add it to the ideal
+before running the next target.
 
 ## Plan / ideas
 - Flat-metric form (hand, not machine-checked here; cf. M20 Lemma 1): coordinates (psi, t, chi) with u = d_t + d_chi, B = F d_chi,
@@ -131,8 +141,8 @@ fx*.py (Lemma F). msolve only via msrun.sh from the plain shell; kill processes 
 - 14:55 xu_exactQ.py: exact-Q check of (AX)(ii-a) in the (chi,u) jet model at the second jet (0,1,1,-2,2), stage 10
   (39 equations, 9 variables; Singular std over Q, then powers of alpha in the ideal and lifts; verify mode checks the
   identities with python-flint): Singular running since 14:50 (runs/xuQ.sing -> runs/xuQ.out).
-- 15:05 s-line (1,6,s0) of part (i) in the reduced adapted form: msolve killed at 3.1 GB after 311 s (M25's variables did the
-  same line in 191 s / 650 MB: for part (i) M25's job AX is the better formulation; AXP1 may need much memory).
+- 15:05 s-line (1,6,s0) of part (i) in the reduced adapted form: msolve killed at 3.1 GB after 311 s (M25 did the s-line at
+  (3,5) in its own variables in 191 s / 650 MB: for part (i) M25's job AX is the better formulation; AXP1 may need much memory).
   So locally: parametric (ii-b) done; parametric (ii-a) and (i) only through the cluster.
 - 15:10 (ii-b) on the line 16h0+g0 = 0, stage 10, p = 65521: with the proved relation s1 = 0 added, target s2: [1] in 2 s.
   Same at 32009 and the guard points at 32009: running (runs/ax9Aq_L10_msolve.txt, runs/ax_sweep.txt).
@@ -140,3 +150,20 @@ fx*.py (Lemma F). msolve only via msrun.sh from the plain shell; kill processes 
   +-3293 on 8h0+g0 = 0): slices decided. (ii-b) is complete at BOTH primes for all (h0, g0), g0 != 0.
 - 15:20 lemmaF_check.sh (all machine checks of Lemma F) rerun as a regression: log runs/lemmaF_check.txt. fx3_check.py now
   skips the void entry (negative power of X) at j = 2.
+- 15:25 lemmaF_check.sh: complete regression, every line OK (runs/lemmaF_check.txt). Sub-guard points of (ii-b) identified:
+  they are the points where the lines 8h0+g0 = 0, 16h0+g0 = 0 meet C3 = 0 (h0^2 = 1/40, h0^2 = 1/188).
+- 15:30 Exact-Q attempt on one slice of (ii-a) in the (chi,u) model, second jet (0,1,1,-2,2), stage 10: Singular std over Q
+  of the ideal: nothing after 38 min / 1.6 GB (stopped); Rabinowitsch form (xu_exactQ.py rab; sgrun.sh): std over Q nothing
+  after 397 s, slimgb above 0.45 - 0.7 GB after 2 - 3 min. Mod p the Rabinowitsch system is 1 in 2 s (Singular, 32003) and
+  lift(J, 1) at p = 2147483629 takes 117 s / 1 GB (74850 terms, identity confirmed). NOT certified over Q (runs/xuQ_rab.txt).
+- 15:45 One-parameter line g0 = 6 of part (ii) again (ax9_post.py --g0 6: 97 s; guards h0, 8h0+6, 16h0+6), msolve with a
+  2.8 GB cap: target s1 first: killed after 196 s; target nr2 with -m 3000 -u 20 -l 44: killed after 160 s; target nr3
+  first: killed after 112 s (runs/ax9g6_L10_msolve.txt). So no order of the targets fits in 3 GB: cluster.
+  Structure seen on the slice (1,6) at stage 10 (24 conditions in a2..a6, s1, nr2, nr3): the conditions are genuinely
+  nonlinear in nr2 (degrees 6 - 12), linear in the top a_j of their stage (a3 at stage 8; a4, a5 at stage 9; a4, a5, a6
+  at stage 10), so on a non-symmetric branch the a_j would be determined (as for the level <= 3 system).
+  cluster/README.md: "Update 15:30" (AXPA obsolete; order of the wanted jobs). Scratch inputs removed (regenerable).
+- 15:50 Privacy fix: seven committed generator logs in runs/ contained the absolute path of the repository (a home path);
+  stripped to repository-relative paths, and the generators now print relative paths (m27lib.relp). Earlier commits of this
+  lane still contain those lines (history is the orchestrator's); the cluster jobs submitted at 14:49 will print absolute
+  cluster paths in their logs (note in cluster/README.md).

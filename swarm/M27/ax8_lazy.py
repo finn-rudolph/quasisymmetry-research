@@ -183,7 +183,7 @@ if A.on:
     print('restricted to the locus', A.on, ':', locus)
 path = os.path.join(RUNS, '%s_L%d_base.ms' % (A.tag, L))
 vs = write_msolve(path, E.names, base, p)
-print('EXPORTED', path, 'variables', len(vs), vs, flush=True)
+print('EXPORTED', relp(path), 'variables', len(vs), vs, flush=True)
 for nm in ('s1v', 'nr2', 'ni2', 'nr3', 'ni3', 's2v'):
     if (A.n2zero and nm in ('nr2', 'ni2')) or A.s0 != '0':
         continue
@@ -192,5 +192,5 @@ for nm in ('s1v', 'nr2', 'ni2', 'nr3', 'ni3', 's2v'):
         print('   target %s: identically 0 after the elimination' % nm); continue
     path = os.path.join(RUNS, '%s_L%d_%s.ms' % (A.tag, L, nm))
     write_msolve(path, E.names, base + [tgt * g['tt'] - 1], p)
-    print('EXPORTED', path, '(target numerator %d terms)' % len(tgt), flush=True)
+    print('EXPORTED', relp(path), '(target numerator %d terms)' % len(tgt), flush=True)
 print('done (%.1fs)' % (time.time() - t0))

@@ -92,7 +92,7 @@ pickle.dump({'names': E.names, 'p': p, 'conds': [(st, {m: int(c) for m, c in f.t
             open(os.path.join(RUNS, '%s_L%d.pkl' % (A.tag, L)), 'wb'))
 path = os.path.join(RUNS, '%s_L%d_base.ms' % (A.tag, L))
 vs = write_msolve(path, E.names, [f for st, f in E.conditions], p)
-print('EXPORTED', path, 'vars', vs)
+print('EXPORTED', relp(path), 'vars', vs)
 tt = g['tt']
 for nm in ('s1v', 'nr2', 'ni2', 'nr3', 'ni3'):
     path = os.path.join(RUNS, '%s_L%d_%s.ms' % (A.tag, L, nm))

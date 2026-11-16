@@ -1,0 +1,34 @@
+R1_im  : 411 terms before reduction, after reduction modulo q(1+a0^2)=1: IDENTICALLY ZERO  (0.0s)
+T11_re : 10201 terms before reduction, after reduction modulo q(1+a0^2)=1: IDENTICALLY ZERO  (0.1s)
+T11_im : 9421 terms before reduction, after reduction modulo q(1+a0^2)=1: IDENTICALLY ZERO  (0.1s)
+D11_re : 10597 terms before reduction, after reduction modulo q(1+a0^2)=1: IDENTICALLY ZERO  (0.2s)
+D11_im : 11089 terms before reduction, after reduction modulo q(1+a0^2)=1: IDENTICALLY ZERO  (0.3s)
+ALL OK
+ALL OK: the table (iv) of Lemma F is confirmed (all a_i symbolic)
+offsets (delta v = O(X^(j + off))):  k_i, h_i: 1 - i;  g_i: 0 - i
+   R1_im  : quadratic remainder O(X^(2j-1))   (attained by a monomial [('k0', 1), ('a0', 2), ('g0', 1), ('g1', 1)])
+   T11_re : quadratic remainder O(X^(2j-3))   (attained by a monomial [('k0', 2), ('a0', 7), ('g0', 1), ('g1', 1), ('g2', 1)])
+   T11_im : quadratic remainder O(X^(2j-3))   (attained by a monomial [('k0', 3), ('h0', 1), ('a0', 6), ('g1', 1), ('g2', 1)])
+   D11_re : quadratic remainder O(X^(2j-3))   (attained by a monomial [('k0', 2), ('a0', 7), ('g0', 1), ('g1', 1), ('g2', 1)])
+   D11_im : quadratic remainder O(X^(2j-3))   (attained by a monomial [('k0', 3), ('h0', 1), ('a0', 6), ('g1', 1), ('g2', 1)])
+offsets (delta v = O(X^(j + off))):  k_i, h_i: 1 - i;  g_i: 1 - i
+   R1_im  : quadratic remainder O(X^(2j+0))   (attained by a monomial [('k0', 2), ('k2', 1), ('h0', 1), ('a0', 1)])
+   T11_re : quadratic remainder O(X^(2j-2))   (attained by a monomial [('k0', 3), ('k2', 2), ('a0', 5), ('g0', 1)])
+   T11_im : quadratic remainder O(X^(2j-2))   (attained by a monomial [('k0', 3), ('k2', 1), ('h0', 1), ('a0', 5), ('g2', 1)])
+   D11_re : quadratic remainder O(X^(2j-2))   (attained by a monomial [('k0', 3), ('k2', 2), ('a0', 5), ('g0', 1)])
+   D11_im : quadratic remainder O(X^(2j-2))   (attained by a monomial [('k0', 2), ('k2', 2), ('h0', 1), ('a0', 5), ('g0', 1)])
+j = 2, h0 = -1, g0 = -7/3 (a1 = 5/6)
+ALL OK
+ALL OK
+j = 3, h0 = -1, g0 = -7/3 (a1 = 5/6)
+ALL OK
+ALL OK
+j = 4, h0 = -1, g0 = -7/3 (a1 = 5/6)
+ALL OK
+ALL OK
+j = 6, h0 = -1, g0 = -7/3 (a1 = 5/6)
+ALL OK
+ALL OK
+j = 7, h0 = -1, g0 = -7/3 (a1 = 5/6)
+ALL OK
+ALL OK

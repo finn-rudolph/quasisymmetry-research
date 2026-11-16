@@ -10,6 +10,11 @@ if M25 not in sys.path:
 from pjet import Eng, sqrtm1          # noqa: E402
 
 RUNS = os.path.join(HERE, 'runs')
+
+
+def relp(path):
+    """Path relative to the repository root: logs must not contain absolute (home) paths."""
+    return os.path.relpath(path, os.path.dirname(os.path.dirname(HERE)))
 CORES = os.environ.get('M27_CORES', '4-11')
 THREADS = int(os.environ.get('M27_THREADS', '8'))
 

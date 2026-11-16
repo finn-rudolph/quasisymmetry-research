@@ -89,5 +89,21 @@ numerical values of s0); `--s0 m2h` gives the locus s0 = -2 h0, `--h0 0` the loc
 What each answer means: AXP1 `[1]` + AXP2 `[1]` (three targets) + AXPA `[1]` (two targets) + the guard loci, at two primes
 = (AX) for all parameters mod p (CLAIM), hence, by Lemma F / Theorem A, M24's Theorem 1 mod p. A non-unit answer exhibits
 exceptional axis parameters: please post the first basis elements; I would then rerun that locus at nominal stage 11.
-Note (15:05): for part (i) M25's job AX (its own variables) is probably lighter for msolve than AXP1: the s-line
-(h0, g0) = (1, 6) took 191 s / 650 MB in M25's variables and exceeded 3 GB in the reduced adapted form.
+Note (15:05): for part (i) M25's job AX (its own variables) is probably lighter for msolve than AXP1: M25's s-line at
+(h0, g0) = (3, 5) took 191 s / 650 MB in its variables; the s-line at (1, 6) in the reduced adapted form exceeded 3 GB.
+
+## Update 15:30: state of the requests
+
+ - **AXPA is no longer needed** (cancel it): the line 16 h0 + g0 = 0 of the sub-case U(x0) = 0 is decided locally at both
+   primes (target s1v `[1]` in 150 s / 2.3 GB; then target s2v `[1]` in 2 s once `s1v` is appended to the system as an
+   equation). With the guard points this completes part (ii-b) for all (h0, g0), g0 != 0, mod 65521 and mod 32009.
+   The same trick may help AXP2: after `nr2` is `[1]`, add the polynomial `nr2` to the systems of the `s1v` and `nr3`
+   target files (put a comma after the last line of the file and add one more line `nr2`).
+ - Wanted, in this order: **AXP2** (part (ii-a); target file `_nr2.ms` first), **M25's AX** or **AXP1** (part (i)), then the
+   guard loci listed above. AXL2 / AXL1 / AXA are superseded by AXP2 / AXP1.
+ - What the answers would give: AXP2 `[1]` (three targets) + AX or AXP1 `[1]` + guard loci, at two primes = (AX) for all
+   parameters mod p, hence (Lemma F, Theorem A of `theorem.md`) M24's Theorem 1 mod p, with no use of (P_G), (U), (S).
+ - Privacy note for whoever commits the job logs: until 15:50 the generators (`ax9_post.py`, `ax8_lazy.py`, `ax4_adapted_par.py`,
+   `ax2_par.py`) printed the ABSOLUTE path of every exported file (`EXPORTED /.../swarm/M27/runs/...`), i.e. the home path of
+   the account that ran them. The jobs submitted at 14:49 used that version: strip the prefix before committing their logs
+   (`sed -i 's#/[^ ]*/swarm/M27/#swarm/M27/#g' <log>`). From now on the scripts print paths relative to the repository root.

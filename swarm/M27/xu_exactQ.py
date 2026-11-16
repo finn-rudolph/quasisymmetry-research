@@ -3,8 +3,11 @@ zero-strain second jet (a = 0, t = -r), at stage L, are alpha_y = ux_110 and alp
 of the stage-L compatibility equations?  mode export: writes a Singular script (std over Q, then for each target g the
 smallest m <= 4 with g^m in I, and the lift T with  g^m = sum_i T_i E_i); mode verify: checks the identities with
 python-flint (fmpq_mpoly), independently of Singular.
+mode rab: writes for each target g the Rabinowitsch system (E_i, 1 - tt g) for Singular std and slimgb over Q (answer 1 = g in
+the radical; exact, but without an independent certificate).
 Usage: swarm/sw run M27 swarm/M27/xu_exactQ.py export 10 0,1,1,-2,2 swarm/M27/runs/xuQ ;  Singular -q <stem>.sing > <stem>.out ;
-       swarm/sw run M27 swarm/M27/xu_exactQ.py verify 10 0,1,1,-2,2 swarm/M27/runs/xuQ"""
+       swarm/sw run M27 swarm/M27/xu_exactQ.py verify 10 0,1,1,-2,2 swarm/M27/runs/xuQ
+       swarm/sw run M27 swarm/M27/xu_exactQ.py rab 10 0,1,1,-2,2 swarm/M27/runs/xuQ ;  Singular -q <stem>_rab<t>_<alg>.sing"""
 import sys, re, json
 sys.set_int_max_str_digits(0)
 sys.path.insert(0, 'swarm/M22')
@@ -37,6 +40,17 @@ if mode == 'export':
             fh.write('if (m%d > 0) { matrix T%d = lift(I, ideal(pw%d)); print("LIFT%d"); print(T%d); print("ENDLIFT%d"); }\n' % ((t,) * 6))
         fh.write('quit;\n')
     print('EXPORTED', stem + '.sing')
+elif mode == 'rab':
+    # Rabinowitsch form: for each target g the ideal (E_i, 1 - tt g) over Q; Singular std / slimgb must return 1
+    for t, g in enumerate(targets):
+        for alg in ('std', 'slimgb'):
+            fn = '%s_rab%d_%s.sing' % (stem, t, alg)
+            with open(fn, 'w') as fh:
+                fh.write('ring r = 0,(%s,tt),dp;\n' % ','.join(vs))
+                fh.write('ideal I = %s;\n' % ',\n'.join(qstr(e, names) for e in eqs))
+                fh.write('poly g = %s;\nideal J = I, 1 - tt*g;\nideal G = %s(J);\n' % (qstr(g, names), alg))
+                fh.write('print("RAB %d %s size"); size(G); print("RAB %d %s basis"); if (size(G) < 3) { G; }\nquit;\n' % (t, alg, t, alg))
+            print('EXPORTED', fn)
 else:
     from flint import fmpq_mpoly_ctx, fmpq, Ordering
     txt = open(stem + '.out').read()

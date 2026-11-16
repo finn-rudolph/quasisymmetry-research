@@ -6,10 +6,10 @@ stage 8: 8 new conditions (raw), pending [] (1.7s)
 stage 9: 18 new conditions (raw), pending [] (16.1s)
 stage 10: 18 new conditions (raw), pending [] (37.1s)
 conditions: 55; (stage, terms, degree): [(5, 8, 3), (6, 69, 6), (6, 69, 6), (7, 129, 7), (7, 129, 7), (7, 284, 8), (7, 285, 8), (7, 285, 8), (7, 284, 8), (7, 305, 8), (7, 305, 8), (8, 613, 9), (8, 613, 9), (8, 1038, 10), (8, 1034, 10), (8, 1034, 10), (8, 1038, 10), (8, 960, 10), (8, 960, 10), (9, 1939, 12), (9, 1939, 12), (9, 2264, 13), (9, 1767, 10), (9, 1767, 10), (9, 2264, 13), (9, 2898, 12), (9, 2897, 12), (9, 2889, 12), (9, 2889, 12), (9, 2897, 12), (9, 2898, 12), (9, 3320, 13), (9, 2781, 11), (9, 2781, 11), (9, 3320, 13), (9, 2573, 11), (9, 2573, 11), (10, 6241, 15), (10, 6241, 15), (10, 6935, 15), (10, 4330, 11), (10, 4330, 11), (10, 6935, 15), (10, 8390, 15), (10, 8380, 15), (10, 8381, 15), (10, 8381, 15), (10, 8380, 15), (10, 8390, 15), (10, 9030, 15), (10, 6589, 12), (10, 6589, 12), (10, 9030, 15), (10, 6179, 12), (10, 6179, 12)]
-EXPORTED /home/d92/Code/mhd/swarm/M27/runs/ax4hg_L10_base.ms variables 26 ['h0', 'g0', 'a2v', 'a3v', 'a4v', 'a5v', 'a6v', 's1v', 's2v', 's3v', 's4v', 's5v', 's6v', 'nr2', 'nr3', 'nr4', 'nr5', 'nr6', 'nr7', 'ni2', 'ni3', 'ni4', 'ni5', 'ni6', 'ni7', 'gd']
-EXPORTED /home/d92/Code/mhd/swarm/M27/runs/ax4hg_L10_s1v.ms
-EXPORTED /home/d92/Code/mhd/swarm/M27/runs/ax4hg_L10_nr2.ms
-EXPORTED /home/d92/Code/mhd/swarm/M27/runs/ax4hg_L10_ni2.ms
-EXPORTED /home/d92/Code/mhd/swarm/M27/runs/ax4hg_L10_nr3.ms
-EXPORTED /home/d92/Code/mhd/swarm/M27/runs/ax4hg_L10_ni3.ms
+EXPORTED swarm/M27/runs/ax4hg_L10_base.ms variables 26 ['h0', 'g0', 'a2v', 'a3v', 'a4v', 'a5v', 'a6v', 's1v', 's2v', 's3v', 's4v', 's5v', 's6v', 'nr2', 'nr3', 'nr4', 'nr5', 'nr6', 'nr7', 'ni2', 'ni3', 'ni4', 'ni5', 'ni6', 'ni7', 'gd']
+EXPORTED swarm/M27/runs/ax4hg_L10_s1v.ms
+EXPORTED swarm/M27/runs/ax4hg_L10_nr2.ms
+EXPORTED swarm/M27/runs/ax4hg_L10_ni2.ms
+EXPORTED swarm/M27/runs/ax4hg_L10_nr3.ms
+EXPORTED swarm/M27/runs/ax4hg_L10_ni3.ms
 done (40.5s)

@@ -169,10 +169,10 @@ for u in guards:
 base = [f for st, f in out] + [guard * g['gd'] - 1]
 path = os.path.join(RUNS, '%s_L%d_base.ms' % (A.tag, L))
 vs = write_msolve(path, E.names, base, p)
-print('EXPORTED', path, 'variables', len(vs), vs, flush=True)
+print('EXPORTED', relp(path), 'variables', len(vs), vs, flush=True)
 if A.s0 == '0':
     for v in left:
         path = os.path.join(RUNS, '%s_L%d_%s.ms' % (A.tag, L, v))
         write_msolve(path, E.names, base + [g[v] * g['tt'] - 1], p)
-        print('EXPORTED', path, flush=True)
+        print('EXPORTED', relp(path), flush=True)
 print('done (%.1fs)' % (time.time() - t0))

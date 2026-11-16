@@ -1,2 +1,6 @@
-msrun: RSS 3180 MB above 3 GB: killed
-msrun: ax9g6_L10_nr2.ms: rc 143, 244 s, peak RSS 3180 MB: no output
+msrun: RSS 2814 MB above 2800 MB: killed
+msrun: ax9g6_L10_s1v.ms: rc 143, 196 s, peak RSS 2814 MB: no output
+msrun: RSS 2892 MB above 2800 MB: killed
+msrun: ax9g6_L10_nr2.ms: rc 143, 160 s, peak RSS 2892 MB: no output
+msrun: RSS 2810 MB above 2800 MB: killed
+msrun: ax9g6_L10_nr3.ms: rc 143, 112 s, peak RSS 2810 MB: no output

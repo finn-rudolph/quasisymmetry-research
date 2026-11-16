@@ -60,7 +60,7 @@ tt = E.gen['tt']
 base = [f for st, f in E.conditions]
 path = os.path.join(RUNS, '%s_L%d_base.ms' % (A.tag, A.L))
 vs = write_msolve(path, E.names, base, p)
-print('EXPORTED', path, 'vars', vs)
+print('EXPORTED', relp(path), 'vars', vs)
 for nm, ser, top in (('s', sx, ns), ('Ure', Ure, mu), ('Uim', Uim, mu)):
     for j in range(0, min(top, A.jmax) + 1):
         if j >= len(ser):
@@ -72,4 +72,4 @@ for nm, ser, top in (('s', sx, ns), ('Ure', Ure, mu), ('Uim', Uim, mu)):
             print('   %s_%d is the non-zero constant %d' % (nm, j, int(f.coefficient(0)))); continue
         path = os.path.join(RUNS, '%s_L%d_%s%d.ms' % (A.tag, A.L, nm, j))
         write_msolve(path, E.names, base + [f * tt - 1], p)
-        print('EXPORTED', path)
+        print('EXPORTED', relp(path))

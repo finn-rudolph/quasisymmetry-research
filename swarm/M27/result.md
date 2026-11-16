@@ -1,6 +1,6 @@
 # M27 result: the finite statements of the stellarator-symmetric vacuum case, by structure
 
-Status (16 Nov 2026, 15:15): **one structural theorem is proved; it replaces the three finite statements
+Status (16 Nov 2026, 15:45, final for this session): **one structural theorem is proved; it replaces the three finite statements
 (P_G), (U), (S) of the elliptic-axis theorem by ONE pointwise statement (AX) at the axis crossing of the symmetry line,
 with two or three parameters. (AX) itself is not proved: exact mod p only, on slices for all three of its parts, and for
 ALL axis parameters at two primes for its last part (ii-b); the parametric runs for the parts (i), (ii-a) are on the cluster.** The four
@@ -36,9 +36,9 @@ the crossing) still needs (P_G), (U), (S), (S0), (R*) as in M24 / M26.
 
 | Statement | Parameters | Result | Files |
 |---|---|---|---|
-| (AX)(ii) on slices: s(x0) = 0 => s_1 = U_0 = U_1 = 0 | (h, g) fixed | nominal stage 10: conditions consistent and ALL of s_1..s_6, U_0..U_5 in the radical on (3,5), (1,6), (-1,-6), (2,10), (5,-3); the five targets on 13 more pairs incl. h = 0, 16h + g = 0, 8h + g = 0, g = 4h and four guard points (10 pairs at two primes). Not at stage 9. With levels <= 3 alone: not forced, even at stage 13 on special a-jets | `ax1_axis_orders.py`, `ax1_run.sh`, `ax_sweep.sh`, `runs/ax_slices_L10.txt`, `runs/ax_sweep.txt` |
+| (AX)(ii) on slices: s(x0) = 0 => s_1 = U_0 = U_1 = 0 | (h, g) fixed | nominal stage 10: conditions consistent and ALL of s_1..s_6, U_0..U_5 in the radical on (3,5), (1,6), (-1,-6), (2,10), (5,-3); the five targets (s_1, U_0, U_1) on the 13 pairs of `ax_sweep.sh` (11 new ones; 10 at two primes) incl. h = 0, 16h + g = 0, 8h + g = 0, g = 4h, and on the 8 guard points of (ii-b) (4 mod each prime). Not at stage 9. With levels <= 3 alone: not forced, even at stage 13 on special a-jets | `ax1_axis_orders.py`, `ax1_run.sh`, `ax_sweep.sh`, `runs/ax_slices_L10.txt`, `runs/ax_sweep.txt` |
 | same in the adapted variables | (h, g) = (1, 6) | the stage-10 ideal IS the linear ideal (s_1..s_6, n_2..n_7): the symmetric jets, reduced | `ax3_adapted.py` |
-| (AX)(ii-a) in the independent (chi, u) jet model (X29 exporter, no line conditions) | 3 axis-type zero-strain second jets, two primes | Killing 2-jet (alpha_y, alpha_z) in the radical at stage 10, not at stage 9: same answers and stages as M25's engine | `xu_point_s0.py`, `runs/xu_point_s0.txt` |
+| (AX)(ii-a) in the independent (chi, u) jet model (X29 exporter, no line conditions) | 3 axis-type zero-strain second jets, two primes | Killing 2-jet (alpha_y, alpha_z) in the radical at stage 10, not at stage 9: same answers and stages as M25's engine. An exact-Q run on one of them did not finish (`runs/xuQ_rab.txt`) | `xu_point_s0.py`, `runs/xu_point_s0.txt`; `xu_exactQ.py` |
 | **(AX)(ii-b), both parameters (h, g) symbolic** | two parameters | one unknown s_2 after linear elimination; `[1]` at nominal stage 9 at 65521 and 32009 off the guards g, h, 16h + g, 8h + g, C3 = 192h^3 - 72h^2 g - 17hg^2 - g; loci h = 0, 8h + g = 0, C3 = 0: decided (both primes); line 16h + g = 0 at stage 10: target s_1 `[1]`, then target s_2 `[1]` with s_1 = 0 added (both primes); guard points: slices (both primes). So (ii-b) is decided for ALL (h, g), g != 0, at two primes | `ax8_lazy.py`, `axb_loci.sh`, `ax9_post.py`, `runs/axb_loci.txt` |
 | (AX)(i) on slices: s(x0) != 0 impossible | (h, g, s) fixed | unit at nominal stage 10: 30 triples x 2 primes, 4 triples on the locus s = -2h x 2 primes (and M25: (3,5,7), the s-line at (3,5)); exact over Q at (1, -2, 3/2) by X29 (reproduced by the engine) | `ax_sweep.sh`, `runs/ax_sweep.txt` |
 | (U) with LEVELS 1, 3 ONLY | (a, g, s) fixed, 4 slices x 2 primes | solution set of dimension 2, 1, 0 at nominal stages 8, 9, 10; EMPTY at stage 11 | `u3_umb_dim.py`, `runs/sweep_ml3.txt` |
@@ -61,18 +61,21 @@ Variables: the "adapted" Taylor coefficients at the axis point, a = a_1 X + a_2 
 s = s_0 + s_1 X + ... (symmetric jets: s_j = 0, n_j = 0, the a_j free; U(x0) = 2 n_2, U'(x0) <-> n_3). Three sub-statements:
 (i) s_0 = 0; (ii-a) s_0 = 0 => n_2 = 0; (ii-b) s_0 = 0, n_2 = 0 => s_1 = 0, n_3 = 0.
 
-| Part | Parameters | Result (mod 65521 unless stated) | Files |
+| Part | Parameters | Result (mod 65521 and mod 32009 unless stated) | Files |
 |---|---|---|---|
-| (ii-b) | (h0, g0) BOTH symbolic, nominal stage 9 | after linear elimination ONE unknown s_2 is left (n_3 = c s_2, s_1 = 0) and every condition is s_2 x cofactor; Rabinowitsch for s_2: **`[1]`** (22 s) on the complement of the guards g0, h0, 16h0 + g0, 8h0 + g0, C3 = 192 h0^3 - 72 h0^2 g0 - 17 h0 g0^2 - g0 | `ax8_lazy.py --L 9 --n2zero 1` |
-| (ii-b) on its guard loci | one parameter each | h0 = 0: all targets vanish identically (stage 9); 8h0 + g0 = 0: `[1]` (stage 9; sub-guards h0, h0 = +-24920 mod p); C3 = 0: `[1]` (stage 9, `--keep nr3 --on C`); 16h0 + g0 = 0: NOT decided at stage 9 (two unknowns s_1, s_2 left), decided at stage 10 on the slice (1, -16): parametric run at stage 10: see NOTES | same |
-| (ii-a) | (h0, g0) symbolic, stage 10 | see NOTES (local elimination `ax9_post.py`; cluster job AXL2) | `ax9_post.py`, `cluster/README.md` |
-| (i) | (h0, g0, s0) symbolic, stage 10 | cluster: M25's job AX (9 variables; guards g0, s0, h0, 2h0 + s0) and AXL1; the guard loci h0 = 0 and s0 = -2h0 are unit on slices (6 and 4 slices, two primes) | M25 `par_pt.py`; `ax_sweep.sh` |
+| (ii-b), generic | (h0, g0) BOTH symbolic, nominal stage 9 | after linear elimination ONE unknown s_2 is left (n_3 = c s_2, s_1 = 0) and every condition is s_2 x cofactor; Rabinowitsch for s_2: **`[1]`** (22 s) on the complement of the guards g0, h0, 16h0 + g0, 8h0 + g0, C3 = 192 h0^3 - 72 h0^2 g0 - 17 h0 g0^2 - g0 | `ax8_lazy.py --L 9 --n2zero 1`; `axb_loci.sh`, `runs/axb_loci.txt` |
+| (ii-b), guard loci | one parameter each | h0 = 0: all targets vanish identically (stage 9); 8h0 + g0 = 0: `[1]` (stage 9); C3 = 0: `[1]` (stage 9, `--keep nr3 --on C`); 16h0 + g0 = 0: NOT decided at stage 9 (two unknowns s_1, s_2 left); at stage 10 target s_1 `[1]` (150 s, 2.3 GB) and then, with s_1 added to the ideal, target s_2 `[1]` (2 s) | same; `ax9_post.py --L 10 --n2zero 1 --g0 '*-16'`, `runs/ax9A_L10_msolve.txt`, `runs/ax9Aq_L10_msolve.txt` |
+| (ii-b), guard points | the points where the two lines meet C3 = 0: h0^2 = 1/40 on 8h0 + g0 = 0, h0^2 = 1/188 on 16h0 + g0 = 0 (rational mod both primes) | all five targets `[1]` at stage 10 on the eight slices | `ax_sweep.sh`, `runs/ax_sweep.txt` |
+| (ii-a) | (h0, g0) symbolic, stage 10 | NOT decided. Reduced system generated locally (633 s, < 0.6 GB): 25 conditions (402 - 23198 terms, degree <= 30) in (h0, g0, a_2..a_6, s_1, n_r2, n_r3), guards g0, h0, 8h0 + g0. msolve exceeds 3 GB even with one parameter (line g0 = 6: 28 conditions <= 3300 terms, killed at 3.1 GB after 244 s). Cluster job AXP2 | `ax9_post.py --L 10`, `cluster/README.md` |
+| (i) | (h0, g0, s0) symbolic, stage 10 | NOT decided. Cluster: M25's job AX (its variables; guards g0, s0, h0, 2h0 + s0) and AXP1 (`ax9_post.py --s0 sym`); the guard loci h0 = 0 and s0 = -2h0 are unit on slices (6 and 4 slices, two primes). Locally the s-line at (h0, g0) = (1, 6) in the reduced adapted form exceeds 3 GB (M25 did the s-line at (3, 5) in its own variables: 191 s, 650 MB) | M25 `par_pt.py`; `ax_sweep.sh` |
 
-Cluster jobs asked for (`cluster/README.md`; answers on the bulletin): AXA (26 adapted variables, five targets), AXL2 / AXL1
-(the eliminated form, generator needs more than 3 GB at stage 10), fallback AXB (M25's variables), guard loci of AX.
+Cluster jobs (`cluster/README.md`; ORCH's answers on the bulletin): AXP2, AXP1, AXPA submitted at both primes (14:49; none
+had started at 15:10); M25's AX; AXL2 / AXL1 kept as fallback; AXA cancelled. AXPA (line 16h0 + g0 = 0 of (ii-b)) is no longer
+needed: decided locally. After AXP2 / AX: their guard loci (commands in `cluster/README.md`).
 Lessons: (1) at stage 10 every engine run with a symbolic parameter exceeds 3 GB if the elimination is done inside the
 engine (`ax8_lazy.py`); generating without elimination (40 s for two parameters) and eliminating afterwards inside the 55
-conditions (`ax9_post.py`) stays below 1 GB. (2) msolve must be run from the plain shell (`msrun.sh`).
+conditions (`ax9_post.py`) stays below 1 GB. (2) msolve must be run from the plain shell (`msrun.sh`). (3) Once a target is
+known to lie in the radical, add it to the ideal before the next target (minutes -> seconds on the line 16h0 + g0 = 0).
 
 How to make (AX) exact (not done): the conditions are Taylor coefficients of M25's generators T^k_p, D^k_p, which are exact
 polynomials over Q (`swarm/M25/tower.py`); evaluating them (and their x-derivatives) at the adapted jets over Q(i), with
@@ -98,20 +101,27 @@ Bezout certificate over Q is realistic there; (i) and (ii-a) are of the size of 
 
 ## Files (swarm/M27/)
 `theorem.md`, `result.md`, `NOTES.md`, `cluster/README.md`;
-Lemma F: `fx1_fuchs.py`, `fx2_fuchs_sym.py`, `fx3_check.py`, `fx4_remainder.py`, `fx5_h0zero.py`, `fx6_symmetric_identity.py`
-(logs `runs/fx2*.txt`); (AX): `ax1_axis_orders.py`, `ax1_run.sh`, `ax2_par.py` (M25's variables, parametric), `ax3_adapted.py`,
-`ax4_adapted_par.py` (adapted variables, parametric), `ax5_subsets.py`; line statements: `u2_umb_slice.py`, `u3_umb_dim.py`,
-`u4_C8.py`, `s1_look.py`, `s2_s0a.py`, `e1_s0_complex.py`, `sweep_ml3.sh`; self-similar: `ss1_selfsimilar.py`, `ss2_solve.py`;
-helpers: `m27lib.py` (M25's engine by path), `msrun.sh` (msolve outside `ulimit -v`).
+Lemma F: `fx1_fuchs.py`, `fx2_fuchs_sym.py`, `fx3_check.py`, `fx4_remainder.py`, `fx5_h0zero.py`, `fx6_symmetric_identity.py`,
+`fx7_assert.py`, `lemmaF_check.sh` (logs `runs/fx2full_K3_C2_NA7.txt`, `runs/lemmaF_check.txt`);
+(AX), slices: `ax1_axis_orders.py`, `ax1_run.sh`, `ax_sweep.sh`, `ax3_adapted.py` (adapted variables), `ax5_subsets.py`,
+`ax6_fix_a.py`; (AX), parametric: `ax8_lazy.py` (lean engine with elimination; sub-case (ii-b) at stage 9), `axb_loci.sh`,
+`ax9_post.py` (generate, then eliminate: best generator at stage 10), `ax2_par.py` (M25's variables), `ax4_adapted_par.py`
+(adapted variables, no elimination); independent (chi, u) model: `xu_point_s0.py`, `xu_exactQ.py`;
+line statements: `u1_look.py`, `u2_umb_slice.py`, `u3_umb_dim.py`, `u4_C8.py`, `s1_look.py`, `s2_s0a.py`, `e1_s0_complex.py`,
+`sweep_ml3.sh`; self-similar: `ss1_selfsimilar.py`, `ss2_solve.py`;
+helpers: `m27lib.py` (M25's engine by path), `msrun.sh` (msolve outside `ulimit -v`, RSS watchdog), `sgrun.sh` (Singular, same).
 
 Reproduce the central items:
 
     swarm/M27/lemmaF_check.sh                                                # all machine checks behind Lemma F (5 min)
     swarm/sw run M27 swarm/M27/fx6_symmetric_identity.py                     # Fact 1 (exact, 1 s)
-    swarm/sw run M27 swarm/M27/fx2_fuchs_sym.py --K 3 --C 2 --NA 7           # Lemma F: all coefficients symbolic (4 min)
-    swarm/sw run M27 swarm/M27/fx5_h0zero.py swarm/M27/runs/fx2_K3_C2_NA7.pkl   # the case h(x0) = 0
-    swarm/sw run M27 swarm/M27/fx7_assert.py swarm/M27/runs/fx2_K3_C2_NA7.pkl   # table of Lemma F asserted
+    swarm/sw run M27 swarm/M27/fx2_fuchs_sym.py --K 3 --C 2 --NA 7 --tag fx2full   # Lemma F: all coefficients symbolic (4 min)
+    swarm/sw run M27 swarm/M27/fx5_h0zero.py swarm/M27/runs/fx2full_K3_C2_NA7.pkl  # the case h(x0) = 0
+    swarm/sw run M27 swarm/M27/fx7_assert.py                                 # table of Lemma F asserted against that pickle
     swarm/sw run M27 swarm/M27/fx4_remainder.py                              # orders of the nonlinear remainder
-    for j in 2 3 4 6; do swarm/sw run M27 swarm/M27/fx3_check.py $j 1; swarm/sw run M27 swarm/M27/fx3_check.py $j 2 2; done
+    for j in 2 3 4 6 7; do swarm/sw run M27 swarm/M27/fx3_check.py $j 1; swarm/sw run M27 swarm/M27/fx3_check.py $j 2 2; done
     swarm/M27/ax1_run.sh 10 1 6 65521 --jmax 7                               # (AX) second part on a slice
+    swarm/M27/axb_loci.sh 32009                                              # (AX)(ii-b): generic part and guard loci at stage 9
+    swarm/sw run M27 swarm/M27/ax9_post.py --L 10 --n2zero 1 --g0 '*-16' --tag ax9A   # (ii-b) on the line 16h0 + g0 = 0, then
+    swarm/M27/msrun.sh swarm/M27/runs/ax9A_L10_s1v.ms 900 3                  #   target s_1 ([1]); for s_2 append ",s1v" to the system
     swarm/sw run M27 swarm/M27/u4_C8.py                                      # umbilic hidden condition C8 (exact)
