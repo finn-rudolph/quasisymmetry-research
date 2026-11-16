@@ -411,3 +411,16 @@ Helperreviewing a lastsmallh0certificate option: boundedMacaulay support
 bytotaldegree, instead ofSingularmultiplierlift. No helperheavycomputation
 allowed while8711runs. Ifmanageable under4GB, only aboundedranktest is
 proposed; allrationalclaims stillrequirecompleteexactcertificate.
+
+Final review correction: arbitrary prescribed W in the zero-strain
+continuation requires a*k!=0, as the written proof and independent audit
+already state. theorem.md and restart_summary.md now include that exact
+hypothesis. At k=0, W=0 identically. The h0 two-prime claim is explicitly
+L10 on the additional W=-2 third-jet fiber; no full h0 exclusion.
+
+Independent Macaulay code review found no mathematical blocker. Added
+pre-enumeration combinatorial size gate to avoid oversized monomial
+caches. Tiny positive/negative controls, exact h0 source census, then a
+bounded rank attempt if its 4GB scheduling gate passes are next, serially.
+Current broad solver 8711 remains sole heavy job, nearing 900s cap with
+no completed basis and a rising pending-pair count.

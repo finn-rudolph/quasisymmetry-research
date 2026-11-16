@@ -10,7 +10,7 @@ jets remains undecided. No nonsymmetric nested-torus field was found.
 | Statement | Evidence and exact scope | Files |
 |---|---|---|
 | The fixed second jet (a,h,k,r,t)=(0,1,1,2,1) has no invariant stage-ten completion over any characteristic-zero extension of Q. | LEMMA, computer-assisted rational proof. Here s=3/2 and W=-4 are automatic. A complete exact rational left kernel and a nonzero modular minor prove that the constant lies in a finite rational Bezout matrix's image. This excludes this fixed jet only. | `rational_exclusion.md`, `dual_certificate.md`, `runs/a0_alt_dual.json` and compressed Q basis |
-| Every real zero-strain second jet has an analytic Killing-witness continuation; rank two is attainable exactly when k!=0 and (a!=0 or h!=r). | LEMMA, written characteristic-zero proof. At a=0, W=4k²(h-r) is forced at stage three; for a!=0, W can be prescribed. These are symmetric germs, not target examples. | `degenerate_analysis.md`, `degenerate_audit.md` |
+| Every real zero-strain second jet has an analytic Killing-witness continuation; rank two is attainable exactly when k!=0 and (a!=0 or h!=r). | LEMMA, written characteristic-zero proof. At a=0, W=4k²(h-r) is forced at stage three; for a*k!=0, W can be prescribed. These are symmetric germs, not target examples. | `degenerate_analysis.md`, `degenerate_audit.md` |
 | At (1,1,1,1,-1), the full L11 variety has an explicit rational point with a smooth 19-dimensional local solution germ. | LEMMA, exact rational point, raw-equation verification, rank bounds and matching explicit family. Finite-jet tail freedom need not extend to fields. | `s0_point_theorem.md`, `runs/s0_1_rational_point.json`, `runs/s0_1_point_audit.json` |
 
 ## Completed finite-field exclusions

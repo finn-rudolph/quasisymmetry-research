@@ -8,8 +8,12 @@ The implementing helper has not run either mode.
 
 ## Exact linear-algebra question
 
-Let `f_i` be the source equations over a field K, with total degrees d_i.
-For a chosen D, define
+Let `f_i` be the source equations over Q, with total degrees d_i.
+Use these **source degrees** when constructing the map over Q or after
+coefficient reduction to F_p. A leading coefficient may vanish modulo p,
+so the reduced polynomial's actual degree can be smaller; the script
+deliberately keeps the prescribed Q-degree support bounds. For a chosen
+D and either coefficient field K, define
 
     M_D : direct_sum_i K[x]_(<=D-d_i) -> K[x]_(<=D),
           (h_i)_i -> sum_i h_i*f_i.
@@ -28,8 +32,10 @@ solution from the last RREF column. The script reconstructs every h_i
 and independently verifies the literal polynomial identity
 `sum_i h_i*f_i=1` in F_p before accepting or saving anything.
 
-A negative result excludes only this degree-bounded support over that
-prime. It does not show that the ideal is nonunit: higher-degree
+A negative result excludes only this prescribed Q-degree support over
+that prime. If a leading coefficient disappeared modulo p, it need not
+even exclude the larger support obtained by recomputing bounds from the
+reduced degrees. It does not show that the ideal is nonunit: higher-degree
 identities may exist. It also does not prove the corresponding Q rank
 comparison, since rank can change on reduction modulo a prime.
 A positive modular identity likewise is not a Q certificate.
@@ -60,6 +66,14 @@ estimate below 2,800 MiB. The estimate is a scheduling heuristic, not a
 formal memory bound; the runner's 4 GB cap remains mandatory. A failed
 gate is inconclusive and performs no dense allocation.
 
+An independent source review found the augmented-RREF recovery and saved
+manifest format consistent with the existing support tools for the
+intended seven-variable target. Its recommended pre-enumeration check
+has been added: the binomial multiplier count is tested against the
+column cap before creating a monomial tuple. Thus unusually large new
+source rings are rejected before that support allocation. This is an
+implementation safeguard, not an additional rank or certificate result.
+
 ## Saved support and next exact step
 
 A consistent rank result saves bounded compressed multiplier files and
@@ -79,11 +93,16 @@ check. Do not feed the raw census/rank record to the old dual verifier.
 Commands, scheduled serially by root:
 
 ```sh
+SW_TIMEOUT=10 SW_MEM_GB=1 swarm/sw run X29 swarm/X29/restart_macaulay.py swarm/X29/restart_macaulay_smoke.json --tag restart_macaulay_smoke --degrees 2 --rank-degree 2 > swarm/X29/runs/restart_macaulay_smoke.txt 2>&1
+SW_TIMEOUT=10 SW_MEM_GB=1 swarm/sw run X29 swarm/X29/restart_macaulay.py swarm/X29/restart_macaulay_nonunit_smoke.json --tag restart_macaulay_nonunit_smoke --degrees 2 --rank-degree 2 > swarm/X29/runs/restart_macaulay_nonunit_smoke.txt 2>&1
 SW_TIMEOUT=30 SW_MEM_GB=1 swarm/sw run X29 swarm/X29/restart_macaulay.py swarm/X29/runs/restart_cert_h0_Wm2_Q_L10.json --tag restart_h0_macaulay --degrees 7,8,9 > swarm/X29/runs/restart_h0_macaulay_census.txt 2>&1
 SW_TIMEOUT=600 SW_MEM_GB=4 swarm/sw run X29 swarm/X29/restart_macaulay.py swarm/X29/runs/restart_cert_h0_Wm2_Q_L10.json --tag restart_h0_macaulay --degrees 9 --rank-degree 9 --prime 32003 > swarm/X29/runs/restart_h0_macaulay_rank.txt 2>&1
 ```
 
-The second command first repeats the small census and refuses dense work
+The first two commands are tiny artificial checks of the consistent and
+inconsistent RREF branches. The expected positive identity is
+`y*x-(x*y-1)=1`; neither toy has research significance.
+The final command first repeats the small census and refuses dense work
 if its gate fails. No new equations, saturation or geometric assumptions
 are introduced. The original physical scope remains fixed second jet
 `(1,0,1,1,1)` with the additional **third-jet fiber W=-2**.

@@ -1,0 +1,7 @@
+{
+  "prime": 0,
+  "variables": ["x", "y"],
+  "equations": ["x^2", "x*y"],
+  "ranktwo": "1",
+  "fixture_note": "Artificial negative degree-two support test. Constant 1 is outside the displayed degree-two coefficient span."
+}

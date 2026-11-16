@@ -15,7 +15,7 @@ with chi odd and u anti-invariant under (x,y,z)->(x,-y,-z).
 **Theorem (characteristic-zero proof).** Every real second jet with s=0
 extends to a real analytic invariant vacuum germ with an affine Killing
 witness. A continuation with W!=0 exists if and only if k!=0 and
-(a!=0 or h!=r). When a!=0, W can be prescribed arbitrarily. At a=0,
+(a!=0 or h!=r). When a*k!=0, W can be prescribed arbitrarily. At a=0,
 every stage-three jet, regardless of s, has W=4k^2(h-r).
 
 Complete proof: `degenerate_analysis.md`, Lemma A and Theorem B. It uses
@@ -110,8 +110,8 @@ constant compaction gives `runs/a0_s_Q_L11_compact.json` (7variables,
 This is still a finite-field CLAIM, not a Q/R exclusion. The separate
 s=0 fiber has real analytic existence by Section1.
 
-All final experiment scopes, resource limits, and open strata will be
-collected in `result.md` when the lane ends.
+The final experiment scopes, resource limits, and open strata belong in
+`result.md`; the working evidence ledger is `restart_summary.md`.
 
 On the umbilic fixed second jet (1,0,1,1,1), the additional W=-2 fiber
 has unit L11 ideal at both primes, after exact constant-affine compaction
@@ -121,6 +121,14 @@ CLAIM only. The complementary W+2!=0 chart is explicitly localized;
 `h0_split_analysis.md` and `h0_unit_check.py` prove and independently
 audit its stage-seven reduction. No final-stage conclusion is implied
 by that lower-stage audit.
+
+The restart strengthens this same **W=-2 fiber** to a stage-ten
+finite-field CLAIM at both primes. The early-fiber exact-Q source
+`runs/restart_cert_h0_Wm2_Q_L10.json` has seven variables and twenty-two
+equations. `restart_h0_fiber.md` and `runs/restart_h0_chain_audit.json`
+check the rational affine-elimination chain and actual reduced solver
+inputs. The completed two-prime unit computations still do not prove
+emptiness over Q or R. The full umbilic second jet is not excluded.
 
 ## 5. Restart: exact representation reductions and necessary final rows
 

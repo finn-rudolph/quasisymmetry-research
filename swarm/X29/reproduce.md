@@ -94,12 +94,14 @@ SW_TIMEOUT=60 SW_MEM_GB=4 swarm/sw run X29 swarm/X29/compact_model.py swarm/X29/
 This fixed slice is (a,h,k,r,t)=(0,1,1,2,1), W=-4. The Q certificate
 does not apply to other fibers of the parameter line.
 
-## Incomplete two-parameter model
+## Historical incomplete two-parameter model
 
 The broad chart a=0,k=1,r=2,h=2+w,t=2s-2, s*w!=0 includes the umbilic
 h=0 case. Its exact-Q build saved a complete L10 model, then aborted on
 a FLINT allocation failure under4GB while buildingL11. No L11 artifact
-or exclusion follows. `polynomial_units.py` implements the explicit
+or exclusion follows from that historical Q run. The restarted F32003
+build below subsequently completed the full L11 model.
+`polynomial_units.py` implements the explicit
 complement h=w+2!=0; its inverse algebra and all308 original L7 rows
 were independently checked. Higher-stage results, if obtained, must be
 read from their own run records, not inferred from the L7 audit.
@@ -107,7 +109,7 @@ read from their own run records, not inferred from the L7 audit.
 All finite-jet statements remain distinct from analytic-field existence
 and from the repository's nonsymmetric nested-torus target.
 
-## Final bounded parameter and umbilic probes
+## Historical bounded parameter and umbilic probes
 
 The generic line a=h=k=1,r=t=s, s*W!=0 overF32003 was built with
 `parametric_model.py --free s --localize s --pars 1,1,1,1,1`.
@@ -128,7 +130,8 @@ Individual solver status and answer files determine the actual result;
 a zero wrapper exit code alone does not assert a unit ideal. Its model
 builds are bounded600s and solvers150/180s. The Q(s) experiment tests
 only the generic fiber and saves any certificate denominator exceptions.
-The entire batch must finish before the lane is closed.
+That historical batch was interrupted. The restarted experiments below
+replace its unfinished probes; a partial batch log is not a result.
 
 ## Restart reductions and bounded runs
 
@@ -160,3 +163,27 @@ Cluster inputs, checksums, expected outputs, and clean-checkout commands
 are in `cluster/README.md`. They preserve local memory/runner rules and
 make no network connection or scheduler submission. All polynomial
 coefficients are reduced explicitly before modular msolve parsing.
+
+The finished broad model is `runs/restart_a0_sw_L11.json`. The exact
+coordinate-graph removal in `restart_rank_compact.py` and scalar-span
+replacement in `restart_span.py` produce the recommended 71-equation,
+19-variable `runs/restart_a0_sw_span.json`. The generic-s span model has
+37 equations in 10 variables. Their derivations introduce no new guards;
+proofs and audit records are in the matching Markdown and run files.
+
+The smaller exact-Q umbilic model fixes the true **third-jet fiber W=-2**
+before expansion, with physical second jet (1,0,1,1,1):
+
+```sh
+SW_TIMEOUT=600 SW_MEM_GB=4 swarm/sw run X29 swarm/X29/restart_cert_h0.py --stage 11 --prime 0 --tag restart_cert_h0_Wm2_Q > swarm/X29/runs/restart_cert_h0_Wm2_Q_build.txt 2>&1
+SW_TIMEOUT=30 SW_MEM_GB=1 swarm/sw run X29 swarm/X29/restart_h0_chain_audit.py > swarm/X29/runs/restart_h0_chain_audit.txt 2>&1
+```
+
+Its L10 model is a complete stage within that L11 run. Both explicitly
+reduced finite-field solver inputs give [1]; `restart_h0_fiber.md`
+documents this claim and its limited scope. Q and modular Singular
+certificate lifts timed out without an identity. The separate bounded
+linear-algebra route, including artificial controls, resource gates,
+and degree-support interpretation, is documented in
+`restart_macaulay.md`. Read the saved outcome before inferring anything
+from the availability of those commands.

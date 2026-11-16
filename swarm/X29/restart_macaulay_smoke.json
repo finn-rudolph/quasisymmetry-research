@@ -1,0 +1,7 @@
+{
+  "prime": 0,
+  "variables": ["x", "y"],
+  "equations": ["x", "x*y-1"],
+  "ranktwo": "1",
+  "fixture_note": "Artificial degree-two identity: y*x - (x*y-1) = 1. No research significance."
+}

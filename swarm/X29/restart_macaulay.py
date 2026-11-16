@@ -38,6 +38,10 @@ def census(polys,nvars,D,max_products,max_rows,max_columns):
     for i,f in enumerate(polys):
         if not f:continue
         degree=int(f.total_degree())
+        multiplier_degree=D-degree
+        count=(comb(nvars+multiplier_degree,nvars) if multiplier_degree>=0 else 0)
+        if len(columns)+count>max_columns:
+            return dict(complete=False,stop='column cap before monomial enumeration',degree=D),None,None
         support=monomials(nvars,D-degree)
         details.append(dict(polynomial_index=i,total_degree=degree,terms=len(f),
                             multiplier_degree=D-degree,multiplier_monomials=len(support)))
