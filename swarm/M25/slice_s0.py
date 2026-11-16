@@ -13,6 +13,7 @@ ap.add_argument('--pars', default='')       # h0,a0,g0
 ap.add_argument('--timeout', type=int, default=600)
 ap.add_argument('--tag', default='s0')
 ap.add_argument('--msolve', type=int, default=1)
+ap.add_argument('--maxlevel', type=int, default=10**6)
 A = ap.parse_args()
 random.seed(A.seed)
 p = A.p
@@ -24,6 +25,7 @@ print('zero-strain slice: p=%d k0=1 h0=%d a0=%d g0=%d' % (p, h0, a0, g0), flush=
 core = ['k1', 'h1', 'g1', 'k2', 'h2', 'g2', 'k3', 'h3']
 E = Eng(p, A.L, {'k0': 1, 'h0': h0, 'a0': a0, 'g0': g0}, core, extra_vars=['tt'], verbose=True)
 E.strain_zero = True
+E.max_level = A.maxlevel
 t0 = time.time()
 for w in range(5, A.L + 1):
     E.solve_stage(w)

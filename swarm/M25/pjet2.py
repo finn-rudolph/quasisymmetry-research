@@ -1,11 +1,12 @@
 """M25: parametric version of the pointwise engine (pjet.Eng).
 
 Some low jets are PARAMETERS (ring variables that are never solved for).  Pivots of the linear solves may then be
-polynomials in the parameters; they are accepted when they are, up to a constant, products of a fixed list of
-"unit" polynomials f_1, ..., f_r (the guards of the branch).  Inverses are represented by extra ring variables
-z_j = 1/f_j; elements are polynomials in (jets, z) taken modulo the relations z_j f_j - 1, normal form by division
-(the relations form a Groebner basis: leading monomials z_j * lm(f_j) are pairwise coprime).
-All results are therefore valid on the open set {f_1 ... f_r != 0}, and nothing is divided by anything else.
+polynomials; they are accepted when they are, up to a constant, products of a fixed list of "unit" polynomials
+phi_1, ..., phi_r (the guards of the branch).  Inverses are represented by formal ring variables z_j standing for
+1/phi_j: a ring element is a sum of terms with denominators prod phi_j^(e_j), encoded by the exponents of the z_j.
+No relation is ever applied inside the arithmetic; canon() brings an element to the form N * z^E with a z-free
+numerator N not divisible by any phi_j with E_j > 0 (exact divisions only).  Results are valid on the open set
+{phi_1 ... phi_r != 0}, and nothing else is ever divided by.
 """
 import time
 from pjet import *
@@ -13,92 +14,103 @@ from pjet import *
 
 class Eng2(Eng):
     def __init__(self, p, Lmax, numeric, params, core, units, extra_vars=(), verbose=False):
-        """units: list of (zname, function gens -> polynomial f)  (f must only involve parameters)"""
+        """units: list of (zname, function (gens, eng) -> polynomial phi)"""
         znames = [z for z, f in units]
-        Eng.__init__(self, p, Lmax, numeric, list(params) + list(core), extra_vars=list(znames) + list(extra_vars), verbose=verbose)
+        Eng.__init__(self, p, Lmax, numeric, list(params) + list(core), extra_vars=list(extra_vars) + list(znames), verbose=verbose)
         self.params = list(params)
         self.core = list(core)
         self.units = []
         for z, fn in units:
-            f = fn(self.gen, self)
-            self.units.append((z, f, self.gen[z] * f - 1))
-        self.zidx = [self.ix[z] for z, f, r in self.units]
+            self.units.append((z, fn(self.gen, self)))
+        self.zidx = [self.ix[z] for z, f in self.units]
         self.guard_log = []
 
-    # ---- normal form modulo z_j f_j = 1 ----
-    def nf(self, f):
+    # ---- canonical form N * z^E ----
+    def canon(self, f):
+        nz = len(self.zidx)
         if f.is_zero():
-            return f
+            return f, tuple([0] * nz)
         dg = f.degrees()
         if all(dg[i] == 0 for i in self.zidx):
-            return f
-        changed = True
-        while changed:
-            changed = False
-            for (z, fj, rel), iz in zip(self.units, self.zidx):
-                if f.is_zero():
-                    return f
-                if f.degrees()[iz] == 0:
-                    continue
-                q, r = divmod(f, rel)
-                if not q.is_zero():
-                    f = r
-                    changed = True
-        return f
+            return f, tuple([0] * nz)
+        groups = {}
+        zi = self.zidx
+        for m, c in f.to_dict().items():
+            e = tuple(m[i] for i in zi)
+            mm = list(m)
+            for i in zi:
+                mm[i] = 0
+            groups.setdefault(e, {})[tuple(mm)] = c
+        E = [max(e[j] for e in groups) for j in range(nz)]
+        N = self.zero
+        for e, dd in groups.items():
+            t = self.ctx.from_dict(dd)
+            for j in range(nz):
+                if E[j] - e[j]:
+                    t = t * self.units[j][1] ** (E[j] - e[j])
+            N = N + t
+        if N.is_zero():
+            return N, tuple([0] * nz)
+        for j in range(nz):
+            phi = self.units[j][1]
+            while E[j] > 0:
+                q, r = divmod(N, phi)
+                if r.is_zero():
+                    N = q; E[j] -= 1
+                else:
+                    break
+        return N, tuple(E)
+
+    def topoly(self, N, E):
+        if N.is_zero():
+            return N
+        for j, e in enumerate(E):
+            if e:
+                N = N * self.gen[self.units[j][0]] ** e
+        return N
+
+    def cnf(self, f):
+        return self.topoly(*self.canon(f))
 
     def unit_inverse(self, cf):
-        """inverse of cf modulo the relations if cf is a constant times a product of units and z's, else None"""
-        cf = self.nf(cf)
-        if cf.is_zero():
+        """inverse of cf if cf = const * (product of units) / (product of units), else None"""
+        N, E = self.canon(cf)
+        if N.is_zero():
             return None
         inv = self.one
-        # strip z-content
-        tc = cf.term_content()
-        mon = list(tc.monoms()[0])
-        for (z, fj, rel), iz in zip(self.units, self.zidx):
-            e = mon[iz]
+        for j, e in enumerate(E):
             if e:
-                cf = cf / self.gen[z] ** e
-                inv = inv * fj ** e
-        # trial division by the unit polynomials
-        for (z, fj, rel), iz in zip(self.units, self.zidx):
-            while True:
-                if cf.is_constant():
-                    break
-                q, r = divmod(cf, fj)
+                inv = inv * self.units[j][1] ** e
+        for j in range(len(self.units)):
+            phi = self.units[j][1]
+            while not N.is_constant():
+                q, r = divmod(N, phi)
                 if r.is_zero():
-                    cf = q
-                    inv = inv * self.gen[z]
+                    N = q
+                    inv = inv * self.gen[self.units[j][0]]
                 else:
                     break
-        if not cf.is_constant():
+        if not N.is_constant():
             return None
-        c = self.cval(cf)
-        return self.nf(inv * pow(c, -1, self.p))
+        return inv * pow(self.cval(N), -1, self.p)
 
-    def clear_z(self, f):
-        """z-free numerator of f (multiply by powers of the units), then divide out unit factors and content"""
-        f = self.nf(f)
-        if f.is_zero():
-            return f
-        for (z, fj, rel), iz in zip(self.units, self.zidx):
-            e = f.degrees()[iz]
-            if e:
-                f = self.nf(f * fj ** e)
-                assert f.degrees()[iz] == 0, 'z not cleared'
-        for (z, fj, rel), iz in zip(self.units, self.zidx):
-            while not f.is_zero() and not f.is_constant():
-                q, r = divmod(f, fj)
-                if r.is_zero():
-                    f = q
-                else:
-                    break
-        return f
+    def numerator(self, f, strip=True):
+        """z-free numerator of f; with strip: unit factors divided out"""
+        N, E = self.canon(f)
+        if strip and not N.is_zero():
+            for j in range(len(self.units)):
+                phi = self.units[j][1]
+                while not N.is_constant():
+                    q, r = divmod(N, phi)
+                    if r.is_zero():
+                        N = q
+                    else:
+                        break
+        return N
 
     # ---- overrides ----
     def linear_solve(self, eqs, unknowns):
-        p = self.p
-        eqs = [self.nf(f) for f in eqs]
+        eqs = [self.cnf(f) for f in eqs]
         eqs = [f for f in eqs if not f.is_zero()]
         solved = {}
         remaining = list(unknowns)
@@ -120,37 +132,36 @@ class Eng2(Eng):
                     if best is None or len(f) < len(eqs[best[0]]):
                         best = (r, cf, inv)
                 if best is None:
-                    # diagnostic: a pivot that depends on parameters only but is not a product of the declared units
                     for r, f in enumerate(eqs):
                         if f.is_zero() or f.degrees()[iu] != 1:
                             continue
-                        cf = self.clear_z(f.derivative(iu))
-                        dg = cf.degrees()
-                        if all(dg[self.ix[n]] == 0 for n in self.names if n not in self.params):
-                            fac = cf.factor()
-                            msg = 'non-unit parameter pivot for %s: %s' % (u, [str(q) for q, e in fac[1]])
-                            if msg not in self.guard_log:
-                                self.guard_log.append(msg)
-                                if self.verbose:
-                                    print('   [pivot] ' + msg, flush=True)
-                            break
+                        cf = self.numerator(f.derivative(iu))
+                        if cf.is_zero():
+                            continue
+                        fac = cf.factor()
+                        msg = 'non-unit pivot for %s: %s' % (u, [(str(q) if len(q) < 12 else '%d terms in %s' % (len(q), [n for n, dd in zip(self.names, q.degrees()) if dd])) for q, e in fac[1]])
+                        if msg not in self.guard_log:
+                            self.guard_log.append(msg)
+                            if self.verbose:
+                                print('   [pivot] ' + msg, flush=True)
+                        break
                     continue
                 r, cf, inv = best
                 f = eqs[r]
-                expr = self.nf((self.gen[u] * cf - f) * inv)
+                expr = self.cnf((self.gen[u] * cf - f) * inv)
                 imgs = list(self.ctx.gens()); imgs[iu] = expr
                 neweqs = []
                 for r2, f2 in enumerate(eqs):
                     if r2 == r or f2.is_zero():
                         continue
                     if f2.degrees()[iu] > 0:
-                        f2 = self.nf(f2.compose(*imgs))
+                        f2 = self.cnf(f2.compose(*imgs))
                     if not f2.is_zero():
                         neweqs.append(f2)
                 eqs = neweqs
                 for n2 in list(solved):
                     if solved[n2].degrees()[iu] > 0:
-                        solved[n2] = self.nf(solved[n2].compose(*imgs))
+                        solved[n2] = self.cnf(solved[n2].compose(*imgs))
                 solved[u] = expr
                 remaining.remove(u)
                 progress = True
@@ -162,11 +173,11 @@ class Eng2(Eng):
         ii = self.ix[name]
         for n, v in list(self.val.items()):
             if not v.is_zero() and v.degrees()[ii] > 0:
-                self.val[n] = self.nf(v.compose(*imgs))
+                self.val[n] = self.cnf(v.compose(*imgs))
         newc = []
         for st, f in self.conditions:
             if not f.is_zero() and f.degrees()[ii] > 0:
-                f = self.nf(f.compose(*imgs))
+                f = self.cnf(f.compose(*imgs))
             if not f.is_zero():
                 newc.append((st, f))
         self.conditions = newc
@@ -189,7 +200,7 @@ class Eng2(Eng):
                         cf = f.derivative(iu)
                         inv = self.unit_inverse(cf)
                         if inv is not None:
-                            expr = self.nf((self.gen[n] * cf - f) * inv)
+                            expr = self.cnf((self.gen[n] * cf - f) * inv)
                             if n in self.pending:
                                 self.pending.remove(n)
                             if n in self.core:
@@ -203,10 +214,10 @@ class Eng2(Eng):
         return elim
 
     def clean_conditions(self):
-        """z-free, unit-free numerators; proportional duplicates removed"""
+        """z-free, unit-free numerators; proportional duplicates removed (the stored conditions are replaced)"""
         seen = set(); out = []
         for st, f in self.conditions:
-            f = self.clear_z(f)
+            f = self.numerator(f)
             if f.is_zero():
                 continue
             f = f * pow(int(f.leading_coefficient()), -1, self.p)

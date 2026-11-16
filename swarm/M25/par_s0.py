@@ -48,8 +48,8 @@ kx = E.taylor('k%d', 3); hx = E.taylor('h%d', 3); gx = E.taylor('g%d', 2)
 ax = E.a_series_zero_strain(kx, hx, gx, 2)
 a_0, a_1, a_2 = ax[0], ax[1], ax[2] * 2
 k_0, k_1, h_0, h_1 = E.val['k0'], E.val['k1'], E.val['h0'], E.val['h1']
-Ure = E.clear_z(a_1 * h_0 * (-2) + (k_0 * k_0 - h_0 * h_0 - k_1) + (k_0 * h_0 * 2 - h_1) * a_0)
-Uim = E.clear_z(-a_2 + a_1 * k_0 * 2 + (k_0 * h_0 * 2 - h_1) - (k_0 * k_0 - h_0 * h_0 - k_1) * a_0)
+Ure = E.numerator(a_1 * h_0 * (-2) + (k_0 * k_0 - h_0 * h_0 - k_1) + (k_0 * h_0 * 2 - h_1) * a_0)
+Uim = E.numerator(-a_2 + a_1 * k_0 * 2 + (k_0 * h_0 * 2 - h_1) - (k_0 * k_0 - h_0 * h_0 - k_1) * a_0)
 print('targets: U_re terms', len(Ure), 'U_im terms', len(Uim), flush=True)
 if A.msolve:
     tt = E.gen['tt']
@@ -57,7 +57,7 @@ if A.msolve:
     extra = []
     if A.guard:
         prod = E.one
-        for z, fj, rel in E.units:
+        for z, fj in E.units:
             prod = prod * fj
         extra = [prod * E.gen['gd'] - 1]
     for nm, U in (('U_re', Ure), ('U_im', Uim)):

@@ -65,6 +65,7 @@ class Eng:
         self.conditions = []        # (stage, poly)
         self.verbose = verbose
         self.inv = {}
+        self.max_level = 10**6      # use only the normal levels p + q <= max_level of T and D
         self.strain_zero = False    # if True: a(x) is the solution of 2k a' = -2k'a - 4kh + 4(k^2+h^2)a + (1+a^2)g  (s = 0 on l)
 
     def c(self, v):
@@ -286,7 +287,7 @@ class Eng:
             ser, N = res[nm]
             assert N == w - 4, (N, w)
             for (i, p, q), v in sorted(ser.items()):
-                if i + p + q == w - 4:
+                if i + p + q == w - 4 and p + q <= self.max_level:
                     eqs.append(('%s[%d,%d,%d]' % (nm, i, p, q), v))
         return eqs, res
 
