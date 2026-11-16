@@ -1,0 +1,10 @@
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 43, "seconds": 0.00460362434387207}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 168, "seconds": 0.0065882205963134766}
+{"level": 5, "compatibility_only": false, "equations": 2, "active": 5, "substitutions": 1, "max_degree": 3, "terms": 18, "Xterms": 886, "seconds": 0.025161266326904297}
+{"level": 6, "compatibility_only": false, "equations": 6, "active": 7, "substitutions": 1, "max_degree": 5, "terms": 118, "Xterms": 3808, "seconds": 0.04737973213195801}
+{"level": 7, "compatibility_only": false, "equations": 17, "active": 11, "substitutions": 2, "max_degree": 7, "terms": 1171, "Xterms": 15076, "seconds": 0.1654224395751953}
+{"level": 8, "compatibility_only": false, "equations": 29, "active": 13, "substitutions": 2, "max_degree": 9, "terms": 4685, "Xterms": 47112, "seconds": 0.5577752590179443}
+{"level": 9, "compatibility_only": true, "equations": 52, "active": 17, "substitutions": 3, "max_degree": 11, "terms": 20536, "Xterms": 47, "seconds": 1.6922070980072021}
+SAVED swarm/M24/runs/hsw_p0_L9.json equations 52 active ['h', 's', 'omega', 'k3v1', 'k3v2', 'k3v3', 'k4v1', 'k4v2', 'k4v4', 'k5v1', 'k5v2', 'k5v4', 'k6v1', 'k6v2', 'k6v5', 'k7v2', 'k7v5'] total terms 20536 max degree 11 seconds 3.6
+chi_xxy = -h^2 + 2*h*s + 2*h*omega + 3*h - s - omega + 2*k3v3
+chi_xxz = h^2 - h + s + omega + 2
