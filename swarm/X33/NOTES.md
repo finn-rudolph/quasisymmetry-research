@@ -182,3 +182,20 @@ and the requested referee sections. No new existence or exclusion claim yet.
   `runs/localized_full_p32003.txt`; no solver launched for it yet.
 - A bounded F4 stage9 dimension probe on k3=0 timedout30s as well (degree17),
   no dimension inference. No further undirected stage9 basis runs planned.
+
+## Round 8: bounded full-branch generation and handoff
+
+- The full nonzeroL export stopped at the300s limit (exit124), after exact
+  stage9 rank6 elimination: pivot28405*ell,14eq/70241terms. Its ordinary
+  stage9 reconstruction had6488430terms. No stage10 model was produced;
+  completed checkpoints are stages6,7,8. This is a resource limit, not an
+  inconsistency or dimension result. The process has ended.
+- Independent audit in `localized_audit.md` proves compose/remainder
+  normalization preserves the Laurent quotient. jq/diff confirms identical
+  stage8 equations, active coordinates and W in the original, fast, and
+  full-run implementations.
+- `cluster/generate_reduced.py` and `cluster/README_reduced.md` package both
+  complementary branches at both primes, reject partial/unsafe pivot stops,
+  preserve branch scope and produce hashed bounded solver input streams.
+- Next bounded run: full zeroL package,300s/4GB, log
+  `runs/reduced_zero_local_p32003.txt`. Generic package stage8 smoke follows.

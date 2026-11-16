@@ -1,0 +1,19 @@
+LOCALIZED_CHART_IDENTITY_PASS zero 32003
+{"phase": "raw", "level": 6, "equations": 6, "terms": 440, "seconds": 0.04}
+{"level": 6, "final": false, "equations": 1, "active": 13, "substitutions": 5, "max_degree": 3, "terms": 59, "Xterms": 11768, "seconds": 0.116}
+{"phase": "localized_compress", "variables": 81}
+EXPORTED /home/d92/Code/mhd/swarm/X33/runs/reduced_zero_local_p32003_L6.json
+{"phase": "raw", "level": 7, "equations": 11, "terms": 3246, "seconds": 0.11}
+{"level": 7, "final": false, "equations": 5, "active": 23, "substitutions": 6, "max_degree": 4, "terms": 1236, "Xterms": 70891, "seconds": 0.555}
+{"phase": "localized_compress", "variables": 75}
+EXPORTED /home/d92/Code/mhd/swarm/X33/runs/reduced_zero_local_p32003_L7.json
+{"phase": "raw", "level": 8, "equations": 20, "terms": 18868, "seconds": 0.42}
+{"level": 8, "final": false, "equations": 13, "active": 30, "substitutions": 8, "max_degree": 5, "terms": 9993, "Xterms": 346626, "seconds": 3.371}
+{"phase": "verified_local_pivot", "stage": 8, "rank": 5, "unit": {"constant": "17521", "ell_power": 0}, "selected_rows": [5, 6, 7, 8, 9], "selected_variables": ["k6_0", "k6_1", "k6_2", "k6_3", "k6_4"]}
+{"phase": "second_transfer_eliminated", "stage": 8, "source_level": 6, "rank": 5, "matrix_shape": [7, 7], "selected_rows": [5, 6, 7, 8, 9], "selected_variables": ["k6_0", "k6_1", "k6_2", "k6_3", "k6_4"], "surviving_group": ["k6_5", "k6_11"], "determinant": "17521", "unit": {"constant": "17521", "ell_power": 0}, "adjugate_identity_verified": true, "selected_equations_verified": true, "equations_after_elimination": 8, "terms_after_elimination": 4399, "seconds": 0.698}
+{"phase": "localized_compress", "variables": 62}
+EXPORTED /home/d92/Code/mhd/swarm/X33/runs/reduced_zero_local_p32003_L8.json
+{"phase": "raw", "level": 9, "equations": 29, "terms": 153304, "seconds": 2.97}
+{"level": 9, "final": false, "equations": 21, "active": 31, "substitutions": 9, "max_degree": 8, "terms": 78804, "Xterms": 2520959, "seconds": 30.436}
+{"phase": "verified_local_pivot", "stage": 9, "rank": 5, "unit": {"constant": "2589", "ell_power": 0}, "selected_rows": [8, 9, 10, 11, 12], "selected_variables": ["k7_0", "k7_1", "k7_2", "k7_3", "k7_4"]}
+{"phase": "second_transfer_eliminated", "stage": 9, "source_level": 7, "rank": 5, "matrix_shape": [9, 6], "selected_rows": [8, 9, 10, 11, 12], "selected_variables": ["k7_0", "k7_1", "k7_2", "k7_3", "k7_4"], "surviving_group": ["k7_5"], "determinant": "2589", "unit": {"constant": "2589", "ell_power": 0}, "adjugate_identity_verified": true, "selected_equations_verified": true, "equations_after_elimination": 16, "terms_after_elimination": 45566, "seconds": 5.382}

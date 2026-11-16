@@ -58,6 +58,24 @@ is also derived there. It is not asserted as a universal formula at other
 second jets or levels. This theorem is **n=6 only**. It says nothing by
 itself about the stage10 high-matrix rank or later survival of the new mode.
 
+An independent direct calculation now proves the **same pointwise ranks at
+n=6,7,8**, all the second-transfer levels needed through stage10. The full
+proof is `direct_transfer_theorem.md`: each matrix has a constant pressure
+kernel, a six-minor equal to a nonzero constant times L, two independent
+constant kernels on L=0, and a five-minor that is a nonzero constant there.
+All210 affine-basis evaluations against the complete nonlinear equations
+passed over Q, certifying the linearized operator identities by the proved
+affine third-jet degree bound. There is still no assertion for arbitrary n.
+
+Consequently the entire W-guarded problem splits exactly into two smaller
+presentations: **27 rational equations in25 physical variables on LW!=0**,
+and **30 polynomial equations in27 variables on L=0,W!=0**. Inverse guards
+add one variable and equation each. These are presentation counts, not
+dimensions or independence claims; both branches must be decided for a
+full fixed-second-jet exclusion. The proofs and count bookkeeping are in
+Sections5--6 of `direct_transfer_theorem.md`. The full stage10 finite-type
+minor has not been assumed nonzero in either branch.
+
 ## 3. The divisor meets real earlier-compatible finite data
 
 The third-chart slice a=42,b=0 with the other seven k3 parameters zero has

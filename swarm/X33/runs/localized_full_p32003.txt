@@ -11,3 +11,10 @@ EXPORTED /home/d92/Code/mhd/swarm/X33/runs/localized_full_p32003_L7.json
 {"level": 8, "final": false, "equations": 13, "active": 31, "substitutions": 8, "max_degree": 5, "terms": 17047, "Xterms": 581469, "seconds": 6.627}
 {"phase": "verified_local_pivot", "stage": 8, "rank": 6, "unit": {"constant": "19099", "ell_power": 1}, "selected_rows": [5, 6, 7, 8, 9, 10], "selected_variables": ["k6_0", "k6_1", "k6_2", "k6_3", "k6_4", "k6_5"]}
 {"phase": "second_transfer_eliminated", "stage": 8, "source_level": 6, "rank": 6, "matrix_shape": [7, 7], "selected_rows": [5, 6, 7, 8, 9, 10], "selected_variables": ["k6_0", "k6_1", "k6_2", "k6_3", "k6_4", "k6_5"], "surviving_group": ["k6_11"], "determinant": "19099*ell", "unit": {"constant": "19099", "ell_power": 1}, "adjugate_identity_verified": true, "selected_equations_verified": true, "equations_after_elimination": 7, "terms_after_elimination": 5509, "seconds": 2.078}
+{"phase": "localized_compress", "variables": 63}
+EXPORTED /home/d92/Code/mhd/swarm/X33/runs/localized_full_p32003_L8.json
+{"phase": "raw", "level": 9, "equations": 28, "terms": 406446, "seconds": 19.35}
+{"level": 9, "final": false, "equations": 20, "active": 32, "substitutions": 9, "max_degree": 8, "terms": 205373, "Xterms": 6488430, "seconds": 101.636}
+{"phase": "verified_local_pivot", "stage": 9, "rank": 6, "unit": {"constant": "28405", "ell_power": 1}, "selected_rows": [7, 8, 9, 10, 11, 13], "selected_variables": ["k7_0", "k7_1", "k7_2", "k7_3", "k7_4", "k7_5"]}
+{"phase": "second_transfer_eliminated", "stage": 9, "source_level": 7, "rank": 6, "matrix_shape": [9, 6], "selected_rows": [7, 8, 9, 10, 11, 13], "selected_variables": ["k7_0", "k7_1", "k7_2", "k7_3", "k7_4", "k7_5"], "surviving_group": [], "determinant": "28405*ell", "unit": {"constant": "28405", "ell_power": 1}, "adjugate_identity_verified": true, "selected_equations_verified": true, "equations_after_elimination": 14, "terms_after_elimination": 70241, "seconds": 20.193}
+[sw] stopped after 300s (prefix the command with SW_TIMEOUT=<seconds> for a longer limit)
