@@ -336,3 +336,12 @@ The complementW+2!=0 was interrupted in the oldsession; restarted
 p32003 run timedout180s. Thus fullumbilicslice exclusion is NOT established.
 The referee's unqualified wording must not be used; result will explicitly
 correct it. This does not affect the exactQfixeda0 theorem or s0 witnesses.
+
+Broad a0(s,w) compact build reached fullL10 and SAVED its exact
+checkpoint under4GB:40residuals,18active,158271terms,3,353,113Xterms;
+297.1s L10 (priorQ566s). Current session27980 now buildingL11 with
+40ringvariables. Stage10 checkpoint restart_a0_sw_L10.checkpoint.json
+permits final-only natural20-row fallback iffullcokernel still too large.
+Helper is preparing bounded post-export constant-rowspace compaction:
+original span_reduce cap12000 suppresses row reductions for largefinal
+models even though numberofrows remains modest. No result claimed yet.

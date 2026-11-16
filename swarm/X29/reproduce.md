@@ -129,3 +129,34 @@ a zero wrapper exit code alone does not assert a unit ideal. Its model
 builds are bounded600s and solvers150/180s. The Q(s) experiment tests
 only the generic fiber and saves any certificate denominator exceptions.
 The entire batch must finish before the lane is closed.
+
+## Restart reductions and bounded runs
+
+The independently audited preprojection/context/checkpoint implementation
+is `restart_compact.py`. Current finished generic-line export is
+`runs/restart_generic_s_L11.json`, with every referenced equation chunk.
+It retains a=h=k=1,r=t=s,sW!=0 over F32003. Its msolve run crashed
+natively (rc-11), so the completed model is not an exclusion result.
+
+    SW_TIMEOUT=30 SW_MEM_GB=1 swarm/sw run X29 swarm/X29/restart_audit.py > swarm/X29/runs/restart_audit.txt 2>&1
+    SW_TIMEOUT=900 SW_MEM_GB=4 swarm/sw run X29 swarm/X29/restart_compact.py --stage 11 --pars 1,1,1,1,1 --free s --localize s --prime 32003 --checkpoint-from 9 --tag restart_generic_s > swarm/X29/runs/restart_generic_s_build.txt 2>&1
+
+Broad a=0 plane (h=2+w,r=2,k=1,t=2s-2), preserving h=0 at w=-2:
+
+    SW_TIMEOUT=1200 SW_MEM_GB=4 swarm/sw run X29 swarm/X29/restart_compact.py --stage 11 --pars 0,1,1,2,1 --free s,w --localize s,w --relations 'h=2+w;omega=2-s' --prime 32003 --checkpoint-from 9 --tag restart_a0_sw > swarm/X29/runs/restart_a0_sw_build.txt 2>&1
+
+Each final conclusion must be read from the run status, not the presence
+of this command. Exact nonfinal L9/L10 checkpoints can be resumed with
+`--resume PATH --tag NEWTAG`, and `restart_genuine.py` offers a smaller
+NECESSARY-ONLY final compatibility system. All commands remain serial.
+
+`restart_cert_generic.py` removes known inverse variables for the saved
+a0_s line over Q(s), with exact Laurent pullback checks. The bounded
+Q(s) slimgb call timed out180s. `restart_cert_line_plan.md` describes the
+whole-line rational certificate route; its first modular lift timed out60s
+without an identity. Neither result implies mathematical nonexistence.
+
+Cluster inputs, checksums, expected outputs, and clean-checkout commands
+are in `cluster/README.md`. They preserve local memory/runner rules and
+make no network connection or scheduler submission. All polynomial
+coefficients are reduced explicitly before modular msolve parsing.

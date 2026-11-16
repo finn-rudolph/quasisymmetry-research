@@ -121,3 +121,38 @@ CLAIM only. The complementary W+2!=0 chart is explicitly localized;
 `h0_split_analysis.md` and `h0_unit_check.py` prove and independently
 audit its stage-seven reduction. No final-stage conclusion is implied
 by that lower-stage audit.
+
+## 5. Restart: exact representation reductions and necessary final rows
+
+The preprojected/dynamic-context exporter changes representation only.
+`restart_reduction.md` proves that scalar symbol row combinations can
+be applied to the bilinear coefficient dictionary before polynomial
+evaluation, and that deleting variables absent from every reconstructed
+coefficient and residual preserves the polynomial system. Protected low
+coordinates and units are retained; later kernel coordinates are restored
+in their original order. Exact checkpoints preserve the field, parameters,
+guards, reconstructed jet and residuals. Independent checks in
+`restart_audit.py` verify all196 original unfiltered stage-six equations
+over Q and equality of the original/compacted/resumed stage-seven cores.
+These are exporter/equivalence results, not exclusions of parameter loci.
+
+`restart_genuine.md` proves a separate **necessary-condition lemma**:
+with B0=e_z, harmonic chi, e_dot=u.grad chi-1 and e_br=[u,grad chi],
+every invariant stage-L completion annihilates the odd degree-(L-4)
+coefficients of Delta(partial_z e_dot+e_br,z). The level-L unknowns cancel
+identically: their contribution is 2(u0.grad)partial_z Delta chi_L=0.
+At L11 there are20 such coefficients. No rank or strain hypothesis is
+needed. `restart_genuine.py --audit` checks the literal operator-times-
+symbol product exactly over Q. Its exported models are explicitly marked
+NECESSARY ONLY: a unit ideal excludes completion; a nonunit ideal alone
+does not construct a completed jet.
+
+## 6. Umbilic scope correction
+
+The finite-field exclusion reported in Section4 for (1,0,1,1,1) is
+restricted to **W=-2**. The complementary W*(W+2)!=0 model has not been
+decided. Its old solve was interrupted, and the restarted p32003 solve
+timed out after180seconds. The unqualified umbilic wording in the
+orchestrator's pre-restart X29 referee summary is therefore too strong;
+a correction was posted on the bulletin. No full umbilic exclusion is
+used in this lane's conclusions.
