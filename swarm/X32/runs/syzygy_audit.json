@@ -1,0 +1,86 @@
+{
+  "exact_Q_chart": [
+    {
+      "stage": 3,
+      "full_original_rows": 30,
+      "all_identically_zero": true,
+      "field": "Q"
+    },
+    {
+      "stage": 4,
+      "full_original_rows": 70,
+      "all_identically_zero": true,
+      "field": "Q"
+    },
+    {
+      "stage": 5,
+      "full_original_rows": 135,
+      "all_identically_zero": true,
+      "field": "Q"
+    },
+    {
+      "stage": 6,
+      "full_original_rows": 231,
+      "all_identically_zero": true,
+      "field": "Q"
+    }
+  ],
+  "off_shell_scalar_checks": [
+    {
+      "stage": 8,
+      "prime": 32003,
+      "trial": 0,
+      "arbitrary_invariant_off_shell": true,
+      "identity_through_degree": 5,
+      "identity_passed": true,
+      "reconstructed_E1z_coefficients": 56,
+      "reconstruction_through_degree": 6,
+      "reconstruction_passed": true
+    },
+    {
+      "stage": 8,
+      "prime": 32003,
+      "trial": 1,
+      "arbitrary_invariant_off_shell": true,
+      "identity_through_degree": 5,
+      "identity_passed": true,
+      "reconstructed_E1z_coefficients": 56,
+      "reconstruction_through_degree": 6,
+      "reconstruction_passed": true
+    },
+    {
+      "stage": 8,
+      "prime": 32009,
+      "trial": 0,
+      "arbitrary_invariant_off_shell": true,
+      "identity_through_degree": 5,
+      "identity_passed": true,
+      "reconstructed_E1z_coefficients": 56,
+      "reconstruction_through_degree": 6,
+      "reconstruction_passed": true
+    },
+    {
+      "stage": 8,
+      "prime": 32009,
+      "trial": 1,
+      "arbitrary_invariant_off_shell": true,
+      "identity_through_degree": 5,
+      "identity_passed": true,
+      "reconstructed_E1z_coefficients": 56,
+      "reconstruction_through_degree": 6,
+      "reconstruction_passed": true
+    }
+  ],
+  "stage12_symbol": {
+    "level": 12,
+    "full_invariant_rows": 204,
+    "kept_rows": 174,
+    "removed_automatic_rows": 30,
+    "all_invariant_columns": 165,
+    "rank": 154,
+    "kernel": 11,
+    "genuine_cokernel": 20,
+    "full_and_reduced_rank_agree": true
+  },
+  "seconds": 0.20251556400035042
+}

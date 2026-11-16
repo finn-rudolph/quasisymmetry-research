@@ -1,0 +1,9 @@
+Z2_PASS
+{"level": 3, "final": false, "rows": 10, "cols": 16, "symbol_rank": 10, "kernel": 6, "equations": 0, "substitutions": 0, "active": 0, "context": 7, "terms": 0, "Xterms": 43, "maxdegree": 0, "seconds": 0.0014085769653320312}
+EXPORTED swarm/X32/runs/rline_p0_L3.json
+{"level": 4, "final": false, "rows": 20, "cols": 25, "symbol_rank": 18, "kernel": 7, "equations": 0, "substitutions": 0, "active": 0, "context": 14, "terms": 0, "Xterms": 174, "maxdegree": 0, "seconds": 0.002917766571044922}
+EXPORTED swarm/X32/runs/rline_p0_L4.json
+{"level": 5, "final": false, "rows": 32, "cols": 35, "symbol_rank": 28, "kernel": 7, "equations": 1, "substitutions": 1, "active": 8, "context": 20, "terms": 19, "Xterms": 933, "maxdegree": 3, "seconds": 0.01366424560546875}
+EXPORTED swarm/X32/runs/rline_p0_L5.json
+{"level": 6, "final": false, "rows": 48, "cols": 48, "symbol_rank": 40, "kernel": 8, "equations": 2, "substitutions": 1, "active": 14, "context": 27, "terms": 79, "Xterms": 4732, "maxdegree": 4, "seconds": 0.05800318717956543}
+EXPORTED swarm/X32/runs/rline_p0_L6.json

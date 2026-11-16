@@ -1,7 +1,8 @@
 """Exact invariant pressure jets. All writes X32; run via swarm/sw run X32.
 Uses cleared M19 rows and complete constant top symbol, no variable pivots.
 """
-import argparse, gzip, json, sys, time
+import argparse, gzip, json, sys, time, resource
+resource.setrlimit(resource.RLIMIT_CORE,(0,0))
 from fractions import Fraction
 from pathlib import Path
 import numpy as np
@@ -140,6 +141,7 @@ class MHSModel:
             for j,n in zip(free,self.knames[lev]):self.X[ci[j]]=self.ctx.gen(self.names.index(n))
             for i,j in enumerate(piv):self.X[ci[j]]=-transformed[i]-sum((self.scalar(M[i,k])*self.X[ci[k]] for k in free if M[i,k]),z)
             self.eqs+=transformed[rank:]
+        del base, transformed
         if final:self.X=[v if self.S.collev[j]<=3 else z for j,v in enumerate(self.X)]
         n=self.eliminate(lev)
         if final:self.X=[v if self.S.collev[j]<=3 else z for j,v in enumerate(self.X)]
@@ -170,6 +172,8 @@ class MHSModel:
         meta=dict(stage=self.stats[-1]['level'],target=self.L,pars=self.pars,free=self.free,prime=self.prime,
                   variables=names,equation_count=len(eqs),stats=self.stats,pivots=self.pivots,history=self.history,
                   input_parts=chunks,coverage='All invariant higher jet/profile coefficients free; constant pivots only; no rank-two guard imposed.')
+        meta['jet_snapshot_scope']=('Final compatibility-only model: saved X entries above level3 are placeholders, not zero constraints; low entries recover the guards. All higher coordinates in the equations remain free.'
+            if self.stats[-1]['final'] else 'Full reconstructed jet through the listed stage; entries at future uncomputed stages are placeholders.')
         Path(stem+'.json').write_text(json.dumps(meta,indent=2)+'\n')
         if savejet:
             # Stream the same JSON format: avoid a second whole-jet string

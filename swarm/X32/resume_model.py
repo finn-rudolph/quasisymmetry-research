@@ -9,6 +9,8 @@ from reduced_model import ReducedModel
 ap=argparse.ArgumentParser();ap.add_argument('model',type=Path);ap.add_argument('--tag',required=True)
 ap.add_argument('--reduce',action='store_true');ap.add_argument('--stop-terms',type=int,default=10000000)
 a=ap.parse_args();meta=json.loads(a.model.read_text());assert not meta['stats'][-1]['final']
+assert not meta.get('checkpoint_status'), 'This snapshot is explicitly marked incomplete; do not restore partial chunks.'
+assert not meta.get('shift_rank_chart'), 'The shifted unit ring requires a dedicated restorer.'
 base=a.model.with_suffix('');paths=sorted(base.parent.glob(base.name+'.jet*.json.gz'),key=lambda p:int(re.search(r'\.jet(\d+)\.',p.name)[1]))
 assert paths
 raw=''.join(gzip.open(p,'rt').read() for p in paths);jet=json.loads(raw);del raw

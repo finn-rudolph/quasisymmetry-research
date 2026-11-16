@@ -451,5 +451,6 @@
     "swarm/X32/runs/beta0_complete_p32003_L12.ms.part19",
     "swarm/X32/runs/beta0_complete_p32003_L12.ms.part20"
   ],
-  "coverage": "All invariant higher jet/profile coefficients free; constant pivots only; no rank-two guard imposed."
+  "coverage": "All invariant higher jet/profile coefficients free; constant pivots only; no rank-two guard imposed.",
+  "jet_snapshot_scope": "Final compatibility-only model: saved X entries above level3 are placeholders, not zero constraints; low entries recover guards. All higher coordinates in the equations remain free."
 }

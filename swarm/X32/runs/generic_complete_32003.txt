@@ -1,1 +1,6 @@
 RESTORED {"source": "swarm/X32/runs/generic_p32003_L10.json", "stage": 10, "target": 12, "coefficients": 1569, "terms": 2528047}
+{"level": 11, "final": false, "rows": 170, "cols": 140, "symbol_rank": 130, "kernel": 10, "equations": 47, "substitutions": 7, "active": 26, "context": 41, "terms": 583041, "Xterms": 7806558, "maxdegree": 14, "seconds": 220.34975337982178}
+FLINT exception (General error):
+    Unable to allocate memory (17409701).
+timeout: the monitored command dumped core
+swarm/sw: line 98:    16 Aborted                    taskset -c "$cores" timeout "$t" "$py" "$@"
