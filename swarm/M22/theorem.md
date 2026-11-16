@@ -177,6 +177,30 @@ With X27's Lemma A (F' != 0 at the crossing of l with a regular closed axis) and
 stellarator-symmetric vacuum QS field with nested tori about a regular closed axis is Euclidean-symmetric or has |B|
 constant on field lines; no assumption on the Hessian of the flux function. (P), B, R are not proved in general.
 
+## Proposition 6 (the dG = 0 alternative in geometric terms)
+
+Let (chi, u) be a stellarator-symmetric solution of E near l (chi odd, u anti-invariant), in X27's normal form at a
+point of l (B0 = e_z, u0 = (0,a,1), Hess chi = [[0,h,k],[h,0,0],[k,0,0]]).
+ (a) On l: grad G = g (e_y - a e_z) with a function g on l, W = 2 k g, and H := B(G) = B(B(F)) = -a g.
+     So where k != 0 (F' != 0): dG = 0 <=> g = 0 <=> W = 0, and where moreover a != 0: <=> B(B(F)) = 0.
+     In M20's chart (psi, chi, t) (l = {chi = t = 0}, F = F(psi,t) even in t): F_tt(psi, 0) = -a g; the field
+     strength along the field line through a point of l then has a degenerate critical point there.
+ (b) At the crossing x0 of l with a regular closed axis (a = 0 there; hypotheses of X27 Sec. 1, Q the transverse
+     Hessian of the flux function psi, grad psi = B x u):  grad G(x0) = -2 F0^(3/2) Q J kappa, Q is diagonal in the
+     frame (e_x, e_perp) of the normal plane, and kappa is parallel to e_x; hence dG(x0) = 0 <=> Q_perp,perp(x0) = 0.
+     In the normal form g = 2k(h - r) and Q = diag(h - t, r - h) (X29).
+ (c) The rank of Q is constant along the axis. So "dG = 0 along l" forces det Q = 0 on the whole axis.
+Proof. (a) G is odd, so G = 0 and d_x G = 0 on l; u(G) = 0 gives u0 . grad G = 0, so grad G is a multiple of
+e_y - a e_z. grad F = 2 Hess(chi) B0 = (2k, 0, 0), so W = det(grad F, grad G, B0) = 2 k g, and
+H = B0 . grad G = -a g. In M20's chart G = F_t and d_t = B - F u, so F_tt = (B - F u)(G) = H.
+(b) X27 (3), (4): grad G = -h^(-1) (Dv)^T q with v = u - hB, h = 1/F0, q = grad F = 2 F0 kappa and
+(Dv)_perp = -J Q / sqrt(F0); the transpose of -JQ is QJ, so the normal part of grad G is -sqrt(F0) Q J q, and the
+tangential part vanishes (G = 0 on the axis). psi is sigma-even and sigma acts on the normal plane at x0 as
+diag(1, -1) in (e_x, e_perp), so Q is diagonal; grad F is parallel to l at x0, so kappa is parallel to e_x and J kappa to
+e_perp. The normal-form values are X29's (`degenerate_analysis.md` Lemma A, `a0_geometry.md` (4)).
+(c) M1 Lemma A, step 2: Q' = -(A^T Q + Q A) along the axis (psi is conserved by the linearised field-line flow
+r' = A r), so Q(s) = Y(s)^(-T) Q(0) Y(s)^(-1) with Y the fundamental matrix: a congruence.  QED
+
 ## Proposition 5 (exact rational certificates on fixed second jets; computer-assisted)
 
 (a) R(9), exact over Q. For each of the 40 second jets with non-zero strain off the helical hypersurface listed in

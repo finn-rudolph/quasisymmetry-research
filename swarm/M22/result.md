@@ -1,11 +1,13 @@
 # M22 result: stellarator-symmetric vacuum QS fields, the two degenerate alternatives on a symmetry line
 
 Status: **partly proved, partly decided on samples.** Proved: the propagation of zero strain from second order on
-(Lemma 1, Corollary 3) and the exact helical rank-one family (Proposition 4). Decided by exact computation on fixed
-second jets (CLAIM level: F_p at two primes, a few slices also in characteristic 0 with msolve): the base case B(9)
-(zero strain along the line forces the Killing 2-jet of u) and the dG = 0 alternative R(9) (it leads to zero strain
-or to the helical family). NOT proved: B and R for all second jets (parametric), R at all stages, and X29's
-pointwise statement. No non-symmetric field, formal solution or torus was constructed.
+(Lemma 1, Corollary 3), the exact helical rank-one family (Proposition 4), the geometry of the dG = 0 alternative
+(Proposition 6), and exact rational certificates on fixed second jets (Proposition 5: R(9) on 40 slices, B(9) on
+axis slices). Decided by exact computation on samples (CLAIM level: fixed second jets at two primes, some in
+characteristic 0, whole planes / lines over small fields): the base case B(9) (zero strain along the line forces the
+Killing 2-jet of u) and the dG = 0 alternative R(9) (it leads to zero strain or to the helical family). NOT proved:
+B and R for all real second jets (the full parametric runs are on the cluster, see Section 5), R at all stages, and
+X29's pointwise statement. No non-symmetric field, formal solution or torus was constructed.
 
 Setting: E = {Delta chi = 0, div u = 0, [u, grad chi] = 0, u.grad chi = 1}, B = grad chi, F = |B|^2, G = B.grad F,
 W = det(grad F, grad G, B). sigma = rotation by pi about the line l (x-axis); chi odd, u anti-invariant (for an odd
@@ -86,9 +88,10 @@ Model: X29's exact invariant exporter (constant-pivot elimination, no component 
 
 ## 3. The dG = 0 alternative, route 4 (CLAIM: exact computations on fixed second jets; exact family)
 
-dG = 0 along l <=> g = 0 <=> W = 0 on l <=> B(B(F)) = 0 on l (in M20's chart F_tt(psi,0) = 0). At the axis crossing
-grad_perp G = -2 F0^(3/2) Q J kappa (X27 (3),(4)), so this needs Q_perp,perp = 0 there, the singular-Q case that
-X27 left open (and then det Q = 0 along the whole axis by M1's transport of Q).
+dG = 0 along l <=> g = 0 <=> W = 0 on l (k != 0) <=> B(B(F)) = 0 on l (a != 0; in M20's chart
+F_tt(psi,0) = -a g = 0). At the axis crossing grad G = -2 F0^(3/2) Q J kappa (X27 (3),(4)), so this needs
+Q_perp,perp = 0 there, the singular-Q case that X27 left open, and then det Q = 0 along the whole axis by M1's
+transport of Q (theorem.md Proposition 6).
 Model: `wline_model.py` (conditions [x^j] d_y G(x,0,0) = 0, j <= L-4; strain free).
 - **Off the hypersurface a h^2 = k (r - h): no stage-9 jet with W = 0 along l and s != 0** (unit ideal on 40 of 40
   slices at both primes 32003 and 65521, incl. a = 0 with h != r, h = 0, k = -1 and 30 random ones;
@@ -131,7 +134,9 @@ The implication "(B), (R) => (2), (3)" is proved (theorem.md, Conditional theore
   not prove it. The full parametric msolve runs (parameters and all kernel coordinates free; 10-13 variables,
   15k-130k terms) crash under the 2 GB cap (rc -11) or time out; generator commands and expected answers for the
   cluster are in `cluster/README.md` (ASK posted; note the caveat on complex-only loci there).
-- A Q certificate on a fixed slice: Singular (lift, std) does not finish (25 min); msolve characteristic 0 says unit.
+- Q certificates: obtained for R(9) on 40 slices and for B(9) on axis slices (a = 0) (theorem.md Proposition 5).
+  On slices with a != 0 the B(9) system (9 variables) is too large for Singular's lift / std (no result in 25 min);
+  msolve in characteristic 0 says unit there (probabilistic).
 - (R) at all stages: needs a structural proof (presumably via M21's ridge formula: the x-jet of the line strain IS
   the ridge junk, whose second-generation image is proportional to W0).
 - (P): X29.
@@ -143,7 +148,9 @@ The implication "(B), (R) => (2), (3)" is proved (theorem.md, Conditional theore
 |---|---|---|
 | Lemma 0, Lemma 1, Proposition 2, Corollary 3 | LEMMA: hand proof + exact symbolic check | theorem.md, lemma1_check.py |
 | Proposition 4 (helical family, hypersurface a h^2 = k(r-h)) | exact (sympy) | helical_check.py |
-| Conditional theorem (B, R => cases (2), (3)) | proved implication | theorem.md Sec. 5 |
+| Conditional theorem (B, R => cases (2), (3)); Proposition 6 (geometry of dG = 0) | proved | theorem.md Sec. 5, Prop. 6 |
+| R(9) on 40 second jets (strain != 0, off the hypersurface): no jet, over any field of characteristic 0 | exact over Q: Bezout identities / constant equations, verified with flint | cert_batch_w.py, runs/cert_batch_w_L9.json |
+| B(9) on the axis slice (0,1,1,2,-2): alpha_y, alpha_z in the ideal over Q (further axis slices: runs/cert_batch_b_a0.txt) | exact over Q: lift identities verified with flint | slice_cert.py, cert_batch_b.sh |
 | B(9) on 54 zero-strain second jets | CLAIM: exact mod p (46 slices at two primes); 6 slices char 0 (msolve, probabilistic) | sweep2.py, sweep_line.py, slice_q.py |
 | B(7) false (dimension 3, degree 32 on one slice) | CLAIM: exact mod p (Singular, msolve) | to_singular.py, elim_ms.py |
 | R(9) on 44 + 7 second jets; exceptional set = {s = 0} + helical hypersurface on 6 planes (every h in F_p, r over the closure); complex locus 4h^2 + k^2 = 0 | CLAIM: exact mod p | sweep3.py, wline_param.py, scan_wlines.py |
