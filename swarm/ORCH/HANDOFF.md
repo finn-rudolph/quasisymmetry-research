@@ -80,7 +80,7 @@ Neither is found. The orchestrator:
 | ID | Topic | Cores | Brief |
 |---|---|---|---|
 | M26 | ENDED 16 Nov ~11:50, refereed: `swarm/M26/stellarator_vacuum.tex`; Theorem A (elliptic axis) needs (P_G), (U), (S); Theorem B also (S0), (R*); report section `sec:round5` | 0-3 | `swarm/M26/result.md` |
-| M27 | (P_G), (U), (S), (R*) by structure via M25's line ODE system (weights, triangular forms, differential elimination); real exceptional solutions = FOUND | 4-11 | `swarm/M27/MISSION.md` |
+| M27 | ENDED 16 Nov ~15:47, refereed: Lemma F + Theorem A: elliptic-axis case needs only (AX) at the axis crossing; (AX) jobs AXP2, AXP1, M25 AX and guard loci on the cluster | 4-11 | `swarm/M27/result.md` |
 | M28 | ENDED 16 Nov ~15:00, refereed: Newton form; Theorem Q (orbits in parallel planes / on concentric spheres => axisymmetric); Theorem K2 (trigonometric degree <= 2 => axisymmetric); general case open | 12-15 | `swarm/M28/result.md` |
 
 Cores 16-19 are free (orchestrator reruns: `taskset -c 16-19`). Memory: ~7 GB free; lanes capped at 2-3 GB.

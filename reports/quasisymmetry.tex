@@ -72,7 +72,8 @@ The problem is open in the literature (checked up to November 2026). What was fo
       one self-contained, audited document: no stellarator-symmetric vacuum field that is quasisymmetric with nested
       flux tori about a closed magnetic axis exists, \emph{provided} five finite algebraic statements about Taylor
       coefficients at one point of a symmetry line hold. These are verified on samples, some exactly, but not in
-      general.
+      general. For an elliptic axis a single statement at the point where the axis crosses the symmetry line now
+      suffices; it is decided in part modulo two primes.
 \end{itemize}
 
 \section{Reformulations used}\label{sec:reform}
@@ -1342,6 +1343,19 @@ $W=0$ along the line; (R$^*$) $W=0$ along the line with $aks\neq0$ forces the he
 formulation with (P), (B), (R$^*$) was correct. Also proved: a short rank-two lemma near the axis ($W\not\equiv0$),
 replacing X10 in this setting, and a version of the zero-strain propagation for smooth witnesses. The pressure part
 (X36: (P$_p$) and (B$_p$) imply axisymmetry) is written out as an implication.
+
+\subsection{The elliptic-axis case from one statement at the axis crossing (M27)}
+M27 did not prove the finite statements, but it removed three of them from the elliptic-axis case.
+\emph{Lemma F} (unique continuation, proved; exact coefficient tables rerun): at a point $x_0$ where the axis crosses
+the symmetry line ($a(x_0)=0$, $F'W\neq0$ there), if the strain $s$ of the witness and $U=c_1(u_c)''$ vanish to second
+order at $x_0$, they vanish identically along the line. The induction has a universal indicial factor, so there is no
+resonance in the axis parameters. \emph{Theorem A} (proved implication): one finite statement (AX) about the jets at the
+crossing (parameters $(h,g,s)$, $g\neq0$; every real solution of the conditions of nominal stage $\le10$ has
+$s=s'=0$, $U=U'=0$ there) implies, with M22's Corollary~3 and M24's Lemmas N and K, that no stellarator-symmetric vacuum
+field with an elliptic closed axis is quasisymmetric: (P$_G$), (U), (S) are not needed. Evidence for (AX), modulo two
+primes: the part ``$s=U=0\Rightarrow s'=U'=0$'' for all $(h,g)$; the rest on 30--40 slices; the parametric runs for
+the rest are on the cluster. Nothing about (AX) is exact over $\mathbb Q$ yet. A crossing with $W=0$ still needs
+(S$_0$) and (R$^*$) (Theorem B).
 
 \subsection{Evidence for the finite statements (claims unless marked exact)}
 \begin{itemize}[itemsep=2pt]

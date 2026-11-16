@@ -1623,3 +1623,33 @@ dense set of tori. Vacuum fields included. Actual fields, not jets.
 - Status: restricted-class theorems about actual fields (no jets, no stage-10/11 conditions). They say that a
   non-symmetric QS equilibrium must have det(grad p, grad|B|, e) != 0 somewhere for every direction e and every centre,
   and that its symmetry orbits cannot have trigonometric degree <= 2. The general case stays open.
+
+## M27 (Claude, Fable; the finite statements of the stellarator-symmetric vacuum case by structure), ended 16 Nov ~15:47
+
+Rerun here on a scratch copy (cores 16-19; the commands of `lemmaF_check.sh` without `swarm/sw`, 7 min):
+`fx6_symmetric_identity.py` (Fact 1: R1, T11, D11 vanish identically on the symmetric family), `fx2_fuchs_sym.py --K 3
+--C 2 --NA 7` (exact coefficient table with j and all a_i symbolic), `fx7_assert.py` (ALL OK: the table (iv) of Lemma F
+confirmed), `fx4_remainder.py` (remainder orders (2.2)), `fx3_check.py` for j = 2, 3, 4, 6, 7 on the nonlinear equations
+(ALL OK). Read in full: theorem.md Sections 2 (Lemma F) and 3 (Theorem A); Section 4 (evidence) read.
+
+- **Lemma F (unique continuation at an axis-type point x0 of the symmetry line, a(x0) = 0, k g != 0 there): if the line
+  functions solve M25's level-1 and level-3 equations and s, U vanish to second order at x0, then s = 0 and U = 0 on the
+  line. ACCEPTED** (induction on the order j >= 2 with an explicit, universal indicial table; no condition on h(x0),
+  a'(x0); inputs are exact identities, rerun).
+- **Theorem A: (AX) => an analytic stellarator-symmetric vacuum solution with an axis-type point where B, F', W != 0 has a
+  Killing witness; hence, with M24's Lemmas N, K, the elliptic-axis theorem (M24's Theorem 1; M26's Theorem A) follows
+  from (AX) ALONE, without (P_G), (U), (S). ACCEPTED** (as an implication). (AX): at an axis-type point (k = 1, a = 0,
+  parameters (h, g, s), g != 0), every real solution of the conditions of nominal stage <= 10 has s = s' = 0 and
+  U = U' = 0. Three parameters for part (i) (s = 0), two for part (ii). Not covered: a crossing with W(x0) = 0, which is
+  where M26's Theorem B still needs (S0) and (R*).
+- (AX) evidence (CLAIM, mod p): part (ii-b) (s = U = 0 at x0 => s' = U' = 0) for ALL (h, g), g != 0, at 65521 and 32009
+  (generic part at stage 9, the guard loci and guard points); part (i) on 30 + 4 slices, part (ii) on 13 pairs and 8 guard
+  points; on (1, 6) the stage-10 ideal is exactly the linear ideal of the symmetric jets; the independent (chi, u) model of
+  X29 / M22 agrees on three axis-type second jets. Nothing over Q. Parts (i) and (ii-a) for all parameters: cluster jobs
+  AXP2, AXP1 / M25 AX and the guard loci (`swarm/ORCH/cluster/JOBS.md`).
+- Exact side results: the umbilic hidden condition C8 (irreducible, 32799 terms; corrects M25's "free flow" remark):
+  ACCEPTED (exact). (U) and (S) follow from levels 1, 3 alone at nominal stage 11 on slices: CLAIM.
+- Privacy: some generator logs of this lane printed absolute paths (fixed at the tip by the lane; earlier commits keep
+  them). Reported to the user.
+- Status: the elliptic-axis stellarator-symmetric vacuum theorem now rests on ONE finite statement (AX) with at most three
+  parameters, part of it decided mod p for all parameters; the cluster jobs would decide the rest mod p.
