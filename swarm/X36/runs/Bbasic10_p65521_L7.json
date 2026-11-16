@@ -1,0 +1,313 @@
+{
+  "stage": 7,
+  "target": 10,
+  "pars": [
+    "1",
+    "0",
+    "1",
+    "0",
+    "0",
+    "0",
+    "0"
+  ],
+  "free": [],
+  "prime": 65521,
+  "variables": [
+    "k3v0",
+    "k3v1",
+    "k3v2",
+    "k3v3",
+    "k3v4",
+    "k4v0",
+    "k4v1",
+    "k4v2",
+    "k4v3",
+    "k4v5",
+    "k5v1",
+    "k5v2",
+    "k5v3"
+  ],
+  "equation_count": 6,
+  "stats": [
+    {
+      "level": 3,
+      "final": false,
+      "rows": 10,
+      "cols": 16,
+      "symbol_rank": 10,
+      "kernel": 6,
+      "equations": 0,
+      "substitutions": 0,
+      "active": 0,
+      "context": 6,
+      "terms": 0,
+      "Xterms": 37,
+      "maxdegree": 0,
+      "seconds": 0.003358125686645508
+    },
+    {
+      "level": 4,
+      "final": false,
+      "rows": 18,
+      "cols": 25,
+      "symbol_rank": 18,
+      "kernel": 7,
+      "equations": 0,
+      "substitutions": 0,
+      "active": 0,
+      "context": 12,
+      "terms": 0,
+      "Xterms": 135,
+      "maxdegree": 0,
+      "seconds": 0.005537748336791992
+    },
+    {
+      "level": 5,
+      "final": false,
+      "rows": 30,
+      "cols": 35,
+      "symbol_rank": 28,
+      "kernel": 7,
+      "equations": 1,
+      "substitutions": 1,
+      "active": 3,
+      "context": 17,
+      "terms": 7,
+      "Xterms": 682,
+      "maxdegree": 2,
+      "seconds": 0.01585221290588379
+    },
+    {
+      "level": 6,
+      "final": false,
+      "rows": 42,
+      "cols": 48,
+      "symbol_rank": 40,
+      "kernel": 8,
+      "equations": 2,
+      "substitutions": 1,
+      "active": 8,
+      "context": 23,
+      "terms": 44,
+      "Xterms": 4088,
+      "maxdegree": 3,
+      "seconds": 0.04786849021911621
+    },
+    {
+      "level": 7,
+      "final": false,
+      "rows": 60,
+      "cols": 62,
+      "symbol_rank": 54,
+      "kernel": 8,
+      "equations": 6,
+      "substitutions": 2,
+      "active": 13,
+      "context": 28,
+      "terms": 470,
+      "Xterms": 21138,
+      "maxdegree": 4,
+      "seconds": 0.24017834663391113
+    }
+  ],
+  "pivots": [
+    {
+      "level": 3,
+      "variable": "k3v5",
+      "coefficient": "65519",
+      "inverse": "32760",
+      "rhs_terms": 6
+    },
+    {
+      "level": 4,
+      "variable": "k4v6",
+      "coefficient": "65519",
+      "inverse": "32760",
+      "rhs_terms": 9
+    },
+    {
+      "level": 5,
+      "variable": "k4v4",
+      "coefficient": "21839",
+      "inverse": "49140",
+      "rhs_terms": 10
+    },
+    {
+      "level": 5,
+      "variable": "k5v6",
+      "coefficient": "65519",
+      "inverse": "32760",
+      "rhs_terms": 30
+    },
+    {
+      "level": 6,
+      "variable": "k5v4",
+      "coefficient": "24",
+      "inverse": "62791",
+      "rhs_terms": 53
+    },
+    {
+      "level": 6,
+      "variable": "k6v7",
+      "coefficient": "65519",
+      "inverse": "32760",
+      "rhs_terms": 73
+    },
+    {
+      "level": 7,
+      "variable": "k6v5",
+      "coefficient": "52416",
+      "inverse": "16379",
+      "rhs_terms": 130
+    },
+    {
+      "level": 7,
+      "variable": "k6v4",
+      "coefficient": "2",
+      "inverse": "32761",
+      "rhs_terms": 200
+    },
+    {
+      "level": 7,
+      "variable": "k7v7",
+      "coefficient": "65519",
+      "inverse": "32760",
+      "rhs_terms": 227
+    }
+  ],
+  "history": [
+    {
+      "next_level": null,
+      "old": 6,
+      "new": 5
+    },
+    {
+      "next_level": 4,
+      "old": 5,
+      "new": 12
+    },
+    {
+      "next_level": null,
+      "old": 12,
+      "new": 11
+    },
+    {
+      "next_level": 5,
+      "old": 11,
+      "new": 18
+    },
+    {
+      "next_level": null,
+      "old": 18,
+      "new": 17
+    },
+    {
+      "next_level": null,
+      "old": 17,
+      "new": 16
+    },
+    {
+      "next_level": 6,
+      "old": 16,
+      "new": 24
+    },
+    {
+      "next_level": null,
+      "old": 24,
+      "new": 23
+    },
+    {
+      "next_level": null,
+      "old": 23,
+      "new": 22
+    },
+    {
+      "next_level": 7,
+      "old": 22,
+      "new": 30
+    },
+    {
+      "next_level": null,
+      "old": 30,
+      "new": 28
+    },
+    {
+      "next_level": null,
+      "old": 28,
+      "new": 27
+    }
+  ],
+  "input_parts": [
+    "swarm/X36/runs/Bbasic10_p65521_L7.ms.part0"
+  ],
+  "coverage": "All invariant higher coefficients free. Exactly the automatic divergence syzygy rows are omitted, by an ideal-preserving triangular reconstruction. No rank-two guard imposed.",
+  "jet_snapshot_scope": "Full reconstructed jet through the listed stage; entries at future uncomputed stages are placeholders.",
+  "automatic_syzygy_reduction": {
+    "dropped": "E1_z cleared-row monomials with z exponent >=1",
+    "proof": "swarm/X32/syzygy_reduction.md",
+    "all_columns_retained": true,
+    "records": [
+      {
+        "level": 3,
+        "full_invariant_rows": 10,
+        "kept_rows": 10,
+        "removed_automatic_rows": 0,
+        "all_invariant_columns": 16,
+        "rank": 10,
+        "kernel": 6,
+        "genuine_cokernel": 0,
+        "full_and_reduced_rank_agree": true
+      },
+      {
+        "level": 4,
+        "full_invariant_rows": 20,
+        "kept_rows": 18,
+        "removed_automatic_rows": 2,
+        "all_invariant_columns": 25,
+        "rank": 18,
+        "kernel": 7,
+        "genuine_cokernel": 0,
+        "full_and_reduced_rank_agree": true
+      },
+      {
+        "level": 5,
+        "full_invariant_rows": 32,
+        "kept_rows": 30,
+        "removed_automatic_rows": 2,
+        "all_invariant_columns": 35,
+        "rank": 28,
+        "kernel": 7,
+        "genuine_cokernel": 2,
+        "full_and_reduced_rank_agree": true
+      },
+      {
+        "level": 6,
+        "full_invariant_rows": 48,
+        "kept_rows": 42,
+        "removed_automatic_rows": 6,
+        "all_invariant_columns": 48,
+        "rank": 40,
+        "kernel": 8,
+        "genuine_cokernel": 2,
+        "full_and_reduced_rank_agree": true
+      },
+      {
+        "level": 7,
+        "full_invariant_rows": 66,
+        "kept_rows": 60,
+        "removed_automatic_rows": 6,
+        "all_invariant_columns": 62,
+        "rank": 54,
+        "kernel": 8,
+        "genuine_cokernel": 6,
+        "full_and_reduced_rank_agree": true
+      }
+    ],
+    "characteristic_condition": "Q, or characteristic greater than target stage; symbol denominators must also remain units"
+  },
+  "line_conditions": {
+    "kind": "normalized_strain",
+    "through_x_degree": 5,
+    "last_stage_compatibility_only": false
+  }
+}

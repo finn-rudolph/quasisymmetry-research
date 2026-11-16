@@ -316,3 +316,40 @@ normalized point, `H=[[q,-alpha],[-alpha,-beta]]`, so
 `B_ab=H_ab(B_x-H B0)` in the normal block. Differentiating the quotient
 at `p_x=1` gives `H_x=p_xab-r H`, exactly the code's formula. All
 these targets depend only on the stored third jet.
+
+### Extension through stage fourteen and the isodynamic alternative
+
+The same exact low data survive the full stage-fourteen line model.
+`r_q_counterexample.py --stage 14 --audit` leaves no retained equations;
+the zero specialization of its remaining free coordinates gives
+`runs/RQ_L14_counterexample.json`. The independent original-series
+audit verifies all 2835 M19 rows and twenty-four `dG` line coefficients
+through degree eleven, with the same `t=3` and cone residual `10`.
+Therefore a cylindrical R assertion is false through stage fourteen,
+not just twelve.
+
+This stronger example is isodynamic to every reliably determined
+order: `G=0` and `dF wedge dp=0` through bulk degree twelve, and
+
+    F=f(p)+O(|x|^14),
+    f(p)=1+2*p-(1735/33)*p^3-(338885/968)*p^4+... .
+
+Every coefficient of `f` through degree thirteen is saved in the JSON.
+The audit recovers them triangularly: since `p_x(0)=1`, after removing
+the first `n-1` profile powers, the pure-x degree-n coefficient is
+exactly the next candidate profile coefficient. It subtracts that
+coefficient times `p^n`, then verifies that **every** residual spatial
+coefficient of degrees at most thirteen vanishes. This is an exact
+bulk check, not merely matching on the line. Degree thirteen is the
+reliable order of `F` for stage-fourteen magnetic data; degree twelve
+is the corresponding reliable order of `G` and `dF wedge dp`.
+
+These observations support retaining `G=0` (isodynamic behavior) as
+the pressure R alternative, without narrowing it to circular
+cylinders. They do not establish an infinite formal extension, an
+analytic isodynamic germ, or global compact surfaces.
+
+The generic unspecialized stage-twelve Groebner calculation over Q
+timed out at sixty seconds (`RgenericQ_probe.txt`). It was followed
+by exact reconstruction and direct verification of the rational
+specialized jets above. The timeout is not evidence of nonexistence.

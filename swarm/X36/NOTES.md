@@ -111,3 +111,21 @@ Finite universal B_p/P_p/R*_p remain hypotheses; R*_p12 is now disproved.
 Cluster handoff prepared in cluster/README.md, generate.py, solve.py.
 Priority basic B_p stage10 then alpha parameter line; full five-parameter
 zero-strain chart available at fixed C0=1. No jobs submitted by this lane.
+
+## Round 5
+
+R specialized Q branch persists through FULL stage14: all2835 original rows
+and24 dG-line coefficients through x^11 pass, t3,cone10. Bulk G vanishes through
+degree12 and F=f(p) throughdegree13 (exact), so the surviving jet is isodynamic
+to visible order. This disproves cylindrical R*_p at stages<=14, not the desired
+weaker field implication dG-line=>G=0. model_audit.md Sec7 is the full proof;
+runs/RQ_L14_counterexample.json the rational certificate. No analytic/formal
+extension claimed. Subagent computations all ended.
+
+Root sequential job active: basic B_p stage10 p65521, then generic zero-strain
+second jet(1,2,1,1,2,7,3) p32003, each final target solve30s, each Python cap900s.
+Logs Bbasic10_65521.txt and Bgeneric10_32003.txt. Must poll26975 to completion.
+Subagents are doing analytic direct-G propagation review and preparing a bounded
+G003 target probe; no parallel heavy run. Cluster solver/generator smoke tests
+still needed before final ASK. Added matching checks in pressure_r_check.py
+remain unexecuted after its update; rerun when heavy slot free.

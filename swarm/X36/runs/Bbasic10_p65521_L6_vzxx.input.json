@@ -1,0 +1,22 @@
+{
+  "prime": 65521,
+  "variables": [
+    "T",
+    "k4v3",
+    "k4v2",
+    "k4v1",
+    "k3v4",
+    "k3v3",
+    "k3v2",
+    "k3v1",
+    "k3v0"
+  ],
+  "equations": 3,
+  "parts": [
+    "swarm/X36/runs/Bbasic10_p65521_L6_vzxx.ms.part0"
+  ],
+  "rank_guard": false,
+  "guards": [],
+  "target": "65519*k3v2 + 2*k3v3 + 6",
+  "bytes": 675
+}

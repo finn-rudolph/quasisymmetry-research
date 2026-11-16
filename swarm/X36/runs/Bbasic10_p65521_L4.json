@@ -1,0 +1,126 @@
+{
+  "stage": 4,
+  "target": 10,
+  "pars": [
+    "1",
+    "0",
+    "1",
+    "0",
+    "0",
+    "0",
+    "0"
+  ],
+  "free": [],
+  "prime": 65521,
+  "variables": [
+    "k3v0"
+  ],
+  "equation_count": 0,
+  "stats": [
+    {
+      "level": 3,
+      "final": false,
+      "rows": 10,
+      "cols": 16,
+      "symbol_rank": 10,
+      "kernel": 6,
+      "equations": 0,
+      "substitutions": 0,
+      "active": 0,
+      "context": 6,
+      "terms": 0,
+      "Xterms": 37,
+      "maxdegree": 0,
+      "seconds": 0.003358125686645508
+    },
+    {
+      "level": 4,
+      "final": false,
+      "rows": 18,
+      "cols": 25,
+      "symbol_rank": 18,
+      "kernel": 7,
+      "equations": 0,
+      "substitutions": 0,
+      "active": 0,
+      "context": 12,
+      "terms": 0,
+      "Xterms": 135,
+      "maxdegree": 0,
+      "seconds": 0.005537748336791992
+    }
+  ],
+  "pivots": [
+    {
+      "level": 3,
+      "variable": "k3v5",
+      "coefficient": "65519",
+      "inverse": "32760",
+      "rhs_terms": 6
+    },
+    {
+      "level": 4,
+      "variable": "k4v6",
+      "coefficient": "65519",
+      "inverse": "32760",
+      "rhs_terms": 9
+    }
+  ],
+  "history": [
+    {
+      "next_level": null,
+      "old": 6,
+      "new": 5
+    },
+    {
+      "next_level": 4,
+      "old": 5,
+      "new": 12
+    },
+    {
+      "next_level": null,
+      "old": 12,
+      "new": 11
+    }
+  ],
+  "input_parts": [
+    "swarm/X36/runs/Bbasic10_p65521_L4.ms.part0"
+  ],
+  "coverage": "All invariant higher coefficients free. Exactly the automatic divergence syzygy rows are omitted, by an ideal-preserving triangular reconstruction. No rank-two guard imposed.",
+  "jet_snapshot_scope": "Full reconstructed jet through the listed stage; entries at future uncomputed stages are placeholders.",
+  "automatic_syzygy_reduction": {
+    "dropped": "E1_z cleared-row monomials with z exponent >=1",
+    "proof": "swarm/X32/syzygy_reduction.md",
+    "all_columns_retained": true,
+    "records": [
+      {
+        "level": 3,
+        "full_invariant_rows": 10,
+        "kept_rows": 10,
+        "removed_automatic_rows": 0,
+        "all_invariant_columns": 16,
+        "rank": 10,
+        "kernel": 6,
+        "genuine_cokernel": 0,
+        "full_and_reduced_rank_agree": true
+      },
+      {
+        "level": 4,
+        "full_invariant_rows": 20,
+        "kept_rows": 18,
+        "removed_automatic_rows": 2,
+        "all_invariant_columns": 25,
+        "rank": 18,
+        "kernel": 7,
+        "genuine_cokernel": 0,
+        "full_and_reduced_rank_agree": true
+      }
+    ],
+    "characteristic_condition": "Q, or characteristic greater than target stage; symbol denominators must also remain units"
+  },
+  "line_conditions": {
+    "kind": "normalized_strain",
+    "through_x_degree": 2,
+    "last_stage_compatibility_only": false
+  }
+}
