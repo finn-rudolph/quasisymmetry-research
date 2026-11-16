@@ -438,3 +438,28 @@ from planning sketch: D7=2561x1755, D8=5150x4717, D9=9619x11236. D8
 passes original memory gate (~893MB estimate); D9 fails it (~2.974GB,
 108m entries), D10 exceeds columncap. Next sole heavy job is D8 rank,
 180s/4GB. Degree bounds come from Q source even if degree drops modp.
+
+D8 Macaulay rank session17800 ENDED in9.08s: rank1999 vs augmented2000
+at32003. Hence no Bezout identity on that Q-degree-derived support over
+this prime; this does NOT imply a nonunit ideal, Q failure, or a jet.
+Before a larger D9 test, try exact scalar-span reduction of the 22 h0
+source equations: it may lower degrees without changing the ideal.
+Next sole heavy job: restart_span.py,60s/4GB, tagrestart_h0_Q_span.
+
+Cheap scalar-span h0Q attempt completed, no pivot or cheaper basis:
+22 equations/5985 terms unchanged. Its repeat census is identical.
+Reduction helper found a stronger exact-ideal cleanup: quartic rows
+15,17,18,19 are explicit affine multiples of cubic rows20,21 (zero-based).
+Helper implementing literal Q identities and a tiny exactQ search for
+all8 quartics. Removing verified degree4/affine-cubic consequences also
+preserves the entire total-degree Macaulay columnspace at everyD>=4;
+this may fit D9 under the original gate with no limit increase. No heavy
+run is currently active; await implementation, verify, census, then rank.
+
+NOTABLE exactQ cleanup PASSED: all8 quartics (original indices12..19)
+are verified affine multiples of retained cubic rows20,21. Saved every
+literal identity and hash in restart_h0_redundant_reduced.certificate.json;
+model shrinks22->14equations, unchangedideal and unchangedD>=4Macaulay
+columnspan overQ and bothprimes. D9 now9619rows4900columns, estimate
+1.467GB; passes originalgate. D10 estimate4.772GB fails, notattempted.
+Next sole heavy job: reducedD9rank180s/4GB (no limit increase).

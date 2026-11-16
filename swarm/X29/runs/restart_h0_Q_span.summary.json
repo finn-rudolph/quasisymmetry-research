@@ -1,0 +1,10 @@
+{
+  "model": "swarm/X29/runs/restart_h0_Q_span.json",
+  "field": "Q",
+  "input_equations": 22,
+  "output_equations": 22,
+  "input_terms": 5985,
+  "output_terms": 5985,
+  "affine_pivots": 0,
+  "stopping_reason": "no protected-safe constant-affine pivot"
+}

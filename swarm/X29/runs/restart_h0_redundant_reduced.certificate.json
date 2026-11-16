@@ -1,0 +1,184 @@
+{
+  "source": "swarm/X29/runs/restart_cert_h0_Wm2_Q_L10.json",
+  "source_equation_sha256": "39a3d0ec827a69cd107785d52e46da4e0443f2fd0840f023694c00dab995744e",
+  "coefficient_field": "Q",
+  "input_equations": 22,
+  "output_equations": 14,
+  "explicit_four_identities_verified": true,
+  "retained_original_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    20,
+    21
+  ],
+  "deleted_original_indices": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "memberships": [
+    {
+      "deleted_original_index": 12,
+      "deleted_degree": 4,
+      "retained_cubic_multipliers": {
+        "20": "k3v1 - 2/3*k3v2 - 4*k3v3 + 7/3",
+        "21": "-4*k3v1 + 44*k3v2 - 112*k3v3 + 1526/9"
+      },
+      "multiplier_degrees": {
+        "20": 1,
+        "21": 1
+      },
+      "exact_Q_identity_verified": true
+    },
+    {
+      "deleted_original_index": 13,
+      "deleted_degree": 4,
+      "retained_cubic_multipliers": {
+        "20": "k3v2 + k3v3 + 29/48",
+        "21": "k3v1 - 13/3*k3v2 - 48*k3v3 + 655/12"
+      },
+      "multiplier_degrees": {
+        "20": 1,
+        "21": 1
+      },
+      "exact_Q_identity_verified": true
+    },
+    {
+      "deleted_original_index": 14,
+      "deleted_degree": 4,
+      "retained_cubic_multipliers": {
+        "20": "k3v3 + 15/16",
+        "21": "k3v1 - 13/3*k3v2 - 48*k3v3 + 655/12"
+      },
+      "multiplier_degrees": {
+        "20": 1,
+        "21": 1
+      },
+      "exact_Q_identity_verified": true
+    },
+    {
+      "deleted_original_index": 15,
+      "deleted_degree": 4,
+      "retained_cubic_multipliers": {
+        "20": "k4v4",
+        "21": "0"
+      },
+      "multiplier_degrees": {
+        "20": 1,
+        "21": -1
+      },
+      "exact_Q_identity_verified": true
+    },
+    {
+      "deleted_original_index": 16,
+      "deleted_degree": 4,
+      "retained_cubic_multipliers": {
+        "20": "15/16",
+        "21": "k3v1 - k3v2 - 48*k3v3 + 53"
+      },
+      "multiplier_degrees": {
+        "20": 0,
+        "21": 1
+      },
+      "exact_Q_identity_verified": true
+    },
+    {
+      "deleted_original_index": 17,
+      "deleted_degree": 4,
+      "retained_cubic_multipliers": {
+        "20": "0",
+        "21": "k3v2"
+      },
+      "multiplier_degrees": {
+        "20": -1,
+        "21": 1
+      },
+      "exact_Q_identity_verified": true
+    },
+    {
+      "deleted_original_index": 18,
+      "deleted_degree": 4,
+      "retained_cubic_multipliers": {
+        "20": "0",
+        "21": "k3v3 - 27/16"
+      },
+      "multiplier_degrees": {
+        "20": -1,
+        "21": 1
+      },
+      "exact_Q_identity_verified": true
+    },
+    {
+      "deleted_original_index": 19,
+      "deleted_degree": 4,
+      "retained_cubic_multipliers": {
+        "20": "0",
+        "21": "k4v4"
+      },
+      "multiplier_degrees": {
+        "20": -1,
+        "21": 1
+      },
+      "exact_Q_identity_verified": true
+    }
+  ],
+  "affine_span_solve": {
+    "attempted": true,
+    "coefficient_rows": 144,
+    "basis_columns": 16,
+    "basis_rank": 16,
+    "target_quartics": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "exact_memberships_found": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "targets_retained_if_unresolved": []
+  },
+  "retained_cubic_indices": [
+    20,
+    21
+  ],
+  "all_membership_target_degrees_four": true,
+  "all_multiplier_degrees_at_most_one": true,
+  "source_and_witness_denominators_valid_at_primes": {
+    "32003": true,
+    "32009": true
+  },
+  "reduced_equation_sha256": "8e1e6b5459f39bebdbeba6837920fa0fb412866f7907a154df2f33b614729e36",
+  "no_new_guards": true,
+  "no_polynomial_division": true,
+  "all_original_nonredundant_rows_retained": true,
+  "ideal_equality_over_Q": true,
+  "exact_Macaulay_column_span_equality_for_D_at_least_4": true,
+  "scope": "Same fixed secondjet (1,0,1,1,1) and additional W=-2 thirdjet fiber; no exclusion result by itself"
+}

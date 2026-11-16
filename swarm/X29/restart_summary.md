@@ -38,7 +38,7 @@ was too broad; X29 posted a correction and does not rely on it.
 | `runs/restart_generic_s_L11.json` | F32003; a=h=k=1,r=t=s,sW!=0; full L11 compatibility, 41 equations, 10 variables, 345842 terms including guards | msolve with pair cap 1000 exited by SIGSEGV after about 233 seconds; last reported matrix 119455 by 248632. Cause undetermined; no basis or mathematical decision. |
 | `runs/restart_generic_s_span.json` | Equivalent scalar row reduction of that full model; 37 equations, 10 variables, 229159 terms | Pair cap 500 timed out at 180 seconds; no completed basis. |
 | `runs/restart_a0_sw_L11.json` | F32003; a=0,h=2+w,k=1,r=2,t=2s-2,s*w!=0,W=4w. Full unsplit L11; h=0 at w=-2 retained. | Build completed under 4 GB. Completion of the model alone proves neither existence nor emptiness. |
-| `runs/restart_a0_sw_span.json` | Equivalent rank-coordinate graph removal then scalar row reduction; 71 equations, 19 variables, 461510 terms. Only s and w inverse guards remain. | Pair cap 250 timed out at 180 seconds; no completed basis. **A longer retry with pair cap 100, 900-second solver cap, same F32003 ideal and 4 GB limit is pending (root session 8711).** |
+| `runs/restart_a0_sw_span.json` | Equivalent rank-coordinate graph removal then scalar row reduction; 71 equations, 19 variables, 461510 terms. Only s and w inverse guards remain. | Pair cap 250 timed out at 180 seconds. The longer pair-cap-100 retry also timed out after 900 seconds (return code 124), with no completed basis. Both used the same F32003 ideal and 4 GB limit; neither decides it. |
 
 These completed parameter builds resolve the previous exporter resource
 failure, but not the algebraic decision. The reduced models are the
@@ -75,6 +75,25 @@ recommended external solver jobs in `cluster/README.md`.
   Delta(partial_z e_dot+e_br,z)=0. Their coefficientwise Q symbol audit
   passed. This optional fallback is **necessary only**; it is not the
   source of the recommended full-model cluster inputs.
+* `restart_macaulay.py` supplies a distinct bounded-degree linear Bezout
+  search for the Q umbilic W=-2 source. Both artificial positive and
+  negative controls passed after converting FLINT exponent objects to
+  JSON integers. The exact support census measured degree 7 at
+  2561 monomial rows/1755 multiplier columns, degree 8 at 5150/4717,
+  and degree 9 at 9619/11236. The degree-nine augmented map has
+  108088703 entries and a 2974416040-byte planning estimate, exceeding
+  its original conservative allocation gates; degree ten hit the column
+  cap before enumeration.
+* The degree-eight Macaulay rank calculation at 32003 completed in about
+  9.08 seconds with rank 1999 and augmented rank 2000. Thus **no identity
+  exists on that prescribed degree-eight support over F32003**. This
+  is not a nonunit-ideal result, not a Q rank comparison, and not an
+  exclusion of higher-degree identities. Exact-Q scalar-span inspection
+  of the 22-equation source found no affine pivot and retained its 5985
+  terms unchanged. A possible degree-nine follow-up remains under
+  consideration, including deleting explicitly redundant quartic
+  generators before allocating the larger matrix; no degree-nine rank
+  conclusion has yet been recorded here.
 
 ## Parser audit and cluster handoff
 
@@ -96,9 +115,11 @@ reduced inputs have been emitted and audited: generic-s is 7,560,056
 bytes in six chunks; the unsplit a=0 plane is 13,718,115 bytes in ten
 chunks. Their manifests and checksums are under `cluster/inputs/`.
 
-The longer broad-plane solver retry is the only pending mathematical
-decision in this ledger. Its eventual completion, timeout, or resource
-failure must be recorded before the lane's final `result.md` is written.
+The longer broad-plane solver retry has ended inconclusively. The
+degree-nine Macaulay/support-reduction follow-up is the remaining planned
+certificate experiment in this ledger. Its actual outcome, or a stated
+decision not to run it, must be recorded before the lane's final
+`result.md` is written. No active process is implied by this paragraph.
 
 ## What remains open
 

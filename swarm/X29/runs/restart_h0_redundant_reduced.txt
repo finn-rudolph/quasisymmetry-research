@@ -1,0 +1,48 @@
+{
+  "model": "swarm/X29/runs/restart_h0_redundant_reduced.json",
+  "input_equations": 22,
+  "output_equations": 14,
+  "deleted_original_indices": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "affine_span_solve": {
+    "attempted": true,
+    "coefficient_rows": 144,
+    "basis_columns": 16,
+    "basis_rank": 16,
+    "target_quartics": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "exact_memberships_found": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "targets_retained_if_unresolved": []
+  },
+  "ideal_equality_over_Q": true,
+  "same_bounded_Macaulay_span": true,
+  "denominator_prime_checks": {
+    "32003": true,
+    "32009": true
+  }
+}

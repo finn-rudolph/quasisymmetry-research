@@ -1,0 +1,546 @@
+{
+  "source": "swarm/X29/runs/restart_h0_Q_span.json",
+  "input_sha256": "39a3d0ec827a69cd107785d52e46da4e0443f2fd0840f023694c00dab995744e",
+  "coefficient_field": "Q",
+  "rank_prime": 32003,
+  "censuses": [
+    {
+      "complete": true,
+      "degree": 7,
+      "rows": 2561,
+      "columns": 1755,
+      "full_degree_monomial_bound": 3432,
+      "sparse_products": 72112,
+      "augmented_cells": 4497116,
+      "one_dense_matrix_bytes": 35976928,
+      "estimated_peak_bytes": 390211744,
+      "degree_histogram": {
+        "9": 2,
+        "8": 1,
+        "7": 3,
+        "6": 3,
+        "5": 3,
+        "4": 8,
+        "3": 2
+      },
+      "polynomial_details": [
+        {
+          "polynomial_index": 0,
+          "total_degree": 9,
+          "terms": 1340,
+          "multiplier_degree": -2,
+          "multiplier_monomials": 0
+        },
+        {
+          "polynomial_index": 1,
+          "total_degree": 9,
+          "terms": 1183,
+          "multiplier_degree": -2,
+          "multiplier_monomials": 0
+        },
+        {
+          "polynomial_index": 2,
+          "total_degree": 8,
+          "terms": 699,
+          "multiplier_degree": -1,
+          "multiplier_monomials": 0
+        },
+        {
+          "polynomial_index": 3,
+          "total_degree": 7,
+          "terms": 478,
+          "multiplier_degree": 0,
+          "multiplier_monomials": 1
+        },
+        {
+          "polynomial_index": 4,
+          "total_degree": 7,
+          "terms": 476,
+          "multiplier_degree": 0,
+          "multiplier_monomials": 1
+        },
+        {
+          "polynomial_index": 5,
+          "total_degree": 7,
+          "terms": 400,
+          "multiplier_degree": 0,
+          "multiplier_monomials": 1
+        },
+        {
+          "polynomial_index": 6,
+          "total_degree": 6,
+          "terms": 268,
+          "multiplier_degree": 1,
+          "multiplier_monomials": 8
+        },
+        {
+          "polynomial_index": 7,
+          "total_degree": 6,
+          "terms": 207,
+          "multiplier_degree": 1,
+          "multiplier_monomials": 8
+        },
+        {
+          "polynomial_index": 8,
+          "total_degree": 6,
+          "terms": 206,
+          "multiplier_degree": 1,
+          "multiplier_monomials": 8
+        },
+        {
+          "polynomial_index": 9,
+          "total_degree": 5,
+          "terms": 134,
+          "multiplier_degree": 2,
+          "multiplier_monomials": 36
+        },
+        {
+          "polynomial_index": 10,
+          "total_degree": 5,
+          "terms": 117,
+          "multiplier_degree": 2,
+          "multiplier_monomials": 36
+        },
+        {
+          "polynomial_index": 11,
+          "total_degree": 5,
+          "terms": 134,
+          "multiplier_degree": 2,
+          "multiplier_monomials": 36
+        },
+        {
+          "polynomial_index": 12,
+          "total_degree": 4,
+          "terms": 56,
+          "multiplier_degree": 3,
+          "multiplier_monomials": 120
+        },
+        {
+          "polynomial_index": 13,
+          "total_degree": 4,
+          "terms": 50,
+          "multiplier_degree": 3,
+          "multiplier_monomials": 120
+        },
+        {
+          "polynomial_index": 14,
+          "total_degree": 4,
+          "terms": 47,
+          "multiplier_degree": 3,
+          "multiplier_monomials": 120
+        },
+        {
+          "polynomial_index": 15,
+          "total_degree": 4,
+          "terms": 29,
+          "multiplier_degree": 3,
+          "multiplier_monomials": 120
+        },
+        {
+          "polynomial_index": 16,
+          "total_degree": 4,
+          "terms": 42,
+          "multiplier_degree": 3,
+          "multiplier_monomials": 120
+        },
+        {
+          "polynomial_index": 17,
+          "total_degree": 4,
+          "terms": 20,
+          "multiplier_degree": 3,
+          "multiplier_monomials": 120
+        },
+        {
+          "polynomial_index": 18,
+          "total_degree": 4,
+          "terms": 30,
+          "multiplier_degree": 3,
+          "multiplier_monomials": 120
+        },
+        {
+          "polynomial_index": 19,
+          "total_degree": 4,
+          "terms": 20,
+          "multiplier_degree": 3,
+          "multiplier_monomials": 120
+        },
+        {
+          "polynomial_index": 20,
+          "total_degree": 3,
+          "terms": 29,
+          "multiplier_degree": 4,
+          "multiplier_monomials": 330
+        },
+        {
+          "polynomial_index": 21,
+          "total_degree": 3,
+          "terms": 20,
+          "multiplier_degree": 4,
+          "multiplier_monomials": 330
+        }
+      ],
+      "dense_rank_gate_passes": true
+    },
+    {
+      "complete": true,
+      "degree": 8,
+      "rows": 5150,
+      "columns": 4717,
+      "full_degree_monomial_bound": 6435,
+      "sparse_products": 218075,
+      "augmented_cells": 24297700,
+      "one_dense_matrix_bytes": 194381600,
+      "estimated_peak_bytes": 893450656,
+      "degree_histogram": {
+        "9": 2,
+        "8": 1,
+        "7": 3,
+        "6": 3,
+        "5": 3,
+        "4": 8,
+        "3": 2
+      },
+      "polynomial_details": [
+        {
+          "polynomial_index": 0,
+          "total_degree": 9,
+          "terms": 1340,
+          "multiplier_degree": -1,
+          "multiplier_monomials": 0
+        },
+        {
+          "polynomial_index": 1,
+          "total_degree": 9,
+          "terms": 1183,
+          "multiplier_degree": -1,
+          "multiplier_monomials": 0
+        },
+        {
+          "polynomial_index": 2,
+          "total_degree": 8,
+          "terms": 699,
+          "multiplier_degree": 0,
+          "multiplier_monomials": 1
+        },
+        {
+          "polynomial_index": 3,
+          "total_degree": 7,
+          "terms": 478,
+          "multiplier_degree": 1,
+          "multiplier_monomials": 8
+        },
+        {
+          "polynomial_index": 4,
+          "total_degree": 7,
+          "terms": 476,
+          "multiplier_degree": 1,
+          "multiplier_monomials": 8
+        },
+        {
+          "polynomial_index": 5,
+          "total_degree": 7,
+          "terms": 400,
+          "multiplier_degree": 1,
+          "multiplier_monomials": 8
+        },
+        {
+          "polynomial_index": 6,
+          "total_degree": 6,
+          "terms": 268,
+          "multiplier_degree": 2,
+          "multiplier_monomials": 36
+        },
+        {
+          "polynomial_index": 7,
+          "total_degree": 6,
+          "terms": 207,
+          "multiplier_degree": 2,
+          "multiplier_monomials": 36
+        },
+        {
+          "polynomial_index": 8,
+          "total_degree": 6,
+          "terms": 206,
+          "multiplier_degree": 2,
+          "multiplier_monomials": 36
+        },
+        {
+          "polynomial_index": 9,
+          "total_degree": 5,
+          "terms": 134,
+          "multiplier_degree": 3,
+          "multiplier_monomials": 120
+        },
+        {
+          "polynomial_index": 10,
+          "total_degree": 5,
+          "terms": 117,
+          "multiplier_degree": 3,
+          "multiplier_monomials": 120
+        },
+        {
+          "polynomial_index": 11,
+          "total_degree": 5,
+          "terms": 134,
+          "multiplier_degree": 3,
+          "multiplier_monomials": 120
+        },
+        {
+          "polynomial_index": 12,
+          "total_degree": 4,
+          "terms": 56,
+          "multiplier_degree": 4,
+          "multiplier_monomials": 330
+        },
+        {
+          "polynomial_index": 13,
+          "total_degree": 4,
+          "terms": 50,
+          "multiplier_degree": 4,
+          "multiplier_monomials": 330
+        },
+        {
+          "polynomial_index": 14,
+          "total_degree": 4,
+          "terms": 47,
+          "multiplier_degree": 4,
+          "multiplier_monomials": 330
+        },
+        {
+          "polynomial_index": 15,
+          "total_degree": 4,
+          "terms": 29,
+          "multiplier_degree": 4,
+          "multiplier_monomials": 330
+        },
+        {
+          "polynomial_index": 16,
+          "total_degree": 4,
+          "terms": 42,
+          "multiplier_degree": 4,
+          "multiplier_monomials": 330
+        },
+        {
+          "polynomial_index": 17,
+          "total_degree": 4,
+          "terms": 20,
+          "multiplier_degree": 4,
+          "multiplier_monomials": 330
+        },
+        {
+          "polynomial_index": 18,
+          "total_degree": 4,
+          "terms": 30,
+          "multiplier_degree": 4,
+          "multiplier_monomials": 330
+        },
+        {
+          "polynomial_index": 19,
+          "total_degree": 4,
+          "terms": 20,
+          "multiplier_degree": 4,
+          "multiplier_monomials": 330
+        },
+        {
+          "polynomial_index": 20,
+          "total_degree": 3,
+          "terms": 29,
+          "multiplier_degree": 5,
+          "multiplier_monomials": 792
+        },
+        {
+          "polynomial_index": 21,
+          "total_degree": 3,
+          "terms": 20,
+          "multiplier_degree": 5,
+          "multiplier_monomials": 792
+        }
+      ],
+      "dense_rank_gate_passes": true
+    },
+    {
+      "complete": true,
+      "degree": 9,
+      "rows": 9619,
+      "columns": 11236,
+      "full_degree_monomial_bound": 11440,
+      "sparse_products": 582561,
+      "augmented_cells": 108088703,
+      "one_dense_matrix_bytes": 864709624,
+      "estimated_peak_bytes": 2974416040,
+      "degree_histogram": {
+        "9": 2,
+        "8": 1,
+        "7": 3,
+        "6": 3,
+        "5": 3,
+        "4": 8,
+        "3": 2
+      },
+      "polynomial_details": [
+        {
+          "polynomial_index": 0,
+          "total_degree": 9,
+          "terms": 1340,
+          "multiplier_degree": 0,
+          "multiplier_monomials": 1
+        },
+        {
+          "polynomial_index": 1,
+          "total_degree": 9,
+          "terms": 1183,
+          "multiplier_degree": 0,
+          "multiplier_monomials": 1
+        },
+        {
+          "polynomial_index": 2,
+          "total_degree": 8,
+          "terms": 699,
+          "multiplier_degree": 1,
+          "multiplier_monomials": 8
+        },
+        {
+          "polynomial_index": 3,
+          "total_degree": 7,
+          "terms": 478,
+          "multiplier_degree": 2,
+          "multiplier_monomials": 36
+        },
+        {
+          "polynomial_index": 4,
+          "total_degree": 7,
+          "terms": 476,
+          "multiplier_degree": 2,
+          "multiplier_monomials": 36
+        },
+        {
+          "polynomial_index": 5,
+          "total_degree": 7,
+          "terms": 400,
+          "multiplier_degree": 2,
+          "multiplier_monomials": 36
+        },
+        {
+          "polynomial_index": 6,
+          "total_degree": 6,
+          "terms": 268,
+          "multiplier_degree": 3,
+          "multiplier_monomials": 120
+        },
+        {
+          "polynomial_index": 7,
+          "total_degree": 6,
+          "terms": 207,
+          "multiplier_degree": 3,
+          "multiplier_monomials": 120
+        },
+        {
+          "polynomial_index": 8,
+          "total_degree": 6,
+          "terms": 206,
+          "multiplier_degree": 3,
+          "multiplier_monomials": 120
+        },
+        {
+          "polynomial_index": 9,
+          "total_degree": 5,
+          "terms": 134,
+          "multiplier_degree": 4,
+          "multiplier_monomials": 330
+        },
+        {
+          "polynomial_index": 10,
+          "total_degree": 5,
+          "terms": 117,
+          "multiplier_degree": 4,
+          "multiplier_monomials": 330
+        },
+        {
+          "polynomial_index": 11,
+          "total_degree": 5,
+          "terms": 134,
+          "multiplier_degree": 4,
+          "multiplier_monomials": 330
+        },
+        {
+          "polynomial_index": 12,
+          "total_degree": 4,
+          "terms": 56,
+          "multiplier_degree": 5,
+          "multiplier_monomials": 792
+        },
+        {
+          "polynomial_index": 13,
+          "total_degree": 4,
+          "terms": 50,
+          "multiplier_degree": 5,
+          "multiplier_monomials": 792
+        },
+        {
+          "polynomial_index": 14,
+          "total_degree": 4,
+          "terms": 47,
+          "multiplier_degree": 5,
+          "multiplier_monomials": 792
+        },
+        {
+          "polynomial_index": 15,
+          "total_degree": 4,
+          "terms": 29,
+          "multiplier_degree": 5,
+          "multiplier_monomials": 792
+        },
+        {
+          "polynomial_index": 16,
+          "total_degree": 4,
+          "terms": 42,
+          "multiplier_degree": 5,
+          "multiplier_monomials": 792
+        },
+        {
+          "polynomial_index": 17,
+          "total_degree": 4,
+          "terms": 20,
+          "multiplier_degree": 5,
+          "multiplier_monomials": 792
+        },
+        {
+          "polynomial_index": 18,
+          "total_degree": 4,
+          "terms": 30,
+          "multiplier_degree": 5,
+          "multiplier_monomials": 792
+        },
+        {
+          "polynomial_index": 19,
+          "total_degree": 4,
+          "terms": 20,
+          "multiplier_degree": 5,
+          "multiplier_monomials": 792
+        },
+        {
+          "polynomial_index": 20,
+          "total_degree": 3,
+          "terms": 29,
+          "multiplier_degree": 6,
+          "multiplier_monomials": 1716
+        },
+        {
+          "polynomial_index": 21,
+          "total_degree": 3,
+          "terms": 20,
+          "multiplier_degree": 6,
+          "multiplier_monomials": 1716
+        }
+      ],
+      "dense_rank_gate_passes": false
+    },
+    {
+      "complete": false,
+      "stop": "column cap before monomial enumeration",
+      "degree": 10
+    }
+  ],
+  "memory_estimate_is_heuristic": true,
+  "runner_4GB_cap_still_required": true
+}
