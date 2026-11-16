@@ -1286,3 +1286,32 @@ Rerun here on a scratch copy (cores 0-5, 4.5 GB): msolve on the saved a = 0 line
   Scope fix by X29: arbitrary W on s = 0 needs a k != 0; at a = 0, W = 4k^2(h - r) is forced.
 - Status: the non-zero-strain locus over all second jets is open. Together with M22 (zero strain along the line), this
   is the stellarator-symmetric route.
+
+## M23 (Claude, Fable; near-axis about a genuinely 3D closed axis), ended 15 Nov ~21:30
+
+Rerun here on a scratch copy (cores 6-11, 4.5 GB): `engine.py` (X28's helical vacuum control reproduced), `engine_p.py`
+(X28's circular pressure control: all level-2/3 terminal coefficients zero; vacuum limit equals the vacuum engine),
+`g0_pressure_solve.py` (Q2 = C3 = Q3 = 0 identically on the class: ALL ZERO), `g0_direct.py 2 solved` (independent
+substitution into E1-E5 at (nu, A, I2) = (3/7, 5/3, 2/5): [E2]_k = 0 for k <= 4, [E2]_5 != 0), `g0_direct.py 5`
+(identities [E2]_(n+1) = q * level-n conditions, n = 2, 3, 4: hold), `g0_level4.py`, `g0_rigidity.py 16` and `20`
+(nullity 5 = class + gauge; at the default M = 10 the nullity is still 10, so the lemma needs M >= 15 as M23 states),
+`helix_rigidity.py` (observability rank 7 at 6 rational helices).
+
+Setting: X28's formal near-axis hierarchy (regular closed axis, kappa > 0, eta nu != 0; with pressure on the particular
+beta branch), arclength, eta = 1.
+- **Quadrupole variables (Lemma 1) and the vacuum second-order form Q2 = (8/3) Theta'' + lower (Thm 2): ACCEPTED in
+  outline.** Vacuum third order as a flow on 7 numbers inside one hypersurface (Thm 3, 1698 terms): accepted in outline
+  (engine reproduced; `xi_polys.txt` not regenerated here). **Helices isolated (Lemma 4): ACCEPTED.**
+- Zero-quadrupole class P = T = 0 (kappa^2 = A + B cos 2 nu s, tau = I2 - nu/kappa^2): vacuum passes second order
+  identically, never third unless helix (Lemma 5): accepted in outline. **With pressure and current, third order holds
+  identically for every (nu, A, I2) with explicit constants (Thm 6): ACCEPTED** (independent exact substitution
+  reproduced). Fourth order iff F4 = D4 = 0 (Thm 7): accepted in outline. **The class is isolated among third-order MHS
+  solutions at the tested rational point (Lemma 9): ACCEPTED** (one point; isolation elsewhere by the same rank count is
+  expected, not checked).
+- Numerical CLAIMS: closed non-planar members of the class exist (closure 1e-13; examples `runs/closed_examples.json`),
+  so explicit closed axes pass third order with pressure; no closed member of the fourth-order locus found on the
+  scanned branch; fifth order fails at all sampled locus points (residual >= 0.0107). Cross-check with P2/X8 code
+  requested by M23: assigned to X31.
+- Consequence: third order is NOT a universal near-axis obstruction for closed axes with pressure; a near-axis
+  nonexistence proof has to work at order >= 4 (within the class: fifth). No sign / Fredholm argument found; the
+  secondary flux-torus identity was not pursued. Nearly circular members are resonant (2 nu integer), outside X30.
