@@ -1,0 +1,12 @@
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 24, "seconds": 0.003777027130126953}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 62, "seconds": 0.005340099334716797}
+{"level": 5, "compatibility_only": false, "equations": 2, "active": 3, "substitutions": 1, "max_degree": 2, "terms": 10, "Xterms": 286, "seconds": 0.019926071166992188}
+{"level": 6, "compatibility_only": false, "equations": 6, "active": 6, "substitutions": 1, "max_degree": 3, "terms": 64, "Xterms": 1203, "seconds": 0.02824854850769043}
+{"level": 7, "compatibility_only": false, "equations": 15, "active": 7, "substitutions": 4, "max_degree": 6, "terms": 413, "Xterms": 10306, "seconds": 0.13029694557189941}
+{"level": 8, "compatibility_only": false, "equations": 25, "active": 8, "substitutions": 4, "max_degree": 8, "terms": 1747, "Xterms": 38645, "seconds": 0.38362741470336914}
+{"level": 9, "compatibility_only": true, "equations": 46, "active": 9, "substitutions": 5, "max_degree": 10, "terms": 8869, "Xterms": 24, "seconds": 1.0972349643707275}
+BUILT 46 equations 2.6 s; alpha_y ~ 65519*k3v1 ; alpha_z ~ 2*k3v3
+CORE 46 equations; active ['omega', 'k3v0', 'k3v1', 'k3v3', 'k4v0', 'k4v1', 'k4v2', 'k5v0', 'k6v0'] ; terms 8869 ; pivot factors []
+TEST ux_110 rc 0 sec 1.3 vars ['T', 'k6v0', 'k5v0', 'k4v2', 'k4v1', 'k4v0', 'k3v3', 'k3v1', 'k3v0', 'omega'] unit False answer [1*omega^1+20612,1*k3v0^1+41963,1*k3v1^1+60368,1*k3v3^1+8190,1*k4v0^1+53742,1*k4v1^1+53742,1*k4v2^1+30184,1*k5v0^1+50061,1*k6v0^1+26687,1*T^1+31667]:
+TEST ux_101 rc 0 sec 1.2 vars ['T', 'k6v0', 'k5v0', 'k4v2', 'k4v1', 'k4v0', 'k3v3', 'k3v1', 'k3v0', 'omega'] unit False answer [1*omega^1+20612,1*k3v1^1+3*k3v0^1+55215,1*k3v3^1+50781*k3v0^1+57331,1*k4v0^1+65514*k3v0^1+22085,1*k4v1^1+2*k3v0^1+6626,1*k4v2^1+30184,1*k5v0^1+9829*k3v0^1+49693,1*k6v0^1+35631*k3v0^1+21120,1*T^1+48025*k3v0^1+43674,1*k3v0^2+60368*k3v0^1+32988]:
+[sw] 16 min since your last sync: update swarm/M24/NOTES.md, then run  swarm/sw sync M24 <TAG> "..."

@@ -1,0 +1,31 @@
+{"symbol_level": 3, "denominators": ["1", "2", "3*a", "4", "a"]}
+{"level": 3, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 45, "seconds": 0.06334042549133301}
+{"symbol_level": 4, "denominators": ["1", "12", "2", "3", "3*a", "4", "6"]}
+{"level": 4, "compatibility_only": false, "equations": 0, "active": 0, "substitutions": 0, "max_degree": 0, "terms": 0, "Xterms": 183, "seconds": 0.10145092010498047}
+{"symbol_level": 5, "denominators": ["1", "12", "2", "24", "3", "4", "5*a", "6", "8", "a"]}
+{"level": 5, "compatibility_only": false, "equations": 2, "active": 6, "substitutions": 1, "max_degree": 4, "terms": 18, "Xterms": 1178, "seconds": 0.5223400592803955}
+{"symbol_level": 6, "denominators": ["1", "10", "12", "120", "2", "24", "3", "3*a", "30", "4", "40", "5", "5*a", "6", "60", "8"]}
+{"level": 6, "compatibility_only": false, "equations": 7, "active": 10, "substitutions": 1, "max_degree": 8, "terms": 346, "Xterms": 6600, "seconds": 1.3416023254394531}
+{"symbol_level": 7, "denominators": ["1", "10", "12", "120", "2", "20", "24", "3", "30", "4", "40", "5", "6", "60", "7*a", "8", "a"]}
+{"level": 7, "compatibility_only": false, "equations": 19, "active": 15, "substitutions": 2, "max_degree": 10, "terms": 4249, "Xterms": 34499, "seconds": 6.4671196937561035}
+{"symbol_level": 8, "denominators": ["1", "10", "12", "120", "14", "140", "2", "20", "210", "24", "280", "3", "30", "4", "40", "420", "5", "6", "60", "7", "7*a", "70", "8", "84", "840", "a"]}
+{"level": 8, "compatibility_only": false, "equations": 32, "active": 18, "substitutions": 2, "max_degree": 14, "terms": 20927, "Xterms": 151481, "seconds": 26.085988998413086}
+{"symbol_level": 9, "denominators": ["1", "10", "112", "12", "14", "15", "16", "2", "20", "21", "24", "28", "280", "3", "3*a", "336", "35", "4", "42", "5", "56", "6", "60", "7", "70", "8", "84", "9*a", "a"]}
+{"level": 9, "compatibility_only": true, "equations": 56, "active": 23, "substitutions": 3, "max_degree": 18, "terms": 113658, "Xterms": 48, "seconds": 43.009586572647095}
+BUILT 56 equations, 113658 terms, 78.8 s
+chi_xxy = -h^2*ia + 2*h*s*ia + 2*h*omega*ia + h*ia^2 - s*ia^2 - omega*ia^2 + 2*ia*k3v3 + 2*h
+chi_xxz = h^2 - h*ia + s*ia + omega*ia + 2
+{"eliminated": "k3v2", "pivot": "-16*h", "equations": 49, "terms": 174816}
+{"eliminated": "k6v0", "pivot": "4096*a^3*h^2*s", "equations": 46, "terms": 312223}
+{"eliminated": "k5v4", "pivot": "100663296*a*h^3", "equations": 43, "terms": 669082}
+{"eliminated": "k5v2", "pivot": "1688849860263936*a^2*h^4", "equations": 36, "terms": 881319}
+{"eliminated": "k8v0", "pivot": "-68453132412324387680821973090304*a^7*h^5*s^2", "equations": 35, "terms": 805432}
+{"eliminated": "k7v5", "pivot": "93716626741184312869607229225336602979094878597412478154776248320*a^5*h^6*s", "equations": 34, "terms": 913478}
+{"eliminated": "k7v2", "pivot": "-29276020425821542139633735268020322848120601093268381288154420034118790675034711494723698265441060891224060109149203213", "equations": 33, "terms": 693119}
+{"eliminated": "k5v0", "pivot": "-384*a^3*h - 384*a*h", "equations": 32, "terms": 916723}
+{"eliminated": "k4v1", "pivot": "-98304*h^2", "equations": 28, "terms": 904773}
+{"eliminated": "k7v0", "pivot": "17226794825372509712833339501233265704960*a^9*h^4*s^2 + 34453589650745019425666679002466531409920*a^7*h^4*s^2 + 17226794", "equations": 27, "terms": 741751}
+{"eliminated": "k6v5", "pivot": "-59352491991096215482347596300156356517601903858692792239287594427806097153720320*a^5*h^5*s - 59352491991096215482347596", "equations": 26, "terms": 816307}
+{"eliminated": "k6v1", "pivot": "-17613591527765702006859505399926530725663290214110620497226372210517821589062853582482414403999679665701796749281775848", "equations": 25, "terms": 785190}
+{"eliminated": "k4v2", "pivot": "-7968993439842526298112*a^4*h^4*s*ia + 7968993439842526298112*a^4*h^3*s^2*ia + 7968993439842526298112*a^4*h^3*s*omega*ia", "equations": 24, "terms": 1975555}
+{"eliminated": "k4v4", "pivot": "258532172089149763741701049955351708398848402609522151316899739294478215229337884756725807311859968305619529203222814375", "equations": 23, "terms": 3759178}

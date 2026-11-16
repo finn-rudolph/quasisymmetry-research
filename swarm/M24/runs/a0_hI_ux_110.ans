@@ -1,0 +1,17 @@
+#Reduced Groebner basis data
+#---
+#field characteristic: 65521
+#variable order:       T, k6v0, k5v0, k4v2, k4v1, k4v0, k3v3, k3v1, k3v0, omega
+#monomial order:       graded reverse lexicographical
+#length of basis:      10 elements sorted by increasing leading monomials
+#---
+[1*omega^1+20612,
+1*k3v0^1+41963,
+1*k3v1^1+60368,
+1*k3v3^1+8190,
+1*k4v0^1+53742,
+1*k4v1^1+53742,
+1*k4v2^1+30184,
+1*k5v0^1+50061,
+1*k6v0^1+26687,
+1*T^1+31667]:
