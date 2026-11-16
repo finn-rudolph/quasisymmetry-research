@@ -1439,3 +1439,29 @@ swarm/X34/m22/h_zero.json 1 --verify-only` (EXACT_Q_UNIT_IDEAL_PASS, 46 terms).
 - Cluster jobs submitted for X34 (`swarm/ORCH/cluster/JOBS.md`): X29's seven slices, the a = 0 line, the umbilic W = -2
   fiber and X27's slice (degree-sorted Singular liftstd + exact verifier); X33's two slices (LLL-reduced lifts; a0 dual
   continuation); M22's H != 0 part.
+
+## M24 (Claude, Fable; closing the stellarator-symmetric vacuum case), ended 16 Nov ~00:40
+
+Rerun here on a scratch copy (cores 16-19): `lemmaS_check.py` (helicoid normal form chi_xxz = 2(h^2 + k^2),
+chi_xxy = 2h(h^2 + k^2)/k; ALL OK), `lemma1g_check.py` (Lemma 1G, Parts B n = 3, 4; ALL OK). Theorems 1, 2 and their
+proofs read in full.
+
+- **Theorem 1 (vacuum; closed C^2 axis, C^2 normalised witness, definite transverse Hessian of psi, stellarator
+  symmetry about l): (P) + (B) => no such field. Theorem 2 (analytic; no Hessian assumption; the axis a strict extremum
+  of psi): (P) + (B) + (R*) => no such field: ACCEPTED** (the implication; every step is proved or is one of the named
+  finite statements). Ingredients: Lemma N (W != 0 on the axis, u = grad F x grad G / W analytic and anti-invariant),
+  M22's Lemma 1 / Corollary 3, **Lemma K (a Killing witness gives Delta* psi = 0, so psi has no extremum on the axis):
+  ACCEPTED**, **Lemma S / Propositions R1, R2 (dG = 0 on l with helicoidal B|_l forces the helicoid field, whose flux
+  surfaces are cylinders): ACCEPTED in outline**. The conclusion sharpens "symmetric" to "does not exist".
+- **(R*) replaces "R(L) for all L" by one stage-9 statement** (jets with W = 0 along l and s != 0 have the helicoid
+  values of chi_xxz, chi_xxy): accepted in outline. Lemma S' (two vacuum QS fields with W != 0 agreeing to order 4 along
+  a transversal line coincide): accepted in outline.
+- **Pressure: M22's Lemma 1 carries over to any divergence-free B with the line's parity structure (F' replaced by
+  e_x.(B.grad)B = P' with force balance, P = p + B^2/2); zero strain of u/a(p) to second order on l with P not constant
+  on l gives u = a(p)K, K Killing (analytic): ACCEPTED in outline** (exact check rerun).
+- CLAIMs (exact mod p): (R*) on 83 fixed second jets at two primes; on the helical hypersurface with (h, s, omega) free
+  for a = 1, 2, 1/2, 5/3, -3 at both primes; on the umbilic stratum h = 0. (B) on the axis plane: exceptional points
+  h = +-ik/2, r = h only (complex), both primes. B(9) is not linear in the Killing 2-jet beyond level 5 (exact).
+- Status: **the stellarator-symmetric vacuum case is reduced to three finite algebraic statements (P), (B), (R*) about
+  invariant jets at one point of a symmetry line, each verified on samples (some exactly over Q); parametric cluster runs
+  for (B) and (R*) are in progress; (P) has four parameters at stage 11 and no parametric route yet.**
