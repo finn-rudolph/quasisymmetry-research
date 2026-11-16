@@ -1,0 +1,199 @@
+{
+  "format": "X33 safe msolve export v1",
+  "source_manifest": "runs/reduced_zero_fast_p32003_L10.json",
+  "source_manifest_sha256": "b3eca5d8a15ae91da0fb1f36b7169a04e30185f048fc67ce7fafa2d6645eb74f",
+  "source_equation_files": [
+    {
+      "file": "reduced_zero_fast_p32003_L10.eq_000.json",
+      "bytes": 1188289,
+      "sha256": "4179526565a326244ee67c1a75d57b53296cb42529cd7159f837f019429376f2"
+    },
+    {
+      "file": "reduced_zero_fast_p32003_L10.eq_001.json",
+      "bytes": 615537,
+      "sha256": "668dec2327bf127234c38318b31ee475c823d16f9bcc7c953501e6bf55fadee5"
+    },
+    {
+      "file": "reduced_zero_fast_p32003_L10.eq_002.json",
+      "bytes": 906064,
+      "sha256": "3bb73323e8d758eece114146a4ec63410e12d7474b85a9377f8e9de25d92b49e"
+    },
+    {
+      "file": "reduced_zero_fast_p32003_L10.eq_003.json",
+      "bytes": 902733,
+      "sha256": "e9a145f75c9d93ee029ee471298f6667fbd7cdad97884424b0c8beaa13dfd970"
+    },
+    {
+      "file": "reduced_zero_fast_p32003_L10.eq_004.json",
+      "bytes": 936692,
+      "sha256": "df36ffae874365a59ddeb430406fbb65aad94e23cf3f30ecbb310ed76b166234"
+    },
+    {
+      "file": "reduced_zero_fast_p32003_L10.eq_005.json",
+      "bytes": 904959,
+      "sha256": "dd69d7b5566d531cfddd74205aa74fb57cfaa0145a5887776275424bd114e87f"
+    },
+    {
+      "file": "reduced_zero_fast_p32003_L10.eq_006.json",
+      "bytes": 902412,
+      "sha256": "e9a02001d4a76a62a21e29fd7c5c468d1844237d15f45c35a93187734cc8e2a3"
+    },
+    {
+      "file": "reduced_zero_fast_p32003_L10.eq_007.json",
+      "bytes": 930534,
+      "sha256": "90b6b8088e8c3fb8e404960a7911a8b6bb54fa3d274cf28c0b2ca251dc3a5c6f"
+    },
+    {
+      "file": "reduced_zero_fast_p32003_L10.eq_008.json",
+      "bytes": 906120,
+      "sha256": "2aef5f17d7a1a88cec4d5842c8a9893ee9c22e35c1bbeaee60b079611567b5c1"
+    },
+    {
+      "file": "reduced_zero_fast_p32003_L10.eq_009.json",
+      "bytes": 1237622,
+      "sha256": "4f82d829cd64c7c038c469fdffced6e9d8fdb72dab6c93a799ae917fdf4cbae9"
+    },
+    {
+      "file": "reduced_zero_fast_p32003_L10.eq_010.json",
+      "bytes": 560107,
+      "sha256": "fdc6be1aa0a30fe320e93dac78d4ece38c7dd2f7144baccd0806b460961eb652"
+    }
+  ],
+  "prime": 32003,
+  "stage": 10,
+  "seed": "X24 generic rational Z2",
+  "scope": "Necessary finite-stage MHS conditions over the fixed X24 generic second jet, saturated by W0. The source's constant-pivot lifted model preserves all high-matrix rank strata, so no variable minor guard is required. satChart inverts the constant denominator 480 of the full Z5 chart; it is not X24's 769-minor. No field or toroidal solution is asserted. This is the zero second-transfer branch: Only L=k3_6-4*k3_7-42 =0, imposed by exact substitution k3_6=4*k3_7+42.. Its exclusion alone does not exclude the complementary branch.",
+  "evidence": "Exact modular representation, not a solver result or characteristic-zero certificate.",
+  "source_fixed": {},
+  "second_transfer_branch": "zero",
+  "second_transfer_branch_scope": "Only L=k3_6-4*k3_7-42 =0, imposed by exact substitution k3_6=4*k3_7+42.",
+  "requested_fixed": {},
+  "fixed_in_coefficient_field": {},
+  "variable_order": "high-first",
+  "variables": [
+    "k7_5",
+    "k6_5",
+    "k6_11",
+    "k5_0",
+    "k5_1",
+    "k5_2",
+    "k5_3",
+    "k5_4",
+    "k5_5",
+    "k5_10",
+    "k4_2",
+    "k4_3",
+    "k4_4",
+    "k4_5",
+    "k4_6",
+    "k4_8",
+    "k4_9",
+    "k4_10",
+    "k3_1",
+    "k3_2",
+    "k3_3",
+    "k3_4",
+    "k3_5",
+    "k3_7",
+    "k3_8",
+    "k3_9",
+    "satW",
+    "satG",
+    "satH",
+    "satChart"
+  ],
+  "model_variables": [
+    "k7_5",
+    "k6_5",
+    "k6_11",
+    "k5_0",
+    "k5_1",
+    "k5_2",
+    "k5_3",
+    "k5_4",
+    "k5_5",
+    "k5_10",
+    "k4_2",
+    "k4_3",
+    "k4_4",
+    "k4_5",
+    "k4_6",
+    "k4_8",
+    "k4_9",
+    "k4_10",
+    "k3_1",
+    "k3_2",
+    "k3_3",
+    "k3_4",
+    "k3_5",
+    "k3_7",
+    "k3_8",
+    "k3_9"
+  ],
+  "variable_count": 30,
+  "model_variable_count": 26,
+  "equation_count": 34,
+  "source_equation_count": 30,
+  "source_zero_equations_dropped": 0,
+  "term_count": 341209,
+  "max_degree": 11,
+  "degree_histogram": {
+    "3": 1,
+    "4": 4,
+    "5": 3,
+    "6": 4,
+    "8": 7,
+    "9": 5,
+    "11": 5,
+    "7": 1,
+    "2": 1,
+    "1": 3
+  },
+  "guards": {
+    "W0": "31987*k3_7+31883",
+    "G0": 2,
+    "normalized_strain_numerator_squared": 544,
+    "constant_chart_denominator": 480,
+    "X24_retained_minor": "Not imposed; all high-matrix rank strata retained."
+  },
+  "sections": [],
+  "section_seed": 330033,
+  "stream": {
+    "parts": [
+      {
+        "file": "reduced_zero_fast_p32003.ms.part0000",
+        "bytes": 1790000,
+        "sha256": "b1f48440934c5eec9e0382ef5964ea2209f8f5a4e9718dd039d09b503f1ac75b"
+      },
+      {
+        "file": "reduced_zero_fast_p32003.ms.part0001",
+        "bytes": 1790000,
+        "sha256": "c8ea02df6374616bd7f8c9e561e903aebe3cfee2badb13ccb16d97503af02f4c"
+      },
+      {
+        "file": "reduced_zero_fast_p32003.ms.part0002",
+        "bytes": 1790000,
+        "sha256": "9472b6ea518b23b812e67b3cc7df6ae86567111c7b6f1ab16f349ea696f41f31"
+      },
+      {
+        "file": "reduced_zero_fast_p32003.ms.part0003",
+        "bytes": 1790000,
+        "sha256": "9a8ad99a044a6f75a10d693028c929c49724b5bb21f773a5c667582220bc9fe5"
+      },
+      {
+        "file": "reduced_zero_fast_p32003.ms.part0004",
+        "bytes": 1790000,
+        "sha256": "fcf6b8a22dc80f43a288f2316dcabab78ea982a68b95357804149710ec9dd417"
+      },
+      {
+        "file": "reduced_zero_fast_p32003.ms.part0005",
+        "bytes": 358937,
+        "sha256": "cf0de76a61afc59bb1fbc23f1f0aeac8d645eb2c2d2ae16fdef172f45597c317"
+      }
+    ],
+    "bytes": 9308937,
+    "sha256": "61bed23a8a50a69db872c4d48dda0774fc2d07199403692e4fd8646d9b54de7b",
+    "assembly": "Concatenate parts in the listed order, with no inserted bytes."
+  },
+  "seconds": 4.265
+}

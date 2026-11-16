@@ -55,6 +55,33 @@ def span_reduce(eqs,ctx,prime,cap=15000):
     rr,r=(nmod_mat(a,prime) if prime else fmpq_mat(a)).rref()
     return [ctx.from_dict({m:rr[i,j] for j,m in enumerate(ms) if rr[i,j]}) for i in range(r)]
 
+def choose_constant_pivot(equations, variable_count, allowed=None, excluded=()):
+    """Find the same shortest-row constant pivot without Python term scans.
+
+    Degree one in x_j and a constant derivative are equivalent to f=c*x_j+g
+    with c nonzero and g independent of x_j, in every characteristic.
+    """
+    candidates = [j for j in (range(variable_count) if allowed is None else allowed)
+                  if j not in excluded]
+    best = None
+    for ei, equation in enumerate(equations):
+        size = len(equation)
+        if best is not None and size > best[0][0]:
+            continue
+        degrees = equation.degrees()
+        for j in candidates:
+            if degrees[j] != 1:
+                continue
+            derivative = equation.derivative(j)
+            if not derivative or derivative.total_degree() != 0:
+                continue
+            key = (size, -j)
+            if best is None or key < best[0]:
+                coefficient = next(iter(derivative.to_dict().values()))
+                best = key, ei, j, coefficient
+    return best
+
+
 class Model:
     def __init__(self,stage=10,prime=32003,fix=None,span=True,compact=False,latest=False,gauge=False):
         self.stage,self.prime,self.span=stage,prime,span
@@ -162,17 +189,7 @@ class Model:
         C=self.C;count=0
         while True:
             self.eqs=[v for v in self.eqs if v]
-            best=None
-            for ei,e in enumerate(self.eqs):
-                dd=e.to_dict();cand={};bad=set()
-                for m,c in dd.items():
-                    supp=[j for j,v in enumerate(m) if v]
-                    if len(supp)==1 and m[supp[0]]==1:cand[supp[0]]=c
-                    else:bad.update(supp)
-                for j,c in cand.items():
-                    if j in bad or (allowed is not None and j not in allowed):continue
-                    key=(len(dd),-j)
-                    if best is None or key<best[0]:best=(key,ei,j,c)
+            best=choose_constant_pivot(self.eqs,len(self.names),allowed)
             if best is None:break
             _,ei,j,c=best;e=self.eqs.pop(ei);rhs=-(e-c*C.gen(j))/c
             sub=list(C.gens());sub[j]=rhs

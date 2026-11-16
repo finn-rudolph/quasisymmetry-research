@@ -22,9 +22,30 @@ def context_check():
 
 
 def terminal_check():
+    import model as model_module
     from model import Model
+    optimized_pivot = model_module.choose_constant_pivot
+    def reference_pivot(equations, variable_count, allowed=None, excluded=()):
+        best = None
+        for ei, equation in enumerate(equations):
+            terms = equation.to_dict()
+            candidates, bad = {}, set()
+            for monomial, coefficient in terms.items():
+                support = [j for j, degree in enumerate(monomial) if degree]
+                if len(support) == 1 and monomial[support[0]] == 1:
+                    candidates[support[0]] = coefficient
+                else:
+                    bad.update(support)
+            for j, coefficient in candidates.items():
+                if j in bad or j in excluded or (allowed is not None and j not in allowed):
+                    continue
+                key = len(terms), -j
+                if best is None or key < best[0]:
+                    best = key, ei, j, coefficient
+        return best
     results = []
     for discard in (False, True):
+        model_module.choose_constant_pivot = optimized_pivot if discard else reference_pivot
         model = Model(stage=10, prime=32003, span=False, compact=True,
                       latest=True, gauge=True, fix={f'k3_{j}': 0 for j in range(1, 10)})
         model.skip_jet_export = discard
@@ -37,7 +58,8 @@ def terminal_check():
     for key in ('equations', 'W', 'names', 'substitutions'):
         assert left[key] == right[key], key
     assert left['jet_terms'] > 0 and right['jet_terms'] == 0
-    print('TERMINAL_JET_DISPOSAL_PASS', json.dumps({
+    model_module.choose_constant_pivot = optimized_pivot
+    print('TERMINAL_JET_DISPOSAL_AND_PIVOT_PASS', json.dumps({
         'equations': len(left['equations']), 'old_jet_terms': left['jet_terms'],
         'new_jet_terms': right['jet_terms']}), flush=True)
 

@@ -1,0 +1,126 @@
+{
+  "format": "X33 reduced branch cluster package v1",
+  "branch": "zero",
+  "prime": 32003,
+  "stage": 10,
+  "source_manifest": "runs/reduced_zero_fast_p32003_L10.json",
+  "branch_scope": "Only L=k3_6-4*k3_7-42 =0, imposed by exact substitution k3_6=4*k3_7+42.",
+  "physical_variable_count": 26,
+  "compatibility_equations_without_inverse_guard": 30,
+  "second_transfer_certificates": [
+    {
+      "stage": 8,
+      "source_level": 6,
+      "rank": 5,
+      "matrix_shape": [
+        7,
+        7
+      ],
+      "selected_rows": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "selected_variables": [
+        "k6_0",
+        "k6_1",
+        "k6_2",
+        "k6_3",
+        "k6_4"
+      ],
+      "surviving_group": [
+        "k6_5",
+        "k6_11"
+      ],
+      "determinant": "17521",
+      "unit": {
+        "constant": "17521",
+        "ell_power": 0
+      },
+      "adjugate_identity_verified": true,
+      "selected_equations_verified": true,
+      "equations_after_elimination": 8,
+      "terms_after_elimination": 4399,
+      "seconds": 0.715
+    },
+    {
+      "stage": 9,
+      "source_level": 7,
+      "rank": 5,
+      "matrix_shape": [
+        9,
+        6
+      ],
+      "selected_rows": [
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "selected_variables": [
+        "k7_0",
+        "k7_1",
+        "k7_2",
+        "k7_3",
+        "k7_4"
+      ],
+      "surviving_group": [
+        "k7_5"
+      ],
+      "determinant": "2589",
+      "unit": {
+        "constant": "2589",
+        "ell_power": 0
+      },
+      "adjugate_identity_verified": true,
+      "selected_equations_verified": true,
+      "equations_after_elimination": 16,
+      "terms_after_elimination": 45566,
+      "seconds": 5.305
+    },
+    {
+      "stage": 10,
+      "source_level": 8,
+      "rank": 5,
+      "matrix_shape": [
+        11,
+        6
+      ],
+      "selected_rows": [
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "selected_variables": [
+        "k8_0",
+        "k8_1",
+        "k8_2",
+        "k8_3",
+        "k8_4"
+      ],
+      "surviving_group": [
+        "k8_5"
+      ],
+      "determinant": "24164",
+      "unit": {
+        "constant": "24164",
+        "ell_power": 0
+      },
+      "adjugate_identity_verified": true,
+      "selected_equations_verified": true,
+      "equations_after_elimination": 30,
+      "terms_after_elimination": 341200,
+      "seconds": 4.692
+    }
+  ],
+  "solver_manifests": [
+    "cluster/generated_reduced/reduced_zero_fast_p32003.solver.json"
+  ],
+  "scope": "One complementary branch over the fixed generic second jet. The other branch is needed for a full-slice exclusion. Finite jets only.",
+  "seconds": 219.007
+}

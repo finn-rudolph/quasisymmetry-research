@@ -66,3 +66,25 @@ The latter checkpoint uses the updated FLINT remainder implementation.
 The comparisons substantiate that the optimized arithmetic agrees with
 the original explicit implementation through stage 8. They do not
 independently certify every higher-stage model or decide any zero set.
+
+## Context renaming and terminal storage
+
+The later optimization replaces context conversion through Python term
+dictionaries by a FLINT composition mapping every retained generator to
+its identically named generator in the smaller context. The omitted
+generators do not occur in any polynomial state by the explicit support
+scan, so mapping them to zero changes no polynomial. Future kernel
+generators and both Laurent unit generators are explicitly retained.
+This is a polynomial-ring isomorphism on the used subring, and preserves
+the Laurent relation. `optimization_check.py` verifies the concrete API
+over Q and at both primes; the zero-branch stage8 checkpoint before and
+after this change has identical equations, W, and variable lists.
+
+For final stage10, when jet export is disabled, all residual coefficient
+rows and compatibility equations are formed before releasing the stored
+reconstruction vector. No subsequent operation reads it except to perform
+unused substitutions or to count its terms. The c6/c7 profile gauges run
+only at stages8/9. Exact equations, W, chart maps and substitution records
+agreed in the before/after stage10 slice check. See `final_audit.md` for
+the independent source review. A model with released reconstruction is
+not an object from which to evaluate later residuals or resume stage11.

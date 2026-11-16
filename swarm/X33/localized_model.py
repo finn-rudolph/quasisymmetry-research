@@ -25,7 +25,7 @@ from flint import nmod_mpoly_ctx, fmpq_mpoly_ctx, nmod_mat, fmpq_mat
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from model import Model, Series
+from model import Model, Series, choose_constant_pivot
 
 
 class UnsafePivot(RuntimeError):
@@ -154,24 +154,8 @@ class LocalizedModel(Model):
         count = 0
         while True:
             self.eqs = [self.normalize(poly) for poly in self.eqs if self.normalize(poly)]
-            best = None
-            for ei, equation in enumerate(self.eqs):
-                terms = equation.to_dict()
-                candidates, bad = {}, set()
-                for monomial, coefficient in terms.items():
-                    support = [j for j, degree in enumerate(monomial) if degree]
-                    if len(support) == 1 and monomial[support[0]] == 1:
-                        candidates[support[0]] = coefficient
-                    else:
-                        bad.update(support)
-                for index, coefficient in candidates.items():
-                    if index in bad or (allowed is not None and index not in allowed):
-                        continue
-                    if index in (self.ell_index, self.inverse_index):
-                        continue
-                    key = (len(terms), -index)
-                    if best is None or key < best[0]:
-                        best = key, ei, index, coefficient
+            best = choose_constant_pivot(self.eqs, len(self.names), allowed,
+                                         (self.ell_index, self.inverse_index))
             if best is None:
                 break
             _, ei, index, coefficient = best

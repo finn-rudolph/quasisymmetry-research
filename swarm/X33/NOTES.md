@@ -214,3 +214,24 @@ and the requested referee sections. No new existence or exclusion claim yet.
   log `runs/reduced_zero_fast_p32003.txt`. A fourth-transfer one-column
   calculation for the remaining pressure direction is also being derived
   independently; no result or rank claim yet.
+
+## Round 9: complete complementary-branch solver input
+
+- SUCCESS: zeroL full stage10 package at32003 completed219s under4GB.
+  30 compatibility equations,26 active physical coordinates,degree11,
+  341200terms. The27th presented coordinate is the final homogeneous
+  k8_5 direction, absent from all compatibility rows and safely forgotten.
+  Three second-transfer determinants verified17521,2589,24164 (constants).
+  Every adjugate identity and selected eliminated equation checked.
+- Source `runs/reduced_zero_fast_p32003_L10.json` and its equation chunks;
+  solver/package manifests in `cluster/generated_reduced/` with sameprefix.
+  Fully guarded solver input:30variables/34equations,9,308,937bytes split
+  into6 bounded SHA-256-checked parts. No solver run yet.
+- Further equivalent pivot selection uses degree1 in the candidate variable
+  and a nonzero constant derivative, avoiding Python scans of all monomials.
+  Exact before/after whole-stage10 slice equations/guards/substitutions pass,
+  `runs/optimization_check_pivot.txt`. Both old and new pivot rules select
+  the same shortest equation and highest variable tie-break.
+- Next: full genericL package at32003,600s/4GB; log
+  `runs/reduced_generic_fast_p32003.txt`. Full zeroL msolve and independent
+  pressure fourth-transfer probe follow, one heavy job at a time.

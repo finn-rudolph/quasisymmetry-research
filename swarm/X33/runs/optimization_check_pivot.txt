@@ -1,0 +1,25 @@
+CROSS_CONTEXT_COMPOSE_PASS 0
+CROSS_CONTEXT_COMPOSE_PASS 32003
+CROSS_CONTEXT_COMPOSE_PASS 32009
+{"phase": "raw", "level": 6, "equations": 6, "terms": 76, "seconds": 0.03}
+{"level": 6, "final": false, "equations": 1, "active": 5, "substitutions": 5, "max_degree": 1, "terms": 6, "Xterms": 1804, "seconds": 0.058}
+{"phase": "raw", "level": 7, "equations": 11, "terms": 250, "seconds": 0.06}
+{"level": 7, "final": false, "equations": 5, "active": 15, "substitutions": 6, "max_degree": 2, "terms": 84, "Xterms": 5640, "seconds": 0.121}
+{"phase": "raw", "level": 8, "equations": 20, "terms": 977, "seconds": 0.13}
+{"level": 8, "final": false, "equations": 13, "active": 22, "substitutions": 8, "max_degree": 2, "terms": 500, "Xterms": 18712, "seconds": 0.317}
+{"phase": "raw", "level": 9, "equations": 34, "terms": 3390, "seconds": 0.26}
+{"level": 9, "final": false, "equations": 26, "active": 28, "substitutions": 9, "max_degree": 3, "terms": 2112, "Xterms": 55994, "seconds": 0.873}
+{"phase": "raw", "level": 10, "equations": 54, "terms": 10927, "seconds": 0.57}
+{"level": 10, "final": true, "equations": 45, "active": 34, "substitutions": 9, "max_degree": 3, "terms": 7573, "Xterms": 72542, "seconds": 1.614}
+{"phase": "raw", "level": 6, "equations": 6, "terms": 76, "seconds": 0.03}
+{"level": 6, "final": false, "equations": 1, "active": 5, "substitutions": 5, "max_degree": 1, "terms": 6, "Xterms": 1804, "seconds": 0.058}
+{"phase": "raw", "level": 7, "equations": 11, "terms": 250, "seconds": 0.06}
+{"level": 7, "final": false, "equations": 5, "active": 15, "substitutions": 6, "max_degree": 2, "terms": 84, "Xterms": 5640, "seconds": 0.114}
+{"phase": "raw", "level": 8, "equations": 20, "terms": 977, "seconds": 0.13}
+{"level": 8, "final": false, "equations": 13, "active": 22, "substitutions": 8, "max_degree": 2, "terms": 500, "Xterms": 18712, "seconds": 0.265}
+{"phase": "raw", "level": 9, "equations": 34, "terms": 3390, "seconds": 0.27}
+{"level": 9, "final": false, "equations": 26, "active": 28, "substitutions": 9, "max_degree": 3, "terms": 2112, "Xterms": 55994, "seconds": 0.639}
+{"phase": "raw", "level": 10, "equations": 54, "terms": 10927, "seconds": 0.56}
+TERMINAL_RECONSTRUCTION_RELEASED 10
+{"level": 10, "final": true, "equations": 45, "active": 34, "substitutions": 9, "max_degree": 3, "terms": 7573, "Xterms": 0, "seconds": 0.613}
+TERMINAL_JET_DISPOSAL_AND_PIVOT_PASS {"equations": 45, "old_jet_terms": 72542, "new_jet_terms": 0}
