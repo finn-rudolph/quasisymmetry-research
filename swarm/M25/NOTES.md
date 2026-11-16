@@ -1,6 +1,6 @@
 # M25 notes: the stellarator-symmetric vacuum problem as an ODE system on the symmetry line
 
-**Status (16 Nov, 02:35):** the line system is explicit, validated, and reduced to real line functions (k, h, a, g; strain s).
+**Status (16 Nov, 01:55; earlier log times below are approximate, about 40 min too late):** the line system is explicit, validated, and reduced to real line functions (k, h, a, g; strain s).
 Found (exact, symbolic over Q): (E0) a' = N1/(2k) [definition of s]; (E1) s' = S1/(2 k^2 g), S1 = 48 terms [the principal
 stage-5 ODE R1]; stage 6 (level-3 hidden conditions (Delta T)_10, (Delta D)_10) gives exactly: g''' determined (pivot s a),
 k'''' determined (pivot h a), and ONE new stage-5 ODE CA (911 terms, linear in k''', h''', g''); the two candidates agree
@@ -51,3 +51,13 @@ On {W != 0}: E <=> Delta chi = 0, T := det(grad F, grad G, grad H) = 0, D := det
   Saved: runs/stage6_real.pkl, runs/stage6_phase.pkl, runs/stage5_conditions.pkl.
 - 02:30 Generators through stage 9 computed in 14 s (largest D^4_1: 83k terms). Level count (n conditions at normal level n):
   level 3 = {g''', k'''', CA}; level 5 will give 5 functions on the 12-dim phase space, level 7 gives 7, ...
+- 01:50 (real time) pjet.py: POINTWISE engine mod p (i in F_p), real line functions, stage-by-stage linear solves with constant
+  pivots, conditions on core variables. Independent of the symbolic route (Taylor series in x instead of the derivation D).
+  Cross-check: on a slice (k0=1, h0, a0, g0, s0 numeric; core k1,k2,k3,h1,h2,h3,g1,g2) the engine's a2 equals the symbolic
+  R1 solution and its first condition (nominal stage 7) is proportional to the symbolic CA (t20_pjet_test.py). 
+  NB nominal stage (X29's stage) of T^k_p is p+4+2k; actual stage p+4+k.
+- 01:55 slice.py: generic slice to nominal stage L + msolve. Nominal stage 9 on a random slice: 7 variables, 7 conditions (running).
+- 02:00 Generic slice seed 1 (p = 65521; k0 = 1, random h0, a0, g0, s0; ALL of k1,k2,k3,h1,h2,g1,g2 free, h3 from CA):
+  nominal stage 9: 7 conditions (degree 8, ~330 terms each, quadratic in (k3, g2)); nominal stage 10: 19 conditions (deg <= 10);
+  msolve: UNIT ideal at nominal stage 10 (141 s). runs/slice_seed1_L10.txt, runs/slice_L10.ms. [CLAIM, exact mod p]
+  So in these variables the pointwise statement (P) is a 4-parameter family (h0, a0, g0, s0) of 7-variable systems.
