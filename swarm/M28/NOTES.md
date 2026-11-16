@@ -1,8 +1,9 @@
 # M28 NOTES (a new route for the general case)
 
-**STATUS (16 Nov, round 1):** reading done; five candidate routes assessed (Section 1); pursuing R5 (orbit Fourier
-modes / finite trigonometric degree, a provable class) and R2 (exact global identities, to be closed positively or
-documented as a no-go). Nothing proved yet.
+**STATUS (16 Nov, round 2):** routes assessed (Section 1). R5 gives results (hand proofs, being written in theorem.md
+and machine-checked): (i) Newton form X_tt = DX x X_theta of the normal form; (ii) Theorem P: u perpendicular to a
+fixed direction e => axisymmetric (no finite-mode assumption); (iii) finite trigonometric degree K: a global fixed
+leading frame; K <= 2 => axisymmetric (K = 2 impossible). General K open. R2: no reverse inequality found.
 
 **RESUME HERE:** Section 3 (work log) says what is running / next. Scripts: `swarm/M28/*.py`, run with
 `SW_MEM_GB=2 swarm/sw run M28 swarm/M28/<script>`.
@@ -79,6 +80,19 @@ Rellich / Pohozaev identities) were tried on paper: Rellich identities with inva
 (to be filled as they are verified)
 
 ## 3. Work log
+
+- Round 2 (R5). Newton form: with D := P_t d_psi - P_psi d_t (derivative along the level curves of P = p + b/2 in the
+  orbit space), X_tt = grad P = DX x X_theta. In null coordinates zeta = X.nu0, zetabar, z of a fixed frame:
+  zeta_tt = [zeta, z], zetabar_tt = [z, zetabar], z_tt = [zetabar, zeta]/2, [a,b] := Da D_w b - D_w a Db, D_w = w d/dw.
+  `modes.py K` prints the mode equations from the top. Results by hand (to be written up):
+  * Theorem P: u.e = 0 => zeta_tt = i Omega^2 zeta_theta (Omega^2 = D z), with (E1), (E2): zeta_theta = lambda(psi,t) zeta_t,
+    then at most one non-zero Fourier mode: circles; Lemma R (P2) => axisymmetric.
+  * finite K: top mode a = X_K, l = top mode of X_t null, l.a = 0; (E1), (E2), Newton mode 2K => the null direction nu0
+    and e3 are constant (global leading frame); zeta has modes [-K, K-1].
+  * K = 2: d = deg X_t, e = deg z_t. d = 1 or e = 0 => Theorem P. (d,e) = (2,1): case B (Z1, H2 != 0) and case A
+    (Z1 = H2 = 0) both force B(theta,t) = L(theta) v(t) with v in a fixed space of dimension <= 2: planar field lines,
+    impossible on an irrational torus. `k2_caseA.py`: the explicit case-A family in (psi, theta, P) coordinates also
+    fails the remaining equations (b constant along lines).
 
 - 16 Nov, round 1: read brief, report (rounds 2-4), HANDOFF, M20/M21/M23/M25/X24/X33 results, M4, P2 lemma_ellipse.
   Derived Section 1. Next: R5 at K = 2 (exact mode equations, sympy), then general K.
