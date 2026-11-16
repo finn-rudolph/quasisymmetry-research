@@ -79,3 +79,15 @@ resource allocation accordingly; generators can also benefit from larger
 memory). It proved the Q6 positive control nonunit modulo32003, validating
 memfd invocation and completed-output recognition. Use `--groebner 2` for a
 full rather than leading basis, retaining the same input.
+
+## Updated priority: beta0 stage12 is ALREADY generated locally
+
+The first beta0 generator is no longer needed at32003. Its complete model
+is now `swarm/X32/runs/beta0_complete_p32003_L12.json` (121 equations,
+50 active variables, 1,044,883 terms; every final symbol coefficient free).
+Run directly:
+
+    python -B swarm/X32/solve_export.py swarm/X32/runs/beta0_complete_p32003_L12.json --saturate rank,strain --timeout 10800 --tag cluster_beta0_completed_solve32003
+
+The generic and r-line generators are still requested. A local30s beta0
+solve is being benchmarked; its status log is `runs/beta0_L12_solve32003.txt`.

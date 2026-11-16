@@ -1,2 +1,3 @@
 RESTORED {"source": "swarm/X32/runs/beta0_p32003_L11.json", "stage": 11, "target": 12, "coefficients": 1569, "terms": 1962456}
 {"level": 12, "final": true, "rows": 204, "cols": 165, "symbol_rank": 154, "kernel": 11, "equations": 121, "substitutions": 2, "active": 50, "context": 50, "terms": 1044883, "Xterms": 26, "maxdegree": 9, "seconds": 91.4083731174469}
+EXPORTED swarm/X32/runs/beta0_complete_p32003_L12.json
