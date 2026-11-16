@@ -1,0 +1,89 @@
+{
+  "stage": 4,
+  "target": 12,
+  "pars": [
+    "1",
+    "1/2",
+    "-1",
+    "0",
+    "0",
+    "0",
+    "0"
+  ],
+  "free": [],
+  "prime": 0,
+  "variables": [
+    "rankW",
+    "ivW"
+  ],
+  "equation_count": 1,
+  "stats": [
+    {
+      "level": 3,
+      "final": false,
+      "rows": 10,
+      "cols": 16,
+      "symbol_rank": 10,
+      "kernel": 6,
+      "equations": 0,
+      "substitutions": 0,
+      "active": 0,
+      "context": 8,
+      "terms": 0,
+      "Xterms": 34,
+      "maxdegree": 0,
+      "seconds": 0.005873441696166992
+    },
+    {
+      "level": 4,
+      "final": false,
+      "rows": 20,
+      "cols": 25,
+      "symbol_rank": 18,
+      "kernel": 7,
+      "equations": 0,
+      "substitutions": 0,
+      "active": 0,
+      "context": 14,
+      "terms": 0,
+      "Xterms": 116,
+      "maxdegree": 0,
+      "seconds": 0.008736848831176758
+    }
+  ],
+  "pivots": [
+    {
+      "level": 3,
+      "variable": "k3v3",
+      "coefficient": "-8",
+      "inverse": "-1/8",
+      "rhs_terms": 1
+    }
+  ],
+  "history": [
+    {
+      "next_level": 3,
+      "old": 6,
+      "new": 8
+    },
+    {
+      "next_level": null,
+      "old": 8,
+      "new": 7
+    },
+    {
+      "next_level": 4,
+      "old": 7,
+      "new": 14
+    }
+  ],
+  "input_parts": [
+    "swarm/X32/runs/rank_beta0_sub_p0_L4.ms.part0"
+  ],
+  "coverage": "All higher coefficients free on the COMPLETE W!=0 chart; constant/explicit-W-unit pivots only, W never fixed.",
+  "rank_chart": {
+    "W": "B0 dot (grad F cross grad(B.grad F))",
+    "inverse_relation": "rankW*ivW-1",
+    "W_fixed": false
+  }
+}

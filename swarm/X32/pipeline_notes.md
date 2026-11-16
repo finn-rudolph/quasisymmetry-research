@@ -227,3 +227,32 @@ All persistent output remains within X32. A unit result requires return
 code zero, a complete expected output format with the matching field,
 and the literal leading basis `[1]`. Timeouts, native failures and
 unexpected outputs have explicit nondecision statuses.
+
+## Optional early Groebner reduction
+
+`solve_export.py --groebner 2` now requests full reduced coefficients;
+the default `--groebner 1` still requests the leading ideal. The direct
+runner accepts `run_solver(..., groebner=2)`. A completed nonunit full
+basis has a separate status from a leading basis.
+
+`groebner_model.py` subclasses `ReducedModel` and, by default, invokes
+bounded modular msolve after each stage starting at seven. The child
+budget is explicitly 30 or 60 seconds. It saves the raw source model,
+canonical input, solver answer and status before any algebraic replacement.
+It accepts only completed coefficient output in the correct field and
+exact supplied variable order, then independently reduces every old
+generator by the supplied basis. Failure or timeout leaves the original
+model unchanged. It also attempts the opposite inclusion by direct
+division of every new generator by the old generators. When both division
+checks vanish, ideal equality is independently certified over F_p.
+Otherwise reverse inclusion is explicitly attributed to trusted exact
+msolve output and the result remains an exact modular CLAIM.
+
+On an accepted basis it reduces reconstructed jet coefficients modulo
+the retained equation ideal, performs only constant affine eliminations,
+and compacts the polynomial context. It introduces no new guard and fixes
+no jet or profile coefficient. `--reduction-seconds` bounds the checking
+and reduction pass; a failed pass does not replace the model. This is an
+optional representation strategy, not an assertion that stage twelve
+becomes tractable. The helper was supplied without launching a run; root
+schedules its smoke tests and any production computations.

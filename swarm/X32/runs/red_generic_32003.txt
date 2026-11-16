@@ -22,3 +22,5 @@ QUOTIENT {"level": 9, "jet_coefficients_changed": 174, "jet_terms_saved": 110482
 EXPORTED swarm/X32/runs/red_generic_p32003_L9.json
 QUOTIENT {"level": 10, "jet_coefficients_changed": 142, "jet_terms_saved": 52739, "equations": 19}
 {"level": 10, "final": false, "rows": 140, "cols": 118, "symbol_rank": 108, "kernel": 10, "equations": 19, "substitutions": 6, "active": 23, "context": 38, "terms": 79360, "Xterms": 2370875, "maxdegree": 11, "seconds": 59.834903955459595}
+EXPORTED swarm/X32/runs/red_generic_p32003_L10.json
+TERM_CAP_UNDECIDED

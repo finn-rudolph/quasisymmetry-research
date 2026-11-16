@@ -1,0 +1,112 @@
+{
+  "model": "swarm/X32/runs/generic_p0_L6.json",
+  "model_sha256": "4816f1cf724c8a1cabe3a0ca1383e30c2ddac980b27e8d0d2d4725be623f5b23",
+  "source_characteristic": 0,
+  "solver_characteristic": 32003,
+  "source_input_parts": [
+    {
+      "path": "swarm/X32/runs/generic_p0_L6.ms.part0",
+      "bytes": 9,
+      "sha256": "73578bc3a520c6657a4c71064c66138b7bdc2a071daa8c28542d71b23d2c5488"
+    }
+  ],
+  "source_input_sha256": "73578bc3a520c6657a4c71064c66138b7bdc2a071daa8c28542d71b23d2c5488",
+  "source_jet_parts": [
+    {
+      "path": "swarm/X32/runs/generic_p0_L6.jet0.json.gz",
+      "sha256": "018981b5112fcea66184dd47b813310ecf8e80d6d9c158f95bc112d1c0edea9a",
+      "bytes": 16259
+    }
+  ],
+  "stage": 6,
+  "target": 6,
+  "pars": [
+    "1",
+    "2",
+    "1",
+    "1",
+    "2",
+    "1",
+    "3"
+  ],
+  "free": [],
+  "saturated_rank_two": true,
+  "saturated_nonzero_normalized_strain": true,
+  "guard_data": {
+    "rank": {
+      "formula": "B0 dot (grad F cross grad(B.grad F))",
+      "normal_form_formula": "4*delta*(alpha*(2*delta+1)+Bz_yz_coefficient)",
+      "independent_normal_form_crosscheck": true,
+      "low_expression": "8*k3v3 + 24",
+      "no_W_value_fixed": true
+    },
+    "strain": {
+      "formula": "(c*(alpha+gamma)+q-r+delta+(c1-d)/c)/2",
+      "tensor": "[[0,t,0],[t,0,0],[0,0,0]]",
+      "low_expression": "3",
+      "normalization": "a_prime/a=(C_prime-D)/C; strain=sym Du-kappa sym(u tensor dp)"
+    },
+    "selected": [
+      "rank",
+      "strain"
+    ],
+    "inverse_variable": "ivGuard",
+    "product_expression": "24*k3v3 + 72",
+    "note": "Rank guard already contains delta; no separate delta inversion is needed."
+  },
+  "variables": [
+    "k3v3",
+    "ivGuard"
+  ],
+  "equations": 1,
+  "source_scope": "All invariant higher jet/profile coefficients free; constant pivots only; no rank-two guard imposed.",
+  "prepared_input_sha256": "b0e0eb30e609565dbd5c3d6807d9501a8204b7474c99fc931b1bf10831f72e1e",
+  "prepared_input_bytes": 52,
+  "all_polynomials_expanded": true,
+  "modular_coefficients_canonical": true,
+  "literal_input_reparse_passed": true,
+  "no_additional_slices": true,
+  "input_parts": [
+    "swarm/X32/runs/solver_smoke.input.part0000.txt"
+  ],
+  "command": [
+    "msolve",
+    "-f",
+    "/proc/self/fd/3",
+    "-o",
+    "/proc/self/fd/4",
+    "-t",
+    "6",
+    "-v",
+    "2",
+    "-g",
+    "1"
+  ],
+  "threads": 6,
+  "timeout_seconds": 10,
+  "returncode": 0,
+  "timed_out": false,
+  "seconds": 0.017948820008314215,
+  "outcome": "completed_nonunit_leading_basis",
+  "expected_completed_basis_format": true,
+  "unit_ideal_certified": false,
+  "answer_parts": [
+    "swarm/X32/runs/solver_smoke.answer.part0000.txt"
+  ],
+  "diagnostic_parts": [
+    "swarm/X32/runs/solver_smoke.solver.part0000.txt"
+  ],
+  "answer_sha256": "9a94829f3937571b6d6388d1c62db271cff87aed12234b6f6f98d334b7d7a850",
+  "answer_bytes": 203,
+  "diagnostic_sha256": "5a550dfa7a2dc83ad0bfeb574a964c26774346c9112907362087a9f2810397df",
+  "diagnostic_bytes": 2883,
+  "inherited_affinity": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "memory_limit_inherited": true
+}

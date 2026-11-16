@@ -1,0 +1,388 @@
+{
+  "stage": 10,
+  "target": 12,
+  "pars": [
+    "1",
+    "1/2",
+    "-1",
+    "0",
+    "0",
+    "0",
+    "0"
+  ],
+  "free": [],
+  "prime": 0,
+  "variables": [
+    "rankW",
+    "ivW",
+    "k3v0",
+    "k3v1",
+    "k3v2",
+    "k3v4",
+    "k3v5",
+    "k4v0",
+    "k4v1",
+    "k4v2",
+    "k4v3",
+    "k4v5",
+    "k4v6",
+    "k5v0",
+    "k5v2",
+    "k5v3",
+    "k5v5",
+    "k6v0",
+    "k6v1",
+    "k6v3",
+    "k6v4",
+    "k6v6",
+    "k7v0",
+    "k7v1",
+    "k7v4",
+    "k7v6",
+    "k8v1",
+    "k8v4",
+    "k8v5"
+  ],
+  "equation_count": 51,
+  "stats": [
+    {
+      "level": 3,
+      "final": false,
+      "rows": 10,
+      "cols": 16,
+      "symbol_rank": 10,
+      "kernel": 6,
+      "equations": 0,
+      "substitutions": 0,
+      "active": 0,
+      "context": 8,
+      "terms": 0,
+      "Xterms": 34,
+      "maxdegree": 0,
+      "seconds": 0.005873441696166992
+    },
+    {
+      "level": 4,
+      "final": false,
+      "rows": 20,
+      "cols": 25,
+      "symbol_rank": 18,
+      "kernel": 7,
+      "equations": 0,
+      "substitutions": 0,
+      "active": 0,
+      "context": 14,
+      "terms": 0,
+      "Xterms": 116,
+      "maxdegree": 0,
+      "seconds": 0.008736848831176758
+    },
+    {
+      "level": 5,
+      "final": false,
+      "rows": 32,
+      "cols": 35,
+      "symbol_rank": 28,
+      "kernel": 7,
+      "equations": 1,
+      "substitutions": 1,
+      "active": 3,
+      "context": 20,
+      "terms": 8,
+      "Xterms": 588,
+      "maxdegree": 2,
+      "seconds": 0.027171850204467773
+    },
+    {
+      "level": 6,
+      "final": false,
+      "rows": 48,
+      "cols": 48,
+      "symbol_rank": 40,
+      "kernel": 8,
+      "equations": 2,
+      "substitutions": 1,
+      "active": 9,
+      "context": 27,
+      "terms": 47,
+      "Xterms": 3503,
+      "maxdegree": 3,
+      "seconds": 0.12484860420227051
+    },
+    {
+      "level": 7,
+      "final": false,
+      "rows": 66,
+      "cols": 62,
+      "symbol_rank": 54,
+      "kernel": 8,
+      "equations": 6,
+      "substitutions": 3,
+      "active": 15,
+      "context": 32,
+      "terms": 731,
+      "Xterms": 21362,
+      "maxdegree": 4,
+      "seconds": 0.9080827236175537
+    },
+    {
+      "level": 8,
+      "final": false,
+      "rows": 88,
+      "cols": 79,
+      "symbol_rank": 70,
+      "kernel": 9,
+      "equations": 14,
+      "substitutions": 3,
+      "active": 20,
+      "context": 38,
+      "terms": 4053,
+      "Xterms": 99421,
+      "maxdegree": 5,
+      "seconds": 5.261594772338867
+    },
+    {
+      "level": 9,
+      "final": false,
+      "rows": 112,
+      "cols": 97,
+      "symbol_rank": 88,
+      "kernel": 9,
+      "equations": 29,
+      "substitutions": 4,
+      "active": 24,
+      "context": 43,
+      "terms": 28736,
+      "Xterms": 407125,
+      "maxdegree": 7,
+      "seconds": 28.86335253715515
+    },
+    {
+      "level": 10,
+      "final": false,
+      "rows": 140,
+      "cols": 118,
+      "symbol_rank": 108,
+      "kernel": 10,
+      "equations": 50,
+      "substitutions": 4,
+      "active": 29,
+      "context": 49,
+      "terms": 108361,
+      "Xterms": 1409893,
+      "maxdegree": 9,
+      "seconds": 127.81103372573853
+    }
+  ],
+  "pivots": [
+    {
+      "level": 3,
+      "variable": "k3v3",
+      "coefficient": "-8",
+      "inverse": "-1/8",
+      "rhs_terms": 1
+    },
+    {
+      "level": 5,
+      "variable": "k4v4",
+      "coefficient": "-2",
+      "inverse": "-1/2",
+      "rhs_terms": 9
+    },
+    {
+      "level": 6,
+      "variable": "k5v4",
+      "coefficient": "16",
+      "inverse": "1/16",
+      "rhs_terms": 45
+    },
+    {
+      "level": 7,
+      "variable": "k6v5",
+      "coefficient": "-4",
+      "inverse": "-1/4",
+      "rhs_terms": 160
+    },
+    {
+      "level": 7,
+      "variable": "k5v1",
+      "coefficient": "1/10*rankW",
+      "inverse": "10*ivW",
+      "rhs_terms": 139
+    },
+    {
+      "level": 7,
+      "variable": "k5v6",
+      "coefficient": "1/8*rankW",
+      "inverse": "8*ivW",
+      "rhs_terms": 185
+    },
+    {
+      "level": 8,
+      "variable": "k7v5",
+      "coefficient": "80",
+      "inverse": "1/80",
+      "rhs_terms": 534
+    },
+    {
+      "level": 8,
+      "variable": "k6v2",
+      "coefficient": "rankW",
+      "inverse": "ivW",
+      "rhs_terms": 535
+    },
+    {
+      "level": 8,
+      "variable": "k6v7",
+      "coefficient": "1/10*rankW",
+      "inverse": "10*ivW",
+      "rhs_terms": 699
+    },
+    {
+      "level": 9,
+      "variable": "k8v6",
+      "coefficient": "-6",
+      "inverse": "-1/6",
+      "rhs_terms": 1447
+    },
+    {
+      "level": 9,
+      "variable": "k7v3",
+      "coefficient": "1/4*rankW",
+      "inverse": "4*ivW",
+      "rhs_terms": 1883
+    },
+    {
+      "level": 9,
+      "variable": "k7v2",
+      "coefficient": "3/4*rankW",
+      "inverse": "4/3*ivW",
+      "rhs_terms": 2085
+    },
+    {
+      "level": 9,
+      "variable": "k7v7",
+      "coefficient": "1/12*rankW",
+      "inverse": "12*ivW",
+      "rhs_terms": 2238
+    },
+    {
+      "level": 10,
+      "variable": "k9v6",
+      "coefficient": "224",
+      "inverse": "1/224",
+      "rhs_terms": 3732
+    },
+    {
+      "level": 10,
+      "variable": "k8v3",
+      "coefficient": "5/2*rankW",
+      "inverse": "2/5*ivW",
+      "rhs_terms": 5988
+    },
+    {
+      "level": 10,
+      "variable": "k8v2",
+      "coefficient": "3/5*rankW",
+      "inverse": "5/3*ivW",
+      "rhs_terms": 6200
+    },
+    {
+      "level": 10,
+      "variable": "k8v8",
+      "coefficient": "1/14*rankW",
+      "inverse": "14*ivW",
+      "rhs_terms": 6497
+    }
+  ],
+  "history": [
+    {
+      "next_level": 3,
+      "old": 6,
+      "new": 8
+    },
+    {
+      "next_level": null,
+      "old": 8,
+      "new": 7
+    },
+    {
+      "next_level": 4,
+      "old": 7,
+      "new": 14
+    },
+    {
+      "next_level": 5,
+      "old": 14,
+      "new": 21
+    },
+    {
+      "next_level": null,
+      "old": 21,
+      "new": 20
+    },
+    {
+      "next_level": 6,
+      "old": 20,
+      "new": 28
+    },
+    {
+      "next_level": null,
+      "old": 28,
+      "new": 27
+    },
+    {
+      "next_level": 7,
+      "old": 27,
+      "new": 35
+    },
+    {
+      "next_level": null,
+      "old": 35,
+      "new": 32
+    },
+    {
+      "next_level": 8,
+      "old": 32,
+      "new": 41
+    },
+    {
+      "next_level": null,
+      "old": 41,
+      "new": 38
+    },
+    {
+      "next_level": 9,
+      "old": 38,
+      "new": 47
+    },
+    {
+      "next_level": null,
+      "old": 47,
+      "new": 43
+    },
+    {
+      "next_level": 10,
+      "old": 43,
+      "new": 53
+    },
+    {
+      "next_level": null,
+      "old": 53,
+      "new": 49
+    }
+  ],
+  "input_parts": [
+    "swarm/X32/runs/rank_beta0_sub_p0_L10.ms.part0",
+    "swarm/X32/runs/rank_beta0_sub_p0_L10.ms.part1",
+    "swarm/X32/runs/rank_beta0_sub_p0_L10.ms.part2",
+    "swarm/X32/runs/rank_beta0_sub_p0_L10.ms.part3",
+    "swarm/X32/runs/rank_beta0_sub_p0_L10.ms.part4"
+  ],
+  "coverage": "All higher coefficients free on the COMPLETE W!=0 chart; constant/explicit-W-unit pivots only, W never fixed.",
+  "rank_chart": {
+    "W": "B0 dot (grad F cross grad(B.grad F))",
+    "inverse_relation": "rankW*ivW-1",
+    "W_fixed": false
+  }
+}

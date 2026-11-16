@@ -1,0 +1,19 @@
+Z2_PASS
+{"level": 3, "final": false, "rows": 10, "cols": 16, "symbol_rank": 10, "kernel": 6, "equations": 0, "substitutions": 0, "active": 0, "context": 8, "terms": 0, "Xterms": 34, "maxdegree": 0, "seconds": 0.005873441696166992}
+RANK_CHART {"substitutions": 1, "equations": 0, "W_fixed": false}
+EXPORTED swarm/X32/runs/rank_beta0_sub_p0_L3.json
+{"level": 4, "final": false, "rows": 20, "cols": 25, "symbol_rank": 18, "kernel": 7, "equations": 0, "substitutions": 0, "active": 0, "context": 14, "terms": 0, "Xterms": 116, "maxdegree": 0, "seconds": 0.008736848831176758}
+EXPORTED swarm/X32/runs/rank_beta0_sub_p0_L4.json
+{"level": 5, "final": false, "rows": 32, "cols": 35, "symbol_rank": 28, "kernel": 7, "equations": 1, "substitutions": 1, "active": 3, "context": 20, "terms": 8, "Xterms": 588, "maxdegree": 2, "seconds": 0.027171850204467773}
+EXPORTED swarm/X32/runs/rank_beta0_sub_p0_L5.json
+{"level": 6, "final": false, "rows": 48, "cols": 48, "symbol_rank": 40, "kernel": 8, "equations": 2, "substitutions": 1, "active": 9, "context": 27, "terms": 47, "Xterms": 3503, "maxdegree": 3, "seconds": 0.12484860420227051}
+EXPORTED swarm/X32/runs/rank_beta0_sub_p0_L6.json
+{"level": 7, "final": false, "rows": 66, "cols": 62, "symbol_rank": 54, "kernel": 8, "equations": 6, "substitutions": 3, "active": 15, "context": 32, "terms": 731, "Xterms": 21362, "maxdegree": 4, "seconds": 0.9080827236175537}
+EXPORTED swarm/X32/runs/rank_beta0_sub_p0_L7.json
+{"level": 8, "final": false, "rows": 88, "cols": 79, "symbol_rank": 70, "kernel": 9, "equations": 14, "substitutions": 3, "active": 20, "context": 38, "terms": 4053, "Xterms": 99421, "maxdegree": 5, "seconds": 5.261594772338867}
+EXPORTED swarm/X32/runs/rank_beta0_sub_p0_L8.json
+{"level": 9, "final": false, "rows": 112, "cols": 97, "symbol_rank": 88, "kernel": 9, "equations": 29, "substitutions": 4, "active": 24, "context": 43, "terms": 28736, "Xterms": 407125, "maxdegree": 7, "seconds": 28.86335253715515}
+EXPORTED swarm/X32/runs/rank_beta0_sub_p0_L9.json
+{"level": 10, "final": false, "rows": 140, "cols": 118, "symbol_rank": 108, "kernel": 10, "equations": 50, "substitutions": 4, "active": 29, "context": 49, "terms": 108361, "Xterms": 1409893, "maxdegree": 9, "seconds": 127.81103372573853}
+EXPORTED swarm/X32/runs/rank_beta0_sub_p0_L10.json
+TERM_CAP_UNDECIDED

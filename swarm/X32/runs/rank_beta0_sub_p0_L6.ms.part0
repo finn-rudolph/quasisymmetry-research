@@ -1,0 +1,5 @@
+rankW,ivW,k3v0,k3v1,k3v2,k3v4,k3v5,k4v1,k4v2,k4v3
+0
+1*rankW^3+12/5*rankW^2*k3v0-4*rankW^2*k3v1-288/25*rankW*k3v0*k3v1-96/25*rankW*k3v1^2+112/5*rankW^2*k3v2+768/25*rankW*k3v0*k3v2-896/25*rankW*k3v1*k3v2+3072/25*rankW*k3v2^2-4/5*rankW^2*k3v4+96/25*rankW*k3v1*k3v4-256/25*rankW*k3v2*k3v4-48/25*rankW*k3v0*k3v5-112/25*rankW*k3v1*k3v5+64/25*rankW*k3v2*k3v5+16/25*rankW*k3v4*k3v5-16/25*rankW*k3v5^2-348/25*rankW*k3v0+36*rankW*k3v1-4368/25*rankW*k3v2+768/25*k3v1*k3v2-6912/25*k3v2^2+116/25*rankW*k3v4-128/25*rankW*k3v5-128/25*k3v1*k3v5+768/25*k3v2*k3v5+256/25*rankW*k4v1+384/25*rankW*k4v2-384/25*rankW*k4v3-512/25*k3v2*k4v3+128/25*k3v5*k4v3-41/25*rankW-896/25*k3v1+4448/25*k3v2-72/25*k3v5-192/25*k4v1-384/25*k4v2+512/25*k4v3-352/25,
+1*rankW^2-12*rankW*k3v1+40*rankW*k3v2+64*k3v2^2-3*rankW+8*k3v1-32*k3v2+3,
+1*rankW*ivW-1

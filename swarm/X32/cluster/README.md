@@ -65,3 +65,17 @@ If a small fixed-slice model is unit at both primes, regenerate with
 `--prime 0`, then compute a rational Bezout/dual certificate. Do not infer
 Q emptiness solely from modular units. X29's rational dual method is the
 reference; a characteristic-zero certificate is still outstanding for X32.
+
+## Solver commands now available and smoke-tested
+
+After the generators above finish:
+
+    python -B swarm/X32/solve_export.py swarm/X32/runs/cluster_generic_p32003_L12.json --saturate rank,strain --timeout 10800 --tag cluster_generic_solve32003
+    python -B swarm/X32/solve_export.py swarm/X32/runs/cluster_beta0_p32003_L12.json --saturate rank,strain --timeout 10800 --tag cluster_beta0_solve32003
+    python -B swarm/X32/solve_export.py swarm/X32/runs/cluster_rline_p32003_L12.json --saturate rank,strain --timeout 10800 --tag cluster_rline_solve32003
+
+The utility defaults to six msolve threads (edit the submitted invocation's
+resource allocation accordingly; generators can also benefit from larger
+memory). It proved the Q6 positive control nonunit modulo32003, validating
+memfd invocation and completed-output recognition. Use `--groebner 2` for a
+full rather than leading basis, retaining the same input.

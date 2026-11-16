@@ -6,12 +6,13 @@ from mhs_model import MHSModel,ROOT
 from reduced_model import ReducedModel
 
 ap=argparse.ArgumentParser()
-ap.add_argument('--case',choices=['generic','beta0','beta0_sub','rline'],required=True)
+ap.add_argument('--case',choices=['generic','beta0','beta0_sub','rline','simple'],required=True)
 ap.add_argument('--prime',type=int,default=32003)
 ap.add_argument('--stage',type=int,default=12)
 ap.add_argument('--reduce',action='store_true')
 a=ap.parse_args()
-cases={'generic':('1,2,1,1,2,1,3',[]),
+cases={'simple':('1,0,1,0,0,0,1',[]),
+       'generic':('1,2,1,1,2,1,3',[]),
        'beta0':('1,0,-1,0,0,0,0',[]),
        'beta0_sub':('1,1/2,-1,0,0,0,0',[]),
        'rline':('1,2,1,1,2,1,3',['r'])}

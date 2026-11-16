@@ -280,7 +280,8 @@ def read_fd(fd):
     return b''.join(pieces)
 
 
-def run_solver(prepared,stem,seconds,prime):
+def run_solver(prepared,stem,seconds,prime,groebner=1):
+    assert groebner in (1,2)
     descriptors=[]
     try:
         for label in ('input','answer','diagnostics'):
@@ -289,7 +290,7 @@ def run_solver(prepared,stem,seconds,prime):
         with os.fdopen(os.dup(infd),'wb') as stream: stream.write(prepared)
         os.lseek(infd,0,os.SEEK_SET)
         command=['msolve','-f',f'/proc/self/fd/{infd}','-o',f'/proc/self/fd/{outfd}',
-                 '-t','6','-v','2','-g','1']
+                 '-t','6','-v','2','-g',str(groebner)]
         started=time.monotonic();timed_out=False
         print('RUN',json.dumps(dict(command=command,timeout_seconds=seconds)),flush=True)
         try:
@@ -312,9 +313,10 @@ def run_solver(prepared,stem,seconds,prime):
         if unit: outcome='completed_unit_ideal'
         elif timed_out: outcome='timeout_no_decision'
         elif rc!=0: outcome='solver_failure_no_decision'
-        elif expected_basis: outcome='completed_nonunit_leading_basis'
+        elif expected_basis: outcome=('completed_nonunit_leading_basis' if groebner==1 else
+                                     'completed_nonunit_full_basis')
         else: outcome='unexpected_output_no_decision'
-        return dict(command=command,threads=6,timeout_seconds=seconds,returncode=rc,
+        return dict(command=command,threads=6,groebner_output=groebner,timeout_seconds=seconds,returncode=rc,
                     timed_out=timed_out,seconds=elapsed,outcome=outcome,
                     expected_completed_basis_format=bool(rc==0 and expected_basis),
                     unit_ideal_certified=unit,answer_parts=answer_paths,diagnostic_parts=log_paths,
@@ -333,6 +335,7 @@ def main():
                     help='Explicit guards: rank (default when flag alone), strain, or rank,strain')
     ap.add_argument('--timeout',type=int,default=60)
     ap.add_argument('--prime',type=int)
+    ap.add_argument('--groebner',type=int,choices=[1,2],default=1)
     ap.add_argument('--tag')
     ap.add_argument('--export-only',action='store_true')
     args=ap.parse_args()
@@ -350,7 +353,7 @@ def main():
     if args.export_only:
         print('EXPORT_ONLY_NO_SOLVER_DECISION',flush=True)
         return
-    solver=run_solver(prepared,stem,args.timeout,record['solver_characteristic'])
+    solver=run_solver(prepared,stem,args.timeout,record['solver_characteristic'],args.groebner)
     record.update(solver)
     status=Path(str(stem)+'.status.json')
     bounded_write(status,json.dumps(record,indent=2)+'\n')

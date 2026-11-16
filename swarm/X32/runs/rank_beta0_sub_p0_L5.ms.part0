@@ -1,0 +1,4 @@
+rankW,ivW,k3v1,k3v2
+0
+1*rankW^2-12*rankW*k3v1+40*rankW*k3v2+64*k3v2^2-3*rankW+8*k3v1-32*k3v2+3,
+1*rankW*ivW-1

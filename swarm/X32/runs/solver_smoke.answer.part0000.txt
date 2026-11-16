@@ -1,0 +1,8 @@
+#Leading ideal data
+#---
+#field characteristic: 32003
+#variable order:       k3v3, ivGuard
+#monomial order:       graded reverse lexicographical
+#length of basis:      1 element
+#---
+[k3v3^1*ivGuard^1]:
