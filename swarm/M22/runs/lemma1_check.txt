@@ -1,0 +1,5 @@
+Part A: I1 [0, 0, 0]  I2 0  I3 0
+Part B, n = 2: residual of claim 1: 0; residual of claim 2: 0
+Part B, n = 3: residual of claim 1: 0; residual of claim 2: 0
+Part B, n = 4: residual of claim 1: 0; residual of claim 2: 0
+ALL OK
