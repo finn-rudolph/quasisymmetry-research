@@ -187,5 +187,7 @@ checked against X13's W = ranktwo()), `sweep3.py`, `wline_gb.py`, `wline_family.
   400 s (alpha_y test): undecided locally (`runs/core_a0_hw_p32003_L9.txt`); added to cluster/README.md.
 - F_1009 scan of the second line (a,h,k,r,t) = (1,1,1,w,-w), every w in F_1009: B(9) holds at all 1009 points, no
   failure (`runs/scan_omega_1009.txt`, 1399 s).
-- Still running at the end of the session: Singular lift over Q on the generic slice (1,1,1,1,-1), 45 min limit;
-  its outcome, if any, is the last lines of `runs/cert_batch_b_generic.txt` (CERTIFICATE PASSED, or "did not finish").
+- Singular lift over Q on the generic slice (1,1,1,1,-1), 45 min limit: did NOT finish (timeout, rc 124, about
+  1.3 GB resident at 23 min); no certificate (`runs/cert_batch_b_generic.txt`). (Its output file had been unlinked by
+  a clean-up while it ran, hence the grep message in the log; the rc 124 is the timeout itself, so the outcome
+  "not finished" is unaffected.) Exact-Q B(9) on slices with a != 0 remains open.

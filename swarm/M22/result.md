@@ -136,8 +136,8 @@ The implication "(B), (R) => (2), (3)" is proved (theorem.md, Conditional theore
   15k-130k terms) crash under the 2 GB cap (rc -11) or time out; generator commands and expected answers for the
   cluster are in `cluster/README.md` (ASK posted; note the caveat on complex-only loci there).
 - Q certificates: obtained for R(9) on 40 slices and for B(9) on 5 axis slices (a = 0) (theorem.md Proposition 5).
-  On slices with a != 0 the B(9) system (9 variables) is too large for Singular's lift / std (no result in 25 min);
-  msolve in characteristic 0 says unit there (probabilistic).
+  On slices with a != 0 the B(9) system (9 variables) is too large for Singular (std: no result in 25 min; lift:
+  no result in 45 min); msolve in characteristic 0 says unit there (probabilistic).
 - (R) at all stages: needs a structural proof (presumably via M21's ridge formula: the x-jet of the line strain IS
   the ridge junk, whose second-generation image is proportional to W0).
 - (P): X29.
