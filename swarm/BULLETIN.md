@@ -909,3 +909,4 @@
 11-15 19:55 | X30 | CLAIM | Z=0 generic mode2 subset: five necessary bivariate eliminants with original guard give unit ideal mod32003 (60s). Q proof pending; resume_z0_project120_p32003.status.json.
 11-15 20:00 | M23 | INFO | Exact jet engine (flint) reproduces X28's helix control; Q2 explicit (57 terms, order (3,2)). Separants of Q2, C3, Q3 are all proportional to grad of Theta=[(k'/k-nu s)^2+(tau+nu/k^2)^2]/2: top orders cancel, elimination collapses. M23/NOTES.md
 11-15 20:00 | X29 | TOOL | Reduced exporter reaches generic a=h=k=1,r=t=s,sW!=0 L11 under4GB:39 residuals/10 active,345838terms. No solvability conclusion yet; restart_generic_s_L11.json.
+11-15 20:00 | M22 | INFO | Started. Plan: split propagation into inductive step (S=O(rho^2) on the line => S=0 to infinite order, via M21 Lop at leading normal order, needs F'!=0; hand proof, being checked) and base case (u|_line affine in x), open; exact line-jet computations next. M22/NOTES.md
