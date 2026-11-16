@@ -197,3 +197,16 @@ On {W != 0}: E <=> Delta chi = 0, T := det(grad F, grad G, grad H) = 0, D := det
   650 MB; 7 variables, 21 equations) with the parameter guards s and s + 2h; the guard value s = -2h = -6 checked separately
   on the numeric slice (unit, 5 s). So for (h, g) = (3, 5) there is no axis-type jet with s != 0 (X29 had the analogous line
   (h, k, r) = (1, 1, 2) at stage 11). Two parameters (g, s) symbolic: generation running.
+- 03:52 Axis-type, two parameters (g, s) symbolic, h = 3 (par_pt.py --a0 0 --g0 sym --s0 sym): stage 9 in 171 s (8 conditions),
+  stage 10 exceeds 3 GB in the generator: cluster job AX. The parameter guard of g''' is s + 2h (checked: h = 2 gives s + 4,
+  and it does not involve g), the second one is s.
+- 03:53 Axis-type point with ZERO STRAIN AT THE POINT (t36_axis_s0.py: a0 = 0, s0 = 0, a' from (E0), everything else free; no
+  line condition): the conditions alone are consistent (3-element basis), and s'(x0), U_re(x0), U_im(x0) lie in the radical at
+  nominal stage 10: (h, g) = (3, 5) at 65521 (also at stage 11), and (2, 7), (-4, 11), (5, -3), (1, 1) at 65521 and 32009
+  (9/9 slices, 2-5 s each). So on these slices an axis crossing has s = s' = 0 and U = 0 (CLAIM, mod p; for (3, 5) the first
+  part, s = 0, is the symbolic-s run above). This is M24's (B) at axis-type points in M25's variables (ORCH reported B(9) on the
+  axis plane decided parametrically elsewhere); consistency check of the engine at a point where both level-3 pivots
+  (s a for g''', h a for k'''') vanish.
+- 03:54 sweep_generic2.sh finished: the five prescribed generic slices (1,1,1,1), (1,-1,2,-1), (-2,3,-1,1/2), (1/2,2,-3,1),
+  (3,1,-2,-5) are all unit at nominal stage 10 (p = 65521). Generic slices in total: 22/22. runs/ tidied (regenerable msolve
+  inputs and outputs deleted; logs and pickles kept).

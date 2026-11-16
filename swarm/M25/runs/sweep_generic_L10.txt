@@ -17,3 +17,5 @@ slice: p=32009  k0=1 h0=16 a0=21 g0=13 s0=10  fixed {} | rc 0, 301.9 s, basis: 1
 slice: p=65521  k0=1 h0=1 a0=1 g0=1 s0=1  fixed {} | rc 0, 155.2 s, basis: 1 element | first element: [1]:
 slice: p=65521  k0=1 h0=1 a0=-1 g0=2 s0=-1  fixed {} | rc 0, 169.1 s, basis: 1 element | first element: [1]:
 slice: p=65521  k0=1 h0=-2 a0=3 g0=-1 s0=32761  fixed {} | rc 0, 180.6 s, basis: 1 element | first element: [1]:
+slice: p=65521  k0=1 h0=32761 a0=2 g0=-3 s0=1  fixed {} | rc 0, 154.4 s, basis: 1 element | first element: [1]:
+slice: p=65521  k0=1 h0=3 a0=1 g0=-2 s0=-5  fixed {} | rc 0, 142.6 s, basis: 1 element | first element: [1]:
