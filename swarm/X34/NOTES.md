@@ -1,7 +1,11 @@
 # X34 working memory
 
-Status: active, 2026-11-16. Lane is characteristic-zero certificates for
-specific previously modular finite-jet exclusions. No new theorem yet.
+Status: FINISHED LOCALLY, 2026-11-16. `result.md` and `theorem.md` are
+the final inventory. X30 mode3/4 chart covers fully certified over Q;
+M22 generic-Z2 plus W=-30 cubic slice proved; X33 exact smaller models
+proved but Q exclusions unresolved; X29/X27 Q jobs handed to cluster.
+All local runs ended. Remaining work requires larger certificate
+computations, with explicit verifiers/jobs saved under `cluster/`.
 
 Read protocol, SEARCH_INSTRUCTIONS, mission, referee sections X27/X29/X30/
 M22/X33, and the referenced certificate methods. Network and installations
