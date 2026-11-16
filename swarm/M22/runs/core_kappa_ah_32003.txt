@@ -1,0 +1,2 @@
+CORE 45 equations, active ['a', 'h', 'ia', 'k3v1', 'k3v3', 'k4v4'] terms 255184 degrees up to 40 pivot factors ['a*h^2 + 8821*a + 31998*h + 1', 'h']
+TEST {"stage": 9, "pars": ["1", "1", "1", "1", "-1"], "free": ["a", "h"], "freekappa": [], "prime": 32003, "seed": 5, "rc": -11, "seconds": 222.1, "unit": false, "leading": "", "variables": ["T", "G0", "G1", "k4v4", "k3v3", "k3v1", "ia", "h", "a"], "pivot_factors": ["a*h^2 + 8821*a + 31998*h + 1", "h"]}

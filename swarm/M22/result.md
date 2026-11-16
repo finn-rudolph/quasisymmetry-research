@@ -67,8 +67,17 @@ Model: X29's exact invariant exporter (constant-pivot elimination, no component 
 - Positive control: on (a,0,0,0,0) (F' = 0) the explicit non-Killing solutions chi = z, u = (xy, a-(x^2+y^2)/2, 1)
   exist and the model keeps them (T*alpha_y - 1 not unit).
 - Equations needed on (1,1,1,1,-1): those of degree <= 7 (42 of 46); no small subsystem.
-- Exhaustive scans of parameter lines over the small field F_1009 (every value of the parameter): see NOTES.md,
-  Round 5, for the outcome (`scan_line.py`, `runs/scan_*_1009.txt`).
+- Parameters free, Killing-potential coordinates specialised (`core_kappa.py`: k3v0, k4v0, ... set to random field
+  elements; pseudo-elimination with parameter-only pivots; guards for the pivot factors): alpha = 0 for ALL (h, r)
+  in the algebraic closure of F_p off the guard curves (h = 0 and one curve depending on the chosen values), at
+  a = 1 (p = 32003) and a = 1/2, 0, 3 (p = 65521) (unit ideals, 3-13 s; `runs/core_kappa.jsonl`); likewise for
+  ALL a != 0 at h = r = 1 (guard a^2 + const). With (a, h) or (a, h, r) free, or with one Killing-potential
+  coordinate left free, msolve exceeds the 2 GB cap (rc -11): no result.
+  In the 8-dimensional space (a, h, r; k3v0..k7v0) of low data, the set E where B(9) fails is constructible. The
+  fixed-slice runs (random (a,h,r), Killing-potential coordinates free) show that the projection of E to the
+  parameter space (a,h,r) is not dense; these runs (random a and Killing-potential values, (h,r) free) show that
+  its projection to (a; k3v0..k7v0) is not dense. Evidence, not a proof: E could still be a thin set.
+- Exhaustive point scans of parameter lines over F_1009 (`scan_line.py`): outcome in NOTES.md, Round 5.
 
 ## 3. The dG = 0 alternative, route 4 (CLAIM: exact computations on fixed second jets; exact family)
 
@@ -84,9 +93,15 @@ Model: `wline_model.py` (conditions [x^j] d_y G(x,0,0) = 0, j <= L-4; strain fre
   of it G = B.grad F vanishes identically through the computed degree (7 at L = 9, 9 at L = 11, 11 at L = 13) and W
   likewise (`wline_family.py`, `runs/wline_family_L13.txt`): jets of fields with |B| constant along field lines, of
   the type of Proposition 4.
-- Parametric along a line (a = h = k = t = 1, r free; `wline_param.py`): with guards s != 0, a h^2 != k (r - h) and
-  the one pivot factor (r - 17/4) the ideal is (1) over F_32003(bar); the pivot slice is unit by itself. So on this
-  line the exceptional set is exactly the point r = 2 of the hypersurface.
+- Whole planes of second jets (`scan_wlines.py`: (h, r) free; for EVERY h in F_p the r-line is decided over the
+  algebraic closure with the guards s != 0, a h^2 != k (r - h) and the pivot factors, pivot slices checked
+  separately): no exceptional line at all for p = 103 with (a,k,t) = (1,1,1), (3,1,2) and for p = 107 with
+  (1/2,1,-3), (-2,1,5), (5,1,0), (7,-1,1/3) (`runs/scanwl_10[37]*.txt`). So on these planes the exceptional set of R(9) is
+  exactly {s = 0} and the helical hypersurface.
+- **A complex-only exceptional locus.** For primes with -1 a square the same scan finds exactly the lines
+  4 h^2 + k^2 = 0 (p = 101: h = +-5 for k = 1, h = +-10 for k = 2, for a = 1 and a = 2; p = 65521: h = i/2), with
+  two values of r on each. So over C there are stage-9 jets with W = 0 along the line, s != 0, off the helical
+  hypersurface; they have no real points. A certificate for R must be real-algebraic (as for M18's quadric).
 - Positive controls: constant B with stream-function witnesses, and the purely toroidal field with
   u = d_phi + w(R) d_Z (h = 0, r = 0), are found by the model.
 
@@ -107,9 +122,10 @@ The implication "(B), (R) => (2), (3)" is proved (theorem.md, Conditional theore
 
 ## 5. Open, and what a proof needs
 - (B) and (R) for ALL real second jets. A field with zero line strain and u not Killing has alpha != 0 on a dense
-  subset of l, so (B) is needed along a curve of second jets: sampling does not prove it. The parametric msolve runs
-  (1, 2 or 3 of (a, h, r) free; 10-13 variables, 15k-130k terms) crash under the 2 GB cap (rc -11) or time out;
-  generator commands and expected answers for the cluster are in `cluster/README.md` (ASK posted).
+  subset of l, so (B) is needed along a curve of second jets (and of Killing-potential coordinates): sampling does
+  not prove it. The full parametric msolve runs (parameters and all kernel coordinates free; 10-13 variables,
+  15k-130k terms) crash under the 2 GB cap (rc -11) or time out; generator commands and expected answers for the
+  cluster are in `cluster/README.md` (ASK posted; note the caveat on complex-only loci there).
 - A Q certificate on a fixed slice: Singular (lift, std) does not finish (25 min); msolve characteristic 0 says unit.
 - (R) at all stages: needs a structural proof (presumably via M21's ridge formula: the x-jet of the line strain IS
   the ridge junk, whose second-generation image is proportional to W0).
@@ -125,14 +141,16 @@ The implication "(B), (R) => (2), (3)" is proved (theorem.md, Conditional theore
 | Conditional theorem (B, R => cases (2), (3)) | proved implication | theorem.md Sec. 5 |
 | B(9) on 54 zero-strain second jets | CLAIM: exact mod p (46 slices at two primes); 6 slices char 0 (msolve, probabilistic) | sweep2.py, sweep_line.py, slice_q.py |
 | B(7) false (dimension 3, degree 32 on one slice) | CLAIM: exact mod p (Singular, msolve) | to_singular.py, elim_ms.py |
-| R(9) on 44 + 7 second jets; hypersurface exactly a h^2 = k(r-h) on one parameter line | CLAIM: exact mod p (two primes for the 44) | sweep3.py, wline_param.py |
+| R(9) on 44 + 7 second jets; exceptional set = {s = 0} + helical hypersurface on 6 planes (every h in F_p, r over the closure); complex locus 4h^2 + k^2 = 0 | CLAIM: exact mod p | sweep3.py, wline_param.py, scan_wlines.py |
+| B(9) for all (h, r) at fixed a and specialised Killing-potential coordinates (4 runs) | CLAIM: exact mod p | core_kappa.py |
 | On the hypersurface: G = 0 to the visible order at L = 9, 11, 13 | CLAIM: exact mod p at random points of the variety | wline_family.py |
 
 ## Files (swarm/M22/)
 theorem.md, NOTES.md, cluster/README.md; lemma1_check.py, helical_check.py; base case: line_model.py,
 sweep_line.py, sweep2.py, show_eqs.py, elim_ms.py, elim7.py, to_singular.py, subset_test.py, slice_q.py,
-scan_line.py; route 4: wline_model.py, sweep3.py, wline_gb.py, wline_family.py, wline_minors.py; parametric:
-line_param.py, core_param.py, wline_param.py, pivots.py, pivots2.py; slice_cert.py (exact-Q attempt); logs in runs/.
+scan_line.py; route 4: wline_model.py, sweep3.py, wline_gb.py, wline_family.py, wline_minors.py, scan_wlines.py, scan_wplane.py;
+parametric: line_param.py, core_param.py, core_kappa.py, wline_param.py, pivots.py, pivots2.py; slice_cert.py
+(exact-Q attempt); point_s0.py (side question); logs in runs/.
 Reproduce the two central computations (about 1 s each after a 2 s build):
     swarm/sw run M22 swarm/M22/sweep_line.py 9 32003 chk 1,1,1,1          # B(9) on (1,1,1,1,-1)
     swarm/sw run M22 swarm/M22/wline_model.py --stage 9 --pars 1,1,1,1,1  # R(9) on (1,1,1,1,1)

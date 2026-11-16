@@ -1,3 +1,4 @@
 built 52 equations 3.3 s; target 1007*k3v1 + 930*k3v3 pairs []
 progress 200 bad [] fails [] 602 s
 progress 400 bad [] fails [] 1019 s
+progress 600 bad [] fails [] 1637 s

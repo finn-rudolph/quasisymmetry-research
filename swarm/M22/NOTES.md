@@ -1,15 +1,14 @@
 # M22 notes (stellarator-symmetric vacuum QS: zero strain along the symmetry line)
 
-**Status (15 Nov, 20:35):** (1) INDUCTIVE STEP proved by hand (Lemma 1: S_u = O(rho^2) on the line and F' != 0
-=> u Killing; write-up in theorem.md in progress). (2) BASE CASE (zero strain on the line => quadratic part of u at
-every line point vanishes): TRUE at invariant stage 9 on 8 fixed zero-strain second jets, exact mod 32003 (msolve:
-ideal + T*alpha - 1 is the unit ideal; base ideal = the linear Killing ideal), incl. the umbilic slice h = 0 and the
-axis slice a = 0. At stage 7 it is FALSE (non-Killing components, dim 3, degree 32; 3-jet projection = one relation).
-See Round 2. (3) ROUTE 4 (dG = 0, i.e. W = 0 along the line, strain not assumed zero): at stage 9 the jets with
-non-zero strain exist only on the hypersurface a h^2 = k (r - h) of second jets (40 of 40 slices off it: unit ideal;
-9 of 9 on it: non-unit), and there they have G = B.grad F = 0 to the visible order: the helical rank-one family
-chi = d phi + c Z, u = alpha(R) d_phi + beta(R) d_Z (exact solutions, B symmetric, |B| constant on field lines).
-See Round 3. Parametric core for the base case (h, r free at a = 1) running.
+**Status (15 Nov, ~21:55, FINAL):** see `result.md` (summary, evidence levels) and `theorem.md` (proofs).
+PROVED: Lemma 1 / Corollary 3 (S_u = O(rho^2) on a symmetry line with F' != 0 => u Killing), Proposition 2 (zero line
+strain = osculating Killing fields; base case <=> u|_l affine), Proposition 4 (exact helical rank-one family, second
+jets a h^2 = k (r - h)), and the conditional theorem (B, R => cases (2), (3)).
+CLAIM (exact mod p on fixed second jets / planes, a few slices in characteristic 0): B(9) (zero strain ALONG the
+line forces the Killing 2-jet; false at stage 7) and R(9) (dG = 0 along the line with strain != 0 only on the helical
+hypersurface, there G = 0 to visible order at L = 9, 11, 13; complex-only extra locus 4h^2 + k^2 = 0).
+OPEN: B and R for all real second jets (full parametric runs exceed 2 GB; `cluster/README.md`), R at all stages,
+Q certificates, X29's pointwise statement, the pressure analogue. Rounds 1-5 below are the working history.
 
 ## Setting
 E: Delta chi = 0, div u = 0, [u, grad chi] = 0, u.grad chi = 1. sigma(x,y,z) = (x,-y,-z), chi odd, u anti-invariant,
@@ -154,11 +153,13 @@ checked against X13's W = ranktwo()), `sweep3.py`, `wline_gb.py`, `wline_family.
   elements, the low parameters free, pseudo-elimination, msolve with T*(alpha_y + c alpha_z) - 1 and pivot guards):
     h free (a = r = 1), p = 32003: unit (0.1 s; core in (h, k3v1, k3v3, k4v4));
     (h, omega) free: unit at a = 1 (p = 32003, 12 s), a = 1/2, a = 0, a = 3 with k = -1 (p = 65521, 3-13 s);
-    (h, omega, k3v0) free: msolve rc -11 after 382 s; (a, h, omega) free: 549659 terms, rc -11 after 307 s (memory).
+    a free (h = r = 1, chart a != 0), p = 32003: unit (0.2 s; guard a^2 + 16777);
+    (h, omega, k3v0) free: msolve rc -11 after 382 s; (a, h) free: 255184 terms, rc -11 after 222 s;
+    (a, h, omega) free: 549659 terms, rc -11 after 307 s (memory).
   So: for the chosen Killing-potential values, B(9) holds for ALL (h, r) in the algebraic closure off the guard curves
-  (h = 0 and one conic-like curve depending on the chosen values), at each of the four a's. Together with the
-  fixed-slice runs (Killing-potential coordinates free) this bounds the dimension of a possible exceptional set in
-  the 8-dimensional space (a, h, r; k3v0..k7v0) by 5 from the first kind and by 2 from the second kind of slice
-  (generic slices of dimension d meet every component of dimension >= 8 - d): at most 2-dimensional, if at all.
+  (h = 0 and one conic-like curve depending on the chosen values), at each of the four a's. In the 8-dimensional
+  space (a, h, r; k3v0..k7v0) the set E where B(9) fails is constructible; the fixed-slice runs show that its
+  projection to (a,h,r) is not dense, these runs that its projection to (a; k3v0..k7v0) is not dense. (These are
+  coordinate slices, so no bound on dim E follows; E could still be a thin set.)
 - The exhaustive F_1009 point scans of two parameter lines for B(9) (`scan_line.py`): see the SCAN DONE lines in
   `runs/scan_h_1009.txt`, `runs/scan_omega_1009.txt` (slow: about 1.5 s per value).
