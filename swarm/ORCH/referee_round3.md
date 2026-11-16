@@ -1541,3 +1541,10 @@ X35's toric form of X30's generic all-eta system: unit mod 32003 and 65521 (75 s
 characteristic 0 returns [1] (90 s; multi-modular, not a certificate). Exact Q `liftstd` (saturated and guard power 2)
 timed out at 3 h. Status unchanged: the generic part of the all-eta mode-2 statement is a CLAIM (two primes, two
 equivalent formulations, char-0 msolve); a Q certificate is still missing.
+
+## Cluster addendum to X29 / M25 (16 Nov 06:30)
+
+M25's `par_umbpt.py --L 10` (X29's umbilic second jet (1,0,1,1,1) with W a symbolic parameter, M25's line variables and
+automatic guards) is the UNIT ideal mod 32009 and mod 65521 (msolve -g 2, 42-46 min, 13 GB). **CLAIM (exact mod p at two
+primes): over the umbilic second jet there is no invariant stage-10 jet for any admissible W.** This closes, mod p, the
+stratum X29 left open (X29 had only W = -2).
