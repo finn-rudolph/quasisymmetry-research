@@ -185,3 +185,7 @@ checked against X13's W = ranktwo()), `sweep3.py`, `wline_gb.py`, `wline_family.
 - Axis plane a = 0 with (h, omega) and ALL kernel coordinates free (`core_param.py --pars 0,1,1,1,-1 --free h,omega`,
   p = 32003): core 45 equations, 9 variables, 22390 terms; msolve rc -11 after 370 s (alpha_z test) and timeout at
   400 s (alpha_y test): undecided locally (`runs/core_a0_hw_p32003_L9.txt`); added to cluster/README.md.
+- F_1009 scan of the second line (a,h,k,r,t) = (1,1,1,w,-w), every w in F_1009: B(9) holds at all 1009 points, no
+  failure (`runs/scan_omega_1009.txt`, 1399 s).
+- Still running at the end of the session: Singular lift over Q on the generic slice (1,1,1,1,-1), 45 min limit;
+  its outcome, if any, is the last lines of `runs/cert_batch_b_generic.txt` (CERTIFICATE PASSED, or "did not finish").

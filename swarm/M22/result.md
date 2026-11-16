@@ -79,10 +79,11 @@ Model: X29's exact invariant exporter (constant-pivot elimination, no component 
   fixed-slice runs (random (a,h,r), Killing-potential coordinates free) show that the projection of E to the
   parameter space (a,h,r) is not dense; these runs (random a and Killing-potential values, (h,r) free) show that
   its projection to (a; k3v0..k7v0) is not dense. Evidence, not a proof: E could still be a thin set.
-- Exhaustive point scan of a parameter line over a small field (`scan_line.py`): B(9) holds at EVERY point of the
-  line (a,h,k,r,t) = (1,h,1,1,-1), h in F_1009 (1009 slices, Killing-potential coordinates free, no failure;
-  `runs/scan_h_1009.txt`). Since -1 is a square mod 1009, a complex-only locus of the kind found for R (Section 3)
-  would have rational points there: none seen for B on this line.
+- Exhaustive point scans of two parameter lines over a small field (`scan_line.py`): B(9) holds at EVERY point of
+  the lines (a,h,k,r,t) = (1,h,1,1,-1), h in F_1009, and (1,1,1,w,-w), w in F_1009 (1009 slices each,
+  Killing-potential coordinates free, no failure; `runs/scan_h_1009.txt`, `runs/scan_omega_1009.txt`). Since -1 is a
+  square mod 1009, a complex-only locus of the kind found for R (Section 3) would have rational points there: none
+  seen for B on these lines.
 - The full parametric jobs (B_h, B_a, B_hw, R_hr and the variants listed in `cluster/README.md`) are being run by
   the orchestrator on the cluster (swarm/ORCH/cluster/JOBS.md); their answers are not part of this file.
 
