@@ -1,13 +1,13 @@
 # M28 NOTES (a new route for the general case)
 
-**STATUS (16 Nov, round 3):** routes assessed (Section 1). Proved (theorem.md, hand proofs + exact checks): Lemma N
+**STATUS (16 Nov, FINAL; lane ended, nothing running):** routes assessed (Section 1). Proved (theorem.md, hand proofs + exact checks): Lemma N
 (Newton form), Theorem Q (symmetry orbits on parallel planes or concentric spheres => axisymmetric), Corollary Q1,
 Lemma F (finite trigonometric degree: constant leading frame), Theorem K2 (degree <= 2 => axisymmetric), Lemma T
 (two-harmonic families excluded by Newton's equation). General degree K: conjecture; the one-torus mechanism of K = 2
 fails at K = 3 (float64 experiment `torus_ode.py`, analysed exactly). R2 (global identities): no reverse inequality;
 reasons in Section 2. result.md written.
 
-**RESUME HERE:** Section 3 (work log) says what is running / next. Scripts: `swarm/M28/*.py`, run with
+**RESUME HERE:** see the last block of this file (end of Section 3). Scripts: `swarm/M28/*.py`, run with
 `SW_MEM_GB=2 swarm/sw run M28 swarm/M28/<script>`.
 
 ## 0. Setting used throughout (normal form NF; C6 / P2, accepted)
