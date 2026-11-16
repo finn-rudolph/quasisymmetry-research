@@ -3,8 +3,9 @@
 All statements concern **finite formal near-axis expansions**, on X28's
 phi-independent particular beta branch, with arclength s, eta=B0=1 and
 psi=r^2/2. They neither construct a convergent magnetic field nor establish
-embedded flux tori. The certified curves below are regular closed immersed
-nonplanar axes; embeddedness is not asserted.
+embedded flux tori. The certified curves below are regular closed embedded
+nonplanar axes; `closure_proof.md` and `runs/embedding_arb.json` provide the
+separate embeddedness certificate.
 
 ## 1. Exact family and its scalar equation
 
@@ -64,7 +65,9 @@ a Laurent polynomial vanishing on an interval vanishes coefficientwise.
 
 The Q2 coefficients impose b11=0. The even coefficients at powers
 kappa^-2,kappa^0,kappa^2 uniquely determine b20,b02,pp when
-nu != 0,omega. `pressure_frequency_solve.py` solves them exactly, obtaining
+nu != 0,omega (the determinant, with rows kappa^2,kappa^-2,kappa^0 and
+columns b20,b02,pp, is -32nu^3(nu-omega)/9).
+`pressure_frequency_solve.py` solves them exactly, obtaining
 the saved `Q2` expressions. The odd third-order coefficients force
 c21=c03. Substitute the second-order expressions and this gauge relation.
 Of C3 and Q3, precisely these five even coefficients remain:
@@ -158,8 +161,9 @@ outside the zero-quadrupole component. The full decimal profiles in
 their exact definitions are the rational functions evaluated at the
 certified geometry and the unique certified H root.
 
-No statement about global embeddedness, nested tori, convergence, or an
-exact quasisymmetric equilibrium follows from this finite formal result.
+Embeddedness of the three axes has been certified separately. No claim
+about a convergent field, nested invariant flux tori, or an exact
+quasisymmetric equilibrium follows from this finite formal result.
 
 ## 4. Fourth order: seven closed branches excluded, one divisor remains
 

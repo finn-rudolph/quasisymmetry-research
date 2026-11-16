@@ -1,0 +1,97 @@
+Initial seed for pseudo-random number generator is 1794797302
+
+--------------- INPUT DATA ---------------
+#variables                       4
+#equations                       4
+#invalid equations               0
+field characteristic             0
+homogeneous input?               0
+signature-based computation      0
+monomial order                 DRL
+basis hash table resetting     OFF
+linear algebra option            2
+initial hash table size     131072 (2^17)
+max pair selection             ALL
+reduce gb                        1
+#threads                         1
+info level                       1
+generate pbm files               0
+------------------------------------------
+Initial prime is 1126953661
+
+---------------- TIMINGS ----------------
+overall(elapsed)        0.01 sec
+overall(cpu)            0.01 sec
+select                  0.00 sec   9.6%
+symbolic prep.          0.00 sec  28.2%
+update                  0.00 sec  29.6%
+convert                 0.00 sec  13.8%
+linear algebra          0.00 sec  13.9%
+reduce gb               0.00 sec   0.0%
+-----------------------------------------
+
+---------- COMPUTATIONAL DATA -----------
+size of basis                    35
+#terms in basis                1050
+#pairs reduced                  480
+#GM criterion                 15096
+#redundant elements             142
+#rows reduced                   997
+#zero reductions                308
+max. matrix data                673 x 1048 (3.941%)
+max. symbolic hash table size  2^11
+max. basis hash table size     2^16
+-----------------------------------------
+
+
+---------------- TIMINGS ----------------
+overall(elapsed)        0.02 sec
+overall(cpu)            0.00 sec
+-----------------------------------------
+
+---------- COMPUTATIONAL DATA -----------
+degree of ideal                  58
+#dense rows                      23
+#normal forms                     0
+total density                    50.0%
+density of the free part         50.0%
+deg. elim. pol.                  58
+deg. sqfr. elim. pol.            58
+-----------------------------------------
+
+
+---------------- TIMINGS ----------------
+multi-mod overall(elapsed)      0.00 sec
+multi-mod F4                    0.00 sec
+multi-mod FGLM                  0.00 sec
+-----------------------------------------
+
+multi-modular steps
+------------------------------------------------------------------------------------------------------
+{2}{4}{8}[0][2][3]{16}[1]{32}
+------------------------------------------------------------------------------------------------------
+
+---------- COMPUTATIONAL DATA -----------
+#primes                          32
+#bad primes                       0
+-----------------------------------------
+
+---------------- TIMINGS ----------------
+CRT and ratrecon(elapsed)       0.00 sec
+-----------------------------------------
+
+---------------- TIMINGS ----------------
+rational param(elapsed)         0.10 sec
+rational param(cpu)             0.09 sec
+-----------------------------------------
+Maximum bit size in elimination polynomial: 366
+Maximum bit size of coeffs in parametrizations: [462, 373, 369]
+Real root isolation starts at precision 128
+Number of real roots: 10
+Starts real root extraction.
+Elapsed time (real root extraction) = 0.00
+
+
+------------------------------------------------------------------------------------
+msolve overall time           0.10 sec (elapsed) /  0.09 sec (cpu)
+------------------------------------------------------------------------------------

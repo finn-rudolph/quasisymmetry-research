@@ -23,8 +23,9 @@ def reduce_parameters(E,p,vals):
     for mon,c in p.to_dict().items():
         coef=mp.mpf(int(c.p))/int(c.q)
         for name,e in zip(E.names,mon):
-            if e and name not in ('k0','L','k1','u','v'):coef*=vals[name]**e
+            if e and name not in ('k0','L','k1','u','v'):coef*=vals[name]**int(e)
         key=(mon[E.idx['k0']]-mon[E.idx['L']],mon[E.idx['k1']],mon[E.idx['u']],mon[E.idx['v']])
+        key=tuple(int(z) for z in key)
         d[key]=d.get(key,mp.mpf(0))+coef
     return {k:v for k,v in d.items() if v}
 
