@@ -1,0 +1,11 @@
+   [guard] new unit (for ni2): h0 + 57331*g0
+stage 5: eliminated ['ni2']; 0 conditions, terms [] (0.0s)
+stage 6: eliminated ['ni3']; 0 conditions, terms [] (0.3s)
+   [guard] new unit (for nr4): h0
+stage 7: eliminated ['ni4', 'nr4', 's3v', 's2v']; 0 conditions, terms [] (12.4s)
+stage 8: eliminated ['ni5', 'nr5', 's4v']; 1 conditions, terms [402] (85.4s)
+FLINT exception (General error):
+    Unable to allocate memory (16500360).
+timeout: the monitored command dumped core
+swarm/sw: line 98: 657302 Aborted                    taskset -c "$cores" timeout "$t" "$py" "$@"
+[sw] 10 min since your last sync: update swarm/M27/NOTES.md, then run  swarm/sw sync M27 <TAG> "..."

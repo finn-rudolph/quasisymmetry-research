@@ -32,3 +32,22 @@ A NON-unit answer for a target would exhibit an exceptional set of (h0, g0): ple
 if possible, the elimination ideal in (h0, g0) (`-e`), and rerun with `--L 11`.
 If the generator of M25's AX job printed parameter guards (factors like s0, 2 h0 + s0), please post them: each guard locus is
 a separate two-parameter run (`--s0` cannot express s0 = -2 h0 here; M25's `par_pt.py` slices cover them numerically).
+
+## Update 12:20: smaller formulation (preferred): `ax8_lazy.py`
+
+Same statement and variables as AXA, but the unknowns s_j, n_j that occur linearly with a pivot in the parameters are
+eliminated stage by stage (the pivots are declared as guards and printed), so msolve sees about 10 variables instead of 26.
+On numeric slices: 8 variables, 24 conditions, every target `[1]` in 2 s. With (h0, g0) symbolic the generator passes
+stage 9 in 70 s under 3 GB but stage 10 needs more memory than the lane has (FLINT out of memory at 3 GB): please run the
+generator with 64-128 GB.
+
+    python3 swarm/M27/ax8_lazy.py --L 10 --p <prime> [--s0 sym] --tag <tag>          (run from the repository root)
+
+| Job | Command | Expected |
+|---|---|---|
+| AXL2 | `python3 swarm/M27/ax8_lazy.py --L 10 --p 65521 --tag AXL2_p65521` (and 32009): part (ii), (h0, g0) symbolic, s0 = 0. Exports `swarm/M27/runs/AXL2_p65521_L10_base.ms` and target files `..._{s1v,nr2,ni2,nr3,ni3,s2v}.ms`; `msolve -g 2` on each TARGET file | `[1]` for every target file. Please post the line `GUARDS (units): [...]` of the generator (each guard locus is a one-parameter run that I do locally) |
+| AXL1 | `python3 swarm/M27/ax8_lazy.py --L 10 --p 65521 --s0 sym --tag AXL1_p65521` (and 32009): part (i), (h0, g0, s0) symbolic; exports `..._base.ms` (guard g0 * s0 * (pivots) * gd = 1) | `[1]`; please post the GUARDS line |
+
+If AXL2 / AXL1 succeed, AXA is not needed (cancel it if it is still running and the cores are wanted).
+Already decided locally, mod 65521 (NOTES.md): the sub-case U(x0) = 0 of part (ii) with (h0, g0) symbolic at nominal
+stage 9 (`--n2zero 1`): `[1]` on the complement of the guards g0, h0, 8 h0 + g0, 16 h0 + g0, 192 h0^3 - 72 h0^2 g0 - 17 h0 g0^2 - g0.
