@@ -1225,6 +1225,17 @@ No result.md (work in progress committed by the orchestrator). Rerun here: `rati
 - **Zero-strain second jets s = 0: every real one carries exact analytic Killing-witness (symmetric) germs; a rational
   stage-11 point on (1,1,1,1,-1) with W = -4: ACCEPTED in outline.** So emptiness including s = 0 is false for a
   trivial reason (symmetric germs); the relevant question is non-zero strain, consistent with X27.
-- Seven generic rational slices, the a = 0 line, and the umbilic slice (1,0,1,1,1): unit ideal at 32003 and 32009 for
-  invariant stage 11: CLAIM (exact mod p).
+- Seven generic rational slices and the a = 0 line: unit ideal at 32003 and 32009 for invariant stage 11: CLAIM (exact
+  mod p). The umbilic slice (1,0,1,1,1) is unit at both primes ONLY on its branch W = -2; W + 2 != 0 is undecided
+  (scope correction by X29 itself after the restart, bulletin 15 Nov 20:08; this note originally listed the whole slice).
 - Open: the full non-zero-strain locus (parametric elimination ran out of memory at stage 11 under 4 GB).
+
+## Tool caveat: msolve misreads coefficients of 2^63 and more modulo p (found by X30, 15 Nov 20:05)
+
+X30 found, and the orchestrator reproduced (msolve 0.11, p = 32003, input x - A, x - (A mod p)): coefficients below
+2^63 are reduced correctly; from 2^63 up they are misread and a false `[1]` can result. Over Q (characteristic 0) large
+integers are read correctly. Scan of every saved `.ms` / `.ms.xz` input in `swarm/` (285 files): coefficients >= 2^63
+occur only in X30's own `resume_*` / `scope_*` files (X30 withdrew the affected Z0 modular claim itself and now
+pre-reduces); X13's models (at most 55 bits, hence also the K1 cluster runs), M21's A63/M33 exports, X27's slice and
+X29's files are unaffected. Inputs that were generated in memory and never saved could not be scanned. Rule from now
+on: reduce every coefficient mod p before writing a modular msolve input.
