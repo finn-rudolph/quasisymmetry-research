@@ -194,7 +194,22 @@ and seven unknowns for (P_G). In M25's cluster list the first assertion is job A
   (`runs/ax_slices_L10.txt`). This is what Lemma F predicts once s_0 = s_1 = U_0 = U_1 = 0: at nominal stage L the
   level-1 equation is available to x-order L - 5 and the level-3 equations to x-order L - 7.
   With the levels <= 3 alone nothing is forced at nominal stages 9, 10: the start of the induction uses level 5.
-- Parametric versions: Section 4 of `result.md`.
+- Both parts on more slices (`ax_sweep.sh`, `runs/ax_sweep.txt`): part (ii) on 13 pairs (h, g), among them h = 0, 16h + g = 0,
+  8h + g = 0, g = 4h (a'(x0) = 0), 10 of them at two primes: all five targets in the radical; part (i) on 30 triples at two
+  primes and on 4 triples of the locus s = -2h (a parameter guard of M25's job AX): unit.
+- Adapted variables (a_j, s_j, n_j: Taylor coefficients of a, s and m = u_c at the point; `ax3_adapted.py`): on the slice
+  (h, g) = (1, 6) the ideal of the nominal-stage-10 conditions with s(x0) = 0 IS the linear ideal (s_1, .., s_6, n_2, .., n_7):
+  exactly the symmetric jets, reduced.
+- Lemma F re-derived by M25's pointwise engine (independent code): with the levels <= 3 only and (H_2) imposed, the ideal at
+  nominal stage L = 9, 10, 11 is the linear ideal (s_2..s_(L-4), n_4..n_(L-3)) for (h, g) = (1, 6); for (0, 5) it is
+  (s_2..s_(L-5), nr_4..nr_(L-3), ni_4..ni_(L-4), s_(L-4) + (L-3) ni_(L-3)), the relation 2 sig_1 = -(j+2) n_i of the proof.
+- **Sub-case U(x0) = 0 of part (ii), BOTH parameters symbolic** (`ax8_lazy.py --n2zero 1`, p = 65521): after the linear
+  elimination one unknown is left, s_2 (n_3 is a multiple of it, s_1 = 0), every condition is s_2 times a cofactor, and at
+  nominal stage 9 already s_2 lies in the radical (msolve `[1]`, 22 s) for all (h, g) outside the guards
+  g, h, 16h + g, 8h + g, 192 h^3 - 72 h^2 g - 17 h g^2 - g. On the guard lines: h = 0: all targets vanish identically;
+  8h + g = 0: `[1]`; 16h + g = 0: not decided at stage 9 (the slice (1, -16) is decided at stage 10).
+  So, mod p and for generic (h, g): s(x0) = 0 and U(x0) = 0 already imply the hypothesis of Lemma F.
+- Parametric versions of the remaining parts (U(x0) = 0 itself, and s(x0) = 0): cluster jobs (`cluster/README.md`); `result.md`.
 
 ## 5. The line statements (U) and (S) depend on the levels 1 and 3 only (CLAIM, slices)
 

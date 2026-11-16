@@ -80,3 +80,21 @@ background. msolve only via swarm/M27/msrun.sh from the plain shell. Never pkill
   but with (h0,g0) symbolic the substitutions exceed 2 GB at stage 8 (stopped).
 - 12:00 ax_sweep.sh running: both parts of (AX) on 10 slices incl. special values (h0 = 0, 16h0+g0 = 0, 8h0+g0 = 0, g0 = 4h0),
   two primes -> runs/ax_sweep.txt.
+- 12:10 ax8_lazy.py (lean adapted engine: jets built lazily per stage, linear elimination of s_j, n_j with parameter-only
+  pivots = guards). Numeric slice (1,6): general part (ii): 8 variables (a2..a6; s1, nr2, nr3), 24 conditions, all targets [1]
+  in 2 s. SUB-CASE (ii-b) [s(x0) = 0 AND U(x0) = 0, i.e. n2 = 0]: after elimination ONE unknown s2 (sigma_2; n_3 = c s2,
+  s1 = 0), every condition = s2 * (cofactor): stage 8: s2 (a2 - alpha - beta s2).
+- 12:15 (ii-b) with (h0, g0) BOTH SYMBOLIC, nominal stage 9, p = 65521: Rabinowitsch s2: UNIT (22 s) on the complement of the
+  guards g0, h0, 16 h0 + g0, 8 h0 + g0, C3 := 192 h0^3 - 72 h0^2 g0 - 17 h0 g0^2 - g0 (coefficients reconstructed from F_p).
+  Stage 10 with two symbolic parameters: FLINT out of memory at 3 GB. Guard loci at stage 9 (one parameter each):
+  h0 = 0 (g0 symbolic): all targets identically 0 after elimination: OK. 8 h0 + g0 = 0: all targets UNIT (sub-guards h0 = +-24920).
+  16 h0 + g0 = 0: NOT decided at stage 9 (unknowns s1, s2 left; non-unit): needs stage 10 on that line (slice (1,-16): OK at 10).
+  C3 = 0: to do (--keep nr3 --on C).
+  So mod p: s(x0) = 0 and U(x0) = 0 force (H_2) of Lemma F for generic (h0, g0) already at nominal stage 9.
+- 12:20 Cluster ASK: AXL2 / AXL1 (ax8_lazy.py with 64-128 GB) replace AXA. ORCH (11:54): AXA submitted at both primes; M25's AX
+  guards: g0, 2h0+s0, h0, s0. Slices on the guard locus s0 = -2 h0: 4 x 2 primes unit (runs/ax_sweep.txt).
+- 12:25 (ii-b) cubic locus C3 = 0 ((h0,g0) symbolic + equation, `ax8_lazy.py --L 9 --n2zero 1 --keep nr3 --on C`): all targets
+  UNIT. The lazy engine at stage 10 dies at 3 GB even with ONE symbolic parameter (s0-line at (1,6); line g0 = -16 h0).
+- 12:30 ax9_post.py (generate without elimination, then eliminate inside the conditions, fraction-free): numeric slice OK
+  (targets [1]); (h0,g0) symbolic at stage 10: running, < 0.6 GB, max terms ~33k, decreasing (runs/ax9hg_L10_gen.txt).
+  ORCH 12:20: AXL2 / AXL1 submitted (160G generators) at both primes, AXA kept.

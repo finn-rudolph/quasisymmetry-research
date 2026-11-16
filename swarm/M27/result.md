@@ -53,7 +53,28 @@ Parametric (AX) runs: see Section 4.
 
 ## 4. Parametric runs for (AX) and cluster jobs
 
-(to be completed: `NOTES.md` has the running log)
+Variables: the "adapted" Taylor coefficients at the axis point, a = a_1 X + a_2 X^2 + ..., m = u_c on l = 1 + p X + n_2 X^2 + ...,
+s = s_0 + s_1 X + ... (symmetric jets: s_j = 0, n_j = 0, the a_j free; U(x0) = 2 n_2, U'(x0) <-> n_3). Three sub-statements:
+(i) s_0 = 0; (ii-a) s_0 = 0 => n_2 = 0; (ii-b) s_0 = 0, n_2 = 0 => s_1 = 0, n_3 = 0.
+
+| Part | Parameters | Result (mod 65521 unless stated) | Files |
+|---|---|---|---|
+| (ii-b) | (h0, g0) BOTH symbolic, nominal stage 9 | after linear elimination ONE unknown s_2 is left (n_3 = c s_2, s_1 = 0) and every condition is s_2 x cofactor; Rabinowitsch for s_2: **`[1]`** (22 s) on the complement of the guards g0, h0, 16h0 + g0, 8h0 + g0, C3 = 192 h0^3 - 72 h0^2 g0 - 17 h0 g0^2 - g0 | `ax8_lazy.py --L 9 --n2zero 1` |
+| (ii-b) on its guard loci | one parameter each | h0 = 0: all targets vanish identically (stage 9); 8h0 + g0 = 0: `[1]` (stage 9; sub-guards h0, h0 = +-24920 mod p); C3 = 0: `[1]` (stage 9, `--keep nr3 --on C`); 16h0 + g0 = 0: NOT decided at stage 9 (two unknowns s_1, s_2 left), decided at stage 10 on the slice (1, -16): parametric run at stage 10: see NOTES | same |
+| (ii-a) | (h0, g0) symbolic, stage 10 | see NOTES (local elimination `ax9_post.py`; cluster job AXL2) | `ax9_post.py`, `cluster/README.md` |
+| (i) | (h0, g0, s0) symbolic, stage 10 | cluster: M25's job AX (9 variables; guards g0, s0, h0, 2h0 + s0) and AXL1; the guard loci h0 = 0 and s0 = -2h0 are unit on slices (6 and 4 slices, two primes) | M25 `par_pt.py`; `ax_sweep.sh` |
+
+Cluster jobs asked for (`cluster/README.md`; answers on the bulletin): AXA (26 adapted variables, five targets), AXL2 / AXL1
+(the eliminated form, generator needs more than 3 GB at stage 10), fallback AXB (M25's variables), guard loci of AX.
+Lessons: (1) at stage 10 every engine run with a symbolic parameter exceeds 3 GB if the elimination is done inside the
+engine (`ax8_lazy.py`); generating without elimination (40 s for two parameters) and eliminating afterwards inside the 55
+conditions (`ax9_post.py`) stays below 1 GB. (2) msolve must be run from the plain shell (`msrun.sh`).
+
+How to make (AX) exact (not done): the conditions are Taylor coefficients of M25's generators T^k_p, D^k_p, which are exact
+polynomials over Q (`swarm/M25/tower.py`); evaluating them (and their x-derivatives) at the adapted jets over Q(i), with
+1/g0 as the only inverse, reproduces the systems above in characteristic 0. The expected answer is the linear ideal
+(s_j, n_j); for (ii-b) the system is small (11 conditions of at most 535 terms in (h0, g0, a_2, a_3, a_4, s_2)), so a
+Bezout certificate over Q is realistic there; (i) and (ii-a) are of the size of M25's AX.
 
 ## 5. Open
 

@@ -51,3 +51,12 @@ generator with 64-128 GB.
 If AXL2 / AXL1 succeed, AXA is not needed (cancel it if it is still running and the cores are wanted).
 Already decided locally, mod 65521 (NOTES.md): the sub-case U(x0) = 0 of part (ii) with (h0, g0) symbolic at nominal
 stage 9 (`--n2zero 1`): `[1]` on the complement of the guards g0, h0, 8 h0 + g0, 16 h0 + g0, 192 h0^3 - 72 h0^2 g0 - 17 h0 g0^2 - g0.
+
+Fallback for part (ii) in M25's variables (if the AXL2 generator needs too much memory): job AXB
+`python3 swarm/M27/ax2_par.py --L 10 --p 65521 --h0 sym --g0 sym --s0 0 --tag AXB_p65521` (generation slow: 40 min for ONE
+symbolic parameter locally; about 10 variables), then `msolve -g 2` on the five target files
+`swarm/M27/runs/AXB_p65521_L10_{s1,Ure0,Uim0,Ure1,Uim1}.ms`: expected `[1]` each; post the PARAMETER GUARDS lines.
+Guard loci of M25's AX (posted by ORCH 11:54: g0, 2 h0 + s0, h0, s0):
+ - h0 = 0: `python3 swarm/M25/par_pt.py --L 10 --p 65521 --h0 0 --a0 0 --g0 sym --s0 sym --tag AXh0_p65521` (M25's script), expected `[1]`;
+ - s0 = -2 h0: `python3 swarm/M27/ax2_par.py --L 10 --p 65521 --h0 sym --g0 sym --s0 m2h --tag AXm2h_p65521`, base file expected `[1]`.
+Numeric slices on both loci are unit (h0 = 0: 6 slices x 2 primes; s0 = -2 h0: 4 slices x 2 primes; `runs/ax_sweep.txt`).

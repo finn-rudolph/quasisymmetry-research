@@ -1,0 +1,18 @@
+   [guard] new unit (for s1v): h0 + 61426*g0
+stage 5: eliminated ['s1v']; 0 conditions, terms [] (0.0s)
+   [guard] new unit (for ni3): h0 + 57331*g0
+stage 6: eliminated ['ni3']; 0 conditions, terms [] (0.0s)
+   [guard] new unit (for nr4): h0
+stage 7: eliminated ['ni4', 'nr4', 's3v', 's2v']; 0 conditions, terms [] (0.9s)
+stage 8: eliminated ['ni5', 'nr5', 's4v']; 1 conditions, terms [13] (3.3s)
+stage 9: eliminated ['ni6', 'nr6', 's5v']; 10 conditions, terms [13, 78, 78, 71, 137, 142, 78, 78, 244, 244] (17.7s)
+conditions: 10; (stage, terms, degree): [(8, 13, 6), (9, 78, 12), (9, 78, 12), (9, 71, 12), (9, 137, 14), (9, 142, 14), (9, 78, 12), (9, 78, 12), (9, 244, 17), (9, 244, 17)]
+unknowns left in the conditions: []
+GUARDS (units): ['g0', 'h0 + 61426*g0', 'h0 + 57331*g0', 'h0']
+restricted to the locus C : 192*h0^3 + 65449*h0^2*g0 + 65504*h0*g0^2 + 65520*g0
+EXPORTED /home/d92/Code/mhd/swarm/M27/runs/ax8C_L9_base.ms variables 7 ['h0', 'g0', 'a2v', 'a3v', 'a4v', 'nr3', 'gd']
+   target s1v: identically 0 after the elimination
+EXPORTED /home/d92/Code/mhd/swarm/M27/runs/ax8C_L9_nr3.ms (target numerator 1 terms)
+EXPORTED /home/d92/Code/mhd/swarm/M27/runs/ax8C_L9_ni3.ms (target numerator 4 terms)
+EXPORTED /home/d92/Code/mhd/swarm/M27/runs/ax8C_L9_s2v.ms (target numerator 4 terms)
+done (17.8s)

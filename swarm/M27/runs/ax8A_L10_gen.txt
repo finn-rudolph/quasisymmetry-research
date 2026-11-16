@@ -1,0 +1,7 @@
+stage 5: eliminated []; 0 conditions, terms [] (0.0s)
+stage 6: eliminated ['ni3']; 0 conditions, terms [] (0.0s)
+   [guard] new unit (for nr3): h0 + 31174
+   [guard] new unit (for nr3): h0 + 34347
+stage 7: eliminated ['ni4', 'nr4', 'nr3', 's3v']; 0 conditions, terms [] (0.5s)
+stage 8: eliminated ['ni5', 'nr5', 's4v']; 1 conditions, terms [41] (4.2s)
+stage 9: eliminated ['ni6', 'nr6', 's5v']; 11 conditions, terms [41, 165, 165, 140, 328, 328, 165, 165, 165, 473, 472] (28.2s)
