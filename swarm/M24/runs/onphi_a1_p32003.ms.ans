@@ -1,8 +1,0 @@
-#Reduced Groebner basis data
-#---
-#field characteristic: 32003
-#variable order:       Ts, Tz, Th, Tpiv, k5v1, k4v2, k3v3, k3v1, s, h
-#monomial order:       graded reverse lexicographical
-#length of basis:      1 element
-#---
-[1]:

@@ -15,9 +15,11 @@ u.grad chi = 1}, B = grad chi, sigma = rotation by pi about the line l, chi odd,
 |---|---|---|
 | **Theorem 1.** Vacuum field, C^2 normalised witness, closed axis with DEFINITE transverse Hessian of the flux function, stellarator symmetric: (P) + (B) => contradiction (no such field). (R) is not needed (dG != 0 at the crossing); the witness is automatically analytic and anti-invariant near the axis. | theorem.md Sec. 5 | - |
 | **Theorem 2.** The same without any assumption on the Hessian (analytic witness, axis a strict extremum set of psi): (P) + (B) + (R*) => contradiction. | Sec. 6 | - |
+| **Theorem 0** (local form, replaces M22's conditional theorem). Analytic stellarator-symmetric solution of E near a segment of l with F' not identically 0 and u x B not identically 0 on it: (P) + (B) + (R*) => u Killing, or B a helicoid field d phi + c Z. | Sec. 6b | - |
 | **Lemma S.** chi_h harmonic with G_h = 0, chi = chi_h + xi harmonic, u(G) = 0 with u not tangent to l: xi = O(rho^m), m >= 4 => xi = O(rho^(m+1)). (The leading normal part of G is harmonic and, by u(G) = 0, a pure power of one real linear form.) | Sec. 3 | lemmaS_check.py A, C |
 | **Proposition R1 / R2.** dG = 0 on l and B restricted to l helicoidal => B is that helicoid field. With (R*): dG = 0 on l and s not identically 0 => B = grad(d phi + c Z), G = 0. So "R(L) for all L" is replaced by the single stage-9 statement (R*). | Sec. 3 | lemmaS_check.py A, D |
 | **Lemma S'.** Two vacuum fields with T = det(grad F, grad G, grad H) = 0 and W != 0 on a line transversal to u and B which agree to order 4 along the line coincide. A stellarator-symmetric QS field with W != 0 on l is determined by the two complex functions c_1(x), c_3(x). | Sec. 3 | lemmaS_check.py B, C |
+| **Lemma Phi.** For an invariant jet with g = 0, a != 0: chi_xxz - 2(h^2+k^2) = -Phi/a. So the first equation of (R*) is M22's helical hypersurface. | Sec. 4 | parametric model, a free |
 | **Lemma K.** A Killing witness near a closed axis forces Delta^* psi = 0 in the meridional plane: no extremum of psi on the axis (no nested tori), without any hypothesis on Q or on the density of field lines. | Sec. 3b | - |
 | **Lemma N.** Definite Q => W != 0 on the axis; on {W != 0} the normalised witness is grad F x grad G / W (analytic, anti-invariant). | Sec. 3b | - |
 | **Lemma 1G, Corollary 1P, Proposition 2P, Corollary 3P** (pressure). M22's Lemma 1 for ANY divergence-free B with the parity structure of the line: S_v = O(rho^n), n >= 2, v in V(B) => v = Killing + c(x) eta^(n+1) e_x + ..., and c * (e_x.(B.grad)B) = 0. Vacuum: F'. Force balance: P' with P = p + |B|^2/2. For a QS equilibrium with C != 0: v = u/a(p) is in V(B); S_v = O(rho^2) on l and P not constant on l => u = a(p) K, K Killing (analytic case). | Sec. 8 | lemma1g_check.py |
@@ -66,8 +68,9 @@ Evidence for (R*) (CLAIM level: exact mod p; exact over Q where stated):
   h and the second pivot factor) is [1] for a = 1, 2, 1/2, 5/3, -3 at BOTH primes 32003 and 65521 (105-250 s, 0.7 GB
   each; `rstar_batch.sh`, `runs/rstar_batch_xxy.txt`).
 - The umbilic stratum h = 0, (s, omega) free, no pivot guard: both tests (no jet off r = 0; helicoid chi_xxy on r = 0)
-  are [1] for a = 1, 2, 1/2, -3, 5/3 at both primes (`runs/rstar_h0_batch.txt`); with a free as well ((a, s, omega) free,
-  22 variables, 71729 terms): see `runs/rstar_h0_asw.txt` for the outcome of the local run (cluster job A2).
+  are [1] for a = 1, 2, 1/2, -3, 5/3 at both primes (`runs/rstar_h0_batch.txt`). With a free as well ((a, s, omega) free,
+  22 variables, 71729 terms; guards a, s): the helicoid test on r = 0 is [1] at 32003 and 65521 (0.2-0.5 s); the test
+  off r = 0 timed out locally (1100 s, 3.2 GB): no conclusion, cluster job A2 (`runs/rstar_h0_asw.txt`).
 - Off the hypersurface at a = 1, (h, s, omega) free, mod 32003 (`rpar_branch2.py`, `rpar_offphi.py`): the branch L1 = 0
   has exactly the exceptional set 4h^2 + 1 = 0, r = h or r = h + 1/2, t arbitrary (reduced basis: (h^2+1/4)^2,
   (h^2+1/4)(r-h-1/2), (r-h)^2 - (r-h)/2 + (h^2+1/4)/2): M22's complex locus, with its equations; with the guard 4h^2 + 1 != 0 the branch is
@@ -158,6 +161,15 @@ rpar_build.py, rpar_core.py, rlib.py, rpar_look.py, rpar_r1.py, rpar_branch.py, 
 rpar_offphi.py (parametric core at a = 1, over Q and mod p); bline_probe.py (B(9) on lines, with affine relations);
 show_w.py, show_w2.py (the fixed-slice W-line equations, level by level).
 Reproduce the central checks:
-    swarm/sw run M24 swarm/M24/lemmaS_check.py            # Lemma S, S', H, ODE (about 25 min; Part A alone 1 min)
-    swarm/sw run M24 swarm/M24/lemma1g_check.py           # Lemma 1G (1.5 min)
-    swarm/sw run M24 swarm/M24/rstar_sweep.py 9 32003 1 20 40    # (R*) on 83 second jets (2 min)
+    SW_TIMEOUT=3000 swarm/sw run M24 swarm/M24/lemmaS_check.py      # Lemma S, S', H, ODE (about 25 min; Part A alone 1 min)
+    swarm/sw run M24 swarm/M24/lemma1g_check.py                     # Lemma 1G (1.5 min)
+    swarm/sw run M24 swarm/M24/rstar_sweep.py 9 32003 1 20 40       # (R*) on 83 second jets (2 min)
+    swarm/M24/rstar_batch.sh xxy "1 2 1/2 5/3 -3" "32003 65521"     # (R*) on the helical hypersurface, fixed a (2-4 min each)
+    # the a = 1 core over Q and its structure (the two JSON cores are not kept; 10 s to rebuild):
+    swarm/sw run M24 swarm/M24/rpar_core.py --stage 9 --pars 1,1,1,1,1 --free h,s,omega --prime 0 --tag core_hsw
+    swarm/sw run M24 swarm/M24/rpar_r1.py     swarm/M24/runs/core_hsw_p0_L9.json     # level-7 relation, factors
+    swarm/sw run M24 swarm/M24/rpar_onphi.py  swarm/M24/runs/core_hsw_p0_L9.json     # divisibility by z on Phi = 0
+    swarm/sw run M24 swarm/M24/rpar_onphi_solve.py 32003 s,z,h,piv                   # cofactor system: [1]
+    swarm/sw run M24 swarm/M24/rpar_core.py --stage 9 --pars 1,1,1,1,1 --free h,s,omega --prime 32003 --tag core_hsw
+    swarm/sw run M24 swarm/M24/rpar_branch2.py swarm/M24/runs/core_hsw_p32003_L9.json 32003 c   # branch L1 = 0: [1]
+    swarm/sw run M24 swarm/M24/bline_probe.py --pars 0,44909,1,1,-1 --free omega --prime 65521 --tag a0_hI --g 2   # B(9) axis point

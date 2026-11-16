@@ -1,1 +1,3 @@
 h=0, (a,s,omega) free, p=32003, test=xxy: msolve 0.22s 19904KB | answer: [1]:
+h=0, (a,s,omega) free, p=32003, test=phi: msolve 1100.21s 3248996KB | answer: 
+h=0, (a,s,omega) free, p=65521, test=xxy: msolve 0.52s 20340KB | answer: [1]:

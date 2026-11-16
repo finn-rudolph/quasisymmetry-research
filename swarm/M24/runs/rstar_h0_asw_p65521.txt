@@ -1,1 +1,0 @@
-h=0, (a,s,omega) free, p=65521, test=xxy: msolve 0.52s 20340KB | answer: [1]:

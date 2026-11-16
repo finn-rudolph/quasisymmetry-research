@@ -249,7 +249,8 @@ Proof. On l, Hess_perp F = 2 B0' (x) B0' + 2 (d_m d_n grad chi) . B0, hence (usi
 M B0 = -B0' + grad_perp G / F' and M u0 = u0' - 2 s e_perp (M22 Proposition 4, proof). In the normal form (B0 = (0,1),
 u0 = (a,1), B0' = (h,k), u0' = (t, -ah-k), e_perp = (1,0) in the (y,z)-plane, F' = 2k) and with g = 0: M_yz = -h,
 M_zz = -k, a M_yy + M_yz = t - 2s = -r, so tr M = (h - r)/a - k and 2k ((h - r)/a - k) = 2 (h^2 + k^2) - 2 chi_xxz.  QED
-(The parametric model reproduces chi_xxz = h^2 - h + r + 2 at a = k = 1 with no free variable: `rpar_build.py`.)
+(The parametric model reproduces this with a free: chi_xxz - 2(h^2+1) = -h^2 - h/a + r/a at k = 1, no free variable;
+`rpar_build.py`, `runs/gen_ahsw_test.txt`.)
 So (R*) <=> "jets with W = 0 along the line and s != 0 exist only on Phi = 0, and there k chi_xxy = 2h(h^2+k^2)".
 
 Remarks.
