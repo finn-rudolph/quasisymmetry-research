@@ -1,0 +1,2 @@
+DIM=6
+GB_SIZE=5

@@ -1,0 +1,6 @@
+{"prime": 32003, "trial": 0, "chart_parameters": 29, "random_high_coefficients": 795, "all_three_engines_agree_rows": 1045, "chart_Z5_verified": true, "W": 28202}
+{"prime": 32003, "trial": 1, "chart_parameters": 29, "random_high_coefficients": 795, "all_three_engines_agree_rows": 1045, "chart_Z5_verified": true, "W": 26629}
+{"prime": 32003, "trial": 2, "chart_parameters": 29, "random_high_coefficients": 795, "all_three_engines_agree_rows": 1045, "chart_Z5_verified": true, "W": 3487}
+{"prime": 32009, "trial": 0, "chart_parameters": 29, "random_high_coefficients": 795, "all_three_engines_agree_rows": 1045, "chart_Z5_verified": true, "W": 22262}
+{"prime": 32009, "trial": 1, "chart_parameters": 29, "random_high_coefficients": 795, "all_three_engines_agree_rows": 1045, "chart_Z5_verified": true, "W": 31353}
+{"prime": 32009, "trial": 2, "chart_parameters": 29, "random_high_coefficients": 795, "all_three_engines_agree_rows": 1045, "chart_Z5_verified": true, "W": 31933}

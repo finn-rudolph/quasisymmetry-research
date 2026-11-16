@@ -132,3 +132,32 @@ and the requested referee sections. No new existence or exclusion claim yet.
 - Consolidated exact statements/limits: `theorem.md`. Independent general-n
   direct transfer script is being prepared (audit agent, no run yet); aim
   to check n7/n8 without expanding the full nonlinear high jet.
+
+## Round 6: all three required second-transfer levels
+
+- `transfer_direct.py` independently derives the linearized cleared operator
+  by product rule, computes complete first responses, and quotients the next
+  first-transfer image. ExactQ n6,n7,n8 all completed in<1s per level.
+- At EACH of n6,7,8: constant kernel gives rank<=6; a6minor is c_n*L;
+  onL the independent constant vectors e=(0,0,0,0,0,1,0),
+  v_n=(n(n-1)/2,n,1,0,0,0,0) give rank<=5; a5minor is a nonzero constant.
+  Thus rank6 iffL!=0, otherwise5, pointwise. Complete proof and exact
+  determinant constants: `direct_transfer_theorem.md`; matrices/certificates
+  in runs/transfer_direct_n{6,7,8}*.json. No symbolic-n assertion.
+- Consequence: offLW, six coordinates can be eliminated at each of those
+  three transfers, giving27 rational conditions in25 physical variables
+  (24 low plus the remaining level6 pressure coordinate). No need to expand
+  the769minor. L0 must remain a separate branch. Localized exporter under
+  implementation by structure agent; root alone runs it once ready.
+- `validate_raw.py`: ALL1045 rows of Model, X24 circuit and M19 agree at
+  three random full chart29+795-tail points at EACH32003/32009. Z5 andW
+  also verified. Logs/JSON in runs/validation_raw.*.
+- Small dimension probes over32003: stage8 effective varieties have dimensions
+ 7 at k3=0 and6 at(a,b)=(42,0). Singular independently reportsunit at both
+  stage10 slices. Both stage9 dimension jobs timedout30s. No global
+  dimension bound is claimed. `runs/dimension_probes.json`.
+- All preceding local runs ended. Next is a bounded exact interpolation
+  audit: all7 transfer columns at origin+9 basis third jets for n6,7,8,
+ 70 exactQ checks per level. This uses proven affinity to check identities,
+  not random numerical sampling. Cluster request remains posted; no X33
+  submission/result yet listed in ORCH/cluster/JOBS.md at last read.

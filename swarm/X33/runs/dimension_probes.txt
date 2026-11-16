@@ -1,0 +1,6 @@
+{"source": "swarm/X33/runs/slice0_p32003_L8.json", "prime": 32003, "status": 0, "seconds": 0.033, "result": {"DIM": 7, "GB_SIZE": 1}, "scope": "Only this fixed-third-jet stage projection; not full fixed-second-jet dimension."}
+{"source": "swarm/X33/runs/slice0_p32003_L9.json", "prime": 32003, "status": 124, "seconds": 30.004, "result": {}, "scope": "Only this fixed-third-jet stage projection; not full fixed-second-jet dimension."}
+{"source": "swarm/X33/runs/slice0_p32003_L10.json", "prime": 32003, "status": 0, "seconds": 0.867, "result": {"DIM": -1, "GB_SIZE": 1}, "scope": "Only this fixed-third-jet stage projection; not full fixed-second-jet dimension."}
+{"source": "swarm/X33/runs/sliceL0_p32003_L8.json", "prime": 32003, "status": 0, "seconds": 0.033, "result": {"DIM": 6, "GB_SIZE": 5}, "scope": "Only this fixed-third-jet stage projection; not full fixed-second-jet dimension."}
+{"source": "swarm/X33/runs/sliceL0_p32003_L9.json", "prime": 32003, "status": 124, "seconds": 30.004, "result": {}, "scope": "Only this fixed-third-jet stage projection; not full fixed-second-jet dimension."}
+{"source": "swarm/X33/runs/sliceL0_p32003_L10.json", "prime": 32003, "status": 0, "seconds": 1.719, "result": {"DIM": -1, "GB_SIZE": 1}, "scope": "Only this fixed-third-jet stage projection; not full fixed-second-jet dimension."}

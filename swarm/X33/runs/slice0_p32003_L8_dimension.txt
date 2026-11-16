@@ -1,0 +1,2 @@
+DIM=7
+GB_SIZE=1
