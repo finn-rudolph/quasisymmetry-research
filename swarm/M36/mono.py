@@ -24,12 +24,19 @@ class Tracker:
         self.pidx = [S.ic[(1, 1, 0)], S.iu[0][(0, 1, 0)], S.iu[1][(1, 0, 0)]]
         self.psgn = np.array([-1.0, 1.0, 1.0])
         X0 = np.asarray(X0, dtype=complex)
-        lam = sv.dilation(X0)
+        lam = sv.dilation(X0); self.lam = lam
         free = sv.free
         self.cs = lam ** (sv.lev[free] - 1.0); self.rs = lam ** (-(sv.rlev - 1.0))
-        Js = self.rs[:, None] * S.jacobian(X0)[:, free] * self.cs[None, :]
+        self.thr = thr
+        self.repivot(X0)
+        self.lowmask = (sv.lev >= 3) & (sv.lev <= 6)
+
+    def repivot(self, X):
+        """choose the frozen (non-pivot) unknowns and the pivot equations afresh at X"""
+        free = self.sv.free
+        Js = self.rs[:, None] * self.S.jacobian(X)[:, free] * self.cs[None, :]
         sval = np.linalg.svd(Js, compute_uv=False)
-        rank = int((sval > thr * sval[0]).sum())
+        rank = int((sval > self.thr * sval[0]).sum())
         _, _, piv = sla.qr(Js, pivoting=True, mode='economic')
         pc = np.sort(piv[:rank])
         _, _, pr = sla.qr(Js[:, pc].T, pivoting=True, mode='economic')
@@ -38,7 +45,21 @@ class Tracker:
         self.rank = rank; self.nullity = len(free) - rank
         self.cond = np.linalg.cond(Js[np.ix_(self.pr, pc)])
         self.rsp = self.rs[self.pr]; self.csp = self.cs[pc]
-        self.lowmask = (sv.lev >= 3) & (sv.lev <= 6)
+
+    def recentre(self, X):
+        """replace the unknowns of levels 7..L by the minimum-norm solution (dilation-weighted) of their linear system
+        (levels <= 6 fixed): moves the point inside the affine space of free directions only; then new pivots"""
+        lev, rlev = self.sv.lev, self.sv.rlev
+        H = np.nonzero(lev >= 7)[0]; RH = np.nonzero(rlev >= 7)[0]
+        Xz = X.copy(); Xz[H] = 0
+        b = self.S.residual(Xz)[RH] * self.rs[RH]
+        lamH = self.lam ** (lev[H] - 1.0)
+        M = self.rs[RH][:, None] * self.S.jacobian(Xz)[np.ix_(RH, H)] * lamH[None, :]
+        y, *_ = np.linalg.lstsq(M, -b, rcond=1e-11)
+        Xn = X.copy(); Xn[H] = lamH * y
+        self.repivot(Xn)
+        Xn, nr, first, ok = self.newton(Xn)
+        return Xn, ok
 
     def triple(self, X):
         return self.psgn * X[self.pidx]
@@ -67,11 +88,16 @@ class Tracker:
         nr = np.linalg.norm(r)
         return X, nr, first, nr < tol
 
-    def track(self, X0, path, dt0=0.02, dtmin=1e-6, maxcorr=0.5):
-        """follow the solution along t -> path(t) (parameter triple), t in [0, 1]"""
+    def track(self, X0, path, dt0=0.01, dtmin=1e-7, dtmax=0.02):
+        """follow the solution along t -> path(t) (parameter triple), t in [0, 1]: secant predictor, Newton corrector
+        on the square system, recentring of the free directions when the high levels grow"""
         X = np.asarray(X0, dtype=complex).copy()
+        self.repivot(X)
         t = 0.0; dt = dt0; Xprev = None; tprev = None
         nst = 0
+        self.high = np.nonzero(self.sv.lev >= 7)[0]; self.lamhigh = self.lam ** (self.sv.lev[self.high] - 1.0)
+        hnorm = lambda Z: np.linalg.norm(Z[self.high] / self.lamhigh)
+        href = max(1.0, hnorm(X))
         scale = lambda Z: np.linalg.norm(Z[self.cols] / self.csp)
         while t < 1.0 - 1e-14:
             dt = min(dt, 1.0 - t)
@@ -80,13 +106,20 @@ class Tracker:
             if Xprev is not None:
                 Xp[self.cols] += (X[self.cols] - Xprev[self.cols]) * (dt / (t - tprev))
             self.setpar(Xp, path(tn))
-            Xn, nr, first, ok = self.newton(Xp)
-            if ok and first is not None and first < maxcorr * (1 + scale(X)) * 0.05:
+            Xn, nr, first, ok = self.newton(Xp, maxit=6)
+            sc = 1 + scale(X)
+            if ok and first is not None and first < 0.3 * sc:
                 Xprev, tprev = X, t
                 X, t = Xn, tn
                 nst += 1
-                if first < 0.005 * (1 + scale(X)) * 0.05:
-                    dt *= 1.6
+                if first < 0.03 * sc:
+                    dt = min(dt * 1.5, dtmax)
+                hn = hnorm(X)
+                if hn > 4 * href or self.cond > 1e12:
+                    Xc, okc = self.recentre(X)
+                    if okc:
+                        X = Xc; Xprev = None
+                    href = max(1.0, hnorm(X))
             else:
                 dt *= 0.5
                 if dt < dtmin:
@@ -101,11 +134,19 @@ class Tracker:
 
 
 def loop_path(base, rng, rad):
-    """a closed loop base -> base in C^3: base + sum of two random complex directions on circles"""
-    v1 = (rng.normal(size=3) + 1j * rng.normal(size=3)) * rad
-    v2 = (rng.normal(size=3) + 1j * rng.normal(size=3)) * rad * 0.5
-    m = int(rng.integers(1, 3))
-    return lambda t: base + v1 * (np.exp(2j * np.pi * t) - 1) + v2 * (np.exp(-2j * np.pi * m * t) - 1)
+    """a closed loop in C^3 based at the triple (T, u12, u21): w = T + u12 goes m times round the circle |w| = |w0|
+    (W0 = -4 w never comes near 0), d = T - u12 and u21 move on random circles of radius ~ rad"""
+    w0 = base[0] + base[1]; d0 = base[0] - base[1]; c0 = base[2]
+    m = int(rng.integers(-1, 2)); m2 = int(rng.integers(1, 3))
+    v = (rng.normal(size=4) + 1j * rng.normal(size=4)) * rad
+
+    def path(t):
+        e1 = np.exp(2j * np.pi * t) - 1; e2 = np.exp(-2j * np.pi * m2 * t) - 1
+        w = w0 * np.exp(2j * np.pi * m * t)
+        d = d0 + v[0] * e1 + 0.5 * v[1] * e2
+        c = c0 + v[2] * e1 + 0.5 * v[3] * e2
+        return np.array([(w + d) / 2, (w - d) / 2, c])
+    return path
 
 
 def same(a, b, tol=1e-6):
@@ -143,12 +184,15 @@ if __name__ == '__main__':
         X1, t, nst, ok = tk.track(pts[src], path)
         if not ok:
             fails += 1
+            print('loop %d (from #%d): FAILED at t = %.4f after %d steps (%.0f s)' % (lp, src, t, nst, time.time() - t00), flush=True)
             continue
         fr = tk.full_residual(X1)
         lo = tk.low(X1)
         for j, Y in enumerate(pts):
             if same(lo, tk.low(Y)):
-                hits[j] += 1; break
+                hits[j] += 1
+                print('loop %d (from #%d, %d steps): back at #%d (%.0f s)' % (lp, src, nst, j, time.time() - t00), flush=True)
+                break
         else:
             pts.append(X1); hits.append(1)
             P = 2 * X1[tk.S.ic[(0, 2, 0)]]; u11 = X1[tk.S.iu[0][(1, 0, 0)]]

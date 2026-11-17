@@ -1,0 +1,1 @@
+base triple (T,u12,u21) = [-0.050013  0.16417   0.010319]  start: rank 680 nullity 23 cond 3.4e+09, |R| 5.6e-15, full residual 7.2e-15

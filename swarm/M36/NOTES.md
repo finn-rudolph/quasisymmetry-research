@@ -68,3 +68,15 @@ Sec. 2.4, 4, 5.2-5.6, 6). Nothing decided yet.
   occurs, so with the levels <= 6 frozen the stage-10 system is LINEAR in the unknowns of levels 7..10. Hence
   "a stage-9 jet extends to stage 10" is a linear consistency test on its 6-jet, and the 23 free directions of the
   stage-9 variety (levels 7, 8, 9) enter affinely.
+
+## 4. First structure results on Y' (11:10-11:45)
+
+- Interpolation (`e4_interp.py`, 221 real samples from 8 independent starts): NO polynomial relation of degree <= 5
+  among (P, T, u11, u12, u21) on the samples, in any parity class (smallest relative singular values 1e-7 at degree 5,
+  the usual Vandermonde decay, no exact null vector). So the image V' is not cut out by low-degree equations.
+- Monodromy over the triple (T, u12, u21) (`mono.py`): loops with |T + u12| constant (W0 away from 0). First closed
+  loop from `real_jet9_a` (P = 0.476, u11 = -0.382) ends at ANOTHER point over the same triple with complex
+  (P, u11) = (0.358+0.080i, 0.215+0.333i): the cover Y' -> (T, u12, u21)-space has degree > 1 and V' is multi-sheeted
+  over the 3-space. Technical: the 23 free directions (levels 7-9; the stage-9 system is linear in them) must be
+  recentred (minimum-norm solution of the linear system for levels 7..9) along the path, otherwise the frozen slice
+  degenerates and the point runs to infinity; loops through T + u12 = 0 hit poles.
