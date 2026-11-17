@@ -1,8 +1,10 @@
 # M35 notes: the line system with pressure and its Lemma F
 
-**Status (17 Nov 08:30): engine `pline.py` works through level 4; the hand analysis of Section 1 is confirmed by exact
-computation; vacuum limit of the level-1 condition = M25's R1 exactly (`v1_vacuum.py`). Next: level 6 (the three
-level-3 conditions), independent Cartesian check, symmetric family, crossing.**
+**Status (17 Nov 09:20): line system with pressure through level 6 (normal orders 1 and 3) in closed form, exact;
+Fact 1_p (vanishing on the Killing family) exact; linearisation about the Killing family in closed form (factors
+through M = nu'' + 2 pi nu' and the strain); indicial table at the crossing with j symbolic: universal factors
+j(j-1)(j-2), j(j-1), j as in vacuum, with h0 replaced by h^ = h0 + (p0 + l0)/2; remainder orders = vacuum's.
+Next: assemble Lemma F_p (linear algebra, all parameter cases), Cartesian check of the engine, (AX_p).**
 
 ## 0. Plan
 
@@ -54,6 +56,28 @@ vacuum's four plus the two profiles, in agreement with M19 / X32's kernel counts
 - `v1_vacuum.py`: with P = l = 0 and q -> g, E4 (1+a^2)^2 k^3 = -(1/32) k (1+a^2)^2 R1 with M25's 42-term R1
   (`swarm/M25/runs/stage6_real.pkl`): an INDEPENDENT derivation of M25's principal ODE (first-order (B, psi) system
   instead of the chi-only T, D).
+
+- `pline.py 6` (9 s): level 6: q_6 slaved with pivot 12 i K; THREE real conditions E6_re32, E6_re41, E6_im41 (16771,
+  17145, 11911 terms, KI-degree 2, 2, 1). At level 5 the redundant component of (C)_4 is a multiple of E4, as expected.
+- `v2_symfam.py` (Fact 1_p, exact): E4 and the three E6 vanish identically on the Killing family
+  {m_v'' = 0, s_v = 0} for arbitrary a(x), arbitrary profiles (ring Q[a_j, pr, pi, P_k, l_k, Q]); control q -> q+1 non-zero.
+- `lin.py` (exact): linearisation of each condition about the Killing family, perturbation m_v -> m_v (1 + nu),
+  s^ -> sg with a(x) and the profile FUNCTIONS fixed (delta P~_k = 2 P~_k Re nu because b changes). Result: operators
+  in M := nu'' + 2 pi nu' and sg only (no nu, nu' terms: Killing invariance, exact):
+  L_E4 = al Mr + be Mi + ga0 sg + ga1 sg' (39, 40, 119, 30 terms); L_E6: order 2 in M, order 3 (re32, re41) / 2 (im41)
+  in sg, coefficients up to 7000 terms. Saved in runs/lin_L6.pkl.
+- `cross.py` (exact, j symbolic; parameters h0, g0 = W(x0)/2, p0, l0 and passive a_2.., p_1.., l_1..): lowest
+  coefficients (h^ := h0 + (p0+l0)/2, c1 := 16 h^ + g0, c2 := 32 h^ + g0):
+      E4   [X^(j-1)]: -(1/8) c1 j s_0
+      re32 [X^(j-3)]: (1/192) c2 j(j-1)(j-2) s_0;   re41 [X^(j-3)]: -(1/8) h^ j(j-1)(j-2) s_0;   im41: none
+      re32 [X^(j-2)]: j(j-1) [ c1 mi_0 + A mr_0 + (..) s_0 + c2 (j+1) s_1 ] / 192
+      re41 [X^(j-2)]: -j(j-1) [ h^ (mi_0 + 2(j+1) s_1)/16 + A' mr_0/128 + (..) s_0 ],  A' = 2(24 h^^2 + 4 h^ c0 - 3 h^ g0 - 1)
+      im41 [X^(j-2)]: -j(j-1) [ h^ mr_0/12 + A'' s_0/192 ]
+  (vacuum values = M27's table: mr_0 = (j+1)(j+2) n_r etc.). `fz1_table.py`: with a_2..a_5, p_1, p_2, l_1, l_2 symbolic
+  the coefficients used depend only on (j, h0, g0, p0, l0), except coefficients of s_0 (and of mr_0, mi_0 at X^(j-1)
+  in re32/re41), which multiply unknowns already known to vanish.
+- `rem.py` (monomial inspection): Rem_E4 = O(X^(2j-1)) (O(X^(2j)) if s_0 = 0), Rem_E6 = O(X^(2j-3)) (O(X^(2j-2)) if
+  s_0 = 0): exactly M27's (2.2).
 
 ## 3. Log
 
