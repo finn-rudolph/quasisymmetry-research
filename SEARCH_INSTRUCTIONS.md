@@ -7,7 +7,7 @@ literature. Read `reports/quasisymmetry.tex` first; it is short and records what
 
 Find a magnetic field $\mathbf B$ and a pressure $p$ on a solid torus in $\mathbb R^3$ such that
 
-1. force balance holds exactly (`equations.tex`):
+1. force balance holds exactly:
    ```math
    (\nabla\times\mathbf B)\times\mathbf B=\nabla p,\qquad \nabla\cdot\mathbf B=0 ;
    ```
