@@ -124,14 +124,15 @@ The restriction of (AXG_L) to jets invariant under the half-turn about e_x (they
 non-zero strain at the point.
 
 **Theorem G.** Assume (AXG'_L) for some L. Let Gamma be an embedded closed curve, B a vacuum field near Gamma with
-B != 0 tangent to Gamma, and u a normalised witness of class C^(L-1) near Gamma with u x B = 0 on Gamma. If W is not
+B != 0 tangent to Gamma, and u a normalised witness of class C^2 near Gamma with u x B = 0 on Gamma. If W is not
 identically zero on Gamma, then S_u = 0 on Gamma, Gamma is a round circle, and Hess_perp psi is indefinite at every
-point of Gamma where W != 0. In particular no vacuum field with a normalised C^(L-1) witness has a closed elliptic axis.
+point of Gamma where W != 0. In particular no vacuum field with a normalised C^2 witness has a closed elliptic axis.
+(Where W != 0 the witness is grad F x grad G / W, hence real-analytic: M26 Lemma 10; so jets of every order exist there.)
 No stellarator symmetry, no analyticity of u, no flux surfaces are assumed.
 
 Proof. W restricted to Gamma is real-analytic (it depends on B only) and not identically zero, so the set
-Gamma_W = {W != 0} is open and dense in Gamma. On Gamma_W the witness is u = grad F x grad G / W, so S restricted to
-Gamma_W is continuous (indeed analytic). Suppose S != 0 at a point of Gamma_W; then S != 0 on an arc I in Gamma_W. At
+Gamma_W = {W != 0} is open and dense in Gamma. Near Gamma_W the witness is u = grad F x grad G / W, real-analytic, so
+S restricted to Gamma_W is analytic and the Taylor polynomials of (chi, u) at its points are jets of every stage. Suppose S != 0 at a point of Gamma_W; then S != 0 on an arc I in Gamma_W. At
 each point of I the Taylor polynomials of (chi, u) form, after a rotation and a scaling, a real stage-L jet with
 u(0) x B(0) = 0, W(0) != 0 and non-zero strain, so P = 0 and s1 = 0 there by (AXG'_L). By Corollary 4, S = 0 on I:
 contradiction. Hence S = 0 on Gamma_W and, by continuity, on Gamma. Corollary 3: Gamma is a circle and det Q < 0 where
@@ -188,7 +189,8 @@ splits, and the odd part is the kernel of the LINEARISED ODD SYSTEM, a linear sy
 (odd kernel coordinates, dP, du11) whose coefficients are polynomials in the even coordinates of J_0.
 
 **(TR_9)** (transversal rigidity) at an invariant stage-9 jet J_0 with g s != 0: every solution of the linearised odd
-stage-9 system at J_0 has dP + du11 = 0.
+stage-9 system at J_0 has dP + du11 = 0. (Where the matrix M of the essential odd directions is invertible, more is
+true: near J_0 the general stage-9 jets are the invariant ones, i.e. (AXG'_9) holds locally in the jet space.)
 
 **Corollary 7 (proved implication).** If (TR_9) holds at every invariant stage-9 jet over the axis-type second jet
 (0, h, 1, h - g/2, 2s - h + g/2), g s != 0, then there is no invariant stage-10 jet over it: (AX)(i) at (h, g, s). More

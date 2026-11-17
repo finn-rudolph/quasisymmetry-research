@@ -2,3 +2,5 @@
 (h,g,s)=(1,-2,3/2) p=32003 [export checks 2/2]: 22 odd coordinates: 6 eqs;(6 x 6): 1 computed, terms [26306], degrees [34] (1.8s);DIM -1 SIZE 1 FIRST 1 VDIM0 536 (8.2s);
 (h,g,s)=(3,5,7) p=32003 [export checks 2/2]: 22 odd coordinates: 6 eqs;(6 x 6): 1 computed, terms [26306], degrees [34] (1.1s);DIM -1 SIZE 1 FIRST 1 VDIM0 536 (8.7s);
 (h,g,s)=(2,-4,1) p=32003 [export checks 2/2]: 22 odd coordinates: 6 eqs;(6 x 6): 1 computed, terms [26303], degrees [34] (1.2s);DIM -1 SIZE 1 FIRST 1 VDIM0 536 (8.7s);
+(h,g,s)=(1,2,-1) p=32003 [export checks 2/2]: 21 odd coordinates: 7 eqs;(7 x 7): 1 computed, terms [492936], degrees [62] (144.0s);DIM -1 SIZE 1 FIRST 1 VDIM0 534 (117.1s);
+(h,g,s)=(0,5,2) p=32003 [export checks 2/2]: 16 odd coordinates: 12 eqs;

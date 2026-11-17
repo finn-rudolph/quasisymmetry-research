@@ -90,3 +90,34 @@ Reproduce the central items (repository root):
     swarm/sw run M32 swarm/M32/gx10_lin.py t                                      # (invariant eqs, det M) = [1], VDIM0 535; 25 s
     swarm/M32/gx11_tr.sh 32003 "1,-2,3/2" "3,5,7"                                 # TR test on other slices
     swarm/sw run M32 swarm/M32/q2_stage9.py --L 9 && swarm/M32/msreal.sh swarm/M32/runs/q2_L9.ms   # 55 real stage-9 jets over Q
+
+## Appendix: the runs behind Section 3 (state of 17 Nov, 09:25; later lines of `runs/gx11.txt` supersede this list)
+
+TR test, ideal (invariant stage-9 equations, det M), mod 32003 (`runs/gx11.txt`):
+
+| (h, g, s) | size of M | det M (terms, degree) | invariant stage-9 jets | ideal |
+|---|---|---|---|---|
+| (1, 6, 1) (elliptic; g = 6h) | 7 x 7 | 26304, 34 | 535 | [1] |
+| (1, -2, 3/2) (X29's second jet, excluded over Q at stage 10) | 6 x 6 | 26306, 34 | 536 | [1] |
+| (3, 5, 7) | 6 x 6 | 26306, 34 | 536 | [1] |
+| (2, -4, 1) | 6 x 6 | 26303, 34 | 536 | [1] |
+| (1, 2, -1) (hyperbolic; g = 2h, torsion 0) | 7 x 7 | 492936, 62 | 534 | [1] |
+| (0, 5, 2) (h = 0) | 12 x 12 after constant-pivot elimination | not computed (cofactor expansion too slow) | - | not decided by this script |
+
+Also at single F_p-rational invariant jets over (1, 6, 1), p = 17 and p = 19 (`gx9_recentre.py`): the full odd Jacobian
+(28 x 32) has rank 28 and its kernel has no component along dP, du11 or the odd coordinates of levels 3, 4.
+
+F_p-rational stage-9 jets in fibres over second jets (P, T, u11, u12, u21) (`runs/gx5.txt`, `runs/gx6.txt`):
+
+| second jets | primes | fibres | F_p-rational points |
+|---|---|---|---|
+| (1, 2, 1, 3, -1) (general) | 11, 13, 17, 19, 23, 29, 31, 37 | 8 | 0 |
+| random, P u11 s2 W != 0 (general) | 11 | 10 | 0 |
+| random, P u11 s2 W != 0 (general) | 13 | 8 | 0 |
+| random of symmetric type (P = u11 = 0), s2 W != 0 | 11 | 6 | 6 (1, 1, 1, 2, 0, 1), all with the odd coordinate c3_6 = 0 |
+| (0, -1, 0, -2, 4) = (h, g, s) = (1, 6, 1) (symmetric type) | 11, 13, 17, 19, 23 | 5 | 2 (0, 0, 1, 1, 0) = the counts of the invariant system from M31's Q-exporter (`q3_fp_count.py`) |
+
+Reading: a finite cover has on average about one F_p-rational point per fibre (observed on the symmetric type); 26
+fibres over general second jets have none. This is statistical evidence that the stage-9 fibre over a general
+axis-type second jet is EMPTY (so that jets with strain exist at stage 9 only over second jets of symmetric type), not a
+proof; the full Groebner run for one general slice is cluster job G9a.
