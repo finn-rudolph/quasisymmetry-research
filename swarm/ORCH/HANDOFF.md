@@ -156,6 +156,10 @@ something is decided, restart the watcher. It silently retries while SSH is down
 
 ## 7. Open directions and how to attack the finite systems
 
+- **Not pursued (user's decision, 17 Nov):** an example with J.B = 0 (class (a)). With a regular axis it is excluded
+  (C2 App. A), with a non-degenerate zero-field axis axisymmetric (C1, C2); only a zero-field axis of order >= 2 (claim:
+  round circle) and shells without axis remain, the latter outside the question. Do not propose it again.
+
 The guide's Section 7 is the canonical list of open questions (each with what is known, why the method stops, and
 the smallest next step). The orchestrator's view on top of it:
 
