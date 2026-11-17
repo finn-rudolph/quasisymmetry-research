@@ -67,6 +67,12 @@ stage-(n-1) jet by induction. By (b) and Prop. 4.2 the level-n system A_n x_n + 
 levels) is consistent. Every row of A_n is a combination of the rows in R_n, and for a consistent system the same
 combination holds between the right-hand sides; so the level-n part of X, which solves the rows R_n, solves all rows.  QED
 
+Check of the input in this lane's engine (`v3_prop42_check.py`, float64, not a proof): on random real stage-(n-1) jets
+in axis-type normal form, n = 5..9, the (n-2)^2 consistency conditions of the level-n system are a fixed linear
+function c = L phi of the binom(n-2,2) coefficients phi = [Phi]_(n-4), with L of full column rank (fit on half of the
+samples, relative error <= 1e-13 on the other half; the sampled conditions span a space of dimension exactly
+binom(n-2,2)). So phi = 0 iff the level-n system is consistent, as Prop. 4.2 says.
+
 Count: sum over n of rank A_n = 624 (exact ranks, python-flint), plus 56 conditions (b): 680 equations in the 706 free
 coefficients; the solution set found below has dimension 26, so the system is square after freezing 26 coefficients.
 

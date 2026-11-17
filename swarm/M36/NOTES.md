@@ -180,3 +180,9 @@ and vanishes where the walk reached S(0) = 0. theorem.md C4 and result.md item 7
 - `refine.py` -> `runs/real_jet9_ell.json` (residual 2.5e-61), `v2_verify_jet.py` (now also prints Hess_perp psi(0)
   from grad psi = B x u): positive definite, det 1.0324; `cert9.py`: KRAWCZYK TEST PASSED (`runs/cert9_ell.txt`).
   theorem.md Theorem 4'.
+
+## 11. Check of guide Prop. 4.2 in this engine (12:40)
+
+`v3_prop42_check.py`: for n = 5..9, on random real stage-(n-1) jets (axis-type normal form) the (n-2)^2 cokernel
+conditions of the level-n system are c = L phi with phi = [Phi]_(n-4), L fixed of rank binom(n-2,2) (relative error
+<= 1e-13 on test samples): ALL OK. This is the only outside input of Theorems 4, 4' (through Prop. 3).

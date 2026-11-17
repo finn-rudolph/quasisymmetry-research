@@ -70,7 +70,8 @@ Statements and proofs: `theorem.md`. Log: `NOTES.md`.
 ## 5. Files (swarm/M36/)
 
 `theorem.md`, `result.md`, `NOTES.md`;
-engine: `jetsys.py` (bilinear system from the definition), `v1_jetsys_check.py` (sympy check), `jetlib.py` (staged
+engine: `jetsys.py` (bilinear system from the definition), `v1_jetsys_check.py` (sympy check), `v3_prop42_check.py`
+(numerical check of guide Prop. 4.2 in this engine), `jetlib.py` (staged
 Gauss-Newton, charts, tangent spaces, walk);
 finding: `search9.py`, `ana9.py`, `refine.py` (mpmath, 70 digits), `v2_verify_jet.py` (independent check),
 `cert9.py` (Krawczyk certificate), `e7_elliptic.py` (jets over elliptic second jets from the samples);
@@ -82,6 +83,7 @@ data: `runs/real_jet9_a.json`, `runs/cert9_a.txt`, `runs/s9_seed2.npz`, `runs/sa
 Reproduce (repository root):
 
     swarm/sw run M36 swarm/M36/v1_jetsys_check.py                               # engine = definition (sympy): OK
+    swarm/sw run M36 swarm/M36/v3_prop42_check.py                               # consistency of level n <=> [Phi]_(n-4) = 0, n = 5..9: ALL OK (1 min)
     swarm/sw run M36 swarm/M36/search9.py --L 9 --n 24 --seed 2 --out swarm/M36/runs/s9_seed2.npz    # 2 min: 16 real jets
     swarm/sw run M36 swarm/M36/ana9.py swarm/M36/runs/s9_seed2.npz              # nullity 26, parameter rank 3
     swarm/sw run M36 swarm/M36/refine.py swarm/M36/runs/s9_seed2.npz 1 swarm/M36/runs/real_jet9_a.json   # 70 digits
