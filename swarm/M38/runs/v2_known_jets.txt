@@ -1,0 +1,8 @@
+X3 certcenter: B0 = [0.752115 0.520262 0.404539], u0 = [0.892474 0.376781 0.328109]; max |R_M36| over the 765 equations of levels <= 9: 7.82e-14
+   direct (M16 ring): max |coefficient of [Laplace(u.grad F)]_6| = 2244.73059; lower degrees: 2.1e-12
+   not in normal form: skipped
+X12 optimized centre: B0 = [0. 0. 1.], u0 = [0.447304 0.       1.      ]; max |R_M36| over the 765 equations of levels <= 9: 3.81e-15
+   direct (M16 ring): max |coefficient of [Laplace(u.grad F)]_6| = 3.35573202e-06; lower degrees: 2.2e-13
+   params_of -> build reproduces the jet: max |dX| = 3.2e-15; max |q_n|, n = 4..9: 1.4e-13
+   a = 0.447304, G0 = -0.117533, W0 = -0.037723, |S(0)| = 0.113275, |H|_F = 1.000000, |Q| = 0.3737
+   engine: max |coefficient of [Laplace(u.grad F)]_6| = 3.35573259e-06; max |q_10 - direct| = 9.0e-13

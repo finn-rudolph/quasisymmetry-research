@@ -27,7 +27,7 @@ def worker(args):
         pst = np.load(a.plant)
         Xstar, _ = G.build(pst)
         vp.shiftF = sv.fun(pst, a.Lq, jac=False)[0]
-    rows = []
+    rows = []; nchunk = 0
     t_end = time.time() + a.tmax
     for k in range(a.n):
         if time.time() > t_end:
@@ -75,11 +75,24 @@ def worker(args):
         rows.append(dict(status=status, f=f, f0=f0, it=it, t=time.time() - t0, a=inv['a'], G0=inv['G0'], W0=inv['W0'],
                          H=inv['hnorm'], Q=abs(inv['Q']), grel=grel, smin=smin, dstar=dstar, x5=X[low], s=inv['s'], t_=inv['t'], om=inv['om'], H13=inv['H13'], H23=inv['H23'],
                          pmax=float(np.abs(p).max()), aref=(G.aref if G.aref is not None else 0.0), p=p, qn=qn, hs=hs, amp=amp, wid=wid, k=k))
+        if a.chunk and a.out and len(rows) >= a.chunk:
+            save(a.out.replace('.npz', '_w%d_%03d.npz' % (wid, nchunk)), rows, a); rows = []; nchunk += 1
         if a.verbose:
             print('w%d #%d %s it %d f %.2e | a %.3f G0 %+.3f W0 %+.3g |H| %.2f |Q| %.2f |p| %.0f (%.1f s)'
                   % (wid, k, status, it, f, abs(inv['a']), np.real(inv['G0']), np.real(inv['W0']), inv['hnorm'], abs(inv['Q']), np.abs(p).max(),
                      time.time() - t0), flush=True)
+    if a.chunk and a.out:
+        if rows:
+            save(a.out.replace('.npz', '_w%d_%03d.npz' % (wid, nchunk)), rows, a)
+        return []
     return rows
+
+
+def save(fn, rows, a):
+    keys = [k for k in rows[0] if k not in ('p', 'qn', 'status', 'x5')]
+    np.savez_compressed(fn, status=np.array([r['status'] for r in rows]), P=np.array([r['p'] for r in rows]),
+                        qn=np.array([r['qn'] for r in rows]), X5=np.array([r['x5'] for r in rows]),
+                        args=str(vars(a)), **{k: np.array([r[k] for r in rows]) for k in keys})
 
 
 def main():
@@ -95,6 +108,7 @@ def main():
     ap.add_argument('--staged', type=int, default=0); ap.add_argument('--cplx', type=int, default=0)
     ap.add_argument('--verbose', type=int, default=0); ap.add_argument('--tmax', type=float, default=1e9)
     ap.add_argument('--gtol', type=float, default=1e-6); ap.add_argument('--plant', default='')
+    ap.add_argument('--chunk', type=int, default=0)
     a = ap.parse_args()
     t0 = time.time()
     if a.proc > 1:
@@ -104,6 +118,8 @@ def main():
     else:
         res = [worker((a, 0))]
     rows = [r for rr in res for r in rr]
+    if a.chunk:
+        print('chunked run finished in %.0f s' % (time.time() - t0)); return
     st = np.array([r['status'] for r in rows]); f = np.array([r['f'] for r in rows])
     print('%d runs in %.0f s; status: %s' % (len(rows), time.time() - t0, {str(s): int((st == s).sum()) for s in np.unique(st)}))
     if a.plant:
@@ -117,9 +133,7 @@ def main():
             print('   f %.3e %s it %d | a %.3f G0 %+.3f W0 %+.3g |H| %.2f |Q| %.2f om %+.2f |p| %.0f'
                   % (r['f'], r['status'], r['it'], abs(r['a']), np.real(r['G0']), np.real(r['W0']), r['H'], r['Q'], np.real(r['om']), r['pmax']))
     if a.out:
-        keys = [k for k in rows[0] if k not in ('p', 'qn', 'status', 'x5')]
-        np.savez_compressed(a.out, status=st, P=np.array([r['p'] for r in rows]), qn=np.array([r['qn'] for r in rows]), X5=np.array([r['x5'] for r in rows]),
-                            args=str(vars(a)), **{k: np.array([r[k] for r in rows]) for k in keys})
+        save(a.out, rows, a)
 
 
 if __name__ == '__main__':

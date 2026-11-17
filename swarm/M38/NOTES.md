@@ -1,6 +1,6 @@
 # M38 NOTES
 
-**Status (17 Nov, 12:50): started. Engine design fixed (Sec. 1); nothing computed yet.**
+**Status (17 Nov, 13:30 EST): engine validated (Sec. 2); production search A running until ~16:00 (`runs/A.txt`, chunks `runs/A_w*_*.npz`). No stage-10 zero with W0, G0 != 0 so far.**
 
 ## 0. Reading done
 Guide Sec. 2.4, 3.3, 4, Q5; M36 result/theorem/engine (`jetsys.py`, `jetlib.py`); M21 result; X12, X13 results; M18 theorem;
@@ -25,18 +25,18 @@ Search: staged Gauss-Newton / LM in these 84 parameters (10 ms per iteration exp
 complex; classification of limits by (residual, a, G0, W0, |c|); deflation of {G0 = 0}, {W0 = 0}.
 
 ## 2. Log
-- 13:35 `gen.py` (engine), `v1_engine_check.py`: OK. Structural pivots valid (rank A_n = #piv for n = 3..10); QR charts keep
+- 12:55 `gen.py` (engine), `v1_engine_check.py`: OK. Structural pivots valid (rank A_n = #piv for n = 3..10); QR charts keep
   cond M_n <= 4e5 up to a = 20 (structural chart only for a < 1.5). On random parameters M36's JetSys residual vanishes on
   all pivot rows (1e-11), derivative dX/dp, dq/dp exact (FD 1e-9). ONE BLAS thread: build + Jacobian 6 ms (4 threads: 50 ms).
-- 13:50 `solve.py`, `t1_staged.py`: staged LM to stage 9 in ~1-2 s; at the stage-9 jets found: all 765 equations of M36's
+- 13:00 `solve.py`, `t1_staged.py`: staged LM to stage 9 in ~1-2 s; at the stage-9 jets found: all 765 equations of M36's
   JetSys vanish (1e-10 at |p| ~ 1e3), rank of d(q_4..q_9)/dp = 56 of 56, dim = 28 = dim Z_9 - 5 (guide's table). W0 of the
   jets found: -13 .. 19 (generic). About half of the random starts reach stage 9 within 500 iterations.
-- 14:00 `t3_stage10.py`: at stage-9 jets the 84 x 84 Jacobian of the stage-10 system has exactly 5 zero singular values
+- 13:05 `t3_stage10.py`: at stage-9 jets the 84 x 84 Jacobian of the stage-10 system has exactly 5 zero singular values
   (level-9 junk; M16's count). PLAIN LM at stage 10 (|S(0)| = 1) drifts to the UNIFORM-FIELD limit H -> 0 (so W0 ~ H^3 -> 0,
   G0 -> 0): there chi = z, u = (psi_y, -psi_x, 1) is an exact solution family with arbitrary strain, and the residual
   decays trivially. This sink (T1), the rank-one family W = 0 (T3), G0 = 0 (T4) must be walled off: deflation factors
   sqrt(1 + (w_min/W0)^4) etc. on the residual; a near-miss map is then f_min as a function of the wall position.
-- 13:20 (EST; earlier times in this log are 1 h ahead) Plain LM is too slow (sloppy problem); `vp.py`: VARIABLE PROJECTION:
+- 13:10 Plain LM is too slow (sloppy problem); `vp.py`: VARIABLE PROJECTION:
   the conditions are affine in the kernel coordinates of levels 6..9 (M36 Lemma 1), these are eliminated exactly at every
   step, LM runs on the 34 parameters of the 5-jet (7 ms per iteration). Converges where plain LM crawls.
 - T1 sink explained: (symmetric or any) jet dilated by eps -> 0 plus a constant strain of size 1 has q_n ~ eps^(n-2) for
@@ -46,12 +46,12 @@ complex; classification of limits by (residual, a, G0, W0, |c|); deflation of {G
   With this normalisation VP-LM converges to INTERIOR local minima (first ones: f^ = 1e-6 .. 3e-5).
 - `search.py`: multistart driver (4 single-thread workers; numpy must see OMP_NUM_THREADS=1 BEFORE import, otherwise the
   workers oversubscribe and hang).
-- 13:45 CONTROL (no walls, beta = gamma = 0, `runs/ctl00_a.*`, 40 starts): 2 runs converge to ZEROS (f^ 5e-12, 9e-12) with
+- 13:15 CONTROL (no walls, beta = gamma = 0, `runs/ctl00_a.*`, 40 starts): 2 runs converge to ZEROS (f^ 5e-12, 9e-12) with
   W0 = -5e-6, -2e-5, G0 = 4.05, 3.71, |S| = 1: the known rank-one family W = 0 with strain. So the search finds stage-10
   jets with strain where they exist (positive control). All other runs: positive values.
-- 14:00 `vp.py` rewritten: Tikhonov filter (continuous reduced residual), geodesic acceleration, larger initial damping
+- 13:20 `vp.py` rewritten: Tikhonov filter (continuous reduced residual), geodesic acceleration, larger initial damping
   (no more blow-up at the first step); 'nostep' with |J^T F|/(|J||F|) < 1e-5 counts as a local minimum.
-- 14:05 anatomy of one interior local minimum (`t8_floor.py 3 9`): f^ = 2.7e-5 at a = 1.02, G0 = -1.50, W0 = -1.79, |H| = 1.48,
+- 13:22 anatomy of one interior local minimum (`t8_floor.py 3 9`): f^ = 2.7e-5 at a = 1.02, G0 = -1.50, W0 = -1.79, |H| = 1.48,
   |Q| = 0.62, gradient 1e-7 (relative): a genuine local minimum. The reduced Jacobian (39 effective conditions, 34
   parameters) has singular values 10 .. 1.5e-5 with NO gap (sloppy): the residual at the minimum is of the size of the
   smallest singular values, so "f^ = 1e-5" is an O(1) miss in parameter space, not a near solution. The minimiser is not
@@ -61,3 +61,12 @@ complex; classification of limits by (residual, a, G0, W0, |c|); deflation of {G
   this is class (a), C = u.B -> 0, at leading order), T2 = |S|/|H| -> 0 (symmetric jets; rigid near regular ones by X15,
   but X17's exceptional symmetric data are boundary zeros), T3 = W0 -> 0 (rank one; genuine stage-10 zeros with strain),
   T4 = G0 -> 0 (a -> 0 axis type, or H13 -> 0: M18's stage-10 jets).
+- 13:28 `v2_known_jets.py` (log `runs/v2_known_jets.txt`): X3's certified stage-9 jet satisfies M36's JetSys (8e-14); X12's
+  optimised centre is in this lane's normal form (a = 0.4473, G0 = -0.1175, W0 = -0.0377, |S| = 0.1133 at |H| = 1):
+  params_of -> build reproduces it to 3e-15, q_4..q_9 = 0 (1e-13), and max |coeff of [Laplace(u.grad F)]_6| =
+  3.35573259e-6 (engine) = 3.35573202e-6 (direct polynomial arithmetic with M16's ring) = X13's 3.3557324e-6;
+  X3's centre: 2244.73059 (direct) = X13's value. So the stage-10 conditions of this engine agree with X12/X13.
+- 13:26 normaliser corrected: G0 has weight 1 (not 2): N = |W0|^(beta/3) |G0|^gamma |H|^(1-beta-gamma) is homogeneous of
+  degree 1 in Hess chi; with the earlier exponent gamma/2 the limit T1 was still (mildly) attracting.
+  PRODUCTION RUN A: `search.py --seed 11 --beta 0.75 --gamma 0.25 --hs 0 --amp 0 --maxit 2400 --tmax 9000 --chunk 100`
+  (4 workers; random |H|/|S| scale hs in [0.25, 4] log-uniform, amp in [0.25, 1], a log-normal(0, 0.7)); about 20 s per start.
