@@ -38,3 +38,31 @@ non-degeneracy conditions are h0 != 0 and g_1 != 0. Sanity: `--M 0` reproduces M
 2. M = 2, 3 (higher-order zero), and h0 = 0 (then a ~ a_3 X^3, M >= 2).
 3. (AX0) in the (chi, u) jet model at second jets (0, h, 1, h, 2s - h): slices mod p, stages 9-11.
 4. g identically 0 near x0: what remains of (R*), (S0).
+
+## Round 2-4 (17 Nov, 08:00-08:50)
+
+- **Lemma F0 (simple zero), induction step for all j >= 2**: remainder bounds by monomials (`f3_remainder.py`, with the
+  background orders of g and a) + hand bounds for delta v - delta v^lin; exact nonlinear checks j = 2..7 (`f4_check.py`,
+  `f4_run.sh`, `runs/f4_M1_checks.txt`): the linear table is exact below the bounds in every staged configuration.
+  All table entries used are machine-asserted: `f8_assert.py` (ALL OK). Key identity:
+  T11_im[X^(j+1)] + 4E(j+1) R1[X^(j+1)] = -2 g_1^2 (j+1)(j+2)(j+3) ni0  (after sig0 = nr0 = 0, 2 sig1 = -(j+2) ni0, nr1 = h0 ni0).
+  D11 is not needed. TODO: rerun the table with ALL a_i that can occur symbolic (a_5..a_8 were random rationals).
+- **M = 2 (double zero), linear table** (`f0_fuchs.py --M 2 --K 6 --C 6 --NA 5`, `f5_auto.py`): sig_r from R1 rows, nr_r from
+  T11_re rows, and T11_im[X^(j+3)] -> -72 (j+2)^2 (j+5) E2^2 ni0 = -2 g_2^2 (j+2)^2 (j+5) ni0, E2 = a_3 + h0 (1+h0^2)^2.
+  Conjecture for a zero of order M: indicial polynomial rho (rho + M - 2)(rho + 2M - 1), rho = j + 2 (Im N ~ X^rho):
+  the leading part of the reduced equation for nu = Im N is ((g^2 nu')'/g)' = 0. Fits M = 1, 2 (and nu''' at M = 0).
+  Nonlinear terms: at M = 2, j = 2 the row R1[X^(j+3)] gets a quadratic correction (X^(2j+1)): the start order grows with M
+  (crude bound j >= 2M); `f6_check_auto.py`.
+- Symmetric backgrounds with g = 0 identically: a = -h0 X (2 - cX)/(1 - cX), c = 1 + h0^2 (helicoid with Killing witness).
+- **(AX0), simple zero, is a STAGE-9 statement** in the (chi,u) jet model (X29 exporter, `ax0_point.py`, `ax0_par.py`):
+  second jet (0, h, 1, h, 2s - h); symmetric jets = {all u kernel coordinates = 0}. With h fixed and g_1 FREE (guard
+  T2 g_1 = 1): base ideal = linear ideal of the symmetric jets, targets alpha_y, alpha_z, s', u0''' all unit (1 s per slice);
+  part (i) (s != 0): unit. Stage 8 does not decide. Sweeps: `ax0_sweep.sh`, `runs/ax0_sweep_*.txt`.
+- h SYMBOLIC does not fit locally: msolve > 2 GB (21 variables, no elimination) or no answer in 100 s (localised h, 15
+  variables; parameter-pivot elimination `parelim.py` leaves 11 unknowns + h); Singular facstd: no answer in 100 s.
+  -> cluster job (to write: cluster/README.md).
+
+## Dead ends / cautions
+- (AX0) cannot be stated without a guard on the order of the zero of g: helicoid fields with non-Killing witness give real
+  jets at axis-type points with g = 0 to all orders and s != 0 (or s = 0, u0'' != 0).
+- M25's chi-only engine (pjet.py) and M31's qexp.py divide by g0: not usable at g(x0) = 0; the (chi,u) model is.

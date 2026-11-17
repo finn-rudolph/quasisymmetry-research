@@ -29,6 +29,7 @@ ap.add_argument('--hguard', type=int, default=0)     # 1: add T4*h - 1 (h != 0)
 ap.add_argument('--elim', type=int, default=0)       # 1: linear elimination with parameter pivots (guards)
 ap.add_argument('--gguard', type=int, default=1)     # 1: Rabinowitsch for the product of the pivot guards
 ap.add_argument('--loc', type=int, default=0)        # 1: localise the symbolic parameters h (and s): units with inverses iv_h, iv_s
+ap.add_argument('--xpar', default='')             # kernel coordinates treated as parameters (protected; pivots may contain them)
 ap.add_argument('--tag', default='ax0p')
 A = ap.parse_args()
 L, p = A.stage, A.prime
@@ -70,7 +71,7 @@ hval = gens[ih] if A.h == 'sym' else C.constant(Mo.scalar(Fraction(A.h)))
 sval = gens[is_] if A.s == 'sym' else C.constant(Mo.scalar(Fraction(A.s)))
 sub = list(gens); sub[ih] = hval; sub[is_] = sval; sub[io] = hval - sval          # r = s + omega = h
 Mo.X = [f.compose(*sub) if f else f for f in Mo.X]
-Mo.par_idx = [ih, is_, io] + [j for ab in Mo.pairs for j in ab]
+Mo.par_idx = [ih, is_, io] + [j for ab in Mo.pairs for j in ab] + [names.index(n) for n in A.xpar.split(',') if n]
 if A.loc:
     from model import laurent_reduce
     if A.s != 'sym':        # s is fixed: only h is a unit
@@ -131,7 +132,7 @@ for k, f in T.items():
     print('   target %-4s = %s' % (k, str(f)[:200]))
 base = [poly_str(e, names) for e in eqs]
 stem = 'swarm/M34/runs/%s_p%d_L%d' % (A.tag, p, L)
-pars = [n for n, v in (('h', A.h), ('s', A.s)) if v == 'sym']
+pars = [n for n in A.xpar.split(',') if n] + [n for n, v in (('h', A.h), ('s', A.s)) if v == 'sym']
 for k in [t for t in A.tests.split(',') if t]:
     es = list(base); used = set(active); vs0 = []
     gf = T['gM']

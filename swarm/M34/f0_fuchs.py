@@ -21,6 +21,7 @@ ap.add_argument('--seed', type=int, default=1)
 ap.add_argument('--tag', default='f0')
 ap.add_argument('--h0', default=None)              # fix h0 to a rational (e.g. 0), default symbolic
 ap.add_argument('--quiet', type=int, default=0)
+ap.add_argument('--eqs', default='R1_im,T11_re,T11_im,D11_re,D11_im')
 A = ap.parse_args()
 M, K, C = A.M, A.K, A.C
 assert K >= C
@@ -130,7 +131,7 @@ def lift(c):
 d = pickle.load(open('swarm/M25/runs/stage6_real.pkl', 'rb'))
 names = d['names']
 ctx = fmpq_mpoly_ctx.get(names, Ordering.degrevlex)
-EQ = {nm: ctx.from_dict(d['polys'][nm]) for nm in ('R1_im', 'T11_re', 'T11_im', 'D11_re', 'D11_im')}
+EQ = {nm: ctx.from_dict(d['polys'][nm]) for nm in A.eqs.split(',')}
 imgs = []
 for v in names:
     if v == 'I':
