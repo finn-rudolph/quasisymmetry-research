@@ -1,7 +1,8 @@
 # M38 NOTES
 
 **Status (17 Nov, 15:05 EST): search done on the workstation; no stage-10 zero with strain at a point of U; controls
-positive; near misses positive in exact arithmetic. Final texts: `result.md`, `theorem.md`. Cluster job proposed:
+positive; the two lowest near misses are not regular zeros (mixed precision; nothing more is shown, see the referee
+report in swarm/ORCH/referee_round3.md and the corrections of 17 Nov 16:00 below). Final texts: `result.md`, `theorem.md`. Cluster job proposed:
 `cluster/README.md` (ASK posted). RESUME HERE: (1) the cluster runs MS10a/b/u/w and their analysis (`ana2.py`,
 `ana_zero.py`, `refine10.py`); (2) if any 'zero' with W0, G0 != 0 appears: `refine10.py --rtol 1e-12`, then a Krawczyk
 certificate (adapt M36's `cert9.py`: fixed entries chi_x = chi_y = 0, chi_z = 1, u_y(0) = 0, u_z(0) = 1; L = 10; Lemma 2 of
@@ -123,7 +124,7 @@ complex; classification of limits by (residual, a, G0, W0, |c|); deflation of {G
   G0 1.57, W0 -1.12, |H| 1.73), one invariant pinned, the others re-minimised:
   * w = W0/|H|^3 -> 0 (defect normalised by |G0|^.25 |H|^.75, no W wall): 9e-7 (w .22), 2.7e-7 (.089), 3e-8 (.036),
     1.6e-8 (.015), 7e-9 (.0024), 3e-9 (.001), then a plateau 3e-8 down to w = 4e-6 (unconverged, round-off limited):
-    the defect falls roughly like w^1.3 and does NOT reach zero on this branch at W0 = 0. For larger |w| it grows
+    the defect falls roughly like w^1.3; the plateau is float round-off, so nothing is known about the limit W0 = 0. For larger |w| it grows
     (1e-4 at w = 1.3, 2e-2 at w = 46).
   * g = G0/|H| -> 0 (normaliser |W0|^(1/4) |H|^(1/4)): 8e-6 (g .91) -> 2e-7 (g .41), then a plateau 2e-7 down to g = .017.
   * a: flat 1e-5 for a = 1.3..3.8, about 1e-6..2e-6 for a = 5..31 in the walled normalisation (w ~ 1/a, so the
@@ -142,14 +143,16 @@ complex; classification of limits by (residual, a, G0, W0, |c|); deflation of {G
   iterations at 30 digits): NOT a zero limited by round-off; a flat valley floor. P3 (planted isolated zero): 0 hits in 62.
 - 14:32 `mpref.py --mpjac` (Jacobian by forward differences of the mpmath residual, accurate to 15 digits; control zero:
   same 3-iteration convergence to 3e-24). Best candidate A3_w1_001 #15: |F| = 2.40e-11 -> 6.9e-12 -> 1.4e-12 -> 5.5e-13
-  -> 4.06e-13 -> 3.85e-13 -> 3.82e-13 -> 3.81e-13 with relative gradient 0.4 -> 0.025: it converges to a STATIONARY POINT
-  WITH |F| = 3.8e-13 > 0 (a, G0, W0 = 1.80417, 0.87159, -0.03021): a positive local minimum in exact arithmetic, not a
-  zero. With log(|W0|^(1/3)/|H|) pinned: 4.2e-13. (Logs `runs/mpref_A3_w1_001_15_{free,pin}.txt`.)
+  -> 4.06e-13 -> 3.85e-13 -> 3.82e-13 -> 3.81e-13 with relative gradient 0.4 -> 0.025, then creeping (still descending at
+  iteration 12, relative gradient 3e-3: NOT stationary) at a, G0, W0 = 1.80417, 0.87159, -0.03021. Conclusion (corrected
+  after the referee report): not a regular zero (no quadratic convergence); a positive local minimum is NOT shown.
+  With log(|W0|^(1/3)/|H|) pinned: 4.2e-13 (also unconverged). (Logs `runs/mpref_A3_w1_001_15_{free,pin}.txt`.)
   P3 final: 86 starts, 0 hits of the planted ISOLATED zero. Z4 (complex, no walls): 19 starts, no zero (min 1.5e-8,
   unconverged, |H| 20).
 - 14:45 exact-arithmetic defect along the best valley with W0 pinned (mpref --mpjac --pin logw, 14 iterations each):
   1.23e-11 at W0 = -8.2e-4, 2.72e-11 at W0 = -2.2e-5 (still creeping down by 1..4 % per iteration), against 3.8e-13 at
-  W0 = -0.0302: no zero at the end of this valley.
+  W0 = -0.0302. CORRECTION (referee): these pinned runs stopped at the iteration limit while still falling; they are
+  unconverged upper bounds and do not show that the valley has no zero towards W0 -> 0.
 - 15:00 A3 FINAL: 449 starts, 0 zeros; 336 converged minima, 335 distinct (ONE pair found twice; Chao1 ~ 5e4 minima);
   log10 f^ quantiles (5, 25, 50, 75, 95 %) = -6.18, -5.57, -5.08, -4.69, -3.9, min 2.4e-7; ranges of the converged
   minima: a 0.16..8.1, |W0|/|H|^3 0.028..2.0, |G0|/|H| 0.2..1.5, |H|/|S| 0.65..22. U3 (umbilic): 245 starts, 0 zeros.
@@ -167,3 +170,20 @@ complex; classification of limits by (residual, a, G0, W0, |c|); deflation of {G
   hard rank cut in the variable projection (discontinuous: 'nostep'); numpy imported before the thread caps with
   several workers (hang); `pkill -f` with a pattern contained in the same command line (kills the shell);
   rho_L of the 6-jet alone (blind to violations at levels 4..6: use the unnormalised q_n / X_(n-1) check).
+
+## 3. Follow-up after the referee report (17 Nov, from 15:55)
+
+- 16:00 Corrections in `theorem.md`, `result.md`, this file: (a) the stabiliser of the normal form is Z2 x Z2 = {id, m,
+  tau, m tau} (m: mirror y -> -y, W0 -> -W0; tau: half-turn about e_y with (chi, u) -> (-chi, -u), G0 -> -G0,
+  (H11, H13, theta) -> (-H11, -H13, pi - theta)); checked numerically (`t15_sym.py`: normal form preserved exactly, |q_n|
+  and f^ unchanged). (b) Claim C weakened to "not a regular zero (no quadratic convergence)"; "positive local minimum
+  in exact arithmetic", "valley does not end in a zero at W0 = 0" withdrawn (the mpref runs were unconverged).
+  (c) "5 junk" is numerical; Prop. 3 "conversely" needs a chart with M_n(a) invertible (QR chart at aref = a);
+  P3's planted zero has the basin of one local minimum (0/86 expected); Chao1 with f2 = 1 hardly determined.
+- 16:05 `cover.py`: coverage analysis modulo Z2 x Z2, scalable (canonical representative G0 > 0, W0 > 0; level-wise
+  normalised 5-jets; candidate pairs by a KD-tree on an orthonormal 12-dim projection, verified in full dimension;
+  union-find). Self-test: 250 000 synthetic rows with 2 500 planted copies under random group elements: exactly
+  247 500 clusters in 7 s. Local runs: A3: 336 converged, 332 distinct, f1 = 328, f2 = 4 (the four pairs have equal f to
+  1e-14: group images of the same minimum; without the group all 336 are distinct, with the mirror only 335).
+  A3 + A6 pooled: n = 483, S_obs = 473, f1 = 463, f2 = 10, Good-Turing unseen mass f1/n = 0.959, Chao1 = 1.1e4 minima
+  modulo the group. Umbilic U3: n = 110, S_obs = 108, f1 = 106, f2 = 2, f1/n = 0.964.
