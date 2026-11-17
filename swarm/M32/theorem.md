@@ -133,9 +133,10 @@ No stellarator symmetry, no analyticity of u, no flux surfaces are assumed.
 
 Proof. W restricted to Gamma is real-analytic (it depends on B only) and not identically zero, so the set
 Gamma_W = {W != 0} is open and dense in Gamma. Near Gamma_W the witness is u = grad F x grad G / W, real-analytic, so
-S restricted to Gamma_W is analytic and the Taylor polynomials of (chi, u) at its points are jets of every stage. Suppose S != 0 at a point of Gamma_W; then S != 0 on an arc I in Gamma_W. At
-each point of I the Taylor polynomials of (chi, u) form, after a rotation and a scaling, a real stage-L jet with
-u(0) x B(0) = 0, W(0) != 0 and non-zero strain, so P = 0 and s1 = 0 there by (AXG'_L). By Corollary 4, S = 0 on I:
+S restricted to Gamma_W is analytic and the Taylor polynomials of (chi, u) at its points are jets of every stage.
+Suppose S != 0 at a point of Gamma_W; then S != 0 on an arc I in Gamma_W. At each point of I the Taylor polynomials of
+(chi, u) form, after a rotation and a scaling (normal form in the Frenet frame of Gamma at that point), a real stage-L
+jet with u(0) x B(0) = 0, W(0) != 0 and non-zero strain, so P = 0 and s1 = 0 there by (AXG'_L). By Corollary 4, S = 0 on I:
 contradiction. Hence S = 0 on Gamma_W and, by continuity, on Gamma. Corollary 3: Gamma is a circle and det Q < 0 where
 W != 0. For an elliptic axis W != 0 on Gamma (M26 Lemma 19) and det Q > 0: contradiction.  QED
 
@@ -144,9 +145,10 @@ propagation lemma, no analyticity of u, and only the strain AT the axis point is
 (AX) alone); the price is a finite statement about general jets (five parameters instead of three, no parity).
 2. For a stellarator-symmetric field the theorem applies as well: (AXG'_L) would replace (AX) altogether.
 3. The local version: an axis arc of a vacuum quasisymmetric field with W != 0 is a circular helix arc if (AXG'_L) holds.
-4. Why (AXG') and not only (AXG): by the count of Section 4 the stage-9 jets with non-zero strain over axis-type second
-jets are expected to form a 3-dimensional set, and the invariant jets (which exist at stage 9: Section 4) already are
-one; so (AXG_9) is false, while (AXG'_9) is not excluded by anything known. The exceptional locus only has to be one
+4. Why (AXG') and not only (AXG): over a fixed second jet the stage-9 conditions reduce to 11 equations in 9 unknowns
+(result.md Sec. 3, 4), so with the 5 parameters the stage-9 jets with non-zero strain are expected to form a
+3-dimensional set, and the invariant jets (which exist at stage 9: Section 4) already are one; so (AXG_9) is false,
+while (AXG'_9) is not excluded by anything known. The exceptional locus only has to be one
 that the axis equations of Lemma 2 cannot follow.
 
 ## 4. Why stage 10 removes the jets with strain at the crossing: re-centring along the axis
