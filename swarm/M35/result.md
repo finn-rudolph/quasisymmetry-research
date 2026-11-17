@@ -58,7 +58,8 @@ sg = sum s_t X^(j+t), M = sum (mr_t + i mi_t) X^(j+t); hh = h0 + (p0+l0)/2, c0 =
 6. `pcross.py` (the engine over X-series at the crossing): the Killing jets satisfy every condition through level 8 at
    stage 9 (vacuum and pressure); the vacuum slice (h0, g0) = (1, 6) reproduces M27's (ii-b) at stage 9 (M25's
    independent chi-only engine): a check of the level-5 conditions.
-Not checked: Solov'ev as a separate exact solution (it is a member of the Killing family covered by item 2).
+7. `v6_solovev.py`: on the explicit Solov'ev tokamak (c = 2, 1/3, 5/4), at the axis crossing x0 = 1 and at generic points of its
+   symmetry line: s^ = 0, m_v'' = 0, E4 = E6 = 0 as exact rational power series (10 orders).
 
 ## 4. Evidence for (AX_p) (CLAIM level: exact arithmetic mod p, msolve; slices only)
 
