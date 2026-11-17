@@ -71,7 +71,8 @@
 \title[A guide to the quasisymmetry problem]{Is every quasisymmetric equilibrium symmetric?\\
 A guide to the problem and to what the swarm found}
 \author[Lane M29]{Lane M29 of the quasisymmetry swarm\\ (AI-written; nothing in it has been checked by a human)}
-\date{16 November 2026 (draft 2). State of the cluster computations: 16 November, 19:50 (log time).}
+\date{16 November 2026 (final version, after two reviews by a test reader). State of the cluster computations:
+16 November, 19:50 (log time).}
 
 \begin{document}
 \emergencystretch=3em
@@ -151,10 +152,11 @@ $\sigma$: half-turn about the line $l$ & the map $\mathcal T$ of Sec.~12.4 & ste
 $(\grad\vv)_{ij}=\partial_jv_i$; $\vv(f)=\vv\cdot\grad f$; $[\uu,\B]=(\uu\cdot\grad)\B-(\B\cdot\grad)\uu$;
 $h=\Hess\chi$ for a vacuum field. Letters with one meaning per section: $n$ is a \emph{level} of a jet
 (Section~\ref{sec:jets}), $N$ a \emph{jet order} in counts, $N_{\rm fp}$ a number of field periods; $I$ is a segment
-of the symmetry line in Sections~\ref{sec:theorem}--\ref{sec:finite}; $\mathcal T,\mathcal D$ are the two scalar
+of the symmetry line in Sections~\ref{sec:theorem}--\ref{sec:finite} and a current profile $I(\psi)$ in
+Section~\ref{sec:known}; $\mathcal T,\mathcal D$ are the two scalar
 equations of the $\chi$-only form (Section~\ref{sec:witnessW}), not to be confused with the profile $D(p)$; on the
-symmetry line primes are $d/dx$ (Sections~\ref{sec:theorem}, \ref{sec:finite}, Appendices~\ref{app:line},
-\ref{app:lemmaF}), elsewhere they are stated. Two project results are called ``Lemma~F''; here the name means only
+symmetry line primes are $d/dx$ (Sections~\ref{sec:theorem}, \ref{sec:finite}, Appendix~\ref{app:lemmaF}),
+elsewhere they are stated. Two project results are called ``Lemma~F''; here the name means only
 the unique-continuation lemma of Section~\ref{sec:lemmaF}.
 
 %======================================================================================================
@@ -190,8 +192,9 @@ parameters). Then there is no pair $(\B,\uu)$ on $\Omega$ such that
 \noindent \emph{Status.} The implication ``\AX\ $\Rightarrow$ Theorem~\ref{thm:main}'' is \PO: its new ingredient,
 Lemma~F (Section~\ref{sec:lemmaF}), was accepted by the referee, but the ordinary differential equations on the
 symmetry line that Lemma~F uses were derived from the field equations by a computation that was accepted in outline
-only. With three other finite statements \PG, \Ust, \Sst\ in place of \AX\ the implication is \PR\ (\lane{M26},
-Theorem~57; Section~\ref{sec:degenerate}). \AX\ itself is \OP: one of its three parts is decided modulo two primes for
+only. \AX\ is the route to attack. An alternative route, through three other finite statements \PG, \Ust, \Sst\
+with more parameters and less evidence, makes the implication \PR\ (\lane{M26}, Theorem~57;
+Section~\ref{sec:degenerate}). \AX\ itself is \OP: one of its three parts is decided modulo two primes for
 all parameter values, the other two at a few dozen sample values, one sample exactly over $\Q$
 (Table~\ref{tab:evidence}). A variant of the theorem allows a degenerate axis, at the price of five finite statements
 (Theorem~\ref{thm:mainB}; second reading).
@@ -201,8 +204,9 @@ helicity $(M,N)$, $M\ne0$, is covered by Theorem~\ref{thm:main} if the flux surf
 ellipses to leading order, $\iota\ne N/M$ on the axis, and the Boozer symmetry vector
 $N\partial_{\vartheta_B}+M\partial_{\varphi_B}$ extends as a $C^2$ field to the axis
 (Section~\ref{sec:forms}; \lane{M26}, Remark~14, Corollary~60 and Remark~61). The conclusion is \emph{non-existence}, not
-``axisymmetric'': the proof shows that $\uu$ would be a Killing field, hence a rotation field, and a vacuum field with
-a rotational symmetry has no flux tori nested about a closed axis (Section~\ref{sec:killing}). What the theorems do
+``axisymmetric'': the proof shows that $\uu$ would be a Killing field, hence a rotation field, and then the flux
+function $\psi$ ($\grad\psi=\B\times\uu$) has no tori nested about a closed axis (Section~\ref{sec:killing}). (A
+symmetric vacuum field can have invariant tori, e.g.\ $\B=\vec e_\phi/R$; they are not level sets of such a $\psi$.) What the theorems do
 \emph{not} cover is listed in Section~\ref{sec:notcovered}; in short: pressure, no stellarator symmetry, field lines
 all closed, a symmetry field that is singular on the axis.
 
@@ -223,34 +227,21 @@ is regular, there is a neighbourhood $V$ of $s_*$ in $\R^{n_L}$ such that every 
 in particular $\B$ is invariant under a one-parameter group of Euclidean motions near $x$.
 \end{theorem}
 \noindent \emph{Status} \PR\ (refereed, and re-derived independently by a second AI referee, \lane{X21}). Why it
-works: near $s_*$ the jets whose part of order $\le L-2$ is symmetric form an explicit manifold of dimension $3L+14$;
-regularity says, by the implicit function theorem, that there are no other jets nearby. Regularity is a non-vanishing
+works: near $s_*$, the stage-$L$ jets whose Taylor coefficients of order $\le L-2$ are those of a symmetric solution
+form an explicit manifold of dimension $3L+14$, and regularity says, by the implicit function theorem, that near $s_*$
+there are no other stage-$L$ jets. If the jet of a solution at $x$ lies in $V$, so do its jets at all points near $x$
+(continuity); so the strain vanishes at every point near $x$, and a field with zero strain is a Killing field. Regularity is a non-vanishing
 minor, so it holds on an open dense subset of the symmetric jets on $\cU$ (a connected manifold) as soon as it holds
 at one of them; it was
-certified exactly over $\Q$ at a rotation, a translation and a generic rotation seed, for $L=9,10,11$. \emph{It never
-holds for $L\le8$}: it would make $Z_L$ a manifold of dimension $3L+14$ near $s_*$, while by Krull's principal ideal
-theorem every component of $Z_L$ has dimension at least the number of parameters minus the number of conditions in
-the count table of Section~\ref{sec:conditions}, and that number is larger ($40>38$ at $L=8$; argument of this
-guide, not refereed; for $6\le L\le8$). Closeness is closeness of finitely many Taylor coefficients at one point; the conclusion is
-local. Further results of this kind:
-\begin{itemize}[leftmargin=2em,itemsep=1pt]
-\item With pressure the same holds, with $5L+13$ in place of $3L+14$, at points where $\grad p\ne0$ and $C\ne0$
- (\path{swarm/X18/theorem.md}, Theorem~1) \PR. If the solution is analytic on a connected domain, the symmetry holds on
- the whole domain, and if the domain contains a compact regular pressure surface it is a rotation: the equilibrium is
- axisymmetric (\path{swarm/X25/theorem.md}, Theorem~A) \PR.
-\item Among analytic axisymmetric equilibria with an elliptic circular axis and arbitrary profiles (tokamak-like),
- those with a regular point form an open dense set; within finite-dimensional families of Grad--Shafranov data the
- exceptions form a proper real algebraic subset (\path{swarm/X26/theorem.md}, Theorems~A, B) \PR. For the Solov'ev
- family of Example~\ref{ex:solovev}, every analytic one-parameter family of quasisymmetric equilibria on a fixed solid
- torus that starts at a member of the family is axisymmetric, for every $c>0$ (\path{swarm/X25/theorem.md},
- Theorem~G, Corollary~H) \PR.
-\item Symmetric fields that are \emph{not} regular for any $L$ exist: they carry non-symmetric solutions of the
- linearised equations to all orders. Where the nonlinear question was decided they are still rigid: near 31
- certified seeds of a family of translation-invariant fields, at the axisymmetric field
- $\chi=\varphi+\operatorname{arsinh}(z/R)$ in every direction but one, and at one pressure seed
- (\path{swarm/X17/theorem.md}, \path{swarm/X22/theorem.md}) \PR. Another pressure seed and the classification of the
- exceptional fields are \OP.
-\end{itemize}
+certified exactly over $\Q$ at a rotation, a translation and a generic rotation seed, for $L=9,10,11$ (a minor that is
+non-zero modulo a prime is non-zero over $\Q$; Section~\ref{sec:checks}). \emph{It never
+holds for $6\le L\le8$}: it would make $Z_L$ a manifold of dimension $3L+14$ near $s_*$, while by Krull's principal
+ideal theorem every component of $Z_L$ has dimension at least the number of parameters minus the number of conditions
+in the count table of Section~\ref{sec:conditions}, and that number is larger ($40>38$ at $L=8$; argument of this
+guide, not refereed). Closeness is closeness of finitely many Taylor coefficients at one point; the conclusion is
+local. The same holds with pressure, and analytic solutions with a compact pressure surface near a regular point are
+globally axisymmetric; regular points exist on an open dense set of tokamak-like equilibria; symmetric fields that are
+regular for no $L$ exist, and are still rigid wherever this was decided (Table~\ref{tab:results}, middle block).
 
 \noindent\textbf{3. Structural theorems} that say where a counterexample would have to live (Section~\ref{sec:landscape}):
 it has $\uu\cdot\B\ne0$; the two functions $F=|\B|^2$ and $G=\B\cdot\grad F$ are independent on an open dense set;
@@ -324,7 +315,10 @@ $[\uu,\B]=0$. (iii) With $C:=\uu\cdot\B$, expanding $\B\times(\B\times\uu)$ give
 identities $\uu(B^2)=2S_{\uu}(\B,\B)+2\B\cdot[\uu,\B]$ and $[\uu,\B]=\grad(\uu\cdot\B)+\J\times\uu-2S_{\uu}\B$, valid for
 all vector fields. (v) So $C$ and $D$ are constant along field lines. \emph{If the surfaces carrying a dense field
 line are dense} (irrational $\iota$ on a dense set), $C=C(p)$ and $D=D(p)$. Conversely the one system implies force
-balance (cross its first equation with $\B$) and all of~\eqref{eq:witness}.
+balance (cross its first equation with $\B$) and all of~\eqref{eq:witness}. For comparison: every smooth equilibrium whose pressure
+surfaces are tori nested about an elliptic axis has a \emph{hidden symmetry}, a volume-preserving circle action whose generator $\uu$ commutes with
+$\B$ and $\J$ (\path{refs/generalized_grad_shafranov.tex}, the theorem at l.~326); quasisymmetry asks in addition
+that some such $\uu$ preserve $|\B|$.
 
 \emph{A remark on the count.} The component of the first equation along $\B$ is the parallel-current form. Its
 divergence, using the other two equations, is $\dv\uu=0$, and a short computation shows that
@@ -394,8 +388,8 @@ $0<\psi<1$ are nested tori around the circle $R=1$, $Z=0$. For this family the r
 Section~\ref{sec:answer}, item 2, is a theorem (\path{swarm/X25/theorem.md}, Theorems~A and~G).
 \end{example}
 
-The question of the project, in the words of \cite{BKM20} (Section~12): \emph{is every quasi-symmetry a Killing
-field, at least for equilibria in Euclidean space?} That paper proposes to decide it by a prolongation analysis of
+The question of the project, in the words of \cite{BKM20} (Section~12, l.~1182, paraphrased): \emph{is every
+quasi-symmetry a Killing field, at least in Euclidean space and for magnetohydrostatic equilibria?} That paper proposes to decide it by a prolongation analysis of
 the overdetermined system (Cartan--Kuranishi). Sections~\ref{sec:jets} and~\ref{sec:general} are, in effect, a report
 on such an analysis. The first-order necessary conditions of \cite{BKM20} (the four equations that accompany the
 quasisymmetric Grad--Shafranov equation, and Theorem~10.7 there) were not used by the project: the conditions that
@@ -435,9 +429,13 @@ scale as the cube of the inverse aspect ratio'' (as reported by Landreman and Se
 Section~2, last two paragraphs; Section~4.1; \path{refs/near_axis_quasisymmetry.tex}, l.~111, 271--283, 491; the
 third-order count itself is not in \path{refs/}). The project measured the cumulative balance of free functions, with
 the axis free, at axisymmetric seeds: $+1,-1,-4,-8$ at orders $2,3,4,5$ (\path{swarm/P2/near_axis2.md}, Sec.~1).
-``Overdetermined'' is not ``inconsistent'': axisymmetric solutions satisfy all orders, and with pressure there are
-closed non-planar axes that pass third order exactly (Section~\ref{sec:nearaxis}). The count also explains why
+``Overdetermined'' is not ``inconsistent'': axisymmetric solutions satisfy all orders. The count also explains why
 optimised configurations can be quasisymmetric to $10^{-5}$: the error is of third order in the inverse aspect ratio.
+\label{sec:nearaxis}What the project added (statements about the expansion, not about fields): with pressure there
+are closed non-planar axes that pass third order exactly and fail at fifth \EX\ (\path{swarm/M23/result.md},
+\path{swarm/X31/result.md}); in vacuum this is \OP; for nearly circular stellarator-symmetric axes every first-order deformation
+of toroidal mode number 2 is obstructed at second order (\path{swarm/X30/result.md}, \path{swarm/X35/result.md};
+\EX\ in special cases, \MP\ in general).
 A second expansion, in the size of the departure from axisymmetry (Plunk and Helander, cited in \cite{LS19}, l.~98,
 and \cite{CDG21}, l.~579--584; the paper is not in \path{refs/} and was not checked here), is the linearisation about
 an axisymmetric vacuum field; \cite{CDG21} reads it as exact quasisymmetry on one flux surface. It does not contradict
@@ -445,8 +443,9 @@ the rigidity results, which concern the nonlinear problem on an open set (Theore
 
 \emph{(c) The literature.} Grad conjectured in 1967 that smooth equilibria with nested surfaces come only in
 symmetric families (\cite{CDG21}, Introduction, after the displayed ``Problem''; \path{refs/quasisymmetry_small_force.tex},
-l.~270--292). Smooth non-symmetric toroidal equilibria are now known \cite{GLT26}, with a field that vanishes on the axis and
-closed field lines. For that class quasisymmetry forces a round circular axis and, for analytic fields,
+l.~270--292). Smooth non-symmetric toroidal equilibria are claimed in a recent preprint \cite{GLT26} (with exact discrete, not
+continuous, symmetry), with a field that vanishes on the axis and closed field lines; the copy in \path{refs/} marks
+its existence claim as depending on unresolved gluing and inverse estimates (l.~546--547). For that class quasisymmetry forces a round circular axis and, for analytic fields,
 axisymmetry (Table~\ref{tab:results}), so it is not a source of examples. Constantin, Drivas and Ginsberg state the quasisymmetric problem as an
 open overdetermined problem for $(\psi,\uu)$ and construct approximate solutions with a small force.
 
@@ -495,8 +494,8 @@ The project sorts hypothetical solutions into cases. The names are used in all i
  regular axis, because force balance gives $\grad_\perp B=B\vec\kappa\ne0$ on the axis ($\vec\kappa$ its curvature).
 \item \emph{Class (a)}: $C=\uu\cdot\B\equiv0$ (quasi-poloidal symmetry; on tori this is zero parallel current).
 \item \emph{Class (b)}: $C$ a non-zero flux function. Then one normalises as in~\eqref{eq:VB}, and the question is
- whether the direction field of $\B$ admits a field $\vv$ with $\dv\vv=0$, $S_{\vv}\B=0$ that is not Killing. This is
- the main case.
+ whether $\B$ admits a field $\vv$ with $\dv\vv=0$, $[\vv,\B]=0$, $S_{\vv}\B=0$ that is not Killing. This is the
+ main case.
 \item \emph{Class (c)}: all field lines closed, with $C$ or $D$ varying from line to line (step (v) of
  Section~\ref{sec:forms} fails).
 \item \emph{Class (d)}: $\grad p=0$ or $\B=0$ on open sets, or low regularity.
@@ -506,9 +505,10 @@ The project sorts hypothetical solutions into cases. The names are used in all i
  $\grad F\times\grad G=W\uu$ with $W=\det(\grad F,\grad G,\B)$ (take the scalar product with $\B$). Since $\uu\ne0$,
  \emph{on a solution $dF\wedge dG\ne0$ is the same as $W\ne0$}, and $\cU=\{G\ne0,\ W\ne0\}$.
 \end{itemize}
-Why $G\ne0$ is part of $\cU$: in the normal form of Section~\ref{sec:jets} ($\B(0)=\ez$, $\uu(0)=(a,0,1)$, $h=\Hess\chi$)
-the equation $\uu(F)=0$ gives $h_{33}=-a\,h_{13}$, so $G(0)=2h_{33}=-2a\,h_{13}$; $a\ne0$ (the witness is not
-parallel to $\B$) is a pivot of the elimination that makes the problem of finite type (Section~\ref{sec:conditions}).
+Why $G\ne0$ is part of $\cU$: rotate and scale so that $\B(0)=\ez$ and the part of $\uu(0)$ orthogonal to $\B(0)$
+points along $\ex$, i.e.\ $\uu(0)=(a,0,1)$; so $a=0$ iff $\uu\parallel\B$ at the point. With $h=\Hess\chi$ the
+equation $\uu(F)=0$ gives $h_{33}=-a\,h_{13}$, so $G(0)=2h_{33}=-2a\,h_{13}$. The analysis of the jets that makes the
+problem of finite type (Section~\ref{sec:conditions}) divides by $a$.
 At points with $G=0$ the picture is different: there are non-symmetric jets of stage 10 with $W\ne0$
 (\path{swarm/M18/theorem.md}, Proposition~4, certified), while on $\cU$ stage 10 is overdetermined. The points of a symmetry line have $G=0$ (Section~\ref{sec:line}); they are not in $\cU$, although
 $W\ne0$ is possible there. So the results ``on $\cU$'' below apply at points off the line, not on it; the
@@ -541,12 +541,31 @@ Rank one is impossible on nested quasisymmetric tori about a regular closed axis
  \path{swarm/X10/theorem.md}, Thms.~1, 3, 4, Cor.~8\\
 On $\cU$, a Euclidean symmetry of $\B$ forces the normalised $\uu$ to be Killing & \PR\
  \path{swarm/X7/theorem.md}, Lemma~2\\
-A vacuum field with a Euclidean symmetry has no nested tori about a closed axis & \PR\
- \path{swarm/L4/vacuum_theorem.md}, Lemma~3; \lane{M26}, Lemma~20\\
+A vacuum field whose normalised witness $\uu$ is a Killing field has no tori $\{\psi=\text{const}\}$
+ ($\grad\psi=\B\times\uu$) nested about a closed axis. A vacuum field with a Euclidean symmetry has no nested
+ invariant tori about a closed axis \emph{on which the field lines are dense} ($\B=\vec e_\phi/R$, whose field lines
+ are circles, has nested invariant tori) & \PR\ \lane{M26}, Lemma~20;
+ \path{swarm/L4/vacuum_theorem.md}, Lemma~3\\
 Symmetry orbits in parallel planes, on concentric spheres, or trigonometric of degree $\le2$ $\Rightarrow$
  axisymmetric & \PR\ \path{swarm/M28/theorem.md}, Thms.~Q, K2\\
 \midrule
-\multicolumn{2}{@{}l}{\emph{Near the symmetric solutions} (Theorem~\ref{thm:rigid} and the list after it)}\\
+\multicolumn{2}{@{}l}{\emph{Near the symmetric solutions} (besides Theorem~\ref{thm:rigid})}\\
+With pressure, at a point where $\grad p\ne0$, $C\ne0$ and the jet is in $\cU$: the statement of
+ Theorem~\ref{thm:rigid}, with $5L+13$ in place of $3L+14$; regular seeds certified for $L=9,10,11$ & \PR\
+ \path{swarm/X18/theorem.md}, Thm.~1\\
+An analytic quasisymmetric equilibrium on a connected domain whose jet at one point is close to a regular symmetric
+ jet (with pressure) is Euclidean-symmetric on the whole domain; if the domain contains a compact regular pressure
+ surface, it is axisymmetric & \PR\ \path{swarm/X25/theorem.md}, Thm.~A\\
+Among analytic axisymmetric equilibria with an elliptic circular axis and arbitrary profiles, those with a regular
+ point form an open dense set; in finite-dimensional families of Grad--Shafranov data the others form a proper real
+ algebraic subset & \PR\ \path{swarm/X26/theorem.md}, Thms.~A, B\\
+Solov'ev family (Example~\ref{ex:solovev}), every $c>0$: every analytic one-parameter family of quasisymmetric
+ equilibria on a fixed solid torus that starts at a member of the family is axisymmetric & \PR\
+ \path{swarm/X25/theorem.md}, Thm.~G, Cor.~H\\
+Symmetric fields that are regular for no $L$ exist (they carry non-symmetric solutions of the linearised equations to
+ all orders); they are still rigid where decided: near 31 seeds of a translation-invariant family, at
+ $\chi=\varphi+\operatorname{arsinh}(z/R)$ in every direction but one, at one pressure seed & \PR; \OP\ for another
+ pressure seed and the classification; \path{swarm/X17/theorem.md}, \path{swarm/X22/theorem.md}\\
 Class (c) (all field lines closed, $C$ a flux function, $D$ varying from line to line): a $C^{10}$ quasisymmetric
  equilibrium whose 9-jet at some point, in coordinates adapted to $\uu$ and $\B$, is close to that of one of three
  certified Solov'ev seeds is Euclidean-symmetric near that point & \PR\ \path{swarm/M12/theorem.md}, Thm.~C (the
@@ -555,8 +574,8 @@ Class (c) (all field lines closed, $C$ a flux function, $D$ varying from line to
 \multicolumn{2}{@{}l}{\emph{Far from symmetry}}\\
 Stellarator-symmetric vacuum fields with nested tori: none, if the finite statements hold & conditional;
  Sections~\ref{sec:theorem}, \ref{sec:finite}\\
-The same with pressure near an elliptic axis: axisymmetric, if two finite statements hold & conditional, no evidence
- yet; \lane{M26}, Thm.~65\\
+The same with pressure near an elliptic axis: axisymmetric, if two finite statements hold & implication \PO;
+ no evidence for the statements; \lane{M26}, Thm.~65\\
 Non-symmetric jets on $\cU$: exist to order 9 (vacuum), 10 (pressure); counts predict none beyond 10, 11 &
  \NU, \CT; Section~\ref{sec:general}\\
 General case & \OP\\
@@ -565,70 +584,30 @@ General case & \OP\\
 }
 
 \subsection{Construction routes that were tried}\label{sec:routes}
-Table~\ref{tab:routes} lists them. The common outcome: every exact field that satisfied the equations turned out to
-be symmetric, isodynamic, or not toroidal.
-
-{\small
-\begin{longtable}{@{}p{0.27\textwidth}p{0.45\textwidth}p{0.22\textwidth}@{}}
-\caption{Routes towards an example, and why each failed. ``Report'' is \protect\path{reports/quasisymmetry.tex}.}\label{tab:routes}\\
-\toprule
-Route & Outcome and reason & Where\\
-\midrule
-\endfirsthead
-\toprule
-Route & Outcome and reason & Where\\
-\midrule
-\endhead
-Test the published exact non-symmetric equilibria (2026) & exact, but the two-term residual is of order one or grows
- linearly with the asymmetry; none is quasisymmetric & report, Sec.~``What did not work''; \path{swarm/C5/NOTES.md}\\
-Deform a symmetric equilibrium & rigid (now a theorem at regular points) & Theorem~\ref{thm:rigid}\\
-Field vanishing on the axis, closed poloidal lines & axis is a round circle, field axisymmetric & \lane{C1},
- \lane{C2}\\
-Zero parallel current, $\B=g\grad h$ & impossible near a regular closed axis; in a shell it is an open
- Schr\"odinger-type problem, not pursued by decision of the owner & \lane{C2}, \lane{C6}\\
-$|\B|$ constant along closed lines & isodynamic, or symmetric (travelling waves of the vortex-filament equation) &
- \lane{C3}\\
-Choose the symmetry field first & non-Killing $\uu$ with~\eqref{eq:VB} exist locally without force balance; with it
- only fields whose $\B$ is translation-invariant (not toroidal) & \lane{C4}, \lane{M14},
- \path{swarm/X4/force_balance.md}\\
-Ansatz enumeration (finite Fourier maps, polynomial fields, trigonometric orbits) & 264 of 799 mode sets give
- quasisymmetric equilibria, all with a Killing field & \lane{C5}\\
-Flat metric in coordinates adapted to $\uu,\B$ & the problem becomes ``a flat metric with three prescribed
- entries''; flatness not solved; two rigidity lemmas & \path{swarm/C6/normal_form.md}\\
-Vacuum and force-free families (harmonic polynomials, toroidal harmonics, Beltrami fields with up to 7 wave pairs)
- & no member passes $\grad F\cdot(\grad G\times\grad H)=0$ & \lane{C7}; report, Sec.~``surface-free test''\\
-Gluing symmetric pieces, non-analytic fields & two pieces with different symmetries must be separated by a region
- with $\B=0$ & \path{swarm/C8/LEMMA_junction.md}\\
-Make the optimised vacuum fields exact (sources outside the plasma) & symmetry breaking falls 20--100 fold, then
- meets a floor $\propto(\text{radius})^4$ (one basin) \NU & \lane{L1}, \lane{M5}, \path{swarm/M13/result.md}\\
-Closed lines about a regular axis, weakest definition & overdetermined from order 4--5 by count; undecided near
- Taylor degree 30 & \lane{L2}, \lane{M7}, \path{swarm/X14/result.md}\\
-Jets far from symmetry, then extend & non-symmetric jets to order 9--10; the next order is the open problem &
- Section~\ref{sec:general}\\
-Invariance under scalings or homotheties & such solutions carry no compact flux surface &
- \path{swarm/X16/theorem.md}\\
-Near-axis expansion about a non-circular axis & obstructed at second order in the non-circularity (nearly circular
- axes); special closed axes pass third order with pressure and fail fifth & Section~\ref{sec:nearaxis}\\
-\bottomrule
-\end{longtable}
-}
-
-Two exact fields are worth remembering because they show which hypotheses matter. The \emph{sheared
+About fifteen routes towards an example were followed (\path{reports/quasisymmetry.tex}, Sections ``What did not
+work'' and ``Leads''; the lane summaries listed in \path{swarm/README.md}). They tested the exact non-symmetric
+equilibria published in 2026 (none is quasisymmetric: the two-term residual is of order one;
+\path{refs/analytic_3d_equilibrium.tex}, \path{refs/equilibria_without_stellarator_symmetry.tex},
+\path{refs/equilibria_arbitrary_field_periods.tex}, \path{refs/vacuum_nested_surfaces.tex},
+\path{refs/vacuum_closed_line_field.tex}); deformed symmetric equilibria (rigid: Theorem~\ref{thm:rigid}); enumerated
+ans\"atze (finite Fourier maps, polynomial fields: every quasisymmetric member had a Killing field); chose the symmetry
+field first (non-Killing $\uu$ with~\eqref{eq:VB} exist without force balance, but with it only translation-invariant
+$\B$); tried closed field lines, zero parallel current, fields vanishing on the axis, gluing, scaling-invariant fields,
+and optimisation of vacuum fields towards exactness (the symmetry breaking stalls at a floor that scales like the
+fourth power of the radius, \NU). \emph{The common outcome: every exact field that satisfied the equations turned out
+to be symmetric, isodynamic, or not toroidal.} Two exact fields show which hypotheses matter. The \emph{sheared
 $\theta$-pinch} $\B=f(x,w)\,(0,\sin a(x),\cos a(x))$, $w=y\cos a-z\sin a$, is an exact equilibrium without any
 symmetry; but it is isodynamic and its surfaces are open tubes (report, Sec.~``What worked''). The field
-$\B=A\,\vec e_\varphi+A\alpha r(\varphi+k\log r)\,\vec e_z$ of \path{swarm/X4/force_balance.md} (Lemma~E) is an exact
-equilibrium of class (b) whose symmetry field is \emph{not} Killing although $\B$ itself is translation-invariant (its
-pressure is not: $\partial_zp\ne0$); it lives on the rank-one stratum and has no compact pressure surfaces. So ``$\uu$ is not Killing'' and ``$\B$ has no
-symmetry'' are different statements off $\cU$, and the Taylor jets of class (b) never terminate on the rank-one
-stratum. The helicoid fields of Section~\ref{sec:degenerate} are the vacuum version of this phenomenon.
-
-The search brief mentions two \emph{exceptions} to the rigidity of symmetric equilibria under first-order
-deformations. Both are understood (report, Sec.~``Formal rigidity''). At a purely poloidal axisymmetric equilibrium
-($\J\cdot\B=0$) there is exactly one extra deformation; it is a displacement along the symmetry axis that grows like
-the square of the toroidal angle, so it is not periodic, and it is obstructed at second order
-(\lane{C2}). At isodynamic equilibria there are many (for instance 15, 24, 35, 48 against 12, 17, 23, 30 symmetric
-ones for jets of order $2,\dots,5$ at a $\theta$-pinch), because where $|\B|$ is constant on the surfaces the
-direction of $\uu$ is not determined; they led to the sheared $\theta$-pinch above.
+$\B=A\,\vec e_\varphi+A\alpha r(\varphi+k\log r)\,\vec e_z$, on a domain where a branch of the angle $\varphi$ is
+fixed (so not on a full turn), is an exact equilibrium of class (b) whose symmetry field is \emph{not} Killing although
+$\B$ itself is translation-invariant (its pressure is not: $\partial_zp\ne0$; \path{swarm/X4/force_balance.md},
+Lemma~E); it lives on the rank-one stratum and has no compact pressure surfaces. So ``$\uu$ is not Killing'' and ``$\B$
+has no symmetry'' are different statements off $\cU$, and the Taylor jets of class (b) never terminate on the rank-one
+stratum. The helicoid fields of Section~\ref{sec:degenerate} are the vacuum version of this phenomenon. At isodynamic
+equilibria the first-order deformations are not rigid either, because where $|\B|$ is constant on the surfaces the
+direction of $\uu$ is not determined; this led to the sheared $\theta$-pinch. (The other exception mentioned in the
+search brief, one extra deformation at a purely poloidal axisymmetric equilibrium, is a displacement along the symmetry
+axis growing like the square of the toroidal angle: not periodic, and obstructed at second order; \lane{C2}.)
 
 \subsection{The general case far from symmetry: what is known and why it is hard}\label{sec:general}
 Take the vacuum system $\sysE$ at a point of $\cU$ (with pressure the picture is the same, one order later). The
@@ -653,7 +632,7 @@ So the dimension of the non-symmetric part first grows and peaks at order 7; fro
 (pressure) on, the conditions outnumber the parameters. The count is not a proof, because the same count is violated
 by the first two rows: there the conditions are dependent.
 
-\emph{The stage-10 count, in two equivalent forms.} Stage 10 adds 28 conditions (the coefficients of a polynomial of
+\emph{The stage-10 count, in two forms.} Stage 10 adds 28 conditions (the coefficients of a polynomial of
 degree 6, Proposition~\ref{prop:counts}) to the 33-dimensional set $Z_9$ of non-symmetric stage-9 jets. Ten of the 33
 directions do not enter them: five come from the gauge group (rotations about the point, dilations, and
 $(\chi,\uu)\mapsto(\chi/\mu,\mu\uu)$) and five are top-level coordinates. So: \emph{28 conditions on 23 effective
@@ -661,10 +640,15 @@ parameters}, an excess of 5 (\path{swarm/M16/result.md}, Sec.~4). The finer form
 Corollary~E \PR): 14 of the 28 conditions can always be satisfied by choosing 14 coordinates of the two top levels (8
 and 9), and are then used up; the other 14 depend only on the lower levels, which on the generic component of $Z_9$
 are functions of the 3-jet (floating-point count). The 3-jets that extend to stage 9 form a 14-dimensional family,
-9-dimensional modulo the 5-dimensional gauge group. So: \emph{14 conditions on 9 effective parameters}, again an excess of 5; it is the same
-count after eliminating the top levels ($28=14+14$, $23=14+9$). Deciding stage 10 means deciding whether these 14
-explicit polynomial functions on that family have a common real zero with non-zero strain. Every attempt to do this by
-Gr\"obner bases ran out of memory, and searches by continuation ended on the excluded loci.
+9-dimensional modulo the 5-dimensional gauge group. So: \emph{14 conditions on 9 effective parameters}, again an
+excess of 5; it is the same count after eliminating the top levels ($28=14+14$, $23=14+9$). The 14 conditions are
+\emph{explicit as functions of the stage-9 jet} (14 explicit operators of order six applied to $\Phi$; Corollary~E).
+\emph{As functions of the 3-jet they are implicit}: one would have to eliminate the levels 4 to 7, and that these levels
+are functions of the 3-jet is itself only a floating-point count (\path{swarm/M21/result.md}, Sec.~2). Proved is the
+weaker statement that a formal solution is determined by its 5-jet (Proposition~\ref{prop:finitetype}). Deciding
+stage 10 means deciding whether the 14 conditions have a common real zero on the stage-9 jets with non-zero strain.
+Every attempt to do this by Gr\"obner bases ran out of memory, and searches by continuation ended on the excluded
+loci.
 
 \emph{The mathematical reasons}, as far as they are understood:
 \begin{enumerate}[leftmargin=2em,itemsep=2pt]
@@ -675,34 +659,34 @@ Gr\"obner bases ran out of memory, and searches by continuation ended on the exc
  surface of $\chi$ is not umbilic, a formal solution is determined by its 5-jet (Proposition~\ref{prop:finitetype}
  \PR; with pressure on an open patch: \path{swarm/X24/result.md}). So the non-symmetric solutions near a point, if
  any, form a finite-dimensional family: there are no free functions that a construction could adjust, and a
- non-existence proof is a statement about a real algebraic set. The decisive conditions (the 14 conditions on the
- 3-jets above) are known only implicitly, through an elimination that nobody could carry out.
+ non-existence proof is a statement about a real algebraic set. But no parametrisation of the stage-9 jets is
+ known, and eliminating their lower levels, which would make the 14 decisive conditions explicit on the 3-jets,
+ explodes.
 \item \emph{All conditions are linear in the strain} (Section~\ref{sec:conditions}), so they vanish identically on
  the symmetric solutions, which form an infinite-dimensional family. The variety $Z_L$ is therefore far from a
  complete intersection: it contains the large symmetric part, the rank-one part, and their ``tails'', and the
  question concerns what is left after removing them. This is the situation in which Gr\"obner bases are most
  expensive; the memory explosions are a symptom of it.
-\item \emph{No sign and no variational structure was found.} Every global identity found on a flux torus bounds the
- non-symmetry from below, not from above; the quasisymmetric Grad--Shafranov equation is not variational when $\uu$
- is not Killing; flatness of space enters only through the high-order conditions
- (\path{swarm/M28/result.md}, Sec.~3; \path{swarm/M20/result.md}).
+\item \emph{No sign and no variational structure was found.} The global identities found on a flux torus are
+ inequalities that hold for every solution and are equalities exactly at the symmetric ones. Example: the closed
+ orbits $\theta\mapsto X(\theta)$ of $\uu$ (period $2\pi$) satisfy $\oint|\uu|^2\,d\theta\ge2|\vec A|$, $\vec A$ the
+ vector area they enclose, with equality iff they are uniformly traversed circles; similarly the two orbit-averaged
+ metrics satisfy $\langle g\rangle\ge\langle g^{-1}\rangle^{-1}$, with equality iff $\uu$ is Killing. Such
+ inequalities measure the non-symmetry from below; a non-existence proof would need one in the opposite direction.
+ The quasisymmetric Grad--Shafranov equation is not variational when $\uu$ is not Killing, and flatness of space
+ enters only through the high-order conditions (\path{swarm/M28/result.md}, Sec.~3; \path{swarm/M20/result.md}).
 \item \emph{The statements are false over $\C$.} Complex non-symmetric jets exist on loci without real points
  (Section~\ref{sec:complex}). A proof has to use reality somewhere.
 \end{enumerate}
-
-\subsection{Near-axis results}\label{sec:nearaxis}
-These concern the Garren--Boozer expansion about the axis, not fields. With pressure there are closed non-planar axes
-that pass third order exactly, the first order at which Garren and Boozer's count is negative; both known families fail
-at fifth order \EX\ (\path{swarm/M23/result.md}, \path{swarm/X31/result.md}). Whether a closed non-planar axis passes
-third order in vacuum is \OP. For nearly circular stellarator-symmetric axes, every first-order deformation with
-toroidal mode number 2 is obstructed at second order in its amplitude (\path{swarm/X30/result.md},
-\path{swarm/X35/result.md}; \EX\ for special values of the first-order parameter, \MP\ in general).
 
 %======================================================================================================
 \section{Jets: where the overdetermination comes from}\label{sec:jets}
 
 This section explains the objects in which all finite statements are formulated. It uses the vacuum system
-$\sysE$ of~\eqref{eq:E}; with pressure the same structure holds for the one system (\path{swarm/M19/theorem.md}).
+$\sysE$ of~\eqref{eq:E}. With pressure the same structure holds for the one system of Table~\ref{tab:forms}: a jet
+is then the list of Taylor coefficients at a point of $p$ (with $p(0)=0$), of $\B$ (one order less) and of the
+profiles $C(p)$, $D(p)$, satisfying the one system and $\uu\cdot\grad|\B|^2=0$ to the orders these coefficients
+determine, with the same gauge group (\path{swarm/X18/theorem.md}, Sec.~1; \path{swarm/M19/theorem.md}).
 
 \subsection{Jets, levels, stages}
 Fix a point, taken as the origin. For a polynomial $f$ in $(x,y,z)$ let $[f]_d$ be its homogeneous part of degree
@@ -739,6 +723,20 @@ of Euclidean motions fixing the point, the dilations, and $(\chi,\uu)\mapsto(\ch
 used to bring $\B(0)$ to $\ez$ and the part of $\uu(0)$ orthogonal to $\B(0)$ to the $x$-direction:
 $\uu(0)=(a,0,1)$ (``normal form'').
 
+\emph{The symbol, and why the overdetermination is invisible at first order.} The matrix $A_n$ of~\eqref{eq:level}
+is the symbol of $\sysE$ with weights (order two in $\chi$, order one in $\uu$).
+For a covector $\xi$ and amplitudes $(\hat\chi,\hat\uu)$ the symbol equations are $|\xi|^2\hat\chi=0$,
+$\xi\cdot\hat\uu=0$, $(\uu_0\cdot\xi)\,\hat\chi\,\xi=(\B_0\cdot\xi)\,\hat\uu$,
+$(\uu_0\cdot\xi)\hat\chi+\B_0\cdot\hat\uu=0$. They have a non-zero solution exactly for (i) real $\xi$ with
+$\B_0\cdot\xi=0$ (then $\hat\chi=0$, $\hat\uu\parallel\xi\times\B_0$): the surfaces containing field lines are
+characteristic, as for plain equilibria; and (ii) the two complex directions with $\uu_0\cdot\xi=0$, $|\xi|^2=0$.
+Correspondingly $\ker A_n$ consists of the fields $\uu_{n-1}=(\partial_y\phi,-\partial_x\phi,0)$ with $\phi(x,y)$
+homogeneous of degree $n$ (for $\B_0=\ez$; $n+1$ dimensions) and four more dimensions from (ii): $n+5$. The symbol is
+not of finite type; it is the compatibility conditions~\eqref{eq:Phi} and their transfer that remove the
+function-of-two-variables freedom, completely at non-zero strain and down to functions of one variable on the
+symmetric solutions (Section~\ref{sec:conditions}).
+
+
 \subsection{The counts, and where the conditions come from}\label{sec:conditions}
 \begin{proposition}[\lane{M16}; \lane{M18} Lemma~1; \path{swarm/X12/result.md} for all levels]\label{prop:counts}
 For the system $\sysE$ at a point with $\B(0)\ne0$ and level $n\ge2$:
@@ -771,12 +769,27 @@ with coefficients depending on $\chi$; for a Killing field all conditions hold t
 (\path{swarm/M21/theorem.md}, Lemma~A$'$): if $\vv$ is any field with $\dv\vv=0$ and $S_{\vv}\B=0$, then
 $-\mathcal L_\chi(S_{\vv})$ is the $(\B,\B)$-component of the linearised Ricci tensor of the metric perturbation
 $2S_{\vv}=L_{\vv}g$, which vanishes because a Lie derivative of the flat metric is again flat to first order. Hence
-$\mathcal L_\chi(S_{\vv})=0$ \emph{identically} for such $\vv$: on an actual solution the conditions are automatic.
-They have content on jets because a jet knows $S\B=0$ and $\dv\uu=0$ only to finite order, and the top-order
-coefficients of $\mathcal L_\chi(S)$ are exactly what the next level needs. In words: Bochner's formula
+$\mathcal L_\chi(S_{\vv})=0$ \emph{identically} for such $\vv$: the conditions are identities for solutions and
+constraints for jets. They constrain jets because a jet knows $S\B=0$ and $\dv\uu=0$ only to finite order, and the
+top-order coefficients of $\mathcal L_\chi(S)$ are exactly what the next level needs. In words: Bochner's formula
 $\Lap F=2|h|^2$, which uses the flatness of space, must survive the infinitesimal change of metric generated by $\uu$,
-a change that preserves the volume form and the one-form $\B^\flat=d\chi$. This is the precise sense of ``the whole
-problem is the flatness of a metric with prescribed entries'' (\path{swarm/C6/normal_form.md}).
+a change that preserves the volume form and the one-form $\B^\flat=d\chi$.
+
+\emph{The whole problem as a flat metric with three prescribed entries} (\path{swarm/C6/normal_form.md};
+\path{swarm/M28/theorem.md}, Sec.~0). On a region foliated by flux tori, with the flux label chosen so that the flow of
+$\uu$ is $2\pi$-periodic and $L_{\uu}\B^\flat=0$, take coordinates $(\psi,\theta,t)$ with $\partial_\theta=\uu$ and
+$\partial_t=\B$, and let $X(\psi,\theta,t)$ be the position. The Euclidean metric in these coordinates,
+$g_{ij}=\partial_iX\cdot\partial_jX$, has $\det g=1$ and three prescribed entries, the components of
+$\B^\flat=g(\partial_t,\cdot)$:
+\[
+ g_{tt}=b(\psi,t)=|\B|^2,\qquad g_{\theta t}=c(\psi)=\uu\cdot\B,\qquad g_{\psi t}=W(\psi,t),\qquad
+ \partial_tW=\partial_\psi b+p'(\psi),
+\]
+the last relation being force balance; $g_{\theta\theta},g_{\psi\theta},g_{\psi\psi}$ are free. Quasisymmetry is the
+statement that the prescribed entries do not depend on $\theta$; symmetry ($\uu$ Killing) is that \emph{no} entry
+depends on $\theta$. So the question becomes: \emph{must a flat metric with $\det g=1$, $2\pi$-periodic in $\theta$,
+whose entries $g_{tt},g_{\theta t},g_{\psi t}$ do not depend on $\theta$, be independent of $\theta$?} Flatness is six
+equations for the two entries left free by $\det g=1$; it is where the compatibility conditions above come from.
 
 \emph{Every equation the strain satisfies.} On a solution of $\sysE$, with $A_{\uu}=\tfrac12(\grad\uu-\grad\uu^T)$
 the rotation part of $\grad\uu$:
@@ -789,7 +802,9 @@ linearised curvature of $2S$) says that $S$ is the strain of a vector field. The
 $L_{\B}S=L_{\uu}h$, which follows from $L_{\B}g=2h$, $L_{\uu}g=2S$ and $L_{\uu}L_{\B}-L_{\B}L_{\uu}=L_{[\uu,\B]}$; it
 involves $\uu$, not only $S$. The fifth follows from the first three (as just explained). With $\uu\cdot\B=1$ these
 equations are $\sysE$ again: for harmonic $\chi$, $\sysE$ is ``$\dv\uu=0$, $S_{\uu}\B=0$, $\uu\cdot\B=1$''
-(Section~\ref{sec:vacuum}). The open question in this language: \emph{for real harmonic $\chi$ with $W\ne0$, do these
+(Section~\ref{sec:vacuum}). The first two leave two unknown functions in $S$: for an orthonormal frame $(\vec n_1,\vec
+n_2)$ of the plane orthogonal to $\B$, $S=s_1(\vec n_1\otimes\vec n_1-\vec n_2\otimes\vec n_2)+s_2(\vec n_1\otimes\vec
+n_2+\vec n_2\otimes\vec n_1)$ with $s_1^2+s_2^2=\varsigma^2$. The open question in this language: \emph{for real harmonic $\chi$ with $W\ne0$, do these
 equations force $S=0$?} Over $\C$ they do not (Example~\ref{ex:complex}). The identities behind the fourth and the
 strain form are checked in \path{swarm/M29/worked_example.py}, Part~0.
 
@@ -901,7 +916,8 @@ also give
 For $a\ne0$ this fixes $\chi_{xxz}(0)$, and $g$ is one of the four kernel coordinates of level 3. \emph{At an
 axis-type point $a=0$ it fixes instead $g=2k(h-r)$}, a function of the second jet, and $\chi_{xxz}(0)$ becomes the
 free coordinate. This is why the finite statement \AX\ (Section~\ref{sec:finite}) has the parameters $(h,g,s)$ and
-not $(h,k,r,t)$.
+not $(h,k,r,t)$: with $a=0$ and $k=1$ (scaling), $r=h-\tfrac g2$ and $t=2s-r$, so the second jet is
+$(0,h,1,h-\tfrac g2,2s-h+\tfrac g2)$, and $s$ is the strain at the point.
 
 \subsection{What a statement about jets says about fields}\label{sec:jetsfields}
 Only this: \emph{if no real stage-$L$ jet with a certain property exists, then no solution has a point with that
@@ -1088,7 +1104,7 @@ anti-invariant under $\sigma$. The system $\sysE$ becomes a system for $\chi$ al
 $\mathcal T:=\det(\grad F,\grad G,\grad H)=0$ and $\mathcal D:=\grad W\cdot(\grad F\times\grad G)=0$, two
 equations of order four (\lane{M26}, Proposition~53; the first says that $H$ is a function of $F,G$, the second that
 $\dv(\grad F\times\grad G/W)=0$). This ``$\chi$-only form'' is the one in which part of the computations is done
-(Section~\ref{sec:lemmaF}, Appendix~\ref{app:line}).
+(Section~\ref{sec:lemmaF}).
 
 \subsection{Idea 3: zero strain along the line propagates into space}\label{sec:propagation}
 Let $V(\B)$ be the space of fields $\vv$ with $\dv\vv=0$, $S_{\vv}\B=0$; it contains the Killing fields and every
@@ -1148,17 +1164,26 @@ parallel to $\B$ all along the line near $x_0$; and once more in the degenerate 
 By ideas 3 and 4 it suffices to show $s\equiv0$ and $\uu_0''\equiv0$ on a segment of $l$. The point of this section is
 that the crossing point $x_0$ alone suffices.
 
-\emph{The line system} (\path{swarm/M25/theorem.md}, Lemma~3, Propositions~4, 5; more in Appendix~\ref{app:line}).
-Near a point of $l$ where $W\ne0$ the field is determined by four real functions of $x$, for which one can take the
-line functions $k,h,a,g$ of Definition~\ref{def:linefn}. The strain and $\uu_0''$ are functions of them:
+\emph{The line system} (\path{swarm/M25/theorem.md}, Lemma~3, Propositions~4, 5; summarised in \lane{M26},
+Appendix~C). \emph{Why four functions of one variable.} Let $w=y+iz$. A harmonic function that is odd under $\sigma$
+is determined by complex functions $c_1(x),c_3(x),c_5(x),\dots$ on $l$:
+\[
+ \chi=\operatorname{Re}\sum_{q\ \mathrm{odd}}\ \sum_{j\ge0}\frac{(-1)^j\,q!}{4^j\,j!\,(j+q)!}\,|w|^{2j}\,c_q^{(2j)}(x)\,w^q,
+ \qquad c_1=B_y-iB_z\ \text{on }l .
+\]
+Where $W\ne0$, $\sysE$ is equivalent to $\mathcal T=0$, $\mathcal D=0$ (Section~\ref{sec:witnessW}). Expanded in
+$(w,\bar w)$, the coefficient of $w^q$ in $\mathcal T$ determines $c_{q+4}$ in terms of lower functions, with a pivot
+proportional to $gk(a+i)$. So the functions $c_5,c_7,\dots$ are slaved to $(c_1,c_3)$: \emph{near the line the field is
+determined by four real functions of $x$}, for which one can take the line functions $k,h,a,g$ of
+Definition~\ref{def:linefn} (and gauge data at one point). The strain and $\uu_0''$ are functions of them:
 \begin{equation}\label{eq:E0}
  4ks=2(ka)'+4kh-4(k^2+h^2)\,a-(1+a^2)\,g,\qquad
  U:=-ia''+2i\Lambda a'+(\Lambda^2-\Lambda')(1-ia),\quad \Lambda:=k+ih ,
 \end{equation}
 where the complex function $U$ is $\uu_0''$ in complex form (up to a non-vanishing factor), so $U=0$ iff $\uu_0''=0$,
-and where $U=0$, $U'=0$ iff $\uu_0'''=0$. Expanding $\mathcal T=0$, $\mathcal D=0$ in the normal variables $(y,z)$
-gives, at normal orders $1,3,5,\dots$ (parity removes the even ones), $1,3,5,\dots$ real ordinary differential
-equations for $(k,h,a,g)$. Those of orders 1 and 3 are
+and where $U=0$, $U'=0$ iff $\uu_0'''=0$. The remaining coefficients of $\mathcal T$, $\mathcal D$ are conditions: at
+normal orders $q=1,3,5,\dots$ (parity removes the even ones) there are $q$ real ordinary differential equations for
+$(k,h,a,g)$. Those of orders 1 and 3 are
 \begin{equation}\label{eq:L13}
  R_1=0,\qquad \mathcal T_{11}=0,\qquad \mathcal D_{11}=0 ,
 \end{equation}
@@ -1166,14 +1191,29 @@ five real polynomial equations in the derivatives of $(k,h,a,g)$ up to order fou
 $\mathcal T_{11}$ and $\mathcal D_{11}$ are complex (about 1150--1500 terms each), and four of the five real equations
 are independent (one from order 1, three from order 3). They are exact polynomials over $\Q$; that every analytic
 stellarator-symmetric solution satisfies them on every segment of $l$ where $kg\ne0$ is \PO\ (the derivation was
-rechecked by its scripts, not line by line). Where the \emph{pivots} $s\,a$ and $h\,a$ (the coefficients of the
-highest derivatives $g'''$ and $k''''$) do not vanish, \eqref{eq:L13} is a first-order system on the 12-dimensional
-phase space with coordinates $(k,k',k'',k''',h,h',h'',g,g',g'',a,s)$: there its solutions form a 12-parameter family.
-The symmetric solutions are not of this kind. They have $s\equiv0$, where the pivot $sa$ vanishes, and there the
-system is underdetermined: \emph{for an arbitrary function $a(x)$} the line data with $s\equiv0$ and $\uu_0$ affine
-solve~\eqref{eq:L13} identically (\path{swarm/M27/theorem.md}, Fact~1 \EX; these are the line data of the fields with
-a Killing witness). At an axis-type point, $a(x_0)=0$, both pivots vanish; there the system has a singular point,
-and the comparison with the symmetric family shows that it is a regular singular point with harmless exponents:
+rechecked by its scripts, not line by line). The order-1 equation has a geometric meaning: for an even function
+$\Phi$ with $\uu(\Phi)=0$, the first normal derivative of $\uu(\Phi)=0$ on $l$ reads
+$\Hess_\perp\Phi\;\uu_0+\Phi'\,\grad_\perp u_x=0$; doing this for $F$ and for $W$ and eliminating $\grad_\perp u_x$
+gives $\eperp\cdot(F'\Hess_\perp W-W'\Hess_\perp F)\,\uu_0=0$, which is $R_1=0$. (Solved for $s'$ it reads
+$2k^2g\,s'=S_1$ with a polynomial $S_1$ of 48 terms: the same equation in the variables $(k,h,g,a,s)$; on $s=0$ it
+becomes $(8kh+g)\operatorname{Im}U=2(5k^2+4h^2+ga-4k')\operatorname{Re}U$.)
+
+\emph{The picture on the line.} Where the \emph{pivots} $s\,a$ and $h\,a$ (the coefficients of the highest
+derivatives $g'''$ and $k''''$) do not vanish, \eqref{eq:L13} determines $g'''$, $k''''$ and $h'''$, and with $a'$ from
+\eqref{eq:E0} and $s'$ from $R_1$ it is a vector field on the 12-dimensional phase space with coordinates
+$(k,k',k'',k''',h,h',h'',g,g',g'',a,s)$. The equations of normal orders $5,7,\dots$ are $5,7,\dots$ further functions on
+that phase space which must vanish along an integral curve, together with all their derivatives along the vector
+field. \emph{This is where the overdetermination bites on the symmetry line: four unknown functions of one variable,
+and $1+3+5+7+\cdots$ equations.} At a point with $(h,a,g,s)$ fixed and $k=1$, the seven remaining phase-space
+coordinates are the unknowns; stage 9 leaves a two-dimensional set of jets over every generic second jet, and stage 10
+gives the unit ideal on every slice tested \MP. The symmetric solutions are not integral curves of this vector field.
+They have $s\equiv0$, where the pivot $sa$ vanishes, and there the system is underdetermined: \emph{for an arbitrary
+function $a(x)$} the line data with $s\equiv0$ and $\uu_0$ affine solve~\eqref{eq:L13} identically
+(\path{swarm/M27/theorem.md}, Fact~1 \EX; these are the line data of the fields with a Killing witness). The cases of
+Figure~\ref{fig:arch} are the ways in which a pivot can vanish: identically along the line, $h\equiv0$ (statement
+\Ust), $s\equiv0$ (\Sst), $g\equiv0$ (\Rst, \Szero); or at a point, $a(x_0)=0$, where both pivots vanish. That point is
+the crossing with the axis, and there the system has a singular point which the comparison with the symmetric family
+shows to be a regular singular point with harmless exponents:
 
 \begin{lemma}[Lemma F; \path{swarm/M27/theorem.md}, Sec.~2]\label{lem:F}
 Let $k,h,a,g$ be real-analytic near $x_0$ and satisfy~\eqref{eq:L13}, with $a(x_0)=0$ and $k(x_0)g(x_0)\ne0$ (an
@@ -1197,8 +1237,9 @@ of $X$ gives linear equations for $(\sigma_0,\nu)$:
  32\,g_0h_0\,(j-1)j(j+1)(j+2)\,\operatorname{Re}\nu=0\qquad(\operatorname{Re}\mathcal T_{11}),\\
  8\,g_0\,(j-1)j(j+1)(j+2)\,\operatorname{Re}\nu=0\qquad(\operatorname{Im}\mathcal D_{11}\text{ if }h_0=0),
 \end{gather*}
-and one order higher $2\sigma_1=-(j+2)\operatorname{Im}\nu$ and $2g_0(j+1)(j+2)\operatorname{Im}\nu=0$ (the last
-three equations hold once $\sigma_0=0$; Appendix~\ref{app:lemmaF}). Since $g_0\ne0$: $\sigma_0=0$ (if $h_0\ne0$
+where the coefficients of $\operatorname{Re}\nu$ are those that remain once $\sigma_0=0$ is known. One order higher,
+once also $\operatorname{Re}\nu=0$, the equations give $2\sigma_1=-(j+2)\operatorname{Im}\nu$ and
+$2g_0(j+1)(j+2)\operatorname{Im}\nu=0$ (Appendix~\ref{app:lemmaF}). Since $g_0\ne0$: $\sigma_0=0$ (if $h_0\ne0$
 by the second equation, if $h_0=0$ by the first); then $\operatorname{Re}\nu=0$ (by $\mathcal T_{11}$ if $h_0\ne0$, by
 $\mathcal D_{11}$ if $h_0=0$); then $\operatorname{Im}\nu=0$. So the difference vanishes to order $j+1$, and by
 induction and analyticity identically. The table of leading coefficients is an exact computer-algebra result with $j$,
@@ -1268,8 +1309,8 @@ maximum principle.
 \emph{Not covered} (\lane{M26}, Section~12):
 \begin{itemize}[leftmargin=2em,itemsep=1pt]
 \item \emph{Pressure.} With pressure the conclusion can only be axisymmetry. The analytic half carries over, with
- $F'$ replaced by the derivative of the total pressure $p+B^2/2$ along the line (\lane{M26}, Lemma~63, Theorem~65,
- from \lane{M24} and \lane{X36}). The finite statements are different, and for them there is no positive evidence: the
+ $F'$ replaced by the derivative of the total pressure $p+B^2/2$ along the line \PO\ (\lane{M26}, Lemma~63,
+ Theorem~65, from \lane{M24} and \lane{X36}). The finite statements are different, and for them there is no positive evidence: the
  analogue of \Sst\ is \emph{false} below stage 9 (an exact counterexample at stage 8), and the runs at stage 10 timed
  out; the analogue of \Rst\ is false as stated.
 \item \emph{No stellarator symmetry.} The method lives on the symmetry line. Without it the local problem is the one
@@ -1357,8 +1398,8 @@ $\Hess\psi(0)=\operatorname{diag}(2h-2s-\tfrac g2,\,-\tfrac g2,\,0)$). Then {\rm
 {\rm(ii-b)} $s'(0)=0$ and $\uu_0'''(0)=0$. Here $s(x)$ and $\uu_0(x)$ are the strain function and the restriction of
 $\uu$ to the line, as far as the jet determines their Taylor coefficients.
 \end{statement}
-\noindent The second jet is parametrised by $(h,g,s)$ because at $a=0$, $k=1$ the relation~\eqref{eq:chixxz} reads
-$g=2(h-r)$, and $s=(r+t)/2$. For $s=0$ the axis is elliptic iff $g(g-4h)>0$; the statement is made for all $g\ne0$.
+\noindent The parameters $(h,g,s)$ are explained after~\eqref{eq:chixxz}; in~(i), $s$ is the parameter, the strain at
+the point. For $s=0$ the axis is elliptic iff $g(g-4h)>0$; the statement is made for all $g\ne0$.
 
 \emph{Size.} At stage 10 the statement has 3 parameters, 48 unknowns (the kernel coordinates of levels 3--10; the
 script of Section~\ref{sec:example} checks that their numbers at $a=0$ are those at $a\ne0$) and 40 equations (the
@@ -1409,7 +1450,12 @@ isotropic vectors.
 This matters for what a computer proof can look like. A Gr\"obner-basis certificate (an identity
 $1=\sum_ih_if_i$) proves that a system has no solution over $\C$. So no such certificate can exist for a finite
 statement with all parameters free: it must either treat a sum of squares like $4h^2+k^2$ as invertible, or be a
-genuinely real certificate. For fixed real parameter values the complex exceptional loci are avoided automatically.
+genuinely real certificate, i.e.\ a Positivstellensatz identity $\sum_ih_if_i=1+\sigma$ with $\sigma$ a sum of squares
+(with the guards entering as even powers). For fixed real parameter values the complex exceptional loci are avoided
+automatically. No complex exception to \AX\ is known: all known ones lie on strata with $W=0$
+(\path{swarm/M27/theorem.md}, Sec.~7), and part (ii-b) of \AX\ holds modulo two primes for \emph{all} complex
+$(h,g)$ with $g\ne0$ (a computation over the algebraic closure). If \AX\ needs positivity, it is in parts (i) and
+(ii-a), which were tested at real points only.
 
 \subsection{What the checks are, and what each kind means}\label{sec:checks}
 \begin{itemize}[leftmargin=2em,itemsep=3pt]
@@ -1451,8 +1497,8 @@ over the second jet $(a,h,k,r,t)=(1,1,1,1,-1)$, has one free third-order paramet
 Two certificates over $\Q(\theta)$, computed with different variable orders, have targets $P_1$, $P_2$ of degrees 1342
 and 1402 ($P_1$ has about a hundred real roots); their greatest common divisor lies in the ideal and equals
 $c\,(4\theta-13)^4$, and $\theta=13/4$ is excluded by a separate small certificate. \emph{So the statement holds at this
-second jet for every $\theta$} \EX. Each certificate is checkable by plain multiplication, but has about 13\,GB and
-takes about an hour to verify (\path{swarm/ORCH/referee_round3.md}, ``Cluster addendum to M22 / X34'').
+second jet for every $\theta$} \EX. Each certificate is checkable by plain multiplication, though not by hand (about
+13\,GB each; \path{swarm/ORCH/referee_round3.md}, ``Cluster addendum to M22 / X34'').
 
 \emph{Why symbolic parameters make the computations explode.} The example shows it. A certificate with parameters
 must contain a polynomial in the parameters ($P_1$ above) whose zero set covers every parameter value at which the
@@ -1534,8 +1580,9 @@ four follow the order of difficulty as it looks now; Table~\ref{tab:open} summar
 
 \begin{question}[a human check]
 None of the proofs has been read by a human. The chain behind Theorems~\ref{thm:main} and~\ref{thm:mainB} is short
-enough to check: \lane{M26} (34 pages, self-contained) and Lemma~F (\path{swarm/M27/theorem.md}, Sec.~1--3, with
-exact coefficient tables that a script reproduces in five minutes). The near-symmetry theorems rest on
+enough to check: \lane{M26} (34 pages, self-contained; its identities are re-derived by the sympy scripts in
+\path{swarm/M26/checks/}) and Lemma~F (\path{swarm/M27/theorem.md}, Sec.~1--3, with exact coefficient tables that
+\path{swarm/M27/lemmaF_check.sh} reproduces in five minutes). The near-symmetry theorems rest on
 \path{swarm/X15/theorem.md} and \path{swarm/X18/theorem.md} and on exact rank certificates.
 \end{question}
 
@@ -1560,7 +1607,7 @@ the second derivative of $\psi$ at $x_0$ in the direction $\eperp$ vanishes, and
 degenerate along the whole axis (\path{swarm/M22/theorem.md}, Proposition~6). \emph{Why it matters.} It would replace the five statements
 of Theorem~\ref{thm:mainB} by one pointwise statement, as Lemma~F did for the elliptic axis. \emph{Why the method
 stops.} All leading coefficients in the proof of Lemma~F carry the factor $g(x_0)$; and in the $\chi$-only form the
-pivot that determines the higher Taylor functions is proportional to $g$ (Appendix~\ref{app:line}), so the line
+pivot that determines the higher Taylor functions is proportional to $g$ (Section~\ref{sec:lemmaF}), so the line
 system itself degenerates. \emph{Smallest step.} Assume $g$ has a simple zero at $x_0$ and redo the leading-order
 computation in the $(\chi,\uu)$ form, where nothing is divided by $W$.
 \end{question}
@@ -1571,7 +1618,7 @@ axisymmetric. \emph{Known.} The analytic half (\lane{M26}, Section~15): if the n
 order along a symmetry line on which the total pressure is not constant, the field is symmetric \PO. The two finite
 statements it needs have no positive evidence, and the natural analogue of \Sst\ is false at low stages \EX\
 (\path{swarm/X36/result.md}). \emph{Smallest step.} Write the line system with pressure (the analogue of
-Appendix~\ref{app:line}; the unknown functions on the line now include the profile data), find its first equations,
+Section~\ref{sec:lemmaF}; the unknown functions on the line now include the profile data), find its first equations,
 and look for the analogue of Lemma~F at the crossing, where one may expect again a regular singular point with
 universal exponents (\path{swarm/M27/result.md}, Sec.~5). That would reduce the pressure case to one pointwise
 statement \`a la \AX.
@@ -1579,9 +1626,10 @@ statement \`a la \AX.
 
 \begin{question}[the general case]\label{q:general}
 \emph{Statement.} Is there a real-analytic solution germ of $\sysE$ at a point of $\cU$ whose witness is not Killing?
-First decisive instance: is there a real stage-10 jet at a point of $\cU$ with non-zero strain? Equivalently
-(Section~\ref{sec:general}): do 14 explicit polynomial functions on the 14-dimensional family of 3-jets that extend to
-stage 9 (9 parameters modulo the gauge group) have a common real zero with non-zero strain?
+First decisive instance: is there a real stage-10 jet at a point of $\cU$ with non-zero strain? In the reduced form
+of Section~\ref{sec:general}, which rests on a floating-point count: do 14 polynomial functions on the 14-dimensional
+family of 3-jets that extend to stage 9 (9 parameters modulo the gauge group) have a common real zero with non-zero
+strain?
 \emph{Known.} Section~\ref{sec:general}; two open regions of the stage-9 jets do not extend (interval arithmetic,
 \path{swarm/X12/result.md}); near regular symmetric jets the answer is no (\lane{X15}). \emph{Why the method stops.}
 Section~\ref{sec:general}, reasons 1--5. No discrete symmetry helps: no non-trivial isometry fixes a jet in $\cU$
@@ -1608,8 +1656,13 @@ degenerate branches are the natural place to look for a counterexample near symm
 \begin{question}[finite trigonometric degree]\label{q:degree}
 \emph{Conjecture} (\path{swarm/M28/result.md}, Sec.~4): if the orbits of the symmetry field are trigonometric curves
 of finite degree in the symmetry time, the equilibrium is axisymmetric. Proved for degree $\le2$, by a method that
-uses actual fields on tori and no jets (force balance as a Newton equation $X_{tt}=\grad(p+B^2/2)$ along field
-lines). Degree 3 is the first open case; the mechanism of degree 2 provably does not extend.
+uses actual fields on tori and no jets. The two directions meet in the position $X(\psi,\theta,t)$ in the coordinates
+of Section~\ref{sec:conditions} ($\partial_\theta=\uu$, $\partial_t=\B$): the conjecture is about the dependence on
+the symmetry time $\theta$, force balance is the Newton equation $X_{tt}=\grad(p+B^2/2)$ in the field-line time $t$,
+and since $p+B^2/2$ does not depend on $\theta$ it can be expanded in Fourier modes in $\theta$, which it couples
+through the term $\grad P=(P_t\partial_\psi X-P_\psi\partial_tX)\times X_\theta$, $P=p+B^2/2$
+(\path{swarm/M28/theorem.md}, Lemma~N). Degree 3 is the
+first open case; the mechanism of degree 2 provably does not extend.
 \end{question}
 
 \begin{question}[near the axis]\label{q:axis}
@@ -1676,7 +1729,7 @@ level, stage & Definition~\ref{def:jet}: level = degree of homogeneity; stage $L
 kernel coordinates & the free parameters of a level, written \texttt{k<n>v<j>}\\
 transfer, junk & how the conditions of level $n$ act on the kernel coordinates of level $n-1$; those they do not see\\
 second jet & the five numbers $(a,h,k,r,t)$ of~\eqref{eq:nf}\\
-formulation J, C & $(\chi,\uu)$-jets; $\chi$-only jets in line variables (Appendix~\ref{app:line}).
+formulation J, C & $(\chi,\uu)$-jets; $\chi$-only jets in line variables (Section~\ref{sec:lemmaF}).
  ``Nominal stage $L$'' is the stage in formulation C; a result there implies the $(\chi,\uu)$ statement at stage
  $L$ where $W\ne0$ (\lane{M26}, Proposition~53)\\
 slice & a computation with all parameters fixed\\
@@ -1689,7 +1742,7 @@ $Z_L$, $N_L$ & the variety of stage-$L$ jets; its part with symmetric $(L-2)$-je
 \end{longtable}
 \end{center}
 
-\section{Three derivations}\label{app:boozer}
+\section{Two derivations}\label{app:boozer}
 \subsection*{$C$ and $D$ in Boozer coordinates}
 Conventions of [IPW] (140)--(142): $\B=I_B\grad\vartheta_B+G_B\grad\varphi_B+K_B\grad\psi
 =(\iota\,\vec e_\vartheta+\vec e_\varphi)/\sqrt g$, $\sqrt g=(G_B+\iota I_B)/B^2$. Then
@@ -1740,60 +1793,6 @@ $\Lap(\vv\cdot\grad F)=2\mathcal L_\chi(S_{\vv})+4h:\Hess\phi$, while $\vv\cdot\
 2\B\cdot\grad\phi$ has Laplacian $4h:\Hess\phi$. On a jet, where $S\B=0$ and $\dv\uu=0$ hold only to finite order,
 the same computation leaves exactly the top-order coefficients: these are the conditions $[\Phi]_{n-4}=0$.
 
-\subsection*{Symbol and characteristics of $\sysE$}
-The matrix $A_n$ of~\eqref{eq:level} is the symbol of $\sysE$ with weights (order two in $\chi$, order one in $\uu$).
-For a covector $\xi$ and amplitudes $(\hat\chi,\hat\uu)$ the symbol equations are $|\xi|^2\hat\chi=0$,
-$\xi\cdot\hat\uu=0$, $(\uu_0\cdot\xi)\,\hat\chi\,\xi=(\B_0\cdot\xi)\,\hat\uu$,
-$(\uu_0\cdot\xi)\hat\chi+\B_0\cdot\hat\uu=0$. They have a non-zero solution exactly for (i) real $\xi$ with
-$\B_0\cdot\xi=0$ (then $\hat\chi=0$, $\hat\uu\parallel\xi\times\B_0$): the surfaces containing field lines are
-characteristic, as for plain equilibria; and (ii) the two complex directions with $\uu_0\cdot\xi=0$, $|\xi|^2=0$.
-Correspondingly $\ker A_n$ consists of the fields $\uu_{n-1}=(\partial_y\phi,-\partial_x\phi,0)$ with $\phi(x,y)$
-homogeneous of degree $n$ (for $\B_0=\ez$; $n+1$ dimensions) and four more dimensions from (ii): $n+5$. The symbol is
-not of finite type; it is the compatibility conditions~\eqref{eq:Phi} and their transfer that remove the
-function-of-two-variables freedom, completely at non-zero strain and down to functions of one variable on the
-symmetric solutions (Section~\ref{sec:conditions}).
-
-\section{The line system}\label{app:line}
-Source: \path{swarm/M25/theorem.md} (exact polynomial identities over $\Q$; derivation \PO); summarised in
-\lane{M26}, Appendix~C. Let $l$ be the $x$-axis and $w=y+iz$. A harmonic function that is odd under $\sigma$ is
-determined by complex functions $c_1(x),c_3(x),c_5(x),\dots$:
-\[
- \chi=\operatorname{Re}\sum_{q\ \mathrm{odd}}\ \sum_{j\ge0}\frac{(-1)^j\,q!}{4^j\,j!\,(j+q)!}\,|w|^{2j}\,c_q^{(2j)}(x)\,w^q,
- \qquad c_1=B_y-iB_z\ \text{on }l .
-\]
-Where $W\ne0$, $\sysE$ is equivalent to $\mathcal T=0$, $\mathcal D=0$ (Section~\ref{sec:witnessW}). Expanding in
-$(w,\bar w)$:
-\begin{itemize}[leftmargin=2em,itemsep=2pt]
-\item The coefficient of $w^q$ in $\mathcal T$ determines $c_{q+4}$ in terms of lower functions, with a pivot
- proportional to $gk(a+i)$. So where $W\ne0$ the functions $c_5,c_7,\dots$ are slaved to $(c_1,c_3)$: \emph{near the
- line the field is determined by four real functions of $x$}, for which one can take $k,h,a,g$ of
- Definition~\ref{def:linefn} (and the gauge data $|\B_0|$ and the direction of $\B_0$ at one point). The dictionary
- to the strain and to $\uu_0''$ is~\eqref{eq:E0}.
-\item The remaining coefficients are conditions: at normal order $q=1,3,5,\dots$ there are $q$ real ordinary
- differential equations for $(k,h,a,g)$.
-\item Order 1 is one real equation. In the variables $(k,h,a,g)$ it is $R_1=0$ (42 terms; it contains $a''$ linearly,
- with coefficient $-2k^2g$). Eliminating $a''$ and $a'$ with~\eqref{eq:E0} turns it into $2k^2g\,s'=S_1$, with a
- polynomial $S_1(k,h,g,a,s;k',h',g';k'')$ of 48 terms: the same equation in other coordinates
- (\path{swarm/M25/theorem.md}, Proposition~4). Its geometric meaning: for an even function $\Phi$ with $\uu(\Phi)=0$,
- the first normal derivative of $\uu(\Phi)=0$ on $l$ reads $\Hess_\perp\Phi\;\uu_0+\Phi'\,\grad_\perp u_x=0$. Both
- $F$ and $W$ are such functions; eliminating $\grad_\perp u_x$ gives $\eperp\cdot(F'\Hess_\perp W-W'\Hess_\perp F)\,\uu_0=0$,
- which is the equation. On $s=0$ it becomes a linear relation between the two components of $\uu_0''$, with
- coefficients $8kh+g$ and $5k^2+4h^2+ga-4k'$.
-\item Order 3 is three independent real equations (the real and imaginary parts of $\mathcal T_{11}$ and
- $\mathcal D_{11}$, one combination of which is a consequence of the others). Where $s\,a\,h\,g\,k\ne0$ they determine
- $g'''$ (pivot $sa$), $k''''$ (pivot $ha$) and $h'''$. So orders 1 and 3 together are a determined system: its
- solutions are the integral curves of a vector field on a 12-dimensional phase space with coordinates
- $(k,k',k'',k''',h,h',h'',g,g',g'',a,s)$.
-\item Orders $5,7,\dots$ give $5,7,\dots$ further equations: functions on that phase space which must vanish along a
- solution together with all their derivatives along the vector field. \emph{This is where the overdetermination bites
- on the symmetry line: four unknown functions of one variable, and $1+3+5+7+\cdots$ equations.}
-\end{itemize}
-In terms of jets at a point with $(h,a,g,s)$ fixed and $k=1$: the unknowns are the seven remaining phase-space
-coordinates; stage 9 gives 5 independent conditions (a two-dimensional set of jets survives over every generic
-second jet \MP); stage 10 gives the unit ideal on every slice tested \MP. The cases of Figure~\ref{fig:arch} are the
-ways in which a pivot can vanish identically along the line: $h\equiv0$ (statement \Ust), $s\equiv0$ (\Sst),
-$g\equiv0$ (\Rst, \Szero), and $a=0$ at a point (the crossing; Lemma~F).
-
 \section{Lemma F in more detail}\label{app:lemmaF}
 Source: \path{swarm/M27/theorem.md}, Sec.~1--2. Use on $l$ the complex function $m$ with
 $m'/m=-ia'/(1-ia)-\Lambda$, $\Lambda=k+ih$; it is the complex form of $\uu_0$ up to a constant factor, and
@@ -1807,8 +1806,13 @@ data (by~\eqref{eq:E0}).
  $s=O(X^j)$ and $m''=O(X^j)$. The lemma assumes $(H_2)$. Let $m_s=1+m'(x_0)X$ and compare with the symmetric data
  $(m_s,a,0)$, same $a$. Then $m-m_s=\nu X^{j+2}+\cdots$ and $s=\sigma_0X^j+\sigma_1X^{j+1}+\cdots$.
 \item \emph{Expansion.} Each equation $E$ of~\eqref{eq:L13} gives $0=E(\text{data})-E(\text{symmetric data})=$ (its
- linearisation applied to the differences) $+$ (a remainder). The remainder is of order $X^{2j-1}$ or $X^{2j-3}$,
- which for $j\ge2$ is beyond the orders used. The coefficients of the linear part that are used are
+ linearisation applied to the differences) $+$ (a remainder). The remainders (\path{swarm/M27/theorem.md}, (2.2)) are
+ $O(X^{2j-1})$ for $R_1$ and $O(X^{2j-3})$ for $\mathcal T_{11}$, $\mathcal D_{11}$; once $\sigma_0=0$ is known they
+ improve to $O(X^{2j})$ and $O(X^{2j-2})$. Step~A below uses $R_1$ at $X^{j-1}$ and $\mathcal T_{11}$, $\mathcal D_{11}$
+ at $X^{j-2}$ ($2j-1>j-1$, $2j-3>j-2$). Step~B, after $\sigma_0=0$, uses $R_1$ at $X^j$, $\operatorname{Im}\mathcal
+ D_{11}$ at $X^{j-2}$ and, if $h_0=0$, $\operatorname{Re}\mathcal T_{11}$ at $X^{j-1}$ ($2j>j$, $2j-2>j-1$). All margins
+ are positive for $j\ge2$; at $j=2$ the last one is a single order ($X^2$ against $X^1$), which is why Step~B must come
+ after $\sigma_0=0$. The coefficients of the linear part that are used are
  \begin{align*}
  R_1:\ & [X^{j-1}]\ \ 4(16h_0+g_0)\,j\,\sigma_0, \\
  \operatorname{Im}\mathcal T_{11}:\ & [X^{j-2}]\ \ 64\,g_0h_0\,j(j-1)\,\sigma_0, \\
@@ -1821,40 +1825,15 @@ data (by~\eqref{eq:E0}).
  $-8g_0j(j+1)\big((j+2)\operatorname{Im}\nu+2\sigma_1\big)$). They do not depend on the higher Taylor coefficients of
  $a$. They were computed exactly with $j$, $h_0$, $g_0$ and the coefficients of $a$ as indeterminates, and tested
  against the full nonlinear equations for $j=2,3,4,6,7$.
-\item \emph{Conclusion.} Since $g_0\ne0$ and either $h_0\ne0$ or $16h_0+g_0=g_0\ne0$: $\sigma_0=0$. Then
+\item \emph{Conclusion.} Step~A: since $g_0\ne0$ and either $h_0\ne0$ or $16h_0+g_0=g_0\ne0$: $\sigma_0=0$. Then
  $\operatorname{Re}\nu=0$: by $\operatorname{Re}\mathcal T_{11}$ if $h_0\ne0$, by $\operatorname{Im}\mathcal D_{11}$
- (whose coefficient is $8g_0(j-1)j(j+1)(j+2)$ at $h_0=0$) if $h_0=0$. Then $2\sigma_1=-(j+2)\operatorname{Im}\nu$ (by
+ (whose coefficient is $8g_0(j-1)j(j+1)(j+2)$ at $h_0=0$) if $h_0=0$. Step~B: $2\sigma_1=-(j+2)\operatorname{Im}\nu$ (by
  $\operatorname{Im}\mathcal D_{11}$ if $h_0\ne0$, by the next order of $\operatorname{Re}\mathcal T_{11}$ if $h_0=0$),
  and the next order of $R_1$ becomes $2g_0(j+1)(j+2)\operatorname{Im}\nu=0$. Hence $(H_{j+1})$.
 \end{enumerate}
 The only non-degeneracy conditions are $k(x_0)g(x_0)\ne0$, i.e.\ $F'\ne0$ and $W\ne0$ at the point. At a point with
 $a\ne0$ the same computation gives nothing at leading order: the crossing point is special because the pivots of
 order 3 vanish there to first order only.
-
-\section{Reproducing}\label{app:repro}
-All commands are run from the repository root. The worked example needs only Python with sympy (the project's
-environment \path{.venv}); the other commands use the project's runner \texttt{swarm/sw}, and the Gr\"obner
-computations need the program msolve.
-{\footnotesize
-\begin{verbatim}
-# Section 4.3 and the examples: counts, the point a = 0, closed-form conditions, exact fields
-.venv/bin/python swarm/M29/worked_example.py
-# the propagation lemma (idea 3) for q = 2, 3, 4; the axis lemmas (ideas 2, 4)
-SW_MEM_GB=2 swarm/sw run M26 swarm/M26/checks/c03_lemma1.py
-SW_MEM_GB=2 swarm/sw run M26 swarm/M26/checks/c02_axis.py
-# all exact inputs of Lemma F (5 minutes)
-swarm/M27/lemmaF_check.sh
-# (AX), part (ii), on the slice (h,g) = (1,6), modulo 65521
-swarm/M27/ax1_run.sh 10 1 6 65521 --jmax 7
-# one generic slice of (P_G); (S) with (S0) at the second jet (1,1,1,1,-1) modulo 32003
-swarm/sw run M25 swarm/M25/slice.py --L 10 --seed 1 --msfrom 10
-swarm/sw run M22 swarm/M22/sweep_line.py 9 32003 chk 1,1,1,1
-\end{verbatim}
-}
-\noindent The scripts of \path{swarm/M26/checks/} are independent re-derivations of the identities behind
-Section~\ref{sec:theorem} and use only sympy. The two large certificates of Section~\ref{sec:checks} are on the
-cluster only; their hashes are in \path{swarm/ORCH/cluster/JOBS.md}. To check the key result one would: read
-\lane{M26} and Lemma~F; rerun the commands above; and then decide \AX, which nobody has done.
 
 \begin{thebibliography}{99}
 \bibitem[IPW]{IPW} L.-M. Imbert-G\'erard, E.~J. Paul, A.~M. Wright, \emph{An introduction to stellarators: from magnetic

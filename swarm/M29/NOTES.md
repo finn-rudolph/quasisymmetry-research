@@ -1,9 +1,19 @@
 # M29 notes (the human-readable guide)
 
-**Status (16 Nov, ~22:00):** DRAFT 2 complete: `swarm/M29/guide.tex` compiles with `latexmk -pdf` to `guide.pdf`
-(32 pages, no overfull boxes, no undefined references; all 71 cited paths exist). Written by the Opus continuation
-session after `swarm/M30/review_1.md` and `swarm/ORCH/guide_factcheck.md`. Waiting for a fresh test reader's review of
-draft 2; then (last round) revise, write `result.md`, final sync.
+**Status (16 Nov, ~23:00): FINISHED.** Final version of `swarm/M29/guide.tex` (31 pages, clean build; all cited paths
+exist) after the second and last review (`swarm/M30/review_2.md`); summary in `swarm/M29/result.md`. The orchestrator
+copies the guide to `reports/`. Table 5 (Sec. 6.4) is the only place to update when cluster results for (AX) arrive.
+
+Draft 3 = final (after review 2): Table 2 row 6 corrected (Killing WITNESS excludes nested flux tori, M26 Lemma 20; a
+Euclidean symmetry excludes nested invariant tori only with dense field lines, L4 Lemma 3; B = e_phi/R); same on p. 3;
+14 stage-10 conditions: explicit on stage-9 jets, implicit on 3-jets (float count), Q5 "Equivalently" removed, 5-jet
+(proved) vs 3-jet (numerical) reconciled; pressure analytic half tagged proved in outline (referee); App. D remainder
+bounds per equation (j = 2, h0 = 0 uses the bound after sigma_0 = 0); [GLT] hedged (author query in refs/); [BKM]
+quote marked as paraphrase; symbol analysis moved into 4.1; App. C (line system) merged into 5.6; Table 3 cut to one
+paragraph (2026 papers cited by refs/ path), bullets after Thm 2 moved into Table 2 rows, near-axis merged into 2.3(b),
+App. E dropped; added: flat metric with three prescribed entries (M28 Sec. 0 / C6), jets with pressure (X18 Sec. 1),
+hidden symmetry (refs/generalized_grad_shafranov.tex l. 326), S as two functions, Positivstellensatz, no complex
+exception known for (AX) ((ii-b) holds mod p for all complex (h, g)), Q7 coordinates (theta vs t).
 
 ## Files
 
@@ -75,9 +85,5 @@ The guide states only "cluster runs not finished" (the review asked for no memor
 
 ## RESUME HERE
 
-1. Read the fresh test reader's review of draft 2 (path given by the orchestrator) and, first,
-   `swarm/ORCH/cluster/JOBS.md` and the bulletin for new (AX) results; update Table 5 only (the single place).
-2. Revise `guide.tex`; rebuild: `cd swarm/M29 && latexmk -pdf guide.tex`; check the log for overfull boxes and
-   undefined references; rerun `worked_example.py` if it changed.
-3. This is the last review round: then `result.md` (what the document covers, what it leaves out, the open questions
-   it states), final status line here, final sync, return.
+Nothing left to do for M29. If resumed: only update Table 5 (`guide.tex`, Sec. 6.4) from `swarm/ORCH/cluster/JOBS.md`,
+rebuild with `latexmk -pdf guide.tex`, sync.
