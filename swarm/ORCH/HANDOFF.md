@@ -43,8 +43,8 @@ orchestrator:
 - "if agents come to an end, it is fine, don't restart them": an ended lane is refereed, not relaunched. A lane cut off
   by an API error or usage limit may be resumed or continued by a fresh session from its NOTES.md; ask if unsure.
 - "let's not do the zero-parallel-current step" (J . B = 0, C2 / C6): not pursued.
-- Claude lanes: no cap. Default model Fable, effort max; **the Fable usage limit is exhausted until 22 Nov, 4 am
-  America/New_York**: use Opus (effort max) until then (the user accepted this for round 6).
+- Claude lanes: no cap. Default model Fable, effort max (Fable is available again: the user reset its usage limit on
+  16 Nov after it ran out mid round 6; if a limit hits again, Opus at effort max is the accepted fallback).
 - Codex lanes (`swarm/ORCH/codex_lane.sh`, `CODEX_MODEL=gpt-6-astra CODEX_EFFORT=ultra`) on the user's `codex` CLI.
 - "you have my permission to always push when necessary."
 - Cluster: the orchestrator may submit jobs and start agents there itself. AWS: the user offered $25k of AWS credits;
@@ -98,7 +98,7 @@ Maintenance reservation 17 Nov 00:00-21:00: nothing runs in it; every queued job
 2. Move anything that fails there to the cluster's 1.5 TB nodes.
 3. Use AWS only for a run whose logs show it is close.
 
-Cheap and structural, worth doing next, ideally once Fable is back on 22 Nov or now on Opus:
+Cheap and structural, worth doing next (Fable lanes; Fable is available again):
 - an exact proof of (AX) part (ii-b) over Q;
 - a structural attack on (AX) part (i), the strain vanishing where the axis crosses the symmetry line.
 
@@ -185,6 +185,6 @@ per idea with a status; at most two revisions per idea; the orchestrator or the 
 ## 9. Pending orchestrator tasks
 
 - Sweep and log the cluster (section 0); act on (AX) results (section 5).
-- After the (AX) runs: propose to the user the structural lanes of section 8 (Opus until 22 Nov, Fable after).
+- After the (AX) runs (or now, if the user wants): propose the structural lanes of section 8 (Fable, effort max).
 - Workstation-only, not the orchestrator's: modified run outputs in `swarm/M18`, `swarm/M5`, `swarm/M7`, `swarm/X3` and
   the untracked `swarm/ORCH/lead1/` predate these sessions. Leave them.
