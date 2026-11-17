@@ -1,0 +1,3 @@
+Q_j: terms [40, 34, 80] degrees [(13, 8), (12, 7), (20, 12)]
+   [gb] pair 160: new element 311, lm [3, 11], 52 terms, max coefficient digits 426; basis 41, pairs 357 (7.1s)
+   [gb] pair 180: new element 328, lm [13], 43 terms, max coefficient digits 156493; basis 58, pairs 1168 (40.0s)
