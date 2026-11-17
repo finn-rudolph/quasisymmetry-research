@@ -14,6 +14,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument('tag'); ap.add_argument('--maxstage', type=int, default=99); ap.add_argument('--sat', default='')
 ap.add_argument('--noelim', action='store_true', help='write the model as exported (all kernel coordinates as variables)')
 ap.add_argument('--maxelim', type=int, default=10 ** 9, help='stop the elimination after this many variables')
+ap.add_argument('--maxlen', type=int, default=10 ** 9, help='use only pivot equations with at most this many terms')
 A = ap.parse_args()
 D = json.load(open(os.path.join(OUT, A.tag + '.json')))
 names, p, params = D['names'], D['p'], D['params']
@@ -51,7 +52,7 @@ while not A.noelim and len(elim) < A.maxelim:
             if d != 1 or names[i] in pset:
                 continue
             cf = f.derivative(i)
-            if cf.is_constant() and not cf.is_zero():
+            if cf.is_constant() and not cf.is_zero() and len(f) <= A.maxlen:
                 key = (len(f), st)
                 if best is None or key < best[0]:
                     best = (key, idx, i, int(cf.coefficient(0)))
@@ -99,7 +100,7 @@ if A.sat:
     polys.append('1+%d*zz*q11' % (p - 1) if A.sat == 'q11' else '1+%d*zz*Tt+%d*zz' % ((p - 2) % p, (y + t) % p))
 for s in polys:
     assert '(' not in s
-fn = os.path.join(OUT, '%s_%s%d%s.ms' % (A.tag, 'raw' if A.noelim else 'red', ST, ('_sat' + A.sat) if A.sat else ''))
+fn = os.path.join(OUT, '%s_%s%d%s.ms' % (A.tag, 'raw' if A.noelim else ('mid%d_' % A.maxlen if A.maxlen < 10 ** 9 else 'red'), ST, ('_sat' + A.sat) if A.sat else ''))
 with open(fn, 'w') as fh:
     fh.write(','.join(vs) + '\n%d\n' % p + ',\n'.join(polys) + '\n')
 print('written %s (%d generators, %d variables, %.1f MB)' % (fn, len(polys), len(vs), os.path.getsize(fn) / 1e6))

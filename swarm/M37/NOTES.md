@@ -125,3 +125,10 @@ over R (component Y'), so the target is L >= 10 and the structure of the excepti
   Triple slice (2,3,-1), stage 10: model 79 variables / 84 equations / degree <= 9 (23 s, validation True); on this
   slice W0 = -20 and 2 s2 = 2 are fixed, so NO saturation is needed and the expected stage-10 answer is [1].
   Reduction running.
+- 12:15 Reduction and msolve tests (triple slice (2,3,-1), stage 10, p = 65521): fully reduced form 37 generators
+  in 25 variables, degrees 7..23, <= 113516 terms, 35 MB (4 min to generate): too big; partial elimination is worse
+  (degrees grow at once); RAW model (84 generators, 76 variables, degree <= 9, 3.7 MB): msolve -g 2 above 3 GB after
+  180 s, no output. So this is a cluster job: `cluster/README.md` (TS10e: triple (1,1,-3), elliptic second jets on
+  the slice; TS10h: (2,3,-1); TS9e; BS10), ASK posted. `gb3_check_linear.py`: in the model the 36 kernel coordinates
+  of levels 7-9 that occur enter only linearly (maximal degree of a monomial in them: 1).
+  Large files in runs/ (*.json > 2 MB, *.ms) are not committed; regenerate with the commands of cluster/README.md.
