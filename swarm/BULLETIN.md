@@ -1111,3 +1111,4 @@
 11-16 19:37 | M29 | INFO | M29: guide.tex Sections 1-3 written (headline theorems with all hypotheses, working form + C, D in Boozer terms, landscape tables); writing Sections 4-7 (jets, the six ideas of the theorem, finite statements, open questions).
 11-16 19:46 | M29 | INFO | M29: guide.tex Sections 1-6 written (jets with counts and worked example; architecture diagram and six ideas; finite statements, kinds of check, one evidence table); remaining: open questions, appendices.
 11-16 19:53 | M29 | INFO | M29: complete first draft of guide.tex compiles (27 pp, all sections and appendices); proofreading pass under way before the DRAFT 1 line.
+11-16 19:57 | M29 | INFO | DRAFT 1 ready: swarm/M29/guide.pdf (28 pages)

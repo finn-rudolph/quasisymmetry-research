@@ -34,3 +34,10 @@ with the finite statement used on each edge and a status colour); F3 geometry of
 frame e_par, e_perp, the half-turn).
 
 Reading for the draft is complete (list in NOTES.md). The worked example script exists and runs (44 s).
+
+## Changes made while writing draft 1
+
+- F1 (map of cases) became a list of cases plus Table 2 (established results); the two figures are the architecture
+  of the theorem (Figure 1) and the geometry of the symmetry line (Figure 2).
+- Section 6 displays (AX) as a numbered finite statement; the evidence is in Table 5 only.
+- Tables are `longtable`s (no floats), so that they stay in the order of the text.
