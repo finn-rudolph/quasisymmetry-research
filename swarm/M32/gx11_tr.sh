@@ -17,7 +17,7 @@ PY
   tag=gx11_p${p}_$(echo "$hgs" | sed 's/,/_/g; s/-/m/g; s/\//o/g')
   SW_MEM_GB=2 SW_TIMEOUT=600 swarm/sw run M32 swarm/M32/gx7_export_sym.py --p $p --L 9 --tag $tag -- $T $u12 $u21 > swarm/M32/runs/$tag.log.txt 2>&1
   ok=$(grep -c "True" swarm/M32/runs/$tag.log.txt)
-  res=$(SW_MEM_GB=2 SW_TIMEOUT=1500 swarm/sw run M32 swarm/M32/gx10_lin.py $tag 900 2>&1 | grep -E "after constant|maximal minors|Singular" | sed 's/after constant-pivot elimination of //; s/ equations in the odd directions.*/ eqs/; s/maximal minors //; s/Singular, ideal (invariant equations, minors): //' | tr '\n' ';')
+  res=$(SW_MEM_GB=2 SW_TIMEOUT=${TR_TIMEOUT:-300} swarm/sw run M32 swarm/M32/gx10_lin.py $tag 200 2>&1 | grep -E "after constant|maximal minors|Singular" | sed 's/after constant-pivot elimination of //; s/ equations in the odd directions.*/ eqs/; s/maximal minors //; s/Singular, ideal (invariant equations, minors): //' | tr '\n' ';')
   echo "(h,g,s)=($hgs) p=$p [export checks $ok/2]: $res" >> swarm/M32/runs/gx11.txt
   rm -f swarm/M32/runs/$tag.json swarm/M32/runs/$tag.log.txt swarm/M32/runs/${tag}_lin.sing
 done

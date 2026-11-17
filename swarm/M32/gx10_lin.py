@@ -18,7 +18,7 @@ from flint import nmod_mpoly_ctx, Ordering
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, 'runs')
 tag = sys.argv[1]
-tmo = int(sys.argv[2]) if len(sys.argv) > 2 else 900
+tmo = int(sys.argv[2]) if len(sys.argv) > 2 and sys.argv[2].isdigit() else 900
 D = json.load(open(os.path.join(OUT, tag + '.json')))
 names, p, params = D['names'], D['p'], D['params']
 assert params == ['Pp', 'q11']
@@ -137,6 +137,23 @@ for row in rows:
     print('    row: ' + ', '.join('%s: %d terms deg %d' % (n, len(row[n]), row[n].total_degree()) for n in cols if n in row))
 free_odd = [n for n in oddn if n not in elim and n not in cols]
 print('odd coordinates that do not occur (free at this stage):', free_odd)
+if '--ker' in sys.argv:
+    # exact form of (TR_9): no solution of the linearised odd system with dP + du11 = 1 at any invariant stage-9 jet.
+    # The odd generators themselves serve as the unknowns of the linear system.
+    lin = []
+    for row in rows:
+        f = ZERO
+        for nme, c in row.items():
+            f = f + c * G[gi[nme]]
+        lin.append(f)
+    one = ctx.from_dict({(0,) * len(names): 1})
+    polys = inv + lin + [G[gi['Pp']] + G[gi['q11']] - one]
+    vs2 = ev + cols
+    path = os.path.join(OUT, tag + '_ker.ms')
+    with open(path, 'w') as fh:
+        fh.write(','.join(vs2) + '\n%d\n' % p + ',\n'.join(str(f).replace(' ', '') for f in polys) + '\n')
+    print('KER system written: %s (%d equations, %d variables): unit ideal <=> (TR_9) on the slice' % (os.path.relpath(path, os.path.join(HERE, '..', '..')), len(polys), len(vs2)))
+    sys.exit()
 n = len(cols)
 if len(rows) < n:
     print('fewer equations than directions: no determinant test'); sys.exit()

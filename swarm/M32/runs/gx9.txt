@@ -5,3 +5,11 @@ F_13-rational invariant stage-9 jets: 0 [] (1.3s)
 gx7s_m1_m2_4_p23: invariant system reduced to 5 equations in 5 even unknowns ['e3_1', 'e3_2', 'e3_3', 'e4_2', 'e4_4'] (terms [87, 178, 127, 62, 90])
 F_23-rational invariant stage-9 jets: 0 [] (37.1s)
 [-1 -2 4 p=29] MODEL: 65 variables (63 kernel coordinates + ['Pp', 'q11']), 56 equations (28 even, 28 odd), max degree 8
+[-1 -2 4 p=17] MODEL: 65 variables (63 kernel coordinates + ['Pp', 'q11']), 56 equations (28 even, 28 odd), max degree 8
+gx7s_m1_m2_4_p17: invariant system reduced to 5 equations in 5 even unknowns ['e3_1', 'e3_2', 'e3_3', 'e4_2', 'e4_4'] (terms [85, 172, 123, 58, 88])
+F_17-rational invariant stage-9 jets: 1 [(14, 2, 14, 14, 5)] (9.3s)
+  invariant jet (14, 2, 14, 14, 5): odd Jacobian 28x32, rank 28, kernel dim 4; dP on kernel: ZERO, du11 on kernel: ZERO; kernel components on level-3,4 odd coordinates all zero: True
+[-1 -2 4 p=19] MODEL: 65 variables (63 kernel coordinates + ['Pp', 'q11']), 56 equations (28 even, 28 odd), max degree 8
+gx7s_m1_m2_4_p19: invariant system reduced to 5 equations in 5 even unknowns ['e3_1', 'e3_2', 'e3_3', 'e4_2', 'e4_4'] (terms [86, 58, 176, 131, 88])
+F_19-rational invariant stage-9 jets: 1 [(2, 3, 16, 11, 18)] (14.1s)
+  invariant jet (2, 3, 16, 11, 18): odd Jacobian 28x32, rank 28, kernel dim 4; dP on kernel: ZERO, du11 on kernel: ZERO; kernel components on level-3,4 odd coordinates all zero: True

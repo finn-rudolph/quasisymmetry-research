@@ -32,7 +32,7 @@ Proof. Differentiate ((u.grad)B - (B.grad)u)_i = 0 in direction j: (d_j u_k) h_k
  (b) kappa' = -B0 kappa s1;
  (c) (tau + B0 s2)' = 2 B0 (P s2 - T s1);
  (d) Q := Hess_perp psi = [[-T - tau - 2 B0 s2, P + B0 s1], [P + B0 s1, T - tau]],
-     and W = c Q_bb = c (T - tau) with a constant c != 0 (M26 Lemma 19: W = -F0 (J grad F).Q (J grad F), J grad F || b);
+     and W = -4 F0^3 kappa^2 Q_bb = -4 F0^3 kappa^2 (T - tau) (M26 Lemma 19: W = -F0 (J grad F).Q (J grad F), J grad F = 2 F0 kappa b);
  (e) (P + B0 s1)' = -2 B0 s2 (T - tau);
  (f) (T + B0 s2)' = 2 B0 (P s2 - tau s1).
 
@@ -112,7 +112,8 @@ jet at an axis-type point (u(0) x B(0) = 0) is
 
     Hess chi(0) = [[-P, -T, 1], [-T, P, 0], [1, 0, 0]],    grad u(0) = [[u11, u12, 1], [u21, -u11, 0], [-1, 0, 0]],
 
-five real parameters (P, T, u11, u12, u21) with s1 = u11, s2 = (u12 + u21)/2, tau = -u12, W(0) = c (T + u12).
+five real parameters (P, T, u11, u12, u21) with s1 = u11, s2 = (u12 + u21)/2, tau = -u12, W(0) = -4 (T + u12)
+(the exporter's guard W0 reproduces this value on every slice).
 
 **(AXG_L)** Every real stage-L jet (chi, u) (guide Definition 4.1; no symmetry assumed) with u(0) x B(0) = 0 and
 W(0) != 0 has S_u(0) = 0, i.e. u11 = 0 and u12 + u21 = 0.
@@ -120,8 +121,8 @@ W(0) != 0 has S_u(0) = 0, i.e. u11 = 0 and u12 + u21 = 0.
 **(AXG'_L)** (weaker) Every such jet has S_u(0) = 0, or P = 0 and u11 = 0 (second jet of stellarator-symmetric type).
 
 The restriction of (AXG_L) to jets invariant under the half-turn about e_x (they have P = u11 = 0) is part (i) of (AX).
-(AXG_L) for some L is equivalent, over C, to: there is no formal solution of E at an axis-type point with W != 0 and
-non-zero strain at the point.
+(Heuristically (AXG_L) for some L corresponds to: there is no formal solution of E at an axis-type point with W != 0
+and non-zero strain at the point; this equivalence is not used.)
 
 **Theorem G.** Assume (AXG'_L) for some L. Let Gamma be an embedded closed curve, B a vacuum field near Gamma with
 B != 0 tangent to Gamma, and u a normalised witness of class C^2 near Gamma with u x B = 0 on Gamma. If W is not

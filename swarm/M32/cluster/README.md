@@ -6,7 +6,7 @@ assumed], then no vacuum field with a normalised witness has a closed elliptic a
 no (ii-a)/(ii-b). Normal form of the second jet (kappa = 1): five parameters (P, T, u11, u12, u21),
 
     Hess chi(0) = [[-P,-T,1],[-T,P,0],[1,0,0]],   grad u(0) = [[u11,u12,1],[u21,-u11,0],[-1,0,0]],
-    strain s1 = u11, s2 = (u12+u21)/2;  W(0) = c (T + u12);  stellarator-symmetric type: P = u11 = 0
+    strain s1 = u11, s2 = (u12+u21)/2;  W(0) = -4 (T + u12);  stellarator-symmetric type: P = u11 = 0
     ((h, g, s) of (AX): T = -h, u12 = h - g/2, u21 = 2s - h + g/2).
 
 Count (M32/NOTES.md Sec. 2): over a fixed second jet the system reduces to 9 unknowns; stage 9 gives 11 equations. Expected:

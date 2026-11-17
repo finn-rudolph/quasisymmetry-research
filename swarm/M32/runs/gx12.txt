@@ -1,0 +1,2 @@
+(h,g,s)=(1,6,1) p=32003: 21 odd coordinates: 7 eqs;(13 equations, 12 variables): unit ideal <=> (TR_9) on the slice; msrun: RSS 2096 MB above 2 GB: killed
+rc 143, 325 s, peak RSS 2096 MB: no output

@@ -13,7 +13,7 @@ Statements and proofs: `theorem.md`. Log: `NOTES.md`. Cluster jobs: `cluster/REA
 
 | Statement | Where | Check |
 |---|---|---|
-| **Axis lemma.** On an axis Gamma of a vacuum field with normalised witness (u = B/F0 on Gamma), in the Frenet frame, with Hess_perp chi = B0 [[-P,-T],[-T,P]], S_perp = [[s1,s2],[s2,-s1]]: (a) d_b u_n = -tau/B0; (b) kappa' = -B0 kappa s1; (c) (tau + B0 s2)' = 2 B0 (P s2 - T s1); (d) Hess_perp psi = [[-T-tau-2 B0 s2, P+B0 s1],[P+B0 s1, T-tau]], W = c (T - tau); (e) (P + B0 s1)' = -2 B0 s2 (T - tau); (f) (T + B0 s2)' = 2 B0 (P s2 - tau s1). Source: (B.grad) grad u = (u.grad) Hess chi + [Hess chi, grad u]. | theorem.md Lemmas 1, 2 | `x1_axis_check.py` (ALL OK): (a)-(f) exactly, mod p, on random GENERAL stage-4 jets with non-zero strain; identity of Lemma 1 symbolically |
+| **Axis lemma.** On an axis Gamma of a vacuum field with normalised witness (u = B/F0 on Gamma), in the Frenet frame, with Hess_perp chi = B0 [[-P,-T],[-T,P]], S_perp = [[s1,s2],[s2,-s1]]: (a) d_b u_n = -tau/B0; (b) kappa' = -B0 kappa s1; (c) (tau + B0 s2)' = 2 B0 (P s2 - T s1); (d) Hess_perp psi = [[-T-tau-2 B0 s2, P+B0 s1],[P+B0 s1, T-tau]], W = -4 F0^3 kappa^2 (T - tau); (e) (P + B0 s1)' = -2 B0 s2 (T - tau); (f) (T + B0 s2)' = 2 B0 (P s2 - tau s1). Source: (B.grad) grad u = (u.grad) Hess chi + [Hess chi, grad u]. | theorem.md Lemmas 1, 2 | `x1_axis_check.py` (ALL OK): (a)-(f) exactly, mod p, on random GENERAL stage-4 jets with non-zero strain; identity of Lemma 1 symbolically |
 | Zero strain on the axis => curvature and torsion constant (helix); closed => circle with det Hess_perp psi <= 0. P = s1 = 0 on an arc with W != 0 => S = 0 on the arc. | Cor. 3, 4 | from the lemma |
 | **Near-axis dictionary.** In Landreman-Sengupta first order: s1 = -kappa'/kappa, s2 = kappa^2 sigma'/(2 etabar^2), P = kappa'/kappa - nu sigma, T = tau + nu etabar^2/kappa^2; the symmetry of Hess_perp chi is the Riccati equation. At the crossing (k = 1): tau = g/2 - h, nu etabar^2 = -g/2, nu/etabar^2 = 2h - 2s - g/2, s = sigma'/(2 etabar^2); (E0) at x0 IS the Riccati equation. So **(AX)(i) <=> sigma'(x0) = 0 <=> the cross-section does not rotate against the Frenet frame at x0 (Mercier value of the torsion) <=> Hess_perp chi = (\|B\|/2)[J, Hess_perp psi] at x0.** The orchestrator's (*) is right, without a d/dtheta term. | Sec. 2 | `x1_axis_check.py` Part B (consistency with the lemma) |
 | **Re-centring lemma and mechanism.** The first-order translate of a stage-(L+1) jet is a tangent vector of the scheme of stage-L jets. Along the axis its second-jet part has d(P + u11)/dl = -2 s2 (T - tau) (= g s at the crossing). Hence: if the tangent space of the general stage-9 jets at an invariant stage-9 jet J_0 with g s != 0 lies in {dP + du11 = 0} [(TR_9) at J_0], then no stage-10 jet lies over J_0. (TR_9) on all invariant stage-9 jets over (h,g,s) => (AX)(i) at (h,g,s). | Lemma 5, Prop. 6, Cor. 7 | proofs by hand |
@@ -91,18 +91,28 @@ Reproduce the central items (repository root):
     swarm/M32/gx11_tr.sh 32003 "1,-2,3/2" "3,5,7"                                 # TR test on other slices
     swarm/sw run M32 swarm/M32/q2_stage9.py --L 9 && swarm/M32/msreal.sh swarm/M32/runs/q2_L9.ms   # 55 real stage-9 jets over Q
 
-## Appendix: the runs behind Section 3 (state of 17 Nov, 09:25; later lines of `runs/gx11.txt` supersede this list)
+## Appendix: the runs behind Section 3 (state of 17 Nov, 09:50)
 
-TR test, ideal (invariant stage-9 equations, det M), mod 32003 (`runs/gx11.txt`):
+TR test, ideal (invariant stage-9 equations, det M) (`runs/gx11.txt`; p = 32003 unless stated):
 
 | (h, g, s) | size of M | det M (terms, degree) | invariant stage-9 jets | ideal |
 |---|---|---|---|---|
 | (1, 6, 1) (elliptic; g = 6h) | 7 x 7 | 26304, 34 | 535 | [1] |
-| (1, -2, 3/2) (X29's second jet, excluded over Q at stage 10) | 6 x 6 | 26306, 34 | 536 | [1] |
-| (3, 5, 7) | 6 x 6 | 26306, 34 | 536 | [1] |
+| (1, -2, 3/2) (X29's second jet, excluded over Q at stage 10) | 6 x 6 | 26306, 34 | 536 | [1], also mod 65521 |
+| (3, 5, 7) | 6 x 6 | 26306, 34 | 536 | [1], also mod 65521 |
 | (2, -4, 1) | 6 x 6 | 26303, 34 | 536 | [1] |
 | (1, 2, -1) (hyperbolic; g = 2h, torsion 0) | 7 x 7 | 492936, 62 | 534 | [1] |
+| (5, -3, 1) | 6 x 6 | 559765, 41 | 536 | [1] |
+| (4, 1, -2) | 5 x 5 | 26305, 34 | 536 | [1] |
+| (2, 10, -1/2) | 6 x 6 | 26307, 34 | 536 | [1] |
+| (1/3, 7/5, 2/7) | 6 x 6 | 26307, 34 | 536 | [1] |
+| (-2, 3, -5) | 6 x 6 | 26307, 34 | 536 | [1] |
 | (0, 5, 2) (h = 0) | 12 x 12 after constant-pivot elimination | not computed (cofactor expansion too slow) | - | not decided by this script |
+
+(The size of M and of det M depends on which pivots are constants on the slice; the statement tested is the same.
+The determinant-free form "M w = 0, dP + du11 = 1 has no solution on the invariant jets" (`gx10_lin.py --ker`,
+`gx12_trker.sh`) exceeds 2 GB in msolve already at (1, 6, 1): not usable locally. Two more runs at 65521 could not start:
+the machine had less than 1 GB free.)
 
 Also at single F_p-rational invariant jets over (1, 6, 1), p = 17 and p = 19 (`gx9_recentre.py`): the full odd Jacobian
 (28 x 32) has rank 28 and its kernel has no component along dP, du11 or the odd coordinates of levels 3, 4.

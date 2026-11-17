@@ -1,5 +1,0 @@
-ring R = 65521,(),dp;
-ideal I =
-;
-option(redSB); ideal J = std(I); print("DIM"); dim(J); print("VDIM"); vdim(J); print("MULT"); mult(J); print("SIZE"); size(J);
-quit;

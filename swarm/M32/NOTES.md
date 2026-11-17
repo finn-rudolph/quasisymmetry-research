@@ -1,11 +1,14 @@
 # M32 NOTES
 
-**Status (17 Nov 09:00):** main results in `result.md` / `theorem.md`: (1) axis lemma + near-axis dictionary (proved,
-machine-checked); (2) the MECHANISM of (AX)(i): re-centring along the axis + linearised odd stage-9 system (TR_9);
-(inv, det M) = [1] on every slice tested, which re-proves (AX)(i) there from stage-9 data with an independent engine;
-(3) Theorem G: the general vacuum case (no stellarator symmetry) follows from one pointwise statement (AXG'_L) at axis
-points; evidence for (AXG'_9): finiteness on a slice + F_p-point statistics. Running: `gx11_tr.sh` (TR slices, output
-runs/gx11.txt), `gx6_langweil.sh` (runs/gx6.txt). (AX)(i), (ii-a) for all parameters: NOT proved.
+**Status (17 Nov 09:50, final for this session):** results in `result.md`, proofs in `theorem.md`, cluster jobs in
+`cluster/README.md` (ASK posted). (1) axis lemma + near-axis dictionary: proved, machine-checked. (2) Mechanism of
+(AX)(i): re-centring along the axis + linearised odd stage-9 system; (TR_9) => (AX)(i) (proved implication);
+(invariant stage-9 equations, det M) = [1] on 10 slices mod 32003 (2 also mod 65521), 25 s each, independent engine.
+(3) Theorem G: general vacuum case (no stellarator symmetry) from one pointwise statement (AXG'_L); evidence for
+(AXG'_9): finite fibre on a general slice, no F_p-point in 26 general fibres against ~1 per fibre on the symmetric
+type. NOT proved: (AX)(i), (ii-a) for all parameters; (AXG'). Nothing is running. All scripts are in this directory;
+`runs/` keeps only logs and small inputs (large intermediate files were deleted: regenerate with the commands in
+result.md).
 
 ## 1. Near-axis dictionary and the axis lemma (LEMMA; theorem.md Sec. 1-2; check `x1_axis_check.py`: ALL OK)
 
