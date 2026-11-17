@@ -1,0 +1,10 @@
+row bases: 624 equations (all Laplace rows included; exact ranks per level = #unknowns - (n+5); level 2: 13 - 5)
+float: |G| = 3.55e-15, DG is 680 x 706, singular values: s_680/s_1 = 7.1e-09, s_681/s_1 = 0.0e+00 (0 s)
+square block: cond 2.42e+08
+ball arithmetic: max |G(z0)| (scaled) <= [1.4444e-61 +/- 9.66e-67] (0 s)
+Krawczyk: ||I - Y DG(Z)||_inf <= [1.6406e-8 +/- 2.22e-13], max |K(Z) - z0| <= [1.6406e-48 +/- 2.33e-53], box radius 1.0e-40 (scaled units)
+KRAWCZYK TEST PASSED: a zero of G exists (and is unique) in the box (4 s)
+on the box: P = [0.12123322558329376317 +/- 3.21e-21], u11 = [-0.28296908886664341956 +/- 4.06e-21], T = [-0.65644655399129117857 +/- 2.41e-21], u12 = [2.0326827984437176170 +/- 1.06e-20], u21 = [-0.11272980928042916847 +/- 1.13e-22]
+on the box: W(0) = -8 T + 8 chi_012 = [-5.5049449778097057538 +/- 2.81e-20], s2 = (u12 + u21)/2 = [0.95997649458164422427 +/- 2.35e-22]
+nonzero on the box: P True, u11 True, W0 True
+on the box: det Hess_perp psi = -(T+u12)(T+u21) - (P+u11)^2 = [1.0324099000386373129 +/- 1.52e-21] : ELLIPTIC type (> 0)

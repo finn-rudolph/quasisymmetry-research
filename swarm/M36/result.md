@@ -13,7 +13,7 @@ Statements and proofs: `theorem.md`. Log: `NOTES.md`.
 
 | # | Statement | Level | Where |
 |---|---|---|---|
-| 1 | **A real stage-9 jet at an axis-type point (kappa = 1) with W(0) = -0.4566 != 0, strain s1 = u11 = -0.3824, s2 = 0.0872, and P = 0.4759 exists.** (AXG'_9) is false. | proved, computer-assisted: Krawczyk test in ball arithmetic (arb, 400 bits) on a square system whose zeros are stage-9 jets by guide Prop. 4.2; independent 60-digit check of all 765 defining equations | theorem.md Thm 4, Prop. 3; `cert9.py`, `runs/cert9_a.txt`, `runs/real_jet9_a.json`, `v2_verify_jet.py` |
+| 1 | **Real stage-9 jets at an axis-type point (kappa = 1) with strain and W(0) != 0 exist over second jets that are not of symmetric type:** jet A: (P, u11) = (0.4759, -0.3824), W(0) = -0.4566, det Hess_perp psi = -0.0042 (hyperbolic type); jet E: (P, u11) = (0.1212, -0.2830), W(0) = -5.505, s2 = 0.960, Hess_perp psi positive definite, det = 1.0324 (ELLIPTIC type). (AXG'_9) is false, also when restricted to elliptic second jets. | proved, computer-assisted: Krawczyk test in ball arithmetic (arb, 400 bits) on a square system whose zeros are stage-9 jets by guide Prop. 4.2; independent 58-digit check of all 765 defining equations | theorem.md Thm 4, 4', Prop. 3; `cert9.py`, `runs/cert9_a.txt`, `runs/cert9_ell.txt`, `runs/real_jet9_a.json`, `runs/real_jet9_ell.json`, `v2_verify_jet.py` |
 | 2 | Linearity in the high levels: with the 6-jet fixed, the stage-L equations (L <= 12) are linear in the coefficients of levels 7..L; "a 6-jet extends to stage L" is a linear consistency test | proved (two lines) | theorem.md Lemma 1 |
 | 3 | Why a second component had to be expected: with the half-turn parity the reduced system is 5 even + 6 odd equations in 8 even + 6 odd variables; the non-zero branches of the square odd system give a second 3-fold. The count 14 - 11 = 3 never singled out the invariant family | heuristic | theorem.md Sec. 2 |
 | 4 | Local structure: at 16 independently found real jets with (P, u11) != 0, S != 0, W0 != 0 the stage-9 variety in normal form is smooth of dimension 26 = 3 + 23 (23 affine directions of levels 7-9), the projection to the second jet has rank 3, and each jet is isolated over its second jet | numerical (float64, singular-value gaps 1e5..1e8) | `search9.py`, `ana9.py`, `runs/s9_seed2.npz` |
@@ -73,7 +73,7 @@ Statements and proofs: `theorem.md`. Log: `NOTES.md`.
 engine: `jetsys.py` (bilinear system from the definition), `v1_jetsys_check.py` (sympy check), `jetlib.py` (staged
 Gauss-Newton, charts, tangent spaces, walk);
 finding: `search9.py`, `ana9.py`, `refine.py` (mpmath, 70 digits), `v2_verify_jet.py` (independent check),
-`cert9.py` (Krawczyk certificate);
+`cert9.py` (Krawczyk certificate), `e7_elliptic.py` (jets over elliptic second jets from the samples);
 structure: `e1_fibre.py`, `e2_sample.py`, `e4_interp.py`, `mono.py`, `e5_defect.py`, `e3_stage10.py`;
 exact attempt: `gx7_export_sym.py`, `gx8_reduce_sym.py` (unmodified copies of M32's), `deg_look.py`;
 data: `runs/real_jet9_a.json`, `runs/cert9_a.txt`, `runs/s9_seed2.npz`, `runs/samp_A.npz`, `runs/defect_a.*`,
@@ -87,4 +87,5 @@ Reproduce (repository root):
     swarm/sw run M36 swarm/M36/refine.py swarm/M36/runs/s9_seed2.npz 1 swarm/M36/runs/real_jet9_a.json   # 70 digits
     swarm/sw run M36 swarm/M36/v2_verify_jet.py swarm/M36/runs/real_jet9_a.json # all equations <= 1.6e-59, W(0), S(0)
     swarm/sw run M36 swarm/M36/cert9.py swarm/M36/runs/real_jet9_a.json         # KRAWCZYK TEST PASSED (10 s)
+    swarm/sw run M36 swarm/M36/cert9.py swarm/M36/runs/real_jet9_ell.json       # the same for the elliptic-type jet
     swarm/sw run M36 swarm/M36/e5_defect.py swarm/M36/runs/s9_seed2.npz --steps 12   # stage-10 defect on Y' (15 min)

@@ -3,8 +3,9 @@
 **Status (17 Nov, about 12:10 workstation time): the brief's question is answered at stage 9.** Results in
 `result.md`, statements and proofs in `theorem.md`.
 (1) PROVED (computer-assisted, Krawczyk test in ball arithmetic, `cert9.py`; uses guide Prop. 4.2): a real stage-9 jet
-at an axis-type point with W(0) = -0.4566, strain s1 = -0.3824 and P = 0.4759 exists; so (AXG'_9) is FALSE and M32's
-Theorem G needs a statement at stage >= 10, naturally (AXG_10).
+at an axis-type point with W(0) = -0.4566, strain s1 = -0.3824 and P = 0.4759 exists (hyperbolic type), and one of
+ELLIPTIC type (Hess_perp psi positive definite, det 1.0324; P = 0.1212, u11 = -0.2830, W(0) = -5.505); so (AXG'_9) is
+FALSE, also for elliptic second jets, and M32's Theorem G needs a statement at stage >= 10, naturally (AXG_10).
 (2) NUMERICAL: the stage-9 variety has a second real 3-dimensional family Y' (besides the invariant family Y_inv):
 smooth of dimension 26 = 3 + 23 in normal form, image V' in the parameter 5-space 3-dimensional, of high degree, many
 sheets over (T, u12, u21); Y' meets {P = u11 = 0} in a curve of non-invariant jets, crosses {W0 = 0} and reaches
@@ -170,3 +171,12 @@ search, `runs/s10_seed3.txt` trial 1: P = 0, T = -u12 = 0.0112, u11 = 0.352, nul
 NOT tend to 0 at W0 = 0: the walk of start 16 crosses W0 = 0 with strain (0.076, -0.060) and rho_10 = 4.7e-7 at
 |W0| = 3e-5, like its neighbours at |W0| ~ 1e-3; (iii) rho_10 correlates with the size of the strain (Spearman 0.5)
 and vanishes where the walk reached S(0) = 0. theorem.md C4 and result.md item 7 are corrected.
+
+## 10. Elliptic type (12:30)
+
+- All 16 jets of `s9_seed2` are of hyperbolic type (det Hess_perp psi < 0); of the 224 samples of `samp_A`, 37 are
+  elliptic. `e7_elliptic.py` rebuilds full jets from stored samples (second jet held fixed, levels <= 5 from the file,
+  levels 6-9 by least squares + Gauss-Newton): `runs/ell.npz` (2 jets, det Q = 1.03, 0.97).
+- `refine.py` -> `runs/real_jet9_ell.json` (residual 2.5e-61), `v2_verify_jet.py` (now also prints Hess_perp psi(0)
+  from grad psi = B x u): positive definite, det 1.0324; `cert9.py`: KRAWCZYK TEST PASSED (`runs/cert9_ell.txt`).
+  theorem.md Theorem 4'.

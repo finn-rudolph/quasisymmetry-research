@@ -97,7 +97,28 @@ Independent numerical evidence, not used in the proof: at the stored point ALL 7
 W(0) = det(grad F, grad G, B) directly: -0.456626625918 = -4 (T + u12)), and Newton in 70 digits converges on all
 equations (`refine.py`, final residual 9e-67).
 
-What the theorem does not say: nothing about stage 10, nothing about fields.
+**Theorem 4' (the same over a second jet of elliptic type; computer-assisted as Theorem 4).** There is a real stage-9
+jet in normal form at an axis-type point with
+
+    P = 0.12123322558329376317...,  T = -0.65644655399129117857...,  u11 = -0.28296908886664341956...,
+    u12 = 2.0326827984437176170...,  u21 = -0.11272980928...,   W(0) = -5.5049449778097057538...,
+    s2 = 0.95997649458164422427...,   Hess_perp psi(0) = [[-T - u21, P + u11], [P + u11, T + u12]] positive definite,
+    det Hess_perp psi(0) = 1.0324099000386373129... > 0.
+
+So (AXG'_9) fails also when restricted to second jets with det Hess_perp psi > 0 (the type of an elliptic axis):
+adding ellipticity to the hypothesis does not rescue stage 9.
+
+Proof. As for Theorem 4, with `runs/real_jet9_ell.json`: `cert9.py` gives |G(z0)| <= 1.5e-61,
+||I - Y DG(Z)||_inf <= 1.7e-8, |K(Z) - z0| <= 1.7e-48 < 1e-40 (`runs/cert9_ell.txt`); the enclosures of P, u11, W(0) and
+of det Hess_perp psi = -(T + u12)(T + u21) - (P + u11)^2 (M32, Lemma 2 (d), with tau = -u12, s1 = u11,
+s2 = (u12 + u21)/2) exclude 0. `v2_verify_jet.py` on the stored point: all equations <= 2.2e-58, and Hess_perp psi(0)
+computed directly from grad psi = B x u equals [[0.7692, -0.1617], [-0.1617, 1.3762]].  QED
+
+(The jet of Theorem 4 has det Hess_perp psi = -0.0042: hyperbolic type. Of 224 sampled real points of Y', 37 are of
+elliptic type; M37 made the same observation on these samples. The elliptic jet was obtained from a sample of
+`runs/samp_A.npz` by `e7_elliptic.py`.)
+
+What the theorems do not say: nothing about stage 10, nothing about fields.
 
 ## 5. The component Y' through that jet (CLAIMS, numerical)
 

@@ -74,6 +74,14 @@ print('grad u(0)   =', [[ns(v) for v in row] for row in Du])
 print('second jet: P = %s, T = %s, u11 = %s, u12 = %s, u21 = %s' % (ns(H[1][1]), ns(-H[0][1]), ns(Du[0][0]), ns(Du[0][1]), ns(Du[1][0])))
 print('W(0) = det(grad F, grad G, B) = %s   [-4 (T + u12) = %s]' % (ns(W0), ns(-4 * (-H[0][1] + Du[0][1]))))
 print('strain S(0): s1 = S_xx = %s, s2 = S_xy = %s, |S B| = %s' % (ns(Sm[0][0]), ns(Sm[0][1]), mp.nstr(mp.norm(mp.matrix(Sm) * mp.matrix(B0)), 3)))
+# Hess_perp psi at the point, from grad psi = B x u (first derivatives of the cross product at 0)
+cr = [addp(mul(B[1], u[2], 1), mul(B[2], u[1], 1), sign=[1, -1]), addp(mul(B[2], u[0], 1), mul(B[0], u[2], 1), sign=[1, -1]),
+      addp(mul(B[0], u[1], 1), mul(B[1], u[0], 1), sign=[1, -1])]
+Hp = [[at0(diff(cr[i], j)) for j in range(2)] for i in range(2)]
+detQ = Hp[0][0] * Hp[1][1] - Hp[0][1] * Hp[1][0]
+print('Hess_perp psi(0) = %s, det = %s  [-(T+u12)(T+u21) - (P+u11)^2 = %s]: %s type'
+      % ([[ns(v) for v in row] for row in Hp], ns(detQ), ns(-(-H[0][1] + Du[0][1]) * (-H[0][1] + Du[1][0]) - (H[1][1] + Du[0][0]) ** 2),
+         'ELLIPTIC' if detQ > 0 else 'hyperbolic'))
 # sigma-oddness (half-turn about e_x): size of the part that vanishes on invariant jets
 odd = max([abs(c) for m, c in chi.items() if (m[1] + m[2]) % 2 == 0] + [abs(c) for m, c in u[0].items() if (m[1] + m[2]) % 2 == 0]
           + [abs(c) for k in (1, 2) for m, c in u[k].items() if (m[1] + m[2]) % 2 == 1])

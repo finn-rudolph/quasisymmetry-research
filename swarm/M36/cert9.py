@@ -247,3 +247,5 @@ W0 = -8 * T + 8 * Xbox[S.ic[(0, 1, 2)]]
 print('on the box: P = %s, u11 = %s, T = %s, u12 = %s, u21 = %s' % (P.str(20), u11.str(20), T.str(20), u12.str(20), u21.str(20)))
 print('on the box: W(0) = -8 T + 8 chi_012 = %s, s2 = (u12 + u21)/2 = %s' % (W0.str(20), ((u12 + u21) / 2).str(20)))
 print('nonzero on the box: P %s, u11 %s, W0 %s' % (bool(abs(P) > 0), bool(abs(u11) > 0), bool(abs(W0) > 0)))
+detQ = -(T + u12) * (T + u21) - (P + u11) ** 2
+print('on the box: det Hess_perp psi = -(T+u12)(T+u21) - (P+u11)^2 = %s : %s' % (detQ.str(20), 'ELLIPTIC type (> 0)' if detQ > 0 else ('hyperbolic type (< 0)' if detQ < 0 else 'sign undecided')))
