@@ -1,5 +1,6 @@
 """M38 t7: diagnose 'nostep' terminations of VP-LM: line scan of the reduced objective along the last LM direction,
 rank / smallest singular values of the linear block.  Usage: sw run M38 t7_nostep.py [seed] [nmax]"""
+import gen  # noqa: sets one BLAS thread before numpy is imported
 import sys, time
 import numpy as np
 from gen import Gen

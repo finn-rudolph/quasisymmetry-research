@@ -1,5 +1,6 @@
 """M38 t3: first look at stage 10: from random stage-9 jets (staged), least-squares c_9, then plain LM on q_4..q_10.
 Usage: sw run M38 t3_stage10.py [nstart] [seed] [maxit]"""
+import gen  # noqa: sets one BLAS thread before numpy is imported
 import sys, time
 import numpy as np
 from gen import Gen

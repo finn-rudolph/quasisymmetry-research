@@ -6,6 +6,7 @@
      (2244.73059 for X3's centre, 3.3557324e-6 for X12's centre: swarm/X13/result.md).
 Usage: sw run M38 v2_known_jets.py
 """
+import gen  # noqa: sets one BLAS thread before numpy is imported
 import sys, os, json
 import numpy as np
 from gen import Gen

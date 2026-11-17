@@ -1,4 +1,5 @@
 """M38 t6: direct (unstaged) VP-LM starts: iterations, evaluations, time.  Usage: sw run M38 t6_direct.py [beta] [gamma] [n]"""
+import gen  # noqa: sets one BLAS thread before numpy is imported
 import sys, time
 import numpy as np
 from gen import Gen

@@ -1,5 +1,6 @@
 """M38 t4: VP-LM at stage 10 from random stage-9 jets, scale-invariant residuals.
 Usage: sw run M38 t4_vp.py [nstart] [seed] [maxit] [beta] [gamma]"""
+import gen  # noqa: sets one BLAS thread before numpy is imported
 import sys, time
 import numpy as np
 from gen import Gen

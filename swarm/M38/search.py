@@ -46,8 +46,8 @@ def worker(args):
             p = np.concatenate([p2] + [sv0.rand_c(rng, n, amp) for n in range(3, min(6, a.Lq))]
                                + [np.zeros(G.npar(a.Lq - 1) - G.npar(min(5, a.Lq - 1)), dtype=G.dt)])
         a0 = abs(p[0])
-        if a0 > 1.2:
-            X, _ = G.build(p); G.set_chart(float(a0)); p = G.params_of(X, a.Lq - 1)
+        if a0 > 1.2 or a.cplx:
+            X, _ = G.build(p); G.set_chart(complex(p[0]) if a.cplx else float(a0)); p = G.params_of(X, a.Lq - 1)
         status = 'maxit'; it = 0; f = np.inf; f0 = None; mu = None; grel = np.inf; smin = 0.0
         try:
             for b in range(max(1, a.maxit // a.block)):
@@ -58,7 +58,10 @@ def worker(args):
                 if status != 'maxit':
                     break
                 an = abs(p[0]); ar = G.aref if G.aref is not None else 0.7
-                if an > 1.5 * ar or an < ar / 1.5:
+                if a.cplx:
+                    if abs(p[0] - ar) > 0.4 * abs(ar):
+                        X, _ = G.build(p); G.set_chart(complex(p[0])); p = G.params_of(X, a.Lq - 1); mu = None
+                elif an > 1.5 * ar or an < ar / 1.5:
                     X, _ = G.build(p)
                     G.set_chart(float(an) if an > 1.2 else None)
                     p = G.params_of(X, a.Lq - 1); mu = None
@@ -74,7 +77,7 @@ def worker(args):
         qn = [float(np.linalg.norm(sv0.w[n] * q[n - 4])) for n in range(4, a.Lq + 1)]
         rows.append(dict(status=status, f=f, f0=f0, it=it, t=time.time() - t0, a=inv['a'], G0=inv['G0'], W0=inv['W0'],
                          H=inv['hnorm'], Q=abs(inv['Q']), grel=grel, smin=smin, dstar=dstar, x5=X[low], s=inv['s'], t_=inv['t'], om=inv['om'], H13=inv['H13'], H23=inv['H23'],
-                         pmax=float(np.abs(p).max()), aref=(G.aref if G.aref is not None else 0.0), p=p, qn=qn, hs=hs, amp=amp, wid=wid, k=k))
+                         pmax=float(np.abs(p).max()), aref=(abs(G.aref) if G.aref is not None else 0.0), p=p, qn=qn, hs=hs, amp=amp, wid=wid, k=k))
         if a.chunk and a.out and len(rows) >= a.chunk:
             save(a.out.replace('.npz', '_w%d_%03d.npz' % (wid, nchunk)), rows, a); rows = []; nchunk += 1
         if a.verbose:

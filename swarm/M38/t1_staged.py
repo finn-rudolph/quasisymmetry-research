@@ -1,6 +1,7 @@
 """M38 t1: staged solves to stage Ls from random starts; counts (nullity at each stage vs dim Z_n - 5); check of the
 final jet with M36's JetSys.residual (all equations of levels <= Ls).
 Usage: sw run M38 t1_staged.py [Ls] [nstart] [seed] [maxit] [vp 0/1]"""
+import gen  # noqa: sets one BLAS thread before numpy is imported
 import sys, time
 import numpy as np
 from gen import Gen

@@ -5,6 +5,7 @@
  (3) timing.
 Usage: swarm/sw run M38 swarm/M38/v1_engine_check.py [L]
 """
+import gen  # noqa: sets one BLAS thread before numpy is imported
 import sys, time
 import numpy as np
 from gen import Gen

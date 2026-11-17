@@ -1,5 +1,6 @@
 """M38 t5: long VP-LM runs at stage 10 (scale-invariant residuals) with checkpoints: does the defect plateau, and where
 do the invariants go?   Usage: sw run M38 t5_long.py [nstart] [seed] [nblock] [blocklen] [beta] [gamma] [qr 0/1]"""
+import gen  # noqa: sets one BLAS thread before numpy is imported
 import sys, time
 import numpy as np
 from gen import Gen

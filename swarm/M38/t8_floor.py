@@ -1,5 +1,6 @@
 """M38 t8: anatomy of a valley-floor point: per-level residuals, singular values of the reduced Jacobian, invariants.
 Usage: sw run M38 t8_floor.py [seed] [index of start] [maxit]"""
+import gen  # noqa: sets one BLAS thread before numpy is imported
 import sys, time
 import numpy as np
 from gen import Gen
