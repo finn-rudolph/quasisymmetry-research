@@ -46,3 +46,18 @@ complex; classification of limits by (residual, a, G0, W0, |c|); deflation of {G
   With this normalisation VP-LM converges to INTERIOR local minima (first ones: f^ = 1e-6 .. 3e-5).
 - `search.py`: multistart driver (4 single-thread workers; numpy must see OMP_NUM_THREADS=1 BEFORE import, otherwise the
   workers oversubscribe and hang).
+- 13:45 CONTROL (no walls, beta = gamma = 0, `runs/ctl00_a.*`, 40 starts): 2 runs converge to ZEROS (f^ 5e-12, 9e-12) with
+  W0 = -5e-6, -2e-5, G0 = 4.05, 3.71, |S| = 1: the known rank-one family W = 0 with strain. So the search finds stage-10
+  jets with strain where they exist (positive control). All other runs: positive values.
+- 14:00 `vp.py` rewritten: Tikhonov filter (continuous reduced residual), geodesic acceleration, larger initial damping
+  (no more blow-up at the first step); 'nostep' with |J^T F|/(|J||F|) < 1e-5 counts as a local minimum.
+- 14:05 anatomy of one interior local minimum (`t8_floor.py 3 9`): f^ = 2.7e-5 at a = 1.02, G0 = -1.50, W0 = -1.79, |H| = 1.48,
+  |Q| = 0.62, gradient 1e-7 (relative): a genuine local minimum. The reduced Jacobian (39 effective conditions, 34
+  parameters) has singular values 10 .. 1.5e-5 with NO gap (sloppy): the residual at the minimum is of the size of the
+  smallest singular values, so "f^ = 1e-5" is an O(1) miss in parameter space, not a near solution. The minimiser is not
+  on Z_9 (all levels 4..10 carry residual of similar size).
+- Boundary strata of the scale-invariant picture (limits where the problem degenerates; a jet of a solution germ at a
+  generic point of U with S(0) != 0 is in the interior): T1 = |H|/|S| -> 0 (uniform field; with a |H| = O(1), a -> oo,
+  this is class (a), C = u.B -> 0, at leading order), T2 = |S|/|H| -> 0 (symmetric jets; rigid near regular ones by X15,
+  but X17's exceptional symmetric data are boundary zeros), T3 = W0 -> 0 (rank one; genuine stage-10 zeros with strain),
+  T4 = G0 -> 0 (a -> 0 axis type, or H13 -> 0: M18's stage-10 jets).
