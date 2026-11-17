@@ -82,3 +82,19 @@ But if the x-top forms (weighted) of the core polys at p0 have no common non-tri
 closure has empty fibre over p0, and by properness of the projection E lies in a proper Zariski-closed set avoiding p0:
 generic validity (an open dense set of parameters) would follow from ONE exact slice + one top-form computation.
 Needs: the symbolic core (to know the generic top degrees), a weight vector for which the top forms are non-degenerate.
+
+## Log (continued)
+- 09:05 Properness test for the (i) core (`proper_i.py`, `proper_search.py`): with x = (a2, nr2, ni2, nr3, ni3) the top
+  forms are pure powers of nr2 for the standard and the dilation weights, and NO weight vector in {1..4}^5 gives top
+  forms with only the trivial zero (mod 32003 dimension test at (1,6,1)). So a single weighted projective closure does
+  not show properness; a toric / tropical analysis would be needed (not done). Reason for the nr2 powers: the stage-5
+  condition is (16h+g+8s) s1 + 8 s a2 - 32 nr2^2 + (16h+2g+16s) ni2 + ... = 0 (no ni2^2).
+- 09:12 Slice (1,6,1) of (i) with the core (`core_ms.py`, msolve with coefficients reduced): stage <= 9: vdim 535 (as M32),
+  all stages: [1] mod 65521 and in char 0, 0.1 s each. HC.jl (`hc_i_slice.jl`): polyhedral start 2080 paths, finds only
+  396 of the 535 (solutions of norm up to 1e6: badly scaled in these coordinates): for these systems exact slices are
+  cheaper and more reliable than homotopy continuation. Mixed volumes of the square subsystems of the stage-9 core:
+  332..838, none equal to 535 (`hc_mv.jl`): the BKK bound is not attained, no cheap properness from Bernstein.
+- 09:20 Line (h, g, s) = (1, 6, tau) of (i), core with one parameter: 20 polys of 247..4022 terms in 6 variables
+  (`core_line.py`); msolve -e 5 (elimination order) exceeded 2.3 GB after 4 min (stopped); Rabinowitsch form running.
+- 09:25 Line D of (ii-b): Singular liftstd over Q(h0) on the minimal subset {E1, E2, F3, F4, F5} + (1 - tt s1), two
+  variable orders, in the background on cores 4, 5 (`lineD_lift.py`, runs/lineD_{A,B}.out; up to 3.9 h, 3 GB cap).
