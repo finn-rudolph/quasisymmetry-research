@@ -1,0 +1,195 @@
+"""M38 solve: Levenberg-Marquardt / Gauss-Newton on the conditions q_4..q_Lq in kernel coordinates (gen.Gen).
+
+Solver(G).fun(p, Lq)        weighted conditions F and Jacobian (parameters through level Lq-1)
+Solver.lm(p, Lq, ...)       LM with Marquardt scaling (SVD of the scaled Jacobian); works for under- and overdetermined F
+Solver.staged(rng, ...)     random second jet, then stages 4..Lstage one after the other (new random kernel coordinates
+                            at each level), as M36's staged Gauss-Newton but in kernel coordinates
+"""
+import numpy as np
+from gen import Gen
+
+
+class Solver:
+    def __init__(self, G, wpow=3.0, walls=None):
+        self.G = G
+        self.walls = dict(walls or {})
+        # weights: Bombieri norm of [Phi]_(n-4), divided by n^wpow (the conditions carry three derivatives)
+        self.w = {n: G.bw[n] / n ** wpow for n in range(4, G.L + 1)}
+
+    def fun(self, p, Lq, jac=True):
+        G = self.G
+        if jac:
+            X, q, D, dq = G.build(p, Lc=Lq - 1, jac=True, Lq=Lq)
+            F = np.concatenate([self.w[n] * q[n - 4] for n in range(4, Lq + 1)])
+            J = np.vstack([self.w[n][:, None] * dq[n - 4] for n in range(4, Lq + 1)])
+            if self.walls:
+                eta, deta = self.wall(X, D)
+                J = eta * J + np.outer(F, deta)
+                F = eta * F
+            return F, J, X
+        X, q = G.build(p, Lc=Lq - 1, Lq=Lq)
+        F = np.concatenate([self.w[n] * q[n - 4] for n in range(4, Lq + 1)])
+        if self.walls:
+            F = self.wall(X)[0] * F
+        return F, None, X
+
+    # ------------------------------------------------------------------ walls (deflation of the degenerate loci)
+    def _w0(self, v):
+        # v = (c200, c020, c002, c110, c101, c011, chi_xzz/2, chi_yzz/2) -> W0 = F_x G_y - F_y G_x
+        H11, H22, H33, H12, H13, H23 = 2 * v[0], 2 * v[1], 2 * v[2], v[3], v[4], v[5]
+        Gx = 4 * (H11 * H13 + H12 * H23 + H13 * H33) + 4 * v[6]
+        Gy = 4 * (H12 * H13 + H22 * H23 + H23 * H33) + 4 * v[7]
+        return 2 * H13 * Gy - 2 * H23 * Gx
+
+    def wall(self, X, D=None):
+        """eta = prod sqrt(1 + (x_min/x)^4) over the walls W0, G0 [and sqrt(1 + (|H|/h_max)^4)]; with D also d eta/dp"""
+        G = self.G; wl = self.walls
+        if not hasattr(self, '_widx'):
+            i2 = G.i2
+            self._widx = np.array([i2['c200'], i2['c020'], i2['c002'], i2['c110'], i2['c101'], i2['c011'], G.ic[(1, 0, 2)], G.ic[(0, 1, 2)]])
+        v = X[self._widx]
+        W0 = self._w0(v)
+        G0 = 4 * v[2]
+        terms = []          # (value x, gradient of x wrt v, x_min, sign)  factor sqrt(1 + (x_min/x)^4)
+        eta = 1.0; dlog = np.zeros(8, dtype=X.dtype)
+        if 'w' in wl:
+            r = (wl['w'] / W0) ** 4
+            eta *= np.sqrt(1 + r)
+            if D is not None:
+                gW = np.zeros(8, dtype=X.dtype)
+                for j in range(8):
+                    h = 1e-6 * max(1.0, abs(v[j]))
+                    vp = v.copy(); vp[j] += h; vm = v.copy(); vm[j] -= h
+                    gW[j] = (self._w0(vp) - self._w0(vm)) / (2 * h)
+                dlog += -2 * r / (1 + r) / W0 * gW
+        if 'g' in wl:
+            r = (wl['g'] / G0) ** 4
+            eta *= np.sqrt(1 + r)
+            if D is not None:
+                gG = np.zeros(8, dtype=X.dtype); gG[2] = 4
+                dlog += -2 * r / (1 + r) / G0 * gG
+        if 'h' in wl:
+            h2 = 4 * v[0] ** 2 + 4 * v[1] ** 2 + 4 * v[2] ** 2 + 2 * v[3] ** 2 + 2 * v[4] ** 2 + 2 * v[5] ** 2
+            r = (h2 / wl['h'] ** 2) ** 2
+            eta *= np.sqrt(1 + r)
+            if D is not None:
+                gh = np.array([8 * v[0], 8 * v[1], 8 * v[2], 4 * v[3], 4 * v[4], 4 * v[5], 0, 0], dtype=X.dtype)
+                dlog += r / (1 + r) / h2 * gh
+        if D is None:
+            return eta, None
+        return eta, eta * (dlog @ D[self._widx])
+
+    def lm(self, p, Lq, maxit=200, ftol=1e-11, mu0=1e-3, stall=25, stall_tol=1e-4, pmax=1e5, amin=1e-5, verbose=False):
+        """returns dict(p, f, it, status, X); status in zero / locmin / stall / maxit / blowup"""
+        G = self.G
+        p = np.array(p, dtype=G.dt)
+        F, J, X = self.fun(p, Lq)
+        f = np.linalg.norm(F)
+        dsc = np.zeros(len(p))
+        mu = None; nu = 2.0
+        hist = [f]
+        status = 'maxit'
+        it = 0
+        for it in range(1, maxit + 1):
+            if f < ftol:
+                status = 'zero'; break
+            cn = np.linalg.norm(J, axis=0)
+            dsc = np.maximum(dsc, np.maximum(cn, 1e-8 * cn.max()))
+            Js = J / dsc
+            U, sv, Vh = np.linalg.svd(Js, full_matrices=False)
+            g = U.conj().T @ F
+            if mu is None:
+                mu = mu0 * sv[0] ** 2
+            grad = np.linalg.norm(sv * g)
+            if grad < 1e-13 * max(1.0, f) * sv[0]:
+                status = 'locmin'; break
+            ok = False
+            for _ in range(40):
+                d = -(Vh.conj().T @ (sv / (sv ** 2 + mu) * g)) / dsc
+                pn = p + d
+                if abs(pn[0]) < amin or not np.all(np.isfinite(pn)):
+                    mu *= nu; nu *= 2; continue
+                try:
+                    Fn, _, Xn = self.fun(pn, Lq, jac=False)
+                except Exception:
+                    mu *= nu; nu *= 2; continue
+                fn = np.linalg.norm(Fn)
+                pred = f ** 2 - np.linalg.norm(F + J @ d) ** 2
+                rho = (f ** 2 - fn ** 2) / max(pred, 1e-300)
+                if np.isfinite(fn) and fn < f and rho > 1e-4:
+                    ok = True
+                    mu = mu * max(1.0 / 3.0, 1 - (2 * rho - 1) ** 3); nu = 2.0
+                    break
+                mu *= nu; nu *= 2
+            if not ok:
+                status = 'locmin'; break
+            p = pn
+            F, J, X = self.fun(p, Lq)
+            f = np.linalg.norm(F)
+            hist.append(f)
+            if verbose:
+                print('   it %3d f %.3e mu %.1e |d| %.1e' % (it, f, mu, np.linalg.norm(d)))
+            if np.abs(p).max() > pmax:
+                status = 'blowup'; break
+            if len(hist) > stall and hist[-1] > (1 - stall_tol) * hist[-1 - stall]:
+                status = 'stall'; break
+        if f < ftol:
+            status = 'zero'
+        return dict(p=p, f=f, it=it, status=status, X=X, F=F, J=J)
+
+    # ------------------------------------------------------------------ starts
+    def random_p2(self, rng, hs=1.0, alog=0.7):
+        G = self.G
+        r = (lambda: rng.normal() + 1j * rng.normal()) if G.cplx else rng.normal
+        a = np.exp(alog * rng.normal()) * (np.exp(1j * rng.uniform(-np.pi, np.pi)) if G.cplx else 1.0)
+        if G.unit:
+            th = rng.uniform(0, 2 * np.pi) + (1j * rng.normal() * 0.5 if G.cplx else 0.0)
+            return np.array([a, hs * r(), hs * r(), hs * r(), hs * r(), th, hs * r()], dtype=G.dt)
+        return np.array([a, hs * r(), hs * r(), hs * r(), hs * r(), r(), r(), hs * r()], dtype=G.dt)
+
+    def rand_c(self, rng, n, amp):
+        G = self.G
+        z = rng.normal(size=n + 5)
+        if G.cplx:
+            z = z + 1j * rng.normal(size=n + 5)
+        return z * amp ** (n - 2)
+
+    def staged(self, rng, Lstage, amp=0.5, hs=1.0, alog=0.7, p2=None, maxit=80, tol=1e-10, verbose=False, vp=True):
+        """stage-Lstage jet from a random start: returns (p through level Lstage-1, f, log, ok)"""
+        G = self.G
+        if p2 is None:
+            p2 = self.random_p2(rng, hs, alog)
+        p = np.concatenate([p2, self.rand_c(rng, 3, amp)])
+        log = []
+        for n in range(4, Lstage + 1):
+            r = self.lm(p, n, maxit=maxit, ftol=tol)
+            p = r['p']
+            log.append('%d:%.0e/%d%s' % (n, r['f'], r['it'], '' if r['status'] == 'zero' else '(' + r['status'] + ')'))
+            if r['status'] != 'zero':
+                return p, r['f'], ' '.join(log), False
+            if n < Lstage:
+                if vp == 1:
+                    p = self.append_level(p, n, rng, amp)
+                elif vp == 2:
+                    p = np.concatenate([p, 0.05 * self.rand_c(rng, n, amp)])
+                else:
+                    p = np.concatenate([p, self.rand_c(rng, n, amp)])
+        return p, r['f'], ' '.join(log), True
+
+    def append_level(self, p, n, rng=None, amp=None, rcond=1e-3):
+        """p through level n-1 -> p through level n: the new kernel coordinates c_n are the least-squares solution of the
+        level-(n+1) conditions (affine in c_n) plus, if amp, a random element of the directions that do not enter them"""
+        G = self.G
+        p0 = np.concatenate([p, np.zeros(n + 5, dtype=G.dt)])
+        F, J, _ = self.fun(p0, n + 1)
+        m = G.C[n + 1].shape[0]
+        Jc = J[-m:, -(n + 5):]; Fc = F[-m:]
+        U, s, Vh = np.linalg.svd(Jc, full_matrices=True)
+        rk = int((s > rcond * s[0]).sum())
+        c = -(Vh[:rk].conj().T @ ((U[:, :rk].conj().T @ Fc) / s[:rk]))
+        if amp and rng is not None:
+            K = Vh[rk:].conj().T
+            z = rng.normal(size=K.shape[1]) + (1j * rng.normal(size=K.shape[1]) if G.cplx else 0)
+            c = c + K @ z * amp ** (n - 2)
+        p0[-(n + 5):] = c
+        return p0

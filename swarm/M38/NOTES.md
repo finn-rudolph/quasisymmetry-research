@@ -25,3 +25,14 @@ Search: staged Gauss-Newton / LM in these 84 parameters (10 ms per iteration exp
 complex; classification of limits by (residual, a, G0, W0, |c|); deflation of {G0 = 0}, {W0 = 0}.
 
 ## 2. Log
+- 13:35 `gen.py` (engine), `v1_engine_check.py`: OK. Structural pivots valid (rank A_n = #piv for n = 3..10); QR charts keep
+  cond M_n <= 4e5 up to a = 20 (structural chart only for a < 1.5). On random parameters M36's JetSys residual vanishes on
+  all pivot rows (1e-11), derivative dX/dp, dq/dp exact (FD 1e-9). ONE BLAS thread: build + Jacobian 6 ms (4 threads: 50 ms).
+- 13:50 `solve.py`, `t1_staged.py`: staged LM to stage 9 in ~1-2 s; at the stage-9 jets found: all 765 equations of M36's
+  JetSys vanish (1e-10 at |p| ~ 1e3), rank of d(q_4..q_9)/dp = 56 of 56, dim = 28 = dim Z_9 - 5 (guide's table). W0 of the
+  jets found: -13 .. 19 (generic). About half of the random starts reach stage 9 within 500 iterations.
+- 14:00 `t3_stage10.py`: at stage-9 jets the 84 x 84 Jacobian of the stage-10 system has exactly 5 zero singular values
+  (level-9 junk; M16's count). PLAIN LM at stage 10 (|S(0)| = 1) drifts to the UNIFORM-FIELD limit H -> 0 (so W0 ~ H^3 -> 0,
+  G0 -> 0): there chi = z, u = (psi_y, -psi_x, 1) is an exact solution family with arbitrary strain, and the residual
+  decays trivially. This sink (T1), the rank-one family W = 0 (T3), G0 = 0 (T4) must be walled off: deflation factors
+  sqrt(1 + (w_min/W0)^4) etc. on the residual; a near-miss map is then f_min as a function of the wall position.
