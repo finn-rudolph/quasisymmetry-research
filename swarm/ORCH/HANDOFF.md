@@ -73,6 +73,10 @@ context). Before 17 Nov: none running.
 17 Nov ~10:15: M32 ended (referee running); M36 launched in its place (general vacuum case: components of M32's
 stage-9 axis-type variety; cores 6-9). M35 PAUSED until its cluster jobs (29430051-58) report; resume it with the results.
 Lane cluster jobs queued during maintenance: M34 29430035-40, M32 29430041-49, M35 29430051-58 (JOBS.md).
+17 Nov ~13:20: M36, M37 ended and refereed ((AXG'_9) false; Theorem G needs L >= 10; Theorem G*); M38 launched (real
+stage-10 search at generic points of U, cores 6-9; user's choice; 4th slot left empty by the user). 17 Nov ~15:35: M38
+ended (no zero found, numerical; referee running); its cluster search MS10a/b/u/w (29456727-30) queued. Running now:
+none; M35 paused. Three slots free: ask the user before launching.
 Planned (agreed with the user 17 Nov 08:10, amended 08:20): launch a dedicated algebraic-geometry lane M36 only
 AFTER one of the four lanes has ended (4-lane cap), using M31's / M32's findings so far, with ONE concrete question neither lane covers (normal cone of the (AX) variety along the
 symmetric component, tropical weights / contracting C*-action, components of the stage-9 variety at an axis-type point,
@@ -184,7 +188,10 @@ reality; curves that exist without symmetry, where M28 found the obvious ones le
 ## 8. Pending orchestrator tasks
 
 - After maintenance (17 Nov 21:00): watch the (AX) jobs start; act on (AX) results (section 5).
-- Referee round-7 lanes as they end (M31, M32, M34 done 17 Nov); M36, M37 running, M35 paused, 4th slot left empty by the user.
+- Referee round-7 lanes as they end (M31, M32, M34, M36, M37 done 17 Nov; M38 referee running); M35 paused. Lanes
+  running: none; ask the user before filling the free slots.
+- M38's cluster search MS10a/b/u/w (29456727-30): when each ends, run the analysis in `swarm/M38/cluster/README.md`
+  (zeros, ana2.py, rho.py, ana.py --top 20); any `zero` with W0, G0 != 0 is a candidate: refine10.py, then certify.
 - When M31's LD (29430077) passes: it certifies only the final identity over five polynomials; the reduction from the raw
   stage-10 conditions (`swarm/M31/cluster/lineD_gen.py`) still needs a straight-line certificate checked by both of M31's
   checkers before (AX)(ii-b) on the line 16h + g = 0 counts as exact (referee M31).
