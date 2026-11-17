@@ -48,3 +48,12 @@ Read the draft as the reader would, front to back, once. Write `swarm/M30/review
   which open question would you, as this reader, want to think about first, and does the document give you enough to
   start?
 Keep it concrete and short (at most four pages). Then return (final message at most 8 lines).
+
+## Review of draft 2 (16 Nov, ~21:30): fresh session on Opus
+
+The first session (Fable) wrote `questions.md` and `review_1.md`; the Fable usage limit is exhausted, so draft 2 is reviewed
+by a fresh session (Claude Opus 5.5) that has not seen draft 1. Same reader, same reading restrictions, same phase 2.
+Order: (1) read `swarm/M29/guide.pdf` (draft 2) once, front to back, as the reader would, and write
+`swarm/M30/review_2.md` following phase 2 above, without looking at `questions.md` or `review_1.md`; (2) only then read
+`questions.md` and `review_1.md`, and append a short final section to `review_2.md`: which of the reader's questions and
+which points of review 1 are still not answered or still confusing in draft 2. Then return (at most 8 lines).
