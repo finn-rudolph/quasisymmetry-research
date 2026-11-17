@@ -40,7 +40,13 @@ orchestrator:
 
 ## 2. The user's standing rules
 
-- Claude lanes: no cap. Default model Fable, effort max, Opus at effort max is the accepted fallback.
+- **At most 4 lanes running concurrently** (all kinds together; user, 17 Nov). A new lane starts only when one has
+  ended. Default model for Claude lanes: Fable, effort max; Opus at effort max is the accepted fallback.
+- **Cluster jobs that cannot run (maintenance, outage):** if a lane ASKs for a job whose result its next steps depend
+  on significantly, PAUSE the lane (SendMessage: no new runs, NOTES.md with RESUME HERE, sync, return) instead of
+  letting it spend tokens on insufficient information; submit the job as soon as the cluster is back and resume the
+  lane when the result is in (or earlier if it can do useful work meanwhile). If the job is not crucial, let the lane
+  go on (user, 17 Nov).
 - Codex lanes (`swarm/ORCH/codex_lane.sh`, `CODEX_MODEL=gpt-6-astra CODEX_EFFORT=ultra`) on the user's `codex` CLI.
 - "you have my permission to always push when necessary."
 - Cluster: the orchestrator may submit jobs and start agents there itself. AWS: the user offered $25k of AWS credits;
@@ -65,10 +71,11 @@ orchestrator:
 M31 (AX) exactly over Q + homotopy-continuation map (cores 0-5), M32 (AX)(i)/(ii-a) by structure (6-9), M34 Lemma F at a
 W = 0 crossing (10-12), M35 pressure line system + its Lemma F (13-15). Referee each when it ends (Opus xhigh, fresh
 context). Before 17 Nov: none running.
-Planned (agreed with the user 17 Nov 08:10): after M31's / M32's first findings (~11:00), launch a dedicated
-algebraic-geometry lane M36 with ONE concrete question neither lane covers (normal cone of the (AX) variety along the
+Planned (agreed with the user 17 Nov 08:10, amended 08:20): launch a dedicated algebraic-geometry lane M36 only
+AFTER one of the four lanes has ended (4-lane cap), using M31's / M32's findings so far, with ONE concrete question neither lane covers (normal cone of the (AX) variety along the
 symmetric component, tropical weights / contracting C*-action, components of the stage-9 variety at an axis-type point,
-or a real positivity lemma). Rounds 5 and 6 ended 16 Nov: M26 (audit document), M27 (Lemma F, (AX)), M28 (Theorems Q, K2), M29 (the
+or a real positivity lemma).
+Rounds 5 and 6 ended 16 Nov: M26 (audit document), M27 (Lemma F, (AX)), M28 (Theorems Q, K2), M29 (the
 guide; drafts 2-3 on Opus), M30 (test reader). Roster: `swarm/README.md`. Cores: lanes use blocks of 4 of the 20;
 orchestrator reruns `taskset -c 16-19`; ~7 GB RAM free for lanes (cap 2-3 GB each).
 
