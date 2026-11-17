@@ -1,6 +1,13 @@
 # M38 NOTES
 
-**Status (17 Nov, 13:30 EST): engine validated (Sec. 2); production search A running until ~16:00 (`runs/A.txt`, chunks `runs/A_w*_*.npz`). No stage-10 zero with W0, G0 != 0 so far.**
+**Status (17 Nov, 15:05 EST): search done on the workstation; no stage-10 zero with strain at a point of U; controls
+positive; near misses positive in exact arithmetic. Final texts: `result.md`, `theorem.md`. Cluster job proposed:
+`cluster/README.md` (ASK posted). RESUME HERE: (1) the cluster runs MS10a/b/u/w and their analysis (`ana2.py`,
+`ana_zero.py`, `refine10.py`); (2) if any 'zero' with W0, G0 != 0 appears: `refine10.py --rtol 1e-12`, then a Krawczyk
+certificate (adapt M36's `cert9.py`: fixed entries chi_x = chi_y = 0, chi_z = 1, u_y(0) = 0, u_z(0) = 1; L = 10; Lemma 2 of
+theorem.md gives the row bases for every a), then stages 11, 12 with `Gen(12)`; (3) otherwise: enumerate the local
+minima (repeats) to get a coverage statement; exact-arithmetic valley floors near W0 = 0 (`mpref.py --pin logw`);
+the complex question (needs non-holomorphic walls or none).**
 
 ## 0. Reading done
 Guide Sec. 2.4, 3.3, 4, Q5; M36 result/theorem/engine (`jetsys.py`, `jetlib.py`); M21 result; X12, X13 results; M18 theorem;
@@ -140,3 +147,10 @@ complex; classification of limits by (residual, a, G0, W0, |c|); deflation of {G
   zero. With log(|W0|^(1/3)/|H|) pinned: 4.2e-13. (Logs `runs/mpref_A3_w1_001_15_{free,pin}.txt`.)
   P3 final: 86 starts, 0 hits of the planted ISOLATED zero. Z4 (complex, no walls): 19 starts, no zero (min 1.5e-8,
   unconverged, |H| 20).
+- 14:45 exact-arithmetic defect along the best valley with W0 pinned (mpref --mpjac --pin logw, 14 iterations each):
+  1.23e-11 at W0 = -8.2e-4, 2.72e-11 at W0 = -2.2e-5 (still creeping down by 1..4 % per iteration), against 3.8e-13 at
+  W0 = -0.0302: no zero at the end of this valley.
+- 15:00 A3 FINAL: 449 starts, 0 zeros; 336 converged minima, 335 distinct (ONE pair found twice; Chao1 ~ 5e4 minima);
+  log10 f^ quantiles (5, 25, 50, 75, 95 %) = -6.18, -5.57, -5.08, -4.69, -3.9, min 2.4e-7; ranges of the converged
+  minima: a 0.16..8.1, |W0|/|H|^3 0.028..2.0, |G0|/|H| 0.2..1.5, |H|/|S| 0.65..22. U3 (umbilic): 245 starts, 0 zeros.
+  Second candidate A3_w0_003 #1 (a 4.96, G0 -6.41, W0 4.04) in mixed precision: 2.1e-11 -> 1.28e-12, creeping: positive.

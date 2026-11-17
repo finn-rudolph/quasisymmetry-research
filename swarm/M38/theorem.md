@@ -120,3 +120,25 @@ are neutral; beta > 0 repels T1, T3 and gamma > 0 repels T4. A zero of this resi
 zero of q (the factors are positive); every reported zero is cross-checked without normalisation (max |q_n| / max
 |X_(n-1)| at round-off) and with M36's `JetSys`. (For COMPLEX jets holomorphic wall factors have zeros of their own;
 one such false zero occurred and was caught by the cross-check; the complex runs use no walls.)
+
+## 4. Numerical statements (CLAIM level; details and numbers in result.md)
+
+**Claim A (controls).** With the normalised residual and walls of Sec. 3, variable-projection LM from generic random
+starts converges to (a) stage-9 jets in U in 14 of 16 starts; (b) with W0 open, stage-10 jets with strain on W0 = 0
+(2 of 40); (c) with G0 open, stage-10 jets with strain, W0 != 0, on G0 = 0, H13 = 0, a != 0 (6 of 60), which are exactly
+invariant under the half-turn about e_y through level 8: M18's Proposition 4 family, here of dimension one modulo the
+level-9 junk in the normal form; none of them extends to stage 11. The zeros of (c) satisfy all 1045 stage-10 equations
+of M36's `JetSys` to 2e-33 after refinement at 40 digits.
+
+**Claim B (main search).** With W0, G0, a and the relative strain walled off, no start out of 449 (direct) + those of
+run A6 (two-phase) + 139 (earlier variant) converges to a stage-10 zero; 336 converged local minima of run A3 are
+pairwise different except for one pair (estimated number of local minima of the walled objective: 10^4..10^5).
+The same on the umbilic stratum Q = 0 (245 starts).
+
+**Claim C (near misses are not zeros).** At the two lowest candidates examined (W0/|H|^3 ~ 5e-3) the conditions,
+evaluated in 30-digit arithmetic with a 15-digit Jacobian, have a positive residual that Gauss-Newton does not reduce
+further (3.8e-13 and 1.3e-12 in dilation-scaled units, against 3e-24 after three iterations at a control zero); with W0
+pinned closer to zero the residual is larger.
+
+**What is not claimed.** That no real stage-10 jet with strain exists on U. An isolated planted zero is not found by
+this search (0 of 86 starts), so only zero sets with large basins are excluded in the sampled region.
