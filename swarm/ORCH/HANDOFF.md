@@ -95,6 +95,11 @@ crossing of the symmetry line (a = 0): M25's job AX (s0 != 0; 65521 pending, 320
 (s0 = 0; 29338931-32). These are now the top-priority cluster jobs; AX's guard loci 2h0 + s0 = 0 and h0 = 0 are not
 covered by AX. M26's (S0) jobs: 29337732-35.
 
+**Update 16 Nov 19:50 (AX jobs):** every (AX) msolve target at 64G ran out of memory (AXP2b, AXP2h nr2). All pending (AX)
+jobs were resubmitted at 380G / 24 h / `-m 2000` on mit_preemptable (29399632-46, drivers `*_job2.sh`); they start after
+the maintenance window (17 Nov 21:00). Still running: AXP2 at 65521 (96G, target nr2 since ~15:20), AXP2h at both
+primes (64G, on target s1v after nr2 OOM). When they end: resubmit failed targets with `TARGETS=... m27_axp_job2.sh`.
+
 ## 5. Cluster jobs (16 Nov 09:49 cluster time = US Eastern)
 
 Maintenance reservation 17 Nov 00:00-21:00 (cluster time): no job may overlap it; jobs with 24 h limits wait until
