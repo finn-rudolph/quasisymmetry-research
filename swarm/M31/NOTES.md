@@ -1,15 +1,27 @@
 # M31 notes: the finite statement (AX) exactly over Q
 
-**Status (17 Nov 09:00, workstation time):**
-- PROVED over Q (theorem.md Theorem 1; three straight-line certificates checked by two independent programs,
-  `verify_iib.sh` -> `runs/verify_iib.txt`): (AX)(ii-b) at stage 9 for ALL complex (h0, g0) with g0 (16 h0 + g0) != 0:
-  s0 = 0, n_2 = 0 => s_1 = 0, n_3 = 0. No guard loci left except the line 16 h0 + g0 = 0 (stage 10; CLAIM: [1] mod p and
-  by msolve in char 0, no certificate).
-- TOOLS: `qexp.py` (char-0 exporter, seconds), `slp.py` / `slp_verify.py` / `slp2singular.py` (certificates and two
-  checkers), `elim_explore.py` (fraction-free linear elimination with guards).
-- Parametric cores over Q: (i): 20 conditions in 5 unknowns (a2, nr2, ni2, nr3, ni3) over Q[h, g, s]
-  (`runs/i3_L10_elimA.txt`, 24 MB, regenerable in 3 min); (ii-a): 26 conditions in (nr2, ni2, nr3; a2..a6) over Q[h, g].
-- IDEA in progress (Section "Properness" below): generic validity of (i) from ONE exact slice + non-degenerate top forms.
+**Status (17 Nov 10:10 workstation time; final for this session):**
+- PROVED over Q (theorem.md Theorems 1, 1'; four straight-line certificates checked by python-flint AND Singular,
+  `verify_iib.sh` -> `runs/verify_iib.txt`): (AX)(ii-b) at stage 9 for ALL complex (h0, g0) with g0 (16 h0 + g0) != 0
+  [s0 = 0, n_2 = 0 => s_1 = 0, n_3 = 0]; on the line 16 h0 + g0 = 0: s_1 = 0 => n_3 = 0.
+- CLAIM: s_1 = 0 on that line at stage 10 ([1] mod 65521 and msolve char 0); certificate = cluster job LD (ASK posted,
+  `cluster/README.md`).
+- CLAIM (exact slices by pure stage, msolve mod p + char 0): (i): [1] at stage 10 at 150 random rational points; stage 9
+  is a cover of degree 536 with drops on the planes h = s, 4h + 5g = 0, g = 2h, 2h + s = 0; on h0 = 0 already [1] at stage
+  9. (ii-a): exactly the linear ideal at stage 10 at 79 points; 338 isolated non-symmetric points at stage 9.
+- NOT achieved: (i), (ii-a) for all parameters (no parametric certificate, no generic theorem: the two properness tests
+  fail); a better msolve formulation for the cluster (the eliminated core is worse than M25's variables).
+- Found on the way: msolve 0.11.0 mod p truncates a leading coefficient >= 2^31 (wrong `[1]` reproduced); `scan_ms.py`.
+- TOOLS: `qexp.py` (char-0 exporter, seconds), `slp.py` / `slp_verify.py` / `slp2singular.py` (certificates, two
+  checkers), `elim_explore.py`, `slices.py` (stage-pure exact slices, memory-capped), `cmp_m27.py`, `check_dict.py`.
+
+**RESUME HERE:** (1) bulletin: answer to the ASK for job LD (expected `EXACT_PARAMETER_IDENTITY_PASS` twice and
+`GCD_IS_H0_POWER`); then Theorem 1 covers all (h0, g0): update theorem.md Sec. 4.2 and result.md. (2) (i) / (ii-a):
+either the cluster runs of M25's AX / M27's AXP, or structure: the stage-9 cover of degree 536 and its behaviour at
+infinity (four planes), M32's det M criterion. A proof of generic validity from one exact slice needs properness of
+the stage-9 cover near a point: toric analysis at infinity (mixed volume 628 against 536: 92 roots at toric infinity).
+(3) Rules learnt: one heavy process at a time under a cap (`swarm/sw run`, `msrun.sh`); msolve inputs: coefficients
+reduced mod p, coefficient first, no parentheses; never `pkill -f` with a pattern that occurs in the own command line.
 
 ## Plan
 1. (ii-b) over Q, (h, g) symbolic: independent characteristic-0 exporter (real Cartesian series over Q, no sqrt(-1)),
@@ -147,3 +159,12 @@ Needs: the symbolic core (to know the generic top degrees), a weight vector for 
   with the guard expanded (below). All other msolve inputs of this lane had expanded polynomials with the coefficient
   first. Singular std on the 43 polynomials of the structured line-D reduction (`lineD_struct.py`, Q[n, s1, h0]): no
   answer in 900 s. On h0 = 0 the two 73-term conditions are dependent (C8 = nr2 C7): no linear shortcut there.
+- 09:50 Line (1,6,s) of (i) with the eliminated core, correct guard: msolve killed at 2.85 GB after 550 s (conclusion as before).
+  Exporter cross-check refined: at numeric (h0, g0) the per-stage spans of qexp and of M27's engine differ (multiples of
+  lower-stage conditions) but the IDEALS coincide (mutual membership, Singular mod 65521, (ii-b) stage 9 at (3,5));
+  `cmp_self.py`: numeric export = symbolic export specialised. `cmp_m27.py` now compares reduced Groebner bases (msolve).
+- 10:00 h0 = 0 again: (ii-a) is ALSO decided at stage 9 there: slices (0, 6), (0, -5/2): non-symmetric part [1] at stage 9.
+  One-parameter system ((ii-a), h0 = 0, g0 symbolic, stage 9): 24 conditions <= 625 terms in (s1..s4, nr2..nr6; a2..a5; g0)
+  after eliminating the ni_j (pivots powers of g0); msolve with target nr2: killed at 2.9 GB after 4 min; with pivots in
+  Q[g0, nr2] (guards nr2, 16nr2+1, 32nr2+1, 40nr2+1): 7 conditions (179..1790 terms) in (a2, nr2, ni2, ni3, ni5; g0):
+  msolve running under the watchdog.

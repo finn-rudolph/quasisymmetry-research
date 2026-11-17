@@ -7,3 +7,8 @@ stage 6: mine 1 polys rank 1; M27 2 polys rank 2; union rank 2: DIFFERENT
 stage 7: mine 7 polys rank 7; M27 8 polys rank 8; union rank 8: DIFFERENT
    cumulative ranks through stage 8 (mine, M27, union): 17 17 20
 stage 8: mine 8 polys rank 8; M27 8 polys rank 8; union rank 12: DIFFERENT
+   cumulative ranks through stage 9 (mine, M27, union): 34 35 53
+stage 9: mine 18 polys rank 18; M27 18 polys rank 18; union rank 35: DIFFERENT
+MISMATCH
+
+[sw] 10 min since your last sync: update swarm/M31/NOTES.md, then run  swarm/sw sync M31 <TAG> "..."

@@ -56,10 +56,15 @@ Sizes (seconds on one core): (ii-b) [s0 = 0, n_2 = 0], stage 9, (h0, g0) symboli
 
 ### 1.3 Cross-check against the mod-p engine
 `cmp_m27.py`: M25/M27's pointwise engine (`swarm/M25/pjet2.py`, complex (w, wbar) series over F_p, fed as in
-`swarm/M27/ax4_adapted_par.py`) and `qexp.py` (real Cartesian series over Q, written independently) give, modulo 65521
-and at numeric (h0, g0), raw conditions with the SAME F_p-span at every stage 5, ..., 9 (ranks 1, 2, 8, 8, 18 for the
-(ii-b) system). With (h0, g0) symbolic the two lists differ by a change of basis with coefficients in F_p[h0, g0]. This
-compares the two exporters, not the derivation of the line system (M25, accepted in outline by the referee).
+`swarm/M27/ax4_adapted_par.py`) against `qexp.py` (real Cartesian series over Q, written independently), for the (ii-b)
+system at stage 9:
+- (h0, g0) symbolic in both, then specialised at random values: the raw conditions have the SAME F_p-span at every
+  stage 5, ..., 9 (ranks 1, 2, 8, 8, 18), modulo 65521 and modulo 32009 (unspecialised, the two lists differ by a change
+  of basis with coefficients in F_p[h0, g0]);
+- (h0, g0) numeric in both, e.g. (3, 5): the two lists generate the SAME ideal (mutual membership by Groebner bases,
+  Singular mod 65521); here the lists differ by multiples of lower-stage conditions, so the per-stage spans differ.
+- `cmp_self.py`: the numeric export of `qexp.py` equals its symbolic export specialised (cumulative spans, exact).
+This compares the two exporters, not the derivation of the line system (M25, accepted in outline by the referee).
 
 `check_dict.py` (exact rationals; random data that do NOT solve the equations; five data sets, L = 8, 9): with
 u := grad F x grad G / W computed from chi as a Taylor series, the adapted variables have the meaning used in M27's
@@ -221,8 +226,8 @@ validity would follow from ONE exact slice. Two cheap sufficient tests were trie
 So a proof of generic validity from slices would need the toric (tropical) structure at infinity; not done.
 The parametric core itself is cheap to produce over Q ((i): 150 s, 20 conditions of 1895 to 111103 terms; (ii-a): 2 min, 26
 conditions of 398 to 14069 terms in (nr_2, ni_2, nr_3; a_2..a_6)), but it is NOT a better msolve input than M25's
-variables: the line (1, 6, s0) with all 20 conditions was stopped at 2.8 GB after 6 min, with a 7-element subset at 2.5 GB
-after 8 min (M25's s-line in its own variables: 191 s, 650 MB). Over-elimination raises the degrees.
+variables: the line (1, 6, s0) with all 20 conditions and the guard (msolve, grevlex, mod 65521) was stopped at 2.85 GB
+after 9 min (M25's s-line in its own variables: 191 s, 650 MB). Over-elimination raises the degrees.
 
 ## 7. A defect of msolve 0.11.0 in prime characteristic (verified)
 

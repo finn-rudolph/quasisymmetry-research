@@ -15,7 +15,8 @@ Jets are not fields: these are statements about the pointwise line system (Taylo
 | **Theorem 1'.** On the line g0 = -16 h0, h0 != 0: s_1 = 0 => n_3 = 0 (stage 9). | theorem.md Sec. 4.1 | certificate `cert/cert_iib_D2.slp`, both checkers |
 
 What these proofs trust: the exporter `qexp.py` (raw conditions over Q; it agrees with M25/M27's mod-p engine: same
-F_p-span at every stage, `cmp_m27.py`), and M25's Lemma 1 / M27's Theorem A for the link to fields. No Groebner-basis
+F_p-span at every stage for symbolic parameters, same ideal at numeric points, `cmp_m27.py`; the adapted variables are
+the strain and u_c on the line, `check_dict.py`), and M25's Lemma 1 / M27's Theorem A for the link to fields. No Groebner-basis
 program is trusted.
 
 ## 2. Decided by computation (CLAIM)
@@ -46,7 +47,7 @@ program is trusted.
 - Generic validity of (i) from one exact slice by properness: the two cheap sufficient tests fail (weighted top
   forms degenerate for all weights in {1..4}^5; mixed volume 628 > 536). theorem.md Sec. 6.
 - The fully eliminated parametric core (5 unknowns, 3 parameters) is a worse msolve input than M25's variables
-  (one-parameter line: > 2.8 GB against 650 MB). No new cluster formulation for (i) / (ii-a) is proposed.
+  (one-parameter line (1, 6, s0): > 2.85 GB after 9 min, against 650 MB / 191 s). No new cluster formulation for (i) / (ii-a) is proposed.
 - Flat Bezout identities are large when a low-degree element is produced from high-degree generators (16000-digit
   coefficients for d^4 in (Q_1, Q_2, Q_3)); a naive tracked Buchberger (`gb_slp.py`) is worse (10^5 digits).
 

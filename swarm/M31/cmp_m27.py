@@ -139,13 +139,29 @@ if syms and not ok:
         print('specialised %s: (stage, rank mine, rank M27, rank union) %s' % (vals, res), flush=True)
     print('SPECIALISED: SAME SPAN at all trials' if allok else 'SPECIALISED: MISMATCH')
 
-# ---- IDEAL COMPARISON (numeric dumps): mutual membership by Groebner bases mod p (Singular)
+# ---- IDEAL COMPARISON (numeric dumps): the reduced Groebner bases (msolve, grevlex, same variable order, coefficients
+# already reduced mod p) of the two systems must coincide; msolve is started with the address-space cap lifted
 if not syms and not ok:
-    import subprocess
+    import subprocess, resource
     used = [n for i, n in enumerate(E.names) if any(f.degrees()[i] for fs in list(mine.values()) + list(theirs.values()) for f in fs)]
-    A = [str(f) for st in sorted(mine) for f in mine[st]]
-    B = [str(f) for st in sorted(theirs) for f in theirs[st]]
-    scr = 'ring r = %d, (%s), dp;\nideal A = %s;\nideal B = %s;\nideal GA = std(A); ideal GB = std(B);\n' % (p, ','.join(used), ',\n'.join(A), ',\n'.join(B))
-    scr += 'print("IDEAL COMPARISON: M27 conditions not in my ideal: " + string(size(reduce(B, GA))) + "; my conditions not in the M27 ideal: " + string(size(reduce(A, GB))));\nquit;\n'
-    r = subprocess.run(['timeout', '600', 'Singular', '-q'], input=scr, capture_output=True, text=True)
-    print(r.stdout.strip().split('\n')[-1])
+    def nolimit():
+        try:
+            resource.setrlimit(resource.RLIMIT_AS, (resource.RLIM_INFINITY, resource.RLIM_INFINITY))
+        except Exception:
+            pass
+    outs = []
+    for tag, D in (('mine', mine), ('m27', theirs)):
+        polys = [str(f).replace(' ', '') for st in sorted(D) for f in D[st]]
+        pth = os.path.join(HERE, 'runs', 'cmp_%s_tmp.ms' % tag)
+        open(pth, 'w').write(','.join(used) + '\n%d\n' % p + ',\n'.join(polys) + '\n')
+        if os.path.exists(pth + '.out'):
+            os.remove(pth + '.out')
+        subprocess.run(['timeout', '600', 'msolve', '-g', '2', '-t', '2', '-f', pth, '-o', pth + '.out'], capture_output=True, preexec_fn=nolimit)
+        txt = open(pth + '.out').read() if os.path.exists(pth + '.out') else ''
+        outs.append(txt.split('---')[-1].strip())
+        for f in (pth, pth + '.out'):
+            if os.path.exists(f):
+                os.remove(f)
+    same = bool(outs[0]) and outs[0] == outs[1]
+    print('IDEAL COMPARISON (msolve, reduced Groebner bases mod %d, %d variables): %s (basis text %d / %d characters)'
+          % (p, len(used), 'IDENTICAL: the two systems generate the same ideal' if same else 'DIFFERENT or no output', len(outs[0]), len(outs[1])))
