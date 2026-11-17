@@ -172,6 +172,10 @@ INVARIANT under the half-turn (odd part of the levels <= 6 below 1e-11): the fam
 an engine that knows nothing of the parity; and 4 NON-invariant jets with strain and W0 != 0, with nullity 24 and
 parameter rank 1: Y' meets {P = u11 = 0} in a real curve. So over a generic second jet of symmetric type only invariant
 jets were seen (as M32's job I9 expects), but over a curve in that 3-space there are non-invariant stage-9 jets.
+The stage-10 test of C4 at the 8 invariant jets: rho_9 <= 6e-14, rho_10 between 5.9e-8 and 3.8e-3; so none of them
+extends to stage 10, which is (AX)(i) at 8 real points by a method independent of M25 / M27 / M31 (real arithmetic,
+plain coefficients, no parity, no elimination). At two of the non-invariant jets over symmetric type: rho_10 = 2e-4,
+1e-3.
 
 C7 (complex points). The same search with complex starts (16 trials, 8 converged, `runs/s9c_seed7.txt`): all 8 jets
 have complex (P, u11) != 0, S != 0, W0 != 0, nullity 26 and parameter rank 3. Together with C1 and C6: every stage-9

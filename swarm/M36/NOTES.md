@@ -186,3 +186,9 @@ and vanishes where the walk reached S(0) = 0. theorem.md C4 and result.md item 7
 `v3_prop42_check.py`: for n = 5..9, on random real stage-(n-1) jets (axis-type normal form) the (n-2)^2 cokernel
 conditions of the level-n system are c = L phi with phi = [Phi]_(n-4), L fixed of rank binom(n-2,2) (relative error
 <= 1e-13 on test samples): ALL OK. This is the only outside input of Theorems 4, 4' (through Prop. 3).
+
+## 12. Stage-10 test on the invariant family (12:50)
+
+`e5_defect.py runs/symtype.npz --idx 5 6 7 10 11 14 16 17 2 12 --steps 0`: at the 8 real invariant stage-9 jets
+rho_9 <= 6e-14 and rho_10 = 5.9e-8 .. 3.8e-3 (none extends: (AX)(i) at 8 real points, independent of the mod-p
+engines); at the non-invariant jets 2 and 12 over symmetric type rho_10 = 2e-4, 1e-3. Nothing is running.
