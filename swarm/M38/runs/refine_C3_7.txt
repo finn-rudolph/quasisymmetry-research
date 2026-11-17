@@ -1,0 +1,7 @@
+float jet: weighted |R|_max 6.0e-13; 940 free unknowns, numerical rank 918 (rtol 1e-12; sv around the cut: 6.4e-09 6.1e-10 | 1.4e-16 1.2e-16), cond of the square block 1.5e+09, lam 6.16
+  it  0: weighted max |R|: pivot equations 6.005e-13, the other 127 equations 1.682e-14
+  it  1: weighted max |R|: pivot equations 4.99e-14, the other 127 equations 8.788e-15
+  it  2: weighted max |R|: pivot equations 1.334e-19, the other 127 equations 4.995e-20
+  it  3: weighted max |R|: pivot equations 2.244e-33, the other 127 equations 1.831e-33
+final: weighted max |R| pivot 2.244e-33, non-pivot 1.831e-33 at 40 digits
+  a = 1.4612755420864057095  G0 = 3.5897421444669363855e-31  W0 = -92.712565096689461005  |S(0)| = 0.99999948669801581059

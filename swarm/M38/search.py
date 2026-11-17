@@ -24,10 +24,17 @@ def worker(args):
     rng = np.random.default_rng([a.seed, wid])
     low = G.lev <= 5
     Xstar = None
+    Vst = None
     if a.plant:                              # planted zero: subtract F(p*) so that p* is an exact (regular) zero
         pst = np.load(a.plant)
         Xstar, _ = G.build(pst)
-        vp.shiftF = sv.fun(pst, a.Lq, jac=False)[0]
+        if a.pdim:                           # planted zero SET of dimension pdim (random affine plane through p*)
+            prng = np.random.default_rng(a.pdim)
+            sc = np.abs(pst[:vp.nlow]) + np.median(np.abs(pst[:vp.nlow]))
+            Vst, _ = np.linalg.qr(sc[:, None] * prng.normal(size=(vp.nlow, a.pdim)))
+            vp.plantA = (pst[:vp.nlow].copy(), Vst)
+        else:
+            vp.shiftF = sv.fun(pst, a.Lq, jac=False)[0]
     rows = []; nchunk = 0
     t_end = time.time() + a.tmax
     for k in range(a.n):
@@ -49,7 +56,9 @@ def worker(args):
             p = np.concatenate([p2] + [sv0.rand_c(rng, n, amp) for n in range(3, min(6, a.Lq))]
                                + [np.zeros(G.npar(a.Lq - 1) - G.npar(min(5, a.Lq - 1)), dtype=G.dt)])
         a0 = abs(p[0])
-        if a0 > 1.2 or a.cplx:
+        if a.pdim:
+            pass                                 # planted plane lives in the structural chart: no re-charting
+        elif a0 > 1.2 or a.cplx:
             X, _ = G.build(p); G.set_chart(complex(p[0]) if a.cplx else float(a0)); p = G.params_of(X, a.Lq - 1)
         status = 'maxit'; it = 0; f = np.inf; f0 = None; mu = None; grel = np.inf; smin = 0.0
         if vp9 is not None:
@@ -70,7 +79,9 @@ def worker(args):
                 if status != 'maxit':
                     break
                 an = abs(p[0]); ar = G.aref if G.aref is not None else 0.7
-                if a.cplx:
+                if a.pdim:
+                    pass
+                elif a.cplx:
                     if abs(p[0] - ar) > 0.4 * abs(ar):
                         X, _ = G.build(p); G.set_chart(complex(p[0])); p = G.params_of(X, a.Lq - 1); mu = None
                 elif an > 1.5 * ar or an < ar / 1.5:
@@ -86,6 +97,9 @@ def worker(args):
         if status == 'nostep' and grel < 1e-5:
             status = 'locmin'
         dstar = float(np.abs(X[low] - Xstar[low]).max()) if Xstar is not None else -1.0
+        if Vst is not None:                      # distance of the 5-jet parameters from the planted plane
+            dl = p[:vp.nlow] - vp.plantA[0]
+            dstar = float(np.linalg.norm(dl - Vst @ (Vst.T @ dl)))
         gu = float(np.sqrt(2 + 2 * abs(inv['om']) ** 2 + 2 * abs(inv['a'] * inv['H11'] + inv['H13']) ** 2 + 2 * abs(inv['a'] * inv['H12'] + inv['H23']) ** 2))
         qn = [float(np.linalg.norm(sv0.w[n] * q[n - 4])) for n in range(4, a.Lq + 1)]
         # unnormalised relative check: max |q_n| / max |X_(n-1)| (a zero must have this at round-off)
@@ -128,7 +142,7 @@ def main():
     ap.add_argument('--staged', type=int, default=0); ap.add_argument('--cplx', type=int, default=0)
     ap.add_argument('--verbose', type=int, default=0); ap.add_argument('--tmax', type=float, default=1e9)
     ap.add_argument('--gtol', type=float, default=1e-6); ap.add_argument('--plant', default='')
-    ap.add_argument('--chunk', type=int, default=0); ap.add_argument('--sig', type=float, default=0.0); ap.add_argument('--amax', type=float, default=0.0); ap.add_argument('--umb', type=float, default=0.0); ap.add_argument('--pre', type=int, default=0)
+    ap.add_argument('--chunk', type=int, default=0); ap.add_argument('--sig', type=float, default=0.0); ap.add_argument('--amax', type=float, default=0.0); ap.add_argument('--umb', type=float, default=0.0); ap.add_argument('--pre', type=int, default=0); ap.add_argument('--pdim', type=int, default=0)
     a = ap.parse_args()
     t0 = time.time()
     if a.proc > 1:

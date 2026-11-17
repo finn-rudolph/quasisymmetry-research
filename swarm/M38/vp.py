@@ -17,11 +17,24 @@ class VP:
         self.rcond = rcond
         self.geo = geo
         self.shiftF = None                  # optional constant subtracted from F (planted-zero tests)
+        self.plantA = None                  # (p*, V): planted zero set p* + span(V) (see fun)
 
     def fun(self, p, jac=True):
         F, J, X = self.sv.fun(p, self.Lq, jac=jac)
         if self.shiftF is not None:
             F = F - self.shiftF
+        if self.plantA is not None:
+            # planted zero SET: F'(p) = F(p) - F(pi(p)), pi = projection of the 5-jet parameters onto the affine
+            # plane p* + span(V) (kernel coordinates of levels >= 6 unchanged; F' stays affine in them)
+            pst, V = self.plantA
+            pl = p[:self.nlow]
+            pA = np.concatenate([pst + V @ (V.T @ (pl - pst)), p[self.nlow:]])
+            FA, JA, _ = self.sv.fun(pA, self.Lq, jac=jac)
+            F = F - FA
+            if jac:
+                J = J.copy()
+                J[:, :self.nlow] -= (JA[:, :self.nlow] @ V) @ V.T
+                J[:, self.nlow:] -= JA[:, self.nlow:]
         return F, J, X
 
     def eval(self, plow, c):

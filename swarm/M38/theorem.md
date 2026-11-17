@@ -6,7 +6,7 @@ S = sym grad u, H = Hess chi(0). U = {G != 0, W != 0}. Statements about jets are
 Evidence levels are stated with each item. Nothing here is a FOUND; no real stage-10 jet with strain at a point of U
 was found, and none was excluded beyond what is listed.
 
-## 1. Normal form and kernel coordinates at a generic point (proved; elementary)
+## 1. Normal form and kernel coordinates at a generic point (proved; elementary, given X12's symbol lemma and M18 Lemma 1)
 
 **Lemma 1 (normal form).** Every real stage-L jet (L >= 2) with u(0) not parallel to B(0) and S(0) != 0 is equivalent
 under the gauge group (rotations about the point, dilations, (chi, u) -> (chi/mu, mu u)) to a jet, unique up to the
@@ -35,11 +35,19 @@ grad G(0) = 4 H^2 e_z + 2 (chi_xzz, chi_yzz, chi_zzz)(0).
 monomials with z-exponent >= 3, are a basis of the row space of A_n: their number is
 5 C(n,2) + C(n+1,2) - C(n-1,2) - C(n-2,2) = dim(unknowns) - (n + 5) = rank A_n.
 
-Status: the count is an identity; "the listed rows are independent and span" is verified numerically for n = 3..10
-(`v1_engine_check.py`: rank A_n = number of listed rows = rank of the listed rows) and follows from the two facts used
-in M18 Lemma 1: the divergence syzygy div[u, B] = -B . grad(div u) (it gives the dropped rows (i) once the others and
-the lower levels hold) and the injectivity of p -> Laplace d_z (z^3 p) on polynomials (it shows that, given the other
-rows, the dropped rows (ii) vanish iff [Laplace(u . grad F)]_(n-4) = 0).
+Proof. (X12's symbol lemma: dim ker A_n = n + 5 whenever B(0), u(0) != 0.) The number of listed rows equals
+dim(unknowns) - (n + 5) (an identity in n; asserted in `gen.py` for n = 3..10). So it is enough to show that a
+homogeneous pair (chi_n, u_(n-1)) annihilated by the listed rows is annihilated by all rows: then the listed rows have
+the kernel of A_n, hence rank = rank A_n = their number. Write D = a d_x + d_z and E_lap = Laplace chi,
+E_div = div u, E_i = D d_i chi - d_z u_i (i = x, y, z), E_dot = D chi + u_z. Identically
+d_x E_x + d_y E_y + d_z E_z = D E_lap - d_z E_div, so if E_lap = E_div = E_x = E_y = 0 then E_z does not depend on z; its
+z-free part is a listed row, so E_z = 0: the rows (i) vanish. Next d_z E_dot + E_z = 2 D d_z chi identically, so
+Laplace(d_z E_dot) = 2 D d_z E_lap - Laplace E_z = 0. The listed rows of E_dot leave E_dot = z^3 p with p of degree
+n - 4, and p = sum_k z^k p_k(x, y) gives [Laplace d_z (z^3 p)]_(z^k) = (k+3)(k+2)(k+1) p_k + (k+1) Laplace_2 p_(k-2):
+triangular in k with non-zero diagonal, so p = 0: the rows (ii) vanish.  QED
+
+Numerical check for n = 3..10: `v1_engine_check.py` (rank A_n = number of listed rows; the square blocks M_n(a) are
+invertible for a = 0.05 .. 20).
 
 **Engine (`gen.py`).** Parameters p = (p2; c_3; ...; c_L), c_n = n + 5 free coefficients of level n (chosen by a
 pivoted QR of the kernel of A_n at a reference value of a; for a < 1.5 the structural choice u_x[x^i y^(n-1-i)],

@@ -112,3 +112,24 @@ complex; classification of limits by (residual, a, G0, W0, |c|); deflation of {G
   an exact regular ISOLATED zero of the shifted system with the same Jacobian; hits appear as 'fake0' with dstar < 1e-5
   in `runs/P3.txt` / chunks. Remark: jets of an actual solution germ would form a family of dimension >= 3 (moving the
   base point), so an isolated planted zero underestimates the detection rate of what is searched for.
+- 14:12 `scans.sh` / `scan.py` (`runs/scans.txt`): near-miss map from the interior minimum A3_w1_001 #6 (f^ 1e-5; a 0.94,
+  G0 1.57, W0 -1.12, |H| 1.73), one invariant pinned, the others re-minimised:
+  * w = W0/|H|^3 -> 0 (defect normalised by |G0|^.25 |H|^.75, no W wall): 9e-7 (w .22), 2.7e-7 (.089), 3e-8 (.036),
+    1.6e-8 (.015), 7e-9 (.0024), 3e-9 (.001), then a plateau 3e-8 down to w = 4e-6 (unconverged, round-off limited):
+    the defect falls roughly like w^1.3 and does NOT reach zero on this branch at W0 = 0. For larger |w| it grows
+    (1e-4 at w = 1.3, 2e-2 at w = 46).
+  * g = G0/|H| -> 0 (normaliser |W0|^(1/4) |H|^(1/4)): 8e-6 (g .91) -> 2e-7 (g .41), then a plateau 2e-7 down to g = .017.
+  * a: flat 1e-5 for a = 1.3..3.8, about 1e-6..2e-6 for a = 5..31 in the walled normalisation (w ~ 1/a, so the
+    |H|-normalised defect falls like a^-2: class (a) corner); towards a -> 0 the |H|-normalised defect stays 3e-7..8e-7.
+  * |H| (= |H|/|S|): no decay towards 0 (uniform field: 2e-5 -> 2e-3), slow decay towards oo (2e-7 at |H| = 20, a = 8).
+- 14:15 Lemma 2 (structural row basis) PROVED (theorem.md), so Prop. 3 (zeros of the 84 conditions = stage-10 jets) is
+  proved given X12's symbol lemma and M18 Lemma 1.
+- 14:18 `rho.py --top`: the lowest A3 runs (f^ 3e-8..1e-7, 'nostep'/'maxit', W0/|H|^3 ~ 5e-3) have rho_9 = rho_10 =
+  4e-12..9e-10: tiny, but the 6-jets themselves violate levels 4..6 at 1e-8 relative (`t14_spec.py`), and the scaled
+  Jacobian is hyper-sloppy there (10 singular values below 1e-8). To exclude "zero hidden by round-off":
+  `refine10.py` (M36's refine adapted, mpmath) and `mpref.py` (MIXED-PRECISION LM: conditions in mpmath by iterative
+  refinement of the level solves, Jacobian in float64, parameters in mpmath; validated: mp and float values of |F| agree
+  to 6 digits).  Control zero C3 #16: |F| 7e-13 -> 1e-15 -> 2e-20 -> 3e-24 in 3 iterations (a true zero; also
+  `refine10.py` on C3 #7: all 1045 equations 2e-33 at 40 digits, G0 = 4e-31, W0 = -92.7126).  Best candidate
+  A3_w1_001 #15 (a 1.804, G0 0.872, W0 -0.0302): |F| = 3.85e-13 decreases by 0.15 % per iteration (3.63e-13 after 40
+  iterations at 30 digits): NOT a zero limited by round-off; a flat valley floor. P3 (planted isolated zero): 0 hits in 62.
