@@ -2,7 +2,8 @@
 
 Status (17 Nov 2026): **the question of the brief is answered at stage 9: NOT every component of the stage-9 variety Y
 of jets with strain at an axis-type point lies over {P = u11 = 0}.** There is a second 3-dimensional family Y' with
-REAL points over second jets that are not of stellarator-symmetric type (one point certified by interval arithmetic).
+REAL points over second jets that are not of stellarator-symmetric type (two points certified by interval arithmetic,
+one of them over a second jet of elliptic type).
 So the pointwise hypothesis (AXG'_9) of M32's Theorem G is false, and the theorem needs a statement at stage >= 10,
 naturally (AXG_10): no real stage-10 jet with strain at an axis-type point with W != 0. For (AXG_10) there is only
 numerical evidence (none of 186 sampled real points of Y' extends to stage 10; a direct search finds nothing), and it
@@ -32,7 +33,7 @@ Statements and proofs: `theorem.md`. Log: `NOTES.md`.
 2. *Witness sets by slicing the total space.* Done numerically instead of mod p, in plain coefficient space
    (706 unknowns, 765 bilinear equations with integer structure constants, `jetsys.py`): a total-space slice has 11
    variables and 11 equations of degree up to 11+ and is out of reach of Groebner bases here, while Gauss-Newton on
-   the unreduced bilinear system finds points of every real component directly. What "random" buys in this version:
+   the unreduced bilinear system finds real (and complex) points of components directly. What "random" buys in this version:
    a random start converges to SOME solution; components are distinguished by the local dimension (nullity) and the
    rank of the projection to the parameters. Not obtained: the complete list of components and their degrees (the
    monodromy orbit did not saturate).
@@ -49,6 +50,9 @@ Statements and proofs: `theorem.md`. Log: `NOTES.md`.
 - The cluster jobs G9a-e, G10a of M32 (fixed generic second jet, expected [1]) remain correct tests of "no component
   dominates the parameter space", and their expected answer is unchanged; they say nothing about Y' and nothing
   about (AXG_10). I9 / I10 (second jet of symmetric type) keep their meaning.
+- M37 (structural lane) confirmed on the 16 jets of `runs/s9_seed2.npz`, by a tangency test with stage-9 data only,
+  that none extends to stage 10, and is building stage-9 criteria on Y' (first integrals along the axis): see its
+  bulletin lines of 17 Nov.
 - A statement at stage 10 must be made on Y' as well. Y' has no explicit description: its image V' has high degree
   and is multi-sheeted over (T, u12, u21). Exact points of Y' (mod p) are not available; the tools here work over R
   and C.
