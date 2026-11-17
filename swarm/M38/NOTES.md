@@ -70,3 +70,11 @@ complex; classification of limits by (residual, a, G0, W0, |c|); deflation of {G
   degree 1 in Hess chi; with the earlier exponent gamma/2 the limit T1 was still (mildly) attracting.
   PRODUCTION RUN A: `search.py --seed 11 --beta 0.75 --gamma 0.25 --hs 0 --amp 0 --maxit 2400 --tmax 9000 --chunk 100`
   (4 workers; random |H|/|S| scale hs in [0.25, 4] log-uniform, amp in [0.25, 1], a log-normal(0, 0.7)); about 20 s per start.
+- 13:38 `rho.py` (M36's relative extension defect rho_L of the 6-jet, same weights): X12's optimised stage-9 centre has
+  rho_9 = 1.9e-14, rho_10 = 1.6e-9 (the benchmark near miss at a generic point); random staged stage-9 jets:
+  rho_10 = 5e-4 .. 3e-3 (`runs/rho_stage9.txt`). Complex engine: Jacobian holomorphic (FD 2e-10), `t9_cplx.py`; 3 complex
+  starts: positive minima 7e-8 .. 1e-6, 70 s per start.
+- 13:38 running in parallel: A (4 workers, walls beta .75 gamma .25), C (1 worker, beta 1 gamma 0: G0 OPEN; should find
+  M18's stage-10 jets with H13 = H11 = 0 if the search is sensitive to small families), Z (1 worker, complex, walls).
+  Logs `runs/A.txt`, `runs/C.txt`, `runs/Z.txt`; chunks `runs/{A,C,Z}_w*_*.npz`. NOTE cores 6-9 are two physical
+  cores (hyperthreads): 4 workers give about 2x one worker.
