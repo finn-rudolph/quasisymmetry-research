@@ -1,0 +1,1 @@
+start: scaled |F| mp 2.06922e-11, float 2.069e-11 (lam 8.72, 0.5 s per mp evaluation)
