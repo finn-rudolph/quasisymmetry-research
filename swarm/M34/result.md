@@ -45,13 +45,13 @@ have (i) s = 0, (ii) u_0'' = u_0''' = 0 and s' = 0 at the point. Parameters: (h,
   the Groebner basis is exactly this linear ideal (plus the guard relation): reduced, no other component with g_M != 0.
 - Symbolic h: not obtained within 2 GB (four formulations: plain 21 variables; h localised; parameter-pivot elimination,
   14 variables; M35's adapted variables, 13 variables: each reaches 2 GB in 5-10 minutes). Cluster jobs AX0P2, AX0P1:
-  `cluster/README.md` (queued by the orchestrator, jobs 29430035-40). Over Q: one slice of part (i) only.
+  `cluster/README.md` (queued by the orchestrator, jobs 29430035-40). Over Q: one slice of part (i) only (for a part-(ii) slice the Singular lift did not finish in 15 minutes).
 - Logs: `runs/ax0_sweep_ii_*.txt`, `runs/ax0_sweep_i_*.txt`, `runs/ax0_sweep_M2_L10_*.txt`, `runs/ax0_sweep_M1_L9_h0_*.txt`.
 
 ## 3. Structure found
 
 - Indicial polynomial at a zero of order M of g (nu = Im(m - m_sym) ~ X^rho): rho (rho + M - 2)(rho + 2M - 1), exact for
-  M = 1..6 (h0 != 0) and M = 1, 2, 4 at h0 = 0. It is the indicial polynomial of ((g^2 nu')'/g)' = 0. At M = 0 it is
+  M = 1..6 (h0 != 0) and M = 1, 2, 4 at h0 = 0; also M = 7, 8 at one rational parameter point with j symbolic (`f9c_num.py`). It is the indicial polynomial of ((g^2 nu')'/g)' = 0. At M = 0 it is
   nu''' (Lemma F). CONJECTURE: for every M. A proof for all M would follow from an exact reduction of the linearised
   (L13) on the symmetric family to a third-order equation for nu with leading part ((g^2 nu')'/g)'; not done.
 - The start order 2M of Lemma F0^(M) is an artefact of crude remainder bounds for M >= 2 (exact nonlinear data: M = 2,

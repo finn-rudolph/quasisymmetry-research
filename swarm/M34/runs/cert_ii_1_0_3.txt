@@ -1,2 +1,3 @@
-written swarm/M34/runs/cert_ii_1_0_3.sing variables ['k3v0', 'k3v1', 'k3v2', 'k4v0', 'k4v1', 'k4v3', 'k5v0', 'k6v0'] equations 43 targets ['ay', 'az', 's1', 'uy3', 'uz3']
-generators used (0-based, of 43): [24, 26, 27, 34, 38, 40, 41, 42]
+(h, s, g1) = (1, 0, 3), stage 9, part (ii): exporter over Q: 8 variables, 43 equations, targets ay, az, s1, uy3, uz3;
+8 generators suffice mod 32003 ([24, 26, 27, 34, 38, 40, 41, 42]); the Singular lift over Q did NOT finish within 15 minutes
+(empty output; the "FAILED" printed by the verifier only reflected the empty file). No certificate for part (ii).

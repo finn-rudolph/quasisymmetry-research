@@ -109,3 +109,5 @@ non-degeneracy conditions are h0 != 0 and g_1 != 0. Sanity: `--M 0` reproduces M
 - The experiment "levels 1, 3 only, M = 2, (H_2) imposed" (ax0_adapted.py --L 12 --maxlevel 6 --kill s1,nr2,ni2,nr3,ni3) did
   NOT finish: M35's engine needs more than the 15-minute limit at L = 12. Undecided whether (H_2) suffices for M = 2.
 - (AX0_3), stage 13, p = 65521: 4 values of h (17 targets each) and 3 pairs (h, s): all `[1]`.
+- Part-(ii) Q certificate on the slice (1, 0, 3): Singular lift (8 generators) did not finish in 15 min: no certificate.
+- Indicial formula also checked for M = 7, 8 at one rational parameter point, j symbolic (`f9c_num.py`): OK.

@@ -250,7 +250,9 @@ a_n, s_n, n_n; no inverse of g), driver `ax0_adapted.py` (g from (E0), g_1 free 
 - h symbolic: not obtained locally (msolve reaches 2 GB in 5-10 minutes in four formulations: model J plain, 21 variables;
   h localised, 15; parameter-pivot elimination `parelim.py`, 14; model A, 13 variables / 11 equations). Cluster jobs:
   `cluster/README.md`.
-- Characteristic 0: see `result.md` (one slice certificate attempted); no parametric (all h) decision.
+- Characteristic 0: part (i) on the slice (h, s, g_1) = (1, 1, 3) is EXACT over Q (identity 1 = sum T_i E_i with 5 of the 19
+  generators, Singular lift verified by python-flint: `cert_run.sh`, `runs/cert_i_1_1_3.txt`). No certificate for part (ii)
+  (lift not finished in 15 minutes on one slice); no parametric (all h) decision.
 
 ## 5. Zeros of g of higher order at the crossing
 
@@ -261,7 +263,7 @@ a = -h0 X (2 - cX)/(1 - cX), c = 1 + h0^2: helicoid fields with Killing witness.
 
 **Table for order M (EXACT for M = 1, ..., 5, with j, h0 and every a_i that can occur as indeterminates;
 `f0_fuchs.py --M M --K 2M+2 --C 2M+2 --NA 2M+6 --eqs R1_im,T11_re,T11_im`, asserted by `f9_assertM.py`; M = 6 with
-a_7 symbolic only).** Let h0 != 0. After sig_0 = 0 (row R1[X^(j-1)] = 64 h0 j sig_0):
+a_7 symbolic only; M = 7, 8 at one rational parameter point with j symbolic, `f9c_num.py`).** Let h0 != 0. After sig_0 = 0 (row R1[X^(j-1)] = 64 h0 j sig_0):
  - the rows R1[X^(j-1+r)] determine sig_r, pivots 64 h0 (j + r);
  - the rows T11_re[X^(j+M-2+r)] determine nr_r, pivots -64 (M+1) h0 E_M (j+r-1)(j+r)(j+r+1)(j+r+2); in particular nr_0 = 0;
    again 2 sig_1 = -(j+2) ni_0 and nr_1 = h0 ni_0;
