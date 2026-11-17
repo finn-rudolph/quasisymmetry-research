@@ -217,7 +217,8 @@ stage-L data only. (Numerical result for L = 9 at the end of this section.)
 Numerical evidence (CLAIM; `a4_tr.py`, `runs/a4_tr_seed2.txt`; float64, tangent spaces from M36's `jetlib.Solver.tangent`):
 at the 16 real stage-9 jets of Y' in M36's `runs/s9_seed2.npz` (nullity 26, pi_2 of the kernel of rank 3) the relative
 distance of v(y) from pi_2(T_y N_9) is between 0.11 and 0.98 (numerical noise about 1e-8), and the acceleration
-(s1', s2') of the jet differs from that of the tangent vector by O(1). So none of these jets extends to stage 10, in
+(s1', s2') of the jet differs from that of the tangent vector by O(1); at 28 further real jets of Y' (17 elliptic;
+`b2_rebuild.py`, `runs/a4_tr_ell.txt`) it is between 0.064 and 0.785. So none of these jets extends to stage 10, in
 agreement with M36's linear extension test rho_10 > 0; the present test uses stage-9 data only and is scale-free.
 The three universal components agree with the 3-jet to 1e-14 (this checks the corrected rates of the referee).
 On M36's jets over second jets of symmetric type (`runs/symtype.npz`, `runs/a4_tr_symtype.txt`): at the 8 real
@@ -225,6 +226,13 @@ INVARIANT stage-9 jets (nullity 26, det Q of both signs) pi_2(T_y N_9) is orthog
 distance 1.000; the tangent space has no component along d(P + u11), and D~s2 = 0 by parity): this is M32's (TR_9),
 reproduced in floating point by an independent engine at real jets; at the 4 non-invariant jets over symmetric-type
 second jets (the curve where Y' meets P = u11 = 0) the relative distance is 0.41 .. 0.88.
+
+Iteration (T.4) on Y' (`c1_trcurve.py`, `runs/c1_ell3.txt`): the curve C_1 exists over elliptic second jets: Newton's
+method from the jet with distance 0.064 reaches a jet with acceleration defect 1.5e-10 at
+(P, T, u11, u12, u21) = (0.2652, -0.1493, -0.8229, 0.5310, -1.0823) (det Q = 0.159, W0 = -1.53); so the second-jet
+tangency alone does not empty Y'. At 6 consecutive points of C_1 the angle between the lifted velocity and C_1 is
+76.8, 72.3, 70.2, 68.0, 63.2, 45.1 degrees, c = d^3/W^2 is not constant along C_1, and M36's stage-10 defect is
+1.1e-4 .. 1.5e-4: C_2 is empty there, and none of these jets extends.
 
 ## 3a. Proposition F: a jet that is determined by its first integrals cannot lie on an axis with strain (proved; numerical use is a CLAIM)
 
@@ -266,7 +274,9 @@ Numerical evidence (CLAIM; `a7_fi.py`, `runs/a7_fi_seed2.txt`, float64, central 
 of M36's `s9_seed2.npz` the differential of the four invariants above on the kernel of the stage-9 Jacobian
 (dimension 26 = 3 + 23 directions of levels 7-9, which do not move the invariants) has rank 3 (third singular value
 1e-5 .. 5e-3 against 1e-9 .. 1e-6 for the fourth). So at these jets the four lowest first integrals determine the
-6-jet locally, and none of them is the jet of an axis point with strain.
+6-jet locally, and none of them is the jet of an axis point with strain. The same holds at the 28 further jets
+(`runs/a7_fi_ell.txt`), at the 4 jets where Y' crosses P = u11 = 0, and at the 8 real invariant stage-9 jets of M36's
+`symtype.npz` (`runs/a7_fi_symtype.txt`: there W_G = 0 and the three even integrals have rank 3).
 
 ## 4. Theorem G*: on a closed axis one pointwise statement at the maximum of the strain suffices (proved implication)
 

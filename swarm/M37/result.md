@@ -1,12 +1,14 @@
 # M37 result: the pointwise statement of Theorem G, by structure
 
-Status (17 Nov 2026, 11:45 machine time): **(AXG'_L) is not proved for any L, and by M36 it is false at L = 9.** What this lane adds
-is structure: (1) the exact invariant form of the second jet at an axis point (a tangent vector of the hyperbolic
-plane and two constants), with first integrals of all orders; (2) two necessary conditions, formulated at stage L
-alone, that every jet on an axis with strain must satisfy (Propositions T and F), and the finding that M36's new
-component Y' and M32's invariant family violate them at all sampled real points; (3) a weaker pointwise hypothesis
-that suffices for closed axes (Theorem G*); (4) the reason why the orchestrator's direction 1 cannot work as stated,
-and what replaces it. No field was constructed or excluded. Jets are not fields.
+Status (17 Nov 2026, 12:25 machine time): **(AXG'_L) is not proved for any L, and by M36 it is false at L = 9.** What this
+lane adds is structure and a route to exact evidence: (1) the exact invariant form of the second jet at an axis point
+(a tangent vector of the hyperbolic plane and two constants), with first integrals of all orders; (2) necessary
+conditions, formulated at stage L alone, that every jet on an axis with strain must satisfy (Propositions T and F and
+their iteration), and the finding that M36's new component Y' and M32's invariant family violate them at all sampled
+real points; (3) a weaker pointwise hypothesis that suffices for closed axes (Theorem G*); (4) the reason why the
+orchestrator's direction 1 cannot work as stated, and what replaces it; (5) an exact (mod p) stage-10 model with two
+second-jet parameters symbolic, which is what is needed to test (AXG_10) on Y' (cluster job posted; not decidable
+locally). No field was constructed or excluded. Jets are not fields.
 Statements and proofs: `theorem.md`. Log: `NOTES.md`.
 
 ## 1. Proved (LEMMA level: hand proofs in theorem.md from refereed statements; identities machine-checked)
@@ -26,6 +28,8 @@ Statements and proofs: `theorem.md`. Log: `NOTES.md`.
 | Proposition T on Y' | at 44 real stage-9 jets of Y' (the 16 of M36's `s9_seed2.npz`; 28 rebuilt from M36's samples, 17 of them elliptic) the velocity of the second jet misses pi_2(ker J) = T V' by 6% to 98% of its length (noise 1e-8): none extends to stage 10. Agrees with M36's rho_10, by a scale-free test that uses stage-9 data only | `a4_tr.py`, `b2_rebuild.py`, `runs/a4_tr_seed2.txt`, `runs/a4_tr_ell.txt` |
 | Proposition T on the invariant family | at 8 real invariant stage-9 jets (random real second jets of symmetric type, elliptic and hyperbolic) v is orthogonal to pi_2(ker J) to round-off: M32's (TR_9), which was exact mod p on rational slices, reproduced at real jets by an independent floating-point engine. At the 4 jets where Y' crosses P = u11 = 0: 41% to 88% | `runs/a4_tr_symtype.txt` |
 | Proposition F on Y' | the four lowest invariant first integrals (d, W_G, H_FF)/\|W\|^(2/3), H_GG have a differential of rank 3 on ker J at all 44 jets (third singular value 1e-6 .. 5e-3, noise 1e-9 .. 1e-6): the constants determine the 6-jet locally; no axis with strain through these jets | `a7_fi.py`, `runs/a7_fi_seed2.txt`, `runs/a7_fi_ell.txt` |
+| Proposition F on the invariant family | at the 8 real invariant stage-9 jets the odd integral W_G vanishes and the three even ones (d, H_FF)/\|W\|^(2/3), H_GG have rank 3 on ker J: the invariant jet is determined by its constants, so it is not on an axis with strain: (AX)(i) at these real jets by a third route (after M36's rho_10 and Proposition T). Rank 3 also at the 4 jets where Y' crosses P = u11 = 0 | `runs/a7_fi_symtype.txt` |
+| The tangency curve (invariant core, second step) | the second-jet tangency of Proposition T is NOT violated everywhere: Newton from an elliptic jet of Y' reaches the curve C where the acceleration defect vanishes (1.5e-10), at (P,T,u11,u12,u21) = (0.2652, -0.1493, -0.8229, 0.5310, -1.0823), det Q = +0.159. Along C (6 points): the angle between the velocity and C is 77, 72, 70, 68, 63, 45 degrees, the invariant constant d^3/W^2 varies along C, and M36's stage-10 defect is 1.1e-4 .. 1.5e-4: no axis arc along C, no stage-10 jet on C | `c1_trcurve.py`, `runs/c1_ell3.txt` |
 | Ellipticity | M36's samples of Y' contain second jets with det Hess_perp psi > 0 (33 of 100 guarded samples; one whole random start): restricting to elliptic axes does not remove Y' | `a1_invariants.py`, `a2_look.py` |
 | Near-axis theory on jets | M23's second-order near-axis equation Q2 (Theorem 2 of M23: one ODE along the axis with three constants b20, b02, b11) holds on M36's certified elliptic real stage-9 jet: the constants fitted from Q2, DQ2, D^2 Q2 satisfy D^3 Q2 = 0 to 4e-13 (terms 2e2). Dictionary: eta^4 = y^2 kappa^4 / det Q, nu = y kappa^2. So the formal Boozer expansion (X28, M23), the Cartesian jets (M36) and the invariant series of this lane agree beyond first order | `a8_q2.py` |
 | (A\*) at stage 9 | A takes both signs on the 16 jets of Y' (7 positive, 9 negative): the strain-maximum condition does not by itself empty Y'; (A\*) matters from stage 10 on | `a6_check_A.py` |
@@ -55,17 +59,21 @@ Statements and proofs: `theorem.md`. Log: `NOTES.md`.
 
 ## 4. What remains (in order of promise)
 
-1. (AXG_10) or (A\*_10): only numerical evidence (M36's rho_10 and searches; Propositions T, F here). An exact
-   decision needs global knowledge of the stage-9 variety. Suggested slicing for an exact (mod p) job: fix the BASE
-   point (x, y, t) = (P + u11, T + u12, T + u21) with x != 0 and leave the velocity (u11, T) free: over such a base point
-   the fibre contains NO invariant jet (they need P = u11 = 0, hence x = 0), whereas over a triple (T, u12, u21) it
-   contains all 535; W0 = -4 y != 0 is automatic. Stage 9 is then zero-dimensional (the branches of Y' and of any
-   unknown component), stage 10 should be the unit ideal.
+1. (AXG_10) or (A\*_10): only numerical evidence (M36's rho_10 and searches; Propositions T, F here). **Exact
+   evidence needs two second-jet parameters symbolic** (a fixed rational second jet is not on the image of Y'; the
+   cluster's I10 = [1] does not concern Y'). Prepared here: `gb1_export_base.py` (modified copy of M32's gx7; internal
+   validation True) and `gb2_reduce.py`; cluster jobs TS10e / TS10h in `cluster/README.md` (ASK posted 12:20):
+   (T, u12, u21) fixed, (P, u11) variables, stage 10; on such a slice W0 and s2 are fixed non-zero, so no saturation is
+   needed and the expected answer is [1]; the slice contains points of Y' and one symmetric-type second jet. Sizes:
+   raw model 84 generators in 76 variables, degree <= 9 (25 s to generate); msolve exceeds 3 GB locally. The 36
+   variables of levels 7-9 occur only linearly (`gb3_check_linear.py`). The base-point slice (x, y, t fixed with
+   x != 0, velocity free: no invariant jet over it) is the alternative; M36 ran it numerically (3 more real jets of Y'
+   over one base point, none extends).
 2. A certified version of Proposition T or F at M36's certified jet (interval linear algebra): would make "this real
    stage-9 jet does not extend" a theorem. On compact pieces of Y'(R) the same gives certified non-extension.
-3. The curve where Y' satisfies the second-jet tangency of Proposition T (two equations on the 3-fold): any stage-10
-   jet over Y' lies over it; scanning it for the remaining conditions would turn "186 random points" into a
-   one-dimensional search.
+3. The curve C where Y' satisfies the second-jet tangency of Proposition T: any stage-10 jet over Y' lies over it.
+   `c1_trcurve.py` finds and follows it (6 points so far, Section 2); following all real branches would turn "random
+   points of a 3-fold" into a one-dimensional search. The Newton step is slow where the Jacobian of the defect grows.
 4. With pressure: Lemma H and Lemma C carry over verbatim for the normalised field wherever (F, G) are coordinates on
    the orbit space near the axis; the conclusion of a Theorem G_p would only be "the axis is a circle".
 
@@ -83,7 +91,9 @@ c -> infinity. The exact (mod p) alternative is the base-point slice of item 1.
 
 ## 5. Files (swarm/M37/)
 
-`theorem.md`, `result.md`, `NOTES.md`; tools: `tps.py` (truncated power series in x, y, z), `axis.py` (invariants of a
+`theorem.md`, `result.md`, `NOTES.md`, `cluster/README.md`; exact model: `gb1_export_base.py`, `gb2_reduce.py`,
+`gb3_check_linear.py`; invariant core: `c1_trcurve.py`, `b2_rebuild.py`; near-axis cross-check: `a8_q2.py`,
+`a9_check_vii.py`; tools: `tps.py` (truncated power series in x, y, z), `axis.py` (invariants of a
 jet along the field line through the base point: kappa, tau, P, T, u_ij, s1, s2, W, det Q, H, as series; D = arclength
 derivative); checks: `a3_check_axis.py` (Lemma H), `a5_integrals.py` (Lemma C), `a6_check_A.py` (formula for A),
 `a4_tr.py` (Proposition T on M36's jets), `a7_fi.py` (Proposition F), `a1_invariants.py`, `a2_look.py` (ellipticity of
@@ -97,3 +107,7 @@ Reproduce (repository root):
     swarm/sw run M37 swarm/M37/a4_tr.py swarm/M36/runs/symtype.npz                # ... on the invariant family
     swarm/sw run M37 swarm/M37/a7_fi.py swarm/M36/runs/s9_seed2.npz               # Proposition F on Y' (3 min)
     swarm/sw run M37 swarm/M37/a6_check_A.py swarm/M36/runs/s9_seed2.npz          # the strain-maximum condition A
+    swarm/sw run M37 swarm/M37/a8_q2.py                                           # M23's Q2 on the elliptic certified jet
+    swarm/sw run M37 swarm/M37/a9_check_vii.py                                    # Lemma H (vi), (vii)
+    swarm/sw run M37 swarm/M37/c1_trcurve.py swarm/M37/runs/ell_jets.npz 3 5 0.05 # the tangency curve C (5 min)
+    swarm/sw run M37 swarm/M37/gb1_export_base.py 1 1 -3 --slice triple --p 65521 --L 10 --tag tr10_1_1_m3   # exact model (25 s)

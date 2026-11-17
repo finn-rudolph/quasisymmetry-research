@@ -1,10 +1,24 @@
 # M37 NOTES
 
-**Status (17 Nov 11:42, machine time = bulletin time):** result.md + theorem.md written (first complete version); near-axis cross-check added. started 10:25. Reading done (guide 2.4, 4, 5, 6.5; M32 result/theorem/NOTES + referee; M28 Sec. 1;
-M23 result/theorem; M20 result/theorem; M36 NOTES + tools). M36 has shown (numerically, 70 digits) that (AXG'_9) is FALSE
-over R (component Y'), so the target is L >= 10 and the structure of the exceptional sets. Nothing proved yet.
+**Status (17 Nov 12:30, machine time = bulletin time): session 1 ended by M37 (context nearly used). Nothing is running.**
+(AXG'_L) is NOT proved; by M36 it is false at L = 9, the target is (AXG_10) (or the weaker (A*_10) / Proposition F).
+Written: `theorem.md` (Lemma H, Lemma C, Propositions T and F, Corollary F', Theorem G*; all with hand proofs),
+`result.md` (what is proved, numerical findings, answers to the brief, what remains), `cluster/README.md` (jobs TS10e,
+TS10h, TS9e, BS10; ASK posted 12:20).
 
-## 0. First observations (to be written up in theorem.md; items marked (h) are hand derivations not yet machine-checked)
+RESUME HERE:
+1. Cluster answer for TS10e / TS10h (stage 10 on a 2-parameter slice that meets Y'; expected [1]). If msolve cannot
+   do the raw model, use the linear structure (36 variables of levels 7-9 linear: block elimination) or a weighted
+   ordering in Singular; see cluster/README.md "Sizes and local experience". If NOT unit: first-order finding, look
+   at the real points and go to stage 11.
+2. Follow all real branches of the tangency curve C in Y' (`c1_trcurve.py`; 6 points so far, angle 45-77 degrees,
+   rho_10 ~ 1e-4): the Newton step slows down where the Jacobian of the defect grows (C+5 of runs/c1_ell3.txt).
+3. Certified versions (interval arithmetic) of Proposition T / F at M36's two certified jets.
+4. Structure not yet used: Lemma H (vii) (quadrupole = deviation of z' from the rotation field of H^2) and the validated
+   bridge to M23's near-axis flow (`a8_q2.py`): the third-order objects of M23 (runs/xi_polys.txt: T2expr, C3hat,
+   Xi-hat) can now be evaluated on jets (eta^4 = y^2 kappa^4/det Q, nu = y kappa^2; elliptic jets only).
+
+## 0. First observations (now proved in theorem.md and machine-checked: a3, a5, a6, a9; kept as the short version)
 
 1. (h) **Invariant form of the second jet at an axis point.** With M32's notation (kappa, tau, P, T, s1, s2; B0 = 1) put
    z := (P + s1) + i (T - tau). Then grad F = 2 kappa n, grad G = -2 kappa [(P + s1) n + (T - tau) b], so z is the
@@ -29,7 +43,7 @@ over R (component Y'), so the target is L >= 10 and the structure of the excepti
    Variant: if S != 0 everywhere on the closed axis, the direction of z' takes every value, so there are axis points
    with s2 = 0, s1 != 0 (never of symmetric type): a 4-parameter statement.
 
-## 1. Plan
+## 1. Plan (of 10:45; R1-R3 done, R4 only as the count in theorem.md Remark C.2)
 
 - R1: machine-check item 1 (and the level-3 constants of item 2) on M36's real jets; implement D (re-centring along
   the axis with re-normalisation) on M36's coefficient layout.
@@ -132,3 +146,7 @@ over R (component Y'), so the target is L >= 10 and the structure of the excepti
   the slice; TS10h: (2,3,-1); TS9e; BS10), ASK posted. `gb3_check_linear.py`: in the model the 36 kernel coordinates
   of levels 7-9 that occur enter only linearly (maximal degree of a monomial in them: 1).
   Large files in runs/ (*.json > 2 MB, *.ms) are not committed; regenerate with the commands of cluster/README.md.
+- 12:28 `runs/a7_fi_symtype.txt`: Proposition F at M36's symmetric-type jets: at the 8 real invariant jets W_G = 0
+  (odd) and the three even invariants have rank 3 (third singular value 2e-6 .. 1.5e-3, fourth 1e-13): the invariant
+  jet is determined by its constants: (AX)(i) at these jets by a third route. Rank 3 also at the 4 jets of Y' over
+  symmetric-type second jets.
