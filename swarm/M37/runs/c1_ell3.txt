@@ -5,3 +5,5 @@ Newton to C: converged (|a| = 1.55e-10, 23 s)
   C  +2: q = +0.2862 -0.1263 -0.8580 +0.5104 -1.1748 | W0 -1.536 detQ +0.1728 |S| 0.920 | |a| 2.7e-11 | angle(velocity, C) =  70.2 deg | rho_10 = 1.26e-04 | sv(Da) 1.3e+01 1.8e+00
   C  +3: q = +0.2938 -0.1165 -0.8702 +0.4983 -1.2198 | W0 -1.527 detQ +0.1780 |S| 0.942 | |a| 3.6e-11 | angle(velocity, C) =  68.0 deg | rho_10 = 1.17e-04 | sv(Da) 1.8e+01 2.7e+00
   C  +4: q = +0.3001 -0.1083 -0.8795 +0.4839 -1.2594 | W0 -1.502 detQ +0.1780 |S| 0.961 | |a| 1.3e-10 | angle(velocity, C) =  63.2 deg | rho_10 = 1.12e-04 | sv(Da) 2.5e+01 4.4e+00
+  C  +5: q = +0.3054 -0.1035 -0.8839 +0.4661 -1.2843 | W0 -1.451 detQ +0.1686 |S| 0.974 | |a| 8.0e-10 | angle(velocity, C) =  45.1 deg | rho_10 = 1.10e-04 | sv(Da) 4.4e+01 8.7e+00
+(stopped by M37 after C+5: the next Newton step was slow)

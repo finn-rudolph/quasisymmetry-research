@@ -109,3 +109,19 @@ over R (component Y'), so the target is L >= 10 and the structure of the excepti
   the axial vorticity of the witness never vanishes, |tau + s2| >= omega. (From Lemma H (vi) and x' = -2 s2 y.)
   CAUTION for whoever continues: `pgrep -f name` in a waiting loop matches the loop's own command line; use
   run_in_background instead.
+- 11:55 `c1_trcurve.py` (`runs/c1_ell3.txt`): from the elliptic jet closest to tangency, Newton reaches the curve C
+  (acceleration defect 1.5e-10) at q = (0.2652, -0.1493, -0.8229, 0.5310, -1.0823), det Q = +0.159: so the second-jet
+  tangency of Prop. T alone does NOT empty Y' (the universal statement "(TR2_9)" is false, as the count predicts). Along
+  C (6 points, steps of 0.05 in second-jet space): angle between the velocity and C 76.8, 72.3, 70.2, 68.0, 63.2,
+  45.1 degrees, d^3/W^2 varies monotonically (1.7e-3 .. 2.4e-3 on the first four), rho_10 = 1.1e-4 .. 1.5e-4: no arc
+  along C, no stage-10 extension on C. Stopped after C+5 (the next Newton step was slow; the Jacobian of the defect
+  grows there: 44, 8.7).
+- 12:00 ORCH: cluster job I10 of M32 (fixed symmetric-type second jet (1,6,1), general jets, stage 10) = [1] in 110 s,
+  2 GB. So exact stage-10 jobs are cheap when the second jet is numeric. To reach Y' two second-jet parameters must
+  be symbolic. `gb1_export_base.py` (modified copy of M32's gx7; --slice base: (x,y,t) fixed, (u11,T) symbolic;
+  --slice triple: (T,u12,u21) fixed, (P,u11) symbolic), `gb2_reduce.py` (constant-pivot elimination, msolve file).
+  Sizes: base slice (1,2,-3), stage 9: model 65 variables / 56 equations / degree <= 8 (10 s); after elimination 30
+  equations in 32 variables, degree <= 16, <= 18541 terms (the symbolic T destroys most constant pivots).
+  Triple slice (2,3,-1), stage 10: model 79 variables / 84 equations / degree <= 9 (23 s, validation True); on this
+  slice W0 = -20 and 2 s2 = 2 are fixed, so NO saturation is needed and the expected stage-10 answer is [1].
+  Reduction running.
