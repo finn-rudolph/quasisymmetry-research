@@ -1,6 +1,6 @@
 # M29 notes (the human-readable guide)
 
-**Status (16 Nov, 20:40):** writing `guide.tex`: Sections 1-6 written and test-compiled (figures render); next Section 7 (open questions), appendices A-E, bibliography; then latexmk in swarm/M29 and DRAFT 1 sync.
+**Status (16 Nov, 21:05):** complete first draft of `guide.tex` compiles (27 pages); proofreading before the DRAFT 1 sync.
 
 ## Plan
 

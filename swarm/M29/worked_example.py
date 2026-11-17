@@ -10,6 +10,7 @@ depends only on (B(0), u(0)) and a right-hand side b_n that is a polynomial in t
     kernel of A_n     = the new free parameters of level n,
     cokernel of A_n   = the compatibility conditions that b_n (i.e. the lower levels) must satisfy.
 
+Part 0: the two identities behind the compatibility conditions (Section 4.2 of the guide).
 Part A: general jets, levels 2-4: the counts (kernel n + 5, cokernel (n-2)^2, of which C(n-2,2) are not identities),
         and the first genuine condition (level 4) in closed form: Laplace(u . grad |B|^2)(0) = 0.
 Part B: jets invariant under the half-turn about the x-axis (stellarator symmetry, base point on the line):
@@ -23,7 +24,7 @@ Run:  swarm/sw run M29 swarm/M29/worked_example.py        (sympy only; about a m
 import itertools
 import sympy as sp
 
-x, y, z = X = sp.symbols('x y z')
+x, y, z = X = sp.symbols('x y z', real=True)
 grad = lambda f: sp.Matrix([sp.diff(f, v) for v in X])
 div = lambda v: sum(sp.diff(v[i], X[i]) for i in range(3))
 lap = lambda f: sum(sp.diff(f, v, 2) for v in X)
@@ -101,7 +102,26 @@ def span_dim(polys, gens):
 
 
 # ------------------------------------------------------------------------------------------------------------
-print('PART A. General jets at a point; normal form B(0) = e_z, u(0) = (a, 0, 1) with a = 2/3')
+print('PART 0. Two identities (harmonic chi, arbitrary polynomial u)')
+chi = sp.expand(sp.re(sp.expand((x + sp.I * y)**4)) + 3 * sp.im(sp.expand((y + sp.I * z)**3))
+                - 2 * sp.re(sp.expand((x + sp.I * z)**5)) + x * y * z + z + 2 * x * z - y * z)
+u = sp.Matrix([x**2 * z - 3 * y + x * y * z, 2 * x - y**2 * z + z**3, 1 + x * y - 5 * z**2 * x + y**3])
+assert sp.expand(lap(chi)) == 0
+B = grad(chi)
+F = B.dot(B)
+h = sp.hessian(chi, X)
+S = (u.jacobian(X) + u.jacobian(X).T) / 2
+key = along(u, F) - along(B, u.dot(B)) - B.dot(bracket(u, B))
+assert sp.expand(key) == 0
+print('   u.grad F = B.grad(u.B) + B.[u,B]                                       (curl B = 0):  OK')
+contract = lambda P, Q: sum(P[i, j] * Q[i, j] for i in range(3) for j in range(3))
+rhs = (2 * div(S * grad(F)) + 4 * contract(h, S.applyfunc(lambda e: along(B, e)))
+       + 4 * contract(h, bracket(u, B).jacobian(X)) - grad(F).dot(grad(div(u))))
+assert sp.expand(lap(along(u, F)) - rhs) == 0
+print('   Laplace(u.grad F) = 2 div(S grad F) + 4 Hess(chi):(B.grad)S + 4 Hess(chi):grad[u,B] - grad F.grad(div u):  OK')
+
+# ------------------------------------------------------------------------------------------------------------
+print('\nPART A. General jets at a point; normal form B(0) = e_z, u(0) = (a, 0, 1) with a = 2/3')
 a0 = sp.Rational(2, 3)
 chi, u, kc, table, cond = tower(4, False, (z, sp.Matrix([a0, 0, 1])))
 show(table)
@@ -227,8 +247,9 @@ S = ((uc.jacobian(Y) + uc.jacobian(Y).T) / 2).doit()
 Fh = Bc.dot(Bc)
 Gh = sum(Bc[i] * sp.diff(Fh, Y[i]) for i in range(3))
 assert sp.simplify(Gh) == 0
+norm2 = sp.simplify(((S * S).trace() / 2).subs({yy: 0, xx: R}))             # = S_{R phi}^2 + S_{R Z}^2
+assert sp.simplify(norm2 - sp.diff(al, R)**2 * (R**2 * c_**2 + d_**2) / (4 * c_**2)) == 0
 print('   helicoid field B = (d/R) e_phi + c e_Z with u = alpha(R) R e_phi + beta(R) e_Z, alpha d + beta c = 1:')
 print('     E holds for every function alpha;  G = B . grad|B|^2 = 0, so W = 0;')
-print('     strain of u = ', sp.simplify(sp.sqrt(sp.simplify((S * S).trace() / 2)).subs({yy: 0, xx: R})),
-          ' x (unit shear): zero iff alpha\' = 0')
+print('     |strain of u|^2 = alpha\'(R)^2 (R^2 c^2 + d^2)/(4 c^2): u is Killing iff alpha is constant')
 print('\nALL OK')
