@@ -1,0 +1,11 @@
+M = 2;  a_1..a_M = ['-2*(h0)', '-1*(h0)*(h0^2 + 1)']
+g_M = -6*(h0^5 + 2*h0^3 + h0 + a3) ;  k_1 = 1*(3*h0^2 + 1) ; h_1 = 2*(h0)^3
+  background check R1_im  : X^0..X^3 coefficients zero: [True, True, True, True]
+  background check T11_re : X^0..X^3 coefficients zero: [True, True, True, True]
+  background check T11_im : X^0..X^3 coefficients zero: [True, True, True, True]
+  background check D11_re : X^0..X^3 coefficients zero: [True, True, True, True]
+  background check D11_im : X^0..X^3 coefficients zero: [True, True, True, True]
+(61.1s)
+R1_im: nominal leading exponent j-1  (61.3s)
+T11_re: nominal leading exponent j-3  (113.8s)
+T11_im: nominal leading exponent j-3  (176.3s)

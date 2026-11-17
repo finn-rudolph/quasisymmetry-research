@@ -1,0 +1,288 @@
+M = 1, j = 2, stage 0, h0 = -7/3, g_M = 1786/27, seed 1
+  R1_im   first non-zero order j-1;  linear table exact below order j+1 = 2j-1
+  T11_re  first non-zero order j-1;  linear table exact below order j+0 = 2j-2
+  T11_im  first non-zero order j-1;  linear table exact below order j+0 = 2j-2
+  D11_re  first non-zero order j-1;  linear table exact below order j+0 = 2j-2
+  D11_im  first non-zero order j-2;  linear table exact below order j-1 = 2j-3
+M = 1, j = 2, stage 1, h0 = -7/3, g_M = 1786/27, seed 1
+  R1_im   first non-zero order j+0;  linear table exact below order j+2 = 2j+0
+  T11_re  first non-zero order j-1;  linear table exact below order j+1 = 2j-1
+  T11_im  first non-zero order j+0;  linear table exact below order j+2 = 2j+0
+  D11_re  first non-zero order j-1;  linear table exact below order j+1 = 2j-1
+  D11_im  first non-zero order j-1;  linear table exact below order j+1 = 2j-1
+M = 1, j = 2, stage 2, h0 = -7/3, g_M = 1786/27, seed 1
+  R1_im   first non-zero order j+0;  linear table exact below order j+3 = 2j+1
+  T11_re  first non-zero order j+0;  linear table exact below order j+2 = 2j+0
+  T11_im  first non-zero order j+0;  linear table exact below order j+2 = 2j+0
+  D11_re  first non-zero order j+0;  linear table exact below order j+2 = 2j+0
+  D11_im  first non-zero order j-1;  linear table exact below order j+1 = 2j-1
+M = 1, j = 2, stage 3, h0 = -7/3, g_M = 1786/27, seed 1
+  R1_im   first non-zero order j+1;  linear table exact below order j+3 = 2j+1
+  T11_re  first non-zero order j+1;  linear table exact below order (all 6 orders agree)
+  T11_im  first non-zero order j+1;  linear table exact below order (all 6 orders agree)
+  D11_re  first non-zero order j+1;  linear table exact below order (all 6 orders agree)
+  D11_im  first non-zero order j+0;  linear table exact below order j+2 = 2j+0
+M = 1, j = 2, stage 0, h0 = -7/3, g_M = 1768/27, seed 2
+  R1_im   first non-zero order j-1;  linear table exact below order j+1 = 2j-1
+  T11_re  first non-zero order j-1;  linear table exact below order j+0 = 2j-2
+  T11_im  first non-zero order j-1;  linear table exact below order j+0 = 2j-2
+  D11_re  first non-zero order j-1;  linear table exact below order j+0 = 2j-2
+  D11_im  first non-zero order j-2;  linear table exact below order j-1 = 2j-3
+M = 1, j = 2, stage 1, h0 = -7/3, g_M = 1768/27, seed 2
+  R1_im   first non-zero order j+0;  linear table exact below order j+2 = 2j+0
+  T11_re  first non-zero order j-1;  linear table exact below order j+1 = 2j-1
+  T11_im  first non-zero order j+0;  linear table exact below order j+2 = 2j+0
+  D11_re  first non-zero order j-1;  linear table exact below order j+1 = 2j-1
+  D11_im  first non-zero order j-1;  linear table exact below order j+1 = 2j-1
+M = 1, j = 2, stage 2, h0 = -7/3, g_M = 1768/27, seed 2
+  R1_im   first non-zero order j+0;  linear table exact below order j+3 = 2j+1
+  T11_re  first non-zero order j+0;  linear table exact below order j+2 = 2j+0
+  T11_im  first non-zero order j+0;  linear table exact below order j+2 = 2j+0
+  D11_re  first non-zero order j+0;  linear table exact below order j+2 = 2j+0
+  D11_im  first non-zero order j-1;  linear table exact below order j+1 = 2j-1
+M = 1, j = 2, stage 3, h0 = -7/3, g_M = 1768/27, seed 2
+  R1_im   first non-zero order j+1;  linear table exact below order j+3 = 2j+1
+  T11_re  first non-zero order j+1;  linear table exact below order (all 6 orders agree)
+  T11_im  first non-zero order j+1;  linear table exact below order (all 6 orders agree)
+  D11_re  first non-zero order j+1;  linear table exact below order (all 6 orders agree)
+  D11_im  first non-zero order j+0;  linear table exact below order j+2 = 2j+0
+M = 1, j = 3, stage 0, h0 = -7/3, g_M = 1786/27, seed 1
+  R1_im   first non-zero order j-1;  linear table exact below order j+2 = 2j-1
+  T11_re  first non-zero order j-1;  linear table exact below order j+1 = 2j-2
+  T11_im  first non-zero order j-1;  linear table exact below order j+1 = 2j-2
+  D11_re  first non-zero order j-1;  linear table exact below order j+1 = 2j-2
+  D11_im  first non-zero order j-2;  linear table exact below order j+0 = 2j-3
+M = 1, j = 3, stage 1, h0 = -7/3, g_M = 1786/27, seed 1
+  R1_im   first non-zero order j+0;  linear table exact below order j+3 = 2j+0
+  T11_re  first non-zero order j-1;  linear table exact below order j+2 = 2j-1
+  T11_im  first non-zero order j+0;  linear table exact below order (all 6 orders agree)
+  D11_re  first non-zero order j-1;  linear table exact below order j+2 = 2j-1
+  D11_im  first non-zero order j-1;  linear table exact below order j+2 = 2j-1
+M = 1, j = 3, stage 2, h0 = -7/3, g_M = 1786/27, seed 1
+  R1_im   first non-zero order j+0;  linear table exact below order j+4 = 2j+1
+  T11_re  first non-zero order j+0;  linear table exact below order (all 6 orders agree)
+  T11_im  first non-zero order j+0;  linear table exact below order (all 6 orders agree)
+  D11_re  first non-zero order j+0;  linear table exact below order (all 6 orders agree)
+  D11_im  first non-zero order j+0;  linear table exact below order j+2 = 2j-1
+M = 1, j = 3, stage 3, h0 = -7/3, g_M = 1786/27, seed 1
+  R1_im   first non-zero order j+1;  linear table exact below order j+4 = 2j+1
+  T11_re  first non-zero order j+1;  linear table exact below order (all 6 orders agree)
+  T11_im  first non-zero order j+1;  linear table exact below order (all 6 orders agree)
+  D11_re  first non-zero order j+1;  linear table exact below order (all 6 orders agree)
+  D11_im  first non-zero order j+0;  linear table exact below order (all 6 orders agree)
+M = 1, j = 3, stage 0, h0 = -7/3, g_M = 1768/27, seed 2
+  R1_im   first non-zero order j-1;  linear table exact below order j+2 = 2j-1
+  T11_re  first non-zero order j-1;  linear table exact below order j+1 = 2j-2
+  T11_im  first non-zero order j-1;  linear table exact below order j+1 = 2j-2
+  D11_re  first non-zero order j-1;  linear table exact below order j+1 = 2j-2
+  D11_im  first non-zero order j-2;  linear table exact below order j+0 = 2j-3
+M = 1, j = 3, stage 1, h0 = -7/3, g_M = 1768/27, seed 2
+  R1_im   first non-zero order j+0;  linear table exact below order j+3 = 2j+0
+  T11_re  first non-zero order j-1;  linear table exact below order j+2 = 2j-1
+  T11_im  first non-zero order j+0;  linear table exact below order (all 6 orders agree)
+  D11_re  first non-zero order j-1;  linear table exact below order j+2 = 2j-1
+  D11_im  first non-zero order j-1;  linear table exact below order j+2 = 2j-1
+M = 1, j = 3, stage 2, h0 = -7/3, g_M = 1768/27, seed 2
+  R1_im   first non-zero order j+0;  linear table exact below order j+4 = 2j+1
+  T11_re  first non-zero order j+0;  linear table exact below order (all 6 orders agree)
+  T11_im  first non-zero order j+0;  linear table exact below order (all 6 orders agree)
+  D11_re  first non-zero order j+0;  linear table exact below order (all 6 orders agree)
+  D11_im  first non-zero order j+0;  linear table exact below order j+2 = 2j-1
+M = 1, j = 3, stage 3, h0 = -7/3, g_M = 1768/27, seed 2
+  R1_im   first non-zero order j+1;  linear table exact below order j+4 = 2j+1
+  T11_re  first non-zero order j+1;  linear table exact below order (all 6 orders agree)
+  T11_im  first non-zero order j+1;  linear table exact below order (all 6 orders agree)
+  D11_re  first non-zero order j+1;  linear table exact below order (all 6 orders agree)
+  D11_im  first non-zero order j+0;  linear table exact below order (all 6 orders agree)
+M = 1, j = 4, stage 0, h0 = -7/3, g_M = 1786/27, seed 1
+  R1_im   first non-zero order j-1;  linear table exact below order j+3 = 2j-1
+  T11_re  first non-zero order j-1;  linear table exact below order j+2 = 2j-2
+  T11_im  first non-zero order j-1;  linear table exact below order j+2 = 2j-2
+  D11_re  first non-zero order j-1;  linear table exact below order j+2 = 2j-2
+  D11_im  first non-zero order j-1;  linear table exact below order j+1 = 2j-3
+M = 1, j = 4, stage 1, h0 = -7/3, g_M = 1786/27, seed 1
+  R1_im   first non-zero order j+0;  linear table exact below order j+4 = 2j+0
+  T11_re  first non-zero order j-1;  linear table exact below order (all 6 orders agree)
+  T11_im  first non-zero order j+0;  linear table exact below order (all 6 orders agree)
+  D11_re  first non-zero order j-1;  linear table exact below order (all 6 orders agree)
+  D11_im  first non-zero order j-1;  linear table exact below order (all 6 orders agree)
+M = 1, j = 4, stage 2, h0 = -7/3, g_M = 1786/27, seed 1
+  R1_im   first non-zero order j+0;  linear table exact below order (all 6 orders agree)
+  T11_re  first non-zero order j+0;  linear table exact below order (all 6 orders agree)
+  T11_im  first non-zero order j+0;  linear table exact below order (all 6 orders agree)
+  D11_re  first non-zero order j+0;  linear table exact below order (all 6 orders agree)
+  D11_im  first non-zero order j-1;  linear table exact below order (all 6 orders agree)
+M = 1, j = 4, stage 3, h0 = -7/3, g_M = 1786/27, seed 1
+  R1_im   first non-zero order j+1;  linear table exact below order (all 6 orders agree)
+  T11_re  first non-zero order j+1;  linear table exact below order (all 6 orders agree)
+  T11_im  first non-zero order j+1;  linear table exact below order (all 6 orders agree)
+  D11_re  first non-zero order j+1;  linear table exact below order (all 6 orders agree)
+  D11_im  first non-zero order j+0;  linear table exact below order (all 6 orders agree)
+M = 1, j = 4, stage 0, h0 = -7/3, g_M = 1768/27, seed 2
+  R1_im   first non-zero order j-1;  linear table exact below order j+3 = 2j-1
+  T11_re  first non-zero order j-1;  linear table exact below order j+2 = 2j-2
+  T11_im  first non-zero order j-1;  linear table exact below order j+2 = 2j-2
+  D11_re  first non-zero order j-1;  linear table exact below order j+2 = 2j-2
+  D11_im  first non-zero order j-1;  linear table exact below order j+1 = 2j-3
+M = 1, j = 4, stage 1, h0 = -7/3, g_M = 1768/27, seed 2
+  R1_im   first non-zero order j+0;  linear table exact below order j+4 = 2j+0
+  T11_re  first non-zero order j-1;  linear table exact below order (all 6 orders agree)
+  T11_im  first non-zero order j+0;  linear table exact below order (all 6 orders agree)
+  D11_re  first non-zero order j-1;  linear table exact below order (all 6 orders agree)
+  D11_im  first non-zero order j-1;  linear table exact below order (all 6 orders agree)
+M = 1, j = 4, stage 2, h0 = -7/3, g_M = 1768/27, seed 2
+  R1_im   first non-zero order j+0;  linear table exact below order (all 6 orders agree)
+  T11_re  first non-zero order j+0;  linear table exact below order (all 6 orders agree)
+  T11_im  first non-zero order j+0;  linear table exact below order (all 6 orders agree)
+  D11_re  first non-zero order j+0;  linear table exact below order (all 6 orders agree)
+  D11_im  first non-zero order j-1;  linear table exact below order (all 6 orders agree)
+M = 1, j = 4, stage 3, h0 = -7/3, g_M = 1768/27, seed 2
+  R1_im   first non-zero order j+1;  linear table exact below order (all 6 orders agree)
+  T11_re  first non-zero order j+1;  linear table exact below order (all 6 orders agree)
+  T11_im  first non-zero order j+1;  linear table exact below order (all 6 orders agree)
+  D11_re  first non-zero order j+1;  linear table exact below order (all 6 orders agree)
+  D11_im  first non-zero order j+0;  linear table exact below order (all 6 orders agree)
+M = 1, j = 5, stage 0, h0 = -7/3, g_M = 1786/27, seed 1
+  R1_im   first non-zero order j-1;  linear table exact below order j+4 = 2j-1
+  T11_re  first non-zero order j-1;  linear table exact below order (all 6 orders agree)
+  T11_im  first non-zero order j-1;  linear table exact below order (all 6 orders agree)
+  D11_re  first non-zero order j-1;  linear table exact below order (all 6 orders agree)
+  D11_im  first non-zero order j-2;  linear table exact below order j+2 = 2j-3
+M = 1, j = 5, stage 1, h0 = -7/3, g_M = 1786/27, seed 1
+  R1_im   first non-zero order j+0;  linear table exact below order (all 6 orders agree)
+  T11_re  first non-zero order j-1;  linear table exact below order (all 6 orders agree)
+  T11_im  first non-zero order j+0;  linear table exact below order (all 6 orders agree)
+  D11_re  first non-zero order j-1;  linear table exact below order (all 6 orders agree)
+  D11_im  first non-zero order j-1;  linear table exact below order (all 6 orders agree)
+M = 1, j = 5, stage 2, h0 = -7/3, g_M = 1786/27, seed 1
+  R1_im   first non-zero order j+0;  linear table exact below order (all 6 orders agree)
+  T11_re  first non-zero order j+0;  linear table exact below order (all 6 orders agree)
+  T11_im  first non-zero order j+0;  linear table exact below order (all 6 orders agree)
+  D11_re  first non-zero order j+0;  linear table exact below order (all 6 orders agree)
+  D11_im  first non-zero order j-1;  linear table exact below order (all 6 orders agree)
+M = 1, j = 5, stage 3, h0 = -7/3, g_M = 1786/27, seed 1
+  R1_im   first non-zero order j+1;  linear table exact below order (all 6 orders agree)
+  T11_re  first non-zero order j+1;  linear table exact below order (all 6 orders agree)
+  T11_im  first non-zero order j+1;  linear table exact below order (all 6 orders agree)
+  D11_re  first non-zero order j+1;  linear table exact below order (all 6 orders agree)
+  D11_im  first non-zero order j+0;  linear table exact below order (all 6 orders agree)
+M = 1, j = 5, stage 0, h0 = -7/3, g_M = 1768/27, seed 2
+  R1_im   first non-zero order j-1;  linear table exact below order j+4 = 2j-1
+  T11_re  first non-zero order j-1;  linear table exact below order (all 6 orders agree)
+  T11_im  first non-zero order j-1;  linear table exact below order (all 6 orders agree)
+  D11_re  first non-zero order j-1;  linear table exact below order (all 6 orders agree)
+  D11_im  first non-zero order j-2;  linear table exact below order j+2 = 2j-3
+M = 1, j = 5, stage 1, h0 = -7/3, g_M = 1768/27, seed 2
+  R1_im   first non-zero order j+0;  linear table exact below order (all 6 orders agree)
+  T11_re  first non-zero order j-1;  linear table exact below order (all 6 orders agree)
+  T11_im  first non-zero order j+0;  linear table exact below order (all 6 orders agree)
+  D11_re  first non-zero order j-1;  linear table exact below order (all 6 orders agree)
+  D11_im  first non-zero order j-1;  linear table exact below order (all 6 orders agree)
+M = 1, j = 5, stage 2, h0 = -7/3, g_M = 1768/27, seed 2
+  R1_im   first non-zero order j+0;  linear table exact below order (all 6 orders agree)
+  T11_re  first non-zero order j+0;  linear table exact below order (all 6 orders agree)
+  T11_im  first non-zero order j+0;  linear table exact below order (all 6 orders agree)
+  D11_re  first non-zero order j+0;  linear table exact below order (all 6 orders agree)
+  D11_im  first non-zero order j-1;  linear table exact below order (all 6 orders agree)
+M = 1, j = 5, stage 3, h0 = -7/3, g_M = 1768/27, seed 2
+  R1_im   first non-zero order j+1;  linear table exact below order (all 6 orders agree)
+  T11_re  first non-zero order j+1;  linear table exact below order (all 6 orders agree)
+  T11_im  first non-zero order j+1;  linear table exact below order (all 6 orders agree)
+  D11_re  first non-zero order j+1;  linear table exact below order (all 6 orders agree)
+  D11_im  first non-zero order j+0;  linear table exact below order (all 6 orders agree)
+M = 1, j = 6, stage 0, h0 = -7/3, g_M = 1786/27, seed 1
+  R1_im   first non-zero order j-1;  linear table exact below order (all 6 orders agree)
+  T11_re  first non-zero order j-1;  linear table exact below order (all 6 orders agree)
+  T11_im  first non-zero order j-1;  linear table exact below order (all 6 orders agree)
+  D11_re  first non-zero order j-1;  linear table exact below order (all 6 orders agree)
+  D11_im  first non-zero order j-2;  linear table exact below order (all 6 orders agree)
+M = 1, j = 6, stage 1, h0 = -7/3, g_M = 1786/27, seed 1
+  R1_im   first non-zero order j+0;  linear table exact below order (all 6 orders agree)
+  T11_re  first non-zero order j-1;  linear table exact below order (all 6 orders agree)
+  T11_im  first non-zero order j+0;  linear table exact below order (all 6 orders agree)
+  D11_re  first non-zero order j-1;  linear table exact below order (all 6 orders agree)
+  D11_im  first non-zero order j-1;  linear table exact below order (all 6 orders agree)
+M = 1, j = 6, stage 2, h0 = -7/3, g_M = 1786/27, seed 1
+  R1_im   first non-zero order j+0;  linear table exact below order (all 6 orders agree)
+  T11_re  first non-zero order j+0;  linear table exact below order (all 6 orders agree)
+  T11_im  first non-zero order j+0;  linear table exact below order (all 6 orders agree)
+  D11_re  first non-zero order j+0;  linear table exact below order (all 6 orders agree)
+  D11_im  first non-zero order j-1;  linear table exact below order (all 6 orders agree)
+M = 1, j = 6, stage 3, h0 = -7/3, g_M = 1786/27, seed 1
+  R1_im   first non-zero order j+1;  linear table exact below order (all 6 orders agree)
+  T11_re  first non-zero order j+1;  linear table exact below order (all 6 orders agree)
+  T11_im  first non-zero order j+1;  linear table exact below order (all 6 orders agree)
+  D11_re  first non-zero order j+1;  linear table exact below order (all 6 orders agree)
+  D11_im  first non-zero order j+0;  linear table exact below order (all 6 orders agree)
+M = 1, j = 6, stage 0, h0 = -7/3, g_M = 1768/27, seed 2
+  R1_im   first non-zero order j-1;  linear table exact below order (all 6 orders agree)
+  T11_re  first non-zero order j-1;  linear table exact below order (all 6 orders agree)
+  T11_im  first non-zero order j-1;  linear table exact below order (all 6 orders agree)
+  D11_re  first non-zero order j-1;  linear table exact below order (all 6 orders agree)
+  D11_im  first non-zero order j-2;  linear table exact below order (all 6 orders agree)
+M = 1, j = 6, stage 1, h0 = -7/3, g_M = 1768/27, seed 2
+  R1_im   first non-zero order j+0;  linear table exact below order (all 6 orders agree)
+  T11_re  first non-zero order j-1;  linear table exact below order (all 6 orders agree)
+  T11_im  first non-zero order j+0;  linear table exact below order (all 6 orders agree)
+  D11_re  first non-zero order j-1;  linear table exact below order (all 6 orders agree)
+  D11_im  first non-zero order j-1;  linear table exact below order (all 6 orders agree)
+M = 1, j = 6, stage 2, h0 = -7/3, g_M = 1768/27, seed 2
+  R1_im   first non-zero order j+0;  linear table exact below order (all 6 orders agree)
+  T11_re  first non-zero order j+0;  linear table exact below order (all 6 orders agree)
+  T11_im  first non-zero order j+0;  linear table exact below order (all 6 orders agree)
+  D11_re  first non-zero order j+0;  linear table exact below order (all 6 orders agree)
+  D11_im  first non-zero order j-1;  linear table exact below order (all 6 orders agree)
+M = 1, j = 6, stage 3, h0 = -7/3, g_M = 1768/27, seed 2
+  R1_im   first non-zero order j+1;  linear table exact below order (all 6 orders agree)
+  T11_re  first non-zero order j+1;  linear table exact below order (all 6 orders agree)
+  T11_im  first non-zero order j+1;  linear table exact below order (all 6 orders agree)
+  D11_re  first non-zero order j+1;  linear table exact below order (all 6 orders agree)
+  D11_im  first non-zero order j+0;  linear table exact below order (all 6 orders agree)
+M = 1, j = 7, stage 0, h0 = -7/3, g_M = 1786/27, seed 1
+  R1_im   first non-zero order j-1;  linear table exact below order (all 6 orders agree)
+  T11_re  first non-zero order j-1;  linear table exact below order (all 6 orders agree)
+  T11_im  first non-zero order j-1;  linear table exact below order (all 6 orders agree)
+  D11_re  first non-zero order j-1;  linear table exact below order (all 6 orders agree)
+  D11_im  first non-zero order j-2;  linear table exact below order (all 6 orders agree)
+M = 1, j = 7, stage 1, h0 = -7/3, g_M = 1786/27, seed 1
+  R1_im   first non-zero order j+0;  linear table exact below order (all 6 orders agree)
+  T11_re  first non-zero order j-1;  linear table exact below order (all 6 orders agree)
+  T11_im  first non-zero order j+0;  linear table exact below order (all 6 orders agree)
+  D11_re  first non-zero order j-1;  linear table exact below order (all 6 orders agree)
+  D11_im  first non-zero order j-1;  linear table exact below order (all 6 orders agree)
+M = 1, j = 7, stage 2, h0 = -7/3, g_M = 1786/27, seed 1
+  R1_im   first non-zero order j+0;  linear table exact below order (all 6 orders agree)
+  T11_re  first non-zero order j+0;  linear table exact below order (all 6 orders agree)
+  T11_im  first non-zero order j+0;  linear table exact below order (all 6 orders agree)
+  D11_re  first non-zero order j+0;  linear table exact below order (all 6 orders agree)
+  D11_im  first non-zero order j-1;  linear table exact below order (all 6 orders agree)
+M = 1, j = 7, stage 3, h0 = -7/3, g_M = 1786/27, seed 1
+  R1_im   first non-zero order j+1;  linear table exact below order (all 6 orders agree)
+  T11_re  first non-zero order j+1;  linear table exact below order (all 6 orders agree)
+  T11_im  first non-zero order j+1;  linear table exact below order (all 6 orders agree)
+  D11_re  first non-zero order j+1;  linear table exact below order (all 6 orders agree)
+  D11_im  first non-zero order j+0;  linear table exact below order (all 6 orders agree)
+M = 1, j = 7, stage 0, h0 = -7/3, g_M = 1768/27, seed 2
+  R1_im   first non-zero order j-1;  linear table exact below order (all 6 orders agree)
+  T11_re  first non-zero order j-1;  linear table exact below order (all 6 orders agree)
+  T11_im  first non-zero order j-1;  linear table exact below order (all 6 orders agree)
+  D11_re  first non-zero order j-1;  linear table exact below order (all 6 orders agree)
+  D11_im  first non-zero order j-2;  linear table exact below order (all 6 orders agree)
+M = 1, j = 7, stage 1, h0 = -7/3, g_M = 1768/27, seed 2
+  R1_im   first non-zero order j+0;  linear table exact below order (all 6 orders agree)
+  T11_re  first non-zero order j-1;  linear table exact below order (all 6 orders agree)
+  T11_im  first non-zero order j+0;  linear table exact below order (all 6 orders agree)
+  D11_re  first non-zero order j-1;  linear table exact below order (all 6 orders agree)
+  D11_im  first non-zero order j-1;  linear table exact below order (all 6 orders agree)
+M = 1, j = 7, stage 2, h0 = -7/3, g_M = 1768/27, seed 2
+  R1_im   first non-zero order j+0;  linear table exact below order (all 6 orders agree)
+  T11_re  first non-zero order j+0;  linear table exact below order (all 6 orders agree)
+  T11_im  first non-zero order j+0;  linear table exact below order (all 6 orders agree)
+  D11_re  first non-zero order j+0;  linear table exact below order (all 6 orders agree)
+  D11_im  first non-zero order j-1;  linear table exact below order (all 6 orders agree)
+M = 1, j = 7, stage 3, h0 = -7/3, g_M = 1768/27, seed 2
+  R1_im   first non-zero order j+1;  linear table exact below order (all 6 orders agree)
+  T11_re  first non-zero order j+1;  linear table exact below order (all 6 orders agree)
+  T11_im  first non-zero order j+1;  linear table exact below order (all 6 orders agree)
+  D11_re  first non-zero order j+1;  linear table exact below order (all 6 orders agree)
+  D11_im  first non-zero order j+0;  linear table exact below order (all 6 orders agree)
