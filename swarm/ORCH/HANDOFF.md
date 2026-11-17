@@ -173,15 +173,6 @@ X36's conditional statement to one pointwise statement); (5) the general case: t
 of 3-jets reaching stage 9; a uniqueness argument for the linear strain equation that must use ~10 derivatives and
 reality; curves that exist without symmetry, where M28 found the obvious ones lead back to the same algebra).
 
-**If the user wants an idea-generation round** (discussed 16 Nov): blind generators will mostly rediscover standard
-routes; summaries lose qualifiers; most of our knowledge is "tried and stalled", which refutes nothing; filtering
-selects vague ideas; iteration converges to the critic; repository agents read everything. Design that avoids this:
-a graded ledger (proved with hypotheses / mod p / tried-and-stalled); generators differ by angle and model (Codex next
-to Claude), not by random subsets; blind generation only for the general case (lanes on the finite statements get
-full information); a fixed format per idea (claim, mechanism, how it passes each proved obstruction, cheapest decisive
-test with predicted outcome); critics may reject only by citing a proved result, otherwise design the test; one file
-per idea with a status; at most two revisions per idea; the orchestrator or the user picks which survivors get a lane.
-
 ## 9. Pending orchestrator tasks
 
 - Sweep and log the cluster (section 0); act on (AX) results (section 5).
