@@ -89,3 +89,23 @@ non-degeneracy conditions are h0 != 0 and g_1 != 0. Sanity: `--M 0` reproduces M
 - Second exporter: M35's `pcross.py` (adapted variables, no inverse of g): `ax0_adapted.py`; slice h0 = 1 agrees (base =
   linear ideal (nr2, ni2, nr3, ni3, ni4, ni5)); symbolic h0: 11 equations, 6 unknowns + a2..a5 + h0, msolve > 2 GB.
 - msolve caveat (M31): leading coefficients >= 2^31 mod p are misread; all my inputs are written reduced mod p.
+
+## Round 8 (17 Nov, 09:15-09:40)
+
+- EXACT over Q: (AX0)(i) on the slice (h, s, g_1) = (1, 1, 3): `cert_run.sh` (export over Q, generator subset by
+  `cert_subset.py`, Singular lift 2.5 min, python-flint verification): PASSED. Part (ii) slice (1, 0, 3): `runs/cert_ii_1_0_3.txt`.
+- (AX0_3) at stage 13: slices OK (`runs/ax0_sweep_M3_L13_65521.txt`). Stage 12 gives O(X^5), stage 11 O(X^4).
+- ORCH queued AX0P2 / AX0P1 / AX0M2 (jobs 29430035-40); answers will be on the bulletin after the maintenance.
+- theorem.md: Theorem D (summary), Section 4 with final counts; M26 numbering fixed (third-order relations = Lemma 25).
+- Experiment (levels 1, 3 only, M = 2, (H_2) imposed, adapted engine at L = 12): see the last lines of this file.
+
+## Next steps (for a continuation)
+1. Collect the cluster answers (AX0P2, AX0P1, AX0M2) and, if `[1]`, update result.md Sec. 2 / theorem.md Sec. 4; guard
+   locus h = 0 is decided locally for part (ii) (slices h = 0 in `runs/ax0_sweep_M1_L9_h0_65521.txt`).
+2. All-M proof of (5.1): find the exact reduced third-order equation for nu = Im N (leading part ((g^2 nu')'/g)').
+3. Sharpen the start order of Lemma F0^(M) (is (H_2) enough? then (AX0_M) needs only stage M + 6).
+4. h0 = 0, M = 2, 4: write the lemma (tables asserted by `f9b_assert_h0.py`).
+5. g = 0 identically: line system for (F, B(B(G))).
+- The experiment "levels 1, 3 only, M = 2, (H_2) imposed" (ax0_adapted.py --L 12 --maxlevel 6 --kill s1,nr2,ni2,nr3,ni3) did
+  NOT finish: M35's engine needs more than the 15-minute limit at L = 12. Undecided whether (H_2) suffices for M = 2.
+- (AX0_3), stage 13, p = 65521: 4 values of h (17 targets each) and 3 pairs (h, s): all `[1]`.

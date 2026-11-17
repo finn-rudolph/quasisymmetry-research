@@ -52,7 +52,7 @@ Proof. (a) On l, grad G is perpendicular to l and real-analytic in x; write grad
 G_perp = g b^3 (M26 Lemma 23 (c)). u(G) = 0 (M26 Corollary 9) at the points of l reads G_par + a G_perp = 0, so
 a = -G_par / G_perp wherever g != 0. The zeros of g on I are isolated and of finite order, a is continuous on I, so G_par
 vanishes at each zero of G_perp to at least the same order, and the quotient is real-analytic on I.
-(b) (E0) is M26 Lemma 26 (d): it follows from the equations of level <= 3 at a point of l (no division by g or a), so it
+(b) (E0) is M26 Lemma 25 (d): it follows from the equations of level <= 3 at a point of l (no division by g or a), so it
 holds at every point of I with k != 0; it exhibits s as a polynomial in (k, h, g, a, a', k') divided by 4k, hence s is
 real-analytic, and U is a polynomial in the jets of (k, h, a).
 (c) On each component J of {x in I : g(x) != 0}, W = 2 k g b^6 != 0, the witness near J is the analytic field
@@ -340,5 +340,13 @@ surfaces). Let x0 be a crossing of Gamma with l; k(x0) != 0, a(x0) = 0 (M26 Lemm
 and in every case the conclusion "u Killing near Gamma" contradicts the nested surfaces by Lemma K (M26 Lemma 20); in
 case (III) the helicoid alternative contradicts M26 Lemma 21. Used and proved elsewhere: M25 (line system; derivation
 accepted in outline), M27 Fact 1 and Lemma F, M22 Proposition 2 / M26 Propositions 33, 35, M26 Lemmas 10, 17, 20, 21, 23,
-26, 28. Used and proved here: Lemma 1, Lemma F0, Theorem A0. Finite statements: (AX), (AX0) pointwise at x0; (AX0_M),
-or (P_G), (U), (S); (R*), (S0).
+25, 28. Used and proved here: Lemma 1, Lemma F0, Lemma F0^(M) (M <= 5), Theorems A0, A0^(M). Finite statements: (AX), (AX0)
+pointwise at x0; (AX0_M), or (P_G), (U), (S); (R*), (S0).
+
+**Theorem D (summary; a proved implication).** In the setting of M26's Theorem B, let x0 be one of the two crossings of the
+axis with l. (a) If W restricted to l does not vanish at x0 or has a simple zero there, then (AX) and (AX0) (two pointwise
+statements at x0, stages 10 and 9) suffice for the contradiction: no such field. (b) If it has a zero of order M in
+{2, ..., 5} and h(x0) != 0, (AX0_M) suffices. (c) In the remaining cases the statements of M26's Theorem B are used as
+before. Proof: M27 Theorem A, Theorems A0 and A0^(M), M26 Theorem 58, and Lemma K.  QED
+The crossing can be chosen: a field escapes (a), (b) only if at BOTH crossings (and on every symmetry line) W restricted
+to the line vanishes to order >= 6, or to order >= 2 with h = 0, or identically.

@@ -34,7 +34,9 @@ have (i) s = 0, (ii) u_0'' = u_0''' = 0 and s' = 0 at the point. Parameters: (h,
 | (AX0)(i), g_1 free | same | 24 pairs (h, s), two primes; 2 pairs with h = 0 | `[1]` (no jet with s != 0) |
 | (AX0)(ii), fixed g_1 | same, `ax0_point.py` | (h, g_1) = (1,3), (2,-1) | all five targets `[1]`; stages 6, 7, 8 do NOT decide |
 | (AX0)(ii) | M35's engine (adapted variables, first-order (B,psi) system; second independent exporter), stage 9 | h = 1, g_1 free | base ideal = (nr_2, ni_2, nr_3, ni_3, ni_4, ni_5) + guard; s_1, n_2, n_3 `[1]` |
-| (AX0_2) (double zero), g_2 free | X29's exporter, stage 10 | 11 values of h incl. 0; 10 pairs (h, s); p = 65521 (32003 running) | (ii): alpha, [x^i] varsigma (i <= 3), d_x^i u_0 (i <= 5) `[1]`, i.e. s, U = O(X^4); (i): `[1]` |
+| (AX0_2) (double zero), g_2 free | X29's exporter, stage 10 | 11 values of h incl. 0; 10 pairs (h, s); p = 65521 and 32003 | (ii): alpha, [x^i] varsigma (i <= 3), d_x^i u_0 (i <= 5) `[1]`, i.e. s, U = O(X^4); (i): `[1]` |
+| (AX0_3) (triple zero), g_3 free | X29's exporter, stage 13 (2 min per slice) | h = 1, -1/2, 2, 1/3; (h, s) = (1,1), (2,-1/2), (-1/2,3); p = 65521 | (ii): [x^i] varsigma (i <= 5), d_x^i u_0 (i <= 7) `[1]`, i.e. s, U = O(X^6); (i): `[1]` on the three pairs |
+| (AX0)(i), EXACT over Q | X29's exporter over Q, stage 9 | (h, s, g_1) = (1, 1, 3) | 1 = sum T_i E_i (5 of 19 generators), Singular lift verified by python-flint: `cert_run.sh`, `runs/cert_i_1_1_3.txt` |
 
 - Stage law seen on slices: at stage L and order M the jets force s, U = O(X^(L-4-M)) (M = 1, L = 9: s_1..s_4, d^i u_0 for
   i <= 5; M = 2: L = 9 gives O(X^3), L = 10 gives O(X^4); M = 3: L = 9 gives O(X^2), L = 11 gives O(X^4)). Stage 9 is the
@@ -43,7 +45,7 @@ have (i) s = 0, (ii) u_0'' = u_0''' = 0 and s' = 0 at the point. Parameters: (h,
   the Groebner basis is exactly this linear ideal (plus the guard relation): reduced, no other component with g_M != 0.
 - Symbolic h: not obtained within 2 GB (four formulations: plain 21 variables; h localised; parameter-pivot elimination,
   14 variables; M35's adapted variables, 13 variables: each reaches 2 GB in 5-10 minutes). Cluster jobs AX0P2, AX0P1:
-  `cluster/README.md`. Nothing certified over Q.
+  `cluster/README.md` (queued by the orchestrator, jobs 29430035-40). Over Q: one slice of part (i) only.
 - Logs: `runs/ax0_sweep_ii_*.txt`, `runs/ax0_sweep_i_*.txt`, `runs/ax0_sweep_M2_L10_*.txt`, `runs/ax0_sweep_M1_L9_h0_*.txt`.
 
 ## 3. Structure found
@@ -77,7 +79,8 @@ in this form, see 3), and the case g = 0 identically.
 
 ## 5. Open / next steps
 
-1. Cluster: AX0P2, AX0P1 (symbolic h; `cluster/README.md`), then a characteristic-0 certificate (systems are small).
+1. Cluster: AX0P2, AX0P1, AX0M2 (symbolic h; `cluster/README.md`; queued), then a characteristic-0 certificate (the systems
+   are small; on a slice the certificate takes 3 minutes).
 2. Prove the indicial formula for all M (exact reduced equation), and sharpen the start order (is (H_2) enough for M >= 2?).
 3. h(x0) = 0 with M >= 2 (fully degenerate transverse Hessian; M even on nested configurations): write the lemma from the
    exact tables (`f9b_assert_h0.py`: same last factor), and the pointwise tests.
