@@ -1,7 +1,8 @@
 # M35 notes: the line system with pressure and its Lemma F
 
-**Status (17 Nov 08:05): started. Reading done; structure of the pressure line system derived by hand (Section 1);
-engine being written.** Nothing machine-checked yet.
+**Status (17 Nov 08:30): engine `pline.py` works through level 4; the hand analysis of Section 1 is confirmed by exact
+computation; vacuum limit of the level-1 condition = M25's R1 exactly (`v1_vacuum.py`). Next: level 6 (the three
+level-3 conditions), independent Cartesian check, symmetric family, crossing.**
 
 ## 0. Plan
 
@@ -41,6 +42,19 @@ F curl B + P (B + grad psi x B) + l F B, (d) = div B, (t) = B.grad psi, and (Q) 
 So the free line functions are: beta_0 (lambda = k + ih), psi_0 (a), q (g or the strain s), and the profiles P, l:
 vacuum's four plus the two profiles, in agreement with M19 / X32's kernel counts (vacuum + 2 per level).
 
-## 2. Log
+## 2. Results so far (exact over Q, python-flint)
+
+- `pline.py` (engine): levels 1-4 in 0.1 s. Level 2 is solved completely with q free; the redundant components of (C)_2
+  vanish identically; at level 4 the coefficient of q_4 in Q_(2,1) is exactly 8 i K (K = k - a P0); ONE real condition
+  E4 (424 terms in K, k', k'', h, h', a, a', a'', q, q', P0..P2, l0, l1, Q = 1/(1+a^2)).
+- `v0_look.py`: on l, u_c c_1 = 1 - i a; u0.grad G = 0 holds identically; S_u(e_x, e_par) b = a l0 / 2 (= -(l/2) psi');
+      (1+a^2) g = -4h^2 a - 4h a (P0 + l0) - 2 a a' P0 + 2 k' a - 8 K q + a^2 (4 a P0^2 + 4 K P0 + 2 a P1) - ... [see script]
+      s_u = h + a'/2 + 2q - K a + (1 - a^2) P0/2 + l0/2      (strain of u, M25's sign; vacuum: M25's (E0) exactly)
+      s_v / c = s_u - l0 a^2 / 2                              (strain of the V(B)-normalised v = c u)
+- `v1_vacuum.py`: with P = l = 0 and q -> g, E4 (1+a^2)^2 k^3 = -(1/32) k (1+a^2)^2 R1 with M25's 42-term R1
+  (`swarm/M25/runs/stage6_real.pkl`): an INDEPENDENT derivation of M25's principal ODE (first-order (B, psi) system
+  instead of the chi-only T, D).
+
+## 3. Log
 
 - 08:05 notes created; engine next.
