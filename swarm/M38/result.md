@@ -69,16 +69,25 @@ checks: `v1_engine_check.py`, `v2_known_jets.py`, `t1_staged.py`, `t10_fd.py`, `
 analysis: `ana.py`, `ana2.py` (clusters), `ana_zero.py` (zeros: JetSys, parity, dimension, rho_11), `ana_zc.py`,
 `rho.py` (M36's rho_L), `scan.py` + `scans.sh`, `t14_spec.py`, `t12_dbg.py`;
 high precision: `refine10.py` (M36's refine adapted), `mpref.py` (mixed-precision LM);
-data: `runs/` (chunks `*_w*_*.npz`: status, f, invariants, parameters P, 5-jets X5; logs `*.txt`).
+coverage and calibration (after the referee report): `cover.py` (clusters modulo Z2 x Z2, scalable), `t15_sym.py`,
+`cluster/plants.json`, `cluster/make_plants.py`, `cluster/cal_job.sh`, `cluster/cal_report.py`;
+data: `runs/` (chunks `*_w*_*.npz`: status, f, invariants, parameters P, 5-jets X5; they are git-ignored; logs `*.txt`
+are committed, and the points behind items 7, 12, 13 are in `runs/key_points.json`: `keypoints.py unpack` rebuilds
+`runs/key_points.npz`, indices 0..4 = control zeros, 5, 6 = the two near misses, 7 = the interior minimum of the scans).
 
-Reproduce (repository root; each line a few minutes on two cores):
+Coverage of the local minima (`cover.py`, modulo Z2 x Z2): A3 + A6 pooled: 483 converged runs, 473 distinct minima,
+f1 = 463, f2 = 10, Good-Turing unseen basin mass f1/n = 0.96, Chao1 ~ 1.1e4; all ten repeats are group images of a
+minimum found before (no 5-jet was found twice as such). Umbilic stratum: 110 converged, 108 distinct.
+
+Reproduce (repository root; each line a few minutes on two cores; where a chunk `runs/X.npz` is named and missing, use
+`runs/key_points.npz` with the index given above):
 
     swarm/sw run M38 swarm/M38/v1_engine_check.py 10
     swarm/sw run M38 swarm/M38/v2_known_jets.py
     swarm/sw run M38 swarm/M38/search.py --n 16 --seed 5 --proc 1 --Lq 9 --beta .75 --gamma .25 --sig .1 --amax 4 --hs 0 --amp 0 --out swarm/M38/runs/ctl9.npz
     swarm/sw run M38 swarm/M38/search.py --n 25 --seed 23 --proc 1 --beta 1 --gamma 0 --sig .1 --amax 4 --hs 0 --amp 0 --maxit 2000 --out swarm/M38/runs/c.npz   # G0 open: zeros on G0 = 0
-    swarm/sw run M38 swarm/M38/ana_zero.py swarm/M38/runs/C3_w0_000.npz
+    .venv/bin/python swarm/M38/keypoints.py unpack; swarm/sw run M38 swarm/M38/ana_zero.py swarm/M38/runs/key_points.npz
     swarm/sw run M38 swarm/M38/search.py --n 40 --seed 13 --proc 2 --beta .75 --gamma .25 --sig .1 --amax 4 --hs 0 --amp 0 --maxit 2000 --out swarm/M38/runs/a.npz   # main search
-    swarm/sw run M38 swarm/M38/ana2.py swarm/M38/runs/A3_w*.npz
-    swarm/sw run M38 swarm/M38/mpref.py swarm/M38/runs/C3_w0_000.npz 16 --dps 30 --maxit 12           # control zero: 3 iterations
-    swarm/sw run M38 swarm/M38/mpref.py swarm/M38/runs/A3_w1_001.npz 15 --dps 30 --maxit 12 --mpjac  # best near miss: positive
+    swarm/sw run M38 swarm/M38/cover.py swarm/M38/runs/a_w*.npz        # coverage of the minima found, modulo Z2 x Z2
+    swarm/sw run M38 swarm/M38/mpref.py swarm/M38/runs/key_points.npz 2 --dps 30 --maxit 12             # control zero: 3 iterations
+    swarm/sw run M38 swarm/M38/mpref.py swarm/M38/runs/key_points.npz 5 --dps 30 --maxit 12 --mpjac    # lowest near miss: no quadratic convergence

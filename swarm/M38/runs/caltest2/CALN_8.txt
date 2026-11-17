@@ -1,0 +1,13 @@
+w0 #0 HIT of the planted zero: f 3.16e-12, relative distance 1.3e-05, it 31
+w1 #0 HIT of the planted zero: f 5.90e-12, relative distance 1.9e-05, it 32
+w0 #1 HIT of the planted zero: f 1.97e-12, relative distance 8.3e-06, it 30
+worker 0: starts tried 2, dropped in the stage-9 phase 0, rows 2, hits of the planted set 2
+w1 #1 HIT of the planted zero: f 4.95e-12, relative distance 1.8e-05, it 33
+worker 1: starts tried 2, dropped in the stage-9 phase 0, rows 2, hits of the planted set 2
+4 runs in 1 s; status: {'hit': 4}
+planted zero: 4 runs with f < 1e-9, of these 4 hits (status hit: relative distance < 1e-4)
+smallest f: 1.97e-12 3.16e-12 4.95e-12 5.90e-12
+   f 1.973e-12 hit it 30 | a 2.569 G0 +5.639 W0 -21.9 |H| 4.89 |Q| 2.59 om -0.91 |p| 172090
+   f 3.158e-12 hit it 31 | a 2.569 G0 +5.639 W0 -21.9 |H| 4.89 |Q| 2.59 om -0.91 |p| 172089
+   f 4.949e-12 hit it 33 | a 2.569 G0 +5.639 W0 -21.9 |H| 4.89 |Q| 2.59 om -0.91 |p| 172098
+   f 5.904e-12 hit it 32 | a 2.569 G0 +5.639 W0 -21.9 |H| 4.89 |Q| 2.59 om -0.91 |p| 172087

@@ -1,4 +1,4 @@
-"""M38 ana2: are local minima found repeatedly?  Clusters the converged runs of search.py by the 5-jet (X5: all
+"""M38 ana2 (SUPERSEDED for clustering by cover.py, which works modulo the full stabiliser Z2 x Z2 and scales): are local minima found repeatedly?  Clusters the converged runs of search.py by the 5-jet (X5: all
 coefficients of levels <= 5, chart-independent), modulo the mirror symmetry y -> -y.  Also f versus invariants.
 Usage: sw run M38 ana2.py runs/A_w*.npz [--tol 1e-3] [--fmax 1e-3]"""
 import gen  # noqa: sets one BLAS thread before numpy is imported

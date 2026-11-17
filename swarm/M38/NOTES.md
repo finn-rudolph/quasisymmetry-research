@@ -187,3 +187,15 @@ complex; classification of limits by (residual, a, G0, W0, |c|); deflation of {G
   1e-14: group images of the same minimum; without the group all 336 are distinct, with the mirror only 335).
   A3 + A6 pooled: n = 483, S_obs = 473, f1 = 463, f2 = 10, Good-Turing unseen mass f1/n = 0.959, Chao1 = 1.1e4 minima
   modulo the group. Umbilic U3: n = 110, S_obs = 108, f1 = 106, f2 = 2, f1/n = 0.964.
+- 16:10 Calibration job CAL prepared (`cluster/README.md` Sec. 2; replaces the cancelled MS10b):
+  `cluster/plants.json` = 20 converged interior minima of the MS10a objective from A3 / A6 (`cluster/make_plants.py`;
+  f 9e-7..4e-4, a 0.5..3.4, pairwise in different Z2 x Z2 orbits; plants 0..7 in the structural chart);
+  `search.py --plant cluster/plants.json --pidx k` (isolated zero: constant F^(p*) subtracted), `--pdim 3` (3-plane,
+  plants 0..7), `--near 1e-3` (sanity: starts next to the plant), status `hit` (f < 1e-9 and level-wise relative
+  distance < 1e-4), every worker prints `starts tried / dropped in the stage-9 phase / rows / hits`;
+  `cluster/cal_job.sh OUT MODE K0 K1 NPROC TMAX`, `cluster/cal_report.py OUT` (exact Poisson intervals; 0 hits: 3/n).
+  Local tests: sanity mode 80 hits of 80 starts over the 20 plants, 16 of 16 for the 4 planes; a 40 s iso run and the
+  report script work. Sizing: 3400 s x 64 cores ~ 2.4e4 starts per plant (bound 1.2e-4 per plant, 6e-6 pooled; ~0.6
+  expected hits per plant, ~12 pooled, if a basin has mass ~2e-5).
+- 16:12 `keypoints.py`, `runs/key_points.json` (committed; npz are git-ignored): 5 control zeros, the 2 near misses, the
+  interior minimum of the scans. `cover.py --match plants.json` counts the runs that converged to each plant's orbit.

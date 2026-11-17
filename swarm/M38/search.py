@@ -11,6 +11,7 @@ import argparse, os, sys, time
 for _v in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS', 'NUMEXPR_NUM_THREADS'):
     os.environ[_v] = '1'                 # before numpy: one BLAS thread per worker process
 import numpy as np
+# NOTE: --n is the number of starts PER WORKER; --tmax stops the workers from starting new runs after that many seconds.
 
 
 def worker(args):
@@ -25,22 +26,34 @@ def worker(args):
     low = G.lev <= 5
     Xstar = None
     Vst = None
+    ntry = ndrop = nhit = 0
+    pst = None
     if a.plant:                              # planted zero: subtract F(p*) so that p* is an exact (regular) zero
-        pst = np.load(a.plant)
+        if a.plant.endswith('.json'):        # cluster/plants.json: plant number --pidx, given in its own chart
+            import json
+            pl = json.load(open(a.plant))['plants'][a.pidx]
+            pst = np.array(pl['P']); G.set_chart(pl['aref'] if pl['aref'] > 0 else None)
+            assert not (a.pdim and pl['aref'] > 0), 'a planted plane needs a plant in the structural chart (aref = 0)'
+        else:
+            pst = np.load(a.plant)
         Xstar, _ = G.build(pst)
         if a.pdim:                           # planted zero SET of dimension pdim (random affine plane through p*)
-            prng = np.random.default_rng(a.pdim)
+            prng = np.random.default_rng([a.pdim, a.pidx]) if a.plant.endswith('.json') else np.random.default_rng(a.pdim)
             sc = np.abs(pst[:vp.nlow]) + np.median(np.abs(pst[:vp.nlow]))
             Vst, _ = np.linalg.qr(sc[:, None] * prng.normal(size=(vp.nlow, a.pdim)))
             vp.plantA = (pst[:vp.nlow].copy(), Vst)
         else:
-            vp.shiftF = sv.fun(pst, a.Lq, jac=False)[0]
+            vp.shiftF = sv.fun(pst, a.Lq, jac=False)[0]          # a function of the jet: the same in every chart
+        Xsc = np.array([np.abs(Xstar[G.lev == n]).max() for n in range(1, 6)])[G.lev[low] - 1]
+        pst_chart = G.aref
+        G.set_chart(None)
     rows = []; nchunk = 0
     t_end = time.time() + a.tmax
     for k in range(a.n):
         if time.time() > t_end:
             break
         t0 = time.time()
+        ntry += 1
         G.set_chart(None)
         hs = a.hs if a.hs > 0 else float(np.exp(rng.uniform(np.log(0.25), np.log(4.0))))
         amp = a.amp if a.amp > 0 else float(rng.uniform(0.25, 1.0))
@@ -55,8 +68,17 @@ def worker(args):
                 p2[1] = p2[0] * p2[3] / 2; p2[2] = 0
             p = np.concatenate([p2] + [sv0.rand_c(rng, n, amp) for n in range(3, min(6, a.Lq))]
                                + [np.zeros(G.npar(a.Lq - 1) - G.npar(min(5, a.Lq - 1)), dtype=G.dt)])
+        if a.near and pst is not None:           # sanity mode: start next to the planted point (hits expected)
+            G.set_chart(pst_chart)
+            p = pst * (1 + a.near * rng.normal(size=len(pst)))
+            if pst_chart is not None:
+                Xn, _ = G.build(p); G.set_chart(None)
+                if abs(p[0]) <= 1.2:
+                    p = G.params_of(Xn, a.Lq - 1)
+                else:
+                    G.set_chart(float(abs(p[0]))); p = G.params_of(Xn, a.Lq - 1)
         a0 = abs(p[0])
-        if a.pdim:
+        if a.pdim or (a.near and pst is not None):
             pass                                 # planted plane lives in the structural chart: no re-charting
         elif a0 > 1.2 or a.cplx:
             X, _ = G.build(p); G.set_chart(complex(p[0]) if a.cplx else float(a0)); p = G.params_of(X, a.Lq - 1)
@@ -66,10 +88,10 @@ def worker(args):
                 n9 = G.npar(a.Lq - 2)
                 r9 = vp9.lm(p[:vp9.nlow], p[vp9.nlow:n9], maxit=400, stall=80, stall_tol=1e-3, gtol=a.gtol)
                 if r9['f'] > 1e-8:
-                    continue
+                    ndrop += 1; continue
                 p = np.concatenate([r9['p'], np.zeros(len(p) - n9, dtype=G.dt)])
             except Exception:
-                continue
+                ndrop += 1; continue
         try:
             for b in range(max(1, a.maxit // a.block)):
                 r = vp.lm(p[:vp.nlow], p[vp.nlow:], maxit=a.block, stall=a.stall, stall_tol=a.stall_tol, mu=mu, gtol=a.gtol)
@@ -97,9 +119,14 @@ def worker(args):
         if status == 'nostep' and grel < 1e-5:
             status = 'locmin'
         dstar = float(np.abs(X[low] - Xstar[low]).max()) if Xstar is not None else -1.0
+        drel = float(np.max(np.abs(X[low] - Xstar[low]) / Xsc)) if Xstar is not None else -1.0   # level-wise relative
         if Vst is not None:                      # distance of the 5-jet parameters from the planted plane
             dl = p[:vp.nlow] - vp.plantA[0]
             dstar = float(np.linalg.norm(dl - Vst @ (Vst.T @ dl)))
+            drel = dstar / float(np.linalg.norm(vp.plantA[0]))
+        if Xstar is not None and f < 1e-9 and drel < 1e-4:
+            status = 'hit'; nhit += 1
+            print('w%d #%d HIT of the planted %s: f %.2e, relative distance %.1e, it %d' % (wid, k, 'plane' if Vst is not None else 'zero', f, drel, it), flush=True)
         gu = float(np.sqrt(2 + 2 * abs(inv['om']) ** 2 + 2 * abs(inv['a'] * inv['H11'] + inv['H13']) ** 2 + 2 * abs(inv['a'] * inv['H12'] + inv['H23']) ** 2))
         qn = [float(np.linalg.norm(sv0.w[n] * q[n - 4])) for n in range(4, a.Lq + 1)]
         # unnormalised relative check: max |q_n| / max |X_(n-1)| (a zero must have this at round-off)
@@ -107,7 +134,7 @@ def worker(args):
         if status == 'zero' and qrel > 1e-8:
             status = 'fake0'
         rows.append(dict(status=status, f=f, f0=f0, it=it, t=time.time() - t0, a=inv['a'], G0=inv['G0'], W0=inv['W0'],
-                         H=inv['hnorm'], Q=abs(inv['Q']), grel=grel, smin=smin, dstar=dstar, qrel=qrel, sigma=np.sqrt(2) / gu, x5=X[low], s=inv['s'], t_=inv['t'], om=inv['om'], H13=inv['H13'], H23=inv['H23'],
+                         H=inv['hnorm'], Q=abs(inv['Q']), grel=grel, smin=smin, dstar=dstar, drel=drel, qrel=qrel, sigma=np.sqrt(2) / gu, x5=X[low], s=inv['s'], t_=inv['t'], om=inv['om'], H13=inv['H13'], H23=inv['H23'],
                          pmax=float(np.abs(p).max()), aref=(abs(G.aref) if G.aref is not None else 0.0), arefc=(complex(G.aref) if G.aref is not None else 0j), p=p, qn=qn, hs=hs, amp=amp, wid=wid, k=k))
         if a.chunk and a.out and len(rows) >= a.chunk:
             save(a.out.replace('.npz', '_w%d_%03d.npz' % (wid, nchunk)), rows, a); rows = []; nchunk += 1
@@ -115,6 +142,8 @@ def worker(args):
             print('w%d #%d %s it %d f %.2e | a %.3f G0 %+.3f W0 %+.3g |H| %.2f |Q| %.2f sig %.3f |p| %.0f (%.1f s)'
                   % (wid, k, status, it, f, abs(inv['a']), np.real(inv['G0']), np.real(inv['W0']), inv['hnorm'], abs(inv['Q']), np.sqrt(2) / gu, np.abs(p).max(),
                      time.time() - t0), flush=True)
+    print('worker %d: starts tried %d, dropped in the stage-%d phase %d, rows %d%s'
+          % (wid, ntry, a.Lq - 1, ndrop, ntry - ndrop, (', hits of the planted set %d' % nhit) if a.plant else ''), flush=True)
     if a.chunk and a.out:
         if rows:
             save(a.out.replace('.npz', '_w%d_%03d.npz' % (wid, nchunk)), rows, a)
@@ -143,6 +172,7 @@ def main():
     ap.add_argument('--verbose', type=int, default=0); ap.add_argument('--tmax', type=float, default=1e9)
     ap.add_argument('--gtol', type=float, default=1e-6); ap.add_argument('--plant', default='')
     ap.add_argument('--chunk', type=int, default=0); ap.add_argument('--sig', type=float, default=0.0); ap.add_argument('--amax', type=float, default=0.0); ap.add_argument('--umb', type=float, default=0.0); ap.add_argument('--pre', type=int, default=0); ap.add_argument('--pdim', type=int, default=0)
+    ap.add_argument('--pidx', type=int, default=0); ap.add_argument('--near', type=float, default=0.0)
     a = ap.parse_args()
     t0 = time.time()
     if a.proc > 1:
@@ -158,7 +188,7 @@ def main():
     print('%d runs in %.0f s; status: %s' % (len(rows), time.time() - t0, {str(s): int((st == s).sum()) for s in np.unique(st)}))
     if a.plant:
         ds = np.array([r['dstar'] for r in rows])
-        print('planted zero: %d runs with f < 1e-9, of these %d at the planted point (|dX5| < 1e-5)' % ((f < 1e-9).sum(), ((f < 1e-9) & (ds < 1e-5)).sum()))
+        print('planted zero: %d runs with f < 1e-9, of these %d hits (status hit: relative distance < 1e-4)' % ((f < 1e-9).sum(), (st == 'hit').sum()))
     if len(rows):
         o = np.argsort(f)
         print('smallest f: ' + ' '.join('%.2e' % f[i] for i in o[:10]))
