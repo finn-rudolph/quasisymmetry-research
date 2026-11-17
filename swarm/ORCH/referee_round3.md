@@ -1687,3 +1687,119 @@ the answer is 1/88. So every exporter must put the numeric coefficient first. On
 `ax1.py` produced such terms (fixed in f6645c0 before any of its jobs ran). A scan for the pattern
 (variable, optional exponent, then `*digit`) found no affected input among the 482 `.ms` and 9 `.ms.xz` files in the
 repository and the 641 `.ms` files in the orchestrator's cluster directories, so no earlier result is affected.
+
+## M32 (Claude, Fable; why the strain vanishes where the axis crosses the symmetry line), ended 17 Nov ~09:55
+
+Rerun here on a scratch worktree (cores 6-9, Python under 2 GB; Singular and msolve under an RSS watchdog, because both
+hang or crash under `ulimit -v`): `x1_axis_check.py` (Parts A, B, C: ALL OK; Part C checks (a)-(f), not only (a)-(d)
+as theorem.md l. 61 and the docstring say); the (TR_9) pipeline `gx7_export_sym.py` + `gx10_lin.py` + Singular at the
+lane's slice (h,g,s) = (1,6,1) mod 32003 (7 x 7, det M 26304 terms, degree 34; (inv, det M) = [1]; VDIM0 = 535 invariant
+stage-9 jets) and at a fresh elliptic slice (-1,4,3) mod 32003 and mod 65521 (6 x 6, [1], 536); `q2_stage9.py` +
+`msreal.sh` (55 real invariant stage-9 jets over Q at (1,6,1), identical to the lane's file). Own sympy check over Q
+(not the lane's library): random exact stage-4 jets at axis-type points solved from Definition 4.1, Frenet data of the
+field lines: Lemma 2 (a), (b), (e), (f) hold. (a)-(f) and Lemma 1 also derived by hand. Read in full: result.md, theorem.md,
+NOTES.md; scripts read: x1, gx7, gx10, gx11, gx4, q2.
+
+- **Axis lemma (Lemma 1; Lemma 2 (a)-(f); Remark 1: kappa^2 (T - tau) is constant on an axis, so W is constant on any
+  axis; Cor. 3: S = 0 on a closed axis => circle with det Q = -(P^2 + T^2); Cor. 4: P = s1 = 0 on an arc with W != 0 =>
+  S = 0 there): ACCEPTED.** Hand derivation agrees term by term (axial vector of [h,S] for (b), (c); (n,n), (n,b), (n,t)
+  components of h_c' = F0 (S_c' + [Omega_D, S_c]) - B0 s2 [h_c, J_t] for (e), (f), (b)). Valid at the jet level too:
+  at a point of a stage->=4 jet the derivatives along B(0) satisfy (a)-(f) (Part C and my check).
+- **Near-axis dictionary: accepted in outline.** S_perp re-derived from the Landreman-Sengupta first-order position
+  vector (transverse grad u of d/dphi at fixed (r, vartheta) = (1/B0)[[-kappa'/kappa, -tau], [kappa^2 sigma'/etabar^2 +
+  tau, kappa'/kappa]]: matches, no d/dtheta term); P, T, Q consistent with Lemma 2 modulo the Riccati equation (Part B);
+  the identification at the crossing (tau = g/2 - h, Q = diag(2h - 2s - g/2, -g/2), s = s2) checked. It rests on the
+  formal first-order expansion, i.e. holds for fields that admit it. The intrinsic form of (AX)(i),
+  s = 0 <=> Hess_perp chi = (|B|/2)[J, Hess_perp psi] at x0, is plain algebra: ACCEPTED.
+- **Lemma 5 (re-centring of a stage-(L+1) jet is a Zariski tangent vector of Z_L): ACCEPTED** (degree count checked).
+- **Proposition 6: accepted in outline.** The normal-form bookkeeping is only sketched (theorem.md l. 170-175), and the
+  rate is misstated for general base jets: in the coordinates of the scheme (kappa = 1) the re-centred jet has
+  P/kappa, u11/kappa, so d(P + u11)/dl = -2 s2 (T - tau) + u11 (P + u11), not -2 s2 (T - tau) (l. 175, 181-183;
+  result.md l. 19). I confirmed the corrected rate exactly over Q on random jets with P + u11 != 0. At second jets
+  of symmetric type (P = u11 = 0), which is the only use, the two agree.
+- **Corollary 7 ((TR_9) at all invariant stage-9 jets over (h,g,s), g s != 0 => (AX)(i) there; also no stage-10 jet
+  at all over an invariant stage-9 jet satisfying (TR_9)): ACCEPTED as an implication.** The tangent space at an
+  invariant jet splits by parity; d(P + u11) is odd; the odd linearisation involves only odd differentials, so the
+  slice model with (T, u12, u21) fixed is enough. Answer to the brief's question: det M != 0 excludes invariant and
+  non-invariant stage-10 jets whose stage-9 truncation is invariant. By the implicit function theorem it also excludes
+  those whose truncation is NEAR such a jet: there P = u11 = 0 and the essential odd coordinates are 0, and the rate is
+  still -2 s2 (T - tau) != 0. It says nothing about truncations far from the invariant variety. The parenthesis at
+  l. 195-196 ("near J_0 the general stage-9 jets are the invariant ones") is imprecise: the four free top-level odd
+  coordinates (o7_4, o8_0, o8_4, o8_5) remain; what holds is "second jet of symmetric type".
+- (TR_9) on 10 slices ((inv, det M) = [1]; 2 also mod 65521): **CLAIM** (mod p; reproduced, plus one fresh slice at two
+  primes). Not decided at h = 0 by this script; the hypersurface H = image of {det M = 0} is unknown, so (AX)(i) stays
+  open for all parameters. Overstatement: "on V_9 the stage-10 conditions read M(e) r(e) = 0" (theorem.md l. 207-209,
+  result.md l. 35-36, NOTES l. 83). Only "stage 10 => M r = 0" is proved. Re-centring along e_z sees only the z-derivatives
+  of [Phi]_5, 21 of the 28 stage-10 conditions, so the converse is unproved. Also, det M != 0 is computed, not explained.
+- Counts: 535 (536) invariant stage-9 jets over a slice (two engines agree) and 55 real at (1,6,1): **CLAIM**
+  (mod p, resp. msolve over Q; reproduced).
+- **Theorem G ((AXG'_L) for some L => a vacuum field with a normalised C^2 witness has no closed axis with W != 0 unless
+  the axis is a round circle with det Hess_perp psi < 0; in particular no closed elliptic axis, and no nested tori about
+  a closed axis with W != 0; no stellarator symmetry): ACCEPTED as an implication.** Checked against the brief's list:
+  B is analytic; W is constant on Gamma (Remark 1), so "not identically zero" means W != 0 everywhere and u = grad F x
+  grad G / W is analytic near Gamma. This makes the density argument (l. 134-139) unnecessary but correct. kappa > 0
+  on a closed axis (M26 Lemma 17), so every axis point has a normal-form real stage-L jet with W(0) != 0. The
+  alternative P = s1 = 0 is not propagated: it is obtained pointwise at every point of an arc where S != 0 and then
+  differentiated (Cor. 4, using T - tau != 0). The conclusion uses only det Q > 0 against det Q = -(P^2 + T^2), with
+  M26 Lemma 19 for W != 0. Cosmetic: C^2 in theorem.md l. 128 against C^(L-1) in result.md l. 20 and NOTES l. 31
+  (immaterial, since u is analytic).
+- (AXG'_L): **OPEN**, and the evidence is weaker than stated. The F_p-point statistics on random second jets
+  (result.md l. 46, 120-133) only show that the stage-9 set does not dominate the 5-parameter space, which the count
+  already predicts (3-dimensional base). Exceptional components of codimension >= 1 are invisible to random sampling,
+  and the symmetric-type jets themselves (codimension 2) are one. So "(so that jets with strain exist at stage 9 only
+  over second jets of symmetric type)" (l. 131-132) does not follow. The count "5 + 9 - 11 = 3" (l. 58) is a Krull lower
+  bound, not an exclusion of other components. "Unit after fixing one unknown => fibre finite" (l. 45) needs a generic
+  linear form: a component on which that coordinate is constant is missed.
+- Status: an exact and useful new tool (the axis lemma; W constant on every axis), and a correct reduction of the
+  general vacuum elliptic-axis problem to one pointwise real statement (AXG'_L) at axis points: 5 parameters, no parity,
+  no Lemma F. If true, it would replace (AX) as well. Whether (AXG'_L) holds is wide open. (AX)(i) gains a mechanism
+  and a lighter exact test (det M on V_9 instead of the stage-10 ideal), still mod p on slices only.
+
+## M34 (Claude, Fable; Lemma F at a crossing with W = 0: the degenerate axis), ended 17 Nov ~10:40
+
+Rerun here on a scratch worktree of HEAD (cores 10-12, Python under ulimit -v 2 GB, msolve and Singular outside it with an
+RSS watchdog). The steps of `lemmaF0_check.sh` without `swarm/sw` (15 s now, not 6 min): sanity `--M 0` (M27's rows),
+`f0_fuchs.py --M 1 --K 4 --C 4 --NA 8` regenerated, `f8_assert.py` ALL OK, `f3_remainder.py` for S0, S1, S2 (orders as in
+(2.2)), `f4_check.py` j = 2..5, situations 0-3 (nonlinear data agree with the table below the stated orders, and the orders
+are attained at j = 2). `f9_run.sh` steps for M = 2, 3, 4, 5: tables regenerated, `f9_assertM.py` ALL OK for each (nr0
+row = pivot * nr0 alone; last row -2 g_M^2 (j+2)(j+M)(j+2M+1) ni0). (AX0) at stage 9 on slices NOT in the lane's lists:
+part (ii) h = 3/5 at 32003 and 65521 (base = seven linear generators + the guard relation, as the lane reports; ay, az, s1, uy3, uz3 all
+[1]), h = 0 at 32003 (same); part (i) (h, s) = (3/5, -2/3) at 32003 and (-7/4, 5/3) at 65521: [1]. Stage 8, h = 3/5,
+g_1 free: base and targets exceed 2 GB without answer (consistent with "stage 9 first decides", not a check of it).
+Q certificate on (1, 1, 3) regenerated from scratch: export, the same subset [6, 7, 9, 16, 17], Singular lift 97 s
+(126 MB), python-flint identity: CERTIFICATE PASSED. By hand: (2.0), g_s'(x0) = -4E, the orders of delta v - delta v^lin
+in (ii), Steps A-C in both branches h0 != 0, h0 = 0, the (AX0) <=> (H_2) translation (lines 198-201), Lemma 2.
+Read in full: theorem.md, result.md, NOTES.md; M26 Lemmas 10, 17, 21, 23, 25, 28, Props 33, 35, Thms 56-58 for the uses.
+- **Lemma 1 (line functions analytic across an isolated zero of g; (E0), (L13) on the whole segment): ACCEPTED.** a = b u_0.e_perp
+  is continuous and G_par = -a G_perp with G_par, G_perp analytic (M26 Lemma 23 (c)), so the quotient is analytic; (E0)
+  is M26 Lemma 25 (d) (no division by g or a); (L13) extends from the dense set {g != 0} by analyticity. Nothing the
+  proofs need is lost at x0: the regularity conditions at W = 0 are not in (L13), but only (AX0) (in the (chi, u) jets) uses them.
+- **Lemma F0 (simple zero, (H_2) => s = U = 0; R1, T11 only; any h0): ACCEPTED.** Same standard as M27's Lemma F: induction
+  j >= 2, every table entry machine-asserted with j, h0, a_2..a_8 symbolic; exactness ranges 2j-1 > j-1, 2j-2 > j-1,
+  2j > j, 2j > j+1 hold for j >= 2; E = -g'(x0)/4 != 0 is where g'(x0) != 0 enters; h0 only selects the branch.
+- **Lemma F0^(M) (M = 2..5, h(x0) != 0, (H_2M) => s = U = 0): ACCEPTED** (proof at theorem.md:283-288 is terse; it is
+  complete together with `f9_assertM.py`, which solves exactly the rows the proof calls exact for j >= 2M and checks the
+  pivots). Start order 2M not sharp (open, stated). h0 = 0 (Sec. 5, Remark 3) and M >= 6: tables only, correctly not lemmas.
+- **Indicial polynomial rho (rho+M-2)(rho+2M-1), no resonance: exact for M = 1..5 (h0 != 0), M = 1, 2, 4 (h0 = 0); CONJECTURE
+  for all M** (as labelled in result.md; theorem.md:277-278 "none is to be expected" is the same conjecture).
+- **Lemma 2 (nested surfaces => a has a zero of odd order at x0; then h0 = 0 forces g'(x0) = 0): accepted with a correction.**
+  Odd order: correct (psi' = -a on l, M26 Lemma 23 (a); strict extremum, M26 Remark 5 (iii); a analytic by Lemma 1, needs
+  g not identically 0). But theorem.md:179-181 (Remark 3 of Sec. 2) and :274 ("nestedness forces M even") quote it without
+  its hypotheses s(x0) = s'(x0) = U(x0) = 0 (resp. (H_2M)). Not used by any theorem.
+- **Theorem A0 ((AX0) => Killing witness when W|_l has a simple zero at an axis-type point; then no field under the
+  hypotheses of M26's Theorem B): ACCEPTED (as an implication),** on M27 Theorem A's footing (M25's line system accepted in
+  outline). It replaces all five of (P_G), (U), (S), (S0), (R*) at such a crossing; still used: (A1), (A3), (B2) (C^infinity,
+  for Lemma 28 and Prop. 35), (B4) only through Lemma K; anti-invariance comes from W not identically 0 (M26 Lemma 10 (c)).
+- **Theorem A0^(M) and Theorem D: ACCEPTED (as implications).** Case (III) (g = 0 near x0) is M26 Thm 56 Case B unchanged:
+  (R*), (S0) remain. Dependency list (theorem.md:343-346) omits M26 Corollary 9, Lemma 24, Remark 5 (iii) and M27 (1.1); minor.
+- **(AX0) at stage 9 (part (ii) for all g_1 on 20 h-slices x 2 primes and h = 0, part (i) on 24 (h, s)-slices x 2 primes + 10 at one), second exporter
+  (M35's engine) on one slice: CLAIM,** reproduced on new slices above. Symbolic h not obtained (cluster AX0P1/AX0P2).
+- **Part (i) exact over Q on the slice (h, s, g_1) = (1, 1, 3): ACCEPTED (exact, relative to X29's exporter).** No Q
+  certificate for part (ii). (AX0_2) at stage 10 and (AX0_3) at stage 13: CLAIM (not rerun).
+- Reproducibility: `cert_run.sh:7` runs `cert_subset.py` under `swarm/sw run` with SW_MEM_GB=2, but Singular hangs under
+  ulimit -v <= 2 GB here (tested: hangs at 2097152 KB, runs at 3 GB), so the script stalls at the subset step; all the
+  Fuchs scripts read the gitignored `swarm/M25/runs/stage6_real.pkl` (from `swarm/M25/t13_stage6.py`; used sha256 d49b230d...).
+- Status: at a crossing where W restricted to the symmetry line has a simple zero (and, for h(x0) != 0, a zero of order
+  <= 5) the degenerate-axis theorem now rests on ONE pointwise statement, like the elliptic one; that statement is a CLAIM
+  (mod p on slices, one exact slice of part (i)). Orders >= 6, h(x0) = 0 with M >= 2, and g = 0 identically still need M26's
+  statements.
