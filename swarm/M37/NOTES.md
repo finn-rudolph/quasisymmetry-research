@@ -1,6 +1,6 @@
 # M37 NOTES
 
-**Status (17 Nov 11:50):** started 10:25. Reading done (guide 2.4, 4, 5, 6.5; M32 result/theorem/NOTES + referee; M28 Sec. 1;
+**Status (17 Nov 12:15):** started 10:25. Reading done (guide 2.4, 4, 5, 6.5; M32 result/theorem/NOTES + referee; M28 Sec. 1;
 M23 result/theorem; M20 result/theorem; M36 NOTES + tools). M36 has shown (numerically, 70 digits) that (AXG'_9) is FALSE
 over R (component Y'), so the target is L >= 10 and the structure of the exceptional sets. Nothing proved yet.
 
@@ -61,3 +61,9 @@ over R (component Y'), so the target is L >= 10 and the structure of the excepti
   by the axis lemma single out the tangent vector of V' along its integral curve, and the jet's own (D~s1, D~s2)
   differs from it by O(1) ("acceleration defect"). So none of the 16 extends to stage 10 (agrees with M36's rho_10,
   by an independent and scale-free criterion that uses stage-9 data only).
+- 12:15 `theorem.md` written: Lemma H (invariant form of the axis lemma; Mercier formula as hyperbolic area), Lemma C
+  (first integrals of all orders; the regular chart (F,G,chi); naive count n+2 functions / 2n+1 conditions per order =
+  P2's balance +1,-1,-4,-8), Proposition T (generalised (TR): v(y) in pi_2(T_y N_L), with proof), Theorem G* (closed
+  axis: (A*_L) = no real jet with strain and A := 2 S:d_zS + 2 s1 S:S = 0 suffices). `a6_check_A.py`: formula for A
+  agrees with the series computation on 17 jets; A has both signs on Y' (7 +, 9 -), so (A*_9) is presumably false too
+  (zero set of A on Y' is a real surface) and matters only from stage 10 on.
