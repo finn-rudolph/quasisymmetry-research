@@ -1,0 +1,32 @@
+eliminated s5v (stage-9 condition, 1404 terms): pivot (-240, [(g0, 1), (g0 + 24*s0, 1)]); 34 conditions left, max terms 2169 (0.1s)
+eliminated a6v (stage-9 condition, 2156 terms): pivot (-11520, [(s0, 1), (g0, 3)]); 33 conditions left, max terms 1528 (0.2s)
+eliminated s4v (stage-8 condition, 571 terms): pivot (-96, [(g0, 1), (g0 + 16*s0, 1)]); 32 conditions left, max terms 2907 (0.4s)
+eliminated a5v (stage-8 condition, 868 terms): pivot (1920, [(s0, 1), (g0, 2)]); 31 conditions left, max terms 2679 (0.5s)
+eliminated s3v (stage-7 condition, 150 terms): pivot (-12, [(g0, 1), (g0 + 16*s0, 1)]); 30 conditions left, max terms 3640 (0.7s)
+eliminated a4v (stage-7 condition, 315 terms): pivot (192, [(s0, 1), (g0, 2)]); 29 conditions left, max terms 4001 (0.9s)
+eliminated s2v (stage-6 condition, 67 terms): pivot (2, [(g0, 1), (g0 + 8*s0, 1)]); 28 conditions left, max terms 5875 (1.2s)
+eliminated s1v (stage-5 condition, 11 terms): pivot (1, [(g0 + 8*s0, 1)]); 24 conditions left, max terms 6161 (1.8s)
+GUARDS: ['g0', 'g0 + 24*s0', 's0', 'g0 + 16*s0', 'g0 + 8*s0']
+left: 21 conditions; unknowns still present: ['a2v', 'a3v', 'nr2', 'nr3', 'nr4', 'nr5', 'ni2', 'ni3', 'ni4', 'ni5']
+saved swarm/M31/runs/i_h0_L9_elimA.txt
+  stage 7: 211 terms, total degree 8, degrees {'g0': 7, 's0': 7, 'a2v': 2, 'a3v': 1, 'nr2': 5, 'nr3': 1, 'ni2': 2, 'ni3': 1}
+  stage 7: 73 terms, total degree 7, degrees {'g0': 5, 's0': 4, 'a2v': 2, 'nr2': 4, 'nr3': 1, 'ni2': 2}
+  stage 8: 905 terms, total degree 12, degrees {'g0': 9, 's0': 10, 'a2v': 3, 'a3v': 1, 'nr2': 7, 'nr3': 2, 'nr4': 1, 'ni2': 3, 'ni3': 1, 'ni4': 1}
+  stage 8: 479 terms, total degree 11, degrees {'g0': 10, 's0': 9, 'a2v': 3, 'a3v': 1, 'nr2': 6, 'nr3': 2, 'nr4': 1, 'ni2': 3, 'ni3': 1}
+  stage 8: 905 terms, total degree 12, degrees {'g0': 9, 's0': 10, 'a2v': 3, 'a3v': 1, 'nr2': 7, 'nr3': 2, 'nr4': 1, 'ni2': 3, 'ni3': 1, 'ni4': 1}
+  stage 8: 73 terms, total degree 8, degrees {'g0': 5, 's0': 4, 'a2v': 2, 'nr2': 5, 'nr3': 1, 'ni2': 2}
+  stage 9: 3806 terms, total degree 17, degrees {'g0': 14, 's0': 14, 'a2v': 4, 'a3v': 2, 'nr2': 9, 'nr3': 3, 'nr4': 1, 'nr5': 1, 'ni2': 4, 'ni3': 2, 'ni4': 1, 'ni5': 1}
+  stage 9: 971 terms, total degree 13, degrees {'g0': 11, 's0': 11, 'a2v': 3, 'a3v': 1, 'nr2': 7, 'nr3': 2, 'nr4': 1, 'ni2': 3, 'ni3': 1, 'ni4': 1}
+  stage 9: 3815 terms, total degree 17, degrees {'g0': 14, 's0': 14, 'a2v': 4, 'a3v': 2, 'nr2': 9, 'nr3': 3, 'nr4': 1, 'nr5': 1, 'ni2': 4, 'ni3': 2, 'ni4': 1, 'ni5': 1}
+  stage 9: 2010 terms, total degree 15, degrees {'g0': 12, 's0': 13, 'a2v': 4, 'a3v': 2, 'nr2': 8, 'nr3': 2, 'nr4': 1, 'nr5': 1, 'ni2': 4, 'ni3': 2, 'ni4': 1}
+  stage 9: 488 terms, total degree 12, degrees {'g0': 10, 's0': 9, 'a2v': 3, 'a3v': 1, 'nr2': 6, 'nr3': 2, 'nr4': 1, 'ni2': 3, 'ni3': 1}
+  stage 9: 1749 terms, total degree 14, degrees {'g0': 11, 's0': 12, 'a2v': 4, 'a3v': 2, 'nr2': 8, 'nr3': 2, 'nr4': 1, 'nr5': 1, 'ni2': 4, 'ni3': 2, 'ni4': 1}
+  stage 9: 3806 terms, total degree 17, degrees {'g0': 14, 's0': 14, 'a2v': 4, 'a3v': 2, 'nr2': 9, 'nr3': 3, 'nr4': 1, 'nr5': 1, 'ni2': 4, 'ni3': 2, 'ni4': 1, 'ni5': 1}
+  stage 9: 901 terms, total degree 12, degrees {'g0': 9, 's0': 10, 'a2v': 3, 'a3v': 1, 'nr2': 7, 'nr3': 2, 'nr4': 1, 'ni2': 3, 'ni3': 1, 'ni4': 1}
+  stage 9: 970 terms, total degree 13, degrees {'g0': 11, 's0': 11, 'a2v': 3, 'a3v': 1, 'nr2': 7, 'nr3': 2, 'nr4': 1, 'ni2': 3, 'ni3': 1, 'ni4': 1}
+  stage 9: 232 terms, total degree 9, degrees {'g0': 8, 's0': 7, 'a2v': 2, 'a3v': 1, 'nr2': 5, 'nr3': 1, 'ni2': 2, 'ni3': 1}
+  stage 9: 3815 terms, total degree 17, degrees {'g0': 14, 's0': 14, 'a2v': 4, 'a3v': 2, 'nr2': 9, 'nr3': 3, 'nr4': 1, 'nr5': 1, 'ni2': 4, 'ni3': 2, 'ni4': 1, 'ni5': 1}
+  stage 9: 2010 terms, total degree 15, degrees {'g0': 12, 's0': 13, 'a2v': 4, 'a3v': 2, 'nr2': 8, 'nr3': 2, 'nr4': 1, 'nr5': 1, 'ni2': 4, 'ni3': 2, 'ni4': 1}
+  stage 9: 501 terms, total degree 11, degrees {'g0': 10, 's0': 9, 'a2v': 3, 'a3v': 1, 'nr2': 6, 'nr3': 2, 'nr4': 1, 'ni2': 3, 'ni3': 1}
+  stage 9: 6161 terms, total degree 19, degrees {'g0': 14, 's0': 16, 'a2v': 5, 'a3v': 2, 'nr2': 10, 'nr3': 3, 'nr4': 2, 'nr5': 1, 'ni2': 5, 'ni3': 2, 'ni4': 1, 'ni5': 1}
+  stage 9: 183 terms, total degree 8, degrees {'g0': 6, 's0': 5, 'a2v': 3, 'nr2': 4, 'nr3': 1, 'ni2': 3}

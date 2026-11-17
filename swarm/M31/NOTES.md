@@ -134,3 +134,10 @@ Needs: the symbolic core (to know the generic top degrees), a weight vector for 
 - 10:30 `scan_ms.py`: of the 481 msolve inputs in the repository, prime-characteristic inputs with a coefficient >= 2^31
   (possibly hit by the msolve defect if it is a leading coefficient) exist only in X13/runs (5 files, <= 41 bits) and
   X30/runs (17 files, <= 201 bits; X30 found the 2^63 caveat itself). Inputs kept only on the cluster were not scanned.
+- 10:40 NEW: on the plane h0 = 0 (umbilic crossing) part (i) is already decided at STAGE 9: slices (0,6,1), (0,-3,5/2),
+  (0,2,-7): stage 7: dim 4 degree 9; stage 8: dim 4 degree 62; stage 9: [1] (mod 65521; `stage_unit.py`). (Generic
+  points: nothing before stage 9, 536 points at stage 9, [1] at stage 10.) Parametric (g0, s0) system at h0 = 0, stage
+  9, over Q: `qexp.py --L 9 --h0 0 --s0 sym` (1.2 s) + `elim_explore.py --with-a --high-first` (2 s): guards g, s, g+8s,
+  g+16s, g+24s; 21 conditions (73..6161 terms) in 10 unknowns (a2, a3, nr2..nr5, ni2..ni5); non-parameter pivots are
+  32 nr2 + 1, 24 nr2 + 1, nr2 times powers of g + 8s. msolve mod 65521 with the guard (13 variables) running under a
+  2.8 GB watchdog (`ms_from_elim.py`, `msrun.sh`).
