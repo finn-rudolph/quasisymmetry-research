@@ -112,3 +112,20 @@ Needs: the symbolic core (to know the generic top degrees), a weight vector for 
 - 09:50 Line D: the Singular liftstd over Q(h0) ran out of the 3 GB cap after 8 min (both orders): cluster job.
   Chart D2 (line 16h+g = 0 with the hypothesis s1 = 0): h0^5 nr3 and ni3 in the ideal at stage 9: certificate
   `cert/cert_iib_D2.slp` verified by both checkers. So on the line only s1 = 0 (stage 10) is missing.
+- 10:00 MEMORY INCIDENT (orchestrator's message): the two sweep processes `slices.py i 150 11` and `slices.py iia 150 12`
+  ran outside `swarm/sw` and grew to 4.8 GB and 3.0 GB (a long-lived python-flint process leaks about 40 MB per point).
+  Stopped both at once (the (i) sweep had just finished its 150 points; (ii-a) stopped after 79). Rule from now on: one
+  heavy process at a time, under a cap (`swarm/sw run`, or an RSS watchdog for msolve). `slices.py` now runs every point
+  in a short-lived subprocess capped at 2.5 GB.
+- 10:05 Sweep results (pure stages; msolve mod 65521 with reduced coefficients, and msolve char 0):
+  (i), 150 random rational (h, g, s) (numerators -12..12, denominators 1..4): stage 10 = [1] at ALL 150 mod p and ALL 150
+  in char 0. Stage 9: zero-dimensional of degree 536 at 142 points; the drops are exactly on four planes:
+  h = s (-1), 4h + 5g = 0 (-1), g = 2h (-2), 2h + s = 0 (-2), additive at intersections ((-2,-4,-2): 533).
+  (ii-a), 79 random rational (h, g): stage 10: the ideal is exactly the linear ideal of the symmetric jets, the part with
+  nr2 != 0 is [1] at all 79 (mod p and char 0); stage 9: non-symmetric part zero-dimensional of degree 338 at 75 points,
+  337 on g = h (3 points), 331 at (1, 3).  Logs: runs/sweep_i_s11.txt, runs/sweep_iia_s12.txt.
+- 10:10 Mixed volume of the pure stage-9 square system of (i) (5 polys of degrees 6, 8, 5, 7, 9 in (s1, s2, nr2, nr3, ni2),
+  all with constant terms): 628 > 536 (`hc_mv9.jl`, two points): the BKK bound is not attained, so Bernstein's theorem
+  gives no properness; 92 solutions are structurally at toric infinity.
+- 10:15 Cluster job LD prepared (`cluster/README.md`, `lineD_gen.py`, `lineD_verify.py`, `lineD_gcd.py`): parameter lift
+  over Q(h0) for the line 16h+g = 0, two variable orders, verifier tested on a toy system. ASK to post.

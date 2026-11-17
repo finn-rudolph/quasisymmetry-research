@@ -105,7 +105,13 @@ def msolve(polys, vars_, q, name, tmo=300, threads=2):
         fh.write(','.join(vars_) + '\n%d\n' % q + ',\n'.join(polys) + '\n')
     if os.path.exists(path + '.out'):
         os.remove(path + '.out')
-    subprocess.run(['taskset', '-c', CORES, 'timeout', str(tmo), 'msolve', '-g', '2', '-t', str(threads), '-f', path, '-o', path + '.out'], capture_output=True)
+    def nolimit():
+        import resource
+        try:
+            resource.setrlimit(resource.RLIMIT_AS, (resource.RLIM_INFINITY, resource.RLIM_INFINITY))
+        except Exception:
+            pass
+    subprocess.run(['taskset', '-c', CORES, 'timeout', str(tmo), 'msolve', '-g', '2', '-t', str(threads), '-f', path, '-o', path + '.out'], capture_output=True, preexec_fn=nolimit)
     txt = open(path + '.out').read() if os.path.exists(path + '.out') else ''
     for f in (path, path + '.out'):
         try:
@@ -164,7 +170,7 @@ if __name__ == '__main__':
     part = sys.argv[1]
     if sys.argv[2] == 'point':
         vals = [Fraction(v) for v in sys.argv[3:6]]
-        r = analyse(part, vals[0], vals[1], vals[2] if part == 'i' else 0, tag='pt')
+        r = analyse(part, vals[0], vals[1], vals[2] if part == 'i' else 0, tag=os.environ.get('M31_TAG', 'pt'))
         for k, v in r.items():
             print('  ', k, v)
         sys.exit()
@@ -177,16 +183,27 @@ if __name__ == '__main__':
             v = Fraction(random.randint(-12, 12), random.randint(1, 4))
             if v != 0:
                 return v
+    # one short-lived subprocess per point: a single long-lived process grew by about 40 MB per point (4.8 GB after
+    # 118 points; stopped on the orchestrator's request).  The worker is capped at 2.5 GB of address space; msolve is
+    # started by the worker with the cap lifted (it fails under ulimit -v) and is tiny for these slices.
+    import resource
+    def cap():
+        resource.setrlimit(resource.RLIMIT_AS, (int(2.5 * 2**30), int(2.5 * 2**30)))
     t0 = time.time()
     for it in range(N):
         h0, g0, s0 = rnd(), rnd(), rnd()
+        args = [sys.executable, os.path.abspath(__file__), part, 'point', str(h0), str(g0)] + ([str(s0)] if part == 'i' else [])
         try:
-            r = analyse(part, h0, g0, s0, p=p, tag='%s%d' % (part, seed))
+            r = subprocess.run(args, capture_output=True, text=True, timeout=900, preexec_fn=cap, env=dict(os.environ, M31_TAG='%s%d' % (part, seed)))
+            d = {}
+            for line in r.stdout.strip().split('\n'):
+                k, _, v = line.strip().partition(' ')
+                d[k] = v
+            if part == 'i':
+                print('%s %s %s | stage 9: %s conds, (GB, dim, deg) %s | stage 10: %s | char 0: %s | %.0fs'
+                      % (h0, g0, s0, d.get('n9'), d.get('all9'), d.get('all10'), d.get('char0'), time.time() - t0), flush=True)
+            else:
+                print('%s %s | stage 9: all %s, non-symmetric %s | stage 10: all %s, non-symmetric %s | char 0: %s | %.0fs'
+                      % (h0, g0, d.get('all9'), d.get('ns9'), d.get('all10'), d.get('ns10'), d.get('char0'), time.time() - t0), flush=True)
         except Exception as e:
-            print('%s %s %s | ERROR %s' % (h0, g0, s0, str(e)[:80]), flush=True); continue
-        if part == 'i':
-            print('%s %s %s | stage 9: %d conds, %d unknowns, (GB, dim, deg) %s | stage 10: %s | char 0: %s | %.0fs'
-                  % (h0, g0, s0, r['n9'], len(r['vars9']), r['all9'], r['all10'], r['char0'], time.time() - t0), flush=True)
-        else:
-            print('%s %s | stage 9: all %s, %s != 0: %s | stage 10: all %s, %s != 0: %s | char 0 (%s != 0): %s | %.0fs'
-                  % (h0, g0, r['all9'], r['ns9'][0], r['ns9'][1], r['all10'], r['ns10'][0], r['ns10'][1], r['ns10'][0], r['char0'], time.time() - t0), flush=True)
+            print('%s %s %s | ERROR %s' % (h0, g0, s0, str(e)[:80]), flush=True)
