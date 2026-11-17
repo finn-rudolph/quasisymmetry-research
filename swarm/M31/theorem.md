@@ -144,15 +144,75 @@ Remarks. (a) Theorem 1 is the statement M27 had modulo 65521 and 32009 ("(ii-b) 
 artefacts of the elimination order). (b) Stage 9 does not decide the line 16 h0 + g0 = 0 (M27): see Section 4.
 (c) The statement is complex: (ii-b) needs no positivity.
 
-## 4. The line 16 h0 + g0 = 0 (stage 10): CLAIM
+## 4. The line 16 h0 + g0 = 0
 
-On the line g0 = -16 h0 (h0 != 0) the stage-5 condition vanishes identically and s_1 is a second unknown. Raw
-conditions on the line at stage 10: `qexp.py --L 10 --n2zero 1 --g0 '*-16'` (50 conditions, 0.4 s). After the linear
-elimination of the s_j, n_j (pivots: powers of h0) 26 conditions in (h0; a_2, ..., a_6; s_1, n) remain (19 to 284 terms);
-with s_1 inverted, a_3, ..., a_6 are slaved (pivots h0^i s_1^j) and 18 polynomials in (a_2, n, s_1; h0) remain (18 to 206
-terms). **CLAIM**: the ideal they generate, with s_1 h0 inverted, is the unit ideal: modulo 65521 (msolve, coefficients
-reduced mod p) and in characteristic 0 by msolve's multi-modular computation (3 s; not a certificate). The stage <= 9
-part alone is not the unit ideal; a minimal generating subset has five polynomials (three of stage 9, two of stage 10):
-on the line the non-symmetric stage-9 jets with s_1 != 0 form a finite set over each h0, and stage 10 excludes them.
-A characteristic-0 certificate was not obtained (Singular `std` over Q and over Q(h0): no answer in 15 minutes).
-This agrees with M27 (mod 65521 and 32009, in a larger formulation).
+### 4.1 Theorem 1' (PROVED, certificate): on the line, s_1 = 0 implies n_3 = 0 (stage 9)
+Let s0 = 0, n_2 = 0, g0 = -16 h0 with h0 != 0 complex. Every common zero of the raw conditions of nominal stage <= 9 on
+the line (exported with `qexp.py --L 9 --n2zero 1 --g0 '*-16'`) that has s_1 = 0 has nr_3 = ni_3 = 0.
+Certificate `cert/cert_iib_D2.slp` (207 steps; guard h0; GEN element s_1): claims h0^5 nr_3 and ni_3; checked by both
+programs (`verify_iib.sh`). So on the line the only missing part of (ii-b) is s_1 = 0.
+
+### 4.2 s_1 = 0 on the line (stage 10): CLAIM
+On the line the stage-5 condition (16 h0 + g0) s_1 = 0 is void and s_1 is a second unknown. Raw conditions at stage 10:
+`qexp.py --L 10 --n2zero 1 --g0 '*-16'` (50 conditions, 0.4 s). After the linear elimination of the s_j, n_j (pivots:
+powers of h0) 26 conditions in (h0; a_2, ..., a_6; s_1, n) remain (19 to 284 terms); with s_1 inverted, a_3, ..., a_6 are
+slaved (pivots h0^i s_1^j) and 18 polynomials in (a_2, n, s_1; h0) remain (18 to 206 terms). **CLAIM**: with s_1 h0
+inverted they generate the unit ideal: modulo 65521 (msolve, coefficients reduced mod p) and in characteristic 0 by
+msolve's multi-modular computation (3 s; not a certificate). The stage <= 9 part alone is not the unit ideal: a
+minimal generating subset has five polynomials E1, E2, F3 (stage 9) and F4, F5 (stage 10), so over each h0 the
+non-symmetric stage-9 jets with s_1 != 0 form a finite set, and stage 10 excludes them. This agrees with M27 (two
+primes, larger formulation). A certificate needs a lift over Q(h0): Singular exceeded the lane's 3 GB after 8 minutes;
+prepared as cluster job LD (`cluster/README.md`: two variable orders, exact verifier, gcd of the two targets).
+
+## 5. Slices of (i) and (ii-a) by pure stage (CLAIM: msolve mod 65521 with reduced coefficients, and msolve char 0)
+
+`slices.py`: at a rational parameter point the raw conditions over Q, elimination of all variables with constant pivots
+in stage-pure passes (after pass w the conditions of stage <= w are equivalent to the raw ones of stage <= w), then
+Groebner bases (msolve) and dimension / degree of the leading-monomial ideal (Singular).
+
+**(i)** [s0 != 0]. Five unknowns remain: (s_1, s_2, nr_2, ni_2, nr_3); stage 9 is a square system (5 conditions of
+degrees 6, 8, 5, 7, 9), stage 10 adds 13 more.
+- Stage 9: zero-dimensional. Degree 536 at 142 of 150 random rational points (h0, g0, s0); it drops exactly on four
+  planes found in the sample: h0 = s0 (by 1), 4 h0 + 5 g0 = 0 (by 1), g0 = 2 h0 (by 2), 2 h0 + s0 = 0 (by 2), additively
+  on intersections. So the non-symmetric stage-9 jets form a cover of degree 536 of the parameter space, and solutions
+  go to infinity over these planes. At (1, 6, 1) (degree 535) the eliminating polynomial over Q (msolve -P 2, 52 s;
+  coefficients of 5177 digits) is irreducible: the 535 points are one Galois orbit; 55 of them are real (M32).
+- Stage 10: the unit ideal at all 150 points, modulo 65521 and in characteristic 0, including the eight points on the
+  four planes. No candidate counterexample.
+**(ii-a)** [s0 = 0]. Unknowns (a_2, ..., a_6, s_1, nr_2, nr_3) after elimination.
+- Stage 9: the symmetric component {s_1 = nr_2 = nr_3 = 0} and a zero-dimensional non-symmetric part (nr_2 != 0) of
+  degree 338 at 75 of 79 random rational (h0, g0); 337 on g0 = h0 (3 points), 331 at (1, 3).
+- Stage 10: the ideal is exactly the linear ideal (s_1, nr_2, nr_3) (reduced), and the part with nr_2 != 0 is the unit
+  ideal, at all 79 points, modulo 65521 and in characteristic 0.
+So over C, at every point tried, the symmetric linear component is the only component of the stage-10 variety, and it
+is reduced; all structure (degree-536 and degree-338 covers) lives at stage 9. Logs: `runs/sweep_i_s11.txt`,
+`runs/sweep_iia_s12.txt`. Homotopy continuation (HomotopyContinuation.jl, polyhedral start, 2080 paths) found only 396
+of the 535 points at (1, 6, 1): the solutions have norms up to 1e6 in these coordinates; exact slices are both cheaper
+(0.1 s to 3 s) and reliable.
+
+## 6. What the slices do not prove, and a test that failed
+
+Let E be the set of complex parameters over which a non-symmetric stage-10 solution exists. E is constructible; empty
+fibres at random points are evidence that E lies in a proper algebraic subset, not a proof (p x - 1 = 0 has no solution
+at p = 0 and one for every other p). E is contained in a proper CLOSED subset as soon as, at one point p0 with empty
+fibre, no solution of nearby fibres can escape to infinity (properness of a compactified family over p0); then generic
+validity would follow from ONE exact slice. Two cheap sufficient tests were tried for (i) and both fail:
+- weighted top forms of the parametric core (20 conditions in (a_2, nr_2, ni_2, nr_3, ni_3) over Q[h0, g0, s0],
+  `proper_i.py`, `proper_search.py`): for every weight vector in {1,..,4}^5 the top forms at (1, 6, 1) have common
+  non-trivial zeros (for the standard and the dilation weights every top form is a power of nr_2);
+- Bernstein's bound for the stage-9 square system: mixed volume 628 > 536 (`hc_mv9.jl`): the bound is not attained,
+  92 roots are structurally at toric infinity, and the stage-9 solutions do go to infinity over the four planes above.
+So a proof of generic validity from slices would need the toric (tropical) structure at infinity; not done.
+The parametric core itself is cheap to produce over Q ((i): 150 s, 20 conditions of 1895 to 111103 terms; (ii-a): 2 min, 26
+conditions of 398 to 14069 terms in (nr_2, ni_2, nr_3; a_2..a_6)), but it is NOT a better msolve input than M25's
+variables: the line (1, 6, s0) with all 20 conditions was stopped at 2.8 GB after 6 min, with a 7-element subset at 2.5 GB
+after 8 min (M25's s-line in its own variables: 191 s, 650 MB). Over-elimination raises the degrees.
+
+## 7. A defect of msolve 0.11.0 in prime characteristic (verified)
+
+A leading coefficient >= 2^31 is truncated to 32 bits before the polynomial is made monic; non-leading large
+coefficients are reduced correctly. Minimal example: the input `x,y / 65521 / 4294967301*x^2+7*x*y+5` returns
+x^2 + 39314 x y + 1 (the basis of 5 x^2 + 7 x y + 5) instead of x^2 + 40737 x y + 38458. Consequence here: for three
+polynomials E1, E2, E3 = E2 - 36 s_1 h0^2 E1 with a Rabinowitsch polynomial msolve returned `[1]` although the ideal is
+not the unit ideal (Singular: 61-element basis; msolve with reduced coefficients: the same 61). Inputs written from
+python-flint nmod polynomials (M25, M27) are reduced and not affected; characteristic 0 was not affected in the tests.
