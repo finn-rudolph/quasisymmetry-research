@@ -1,0 +1,9 @@
+M27 engine (mod 65521): conditions per stage {5: 2, 6: 2, 7: 8, 8: 8, 9: 18} (0.1s)
+   cumulative ranks through stage 5 (mine, M27, union): 1 1 1
+stage 5: mine 1 polys rank 1; M27 2 polys rank 1; union rank 1: SAME SPAN
+   cumulative ranks through stage 6 (mine, M27, union): 2 2 2
+stage 6: mine 1 polys rank 1; M27 2 polys rank 2; union rank 2: DIFFERENT
+   cumulative ranks through stage 7 (mine, M27, union): 9 9 9
+stage 7: mine 7 polys rank 7; M27 8 polys rank 8; union rank 8: DIFFERENT
+   cumulative ranks through stage 8 (mine, M27, union): 17 17 20
+stage 8: mine 8 polys rank 8; M27 8 polys rank 8; union rank 12: DIFFERENT

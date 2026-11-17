@@ -186,6 +186,15 @@ degrees 6, 8, 5, 7, 9), stage 10 adds 13 more.
   coefficients of 5177 digits) is irreducible: the 535 points are one Galois orbit; 55 of them are real (M32).
 - Stage 10: the unit ideal at all 150 points, modulo 65521 and in characteristic 0, including the eight points on the
   four planes. No candidate counterexample.
+- The plane h0 = 0 (umbilic crossing) is different: there (i) is decided one stage earlier. At (0, 6, 1), (0, -3, 5/2),
+  (0, 2, -7): stage 7 leaves a 4-dimensional family (degree 9), stage 8 a 4-dimensional family (degree 62), and stage 9
+  is the unit ideal (`stage_unit.py`, mod 65521). The parametric system at h0 = 0, stage 9, over Q
+  (`qexp.py --L 9 --h0 0 --s0 sym`, then `elim_explore.py --with-a --high-first`: 3 s) has 21 conditions (73 to 6161
+  terms) in 10 unknowns with the guards g0, s0, g0 + 8 s0, g0 + 16 s0, g0 + 24 s0; allowing pivots in Q[g0, s0, nr_2] it
+  reduces to 6 conditions (1931 to 56024 terms) in (a_2, nr_2, ni_2, ni_3). msolve on the 21 conditions with (g0, s0)
+  as variables exceeded 2.8 GB after 4 min: a small cluster job, and the queued job AXh0 could run at stage 9.
+  (Six conditions for four unknowns and two parameters: finitely many exceptional (g0, s0) at stage 9 are not
+  excluded by the count; none was met.)
 **(ii-a)** [s0 = 0]. Unknowns (a_2, ..., a_6, s_1, nr_2, nr_3) after elimination.
 - Stage 9: the symmetric component {s_1 = nr_2 = nr_3 = 0} and a zero-dimensional non-symmetric part (nr_2 != 0) of
   degree 338 at 75 of 79 random rational (h0, g0); 337 on g0 = h0 (3 points), 331 at (1, 3).

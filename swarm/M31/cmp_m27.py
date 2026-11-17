@@ -107,8 +107,11 @@ def rank(polys):
     return M.rank()
 
 ok = True
+cum_a, cum_b = [], []
 for st in sorted(set(mine) | set(theirs)):
     a_, b_ = mine.get(st, []), theirs.get(st, [])
+    cum_a = cum_a + a_; cum_b = cum_b + b_
+    print('   cumulative ranks through stage %d (mine, M27, union): %d %d %d' % (st, rank(cum_a), rank(cum_b), rank(cum_a + cum_b)))
     ra, rb, rab = rank(a_), rank(b_), rank(a_ + b_)
     flag = 'SAME SPAN' if ra == rb == rab else 'DIFFERENT'
     ok = ok and (ra == rb == rab)
@@ -135,3 +138,14 @@ if syms and not ok:
             allok = allok and (ra == rb == rab)
         print('specialised %s: (stage, rank mine, rank M27, rank union) %s' % (vals, res), flush=True)
     print('SPECIALISED: SAME SPAN at all trials' if allok else 'SPECIALISED: MISMATCH')
+
+# ---- IDEAL COMPARISON (numeric dumps): mutual membership by Groebner bases mod p (Singular)
+if not syms and not ok:
+    import subprocess
+    used = [n for i, n in enumerate(E.names) if any(f.degrees()[i] for fs in list(mine.values()) + list(theirs.values()) for f in fs)]
+    A = [str(f) for st in sorted(mine) for f in mine[st]]
+    B = [str(f) for st in sorted(theirs) for f in theirs[st]]
+    scr = 'ring r = %d, (%s), dp;\nideal A = %s;\nideal B = %s;\nideal GA = std(A); ideal GB = std(B);\n' % (p, ','.join(used), ',\n'.join(A), ',\n'.join(B))
+    scr += 'print("IDEAL COMPARISON: M27 conditions not in my ideal: " + string(size(reduce(B, GA))) + "; my conditions not in the M27 ideal: " + string(size(reduce(A, GB))));\nquit;\n'
+    r = subprocess.run(['timeout', '600', 'Singular', '-q'], input=scr, capture_output=True, text=True)
+    print(r.stdout.strip().split('\n')[-1])

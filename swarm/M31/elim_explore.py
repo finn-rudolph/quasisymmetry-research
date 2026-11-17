@@ -8,6 +8,13 @@ ctx, names, conds, meta = qexp.load(path)
 gen = dict(zip(names, ctx.gens())); ix = {n: i for i, n in enumerate(names)}
 zero = ctx.from_dict({}); one = zero + 1
 PARS = {'h0', 'g0', 's0'}
+for i_, a_ in enumerate(sys.argv):
+    if a_ == '--pivot-vars':          # further variables allowed in pivots (they are then guards, not eliminated)
+        PARS = PARS | set(sys.argv[i_ + 1].split(','))
+SUFFIX = ''
+for i_, a_ in enumerate(sys.argv):
+    if a_ == '--suffix':
+        SUFFIX = sys.argv[i_ + 1]
 polys = [(st, f) for st, lab, f in conds]
 guards = [gen['g0']] if 'g0' in gen else [gen['h0']]
 
@@ -122,7 +129,7 @@ while changed:
 polys = dedupe(polys)
 print('GUARDS:', [str(u) for u in guards])
 print('left: %d conditions; unknowns still present: %s' % (len(polys), [v for v in unknown if any(f.degrees()[ix[v]] for st, f in polys)]))
-out = path.replace('.json', '_elim%s.txt' % ('A' if '--with-a' in sys.argv else ''))
+out = path.replace('.json', '_elim%s%s.txt' % ('A' if '--with-a' in sys.argv else '', SUFFIX))
 with open(out, 'w') as fh:
     fh.write('NAMES ' + ','.join(names) + '\n')
     fh.write('GUARDS ' + ' ; '.join(str(u) for u in guards) + '\n')

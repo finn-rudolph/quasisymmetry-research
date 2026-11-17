@@ -49,9 +49,17 @@ if MODE == 'rab':
         const = sum(c[i] * num[i] for i in range(3) if i != isym) + c[3]
         return '(%d+%d*tau)' % (modp(Fraction(const)), modp(Fraction(c[isym])))
     forms = [(0, 1, 0, 0), (0, 0, 1, 0), (1, 0, 0, 0), (16, 1, 8, 0), (32, 1, 16, 0), (48, 1, 24, 0)]
-    guard = '*'.join(lin(c) for c in forms)
+    # msolve accepts no parentheses: expand the guard product with python-flint (coefficients reduced, coefficient first)
+    from flint import nmod_mpoly_ctx, Ordering
+    ctxg = nmod_mpoly_ctx.get(['tt', 'tau'], p, Ordering.degrevlex)
+    tt_, tau_ = ctxg.gens()
+    G = tt_ ** 0
+    for c in forms:
+        const = sum(c[i] * num[i] for i in range(3) if i != isym) + c[3]
+        G = G * (modp(Fraction(const)) + modp(Fraction(c[isym])) * tau_)
+    rab = str(1 - tt_ * G).replace(' ', '')
     varl = ['tt'] + X + ['tau']
-    body = ',\n'.join(s for st, s, n in polys) + ',\n1-tt*' + guard
+    body = ',\n'.join(s for st, s, n in polys) + ',\n' + rab
     msopts = ['-g', '2']
 else:
     varl = X + ['tau']

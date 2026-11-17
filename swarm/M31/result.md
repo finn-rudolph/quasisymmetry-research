@@ -1,6 +1,6 @@
 # M31 result: the finite statement (AX) exactly over Q
 
-Status (17 Nov 2026, 10:20 workstation time). **One part of (AX) is now a theorem over Q with machine-checked
+Status (17 Nov 2026, 09:45 workstation time). **One part of (AX) is now a theorem over Q with machine-checked
 certificates: part (ii-b) for all complex axis parameters off the line 16 h0 + g0 = 0 (stage 9), and on that line the
 implication s_1 = 0 => n_3 = 0. Parts (i) and (ii-a) are NOT proved for all parameters: exact slices only (150 and 79
 random rational points in characteristic 0), with a description of the stage-9 solution varieties. No counterexample

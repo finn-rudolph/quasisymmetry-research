@@ -68,11 +68,11 @@
   (`runs/i3_L10.json`). Linear elimination of (ii-a) (2 min): guards g, h, 16h+g only; 26 conditions (398..14069 terms)
   in the unknowns (nr2, ni2, nr3) with a2..a6 (`runs/iia_L10_elim.pkl`). Slice (1,6,1) of (i): 19 conditions in 5
   unknowns (s1, s2, nr2, ni2, nr3), degrees 5..13 (1 of stage 8, 6 of stage 9, 12 of stage 10).
-- 08:50 Chart A certificate (7.9 MB; d^4 n in the ideal) generated in 270 s; verified by slp_verify.py (python-flint) and
+- 08:52 Chart A certificate (7.9 MB; d^4 n in the ideal) generated in 270 s; verified by slp_verify.py (python-flint) and
   slp2singular.py (Singular, 60 s). xz-compressed and split into two parts in `cert/` (git limit 2 MB per file).
   `verify_iib.sh`: regenerates the raw dumps (identical), runs both checkers on A, B, C: all verified.
   theorem.md written (Sections 1-4).
-- 08:55 (i) with (h, g, s) symbolic: `elim_explore.py runs/i3_L10.json --with-a --high-first` (150 s, < 3 GB): guards
+- 08:56 (i) with (h, g, s) symbolic: `elim_explore.py runs/i3_L10.json --with-a --high-first` (150 s, < 3 GB): guards
   g, s, h, 16h+g+8s, 32h+g+16s, 48h+g+24s; core = 20 conditions (1 of stage 8: 1895 terms; 6 of stage 9: <= 35775 terms;
   13 of stage 10: <= 111103 terms) in (a2, nr2, ni2, nr3, ni3). Saved as text (`runs/i3_L10_elimA.txt`).
 
@@ -84,21 +84,21 @@ generic validity (an open dense set of parameters) would follow from ONE exact s
 Needs: the symbolic core (to know the generic top degrees), a weight vector for which the top forms are non-degenerate.
 
 ## Log (continued)
-- 09:05 Properness test for the (i) core (`proper_i.py`, `proper_search.py`): with x = (a2, nr2, ni2, nr3, ni3) the top
+- 09:02 Properness test for the (i) core (`proper_i.py`, `proper_search.py`): with x = (a2, nr2, ni2, nr3, ni3) the top
   forms are pure powers of nr2 for the standard and the dilation weights, and NO weight vector in {1..4}^5 gives top
   forms with only the trivial zero (mod 32003 dimension test at (1,6,1)). So a single weighted projective closure does
   not show properness; a toric / tropical analysis would be needed (not done). Reason for the nr2 powers: the stage-5
   condition is (16h+g+8s) s1 + 8 s a2 - 32 nr2^2 + (16h+2g+16s) ni2 + ... = 0 (no ni2^2).
-- 09:12 Slice (1,6,1) of (i) with the core (`core_ms.py`, msolve with coefficients reduced): stage <= 9: vdim 535 (as M32),
+- 09:06 Slice (1,6,1) of (i) with the core (`core_ms.py`, msolve with coefficients reduced): stage <= 9: vdim 535 (as M32),
   all stages: [1] mod 65521 and in char 0, 0.1 s each. HC.jl (`hc_i_slice.jl`): polyhedral start 2080 paths, finds only
   396 of the 535 (solutions of norm up to 1e6: badly scaled in these coordinates): for these systems exact slices are
   cheaper and more reliable than homotopy continuation. Mixed volumes of the square subsystems of the stage-9 core:
   332..838, none equal to 535 (`hc_mv.jl`): the BKK bound is not attained, no cheap properness from Bernstein.
-- 09:20 Line (h, g, s) = (1, 6, tau) of (i), core with one parameter: 20 polys of 247..4022 terms in 6 variables
+- 09:10 Line (h, g, s) = (1, 6, tau) of (i), core with one parameter: 20 polys of 247..4022 terms in 6 variables
   (`core_line.py`); msolve -e 5 (elimination order) exceeded 2.3 GB after 4 min (stopped); Rabinowitsch form running.
-- 09:25 Line D of (ii-b): Singular liftstd over Q(h0) on the minimal subset {E1, E2, F3, F4, F5} + (1 - tt s1), two
+- 09:12 Line D of (ii-b): Singular liftstd over Q(h0) on the minimal subset {E1, E2, F3, F4, F5} + (1 - tt s1), two
   variable orders, in the background on cores 4, 5 (`lineD_lift.py`, runs/lineD_{A,B}.out; up to 3.9 h, 3 GB cap).
-- 09:40 CORRECTION of stage labels: `elim_explore.py` did not relabel a condition that receives a substitution from a
+- 09:18 CORRECTION of stage labels: `elim_explore.py` did not relabel a condition that receives a substitution from a
   higher-stage pivot; fixed (and `slices.py` does stage-pure passes). Pure stage-9 statistics (slices.py, msolve mod
   65521 + Singular on the leading monomials): (i): 5 unknowns (s1, s2, nr2, ni2, nr3), stage 9 is zero-dimensional of
   degree 536 at generic points (535 at (1,6,1) and (1,3,1) [h = s], 534 at points with 2h + s = 0, ...: solutions go to
@@ -107,37 +107,43 @@ Needs: the symbolic core (to know the generic top degrees), a weight vector for 
   linear ideal (s1, nr2, nr3). Sweeps running: runs/sweep_i_s11.txt, runs/sweep_iia_s12.txt.
   The eliminating polynomial of the 535 points at (1,6,1) (msolve -P 2 over Q, 52 s; coefficients of 5177 digits) is
   irreducible over Q (`param_factor.py`): one Galois orbit, no decomposition to exploit.
-- 09:45 Line (1,6,tau) of (i) with the core: all 20 polys: msolve killed at 2.8 GB after 6 min; subset of 7: running.
+- 09:20 Line (1,6,tau) of (i) with the core: all 20 polys: msolve killed at 2.8 GB after 6 min; subset of 7: running.
   M25's own variables did an s-line in 650 MB: the fully eliminated core is NOT a better msolve input.
-- 09:50 Line D: the Singular liftstd over Q(h0) ran out of the 3 GB cap after 8 min (both orders): cluster job.
+- 09:22 Line D: the Singular liftstd over Q(h0) ran out of the 3 GB cap after 8 min (both orders): cluster job.
   Chart D2 (line 16h+g = 0 with the hypothesis s1 = 0): h0^5 nr3 and ni3 in the ideal at stage 9: certificate
   `cert/cert_iib_D2.slp` verified by both checkers. So on the line only s1 = 0 (stage 10) is missing.
-- 10:00 MEMORY INCIDENT (orchestrator's message): the two sweep processes `slices.py i 150 11` and `slices.py iia 150 12`
+- 09:27 MEMORY INCIDENT (orchestrator's message): the two sweep processes `slices.py i 150 11` and `slices.py iia 150 12`
   ran outside `swarm/sw` and grew to 4.8 GB and 3.0 GB (a long-lived python-flint process leaks about 40 MB per point).
   Stopped both at once (the (i) sweep had just finished its 150 points; (ii-a) stopped after 79). Rule from now on: one
   heavy process at a time, under a cap (`swarm/sw run`, or an RSS watchdog for msolve). `slices.py` now runs every point
   in a short-lived subprocess capped at 2.5 GB.
-- 10:05 Sweep results (pure stages; msolve mod 65521 with reduced coefficients, and msolve char 0):
+- 09:28 Sweep results (pure stages; msolve mod 65521 with reduced coefficients, and msolve char 0):
   (i), 150 random rational (h, g, s) (numerators -12..12, denominators 1..4): stage 10 = [1] at ALL 150 mod p and ALL 150
   in char 0. Stage 9: zero-dimensional of degree 536 at 142 points; the drops are exactly on four planes:
   h = s (-1), 4h + 5g = 0 (-1), g = 2h (-2), 2h + s = 0 (-2), additive at intersections ((-2,-4,-2): 533).
   (ii-a), 79 random rational (h, g): stage 10: the ideal is exactly the linear ideal of the symmetric jets, the part with
   nr2 != 0 is [1] at all 79 (mod p and char 0); stage 9: non-symmetric part zero-dimensional of degree 338 at 75 points,
   337 on g = h (3 points), 331 at (1, 3).  Logs: runs/sweep_i_s11.txt, runs/sweep_iia_s12.txt.
-- 10:10 Mixed volume of the pure stage-9 square system of (i) (5 polys of degrees 6, 8, 5, 7, 9 in (s1, s2, nr2, nr3, ni2),
+- 09:26 Mixed volume of the pure stage-9 square system of (i) (5 polys of degrees 6, 8, 5, 7, 9 in (s1, s2, nr2, nr3, ni2),
   all with constant terms): 628 > 536 (`hc_mv9.jl`, two points): the BKK bound is not attained, so Bernstein's theorem
   gives no properness; 92 solutions are structurally at toric infinity.
-- 10:15 Cluster job LD prepared (`cluster/README.md`, `lineD_gen.py`, `lineD_verify.py`, `lineD_gcd.py`): parameter lift
+- 09:30 Cluster job LD prepared (`cluster/README.md`, `lineD_gen.py`, `lineD_verify.py`, `lineD_gcd.py`): parameter lift
   over Q(h0) for the line 16h+g = 0, two variable orders, verifier tested on a toy system. ASK to post.
-- 10:25 `check_dict.py`: independent exact check of the meaning of the adapted variables (random non-solution data, 5 sets):
+- 09:33 `check_dict.py`: independent exact check of the meaning of the adapted variables (random non-solution data, 5 sets):
   W = 2 k g b^6, b u0.e_perp = +a, b S_u(e_x, e_perp) = +s (the strain identity (E0) is kinematic), u_y + i u_z = m. ALL OK.
-- 10:30 `scan_ms.py`: of the 481 msolve inputs in the repository, prime-characteristic inputs with a coefficient >= 2^31
+- 09:33 `scan_ms.py`: of the 481 msolve inputs in the repository, prime-characteristic inputs with a coefficient >= 2^31
   (possibly hit by the msolve defect if it is a leading coefficient) exist only in X13/runs (5 files, <= 41 bits) and
   X30/runs (17 files, <= 201 bits; X30 found the 2^63 caveat itself). Inputs kept only on the cluster were not scanned.
-- 10:40 NEW: on the plane h0 = 0 (umbilic crossing) part (i) is already decided at STAGE 9: slices (0,6,1), (0,-3,5/2),
+- 09:38 NEW: on the plane h0 = 0 (umbilic crossing) part (i) is already decided at STAGE 9: slices (0,6,1), (0,-3,5/2),
   (0,2,-7): stage 7: dim 4 degree 9; stage 8: dim 4 degree 62; stage 9: [1] (mod 65521; `stage_unit.py`). (Generic
   points: nothing before stage 9, 536 points at stage 9, [1] at stage 10.) Parametric (g0, s0) system at h0 = 0, stage
   9, over Q: `qexp.py --L 9 --h0 0 --s0 sym` (1.2 s) + `elim_explore.py --with-a --high-first` (2 s): guards g, s, g+8s,
   g+16s, g+24s; 21 conditions (73..6161 terms) in 10 unknowns (a2, a3, nr2..nr5, ni2..ni5); non-parameter pivots are
   32 nr2 + 1, 24 nr2 + 1, nr2 times powers of g + 8s. msolve mod 65521 with the guard (13 variables) running under a
   2.8 GB watchdog (`ms_from_elim.py`, `msrun.sh`).
+- 09:40 (times above are workstation times, calibrated against the bulletin.) BUG in my own line test: `core_line.py`
+  wrote the Rabinowitsch guard with parentheses, which msolve does not parse (and ORCH/M35 found: a number that is not
+  the first factor of a monomial is dropped). The two line runs of 09:10 / 09:20 were therefore invalid inputs; rerun
+  with the guard expanded (below). All other msolve inputs of this lane had expanded polynomials with the coefficient
+  first. Singular std on the 43 polynomials of the structured line-D reduction (`lineD_struct.py`, Q[n, s1, h0]): no
+  answer in 900 s. On h0 = 0 the two 73-term conditions are dependent (C8 = nr2 C7): no linear shortcut there.
