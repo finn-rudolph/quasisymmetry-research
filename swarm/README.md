@@ -286,5 +286,5 @@ are left out. One writer and one test reader who knows only what that reader kno
 
 | ID | Topic | Aim | Start |
 |---|---|---|---|
-| M29 | The guide: problem, landscape, the stellarator-symmetric vacuum theorem as an argument, jets and the finite statements, open questions (`swarm/M29/guide.tex`) | write | 16 Nov (cores 0-3) |
-| M30 | Test reader: reads only the draft, `refs/` and `SEARCH_INSTRUCTIONS.md`; writes a question list, then reviews each draft | review | 16 Nov (cores 4-5) |
+| M29 | The guide: problem, landscape, the stellarator-symmetric vacuum theorem as an argument, jets and the finite statements, open questions (`swarm/M29/guide.tex`) | write | 16 Nov (cores 0-3); draft 1 (Fable), drafts 2-3 (Opus, after the Fable limit); FINAL 16 Nov ~22:30: 31 pp, copied to `reports/guide.tex` |
+| M30 | Test reader: reads only the draft, `refs/` and `SEARCH_INSTRUCTIONS.md`; writes a question list, then reviews each draft | review | 16 Nov (cores 4-5); `questions.md`, `review_1.md` (Fable), `review_2.md` (fresh Opus reader); ended |

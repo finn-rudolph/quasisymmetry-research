@@ -1665,3 +1665,16 @@ exactly over Q. **M22's B(9) at the zero-strain second jet (1,1,1,1,-1) holds fo
 ACCEPTED.** The ~100 real roots of F are no longer exceptions. The certificate files (about 13 GB with multipliers;
 certificate.json sha256 f8f9089f... and b7104f3a..., see JOBS.md) stay on the cluster.
 - Status: (S) gains one exact second jet with one free parameter; (S) over all zero-strain second jets is still mod p.
+
+## Round 6: M29 (guide) and M30 (test reader), ended 16 Nov ~22:30
+
+Not a research lane: M29 wrote a human-readable guide to the problem and the results (`swarm/M29/guide.tex`, final 31 pp,
+copied to `reports/guide.tex`) for the owner; M30 read it as a test reader with the owner's background and no project
+knowledge (`swarm/M30/questions.md`, `review_1.md` on draft 1, `review_2.md` by a fresh reader on draft 2). Draft 1 by
+Fable; the Fable usage limit (until 22 Nov) moved drafts 2-3 and review 2 to Opus. Orchestrator fact check:
+`swarm/ORCH/guide_factcheck.md` (one wrong cell in draft 1, corrected; status of Theorem 1 via (AX) lowered to "proved
+in outline", consistent with the M25 grade).
+- New mathematics in the guide (not refereed beyond the fact check): X15's regularity condition cannot hold for
+  6 <= L <= 8 (Krull against the count table): checked, sound. Review 2 caught a false row (symmetric vacuum fields
+  versus Killing witnesses; L4 Lemma 3 needs dense field lines), fixed in the final version.
+- The guide's Table 5 (Sec. 6.4) is the single place to update when cluster results arrive.
