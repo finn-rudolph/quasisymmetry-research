@@ -1971,3 +1971,11 @@ Cor. F', Thm G*. Read in full: theorem.md, result.md, NOTES.md, cluster/README.m
   chart regular at the axis; stage-L necessary conditions T, F, violated by Y' at every sampled point). Nothing pointwise is
   proved for any L. Theorem G* is correct but fails at L <= 9 through the invariant family alone; at L = 10 it mildly weakens
   (AXG_10). A stage-9 route, if any, is Prop. F / Cor. F' (or Prop. T), not G*.
+
+## Cluster addendum to M34 (17 Nov 13:25)
+
+(AX0_2) (double zero of W restricted to the symmetry line at an axis-type crossing; stage 10; h symbolic, s symbolic in
+part (i); guards h, s) is `[1]` at 65521 (29430039-40) and at 32003 (29436045-46) on every target: the eleven part-(ii)
+targets ay, az, s1, s2, s3, uy3-5, uz3-5, and the part-(i) base system. So (AX0_2) holds mod two primes for all h != 0
+(CLAIM). With Lemma F0^(2) (ACCEPTED, h(x0) != 0) and Theorem A0^(M) (ACCEPTED as an implication), the degenerate-axis
+theorem at a crossing where W|_l has a double zero holds mod two primes. The simple-zero jobs AX0P1 / AX0P2 are running.
