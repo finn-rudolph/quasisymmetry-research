@@ -1,8 +1,22 @@
 # M29 notes (the human-readable guide)
 
-**Status (16 Nov, 20:00):** DRAFT 1 complete: `swarm/M29/guide.tex` compiles with `latexmk -pdf` to `guide.pdf`
-(28 pages, no overfull boxes, no undefined references). Waiting for the test reader's review
-(`swarm/M30/review_1.md`); then revise (at most two rounds), write `result.md`, final sync.
+**Status (16 Nov, ~21:00, Opus continuation):** revising DRAFT 1 into DRAFT 2 after `swarm/M30/review_1.md` and
+`swarm/ORCH/guide_factcheck.md`. Done so far: `worked_example.py` extended (transport identity L_B S = L_u Hess chi;
+invariant kernel dimensions at a = 0 equal those at a = 1, so (AX) has 48 unknowns / 40 equations at stage 10; Part D:
+explicit complex solution with non-Killing, nilpotent strain). Next: edit `guide.tex` (plan below), rebuild, sync
+"DRAFT 2 ready", return.
+
+**Revision plan (draft 2), by review item:** Thm 1 status -> [proved in outline] via (AX) (M25 Props 4, 5 are "in
+outline"), [proved] via (P_G),(U),(S); Thm 2 + right column + five statements -> second reading (Sec. 5.7); displayed
+near-symmetry theorem (X15 Thm 1 + Cor 1) with quantifiers, (R_L) impossible for L <= 8 by Krull + count table;
+Table 2 middle block merged into it; 2.4 vacuum set-up rewritten (definition, why E, where |B| went); U vs W
+(W != 0 <=> dF^dG != 0 on solutions; G(0) = -2aH13 is a pivot; M18 Prop 4); stage-10 counts reconciled (28 on 23 =
+14 absorbed + 14 on 9); Lemma F: dictionary (E0), U formula, phase space, h0 = 0 case via D11_im; R1 (42 terms) and
+S1 (48 terms) are the same equation in two coordinate systems; (AX) at a = 0: g = 2k(h-r), 48/40, reduced sizes
+(M27 result Sec. 4); slices vs parameters; display of all equations for S (M21 Lemma A' (ii): Lop(S_v) = 0 is
+automatic for v in V(B)); Corollary D exact; derivation of the strain form in App. B; complex example; cuts (3.4,
+6.3 example, memory/queue states, history, lane names in text); letters renamed (jet order N, segment I, cal T/D,
+nu in Lemma F, Lambda = k + ih, N_fp); fact check: (AX) row of Table 5.
 
 ## Files
 

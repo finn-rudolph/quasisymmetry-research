@@ -16,10 +16,15 @@ Part A: general jets, levels 2-4: the counts (kernel n + 5, cokernel (n-2)^2, of
 Part B: jets invariant under the half-turn about the x-axis (stellarator symmetry, base point on the line):
         the second jet (a,h,k,r,t), W = 2 k g at third order, the counts of levels 2-5, and the two genuine
         conditions of level 5 in closed form.
+        Then the kernel dimensions of the invariant tower for levels 2-10 at a = 1 and at the axis-type point a = 0
+        (they agree: these are the unknowns of the finite statement (AX)).
 Part C: two exact fields: a Solov'ev tokamak in the one-system form (u, C, D explicit) and a helicoid vacuum field
         with a witness that is NOT a Killing field (W = 0 there).
+Part D: an explicit COMPLEX solution of E whose witness is not a Killing field: its strain is non-zero but nilpotent
+        (isotropic), which is impossible for real fields.
 
-Run:  swarm/sw run M29 swarm/M29/worked_example.py        (sympy only; about a minute)
+Run (from the repository root):  .venv/bin/python swarm/M29/worked_example.py     (sympy only; about a minute)
+                            or:  swarm/sw run M29 swarm/M29/worked_example.py
 """
 import itertools
 import sympy as sp
@@ -120,6 +125,23 @@ rhs = (2 * div(S * grad(F)) + 4 * contract(h, S.applyfunc(lambda e: along(B, e))
 assert sp.expand(lap(along(u, F)) - rhs) == 0
 print('   Laplace(u.grad F) = 2 div(S grad F) + 4 Hess(chi):(B.grad)S + 4 Hess(chi):grad[u,B] - grad F.grad(div u):  OK')
 
+
+def lie_sym(v, T):
+    """Lie derivative of a symmetric 2-tensor T along v: (v.grad)T_ij + T_kj d_i v_k + T_ik d_j v_k"""
+    Dv = v.jacobian(X)                                                  # Dv[k, i] = d_i v_k
+    return T.applyfunc(lambda e: along(v, e)) + Dv.T * T + T * Dv
+
+
+Dbr = bracket(u, B).jacobian(X)
+transport = lie_sym(u, h) - lie_sym(B, S) - (Dbr + Dbr.T) / 2
+assert transport.applyfunc(sp.expand) == sp.zeros(3, 3)
+print('   L_u Hess(chi) = L_B S + sym grad[u,B]   (so L_B S = L_u Hess(chi) on solutions):  OK')
+A_skew = (u.jacobian(X) - u.jacobian(X).T) / 2
+alt = (S.applyfunc(lambda e: along(B, e)) - h.applyfunc(lambda e: along(u, e)) - (h * A_skew - A_skew * h)
+       - (lie_sym(B, S) - lie_sym(u, h)))
+assert alt.applyfunc(sp.expand) == sp.zeros(3, 3)
+print('   equivalently (B.grad)S - (u.grad)Hess(chi) - [Hess(chi), A_u] = L_B S - L_u Hess(chi):  OK')
+
 # ------------------------------------------------------------------------------------------------------------
 print('\nPART A. General jets at a point; normal form B(0) = e_z, u(0) = (a, 0, 1) with a = 2/3')
 a0 = sp.Rational(2, 3)
@@ -207,6 +229,32 @@ for name, c in zip(('d_y', 'd_z'), closed):
     print('     %s: %d terms, total degree %d, degree %d in the level-4 coordinates'
           % (name, len(p.terms()), p.total_degree(), sp.Poly(c, *kc[4]).total_degree()))
 
+
+def invariant_kernel(n, a_val):
+    """dim ker A_n for invariant jets at B(0) = e_z, u(0) = (0, a, 1): A_n depends only on these values, so it is
+    the matrix of the level-n equations on top of the trivial lower levels chi = z, u = u(0)"""
+    cs = [sp.Symbol('c_%d' % i) for i in range(len(monomials(n, 1)))]
+    chi_n = sum(c * m for c, m in zip(cs, monomials(n, 1)))
+    unk, u_n = list(cs), []
+    for comp, par in enumerate((1, 0, 0)):
+        s = [sp.Symbol('w%d_%d' % (comp, i)) for i in range(len(monomials(n - 1, par)))]
+        unk += s
+        u_n.append(sum(c * m for c, m in zip(s, monomials(n - 1, par))))
+    eqs = level_system(z + chi_n, sp.Matrix([0, a_val, 1]) + sp.Matrix(u_n), n, True)
+    A, b = sp.linear_eq_to_matrix(eqs, unk)
+    assert b == sp.zeros(len(eqs), 1)
+    return len(unk) - A.rank()
+
+
+kers = {a_val: [invariant_kernel(n, a_val) for n in range(2, 11)] for a_val in (1, 0)}
+print('   kernel dimensions of the invariant tower, levels 2..10:')
+print('     a = 1 (generic point of the line):        ', kers[1])
+print('     a = 0 (axis-type point, u(0) || B(0)):     ', kers[0])
+assert kers[1] == kers[0] == [n // 2 + 3 for n in range(2, 11)]
+print('   identical, = floor(n/2) + 3: at stage 10 there are %d kernel coordinates of levels 3..10'
+      % sum(kers[0][1:]))
+print('   (at a = 0 the level-3 relation above fixes g = 2k(h - r) and leaves chi_xxz free instead)')
+
 # ------------------------------------------------------------------------------------------------------------
 print('\nPART C. Two exact fields')
 R, ph, Z, c = sp.symbols('R phi Z c', positive=True)
@@ -229,9 +277,9 @@ print('   Solov\'ev: psi = (R^2-1)^2 + c R^2 Z^2, p = -(8+2c) psi, B = (2cRZ, 1/
 print('     curl B = -u - D B with u = (C B + grad p x B)/|B|^2 = C R e_phi, C = -(8 + 2c), D = 0:  OK')
 
 al = sp.Function('alpha')(R)
-d_, c_ = sp.symbols('d c_Z', nonzero=True)
-Bh = sp.Matrix([0, d_ / R, c_])                                           # helicoid field grad(d phi + c Z)
-uh = sp.Matrix([0, R * al, (1 - al * d_) / c_])                           # u = alpha d_phi + beta d_Z, alpha d + beta c = 1
+d_, c_ = sp.symbols('c_phi c_Z', nonzero=True)
+Bh = sp.Matrix([0, d_ / R, c_])                                           # helicoid field grad(c_phi phi + c_Z Z)
+uh = sp.Matrix([0, R * al, (1 - al * d_) / c_])                           # u = alpha d_phi + beta d_Z, alpha c_phi + beta c_Z = 1
 assert sp.simplify(curl_cyl(Bh)) == sp.zeros(3, 1) and sp.simplify(uh.dot(Bh) - 1) == 0
 # div u = 0 and [u, B] = 0 hold because nothing depends on (phi, Z) and u, B have no R-component;
 # check the bracket in Cartesian components at phi = 0:  [u,B] = (u.grad)B - (B.grad)u
@@ -249,7 +297,27 @@ Gh = sum(Bc[i] * sp.diff(Fh, Y[i]) for i in range(3))
 assert sp.simplify(Gh) == 0
 norm2 = sp.simplify(((S * S).trace() / 2).subs({yy: 0, xx: R}))             # = S_{R phi}^2 + S_{R Z}^2
 assert sp.simplify(norm2 - sp.diff(al, R)**2 * (R**2 * c_**2 + d_**2) / (4 * c_**2)) == 0
-print('   helicoid field B = (d/R) e_phi + c e_Z with u = alpha(R) R e_phi + beta(R) e_Z, alpha d + beta c = 1:')
+print('   helicoid field B = (c_phi/R) e_phi + c_Z e_Z, u = alpha(R) R e_phi + beta(R) e_Z, alpha c_phi + beta c_Z = 1:')
 print('     E holds for every function alpha;  G = B . grad|B|^2 = 0, so W = 0;')
-print('     |strain of u|^2 = alpha\'(R)^2 (R^2 c^2 + d^2)/(4 c^2): u is Killing iff alpha is constant')
+print('     |strain of u|^2 = alpha\'(R)^2 (R^2 c_Z^2 + c_phi^2)/(4 c_Z^2): u is Killing iff alpha is constant')
+
+# ------------------------------------------------------------------------------------------------------------
+print('\nPART D. A complex solution of E with a non-Killing witness (isotropic vector v = (1, i, 0))')
+zeta = x + sp.I * y                                                     # v . grad(zeta) = 1 + i*i = 0
+f_hol, c_hol = zeta**3, zeta**2                                         # any two polynomials in zeta would do
+chi_c = z + f_hol
+v_iso = sp.Matrix([1, sp.I, 0])
+u_c = sp.Matrix([0, 0, 1]) + c_hol * v_iso
+B_c = grad(chi_c)
+assert sp.expand(lap(chi_c)) == 0 and sp.expand(div(u_c)) == 0
+assert bracket(u_c, B_c).applyfunc(sp.expand) == sp.zeros(3, 1) and sp.expand(u_c.dot(B_c) - 1) == 0
+print('   chi = z + zeta^3, u = e_z + zeta^2 (1, i, 0), zeta = x + i y:  Laplace chi = 0, div u = 0, [u, B] = 0, u.B = 1')
+S_c = ((u_c.jacobian(X) + u_c.jacobian(X).T) / 2).applyfunc(sp.expand)
+assert S_c == (2 * zeta * v_iso * v_iso.T).applyfunc(sp.expand) and (S_c * B_c).applyfunc(sp.expand) == sp.zeros(3, 1)
+assert (S_c * S_c).applyfunc(sp.expand) == sp.zeros(3, 3)
+print('   strain S = 2 zeta v v^T != 0 with S B = 0, tr S = 0 and S^2 = 0: all eigenvalues 0, yet u is not Killing')
+F_c = sp.expand(B_c.dot(B_c))                                           # complex bilinear "|B|^2"
+h_c = sp.hessian(chi_c, X)
+assert F_c == 1 and sum(h_c[i, j]**2 for i in range(3) for j in range(3)).expand() == 0
+print('   B.B = 1 although Hess chi = 6 zeta v v^T != 0: Bochner\'s Laplace F = 2 |Hess chi|^2 is no positivity over C')
 print('\nALL OK')

@@ -1112,3 +1112,4 @@
 11-16 19:46 | M29 | INFO | M29: guide.tex Sections 1-6 written (jets with counts and worked example; architecture diagram and six ideas; finite statements, kinds of check, one evidence table); remaining: open questions, appendices.
 11-16 19:53 | M29 | INFO | M29: complete first draft of guide.tex compiles (27 pp, all sections and appendices); proofreading pass under way before the DRAFT 1 line.
 11-16 19:57 | M29 | INFO | DRAFT 1 ready: swarm/M29/guide.pdf (28 pages)
+11-16 20:33 | M29 | INFO | M29 (Opus continuation): revising draft 1 after M30 review_1 + ORCH fact check; worked_example.py extended (invariant kernel dims at a=0 equal a=1: (AX) has 48 unknowns/40 equations at stage 10; explicit complex E-solution with nilpotent non-zero strain). Editing guide.tex.
