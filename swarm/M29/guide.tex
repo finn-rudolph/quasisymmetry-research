@@ -225,12 +225,13 @@ in particular $\B$ is invariant under a one-parameter group of Euclidean motions
 \noindent \emph{Status} \PR\ (refereed, and re-derived independently by a second AI referee, \lane{X21}). Why it
 works: near $s_*$ the jets whose part of order $\le L-2$ is symmetric form an explicit manifold of dimension $3L+14$;
 regularity says, by the implicit function theorem, that there are no other jets nearby. Regularity is a non-vanishing
-minor, so it holds on an open dense subset of the symmetric jets on $\cU$ as soon as it holds at one of them; it was
+minor, so it holds on an open dense subset of the symmetric jets on $\cU$ (a connected manifold) as soon as it holds
+at one of them; it was
 certified exactly over $\Q$ at a rotation, a translation and a generic rotation seed, for $L=9,10,11$. \emph{It never
 holds for $L\le8$}: it would make $Z_L$ a manifold of dimension $3L+14$ near $s_*$, while by Krull's principal ideal
 theorem every component of $Z_L$ has dimension at least the number of parameters minus the number of conditions in
 the count table of Section~\ref{sec:conditions}, and that number is larger ($40>38$ at $L=8$; argument of this
-guide, not refereed). Closeness is closeness of finitely many Taylor coefficients at one point; the conclusion is
+guide, not refereed; for $6\le L\le8$). Closeness is closeness of finitely many Taylor coefficients at one point; the conclusion is
 local. Further results of this kind:
 \begin{itemize}[leftmargin=2em,itemsep=1pt]
 \item With pressure the same holds, with $5L+13$ in place of $3L+14$, at points where $\grad p\ne0$ and $C\ne0$
@@ -512,7 +513,8 @@ At points with $G=0$ the picture is different: there are non-symmetric jets of s
 (\path{swarm/M18/theorem.md}, Proposition~4, certified), while on $\cU$ stage 10 is overdetermined. The points of a symmetry line have $G=0$ (Section~\ref{sec:line}); they are not in $\cU$, although
 $W\ne0$ is possible there. So the results ``on $\cU$'' below apply at points off the line, not on it; the
 stellarator-symmetric theorem of Section~\ref{sec:theorem} does not use them.
-Table~\ref{tab:results} collects what is established. Read together, its first block says: \emph{an analytic
+Table~\ref{tab:results} collects what is established besides Theorem~\ref{thm:rigid} and the results listed after
+it. Read together with them, its first block says: \emph{an analytic
 counterexample with a regular closed axis and dense field lines is of class (b), has its Taylor jets in $\cU$ on an
 open dense set, is nowhere close (in the sense of jets) to a regular symmetric equilibrium, and has a symmetry field
 whose strain is non-zero on a dense set.}
@@ -579,7 +581,7 @@ Route & Outcome and reason & Where\\
 \endhead
 Test the published exact non-symmetric equilibria (2026) & exact, but the two-term residual is of order one or grows
  linearly with the asymmetry; none is quasisymmetric & report, Sec.~``What did not work''; \path{swarm/C5/NOTES.md}\\
-Deform a symmetric equilibrium & rigid (now a theorem at regular points) & Table~\ref{tab:results}\\
+Deform a symmetric equilibrium & rigid (now a theorem at regular points) & Theorem~\ref{thm:rigid}\\
 Field vanishing on the axis, closed poloidal lines & axis is a round circle, field axisymmetric & \lane{C1},
  \lane{C2}\\
 Zero parallel current, $\B=g\grad h$ & impossible near a regular closed axis; in a shell it is an open
@@ -805,15 +807,16 @@ sum $=\dim Z_n$ if the conditions are independent & 5 & 12 & 20 & 28 & 35 & 40 &
 \end{tabular}
 \end{center}
 The parameters grow like $n^2/2$, the conditions like $n^3/6$. Through $n=9$ the last row is the measured dimension
-at non-symmetric points \NU; at $n=10$ the true excess is 5, not 13, because ten directions do not enter the
-conditions (Section~\ref{sec:general}). By Krull's principal ideal theorem every component of $Z_n$ has at least the
+at non-symmetric points \NU. At $n=10$ the row (20) hides the point: the 15 new parameters of level 10 do not enter
+the 28 conditions of level 10, which act on the 33 dimensions of $Z_9$, and ten of those are invisible to them; so
+28 conditions act on 23 effective parameters, an excess of 5 (Section~\ref{sec:general}). By Krull's principal ideal theorem every component of $Z_n$ has at least the
 dimension in the last row. Near a symmetric jet, on the other hand, the jets with symmetric part of order $\le n-2$
 form a manifold of dimension $3n+14$: a symmetric vacuum field depends on two functions of one variable (Cauchy data
 of a two-dimensional elliptic equation, $2$ per order) and the six parameters of its Killing field, and the top two
 levels add $7+(n+5)$ free coordinates (\path{swarm/X15/theorem.md}, Sec.~1). (The count $4N+8$ of
 Section~\ref{sec:why} is the analogue with pressure, two profiles more, and without the free top levels.) For
-$n\le8$ the last row exceeds $3n+14$, so near a symmetric jet there are other jets, which is why
-Theorem~\ref{thm:rigid} needs $L\ge9$; from $n=9$ on, $3n+14$ exceeds the last row: there the conditions are
+$6\le n\le8$ the last row exceeds $3n+14$, so near a symmetric jet there are other jets, which is why
+regularity in Theorem~\ref{thm:rigid} can hold only for $L\ge9$; from $n=9$ on, $3n+14$ exceeds the last row: there the conditions are
 dependent, as they must be, since every Grad--Shafranov solution satisfies all of them. \emph{This is the whole
 difficulty in one table: a count that predicts nothing beyond order 10, and a large family of solutions that violates
 the count.}
@@ -910,7 +913,7 @@ To pass from a point to a region one needs an object that is defined globally. T
 itself: where the jets force $S_{\uu}=0$ on an open set, $\uu$ is \emph{one} Killing field there (a field with zero
 strain is affine), and if $\uu$ is analytic on a connected domain it is that Killing field everywhere. Analyticity is
 automatic in the vacuum case wherever $W\ne0$ (Section~\ref{sec:witnessW}); with pressure it is a hypothesis of the
-global theorems of Table~\ref{tab:results} (the local ones hold for smooth germs). Compactness and nestedness enter
+global theorems listed after Theorem~\ref{thm:rigid} (the local ones hold for smooth germs). Compactness and nestedness enter
 the vacuum theorem only at the very end (Section~\ref{sec:killing}).
 
 %======================================================================================================
@@ -983,7 +986,8 @@ the figure.
 \draw[arr] (prop.south) -- ++(0,-0.4) -| ($(kill.north)+(-4.3,0)$);
 \draw[arr, densely dotted] (ell.east) -- ++(0.25,0) |- ($(wA.west)+(0,0.0)$);
 \end{tikzpicture}
-\caption{The stellarator-symmetric vacuum theorem. Solid boxes: proved steps. Dashed grey boxes: finite statements
+\caption{The stellarator-symmetric vacuum theorem. Solid boxes: proved steps (Lemma~F uses the line
+equations~\eqref{eq:L13}, derived in outline only). Dashed grey boxes: finite statements
 about Taylor coefficients at one point of $l$ (open; evidence in Table~\ref{tab:evidence}). Left column:
 Theorem~\ref{thm:main}. Right column (second reading): the additional cases of Theorem~\ref{thm:mainB}. Dotted
 arrow: the elliptic axis can also be treated by the statements of the right column, \PG, \Ust, \Sst\ instead of
@@ -1092,26 +1096,26 @@ normalised witness. For $\vv\in V(\B)$ and $f=\vv\cdot\B$ one has three identiti
 \begin{equation}\label{eq:F123}
  [\vv,\B]=\grad f,\qquad \Lap f=0,\qquad \vv(F)=2\,\B(f).
 \end{equation}
-Write $\rho$ for the distance from $l$; ``$S=O(\rho^m)$ on $l$'' means that $S$ and its derivatives of order $<m$
+Write $\rho$ for the distance from $l$; ``$S=O(\rho^q)$ on $l$'' means that $S$ and its derivatives of order $<q$
 vanish on $l$.
 
 \begin{lemma}[propagation; \lane{M22}, Lemma~1; \lane{M26}, Lemma~31]\label{lem:prop}
 Let $\B$ be a vacuum field near a segment $I$ of $l$ with the parity of Section~\ref{sec:line}, and $F'\ne0$ on a
-dense subset of $I$. Let $\vv\in V(\B)$ be smooth with $S_{\vv}=O(\rho^m)$ on $I$ for some $m\ge2$. Then
-$S_{\vv}=O(\rho^{m+1})$ on $I$. Hence, by induction, $S_{\vv}$ vanishes to infinite order on $I$, and if $\vv$ is
+dense subset of $I$. Let $\vv\in V(\B)$ be smooth with $S_{\vv}=O(\rho^q)$ on $I$ for some $q\ge2$. Then
+$S_{\vv}=O(\rho^{q+1})$ on $I$. Hence, by induction, $S_{\vv}$ vanishes to infinite order on $I$, and if $\vv$ is
 analytic it is a Killing field.
 \end{lemma}
-\emph{Idea of the proof.} Since $m\ge2$, the second derivatives of $\vv$ vanish on $I$, so there is a Killing field
+\emph{Idea of the proof.} Since $q\ge2$, the second derivatives of $\vv$ vanish on $I$, so there is a Killing field
 $\K$ that agrees with $\vv$ to first order along $I$; put $\ww=\vv-\K$, again in $V(\B)$, now with
-$\ww=O(\rho^{m+1})$. Its leading part is a homogeneous polynomial of degree $m+1$ in the normal variables. The two
+$\ww=O(\rho^{q+1})$. Its leading part is a homogeneous polynomial of degree $q+1$ in the normal variables. The two
 equations $\dv\ww=0$ and $S_{\ww}\B=0$, at leading order, leave exactly one possibility: the leading part is
-$c(x)\,\eta^{m+1}\ex$, where $\eta$ is the normal coordinate along $\eperp$ and $c$ is one unknown function. Then the
+$c(x)\,\eta^{q+1}\ex$, where $\eta$ is the normal coordinate along $\eperp$ and $c$ is one unknown function. Then the
 identities~\eqref{eq:F123} for $f=\ww\cdot\B$, expanded to the next order, give $c\,F'=0$. So $c=0$ where $F'\ne0$,
 and the strain vanishes to one order more. (Each step uses finitely many derivatives; the full computation is one
 page.)
 
 The lemma is sharp in both hypotheses: for $\chi=z$, $\uu=(4y^3,0,1)$ solves $\sysE$ with $S_{\uu}=O(\rho^2)$ on $l$
-and is not Killing (here $F'=0$); and the step fails for $m=1$ (\lane{M26}, Remark~32). The second failure is the
+and is not Killing (here $F'=0$); and the step fails for $q=1$ (\lane{M26}, Remark~32). The second failure is the
 important one. \emph{Zero strain on the line is not enough to start the induction}:
 
 \begin{proposition}[the base case; \lane{M22}, Proposition~2; \lane{M26}, Proposition~33]\label{prop:base}
@@ -1551,9 +1555,9 @@ already give Theorem~\ref{thm:main} for an open class of fields.
 \end{question}
 
 \begin{question}[the crossing with $W=0$]\label{q:w0}
-\emph{Statement.} Find the analogue of Lemma~F at a crossing point where $g(x_0)=0$. By \lane{M22}, Proposition~6,
-$W(x_0)=0$ means that the second derivative of $\psi$ at $x_0$ in the direction $\eperp$ vanishes, and then the
-transverse Hessian is degenerate along the whole axis. \emph{Why it matters.} It would replace the five statements
+\emph{Statement.} Find the analogue of Lemma~F at a crossing point where $g(x_0)=0$. There $W(x_0)=0$ means that
+the second derivative of $\psi$ at $x_0$ in the direction $\eperp$ vanishes, and then the transverse Hessian is
+degenerate along the whole axis (\path{swarm/M22/theorem.md}, Proposition~6). \emph{Why it matters.} It would replace the five statements
 of Theorem~\ref{thm:mainB} by one pointwise statement, as Lemma~F did for the elliptic axis. \emph{Why the method
 stops.} All leading coefficients in the proof of Lemma~F carry the factor $g(x_0)$; and in the $\chi$-only form the
 pivot that determines the higher Taylor functions is proportional to $g$ (Appendix~\ref{app:line}), so the line
@@ -1835,7 +1839,7 @@ computations need the program msolve.
 \begin{verbatim}
 # Section 4.3 and the examples: counts, the point a = 0, closed-form conditions, exact fields
 .venv/bin/python swarm/M29/worked_example.py
-# the propagation lemma (idea 3) for m = 2, 3, 4; the axis lemmas (ideas 2, 4)
+# the propagation lemma (idea 3) for q = 2, 3, 4; the axis lemmas (ideas 2, 4)
 SW_MEM_GB=2 swarm/sw run M26 swarm/M26/checks/c03_lemma1.py
 SW_MEM_GB=2 swarm/sw run M26 swarm/M26/checks/c02_axis.py
 # all exact inputs of Lemma F (5 minutes)

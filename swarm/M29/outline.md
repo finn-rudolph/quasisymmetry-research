@@ -41,3 +41,14 @@ Reading for the draft is complete (list in NOTES.md). The worked example script 
   of the theorem (Figure 1) and the geometry of the symmetry line (Figure 2).
 - Section 6 displays (AX) as a numbered finite statement; the evidence is in Table 5 only.
 - Tables are `longtable`s (no floats), so that they stay in the order of the text.
+
+## Changes made in draft 2 (after `swarm/M30/review_1.md`)
+
+- Section 1: Theorem 1 status split (via (AX): proved in outline; via (P_G), (U), (S): proved); the degenerate-axis
+  theorem moved to Section 5.7 (second reading); the near-symmetry rigidity theorem (X15) displayed with quantifiers.
+- Table 2 lost its middle block (merged into Section 1); Section 3.4 cut to six lines.
+- Section 4.2 gained the display of every equation the strain satisfies and the exact Corollary D (Proposition 7).
+- Section 5: the line system and its dictionary moved from Appendix C into Idea 5; Idea 6 became Section 5.7.
+- Section 6: (AX) with its size at a = 0; the explicit complex example (Example 16); what slices say about free
+  parameters; Table 5 one line per statement.
+- Appendix B: derivation of the strain form and its linearised-Ricci meaning.
