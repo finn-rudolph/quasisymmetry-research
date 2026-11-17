@@ -13,7 +13,7 @@ FACT 1_p: ALL OK
    Killing invariance (no nu, nu' terms): OK
    Killing invariance (no nu, nu' terms): OK
 == 5. table at the crossing, all parameters symbolic
-done (23 s)
+done (25 s)
 --- assertions ---
   OK   E4 [X^(j-1)] = -(1/8)(16hh+g0) j s_0, nothing below
   OK   re32 [X^(j-3)] = (1/192)(32hh+g0) j(j-1)(j-2) s_0, nothing below
@@ -42,4 +42,12 @@ E6_re41: weighted degrees [6]
 E6_im41: weighted degrees [6]
 WEIGHTED HOMOGENEITY: ALL OK
 == 7. table against the nonlinear conditions
-KeyError: 'p8'
+TABLE VS NONLINEAR EQUATIONS: ALL OK
+== 8. independent Cartesian check (sympy)
+CARTESIAN CHECK (seed 2): ALL OK
+== 9. X36's exact stage-8 jet with pressure
+X36 STAGE-8 JET: ALL OK
+== 10. Solov'ev
+SOLOV'EV: ALL OK
+== 11. redundant component of (C)_4
+re : quotient by E4 = -1/3*P0 ; remainder zero: True

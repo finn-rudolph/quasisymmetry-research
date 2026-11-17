@@ -1,11 +1,13 @@
 # M35 notes: the line system with pressure and its Lemma F
 
-**Status (17 Nov ~08:50 machine time): LEMMA F_p PROVED (theorem.md Sec. 4; regression `lemmaFp_check.sh`, all OK): at an
-axis-type point with K g != 0, s_v and m_v'' vanishing to 2nd order vanish identically, for arbitrary profiles.
-Theorem A_p: the pressure case rests on ONE pointwise statement (AX_p) (theorem.md Sec. 5). Line system with pressure
-(levels 1, 3) in closed form = TOOL. Independent Cartesian check passed (v3). Pointwise engine at the crossing works (pcross.py, ax1.py, axrun.sh):
-vacuum (ii-b) reproduces M27; FIRST (AX_p) EVIDENCE: (ii-b) with pressure at stage 9 on one slice. Running: (ii-a)
-stage 10. Next: more slices / second prime / part (i); X36's stage-8 jet; result.md.**
+**Status (17 Nov ~09:15 machine time): MAIN GOAL REACHED. Lemma F_p proved (theorem.md Sec. 4, regression
+`lemmaFp_check.sh`); Theorem A_p: the pressure case rests on ONE pointwise statement (AX_p) (theorem.md Sec. 5);
+line system with pressure (normal orders 1, 3) in closed form, validated five ways (vacuum R1, Killing family,
+independent Cartesian sympy check, X36's exact stage-8 jet, Solov'ev). (AX_p) evidence mod p: part (ii-b) on 11 slices
+x 2 primes (stage 9; stage 10 on the line 16 h^ + g0 = 0); parts (i), (ii-a): cluster (cluster/README.md).
+result.md, theorem.md written. If continuing: (1) read result.md Sec. 4-5; (2) wait for / rerun `ax_sweep2.sh`
+(part (i) at stage 10); (3) post the ASK for cluster/README.md if not yet on the bulletin; (4) optional: Lemma F_p at
+a W = 0 crossing with pressure (cross.py at g0 = 0, as M34 did in vacuum); level-5 linearisation.**
 
 ## 0. Plan
 

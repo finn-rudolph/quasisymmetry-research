@@ -72,7 +72,7 @@ Stage L uses the conditions of level n to X-order L - 1 - n (E4 to L-5, E6 to L-
 | (ii-b), vacuum | 9 | (1, 6) | 65521 | s_1, nr_3, ni_3 in the radical (reproduces M27 with an independent engine) |
 | (ii-b) | 9 | (1,6,1/2,-1/3), (-1,-6,2/3,1/5), (2,10,-1,3/2), (1/2,3,-3/2,1/2), (0,5,1,1), (-1/2,4,1/2,1/2) [hh = 0], (5,-3,2,-7/3), (1,6,0,1), (1,6,1,0) | 65521, 32009 | all three targets in the radical in all 18 runs (9-10 conditions in 11 unknowns after linear elimination; all profile tails free); `runs/ax_sweep_iib.txt` |
 | (ii-b) | 9 | on the line 16 hh + g0 = 0: (1,-16,0,0), (3/4,-16,1/3,1/6) | both | NOT decided at stage 9 (no target in the radical), exactly as in vacuum on 16 h0 + g0 = 0 (M27); explained by the table: at j = 1 the level-1 equation gives (16 hh + g0) s_1 = 0 |
-| (ii-b) | 10 | the same two slices | both | SWEEP2_IIB |
+| (ii-b) | 10 | the same two slices | both | all three targets in the radical on both slices at both primes (14 conditions in 12 unknowns; `runs/ax_sweep2.txt`): decided at stage 10, as in vacuum |
 | (ii-a) | 10 | (1,6,1/2,-1/3) | 65521 | NOT decided locally: 13 conditions (degree <= 12) in 12 unknowns after elimination; msolve on the base system stopped at 900 s / 2 GB (`runs/axp4_L10_iia.txt`). Needs the cluster. |
 | (i) | 10 | (1,6,1/2,-1/3), s0 = 3/2 | 65521 | SWEEP2_I |
 

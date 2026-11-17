@@ -16,3 +16,11 @@ t3: stage 10, mode iib, vac 0, p 65521, (h0,g0,s0,p0,l0) = (3/4,-16,0,1/3,1/6): 
    t3_ni3.ms: rc 0, 2 s, peak RSS 0 MB: UNIT [1]
    t3_nr3.ms: rc 0, 2 s, peak RSS 0 MB: UNIT [1]
    t3_s1.ms: rc 0, 2 s, peak RSS 0 MB: UNIT [1]
+   linear elimination: 27 -> 14 conditions; eliminated: s2 s3 ni4 nr4 nr5 ni5 s4 nr6 s5 ni6 nr7 ni7 s6
+t4: stage 10, mode iib, vac 0, p 32009, (h0,g0,s0,p0,l0) = (3/4,-16,0,1/3,1/6): 14 conditions (0 linear), 12 unknowns, max terms 225, max degree 6  (66 s)
+   t4_base.ms: rc 0, 2 s, peak RSS 0 MB: non-unit, length of basis:      3
+   t4_ni3.ms: rc 0, 2 s, peak RSS 0 MB: UNIT [1]
+   t4_nr3.ms: rc 0, 2 s, peak RSS 0 MB: UNIT [1]
+   t4_s1.ms: rc 0, 2 s, peak RSS 0 MB: UNIT [1]
+   linear elimination: 28 -> 9 conditions; eliminated: a2 a3 nr4 a4 s3 s2 nr5 a5 s4 ni4 nr6 ni5 a6 s5 nr7 ni6 a7 s6 p3
+t9: stage 10, mode i, vac 0, p 65521, (h0,g0,s0,p0,l0) = (1,6,3/2,1/2,-1/3): 9 conditions (0 linear), 9 unknowns, max terms 570, max degree 11  (232 s)
