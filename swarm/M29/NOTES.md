@@ -1,6 +1,6 @@
 # M29 notes (the human-readable guide)
 
-**Status (16 Nov, 20:15):** writing `guide.tex`: front matter and Sections 1-3 written (not yet compiled); next Section 4 (jets), 5 (theorem), 6 (finite statements), 7 (open), appendices.
+**Status (16 Nov, 20:40):** writing `guide.tex`: Sections 1-6 written and test-compiled (figures render); next Section 7 (open questions), appendices A-E, bibliography; then latexmk in swarm/M29 and DRAFT 1 sync.
 
 ## Plan
 
