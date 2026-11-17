@@ -1,10 +1,10 @@
 # M35 notes: the line system with pressure and its Lemma F
 
-**Status (17 Nov 09:20): line system with pressure through level 6 (normal orders 1 and 3) in closed form, exact;
-Fact 1_p (vanishing on the Killing family) exact; linearisation about the Killing family in closed form (factors
-through M = nu'' + 2 pi nu' and the strain); indicial table at the crossing with j symbolic: universal factors
-j(j-1)(j-2), j(j-1), j as in vacuum, with h0 replaced by h^ = h0 + (p0 + l0)/2; remainder orders = vacuum's.
-Next: assemble Lemma F_p (linear algebra, all parameter cases), Cartesian check of the engine, (AX_p).**
+**Status (17 Nov 10:25): LEMMA F_p PROVED (theorem.md Sec. 4; regression `lemmaFp_check.sh`, all OK): at an
+axis-type point with K g != 0, s_v and m_v'' vanishing to 2nd order vanish identically, for arbitrary profiles.
+Theorem A_p: the pressure case rests on ONE pointwise statement (AX_p) (theorem.md Sec. 5). Line system with pressure
+(levels 1, 3) in closed form = TOOL. Running: independent Cartesian check (v3). Next: pointwise engine at the crossing
+(X-series base) to test (AX_p) on slices mod p; X36's stage-8 jet; result.md.**
 
 ## 0. Plan
 
@@ -78,6 +78,10 @@ vacuum's four plus the two profiles, in agreement with M19 / X32's kernel counts
   in re32/re41), which multiply unknowns already known to vanish.
 - `rem.py` (monomial inspection): Rem_E4 = O(X^(2j-1)) (O(X^(2j)) if s_0 = 0), Rem_E6 = O(X^(2j-3)) (O(X^(2j-2)) if
   s_0 = 0): exactly M27's (2.2).
+
+- Lemma F_p assembled: `fz2_lemma.py` (exact determinants D4, D3, case h^ = 0; table with ALL parameters symbolic,
+  `cross.py --NA 12 --NP 11`), `fz3_check.py` (table against the nonlinear polynomials, j = 2..6, exact rationals),
+  `rem.py` (remainders, weighted homogeneity: weights 4 and 6). Write-up: theorem.md. Regression: lemmaFp_check.sh.
 
 ## 3. Log
 

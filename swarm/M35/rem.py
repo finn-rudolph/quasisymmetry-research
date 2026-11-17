@@ -62,3 +62,25 @@ for nm, E in cond.items():
                     best2 = v
     print('%s (x K^%d): Rem >= X^(2j%+d) in general, X^(2j%+d) if s_0 = 0;  dE.(d - d^lin) >= X^(2j%+d);  extremal monomial: %s'
           % (nm, e, out[0], out[1], best2, argm))
+
+# weighted homogeneity (dilations): K, k_i, h_i, q_i: 1 + i;  a_i: i;  P_j, l_j: 1 + j;  Q: 0;  KI: -1
+wt = []
+for n in B.names:
+    if n == 'K0':
+        wt.append(1)
+    elif n == 'KI':
+        wt.append(-1)
+    elif n[0] in 'khq' and n[1:].isdigit():
+        wt.append(1 + int(n[1:]))
+    elif n[0] == 'a' and n[1:].isdigit():
+        wt.append(int(n[1:]))
+    elif n[0] in 'Pl' and n[1:].isdigit():
+        wt.append(1 + int(n[1:]))
+    else:
+        wt.append(0)
+okh = True
+for nm, E in cond.items():
+    ws = set(sum(e * w for e, w in zip(mon, wt)) for mon in E.monoms())
+    print('%s: weighted degrees %s' % (nm, sorted(ws)))
+    okh = okh and len(ws) == 1
+print('WEIGHTED HOMOGENEITY:', 'ALL OK' if okh else 'FAILED')

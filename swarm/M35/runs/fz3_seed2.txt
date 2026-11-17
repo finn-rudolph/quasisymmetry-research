@@ -1,0 +1,9 @@
+j = 2, sig0 != 0: E4_re21: 2 coeff. ok; E6_re32: 1 coeff. ok; E6_re41: 1 coeff. ok; E6_im41: 1 coeff. ok
+j = 2, sig0 = 0: E4_re21: 2 coeff. ok; E6_re32: 2 coeff. ok; E6_re41: 2 coeff. ok; E6_im41: 2 coeff. ok
+j = 3, sig0 != 0: E4_re21: 2 coeff. ok; E6_re32: 3 coeff. ok; E6_re41: 3 coeff. ok; E6_im41: 2 coeff. ok
+j = 3, sig0 = 0: E4_re21: 2 coeff. ok; E6_re32: 3 coeff. ok; E6_re41: 3 coeff. ok; E6_im41: 2 coeff. ok
+j = 5, sig0 != 0: E4_re21: 2 coeff. ok; E6_re32: 3 coeff. ok; E6_re41: 3 coeff. ok; E6_im41: 2 coeff. ok
+j = 5, sig0 = 0: E4_re21: 2 coeff. ok; E6_re32: 3 coeff. ok; E6_re41: 3 coeff. ok; E6_im41: 2 coeff. ok
+j = 6, sig0 != 0: E4_re21: 2 coeff. ok; E6_re32: 3 coeff. ok; E6_re41: 3 coeff. ok; E6_im41: 2 coeff. ok
+j = 6, sig0 = 0: E4_re21: 2 coeff. ok; E6_re32: 3 coeff. ok; E6_re41: 3 coeff. ok; E6_im41: 2 coeff. ok
+TABLE VS NONLINEAR EQUATIONS: ALL OK
