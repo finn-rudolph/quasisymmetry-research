@@ -26,20 +26,26 @@ have been missed (calibration, item 9). Nothing here is a field: jets are not fi
 
 ## 2. What this says, and what it does not
 
-- The first decisive instance of guide Question 5 stays OPEN. No real stage-10 jet with strain on U exists in the
-  sampled region *with a basin of attraction comparable to those of the known zero sets*: M18's family on G = 0
-  (dimension 1 modulo junk) attracts 10 % of generic starts, the rank-one family 5 %, stage-9 jets 90 %. That is the
-  content of item 8. An isolated zero (or a zero set with a basin below ~1/@NTOT@) is not excluded: item 9.
-- Jets of an actual solution germ would form a family of dimension >= 3 (the base point moves), so the planted
-  3-plane (item 9) is the more relevant calibration; it is a synthetic landscape, though.
-- The sampled region: a in (0.03, ~6), relative strain \|S\|/\|grad u(0)\| >= ~0.1, \|H\|/\|S\| between ~0.3 and ~15,
-  \|W0\|/\|H\|^3 >= ~1e-3, \|G0\|/\|H\| >= ~0.05 (soft walls; the quantiles are in `ana2.py`'s output).
+- The first decisive instance of guide Question 5 stays OPEN.
+- What the search is sensitive to: zero sets that are *robust*, i.e. generic inside some attracting stratum or
+  invariant subspace. The three controls are of this kind: stage-9 jets (an underdetermined system), the rank-one
+  family on W0 = 0, and M18's jets on G = 0, which are the generic solutions of the half-turn-invariant subsystem
+  (itself not overdetermined at stage 10); the search drops onto that invariant subspace by itself. A hidden component
+  of the stage-10 set on U of the kind M36 found at stage 9 on the axis (a structurally generic family over special
+  second jets) would be of this kind. None is seen, also not on the umbilic stratum (item 10).
+- What it is NOT sensitive to: an accidental zero. By the counts (84 conditions on 79 effective parameters) a zero on U
+  without hidden structure is a 5-fold coincidence, isolated modulo junk at best; the walled objective has an estimated
+  10^4..10^5 local minima (one repeat among 336), and an isolated planted zero is not found (item 9). So "no zero in
+  @NTOT@ starts" does not exclude isolated real stage-10 jets with strain on U. (Jets of an actual solution germ
+  would form a family of dimension >= 3, the base point moving; the planted 3-plane of item 9 tests a synthetic
+  version of that.)
+- The sampled region (converged minima of A3): a = 0.16..8, relative strain |S|/|grad u(0)| >= ~0.1, |H|/|S| =
+  0.65..22, |W0|/|H|^3 = 0.03..2, |G0|/|H| = 0.2..1.5 (soft walls).
 - All near misses found are of the kind X12 saw: next to the rank-one locus W0 = 0, where M21's ridge pivot (~ W0)
-  makes ten more singular values of the Jacobian tiny. In exact arithmetic the best ones are positive minima or
-  very flat valley floors, not zeros (item 12).
-- The local minima are numerous (no minimum was found twice) and the reduced Jacobian is sloppy everywhere (singular
-  values 10 .. 1e-5 without a gap at ordinary minima): absolute values of the defect mean little; the meaningful
-  statements are "zero or not" and the controls.
+  makes about ten more singular values of the Jacobian tiny. In exact arithmetic the two examined are positive
+  (item 12): no zero hides behind round-off there, and the valley does not end in a zero at W0 = 0.
+- The reduced Jacobian is sloppy everywhere (singular values 10 .. 1e-5 without a gap at ordinary minima): absolute
+  values of the defect mean little; the meaningful statements are "zero or not" and the controls.
 
 ## 3. Not done / open
 
