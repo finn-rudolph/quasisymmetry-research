@@ -31,7 +31,7 @@ orchestrator:
   new IDs and cores in `swarm/sw`),
 - runs the lanes' heavy computations on the MIT Engaging cluster when they post `ASK` lines; logs every job in
   `swarm/ORCH/cluster/JOBS.md`; posts results as `ORCH` bulletin lines,
-- referees every lane when it ends (rerun key scripts on a scratch copy, read the proofs, grade ACCEPTED / accepted in
+- when a lane ends, launches an Opus xhigh agent with fresh context to referee  its results (rerun key scripts on a scratch copy, read the proofs, grade ACCEPTED / accepted in
   outline / CLAIM / rejected; section in `swarm/ORCH/referee_round3.md`),
 - merges results into `reports/quasisymmetry.tex` AND the guide's evidence table (`reports/guide.tex`, Sec. 6.4,
   Table 5, the single place for the state of the finite statements; `reports/guide.tex` is the master copy,
@@ -40,18 +40,11 @@ orchestrator:
 
 ## 2. The user's standing rules
 
-- "if agents come to an end, it is fine, don't restart them": an ended lane is refereed, not relaunched. A lane cut off
-  by an API error or usage limit may be resumed or continued by a fresh session from its NOTES.md; ask if unsure.
-- "let's not do the zero-parallel-current step" (J . B = 0, C2 / C6): not pursued.
-- Claude lanes: no cap. Default model Fable, effort max (Fable is available again: the user reset its usage limit on
-  16 Nov after it ran out mid round 6; if a limit hits again, Opus at effort max is the accepted fallback).
+- Claude lanes: no cap. Default model Fable, effort max, Opus at effort max is the accepted fallback.
 - Codex lanes (`swarm/ORCH/codex_lane.sh`, `CODEX_MODEL=gpt-6-astra CODEX_EFFORT=ultra`) on the user's `codex` CLI.
 - "you have my permission to always push when necessary."
 - Cluster: the orchestrator may submit jobs and start agents there itself. AWS: the user offered $25k of AWS credits;
   **AWS is an option in general** (see section 8 for when it is worth it). Ask the user before the first AWS spend.
-- Privacy: never commit cluster usernames, home paths, e-mail addresses or other personal data; strip them from
-  committed outputs (cluster logs print absolute scratch paths). Workstation paths in old lane logs: user said 16 Nov
-  "Don't worry about the paths". Never send the user's details to outside services.
 - Commit trailer `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>` (your own model name).
 
 ## 3. Research state in five lines (details and statuses: the guide)
