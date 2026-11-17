@@ -99,3 +99,11 @@ complex; classification of limits by (residual, a, G0, W0, |c|); deflation of {G
   (rho_11 = 4e-7, 6e-7, 4e-4; rho_10 = 1e-12).
 - 13:50 first two chunks of A3 (walled, G0 and W0 != 0): 38 converged local minima, ALL DISTINCT (`ana2.py`: 5-jets differ
   by more than 1e-3 relative, mod mirror), f^ = 5.8e-7 .. 5e-4 (median 1e-5); no zero.
+- 13:58 Stage-9 control inside U with the same walled objective (`search.py --Lq 9`, `runs/ctl9.npz`): 14 of 16 generic
+  starts converge to stage-9 zeros in 25..50 iterations (the other two stop at 1e-9). C3 after 60 starts: 6 zeros, all
+  with G0 = 0 (10 %); replaced by U3 (restriction to UMBILIC second jets, Q = 0, two extra rows).
+- 13:59 FALSE ALARM, complex run Z3: one 'zero' (f^ = 6e-12, G0, W0 != 0, off M18's quadric) was a zero of the HOLOMORPHIC
+  WALL FACTOR sqrt(1 + (sig_min/sigma)^4) (complex zeros), not of the conditions: M36's JetSys gives relative
+  residuals 1e-5..1e-4 from level 4 on (`t12_dbg.py`). Lesson: holomorphic walls are useless; every reported zero is
+  now checked by the unnormalised ratio max|q_n| / max|X_(n-1)| (`qrel`, status 'fake0' if > 1e-8) and by M36's JetSys.
+  Z3 discarded (log `runs/Z3_flawed.txt`); Z4 = complex search without walls (only the holomorphic normaliser).

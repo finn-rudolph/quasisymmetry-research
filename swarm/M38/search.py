@@ -78,9 +78,13 @@ def worker(args):
         dstar = float(np.abs(X[low] - Xstar[low]).max()) if Xstar is not None else -1.0
         gu = float(np.sqrt(2 + 2 * abs(inv['om']) ** 2 + 2 * abs(inv['a'] * inv['H11'] + inv['H13']) ** 2 + 2 * abs(inv['a'] * inv['H12'] + inv['H23']) ** 2))
         qn = [float(np.linalg.norm(sv0.w[n] * q[n - 4])) for n in range(4, a.Lq + 1)]
+        # unnormalised relative check: max |q_n| / max |X_(n-1)| (a zero must have this at round-off)
+        qrel = max(float(np.abs(q[n - 4]).max() / max(np.abs(X[G.lev == n - 1]).max(), 1e-300)) for n in range(4, a.Lq + 1))
+        if status == 'zero' and qrel > 1e-8:
+            status = 'fake0'
         rows.append(dict(status=status, f=f, f0=f0, it=it, t=time.time() - t0, a=inv['a'], G0=inv['G0'], W0=inv['W0'],
-                         H=inv['hnorm'], Q=abs(inv['Q']), grel=grel, smin=smin, dstar=dstar, sigma=np.sqrt(2) / gu, x5=X[low], s=inv['s'], t_=inv['t'], om=inv['om'], H13=inv['H13'], H23=inv['H23'],
-                         pmax=float(np.abs(p).max()), aref=(abs(G.aref) if G.aref is not None else 0.0), p=p, qn=qn, hs=hs, amp=amp, wid=wid, k=k))
+                         H=inv['hnorm'], Q=abs(inv['Q']), grel=grel, smin=smin, dstar=dstar, qrel=qrel, sigma=np.sqrt(2) / gu, x5=X[low], s=inv['s'], t_=inv['t'], om=inv['om'], H13=inv['H13'], H23=inv['H23'],
+                         pmax=float(np.abs(p).max()), aref=(abs(G.aref) if G.aref is not None else 0.0), arefc=(complex(G.aref) if G.aref is not None else 0j), p=p, qn=qn, hs=hs, amp=amp, wid=wid, k=k))
         if a.chunk and a.out and len(rows) >= a.chunk:
             save(a.out.replace('.npz', '_w%d_%03d.npz' % (wid, nchunk)), rows, a); rows = []; nchunk += 1
         if a.verbose:
