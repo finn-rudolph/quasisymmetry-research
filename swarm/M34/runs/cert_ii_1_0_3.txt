@@ -1,0 +1,1 @@
+written swarm/M34/runs/cert_ii_1_0_3.sing variables ['k3v0', 'k3v1', 'k3v2', 'k4v0', 'k4v1', 'k4v3', 'k5v0', 'k6v0'] equations 43 targets ['ay', 'az', 's1', 'uy3', 'uz3']

@@ -1,0 +1,1 @@
+(h, s, g1) = (1, 1, 3), stage 9: generators [6, 7, 9, 16, 17] of 19; identity 1 = sum T_i E_i over Q verified with python-flint (multipliers 16 MB, regenerate with cert_run.sh 1 1 3 cert_i_1_1_3): CERTIFICATE PASSED

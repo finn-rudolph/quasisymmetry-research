@@ -24,6 +24,7 @@ ap.add_argument('--elim', type=int, default=1)
 ap.add_argument('--gguard', type=int, default=1)
 ap.add_argument('--sguard', type=int, default=0)
 ap.add_argument('--xpar', default='')
+ap.add_argument('--maxlevel', type=int, default=99)   # M35's level index: 4 = R1, 6 = level 3 (T11, D11), 8 = level 5
 ap.add_argument('--tag', default='ad')
 A = ap.parse_args()
 p = A.p
@@ -33,7 +34,7 @@ par = {'h0': 'sym' if A.h0 == 'sym' else Fraction(A.h0), 'g0': Fraction(0),
 s0zero = (A.s0 != 'sym' and Fraction(A.s0) == 0)
 SB, LS, info = crossing(A.L, par, p=p, vac=True, s0zero=s0zero, verbose=False)
 C = SB.ctx; names = SB.names
-cs = conditions(SB, LS, A.L)
+cs = [cnd for cnd in conditions(SB, LS, A.L) if cnd[0] <= A.maxlevel]
 k, h, a, Qv, q = SB.k0, SB.h0, SB.a0, SB.Qv, SB._vars['q0']
 c = lambda x: XS(SB, [SB.num(x)], 10 ** 6)
 gser = (k * q * c(-8) + a * (k.der() - h * h * c(2)) * c(2)) * Qv

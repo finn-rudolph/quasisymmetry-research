@@ -226,23 +226,31 @@ transverse Hessian of psi has rank exactly one (psi_xx = 2 h0 in the normal form
 Proof. (E0) at x0 (k = 1): 4 s = 2 a' + 4 h - g, so a'(x0) = -2 h(x0). If h(x0) = 0 then a'(x0) = 0, hence a''(x0) = 0 (odd
 order). U(x0) = lambda^2 - lambda' = 0 gives h'(x0) = 2 k h = 0, and the derivative of (E0) at x0 reads g' = 4 k h' = 0.  QED
 
-## 4. Evidence for (AX0) (CLAIM level: exact arithmetic mod p on slices; (chi, u) jet model of X29 / M22)
+## 4. Evidence for (AX0) (CLAIM level: exact arithmetic mod p on slices; two independent jet models)
 
-Model: X29's exact exporter `swarm/X29/inv_model.py` (formulation J: nothing is divided by W) with the second jet above;
+Model J: X29's exact exporter `swarm/X29/inv_model.py` ((chi, u) jets; nothing is divided by W) with the second jet above;
 drivers `ax0_point.py` (h, s, g_1 fixed), `ax0_par.py` (h, s fixed or symbolic, g_1 FREE with the guard T2 g_1 = 1). In this
 model the symmetric jets with s = 0 are exactly {all kernel coordinates of u of level >= 3 vanish} (u affine); the kernel
 coordinates of chi (one per level) are the free parameters of the symmetric family.
+Model A: M35's engine `swarm/M35/pcross.py` in vacuum mode (first-order (B, psi) system on the line, adapted unknowns
+a_n, s_n, n_n; no inverse of g), driver `ax0_adapted.py` (g from (E0), g_1 free with guard).
 
-- Part (ii), s = 0, g_1 free, h on slices: for each h in the list of `ax0_sweep.sh` the Groebner basis of the stage-9
-  system with the guard is {the u kernel coordinates, the guard relation}: the ideal saturated by g_1 is EXACTLY the linear
-  ideal of the symmetric jets, and the five targets alpha_y, alpha_z, [x] varsigma, d_x^3 u_y, d_x^3 u_z give the unit ideal
-  (Rabinowitsch). About 1 s per test. So on these slices (ii) holds for ALL g_1 != 0 (mod p). Log: `runs/ax0_sweep_ii_*.txt`.
-- Part (i), s != 0, (h, s) on slices, g_1 free: unit ideal. Log: `runs/ax0_sweep_i_*.txt`.
+- Part (ii), s = 0, g_1 free, h on slices, model J, stage 9: for each of 20 values of h (and h = 0), at p = 65521 and 32003,
+  the Groebner basis of the system with the guard is {the u kernel coordinates, the guard relation}: the ideal saturated by
+  g_1 is EXACTLY the linear ideal of the symmetric jets, and the five targets alpha_y, alpha_z, [x] varsigma, d_x^3 u_y,
+  d_x^3 u_z give the unit ideal (Rabinowitsch). About 1 s per test. So on these slices (ii) holds for ALL g_1 != 0 (mod p).
+  Logs: `runs/ax0_sweep_ii_*.txt`, `runs/ax0_sweep_M1_L9_h0_65521.txt`. In fact stage 9 forces more: [x^i] varsigma = 0 for
+  i <= 4 and d_x^i u_0 = 0 for i <= 5 (slice h = 1): s = O(X^5), U = O(X^4).
+- Part (i), s != 0, (h, s) on slices, g_1 free, model J, stage 9: unit ideal on 24 pairs at both primes and on 10 more pairs
+  (two with h = 0) at 65521. Logs: `runs/ax0_sweep_i_*.txt`.
+- Model A, stage 9, h = 1, g_1 free: base ideal = (nr_2, ni_2, nr_3, ni_3, ni_4, ni_5) + guard relation, and s_1, n_2, n_3
+  give the unit ideal: the same answer from an independent exporter.
 - Stage: at stages 6, 7, 8 the same systems are not decided (non-unit with s != 0; targets not in the radical): stage 9 is
   the first deciding stage. (For (AX), g(x0) != 0, it is stage 10: the regularity conditions at W = 0 help.)
-- h symbolic: not obtained locally (msolve exceeds 2 GB or gives no answer in 15 minutes in three formulations; Singular
-  facstd no answer in 100 s). Cluster job: `cluster/README.md`.
-- Nothing is certified over Q; no parametric (all h) decision.
+- h symbolic: not obtained locally (msolve reaches 2 GB in 5-10 minutes in four formulations: model J plain, 21 variables;
+  h localised, 15; parameter-pivot elimination `parelim.py`, 14; model A, 13 variables / 11 equations). Cluster jobs:
+  `cluster/README.md`.
+- Characteristic 0: see `result.md` (one slice certificate attempted); no parametric (all h) decision.
 
 ## 5. Zeros of g of higher order at the crossing
 
@@ -285,12 +293,18 @@ terms start at X^(2j). It is not sharp: for M = 2, j = 3 the exact nonlinear dat
 every row used (`f6_check_auto.py`), but for M = 2, j = 2 the row R1[X^(j+3)] does get a quadratic correction. Whether
 (H_2) suffices for M >= 2 is open. 2. For M = 1 the bound 2M = 2 is the hypothesis of Lemma F0.
 
+3. h(x0) = 0, M = 2, 4 (the transverse Hessian of psi vanishes at the crossing; a = a_(M+1) X^(M+1) + ...): by the tables
+(`f9b_assert_h0.py`, ALL OK) the same scheme works with the roles of R1 and T11_re exchanged: in S0 the rows R1[X^j]
+(= -8 (j+1)(j+2) nr_0 + multiples of sig_0) and T11_re[X^(j+M-2)] give sig_0 = nr_0 = 0, then the staircase and (5.1).
+Stated here without a separate write-up of the remainders (they are those of (2.2)).
+
 **The pointwise statements (AX0_M).** (AX0_M), stage L: every real invariant stage-L jet in normal form with second jet
 (0, h, 1, h, 2s - h), [x^i] gamma = 0 for i < M and [x^M] gamma != 0 has s = 0 and the Taylor coefficients
 [x^i] varsigma (i < 2M), d_x^i u_0 (0) (2 <= i <= 2M + 1) equal to zero (i.e. s, U = O(X^(2M)) at the point).
 On the slices tested (Section 4 and `result.md`): at stage L and order M the jets force s, U = O(X^(L-4-M)) (M = 1: L = 9;
-M = 2: L = 9, 10; M = 3: L = 9, 11), so (AX0_M) needs stage L = 3M + 4: stage 10 for M = 2 (verified on slices at two
-primes, `runs/ax0_sweep_M2_L10_*.txt`), stage 13 for M = 3 (not run).
+M = 2: L = 9, 10; M = 3: L = 9, 11, 12, 13), so (AX0_M) needs stage L = 3M + 4: stage 10 for M = 2 (verified on 11 values
+of h, g_2 free, and 10 pairs (h, s), at two primes: `runs/ax0_sweep_M2_L10_*.txt`), stage 13 for M = 3 (verified on a few
+slices, 2 minutes each: `runs/ax0_sweep_M3_L13_65521.txt`); M = 4, 5 would need stages 16, 19 (not run).
 
 **Theorem A0^(M) (M = 2, ..., 5).** Assume (AX0_M). In the setting of Theorem A0 let W restricted to l have a zero of
 exact order M at the axis-type point x0, and h(x0) != 0. Then u = K is a Killing field on N.

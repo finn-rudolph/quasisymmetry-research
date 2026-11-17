@@ -67,6 +67,11 @@ def main():
         print('written', stem + '.sing', 'variables', vs, 'equations', len(eqs), 'targets', tnames)
         return
     from flint import fmpq
+    import os
+    if os.path.exists(stem + '.idx'):          # a subset of the generators (cert_subset.py)
+        idx = [int(x) for x in open(stem + '.idx').read().split()]
+        eqs = [eqs[i] for i in idx]
+        print('using the generators', idx)
     out = open(stem + '.out').read().split('\n')
     Tm = {}
     k = 0

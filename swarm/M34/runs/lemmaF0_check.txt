@@ -1,0 +1,55 @@
+== sanity: g(x0) != 0 reproduces M27's table (first rows)
+        sig0  * 8*(10*h0 + a1)*(j)
+        sig0  * 128*(h0)*(2*h0 + a1)*(j)*(j - 1)
+== table (iv), all a_i symbolic (j, h0, a2..a8), then the assertions
+  background check R1_im  : X^0..X^3 coefficients zero: [True, True, True, True]
+  background check T11_re : X^0..X^3 coefficients zero: [True, True, True, True]
+  background check T11_im : X^0..X^3 coefficients zero: [True, True, True, True]
+saved swarm/M34/runs/s1full_M1_K4_C4_NA8.pkl  done (1.4s)
+ALL OK
+== remainder orders (2.2): situations S0, S1, S2
+offsets: k_i: 1 - i; h_i: 1 - i; g_i: 0 - i;  background zero of g of 
+   R1_im  : remainder O(X^(2j-1))   (attained by [('k0', 1), ('g0', 1)
+   T11_re : remainder O(X^(2j-2))   (attained by [('k0', 4), ('k3', 1)
+   T11_im : remainder O(X^(2j-2))   (attained by [('k0', 4), ('h0', 1)
+offsets: k_i: 1 - i; h_i: 1 - i; g_i: 1 - i;  background zero of g of 
+   R1_im  : remainder O(X^(2j+0))   (attained by [('k0', 2), ('k1', 2)
+   T11_re : remainder O(X^(2j-1))   (attained by [('k0', 4), ('k3', 1)
+   T11_im : remainder O(X^(2j+0))   (attained by [('k0', 6), ('k2', 1)
+offsets: k_i: 2 - i; h_i: 1 - i; g_i: 1 - i;  background zero of g of 
+   R1_im  : remainder O(X^(2j+1))   (attained by [('k0', 3), ('h0', 1)
+   T11_re : remainder O(X^(2j+0))   (attained by [('k0', 5), ('h0', 2)
+   T11_im : remainder O(X^(2j+0))   (attained by [('k0', 5), ('h0', 1)
+== nonlinear end-to-end checks (needs runs/s1_M1_K5_C5_NA4.pkl: f0_fuchs.py --M 1 --K 5 --C 5 --NA 4 --tag s1 --quiet 1)
+M = 1, j = 2, stage 0, h0 = -3/2, g_M = 15/2, seed 4 R1_im first non-zero order j-1; linear table exact below order j+1 = 2j-1 T11_re first non-zero order j-1; linear table exact below order j+0 = 2j-2 T11_im first non-zero order j-1; linear table exact below order j+0 = 2j-2 D11_re first non-zero order j-1; linear table exact b
+
+M = 1, j = 2, stage 1, h0 = -3/2, g_M = 15/2, seed 4 R1_im first non-zero order j+0; linear table exact below order j+2 = 2j+0 T11_re first non-zero order j-1; linear table exact below order j+1 = 2j-1 T11_im first non-zero order j+0; linear table exact below order j+2 = 2j+0 D11_re first non-zero order j-1; linear table exact b
+
+M = 1, j = 2, stage 2, h0 = -3/2, g_M = 15/2, seed 4 R1_im first non-zero order j+0; linear table exact below order j+3 = 2j+1 T11_re first non-zero order j+0; linear table exact below order j+2 = 2j+0 T11_im first non-zero order j+0; linear table exact below order j+2 = 2j+0 D11_re first non-zero order j+0; linear table exact b
+
+M = 1, j = 2, stage 3, h0 = -3/2, g_M = 15/2, seed 4 R1_im first non-zero order j+1; linear table exact below order j+3 = 2j+1 T11_re first non-zero order j+1; linear table exact below order (all 6 orders agree) T11_im first non-zero order j+1; linear table exact below order (all 6 orders agree) D11_re first non-zero order j+1; 
+
+M = 1, j = 3, stage 0, h0 = -3/2, g_M = 15/2, seed 4 R1_im first non-zero order j-1; linear table exact below order j+2 = 2j-1 T11_re first non-zero order j-1; linear table exact below order j+1 = 2j-2 T11_im first non-zero order j-1; linear table exact below order j+1 = 2j-2 D11_re first non-zero order j-1; linear table exact b
+
+M = 1, j = 3, stage 1, h0 = -3/2, g_M = 15/2, seed 4 R1_im first non-zero order j+0; linear table exact below order j+3 = 2j+0 T11_re first non-zero order j-1; linear table exact below order j+2 = 2j-1 T11_im first non-zero order j+0; linear table exact below order (all 6 orders agree) D11_re first non-zero order j-1; linear tab
+
+M = 1, j = 3, stage 2, h0 = -3/2, g_M = 15/2, seed 4 R1_im first non-zero order j+0; linear table exact below order j+4 = 2j+1 T11_re first non-zero order j+0; linear table exact below order (all 6 orders agree) T11_im first non-zero order j+0; linear table exact below order (all 6 orders agree) D11_re first non-zero order j+0; 
+
+M = 1, j = 3, stage 3, h0 = -3/2, g_M = 15/2, seed 4 R1_im first non-zero order j+1; linear table exact below order j+4 = 2j+1 T11_re first non-zero order j+1; linear table exact below order (all 6 orders agree) T11_im first non-zero order j+1; linear table exact below order (all 6 orders agree) D11_re first non-zero order j+1; 
+
+M = 1, j = 4, stage 0, h0 = -3/2, g_M = 15/2, seed 4 R1_im first non-zero order j-1; linear table exact below order j+3 = 2j-1 T11_re first non-zero order j-1; linear table exact below order j+2 = 2j-2 T11_im first non-zero order j-1; linear table exact below order j+2 = 2j-2 D11_re first non-zero order j-1; linear table exact b
+
+M = 1, j = 4, stage 1, h0 = -3/2, g_M = 15/2, seed 4 R1_im first non-zero order j+0; linear table exact below order j+4 = 2j+0 T11_re first non-zero order j-1; linear table exact below order (all 6 orders agree) T11_im first non-zero order j+0; linear table exact below order (all 6 orders agree) D11_re first non-zero order j-1; 
+
+M = 1, j = 4, stage 2, h0 = -3/2, g_M = 15/2, seed 4 R1_im first non-zero order j+0; linear table exact below order (all 6 orders agree) T11_re first non-zero order j+0; linear table exact below order (all 6 orders agree) T11_im first non-zero order j+0; linear table exact below order (all 6 orders agree) D11_re first non-zero o
+
+M = 1, j = 4, stage 3, h0 = -3/2, g_M = 15/2, seed 4 R1_im first non-zero order j+1; linear table exact below order (all 6 orders agree) T11_re first non-zero order j+1; linear table exact below order (all 6 orders agree) T11_im first non-zero order j+1; linear table exact below order (all 6 orders agree) D11_re first non-zero o
+
+M = 1, j = 5, stage 0, h0 = -3/2, g_M = 15/2, seed 4 R1_im first non-zero order j-1; linear table exact below order j+4 = 2j-1 T11_re first non-zero order j-1; linear table exact below order (all 6 orders agree) T11_im first non-zero order j-1; linear table exact below order (all 6 orders agree) D11_re first non-zero order j-1; 
+
+M = 1, j = 5, stage 1, h0 = -3/2, g_M = 15/2, seed 4 R1_im first non-zero order j+0; linear table exact below order (all 6 orders agree) T11_re first non-zero order j-1; linear table exact below order (all 6 orders agree) T11_im first non-zero order j+0; linear table exact below order (all 6 orders agree) D11_re first non-zero o
+
+M = 1, j = 5, stage 2, h0 = -3/2, g_M = 15/2, seed 4 R1_im first non-zero order j+0; linear table exact below order (all 6 orders agree) T11_re first non-zero order j+0; linear table exact below order (all 6 orders agree) T11_im first non-zero order j+0; linear table exact below order (all 6 orders agree) D11_re first non-zero o
+
+M = 1, j = 5, stage 3, h0 = -3/2, g_M = 15/2, seed 4 R1_im first non-zero order j+1; linear table exact below order (all 6 orders agree) T11_re first non-zero order j+1; linear table exact below order (all 6 orders agree) T11_im first non-zero order j+1; linear table exact below order (all 6 orders agree) D11_re first non-zero o
+
