@@ -36,3 +36,13 @@ complex; classification of limits by (residual, a, G0, W0, |c|); deflation of {G
   G0 -> 0): there chi = z, u = (psi_y, -psi_x, 1) is an exact solution family with arbitrary strain, and the residual
   decays trivially. This sink (T1), the rank-one family W = 0 (T3), G0 = 0 (T4) must be walled off: deflation factors
   sqrt(1 + (w_min/W0)^4) etc. on the residual; a near-miss map is then f_min as a function of the wall position.
+- 13:20 (EST; earlier times in this log are 1 h ahead) Plain LM is too slow (sloppy problem); `vp.py`: VARIABLE PROJECTION:
+  the conditions are affine in the kernel coordinates of levels 6..9 (M36 Lemma 1), these are eliminated exactly at every
+  step, LM runs on the 34 parameters of the 5-jet (7 ms per iteration). Converges where plain LM crawls.
+- T1 sink explained: (symmetric or any) jet dilated by eps -> 0 plus a constant strain of size 1 has q_n ~ eps^(n-2) for
+  free (q_n = 2 S : Hess F at degree n-4, weight n-2 in Hess chi). So the natural, scale-invariant residual is
+  q_n / (|S| |H|^(n-2)): linear in the strain, degree n-2 in Hess chi. With |S| = 1: divide q_n by N^(n-2); N = |H|_F, or
+  N = |W0|^(beta/3) |G0|^(gamma/2) |H|^(1-beta-gamma) to repel the loci W0 = 0 and G0 = 0 (`solve.Solver(inv=(beta,gamma))`).
+  With this normalisation VP-LM converges to INTERIOR local minima (first ones: f^ = 1e-6 .. 3e-5).
+- `search.py`: multistart driver (4 single-thread workers; numpy must see OMP_NUM_THREADS=1 BEFORE import, otherwise the
+  workers oversubscribe and hang).

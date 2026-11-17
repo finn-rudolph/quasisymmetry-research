@@ -1,0 +1,113 @@
+"""M38 search: multistart VP-LM for real (or complex) stage-Lq jets with |S(0)| = 1 at a generic point.
+Objective: scale-invariant residuals  q_n / N^(n-2),  N = |W0|^(beta/3) |G0|^(gamma/2) |H|^(1-beta-gamma)   (solve.Solver).
+Each start: random second jet (a log-normal, H ~ hs N(0,1), theta uniform, omega ~ N(0,1)), random kernel coordinates of
+levels 3..5 (amp^(n-2) N(0,1)), linear levels 6..Lq-1 by projection; blocks of VP-LM with re-charting.
+Output: npz with one row per start (status, f, iterations, invariants, final parameters in the structural chart
+if a < 1.2, else QR chart at the final a: column 'aref').
+Usage: sw run M38 search.py --n 200 --seed 1 --proc 4 --out runs/s1.npz [--beta .5 --gamma .5 --hs 1 --amp .5 --Lq 10
+       --maxit 1500 --staged 0 --cplx 0 --alog 0.7]
+"""
+import argparse, os, sys, time
+for _v in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS', 'NUMEXPR_NUM_THREADS'):
+    os.environ[_v] = '1'                 # before numpy: one BLAS thread per worker process
+import numpy as np
+
+
+def worker(args):
+    a, wid = args
+    from gen import Gen
+    from solve import Solver
+    from vp import VP
+    G = Gen(a.Lq, cplx=bool(a.cplx)); sv0 = Solver(G); sv = Solver(G, inv=(a.beta, a.gamma))
+    vp = VP(sv, a.Lq, Llin=min(6, a.Lq))
+    rng = np.random.default_rng([a.seed, wid])
+    rows = []
+    t_end = time.time() + a.tmax
+    for k in range(a.n):
+        if time.time() > t_end:
+            break
+        t0 = time.time()
+        G.set_chart(None)
+        hs = a.hs if a.hs > 0 else float(np.exp(rng.uniform(np.log(0.25), np.log(4.0))))
+        amp = a.amp if a.amp > 0 else float(rng.uniform(0.25, 1.0))
+        if a.staged:
+            p, f, log, ok = sv0.staged(rng, a.staged, amp=amp, hs=hs, alog=a.alog, maxit=400, vp=0)
+            if not ok:
+                continue
+            p = np.concatenate([p, np.zeros(G.npar(a.Lq - 1) - len(p), dtype=G.dt)])
+        else:
+            p2 = sv0.random_p2(rng, hs, a.alog)
+            p = np.concatenate([p2] + [sv0.rand_c(rng, n, amp) for n in range(3, min(6, a.Lq))]
+                               + [np.zeros(G.npar(a.Lq - 1) - G.npar(min(5, a.Lq - 1)), dtype=G.dt)])
+        a0 = abs(p[0])
+        if a0 > 1.2:
+            X, _ = G.build(p); G.set_chart(float(a0)); p = G.params_of(X, a.Lq - 1)
+        status = 'maxit'; it = 0; f = np.inf; f0 = None
+        try:
+            for b in range(max(1, a.maxit // a.block)):
+                r = vp.lm(p[:vp.nlow], p[vp.nlow:], maxit=a.block, stall=a.stall, stall_tol=a.stall_tol)
+                if f0 is None:
+                    f0 = r['hist'][0]
+                p = r['p']; it += r['it']; f = r['f']; status = r['status']
+                if status != 'maxit':
+                    break
+                an = abs(p[0]); ar = G.aref if G.aref is not None else 0.7
+                if an > 1.5 * ar or an < ar / 1.5:
+                    X, _ = G.build(p)
+                    G.set_chart(float(an) if an > 1.2 else None)
+                    p = G.params_of(X, a.Lq - 1)
+        except Exception as e:
+            status = 'error'
+        if not np.all(np.isfinite(p)):
+            continue
+        X, q = G.build(p)
+        inv = G.invariants(X)
+        qn = [float(np.linalg.norm(sv0.w[n] * q[n - 4])) for n in range(4, a.Lq + 1)]
+        rows.append(dict(status=status, f=f, f0=f0, it=it, t=time.time() - t0, a=inv['a'], G0=inv['G0'], W0=inv['W0'],
+                         H=inv['hnorm'], Q=abs(inv['Q']), s=inv['s'], t_=inv['t'], om=inv['om'], H13=inv['H13'], H23=inv['H23'],
+                         pmax=float(np.abs(p).max()), aref=(G.aref if G.aref is not None else 0.0), p=p, qn=qn, hs=hs, amp=amp, wid=wid, k=k))
+        if a.verbose:
+            print('w%d #%d %s it %d f %.2e | a %.3f G0 %+.3f W0 %+.3g |H| %.2f |Q| %.2f |p| %.0f (%.1f s)'
+                  % (wid, k, status, it, f, abs(inv['a']), np.real(inv['G0']), np.real(inv['W0']), inv['hnorm'], abs(inv['Q']), np.abs(p).max(),
+                     time.time() - t0), flush=True)
+    return rows
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--n', type=int, default=20); ap.add_argument('--seed', type=int, default=1)
+    ap.add_argument('--proc', type=int, default=4); ap.add_argument('--out', default='')
+    ap.add_argument('--beta', type=float, default=0.5); ap.add_argument('--gamma', type=float, default=0.5)
+    ap.add_argument('--hs', type=float, default=1.0); ap.add_argument('--amp', type=float, default=0.5)
+    ap.add_argument('--alog', type=float, default=0.7)
+    ap.add_argument('--Lq', type=int, default=10); ap.add_argument('--maxit', type=int, default=1500)
+    ap.add_argument('--block', type=int, default=300); ap.add_argument('--stall', type=int, default=80)
+    ap.add_argument('--stall_tol', type=float, default=1e-3)
+    ap.add_argument('--staged', type=int, default=0); ap.add_argument('--cplx', type=int, default=0)
+    ap.add_argument('--verbose', type=int, default=0); ap.add_argument('--tmax', type=float, default=1e9)
+    a = ap.parse_args()
+    t0 = time.time()
+    if a.proc > 1:
+        import multiprocessing as mp
+        with mp.Pool(a.proc) as pool:
+            res = pool.map(worker, [(a, w) for w in range(a.proc)])
+    else:
+        res = [worker((a, 0))]
+    rows = [r for rr in res for r in rr]
+    st = np.array([r['status'] for r in rows]); f = np.array([r['f'] for r in rows])
+    print('%d runs in %.0f s; status: %s' % (len(rows), time.time() - t0, {s: int((st == s).sum()) for s in np.unique(st)}))
+    if len(rows):
+        o = np.argsort(f)
+        print('smallest f: ' + ' '.join('%.2e' % f[i] for i in o[:10]))
+        for i in o[:8]:
+            r = rows[i]
+            print('   f %.3e %s it %d | a %.3f G0 %+.3f W0 %+.3g |H| %.2f |Q| %.2f om %+.2f |p| %.0f'
+                  % (r['f'], r['status'], r['it'], abs(r['a']), np.real(r['G0']), np.real(r['W0']), r['H'], r['Q'], np.real(r['om']), r['pmax']))
+    if a.out:
+        keys = [k for k in rows[0] if k not in ('p', 'qn', 'status')]
+        np.savez_compressed(a.out, status=st, P=np.array([r['p'] for r in rows]), qn=np.array([r['qn'] for r in rows]),
+                            args=str(vars(a)), **{k: np.array([r[k] for r in rows]) for k in keys})
+
+
+if __name__ == '__main__':
+    main()

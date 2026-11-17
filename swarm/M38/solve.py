@@ -10,9 +10,11 @@ from gen import Gen
 
 
 class Solver:
-    def __init__(self, G, wpow=3.0, walls=None):
+    def __init__(self, G, wpow=3.0, walls=None, inv=None, shift=2.0):
         self.G = G
         self.walls = dict(walls or {})
+        self.inv = inv                      # (beta, gamma): residuals q_n / N^(n-shift), N = |W0|^(beta/3) |G0|^(gamma/2)
+        self.shift = shift                  # shift = 2: 'linear in S, degree n-2 in H' (neutral in the limits H/S -> 0, S/H -> 0)
         # weights: Bombieri norm of [Phi]_(n-4), divided by n^wpow (the conditions carry three derivatives)
         self.w = {n: G.bw[n] / n ** wpow for n in range(4, G.L + 1)}
 
@@ -26,12 +28,50 @@ class Solver:
                 eta, deta = self.wall(X, D)
                 J = eta * J + np.outer(F, deta)
                 F = eta * F
+            if self.inv:
+                lev = self.levvec(Lq)
+                logN, dlogN = self.lognorm(X, D)
+                eta = np.exp(-(lev - self.shift) * logN)
+                J = eta[:, None] * J - np.outer((lev - self.shift) * eta * F, dlogN)
+                F = eta * F
             return F, J, X
         X, q = G.build(p, Lc=Lq - 1, Lq=Lq)
         F = np.concatenate([self.w[n] * q[n - 4] for n in range(4, Lq + 1)])
         if self.walls:
             F = self.wall(X)[0] * F
+        if self.inv:
+            F = np.exp(-(self.levvec(Lq) - self.shift) * self.lognorm(X)[0]) * F
         return F, None, X
+
+    def levvec(self, Lq):
+        return np.concatenate([np.full(self.G.C[n].shape[0], float(n)) for n in range(4, Lq + 1)])
+
+    def lognorm(self, X, D=None):
+        """log N,  N = |W0|^(beta/3) |G0|^(gamma/2) |H|_F^(1-beta-gamma)  (in units |S(0)| = 1): an effective size of
+        Hess chi(0) that vanishes on {W0 = 0} (beta > 0) and {G0 = 0} (gamma > 0); with D also d log N / dp"""
+        G = self.G; beta, gamma = self.inv
+        if not hasattr(self, '_widx'):
+            i2 = G.i2
+            self._widx = np.array([i2['c200'], i2['c020'], i2['c002'], i2['c110'], i2['c101'], i2['c011'], G.ic[(1, 0, 2)], G.ic[(0, 1, 2)]])
+        v = X[self._widx]
+        W0 = self._w0(v); G0 = 4 * v[2]
+        logN = beta / 3 * np.log(np.abs(W0)) + gamma / 2 * np.log(np.abs(G0))
+        rest = 1.0 - beta - gamma
+        if abs(rest) > 1e-12:
+            h2 = 4 * v[0] ** 2 + 4 * v[1] ** 2 + 4 * v[2] ** 2 + 2 * v[3] ** 2 + 2 * v[4] ** 2 + 2 * v[5] ** 2
+            logN = logN + rest / 2 * np.log(np.abs(h2))
+        if D is None:
+            return logN, None
+        gW = np.zeros(8, dtype=X.dtype)
+        for j in range(8):
+            h = 1e-6 * max(1.0, abs(v[j]))
+            vp = v.copy(); vp[j] += h; vm = v.copy(); vm[j] -= h
+            gW[j] = (self._w0(vp) - self._w0(vm)) / (2 * h)
+        gG = np.zeros(8, dtype=X.dtype); gG[2] = 4
+        gl = beta / 3 * gW / W0 + gamma / 2 * gG / G0
+        if abs(rest) > 1e-12:
+            gl = gl + rest / 2 / h2 * np.array([8 * v[0], 8 * v[1], 8 * v[2], 4 * v[3], 4 * v[4], 4 * v[5], 0, 0], dtype=X.dtype)
+        return logN, gl @ D[self._widx]
 
     # ------------------------------------------------------------------ walls (deflation of the degenerate loci)
     def _w0(self, v):

@@ -10,7 +10,7 @@ seed = int(sys.argv[2]) if len(sys.argv) > 2 else 1
 maxit = int(sys.argv[3]) if len(sys.argv) > 3 else 600
 wmin = float(sys.argv[4]) if len(sys.argv) > 4 else 0.0
 G = Gen(10); sv = Solver(G)
-svw = Solver(G, walls=dict(w=wmin, g=wmin, h=6.0)) if wmin else sv
+svw = (Solver(G, walls=dict(w=wmin, g=wmin, h=6.0)) if wmin > 0 else Solver(G, inv=(1 / 3, 1 / 3))) if wmin else sv
 rng = np.random.default_rng(seed)
 
 
