@@ -41,3 +41,22 @@ found (below), proof tree A/B/C/D identified; certificates not yet written. Noth
   without the guard d: covers A and B at once).
 - 09:25 Singular std over Q on the RAW chart-A system (20 variables): no answer in 300 s; on the reduced line-D system
   (26 conditions, 9 variables, target s1): no answer in 600 s.
+- 10:05 **msolve caveat found** (posted as TOOL): msolve 0.11.0 in prime characteristic truncates a LEADING coefficient
+  >= 2^31 to 32 bits before normalising (non-leading big coefficients are read correctly). It returned a wrong `[1]`
+  for {E1, E2, E3 = E2 - 36 s1 h^2 E1, 1 - t s1 h} (correct: 61-element basis, Singular agrees). Always reduce
+  coefficients mod p before writing msolve input; char 0 not affected in my tests.
+- 10:10 Second checker `slp2singular.py` (redoes every SLP step in Singular): charts B, C verified by both checkers.
+- 10:15 Chart A/B: the 4 polys p_j(a2; h, g) left after eliminating n, a3, a4 generate exactly (h, 16 a2 - 9 g) in
+  Q[a2, h, g] (Singular std): no solution on the whole chart g h (16h+g) != 0. Flat Bezout for h has 31 MB of
+  multipliers; split instead: A (d != 0): d^3 = sum u_j Q_j in Q[h, g] (minimal power 3; ~10^4-digit coefficients,
+  several MB), B (d = 0): small Rabinowitsch certificate. A naive tracked Buchberger (gb_slp.py) swells to 10^5 digits:
+  not used.
+- 10:20 Line D (16h+g = 0), stage 10: with s1 as a guard, a3..a6 are slaved (pivots h^i s1^j); 18 polys in (a2, n, s1; h)
+  remain (18..206 terms); mod 65521 (coefficients reduced!) the ideal with s1 h inverted is [1]; stage <= 9 alone is not;
+  a minimal subset is 5 polys {E1 (18 terms), E2 (37), F3 (57) of stage 9; F4 (59), F5 (98) of stage 10}; msolve in
+  char 0 on all 18: [1] in 3 s (multi-modular: evidence). Singular std over Q / over Q(h): no answer in 6 min.
+- 10:25 Raw systems over Q for the other parts (qexp.py): (ii-a) stage 10, (h, g) symbolic: 8.7 s, 55 conditions <= 4383
+  terms (`runs/iia_L10.json`); (i) with ALL THREE parameters symbolic: 30 s, 55 conditions <= 12305 terms, 27 variables
+  (`runs/i3_L10.json`). Linear elimination of (ii-a) (2 min): guards g, h, 16h+g only; 26 conditions (398..14069 terms)
+  in the unknowns (nr2, ni2, nr3) with a2..a6 (`runs/iia_L10_elim.pkl`). Slice (1,6,1) of (i): 19 conditions in 5
+  unknowns (s1, s2, nr2, ni2, nr3), degrees 5..13 (1 of stage 8, 6 of stage 9, 12 of stage 10).

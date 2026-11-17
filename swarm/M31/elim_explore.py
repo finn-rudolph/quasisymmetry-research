@@ -79,8 +79,12 @@ def dedupe(polys):
     return out
 
 t0 = time.time()
-unknown = [n for n in names if n[0] in 'sn' and n not in PARS]
-vkey = lambda n: (int(''.join(ch for ch in n if ch.isdigit())), n)
+CLS = 'asn' if '--with-a' in sys.argv else 'sn'
+unknown = [n for n in names if n[0] in CLS and n not in PARS]
+vkey = lambda n: (int(''.join(ch for ch in n if ch.isdigit())) + (2 if n[0] == 's' else 0) + (0 if n[0] != 'a' else 0), n)
+if '--high-first' in sys.argv:
+    _vk = vkey
+    vkey = lambda n: (-_vk(n)[0], n)
 log = []
 changed = True
 while changed:
@@ -121,7 +125,7 @@ for st, f in polys:
     fa = f.factor()
     print('  stage %d: %d terms, degrees %s; factors: %s' % (st, len(f), {n: d for n, d in zip(names, f.degrees()) if d},
           [(str(q) if len(q) < 8 else '<%d terms>' % len(q), e) for q, e in fa[1]]))
-out = path.replace('.json', '_elim.pkl')
+out = path.replace('.json', '_elim%s.pkl' % ('A' if '--with-a' in sys.argv else ''))
 with open(out, 'wb') as fh:
     pickle.dump(dict(names=names, polys=[(st, {m: str(c) for m, c in f.to_dict().items()}) for st, f in polys],
                      guards=[str(u) for u in guards],

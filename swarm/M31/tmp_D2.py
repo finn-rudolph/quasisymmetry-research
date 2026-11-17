@@ -11,7 +11,8 @@ info.sort()
 for t in info:
     print('stage %d: %d terms, deg a2 %d, n %d, s1 %d (element %d)' % t)
 def ms_unit(ks, p=65521, tmo=120):
-    polys = [str(S.el[k]).replace(' ', '') for k in ks] + ['1-tt*s1v*h0']
+    import re
+    polys = [re.sub(r'(?<![\^\w])\d+', lambda m: str(int(m.group(0)) % p), str(S.el[k]).replace(' ', '')) for k in ks] + ['1-tt*s1v*h0']
     path = os.path.join(RUNS, 'tmp_D2.ms')
     open(path, 'w').write('tt,a2v,nr3,s1v,h0\n%d\n' % p + ',\n'.join(polys) + '\n')
     if os.path.exists(path + '.out'):
@@ -26,7 +27,7 @@ print('all 18:', ms_unit(ks_all), ' stage <= 9 only (%d):' % len(st9), ms_unit(s
 cur = list(ks_all)
 for k in list(reversed(ks_all)):
     trial = [x for x in cur if x != k]
-    if len(trial) >= 3 and ms_unit(trial):
+    if len(trial) >= 2 and ms_unit(trial):
         cur = trial
 print('greedy minimal subset: %d polys:' % len(cur), [(S.stage[k], len(S.el[k]), S.deg(S.el[k], 'a2v')) for k in cur])
 import pickle

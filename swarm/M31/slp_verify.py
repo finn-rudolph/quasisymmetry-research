@@ -9,6 +9,7 @@ Checks, from the text file and the raw dump alone:
 Consequence: every e_k vanishes at every common zero of the RAW and GEN polynomials where no GUARD vanishes.
 usage: slp_verify.py <file.slp> [--quiet]"""
 import sys, os, re, json, hashlib
+sys.set_int_max_str_digits(0)
 from flint import fmpq_mpoly_ctx, fmpq, Ordering
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
@@ -39,7 +40,7 @@ def parse(s, ctx, ix):
 
 
 def verify(path, quiet=False):
-    names = None; el = {}; guards = []; claims = []
+    names = None; el = {}; guards = []; claims = []; ngen = 0
     cur = None
     nstep = 0
     def close():
@@ -101,6 +102,7 @@ def verify(path, quiet=False):
                 close()
                 k, _, ps = rest.partition(' ')
                 el[int(k)] = parse(ps, ctx, ix)
+                ngen += 1
             elif tag == 'STEP':
                 close()
                 k, _, ps = rest.partition(' DIV ')
@@ -125,7 +127,7 @@ def verify(path, quiet=False):
             c, fa = f.factor()
             print('   CLAIM e_%d = %s * %s' % (k, c, ' * '.join('(%s)%s' % (q, '^%d' % e if e > 1 else '') for q, e in fa)))
         print('SLP VERIFIED: every claimed polynomial vanishes on the common zeros of the raw conditions%s where no guard vanishes'
-              % (' and of the GEN equations' if any(k >= nraw for k in el if k not in [c[0] for c in claims]) else ''))
+              % (' and of the GEN equations' if ngen else ''))
     return claims, guards, names
 
 

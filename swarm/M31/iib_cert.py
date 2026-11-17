@@ -1,12 +1,14 @@
 """M31: certificates (SLP files) for (AX)(ii-b) over Q:  s0 = 0, n2 = 0  =>  s1 = 0, nr3 = ni3 = 0.
 
 Charts of the parameter plane {g0 != 0}:
-   AB  g0 h0 (16 h0 + g0) != 0              raw: runs/iib_L9.json           (stage 9)
+   A   g0 h0 (16 h0 + g0) d != 0            raw: runs/iib_L9.json           (stage 9)     d := 12 h0^2 - 5 h0 g0 - 2
+   B   d = 0, g0 h0 (16 h0 + g0) != 0       raw: runs/iib_L9.json + GEN d   (stage 9)
    C   h0 = 0                               raw: runs/iib_h0_L9.json        (stage 9)
    D   16 h0 + g0 = 0 (h0 != 0)             raw: runs/iib_A_L10.json        (stage 10)    [iib_certD.py]
-usage: iib_cert.py AB|C
+usage: iib_cert.py A|B|C
 Writes runs/cert_iib_<chart>.slp; check with slp_verify.py (python-flint) and slp2singular.py (Singular)."""
 import sys, os, subprocess, time, re
+sys.set_int_max_str_digits(0)
 from slp import SLP, parse_poly
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -119,31 +121,64 @@ def clear_t(S2, us, guard_poly, tname='tt'):
     return M, out
 
 
-def chart_AB():
-    """chart g0 h0 (16 h0 + g0) != 0 (charts A and B of the notes together)"""
-    guards = ['g0', 'h0', '16*h0+g0']
-    S = SLP(os.path.join(RUNS, 'iib_L9.json'), guards)
+def chart_AB(which):
+    """which = 'A': chart g0 h0 (16 h0 + g0) d != 0;  'B': the conic d = 0 inside g0 h0 (16 h0 + g0) != 0"""
+    guards = ['g0', 'h0', '16*h0+g0'] + (['12*h0^2-5*h0*g0-2'] if which == 'A' else [])
+    S = SLP(os.path.join(RUNS, 'iib_L9.json'), guards, extra_names=['tt'])
     g = S.gen
+    dl = S.P('12*h0^2-5*h0*g0-2')
     order = ['s1v', 's2v', 'ni3', 's3v', 'ni4', 'nr4', 's4v', 'ni5', 'nr5', 's5v', 'ni6', 'nr6']
-    S.note('chart AB of (AX)(ii-b): g0 h0 (16 h0 + g0) != 0; linear elimination of %s' % ' '.join(order))
+    S.note('chart %s of (AX)(ii-b); linear elimination of %s' % (which, ' '.join(order)))
     active, pivots = linear_elim(S, list(range(S.nraw)), order)
     piv = dict(pivots)
     n = g['nr3']
     for k in active:
         S.set_shadow(k, n)             # every remaining condition is n * cofactor
-    print('chart AB: %d conditions n * f_i left, cofactor terms %s' % (len(active), [len(S.cof(k)) for k in active]), flush=True)
-    S.note('the remaining conditions are nr3 * f_i; elimination of nr3, a3v, a4v inside the cofactors f_i')
-    act2, piv2 = linear_elim(S, active, ['nr3', 'a3v', 'a4v'])
-    cof = [S.cof(k) for k in act2]
-    for f in cof:
-        assert all(dd == 0 or S.names[i] in ('h0', 'g0', 'a2v') for i, dd in enumerate(f.degrees()))
-    print('   %d elements n * p_j(a2, h, g): terms %s, degrees in a2 %s' % (len(cof), [len(f) for f in cof], [S.deg(f, 'a2v') for f in cof]), flush=True)
-    us = sing_lift([str(f) for f in cof], 'h0', ['a2v', 'h0', 'g0'])
-    assert us is not None, 'h0 is not in the ideal (p_j)'
-    print('   h0 = sum u_j p_j in Q[a2, h0, g0]; multiplier terms %s' % [len(parse_poly(u, S.ctx, S.ix)) for u in us], flush=True)
-    S.note('Bezout identity h0 = sum u_j p_j in Q[a2v, h0, g0] (Singular lift), applied to the elements nr3 * p_j')
-    kfin = S.step([(k, parse_poly(u, S.ctx, S.ix)) for k, u in zip(act2, us)], strip=False)
-    S.claim(kfin, n * g['h0'])
+    print('chart %s: %d conditions n * f_i left, cofactor terms %s' % (which, len(active), [len(S.cof(k)) for k in active]), flush=True)
+    S.note('the remaining conditions are nr3 * f_i (cofactors f_i in a2v, a3v, a4v, nr3 over Q[h0, g0])')
+    if which == 'A':
+        lin = [k for k in active if S.deg(S.cof(k), 'a3v') == 0 and S.deg(S.cof(k), 'a4v') == 0]
+        assert len(lin) == 2
+        k1, k4 = lin
+        ka2 = S.step([(k1, S.one), (k4, S.one)]); S.set_shadow(ka2, n)       # n (16 d a2 + B/2)
+        assert S.deg(S.cof(ka2), 'nr3') == 0
+        kn = S.psub(k1, ka2, 'a2v')                                           # n (c d n - c' R)
+        rest = []
+        for k in active:
+            if k in (k1, k4):
+                continue
+            k2 = S.psub(k, ka2, 'a2v')
+            k2 = S.psub(k2, kn, 'nr3')
+            rest.append(k2)
+        rest = dedupe(S, rest)
+        Pk, piv2 = linear_elim(S, rest, ['a3v', 'a4v'])
+        Q = [S.cof(k) for k in Pk]
+        print('   %d elements n * Q_j(h, g): terms %s, degrees %s' % (len(Q), [len(q) for q in Q], [(S.deg(q, 'h0'), S.deg(q, 'g0')) for q in Q]), flush=True)
+        for q in Q:
+            assert all(dd == 0 or S.names[i] in ('h0', 'g0') for i, dd in enumerate(q.degrees()))
+        us = None
+        for N in range(1, 9):
+            us = sing_lift([str(q) for q in Q], '(12*h0^2-5*h0*g0-2)^%d' % N, ['h0', 'g0'])
+            if us is not None:
+                break
+        assert us is not None, 'no power of d in (Q_j)'
+        print('   d^%d lies in the ideal (Q_j) of Q[h0, g0]; multiplier characters %s' % (N, [len(u) for u in us]), flush=True)
+        S.note('Bezout identity d^%d = sum u_j Q_j in Q[h0, g0] (Singular lift), applied to the elements nr3 * Q_j' % N)
+        kfin = S.step([(k, parse_poly(u, S.ctx, S.ix)) for k, u in zip(Pk, us)], strip=False)
+        S.claim(kfin, n * dl ** N)
+    else:
+        kd = S.add_gen('12*h0^2-5*h0*g0-2', note='chart B: the conic d = 0')
+        cof = [S.cof(k) for k in active]
+        vars_ = ['a4v', 'a3v', 'a2v', 'nr3', 'h0', 'g0']
+        us = sing_rabinowitsch([str(f) for f in cof] + [str(dl)], 'g0*h0*(16*h0+g0)', vars_)
+        assert us is not None, 'not the unit ideal'
+        ups = [parse_poly(u, S.ctx, S.ix) for u in us]
+        G = g['g0'] * g['h0'] * (g['h0'] * 16 + g['g0'])
+        M, ms = clear_t(S, ups[:-1], G)
+        print('   chart B: G^%d = sum m_i f_i + m_d d,  G = g h (16h + g); multiplier terms %s' % (M, [len(m) for m in ms]), flush=True)
+        S.note('Rabinowitsch certificate from Singular liftstd on (f_i, d, 1 - tt G), tt cleared: G^%d = sum m_i f_i + m_d d' % M)
+        kfin = S.step([(k, m) for k, m in zip(active, ms[:-1])] + [(kd, ms[-1] * n)], strip=False)
+        S.claim(kfin, n * G ** M)
     # ---- the other targets: s1 (raw), ni3 (its pivot with nr3 killed)
     k_s1 = piv['s1v']
     S.claim(k_s1, (g['h0'] * 16 + g['g0']) * g['s1v'])
@@ -187,7 +222,7 @@ def chart_C():
 if __name__ == '__main__':
     which = sys.argv[1]
     t0 = time.time()
-    S = chart_C() if which == 'C' else chart_AB()
+    S = chart_C() if which == 'C' else chart_AB(which)
     path = os.path.join(RUNS, 'cert_iib_%s.slp' % which)
     size = S.write(path)
     print('written %s: %d elements, %.2f MB (%.1fs)' % (os.path.relpath(path, os.path.join(HERE, '..', '..')), len(S.el), size / 1e6, time.time() - t0))

@@ -1,0 +1,16 @@
+   eliminated s1v: pivot element 0, coefficient (1, [(16*h0 + g0, 1)])
+   eliminated s2v: pivot element 39, coefficient (8, [(h0, 1)])
+   eliminated ni3: pivot element 71, coefficient (-4, [(g0, 1), (h0, 1)])
+   eliminated s3v: pivot element 107, coefficient (64, [(g0, 1), (h0, 2)])
+   eliminated ni4: pivot element 132, coefficient (-128, [(g0, 2), (h0, 2)])
+   eliminated nr4: pivot element 102, coefficient (-64, [(g0, 1), (h0, 2)])
+   eliminated s4v: pivot element 188, coefficient (-4096, [(g0, 2), (h0, 4)])
+   eliminated ni5: pivot element 203, coefficient (10240, [(g0, 3), (h0, 4)])
+   eliminated nr5: pivot element 181, coefficient (-5120, [(g0, 2), (h0, 4)])
+   eliminated s5v: pivot element 236, coefficient (-10240, [(16*h0 + g0, 1), (g0, 3), (h0, 5)])
+   eliminated ni6: pivot element 239, coefficient (983040, [(g0, 4), (h0, 6)])
+   eliminated nr6: pivot element 227, coefficient (-491520, [(g0, 3), (h0, 6)])
+chart A: 11 conditions n * f_i left, cofactor terms [13, 57, 26, 13, 85, 44, 153, 57, 57, 26, 89]
+   eliminated a3v: pivot element 250, coefficient (3456, [(g0, 1), (h0, 1), (12*h0^2 - 5*h0*g0 - 2, 2)])
+   eliminated a4v: pivot element 266, coefficient (-442368, [(g0, 2), (h0, 3), (12*h0^2 - 5*h0*g0 - 2, 3)])
+   3 elements n * Q_j(h, g): terms [40, 34, 80], degrees [(13, 8), (12, 7), (20, 12)]
