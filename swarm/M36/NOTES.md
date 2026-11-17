@@ -49,3 +49,22 @@ Sec. 2.4, 4, 5.2-5.6, 6). Nothing decided yet.
   residuals <= 1.6e-59, W(0) = det(grad F, grad G, B) = -0.4566 = -4 (T + u12), s1 = -0.3824, s2 = 0.0872.
 - So the stage-9 variety Y has (at least) a second 3-dimensional component Y' with real points over second jets that
   are not of symmetric type. Theorem G needs (AXG'_L) with L >= 10.
+
+## 3. Tools added (10:30-11:10)
+
+- `jetlib.py`: `Solver(L, chart, fixpar, cplx)` (charts: 'k' kappa = 1; 'W' scale fixed by T + u12 = 1, k free, so W0 != 0
+  unless k = 0; 'u11'), staged Gauss-Newton, tangent space by dilation-scaled SVD, `walk` (random walk on the variety).
+- `e1_fibre.py`: all five parameters fixed at the second jet of `real_jet9_a`: 1 of 30 real starts converges, to the
+  base jet itself (nullity 23 = only the free directions: the jet is isolated over its second jet). Fibre degree of
+  Y' -> V' not determined this way (too few successes).
+- `mono.py`: monodromy over the parameter 3-space (T, u12, u21): square 680 x 680 system (23 free directions frozen by
+  a pivoted QR), complex path tracking along closed loops; orbit = fibre of one irreducible component. Running.
+- `e2_sample.py`: random-walk samples of the real variety (for interpolating the image V' in parameter space). Running
+  (`runs/samp_A.npz`).
+- `e3_stage10.py`: stage-10 search in the chart W (written, not yet run).
+- Stage 10, chart k, 12 starts (`runs/s10_seed3.txt`): one jet found, with W0 = 0, P = 0 (T = -u12), u11 = 0.35,
+  nullity 34: a jet of the W = 0 stratum with strain (such jets are known to exist: X7); nothing with W0 != 0.
+- OBSERVATION used by the stage-10 test: in the equations of levels <= 10 no product of two unknowns of level >= 7
+  occurs, so with the levels <= 6 frozen the stage-10 system is LINEAR in the unknowns of levels 7..10. Hence
+  "a stage-9 jet extends to stage 10" is a linear consistency test on its 6-jet, and the 23 free directions of the
+  stage-9 variety (levels 7, 8, 9) enter affinely.

@@ -12,7 +12,10 @@ Level of chi[m] is |m|, of u[c][m] is |m|+1; level of an equation: d+2 (lap, div
 
 R(X) = c0 + A X + sum_t coef_t X[i1_t] X[i2_t]     (rows = equations).
 """
-import itertools
+import itertools, os
+if 'M36_THREADS' in os.environ:          # optional thread cap (set before numpy loads its BLAS)
+    for _v in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS', 'NUMEXPR_NUM_THREADS'):
+        os.environ[_v] = os.environ['M36_THREADS']
 import numpy as np
 
 

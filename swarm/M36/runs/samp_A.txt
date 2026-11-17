@@ -1,0 +1,4 @@
+start 1: 14 points, total 14 (171 s)
+start 2: 31 points, total 45 (210 s)
+start 3: 31 points, total 76 (375 s)
+start 4: 31 points, total 107 (450 s)
