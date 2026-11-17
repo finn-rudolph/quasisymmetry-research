@@ -141,13 +141,13 @@ orchestrator's (non-K1) jobs leaves the queue or a new ASK appears on the bullet
 inspect the job outputs, log the outcome in JOBS.md, post decisive results, update guide / report / referee notes when
 something is decided, restart the watcher. It silently retries while SSH is down.
 
-## 7. K1 (cluster lane, the user's)
+## 7. K1 (ended 17 Nov)
 
-Claude Code in tmux session `mhd` on login009, checkout `~/mhd`, branch `cluster-K1`; job names `K1-*`. The user is
-often attached: only read (`ssh engaging 'ssh login009 "tmux capture-pane -p -t mhd -S -60"'`), never send keys, never
-`tmux attach` non-interactively. Topic: the general vacuum case far from symmetry (X13's stage-10 models; M21's A63 /
-M33). Last known (16 Nov 09:30): the exact 380G runs ran out of memory; pair-capped reruns `K1-A63_sat-m20000`,
-`K1-M33_sat_asc-m20000` queued. Notes: `git show origin/cluster-K1:swarm/K1/NOTES.md`.
+The user ended the cluster lane K1 on 17 Nov ~08:45 and handed control to the orchestrator: its Claude Code process on
+the login node was stopped, its four queued jobs cancelled (JOBS.md, 17 Nov 08:45). Its notes, inputs (X13's full2
+models, M21's A63 / M33 cores) and F4 traces stay on branch cluster-K1 (`swarm/K1/NOTES.md`): every exact run without a
+pair cap was OOM-killed at 380G in the first round of a new degree; `-m` (pairs per round) is sound for `[1]`; `-l 44`
+needs p in (2^15, 2^16). Note: `ssh engaging` now lands on login009 itself; no tmux session is running there.
 
 ## 8. Open directions and how to attack the finite systems
 
