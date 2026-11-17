@@ -142,13 +142,46 @@ for v in names:
             if not c.is_zero():
                 acc = acc + lift(c) * BG['X'] ** t
         imgs.append(acc)
-def eval_series(f, n=K):
+def eval_series_compose(f, n=K):
     v = f.compose(*imgs, ctx=B)
     out = [dict() for _ in range(n + 1)]
     for mon, co in v.to_dict().items():
         if mon[0] <= n:
             out[mon[0]][mon[1:]] = co
     return [R.from_dict(dd) for dd in out]
+_pw = {}
+def _pow(v, e, n):
+    key = (v, e)
+    if key not in _pw:
+        if e == 1:
+            _pw[key] = list(J[v][:n + 1])
+        else:
+            _pw[key] = smul(_pow(v, e - 1, n), J[v][:n + 1], n)
+    return _pw[key]
+def eval_series(f, n=K):
+    """coefficients X^0..X^n of f(background jets), truncated series arithmetic (same result as eval_series_compose)"""
+    assert n <= K
+    out = [zero] * (n + 1)
+    for mon, co in f.to_dict().items():
+        cur = None
+        dead = False
+        for v, e in zip(names, mon):
+            if not e:
+                continue
+            if v == 'I':
+                dead = True; break
+            pv = _pow(v, e, K)
+            cur = pv if cur is None else smul(cur, pv, K)
+            if all(x.is_zero() for x in cur[:n + 1]):
+                dead = True; break
+        if dead:
+            continue
+        if cur is None:
+            cur = [one] + [zero] * K
+        for t in range(n + 1):
+            if not cur[t].is_zero():
+                out[t] = out[t] + cur[t] * co
+    return out
 t0 = time.time()
 for nm, f in EQ.items():
     v = eval_series(f, min(K, 3))

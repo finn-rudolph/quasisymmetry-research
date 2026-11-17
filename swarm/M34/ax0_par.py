@@ -37,6 +37,7 @@ L, p = A.stage, A.prime
 
 class ParModel(InvariantModel):
     par_idx = []
+    keep = set()
 
     def step(self, lev, compatibility_only=False):
         ts = time.time(); b = self.residual(lev); M, piv, ci = self.symbol(lev)
@@ -52,7 +53,7 @@ class ParModel(InvariantModel):
         self.eqs.extend(sum((self.scalar(M[i, nc + j]) * b[j] for j in range(nr) if M[i, nc + j]), C.constant(0))
                         for i in range(rank, nr))
         if compatibility_only:
-            self.X = [f if self.S.collev[j] <= 3 else C.constant(0) for j, f in enumerate(self.X)]
+            self.X = [f if (self.S.collev[j] <= 3 or j in self.keep) else C.constant(0) for j, f in enumerate(self.X)]
         self.eqs, self.X, nsub = constant_eliminate(self.eqs, self.X, C, list(self.par_idx), (), self.pairs)
         info = dict(level=lev, last=compatibility_only, equations=len(self.eqs), substitutions=nsub,
                     terms=sum(len(e) for e in self.eqs), seconds=round(time.time() - ts, 1))
@@ -80,12 +81,13 @@ if A.loc:
         Mo.pairs = [ab for ab in Mo.pairs if names[ab[0]] != 'h']
 for lev in (1, 2):
     assert not any(Mo.residual(lev))
-slots = [j for j in range(S.nunk) if S.collev[j] <= 3 and not Mo.cm[j]]
+slots = [j for j in range(S.nunk) if not Mo.cm[j]][::-1]      # unused (non-invariant) columns: never read by the model
+Mo.keep = set()
 stash = {}
 def put(name, f):
     j = slots.pop()
     assert not Mo.X[j]
-    Mo.X[j] = f; stash[name] = j
+    Mo.X[j] = f; stash[name] = j; Mo.keep.add(j)
 for lev in range(3, L + 1):
     last = (lev == L and lev >= 4)
     Mo.step(lev, last)
@@ -100,6 +102,10 @@ for lev in range(3, L + 1):
         put('s1', line_condition(Mo, 3))
     if lev == 4:
         put('uy3', Mo.X[ucol(Mo, 4, 1, (3, 0, 0))]); put('uz3', Mo.X[ucol(Mo, 4, 2, (3, 0, 0))])
+    if lev >= 4:                                  # higher Taylor coefficients of the strain and of u_0 on the line
+        put('s%d' % (lev - 2), line_condition(Mo, lev))
+    if lev >= 5:
+        put('uy%d' % (lev - 1), Mo.X[ucol(Mo, lev, 1, (lev - 1, 0, 0))]); put('uz%d' % (lev - 1), Mo.X[ucol(Mo, lev, 2, (lev - 1, 0, 0))])
     i = lev - 3
     if 1 <= i <= A.M:
         gi = dyG_series(Mo, i)[i]
