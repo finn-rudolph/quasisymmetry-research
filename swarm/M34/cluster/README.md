@@ -22,6 +22,14 @@ Alternative formulation if this one is slow (h a unit with inverse iv_h, X29's L
 
     python3 swarm/M34/ax0_par.py --stage 9 --h sym --s 0 --loc 1 --tests ay,az,s1,uy3,uz3 --prime 65521 --tag AX0P2L
 
+Third formulation (independent exporter: M35's engine in adapted variables; 13-14 variables, 11 equations of degree <= 19,
+unknowns nr2, ni2, nr3, ni3, ni4, ni5 with a2..a5 free; locally 2 GB after 5 minutes):
+
+    python3 swarm/M34/ax0_adapted.py --L 9 --h0 sym --s0 0 --tests base,nr2,ni2,s1,nr3,ni3 --p 65521 --tag AX0A2
+    for f in nr2 ni2 s1 nr3 ni3; do msolve -g 2 -t 16 -f swarm/M34/runs/AX0A2_p65521_L9_$f.ms -o AX0A2_$f.out; done
+
+(generator 2 minutes; expected `[1]` for every target; base = the linear ideal (nr2, ni2, nr3, ni3, ni4, ni5) + guards.)
+
 ## AX0P1: part (i) (s != 0), (h, s) symbolic, g_1 free   [priority 2]
 
     python3 swarm/M34/ax0_par.py --stage 9 --h sym --s sym --sguard 1 --hguard 1 --elim 1 --tests base --prime 65521 --tag AX0P1
@@ -38,3 +46,11 @@ answer in 100 s), expected `[1]`.
 Both `[1]` at two primes: (AX0) holds mod p for all parameters; with Lemma F0 (proved) and Theorem A0 the case "W has a
 simple zero on the symmetry line at the crossing" of the degenerate-axis theorem is closed mod p, with no other finite
 statement. A characteristic-0 certificate would then be the next job (the systems are small: X34's methods).
+
+## AX0M2: the double zero (order M = 2), stage 10      [priority 3]
+
+    python3 swarm/M34/ax0_par.py --stage 10 --M 2 --h sym --s 0 --elim 1 --tests ay,az,s1,s2,s3,uy3,uy4,uy5,uz3,uz4,uz5 --prime 65521 --tag AX0M2
+    python3 swarm/M34/ax0_par.py --stage 10 --M 2 --h sym --s sym --sguard 1 --hguard 1 --elim 1 --tests base --prime 65521 --tag AX0M2i
+
+Expected `[1]` for every file: (AX0_2) mod p off h = 0 (theorem.md Sec. 5: with Lemma F0^(2) this closes the double zero).
+On slices (h fixed) every file is `[1]` in 1-2 s.

@@ -1,7 +1,18 @@
 # M34 NOTES (Lemma F at a crossing with W = 0)
 
-**Status (17 Nov, round 1):** indicial analysis of M25's (L13) at an axis-type point with a SIMPLE zero of g done at the
-linear level: factors again universal. Proof write-up (remainders, starting order), higher-order zeros, (AX0) tests: to do.
+**Status (17 Nov, ~09:15): main results written (`theorem.md`, `result.md`).** PROVED: Lemma 1 (line system valid across an
+isolated zero of g), Lemma F0 (simple zero of g at the crossing: (H_2) => s = U = 0; any h0), Lemma F0^(M) for M = 2..5
+(h0 != 0; start order 2M), Theorems A0, A0^(M) (implications from the pointwise statements (AX0), (AX0_M)).
+CLAIM (mod p, slices, two primes, two independent exporters): (AX0) at stage 9; (AX0_2) at stage 10; (AX0_3) at stage 13 on
+one slice (sweep running). OPEN: symbolic h (cluster jobs in `cluster/README.md`, ASK not yet posted / posted: see bulletin),
+all-M proof of the indicial formula rho(rho+M-2)(rho+2M-1), h0 = 0 with M >= 2 (tables exact, lemma not written),
+g = 0 identically (unchanged: (R*), (S0)).
+If restarted: read `result.md` first; regression `lemmaF0_check.sh` (6 min), `f9_run.sh` (10 min).
+
+## Running / to collect
+- `runs/ax0_sweep_M3_L13_65521.txt` ((AX0_3) slices, 2 min each), `runs/ax0_sweep_M1_L9_h0_65521.txt` (M = 1 incl. h = 0),
+  `runs/ax0_sweep_M2_L10_32003.txt`.
+- exact-Q certificate on a slice: `ax0_cert.py` (Singular lift + flint verification), `runs/cert_i_1_1_3.*`.
 
 ## Set-up facts (hand, checked against M27's table)
 
@@ -66,3 +77,15 @@ non-degeneracy conditions are h0 != 0 and g_1 != 0. Sanity: `--M 0` reproduces M
 - (AX0) cannot be stated without a guard on the order of the zero of g: helicoid fields with non-Killing witness give real
   jets at axis-type points with g = 0 to all orders and s != 0 (or s = 0, u0'' != 0).
 - M25's chi-only engine (pjet.py) and M31's qexp.py divide by g0: not usable at g(x0) = 0; the (chi,u) model is.
+
+## Round 5-7 (17 Nov, 08:50-09:15)
+
+- `f0_fuchs.py`: series evaluation rewritten with truncation (35x faster, identical tables): tables for any M in seconds.
+  M = 3, 4, 5, 6: last factor -2 g_M^2 (j+2)(j+M)(j+2M+1) confirmed; fully symbolic tables + assertions for M <= 5
+  (`f9_assertM.py`, `f9_run.sh`, log `runs/f9_assert_M2345.txt`); h0 = 0: M = 1 (in Lemma F0), M = 2, 4 (`f9b_assert_h0.py`).
+- Remainder table (2.2) is the same for every M (`f3_remainder.py ck ch cg M`). Start order 2M for M >= 2 (crude).
+- Pointwise: stage law s, U = O(X^(L-4-M)) on slices; (AX0_M) at stage 3M+4. M = 2, stage 10: 11 h + 10 (h,s) slices OK.
+  M = 3, stage 13: slice h = 1 OK (2 min).
+- Second exporter: M35's `pcross.py` (adapted variables, no inverse of g): `ax0_adapted.py`; slice h0 = 1 agrees (base =
+  linear ideal (nr2, ni2, nr3, ni3, ni4, ni5)); symbolic h0: 11 equations, 6 unknowns + a2..a5 + h0, msolve > 2 GB.
+- msolve caveat (M31): leading coefficients >= 2^31 mod p are misread; all my inputs are written reduced mod p.
