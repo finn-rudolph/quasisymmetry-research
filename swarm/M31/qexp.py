@@ -16,7 +16,7 @@ Equations (chi-only form, M25 Lemma 1):  F = |grad chi|^2, G = B.grad F, H = B.g
     T = det(grad F, grad G, grad H) = 0,   W = det(grad F, grad G, B),   D = grad W . (grad F x grad G) = 0.
 Stage w (5 <= w <= L): chi to total degree w, T and D to total degree w - 4; the coefficients of total degree w - 4 are
 linear in the jets of stage w.  The top jets of c_m (m >= 5) are solved (inverse 1/g0 only, carried as the formal
-variable zg with g0 * zg = 1 applied termwise); the remaining equations are the CONDITIONS of stage w: polynomials over Q
+variable zg with g0 * zg = 1 applied termwise; on a line g0 = c h0 the unit is h0); the remaining equations are the CONDITIONS of stage w: polynomials over Q
 in (h0, g0, s0, a_n, s_j, nr_n, ni_n) after multiplication by a power of g0.
 
 Usage:  qexp.py --L 9 [--h0 sym|p/q] [--g0 sym|p/q] [--s0 0|sym|p/q] [--n2zero 1] --tag NAME
@@ -64,9 +64,16 @@ class QEng:
                 self.sym.append(nm)
                 return g[nm]
             return self.c(Fraction(v))
-        self.h0 = par('h0', h0); self.g0 = par('g0', g0); self.s0 = par('s0', s0)
-        self.g0_sym = (g0 == 'sym')
-        self.g0_val = None if self.g0_sym else Fraction(g0)
+        self.h0 = par('h0', h0)
+        if g0.startswith('*'):         # g0 = c * h0 on a line through the origin; h0 must be symbolic
+            assert h0 == 'sym'
+            self.g0 = self.h0 * Qf(Fraction(g0[1:]))
+            self.uvar = 'h0'           # the unit: pivots are rational * h0^e
+        else:
+            self.g0 = par('g0', g0)
+            self.uvar = 'g0'
+        self.s0 = par('s0', s0)
+        self.g0_sym = (g0 == 'sym') or g0.startswith('*')
         self.n2zero = n2zero
         self.T = T
         half = Qf(Fraction(1, 2))
@@ -84,7 +91,7 @@ class QEng:
         """apply g0 * zg = 1 termwise (only if g0 is symbolic)"""
         if not self.g0_sym or f.is_zero():
             return f
-        ig, iz = self.ix['g0'], self.ix['zg']
+        ig, iz = self.ix[self.uvar], self.ix['zg']
         dg = f.degrees()
         if dg[ig] == 0 or dg[iz] == 0:
             return f
@@ -105,7 +112,7 @@ class QEng:
             return f
         f = self.canon(f)
         if self.g0_sym:
-            ig, iz = self.ix['g0'], self.ix['zg']
+            ig, iz = self.ix[self.uvar], self.ix['zg']
             dz = f.degrees()[iz]
             d = {}
             mg = None
@@ -350,7 +357,7 @@ class QEng:
         if cf.is_zero() or len(cf) != 1:
             return None
         mon = cf.monoms()[0]; co = cf.coeffs()[0]
-        ig, iz = self.ix['g0'], self.ix['zg']
+        ig, iz = self.ix[self.uvar], self.ix['zg']
         for i, e in enumerate(mon):
             if e and i not in (ig, iz):
                 return None
