@@ -1,0 +1,36 @@
+M = 2, j = 3, seed 3, relations imposed up to offset 3: R1_im[j-1]->sig0 R1_im[j+0]->sig1 T11_re[j+0]->nr0 R1_im[j+1]->sig2 T11_re[j+1]->nr1 R1_im[j+2]->sig3 T11_re[j+2]->nr2 R1_im[j+3]->sig4 T11_re[j+3]->nr3
+  R1_im   first non-zero order j+4;  linear table exact below order j+4 = 2j+1
+  T11_im  first non-zero order j+3;  linear table exact below order (all orders to j+3 agree)
+  T11_re  first non-zero order j > j+3;  linear table exact below order (all orders to j+3 agree)
+  D11_re  first non-zero order j+3;  linear table exact below order (all orders to j+3 agree)
+  D11_im  first non-zero order j+2;  linear table exact below order (all orders to j+3 agree)
+M = 2, j = 3, seed 5, relations imposed up to offset 3: R1_im[j-1]->sig0 R1_im[j+0]->sig1 T11_re[j+0]->nr0 R1_im[j+1]->sig2 T11_re[j+1]->nr1 R1_im[j+2]->sig3 T11_re[j+2]->nr2 R1_im[j+3]->sig4 T11_re[j+3]->nr3
+  R1_im   first non-zero order j+4;  linear table exact below order j+4 = 2j+1
+  T11_im  first non-zero order j+3;  linear table exact below order (all orders to j+3 agree)
+  T11_re  first non-zero order j > j+3;  linear table exact below order (all orders to j+3 agree)
+  D11_re  first non-zero order j+3;  linear table exact below order (all orders to j+3 agree)
+  D11_im  first non-zero order j+2;  linear table exact below order (all orders to j+3 agree)
+M = 2, j = 4, seed 3, relations imposed up to offset 3: R1_im[j-1]->sig0 R1_im[j+0]->sig1 T11_re[j+0]->nr0 R1_im[j+1]->sig2 T11_re[j+1]->nr1 R1_im[j+2]->sig3 T11_re[j+2]->nr2 R1_im[j+3]->sig4 T11_re[j+3]->nr3
+  R1_im   first non-zero order j+4;  linear table exact below order j+5 = 2j+1
+  T11_im  first non-zero order j+3;  linear table exact below order (all orders to j+3 agree)
+  T11_re  first non-zero order j > j+3;  linear table exact below order (all orders to j+3 agree)
+  D11_re  first non-zero order j+3;  linear table exact below order (all orders to j+3 agree)
+  D11_im  first non-zero order j+2;  linear table exact below order (all orders to j+3 agree)
+M = 2, j = 4, seed 5, relations imposed up to offset 3: R1_im[j-1]->sig0 R1_im[j+0]->sig1 T11_re[j+0]->nr0 R1_im[j+1]->sig2 T11_re[j+1]->nr1 R1_im[j+2]->sig3 T11_re[j+2]->nr2 R1_im[j+3]->sig4 T11_re[j+3]->nr3
+  R1_im   first non-zero order j+4;  linear table exact below order j+5 = 2j+1
+  T11_im  first non-zero order j+3;  linear table exact below order (all orders to j+3 agree)
+  T11_re  first non-zero order j > j+3;  linear table exact below order (all orders to j+3 agree)
+  D11_re  first non-zero order j+3;  linear table exact below order (all orders to j+3 agree)
+  D11_im  first non-zero order j+2;  linear table exact below order (all orders to j+3 agree)
+M = 2, j = 5, seed 3, relations imposed up to offset 3: R1_im[j-1]->sig0 R1_im[j+0]->sig1 T11_re[j+0]->nr0 R1_im[j+1]->sig2 T11_re[j+1]->nr1 R1_im[j+2]->sig3 T11_re[j+2]->nr2 R1_im[j+3]->sig4 T11_re[j+3]->nr3
+  R1_im   first non-zero order j+4;  linear table exact below order (all orders to j+5 agree)
+  T11_im  first non-zero order j+3;  linear table exact below order (all orders to j+3 agree)
+  T11_re  first non-zero order j > j+3;  linear table exact below order (all orders to j+3 agree)
+  D11_re  first non-zero order j+3;  linear table exact below order (all orders to j+3 agree)
+  D11_im  first non-zero order j+2;  linear table exact below order (all orders to j+3 agree)
+M = 2, j = 5, seed 5, relations imposed up to offset 3: R1_im[j-1]->sig0 R1_im[j+0]->sig1 T11_re[j+0]->nr0 R1_im[j+1]->sig2 T11_re[j+1]->nr1 R1_im[j+2]->sig3 T11_re[j+2]->nr2 R1_im[j+3]->sig4 T11_re[j+3]->nr3
+  R1_im   first non-zero order j+4;  linear table exact below order (all orders to j+5 agree)
+  T11_im  first non-zero order j+3;  linear table exact below order (all orders to j+3 agree)
+  T11_re  first non-zero order j > j+3;  linear table exact below order (all orders to j+3 agree)
+  D11_re  first non-zero order j+3;  linear table exact below order (all orders to j+3 agree)
+  D11_im  first non-zero order j+2;  linear table exact below order (all orders to j+3 agree)

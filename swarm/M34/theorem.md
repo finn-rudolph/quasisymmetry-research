@@ -31,11 +31,11 @@ g(x0) = 0 <=> r = h <=> the transverse Hessian of psi is diag(h - t, 0): degener
   (AX0) => at a crossing where W restricted to l has a simple zero, u is Killing; hence no nested tori there (Lemma K).
 - **Evidence for (AX0)**: slices mod two primes with g_1 FREE; on every slice the saturated ideal at s = 0 is exactly the
   linear ideal of the symmetric jets. Stage 9 is the first stage that decides (one stage EARLIER than (AX)).
-- **Zeros of order M >= 2**: the linearised table is universal for M = 2 (exact) and the pattern
-  rho (rho + M - 2)(rho + 2M - 1) is conjectured; the admissible start order grows with M (crude bound j >= 2M), so the
-  pointwise statement (AX0_M) must deliver more Taylor coefficients, at a stage growing with M. Not one finite statement
-  for all M: jets cannot tell a zero of high order from g = 0, and for g = 0 there ARE real non-symmetric jets (helicoid
-  fields with non-Killing witness).
+- **Zeros of order M >= 2** (Section 5): exact tables for M = 1..5: the same staircase with universal pivots, the last
+  unknown killed by -2 g_M^2 (j+2)(j+M)(j+2M+1) (indicial polynomial rho (rho + M - 2)(rho + 2M - 1)): no resonance.
+  Lemma F0^(M) (M <= 5, h(x0) != 0): s, U = O(X^(2M)) at x0 => s = U = 0. The pointwise statement (AX0_M) then needs stage
+  3M + 4 (M = 2: stage 10, verified on slices). Not one finite statement for all M: jets cannot tell a zero of high order
+  from g = 0, and for g = 0 there ARE real non-symmetric jets (helicoid fields with non-Killing witness).
 
 ## 1. The line system at a zero of g
 
@@ -246,31 +246,61 @@ coordinates of chi (one per level) are the free parameters of the symmetric fami
 
 ## 5. Zeros of g of higher order at the crossing
 
-Let g vanish to order M >= 1 at x0 (g = g_M X^M + ...). For the symmetric comparison family this fixes a_1, ..., a_M as
-polynomials in h0 (g_(i-1) is affine in a_i): a_1 = -2 h0, a_2 = -h0 (1 + h0^2), a_3 = -h0 (1 + h0^2)^2, ... (the family with
-g = 0 identically is a = -h0 X (2 - cX)/(1 - cX), c = 1 + h0^2: helicoid fields with Killing witness).
+Let g vanish to order M >= 1 at x0 (g = g_M X^M + ..., g_M != 0). For the symmetric comparison family this fixes
+a_1, ..., a_M as polynomials in h0 (g_(i-1) is affine in a_i): a_1 = -2 h0, a_i = -h0 (1 + h0^2)^(i-1) (i >= 2), and
+g_M = -2 (M+1) E_M, E_M := a_(M+1) + h0 (1 + h0^2)^M (verified for M <= 6). The symmetric family with g = 0 identically is
+a = -h0 X (2 - cX)/(1 - cX), c = 1 + h0^2: helicoid fields with Killing witness.
 
-- **M = 2, linear table (EXACT, j symbolic; `f0_fuchs.py --M 2 --K 6 --C 6 --NA 5`, `f5_auto.py`).** With
-  E2 := a_3 + h0 (1 + h0^2)^2 = -g_2/6 != 0 and h0 != 0: sig_r from the rows R1[X^(j-1+r)] (pivots 64 h0 (j+r)), nr_r from
-  T11_re[X^(j+r)] (pivots -192 h0 E2 times four consecutive integers), again 2 sig_1 = -(j+2) ni_0, nr_1 = h0 ni_0, and
-  finally  T11_im[X^(j+3)] -> -72 (j+2)^2 (j+5) E2^2 ni_0 = -2 g_2^2 (j+2)^2 (j+5) ni_0.  Universal again.
-- **Conjecture (pattern of M = 0, 1, 2).** For a zero of order M the last unknown nu = Im N ~ X^rho, rho = j + 2, is removed
-  by the factor  rho (rho + M - 2)(rho + 2M - 1) g_M^2  at the row T11_im[X^(j+2M-1)]: the leading part of the reduced
-  equation for nu is ((g^2 nu')'/g)' = 0. All roots are <= 1: no resonance for any M. (M = 3 run: Section 5 of `result.md`
-  if finished.)
-- **Start order.** The rows used reach X^(j+2M-1), while the nonlinear remainders start at X^(2j) (T11) and X^(2j+1) (R1)
-  in the best situation S2. With these crude bounds the induction step is valid for j >= 2M. At M = 2, j = 2 the row
-  R1[X^(j+3)] does receive a quadratic correction (`f6_check_auto.py`: exact nonlinear data agree with the table only below
-  X^(2j+1)); at M = 2, j = 3 no row used is affected. Whether (H_2) suffices for M >= 2 is not decided.
-- So the natural statement for order M is: Lemma F0^(M) with hypothesis (H_(j0(M))), j0(1) = 2, j0(M) <= 2M, and a pointwise
-  statement (AX0_M) (stage growing with M) delivering s = O(X^j0), U = O(X^j0) at x0 for jets with g_0 = ... = g_(M-1) = 0,
-  g_M != 0. Status: M = 1 proved (Lemma F0); M = 2 exact linear table, remainder analysis and pointwise tests in
-  `result.md`; M >= 3 open.
-- **Why not one statement for all M.** A stage-L jet sees only finitely many Taylor coefficients of g. Real invariant jets
-  with g = 0 to every visible order, a = 0 and s != 0 (or s = 0, u_0'' != 0) exist: the jets of helicoid fields
-  chi = d phi + c Z with witness alpha(R) d_phi + beta(R) d_Z at a radius where u is parallel to B (M22 Proposition 4:
-  s = (R^2 c^2 + d^2) alpha'/(2Rc)). So any pointwise statement at a crossing with W = 0 must carry a guard on the order of
-  the zero of g, and its stage must grow with that order.
+**Table for order M (EXACT for M = 1, ..., 5, with j, h0 and every a_i that can occur as indeterminates;
+`f0_fuchs.py --M M --K 2M+2 --C 2M+2 --NA 2M+6 --eqs R1_im,T11_re,T11_im`, asserted by `f9_assertM.py`; M = 6 with
+a_7 symbolic only).** Let h0 != 0. After sig_0 = 0 (row R1[X^(j-1)] = 64 h0 j sig_0):
+ - the rows R1[X^(j-1+r)] determine sig_r, pivots 64 h0 (j + r);
+ - the rows T11_re[X^(j+M-2+r)] determine nr_r, pivots -64 (M+1) h0 E_M (j+r-1)(j+r)(j+r+1)(j+r+2); in particular nr_0 = 0;
+   again 2 sig_1 = -(j+2) ni_0 and nr_1 = h0 ni_0;
+ - the rows T11_im[X^(j+M-1)], ..., T11_im[X^(j+2M-2)] vanish identically on these relations, and
+
+       T11_im[X^(j+2M-1)]  =  -2 g_M^2 (j+2)(j+M)(j+2M+1) ni_0 .                                              (5.1)
+
+For h0 = 0 (then nestedness forces M even) the roles of R1 and T11_re are exchanged (nr_r from R1[X^(j+r)], pivots
+-8 (j+r+1)(j+r+2); sig_r from T11_re[X^(j+M-2+r)]) and (5.1) holds unchanged: asserted for M = 2, 4 (`f9b_assert_h0.py`),
+and for M = 1 in Section 2. In terms of nu = Im N ~ X^rho, rho = j + 2, the indicial polynomial is
+rho (rho + M - 2)(rho + 2M - 1): the leading part of the reduced equation for nu is ((g^2 nu')'/g)' = 0. All its roots
+are <= 1: NO RESONANCE for any of these M, and none is to be expected for larger M.
+
+**Lemma F0^(M) (M = 2, 3, 4, 5; h(x0) != 0).** Let k, h, a, g be real-analytic near x0 and satisfy (L13), with a(x0) = 0,
+k(x0) != 0, h(x0) != 0, and let g have a zero of exact order M at x0. If s = O(X^(2M)) and U = O(X^(2M)) at x0, then
+s = 0 and U = 0 near x0.
+Proof. As for Lemma F0, with (H_j) for j >= 2M. The remainder table (2.2) holds verbatim for every M (`f3_remainder.py
+ck ch cg M`: the worst monomials contain no g), and (ii) is unchanged. S0: R1[X^(j-1)] is exact (2j - 1 > j - 1), so
+sig_0 = 0. S1: the rows R1[X^j], ..., R1[X^(j+M-2)] (remainder O(X^(2j))) and T11_re[X^(j+M-2)] (remainder O(X^(2j-1)),
+and j + M - 2 < 2j - 1) are exact; by the table nr_0 = 0. S2: all rows of R1 up to X^(j+2M-1) are exact (remainder
+O(X^(2j+1)), j >= 2M - 1), and all rows of T11_re, T11_im up to X^(j+2M-1) (remainder O(X^(2j)), j >= 2M). The table
+and (5.1) give ni_0 = 0. Since g - g_s = O(X^j) and j > M, the comparison family has the same g_M.  QED
+(Machine inputs: `f9_assertM.py` on the fully symbolic tables, "M = ...: ALL OK", log `runs/f9_assert_M2345.txt`; the
+pivots are checked to contain only h0, E_M and factors (j + c) with c >= -1. Nonlinear end-to-end checks for M = 2:
+`f6_check_auto.py`, j = 3, 4.)
+
+Remarks. 1. The start order 2M comes from the crude remainder bounds: the staircase reaches X^(j+2M-1) while quadratic
+terms start at X^(2j). It is not sharp: for M = 2, j = 3 the exact nonlinear data still agree with the linear table on
+every row used (`f6_check_auto.py`), but for M = 2, j = 2 the row R1[X^(j+3)] does get a quadratic correction. Whether
+(H_2) suffices for M >= 2 is open. 2. For M = 1 the bound 2M = 2 is the hypothesis of Lemma F0.
+
+**The pointwise statements (AX0_M).** (AX0_M), stage L: every real invariant stage-L jet in normal form with second jet
+(0, h, 1, h, 2s - h), [x^i] gamma = 0 for i < M and [x^M] gamma != 0 has s = 0 and the Taylor coefficients
+[x^i] varsigma (i < 2M), d_x^i u_0 (0) (2 <= i <= 2M + 1) equal to zero (i.e. s, U = O(X^(2M)) at the point).
+On the slices tested (Section 4 and `result.md`): at stage L and order M the jets force s, U = O(X^(L-4-M)) (M = 1: L = 9;
+M = 2: L = 9, 10; M = 3: L = 9, 11), so (AX0_M) needs stage L = 3M + 4: stage 10 for M = 2 (verified on slices at two
+primes, `runs/ax0_sweep_M2_L10_*.txt`), stage 13 for M = 3 (not run).
+
+**Theorem A0^(M) (M = 2, ..., 5).** Assume (AX0_M). In the setting of Theorem A0 let W restricted to l have a zero of
+exact order M at the axis-type point x0, and h(x0) != 0. Then u = K is a Killing field on N.
+Proof: as Theorem A0, with Lemma F0^(M).  QED
+
+**Why not one statement for all M.** A stage-L jet sees only finitely many Taylor coefficients of g. Real invariant jets
+with g = 0 to every visible order, a = 0 and s != 0 (or s = 0, u_0'' != 0) exist: the jets of helicoid fields
+chi = d phi + c Z with witness alpha(R) d_phi + beta(R) d_Z at a radius where u is parallel to B (M22 Proposition 4:
+s = (R^2 c^2 + d^2) alpha'/(2Rc)). So any pointwise statement at a crossing with W = 0 must carry a guard on the order of
+the zero of g, and its stage must grow with that order. What is uniform in M is the absence of resonances.
 
 ## 6. g identically zero on the line near the crossing
 
@@ -289,7 +319,7 @@ surfaces). Let x0 be a crossing of Gamma with l; k(x0) != 0, a(x0) = 0 (M26 Lemm
 
     (I)   g(x0) != 0                        (AX) + Lemma F                [M27 Theorem A; (AX) open, cluster]
     (II1) g(x0) = 0, g'(x0) != 0            (AX0) + Lemma F0              [this lane: Theorem A0; (AX0) on slices]
-    (IIM) zero of g of order M >= 2 at x0   (AX0_M) + Lemma F0^(M)        [M = 2: partial; M >= 3: open]
+    (IIM) zero of g of order M >= 2 at x0   (AX0_M) + Lemma F0^(M)        [M <= 5, h(x0) != 0: Theorem A0^(M); (AX0_2) on slices]
           or, as before, (P_G) + (U) + (S) at generic points of l         [M26 Theorem 56, Case A]
     (III) g = 0 identically near x0 on l    (R*) + (S0)                   [M26 Theorem 56, Case B]
 

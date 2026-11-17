@@ -48,7 +48,11 @@ for off in range(-1, last + 1):
         piv = lf[u]
         g = good_pivot(piv); ok &= g
         St.solve(lf, u, 'T11_re[j%+d]' % off)
-        print('T11_re[j%+d] -> %-5s pivot %-60s %s' % (off, u, str(sp.factor(piv))[:60], 'ok' if g else 'BAD PIVOT'))
+        note = ''
+        if u == 'nr0':
+            z0 = (St.sub['nr0'] == {}); ok &= z0
+            note = '  (row = pivot * nr0 alone: %s)' % ('yes' if z0 else 'NO')
+        print('T11_re[j%+d] -> %-5s pivot %-60s %s%s' % (off, u, str(sp.factor(piv))[:60], 'ok' if g else 'BAD PIVOT', note))
     elif lf:
         print('T11_re[j%+d] leaves' % off, St.show(lf)[:200]); ok = False
 for off in range(M - 1, last):

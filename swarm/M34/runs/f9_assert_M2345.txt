@@ -1,0 +1,66 @@
+R1    [j-1] -> sig0  pivot 64*h0*j                                                      ok
+R1    [j+0] -> sig1  pivot 64*h0*(j + 1)                                                ok
+T11_re[j+0] -> nr0   pivot -192*h0*j*(j - 1)*(j + 1)*(j + 2)*(a3 + h0**5 + 2*h0**3 + h0 ok  (row = pivot * nr0 alone: yes)
+R1    [j+1] -> sig2  pivot 64*h0*(j + 2)                                                ok
+T11_re[j+1] -> nr1   pivot -192*h0*j*(j + 1)*(j + 2)*(j + 3)*(a3 + h0**5 + 2*h0**3 + h0 ok
+R1    [j+2] -> sig3  pivot 64*h0*(j + 3)                                                ok
+T11_re[j+2] -> nr2   pivot -192*h0*(j + 1)*(j + 2)*(j + 3)*(j + 4)*(a3 + h0**5 + 2*h0** ok
+R1    [j+3] -> sig4  pivot 64*h0*(j + 4)                                                ok
+T11_im[j+3] = ni0 * [-72*(j + 2)**2*(j + 5)*(a3 + h0**5 + 2*h0**3 + h0)**2]
+   = -2 g_M^2 (j+2)(j+M)(j+2M+1) ni0 with g_M = -6*(a3 + h0**5 + 2*h0**3 + h0) : OK
+relations: sig1 = ni0 * [-(j + 2)/2] ; nr1 = ni0 * [h0]
+M = 2: ALL OK
+R1    [j-1] -> sig0  pivot 64*h0*j                                                      ok
+R1    [j+0] -> sig1  pivot 64*h0*(j + 1)                                                ok
+R1    [j+1] -> sig2  pivot 64*h0*(j + 2)                                                ok
+T11_re[j+1] -> nr0   pivot -256*h0*j*(j - 1)*(j + 1)*(j + 2)*(a4 + h0**7 + 3*h0**5 + 3* ok  (row = pivot * nr0 alone: yes)
+R1    [j+2] -> sig3  pivot 64*h0*(j + 3)                                                ok
+T11_re[j+2] -> nr1   pivot -256*h0*j*(j + 1)*(j + 2)*(j + 3)*(a4 + h0**7 + 3*h0**5 + 3* ok
+R1    [j+3] -> sig4  pivot 64*h0*(j + 4)                                                ok
+T11_re[j+3] -> nr2   pivot -256*h0*(j + 1)*(j + 2)*(j + 3)*(j + 4)*(a4 + h0**7 + 3*h0** ok
+R1    [j+4] -> sig5  pivot 64*h0*(j + 5)                                                ok
+T11_re[j+4] -> nr3   pivot -256*h0*(j + 2)*(j + 3)*(j + 4)*(j + 5)*(a4 + h0**7 + 3*h0** ok
+R1    [j+5] -> sig6  pivot 64*h0*(j + 6)                                                ok
+T11_im[j+5] = ni0 * [-128*(j + 2)*(j + 3)*(j + 7)*(a4 + h0**7 + 3*h0**5 + 3*h0**3 + h0)**2]
+   = -2 g_M^2 (j+2)(j+M)(j+2M+1) ni0 with g_M = -8*(a4 + h0**7 + 3*h0**5 + 3*h0**3 + h0) : OK
+relations: sig1 = ni0 * [-(j + 2)/2] ; nr1 = ni0 * [h0]
+M = 3: ALL OK
+R1    [j-1] -> sig0  pivot 64*h0*j                                                      ok
+R1    [j+0] -> sig1  pivot 64*h0*(j + 1)                                                ok
+R1    [j+1] -> sig2  pivot 64*h0*(j + 2)                                                ok
+R1    [j+2] -> sig3  pivot 64*h0*(j + 3)                                                ok
+T11_re[j+2] -> nr0   pivot -320*h0*j*(j - 1)*(j + 1)*(j + 2)*(a5 + h0**9 + 4*h0**7 + 6* ok  (row = pivot * nr0 alone: yes)
+R1    [j+3] -> sig4  pivot 64*h0*(j + 4)                                                ok
+T11_re[j+3] -> nr1   pivot -320*h0*j*(j + 1)*(j + 2)*(j + 3)*(a5 + h0**9 + 4*h0**7 + 6* ok
+R1    [j+4] -> sig5  pivot 64*h0*(j + 5)                                                ok
+T11_re[j+4] -> nr2   pivot -320*h0*(j + 1)*(j + 2)*(j + 3)*(j + 4)*(a5 + h0**9 + 4*h0** ok
+R1    [j+5] -> sig6  pivot 64*h0*(j + 6)                                                ok
+T11_re[j+5] -> nr3   pivot -320*h0*(j + 2)*(j + 3)*(j + 4)*(j + 5)*(a5 + h0**9 + 4*h0** ok
+R1    [j+6] -> sig7  pivot 64*h0*(j + 7)                                                ok
+T11_re[j+6] -> nr4   pivot -320*h0*(j + 3)*(j + 4)*(j + 5)*(j + 6)*(a5 + h0**9 + 4*h0** ok
+R1    [j+7] -> sig8  pivot 64*h0*(j + 8)                                                ok
+T11_im[j+7] = ni0 * [-200*(j + 2)*(j + 4)*(j + 9)*(a5 + h0**9 + 4*h0**7 + 6*h0**5 + 4*h0**3 + h0)**2]
+   = -2 g_M^2 (j+2)(j+M)(j+2M+1) ni0 with g_M = -10*(a5 + h0**9 + 4*h0**7 + 6*h0**5 + 4*h0**3 + h0) : OK
+relations: sig1 = ni0 * [-(j + 2)/2] ; nr1 = ni0 * [h0]
+M = 4: ALL OK
+R1    [j-1] -> sig0  pivot 64*h0*j                                                      ok
+R1    [j+0] -> sig1  pivot 64*h0*(j + 1)                                                ok
+R1    [j+1] -> sig2  pivot 64*h0*(j + 2)                                                ok
+R1    [j+2] -> sig3  pivot 64*h0*(j + 3)                                                ok
+R1    [j+3] -> sig4  pivot 64*h0*(j + 4)                                                ok
+T11_re[j+3] -> nr0   pivot -384*h0*j*(j - 1)*(j + 1)*(j + 2)*(a6 + h0**11 + 5*h0**9 + 1 ok  (row = pivot * nr0 alone: yes)
+R1    [j+4] -> sig5  pivot 64*h0*(j + 5)                                                ok
+T11_re[j+4] -> nr1   pivot -384*h0*j*(j + 1)*(j + 2)*(j + 3)*(a6 + h0**11 + 5*h0**9 + 1 ok
+R1    [j+5] -> sig6  pivot 64*h0*(j + 6)                                                ok
+T11_re[j+5] -> nr2   pivot -384*h0*(j + 1)*(j + 2)*(j + 3)*(j + 4)*(a6 + h0**11 + 5*h0* ok
+R1    [j+6] -> sig7  pivot 64*h0*(j + 7)                                                ok
+T11_re[j+6] -> nr3   pivot -384*h0*(j + 2)*(j + 3)*(j + 4)*(j + 5)*(a6 + h0**11 + 5*h0* ok
+R1    [j+7] -> sig8  pivot 64*h0*(j + 8)                                                ok
+T11_re[j+7] -> nr4   pivot -384*h0*(j + 3)*(j + 4)*(j + 5)*(j + 6)*(a6 + h0**11 + 5*h0* ok
+R1    [j+8] -> sig9  pivot 64*h0*(j + 9)                                                ok
+T11_re[j+8] -> nr5   pivot -384*h0*(j + 4)*(j + 5)*(j + 6)*(j + 7)*(a6 + h0**11 + 5*h0* ok
+R1    [j+9] -> sig10 pivot 64*h0*(j + 10)                                               ok
+T11_im[j+9] = ni0 * [-288*(j + 2)*(j + 5)*(j + 11)*(a6 + h0**11 + 5*h0**9 + 10*h0**7 + 10*h0**5 + 5*h0**3 + h0)**2]
+   = -2 g_M^2 (j+2)(j+M)(j+2M+1) ni0 with g_M = -12*(a6 + h0**11 + 5*h0**9 + 10*h0**7 + 10*h0**5 + 5*h0**3 + h0) : OK
+relations: sig1 = ni0 * [-(j + 2)/2] ; nr1 = ni0 * [h0]
+M = 5: ALL OK
