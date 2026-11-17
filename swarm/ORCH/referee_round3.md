@@ -1678,3 +1678,12 @@ in outline", consistent with the M25 grade).
   6 <= L <= 8 (Krull against the count table): checked, sound. Review 2 caught a false row (symmetric vacuum fields
   versus Killing witnesses; L4 Lemma 3 needs dense field lines), fixed in the final version.
 - The guide's Table 5 (Sec. 6.4) is the single place to update when cluster results arrive.
+
+## Tool caveat: msolve drops numbers that are not the first factor of a monomial (17 Nov 10:30)
+
+Found by M35 and reproduced by the orchestrator with the workstation's msolve 0.11: `1-z*16*x-z*8*y, x-3, y-5` gives
+z = 1/8 instead of 1/88 (the factors 16 and 8 after `z*` are ignored); with the coefficients in front (`1-16*z*x-8*z*y`)
+the answer is 1/88. So every exporter must put the numeric coefficient first. Only M35's first `--guards` writer of
+`ax1.py` produced such terms (fixed in f6645c0 before any of its jobs ran). A scan for the pattern
+(variable, optional exponent, then `*digit`) found no affected input among the 482 `.ms` and 9 `.ms.xz` files in the
+repository and the 641 `.ms` files in the orchestrator's cluster directories, so no earlier result is affected.
