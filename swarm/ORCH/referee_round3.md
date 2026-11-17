@@ -1909,3 +1909,9 @@ Injected faults (a bilinear coefficient; a Phi-Jacobian column) are caught.
   float evidence at 8 real invariant stage-9 jets (C6, CLAIM). M32's Remark 2 ((AXG') replacing (AX)) now needs L >= 10.
 - Status: the brief's question is answered at stage 9, rigorously (real jets with strain, W != 0, non-symmetric second
   jet, elliptic ones included); clean certificate, independently reproduced. Stage 10 is numerical only.
+
+Addendum (17 Nov 13:20) to the msolve caveats: the 22 repository inputs in prime characteristic with a coefficient
+>= 2^31 (X13: 5, X30: 17) were rerun by the orchestrator as stored and with every coefficient reduced mod p (cores
+10-15, 15 min limit, 3 GB cap): 15 decided runs give identical outputs (all `[1]`), 6 time out in both forms (X30's
+`solve_generic`, `probe_z0` and `probe_generic_h` at both primes, `resume_z0_project120` at 65521; no stored decision
+rested on them as far as the referee notes record). No earlier result changes.
