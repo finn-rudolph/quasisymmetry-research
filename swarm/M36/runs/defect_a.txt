@@ -11,3 +11,8 @@ start 9: 13 points, rho_9 max 1.1e-14, rho_10 min 2.895e-04 median 4.929e-04 max
 start 10: 13 points, rho_9 max 3.8e-14, rho_10 min 2.233e-04 median 3.722e-04 max 5.308e-04  (W0 0.027..0.089) (473 s)
 start 11: 12 points, rho_9 max 3.7e-14, rho_10 min 1.601e-05 median 1.722e-04 max 2.191e-03  (W0 1.787..3.291) (540 s)
 start 12: 13 points, rho_9 max 2.4e-14, rho_10 min 1.982e-04 median 3.255e-04 max 8.649e-04  (W0 -0.534..0.100) (628 s)
+start 13: 5 points, rho_9 max 2.5e-14, rho_10 min 3.845e-05 median 4.386e-05 max 7.520e-05  (W0 -0.001..0.008) (736 s)
+start 14: 13 points, rho_9 max 1.8e-14, rho_10 min 2.340e-04 median 7.042e-04 max 2.018e-03  (W0 -2.666..-1.732) (778 s)
+start 15: 13 points, rho_9 max 1.2e-14, rho_10 min 1.269e-05 median 3.122e-05 max 9.715e-04  (W0 -1.933..-0.366) (838 s)
+start 16: 12 points, rho_9 max 9.1e-15, rho_10 min 4.745e-07 median 2.026e-06 max 8.675e-06  (W0 -0.213..0.158) (909 s)
+ALL: 197 points; rho_10: min 1.278e-14, 5% quantile 2.704e-14, median 2.615e-04

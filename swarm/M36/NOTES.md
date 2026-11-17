@@ -99,3 +99,14 @@ Sec. 2.4, 4, 5.2-5.6, 6). Nothing decided yet.
   20 equations in 22 variables, degrees 7..19, up to 28205 terms (`runs/t2_3_m1_red.ms`, 5 MB, not committed).
   The unknowns of levels 5-7 enter linearly with pivots that are polynomials in (P, u11, ...). Far beyond msolve at
   3 GB; not a sensible cluster job in this form.
+
+## 6. Certificate (11:15 workstation time)
+
+- `cert9.py`: Krawczyk test in ball arithmetic (python-flint arb, 400 bits) for the square system of theorem.md
+  Prop. 3 (624 row-basis equations incl. all Laplace rows, exact ranks over Z, + 56 Phi-conditions; 26 coefficients
+  frozen): PASSED (8 s): |G(z0)| <= 3.6e-60, ||I - Y DG(Z)|| <= 8.8e-7, |K(Z) - z0| <= 8.8e-47 < r = 1e-40.
+  So a real stage-9 jet with P = 0.4759.., u11 = -0.3824.., W(0) = -0.4566.. exists: theorem.md Theorem 4
+  (computer-assisted; uses guide Prop. 4.2 through Prop. 3). (AXG'_9) is false.
+- theorem.md written (Lemma 1, count, Prop. 3, Theorem 4, claims C1-C5, consequence for Theorem G).
+- Stage-10 search in chart W (`runs/s10W_seed11.txt`, in progress): limits are S(0) = 0 jets, k -> 0, stalls near
+  symmetric type; nothing with W0 != 0 and S != 0.

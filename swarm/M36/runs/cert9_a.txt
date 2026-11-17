@@ -1,0 +1,9 @@
+row bases: 624 equations (all Laplace rows included; exact ranks per level = #unknowns - (n+5); level 2: 13 - 5)
+float: |G| = 4.10e-13, DG is 680 x 706, singular values: s_680/s_1 = 6.8e-10, s_681/s_1 = 0.0e+00 (1 s)
+square block: cond 2.35e+09
+ball arithmetic: max |G(z0)| (scaled) <= [3.5154e-60 +/- 4.29e-65] (1 s)
+Krawczyk: ||I - Y DG(Z)||_inf <= [8.7538e-7 +/- 5.31e-13], max |K(Z) - z0| <= [8.7538e-47 +/- 1.21e-52], box radius 1.0e-40 (scaled units)
+KRAWCZYK TEST PASSED: a zero of G exists (and is unique) in the box (8 s)
+on the box: P = [0.47591516807751413616 +/- 2.81e-21], u11 = [-0.38238530036996645490 +/- 4.57e-21], T = [-0.050012875596333302545 +/- 1.06e-22], u12 = [0.16416953207585609847 +/- 2.78e-21], u21 = [0.010318663206126753755 +/- 1.29e-22]
+on the box: W(0) = -8 T + 8 chi_012 = [-0.45662662591809118371 +/- 1.51e-21], s2 = (u12 + u21)/2 = [0.087244097640991426114 +/- 5.01e-23]
+nonzero on the box: P True, u11 True, W0 True
