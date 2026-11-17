@@ -1,0 +1,3 @@
+complex engine: FD check of the Jacobian in real and imaginary directions (holomorphy): 2.0e-10; cond of chart: 3e+03
+start 0: maxit it 800 f 6.84e-08 grel 1e-02 (87 s) | a 0.781+1.491i G0 -3.760+4.045i W0 -20.2-1.57i |H| 5.57 |quadric| 8.23e-01 |p| 76266
+start 1: maxit it 800 f 9.26e-07 grel 2e-04 (68 s) | a 0.797-0.747i G0 -1.759+6.195i W0 -97.9+44.9i |H| 7.73 |quadric| 6.59e+00 |p| 1925033
