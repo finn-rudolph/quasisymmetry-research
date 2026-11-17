@@ -277,3 +277,14 @@ orchestrator stays on the workstation; state summary in `swarm/ORCH/HANDOFF.md`.
 | M26 | The stellarator-symmetric vacuum theorem written out in full (self-contained LaTeX, dependency graph, every proof complete or its gap stated) and audited with independent code (Claude, Fable) | write / audit | 16 Nov (cores 0-3), ended 16 Nov ~11:50: `swarm/M26/stellarator_vacuum.tex` (34 pp); Theorems A, B accepted as implications; correction: (S0) needed for Theorem B |
 | M27 | The finite statements (P_G), (U), (S), (R*) of the stellarator-symmetric vacuum case by structure, using M25's line ODE system (Claude, Fable) | prove | 16 Nov (cores 4-11), ended ~15:47: Lemma F + Theorem A: the elliptic-axis case needs only ONE pointwise statement (AX) at the axis crossing; (AX) partly mod p, rest on the cluster |
 | M28 | A new route for the general case far from symmetry (restriction to a curve, global identities on flux tori, exterior differential systems, special strata); long shot (Claude, Fable) | prove / construct | 16 Nov (cores 12-15), ended ~15:00: Newton form; Theorem Q (orbits on parallel planes / concentric spheres => axisymmetric); Theorem K2 (orbits of trigonometric degree <= 2 => axisymmetric); general case open |
+
+## Round 6: a human-readable guide (from 2026-11-16, evening)
+
+The owner asked for a clean, human-readable account of the problem and of the results, written for a reader strong in
+analysis, PDE and algebraic geometry who has read `refs/stellarators.tex`, with precise references wherever details
+are left out. One writer and one test reader who knows only what that reader knows (Fable, maximum effort).
+
+| ID | Topic | Aim | Start |
+|---|---|---|---|
+| M29 | The guide: problem, landscape, the stellarator-symmetric vacuum theorem as an argument, jets and the finite statements, open questions (`swarm/M29/guide.tex`) | write | 16 Nov (cores 0-3) |
+| M30 | Test reader: reads only the draft, `refs/` and `SEARCH_INSTRUCTIONS.md`; writes a question list, then reviews each draft | review | 16 Nov (cores 4-5) |
