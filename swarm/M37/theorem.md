@@ -49,7 +49,9 @@ On an axis put
      Re z = 0, velocity orthogonal to it. The half-turn about n acts by (z(l), z'(l)) -> (-conj z(-l), conj z'(-l)),
      the reflection b -> -b by z -> conj z, W -> -W.
  (vi) tau = (x' - d - |z|^2)/(2y). If d = omega^2 > 0 (elliptic), z_* := i omega sgn(y) and rho := dist_hyp(z, z_*),
-     then tau = x'/(2y) - sgn(y) omega cosh rho, and on a closed axis
+     then tau = x'/(2y) - sgn(y) omega cosh rho, i.e. **tau + s2 = -sgn(y) omega cosh rho**: the axial vorticity of the
+     witness ((curl u).t / 2 = tau + s2 by M32's Lemma 2 (a)) has a fixed sign on an elliptic axis and
+     |tau + s2| >= omega, with equality exactly where the cross-section is circular in the chart (z = z_*). On a closed axis
 
          oint tau dl = (1/2) A - sgn(y) omega oint cosh rho dl,
 
@@ -201,6 +203,16 @@ of the vector fields V_c, and through each of its points the three known velocit
 tangent vector. M36's component Y' is of this kind (its image V' is 3-dimensional and Y' -> V' is finite): it is a
 multivalued vector field on H^2 depending on c. The obstruction is the remaining pair: the acceleration (s1', s2')
 read from the 3-jet of y must equal the acceleration of the integral curve.
+
+T.4. (Iteration: the invariant core.) Let Y be a real-analytic submanifold of N_L(R) with T_y Y = T_y N_L (for
+instance the part of Y' seen numerically, modulo the 23 affine directions of levels 7-9, which do not move the 6-jet).
+Put C_1 := {y in Y : v(y) in pi_2(T_y Y)}. If the normal-form stage-L jets y(l) of an axis arc with strain lie in Y, then
+they lie in C_1 (Proposition T at every point of the arc: the arc belongs to an actual solution, so every jet
+extends), hence the curve y(l) is tangent to C_1 wherever C_1 is a manifold, and pi_2(y') = v(y). So with
+C_2 := {y in C_1 : v(y) in pi_2(T_y C_1)} the jets lie in C_2, and so on. On Y' (a 3-fold) C_1 is cut out by the two
+components of the acceleration defect: a curve; the lifted velocity preserves the invariant constant c = d^3/W^2
+(Lemma H), so C_2 is empty near any point of C_1 where c restricted to C_1 has non-zero derivative. All of this uses
+stage-L data only. (Numerical result for L = 9 at the end of this section.)
 
 Numerical evidence (CLAIM; `a4_tr.py`, `runs/a4_tr_seed2.txt`; float64, tangent spaces from M36's `jetlib.Solver.tangent`):
 at the 16 real stage-9 jets of Y' in M36's `runs/s9_seed2.npz` (nullity 26, pi_2 of the kernel of rank 3) the relative

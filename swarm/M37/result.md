@@ -1,6 +1,6 @@
 # M37 result: the pointwise statement of Theorem G, by structure
 
-Status (17 Nov 2026, 12:50): **(AXG'_L) is not proved for any L, and by M36 it is false at L = 9.** What this lane adds
+Status (17 Nov 2026, 11:45 machine time): **(AXG'_L) is not proved for any L, and by M36 it is false at L = 9.** What this lane adds
 is structure: (1) the exact invariant form of the second jet at an axis point (a tangent vector of the hyperbolic
 plane and two constants), with first integrals of all orders; (2) two necessary conditions, formulated at stage L
 alone, that every jet on an axis with strain must satisfy (Propositions T and F), and the finding that M36's new
@@ -23,9 +23,9 @@ Statements and proofs: `theorem.md`. Log: `NOTES.md`.
 
 | Statement | Result | Files |
 |---|---|---|
-| Proposition T on Y' | at the 16 real stage-9 jets of Y' (M36's `s9_seed2.npz`) the velocity of the second jet misses pi_2(ker J) = T V' by 11% to 98% of its length (noise 1e-8): none extends to stage 10. Agrees with M36's rho_10, by a scale-free test that uses stage-9 data only | `a4_tr.py`, `runs/a4_tr_seed2.txt` |
+| Proposition T on Y' | at 44 real stage-9 jets of Y' (the 16 of M36's `s9_seed2.npz`; 28 rebuilt from M36's samples, 17 of them elliptic) the velocity of the second jet misses pi_2(ker J) = T V' by 6% to 98% of its length (noise 1e-8): none extends to stage 10. Agrees with M36's rho_10, by a scale-free test that uses stage-9 data only | `a4_tr.py`, `b2_rebuild.py`, `runs/a4_tr_seed2.txt`, `runs/a4_tr_ell.txt` |
 | Proposition T on the invariant family | at 8 real invariant stage-9 jets (random real second jets of symmetric type, elliptic and hyperbolic) v is orthogonal to pi_2(ker J) to round-off: M32's (TR_9), which was exact mod p on rational slices, reproduced at real jets by an independent floating-point engine. At the 4 jets where Y' crosses P = u11 = 0: 41% to 88% | `runs/a4_tr_symtype.txt` |
-| Proposition F on Y' | the four lowest invariant first integrals (d, W_G, H_FF)/\|W\|^(2/3), H_GG have a differential of rank 3 on ker J at all 16 jets: the constants determine the 6-jet locally; no axis with strain through these jets | `a7_fi.py`, `runs/a7_fi_seed2.txt` |
+| Proposition F on Y' | the four lowest invariant first integrals (d, W_G, H_FF)/\|W\|^(2/3), H_GG have a differential of rank 3 on ker J at all 44 jets (third singular value 1e-6 .. 5e-3, noise 1e-9 .. 1e-6): the constants determine the 6-jet locally; no axis with strain through these jets | `a7_fi.py`, `runs/a7_fi_seed2.txt`, `runs/a7_fi_ell.txt` |
 | Ellipticity | M36's samples of Y' contain second jets with det Hess_perp psi > 0 (33 of 100 guarded samples; one whole random start): restricting to elliptic axes does not remove Y' | `a1_invariants.py`, `a2_look.py` |
 | Near-axis theory on jets | M23's second-order near-axis equation Q2 (Theorem 2 of M23: one ODE along the axis with three constants b20, b02, b11) holds on M36's certified elliptic real stage-9 jet: the constants fitted from Q2, DQ2, D^2 Q2 satisfy D^3 Q2 = 0 to 4e-13 (terms 2e2). Dictionary: eta^4 = y^2 kappa^4 / det Q, nu = y kappa^2. So the formal Boozer expansion (X28, M23), the Cartesian jets (M36) and the invariant series of this lane agree beyond first order | `a8_q2.py` |
 | (A\*) at stage 9 | A takes both signs on the 16 jets of Y' (7 positive, 9 negative): the strain-maximum condition does not by itself empty Y'; (A\*) matters from stage 10 on | `a6_check_A.py` |
@@ -68,6 +68,18 @@ Statements and proofs: `theorem.md`. Log: `NOTES.md`.
    one-dimensional search.
 4. With pressure: Lemma H and Lemma C carry over verbatim for the normalised field wherever (F, G) are coordinates on
    the orbit space near the axis; the conclusion of a Theorem G_p would only be "the axis is a circle".
+
+### The shape a proof could take (suggestion, not carried out)
+
+In the invariant variables the pointwise problem for a closed ELLIPTIC axis lives on (c; z, z') with c = d^3/W^2 > 0,
+z in H^2, z' != 0, cut by A = 0 (Theorem G\*): four parameters. The statement to prove is the emptiness of the real
+stage-10 (or the failure of the stage-9 criterion of Proposition F) over this set. It splits into a COMPACT part, where
+certified numerics is possible in principle (the stage-9 fibre over a base point (c, z) is finite and contains no
+invariant jet when Re z != 0; the tests of Propositions T, F and M36's rho_10 are linear algebra at stage-9 jets), and
+four ends where an analytic argument is needed: (i) z' -> 0 (small strain: local rigidity of the helical jets; M23's
+Lemma 4 is the third-order version at generic helices), (ii) z -> boundary of H^2 (W -> 0 in the normal form: the
+family with W = 0 and strain, where jets do extend; M36: rho_10 -> 0 there), (iii) |z'| -> infinity, (iv) c -> 0 and
+c -> infinity. The exact (mod p) alternative is the base-point slice of item 1.
 
 ## 5. Files (swarm/M37/)
 

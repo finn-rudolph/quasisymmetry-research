@@ -10,7 +10,7 @@ C := {a = 0} is a curve in Y'.  An axis arc with strain must therefore have its 
   2. follows C in both directions and prints at each point: the second jet, |a|, the angle between the lifted velocity
      and the tangent of C (in the 3-dimensional tangent space, metric of the second-jet space), M36's stage-10
      extension defect rho_10, and det Q, W0, |S|.
-usage: c1_trcurve.py jets.npz idx [nsteps=10] [h=0.05]"""
+usage: c1_trcurve.py jets.npz idx [nsteps=10] [h=0.05] [out.npz: the points found on C]"""
 import sys, time
 sys.path.insert(0, 'swarm/M36')
 import numpy as np
@@ -116,6 +116,8 @@ if not ok:
     raise SystemExit
 Jm = jac_a(X, d)
 tc0 = report('  C  0:', X, d, Jm)
+saved = [X.copy()]
+outnpz = sys.argv[5] if len(sys.argv) > 5 else ''
 for sgn in (+1, -1):
     Y, dY, tc = X.copy(), d, sgn * tc0
     for k in range(1, nsteps + 1):
@@ -130,4 +132,7 @@ for sgn in (+1, -1):
         if (dn['PE'] @ tc_new) @ tprev < 0:
             tc_new = -tc_new
         Y, dY, tc = Yn, dn, tc_new
+        saved.append(Yn.copy())
+if outnpz:
+    np.savez_compressed(outnpz, X=np.array(saved))
 print('done (%.0f s)' % (time.time() - t0))

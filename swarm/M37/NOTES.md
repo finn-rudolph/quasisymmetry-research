@@ -1,6 +1,6 @@
 # M37 NOTES
 
-**Status (17 Nov 13:40):** result.md + theorem.md written (first complete version); near-axis cross-check added. started 10:25. Reading done (guide 2.4, 4, 5, 6.5; M32 result/theorem/NOTES + referee; M28 Sec. 1;
+**Status (17 Nov 11:42, machine time = bulletin time):** result.md + theorem.md written (first complete version); near-axis cross-check added. started 10:25. Reading done (guide 2.4, 4, 5, 6.5; M32 result/theorem/NOTES + referee; M28 Sec. 1;
 M23 result/theorem; M20 result/theorem; M36 NOTES + tools). M36 has shown (numerically, 70 digits) that (AXG'_9) is FALSE
 over R (component Y'), so the target is L >= 10 and the structure of the exceptional sets. Nothing proved yet.
 
@@ -46,34 +46,36 @@ over R (component Y'), so the target is L >= 10 and the structure of the excepti
 
 ## 3. Log
 
-- 11:20 `tps.py` (truncated power series in x,y,z), `axis.py` (invariants of a jet along the field line through the base
+(Times are machine time, as on the bulletin; an earlier version of these notes had them up to two hours ahead.)
+
+- 11:01 `tps.py` (truncated power series in x,y,z), `axis.py` (invariants of a jet along the field line through the base
   point; D = t.grad = arclength derivative), `a3_check_axis.py`: on M36's real stage-9 jet (runs/real_jet9_a.json,
   float64) item 1 holds to round-off: D^k F, D^k W, D^k det Q = 0 for k = 1, 2, 3 (<= 1e-14); kappa' + kappa s1,
   x' + 2 s2 y, y' - 2 s1 y (z = x + i y) vanish with their first D-derivative (<= 2e-15); W = -4 kappa^2 (T - tau),
   det Q (computed from grad psi = B x u) = -(T-tau)(T+tau+2 s2) - (P+s1)^2. This jet is HYPERBOLIC (det Q = -0.0042).
-- 11:35 `a5_integrals.py` (Lemma C, item 2): on M36's real stage-9 jet the (F,G)-derivatives of H = B.grad G and W
+- 11:08 `a5_integrals.py` (Lemma C, item 2): on M36's real stage-9 jet the (F,G)-derivatives of H = B.grad G and W
   on the axis, W_F, W_G, H_F, H_FF, H_FG, H_GG (computed by decomposing grad W, grad H in (grad F, grad G)), are constant
   along the axis (D, D^2 <= 4e-13), H_G = 0, H_F = -det Hess_perp psi, harmonicity -G W_F + W H_G - H W_G = 0 (5e-14).
-- 11:50 `a4_tr.py` (generalised (TR) at second-jet level, `runs/a4_tr_seed2.txt`): at all 16 real jets of Y' in M36's
+- 11:14 `a4_tr.py` (generalised (TR) at second-jet level, `runs/a4_tr_seed2.txt`): at all 16 real jets of Y' in M36's
   s9_seed2.npz the velocity v = D~(second jet) (from the 3-jet) is NOT in pi_2(ker J) = T_q V': relative distance
   0.11 .. 0.98 (noise 1e-8). Reading: over each (c, z) (c = dilation-invariant constant, z in H^2) Y' has finitely
   many velocities z', i.e. Y' is a multivalued VECTOR FIELD on H^2 depending on c; the three velocity components fixed
   by the axis lemma single out the tangent vector of V' along its integral curve, and the jet's own (D~s1, D~s2)
   differs from it by O(1) ("acceleration defect"). So none of the 16 extends to stage 10 (agrees with M36's rho_10,
   by an independent and scale-free criterion that uses stage-9 data only).
-- 12:15 `theorem.md` written: Lemma H (invariant form of the axis lemma; Mercier formula as hyperbolic area), Lemma C
+- 11:20 `theorem.md` written: Lemma H (invariant form of the axis lemma; Mercier formula as hyperbolic area), Lemma C
   (first integrals of all orders; the regular chart (F,G,chi); naive count n+2 functions / 2n+1 conditions per order =
   P2's balance +1,-1,-4,-8), Proposition T (generalised (TR): v(y) in pi_2(T_y N_L), with proof), Theorem G* (closed
   axis: (A*_L) = no real jet with strain and A := 2 S:d_zS + 2 s1 S:S = 0 suffices). `a6_check_A.py`: formula for A
   agrees with the series computation on 17 jets; A has both signs on Y' (7 +, 9 -), so (A*_9) is presumably false too
   (zero set of A on Y' is a real surface) and matters only from stage 10 on.
-- 12:40 `a7_fi.py` (Proposition F, theorem.md Sec. 3a; `runs/a7_fi_seed2.txt`): on the 16 jets of Y' the four lowest
+- 11:24 `a7_fi.py` (Proposition F, theorem.md Sec. 3a; `runs/a7_fi_seed2.txt`): on the 16 jets of Y' the four lowest
   dilation-invariant first integrals (d, W_G, H_FF)/|W|^(2/3), H_GG have a differential of rank 3 on ker J: they
   determine the 6-jet locally, so no axis with strain passes through these jets (stage-9 data only; no stage 10).
   `a4_tr.py` on M36's symtype.npz (`runs/a4_tr_symtype.txt`): at 8 real invariant stage-9 jets v is orthogonal to
   pi_2(ker J) (relative distance 1.000) = M32's (TR_9) reproduced in float by an independent engine (elliptic and
   hyperbolic second jets); at the 4 jets of Y' over symmetric-type second jets: 0.41 .. 0.88.
-- 12:55 `result.md` written. Suggestion to M36 / ORCH (result.md Sec. 4, item 1): slice by the BASE point
+- 11:28 `result.md` written. Suggestion to M36 / ORCH (result.md Sec. 4, item 1): slice by the BASE point
   (x, y, t) = (P + u11, T + u12, T + u21), x != 0, with the velocity (u11, T) free: no invariant jet lies over it.
 
 ## 4. Next (if the session continues)
@@ -83,19 +85,27 @@ over R (component Y'), so the target is L >= 10 and the structure of the excepti
    (nu = sqrt(det Q), eta from W): would tie the jet engines to the near-axis engine beyond first order.
 3. Certified (interval) version of Proposition T / F at M36's certified jet.
 
-- 13:10 `a8_q2.py`: M23's second-order near-axis equation Q2 (M23 theorem.md Thm 2, 44 terms, three constants
+- 11:32 `a8_q2.py`: M23's second-order near-axis equation Q2 (M23 theorem.md Thm 2, 44 terms, three constants
   b20, b02, b11) holds on M36's certified ELLIPTIC real stage-9 jet (`real_jet9_ell.json`): dictionary eta^4 =
   y^2 kappa^4 / d, nu = y kappa^2 (constant along the axis to 1e-16), P, T as in M32; solving D^k Q2 = 0, k = 0, 1, 2,
   for the constants gives (b20, b02, b11) = (1.84825, 1.65728, 0.02762) and the k = 3 equation then holds to 4e-13
   (terms of size 2e2). Three independent engines agree at second near-axis order (X28/M23 Boozer recurrence, M36's
   Cartesian jets, this lane's invariant series). Level bookkeeping: z, z' are level 2, z^(k) level k+1 for k >= 2... Q2
   (contains z''') is one of the three level-5 conditions; near-axis level n <-> Cartesian level n + 3.
-- 13:25 Lemma H (vii) added and checked (`a9_check_vii.py`, both certified jets, 1e-15):
+- 11:38 Lemma H (vii) added and checked (`a9_check_vii.py`, both certified jets, 1e-15):
   P + iT = i (z' - z^2 - d)/(2y), i.e. z' = R_d(z) + 2y(T - iP): shear of the field lines = strain + rotation of the
   cross-section by the reduced flow (u = (B - V)/F). Zero quadrupole <=> uniform rotation of z about z_*.
   Corollary F' (first-integral form of Theorem G) added to theorem.md.
-- 13:40 M36 has ended (13:05). `b2_rebuild.py`: 28 further real stage-9 jets of Y' (rebuilt from M36's elliptic samples;
+- 11:41 M36 has ended. `b2_rebuild.py`: 28 further real stage-9 jets of Y' (rebuilt from M36's elliptic samples;
   the Gauss-Newton completion moves them: 17 elliptic, 11 hyperbolic), `runs/ell_jets.npz`. Proposition T on them
   (`runs/a4_tr_ell.txt`): relative distance of v from pi_2(ker J) between 0.064 and 0.785: none tangent.
   Running: Proposition F on the same jets; then `c1_trcurve.py` (the curve C = {acceleration defect = 0} in Y' and the
   angle between the velocity and C along it: second step of the invariant-core iteration, stage-9 data only).
+- 11:50 Proposition F on the 28 rebuilt jets (`runs/a7_fi_ell.txt`): rank 3 everywhere (third singular value
+  2e-6 .. 1e-3, fourth = finite-difference noise 3e-9 .. 1e-7; the column 'rank' of the script counts the noise at
+  badly scaled points). M36 ran my base-point slice numerically before ending (M36/e8_base.py): 3 more real jets
+  with strain over the base point of its certified jet, none extends.
+  Remark (hand): tau + s2 = -sgn(y) omega cosh(rho) on an elliptic axis (rho = hyperbolic distance of z from z_*):
+  the axial vorticity of the witness never vanishes, |tau + s2| >= omega. (From Lemma H (vi) and x' = -2 s2 y.)
+  CAUTION for whoever continues: `pgrep -f name` in a waiting loop matches the loop's own command line; use
+  run_in_background instead.
