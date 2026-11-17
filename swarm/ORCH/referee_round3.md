@@ -1803,3 +1803,57 @@ Read in full: theorem.md, result.md, NOTES.md; M26 Lemmas 10, 17, 21, 23, 25, 28
   <= 5) the degenerate-axis theorem now rests on ONE pointwise statement, like the elliptic one; that statement is a CLAIM
   (mod p on slices, one exact slice of part (i)). Orders >= 6, h(x0) = 0 with M >= 2, and g = 0 identically still need M26's
   statements.
+
+## M31 (Claude, Fable; the finite statement (AX) exactly over Q), ended 17 Nov ~11:00
+
+Rerun here on a scratch worktree of HEAD (cores 0-5; Python under ulimit -v 3 GB; Singular and msolve outside it under an
+RSS watchdog). `verify_iib.sh` step by step without `swarm/sw`: the three raw dumps regenerated (byte-identical to `cert/`),
+python-flint and Singular checkers on A, B, C, D2: all VERIFIED, claims as in the table; every Singular script rerun with
+full output (no error line); fault injection (one multiplier term in B, one claim in C): both checkers reject. Certificates
+regenerated from scratch with `iib_cert.py`: B, C, D2 byte-identical; A differs (d^3 instead of d^4, 6.8 MB, 97 s) and
+passes both checkers. Exporter: `cmp_m27.py` on the (ii-b) dump at 65521 and 32009 (per-stage spans equal at 3 random
+(h0, g0) each; ranks 1, 2, 8, 8, 18), ideal comparison at (3, 5) and (0, 5); `cmp_self.py` at (7/3, -5/2); `check_dict.py`
+seeds 3, 11 (ALL OK). New checks: the special exports of charts C (h0 = 0) and D2 (g0 = -16 h0) against the symbolic export
+specialised (cumulative spans and reduced GBs identical at 3 random values mod 65521); part (i) at (3, 5, 7), stage 9: qexp's
+and M27's reduced GBs identical (17 MB). Slices of (i) at fresh (5/3, -7/2, 2/5), (-3/4, 9, -5/3): stage 9 degree 536,
+stage 10 [1] mod 65521 and msolve char 0 (and the raw stage-10 system of the first, unreduced, char 0: [1]); (2, 7, 2) on
+h0 = s0: 535; (ii-a) at (5/3, -7/2): 338 / linear ideal; (i) at (0, -5/3, 7/2): [1] at stage 9. Job-LD system: [1] mod p
+and char 0. msolve defect on toy inputs. Read in full: theorem.md, result.md, NOTES.md, cluster/README.md, and the scripts
+qexp, slp, slp_verify, slp2singular, iib_cert, cmp_m27, cmp_self, check_dict, slices, lineD_gen / verify / gcd.
+
+- **Theorem 1 ((AX)(ii-b) at stage 9, all complex (h0, g0) with g0 (16 h0 + g0) != 0: s0 = n_2 = 0 => s_1 = n_3 = 0):
+  ACCEPTED (exact over Q, relative to qexp.py and M25's line system).** Charts A, B (GEN d; guards g, h, 16h + g) and C
+  (h0 = 0 export; guard g) cover the set; the GUARD / GEN lines in the files are exactly those of the table; claims are
+  unit x target. Cosmetic: B has 221 steps, not 210 (theorem.md:113); committed A has d^4, a fresh run d^3 (l. 112, 143).
+- **Theorem 1' (g0 = -16 h0, h0 != 0: s_1 = 0 => n_3 = 0, stage 9): ACCEPTED** (same footing; GEN s1, guard h0).
+- **Fact E (c-jets solved with pivots rational x g0 only; an equivalence for g0 != 0): accepted in outline.** "stops if one
+  is missing" (theorem.md:44) is inaccurate: qexp.py:362-366 keeps an unsolved jet as pending; harmless here (every stage
+  logs "pending []", no dump contains a c-jet).
+- **Exporter cross-check (Sec. 1.3): adequate evidence, CLAIM level.** The discriminating test is the per-stage span
+  equality at random parameters mod two primes; the numeric (ii-b) ideal comparisons compare a linear ideal (117
+  characters) and would miss most errors. It compares two implementations of the same M25 system (c_3, (E0), Lemma 1),
+  not the derivation. The lane did not compare the special exports of charts C, D2, nor part (i) (runs/cmp_i_357_L9.txt
+  ends at MISMATCH): done here, all agree. check_dict.py: accepted (exact identities on random data, x-orders 0..2).
+- **Sec. 4.2 (s_1 = 0 on the line at stage 10): CLAIM** (reproduced). Error in theorem.md:173-175 ("the stage <= 9 part
+  alone is not the unit ideal ... so over each h0 the non-symmetric stage-9 jets with s_1 != 0 form a finite set"): in
+  the stage-10 reduction a_5, a_6 are eliminated with stage-10 pivots, which relabels a fourth stage-9 polynomial, so
+  E1, E2, F3 are not the stage-9 system. From the stage-9 dump alone four polynomials remain (18, 37, 57, 96 terms); with
+  s1 h0 inverted their GB mod 65521 and 32009 is in shape position: h0 is a root of an even polynomial of degree 248.
+  So stage 9 already forces s_1 = 0 on the line except at <= 248 values of h0 (mod p); at h0 = 1, 3/5 the stage-9 ideal
+  is exactly the linear ideal (s_1..s_5, n_3..n_6) (Singular std over Q, 4 min each; msolve char 0). Remark (b) (l. 156)
+  and M27's "(1, -16) is decided at stage 10" hold only in that sense. Job LD remains the right route.
+- **Job LD would not yet give a LEMMA**: `lineD_verify.py` checks sum c_i f_i = D for the five polynomials of
+  `lineD_system.json` only; their derivation from the raw stage-10 conditions (`lineD_gen.py:24-36`, pivots h0^i s1^j)
+  is asserted (cluster/README.md:33), not certified. An SLP of that reduction, checked by both checkers, must go with it.
+- Sec. 3 item 6 ((h, 16 a2 - 9 g)): CLAIM (Singular std; not rerun, not used).
+- **(i), (ii-a) on slices (150 / 79 points; stage-9 covers of degree 536 / 338, drops on four planes; [1] / linear ideal
+  at stage 10; h0 = 0 decided at stage 9): CLAIM**, reproduced at fresh points. Galois orbit, 55 real points, HC (396 of
+  535), properness tests, mixed volume 628, eliminated core vs M25's variables: reported, not rerun. Sec. 6's logic is right.
+- **msolve defect: ACCEPTED (reproduced), corrected**: the coefficient truncated is the FIRST one written, leading or not
+  (`4294967301*x*y+3*x^2+5` wrong, `7*x*y+4294967301*x^2+5` right); threshold 2^31 (2^31 - 1 is read correctly); char 0
+  unaffected. theorem.md:238 and result.md:41 say "leading". The rule (reduce mod p before writing) is unchanged.
+- Checker robustness: Singular reading stdin continues after an error (tested: `VERIFIED` printed after an undefined
+  name), and slp2singular.py:80 shows only the last 8 lines, so its verdict needs the full output checked (done: clean).
+- Status: (AX)(ii-b) is exact over Q for all complex (h0, g0) with g0 (16 h0 + g0) != 0 at stage 9, on M27 Theorem A's
+  footing (qexp cross-checked mod p; M25 in outline). On the line only s_1 = 0 is missing (CLAIM at stage 10; mod p
+  already at stage 9 off <= 248 values of h0). (i) and (ii-a): slices only.

@@ -133,7 +133,8 @@ Cluster facts:
   `gen_then_solve.sbatch`, `singular_cert.sbatch`, `x34_gcd.py`, others. Conda env `qs`, msolve builds in `~/opt`.
 - Partitions: mit_normal (96 cores / 386G / 12 h per user, not preempted), mit_preemptable (1024 cores / 4T per user,
   48 h, preempted jobs restart from scratch). Exclude node1305.
-- msolve: no parentheses; reduce coefficients mod p (>= 2^63 misread); every numeric coefficient must be the FIRST
+- msolve: no parentheses; reduce coefficients mod p (the first-written coefficient of a polynomial >= 2^31 is truncated
+  mod p and gave a wrong `[1]`, found by M31; >= 2^63 misread anywhere); every numeric coefficient must be the FIRST
   factor of its monomial (`z*16*x` is silently read as `z*x`; found by M35, 17 Nov; all 482 repo and 641 cluster inputs scanned clean); char-0 mode is evidence, not a certificate;
   never under `ulimit -v`; `-m <pairs>` caps the pairs per F4 matrix (same basis, less memory per round; a `[1]` with
   `-m` is as sound as without, checked in msolve's source). Without a cap, exact runs were OOM-killed at 380G in
