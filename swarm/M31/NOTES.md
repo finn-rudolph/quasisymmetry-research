@@ -31,3 +31,13 @@ found (below), proof tree A/B/C/D identified; certificates not yet written. Noth
   Proof tree for (ii-b): A generic chart g h (16h+g) d != 0; B the conic d = 0; C h = 0 (elimination is linear, nothing
   left: trivial); D the line 16h + g = 0 (needs stage 10; 26 conditions <= 284 terms in (h, a2..a6, s1, n) after linear
   elimination, `runs/iib_A_L10_elim.pkl`).
+- 09:20 Certificate machinery: `slp.py` (generator: straight-line derivations e_k = (sum m_j e_j)/guards from the raw
+  conditions, pseudo-substitution with bookkeeping), `slp_verify.py` (independent python-flint checker: exact
+  multiplication, exact division checked by multiplying back, divisors must be products of declared guards, claims
+  compared), `iib_cert.py` (charts). VERIFIED so far: chart C (h0 = 0: s1 = nr3 = ni3 = 0; guards g0) and chart B (conic
+  d = 0: g^3 h^3 (16h+g)^3 nr3 in I + (d), (16h+g) s1 in I, ni3 in I_loc + (d); final step from Singular liftstd with
+  Rabinowitsch on the 11 cofactors, multipliers <= 826 terms). Chart A: Bezout d^N = sum u_j Q_j has 16000-digit
+  coefficients (multiplicity 4 at the six points): looking for a lighter final step (Rabinowitsch on the cofactors
+  without the guard d: covers A and B at once).
+- 09:25 Singular std over Q on the RAW chart-A system (20 variables): no answer in 300 s; on the reduced line-D system
+  (26 conditions, 9 variables, target s1): no answer in 600 s.
