@@ -83,6 +83,9 @@ Neither is found. The orchestrator:
 | M27 | ENDED 16 Nov ~15:47, refereed: Lemma F + Theorem A: elliptic-axis case needs only (AX) at the axis crossing; (AX) jobs AXP2, AXP1, M25 AX and guard loci on the cluster | 4-11 | `swarm/M27/result.md` |
 | M28 | ENDED 16 Nov ~15:00, refereed: Newton form; Theorem Q (orbits in parallel planes / on concentric spheres => axisymmetric); Theorem K2 (trigonometric degree <= 2 => axisymmetric); general case open | 12-15 | `swarm/M28/result.md` |
 
+| M29 | Round 6, from 16 Nov ~19:00: human-readable guide for the owner (`swarm/M29/guide.tex`); returns after DRAFT 1 | 0-3 | `swarm/M29/MISSION.md` |
+| M30 | Round 6: test reader (reads only the draft, `refs/`, `SEARCH_INSTRUCTIONS.md`); questions.md, then review_<n>.md per draft; orchestrator commits its files | 4-5 | `swarm/M30/MISSION.md` |
+
 Cores 16-19 are free (orchestrator reruns: `taskset -c 16-19`). Memory: ~7 GB free; lanes capped at 2-3 GB.
 When a lane ends: referee it (section 1), report section "Round 5" in `reports/quasisymmetry.tex` (new section after
 `sec:round4`; not yet written), roster line in `swarm/README.md` (Round 5 table), tell the user.
