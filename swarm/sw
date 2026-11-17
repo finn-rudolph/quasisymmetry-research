@@ -115,7 +115,7 @@ do_run() {
     M11|M16|M20|M23|M24|M25) cores=16-19 ;; M21|M22) cores=12-15 ;;
     M26) cores=0-3 ;; M27) cores=4-11 ;; M28) cores=12-15 ;;
     M29) cores=0-3 ;; M30) cores=4-5 ;;
-    M31) cores=0-5 ;; M32|M36) cores=6-9 ;; M34|M37) cores=10-12 ;; M35) cores=13-15 ;;
+    M31) cores=0-5 ;; M32|M36|M38) cores=6-9 ;; M34|M37) cores=10-12 ;; M35) cores=13-15 ;;
     ORCH) cores=16,17 ;;
     # Codex lanes: the launcher writes the core block into swarm/.state/<ID>.cores
     X*) cores=$(cat "$STATE/$id.cores" 2>/dev/null || echo 16,17) ;;
