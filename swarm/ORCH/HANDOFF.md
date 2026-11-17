@@ -70,6 +70,9 @@ orchestrator:
 M31 (AX) exactly over Q + homotopy-continuation map (cores 0-5), M32 (AX)(i)/(ii-a) by structure (6-9), M34 Lemma F at a
 W = 0 crossing (10-12), M35 pressure line system + its Lemma F (13-15). Referee each when it ends (Opus xhigh, fresh
 context). Before 17 Nov: none running.
+17 Nov ~10:15: M32 ended (referee running); M36 launched in its place (general vacuum case: components of M32's
+stage-9 axis-type variety; cores 6-9). M35 PAUSED until its cluster jobs (29430051-58) report; resume it with the results.
+Lane cluster jobs queued during maintenance: M34 29430035-40, M32 29430041-49, M35 29430051-58 (JOBS.md).
 Planned (agreed with the user 17 Nov 08:10, amended 08:20): launch a dedicated algebraic-geometry lane M36 only
 AFTER one of the four lanes has ended (4-lane cap), using M31's / M32's findings so far, with ONE concrete question neither lane covers (normal cone of the (AX) variety along the
 symmetric component, tropical weights / contracting C*-action, components of the stage-9 variety at an axis-type point,
