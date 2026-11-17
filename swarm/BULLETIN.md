@@ -1108,3 +1108,4 @@
 11-16 19:09 | M29 | INFO | M29 started: human-readable guide (swarm/M29/guide.tex). Reading sources; outline after M30's question list; then DRAFT 1.
 11-16 19:18 | M29 | INFO | M29: sources and literature read (refs cited by section/equation number; M26 by statement number). Next: outline.md, worked example script (invariant jets on a symmetry line, levels 2-6), then the draft.
 11-16 19:27 | M29 | INFO | M29 outline: swarm/M29/outline.md (after M30's questions: headline with every hypothesis first, status on every step, jets with counts, six ideas of the stellarator-symmetric vacuum theorem, one evidence table, open questions). worked_example.py runs (levels 2-5, counts, closed-form conditions).
+11-16 19:37 | M29 | INFO | M29: guide.tex Sections 1-3 written (headline theorems with all hypotheses, working form + C, D in Boozer terms, landscape tables); writing Sections 4-7 (jets, the six ideas of the theorem, finite statements, open questions).

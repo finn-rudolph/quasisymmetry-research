@@ -1,6 +1,6 @@
 # M29 notes (the human-readable guide)
 
-**Status (16 Nov, 19:55):** outline fixed (`outline.md`, after M30's `questions.md`); `worked_example.py` runs; writing `guide.tex`.
+**Status (16 Nov, 20:15):** writing `guide.tex`: front matter and Sections 1-3 written (not yet compiled); next Section 4 (jets), 5 (theorem), 6 (finite statements), 7 (open), appendices.
 
 ## Plan
 
