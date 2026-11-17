@@ -1,176 +1,190 @@
-# Orchestrator state and handoff (16 Nov 2026, ~10:00 workstation time)
+# Orchestrator state and handoff (16 Nov 2026, ~23:30 workstation time)
 
 Written by the workstation orchestrator (Claude Code, Opus 5.5) for a fresh orchestrator session on the same
-workstation (`/home/<user>/Code/mhd`, branch `swarm`). Start here, then read, in this order: `SEARCH_INSTRUCTIONS.md`
-(the goal), `swarm/README.md` (protocol, roster, `swarm/sw`; newest section "Round 5"), the last ~300 lines of
-`swarm/ORCH/referee_round3.md` (referee notes, newest at the end), `swarm/ORCH/cluster/JOBS.md` (every cluster job),
-sections `sec:round3` and `sec:round4` of `reports/quasisymmetry.tex`. The orchestrator's memory files
-(`qs-swarm-resume.md`, `cluster-access.md`) hold the history and the lanes' resume IDs.
+workstation (`/home/<user>/Code/mhd`, branch `swarm`). Start here. Then read, in this order:
+1. `reports/guide.tex` (PDF: `latexmk -pdf` in `reports/`; 31 pp): the readable account of the problem, of every
+   result with its status, of jets and the finite statements, and of the open questions (Sec. 7). It replaces the
+   long research-state summaries that used to be in this note.
+2. `SEARCH_INSTRUCTIONS.md` (the goal), `swarm/README.md` (protocol, roster, `swarm/sw`; newest sections "Round 5",
+   "Round 6").
+3. The last ~200 lines of `swarm/ORCH/referee_round3.md` (referee notes, newest at the end) and the last ~30 rows of
+   `swarm/ORCH/cluster/JOBS.md` (every cluster job).
+The orchestrator's memory files (`qs-swarm-resume.md`, `cluster-access.md`) hold the history and resume IDs.
 
 ## 0. First steps in a fresh session
 
-1. `git log --oneline -15` and `tail -30 swarm/BULLETIN.md`: what the lanes did since this note.
-2. Lanes M26, M27, M28 (section 4): finished iff `swarm/<ID>/result.md` exists and a final bulletin line says so;
-   `swarm/sw status` shows each lane's last line; each `NOTES.md` has a status line and RESUME HERE. They were launched
-   by the previous session, so their completion notices may not reach a new one: check the files.
-3. Cluster: `timeout 60 ssh -o BatchMode=yes engaging 'squeue --me'`. If it fails with "Permission denied
-   (publickey,keyboard-interactive)", the user's SSH master connection has lapsed: ask the user to run
-   `ssh engaging true` in their own terminal (Duo) and wait. Then sweep finished jobs:
-   `sacct -S <time of the last JOBS.md entry> -X -n -o JobID,JobName%42,State,Elapsed,End | grep -v " K1-"`.
-4. Start the watcher (section 6) as a background task.
-5. Glance at K1 (section 7).
+1. `git log --oneline -15` and `tail -20 swarm/BULLETIN.md`. No lanes are running (all ended and refereed).
+2. Cluster: `timeout 60 ssh -o BatchMode=yes engaging 'squeue --me'`. At 23:25 on 16 Nov the SSH master connection had
+   lapsed ("Permission denied (publickey,keyboard-interactive)"): ask the user to run `ssh engaging true` in their own
+   terminal (Duo) and wait. Then sweep everything that finished since the last JOBS.md row (16 Nov 22:37):
+   `sacct -S 2026-11-16T22:30 -X -n -o JobID,JobName%42,State,Elapsed,End | grep -v " K1-"`, log each outcome.
+3. Start the watcher (section 6) as a background task. No old watcher is running.
+4. Glance at K1 (section 7).
 
 ## 1. The role
 
-The goal (SEARCH_INSTRUCTIONS.md): an exact magnetohydrostatic equilibrium on a solid torus, quasisymmetric, nested
-toroidal flux surfaces, |B| not constant on them, no continuous Euclidean symmetry; or a proof that none exists.
-Neither is found. The orchestrator:
-- launches lanes on open problems (brief `swarm/<ID>/MISSION.md`, written and committed by the orchestrator),
+The goal: an exact magnetohydrostatic equilibrium on a solid torus, quasisymmetric, nested toroidal flux surfaces, |B|
+not constant on them, no continuous Euclidean symmetry; or a proof that none exists. Neither is found. The user's aim
+(16 Nov): "not to forcefully prove some rigorous statement, but to understand the structure of the problem". The
+orchestrator:
+- launches lanes on open problems (brief `swarm/<ID>/MISSION.md`, written and committed by the orchestrator; register
+  new IDs and cores in `swarm/sw`),
 - runs the lanes' heavy computations on the MIT Engaging cluster when they post `ASK` lines; logs every job in
-  `swarm/ORCH/cluster/JOBS.md`; posts results as `ORCH` bulletin lines (`swarm/sw post ORCH <TAG> "<line>"`, then
-  commit `swarm/BULLETIN.md`),
-- referees every lane when it ends: rerun its key scripts on a scratch copy, read the proofs, grade each result
-  ACCEPTED / accepted in outline / CLAIM (exact mod p, numerics) / rejected; append a section to
-  `swarm/ORCH/referee_round3.md`,
-- merges refereed results into `reports/quasisymmetry.tex` (compile with `latexmk -pdf` in `reports/`), updates the
-  roster in `swarm/README.md`, commits with explicit paths, pushes,
-- reports to the user in short plain messages: what was proved, at which level, what is open.
+  `swarm/ORCH/cluster/JOBS.md`; posts results as `ORCH` bulletin lines,
+- referees every lane when it ends (rerun key scripts on a scratch copy, read the proofs, grade ACCEPTED / accepted in
+  outline / CLAIM / rejected; section in `swarm/ORCH/referee_round3.md`),
+- merges results into `reports/quasisymmetry.tex` AND the guide's evidence table (`reports/guide.tex`, Sec. 6.4,
+  Table 5, the single place for the state of the finite statements; `reports/guide.tex` is the master copy,
+  `swarm/M29/guide.tex` is the lane's frozen final), updates the roster in `swarm/README.md`, commits, pushes,
+- reports to the user in short plain messages.
 
 ## 2. The user's standing rules
 
-- "if agents come to an end, it is fine, don't restart them": a lane that ends is refereed, not relaunched. A lane cut
-  off by an API error, a usage limit or a session change (not finished) may be resumed (SendMessage with its resume
-  ID, or a fresh lane from its NOTES.md RESUME HERE); ask the user if unsure.
-- "let's not do the zero-parallel-current step": the J . B = 0 step left open by C2 and C6 (a shell of flux surfaces,
-  NLS-type equation on each surface) is not pursued.
-- Claude lanes: no cap any more (user, 16 Nov: "we can drop the rule of at most 3 claude lanes"); model fable, effort
-  max. New lanes on the user's request or when a lane ends and a clear next step exists (propose first if unsure).
-- Codex lanes (`swarm/ORCH/codex_lane.sh`, `CODEX_MODEL=gpt-6-astra CODEX_EFFORT=ultra`) use the user's
-  ChatGPT-logged-in `codex` CLI on this workstation; Codex usage was last reset 15 Nov.
-- "you have my permission to always push when necessary." Push `swarm` whenever useful.
-- Cluster: "you can just let agents run on the cluster yourself when they need more memory ... You can also start new
-  agents there". The orchestrator stays on the workstation (16 Nov: a move to the cluster was called off because of
-  the maintenance window).
-- Privacy: never commit cluster usernames, home paths, e-mail addresses or other personal data (strip them from any
-  committed output); never send the user's details to outside services.
-- Commit trailer `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>` (your own model name); `swarm/sw` adds the
-  trailers for lane commits.
+- "if agents come to an end, it is fine, don't restart them": an ended lane is refereed, not relaunched. A lane cut off
+  by an API error or usage limit may be resumed or continued by a fresh session from its NOTES.md; ask if unsure.
+- "let's not do the zero-parallel-current step" (J . B = 0, C2 / C6): not pursued.
+- Claude lanes: no cap. Default model Fable, effort max; **the Fable usage limit is exhausted until 22 Nov, 4 am
+  America/New_York**: use Opus (effort max) until then (the user accepted this for round 6).
+- Codex lanes (`swarm/ORCH/codex_lane.sh`, `CODEX_MODEL=gpt-6-astra CODEX_EFFORT=ultra`) on the user's `codex` CLI.
+- "you have my permission to always push when necessary."
+- Cluster: the orchestrator may submit jobs and start agents there itself. AWS: the user offered $25k of AWS credits;
+  **AWS is an option in general** (see section 8 for when it is worth it). Ask the user before the first AWS spend.
+- Privacy: never commit cluster usernames, home paths, e-mail addresses or other personal data; strip them from
+  committed outputs (cluster logs print absolute scratch paths). Workstation paths in old lane logs: user said 16 Nov
+  "Don't worry about the paths". Never send the user's details to outside services.
+- Commit trailer `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>` (your own model name).
 
-## 3. Research state (all AI-produced and AI-refereed; many items "accepted in outline"; no human check yet)
+## 3. Research state in five lines (details and statuses: the guide)
 
-- **Near symmetry (proved, refereed):** QS equilibria jet-close to regular axisymmetric or helical ones are symmetric
-  (X15, X18); globally for the Solov'ev family and generic tokamak-like equilibria (X25, X26); exceptional symmetric
-  data lie in a thin algebraic set (E113 = 0).
-- **Strata:** rank-one stratum excluded on nested QS tori (X10); class (b) is the whole non-symmetric problem (M8).
-- **Stellarator-symmetric vacuum:** M24 Theorems 1/2 and M25 Theorem L: no analytic stellarator-symmetric vacuum QS
-  field with nested flux tori about a closed axis, PROVIDED four finite statements at one point of a symmetry line:
-  (P_G) generic branch, stage 11, four parameters; (U) umbilic line; (S) = M24's (B) zero strain; (R*) W = 0 line.
-  Evidence: samples (some exact over Q), whole planes mod p with complex-only exceptions (4h^2 + k^2 = 0), X29's
-  umbilic slice for all W mod two primes, M24 A2 (R*) xxy on h = 0 unit mod two primes (16 Nov), X34's Q(k3v0)
-  certificate of B(9) at the slice (1,1,1,1,-1) valid away from ~100 real roots of a degree-1338 factor F (section 5).
-- **Stellarator symmetry with pressure:** conditional on P_p, B_p the conclusion is axisymmetry (X36); B_p false
-  through stage 8, stage 10 runs time out.
-- **Near-axis:** X30's all-eta mode-2 obstruction (generic part unit mod two primes, char-0 msolve [1]; no Q
-  certificate); M23 / X31 3D closed axes: 4th order iff F4 = D4 = 0, M23's class fails 5th order over Q.
-- **General case far from symmetry:** open. Jet counts suggest rigidity; every exact decision exploded in memory
-  (K1 at 380 GB, X33 at 256 GB, X32).
+- Stellarator-symmetric vacuum fields with nested tori about an elliptic axis do not exist, PROVIDED one pointwise
+  finite statement (AX) at the axis crossing of a symmetry line holds (M27 Lemma F + Theorem A; implication proved in
+  outline, because M25's line ODEs are accepted in outline). Degenerate axis: five finite statements (P_G), (U), (S),
+  (S0), (R*) (M26 Theorem B). (AX) part (ii-b) is decided mod two primes for all parameters; parts (i), (ii-a) only on
+  samples; the parametric runs are on the cluster.
+- M22's B(9) (a piece of (S)) at the second jet (1,1,1,1,-1): exact over Q for every k3v0 (two parameter certificates,
+  gcd of targets = c (4 k3v0 - 13)^4; certificate files on the cluster only).
+- Near symmetry: proved rigidity (X15, X18; global versions X25, X26). Far from symmetry: open (stage 10 on U).
+- All proofs are AI-written and AI-refereed; no human has checked anything.
 
-## 4. Lanes running (launched 16 Nov ~09:50; Claude, Fable, effort max; resume IDs in memory `qs-swarm-resume.md`)
+## 4. Lanes
 
-| ID | Topic | Cores | Brief |
-|---|---|---|---|
-| M26 | ENDED 16 Nov ~11:50, refereed: `swarm/M26/stellarator_vacuum.tex`; Theorem A (elliptic axis) needs (P_G), (U), (S); Theorem B also (S0), (R*); report section `sec:round5` | 0-3 | `swarm/M26/result.md` |
-| M27 | ENDED 16 Nov ~15:47, refereed: Lemma F + Theorem A: elliptic-axis case needs only (AX) at the axis crossing; (AX) jobs AXP2, AXP1, M25 AX and guard loci on the cluster | 4-11 | `swarm/M27/result.md` |
-| M28 | ENDED 16 Nov ~15:00, refereed: Newton form; Theorem Q (orbits in parallel planes / on concentric spheres => axisymmetric); Theorem K2 (trigonometric degree <= 2 => axisymmetric); general case open | 12-15 | `swarm/M28/result.md` |
+None running. Rounds 5 and 6 ended 16 Nov: M26 (audit document), M27 (Lemma F, (AX)), M28 (Theorems Q, K2), M29 (the
+guide; drafts 2-3 on Opus), M30 (test reader). Roster: `swarm/README.md`. Cores: lanes use blocks of 4 of the 20;
+orchestrator reruns `taskset -c 16-19`; ~7 GB RAM free for lanes (cap 2-3 GB each).
 
-| M29 | ENDED 16 Nov ~21:15: human-readable guide, final in `reports/guide.tex` (31 pp); update its Table 5 (Sec. 6.4) when (AX) results arrive | 0-3 | `swarm/M29/result.md` |
-| M30 | ENDED: test reader; `questions.md`, `review_1.md`, `review_2.md` | 4-5 | `swarm/M30/review_2.md` |
+## 5. Cluster jobs (state at 16 Nov 22:37 cluster time = US Eastern; nothing checked since)
 
-Cores 16-19 are free (orchestrator reruns: `taskset -c 16-19`). Memory: ~7 GB free; lanes capped at 2-3 GB.
-When a lane ends: referee it (section 1), report section "Round 5" in `reports/quasisymmetry.tex` (new section after
-`sec:round4`; not yet written), roster line in `swarm/README.md` (Round 5 table), tell the user.
+Maintenance reservation 17 Nov 00:00-21:00: nothing runs in it; every queued job starts after it.
+- Running at 22:37: only M27 AXP2 at 65521 (29363569; (AX) part (ii-a) with (h0, g0) free; 96G, 8.5 h limit, target
+  nr2 since ~15:20); it will end by ~23:40 (time limit or out of memory): check its targets' answers, and if
+  undecided resubmit with `swarm/ORCH/cluster/m27_axp_job2.sh` (380G, 24 h, `MS_EXTRA="-m 2000"`, see JOBS.md 19:50).
+- Queued, top priority, (AX): 29399632-46 (AXP1 and AXP2b at both primes, AXh0 / AXm2h guard loci at both primes,
+  AXP2 at 32009, M25's AX at 65521) and 29415900-01 (AXP2h, both primes); all 32 cores / 380G / 24 h / pair cap
+  `-m 2000` on mit_preemptable. The AX generator at 32009 (29369932) ran before maintenance; check that its msolve job
+  exists.
+- Queued, lower priority (Nice 1000; degenerate-axis statements): M24 (R*) phi and xxy, four and three parameters
+  (29385702-03, 29386898, 29389544, 29422714-15; 380G, 30-36 h, `-m 2000`).
+- Queued since before: M22 parametric B (S), M25 G1 / G2 (P_G), Z1 / ZE / ZU / Z3b (S), U3 (U), M26 S0 J1 / J2 (S0),
+  X32 beta = 0, X33 L = 0, K1's two jobs. Many have 64-128G and will run out of memory like the (AX) runs did: when
+  they fail, resubmit with 380G and `MSOLVE_EXTRA="-m 2000"` (msolve_job.sbatch) or `MS_EXTRA` (v2 drivers).
+- Not resubmitted on purpose: X29 generic-s line and a = 0 plane (24 h timeouts; superseded by (AX) / only for P_G).
+- When (AX) results arrive: if every part is `[1]` at both primes (AXP1 and M25's AX for part (i); AXP2 + AXP2h +
+  AXP2b for (ii-a); AXh0 / AXm2h guard loci), then (AX) holds mod p and Theorem 1 holds mod p: update the guide's
+  Table 5, the report, a referee addendum to M27, the bulletin, and tell the user. Then plan the exact (Q) proof.
 
-**Update 16 Nov 12:00:** M27's Lemma F reduces Theorem A (elliptic axis) to ONE pointwise statement (AX) at the axis
-crossing of the symmetry line (a = 0): M25's job AX (s0 != 0; 65521 pending, 32009 being generated) and M27's AXA
-(s0 = 0; 29338931-32). These are now the top-priority cluster jobs; AX's guard loci 2h0 + s0 = 0 and h0 = 0 are not
-covered by AX. M26's (S0) jobs: 29337732-35.
+**Plan for the computations (agreed with the user, 16 Nov):**
 
-**Update 16 Nov 19:50 (AX jobs):** every (AX) msolve target at 64G ran out of memory (AXP2b, AXP2h nr2). All pending (AX)
-jobs were resubmitted at 380G / 24 h / `-m 2000` on mit_preemptable (29399632-46, drivers `*_job2.sh`); they start after
-the maintenance window (17 Nov 21:00). Still running: AXP2 at 65521 (96G, target nr2 since ~15:20), AXP2h at both
-primes (64G, on target s1v after nr2 OOM). When they end: resubmit failed targets with `TARGETS=... m27_axp_job2.sh`.
+1. Let the 380 GB (AX) runs go after maintenance.
+2. Move anything that fails there to the cluster's 1.5 TB nodes.
+3. Use AWS only for a run whose logs show it is close.
 
-## 5. Cluster jobs (16 Nov 09:49 cluster time = US Eastern)
+Cheap and structural, worth doing next, ideally once Fable is back on 22 Nov or now on Opus:
+- an exact proof of (AX) part (ii-b) over Q;
+- a structural attack on (AX) part (i), the strain vanishing where the axis crosses the symmetry line.
 
-Maintenance reservation 17 Nov 00:00-21:00 (cluster time): no job may overlap it; jobs with 24 h limits wait until
-17 Nov 21:00. Before it, I moved / shortened the priority jobs:
-- Running: X29 generic-s line and a = 0 plane (29262207-08, 24 h, since ~22:00 15 Nov); M22 exact-Q Singular lift of
-  B(9) at (1,1,1,1,-1) (29267109, 20 h limit, ends ~19:00); M24 (R*) A1 (ahsw, phi / xxy, both primes) and A2 phi
-  (h0_asw, both primes) with 13 h limits; M25 generators Z3b (128G) and UG.
-- Pending on mit_normal (12 h, must start by 12:00 or they wait): M25 U3 at 32009 and 65521 (umbilic line, all
-  parameters: would settle (U) mod p), M25 AX (axis-type points). Pending on preemptable with 13 h: M25 G1 (4), G2,
-  ZE (2), ZU (2), Z1 (6). Pending, after maintenance: M22 parametric B (96-700G), M24 A3 (8), X32 beta = 0 full,
-  X33 L = 0 (4).
-- **29322537 (ORCH-x34-paramrev): DONE 17:20, `GCD_IS_H_POWER`:** B(9) at the slice (1,1,1,1,-1) is exact over Q
-  for every k3v0 (referee addendum, report, bulletin written 17:30).
-- Results already in (logged): M25 UP unit at two primes (X29's umbilic slice, all W); M24 A2 xxy unit at two primes;
-  X34 parameter certificate (exact, away from F = 0; F has ~100 real roots, `out/X34/denroots/`); X36 six B_p stage-10
-  runs and X34 ten slice lifts: timeouts (no decision); M22 B parametric runs: several OUT_OF_MEMORY at 96-128G.
-- **After maintenance:** resubmit the OUT_OF_MEMORY M22 parametric B / R runs (and consider X33 off-L, X32 beta = 0)
-  with msolve's pair cap `-m 500` via `MSOLVE_EXTRA="-m 500"`: K1 showed on X27's unit slice that `-m 500` gives the
-  byte-identical basis with far less memory per round (16 Nov). Only decisive results matter: `[1]` is `[1]`.
+A third option is homotopy continuation, which needs a Julia or Bertini install. It is light on memory and
+parallelises well, and could map the components of the (AX) system as evidence, but its results are hard to certify
+rigorously.
+
+On AWS in general: it buys single machines with more memory than the cluster's largest nodes (about 1.5 TB, and those
+only on the preemptable partition, where msolve cannot checkpoint), run without interruption, queue or maintenance;
+machines with several TB cost very roughly $10-30 per hour on demand. Gröbner runs fail unpredictably (matrices grew
+about threefold per degree in the failed runs), so spend only after extrapolating a run's F4 log (degree reached,
+matrix sizes, memory per round) shows it would finish.
 
 Cluster facts:
-- Access: `ssh engaging` (alias in `~/.ssh/config`, ControlMaster with ControlPersist 24 h; a new login needs Duo,
-  which only the user can answer). Always `ssh -o BatchMode=yes` with a `timeout`. From a login node, `ssh login009`
-  reaches K1's node.
-- The orchestrator's checkout: shallow clone `~/orcd/scratch/orch/mhd` (branch swarm; `git pull -q origin swarm`
-  before submitting anything new); inputs `~/orcd/scratch/orch/in`, outputs `~/orcd/scratch/orch/out/<lane>/` (slurm
-  logs named after the jobs). Run every lane script from the repository root.
+- Access: `ssh engaging` (ControlMaster, ControlPersist 24 h; a new login needs Duo, only the user can answer). Always
+  `ssh -o BatchMode=yes` with a `timeout`. From a login node, `ssh login009` reaches K1's node.
+- Orchestrator checkout: `~/orcd/scratch/orch/mhd` (branch swarm; `git pull -q --ff-only origin swarm` before
+  submitting); inputs `~/orcd/scratch/orch/in`, outputs `~/orcd/scratch/orch/out/<lane>/`. Run lane scripts from the
+  repository root. Never edit a driver script that running jobs execute (bash reads scripts lazily): copy to a new name.
 - Scripts in `swarm/ORCH/cluster/` (usage at the top of each): `msolve_job.sbatch` (G=1|2, MSOLVE_EXTRA),
-  `gen_then_solve.sbatch` (EXPORT_FLAG), `gen_assemble_solve.sbatch` + `assemble_stream.py`, `python_job.sbatch`,
-  `shell_job.sbatch`, `singular_cert.sbatch`, `memfd_shim.py` (conda Python lacks os.memfd_create), `reduce_ms.py`,
-  `x34_denominator_roots.py`, `x34_gcd.py`, `watch_jobs.sh` (a watcher to run ON the cluster, unused). Conda env `qs`
-  (`module load miniforge; eval "$(conda shell.bash hook)"; conda activate qs`), msolve builds in `~/opt` (by K1).
-- Partitions: mit_normal (non-preemptable, 96 cores / 386G / 12 h per user), mit_preemptable (1024 cores / 4T, 48 h;
-  jobs get preempted and restart from scratch). Exclude node1305. Negative `--pars` need `--pars=-3,...`. X32's and
-  X34's scripts cap their own timeouts at 10800 s; X36's solve.py at the value passed (9000 so far).
-- msolve: no parentheses; reduce coefficients mod p (>= 2^63 misread); `-l 44` ignored for p < 2^15; char-0 mode is
-  evidence, not a certificate; never under `ulimit -v`. Unit mod p at two primes = CLAIM; a verified Q Bezout identity
-  or a proof = ACCEPTED.
+  `shell_job.sbatch`, `m27_axp_job2.sh` / `axguard_job2.sh` ((AX) drivers; MS_EXTRA, TARGETS, MS_TIMEOUT),
+  `gen_then_solve.sbatch`, `singular_cert.sbatch`, `x34_gcd.py`, others. Conda env `qs`, msolve builds in `~/opt`.
+- Partitions: mit_normal (96 cores / 386G / 12 h per user, not preempted), mit_preemptable (1024 cores / 4T per user,
+  48 h, preempted jobs restart from scratch). Exclude node1305.
+- msolve: no parentheses; reduce coefficients mod p (>= 2^63 misread); char-0 mode is evidence, not a certificate;
+  never under `ulimit -v`; `-m <pairs>` caps the pairs per F4 matrix (same basis, less memory per round). Unit mod p at
+  two primes = CLAIM; a verified Q identity or a proof = ACCEPTED.
 
 ## 6. Watcher
 
-`swarm/ORCH/watch_cluster_local.sh` (run from the repo root with Bash `run_in_background`): exits when one of the
-orchestrator's (non-K1) jobs leaves the queue (normally completed generators excluded) or a new ASK line appears on
-the bulletin. On every wake: read its output, inspect the job outputs, add the outcome to the JOBS.md row (or a new
-row), post decisive results as ORCH bulletin lines, write a referee addendum ("Cluster addendum to <lane>") and update
-the report when something is decided; then restart the watcher. It silently retries while SSH is down. If an old
-watcher from the previous session is still running (`pgrep -af watch_cluster`), kill it first.
+`swarm/ORCH/watch_cluster_local.sh` (from the repo root, Bash `run_in_background`): exits when one of the
+orchestrator's (non-K1) jobs leaves the queue or a new ASK appears on the bulletin. On every wake: read its output,
+inspect the job outputs, log the outcome in JOBS.md, post decisive results, update guide / report / referee notes when
+something is decided, restart the watcher. It silently retries while SSH is down.
 
-## 7. K1 (cluster lane)
+## 7. K1 (cluster lane, the user's)
 
-Claude Code session in tmux session `mhd` on login009, checkout `~/mhd`, branch `cluster-K1` (pushes to origin);
-job names start with `K1-`. The user is often attached: then only read (`ssh engaging 'ssh login009 "tmux capture-pane
--p -t mhd -S -60"'`), never send keys; never `tmux attach` from a non-interactive shell. State at 09:30: all exact 380G
-runs (M33_sat, M33_sat_asc, A63_sat at 32003; Phase 1a) OOM-killed in one huge F4 round (no decision); `-m 500`
-verified on X27's slice; per the user's choice K1 resubmitted A63_sat / M33_sat_asc with a pair cap (job names
-`K1-A63_sat-m20000`, `K1-M33_sat_asc-m20000`, i.e. probably `-m 20000`; pending); 1a copy and Phase 1b to be resubmitted after maintenance.
-K1's own NOTES: `git show origin/cluster-K1:swarm/K1/NOTES.md` (after `git fetch origin cluster-K1`).
+Claude Code in tmux session `mhd` on login009, checkout `~/mhd`, branch `cluster-K1`; job names `K1-*`. The user is
+often attached: only read (`ssh engaging 'ssh login009 "tmux capture-pane -p -t mhd -S -60"'`), never send keys, never
+`tmux attach` non-interactively. Topic: the general vacuum case far from symmetry (X13's stage-10 models; M21's A63 /
+M33). Last known (16 Nov 09:30): the exact 380G runs ran out of memory; pair-capped reruns `K1-A63_sat-m20000`,
+`K1-M33_sat_asc-m20000` queued. Notes: `git show origin/cluster-K1:swarm/K1/NOTES.md`.
 
-## 8. Open directions (most promising first)
+## 8. Open directions and how to attack the finite systems
 
-1. Stellarator-symmetric vacuum case: M26 (write-up / audit) and M27 (structure) are on it; cluster jobs above.
-2. Stellarator symmetry with pressure: P_p (X32 stage 12) and B_p (stage >= 9) undecided; weaker target for R*_p:
-   "dG = 0 on the line => G = 0".
-3. Q certificates for modular unit ideals (X30 all-eta mode 2 / X35 toric form: Singular liftstd timed out at 3 h).
-4. General case far from symmetry: M28; needs a new idea, not more memory. AWS ($25k credits offered by the user)
-   only after an F4 growth extrapolation says a run would finish.
-5. Exceptional symmetric data (E113 = 0, hyperboloidal pressure exception), strata C(0) = 0, dp(0) = 0, G(0) = 0.
+The guide's Section 7 is the canonical list of open questions (each with what is known, why the method stops, and
+the smallest next step). The orchestrator's view on top of it:
+
+**Structure before compute.** In this project structure has repeatedly beaten memory: Lemma F replaced three
+statements (one with four parameters at stage 11) by one with three parameters at one point; in (AX) part (ii-b) linear
+elimination left one unknown dividing every condition (11 conditions, at most 535 terms in (h, g)). And compute alone
+gives evidence mod p, not proofs: exact certificates are far larger (B(9) on one slice: 13 GB). Levers for structural
+proofs of the finite statements:
+- each level is linear in its own unknowns, and every condition is linear in the strain (strain form); elimination can
+  be done fraction-free over the parameters, guards recorded (M27's `ax9_post.py` is the model);
+- the symmetric jets form an explicit linear component, at sample points reduced and isolated (the stage-10 ideal at
+  (h, g) = (1, 6) is exactly the linear ideal of the symmetric jets), and Lemma F's indicial exponents are universal:
+  this calls for "isolated and reduced locally (cheap, tangent space / implicit function) + a global argument excluding
+  other real components" (a contracting torus action with positive weights on the non-symmetric coordinates, a rank
+  condition on the linear strain operator, or a positivity / Positivstellensatz argument);
+- real versus complex: the known complex exceptions lie on loci without real points (4h^2 + k^2 = 0 and similar);
+  saturating by those guards turns each statement into a complex one, where Gröbner / Nullstellensatz certificates
+  apply; exact Q certificates by parameter lifts plus the gcd trick (as for B(9)) are the tested route;
+- a result on an OPEN set of axis parameters would already give Theorem 1 for an open class of fields;
+- homotopy continuation as cheap evidence and component map (see the plan above).
+
+**Next structural targets**, in order: (1) (AX) (ii-b) exactly over Q (small); (2) a geometric reason for (AX) (i),
+the strain vanishing at the axis crossing (nothing in the current argument explains it); (3) the analogue of Lemma F at
+a crossing with W = 0 (simple zero of g at x0): it would replace the five statements of the degenerate axis by one
+pointwise statement, as Lemma F did for the elliptic axis; (4) the pressure line system and its Lemma F (would reduce
+X36's conditional statement to one pointwise statement); (5) the general case: the guide's Q5 entry points (the family
+of 3-jets reaching stage 9; a uniqueness argument for the linear strain equation that must use ~10 derivatives and
+reality; curves that exist without symmetry, where M28 found the obvious ones lead back to the same algebra).
+
+**If the user wants an idea-generation round** (discussed 16 Nov): blind generators will mostly rediscover standard
+routes; summaries lose qualifiers; most of our knowledge is "tried and stalled", which refutes nothing; filtering
+selects vague ideas; iteration converges to the critic; repository agents read everything. Design that avoids this:
+a graded ledger (proved with hypotheses / mod p / tried-and-stalled); generators differ by angle and model (Codex next
+to Claude), not by random subsets; blind generation only for the general case (lanes on the finite statements get
+full information); a fixed format per idea (claim, mechanism, how it passes each proved obstruction, cheapest decisive
+test with predicted outcome); critics may reject only by citing a proved result, otherwise design the test; one file
+per idea with a status; at most two revisions per idea; the orchestrator or the user picks which survivors get a lane.
 
 ## 9. Pending orchestrator tasks
 
-- Report: add to `sec:round4` (or a new round-5 section) the 16 Nov cluster results: M24 A2 xxy unit; X34 parameter
-  certificate (and the gcd result when in); later M26-M28.
+- Sweep and log the cluster (section 0); act on (AX) results (section 5).
+- After the (AX) runs: propose to the user the structural lanes of section 8 (Opus until 22 Nov, Fable after).
 - Workstation-only, not the orchestrator's: modified run outputs in `swarm/M18`, `swarm/M5`, `swarm/M7`, `swarm/X3` and
   the untracked `swarm/ORCH/lead1/` predate these sessions. Leave them.

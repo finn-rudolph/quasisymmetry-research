@@ -6,6 +6,9 @@ The problem, the equations and the acceptance tests are in `SEARCH_INSTRUCTIONS.
 follows. The whole swarm can be killed at any moment without warning (usage limit), so everything that
 matters must be on disk and committed early and often.
 
+**Current state (16 Nov 2026):** the readable account of the problem and of all results is `reports/guide.tex`;
+the orchestrator's state, cluster jobs and next steps are in `swarm/ORCH/HANDOFF.md`.
+
 ## Roster
 
 | ID | Lane | Aim |
@@ -109,7 +112,7 @@ whoever uses one first verifies it and posts a `LEMMA` or a correction.
 
 ## Restarting the swarm (for the orchestrating session)
 
-Status 2026-11-13: the user decided that agents which come to an end are not restarted, and that the
+For the current state and rules see `swarm/ORCH/HANDOFF.md`; this section is the original 13 Nov text. Status 2026-11-13: the user decided that agents which come to an end are not restarted, and that the
 zero-parallel-current step left open by C2 and C6 is not pursued. C1, C2, C3, C4, C6, C7 and C8 have
 finished; their final summaries are at the top (C6: the end) of their `NOTES.md`. The rest of this section
 applies only if the user asks for a restart.
