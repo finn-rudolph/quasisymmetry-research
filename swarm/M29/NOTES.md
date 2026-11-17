@@ -1,6 +1,6 @@
 # M29 notes (the human-readable guide)
 
-**Status (16 Nov, 19:35):** sources and literature read; designing the outline and the worked example.
+**Status (16 Nov, 19:55):** outline fixed (`outline.md`, after M30's `questions.md`); `worked_example.py` runs; writing `guide.tex`.
 
 ## Plan
 
@@ -30,6 +30,15 @@
   ODEs at normal level n = 1,3,5,...: levels 1,3 determined (12-dim phase space), level 5 = first overdetermination
   (nominal stage 9); invariant jets: kernel floor(n/2)+3, genuine conditions 0,2,2,6,6,12,12,20 at L=4..11 (X27).
 
+- M30's question list read; its two computations confirmed by hand (D = (MG' + NI')/(iota M - N); div of the first
+  one-system equation = div u = 0 = two-term form). Orchestrator's note: lead with the scope of the headline result and
+  put a status on every step.
+- `worked_example.py` (sympy, 44 s): Part A general jets levels 2-4 (kernel n+5, cokernel (n-2)^2, the level-4 condition
+  = Laplace(u.grad|B|^2)(0)); Part B invariant jets on the symmetry line (second jet, W = 2kg, counts 4,4,5,5 and
+  cokernel 0,1,1,6, the two level-5 conditions in closed form); Part C Solov'ev in one-system form, helicoid field with
+  a non-Killing witness. Checked separately (scratch): M21's strain identity and u(F) = B(u.B) + B.[u,B].
+
 ## RESUME HERE
 
-Nothing written yet except this file. Next: literature (`refs/`), then the outline.
+Write `guide.tex` section by section following `outline.md`; compile with `latexmk -pdf` in `swarm/M29/`; then sync
+"DRAFT 1 ready: swarm/M29/guide.pdf (N pages)" and return to the orchestrator.
