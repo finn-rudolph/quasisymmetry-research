@@ -1915,3 +1915,59 @@ Addendum (17 Nov 13:20) to the msolve caveats: the 22 repository inputs in prime
 10-15, 15 min limit, 3 GB cap): 15 decided runs give identical outputs (all `[1]`), 6 time out in both forms (X30's
 `solve_generic`, `probe_z0` and `probe_generic_h` at both primes, `resume_z0_project120` at 65521; no stored decision
 rested on them as far as the referee notes record). No earlier result changes.
+
+## M37 (Claude, Fable; the pointwise statement (AXG'_L) by structure), ended 17 Nov ~13:15
+
+Rerun here on a scratch worktree of HEAD (cores 10-12, ulimit -v 3 GB, all < 0.7 GB; the gitignored inputs M36/runs/{s9_seed2,
+symtype}.npz, M37/runs/ell_jets.npz copied in): a3, a5, a9, a8 (residuals as stated, 1e-13 .. 1e-16); a4 on 5 jets (4 of Y':
+0.400, 0.338, 0.235, 0.186, as logged); a6 on s9_seed2 and symtype; `c1_trcurve.py ell_jets 3 2` (C 0, +1, +2 as logged; new C -1,
+C -2: angles 83, 84 deg); `gb1_export_base.py 1 1 -3 --slice triple --p 65521 --L 10` (validation True, 22 s; JSON byte-identical
+to the lane's untracked file), gb3 (36 of 39 level-7..9 coordinates occur, degree 1), `gb2_reduce.py --noelim` (.ms identical;
+no parentheses, coefficients first and < p). Own sympy check from M32's Lemma 2 alone (no lane code): the affine systems
+(b),(c),(e),(f) and {z' = 2iy(s1 + i s2), W' = 0, d' = 0} in the six derivatives have ranks 4, 4, joint 4; the inverse (iii),
+(vi), (vii) P + iT = i(z' - z^2 - d)/(2y), H.5, A = DE + 2 s1 E hold identically. By hand: H (i), (iv), (v), Lemma C, Props T, F,
+Cor. F', Thm G*. Read in full: theorem.md, result.md, NOTES.md, cluster/README.md; scripts axis, a3-a9, c1, gb1-gb3.
+
+- **Lemma H: ACCEPTED.** |S_perp| in (iv) is the operator norm. The geometric paragraph in the proof of (vii) (theorem.md:86-88)
+  and H.2 (M23 dictionary, Mercier) are remarks; the algebra suffices.
+- **Lemma C: ACCEPTED.** "First integral" = a function of the jet at a point (Phi_F = det(grad Phi, grad G, B)/W, iterated) with
+  the same value at every point of an axis of a SOLUTION; constancy is immediate (H, W, psi do not depend on chi; Gamma is the
+  line {F = 1, G = 0}). Regular at the axis: dF ^ dG ^ dchi = W vol (along arcs; chi is multivalued around a closed axis). (v),
+  W_F = W H_GG, W H_FG = H_F W_G re-derived. Wording (unused): "independent" (theorem.md:122, result.md:19) is not proved; proved
+  is "at most n non-trivial coefficients in degree n".
+- **Proposition T: ACCEPTED.** T_y N_L (l. 167) is the kernel of the Jacobian of the generators = Zariski tangent space of the
+  possibly non-reduced scheme (independent of the generators). That is exactly what the proof gives (a curve on which the
+  generators vanish to O(eps^2)); the tangent space or cone of the REDUCED variety would not be justified. At singular or
+  non-reduced points the test is only weaker. Slice g_eps: 5 group parameters, 5 conditions, kappa > 0. The numerics use points
+  of nullity 26 = dimension (smooth, so reduced). T.3 is right for the velocity components known from q; the brief's principle
+  with the full velocity is Prop. T itself; "Y' is such a graph" (l. 203) is CLAIM. T.4 accepted.
+- **Proposition F, Corollary F': ACCEPTED** (weights 3; 2, 2, 2; 0 re-derived; v = 0 forces s1 = s2 = 0 by H.5). Cor. F' is the
+  lane's only pointwise statement NOT refuted at stage 9 (rank 3 at every sampled jet, CLAIM). With the four integrals of a7 it
+  cannot be expected on all of Y'(R) (a map from a 3-fold to R^4 drops rank on a curve); the sharp form is Prop. F's first
+  sentence (no r in T_y N_L with dI(r) = 0 and pi_2(r) = v(y)), or Cor. F' with all integrals of jet order <= L.
+- **Theorem G*: ACCEPTED as an implication** (maximum of E/kappa^2 on the compact analytic axis; Cor. 3; M26 L. 19). But it
+  gives NO stage-9 statement, and its hypothesis is misdescribed:
+  (a) A vanishes on every half-turn-invariant jet (E even, D odd: DE(0) = 0; s1 = 0). So (A*_L) contains (AX)(i) at stage L
+  with no symmetric-type exception: it follows from (AXG_L), NOT from (AXG'_L). Wrong: result.md:22 ("the hypothesis of M32's
+  Theorem G can be weakened to (A*_L)"); theorem.md:293 ("codimension one") fails on the invariant component.
+  (b) (A*_9) and (A*_9, ell) are FALSE: M32's 55 real invariant stage-9 jets at (h,g,s) = (1,6,1) have Q = diag(-3,-3), W != 0,
+  s2 = 1, A = 0. a6 on M36's symtype.npz: at the 8 jets with invariant 6-jet A = 1e-12 .. 1e-17, |S| 0.07 .. 1.2; #14 is
+  elliptic (det Q 0.526, W0 5.50) with D^2(E/kappa^2) = -0.40 < 0, so the refinement of l. 294 does not help. NOTES:84 and
+  result.md:35 blame Y' only.
+  (c) G*.1 (l. 311) with a weight odd under the half-turn, e.g. w = exp(lam (P + s1)/kappa), escapes (a): D(wE) =
+  -2 lam w E s2 (T - tau) != 0 at invariant jets. But lam* = -DE/(E Dx~) ranges over -3.0e3 .. +1.8e3 on the 44 jets of Y'
+  (referee's lam.py), so no fixed weight of this family is expected to avoid Y' at stage 9 (heuristic).
+  What G* adds to G: for closed axes the pointwise statement is needed only on {A = 0}, one more polynomial (affine in level
+  3), an extra generator for exact stage-10 runs on components where A is not identically 0. Still L >= 10. Theorem G (arcs,
+  symmetric-type exception) is not superseded.
+- **Numerics (Prop. T at 44 jets, orthogonality at invariant jets, Prop. F rank 3, curve C, M23's Q2, elliptic samples, sign of
+  A): CLAIM**, reproduced where rerun. The "8 real INVARIANT stage-9 jets" (theorem.md:225, result.md:29, 31) are invariant
+  through level 6 only (odd/max 2e-2 .. 1 at levels 7-9; M36 lists them as NON-invariant): harmless, all tested quantities live
+  in levels <= 6. "Rank 3 at all 44" overrides the script's rank column (2 at seed2 #13, 4 at #7-9).
+- **Exact stage-10 slice model (gb1-gb3): tool accepted on M32's gx7 footing; TS10e/h, TS9e, BS10 pending (cluster).**
+  cluster/README.md:6-7 overstates: a slice (T, u12, u21) = const meets a 3-dimensional component only if the triple lies in its
+  projection; [1] would decide the slice, not "every other component".
+- Status: exact, useful structure (second jet = tangent vector of H^2 plus two constants; infinitely many first integrals in a
+  chart regular at the axis; stage-L necessary conditions T, F, violated by Y' at every sampled point). Nothing pointwise is
+  proved for any L. Theorem G* is correct but fails at L <= 9 through the invariant family alone; at L = 10 it mildly weakens
+  (AXG_10). A stage-9 route, if any, is Prop. F / Cor. F' (or Prop. T), not G*.
