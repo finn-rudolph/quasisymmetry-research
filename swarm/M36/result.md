@@ -1,0 +1,88 @@
+# M36 result: the stage-9 axis-type variety has a second real component; (AXG'_9) is false
+
+Status (17 Nov 2026): **the question of the brief is answered at stage 9: NOT every component of the stage-9 variety Y
+of jets with strain at an axis-type point lies over {P = u11 = 0}.** There is a second 3-dimensional family Y' with
+REAL points over second jets that are not of stellarator-symmetric type (one point certified by interval arithmetic).
+So the pointwise hypothesis (AXG'_9) of M32's Theorem G is false, and the theorem needs a statement at stage >= 10,
+naturally (AXG_10): no real stage-10 jet with strain at an axis-type point with W != 0. For (AXG_10) there is only
+numerical evidence (none of 186 sampled real points of Y' with W0 != 0 extends to stage 10; a direct search finds nothing), and it
+cannot be tested by slices with fixed second jet. No field was constructed or excluded. Jets are not fields.
+Statements and proofs: `theorem.md`. Log: `NOTES.md`.
+
+## 1. Results, with evidence levels
+
+| # | Statement | Level | Where |
+|---|---|---|---|
+| 1 | **A real stage-9 jet at an axis-type point (kappa = 1) with W(0) = -0.4566 != 0, strain s1 = u11 = -0.3824, s2 = 0.0872, and P = 0.4759 exists.** (AXG'_9) is false. | proved, computer-assisted: Krawczyk test in ball arithmetic (arb, 400 bits) on a square system whose zeros are stage-9 jets by guide Prop. 4.2; independent 60-digit check of all 765 defining equations | theorem.md Thm 4, Prop. 3; `cert9.py`, `runs/cert9_a.txt`, `runs/real_jet9_a.json`, `v2_verify_jet.py` |
+| 2 | Linearity in the high levels: with the 6-jet fixed, the stage-L equations (L <= 12) are linear in the coefficients of levels 7..L; "a 6-jet extends to stage L" is a linear consistency test | proved (two lines) | theorem.md Lemma 1 |
+| 3 | Why a second component had to be expected: with the half-turn parity the reduced system is 5 even + 6 odd equations in 8 even + 6 odd variables; the non-zero branches of the square odd system give a second 3-fold. The count 14 - 11 = 3 never singled out the invariant family | heuristic | theorem.md Sec. 2 |
+| 4 | Local structure: at 16 independently found real jets with (P, u11) != 0, S != 0, W0 != 0 the stage-9 variety in normal form is smooth of dimension 26 = 3 + 23 (23 affine directions of levels 7-9), the projection to the second jet has rank 3, and each jet is isolated over its second jet | numerical (float64, singular-value gaps 1e5..1e8) | `search9.py`, `ana9.py`, `runs/s9_seed2.npz` |
+| 5 | The image V' of Y' in the parameter 5-space is 3-dimensional, not inside {P = u11 = 0}, and satisfies no polynomial relation of degree <= 5 (221 real samples); it contains second jets with det Hess_perp psi > 0 (elliptic type; observation of M37 on these samples) | numerical | `e2_sample.py`, `e4_interp.py`, `runs/samp_A.npz` |
+| 6 | Many sheets: over one triple (T, u12, u21) monodromy loops gave >= 11 further stage-9 jets with pairwise different complex (P, u11), no return to a known point: the degree of Y' over the (T, u12, u21)-space is large (not determined) | numerical (verified end points; lower bound) | `mono.py`, `runs/mono_a2.txt` |
+| 7 | Stage 10 on Y': relative extension defect rho_10 between 4.7e-7 and 3.7e-3 at all 186 sampled real points with W0 != 0 (the same test at stage 9 gives <= 4e-14): none extends. rho_10 -> 0 as W0 -> 0 (smallest value at W0 = -3e-5); at W0 = 0 jets with strain extend (rho_10 ~ 1e-14 on 11 points with |W0| < 3e-10) | numerical; the test itself is exact linear algebra (item 2) | `e5_defect.py`, `runs/defect_a.txt` |
+| 8 | Direct search at stage 10 (staged Gauss-Newton, 12 starts in the chart kappa = 1, 40 in the chart T + u12 = 1): limits are a jet with W0 = 0, four jets with S(0) = 0, one spurious uniform-field limit (kappa -> 0), and stalls, several near symmetric type; no real stage-10 jet with W0 != 0 and S(0) != 0 | numerical, no proof of absence | `e3_stage10.py`, `runs/s10_seed3.txt`, `runs/s10W_seed11.txt` |
+| 9 | Over second jets of symmetric type (P = u11 = 0 fixed, general starts): the invariant family Y_inv is found (8 jets, nullity 26, parameter rank 3, odd part < 1e-11), and 4 NON-invariant jets with strain and W0 != 0 of nullity 24, parameter rank 1: Y' meets {P = u11 = 0} in a real curve. Over a generic symmetric-type second jet only invariant jets were seen | numerical | `e6_symtype.py`, `runs/symtype.txt` |
+
+## 2. Answers to the brief
+
+1. *Symbolic second jet.* Not built in full. M32's exporter with (P, u11) symbolic over a fixed triple (T, u12, u21)
+   (copied here unmodified) gives, after constant-pivot elimination, 20 equations in 22 variables of degree up to 19
+   with up to 28205 terms (`gx8_reduce_sym.py t2_3_m1 --mode full`): the coordinates of levels 5-7 lose their constant
+   pivots. This is far beyond msolve at 3 GB and not a sensible cluster job in this form.
+2. *Witness sets by slicing the total space.* Done numerically instead of mod p, in plain coefficient space
+   (706 unknowns, 765 bilinear equations with integer structure constants, `jetsys.py`): a total-space slice has 11
+   variables and 11 equations of degree up to 11+ and is out of reach of Groebner bases here, while Gauss-Newton on
+   the unreduced bilinear system finds points of every real component directly. What "random" buys in this version:
+   a random start converges to SOME solution; components are distinguished by the local dimension (nullity) and the
+   rank of the projection to the parameters. Not obtained: the complete list of components and their degrees (the
+   monodromy orbit did not saturate).
+3. *Extra components.* Y': dimension 3, real points, image V' 3-dimensional of high degree, generic point certified
+   (item 1). Also present in the same variety, outside the guards: jets with W0 = 0 and strain (nullity 34 at stage
+   10) and jets with S(0) = 0 (nullity 34 at stage 9).
+4. *Stage 10.* Items 7, 8. An exact decision would be the full parametric elimination (25 equations in 14 variables);
+   slicing does not apply because the expected answer is the empty set (no Krull bound).
+
+## 3. What this changes
+
+- Theorem G of M32 stays a correct implication but must be fed with (AXG_10) (or (AXG'_L), L >= 10). With (AXG_10) its
+  proof is shorter (S = 0 on the axis wherever W != 0; Corollary 4 is not needed).
+- The cluster jobs G9a-e, G10a of M32 (fixed generic second jet, expected [1]) remain correct tests of "no component
+  dominates the parameter space", and their expected answer is unchanged; they say nothing about Y' and nothing
+  about (AXG_10). I9 / I10 (second jet of symmetric type) keep their meaning.
+- A statement at stage 10 must be made on Y' as well. Y' has no explicit description: its image V' has high degree
+  and is multi-sheeted over (T, u12, u21). Exact points of Y' (mod p) are not available; the tools here work over R
+  and C.
+- The guard W != 0 is essential at stage 10: Y' runs into {W0 = 0}, where jets with strain extend, and the extension
+  defect tends to 0 there. A proof of (AXG_10) has to use W != 0 quantitatively.
+
+## 4. Not done / open
+
+1. (AXG_10): proof or counterexample. Numerically: a certified lower bound for the stage-10 defect on compact pieces
+   of Y'(R) is possible in principle (interval arithmetic along the variety) but not attempted.
+2. Irreducible decomposition of the stage-9 variety over C (number of components besides Y_inv, degrees). The
+   monodromy tool exists; it needs a path-faithful tracker (certified steps) and hours of loops.
+3. A complete count over one second jet of symmetric type (M32's job I9: 535 expected). Item 9 only says that general
+   starts found nothing but invariant jets off a curve.
+4. An exact (mod p or Q) confirmation of Y' by Groebner bases: only through the system of Sec. 2, item 1.
+
+## 5. Files (swarm/M36/)
+
+`theorem.md`, `result.md`, `NOTES.md`;
+engine: `jetsys.py` (bilinear system from the definition), `v1_jetsys_check.py` (sympy check), `jetlib.py` (staged
+Gauss-Newton, charts, tangent spaces, walk);
+finding: `search9.py`, `ana9.py`, `refine.py` (mpmath, 70 digits), `v2_verify_jet.py` (independent check),
+`cert9.py` (Krawczyk certificate);
+structure: `e1_fibre.py`, `e2_sample.py`, `e4_interp.py`, `mono.py`, `e5_defect.py`, `e3_stage10.py`;
+exact attempt: `gx7_export_sym.py`, `gx8_reduce_sym.py` (unmodified copies of M32's), `deg_look.py`;
+data: `runs/real_jet9_a.json`, `runs/cert9_a.txt`, `runs/s9_seed2.npz`, `runs/samp_A.npz`, `runs/defect_a.*`,
+`runs/mono_a*`, `runs/s10*`.
+
+Reproduce (repository root):
+
+    swarm/sw run M36 swarm/M36/v1_jetsys_check.py                               # engine = definition (sympy): OK
+    swarm/sw run M36 swarm/M36/search9.py --L 9 --n 24 --seed 2 --out swarm/M36/runs/s9_seed2.npz    # 2 min: 16 real jets
+    swarm/sw run M36 swarm/M36/ana9.py swarm/M36/runs/s9_seed2.npz              # nullity 26, parameter rank 3
+    swarm/sw run M36 swarm/M36/refine.py swarm/M36/runs/s9_seed2.npz 1 swarm/M36/runs/real_jet9_a.json   # 70 digits
+    swarm/sw run M36 swarm/M36/v2_verify_jet.py swarm/M36/runs/real_jet9_a.json # all equations <= 1.6e-59, W(0), S(0)
+    swarm/sw run M36 swarm/M36/cert9.py swarm/M36/runs/real_jet9_a.json         # KRAWCZYK TEST PASSED (10 s)
+    swarm/sw run M36 swarm/M36/e5_defect.py swarm/M36/runs/s9_seed2.npz --steps 12   # stage-10 defect on Y' (15 min)

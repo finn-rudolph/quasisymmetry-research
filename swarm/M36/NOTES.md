@@ -110,3 +110,19 @@ Sec. 2.4, 4, 5.2-5.6, 6). Nothing decided yet.
 - theorem.md written (Lemma 1, count, Prop. 3, Theorem 4, claims C1-C5, consequence for Theorem G).
 - Stage-10 search in chart W (`runs/s10W_seed11.txt`, in progress): limits are S(0) = 0 jets, k -> 0, stalls near
   symmetric type; nothing with W0 != 0 and S != 0.
+
+## 7. Symmetric-type second jets; stage 10 in chart W (11:30-11:50 workstation time)
+
+- `e6_symtype.py` (P = u11 = 0 fixed, general starts, 30 trials, 20 converged): 8 jets with S(0) = 0 (nullity 32-34);
+  8 jets of nullity 26 / parameter rank 3 whose odd part on levels <= 6 is < 1e-11: the invariant family Y_inv
+  (so the plain engine reproduces M32's family and its dimension); 4 non-invariant jets (odd part 0.1-0.4 of the
+  low levels) with s2 != 0, W0 != 0, nullity 24, parameter rank 1: the curve Y' cap {P = u11 = 0}.
+  CAVEAT on the "odd" columns printed by search9 / jetlib.describe: they include the free directions of levels 7-9
+  (random kernel elements), so they are large also for invariant reduced points; use the levels <= 6 only.
+- `e3_stage10.py --chart W` (40 starts): 4 jets with S(0) = 0 (u11 = 0, u12 = -u21; nullity 37); 1 spurious
+  "jet" with k = -0.0028: level profile 1, 7e-2, 5e-3, 3e-4, 2e-5, 1e-6 for levels 2..7: a small perturbation of the
+  uniform field chi = z with u = e_z + (2D divergence-free field), where everything is small in absolute terms;
+  singular values continuous down to 1e-16, no solution after rescaling. Everything else stalls. No stage-10 jet
+  with W0 != 0, S != 0.
+- For M37: `runs/samp_A.npz` (Q = second jets of 221 real points of Y', LOW = their coefficients of levels <= 5) and
+  `runs/defect_a.npz` (rec = P, T, u11, u12, u21, W0, rho_9, rho_10 at 197 points).

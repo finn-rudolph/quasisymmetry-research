@@ -120,15 +120,24 @@ pairwise different complex (P, u11), and no loop returned to a known point: the 
 verified solutions, so this is a lower bound for the fibre of the stage-9 variety, not a statement about irreducibility.)
 
 C4 (stage 10; exact linear test of Lemma 1 evaluated in float64). On 197 real points of Y' (walks from the 16
-starts) rho_9 <= 4e-14, while rho_10 lies between 2.6e-6 and 3.7e-3 at every point with W0 != 0: none of these 6-jets
-extends to stage 10. One walk reached W0 = 0; there rho_10 = 1e-14: jets with strain and W(0) = 0 do extend to stage 10
-(the W = 0 family, known from X7). rho_10 tends to 0 with W0 along Y', so the infimum of the defect over
-{W0 != 0} is 0 and is approached only at the guard.
+starts) rho_9 <= 4e-14. At the 186 points with W0 != 0, rho_10 lies between 4.7e-7 and 3.7e-3: none of these 6-jets
+extends to stage 10. One walk reached W0 = 0 (11 points, |W0| < 3e-10); there rho_10 ~ 1e-14: jets with strain and
+W(0) = 0 do extend to stage 10 (the W = 0 family, known from X7). rho_10 tends to 0 with W0 along Y' (smallest value
+at W0 = -3e-5), so the infimum of the defect over {W0 != 0} is 0 and is approached only at the guard.
 
 C5 (stage-10 search). Staged Gauss-Newton at stage 10 from 12 + 40 random real starts (charts kappa = 1 and
-T + u12 = 1): the only limits found are jets with W0 = 0, jets with S(0) = 0, degenerations kappa -> 0, and stalls
-(residual 1e-4..1e-7) near second jets of symmetric type. No real stage-10 jet with W0 != 0 and S(0) != 0 was found.
-This is the expected picture (25 equations on a 14-dimensional total space) and no proof.
+T + u12 = 1; `runs/s10_seed3.txt`, `runs/s10W_seed11.txt`): the only limits found are a jet with W0 = 0 (and P = 0),
+four jets with S(0) = 0 (nullity 37), one spurious convergence to the uniform-field limit (kappa -> 0 with all of
+Hess chi(0) -> 0; not a solution in scaled terms), and stalls (residual 1e-4..1e-7), several of them near second jets of
+symmetric type. No real stage-10 jet with W0 != 0 and S(0) != 0 was found. This is the expected picture (25 equations
+on a 14-dimensional total space) and no proof.
+
+C6 (second jets of symmetric type; `e6_symtype.py`, `runs/symtype.txt`). With P = u11 = 0 held fixed and general
+(non-invariant) starts, 20 real stage-9 jets were found: 8 with S(0) = 0; 8 with nullity 26 and parameter rank 3, all
+INVARIANT under the half-turn (odd part of the levels <= 6 below 1e-11): the family Y_inv of M25 / M32, found here by
+an engine that knows nothing of the parity; and 4 NON-invariant jets with strain and W0 != 0, with nullity 24 and
+parameter rank 1: Y' meets {P = u11 = 0} in a real curve. So over a generic second jet of symmetric type only invariant
+jets were seen (as M32's job I9 expects), but over a curve in that 3-space there are non-invariant stage-9 jets.
 
 ## 6. Consequence for Theorem G of M32
 

@@ -1,0 +1,22 @@
+trial   0: S=0           odd/|X| 5.0e-02  T +0.3654 u12 -0.9900 u21 +0.9900  s2 +0.0000 W0 +2.4985  null 33 prank 2
+trial   1: S=0           odd/|X| 6.4e-01  T -0.5637 u12 +0.6806 u21 -0.6806  s2 +0.0000 W0 -0.4679  null 32 prank 3
+trial   3: NON-invariant odd/|X| 3.8e-01  T +0.2358 u12 +0.2659 u21 -0.3985  s2 -0.0663 W0 -2.0069  null 24 prank 1
+trial   4: S=0           odd/|X| 9.7e-01  T +0.8066 u12 -0.0788 u21 +0.0788  s2 -0.0000 W0 -2.9112  null 33 prank 2
+trial   6: S=0           odd/|X| 8.2e-01  T +0.0002 u12 -0.0002 u21 +0.0002  s2 -0.0000 W0 -0.0000  null 34 prank 2
+trial   7: NON-invariant odd/|X| 6.8e-01  T -0.7403 u12 +0.1587 u21 -0.4691  s2 -0.1552 W0 +2.3267  null 26 prank 3
+trial   8: NON-invariant odd/|X| 3.9e-02  T -0.1111 u12 -0.8472 u21 +0.3643  s2 -0.2415 W0 +3.8333  null 26 prank 3
+trial   9: NON-invariant odd/|X| 6.4e-01  T -0.3700 u12 +0.3222 u21 -1.0416  s2 -0.3597 W0 +0.1916  null 26 prank 3
+trial  10: S=0           odd/|X| 1.9e-01  T +0.3042 u12 -0.5367 u21 +0.5367  s2 +0.0000 W0 +0.9300  null 33 prank 2
+trial  13: S=0           odd/|X| 6.3e-02  T +0.0496 u12 -0.2599 u21 +0.2599  s2 -0.0000 W0 +0.8412  null 33 prank 2
+trial  15: NON-invariant odd/|X| 5.7e-01  T -0.3177 u12 -0.0954 u21 -1.3776  s2 -0.7365 W0 +1.6522  null 26 prank 3
+trial  16: NON-invariant odd/|X| 1.6e-01  T +0.2510 u12 -0.0476 u21 +0.7815  s2 +0.3670 W0 -0.8134  null 26 prank 3
+trial  19: NON-invariant odd/|X| 6.9e-01  T -0.2099 u12 +0.0153 u21 -0.1423  s2 -0.0635 W0 +0.7783  null 24 prank 1
+trial  20: S=0           odd/|X| 5.2e-01  T -0.0760 u12 +0.7277 u21 -0.7277  s2 -0.0000 W0 -2.6067  null 33 prank 2
+trial  22: NON-invariant odd/|X| 4.2e-02  T -0.2069 u12 -1.1674 u21 +0.5898  s2 -0.2888 W0 +5.4973  null 26 prank 3
+trial  24: NON-invariant odd/|X| 4.8e-01  T +0.2723 u12 -0.1089 u21 +0.1417  s2 +0.0164 W0 -0.6537  null 24 prank 1
+trial  25: NON-invariant odd/|X| 3.9e-01  T -0.4057 u12 -0.0163 u21 -0.0891  s2 -0.0527 W0 +1.6879  null 26 prank 3
+trial  26: NON-invariant odd/|X| 4.2e-01  T +0.5665 u12 -0.4937 u21 +2.2540  s2 +0.8801 W0 -0.2911  null 26 prank 3
+trial  27: NON-invariant odd/|X| 8.6e-01  T +0.2056 u12 -0.2823 u21 -0.4439  s2 -0.3631 W0 +0.3070  null 24 prank 1
+trial  28: S=0           odd/|X| 7.4e-01  T +0.6510 u12 -0.2293 u21 +0.2293  s2 -0.0000 W0 -1.6869  null 33 prank 2
+symmetric-type second jets, stage 9: 20 converged of 30: {'invariant': 0, 'NON-invariant': 12, 'S=0': 8, 'W0=0': 0} (486 s)
+[sw] 21 min since your last sync: update swarm/M36/NOTES.md, then run  swarm/sw sync M36 <TAG> "..."
