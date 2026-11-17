@@ -10,10 +10,11 @@ from gen import Gen
 
 
 class Solver:
-    def __init__(self, G, wpow=3.0, walls=None, inv=None, shift=2.0, sig=0.0):
+    def __init__(self, G, wpow=3.0, walls=None, inv=None, shift=2.0, sig=0.0, amax=0.0):
         self.G = G
         self.walls = dict(walls or {})
         self.inv = inv                      # (beta, gamma): residuals q_n / N^(n-shift), N = |W0|^(beta/3) |G0|^gamma |H|^(1-beta-gamma)
+        self.amax = amax                    # wall factor sqrt(1 + (a/amax)^4) (0: none); needs sig > 0
         self.sig = sig                      # sig_min of the wall against the symmetric limit (0: none)
         self.shift = shift                  # shift = 2: 'linear in S, degree n-2 in H' (neutral in the limits H/S -> 0, S/H -> 0)
         # weights: Bombieri norm of [Phi]_(n-4), divided by n^wpow (the conditions carry three derivatives)
@@ -61,7 +62,14 @@ class Solver:
         r = (self.sig ** 2 * g2 / 2) ** 2                      # (sig_min / sigma)^4,  sigma^2 = 2 / g2 (|S|_F^2 = 2)
         es = np.sqrt(1 + r)
         dg2 = np.array([4 * v1 * H11 + 4 * v2 * H12, 4 * v1 * a, 4 * v2 * a, 4 * v1, 4 * v2, 0, 4 * om], dtype=p.dtype)
-        return es, (r / (1 + r)) * es / g2 * dg2
+        des = (r / (1 + r)) * es / g2 * dg2
+        if self.amax:                                           # wall against the class-(a) limit a -> oo
+            ra = (a / self.amax) ** 4
+            ea = np.sqrt(1 + ra)
+            des = ea * des
+            des[0] += es * 2 * ra / (ea * a)
+            es = es * ea
+        return es, des
 
     def levvec(self, Lq):
         return np.concatenate([np.full(self.G.C[n].shape[0], float(n)) for n in range(4, Lq + 1)])

@@ -3,7 +3,7 @@ import gen  # noqa
 import numpy as np
 from gen import Gen
 from solve import Solver
-G = Gen(10); sv = Solver(G, inv=(0.75, 0.25), sig=0.3)
+G = Gen(10); sv = Solver(G, inv=(0.75, 0.25), sig=0.3, amax=1.0)
 rng = np.random.default_rng(5)
 p = rng.normal(size=G.npar(9)) * 0.4; p[0] = 0.8
 F, J, X = sv.fun(p, 10)
