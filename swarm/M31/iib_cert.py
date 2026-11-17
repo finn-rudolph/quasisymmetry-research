@@ -218,11 +218,43 @@ def chart_C():
         S.claim(zero[v], S.el[zero[v]])
     return S
 
+def chart_D2(L=9):
+    """line g0 = -16 h0 (h0 != 0), second half: GIVEN s1 = 0 (GEN element), show nr3 = ni3 = 0"""
+    raw = os.path.join(RUNS, 'iib_A_L%d.json' % L)
+    S = SLP(raw, ['h0'], extra_names=['tt'])
+    g = S.gen
+    S.note('chart D2 of (AX)(ii-b): the line g0 = -16 h0 with the extra hypothesis s1 = 0 (GEN), stage %d' % L)
+    ks1 = S.add_gen('s1v', note='hypothesis s1 = 0 (to be proved separately on this line: stage 10)')
+    active = []
+    for k in range(S.nraw):
+        active.append(S.kill(k, 's1v', ks1) if S.deg(S.el[k], 's1v') else k)
+    order = ['s2v', 'ni3', 's3v', 'ni4', 'nr4', 's4v', 'ni5', 'nr5', 's5v', 'ni6', 'nr6', 's6v', 'ni7', 'nr7']
+    order = [v for v in order if v in S.ix]
+    active, pivots = linear_elim(S, [k for k in active if k is not None], order)
+    n = g['nr3']
+    for k in active:
+        S.set_shadow(k, n)
+    cof = [S.cof(k) for k in active]
+    vars_ = [v for v in ('a6v', 'a5v', 'a4v', 'a3v', 'a2v', 'nr3') if v in S.ix and any(S.deg(f, v) for f in cof)] + ['h0']
+    print('chart D2: %d conditions n * f_i, cofactor terms %s, variables %s' % (len(active), [len(f) for f in cof], vars_), flush=True)
+    us = sing_rabinowitsch([str(f) for f in cof], 'h0', vars_)
+    assert us is not None, 'not the unit ideal'
+    ups = [parse_poly(u, S.ctx, S.ix) for u in us]
+    M, ms = clear_t(S, ups[:-1], g['h0'])
+    print('   h0^%d = sum m_i f_i; multiplier terms %s' % (M, [len(m) for m in ms]), flush=True)
+    kfin = S.step([(k, m) for k, m in zip(active, ms)], strip=False)
+    S.claim(kfin, n * g['h0'] ** M)
+    zero = back_substitute(S, pivots, {'nr3': kfin, 's1v': ks1}, ['s1v', 'nr3', 'ni3', 's2v'])
+    assert 'ni3' in zero
+    S.claim(zero['ni3'], S.el[zero['ni3']])
+    return S
+
+
 
 if __name__ == '__main__':
     which = sys.argv[1]
     t0 = time.time()
-    S = chart_C() if which == 'C' else chart_AB(which)
+    S = chart_C() if which == 'C' else (chart_D2(int(sys.argv[2]) if len(sys.argv) > 2 else 9) if which == 'D2' else chart_AB(which))
     path = os.path.join(RUNS, 'cert_iib_%s.slp' % which)
     size = S.write(path)
     print('written %s: %d elements, %.2f MB (%.1fs)' % (os.path.relpath(path, os.path.join(HERE, '..', '..')), len(S.el), size / 1e6, time.time() - t0))

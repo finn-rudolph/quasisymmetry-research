@@ -98,3 +98,17 @@ Needs: the symbolic core (to know the generic top degrees), a weight vector for 
   (`core_line.py`); msolve -e 5 (elimination order) exceeded 2.3 GB after 4 min (stopped); Rabinowitsch form running.
 - 09:25 Line D of (ii-b): Singular liftstd over Q(h0) on the minimal subset {E1, E2, F3, F4, F5} + (1 - tt s1), two
   variable orders, in the background on cores 4, 5 (`lineD_lift.py`, runs/lineD_{A,B}.out; up to 3.9 h, 3 GB cap).
+- 09:40 CORRECTION of stage labels: `elim_explore.py` did not relabel a condition that receives a substitution from a
+  higher-stage pivot; fixed (and `slices.py` does stage-pure passes). Pure stage-9 statistics (slices.py, msolve mod
+  65521 + Singular on the leading monomials): (i): 5 unknowns (s1, s2, nr2, ni2, nr3), stage 9 is zero-dimensional of
+  degree 536 at generic points (535 at (1,6,1) and (1,3,1) [h = s], 534 at points with 2h + s = 0, ...: solutions go to
+  infinity on parameter hypersurfaces), stage 10: [1] (mod p and msolve char 0) at every point tried. (ii-a) at (1,6):
+  stage 9 = symmetric component + 338 isolated non-symmetric solutions (331, 337 at other points); stage 10: exactly the
+  linear ideal (s1, nr2, nr3). Sweeps running: runs/sweep_i_s11.txt, runs/sweep_iia_s12.txt.
+  The eliminating polynomial of the 535 points at (1,6,1) (msolve -P 2 over Q, 52 s; coefficients of 5177 digits) is
+  irreducible over Q (`param_factor.py`): one Galois orbit, no decomposition to exploit.
+- 09:45 Line (1,6,tau) of (i) with the core: all 20 polys: msolve killed at 2.8 GB after 6 min; subset of 7: running.
+  M25's own variables did an s-line in 650 MB: the fully eliminated core is NOT a better msolve input.
+- 09:50 Line D: the Singular liftstd over Q(h0) ran out of the 3 GB cap after 8 min (both orders): cluster job.
+  Chart D2 (line 16h+g = 0 with the hypothesis s1 = 0): h0^5 nr3 and ni3 in the ideal at stage 9: certificate
+  `cert/cert_iib_D2.slp` verified by both checkers. So on the line only s1 = 0 (stage 10) is missing.

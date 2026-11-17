@@ -35,9 +35,13 @@ for st, d in conds:
         mon = '*'.join('%s^%d' % (n, e) for n, e in zip(X + ['tau'], key) if e)
         ts.append('%d%s' % (c, '*' + mon if mon else ''))
     polys.append((st, '+'.join(ts), len(ts)))
+SUB = os.environ.get('M31_LINE_SUBSET', '')
+if SUB:
+    keep = [int(v) for v in SUB.split(',')]
+    polys = [polys[i] for i in keep]
 print('line %s: %d polys, terms %s (%.1fs)' % (vals, len(polys), [n for st, s, n in polys], time.time() - t0), flush=True)
 tag = '_'.join(vals).replace('/', 'o')
-path = os.path.join(RUNS, 'core_line_%s_p%d.ms' % (tag, p))
+path = os.path.join(RUNS, 'core_line_%s_p%d%s.ms' % (tag, p, ('_sub' + SUB.replace(',', '-')) if SUB else ''))
 MODE = os.environ.get('M31_LINE_MODE', 'rab')
 if MODE == 'rab':
     # Rabinowitsch guard: tt * (product of the six guards on the line) = 1

@@ -37,7 +37,7 @@ def strip(f):
                 break
     return prim(f)
 
-def subs_lin(polys, v, cf, rest):
+def subs_lin(polys, v, cf, rest, pst=0):
     """v = -rest/cf, fraction-free"""
     iv = ix[v]
     out = []
@@ -56,6 +56,7 @@ def subs_lin(polys, v, cf, rest):
                     acc = acc + cs[i] * mr * pw[d - i]
                 mr = mr * (-rest)
             f = strip(acc)
+            st = max(st, pst)
         if not f.is_zero():
             out.append((st, f))
     return out
@@ -111,7 +112,7 @@ while changed:
             if not any((q - u).is_zero() or (q + u).is_zero() for u in guards):
                 guards.append(q)
         polys = [(s_, f_) for s_, f_ in polys if f_ is not f]
-        polys = subs_lin(polys, v, cf, rest)
+        polys = subs_lin(polys, v, cf, rest, st)
         unknown.remove(v)
         log.append((v, st, cf, rest))
         print('eliminated %s (stage-%d condition, %d terms): pivot %s; %d conditions left, max terms %d (%.1fs)'
