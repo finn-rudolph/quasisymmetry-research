@@ -5,7 +5,7 @@ of jets with strain at an axis-type point lies over {P = u11 = 0}.** There is a 
 REAL points over second jets that are not of stellarator-symmetric type (one point certified by interval arithmetic).
 So the pointwise hypothesis (AXG'_9) of M32's Theorem G is false, and the theorem needs a statement at stage >= 10,
 naturally (AXG_10): no real stage-10 jet with strain at an axis-type point with W != 0. For (AXG_10) there is only
-numerical evidence (none of 186 sampled real points of Y' with W0 != 0 extends to stage 10; a direct search finds nothing), and it
+numerical evidence (none of 186 sampled real points of Y' extends to stage 10; a direct search finds nothing), and it
 cannot be tested by slices with fixed second jet. No field was constructed or excluded. Jets are not fields.
 Statements and proofs: `theorem.md`. Log: `NOTES.md`.
 
@@ -19,7 +19,7 @@ Statements and proofs: `theorem.md`. Log: `NOTES.md`.
 | 4 | Local structure: at 16 independently found real jets with (P, u11) != 0, S != 0, W0 != 0 the stage-9 variety in normal form is smooth of dimension 26 = 3 + 23 (23 affine directions of levels 7-9), the projection to the second jet has rank 3, and each jet is isolated over its second jet | numerical (float64, singular-value gaps 1e5..1e8) | `search9.py`, `ana9.py`, `runs/s9_seed2.npz` |
 | 5 | The image V' of Y' in the parameter 5-space is 3-dimensional, not inside {P = u11 = 0}, and satisfies no polynomial relation of degree <= 5 (221 real samples); it contains second jets with det Hess_perp psi > 0 (elliptic type; observation of M37 on these samples) | numerical | `e2_sample.py`, `e4_interp.py`, `runs/samp_A.npz` |
 | 6 | Many sheets: over one triple (T, u12, u21), 60 monodromy loops gave 10 further verified stage-9 jets with pairwise different complex (P, u11), no return to a known point: the degree of Y' over the (T, u12, u21)-space is large (not determined) | numerical (verified end points; lower bound) | `mono.py`, `runs/mono_a2.txt`, `runs/mono_a.npz` |
-| 7 | Stage 10 on Y': relative extension defect rho_10 between 4.7e-7 and 3.7e-3 at all 186 sampled real points with W0 != 0 (the same test at stage 9 gives <= 4e-14): none extends. rho_10 -> 0 as W0 -> 0 (smallest value at W0 = -3e-5); at W0 = 0 jets with strain extend (rho_10 ~ 1e-14 on 11 points with |W0| < 3e-10) | numerical; the test itself is exact linear algebra (item 2) | `e5_defect.py`, `runs/defect_a.txt` |
+| 7 | Stage 10 on Y': relative extension defect rho_10 between 4.7e-7 and 3.7e-3 at all 186 sampled real points with S(0) != 0 (the same test at stage 9 gives <= 4e-14): none extends, including points next to W0 = 0 (|W0| = 3e-5: rho_10 = 4.7e-7). rho_10 is small where the strain is small and vanishes (1e-14) at the 11 points where a walk ran into S(0) = 0 | numerical; the test itself is exact linear algebra (item 2) | `e5_defect.py`, `runs/defect_a.txt`, `runs/defect_a.npz` |
 | 8 | Direct search at stage 10 (staged Gauss-Newton, 12 starts in the chart kappa = 1, 40 in the chart T + u12 = 1): limits are a jet with W0 = 0, four jets with S(0) = 0, one spurious uniform-field limit (kappa -> 0), and stalls, several near symmetric type; no real stage-10 jet with W0 != 0 and S(0) != 0 | numerical, no proof of absence | `e3_stage10.py`, `runs/s10_seed3.txt`, `runs/s10W_seed11.txt` |
 | 9 | Over second jets of symmetric type (P = u11 = 0 fixed, general starts): the invariant family Y_inv is found (8 jets, nullity 26, parameter rank 3, odd part < 1e-11), and 4 NON-invariant jets with strain and W0 != 0 of nullity 24, parameter rank 1: Y' meets {P = u11 = 0} in a real curve. Over a generic symmetric-type second jet only invariant jets were seen | numerical | `e6_symtype.py`, `runs/symtype.txt` |
 
@@ -52,8 +52,10 @@ Statements and proofs: `theorem.md`. Log: `NOTES.md`.
 - A statement at stage 10 must be made on Y' as well. Y' has no explicit description: its image V' has high degree
   and is multi-sheeted over (T, u12, u21). Exact points of Y' (mod p) are not available; the tools here work over R
   and C.
-- The guard W != 0 is essential at stage 10: Y' runs into {W0 = 0}, where jets with strain extend, and the extension
-  defect tends to 0 there. A proof of (AXG_10) has to use W != 0 quantitatively.
+- Stage-10 jets with strain exist on {W0 = 0} (one found by the direct search: P = 0, T = -u12, u11 = 0.35; the W = 0
+  family is known from X7), so (AXG_10) needs its guard W != 0. On Y' itself the defect stays positive up to W0 = 0
+  and becomes small only with the strain. (An earlier version of this file said that Y' runs into {W0 = 0} with
+  vanishing defect; the points in question have S(0) = 0.)
 
 ## 4. Not done / open
 

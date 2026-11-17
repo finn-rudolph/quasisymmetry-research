@@ -121,14 +121,18 @@ equations < 1e-9), with pairwise different complex (P, u11) (distances > 0.11); 
 are verified solutions, so this is a lower bound for the fibre of the stage-9 variety, not a statement about
 irreducibility.)
 
-C4 (stage 10; exact linear test of Lemma 1 evaluated in float64). On 197 real points of Y' (walks from the 16
-starts) rho_9 <= 4e-14. At the 186 points with W0 != 0, rho_10 lies between 4.7e-7 and 3.7e-3: none of these 6-jets
-extends to stage 10. One walk reached W0 = 0 (11 points, |W0| < 3e-10); there rho_10 ~ 1e-14: jets with strain and
-W(0) = 0 do extend to stage 10 (the W = 0 family, known from X7). rho_10 tends to 0 with W0 along Y' (smallest value
-at W0 = -3e-5), so the infimum of the defect over {W0 != 0} is 0 and is approached only at the guard.
+C4 (stage 10; exact linear test of Lemma 1 evaluated in float64). On 197 real points of the stage-9 variety (walks
+from the 16 starts) rho_9 <= 4e-14. At the 186 points with S(0) != 0, rho_10 lies between 4.7e-7 and 3.7e-3: none of
+these 6-jets extends to stage 10. They include points next to W0 = 0 with strain (one walk crosses W0 = 0; at
+|W0| = 3e-5, (u11, s2) = (0.076, -0.060), rho_10 = 4.7e-7, the same size as at its neighbours with |W0| ~ 1e-3): along
+Y' the defect does not vanish at W0 = 0. rho_10 is small where the strain is small (rank correlation 0.5 with
+|u11| + |s2|). One walk ran into the locus S(0) = 0 (11 points with u11 = s2 = 0, and W0 = 0 as well); there
+rho_10 ~ 1e-14: those jets, without strain at the point, extend. [Corrected 12:20: an earlier version of this item and
+two bulletin lines read these 11 points as "jets with strain at W0 = 0"; they have S(0) = 0.]
 
 C5 (stage-10 search). Staged Gauss-Newton at stage 10 from 12 + 40 random real starts (charts kappa = 1 and
-T + u12 = 1; `runs/s10_seed3.txt`, `runs/s10W_seed11.txt`): the only limits found are a jet with W0 = 0 (and P = 0),
+T + u12 = 1; `runs/s10_seed3.txt`, `runs/s10W_seed11.txt`): the only limits found are a jet with W0 = 0, P = 0 and
+strain u11 = 0.35 (nullity 34; jets with strain on W = 0 are known to exist at every stage, X7),
 four jets with S(0) = 0 (nullity 37), one spurious convergence to the uniform-field limit (kappa -> 0 with all of
 Hess chi(0) -> 0; not a solution in scaled terms), and stalls (residual 1e-4..1e-7), several of them near second jets of
 symmetric type. No real stage-10 jet with W0 != 0 and S(0) != 0 was found. This is the expected picture (25 equations

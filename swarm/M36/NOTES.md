@@ -7,10 +7,12 @@ at an axis-type point with W(0) = -0.4566, strain s1 = -0.3824 and P = 0.4759 ex
 Theorem G needs a statement at stage >= 10, naturally (AXG_10).
 (2) NUMERICAL: the stage-9 variety has a second real 3-dimensional family Y' (besides the invariant family Y_inv):
 smooth of dimension 26 = 3 + 23 in normal form, image V' in the parameter 5-space 3-dimensional, of high degree, many
-sheets over (T, u12, u21); Y' meets {P = u11 = 0} in a curve of non-invariant jets and runs into {W0 = 0}.
-(3) NUMERICAL, stage 10: none of 186 sampled real points of Y' with W0 != 0 extends (exact linear test, defect 4.7e-7 ..
-3.7e-3 against 1e-14 at stage 9); the defect tends to 0 with W0, and jets with W0 = 0 and strain do extend; a direct
-search (52 starts) finds no real stage-10 jet with W0 != 0 and S(0) != 0. (AXG_10) is open.
+sheets over (T, u12, u21); Y' meets {P = u11 = 0} in a curve of non-invariant jets, crosses {W0 = 0} and reaches
+{S(0) = 0}.
+(3) NUMERICAL, stage 10: none of 186 sampled real points of Y' (S(0) != 0) extends (exact linear test, defect 4.7e-7 ..
+3.7e-3 against 1e-14 at stage 9), also next to W0 = 0; the defect is small where the strain is small; a direct search
+(52 starts) finds no real stage-10 jet with W0 != 0 and S(0) != 0 (it finds one with W0 = 0 and strain: the W = 0
+family). (AXG_10) is open.
 (4) The exact route of the brief (symbolic second jet, slices of the total space, msolve) does not pay: over a fixed
 triple with (P, u11) symbolic the reduced system has 20 equations, 22 variables, degree 19, 28205 terms.
 Nothing is running. Large files in `runs/` (t2_3_m1*, > 2 MB) are not committed; regenerate with the commands in Sec. 5.
@@ -158,3 +160,13 @@ stage-10 question; not tried. (d) An exact mod-p confirmation of Y' needs a bett
 - Cleaned `runs/`: debugging scripts and the exact-slice files t2_3_m1* removed (regenerate:
   `swarm/sw run M36 swarm/M36/gx7_export_sym.py --p 32003 --L 9 --tag t2_3_m1 -- 2 3 -1`, then
   `swarm/sw run M36 swarm/M36/gx8_reduce_sym.py t2_3_m1 --mode full`).
+
+## 9. CORRECTION (12:20): what the walk of Sec. 5 reached
+
+The 11 points of `defect_a` with rho_10 ~ 1e-14 have u11 = s2 = 0 (and W0 = 0): the walk ran into the locus S(0) = 0,
+not into "W0 = 0 with strain". Sec. 5's sentence "the jets with W0 = 0 and strain DO extend ... rho_10 -> 0 as
+W0 -> 0" is wrong as an inference from that walk. Facts: (i) a stage-10 jet with W0 = 0 and strain exists (direct
+search, `runs/s10_seed3.txt` trial 1: P = 0, T = -u12 = 0.0112, u11 = 0.352, nullity 34); (ii) on Y' the defect does
+NOT tend to 0 at W0 = 0: the walk of start 16 crosses W0 = 0 with strain (0.076, -0.060) and rho_10 = 4.7e-7 at
+|W0| = 3e-5, like its neighbours at |W0| ~ 1e-3; (iii) rho_10 correlates with the size of the strain (Spearman 0.5)
+and vanishes where the walk reached S(0) = 0. theorem.md C4 and result.md item 7 are corrected.
