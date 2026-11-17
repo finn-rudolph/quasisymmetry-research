@@ -190,8 +190,10 @@ reality; curves that exist without symmetry, where M28 found the obvious ones le
 - After maintenance (17 Nov 21:00): watch the (AX) jobs start; act on (AX) results (section 5).
 - Referee round-7 lanes as they end (M31, M32, M34, M36, M37 done 17 Nov; M38 referee running); M35 paused. Lanes
   running: none; ask the user before filling the free slots.
-- M38's cluster search MS10a/b/u/w (29456727-30): when each ends, run the analysis in `swarm/M38/cluster/README.md`
-  (zeros, ana2.py, rho.py, ana.py --top 20); any `zero` with W0, G0 != 0 is a candidate: refine10.py, then certify.
+- M38's cluster search MS10a/u/w (29456727, 29456729-30; MS10b cancelled) and calibration CALa/CALp/CALb (29462091,
+  29462093-94): when they end, run the analysis in `swarm/M38/cluster/README.md` (zeros; `cover.py ... --match
+  swarm/M38/cluster/plants.json` for coverage; `cal_report.py out/M38/CAL` for the hit rate on planted zeros); any `zero`
+  with W0, G0 != 0 is a candidate: refine10.py, then certify. Reading: isolated zeros are excluded only if N x rate >> 3.
 - When M31's LD (29430077) passes: it certifies only the final identity over five polynomials; the reduction from the raw
   stage-10 conditions (`swarm/M31/cluster/lineD_gen.py`) still needs a straight-line certificate checked by both of M31's
   checkers before (AX)(ii-b) on the line 16h + g = 0 counts as exact (referee M31).
