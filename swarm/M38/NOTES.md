@@ -133,3 +133,10 @@ complex; classification of limits by (residual, a, G0, W0, |c|); deflation of {G
   `refine10.py` on C3 #7: all 1045 equations 2e-33 at 40 digits, G0 = 4e-31, W0 = -92.7126).  Best candidate
   A3_w1_001 #15 (a 1.804, G0 0.872, W0 -0.0302): |F| = 3.85e-13 decreases by 0.15 % per iteration (3.63e-13 after 40
   iterations at 30 digits): NOT a zero limited by round-off; a flat valley floor. P3 (planted isolated zero): 0 hits in 62.
+- 14:32 `mpref.py --mpjac` (Jacobian by forward differences of the mpmath residual, accurate to 15 digits; control zero:
+  same 3-iteration convergence to 3e-24). Best candidate A3_w1_001 #15: |F| = 2.40e-11 -> 6.9e-12 -> 1.4e-12 -> 5.5e-13
+  -> 4.06e-13 -> 3.85e-13 -> 3.82e-13 -> 3.81e-13 with relative gradient 0.4 -> 0.025: it converges to a STATIONARY POINT
+  WITH |F| = 3.8e-13 > 0 (a, G0, W0 = 1.80417, 0.87159, -0.03021): a positive local minimum in exact arithmetic, not a
+  zero. With log(|W0|^(1/3)/|H|) pinned: 4.2e-13. (Logs `runs/mpref_A3_w1_001_15_{free,pin}.txt`.)
+  P3 final: 86 starts, 0 hits of the planted ISOLATED zero. Z4 (complex, no walls): 19 starts, no zero (min 1.5e-8,
+  unconverged, |H| 20).

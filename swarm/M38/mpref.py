@@ -122,6 +122,31 @@ def main():
 
     p = [mp.mpf(float(v)) for v in pf]
     t0 = time.time()
+    mpjac = '--mpjac' in sys.argv
+    nproc = int(sys.argv[sys.argv.index('--proc') + 1]) if '--proc' in sys.argv else 3
+    hfd = mp.mpf(10) ** (-(mp.mp.dps // 2))
+
+    global fdcols
+
+    def fdcols(args):
+        pp, F0, cols_ = args
+        out_ = []
+        for j in cols_:
+            q_ = list(pp); q_[j] = q_[j] + hfd * mp.mpf(float(csc[j]))
+            Fj, _ = M.F(q_)
+            out_.append([float((Fj[i] - F0[i]) / hfd) for i in range(len(F0))])
+        return cols_, out_
+
+    def jac_mp(pp, F0):
+        """Jacobian w.r.t. the scaled parameters by forward differences of the mpmath residual (accurate to dps/2 digits)"""
+        Js_ = np.zeros((len(F0), len(pp)))
+        parts = [list(range(w, len(pp), nproc)) for w in range(nproc)]
+        import multiprocessing as mpc
+        with mpc.get_context('fork').Pool(nproc) as pool:
+            for cols_, out_ in pool.map(fdcols, [(pp, F0, c) for c in parts]):
+                for j, col in zip(cols_, out_):
+                    Js_[:, j] = col
+        return Js_
     Fm, Xm = M.F(p)
     f = mp.sqrt(sum(v * v for v in Fm))
     Ff, _, _ = sv.fun(pf, 10)
@@ -130,6 +155,12 @@ def main():
     for it in range(1, maxit + 1):
         pfl = np.array([float(v) for v in p])
         Js, rpin = jac(pfl)
+        if mpjac:
+            Jm = jac_mp(p, Fm)
+            if pin:
+                Js = np.vstack([Jm, Js[-1:]])
+            else:
+                Js = Jm
         Fv = np.array([float(v / f) for v in Fm])                    # unit vector, exact direction to 16 digits
         if pin:
             Fv = np.concatenate([Fv, [rpin / float(f)]])
@@ -151,7 +182,7 @@ def main():
         if not ok:
             print('no decreasing step: stop'); break
         p, Fm, Xm, fold, f = pn, Fn, Xn, f, fn
-        if it % 5 == 0 or it < 5 or f < mp.mpf(10) ** (-(mp.mp.dps - 8)):
+        if it % 5 == 0 or it < 5 or mpjac or f < mp.mpf(10) ** (-(mp.mp.dps - 8)):
             inv = G.invariants(np.array([float(v) for v in Xm]))
             print('  it %3d: |F| = %s  grel %.1e  mu/s0^2 %.0e | a %.5f G0 %+.5f W0 %+.5g |H| %.3f (%.0f s)'
                   % (it, mp.nstr(f, 6), grel, mu / s[0] ** 2, inv['a'], inv['G0'], inv['W0'], inv['hnorm'], time.time() - t0), flush=True)
