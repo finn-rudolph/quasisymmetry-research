@@ -1,9 +1,11 @@
 # M32 NOTES
 
-**Status (17 Nov 08:40):** (1) axis lemma + near-axis dictionary PROVED and machine-checked (theorem.md Sec. 1, 2);
-(2) new reduction for the GENERAL vacuum case: Theorem G ((AXG'_L) => no closed elliptic axis, no stellarator symmetry,
-theorem.md Sec. 3), implication proved, statement (AXG') open with first evidence; (3) structure of (AX)(i) on a slice
-(Sec. 3 below). Running / next: evidence for (AXG'_9) on slices (too big for 2 GB without tricks: cluster job to write).
+**Status (17 Nov 09:00):** main results in `result.md` / `theorem.md`: (1) axis lemma + near-axis dictionary (proved,
+machine-checked); (2) the MECHANISM of (AX)(i): re-centring along the axis + linearised odd stage-9 system (TR_9);
+(inv, det M) = [1] on every slice tested, which re-proves (AX)(i) there from stage-9 data with an independent engine;
+(3) Theorem G: the general vacuum case (no stellarator symmetry) follows from one pointwise statement (AXG'_L) at axis
+points; evidence for (AXG'_9): finiteness on a slice + F_p-point statistics. Running: `gx11_tr.sh` (TR slices, output
+runs/gx11.txt), `gx6_langweil.sh` (runs/gx6.txt). (AX)(i), (ii-a) for all parameters: NOT proved.
 
 ## 1. Near-axis dictionary and the axis lemma (LEMMA; theorem.md Sec. 1-2; check `x1_axis_check.py`: ALL OK)
 
@@ -62,10 +64,26 @@ level-1,3 flow through the singular point a = 0 = M23's third-order near-axis fa
   complex exceptions to (i), if any, have codimension >= 2 in (h,g,s).
 - msolve on the general stage-9 / stage-10 systems (9 variables, degree <= 13): > 2 GB.
 
-## 5. Next steps
+## 5. The mechanism of (AX)(i) (theorem.md Sec. 4; added 08:50-09:00)
 
-1. Cluster job for (AXG'_9), (AXG_10) on slices (`cluster/README.md`, to write): gx1_export + gx2_reduce + msolve.
-2. Locally: more dimension bounds (one variable fixed) on other general slices; parity-adapted coordinates at invariant
-   second jets to see whether non-invariant stage-9 solutions exist there.
-3. A symbolic-parameter engine for general axis-type jets (line variables along the Frenet normal with all normal
-   harmonics m >= 0, or M31's qexp generalised): needed for a parametric decision of (AXG').
+Parity-adapted exporter `gx7_export_sym.py` (kernel coordinates e<L>_<i> even, o<L>_<i> odd under the half-turn about the
+Frenet normal; (P, u11) symbolic; stages <= 9; needs only the 1-jet numerically): kernel of level n = (floor(n/2)+3) even
++ rest odd; conditions at stages 4..9: 0,2,2,6,6,12 even (= the invariant counts) and 1,1,4,4,9,9 odd; validation and
+parity checks pass. BUG FIXED: `from gen21 import *` rebinds HERE to swarm/M21 (one output file had landed in
+swarm/M21/runs; moved back at once, M21 is unchanged in git).
+`gx10_lin.py`: invariant system = 5 equations in 5 even unknowns (3 of level 3, 2 of level 4), 535/536 solutions;
+linearised odd system after constant-pivot elimination = SQUARE matrix M(e) in (5 or 4 odd unknowns, dP, du11), 4 odd
+top-level coordinates free; det M: ~26300 terms, degree 34; ideal (inv, det M) = [1] on every slice (runs/gx11.txt).
+Re-centring (Lemma 5): the translate of a stage-10 jet along the axis is a tangent vector of Z_9 with
+d(P+u11) = -2 s2 (T - tau) = g s. So no stage-10 jet over an invariant stage-9 jet with det M != 0.
+`gx9_recentre.py`: same at single F_p-rational invariant jets (p = 17, 19): odd Jacobian 28x32, rank 28, kernel = junk.
+Stage-10 conditions on the invariant stage-9 variety = M(e) r(e) = 0 (r = re-centring vector, (P+u11)-component g s).
+
+## 6. Next steps
+
+1. Cluster: `cluster/README.md` (G9a-e, I9, I10).
+2. Symbolic (T, u12, u21) in gx7 (only X[level <= 2] changes): (TR_9) parametrically = the hypersurface H = image of
+   {det M = 0}; then M r = 0 on H. And (AXG'_9) on parameter planes.
+3. (ii-a): third-order re-centring (for s = 0 the type is left at order l^3 with rate ~ g * d^2 s2/dl^2); not started.
+4. Real structure: sign of det M on the 55 real stage-9 jets (needs gx7 over Q or CRT); not done.
+5. Pressure / W = 0 analogues of the axis lemma (for M35 / M34).

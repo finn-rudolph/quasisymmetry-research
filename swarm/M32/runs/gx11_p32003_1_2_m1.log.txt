@@ -1,0 +1,16 @@
+bilinear structure extracted (9.8s)
+level 3: kernel 8 = 4 even + 4 odd; stage-4 conditions: 1 (0 even, 1 odd)
+level 4: kernel 9 = 5 even + 4 odd; stage-5 conditions: 3 (2 even, 1 odd)
+level 5: kernel 10 = 5 even + 5 odd; stage-6 conditions: 6 (2 even, 4 odd)
+level 6: kernel 11 = 6 even + 5 odd; stage-7 conditions: 10 (6 even, 4 odd)
+level 7: kernel 12 = 6 even + 6 odd; stage-8 conditions: 15 (6 even, 9 odd)
+level 8: kernel 13 = 7 even + 6 odd; stage-9 conditions: 21 (12 even, 9 odd)
+level 3 built; stage 4: 1 equations, max terms 6 (0.0s)
+level 4 built; stage 5: 3 equations, max terms 32 (0.0s)
+level 5 built; stage 6: 6 equations, max terms 101 (0.0s)
+level 6 built; stage 7: 10 equations, max terms 287 (0.0s)
+level 7 built; stage 8: 15 equations, max terms 776 (0.1s)
+level 8 built; stage 9: 21 equations, max terms 1991 (0.4s)
+validation (random point: pivot rows hold, conditions = Ccal x residual): True
+parity of the equations as labelled: True
+MODEL: 65 variables (63 kernel coordinates + ['Pp', 'q11']), 56 equations (28 even, 28 odd), max degree 8; written runs/gx11_p32003_1_2_m1.json (12.6s)

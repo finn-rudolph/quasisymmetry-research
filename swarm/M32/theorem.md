@@ -146,3 +146,70 @@ propagation lemma, no analyticity of u, and only the strain AT the axis point is
 jets are expected to form a 3-dimensional set, and the invariant jets (which exist at stage 9: Section 4) already are
 one; so (AXG_9) is false, while (AXG'_9) is not excluded by anything known. The exceptional locus only has to be one
 that the axis equations of Lemma 2 cannot follow.
+
+## 4. Why stage 10 removes the jets with strain at the crossing: re-centring along the axis
+
+Z_L denotes the set of stage-L jets (polynomial pairs (chi, u), guide Definition 4.1), an affine scheme defined by the
+stage-L equations; "tangent vector" means Zariski tangent vector.
+
+**Lemma 5 (re-centring; proved).** Let J = (chi, u) be a stage-(L+1) jet, L >= 2. For d in R^3 let J_d be the Taylor
+polynomials of (chi - chi(d), u) at the point d, truncated to stage L (chi to degree L, u to degree L-1). Then every
+stage-L equation, evaluated on J_d, is O(|d|^2). Hence (d/de) J_(e d) at e = 0 is a tangent vector of Z_L at the
+truncation J_0 of J, for every direction d.
+Proof. Let E(x) be one of the polynomials div u, [u, grad chi]_i, u.grad chi - 1 formed from J. As J is a stage-(L+1)
+jet, E vanishes through degree L-1 (div, bracket) resp. L (product). The stage-L equations of J_d are Taylor coefficients
+at d of the same polynomial expressions formed from the truncations; the truncated terms (chi_(L+1), u_L) enter them
+only in degrees >= L-1 (div, bracket) resp. >= L (product), which stage L does not use. So they are the coefficients
+D^alpha E(d)/alpha! with |alpha| <= L-2 (resp. L-1), and D^alpha E(d) = O(|d|^(L-|alpha|)) (resp. O(|d|^(L+1-|alpha|))),
+which is O(|d|^2).  QED
+
+Normal form: rotations, dilations and (chi, u) -> (chi/mu, mu u) act on Z_L, so the re-centred jets may be brought to
+normal form along the way; if the base point is of axis type and d is the axis direction, the re-centred base points are
+of axis type to first order (D(u x B)(0) e_z = 0 in normal form). The second jet (P, T, u11, u12, u21) of the
+re-centred normalised jet at arclength l has, at l = 0, the derivative given by Lemma 2; in particular
+
+    d(P + u11)/dl = -2 s2 (T - tau)        (Lemma 2 (e); equal to g s at the crossing in the notation of (AX)).
+
+(Lemma 2 (a)-(f) are identities between the coefficients of any jet of stage >= 4: `x1_axis_check.py`, Part C.)
+
+**Proposition 6 (mechanism; proved).** Let J_0 be a stage-L jet (L >= 4) at an axis-type point with W != 0 and
+s2 != 0. If every tangent vector of the scheme of normal-form axis-type stage-L jets at J_0 has d(P + u11) = 0, then J_0
+has no extension to a stage-(L+1) jet.
+Proof. An extension J gives, by Lemma 5 with d along the axis, a tangent vector at J_0 with
+d(P + u11) = -2 s2 (T - tau) != 0 (T - tau != 0 because W != 0, Lemma 2 (d)).  QED
+
+Parity. The half-turn sigma about e_x acts on jets at an axis-type point in normal form,
+(chi, u) -> (-chi o sigma, -sigma_* u); P and u11 are odd, T, u12, u21 even. In a parity-adapted basis of the kernels
+(`gx7_export_sym.py`; kernel of level n: floor(n/2) + 3 even and n + 2 - floor(n/2) odd coordinates) every condition is
+an even or an odd function of the odd variables (odd kernel coordinates, P, u11). The even conditions restricted to the
+invariant locus {odd = 0} are the conditions of the invariant jets (0, 2, 2, 6, 6, 12 at stages 4..9: the counts of the
+guide, Sec. 4.3); the odd ones vanish there (1, 1, 4, 4, 9, 9 at stages 4..9). At an invariant jet J_0 the tangent space
+splits, and the odd part is the kernel of the LINEARISED ODD SYSTEM, a linear system in the odd directions
+(odd kernel coordinates, dP, du11) whose coefficients are polynomials in the even coordinates of J_0.
+
+**(TR_9)** (transversal rigidity) at an invariant stage-9 jet J_0 with g s != 0: every solution of the linearised odd
+stage-9 system at J_0 has dP + du11 = 0.
+
+**Corollary 7 (proved implication).** If (TR_9) holds at every invariant stage-9 jet over the axis-type second jet
+(0, h, 1, h - g/2, 2s - h + g/2), g s != 0, then there is no invariant stage-10 jet over it: (AX)(i) at (h, g, s). More
+generally no stage-10 jet at all restricts to an invariant stage-9 jet where (TR_9) holds.
+Proof. Proposition 6 with L = 9; the re-centring vector of an invariant jet along the axis is odd.  QED
+
+So the explanation of (AX)(i) is: **the strain at the crossing is the rate at which the second jet leaves the
+stellarator-symmetric type along the axis (d(P + u11)/dl = g s); off that type the stage-9 conditions for jets with strain
+are overdetermined (after linear elimination: as many odd equations as odd directions INCLUDING the two parameters P,
+u11), and their linearisation at the invariant jets is non-degenerate.** The guards of (AX)(i) are exactly g s != 0, the
+stage is 9 + 1. On the stage-9 invariant variety V_9 the stage-10 conditions say M(e) r(e) = 0, where M is the matrix of
+the linearised odd system and r the (odd) re-centring vector, whose (P + u11)-component is g s; so stage-10 jets can
+only lie over the hypersurface {det M = 0} of V_9.
+
+Evidence for (TR_9) (CLAIM: exact mod p; `gx7_export_sym.py`, `gx10_lin.py`, `gx11_tr.sh`, `runs/gx11.txt`): after
+constant-pivot elimination the linearised odd system is a square matrix M(e) (6 x 6 or 7 x 7; four odd top-level
+coordinates do not occur) over the ring of the 5 essential even unknowns; the invariant system has 5 equations in these
+5 unknowns with 535 or 536 solutions over the algebraic closure (the same number as M25's line engine gives: 535 at
+(1, 6, 1); the engines are independent); and the ideal (invariant equations, det M) is the unit ideal on every slice
+tested (list in result.md). On such a slice this proves, mod p, (AX)(i) by stage-9 data alone, by a route independent of
+M25 / M27's stage-10 computations; (1, -2, 3/2) is X29's second jet (excluded over Q at stage 10).
+What this does not give: a proof for all parameters. det M = 0 cuts a surface out of the three-dimensional variety V_9;
+over the image of that surface in the (h, g, s)-space (a hypersurface, unknown) (TR_9) fails and the remaining stage-10
+conditions are needed.
