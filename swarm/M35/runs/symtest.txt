@@ -1,0 +1,1 @@
+Killed by hand at 09:29 (pause): symbolic-parameter (ii-b) generation at stage 9 had run 19 min, 1.36 GB (cap 2 GB), not finished; cluster jobs 29430057 / 29430058.

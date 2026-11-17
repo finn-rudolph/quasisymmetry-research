@@ -19,3 +19,11 @@ NOTE (generation at stage 11, 12). The pointwise engine must go to level 10 (sta
 takes 3-4 minutes and < 1 GB; stage 11 was started locally (see `swarm/M35/result.md` Sec. 4 for its outcome). Give the
 generator 32 GB and 2 h to be safe; it is single-threaded. With symbolic parameters (AXP_iib_sym) the generator needs
 more than 2 GB already at stage 9 (locally > 1.3 GB after 7 min): give it 64 GB.
+
+CAVEAT (17 Nov, 09:35): msolve 0.11.0 silently IGNORES a numeric factor that is not the first factor of a monomial
+(`zg1*16*h0` is read as `zg1*h0`; test: `1-zg1*16*x-zg1*8*y, x-3, y-5` returns zg1 = 1/8 instead of 1/88). The first
+version of the `--guards` writer of `ax1.py` produced such monomials; it is fixed (coefficients first:
+`1-16*zg1*h0-8*zg1*p0-8*zg1*l0-zg1*g0`). **AXP_iib_sym inputs must be generated with the fixed `ax1.py`** (the commit
+of the bulletin line "M35 PAUSED" or later); inputs generated earlier have the wrong second guard (h0 + p0 + l0 + g0)
+and would give a meaningless non-unit answer. The numeric-slice jobs AXP_i, AXP_iia use no guards and are not affected
+(all their monomials come from python-flint's printer, coefficient first; Rabinowitsch lines are `1-tau*<var>`).

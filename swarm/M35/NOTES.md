@@ -1,5 +1,53 @@
 # M35 notes: the line system with pressure and its Lemma F
 
+## RESUME HERE (paused 17 Nov ~09:35 machine time, on the orchestrator's request; waiting for cluster results)
+
+**State.** Done and committed: the line system with pressure (normal orders 1, 3 in closed form, `pline.py`), validated
+five ways; Lemma F_p (theorem.md Sec. 4) and Theorem A_p (Sec. 5): the pressure case rests on ONE pointwise statement
+(AX_p); pointwise engine at the crossing (`pcross.py`, `ax1.py`, `axrun.sh`); regression `lemmaFp_check.sh` (11 steps,
+ALL OK from a clean state, `runs/lemmaFp_check.txt`). result.md and theorem.md are current; do NOT rewrite them, only
+update result.md Sec. 4 (the evidence table) and the status line when cluster results arrive.
+Local evidence for (AX_p) (mod p, slices; result.md Sec. 4): (ii-b) at stage 9 on 9 slices x 2 primes, and at stage
+10 on 2 slices of the line 16 h^ + g0 = 0 (h^ = h0 + (p0+l0)/2); vacuum cross-checks reproduce M27 (ii-b) and X29's
+excluded jet (i); (i) with pressure at stage 10: NON-unit, and the count says why (9 conditions in 9 unknowns after
+linear elimination; vacuum 10 in 5): with pressure parts (i), (ii-a) need stage >= 11.
+All local computations are stopped (the stage-11 generation of (i) ran 11 min / 0.73 GB without error and was killed;
+the 4-parameter symbolic export ran 19 min / 1.36 GB, unfinished). No msolve inputs are left in runs/.
+
+**Queued cluster jobs (orchestrator, after maintenance) and what each decides.**
+| Job | What | Outcome -> action |
+|---|---|---|
+| AXPi 29430052 (65521), 29430054 (32009): slice (1,6,1/2,-1/3), s0 = 3/2; 29430056: slice (-1,-6,2/3,1/5), s0 = -2 (65521); stage 11, file `_base.ms` | (AX_p)(i): no jet with non-zero strain at the axis point | `[1]` at both primes: (i) holds at stage 11 on the slice (CLAIM): put it in result.md Sec. 4, state (AX_p) with L = 11, post CLAIM; next: the other slices of cluster/README.md, then `--s0 sym` with guard s0 (a line). NON-unit: first read the generator's log line "N conditions, M unknowns" (is stage 11 really overdetermined after elimination?); rerun with `--L 12`; if still non-unit at 12 (M19's count there is -10): get dimension / degree (msolve -P 1 or Singular), look for real points, rebuild one jet over Q and check it with the Cartesian pattern of `v3_cartesian.py`: that would be a first-order finding (a non-symmetric jet with pressure at an axis-type point), post it at once and push to stages 13, 14. Out of memory: `-m` pair cap, larger node. |
+| AXPiia 29430051 (65521), 29430053 (32009): slice (1,6,1/2,-1/3); AXPiia2 29430055: slice (-1,-6,2/3,1/5); stage 11, files `_base.ms`, `_nr2.ms`, `_ni2.ms` | (AX_p)(ii-a): s_v(x0) = 0 forces m_v''(x0) = 0 | targets `[1]` (base non-unit = Killing jets): (ii-a) holds at stage 11 on the slice; with (ii-b) and (i): all of (AX_p) on that slice mod p, post CLAIM. Target non-unit: `--L 12`; if it persists, the surviving component has s0 = 0, n_2 != 0 (zero strain at the point, v0'' != 0; compare X36's (B_p)_8 jet at a generic point): extract it, check reality. |
+| AXPiibS 29430057 (65521), 29430058 (32009): (ii-b), (h0, g0, p0, l0) symbolic, stage 9, guards g0 and 16h0+8p0+8l0+g0; files `_s1.ms`, `_nr3.ms`, `_ni3.ms` | (ii-b) for ALL parameters off the two guards | **The inputs must come from the fixed `ax1.py` (see CAVEAT below); check the third line of the .ms file: it must read `1-16*zg1*h0-8*zg1*p0-8*zg1*l0-zg1*g0`.** `[1]` x 3 at both primes: (ii-b) holds mod p for all (h0, g0, p0, l0) with g0 (16 h^ + g0) != 0; then the line 16 h^ + g0 = 0 at stage 10 with three symbolic parameters (add an option to ax1.py that appends the linear equation 16*h0+8*p0+8*l0+g0 instead of the guard), and an exact proof over Q in M31's style (their vacuum result is the p0 = l0 = 0 slice and must agree: guards g, h, 16h+g; six exceptional points on 12h^2-5hg-2 = 0). Non-unit: find the exceptional parameter locus on one-parameter lines (fix three parameters numerically), compare with M31's vacuum chart guards. |
+
+**CAVEAT found while pausing (affects AXPiibS only).** msolve 0.11.0 silently ignores a numeric factor that is not
+the FIRST factor of a monomial: `zg1*16*h0` is read as `zg1*h0` (test `1-zg1*16*x-zg1*8*y, x-3, y-5` gives zg1 = 1/8
+instead of 1/88). The first `--guards` writer of ax1.py wrote such monomials; fixed in the commit of the bulletin line
+"M35 PAUSED" (coefficients first, verified with msolve). Inputs of AXPiibS generated before that commit have the wrong
+second guard and must be regenerated. Numeric-slice jobs (AXPi, AXPiia) use no guards and are not affected; none of
+the local results used guards. Everything else written to msolve comes from python-flint's printer (coefficient first).
+
+**What I would do next (in this order), once the results are in.**
+1. Update result.md Sec. 4 / status line and theorem.md Sec. 7 with the cluster outcomes (levels: CLAIM mod p).
+2. If (i) and (ii-a) are `[1]` at stage 11: (AX_p) holds mod p on the slices; then widen: more slices (cluster/README.md
+   list, incl. h^ = 0 and 16 h^ + g0 = 0), `--s0 sym`; and the exact route for (ii-b) (Q, symbolic parameters; `SerBase(p=None)`
+   in pcross.py already works over Q: pass `p=None` through ax1.py, not yet an option).
+3. Optional A: **Lemma F_p at a crossing with W = 0 and pressure** (pressure analogue of M34's Lemma F0). The conditions
+   E4, E6 are valid there (nothing is divided by g). With `cross.py`: put g0 = 0 (so a_1 = -2 h^), keep a_2 symbolic
+   (g'(x0) =: g1 is a polynomial in a_2, h^, p0, l0, ..: evaluate plib's `extra['g']` on the background series), use
+   `--K 5 --C 4 --emax 2 --NA 12 --NP 11`; D3 and D4 of fz2_lemma.py vanish at g0 = 0, so follow M34/theorem.md Sec. 2:
+   sig0 = mr0 = 0 at once, one mode (2 s_1 = -(j+2) mi-type relation) survives one order and should be killed at
+   X^(j+1) with a coefficient ~ g1^2; remainders from rem.py's monomial bounds (they must be re-read at the higher
+   orders used) plus the nonlinear check `fz3_check.py` adapted to g0 = 0, j = 2..7. Expected hypothesis: h^ != 0.
+4. Optional B: **linearisation at level 5** (the linearised (AX_p)): closed-form E8 from `pline.py 8` with
+   `make_base(nk=8, na=8, nq=7, nprof=8)` (expect 10^5-10^6 terms; may exceed 2 GB: then cluster), then `lin.py`
+   (SymFam with larger NA, NP) and `cross.py` at j = 0, 1 with larger K, C: do levels 1, 3, 5 force s_0 = m_0 = 0 to
+   first order? At j < 2 the remainders are not small, so this is a tangent-cone statement only (symmetric jets
+   reduced / isolated at the crossing), not (AX_p). Cheaper variant: differentiate the pcross.py conditions at the
+   Killing jets (they are polynomials in the adapted unknowns: take the linear part in (s_n, nr_n, ni_n)).
+5. Optional C: an exact (Q) version of the (ii-b) slices and of the stage-10 non-unit system for (i) (degree, real points).
+
 **Status (17 Nov ~09:15 machine time): MAIN GOAL REACHED. Lemma F_p proved (theorem.md Sec. 4, regression
 `lemmaFp_check.sh`); Theorem A_p: the pressure case rests on ONE pointwise statement (AX_p) (theorem.md Sec. 5);
 line system with pressure (normal orders 1, 3) in closed form, validated five ways (vacuum R1, Killing family,

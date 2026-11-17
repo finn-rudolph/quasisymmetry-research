@@ -95,11 +95,22 @@ def msolve(extra_names, extra_polys, label):
     gl = [g_ for g_ in A.guards.split(',') if g_]
     extra_names = extra_names + ['zg%d' % i for i in range(len(gl))]
     def expand_guard(i, g_):
+        """1 - zg_i * guard, expanded, without parentheses, and with every numeric coefficient in LEADING position:
+        msolve 0.11.0 silently ignores a number that is not the first factor of a monomial ('zg1*16*h0' is read as
+        'zg1*h0'; checked 17 Nov on 1-zg1*16*x-zg1*8*y, x-3, y-5: it returned zg1 = 1/8 instead of 1/88)."""
         import re
         out = '1'
         for t in re.findall(r'[+-]?[^+-]+', g_.replace(' ', '')):
-            out += ('+' if t.startswith('-') else '-') + 'zg%d*%s' % (i, t.lstrip('+-'))
-        return out            # 1 - zg_i * guard, without parentheses (msolve does not accept them)
+            sign = '+' if t.startswith('-') else '-'
+            fac = t.lstrip('+-').split('*')
+            co = 1
+            for f_ in fac:
+                if f_.isdigit():
+                    co *= int(f_)
+            vs_ = [f_ for f_ in fac if not f_.isdigit()]
+            assert vs_, 'a guard must not contain a constant term'
+            out += sign + ('%d*' % co if co != 1 else '') + 'zg%d*' % i + '*'.join(vs_)
+        return out
     extra_polys = extra_polys + [expand_guard(i, g_) for i, g_ in enumerate(gl)]
     with open(fn, 'w') as fh:
         fh.write(','.join(extra_names + vs) + '\n' + str(A.p) + '\n')
