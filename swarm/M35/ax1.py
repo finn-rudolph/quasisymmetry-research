@@ -17,6 +17,7 @@ ap.add_argument('--mode', default='iib')
 ap.add_argument('--timeout', type=int, default=600)
 ap.add_argument('--maxlevel', type=int, default=99)
 ap.add_argument('--tag', default='ax')
+ap.add_argument('--elim', type=int, default=1)
 A = ap.parse_args()
 par = {k: Fraction(getattr(A, k)) for k in ('h0', 'g0', 's0', 'p0', 'l0')}
 t0 = time.time()
@@ -28,6 +29,54 @@ for n, nm, r, f in cs:
     s = str(f)
     if s not in seen:
         seen.add(s); polys.append(f)
+def lin_elim(polys, protect=()):
+    """repeatedly: a polynomial c*v + g with c a non-zero NUMBER and g free of v gives v = -g/c; substitute everywhere.
+    Returns (reduced polys, list of (variable, expression)).  Variables in `protect` are not eliminated."""
+    ctx, names = SB.ctx, SB.names
+    gens = list(ctx.gens())
+    subs = []
+    polys = [f for f in polys if not f.is_zero()]
+    while True:
+        best = None
+        for f in polys:
+            dg = f.degrees()
+            for i, dgi in enumerate(dg):
+                if dgi != 1 or names[i] in protect:
+                    continue
+                c = f.derivative(i)
+                if c.total_degree() != 0:
+                    continue
+                if best is None or len(f) < best[2]:
+                    best = (f, i, len(f), c)
+        if best is None:
+            break
+        f, i, _, c = best
+        cinv = pow(int(c.coeffs()[0]), -1, A.p)
+        expr = -(f - c * gens[i]) * cinv
+        img = list(gens); img[i] = expr
+        subs.append((names[i], expr))
+        new = []
+        for g_ in polys:
+            if g_ is f:
+                continue
+            h_ = g_.compose(*img, ctx=ctx) if g_.degrees()[i] else g_
+            if not h_.is_zero():
+                new.append(h_)
+        polys = new
+    return polys, subs
+nraw = len(polys)
+if A.elim:
+    tgs = {'i': [], 'iia': ['nr2', 'ni2'], 'iib': ['s1', 'nr3', 'ni3'], 'all': ['s1', 'nr2', 'ni2', 'nr3', 'ni3']}[A.mode]
+    polys, subs = lin_elim(polys, protect=tgs)
+    seen = set(); pp_ = []
+    for f in polys:
+        s_ = str(f)
+        if s_ not in seen:
+            seen.add(s_); pp_.append(f)
+    polys = pp_
+    print('   linear elimination: %d -> %d conditions; eliminated: %s' % (nraw, len(polys), ' '.join(n for n, _ in subs)), flush=True)
+    if not polys:
+        print('   no condition left'); sys.exit(0)
 used = set()
 for f in polys:
     for i, dg in enumerate(f.degrees()):

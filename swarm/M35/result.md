@@ -1,0 +1,92 @@
+# M35 result: the line system with pressure and its Lemma F
+
+**Status (17 Nov 2026): the goal of the brief is reached as a reduction.** The pressure analogue of M25's line system
+is derived in closed form (normal orders 1 and 3, exact over Q) and validated four ways; the pressure analogue of M27's
+Lemma F is proved (Lemma F_p); so the stellarator-symmetric case WITH pressure near an elliptic axis rests on ONE
+pointwise statement (AX_p) at the axis crossing (Theorem A_p), instead of X36 / M26's (P_p) + (B_p)_L. (AX_p) itself is
+open; first evidence mod p on slices is in Section 4. No field, formal solution or torus is constructed or excluded.
+Statements and proofs: `theorem.md`. Working notes: `NOTES.md`. Jets are not fields.
+
+## 1. Main results, with evidence levels
+
+| # | Statement | Level | Where |
+|---|---|---|---|
+| 1 | **Normalised system (S)**: with u := u_o/C(p), psi := int dp/C, a quasisymmetric equilibrium of class (b) is curl B = -P(psi) u - l(psi) B, F u = B + grad psi x B, div B = 0, B.grad psi = 0 (P = dp/dpsi, l = D): vacuum's (chi, u) system plus two profile terms. The V(B)-witness is v = c(psi) u, c = exp(int l). | hand | theorem.md Sec. 0 |
+| 2 | **Line system with pressure (Proposition 1)**: free line functions = vacuum's (k, h, a, g) + the two profiles; all normal Taylor coefficients are slaved with pivots 1 - ia and **K = (p + F/2)'/F** only (never W); conditions: 1, 3, 5, ... real ODEs at normal orders 1, 3, 5, ... as in vacuum. Orders 1 and 3 in closed form: E4 (424 terms), E6_re32, E6_re41, E6_im41 (16771, 17145, 11911 terms). | exact over Q (machine algebra with internal residual assertions; checks 3.1-3.5) | `pline.py`, theorem.md Sec. 1 |
+| 3 | Vacuum limit of E4 = M25's R1 exactly: an independent derivation of M25's principal ODE from the first-order system, valid also where W = 0. | exact | `v1_vacuum.py` |
+| 4 | **Fact 1_p**: the four conditions vanish identically on the Killing family (m_v'' = 0, s_v = 0) for arbitrary a(x) and arbitrary profiles. | exact identity | `v2_symfam.py` |
+| 5 | **Linearisation about the Killing family in closed form (Proposition 3)**: each linearised condition is a differential operator in M = nu'' + 2 pi nu' (the perturbation of v0'') and the strain sg only, order (0, 1) at normal order 1 and (2, 3) at normal order 3. | exact | `lin.py` |
+| 6 | **Lemma F_p**: line data solving E4 = E6 = 0 near an axis-type point x0 (a = 0) with K(x0) g(x0) != 0 (F' != 0, W != 0): if s_v and m_v'' (i.e. the strain of v on l and v0'') vanish to second order at x0, they vanish identically. Arbitrary profiles, arbitrary h(x0). The singular point is regular, with universal indicial factors j(j-1)(j-2), j(j-1), j; the induction runs from j = 2. | LEMMA (hand proof, exact inputs, nonlinear end-to-end check) | theorem.md Sec. 4, `lemmaFp_check.sh` |
+| 7 | **Theorem A_p**: (AX_p) => an analytic stellarator-symmetric quasisymmetric equilibrium with an axis-type point where F' W != 0 has a Killing V(B)-witness; with M26 Sec. 15: (AX_p) alone gives axisymmetry near an elliptic axis. | proved implication (uses M26 Cor. 64, Prop. 33, accepted in outline there) | theorem.md Sec. 5 |
+| 8 | (AX_p) on slices | CLAIM (mod p, slices) | Section 4 |
+
+What (AX_p) must deliver: s_v = s_v' = 0 and m_v'' = m_v''' = 0 at the crossing (six real equations), exactly the four
+start values of vacuum. Parameters: (h0, g0, s0) and the two profile values (p0, l0) on the axis; all profile tails and
+higher jets are unknowns. The answer to the brief's question "is the singular point irregular or resonant with
+pressure?": no; the table is vacuum's with h0 replaced by h^ = h0 + (p0 + l0)/2 (p0 + l0 = -J.B/|B|^2 on the axis) in
+the leading terms, and no profile-dependent resonance occurs.
+
+## 2. The indicial table (theorem.md Sec. 4 (iv))
+
+sg = sum s_t X^(j+t), M = sum (mr_t + i mi_t) X^(j+t); hh = h0 + (p0+l0)/2, c0 = p0 + l0; K(x0) = 1.
+
+    E4      [X^(j-1)]:  -(1/8)(16 hh + g0) j s_0
+    E6_re32 [X^(j-3)]:  (1/192)(32 hh + g0) j(j-1)(j-2) s_0
+    E6_re41 [X^(j-3)]:  -(1/8) hh j(j-1)(j-2) s_0
+    E6_re32 [X^(j-2)]:  (1/192) j(j-1) [(16 hh + g0) mi_0 + 2(32 hh^2 - 7 hh g0 + 8 hh c0 - 2) mr_0 + (32 hh + g0)(j+1) s_1] + (*) s_0
+    E6_re41 [X^(j-2)]:  -(1/64) j(j-1) [4 hh mi_0 + (24 hh^2 - 3 hh g0 + 4 hh c0 - 1) mr_0 + 8 hh (j+1) s_1] + (*) s_0
+    E6_im41 [X^(j-2)]:  -(1/12) hh j(j-1) mr_0 + (*) s_0
+    E4      [X^j]    :  -(1/8)(8 hh + g0) mi_0 - (1/4)(8 hh^2 - 4 hh g0 + 4 hh c0 - 1) mr_0 - (1/8)(16 hh + g0)(j+1) s_1 + (*) s_0
+    det of the last four in (mi_0, mr_0, s_0, s_1) = g0 hh^2 j^3 (j-1)^3 (j+1) Phi / 1769472,  Phi(j=2) = 4(80 hh + 3 g0)
+    det of the three E6 rows in (mi_0, mr_0, s_1)  = -g0 hh^2 j^3 (j-1)^3 (j+1) / 36864
+    hh = 0: mr_0 = 0 (re41), mi_0 = -(j+1) s_1 (re32), and E6_im41 [X^(j-1)] = (1/48) j (j+1) s_1.
+    Remainders: E4: O(X^(2j-1)); E6: O(X^(2j-3)); one order better when s_0 = 0.
+
+## 3. Validation of the engine and of the conditions
+
+1. `v1_vacuum.py`: vacuum limit of E4 equals M25's R1 (exact).
+2. `v2_symfam.py`: Fact 1_p on the 3-function Killing family (exact).
+3. `v3_cartesian.py` (independent of the engine's algebra: sympy, Cartesian, exact rationals; seeds 2, 3): for random
+   NON-symmetric line jets with pressure, the reconstructed polynomial fields satisfy div B = 0, B.grad psi = 0 and the
+   current equations to the orders solved, and the Cartesian residual (F u).grad F at the base point equals 0 / E4 /
+   E6_re32 / E6_re41 + i E6_im41 in the components w^(2m-1) / w^2 wbar / w^3 wbar^2 / w^4 wbar. "ALL OK".
+4. `v4_x36jet.py`: on X36's exact rational non-symmetric stage-8 jet with pressure (M19 / X32's Cartesian model,
+   `swarm/X36/runs/Bbasic_Q_L8_counterexample.json`): s^ = 0 at X^0..X^6, m_v''(0) = -120 + 6i (= X36's v_y,xx, v_z,xx),
+   E4 = 0 at X^0..X^3 and the three E6 = 0 at X^0..X^1, exactly the orders that stage 8 determines; the next
+   coefficients are non-zero. A cross-lane check of the dictionary and of the conditions with pressure and v0'' != 0.
+5. `fz3_check.py`: the indicial table against the nonlinear closed-form conditions (j = 2..6, exact rationals).
+6. `pcross.py` (the engine over X-series at the crossing): the Killing jets satisfy every condition through level 8 at
+   stage 9 (vacuum and pressure); the vacuum slice (h0, g0) = (1, 6) reproduces M27's (ii-b) at stage 9 (M25's
+   independent chi-only engine): a check of the level-5 conditions.
+Not checked: Solov'ev as a separate exact solution (it is a member of the Killing family covered by item 2).
+
+## 4. Evidence for (AX_p) (CLAIM level: exact arithmetic mod p, msolve; slices only)
+
+Engine: `pcross.py` (adapted unknowns a_n, s_n, n_n, p_n, l_n; numbers h0, g0, s0, p0, l0), driver `ax1.py` (linear
+elimination of unknowns with constant pivots, Rabinowitsch targets), `axrun.sh` (msolve from the plain shell).
+Stage L uses the conditions of level n to X-order L - 1 - n (E4 to L-5, E6 to L-7, E8 to L-9).
+
+RESULTS_TABLE
+
+Not done: parameters symbolic; characteristic zero; whether a stage above 10 is needed for parts (i), (ii-a) with
+pressure (M19's counts suggest that the pointwise statement at a generic point needs stage 12 with pressure; at the
+crossing part (ii-b) needs stage 9 as in vacuum).
+
+## 5. What remains open, and suggested next steps
+
+1. (AX_p) for all parameters: five parameters for part (i), four for (ii); profile tails as unknowns. The cheapest
+   exact target is (ii-b) with (h0, g0, p0, l0) symbolic, as M31 does in vacuum (`ax1.py --mode iib` exports it).
+2. The crossing with W = 0 with pressure: the conditions E4, E6 do not divide by W, so M34's analysis can be repeated
+   with `lin.py` / `cross.py` at g0 = 0 (not done here).
+3. Level 5 (E8) in closed form was not attempted (the pointwise engine has it); the closed-form linearisation of
+   level 5 at the crossing with j = 0, 1 would give the linearised (AX_p).
+4. The referee should rerun `lemmaFp_check.sh` (3 min) and `v3_cartesian.py 2`, `v4_x36jet.py`.
+
+## 6. Files
+
+`pline.py` (engine: differential-ring base), `plib.py` (cache, g, s), `pcross.py` (engine at the crossing, X-series
+base), `lin.py` (linearisation about the Killing family), `cross.py` (indicial table, j symbolic), `rem.py`
+(remainders, homogeneity), `fz1_table.py`, `fz2_lemma.py` (assertions for Lemma F_p), `fz3_check.py` (nonlinear check),
+`v0_look.py`, `v1_vacuum.py`, `v2_symfam.py`, `v3_cartesian.py`, `v4_x36jet.py`, `v5_crest.py`, `ax0_sizes.py`,
+`ax1.py`, `axrun.sh`, `msrun.sh`, `lemmaFp_check.sh`; logs in `runs/` (pickles above 2 MB are not committed; they are
+regenerated by the scripts).
