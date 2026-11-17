@@ -121,13 +121,14 @@ while changed:
 polys = dedupe(polys)
 print('GUARDS:', [str(u) for u in guards])
 print('left: %d conditions; unknowns still present: %s' % (len(polys), [v for v in unknown if any(f.degrees()[ix[v]] for st, f in polys)]))
+out = path.replace('.json', '_elim%s.txt' % ('A' if '--with-a' in sys.argv else ''))
+with open(out, 'w') as fh:
+    fh.write('NAMES ' + ','.join(names) + '\n')
+    fh.write('GUARDS ' + ' ; '.join(str(u) for u in guards) + '\n')
+    for v, st, cf, rest in log:
+        fh.write('PIVOT %s %d ; %s ; %s\n' % (v, st, cf, rest))
+    for st, f in polys:
+        fh.write('COND %d %s\n' % (st, f))
+print('saved', out, flush=True)
 for st, f in polys:
-    fa = f.factor()
-    print('  stage %d: %d terms, degrees %s; factors: %s' % (st, len(f), {n: d for n, d in zip(names, f.degrees()) if d},
-          [(str(q) if len(q) < 8 else '<%d terms>' % len(q), e) for q, e in fa[1]]))
-out = path.replace('.json', '_elim%s.pkl' % ('A' if '--with-a' in sys.argv else ''))
-with open(out, 'wb') as fh:
-    pickle.dump(dict(names=names, polys=[(st, {m: str(c) for m, c in f.to_dict().items()}) for st, f in polys],
-                     guards=[str(u) for u in guards],
-                     log=[(v, st, str(cf), {m: str(c) for m, c in rest.to_dict().items()}) for v, st, cf, rest in log]), fh)
-print('saved', out)
+    print('  stage %d: %d terms, total degree %d, degrees %s' % (st, len(f), f.total_degree(), {n: d for n, d in zip(names, f.degrees()) if d}))

@@ -1,1 +1,0 @@
-{"order": ["tt", "s5v", "ni6", "nr6", "s4v", "ni5", "nr5", "s3v", "ni4", "nr4", "s2v", "ni3", "nr3", "s1v", "a5v", "a4v", "a3v", "a2v", "g0", "h0"], "n_raw": 37, "extra": [], "target": "nr3", "guard": "g0*h0*(16*h0+g0)*(12*h0^2-5*h0*g0-2)", "source": "swarm/M31/runs/iib_L9.json"}

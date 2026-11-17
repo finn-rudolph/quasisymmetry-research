@@ -1,18 +1,41 @@
-eliminated s6v (stage-10 condition, 11723 terms): pivot (-11520, [(48*h0 + g0 + 24*s0, 1), (g0, 2)]); 54 conditions left, max terms 18643 (7.9s)
-eliminated a7v (stage-10 condition, 18562 terms): pivot (-645120, [(s0, 1), (g0, 3)]); 53 conditions left, max terms 12289 (16.9s)
-eliminated nr7 (stage-10 condition, 7289 terms): pivot (322560, [(h0, 1), (g0, 2)]); 52 conditions left, max terms 12978 (23.6s)
-eliminated s5v (stage-9 condition, 4367 terms): pivot (-480, [(g0, 1), (48*h0 + g0 + 24*s0, 1)]); 51 conditions left, max terms 25941 (31.2s)
-eliminated a6v (stage-9 condition, 7523 terms): pivot (-11520, [(s0, 1), (g0, 3)]); 50 conditions left, max terms 32384 (47.3s)
-eliminated ni6 (stage-10 condition, 7902 terms): pivot (-92160, [(h0, 1), (g0, 3)]); 49 conditions left, max terms 36336 (56.7s)
-eliminated nr6 (stage-9 condition, 2814 terms): pivot (-46080, [(g0, 1), (h0, 1)]); 48 conditions left, max terms 41998 (62.3s)
-eliminated s4v (stage-8 condition, 1718 terms): pivot (-96, [(g0, 1), (32*h0 + g0 + 16*s0, 1)]); 47 conditions left, max terms 61359 (67.8s)
-eliminated a5v (stage-8 condition, 2832 terms): pivot (1920, [(s0, 1), (g0, 2)]); 46 conditions left, max terms 68617 (77.1s)
-eliminated ni5 (stage-9 condition, 2744 terms): pivot (-1920, [(h0, 1), (g0, 2)]); 45 conditions left, max terms 65460 (85.0s)
-eliminated nr5 (stage-8 condition, 1048 terms): pivot (3840, [(g0, 1), (h0, 1)]); 44 conditions left, max terms 72665 (91.0s)
-eliminated s3v (stage-7 condition, 475 terms): pivot (-12, [(g0, 1), (32*h0 + g0 + 16*s0, 1)]); 43 conditions left, max terms 121185 (99.0s)
-eliminated a4v (stage-7 condition, 992 terms): pivot (192, [(s0, 1), (g0, 2)]); 42 conditions left, max terms 103225 (113.0s)
-eliminated ni4 (stage-9 condition, 915 terms): pivot (-1536, [(h0, 1), (g0, 2)]); 41 conditions left, max terms 90393 (126.5s)
-eliminated nr4 (stage-7 condition, 294 terms): pivot (384, [(g0, 1), (h0, 1)]); 40 conditions left, max terms 94278 (139.7s)
-eliminated s2v (stage-7 condition, 106 terms): pivot (32, [(h0, 1)]); 39 conditions left, max terms 93635 (154.7s)
-eliminated a3v (stage-7 condition, 262 terms): pivot (-384, [(s0, 1), (g0, 1), (h0, 1)]); 38 conditions left, max terms 96656 (173.4s)
-eliminated s1v (stage-5 condition, 23 terms): pivot (1, [(16*h0 + g0 + 8*s0, 1)]); 24 conditions left, max terms 111103 (202.8s)
+eliminated s6v (stage-10 condition, 11723 terms): pivot (-11520, [(48*h0 + g0 + 24*s0, 1), (g0, 2)]); 54 conditions left, max terms 18643 (5.9s)
+eliminated a7v (stage-10 condition, 18562 terms): pivot (-645120, [(s0, 1), (g0, 3)]); 53 conditions left, max terms 12289 (14.0s)
+eliminated nr7 (stage-10 condition, 7289 terms): pivot (322560, [(h0, 1), (g0, 2)]); 52 conditions left, max terms 12978 (20.5s)
+eliminated s5v (stage-9 condition, 4367 terms): pivot (-480, [(g0, 1), (48*h0 + g0 + 24*s0, 1)]); 51 conditions left, max terms 25941 (28.0s)
+eliminated a6v (stage-9 condition, 7523 terms): pivot (-11520, [(s0, 1), (g0, 3)]); 50 conditions left, max terms 32384 (45.7s)
+eliminated ni6 (stage-10 condition, 7902 terms): pivot (-92160, [(h0, 1), (g0, 3)]); 49 conditions left, max terms 36336 (54.3s)
+eliminated nr6 (stage-9 condition, 2814 terms): pivot (-46080, [(g0, 1), (h0, 1)]); 48 conditions left, max terms 41998 (58.1s)
+eliminated s4v (stage-8 condition, 1718 terms): pivot (-96, [(g0, 1), (32*h0 + g0 + 16*s0, 1)]); 47 conditions left, max terms 61359 (61.7s)
+eliminated a5v (stage-8 condition, 2832 terms): pivot (1920, [(s0, 1), (g0, 2)]); 46 conditions left, max terms 68617 (68.2s)
+eliminated ni5 (stage-9 condition, 2744 terms): pivot (-1920, [(h0, 1), (g0, 2)]); 45 conditions left, max terms 65460 (74.2s)
+eliminated nr5 (stage-8 condition, 1048 terms): pivot (3840, [(g0, 1), (h0, 1)]); 44 conditions left, max terms 72665 (78.5s)
+eliminated s3v (stage-7 condition, 475 terms): pivot (-12, [(g0, 1), (32*h0 + g0 + 16*s0, 1)]); 43 conditions left, max terms 121185 (83.3s)
+eliminated a4v (stage-7 condition, 992 terms): pivot (192, [(s0, 1), (g0, 2)]); 42 conditions left, max terms 103225 (92.0s)
+eliminated ni4 (stage-9 condition, 915 terms): pivot (-1536, [(h0, 1), (g0, 2)]); 41 conditions left, max terms 90393 (99.6s)
+eliminated nr4 (stage-7 condition, 294 terms): pivot (384, [(g0, 1), (h0, 1)]); 40 conditions left, max terms 94278 (107.5s)
+eliminated s2v (stage-7 condition, 106 terms): pivot (32, [(h0, 1)]); 39 conditions left, max terms 93635 (117.6s)
+eliminated a3v (stage-7 condition, 262 terms): pivot (-384, [(s0, 1), (g0, 1), (h0, 1)]); 38 conditions left, max terms 96656 (129.4s)
+eliminated s1v (stage-5 condition, 23 terms): pivot (1, [(16*h0 + g0 + 8*s0, 1)]); 24 conditions left, max terms 111103 (148.5s)
+GUARDS: ['g0', '48*h0 + g0 + 24*s0', 's0', 'h0', '32*h0 + g0 + 16*s0', '16*h0 + g0 + 8*s0']
+left: 20 conditions; unknowns still present: ['a2v', 'nr2', 'nr3', 'ni2', 'ni3']
+saved swarm/M31/runs/i3_L10_elimA.txt
+  stage 8: 1895 terms, total degree 14, degrees {'h0': 12, 'g0': 10, 's0': 9, 'a2v': 3, 'nr2': 6, 'nr3': 2, 'ni2': 3, 'ni3': 1}
+  stage 9: 3929 terms, total degree 17, degrees {'h0': 14, 'g0': 11, 's0': 11, 'a2v': 3, 'nr2': 7, 'nr3': 2, 'ni2': 3, 'ni3': 1}
+  stage 9: 16286 terms, total degree 22, degrees {'h0': 19, 'g0': 16, 's0': 14, 'a2v': 4, 'nr2': 9, 'nr3': 3, 'ni2': 4, 'ni3': 2}
+  stage 9: 9343 terms, total degree 20, degrees {'h0': 17, 'g0': 14, 's0': 13, 'a2v': 4, 'nr2': 8, 'nr3': 2, 'ni2': 4, 'ni3': 1}
+  stage 9: 9343 terms, total degree 20, degrees {'h0': 17, 'g0': 14, 's0': 13, 'a2v': 4, 'nr2': 8, 'nr3': 2, 'ni2': 4, 'ni3': 1}
+  stage 9: 2378 terms, total degree 15, degrees {'h0': 13, 'g0': 11, 's0': 9, 'a2v': 3, 'nr2': 6, 'nr3': 2, 'ni2': 3, 'ni3': 1}
+  stage 9: 35775 terms, total degree 26, degrees {'h0': 22, 'g0': 18, 's0': 17, 'a2v': 5, 'nr2': 10, 'nr3': 3, 'ni2': 5, 'ni3': 2}
+  stage 10: 56815 terms, total degree 28, degrees {'h0': 24, 'g0': 19, 's0': 18, 'a2v': 5, 'nr2': 11, 'nr3': 3, 'ni2': 5, 'ni3': 2}
+  stage 10: 18500 terms, total degree 24, degrees {'h0': 20, 'g0': 16, 's0': 15, 'a2v': 4, 'nr2': 9, 'nr3': 3, 'ni2': 4, 'ni3': 2}
+  stage 10: 9435 terms, total degree 20, degrees {'h0': 17, 'g0': 14, 's0': 13, 'a2v': 4, 'nr2': 8, 'nr3': 2, 'ni2': 4, 'ni3': 1}
+  stage 10: 10344 terms, total degree 21, degrees {'h0': 18, 'g0': 14, 's0': 13, 'a2v': 4, 'nr2': 8, 'nr3': 2, 'ni2': 4, 'ni3': 1}
+  stage 10: 37988 terms, total degree 27, degrees {'h0': 23, 'g0': 19, 's0': 17, 'a2v': 5, 'nr2': 10, 'nr3': 3, 'ni2': 5, 'ni3': 2}
+  stage 10: 56815 terms, total degree 28, degrees {'h0': 24, 'g0': 19, 's0': 18, 'a2v': 5, 'nr2': 11, 'nr3': 3, 'ni2': 5, 'ni3': 2}
+  stage 10: 19425 terms, total degree 23, degrees {'h0': 20, 'g0': 17, 's0': 14, 'a2v': 4, 'nr2': 9, 'nr3': 3, 'ni2': 4, 'ni3': 2}
+  stage 10: 18497 terms, total degree 24, degrees {'h0': 20, 'g0': 16, 's0': 15, 'a2v': 4, 'nr2': 9, 'nr3': 3, 'ni2': 4, 'ni3': 2}
+  stage 10: 9343 terms, total degree 20, degrees {'h0': 17, 'g0': 14, 's0': 13, 'a2v': 4, 'nr2': 8, 'nr3': 2, 'ni2': 4, 'ni3': 1}
+  stage 10: 111103 terms, total degree 33, degrees {'h0': 28, 'g0': 22, 's0': 21, 'a2v': 6, 'nr2': 12, 'nr3': 4, 'ni2': 6, 'ni3': 2}
+  stage 10: 35775 terms, total degree 26, degrees {'h0': 22, 'g0': 18, 's0': 17, 'a2v': 5, 'nr2': 10, 'nr3': 3, 'ni2': 5, 'ni3': 2}
+  stage 10: 35780 terms, total degree 26, degrees {'h0': 22, 'g0': 18, 's0': 17, 'a2v': 5, 'nr2': 10, 'nr3': 3, 'ni2': 5, 'ni3': 2}
+  stage 10: 35775 terms, total degree 26, degrees {'h0': 22, 'g0': 18, 's0': 17, 'a2v': 5, 'nr2': 10, 'nr3': 3, 'ni2': 5, 'ni3': 2}

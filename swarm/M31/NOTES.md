@@ -1,7 +1,15 @@
 # M31 notes: the finite statement (AX) exactly over Q
 
-**Status (17 Nov 08:50):** char-0 exporter `qexp.py` works and agrees with M27's engine mod p. (ii-b) over Q: structure
-found (below), proof tree A/B/C/D identified; certificates not yet written. Nothing proved yet (no LEMMA).
+**Status (17 Nov 09:00, workstation time):**
+- PROVED over Q (theorem.md Theorem 1; three straight-line certificates checked by two independent programs,
+  `verify_iib.sh` -> `runs/verify_iib.txt`): (AX)(ii-b) at stage 9 for ALL complex (h0, g0) with g0 (16 h0 + g0) != 0:
+  s0 = 0, n_2 = 0 => s_1 = 0, n_3 = 0. No guard loci left except the line 16 h0 + g0 = 0 (stage 10; CLAIM: [1] mod p and
+  by msolve in char 0, no certificate).
+- TOOLS: `qexp.py` (char-0 exporter, seconds), `slp.py` / `slp_verify.py` / `slp2singular.py` (certificates and two
+  checkers), `elim_explore.py` (fraction-free linear elimination with guards).
+- Parametric cores over Q: (i): 20 conditions in 5 unknowns (a2, nr2, ni2, nr3, ni3) over Q[h, g, s]
+  (`runs/i3_L10_elimA.txt`, 24 MB, regenerable in 3 min); (ii-a): 26 conditions in (nr2, ni2, nr3; a2..a6) over Q[h, g].
+- IDEA in progress (Section "Properness" below): generic validity of (i) from ONE exact slice + non-degenerate top forms.
 
 ## Plan
 1. (ii-b) over Q, (h, g) symbolic: independent characteristic-0 exporter (real Cartesian series over Q, no sqrt(-1)),
@@ -14,11 +22,11 @@ found (below), proof tree A/B/C/D identified; certificates not yet written. Noth
 
 ## Log
 - 07:50 start, reading.
-- 08:20 `qexp.py`: real Cartesian Taylor series over Q (python-flint fmpq_mpoly), adapted variables, c_m (m >= 5) jets
+- 07:58 `qexp.py`: real Cartesian Taylor series over Q (python-flint fmpq_mpoly), adapted variables, c_m (m >= 5) jets
   eliminated with pivots rational * g0 only. (ii-b) raw system at stage 9, (h0, g0) symbolic: 0.7 s, 37 conditions
   <= 587 terms in 19 variables (`runs/iib_L9.json`). `cmp_m27.py`: mod 65521 the raw conditions of every stage 5..9 span
   the same F_p-space as M27/M25's engine conditions at numeric (h0, g0) (ranks 1, 2, 8, 8, 18): the two exporters agree.
-- 08:35 `elim_explore.py` (fraction-free linear elimination, pivots in Q[h0, g0]): with the order s1, s2, ni3, s3, ni4,
+- 08:05 `elim_explore.py` (fraction-free linear elimination, pivots in Q[h0, g0]): with the order s1, s2, ni3, s3, ni4,
   nr4, s4, ni5, nr5, s5, ni6, nr6 the ONLY guards are g0, h0, 16 h0 + g0 (M27's order had 8 h0 + g0 and C3 too); what is
   left is n * f_i = 0, n := nr3, with 11 cofactors f_i(h, g, a2, a3, a4, n) of 13..153 terms (`runs/iib_L9_elim.pkl`).
   Two cofactors are linear in (a2, n): f_1 = 16 (6h^2 + 2hg - 3) a2 - 1152 h n + A1, f_4 = 16 (18h^2 - 12hg - 1) a2 + 1152 h n + A4,
@@ -31,7 +39,7 @@ found (below), proof tree A/B/C/D identified; certificates not yet written. Noth
   Proof tree for (ii-b): A generic chart g h (16h+g) d != 0; B the conic d = 0; C h = 0 (elimination is linear, nothing
   left: trivial); D the line 16h + g = 0 (needs stage 10; 26 conditions <= 284 terms in (h, a2..a6, s1, n) after linear
   elimination, `runs/iib_A_L10_elim.pkl`).
-- 09:20 Certificate machinery: `slp.py` (generator: straight-line derivations e_k = (sum m_j e_j)/guards from the raw
+- 08:15 Certificate machinery: `slp.py` (generator: straight-line derivations e_k = (sum m_j e_j)/guards from the raw
   conditions, pseudo-substitution with bookkeeping), `slp_verify.py` (independent python-flint checker: exact
   multiplication, exact division checked by multiplying back, divisors must be products of declared guards, claims
   compared), `iib_cert.py` (charts). VERIFIED so far: chart C (h0 = 0: s1 = nr3 = ni3 = 0; guards g0) and chart B (conic
@@ -39,24 +47,38 @@ found (below), proof tree A/B/C/D identified; certificates not yet written. Noth
   Rabinowitsch on the 11 cofactors, multipliers <= 826 terms). Chart A: Bezout d^N = sum u_j Q_j has 16000-digit
   coefficients (multiplicity 4 at the six points): looking for a lighter final step (Rabinowitsch on the cofactors
   without the guard d: covers A and B at once).
-- 09:25 Singular std over Q on the RAW chart-A system (20 variables): no answer in 300 s; on the reduced line-D system
+- 08:20 Singular std over Q on the RAW chart-A system (20 variables): no answer in 300 s; on the reduced line-D system
   (26 conditions, 9 variables, target s1): no answer in 600 s.
-- 10:05 **msolve caveat found** (posted as TOOL): msolve 0.11.0 in prime characteristic truncates a LEADING coefficient
+- 08:37 **msolve caveat found** (posted as TOOL): msolve 0.11.0 in prime characteristic truncates a LEADING coefficient
   >= 2^31 to 32 bits before normalising (non-leading big coefficients are read correctly). It returned a wrong `[1]`
   for {E1, E2, E3 = E2 - 36 s1 h^2 E1, 1 - t s1 h} (correct: 61-element basis, Singular agrees). Always reduce
   coefficients mod p before writing msolve input; char 0 not affected in my tests.
-- 10:10 Second checker `slp2singular.py` (redoes every SLP step in Singular): charts B, C verified by both checkers.
-- 10:15 Chart A/B: the 4 polys p_j(a2; h, g) left after eliminating n, a3, a4 generate exactly (h, 16 a2 - 9 g) in
+- 08:30 Second checker `slp2singular.py` (redoes every SLP step in Singular): charts B, C verified by both checkers.
+- 08:40 Chart A/B: the 4 polys p_j(a2; h, g) left after eliminating n, a3, a4 generate exactly (h, 16 a2 - 9 g) in
   Q[a2, h, g] (Singular std): no solution on the whole chart g h (16h+g) != 0. Flat Bezout for h has 31 MB of
   multipliers; split instead: A (d != 0): d^3 = sum u_j Q_j in Q[h, g] (minimal power 3; ~10^4-digit coefficients,
   several MB), B (d = 0): small Rabinowitsch certificate. A naive tracked Buchberger (gb_slp.py) swells to 10^5 digits:
   not used.
-- 10:20 Line D (16h+g = 0), stage 10: with s1 as a guard, a3..a6 are slaved (pivots h^i s1^j); 18 polys in (a2, n, s1; h)
+- 08:42 Line D (16h+g = 0), stage 10: with s1 as a guard, a3..a6 are slaved (pivots h^i s1^j); 18 polys in (a2, n, s1; h)
   remain (18..206 terms); mod 65521 (coefficients reduced!) the ideal with s1 h inverted is [1]; stage <= 9 alone is not;
   a minimal subset is 5 polys {E1 (18 terms), E2 (37), F3 (57) of stage 9; F4 (59), F5 (98) of stage 10}; msolve in
   char 0 on all 18: [1] in 3 s (multi-modular: evidence). Singular std over Q / over Q(h): no answer in 6 min.
-- 10:25 Raw systems over Q for the other parts (qexp.py): (ii-a) stage 10, (h, g) symbolic: 8.7 s, 55 conditions <= 4383
+- 08:45 Raw systems over Q for the other parts (qexp.py): (ii-a) stage 10, (h, g) symbolic: 8.7 s, 55 conditions <= 4383
   terms (`runs/iia_L10.json`); (i) with ALL THREE parameters symbolic: 30 s, 55 conditions <= 12305 terms, 27 variables
   (`runs/i3_L10.json`). Linear elimination of (ii-a) (2 min): guards g, h, 16h+g only; 26 conditions (398..14069 terms)
   in the unknowns (nr2, ni2, nr3) with a2..a6 (`runs/iia_L10_elim.pkl`). Slice (1,6,1) of (i): 19 conditions in 5
   unknowns (s1, s2, nr2, ni2, nr3), degrees 5..13 (1 of stage 8, 6 of stage 9, 12 of stage 10).
+- 08:50 Chart A certificate (7.9 MB; d^4 n in the ideal) generated in 270 s; verified by slp_verify.py (python-flint) and
+  slp2singular.py (Singular, 60 s). xz-compressed and split into two parts in `cert/` (git limit 2 MB per file).
+  `verify_iib.sh`: regenerates the raw dumps (identical), runs both checkers on A, B, C: all verified.
+  theorem.md written (Sections 1-4).
+- 08:55 (i) with (h, g, s) symbolic: `elim_explore.py runs/i3_L10.json --with-a --high-first` (150 s, < 3 GB): guards
+  g, s, h, 16h+g+8s, 32h+g+16s, 48h+g+24s; core = 20 conditions (1 of stage 8: 1895 terms; 6 of stage 9: <= 35775 terms;
+  13 of stage 10: <= 111103 terms) in (a2, nr2, ni2, nr3, ni3). Saved as text (`runs/i3_L10_elimA.txt`).
+
+## Properness (idea, to be checked)
+E := {p : the system has a solution} is only constructible, so one empty exact slice proves nothing about other p.
+But if the x-top forms (weighted) of the core polys at p0 have no common non-trivial zero, the weighted projective
+closure has empty fibre over p0, and by properness of the projection E lies in a proper Zariski-closed set avoiding p0:
+generic validity (an open dense set of parameters) would follow from ONE exact slice + one top-form computation.
+Needs: the symbolic core (to know the generic top degrees), a weight vector for which the top forms are non-degenerate.

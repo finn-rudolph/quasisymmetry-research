@@ -14,3 +14,10 @@ chart A: 11 conditions n * f_i left, cofactor terms [13, 57, 26, 13, 85, 44, 153
    eliminated a3v: pivot element 250, coefficient (3456, [(g0, 1), (h0, 1), (12*h0^2 - 5*h0*g0 - 2, 2)])
    eliminated a4v: pivot element 266, coefficient (-442368, [(g0, 2), (h0, 3), (12*h0^2 - 5*h0*g0 - 2, 3)])
    3 elements n * Q_j(h, g): terms [40, 34, 80], degrees [(13, 8), (12, 7), (20, 12)]
+   d^4 lies in the ideal (Q_j) of Q[h0, g0]; multiplier characters [3596732, 3925156, 182854]
+   nr6 = 0: element 273 = (1, [(nr6, 1)])
+   nr5 = 0: element 276 = (1, [(nr5, 1)])
+   nr4 = 0: element 279 = (1, [(nr4, 1)])
+   ni3 = 0: element 282 = (1, [(ni3, 1)])
+   s2v = 0: element 284 = (1, [(s2v, 1)])
+written swarm/M31/runs/cert_iib_A.slp: 285 elements, 7.93 MB (269.4s)
