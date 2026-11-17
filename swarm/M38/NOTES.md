@@ -154,3 +154,16 @@ complex; classification of limits by (residual, a, G0, W0, |c|); deflation of {G
   log10 f^ quantiles (5, 25, 50, 75, 95 %) = -6.18, -5.57, -5.08, -4.69, -3.9, min 2.4e-7; ranges of the converged
   minima: a 0.16..8.1, |W0|/|H|^3 0.028..2.0, |G0|/|H| 0.2..1.5, |H|/|S| 0.65..22. U3 (umbilic): 245 starts, 0 zeros.
   Second candidate A3_w0_003 #1 (a 4.96, G0 -6.41, W0 4.04) in mixed precision: 2.1e-11 -> 1.28e-12, creeping: positive.
+- 15:36 FINAL COUNTS. In U, stage 10, 0 zeros in: A 139 (walls W0, G0 only), A3 449 (direct), A6 191 (two-phase: stage 9
+  first), A7 123 (weaker walls beta .4 gamma .15, sigma >= .05, a <= ~10; lowest 3.3e-9, unconverged) = 902 starts.
+  Umbilic U3: 257 starts, 0 zeros (110 converged minima, >= 1.3e-5). Planted isolated zero P3: 0 / 86. Planted
+  3-plane P4: 1 / 155 (run #105: f 3e-12, distance from the plane 1e-5). Basin hopping (`hop.py`, `runs/hopA3.txt`):
+  six lowest minima, 17..20 perturbed restarts each: 2.9e-8, 3.2e-8, 3.5e-8, 4.6e-8, 6.2e-8, 7.8e-8 (improvements <= 30 %).
+  Second candidate in mixed precision: |F| = 1.2734e-12 after 12 iterations, relative gradient 4e-3 (positive).
+  C3 non-zero runs: only 3 of 54 have |G0|/|H| < 0.1, so the 10 % hit rate of M18's family is not a generic drift to
+  G0 = 0; the half-turn-invariant subsystem is not overdetermined at stage 10 and its subspace attracts.
+- Dead ends / lessons: plain LM (too slow; sloppy); |S(0)| = 1 without a scale-invariant residual (T1 sink);
+  exponent gamma/2 for G0 (G0 has weight 1); holomorphic wall factors for complex jets (zeros of their own);
+  hard rank cut in the variable projection (discontinuous: 'nostep'); numpy imported before the thread caps with
+  several workers (hang); `pkill -f` with a pattern contained in the same command line (kills the shell);
+  rho_L of the 6-jet alone (blind to violations at levels 4..6: use the unnormalised q_n / X_(n-1) check).

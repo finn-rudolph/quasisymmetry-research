@@ -1,7 +1,7 @@
 # M38 result: a real search for stage-10 jets with strain at generic points of U
 
 Status (17 Nov 2026): **no real stage-10 jet of the vacuum system E with S(0) != 0 at a point with G(0) != 0, W(0) != 0
-was found**, in @NTOT@ multistart runs that do find every known family of stage-10 jets with strain on the excluded loci
+was found**, in 902 multistart runs that do find every known family of stage-10 jets with strain on the excluded loci
 and all stage-9 jets. **This is numerical evidence, not a proof, and its strength is limited:** an isolated zero would
 have been missed (calibration, item 9). Nothing here is a field: jets are not fields. Statements and proofs:
 `theorem.md`. Log: `NOTES.md`.
@@ -17,11 +17,11 @@ have been missed (calibration, item 9). Nothing here is a field: jets are not fi
 | 5 | CONTROL, stage 9 in U, same objective and walls: 14 of 16 generic starts converge to stage-9 zeros in 25..50 iterations | numerical | `runs/ctl9.npz` |
 | 6 | CONTROL, no walls: 2 of 40 starts converge to stage-10 zeros with W0 = -5e-6, -2e-5 (G0 = 4.05, 3.71, \|S\| = 1): the rank-one family with strain | numerical | `runs/ctl00_a.txt` |
 | 7 | CONTROL, G0 open (walls on W0, a, relative strain): 6 of 60 starts converge to stage-10 zeros with G0 = 0 (1e-10), a = 0.31..1.53, W0 = -93..120, \|S\| = 1; second jets H11 = H13 = 0, s = 0; the jets are EXACTLY invariant under the half-turn about e_y through level 8 (1e-9..1e-13): M18's stellarator-symmetric stage-10 jets, found with no symmetry imposed. Zero set of dimension 1 modulo junk (codimension 33). None extends to stage 11 (rho_11 = 4e-7..4e-4) | numerical; zeros confirmed at 30-40 digits | `runs/C3_w0_00*.npz`, `ana_zero.py`, `runs/refine_C3_7.txt`, `runs/mpref_C3_16.txt` |
-| 8 | MAIN SEARCH in U (walls: W0, G0, a <= ~4, relative strain >= ~0.1): @NA3@ direct starts (A3) + @NA6@ two-phase starts (A6) + 139 starts without the last two walls (A): **0 zeros**. Converged local minima: @NCONV@, all distinct; normalised defect f^ = @FMIN@ .. 5e-4 (median @FMED@) | numerical | `runs/A3*.npz`, `runs/A6*.npz`, `runs/A.txt`, `ana2.py` |
-| 9 | CALIBRATION by planted zeros (same landscape): an ISOLATED planted zero (the constant F^(p*) subtracted, p* an interior local minimum): 0 hits in 86 starts. A planted 3-dimensional zero set (random affine 3-plane in the 5-jet parameters through p*): @P4HITS@ hits in @NP4@ starts | numerical | `runs/P3.txt`, `runs/P4.txt` |
-| 10 | Restriction to UMBILIC second jets (Q = 0: the only real degeneracy locus of the transfer inside U, M21): @NU3@ starts, 0 zeros; minima >= @FUMIN@ | numerical | `runs/U3*.npz` |
+| 8 | MAIN SEARCH in U (walls: W0, G0, a <= ~4, relative strain >= ~0.1): 449 direct starts (A3) + 191 two-phase starts (stage 9 first; A6) + 123 starts with weaker walls and a larger region (A7: beta .4, gamma .15, relative strain >= .05, a <= ~10) + 139 starts without the last two walls (A): **0 zeros**. Converged local minima of A3: 336, pairwise distinct except one pair (estimated number of local minima 10^4..10^5); normalised defect f^ = 2.4e-7 .. 5e-4 (median 8e-6). Basin hopping from the six lowest minima (20 perturbed restarts each) lowers them by at most 30 % | numerical | `runs/A3*.npz`, `runs/A6*.npz`, `runs/A7*.npz`, `runs/A.txt`, `runs/hopA3.txt`, `ana2.py` |
+| 9 | CALIBRATION by planted zeros (same landscape): an ISOLATED planted zero (the constant F^(p*) subtracted, p* an interior local minimum): 0 hits in 86 starts. A planted 3-dimensional zero set (random affine 3-plane in the 5-jet parameters through p*): 1 hit in 155 starts (0.6 %; a synthetic landscape F - F o projection) | numerical | `runs/P3.txt`, `runs/P4.txt` |
+| 10 | Restriction to UMBILIC second jets (Q = 0: the only real degeneracy locus of the transfer inside U, M21): 257 starts, 0 zeros; minima >= 1.3e-5 | numerical | `runs/U3*.npz` |
 | 11 | COMPLEX jets (no walls): 19 starts, no zero (lowest 1.5e-8, unconverged). A reported complex 'zero' of an earlier variant was a zero of a holomorphic wall factor (caught by M36's `JetSys`); every zero is now cross-checked without normalisation | numerical; no conclusion over C | `runs/Z4.txt`, `runs/Z3_flawed.txt` |
-| 12 | NEAR MISSES: the lowest runs sit next to W0 = 0 (W0/\|H\|^3 ~ 5e-3) with relative extension defect rho_10 = 4e-12..9e-10 (X12's optimised point: 1.6e-9; random stage-9 jets: 5e-4..3e-3). In MIXED PRECISION (conditions in mpmath, 30 digits, Jacobian to 15 digits) the best one (a = 1.80417, G0 = 0.87159, W0 = -0.03021) is NOT a zero: the scaled residual goes 2.4e-11 -> 3.8e-13 and then creeps (0.2 % per iteration); with W0 pinned closer to 0 the exact-arithmetic residual is LARGER (1.3e-11 at W0 = -8e-4, 3.8e-11 at W0 = -2e-5): the valley does not reach zero at W0 = 0. A control zero converges 7e-13 -> 3e-24 in 3 iterations | numerical (mixed precision) | `mpref.py`, `runs/mpref_*.txt`, `rho.py` |
+| 12 | NEAR MISSES: the lowest runs sit next to W0 = 0 (W0/\|H\|^3 ~ 5e-3) with relative extension defect rho_10 = 4e-12..9e-10 (X12's optimised point: 1.6e-9; random stage-9 jets: 5e-4..3e-3). In MIXED PRECISION (conditions in mpmath, 30 digits, Jacobian to 15 digits) the best one (a = 1.80417, G0 = 0.87159, W0 = -0.03021) is NOT a zero: the scaled residual goes 2.4e-11 -> 3.8e-13 and then creeps (0.2 % per iteration); with W0 pinned closer to 0 the exact-arithmetic residual is LARGER (1.3e-11 at W0 = -8e-4, 3.8e-11 at W0 = -2e-5): the valley does not reach zero at W0 = 0. A second candidate (a = 4.96, G0 = -6.41, W0 = 4.04): 2.1e-11 -> 1.27e-12, stationary (relative gradient 4e-3). A control zero converges 7e-13 -> 3e-24 in 3 iterations | numerical (mixed precision) | `mpref.py`, `runs/mpref_*.txt`, `rho.py` |
 | 13 | Near-miss map from an interior minimum, one invariant pinned (`scan.py`): defect decays towards W0 -> 0 (~ w^1.3, down to 3e-9, then round-off), towards a -> oo (~ a^-2, class (a) corner) and slowly towards \|H\|/\|S\| -> oo (symmetric limit); it does NOT decay towards the uniform field, towards a -> 0 (axis type: 3e-7..8e-7) or towards G0 -> 0 on a generic branch (plateau 2e-7) | numerical | `runs/scans.txt` |
 
 ## 2. What this says, and what it does not
@@ -36,9 +36,9 @@ have been missed (calibration, item 9). Nothing here is a field: jets are not fi
 - What it is NOT sensitive to: an accidental zero. By the counts (84 conditions on 79 effective parameters) a zero on U
   without hidden structure is a 5-fold coincidence, isolated modulo junk at best; the walled objective has an estimated
   10^4..10^5 local minima (one repeat among 336), and an isolated planted zero is not found (item 9). So "no zero in
-  @NTOT@ starts" does not exclude isolated real stage-10 jets with strain on U. (Jets of an actual solution germ
-  would form a family of dimension >= 3, the base point moving; the planted 3-plane of item 9 tests a synthetic
-  version of that.)
+  902 starts" does not exclude isolated real stage-10 jets with strain on U. (Jets of an actual solution germ
+  would form a family of dimension >= 3, the base point moving; the planted 3-plane of item 9, found once in 155
+  starts, is a synthetic version of that.)
 - The sampled region (converged minima of A3): a = 0.16..8, relative strain |S|/|grad u(0)| >= ~0.1, |H|/|S| =
   0.65..22, |W0|/|H|^3 = 0.03..2, |G0|/|H| = 0.2..1.5 (soft walls).
 - All near misses found are of the kind X12 saw: next to the rank-one locus W0 = 0, where M21's ridge pivot (~ W0)

@@ -130,10 +130,9 @@ invariant under the half-turn about e_y through level 8: M18's Proposition 4 fam
 level-9 junk in the normal form; none of them extends to stage 11. The zeros of (c) satisfy all 1045 stage-10 equations
 of M36's `JetSys` to 2e-33 after refinement at 40 digits.
 
-**Claim B (main search).** With W0, G0, a and the relative strain walled off, no start out of 449 (direct) + those of
-run A6 (two-phase) + 139 (earlier variant) converges to a stage-10 zero; 336 converged local minima of run A3 are
+**Claim B (main search).** With W0, G0, a and the relative strain walled off, no start out of 449 (direct) + 191 (two-phase) + 123 (weaker walls) + 139 (earlier variant) converges to a stage-10 zero; 336 converged local minima of run A3 are
 pairwise different except for one pair (estimated number of local minima of the walled objective: 10^4..10^5).
-The same on the umbilic stratum Q = 0 (245 starts).
+The same on the umbilic stratum Q = 0 (257 starts).
 
 **Claim C (near misses are not zeros).** At the two lowest candidates examined (W0/|H|^3 ~ 5e-3) the conditions,
 evaluated in 30-digit arithmetic with a 15-digit Jacobian, have a positive residual that Gauss-Newton does not reduce
