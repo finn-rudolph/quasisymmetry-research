@@ -1666,7 +1666,7 @@ ACCEPTED.** The ~100 real roots of F are no longer exceptions. The certificate f
 certificate.json sha256 f8f9089f... and b7104f3a..., see JOBS.md) stay on the cluster.
 - Status: (S) gains one exact second jet with one free parameter; (S) over all zero-strain second jets is still mod p.
 
-## Round 6: M29 (guide) and M30 (test reader), ended 16 Nov ~22:30
+## Round 6: M29 (guide) and M30 (test reader), ended 16 Nov ~21:15
 
 Not a research lane: M29 wrote a human-readable guide to the problem and the results (`swarm/M29/guide.tex`, final 31 pp,
 copied to `reports/guide.tex`) for the owner; M30 read it as a test reader with the owner's background and no project

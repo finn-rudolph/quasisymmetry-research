@@ -83,7 +83,7 @@ Neither is found. The orchestrator:
 | M27 | ENDED 16 Nov ~15:47, refereed: Lemma F + Theorem A: elliptic-axis case needs only (AX) at the axis crossing; (AX) jobs AXP2, AXP1, M25 AX and guard loci on the cluster | 4-11 | `swarm/M27/result.md` |
 | M28 | ENDED 16 Nov ~15:00, refereed: Newton form; Theorem Q (orbits in parallel planes / on concentric spheres => axisymmetric); Theorem K2 (trigonometric degree <= 2 => axisymmetric); general case open | 12-15 | `swarm/M28/result.md` |
 
-| M29 | ENDED 16 Nov ~22:30: human-readable guide, final in `reports/guide.tex` (31 pp); update its Table 5 (Sec. 6.4) when (AX) results arrive | 0-3 | `swarm/M29/result.md` |
+| M29 | ENDED 16 Nov ~21:15: human-readable guide, final in `reports/guide.tex` (31 pp); update its Table 5 (Sec. 6.4) when (AX) results arrive | 0-3 | `swarm/M29/result.md` |
 | M30 | ENDED: test reader; `questions.md`, `review_1.md`, `review_2.md` | 4-5 | `swarm/M30/review_2.md` |
 
 Cores 16-19 are free (orchestrator reruns: `taskset -c 16-19`). Memory: ~7 GB free; lanes capped at 2-3 GB.
