@@ -1,7 +1,26 @@
 # M36 NOTES
 
-**Status (17 Nov 09:45):** started. Reading done (M32 result/theorem/NOTES/cluster README, exporters gx1/gx2/gx7, guide
-Sec. 2.4, 4, 5.2-5.6, 6). Nothing decided yet.
+**Status (17 Nov, about 12:10 workstation time): the brief's question is answered at stage 9.** Results in
+`result.md`, statements and proofs in `theorem.md`.
+(1) PROVED (computer-assisted, Krawczyk test in ball arithmetic, `cert9.py`; uses guide Prop. 4.2): a real stage-9 jet
+at an axis-type point with W(0) = -0.4566, strain s1 = -0.3824 and P = 0.4759 exists; so (AXG'_9) is FALSE and M32's
+Theorem G needs a statement at stage >= 10, naturally (AXG_10).
+(2) NUMERICAL: the stage-9 variety has a second real 3-dimensional family Y' (besides the invariant family Y_inv):
+smooth of dimension 26 = 3 + 23 in normal form, image V' in the parameter 5-space 3-dimensional, of high degree, many
+sheets over (T, u12, u21); Y' meets {P = u11 = 0} in a curve of non-invariant jets and runs into {W0 = 0}.
+(3) NUMERICAL, stage 10: none of 186 sampled real points of Y' with W0 != 0 extends (exact linear test, defect 4.7e-7 ..
+3.7e-3 against 1e-14 at stage 9); the defect tends to 0 with W0, and jets with W0 = 0 and strain do extend; a direct
+search (52 starts) finds no real stage-10 jet with W0 != 0 and S(0) != 0. (AXG_10) is open.
+(4) The exact route of the brief (symbolic second jet, slices of the total space, msolve) does not pay: over a fixed
+triple with (P, u11) symbolic the reduced system has 20 equations, 22 variables, degree 19, 28205 terms.
+Nothing is running. Large files in `runs/` (t2_3_m1*, > 2 MB) are not committed; regenerate with the commands in Sec. 5.
+
+Next steps (for whoever continues): (a) (AXG_10) on Y' and on Y_inv: structure (M37), or certified lower bounds of the
+stage-10 defect on compact pieces of Y'(R) with interval arithmetic (the test is linear, Lemma 1); the behaviour of
+the defect as W0 -> 0 is the place where a proof must use W != 0. (b) A path-faithful tracker (certified steps) for
+`mono.py`, then monodromy to saturation over one triple: degree and irreducible components of the stage-9 variety over
+C. (c) The same engine (`jetsys.py`, `jetlib.py`) at GENERIC points (u(0) = (a, 0, 1)) is a cheap tool for the general
+stage-10 question; not tried. (d) An exact mod-p confirmation of Y' needs a better formulation than Sec. 5's.
 
 ## 0. Observations before computing
 
@@ -126,3 +145,16 @@ Sec. 2.4, 4, 5.2-5.6, 6). Nothing decided yet.
   with W0 != 0, S != 0.
 - For M37: `runs/samp_A.npz` (Q = second jets of 221 real points of Y', LOW = their coefficients of levels <= 5) and
   `runs/defect_a.npz` (rec = P, T, u11, u12, u21, W0, rho_9, rho_10 at 197 points).
+
+## 8. Monodromy final count, complex search (12:00-12:10)
+
+- `mono.py`, 60 loops over the triple of `real_jet9_a` (`runs/mono_a2.txt`, `runs/mono_a.npz`): 39 loops failed,
+  21 closed; of the 21 end points 10 are verified stage-9 jets over the base triple (all equations < 1e-9), pairwise
+  different complex (P, u11) (distance > 0.11), none equal to the start; 11 had left the variety (the square pivot
+  subsystem has spurious zeros; filter by the full residual). The tracker needs certified steps before the orbit can
+  be trusted as ONE component.
+- Complex starts at stage 9 (`e3_stage10.py --L 9 --chart k --complex`, `runs/s9c_seed7.txt`): 8 of 16 converge, all
+  with nullity 26, parameter rank 3, complex (P, u11) != 0: the same local type as Y'.
+- Cleaned `runs/`: debugging scripts and the exact-slice files t2_3_m1* removed (regenerate:
+  `swarm/sw run M36 swarm/M36/gx7_export_sym.py --p 32003 --L 9 --tag t2_3_m1 -- 2 3 -1`, then
+  `swarm/sw run M36 swarm/M36/gx8_reduce_sym.py t2_3_m1 --mode full`).

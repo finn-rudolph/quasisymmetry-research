@@ -113,11 +113,13 @@ Over its own second jet each jet is isolated (nullity 23 with all five parameter
 C2 (V' is not of low degree). On 221 real sample points from 8 independent starts there is no polynomial relation of
 degree <= 5 among (P, T, u11, u12, u21), in any parity class of the two normal-form symmetries.
 
-C3 (many sheets). Over the triple (T, u12, u21) of the jet of Theorem 4, complex path tracking along closed loops
-(|T + u12| constant, so W0 stays away from 0) produced at least 11 further stage-9 jets over the same triple, with
-pairwise different complex (P, u11), and no loop returned to a known point: the degree of Y' over the
-(T, u12, u21)-space is large and V' is multi-sheeted over it. (The tracker is not path-faithful; the end points are
-verified solutions, so this is a lower bound for the fibre of the stage-9 variety, not a statement about irreducibility.)
+C3 (many sheets). Over the triple (T, u12, u21) of the jet of Theorem 4, complex path tracking along 60 closed loops
+(|T + u12| constant, so W0 stays away from 0) produced 10 further stage-9 jets over the same triple (all 765
+equations < 1e-9), with pairwise different complex (P, u11) (distances > 0.11); no loop returned to a known point;
+39 loops failed and 11 end points had left the variety (they were discarded). So the degree of Y' over the
+(T, u12, u21)-space is large and V' is multi-sheeted over it. (The tracker is not path-faithful; the end points kept
+are verified solutions, so this is a lower bound for the fibre of the stage-9 variety, not a statement about
+irreducibility.)
 
 C4 (stage 10; exact linear test of Lemma 1 evaluated in float64). On 197 real points of Y' (walks from the 16
 starts) rho_9 <= 4e-14. At the 186 points with W0 != 0, rho_10 lies between 4.7e-7 and 3.7e-3: none of these 6-jets
@@ -138,6 +140,12 @@ INVARIANT under the half-turn (odd part of the levels <= 6 below 1e-11): the fam
 an engine that knows nothing of the parity; and 4 NON-invariant jets with strain and W0 != 0, with nullity 24 and
 parameter rank 1: Y' meets {P = u11 = 0} in a real curve. So over a generic second jet of symmetric type only invariant
 jets were seen (as M32's job I9 expects), but over a curve in that 3-space there are non-invariant stage-9 jets.
+
+C7 (complex points). The same search with complex starts (16 trials, 8 converged, `runs/s9c_seed7.txt`): all 8 jets
+have complex (P, u11) != 0, S != 0, W0 != 0, nullity 26 and parameter rank 3. Together with C1 and C6: every stage-9
+jet with strain and W0 != 0 found from random starts, real or complex, lies on a 3-fold whose image in parameter
+space is 3-dimensional (Y_inv, or of the type of Y'); no component of larger dimension or with a larger image was
+seen. (Random starts do not enumerate components; several components of the type of Y' are not excluded.)
 
 ## 6. Consequence for Theorem G of M32
 
