@@ -1,6 +1,6 @@
 # M32 NOTES
 
-**Status (17 Nov 09:35):** (1) axis lemma + near-axis dictionary PROVED and machine-checked (theorem.md Sec. 1, 2);
+**Status (17 Nov 08:40):** (1) axis lemma + near-axis dictionary PROVED and machine-checked (theorem.md Sec. 1, 2);
 (2) new reduction for the GENERAL vacuum case: Theorem G ((AXG'_L) => no closed elliptic axis, no stellarator symmetry,
 theorem.md Sec. 3), implication proved, statement (AXG') open with first evidence; (3) structure of (AX)(i) on a slice
 (Sec. 3 below). Running / next: evidence for (AXG'_9) on slices (too big for 2 GB without tricks: cluster job to write).
