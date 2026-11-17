@@ -1,0 +1,16 @@
+# M35 cluster jobs: (AX_p) parts (ii-a), (i) on slices, and (ii-b) with symbolic parameters
+
+All commands from a clean checkout of branch `swarm`, repository root. Generation needs only python-flint
+(`PYTHONPATH=swarm/M35 python3 swarm/M35/ax1.py ...`, a few minutes, < 2 GB at stage 10); it writes msolve inputs
+`swarm/M35/runs/<tag>_<label>.ms` (coefficients reduced mod p, no parentheses). Then `msolve -g 2 -f <file> -o <file>.out`
+on each file. Statement and notation: `swarm/M35/theorem.md` Sec. 5 (the finite statement (AX_p)); engine `pcross.py`.
+Use the `--x=value` form for negative numbers. Everything decided mod p is a CLAIM.
+
+| Job | Generation | Files | Expected | Meaning |
+|---|---|---|---|---|
+| AXP_iia | `ax1.py --L 10 --mode iia --h0=1 --g0=6 --p0=1/2 --l0=-1/3 --p 65521 --tag AXPiia_p65521` (and `--p 32009`) | `_base.ms`, `_nr2.ms`, `_ni2.ms` | base: non-unit (the Killing jets); `_nr2`, `_ni2`: `[1]` | (ii-a) holds at stage 10 on this slice: s_v(x0) = 0 forces m_v''(x0) = 0. If a target is non-unit: stage 10 does not suffice here; rerun with `--L 11` (generation ~20 min). Locally: 13 conditions in 12 unknowns, degree <= 12; the base system exceeds 900 s / 2 GB. |
+| AXP_i | `ax1.py --L 10 --mode i --h0=1 --g0=6 --s0=3/2 --p0=1/2 --l0=-1/3 --p 65521 --tag AXPi_p65521` (and 32009) | `_base.ms` | `[1]` | (i): no jet with s_v(x0) = 3/2 on this slice at stage 10. Non-unit: rerun with `--L 11`; a non-unit answer that persists at higher stages would be a first-order finding (a non-symmetric jet at an axis point with pressure): post it at once. |
+| AXP_iib_sym | `ax1.py --L 9 --mode iib --h0 sym --g0 sym --p0 sym --l0 sym --p 65521 --guards "g0,16*h0+8*p0+8*l0+g0" --tag AXPiibS_p65521` (and 32009) | `_s1.ms`, `_nr3.ms`, `_ni3.ms` | `[1]` each | (ii-b) for ALL (h0, g0, p0, l0) off the guards g0 = 0 and 16 hh + g0 = 0 (four symbolic parameters; vacuum analogue: M27's (ii-b), decided there mod two primes). The line 16 hh + g0 = 0 needs stage 10 (`--L 10`, parameters h0, p0, l0 symbolic and `--g0` eliminated by hand: not prepared). |
+
+Further slices for AXP_iia / AXP_i: (h0, g0, p0, l0) = (-1,-6,2/3,1/5), (2,10,-1,3/2), (-1/2,4,1/2,1/2) (hh = 0),
+(3/4,-16,1/3,1/6) (16 hh + g0 = 0); s0 = 3/2, -2, 1/3.

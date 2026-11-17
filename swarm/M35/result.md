@@ -67,7 +67,17 @@ Engine: `pcross.py` (adapted unknowns a_n, s_n, n_n, p_n, l_n; numbers h0, g0, s
 elimination of unknowns with constant pivots, Rabinowitsch targets), `axrun.sh` (msolve from the plain shell).
 Stage L uses the conditions of level n to X-order L - 1 - n (E4 to L-5, E6 to L-7, E8 to L-9).
 
-RESULTS_TABLE
+| Part | Stage | Slices (h0, g0, p0, l0) | Primes | Outcome |
+|---|---|---|---|---|
+| (ii-b), vacuum | 9 | (1, 6) | 65521 | s_1, nr_3, ni_3 in the radical (reproduces M27 with an independent engine) |
+| (ii-b) | 9 | (1,6,1/2,-1/3), (-1,-6,2/3,1/5), (2,10,-1,3/2), (1/2,3,-3/2,1/2), (0,5,1,1), (-1/2,4,1/2,1/2) [hh = 0], (5,-3,2,-7/3), (1,6,0,1), (1,6,1,0) | 65521, 32009 | all three targets in the radical in all 18 runs (9-10 conditions in 11 unknowns after linear elimination; all profile tails free); `runs/ax_sweep_iib.txt` |
+| (ii-b) | 9 | on the line 16 hh + g0 = 0: (1,-16,0,0), (3/4,-16,1/3,1/6) | both | NOT decided at stage 9 (no target in the radical), exactly as in vacuum on 16 h0 + g0 = 0 (M27); explained by the table: at j = 1 the level-1 equation gives (16 hh + g0) s_1 = 0 |
+| (ii-b) | 10 | the same two slices | both | SWEEP2_IIB |
+| (ii-a) | 10 | (1,6,1/2,-1/3) | 65521 | NOT decided locally: 13 conditions (degree <= 12) in 12 unknowns after elimination; msolve on the base system stopped at 900 s / 2 GB (`runs/axp4_L10_iia.txt`). Needs the cluster. |
+| (i) | 10 | (1,6,1/2,-1/3), s0 = 3/2 | 65521 | SWEEP2_I |
+
+So with pressure part (ii-b) behaves exactly as in vacuum (stage 9 off the line 16 hh + g0 = 0), with hh in place of h0.
+No counterexample was seen; parts (i) and (ii-a) are untested locally (the same parts that needed the cluster in vacuum).
 
 Not done: parameters symbolic; characteristic zero; whether a stage above 10 is needed for parts (i), (ii-a) with
 pressure (M19's counts suggest that the pointwise statement at a generic point needs stage 12 with pressure; at the

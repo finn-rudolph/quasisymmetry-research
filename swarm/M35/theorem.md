@@ -231,8 +231,12 @@ rotation field.  QED
 
 ## 6. Checks of the engine beyond the proofs
 
-See `result.md` Section 3 (independent Cartesian check, exact stage-8 jet of X36, Solov'ev).
+`result.md` Section 3: independent Cartesian check (sympy, random non-symmetric data with pressure), X36's exact
+stage-8 jet with pressure, the explicit Solov'ev tokamak, M27's vacuum (ii-b) slice with the pointwise engine.
 
 ## 7. Evidence for (AX_p)
 
-See `result.md` Section 4.
+See `result.md` Section 4 (CLAIM level, mod p, slices): part (ii-b) holds at stage 9 on nine pressure slices at two
+primes; on the line 16 hh + g0 = 0 it needs stage 10, as in vacuum; parts (i), (ii-a) are not decided locally.
+Remark (exact): under (H_1) (s^(x0) = 0, m_v''(x0) = 0) the level-1 condition alone gives (16 hh + g0) s^'(x0) = 0
+(table (iv) at j = 1, where Rem_E4 = O(X)); the rest of (ii-b) needs level 5.

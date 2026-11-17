@@ -18,6 +18,7 @@ ap.add_argument('--timeout', type=int, default=600)
 ap.add_argument('--maxlevel', type=int, default=99)
 ap.add_argument('--tag', default='ax')
 ap.add_argument('--elim', type=int, default=1)
+ap.add_argument('--guards', default='')      # comma-separated polynomials in the parameters that are inverted (saturation)
 A = ap.parse_args()
 par = {k: ('sym' if getattr(A, k) == 'sym' else Fraction(getattr(A, k))) for k in ('h0', 'g0', 's0', 'p0', 'l0')}
 t0 = time.time()
@@ -91,6 +92,15 @@ os.makedirs(os.path.join(HERE, 'runs'), exist_ok=True)
 def msolve(extra_names, extra_polys, label):
     """write the msolve input; it is run afterwards from the plain shell by axrun.sh (msolve must not run under ulimit -v)"""
     fn = os.path.join(HERE, 'runs', '%s_%s.ms' % (A.tag, label))
+    gl = [g_ for g_ in A.guards.split(',') if g_]
+    extra_names = extra_names + ['zg%d' % i for i in range(len(gl))]
+    def expand_guard(i, g_):
+        import re
+        out = '1'
+        for t in re.findall(r'[+-]?[^+-]+', g_.replace(' ', '')):
+            out += ('+' if t.startswith('-') else '-') + 'zg%d*%s' % (i, t.lstrip('+-'))
+        return out            # 1 - zg_i * guard, without parentheses (msolve does not accept them)
+    extra_polys = extra_polys + [expand_guard(i, g_) for i, g_ in enumerate(gl)]
     with open(fn, 'w') as fh:
         fh.write(','.join(extra_names + vs) + '\n' + str(A.p) + '\n')
         fh.write(',\n'.join([s.replace(' ', '') for s in extra_polys] + [str(f).replace(' ', '') for f in polys]) + '\n')

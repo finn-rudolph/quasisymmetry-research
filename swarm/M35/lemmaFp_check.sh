@@ -12,3 +12,7 @@ echo "== 5. table at the crossing, all parameters symbolic"; run swarm/M35/cross
 run swarm/M35/fz2_lemma.py crossF_K3_NA12_NP11_v0.pkl | sed -n '/assertions/,$p'
 echo "== 6. remainder orders, homogeneity"; run swarm/M35/rem.py | cut -c1-110
 echo "== 7. table against the nonlinear conditions"; run swarm/M35/fz3_check.py 2,3,4,5 1 | tail -1
+echo "== 8. independent Cartesian check (sympy)"; run swarm/M35/v3_cartesian.py 2 | tail -1
+echo "== 9. X36's exact stage-8 jet with pressure"; run swarm/M35/v4_x36jet.py | tail -1
+echo "== 10. Solov'ev"; run swarm/M35/v6_solovev.py | tail -1
+echo "== 11. redundant component of (C)_4"; run swarm/M35/v5_crest.py | head -1
