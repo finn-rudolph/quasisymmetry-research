@@ -184,6 +184,9 @@ reality; curves that exist without symmetry, where M28 found the obvious ones le
 ## 8. Pending orchestrator tasks
 
 - After maintenance (17 Nov 21:00): watch the (AX) jobs start; act on (AX) results (section 5).
-- Referee round-7 lanes as they end; then launch M36 (algebraic geometry, section 4) within the 4-lane cap.
+- Referee round-7 lanes as they end (M31, M32, M34 done 17 Nov); M36, M37 running, M35 paused, 4th slot left empty by the user.
+- When M31's LD (29430077) passes: it certifies only the final identity over five polynomials; the reduction from the raw
+  stage-10 conditions (`swarm/M31/cluster/lineD_gen.py`) still needs a straight-line certificate checked by both of M31's
+  checkers before (AX)(ii-b) on the line 16h + g = 0 counts as exact (referee M31).
 - Workstation-only, not the orchestrator's: modified run outputs in `swarm/M18`, `swarm/M5`, `swarm/M7`, `swarm/X3` and
   the untracked `swarm/ORCH/lead1/` predate these sessions. Leave them.
