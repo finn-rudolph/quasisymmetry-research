@@ -20,6 +20,7 @@ def worker(args):
     from vp import VP
     G = Gen(a.Lq, cplx=bool(a.cplx)); sv0 = Solver(G); sv = Solver(G, inv=(a.beta, a.gamma), sig=a.sig, amax=a.amax, umb=a.umb)
     vp = VP(sv, a.Lq, Llin=min(6, a.Lq))
+    vp9 = VP(sv, a.Lq - 1, Llin=min(6, a.Lq - 1)) if a.pre else None       # first phase: a jet of stage Lq - 1
     rng = np.random.default_rng([a.seed, wid])
     low = G.lev <= 5
     Xstar = None
@@ -51,6 +52,15 @@ def worker(args):
         if a0 > 1.2 or a.cplx:
             X, _ = G.build(p); G.set_chart(complex(p[0]) if a.cplx else float(a0)); p = G.params_of(X, a.Lq - 1)
         status = 'maxit'; it = 0; f = np.inf; f0 = None; mu = None; grel = np.inf; smin = 0.0
+        if vp9 is not None:
+            try:
+                n9 = G.npar(a.Lq - 2)
+                r9 = vp9.lm(p[:vp9.nlow], p[vp9.nlow:n9], maxit=400, stall=80, stall_tol=1e-3, gtol=a.gtol)
+                if r9['f'] > 1e-8:
+                    continue
+                p = np.concatenate([r9['p'], np.zeros(len(p) - n9, dtype=G.dt)])
+            except Exception:
+                continue
         try:
             for b in range(max(1, a.maxit // a.block)):
                 r = vp.lm(p[:vp.nlow], p[vp.nlow:], maxit=a.block, stall=a.stall, stall_tol=a.stall_tol, mu=mu, gtol=a.gtol)
@@ -118,7 +128,7 @@ def main():
     ap.add_argument('--staged', type=int, default=0); ap.add_argument('--cplx', type=int, default=0)
     ap.add_argument('--verbose', type=int, default=0); ap.add_argument('--tmax', type=float, default=1e9)
     ap.add_argument('--gtol', type=float, default=1e-6); ap.add_argument('--plant', default='')
-    ap.add_argument('--chunk', type=int, default=0); ap.add_argument('--sig', type=float, default=0.0); ap.add_argument('--amax', type=float, default=0.0); ap.add_argument('--umb', type=float, default=0.0)
+    ap.add_argument('--chunk', type=int, default=0); ap.add_argument('--sig', type=float, default=0.0); ap.add_argument('--amax', type=float, default=0.0); ap.add_argument('--umb', type=float, default=0.0); ap.add_argument('--pre', type=int, default=0)
     a = ap.parse_args()
     t0 = time.time()
     if a.proc > 1:

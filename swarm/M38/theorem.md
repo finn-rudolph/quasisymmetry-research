@@ -74,21 +74,41 @@ affine in (c_6..c_n); the matrices depend on a only.  QED
 So "stage 10" is a separable least-squares problem: 50 linear parameters, 34 nonlinear ones (the 5-jet). `vp.py`
 eliminates the linear ones exactly at every step (variable projection).
 
-## 3. Scaling of the conditions and the degenerate limits (heuristic bookkeeping + numerical confirmation)
+## 3. Scaling of the conditions and the degenerate limits (bookkeeping, small lemmas, numerical confirmation)
 
 In the normal form with |S(0)| = 1 the search space is not compact, and the conditions decay for trivial reasons in
-several limits. With eps = |H| / |S(0)|:
+several limits; a minimisation of |q| without precautions ends there. Write eps = |H| / |S(0)|.
 
-- T1 (eps -> 0): the jets tend to the uniform field chi = z with the witness u = (psi_y, -psi_x, 1), psi arbitrary: an
-  exact solution family with arbitrary strain. Any jet dilated by eps plus a strain of size one has
-  q_n = O(eps^(n-2)): q_n = 2 [S : Hess F]_(n-4) + ..., and Hess F has weight >= 1 in H. Observed: plain minimisation
-  of |q| runs to H -> 0 with |q_10| ~ eps^9.
-  At leading order the limit object is a class-(a) jet (u . B = 0) at a stagnation point of u; there W = 0.
-- T2 (eps -> oo): symmetric jets; the conditions are linear in the strain (M21 Lemma A).
-- T3 (W(0) -> 0 at fixed H): the rank-one family of X7 with a non-Killing witness: genuine stage-10 jets with strain.
-- T4 (G(0) -> 0): a -> 0 (axis type) or H13 -> 0 (M18's stage-10 jets with strain and W != 0).
-- T5 (a -> oo with a |H| fixed): class (a), C = u . B -> 0; there W -> 0 as well (W u = grad F x grad G, W = lambda u . B).
+- **T1 (eps -> 0, a fixed): the uniform field.** chi = z with u = (psi_y, -psi_x, 1), psi(x, y) arbitrary, is an exact
+  solution of E with arbitrary strain. On jets whose level-n part of chi is O(eps^(n-1)) while S(0) = O(1), the
+  conditions are q_n = 2 [S : Hess F]_(n-4) + ... = O(eps^(n-2)) (M21 Lemma A: they are linear in the strain, and Hess F
+  has weight >= 1 in Hess chi). Observed: plain minimisation at |S(0)| = 1 runs to H -> 0 with |q_10| ~ eps^9. The limit
+  object is a class-(a) jet (u . B = 0) at a zero of u; there W = 0.
+- **T2 (eps -> oo): symmetric jets.** The conditions are linear in the strain; near regular symmetric jets there is
+  nothing else (X15), exceptional ones are boundary zeros (X17).
+- **T3 (W(0) -> 0 at fixed H): rank one.** X7's fields with a non-Killing witness: genuine stage-10 jets with strain;
+  the search without walls converges to them (2 of 40 starts).
+- **T4 (G(0) -> 0).** Either a -> 0 (axis type; not reachable in this chart) or H13 -> 0: M18's stellarator-symmetric
+  stage-10 jets with strain and W != 0; the search with G0 open converges to them (6 of 60 starts, no symmetry imposed).
+- **T5 (a -> oo): class (a) with a shear witness.**
 
-Scale-invariant residual used by the search: q_n / N^(n-2), N = |W0|^(beta/3) |G0|^gamma |H|^(1-beta-gamma) (homogeneous
-of degree one in Hess chi; "linear in S, degree n - 2 in H"). For beta = gamma = 0 the limits T1, T2 are neutral; beta > 0
-repels T1, T3, T5 and gamma > 0 repels T4. A zero of the normalised residual with W0, G0 != 0 is a zero of q.
+**Lemma 5 (shear witnesses; elementary).** Let chi0(y, z) be harmonic, B = grad chi0, psi a harmonic conjugate
+(B . grad psi = 0), g a function of one variable. Then u = g(psi) e_x satisfies div u = 0, [u, B] = 0, u . B = 0,
+u . grad |B| = 0, B x u = grad(int g d psi), and S_u = (g'(psi)/2)(e_x (x) grad psi + grad psi (x) e_x), which is
+non-zero where g' != 0. For the tilted field chi0 + k x the same u has u . B = k g(psi), so u / (k g(psi)) = e_x / k is
+its normalised witness: a Killing field with a = |u(0) x B(0)| / (u(0) . B(0)) of order 1/k.
+Proof: u has only an x-component, which does not depend on x; B does not depend on x and has no x-component.
+[u, B] = (u . grad) B - (B . grad) u = 0 - (B . grad g(psi)) e_x = 0.  QED
+
+So as k -> 0 the normalisation u . B = 1 of E degenerates: jets of E near (chi0 + k x, e_x / k + shear) violate the
+equations only at relative order k = 1/a. This is the drift seen in the first production run (28 % of the runs:
+a = 6..11, slowly decaying defect). In class (a), W = 0 (W u = grad F x grad G and W = lambda u . B), so this corner is
+also outside U, but the wall on W0 alone does not stop the drift.
+
+**Scale-invariant residual used by the search.** q_n / N^(n-2), N = |W0|^(beta/3) |G0|^gamma |H|^(1-beta-gamma)
+(homogeneous of degree one in Hess chi: "linear in S, degree n - 2 in H"), times sqrt(1 + (sig_min/sigma)^4)
+(sigma = |S(0)| / |grad u(0)|, against T2) and sqrt(1 + (a/a_max)^4) (against T5). For beta = gamma = 0 the limits T1, T2
+are neutral; beta > 0 repels T1, T3 and gamma > 0 repels T4. A zero of this residual at a real jet with W0, G0 != 0 is a
+zero of q (the factors are positive); every reported zero is cross-checked without normalisation (max |q_n| / max
+|X_(n-1)| at round-off) and with M36's `JetSys`. (For COMPLEX jets holomorphic wall factors have zeros of their own;
+one such false zero occurred and was caught by the cross-check; the complex runs use no walls.)
