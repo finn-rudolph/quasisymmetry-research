@@ -1,6 +1,6 @@
 # M37 NOTES
 
-**Status (17 Nov 12:40):** started 10:25. Reading done (guide 2.4, 4, 5, 6.5; M32 result/theorem/NOTES + referee; M28 Sec. 1;
+**Status (17 Nov 12:55):** result.md + theorem.md written (first complete version). started 10:25. Reading done (guide 2.4, 4, 5, 6.5; M32 result/theorem/NOTES + referee; M28 Sec. 1;
 M23 result/theorem; M20 result/theorem; M36 NOTES + tools). M36 has shown (numerically, 70 digits) that (AXG'_9) is FALSE
 over R (component Y'), so the target is L >= 10 and the structure of the exceptional sets. Nothing proved yet.
 
@@ -73,3 +73,12 @@ over R (component Y'), so the target is L >= 10 and the structure of the excepti
   `a4_tr.py` on M36's symtype.npz (`runs/a4_tr_symtype.txt`): at 8 real invariant stage-9 jets v is orthogonal to
   pi_2(ker J) (relative distance 1.000) = M32's (TR_9) reproduced in float by an independent engine (elliptic and
   hyperbolic second jets); at the 4 jets of Y' over symmetric-type second jets: 0.41 .. 0.88.
+- 12:55 `result.md` written. Suggestion to M36 / ORCH (result.md Sec. 4, item 1): slice by the BASE point
+  (x, y, t) = (P + u11, T + u12, T + u21), x != 0, with the velocity (u11, T) free: no invariant jet lies over it.
+
+## 4. Next (if the session continues)
+
+1. Experiment: real fibre of the stage-9 variety over a base point (c, z) (M36's Solver with three linear rows).
+2. Cross-check of M23's second-order near-axis equation Q2 (theorem.md of M23, Thm 2) on an elliptic stage-9 jet
+   (nu = sqrt(det Q), eta from W): would tie the jet engines to the near-axis engine beyond first order.
+3. Certified (interval) version of Proposition T / F at M36's certified jet.
