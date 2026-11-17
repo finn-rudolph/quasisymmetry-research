@@ -193,6 +193,45 @@ distance of v(y) from pi_2(T_y N_9) is between 0.11 and 0.98 (numerical noise ab
 (s1', s2') of the jet differs from that of the tangent vector by O(1). So none of these jets extends to stage 10, in
 agreement with M36's linear extension test rho_10 > 0; the present test uses stage-9 data only and is scale-free.
 The three universal components agree with the 3-jet to 1e-14 (this checks the corrected rates of the referee).
+On M36's jets over second jets of symmetric type (`runs/symtype.npz`, `runs/a4_tr_symtype.txt`): at the 8 real
+INVARIANT stage-9 jets (nullity 26, det Q of both signs) pi_2(T_y N_9) is orthogonal to v within round-off (relative
+distance 1.000; the tangent space has no component along d(P + u11), and D~s2 = 0 by parity): this is M32's (TR_9),
+reproduced in floating point by an independent engine at real jets; at the 4 non-invariant jets over symmetric-type
+second jets (the curve where Y' meets P = u11 = 0) the relative distance is 0.41 .. 0.88.
+
+## 3a. Proposition F: a jet that is determined by its first integrals cannot lie on an axis with strain (proved; numerical use is a CLAIM)
+
+Let I = (I_1, ..., I_m) be functions on N_L that are (a) first integrals in the sense of Lemma C (functions of the
+(F, G)-derivatives of H and W at the base point) and (b) invariant under the dilations, for instance
+
+    I = ( d / |W|^(2/3),   W_G / |W|^(2/3),   H_FF / |W|^(2/3),   H_GG )        (jet order <= 5; weights 2, 2, 2, 0 against 3 for W)
+
+(by Lemma C (ii) at first order, W_F = W H_GG and W H_FG = H_F W_G, so these four generate the invariants of the
+derivatives of order <= 1 of W and <= 2 of H).
+
+**Proposition F.** Let Gamma be an axis arc of a vacuum field with normalised witness, W != 0, and let y in N_L be
+the normal-form stage-L jet at a point of Gamma where S != 0 (L at least the jet order of I). Then T_y N_L contains
+a vector r with dI(r) = 0 and pi_2(r) = v(y) != 0. Consequently: **if every vector of T_y N_L annihilated by dI has
+zero second-jet part, then y is not the jet of an axis point with strain of any solution.**
+
+Proof. Near Gamma the witness is real-analytic, so l -> y(l) (normal-form stage-L jets along Gamma) is a
+differentiable curve in N_L(R); its velocity r lies in T_y N_L. I(y(l)) is constant by Lemma C (iv) and (b), so
+dI(r) = 0. pi_2(r) = v(y), and v = 0 would give x~' = -2 s2 y + s1 x = 0 and y~' = 3 s1 y = 0 (Remark H.5), i.e.
+s1 = s2 = 0 because y != 0.  QED
+
+Remarks. F.1. Proposition F uses stage L only: neither a stage-(L+1) jet nor the velocity field v has to be computed;
+only the tangent space of the stage-L variety and the differential of an explicit map. It is the axis form of M20's
+Lemma 6 ("if the solutions with given invariant data are isolated modulo rigid motions, they are symmetric"): along an
+axis with strain the normal-form jets at different points are different but have the same constants.
+F.2. Relation to Proposition T: the vector r is the re-centring vector. If the criterion of Proposition F holds at y
+there is no solution through y, in particular (for convergent data) no formal one; Proposition T is the finer
+necessary condition for the next stage.
+
+Numerical evidence (CLAIM; `a7_fi.py`, `runs/a7_fi_seed2.txt`, float64, central differences): at the 16 real jets of Y'
+of M36's `s9_seed2.npz` the differential of the four invariants above on the kernel of the stage-9 Jacobian
+(dimension 26 = 3 + 23 directions of levels 7-9, which do not move the invariants) has rank 3 (third singular value
+1e-5 .. 5e-3 against 1e-9 .. 1e-6 for the fourth). So at these jets the four lowest first integrals determine the
+6-jet locally, and none of them is the jet of an axis point with strain.
 
 ## 4. Theorem G*: on a closed axis one pointwise statement at the maximum of the strain suffices (proved implication)
 

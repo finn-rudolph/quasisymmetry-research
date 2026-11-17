@@ -1,6 +1,6 @@
 # M37 NOTES
 
-**Status (17 Nov 12:15):** started 10:25. Reading done (guide 2.4, 4, 5, 6.5; M32 result/theorem/NOTES + referee; M28 Sec. 1;
+**Status (17 Nov 12:40):** started 10:25. Reading done (guide 2.4, 4, 5, 6.5; M32 result/theorem/NOTES + referee; M28 Sec. 1;
 M23 result/theorem; M20 result/theorem; M36 NOTES + tools). M36 has shown (numerically, 70 digits) that (AXG'_9) is FALSE
 over R (component Y'), so the target is L >= 10 and the structure of the exceptional sets. Nothing proved yet.
 
@@ -67,3 +67,9 @@ over R (component Y'), so the target is L >= 10 and the structure of the excepti
   axis: (A*_L) = no real jet with strain and A := 2 S:d_zS + 2 s1 S:S = 0 suffices). `a6_check_A.py`: formula for A
   agrees with the series computation on 17 jets; A has both signs on Y' (7 +, 9 -), so (A*_9) is presumably false too
   (zero set of A on Y' is a real surface) and matters only from stage 10 on.
+- 12:40 `a7_fi.py` (Proposition F, theorem.md Sec. 3a; `runs/a7_fi_seed2.txt`): on the 16 jets of Y' the four lowest
+  dilation-invariant first integrals (d, W_G, H_FF)/|W|^(2/3), H_GG have a differential of rank 3 on ker J: they
+  determine the 6-jet locally, so no axis with strain passes through these jets (stage-9 data only; no stage 10).
+  `a4_tr.py` on M36's symtype.npz (`runs/a4_tr_symtype.txt`): at 8 real invariant stage-9 jets v is orthogonal to
+  pi_2(ker J) (relative distance 1.000) = M32's (TR_9) reproduced in float by an independent engine (elliptic and
+  hyperbolic second jets); at the 4 jets of Y' over symmetric-type second jets: 0.41 .. 0.88.
