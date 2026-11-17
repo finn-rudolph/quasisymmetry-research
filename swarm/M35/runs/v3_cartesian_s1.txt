@@ -1,0 +1,12 @@
+div B: non-zero parts of total degree <= 5: []
+B.grad psi: non-zero parts of total degree <= 5: []
+R1_x: non-zero parts of total degree <= 5: []
+R1_perp: non-zero parts with normal degree <= 2: [] ; with normal degree 4 (expected: multiples of E4): [(1, 4)]
+   Qn(1,0) = 0                      OK
+   Qn(3,0) = 0                      OK
+   Qn(2,1) = E4                     OK
+   Qn(5,0) = 0                      OK
+   Qn(3,2) = E6_re32                OK
+   Qn(4,1) = E6_re41 + i E6_im41    OK
+   values: E4 = 1067/24, E6_re32 = 1536767/3072
+CARTESIAN CHECK (seed 1): ALL OK

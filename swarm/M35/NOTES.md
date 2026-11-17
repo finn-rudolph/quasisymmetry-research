@@ -1,10 +1,11 @@
 # M35 notes: the line system with pressure and its Lemma F
 
-**Status (17 Nov 10:25): LEMMA F_p PROVED (theorem.md Sec. 4; regression `lemmaFp_check.sh`, all OK): at an
+**Status (17 Nov ~08:50 machine time): LEMMA F_p PROVED (theorem.md Sec. 4; regression `lemmaFp_check.sh`, all OK): at an
 axis-type point with K g != 0, s_v and m_v'' vanishing to 2nd order vanish identically, for arbitrary profiles.
 Theorem A_p: the pressure case rests on ONE pointwise statement (AX_p) (theorem.md Sec. 5). Line system with pressure
-(levels 1, 3) in closed form = TOOL. Running: independent Cartesian check (v3). Next: pointwise engine at the crossing
-(X-series base) to test (AX_p) on slices mod p; X36's stage-8 jet; result.md.**
+(levels 1, 3) in closed form = TOOL. Independent Cartesian check passed (v3). Pointwise engine at the crossing works (pcross.py, ax1.py, axrun.sh):
+vacuum (ii-b) reproduces M27; FIRST (AX_p) EVIDENCE: (ii-b) with pressure at stage 9 on one slice. Running: (ii-a)
+stage 10. Next: more slices / second prime / part (i); X36's stage-8 jet; result.md.**
 
 ## 0. Plan
 
@@ -82,6 +83,18 @@ vacuum's four plus the two profiles, in agreement with M19 / X32's kernel counts
 - Lemma F_p assembled: `fz2_lemma.py` (exact determinants D4, D3, case h^ = 0; table with ALL parameters symbolic,
   `cross.py --NA 12 --NP 11`), `fz3_check.py` (table against the nonlinear polynomials, j = 2..6, exact rationals),
   `rem.py` (remainders, weighted homogeneity: weights 4 and 6). Write-up: theorem.md. Regression: lemmaFp_check.sh.
+
+- `v3_cartesian.py` (independent, sympy, exact rationals; seeds 2, 3 with P0, l0, a0 != 0): for RANDOM non-symmetric
+  line jets with pressure the engine's fields (levels <= 6, with their covariant x-derivatives) satisfy div B = 0,
+  B.grad psi = 0, the parallel current equation through total degree 5, the perpendicular one through normal degree 2,
+  and the Cartesian residual (F u).grad F at x = 0 is exactly: 0 at w, w^3, w^5; E4 at w^2 wbar; E6_re32 at w^3 wbar^2;
+  E6_re41 + i E6_im41 at w^4 wbar; the redundant component of (C)_4 is -(1/3) P0 E4 (`v5_crest.py`).
+- `pcross.py`: the same engine over truncated X-series with polynomial coefficients (F_p or Q) in the adapted unknowns
+  at the crossing (a_n, s_n, nr_n, ni_n, p_n, l_n); all pivots are units there. Sanity: Killing jets satisfy all
+  conditions through level 8 at stage 9 (vacuum and pressure). `ax1.py` + `axrun.sh` (msolve from the plain shell).
+  Vacuum slice (h0, g0) = (1, 6), stage 9, (ii-b): s1, nr3, ni3 in the radical (= M27's result with M25's engine:
+  cross-check of the level-5 conditions of this engine). PRESSURE slice (1, 6; p0, l0 = 1/2, -1/3), stage 9, (ii-b):
+  s1, nr3, ni3 in the radical mod 65521 (21 unknowns, all profile tails free).
 
 ## 3. Log
 

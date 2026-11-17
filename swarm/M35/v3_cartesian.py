@@ -18,7 +18,7 @@ for n in range(1, 7):
     L.solve(n)
 vals = {}
 for n in B.names:
-    vals[n] = Fr(rng.randint(-3, 3), rng.randint(1, 3))
+    vals[n] = Fr(rng.choice([-3, -2, -1, 1, 2, 3]), rng.randint(1, 3))
 vals['K0'] = Fr(rng.randint(1, 3), rng.randint(1, 2))
 vals['Q'] = 1 / (1 + vals['a0'] ** 2)
 vals['KI'] = 1 / vals['K0']
@@ -57,15 +57,31 @@ def grad(f):
     return sp.Matrix([sp.diff(f, v) for v in (x, y, z)])
 def curl(V):
     return sp.Matrix([sp.diff(V[2], y) - sp.diff(V[1], z), sp.diff(V[0], z) - sp.diff(V[2], x), sp.diff(V[1], x) - sp.diff(V[0], y)])
-F = sp.expand(Bv.dot(Bv))
+def tr(f, n=NT):
+    """drop the terms of total degree > n"""
+    P = sp.Poly(sp.expand(f), x, y, z)
+    return sum(c * x ** i * y ** jy * z ** jz for (i, jy, jz), c in P.terms() if i + jy + jz <= n)
+def tmul(f, g_):
+    return tr(sp.expand(f * g_))
+def tdot(U, V):
+    return tr(sum(sp.expand(U[i] * V[i]) for i in range(3)))
+F = tdot(Bv, Bv)
 gp = grad(psi)
-Fu = Bv + gp.cross(Bv)
-Pp = sum(sp.Rational(vals['P%d' % k].numerator, vals['P%d' % k].denominator) * psi ** k / sp.factorial(k) for k in range(4))
-lp = sum(sp.Rational(vals['l%d' % k].numerator, vals['l%d' % k].denominator) * psi ** k / sp.factorial(k) for k in range(4))
-R1 = (F * curl(Bv) + Pp * Fu + lp * F * Bv).applyfunc(sp.expand)
+gpxB = gp.cross(Bv).applyfunc(tr)
+Fu = Bv + gpxB
+def profser(letter):
+    out, pw = 0, 1
+    for k in range(7):
+        out += sp.Rational(vals['%s%d' % (letter, k)].numerator, vals['%s%d' % (letter, k)].denominator) * pw / sp.factorial(k)
+        pw = tmul(pw, psi)
+    return tr(out)
+Pp, lp = profser('P'), profser('l')
+cB = curl(Bv)
+R1 = sp.Matrix([tr(tmul(F, cB[i]) + tmul(Pp, Fu[i]) + tmul(lp, tmul(F, Bv[i]))) for i in range(3)])
 R2 = sp.expand(sum(sp.diff(Bv[i], v) for i, v in enumerate((x, y, z))))
-R3 = sp.expand(Bv.dot(gp))
-Qn = sp.expand(Fu.dot(grad(F)))
+R3 = tdot(Bv, gp)
+gF = grad(F)
+Qn = tdot(Fu, gF)
 def coeffs(f, maxtot):
     """dict (r, n) -> polynomial part of x-degree r and normal degree n, for r + n <= maxtot"""
     P = sp.Poly(f, x, y, z)
@@ -95,4 +111,12 @@ for t, o in tests:
     print('   %-32s %s' % (t, 'OK' if o else 'FAIL')); ok &= bool(o)
 print('   values: E4 = %s, E6_re32 = %s' % (E4, E632))
 # x-dependence of the level-1 condition: d/dx Qn(2,1) at x = 0 against the covariant derivative of E4
-print('CARTESIAN CHECK (seed %d):' % seed, 'ALL OK' if ok and E4 != 0 and E632 != 0 else 'FAILED')
+# the redundant component of the perpendicular current equation at normal degree 4: engine against Cartesian
+R4 = L.info[('Crest', 5)].get(3, 1)
+C0 = sp.expand((R1[1] + sp.I * R1[2]).subs(x, 0).subs({y: (W + WB) / 2, z: (W - WB) / (2 * sp.I)}))
+c31 = sp.nsimplify(sp.Poly(C0, W, WB).coeff_monomial(W ** 3 * WB))
+eng31 = ev(R4.re) + sp.I * ev(R4.im)
+okc = sp.simplify(eng31 - c31) == 0 and sp.simplify(eng31 + sp.Rational(vals['P0'].numerator, vals['P0'].denominator) * E4 / 3) == 0
+print('   (C)_4 component (3,1) = -(1/3) P0 E4 (engine = Cartesian = %s): %s' % (c31, 'OK' if okc else 'FAIL'))
+print('   P0 = %s, l0 = %s, a0 = %s, K = %s' % (vals['P0'], vals['l0'], vals['a0'], vals['K0']))
+print('CARTESIAN CHECK (seed %d):' % seed, 'ALL OK' if ok and okc and E4 != 0 and E632 != 0 and c31 != 0 else 'FAILED')

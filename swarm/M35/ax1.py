@@ -1,0 +1,57 @@
+"""(AX_p) on a slice: conditions of stage L at an axis-type point, msolve mod p.
+  --mode i   : s0 != 0 (number): is the ideal the unit ideal?                       [(AX_p)(i)]
+  --mode iia : s0 = 0: are nr2, ni2 in the radical?                                 [(ii-a)]
+  --mode iib : s0 = 0, n_2 = 0: are s1, nr3, ni3 in the radical?                    [(ii-b)]
+  --mode all : s0 = 0: are s1, nr2, ni2, nr3, ni3 in the radical?
+Targets are tested one at a time by Rabinowitsch (1 - tau * target)."""
+import sys, os, time, argparse, subprocess
+from fractions import Fraction
+from pcross import *
+ap = argparse.ArgumentParser()
+ap.add_argument('--L', type=int, default=9)
+ap.add_argument('--p', type=int, default=65521)
+ap.add_argument('--h0', default='1'); ap.add_argument('--g0', default='6'); ap.add_argument('--s0', default='0')
+ap.add_argument('--p0', default='1/2'); ap.add_argument('--l0', default='-1/3')
+ap.add_argument('--vac', type=int, default=0)
+ap.add_argument('--mode', default='iib')
+ap.add_argument('--timeout', type=int, default=600)
+ap.add_argument('--maxlevel', type=int, default=99)
+ap.add_argument('--tag', default='ax')
+A = ap.parse_args()
+par = {k: Fraction(getattr(A, k)) for k in ('h0', 'g0', 's0', 'p0', 'l0')}
+t0 = time.time()
+SB, LS, info = crossing(A.L, par, p=A.p, vac=bool(A.vac), s0zero=(A.mode != 'i'), n2zero=(A.mode == 'iib'), verbose=False)
+cs = [c for c in conditions(SB, LS, A.L) if c[0] <= A.maxlevel]
+polys = []
+seen = set()
+for n, nm, r, f in cs:
+    s = str(f)
+    if s not in seen:
+        seen.add(s); polys.append(f)
+used = set()
+for f in polys:
+    for i, dg in enumerate(f.degrees()):
+        if dg:
+            used.add(SB.names[i])
+vs = [n for n in SB.names if n in used]
+lin = [str(f) for f in polys if f.total_degree() == 1]
+print('%s: stage %d, mode %s, vac %d, p %d, (h0,g0,s0,p0,l0) = (%s,%s,%s,%s,%s): %d conditions (%d linear), %d unknowns, max terms %d, max degree %d  (%.0f s)'
+      % (A.tag, A.L, A.mode, A.vac, A.p, A.h0, A.g0, A.s0 if A.mode == 'i' else '0', A.p0, A.l0, len(polys), len(lin), len(vs),
+         max(len(f) for f in polys), max(f.total_degree() for f in polys), time.time() - t0), flush=True)
+os.makedirs(os.path.join(HERE, 'runs'), exist_ok=True)
+def msolve(extra_names, extra_polys, label):
+    """write the msolve input; it is run afterwards from the plain shell by axrun.sh (msolve must not run under ulimit -v)"""
+    fn = os.path.join(HERE, 'runs', '%s_%s.ms' % (A.tag, label))
+    with open(fn, 'w') as fh:
+        fh.write(','.join(extra_names + vs) + '\n' + str(A.p) + '\n')
+        fh.write(',\n'.join([s.replace(' ', '') for s in extra_polys] + [str(f).replace(' ', '') for f in polys]) + '\n')
+    return 'written ' + os.path.basename(fn)
+if A.mode == 'i':
+    print('   unit ideal?  ', msolve([], [], 'base'), flush=True)
+else:
+    tg = {'iia': ['nr2', 'ni2'], 'iib': ['s1', 'nr3', 'ni3'], 'all': ['s1', 'nr2', 'ni2', 'nr3', 'ni3']}[A.mode]
+    print('   base ideal:  ', msolve([], [], 'base'), flush=True)
+    for t in tg:
+        if t not in vs:
+            print('   target %s: does not occur in the conditions' % t); continue
+        print('   target %-4s in the radical?  ' % t, msolve(['tau'], ['1-tau*%s' % t], t), flush=True)

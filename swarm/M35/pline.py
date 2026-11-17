@@ -89,6 +89,9 @@ class JetBase:
     def const(self, x):
         return self.one * fq(x)
 
+    def scal(self, x):
+        return fq(x)
+
     def D(self, f):
         if f.is_zero():
             return f
@@ -141,7 +144,7 @@ class CP:
         return CP(B, B.red(self.re * o), B.red(self.im * o))      # base element or number
 
     def sc(self, x):
-        x = fq(x)
+        x = self.B.scal(x)
         return CP(self.B, self.re * x, self.im * x)
 
     def muli(self):
@@ -332,6 +335,8 @@ class LineSystem:
                  '; non-zero (C) components (must be in the ideal of lower conditions):', bad)
 
     def solve_even(self, n):
+        if getattr(self.B, 'no_temp', False):
+            return self.solve_even_generic(n)
         B = self.B
         m = n // 2
         zero = CP(B, B.zero)
@@ -412,6 +417,70 @@ class LineSystem:
         self.log('level', n, 'solved; beta sizes', {kk: v.nt() for kk, v in self.beta.c.items() if kk[0] + kk[1] == n},
                  'psi sizes', {kk: v.nt() for kk, v in self.psi.c.items() if kk[0] + kk[1] == n and kk[0] >= kk[1]},
                  'conditions', {kk: B.nterms(v) for kk, v in self.cond.items() if kk.startswith('E%d' % n)})
+
+    def _run_even(self, n, qn):
+        """levels n: psi_n, beta_n (except beta_0n) with psi_(m,m) = qn; returns (psi_n, beta_n, Rq at degree n-1)"""
+        m = n // 2
+        for S in (self.psi, self.beta):
+            for kk in [k for k in S.c if k[0] + k[1] == n]:
+                del S.c[kk]
+        R = self.eqs(n - 1, 'T')['T'].deg(n - 1)
+        new = {(m, m): qn}
+        for p in range(m, n):
+            q = n - 1 - p
+            val = (-(R.get(p, q)) - new[(p, q + 1)].sc(q + 1)).sc(Fraction(1, p + 1))
+            new[(p + 1, q)] = val
+            new[(q, p + 1)] = val.conj()
+        for kk, v in new.items():
+            self.psi.c[kk] = v
+        E = self.eqs(n - 1, 'DX')
+        Rd, Rx = E['D'].deg(n - 1), E['X'].deg(n - 1)
+        bn = {}
+        for p in range(n):
+            q = n - 1 - p
+            bn[(p + 1, q)] = (Rd.get(p, q) + Rx.get(p, q)).sc(Fraction(-1, 2 * (p + 1)))
+        for kk, v in bn.items():
+            self.beta.c[kk] = v
+        Rq = self.eqs(n - 1, 'Q')['Q'].deg(n - 1)
+        return new, bn, Rq
+
+    def solve_even_generic(self, n):
+        """same as solve_even, for bases without polynomial temp variables: the dependence on q_n is affine, so two
+        runs (q_n = 0 and q_n = 1) give it"""
+        B = self.B
+        m = n // 2
+        if n == 2 or n in self.free_q:
+            qn = CP(B, self.free_q[n] if n in self.free_q else B.var('q0'))
+            psin, bn, Rq = self._run_even(n, qn)
+            comp = lambda p, q: Rq.get(p, q)
+            solved_q = False
+        else:
+            p0_, b0_, R0 = self._run_even(n, CP(B, B.zero))
+            p1_, b1_, R1 = self._run_even(n, CP(B, B.one))
+            al = R1.get(m, m - 1) - R0.get(m, m - 1)
+            assert B.iszero(al.re), 'coefficient of q_n not imaginary'
+            cst = B.ratio(al.im, B.K0)             # al.im = cst * K
+            qv = (R0.get(m, m - 1).im * B.KI) * B.scal(Fraction(-1) / cst)
+            self.qn[n] = qv
+            qc = CP(B, qv)
+            mix = lambda x0, x1: x0 + (x1 - x0) * qv
+            for kk in p0_:
+                self.psi.c[kk] = mix(p0_[kk], p1_[kk])
+            for kk in b0_:
+                self.beta.c[kk] = mix(b0_[kk], b1_[kk])
+            comp = lambda p, q: mix(R0.get(p, q), R1.get(p, q))
+            solved_q = True
+        kap = CP(B, B.one, -B.a0)
+        self.beta.c[(0, n)] = (comp(n - 1, 0).conj() * kap * B.Qv).sc(Fraction(-1, n))
+        self.psi.clean(); self.beta.clean()
+        if n >= 4:
+            for p in range(m, n - 1):
+                q = n - 1 - p
+                c = comp(p, q)
+                self.cond['E%d_re%d%d' % (n, p, q)] = c.re
+                if p > m or not solved_q:
+                    self.cond['E%d_im%d%d' % (n, p, q)] = c.im
+        self.log('level', n, 'solved (generic)')
 
     def sub1(self, v, tvar, val):
         """substitute the temp variable (occurring at most linearly) by val in a CP"""
