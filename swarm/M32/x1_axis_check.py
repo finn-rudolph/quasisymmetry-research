@@ -61,9 +61,11 @@ c_res = sp.simplify(D(tau + s2) - 2 * (Pq * s2 - Tq * s1))
 Q = sp.Matrix([[-Tq - tau - 2 * s2, Pq + s1], [Pq + s1, Tq - tau]])
 Qna = nu * sp.Matrix([[kap**2 * (1 + sig**2) / eta**2, -sig], [-sig, eta**2 / kap**2]])
 d_res = (Q - Qna).applyfunc(sp.simplify)
-okB = (c_res == 0) and d_res == sp.zeros(2, 2)
+e_res = sp.simplify(D(Pq + s1) + 2 * s2 * (Tq - tau))
+f_res = sp.simplify(D(Tq + s2) - 2 * (Pq * s2 - tau * s1))
+okB = (c_res == 0) and d_res == sp.zeros(2, 2) and e_res == 0 and f_res == 0
 print('Part B: near-axis first order satisfies Lemma 2 (c):', c_res == 0, ' (d):', d_res == sp.zeros(2, 2),
-      ' det Q = nu^2:', sp.simplify(Qna.det() - nu**2) == 0)
+      ' (e):', e_res == 0, ' (f):', f_res == 0, ' det Q = nu^2:', sp.simplify(Qna.det() - nu**2) == 0)
 ok_all &= okB
 
 # ------------------------------------------------------------------ Part C

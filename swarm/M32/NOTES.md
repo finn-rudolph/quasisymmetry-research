@@ -1,55 +1,71 @@
 # M32 NOTES
 
-**Status (17 Nov 08:25):** reading done; near-axis dictionary of the axis-type second jet derived by hand (Sec. 1,
-not yet machine-checked); engine wrapper `ad_gen.py` (M27's adapted variables, M25's engine by path) runs.
-Next: machine check of Sec. 1; stage-9 solution set over (h, g, s), s != 0 (direction 4); Jacobian at symmetric jets.
+**Status (17 Nov 09:35):** (1) axis lemma + near-axis dictionary PROVED and machine-checked (theorem.md Sec. 1, 2);
+(2) new reduction for the GENERAL vacuum case: Theorem G ((AXG'_L) => no closed elliptic axis, no stellarator symmetry,
+theorem.md Sec. 3), implication proved, statement (AXG') open with first evidence; (3) structure of (AX)(i) on a slice
+(Sec. 3 below). Running / next: evidence for (AXG'_9) on slices (too big for 2 GB without tricks: cluster job to write).
 
-## 1. Near-axis dictionary at the crossing point x0 (hand derivation; evidence: heuristic until checked)
+## 1. Near-axis dictionary and the axis lemma (LEMMA; theorem.md Sec. 1-2; check `x1_axis_check.py`: ALL OK)
 
-Normal form at x0: B(0) = e_z, u(0) = e_z (a = 0), k = 1 (curvature of the axis = 1, Frenet normal n = e_x = the
-symmetry line, binormal b = e_y), Hess chi(0) = [[0,h,1],[h,0,0],[1,0,0]], Du(0) = [[0,r,1],[t,0,0],[-1,0,0]],
-r = h - g/2, t = 2s - h + g/2. Landreman-Sengupta first order (helical angle vartheta, X1 = (etabar/kappa) cos,
-Y1 = (kappa/etabar)(sin + sigma cos), nu = (iota_0 - N)/l' = helical transform per unit length, dot = d/d(arclength)),
-u = (1/G) d r/d phi at fixed (r, vartheta):
+On an axis Gamma (u = B/F0 on it), Frenet frame (t, n, b), h_perp = B0 [[-P,-T],[-T,P]], S_perp = [[s1,s2],[s2,-s1]]:
+(a) d_b u_n = -tau/B0; (b) kappa' = -B0 kappa s1; (c) (tau + B0 s2)' = 2 B0 (P s2 - T s1);
+(d) Hess_perp psi = [[-T-tau-2 B0 s2, P+B0 s1],[P+B0 s1, T-tau]], W = c (T - tau); (e) (P + B0 s1)' = -2 B0 s2 (T - tau);
+(f) (T + B0 s2)' = 2 B0 (P s2 - tau s1). Source: (B.grad) grad u = (u.grad) h + [h, grad u] (derivative of [u,B] = 0).
+Near-axis (Landreman-Sengupta first order): s1 = -kappa'/kappa, s2 = kappa^2 sigma'/(2 etabar^2), P = kappa'/kappa - nu sigma,
+T = tau + nu etabar^2/kappa^2; symmetry of h_perp = Riccati equation. At the stellarator-symmetric crossing (k = 1):
+tau = g/2 - h, nu etabar^2 = -g/2, nu/etabar^2 = 2h - 2s - g/2, s = sigma'/(2 etabar^2).
+(AX)(i) <=> sigma'(x0) = 0 <=> Hess_perp chi = (|B|/2)[J, Hess_perp psi] at x0 (Mercier value of tau; cross-section not
+rotating against the Frenet frame at x0). ORCH's (*) confirmed (no d/dtheta term in the helical angle).
+Corollaries: S = 0 on the axis => kappa, tau constant (helix; closed => circle with det Q <= 0);
+P = s1 = 0 on an arc with W != 0 => S = 0 on the arc.
 
-    transverse block of Du in the Frenet frame (n, b) = [[-kappa'/kappa, -tau], [kappa^2 sigma'/etabar^2 + tau, kappa'/kappa]]
-    transverse block of Hess chi / B0             = [[-P, -T], [-T, P]],  P = kappa'/kappa - nu sigma,  T = tau + nu etabar^2/kappa^2
-    (symmetry of the second matrix IS the Riccati equation  sigma' + nu (etabar^4/kappa^4 + 1 + sigma^2) + 2 tau etabar^2/kappa^2 = 0)
+## 2. General case: (AXG), (AXG') and Theorem G (theorem.md Sec. 3)
 
-At a stellarator-symmetric point (kappa' = 0, sigma = 0), kappa = 1, B0 = 1:
+(AXG_L): every real stage-L jet (no symmetry) at an axis-type point (u(0) x B(0) = 0) with W(0) != 0 has S(0) = 0.
+(AXG'_L): ... has S(0) = 0, or P = 0 and s1 = 0. Second jet: 5 parameters (P, T, u11, u12, u21), kappa = 1.
+Theorem G (proved): (AXG'_L) => a vacuum field with a C^(L-1) normalised witness has no closed elliptic axis; no
+stellarator symmetry, no Lemma F, no propagation, no analyticity of u. (AX)(i) = (AXG_L) on invariant jets.
 
-    r = -tau,     h = -(tau + nu etabar^2),     g = -2 nu etabar^2,     s = sigma'/(2 etabar^2),
-    Hess psi(0) = diag(nu/etabar^2, nu etabar^2, 0) = diag(2h - 2s - g/2, -g/2, 0),   elliptic iff g (g - 4h + 4s) > 0.
+Evidence so far (CLAIM level, mod 32003; `gx1_export.py` = copy of M21's exporter with axis-type 2-jets, model A63;
+`gx2_reduce.py` constant-pivot reduction; `gx4_fix.py`; msolve):
+- the exporter runs at a = 0: kernel dimensions n + 5 as at generic points, rank T_(n+1) = n - 2, junk 7 per level;
+  63 kernel coordinates, 77 equations (1, 3, 6, 10, 15, 21, 21 at stages 4..10), degree <= 4; validation V1 passes.
+- general slice (P,T,u11,u12,u21) = (1,2,1,3,-1) (W0 != 0, S != 0): after constant-pivot elimination 9 unknowns
+  (6 of level 3, 3 of level 4); stage 8: 3 equations (deg 5, 7, 8); stage 9: 8 more (deg <= 11); stage 10: 14 more (deg <= 13).
+  COUNT: 5 parameters + 9 unknowns - 11 equations = 3 = dimension of the invariant family (3 parameters x 535 points):
+  the stage-9 jets with strain are expected to be exactly the invariant ones (generic fibre empty).
+- stage 9 with ONE unknown fixed at a random value: unit ideal (59 s, 0.5 GB); with two fixed: unit (2 s). So the stage-9
+  fibre over this second jet is finite (possibly empty). The full stage-9 system (9 variables) exceeds 2 GB in msolve
+  (also with -l 44), stage 10 too: cluster.
+- invariant-type slice (0,-1,0,-2,4) = (h,g,s) = (1,6,1): W0 = 12 = 2g as it must; 11 equations in 9 unknowns (47-924
+  terms); full run exceeds 2 GB as well.
 
-r = -tau is intrinsic: differentiate u(F) = 0 along b at an axis point (grad F = 2 F0 kappa n on the axis).
-So the three parameters (h, g, s) of (AX) ARE the first-order near-axis data (tau, nu, etabar) at the symmetric point,
-(E0) at x0 is the Riccati equation, and
+## 3. Structure of (AX)(i) on a slice (direction 4)
 
-    (AX)(i)  <=>  sigma'(x0) = 0  <=>  tau = -(nu/2)(e + 1/e), e = etabar^2/kappa^2
-             <=>  Hess_perp chi = (|B|/2) [J, Hess_perp psi] at x0 (J = rotation by pi/2 in the normal plane)
-             <=>  d(grad F . grad G)/d(arclength) = 0 at x0
+Tools: `ad_gen.py` (M27's adapted variables via M25's engine, mod p), `qad.py` (same over Q via M31's qexp.QEng, with
+constant-pivot elimination of adapted variables), `q2_stage9.py`, `msreal.sh`, `msparse.py`.
+For s0 != 0 every a_j is slaved (pivot 8 s0 a2 in the stage-5 condition, etc.): through stage 8 NO condition is left on
+the 5 unknowns (s1, nr2, ni2, nr3, ni3) (= s'(x0), U(x0), U'(x0): the data of Lemma F), all other adapted variables
+are polynomial in them. Stage 9: exactly 5 equations in these 5 unknowns (Q-exact at (h,g,s) = (1,6,1): 64, 43, 135, 94,
+190 terms, degrees 6, 5, 8, 7, 9): zero-dimensional, 535 solutions over the algebraic closure (Singular, mod 65521),
+55 REAL solutions (msolve over Q, 88 s; `runs/q2_L9.ms.real`). So reality does not decide (i) at stage 9; stage 10
+(5 more equations = the level-5 equations at x-order 1) kills them (M25/M27: unit mod p).
+Non-symmetric candidates at the crossing = an 8-parameter family (h, g, s; s1, n2, n3) = analytic solutions of M25's
+level-1,3 flow through the singular point a = 0 = M23's third-order near-axis family at a symmetric point.
 
-("the flux-surface ellipse does not rotate against the Frenet frame at the symmetry point": Mercier's formula with
-d' = 0.) General axis point (no stellarator symmetry): transverse strain of u on the axis = 0 iff kappa' = 0 and
-sigma' = 0; if that held along a whole axis, kappa, sigma, tau would be constant (helix).
-Orchestrator's (*) checked by hand: correct, with the remark that in terms of the helical angle the symmetry field is
-d/dphi alone, so the off-diagonal strain is kappa^2 sigma'/(2 etabar^2) (no d/dtheta contribution).
+## 4. Dead ends / negative results
 
-## 2. Tools
+- Direction 2 (grading): in the adapted variables no weight vector with weight 0 on the symmetric coordinates makes even
+  the stage-5 condition homogeneous (terms s0^3, s0^2, s0 nr2, nr2^2, nr2, ...); a nonlinear normal form was not found.
+- Direction 3: at stage 9 the real points do not disappear (55 real solutions on the slice); a positivity can only
+  enter at stage 10. On the s-line through (h,g) = (3,5) M25 found no complex exception (unit with s symbolic), so
+  complex exceptions to (i), if any, have codimension >= 2 in (h,g,s).
+- msolve on the general stage-9 / stage-10 systems (9 variables, degree <= 13): > 2 GB.
 
-- `ad_gen.py`: gen(L, p, h0, g0, s0) = M27's ax3_adapted.py as a module (conditions per nominal stage in the adapted
-  variables a_j, s_j, n_j; symmetric jets = {s_j = n_j = 0}); `ad1_look.py` prints sizes. `m32lib.py`, `msrun.sh`:
-  copies of M27's helpers with cores 6-9, 2 GB.
-- Sizes at (h0, g0) = (1, 6), s0 symbolic, constant-pivot elimination only: stage 5: 1 condition (12 terms), stage 6: 2
-  (63 terms), stage 7: 6 (254), stage 8: 6 (824), stage 9: 16 (6000 terms, degree 18), stage 10: 16 (13116 terms, deg 21).
+## 5. Next steps
 
-## Dead ends
-
-(none yet)
-
-## Next steps
-
-1. Machine check of Sec. 1 (independent first-order near-axis field, or M23's variables).
-2. Direction 4: dimension / components of the stage-9 set over (h, g, s) with s != 0; which stage-10 conditions kill it.
-3. Jacobian of the stage-10 system at symmetric jets in ALL non-symmetric directions (including s0): local isolation.
-4. Direction 2 (grading) and 3 (complex slices).
+1. Cluster job for (AXG'_9), (AXG_10) on slices (`cluster/README.md`, to write): gx1_export + gx2_reduce + msolve.
+2. Locally: more dimension bounds (one variable fixed) on other general slices; parity-adapted coordinates at invariant
+   second jets to see whether non-invariant stage-9 solutions exist there.
+3. A symbolic-parameter engine for general axis-type jets (line variables along the Frenet normal with all normal
+   harmonics m >= 0, or M31's qexp generalised): needed for a parametric decision of (AXG').
