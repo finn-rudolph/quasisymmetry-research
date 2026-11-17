@@ -17,6 +17,7 @@ ap.add_argument('--step', type=float, default=0.25); ap.add_argument('--nstep', 
 ap.add_argument('--beta', type=float, default=0.0); ap.add_argument('--gamma', type=float, default=0.0)
 ap.add_argument('--sig', type=float, default=0.0); ap.add_argument('--amax', type=float, default=0.0)
 ap.add_argument('--wt', type=float, default=1.0); ap.add_argument('--maxit', type=int, default=600)
+ap.add_argument('--save', default=''); ap.add_argument('--dir', type=int, default=0)
 a = ap.parse_args()
 d = np.load(a.src, allow_pickle=True)
 p0 = np.real(d['P'][a.idx]); aref = float(d['aref'][a.idx])
@@ -36,16 +37,19 @@ def run(p, val):
     print('%s = %+.3f (target %+.3f) | f^ %.3e (%s, it %d) | a %.3f G0 %+.3f W0 %+.3g |H| %.2f |Q| %.2f w=W0/H^3 %+.2e |p| %.0f'
           % (a.kind, I, val, np.linalg.norm(Fs), r['status'], r['it'], inv['a'], inv['G0'], inv['W0'], inv['hnorm'], abs(inv['Q']),
              inv['W0'] / inv['hnorm'] ** 3, np.abs(p).max()), flush=True)
+    if a.save:
+        np.savez('%s_%+.2f.npz' % (a.save, val), P=np.array([p]), aref=np.array([G.aref if G.aref is not None else 0.0]),
+                 status=np.array([r['status']]), f=np.array([float(np.linalg.norm(Fs))]))
     return p
 
 
 X, _ = G.build(p0)
 I0 = sv.invariant(a.kind, p0, X)[0]
 print('start: %s #%d, %s = %.3f' % (a.src, a.idx, a.kind, I0))
-for sgn in (+1, -1):
+for sgn in ((+1, -1) if a.dir == 0 else (a.dir,)):
     p = p0.copy()
     G.set_chart(aref if aref > 0 else None)
-    for k in range(0 if sgn > 0 else 1, a.nstep + 1):
+    for k in range(0 if (sgn > 0 or a.dir) else 1, a.nstep + 1):
         an = abs(p[0]); ar = G.aref if G.aref is not None else 0.7
         if an > 1.5 * ar or an < ar / 1.5 or (G.aref is None and an > 1.2):
             Xc, _ = G.build(p); G.set_chart(float(an) if an > 1.2 else None); p = G.params_of(Xc, 9)
