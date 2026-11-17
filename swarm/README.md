@@ -301,6 +301,7 @@ by K1).
 | ID | Topic | Aim | Start |
 |---|---|---|---|
 | M31 | (AX) exactly over Q: part (ii-b) with (h, g) symbolic; homotopy-continuation map of the components of (i), (ii-a); exact results on open sets / lines; better cluster formulations | prove / compute | 17 Nov (cores 0-5) |
-| M32 | Why the strain vanishes where the axis crosses the symmetry line: (AX) parts (i), (ii-a) by structure (near-axis translation, hidden normal form / contracting action, reality) | prove | 17 Nov (cores 6-9) |
+| M32 | Why the strain vanishes where the axis crosses the symmetry line: (AX) parts (i), (ii-a) by structure (near-axis translation, hidden normal form / contracting action, reality) | prove | 17 Nov (cores 6-9), ended ~09:55: axis lemma, near-axis dictionary, mechanism (TR_9) of (AX)(i), Theorem G (general vacuum case <= one pointwise statement (AXG'_L) at axis points); being refereed |
 | M34 | Lemma F at a crossing with W = 0 (degenerate axis): one pointwise statement (AX0) in place of the five of Theorem B | prove | 17 Nov (cores 10-12) |
 | M35 | The line system with pressure and its Lemma F: one pointwise statement (AX_p) for the pressure case | prove | 17 Nov (cores 13-15) |
+| M36 | The general vacuum case at an axis point as a question about the components of one variety: is every component of M32's stage-9 axis-type variety (5 parameters + 9 unknowns) inside the symmetric-type locus? Witness sets by slicing the total space | AG / compute | 17 Nov (cores 6-9; after M32 ended, 4-lane cap) |
