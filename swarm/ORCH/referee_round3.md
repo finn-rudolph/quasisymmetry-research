@@ -2032,3 +2032,14 @@ stage-10 equation <= 1.1e-32 relative, [Phi]_6 5e-34, level 10 solvable to 1.2e-
   Krawczyk is for a candidate zero.
 - Status: correct, independently checked engine; honest negative search. Question 5 at stage 10 on U stays open; isolated
   zeros and the W0 -> 0 valleys are undecided.
+
+## Cluster addendum 2 to M34 (17 Nov 17:10): the simple zero at stage 9 has exceptional h
+
+AX0P2 (part (ii), stage 9, h symbolic) at 32003, target ay: NOT `[1]`. The ideal is zero-dimensional of degree 1554,
+the eliminant in h has degree 1554 (even, squarefree mod p, two roots h = +-934 in F_p), and the slice h = 934 of the input
+has exactly one solution with ay != 0, while h = 1234 is `[1]` (`swarm/ORCH/referee_checks/ax0p2_s9/README.md`). So the
+stage-9 statement (AX0)(ii), "CLAIM, on 20 h-slices x 2 primes", holds mod p only OFF the roots of that polynomial;
+random slices could not see them (M36's lesson again). Whether a root is real is unknown. At stage 10 the slice
+h = 934 is `[1]`: the exceptional stage-9 jets there do not extend. Theorem A0 does not need stage 9: (AX0) at stage 10
+with h symbolic (AX0P2s10, AX0P1s10, both primes) is queued. AX0P1 (part (i), stage 9, (h, s) symbolic) timed out at both
+primes. Status of (AX0) for the simple zero: open with h symbolic; stage 10 is the test.
