@@ -10,10 +10,11 @@ from gen import Gen
 
 
 class Solver:
-    def __init__(self, G, wpow=3.0, walls=None, inv=None, shift=2.0):
+    def __init__(self, G, wpow=3.0, walls=None, inv=None, shift=2.0, sig=0.0):
         self.G = G
         self.walls = dict(walls or {})
         self.inv = inv                      # (beta, gamma): residuals q_n / N^(n-shift), N = |W0|^(beta/3) |G0|^gamma |H|^(1-beta-gamma)
+        self.sig = sig                      # sig_min of the wall against the symmetric limit (0: none)
         self.shift = shift                  # shift = 2: 'linear in S, degree n-2 in H' (neutral in the limits H/S -> 0, S/H -> 0)
         # weights: Bombieri norm of [Phi]_(n-4), divided by n^wpow (the conditions carry three derivatives)
         self.w = {n: G.bw[n] / n ** wpow for n in range(4, G.L + 1)}
@@ -34,6 +35,11 @@ class Solver:
                 eta = np.exp(-(lev - self.shift) * logN)
                 J = eta[:, None] * J - np.outer((lev - self.shift) * eta * F, dlogN)
                 F = eta * F
+            if self.sig:
+                es, des = self.sigwall(p)
+                J = es * J
+                J[:, :len(des)] += np.outer(F, des)
+                F = es * F
             return F, J, X
         X, q = G.build(p, Lc=Lq - 1, Lq=Lq)
         F = np.concatenate([self.w[n] * q[n - 4] for n in range(4, Lq + 1)])
@@ -41,7 +47,21 @@ class Solver:
             F = self.wall(X)[0] * F
         if self.inv:
             F = np.exp(-(self.levvec(Lq) - self.shift) * self.lognorm(X)[0]) * F
+        if self.sig:
+            F = self.sigwall(p)[0] * F
         return F, None, X
+
+    def sigwall(self, p):
+        """wall against the symmetric limit: with |S(0)| = 1 the relative strain is sigma = |S| / |grad u(0)|,
+        |grad u(0)|^2 = 2 + 2 om^2 + 2 |H u0|^2 (rows/columns: s, t -+ om, +-(H u0)).  Factor sqrt(1 + (sig_min/sigma)^4)
+        on all residuals; returns it and its gradient w.r.t. the second-jet parameters (unit normal form only)"""
+        a, H11, H12, H13, H23, th, om = p[:7]
+        v1 = a * H11 + H13; v2 = a * H12 + H23
+        g2 = 2 + 2 * om ** 2 + 2 * v1 ** 2 + 2 * v2 ** 2
+        r = (self.sig ** 2 * g2 / 2) ** 2                      # (sig_min / sigma)^4,  sigma^2 = 2 / g2 (|S|_F^2 = 2)
+        es = np.sqrt(1 + r)
+        dg2 = np.array([4 * v1 * H11 + 4 * v2 * H12, 4 * v1 * a, 4 * v2 * a, 4 * v1, 4 * v2, 0, 4 * om], dtype=p.dtype)
+        return es, (r / (1 + r)) * es / g2 * dg2
 
     def levvec(self, Lq):
         return np.concatenate([np.full(self.G.C[n].shape[0], float(n)) for n in range(4, Lq + 1)])

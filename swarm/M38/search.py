@@ -18,7 +18,7 @@ def worker(args):
     from gen import Gen
     from solve import Solver
     from vp import VP
-    G = Gen(a.Lq, cplx=bool(a.cplx)); sv0 = Solver(G); sv = Solver(G, inv=(a.beta, a.gamma))
+    G = Gen(a.Lq, cplx=bool(a.cplx)); sv0 = Solver(G); sv = Solver(G, inv=(a.beta, a.gamma), sig=a.sig)
     vp = VP(sv, a.Lq, Llin=min(6, a.Lq))
     rng = np.random.default_rng([a.seed, wid])
     low = G.lev <= 5
@@ -74,15 +74,16 @@ def worker(args):
         if status == 'nostep' and grel < 1e-5:
             status = 'locmin'
         dstar = float(np.abs(X[low] - Xstar[low]).max()) if Xstar is not None else -1.0
+        gu = float(np.sqrt(2 + 2 * abs(inv['om']) ** 2 + 2 * abs(inv['a'] * inv['H11'] + inv['H13']) ** 2 + 2 * abs(inv['a'] * inv['H12'] + inv['H23']) ** 2))
         qn = [float(np.linalg.norm(sv0.w[n] * q[n - 4])) for n in range(4, a.Lq + 1)]
         rows.append(dict(status=status, f=f, f0=f0, it=it, t=time.time() - t0, a=inv['a'], G0=inv['G0'], W0=inv['W0'],
-                         H=inv['hnorm'], Q=abs(inv['Q']), grel=grel, smin=smin, dstar=dstar, x5=X[low], s=inv['s'], t_=inv['t'], om=inv['om'], H13=inv['H13'], H23=inv['H23'],
+                         H=inv['hnorm'], Q=abs(inv['Q']), grel=grel, smin=smin, dstar=dstar, sigma=np.sqrt(2) / gu, x5=X[low], s=inv['s'], t_=inv['t'], om=inv['om'], H13=inv['H13'], H23=inv['H23'],
                          pmax=float(np.abs(p).max()), aref=(abs(G.aref) if G.aref is not None else 0.0), p=p, qn=qn, hs=hs, amp=amp, wid=wid, k=k))
         if a.chunk and a.out and len(rows) >= a.chunk:
             save(a.out.replace('.npz', '_w%d_%03d.npz' % (wid, nchunk)), rows, a); rows = []; nchunk += 1
         if a.verbose:
-            print('w%d #%d %s it %d f %.2e | a %.3f G0 %+.3f W0 %+.3g |H| %.2f |Q| %.2f |p| %.0f (%.1f s)'
-                  % (wid, k, status, it, f, abs(inv['a']), np.real(inv['G0']), np.real(inv['W0']), inv['hnorm'], abs(inv['Q']), np.abs(p).max(),
+            print('w%d #%d %s it %d f %.2e | a %.3f G0 %+.3f W0 %+.3g |H| %.2f |Q| %.2f sig %.3f |p| %.0f (%.1f s)'
+                  % (wid, k, status, it, f, abs(inv['a']), np.real(inv['G0']), np.real(inv['W0']), inv['hnorm'], abs(inv['Q']), np.sqrt(2) / gu, np.abs(p).max(),
                      time.time() - t0), flush=True)
     if a.chunk and a.out:
         if rows:
@@ -111,7 +112,7 @@ def main():
     ap.add_argument('--staged', type=int, default=0); ap.add_argument('--cplx', type=int, default=0)
     ap.add_argument('--verbose', type=int, default=0); ap.add_argument('--tmax', type=float, default=1e9)
     ap.add_argument('--gtol', type=float, default=1e-6); ap.add_argument('--plant', default='')
-    ap.add_argument('--chunk', type=int, default=0)
+    ap.add_argument('--chunk', type=int, default=0); ap.add_argument('--sig', type=float, default=0.0)
     a = ap.parse_args()
     t0 = time.time()
     if a.proc > 1:

@@ -78,3 +78,12 @@ complex; classification of limits by (residual, a, G0, W0, |c|); deflation of {G
   M18's stage-10 jets with H13 = H11 = 0 if the search is sensitive to small families), Z (1 worker, complex, walls).
   Logs `runs/A.txt`, `runs/C.txt`, `runs/Z.txt`; chunks `runs/{A,C,Z}_w*_*.npz`. NOTE cores 6-9 are two physical
   cores (hyperthreads): 4 workers give about 2x one worker.
+- 13:42 Run A stopped after 139 starts (log `runs/A.txt` kept; no chunk was written). 28 % of its runs drifted to
+  a |H| > 20 with a = 6..11, |H| = 5..7, |p| = 1e6..7e7 and slowly decreasing f^ (2e-8..5e-8, unconverged): the SYMMETRIC
+  limit in disguise. Reason: translation-invariant fields chi0(y,z) + k x have the Killing witness e_x / k, so a = 1/k is
+  large for small k, and at k = 0 (class (a)) the shear flows g(psi) e_x are exact non-Killing witnesses; with |S(0)| = 1
+  the relative strain sigma = |S| / |grad u(0)| = sqrt2 / sqrt(2 + 2 om^2 + 2 |H u0|^2) tends to 0 there. X15/X17 cover
+  this corner (rigidity near regular symmetric jets; translation exceptions). New wall: all residuals times
+  sqrt(1 + (sig_min/sigma)^4), `Solver(sig=0.1)`, `search.py --sig 0.1`.
+- 13:43 relaunched with the wall, tmax 75 min: A2 (2 workers, beta .75 gamma .25), C2 (1 worker, beta 1 gamma 0: G0 open),
+  Z2 (1 worker, complex). Chunks every 25 (10) rows.

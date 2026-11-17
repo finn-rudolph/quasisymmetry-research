@@ -6,3 +6,8 @@ stage-9 jet: a 1.005 G0 +0.663 W0 -5.97 |H| 2.02 lam 2.67 | rho_9 1.4e-13 rho_10
 stage-9 jet: a 0.386 G0 +0.553 W0 -6.26 |H| 1.75 lam 4.57 | rho_9 3.3e-14 rho_10 3.255e-03
 stage-9 jet: a 0.956 G0 +0.641 W0 +4.96 |H| 1.68 lam 5.24 | rho_9 4.9e-14 rho_10 2.899e-03
 stage-9 jet: a 0.760 G0 -0.240 W0 -0.104 |H| 1.72 lam 4.24 | rho_9 4.6e-14 rho_10 1.335e-03
+stage-9 jet: a 0.508 G0 +1.092 W0 -9.38 |H| 2.11 lam 4.23 | rho_9 1.2e-14 rho_10 3.969e-03
+stage-9 jet: a 0.905 G0 -2.017 W0 -1.48 |H| 2.06 lam 3.02 | rho_9 7.2e-14 rho_10 3.916e-03
+stage-9 jet: a 0.772 G0 +1.875 W0 -19.2 |H| 2.67 lam 4.52 | rho_9 8.0e-15 rho_10 5.293e-04
+stage-9 jet: a 1.096 G0 -0.665 W0 -5.46 |H| 3.06 lam 3.58 | rho_9 1.5e-14 rho_10 3.526e-05
+rho_10 over 12 random stage-9 jets: min 3.53e-05 median 2.82e-03 max 4.60e-03
