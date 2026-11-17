@@ -1,9 +1,11 @@
-EXPORTED swarm/M31/runs/iib_L9.json variables 19 ['h0', 'g0', 'a2v', 'a3v', 'a4v', 'a5v', 's1v', 's2v', 's3v', 's4v', 's5v', 'nr3', 'nr4', 'nr5', 'nr6', 'ni3', 'ni4', 'ni5', 'ni6'] (0.8s)
+EXPORTED swarm/M31/runs/iib_L9.json variables 19 ['h0', 'g0', 'a2v', 'a3v', 'a4v', 'a5v', 's1v', 's2v', 's3v', 's4v', 's5v', 'nr3', 'nr4', 'nr5', 'nr6', 'ni3', 'ni4', 'ni5', 'ni6'] (0.6s)
 EXPORTED swarm/M31/runs/iib_h0_L9.json variables 18 ['g0', 'a2v', 'a3v', 'a4v', 'a5v', 's1v', 's2v', 's3v', 's4v', 's5v', 'nr3', 'nr4', 'nr5', 'nr6', 'ni3', 'ni4', 'ni5', 'ni6'] (0.1s)
+EXPORTED swarm/M31/runs/iib_A_L9.json variables 18 ['h0', 'a2v', 'a3v', 'a4v', 'a5v', 's1v', 's2v', 's3v', 's4v', 's5v', 'nr3', 'nr4', 'nr5', 'nr6', 'ni3', 'ni4', 'ni5', 'ni6'] (0.1s)
 raw conditions regenerated: identical to the certified dumps
 fb1b851fca61c63b012ecf5aa8cc7ffe6d26a185405c1d4225fe1459f07827e9  swarm/M31/runs/cert_iib_A.slp
 02aadb6e31966527a75615ebe7908450e99bb0346363342dd7491c42b57c861a  swarm/M31/runs/cert_iib_B.slp
 9401a7d36394f846ac69091611a609790b1a8b896e73ea3ce881fdcf2138b263  swarm/M31/runs/cert_iib_C.slp
+eae9cd47662fc2be312375a2bd29d3cbe4f5d3eca3f53e3f658b2758de4ede5e  swarm/M31/runs/cert_iib_D2.slp
 cert_iib_A.slp: 37 raw, 248 steps verified, guards [g0; h0; 16*h0 + g0; 12*h0^2 - 5*h0*g0 - 2]
    CLAIM e_272 = 1 * (nr3) * (12*h0^2 - 5*h0*g0 - 2)^4
    CLAIM e_0 = 1 * (s1v) * (16*h0 + g0)
@@ -31,3 +33,10 @@ CLAIM e(0) = 1,s1v,1,1
 CLAIM e(36) = 1,nr3,1,1
 CLAIM e(146) = 1,ni3,1,1
 SINGULAR SLP VERIFIED: 34 raw, 113 steps, 3 claims
+cert_iib_D2.slp: 32 raw, 207 steps verified, guards [h0]
+   CLAIM e_227 = 1 * (nr3) * (h0)^5
+   CLAIM e_237 = 1 * (ni3)
+SLP VERIFIED: every claimed polynomial vanishes on the common zeros of the raw conditions and of the GEN equations where no guard vanishes
+CLAIM e(227) = 1,h0,nr3,1,5,1
+CLAIM e(237) = 1,ni3,1,1
+SINGULAR SLP VERIFIED: 32 raw, 207 steps, 2 claims

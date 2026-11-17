@@ -40,6 +40,31 @@ took about one hour.
 The verifier was tested on a toy system of the same shape (five polynomials over Q(h0) plus the Rabinowitsch polynomial):
 `EXACT_PARAMETER_IDENTITY_PASS`.
 
+## Job H9 (optional, small): the plane h0 = 0 at nominal stage 9, mod p
+
+Observation (`swarm/M31/theorem.md` Sec. 5, slices mod 65521): on h0 = 0 both (i) and (ii-a) are decided at stage 9, one
+stage earlier than at h0 != 0. So the guard locus h0 = 0 of M25's AX and of M27's AXP2 (queued as AXh0 / AXP2h at stage
+10) can be run at stage 9 with much smaller inputs. Generators (repository root; python-flint; seconds; every input has
+coefficients reduced mod p, the coefficient first, no parentheses):
+
+    # (i) on h0 = 0, (g0, s0) free: 21 conditions <= 6161 terms, 13 variables
+    python3 swarm/M31/qexp.py --L 9 --h0=0 --s0 sym --tag i_h0
+    python3 swarm/M31/elim_explore.py swarm/M31/runs/i_h0_L9.json --with-a --high-first
+    python3 swarm/M31/ms_from_elim.py swarm/M31/runs/i_h0_L9_elimA.txt swarm/M31/runs/H9i_p65521.ms 65521
+    # (ii-a) on h0 = 0, g0 free: 24 conditions <= 625 terms, 15 variables; two targets
+    python3 swarm/M31/qexp.py --L 9 --h0=0 --tag iia_h0
+    python3 swarm/M31/elim_explore.py swarm/M31/runs/iia_h0_L9.json
+    python3 swarm/M31/ms_from_elim.py swarm/M31/runs/iia_h0_L9_elim.txt swarm/M31/runs/H9iia_nr2_p65521.ms 65521 nr2
+    python3 swarm/M31/ms_from_elim.py swarm/M31/runs/iia_h0_L9_elim.txt swarm/M31/runs/H9iia_s1_p65521.ms 65521 s1v
+
+(`ms_from_elim.py` prints EXPORTED <file>; the last arguments are extra factors of the Rabinowitsch polynomial; run the
+scripts with `PYTHONPATH=swarm/M31`, or through `swarm/sw run M31`.) Then `msolve -g 2` on each file; the same at 32009.
+Expected `[1]` for all three. Meaning: mod p, for all (g0, s0) off the guards g0, s0, g0 + 8 s0, g0 + 16 s0, g0 + 24 s0 there is
+no stage-9 jet with s0 != 0 on h0 = 0; and for all g0 != 0 every stage-9 jet with s0 = 0 on h0 = 0 has nr_2 = 0 and s_1 = 0
+(then ni_2 = 0 by the stage-5 condition g0 s_1 - 32 nr_2^2 + 2 g0 ni_2 - 4 nr_2 = 0, i.e. U(x0) = 0). A non-unit answer for (i)
+is not excluded by the count (six independent conditions for four unknowns and two parameters): it would exhibit finitely
+many exceptional (g0, s0), to be rerun at stage 10. Locally each input exceeded 2.9 GB after 4 minutes.
+
 ## Note on msolve inputs (all lanes)
 
 msolve 0.11.0 in prime characteristic truncates a LEADING coefficient >= 2^31 to 32 bits (example in

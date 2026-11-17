@@ -168,3 +168,6 @@ Needs: the symbolic core (to know the generic top degrees), a weight vector for 
   after eliminating the ni_j (pivots powers of g0); msolve with target nr2: killed at 2.9 GB after 4 min; with pivots in
   Q[g0, nr2] (guards nr2, 16nr2+1, 32nr2+1, 40nr2+1): 7 conditions (179..1790 terms) in (a2, nr2, ni2, ni3, ni5; g0):
   msolve running under the watchdog.
+- 10:12 The reduced (ii-a) core at h0 = 0 (7 conditions): msolve killed at 2.86 GB after 249 s. No local decision of the
+  parametric h0 = 0 systems: added as optional cluster job H9 (stage 9; generators tested, seconds). Final
+  `verify_iib.sh` rerun (with chart D2) -> runs/verify_iib.txt.

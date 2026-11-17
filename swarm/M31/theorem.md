@@ -205,6 +205,10 @@ degrees 6, 8, 5, 7, 9), stage 10 adds 13 more.
   degree 338 at 75 of 79 random rational (h0, g0); 337 on g0 = h0 (3 points), 331 at (1, 3).
 - Stage 10: the ideal is exactly the linear ideal (s_1, nr_2, nr_3) (reduced), and the part with nr_2 != 0 is the unit
   ideal, at all 79 points, modulo 65521 and in characteristic 0.
+- On the line h0 = 0 the non-symmetric part is already the unit ideal at stage 9 (slices (0, 6), (0, -5/2)), as for (i).
+  The one-parameter system (h0 = 0, g0 symbolic, stage 9) is small over Q (24 conditions of at most 625 terms after the
+  elimination of the ni_j; with pivots in Q[g0, nr_2]: 7 conditions of at most 1790 terms in (a_2, nr_2, ni_2, ni_3, ni_5)),
+  but msolve mod 65521 exceeded 2.9 GB after 4 minutes on both forms: cluster job H9 (`cluster/README.md`).
 So over C, at every point tried, the symmetric linear component is the only component of the stage-10 variety, and it
 is reduced; all structure (degree-536 and degree-338 covers) lives at stage 9. Logs: `runs/sweep_i_s11.txt`,
 `runs/sweep_iia_s12.txt`. Homotopy continuation (HomotopyContinuation.jl, polyhedral start, 2080 paths) found only 396

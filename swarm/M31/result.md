@@ -25,6 +25,7 @@ program is trusted.
 |---|---|---|
 | (ii-b) on the line 16 h0 + g0 = 0: s_1 = 0 at stage 10 | unit ideal with s_1 h0 inverted: mod 65521 and msolve char 0 (3 s); minimal subset of 5 polynomials (3 of stage 9, 2 of stage 10); no certificate locally (Singular lift over Q(h0) > 3 GB): cluster job LD | theorem.md Sec. 4.2; `cluster/` |
 | (i) on slices, pure stages | stage 10: `[1]` at 150 random rational (h0, g0, s0), mod 65521 and char 0; stage 9: zero-dimensional of degree 536 (142 points), dropping on the planes h0 = s0, 4 h0 + 5 g0 = 0 (by 1), g0 = 2 h0, 2 h0 + s0 = 0 (by 2); at (1,6,1) the 535 points are one Galois orbit over Q | `slices.py`, `runs/sweep_i_s11.txt`, `param_factor.py` |
+| The plane h0 = 0 | both (i) and (ii-a) are decided at stage 9 there (slices (0,6,1), (0,-3,5/2), (0,2,-7); (0,6), (0,-5/2); mod 65521): no non-symmetric stage-9 jets. Parametric systems at h0 = 0, stage 9, are small but exceed 2.9 GB in msolve locally: cluster job H9 | theorem.md Sec. 5; `stage_unit.py`; `cluster/README.md` |
 | (ii-a) on slices, pure stages | stage 10: exactly the linear ideal of the symmetric jets at 79 random rational (h0, g0) (non-symmetric part `[1]` mod p and char 0); stage 9: symmetric component + 338 isolated non-symmetric points (337 on g0 = h0, 331 at (1,3)) | `slices.py`, `runs/sweep_iia_s12.txt` |
 | Chart g0 h0 (16 h0 + g0) != 0 of (ii-b), stronger form | after eliminating n, a_3, a_4 the four remaining polynomials generate exactly the prime ideal (h0, 16 a_2 - 9 g0) of Q[a_2, h0, g0] (Singular std, exact, not certified) | theorem.md Sec. 3, item 6 |
 
@@ -54,6 +55,7 @@ program is trusted.
 ## 5. Open
 
 1. (ii-b) on the line 16 h0 + g0 = 0 over Q: cluster job LD (`cluster/README.md`); then (ii-b) is complete over Q.
+   Optional job H9: (i) and (ii-a) on h0 = 0 at stage 9 (smaller than the queued stage-10 guard-locus jobs).
 2. (i) and (ii-a) for all parameters. What is known exactly: the stage-10 variety is empty / the symmetric linear
    space at every point tried; the stage-9 varieties are finite covers of degree 536 / 338 of the parameter space with
    solutions at infinity over explicit planes. A proof needs either the cluster Groebner runs (M25's AX, M27's AXP),
