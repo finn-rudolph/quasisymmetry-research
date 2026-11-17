@@ -1,9 +1,10 @@
 # M38 result: a real search for stage-10 jets with strain at generic points of U
 
 Status (17 Nov 2026): **no real stage-10 jet of the vacuum system E with S(0) != 0 at a point with G(0) != 0, W(0) != 0
-was found**, in 902 multistart runs that do find every known family of stage-10 jets with strain on the excluded loci
-and all stage-9 jets. **This is numerical evidence, not a proof, and its strength is limited:** an isolated zero would
-have been missed (calibration, item 9). Nothing here is a field: jets are not fields. Statements and proofs:
+was found**, in 902 multistart runs of a method that does find the known families of stage-10 jets with strain on the
+excluded loci (5..10 % of the starts) and stage-9 jets in U (14 of 16 starts). **This is numerical evidence, not a proof, and its strength is limited:** zero sets found by more
+than 0.3 % of the starts are excluded in the sampled region; an isolated zero would have been missed (items 8, 9).
+Refereed 17 Nov (swarm/ORCH/referee_round3.md, last section); the corrections asked for there are made in this version. Nothing here is a field: jets are not fields. Statements and proofs:
 `theorem.md`. Log: `NOTES.md`.
 
 ## 1. Results, with evidence levels
