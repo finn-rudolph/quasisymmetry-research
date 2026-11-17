@@ -88,3 +88,14 @@ complex; classification of limits by (residual, a, G0, W0, |c|); deflation of {G
 - 13:44 relaunched with these walls, tmax 75 min (until ~15:00): A3 (2 workers, beta .75 gamma .25), C3 (1 worker,
   beta 1 gamma 0: G0 open), Z3 (1 worker, complex). `hop.py`: monotone basin hopping from the best minima (to be run
   on A3's chunks).
+- 13:50 POSITIVE CONTROL 2 (run C3: G0 OPEN, walls W0 (beta = 1), a <= 4, sigma >= 0.1; `runs/C3_w0_000.npz`,
+  `ana_zero.py`): 3 of the first 25 starts converge to ZEROS (f^ 6e-13 .. 4e-12) with G0 = 0 to 1e-10, a = 1.46, 0.63, 1.53,
+  W0 = -92.7, 11.4, 120, |S(0)| = 1. All 1045 stage-10 equations of M36's JetSys vanish (1e-11, level 10 completed).
+  Second jets: H11 = H13 = 0, theta = +-pi/2 (s = 0): the stellarator-symmetric normal form; the jets are exactly
+  invariant under the half-turn about e_y through level 8 (anti-invariant part 1e-9 .. 1e-13), levels 9, 10 carry free
+  junk. So the search, with NO symmetry imposed, lands on M18's family of stage-10 jets with strain on G = 0 (M18 Prop. 4).
+  Local dimension of the zero set: 6 = 5 junk + 1 (scaled Jacobian: exactly 6 zero singular values): a set of
+  codimension 33 in the 34 nonlinear parameters is found by 12 % of generic starts. None extends to stage 11
+  (rho_11 = 4e-7, 6e-7, 4e-4; rho_10 = 1e-12).
+- 13:50 first two chunks of A3 (walled, G0 and W0 != 0): 38 converged local minima, ALL DISTINCT (`ana2.py`: 5-jets differ
+  by more than 1e-3 relative, mod mirror), f^ = 5.8e-7 .. 5e-4 (median 1e-5); no zero.

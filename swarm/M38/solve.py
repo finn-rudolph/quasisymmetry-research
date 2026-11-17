@@ -14,6 +14,7 @@ class Solver:
         self.G = G
         self.walls = dict(walls or {})
         self.inv = inv                      # (beta, gamma): residuals q_n / N^(n-shift), N = |W0|^(beta/3) |G0|^gamma |H|^(1-beta-gamma)
+        self.pin = None                     # (kind, value, weight): extra row pinning an invariant (scan.py)
         self.umb = umb                      # weight of the two extra rows Q = 0 (umbilic stratum; 0: none)
         self.amax = amax                    # wall factor sqrt(1 + (a/amax)^4) (0: none); needs sig > 0
         self.sig = sig                      # sig_min of the wall against the symmetric limit (0: none)
@@ -48,6 +49,11 @@ class Solver:
                 Ju = np.zeros((2, J.shape[1]), dtype=J.dtype)
                 Ju[0, 0] = -self.umb * H13; Ju[0, 1] = 2 * self.umb; Ju[0, 3] = -self.umb * a_; Ju[1, 2] = 2 * self.umb
                 J = np.vstack([J, Ju])
+            if self.pin:                         # pin one invariant: extra row weight * (I(p) - value)
+                kind, val, wt = self.pin
+                I, dI = self.invariant(kind, p, X, D)
+                F = np.concatenate([F, [wt * (I - val)]])
+                J = np.vstack([J, wt * dI[None, :]])
             return F, J, X
         X, q = G.build(p, Lc=Lq - 1, Lq=Lq)
         F = np.concatenate([self.w[n] * q[n - 4] for n in range(4, Lq + 1)])
@@ -59,7 +65,42 @@ class Solver:
             F = self.sigwall(p)[0] * F
         if self.umb:
             F = np.concatenate([F, self.umb * np.array([2 * p[1] - p[0] * p[3], 2 * p[2]], dtype=F.dtype)])
+        if self.pin:
+            kind, val, wt = self.pin
+            F = np.concatenate([F, [wt * (self.invariant(kind, p, X)[0] - val)]])
         return F, None, X
+
+    def invariant(self, kind, p, X, D=None):
+        """scale-free invariants (|S(0)| = 1) and their gradients: 'loga' = log a; 'logw' = log(|W0|^(1/3) / |H|_F);
+        'logg' = log(|G0| / |H|_F); 'logh' = log |H|_F (= -log of |S|/|H|)"""
+        G = self.G
+        if kind == 'loga':
+            dI = np.zeros(len(p), dtype=p.dtype); dI[0] = 1 / p[0]
+            return np.log(np.abs(p[0])), dI
+        if not hasattr(self, '_widx'):
+            i2 = G.i2
+            self._widx = np.array([i2['c200'], i2['c020'], i2['c002'], i2['c110'], i2['c101'], i2['c011'], G.ic[(1, 0, 2)], G.ic[(0, 1, 2)]])
+        v = X[self._widx]
+        h2 = 4 * v[0] ** 2 + 4 * v[1] ** 2 + 4 * v[2] ** 2 + 2 * v[3] ** 2 + 2 * v[4] ** 2 + 2 * v[5] ** 2
+        gh = np.array([8 * v[0], 8 * v[1], 8 * v[2], 4 * v[3], 4 * v[4], 4 * v[5], 0, 0], dtype=X.dtype) / (2 * h2)
+        if kind == 'logh':
+            I = 0.5 * np.log(h2); g = gh
+        elif kind == 'logg':
+            G0 = 4 * v[2]
+            I = np.log(np.abs(G0)) - 0.5 * np.log(h2)
+            g = -gh.copy(); g[2] += 4 / G0
+        elif kind == 'logw':
+            W0 = self._w0(v)
+            gW = np.zeros(8, dtype=X.dtype)
+            for j in range(8):
+                h = 1e-6 * max(1.0, abs(v[j]))
+                vp = v.copy(); vp[j] += h; vm = v.copy(); vm[j] -= h
+                gW[j] = (self._w0(vp) - self._w0(vm)) / (2 * h)
+            I = np.log(np.abs(W0)) / 3 - 0.5 * np.log(h2)
+            g = gW / (3 * W0) - gh
+        else:
+            raise ValueError(kind)
+        return I, (g @ D[self._widx] if D is not None else None)
 
     def sigwall(self, p):
         """wall against the symmetric limit: with |S(0)| = 1 the relative strain is sigma = |S| / |grad u(0)|,
