@@ -1,0 +1,6 @@
+E4_re21 : terms 424 -> after clearing K^0: 424 ; on the symmetric family: ZERO  (15 s)
+E6_re32 : terms 16771 -> after clearing K^2: 16771 ; on the symmetric family: ZERO  (15 s)
+E6_re41 : terms 17145 -> after clearing K^2: 17145 ; on the symmetric family: ZERO  (15 s)
+E6_im41 : terms 11911 -> after clearing K^1: 11911 ; on the symmetric family: ZERO  (16 s)
+control (q -> q + 1): E4 has 140 terms (must be non-zero)
+FACT 1_p: ALL OK
