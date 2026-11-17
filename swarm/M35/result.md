@@ -70,6 +70,7 @@ Stage L uses the conditions of level n to X-order L - 1 - n (E4 to L-5, E6 to L-
 | Part | Stage | Slices (h0, g0, p0, l0) | Primes | Outcome |
 |---|---|---|---|---|
 | (ii-b), vacuum | 9 | (1, 6) | 65521 | s_1, nr_3, ni_3 in the radical (reproduces M27 with an independent engine) |
+| (i), vacuum | 10 | (h0, g0, s0) = (1, -2, 3/2) (X29's second jet (0,1,1,2,1), excluded there exactly over Q) | 65521 | unit ideal; 10 conditions in 5 unknowns after linear elimination (M32's count): agrees with X29 / M25 / M27 (`runs/axv_L10_i.txt`) |
 | (ii-b) | 9 | (1,6,1/2,-1/3), (-1,-6,2/3,1/5), (2,10,-1,3/2), (1/2,3,-3/2,1/2), (0,5,1,1), (-1/2,4,1/2,1/2) [hh = 0], (5,-3,2,-7/3), (1,6,0,1), (1,6,1,0) | 65521, 32009 | all three targets in the radical in all 18 runs (9-10 conditions in 11 unknowns after linear elimination; all profile tails free); `runs/ax_sweep_iib.txt` |
 | (ii-b) | 9 | on the line 16 hh + g0 = 0: (1,-16,0,0), (3/4,-16,1/3,1/6) | both | NOT decided at stage 9 (no target in the radical), exactly as in vacuum on 16 h0 + g0 = 0 (M27); explained by the table: at j = 1 the level-1 equation gives (16 hh + g0) s_1 = 0 |
 | (ii-b) | 10 | the same two slices | both | all three targets in the radical on both slices at both primes (14 conditions in 12 unknowns; `runs/ax_sweep2.txt`): decided at stage 10, as in vacuum |
