@@ -109,3 +109,17 @@ with this background wants such a document to answer. Read it (when it appears) 
    M30's review of the draft (`swarm/M30/review_1.md`).
 3. Revise. At most two review rounds; then the final version, `swarm/M29/result.md` (what the document covers, what it
    leaves out, the open questions it states), NOTES.md with a status line, and a final sync.
+
+## Continuation (16 Nov, ~20:30): fresh session on Opus
+
+The first session (Fable) wrote DRAFT 1 and returned; the Fable usage limit is exhausted until 22 Nov, so the revision
+is done by a fresh session (Claude Opus 5.5, maximum effort) with the same ID M29, cores and rules. Start from
+`swarm/M29/NOTES.md` (RESUME HERE) and `swarm/M29/outline.md`; then read in full: `swarm/M30/review_1.md` (the test
+reader's review of draft 1: where it got lost, its summaries, what to cut, its five-minute retelling and the question it
+would take first) and `swarm/ORCH/guide_factcheck.md` (the orchestrator's fact check: one wrong cell in Table 5).
+Revise `guide.tex` accordingly: fix every place where the reader got lost or summarised wrongly, resolve the
+inconsistencies it lists, make the cuts that are justified, and add what it asks for in its section 6 if it fits (one
+display with every equation the strain satisfies; one explicit complex non-symmetric jet; the exact statement of
+Corollary D with its excluded locus; a derivation of the strain form in an appendix). Keep the length near 30 pages.
+Then rebuild, sync with "DRAFT 2 ready: swarm/M29/guide.pdf (N pages)" and return (at most 12 lines, including a list
+of what changed in response to each numbered point of the review). A fresh test reader will review draft 2.
