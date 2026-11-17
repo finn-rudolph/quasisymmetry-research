@@ -80,3 +80,22 @@ Sec. 2.4, 4, 5.2-5.6, 6). Nothing decided yet.
   over the 3-space. Technical: the 23 free directions (levels 7-9; the stage-9 system is linear in them) must be
   recentred (minimum-norm solution of the linear system for levels 7..9) along the path, otherwise the frozen slice
   degenerates and the point runs to infinity; loops through T + u12 = 0 hit poles.
+
+## 5. Stage-10 defect on Y', monodromy count, exact slice attempt (10:40-11:00 workstation time)
+
+(Clock note: the session started 09:32; times in Sec. 2-4 above are about one hour too late.)
+- `e5_defect.py` (`runs/defect_a.txt`): walks from 16 real stage-9 jets (12 steps each). rho_9 <= 4e-14 everywhere
+  (the linear consistency test reproduces "is a stage-9 jet"); rho_10 lies between 2.6e-6 and 3.7e-3 at all points
+  with W0 != 0: none of the sampled 6-jets extends to stage 10. One walk (start 6) ran into W0 = 0: there
+  rho_10 = 1e-14, i.e. the jets with W0 = 0 and strain DO extend to stage 10 (the W = 0 family, known since X7).
+  So the closure of Y' meets {W0 = 0}, rho_10 -> 0 as W0 -> 0, and the guard W0 != 0 is essential at stage 10.
+- `mono.py` (`runs/mono_a2.txt`): over the triple of `real_jet9_a` every successful loop so far gives a NEW point of
+  the fibre (7 new points in 11 loops, complex (P, u11), all different). The fibre of Y' over a triple is large; the
+  tracker is not path-faithful (the same loop with two step controls ended at two different points), so the count is
+  a lower bound for the number of stage-9 jets over the triple, not a statement about one irreducible component.
+  Endpoints must be filtered by the full residual (one end point had 8e-4: off the variety).
+- Exact slice attempt: M32's `gx7_export_sym.py` / `gx8_reduce_sym.py` (copied here unmodified so that output lands in
+  `swarm/M36/runs`) at (T, u12, u21) = (2, 3, -1) with (P, u11) symbolic, mod 32003: after constant-pivot elimination
+  20 equations in 22 variables, degrees 7..19, up to 28205 terms (`runs/t2_3_m1_red.ms`, 5 MB, not committed).
+  The unknowns of levels 5-7 enter linearly with pivots that are polynomials in (P, u11, ...). Far beyond msolve at
+  3 GB; not a sensible cluster job in this form.

@@ -1,1 +1,13 @@
 base triple (T,u12,u21) = [-0.050013  0.16417   0.010319]  start: rank 680 nullity 23 cond 3.4e+09, |R| 5.6e-15, full residual 7.2e-15
+loop 0 (from #0, 124 steps): NEW point #1  P = 0.070040+0.088352i  u11 = 0.244037+0.071980i  full residual 1.4e-12  (55 s)
+loop 1 (from #0, 139 steps): NEW point #2  P = 0.018227+0.047086i  u11 = -0.040245+0.128399i  full residual 5.3e-15  (98 s)
+loop 2 (from #1, 116 steps): NEW point #3  P = 0.005193-0.049753i  u11 = -0.177425+0.161971i  full residual 8.2e-04  (132 s)
+loop 3 (from #3): FAILED at t = 0.0422 after 5 steps (144 s)
+loop 4 (from #0, 121 steps): NEW point #4  P = 0.156068+0.140168i  u11 = -0.097627+0.036809i  full residual 2.5e-13  (181 s)
+loop 5 (from #4, 175 steps): NEW point #5  P = -0.272989+0.392636i  u11 = -0.168407-0.405911i  full residual 2.9e-14  (234 s)
+loop 6 (from #0): FAILED at t = 0.4650 after 84 steps (265 s)
+loop 7 (from #5, 128 steps): NEW point #6  P = 0.127564+0.427478i  u11 = -0.361245-0.401678i  full residual 2.5e-14  (295 s)
+loop 8 (from #2): FAILED at t = 0.4338 after 67 steps (343 s)
+loop 9 (from #4): FAILED at t = 0.7698 after 106 steps (405 s)
+loop 10 (from #2, 63 steps): NEW point #7  P = 0.023127+0.019907i  u11 = -0.125782+0.129236i  full residual 6.5e-15  (436 s)
+loop 11 (from #7): FAILED at t = 0.3482 after 77 steps (485 s)

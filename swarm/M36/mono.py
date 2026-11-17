@@ -68,32 +68,30 @@ class Tracker:
         X[self.pidx] = self.psgn * np.asarray(tr)
 
     def newton(self, X, maxit=6, tol=1e-11):
-        """Newton on the square system; returns (X, residual norm, size of the first correction, ok)"""
+        """Newton on the square system; returns (X, residual norm, size of the first correction, ok).
+        The tolerance is relative to the rounding level of the (scaled) residual, ~ eps |X|^2."""
         first = None
-        for it in range(maxit):
+        for it in range(maxit + 1):
             r = self.S.residual(X)[self.pr] * self.rsp
             nr = np.linalg.norm(r)
-            if nr < tol and it > 0:
-                return X, nr, first, True
+            tl = max(tol, 3e-14 * (1 + np.linalg.norm(X[self.cols] / self.csp)) ** 2)
+            if (nr < tl and it > 0) or it == maxit:
+                return X, nr, first, nr < tl
             J = self.rsp[:, None] * self.S.jacobian(X)[np.ix_(self.pr, self.cols)] * self.csp[None, :]
             try:
                 y = np.linalg.solve(J, -r)
             except np.linalg.LinAlgError:
                 return X, nr, first, False
-            d = self.csp * y
             if first is None:
                 first = np.linalg.norm(y)
-            X = X.copy(); X[self.cols] += d
-        r = self.S.residual(X)[self.pr] * self.rsp
-        nr = np.linalg.norm(r)
-        return X, nr, first, nr < tol
+            X = X.copy(); X[self.cols] += self.csp * y
 
     def track(self, X0, path, dt0=0.01, dtmin=1e-7, dtmax=0.02):
         """follow the solution along t -> path(t) (parameter triple), t in [0, 1]: secant predictor, Newton corrector
         on the square system, recentring of the free directions when the high levels grow"""
         X = np.asarray(X0, dtype=complex).copy()
         self.repivot(X)
-        t = 0.0; dt = dt0; Xprev = None; tprev = None
+        t = 0.0; dt = dt0; Xprev = None; tprev = None; trec = -1.0
         nst = 0
         self.high = np.nonzero(self.sv.lev >= 7)[0]; self.lamhigh = self.lam ** (self.sv.lev[self.high] - 1.0)
         hnorm = lambda Z: np.linalg.norm(Z[self.high] / self.lamhigh)
@@ -106,7 +104,7 @@ class Tracker:
             if Xprev is not None:
                 Xp[self.cols] += (X[self.cols] - Xprev[self.cols]) * (dt / (t - tprev))
             self.setpar(Xp, path(tn))
-            Xn, nr, first, ok = self.newton(Xp, maxit=6)
+            Xn, nr, first, ok = self.newton(Xp, maxit=10)
             sc = 1 + scale(X)
             if ok and first is not None and first < 0.3 * sc:
                 Xprev, tprev = X, t
@@ -121,6 +119,14 @@ class Tracker:
                         X = Xc; Xprev = None
                     href = max(1.0, hnorm(X))
             else:
+                if trec != t:
+                    # first failure at this point: recentre the free directions and choose new pivots, retry
+                    trec = t
+                    Xc, okc = self.recentre(X)
+                    if okc:
+                        X = Xc; Xprev = None
+                    href = max(1.0, hnorm(X))
+                    continue
                 dt *= 0.5
                 if dt < dtmin:
                     return X, t, nst, False
