@@ -291,3 +291,16 @@ are left out. One writer and one test reader who knows only what that reader kno
 |---|---|---|---|
 | M29 | The guide: problem, landscape, the stellarator-symmetric vacuum theorem as an argument, jets and the finite statements, open questions (`swarm/M29/guide.tex`) | write | 16 Nov (cores 0-3); draft 1 (Fable), drafts 2-3 (Opus, after the Fable limit); FINAL 16 Nov ~21:15: 31 pp, copied to `reports/guide.tex` |
 | M30 | Test reader: reads only the draft, `refs/` and `SEARCH_INSTRUCTIONS.md`; writes a question list, then reviews each draft | review | 16 Nov (cores 4-5); `questions.md`, `review_1.md` (Fable), `review_2.md` (fresh Opus reader); ended |
+
+## Round 7: structural lanes on the finite statements (from 2026-11-17)
+
+The cluster is in maintenance on 17 Nov (00:00-21:00 US Eastern); the (AX) Groebner runs start after it. The user chose
+four structural lanes (Fable, maximum effort) from the handoff's list. The ID M33 is skipped (it names an M21 export used
+by K1).
+
+| ID | Topic | Aim | Start |
+|---|---|---|---|
+| M31 | (AX) exactly over Q: part (ii-b) with (h, g) symbolic; homotopy-continuation map of the components of (i), (ii-a); exact results on open sets / lines; better cluster formulations | prove / compute | 17 Nov (cores 0-5) |
+| M32 | Why the strain vanishes where the axis crosses the symmetry line: (AX) parts (i), (ii-a) by structure (near-axis translation, hidden normal form / contracting action, reality) | prove | 17 Nov (cores 6-9) |
+| M34 | Lemma F at a crossing with W = 0 (degenerate axis): one pointwise statement (AX0) in place of the five of Theorem B | prove | 17 Nov (cores 10-12) |
+| M35 | The line system with pressure and its Lemma F: one pointwise statement (AX_p) for the pressure case | prove | 17 Nov (cores 13-15) |
