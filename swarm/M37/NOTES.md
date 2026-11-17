@@ -1,6 +1,6 @@
 # M37 NOTES
 
-**Status (17 Nov 11:00):** started 10:25. Reading done (guide 2.4, 4, 5, 6.5; M32 result/theorem/NOTES + referee; M28 Sec. 1;
+**Status (17 Nov 11:20):** started 10:25. Reading done (guide 2.4, 4, 5, 6.5; M32 result/theorem/NOTES + referee; M28 Sec. 1;
 M23 result/theorem; M20 result/theorem; M36 NOTES + tools). M36 has shown (numerically, 70 digits) that (AXG'_9) is FALSE
 over R (component Y'), so the target is L >= 10 and the structure of the exceptional sets. Nothing proved yet.
 
@@ -43,3 +43,11 @@ over R (component Y'), so the target is L >= 10 and the structure of the excepti
 - Direction 1 as literally stated (no invariant proper subvariety of second-jet space) cannot work by dimension: a
   3-fold in the 5-space whose tangent spaces project onto the three known velocity components is unobstructed. The
   obstruction must use the full velocity (ds1/dl, ds2/dl are functions of the level-3 coordinates of the jet).
+
+## 3. Log
+
+- 11:20 `tps.py` (truncated power series in x,y,z), `axis.py` (invariants of a jet along the field line through the base
+  point; D = t.grad = arclength derivative), `a3_check_axis.py`: on M36's real stage-9 jet (runs/real_jet9_a.json,
+  float64) item 1 holds to round-off: D^k F, D^k W, D^k det Q = 0 for k = 1, 2, 3 (<= 1e-14); kappa' + kappa s1,
+  x' + 2 s2 y, y' - 2 s1 y (z = x + i y) vanish with their first D-derivative (<= 2e-15); W = -4 kappa^2 (T - tau),
+  det Q (computed from grad psi = B x u) = -(T-tau)(T+tau+2 s2) - (P+s1)^2. This jet is HYPERBOLIC (det Q = -0.0042).
