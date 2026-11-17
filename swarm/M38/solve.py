@@ -10,10 +10,11 @@ from gen import Gen
 
 
 class Solver:
-    def __init__(self, G, wpow=3.0, walls=None, inv=None, shift=2.0, sig=0.0, amax=0.0):
+    def __init__(self, G, wpow=3.0, walls=None, inv=None, shift=2.0, sig=0.0, amax=0.0, umb=0.0):
         self.G = G
         self.walls = dict(walls or {})
         self.inv = inv                      # (beta, gamma): residuals q_n / N^(n-shift), N = |W0|^(beta/3) |G0|^gamma |H|^(1-beta-gamma)
+        self.umb = umb                      # weight of the two extra rows Q = 0 (umbilic stratum; 0: none)
         self.amax = amax                    # wall factor sqrt(1 + (a/amax)^4) (0: none); needs sig > 0
         self.sig = sig                      # sig_min of the wall against the symmetric limit (0: none)
         self.shift = shift                  # shift = 2: 'linear in S, degree n-2 in H' (neutral in the limits H/S -> 0, S/H -> 0)
@@ -41,6 +42,12 @@ class Solver:
                 J = es * J
                 J[:, :len(des)] += np.outer(F, des)
                 F = es * F
+            if self.umb:                         # restriction to umbilic second jets: Q = 2 H11 - a H13 + 2 i H12 = 0
+                a_, H11, H12, H13 = p[0], p[1], p[2], p[3]
+                F = np.concatenate([F, self.umb * np.array([2 * H11 - a_ * H13, 2 * H12], dtype=F.dtype)])
+                Ju = np.zeros((2, J.shape[1]), dtype=J.dtype)
+                Ju[0, 0] = -self.umb * H13; Ju[0, 1] = 2 * self.umb; Ju[0, 3] = -self.umb * a_; Ju[1, 2] = 2 * self.umb
+                J = np.vstack([J, Ju])
             return F, J, X
         X, q = G.build(p, Lc=Lq - 1, Lq=Lq)
         F = np.concatenate([self.w[n] * q[n - 4] for n in range(4, Lq + 1)])
@@ -50,6 +57,8 @@ class Solver:
             F = np.exp(-(self.levvec(Lq) - self.shift) * self.lognorm(X)[0]) * F
         if self.sig:
             F = self.sigwall(p)[0] * F
+        if self.umb:
+            F = np.concatenate([F, self.umb * np.array([2 * p[1] - p[0] * p[3], 2 * p[2]], dtype=F.dtype)])
         return F, None, X
 
     def sigwall(self, p):

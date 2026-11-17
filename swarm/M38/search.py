@@ -18,7 +18,7 @@ def worker(args):
     from gen import Gen
     from solve import Solver
     from vp import VP
-    G = Gen(a.Lq, cplx=bool(a.cplx)); sv0 = Solver(G); sv = Solver(G, inv=(a.beta, a.gamma), sig=a.sig, amax=a.amax)
+    G = Gen(a.Lq, cplx=bool(a.cplx)); sv0 = Solver(G); sv = Solver(G, inv=(a.beta, a.gamma), sig=a.sig, amax=a.amax, umb=a.umb)
     vp = VP(sv, a.Lq, Llin=min(6, a.Lq))
     rng = np.random.default_rng([a.seed, wid])
     low = G.lev <= 5
@@ -43,6 +43,8 @@ def worker(args):
             p = np.concatenate([p, np.zeros(G.npar(a.Lq - 1) - len(p), dtype=G.dt)])
         else:
             p2 = sv0.random_p2(rng, hs, a.alog)
+            if a.umb:
+                p2[1] = p2[0] * p2[3] / 2; p2[2] = 0
             p = np.concatenate([p2] + [sv0.rand_c(rng, n, amp) for n in range(3, min(6, a.Lq))]
                                + [np.zeros(G.npar(a.Lq - 1) - G.npar(min(5, a.Lq - 1)), dtype=G.dt)])
         a0 = abs(p[0])
@@ -112,7 +114,7 @@ def main():
     ap.add_argument('--staged', type=int, default=0); ap.add_argument('--cplx', type=int, default=0)
     ap.add_argument('--verbose', type=int, default=0); ap.add_argument('--tmax', type=float, default=1e9)
     ap.add_argument('--gtol', type=float, default=1e-6); ap.add_argument('--plant', default='')
-    ap.add_argument('--chunk', type=int, default=0); ap.add_argument('--sig', type=float, default=0.0); ap.add_argument('--amax', type=float, default=0.0)
+    ap.add_argument('--chunk', type=int, default=0); ap.add_argument('--sig', type=float, default=0.0); ap.add_argument('--amax', type=float, default=0.0); ap.add_argument('--umb', type=float, default=0.0)
     a = ap.parse_args()
     t0 = time.time()
     if a.proc > 1:
