@@ -107,3 +107,8 @@ complex; classification of limits by (residual, a, G0, W0, |c|); deflation of {G
   residuals 1e-5..1e-4 from level 4 on (`t12_dbg.py`). Lesson: holomorphic walls are useless; every reported zero is
   now checked by the unnormalised ratio max|q_n| / max|X_(n-1)| (`qrel`, status 'fake0' if > 1e-8) and by M36's JetSys.
   Z3 discarded (log `runs/Z3_flawed.txt`); Z4 = complex search without walls (only the holomorphic normaliser).
+- 14:01 P3 = planted-zero calibration (1 worker): the constant F^(p*) is subtracted from the residual, p* = an interior
+  local minimum of A3 (`runs/plant_p.npy`: f^ = 1.0e-5, a = 0.94, G0 = 1.57, W0 = -1.12, |H| = 1.73, sigma = 0.5), so p* is
+  an exact regular ISOLATED zero of the shifted system with the same Jacobian; hits appear as 'fake0' with dstar < 1e-5
+  in `runs/P3.txt` / chunks. Remark: jets of an actual solution germ would form a family of dimension >= 3 (moving the
+  base point), so an isolated planted zero underestimates the detection rate of what is searched for.
