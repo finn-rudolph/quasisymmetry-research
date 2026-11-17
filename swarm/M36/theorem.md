@@ -37,15 +37,16 @@ J extends to stage L; it is computed by one linear least-squares problem (`e5_de
 
 After M32's constant-pivot elimination the stage-9 jets over a fixed second jet are 11 equations in 9 unknowns, so the
 stage-9 variety Y in the 14-dimensional total space (5 parameters + 9 unknowns) has every component of dimension
->= 3. The half-turn sigma about e_x makes the 5 even unknowns and (T, u12, u21) even, the 4 odd unknowns and (P, u11)
-odd; there are 5 even and 6 odd equations (M32, `gx10_lin.py`: the linearised odd system is a 6 x 6 matrix in (4 odd
-unknowns, dP, du11)). The invariant jets {odd = 0} are the zeros of the 5 even equations in 8 even variables: the
-3-fold Y_inv of M32. But the odd equations are 6 equations in 6 odd variables for given even ones, of the form
-M(e) v + (cubic and higher in v) = 0; for generic e they have finitely many NON-zero solutions v(e), and the 5 even
-equations on the 8 even variables then cut out another 3-fold. So "14 - 11 = 3 = dim Y_inv" does not suggest that Y_inv
-is the only component: a second 3-fold with (P, u11) != 0 is the generic expectation. Over a fixed generic second jet
-it has no point (its image has codimension 2), so slices with fixed parameters and F_p-point statistics over random
-second jets (M32, 26 fibres) cannot see it.
+>= 3. The half-turn sigma about e_x makes (T, u12, u21) and some of the unknowns even, (P, u11) and the other unknowns
+odd, and every equation even or odd. M32 (`gx10_lin.py`, theorem.md Sec. 4) found: the even equations at odd = 0 are
+5 equations in 5 even unknowns (the invariant jets: with (T, u12, u21) the 3-fold Y_inv), and the odd equations are
+as many as the odd variables INCLUDING (P, u11): their linearisation at an invariant jet is a square matrix M(e)
+(6 x 6 or 7 x 7, depending on which pivots are constant on the slice). So for given even variables the odd equations
+are a square system M(e) v + (cubic and higher in v) = 0 in the odd variables v; for generic e it has finitely many
+NON-zero solutions v(e) besides v = 0, and the even equations then cut out another 3-fold in the 8 even variables.
+Hence "14 - 11 = 3 = dim Y_inv" does not suggest that Y_inv is the only component: a second 3-fold with
+(P, u11) != 0 is the generic expectation. Over a fixed generic second jet it has no point (its image has codimension
+2), so slices with fixed parameters and F_p-point statistics over random second jets (M32, 26 fibres) cannot see it.
 
 ## 3. From a zero of a square system to a stage-9 jet (proved, given guide Prop. 4.2)
 
