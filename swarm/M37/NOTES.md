@@ -1,6 +1,6 @@
 # M37 NOTES
 
-**Status (17 Nov 12:55):** result.md + theorem.md written (first complete version). started 10:25. Reading done (guide 2.4, 4, 5, 6.5; M32 result/theorem/NOTES + referee; M28 Sec. 1;
+**Status (17 Nov 13:10):** result.md + theorem.md written (first complete version); near-axis cross-check added. started 10:25. Reading done (guide 2.4, 4, 5, 6.5; M32 result/theorem/NOTES + referee; M28 Sec. 1;
 M23 result/theorem; M20 result/theorem; M36 NOTES + tools). M36 has shown (numerically, 70 digits) that (AXG'_9) is FALSE
 over R (component Y'), so the target is L >= 10 and the structure of the exceptional sets. Nothing proved yet.
 
@@ -82,3 +82,11 @@ over R (component Y'), so the target is L >= 10 and the structure of the excepti
 2. Cross-check of M23's second-order near-axis equation Q2 (theorem.md of M23, Thm 2) on an elliptic stage-9 jet
    (nu = sqrt(det Q), eta from W): would tie the jet engines to the near-axis engine beyond first order.
 3. Certified (interval) version of Proposition T / F at M36's certified jet.
+
+- 13:10 `a8_q2.py`: M23's second-order near-axis equation Q2 (M23 theorem.md Thm 2, 44 terms, three constants
+  b20, b02, b11) holds on M36's certified ELLIPTIC real stage-9 jet (`real_jet9_ell.json`): dictionary eta^4 =
+  y^2 kappa^4 / d, nu = y kappa^2 (constant along the axis to 1e-16), P, T as in M32; solving D^k Q2 = 0, k = 0, 1, 2,
+  for the constants gives (b20, b02, b11) = (1.84825, 1.65728, 0.02762) and the k = 3 equation then holds to 4e-13
+  (terms of size 2e2). Three independent engines agree at second near-axis order (X28/M23 Boozer recurrence, M36's
+  Cartesian jets, this lane's invariant series). Level bookkeeping: z, z' are level 2, z^(k) level k+1 for k >= 2... Q2
+  (contains z''') is one of the three level-5 conditions; near-axis level n <-> Cartesian level n + 3.
