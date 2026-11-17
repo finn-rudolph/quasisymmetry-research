@@ -1,6 +1,6 @@
 # M37 NOTES
 
-**Status (17 Nov 13:10):** result.md + theorem.md written (first complete version); near-axis cross-check added. started 10:25. Reading done (guide 2.4, 4, 5, 6.5; M32 result/theorem/NOTES + referee; M28 Sec. 1;
+**Status (17 Nov 13:40):** result.md + theorem.md written (first complete version); near-axis cross-check added. started 10:25. Reading done (guide 2.4, 4, 5, 6.5; M32 result/theorem/NOTES + referee; M28 Sec. 1;
 M23 result/theorem; M20 result/theorem; M36 NOTES + tools). M36 has shown (numerically, 70 digits) that (AXG'_9) is FALSE
 over R (component Y'), so the target is L >= 10 and the structure of the exceptional sets. Nothing proved yet.
 
@@ -90,3 +90,12 @@ over R (component Y'), so the target is L >= 10 and the structure of the excepti
   (terms of size 2e2). Three independent engines agree at second near-axis order (X28/M23 Boozer recurrence, M36's
   Cartesian jets, this lane's invariant series). Level bookkeeping: z, z' are level 2, z^(k) level k+1 for k >= 2... Q2
   (contains z''') is one of the three level-5 conditions; near-axis level n <-> Cartesian level n + 3.
+- 13:25 Lemma H (vii) added and checked (`a9_check_vii.py`, both certified jets, 1e-15):
+  P + iT = i (z' - z^2 - d)/(2y), i.e. z' = R_d(z) + 2y(T - iP): shear of the field lines = strain + rotation of the
+  cross-section by the reduced flow (u = (B - V)/F). Zero quadrupole <=> uniform rotation of z about z_*.
+  Corollary F' (first-integral form of Theorem G) added to theorem.md.
+- 13:40 M36 has ended (13:05). `b2_rebuild.py`: 28 further real stage-9 jets of Y' (rebuilt from M36's elliptic samples;
+  the Gauss-Newton completion moves them: 17 elliptic, 11 hyperbolic), `runs/ell_jets.npz`. Proposition T on them
+  (`runs/a4_tr_ell.txt`): relative distance of v from pi_2(ker J) between 0.064 and 0.785: none tangent.
+  Running: Proposition F on the same jets; then `c1_trcurve.py` (the curve C = {acceleration defect = 0} in Y' and the
+  angle between the velocity and C along it: second step of the invariant-core iteration, stage-9 data only).

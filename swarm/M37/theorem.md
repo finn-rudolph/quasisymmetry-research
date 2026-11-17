@@ -55,6 +55,16 @@ On an axis put
 
      where A = oint dx/y is the signed hyperbolic area enclosed by the closed curve z(l).
 
+ (vii) (shear = strain + rotation.) With R_d(z) := z^2 + d, the Killing field of the hyperbolic plane that generates the
+     rotations about z_* if d > 0 (the translations along the geodesic between +-sqrt(-d) if d < 0):
+
+         P + i T = i (z' - R_d(z)) / (2 y),        i.e.        z' = R_d(z) + 2 y (T - i P).
+
+     So the on-axis quadrupole Hess_perp chi (the shear of the field lines, the trace-free second fundamental form of
+     the level surfaces of chi; hyperbolic length of the forcing 2 sqrt(P^2 + T^2)) is the deviation of the motion of z from
+     the uniform rotation R_d: S = 0 iff z' = 0; P = T = 0 iff z' = R_d(z) (M23's zero-quadrupole class: z runs
+     uniformly on a hyperbolic circle about z_*); P = 0 iff z' - R_d(z) is real.
+
 Proof. (i) grad F = 2 kappa n is M26 Lemma 17. grad G = h grad F + (Hess F) B with h = Hess chi. On Gamma,
 h n = -P n - T b + kappa t (as h t = kappa n) and (Hess F) B = (grad F)' = 2 kappa' n + 2 kappa (-kappa t + tau b), so
 grad G = 2 (kappa' - kappa P) n + 2 kappa (tau - T) b = -2 kappa (x n + y b) by (b). W = det(2 kappa n, -2 kappa (x n + y b), t)
@@ -69,6 +79,11 @@ Im z' = (f) - (c); d' = 0 with the others gives (f) + (c) (the computation is re
 (iii) From the definitions T - tau = y and T + tau + 2 s2 = -(d + x^2)/y; s1, s2 from (ii); kappa from (i).
 (iv), (v): immediate; the half-turn reverses B, hence the orientation of Gamma, and maps (P, T, s1, s2, tau) at l to
 (-P, T, -s1, s2, tau) at -l.
+(vii) By (iii), P = x - y'/(2y) and T = (y^2 - d - x^2 + x')/(2y), so 2y (P + i T) = 2xy - y' + i (y^2 - x^2 - d) + i x'
+= i z' - i (z^2 + d). The flow of z' = z^2 + d is z -> (z cos(omega l) + omega sin(omega l))/(cos(omega l) - (z/omega) sin(omega l)),
+omega^2 = d, which fixes i omega. Geometrically: u = (B - V)/F with V = G d_F + H d_G (Lemma C), so on the axis
+S_perp = Hess_perp chi - sym(grad V)_perp, and sym(grad V)_perp is half the derivative of the metric
+|dG + z df|^2/(4 kappa^2 y^2) along the linear field (G, -d f), which is the action of R_d on z.
 (vi) tau = T - y with T from (iii) and s2 = -x'/(2y). cosh dist_hyp(x + i y, i omega) = (x^2 + y^2 + omega^2)/(2 omega y) for
 y > 0. Green's formula: oint dx/y = integral of dx dy / y^2 over the enclosed region (with multiplicity).  QED
 
@@ -218,6 +233,14 @@ Proof. Near Gamma the witness is real-analytic, so l -> y(l) (normal-form stage-
 differentiable curve in N_L(R); its velocity r lies in T_y N_L. I(y(l)) is constant by Lemma C (iv) and (b), so
 dI(r) = 0. pi_2(r) = v(y), and v = 0 would give x~' = -2 s2 y + s1 x = 0 and y~' = 3 s1 y = 0 (Remark H.5), i.e.
 s1 = s2 = 0 because y != 0.  QED
+
+**Corollary F' (first-integral form of Theorem G; local).** Suppose that at every real normal-form stage-L jet y with
+W != 0 and S != 0 the vectors of T_y N_L annihilated by the differentials of the dilation-invariant first integrals
+of jet order <= L have zero second-jet part. Then every axis arc with W != 0 of a vacuum field with a normalised
+witness has S = 0 (it is a helix arc), and there is no closed elliptic axis. For closed axes it suffices to assume
+this at the jets with A = 0 (Section 4), for elliptic axes at those with det Q > 0.
+Proof. Proposition F at the points of the arc where S != 0; then M32's Corollary 3; for closed axes the point of
+maximal normalised strain (proof of Theorem G*).  QED
 
 Remarks. F.1. Proposition F uses stage L only: neither a stage-(L+1) jet nor the velocity field v has to be computed;
 only the tangent space of the stage-L variety and the differential of an explicit map. It is the axis form of M20's
