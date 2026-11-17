@@ -1,0 +1,12 @@
+   linear elimination: 19 -> 9 conditions; eliminated: s2 nr4 s3 ni4 nr5 s4 ni5 nr6 s5 ni6
+sw1: stage 9, mode iib, vac 0, p 65521, (h0,g0,s0,p0,l0) = (1,6,0,1/2,-1/3): 9 conditions (1 linear), 11 unknowns, max terms 102, max degree 5  (33 s)
+   sw1_base.ms: rc 0, 2 s, peak RSS 0 MB: non-unit, length of basis:      3
+   sw1_ni3.ms: rc 0, 2 s, peak RSS 0 MB: UNIT [1]
+   sw1_nr3.ms: rc 0, 2 s, peak RSS 0 MB: UNIT [1]
+   sw1_s1.ms: rc 0, 2 s, peak RSS 0 MB: UNIT [1]
+   linear elimination: 19 -> 9 conditions; eliminated: s2 nr4 s3 ni4 nr5 s4 ni5 nr6 s5 ni6
+sw2: stage 9, mode iib, vac 0, p 32009, (h0,g0,s0,p0,l0) = (1,6,0,1/2,-1/3): 9 conditions (1 linear), 11 unknowns, max terms 102, max degree 5  (44 s)
+   sw2_base.ms: rc 0, 2 s, peak RSS 0 MB: non-unit, length of basis:      3
+   sw2_ni3.ms: rc 0, 2 s, peak RSS 0 MB: UNIT [1]
+   sw2_nr3.ms: rc 0, 2 s, peak RSS 0 MB: UNIT [1]
+   sw2_s1.ms: rc 0, 2 s, peak RSS 0 MB: UNIT [1]

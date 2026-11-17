@@ -171,7 +171,8 @@ class SerBase:
 def crossing(L, par, p=65521, nmax=None, s0zero=False, n2zero=False, vac=False, extra_zero=(), verbose=True):
     """engine at the crossing for stage L.  par: dict h0, g0, s0, p0, l0 (Fractions).  Returns (SB, LineSystem, info)."""
     T = L                                   # series precision of the line data
-    names = ['a%d' % n for n in range(2, T + 1)] + ['s%d' % n for n in range(1, T)]
+    sym = [k for k in ('h0', 'g0', 's0', 'p0', 'l0') if par.get(k) == 'sym']
+    names = list(sym) + ['a%d' % n for n in range(2, T + 1)] + ['s%d' % n for n in range(1, T)]
     names += ['nr%d' % n for n in range(2, T + 1)] + ['ni%d' % n for n in range(2, T + 1)]
     NPR = T // 2 + 5
     if not vac:
@@ -179,30 +180,33 @@ def crossing(L, par, p=65521, nmax=None, s0zero=False, n2zero=False, vac=False, 
     SB = SerBase(names, p=p, prec=T)
     g = SB.gen
     z, o = SB.z, SB.o
-    N = lambda x: SB.num(x)
+    N = lambda x: x if not isinstance(x, (int, Fraction)) else SB.num(x)      # numbers or ring elements
     dead = set(extra_zero)
     if n2zero:
         dead |= {'nr2', 'ni2'}
     def U(n):
         return z if n in dead else g[n]
-    h0, g0, s0, p0, l0 = [Fraction(par[k]) for k in ('h0', 'g0', 's0', 'p0', 'l0')]
+    def P_(k):
+        return g[k] if k in sym else SB.num(Fraction(par[k]))
+    h0, g0, s0, p0, l0 = [P_(k) for k in ('h0', 'g0', 's0', 'p0', 'l0')]
     if vac:
-        p0 = l0 = Fraction(0)
+        p0 = l0 = z
     if s0zero:
-        s0 = Fraction(0)
-    hh = h0 + (p0 + l0) / 2
-    a1 = g0 / 2 - 2 * hh + 2 * s0
+        s0 = z
+    half_ = SB.scal(Fraction(1, 2))
+    hh = h0 + (p0 + l0) * half_
+    a1 = g0 * half_ - hh * 2 + s0 * 2
     pim = -a1 - h0
-    a = SB.ser([z, N(a1)] + [U('a%d' % n) for n in range(2, T + 1)], T + 1)
-    sg = SB.ser([N(s0)] + [U('s%d' % n) for n in range(1, T)], T)
+    a = SB.ser([z, a1] + [U('a%d' % n) for n in range(2, T + 1)], T + 1)
+    sg = SB.ser([s0] + [U('s%d' % n) for n in range(1, T)], T)
     mr = SB.ser([o, N(-1)] + [U('nr%d' % n) for n in range(2, T + 1)], T + 1)
-    mi = SB.ser([z, N(pim)] + [U('ni%d' % n) for n in range(2, T + 1)], T + 1)
+    mi = SB.ser([z, pim] + [U('ni%d' % n) for n in range(2, T + 1)], T + 1)
     one = SB.ser([o], T + 1)
     dpsi = -a.integ()
     def prof(letter, c0, k):
         if vac:
             return SB.ser([], T)
-        co = [N(c0)] + [U('%s%d' % (letter, n)) for n in range(1, NPR + 1)]
+        co = [c0] + [U('%s%d' % (letter, n)) for n in range(1, NPR + 1)]
         out = SB.ser([co[k]], T + 1)
         pw = one; f = 1
         for n in range(1, T // 2 + 2):

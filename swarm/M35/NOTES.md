@@ -96,6 +96,20 @@ vacuum's four plus the two profiles, in agreement with M19 / X32's kernel counts
   cross-check of the level-5 conditions of this engine). PRESSURE slice (1, 6; p0, l0 = 1/2, -1/3), stage 9, (ii-b):
   s1, nr3, ni3 in the radical mod 65521 (21 unknowns, all profile tails free).
 
-## 3. Log
+- `v4_x36jet.py`: X36's exact stage-8 jet with pressure satisfies s^ = 0 (X^0..6), m_v''(0) = -120 + 6i, E4 (X^0..3),
+  E6 (X^0..1): cross-lane check, ALL OK.
+- theorem.md (Prop. 1, Fact 1_p, Prop. 3, Lemma F_p, Thm A_p with the precise (AX_p)), result.md written.
+- (AX_p) runs: `axrun.sh <tag> <timeout> <GB> -- --L .. --mode i|iia|iib --h0=.. --g0=.. --p0=.. --l0=.. [--s0=..] --p ..`
+  (use the --x=value form for negative numbers); sweep of (ii-b): `ax_sweep.sh` -> runs/ax_sweep_iib.txt;
+  (ii-a) stage 10 on (1, 6, 1/2, -1/3): 13 conditions in 12 unknowns after linear elimination (runs/axp4_L10_iia.txt).
+
+## 3. Dead ends / cautions
+
+- msolve must not run under `swarm/sw run` (ulimit -v): generate with ax1.py, solve with msrun.sh (axrun.sh does both).
+- `pkill -f <pattern>` kills the calling shell too when the pattern occurs in its own command line: kill by PID.
+- The Cartesian check needs P0, l0 != 0 in the random jets (seed 1 had both zero) and truncated products (memory).
+- cross.py prints very long lines: always cut the output (`| cut -c1-300`) or use `--emax -9`.
+
+## 4. Log
 
 - 08:05 notes created; engine next.

@@ -19,7 +19,7 @@ ap.add_argument('--maxlevel', type=int, default=99)
 ap.add_argument('--tag', default='ax')
 ap.add_argument('--elim', type=int, default=1)
 A = ap.parse_args()
-par = {k: Fraction(getattr(A, k)) for k in ('h0', 'g0', 's0', 'p0', 'l0')}
+par = {k: ('sym' if getattr(A, k) == 'sym' else Fraction(getattr(A, k))) for k in ('h0', 'g0', 's0', 'p0', 'l0')}
 t0 = time.time()
 SB, LS, info = crossing(A.L, par, p=A.p, vac=bool(A.vac), s0zero=(A.mode != 'i'), n2zero=(A.mode == 'iib'), verbose=False)
 cs = [c for c in conditions(SB, LS, A.L) if c[0] <= A.maxlevel]
@@ -67,7 +67,7 @@ def lin_elim(polys, protect=()):
 nraw = len(polys)
 if A.elim:
     tgs = {'i': [], 'iia': ['nr2', 'ni2'], 'iib': ['s1', 'nr3', 'ni3'], 'all': ['s1', 'nr2', 'ni2', 'nr3', 'ni3']}[A.mode]
-    polys, subs = lin_elim(polys, protect=tgs)
+    polys, subs = lin_elim(polys, protect=tgs + ['h0', 'g0', 's0', 'p0', 'l0'])
     seen = set(); pp_ = []
     for f in polys:
         s_ = str(f)

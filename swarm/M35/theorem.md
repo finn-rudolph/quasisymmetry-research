@@ -196,15 +196,23 @@ same conditions hold across zeros of g and on lines with g = 0 identically, wher
 
 ## 5. Theorem A_p: the elliptic-axis case with pressure from one pointwise statement
 
-**(AX_p)** (finite statement; open). Consider real stellarator-invariant jets of (S) (equivalently of the one-system
-with C != 0) at an axis-type point of l: a = 0, K = k = 1 after scaling, real parameters h0, g0 != 0, s0 := s^(x0),
-p0, l0, and ALL higher data free (the higher Taylor coefficients of the line functions and of both profiles). For
-some stage L, every such jet of stage L has
+**(AX_p)** (finite statement; open). Adapted Taylor data at an axis-type point x0 of l (X = x - x0; K(x0) = k(x0) = 1
+by scaling, m_v(x0) = 1):
 
-    s^ = 0,     s^' = 0,     m_v'' = 0,     m_v''' = 0       at the point.
+    a = a_1 X + a_2 X^2 + ...,   s^ = s0 + s_1 X + ...,   m_v = 1 + p X + (nr_2 + i ni_2) X^2 + ...,
+    P~^(n)(psi_c) = p_n,  l^(n)(psi_c) = l_n   (n >= 0),      a_1 = g0/2 - 2 hh + 2 s0,   p = -1 - i (a_1 + h0),
 
-((i): s0 = 0; (ii-a): m_v''(x0) = 0; (ii-b): s^'(x0) = 0 and m_v'''(x0) = 0. Five parameters for (i), four for (ii),
-against three and two in vacuum; the profile tails are unknowns.)
+with real numbers h0, g0 != 0, s0, p0, l0 (parameters) and a_n (n >= 2), s_n, nr_n, ni_n, p_n, l_n (n >= 1) unknown. The
+line functions are power series in X whose coefficients are polynomials in these (all pivots K, 1 + a^2 are units at
+a = 0), and so are the conditions E_n (n = 4, 6, 8, ...; Proposition 1; `pcross.py` generates them for any n). The
+conditions of stage L are the coefficients E_n [X^r], n + r <= L - 1 (for a field these involve its Taylor
+coefficients of order <= L at x0). (AX_p): for some L, every REAL solution of the conditions of stage L has
+
+    s0 = 0,     s_1 = 0,     nr_2 = ni_2 = 0,     nr_3 = ni_3 = 0
+
+(i.e. s^ = s^' = 0 and m_v'' = m_v''' = 0 at the point). Parts: (i) s0 = 0; (ii-a) if s0 = 0 then n_2 = 0; (ii-b) if
+s0 = 0 and n_2 = 0 then s_1 = 0 and n_3 = 0. Five parameters for (i), four for (ii), against three and two in vacuum;
+the profile tails are unknowns. The Killing jets (s = 0, n = 0; a_n, p_n, l_n free) satisfy every condition.
 
 **Theorem A_p.** Assume (AX_p). Let (B, p, C, D) be a real-analytic stellarator-symmetric solution of the one-system
 on a connected open set N with B != 0, C(p) != 0, and let x0 in l be an axis-type point (grad p = 0 at x0) with
@@ -214,8 +222,8 @@ Hessian of p), (AX_p) ALONE implies axisymmetry; the statements (P_p) (stage 12,
 and (B_p)_L are not needed.
 
 Proof. Pass to (S). On a segment I around x0: B != 0, K != 0 (K(x0) = k(x0) = F'/(2F) != 0), g(x0) != 0. By
-Proposition 1 the line functions satisfy E4 = E6 = 0 on I. The jet at x0 is a real invariant jet at an axis-type
-point; by (AX_p) the hypotheses of Lemma F_p hold; so s^ = 0 and m_v'' = 0 on I near x0, i.e. S_v = O(rho^2) there
+Proposition 1 the line functions satisfy all conditions E_n = 0 on I, hence their Taylor coefficients at x0 (after the
+scaling) solve the conditions of every stage; by (AX_p) the hypotheses of Lemma F_p hold; so s^ = 0 and m_v'' = 0 on I near x0, i.e. S_v = O(rho^2) there
 (Section 0). The total pressure is not constant on I (K != 0), so M26 Corollary 64 (M24's Lemma 1G with pressure)
 gives that v is a Killing field on N, and u_o = C(p) u = (C/c) v. With the axis: M26 Section 15 ("The axis") gives
 F' != 0, W != 0 at the crossing of an elliptic axis with l, and the end of the proof of M26 Theorem 65 gives the
