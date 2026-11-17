@@ -74,10 +74,12 @@ Stage L uses the conditions of level n to X-order L - 1 - n (E4 to L-5, E6 to L-
 | (ii-b) | 9 | on the line 16 hh + g0 = 0: (1,-16,0,0), (3/4,-16,1/3,1/6) | both | NOT decided at stage 9 (no target in the radical), exactly as in vacuum on 16 h0 + g0 = 0 (M27); explained by the table: at j = 1 the level-1 equation gives (16 hh + g0) s_1 = 0 |
 | (ii-b) | 10 | the same two slices | both | all three targets in the radical on both slices at both primes (14 conditions in 12 unknowns; `runs/ax_sweep2.txt`): decided at stage 10, as in vacuum |
 | (ii-a) | 10 | (1,6,1/2,-1/3) | 65521 | NOT decided locally: 13 conditions (degree <= 12) in 12 unknowns after elimination; msolve on the base system stopped at 900 s / 2 GB (`runs/axp4_L10_iia.txt`). Needs the cluster. |
-| (i) | 10 | (1,6,1/2,-1/3), s0 = 3/2 | 65521 | SWEEP2_I |
+| (i) | 10 | (1,6,1/2,-1/3), s0 = 3/2 | 65521 | **NOT the unit ideal** (msolve: Groebner basis with 2995 elements, 403 s, 1.3 GB). After linear elimination the stage-10 system is SQUARE: 9 conditions in 9 unknowns (vacuum: 10 conditions in 5 unknowns, unit); the four extra unknowns are profile tails. So over the algebraic closure of F_p there are stage-10 jets with non-zero strain at an axis-type point with pressure: stage 10 cannot decide (i). Reality and stage 11: STAGE11_I |
 
-So with pressure part (ii-b) behaves exactly as in vacuum (stage 9 off the line 16 hh + g0 = 0), with hh in place of h0.
-No counterexample was seen; parts (i) and (ii-a) are untested locally (the same parts that needed the cluster in vacuum).
+So with pressure part (ii-b) behaves exactly as in vacuum (stage 9 off the line 16 hh + g0 = 0; stage 10 on it), with hh
+in place of h0. Parts (i) and (ii-a) need a HIGHER stage than in vacuum: at stage 10 they are not overdetermined (count
+above; in agreement with M19's count for invariant jets with pressure: stage 11 expected dimension +1, stage 12: -10).
+Count at stage L (raw): sum over even n <= L - 1 of (n - 3)(L - n) conditions: 28 at L = 10, 44 at L = 11, 60 at L = 12.
 
 Not done: parameters symbolic; characteristic zero; whether a stage above 10 is needed for parts (i), (ii-a) with
 pressure (M19's counts suggest that the pointwise statement at a generic point needs stage 12 with pressure; at the
