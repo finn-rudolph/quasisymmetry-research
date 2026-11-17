@@ -1,0 +1,5 @@
+new #1 (trial 0): u11 -0.00000 T +0.03723  s2 -0.00000  null 31  rho_10 6.80e-15
+new #2 (trial 1): u11 +0.56581 T -0.00723  s2 +0.04446  null 23  rho_10 1.38e-03
+new #3 (trial 23): u11 +0.29816 T +0.19863  s2 -0.16140  null 23  rho_10 1.90e-05
+new #4 (trial 25): u11 +0.39521 T +0.36527  s2 -0.32804  null 23  rho_10 8.70e-06
+base (0.0935298, 0.114157, -0.0396942): 4 of 50 starts converged, 4 distinct stage-9 jets, hits [1, 1, 1, 1] (309 s)

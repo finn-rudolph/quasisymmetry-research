@@ -23,6 +23,7 @@ Statements and proofs: `theorem.md`. Log: `NOTES.md`.
 | 7 | Stage 10 on Y': relative extension defect rho_10 between 4.7e-7 and 3.7e-3 at all 186 sampled real points with S(0) != 0 (the same test at stage 9 gives <= 4e-14): none extends, including points next to W0 = 0 (|W0| = 3e-5: rho_10 = 4.7e-7). rho_10 is small where the strain is small and vanishes (1e-14) at the 11 points where a walk ran into S(0) = 0 | numerical; the test itself is exact linear algebra (item 2) | `e5_defect.py`, `runs/defect_a.txt`, `runs/defect_a.npz` |
 | 8 | Direct search at stage 10 (staged Gauss-Newton, 12 starts in the chart kappa = 1, 40 in the chart T + u12 = 1): limits are a jet with W0 = 0, four jets with S(0) = 0, one spurious uniform-field limit (kappa -> 0), and stalls, several near symmetric type; no real stage-10 jet with W0 != 0 and S(0) != 0 | numerical, no proof of absence | `e3_stage10.py`, `runs/s10_seed3.txt`, `runs/s10W_seed11.txt` |
 | 9 | Over second jets of symmetric type (P = u11 = 0 fixed, general starts): the invariant family Y_inv is found (8 jets, nullity 26, parameter rank 3, odd part < 1e-11), and 4 NON-invariant jets with strain and W0 != 0 of nullity 24, parameter rank 1: Y' meets {P = u11 = 0} in a real curve. Over a generic symmetric-type second jet only invariant jets were seen. The 8 invariant jets do not extend to stage 10 either (rho_10 = 5.9e-8 .. 3.8e-3; rho_9 <= 6e-14): (AX)(i) at 8 real points by an independent method | numerical | `e6_symtype.py`, `runs/symtype.txt` |
+| 10 | M37's slice (base point (P + u11, T + u12, T + u21) fixed at the values of jet A, (u11, T) free: no invariant jet over it, W0 != 0): besides jet A three more real jets with strain, each isolated over the base point, stage-10 defects 1.4e-3, 1.9e-5, 8.7e-6; and one jet with S(0) = 0 (defect 7e-15) | numerical | `e8_base.py`, `runs/base_a.txt` |
 
 ## 2. Answers to the brief
 
@@ -79,7 +80,8 @@ engine: `jetsys.py` (bilinear system from the definition), `v1_jetsys_check.py` 
 Gauss-Newton, charts, tangent spaces, walk);
 finding: `search9.py`, `ana9.py`, `refine.py` (mpmath, 70 digits), `v2_verify_jet.py` (independent check),
 `cert9.py` (Krawczyk certificate), `e7_elliptic.py` (jets over elliptic second jets from the samples);
-structure: `e1_fibre.py`, `e2_sample.py`, `e4_interp.py`, `mono.py`, `e5_defect.py`, `e3_stage10.py`;
+structure: `e1_fibre.py`, `e2_sample.py`, `e4_interp.py`, `mono.py`, `e5_defect.py`, `e3_stage10.py`, `e6_symtype.py`,
+`e8_base.py`;
 exact attempt: `gx7_export_sym.py`, `gx8_reduce_sym.py` (unmodified copies of M32's), `deg_look.py`;
 data: `runs/real_jet9_a.json`, `runs/cert9_a.txt`, `runs/s9_seed2.npz`, `runs/samp_A.npz`, `runs/defect_a.*`,
 `runs/mono_a*`, `runs/s10*`.

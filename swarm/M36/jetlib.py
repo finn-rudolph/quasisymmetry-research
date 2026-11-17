@@ -15,7 +15,7 @@ PARNAMES = ('P', 'T', 'u11', 'u12', 'u21')
 
 
 class Solver:
-    def __init__(self, L, chart='k', fixpar=None, cplx=False):
+    def __init__(self, L, chart='k', fixpar=None, cplx=False, lincon=None):
         self.S = S = JetSys(L)
         self.L = L
         self.chart = chart
@@ -43,6 +43,14 @@ class Solver:
         if chart == 'W':
             c = np.zeros(S.n); c[S.ic[(1, 1, 0)]] = -1.0; c[S.iu[0][(0, 1, 0)]] = 1.0
             self.C = c[None, :]; self.d = np.array([1.0])
+        # further linear conditions on the second jet: list of ({name: coefficient}, value), names in PARNAMES
+        coef = {'P': (S.ic[(0, 2, 0)], 2.0), 'T': (S.ic[(1, 1, 0)], -1.0), 'u11': (S.iu[0][(1, 0, 0)], 1.0),
+                'u12': (S.iu[0][(0, 1, 0)], 1.0), 'u21': (S.iu[1][(1, 0, 0)], 1.0)}
+        for form, val in (lincon or []):
+            c = np.zeros(S.n)
+            for nm, a_ in form.items():
+                c[coef[nm][0]] += a_ * coef[nm][1]
+            self.C = np.vstack([self.C, c[None, :]]); self.d = np.concatenate([self.d, [val]])
         self.rlev_ext = np.concatenate([self.rlev, 2 * np.ones(len(self.d), dtype=int)])
         odd = np.zeros(S.n, dtype=bool)
         for i, c in enumerate(S.cols):

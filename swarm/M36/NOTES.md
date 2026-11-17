@@ -192,3 +192,12 @@ conditions of the level-n system are c = L phi with phi = [Phi]_(n-4), L fixed o
 `e5_defect.py runs/symtype.npz --idx 5 6 7 10 11 14 16 17 2 12 --steps 0`: at the 8 real invariant stage-9 jets
 rho_9 <= 6e-14 and rho_10 = 5.9e-8 .. 3.8e-3 (none extends: (AX)(i) at 8 real points, independent of the mod-p
 engines); at the non-invariant jets 2 and 12 over symmetric type rho_10 = 2e-4, 1e-3. Nothing is running.
+
+## 13. M37's slice, numerically (13:00)
+
+`jetlib.Solver(..., lincon=[({name: coef}, value), ...])` now takes linear conditions on the second jet.
+`e8_base.py x y t`: base point (P + u11, T + u12, T + u21) fixed, (u11, T) free. At the base point of jet A, 50 real
+starts: 4 converge: one S(0) = 0 jet (nullity 31, rho_10 = 7e-15) and three jets with strain, isolated (nullity 23),
+(u11, T) = (0.566, -0.007), (0.298, 0.199), (0.395, 0.365), rho_10 = 1.4e-3, 1.9e-5, 8.7e-6 (`runs/base_a.txt`,
+`runs/base_a.npz`). Low success rate (8 %): more starts or complex starts would find more branches.
+Nothing is running.

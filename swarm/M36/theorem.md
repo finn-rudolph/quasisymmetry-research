@@ -183,6 +183,15 @@ jet with strain and W0 != 0 found from random starts, real or complex, lies on a
 space is 3-dimensional (Y_inv, or of the type of Y'); no component of larger dimension or with a larger image was
 seen. (Random starts do not enumerate components; several components of the type of Y' are not excluded.)
 
+C8 (M37's slice, numerically; `e8_base.py`, `runs/base_a.txt`). Fix the base point (P + u11, T + u12, T + u21)
+= (x, y, t), the entries of Hess_perp psi, at the values of the jet of Theorem 4, (0.0935, 0.1142, -0.0397), and leave
+(u11, T) free: no invariant jet lies over it (x != 0) and W0 = -4y != 0. 50 real starts: 4 converge, to one jet with
+S(0) = 0 (nullity 31, rho_10 = 7e-15: it extends) and three distinct jets with strain, (u11, T) = (0.566, -0.007),
+(0.298, 0.199), (0.395, 0.365), each isolated over the base point (nullity 23), with rho_10 = 1.4e-3, 1.9e-5, 8.7e-6.
+With the jet of Theorem 4 ((u11, T) = (-0.382, -0.050)): at least four real branches of Y' over this base point, none
+extending to stage 10. An exact version of this slice has the same obstacle as Sec. 2 of result.md (two symbolic
+second-jet parameters destroy the constant pivots).
+
 ## 6. Consequence for Theorem G of M32
 
 Theorem G (M32) is an implication from (AXG'_L) for some L. By Theorem 4 its hypothesis fails for L = 9. The natural
