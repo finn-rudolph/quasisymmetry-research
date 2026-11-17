@@ -64,7 +64,11 @@ orchestrator:
 **17 Nov ~07:45: Round 7 running** (Fable max; README "Round 7"; resume IDs in the memory file `qs-swarm-resume.md`):
 M31 (AX) exactly over Q + homotopy-continuation map (cores 0-5), M32 (AX)(i)/(ii-a) by structure (6-9), M34 Lemma F at a
 W = 0 crossing (10-12), M35 pressure line system + its Lemma F (13-15). Referee each when it ends (Opus xhigh, fresh
-context). Before 17 Nov: none running. Rounds 5 and 6 ended 16 Nov: M26 (audit document), M27 (Lemma F, (AX)), M28 (Theorems Q, K2), M29 (the
+context). Before 17 Nov: none running.
+Planned (agreed with the user 17 Nov 08:10): after M31's / M32's first findings (~11:00), launch a dedicated
+algebraic-geometry lane M36 with ONE concrete question neither lane covers (normal cone of the (AX) variety along the
+symmetric component, tropical weights / contracting C*-action, components of the stage-9 variety at an axis-type point,
+or a real positivity lemma). Rounds 5 and 6 ended 16 Nov: M26 (audit document), M27 (Lemma F, (AX)), M28 (Theorems Q, K2), M29 (the
 guide; drafts 2-3 on Opus), M30 (test reader). Roster: `swarm/README.md`. Cores: lanes use blocks of 4 of the 20;
 orchestrator reruns `taskset -c 16-19`; ~7 GB RAM free for lanes (cap 2-3 GB each).
 
