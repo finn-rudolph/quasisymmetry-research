@@ -1979,3 +1979,56 @@ part (i); guards h, s) is `[1]` at 65521 (29430039-40) and at 32003 (29436045-46
 targets ay, az, s1, s2, s3, uy3-5, uz3-5, and the part-(i) base system. So (AX0_2) holds mod two primes for all h != 0
 (CLAIM). With Lemma F0^(2) (ACCEPTED, h(x0) != 0) and Theorem A0^(M) (ACCEPTED as an implication), the degenerate-axis
 theorem at a crossing where W|_l has a double zero holds mod two primes. The simple-zero jobs AX0P1 / AX0P2 are running.
+
+## M38 (Claude, Fable; real search for stage-10 jets with strain at generic points of U), ended 17 Nov ~15:35
+
+Rerun here on a scratch worktree of HEAD (cores 6-9, ulimit -v 3 GB, all < 0.12 GB; gitignored runs/*.npz copied in):
+`v1_engine_check.py 10` (rank A_n = #pivots = #dep, n = 3..10; |C_n A_n| 2e-12), `v2_known_jets.py` (X3 centre 7.8e-14,
+2244.73059; X12 centre rebuilt to 3e-15, [Phi]_6 = 3.35573259e-6 = X13), `refine10.py C3_w0_000 7 --dps 40` (2.2e-33/1.8e-33),
+`mpref.py A3_w1_001 15 --dps 30 --maxit 12 --mpjac` (the lane's log, digit for digit), `search.py --n 8 --proc 2` (`--n` is per
+worker: 16 starts in 70 s, 0 zeros; 8 locmin, 3 nostep, 2 maxit, 2 blowup, 1 stall; f 3.6e-7..4.4e-5). Own check (scratchpad
+`own38.py`, mpmath, no lane import; jets decoded only by refine10 `--out` and, for the near miss, `dec38.py` = the lane's
+documented decoding, gen chart + mpref.MP.F): Def. 4.1 on the polynomials, [Lap(u.grad F)]_6 of the stage-9 truncation, and
+solvability of the level-10 system (280 x 231, pivoted Gram-Schmidt; independent of M18 Lemma 1). Control zero C3 #7: every
+stage-10 equation <= 1.1e-32 relative, [Phi]_6 5e-34, level 10 solvable to 1.2e-33 (rank 216 = 231 - 15); G0 3.6e-31, W0
+-92.71, |S(0)| = 1, half-turn invariant at levels 2-8 (1e-31), not at 9-10. Refined near miss (a 1.80417, G0 0.8716, W0
+-0.0302224): levels 4-9 violated at 2e-14..2e-12, level 10 inconsistent at 7e-13: not a stage-10 jet (nor exactly stage 9).
+
+- **Lemma 1: accepted in outline.** Completeness right (B0 -> e_z by rotation and mu; u0 by the rotation about e_z; x -> lam x,
+  lam > 0, scales level n by lam^(n-1) and fixes a, so |S(0)| = 1 loses no jet; level 2 re-derived). Gap, theorem.md:12-13:
+  "unique up to the reflection y -> -y" is incomplete. The stabiliser of (e_z, (a,0,1)) also contains the half-turn about
+  e_y composed with (chi, u) -> (-chi, -u): (H11, H13, theta) -> (-H11, -H13, pi - theta), G0 -> -G0, W0 -> W0. That is the
+  symmetry fixing M18's jets of Claim A(c). So the group is Z2 x Z2 (O(3)), and `ana2.py`, which clusters modulo the mirror
+  only, can split one minimum into two.
+- **Lemma 2: ACCEPTED** (both syzygies and the triangular recursion re-derived; count identity = n + 5 for all n, sympy).
+  It rests on X12's symbol lemma (PR). Cosmetic: l. 49-50 "invertible for a = 0.05..20" holds for the QR charts; the
+  structural chart has cond 9e13 at a = 20. FD error of dX/dp is 1.5e-7, not 1e-9 (l. 67).
+- **Prop. 3: ACCEPTED**, independently confirmed by Def. 4.1 at a control zero. Two precisions: "conversely" (l. 59) needs
+  a chart with M_n(a) invertible at the jet's a (QR chart at aref = a always works); "5 of them level-9 junk" (l. 60,
+  "proved" in result.md:13) is numerical.
+- **Lemma 4, Lemma 5: ACCEPTED** (levels >= 6 meet at level >= 11, normaliser uses levels <= 3; Lemma 5 re-derived, B x u =
+  +-grad(int g dpsi) depending on the orientation of psi). T1-T5 and the drift explanation are heuristics, as labelled.
+- **Claims A, B: CLAIM**, reproduced where rerun. 0 hits in 902 (U) / 257 (umbilic) starts excludes, by the rule of three,
+  only zero sets detected in more than 0.3 % / 1.2 % of starts in the sampled, walled region. Attracting families (controls:
+  5-90 %) would be seen; isolated zeros are not excluded (said by the lane). 153 of 763 runs of A3+A6+A7 ended unconverged
+  (maxit/blowup/stall) but count as starts; A6 (`--pre 1`) silently drops starts whose stage-9 phase fails.
+- **Calibration (item 9): weaker than presented.** P3 subtracts the constant F(p*), |F(p*)| = 1e-5, from the whole
+  residual, so the planted zero's basin is about the basin of ONE local minimum. At ~1/#minima per start, 0/86 is the
+  expected outcome. P4 1/155: rate 0.02-3.5 % (95 %). "10^4..10^5 minima" (theorem.md:134, result.md:38) is Chao1 with f2 = 1.
+  Good-Turing unseen basin mass f1/n = 334/336: no coverage yet.
+- **Claim C: rejected as stated; CLAIM only as "not a regular zero"** (a control zero converges 7e-13 -> 3e-24 in 3 steps;
+  here LM stalls near 3.8e-13). A positive minimum is not shown. At it 12 the free run is still descending (3.8181e-13 ->
+  3.7854e-13 over its 6-12, relative gradient 3.3e-3 against mpref's own threshold 1e-9, W0 drifting). Overstated:
+  NOTES:145-146 ("STATIONARY POINT", "positive local minimum in exact arithmetic"), theorem.md:138-139 ("does not reduce
+  further"), result.md:24, 45-46 ("exact arithmetic", "no zero hides behind round-off", "valley does not end in a zero at
+  W0 = 0"). The W0-pinned runs (mpref_wscan_m2.96/m4.16) stop at maxit while still falling 1-11 % per iteration (relative
+  gradient up to 3.5e5): "LARGER towards W0 = 0" compares unconverged upper bounds, and item 13 shows the opposite trend on
+  another branch.
+- **Cluster MS10a/b/u/w: run it (cheap; ~2.5e5 starts per job at ~9 s per start), with two changes.** (1) Report the
+  coverage: n_converged, f1, f2 and f1/n, clustered modulo Z2 x Z2. `ana2.py`'s greedy loop needs ~1e10 comparisons per job,
+  so cluster by hashing or a KD-tree on normalised X5 (the chunks keep X5, so this can be done after the run). (2) Replace
+  MS10b (MS10a's landscape, other start mode) by calibration: ~20 planted isolated zeros at different minima plus a few
+  3-planes, ~1e4 starts each. A certified bound is no alternative: 34 sloppy dimensions (singular values 10..1e-5, no gap).
+  Krawczyk is for a candidate zero.
+- Status: correct, independently checked engine; honest negative search. Question 5 at stage 10 on U stays open; isolated
+  zeros and the W0 -> 0 valleys are undecided.
