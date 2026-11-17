@@ -61,6 +61,13 @@ and at numeric (h0, g0), raw conditions with the SAME F_p-span at every stage 5,
 (ii-b) system). With (h0, g0) symbolic the two lists differ by a change of basis with coefficients in F_p[h0, g0]. This
 compares the two exporters, not the derivation of the line system (M25, accepted in outline by the referee).
 
+`check_dict.py` (exact rationals; random data that do NOT solve the equations; five data sets, L = 8, 9): with
+u := grad F x grad G / W computed from chi as a Taylor series, the adapted variables have the meaning used in M27's
+Theorem A, as identities of x-series on the line (orders 0..2): W = 2 k g b^6; b u0 . e_perp = a (e_perp = e_par x e_x);
+b S_u(e_x, e_perp) = s (so the strain identity (E0) is kinematic: it holds for every odd harmonic chi with W != 0);
+u_y + i u_z = (1 - i a)/c_1 = m. So s_j are the Taylor coefficients of the strain function on the line and n_j those of
+u_c: Theorem 1 is the statement "s'(x0) = 0 and U'(x0) = 0" of (AX)(ii-b).
+
 ### 1.4 What a certificate proves and what it trusts
 A certificate (Section 2) proves a statement about the polynomials F_i in a dump. It trusts (1) `qexp.py`, i.e. that
 the F_i are the raw conditions of 1.2 (supported by 1.3); (2) M25's Lemma 1 / M27's Theorem A for the passage from

@@ -129,3 +129,8 @@ Needs: the symbolic core (to know the generic top degrees), a weight vector for 
   gives no properness; 92 solutions are structurally at toric infinity.
 - 10:15 Cluster job LD prepared (`cluster/README.md`, `lineD_gen.py`, `lineD_verify.py`, `lineD_gcd.py`): parameter lift
   over Q(h0) for the line 16h+g = 0, two variable orders, verifier tested on a toy system. ASK to post.
+- 10:25 `check_dict.py`: independent exact check of the meaning of the adapted variables (random non-solution data, 5 sets):
+  W = 2 k g b^6, b u0.e_perp = +a, b S_u(e_x, e_perp) = +s (the strain identity (E0) is kinematic), u_y + i u_z = m. ALL OK.
+- 10:30 `scan_ms.py`: of the 481 msolve inputs in the repository, prime-characteristic inputs with a coefficient >= 2^31
+  (possibly hit by the msolve defect if it is a leading coefficient) exist only in X13/runs (5 files, <= 41 bits) and
+  X30/runs (17 files, <= 201 bits; X30 found the 2^63 caveat itself). Inputs kept only on the cluster were not scanned.
