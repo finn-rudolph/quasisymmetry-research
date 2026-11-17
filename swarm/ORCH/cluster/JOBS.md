@@ -123,3 +123,5 @@ with `G=2`); for M22's R jobs complex-only components are possible (M22's README
 | 17 Nov 15:08 | 29455751, 29456168 | M38 test (search.py, 8 starts, 4 cores) | preemptable, 4, 8G | first failed: no scipy in env `qs` (installed scipy 1.18.1, numpy 2.5.4 unchanged); second ran: ~10 s/start, chunk files written |
 | 17 Nov 15:20 | 29456727-30 | M38 MS10a (Nice 100), MS10b, MS10u, MS10w (Nice 300): multistart stage-10 search in U, `swarm/M38/cluster/README.md`, 1e6 starts / 39000 s each, out/M38/<job>/ | normal or preemptable, 64, 24G, 11:30 | queued |
 | 17 Nov 15:58 | 29456728 | M38 MS10b cancelled before start (referee M38: same landscape as MS10a; to be replaced by a calibration job with planted zeros) | - | cancelled |
+| 17 Nov 16:02 | 29409938 | M25 AX at 32009 ((AX) part (i), 9 parameters, stage 10; old submission 16 cores / 128G, msolve timeout 17000 s) | preemptable, 16, 128G | **TIMEOUT** (rc 124 after 4:43 h, peak RSS 72 GB, degree 20, no answer): no decision |
+| 17 Nov 16:08 | 29460128 | M25 AX at 32009 resubmitted like the 65521 run (29399646): G=2, `-m 2000`, no msolve timeout | preemptable, 32, 380G, 24 h | queued |
