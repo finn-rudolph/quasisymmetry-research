@@ -1,10 +1,8 @@
 # M29 notes (the human-readable guide)
 
-**Status (16 Nov, ~21:00, Opus continuation):** revising DRAFT 1 into DRAFT 2 after `swarm/M30/review_1.md` and
-`swarm/ORCH/guide_factcheck.md`. Done so far: `worked_example.py` extended (transport identity L_B S = L_u Hess chi;
-invariant kernel dimensions at a = 0 equal those at a = 1, so (AX) has 48 unknowns / 40 equations at stage 10; Part D:
-explicit complex solution with non-Killing, nilpotent strain). Next: edit `guide.tex` (plan below), rebuild, sync
-"DRAFT 2 ready", return.
+**Status (16 Nov, ~21:40, Opus continuation):** guide.tex revised along the plan below (all sections and appendices
+edited); compiles cleanly (32 pages, no overfull boxes, no undefined references). Now: consistency pass (letters,
+lane names in running text, stale references), then the "DRAFT 2 ready" sync and return.
 
 **Revision plan (draft 2), by review item:** Thm 1 status -> [proved in outline] via (AX) (M25 Props 4, 5 are "in
 outline"), [proved] via (P_G),(U),(S); Thm 2 + right column + five statements -> second reading (Sec. 5.7); displayed
