@@ -1857,3 +1857,55 @@ qexp, slp, slp_verify, slp2singular, iib_cert, cmp_m27, cmp_self, check_dict, sl
 - Status: (AX)(ii-b) is exact over Q for all complex (h0, g0) with g0 (16 h0 + g0) != 0 at stage 9, on M27 Theorem A's
   footing (qexp cross-checked mod p; M25 in outline). On the line only s_1 = 0 is missing (CLAIM at stage 10; mod p
   already at stage 9 off <= 248 values of h0). (i) and (ii-a): slices only.
+
+## M36 (Claude, Fable; components of the axis-type stage-9 variety, general vacuum case), ended 17 Nov ~13:05
+
+Rerun here on a scratch worktree of HEAD (cores 6-9, ulimit -v 3 GB, all < 0.4 GB): `cert9.py` on both jets (PASSED; A:
+|G(z0)| <= 3.5e-60, ||I - Y DG(Z)|| <= 5.9e-7, |K - z0| <= 5.9e-47 < 1e-40; E: 1.4e-61, 1.7e-8, 1.7e-48; enclosures as in
+`runs/cert9_*.txt`), `v2_verify_jet.py` (equations <= 1.6e-59 / 2.2e-58), `v3_prop42_check.py` (levels 5-9 ALL OK),
+`e5_defect.py runs/s9_seed2.npz --idx 1 2 4 --steps 2` (9 points: rho_9 <= 1.1e-14, rho_10 = 4.7e-6..1.3e-3; 4.798e-5
+reproduced). Read in full: theorem.md, result.md, cert9.py, jetsys.py, v2, v3, e5; NOTES.md in part. Own exact checks over Q
+(FLINT fmpq_mpoly; no jetsys / jetlib / cert9; referee scratchpad `ind36.py`, `ind36c.py`): (A) the 62-digit centres as exact
+rationals: Def. 4.1 stage 9 <= 2.2e-58, [Phi]_(<=5) <= 2.3e-57; det(grad F, grad G, B)(0), -8T + 8 chi_012, -4(T + u12) agree to
+20 digits; S(0), second jet, Hess_perp psi (from grad psi = B x u; at E trace 2.15, det 1.0324) as stated. (B) guide Prop. 4.2
+at B0 = u0 = e_z, n = 3..9: rank A_n = #unknowns - (n + 5); S' = div b + d_z d - d_z lap and C' = Lap(d_z e + b_z) - 2 d_z^2 lap
+annihilate A_n and span coker A_n ((n - 2)^2); by u.grad F = B.grad(u.B - 1) + B.[u,B] and div[u,B] = u.grad div B - B.grad div u,
+S' = 0 and C' = [Phi]_(n-4) on the inhomogeneity of any stage-(n-1) jet. (C) cert9's own G, DG (source run to its float
+stage) at 4 random rational points (2 with entries ~30/7, 2 ~10^9/10^6): G = rows R_n of Def. 4.1 + the 56 coefficients of [Phi]_(<=5)
+(0 of 680 differ), DG.V = exact directional derivative, all 706 columns (0 differ); jetsys = Def. 4.1 on all 765 rows.
+Injected faults (a bilinear coefficient; a Phi-Jacobian column) are caught.
+
+- **Prop. 3 (a zero of the square system is a stage-9 jet): ACCEPTED.** The proof (theorem.md:62-69) is right: [Phi]_(n-4)
+  sees level n only through Lap(2 d_z^2 chi_n), killed by the Laplace rows, which cert9.py:54-60 forces into R_n; row
+  bases have exact rank over Z (cert9.py:61-63). Its input, Prop. 4.2 (X12), holds at this normal form for n <= 9 by (B)
+  above, so the theorem no longer leans on X12's general proof.
+- **Theorems 4 and 4' (real stage-9 jets A, E at an axis-type point, kappa = 1, W(0) != 0, u11 != 0, P != 0; E with
+  det Hess_perp psi > 0): ACCEPTED (computer-assisted, arb).** Krawczyk correctly implemented: interval Jacobian over the
+  whole box (cert9.py:216-222), float preconditioner converted exactly (l. 223), inclusion |mid| + rad < RAD decided in arb
+  (l. 236-238; arb rounds the box radius up, which only helps), real balls throughout; the 26 frozen coordinates are
+  400-bit balls around the decimals (harmless: the conclusion holds for each value in them). P, u11, W0, det are enclosed
+  over the box (l. 244-251); W0 = -8T + 8 chi_012 and the det formula hold at the zero because the level-2 equations
+  (chi_zz = u33 = 0, u22 = -u11) hold there (re-derived by hand). Cosmetic: theorem.md:97 quotes 8.8e-7 / 8.8e-47,
+  `runs/cert9_a.txt` has 4.2e-7 / 4.2e-47 and the rerun 5.9e-7 (Y depends on BLAS; all pass). theorem.md:112 and
+  result.md:17 say "positive definite", cert9.py:250-251 decides only det > 0; -T - u21 = 0.769 > 0 follows from the
+  printed enclosures, and ellipticity needs only definiteness. Consequence not drawn by the lane: since every stage-9 jet
+  satisfies G = 0 and conversely (Prop. 3), the stage-9 set in normal form is a smooth real 26-manifold near A and E
+  (graph over the frozen coordinates): C1's "smooth of dimension 26" is rigorous there. Each certified jet also fails
+  to extend as it stands: its [Phi]_6 has coefficients up to 461 (A), 2.2e5 (E) at the centre (its 6-jet is C4's question).
+- **Lemma 1 (6-jet fixed: stage-L equations, L <= 12, linear in levels 7..L): ACCEPTED.** Equations are bilinear with level
+  sum n + 1 (jetsys.py:11, matches Def. 4.1 by (C)); two factors of level >= m sit at level >= 2m - 1 > L. The fibre
+  dimension 23 in "Use (i)" (theorem.md:31) is numerical.
+- **C1-C8 (Y' a real 3-fold, image V' 3-dimensional of degree > 5, many sheets, 186 points not extending to stage 10,
+  stage-10 search empty, Y' meets {P = u11 = 0} in a curve, complex points, M37's slice): CLAIM** (float64; C4 reproduced
+  on 9 points). rho is exact linear algebra evaluated by float lstsq with rcond 1e-11 (e5_defect.py:37): a gap of 8 orders
+  to the stage-9 value, not a certificate. Sec. 2 count: heuristic, as labelled. Overstatement theorem.md:201-202 ("what
+  has to be excluded at stage 10 lives over the two 3-folds V_inv and V'"): components not found are not excluded (C7,
+  l. 184 says so), and over V_inv there are also non-invariant jets (C6), so it is more than (AX)(i) / job I10.
+- **Meaning.** (AXG'_L) is false for every 3 <= L <= 9 (truncating A or E keeps the second jet, W(0), S(0)), also when
+  restricted to second jets with det Hess_perp psi > 0. Theorem G stays a correct implication but can only be fed with
+  L >= 10; (AXG'_10) and (AXG_10) are open, with CLAIM-level evidence only (C4-C6). A stage-9 route to the elliptic-axis
+  theorem would need information along the axis (M37), not a pointwise statement. (AX) is untouched: A and E are not
+  half-turn invariant ((P, u11) != 0), (AX) concerns invariant jets; (AX)(i) stays as M31 left it (slices, CLAIM), plus
+  float evidence at 8 real invariant stage-9 jets (C6, CLAIM). M32's Remark 2 ((AXG') replacing (AX)) now needs L >= 10.
+- Status: the brief's question is answered at stage 9, rigorously (real jets with strain, W != 0, non-symmetric second
+  jet, elliptic ones included); clean certificate, independently reproduced. Stage 10 is numerical only.
