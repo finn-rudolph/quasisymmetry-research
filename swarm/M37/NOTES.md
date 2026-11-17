@@ -1,6 +1,6 @@
 # M37 NOTES
 
-**Status (17 Nov 11:20):** started 10:25. Reading done (guide 2.4, 4, 5, 6.5; M32 result/theorem/NOTES + referee; M28 Sec. 1;
+**Status (17 Nov 11:50):** started 10:25. Reading done (guide 2.4, 4, 5, 6.5; M32 result/theorem/NOTES + referee; M28 Sec. 1;
 M23 result/theorem; M20 result/theorem; M36 NOTES + tools). M36 has shown (numerically, 70 digits) that (AXG'_9) is FALSE
 over R (component Y'), so the target is L >= 10 and the structure of the exceptional sets. Nothing proved yet.
 
@@ -51,3 +51,13 @@ over R (component Y'), so the target is L >= 10 and the structure of the excepti
   float64) item 1 holds to round-off: D^k F, D^k W, D^k det Q = 0 for k = 1, 2, 3 (<= 1e-14); kappa' + kappa s1,
   x' + 2 s2 y, y' - 2 s1 y (z = x + i y) vanish with their first D-derivative (<= 2e-15); W = -4 kappa^2 (T - tau),
   det Q (computed from grad psi = B x u) = -(T-tau)(T+tau+2 s2) - (P+s1)^2. This jet is HYPERBOLIC (det Q = -0.0042).
+- 11:35 `a5_integrals.py` (Lemma C, item 2): on M36's real stage-9 jet the (F,G)-derivatives of H = B.grad G and W
+  on the axis, W_F, W_G, H_F, H_FF, H_FG, H_GG (computed by decomposing grad W, grad H in (grad F, grad G)), are constant
+  along the axis (D, D^2 <= 4e-13), H_G = 0, H_F = -det Hess_perp psi, harmonicity -G W_F + W H_G - H W_G = 0 (5e-14).
+- 11:50 `a4_tr.py` (generalised (TR) at second-jet level, `runs/a4_tr_seed2.txt`): at all 16 real jets of Y' in M36's
+  s9_seed2.npz the velocity v = D~(second jet) (from the 3-jet) is NOT in pi_2(ker J) = T_q V': relative distance
+  0.11 .. 0.98 (noise 1e-8). Reading: over each (c, z) (c = dilation-invariant constant, z in H^2) Y' has finitely
+  many velocities z', i.e. Y' is a multivalued VECTOR FIELD on H^2 depending on c; the three velocity components fixed
+  by the axis lemma single out the tangent vector of V' along its integral curve, and the jet's own (D~s1, D~s2)
+  differs from it by O(1) ("acceleration defect"). So none of the 16 extends to stage 10 (agrees with M36's rho_10,
+  by an independent and scale-free criterion that uses stage-9 data only).
