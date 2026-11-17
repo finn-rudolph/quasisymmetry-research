@@ -1,0 +1,45 @@
+# M37 NOTES
+
+**Status (17 Nov 11:00):** started 10:25. Reading done (guide 2.4, 4, 5, 6.5; M32 result/theorem/NOTES + referee; M28 Sec. 1;
+M23 result/theorem; M20 result/theorem; M36 NOTES + tools). M36 has shown (numerically, 70 digits) that (AXG'_9) is FALSE
+over R (component Y'), so the target is L >= 10 and the structure of the exceptional sets. Nothing proved yet.
+
+## 0. First observations (to be written up in theorem.md; items marked (h) are hand derivations not yet machine-checked)
+
+1. (h) **Invariant form of the second jet at an axis point.** With M32's notation (kappa, tau, P, T, s1, s2; B0 = 1) put
+   z := (P + s1) + i (T - tau). Then grad F = 2 kappa n, grad G = -2 kappa [(P + s1) n + (T - tau) b], so z is the
+   conformal structure (point of the hyperbolic plane H^2) of the Euclidean metric of the normal plane in the invariant
+   chart (F, G) of the orbit space of u; W = -4 kappa^2 Im z and omega^2 := det Hess_perp psi are CONSTANT on an axis
+   (first integrals), and M32's axis lemma (b), (c), (e), (f) is exactly
+       z' = 2 i Im(z) (s1 + i s2)        (hyperbolic velocity of z = 2 x strain),   W' = 0,   (omega^2)' = 0.
+   So: second jet at an axis point = (W, omega^2; z, z') in R^2 x T H^2; moving along the axis = the tangent lift of a
+   curve in H^2 at fixed constants. Symmetric type = {Re z = 0, Im z' = 0} (z on the geodesic fixed by the half-turn,
+   velocity orthogonal to it): Cor. 4 of M32 is "a curve with velocity normal to a geodesic cannot stay on it".
+2. (h) The same holds at all orders: in the chart (f, G, chi) = (F - F0, G, chi) (regular at an axis point iff W != 0),
+   u = d_chi, B = G d_f + H(f,G) d_G + F d_chi, and the axis is the zero (0,0) of the planar field (G, H). All Taylor
+   coefficients of psi(f,G) (equivalently of H, W) at (0,0) are first integrals of the motion along the axis: n of them
+   in degree n (psi has no term f^(n-1) G).  W constant on every axis is the first of them.
+3. M36's real stage-9 samples (runs/samp_A.npz, 224 points): 100 pass |W0|, S, (P,u11) guards; of these 33 have
+   det Q > 0 (ELLIPTIC second jets; all of start 6), 67 hyperbolic. So Y' meets the elliptic region: restricting
+   (AXG'_9) to elliptic second jets does not save it.  (`a1_invariants.py`, `a2_look.py`)
+4. (h) **Special points on a closed axis.** Theorem G needs S = 0 on a CLOSED axis. If S is not identically 0, the
+   maximum of |S|^2 (times any positive weight) is attained at a point with S != 0 and D|S|^2 = 0 (D = d/dl along the
+   axis, a polynomial condition on the 3-jet). So Theorem G holds with the weaker pointwise hypothesis
+   (A*_L): no real stage-L axis-type jet with W != 0, S != 0 AND D(|S|^2/kappa^2) = 0.
+   Variant: if S != 0 everywhere on the closed axis, the direction of z' takes every value, so there are axis points
+   with s2 = 0, s1 != 0 (never of symmetric type): a 4-parameter statement.
+
+## 1. Plan
+
+- R1: machine-check item 1 (and the level-3 constants of item 2) on M36's real jets; implement D (re-centring along
+  the axis with re-normalisation) on M36's coefficient layout.
+- R2: theorem.md: Lemma H (item 1), Lemma C (item 2), Theorem G* (item 4).
+- R3: generalised (TR) on Y': is D(second jet) tangent to the image V'? (necessary for stage 10); sign of D|S|^2 on Y'.
+- R4: the intrinsic chart as an exact engine (constants explicit); count of free functions per normal order
+  (n+2 functions, 2n+1 ODE conditions at order n: reproduces P2's balance +1, -1, -4, -8).
+
+## 2. Dead ends / cautions
+
+- Direction 1 as literally stated (no invariant proper subvariety of second-jet space) cannot work by dimension: a
+  3-fold in the 5-space whose tangent spaces project onto the three known velocity components is unobstructed. The
+  obstruction must use the full velocity (ds1/dl, ds2/dl are functions of the level-3 coordinates of the jet).
