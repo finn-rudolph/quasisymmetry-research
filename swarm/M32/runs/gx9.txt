@@ -1,0 +1,7 @@
+[-1 -2 4 p=13] MODEL: 65 variables (63 kernel coordinates + ['Pp', 'q11']), 56 equations (28 even, 28 odd), max degree 8
+gx7s_m1_m2_4_p13: invariant system reduced to 5 equations in 5 even unknowns ['e3_1', 'e3_2', 'e3_3', 'e4_2', 'e4_4'] (terms [37, 174, 127, 83, 61])
+F_13-rational invariant stage-9 jets: 0 [] (1.3s)
+[-1 -2 4 p=23] MODEL: 65 variables (63 kernel coordinates + ['Pp', 'q11']), 56 equations (28 even, 28 odd), max degree 8
+gx7s_m1_m2_4_p23: invariant system reduced to 5 equations in 5 even unknowns ['e3_1', 'e3_2', 'e3_3', 'e4_2', 'e4_4'] (terms [87, 178, 127, 62, 90])
+F_23-rational invariant stage-9 jets: 0 [] (37.1s)
+[-1 -2 4 p=29] MODEL: 65 variables (63 kernel coordinates + ['Pp', 'q11']), 56 equations (28 even, 28 odd), max degree 8

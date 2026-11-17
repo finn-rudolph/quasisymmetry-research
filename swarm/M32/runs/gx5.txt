@@ -10,3 +10,17 @@ jet (1,2,1,3,-1) stage 9 p=23: left: 11 equations in 9 variables ['c4_3', 'c4_6'
 core_axis_1_2_1_3_m1_p23_A63_red9.ms mod 23, fixed (c3_7, c3_6): 529 specialisations, 0 trivially unit, 529 unit by msolve, 0 NON-UNIT [], 0 timeouts []
 jet (1,2,1,3,-1) stage 9 p=29: left: 11 equations in 9 variables ['c4_3', 'c4_6', 'c4_8', 'c3_1', 'c3_3', 'c3_4', 'c3_5', 'c3_6', 'c3_7'] (2.8s)
 core_axis_1_2_1_3_m1_p29_A63_red9.ms mod 29, fixed (c3_7, c3_6): 841 specialisations, 0 trivially unit, 841 unit by msolve, 0 NON-UNIT [], 0 timeouts []
+jet (1,2,1,3,-1) stage 9 p=31: left: 11 equations in 9 variables ['c4_3', 'c4_6', 'c4_8', 'c3_1', 'c3_3', 'c3_4', 'c3_5', 'c3_6', 'c3_7'] (2.6s)
+core_axis_1_2_1_3_m1_p31_A63_red9.ms mod 31, fixed (c3_7, c3_6): 961 specialisations, 0 trivially unit, 961 unit by msolve, 0 NON-UNIT [], 0 timeouts []
+jet (1,2,1,3,-1) stage 9 p=37: left: 11 equations in 9 variables ['c4_3', 'c4_6', 'c4_8', 'c3_1', 'c3_3', 'c3_4', 'c3_5', 'c3_6', 'c3_7'] (2.2s)
+core_axis_1_2_1_3_m1_p37_A63_red9.ms mod 37, fixed (c3_7, c3_6): 1369 specialisations, 0 trivially unit, 1369 unit by msolve, 0 NON-UNIT [], 0 timeouts []
+jet (0,-1,0,-2,4) stage 9 p=11: left: 11 equations in 9 variables ['c4_3', 'c4_6', 'c4_7', 'c3_0', 'c3_3', 'c3_4', 'c3_5', 'c3_6', 'c3_7'] (1.4s)
+core_axis_0_m1_0_m2_4_p11_A63_red9.ms mod 11, fixed (c3_7, c3_6): 121 specialisations, 0 trivially unit, 121 unit by msolve, 0 NON-UNIT [], 0 timeouts []
+jet (0,-1,0,-2,4) stage 9 p=13: left: 11 equations in 9 variables ['c4_3', 'c4_6', 'c4_7', 'c3_0', 'c3_3', 'c3_4', 'c3_5', 'c3_6', 'c3_7'] (1.4s)
+core_axis_0_m1_0_m2_4_p13_A63_red9.ms mod 13, fixed (c3_7, c3_6): 169 specialisations, 0 trivially unit, 169 unit by msolve, 0 NON-UNIT [], 0 timeouts []
+jet (0,-1,0,-2,4) stage 9 p=17: left: 11 equations in 9 variables ['c4_3', 'c4_6', 'c4_7', 'c3_0', 'c3_3', 'c3_4', 'c3_5', 'c3_6', 'c3_7'] (1.3s)
+core_axis_0_m1_0_m2_4_p17_A63_red9.ms mod 17, fixed (c3_7, c3_6): 289 specialisations, 0 trivially unit, 288 unit by msolve, 1 NON-UNIT [(14, 0)], 0 timeouts []
+jet (0,-1,0,-2,4) stage 9 p=19: left: 11 equations in 9 variables ['c4_3', 'c4_6', 'c4_7', 'c3_0', 'c3_3', 'c3_4', 'c3_5', 'c3_6', 'c3_7'] (1.5s)
+core_axis_0_m1_0_m2_4_p19_A63_red9.ms mod 19, fixed (c3_7, c3_6): 361 specialisations, 0 trivially unit, 360 unit by msolve, 1 NON-UNIT [(16, 0)], 0 timeouts []
+jet (0,-1,0,-2,4) stage 9 p=23: left: 11 equations in 9 variables ['c4_3', 'c4_6', 'c4_7', 'c3_0', 'c3_3', 'c3_4', 'c3_5', 'c3_6', 'c3_7'] (1.1s)
+core_axis_0_m1_0_m2_4_p23_A63_red9.ms mod 23, fixed (c3_7, c3_6): 529 specialisations, 0 trivially unit, 529 unit by msolve, 0 NON-UNIT [], 0 timeouts []

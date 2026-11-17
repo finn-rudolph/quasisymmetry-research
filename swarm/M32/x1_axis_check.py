@@ -7,7 +7,8 @@ Part B (sympy, exact): the first-order near-axis forms (Landreman-Sengupta) sati
 Part C (exact mod p, M16's jet library vj.py): random GENERAL stage-4 jets at an axis-type point (u(0) = B(0) = e_z,
         grad F(0) = 2 e_x) with non-zero strain: the Frenet data of the field line through 0 (computed from chi alone)
         and the strain (computed from u) satisfy Lemma 2 (a)-(d):
-            d_b u_n = -tau,   s1 = -kappa',   (tau + s2)' = 2 (P s2 - T s1),   Hess_perp psi = [[-T-tau-2 s2, P+s1],[P+s1, T-tau]].
+            d_b u_n = -tau,   s1 = -kappa',   (tau + s2)' = 2 (P s2 - T s1),   Hess_perp psi = [[-T-tau-2 s2, P+s1],[P+s1, T-tau]],
+            (P + s1)' = -2 s2 (T - tau),   (T + s2)' = 2 (P s2 - tau s1).
 """
 import sys, os
 import numpy as np
@@ -168,7 +169,17 @@ for trial in range(6):
     gpsi = cross3(Bv, uu)
     Qm = [[d0(gpsi[i], j) for j in range(2)] for i in range(2)]
     Qf = [[(-Tv - tau0 - 2 * s2v) % p, (Pv + s1v) % p], [(Pv + s1v) % p, (Tv - tau0) % p]]
-    checks = dict(a=(tau0 == (-u12) % p), b=(kp == (-s1v) % p), c=(lhs_c == rhs_c), d=(Qm == Qf))
+    # (e), (f): P, T, s1 as functions along the field line (Frenet fields of the congruence), B0 = 1 on the axis
+    hs = [[R.d(Bv[i], j) for j in range(3)] for i in range(3)]
+    hn = [R.red(sum(mul(hs[i][j], n[j]) for j in range(3))) for i in range(3)]
+    Pf = R.red(-dot3(n, hn)); Tf = R.red(-dot3(b, hn))
+    Sn = [R.red(sum(mul(Sg[i][j], n[j]) for j in range(3))) for i in range(3)]
+    s1f = dot3(n, Sn)
+    assert val0(Pf) == Pv % p and val0(Tf) == Tv % p and val0(s1f) == s1v
+    lhs_e = val0(tgrad(t, R.red(Pf + s1f))); rhs_e = (-2 * s2v * (Tv - tau0)) % p
+    lhs_f = val0(tgrad(t, R.red(Tf + s2f))); rhs_f = 2 * (Pv * s2v - tau0 * s1v) % p
+    checks = dict(a=(tau0 == (-u12) % p), b=(kp == (-s1v) % p), c=(lhs_c == rhs_c), d=(Qm == Qf),
+                  e=(lhs_e == rhs_e), f=(lhs_f == rhs_f))
     ntest += 1
     nok += all(checks.values())
     print('Part C, jet %d: (P,T,u11,u12,u21) = %s, strain (s1,s2) = (%d, %d/2):' % (trial, (Pv, Tv, u11, u12, u21), u11, u12 + u21), checks)
