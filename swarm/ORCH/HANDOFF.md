@@ -17,9 +17,8 @@ The orchestrator's memory files (`qs-swarm-resume.md`, `cluster-access.md`) hold
 2. Cluster: `timeout 60 ssh -o BatchMode=yes engaging 'squeue --me'`. At 23:25 on 16 Nov the SSH master connection had
    lapsed ("Permission denied (publickey,keyboard-interactive)"): ask the user to run `ssh engaging true` in their own
    terminal (Duo) and wait. Then sweep everything that finished since the last JOBS.md row (16 Nov 22:37):
-   `sacct -S 2026-11-16T22:30 -X -n -o JobID,JobName%42,State,Elapsed,End | grep -v " K1-"`, log each outcome.
+   `sacct -S 2026-11-16T22:30 -X -n -o JobID,JobName%42,State,Elapsed,End`, log each outcome.
 3. Start the watcher (section 6) as a background task. No old watcher is running.
-4. Glance at K1 (section 7).
 
 ## 1. The role
 
@@ -50,7 +49,7 @@ orchestrator:
 - Codex lanes (`swarm/ORCH/codex_lane.sh`, `CODEX_MODEL=gpt-6-astra CODEX_EFFORT=ultra`) on the user's `codex` CLI.
 - "you have my permission to always push when necessary."
 - Cluster: the orchestrator may submit jobs and start agents there itself. AWS: the user offered $25k of AWS credits;
-  **AWS is an option in general** (see section 8 for when it is worth it). Ask the user before the first AWS spend.
+  **AWS is an option in general** (see section 5 for when it is worth it). Ask the user before the first AWS spend.
 - Commit trailer `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>` (your own model name).
 
 ## 3. Research state in five lines (details and statuses: the guide)
@@ -79,7 +78,7 @@ Rounds 5 and 6 ended 16 Nov: M26 (audit document), M27 (Lemma F, (AX)), M28 (The
 guide; drafts 2-3 on Opus), M30 (test reader). Roster: `swarm/README.md`. Cores: lanes use blocks of 4 of the 20;
 orchestrator reruns `taskset -c 16-19`; ~7 GB RAM free for lanes (cap 2-3 GB each).
 
-## 5. Cluster jobs (state at 16 Nov 22:37 cluster time = US Eastern; nothing checked since)
+## 5. Cluster jobs (state at 16 Nov 22:37 cluster time = US Eastern; swept 17 Nov 08:50, see JOBS.md)
 
 Maintenance reservation 17 Nov 00:00-21:00: nothing runs in it; every queued job starts after it.
 - Running at 22:37: only M27 AXP2 at 65521 (29363569; (AX) part (ii-a) with (h0, g0) free; 96G, 8.5 h limit, target
@@ -92,7 +91,7 @@ Maintenance reservation 17 Nov 00:00-21:00: nothing runs in it; every queued job
 - Queued, lower priority (Nice 1000; degenerate-axis statements): M24 (R*) phi and xxy, four and three parameters
   (29385702-03, 29386898, 29389544, 29422714-15; 380G, 30-36 h, `-m 2000`).
 - Queued since before: M22 parametric B (S), M25 G1 / G2 (P_G), Z1 / ZE / ZU / Z3b (S), U3 (U), M26 S0 J1 / J2 (S0),
-  X32 beta = 0, X33 L = 0, K1's two jobs. Many have 64-128G and will run out of memory like the (AX) runs did: when
+  X32 beta = 0, X33 L = 0. Many have 64-128G and will run out of memory like the (AX) runs did: when
   they fail, resubmit with 380G and `MSOLVE_EXTRA="-m 2000"` (msolve_job.sbatch) or `MS_EXTRA` (v2 drivers).
 - Not resubmitted on purpose: X29 generic-s line and a = 0 plane (24 h timeouts; superseded by (AX) / only for P_G).
 - When (AX) results arrive: if every part is `[1]` at both primes (AXP1 and M25's AX for part (i); AXP2 + AXP2h +
@@ -121,7 +120,8 @@ matrix sizes, memory per round) shows it would finish.
 
 Cluster facts:
 - Access: `ssh engaging` (ControlMaster, ControlPersist 24 h; a new login needs Duo, only the user can answer). Always
-  `ssh -o BatchMode=yes` with a `timeout`. From a login node, `ssh login009` reaches K1's node.
+  `ssh -o BatchMode=yes` with a `timeout`. `ssh engaging` lands on login009. During the monthly maintenance the
+  login may hang for a while; once it answers, slurm commands work (jobs wait for the end of the reservation).
 - Orchestrator checkout: `~/orcd/scratch/orch/mhd` (branch swarm; `git pull -q --ff-only origin swarm` before
   submitting); inputs `~/orcd/scratch/orch/in`, outputs `~/orcd/scratch/orch/out/<lane>/`. Run lane scripts from the
   repository root. Never edit a driver script that running jobs execute (bash reads scripts lazily): copy to a new name.
@@ -131,25 +131,21 @@ Cluster facts:
 - Partitions: mit_normal (96 cores / 386G / 12 h per user, not preempted), mit_preemptable (1024 cores / 4T per user,
   48 h, preempted jobs restart from scratch). Exclude node1305.
 - msolve: no parentheses; reduce coefficients mod p (>= 2^63 misread); char-0 mode is evidence, not a certificate;
-  never under `ulimit -v`; `-m <pairs>` caps the pairs per F4 matrix (same basis, less memory per round). Unit mod p at
-  two primes = CLAIM; a verified Q identity or a proof = ACCEPTED.
+  never under `ulimit -v`; `-m <pairs>` caps the pairs per F4 matrix (same basis, less memory per round; a `[1]` with
+  `-m` is as sound as without, checked in msolve's source). Without a cap, exact runs were OOM-killed at 380G in
+  the symbolic preprocessing of the first round of a new degree (often >90% of all pairs at once, mostly on one core).
+  `-l 44` (probabilistic linear algebra) is silently replaced by `-l 2` for p < 2^15 (32003, 32009); a `[1]` from
+  `-l 44` at p in (2^15, 2^16) is sound, a non-unit output is not. Unit mod p at two primes = CLAIM; a verified Q
+  identity or a proof = ACCEPTED.
 
 ## 6. Watcher
 
 `swarm/ORCH/watch_cluster_local.sh` (from the repo root, Bash `run_in_background`): exits when one of the
-orchestrator's (non-K1) jobs leaves the queue or a new ASK appears on the bulletin. On every wake: read its output,
+orchestrator's jobs leaves the queue or a new ASK appears on the bulletin. On every wake: read its output,
 inspect the job outputs, log the outcome in JOBS.md, post decisive results, update guide / report / referee notes when
 something is decided, restart the watcher. It silently retries while SSH is down.
 
-## 7. K1 (ended 17 Nov)
-
-The user ended the cluster lane K1 on 17 Nov ~08:45 and handed control to the orchestrator: its Claude Code process on
-the login node was stopped, its four queued jobs cancelled (JOBS.md, 17 Nov 08:45). Its notes, inputs (X13's full2
-models, M21's A63 / M33 cores) and F4 traces stay on branch cluster-K1 (`swarm/K1/NOTES.md`): every exact run without a
-pair cap was OOM-killed at 380G in the first round of a new degree; `-m` (pairs per round) is sound for `[1]`; `-l 44`
-needs p in (2^15, 2^16). Note: `ssh engaging` now lands on login009 itself; no tmux session is running there.
-
-## 8. Open directions and how to attack the finite systems
+## 7. Open directions and how to attack the finite systems
 
 The guide's Section 7 is the canonical list of open questions (each with what is known, why the method stops, and
 the smallest next step). The orchestrator's view on top of it:
@@ -180,9 +176,9 @@ X36's conditional statement to one pointwise statement); (5) the general case: t
 of 3-jets reaching stage 9; a uniqueness argument for the linear strain equation that must use ~10 derivatives and
 reality; curves that exist without symmetry, where M28 found the obvious ones lead back to the same algebra).
 
-## 9. Pending orchestrator tasks
+## 8. Pending orchestrator tasks
 
-- Sweep and log the cluster (section 0); act on (AX) results (section 5).
-- After the (AX) runs (or now, if the user wants): propose the structural lanes of section 8 (Fable, effort max).
+- After maintenance (17 Nov 21:00): watch the (AX) jobs start; act on (AX) results (section 5).
+- Referee round-7 lanes as they end; then launch M36 (algebraic geometry, section 4) within the 4-lane cap.
 - Workstation-only, not the orchestrator's: modified run outputs in `swarm/M18`, `swarm/M5`, `swarm/M7`, `swarm/X3` and
   the untracked `swarm/ORCH/lead1/` predate these sessions. Leave them.
