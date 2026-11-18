@@ -1,11 +1,15 @@
 #!/usr/bin/env bash
-# Helper for the agent swarm (protocol: swarm/README.md).
+# Helper for the agent swarm (rules: rules/COMMON.md, rules/LANE.md). The bulletin and the job log are those of the
+# current round: rounds/$(cat rounds/CURRENT)/BULLETIN.md and .../JOBS.md.
 #
-#   swarm/sw sync   <ID> <TAG> "<one line, <=400 chars>"   post to the bulletin, commit swarm/<ID>/, show others' news
+#   swarm/sw sync   <ID> <TAG> "<one line, <=300 chars>"   post to the bulletin, commit swarm/<ID>/, show others' news
 #   swarm/sw read   <ID>                                   show bulletin lines from other agents since your last read
 #   swarm/sw post   <ID> <TAG> "<one line>"                bulletin line only (no commit)
 #   swarm/sw commit <ID> "<message>"                       commit swarm/<ID>/ only (no bulletin line)
-#   swarm/sw run    <ID> script.py [args] | -c "code"      run the project Python on your cores (2, or 4 for L1-L5, M1-M20, X1-X16), 3 GB, 15 min
+#   swarm/sw run    <ID> script.py [args] | -c "code"      run the project Python on your core block, 3 GB, 15 min
+#   swarm/sw ask    <ID> <request> "<one line>"            register cluster request <request> (section of
+#                                                          swarm/<ID>/cluster/README.md): REQ row in JOBS.md + ASK line
+#   swarm/sw jobs   <ID>                                   show the JOBS.md rows of your requests
 #   swarm/sw status                                        one line per agent
 #
 # TAG is one of: FOUND CLAIM DEAD LEMMA ASK INFO TOOL
@@ -13,7 +17,10 @@
 set -u
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT" || exit 1
-BUL=swarm/BULLETIN.md
+ROUND=$(cat rounds/CURRENT 2>/dev/null) || ROUND=""
+[ -n "$ROUND" ] && [ -d "rounds/$ROUND" ] || { echo "sw: rounds/CURRENT missing or invalid" >&2; exit 2; }
+BUL=rounds/$ROUND/BULLETIN.md
+JOBS=rounds/$ROUND/JOBS.md
 STATE=swarm/.state
 LOCK="$ROOT/.git/swarm.lock"
 AGENTS="C1 C2 C3 C4 C5 C6 C7 C8 P1 P2 L1 L2 L3 L4 L5 M1 M2 M3 M4 M5 M6 M7 M8 M9 M10 M11 M12 M13 M14 M15 M16 M17 M18 M19 M20 M21 M22 M23 M24 M25 M26 M27 M28 M29 M30 M31 M32 M34 M35 M36 M37 M38 M39 M40 X1 X2 X3 X4 X5 X6 X7 X8 X9 X10 X11 X12 X13 X14 X15 X16 X17 X18 X19 X20 X21 X22 X23 X24 X25 X26 X27 X28 X29 X30 X31 X32 X33 X34 X35 X36 X37 X38 X39 X40"
@@ -28,9 +35,11 @@ trailer() { case $1 in X*) echo "Co-Authored-By: Codex <noreply@openai.com>" ;; 
 
 need_id() {
   case " $AGENTS ORCH " in
-    *" ${1:-} "*) ;;
-    *) die "unknown agent id '${1:-}' (use one of: $AGENTS)" ;;
+    *" ${1:-} "*) return 0 ;;
   esac
+  # new lanes: any swarm/<ID>/MISSION.md with an ID like M41 or X37
+  if [[ "${1:-}" =~ ^[A-Z][0-9]+$ ]] && [ -f "swarm/$1/MISSION.md" ]; then return 0; fi
+  die "unknown agent id '${1:-}' (no swarm/${1:-}/MISSION.md)"
 }
 
 remind() {
@@ -50,15 +59,15 @@ do_post() {
   esac
   text=$(printf '%s' "$text" | tr '\n\t' '  ')
   [ -n "$text" ] || text="(empty)"
-  if [ "${#text}" -gt 400 ]; then
-    echo "[sw] bulletin text was ${#text} chars; cut to 400. Keep bulletin lines short, details go in NOTES.md."
-    text="${text:0:390} [cut]"
+  if [ "${#text}" -gt 300 ]; then
+    echo "[sw] bulletin text was ${#text} chars; cut to 300. The tail is LOST: put details in a file and post a pointer."
+    text="${text:0:290} [cut]"
   fi
   ( flock 9; printf '%s | %s | %s | %s\n' "$(date '+%m-%d %H:%M')" "$id" "$tag" "$text" >> "$BUL" ) 9>"$LOCK"
 }
 
 do_read() {
-  local id=$1 f="$STATE/$1.cursor" cur total
+  local id=$1 f="$STATE/$1.$ROUND.cursor" cur total
   total=$(wc -l < "$BUL")
   if [ -f "$f" ]; then
     cur=$(cat "$f")
@@ -79,14 +88,14 @@ do_commit() {
   [ -d "$dir" ] || die "no directory $dir"
   (
     flock 9
-    git add -A -- "$dir" "$BUL" 2>&1 | grep -v '^warning: '
+    git add -A -- "$dir" "$BUL" "$JOBS" 2>&1 | grep -v '^warning: '
     while IFS= read -r -d '' big; do
       git reset -q -- "$big"
       echo "[sw] NOT committed (larger than 2 MB): $big"
     done < <(find "$dir" -type f -size +2M -print0)
-    if git diff --cached --quiet -- "$dir" "$BUL"; then
+    if git diff --cached --quiet -- "$dir" "$BUL" "$JOBS"; then
       echo "[sw] nothing new to commit"
-    elif git commit -q -m "[$id] $msg" -m "$(trailer "$id")" -- "$dir" "$BUL"; then
+    elif git commit -q -m "[$id] $msg" -m "$(trailer "$id")" -- "$dir" "$BUL" "$JOBS"; then
       echo "[sw] committed $(git rev-parse --short HEAD): [$id] $msg"
     else
       echo "[sw] COMMIT FAILED. Your files are still on disk; keep working and say so in your next sync."
@@ -99,6 +108,8 @@ do_run() {
   local id=$1 n cores avail mem t rc
   shift
   [ $# -ge 1 ] || die "usage: swarm/sw run <ID> script.py [args]   (or: -c 'code')"
+  # round 8 on: the orchestrator writes the core block into swarm/.state/<ID>.cores
+  if [ -f "$STATE/$id.cores" ]; then cores=$(cat "$STATE/$id.cores"); else
   case $id in
     # second round (leads 1-5): four cores each, 0-19
     L1) cores=0-3 ;; L2) cores=4-7 ;; L3) cores=8-11 ;; L4) cores=12-15 ;; L5) cores=16-19 ;;
@@ -125,6 +136,7 @@ do_run() {
       n=$(( (2 * n) % $(nproc) ))
       cores="$n,$(( (n + 1) % $(nproc) ))" ;;
   esac
+  fi
   case $cores in *-*) nth=$(( ${cores#*-} - ${cores%-*} + 1 )) ;; *) nth=2 ;; esac
   py="$ROOT/.venv/bin/python"
   [ "${SW_VENV:-}" = desc ] && py="$ROOT/.venv-desc/bin/python"
@@ -139,12 +151,28 @@ do_run() {
   ulimit -v $((mem * 1024 * 1024))
   export OMP_NUM_THREADS=$nth OPENBLAS_NUM_THREADS=$nth MKL_NUM_THREADS=$nth NUMEXPR_NUM_THREADS=$nth
   export JAX_PLATFORMS=cpu PYTHONDONTWRITEBYTECODE=1 MPLBACKEND=Agg
-  export PYTHONPATH="$ROOT/src:$ROOT/swarm/$id${PYTHONPATH:+:$PYTHONPATH}"
+  export PYTHONPATH="$ROOT/swarm/$id:$ROOT:$ROOT/src${PYTHONPATH:+:$PYTHONPATH}"
   taskset -c "$cores" timeout "$t" "$py" "$@"
   rc=$?
   [ "$rc" -ne 124 ] || echo "[sw] stopped after ${t}s (prefix the command with SW_TIMEOUT=<seconds> for a longer limit)"
   remind "$id"
   return $rc
+}
+
+do_ask() {
+  local id=$1 req=$2 text=$3 readme="swarm/$1/cluster/README.md"
+  [[ "$req" =~ ^[A-Za-z0-9_.-]+$ ]] || die "request name: letters, digits, _ . - only"
+  [ -f "$readme" ] || die "write the request first into $readme (section '$req': commands, resources, expected answer)"
+  grep -q -- "$req" "$readme" || echo "[sw] warning: '$req' does not occur in $readme; the orchestrator needs the section there"
+  text=$(printf '%s' "$text" | tr '\n\t|' '  /' | cut -c1-250)
+  ( flock 9; printf '| %s | %s/%s | REQ | - | %s (%s) |\n' "$(date '+%m-%d %H:%M')" "$id" "$req" "$text" "$readme" >> "$JOBS" ) 9>"$LOCK"
+  do_post "$id" ASK "cluster request $id/$req: $text (details $readme; $JOBS)"
+  do_commit "$id" "ASK: cluster request $req"
+}
+
+do_jobs() {
+  local id=$1
+  grep -F "| $id/" "$JOBS" || echo "(no rows for $id in $JOBS)"
 }
 
 do_status() {
@@ -181,6 +209,12 @@ case $cmd in
   run)
     [ $# -ge 1 ] || die "usage: swarm/sw run <ID> script.py [args]"
     need_id "$1"; do_run "$@" ;;
+  ask)
+    [ $# -eq 3 ] || die "usage: swarm/sw ask <ID> <request> \"<one line>\""
+    need_id "$1"; do_ask "$1" "$2" "$3" ;;
+  jobs)
+    [ $# -eq 1 ] || die "usage: swarm/sw jobs <ID>"
+    need_id "$1"; do_jobs "$1" ;;
   status) do_status ;;
-  *) sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//' ;;
+  *) sed -n '2,16p' "$0" | sed 's/^# \{0,1\}//' ;;
 esac

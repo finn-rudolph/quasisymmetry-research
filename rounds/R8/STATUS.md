@@ -1,0 +1,60 @@
+Last updated 2026-11-18 10:16 by the orchestrator (Claude Opus 5.5)
+
+# STATUS (round 8): what is proved, claimed, open
+
+Terse, for agents. Carried forward from round 7 (sources: `reports/guide.tex` of 16 Nov, `swarm/ORCH/referee_round3.md`,
+`rounds/R1-R7/JOBS.md`, lane `result.md` / `REVIEW.md`). Words as in `rules/COMMON.md` (evidence levels) and the
+guide's glossary (`reports/guide.tex`, App. A). "mod p" = unit ideal at 65521 and 32003/32009 unless said otherwise.
+No proof here has been read by a human.
+
+## Goal
+
+`PROBLEM_STATEMENT.md`. Neither a solution nor a nonexistence proof is known.
+
+## Main implications (proved = refereed ACCEPTED or accepted in outline)
+
+| Statement | Hypotheses -> conclusion | Status | Source |
+|---|---|---|---|
+| Theorem 1 (elliptic axis) | vacuum, stellarator-symmetric, nested tori, elliptic axis, (AX) -> no QS field (witness Killing) | implication proved in outline (M25 line ODEs in outline) | M27 `theorem.md` Lemma F + Thm A; M26 |
+| Theorem B (degenerate axis) | vacuum, stell.-sym., degenerate axis, (P_G)+(U)+(S)+(S0)+(R*) -> no QS field | implication ACCEPTED | M26 `stellarator_vacuum.tex` |
+| Theorem A0 (W simple zero on the line at the crossing) | (AX0) -> as Theorem B in that case; orders M <= 5 with h(x0) != 0: (AX0_M) | proved in outline | M34 `theorem.md`; referee_round3 M34 |
+| Theorem A_p (pressure) | stell.-sym. MHS, elliptic axis, (AX_p) -> axisymmetric | proved in outline (M35); not refereed yet | M35 `theorem.md` Sec. 7, `swarm/M35/REVIEW.md` (pending) |
+| Theorem G (general vacuum, elliptic axis) | (AXG'_L) at axis points -> Killing | reduction ACCEPTED in outline | M32 `theorem.md` |
+| Theorem G* (closed axes) | weaker pointwise hypothesis (A*_L) suffices | correct; fails at L <= 9 via the invariant family | M37 `result.md` |
+| Near-symmetry rigidity | QS fields near regular symmetric points (vacuum, MHS) are symmetric; global: Solov'ev family, generic tokamak-like equilibria | proved (refereed) | X15, X18, X25, X26 `theorem.md` |
+| Theorems Q, K2 | orbits on parallel planes / concentric spheres; orbits of trigonometric degree <= 2 -> axisymmetric | proved | M28 `theorem.md` |
+
+## Finite statements
+
+| Statement | Exact over Q | mod p / numerical | Missing |
+|---|---|---|---|
+| (AX)(ii-b) | all (h0, g0) with g0 (16 h0 + g0) != 0, stage 9 (M31, two checkers) | all (h0, g0), two primes | line 16 h0 + g0 = 0: s1 = 0. M31 LD: lift B verified (target D_B, degree 427, not a power of h0); orders C/D/E running (29530689-91) for a coprime second target |
+| (AX)(ii-a) | none | 21 slices; guard locus 8 h0 + g0 = 0 complete at both primes (AXP2b: nr2, nr3, ni2 `[1]`) | (h0, g0) symbolic (M27 AXP2: undecided after 24 h; 48 h reruns queued), guard loci h0 = 0 (AXP2h running), g0 = 0 |
+| (AX)(i) | one point (h, g, s) = (1, -2, 3/2) | 34 slices | (h0, g0, s0) symbolic (M25 AX, M27 AXP1: undecided after 24 h; 48 h reruns queued); guard loci h0 = 0 (AXh0), s0 = -2 h0 (AXm2h) running |
+| (AX0)(ii) simple zero | none | h symbolic, stage 10, two primes; h = 0 locally (stage 9 is NOT enough: 1554 exceptional h at 32003) | Q |
+| (AX0)(i) simple zero | one slice | slices only | (h, s) symbolic: msolve timeouts at stages 9 and 10 (11 h); needs a lighter formulation |
+| (AX0_2) double zero | none | (i) and (ii), h symbolic, stage 10, two primes, h != 0 | h = 0; Q |
+| (AX0_M), M = 3..5 | none | slices (M34) | parameters |
+| (AX_p) pressure | none | stage 11: (i) on 2 slices (one at both primes), (ii-a) on 1 slice at both primes; (ii-b) stage 10 on 4 lines through one slice (stage 9 fails at 16 isolated p0) | symbolic parameters; S1 slice jobs 29533621-33 queued; M35 requests S2, S3 not submitted |
+| (P_G), (U), (S), (S0), (R*) | (S) one second jet for all values of its parameter; (S0) 20 slices; (R*) 40 second jets | slices (guide Table 5) | free parameters; superseded by (AX0) where W has a zero of order <= 5 on the line |
+| (AXG'_9) | FALSE: real stage-9 axis-type jets with strain, W != 0 (exact certificate) | - | (M36) |
+| (AXG_10) | none | M32 G9c/G9d (fixed rational second jets) `[1]` at stage 9, but these miss M36's 3-fold Y' | M37 TS10e/TS10h/TS9e/BS10 queued (2-parameter slices meeting Y') |
+
+## Open questions (guide Sec. 7 numbering)
+
+- Q2 proof of (AX): see table; structural reason for (AX)(i) unknown (M32: mechanism (TR_9), lighter test det M).
+- Q3 crossing with W = 0: done as Theorem A0 for zeros of order <= 5 with h(x0) != 0; open: order >= 6, h(x0) = 0
+  with M >= 2, g == 0 on the line.
+- Q4 pressure: reduced to (AX_p) (M35); (AX_p) open with symbolic parameters.
+- Q5 general case far from symmetry: is there a real stage-10 jet with strain at a point of U? Open. Numerical
+  search (M38 + cluster MS10a: 142k runs) found none; coverage about 40 % of the basin mass; planted isolated zeros
+  with small basins (5 of 17) were never hit, so isolated zeros are not excluded. MS10u/w, CALb still running.
+- Q6 exceptional symmetric data (X22, X23, X26); Q7 finite trigonometric degree >= 3 (M28); Q8 near-axis closed
+  non-planar curves at third order (M23, X28, X30, X31); Q9 cases outside every theorem (degenerate axis with
+  u.B = 0, class (c) away from certified seeds, non-analytic fields, shells without axis).
+
+## Early constructions (rounds 1-3)
+
+Exact non-symmetric toroidal equilibria exist (refs: Landreman; Issan et al.; López vacuum field) but none tested is
+quasisymmetric; exact QS but not answers: a helical equilibrium (symmetric) and a sheared theta-pinch (isodynamic, open
+lines). Details: `reports/quasisymmetry.tex`, `KNOWLEDGE.md`.

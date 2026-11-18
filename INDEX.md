@@ -1,0 +1,42 @@
+Last updated 2026-11-18 10:16 by the orchestrator (Claude Opus 5.5)
+
+# Index
+
+Research project: an exact quasisymmetric MHD equilibrium, or a proof that none exists. Worked on by AI agents
+("lanes") coordinated by an orchestrator; branch `swarm`.
+
+## Start here
+
+| File | What | Who reads it |
+|---|---|---|
+| `PROBLEM_STATEMENT.md` | goal, equations, acceptance tests for a candidate, references in `refs/` | everyone |
+| `rules/COMMON.md` | rules for every agent: files, git, evidence levels, bulletin tags, standards, setup | everyone |
+| `rules/LANE.md` | lane protocol, cluster requests, msolve pitfalls | lanes |
+| `rules/REFEREE.md` | referee after a lane, prior-art check before a lane | referees, checkers |
+| `rules/ORCH.md` | orchestrator: role, the user's standing rules, life of a lane and of a round | orchestrator |
+| `rules/CLUSTER.md` | MIT Engaging: access, partitions, drivers, job log, watcher, when to spend more | orchestrator |
+| `rounds/CURRENT` | name of the active round (one at a time) | everyone |
+| `rounds/<round>/STATUS.md` | what is proved, claimed, open (terse; carried forward each round) | everyone |
+| `rounds/<round>/LANES.md` | the round's plan and lanes | everyone |
+| `rounds/<round>/BULLETIN.md` | the round's bulletin (via `swarm/sw`) | lanes, orchestrator |
+| `rounds/<round>/JOBS.md` | cluster requests and jobs of the round | lanes, orchestrator |
+| `KNOWLEDGE.md` | lessons across all rounds: failed approaches with scope, methods, pitfalls | everyone |
+| `swarm/ORCH/WORKING_MEM.md` | orchestrator's working state: running jobs, pending tasks | orchestrator |
+
+## Directories
+
+- `swarm/<ID>/`: one directory per lane, for good (C*, P*: round 1; L*: round 2; M*, X*: rounds 3-8; X* are Codex
+  lanes). Each has `MISSION.md` (brief), `NOTES.md` (memory), `result.md` (final), from round 8 `PRIOR_ART.md` and
+  `REVIEW.md`; cluster requests in `cluster/README.md`. `swarm/sw` is the lanes' tool (sync, post, read, commit, run,
+  ask, jobs, status).
+- `swarm/ORCH/`: orchestrator files. `cluster/` (job drivers), `watch_cluster_local.sh` (watcher), `codex_lane.sh`
+  (Codex lane launcher); archives: `referee_round2.md`, `referee_round3.md` (referee reports of rounds 2-7, one section
+  per lane, cluster addenda), `vacuum_U_background.md`, `guide_factcheck.md`, `screen*` (round-1 screens).
+- `rounds/R1-R7/`: archive of rounds 1-7 (`HISTORY.md` = roster and round sections of the old `swarm/README.md`;
+  `BULLETIN.md`; `JOBS.md` = cluster log of rounds 3-7).
+- `reports/`: `guide.tex` (the user's long human-readable account and introduction; updated only when the user asks),
+  `quasisymmetry.tex`, `quasisymmetric_search.tex` (reports of rounds 1-3, archives).
+- `refs/`: the papers (LaTeX sources); pointers in `PROBLEM_STATEMENT.md`.
+- `qslib/`: shared library (planned; small, essential, tested; `qslib/README.md`).
+- `src/`: legacy code of rounds 1-2 (acceptance-test tools `qsdiag.py`, `pjets.py` killing_defect; to move into
+  `qslib/`, then removed).

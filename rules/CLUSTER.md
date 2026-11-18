@@ -1,0 +1,59 @@
+Last updated 2026-11-18 10:16 by the orchestrator (Claude Opus 5.5)
+
+# Cluster rules (orchestrator only)
+
+Lanes request jobs as in `rules/LANE.md` (Cluster requests). This file is how the orchestrator runs them.
+
+## Access
+
+- MIT Engaging: `ssh engaging` (ControlMaster, ControlPersist 24 h; lands on a login node). A new login needs Duo,
+  which only the user can answer: when ssh says "Permission denied (publickey,keyboard-interactive)", ask the user to
+  run `! ssh engaging true`. Always `timeout 60 ssh -o BatchMode=yes engaging '...'`.
+- During the monthly maintenance the login may hang; slurm commands work once it answers; jobs wait for the end of
+  the reservation.
+- Orchestrator checkout: `~/orcd/scratch/orch/mhd` (branch `swarm`; `git pull -q --ff-only origin swarm` before
+  submitting). Inputs `~/orcd/scratch/orch/in/`, outputs `~/orcd/scratch/orch/out/<lane>/`. Conda env `qs`
+  (python-flint, sympy, numpy, scipy, Singular); msolve 0.11 builds in `~/opt` (picked per CPU by the drivers).
+- Strip user names and home paths (`sed -E 's#/home/[^ ]*#~#g; s#/orcd/scratch/orcd/[0-9]+/[a-z0-9]+#~/orcd/scratch#g'`)
+  from anything copied into the repository.
+
+## Partitions and limits
+
+- `mit_normal`: 96 cores / 386 GB / 12 h per user, never preempted.
+- `mit_preemptable`: 1024 cores / 4 TB per user, at most 48 h; a preempted job is requeued and restarts FROM SCRATCH
+  (msolve cannot checkpoint). Nodes up to about 1.5 TB. Exclude node1305.
+- A user may raise the time limit of a PENDING job (`scontrol update JobId=<id> TimeLimit=2-00:00:00`), not of a
+  running one. To continue after a likely timeout, queue a replacement with `--dependency=afternotok:<id>`.
+- Jobs that may be preempted must not repeat the same work on restart: drivers that sample use `SLURM_RESTART_COUNT`
+  (new seed, new output names; example `swarm/M38/search.py`, `swarm/M38/cluster/cal_job.sh`).
+
+## Submitting
+
+- Drivers in `swarm/ORCH/cluster/` (usage at the top of each): `msolve_job.sbatch <input.ms> <outdir> <tag>
+  [timeout_s]` (env `G=1|2`, `MSOLVE_EXTRA`), `shell_job.sbatch <lane> '<command line>'` (runs `bash -c "$*"`: pass the
+  whole command as ONE quoted string, quotes inside escaped), per-lane drivers (`m27_axp_job2.sh`, `axguard_job2.sh`,
+  `m34_ax0_job.sh`, `m35_axp_job.sh`, `m31_ld_order.sh`, ...; env `MS_EXTRA`, `MS_TIMEOUT`, `TARGETS`).
+- Never edit a driver that queued or running jobs execute (bash reads scripts lazily; git replaces files, which is
+  safe, but in-place edits are not): add a mode or copy to a new name.
+- Exact Gröbner runs: `msolve -g 2 -m 2000` (pair cap; without it exact runs were OOM-killed at 380 GB in the symbolic
+  preprocessing of a new degree). Heavy (AX)-type runs: 32 cores, 380 GB, 24-48 h on `mit_preemptable`.
+- After submitting: an `SUB` row in `rounds/<current>/JOBS.md` (request, job IDs, resources) and, for a lane, a
+  bulletin line with the IDs. When a job ends: read its output on the cluster, add an `OUT` row (outcome, time, peak
+  memory), post decisive results (`CLAIM` with evidence level), update `STATUS.md` / `REVIEW.md` addenda, resume a
+  paused lane.
+- Rows of `JOBS.md`: `| time | request | event | job IDs | details |`, events `REQ` (lane, via `swarm/sw ask`),
+  `SUB`, `OUT`, `NOTE`. Append only; never edit earlier rows. Jobs of earlier rounds are logged in the current round's
+  `JOBS.md` when they report.
+
+## Watcher
+
+`swarm/ORCH/watch_cluster_local.sh` (from the repository root, as a background task): exits when one of the
+orchestrator's jobs leaves the queue or a new `ASK` line appears on the current bulletin. On each wake: read its
+output, act, restart it. It retries silently while ssh is down.
+
+## When to spend more (agreed with the user, 16 Nov)
+
+1. Let the 380 GB runs go. 2. Move what fails there to the 1.5 TB nodes or to 48 h limits. 3. AWS only for a run
+whose F4 log (degree reached, matrix sizes, memory per round) shows it would finish; machines with several TB cost
+roughly $10-30 per hour; ask the user before the first spend. Gröbner runs fail unpredictably (matrices grew about
+threefold per degree in failed runs).

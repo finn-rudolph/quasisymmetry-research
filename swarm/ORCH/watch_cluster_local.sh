@@ -3,7 +3,7 @@
 # see swarm/ORCH/HANDOFF.md). Run it from the repository root as a background task; restart it after every wake-up.
 # Exit (and print) when one of the orchestrator's cluster jobs leaves the queue (ignoring generators/exports that
 # COMPLETED normally), or when a new ASK line appears on the bulletin.
-B=swarm/BULLETIN.md   # run from the repository root
+B=rounds/$(cat rounds/CURRENT)/BULLETIN.md   # current round; run from the repository root
 q() { timeout 90 ssh -o BatchMode=yes engaging 'squeue --me -h -o "%i %j %T"' 2>/dev/null | grep -v " K1-" | sort; }
 nask=$(grep -c '| ASK |' $B)
 prev=$(q)

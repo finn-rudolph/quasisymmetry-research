@@ -1,7 +1,10 @@
-# Search brief: an exact quasisymmetric MHD equilibrium
+Last updated 2026-11-18 10:16 by the orchestrator (Claude Opus 5.5)
 
-Instructions for a future (AI) search. Status on 2026-11-12: **no solution is known**, here or in the
-literature. Read `reports/quasisymmetry.tex` first; it is short and records what was tried and why it failed.
+# Problem statement: an exact quasisymmetric MHD equilibrium
+
+The fixed statement of the problem: goal, equations, acceptance tests, references. What is proved and what is open:
+`rounds/<current>/STATUS.md`; lessons from earlier attempts: `KNOWLEDGE.md`; the long human-readable account:
+`reports/guide.tex`.
 
 ## Goal
 
@@ -51,7 +54,7 @@ following are equivalent to it and need no special coordinates:
 A candidate is a closed-form $\mathbf B$ and $\psi$, in Cartesian coordinates or through a coordinate map
 $\mathbf x(q)$ with $\mathbf B=\partial\mathbf x/\partial q_k$.
 
-- `src/qsdiag.py` gives $\nabla\cdot\mathbf B$, the force residual and the two-term, current and triple-product
+- `src/qsdiag.py` (to move into `qslib/`, then `src/` is removed) gives $\nabla\cdot\mathbf B$, the force residual and the two-term, current and triple-product
   residuals on a flux surface by automatic differentiation. Templates: `src/test_landreman_qs.py` (Cartesian
   field), `src/test_nfp_families_qs.py` (coordinate map), `src/test_vacuum_closed_line_qs.py` (vacuum, any
   choice of surfaces).
@@ -61,46 +64,6 @@ $\mathbf x(q)$ with $\mathbf B=\partial\mathbf x/\partial q_k$.
 - No Euclidean symmetry: `System.killing_defect` in `src/pjets.py` (zero iff a Killing field leaves the Taylor
   jet invariant).
 - The surfaces must be compact nested tori in $\mathbb R^3$, not a periodic cylinder or open tubes.
-
-## Already established (details and scripts in the report)
-
-- **Exact non-symmetric toroidal equilibria exist, but none tested is quasisymmetric:** both families of
-  `refs/analytic_3d_equilibrium.tex`, the three families of `refs/equilibria_arbitrary_field_periods.tex`
-  ($N=1..5$), and the vacuum field of `refs/vacuum_closed_line_field.tex` (for no choice of surfaces).
-  Not yet tested: `refs/equilibria_without_stellarator_symmetry.tex` and `refs/vacuum_nested_surfaces.tex`.
-- **Exact and quasisymmetric, but not an answer:** a helical equilibrium (Euclidean symmetry) and a
-  "sheared θ-pinch" (no symmetry, but isodynamic and with open field lines).
-- **Excluded ansatz classes:** see the list in the report (oscillator-type and central-force field lines,
-  affine $\mathbf u$, planar field lines along a curve, gluing symmetric pieces, the straight closed-line
-  family of Salat and Kaiser).
-- **Perturbing a symmetric solution does not work.** Numerically, to 9th order in Taylor jets, every
-  first-order quasisymmetric deformation of an axisymmetric or helical equilibrium is again Euclidean-symmetric;
-  the same holds for force-free and vacuum fields (to 8th order). This is evidence, not a proof. Near-axis expansions about
-  a regular axis are overdetermined at third order (Garren–Boozer).
-- **Exceptions to that rigidity**, neither usable so far: seeds with $\mathbf J\cdot\mathbf B=0$ (one extra
-  deformation, not periodic in the toroidal angle) and isodynamic seeds (many).
-
-## Directions not exhausted
-
-1. **A proof.** Derive the high-order compatibility condition of the one-system form (Cartan–Kuranishi
-   prolongation, proposed in the Perspectives of `refs/quasisymmetry_mathematics.tex`; `src/prigidity.py` is the
-   numerical version) and show that it forces a Killing $\mathbf u$, or find the branch where it does not.
-2. **Solutions far from any symmetric one.** The local search (`src/plong.py`) is inconclusive there. Try
-   coordinate-map ansätze with $\mathbf B=\partial\mathbf x/\partial\zeta$ and a finite Fourier content (how
-   the recent exact families were found: appendix of `refs/equilibria_arbitrary_field_periods.tex`) with the
-   parallel-current condition added.
-3. **Symmetry field first.** A non-Killing $\mathbf u$ must satisfy equations that do not involve
-   $\mathbf B$ (strain tensor with zero trace and determinant; `refs/admissible_quasisymmetries.tex`, which uses
-   a slightly stronger definition of quasisymmetry). Find such a $\mathbf u$ on a toroidal shell, then impose
-   force balance.
-4. **Fields vanishing on the axis, closed poloidal field lines** (`refs/grad_conjecture_counterexamples.tex`):
-   non-symmetric equilibria exist in abundance there and Garren–Boozer does not apply. Only the straight seeds
-   were checked (quasisymmetric only if helical, `src/salat_kaiser_check.py`). Related: zero parallel
-   current, $\mathbf B=g\nabla h$, in a toroidal shell.
-5. **$B$ constant along closed field lines** (Schief's reduction to an integrable system) was not pursued.
-
-Relaxations known to work, which are *not* solutions: anisotropic pressure, a small extra force
-(`refs/quasisymmetry_small_force.tex`), quasisymmetry without force balance, and numerical optimisation.
 
 ## References in `refs/`
 
@@ -123,15 +86,3 @@ Relaxations known to work, which are *not* solutions: anisotropic pressure, a sm
 Not available as source: Garren and Boozer, Phys. Fluids B 3, 2805 and 2822 (1991), the original near-axis
 argument; Palumbo, Nuovo Cimento B 53, 507 (1968), isodynamic equilibria; Salat and Kaiser, Phys. Plasmas 2,
 3777 (1995); Schief, J. Plasma Phys. 69, 465 (2003); Helander, Rep. Prog. Phys. 77, 087001 (2014), a review.
-
-## Working rules
-
-- Check the literature first. Six of the papers above appeared between September and November 2026, and
-  each new exact equilibrium can be tested for quasisymmetry in minutes.
-- Explore many directions before committing to one, and do not favour existing methods.
-- Code goes in `src/`; add what worked and what did not, with a one-line reason, to
-  `reports/quasisymmetry.tex`.
-- Environments are not in the repository. Recreate them with `uv venv .venv --python 3.12` and
-  `uv pip install --python .venv/bin/python numpy scipy sympy mpmath matplotlib jax`; only
-  `src/desc_baseline.py` needs a second one, `.venv-desc`, with `desc-opt`. Run scripts from the repository
-  root, for example `.venv/bin/python src/prigidity.py`.

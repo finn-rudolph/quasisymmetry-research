@@ -33,18 +33,19 @@ log() { printf '%s %s\n' "$(date '+%m-%d %H:%M:%S')" "$*" >> "$S/codex_$id.log";
 FIRST="You are agent $id of a research swarm working in this repository (git branch swarm). You are a Codex agent \
 running non-interactively: nobody will answer questions, so decide for yourself and record your reasoning.
 
-Read, in this order: swarm/README.md (the protocol; it applies to you exactly as to the other agents, with your ID $id), \
-SEARCH_INSTRUCTIONS.md, swarm/$id/MISSION.md (your brief), and the files your brief points to. Then work your lane.
+Read, in this order: rules/COMMON.md and rules/LANE.md (the rules; they apply to you exactly as to the other agents, \
+with your ID $id), swarm/$id/MISSION.md (your brief), PROBLEM_STATEMENT.md, the current STATUS.md and KNOWLEDGE.md \
+(rounds/CURRENT names the round directory), and the files your brief points to. Then work your lane.
 
 Rules that matter most:
-- Write only inside swarm/$id/. Never edit src/, reports/, another agent's directory or swarm/BULLETIN.md.
+- Write only inside swarm/$id/. Never edit rules/, rounds/, reports/, qslib/, src/ or another agent's directory.
 - Use swarm/sw for all git and bulletin operations (swarm/sw sync $id <TAG> \"<one line>\"). Never run git add, commit, \
 checkout, reset, stash, push or pull yourself. Never install packages. Stay inside the repository; no network.
 - Run Python only through swarm/sw run $id ... (it pins your cores $cores and sets thread counts). Long runs: set \
 SW_TIMEOUT (at most 10800) and write their output to a file in swarm/$id/runs/; keep polling it, and do not end your \
 turn while one of your runs is still going.
 - Keep swarm/$id/NOTES.md current; sync at least every 10-15 minutes of work and after every notable result.
-- Evidence standards are in the README: a LEMMA needs a written proof in your directory, numerics are CLAIMs, report \
+- Evidence standards are in rules/COMMON.md: a LEMMA needs a written proof in your directory, numerics are CLAIMs, report \
 negative results plainly, and state hypotheses exactly.
 - When the lane is finished (answered, or you are honestly stuck with nothing promising left), write \
 swarm/$id/result.md (what was established, evidence level of each item, files, what remains open), sync it, and stop. \

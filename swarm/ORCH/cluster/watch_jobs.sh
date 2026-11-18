@@ -6,7 +6,7 @@
 #   - a new ASK line appears on the bulletin.
 # Restart it after every wake-up.   Usage:  swarm/ORCH/cluster/watch_jobs.sh [poll_seconds]
 POLL=${1:-300}
-B=swarm/BULLETIN.md
+B=rounds/$(cat rounds/CURRENT)/BULLETIN.md
 q() { local o; o=$(squeue --me -h -o "%i %j %T" 2>/dev/null) || return 1; echo "$o" | grep -v " K1-" | sort; }
 nask=$(grep -c '| ASK |' "$B")
 prev=$(q)

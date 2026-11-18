@@ -1,0 +1,78 @@
+Last updated 2026-11-18 10:16 by the orchestrator (Claude Opus 5.5)
+
+# Rules for every agent (lanes, referees, checkers, orchestrator)
+
+Role-specific rules: `rules/LANE.md`, `rules/REFEREE.md`, `rules/ORCH.md`, `rules/CLUSTER.md`. File map: `INDEX.md`.
+
+## Files
+
+- Every maintained file starts with the line `Last updated <YYYY-MM-DD HH:MM> by <agent>` (workstation time; take it
+  from `date`). Update the line whenever you change the file. Exceptions: bulletins and job logs (every line carries
+  its own time).
+- Each fact lives in one place. When you move text, delete it where it was; refer to it by file and section.
+- Exactly one round is active; its name is in `rounds/CURRENT` (e.g. `R8`). Its directory holds `LANES.md` (the lanes
+  of the round), `STATUS.md` (what is proved, claimed and open), `BULLETIN.md` and `JOBS.md` (cluster requests and
+  jobs). Older rounds are archives.
+- Lanes live in `swarm/<ID>/` for good, whatever round they belong to.
+- Read before you start: `PROBLEM_STATEMENT.md`, the current `STATUS.md`, `KNOWLEDGE.md`.
+
+## Git
+
+- Lanes never run git themselves; `swarm/sw` commits for them. Referees and checkers do not commit; the orchestrator
+  does.
+- Never commit cluster user names, cluster home paths or e-mail addresses (strip them from logs first).
+- Commit trailer: `Co-Authored-By: <model> <noreply@anthropic.com>` (Codex lanes: `Co-Authored-By: Codex
+  <noreply@openai.com>`; `swarm/sw` adds it).
+- Nothing larger than 2 MB in git (`swarm/sw` refuses it); `*.log` and `*.out` are ignored.
+
+## Evidence levels (use these words)
+
+- **proved**: a complete written proof (or an exact certificate checked by a program) that a referee has read.
+  Referee grades: ACCEPTED, accepted in outline (argument right, details unchecked), CLAIM, rejected.
+- **exact**: a computation over Q or in exact arithmetic (certificate, rational identity, interval arithmetic).
+- **CLAIM**: anything not yet independently checked; in particular a unit ideal (`[1]`) modulo primes (two primes
+  is the minimum; one prime is weaker), a result on parameter slices, or a numerical result.
+- **numerical (to 1e-N)**: floating point; say the precision. Float64 cannot tell an exact zero from 1e-12.
+- **heuristic**: plausibility, counting, analogy.
+A statement on slices or sample points is never a statement for all parameters: isolated exceptional parameter values
+are invisible to random slices (`KNOWLEDGE.md`).
+
+## Bulletin
+
+`rounds/<current>/BULLETIN.md`, one line per post, written only through `swarm/sw` (lanes) or by the orchestrator:
+`MM-DD HH:MM | ID | TAG | text`, text at most 300 characters, self-contained (statement, evidence level, file).
+Details belong in files, not in the bulletin; a line that is cut loses its tail.
+Tags:
+- `FOUND`: a candidate that passes every acceptance test of `PROBLEM_STATEMENT.md`;
+- `CLAIM`: a result not yet checked independently;
+- `LEMMA`: a proved statement others can use, hypotheses included;
+- `DEAD`: an approach that failed, with the reason and its scope (a candidate entry for `KNOWLEDGE.md`);
+- `ASK`: a request (to the orchestrator: cluster jobs, see `rules/LANE.md`);
+- `INFO`: plan, pivot, literature; `TOOL`: a script others can reuse.
+
+## Standards
+
+- A `FOUND` needs all four conditions of `PROBLEM_STATEMENT.md` and a script that reproduces the check: residuals at
+  round-off on several surfaces, plus a symbolic identity or an `mpmath` check at 40 digits.
+- A `LEMMA` needs a complete written proof in the lane's directory.
+- A decisive claim (one that would change a line of `STATUS.md`: a `[1]` that settles part of a finite statement, an
+  exact certificate, a `FOUND`, a numerical "no solution" used as evidence) is cross-checked before the status changes:
+  by a second, independently written engine (at least on one slice or sample) or by the referee's re-derivation. A bug
+  in one engine must not decide a statement alone.
+- Report failures as plainly as successes. If a construction meets the letter of the conditions but is degenerate,
+  say which condition is strained.
+
+## Setup (workstation)
+
+- 20 cores, about 15 GB RAM in total, of which about 7 GB are free for lanes. Lanes get core blocks (written by the
+  orchestrator into `swarm/.state/<ID>.cores`) and 2-3 GB each; the orchestrator's own runs use `taskset -c 16-19`.
+- Python: `.venv` (numpy, scipy, sympy, mpmath, jax, matplotlib, python-flint), `.venv-desc` (DESC); not in git
+  (recreate with `uv venv .venv --python 3.12` and `uv pip install ...`). Installing packages is blocked for lanes.
+  Singular and msolve are installed. Run scripts from the repository root.
+- Shared code: `qslib/` (planned: small, essential, tested; `qslib/README.md`). `src/` is legacy (rounds 1-2) and will
+  be removed once its acceptance-test tools are in `qslib/`.
+- Models: Claude lanes run on Fable at maximum effort (Opus at maximum effort is the fallback); Codex lanes on
+  `gpt-6-astra` at effort `ultra` (`swarm/ORCH/codex_lane.sh`). Referees and prior-art checkers: Opus, effort xhigh,
+  fresh context.
+- Cluster (MIT Engaging): only the orchestrator uses it; lanes request jobs (`rules/LANE.md`). Details:
+  `rules/CLUSTER.md`.
