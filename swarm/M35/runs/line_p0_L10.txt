@@ -1,0 +1,7 @@
+   linear elimination: 28 -> 15 conditions; eliminated: s2 nr4 s3 ni4 nr5 s4 ni5 nr6 s5 ni6 nr7 s6 ni7
+   guards (parameter pivots, irreducible factors): p0 + 38223 ; p0 + 21842 ; p0 + 62793
+el10: stage 10, mode iib, vac 0, p 65521, (h0,g0,s0,p0,l0) = (1,6,0,sym,-1/3): 15 conditions (0 linear), 13 unknowns, max terms 2853, max degree 23  (223 s)
+   base ideal:   written el10_base.ms
+   target s1   in the radical?   written el10_s1.ms
+   target nr3  in the radical?   written el10_nr3.ms
+   target ni3  in the radical?   written el10_ni3.ms

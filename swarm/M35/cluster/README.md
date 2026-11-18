@@ -27,3 +27,21 @@ version of the `--guards` writer of `ax1.py` produced such monomials; it is fixe
 of the bulletin line "M35 PAUSED" or later); inputs generated earlier have the wrong second guard (h0 + p0 + l0 + g0)
 and would give a meaningless non-unit answer. The numeric-slice jobs AXP_i, AXP_iia use no guards and are not affected
 (all their monomials come from python-flint's printer, coefficient first; Rabinowitsch lines are `1-tau*<var>`).
+
+## Second batch (18 Nov): after the stage-11 results
+
+Results so far (JOBS.md 18 Nov 07:20): AXPi `[1]` at stage 11 on two slices; AXPiia: nr2, ni2 `[1]` at both primes, base
+basis {ni2, nr3, nr2}. Driver as before: `swarm/ORCH/cluster/m35_axp_job.sh <prime> <name> "<ax1.py args>" "<targets>" <out>`.
+New generator options (commit of the bulletin line "M35 second batch"): `--pelim 1` (elimination with pivots that are
+polynomials in the symbolic parameters; the pivots are printed as "guards" in gen.log and saturated in every .ms file),
+`--g0 line` (g0 := -16 h0 - 8 p0 - 8 l0, the exceptional line 16 hh + g0 = 0), `--plast 1`, `--symcheck 1`.
+**AXPiibS (29430057-58, stage 9, four symbolic parameters, no `--pelim`) should be cancelled: it cannot return `[1]`**
+(at stage 9 part (ii-b) fails at isolated parameter values on every line tested; result.md 4.2).
+
+### S1: more numeric slices at stage 11 (small: generator 20 min on 1 core, < 3 GB; msolve as stated)
+
+| Job | ax1.py args | Targets | Resources | Expected |
+|---|---|---|---|---|
+| AXPi2b | `--L 11 --mode i --h0=-1 --g0=-6 --s0=-2 --p0=2/3 --l0=1/5` at 32009 | base | 4 cores, 16G, 1 h (msolve ~1 min) | `[1]` (second prime of 29430056) |
+| AXPi3, AXPi4, AXPi5 | `--L 11 --mode i` with (h0,g0,s0,p0,l0) = (2,10,1/3,-1,3/2); (-1/2,4,3/2,1/2,1/2) [hh = 0]; (3/4,-16,-2,1/3,1/6) [16 hh + g0 = 0]; each at 65521 and 32009 | base | as above | `[1]` each. Non-unit on a special slice: rerun that slice with `--L 12`; post it. |
+| AXPiia2b, AXPiia3, AXPiia4 | `--L 11 --mode iia` with (h0,g0,p0,l0) = (-1,-6,2/3,1/5) at 32009; (-1/2,4,1/2,1/2) and (3/4,-16,1/3,1/6) at 65521 and 32009 | nr2 ni2 base | 32 cores, 128G, 4 h, `MS_EXTRA="-m 2000"` (first batch: 33 min - 1 h 22 min per target) | nr2 `[1]`, ni2 `[1]`; base basis {nr2, ni2, nr3} (please print the base answer) |

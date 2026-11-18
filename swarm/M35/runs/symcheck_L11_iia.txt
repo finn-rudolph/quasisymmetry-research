@@ -1,0 +1,6 @@
+   linear elimination: 44 -> 26 conditions; eliminated: s1 s2 nr4 s3 ni4 ni3 nr5 s4 ni5 nr6 s5 ni6 nr7 s6 ni7 nr8 s7 ni8
+   symcheck: eliminated deviations (s_n, nr_n, ni_n): 18, of which NOT zero on nr2 = ni2 = nr3 = 0: none; other eliminated unknowns: none; remaining conditions not vanishing there: 0 of 26
+sc11: stage 11, mode iia, vac 0, p 65521, (h0,g0,s0,p0,l0) = (1,6,0,1/2,-1/3): 26 conditions (0 linear), 15 unknowns, max terms 1322, max degree 14  (2481 s)
+   base ideal:   written sc11_base.ms
+   target nr2  in the radical?   written sc11_nr2.ms
+   target ni2  in the radical?   written sc11_ni2.ms

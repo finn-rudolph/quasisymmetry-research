@@ -241,5 +241,9 @@ primes; on the line 16 hh + g0 = 0 it needs stage 10, as in vacuum. Parts (i) an
 with pressure (the stage-10 system for (i) is square and non-unit: there are stage-10 jets with non-zero strain over the
 algebraic closure of F_p) and hold at STAGE 11 on the slices run on the cluster: (i) on two slices, (ii-a) on one, at
 65521 and 32009. So the evidence supports (AX_p) with L = 11, one stage above vacuum's (AX).
+On the slice (1, 6, 1/2, -1/3) the stage-11 ideal with s0 = 0 is the linear ideal of the Killing jets (result.md 4.1).
+Part (ii-b) with one parameter symbolic (result.md 4.2): at stage 9 it fails at isolated exceptional parameter values
+(16 on the p0-line; over the closure of F_p), at stage 10 it holds on the whole line off the guard points
+16 hh + g0 = 0, hh = 0, 32 hh + g0 = 0. So with pressure the natural stages are 10 for (ii-b) and 11 for (i), (ii-a).
 Remark (exact): under (H_1) (s^(x0) = 0, m_v''(x0) = 0) the level-1 condition alone gives (16 hh + g0) s^'(x0) = 0
 (table (iv) at j = 1, where Rem_E4 = O(X)); the rest of (ii-b) needs level 5.

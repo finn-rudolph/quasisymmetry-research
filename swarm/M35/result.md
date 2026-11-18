@@ -94,7 +94,29 @@ s0; part (ii-a) beyond one slice.
 
 ### 4.1 The stage-11 ideal with s0 = 0 on the slice (1, 6, 1/2, -1/3)
 
-SYMCHECK_TEXT
+`ax1.py --L 11 --mode iia --symcheck 1` (local, 41 min; `runs/symcheck_L11_iia.txt`): the linear elimination (numeric
+pivots only) removes exactly the 18 deviation unknowns s_1..s_7, nr_4..nr_8, ni_3..ni_8 and no other unknown; expressed
+through the remaining unknowns, all 18 vanish identically on nr_2 = ni_2 = nr_3 = 0, and so do the 26 remaining
+conditions. With the cluster's reduced basis {ni_2, nr_3, nr_2} of the base system: **over this slice the stage-11
+variety with s0 = 0 is exactly the set of Killing jets (all s_n, nr_n, ni_n = 0; a_n, p_n, l_n free), and the ideal is
+the linear ideal of the symmetric jets** (mod 65521): reduced, no other component, as M27 found in vacuum at (1, 6).
+
+### 4.2 Part (ii-b) on one-parameter lines (18 Nov; `ax1.py --pelim 1`: elimination with pivots that are polynomials in
+the symbolic parameter, recorded as guards and saturated; msolve mod 65521, locally)
+
+| Line through (h0, g0, p0, l0) = (1, 6, 1/2, -1/3) | Stage | Outcome |
+|---|---|---|
+| vacuum, (h0, g0) BOTH symbolic (control) | 9 | s_1, nr_3, ni_3 in the radical off the guards h0, g0, 16 h0 + g0 (2 s, 103 s, 91 s; <= 1.35 GB): M27's parametric (ii-b) reproduced by this engine |
+| p0 symbolic | 9 | s_1 in the radical; **nr_3, ni_3 NOT**: eliminating all unknowns (`--plast 1`, `msolve -e`) gives a shape-position basis with a univariate polynomial of degree 16 in p0: exactly 16 isolated exceptional values of p0 (over the algebraic closure of F_p), each with one non-symmetric stage-9 jet (s0 = 0, n_2 = 0, n_3 != 0; the profile tails p_1, l_1 take definite values) |
+| l0 symbolic | 9 | same pattern (s_1 in the radical; nr_3 not; basis of the same length 79) |
+| p0 symbolic | 10 | **s_1, nr_3, ni_3 all in the radical** (2 s, 70 s, 121 s; 0.86 GB): the 16 exceptional points do not survive stage 10. Guards on this line: p0 = -29/12, -5/3, -49/24, i.e. exactly 16 hh + g0 = 0, hh = 0, 32 hh + g0 = 0 (the leading coefficients c1, hh, c2 of the table of Lemma F_p) |
+LINES10_ROWS
+
+So with pressure part (ii-b) is a stage-9 statement only off a hypersurface of the parameter space (the profile tails
+p_1, l_1 are two unknowns more than in vacuum, where M31 finds isolated exceptional points only), and it holds at stage
+10 on the lines tested. The same phenomenon was found by M34 for vacuum (AX0)(ii) (1554 exceptional h at stage 9, none at
+stage 10). Whether the exceptional stage-9 parameter values are real is not known (mod p only); it does not matter for
+(AX_p), which asks for SOME stage.
 
 ## 5. What remains open, and suggested next steps
 
