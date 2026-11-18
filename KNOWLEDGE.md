@@ -1,4 +1,4 @@
-Last updated 2026-11-18 11:16 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-18 11:24 by the orchestrator (Claude Opus 5.5)
 
 # Knowledge base: lessons across all rounds
 
@@ -70,7 +70,8 @@ K1-K37: added 2026-11-18, extracted from rounds 1-7 by three agents and merged b
 ### K6. Lemma F: unique continuation at the crossing point
 - Lesson: Where the axis crosses a symmetry line the line ODEs have a regular singular point; its indicial analysis
   replaced statements on whole lines with many parameters by ONE pointwise statement with fewer parameters. The most
-  productive structural step of rounds 5-7; it carried over to zeros of W on the line and to pressure. When a statement
+  productive structural step of rounds 5-7; it carried over to zeros of W on the line and to pressure (same indicial
+  factors; the price with pressure is one stage: (AX_p) needs stage 11, M35 REVIEW). When a statement
   on a curve has too many parameters, look for such a point first.
 - Scope: stellarator-symmetric case only (needs the line and its parity). Not covered: zero order M >= 6, h(x0) = 0
   with M >= 2, g == 0 near x0; a statement for all M is impossible (helicoid fields, M34).
@@ -189,7 +190,8 @@ K1-K37: added 2026-11-18, extracted from rounds 1-7 by three agents and merged b
   pivots; pivots polynomial in one parameter only if recorded as guards and saturated. (2) Do not eliminate further
   into a dense core: few unknowns of high degree are worse than many of low degree. (3) Once a target is in the
   radical, append it as an equation before the next target (AXP2b: < 1 s instead of 6-10 h). (4) Before a
-  multi-parameter job, run one-parameter lines locally to find the stage and any exceptional values.
+  multi-parameter job, run one-parameter lines locally to find the stage and any exceptional values
+  (`swarm/M35/ax1.py --pelim 1`, eliminant via `--plast 1` and `msolve -e`; cross-check one root as a numeric slice).
 - Evidence: measured. Source: M27 `result.md` Sec. 4 (`ax9_post.py`); M31, M36 `result.md`; M35 `ax1.py --pelim 1`
 
 ### K20. Sampling cannot exclude extra components
@@ -288,6 +290,15 @@ K1-K37: added 2026-11-18, extracted from rounds 1-7 by three agents and merged b
   hangs multi-worker runs; `pkill -f <pattern>` kills the calling shell when the pattern is in its own command line
   (kill by PID); `from <other lane's module> import *` rebinds module-level paths; judge progress by CPU time.
 - Evidence: observed. Source: referee M32, M34; M27 `result.md` Sec. 4; M28, M35, M38 `NOTES.md`; M26 `result.md`
+
+### K38. A cheap second engine: Cartesian residuals of a normal-form engine
+- Lesson: An engine that solves for normal Taylor coefficients in gauge-covariant variables can be checked at any level
+  in seconds to minutes: rebuild polynomial fields from its coefficients, compute the PDE residuals in x, y, z and
+  compare with the engine's conditions and line quantities (strain, witness). This is the second engine a one-engine
+  `[1]` needs (`rules/COMMON.md`, Standards).
+- Scope: identity at random rational sample points, not symbolic; done for M35's engine through level 10.
+- Evidence: exact at sample points. Source: `swarm/M35/v3_cartesian.py`, `swarm/M35/review_checks/cart8.py`; added
+  2026-11-18 by the referee of M35
 
 ## C. Process
 

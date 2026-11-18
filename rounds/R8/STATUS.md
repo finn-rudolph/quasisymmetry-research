@@ -1,4 +1,4 @@
-Last updated 2026-11-18 10:16 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-18 11:24 by the orchestrator (Claude Opus 5.5)
 
 # STATUS (round 8): what is proved, claimed, open
 
@@ -18,7 +18,7 @@ No proof here has been read by a human.
 | Theorem 1 (elliptic axis) | vacuum, stellarator-symmetric, nested tori, elliptic axis, (AX) -> no QS field (witness Killing) | implication proved in outline (M25 line ODEs in outline) | M27 `theorem.md` Lemma F + Thm A; M26 |
 | Theorem B (degenerate axis) | vacuum, stell.-sym., degenerate axis, (P_G)+(U)+(S)+(S0)+(R*) -> no QS field | implication ACCEPTED | M26 `stellarator_vacuum.tex` |
 | Theorem A0 (W simple zero on the line at the crossing) | (AX0) -> as Theorem B in that case; orders M <= 5 with h(x0) != 0: (AX0_M) | proved in outline | M34 `theorem.md`; referee_round3 M34 |
-| Theorem A_p (pressure) | stell.-sym. MHS, elliptic axis, (AX_p) -> axisymmetric | proved in outline (M35); not refereed yet | M35 `theorem.md` Sec. 7, `swarm/M35/REVIEW.md` (pending) |
+| Theorem A_p (pressure) | stell.-sym. MHS with C(p) != 0, elliptic axis (definite transverse Hessian of p), (AX_p) -> axisymmetric | implication ACCEPTED (Lemma F_p ACCEPTED; pressure line system M35 Prop. 1 in outline; M26 pressure section in outline) | M35 `theorem.md` Sec. 4-5, `swarm/M35/REVIEW.md` |
 | Theorem G (general vacuum, elliptic axis) | (AXG'_L) at axis points -> Killing | reduction ACCEPTED in outline | M32 `theorem.md` |
 | Theorem G* (closed axes) | weaker pointwise hypothesis (A*_L) suffices | correct; fails at L <= 9 via the invariant family | M37 `result.md` |
 | Near-symmetry rigidity | QS fields near regular symmetric points (vacuum, MHS) are symmetric; global: Solov'ev family, generic tokamak-like equilibria | proved (refereed) | X15, X18, X25, X26 `theorem.md` |
@@ -35,7 +35,7 @@ No proof here has been read by a human.
 | (AX0)(i) simple zero | one slice | slices only | (h, s) symbolic: msolve timeouts at stages 9 and 10 (11 h); needs a lighter formulation |
 | (AX0_2) double zero | none | (i) and (ii), h symbolic, stage 10, two primes, h != 0 | h = 0; Q |
 | (AX0_M), M = 3..5 | none | slices (M34) | parameters |
-| (AX_p) pressure | none | stage 11: (i) on 2 slices (one at both primes), (ii-a) on 1 slice at both primes; (ii-b) stage 10 on 4 lines through one slice (stage 9 fails at 16 isolated p0) | symbolic parameters; S1 slice jobs 29533621-33 queued; M35 requests S2, S3 not submitted |
+| (AX_p) pressure | none | (i): stage 11 at two isolated points (s0 = 3/2 on (1,6,1/2,-1/3), two primes; s0 = -2 on (-1,-6,2/3,1/5), one prime). (ii-a): stage 11 on (1,6,1/2,-1/3), two primes (ideal = linear ideal of the Killing jets there). (ii-b): stage 9 on 11 slices but fails at isolated parameters (16 p0 on a line, mod p); stage 10 on 4 lines through one slice. Engine = Cartesian residuals through level 10 (referee) | (i) with s0 symbolic; more (ii-a) slices; symbolic parameters; Q. Jobs 29430055, 29533621-33 not reported; M35 S2, S3 not submitted |
 | (P_G), (U), (S), (S0), (R*) | (S) one second jet for all values of its parameter; (S0) 20 slices; (R*) 40 second jets | slices (guide Table 5) | free parameters; superseded by (AX0) where W has a zero of order <= 5 on the line |
 | (AXG'_9) | FALSE: real stage-9 axis-type jets with strain, W != 0 (exact certificate) | - | (M36) |
 | (AXG_10) | none | M32 G9c/G9d (fixed rational second jets) `[1]` at stage 9, but these miss M36's 3-fold Y' | M37 TS10e/TS10h/TS9e/BS10 queued (2-parameter slices meeting Y') |
@@ -45,7 +45,7 @@ No proof here has been read by a human.
 - Q2 proof of (AX): see table; structural reason for (AX)(i) unknown (M32: mechanism (TR_9), lighter test det M).
 - Q3 crossing with W = 0: done as Theorem A0 for zeros of order <= 5 with h(x0) != 0; open: order >= 6, h(x0) = 0
   with M >= 2, g == 0 on the line.
-- Q4 pressure: reduced to (AX_p) (M35); (AX_p) open with symbolic parameters.
+- Q4 pressure: reduced to (AX_p) (M35, refereed: Lemma F_p, Theorem A_p ACCEPTED); (AX_p) only at isolated parameter points (mod p); W = 0 crossings and C(p_axis) = 0 not covered.
 - Q5 general case far from symmetry: is there a real stage-10 jet with strain at a point of U? Open. Numerical
   search (M38 + cluster MS10a: 142k runs) found none; coverage about 40 % of the basin mass; planted isolated zeros
   with small basins (5 of 17) were never hit, so isolated zeros are not excluded. MS10u/w, CALb still running.

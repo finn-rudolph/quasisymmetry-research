@@ -1,4 +1,4 @@
-Last updated 2026-11-18 10:16 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-18 11:24 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -14,7 +14,8 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`. Files: `INDEX.md`. Current round: `r
 
 ## State (18 Nov 10:16)
 
-- Round 8 not started; no lane running. Repository restructured today (rules/, rounds/, INDEX.md, KNOWLEDGE.md).
+- Round 8 not started; no lane running. Repository restructured today (rules/, rounds/, INDEX.md, KNOWLEDGE.md with
+  38 entries); M35 refereed (`swarm/M35/REVIEW.md`).
 - The user asked to ignore M35 and the cluster watcher until the restructuring is finished: the watcher fired at
   ~08:35 and was NOT read or restarted; read its last output (task output file) and sweep when resuming cluster work.
 
@@ -37,9 +38,8 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`. Files: `INDEX.md`. Current round: `r
 
 ## Pending tasks
 
-1. Restructuring, step 2: KNOWLEDGE.md extraction by three agents (lanes split in three groups), merge selectively.
-2. Referee M35 -> `swarm/M35/REVIEW.md` (first review under `rules/REFEREE.md`).
-3. Then cluster: sweep, (AX) results, the jobs above; then round-8 planning with the user (candidates in
-   `rounds/R8/LANES.md`).
-4. Untracked lane outputs (`swarm/M31/runs/cert_iib_A.slp` 7.6 MB, `i3_L10.json` 12 MB, `swarm/M37/runs/*.ms` 3.5 MB
+1. Cluster: read the watcher's last output (fired ~08:35, unread), sweep, log in `rounds/R8/JOBS.md`; (AX) 24 h limits
+   ended ~11:15 (48 h replacements queued); then the jobs above.
+2. Round-8 planning with the user (candidates in `rounds/R8/LANES.md`); the user's decision on (W) (`KNOWLEDGE.md` K12).
+3. Untracked lane outputs (`swarm/M31/runs/cert_iib_A.slp` 7.6 MB, `i3_L10.json` 12 MB, `swarm/M37/runs/*.ms` 3.5 MB
    and others) are over the 2 MB limit or uncommitted on purpose: leave them.

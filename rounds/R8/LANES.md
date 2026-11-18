@@ -1,9 +1,9 @@
-Last updated 2026-11-18 10:16 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-18 11:24 by the orchestrator (Claude Opus 5.5)
 
 # Round 8: lanes
 
 Status: not started; planning with the user. No lane is running. Round 7's lanes have all ended (M35 last, 18 Nov
-~08:40; its review is pending).
+~08:40; refereed: `swarm/M35/REVIEW.md`).
 
 ## Candidates under discussion (none chosen)
 
