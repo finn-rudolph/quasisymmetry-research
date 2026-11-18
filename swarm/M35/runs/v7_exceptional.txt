@@ -1,0 +1,8 @@
+eliminant degree 16; degrees of its irreducible factors mod 65521: [1, 1, 14]; roots in F_p: [19007, 9823]
+   stage 9, p0 = 19007:    ex9n_ni3.ms: rc 0, 2 s, peak RSS 0 MB: non-unit, length of basis:      9
+   stage 9, p0 = 19007:    ex9n_nr3.ms: rc 0, 2 s, peak RSS 0 MB: non-unit, length of basis:      9
+   stage 9, p0 = 19007:    ex9n_s1.ms: rc 0, 2 s, peak RSS 0 MB: UNIT [1]
+   stage 10, p0 = 19007:    ex10n_ni3.ms: rc 0, 2 s, peak RSS 0 MB: UNIT [1]
+   stage 10, p0 = 19007:    ex10n_nr3.ms: rc 0, 2 s, peak RSS 0 MB: UNIT [1]
+   stage 10, p0 = 19007:    ex10n_s1.ms: rc 0, 2 s, peak RSS 0 MB: UNIT [1]
+v7 done

@@ -5,3 +5,43 @@ L10_p0_32009: stage 10, mode iib, vac 0, p 32009, (h0,g0,s0,p0,l0) = (1,6,0,sym,
    L10_p0_32009_ni3.ms: rc 0, 114 s, peak RSS 1121 MB: UNIT [1]
    L10_p0_32009_nr3.ms: rc 0, 106 s, peak RSS 904 MB: UNIT [1]
    L10_p0_32009_s1.ms: rc 0, 2 s, peak RSS 0 MB: UNIT [1]
+   linear elimination: 28 -> 15 conditions; eliminated: s2 nr4 s3 ni4 nr5 s4 ni5 nr6 s5 ni6 nr7 s6 ni7
+   guards (parameter pivots, irreducible factors): l0 + 49144 ; l0 + 32763 ; l0 + 8193
+L10_l0_65521: stage 10, mode iib, vac 0, p 65521, (h0,g0,s0,p0,l0) = (1,6,0,1/2,sym): 15 conditions (0 linear), 13 unknowns, max terms 2853, max degree 23  (291 s)
+   L10_l0_65521_base.ms: rc 0, 107 s, peak RSS 819 MB: non-unit, length of basis:      9
+   L10_l0_65521_ni3.ms: rc 0, 182 s, peak RSS 1121 MB: UNIT [1]
+   L10_l0_65521_nr3.ms: rc 0, 133 s, peak RSS 903 MB: UNIT [1]
+   L10_l0_65521_s1.ms: rc 0, 2 s, peak RSS 0 MB: UNIT [1]
+   linear elimination: 28 -> 15 conditions; eliminated: s2 nr4 s3 ni4 nr5 s4 ni5 nr6 s5 ni6 nr7 s6 ni7
+   guards (parameter pivots, irreducible factors): h0 + 35491 ; h0 + 60061 ; h0 + 47776
+L10_h0_65521: stage 10, mode iib, vac 0, p 65521, (h0,g0,s0,p0,l0) = (sym,6,0,1/2,-1/3): 15 conditions (0 linear), 13 unknowns, max terms 2854, max degree 23  (349 s)
+   L10_h0_65521_base.ms: rc 0, 89 s, peak RSS 820 MB: non-unit, length of basis:      9
+   L10_h0_65521_ni3.ms: rc 0, 141 s, peak RSS 1121 MB: UNIT [1]
+   L10_h0_65521_nr3.ms: rc 0, 162 s, peak RSS 904 MB: UNIT [1]
+   L10_h0_65521_s1.ms: rc 0, 2 s, peak RSS 0 MB: UNIT [1]
+   linear elimination: 28 -> 15 conditions; eliminated: nr4 s3 nr5 s4 nr6 s5 nr7 s6 ni4 ni5 ni6 ni7 s2
+   guards (parameter pivots, irreducible factors): g0 ; g0 + 43698
+L10_g0_65521: stage 10, mode iib, vac 0, p 65521, (h0,g0,s0,p0,l0) = (1,sym,0,1/2,-1/3): 15 conditions (0 linear), 13 unknowns, max terms 1825, max degree 16  (330 s)
+   L10_g0_65521_base.ms: rc 0, 2 s, peak RSS 0 MB: non-unit, length of basis:      6
+   L10_g0_65521_ni3.ms: rc 0, 4 s, peak RSS 55 MB: UNIT [1]
+   L10_g0_65521_nr3.ms: rc 0, 4 s, peak RSS 53 MB: UNIT [1]
+   L10_g0_65521_s1.ms: rc 0, 2 s, peak RSS 0 MB: UNIT [1]
+   linear elimination: 27 -> 14 conditions; eliminated: s2 s3 ni4 nr4 nr5 ni5 s4 nr6 s5 ni6 nr7 ni7 s6
+G10_65521: stage 10, mode iib, vac 0, p 65521, (h0,g0,s0,p0,l0) = (1,6,0,-29/12,-1/3): 14 conditions (0 linear), 12 unknowns, max terms 225, max degree 6  (83 s)
+   G10_65521_base.ms: rc 0, 2 s, peak RSS 0 MB: non-unit, length of basis:      3
+   G10_65521_ni3.ms: rc 0, 2 s, peak RSS 0 MB: UNIT [1]
+   G10_65521_nr3.ms: rc 0, 2 s, peak RSS 0 MB: UNIT [1]
+   G10_65521_s1.ms: rc 0, 2 s, peak RSS 0 MB: UNIT [1]
+   linear elimination: 28 -> 16 conditions; eliminated: s2 nr4 s3 ni4 s4 nr5 ni5 s5 nr6 ni6 nr7 s6
+G10_65521: stage 10, mode iib, vac 0, p 65521, (h0,g0,s0,p0,l0) = (1,6,0,-5/3,-1/3): 16 conditions (1 linear), 12 unknowns, max terms 679, max degree 9  (79 s)
+   G10_65521_base.ms: rc 0, 2 s, peak RSS 0 MB: non-unit, length of basis:      3
+   G10_65521_ni3.ms: rc 0, 2 s, peak RSS 0 MB: UNIT [1]
+   G10_65521_nr3.ms: rc 0, 2 s, peak RSS 0 MB: UNIT [1]
+   G10_65521_s1.ms: rc 0, 2 s, peak RSS 0 MB: UNIT [1]
+   linear elimination: 28 -> 15 conditions; eliminated: s2 nr4 ni4 s3 nr5 ni5 s4 nr6 ni6 s5 nr7 ni7 s6
+G10_65521: stage 10, mode iib, vac 0, p 65521, (h0,g0,s0,p0,l0) = (1,6,0,-49/24,-1/3): 15 conditions (1 linear), 12 unknowns, max terms 225, max degree 6  (78 s)
+   G10_65521_base.ms: rc 0, 2 s, peak RSS 0 MB: non-unit, length of basis:      3
+   G10_65521_ni3.ms: rc 0, 2 s, peak RSS 0 MB: UNIT [1]
+   G10_65521_nr3.ms: rc 0, 2 s, peak RSS 0 MB: UNIT [1]
+   G10_65521_s1.ms: rc 0, 2 s, peak RSS 0 MB: UNIT [1]
+lines10 done

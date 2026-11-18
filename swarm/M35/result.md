@@ -110,7 +110,13 @@ the symbolic parameter, recorded as guards and saturated; msolve mod 65521, loca
 | p0 symbolic | 9 | s_1 in the radical; **nr_3, ni_3 NOT**: eliminating all unknowns (`--plast 1`, `msolve -e`) gives a shape-position basis with a univariate polynomial of degree 16 in p0: exactly 16 isolated exceptional values of p0 (over the algebraic closure of F_p), each with one non-symmetric stage-9 jet (s0 = 0, n_2 = 0, n_3 != 0; the profile tails p_1, l_1 take definite values) |
 | l0 symbolic | 9 | same pattern (s_1 in the radical; nr_3 not; basis of the same length 79) |
 | p0 symbolic | 10 | **s_1, nr_3, ni_3 all in the radical** (2 s, 70 s, 121 s; 0.86 GB): the 16 exceptional points do not survive stage 10. Guards on this line: p0 = -29/12, -5/3, -49/24, i.e. exactly 16 hh + g0 = 0, hh = 0, 32 hh + g0 = 0 (the leading coefficients c1, hh, c2 of the table of Lemma F_p) |
-LINES10_ROWS
+| p0 symbolic, second prime 32009 | 10 | all three targets in the radical (2 s, 106 s, 114 s) |
+| l0 symbolic | 10 | all three targets in the radical (2 s, 133 s, 182 s; 1.1 GB) |
+| h0 symbolic | 10 | all three targets in the radical (2 s, 162 s, 141 s) |
+| g0 symbolic | 10 | all three targets in the radical (2-4 s); guards g0, 16 hh + g0 |
+| the three guard points of the p0-line as NUMERIC slices: p0 = -29/12 (16 hh + g0 = 0), -5/3 (hh = 0), -49/24 (32 hh + g0 = 0) | 10 | all three targets in the radical at each point (65521). So on the p0-line part (ii-b) holds at stage 10 for EVERY p0 (mod 65521), the guard points included |
+| (p0, l0) BOTH symbolic (the plane of the two profile values over (h0, g0) = (1, 6)) | 10 | PLANE_RESULT |
+| cross-check at an exceptional value (`v7_exceptional.sh`) | 9, 10 | the degree-16 eliminant of the p0-line factors mod 65521 as 1 + 1 + 14, roots p0 = 19007, 9823 in F_p; on the NUMERIC slice p0 = 19007: stage 9: s_1 in the radical, nr_3 and ni_3 not; stage 10: all three in the radical. Symbolic and numeric runs agree |
 
 So with pressure part (ii-b) is a stage-9 statement only off a hypersurface of the parameter space (the profile tails
 p_1, l_1 are two unknowns more than in vacuum, where M31 finds isolated exceptional points only), and it holds at stage
@@ -120,8 +126,12 @@ stage 10). Whether the exceptional stage-9 parameter values are real is not know
 
 ## 5. What remains open, and suggested next steps
 
-1. (AX_p) for all parameters: five parameters for part (i), four for (ii); profile tails as unknowns. The cheapest
-   exact target is (ii-b) with (h0, g0, p0, l0) symbolic, as M31 does in vacuum (`ax1.py --mode iib` exports it).
+1. (AX_p) for all parameters: five parameters for part (i), four for (ii); profile tails as unknowns. With pressure
+   the stages are 10 for (ii-b) (9 off a hypersurface of parameters) and 11 for (i), (ii-a). Evidence so far: numeric
+   slices and one-parameter lines mod p (Section 4). Next: the cluster jobs of `cluster/README.md` (S1: more stage-11
+   slices; S2: (ii-b) at stage 10 on parameter planes and with all four parameters symbolic; S3: (i) with s0 symbolic),
+   then exact work over Q for (ii-b) in M31's style (`ax1.py --pelim 1` exports the reduced systems; `SerBase(p=None)`
+   in `pcross.py` works over Q).
 2. The crossing with W = 0 with pressure: the conditions E4, E6 do not divide by W, so M34's analysis can be repeated
    with `lin.py` / `cross.py` at g0 = 0 (not done here).
 3. Level 5 (E8) in closed form was not attempted (the pointwise engine has it); the closed-form linearisation of
