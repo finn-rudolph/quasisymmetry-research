@@ -193,8 +193,8 @@ reality; curves that exist without symmetry, where M28 found the obvious ones le
 - Referee round-7 lanes as they end (M31, M32, M34, M36, M37, M38 done); M35 resumed 18 Nov 07:25 (referee it when it
   ends). Ask the user before filling the free slots. (AX0)(i) (simple zero, s != 0) is open with (h, s) symbolic
   (timeouts at stages 9 and 10; referee addendum 3 to M34): a candidate task for a lane.
-- M38's cluster search MS10a/u/w (29456727, 29456729-30; MS10b cancelled) and calibration CALa/CALp/CALb (29462091,
-  29462093-94): when they end, run the analysis in `swarm/M38/cluster/README.md` (zeros; `cover.py ... --match
+- M38's cluster search: MS10a, CALa, CALp analysed 18 Nov (referee_round3.md, cluster addendum to M38: no zero,
+  coverage 40 %, 5 of 17 planted isolated zeros never hit). Still running: MS10u/w (29456729-30), CALb (29462094): when they end, run the analysis in `swarm/M38/cluster/README.md` (zeros; `cover.py ... --match
   swarm/M38/cluster/plants.json` for coverage; `cal_report.py out/M38/CAL` for the hit rate on planted zeros); any `zero`
   with W0, G0 != 0 is a candidate: refine10.py, then certify. Reading: isolated zeros are excluded only if N x rate >> 3.
 - M31's LD: lift B passed `lineD_verify.py` (D_B of degree 427, not a power of h0); lift A timed out. Orders C/D/E
