@@ -1,4 +1,4 @@
-Last updated 2026-11-18 11:24 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-18 11:26 by the orchestrator (Claude Opus 5.5)
 
 # Knowledge base: lessons across all rounds
 
@@ -126,12 +126,12 @@ K1-K37: added 2026-11-18, extracted from rounds 1-7 by three agents and merged b
 ### K12. On closed-line surfaces weak QS (W) is not Boozer QS
 - Lesson: When all lines of a surface close, the definitions split: (W) triple product < (B) Boozer < (S) one-system.
   The closed-toroidal-line branch around a regular axis with |B| varying on the axis exists only in (W): Boozer QS needs
-  |B| constant on a regular axis. Four lanes (L2, M7, X1, X14) worked on this branch; whether a (W)-only field would
-  count is for the user to decide before more lanes go there.
+  |B| constant on a regular axis. Four lanes (L2, M7, X1, X14) worked on this branch.
 - Scope: definitions and axis condition proved (C1, L4 Lemma 2); finite closed-line zeros certified (X1, X14), no
   periodic axis.
 - Evidence: proved + computer-assisted. Source: C1 `NOTES.md` R2, R8; L2, M7, X1, X14 `result.md`
-- Reopen if: the user accepts (W); a non-resonant closed-line branch in form (B).
+- Reopen if: aiming at a (W)-only example (the user, 18 Nov: interesting, though not an answer; nonexistence is
+  wanted for (B), `PROBLEM_STATEMENT.md`); a non-resonant closed-line branch in form (B).
 
 ### K13. Constructions: published families, ansätze and brute force gave only symmetric solutions
 - Lesson: Every published exact non-symmetric equilibrium tested is not QS; simple geometric ansätze reduce to symmetry

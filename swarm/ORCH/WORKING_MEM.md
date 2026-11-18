@@ -38,6 +38,6 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`. Files: `INDEX.md`. Current round: `r
 
 1. Cluster: read the watcher's last output (fired ~08:35, unread), sweep, log in `rounds/R8/JOBS.md`; (AX) 24 h limits
    ended ~11:15 (48 h replacements queued); then the jobs above.
-2. Round-8 planning with the user (candidates in `rounds/R8/LANES.md`); the user's decision on (W) (`KNOWLEDGE.md` K12).
+2. Round-8 planning with the user (candidates in `rounds/R8/LANES.md`).
 3. Untracked lane outputs (`swarm/M31/runs/cert_iib_A.slp` 7.6 MB, `i3_L10.json` 12 MB, `swarm/M37/runs/*.ms` 3.5 MB
    and others) are over the 2 MB limit or uncommitted on purpose: leave them.
