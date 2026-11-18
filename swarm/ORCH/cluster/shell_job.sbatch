@@ -18,3 +18,4 @@ export PYTHONPATH=$PWD/src:$PWD/swarm/$LANE PYTHONDONTWRITEBYTECODE=1 OMP_NUM_TH
 echo "host $(hostname) job ${SLURM_JOB_ID:-none} start $(date -Is): $*"
 bash -c "$*"; rc=$?
 echo "rc=$rc end $(date -Is)"
+exit $rc   # ORCH 18 Nov: propagate the exit status, so that a failed command makes the job FAILED (afternotok fires)
