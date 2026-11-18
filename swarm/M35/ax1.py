@@ -18,11 +18,16 @@ ap.add_argument('--timeout', type=int, default=600)
 ap.add_argument('--maxlevel', type=int, default=99)
 ap.add_argument('--tag', default='ax')
 ap.add_argument('--elim', type=int, default=1)
+ap.add_argument('--pelim', type=int, default=0)   # 1: also eliminate with pivots that are polynomials in the symbolic parameters (recorded as guards, saturated)
+ap.add_argument('--plast', type=int, default=0)   # 1: write the symbolic parameters LAST in the variable list (for msolve -e)
+ap.add_argument('--symcheck', type=int, default=0)   # 1: print what the eliminated deviations are on nr2 = ni2 = nr3 = 0
 ap.add_argument('--guards', default='')      # comma-separated polynomials in the parameters that are inverted (saturation)
 A = ap.parse_args()
-par = {k: ('sym' if getattr(A, k) == 'sym' else Fraction(getattr(A, k))) for k in ('h0', 'g0', 's0', 'p0', 'l0')}
+par = {k: (getattr(A, k) if getattr(A, k) in ('sym', 'line') else Fraction(getattr(A, k))) for k in ('h0', 'g0', 's0', 'p0', 'l0')}
 t0 = time.time()
-SB, LS, info = crossing(A.L, par, p=A.p, vac=bool(A.vac), s0zero=(A.mode != 'i'), n2zero=(A.mode == 'iib'), verbose=False)
+NZG = 24
+SB, LS, info = crossing(A.L, par, p=A.p, vac=bool(A.vac), s0zero=(A.mode != 'i'), n2zero=(A.mode == 'iib'), verbose=False,
+                         extra_names=['zg%d' % i for i in range(100, 100 + NZG)] if A.pelim else ())
 cs = [c for c in conditions(SB, LS, A.L) if c[0] <= A.maxlevel]
 polys = []
 seen = set()
@@ -30,11 +35,28 @@ for n, nm, r, f in cs:
     s = str(f)
     if s not in seen:
         seen.add(s); polys.append(f)
-def lin_elim(polys, protect=()):
-    """repeatedly: a polynomial c*v + g with c a non-zero NUMBER and g free of v gives v = -g/c; substitute everywhere.
-    Returns (reduced polys, list of (variable, expression)).  Variables in `protect` are not eliminated."""
+PARAMS = [k for k in ('h0', 'g0', 's0', 'p0', 'l0') if par[k] == 'sym']
+GUARDS = []          # irreducible parameter polynomials inverted by the elimination (flint polynomials)
+
+
+def lin_elim(polys, protect=(), ppiv=False):
+    """repeatedly: a polynomial c*v + g, g free of v, with c a non-zero NUMBER (or, if ppiv, a non-zero polynomial in
+    the symbolic parameters only) gives v = -g/c; substitute everywhere, fraction-free: h -> sum_k h_k (-g)^k c^(d-k).
+    Parameter pivots are recorded in GUARDS (the reduced system is equivalent to the original one where they do not
+    vanish).  Returns (reduced polys, list of (variable, numerator -g, pivot c))."""
     ctx, names = SB.ctx, SB.names
     gens = list(ctx.gens())
+    zero = ctx.from_dict({})
+    pset = set(PARAMS)
+
+    def ptype(c):
+        if c.is_zero():
+            return None
+        if c.total_degree() == 0:
+            return 'num'
+        if ppiv and all(names[i] in pset for i, dg in enumerate(c.degrees()) if dg):
+            return 'par'
+        return None
     subs = []
     polys = [f for f in polys if not f.is_zero()]
     while True:
@@ -42,40 +64,82 @@ def lin_elim(polys, protect=()):
         for f in polys:
             dg = f.degrees()
             for i, dgi in enumerate(dg):
-                if dgi != 1 or names[i] in protect:
+                if dgi != 1 or names[i] in protect or names[i].startswith('zg'):
                     continue
                 c = f.derivative(i)
-                if c.total_degree() != 0:
+                pt = ptype(c)
+                if pt is None:
                     continue
-                if best is None or len(f) < best[2]:
-                    best = (f, i, len(f), c)
+                key = (0 if pt == 'num' else 1, len(c), len(f))
+                if best is None or key < best[0]:
+                    best = (key, f, i, c, pt)
         if best is None:
             break
-        f, i, _, c = best
-        cinv = pow(int(c.coeffs()[0]), -1, A.p)
-        expr = -(f - c * gens[i]) * cinv
-        img = list(gens); img[i] = expr
-        subs.append((names[i], expr))
+        _, f, i, c, pt = best
+        mg = -(f - c * gens[i])                       # v = mg / c
+        if pt == 'par':
+            for q, e in c.factor()[1]:
+                if all(str(q) != str(g_) for g_ in GUARDS):
+                    GUARDS.append(q)
+        subs.append((names[i], mg, c))
+        img0 = list(gens); img0[i] = zero
         new = []
-        for g_ in polys:
-            if g_ is f:
+        for h_ in polys:
+            if h_ is f:
                 continue
-            h_ = g_.compose(*img, ctx=ctx) if g_.degrees()[i] else g_
-            if not h_.is_zero():
-                new.append(h_)
+            d = h_.degrees()[i]
+            if d == 0:
+                new.append(h_); continue
+            acc = zero; cur = h_; fact = 1
+            for k in range(d + 1):
+                hk = cur.compose(*img0, ctx=ctx) * pow(fact, -1, A.p)
+                if not hk.is_zero():
+                    acc = acc + hk * mg ** k * c ** (d - k)
+                cur = cur.derivative(i); fact *= (k + 1)
+            # remove the powers of the guards introduced by the fraction-free substitution (units off the guard loci)
+            for q in GUARDS:
+                while not acc.is_zero():
+                    quo, rem = divmod(acc, q)
+                    if not rem.is_zero():
+                        break
+                    acc = quo
+            if not acc.is_zero():
+                new.append(acc)
         polys = new
     return polys, subs
 nraw = len(polys)
 if A.elim:
     tgs = {'i': [], 'iia': ['nr2', 'ni2'], 'iib': ['s1', 'nr3', 'ni3'], 'all': ['s1', 'nr2', 'ni2', 'nr3', 'ni3']}[A.mode]
-    polys, subs = lin_elim(polys, protect=tgs + ['h0', 'g0', 's0', 'p0', 'l0'])
+    polys, subs = lin_elim(polys, protect=tgs + ['h0', 'g0', 's0', 'p0', 'l0'], ppiv=bool(A.pelim))
     seen = set(); pp_ = []
     for f in polys:
         s_ = str(f)
         if s_ not in seen:
             seen.add(s_); pp_.append(f)
     polys = pp_
-    print('   linear elimination: %d -> %d conditions; eliminated: %s' % (nraw, len(polys), ' '.join(n for n, _ in subs)), flush=True)
+    print('   linear elimination: %d -> %d conditions; eliminated: %s' % (nraw, len(polys), ' '.join(n for n, _, _ in subs)), flush=True)
+    if GUARDS:
+        print('   guards (parameter pivots, irreducible factors): ' + ' ; '.join(str(g_) if len(g_) <= 12 else '[%d terms, degree %d]' % (len(g_), g_.total_degree()) for g_ in GUARDS), flush=True)
+    if A.symcheck:
+        # express every eliminated variable through the remaining ones (numeric pivots only), then put nr2 = ni2 = nr3 = 0
+        assert not GUARDS, 'symcheck is implemented for numeric pivots'
+        ctx_, gens_ = SB.ctx, list(SB.ctx.gens())
+        img = list(gens_)
+        fin = {}
+        for nme, mg, c in reversed(subs):
+            e_ = mg.compose(*img, ctx=ctx_) * pow(int(c.coeffs()[0]), -1, A.p)
+            fin[nme] = e_
+            img[SB.names.index(nme)] = e_
+        kill = list(gens_)
+        for nme in ('nr2', 'ni2', 'nr3'):
+            if nme in SB.names:
+                kill[SB.names.index(nme)] = ctx_.from_dict({})
+        dev = [n for n in fin if n[0] == 's' or n[:2] in ('nr', 'ni')]
+        bad = [n for n in dev if not fin[n].compose(*kill, ctx=ctx_).is_zero()]
+        rest = [n for n in fin if n not in dev]
+        badp = sum(1 for f in polys if not f.compose(*kill, ctx=ctx_).is_zero())
+        print('   symcheck: eliminated deviations (s_n, nr_n, ni_n): %d, of which NOT zero on nr2 = ni2 = nr3 = 0: %s; other eliminated unknowns: %s; remaining conditions not vanishing there: %d of %d'
+              % (len(dev), bad if bad else 'none', ' '.join(rest) if rest else 'none', badp, len(polys)), flush=True)
     if not polys:
         print('   no condition left'); sys.exit(0)
 used = set()
@@ -93,6 +157,12 @@ def msolve(extra_names, extra_polys, label):
     """write the msolve input; it is run afterwards from the plain shell by axrun.sh (msolve must not run under ulimit -v)"""
     fn = os.path.join(HERE, 'runs', '%s_%s.ms' % (A.tag, label))
     gl = [g_ for g_ in A.guards.split(',') if g_]
+    auto = []
+    for i, g_ in enumerate(GUARDS):
+        zv = SB.gen['zg%d' % (100 + i)]
+        auto.append(str(SB.o - zv * g_))
+        extra_names = extra_names + ['zg%d' % (100 + i)]
+    extra_polys = extra_polys + auto
     extra_names = extra_names + ['zg%d' % i for i in range(len(gl))]
     def expand_guard(i, g_):
         """1 - zg_i * guard, expanded, without parentheses, and with every numeric coefficient in LEADING position:
@@ -113,7 +183,10 @@ def msolve(extra_names, extra_polys, label):
         return out
     extra_polys = extra_polys + [expand_guard(i, g_) for i, g_ in enumerate(gl)]
     with open(fn, 'w') as fh:
-        fh.write(','.join(extra_names + vs) + '\n' + str(A.p) + '\n')
+        vlist = extra_names + vs
+        if A.plast:
+            vlist = [v_ for v_ in vlist if v_ not in PARAMS] + [v_ for v_ in vlist if v_ in PARAMS]
+        fh.write(','.join(vlist) + '\n' + str(A.p) + '\n')
         fh.write(',\n'.join([s.replace(' ', '') for s in extra_polys] + [str(f).replace(' ', '') for f in polys]) + '\n')
     return 'written ' + os.path.basename(fn)
 if A.mode == 'i':

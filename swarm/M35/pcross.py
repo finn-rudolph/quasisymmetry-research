@@ -168,7 +168,7 @@ class SerBase:
         return self._vars[n]
 
 
-def crossing(L, par, p=65521, nmax=None, s0zero=False, n2zero=False, vac=False, extra_zero=(), verbose=True):
+def crossing(L, par, p=65521, nmax=None, s0zero=False, n2zero=False, vac=False, extra_zero=(), verbose=True, extra_names=()):
     """engine at the crossing for stage L.  par: dict h0, g0, s0, p0, l0 (Fractions).  Returns (SB, LineSystem, info)."""
     T = L                                   # series precision of the line data
     sym = [k for k in ('h0', 'g0', 's0', 'p0', 'l0') if par.get(k) == 'sym']
@@ -177,6 +177,7 @@ def crossing(L, par, p=65521, nmax=None, s0zero=False, n2zero=False, vac=False, 
     NPR = T // 2 + 5
     if not vac:
         names += ['p%d' % n for n in range(1, NPR + 1)] + ['l%d' % n for n in range(1, NPR + 1)]
+    names += list(extra_names)          # e.g. saturation variables for the driver; not used by the engine
     SB = SerBase(names, p=p, prec=T)
     g = SB.gen
     z, o = SB.z, SB.o
@@ -188,7 +189,11 @@ def crossing(L, par, p=65521, nmax=None, s0zero=False, n2zero=False, vac=False, 
         return z if n in dead else g[n]
     def P_(k):
         return g[k] if k in sym else SB.num(Fraction(par[k]))
-    h0, g0, s0, p0, l0 = [P_(k) for k in ('h0', 'g0', 's0', 'p0', 'l0')]
+    h0, s0, p0, l0 = [P_(k) for k in ('h0', 's0', 'p0', 'l0')]
+    if par.get('g0') == 'line':             # the exceptional line 16 hh + g0 = 0 of part (ii-b)
+        g0 = -(h0 * 16 + p0 * 8 + l0 * 8) if not vac else -(h0 * 16)
+    else:
+        g0 = P_('g0')
     if vac:
         p0 = l0 = z
     if s0zero:
