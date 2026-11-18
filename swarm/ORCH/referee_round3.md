@@ -2054,3 +2054,22 @@ parameters (CLAIM, two primes). Part (i) (s != 0, (h, s) symbolic, 35 equations,
 both primes (jobs 29465282, 29465280), as at stage 9. Status of the simple zero: (ii) decided mod p at stage 10; (i) open
 with (h, s) symbolic (slices only). Next for (i): a lighter formulation (one parameter symbolic on a family of lines, or
 M34's adapted / Laurent exporters), not a longer run of the same file.
+
+## Cluster addendum to M38 (18 Nov 07:40): MS10a, coverage and calibration
+
+Analysis job 29530696 (`ana.py`, `cover.py --match swarm/M38/cluster/plants.json`, `cal_report.py`; outputs in
+out/M38/ on the cluster). MS10a: 142 471 runs (323 chunks; starts dropped in the stage-9 phase not counted, old code):
+no run with status `zero`. Converged (locmin/stall) 115 067, median f 7.8e-6, min 2.8e-8; the smallest f overall,
+7.8e-9, is a `maxit` run (still descending). Coverage modulo Z2 x Z2 (tol 1e-3): n = 113 385 converged, 76 526 distinct
+minima, f1 = 68 174, f2 = 4 016, largest cluster 289; Good-Turing f1/n = 0.60 (only ~40 % of the basin mass seen),
+Chao1 ~6.6e5 local minima. The landscape is NOT enumerated.
+Calibration (same objective, walls and start mode; hit = converged to the planted zero): sanity CALn 795/800; isolated
+plants 0-16 (plant 17 still running in CALb): pooled rate 1.45e-3 per start [1.4e-3, 1.6e-3], but strongly plant
+dependent: 0 hits for plants 1, 2, 5, 6, 7 (17-21 thousand starts each, upper bounds 1.7e-4 - 2.2e-4), 2-5 hits for
+plants 0 and 13 (~1.3e-4), up to 6.0e-3 for plant 9. Planted 3-planes: pooled 9.6e-3; plane 2 had 0 hits in 7 636 starts.
+Reading (HANDOFF rule "isolated zeros are excluded only if N x rate >> 3"): with N ~ 1.4e5 MS10a starts, an isolated zero
+with the pooled or median basin (rate >~ 5e-4, N x rate >~ 70) would have been found with near certainty; an isolated
+zero with a basin like plants 1, 2, 5, 6, 7 (rate < 2e-4, N x rate < 30 as an upper bound, possibly ~0) is NOT excluded,
+and that is 5 of 17 plants. Positive-dimensional zero sets like the planted 3-planes are excluded except for small-basin
+ones like plane 2. Status unchanged: numerical evidence only; Question 5 at stage 10 on U stays open. MS10u, MS10w and
+CALb (plants 17-19) are still running.
