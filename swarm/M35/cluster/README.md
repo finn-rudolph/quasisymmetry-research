@@ -44,4 +44,27 @@ polynomials in the symbolic parameters; the pivots are printed as "guards" in ge
 |---|---|---|---|---|
 | AXPi2b | `--L 11 --mode i --h0=-1 --g0=-6 --s0=-2 --p0=2/3 --l0=1/5` at 32009 | base | 4 cores, 16G, 1 h (msolve ~1 min) | `[1]` (second prime of 29430056) |
 | AXPi3, AXPi4, AXPi5 | `--L 11 --mode i` with (h0,g0,s0,p0,l0) = (2,10,1/3,-1,3/2); (-1/2,4,3/2,1/2,1/2) [hh = 0]; (3/4,-16,-2,1/3,1/6) [16 hh + g0 = 0]; each at 65521 and 32009 | base | as above | `[1]` each. Non-unit on a special slice: rerun that slice with `--L 12`; post it. |
+| AXPi6 | `--L 11 --mode i --h0=1 --g0=6 --s0=-35/12 --p0=1/2 --l0=-1/3` at 65521 and 32009 (s0 on 16 hh + g0 + 8 s0 = 0, the pressure analogue of a vacuum chart guard of M31; locally the generator ran 42 min and msolve was stopped at 2 GB after 9 min: 20 conditions in 9 unknowns) | base | 8 cores, 32G, 1 h | `[1]` |
 | AXPiia2b, AXPiia3, AXPiia4 | `--L 11 --mode iia` with (h0,g0,p0,l0) = (-1,-6,2/3,1/5) at 32009; (-1/2,4,1/2,1/2) and (3/4,-16,1/3,1/6) at 65521 and 32009 | nr2 ni2 base | 32 cores, 128G, 4 h, `MS_EXTRA="-m 2000"` (first batch: 33 min - 1 h 22 min per target) | nr2 `[1]`, ni2 `[1]`; base basis {nr2, ni2, nr3} (please print the base answer) |
+
+### S2: part (ii-b) at stage 10 with symbolic parameters (replaces AXPiibS). All with `--pelim 1`; targets `s1 nr3 ni3`
+
+Local calibration (mod 65521 and 32009): ONE parameter symbolic (p0-line through (1,6,1/2,-1/3)): generator 4 min,
+< 1 GB, 15 conditions in 13 unknowns, msolve 2 s / 70-106 s / 114-121 s, <= 1.1 GB, all three `[1]`; guards
+16 hh + g0, hh, 32 hh + g0 (printed in gen.log; saturated in the .ms files).
+
+| Job | ax1.py args | Resources (estimate) | Expected |
+|---|---|---|---|
+| AXPiib10_pl | `--L 10 --mode iib --pelim 1 --h0=1 --g0=6 --p0 sym --l0 sym` at 65521, 32009 (the plane of the two profile values; started locally: > 1.3 GB after 9 min) | generator 1 core, 32G, 3 h; msolve 32 cores, 128G, 6 h, `MS_EXTRA="-m 2000"` | `[1]` x 3: (ii-b) at stage 10 for all (p0, l0) over (h0, g0) = (1, 6) off the guards |
+| AXPiib10_hg | `--L 10 --mode iib --pelim 1 --h0 sym --g0 sym --p0=1/2 --l0=-1/3` at 65521, 32009 | same | `[1]` x 3 |
+| AXPiib10_line | `--L 10 --mode iib --pelim 1 --h0 sym --g0 line --p0=1/2 --l0=-1/3` at 65521, 32009 (ON the exceptional line 16 hh + g0 = 0) | same | `[1]` x 3 (on the two numeric slices of this line stage 10 decided, stage 9 did not) |
+| AXPiib10S | `--L 10 --mode iib --pelim 1 --h0 sym --g0 sym --p0 sym --l0 sym` at 65521, 32009 (all four parameters) | generator 1 core, 128G, 24 h; msolve 32 cores, 380G, 24 h, `-m 2000`. Run only after AXPiib10_pl / _hg show the sizes | `[1]` x 3 = (ii-b) mod p for ALL parameters off the guards; then the guard loci (hh = 0, 32 hh + g0 = 0 at stage 10; `--g0 line` for 16 hh + g0 = 0) |
+
+A non-unit answer at stage 10 with symbolic parameters means "exceptional parameter values at stage 10" (as at stage 9):
+get them with `--plast 1` and `msolve -e <number of variables - number of parameters>`, and rerun at `--L 11`.
+
+### S3: part (i) at stage 11 with s0 symbolic (one line of the strain parameter)
+
+| Job | ax1.py args | Resources (estimate) | Expected |
+|---|---|---|---|
+| AXPiS | `--L 11 --mode i --pelim 1 --s0 sym --h0=1 --g0=6 --p0=1/2 --l0=-1/3` at 65521, 32009; target `base` | generator 1 core, 64G, 6 h (numeric s0: 20 min); msolve 32 cores, 128G, 12 h, `-m 2000` | `[1]`: no jet with s_v(x0) != 0 on this line of parameters off the guards printed in gen.log (s0 itself must be among them). Non-unit: exceptional s0 at stage 11: extract them (`--plast 1`, `msolve -e`), rerun at `--L 12` |
