@@ -5,3 +5,9 @@ pl10: stage 10, mode iib, vac 0, p 65521, (h0,g0,s0,p0,l0) = (1,6,0,sym,sym): 15
    target s1   in the radical?   written pl10_s1.ms
    target nr3  in the radical?   written pl10_nr3.ms
    target ni3  in the radical?   written pl10_ni3.ms
+   pl10_s1.ms: rc 0, 2 s, peak RSS 0 MB: UNIT [1]
+   RSS 3428 MB above 3 GB: killed
+   pl10_nr3.ms: rc 143, 126 s, peak RSS 3428 MB: no output
+   RSS 3079 MB above 3 GB: killed
+   pl10_ni3.ms: rc 143, 114 s, peak RSS 3079 MB: no output
+plane done

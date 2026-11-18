@@ -55,7 +55,7 @@ Local calibration (mod 65521 and 32009): ONE parameter symbolic (p0-line through
 
 | Job | ax1.py args | Resources (estimate) | Expected |
 |---|---|---|---|
-| AXPiib10_pl | `--L 10 --mode iib --pelim 1 --h0=1 --g0=6 --p0 sym --l0 sym` at 65521, 32009 (the plane of the two profile values; started locally: > 1.3 GB after 9 min) | generator 1 core, 32G, 3 h; msolve 32 cores, 128G, 6 h, `MS_EXTRA="-m 2000"` | `[1]` x 3: (ii-b) at stage 10 for all (p0, l0) over (h0, g0) = (1, 6) off the guards |
+| AXPiib10_pl | `--L 10 --mode iib --pelim 1 --h0=1 --g0=6 --p0 sym --l0 sym` at 65521, 32009 (the plane of the two profile values; locally: generator 21 min, < 3 GB, 15 conditions in 14 unknowns, <= 20438 terms, degree 23; s1 `[1]` in 2 s; nr3, ni3 exceed 3.4 GB within 2 min) | generator 1 core, 32G, 3 h; msolve 32 cores, 128G, 6 h, `MS_EXTRA="-m 2000"` | `[1]` x 3: (ii-b) at stage 10 for all (p0, l0) over (h0, g0) = (1, 6) off the guards |
 | AXPiib10_hg | `--L 10 --mode iib --pelim 1 --h0 sym --g0 sym --p0=1/2 --l0=-1/3` at 65521, 32009 | same | `[1]` x 3 |
 | AXPiib10_line | `--L 10 --mode iib --pelim 1 --h0 sym --g0 line --p0=1/2 --l0=-1/3` at 65521, 32009 (ON the exceptional line 16 hh + g0 = 0) | same | `[1]` x 3 (on the two numeric slices of this line stage 10 decided, stage 9 did not) |
 | AXPiib10S | `--L 10 --mode iib --pelim 1 --h0 sym --g0 sym --p0 sym --l0 sym` at 65521, 32009 (all four parameters) | generator 1 core, 128G, 24 h; msolve 32 cores, 380G, 24 h, `-m 2000`. Run only after AXPiib10_pl / _hg show the sizes | `[1]` x 3 = (ii-b) mod p for ALL parameters off the guards; then the guard loci (hh = 0, 32 hh + g0 = 0 at stage 10; `--g0 line` for 16 hh + g0 = 0) |

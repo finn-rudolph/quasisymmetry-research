@@ -1,6 +1,6 @@
 # M35 notes: the line system with pressure and its Lemma F
 
-## RESUME HERE (state 18 Nov ~08:30 machine time)
+## RESUME HERE (state 18 Nov ~09:00 machine time; waiting for the cluster jobs of the second batch)
 
 **Done since the pause (18 Nov).**
 - Cluster results recorded (result.md Sec. 4, theorem.md Sec. 7): at STAGE 11, (AX_p)(i) is `[1]` on two slices
@@ -19,11 +19,13 @@
 - Local limits: (i) at stage 11 needs > 2 GB in msolve (killed at 2 GB after 9 min; the cluster needs ~1 min); the
   stage-11 generator takes 20 min alone (40 min under load) and < 3 GB.
 
-**Running locally when this was written** (check `runs/`): `ax_lines10.sh` -> `runs/ax_lines10.txt` (stage-10 lines
-l0, h0, g0 at 65521, then the three guard points p0 = -29/12, -5/3, -49/24 of the p0-line as numeric slices; expected
-`[1]` x 3 each); `ax1.py --L 10 --mode iib --pelim 1 --h0=1 --g0=6 --p0 sym --l0 sym --tag pl10` ->
-`runs/plane_p0l0_L10.txt` (two-parameter generation; if it finishes, run `msrun.sh` on `runs/pl10_{s1,nr3,ni3}.ms`).
-When they end: fill the placeholder LINES10_ROWS in result.md 4.2, sync.
+**Local runs of 18 Nov: all finished, nothing is running, no msolve input left in runs/.** Outcomes (result.md 4.2):
+stage-10 lines p0 (65521, 32009), l0, h0, g0 (65521): s1, nr3, ni3 `[1]`; the three guard points of the p0-line
+(p0 = -29/12, -5/3, -49/24) as numeric slices at stage 10: `[1]` x 3 each (`runs/ax_lines10.txt`); cross-check at the
+F_p-rational exceptional value p0 = 19007 (`v7_exceptional.sh`, `runs/v7_exceptional.txt`): fails at stage 9, holds at
+stage 10; the (p0, l0) plane at stage 10: generated locally (21 min), s1 `[1]`, nr3 / ni3 exceed 3 GB in msolve
+(`runs/plane_p0l0_L10.txt`): cluster job AXPiib10_pl. Local (i) at stage 11 (s0 = -35/12): generator 42 min, msolve
+stopped at 2 GB: cluster job AXPi6.
 
 **Cluster jobs asked (cluster/README.md "Second batch").** S1 (submitted by ORCH 08:30, jobs 29533621 ff.): stage-11
 numeric slices AXPi2b, AXPi3-5, (AXPi6), AXPiia2b, AXPiia3-4: expected `[1]` / targets `[1]` with base basis
