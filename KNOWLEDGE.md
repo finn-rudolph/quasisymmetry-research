@@ -1,30 +1,336 @@
-Last updated 2026-11-18 10:16 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-18 11:16 by the orchestrator (Claude Opus 5.5)
 
 # Knowledge base: lessons across all rounds
 
 What earlier lanes learned that should change a future decision: approaches that failed (with the exact scope of the
 failure), methods that worked, pitfalls of tools and process. Not a list of results (those are in
 `rounds/<current>/STATUS.md`) and not a history (that is in git, the lanes' `result.md` / `REVIEW.md` and the archives
-in `rounds/R1-R7/` and `swarm/ORCH/referee_round*.md`). Keep it short: an entry earns its place only if a future
-lane or brief would be planned differently because of it. Prune entries that are superseded.
+in `rounds/R1-R7/` and `swarm/ORCH/referee_round*.md`; "referee" below = `swarm/ORCH/referee_round3.md`). Keep it short:
+an entry earns its place only if a future lane or brief would be planned differently because of it. Prune entries that
+are superseded. msolve pitfalls: `rules/LANE.md`; cluster operations: `rules/CLUSTER.md`.
 
-Entry format:
+Entry format (omit "Reopen if" when it does not apply):
 
     ### K<n>. <title in a few words>
     - Lesson: <one to three sentences>
     - Scope: <exactly what was shown, under which conditions; what was NOT shown>
-    - Evidence: <proved / exact / CLAIM mod p / numerical / heuristic>
+    - Evidence: <proved / exact / CLAIM mod p / numerical / heuristic>. Source: <lanes, files>; added <date> by <agent>
     - Reopen if: <what would make the approach worth trying again>
-    - Source: <lanes and files>; added <date> by <agent>
+
+K1-K37: added 2026-11-18, extracted from rounds 1-7 by three agents and merged by the orchestrator.
 
 ## A. Mathematics: approaches and their limits
 
-(to be filled from the extraction of 18 Nov)
+### K1. Near symmetry everything is rigid
+- Lesson: Perturbative, continuation and bifurcation searches from a symmetric QS equilibrium return a symmetric one;
+  near regular symmetric data rigidity is proved (rank criterion + implicit function), and the exceptional symmetric
+  data found so far carry no compact nested tori. Do not plan deformation searches from symmetric seeds.
+- Scope: formal counts at Solov'ev, helical and other seeds (float), P1 Thm A, Thm C (M12, X2); X15, X17-X20, X22, X25,
+  X26 (vacuum and MHS, analytic or formal). Open and relevant to tori: axisymmetric equilibria with pressure in X26's
+  exceptional set E113 = 0; isodynamic seeds; X22's hyperboloidal pressure seed.
+- Evidence: proved (refereed; X21 audit). Source: P1 `theoremA.md`; X15, X25, X26 `theorem.md`; reports/quasisymmetry.tex
+- Reopen if: an equilibrium with nested compact tori in an exceptional set.
+
+### K2. Measure non-symmetry by the right quantity, on U
+- Lesson: "u not Killing" does not mean "B non-symmetric": exact all-order germs with u not Killing and B Euclidean-
+  symmetric exist (X4, X7). Pose local questions on U = {G != 0, dF ^ dG != 0}, where magnetic symmetry forces u
+  Killing; measure non-symmetry by the low part of the jet (base-point strain, Killing minors of the 4-jet; with
+  pressure the strain of u/a(p)), since jets non-symmetric only in their top two levels exist arbitrarily close to
+  symmetry (X15). Zero strain at a point cannot be excluded pointwise; it needs propagation along a curve (M22 Lemma 1).
+- Scope: vacuum and MHS class (b); X10 for the rank-one stratum (regular axis, analytic).
+- Evidence: exact + proved. Source: X4, X7, X10, X15 `result.md`; M22 `theorem.md`; referee X5, X7, X10
+
+### K3. Class (b) is the whole non-symmetric problem
+- Lesson: There is no hidden scalar condition to extract: the failure set of P1's rank route contains every
+  non-symmetric solution automatically. Attack class (b) through the original system (witness system with force
+  balance), not through det O_2.
+- Evidence: proved in outline + exact mod p. Source: M8, M9 `result.md`; referee M8, M9
+
+### K4. The general case far from symmetry: every route met the same core
+- Lesson: Exact elimination (M18, X13), the structure of the stage-10 conditions (M21), frames / Cartan-Kähler (M20),
+  near-symmetry (X15), non-isometric invariance (X16), restriction to curves, exterior differential systems, special
+  strata and torus identities (M28) all lead back to the finite stage-10/11 core; the blocker is the nonlinear part at
+  levels 3-5 (the 14-dim family of 3-jets reaching stage 9 has no parametrisation; from level 6 on everything is linear
+  with explicit pivots). A new lane on Q5 must say how it handles that core.
+- Scope: vacuum class (b) on U, formal jets; route assessments are heuristic, not impossibility proofs. Untested: the
+  Newton form as a jet engine, the one-torus Cauchy problem (M28).
+- Evidence: reductions proved or accepted in outline. Source: M21, M20, M18, M28 `result.md`;
+  `swarm/ORCH/vacuum_U_background.md`
+- Reopen if: a parametrisation of the 3-jet family or of its real points; a positivity tied to the strain / umbilic
+  discriminants; an argument using torus topology at the depth where flatness enters.
+
+### K5. Pointwise statements at axis points without symmetry need stage >= 10
+- Lesson: In the general vacuum case no pointwise statement at stage <= 9 at an axis point can hold: real stage-9 jets
+  with strain and W != 0 exist (M36, certified), and Theorem G*'s hypothesis fails at L <= 9 on half-turn-invariant
+  jets. Plan at stage >= 10 or use information along the axis.
+- Scope: refuted (AXG'_L) for L <= 9 and (A*_9); not refuted (AXG_10), (A*_10), M37's Prop. F / Cor. F'.
+  Non-extension of Y' jets to stage 10 is float evidence only.
+- Evidence: proved (computer-assisted). Source: M36, M37 `result.md`; referee M36, M37
+
+### K6. Lemma F: unique continuation at the crossing point
+- Lesson: Where the axis crosses a symmetry line the line ODEs have a regular singular point; its indicial analysis
+  replaced statements on whole lines with many parameters by ONE pointwise statement with fewer parameters. The most
+  productive structural step of rounds 5-7; it carried over to zeros of W on the line and to pressure. When a statement
+  on a curve has too many parameters, look for such a point first.
+- Scope: stellarator-symmetric case only (needs the line and its parity). Not covered: zero order M >= 6, h(x0) = 0
+  with M >= 2, g == 0 near x0; a statement for all M is impossible (helicoid fields, M34).
+- Evidence: proved in outline (indicial tables machine-checked). Source: M25, M27, M34, M35 `theorem.md`; referee M27, M34
+
+### K7. Isolated exceptional parameters at the first deciding stage: plan stage L+1
+- Lesson: In all four cases tested, a finite statement decided on slices at stage L failed for ALL parameters at
+  stage L on a finite set of parameter values and held at stage L+1, and the L+1 run was cheaper. State theorems and
+  plan symbolic runs at L+1 from the start.
+- Scope: (AX)(ii-b) on 16 h0 + g0 = 0 (<= 248 values at stage 9); (AX0)(ii) (1554 values of h at stage 9); (AX_p)(ii-b)
+  (16 values of p0); X29's umbilic guards (M26). All mod p. Not shown: that L+1 always suffices.
+- Evidence: CLAIM mod p; the pattern is heuristic. Source: referee M31, M34 addenda 2-3; M35 `result.md` 4.2; M26 A5
+- Reopen if: a lemma needs the lowest stage: then eliminate to the parameters and certify the exceptional set (K23).
+
+### K8. Exceptional loci without real points are common: plan the real step
+- Lesson: Several statements fail over C only on loci without real points (4h^2 + k^2 = 0 and similar), so a non-unit
+  ideal over Q or F_p is often no counterexample. Plan from the start: eliminate to the parameters and show the
+  eliminant has no real zero, or guard the positive form and prove the statement on the complement. Where reality is
+  used, a purely complex-algebraic proof cannot exist.
+- Scope: M18 (transfer rank), M22 R(9), M24 (B), X23, M26 (S0).
+- Evidence: exact (two primes; X23 over Q). Source: M18, M22, M24, X23 `result.md`; referee M22, X23
+
+### K9. Counts of conditions against unknowns are heuristic
+- Lesson: "Overdetermined by k" and "a zero set of dimension d is expected" were wrong or unexplained in at least eight
+  cases: conditions become dependent on special strata (symmetric jets, G = 0, W = 0, planar strata) or factor through
+  few parameters. Every known zero of the vacuum stage-10 conditions lies on such a locus, so a rigidity proof must use
+  the open conditions that exclude them (at least G != 0). Use counts to choose the first stage worth running (after
+  linear elimination; profile tails count as unknowns, so pressure needs one stage more); compute the actual rank on
+  the solution stratum before resting a lane on a count. Krull counts bound dimension from below only.
+- Scope: L2/M7 vs X1 (closed lines), M3 vs M10, M16, M15, M19, X33, M32 vs M36; at the first zero-dimensional stage
+  real solutions were present in every case examined (e.g. 55 real of 536 for (AX)(i) at stage 9).
+- Evidence: record (refereed). Source: referee M3, M10, M15, M16, M18, X1, X8, M32, M36; M31, M35 `result.md`
+
+### K10. Porting vacuum statements to pressure
+- Lesson: With pressure the conclusion is axisymmetry, not nonexistence; two-generation finite type fails with free
+  profiles; isodynamic jets satisfy the conditions to high order. Before a cluster campaign on a ported statement,
+  search for exact low-stage counterexamples and add an isodynamic guard.
+- Scope: X36 (exact counterexamples to (B_p) below stage 9 and to vacuum-form (R*_p) at stage 14), X24.
+- Evidence: exact over Q. Source: X24, X32, X36 `result.md`; M24 Lemma 1G
+
+### K11. Near-axis expansions: floors and orders
+- Lesson: Exact vacuum fields optimised near precise QA stall at a floor scaling with the minor radius (about rho^3 to
+  rho^4): the Garren-Boozer obstruction, not an optimiser limit; more "make it exact" runs in these basins measure the
+  same floor. In the formal expansion about closed axes, third order is no obstruction with pressure (certified closed
+  non-planar axes pass it); known explicit families die at order 4-5, family by family; no global sign / Fredholm
+  argument was found.
+- Scope: one stellarator-symmetric QA basin (L1, M5, M13; QH not validated); X28's hierarchy (regular closed axis);
+  vacuum third order on closed axes open (periodic orbits of M23's 7-number flow).
+- Evidence: numerical (floors); certified / exact over Q (X31, X30, X34). Source: L1, M5, M13, M23, X28, X31 `result.md`
+- Reopen if: a basin where the floor decays with resolution at fixed radius; a structural argument at order >= 4.
+
+### K12. On closed-line surfaces weak QS (W) is not Boozer QS
+- Lesson: When all lines of a surface close, the definitions split: (W) triple product < (B) Boozer < (S) one-system.
+  The closed-toroidal-line branch around a regular axis with |B| varying on the axis exists only in (W): Boozer QS needs
+  |B| constant on a regular axis. Four lanes (L2, M7, X1, X14) worked on this branch; whether a (W)-only field would
+  count is for the user to decide before more lanes go there.
+- Scope: definitions and axis condition proved (C1, L4 Lemma 2); finite closed-line zeros certified (X1, X14), no
+  periodic axis.
+- Evidence: proved + computer-assisted. Source: C1 `NOTES.md` R2, R8; L2, M7, X1, X14 `result.md`
+- Reopen if: the user accepts (W); a non-resonant closed-line branch in form (B).
+
+### K13. Constructions: published families, ansätze and brute force gave only symmetric solutions
+- Lesson: Every published exact non-symmetric equilibrium tested is not QS; simple geometric ansätze reduce to symmetry
+  by short exact arguments; enumerating finite ansätze with LM + deflation returned only symmetric or isodynamic
+  solutions. Do not rescan these. A new ansatz must exclude symmetric solutions by construction and be calibrated (K24).
+  Cheap first screen for any candidate: |B| constant on a regular axis; with all lines closed, every line of a surface
+  has the same max and min of |B|.
+- Scope: Landreman, Issan et al. (two papers), López, Sengupta families; affine u, planar lines, gluing, central-force
+  orbits, Salat-Kaiser seeds; C3-C5 brute force (float64).
+- Evidence: numerical + proved by hand. Source: reports/quasisymmetry.tex, quasisymmetric_search.tex; C3, C4, C5 `NOTES.md`
+- Reopen if: a new published exact family (screen it first with `src/qsdiag.py`).
+
+### K14. Without force balance nothing forces symmetry
+- Lesson: Non-Killing strong quasisymmetries exist locally without force balance (C4 families; M14 refutes Conjecture
+  T). A rigidity proof must use force balance; globally, on nested tori, frame symmetries of B/|B| are multiples of u
+  (M14 Lemma F).
+- Evidence: exact + proved. Source: C4 `NOTES.md`; M14 `result.md`, `lemma_tori.md`
+
+### K15. Integral identities and low-order sign arguments
+- Lesson: A flux-torus identity valid for all deformations is pointwise modulo a divergence and adds nothing at
+  symmetric seeds; no identity of differential order <= 2 in u gives a sign (the obstruction sits at about the 8-jet).
+  Only geometric scalars are periodic on a torus (quantities built from x_psi are quasi-periodic).
+- Scope: M4 (proved; exact mod p on 9 seeds), P2, C6. Not shown: nonlinear identities on class-(b) backgrounds.
+- Evidence: proved + record of failures. Source: M4 `identity.md`; P2 `identities.md`
+- Reopen if: an identity built for class-(b) jets, or a multiplier search at order >= 8.
+
+### K16. Ansätze invariant under non-isometric groups give no tori
+- Lesson: Solutions equivariant under a homothety, spiral similarity, or an isometry with chi-scaling have no compact
+  regular flux surface (X16 Thm 9); such ansätze can only serve the local germ question.
+- Evidence: proved. Source: X16 `theorem.md`, `result.md` Sec. 5
+- Reopen if: only for Q5: translation germs with kappa != 0 (X16 Thm 12).
+
+### K17. Degenerate branches are closed except at named gaps
+- Lesson: Isodynamic-type and degenerate branches are closed by proofs (|B| constant along closed lines with grad p !=
+  0; B.grad B = 0 with closed curved lines; vacuum with B.grad|B| = 0; non-degenerate zero-field axis; rank-one
+  stratum; gluing). Lanes there should aim only at the gaps: degenerate axis B = O(r^m), smooth non-analytic fields,
+  shells without axis, flat or rank-zero cores.
+- Evidence: proved (refereed). Source: reports/quasisymmetry.tex "Branches closed by proof"; C1-C3, C7, C8, X10
 
 ## B. Methods and tools
 
-(to be filled)
+### K18. Structure first, then computation
+- Lesson: Every finite statement decided for all parameters was first made small by structure (Lemma F, adapted
+  variables, the stage law K7) and then needed seconds to hours. Multi-parameter Gröbner runs submitted without such a
+  reduction stayed undecided at 128-380 GB for 11-48 h, and more memory rescued none; what finished were
+  reformulations (X35's toric form: 75 s / 1.7 GB instead of 34 min / 24 GB; M25's line variables). When a statement
+  needs a run of (AX)(i) size with >= 2 symbolic parameters, brief a structural or formulation lane rather than adding
+  cluster time; do not plan a proof whose last step is such a run.
+- Scope: decided runs and undecided runs with sizes and times in `rounds/R1-R7/JOBS.md` (15-18 Nov). Fewer variables is
+  not automatically smaller: degree and term count dominate (M21, M31).
+- Evidence: job logs. Source: JOBS.md; referee cluster addenda; X35 `toric_equivalence.md`; M26, M27 `result.md`
+- Reopen if: an F4 log shows convergence (degree stops growing, matrices shrink).
+
+### K19. Formulation rules for exact parametric runs
+- Lesson: (1) Generate the conditions without elimination, then eliminate linearly and fraction-free with constant
+  pivots; pivots polynomial in one parameter only if recorded as guards and saturated. (2) Do not eliminate further
+  into a dense core: few unknowns of high degree are worse than many of low degree. (3) Once a target is in the
+  radical, append it as an equation before the next target (AXP2b: < 1 s instead of 6-10 h). (4) Before a
+  multi-parameter job, run one-parameter lines locally to find the stage and any exceptional values.
+- Evidence: measured. Source: M27 `result.md` Sec. 4 (`ax9_post.py`); M31, M36 `result.md`; M35 `ax1.py --pelim 1`
+
+### K20. Sampling cannot exclude extra components
+- Lesson: Random parameter samples, F_p-point statistics, fixed rational slices and Krull counts see only components
+  that dominate the parameter space; a component over an image of codimension >= 1 is invisible, and a `[1]` decides
+  only its slice. Test a pointwise statement with slices through a suspected component (>= 2 symbolic parameters), or
+  search for components numerically first (K21).
+- Scope: M32's evidence for (AXG'_9) (F_p statistics, slices G9c-e `[1]`) was consistent with a false statement: M36's
+  real 3-fold Y' (image of codimension 2).
+- Evidence: proved by example. Source: referee M32, M36, M37
+
+### K21. Real points: Newton in coefficient space, then Krawczyk
+- Lesson: To find real points of a jet variety, run Gauss-Newton on the unreduced bilinear system of Taylor
+  coefficients from random starts, separate components by local nullity and the rank of the projection to the
+  parameters, then certify a point by interval Newton / Krawczyk (Arb, mpmath). This gave a rigorous counterexample in
+  one lane session where Gröbner bases were out of reach. Certificates prove one point or exclude one box, never a
+  branch; full-row contraction fails where the Jacobian is rank-deficient at every zero.
+- Scope: M36 (706 unknowns, 765 equations); X3, X12, X1, X14, M18, X27, X31 certificates. Homotopy continuation was
+  incomplete (M31: 396 of 535 points).
+- Evidence: proved (computer-assisted, refereed). Source: M36 `cert9.py`, `jetsys.py`; X3 `certify9.py`; X12, X14, M18
+
+### K22. Exact ranks without Gröbner bases; what mod p cannot say
+- Lesson: An exact rank at a rational point needs no Gröbner basis: a non-zero maximal minor mod one prime bounds the
+  rank over Q from below, an explicit solution family from above; the gcd of two minors over Q locates exceptional
+  parameters. Mod p, "small" rationals (1/1000) are arbitrary field elements (they say nothing about the limit), and
+  positive quantities (|B|^2) can vanish at small primes.
+- Evidence: exact. Source: X15 `certify_ranks.py`, X21, X23; referee M1, M12, X2
+
+### K23. Exact certificates over Q: what worked
+- Lesson: Whole-system Singular `lift` / `liftstd` over Q almost always timed out, and CRT reconstruction did not
+  converge. What worked: (a) lift only a minimal generator subset that is already unit mod p (M34: 5 of 19, 97 s);
+  (b) fraction-free elimination as a straight-line program, chart by chart, two independent checkers (M31); (c) exact
+  resultants with degree bounds (X30); (d) for one parameter t, lifts over Q(t) in several variable orders, gcd of the
+  targets (M22/X34: c(4k-13)^4); run time depends strongly on the order (M31 LD: 1.8 h vs > 11.5 h). Reduce first,
+  certify after. Checker pitfall: Singular reading stdin continues after an error and still prints VERIFIED; read the
+  full output and test every checker by fault injection.
+- Evidence: proved (certificates refereed). Source: M31 `theorem.md`, `result.md` Sec. 4; M34 `cert_subset.py`; X30
+  `certificate.md`; X34 `result.md`; `swarm/ORCH/cluster/x34_gcd.py`
+
+### K24. Calibrate before reading a numerical result as evidence
+- Lesson: About ten times in rounds 1-3 a stall was read as an obstruction (or a decrease as progress) and withdrawn.
+  Before posting a floor or "no solution": run the solver on a planted or known solution of the same system, double
+  resolution and validate on independent points, recompute projectors at each point, report the baseline hit rate.
+  For multistart searches report coverage (Good-Turing f1/n, minima clustered modulo the full symmetry group) and
+  calibrate with planted isolated and positive-dimensional zeros using the same objective, walls and start mode: hit
+  rates differed more than 30x between plants, so a pooled rate overstates sensitivity. A "positive minimum" needs
+  converged mixed-precision runs.
+- Scope: L5, L1, P2, L4, M5, M13, M15, M16 corrections; M38 + MS10a (f1/n = 0.60; 5 of 17 isolated plants never hit).
+- Evidence: record (referee-confirmed). Source: referee M2, M5, M13, M15, M16, M38 and its cluster addendum; M38 `result.md`
+
+### K25. Numerical searches drift to the degenerate loci
+- Lesson: Searches for non-symmetric jets at the first overdetermined stage (vacuum stage 10, MHS stage 11) all ended
+  undecided: they land on the symmetric locus or drift to the guard boundaries (G = 0, dF ^ dG = 0, W = 0, magnetic
+  symmetry, small strain), where residuals fall without a solution. Normalise grad p != 0, deflate isodynamic and
+  Killing (up to a flux-function factor) solutions and magnetic symmetry, report the distance to each locus at every
+  endpoint. Another search of this type is unlikely to decide: prefer exact elimination on slices, structure, or
+  certified local exclusions.
+- Scope: M16, X3, X12, M15, X5, X11, M18, M19, M38.
+- Evidence: numerical. Source: those lanes' `result.md`; referee X7; reports/quasisymmetry.tex "Pitfalls met"
+- Reopen if: a formulation where the guards are not attractors, with a calibration (K24).
+
+### K26. Truncated jets look non-symmetric
+- Lesson: A truncated jet solution is a symmetric solution plus free top-degree coefficients, so it looks
+  non-symmetric (and rank counts look flexible) until the obstruction appears, at about the 10-jet of B at generic
+  symmetric seeds. Test symmetry on degrees <= n - 2 only, promote candidates several degrees, prolong counts to N >= 10.
+- Evidence: numerical + exact. Source: C5 `kill_by_degree.py`; C2 `NOTES.md`; reports/quasisymmetry.tex "Formal rigidity"
+
+### K27. Stage conditions as Taylor coefficients of one function
+- Lesson: On Z_{L-1} the genuine level-L conditions are the degree-(L-4) Taylor coefficients of one explicit function
+  (vacuum: Delta(u.grad|grad chi|^2), M18 Lemma 1; MHS: M19 Lemma 1), linear in the strain (M21, X24). Build exports,
+  objectives and searches on these instead of assembling and projecting the full system.
+- Evidence: proved (accepted). Source: M18, M19, M21 `theorem.md`; X24 `strain_check.py`
+
+### K28. Re-centring along the axis: stage L+1 tests from stage-L data
+- Lesson: A stage-(L+1) jet re-centred along the axis gives a Zariski tangent vector of the stage-L variety; this
+  yields lighter tests (M32's det M on the stage-9 variety; M37's Prop. T, F). Only "stage L+1 implies the test" is
+  proved, and re-centring along e_z sees 21 of the 28 stage-10 conditions.
+- Evidence: proved as implications; CLAIM on slices. Source: M32, M37 `result.md`
+
+### K29. Exporter cross-checks that discriminate
+- Lesson: Comparing two exporters by the ideal at a point is weak when the expected ideal is linear. Compare the F_p
+  span of each stage at random parameter values at two primes, and special exports (guard charts) with the symbolic
+  export specialised. A claim about stage L needs an export of stage L alone (stage-(L+1) pivots relabel stage-L
+  polynomials). Engines that divide by g0 cannot be used at g = 0.
+- Evidence: referee findings. Source: referee M31; M34 `NOTES.md`
+
+### K30. The surface-free test is a filter, not an objective
+- Lesson: T = det(grad F, grad G, grad H) (F = |B|^2, G = B.grad F, H = B.grad G) is a cheap necessary test for
+  fields without a flux label; normalise point by point (T scales like B^9) and check on independent points. Do not
+  minimise it: lowering it raised the Boozer breaking eightfold.
+- Evidence: proved + numerical. Source: L4 `lemma1_test_structure.md`; L1 `NOTES.md`; `swarm/ORCH/screen.py`
+
+### K31. Local tool pitfalls (beyond msolve)
+- Lesson: Singular hangs under `ulimit -v` <= 2 GB (run it, like msolve, from the plain shell with an RSS watchdog,
+  e.g. `msrun.sh` in M27/M35); JAX needs more than 2 GB of virtual memory; importing numpy before setting thread caps
+  hangs multi-worker runs; `pkill -f <pattern>` kills the calling shell when the pattern is in its own command line
+  (kill by PID); `from <other lane's module> import *` rebinds module-level paths; judge progress by CPU time.
+- Evidence: observed. Source: referee M32, M34; M27 `result.md` Sec. 4; M28, M35, M38 `NOTES.md`; M26 `result.md`
 
 ## C. Process
 
-(to be filled)
+### K32. Check scope and interpretation as hard as proofs
+- Lesson: Two full second-referee audits (M17, X21) found no mathematical error in refereed proofs; the errors were
+  overstated scope in summaries, briefs and slice reports, readings of computations ("these jets are class (b)",
+  "never ends"), and solver-input defects. Spend review on hypotheses, scope sentences, the stratum a reading rests on,
+  fixed or forced slice coordinates, and solver inputs; a second full audit of refereed proofs has low yield.
+- Evidence: audit record. Source: M17 `audit.md`; X21 `result.md`; X9 `corrections.md`; referee M2, M9, M15, X5, X29
+
+### K33. Reductions drop cases: case table and known real jets
+- Lesson: Reductions replacing several finite statements by fewer ones repeatedly dropped a case or overstated an
+  equivalence. With every reduction require (a) a table of all configurations and the statement covering each, (b) the
+  direction of every implication between jet models and stages, (c) an evaluation of each new pointwise hypothesis on
+  the known real jets before it is used (M32's invariant stage-9 jets, M36's certified jets, M18's stage-10 jets, X7's
+  W = 0 family, helicoid fields).
+- Scope: M26 (lost case "s = 0, g == 0" -> (S0)), M32 ("<=>" only "=>"), M37 (G* fails on M32's jets), M34.
+- Evidence: refereed corrections. Source: M26 `result.md` Sec. 3; referee M32, M34, M37
+
+### K34. Brief for a named deliverable and name the allowed hypotheses
+- Lesson: Lanes briefed to decide a global nonlinear question by search ("zero, positive minimum or degeneration")
+  ended undecided (M15, M16, X3, X5, X11-X13); lanes with a named target (a lemma, a refutation, stated gaps)
+  delivered. The decisive steps used global hypotheses that germs lack (compact regular flux surfaces,
+  single-valuedness around the axis, closed u-orbits). Give every lane a concrete deliverable and stop criterion, and
+  state which global hypotheses it may use.
+- Evidence: record. Source: `rounds/R1-R7/HISTORY.md`; X16, X19, X25, X26, M20 `result.md`
+
+### K35. Restartable notes survive quota stops
+- Lesson: Lanes stopped by usage limits finished after restarts from `NOTES.md` and committed files (X29, X30), and the
+  restarts corrected earlier scope claims. Check quota before long lanes; re-check claims already copied elsewhere after
+  a restart.
+- Evidence: record. Source: `rounds/R1-R7/HISTORY.md` (X29, X30); referee X29, X30
+
+### K36. Human-readable accounts: a fresh test reader per draft
+- Lesson: For a text written for an outside reader, use a writer plus a test reader with only the target reader's
+  background, a FRESH reader for each review, and a fact check against the referee reports; together they caught
+  errors the writer and the first review missed.
+- Evidence: one instance (M29, M30). Source: `swarm/ORCH/guide_factcheck.md`; M30 `review_2.md`
+
+### K37. Keep lane-written job wrappers honest
+- Lesson: Cluster jobs died on limits inside the lanes' own scripts (internal timeouts below the Slurm limit,
+  `os.memfd_create` under the cluster's Python), and multi-target drivers carried on after an OOM, so "COMPLETED" jobs
+  held empty answers. Run a wrapper once on a tiny input on the cluster, compare its internal limits with Slurm's, read
+  every target's output, check the driver's target list against the statement, and record each generator's declared
+  guards in the repository.
+- Evidence: job logs. Source: `rounds/R1-R7/JOBS.md` (X32, X34, X36, AXP2b, UP rows); M26 `result.md` A5

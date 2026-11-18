@@ -1,4 +1,4 @@
-Last updated 2026-11-18 10:16 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-18 11:16 by the orchestrator (Claude Opus 5.5)
 
 # Cluster rules (orchestrator only)
 
@@ -24,6 +24,9 @@ Lanes request jobs as in `rules/LANE.md` (Cluster requests). This file is how th
   (msolve cannot checkpoint). Nodes up to about 1.5 TB. Exclude node1305.
 - A user may raise the time limit of a PENDING job (`scontrol update JobId=<id> TimeLimit=2-00:00:00`), not of a
   running one. To continue after a likely timeout, queue a replacement with `--dependency=afternotok:<id>`.
+- Scheduling: after a maintenance reservation the oldest pending jobs start first (age priority, about 4e4, outweighs
+  Nice 500): before the window ends give low-priority jobs Nice >= 20000. Jobs whose time limit reaches into a
+  reservation do not start before it. Requeueing or lowering running jobs needs the user's permission.
 - Jobs that may be preempted must not repeat the same work on restart: drivers that sample use `SLURM_RESTART_COUNT`
   (new seed, new output names; example `swarm/M38/search.py`, `swarm/M38/cluster/cal_job.sh`).
 
