@@ -13,7 +13,7 @@
 #   swarm/sw status                                        one line per agent
 #
 # TAG is one of: FOUND CLAIM DEAD LEMMA ASK INFO TOOL
-# Environment for `run`: SW_TIMEOUT=<seconds> (default 900), SW_MEM_GB=<1..6> (default 3), SW_VENV=desc (use .venv-desc, which has DESC).
+# Environment for `run`: SW_TIMEOUT=<seconds> (default 900), SW_MEM_GB=<1..6> (default 3).
 set -u
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT" || exit 1
@@ -139,7 +139,6 @@ do_run() {
   fi
   case $cores in *-*) nth=$(( ${cores#*-} - ${cores%-*} + 1 )) ;; *) nth=2 ;; esac
   py="$ROOT/.venv/bin/python"
-  [ "${SW_VENV:-}" = desc ] && py="$ROOT/.venv-desc/bin/python"
   avail=$(awk '/MemAvailable/ {print int($2/1024)}' /proc/meminfo)
   if [ "$avail" -lt 1000 ]; then
     echo "[sw] only ${avail} MB of RAM available on this machine: not starting. Wait a minute and retry, or shrink the job."

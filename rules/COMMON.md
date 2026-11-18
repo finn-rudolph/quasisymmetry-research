@@ -1,4 +1,4 @@
-Last updated 2026-11-18 12:38 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-18 12:41 by the orchestrator (Claude Opus 5.5)
 
 # Rules for every agent (lanes, referees, checkers, orchestrator)
 
@@ -69,8 +69,8 @@ Tags:
 - Python: `.venv`, built by `uv sync` from `pyproject.toml` and `uv.lock` (pinned: numpy, scipy, sympy, mpmath,
   python-flint, jax, matplotlib; pytest for tests). The same pins hold on the cluster. Lanes cannot install packages;
   a new dependency is a change to `pyproject.toml` by the orchestrator (`uv lock`, `uv sync`), so ask for it.
-  `.venv-desc` (DESC) is legacy. Singular and msolve are system tools. Run scripts from the repository root (it is
-  on `PYTHONPATH` in `swarm/sw run`).
+  Singular and msolve are system tools. Run scripts from the repository root (it is on `PYTHONPATH` in
+  `swarm/sw run`).
 - Shared code: `qslib/` (planned: small, essential, tested; `qslib/README.md`). `src/` is legacy (rounds 1-2) and will
   be removed once its acceptance-test tools are in `qslib/`.
 - Models: Claude lanes run on Fable at maximum effort (Opus at maximum effort is the fallback); Codex lanes on
