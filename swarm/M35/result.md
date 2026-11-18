@@ -1,10 +1,11 @@
 # M35 result: the line system with pressure and its Lemma F
 
-**Status (17 Nov 2026): the goal of the brief is reached as a reduction.** The pressure analogue of M25's line system
+**Status (18 Nov 2026): the goal of the brief is reached as a reduction; (AX_p) holds mod p at stage 11 on the slices
+tested (all three parts on one slice at two primes).** The pressure analogue of M25's line system
 is derived in closed form (normal orders 1 and 3, exact over Q) and validated four ways; the pressure analogue of M27's
 Lemma F is proved (Lemma F_p); so the stellarator-symmetric case WITH pressure near an elliptic axis rests on ONE
 pointwise statement (AX_p) at the axis crossing (Theorem A_p), instead of X36 / M26's (P_p) + (B_p)_L. (AX_p) itself is
-open; first evidence mod p on slices is in Section 4. No field, formal solution or torus is constructed or excluded.
+open; the evidence mod p on slices is in Section 4 (stage 11 is needed with pressure, one more than in vacuum). No field, formal solution or torus is constructed or excluded.
 Statements and proofs: `theorem.md`. Working notes: `NOTES.md`. Jets are not fields.
 
 ## 1. Main results, with evidence levels
@@ -75,16 +76,25 @@ Stage L uses the conditions of level n to X-order L - 1 - n (E4 to L-5, E6 to L-
 | (ii-b) | 9 | on the line 16 hh + g0 = 0: (1,-16,0,0), (3/4,-16,1/3,1/6) | both | NOT decided at stage 9 (no target in the radical), exactly as in vacuum on 16 h0 + g0 = 0 (M27); explained by the table: at j = 1 the level-1 equation gives (16 hh + g0) s_1 = 0 |
 | (ii-b) | 10 | the same two slices | both | all three targets in the radical on both slices at both primes (14 conditions in 12 unknowns; `runs/ax_sweep2.txt`): decided at stage 10, as in vacuum |
 | (ii-a) | 10 | (1,6,1/2,-1/3) | 65521 | NOT decided locally: 13 conditions (degree <= 12) in 12 unknowns after elimination; msolve on the base system stopped at 900 s / 2 GB (`runs/axp4_L10_iia.txt`). Needs the cluster. |
-| (i) | 10 | (1,6,1/2,-1/3), s0 = 3/2 | 65521 | **NOT the unit ideal** (msolve: Groebner basis with 2995 elements, 403 s, 1.3 GB). After linear elimination the stage-10 system is SQUARE: 9 conditions in 9 unknowns (vacuum: 10 conditions in 5 unknowns, unit); the four extra unknowns are profile tails. So over the algebraic closure of F_p there are stage-10 jets with non-zero strain at an axis-type point with pressure: stage 10 cannot decide (i). Stage 11: pending (cluster jobs 29430052 / 29430054; a local stage-11 generation was stopped after 11 min, no error, on the orchestrator's request). |
+| (i) | 10 | (1,6,1/2,-1/3), s0 = 3/2 | 65521 | **NOT the unit ideal** (msolve: Groebner basis with 2995 elements, 403 s, 1.3 GB). After linear elimination the stage-10 system is SQUARE: 9 conditions in 9 unknowns (vacuum: 10 conditions in 5 unknowns, unit); the four extra unknowns are profile tails. So over the algebraic closure of F_p there are stage-10 jets with non-zero strain at an axis-type point with pressure: stage 10 cannot decide (i). Stage 11: next rows. |
+| (i) | 11 | (1,6,1/2,-1/3), s0 = 3/2 | 65521, 32009 | **unit ideal at both primes** (cluster jobs 29430052, 29430054; generator 18-21 min, msolve about 1 min; `swarm/ORCH/cluster/JOBS.md`, 18 Nov 07:20) |
+| (i) | 11 | (-1,-6,2/3,1/5), s0 = -2 | 65521 | **unit ideal** (job 29430056) |
+| (ii-a) | 11 | (1,6,1/2,-1/3) | 65521, 32009 | **nr_2 and ni_2 in the radical at both primes** (jobs 29430051, 29430053; msolve -g 2 -m 2000, 33 min to 1 h 22 min). The reduced Groebner basis of the base system (s0 = 0) is {ni_2, nr_3, nr_2}: after the linear elimination the stage-11 ideal over this slice is the linear ideal of the Killing jets (see the check in Section 4.1) |
 
 So with pressure part (ii-b) behaves exactly as in vacuum (stage 9 off the line 16 hh + g0 = 0; stage 10 on it), with hh
 in place of h0. Parts (i) and (ii-a) need a HIGHER stage than in vacuum: at stage 10 they are not overdetermined (count
-above; in agreement with M19's count for invariant jets with pressure: stage 11 expected dimension +1, stage 12: -10).
+above; in agreement with M19's count for invariant jets with pressure: stage 11 expected dimension +1, stage 12: -10),
+and at STAGE 11 they hold on every slice tested. **So on the slice (h0, g0, p0, l0) = (1, 6, 1/2, -1/3) all of (AX_p)
+holds mod 65521 and mod 32009 with L = 11** (part (i) at the single value s0 = 3/2), with all profile tails and higher
+jets free. This is evidence (two primes, isolated parameter points), not a proof; nothing is certified over Q.
 Count at stage L (raw): sum over even n <= L - 1 of (n - 3)(L - n) conditions: 28 at L = 10, 44 at L = 11, 60 at L = 12.
 
-Not done: parameters symbolic; characteristic zero; whether a stage above 10 is needed for parts (i), (ii-a) with
-pressure (M19's counts suggest that the pointwise statement at a generic point needs stage 12 with pressure; at the
-crossing part (ii-b) needs stage 9 as in vacuum).
+Not done: parameters symbolic (cluster job AXPiibS pending); characteristic zero; part (i) beyond isolated values of
+s0; part (ii-a) beyond one slice.
+
+### 4.1 The stage-11 ideal with s0 = 0 on the slice (1, 6, 1/2, -1/3)
+
+SYMCHECK_TEXT
 
 ## 5. What remains open, and suggested next steps
 

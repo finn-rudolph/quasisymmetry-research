@@ -237,6 +237,9 @@ stage-8 jet with pressure, the explicit Solov'ev tokamak, M27's vacuum (ii-b) sl
 ## 7. Evidence for (AX_p)
 
 See `result.md` Section 4 (CLAIM level, mod p, slices): part (ii-b) holds at stage 9 on nine pressure slices at two
-primes; on the line 16 hh + g0 = 0 it needs stage 10, as in vacuum; parts (i), (ii-a) are not decided locally.
+primes; on the line 16 hh + g0 = 0 it needs stage 10, as in vacuum. Parts (i) and (ii-a) are NOT decided at stage 10
+with pressure (the stage-10 system for (i) is square and non-unit: there are stage-10 jets with non-zero strain over the
+algebraic closure of F_p) and hold at STAGE 11 on the slices run on the cluster: (i) on two slices, (ii-a) on one, at
+65521 and 32009. So the evidence supports (AX_p) with L = 11, one stage above vacuum's (AX).
 Remark (exact): under (H_1) (s^(x0) = 0, m_v''(x0) = 0) the level-1 condition alone gives (16 hh + g0) s^'(x0) = 0
 (table (iv) at j = 1, where Rem_E4 = O(X)); the rest of (ii-b) needs level 5.
