@@ -75,8 +75,9 @@ stage-9 axis-type variety; cores 6-9). M35 PAUSED until its cluster jobs (294300
 Lane cluster jobs queued during maintenance: M34 29430035-40, M32 29430041-49, M35 29430051-58 (JOBS.md).
 17 Nov ~13:20: M36, M37 ended and refereed ((AXG'_9) false; Theorem G needs L >= 10; Theorem G*); M38 launched (real
 stage-10 search at generic points of U, cores 6-9; user's choice; 4th slot left empty by the user). 17 Nov ~15:35: M38
-ended (no zero found, numerical; referee running); its cluster search MS10a/b/u/w (29456727-30) queued. Running now:
-none; M35 paused. Three slots free: ask the user before launching.
+ended (no zero found, numerical; referee running); its cluster search MS10a/b/u/w (29456727-30) queued.
+18 Nov 07:25: M35 RESUMED (its jobs AXPi, AXPi2, AXPiia reported `[1]`; AXPiia2 / AXPiibS still on the cluster). Running
+now: M35 (cores 13-15). Three slots free: ask the user before launching.
 Planned (agreed with the user 17 Nov 08:10, amended 08:20): launch a dedicated algebraic-geometry lane M36 only
 AFTER one of the four lanes has ended (4-lane cap), using M31's / M32's findings so far, with ONE concrete question neither lane covers (normal cone of the (AX) variety along the
 symmetric component, tropical weights / contracting C*-action, components of the stage-9 variety at an axis-type point,
@@ -187,14 +188,17 @@ reality; curves that exist without symmetry, where M28 found the obvious ones le
 
 ## 8. Pending orchestrator tasks
 
-- After maintenance (17 Nov 21:00): watch the (AX) jobs start; act on (AX) results (section 5).
-- Referee round-7 lanes as they end (M31, M32, M34, M36, M37 done 17 Nov; M38 referee running); M35 paused. Lanes
-  running: none; ask the user before filling the free slots.
+- Act on (AX) results (section 5): still running 18 Nov 07:25 are M25 AX 65521 and M27 AXP1/AXP2/AXm2h/AXP2h/AXh0 v2;
+  M27 AXP2b (8h0 + g0 = 0) has nr2, nr3 `[1]` at both primes, its ni2 target (nr2, nr3 appended) is 29530687-88.
+- Referee round-7 lanes as they end (M31, M32, M34, M36, M37, M38 done); M35 resumed 18 Nov 07:25 (referee it when it
+  ends). Ask the user before filling the free slots. (AX0)(i) (simple zero, s != 0) is open with (h, s) symbolic
+  (timeouts at stages 9 and 10; referee addendum 3 to M34): a candidate task for a lane.
 - M38's cluster search MS10a/u/w (29456727, 29456729-30; MS10b cancelled) and calibration CALa/CALp/CALb (29462091,
   29462093-94): when they end, run the analysis in `swarm/M38/cluster/README.md` (zeros; `cover.py ... --match
   swarm/M38/cluster/plants.json` for coverage; `cal_report.py out/M38/CAL` for the hit rate on planted zeros); any `zero`
   with W0, G0 != 0 is a candidate: refine10.py, then certify. Reading: isolated zeros are excluded only if N x rate >> 3.
-- When M31's LD (29430077) passes: it certifies only the final identity over five polynomials; the reduction from the raw
+- M31's LD: lift B passed `lineD_verify.py` (D_B of degree 427, not a power of h0); lift A timed out. Orders C/D/E
+  (29530689-91, `swarm/ORCH/cluster/m31_ld_order.sh`) print the gcd with D_B; `GCD_IS_H0_POWER` closes the line. It certifies only the final identity over five polynomials; the reduction from the raw
   stage-10 conditions (`swarm/M31/cluster/lineD_gen.py`) still needs a straight-line certificate checked by both of M31's
   checkers before (AX)(ii-b) on the line 16h + g = 0 counts as exact (referee M31).
 - Workstation-only, not the orchestrator's: modified run outputs in `swarm/M18`, `swarm/M5`, `swarm/M7`, `swarm/X3` and

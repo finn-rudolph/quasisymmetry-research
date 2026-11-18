@@ -2043,3 +2043,14 @@ random slices could not see them (M36's lesson again). Whether a root is real is
 h = 934 is `[1]`: the exceptional stage-9 jets there do not extend. Theorem A0 does not need stage 9: (AX0) at stage 10
 with h symbolic (AX0P2s10, AX0P1s10, both primes) is queued. AX0P1 (part (i), stage 9, (h, s) symbolic) timed out at both
 primes. Status of (AX0) for the simple zero: open with h symbolic; stage 10 is the test.
+
+## Cluster addendum 3 to M34 (18 Nov 07:25): (AX0)(ii) at stage 10 with h symbolic
+
+AX0P2s10 (part (ii), s = 0, stage 10, h symbolic, g_1 free; generator ELIM 76 -> 47 equations at 65521, 76 -> 52 at
+32003, GUARD h only): `[1]` for all five targets ay, az, s1, uy3, uz3 at 65521 and at 32003 (jobs 29465281, 29465278;
+44 min to 2 h 37 min per target, at most 35 GB). The exceptional stage-9 jets of addendum 2 do not extend to stage 10 for
+any h. With the guard locus h = 0 (decided locally at stage 9, hence at stage 10) this gives (AX0)(ii) mod p for all
+parameters (CLAIM, two primes). Part (i) (s != 0, (h, s) symbolic, 35 equations, GUARDS s, h) timed out at 40000 s at
+both primes (jobs 29465282, 29465280), as at stage 9. Status of the simple zero: (ii) decided mod p at stage 10; (i) open
+with (h, s) symbolic (slices only). Next for (i): a lighter formulation (one parameter symbolic on a family of lines, or
+M34's adapted / Laurent exporters), not a longer run of the same file.
