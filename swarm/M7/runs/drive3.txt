@@ -35,3 +35,43 @@ N=4 M=6 Nth=32 planar=False nx=586 nres=1665 |r0|=3.210e+01
 === 4 12 1 U:swarm/M7/u_c_N4_M8_p1.npz 1200
 N=4 M=12 Nth=56 planar=True nx=601 nres=2801 |r0|=8.529e-06
   start: b1:2.3e-06 a1:1.6e-06 c1:2.3e-06 a2:1.0e-06 b2:2.8e-06 d1:2.8e-06 e1:1.1e-06 a3:1.0e-06 b3:1.5e-06 c3m:1.0e-06 d2:1.5e-06 a4:2.3e-06 b4:3.3e-06 d3:3.4e-06 e3:1.2e-06 phi5:1.8e-06
+  progress 123s best |r|=4.353e-06
+  progress 244s best |r|=3.618e-06
+  progress 365s best |r|=3.088e-06
+  progress 486s best |r|=2.809e-06
+  progress 606s best |r|=2.654e-06
+  progress 727s best |r|=2.507e-06
+  progress 847s best |r|=2.320e-06
+  progress 967s best |r|=2.280e-06
+  progress 1088s best |r|=2.250e-06
+  progress 1209s best |r|=2.209e-06
+  progress 1330s best |r|=2.171e-06
+  progress 1450s best |r|=2.054e-06
+  nfev=1200 time=1469s |r|=1.899e-06 status=0
+  b1:4.7e-07 b1s:2.1e-16 a1:1.5e-07 c1:6.2e-07 a2:1.8e-07 b2:7.0e-07 c2:1.5e-07 d1:7.0e-07 e1:2.1e-07 a3:1.6e-07 b3:3.1e-07 c3m:1.5e-07 c3:1.4e-07 d2:3.0e-07 a4:3.4e-07 b4:7.5e-07 c4:3.0e-07 d3:7.8e-07 e3:3.5e-07 phi5:3.9e-07 per:1.2e-09
+  largest block norm 3.86e+00, largest last-2-mode norm 7.10e-04
+=== 5 12 1 U:swarm/M7/u_c_N5_M8_p1.npz 1200
+N=5 M=12 Nth=56 planar=True nx=826 nres=4089 |r0|=1.266e-05
+  start: b1:2.2e-06 a1:1.3e-06 a3:5.9e-06 b3:5.1e-06 d2:5.1e-06 a4:4.6e-06 b4:2.3e-06 d3:2.3e-06 a5:4.3e-06 b5:2.7e-06 d4:2.3e-06
+  progress 125s best |r|=1.209e-05
+  progress 247s best |r|=1.176e-05
+  progress 368s best |r|=1.142e-05
+  progress 490s best |r|=1.107e-05
+  progress 611s best |r|=1.077e-05
+  progress 731s best |r|=1.049e-05
+  progress 856s best |r|=1.037e-05
+  progress 977s best |r|=1.028e-05
+  progress 1098s best |r|=1.004e-05
+  progress 1869s best |r|=9.925e-06
+  progress 1990s best |r|=9.690e-06
+  progress 2112s best |r|=9.538e-06
+=== 4 8 0 U:swarm/M7/u_c_N4_M6_p0.npz 600
+N=4 M=8 Nth=40 planar=False nx=766 nres=2081 |r0|=5.251e-04
+  start: b1:3.7e-04 b1s:5.3e-05 a1:1.3e-04 c1:5.8e-05 a2:4.3e-05 b2:4.8e-05 c2:6.6e-05 d1:3.9e-05 e1:4.3e-05 a3:1.4e-04 b3:5.5e-05 c3m:7.3e-05 c3:6.1e-05 d2:9.8e-05 a4:5.8e-05 b4:1.1e-04 c4:9.1e-05 d3:8.5e-05 e3:1.1e-04 phi5:1.2e-04
+  progress 123s best |r|=2.674e-04
+  progress 244s best |r|=1.914e-04
+  progress 364s best |r|=1.677e-04
+  progress 485s best |r|=1.548e-04
+  nfev=600 time=591s |r|=1.446e-04 status=0
+  b1:9.4e-05 b1s:1.4e-05 a1:2.7e-05 c1:2.7e-05 a2:2.3e-05 b2:4.4e-05 c2:1.5e-05 d1:4.2e-05 e1:1.0e-05 a3:2.9e-05 b3:1.9e-05 c3m:1.6e-05 c3:1.8e-05 d2:3.7e-05 a4:1.9e-05 b4:2.4e-05 c4:2.7e-05 d3:2.1e-05 e3:1.1e-05 phi5:2.5e-05 per:1.3e-07
+  largest block norm 1.19e+02, largest last-2-mode norm 6.81e-03
