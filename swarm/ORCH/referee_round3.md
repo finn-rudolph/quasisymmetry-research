@@ -784,6 +784,13 @@ in python-flint fmpq_mpoly (995 terms), independent of Singular.
   Not evidence either way. The model files are saved (`runs/full2_p32003_L10.json`, `runs/full2_rank_p32003.json`)
   for a machine with more memory.
 
+Addendum (18 Nov, orchestrator, from the M39 prior-art check `swarm/M39/PRIOR_ART.md`): the msolve inputs behind
+`swarm/X13/result.md` l. 55-64 ("unit over F_32003, F_32009 and F_65521" for the eta-line, `runs/solve_line3_*.txt`) contain
+rational coefficients in characteristic p, and the four `_sat` files a parenthesised guard (`sat*(-12*k3v0)-1`, read by
+msolve as `sat-1`); msolve misreads both silently. That statement is UNSUPPORTED until rerun with correct inputs. It is
+not used in STATUS or KNOWLEDGE. (`fixed2_L8_msolve_p32003_slice0.ms` is affected too.)
+
+
 ## X14 (Codex; closed lines (W), planar S5 near Taylor degree 30, continues X1), ended 15 Nov
 
 Rerun here: `check_axis_shift.py` (exact, primes 65537 and 786433, K = 14, 16, 25, 30: PASS every row; its output file
