@@ -2085,3 +2085,9 @@ Addendum (18 Nov 11:41): MS10u (umbilic start mode, 120 569 runs): no `zero`; no
 f1/n = 0.53, Chao1 about 3.3e5 local minima. Calibration complete with CALb (plants 17-19: rates 1.6e-3 to 3.4e-3):
 isolated plants pooled 1.71e-3 per start; plants 1, 2, 5, 6, 7 (5 of 20) never hit, upper bounds about 2e-4. The reading of
 07:40 stands. MS10w still running.
+
+Addendum (18 Nov 13:42): MS10w (weaker walls, larger region; 109 618 runs, preempted three times, the new restart
+logic kept all chunks): no `zero`. The lowest values (f about 3e-10, below MS10a's) are unconverged runs (nostep / maxit,
+relative gradient 5e-3 to 4e-2), most of them close to W0 = 0 (W0/H^3 about 2e-3 to 4e-3): the same drift towards the
+degenerate locus as M38's near misses (KNOWLEDGE K25), not candidates. Coverage f1/n = 0.76. All four M38 cluster
+searches are now analysed; none found a real stage-10 jet with strain at a point of U.

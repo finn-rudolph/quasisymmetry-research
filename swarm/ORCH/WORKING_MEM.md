@@ -29,7 +29,7 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`. Files: `INDEX.md`. Current round: `r
 - M31 LD orders C/D/E (29530689-91): `GCD_IS_H0_POWER` would close (AX)(ii-b) on 16 h0 + g0 = 0.
 - M35: AXPiia3 (29533625, 29533631), AXPiia2b (29533633); append outcomes to `swarm/M35/REVIEW.md`.
 - M37: TS9e (29443285), TS10e 65521 (29443282) running; TS10h, TS10e 32003, BS10 (29443283-84, 86) pending.
-- M38: MS10w (29456730) running (MS10u and all CAL analysed 11:40); then the same analysis; append to the M38 cluster addendum in
+- M38: all searches and the calibration analysed (18 Nov 13:45); nothing left on the cluster. Archive: the M38 cluster addendum in
   `swarm/ORCH/referee_round3.md`.
 - M25: Z1h0 re (29532577) / im (29549125), 320G; G1g0 (29300413); about 40 older low-priority jobs (M22, M24, M25,
   M26, X32, X33).

@@ -1,4 +1,4 @@
-Last updated 2026-11-18 11:41 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-18 13:42 by the orchestrator (Claude Opus 5.5)
 
 # STATUS (round 8): what is proved, claimed, open
 
@@ -49,7 +49,7 @@ No proof here has been read by a human.
 - Q5 general case far from symmetry: is there a real stage-10 jet with strain at a point of U? Open. Numerical
   search (M38 + cluster MS10a: 142k runs) found none; coverage about 40 % of the basin mass; planted isolated zeros
   with small basins (5 of 20) were never hit, so isolated zeros are not excluded. MS10u (umbilic start mode, 121k runs):
-  no zero either. MS10w still running.
+  no zero either; MS10w (weaker walls, 110k runs): no zero, its lowest values unconverged near W0 = 0.
 - Q6 exceptional symmetric data (X22, X23, X26); Q7 finite trigonometric degree >= 3 (M28); Q8 near-axis closed
   non-planar curves at third order (M23, X28, X30, X31); Q9 cases outside every theorem (degenerate axis with
   u.B = 0, class (c) away from certified seeds, non-analytic fields, shells without axis).
