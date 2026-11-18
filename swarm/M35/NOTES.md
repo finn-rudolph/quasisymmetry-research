@@ -1,6 +1,47 @@
 # M35 notes: the line system with pressure and its Lemma F
 
-## RESUME HERE (paused 17 Nov ~09:35 machine time, on the orchestrator's request; waiting for cluster results)
+## RESUME HERE (state 18 Nov ~08:30 machine time)
+
+**Done since the pause (18 Nov).**
+- Cluster results recorded (result.md Sec. 4, theorem.md Sec. 7): at STAGE 11, (AX_p)(i) is `[1]` on two slices
+  ((1,6,1/2,-1/3) s0 = 3/2 at both primes; (-1,-6,2/3,1/5) s0 = -2 at 65521), (ii-a): nr2, ni2 `[1]` on (1,6,1/2,-1/3)
+  at both primes, base basis {ni2, nr3, nr2}. With (ii-b): all of (AX_p) holds mod two primes on that slice, L = 11.
+- result.md 4.1 (`ax1.py --symcheck 1`, local): on that slice the stage-11 ideal with s0 = 0 IS the linear ideal of the
+  Killing jets (the 18 eliminated deviations vanish on nr2 = ni2 = nr3 = 0).
+- New driver options in `ax1.py`: `--pelim 1` (elimination with parameter pivots, guards recorded and saturated; guard
+  powers stripped after each fraction-free substitution), `--g0 line`, `--plast 1` (parameters last, for `msolve -e`),
+  `--symcheck 1`. Control: vacuum (ii-b) with (h0, g0) symbolic at stage 9: `[1]` x 3 off the guards h0, g0, 16 h0 + g0
+  (= M27's parametric result, third engine).
+- result.md 4.2: (ii-b) with ONE parameter symbolic: at stage 9, s1 is in the radical but nr3, ni3 are not (16 isolated
+  exceptional p0 on the p0-line: degree-16 eliminant, shape position); at STAGE 10 all three targets are `[1]` on the
+  p0-line at 65521 and 32009; guards there = 16 hh + g0, hh, 32 hh + g0. So the natural stages with pressure are 10 for
+  (ii-b) and 11 for (i), (ii-a). AXPiibS (stage 9, 4 parameters) was cancelled by ORCH at my request.
+- Local limits: (i) at stage 11 needs > 2 GB in msolve (killed at 2 GB after 9 min; the cluster needs ~1 min); the
+  stage-11 generator takes 20 min alone (40 min under load) and < 3 GB.
+
+**Running locally when this was written** (check `runs/`): `ax_lines10.sh` -> `runs/ax_lines10.txt` (stage-10 lines
+l0, h0, g0 at 65521, then the three guard points p0 = -29/12, -5/3, -49/24 of the p0-line as numeric slices; expected
+`[1]` x 3 each); `ax1.py --L 10 --mode iib --pelim 1 --h0=1 --g0=6 --p0 sym --l0 sym --tag pl10` ->
+`runs/plane_p0l0_L10.txt` (two-parameter generation; if it finishes, run `msrun.sh` on `runs/pl10_{s1,nr3,ni3}.ms`).
+When they end: fill the placeholder LINES10_ROWS in result.md 4.2, sync.
+
+**Cluster jobs asked (cluster/README.md "Second batch").** S1 (submitted by ORCH 08:30, jobs 29533621 ff.): stage-11
+numeric slices AXPi2b, AXPi3-5, (AXPi6), AXPiia2b, AXPiia3-4: expected `[1]` / targets `[1]` with base basis
+{nr2, ni2, nr3}. S2 (asked): (ii-b) at stage 10 with symbolic parameters and `--pelim`: AXPiib10_pl, _hg, _line, then
+AXPiib10S (all four). S3 (asked): AXPiS = (i) at stage 11 with s0 symbolic. Still running from the first batch:
+AXPiia2 (29430055).
+Outcome -> action: all `[1]`: (AX_p) holds mod p on planes / lines of parameters; then AXPiib10S; then exact (Q) work
+on (ii-b) in M31's style (`SerBase(p=None)` works over Q). A non-unit answer with symbolic parameters = exceptional
+parameter values at that stage: extract them (`--plast 1`, `msolve -e`), rerun one stage higher (this is what happened
+at stage 9); a non-unit answer on a NUMERIC slice at stage 11 or 12 would be a candidate non-symmetric jet: check
+reality, rebuild over Q, verify with the `v3_cartesian.py` pattern, post at once.
+
+**Not done (optional, in this order).** A: Lemma F_p at a crossing with W = 0 and pressure (pressure analogue of M34's
+Lemma F0; recipe in the 17 Nov list below, item 3). B: closed-form level 5 and the linearised (AX_p) (item 4).
+C: exactness over Q (item 5). D: (ii-a), (i) with more than one symbolic parameter.
+
+### (17 Nov) notes kept for reference: queued-job table, msolve caveat, optional items
+
 
 **State.** Done and committed: the line system with pressure (normal orders 1, 3 in closed form, `pline.py`), validated
 five ways; Lemma F_p (theorem.md Sec. 4) and Theorem A_p (Sec. 5): the pressure case rests on ONE pointwise statement
