@@ -23,7 +23,7 @@ A proof that no such field exists would also settle the question. Approximate so
 of $10^{-5}$) are known and do not count.
 
 Which definition (the user's decision, 18 Nov 2026): "quasisymmetric" means the Boozer form
-$B=B(\psi,Martheta_B-Narphi_B)$, equivalently the two-term form with $C=C(\psi)$. The equivalences listed in the next
+$B=B(\psi,M\vartheta_B-N\varphi_B)$, equivalently the two-term form with $C=C(\psi)$. The equivalences listed in the next
 section hold when the field lines on a surface are not all closed; on surfaces where every line closes, the
 symmetry-field / triple-product form is strictly weaker ("weak quasisymmetry", called (W) in this project; Rodríguez,
 Helander, Bhattacharjee 2020, `refs/quasisymmetry_conditions.tex` l. 176-239; `KNOWLEDGE.md` K12). A nonexistence
