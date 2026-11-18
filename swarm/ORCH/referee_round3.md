@@ -2073,3 +2073,8 @@ zero with a basin like plants 1, 2, 5, 6, 7 (rate < 2e-4, N x rate < 30 as an up
 and that is 5 of 17 plants. Positive-dimensional zero sets like the planted 3-planes are excluded except for small-basin
 ones like plane 2. Status unchanged: numerical evidence only; Question 5 at stage 10 on U stays open. MS10u, MS10w and
 CALb (plants 17-19) are still running.
+
+Addendum (18 Nov 11:41): MS10u (umbilic start mode, 120 569 runs): no `zero`; no run below f = 1e-6; coverage
+f1/n = 0.53, Chao1 about 3.3e5 local minima. Calibration complete with CALb (plants 17-19: rates 1.6e-3 to 3.4e-3):
+isolated plants pooled 1.71e-3 per start; plants 1, 2, 5, 6, 7 (5 of 20) never hit, upper bounds about 2e-4. The reading of
+07:40 stands. MS10w still running.
