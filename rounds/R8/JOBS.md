@@ -8,3 +8,15 @@ NOTE (orchestrator). Request names are `<lane>/<request>`, the request itself is
 | time | request | event | job IDs | details |
 |---|---|---|---|---|
 | 11-18 10:16 | - | NOTE | - | Round 8 log opened. Still running or queued from round 7: see `swarm/ORCH/WORKING_MEM.md` |
+| 11-18 11:25 | M27/AXm2h | OUT | 29399637, 29399644 | base at 65521 / 32009: msolve stopped by the driver's internal timeout (80000 s = 22 h 13 min), no answer. Job state COMPLETED, so Slurm cancelled the afternotok replacements 29532600-01 |
+| 11-18 11:25 | M27/AXP2 | OUT | 29399645 | 32009: targets nr2, s1v, nr3 each stopped at the per-target timeout (7 h 47 min), no answer; replacement 29532602 cancelled (same reason) |
+| 11-18 11:25 | M27/AXP1 | OUT | 29399641 | 32009: TIMEOUT at 24 h, no answer; its 48 h replacement 29532599 is pending (memory quota) |
+| 11-18 11:25 | M27/AXm2h, M27/AXP2 | SUB | 29549114-16 | resubmitted by hand with 48 h: AXm2h 32009 (29549114) / 65521 (29549115), AXP2 32009 target nr2 (29549116); 32 cores, 380G, MS_TIMEOUT 170000, -m 2000 |
+| 11-18 11:25 | M34/AX0P2 | OUT | 29430035 | 65521, stage 9: TIMEOUT at 11.5 h (superseded by the stage-10 result) |
+| 11-18 11:25 | M35/S1 | OUT | 29533621-24, 29533627-29 | (AX_p)(i), stage 11, base `[1]` each: AXPi2b (-1,-6,2/3,1/5; s0=-2) at 32009; AXPi3 (2,10,1/3,-1,3/2), AXPi4 (-1/2,4,3/2,1/2,1/2; h^ = 0), AXPi5 (3/4,-16,-2,1/3,1/6; 16h^+g0 = 0) at 65521 and 32009 (generator ~19 min, msolve 1 min; AXPi4 ~1 h) |
+| 11-18 11:25 | M35/S1 | OUT | 29533626, 29533632 | (AX_p)(ii-a), stage 11, AXPiia4 (3/4,-16,1/3,1/6; on 16h^+g0 = 0) at 65521 and 32009: nr2 `[1]`, ni2 `[1]`; base basis {ni2, nr3, nr2, s1} |
+| 11-18 11:25 | M35/AXPiia2 | OUT | 29430055 | (AX_p)(ii-a), stage 11, (-1,-6,2/3,1/5) at 65521: nr2 `[1]`, ni2 `[1]` (2 h 27 min) |
+| 11-18 11:25 | M35/S1 | NOTE | 29533625, 29533631, 29533633 | AXPiia3 (65521, 32009) and AXPiia2b (32009) still running |
+| 11-18 11:25 | M35/S2, M35/S3 | NOTE | - | M35's ASK of 08:20 ((ii-b) at stage 10 with symbolic parameters; (i) with s0 symbolic) NOT submitted: M35 has ended; input to round-8 planning (its referee recommends S3 first) |
+| 11-18 11:25 | M38/MS10u, M38/CAL | OUT | 29456729, 29462094 | MS10u (10 h 51 min) and CALb (9 h 30 min) finished; analysis job 29549122 (ana.py, cover.py on MS10u, cal_report.py on all CAL) queued |
+| 11-18 11:25 | M25/Z1h0 | OUT | 29300402 | imaginary part: OUT_OF_MEMORY at 128G after 3 h 48 min; resubmitted as 29549125 (32 cores, 320G, 24 h); real part rerun 29532577 pending |

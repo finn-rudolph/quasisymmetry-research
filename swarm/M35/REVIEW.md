@@ -147,3 +147,10 @@ In "Open questions", replace the Q4 line by:
   (b) Prop. 1 to ACCEPTED: v3_cartesian with all jets symbolic (the residual identity as polynomials); (c) Lemma F_p at a
   W = 0 crossing with pressure (M35 NOTES item 3: cross.py at g0 = 0); (d) exact (Q) work for (ii-b) at stage 10 in
   M31's style (`SerBase(p=None)` works over Q); (e) copy the referee's cart8.py into swarm/M35/ if wanted.
+
+## Addendum (orchestrator, 18 Nov 11:25): cluster slices S1
+
+Stage 11, all `[1]` (rounds/R8/JOBS.md): part (i) base on (-1,-6,2/3,1/5; s0 = -2) now at both primes, and on three
+new slices at 65521 and 32009: (2,10,1/3,-1,3/2), (-1/2,4,3/2,1/2,1/2) with h^ = 0, (3/4,-16,-2,1/3,1/6) with
+16 h^ + g0 = 0. Part (ii-a) nr2, ni2 on (-1,-6,2/3,1/5) at 65521 and on (3/4,-16,1/3,1/6) (on 16 h^ + g0 = 0) at both
+primes, base basis {ni2, nr3, nr2, s1}. Still running: AXPiia3, AXPiia2b. Grade unchanged: CLAIM, isolated points.
