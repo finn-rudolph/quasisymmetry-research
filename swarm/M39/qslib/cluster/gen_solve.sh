@@ -23,12 +23,14 @@
 # ANSWER (crash, kill, timeout, empty or truncated output, missing or rejected input); 2 if the generator failed;
 # 64 for a usage error.  So Slurm marks the job FAILED unless every answer is there (afternotok fires).
 # Needs: bash, python3 (standard library only), msolve on PATH.  No lane-specific code; the classification of answers
-# is qslib.msolve's (qslib/README.md).  Under Slurm run it through swarm/ORCH/cluster/shell_job.sbatch.
+# is qslib.msolve's (qslib/README.md).  The directory that holds qslib is put first on PYTHONPATH, also for the
+# generator (e.g. -g "python -m qslib.engines.axis ... --out DIR").  Under Slurm run it through
+# swarm/ORCH/cluster/shell_job.sbatch.
 set -u
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 ROOT=$(cd "$HERE/../.." && pwd)                 # the directory that contains the package qslib
 GEN=""; TMO=30000; THR=${SLURM_CPUS_PER_TASK:-1}; PAIRS=0; MODE=g1; ELIM=0; LIN=""; OUT=""; EXTRA=""; LINT=1; STALE=0
-usage() { sed -n '2,25p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 64; }
+usage() { sed -n '2,27p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 64; }
 while getopts "g:t:j:m:G:e:l:o:x:nSh" opt; do
   case $opt in
     g) GEN=$OPTARG ;; t) TMO=$OPTARG ;; j) THR=$OPTARG ;; m) PAIRS=$OPTARG ;; G) MODE=$OPTARG ;; e) ELIM=$OPTARG ;;
@@ -43,6 +45,7 @@ PY=${PYTHON:-python3}; command -v "$PY" >/dev/null 2>&1 || PY=python
 command -v "$PY" >/dev/null 2>&1 || { echo "gen_solve: no python on PATH" >&2; exit 64; }
 command -v msolve >/dev/null 2>&1 || { echo "gen_solve: no msolve on PATH" >&2; exit 64; }
 export OMP_NUM_THREADS=$THR PYTHONDONTWRITEBYTECODE=1
+export PYTHONPATH="$ROOT${PYTHONPATH:+:$PYTHONPATH}"      # qslib importable by the generator too
 [ -z "$OUT" ] || mkdir -p "$OUT" || exit 64
 T0=$(date +%s)
 echo "gen_solve: host $(hostname) job ${SLURM_JOB_ID:-none} start $(date -Is) msolve $(msolve -V 2>&1 | head -1)"
@@ -80,7 +83,7 @@ for f in "$@"; do
         --pairs "$PAIRS" --elim "$ELIM" --verbose 2 --extra "$EXTRA")
   [ -z "$LIN" ] || args+=(--linalg "$LIN")
   [ "$LINT" -eq 1 ] || args+=(--no-lint)
-  block=$(PYTHONPATH="$ROOT${PYTHONPATH:+:$PYTHONPATH}" "$PY" -m qslib.msolve "${args[@]}" 2>&1); rc=$?
+  block=$("$PY" -m qslib.msolve "${args[@]}" 2>&1); rc=$?
   printf '%s\n' "$block"
   line=$(printf '%s\n' "$block" | grep -m1 '^   answer:' | sed 's/^   answer: //' | cut -c1-120)
   if [ "$rc" -ne 0 ]; then

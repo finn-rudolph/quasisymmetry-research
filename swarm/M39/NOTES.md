@@ -1,11 +1,14 @@
-Last updated 2026-11-18 15:14 by M39 (Claude Fable 5.2)
+Last updated 2026-11-18 15:53 by M39 (Claude Fable 5.2)
 
 # M39 notes: the shared library `qslib`
 
-Status (15:14): items 1, 2, 3, 4 done and tested (211 tests, 32 s): `exact.py`, `msolve.py`, `acceptance.py`
-(port of qsdiag for Cartesian and coordinate-map candidates, pointwise Killing defect, `evaluate`),
-`cluster/gen_solve.sh` (7 local tests: exit 1 on any NO ANSWER, 2 on generator failure, stale targets refused).
-Next: README (item 6), then item 5 (engines; copies only), then result.md.
+Status (15:53): items 1-4 and 6 done and tested (211 tests, 32 s). Item 5 in progress and working: engines copied
+into `qslib/engines/` (pline, pcross from M35; axis = port of M35 ax1.py as functions + CLI; jetsys from M36);
+regression suite `tests/test_engines.py` + `tests/engine_checks.py` (subprocesses): (AX)(i) 536 / 535 by the library
+copy (13 s each) AND by M31's engine imported from its lane (0.5 s); (AX_p)(ii-b) stage-9 slices; the referee's
+cart8.py run unchanged against the library copy: ALL OK; symbolic h0 export = numeric slices (stage 8) and stage-9
+targets unit; M36 jet 1.6e-59; X3 / X12 through vj (by path) and jetsys, q10 = 2244.73059 / 3.3557e-6.
+Next: finish test_engines (one toy test to fix), README section for engines, result.md, clean scratch.
 
 ## Done so far (files in `swarm/M39/qslib/`)
 
