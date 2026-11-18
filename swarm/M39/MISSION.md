@@ -1,4 +1,4 @@
-Last updated 2026-11-18 12:31 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-18 12:38 by the orchestrator (Claude Opus 5.5)
 
 # M39: the shared library `qslib` (round 8) — DRAFT brief, not launched
 
@@ -21,7 +21,8 @@ unused since 12 Nov except for the acceptance-test tools named in `PROBLEM_STATE
 
 ## Where to write
 
-Develop the package in `swarm/M39/qslib/` (package `qslib`, tests in `swarm/M39/qslib/tests/`); your own scratch,
+Develop the package in `swarm/M39/qslib/` (package `qslib`, tests inside it in `swarm/M39/qslib/tests/`, so that
+package and tests move together); your own scratch,
 notes and logs in `swarm/M39/` as usual. After the review the orchestrator moves the package to the top-level
 `qslib/`; write imports so that this move changes nothing (`import qslib...`, never paths into `swarm/M39`). Do not
 edit anything outside `swarm/M39/` (not `src/`, `rules/`, other lanes, `swarm/sw`): list such follow-up changes in
@@ -32,9 +33,11 @@ edit anything outside `swarm/M39/` (not `src/`, `rules/`, other lanes, `swarm/sw
 - Small and essential: only what at least two future lanes will plainly need, or what prevents a known class of
   silent error. When unsure, leave it out and list it in `result.md` as a candidate.
 - Every public function has a docstring and at least one test; the whole test suite runs in a few minutes on two
-  cores under 3 GB: `swarm/sw run M39 -m unittest discover -s swarm/M39/qslib/tests -t swarm/M39` (no pytest in
-  `.venv`; use `unittest`).
-- Dependencies: only what `.venv` has (numpy, scipy, sympy, mpmath, jax, python-flint); heavy ones (jax) imported
+  cores under 3 GB with pytest: `swarm/sw run M39 -m pytest -q swarm/M39/qslib/tests` (during development put
+  `swarm/M39` on the path, e.g. a `conftest.py` in `swarm/M39/`, so that `import qslib` resolves there; after the
+  move the command is `pytest qslib/tests`).
+- Dependencies: only those pinned in `pyproject.toml` (`uv.lock`; numpy, scipy, sympy, mpmath, python-flint, jax,
+  matplotlib, pytest); a new one needs the orchestrator (ask, with the reason); heavy ones (jax) imported
   lazily inside the function that needs them.
 - Stable, explicit interfaces; no global state; no printing in library functions; deterministic.
 
@@ -70,7 +73,8 @@ edit anything outside `swarm/M39/` (not `src/`, `rules/`, other lanes, `swarm/sw
    KNOWLEDGE K38). Justify the choice in `result.md`. A second, independent engine stays the rule for decisive claims
    (`rules/COMMON.md`, Standards): the library does not replace it, it makes the check cheap.
 6. **`qslib/README.md`**: purpose and policy, a one-screen usage example per module, the msolve format pitfalls (the
-   list that will then be removed from `rules/LANE.md`), how to run the tests, how to add to the library.
+   list that will then be removed from `rules/LANE.md`), how to run the tests (pytest), how to add to the library, and that
+   dependencies come from `pyproject.toml` / `uv.lock` only.
 
 Not wanted: new mathematics; refactoring old lanes to use the library; a packaging setup; anything for the cluster
 beyond item 3; a catalogue of everything that exists.
