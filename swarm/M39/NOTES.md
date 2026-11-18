@@ -1,10 +1,11 @@
-Last updated 2026-11-18 14:51 by M39 (Claude Fable 5.2)
+Last updated 2026-11-18 15:00 by M39 (Claude Fable 5.2)
 
 # M39 notes: the shared library `qslib`
 
-Status (14:51): `qslib/exact.py` written and tested (13 tests pass); `qslib/msolve.py` written (strict parser / linter,
-writer with self-check, runner, answer parser, vdim), smoke-tested, tests being written. Linter over the 473 tracked
-inputs: 5 s, 40 files with errors (list below).
+Status (15:00): items 1 and 4 done and tested: `qslib/exact.py` (13 tests), `qslib/msolve.py` (strict parser / linter,
+writer with self-check, runner, answer parser, vdim; 97 format tests, 82 live tests with msolve and Singular: writer
+round trip against Singular std at two primes and over Q, 38 pitfalls pinned, runner NO_ANSWER cases incl. the
+OMP_NUM_THREADS trap). Whole suite: 192 tests, 13 s. Next: cluster driver (item 3), acceptance (item 2), README.
 
 ## Plan (order of the brief)
 

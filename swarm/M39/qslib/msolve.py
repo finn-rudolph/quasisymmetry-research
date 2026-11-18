@@ -34,10 +34,10 @@ import hashlib
 import os
 import re
 import resource
+import select
 import signal
 import subprocess
 import sys
-import tempfile
 import time
 from fractions import Fraction
 from math import gcd
@@ -50,6 +50,7 @@ __all__ = ["UNIT", "BASIS", "SOLUTIONS", "NO_ANSWER", "Issue", "LintReport", "Pa
 
 INT32_LIMIT = 2**31          # msolve: characteristic < 2^31; a first-written coefficient >= 2^31 is truncated
 MAX_EXPONENT = 32767         # msolve stores exponents in 16 bits (x^65536 is read as x^0); we stay below 2^15
+LOG_LIMIT = 50 * 2**20       # run_msolve writes at most this many bytes of msolve's messages to log_path
 ERROR, WARNING = "error", "warning"
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -481,6 +482,10 @@ def format_input(polys, char: int, variables=None, *, guards=(), target=None, ke
     if char and (char >= INT32_LIMIT or not exact.is_prime(char)):
         raise ValueError("characteristic must be 0 or a prime below 2^31: %d" % char)
     polys, guards = list(polys), list(guards)
+    if variables is not None:
+        variables = tuple(variables)
+        if len(set(variables)) != len(variables) or not all(isinstance(v, str) and _NAME_RE.match(v) for v in variables):
+            raise ValueError("variable names must be distinct identifiers [A-Za-z_][A-Za-z0-9_]*")
     raw = []                                        # (kind, names, terms)
     for kind, group in (("gen", polys), ("guard", guards), ("target", [] if target is None else [target])):
         for f in group:
@@ -490,7 +495,7 @@ def format_input(polys, char: int, variables=None, *, guards=(), target=None, ke
             raw.append((kind, names, terms))
     if not polys:
         raise ValueError("no generators: msolve prints nothing for an empty list")
-    base = tuple(variables) if variables is not None else raw[0][1]
+    base = variables if variables is not None else raw[0][1]
     if len(set(base)) != len(base) or not all(_NAME_RE.match(v) for v in base):
         raise ValueError("variable names must be distinct identifiers [A-Za-z_][A-Za-z0-9_]*")
     index = {v: i for i, v in enumerate(base)}
@@ -885,7 +890,8 @@ def run_msolve(input_path, output_path=None, *, timeout: float, mode: str = "g2"
     lint      : lint the input first (default); an input with errors is NOT run and gives NO_ANSWER.
     cores     : CPU list for `taskset -c` (e.g. '0-3'); None: inherit the caller's affinity.
     output_path: default `<input>.out`; an existing file is removed first, so that a stale answer cannot be read.
-    log_path  : file for msolve's stdout / stderr (default: a temporary file; its tail is kept in the Run).
+    log_path  : file for msolve's messages (stdout and stderr; at most 50 MB are written).  The tail of the messages
+                is kept in the Run in every case.
     The answer is NO_ANSWER unless msolve exits with status 0 before the timeout and the output is complete."""
     if mode not in ("g1", "g2", "solve"):
         raise ValueError("mode must be 'g1', 'g2' or 'solve'")
@@ -926,18 +932,44 @@ def run_msolve(input_path, output_path=None, *, timeout: float, mode: str = "g2"
         cmd += ["-v", str(int(verbose))]
     cmd += [str(a) for a in extra_args]
     env = dict(os.environ, OMP_NUM_THREADS=str(threads))
-    log = open(os.fspath(log_path), "w+b") if log_path is not None else tempfile.TemporaryFile()
+    logf = open(os.fspath(log_path), "wb") if log_path is not None else None
     t0 = time.monotonic()
+    tail, nlog = b"", 0
     try:
         try:
-            proc = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT, env=env,
-                                    start_new_session=True)
+            proc = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                    env=env, start_new_session=True)
         except OSError as e:
             return record(_no("cannot start %s: %s" % (cmd[0], e.strerror), mode), cmd, rep=rep)
+        # msolve's messages come through a pipe that is drained here: a run that floods stderr (a spinning msolve
+        # can print 25 MB per second) then costs no disk space; only the tail and at most LOG_LIMIT bytes are kept
+        fd = proc.stdout.fileno()
+        os.set_blocking(fd, False)
         deadline = t0 + timeout
-        timed_out = False
-        nap = 0.002
+        timed_out, open_, nap = False, True, 0.002
+
+        def drain():
+            nonlocal tail, nlog, open_
+            try:
+                chunk = os.read(fd, 1 << 16)
+            except BlockingIOError:
+                return False
+            if not chunk:
+                open_ = False
+                return False
+            tail = (tail + chunk)[-800:]
+            if logf is not None and nlog < LOG_LIMIT:
+                logf.write(chunk[:LOG_LIMIT - nlog])
+            nlog += len(chunk)
+            return True
+
         while True:
+            if open_:
+                if select.select([fd], [], [], nap)[0]:
+                    drain()
+                    nap = 0.002
+            else:
+                time.sleep(nap)
             pid, status, ru = os.wait4(proc.pid, os.WNOHANG)
             if pid:
                 break
@@ -949,17 +981,18 @@ def run_msolve(input_path, output_path=None, *, timeout: float, mode: str = "g2"
                     pass
                 pid, status, ru = os.wait4(proc.pid, 0)
                 break
-            time.sleep(nap)
             nap = min(0.05, nap * 1.5)
         rc = os.waitstatus_to_exitcode(status)
         proc.returncode = rc                      # the child has been reaped here, not by Popen
         seconds = time.monotonic() - t0
-        log.flush()
-        size = log.seek(0, os.SEEK_END)
-        log.seek(max(0, size - 600))
-        tail = log.read().decode("utf-8", "replace")
+        for _ in range(64):                       # what is left in the pipe (bounded: at most 4 MB)
+            if not (open_ and drain()):
+                break
+        proc.stdout.close()
+        tail = tail.decode("utf-8", "replace")
     finally:
-        log.close()
+        if logf is not None:
+            logf.close()
     if timed_out:
         ans = _no("timeout after %.0f s (killed)" % timeout, mode)
     elif rc != 0:
