@@ -84,7 +84,8 @@ def lin_elim(polys, names, p, protect=(), params=(), parameter_pivots=False):
     (their irreducible factors), and powers of the guards are divided out of the substituted polynomials.
 
     polys: python-flint nmod_mpoly over Z/p in one context with variable names `names`; protect: names never
-    eliminated (targets, parameters).  Returns (reduced polys, [(variable, numerator, pivot)], guards).
+    eliminated (targets); params: the symbolic parameters (never eliminated either).
+    Returns (reduced polys, [(variable, numerator, pivot)], guards).
     The reduced system is equivalent to the input where the guards do not vanish."""
     polys = [f for f in polys if not f.is_zero()]
     if not polys:
@@ -92,7 +93,8 @@ def lin_elim(polys, names, p, protect=(), params=(), parameter_pivots=False):
     ctx = polys[0].context()
     gens = list(ctx.gens())
     zero = ctx.from_dict({})
-    pset, protect = set(params), set(protect)
+    pset = set(params)
+    protect = set(protect) | pset                     # a parameter is never eliminated
     guards, subs = [], []
 
     def ptype(c):

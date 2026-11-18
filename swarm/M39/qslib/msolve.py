@@ -125,6 +125,7 @@ class LintReport:
     KEEP = 3        # examples kept per code
 
     def add(self, code, poly, message):
+        """Record one finding (code: a key of CODES; poly: 1-based polynomial number or None)."""
         n = self.counts.get(code, 0)
         self.counts[code] = n + 1
         if n < self.KEEP:
@@ -142,6 +143,7 @@ class LintReport:
 
     @property
     def ok(self) -> bool:
+        """True if the input is inside the strict format or one of its tolerated variants (no error)."""
         return not self.errors
 
     def summary(self) -> str:

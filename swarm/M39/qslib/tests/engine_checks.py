@@ -49,7 +49,8 @@ def ax_i_crosscheck(h0, g0, s0, work, L="9"):
     from qslib import msolve
     sys.path.insert(0, os.path.join(repo_root(), "swarm", "M31"))
     import qexp                                   # lane M31's exact engine (divides by g0)
-    import slices                                 # only its pure functions: passes(), used(); nothing is written there
+    import slices                                 # only its pure function passes(); nothing is written there
+    assert os.path.dirname(os.path.abspath(qexp.__file__)) == os.path.join(repo_root(), "swarm", "M31")
     E = qexp.QEng(int(L), h0, g0, s0, verbose=False)
     for w in range(5, int(L) + 1):
         E.solve_stage(w)
@@ -82,8 +83,10 @@ def cartesian(seed, nt):
     sys.modules["pline"], sys.modules["pcross"] = pline, pcross       # the script's bare imports get the library copies
     script = os.path.join(repo_root(), "swarm", "M35", "review_checks", "cart8.py")
     sys.argv = [script, seed, nt]
-    runpy.run_path(script, run_name="__main__")
-    print("RESULT ran %s" % os.path.relpath(script, repo_root()))
+    g = runpy.run_path(script, run_name="__main__")
+    # the script must have used the library copies, not the lane's files
+    assert g["LineSystem"] is pline.LineSystem and g["SerBase"] is pcross.SerBase and g["XS"] is pcross.XS
+    print("RESULT ran=%s engine=%s" % (os.path.relpath(script, repo_root()), pline.__name__))
 
 
 if __name__ == "__main__":

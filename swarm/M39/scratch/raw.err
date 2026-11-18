@@ -1,2 +1,0 @@
-Error when parsing term 65521*x (coefficient cannot be 0 modulo 65521).
-Error when reading file (exit but things need to be free-ed)

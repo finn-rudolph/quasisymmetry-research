@@ -1,16 +1,17 @@
-Last updated 2026-11-18 15:20 by M39 (Claude Fable 5.2)
+Last updated 2026-11-18 16:09 by M39 (Claude Fable 5.2)
 
 # qslib: the shared library of the quasisymmetry project
 
 Code that lanes import instead of rewriting it: msolve input and output, exact-arithmetic helpers, the acceptance
-tests for a candidate, a generic cluster driver. No mathematics of its own.
+tests for a candidate, a generic cluster driver, and reference copies of two jet engines with a regression suite. No
+mathematics of its own.
 
 ## Policy
 
 - Small and essential: only what at least two future lanes will plainly need, or what prevents a known class of
   silent error. When unsure, leave it out.
-- Every public function has a docstring and at least one test. The whole suite runs in about a minute on four cores
-  under 3 GB (command below).
+- Every public function has a docstring and at least one test. The whole suite runs in two to three minutes on four
+  cores under 3 GB (command below).
 - Dependencies: only those pinned in `pyproject.toml` / `uv.lock` (numpy, scipy, sympy, mpmath, python-flint, jax,
   matplotlib; pytest for the tests). A new one needs the orchestrator. Heavy ones (jax, sympy) are imported inside
   the function that needs them: `import qslib.msolve` costs only the standard library.
@@ -28,6 +29,7 @@ tests for a candidate, a generic cluster driver. No mathematics of its own.
 | `qslib.exact` | rationals, residues mod p, rational reconstruction, primality, sympy <-> flint | sympy / python-flint only in the converters |
 | `qslib.acceptance` | acceptance tests of `PROBLEM_STATEMENT.md` for a closed-form candidate | jax, numpy |
 | `qslib/cluster/gen_solve.sh` | generic cluster driver: generator, then msolve on each target, honest exit status | bash, python3, msolve |
+| `qslib.engines` | reference jet engines: `pline`, `pcross`, `axis` (M35: symmetry line and axis-type point, vacuum and pressure), `jetsys` (M36: generic points of U) | python-flint (`jetsys`: numpy) |
 
 Scripts run from the repository root (`swarm/sw run` puts it on `PYTHONPATH`): `from qslib import msolve`.
 
@@ -115,6 +117,43 @@ answer. Exit status 0 only if every target has an answer; 1 if any target has no
 truncated output, missing, stale or rejected input); 2 if the generator failed. So `afternotok` fires and a
 "COMPLETED" job holds every answer. It finds `qslib` from its own location (no `PYTHONPATH` needed).
 
+## Usage: `qslib.engines`
+
+```python
+from qslib.engines import axis                       # the finite statements (AX) / (AX_p) at an axis-type point
+system = axis.axis_system(L=9, par=dict(h0=4, g0="-9/4", s0="-3/2"), p=65521, vac=True, mode="i")   # 13 s, 90 MB
+files = axis.write_axis_inputs(system, "swarm/<lane>/runs", tag="a")      # {'base': WrittenInput, <target>: ...}
+ans = msolve.run_msolve(files["base"].path, timeout=600, mode="g1", threads=2).answer
+ans.vdim()                                           # 536: the degree of the stage-9 ideal on this slice (mod p)
+
+axis.axis_system(9, dict(h0="sym", g0=6), vac=True, mode="iib", parameter_pivots=True).guards   # [h0, h0 + g0/16]
+
+from qslib.engines.jetsys import JetSys              # stage-L jet equations at a generic point, bilinear, numpy
+S = JetSys(9); S.residual(X); S.jacobian(X); S.residual_exact(X_as_fractions_or_ints, p=None)
+from qslib.engines.pcross import crossing, conditions    # the engine itself: series in the adapted line data
+```
+
+As a cluster generator: `python -m qslib.engines.axis --L 9 --mode iib --h0=sym --g0=6 --pelim 1 --plast 1 --tag t
+--out DIR` (the flags of `swarm/M35/ax1.py`, plus `--out`; negative values as `--g0=-9/4`).
+
+The engines are copies of lane files; each file states its source (lane, sha256) and every change. They are pinned
+by `tests/test_engines.py`:
+
+| Known result | Through the library | Second engine |
+|---|---|---|
+| (AX)(i), vacuum, stage 9, mod 65521: degree 536 at (h0, g0, s0) = (4, -9/4, -3/2), 535 at (1, 6, 1) | `axis` (13 s each) | `swarm/M31/qexp.py` imported from its lane (0.5 s): same degrees, different unknowns |
+| (AX)(i), stage 10 at (1, 6, 1): unit ideal (28 raw conditions) | `axis` (29 s, 130 MB) | `swarm/M31/qexp.py` |
+| (AX_p)(ii-b), pressure, stage 9: s1, nr3, ni3 in the radical at (1, 6, 1/2, -1/3); none on 16 hh + g0 = 0 at (1, -16, 0, 0) | `axis` (14 s each) | - |
+| (AX)(ii-b), vacuum, g0 = 6, h0 symbolic, stage 9: targets in the radical off h0 (16 h0 + g0) = 0; the guards are found by the elimination | `axis` with parameter pivots (15 s) | the numeric slices h0 = 1, 5/3 at stage 8: same reduced basis after specialisation |
+| the conditions are the Cartesian residuals of the one-system, level 8 (KNOWLEDGE K38) | `pline`, `pcross` | the referee's `swarm/M35/review_checks/cart8.py`, run unchanged against the copies (4 s); a deliberately wrong constant in the copy makes it print FAILED |
+| M36's certified real stage-9 jet: exact residual 1.6e-59 over the 765 equations | `jetsys` | - |
+| X3's and X12's certified centres solve stage 9; q10 maxima 2244.73059 and 3.3557e-6 | `jetsys` | `swarm/M16/vj.py` imported from its lane |
+
+All of these are statements modulo one prime, on slices, or numerical: regressions of the engines, not proofs. Not in
+the suite: stage-11 results (generation takes more than 15 minutes), M18's stage-10 jets, M31's engine as a library
+module (it divides by g0; it stays the cross-check in its lane). python-flint keeps polynomial contexts for the life
+of the process (about 40 MB per slice): run many slices in separate processes, as `tests/engine_checks.py` does.
+
 ## msolve format pitfalls (msolve 0.11.0)
 
 Use `write_input`; lint anything else. The strict grammar (module docstring of `qslib/msolve.py`): one polynomial per
@@ -177,7 +216,8 @@ Reading the answer (carried over from `rules/LANE.md`; not re-tested here except
 
 ## Tests
 
-    MALLOC_ARENA_MAX=2 swarm/sw run <ID> -m pytest -q qslib/tests            # whole suite, about a minute
+    MALLOC_ARENA_MAX=2 swarm/sw run <ID> -m pytest -q qslib/tests            # whole suite, 2.5 minutes
+    MALLOC_ARENA_MAX=2 swarm/sw run <ID> -m pytest -q qslib/tests --deselect qslib/tests/test_engines.py   # 35 s
     python -m pytest -q qslib/tests/test_msolve_format.py                    # no msolve, no jax: under a second
 
 (While the package sits in `swarm/M39/`: `MALLOC_ARENA_MAX=2 swarm/sw run M39 -m pytest -q swarm/M39/qslib/tests`;
@@ -193,6 +233,7 @@ Tests that need msolve or Singular are skipped where these are not installed; th
 | `tests/test_msolve_live.py` | writer -> msolve = Singular `std` at two primes and over Q; tolerated inputs; the pitfall table; runner (crash, spin, timeout, stale and truncated output, the `OMP_NUM_THREADS` trap) |
 | `tests/test_acceptance.py` | helical, Solov'ev, Landreman fields; coordinate map against the Cartesian form; Killing defect on synthetic samples |
 | `tests/test_cluster_driver.py` | `gen_solve.sh` on tiny inputs: exit status 0 / 1 / 2, stale and rejected targets |
+| `tests/test_engines.py` (+ `engine_checks.py`, `data/`) | the regression table of "Usage: `qslib.engines`"; flint-heavy checks in subprocesses; needs the lane directories `swarm/M31`, `swarm/M35/review_checks`, `swarm/M16` for the second engines (skipped without them) |
 
 ## Adding to the library
 

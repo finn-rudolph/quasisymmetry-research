@@ -3,7 +3,7 @@ the library copy and, where a second engine exists, through that engine as well.
 
 | Known result (source) | Reference engine | Cross-check |
 |---|---|---|
-| (AX)(i), vacuum, stage 9, mod 65521: degree 536 at (h0, g0, s0) = (4, -9/4, -3/2), 535 at (1, 6, 1) (M31 theorem.md Sec. 5) | axis / pcross / pline (M35) | swarm/M31/qexp.py + slices.passes, imported from the lane |
+| (AX)(i), vacuum, stage 9, mod 65521: degree 536 at (h0, g0, s0) = (4, -9/4, -3/2), 535 at (1, 6, 1) (M31 theorem.md Sec. 5); stage 10 at (1, 6, 1): unit ideal | axis / pcross / pline (M35) | swarm/M31/qexp.py + slices.passes, imported from the lane |
 | (AX_p)(ii-b), pressure, stage 9: s1, nr3, ni3 in the radical at (h0, g0, p0, l0) = (1, 6, 1/2, -1/3); none on the line 16 hh + g0 = 0 at (1, -16, 0, 0) (M35 result.md) | axis | - |
 | (AX)(ii-b), vacuum, g0 = 6, h0 SYMBOLIC, stage 9: the three targets in the radical off h0 (16 h0 + g0) = 0 (M27 / M31) | axis with parameter pivots | numeric slices of the same engine (stage 8) |
 | the engine's conditions are the Cartesian residuals of the one-system (KNOWLEDGE.md K38) | pline, pcross | the referee's swarm/M35/review_checks/cart8.py, run unchanged against the copy |
@@ -35,11 +35,12 @@ needs_msolve = pytest.mark.skipif(shutil.which("msolve") is None, reason="msolve
 
 
 def repo_root():
+    """The repository root (the directory that holds the lane directories); the test is skipped without them."""
     d = HERE
     while not os.path.exists(os.path.join(d, "swarm", "M31", "qexp.py")):
         up = os.path.dirname(d)
         if up == d:
-            pytest.skip("the lane directories (swarm/M31, ...) are not available")
+            pytest.skip("the lane directories (swarm/M31, swarm/M35, swarm/M16) are not available for the second engine")
         d = up
     return d
 
@@ -61,12 +62,22 @@ def check(*args, timeout=600):
 @needs_msolve
 @pytest.mark.parametrize("h0,g0,s0,deg", [("4", "-9/4", "-3/2", 536), ("1", "6", "1", 535)])
 def test_ax_i_stage9_degree_by_two_engines(tmp_path, h0, g0, s0, deg):
-    repo_root()
     ref, _ = check("ax_i_reference", h0, g0, s0, tmp_path)
     assert ref["status"] == "basis" and int(ref["vdim"]) == deg and ref["raw"] == "19"
+    repo_root()                                            # the second engine lives in its lane
     cross, _ = check("ax_i_crosscheck", h0, g0, s0, tmp_path)
     assert cross["status"] == "basis" and int(cross["vdim"]) == deg
     assert ref["variables"] != cross["variables"]          # the two engines even use different unknowns
+
+
+@needs_msolve
+def test_ax_i_stage10_unit_ideal_by_two_engines(tmp_path):
+    """(AX)(i) on the slice (1, 6, 1): at stage 10 the ideal is the unit ideal mod 65521 (28 raw conditions)."""
+    ref, _ = check("ax_i_reference", "1", "6", "1", tmp_path, 10)
+    assert ref["status"] == "unit" and ref["vdim"] == "0" and ref["raw"] == "28"
+    repo_root()
+    cross, _ = check("ax_i_crosscheck", "1", "6", "1", tmp_path, 10)
+    assert cross["status"] == "unit"
 
 
 @needs_msolve
@@ -79,8 +90,9 @@ def test_axp_iib_stage9_pressure_slices(tmp_path):
 
 def test_cartesian_check_of_the_library_copy():
     repo_root()
-    _, out = check("cartesian", 1, 8)
+    res, out = check("cartesian", 1, 8)
     assert "LEVEL-8 CARTESIAN CHECK (seed 1): ALL OK" in out and "FAIL" not in out
+    assert res["engine"] == "qslib.engines.pline"
 
 
 def gb(path, **kw):

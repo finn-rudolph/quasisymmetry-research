@@ -105,37 +105,37 @@ swarm/X30/runs/solve_torsion_p32003.ms: ERROR: coefficient-ge-2^31 x2, unreduced
 swarm/X30/runs/solve_torsion_p65521.ms: ERROR: coefficient-ge-2^31 x2, unreduced-coefficient x133
     error coefficient-ge-2^31 (polynomial 5): coefficient 3335756676 (32 bits)
     error coefficient-ge-2^31 (polynomial 6): coefficient 3228436804 (32 bits)
-swarm/X36/runs/RcubicG_p0_L10_G003.ms: ERROR: syntax x17
-    error syntax (polynomial 1): not a sum of terms of the strict grammar at '1^5*k3v0+-144381614/23625*k3v1^6'
-    error syntax (polynomial 2): not a sum of terms of the strict grammar at '4*k3v0^2+-11122/105*k3v1^5*k3v0+'
-    error syntax (polynomial 3): not a sum of terms of the strict grammar at '3*k3v0^2+-406/15*k3v5*k3v1^4*k3v'
-swarm/X36/runs/RgenericQ_p0_L10_cylinder_cone.ms: ERROR: syntax x17
-    error syntax (polynomial 1): not a sum of terms of the strict grammar at '1^5*k3v0+-144381614/23625*k3v1^6'
-    error syntax (polynomial 2): not a sum of terms of the strict grammar at '4*k3v0^2+-11122/105*k3v1^5*k3v0+'
-    error syntax (polynomial 3): not a sum of terms of the strict grammar at '3*k3v0^2+-406/15*k3v5*k3v1^4*k3v'
-swarm/X36/runs/RgenericQ_p0_L11_cylinder_cone.ms: ERROR: syntax x31
-    error syntax (polynomial 1): not a sum of terms of the strict grammar at '1^6*k3v0+-3105229/6750*k3v1^7+-1'
-    error syntax (polynomial 2): not a sum of terms of the strict grammar at '1^5*k3v0+-1794590576/43875*k3v5*'
-    error syntax (polynomial 3): not a sum of terms of the strict grammar at '5*k3v0^2+-2141/390*k3v1^6*k3v0+3'
-swarm/X36/runs/RgenericQ_p0_L12_cylinder_cone.ms: ERROR: syntax x45
-    error syntax (polynomial 1): not a sum of terms of the strict grammar at '6*k3v0^2+-3507076168/313875*k3v1'
-    error syntax (polynomial 2): not a sum of terms of the strict grammar at '5*k3v0^3+-128317/1395*k3v1^6*k3v'
-    error syntax (polynomial 3): not a sum of terms of the strict grammar at '4*k3v0^3+-103849/75*k3v5*k3v1^6*'
-swarm/X36/runs/RgenericQ_p0_L7_cylinder_cone.ms: ERROR: syntax x1
-    error syntax (polynomial 1): not a sum of terms of the strict grammar at '1^2*k3v0+-59/15*k3v1^3+-1/3*k3v4'
-swarm/X36/runs/RgenericQ_p0_L8_cylinder_cone.ms: ERROR: syntax x3
-    error syntax (polynomial 1): not a sum of terms of the strict grammar at '1^3*k3v0+-80299/1125*k3v1^4+-2/3'
-    error syntax (polynomial 2): not a sum of terms of the strict grammar at '9*k3v1^3+-2/3*k3v4*k3v1*k3v0+1/9'
-    error syntax (polynomial 3): not a sum of terms of the strict grammar at '1^2*k3v0+-59/15*k3v1^3+-1/3*k3v4'
-swarm/X36/runs/RgenericQ_p0_L9_cylinder_cone.ms: ERROR: syntax x10
-    error syntax (polynomial 1): not a sum of terms of the strict grammar at '3*k3v0^2+-3481/225*k3v1^5+-2/3*k'
-    error syntax (polynomial 2): not a sum of terms of the strict grammar at '2*k3v0^2+-118/15*k3v5*k3v1^3*k3v'
-    error syntax (polynomial 3): not a sum of terms of the strict grammar at '1^4*k3v0+-59/15*k3v1^5+-1/3*k3v4'
+swarm/X36/runs/RcubicG_p0_L10_G003.ms: ERROR: double-sign x17
+    error double-sign (polynomial 1): two signs in a row at '1^5*k3v0+-144381614/23625*k3v1^6'
+    error double-sign (polynomial 2): two signs in a row at '4*k3v0^2+-11122/105*k3v1^5*k3v0+'
+    error double-sign (polynomial 3): two signs in a row at '3*k3v0^2+-406/15*k3v5*k3v1^4*k3v'
+swarm/X36/runs/RgenericQ_p0_L10_cylinder_cone.ms: ERROR: double-sign x17
+    error double-sign (polynomial 1): two signs in a row at '1^5*k3v0+-144381614/23625*k3v1^6'
+    error double-sign (polynomial 2): two signs in a row at '4*k3v0^2+-11122/105*k3v1^5*k3v0+'
+    error double-sign (polynomial 3): two signs in a row at '3*k3v0^2+-406/15*k3v5*k3v1^4*k3v'
+swarm/X36/runs/RgenericQ_p0_L11_cylinder_cone.ms: ERROR: double-sign x31
+    error double-sign (polynomial 1): two signs in a row at '1^6*k3v0+-3105229/6750*k3v1^7+-1'
+    error double-sign (polynomial 2): two signs in a row at '1^5*k3v0+-1794590576/43875*k3v5*'
+    error double-sign (polynomial 3): two signs in a row at '5*k3v0^2+-2141/390*k3v1^6*k3v0+3'
+swarm/X36/runs/RgenericQ_p0_L12_cylinder_cone.ms: ERROR: double-sign x45
+    error double-sign (polynomial 1): two signs in a row at '6*k3v0^2+-3507076168/313875*k3v1'
+    error double-sign (polynomial 2): two signs in a row at '5*k3v0^3+-128317/1395*k3v1^6*k3v'
+    error double-sign (polynomial 3): two signs in a row at '4*k3v0^3+-103849/75*k3v5*k3v1^6*'
+swarm/X36/runs/RgenericQ_p0_L7_cylinder_cone.ms: ERROR: double-sign x1
+    error double-sign (polynomial 1): two signs in a row at '1^2*k3v0+-59/15*k3v1^3+-1/3*k3v4'
+swarm/X36/runs/RgenericQ_p0_L8_cylinder_cone.ms: ERROR: double-sign x3
+    error double-sign (polynomial 1): two signs in a row at '1^3*k3v0+-80299/1125*k3v1^4+-2/3'
+    error double-sign (polynomial 2): two signs in a row at '9*k3v1^3+-2/3*k3v4*k3v1*k3v0+1/9'
+    error double-sign (polynomial 3): two signs in a row at '1^2*k3v0+-59/15*k3v1^3+-1/3*k3v4'
+swarm/X36/runs/RgenericQ_p0_L9_cylinder_cone.ms: ERROR: double-sign x10
+    error double-sign (polynomial 1): two signs in a row at '3*k3v0^2+-3481/225*k3v1^5+-2/3*k'
+    error double-sign (polynomial 2): two signs in a row at '2*k3v0^2+-118/15*k3v5*k3v1^3*k3v'
+    error double-sign (polynomial 3): two signs in a row at '1^4*k3v0+-59/15*k3v1^5+-1/3*k3v4'
 473 files: 40 with errors, 32 with warnings only, 401 clean
     error    coefficient-ge-2^31      17 files
+    error    double-sign              7 files
     error    parenthesis              6 files
     error    rational-in-char-p       6 files
-    error    syntax                   7 files
     error    zero-coefficient         8 files
     warning  duplicate-polynomial     24 files
     warning  unreduced-coefficient    25 files

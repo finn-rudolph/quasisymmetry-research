@@ -1,14 +1,12 @@
-Last updated 2026-11-18 15:53 by M39 (Claude Fable 5.2)
+Last updated 2026-11-18 16:09 by M39 (Claude Fable 5.2)
 
 # M39 notes: the shared library `qslib`
 
-Status (15:53): items 1-4 and 6 done and tested (211 tests, 32 s). Item 5 in progress and working: engines copied
-into `qslib/engines/` (pline, pcross from M35; axis = port of M35 ax1.py as functions + CLI; jetsys from M36);
-regression suite `tests/test_engines.py` + `tests/engine_checks.py` (subprocesses): (AX)(i) 536 / 535 by the library
-copy (13 s each) AND by M31's engine imported from its lane (0.5 s); (AX_p)(ii-b) stage-9 slices; the referee's
-cart8.py run unchanged against the library copy: ALL OK; symbolic h0 export = numeric slices (stage 8) and stage-9
-targets unit; M36 jet 1.6e-59; X3 / X12 through vj (by path) and jetsys, q10 = 2244.73059 / 3.3557e-6.
-Next: finish test_engines (one toy test to fix), README section for engines, result.md, clean scratch.
+Status (16:09): FINISHED. All six items delivered in `swarm/M39/qslib/`; 225 tests pass in 142 s
+(`MALLOC_ARENA_MAX=2 swarm/sw run M39 -m pytest -q swarm/M39/qslib/tests`). Final account: `result.md`; linter
+output on the 473 tracked inputs: `lint_473.txt`. Nothing is running; no cluster request. A fresh agent has nothing
+to continue; follow-ups (move to `qslib/`, remove `src/`, rules pointers, cluster test of the driver) are for the
+orchestrator and listed in `result.md` Sec. 6.
 
 ## Done so far (files in `swarm/M39/qslib/`)
 
@@ -25,17 +23,7 @@ Next: finish test_engines (one toy test to fix), README section for engines, res
   (mallopt) at its first JAX use: 3 of 3 pass without the variable.
 - `cluster/gen_solve.sh`: tests `tests/test_cluster_driver.py` (7).
 
-## Plan (order of the brief)
-
-1. `qslib/msolve.py` (strict grammar: parser shared by writer, linter; runner; answer parser) + tests.
-2. `qslib/exact.py` (rational parsing, mod p, rational reconstruction, sympy <-> flint) + tests.
-3. `qslib/cluster/gen_solve.sh` + local test.
-4. `qslib/acceptance.py` (port of `src/qsdiag.py`, pointwise Killing defect) + tests.
-5. `qslib/README.md`.
-6. Item 5 (engines) only after the above; engines are run from COPIES inside `swarm/M39/` (a run of
-   `swarm/M31/slices.py` from its own directory was denied: it writes into `swarm/M31/runs`).
-
-## msolve 0.11.0 parser facts found by hand (14:33-14:40, `scratch/ms.sh`; each becomes a test)
+## msolve 0.11.0 parser facts found by hand (14:33-14:40; each is now a test in `qslib/tests/test_msolve_live.py`)
 
 Silent misreadings (rc 0) beyond `rules/LANE.md`:
 - like terms are not combined: `x+x-2` is read as `x-2`, `2*x+3*x-5` as `3*x-5` (the later term wins);
@@ -59,7 +47,7 @@ Environment: under `ulimit -v` 3 GiB without OMP_NUM_THREADS rc 139 and an EMPTY
 Output formats recorded for -g 1, -g 2, solve mode, -P 1/2, -e k in char p and char 0 (char 0 `-e k -g 2` prints only
 the elimination ideal; char p prints the whole basis in the block order).
 
-## Linter over the 473 tracked `.ms` files (first run, 14:55; list `scratch/lint_q.txt`)
+## Linter over the 473 tracked `.ms` files (final run 16:00; output `lint_473.txt`; analysis `result.md` Sec. 2)
 
 40 files with errors, 32 with warnings only, 401 clean.
 - PRIOR_ART finding 2 reproduced: rational-in-char-p 6 files (X13 `fixed2_L8_msolve_p32003_slice0`, `line3_L10_*` x4,
@@ -67,8 +55,8 @@ the elimination ideal; char p prints the whole basis in the block order).
   coefficient >= 2^31: 17 X30 files (+ the 5 X13 files, where the big numbers are numerators of fractions).
 - NEW: X36 `runs/RgenericQ_p0_L{7..12}_cylinder_cone.ms`, `RcubicG_p0_L10_G003.ms` (7 files, char 0) write `+-`
   (e.g. `+-59/15*k3v1^3`). msolve 0.11 inserts a constant term 1 at each `+-` (`2*x+-3*y` is read as `2*x+1-3*y`, both
-  characteristics; the 1 is dropped only if a constant term follows later in the polynomial). To check: are X36's
-  char-0 results affected (TODO for result.md).
+  characteristics; the 1 is dropped only if a constant term follows later in the polynomial). Checked: these seven
+  files have no answer file and X36's result cites only its char-p inputs, so no recorded result rests on them.
 - NEW: X13 `fixed2_L{3..6}.ms`, `line3_L{3..6}.ms` are placeholders `dummy / 0 / 0` (zero polynomial; no output).
 - warnings: duplicate polynomials 24 files (M22 20, X29 2, X30 2); unreduced coefficients (>= p, < 2^31) 7 more X30
   files; unused variable 1 (X30 `scope_eta_mode2_e1`).
@@ -76,8 +64,25 @@ the elimination ideal; char p prints the whole basis in the block order).
 ## Dead ends
 
 - Running another lane's engine from its own directory (writes there): not allowed; use copies.
+- A JAX arena guard that only acts before `import jax`: useless, user code imports JAX first. Acts at first use now.
+- `Singular -v` without stdin redirected waits for input for ever (always pipe a script ending in `quit;`).
+- argparse: negative parameter values need `--g0=-9/4`.
+
+## Item 5 (engines), done 15:20-16:05
+
+- `qslib/engines/`: `pline.py`, `pcross.py` (M35, copied by a script with asserted textual edits; source sha256 in
+  each header), `axis.py` (M35 `ax1.py` as functions + CLI; exports at stages 7, 8 identical to the original's),
+  `jetsys.py` (M36). Second engines stay in their lanes and are imported by the tests (M31 `qexp` + `slices.passes`;
+  M16 `vj`); the referee's `cart8.py` runs unchanged against the copies (sys.modules aliasing, asserted).
+- Regressions (all pass): (AX)(i) stage 9 degree 536 / 535 and stage 10 unit by both engines; (AX_p)(ii-b) stage-9
+  slices; symbolic h0 (guards h0, h0 + g0/16 found; targets unit; stage-8 specialisation = numeric slices);
+  Cartesian level 8 ALL OK; M36 jet 1.6e-59; X3 / X12 jets and q10.
+- Mutation check by hand: `sc(2)` -> `sc(3)` in the C equation of a scratch copy of `pline.py`: Cartesian check
+  FAILED (so the regression sees the copy and discriminates).
+- One-off validation of the writer / parser on real inputs: 433 of 433 error-free tracked files unchanged by
+  parse -> canonical -> parse; msolve -g 1 same on original and canonical form for 37 of 40 small files (3 not
+  finished in 20 s, 0 different).
 
 ## Next steps
 
-Write `qslib/msolve.py` and its tests; run the linter over the 473 tracked `.ms` files (476 on disk; the 3 in
-`swarm/M37/runs` are untracked).
+None for this lane (stopped). For the orchestrator: `result.md` Sec. 6.
