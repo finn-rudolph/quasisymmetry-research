@@ -26,11 +26,11 @@ FAMILIES are found at 5..12 % of the starts. An isolated zero in U needs 1e5..1e
 What to report for each search job:
 
 1. Zeros: `grep -c ' zero ' $OUT/MS10a.txt` (with `--verbose 1`) or, from the chunks,
-   `python swarm/M38/ana.py $OUT/MS10a_w*_*.npz --top 20`. Status `zero` = normalised residual < 1e-11 AND the unnormalised
+   `python swarm/M38/ana.py $OUT/MS10a*_w*_*.npz --top 20`. Status `zero` = normalised residual < 1e-11 AND the unnormalised
    check max |q_n| / max |X_(n-1)| < 1e-8. A `zero` with W0, G0 != 0 is a CANDIDATE for a real stage-10 jet with strain at a
    point of U: keep its chunk; verify with `python swarm/M38/ana_zero.py chunk.npz` (all 1045 equations of M36's JetSys,
    parity, local dimension, rho_11) and `python swarm/M38/refine10.py chunk.npz INDEX --dps 40 --rtol 1e-12`.
-2. COVERAGE (asked for by the referee): `python swarm/M38/cover.py $OUT/MS10a_w*_*.npz --match swarm/M38/cluster/plants.json`
+2. COVERAGE (asked for by the referee): `python swarm/M38/cover.py $OUT/MS10a*_w*_*.npz --match swarm/M38/cluster/plants.json`
    prints n_converged, the number of distinct minima modulo Z2 x Z2, f1 (minima seen once), f2 (seen twice), the
    Good-Turing estimate f1/n of the basin mass of the minima not yet seen, Chao1, and for each of the 20 plants of
    Sec. 2 the number of runs that converged to its orbit. It scales (KD-tree on a projection, exact check, union-find):
@@ -76,3 +76,8 @@ What to report: the output of `cal_report.py`; for comparison the `--match` line
 4 for the four images). Reading: the iso rate is the detection probability per start of an isolated regular zero
 sitting where a local minimum of typical (rather: above-average) basin sits. With N starts of MS10a without a zero,
 isolated zeros of that kind are excluded only if N x rate >> 3.
+
+ORCH note (17 Nov 21:50): the preemptable partition requeued MS10a three times and CALp once; each restart repeated the
+same starts and overwrote the same files. Since then `search.py` gives a requeued job (SLURM_RESTART_COUNT > 0) new
+starts (seed + 1000003 x count) and chunk names with `_r<count>` (hence the glob `MS10a*_w*_*.npz`), and `cal_job.sh`
+skips finished plants and appends to the log of an unfinished one (cal_report.py counts finished runs only).

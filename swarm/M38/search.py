@@ -174,6 +174,12 @@ def main():
     ap.add_argument('--chunk', type=int, default=0); ap.add_argument('--sig', type=float, default=0.0); ap.add_argument('--amax', type=float, default=0.0); ap.add_argument('--umb', type=float, default=0.0); ap.add_argument('--pre', type=int, default=0); ap.add_argument('--pdim', type=int, default=0)
     ap.add_argument('--pidx', type=int, default=0); ap.add_argument('--near', type=float, default=0.0)
     a = ap.parse_args()
+    rc = int(os.environ.get('SLURM_RESTART_COUNT', '0') or 0)   # ORCH 17 Nov: a requeued (preempted) cluster job
+    if rc > 0 and a.near == 0:                                    # gets NEW starts and keeps the earlier chunk files
+        a.seed += 1000003 * rc
+        if a.out:
+            a.out = a.out.replace('.npz', '_r%d.npz' % rc)
+        print('SLURM restart %d: seed %d, out %s' % (rc, a.seed, a.out), flush=True)
     t0 = time.time()
     if a.proc > 1:
         import multiprocessing as mp
