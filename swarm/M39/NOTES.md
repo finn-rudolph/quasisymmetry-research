@@ -1,11 +1,26 @@
-Last updated 2026-11-18 15:00 by M39 (Claude Fable 5.2)
+Last updated 2026-11-18 15:14 by M39 (Claude Fable 5.2)
 
 # M39 notes: the shared library `qslib`
 
-Status (15:00): items 1 and 4 done and tested: `qslib/exact.py` (13 tests), `qslib/msolve.py` (strict parser / linter,
-writer with self-check, runner, answer parser, vdim; 97 format tests, 82 live tests with msolve and Singular: writer
-round trip against Singular std at two primes and over Q, 38 pitfalls pinned, runner NO_ANSWER cases incl. the
-OMP_NUM_THREADS trap). Whole suite: 192 tests, 13 s. Next: cluster driver (item 3), acceptance (item 2), README.
+Status (15:14): items 1, 2, 3, 4 done and tested (211 tests, 32 s): `exact.py`, `msolve.py`, `acceptance.py`
+(port of qsdiag for Cartesian and coordinate-map candidates, pointwise Killing defect, `evaluate`),
+`cluster/gen_solve.sh` (7 local tests: exit 1 on any NO ANSWER, 2 on generator failure, stale targets refused).
+Next: README (item 6), then item 5 (engines; copies only), then result.md.
+
+## Done so far (files in `swarm/M39/qslib/`)
+
+- `exact.py`: to_fraction, mod_p, rational_reconstruction, is_prime, poly_terms, sympy_to_flint, flint_to_sympy.
+  Tests `tests/test_exact.py` (13).
+- `msolve.py`: parse_input / lint_text / lint_file / parse_polynomial; format_input / write_input / extend_input;
+  parse_answer / read_answer / vdim; run_msolve; CLI `python -m qslib.msolve lint|answer|run`. Tests
+  `tests/test_msolve_format.py` (97, no binary), `tests/test_msolve_live.py` (82: Singular round trips, 38 pitfalls
+  of msolve 0.11.0, runner), shared tables `tests/msolve_cases.py`.
+- `acceptance.py`: make_diag, make_diag_map, force_residual, qs_surface_metrics, killing_defect, evaluate. Tests
+  `tests/test_acceptance.py` (12) on helical (screw, pitch 1/k found), Solov'ev (rotation), Landreman family 1
+  (exact, not QS: two-term 0.11-0.15 at eps = 0.1, Killing defect 0.085), coordinate map = Cartesian to 1e-9.
+  JAX under 3 GiB without MALLOC_ARENA_MAX=2 aborts every time (4 of 4); the module now caps the arenas itself
+  (mallopt) at its first JAX use: 3 of 3 pass without the variable.
+- `cluster/gen_solve.sh`: tests `tests/test_cluster_driver.py` (7).
 
 ## Plan (order of the brief)
 

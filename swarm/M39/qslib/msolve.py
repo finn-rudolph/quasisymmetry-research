@@ -21,7 +21,7 @@ Public functions:
     run_msolve(path, mode='g2', timeout=..., threads=1, ...)       runs msolve; returns a Run with a parsed Answer
     parse_answer(text, mode=None), read_answer(path, mode=None)    Answer: UNIT, BASIS, SOLUTIONS or NO_ANSWER
     vdim(leading_monomials, variables)                             dimension of the quotient from a leading ideal
-Command line:  python -m qslib.msolve lint FILE...   |   python -m qslib.msolve answer FILE [--mode g1|g2|solve]
+Command line:  python -m qslib.msolve lint FILE... | answer FILE [--mode g1|g2|solve] | run FILE --timeout S [...]
 
 Evidence level of what msolve says: a `[1]` modulo one prime is a CLAIM (rules/COMMON.md); two primes are the minimum.
 Only the standard library is needed for parsing, linting, running; polynomial objects (python-flint, sympy) are
@@ -1007,12 +1007,61 @@ def run_msolve(input_path, output_path=None, *, timeout: float, mode: str = "g2"
 # command line
 # ---------------------------------------------------------------------------------------------------------------------
 
+def _run_report(args) -> int:
+    """`run` subcommand: run msolve on one input and print a fixed block (used by qslib/cluster/gen_solve.sh)."""
+    path = args.file
+    out = args.out or path + ".out"
+    try:
+        with open(path, "rb") as fh:
+            data = fh.read()
+        ident = "sha256 %s, %d bytes" % (hashlib.sha256(data).hexdigest()[:16], len(data))
+    except OSError as e:
+        ident = "unreadable (%s)" % e.strerror
+    run = run_msolve(path, out, timeout=args.timeout, mode=args.mode, threads=args.threads, elim=args.elim,
+                     param=args.param, max_pairs=args.pairs, linalg=args.linalg, verbose=args.verbose,
+                     lint=not args.no_lint, log_path=args.log, executable=args.msolve, extra_args=args.extra.split())
+    rep, a = run.lint, run.answer
+    print("== target %s: %s" % (path, ident))
+    if rep is not None:
+        print("   input: %d variables, characteristic %s, %d polynomials; lint %s" % (
+            len(rep.variables), rep.char, rep.n_polys, rep.summary()))
+        for i in rep.issues:
+            if i.level == ERROR:
+                print("      %s%s: %s" % (i.code, "" if i.poly is None else " (polynomial %d)" % i.poly, i.message[:160]))
+    print("   cmd: %s" % (" ".join(run.command) or "(not run)"))
+    print("   rc=%s seconds=%.1f maxrss_kb=%s timed_out=%d timeout=%gs omp_num_threads=%d rlimit_as=%s" % (
+        run.returncode, run.seconds, run.max_rss_kb, run.timed_out, args.timeout, run.omp_num_threads,
+        "unlimited" if run.rlimit_as[0] < 0 else run.rlimit_as[0]))
+    if not a.ok:
+        print("   answer: NO ANSWER (%s)" % a.reason)
+        if run.stderr_tail.strip():
+            print("   last messages: %s" % " | ".join(run.stderr_tail.strip().split("\n")[-3:])[:300])
+        return 3
+    if a.mode in ("g1", "g2"):
+        what = "%s (%d elements, mode %s%s)" % (a.status.upper(), len(a.basis), a.mode,
+                                                ", eliminating %d" % a.eliminated if a.eliminated else "")
+        head = "[" + ", ".join(a.basis)
+    else:
+        what = "%s (solve mode, dimension %s, degree %s)" % (
+            a.status.upper(), {-1: "-1 (no solution)", 0: "0", 1: "> 0"}[a.dimension], a.degree)
+        with open(out, encoding="utf-8", errors="replace") as fh:
+            head = " ".join(fh.read(args.head + 200).split())
+    if run.probabilistic and a.status != UNIT:
+        what += " [probabilistic linear algebra: a non-unit answer is not sound]"
+    print("   answer: %s" % what)
+    print("   head: %s%s" % (head[:args.head], " ..." if len(head) > args.head else "]:" if a.mode != "solve" else ""))
+    return 0
+
+
 def _main(argv=None) -> int:
     """lint FILE... : one line per file that is not clean, then a summary; exit status 1 if any file has an error.
     answer FILE [--mode M] : print the status of an msolve output; exit status 0 (unit or basis / solutions) or 3
-    (NO ANSWER)."""
+    (NO ANSWER).
+    run FILE --timeout S [...] : lint, run msolve, print identity, command, exit status, time, peak memory and the
+    head of the answer; exit status 0 (answer) or 3 (NO ANSWER)."""
     import argparse
-    ap = argparse.ArgumentParser(prog="python -m qslib.msolve", description=_main.__doc__)
+    ap = argparse.ArgumentParser(prog="python -m qslib.msolve", description=_main.__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     pl = sub.add_parser("lint", help="check msolve input files against the strict grammar")
     pl.add_argument("files", nargs="+")
@@ -1020,7 +1069,25 @@ def _main(argv=None) -> int:
     pa = sub.add_parser("answer", help="classify an msolve output file")
     pa.add_argument("file")
     pa.add_argument("--mode", choices=["g1", "g2", "solve"], default=None)
+    pr = sub.add_parser("run", help="run msolve on one input file with a timeout and report")
+    pr.add_argument("file")
+    pr.add_argument("--timeout", type=float, required=True, help="seconds (required)")
+    pr.add_argument("--out", default=None, help="answer file (default FILE.out)")
+    pr.add_argument("--mode", choices=["g1", "g2", "solve"], default="g2")
+    pr.add_argument("--threads", type=int, default=1)
+    pr.add_argument("--pairs", type=int, default=0, help="msolve -m")
+    pr.add_argument("--elim", type=int, default=0, help="msolve -e")
+    pr.add_argument("--param", type=int, default=0, help="msolve -P")
+    pr.add_argument("--linalg", type=int, default=None, help="msolve -l")
+    pr.add_argument("--verbose", type=int, default=0, help="msolve -v")
+    pr.add_argument("--log", default=None, help="file for msolve's messages")
+    pr.add_argument("--no-lint", action="store_true")
+    pr.add_argument("--head", type=int, default=600, help="characters of the answer to print")
+    pr.add_argument("--msolve", default="msolve", help="msolve executable")
+    pr.add_argument("--extra", default="", help="further msolve flags, as one string")
     args = ap.parse_args(argv)
+    if args.cmd == "run":
+        return _run_report(args)
     if args.cmd == "answer":
         a = read_answer(args.file, args.mode)
         if not a.ok:
