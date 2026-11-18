@@ -24,7 +24,7 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`. Files: `INDEX.md`. Current round: `r
 - (AX), top priority, 32 cores / 380G / -m 2000 / 48 h unless said: M25 AX 65521 (29399646, 24 h ends now; 48 h
   replacement 29532598 starts on failure); M27 AXP1 32009 (replacement 29532599 pending), AXP1 65521 (29399632
   running), AXm2h 32009 / 65521 (29549114-15, resubmitted), AXP2 32009 nr2 (29549116, resubmitted), AXP2 65521
-  (29430034, 24 h, on nr2), AXP2h 65521 (29415900, 24 h, on s1v) / 32009 (29415901), AXh0 65521 (29399636, 24 h) /
+  (29430034, 24 h, on nr2), AXP2h 65521 / 32009 (29570940-41, nr2 only, 48 h), AXh0 65521 (29399636, 24 h) /
   32009 (29399643). Drivers' internal timeouts make a "COMPLETED" job without answer: afternotok does not fire then.
 - M31 LD orders C/D/E (29530689-91): `GCD_IS_H0_POWER` would close (AX)(ii-b) on 16 h0 + g0 = 0.
 - M35: AXPiia3 (29533625, 29533631), AXPiia2b (29533633); append outcomes to `swarm/M35/REVIEW.md`.
