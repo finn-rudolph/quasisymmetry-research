@@ -1,4 +1,4 @@
-Last updated 2026-11-18 16:18 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-18 16:44 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -12,13 +12,10 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`. Files: `INDEX.md`. Current round: `r
    sweep with `sacct -S <time of the last JOBS.md row> -X -n -o JobID,JobName%42,State,Elapsed,End`; log outcomes.
 3. Start the watcher (`rules/CLUSTER.md`).
 
-## State (18 Nov 10:16)
+## State (18 Nov 16:44)
 
-- Round 8 started 18 Nov 14:31: M39 (qslib) ended ~16:15; referee running (-> `swarm/M39/REVIEW.md`); then the
-  follow-ups of `swarm/M39/result.md` Sec. 6 (move to `qslib/`, drivers' PYTHONPATH, remove `src/`, rules pointers). Repository restructured today (rules/, rounds/, INDEX.md, KNOWLEDGE.md with
-  38 entries); M35 refereed (`swarm/M35/REVIEW.md`).
-- The user asked to ignore M35 and the cluster watcher until the restructuring is finished: the watcher fired at
-  ~08:35 and was NOT read or restarted; read its last output (task output file) and sweep when resuming cluster work.
+- Round 8 started 18 Nov 14:31. M39 (qslib) ended, refereed (all ACCEPTED), moved to `qslib/`, `src/` removed
+  (18 Nov). No lane running. Next: the structural plan (dossier, model panel) with the user.
 
 ## Running or queued cluster jobs (outcomes so far: `rounds/R1-R7/JOBS.md`, then `rounds/R8/JOBS.md`)
 
@@ -40,9 +37,7 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`. Files: `INDEX.md`. Current round: `r
 1. Cluster: read the watcher's last output (fired ~08:35, unread), sweep, log in `rounds/R8/JOBS.md`; (AX) 24 h limits
    ended ~11:15 (48 h replacements queued); then the jobs above.
 2. Round-8 planning with the user (candidates in `rounds/R8/LANES.md`).
-   M39 (qslib) brief revised after its prior-art check (`swarm/M39/PRIOR_ART.md`: launch with changes); waiting
-   for the user's go. Follow-ups when qslib moves to the top level: repository root on PYTHONPATH in
-   `shell_job.sbatch` / `gen_then_solve.sbatch` (sbatch copies the script at submission, so editing is safe), `src` out
-   of PYTHONPATH there and in `swarm/sw`.
+   Round-8 structural lanes: survey and plan discussed with the user 18 Nov (dossier + model panel pending the user's
+   answer on how to call GPT-6.2 Astra and Gemini 4 Argon).
 3. Untracked lane outputs (`swarm/M31/runs/cert_iib_A.slp` 7.6 MB, `i3_L10.json` 12 MB, `swarm/M37/runs/*.ms` 3.5 MB
    and others) are over the 2 MB limit or uncommitted on purpose: leave them.

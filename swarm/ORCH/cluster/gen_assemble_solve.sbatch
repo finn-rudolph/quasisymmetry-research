@@ -11,7 +11,7 @@ LANE=$1; IN=$2; OUT=$3; SOPTS=$4; shift 4
 source /etc/profile.d/modules.sh 2>/dev/null || true
 module load miniforge >/dev/null 2>&1
 eval "$(conda shell.bash hook)"; conda activate qs
-export PYTHONPATH=$PWD/src:$PWD/swarm/$LANE PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=${SLURM_CPUS_PER_TASK:-1}
+export PYTHONPATH=$PWD/swarm/$LANE:$PWD PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=${SLURM_CPUS_PER_TASK:-1}
 mkdir -p "$IN" "$OUT"
 LOG=$OUT/gen_${SLURM_JOB_ID:-x}.log
 echo "gen start $(date -Is) on $(hostname): python -B $*"

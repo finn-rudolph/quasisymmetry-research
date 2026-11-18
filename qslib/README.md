@@ -221,8 +221,7 @@ Reading the answer (carried over from `rules/LANE.md`; not re-tested here except
     MALLOC_ARENA_MAX=2 swarm/sw run <ID> -m pytest -q qslib/tests --deselect qslib/tests/test_engines.py   # 35 s
     python -m pytest -q qslib/tests/test_msolve_format.py                    # no msolve, no jax: under a second
 
-(While the package sits in `swarm/M39/`: `MALLOC_ARENA_MAX=2 swarm/sw run M39 -m pytest -q swarm/M39/qslib/tests`;
-`swarm/M39/conftest.py` puts it on the path.) JAX under a 3 GiB address-space limit aborts unless malloc arenas are
+JAX under a 3 GiB address-space limit aborts unless malloc arenas are
 capped; `qslib.acceptance` does this itself at its first use of JAX, the variable covers scripts that use JAX before.
 Tests that need msolve or Singular are skipped where these are not installed; the tests named "pitfall" pin msolve
 0.11.0 and are skipped for another version (then re-run the probes and update the table above).

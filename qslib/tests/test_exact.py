@@ -150,3 +150,10 @@ def test_sympy_flint_round_trip():
     assert exact.flint_to_sympy(f.context().from_dict({})) == 0
     with pytest.raises(ZeroDivisionError):
         exact.sympy_to_flint(x / p, ["x"], modulus=p)
+
+
+def test_poly_terms_refuses_sympy_poly_over_finite_field():
+    import sympy
+    x = sympy.Symbol("x")
+    with pytest.raises(ValueError):
+        exact.poly_terms(sympy.Poly(3 * x + 5, x, modulus=7))

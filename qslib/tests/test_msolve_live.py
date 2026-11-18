@@ -388,3 +388,10 @@ def test_msolve_without_omp_num_threads_under_a_memory_limit(tmp_path):
     with_omp.chmod(0o755)
     fine = run_text(tmp_path, "s.ms", SMALL, executable=str(with_omp), timeout=20)
     assert fine.answer.status == M.BASIS and fine.answer.vdim() == 4
+
+
+def test_run_realtime_signal_is_no_answer(tmp_path):
+    # real-time signals have no name in signal.Signals; the runner must still return NO ANSWER (review of M39)
+    exe = fake(tmp_path, "fake_rt", "kill -40 $$\n")
+    run = run_text(tmp_path, "s.ms", SMALL, executable=exe)
+    assert run.returncode == -40 and run.answer.status == M.NO_ANSWER and "signal 40" in run.answer.reason

@@ -232,3 +232,8 @@ def test_jax_runs_under_a_memory_limit_without_MALLOC_ARENA_MAX():
     r = subprocess.run([sys.executable, "-c", code], env=env, capture_output=True, text=True, timeout=300)
     assert r.returncode == 0 and r.stdout.startswith("force "), (r.returncode, r.stderr[-300:])
     assert float(r.stdout.split()[1]) < ROUND_OFF
+
+
+def test_evaluate_needs_one_dpdpsi_per_surface():
+    with pytest.raises(ValueError):
+        A.evaluate(lambda pts: {}, [np.zeros((4, 3))] * 3, [1.0, 2.0])

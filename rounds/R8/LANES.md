@@ -1,4 +1,4 @@
-Last updated 2026-11-18 16:18 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-18 16:44 by the orchestrator (Claude Opus 5.5)
 
 # Round 8: lanes
 
@@ -14,4 +14,4 @@ Status: started 18 Nov 14:31 with M39 (the user's choice). Running: none (M39 en
 
 | ID | Question | Model, cores | Started | State |
 |---|---|---|---|---|
-| M39 | the shared library `qslib` (`swarm/M39/MISSION.md`; prior-art check `PRIOR_ART.md`: launch with changes, applied) | Fable max, cores 0-3 | 18 Nov 14:31 | ended ~16:15: all six items, 235 tests pass (`result.md`); referee running |
+| M39 | the shared library `qslib` (`swarm/M39/MISSION.md`; prior-art check `PRIOR_ART.md`: launch with changes, applied) | Fable max, cores 0-3 | 18 Nov 14:31 | ended ~16:15: all six items (`result.md`); refereed: all modules ACCEPTED (`REVIEW.md`); moved to `qslib/` 18 Nov |

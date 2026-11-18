@@ -14,7 +14,7 @@ if grep -q AuthenticAMD /proc/cpuinfo && grep -q avx512f /proc/cpuinfo; then B=z
 elif grep -q GenuineIntel /proc/cpuinfo && grep -q avx512ifma /proc/cpuinfo && grep -q amx_tile /proc/cpuinfo; then B=spr
 else B=v3; fi
 export PATH=$PREFIX/msolve-0.11.0-$B/bin:$PATH
-export PYTHONPATH=$PWD/src:$PWD/swarm/$LANE PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=${SLURM_CPUS_PER_TASK:-1}
+export PYTHONPATH=$PWD/swarm/$LANE:$PWD PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=${SLURM_CPUS_PER_TASK:-1}
 echo "host $(hostname) job ${SLURM_JOB_ID:-none} start $(date -Is): $*"
 bash -c "$*"; rc=$?
 echo "rc=$rc end $(date -Is)"

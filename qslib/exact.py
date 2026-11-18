@@ -139,6 +139,8 @@ def poly_terms(poly, variables=None):
         return names, {m: c for m, c in terms.items() if c}, modulus
     import sympy
     if isinstance(poly, sympy.Poly):
+        if poly.get_domain().is_FiniteField:
+            raise ValueError("sympy Poly over a finite field: pass the polynomial over ZZ/QQ (or a flint nmod_mpoly)")
         P, names = (poly, tuple(str(g) for g in poly.gens)) if variables is None else _sympy_poly(poly.as_expr(), variables)
     elif isinstance(poly, sympy.Expr):
         P, names = _sympy_poly(poly, variables)

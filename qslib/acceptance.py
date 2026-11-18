@@ -248,6 +248,8 @@ def evaluate(diag, surfaces, dpdpsi: float, tol: float = 1e-10, min_bvar: float 
     if len(surfaces) < 2:
         raise ValueError("at least two flux surfaces are needed")
     dp = list(dpdpsi) if np.ndim(dpdpsi) else [dpdpsi] * len(surfaces)
+    if len(dp) != len(surfaces):
+        raise ValueError("dpdpsi: one value per surface needed (%d values, %d surfaces)" % (len(dp), len(surfaces)))
     per, ds = [], []
     for pts, dpi in zip(surfaces, dp):
         d = diag(pts)

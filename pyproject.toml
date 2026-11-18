@@ -24,3 +24,7 @@ dev = ["pytest"]
 # Not an installable package: scripts run from the repository root with the root on PYTHONPATH (swarm/sw run),
 # so `import qslib` works without installation.
 package = false
+
+[tool.pytest.ini_options]
+# `pytest qslib/tests` from the repository root works without PYTHONPATH (qslib is not installed).
+pythonpath = ["."]

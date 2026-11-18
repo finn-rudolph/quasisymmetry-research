@@ -1,4 +1,4 @@
-Last updated 2026-11-18 12:41 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-18 16:44 by the orchestrator (Claude Opus 5.5)
 
 # Rules for every agent (lanes, referees, checkers, orchestrator)
 
@@ -71,8 +71,9 @@ Tags:
   a new dependency is a change to `pyproject.toml` by the orchestrator (`uv lock`, `uv sync`), so ask for it.
   Singular and msolve are system tools. Run scripts from the repository root (it is on `PYTHONPATH` in
   `swarm/sw run`).
-- Shared code: `qslib/` (planned: small, essential, tested; `qslib/README.md`). `src/` is legacy (rounds 1-2) and will
-  be removed once its acceptance-test tools are in `qslib/`.
+- Shared code: `qslib/` (small, essential, tested; `qslib/README.md`): msolve input/output, exact helpers, the
+  acceptance tests, a generic cluster driver, reference jet engines. Tests: `MALLOC_ARENA_MAX=2 swarm/sw run <ID> -m
+  pytest -q qslib/tests` (about 4 min on two cores). `src/` (rounds 1-2) was removed on 18 Nov (git keeps it).
 - Models: Claude lanes run on Fable at maximum effort (Opus at maximum effort is the fallback); Codex lanes on
   `gpt-6-astra` at effort `ultra` (`swarm/ORCH/codex_lane.sh`). Referees and prior-art checkers: Opus, effort xhigh,
   fresh context.

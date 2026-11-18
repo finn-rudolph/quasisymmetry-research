@@ -1,4 +1,4 @@
-Last updated 2026-11-18 11:26 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-18 16:43 by the orchestrator (Claude Opus 5.5)
 
 # Problem statement: an exact quasisymmetric MHD equilibrium
 
@@ -62,15 +62,15 @@ following are equivalent to it and need no special coordinates:
 A candidate is a closed-form $\mathbf B$ and $\psi$, in Cartesian coordinates or through a coordinate map
 $\mathbf x(q)$ with $\mathbf B=\partial\mathbf x/\partial q_k$.
 
-- `src/qsdiag.py` (to move into `qslib/`, then `src/` is removed) gives $\nabla\cdot\mathbf B$, the force residual and the two-term, current and triple-product
-  residuals on a flux surface by automatic differentiation. Templates: `src/test_landreman_qs.py` (Cartesian
-  field), `src/test_nfp_families_qs.py` (coordinate map), `src/test_vacuum_closed_line_qs.py` (vacuum, any
-  choice of surfaces).
+- `qslib.acceptance` (`make_diag` for a Cartesian field, `make_diag_map` for a coordinate map, `evaluate`) gives
+  $\nabla\cdot\mathbf B$, the force residual and the two-term, current and triple-product residuals on flux surfaces
+  by automatic differentiation. Templates: `qslib/tests/test_acceptance.py`, fields in `qslib/tests/qs_test_fields.py`.
 - All residuals must sit at round-off ($\lesssim10^{-12}$) on several surfaces. A residual that stalls at
   $10^{-6}$–$10^{-10}$ is an approximate solution, not an exact one.
 - `Bvar` must be clearly non-zero (otherwise the field is isodynamic).
-- No Euclidean symmetry: `System.killing_defect` in `src/pjets.py` (zero iff a Killing field leaves the Taylor
-  jet invariant).
+- No Euclidean symmetry: `qslib.acceptance.killing_defect` (pointwise: smallest over largest singular value of the
+  Lie derivative of $\mathbf B$ and $\psi$ under the Euclidean Killing fields, over sample points; zero iff some
+  Killing field preserves both).
 - The surfaces must be compact nested tori in $\mathbb R^3$, not a periodic cylinder or open tubes.
 
 ## References in `refs/`

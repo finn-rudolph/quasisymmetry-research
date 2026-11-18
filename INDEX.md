@@ -1,4 +1,4 @@
-Last updated 2026-11-18 12:38 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-18 16:44 by the orchestrator (Claude Opus 5.5)
 
 # Index
 
@@ -38,6 +38,6 @@ Research project: an exact quasisymmetric MHD equilibrium, or a proof that none 
 - `reports/`: `guide.tex` (the user's long human-readable account and introduction; updated only when the user asks),
   `quasisymmetry.tex`, `quasisymmetric_search.tex` (reports of rounds 1-3, archives).
 - `refs/`: the papers (LaTeX sources); pointers in `PROBLEM_STATEMENT.md`.
-- `qslib/`: shared library (planned; small, essential, tested; `qslib/README.md`).
-- `src/`: legacy code of rounds 1-2 (acceptance-test tools `qsdiag.py`, `pjets.py` killing_defect; to move into
-  `qslib/`, then removed).
+- `qslib/`: the shared library (small, essential, tested; built by M39): `README.md` (policy, usage, msolve format
+  pitfalls), `msolve.py`, `exact.py`, `acceptance.py`, `cluster/gen_solve.sh`, `engines/`, `tests/`. `src/` (rounds 1-2)
+  was removed on 18 Nov; git keeps it.

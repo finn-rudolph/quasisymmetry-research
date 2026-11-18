@@ -310,7 +310,7 @@ def parse_input(text: str, path: str | None = None) -> ParsedInput:
         return ParsedInput((), None, [], rep)
     rep.variables = tuple(names)
     cs = lines[1].strip(" \t")
-    if not cs.isdigit():
+    if not re.fullmatch(r"[0-9]+", cs):              # ASCII digits only (str.isdigit accepts '６' and '²')
         rep.add("header", None, "second line is not a characteristic: %r" % lines[1][:40])
         return ParsedInput(rep.variables, None, [], rep)
     char = int(cs)
@@ -999,7 +999,14 @@ def run_msolve(input_path, output_path=None, *, timeout: float, mode: str = "g2"
     if timed_out:
         ans = _no("timeout after %.0f s (killed)" % timeout, mode)
     elif rc != 0:
-        why = "killed by signal %d (%s)" % (-rc, signal.Signals(-rc).name) if rc < 0 else "exit status %d" % rc
+        if rc < 0:
+            try:
+                signame = signal.Signals(-rc).name
+            except ValueError:                    # real-time signals have no name
+                signame = "signal %d" % -rc
+            why = "killed by signal %d (%s)" % (-rc, signame)
+        else:
+            why = "exit status %d" % rc
         ans = _no(why, mode)
     else:
         ans = read_answer(output_path, mode)

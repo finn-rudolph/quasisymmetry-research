@@ -1522,6 +1522,10 @@ Setting: X32's invariant MHS normal form at a symmetry-line point; v = u/a(p), T
   nonexistence (axisymmetric equilibria exist).
 - Cluster jobs (B_p stage 10 on the basic slice at two primes, generic slice, alpha line) are running.
 
+Addendum (18 Nov, orchestrator, from M39's linter, confirmed by its referee): seven characteristic-0 msolve exports of
+X36 write `+-`, which msolve 0.11 reads with an extra constant 1 (`2*x+-3*y` as `2*x+1-3*y`). They have no answer files
+and X36's result cites only its characteristic-p inputs; regenerate them before any use (`swarm/M39/lint_473.txt`).
+
 ## M25 (Claude, Fable; the stellarator-symmetric vacuum problem as an ODE system on the symmetry line), ended 16 Nov ~03:55
 
 Rerun here on a scratch copy (cores 16-19): `t2_validate.py 1 1` (expansion and gauge against Cartesian: ALL OK),

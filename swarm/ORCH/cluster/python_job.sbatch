@@ -15,7 +15,7 @@ if grep -q AuthenticAMD /proc/cpuinfo && grep -q avx512f /proc/cpuinfo; then B=z
 elif grep -q GenuineIntel /proc/cpuinfo && grep -q avx512ifma /proc/cpuinfo && grep -q amx_tile /proc/cpuinfo; then B=spr
 else B=v3; fi
 export PATH=$PREFIX/msolve-0.11.0-$B/bin:$PATH
-export PYTHONPATH=$PWD/src:$PWD/swarm/$LANE PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=${SLURM_CPUS_PER_TASK:-4}
+export PYTHONPATH=$PWD/swarm/$LANE:$PWD PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=${SLURM_CPUS_PER_TASK:-4}
 echo "host $(hostname) build=$B job ${SLURM_JOB_ID:-none} cpus ${SLURM_CPUS_PER_TASK:-?} mem ${SLURM_MEM_PER_NODE:-?}MB start $(date -Is): python -B $*"
 /usr/bin/time -v -o "${SLURM_JOB_NAME:-job}.${SLURM_JOB_ID:-x}.time" python -B "$@"
 rc=$?; echo "rc=$rc end $(date -Is)"; grep -E 'Maximum resident|Elapsed' "${SLURM_JOB_NAME:-job}.${SLURM_JOB_ID:-x}.time"

@@ -11,7 +11,7 @@ LANE=$1; SING=$2; LIM=$3; shift 3
 source /etc/profile.d/modules.sh 2>/dev/null || true
 module load miniforge >/dev/null 2>&1
 eval "$(conda shell.bash hook)"; conda activate qs
-export PYTHONPATH=$PWD/src:$PWD/swarm/$LANE PYTHONDONTWRITEBYTECODE=1
+export PYTHONPATH=$PWD/swarm/$LANE:$PWD PYTHONDONTWRITEBYTECODE=1
 OUTF=${SING%.sing}.out
 echo "host $(hostname) start $(date -Is) job ${SLURM_JOB_ID:-none}: Singular $SING (timeout $LIM s)"
 /usr/bin/time -v -o "$OUTF.time" timeout "$LIM" Singular -q "$SING" > "$OUTF" 2>&1

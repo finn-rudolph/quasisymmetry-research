@@ -150,7 +150,7 @@ do_run() {
   ulimit -v $((mem * 1024 * 1024))
   export OMP_NUM_THREADS=$nth OPENBLAS_NUM_THREADS=$nth MKL_NUM_THREADS=$nth NUMEXPR_NUM_THREADS=$nth
   export JAX_PLATFORMS=cpu PYTHONDONTWRITEBYTECODE=1 MPLBACKEND=Agg
-  export PYTHONPATH="$ROOT/swarm/$id:$ROOT:$ROOT/src${PYTHONPATH:+:$PYTHONPATH}"
+  export PYTHONPATH="$ROOT/swarm/$id:$ROOT${PYTHONPATH:+:$PYTHONPATH}"
   taskset -c "$cores" timeout "$t" "$py" "$@"
   rc=$?
   [ "$rc" -ne 124 ] || echo "[sw] stopped after ${t}s (prefix the command with SW_TIMEOUT=<seconds> for a longer limit)"

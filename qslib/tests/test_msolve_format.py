@@ -467,3 +467,10 @@ def test_cli_lint_and_answer(tmp_path, capsys):
     ans.write_text("")
     assert M._main(["answer", str(ans)]) == 3
     assert M._main(["answer", str(tmp_path / "missing.out")]) == 3
+
+
+def test_characteristic_line_ascii_digits_only():
+    # str.isdigit accepts full-width digits and superscripts; msolve would read them differently (review of M39)
+    for cs in ("６５５２１", "65521²"):
+        rep = M.lint_text("x,y\n%s\n1*x+1*y\n" % cs)
+        assert not rep.ok and "header" in rep.errors

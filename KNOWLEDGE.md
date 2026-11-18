@@ -1,4 +1,4 @@
-Last updated 2026-11-18 13:11 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-18 16:44 by the orchestrator (Claude Opus 5.5)
 
 # Knowledge base: lessons across all rounds
 
@@ -290,7 +290,8 @@ K1-K37: added 2026-11-18, extracted from rounds 1-7 by three agents and merged b
   hangs multi-worker runs; `pkill -f <pattern>` kills the calling shell when the pattern is in its own command line
   (kill by PID); `from <other lane's module> import *` rebinds module-level paths; judge progress by CPU time.
   `swarm/sw run` sets a HARD memory limit (a script cannot lift it: M27's `_nolimit` fails silently); JAX on 4
-  cores under 3 GiB crashes intermittently (pass `MALLOC_ARENA_MAX=2` or 4 GiB; M39 prior-art check).
+  cores under 3 GiB aborts (4 of 4 runs in M39) unless malloc arenas are capped (`MALLOC_ARENA_MAX=2`;
+  `qslib.acceptance` caps them itself); Singular reads `x^2/3` as `x^(2/3)`.
 - Evidence: observed. Source: referee M32, M34; M27 `result.md` Sec. 4; M28, M35, M38 `NOTES.md`; M26 `result.md`
 
 ### K38. A cheap second engine: Cartesian residuals of a normal-form engine
@@ -301,6 +302,22 @@ K1-K37: added 2026-11-18, extracted from rounds 1-7 by three agents and merged b
 - Scope: identity at random rational sample points, not symbolic; done for M35's engine through level 10.
 - Evidence: exact at sample points. Source: `swarm/M35/v3_cartesian.py`, `swarm/M35/review_checks/cart8.py`; added
   2026-11-18 by the referee of M35
+
+### K39. Whitelist-lint every msolve input
+- Lesson: msolve 0.11 silently misreads at least 15 input forms (table in `qslib/README.md`). A scan for known bad
+  patterns (M31's `scan_ms.py`) missed three classes present in tracked files: fractions in characteristic p and
+  parenthesised guards (X13), `+-` in characteristic 0 (X36: one extra constant 1 per `+-`). Write inputs with
+  `qslib.msolve.write_input`, run them with `run_msolve` / `gen_solve.sh`, lint every other input before trusting it.
+- Scope: msolve 0.11.0. The linter is conservative; it cannot see a generator bug that is valid syntax (a truncated
+  file, a missing comma before a negative term: warnings only).
+- Evidence: exact (probes pinned by tests; referee reran 30 probes and the full lint). Source: M39 `result.md` Sec. 2,
+  `qslib/README.md`, `swarm/M39/REVIEW.md`; added 2026-11-18 by the referee of M39
+
+### K40. A shared library is a common-mode failure
+- Lesson: when two engines both write, run and read msolve through `qslib`, a bug in the writer, runner or parser
+  confirms itself. For a decisive claim keep one leg off the library: solve at least one slice with Singular
+  (`std` / `vdim`) from text written by other code.
+- Evidence: heuristic (process). Source: `swarm/M39/REVIEW.md`; added 2026-11-18 by the referee of M39
 
 ## C. Process
 

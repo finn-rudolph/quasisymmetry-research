@@ -1,4 +1,4 @@
-Last updated 2026-11-18 13:11 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-18 16:43 by the orchestrator (Claude Opus 5.5)
 
 # Rules for lanes
 
@@ -46,20 +46,18 @@ You cannot use the cluster; the orchestrator runs jobs for you.
 3. The orchestrator appends `SUB` (job IDs) and `OUT` (outcome) rows for your request. `swarm/sw jobs <ID>` shows them.
    Outputs stay on the cluster; ask on the bulletin for a file you need.
 4. If your next steps depend on the answer, say so in the `ASK` line: the orchestrator may pause you until it is in.
+5. Prefer requests of the form "generator command + target files": the orchestrator runs them with
+   `qslib/cluster/gen_solve.sh` (for (AX)-type statements the generator can be `python -m qslib.engines.axis`).
 
 ## msolve and Gröbner bases
 
-Input format. msolve 0.11 misreads each of the following SILENTLY (exit code 0, plausible answer, often a wrong
-`[1]`); use a strict format, not "avoid the known bad patterns":
-- a term is `[sign] integer [* var[^int]]...`: integer coefficient FIRST in its monomial (`z*16*x` is read as
-  `z*x`), powers with `^` (not `**`), no parentheses (`sat*(-12*x)-1` is read as `sat-1`);
-- in characteristic p only integers, reduced mod p: a fraction is misread (`2/3*x-1` as `2*x-1`), a polynomial's
-  first-written coefficient >= 2^31 is truncated to 32 bits, coefficients >= 2^63 are misread anywhere;
-- every variable used must be declared on the first line (an undeclared one gives a wrong `[1]`);
-- one polynomial per line, separated by commas, no comma after the last; an empty list gives no output at all.
-Files that broke these rules exist in the repository (X13 `runs/line3_*_slice0*.ms`, `fixed2_L8_*` with fractions in
-char p; X28 `circular_parametric_linear*.ms` with parentheses; `swarm/M39/PRIOR_ART.md`): rerun such a file before you
-rely on it.
+Writing and running: use `qslib.msolve` (`qslib/README.md`): `write_input` writes inputs in the strict format and
+checks them, `run_msolve` runs msolve with a timeout and `OMP_NUM_THREADS` and returns NO ANSWER for a crash, a kill,
+a timeout or an empty output; `python -m qslib.msolve lint <files>` checks any input written by other code. msolve
+0.11 misreads at least 15 input forms SILENTLY (exit code 0, plausible answer, often a wrong `[1]`): fractions in
+characteristic p, coefficients not first in their monomial, parentheses, `**`, undeclared variables, `+-`, large
+coefficients and others; the table is in `qslib/README.md`, "msolve format pitfalls". Files that broke these rules
+exist in the repository (`KNOWLEDGE.md` K39): lint a stored input before you rely on its answer.
 Reading the answer:
 - `[1]` (reduced basis `-g 2`) means the ideal is the unit ideal mod p: a CLAIM; two primes are the minimum. Guards
   (polynomials assumed non-zero) enter as `guard * t - 1`; targets as `target * t - 1` (Rabinowitsch).
@@ -72,8 +70,6 @@ Reading the answer:
 - `-l 44` (probabilistic linear algebra) is silently replaced by `-l 2` for p < 2^15; a `[1]` with `-l 44` at
   p in (2^15, 2^16) is sound, a non-unit answer is not. `-m <pairs>` caps the pairs per F4 matrix: same basis, less
   memory. Under a virtual-memory limit (`ulimit -v`, which `swarm/sw run` sets as a hard limit) msolve WITHOUT
-  `OMP_NUM_THREADS` set segfaults (about 3 GiB) or spins at 100 % CPU for ever (2.5 GiB or less); `swarm/sw run` sets
-  it, a plain shell does not. Always run msolve with a timeout, and treat a crash, a kill, a timeout or an empty output
-  file as no answer: check that the output holds a basis.
+  `OMP_NUM_THREADS` set segfaults or spins for ever; `run_msolve` and `swarm/sw run` set it, a plain shell does not.
 - Locally, two symbolic parameters at stage 10 usually exceed 3 GB within minutes: prepare a cluster request instead
   of retrying.
