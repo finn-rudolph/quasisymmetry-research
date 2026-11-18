@@ -1,0 +1,142 @@
+swarm/X13/runs/fixed2_L3.ms: ERROR: zero-coefficient x1
+    error zero-coefficient (polynomial 1): zero coefficient at '0 '
+swarm/X13/runs/fixed2_L4.ms: ERROR: zero-coefficient x1
+    error zero-coefficient (polynomial 1): zero coefficient at '0 '
+swarm/X13/runs/fixed2_L5.ms: ERROR: zero-coefficient x1
+    error zero-coefficient (polynomial 1): zero coefficient at '0 '
+swarm/X13/runs/fixed2_L6.ms: ERROR: zero-coefficient x1
+    error zero-coefficient (polynomial 1): zero coefficient at '0 '
+swarm/X13/runs/fixed2_L8_msolve_p32003_slice0.ms: ERROR: rational-in-char-p x10
+    error rational-in-char-p (polynomial 1): fraction 13365/8 in characteristic 32003
+    error rational-in-char-p (polynomial 2): fraction 13365/8 in characteristic 32003
+    error rational-in-char-p (polynomial 3): fraction 1082565/32 in characteristic 32003
+swarm/X13/runs/line3_L10_msolve_p32003_slice0.ms: ERROR: rational-in-char-p x63, unreduced-coefficient x3
+    error rational-in-char-p (polynomial 1): fraction 1161/16 in characteristic 32003
+    error rational-in-char-p (polynomial 2): fraction 1161/16 in characteristic 32003
+    error rational-in-char-p (polynomial 3): fraction 113967/8 in characteristic 32003
+swarm/X13/runs/line3_L10_msolve_p32003_slice0_sat.ms: ERROR: parenthesis x1, rational-in-char-p x63, unreduced-coefficient x3
+    error rational-in-char-p (polynomial 1): fraction 1161/16 in characteristic 32003
+    error rational-in-char-p (polynomial 2): fraction 1161/16 in characteristic 32003
+    error rational-in-char-p (polynomial 3): fraction 113967/8 in characteristic 32003
+    error parenthesis (polynomial 64): parentheses at ' sat*(-12*k3v0)-1 '
+swarm/X13/runs/line3_L10_msolve_p32009_slice0_sat.ms: ERROR: parenthesis x1, rational-in-char-p x63, unreduced-coefficient x3
+    error rational-in-char-p (polynomial 1): fraction 1161/16 in characteristic 32009
+    error rational-in-char-p (polynomial 2): fraction 1161/16 in characteristic 32009
+    error rational-in-char-p (polynomial 3): fraction 113967/8 in characteristic 32009
+    error parenthesis (polynomial 64): parentheses at ' sat*(-12*k3v0)-1 '
+swarm/X13/runs/line3_L10_msolve_p65521_slice0_sat.ms: ERROR: parenthesis x1, rational-in-char-p x63, unreduced-coefficient x2
+    error rational-in-char-p (polynomial 1): fraction 1161/16 in characteristic 65521
+    error rational-in-char-p (polynomial 2): fraction 1161/16 in characteristic 65521
+    error rational-in-char-p (polynomial 3): fraction 113967/8 in characteristic 65521
+    error parenthesis (polynomial 64): parentheses at ' sat*(-12*k3v0)-1 '
+swarm/X13/runs/line3_L3.ms: ERROR: zero-coefficient x1
+    error zero-coefficient (polynomial 1): zero coefficient at '0 '
+swarm/X13/runs/line3_L4.ms: ERROR: zero-coefficient x1
+    error zero-coefficient (polynomial 1): zero coefficient at '0 '
+swarm/X13/runs/line3_L5.ms: ERROR: zero-coefficient x1
+    error zero-coefficient (polynomial 1): zero coefficient at '0 '
+swarm/X13/runs/line3_L6.ms: ERROR: zero-coefficient x1
+    error zero-coefficient (polynomial 1): zero coefficient at '0 '
+swarm/X13/runs/line3_L9_msolve_p32003_slice0_sat.ms: ERROR: parenthesis x1, rational-in-char-p x29, unreduced-coefficient x2
+    error rational-in-char-p (polynomial 1): fraction 1161/16 in characteristic 32003
+    error rational-in-char-p (polynomial 2): fraction 1161/16 in characteristic 32003
+    error rational-in-char-p (polynomial 3): fraction 113967/8 in characteristic 32003
+    error parenthesis (polynomial 30): parentheses at ' sat*(-12*k3v0)-1 '
+swarm/X28/runs/circular_parametric_linear.ms: ERROR: parenthesis x1
+    error parenthesis (polynomial 7): parentheses at ' sat*x*w*(w-1)-1 '
+swarm/X28/runs/circular_parametric_linear_reduced.ms: ERROR: parenthesis x1
+    error parenthesis (polynomial 7): parentheses at ' sat*x*w*(w-1)-1 '
+swarm/X30/runs/probe_generic_h_p32003.ms: ERROR: coefficient-ge-2^31 x3, unreduced-coefficient x1171
+    error coefficient-ge-2^31 (polynomial 4): coefficient 2766918916 (32 bits)
+    error coefficient-ge-2^31 (polynomial 5): coefficient 2526753774 (32 bits)
+    error coefficient-ge-2^31 (polynomial 6): coefficient 2933929866 (32 bits)
+swarm/X30/runs/probe_generic_h_p65521.ms: ERROR: coefficient-ge-2^31 x3, unreduced-coefficient x991
+    error coefficient-ge-2^31 (polynomial 4): coefficient 2766918916 (32 bits)
+    error coefficient-ge-2^31 (polynomial 5): coefficient 2526753774 (32 bits)
+    error coefficient-ge-2^31 (polynomial 6): coefficient 2933929866 (32 bits)
+swarm/X30/runs/probe_z0_p32003.ms: ERROR: coefficient-ge-2^31 x3, unreduced-coefficient x897
+    error coefficient-ge-2^31 (polynomial 5): coefficient 2301413047 (32 bits)
+    error coefficient-ge-2^31 (polynomial 6): coefficient 3016442276 (32 bits)
+    error coefficient-ge-2^31 (polynomial 7): coefficient 2264030084 (32 bits)
+swarm/X30/runs/probe_z0_p65521.ms: ERROR: coefficient-ge-2^31 x3, unreduced-coefficient x811
+    error coefficient-ge-2^31 (polynomial 5): coefficient 2301413047 (32 bits)
+    error coefficient-ge-2^31 (polynomial 6): coefficient 3016442276 (32 bits)
+    error coefficient-ge-2^31 (polynomial 7): coefficient 2264030084 (32 bits)
+swarm/X30/runs/resume_generic_E0lc0_p32003.ms: ERROR: coefficient-ge-2^31 x4, unreduced-coefficient x378
+    error coefficient-ge-2^31 (polynomial 1): coefficient 2354834600 (32 bits)
+    error coefficient-ge-2^31 (polynomial 4): coefficient 2684078640 (32 bits)
+    error coefficient-ge-2^31 (polynomial 5): coefficient 2867196960 (32 bits)
+swarm/X30/runs/resume_generic_E0lc0_p65521.ms: ERROR: coefficient-ge-2^31 x4, unreduced-coefficient x359
+    error coefficient-ge-2^31 (polynomial 1): coefficient 2354834600 (32 bits)
+    error coefficient-ge-2^31 (polynomial 4): coefficient 2684078640 (32 bits)
+    error coefficient-ge-2^31 (polynomial 5): coefficient 2867196960 (32 bits)
+swarm/X30/runs/resume_generic_E0minors_p32003.ms: ERROR: coefficient-ge-2^31 x5, unreduced-coefficient x20
+    error coefficient-ge-2^31 (polynomial 1): coefficient 612979331446515708604800000 (89 bits), written first in its polynomial
+    error coefficient-ge-2^31 (polynomial 2): coefficient 40148621186653073817592350000 (96 bits), written first in its polynomial
+    error coefficient-ge-2^31 (polynomial 3): coefficient 8581710640251219920467200000 (93 bits), written first in its polynomial
+swarm/X30/runs/resume_generic_E0minors_p65521.ms: ERROR: coefficient-ge-2^31 x5, unreduced-coefficient x18
+    error coefficient-ge-2^31 (polynomial 1): coefficient 612979331446515708604800000 (89 bits), written first in its polynomial
+    error coefficient-ge-2^31 (polynomial 2): coefficient 40148621186653073817592350000 (96 bits), written first in its polynomial
+    error coefficient-ge-2^31 (polynomial 3): coefficient 8581710640251219920467200000 (93 bits), written first in its polynomial
+swarm/X30/runs/resume_generic_parser_large.ms: ERROR: coefficient-ge-2^31 x1
+    error coefficient-ge-2^31 (polynomial 1): coefficient 1267650600228229401496703205383 (101 bits)
+swarm/X30/runs/resume_z0_project120_p32003.ms: ERROR: coefficient-ge-2^31 x5
+    error coefficient-ge-2^31 (polynomial 1): coefficient 283939084800 (39 bits), written first in its polynomial
+    error coefficient-ge-2^31 (polynomial 2): coefficient 33615431516160000 (55 bits), written first in its polynomial
+    error coefficient-ge-2^31 (polynomial 3): coefficient 436130434252800 (49 bits), written first in its polynomial
+swarm/X30/runs/resume_z0_project120_p65521.ms: ERROR: coefficient-ge-2^31 x5
+    error coefficient-ge-2^31 (polynomial 1): coefficient 283939084800 (39 bits), written first in its polynomial
+    error coefficient-ge-2^31 (polynomial 2): coefficient 33615431516160000 (55 bits), written first in its polynomial
+    error coefficient-ge-2^31 (polynomial 3): coefficient 436130434252800 (49 bits), written first in its polynomial
+swarm/X30/runs/resume_z0_project_p32003.ms: ERROR: coefficient-ge-2^31 x5
+    error coefficient-ge-2^31 (polynomial 1): coefficient 283939084800 (39 bits), written first in its polynomial
+    error coefficient-ge-2^31 (polynomial 2): coefficient 33615431516160000 (55 bits), written first in its polynomial
+    error coefficient-ge-2^31 (polynomial 3): coefficient 436130434252800 (49 bits), written first in its polynomial
+swarm/X30/runs/solve_exception1_p32003.ms: ERROR: coefficient-ge-2^31 x1, unreduced-coefficient x874
+    error coefficient-ge-2^31 (polynomial 7): coefficient 2419253264 (32 bits)
+swarm/X30/runs/solve_exception1_p65521.ms: ERROR: coefficient-ge-2^31 x1, unreduced-coefficient x795
+    error coefficient-ge-2^31 (polynomial 7): coefficient 2419253264 (32 bits)
+swarm/X30/runs/solve_generic_p32003.ms: ERROR: coefficient-ge-2^31 x2, unreduced-coefficient x1672
+    error coefficient-ge-2^31 (polynomial 6): coefficient 2850105134 (32 bits)
+    error coefficient-ge-2^31 (polynomial 7): coefficient 3202935744 (32 bits)
+swarm/X30/runs/solve_torsion_p32003.ms: ERROR: coefficient-ge-2^31 x2, unreduced-coefficient x145
+    error coefficient-ge-2^31 (polynomial 5): coefficient 3335756676 (32 bits)
+    error coefficient-ge-2^31 (polynomial 6): coefficient 3228436804 (32 bits)
+swarm/X30/runs/solve_torsion_p65521.ms: ERROR: coefficient-ge-2^31 x2, unreduced-coefficient x133
+    error coefficient-ge-2^31 (polynomial 5): coefficient 3335756676 (32 bits)
+    error coefficient-ge-2^31 (polynomial 6): coefficient 3228436804 (32 bits)
+swarm/X36/runs/RcubicG_p0_L10_G003.ms: ERROR: syntax x17
+    error syntax (polynomial 1): not a sum of terms of the strict grammar at '1^5*k3v0+-144381614/23625*k3v1^6'
+    error syntax (polynomial 2): not a sum of terms of the strict grammar at '4*k3v0^2+-11122/105*k3v1^5*k3v0+'
+    error syntax (polynomial 3): not a sum of terms of the strict grammar at '3*k3v0^2+-406/15*k3v5*k3v1^4*k3v'
+swarm/X36/runs/RgenericQ_p0_L10_cylinder_cone.ms: ERROR: syntax x17
+    error syntax (polynomial 1): not a sum of terms of the strict grammar at '1^5*k3v0+-144381614/23625*k3v1^6'
+    error syntax (polynomial 2): not a sum of terms of the strict grammar at '4*k3v0^2+-11122/105*k3v1^5*k3v0+'
+    error syntax (polynomial 3): not a sum of terms of the strict grammar at '3*k3v0^2+-406/15*k3v5*k3v1^4*k3v'
+swarm/X36/runs/RgenericQ_p0_L11_cylinder_cone.ms: ERROR: syntax x31
+    error syntax (polynomial 1): not a sum of terms of the strict grammar at '1^6*k3v0+-3105229/6750*k3v1^7+-1'
+    error syntax (polynomial 2): not a sum of terms of the strict grammar at '1^5*k3v0+-1794590576/43875*k3v5*'
+    error syntax (polynomial 3): not a sum of terms of the strict grammar at '5*k3v0^2+-2141/390*k3v1^6*k3v0+3'
+swarm/X36/runs/RgenericQ_p0_L12_cylinder_cone.ms: ERROR: syntax x45
+    error syntax (polynomial 1): not a sum of terms of the strict grammar at '6*k3v0^2+-3507076168/313875*k3v1'
+    error syntax (polynomial 2): not a sum of terms of the strict grammar at '5*k3v0^3+-128317/1395*k3v1^6*k3v'
+    error syntax (polynomial 3): not a sum of terms of the strict grammar at '4*k3v0^3+-103849/75*k3v5*k3v1^6*'
+swarm/X36/runs/RgenericQ_p0_L7_cylinder_cone.ms: ERROR: syntax x1
+    error syntax (polynomial 1): not a sum of terms of the strict grammar at '1^2*k3v0+-59/15*k3v1^3+-1/3*k3v4'
+swarm/X36/runs/RgenericQ_p0_L8_cylinder_cone.ms: ERROR: syntax x3
+    error syntax (polynomial 1): not a sum of terms of the strict grammar at '1^3*k3v0+-80299/1125*k3v1^4+-2/3'
+    error syntax (polynomial 2): not a sum of terms of the strict grammar at '9*k3v1^3+-2/3*k3v4*k3v1*k3v0+1/9'
+    error syntax (polynomial 3): not a sum of terms of the strict grammar at '1^2*k3v0+-59/15*k3v1^3+-1/3*k3v4'
+swarm/X36/runs/RgenericQ_p0_L9_cylinder_cone.ms: ERROR: syntax x10
+    error syntax (polynomial 1): not a sum of terms of the strict grammar at '3*k3v0^2+-3481/225*k3v1^5+-2/3*k'
+    error syntax (polynomial 2): not a sum of terms of the strict grammar at '2*k3v0^2+-118/15*k3v5*k3v1^3*k3v'
+    error syntax (polynomial 3): not a sum of terms of the strict grammar at '1^4*k3v0+-59/15*k3v1^5+-1/3*k3v4'
+473 files: 40 with errors, 32 with warnings only, 401 clean
+    error    coefficient-ge-2^31      17 files
+    error    parenthesis              6 files
+    error    rational-in-char-p       6 files
+    error    syntax                   7 files
+    error    zero-coefficient         8 files
+    warning  duplicate-polynomial     24 files
+    warning  unreduced-coefficient    25 files
+    warning  unused-variable          1 files

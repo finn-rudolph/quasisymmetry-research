@@ -1,8 +1,10 @@
-Last updated 2026-11-18 14:42 by M39 (Claude Fable 5.2)
+Last updated 2026-11-18 14:51 by M39 (Claude Fable 5.2)
 
 # M39 notes: the shared library `qslib`
 
-Status: started 14:31. Reading done; msolve 0.11 parser probed by hand (findings below); package not yet written.
+Status (14:51): `qslib/exact.py` written and tested (13 tests pass); `qslib/msolve.py` written (strict parser / linter,
+writer with self-check, runner, answer parser, vdim), smoke-tested, tests being written. Linter over the 473 tracked
+inputs: 5 s, 40 files with errors (list below).
 
 ## Plan (order of the brief)
 
@@ -37,6 +39,20 @@ Environment: under `ulimit -v` 3 GiB without OMP_NUM_THREADS rc 139 and an EMPTY
 (no output file); with OMP_NUM_THREADS=1 fine.
 Output formats recorded for -g 1, -g 2, solve mode, -P 1/2, -e k in char p and char 0 (char 0 `-e k -g 2` prints only
 the elimination ideal; char p prints the whole basis in the block order).
+
+## Linter over the 473 tracked `.ms` files (first run, 14:55; list `scratch/lint_q.txt`)
+
+40 files with errors, 32 with warnings only, 401 clean.
+- PRIOR_ART finding 2 reproduced: rational-in-char-p 6 files (X13 `fixed2_L8_msolve_p32003_slice0`, `line3_L10_*` x4,
+  `line3_L9_*_sat`), parenthesis 6 files (the four X13 `_sat` files, X28 `circular_parametric_linear{,_reduced}`),
+  coefficient >= 2^31: 17 X30 files (+ the 5 X13 files, where the big numbers are numerators of fractions).
+- NEW: X36 `runs/RgenericQ_p0_L{7..12}_cylinder_cone.ms`, `RcubicG_p0_L10_G003.ms` (7 files, char 0) write `+-`
+  (e.g. `+-59/15*k3v1^3`). msolve 0.11 inserts a constant term 1 at each `+-` (`2*x+-3*y` is read as `2*x+1-3*y`, both
+  characteristics; the 1 is dropped only if a constant term follows later in the polynomial). To check: are X36's
+  char-0 results affected (TODO for result.md).
+- NEW: X13 `fixed2_L{3..6}.ms`, `line3_L{3..6}.ms` are placeholders `dummy / 0 / 0` (zero polynomial; no output).
+- warnings: duplicate polynomials 24 files (M22 20, X29 2, X30 2); unreduced coefficients (>= p, < 2^31) 7 more X30
+  files; unused variable 1 (X30 `scope_eta_mode2_e1`).
 
 ## Dead ends
 

@@ -1,0 +1,1027 @@
+"""msolve: a strict input format (writer and linter), a runner and an answer parser.
+
+msolve 0.11 misreads many inputs SILENTLY (exit code 0 and a plausible answer, often a wrong `[1]`); the list is in
+qslib/README.md ("msolve format pitfalls") and every item is pinned by a test in tests/test_msolve_pitfalls.py.
+This module therefore works with a whitelist: one grammar that msolve is known to read correctly.
+
+    file      :=  variables '\\n' characteristic '\\n' polynomial (',\\n' polynomial)* '\\n'
+    variables :=  name (',' name)*              names [A-Za-z_][A-Za-z0-9_]*, distinct; all used ones declared
+    polynomial:=  ['-'] term (('+' | '-') term)*    no two terms with the same monomial
+    term      :=  integer ('*' name ['^' exponent])*  |  name ['^' exponent] ('*' name ['^' exponent])*
+                  the coefficient FIRST; each variable at most once; exponent 1..32767; no parentheses
+    characteristic p (prime < 2^31): integers with 0 < |c| < 2^31 and c != 0 mod p (the writer writes 1..p-1)
+    characteristic 0: non-zero integers (a rational a/b is tolerated as the coefficient of a term)
+
+Public functions:
+    write_input(path, polys, char, variables=None, guards=(), target=None, ...)   writes a file in the strict format
+    format_input(...)                 the same, returning the text
+    extend_input(src, dst, equations=(), guards=(), target=None)   append equations to an existing strict file
+    parse_input(text), lint_text(text), lint_file(path)            strict parser / linter (LintReport)
+    parse_polynomial(text, variables)                              one polynomial -> {exponents: coefficient}
+    run_msolve(path, mode='g2', timeout=..., threads=1, ...)       runs msolve; returns a Run with a parsed Answer
+    parse_answer(text, mode=None), read_answer(path, mode=None)    Answer: UNIT, BASIS, SOLUTIONS or NO_ANSWER
+    vdim(leading_monomials, variables)                             dimension of the quotient from a leading ideal
+Command line:  python -m qslib.msolve lint FILE...   |   python -m qslib.msolve answer FILE [--mode g1|g2|solve]
+
+Evidence level of what msolve says: a `[1]` modulo one prime is a CLAIM (rules/COMMON.md); two primes are the minimum.
+Only the standard library is needed for parsing, linting, running; polynomial objects (python-flint, sympy) are
+converted by qslib.exact.
+"""
+from __future__ import annotations
+
+import dataclasses
+import hashlib
+import os
+import re
+import resource
+import signal
+import subprocess
+import sys
+import tempfile
+import time
+from fractions import Fraction
+from math import gcd
+
+from . import exact
+
+__all__ = ["UNIT", "BASIS", "SOLUTIONS", "NO_ANSWER", "Issue", "LintReport", "ParsedInput", "WrittenInput", "Answer",
+           "Run", "NoAnswerError", "parse_input", "parse_polynomial", "lint_text", "lint_file", "format_input", "write_input",
+           "extend_input", "run_msolve", "parse_answer", "read_answer", "vdim", "msolve_version"]
+
+INT32_LIMIT = 2**31          # msolve: characteristic < 2^31; a first-written coefficient >= 2^31 is truncated
+MAX_EXPONENT = 32767         # msolve stores exponents in 16 bits (x^65536 is read as x^0); we stay below 2^15
+ERROR, WARNING = "error", "warning"
+
+# ---------------------------------------------------------------------------------------------------------------------
+# strict parser and linter
+# ---------------------------------------------------------------------------------------------------------------------
+
+_NAME = r"[A-Za-z_][A-Za-z_0-9]*"
+_WS = r"[ \t\n]*"
+_FACTOR = _NAME + r"(?:" + _WS + r"\^" + _WS + r"[0-9]+)?"
+_TERM = re.compile(
+    _WS + r"(?P<sign>[+-]?)" + _WS
+    + r"(?:(?P<num>[0-9]+)(?:" + _WS + r"/" + _WS + r"(?P<den>[0-9]+))?(?P<m1>(?:" + _WS + r"\*" + _WS + _FACTOR + r")*)"
+    + r"|(?P<m2>" + _FACTOR + r"(?:" + _WS + r"\*" + _WS + _FACTOR + r")*))" + _WS)
+_NAME_RE = re.compile(_NAME + r"\Z")
+_STRIP_WS = str.maketrans("", "", " \t\n")
+
+#: what each issue code means (the linter's vocabulary; README "msolve format pitfalls" has the msolve behaviour)
+CODES = {
+    # errors: outside the whitelist grammar; msolve's reading is wrong or not known to be right
+    "header": "the first two lines are not a variable list and a characteristic",
+    "characteristic": "the characteristic is not 0 or a prime below 2^31",
+    "no-polynomials": "the list of polynomials is empty (msolve: exit code 0, no output)",
+    "empty-polynomial": "an empty entry between two commas",
+    "syntax": "not a sum of terms of the strict grammar",
+    "parenthesis": "parentheses (msolve does not expand products: `sat*(-12*x)-1` is read as `sat-1`)",
+    "power-operator": "`**` instead of `^` (msolve reads `x**2` as `x`)",
+    "coefficient-not-first": "a number that is not the first factor of its term (msolve ignores it: `z*16*x` = `z*x`)",
+    "division": "a division other than a rational coefficient in characteristic 0",
+    "double-sign": "two signs in a row (msolve inserts a constant term 1 at `+-`: `2*x+-3*y` is read as `2*x+1-3*y`)",
+    "rational-in-char-p": "a fraction in characteristic p (msolve reads `2/3*x` as `2*x`)",
+    "leading-plus": "a polynomial that starts with `+` (msolve segfaults)",
+    "undeclared-variable": "a variable that is not on the first line (msolve drops it: often a wrong `[1]`)",
+    "repeated-variable": "a variable twice in one term (msolve reads `x*x` and `x^2*x` as `x`)",
+    "like-terms": "two terms with the same monomial (msolve keeps one of them)",
+    "zero-coefficient": "a zero coefficient (msolve reads `0*x` as `x`, or gives no output)",
+    "zero-mod-p": "a coefficient divisible by p (msolve: exit code 1, no output)",
+    "coefficient-ge-2^31": "|coefficient| >= 2^31 in characteristic p (truncated to 32 bits when written first in its "
+                           "polynomial; saturated from 2^63 on anywhere)",
+    "exponent": "an exponent that is 0 or above 32767 (msolve stores 16 bits)",
+    # warnings: inside what msolve 0.11 reads correctly (tested), but not what the writer produces
+    "unreduced-coefficient": "|coefficient| >= p in characteristic p (read correctly below 2^31)",
+    "unused-variable": "a declared variable that occurs in no polynomial (changes the dimension, not a `[1]`)",
+    "duplicate-polynomial": "the same polynomial twice",
+    "constant-polynomial": "a non-zero constant among the generators (the ideal is the unit ideal trivially)",
+    "layout": "not one polynomial per line (several on a line, one over several lines, trailing comma, CR LF, "
+              "missing final newline)",
+}
+_LEVEL = {c: (WARNING if c in ("unreduced-coefficient", "unused-variable", "duplicate-polynomial",
+                               "constant-polynomial", "layout") else ERROR) for c in CODES}
+
+
+@dataclasses.dataclass(frozen=True)
+class Issue:
+    """One finding of the linter: level ('error' or 'warning'), code (a key of CODES), the 1-based number of the
+    polynomial (None for the file as a whole) and a message with the offending text."""
+    level: str
+    code: str
+    poly: int | None
+    message: str
+
+
+@dataclasses.dataclass
+class LintReport:
+    """Result of linting one msolve input.  `ok` is True when there is no error (warnings allowed).
+    `counts` maps each code to the number of occurrences; `issues` keeps the first few of each code."""
+    path: str | None = None
+    variables: tuple = ()
+    char: int | None = None
+    n_polys: int = 0
+    counts: dict = dataclasses.field(default_factory=dict)
+    issues: list = dataclasses.field(default_factory=list)
+    KEEP = 3        # examples kept per code
+
+    def add(self, code, poly, message):
+        n = self.counts.get(code, 0)
+        self.counts[code] = n + 1
+        if n < self.KEEP:
+            self.issues.append(Issue(_LEVEL[code], code, poly, message))
+
+    @property
+    def errors(self) -> dict:
+        """{code: count} of the errors."""
+        return {c: n for c, n in self.counts.items() if _LEVEL[c] == ERROR}
+
+    @property
+    def warnings(self) -> dict:
+        """{code: count} of the warnings."""
+        return {c: n for c, n in self.counts.items() if _LEVEL[c] == WARNING}
+
+    @property
+    def ok(self) -> bool:
+        return not self.errors
+
+    def summary(self) -> str:
+        """One line: OK / WARN / ERROR with the codes and counts."""
+        parts = ["%s x%d" % (c, n) for c, n in sorted(self.counts.items(), key=lambda cn: (_LEVEL[cn[0]] != ERROR, cn[0]))]
+        state = "ERROR" if self.errors else ("WARN" if self.counts else "OK")
+        return "%s%s" % (state, ": " + ", ".join(parts) if parts else "")
+
+
+@dataclasses.dataclass
+class ParsedInput:
+    """An msolve input read by the strict parser: variables, characteristic, the polynomials as dicts
+    {exponent tuple: coefficient} (int; Fraction for a rational coefficient in characteristic 0), and the LintReport.
+    A polynomial with an error is None in `polys`."""
+    variables: tuple
+    char: int | None
+    polys: list
+    report: LintReport
+
+
+def _snippet(s, pos, width=24):
+    a = max(0, pos - 8)
+    return repr(s[a:pos + width].replace("\n", " "))
+
+
+def _classify_failure(piece, pos):
+    """Name the reason why no term of the strict grammar starts at piece[pos:]."""
+    rest = piece[pos:].lstrip(" \t\n")
+    c = rest[:1]
+    c2 = rest[1:].lstrip(" \t\n")[:1]
+    if c in "()":
+        return "parenthesis"
+    if c == "*":
+        if c2 == "*":
+            return "power-operator"
+        if c2 in "()":
+            return "parenthesis"
+        if c2.isdigit():
+            return "coefficient-not-first"
+        return "syntax"
+    if c == "/":
+        return "division"
+    if c in "+-" and c2 in "()":
+        return "parenthesis"
+    if c and c in "+-" and c2 and c2 in "+-":
+        return "double-sign"
+    return "syntax"
+
+
+def _parse_monomial(raw, var_index, nvars, used):
+    """raw: text of the variable part of a term, e.g. '*x^2*y' or 'x ^ 2*y'.  Returns (exponent tuple, None) or
+    (None, (code, message))."""
+    exps = [0] * nvars
+    total = 0
+    for fac in raw.translate(_STRIP_WS).split("*"):
+        if not fac:
+            continue                                  # the leading '*' after a coefficient
+        name, _, e = fac.partition("^")
+        i = var_index.get(name)
+        if i is None:
+            return None, ("undeclared-variable", "variable %r is not declared on the first line" % name)
+        if exps[i]:
+            return None, ("repeated-variable", "variable %r occurs twice in the term %r" % (name, raw.strip()))
+        e = int(e) if e else 1
+        if e < 1 or e > MAX_EXPONENT:
+            return None, ("exponent", "exponent %d of %r" % (e, name))
+        exps[i] = e
+        total += e
+    if total > MAX_EXPONENT:
+        return None, ("exponent", "total degree %d of the term %r" % (total, raw.strip()))
+    for i, e in enumerate(exps):
+        if e:
+            used[i] = True
+    return tuple(exps), None
+
+
+def _parse_poly(piece, k, char, var_index, nvars, used, cache, rep):
+    """Parse one polynomial (text between two commas).  Returns the dict of terms, or None after an error."""
+    terms = {}
+    pos, n = 0, len(piece)
+    first = True
+    match = _TERM.match
+    like = False
+    while pos < n:
+        m = match(piece, pos)
+        if m is None:
+            code = _classify_failure(piece, pos)
+            rep.add(code, k, "%s at %s" % (CODES[code].split(" (")[0], _snippet(piece, pos)))
+            return None
+        sign, num, den, m1, m2 = m.group("sign", "num", "den", "m1", "m2")
+        if first:
+            if sign == "+":
+                rep.add("leading-plus", k, "polynomial starts with '+': %s" % _snippet(piece, pos))
+                return None
+        elif not sign:
+            code = _classify_failure(piece, pos) if piece[pos:pos + 1] in "()*/" else "syntax"
+            rep.add(code, k, "no '+' or '-' between two terms at %s" % _snippet(piece, pos))
+            return None
+        raw = m1 if num is not None else m2
+        mon = cache.get(raw)
+        if mon is None:
+            mon = _parse_monomial(raw, var_index, nvars, used) if raw else ((0,) * nvars, None)
+            cache[raw] = mon
+        exps, err = mon
+        if err is not None:
+            rep.add(err[0], k, err[1])
+            return None
+        c = int(num) if num is not None else 1
+        if c == 0:
+            rep.add("zero-coefficient", k, "zero coefficient at %s" % _snippet(piece, pos))
+            return None
+        if char:
+            if den is not None:
+                rep.add("rational-in-char-p", k, "fraction %s/%s in characteristic %d" % (num, den, char))
+                return None
+            if c >= INT32_LIMIT:
+                rep.add("coefficient-ge-2^31", k, "coefficient %d (%d bits)%s" % (
+                    c, c.bit_length(), ", written first in its polynomial" if first else ""))
+                return None
+            if c % char == 0:
+                rep.add("zero-mod-p", k, "coefficient %d is divisible by %d" % (c, char))
+                return None
+            if c >= char:
+                rep.add("unreduced-coefficient", k, "coefficient %d >= %d" % (c, char))
+        elif den is not None:
+            d = int(den)
+            if d == 0:
+                rep.add("syntax", k, "division by zero at %s" % _snippet(piece, pos))
+                return None
+            c = Fraction(c, d)
+        if sign == "-":
+            c = -c
+        if exps in terms:
+            like = True
+        terms[exps] = c
+        first = False
+        pos = m.end()
+    if like:
+        rep.add("like-terms", k, "two terms with the same monomial")
+        return None
+    return terms
+
+
+def parse_input(text: str, path: str | None = None) -> ParsedInput:
+    """Read the text of an msolve input file with the strict grammar (module docstring).  Never raises on bad input:
+    every deviation is recorded in the returned ParsedInput.report (errors: outside the whitelist; warnings:
+    read correctly by msolve 0.11 but not canonical)."""
+    rep = LintReport(path=path)
+    if "\r" in text:
+        rep.add("layout", None, "CR LF line ends")
+        text = text.replace("\r\n", "\n").replace("\r", "\n")
+    lines = text.split("\n", 2)
+    if len(lines) < 2:
+        rep.add("header", None, "fewer than two lines")
+        return ParsedInput((), None, [], rep)
+    names = [v.strip(" \t") for v in lines[0].split(",")]
+    bad = [v for v in names if not _NAME_RE.match(v)]
+    if bad:
+        rep.add("header", None, "first line is not a list of variable names: %r" % lines[0][:60])
+        return ParsedInput((), None, [], rep)
+    if len(set(names)) != len(names):
+        rep.add("header", None, "a variable is declared twice")
+        return ParsedInput((), None, [], rep)
+    rep.variables = tuple(names)
+    cs = lines[1].strip(" \t")
+    if not cs.isdigit():
+        rep.add("header", None, "second line is not a characteristic: %r" % lines[1][:40])
+        return ParsedInput(rep.variables, None, [], rep)
+    char = int(cs)
+    rep.char = char
+    if char and (char >= INT32_LIMIT or not exact.is_prime(char)):
+        rep.add("characteristic", None, "%d is not 0 or a prime below 2^31" % char)
+        return ParsedInput(rep.variables, char, [], rep)
+    body = lines[2] if len(lines) > 2 else ""
+    if not body.strip(" \t\n"):
+        rep.add("no-polynomials", None, "no polynomial after the two header lines")
+        return ParsedInput(rep.variables, char, [], rep)
+    if not body.endswith("\n"):
+        rep.add("layout", None, "no newline at the end of the file")
+    pieces = body.split(",")
+    if not pieces[-1].strip(" \t\n"):
+        rep.add("layout", None, "comma after the last polynomial")
+        pieces.pop()
+    var_index = {v: i for i, v in enumerate(names)}
+    nvars = len(names)
+    used = [False] * nvars
+    cache = {}
+    polys = []
+    seen = set()
+    for k, piece in enumerate(pieces, 1):
+        core = piece.strip(" \t\n")
+        if not core:
+            rep.add("empty-polynomial", k, "nothing between two commas")
+            polys.append(None)
+            continue
+        lead = piece[:len(piece) - len(piece.lstrip(" \t\n"))].count("\n")
+        if "\n" in core:
+            rep.add("layout", k, "a polynomial runs over several lines")
+        elif k > 1 and lead == 0:
+            rep.add("layout", k, "several polynomials on one line")
+        elif lead > (1 if k > 1 else 0) or (k == len(pieces) and piece[len(piece.rstrip(" \t\n")):].count("\n") > 1):
+            rep.add("layout", k, "blank line")
+        terms = _parse_poly(piece, k, char, var_index, nvars, used, cache, rep)
+        polys.append(terms)
+        if terms is None:
+            continue
+        if len(terms) == 1 and not any(next(iter(terms))):
+            rep.add("constant-polynomial", k, "the generator is the constant %s" % next(iter(terms.values())))
+        key = frozenset(terms.items())
+        if key in seen:
+            rep.add("duplicate-polynomial", k, "polynomial %d repeats an earlier one" % k)
+        seen.add(key)
+    rep.n_polys = len(polys)
+    if all(p is not None for p in polys):       # with a broken polynomial the usage of variables is unknown
+        for i, u in enumerate(used):
+            if not u:
+                rep.add("unused-variable", None, "variable %r occurs in no polynomial" % names[i])
+    return ParsedInput(rep.variables, char, polys, rep)
+
+
+def parse_polynomial(text: str, variables) -> dict:
+    """One polynomial in the strict grammar (e.g. an element of Answer.basis, or `3*x^2*y-1`) as a dict
+    {exponent tuple over `variables`: coefficient} (int; Fraction for a rational coefficient).  ValueError if the text
+    is not in the grammar.  Coefficients are returned as written (not reduced modulo anything)."""
+    names = tuple(variables)
+    rep = LintReport()
+    terms = None
+    if "," not in text and text.strip(" \t\n"):
+        terms = _parse_poly(text, 1, 0, {v: i for i, v in enumerate(names)}, len(names), [False] * len(names), {}, rep)
+    if terms is None:
+        raise ValueError("not a polynomial in the strict msolve grammar: %r (%s)" % (
+            text[:60], "; ".join(i.message for i in rep.issues) or "empty or with a comma"))
+    return terms
+
+
+def lint_text(text: str, path: str | None = None) -> LintReport:
+    """Lint the text of an msolve input: the LintReport of parse_input."""
+    return parse_input(text, path).report
+
+
+def lint_file(path) -> LintReport:
+    """Lint an msolve input file.  A file that cannot be read gives a report with a 'header' error."""
+    path = os.fspath(path)
+    try:
+        with open(path, encoding="utf-8", errors="replace", newline="") as fh:
+            text = fh.read()
+    except OSError as e:
+        rep = LintReport(path=path)
+        rep.add("header", None, "cannot read the file: %s" % e.strerror)
+        return rep
+    return lint_text(text, path)
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# writer
+# ---------------------------------------------------------------------------------------------------------------------
+
+@dataclasses.dataclass(frozen=True)
+class WrittenInput:
+    """What write_input wrote: path, declared variables (in order), characteristic, number of polynomials (generators
+    + guards + target), names of the guard and target variables, base variables that were dropped because unused,
+    number of generators dropped because they vanish (mod p), size in bytes and sha256 of the file."""
+    path: str | None
+    variables: tuple
+    char: int
+    n_polys: int
+    guard_variables: tuple
+    target_variable: str | None
+    dropped_variables: tuple
+    dropped_zero: int
+    nbytes: int
+    sha256: str
+
+
+def _terms_of(poly, variables):
+    """(names, {exponents: Fraction}, modulus) of one polynomial given as flint mpoly, sympy expression / Poly, dict
+    of terms, or a string in the strict grammar (dict and string need `variables`)."""
+    if isinstance(poly, str):
+        if variables is None:
+            raise ValueError("a polynomial given as text needs variables=[...]")
+        return tuple(variables), {m: Fraction(c) for m, c in parse_polynomial(poly, variables).items()}, None
+    return exact.poly_terms(poly, variables)
+
+
+def _reduce(terms, char):
+    """Integer coefficients for the file: residues in [1, p-1] (char p) or the primitive integer multiple (char 0)."""
+    if char:
+        out = {}
+        for mon, c in terms.items():
+            r = exact.mod_p(c, char)
+            if r:
+                out[mon] = r
+        return out
+    if not terms:
+        return {}
+    den = 1
+    for c in terms.values():
+        den = den * c.denominator // gcd(den, c.denominator)
+    ints = {mon: int(c * den) for mon, c in terms.items()}
+    g = 0
+    for c in ints.values():
+        g = gcd(g, c)
+    return {mon: c // g for mon, c in ints.items()}
+
+
+def _format_poly(terms, names, char):
+    """One polynomial in the strict grammar: coefficient first in every term, no spaces, no parentheses."""
+    out = []
+    for mon in sorted(terms, key=lambda m: (-sum(m), tuple(-e for e in m))):
+        c = terms[mon]
+        t = "%d" % abs(c) + "".join("*%s" % n if e == 1 else "*%s^%d" % (n, e) for n, e in zip(names, mon) if e)
+        out.append(("-" if c < 0 else "+") + t)
+    s = "".join(out)
+    return s[1:] if s.startswith("+") else s
+
+
+def format_input(polys, char: int, variables=None, *, guards=(), target=None, keep_unused: bool = False,
+                 aux_last: bool = False, guard_prefix: str = "zg", target_name: str = "zt"):
+    """Text of an msolve input in the strict format, and its description: returns (text, WrittenInput with path None).
+
+    polys     : the generators: flint mpolys (fmpz, fmpq, nmod, fmpz_mod), sympy expressions / Polys, dicts
+                {exponent tuple: coefficient}, or strings in the strict grammar.  Rational coefficients are reduced
+                mod p (char p; ZeroDivisionError if p divides a denominator) or cleared to a primitive integer
+                polynomial (char 0).  Generators that vanish are dropped (counted in dropped_zero).
+    char      : 0 or a prime below 2^31.  A flint polynomial over Z/m is accepted only if m == char.
+    variables : declared variables in order (msolve's order is DRL with the first variable largest; `-e k`
+                eliminates the first k).  Default: the variable names of the first polynomial's context.  Variables
+                that occur nowhere are left out unless keep_unused (they change the dimension msolve sees).
+    guards    : polynomials assumed non-zero; each adds a variable zg0, zg1, ... and the equation g*zg_i - 1.
+                The result then holds off the guard loci only (each locus is a separate statement).
+    target    : Rabinowitsch target: adds the variable `zt` and the equation target*zt - 1; a unit ideal then says
+                that the target is in the radical of the generators (mod p: a CLAIM).
+    aux_last  : put the guard / target variables after the others (default: first, so that `-e` can eliminate them).
+    The text is parsed again by the strict parser and compared with what was meant (RuntimeError on a mismatch,
+    which would be a bug in this module)."""
+    if not isinstance(char, int) or isinstance(char, bool) or char < 0:
+        raise ValueError("characteristic must be 0 or a prime: %r" % (char,))
+    if char and (char >= INT32_LIMIT or not exact.is_prime(char)):
+        raise ValueError("characteristic must be 0 or a prime below 2^31: %d" % char)
+    polys, guards = list(polys), list(guards)
+    raw = []                                        # (kind, names, terms)
+    for kind, group in (("gen", polys), ("guard", guards), ("target", [] if target is None else [target])):
+        for f in group:
+            names, terms, modulus = _terms_of(f, variables)
+            if modulus is not None and modulus != char:
+                raise ValueError("a polynomial over Z/%d cannot be written in characteristic %d" % (modulus, char))
+            raw.append((kind, names, terms))
+    if not polys:
+        raise ValueError("no generators: msolve prints nothing for an empty list")
+    base = tuple(variables) if variables is not None else raw[0][1]
+    if len(set(base)) != len(base) or not all(_NAME_RE.match(v) for v in base):
+        raise ValueError("variable names must be distinct identifiers [A-Za-z_][A-Za-z0-9_]*")
+    index = {v: i for i, v in enumerate(base)}
+    gnames = tuple("%s%d" % (guard_prefix, i) for i in range(len(guards)))
+    aux = gnames + ((target_name,) if target is not None else ())
+    clash = [a for a in aux if a in index] + [a for a in aux if not _NAME_RE.match(a)]
+    if clash or len(set(aux)) != len(aux):
+        raise ValueError("guard / target variable names clash with the variables: %s" % ", ".join(clash or aux))
+    full = (base + aux) if aux_last else (aux + base)
+    off = 0 if aux_last else len(aux)
+    nfull = len(full)
+
+    def place(names, terms, auxname=None):
+        """terms over `names` -> reduced integer terms over `full` (times the auxiliary variable, minus 1)."""
+        pos = [index.get(nm) for nm in names]
+        ia = None if auxname is None else full.index(auxname)
+        out = {}
+        for mon, c in terms.items():
+            e = [0] * nfull
+            for j, ej in enumerate(mon):
+                if ej:
+                    if pos[j] is None:
+                        raise ValueError("variable %r is not among the declared variables" % names[j])
+                    e[off + pos[j]] = ej
+            if ia is not None:
+                e[ia] = 1
+            out[tuple(e)] = c
+        red = _reduce(out, char)
+        if auxname is not None:
+            if not red:
+                raise ValueError("a guard or target vanishes identically%s" % (" mod %d" % char if char else ""))
+            red[(0,) * nfull] = (char - 1) if char else -1
+        return red
+
+    final, dropped_zero, gi = [], 0, 0
+    for kind, names, terms in raw:
+        if kind == "gen":
+            red = place(names, terms)
+            if red:
+                final.append(red)
+            else:
+                dropped_zero += 1
+        elif kind == "guard":
+            final.append(place(names, terms, gnames[gi]))
+            gi += 1
+        else:
+            final.append(place(names, terms, target_name))
+    if len(final) == len(aux):
+        raise ValueError("every generator vanishes%s: nothing to write" % (" mod %d" % char if char else ""))
+    used = [False] * nfull
+    for red in final:
+        for mon in red:
+            for i, e in enumerate(mon):
+                if e:
+                    used[i] = True
+    keep = [i for i in range(nfull) if used[i] or keep_unused]
+    dropped = tuple(full[i] for i in range(nfull) if not (used[i] or keep_unused))
+    if len(keep) != nfull:
+        final = [{tuple(mon[i] for i in keep): c for mon, c in red.items()} for red in final]
+    outvars = tuple(full[i] for i in keep)
+    text = ",".join(outvars) + "\n%d\n" % char + ",\n".join(_format_poly(red, outvars, char) for red in final) + "\n"
+    # self-check: the strict parser must read back exactly what was meant, with no error
+    back = parse_input(text)
+    if back.report.errors or back.variables != outvars or back.char != char or back.polys != final:
+        raise RuntimeError("qslib.msolve writer self-check failed (%s): this is a bug in qslib" % back.report.summary())
+    info = WrittenInput(None, outvars, char, len(final), tuple(g for g in gnames),
+                        target_name if target is not None else None, dropped, dropped_zero,
+                        len(text.encode()), hashlib.sha256(text.encode()).hexdigest())
+    return text, info
+
+
+def write_input(path, polys, char: int, variables=None, **options) -> WrittenInput:
+    """Write an msolve input file in the strict format (arguments: format_input) and return its WrittenInput.
+    The file is written completely or not at all (temporary file, then rename)."""
+    path = os.fspath(path)
+    text, info = format_input(polys, char, variables, **options)
+    tmp = "%s.tmp%d" % (path, os.getpid())
+    with open(tmp, "w", encoding="ascii", newline="\n") as fh:
+        fh.write(text)
+    os.replace(tmp, path)
+    return dataclasses.replace(info, path=path)
+
+
+def extend_input(src, dst, equations=(), *, guards=(), target=None, **options) -> WrittenInput:
+    """Append to an existing input: read `src` (it must pass the linter without error), add `equations` (e.g. a target
+    already shown to be in the radical: this can turn hours into seconds), `guards` and a `target`, and write `dst`.
+    New polynomials are strings in the strict grammar over the variables of `src`, or polynomial objects whose
+    variable names are among them.  The variables of `src` are kept in their order; options (keep_unused, aux_last,
+    guard_prefix, target_name) as in format_input."""
+    src = os.fspath(src)
+    with open(src, encoding="utf-8", errors="replace", newline="") as fh:
+        parsed = parse_input(fh.read(), src)
+    if not parsed.report.ok:
+        raise ValueError("%s is not a strict msolve input: %s" % (src, parsed.report.summary()))
+    names = parsed.variables
+    conv = lambda f: _terms_of(f, names)[1] if isinstance(f, str) else f      # text is over the variables of src
+    return write_input(dst, list(parsed.polys) + [conv(f) for f in equations], parsed.char, names,
+                       guards=[conv(g) for g in guards], target=None if target is None else conv(target), **options)
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# answers
+# ---------------------------------------------------------------------------------------------------------------------
+
+UNIT = "unit"                # the ideal is the unit ideal (GB modes: `[1]`; solve mode: `[-1]`, no solution)
+BASIS = "basis"              # GB modes: a complete non-unit basis (or leading ideal) was printed
+SOLUTIONS = "solutions"      # solve mode: the system has solutions (finitely many: dimension 0; infinitely many: 1)
+NO_ANSWER = "no answer"      # crash, kill, timeout, empty or truncated output, rejected input: NOT a result
+
+
+class NoAnswerError(RuntimeError):
+    """Raised when a result is asked of an Answer whose status is NO_ANSWER."""
+
+
+@dataclasses.dataclass(frozen=True)
+class Answer:
+    """A parsed msolve output.
+
+    status   : UNIT, BASIS, SOLUTIONS or NO_ANSWER (module constants).  Test `answer.ok` first, or use
+               `answer.is_unit`, which RAISES NoAnswerError for NO_ANSWER, so that a failed run can never be read
+               as "not the unit ideal".  bool(answer) is deliberately an error.
+    mode     : 'g1' (leading ideal), 'g2' (reduced Groebner basis), 'solve'; None if unknown.
+    reason   : for NO_ANSWER, what was wrong.
+    char, variables, order: from msolve's header (GB modes); `eliminated` = number of eliminated variables (`-e`).
+    basis    : GB modes: the elements as msolve printed them (leading monomials for 'g1').
+    dimension: solve mode: -1 no solution, 0 finitely many, 1 infinitely many (msolve does not say more).
+    degree   : solve mode with a printed parametrisation: number of solutions with multiplicity."""
+    status: str
+    mode: str | None = None
+    reason: str = ""
+    char: int | None = None
+    variables: tuple = ()
+    order: str = ""
+    eliminated: int = 0
+    basis: tuple = ()
+    dimension: int | None = None
+    degree: int | None = None
+
+    @property
+    def ok(self) -> bool:
+        """True if msolve gave an answer (unit or not)."""
+        return self.status != NO_ANSWER
+
+    @property
+    def is_unit(self) -> bool:
+        """True for the unit ideal, False for another answer; NoAnswerError if there is no answer."""
+        if self.status == NO_ANSWER:
+            raise NoAnswerError("msolve gave no answer (%s)" % self.reason)
+        return self.status == UNIT
+
+    def __bool__(self):
+        raise TypeError("an Answer has no truth value: use .ok, .is_unit or .status")
+
+    def leading_monomials(self) -> tuple:
+        """Leading monomials of the basis (GB modes), in msolve's notation without coefficients."""
+        if self.status == NO_ANSWER:
+            raise NoAnswerError("msolve gave no answer (%s)" % self.reason)
+        if self.mode not in ("g1", "g2"):
+            raise ValueError("leading monomials need a Groebner-basis mode, not %r" % self.mode)
+        if self.status == UNIT:
+            return ("1",)
+        if self.mode == "g1":
+            return self.basis
+        return tuple(_leading_monomial(g) for g in self.basis)
+
+    def vdim(self):
+        """Dimension of the quotient ring as a vector space (number of solutions with multiplicity), computed from
+        the leading monomials; None if it is infinite (positive-dimensional ideal); 0 for the unit ideal.
+        Not meaningful with `-e` in characteristic 0 (msolve then prints the elimination ideal only)."""
+        return vdim(self.leading_monomials(), self.variables)
+
+    def elimination_ideal(self) -> tuple:
+        """With `-e k`: the basis elements free of the first k variables (a Groebner basis of the elimination ideal;
+        for 'g1' its leading monomials)."""
+        if self.status == NO_ANSWER:
+            raise NoAnswerError("msolve gave no answer (%s)" % self.reason)
+        if self.mode not in ("g1", "g2"):
+            raise ValueError("elimination needs a Groebner-basis mode")
+        gone = set(self.variables[:self.eliminated])
+        return tuple(g for g in self.basis if not gone.intersection(re.findall(_NAME, g)))
+
+
+def _no(reason, mode=None):
+    return Answer(NO_ANSWER, mode=mode, reason=reason)
+
+
+def _leading_monomial(poly: str) -> str:
+    """First term of a polynomial printed by msolve, without its coefficient ('1' for a constant)."""
+    m = re.match(r"\s*[+-]?\s*(?:[0-9]+(?:/[0-9]+)?\s*\*?)?\s*([A-Za-z_][^+\-]*)?", poly)
+    mon = (m.group(1) or "").replace(" ", "")
+    return mon if mon else "1"
+
+
+_GB_ELEMENT = re.compile(r"[A-Za-z0-9_*^+\-/ ]+\Z")
+_HEAD_SOLVE = re.compile(r"\[0,\s*\[(\d+),\s*(\d+),\s*(\d+),\s*\[([^\]]*)\]")
+
+
+def parse_answer(text: str, mode: str | None = None) -> Answer:
+    """Parse the content of an msolve output file.
+
+    mode: 'g1', 'g2' or 'solve' if the caller knows how msolve was run (a different kind of output is then NO_ANSWER);
+    None to accept what the output says it is.  The output must be COMPLETE: header and as many elements as the
+    header announces, closed by `]:` (GB modes); balanced brackets closed by `]:` (solve mode).  Anything else (empty
+    text, truncated output) is NO_ANSWER.  `-P` and `-e` need no mode of their own: the parametrisation and the
+    elimination order are recognised from the output."""
+    if mode not in (None, "g1", "g2", "solve"):
+        raise ValueError("mode must be 'g1', 'g2', 'solve' or None")
+    body = text.strip()
+    if not body:
+        return _no("empty output", mode)
+    if body.startswith("#"):
+        head = [ln for ln in body.split("\n") if ln.startswith("#")]
+        if head[0].startswith("#Leading ideal data"):
+            got = "g1"
+        elif head[0].startswith("#Reduced Groebner basis data"):
+            got = "g2"
+        else:
+            return _no("unknown header %r" % head[0][:40], mode)
+        if mode is not None and mode != got:
+            return _no("the output is of mode %s, expected %s" % (got, mode), mode)
+        info = {}
+        for ln in head:
+            key, sep, val = ln[1:].partition(":")
+            if sep:
+                info[key.strip()] = val.strip()
+        try:
+            char = int(info["field characteristic"])
+            variables = tuple(v.strip() for v in info["variable order"].split(","))
+            order = info["monomial order"]
+            length = int(info["length of basis"].split()[0])
+        except (KeyError, ValueError, IndexError):
+            return _no("incomplete header", got)
+        me = re.match(r"eliminating first (?:(\d+) )?variables?", order)
+        eliminated = (int(me.group(1)) if me.group(1) else 1) if me else 0
+        rest = "\n".join(ln for ln in body.split("\n") if not ln.startswith("#")).strip()
+        if not (rest.startswith("[") and rest.endswith("]:")):
+            return _no("the basis is not closed by ']:' (truncated output?)", got)
+        elems = tuple(e.strip() for e in rest[1:-2].split(","))
+        if len(elems) != length:
+            return _no("the header announces %d elements, the output holds %d" % (length, len(elems)), got)
+        if any(not e or not _GB_ELEMENT.match(e) for e in elems):
+            return _no("an element of the basis is empty or malformed", got)
+        common = dict(mode=got, char=char, variables=variables, order=order, eliminated=eliminated)
+        if elems == ("1",):
+            return Answer(UNIT, basis=elems, **common)
+        if "1" in elems:
+            return _no("the basis contains 1 among other elements", got)
+        return Answer(BASIS, basis=elems, **common)
+    if mode in ("g1", "g2"):
+        return _no("no Groebner-basis header in the output", mode)
+    if not (body.startswith("[") and body.endswith("]:")):
+        return _no("the output is not closed by ']:' (truncated output?)", "solve")
+    depth = 0
+    for ch in body:
+        if ch == "[":
+            depth += 1
+        elif ch == "]":
+            depth -= 1
+            if depth < 0:
+                break
+    if depth != 0:
+        return _no("unbalanced brackets (truncated output?)", "solve")
+    flat = re.sub(r"\s+", "", body)
+    if flat == "[-1]:":
+        return Answer(UNIT, mode="solve", dimension=-1)
+    if re.fullmatch(r"\[1,\d+,-1,\[\]\]:", flat):
+        return Answer(SOLUTIONS, mode="solve", dimension=1)
+    if flat.startswith("[0,["):
+        m = _HEAD_SOLVE.match(body)
+        if m:
+            vs = tuple(v.strip().strip("'\"") for v in m.group(4).split(","))
+            return Answer(SOLUTIONS, mode="solve", dimension=0, char=int(m.group(1)), degree=int(m.group(3)),
+                          variables=vs)
+        return Answer(SOLUTIONS, mode="solve", dimension=0)
+    return _no("unrecognised output %r" % body[:40], "solve")
+
+
+def read_answer(path, mode: str | None = None) -> Answer:
+    """parse_answer of a file; a missing or unreadable file is NO_ANSWER."""
+    try:
+        with open(os.fspath(path), encoding="utf-8", errors="replace") as fh:
+            text = fh.read()
+    except OSError as e:
+        return _no("no output file (%s)" % e.strerror, mode)
+    return parse_answer(text, mode)
+
+
+_MONO_FACTOR = re.compile(r"(" + _NAME + r")(?:\^([0-9]+))?\Z")
+
+
+def vdim(leading_monomials, variables):
+    """Number of monomials outside the monomial ideal generated by `leading_monomials` (strings such as 'x^2*y' or
+    'x^1*y^2', '1' for the unit ideal) in the polynomial ring on `variables`: the vector-space dimension of the
+    quotient, i.e. the number of solutions counted with multiplicity.  None if it is infinite (some variable has no
+    pure power among the generators).  The count is by enumeration: meant for results up to about 10^6."""
+    variables = list(variables)
+    index = {v: i for i, v in enumerate(variables)}
+    n = len(variables)
+    gens = []
+    for mon in leading_monomials:
+        e = [0] * n
+        mon = mon.replace(" ", "")
+        if mon != "1":
+            for fac in mon.split("*"):
+                m = _MONO_FACTOR.match(fac)
+                if not m or m.group(1) not in index:
+                    raise ValueError("not a monomial in the given variables: %r" % mon)
+                e[index[m.group(1)]] += int(m.group(2)) if m.group(2) else 1
+        gens.append(tuple(e))
+    if any(not any(g) for g in gens):
+        return 0
+    pure = [None] * n
+    for g in gens:
+        nz = [i for i, e in enumerate(g) if e]
+        if len(nz) == 1 and (pure[nz[0]] is None or g[nz[0]] < pure[nz[0]]):
+            pure[nz[0]] = g[nz[0]]
+    if any(b is None for b in pure):
+        return None
+    import numpy as np
+    G = np.array(gens, dtype=np.int64)
+    # a standard monomial extended in variable i can newly be divisible only by a generator that involves variable i
+    by_var = [G[G[:, i] > 0] for i in range(n)]
+    count = 0
+    stack = [(np.zeros(n, dtype=np.int64), 0)]
+    while stack:
+        mon, start = stack.pop()
+        count += 1
+        for i in range(start, n):
+            new = mon.copy()
+            new[i] += 1
+            if not (by_var[i] <= new).all(axis=1).any():
+                stack.append((new, i))
+    return count
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# runner
+# ---------------------------------------------------------------------------------------------------------------------
+
+@dataclasses.dataclass(frozen=True)
+class Run:
+    """Record of one msolve run.
+
+    answer        : the parsed Answer; NO_ANSWER whenever the run did not end normally with a complete output
+    command       : the command line that was run (empty if the input was rejected before the run)
+    returncode    : exit status (negative: killed by that signal); None if msolve was not started
+    timed_out     : True if the timeout killed the run
+    seconds       : wall time;   max_rss_kb: peak resident memory of the child (kB)
+    rlimit_as     : (soft, hard) address-space limit inherited by the child, in bytes; -1 = unlimited
+    omp_num_threads: value of OMP_NUM_THREADS set for the child
+    output_path   : where msolve wrote;   stderr_tail: the last lines msolve printed to stderr / stdout
+    lint          : LintReport of the input (None if lint=False)
+    probabilistic : True if probabilistic linear algebra (-l 42 / 44) was requested: then only a UNIT answer at a
+                    prime above 2^15 is sound (rules: a non-unit answer with -l 44 is not)"""
+    answer: Answer
+    command: tuple
+    returncode: int | None
+    timed_out: bool
+    seconds: float
+    max_rss_kb: int | None
+    rlimit_as: tuple
+    omp_num_threads: int
+    output_path: str
+    stderr_tail: str
+    lint: LintReport | None
+    probabilistic: bool = False
+
+
+def msolve_version(executable: str = "msolve"):
+    """Version string of the msolve on PATH (e.g. '0.11.0'), or None if it cannot be run."""
+    try:
+        r = subprocess.run([executable, "-V"], capture_output=True, text=True, timeout=20,
+                           env=dict(os.environ, OMP_NUM_THREADS="1"))
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    m = re.search(r"(\d+\.\d+(?:\.\d+)?)", r.stdout + r.stderr)
+    return m.group(1) if m else None
+
+
+def run_msolve(input_path, output_path=None, *, timeout: float, mode: str = "g2", threads: int = 1, elim: int = 0,
+               param: int = 0, max_pairs: int = 0, linalg: int | None = None, verbose: int = 0, lint: bool = True,
+               cores: str | None = None, log_path=None, executable: str = "msolve", extra_args=()) -> Run:
+    """Run msolve on an input file and parse its output.  Returns a Run; never raises for a failed run.
+
+    timeout   : seconds, REQUIRED (msolve can spin for ever, e.g. under a memory limit).  On expiry the process group
+                is killed and the answer is NO_ANSWER.
+    mode      : 'g2' reduced Groebner basis (`-g 2`), 'g1' leading ideal (`-g 1`), 'solve' (no `-g`).
+    threads   : `-t`; OMP_NUM_THREADS is set to it for the child in every case (without it msolve segfaults or spins
+                under `ulimit -v`).
+    elim      : `-e k` (eliminate the first k variables); param: `-P` (solve mode); max_pairs: `-m` (same basis,
+                less memory); linalg: `-l` (2 exact sparse, the default; 44 probabilistic); verbose: `-v`.
+    lint      : lint the input first (default); an input with errors is NOT run and gives NO_ANSWER.
+    cores     : CPU list for `taskset -c` (e.g. '0-3'); None: inherit the caller's affinity.
+    output_path: default `<input>.out`; an existing file is removed first, so that a stale answer cannot be read.
+    log_path  : file for msolve's stdout / stderr (default: a temporary file; its tail is kept in the Run).
+    The answer is NO_ANSWER unless msolve exits with status 0 before the timeout and the output is complete."""
+    if mode not in ("g1", "g2", "solve"):
+        raise ValueError("mode must be 'g1', 'g2' or 'solve'")
+    if not timeout or timeout <= 0:
+        raise ValueError("a positive timeout is required")
+    input_path = os.fspath(input_path)
+    output_path = input_path + ".out" if output_path is None else os.fspath(output_path)
+    threads = int(threads)
+    rl = resource.getrlimit(resource.RLIMIT_AS)
+    rlimit = tuple(-1 if v == resource.RLIM_INFINITY else int(v) for v in rl)
+    prob = linalg in (42, 44)
+
+    def record(answer, cmd=(), rc=None, timed_out=False, seconds=0.0, rss=None, tail="", rep=None):
+        return Run(answer, tuple(cmd), rc, timed_out, seconds, rss, rlimit, threads, output_path, tail, rep, prob)
+
+    if os.path.exists(output_path):
+        os.remove(output_path)
+    rep = None
+    if lint:
+        rep = lint_file(input_path)
+        if not rep.ok:
+            return record(_no("input rejected by the linter: " + rep.summary(), mode), rep=rep)
+    cmd = []
+    if cores:
+        cmd += ["taskset", "-c", str(cores)]
+    cmd += [executable, "-f", input_path, "-o", output_path, "-t", str(threads)]
+    if mode != "solve":
+        cmd += ["-g", "1" if mode == "g1" else "2"]
+    if elim:
+        cmd += ["-e", str(int(elim))]
+    if param:
+        cmd += ["-P", str(int(param))]
+    if max_pairs:
+        cmd += ["-m", str(int(max_pairs))]
+    if linalg is not None:
+        cmd += ["-l", str(int(linalg))]
+    if verbose:
+        cmd += ["-v", str(int(verbose))]
+    cmd += [str(a) for a in extra_args]
+    env = dict(os.environ, OMP_NUM_THREADS=str(threads))
+    log = open(os.fspath(log_path), "w+b") if log_path is not None else tempfile.TemporaryFile()
+    t0 = time.monotonic()
+    try:
+        try:
+            proc = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT, env=env,
+                                    start_new_session=True)
+        except OSError as e:
+            return record(_no("cannot start %s: %s" % (cmd[0], e.strerror), mode), cmd, rep=rep)
+        deadline = t0 + timeout
+        timed_out = False
+        nap = 0.002
+        while True:
+            pid, status, ru = os.wait4(proc.pid, os.WNOHANG)
+            if pid:
+                break
+            if time.monotonic() >= deadline:
+                timed_out = True
+                try:
+                    os.killpg(proc.pid, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
+                pid, status, ru = os.wait4(proc.pid, 0)
+                break
+            time.sleep(nap)
+            nap = min(0.05, nap * 1.5)
+        rc = os.waitstatus_to_exitcode(status)
+        proc.returncode = rc                      # the child has been reaped here, not by Popen
+        seconds = time.monotonic() - t0
+        log.flush()
+        size = log.seek(0, os.SEEK_END)
+        log.seek(max(0, size - 600))
+        tail = log.read().decode("utf-8", "replace")
+    finally:
+        log.close()
+    if timed_out:
+        ans = _no("timeout after %.0f s (killed)" % timeout, mode)
+    elif rc != 0:
+        why = "killed by signal %d (%s)" % (-rc, signal.Signals(-rc).name) if rc < 0 else "exit status %d" % rc
+        ans = _no(why, mode)
+    else:
+        ans = read_answer(output_path, mode)
+    return record(ans, cmd, rc, timed_out, seconds, int(ru.ru_maxrss), tail, rep)
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# command line
+# ---------------------------------------------------------------------------------------------------------------------
+
+def _main(argv=None) -> int:
+    """lint FILE... : one line per file that is not clean, then a summary; exit status 1 if any file has an error.
+    answer FILE [--mode M] : print the status of an msolve output; exit status 0 (unit or basis / solutions) or 3
+    (NO ANSWER)."""
+    import argparse
+    ap = argparse.ArgumentParser(prog="python -m qslib.msolve", description=_main.__doc__)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    pl = sub.add_parser("lint", help="check msolve input files against the strict grammar")
+    pl.add_argument("files", nargs="+")
+    pl.add_argument("-q", "--quiet", action="store_true", help="print only files with errors and the summary")
+    pa = sub.add_parser("answer", help="classify an msolve output file")
+    pa.add_argument("file")
+    pa.add_argument("--mode", choices=["g1", "g2", "solve"], default=None)
+    args = ap.parse_args(argv)
+    if args.cmd == "answer":
+        a = read_answer(args.file, args.mode)
+        if not a.ok:
+            print("NO ANSWER: %s" % a.reason)
+            return 3
+        extra = ""
+        if a.mode in ("g1", "g2"):
+            extra = " (%d elements, mode %s, characteristic %s)" % (len(a.basis), a.mode, a.char)
+        elif a.status == SOLUTIONS:
+            extra = " (dimension %s, degree %s)" % ("0" if a.dimension == 0 else "> 0", a.degree)
+        print("%s%s" % (a.status.upper(), extra))
+        return 0
+    nerr = nwarn = 0
+    totals = {}
+    for f in args.files:
+        rep = lint_file(f)
+        for c, n in rep.counts.items():
+            totals[c] = totals.get(c, 0) + 1
+        if rep.errors:
+            nerr += 1
+        elif rep.counts:
+            nwarn += 1
+        if rep.errors or (rep.counts and not args.quiet):
+            print("%s: %s" % (f, rep.summary()))
+            for i in rep.issues:
+                if i.level == ERROR or not args.quiet:
+                    print("    %s %s%s: %s" % (i.level, i.code, "" if i.poly is None else " (polynomial %d)" % i.poly,
+                                               i.message[:200]))
+    print("%d files: %d with errors, %d with warnings only, %d clean" % (
+        len(args.files), nerr, nwarn, len(args.files) - nerr - nwarn))
+    for c in sorted(totals, key=lambda c: (_LEVEL[c] != ERROR, c)):
+        print("    %-8s %-24s %d files" % (_LEVEL[c], c, totals[c]))
+    return 1 if nerr else 0
+
+
+if __name__ == "__main__":
+    sys.exit(_main())
