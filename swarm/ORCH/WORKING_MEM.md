@@ -1,4 +1,4 @@
-Last updated 2026-11-18 13:12 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-18 14:31 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -14,7 +14,7 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`. Files: `INDEX.md`. Current round: `r
 
 ## State (18 Nov 10:16)
 
-- Round 8 not started; no lane running. Repository restructured today (rules/, rounds/, INDEX.md, KNOWLEDGE.md with
+- Round 8 started 18 Nov 14:31: M39 (qslib) running, Fable max, cores 0-3; referee it when it ends. Repository restructured today (rules/, rounds/, INDEX.md, KNOWLEDGE.md with
   38 entries); M35 refereed (`swarm/M35/REVIEW.md`).
 - The user asked to ignore M35 and the cluster watcher until the restructuring is finished: the watcher fired at
   ~08:35 and was NOT read or restarted; read its last output (task output file) and sweep when resuming cluster work.

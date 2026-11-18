@@ -1,6 +1,6 @@
-Last updated 2026-11-18 13:12 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-18 14:31 by the orchestrator (Claude Opus 5.5)
 
-# M39: the shared library `qslib` (round 8) — brief, revised after the prior-art check, not launched
+# M39: the shared library `qslib` (round 8)
 
 You are lane M39 (Claude). Rules: `rules/COMMON.md`, `rules/LANE.md`. Read also `PROBLEM_STATEMENT.md`,
 `rounds/R8/STATUS.md`, `KNOWLEDGE.md` (in particular K18, K19, K21, K23, K29, K31, K37, K38), and `PRIOR_ART.md` in
