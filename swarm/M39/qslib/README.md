@@ -1,4 +1,4 @@
-Last updated 2026-11-18 16:09 by M39 (Claude Fable 5.2)
+Last updated 2026-11-18 16:13 by M39 (Claude Fable 5.2)
 
 # qslib: the shared library of the quasisymmetry project
 
@@ -187,8 +187,9 @@ Not silent, but no answer: empty list of polynomials (exit status 0, NO output);
 divisible by p or `0*x` written first (exit status 1); leading `+` (segmentation fault); `0*x` in characteristic 0
 (does not terminate, floods stderr at 25 MB per second); a variable declared twice; characteristic >= 2^31.
 
-Read correctly (the linter accepts them; some with a warning): spaces and tabs between tokens; implicit coefficient
-1; negative coefficients; `x^1`; coefficients in [p, 2^31) (warning `unreduced-coefficient`); variable names that
+Read correctly (the linter accepts them; some with a warning): spaces and tabs between tokens (msolve drops ALL
+white space, so `1 0*x` is `10*x` and `x y` is `xy`: the linter rejects white space inside a number or a name);
+indentation and trailing spaces; implicit coefficient 1; negative coefficients; `x^1`; coefficients in [p, 2^31) (warning `unreduced-coefficient`); variable names that
 contain one another (`x`, `x1`, `x10`; `s`, `sat`); terms of several thousand characters; several polynomials on
 one line, a polynomial over several lines, a trailing comma, CR LF, no final newline, blank lines between
 polynomials (warning `layout`); unused declared variables (warning: they change the dimension msolve sees); a

@@ -1,9 +1,9 @@
-Last updated 2026-11-18 16:09 by M39 (Claude Fable 5.2)
+Last updated 2026-11-18 16:13 by M39 (Claude Fable 5.2)
 
 # M39 result: the shared library `qslib`
 
 Status: all six items of the brief are delivered in `swarm/M39/qslib/` (item 5 in the clean form: engine copies inside
-the package, no cut-back). 225 tests pass in 142 s on cores 0-3 under 3 GB:
+the package, no cut-back). 235 tests pass in 143 s on cores 0-3 under 3 GB:
 `MALLOC_ARENA_MAX=2 swarm/sw run M39 -m pytest -q swarm/M39/qslib/tests`. No new mathematics. Nothing in the
 repository outside `swarm/M39/` was written. Usage, the pitfall table and the test list: `swarm/M39/qslib/README.md`.
 
@@ -14,7 +14,7 @@ results it reproduces are CLAIMs modulo one prime on slices, or numerical, exact
 
 | Module (lines) | Purpose | Tests | Checked against |
 |---|---|---|---|
-| `msolve.py` (1130) parser / linter | whitelist grammar; 19 error codes, 5 warning codes; `parse_input`, `lint_file`, `parse_polynomial`; CLI `python -m qslib.msolve lint` | `test_msolve_format.py` (97): every code, 18 tolerated variants | msolve 0.11.0 itself (`test_msolve_live.py`): 38 inputs the linter rejects are shown to be misread silently (30) or to give no answer (8); the 18 tolerated variants give the answer of their canonical form; 433 of 433 error-free tracked inputs survive parse -> canonical text -> parse; on 40 small tracked inputs msolve gave the same leading ideal for the original and the canonical form in 37 cases, a different one in 0 (3 unfinished within 20 s) |
+| `msolve.py` (1130) parser / linter | whitelist grammar; 19 error codes, 5 warning codes; `parse_input`, `lint_file`, `parse_polynomial`; CLI `python -m qslib.msolve lint` | `test_msolve_format.py` (104): every code, 21 tolerated variants | msolve 0.11.0 itself (`test_msolve_live.py`): 38 inputs the linter rejects are shown to be misread silently (30) or to give no answer (8); the 21 tolerated variants give the answer of their canonical form; 433 of 433 error-free tracked inputs survive parse -> canonical text -> parse; on 40 small tracked inputs msolve gave the same leading ideal for the original and the canonical form in 37 cases, a different one in 0 (3 unfinished within 20 s) |
 | `msolve.py` writer | `write_input`, `format_input`, `extend_input`: flint / sympy / dict / strict-text polynomials; reduction mod p or clearing to primitive integers; guards, Rabinowitsch target, appended equations; coefficient first, no signs in char p; re-parses its output and compares | format tests incl. 60 random round trips and fault injection of the self-check (a formatter that writes `x*3*` or another coefficient is refused) | Singular `std` (reduced basis, given the unexpanded system) = msolve `-g 2` on the written file: four systems (coefficients >= 2^31 / 2^63 / 2^64; fractions; product guards and target; a target in the radical) at 65521 and 32003, one over Q |
 | `msolve.py` runner | `run_msolve`: required timeout, kills the process group, sets `OMP_NUM_THREADS`, records `RLIMIT_AS`, peak RSS, exit status; lints first; removes a stale output; drains msolve's messages through a pipe (a spinning msolve wrote 75 MB to stderr in 3 s) | `test_msolve_live.py` (runner part): fake executables (segfault, late segfault after a complete output, spin, child process, flood, truncated, empty, missing) and the real trap | msolve 0.11.0 without `OMP_NUM_THREADS` under `ulimit -v`: NO ANSWER at 2 GiB (spin) and 3 GiB; with the variable (as the runner sets it) the answer under 2 GiB |
 | `msolve.py` answers | `parse_answer`, `read_answer`, `Answer` (UNIT / BASIS / SOLUTIONS / NO_ANSWER), `vdim`, `elimination_ideal`; modes g1, g2, solve; `-P`, `-e` recognised from the output | 17 not-an-answer cases (truncated, header only, count mismatch, mode mismatch, unbalanced, ...); `Answer.is_unit` raises on NO_ANSWER, `bool(answer)` is an error | outputs recorded from msolve 0.11.0 in char p and 0; `vdim` against brute force on random monomial ideals and against M31's Singular degree (536, 535) |
@@ -118,7 +118,7 @@ jets (need a converter); symbolic stage 10.
 ## 6. Follow-ups for the orchestrator
 
 1. Move: `git mv swarm/M39/qslib qslib` (nothing in the package refers to `swarm/M39`; `swarm/M39/conftest.py` is
-   then unused). Check: `MALLOC_ARENA_MAX=2 swarm/sw run ORCH -m pytest -q qslib/tests` (225 tests, 2.5 min).
+   then unused). Check: `MALLOC_ARENA_MAX=2 swarm/sw run ORCH -m pytest -q qslib/tests` (235 tests, 2.5 min).
 2. `PYTHONPATH`: add the repository root in `swarm/ORCH/cluster/shell_job.sbatch` and `gen_then_solve.sbatch`
    (`gen_solve.sh` adds it for its own children already); drop `$ROOT/src` there and in `swarm/sw`.
 3. Remove `src/`: `qsdiag.py` is ported (`qslib.acceptance`), the helical and Landreman fields live in

@@ -45,7 +45,11 @@ ERRORS = [
     ("coefficient-p", "x,y\n65521\n65521*x+y-1,\nx-5\n", "zero-mod-p"),
     ("division-by-number", "x,y\n0\nx/2-1,\ny-2\n", "division"),
     ("empty-entry", "x,y\n65521\nx-1,,\ny-2\n", "empty-polynomial"),
-    ("non-ascii", "x,y\n65521\nx−1,\ny-2\n", "syntax"),
+    ("non-ascii", "x,y\n65521\nx\u22121,\ny-2\n", "syntax"),            # U+2212 MINUS SIGN
+    ("trailing-operator", "x,y\n65521\nx-,\ny-2\n", "syntax"),
+    ("trailing-star", "x,y\n65521\nx*,\ny-2\n", "syntax"),
+    ("lonely-sign", "x,y\n65521\n-,\ny-2\n", "syntax"),
+    ("number-after-power", "x,y\n65521\nx^2^3-1,\ny-2\n", "syntax"),
 ]
 
 
@@ -65,6 +69,9 @@ TOLERATED = [
     ("split-polynomial", "x,y\n65521\nx\n-1,\ny-2\n", {"layout"}),
     ("trailing-comma", "x,y\n65521\nx-1,\ny-2,\n", {"layout"}),
     ("blank-line", "x,y\n65521\nx-1,\n\ny-2\n", {"layout"}),
+    ("blank-line-after-header", "x,y\n65521\n\nx-3,\ny-2\n", {"layout"}),
+    ("indented", "x,y\n65521\n  x-3,\n\ty-2\n", set()),
+    ("trailing-spaces", "x,y  \n65521\nx-3  ,\ny-2  \n", set()),
     ("crlf", "x,y\r\n65521\r\nx-1,\r\ny-2\r\n", {"layout"}),
     ("no-final-newline", "x,y\n65521\nx-1,\ny-2", {"layout"}),
     ("unused-variable", "x,y,w\n65521\nx-1,\ny-2\n", {"unused-variable"}),

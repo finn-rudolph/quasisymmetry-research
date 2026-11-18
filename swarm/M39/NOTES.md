@@ -1,8 +1,8 @@
-Last updated 2026-11-18 16:09 by M39 (Claude Fable 5.2)
+Last updated 2026-11-18 16:13 by M39 (Claude Fable 5.2)
 
 # M39 notes: the shared library `qslib`
 
-Status (16:09): FINISHED. All six items delivered in `swarm/M39/qslib/`; 225 tests pass in 142 s
+Status (16:13): FINISHED. All six items delivered in `swarm/M39/qslib/`; 235 tests pass in 143 s
 (`MALLOC_ARENA_MAX=2 swarm/sw run M39 -m pytest -q swarm/M39/qslib/tests`). Final account: `result.md`; linter
 output on the 473 tracked inputs: `lint_473.txt`. Nothing is running; no cluster request. A fresh agent has nothing
 to continue; follow-ups (move to `qslib/`, remove `src/`, rules pointers, cluster test of the driver) are for the
@@ -14,7 +14,7 @@ orchestrator and listed in `result.md` Sec. 6.
   Tests `tests/test_exact.py` (13).
 - `msolve.py`: parse_input / lint_text / lint_file / parse_polynomial; format_input / write_input / extend_input;
   parse_answer / read_answer / vdim; run_msolve; CLI `python -m qslib.msolve lint|answer|run`. Tests
-  `tests/test_msolve_format.py` (97, no binary), `tests/test_msolve_live.py` (82: Singular round trips, 38 pitfalls
+  `tests/test_msolve_format.py` (104, no binary), `tests/test_msolve_live.py` (85: Singular round trips, 38 pitfalls
   of msolve 0.11.0, runner), shared tables `tests/msolve_cases.py`.
 - `acceptance.py`: make_diag, make_diag_map, force_residual, qs_surface_metrics, killing_defect, evaluate. Tests
   `tests/test_acceptance.py` (12) on helical (screw, pitch 1/k found), Solov'ev (rotation), Landreman family 1

@@ -174,21 +174,23 @@ def _classify_failure(piece, pos):
     rest = piece[pos:].lstrip(" \t\n")
     c = rest[:1]
     c2 = rest[1:].lstrip(" \t\n")[:1]
+    if not c:
+        return "syntax"
     if c in "()":
         return "parenthesis"
     if c == "*":
         if c2 == "*":
             return "power-operator"
-        if c2 in "()":
+        if c2 and c2 in "()":
             return "parenthesis"
         if c2.isdigit():
             return "coefficient-not-first"
         return "syntax"
     if c == "/":
         return "division"
-    if c in "+-" and c2 in "()":
+    if c in "+-" and c2 and c2 in "()":
         return "parenthesis"
-    if c and c in "+-" and c2 and c2 in "+-":
+    if c in "+-" and c2 and c2 in "+-":
         return "double-sign"
     return "syntax"
 
@@ -239,8 +241,7 @@ def _parse_poly(piece, k, char, var_index, nvars, used, cache, rep):
                 rep.add("leading-plus", k, "polynomial starts with '+': %s" % _snippet(piece, pos))
                 return None
         elif not sign:
-            code = _classify_failure(piece, pos) if piece[pos:pos + 1] in "()*/" else "syntax"
-            rep.add(code, k, "no '+' or '-' between two terms at %s" % _snippet(piece, pos))
+            rep.add("syntax", k, "no '+' or '-' between two terms at %s" % _snippet(piece, pos))
             return None
         raw = m1 if num is not None else m2
         mon = cache.get(raw)
