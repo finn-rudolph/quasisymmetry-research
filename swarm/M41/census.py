@@ -124,14 +124,19 @@ class Census:
                                        time.time() - t0))
         return core, guards
 
-    def _subst(self, polys, pt):
+    def _subst(self, polys, pt, cache=False):
+        """substitute the parameters; with cache, the leading parameters are substituted once per group of points
+        that share them (points come in lexicographic order) and only the last one per point."""
         d = {n: int(v) % self.p for n, v in zip(self.params, pt)}
-        out = []
-        for f in polys:
-            g = f.subs(d)
-            if not g.is_zero():
-                out.append(g)
-        return out
+        if cache:
+            last = self.params[-1]
+            head = {k: v for k, v in d.items() if k != last}
+            key = (id(polys), tuple(sorted(head.items())))
+            if getattr(self, '_ckey', None) != key:
+                self._cpolys = [g for g in (f.subs(head) for f in polys) if not g.is_zero()]
+                self._ckey = key
+            polys, d = self._cpolys, {last: d[last]}
+        return [g for g in (f.subs(d) for f in polys) if not g.is_zero()]
 
     def pick(self, pt):
         """the core valid at pt: (route name, core) or ('raw', None)."""
@@ -149,10 +154,9 @@ class Census:
         """the reduced system at pt: (polys, used variable names); from `core` or (None) the raw conditions of
         stage <= L."""
         if core is not None and (L is None or L == self.L):
-            base = core
+            polys = self._subst(core, pt, cache=True)
         else:
-            base = [f for st, f in self.conds if st <= (L or self.L)]
-        polys = self._subst(base, pt)
+            polys = self._subst([f for st, f in self.conds if st <= (L or self.L)], pt)
         red, subs, _ = lin_elim(polys, self.names, self.p, protect=self.targets + self.params)
         used = sorted({self.names[i] for f in red for i, e in enumerate(f.degrees()) if e}, key=self.names.index)
         return red, used
