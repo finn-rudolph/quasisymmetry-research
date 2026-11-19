@@ -99,7 +99,7 @@ class FloatModel:
                     conds.append(v)
         return X, np.array(conds)
 
-    def linearise(self, X0, extra_dirs=None):
+    def linearise(self, X0, extra_dirs=None, odd=True):
         """first-order parts.  Returns (Je, Mo, Jx): Je = d(even conditions)/d(even kernel coordinates) (28 x 33),
         Mo = d(odd conditions)/d(odd kernel coordinates, P, u11) (28 x 32), Jx = d(even conditions)/d(extra
         directions), extra_dirs = list of level-2 direction vectors (e.g. d/dh, d/dg, d/ds of the second jet)."""
@@ -116,7 +116,7 @@ class FloatModel:
         for L in range(3, self.LTOP):
             la = self.LA[L]
             low = lev < L
-            for X1 in (X1e, X1o):
+            for X1 in ((X1e, X1o) if odd else (X1e,)):
                 lin = J[np.ix_(la['rows'], np.nonzero(low)[0])] @ X1[low]
                 X1[la['cols'][la['pc']]] = -la['Spp_inv'] @ lin[la['pr']]
             X1e[la['cols'], ke:ke + la['ne']] += la['Kp']
@@ -125,11 +125,11 @@ class FloatModel:
             lowq = lev <= L
             rows = self.rowsL[L + 1]
             ce = la['Ccal_next'] @ (J[np.ix_(rows, np.nonzero(lowq)[0])] @ X1e[lowq])
-            co = la['Ccal_next'] @ (J[np.ix_(rows, np.nonzero(lowq)[0])] @ X1o[lowq])
+            co = la['Ccal_next'] @ (J[np.ix_(rows, np.nonzero(lowq)[0])] @ X1o[lowq]) if odd else None
             for i, par in enumerate(la['par_next']):
                 if par == 'even':
                     Je.append(ce[i])
-                else:
+                elif odd:
                     Mo.append(co[i])
         Je = np.array(Je); Mo = np.array(Mo)
         return Je[:, :ne], Mo, (Je[:, ne:] if nx else None)
@@ -155,7 +155,7 @@ class FloatModel:
             nrm = np.abs(c).max()
             if nrm < tol:
                 return e, nrm, it
-            Je, _, _ = self.linearise(X)
+            Je, _, _ = self.linearise(X, odd=False)
             step, *_ = np.linalg.lstsq(Je[:, free], -c, rcond=1e-12)
             e[free] += step
         X, c = self.jet(h, g, s, e)

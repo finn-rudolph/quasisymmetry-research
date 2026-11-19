@@ -1,3 +1,7 @@
 slice (h, g, s) = (1.0, 6.0, 1.0): 55 real solutions from msolve; essential coordinates ['e3_1', 'e3_2', 'e3_3', 'e4_2', 'e4_4']; free ['e7_4', 'e8_0', 'e8_2', 'e8_5', 'e8_6']
-/home/d92/Code/mhd/.venv/lib/python3.12/site-packages/numpy/linalg/_linalg.py:2423: RuntimeWarning: overflow encountered in det
-  r = _umath_linalg.det(a, signature=signature)
+ idx  max|ess|   residual        D         mu        rho       d10        q         r
+   0  4.4e+01   4.2e+01  (Newton completion did not converge: not used)
+   1  6.4e+01   1.3e+01  (Newton completion did not converge: not used)
+   2  7.4e+01   6.7e+00  (Newton completion did not converge: not used)
+   3  8.5e+01   1.3e+01  (Newton completion did not converge: not used)
+Terminated                 taskset -c "$cores" timeout "$t" "$py" "$@"

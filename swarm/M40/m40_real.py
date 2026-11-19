@@ -31,9 +31,29 @@ class Real:
         d = json.load(open(os.path.join(RUNS, tag + '.json')))
         self.free = list(d['free'])
         ev = d['ev']
+        names = d['names']
+        idx = [names.index(n) for n in ev]
+        esub = [{tuple(int(x) for x in k.split(',')): Fraction(c) for k, c in f.items()} for f in d['esub']]
         pts = []
         for sol in d['real']:
-            pts.append({n: float((Fraction(a) + Fraction(b)) / 2) for n, (a, b) in zip(ev, sol)})
+            mid = [(Fraction(a) + Fraction(b)) / 2 for a, b in sol]
+            pt = {n: float(v) for n, v in zip(ev, mid)}
+            # the eliminated coordinates, exactly (rational arithmetic at the midpoint of the isolating box)
+            pw = {}
+            for n, f in zip(d['elim'], esub):
+                tot = Fraction(0)
+                for mon, c in f.items():
+                    t = c
+                    for i, v in zip(idx, mid):
+                        if mon[i]:
+                            key = (i, mon[i])
+                            if key not in pw:
+                                pw[key] = v ** mon[i]
+                            t *= pw[key]
+                    tot += t
+                pt[n] = float(tot)
+            pts.append(pt)
+        self.ess = list(ev)
         return (float(Fraction(d['h'])), float(Fraction(d['g'])), float(Fraction(d['s']))), ev, pts
 
     def complete(self, hgs, ev, pt):
@@ -41,8 +61,8 @@ class Real:
         e = np.zeros(len(F.enames))
         for n, v in pt.items():
             e[F.eidx[n]] = v
-        e, res, it = F.newton(*hgs, e, fixed=set(ev) | set(self.free), maxit=80)
-        e, res, it2 = F.newton(*hgs, e, fixed=set(self.free))
+        X, c = F.jet(*hgs, e)                 # all 33 coordinates are given (substitution map): only a polish is needed
+        e, res, it2 = F.newton(*hgs, e, fixed=set(self.free), maxit=6)
         return e, res
 
     def quantities(self, hgs, e):

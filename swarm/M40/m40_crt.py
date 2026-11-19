@@ -32,6 +32,14 @@ def reduced(p, h, g, s):
     polys = []
     for f in Rd['inv']:
         polys.append({mon: int(c) for mon, c in f.to_dict().items()})
+    # the substitution map of the eliminated coordinates, with the free coordinates set to 0 (appended after the
+    # reduced equations; the first len(Rd['inv']) polynomials are the equations)
+    G = list(B['ctx'].gens())
+    for n in Rd['free']:
+        G[names.index(n)] = B['ctx'].from_dict({})
+    for n in Rd['elim']:
+        f = Rd['esub'][names.index(n)].compose(*G)
+        polys.append({mon: int(c) for mon, c in f.to_dict().items()})
     return names, Rd['ev'], Rd['elim'], Rd['free'], polys
 
 
@@ -84,7 +92,7 @@ def system_over_Q(h, g, s, nprimes=14, verbose=True):
             maxh = max(maxh, len(str(abs(fr.numerator))), len(str(fr.denominator)))
         polysQ.append(fQ)
     if verbose:
-        print('reduced invariant system over Q at (%s,%s,%s): %d polynomials in %s; %d primes + 1 check prime; largest coefficient %d digits (modulus %d digits)'
+        print('reduced invariant system and substitution map over Q at (%s,%s,%s): %d polynomials in %s; %d primes + 1 check prime; largest coefficient %d digits (modulus %d digits)'
               % (h, g, s, len(polysQ), ev, nprimes, maxh, len(str(N))), flush=True)
     return names, ev, elim, free, polysQ
 
@@ -111,12 +119,15 @@ if __name__ == '__main__':
     h, g, s = [Fraction(a) for a in sys.argv[1:4]]
     npr = int(sys.argv[4]) if len(sys.argv) > 4 else 14
     t0 = time.time()
-    names, ev, elim, free, polysQ = system_over_Q(h, g, s, npr)
+    names, ev, elim, free, allQ = system_over_Q(h, g, s, npr)
+    neq = len(allQ) - len(elim)
+    polysQ, esubQ = allQ[:neq], allQ[neq:]
     tag = ('invQ_%s_%s_%s' % (h, g, s)).replace('/', 'o').replace('-', 'm')
     sols, vs = real_roots(names, ev, polysQ, tag)
     print('msolve over Q: %d real solutions; variables %s (%.0fs)' % (len(sols), vs, time.time() - t0))
     json.dump(dict(h=str(h), g=str(g), s=str(s), ev=list(vs), elim=elim, free=free,
                    polys=[{','.join(map(str, mon)): str(c) for mon, c in f.items()} for f in polysQ], names=names,
+                   esub=[{','.join(map(str, mon)): str(c) for mon, c in f.items()} for f in esubQ],
                    real=[[[str(a), str(b)] for a, b in sol] for sol in sols]),
               open(os.path.join(RUNS, tag + '.json'), 'w'))
     for sol in sols[:3]:

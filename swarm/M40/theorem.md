@@ -172,9 +172,10 @@ Invariant stage-9 jets y over (h, g, s), g != 0 (g = 0 is outside (AX)):
 | s = 0, q = 0, r != 0 (chart B) | 0 | (R_B)(h, g): no such jet | every such jet (the set E_q): stage 10 itself is needed |
 | s = 0, q = 0, r = 0 | 0 | nothing to prove: the conclusion of (ii-a) holds | - |
 
-Directions: stage 10 => v in Pi (Theorem 2); not conversely (re-centring along e_z sees 9 of the 12 invariant
-stage-10 conditions, and Pi uses only the second-jet part of the re-centring vector). (R) => (AX)(i), (ii-a)
-(Theorem 3); not conversely: (R) can fail where (AX) holds (result.md Sec. 4: it does, on E_q).
+Directions: stage 10 => v in Pi (Theorem 2); not conversely (KNOWLEDGE K28: re-centring along e_z sees only the
+stage-10 conditions of the monomials with z-exponent >= 1, and Pi uses only the second-jet part of the re-centring
+vector). (R) => (AX)(i), (ii-a) (Theorem 3); not conversely: (R) can fail where (AX) holds (result.md Sec. 4: (R_B)
+fails at 336 values of h0 on the line g0 = 6, where stage 10 holds).
 The hypotheses on the known real jets: result.md Sec. 6.
 
 ## 5. Where the mechanism must be expected to fail (heuristic count; the computed facts are in result.md)

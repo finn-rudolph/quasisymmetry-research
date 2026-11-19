@@ -11,14 +11,25 @@ hgs, ev, pts = R.load(tag)
 t0 = time.time()
 sols = []
 print('slice (h, g, s) = %s: %d real solutions from msolve; essential coordinates %s; free %s' % (hgs, len(pts), ev, R.free), flush=True)
+BIG = float(os.environ.get('BIG', '1e5'))
+pts = sorted(pts, key=lambda pt: max(abs(pt[n]) for n in ev))
+print(' idx  max|ess|   residual        D         mu        rho       d10        q         r')
+nskip = 0
 for k, pt in enumerate(pts):
+    size = max(abs(pt[n]) for n in ev)
+    if size > BIG:
+        nskip += 1
+        continue
     e, res = R.complete(hgs, ev, pt)
     qn, _ = R.quantities(hgs, e)
+    if qn['res'] > 1e-6 * max(1.0, size):
+        print('%4d  %.1e   %.1e  (Newton completion did not converge: not used)' % (k, size, qn['res']), flush=True)
+        nskip += 1
+        continue
     sols.append((e, qn))
+    print('%4d  %.1e   %.1e  %+.3e  %.3e  %.3e  %.3e  %+.4f  %+.4f' % (k, size, qn['res'], qn['D'], qn['mu'], qn['rho'], qn['d10'], qn['q'], qn['r']), flush=True)
 print('columns of the 28 x 28 determinant:', [R.F.onames_all[j] for j in R.cols28])
-print(' idx   residual        D         mu        rho       d10        q         r')
-for k, (e, qn) in enumerate(sols):
-    print('%4d   %.1e  %+.3e  %.3e  %.3e  %.3e  %+.4f  %+.4f' % (k, qn['res'], qn['D'], qn['mu'], qn['rho'], qn['d10'], qn['q'], qn['r']))
+print('%d real solutions not evaluated (badly scaled: largest essential coordinate > %g, or no convergence)' % (nskip, BIG))
 Ds = np.array([qn['D'] for e, qn in sols])
 print('real jets: %d; residual max %.1e; D > 0: %d, D < 0: %d; min |mu| %.3e; min rho %.3e; min d10 %.3e (%.0fs)'
       % (len(sols), max(qn['res'] for e, qn in sols), (Ds > 0).sum(), (Ds < 0).sum(), min(qn['mu'] for e, qn in sols),

@@ -1,4 +1,4 @@
-Last updated 2026-11-18 22:40 by M40 (Claude Fable 5.2)
+Last updated 2026-11-18 22:57 by M40 (Claude Fable 5.2)
 
 # M40 notes: the re-centring mechanism behind (AX)(i) and (ii-a)
 
@@ -81,6 +81,15 @@ exporters (`swarm/M32/gx7_export_sym.py`, `gx10_lin.py`, `swarm/M37/gb1_export_b
   from 4e1 to 2e39 (33 of 55 below 1e5).
 - 22:30 `m40_float.py` (float engine, same kernel coordinates, linear algebra lifted from p = 67108859; agrees with the
   mod-p model on low-stage conditions, on the odd matrix and with finite differences), `m40_real.py`, `t13_real.py`.
+
+- 22:55 FIRST FAILURE OF (R_A) (census plane h = 1, p = 53, running): at (h, g, s) = (1, 3, 39) mod 53 one
+  F_53-rational invariant stage-9 jet has rank C = 26, rank M = 27 and the prescribed velocity v = (42, 22) IN Pi(y)
+  (also by rank [C | c_P vP + c_u vu] = 26, `t14_failpoint.py`); the pointwise stage-10 test (`t8_ext10.py 53 1 3 39`)
+  shows that none of the 536 points extends. So (R) is strictly stronger than (AX)(i) and fails at isolated points of
+  a parameter plane, as the count of theorem.md Sec. 5 predicts; (AX)(i) holds there. CLAIM (one small prime).
+  Other rank drops on that plane so far, all with v not in Pi: (1,2,16), (1,2,28), (1,3,22), (1,4,13), (1,5,24).
+- 22:50 M41's stage-9 hits on h0 = 0 mod 101 (g0 = 25, 30) reproduced: one non-symmetric stage-9 jet each (q != 0),
+  transversally rigid; none at g0 = 26.
 
 ## Dead ends
 

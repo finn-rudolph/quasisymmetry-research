@@ -1,0 +1,27 @@
+E_q on the line (0,6)+tt(1,0), p=65521: ok, 336 points in orbits of degrees [164, 1, 1, 2, 8, 13, 20, 127]
+free even coordinates at stage 9 on this chart: ['e7_0', 'e8_0', 'e8_2', 'e8_5', 'e8_6']
+   orbit of degree 164: stage <= 9 conditions hold: True / True; q = 0: True; u_y'' = 0: False; stage 10: rank A 7, rank [A|b] 8, affine True -> EXTENDS: False (13.2s)
+   orbit of degree 1: stage <= 9 conditions hold: True / True; q = 0: True; u_y'' = 0: False; stage 10: rank A 7, rank [A|b] 8, affine True -> EXTENDS: False (16.3s)
+   orbit of degree 1: stage <= 9 conditions hold: True / True; q = 0: True; u_y'' = 0: False; stage 10: rank A 7, rank [A|b] 8, affine True -> EXTENDS: False (19.4s)
+   orbit of degree 2: stage <= 9 conditions hold: True / True; q = 0: True; u_y'' = 0: False; stage 10: rank A 7, rank [A|b] 8, affine True -> EXTENDS: False (22.4s)
+   orbit of degree 8: stage <= 9 conditions hold: True / True; q = 0: True; u_y'' = 0: False; stage 10: rank A 7, rank [A|b] 8, affine True -> EXTENDS: False (25.5s)
+   orbit of degree 13: stage <= 9 conditions hold: True / True; q = 0: True; u_y'' = 0: False; stage 10: rank A 7, rank [A|b] 8, affine True -> EXTENDS: False (28.6s)
+   orbit of degree 20: stage <= 9 conditions hold: True / True; q = 0: True; u_y'' = 0: False; stage 10: rank A 7, rank [A|b] 8, affine True -> EXTENDS: False (31.8s)
+   orbit of degree 127: stage <= 9 conditions hold: True / True; q = 0: True; u_y'' = 0: False; stage 10: rank A 7, rank [A|b] 8, affine True -> EXTENDS: False (38.7s)
+E_q on the line (1,0)+tt(0,1), p=32003: ok, 249 points in orbits of degrees [163, 1, 1, 15, 69]
+free even coordinates at stage 9 on this chart: ['e7_0', 'e8_0', 'e8_2', 'e8_5', 'e8_6']
+   orbit of degree 163: stage <= 9 conditions hold: True / True; q = 0: True; u_y'' = 0: False; stage 10: rank A 7, rank [A|b] 8, affine True -> EXTENDS: False (19.6s)
+   orbit of degree 1: stage <= 9 conditions hold: True / True; q = 0: True; u_y'' = 0: False; stage 10: rank A 7, rank [A|b] 8, affine True -> EXTENDS: False (22.3s)
+   orbit of degree 1: stage <= 9 conditions hold: True / True; q = 0: True; u_y'' = 0: False; stage 10: rank A 7, rank [A|b] 8, affine True -> EXTENDS: False (25.2s)
+   orbit of degree 15: stage <= 9 conditions hold: True / True; q = 0: True; u_y'' = 0: False; stage 10: rank A 7, rank [A|b] 8, affine True -> EXTENDS: False (28.4s)
+   orbit of degree 69: stage <= 9 conditions hold: True / True; q = 0: True; u_y'' = 0: False; stage 10: rank A 7, rank [A|b] 8, affine True -> EXTENDS: False (33.5s)
+[sw] 10 min since your last sync: update swarm/M40/NOTES.md, then run  swarm/sw sync M40 <TAG> "..."
+E_q on the line (1,0)+tt(0,1), p=65521: ok, 249 points in orbits of degrees [118, 1, 1, 2, 2, 36, 44, 45]
+free even coordinates at stage 9 on this chart: ['e7_0', 'e8_0', 'e8_2', 'e8_5', 'e8_6']
+   orbit of degree 118: stage <= 9 conditions hold: True / True; q = 0: True; u_y'' = 0: False; stage 10: rank A 7, rank [A|b] 8, affine True -> EXTENDS: False (14.6s)
+   orbit of degree 1: stage <= 9 conditions hold: True / True; q = 0: True; u_y'' = 0: False; stage 10: rank A 7, rank [A|b] 8, affine True -> EXTENDS: False (17.7s)
+   orbit of degree 1: stage <= 9 conditions hold: True / True; q = 0: True; u_y'' = 0: False; stage 10: rank A 7, rank [A|b] 8, affine True -> EXTENDS: False (21.0s)
+   orbit of degree 2: stage <= 9 conditions hold: True / True; q = 0: True; u_y'' = 0: False; stage 10: rank A 7, rank [A|b] 8, affine True -> EXTENDS: False (25.9s)
+   orbit of degree 2: stage <= 9 conditions hold: True / True; q = 0: True; u_y'' = 0: False; stage 10: rank A 7, rank [A|b] 8, affine True -> EXTENDS: False (29.9s)
+   orbit of degree 36: stage <= 9 conditions hold: True / True; q = 0: True; u_y'' = 0: False; stage 10: rank A 7, rank [A|b] 8, affine True -> EXTENDS: False (34.3s)
+   orbit of degree 44: stage <= 9 conditions hold: True / True; q = 0: True; u_y'' = 0: False; stage 10: rank A 7, rank [A|b] 8, affine True -> EXTENDS: False (38.8s)
