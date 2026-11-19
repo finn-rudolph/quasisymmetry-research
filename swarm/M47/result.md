@@ -21,8 +21,9 @@ c0 = p0 + l0 (`theorem.md` Sec. 1); base point (hh, g0, c0, p0) = (13/12, 6, 1/6
 | R6 | chart B at stage 10 | lines hh = t g0 (all g0 != 0) at (c0, p0) = (1/6, 1/2), t = 5/4, 1/3, -1/4 (pivot-guard ratios), 1 | CLAIM, 65521 | NOTES |
 | R7 | (ii-b) at stage 10 | the (hh, g0)-plane at (c0, p0) = (1/6, 1/2) off hh g0 (16hh+g0) Q2 Q4 (two pivot curves) | CLAIM, 65521 | NOTES |
 | R8 | chart B at stage 10 | g0-line (hh, c0, p0) = (13/12, 1/6, 1/2): every g0 != 0 in F_101 (census; g0 = 0 is the one hit, outside (AX_p)) | CLAIM mod 101, F_101-points | NOTES |
-| R5 | vacuum control: chart B at stage 10, c0 = p0 = 0, all tails 0 | hh-line at g0 = 6 off hh = 0, hh/g0 in {5/4, 1/3, -1/4} | CLAIM, 65521 (agrees with X37) | NOTES |
+| V | vacuum control: chart B at stage 10, c0 = p0 = 0, all tails 0 | hh-line at g0 = 6 off hh = 0, hh/g0 in {5/4, 1/3, -1/4} | CLAIM, 65521 (agrees with X37) | NOTES |
 | P | Observation P: the pivots of the chart eliminations depend on (hh, g0) only (homogeneous; products of hh - t g0) | stage 8 all four symbolic; stage 10 lines and planes | exact mod p (computation), not proved | theorem.md Sec. 3 |
+| E | engine legs (K38, K40) | pcross2 = pcross (stage 8: slice, all four symbolic, mode (i); stage 10: hc p0-line at p0 = 1/2 = hp slice); referee's cart8.py (Cartesian residuals of the one-system) level 9 ALL OK | exact at sample points | NOTES |
 
 ## 2. Methods
 
