@@ -1,4 +1,4 @@
-# Last updated 2026-11-19 09:06 by M53
+# Last updated 2026-11-19 08:25 by M53
 """Line system (cert_line.py format) of X37's chart B of (AX)(ii-a), stage 10, from the plane file written by
 prior/build_q.py (X37 generate.build('plane', 10, 0, 'imag_h') over Q, rows times the lcm of their denominators, guard
 h0 g0 (16 h0 + g0) s1v).  Line: (h0, g0) = (h1 + dh t, g1 + dg t).  The guard enters as guard * tt - 1.

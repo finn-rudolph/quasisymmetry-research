@@ -1,4 +1,4 @@
-# Last updated 2026-11-19 10:12 by M53
+# Last updated 2026-11-19 08:40 by M53
 """Line system (cert_line.py format) from an X37 chart build (swarm/X37/generate.py build(line, 10, 0, form) over Q):
 rows times the lcm of their denominators (as X37 lift.py), guard as in X37 write_case/lift.generators, then the line
 substitution {param name: (c0, c1)} and guard * tt - 1 appended.

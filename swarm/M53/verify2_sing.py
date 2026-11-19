@@ -1,4 +1,4 @@
-# Last updated 2026-11-19 10:20 by M53
+# Last updated 2026-11-19 08:45 by M53
 """Second, independently written verifier of a cert_line.py certificate (K40): own parsing, integer scaling in pure
 Python, all polynomial arithmetic in Singular (characteristic 0).  Shares no code with cert_line.py.
 

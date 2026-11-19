@@ -1,4 +1,4 @@
-# Last updated 2026-11-19 09:55 by M53
+# Last updated 2026-11-19 08:37 by M53
 """Probe: model-J (AX0)(ii) core (s = 0, g1 promoted, top-down monomial pivots; M48 j48.py, mod p), specialised at
 h = h0, g1 kept as an unknown; write a Singular std/lift probe with g1*T2 - 1 and target*T - 1.
 usage: probe_j_ii_pt.py L p h0 target task seconds"""

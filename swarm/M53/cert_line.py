@@ -1,4 +1,4 @@
-# Last updated 2026-11-19 10:20 by M53
+# Last updated 2026-11-19 08:45 by M53
 """cert_line.py: exact one-parameter Nullstellensatz certificates over Q(t), with a FIXED support and FIXED pivot
 columns (never CRT of raw `lift` outputs: KNOWLEDGE K23, X29).
 
@@ -578,7 +578,7 @@ def gcd_report(certs, guards):
     log('gcd: degree %d, factors %s' % (G.degree(), [(str(f), e) for f, e in fac]))
     gs = []
     for g in guards:
-        gq = fmpq_poly([Fraction(x) for x in g]) if isinstance(g, list) else g
+        gq = fmpq_poly([fmpq(Fraction(x).numerator, Fraction(x).denominator) for x in g]) if isinstance(g, list) else g
         gs.append(gq)
     rest = G
     for g in gs:

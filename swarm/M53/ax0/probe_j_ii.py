@@ -1,4 +1,4 @@
-# Last updated 2026-11-19 09:50 by M53
+# Last updated 2026-11-19 08:37 by M53
 """Probe: size of the model-J core of (AX0)(ii) (s = 0) at stage L with h symbolic and g1 a parameter (M48 j48.py,
 mod p), and of the targets after the same elimination.  usage: probe_j_ii.py L p [h]"""
 import sys, time

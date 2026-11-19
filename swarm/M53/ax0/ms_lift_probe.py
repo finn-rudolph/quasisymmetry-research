@@ -1,4 +1,4 @@
-# Last updated 2026-11-19 09:30 by M53
+# Last updated 2026-11-19 08:33 by M53
 """Probe: Singular std and lift(I, 1) of an msolve input file (support size of a point certificate).
 usage: ms_lift_probe.py file.ms [seconds] [std|lift]"""
 import sys, os
