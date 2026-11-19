@@ -1,8 +1,8 @@
-Last updated 2026-11-19 04:08 by M48 (Claude Fable 5.2)
+Last updated 2026-11-19 04:00 by M48 (Claude Fable 5.2)
 
 # M48 NOTES: (AX0)(i) at stage 10 for all (h, s, g_1)
 
-**Status (04:08): Gate A running (started 03:46, ends 06:46).** Pipeline written and validated on the positive-control
+**Status (04:01): Gate A running (started 03:46, ends 06:46).** Pipeline written and validated on the positive-control
 slice. Next: stage-10 core on lines, then with (h, s, g_1) symbolic.
 
 ## Files
@@ -16,12 +16,21 @@ slice. Next: stage-10 core on lines, then with (h, s, g_1) symbolic.
   (guard = product of the remaining parameters, one Rabinowitsch variable) and runs `run_msolve`.
 
 ## Done
-- 04:03 positive control on the slice, p = 101, (h, s) = (91, 1): stage 9 core -> msolve: NOT unit, vdim 1, g1 = 63 = -1/8
+- 03:52 positive control on the slice, p = 101, (h, s) = (91, 1): stage 9 core -> msolve: NOT unit, vdim 1, g1 = 63 = -1/8
   (as PRIOR_ART item 4); stage 10 core -> unit. (CLAIM, one prime; `runs/t9_91_1_p101.json`, `t10_91_1_p101.json`.)
 
+- 03:53 line s = 1, stage 10, p = 65521: core built in 62 s, 124 MB (top-down order; `core.py --stage 10 --h sym --s 1
+  --tag line10_s1_p65521`, log `runs/line10_s1_p65521.build.txt`): 13 monomial pivots (constants times h, g1, h g1),
+  18 equations in k3v1, k3v3, k4v4 (+ h, g1), degrees 11..32, at most 5772 terms. Smallest equation E0 (117 terms) is
+  linear in k3v1 with coefficient c g1 h^3 Q, Q = k3v3 h^2 + (3/2)(k3v3^2 + k3v3 h + h^2 + h) + (15/16) k3v3 + g1/32.
+- 03:56 chart B (Q = 0 appended, guard h g1) on that line: **unit in 12 s, 94 MB** (`chart.py --chart B`). CLAIM, one prime.
+- Low-level structure (h, s symbolic, `lowlev.py 7 sym sym 65521`): all level-5 conditions are multiples of ONE relation
+  16 h^4 + 64 h^2 k3v3 + 4 h g1 + 2 s g1 + 48 h k3v0 + 32 k3v3^2 - 4 k3v3 = 0 (k3v2 was removed by the g1 equation,
+  pivot 4).
+
 ## Running
-- line s = 1, stage 10, p = 65521: `core.py --stage 10 --h sym --s 1 --tag line10_s1_p65521`
-  (log `runs/line10_s1_p65521.build.txt`).
+- chart A (Q != 0: k3v1 eliminated, guard h g1 Q) on the line s = 1, p = 65521, started 03:56, timeout 900 s
+  (`runs/line10_s1_p65521__A_sym.ms.log`): F4 degree falling 19 -> 16 after 3 min, 465 MB.
 
 ## Dead ends
 (none yet)
