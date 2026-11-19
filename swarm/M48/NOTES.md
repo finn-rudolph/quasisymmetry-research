@@ -1,4 +1,4 @@
-Last updated 2026-11-19 04:00 by M48 (Claude Fable 5.2)
+Last updated 2026-11-19 04:13 by M48 (Claude Fable 5.2)
 
 # M48 NOTES: (AX0)(i) at stage 10 for all (h, s, g_1)
 
@@ -28,9 +28,21 @@ slice. Next: stage-10 core on lines, then with (h, s, g_1) symbolic.
   16 h^4 + 64 h^2 k3v3 + 4 h g1 + 2 s g1 + 48 h k3v0 + 32 k3v3^2 - 4 k3v3 = 0 (k3v2 was removed by the g1 equation,
   pivot 4).
 
+- 04:11 chart A (Q != 0, k3v1 eliminated: 16 eqs in k3v3, k4v4, h, g1, degrees 23..51, guard h g1 Q) on the line s = 1,
+  65521: NO ANSWER in 900 s / 2.2 GB, BUT the F4 log (`runs/line10_s1_p65521__A_sym.ms.log`) shows the degree falling
+  24 -> 16, then rising 16 -> 26 while the pair list empties (3678 -> 56 pairs, still "new" elements): this is how a
+  NON-UNIT basis ends, not a `[1]`. Suspicion: stage-10 jets exist on the line s = 1 at finitely many h over the
+  closure of F_65521 (a K7-type exceptional set, or a component of the stage-9 curve that survives stage 10).
+- Stage-9 control point (91, 1) mod 101 from the LINE core specialised at h = 91: same single jet (g1 = -1/8,
+  k3v1 = -35, k3v3 = -49, k4v4 = -69); Q != 0 there: the control point lies in chart A.
+- Rescaling by powers of h (`rescale.py`): best weights k3v1/h, k3v3*h, g1*h^2 lower the max degree only 32 -> 28.
+- Partial cores on the line (`--skip k4v2`: 4 unknowns, degrees <= 29; `--minlevel 5`: 6 unknowns, 53 eqs, degrees 4..30
+  with low-degree equations first): built, not yet run.
+
 ## Running
-- chart A (Q != 0: k3v1 eliminated, guard h g1 Q) on the line s = 1, p = 65521, started 03:56, timeout 900 s
-  (`runs/line10_s1_p65521__A_sym.ms.log`): F4 degree falling 19 -> 16 after 3 min, 465 MB.
+- 04:13 chart A on the line s = 1, 65521, msolve SOLVE mode with h last, timeout 2500 s, 4 GB
+  (`chart.py --chart A --mode solve --last h --tagout line10_s1_A_solve`; output `runs/line10_s1_A_solve.txt`,
+  parametrisation in `cache/line10_s1_A_solve.sol.out`): to get the exceptional h on this line, if any.
 
 ## Dead ends
 (none yet)

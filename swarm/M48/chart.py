@@ -7,6 +7,7 @@ polynomial in the other unknowns and the parameters (found by factoring the coef
   chart A (Q != 0): v = -r0 / (c mono Q) is substituted fraction-free into the other equations (parameter-monomial
                     content stripped); guard = (remaining parameters) * Q, one Rabinowitsch variable.
   chart B (Q = 0):  the equation Q = 0 is appended (then r0 = 0 follows); guard = remaining parameters.
+  chart AN:         chart A without the substitution: the core as it is, guard = (remaining parameters) * Q.
   native:           the core as it is, guard = remaining parameters.
 Together A and B cover the guarded parameter set.  Q may be a product of several irreducible factors: chart B is then
 run per factor (--factor i), chart A guards all of them.
@@ -121,6 +122,9 @@ if A.chart != 'native':
         F = j48.dedupe(new)
         for q in Qs:
             guard = guard * q
+    elif A.chart == 'AN':                       # chart A without substitution: the core as it is, guard includes Q
+        for q in Qs:
+            guard = guard * q
     elif A.chart == 'B':
         k = A.factor if A.factor >= 0 else 0
         assert len(Qs) > k, 'no such factor'
@@ -166,6 +170,9 @@ if not ans.ok:
     res.update(answer='NO ANSWER', reason=ans.reason)
 elif ans.is_unit:
     res.update(answer='unit')
+elif A.mode == 'solve':
+    res.update(answer='solutions', dimension=ans.dimension, degree=ans.degree)
+    os.replace(src + '.out', 'swarm/M48/cache/%s.sol.out' % tagout)
 else:
     res.update(answer='basis', nbasis=len(ans.basis) if ans.basis else None)
     try:

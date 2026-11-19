@@ -19,6 +19,8 @@ ap.add_argument('--prime', type=int, default=65521)
 ap.add_argument('--order', default='top')
 ap.add_argument('--tag', default='')
 ap.add_argument('--maxterms', type=int, default=0)
+ap.add_argument('--minlevel', type=int, default=0)   # eliminate only unknowns of level >= minlevel (partial core)
+ap.add_argument('--skip', default='')               # unknowns never eliminated (comma-separated names)
 ap.add_argument('--raw', type=int, default=0)          # 1: also store the raw system (cache/<tag>_raw.out)
 A = ap.parse_args()
 tag = A.tag or 'core_L%d_h%s_s%s_p%d_%s' % (A.stage, A.h.replace('/', 'o'), A.s.replace('/', 'o'), A.prime, A.order)
@@ -38,7 +40,9 @@ def dump(path, eqs, extra):
 
 if A.raw:
     dump('swarm/M48/cache/%s_raw.out' % tag, eqs, dict(info=info))
-core, pivots, guards, nonmono = j48.eliminate(eqs, C, names, par_idx, order=A.order, t0=t0, maxterms=A.maxterms or None)
+skip = [n for n in names if j48.lev_of(n) and j48.lev_of(n)[0] < A.minlevel] + [n for n in A.skip.split(',') if n]
+core, pivots, guards, nonmono = j48.eliminate(eqs, C, names, par_idx, order=A.order, t0=t0, maxterms=A.maxterms or None,
+                                              skip=skip)
 order, pars = dump('swarm/M48/cache/%s.out' % tag, core, dict(info=info, pivots=pivots, guards=guards))
 summ = dict(tag=tag, info=info, order=A.order, pivots=pivots, guards=guards, nonmonomial=nonmono,
             variables=order, parameters=pars, n=len(core),
