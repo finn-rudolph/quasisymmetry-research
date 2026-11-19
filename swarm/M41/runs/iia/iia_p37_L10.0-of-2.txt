@@ -350,3 +350,5 @@
 {"pt":[19,15],"r":"core","nv":8,"np":33,"res":{"nr2":"unit","ni2":"unit"},"info":{"nr2":"0.31s","ni2":"0.32s"},"t":0.95}
 {"pt":[19,17],"r":"core","nv":8,"np":33,"res":{"nr2":"unit","ni2":"unit"},"info":{"nr2":"0.73s","ni2":"0.70s"},"deg9":"365 LMs, vdim 338, 1.83s","t":3.71}
 {"pt":[19,19],"r":"core","nv":8,"np":33,"res":{"nr2":"unit","ni2":"unit"},"info":{"nr2":"0.57s","ni2":"0.69s"},"t":1.54}
+{"pt":[19,21],"r":"core","nv":8,"np":33,"res":{"nr2":"unit","ni2":"unit"},"info":{"nr2":"0.65s","ni2":"0.74s"},"t":1.66}
+{"pt":[19,23],"r":"core","nv":8,"np":33,"res":{"nr2":"unit","ni2":"unit"},"info":{"nr2":"0.50s","ni2":"0.76s"},"t":1.58}
