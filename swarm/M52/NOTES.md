@@ -1,4 +1,4 @@
-Last updated 2026-11-19 09:41 by M52 (Claude Opus 5.5)
+Last updated 2026-11-19 09:57 by M52 (Claude Opus 5.5)
 
 # M52 notes: (AX)(ii-a) first target, all (h0, g0), split symbolic core
 
@@ -103,6 +103,8 @@ Status: setting up; line runs of chart AN (subset) starting.
   p = 113 (`runs/ctrlBr9_g6_p113_sing.txt`): vdim 1123, eliminant of degree 1123 with exactly four linear factors
   h0 = 32, 43, 52, 92 (= -21) mod 113 = the census hits at p = 113. CONTROL PASSED: the symbolic line pipeline sees
   exactly the planted F_113-points that the independent pointwise census sees (and none at 101 on both sides).
+  p = 109 (`runs/ctrlBr9_g6_p109_sing.txt`): vdim 1124, eliminant degree 1124 with linear factors exactly h0 = 20,
+  35 = the census hits at 109. Control confirmed at two primes with roots and one without.
 - `core.py`, `chart.py`: repository root now derived from the file location (cluster-portable); chart output
   unchanged (plane AN sha256 7f491b36... as before). `cluster/gen.sh` rewritten (ratio, optional subsets).
 - `engine.py` (second engine at points: pcross via qslib.engines.axis; stage-9 minimal polynomial of
@@ -126,6 +128,15 @@ Status: setting up; line runs of chart AN (subset) starting.
 - 09:39 chart B on the PLANE, ratio, rows c0,c1,c3,c4,c5,c6,c8,c15,c18,c25 (`work/pBr_r10.ms`, 202 KB), -t 4 -m 300
   -l 44, 1500 s (started with & under sw run: no task notification; watch by ps).
 - `--keepvars a5v` (a5v not eliminated, c12 kept): the informative rows keep the same plane degrees (23-25): no gain.
+
+- Comparison of F4 behaviour on h0 = 1 (chart AN, ratio): full 23 rows = few new elements per round (redundancy,
+  pairs reduce to zero, 0.73 GB at 8.5 min); 8 robust rows = basis explosion (300 new per round, 1.7 GB at 11.6 min).
+  So the full chart may be the better cluster input. Next local test: full chart AN on h0 = 1, -t 4 -m 300, 25 min.
+- Chart A (ratio) with rows c1,c3,c5,c6,c15,c18,c25: line h0 = 1 degrees 13-19 (6 variables), plane 17-26
+  (`work/lAr_h1_r7.ms`, `work/pAr_r7.ms`): not run yet.
+
+- Plane chart B, 10 rows, ratio (09:39): at 14.4 min degree 15, 17500 pairs, mostly zero reductions, RSS 2.0 GB,
+  address space 2.74 GB (at the cap); crash expected (`runs/pBr_r10.txt`).
 
 ## Next
 - chart AN on g0 = 6 with the subset, -l 44 -m 300, 4 threads, 25 min; then h0 = 1; chart B subsets; plane.

@@ -1,19 +1,96 @@
-Last updated 2026-11-19 09:39 by M52 (Claude Opus 5.5)
+Last updated 2026-11-19 09:42 by M52 (Claude Opus 5.5)
 
 # M52 result: (AX)(ii-a) first target for all (h0, g0), split symbolic core (DRAFT, in progress)
 
-Status: not decided. See `NOTES.md` for the running record.
+Question (brief): the first target of (AX)(ii-a) (s0 = 0: no stage-10 jet with nr2 != 0) for all (h0, g0) with
+g0 != 0, mod two primes, by the prior art's split core; or the exceptional set.
 
-## 1. Formulation (exact mod p constructions; scripts in this directory)
+Status: NOT decided. Chart AN (the bulk chart) is not decidable on any line within the lane's 3 GB; the plane is the
+cluster request IIA10 (`cluster/README.md`). The control and the second-engine check passed.
 
-## 2. Structure found
+## 1. Formulation (constructions mod p; scripts in this directory)
 
-## 3. Local runs (3 GB): lines and plane
+- `core.py` (the prior-art probe, unchanged algorithm): M31's exporter with s0 = 0, top-down linear elimination over
+  Q, pivots const x h0^a g0^b (8h0 + g0)^c (non-monomial pivot factors restricted to 8h0 + g0), so the guards are
+  exactly g0, h0, 8h0 + g0. Result: 27 rows c0..c26 in a2v..a6v, s1v, nr2, nr3 (rows c0..c11 = the stage-9 core);
+  45 s, 0.49 GB; JSON byte-identical to the prior art's (sha256 f45b0a4a...).
+- `chart.py`, mod p: drop c17 (the only row with a6v, linear: a necessary subsystem); eliminate a4v, a5v through c2,
+  c12 (pivots const x nr2^k x guard monomials: units on nr2 != 0); optional ratio rescaling s1v -> nr2 s1v,
+  nr3 -> nr2 nr3 (`--ratio 1`, invertible on nr2 != 0; lowers degrees by about 2); split on L, the non-unit factor of
+  the a3v-coefficient of c4 = E0:
+  d(c4)/d(a3v) = -192 g0 h0 (8h0 + g0)^2 L,
+  L = 64h0^3 nr2 - 36h0^2 g0 nr2 - 3h0 g0^2 nr2 - h0 g0 s1v - 96h0 nr2^2 - 8g0 nr2^2 - 4h0 nr2
+  (exact over Q, `control.py`); after the rescaling L = nr2 L' with L' linear in s1v, coefficient -h0 g0.
+  Chart B: L' = 0 (s1v eliminated); chart AN: L' inverted, nothing substituted; chart A: a3v substituted.
+  One joint inverse zt nr2 h0 g0 (8h0 + g0) [L'] - 1. Options for row subsets (`--keep_labels`; a subset is sound for
+  a `[1]`), point specialisation (`--at`), elimination order (`--zfirst`, `--order`).
 
-## 4. Control (brief step 3)
+## 2. Structure found (mod 65521 unless stated; CLAIM-level facts at sample points unless stated)
+
+- No weighted homogeneity in the core (exponent-difference rank 9 of 10 variables): no scaling reduces the plane to a
+  line (`work/wh.py`, exact). Every chart row is even or odd under the K55 sign symmetry.
+- The stage-9 variety V9 (chart AN, ratio; rows c0, c1, c3, c4, c5, c8, c9, c10, c11, inverse nr2 h0 g0 (8h0+g0) L')
+  has fibre degree 338 and is irreducible over F_p(h0, g0) (likely): the eliminant of zt factors as [1, 6, 18, 86,
+  227] at (3, 5) and [10, 32, 296] at (1234, 40000), with no common refinement.
+- Rows c19, c20, c21, c22, c25, c26 vanish on V9 (radical membership at two points; for c22 also by M41's census code
+  at all points of g0 = 6 mod 101: vdim stays 338). The informative stage-10 rows are c6 (through c12, the a5v pivot),
+  c13, c14, c15, c16, c18, c23, c24; only c15 is free of a5v.
+- Every row linear in a3v has a3v-coefficient h0 g0 (8h0+g0)^2 x a factor linear in s1v (c0 and c10 share one): there
+  is no global a3v pivot; chart A is exactly the system of a3v-resultants with E0. Chart A (ratio) has no row linear in
+  any unknown (a2v >= 2, s1v >= 4, nr3 >= 2), so the prior art's "split chart A again" is not available here.
+- No degree gain from rescaling jets by powers of h0 or g0, nor from the quotient chart of the sign symmetry
+  (g0 = c h0, u = h0^2: chart B unchanged, AN worse), nor from keeping a5v (informative rows keep degree 23-25).
+- Subset lesson: a row subset that is minimal-`[1]` at points is, by dimension count, generically a non-empty finite
+  set on a line and a curve on the plane. Use k-robust subsets (still `[1]` at points after removing any k rows;
+  k = 1 for a line, 2 for the plane; `robust.py`). For chart B the point test is blind (chart B of V9 alone is
+  already `[1]` at points: V9 meets L' = 0 over a curve of the plane only), so chart B needs >= 2 informative rows on
+  the plane by construction. 2-robust AN subset on the plane: c1, c3, c4, c5, c6, c15, c18, c25 (degrees <= 23).
+
+## 3. Local runs (3 GB, cores 12-15): lines and plane
+
+All mod 65521, msolve 0.11 `-g 2 -l 44` (a `[1]` is sound at p > 2^15; a non-unit is not), via `swarm/sw run`
+(address space capped at 3 GB; msolve's threads add 0.4-0.8 GB of address space over RSS). Logs in `runs/`.
+
+| Chart, domain, rows | Settings | Outcome |
+|---|---|---|
+| AN, g0 = 6, 6 rows (point-minimal) | -t 4 -m 300 | SIGSEGV at 430 s, RSS 2.3 GB, F4 degree 17, 814 pairs left |
+| AN, h0 = 1, 6 rows (point-minimal) | -t 4 -m 300 | SIGSEGV at 905 s, RSS 2.4 GB, F4 degree 15 |
+| AN ratio, h0 = 1, all 23 rows | -t 2 -m 100 | stopped at 8.5 min: degree 11, 12000 pairs, 2-9 new per round |
+| AN ratio, h0 = 1, 8 rows (plane 2-robust) | -t 3 -m 300 | stopped at 699 s: degree 11, 36000 pairs, all new, 1.7 GB |
+| B ratio, g0 = 6, stage-9 rows only | -t 4 -m 300 | non-unit (737 elements) in 60 s: the planted set of section 4 |
+
+(further rows: see section 6 and `NOTES.md`)
+
+## 4. Control (brief step 3): PASSED
+
+Planted set: chart B restricted to the stage-9 rows on the decided line g0 = 6 (V9 meets L' = 0 at finitely many
+points over the line; the stage-10 rows remove them: the full chart B is `[1]` on g0 = 6, prior art).
+- Pipeline (chart.py, msolve -l 2; then Singular std + fglm, `elim_sing.py`): p = 101: vdim 1124, eliminant in h0 of
+  degree 1124 (h0 separates), factor degrees 2, 6, 13, 15, 23, 49, 53, 92, 112, 129, 165, 465: no root in F_101.
+  p = 113: vdim 1123, eliminant of degree 1123 with exactly the linear factors h0 = 32, 43, 52, 92.
+- Census (M41's census.py: its own numeric elimination and per-point msolve, on an export of the same core rows plus
+  L over Q, `control.py`): no hit at the 99 valid points of F_101 (h0 = 75 is the guard 8h0 + 6 = 0); hits
+  h0 = 32, 43, 52, 92 at p = 113; further hits at 103, 109, 127, 131 (`runs/ctrl9_census_p*.txt`).
+- The symbolic line pipeline sees exactly the planted F_p-points that the independent pointwise pipeline sees.
+  (The brief's literal control, stage-9 core plus one stage-10 row in chart B: with c22, which vanishes on V9, it is
+  the same planted set (census at p = 101: no hit either); an informative stage-10 row would generically remove the
+  planted points of a line, so the stage-9 rows alone are the right plant.)
 
 ## 5. Second engine (brief step 4)
 
+At (h0, g0) = (3, 5), (1234, 40000), (-7, 3) mod 65521 (`engine.py`, `runs/engine_pts.txt`):
+- stage 9: the minimal polynomial of w = 3a2 + 5a3 + 7nr2 + 11nr3 on the stage-9 variety (nr2 h0 g0 (8h0+g0)
+  inverted), from this lane's core (qexp + core.py) and from M35's pcross (qslib.engines.axis: its own exporter and
+  linear elimination; it keeps a4, a5, ni2 and eliminates s1): degree 338 in both and identical (msolve RUR with w as
+  the separating form). This is an ideal-level agreement of the two exporters at stage 9 in the common coordinates.
+- stage 10: pcross's nr2 target is `[1]`; this lane's charts B and AN are `[1]` at the same points.
+- Not done: a whole line through the second engine (the first target is not decided on any line here; on lines the
+  native first-target problem exceeded 3 GB for M27 as well).
+
 ## 6. Cluster request IIA10
 
+(to be completed)
+
 ## 7. What failed and why; open ends
+
+(to be completed)
