@@ -101,7 +101,7 @@ def state_matrix(psi, Rv, zv, kv, Ipol=1, modules='numpy'):
         zeros = lambda n, m: np.zeros((n, m), dtype=complex)
     else:
         mat = lambda rows: mp.matrix(rows)
-        solve = lambda Am, Bm: mp.lu_solve(Am, Bm)
+        solve = lambda Am, Bm: mp.inverse(Am) * Bm
         zeros = lambda n, m: mp.zeros(n, m)
     C = {}
     pos = 0

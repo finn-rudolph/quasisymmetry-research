@@ -1,0 +1,160 @@
+s = 0.01000 q = 0.17845 kq = 0.1785 rho = +8.176735e-28 (Re 3.5e-28, phase err 1.9e-12, |detM| 1.000000) smin = 8.595e-16 2.143e-13
+s = 0.01500 q = 0.17930 kq = 0.1793 rho = +2.391746e-27 (Re -2.4e-28, phase err 1.8e-12, |detM| 1.000000) smin = 1.224e-15 3.614e-13
+s = 0.02000 q = 0.18016 kq = 0.1802 rho = -2.478041e-28 (Re 5.4e-28, phase err 1.3e-12, |detM| 1.000000) smin = 1.211e-15 1.535e-13  <-- sign change
+s = 0.02500 q = 0.18102 kq = 0.1810 rho = +2.207341e-27 (Re -4.2e-28, phase err 3.6e-12, |detM| 1.000000) smin = 5.574e-16 3.243e-13  <-- sign change
+s = 0.03000 q = 0.18190 kq = 0.1819 rho = +2.752327e-29 (Re -2.6e-28, phase err 8.1e-13, |detM| 1.000000) smin = 1.291e-15 7.348e-14
+s = 0.03500 q = 0.18278 kq = 0.1828 rho = +6.667946e-28 (Re 3.8e-28, phase err 9.4e-13, |detM| 1.000000) smin = 6.979e-16 1.080e-13
+s = 0.04000 q = 0.18368 kq = 0.1837 rho = +1.784778e-28 (Re -5.9e-28, phase err 8.2e-13, |detM| 1.000000) smin = 4.784e-15 6.871e-14
+s = 0.04500 q = 0.18458 kq = 0.1846 rho = +1.863650e-28 (Re 9.0e-29, phase err 7.0e-13, |detM| 1.000000) smin = 1.076e-15 9.583e-14
+s = 0.05000 q = 0.18549 kq = 0.1855 rho = +5.933788e-30 (Re 1.6e-29, phase err 6.1e-13, |detM| 1.000000) smin = 1.298e-15 1.048e-14
+s = 0.05500 q = 0.18641 kq = 0.1864 rho = -1.915966e-28 (Re -8.9e-29, phase err 5.3e-13, |detM| 1.000000) smin = 1.253e-15 4.532e-14  <-- sign change
+s = 0.06000 q = 0.18734 kq = 0.1873 rho = +1.969852e-28 (Re -1.4e-28, phase err 5.3e-13, |detM| 1.000000) smin = 1.232e-15 3.004e-14  <-- sign change
+s = 0.06500 q = 0.18829 kq = 0.1883 rho = +5.116997e-28 (Re -1.8e-28, phase err 1.0e-12, |detM| 1.000000) smin = 1.783e-16 8.601e-14
+s = 0.07000 q = 0.18924 kq = 0.1892 rho = -3.638636e-29 (Re 4.1e-29, phase err 8.3e-13, |detM| 1.000000) smin = 3.933e-17 4.311e-14  <-- sign change
+s = 0.07500 q = 0.19020 kq = 0.1902 rho = +6.074071e-29 (Re 1.3e-28, phase err 8.3e-13, |detM| 1.000000) smin = 2.959e-15 2.701e-14  <-- sign change
+s = 0.08000 q = 0.19117 kq = 0.1912 rho = +2.112957e-29 (Re 7.9e-29, phase err 5.4e-13, |detM| 1.000000) smin = 6.773e-16 9.938e-15
+s = 0.08500 q = 0.19215 kq = 0.1922 rho = -4.525975e-28 (Re 3.2e-28, phase err 5.3e-13, |detM| 1.000000) smin = 4.676e-16 6.581e-14  <-- sign change
+s = 0.09000 q = 0.19314 kq = 0.1931 rho = +2.905121e-28 (Re 5.0e-29, phase err 5.9e-13, |detM| 1.000000) smin = 1.997e-15 4.066e-14  <-- sign change
+s = 0.09500 q = 0.19415 kq = 0.1941 rho = +1.164103e-27 (Re 2.3e-28, phase err 5.7e-13, |detM| 1.000000) smin = 2.022e-15 7.121e-14
+s = 0.10000 q = 0.19516 kq = 0.1952 rho = +1.881116e-28 (Re 3.3e-28, phase err 6.7e-13, |detM| 1.000000) smin = 1.992e-15 3.442e-14
+s = 0.10500 q = 0.19619 kq = 0.1962 rho = -1.078762e-28 (Re -2.7e-28, phase err 6.6e-13, |detM| 1.000000) smin = 9.404e-16 4.682e-14  <-- sign change
+s = 0.11000 q = 0.19722 kq = 0.1972 rho = +8.141349e-28 (Re -5.2e-29, phase err 6.2e-13, |detM| 1.000000) smin = 2.420e-15 3.585e-14  <-- sign change
+s = 0.11500 q = 0.19827 kq = 0.1983 rho = +1.417363e-28 (Re 1.4e-28, phase err 7.1e-13, |detM| 1.000000) smin = 2.985e-15 6.339e-14
+s = 0.12000 q = 0.19933 kq = 0.1993 rho = +3.422871e-28 (Re -9.0e-29, phase err 7.7e-13, |detM| 1.000000) smin = 2.926e-15 4.300e-14
+s = 0.12500 q = 0.20040 kq = 0.2004 rho = +1.858068e-28 (Re -1.4e-28, phase err 7.4e-13, |detM| 1.000000) smin = 6.691e-16 1.809e-14
+s = 0.13000 q = 0.20149 kq = 0.2015 rho = -2.547778e-28 (Re -3.3e-28, phase err 8.5e-13, |detM| 1.000000) smin = 1.000e-15 2.648e-14  <-- sign change
+s = 0.13500 q = 0.20258 kq = 0.2026 rho = +3.824472e-28 (Re -1.4e-28, phase err 8.4e-13, |detM| 1.000000) smin = 4.758e-15 4.122e-14  <-- sign change
+s = 0.14000 q = 0.20369 kq = 0.2037 rho = -7.962265e-29 (Re 1.5e-28, phase err 7.8e-13, |detM| 1.000000) smin = 1.999e-15 2.379e-14  <-- sign change
+s = 0.14500 q = 0.20481 kq = 0.2048 rho = +4.040058e-28 (Re -3.5e-28, phase err 7.7e-13, |detM| 1.000000) smin = 8.261e-17 3.828e-14  <-- sign change
+s = 0.15000 q = 0.20595 kq = 0.2059 rho = +5.539731e-28 (Re 2.2e-28, phase err 9.3e-13, |detM| 1.000000) smin = 1.180e-15 5.515e-14
+s = 0.15500 q = 0.20710 kq = 0.2071 rho = -1.722024e-29 (Re -6.0e-28, phase err 8.5e-13, |detM| 1.000000) smin = 3.126e-15 2.944e-14  <-- sign change
+s = 0.16000 q = 0.20826 kq = 0.2083 rho = +8.137742e-28 (Re -4.0e-28, phase err 7.8e-13, |detM| 1.000000) smin = 6.330e-15 3.602e-14  <-- sign change
+s = 0.16500 q = 0.20943 kq = 0.2094 rho = +4.302351e-28 (Re 7.4e-28, phase err 7.5e-13, |detM| 1.000000) smin = 6.978e-15 4.675e-14
+s = 0.17000 q = 0.21062 kq = 0.2106 rho = +3.719397e-28 (Re 4.8e-28, phase err 8.2e-13, |detM| 1.000000) smin = 5.279e-15 2.545e-14
+s = 0.17500 q = 0.21183 kq = 0.2118 rho = -1.068084e-27 (Re -5.5e-28, phase err 8.7e-13, |detM| 1.000000) smin = 9.569e-15 2.574e-14  <-- sign change
+s = 0.18000 q = 0.21304 kq = 0.2130 rho = -2.289561e-28 (Re -5.3e-28, phase err 8.9e-13, |detM| 1.000000) smin = 9.883e-16 2.155e-14
+s = 0.18500 q = 0.21428 kq = 0.2143 rho = -1.743332e-29 (Re 3.8e-28, phase err 9.3e-13, |detM| 1.000000) smin = 3.752e-15 3.072e-14
+s = 0.19000 q = 0.21553 kq = 0.2155 rho = -2.425377e-28 (Re 2.8e-28, phase err 9.4e-13, |detM| 1.000000) smin = 8.314e-16 1.287e-14
+s = 0.19500 q = 0.21679 kq = 0.2168 rho = -1.144567e-27 (Re 5.2e-29, phase err 9.6e-13, |detM| 1.000000) smin = 1.034e-15 1.960e-14
+s = 0.20000 q = 0.21807 kq = 0.2181 rho = +1.153833e-27 (Re -7.5e-29, phase err 9.4e-13, |detM| 1.000000) smin = 7.083e-15 2.798e-14  <-- sign change
+s = 0.20500 q = 0.21936 kq = 0.2194 rho = +4.868198e-28 (Re 4.7e-28, phase err 9.3e-13, |detM| 1.000000) smin = 1.399e-14 3.579e-14
+s = 0.21000 q = 0.22067 kq = 0.2207 rho = +3.893304e-28 (Re -2.5e-28, phase err 9.8e-13, |detM| 1.000000) smin = 7.416e-15 4.097e-14
+s = 0.21500 q = 0.22200 kq = 0.2220 rho = +2.326287e-28 (Re 5.1e-28, phase err 9.8e-13, |detM| 1.000000) smin = 8.207e-15 4.229e-14
+s = 0.22000 q = 0.22334 kq = 0.2233 rho = +6.376356e-28 (Re 5.2e-28, phase err 9.8e-13, |detM| 1.000000) smin = 9.009e-15 3.447e-14
+s = 0.22500 q = 0.22470 kq = 0.2247 rho = +4.123326e-28 (Re -5.3e-28, phase err 9.8e-13, |detM| 1.000000) smin = 5.952e-15 4.078e-14
+s = 0.23000 q = 0.22608 kq = 0.2261 rho = +1.984102e-28 (Re -1.9e-28, phase err 1.0e-12, |detM| 1.000000) smin = 3.586e-15 8.580e-15
+s = 0.23500 q = 0.22748 kq = 0.2275 rho = +1.162052e-27 (Re -1.3e-27, phase err 9.7e-13, |detM| 1.000000) smin = 1.149e-14 2.821e-14
+s = 0.24000 q = 0.22889 kq = 0.2289 rho = -1.137173e-27 (Re 2.1e-27, phase err 1.0e-12, |detM| 1.000000) smin = 4.375e-15 3.006e-14  <-- sign change
+s = 0.24500 q = 0.23032 kq = 0.2303 rho = +3.941556e-28 (Re 7.3e-28, phase err 1.0e-12, |detM| 1.000000) smin = 1.614e-15 9.537e-15  <-- sign change
+s = 0.25000 q = 0.23178 kq = 0.2318 rho = -2.405038e-27 (Re 2.1e-28, phase err 1.0e-12, |detM| 1.000000) smin = 6.464e-15 2.556e-14  <-- sign change
+s = 0.25500 q = 0.23325 kq = 0.2332 rho = +4.281735e-29 (Re 4.6e-28, phase err 1.1e-12, |detM| 1.000000) smin = 8.369e-15 3.788e-14  <-- sign change
+s = 0.26000 q = 0.23474 kq = 0.2347 rho = -6.749218e-28 (Re -1.5e-28, phase err 1.1e-12, |detM| 1.000000) smin = 1.319e-14 5.798e-14  <-- sign change
+s = 0.26500 q = 0.23625 kq = 0.2362 rho = -1.738932e-27 (Re 1.5e-27, phase err 1.1e-12, |detM| 1.000000) smin = 5.343e-15 3.246e-14
+s = 0.27000 q = 0.23778 kq = 0.2378 rho = +1.242001e-27 (Re -1.7e-27, phase err 1.0e-12, |detM| 1.000000) smin = 3.330e-15 1.108e-14  <-- sign change
+s = 0.27500 q = 0.23933 kq = 0.2393 rho = +1.148199e-27 (Re 3.1e-28, phase err 1.1e-12, |detM| 1.000000) smin = 1.221e-14 5.216e-14
+s = 0.28000 q = 0.24090 kq = 0.2409 rho = -5.020859e-28 (Re -4.0e-28, phase err 1.1e-12, |detM| 1.000000) smin = 4.571e-15 7.138e-14  <-- sign change
+s = 0.28500 q = 0.24250 kq = 0.2425 rho = +2.885291e-28 (Re -7.3e-28, phase err 1.1e-12, |detM| 1.000000) smin = 1.902e-15 1.068e-14  <-- sign change
+s = 0.29000 q = 0.24412 kq = 0.2441 rho = +2.195268e-27 (Re -1.1e-27, phase err 1.1e-12, |detM| 1.000000) smin = 2.110e-15 1.731e-14
+s = 0.29500 q = 0.24575 kq = 0.2458 rho = +2.310717e-27 (Re -9.2e-28, phase err 1.1e-12, |detM| 1.000000) smin = 1.484e-14 6.140e-14
+s = 0.30000 q = 0.24742 kq = 0.2474 rho = -1.369229e-27 (Re 1.0e-27, phase err 1.2e-12, |detM| 1.000000) smin = 4.244e-15 9.219e-15  <-- sign change
+s = 0.30500 q = 0.24910 kq = 0.2491 rho = +8.254038e-28 (Re 2.0e-27, phase err 1.1e-12, |detM| 1.000000) smin = 1.026e-14 5.623e-14  <-- sign change
+s = 0.31000 q = 0.25081 kq = 0.2508 rho = -5.019114e-28 (Re 9.0e-28, phase err 1.2e-12, |detM| 1.000000) smin = 8.310e-15 3.659e-14  <-- sign change
+s = 0.31500 q = 0.25255 kq = 0.2525 rho = +1.499603e-27 (Re 6.8e-29, phase err 1.2e-12, |detM| 1.000000) smin = 3.167e-15 1.504e-14  <-- sign change
+s = 0.32000 q = 0.25431 kq = 0.2543 rho = -1.435457e-27 (Re -1.3e-27, phase err 1.1e-12, |detM| 1.000000) smin = 1.312e-14 1.839e-14  <-- sign change
+s = 0.32500 q = 0.25610 kq = 0.2561 rho = +2.101410e-27 (Re 1.9e-27, phase err 1.2e-12, |detM| 1.000000) smin = 8.290e-15 3.843e-14  <-- sign change
+s = 0.33000 q = 0.25791 kq = 0.2579 rho = +1.956401e-27 (Re 1.2e-27, phase err 1.1e-12, |detM| 1.000000) smin = 9.093e-15 7.440e-14
+s = 0.33500 q = 0.25975 kq = 0.2597 rho = +3.227519e-27 (Re -2.8e-28, phase err 1.1e-12, |detM| 1.000000) smin = 1.153e-14 3.286e-14
+s = 0.34000 q = 0.26161 kq = 0.2616 rho = +2.445166e-27 (Re 2.2e-27, phase err 1.1e-12, |detM| 1.000000) smin = 1.151e-14 8.993e-14
+s = 0.34500 q = 0.26351 kq = 0.2635 rho = -1.639111e-27 (Re 1.5e-28, phase err 1.1e-12, |detM| 1.000000) smin = 1.162e-14 1.960e-14  <-- sign change
+s = 0.35000 q = 0.26543 kq = 0.2654 rho = +6.240481e-27 (Re 1.9e-27, phase err 1.1e-12, |detM| 1.000000) smin = 1.311e-14 1.183e-13  <-- sign change
+s = 0.35500 q = 0.26739 kq = 0.2674 rho = -3.105936e-27 (Re 4.5e-27, phase err 1.1e-12, |detM| 1.000000) smin = 1.121e-14 9.168e-14  <-- sign change
+s = 0.36000 q = 0.26937 kq = 0.2694 rho = -4.736176e-28 (Re -1.9e-27, phase err 1.1e-12, |detM| 1.000000) smin = 4.296e-15 1.718e-14
+s = 0.36500 q = 0.27138 kq = 0.2714 rho = +8.431034e-27 (Re -6.3e-27, phase err 1.0e-12, |detM| 1.000000) smin = 4.171e-15 1.212e-14  <-- sign change
+s = 0.37000 q = 0.27343 kq = 0.2734 rho = -6.714564e-28 (Re -1.9e-27, phase err 1.1e-12, |detM| 1.000000) smin = 7.790e-15 9.321e-14  <-- sign change
+s = 0.37500 q = 0.27551 kq = 0.2755 rho = +1.306920e-27 (Re 6.8e-27, phase err 1.1e-12, |detM| 1.000000) smin = 3.261e-15 1.291e-14  <-- sign change
+s = 0.38000 q = 0.27762 kq = 0.2776 rho = +2.444197e-28 (Re -2.4e-27, phase err 1.0e-12, |detM| 1.000000) smin = 3.675e-15 1.416e-14
+s = 0.38500 q = 0.27977 kq = 0.2798 rho = +1.424020e-27 (Re -5.4e-27, phase err 1.0e-12, |detM| 1.000000) smin = 1.209e-14 3.466e-14
+s = 0.39000 q = 0.28195 kq = 0.2819 rho = -3.524959e-27 (Re 2.6e-27, phase err 1.0e-12, |detM| 1.000000) smin = 1.208e-14 5.351e-14  <-- sign change
+s = 0.39500 q = 0.28416 kq = 0.2842 rho = -3.127367e-27 (Re 3.7e-27, phase err 1.0e-12, |detM| 1.000000) smin = 9.905e-15 8.458e-14
+s = 0.40000 q = 0.28641 kq = 0.2864 rho = -2.270765e-27 (Re 1.8e-27, phase err 1.0e-12, |detM| 1.000000) smin = 9.364e-15 1.156e-13
+s = 0.40500 q = 0.28870 kq = 0.2887 rho = -1.547950e-28 (Re -4.3e-27, phase err 1.0e-12, |detM| 1.000000) smin = 8.106e-15 1.351e-13
+s = 0.41000 q = 0.29103 kq = 0.2910 rho = -6.686773e-27 (Re -2.0e-27, phase err 9.0e-13, |detM| 1.000000) smin = 8.205e-15 1.109e-13
+s = 0.41500 q = 0.29340 kq = 0.2934 rho = -1.378113e-28 (Re 4.7e-27, phase err 9.4e-13, |detM| 1.000000) smin = 1.155e-14 1.132e-13
+s = 0.42000 q = 0.29581 kq = 0.2958 rho = +1.754581e-27 (Re -1.4e-26, phase err 1.0e-12, |detM| 1.000000) smin = 1.084e-14 8.210e-14  <-- sign change
+s = 0.42500 q = 0.29826 kq = 0.2983 rho = -2.503032e-27 (Re -8.5e-28, phase err 9.6e-13, |detM| 1.000000) smin = 9.212e-15 1.486e-13  <-- sign change
+s = 0.43000 q = 0.30075 kq = 0.3007 rho = +8.175794e-27 (Re -5.6e-28, phase err 9.8e-13, |detM| 1.000000) smin = 9.062e-15 1.488e-13  <-- sign change
+s = 0.43500 q = 0.30328 kq = 0.3033 rho = -3.149685e-27 (Re -1.9e-27, phase err 9.1e-13, |detM| 1.000000) smin = 3.726e-15 1.409e-14  <-- sign change
+s = 0.44000 q = 0.30586 kq = 0.3059 rho = +3.313011e-28 (Re 2.2e-27, phase err 9.1e-13, |detM| 1.000000) smin = 1.033e-14 6.941e-14  <-- sign change
+s = 0.44500 q = 0.30849 kq = 0.3085 rho = -1.449675e-26 (Re 1.1e-26, phase err 9.2e-13, |detM| 1.000000) smin = 8.635e-15 7.357e-14  <-- sign change
+s = 0.45000 q = 0.31116 kq = 0.3112 rho = -5.242018e-27 (Re -6.0e-27, phase err 8.6e-13, |detM| 1.000000) smin = 6.311e-15 5.866e-14
+s = 0.45500 q = 0.31389 kq = 0.3139 rho = +2.251769e-27 (Re 9.2e-27, phase err 9.2e-13, |detM| 1.000000) smin = 7.162e-15 1.327e-13  <-- sign change
+s = 0.46000 q = 0.31666 kq = 0.3167 rho = +2.973260e-27 (Re -1.3e-26, phase err 8.6e-13, |detM| 1.000000) smin = 8.089e-15 6.874e-14
+s = 0.46500 q = 0.31948 kq = 0.3195 rho = +9.057414e-28 (Re 3.7e-27, phase err 9.0e-13, |detM| 1.000000) smin = 7.773e-15 5.666e-14
+s = 0.47000 q = 0.32236 kq = 0.3224 rho = -2.305118e-27 (Re 2.7e-27, phase err 9.1e-13, |detM| 1.000000) smin = 7.890e-15 1.201e-13  <-- sign change
+s = 0.47500 q = 0.32529 kq = 0.3253 rho = -8.755486e-27 (Re 2.5e-27, phase err 8.9e-13, |detM| 1.000000) smin = 5.766e-15 6.358e-14
+s = 0.48000 q = 0.32827 kq = 0.3283 rho = -1.068668e-26 (Re 1.8e-27, phase err 7.8e-13, |detM| 1.000000) smin = 8.459e-15 6.289e-14
+s = 0.48500 q = 0.33132 kq = 0.3313 rho = -1.443269e-26 (Re -1.6e-26, phase err 8.0e-13, |detM| 1.000000) smin = 5.580e-15 1.155e-13
+s = 0.49000 q = 0.33442 kq = 0.3344 rho = +4.674183e-29 (Re -6.2e-27, phase err 8.2e-13, |detM| 1.000000) smin = 6.186e-15 1.644e-13  <-- sign change
+s = 0.49500 q = 0.33758 kq = 0.3376 rho = -2.896827e-27 (Re 9.8e-27, phase err 9.4e-13, |detM| 1.000000) smin = 5.678e-15 3.341e-13  <-- sign change
+s = 0.50000 q = 0.34081 kq = 0.3408 rho = +8.061315e-27 (Re 1.3e-27, phase err 8.7e-13, |detM| 1.000000) smin = 3.092e-15 1.188e-14  <-- sign change
+s = 0.50500 q = 0.34410 kq = 0.3441 rho = -7.098526e-27 (Re -9.8e-27, phase err 8.2e-13, |detM| 1.000000) smin = 2.547e-15 9.371e-15  <-- sign change
+s = 0.51000 q = 0.34746 kq = 0.3475 rho = -1.699191e-27 (Re -1.5e-26, phase err 7.9e-13, |detM| 1.000000) smin = 7.042e-15 2.187e-13
+s = 0.51500 q = 0.35088 kq = 0.3509 rho = -2.742491e-26 (Re -1.5e-26, phase err 7.8e-13, |detM| 1.000000) smin = 8.966e-15 1.229e-14
+s = 0.52000 q = 0.35438 kq = 0.3544 rho = -5.798209e-27 (Re 2.3e-28, phase err 8.3e-13, |detM| 1.000000) smin = 4.246e-15 9.905e-14
+s = 0.52500 q = 0.35795 kq = 0.3579 rho = +2.248782e-26 (Re -3.5e-26, phase err 9.1e-13, |detM| 1.000000) smin = 7.006e-15 1.168e-13  <-- sign change
+s = 0.53000 q = 0.36159 kq = 0.3616 rho = -3.931879e-28 (Re 1.7e-26, phase err 8.5e-13, |detM| 1.000000) smin = 4.590e-15 1.066e-13  <-- sign change
+s = 0.53500 q = 0.36531 kq = 0.3653 rho = +1.326730e-27 (Re -8.3e-27, phase err 9.3e-13, |detM| 1.000000) smin = 6.237e-15 2.123e-13  <-- sign change
+s = 0.54000 q = 0.36912 kq = 0.3691 rho = -7.653300e-27 (Re -2.1e-26, phase err 8.9e-13, |detM| 1.000000) smin = 4.581e-15 3.200e-13  <-- sign change
+s = 0.54500 q = 0.37300 kq = 0.3730 rho = -1.144664e-26 (Re -2.6e-28, phase err 9.1e-13, |detM| 1.000000) smin = 3.274e-15 1.144e-14
+s = 0.55000 q = 0.37697 kq = 0.3770 rho = -3.209890e-26 (Re -1.3e-26, phase err 8.8e-13, |detM| 1.000000) smin = 4.340e-15 8.767e-14
+s = 0.55500 q = 0.38103 kq = 0.3810 rho = +1.311791e-26 (Re -1.8e-26, phase err 1.0e-12, |detM| 1.000000) smin = 4.269e-15 2.283e-13  <-- sign change
+s = 0.56000 q = 0.38518 kq = 0.3852 rho = -1.695232e-27 (Re 5.5e-27, phase err 1.1e-12, |detM| 1.000000) smin = 5.355e-15 5.186e-14  <-- sign change
+s = 0.56500 q = 0.38942 kq = 0.3894 rho = -5.199545e-28 (Re 1.7e-26, phase err 8.7e-13, |detM| 1.000000) smin = 4.402e-15 2.168e-13
+s = 0.57000 q = 0.39377 kq = 0.3938 rho = -3.997399e-27 (Re 2.3e-26, phase err 9.6e-13, |detM| 1.000000) smin = 5.349e-15 3.570e-13
+s = 0.57500 q = 0.39821 kq = 0.3982 rho = -1.607052e-27 (Re -7.1e-27, phase err 8.5e-13, |detM| 1.000000) smin = 5.571e-15 1.364e-13
+s = 0.58000 q = 0.40276 kq = 0.4028 rho = -2.266753e-26 (Re 3.1e-28, phase err 8.7e-13, |detM| 1.000000) smin = 4.041e-15 4.643e-13
+s = 0.58500 q = 0.40742 kq = 0.4074 rho = -5.874957e-28 (Re -4.1e-27, phase err 8.1e-13, |detM| 1.000000) smin = 4.501e-15 2.682e-13
+s = 0.59000 q = 0.41219 kq = 0.4122 rho = +3.424408e-26 (Re -3.2e-26, phase err 9.8e-13, |detM| 1.000000) smin = 3.621e-15 1.625e-14  <-- sign change
+s = 0.59500 q = 0.41708 kq = 0.4171 rho = +1.050478e-26 (Re 1.1e-27, phase err 9.8e-13, |detM| 1.000000) smin = 3.465e-15 1.262e-13
+s = 0.60000 q = 0.42208 kq = 0.4221 rho = +1.836080e-26 (Re -1.3e-26, phase err 1.1e-12, |detM| 1.000000) smin = 5.104e-15 1.304e-13
+s = 0.60500 q = 0.42722 kq = 0.4272 rho = +1.138740e-26 (Re -2.0e-26, phase err 1.1e-12, |detM| 1.000000) smin = 3.033e-15 5.067e-13
+s = 0.61000 q = 0.43248 kq = 0.4325 rho = +4.100265e-27 (Re -1.4e-27, phase err 1.2e-12, |detM| 1.000000) smin = 4.455e-15 1.989e-13
+s = 0.61500 q = 0.43788 kq = 0.4379 rho = +1.454175e-26 (Re -2.0e-26, phase err 1.1e-12, |detM| 1.000000) smin = 3.925e-15 1.937e-13
+s = 0.62000 q = 0.44342 kq = 0.4434 rho = +1.259693e-26 (Re -3.2e-27, phase err 1.2e-12, |detM| 1.000000) smin = 4.223e-15 1.700e-13
+s = 0.62500 q = 0.44911 kq = 0.4491 rho = -2.774276e-26 (Re 4.9e-26, phase err 9.9e-13, |detM| 1.000000) smin = 4.529e-15 1.825e-13  <-- sign change
+s = 0.63000 q = 0.45495 kq = 0.4550 rho = -2.293790e-26 (Re 4.3e-26, phase err 1.1e-12, |detM| 1.000000) smin = 7.960e-15 1.890e-14
+s = 0.63500 q = 0.46095 kq = 0.4609 rho = -1.129197e-26 (Re 1.3e-26, phase err 1.3e-12, |detM| 1.000000) smin = 3.372e-15 1.107e-14
+s = 0.64000 q = 0.46711 kq = 0.4671 rho = -1.526262e-26 (Re 5.7e-28, phase err 1.3e-12, |detM| 1.000000) smin = 3.493e-15 3.132e-13
+s = 0.64500 q = 0.47345 kq = 0.4735 rho = -2.706992e-26 (Re 1.4e-26, phase err 1.2e-12, |detM| 1.000000) smin = 1.962e-15 3.031e-13
+s = 0.65000 q = 0.47997 kq = 0.4800 rho = +2.512204e-26 (Re -1.6e-26, phase err 1.4e-12, |detM| 1.000000) smin = 2.468e-15 5.992e-13  <-- sign change
+s = 0.65500 q = 0.48667 kq = 0.4867 rho = -4.564582e-27 (Re -7.5e-28, phase err 1.4e-12, |detM| 1.000000) smin = 2.910e-15 1.471e-13  <-- sign change
+s = 0.66000 q = 0.49357 kq = 0.4936 rho = +2.097905e-26 (Re 5.0e-26, phase err 1.3e-12, |detM| 1.000000) smin = 3.069e-15 1.505e-13  <-- sign change
+s = 0.66500 q = 0.50067 kq = 0.5007 rho = -7.415094e-28 (Re 2.8e-26, phase err 1.6e-12, |detM| 1.000000) smin = 2.753e-15 1.560e-14  <-- sign change
+s = 0.67000 q = 0.50799 kq = 0.5080 rho = -3.372201e-26 (Re -3.2e-27, phase err 1.5e-12, |detM| 1.000000) smin = 2.783e-15 1.585e-13
+s = 0.67500 q = 0.51553 kq = 0.5155 rho = +1.054052e-26 (Re 4.0e-26, phase err 1.6e-12, |detM| 1.000000) smin = 1.862e-15 1.539e-13  <-- sign change
+s = 0.68000 q = 0.52331 kq = 0.5233 rho = -3.327749e-26 (Re -3.5e-26, phase err 1.7e-12, |detM| 1.000000) smin = 2.463e-15 2.846e-14  <-- sign change
+s = 0.68500 q = 0.53133 kq = 0.5313 rho = -2.222173e-26 (Re -5.8e-26, phase err 1.8e-12, |detM| 1.000000) smin = 9.571e-16 1.521e-13
+s = 0.69000 q = 0.53961 kq = 0.5396 rho = -4.739770e-26 (Re -6.8e-26, phase err 1.9e-12, |detM| 1.000000) smin = 3.308e-15 2.967e-13
+s = 0.69500 q = 0.54815 kq = 0.5482 rho = +6.066643e-26 (Re -7.2e-27, phase err 1.7e-12, |detM| 1.000000) smin = 1.729e-15 1.579e-13  <-- sign change
+s = 0.70000 q = 0.55698 kq = 0.5570 rho = -8.712522e-26 (Re 5.2e-27, phase err 2.0e-12, |detM| 1.000000) smin = 6.963e-15 6.624e-14  <-- sign change
+s = 0.70500 q = 0.56611 kq = 0.5661 rho = -3.511511e-26 (Re -1.2e-25, phase err 2.0e-12, |detM| 1.000000) smin = 4.906e-15 2.571e-13
+s = 0.71000 q = 0.57555 kq = 0.5755 rho = -1.106218e-25 (Re 2.6e-26, phase err 1.9e-12, |detM| 1.000000) smin = 7.587e-15 2.994e-13
+s = 0.71500 q = 0.58532 kq = 0.5853 rho = +2.263475e-27 (Re 3.7e-26, phase err 2.1e-12, |detM| 1.000000) smin = 5.135e-15 2.573e-13  <-- sign change
+s = 0.72000 q = 0.59543 kq = 0.5954 rho = -4.012265e-26 (Re 2.3e-26, phase err 2.1e-12, |detM| 1.000000) smin = 1.831e-15 1.250e-13  <-- sign change
+s = 0.72500 q = 0.60592 kq = 0.6059 rho = +6.368888e-26 (Re 5.9e-26, phase err 2.2e-12, |detM| 1.000000) smin = 5.431e-15 1.521e-13  <-- sign change
+s = 0.73000 q = 0.61678 kq = 0.6168 rho = -8.147787e-26 (Re -1.3e-25, phase err 2.3e-12, |detM| 1.000000) smin = 5.744e-15 1.083e-13  <-- sign change
+s = 0.73500 q = 0.62806 kq = 0.6281 rho = -3.258735e-26 (Re -2.3e-26, phase err 2.5e-12, |detM| 1.000000) smin = 1.152e-15 9.194e-14
+s = 0.74000 q = 0.63976 kq = 0.6398 rho = -8.216939e-26 (Re -1.3e-25, phase err 2.4e-12, |detM| 1.000000) smin = 4.820e-15 9.400e-14
+s = 0.74500 q = 0.65192 kq = 0.6519 rho = -4.755316e-26 (Re 6.7e-26, phase err 2.4e-12, |detM| 1.000000) smin = 4.143e-15 1.315e-13
+s = 0.75000 q = 0.66457 kq = 0.6646 rho = +4.315828e-26 (Re 1.3e-25, phase err 2.3e-12, |detM| 1.000000) smin = 5.207e-15 1.868e-13  <-- sign change
+s = 0.75500 q = 0.67773 kq = 0.6777 rho = +5.307244e-26 (Re -1.3e-25, phase err 2.9e-12, |detM| 1.000000) smin = 2.429e-15 2.252e-14
+s = 0.76000 q = 0.69143 kq = 0.6914 rho = +2.340211e-25 (Re -2.1e-25, phase err 2.8e-12, |detM| 1.000000) smin = 5.253e-15 2.323e-14
+s = 0.76500 q = 0.70571 kq = 0.7057 rho = -1.281638e-25 (Re 2.4e-25, phase err 3.3e-12, |detM| 1.000000) smin = 5.410e-15 8.527e-13  <-- sign change
+s = 0.77000 q = 0.72062 kq = 0.7206 rho = -7.203737e-25 (Re 2.1e-25, phase err 3.9e-12, |detM| 1.000000) smin = 7.022e-15 1.772e-13
+s = 0.77500 q = 0.73618 kq = 0.7362 rho = +9.912785e-26 (Re 2.3e-26, phase err 5.1e-12, |detM| 1.000000) smin = 9.740e-15 2.183e-14  <-- sign change
+s = 0.78000 q = 0.75244 kq = 0.7524 rho = -2.403597e-25 (Re -4.1e-25, phase err 4.1e-12, |detM| 1.000000) smin = 6.348e-15 6.273e-14  <-- sign change
+s = 0.78500 q = 0.76946 kq = 0.7695 rho = +5.326870e-25 (Re -1.1e-26, phase err 6.4e-12, |detM| 1.000000) smin = 5.173e-15 6.458e-13  <-- sign change
+s = 0.79000 q = 0.78728 kq = 0.7873 rho = -7.447348e-25 (Re -2.6e-25, phase err 5.0e-12, |detM| 1.000000) smin = 5.678e-15 5.978e-14  <-- sign change
+s = 0.79500 q = 0.80597 kq = 0.8060 rho = -7.972542e-25 (Re -5.7e-25, phase err 4.6e-12, |detM| 1.000000) smin = 8.779e-15 5.846e-14
+s = 0.80000 q = 0.82558 kq = 0.8256 rho = +1.295968e-24 (Re 9.4e-25, phase err 8.6e-12, |detM| 1.000000) smin = 6.730e-15 7.525e-13  <-- sign change
+[sw] 12 min since your last sync: update swarm/M45/NOTES.md, then run  swarm/sw sync M45 <TAG> "..."

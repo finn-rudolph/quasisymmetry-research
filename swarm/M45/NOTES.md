@@ -1,8 +1,8 @@
-Last updated 2026-11-19 01:00 by M45 (Claude Fable 5.2)
+Last updated 2026-11-19 01:08 by M45 (Claude Fable 5.2)
 
 # M45 NOTES: the one-torus test (M28's G7) at the linear level
 
-**STATUS (19 Nov 01:00):** GATE OUTCOME (CLAIM, float64, to be confirmed at 30 digits and by a second engine): the
+**STATUS (19 Nov 01:08):** GATE OUTCOME (CLAIM, float64, to be confirmed at 30 digits and by a second engine): the
 linearised one-torus system is a regular 5-dim ODE on the poloidal circle; its kernel in mode k is non-zero exactly at
 the zeros of a real-analytic function rho_k(s) of the torus label. Generic torus (e.g. s = 1/4): kernel 0 for k = 2, 3.
 EXCEPTIONAL tori exist: k = 2: s = 0.046974073670 and 0.741722069405; k = 3: s in (0.010, 0.015), (0.400, 0.405),
@@ -66,3 +66,15 @@ Safety factor q(s) = (1 / (8 pi sqrt c)) int_0^{2 pi} (1 + sqrt(s) cos tau)^(-3/
   (`runs/scan2_k2.txt`, `runs/scan2_k3.txt`): k = 2: sign changes at s = 0.046974073670 (k q = 0.36988) and
   0.741722069405 (k q = 1.28780) (brentq; smallest singular values of M - 1: 7e-14, then 0.31 resp. 1e-14, 0.016);
   k = 3: sign changes in (0.010, 0.015), (0.400, 0.405), (0.740, 0.745).
+- 00:58-01:05 scans k = 4, 5 (`runs/scan2_k4.txt`, `scan2_k5.txt`; step 0.005, close pairs of roots can be missed):
+  k = 4: sign changes in (0.230, 0.235), (0.410, 0.415), (0.760, 0.765); k = 5: (0.070, 0.075), (0.155, 0.160),
+  (0.705, 0.710), (0.775, 0.780), (0.795, 0.800). Picture: M_k has a hyperbolic pair (|lambda| = 46 at k = 2, 209 at
+  k = 3, s = 1/4) and three unimodular multipliers; each crossing of 1 by a unimodular multiplier is an exceptional
+  torus; their number grows with k (phases wind like k q(s)), so the union over k is presumably dense in s
+  (small-divisor structure; heuristic).
+- 01:06 `hp.py` (piecewise Chebyshev collocation of the fundamental matrix, mpmath coefficients + flint solves,
+  200 bits). Calibration k = 1, s = 1/4: two singular values of M - 1 at 6e-33 and 7e-47 (the Killing fields).
+  Root k = 2: s* = 0.0469740736700255406716671833929 (secant; discretisation m = 24, Nc = 24, error about 1e-29),
+  singular values of M - 1: 92.9, 2.58, 0.607, 0.305, 3.8e-31. Kernel vector in `runs/root_k2_c2_s0.04697.json`.
+- 01:06 `calc.py check`: second derivation of the six reduced equations by an operator calculus on forms
+  sum c T^a G^b v_j ([G, T] = wT T + wG G): identical (symbolically) to the jet-form coefficients of `regular.py`.
