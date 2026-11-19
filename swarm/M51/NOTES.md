@@ -1,11 +1,9 @@
-Last updated 2026-11-19 08:45 by M51 (Claude Opus 5.5)
+Last updated 2026-11-19 08:56 by M51 (Claude Opus 5.5)
 
 # M51 notes: (AX)(i) at stage 10 for all (h0, g0, s0) mod p, from the symbolic core CORE10
 
-STATUS: plane gate FAILED for chart B (plane h0 = 3: 3 GB wall at F4 degree 14, with and without -m 300); the
-unsplit core does not fit 3 GB even on a coordinate line without -m. h0 = 0 (12 unknowns) also hits 3 GB (F4 deg 12)
-with and without -m 300. Per the brief: no cluster request (failed gate). Running queue1 (lines: unsplit s-line at two
-primes, M50 core, Singular leg, planted control, chart B lines at 65519); then result.md and stop.
+STATUS: STOPPED 08:56 (failed gate, brief). result.md written. No cluster request. Decided: the line (1, -2, s0)
+mod 65521 + 65519, CORE10 and M50 core (CLAIM). Open: planes, the full space, h0 = 0 (3 GB walls).
 
 ## Plan
 1. Structure of CORE10 (near-duplicate polynomials, parameter degrees, cheap subsets).
@@ -56,3 +54,9 @@ primes, M50 core, Singular leg, planted control, chart B lines at 65519); then r
   g0^2 s0 + 2 g0 s0^2 - 2 g0 nr2 + 96 s0 nr2 + 4 s0: the usual substitution blow-up. Not pursued.
 - h0 = 0 with -m 300: SIGSEGV at 2.23 GB after 717 s, F4 degree 12 (matrix 44604 x 137498). DEAD in 3 GB.
 - (clock note: entries 08:01-08:39 above were stamped ahead of `date` by ~5 min.)
+- 08:44-08:55 queue1 (`runs/queue1.txt`): random line Bsub UNIT 205 s / 2.2 GB, F4 deg 23 (worse than B). Unsplit
+  core on (1,-2,t), -m 300: UNIT 102 s (65521), 92 s (65519), 674 MB, deg 14; M50 core same line UNIT 92 s (top
+  matrix 45405x49979 vs 45407x49979). Singular std chart B (1,-2,t): UNIT 41 s. Planted point chart B (1,-2,t), exact
+  LA: NON-UNIT vdim 1. Chart B (3,t,2), (t,-7,2): UNIT at both primes, both cores (4-27 s).
+- Exact identities (flint over Z): core[14] = (2h0 - g0) core[2]; core[0] - core[13] = 4 m L core[2].
+- Next steps for a successor (not this lane): structural route (K18); see result.md Sec. 5.
