@@ -1,6 +1,6 @@
 """M52: charts of the (AX)(ii-a) first-target core (nr2 promoted, split on L), mod p.
 
-Last updated 2026-11-19 10:21 by M52 (Claude Opus 5.5)
+Last updated 2026-11-19 11:11 by M52 (Claude Opus 5.5)
 
 Input: the symbolic stage-L core over Q built by swarm/M52/core.py (restricted pivot order: guards g0, h0, 8h0 + g0),
        stored in swarm/M52/work/core_iia_L10_nr2_top_allow.json.
@@ -49,6 +49,7 @@ ap.add_argument('--at', default='')            # specialise the finished chart a
 ap.add_argument('--zfirst', type=int, default=0)  # 1: the inverse variable zt first (for msolve -e: eliminate zt and the jets)
 ap.add_argument('--singular', type=int, default=0)  # 1: also write <tag>.sing for Singular std, from the flint polynomials (NOT through qslib; K40)
 ap.add_argument('--keepvars', default='')   # unknowns NOT to eliminate in step 3 (e.g. a5v)
+ap.add_argument('--n17', default='drop', choices=['drop', 'zero', 'zeronob', 'inv'])  # a6v row c17: drop (necessary subsystem), zero (add N17 and c17|a6v=0), inv (invert N17: dropping c17 is then exact)
 ap.add_argument('--ratio', type=int, default=0)   # 1: s1v -> nr2*s1v, nr3 -> nr2*nr3 (X37's ratio; invertible on nr2 != 0)
 ap.add_argument('--core_keep', default='')     # use only these core polynomials (indices into the stage-10 core; 0-11 = stage 9)
 A = ap.parse_args()
@@ -168,6 +169,22 @@ def subst(ps, f, i, cpiv, us):
 
 
 polys = dedupe(polys)
+N17 = None
+if A.n17 != 'drop':
+    i6 = idx['a6v']
+    row = [(l, f) for l, f in polys if f.degrees()[i6] > 0]
+    assert len(row) == 1 and row[0][1].degrees()[i6] == 1, 'a6v row not unique/linear'
+    l17, f17 = row[0]
+    al = f17.derivative(i6)
+    be = f17 - al * gens[i6]
+    co, fac = al.factor()
+    nonu = [q for q, e in fac if not unit_part(q, units)]
+    assert len(nonu) == 1, [str(q) for q in nonu]
+    N17 = nonu[0]
+    if A.n17 == 'zero':
+        polys = [(l, f) for l, f in polys if l != l17] + [('N17', N17), ('b17', strip(be, units))]
+    elif A.n17 == 'zeronob':          # the dropped-c17 chart restricted to N17 = 0 (candidates there, c17 ignored)
+        polys = [(l, f) for l, f in polys if l != l17] + [('N17', N17)]
 jet = [n for n in names if n not in ('h0', 'g0', 'nr2') and n not in fix]
 dropped = []
 if not A.nodrop1:
@@ -205,7 +222,9 @@ while True:
 target = gen['nr2']
 for g in guards:
     target = target * g
-res = dict(spec=A.spec, chart=A.chart, p=p, stage=A.stage, dropped=dropped, eliminated=elim)
+if A.n17 == 'inv':
+    target = target * N17
+res = dict(spec=A.spec, chart=A.chart, p=p, stage=A.stage, dropped=dropped, eliminated=elim, n17=A.n17, N17=str(N17)[:300] if N17 is not None else None)
 if A.chart != 'N':
     ia, isv = idx['a3v'], idx['s1v']
     pick = None

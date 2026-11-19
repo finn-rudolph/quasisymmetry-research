@@ -1,4 +1,4 @@
-Last updated 2026-11-19 11:10 by M52 (Claude Opus 5.5)
+Last updated 2026-11-19 11:13 by M52 (Claude Opus 5.5)
 
 # M52 notes: (AX)(ii-a) first target, all (h0, g0), split symbolic core
 
@@ -182,6 +182,11 @@ chart AN, afterok B; 65521; out/M52/IIA10_65521_{B,AN}; submitted 10:20). Local:
 - c17's a6v-coefficient = -94371840 g0^4 (8h0+g0)^5 h0^7 N17 with N17 = 96h0^2 nr2 + 2h0 g0 nr2 - 4h0 s1v - g0 s1v
   - 16nr2^2 - ... NOT a unit: dropping c17 gives a necessary subsystem (a [1] is sound; a non-unit may be spurious
   on N17 = 0). The a4v, a5v pivots (c2, c12) are units: const nr2 g0^a h0^b (8h0+g0)^c. README updated.
+- chart.py --n17 zero|zeronob|inv. On h0 = 1 (ratio) N17 = (g0 + 4) s1v - 2g0 + 16nr2 - 94. Chart AN with N17 = 0 and
+  c17's a6v-free part b17 (exact on N17 = 0): [1] in 14 s; chart AN with N17 = 0 and c17 simply dropped: [1] in 14 s
+  (`runs/lANr_h1_n17z*.txt`). So on h0 = 1 the dropped-c17 chart AN has no solution on N17 = 0: it is EQUIVALENT to
+  the exact system there, and a (sound, -l 2) non-unit of the line target would be genuine stage-10 jets.
+- 11:13 full chart AN on h0 = 1, one thread, -m 100, 3300 s (`runs/lANr_h1_all_t1m100.txt`).
 
 - REDUCTION CHECK (`core_check.py`, `runs/core_check.txt`): the Q-core reduced mod p is a consequence of the raw
   conditions mod p only if no content divided out by prim() and no pivot constant is divisible by p. In all 488

@@ -1,0 +1,6 @@
+== target swarm/M52/work/lANr_h1_n17znb.ms: sha256 681f3ecceaa3af80, 704072 bytes
+   input: 7 variables, characteristic 65521, 25 polynomials; lint OK
+   cmd: msolve -f swarm/M52/work/lANr_h1_n17znb.ms -o swarm/M52/work/lANr_h1_n17znb.ms.out -t 4 -g 2 -m 300 -l 44 -v 2
+   rc=0 seconds=14.1 maxrss_kb=202732 timed_out=0 timeout=900s omp_num_threads=4 rlimit_as=3221225472
+   answer: UNIT (1 elements, mode g2)
+   head: [1]:
