@@ -1,4 +1,4 @@
-# Last updated 2026-11-18 22:13 by X37
+# Last updated 2026-11-18 22:23 by X37
 """Build or verify a rational Nullstellensatz certificate on the diagonal second chart."""
 import argparse
 import contextlib
@@ -86,6 +86,7 @@ if __name__ == "__main__":
     ap.add_argument("--h-only", action="store_true")
     ap.add_argument("--name", required=True)
     ap.add_argument("--verify", action="store_true")
+    ap.add_argument("--check-only",action="store_true",help="verify the regenerated identity without archiving it")
     ap.add_argument("--seconds", type=int, default=100)
     ap.add_argument("--omit-vars", nargs="*", default=[])
     a = ap.parse_args()
@@ -145,6 +146,9 @@ print("X37_END");quit;
         terms.setdefault(labels[int(k)-1],[]).append([list(map(int,exps.split(","))),c])
     cert = dict(level=a.level,free_nr3=a.free_nr3,parity=a.parity,h_only=a.h_only,variables=ctx.names(),multipliers=terms)
     check(ctx,rows,cert)
+    if a.check_only:
+        print("Regenerated on demand; the smaller stage-9 certificate is archived.")
+        raise SystemExit
     encoded = pack(cert)
     if len(encoded)<=1900000:
         store.write_bytes(encoded)

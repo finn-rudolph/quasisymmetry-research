@@ -1,0 +1,9 @@
+{"input": "g6_s11_chart_h.ms", "timeout": 180, "seconds": 180.071, "peak_kib": 561344, "returncode": -9, "status": "no answer", "reason": "timeout after 180 s (killed)", "variables": [], "address_space_bytes": [3221225472, 3221225472]}
+Last solver lines:   9     147    3621    3913 x 7183       38.43%       21 new     126 zero         1.28 | 3.38         
+  9      70    3550    3814 x 7150       38.49%       10 new      60 zero         0.86 | 1.88         
+  9      21    3525    3751 x 7129       38.53%        3 new      18 zero         0.58 | 0.86         
+  9       7    3517    3734 x 7123       38.52%        1 new       6 zero         0.50 | 0.58         
+  9       7    3511    3733 x 7122       38.53%        1 new       6 zero         0.50 | 0.59         
+ 10    2000    3510   10016 x 11411      26.06%        0 new    2000 zero        15.08 | 55.81        
+ 10    1158    1510   15522 x 17752      16.85%        0 new    1165 zero        16.16 | 57.67        
+ 11     175     352

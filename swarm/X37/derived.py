@@ -1,4 +1,4 @@
-# Last updated 2026-11-18 22:17 by X37
+# Last updated 2026-11-18 22:23 by X37
 """Construct matched controls from an existing strictly parsed input."""
 import argparse
 import json
@@ -21,7 +21,7 @@ rows = [ctx.from_dict(f) for f in source.polys]
 if args.kind == "r2s1":
     assert args.input.stem.startswith("g6_m27_") and args.input.stem.endswith("_L10_s1v")
     i = source.variables.index("tt")
-    assert rows[-1].derivative(i) == gens["s1v"] and rows[-1].subs({i:0}) == ctx.constant(-1)
+    assert rows[-1].derivative(i) == gens["s1v"] and rows[-1].subs({i:0}) == ctx.constant(p-1)
     info = write_input(args.output,rows[:-1]+[gens["nr2"],rows[-1]],p,source.variables)
 elif args.kind == "match":
     assert args.input.stem == "g6_chart_h" and p == 65521
@@ -36,7 +36,7 @@ elif args.kind in ("fullsat", "joinrab"):
     guard_eq, target_eq = rows[-2:]
     ig, it = source.variables.index("gd"), source.variables.index("tt")
     assert guard_eq.degrees()[ig] == target_eq.degrees()[it] == 1
-    assert guard_eq.subs({ig:0}) == target_eq.subs({it:0}) == ctx.constant(-1)
+    assert guard_eq.subs({ig:0}) == target_eq.subs({it:0}) == ctx.constant(p-1)
     assert all(f.degrees()[ig] == f.degrees()[it] == 0 for f in rows[:-2])
     assert guard_eq.degrees()[it] == target_eq.degrees()[ig] == 0
     product = guard_eq.derivative(ig)*target_eq.derivative(it)
