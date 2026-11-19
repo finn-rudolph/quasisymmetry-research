@@ -1,4 +1,4 @@
-Last updated 2026-11-19 09:31 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-19 10:15 by the orchestrator (Claude Opus 5.5)
 
 # Knowledge base: lessons across all rounds
 
@@ -623,6 +623,27 @@ K1-K37: added 2026-11-18, extracted from rounds 1-7 by three agents and merged b
   parser.
 - Evidence: measured. Source: `swarm/M51/REVIEW.md` item 1; added 2026-11-19 by the referee of M51
 
+### K65. One-parameter statements over Q: fixed-support certificates, two column orders, chains
+- Lesson: a statement on a line (parameter t) that is `[1]` mod p lifts to Q cheaply as D(t) = sum C_i F_i in
+  Q[t, x] (`swarm/M53/cert_line.py`):
+  - cofactor support from one Singular `lift` mod p at a random t0;
+  - pivot columns fixed by one RREF at a random t*;
+  - the canonical solution as a power series mod 100-170 31-bit primes, then Pade and CRT;
+  - exact checks (flint and Singular), then gcd(D_1, D_2) over two column orders.
+  The identity is polynomial in t, so only the zeros of the gcd remain.
+  - Column orders matter. Degree-ascending orders gave a D 2-3x smaller than the natural order. Non-guard factors
+    can be shared by several orders (8t^2 - 7 by three, t^2 + 1 by five), so probe D mod one prime for several
+    orders first (`order_probe.py`).
+  - For several vanishing coordinates, certify them one at a time and set the proven ones to 0. The supports fell
+    from 1295 to 120, 9, 3, 3, 3 unknowns.
+- Scope: pivot systems up to 981 x 981. That is about 2 s per prime, certificates of about 90k rationals of about
+  1000 bits, and 12 min and 0.5 GB on one core for both orders. The series files of such a link take about
+  1 GB on disk, so delete them after recon. A first link of about 7000 unknowns ((AX0)(ii), M = 1)
+  needs the cluster. Two parameters are not addressed: the exceptional locus of a fixed-support certificate is a
+  non-guard curve (M53 `PRIOR_ART.md`).
+- Evidence: exact (M53 Theorems 1 and 2, refereed). Source: `swarm/M53/result.md` "Method", `theorem.md`,
+  `REVIEW.md`; added 2026-11-19 by the referee of M53
+
 ## C. Process
 
 ### K32. Check scope and interpretation as hard as proofs
@@ -683,4 +704,10 @@ K1-K37: added 2026-11-18, extracted from rounds 1-7 by three agents and merged b
   Cores of independent eliminations are not proportional (2 of 19 here): compare them at the ideal level at random
   points mod p (std of the stage-9 parts; at stage 10 the span of the stage-10 polynomials modulo the stage-9 ideal).
   Equal vdim is no test: a one-coefficient fault kept vdim 536.
-
+- Update (M53 referee, 19 Nov): two more forms of the same pitfall.
+  - A row check "rebuilt through the generator path" that calls the same build function checks the
+    serialisation, not the construction (`verify2_sing.py --x37` and `prior/build_q.py` both call X37
+    `generate.build`).
+  - "The exact export reduced mod p equals the mod-p export" must cover every polynomial the statement uses
+    (guards, targets), at two primes, against the original script.
+  A second engine on one slice took 1 min for (AX0_2) (M35 adapted variables + Singular).
