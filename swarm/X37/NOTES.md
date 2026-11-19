@@ -1,4 +1,4 @@
-Last updated 2026-11-18 22:14 by X37
+Last updated 2026-11-18 22:17 by X37
 
 # X37 work log
 
@@ -17,3 +17,4 @@ Active. Stage-10 (AX)(ii-a), s0 = 0, k0 = 1, nr2 != 0. M41 had no bulletin entry
 - Inverting h as well as nr2 on g=6 reduces the solver to eight variables. At 180 s this form and its normal-coordinate rescaling (all nonsymmetric coefficients divided by nr2) reached degree 12 at 678 and 638 MiB respectively. M27 reached degree 13 at 1,210 MiB. A control retaining exactly M27's guard polynomials and two inverse variables is running.
 - The diagonal second chart with nr3 also zero gave an exact rational identity already checked by FLINT (13 nonzero multipliers, 667 terms from Singular); the first serialization exceeded 1.9 MB. Parity reduction, stage-pure level 9, and the stronger case with nr3 free are next. No assertion that nr2 or nr3 vanishes over Q.
 - NEW exact conditional statement already at stage 9 over Q: on g=-8h !=0, s0=0, r2=r3=0 implies y2=0. Four small parity-reduced raw equations and three necessary univariate resultants, degrees 31,33,51, gcd degrees 31,8,0; entire computation 0.42 s. Full reasoning in conditional_proof.md, source resultants.py. This improves the raw stage-10 lift. M27's independent stage-9 checks and a second rational resultant checker are in progress. The rational lift with r3 free did not finish its 110 s probe.
+- NEW two-prime diagonal shortcut at stage 10. After nr2 alone is appended, M27's ni2-inverted system is already [1] in 37.617 s at 65521 and 43.636 s at 32009 (about 1.40 GiB). The free nr3 target never needs to be decided independently for (ii-a) on this line. M27's stage-9 independent engine with nr2 and nr3 appended returns [1] in 0.059/0.056 s at the two primes, confirming the scope of the new rational result. See check_diagonal.sh and runs/diag_s*_probe.txt.
