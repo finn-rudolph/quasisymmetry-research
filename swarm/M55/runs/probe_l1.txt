@@ -20,3 +20,6 @@ Traceback (most recent call last):
     assert den.degree() >= 0 and num.degree() + den.degree() + margin <= N, \
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: reconstruction not certain: deg num 1505, deg den 1494, N 3000
+[   85.8s] struct: order degasc_rev, 7131 unknowns, 6467 equations, rank 5460, square system 5460 x 5460, t-degree of entries <= 18
+[  210.0s] series: prime 1 (2147483629), t0 = 2023469536, 3000 coefficients, n = 5460, nnz(B) = 3764592
+L1_degasc_rev_2147483629.npz: P = 2147483629, deg D = 1002 (Pade: deg num 1006, deg den 1002), numerator degree <= 1006, non-zero unknowns 2740 of 5460, non-zero coefficients 1345986; factors of D mod P (deg, mult): [(862, 1), (104, 1), (1, 14), (12, 1), (2, 2), (4, 1), (2, 1)]; low-degree factors: [('x', 14), ('x^2 + 1424167513', 1), ('x^2 + 606588202', 2)] (6.1 s)

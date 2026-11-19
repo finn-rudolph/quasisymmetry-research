@@ -1,0 +1,10 @@
+L1_degasc        P 2147483629 deg D 1001, non-zero unknowns 2819, non-zero coefficients  1384110
+L1_rev           P 2147483629 deg D 1100, non-zero unknowns 3510, non-zero coefficients  1894453
+L1_degasc_rev    P 2147483629 deg D 1002, non-zero unknowns 2740, non-zero coefficients  1345986
+L1_degasc_lex    P 2147483629 deg D  988, non-zero unknowns 2888, non-zero coefficients  1398829
+gcd(L1_degasc, L1_degasc_lex) mod 2147483629: degree 14 OTHER FACTORS [('x', 12), ('x^2 + 606588202', 1)]
+gcd(L1_degasc, L1_degasc_rev) mod 2147483629: degree 21 OTHER FACTORS [('x', 13), ('x^2 + 606588202', 2), ('deg 4', 1)]
+gcd(L1_degasc, L1_rev) mod 2147483629: degree 13 POWER OF t [('x', 13)]
+gcd(L1_degasc_lex, L1_degasc_rev) mod 2147483629: degree 14 OTHER FACTORS [('x', 12), ('x^2 + 606588202', 1)]
+gcd(L1_degasc_lex, L1_rev) mod 2147483629: degree 12 POWER OF t [('x', 12)]
+gcd(L1_degasc_rev, L1_rev) mod 2147483629: degree 14 POWER OF t [('x', 14)]

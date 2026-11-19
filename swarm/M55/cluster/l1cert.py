@@ -1,9 +1,9 @@
-# Last updated 2026-11-19 11:08 by M55 (Claude Opus 5.5)
+# Last updated 2026-11-19 11:28 by M55 (Claude Opus 5.5)
 """M55 cluster driver for the request L1CERT (swarm/M55/cluster/README.md): the first link of the chain for (AX0)(ii)
 at stage 10 (coordinate k3v3, line system swarm/M55/runs/L1_k3v3.json, membership form D(h) k3v3 = sum C_i F_i).
 From the repository root, project Python (python-flint 0.9, numpy, scipy); Singular on PATH for verify2 only.
   python swarm/M55/cluster/l1cert.py pp <order> <task>    array task: primes [12 task, 12 task + 12) of cert_line.PRIMES
-                                                         (series N = L1CERT_N, default 2200, + per-prime
+                                                         (series N = L1CERT_N, default 2400, + per-prime
                                                          reconstruction); restart-safe; 1 core, 3 GB, about 1 h
   python swarm/M55/cluster/l1cert.py recon <order>        CRT + rational reconstruction + check prime; 1 core, 32 GB
   python swarm/M55/cluster/l1cert.py verify <order>       flint identity check + negative control; 1 core, 64 GB
@@ -16,7 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 LANE = os.path.dirname(HERE)
 RUNS = os.path.join(LANE, 'runs')
 OUT = os.environ.get('L1CERT_OUT', os.path.join(LANE, 'work', 'l1cert'))
-N = int(os.environ.get('L1CERT_N', '2200'))
+N = int(os.environ.get('L1CERT_N', '2400'))
 PER_TASK = int(os.environ.get('L1CERT_PER_TASK', '12'))
 SYS = os.path.join(RUNS, 'L1_k3v3.json')
 

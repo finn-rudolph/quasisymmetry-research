@@ -1,0 +1,11 @@
+p = 32003: base equations: exact 47, M34 52: DIFFERENT
+p = 32003: gM: EXACT; guard product: exact h, M34 h: EXACT
+p = 32003: target ay : EXACT (exact 3 terms, M34 3 terms)
+p = 32003: target az : EXACT (exact 1 terms, M34 1 terms)
+p = 32003: target s1 : EXACT (exact 4 terms, M34 4 terms)
+p = 32003: target uy3: EXACT (exact 1 terms, M34 1 terms)
+p = 32003: target uz3: EXACT (exact 5 terms, M34 5 terms)
+p = 32003, h0 = 14824: ['NF34inQ 0'] ['NFQin34 0'] ['DIMQ 5'] ['SIZEQ 8'] targets (exact, M34) in the ideal: ['ay 1 1', 'az 1 1', 's1 1 1', 'uy3 1 1', 'uz3 1 1']  -> IDEALS EQUAL (1.4 s)
+p = 32003, h0 = 28369: ['NF34inQ 0'] ['NFQin34 0'] ['DIMQ 5'] ['SIZEQ 8'] targets (exact, M34) in the ideal: ['ay 1 1', 'az 1 1', 's1 1 1', 'uy3 1 1', 'uz3 1 1']  -> IDEALS EQUAL (1.2 s)
+p = 32003, h0 = 18343: ['NF34inQ 0'] ['NFQin34 0'] ['DIMQ 5'] ['SIZEQ 8'] targets (exact, M34) in the ideal: ['ay 1 1', 'az 1 1', 's1 1 1', 'uy3 1 1', 'uz3 1 1']  -> IDEALS EQUAL (1.2 s)
+RESULT p = 32003: localised ideals (base + T2 gM - 1) EQUAL at 3 random h0, five targets in both; guard product equal

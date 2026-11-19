@@ -1,0 +1,8 @@
+p = 65519: base equations: exact 47, M34 47: SET-EQUAL (up to scalars)
+p = 65519: gM: EXACT; guard product: exact h, M34 h: EXACT
+p = 65519: target ay : EXACT (exact 3 terms, M34 3 terms)
+p = 65519: target az : EXACT (exact 1 terms, M34 1 terms)
+p = 65519: target s1 : EXACT (exact 4 terms, M34 4 terms)
+p = 65519: target uy3: EXACT (exact 1 terms, M34 1 terms)
+p = 65519: target uz3: EXACT (exact 5 terms, M34 5 terms)
+RESULT p = 65519: EXPORT = M34 ORIGINAL (equations as sets up to scalars, gM, guard, five targets)

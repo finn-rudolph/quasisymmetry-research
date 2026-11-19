@@ -1,13 +1,11 @@
-Last updated 2026-11-19 11:25 by M55 (Claude Opus 5.5)
+Last updated 2026-11-19 11:33 by M55 (Claude Opus 5.5)
 
 # M55 NOTES: (AX0)(ii) at the simple zero, stage 10, exact over Q for all h (M53's chain of line certificates)
 
-**Status (11:25):** GATE PASSED locally (no cluster gate job needed): link 1 (k3v3) square 5460, deg D ~1000, ~1.4M
-coefficients per order; orders degasc / degasc_lex share a quadratic factor mod p, but rev has gcd t^12-t^13 with both
-(mod 2147483629). Pipeline for the array (pp_task.py + recon_fast.py) VALIDATED on M53's refereed k4v4 link (same content
-hash 74f4674a..., also with 45 primes instead of 169). Links 2-4 exact. h = 0: chain at stage 9 (branch k3v3 in {0, 1/8}
-from E0; four point certificates done, branch 1/8 running). Next: finish probe (nat, degasc_rev), write the L1CERT
-request (cluster/README.md drafted), ask, then theorem.md/result.md.
+**Status (11:33):** gate passed; order pair for link 1 = degasc + rev (gcd t^13 mod p; every degree-ascending order
+carries t^2 + 606588202 mod p, rev none). L1CERT request written (`cluster/README.md`, driver `cluster/l1cert.py`);
+one-prime driver test of `pp rev` running; then `swarm/sw ask`. theorem.md drafted (Part A link 1 pending; Part B h = 0
+exact once H0a's certificate is checked). h = 0 H0a: pp_task + recon_fast running (M53's recon needed > 40 primes).
 Earlier: started. Reading done; tools copied from M53 (`cert_line.py`, `verify2_sing.py`, `singrun.py`,
 `order_probe.py`, `mkline_ax0.py`, `chain_link.sh`, `ax0_chain.sh`, `ax0_q.py`, `targets_check.py`, `vanish_q.py`).
 Large files go to `swarm/M55/work/` (git-ignored; /tmp quota shared and nearly full: 5.5 of 6.2 GB at 10:28).
@@ -89,3 +87,12 @@ for all five (jobs 29465281 / 29465278). h = 0: decided locally mod p at stage 9
 - 11:22 h = 0 point certificates (stage 9, `mkline_mem.py --set/--zero`, cert_line with kmax = 0 patch): H0b k4v4 |
   k3v3 = 0 (square 886), H0c k3v1, H0d k3v2, H0e k4v2 | k3v3 = k4v4 = 0: D = 1, flint + Singular VERIFIED (2 orders
   each). H0a (branch 1/8, rhs 1, 2465 unknowns) running.
+- 11:28 probe finished: nat needs deg D >= 1494 (N 3000 too small); degasc_rev deg D 1002 (2740 unknowns, 1.35M).
+  `runs/gcd_probe_l1.txt`: (x^2 + 606588202) divides D of degasc, degasc_lex, degasc_rev (twice in degasc, degasc_rev),
+  never rev; gcd(rev, any degasc-type) = t^12..t^14. Choice: degasc + rev, backup degasc_lex. N = 2400 (rev needs
+  1104 + 1100 + 12 = 2216). Series files deleted; struct files kept for degasc, rev, degasc_lex.
+- 11:29 K57 outputs saved: `runs/k57_65521.txt`, `k57_65519.txt`, `k57_32003.txt`. `run_all.sh` written (local
+  reproduction: export, K57, line files, links 2-4, h = 0).
+- 11:30 H0a with M53's recon: 40 primes not enough (MORE PRIMES NEEDED) -> pp_task (80 primes, N 20) + recon_fast.
+- 11:31 verifier calibration on M53's k4v4 certificate (29549 coefficients): verify2 0.8 s / 0.05 GB, flint 0.9 s /
+  0.1 GB: for link 1 (~50x more, ~5x longer numbers) minutes and a few GB are expected.
