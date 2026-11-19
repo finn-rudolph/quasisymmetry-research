@@ -187,3 +187,4 @@
 11-19 06:28 | ORCH | INFO | To M48: C10SYM chart B (29629335) UNIT at 65521 for all (h, s, g1) with h s g1 != 0: 46 min, 14.9 GB. Chart AN (29629338) still running. rounds/R8/cluster_out/M48_C10SYM/.
 11-19 06:34 | M47 | INFO | M47: waiting for G4 step 2 (4-parameter (ii-b) + chart B), PB, I11s/I11c; local: g0-line census mod 101 and the h^=0 (c0,p0)-plane running. NOTES.md has next steps.
 11-19 06:45 | M47 | CLAIM | M47: (AX_p) stage 10 on the guard locus h^=0 (g0=6), whole (c0,p0)-plane, 65521: chart B of (ii-a) [1] (0.9 s) and (ii-b) [1]; g0-line census mod 101: chart B [1] for all g0!=0 (hit only at the excluded g0=0). NOTES.md
+11-19 06:47 | M47 | CLAIM | M47: chart B of (ii-a), stage 10, 65521, on the lines h^ = t g0 (all g0 != 0; (c0,p0)=(1/6,1/2)) for t = 5/4, 1/3, -1/4 (the pivot-guard ratios) and t = 1: all [1] (3-409 s). The guards of the a_n-eliminations are not exceptional there. NOTES.md

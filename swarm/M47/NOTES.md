@@ -1,4 +1,4 @@
-Last updated 2026-11-19 06:45 by M47 (Claude Opus 5.5)
+Last updated 2026-11-19 06:47 by M47 (Claude Opus 5.5)
 
 # M47 notes: (AX_p) with symbolic parameters ((ii-b) and chart B of (ii-a) at stage 10)
 
@@ -117,7 +117,8 @@ hh-dependent pivots make the pressure line hard; the (c0, p0)-plane (tails prese
 - g0-line census mod 101 (hh, c0, p0) = (13/12, 1/6, 1/2), stage 10: chart B `[1]` at all g0 != 0; the one hit is
   g0 = 0 (excluded by W != 0; positive control).
 - Ratio lines hh = t g0 inside the (hh, g0)-plane export (g0 a unit; all pivots monomials): t = 5/4: chart B `[1]`
-  3.1 s (6 polys / 4 unknowns); t = 1/3, -1/4, 1 running.
+  3.1 s (6 polys / 4 unknowns); t = 1/3: `[1]` 409 s / 1.7 GB; t = -1/4: `[1]` 71 s; t = 1: `[1]` 71 s (degree 16).
+  So the non-structural ratios 5/4, 1/3, -1/4 are NOT exceptional on this (c0, p0); the t-direction is the hard one.
 - PB registered (cluster msolve on the hh-line and (hh, g0)-plane chart-B inputs, `cluster/inputs/`); G4G (guard
   loci after G4) written in cluster/README.md, not registered.
 
