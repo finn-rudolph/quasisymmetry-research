@@ -66,8 +66,11 @@ def binom_tab(n, p=P):
 class Engine:
     def __init__(self, T=T, p=P, cache=None):
         self.T, self.p = T, p
-        cache = cache or os.path.join(RUNS, 'core10_compact.pkl.out')
-        F = pickle.load(open(cache, 'rb'))['stage10']
+        if cache is None:
+            import m46lib                               # builds runs/core10_compact.pkl.out from the cluster file if absent
+            F = m46lib.load_core('stage10')
+        else:
+            F = pickle.load(open(cache, 'rb'))['stage10']
         assert len(F) == 19
         self.M5 = monos(5, T)                      # (sig, y1, y2, y3, y4)
         self.i5 = {m: i for i, m in enumerate(self.M5)}
