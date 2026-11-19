@@ -120,3 +120,8 @@ CEN2 (special lines), CEN3 (h0 = 0 over F_p-bar), CEN4 (stage-9 control on h0 = 
   pivots in u as guards): stage 9 becomes 27 conditions in 13 unknowns + u (as the sub-core, but the eliminant in u
   has half the degree). Running locally at p = 101 (msolve -P 1).
 - (ii-a) F_53^2 complete (2756 points): no hit. 59 running; (i) F_31^3 at ~2/3.
+- 02:35 even chart, stage 9, h0 = 0, p = 101, target nr2, msolve -P 1: NO ANSWER in 1500 s, but memory flat at
+  1.25-1.28 GB from minute 17 on (the t-chart died at 2.8 GB after 7.6 min): rerun with an 11000 s timeout (running,
+  `runs/iia/even_h0.json` gets the record).
+- 03:05 CEN5 OUT: (i) stage 10 over all of F_P^3 at 67, 71, 73 (1 018 184 points): no hit, no NOANS. Local (i) F_31^3
+  (27900 points): no hit (file gzipped). (i) now clean at 11 primes, (ii-a) at 24 (with 53).

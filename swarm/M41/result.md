@@ -1,4 +1,4 @@
-Last updated 2026-11-19 01:00 by M41 (Claude Opus 5.5)
+Last updated 2026-11-19 03:08 by M41 (Claude Opus 5.5)
 
 # M41 result: where can (AX)(i) and (ii-a) fail at stage 10? A census over F_p with positive controls
 
@@ -10,8 +10,8 @@ never a proof: it sees only F_p-rational parameter points.
 
 - E_10 (parameters off g0 = 0, and s0 = 0 for (i), over which a stage-10 jet with nr2 or ni2 not in the radical
   ((ii-a)), resp. any stage-10 jet ((i)), exists) has NO F_p-rational point at any prime tested:
-  (ii-a) over all of F_p^2 at the 23 primes 37, 41, 43, 47, 67-157 (248 116 points; 53-61 running locally);
-  (i) over all of F_p^3 at the 7 primes 37-61 (850 244 points; 31 running locally; 67-73 requested). CLAIM.
+  (ii-a) over all of F_p^2 at the 24 primes 37, 41, 43, 47, 53, 67-157 (250 872 points; 59, 61 running locally);
+  (i) over all of F_p^3 at the 11 primes 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73 (1 896 328 points). CLAIM.
 - The census finds finite exceptional sets of the K7 kind where they have F_p-points: on the (ii-b) control it hit
   exactly the F_p-roots of the known degree-248 eliminant, at 39 % of 143 primes (mean 0.98 hits per prime: one
   Galois orbit); over all of F_113^2 it hit exactly the two points of that set and nothing else.
@@ -19,8 +19,8 @@ never a proof: it sees only F_p-rational parameter points.
   jet each, confirmed by Singular), and all four points are unit at stage 10: the K7 pattern, seen by the census.
 - Reading: E_10 has no component of positive dimension (a curve of E_10(ii-a) or a surface / curve of E_10(i) would
   give about p (p^2) hits per prime), and no finite part with a "typical" Galois action: a single orbit that behaves
-  like the control is missed at all 23 primes of (ii-a) with probability about 0.6^23 = 1e-5, at the 7 primes of
-  (i) with about 0.6^7 = 3 %. Not excluded: orbits whose Galois group has few elements with a fixed point (e.g. a
+  like the control is missed at all 24 primes of (ii-a) with probability about 0.6^24 = 5e-6, at the 11 primes of
+  (i) with about 0.6^11 = 0.4 %. Not excluded: orbits whose Galois group has few elements with a fixed point (e.g. a
   regular action on n points: detection 1/n per prime), and points defined only over extensions at all tested primes.
   The guard line h0 = 0 of (ii-a) is being decided over F_p-bar (CEN3, pending).
 
@@ -53,11 +53,11 @@ gives the generic degree (338 resp. 536) at the sampled points; 37 and 43 at 60-
 
 ## 4. Results (stage 10)
 
-(ii-a), all of F_p^2 (p (p - 1) points; 0 hits, 0 NOANS, 0 errors at every prime): local 37, 41, 43, 47
+(ii-a), all of F_p^2 (p (p - 1) points; 0 hits, 0 NOANS, 0 errors at every prime): local 37, 41, 43, 47, 53
 (`runs/iia/iia_p*_L10.*.txt`); cluster CEN1 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127, 131, 137, 139,
-149, 151, 157 (`rounds/R8/cluster_out/M41_CEN1_summary.txt`). Running locally: 53, 59, 61.
-(i), all of F_p^3 (p (p - 1)^2 points; 0 hits, 0 NOANS, 0 errors): cluster CEN1 37, 41, 43, 47, 53, 59, 61. Running
-locally: 31 (h0 = 0 plane done, no hit).
+149, 151, 157 (`rounds/R8/cluster_out/M41_CEN1_summary.txt`). Running locally: 59, 61.
+(i), all of F_p^3 (p (p - 1)^2 points; 0 hits, 0 NOANS, 0 errors): local 31 (`runs/i/i_p31_L10.0-of-1.txt.gz`);
+cluster CEN1 37, 41, 43, 47, 53, 59, 61 and CEN5 67, 71, 73 (`rounds/R8/cluster_out/M41_CEN{1,5}_summary.txt`).
 
 ## 5. What failed (DEAD, with scope)
 
@@ -75,7 +75,6 @@ locally: 31 (h0 = 0 plane done, no hit).
 - CEN3: (ii-a) on h0 = 0 over F_p-bar at 65521 and 32003: stage-9 eliminant in g0 (msolve -P 1), then stage 10 with it
   appended (unit = E_10 does not meet h0 = 0), second engine `axis_line_test.py`.
 - CEN4: (ii-a) stage-9 census on h0 = 0 at the 16 primes 211-283 (in-system control; compare with CEN2).
-- CEN5: (i) stage 10 over F_p^3 at 67, 71, 73.
 
 ## 7. Open ends
 
