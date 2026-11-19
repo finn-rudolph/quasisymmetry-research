@@ -32,12 +32,12 @@ and the promising directions: `rounds/R8/LANES.md`. Results: `rounds/R8/STATUS.m
 
 ## Cluster jobs and what to do when they answer (outcomes in `rounds/R8/JOBS.md`)
 
-- M55 L1CERT ((AX0)(ii) link 1): the recon loop was the problem (full X*L recompute per new denominator: degasc 4 h
-  timeout, rev > 150 GB); rewritten per entry (6d753af, M53's certificate reproduced). Resubmitted 19 Nov 18:45: recon
-  degasc 29699466, rev 29699467 (64G, 4 h) -> verify / verify2 degasc 29699468 / 29699469, rev 29699470 / 29699471
-  (64G, 8 h) -> gcd 29699472. Outputs on the cluster in ~/orcd/scratch/orch/out/M55/L1CERT (logs in log/); certificates
-  stay there, hashes into `swarm/M55/theorem.md`. If a recon still fails: read its progress lines (every 200k entries:
-  counts by path, L bits, maxrss) before changing anything.
+- M55 L1CERT ((AX0)(ii) link 1): recon_fast.py rewritten twice by the orchestrator (6d753af per-entry loop; 9bbeec4
+  check-prime filter + second pass; M53's certificate reproduced from 28 primes). Resubmitted 19 Nov 19:05: recon
+  degasc 29702240, rev 29702241 (64G, 4 h) -> verify / verify2 degasc 29702242 / 29702243, rev 29702244 / 29702245
+  (64G, 8 h) -> gcd 29702246. If a recon says MORE PRIMES NEEDED: pp tasks 20..29 of that order (README step 2; 1 core,
+  3G, 2 h each), then recon again. Outputs on the cluster in ~/orcd/scratch/orch/out/M55/L1CERT (logs in log/);
+  certificates stay there, hashes into `swarm/M55/theorem.md`.
 - M52 IIA10 ((ii-a) first target, stage 10): job B at 65521 done (plane chart B [1], line h0 = 1 chart AN [1]); plane
   chart AN 29648037 (65521) running; job B at 65519 29682733 running. Then chart AN at 65519 for a [1] at 65521
   (same command with 65519; README `swarm/M52/cluster/`). Both charts [1] at two primes = (ii-a) first target mod p for
