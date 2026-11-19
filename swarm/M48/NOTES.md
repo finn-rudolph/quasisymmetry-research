@@ -1,10 +1,11 @@
-Last updated 2026-11-19 04:46 by M48 (Claude Fable 5.2)
+Last updated 2026-11-19 04:58 by M48 (Claude Opus 5.5, continuing after the Fable agent hit a usage limit)
 
 # M48 NOTES: (AX0)(i) at stage 10 for all (h, s, g_1)
 
-**Status (04:46): Gate A running (started 03:46, ends 06:46).** Core built with (h, s, g1) symbolic at stages 9 and 10
-(seconds). **Line s = 1 DECIDED at 65521: chart Q = 0 `[1]` (12 s; Singular 125 s) and chart Q != 0 `[1]` (721 s, 2 GB).**
-Controls pass. Second line (s = 2) running.
+**Status (04:58): Gate A passed (orchestrator).** Core built with (h, s, g1) symbolic at stages 9 and 10 (seconds).
+**Line s = 1 DECIDED at 65521: chart Q = 0 `[1]` (12 s; Singular 125 s) and chart Q != 0 `[1]` (721 s, 2 GB).**
+Line s = 2 at 65521: chart Q = 0 `[1]` (15 s); chart AN running. Controls pass. Next: second line, second prime (32003),
+then the one symbolic cluster job / census fallback, result.md.
 
 ## Files
 - `j48.py`: library. `build_raw(L, h, s, p)` = model J (X29 exporter, ParModel copied from `swarm/M34/ax0_par.py`) with
@@ -81,9 +82,13 @@ Controls pass. Second line (s = 2) running.
 - hunt, stage 10: lines s = 1, 2, 3 at p = 101, 103, 107 (9 lines, 927 slices): no F_p-rational exceptional h.
 
 ## Running
-- `hunt10.sh "101 103 107 109 113" "1 2 3" 10` -> `runs/hunt10.txt` (9 of 15 lines done).
-- 04:46 `line.sh sym 2 65521` (core, chart B, chart AN of the line s = 2; outputs `runs/line10_hsym_s2_p65521.*.txt`).
+- 04:58 (Opus continuation) `line.sh sym 2 65521`: chart B UNIT (15 s, `runs/line10_hsym_s2_p65521.B.txt`); chart AN
+  (msolve -l 44 -m 300, 9+1 eqs of degree <= 20) running, cap 1700 s -> `runs/line10_hsym_s2_p65521.AN.txt`.
+- hunt10 (p = 113 left) -> `runs/hunt10.txt`; hunt9 positive control (p = 103 left) -> `runs/hunt9.txt` (stage 9 hits at
+  p = 101: s = 1 h = 91; s = 2 h = 9; s = 3 h = 19, 59: the stage-9 curve meets every line, as expected).
 - Singular std on chart AN of the line s = 1 (`runs/l10s1_AN_d20_sing.txt`, cap 1200 s, one core).
+- ended: `chart.py --core line10_s1_p65521__bl --chart native --guard h` (blow-up of the g1 = 0 family, `blow.py`): no
+  answer in 300 s (experiment; the line is decided by the charts anyway).
 
 ## Dead ends
 (none yet)

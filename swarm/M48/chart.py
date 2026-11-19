@@ -43,6 +43,7 @@ ap.add_argument('--keep', type=int, default=0)
 ap.add_argument('--show', type=int, default=0)
 ap.add_argument('--tagout', default='')
 ap.add_argument('--dry', type=int, default=0)
+ap.add_argument('--guard', default=None)             # names whose product is the guard (default: all remaining parameters); '' = none
 ap.add_argument('--singular', type=int, default=0)   # 1: solve with Singular std instead (input text written here from the
                                                      # flint polynomials, NOT through qslib: the independent solver leg, K40)
 ap.add_argument('--linalg', type=int, default=0)     # msolve -l (44: probabilistic; only a unit at p > 2^15 is then sound)
@@ -76,7 +77,7 @@ if A.maxdeg:
 unk = [n for n in order if n not in pars and n not in vals]
 res = dict(core=A.core, chart=A.chart, set=A.set, p=p, maxdeg=A.maxdeg)
 guard = C.constant(1)
-for n in pars:
+for n in (pars if A.guard is None else [x for x in A.guard.split(',') if x]):
     guard = guard * gens[order.index(n)]
 if A.chart != 'native':
     # the pivot equation: smallest equation that is linear in an unknown
@@ -183,7 +184,7 @@ if A.singular:
         os.remove(sing)
     sys.exit(0)
 info = msolve.write_input(src, j48.to_dicts(F, order, vorder), p, variables=vorder,
-                          guards=j48.to_dicts([guard], order, vorder))
+                          guards=[] if guard.is_constant() else j48.to_dicts([guard], order, vorder))
 res['written'] = dict(variables=info.variables, n=info.n_polys, bytes=info.nbytes, sha256=info.sha256[:16])
 if A.dry:
     print('CHART', json.dumps(res), flush=True); sys.exit(0)
