@@ -1,4 +1,4 @@
-Last updated 2026-11-19 06:25 by M47 (Claude Opus 5.5)
+Last updated 2026-11-19 06:22 by M47 (Claude Opus 5.5)
 
 # M47 result: (AX_p) with symbolic parameters ((ii-b) and chart B of (ii-a) at stage 10; (i) on lines)
 
@@ -14,7 +14,7 @@ c0 = p0 + l0 (`theorem.md` Sec. 1); base point (hh, g0, c0, p0) = (13/12, 6, 1/6
 |---|---|---|---|---|
 | R1 | (ii-b) at stage 10 (s1; then charts nr3, ni3) | the whole (c0, p0)-plane at (hh, g0) = (13/12, 6): no exceptional (c0, p0) | CLAIM, 65521 and 32009 | theorem.md Sec. 4, NOTES |
 | R1' | (ii-b) at stage 10 | M35's p0-line (h0, g0, l0) = (1, 6, -1/3) off 16hh+g0, hh, 32hh+g0; c0- and p0-lines through the base point (no guard) | CLAIM, 65521 | NOTES |
-| R2 | chart B of (ii-a) at stage 10: nr2 = 0 => ni2 = 0 | the whole (c0, p0)-plane at (13/12, 6), no guard | CLAIM, 65521 and 32009; Singular (raw system, own writer) agrees on the base slice and on the whole p0-line | theorem.md Sec. 4 |
+| R2 | chart B of (ii-a) at stage 10: nr2 = 0 => ni2 = 0 | the whole (c0, p0)-plane at (13/12, 6), no guard | CLAIM, 65521 and 32009; Singular (raw system, own writer) agrees on the base slice and on the whole p0-line; Singular on the reduced plane system (own writer): unit (405 s) | theorem.md Sec. 4 |
 | R3 | chart B at stage 10 | hh-line (g0, c0, p0) = (6, 1/6, 1/2): every point of F_101 and of F_103 (census); stage 9 fails at 100 of 101 | CLAIM mod 101, 103; F_q-points only | NOTES |
 | R4 | (i) at stage 11 | slice s0 = -35/12 at the base point (on 16 hh + g0 + 8 s0 = 0; M35's AXPi6) | CLAIM, 65521 (cluster 29626534) | NOTES |
 | R5 | vacuum control: chart B at stage 10, c0 = p0 = 0, all tails 0 | hh-line at g0 = 6 off hh = 0, hh/g0 in {5/4, 1/3, -1/4} | CLAIM, 65521 (agrees with X37) | NOTES |

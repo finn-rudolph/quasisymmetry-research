@@ -1,4 +1,4 @@
-Last updated 2026-11-19 06:18 by M47 (Claude Opus 5.5)
+Last updated 2026-11-19 06:22 by M47 (Claude Opus 5.5)
 
 # M47 notes: (AX_p) with symbolic parameters ((ii-b) and chart B of (ii-a) at stage 10)
 
@@ -106,7 +106,8 @@ hh-dependent pivots make the pressure line hard; the (c0, p0)-plane (tails prese
 - (c0, p0)-plane at 32009 (generator 1868 s): chart B `[1]` 34.9 s; (ii-b) s1, chart nr3, chart ni3 `[1]` <= 0.1 s;
   20/14/17/19 numeric pivots, no guard (work/plane_c0p0_32009.txt). => R1, R2 at TWO primes.
 - Singular on the RAW (c0, p0)-plane chart-B system (28 polys / 30 vars): no answer in 30 min. Singular on the
-  REDUCED system (sing.py --elim 1: pgen.Elim, own Singular writer) running.
+  REDUCED system (sing.py --elim 1: pgen.Elim, own Singular writer): UNIT in 405 s (8 polys / 8 vars).
+- hh = 0 (c0, p0)-plane (g0 = 6) at stage 10: generating, then all four pieces (work/plane_hh0.txt).
 - PB registered (cluster msolve on the hh-line and (hh, g0)-plane chart-B inputs, `cluster/inputs/`); G4G (guard
   loci after G4) written in cluster/README.md, not registered.
 

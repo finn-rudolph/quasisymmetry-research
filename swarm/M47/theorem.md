@@ -1,4 +1,4 @@
-Last updated 2026-11-19 06:05 by M47 (Claude Opus 5.5)
+Last updated 2026-11-19 06:22 by M47 (Claude Opus 5.5)
 
 # M47: (AX_p) with symbolic parameters: statements, reductions, proofs
 
@@ -69,7 +69,8 @@ numeric pivots only, no guard.] Also on M35's p0-line in the original coordinate
 
 **R2 (chart B on the (c0, p0)-plane).** At stage 10, for (hh, g0) = (13/12, 6) and all (c0, p0) (65521 and 32009):
 nr2 = 0 forces ni2 = 0 (Lemma C with c = ni2; 20 numeric pivots; 8 polynomials in 7 variables; no guard). Second solver: Singular
-`std` on the raw scaled system (no elimination) is the unit ideal on the base slice and on the whole p0-line.
+`std` on the raw scaled system (no elimination) is the unit ideal on the base slice and on the whole p0-line; on the
+whole (c0, p0)-plane Singular on the reduced system (same elimination, own text writer) is the unit ideal (405 s).
 
 **R3 (census).** Chart B at stage 10 holds at all 101 points hh in F_101 of the hh-line (g0, c0, p0) = (6, 1/6, 1/2)
 (mod 101); at stage 9 it fails at 100 of them (so the stage is 10, not 9, with pressure).
