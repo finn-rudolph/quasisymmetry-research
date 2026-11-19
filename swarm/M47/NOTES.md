@@ -1,4 +1,4 @@
-Last updated 2026-11-19 07:20 by M47 (Claude Opus 5.5)
+Last updated 2026-11-19 07:38 by M47 (Claude Opus 5.5)
 
 # M47 notes: (AX_p) with symbolic parameters ((ii-b) and chart B of (ii-a) at stage 10)
 
@@ -127,6 +127,8 @@ hh-dependent pivots make the pressure line hard; the (c0, p0)-plane (tails prese
   hh g0 (16hh+g0) Q2 Q4 = 0. G4's derive.sh uses structural-only pivots for (ii-b) (cleaner guards, heavier).
 - Chart B on the (hh, g0)-plane, 6th formulation (units hh, g0, prefer, one inverse, chart ni2): 8 polys / 7
   vars, deg 29, guards = six lines hh = t g0: SIGSEGV 2.66 GB (798 s). Chart B in the hh-direction stays with PB/G4.
+- (c0, p0)-plane at (hh, g0) = (2, 6) (ratio t = 1/3, a pivot-guard ratio), stage 10, 65521 (generator 438 s): chart B
+  `[1]` 39.7 s (19 numeric pivots, 9 polys / 8 vars), (ii-b) s1, chart nr3, chart ni3 `[1]`; no guard.
 - PB registered (cluster msolve on the hh-line and (hh, g0)-plane chart-B inputs, `cluster/inputs/`); G4G (guard
   loci after G4) written in cluster/README.md, not registered.
 

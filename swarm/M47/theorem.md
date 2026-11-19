@@ -78,8 +78,8 @@ whole (c0, p0)-plane Singular on the reduced system (same elimination, own text 
 **R4 ((i), special slice).** At stage 11 there is no jet with s0 = -35/12 at the base point (16 hh + g0 + 8 s0 = 0)
 (65521).
 
-**R5 (the guard locus hh = 0).** At stage 10, for (hh, g0) = (0, 6) and all (c0, p0): R1 and R2 hold (65521; numeric
-pivots, no guard).
+**R5 (the guard locus hh = 0; a guard ratio).** At stage 10, for (hh, g0) = (0, 6) and for (hh, g0) = (2, 6)
+(hh/g0 = 1/3, where a pivot of the a_n vanishes) and all (c0, p0): R1 and R2 hold (65521; numeric pivots, no guard).
 
 **R6 (lines through the origin of the (hh, g0)-plane).** At stage 10, (c0, p0) = (1/6, 1/2), chart B holds on the lines
 hh = t g0 for all g0 != 0, for t = 5/4, 1/3, -1/4 (the ratios at which the pivots of a3..a6 vanish) and t = 1 (65521;
