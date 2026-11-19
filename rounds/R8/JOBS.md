@@ -66,3 +66,4 @@ NOTE (orchestrator). Request names are `<lane>/<request>`, the request itself is
 | 11-19 03:13 | M31/LD | OUT | 29596214 | `lineD_verify.py D`: TIMEOUT at 6 h, verify_D.log empty (verify B took 57 min, but lift D took 10 h 39 against B's smaller lift); no answer |
 | 11-19 03:13 | M31/LD | SUB | 29623193 | same command resubmitted as M31-LDvD2: 2 cores, 64G, 24 h, mit_preemptable. `GCD_IS_H0_POWER` closes (AX)(ii-b) on 16 h0 + g0 = 0 over Q (up to the reduction certificate) |
 | 11-19 03:13 | M25/G2as | OUT | 29302716 | round 7, 65521: OUT_OF_MEMORY after 8 h (F4 step 20), no answer |
+| 11-19 03:19 | M31/LD | SUB | 29623469 | 29623193 FAILED in 2 s (orchestrator error: the command was cut at a colon of the time stamp); resubmitted correctly as M31-LDvD2, same resources (2 cores, 64G, 24 h) |
