@@ -1,8 +1,8 @@
-Last updated 2026-11-18 16:44 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-18 21:26 by the orchestrator (Claude Opus 5.5)
 
 # Round 8: lanes
 
-Status: started 18 Nov 14:31 with M39 (the user's choice). Running: none (M39 ended, under review). Round 7's lanes have all ended (M35 last, 18 Nov
+Status: started 18 Nov 14:31 with M39 (the user's choice). Running: X37 (M40, M41, M42 after their prior-art checks). Round 7's lanes have all ended (M35 last, 18 Nov
 ~08:40; refereed: `swarm/M35/REVIEW.md`).
 
 ## Candidates under discussion
@@ -15,3 +15,4 @@ Status: started 18 Nov 14:31 with M39 (the user's choice). Running: none (M39 en
 | ID | Question | Model, cores | Started | State |
 |---|---|---|---|---|
 | M39 | the shared library `qslib` (`swarm/M39/MISSION.md`; prior-art check `PRIOR_ART.md`: launch with changes, applied) | Fable max, cores 0-3 | 18 Nov 14:31 | ended ~16:15: all six items (`result.md`); refereed: all modules ACCEPTED (`REVIEW.md`); moved to `qslib/` 18 Nov |
+| X37 | formulation benchmarks for (AX)(ii-a), (i) with stop rules (`swarm/X37/MISSION.md`, revised after `PRIOR_ART.md`) | GPT-6.2 Astra max (Codex), cores 12-15 | 18 Nov 21:26 | running |

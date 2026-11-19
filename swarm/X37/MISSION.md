@@ -1,4 +1,4 @@
-Last updated 2026-11-18 21:07 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-18 21:26 by the orchestrator (Claude Opus 5.5)
 
 # X37: formulation benchmarks for (AX)(ii-a) and (i), with stop rules (round 8)
 
@@ -18,20 +18,31 @@ g^k r2; chart r2 = 0, y2 != 0: stage 5 gives (16h + g) b1 = -g y2, then `T[j,1,0
 obstructions computed in the finite stage-9 algebra (quotient-ring linear algebra; Singular `kbase` / `reduce`).
 Your task: settle this with a fair benchmark, then push the winning formulation as far as it goes.
 
-## What to do
+## What to do (revised after `PRIOR_ART.md`)
 
-1. First hour: Astra's chart eliminations for (ii-a) mod 65521: both charts at (h, g) = (1, 6), then 15 minutes each at
-   h = 0 with g symbolic; record the largest polynomial and the highest F4 degree.
-2. Benchmark table on two fixed hard lines with baselines: (ii-a) on g0 = 6 with h0 symbolic (M27's `ax9_post.py`:
-   killed at 3.1 GB after 244 s locally) and (i) on (1, 6, s0) (M31's `core_line.py`: killed at 2.9 GB after 550 s).
-   Variants: Astra's charts; stage 11; the grading / monomial change; F4SAT; guards of the degree-drop loci; M25's
-   variables; appending decided targets. Measure peak memory, maximal F4 degree, time, and the answer. Same machine,
-   same limits, same timeouts for every variant.
-3. Stop rule: each variant at most 30 minutes locally. If no variant beats the baseline by a factor of 10 on both
-   lines, stop and report. Otherwise: a cluster request (generator + targets for `qslib/cluster/gen_solve.sh`) for
-   (ii-a) with (h0, g0) symbolic in the winning formulation, and, if the charts make the systems small, an attempt at
-   an exact certificate over Q on one chart (KNOWLEDGE K23 methods).
-4. Quotient-algebra obstructions (Astra approach 3) only if 1-3 leave time.
+1. First hour: Astra's chart r2 != 0 for (ii-a) (AXP2's target nr2 with a3..a6 solved out by the pivots `T[j-3,0,3]`;
+   the pivots are present exactly as stated in both exports; this chart needs only g != 0) on the line 8h0 + g0 = 0,
+   whose cost and answer are known (AXP2b: `[1]`, 7 h 42 min, 172 GB on the cluster), then on the line g0 = 6. The
+   chart r2 = 0 is AXP2b's step of appending nr2 as an equation; Astra's charts do not exist for (i). Do not start at
+   h0 = 0 (the hardest line known: it cannot discriminate).
+2. Benchmark table for (ii-a) with real baselines: the line 8h0 + g0 = 0 (reference, cluster numbers above) and g0 = 6
+   (M27's `ax9_post.py`: killed at 2.0 GB after 507 s without answer, reproduced; M25's variables on g0 = 5: over 3 GB
+   after 177 s). A factor cannot be measured against a killed run: compare by answer reached, F4 degree reached at a
+   fixed time and memory, and time to answer where there is one. Variants: Astra's chart r2 != 0; stage 11; guards of
+   the degree-drop loci; appending decided targets; msolve `-S` (F4SAT) ONLY at a large prime (it refuses 65521 and
+   32003 as "too low characteristic"; it works at 1073741827 and 2147483629, also through `qslib.msolve.run_msolve`).
+   The dilation grading is only a rescaling on lines with g0 fixed: test it, if at all, on lines through other
+   directions. Same machine, limits and timeouts for every variant.
+3. Part (i): the line (1, 6, s0) is already decided at stage 10 by M25's `par_pt.py` in minutes (generator 68 s, msolve
+   132 s, 651 MB, F4 degree 12); the open problem is the two-parameter plane, where `par_pt.py`'s generator itself
+   exceeds 3 GB. Benchmark (i) on one plane (e.g. g0 fixed, (h0, s0) symbolic) only if 1-2 leave time.
+4. Stop rule: each variant at most 30 minutes locally. If no variant reaches an answer on g0 = 6 (or clearly beats the
+   baseline in F4 degree and memory at equal time), stop and report. Otherwise: a cluster request (generator +
+   targets for `qslib/cluster/gen_solve.sh`) for (ii-a) with (h0, g0) symbolic in the winning formulation, and, if the
+   chart makes the systems small, an attempt at an exact certificate over Q on that chart (KNOWLEDGE K23 methods).
+5. Coordinate with lane M41 (it maps the exceptional set E_10): if E_10 meets a benchmark line, no `[1]` exists there
+   for any variant; read M41's bulletin lines before choosing lines. Quotient-algebra obstructions (Astra approach 3)
+   only if time is left.
 
 ## Deliverable and stop
 
