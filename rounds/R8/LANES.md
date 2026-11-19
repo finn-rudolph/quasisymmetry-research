@@ -2,7 +2,7 @@ Last updated 2026-11-19 08:56 by the orchestrator (Claude Opus 5.5)
 
 # Round 8: lanes
 
-Status: started 18 Nov 14:31 with M39 (the user's choice). Running: M53, M52 (M51 ended, under review); one slot free ((ii-a) first target; M52 and M53 the user's choice, 19 Nov). X37 refereed. Round 7's lanes have all ended (M35 last, 18 Nov
+Status: started 18 Nov 14:31 with M39 (the user's choice). Running: M52 ((ii-a) first target) and M53 (exactness pilot), both the user's choice (19 Nov); M51 ended, under review; one slot free. X37 refereed. Round 7's lanes have all ended (M35 last, 18 Nov
 ~08:40; refereed: `swarm/M35/REVIEW.md`).
 
 ## Candidates under discussion
