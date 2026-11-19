@@ -1,4 +1,4 @@
-Last updated 2026-11-18 23:24 by X37
+Last updated 2026-11-18 23:25 by X37
 
 # X37 — formulation benchmarks for (AX)
 
@@ -21,7 +21,7 @@ At the matched 180 s budget, the stage-11 chart rescaled by $r_2$ on $g=6,\ h\ne
 | $h=0,\ g=6$, first target $r_2$ | 10 | **CLAIM**, same two primes | First-target units in 0.572 and 0.556 s. With $r_2=0$, the complementary $y_2$ target also gave units in 0.019 and 0.022 s. These decide (ii-a) on the single omitted fibre. |
 | $g=-8h,\ h\ne0,\ r_2=r_3=0$ | 9 and 10 | **CLAIM**, independent M27 engine at both primes | $y_2$-inverted units in 0.059 and 0.056 s at stage 9, and 0.075 and 0.074 s at stage 10. |
 
-On $r_2=0$ the raw stage-5 equation reads $(16h+g)b_1=-g y_2$ with $b_1=s_1+y_2$. On $g=6$ invert $h(16h+6)b_1$, scale nonsymmetric coordinates by $b_1$, and eliminate $a_j$ through the T rows. This leaves 21 equations and one inverse in seven variables. At $16h+6=0$ the same identity gives $y_2=0$ directly. At $h=0$ we separately obtain the units in the table. Native M27, with $r_2=0$ appended and $s_1$ inverted, timed out at degree 23 after 180.21 s and 2179 MiB on its smaller domain $h(8h+6)(16h+6)\ne0$. There $(16h+6)s_1=-2(8h+6)y_2$, so the two target inequations are equivalent. [Second-chart driver](secondary.sh) · [native control](runs/g6_second_65521_probe.txt).
+On $r_2=0$ the raw stage-5 equation reads $(16h+g)b_1=-g y_2$ with $b_1=s_1+y_2$. On $g=6$ invert $h(16h+6)b_1$, scale nonsymmetric coordinates by $b_1$, and eliminate $a_j$ through the T rows. This leaves 21 equations and one inverse in seven variables. At $16h+6=0$ the same identity gives $y_2=0$ directly. At $h=0$ we separately obtain the units in the table. Native M27, with $r_2=0$ appended and $s_1$ inverted, timed out at degree 23 after 180.21 s and 2179 MiB on its smaller domain $h(8h+6)(16h+6)\ne0$. There $(16h+6)s_1=-2(8h+6)y_2$, so the two target inequations are equivalent. M40 independently excluded stage-10 extensions on the entire $g=6$ second chart at 32003 and 65521. [M40's orbit checks](../M40/NOTES.md) · [Second-chart driver](secondary.sh) · [native control](runs/g6_second_65521_probe.txt).
 
 Without appending either jet, native M27's stage-10 diagonal $y_2$ target was still at degree 13 after 180.11 s, with peak RSS 954 MiB (65521). The extra $r_2=0$ equation alone therefore changes the local outcome. The earlier independent $r_3$ jobs took 10 h 31 min and 8 h 22 min, respectively, for a target that (ii-a) does not require.
 
@@ -80,7 +80,7 @@ For $a_0=0,\ k_0=1,\ g_0=6$ at $p=65521$, M25's native generator with both $h_0$
 
 ## Outstanding work
 
-The remaining modular problem for (ii-a) with $g_0\ne0$ is the first chart $r_2\ne0$. The AX11R cluster driver targets it with $h_0,g_0$ symbolic, $h_0g_0\ne0$, at stage 11. The other first-target boundary, $h_0=0$ and $g_0$ symbolic, is under independent investigation in M41/CEN3. M41's finite-field censuses detected no stage-10 rational point over $\mathbb F_{37}$ or $\mathbb F_{41}$; the symbolic unit calculations above are what exclude roots over algebraic closures. The local rational first-chart probe and the symbolic part (i) plane remain unresolved. [Cluster generator and request](cluster/README.md) · [M41's notes](../M41/NOTES.md).
+The remaining modular problem for (ii-a) with $g_0\ne0$ is the first chart $r_2\ne0$. Cluster request **X37/AX11R** was registered at 23:24 and is awaiting submission. Its generator targets the first chart with $h_0,g_0$ symbolic, $h_0g_0\ne0$, at stage 11. The other first-target boundary, $h_0=0$ and $g_0$ symbolic, is under independent investigation in M41/CEN3. M41's finite-field censuses detected no stage-10 rational point over $\mathbb F_{37}$ or $\mathbb F_{41}$; the symbolic unit calculations above are what exclude roots over algebraic closures. The local rational first-chart probe and the symbolic part (i) plane remain unresolved. [Cluster generator and request](cluster/README.md) · [M41's notes](../M41/NOTES.md).
 
 ## Reproduction
 

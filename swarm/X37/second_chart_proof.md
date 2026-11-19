@@ -1,4 +1,4 @@
-Last updated 2026-11-18 23:21 by X37
+Last updated 2026-11-18 23:25 by X37
 
 # The stage-10 second chart of (AX)(ii-a)
 
@@ -27,4 +27,4 @@ To check the archived identity directly from the repository root, run `swarm/sw 
 
 On the bulk chart the guard is $h g(16h+g)B$. The 21 reduced equations and one inverse equation involve eight variables including $h$ and $g$. Exact modular F4, with the reduced basis requested, returned the single constant 1 in 153.941 s at 65521 and 156.107 s at 32009. For $h=0$ and $g$ symbolic the 11 equations and $g^2Bt-1$ returned the same basis in 0.024 and 0.022 s. The stage-5 identity covers $16h+g=0$ directly. These cases exhaust the stated domain at both primes. The two-prime result is conditional throughout on $r_2=0$.
 
-The generic stage-10 transformation was checked by reconstructing all 55 original residuals at four assignments on each of two fibres. The $h=0$ transformation was checked on all 54 residuals surviving that specialization. On $(h,g)=(1,6)$ the independent M35 one-system generator with the unsheared hypotheses $r_2=0$ and $y_2t=1$ also returned a unit in Singular at 65521. A separate boundary sample $(0,13)$ gave the same result at 32009 from 22 one-system rows. [Modular driver](secondary.sh) · [raw residual checks](runs/decided_reconstruction.txt) · [independent fibre](runs/independent_imag.txt) · [independent boundary fibre](runs/independent_imag_hzero.txt).
+The generic stage-10 transformation was checked by reconstructing all 55 original residuals at four assignments on each of two fibres. The $h=0$ transformation was checked on all 54 residuals surviving that specialization. On $(h,g)=(1,6)$ the independent M35 one-system generator with the unsheared hypotheses $r_2=0$ and $y_2t=1$ also returned a unit in Singular at 65521. A separate boundary sample $(0,13)$ gave the same result at 32009 from 22 one-system rows. Independently, M40's stage-9 orbit calculation on $g=6$ found 336 points on this chart at 32003 and 65521 and excluded every stage-10 extension, including the guarded values checked separately. [M40's line checks](../M40/NOTES.md). [Modular driver](secondary.sh) · [raw residual checks](runs/decided_reconstruction.txt) · [independent fibre](runs/independent_imag.txt) · [independent boundary fibre](runs/independent_imag_hzero.txt).
