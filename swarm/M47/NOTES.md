@@ -1,4 +1,4 @@
-Last updated 2026-11-19 04:32 by M47 (Claude Opus 5.5)
+Last updated 2026-11-19 04:59 by M47 (Claude Opus 5.5)
 
 # M47 notes: (AX_p) with symbolic parameters ((ii-b) and chart B of (ii-a) at stage 10)
 
@@ -6,8 +6,14 @@ Last updated 2026-11-19 04:32 by M47 (Claude Opus 5.5)
 
 Started 02:50. T1 (job 29621565, ORCH, (ii-b) native nr3 on M35's (p0, l0) plane): no outcome posted yet.
 G4 REGISTERED 04:18 (four-parameter export by interpolation, both primes; then derive.sh + msolve): waiting.
-Local: (hh, g0)-plane at stage 10 generated (2027 s, 1.5 GB; cache work/L10_p65521_hhS_g0S_c01o6_p01o2_znr2.npz);
-chart B on it running (ratio coords, prefer).
+ORCH submitted G4 04:20: point arrays 29626527 (65521), 29626529 (32009), solve 29626528 (afterok, reads
+cluster/derive.sh when it starts: the chart-B formulation there can still be improved, file names fixed); I11 too
+(I11s 29626532, I11c 29626533, AXPi6 29626534).
+Local: (hh, g0)-plane at stage 10 generated (2027 s, 1.5 GB; cache work/L10_p65521_hhS_g0S_c01o6_p01o2_znr2.npz).
+Chart B on it NOT decided locally (all SIGSEGV near the 3 GB cap after 7-9 min): ratio+prefer (8 polys, deg 45,
+5 non-structural t-guards); units hh,g0 + default (13 polys / 13 unknowns, deg 28); b-variables (X37's b_j = s_j +
+(j+1)/2 ni_(j+1)), chart b1, units, prefer (8 polys / 7 vars, deg 26). Non-structural pivots come ONLY from the
+symmetric unknowns a3..a6, p2: factors hh - t g0 with t = 5/4, -1/4, 1/3 and two more (p2).
 
 ## Plan (from MISSION.md, re-scoped by PRIOR_ART.md)
 

@@ -329,6 +329,8 @@ def main(argv=None):
     ap.add_argument("--genonly", type=int, default=0)
     ap.add_argument("--showpiv", type=int, default=0)
     ap.add_argument("--ratio", type=int, default=0, help="1: hh -> t*g0 (variable hh := t), g0 a unit (guard)")
+    ap.add_argument("--onez", type=int, default=0, help="1: a single inverse for chart variable x guards")
+    ap.add_argument("--bvars", type=int, default=0, help="1: X37's b_j = s_j + (j+1)/2 ni_(j+1) replace s_j")
     ap.add_argument("--units", default="", help="symbolic parameters treated as units (monomial pivots; inverted)")
     a = ap.parse_args(argv)
     t0 = time.time()
@@ -352,6 +354,15 @@ def main(argv=None):
         polys = [f for f in polys if not f.is_zero()]
         subbed = [item.split("=")[0].strip() for item in a.subs.split(";") if item]
         params = [q for q in params if q not in subbed]
+    # X37's b-variables: s_j -> s_j - (j+1)/2 ni_(j+1) (the variable s_j then MEANS b_j = s_j + (j+1)/2 ni_(j+1))
+    if a.bvars:
+        img = list(ctx.gens())
+        for i, n in enumerate(names):
+            if n[0] == "s" and n[1:].isdigit() and int(n[1:]) >= 1 and ("ni%d" % (int(n[1:]) + 1)) in gens:
+                j = int(n[1:])
+                img[i] = gens[n] - gens["ni%d" % (j + 1)] * ((j + 1) * pow(2, -1, a.p) % a.p)
+        polys = [f.compose(*img) for f in polys]
+        polys = [f for f in polys if not f.is_zero()]
     # ratio coordinates: hh -> t*g0 (the variable named hh then MEANS t = hh/g0); g0 becomes a unit (g0 != 0 is a
     # hypothesis of (AX_p)); pivots homogeneous in (hh, g0) become (polynomial in t) x (power of g0)
     units = [u for u in a.units.split(",") if u]
@@ -426,8 +437,15 @@ def main(argv=None):
     if a.chart:
         if a.chart not in used:
             vlist = used + [a.chart]
-        files["chart"] = msolve.write_input(os.path.join(a.out, "%s_chart.ms" % a.tag), red, a.p, vlist,
-                                           guards=el.guards, target=gens[a.chart])
+        if a.onez:                               # one inverse for the chart variable and all guards together
+            prod = gens[a.chart]
+            for g_ in el.guards:
+                prod = prod * g_
+            files["chart"] = msolve.write_input(os.path.join(a.out, "%s_chart.ms" % a.tag), red, a.p, vlist,
+                                               target=prod)
+        else:
+            files["chart"] = msolve.write_input(os.path.join(a.out, "%s_chart.ms" % a.tag), red, a.p, vlist,
+                                               guards=el.guards, target=gens[a.chart])
     for t in targets:
         if t not in used:
             print("   target %s absent from the reduced system" % t)
