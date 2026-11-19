@@ -1,4 +1,4 @@
-Last updated 2026-11-19 05:30 by M48 (Claude Opus 5.5)
+Last updated 2026-11-19 07:05 by M48 (Claude Opus 5.5)
 
 # M48: (AX0)(i) at stage 10 — reductions (proved) and computations (CLAIM mod p)
 
@@ -89,6 +89,15 @@ degree <= 20 suffices, Lemma 4):
 Files: `runs/line10_s1_p65521*`, `runs/l10s1_AN_d20_m300.txt`, `runs/line10_hsym_s{1,2}_p{65521,65519}.{build,B,AN}.txt`
 (F4 traces `.ms.log`). Chart B also mod 32003 on s = 1: `[1]` (15 s).
 
+**Proposition 1' (line h = 1; CLAIM, two primes).** For p in {65521, 65519}: no common zero with h = 1, s g_1 != 0
+over the closure of F_p, s and g_1 symbolic. Evidence: the SYMBOLIC core specialised at h = 1 (valid by Lemma 2 since
+h = 1 != 0), charts of Lemma 3 on its 17 equations of degree <= 20: chart B `[1]` in 1.5 s / 2.0 s, chart AN `[1]` in
+33 s / 30 s, at most 185 MB (`runs/c10s_h1_*.txt`). (A line core built with h = 1 fixed BEFORE the elimination keeps 5
+unknowns, because with h a number the top-down order meets non-monomial coefficients; its chart AN did not finish in
+1700 s: `runs/line10_h1_ssym_p65521.*`.) Lines h = const are cheap (h carries the high degrees: h-degree up to 32 in
+the core), lines s = const are not (12-21 min; the specialised symbolic core at s = 1 has the same 9 equations of degree
+<= 20 as the line core and was not faster).
+
 **Proposition 2 (the guard locus h = 0; CLAIM, two primes).** For p in {65521, 65519}: the stage-10 (AX0) conditions
 with h = 0 have no common zero with s g_1 != 0 over the closure of F_p, s and g_1 both symbolic.
 Evidence: core with h = 0 (Lemmas 1-2 with pivots constants x monomials in s, g1): 57 equations in 11 unknowns, degrees
@@ -103,13 +112,15 @@ Singular on model J's chart B of the line s = 1 (degree <= 20): unit (125 s). Si
 the whole h = 0 core: no answer in 1200 s.
 
 **Census (evidence for all (h, s), K54 reading).** Stage-10 core with (h, s, g1) symbolic, specialised at every
-(h, s) with h s != 0, s <= (p-1)/2 (symmetry), g1 over the closure: CENSUS_LINE
+(h, s) with h s != 0, s <= (p-1)/2 (symmetry), g1 over the closure (one msolve run per point, guard g1): at
+p = 101, 103, 107, 109, 113 all 27924 points are unit (no hit, no missing answer), i.e. no F_p-rational (h, s) in
+(F_p^*)^2 carries a stage-10 jet at these five primes (`runs/plane_core10_sym_p*.txt`, `runs/census10_planes.txt`).
 Positive control (stage 9, same pipeline): the stage-9 exceptional set is a curve; the line hunts s = 1, 2, 3 at
 p = 101, 103 hit every line (h = 91; 9; 19, 59 mod 101; 85; 1; 56 mod 103) and the stage-9 plane census at p = 101 hits
-13 of 16 rows, reproducing the line hits. Stage-10 line hunts: s = 1, 2, 3 at p = 101, 103, 107, 109, 113 (1584 slices),
+11 of the 16 rows it ran (14 points), reproducing the line hits exactly. Stage-10 line hunts: s = 1, 2, 3 at p = 101, 103, 107, 109, 113 (1584 slices),
 no hit. A curve of exceptional (h, s) over Q would give about p points per plane and about one per line; none is seen.
 A finite exceptional set (K7) is seen at a given prime only if it has F_p-points (about 40-60 % of primes per Galois
-orbit): with NPRIMES primes a single orbit escapes with probability about 0.6^NPRIMES. Not a proof.
+orbit): with 5 primes a single orbit escapes with probability about 0.6^5 = 8 %. Not a proof.
 
 **Open: all (h, s, g_1) with h s g_1 != 0.** Cluster request C10SYM (`cluster/README.md`): the symbolic core's two
 charts at 65521 (jobs 29629335, 29629338), then 65519. Locally (3 GB, 4 cores) the symbolic chart B does not finish:

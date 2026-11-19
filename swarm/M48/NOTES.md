@@ -1,12 +1,11 @@
-Last updated 2026-11-19 06:51 by M48 (Claude Opus 5.5, continuing after the Fable agent hit a usage limit)
+Last updated 2026-11-19 07:06 by M48 (Claude Opus 5.5, continuing after the Fable agent hit a usage limit)
 
 # M48 NOTES: (AX0)(i) at stage 10 for all (h, s, g_1)
 
-**Status (05:53):** Gate A passed. Core with (h, s, g1) symbolic built at stages 9 and 10 (seconds).
-**Lines s = 1 and s = 2 DECIDED at 65521 and 65519** (charts Q = 0 and Q != 0 both `[1]`). **Guard locus h = 0
-((s, g1) symbolic) DECIDED at 65521 and 65519** (native `[1]`, 2-3 min). K40 legs pass (model A + Singular on slices).
-All (h, s, g1): cluster C10SYM at 65521 running (jobs 29629335 B, 29629338 AN). Census at p = 101 complete (no hit),
-more primes running. Second prime is 65519 (speed: -l 44 is 3-4x faster than -l 2 at 32003).
+**Status (07:06): LANE ENDED (result.md, theorem.md).** Decided mod 65521 AND 65519 (CLAIM): the lines s = 1, s = 2
+(h, g1 symbolic), the line h = 1 ((s, g1) symbolic) and the guard locus h = 0 ((s, g1) symbolic). K40 legs pass
+(model A + Singular on slices). All (h, s, g1): cluster C10SYM at 65521 running (jobs 29629335 B, 29629338 AN), then
+65519. Census at p = 101..113: all 27924 points (h, s) unit. Second prime is 65519 (speed: -l 44).
 
 ## Files
 - `j48.py`: library. `build_raw(L, h, s, p)` = model J (X29 exporter, ParModel copied from `swarm/M34/ax0_par.py`) with
@@ -103,8 +102,8 @@ more primes running. Second prime is 65519 (speed: -l 44 is 3-4x faster than -l 
   solved by msolve AND Singular std (`solvefile.py`, Singular text by `ms2sing.py`): (h, s) = (91, 1) mod 101: unit /
   unit (the stage-9 control point: at stage 9 both solvers give vdim 1, so the leg detects non-units); (2, 1) mod
   65521 (on the line s = 1): unit / unit. Model J agrees on both slices.
-- 05:12 stage-9 plane census at p = 101 (positive control of `census_plane.py`, rows s = 1..16, then stopped): a hit
-  on 13 of 16 rows (the stage-9 curve); rows 1-3 reproduce the line hunts exactly ((91,1), (9,2), (19,3), (59,3)),
+- 05:12 stage-9 plane census at p = 101 (positive control of `census_plane.py`, rows s = 1..16, then stopped): 14
+  hits on 11 of 16 rows (the stage-9 curve; corrected 07:05 from "13 of 16"); rows 1-3 reproduce the line hunts exactly ((91,1), (9,2), (19,3), (59,3)),
   i.e. the specialised symbolic core and the line cores agree (`runs/plane_core9_sym_p101.txt`).
 - `whom.py`: no weights (no scaling symmetry) on the symbolic core and the line core (confirms PRIOR_ART).
 
@@ -159,12 +158,15 @@ more primes running. Second prime is 65519 (speed: -l 44 is 3-4x faster than -l 
   unknowns; chart B `[1]` in 1.5 s (`runs/c10s_h1_B.txt`); chart AN running (`runs/c10s_h1_AN.txt`, cap 1500 s).
 - census p = 107 complete (5618 points, no hit); p = 109 complete or nearly; p = 113 running.
 
+- 06:55 **line h = 1 DECIDED at two primes** via the SYMBOLIC core specialised at h = 1 (valid: pivots are monomials
+  in h, s, g1): chart B `[1]` 1.5 s / 2.0 s, chart AN `[1]` 33 s / 30 s (65521 / 65519), <= 185 MB
+  (`runs/c10s_h1_*.txt`). h-lines are cheap, s-lines are not: the core's high degrees are in h (h-degree up to 32);
+  the specialised symbolic core at s = 1 (same 9 equations of degree <= 20 as the line core) gave no answer in 600 s.
+- 07:03 **census complete**: stage 10, half planes s = 1..(p-1)/2, all h, at p = 101, 103, 107, 109, 113: 27924
+  points, all unit, no hit, no missing answer (= all of (F_p^*)^2 by the symmetry) (`runs/plane_core10_sym_p*.txt`).
+
 ## Running
-- chart AN of the symbolic core at h = 1 (65521, cap 1500 s) -> `runs/c10s_h1_AN.txt`.
-- symbolic core mod 65519 (`core10_sym_p65519`) for chartB_sub at the second prime.
-- `census10.sh "101 103 107 109 113" 10 2`: stage-10 half planes -> `runs/plane_core10_sym_p*.txt` (p = 101: 27 of 50 rows,
-  2700 points, all unit at 05:24).
-- cluster C10SYM at 65521: jobs 29629335 (B), 29629338 (AN), 32 cores, 380 GB, 24 h.
+- nothing local. Cluster C10SYM at 65521: jobs 29629335 (chart B), 29629338 (chart AN), 32 cores, 380 GB, 24 h.
 
 ## Dead ends (scope: local, 3 GB, 4 cores; time caps as stated)
 - Chart A (k3v1 substituted on Q != 0) on the line s = 1: dense, degrees 23-51, no answer in 900 s / 2.2 GB. Chart AN
@@ -176,7 +178,8 @@ more primes running. Second prime is 65519 (speed: -l 44 is 3-4x faster than -l 
 - Rescaling by powers of h (`rescale.py`): max degree 32 -> 28 only.
 - No scaling symmetry to normalise a parameter (`whom.py`); only the sign symmetry (h, s, g1, k3v1) -> -(...).
 
-## Next
-1. Charts on the smallest line-core equation (Q != 0 / Q = 0), then native msolve; lines s = 1, s = 2, h = 1.
-2. Stage-9 control on the line s = 1 mod 101 (must find h = 91).
-3. Full core (h, s, g1) symbolic at stage 10; cluster request if > 3 GB.
+## Next (for whoever reads the cluster answer)
+1. C10SYM both `[1]` at 65521: run step 2 at 65519 (`cluster/README.md`); both primes `[1]` = (AX0)(i) at stage 10 for
+   all (h, s, g1) (with h = 0 from above). A non-unit basis: eliminate to (h, s, g1), then stage 11 there (K7).
+2. If C10SYM times out: use that h-lines are cheap (35 s): Singular std over the coefficient field (p, h), or an
+   eliminant in h interpolated from h-lines; or an h-line census (every h in F_p, (s, g1) over the closure).

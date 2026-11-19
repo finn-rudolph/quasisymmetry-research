@@ -18,3 +18,4 @@ PLANE {"core": "core10_sym_p107", "p": 107, "rows": 53, "hits": 0, "seconds": 12
 CORE {"tag": "core10_sym_p109", "guards": ["g1", "h", "s"], "variables": ["k3v1", "k3v3", "k4v4", "h", "s", "g1"], "parameters": ["h", "s", "g1"], "n": 17, "degrees": [18, 29, 29, 29, 29, 23, 16, 16, 
 PLANE {"core": "core10_sym_p109", "p": 109, "rows": 54, "hits": 0, "seconds": 1107.5}
 CORE {"tag": "core10_sym_p113", "guards": ["g1", "h", "s"], "variables": ["k3v1", "k3v3", "k4v4", "h", "s", "g1"], "parameters": ["h", "s", "g1"], "n": 17, "degrees": [18, 29, 29, 29, 29, 23, 16, 16, 
+PLANE {"core": "core10_sym_p113", "p": 113, "rows": 56, "hits": 0, "seconds": 1135.1}

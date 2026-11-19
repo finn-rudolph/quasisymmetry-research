@@ -1,4 +1,4 @@
-Last updated 2026-11-19 05:24 by M48 (Claude Opus 5.5)
+Last updated 2026-11-19 07:07 by M48 (Claude Opus 5.5)
 
 # M48 cluster requests
 
@@ -47,7 +47,10 @@ Please return gen_solve's log, the generator's stdout and the head of each answe
 
 **Local evidence before this request** (stage 10, mod 65521 unless stated; `swarm/M48/NOTES.md`):
 - line s = 1 (h, g1 symbolic): chart B `[1]` 12 s; chart AN `[1]` 721 s / 2 GB (-l 44 -m 300, core equations of
-  degree <= 20); Singular std agrees on chart B. Line s = 2: chart B `[1]` 15 s; chart AN see NOTES.
+  degree <= 20); Singular std agrees on chart B. Line s = 2: chart B `[1]` 15 s, chart AN `[1]` 885 s. Both lines also
+  `[1]` at 65519. Line h = 1 ((s, g1) symbolic, the symbolic core at h = 1): charts `[1]` in 2 s and 33 s at both
+  primes, i.e. the cost is in h. h = 0 ((s, g1) symbolic): `[1]` at both primes in 2-3 min.
+- census at p = 101..113: every (h, s) in (F_p^*)^2 unit (27924 runs).
 - full (h, s, g1) chart B without -l 44 and -m: F4 at degree 18 after 3.5 min (matrix 138138 x 237650, 636 MB),
   stopped (`runs/core10_sym_B.txt`). Locally (3 GB, 4 cores) the full system is out of reach.
 - the core is invariant under (h, s, g1, k3v1) -> -(h, s, g1, k3v1) (all 17 equations, `symtest.py`).
