@@ -1,4 +1,4 @@
-Last updated 2026-11-19 00:34 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-19 03:46 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -12,20 +12,23 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`. Files: `INDEX.md`. Current round: `r
    sweep with `sacct -S <time of the last JOBS.md row> -X -n -o JobID,JobName%42,State,Elapsed,End`; log outcomes.
 3. Start the watcher (`rules/CLUSTER.md`).
 
-## State (19 Nov 00:34)
+## State (19 Nov 03:46)
 
-- Round 8. Ended and refereed: M39 (qslib), M42 (generic validity of (AX)(i): reduction lemma, blocked at O*), X37
-  ((ii-a) chart r2 = 0 at stage 10 mod two primes; exact on h0 = 0), M40 (re-centring mechanism, Theorems 2-3 ACCEPTED;
-  (R) fails at exceptional parameters). Running (the cap): M41 (census, Opus, 4-7), M43 (generic validity of (i)
-  continued, Opus, 8-11), M44 ((W)-only example, narrowed to L2's branch, Fable, 12-15), M45 (one-torus test G7 with a
-  one-hour gate, Fable, 0-3). The user's instruction of 18 Nov: B2 when a slot frees (done, re-targeted as M45), or
-  something more valuable from new results.
+- Round 8. Ended and refereed: M39 (qslib), X37, M40, M42, M43 (exact slice at p0; Lemma 2 conditional; (b9) open),
+  M44 (corner obstruction ACCEPTED, scope narrow; no follow-up), M45 (one-torus test: lemmas ACCEPTED, conclusion
+  overstated; no follow-up). Running (the cap): M41 (census, Opus, 4-7), M46 ((b10) for (AX)(i), Fable, 8-11, gates A/B,
+  ~6 h), M47 ((AX_p) (ii-b) + chart B for all parameters, Opus, 0-3; cluster test T1 29621565), M48 ((AX0)(i) at stage
+  10, Fable, 12-15, Gate A 3 h). Prior-art checks of M46-M48 done (corrections folded into the briefs).
+- The user's instruction of 18 Nov (before sleeping): B2 when a slot frees (done as M45), or something more valuable
+  from new results (M46-M48 chosen on that basis; tell the user).
 - When a lane ends: Opus xhigh referee -> `swarm/<ID>/REVIEW.md`, STATUS / KNOWLEDGE, LANES.md, tell the user.
+- Background: a 10-min poll waits for M41 CEN3's h0e9_*.json (copy to `rounds/R8/cluster_out/M41_CEN3/` for M41).
 
 ## Running or queued cluster jobs (outcomes: `rounds/R1-R7/JOBS.md`, then `rounds/R8/JOBS.md`)
 
-- (AX): the 48 h runs were cancelled (user, 18 Nov). Left to finish: M27 AXP2 65521 (29430034) and AXh0 65521
-  (29399636), 24 h limits ending in the night.
+- (AX): M27 AXP2 65521 timed out (no answer); AXh0 65521 (29399636) still running. X37 AX11R (29607521, 24 h; if
+  unit at 65521 submit 32009 via `bash swarm/X37/cluster/run.sh 32009`). M41 CEN3 (29605707-10), CEN4 (29605712-14),
+  sentinels 29605711 / 29605716. CEN1, CEN2, CEN5 done (no hits). M43 CORE10 done.
 - M31 LDvD2 (29623469, 24 h; first try 29596214 timed out at 6 h): verify of lift D and gcd with D_B; `GCD_IS_H0_POWER` closes (AX)(ii-b) on 16 h0 + g0 = 0 over
   Q (still a reduction certificate missing, referee M31).
 - M37: TS9e (29443285), TS10e 65521 (29443282) running; TS10h, TS10e 32003, BS10 (29443283-84, 86) pending.
