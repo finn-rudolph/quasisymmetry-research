@@ -1,0 +1,2 @@
+ENGINE {"pt": [3, 5], "stage9": {"core_deg": 338, "axis_deg": 338, "equal": true, "linform_core": "0,0,0,0,0,0,0,0,1", "linform_axis": "0,0,0,0,0,0,0,0,1"}, "stage10_axis_nr2": "unit"}
+ENGINE {"pt": [1234, 40000], "stage9": {"core_deg": 338, "axis_deg": 338, "equal": true, "linform_core": "0,0,0,0,0,0,0,0,1", "linform_axis": "0,0,0,0,0,0,0,0,1"}, "stage10_axis_nr2": "unit"}

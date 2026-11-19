@@ -1,4 +1,4 @@
-Last updated 2026-11-19 09:35 by M52 (Claude Opus 5.5)
+Last updated 2026-11-19 09:40 by M52 (Claude Opus 5.5)
 
 # M52 notes: (AX)(ii-a) first target, all (h0, g0), split symbolic core
 
@@ -100,7 +100,9 @@ Status: setting up; line runs of chart AN (subset) starting.
   in F_101, matching the census (no hit at 99 points) (`runs/ctrlBr9_g6_p101_sing.txt`). Census scan (M41 code,
   export = core rows + L over Q, `control.py`): hits h0 = 38 (p 103), none (107), 20, 35 (109), 32, 43, 52, 92 (113),
   15, 44, 74, 86 (127), 20, 67 (131) (guard 8h0 + 6 = 0 excluded) (`runs/ctrl9_census_p*.txt`). Pipeline eliminant at
-  p = 113 running (Singular).
+  p = 113 (`runs/ctrlBr9_g6_p113_sing.txt`): vdim 1123, eliminant of degree 1123 with exactly four linear factors
+  h0 = 32, 43, 52, 92 (= -21) mod 113 = the census hits at p = 113. CONTROL PASSED: the symbolic line pipeline sees
+  exactly the planted F_113-points that the independent pointwise census sees (and none at 101 on both sides).
 - `core.py`, `chart.py`: repository root now derived from the file location (cluster-portable); chart output
   unchanged (plane AN sha256 7f491b36... as before). `cluster/gen.sh` rewritten (ratio, optional subsets).
 - `engine.py` (second engine at points: pcross via qslib.engines.axis; stage-9 minimal polynomial of
@@ -112,6 +114,10 @@ Status: setting up; line runs of chart AN (subset) starting.
   eliminates s1): both of degree 338 and IDENTICAL (msolve RUR with w as the separating form in both).
 - `chart.py --keep_labels` (prime-independent row choice); `cluster/gen.sh` takes label lists, tested locally with
   the project Python: B (10 rows, 202 KB, sha256 db629755...) and AN (8 rows, 596 KB, sha256 2f9cf25a...), lint clean.
+
+- ENGINE CHECK at (3,5), (1234,40000) mod 65521: stage-9 minimal polynomials identical (degree 338) and the
+  independent engine's stage-10 nr2 target [1] (`runs/engine_pts.txt`).
+- `--keepvars a5v` (a5v not eliminated, c12 kept): the informative rows keep the same plane degrees (23-25): no gain.
 
 ## Next
 - chart AN on g0 = 6 with the subset, -l 44 -m 300, 4 threads, 25 min; then h0 = 1; chart B subsets; plane.

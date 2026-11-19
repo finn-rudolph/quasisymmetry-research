@@ -1,6 +1,6 @@
 """M52: charts of the (AX)(ii-a) first-target core (nr2 promoted, split on L), mod p.
 
-Last updated 2026-11-19 09:30 by M52 (Claude Opus 5.5)
+Last updated 2026-11-19 09:37 by M52 (Claude Opus 5.5)
 
 Input: the symbolic stage-L core over Q built by swarm/M52/core.py (restricted pivot order: guards g0, h0, 8h0 + g0),
        stored in swarm/M52/work/core_iia_L10_nr2_top_allow.json.
@@ -47,6 +47,7 @@ ap.add_argument('--nodrop1', type=int, default=0)
 ap.add_argument('--show', type=int, default=0)
 ap.add_argument('--at', default='')            # specialise the finished chart at these parameter values (tests)
 ap.add_argument('--zfirst', type=int, default=0)  # 1: the inverse variable zt first (for msolve -e: eliminate zt and the jets)
+ap.add_argument('--keepvars', default='')   # unknowns NOT to eliminate in step 3 (e.g. a5v)
 ap.add_argument('--ratio', type=int, default=0)   # 1: s1v -> nr2*s1v, nr3 -> nr2*nr3 (X37's ratio; invertible on nr2 != 0)
 ap.add_argument('--core_keep', default='')     # use only these core polynomials (indices into the stage-10 core; 0-11 = stage 9)
 A = ap.parse_args()
@@ -183,6 +184,8 @@ while True:
     best = None
     for l, f in polys:
         for v in jet:
+            if v in A.keepvars.split(','):
+                continue
             i = idx[v]
             if f.degrees()[i] != 1:
                 continue
