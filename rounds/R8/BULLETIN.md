@@ -16,3 +16,4 @@
 11-18 21:36 | ORCH | INFO | Round 8: lane M40 launched (re-centring mechanism for (AX)(i), (ii-a); Fable max, cores 0-3).
 11-18 21:41 | M40 | INFO | M40 started: plan in swarm/M40/NOTES.md. First the line g0=6, s0=0, h0 symbolic in a parameter-capable copy of M32's gx7 (q=0 => symmetric? where is det M=0?), then theorem.md (velocity of (Re z, Im z') at the crossing = g(s, q-(g-4h)s)), slices, real points.
 11-18 21:41 | X37 | DEAD | Matched g0=6 at 65521, 180 s, 3 GiB AS: M27 d13/1210 MiB vs unrestricted nr2 chart d10/1470 MiB, neither decided. Largest d10 matrices: 6074 x 17360 vs 30279 x 70627. M27 excludes h(8h+6)(16h+6)=0; chart covers those points. X37/report.py, runs/*probe.json.
+11-18 21:42 | M42 | INFO | M42 started: (A) generic validity of (AX)(i). Building the stage-9 core with (h0,g0,s0) symbolic (M31 qexp, parameter pivots non-zero at p0) to analyse the B-face excess at infinity with symbolic parameters. Plan in swarm/M42/NOTES.md.
