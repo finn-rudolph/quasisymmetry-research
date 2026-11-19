@@ -1,18 +1,24 @@
-Last updated 2026-11-19 01:29 by M45 (Claude Fable 5.2)
+Last updated 2026-11-19 01:42 by M45 (Claude Fable 5.2)
 
 # M45 NOTES: the one-torus test (M28's G7) at the linear level
 
-**STATUS (19 Nov 01:18):** GATE DONE (CLAIM: 30 digits, two engines for the kernel; float64 for scans and second order).
+**STATUS (19 Nov 01:42):** GATE DONE; writing result.md. Proved statements: `theorem.md` (Lemmas 1-4). Summary:
 1. The linearised one-torus system (S1) at ANY axisymmetric torus is a regular linear ODE system of dimension 5 along
-   the poloidal circuit (symbolic, general psi and F; `calc.py general`). M28's singular points P_t = 0 are artefacts.
-2. Solov'ev c = 2: det(M_k(s) - 1) = i e^{5 pi i k q} rho_k(s), rho_k real. Generic torus: kernel 0 for k >= 2,
-   = the two Killing fields for k = 1 (rho_1 = 0 identically, 4e-29). EXCEPTIONAL tori (sign changes of rho_k):
-   k = 2: s = 0.0469740736700255406716671833915092970086 and 0.741722069405; k = 3: 0.014217100444, 0.402421233131,
-   0.743847619187; k = 4: 0.233581408072, ~0.412, ~0.762; k = 5: five; k = 6: four found. One-dimensional non-Killing
-   kernel there, verified at 30 digits for the first one (`verify.py`).
-3. SECOND-order neighbourhood (10 equations for 9 functions): the first-order kernel element does NOT extend at any
-   of the 5 exceptional tori tested (obstruction 7-50 % of the largest term; calibrated: 1e-12 for Killing fields).
-Remaining: robustness (c = 1, 4), kernel description, result.md.
+   the poloidal circuit (symbolic, general psi and F). M28's singular points P_t = 0 are artefacts. Kernel in the mode
+   k = ker(M_k - 1), M_k the monodromy.
+2. Up-down symmetric tori (Solov'ev family): det(M_k(s) - 1) = i e^{5 pi i k q} rho_k(s), rho_k real (Lemma 3). Generic
+   torus: kernel 0 for k >= 2 (30 digits at s = 1/4, k = 2, 3), = the two Killing fields for k = 1. EXCEPTIONAL tori
+   (sign changes of rho_k) for every k = 2..6 and c = 1/2, 1, 2, 4; e.g. k = 2, c = 2:
+   s* = 0.0469740736700255406716671833915092970086. One-dimensional non-Killing kernel, verified to 1e-29 by two
+   engines (`verify.py`).
+3. SECOND-order neighbourhood (10 equations, 9 functions): the first-order kernel does NOT extend at any exceptional
+   torus tested (9 so far; obstruction 7-32 % of the largest term; calibrated on Killing fields; obstruction value
+   cross-checked by an independent Cartesian engine).
+4. WITHOUT up-down symmetry (psi + d z, still an exact Solov'ev equilibrium) the real structure is lost
+   (|det M| != 1, no unimodular multiplier) and the exceptional torus disappears: min over tori of the smallest
+   singular value of M_2 - 1 near s* is 2.5e-4 at d = 0.01. So kernels are codimension 2 in general, 1 under
+   stellarator symmetry.
+Running: `batch2.py 9` (second-order test at the remaining exceptional tori, `runs/batch2_part2.txt`).
 
 ## 0. Formulation used (derived here; one-line proofs)
 
@@ -120,3 +126,16 @@ Safety factor q(s) = (1 / (8 pi sqrt c)) int_0^{2 pi} (1 + sqrt(s) cos tau)^(-3/
 - 01:29 refined root (m = 48, Nc = 28, 240 bits; `runs/hp_root_k2_a_fine.txt`):
   s* = 0.0469740736700255406716671833915092970085810196, k q(s*) = 0.36987842791549652007158276561677,
   singular values of M - 1: 92.92, 2.584, 0.6072, 0.3051, 1.4e-45; |det M - e^{10 pi i k q}| = 1.3e-43.
+- 01:31 `verify.py` with the refined root, NF = 181, 240 bits (`runs/verify_k2_a_NF181.txt`): periodicity 1.6e-42;
+  engine 1 residuals of E1..E6 <= 1e-32 of the largest term; engine 3: |Y| <= 1.5e-33 |Dv||B|, |div v| <= 5.3e-33 |Dv|,
+  |d_n(Y.B)| <= 8e-30, |d_n(Y.K)| <= 2.2e-32.
+- 01:33 generic torus at 200 bits (`runs/hp_generic_s025.txt`), s = 1/4: singular values of M_2 - 1: 979.1, 11.45,
+  1.194, 0.2810, 0.01878; of M_3 - 1: 4148, 20.47, 1.429, 0.2139, 0.02504. Trivial kernel.
+- 01:36 `general_mono.py` (monodromy by field-line integration, any polynomial psi; calibrated at d = 0: reproduces
+  the root, and at d = 0.3, k = 1: two multipliers equal to 1 to 1e-13, k = 0: two). psi = (R^2-1)^2 + 2 R^2 z^2 + d z:
+  d = 0.3, k = 2, torus through R0 = 1.10305: |det M| = 0.9319 (the same for k = 0, 1, 2), multiplier moduli 0.103,
+  0.838, 0.901, 1.207, 9.915: no unimodular multiplier, no symmetry lambda -> 1/conj(lambda). d = 0.01: minimum over R0
+  in [1.09, 1.115] of the smallest singular value of M_2 - 1 is 2.5e-4 (d = 0: 1e-8, the root).
+- 01:41 `batch2.py` part 1 (`runs/batch2_part1.txt`): second-order obstruction at 9 exceptional tori:
+  c = 2: k = 2: 0.21, 0.068; k = 3: 0.32, 0.096, 0.066; c = 1, k = 2 (s* = 0.5736, 0.7241, 0.7759): 0.128, 0.119, 0.116;
+  c = 4, k = 2 (s* = 0.08364): 0.25. Crashed on c = '1/2' (float('1/2') in regular.colloc; fixed); part 2 running.

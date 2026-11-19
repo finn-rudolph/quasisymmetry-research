@@ -1,0 +1,10 @@
+k = 2, c = 2, s* = 0.04697407367002554067166718339150929700858, NF = 181, Nc = 22, prec = 240
+1. periodicity |w(2 pi) - w(0)| / max|w| = 1.6331e-42
+   max |f| = 1 (normalised), max |g| = 3.9073187 , top Fourier coefficients of (f, g): 8.4671e-34
+2. engine 1 (jet form + Fourier differentiation): max |E_i| / max |term of E_i|, i = 1..6:
+    ['1.301e-34', '5.615e-37', '7.884e-35', '2.81e-34', '9.724e-33', '1.039e-34']
+3. engine 3 at tau = 0.3, phi = 0.7: |Y|/(|Dv||B|) = 1.08e-33, |div v|/|Dv| = 4.746e-33, |d_n(Y.B)| = 4.548e-30, |d_n(Y.K)| = 1.083e-32  (|Dv| = 6.684)
+3. engine 3 at tau = 1.9, phi = 2.9: |Y|/(|Dv||B|) = 1.439e-33, |div v|/|Dv| = 4.615e-33, |d_n(Y.B)| = 4.855e-30, |d_n(Y.K)| = 2.227e-32  (|Dv| = 5.312)
+3. engine 3 at tau = 4.1, phi = -1.3: |Y|/(|Dv||B|) = 7.614e-34, |div v|/|Dv| = 2.207e-33, |d_n(Y.B)| = 8.009e-30, |d_n(Y.K)| = 2.18e-32  (|Dv| = 5.023)
+3. engine 3 at tau = 5.5, phi = 0.2: |Y|/(|Dv||B|) = 1.356e-33, |div v|/|Dv| = 5.246e-33, |d_n(Y.B)| = 1.899e-30, |d_n(Y.K)| = 1.745e-32  (|Dv| = 6.435)
+saved swarm/M45/runs/kernel_k2_c2_s0.04697.json

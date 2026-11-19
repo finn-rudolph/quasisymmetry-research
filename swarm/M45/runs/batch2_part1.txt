@@ -1,0 +1,10 @@
+26 sign changes; columns: k, c, s*, k q, smallest singular values of the first-order collocation, obstruction |r|_max / largest term, L2(r), smallest singular value of the h-system
+k = 2 c = 2 s* = 0.046974073670 kq = 0.36988 N = 81: sv 9.0e-13 2.6e-01 | obstruction 2.099e-01  L2(r) = 5.0110e+01  h-system smin 3.8e-02 | first-order residual 4.8e-12
+k = 2 c = 2 s* = 0.741722069405 kq = 1.28780 N = 181: sv 2.4e-12 5.9e-03 | obstruction 6.765e-02  L2(r) = 1.3281e+05  h-system smin 5.6e-05 | first-order residual 3.1e-10
+k = 2 c = 1 s* = 0.573574605535 kq = 1.12270 N = 141: sv 1.3e-12 2.3e-02 | obstruction 1.277e-01  L2(r) = 5.6320e+04  h-system smin 1.4e-04 | first-order residual 1.6e-10
+k = 2 c = 1 s* = 0.724133611680 kq = 1.70857 N = 181: sv 1.8e-12 3.3e-02 | obstruction 1.192e-01  L2(r) = 5.2668e+05  h-system smin 3.1e-05 | first-order residual 1.9e-09
+k = 2 c = 1 s* = 0.775936902376 kq = 2.09068 N = 181: sv 2.0e-12 2.8e-02 | obstruction 1.159e-01  L2(r) = 5.4421e+06  h-system smin 3.4e-06 | first-order residual 4.4e-08
+k = 2 c = 4 s* = 0.083642681725 kq = 0.27136 N = 81: sv 1.3e-12 9.9e-02 | obstruction 2.545e-01  L2(r) = 2.6789e+02  h-system smin 7.8e-02 | first-order residual 1.8e-11
+k = 3 c = 2 s* = 0.014217100444 kq = 0.53750 N = 81: sv 8.5e-13 2.7e-01 | obstruction 3.217e-01  L2(r) = 1.2035e+02  h-system smin 1.6e-02 | first-order residual 3.3e-11
+k = 3 c = 2 s* = 0.402421233131 kq = 0.86255 N = 81: sv 1.1e-12 5.2e-02 | obstruction 9.628e-02  L2(r) = 4.5497e+03  h-system smin 1.6e-03 | first-order residual 2.4e-08
+k = 3 c = 2 s* = 0.743847619187 kq = 1.94724 N = 181: sv 2.6e-12 6.2e-02 | obstruction 6.622e-02  L2(r) = 8.4392e+05  h-system smin 9.5e-06 | first-order residual 4.3e-09

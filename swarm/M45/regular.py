@@ -187,7 +187,7 @@ def monodromy(s, kv, c=2.0, rtol=1e-12, atol=1e-13):
 def colloc(s, kv, N, c=2):
     """Collocation matrix of taudot * D_tau - A on N (odd) equispaced points in tau; float64."""
     psi = solovev_psi(sp.nsimplify(c))
-    cf = float(c)
+    cf = float(sp.Rational(c))
     taus = 2 * np.pi * np.arange(N) / N
     D = np.zeros((N, N))
     for m in range(N):
