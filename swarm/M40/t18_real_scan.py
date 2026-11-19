@@ -15,8 +15,8 @@ from m40_crt import primes_below, rat_rec
 RUNS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'runs')
 npr = int(sys.argv[1])
 ps = primes_below(2 ** 26, npr + 1)
-MODELS = [Model(p, 9, verbose=False) for p in ps]
-onames = MODELS[0].onames_all
+onames = None
+PER = {}             # slice -> list over the primes of the mod-p data (one Model in memory at a time: 240 MB each)
 # 26 odd kernel columns that carry the rank of C at a generic slice (chosen once, mod the first prime, at (3, 5, 7))
 COLS = None
 
@@ -53,23 +53,32 @@ def evalQ(f, point, pw):
     return tot
 
 
+def collect(slices):
+    global onames
+    for p in ps:
+        M = Model(p, 9, verbose=False)
+        onames = M.onames_all
+        for (h, g, s) in slices:
+            B = M.build(h, g, s, verbose=False)
+            Rd = m40_red.reduce_even(B, verbose=False)
+            names = B['names']
+            G = list(B['ctx'].gens())
+            for n in Rd['free']:
+                G[names.index(n)] = B['ctx'].from_dict({})
+            PER.setdefault((h, g, s), []).append(dict(names=names, ev=Rd['ev'], elim=Rd['elim'], free=Rd['free'], inv=[tod(f) for f in Rd['inv']],
+                        esub=[tod(Rd['esub'][names.index(n)].compose(*G)) for n in Rd['elim']],
+                        odd={(st, mon, n): tod(f) for st, mon, row in B['odd'] for n, f in row.items()},
+                        even={(st, mon): tod(f) for st, mon, f in B['inv']}))
+        del M
+
+
 def slice_real(h, g, s):
     t0 = time.time()
     N = 1
     for p in ps[:-1]:
         N *= p
-    per = []
-    for M in MODELS:
-        B = M.build(h, g, s, verbose=False)
-        Rd = m40_red.reduce_even(B, verbose=False)
-        names = B['names']
-        G = list(B['ctx'].gens())
-        for n in Rd['free']:
-            G[names.index(n)] = B['ctx'].from_dict({})
-        per.append(dict(ev=Rd['ev'], elim=Rd['elim'], free=Rd['free'], inv=[tod(f) for f in Rd['inv']],
-                        esub=[tod(Rd['esub'][names.index(n)].compose(*G)) for n in Rd['elim']],
-                        odd={(st, mon, n): tod(f) for st, mon, row in B['odd'] for n, f in row.items()},
-                        even={(st, mon): tod(f) for st, mon, f in B['inv']}))
+    per = PER[(h, g, s)]
+    names = per[0]['names']
     ev, elim = per[0]['ev'], per[0]['elim']
     assert all(d['ev'] == ev and d['elim'] == elim for d in per)
     invQ = [crt_lift([d['inv'][k] for d in per], N) for k in range(len(per[0]['inv']))]
@@ -144,8 +153,12 @@ def slice_real(h, g, s):
 
 
 args = sys.argv[2:]
-for k in range(0, len(args), 3):
+SL = [tuple(Fraction(a) for a in args[k:k + 3]) for k in range(0, len(args), 3)]
+t00 = time.time()
+collect(SL)
+print('mod-p data for %d slices at %d primes collected (%.0fs)' % (len(SL), len(ps), time.time() - t00), flush=True)
+for sl in SL:
     try:
-        slice_real(*[Fraction(a) for a in args[k:k + 3]])
+        slice_real(*sl)
     except Exception as e:
-        print('(%s): ERROR %r' % (','.join(args[k:k + 3]), e), flush=True)
+        print('(%s): ERROR %r' % (','.join(str(x) for x in sl), e), flush=True)

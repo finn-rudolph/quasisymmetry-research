@@ -76,3 +76,21 @@ E_q on the line (0,0)+tt(1,3), p=65521: ok, 202 points in orbits of degrees [2, 
    orbit of degree 34: stage <= 9 conditions hold: True / True; q = 0: True; u_y'' = 0: False; stage 10: rank A 7, rank [A|b] 8, affine True -> EXTENDS: False (17.4s)
    orbit of degree 63: stage <= 9 conditions hold: True / True; q = 0: True; u_y'' = 0: False; stage 10: rank A 7, rank [A|b] 8, affine True -> EXTENDS: False (22.6s)
    orbit of degree 63: stage <= 9 conditions hold: True / True; q = 0: True; u_y'' = 0: False; stage 10: rank A 7, rank [A|b] 8, affine True -> EXTENDS: False (27.7s)
+E_q on the line (0,0)+tt(1,-16), p=65521: ok, 248 points in orbits of degrees [180, 1, 1, 10, 12, 12, 16, 16]
+   orbit of degree 180: stage <= 9 conditions hold: True / True; q = 0: True; u_y'' = 0: True; stage 10: rank A 7, rank [A|b] 8, affine True -> EXTENDS: False (4.8s)
+   orbit of degree 1: stage <= 9 conditions hold: True / True; q = 0: True; u_y'' = 0: True; stage 10: rank A 7, rank [A|b] 8, affine True -> EXTENDS: False (6.4s)
+   orbit of degree 1: stage <= 9 conditions hold: True / True; q = 0: True; u_y'' = 0: True; stage 10: rank A 7, rank [A|b] 8, affine True -> EXTENDS: False (7.8s)
+   orbit of degree 10: stage <= 9 conditions hold: True / True; q = 0: True; u_y'' = 0: True; stage 10: rank A 7, rank [A|b] 8, affine True -> EXTENDS: False (9.5s)
+   orbit of degree 12: stage <= 9 conditions hold: True / True; q = 0: True; u_y'' = 0: True; stage 10: rank A 7, rank [A|b] 8, affine True -> EXTENDS: False (11.2s)
+   orbit of degree 12: stage <= 9 conditions hold: True / True; q = 0: True; u_y'' = 0: True; stage 10: rank A 7, rank [A|b] 8, affine True -> EXTENDS: False (12.9s)
+   orbit of degree 16: stage <= 9 conditions hold: True / True; q = 0: True; u_y'' = 0: True; stage 10: rank A 7, rank [A|b] 8, affine True -> EXTENDS: False (14.5s)
+   orbit of degree 16: stage <= 9 conditions hold: True / True; q = 0: True; u_y'' = 0: True; stage 10: rank A 7, rank [A|b] 8, affine True -> EXTENDS: False (16.3s)
+E_q on the line (1,2)+tt(3,-5), p=65521: ok, 336 points in orbits of degrees [98, 2, 4, 30, 46, 68, 88]
+   orbit of degree 98: stage <= 9 conditions hold: True / True; q = 0: True; u_y'' = 0: False; stage 10: rank A 7, rank [A|b] 8, affine True -> EXTENDS: False (45.6s)
+   orbit of degree 2: stage <= 9 conditions hold: True / True; q = 0: True; u_y'' = 0: False; stage 10: rank A 7, rank [A|b] 8, affine True -> EXTENDS: False (48.7s)
+   orbit of degree 4: stage <= 9 conditions hold: True / True; q = 0: True; u_y'' = 0: False; stage 10: rank A 7, rank [A|b] 8, affine True -> EXTENDS: False (51.7s)
+   orbit of degree 30: stage <= 9 conditions hold: True / True; q = 0: True; u_y'' = 0: False; stage 10: rank A 7, rank [A|b] 8, affine True -> EXTENDS: False (55.0s)
+   orbit of degree 46: stage <= 9 conditions hold: True / True; q = 0: True; u_y'' = 0: False; stage 10: rank A 7, rank [A|b] 8, affine True -> EXTENDS: False (58.9s)
+   orbit of degree 68: stage <= 9 conditions hold: True / True; q = 0: True; u_y'' = 0: False; stage 10: rank A 7, rank [A|b] 8, affine True -> EXTENDS: False (63.5s)
+   orbit of degree 88: stage <= 9 conditions hold: True / True; q = 0: True; u_y'' = 0: False; stage 10: rank A 7, rank [A|b] 8, affine True -> EXTENDS: False (69.3s)
+E_q on the line (0,0)+tt(0,1), p=65521: empty, 0 points in orbits of degrees []

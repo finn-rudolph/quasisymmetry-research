@@ -50,6 +50,14 @@ differential at a fixed point). Put
 
 y is called *transversally rigid* if Pi(y) = 0. (M32's (TR_9) is the weaker Pi(y) inside {a + b = 0}; M32's det M is a
 maximal minor of M after constant-pivot elimination; Pi(y) = 0 wherever that minor is non-zero.)
+Computed fact (exact mod 32003 and 65521 at random points of the coordinate space, `t19_rankC.py`; not proved): rank C
+= 26 identically, i.e. four combinations of the 30 odd kernel coordinates never enter the linearised odd conditions
+(M32: "four odd top-level coordinates are free"). Granting this, M is in effect a square 28 x 28 system and
+
+    y transversally rigid   <=>   rank M(y) = 28;         dim Pi(y) = 28 - rank M(y).
+
+A full rank modulo a prime implies a full rank over Q, so rigidity found mod p at all points of a slice holds at its
+complex and real points.
 
 ## 1. Lemma 1: the velocity of the odd second-jet coordinates (proved; `x1_velocity_check.py`)
 
@@ -188,7 +196,12 @@ non-symmetric sheets for s = 0). On it:
    misses it;
  - q = 0 on a non-symmetric sheet (the failure of (R_B)) is ONE condition: a curve E_q in the (h, g)-plane.
 So (R) cannot be expected for all parameters: for (ii-a) it should fail exactly on the curve E_q and at isolated
-points, for (i) on a curve. What the mechanism does give for all parameters is a REDUCTION of the support: a
+points, for (i) on a curve. (Each of the three failures was then found by computation: result.md Sec. 4, 5.)
+Prescribing more components of the re-centring vector does not give an intermediate test: the true vector r(y)
+satisfies the rows of stages <= 8 automatically (M32's Lemma 5 for the stage-9 jet y), its components along the odd
+kernel coordinates of levels 3..7 are functions of y and those of level 8 are affine in the level-9 coordinates of
+the extension, so "M r = 0 with all known components" is the part of the stage-10 conditions that re-centring along
+e_z sees (K28), not a statement lighter than stage 10. What the mechanism does give for all parameters is a REDUCTION of the support: a
 stage-10 counterexample to (AX)(i) lies over the curve {v in Pi}; one to (AX)(ii-a) lies over E_q or over finitely
 many further points.
 

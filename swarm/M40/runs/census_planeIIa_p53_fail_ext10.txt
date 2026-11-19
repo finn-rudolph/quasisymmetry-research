@@ -1,0 +1,12 @@
+(1,15,0) p=53 chart A: ok, 337 points; ranks: [(291, 7, 8, False, True), (1, 7, 8, False, True), (1, 7, 8, False, True), (3, 7, 8, False, True), (6, 7, 8, False, True), (35, 7, 8, False, True)]; POINTS THAT EXTEND: 0 (18.4s)
+(1,15,0) p=53 chart B: ok, 1 points; ranks: [(1, 7, 8, False, True)]; POINTS THAT EXTEND: 0 (19.3s)
+(2,9,0) p=53 chart A: ok, 337 points; ranks: [(108, 7, 8, False, True), (1, 7, 8, False, True), (2, 7, 8, False, True), (21, 7, 8, False, True), (33, 7, 8, False, True), (45, 7, 8, False, True), (53, 7, 8, False, True), (74, 7, 8, False, True)]; POINTS THAT EX
+(2,9,0) p=53 chart B: ok, 1 points; ranks: [(1, 7, 8, False, True)]; POINTS THAT EXTEND: 0 (21.0s)
+(2,52,0) p=53 chart A: ok, 337 points; ranks: [(142, 7, 8, False, True), (1, 7, 8, False, True), (3, 7, 8, False, True), (6, 7, 8, False, True), (7, 7, 8, False, True), (84, 7, 8, False, True), (94, 7, 8, False, True)]; POINTS THAT EXTEND: 0 (18.0s)
+(2,52,0) p=53 chart B: ok, 1 points; ranks: [(1, 7, 8, False, True)]; POINTS THAT EXTEND: 0 (19.2s)
+(3,27,0) p=53 chart A: ok, 337 points; ranks: [(285, 7, 8, False, True), (2, 7, 8, False, True), (3, 7, 8, False, True), (9, 7, 8, False, True), (38, 7, 8, False, True)]; POINTS THAT EXTEND: 0 (17.7s)
+(3,27,0) p=53 chart B: ok, 1 points; ranks: [(1, 7, 8, False, True)]; POINTS THAT EXTEND: 0 (18.6s)
+(4,30,0) p=53 chart A: ok, 336 points; ranks: [(316, 7, 8, False, True), (1, 7, 8, False, True), (1, 7, 8, False, True), (2, 7, 8, False, True), (16, 7, 8, False, True)]; POINTS THAT EXTEND: 0 (17.8s)
+(4,30,0) p=53 chart B: ok, 1 points; ranks: [(1, 7, 8, False, True)]; POINTS THAT EXTEND: 0 (18.7s)
+(6,38,0) p=53 chart A: ok, 337 points; ranks: [(211, 7, 8, False, True), (126, 7, 8, False, True)]; POINTS THAT EXTEND: 0 (14.7s)
+(6,38,0) p=53 chart B: ok, 1 points; ranks: [(1, 7, 8, False, True)]; POINTS THAT EXTEND: 0 (15.9s)
