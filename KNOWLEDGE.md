@@ -1,4 +1,4 @@
-Last updated 2026-11-19 02:49 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-19 04:10 by the orchestrator (Claude Opus 5.5)
 
 # Knowledge base: lessons across all rounds
 
@@ -189,6 +189,9 @@ K1-K37: added 2026-11-18, extracted from rounds 1-7 by three agents and merged b
 - Reopen if: the symbolic B-face decomposition shows that C2, C6, C3, C4 persist, and the local tests at the special points
   can be made uniform in p.
 
+- Update (M46, 19 Nov): with the symbolic stage-10 core, everything at infinity over p0 except O* is cleared without
+  weights (Lemmas R, E; ACCEPTED). At O*, (b10) is the single condition (O). Do not brief weighted regimes at O*. What
+  remains is a generic lower bound of a local length (K53).
 ### K48. One flux torus: the first neighbourhood is not rigid at symmetric tori, the second is overdetermined
 - Lesson: M28's one-torus system (G7) linearised at an axisymmetric torus is, per toroidal mode, a regular
   5-dim ODE on the poloidal circuit (kernel = ker(M_k - 1)). It is injective on generic Solov'ev tori (so V(B)
@@ -438,6 +441,9 @@ K1-K37: added 2026-11-18, extracted from rounds 1-7 by three agents and merged b
 - Scope: stage-9 core of (AX)(i) on p = (1, -2, 1 + eps), eps = 1e-2 to 1e-4; other drop planes not tracked.
 - Evidence: numerical (msolve roots, 60-digit Newton by the referee). Source: M43 `esc_num.py`, `esc_match.py`,
   `REVIEW.md`; added 2026-11-19 by the referee of M43
+- Update (M46 Prop. 5, ACCEPTED, exact): sigma = (9g0 - 4h0)/(24 g0 h0^4)(s0 - h0)^2 + O((s0 - h0)^3), to the cusp z5 of
+  the boundary cubic C2, for generic (h0, g0) on the plane, where the isolated orbit C3 merges. Stage 10 removes it at
+  that order. Referee: 80-digit Newton at four points of the plane.
 
 ### K49. Periodic linear problems: kernel from the monodromy of the regular ODE; determine the codimension
 - Lesson: Fourier collocation of the original index-2 DAE gave singular values drifting like 1/N (useless as a
@@ -460,6 +466,20 @@ K1-K37: added 2026-11-18, extracted from rounds 1-7 by three agents and merged b
   below 1e-4, Gauss-Newton steps O(1) in them; a trust-region solver keeps lowering it (1.82e-6 -> 1.78e-6 in
   60 steps at M = 12, 9.0e-7 at M = 16). Planar S4 at finite c_a is undecided, leaning neither way.
 - Evidence: numerical (float64), reproduced by the referee. Source: M44 `result.md` item 1, `spec.py`; adds to K24
+
+### K53. Escape to a boundary point, uniformly in parameters: compare one embedded length with its generic value
+- Lesson: At a boundary point z on persistent boundary curves, let L = length(c/I). Here c is the ideal of the
+  reduced boundary curve germ (with tau) and I the chart equations.
+  - If L(p0) is finite and L(p) >= L(p0) for generic p, no solution comes near (p0, z). Upper semicontinuity counts
+    all branches and regimes at once, so no weights are needed.
+  - L(p0) = 0, or L(p0) = 1 together with a rank bound valid for all p, settles the point outright.
+  - L(p0) is cheap: exact rank A, truncated Macaulay dual spaces mod p (rigorous upper bounds, seconds) and Macaulay's
+    bound. Local standard bases (Singular `std`, ordering ds) took more than 10 min even mod 32003.
+  - The real cost is a LOWER bound of L at generic p, i.e. polynomial identities in p; sampling gives only evidence.
+- Scope: (AX)(i) stage 10 over p0 = (1,-2,3/2): z5 (L = 0), z_axis, z6, C1 n C5 (L = 1) cleared. O* (L = 17) is open.
+  Positive control: L(z5) jumps 0 -> 2 on h0 = s0, where the stage-9 core escapes.
+- Evidence: proved (M46 Lemma E, Theorem 1, ACCEPTED). Source: `swarm/M46/theorem.md` Sec. 2, 5, `REVIEW.md`; added
+  2026-11-19 by the referee of M46
 
 ## C. Process
 
