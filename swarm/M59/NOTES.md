@@ -119,3 +119,10 @@ Last updated 2026-11-19 16:38 by M59 (Claude Opus 5.5)
   exchanged chart h = s^2 (sigma + 113/320), branch order 2 / vdim 2) = 12018.  Both EQUAL the modular values.
   Bug found and fixed on the way: for an exchanged chart the branch constant is 1/tau (both scripts); the M57
   regression test still gives 2425 / 4368.
+- 18:45 POINT CERTIFICATE over Q(i) at the non-real quintic points (h, s) = (i/2, -i/3) (and by conjugation
+  (-i/2, i/3)): `pointcert59.py`: Singular (minpoly I^2+1) std = 1, lift 1 = sum c_j F_j (14 non-zero cofactors);
+  independent flint check over Q[I, x] mod I^2 + 1: IDENTITY VERIFIED; fault (+1/7 in a cofactor) FAILED; control at
+  (i/2, 0) (s = 0): not the unit ideal (lift refused).  `runs/pointcert_q5_i.txt`.
+  Quintic orders: only rev (1378) and degdesc (1574) have a rest prime to degasc_rev's; the degasc family shares
+  factors with degasc_rev (22-240).  degdesc avoids 4t^2+1 (then no point certificate is needed); with rev the point
+  certificate covers 4t^2 + 1 = 0.
