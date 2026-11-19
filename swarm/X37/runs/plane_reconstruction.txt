@@ -1,0 +1,2 @@
+plane ratio_h passes 4 exact modular reconstruction checks for 21 pivots and all 87 original rows; 49 surviving rows.
+plane imag_h passes 4 exact modular reconstruction checks for 21 pivots and all 87 original rows; 47 surviving rows.

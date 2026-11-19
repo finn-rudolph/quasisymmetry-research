@@ -1,4 +1,4 @@
-Last updated 2026-11-18 23:01 by X37
+Last updated 2026-11-18 23:08 by X37
 
 # X37 — formulation benchmarks for (AX)
 
@@ -13,7 +13,7 @@ At the matched 180 s budget, the stage-11 chart rescaled by $r_2$ on $g=6,\ h\ne
 | $g=-8h,\ h\ne0,\ r_2=r_3=0$ | 9 | **exact** over Q, referee pending | $y_2=0$. FLINT and Singular independently obtain a constant gcd from the same four integer equations. |
 | $g=-8h,\ h\ne0$, first target $r_2$ | 11 | **CLAIM**, primes 65521 and 32009 | Unit ideal in 124.59 and 147.27 s, respectively, with 1491 MiB peak RSS at each prime. The independent historical M27 calculation excludes all such jets already at stage 10 at both primes. |
 | $g=-8h,\ h\ne0,\ r_2=0$, $r_3$ free | 10 | **CLAIM**, same two primes | $y_2=0$. Native M27 unit in 37.617 and 43.636 s, respectively. After establishing $r_2=0$, run the $y_2$ target immediately. |
-| $h=0,\ g=6$, first target $r_2$ | 10 | **CLAIM**, same two primes | Unit ideals in 0.572 and 0.556 s. This decides the single fibre omitted by the $h\ne0$ split on this line. |
+| $h=0,\ g=6$, first target $r_2$ | 10 | **CLAIM**, same two primes | First-target units in 0.572 and 0.556 s. With $r_2=0$, the complementary $y_2$ target also gave units in 0.019 and 0.022 s. These decide (ii-a) on the single omitted fibre. |
 | $g=-8h,\ h\ne0,\ r_2=r_3=0$ | 9 and 10 | **CLAIM**, independent M27 engine at both primes | $y_2$-inverted units in 0.059 and 0.056 s at stage 9, and 0.075 and 0.074 s at stage 10. |
 
 Without appending either jet, native M27's stage-10 diagonal $y_2$ target was still at degree 13 after 180.11 s, with peak RSS 954 MiB (65521). The extra $r_2=0$ equation alone therefore changes the local outcome. The earlier independent $r_3$ jobs took 10 h 31 min and 8 h 22 min, respectively, for a target that (ii-a) does not require.
@@ -22,7 +22,7 @@ The characteristic-zero argument starts from the genuine stage-9 Cartesian expor
 
 ## First target at a fixed budget
 
-Each time is one observed run. The default prime is 65521. All rows use cores 12–15, four threads, a hard 3 GiB address limit, exact F4 (`-l 2 -g 2 -m 2000 -v 2`) and a solver timeout of 180 s. The timings start at solver launch. Peak RSS is measured in MiB. The degree is the last selected F4 degree, including an unfinished selection. High input degrees can produce larger degrees earlier. Counts include inverse or saturation polynomials.
+Timings and RSS are benchmark CLAIMs from one run per entry. The default prime is 65521. All rows use cores 12–15, four threads, a hard 3 GiB address limit, exact F4 (`-l 2 -g 2 -m 2000 -v 2`) and a solver timeout of 180 s. The timings start at solver launch. Peak RSS is measured in MiB. The degree is the last selected F4 degree, including an unfinished selection. High input degrees can produce larger degrees earlier. Counts include inverse or saturation polynomials.
 
 | Domain and formulation | Stage | Variables / equations | Seconds | MiB | Last degree | Answer |
 |---|---:|---:|---:|---:|---:|---|
@@ -63,11 +63,15 @@ There is a reproducible implementation issue in this installation of msolve 0.11
 
 ## Symbolic input and rational check
 
-The stage-11 first chart for the two-parameter plane was generated locally at 65521 in 13.69 s with peak RSS 346 MiB using the cached M31 export. The strict input contains 49 jet equations and $h_0 g_0 r_2t-1$ in nine variables, with maximum degree 34 and 35,155 terms in the largest equation. Its 10,737,845 bytes have SHA-256 `55bb5c461a08380da8063ab7df36fd3b9acd252881c2e94eeb8f62e86e93d52b`. The metadata is archived and the script regenerates the input.
+The stage-11 first chart for the two-parameter plane was generated locally at 65521 in 13.69 s with peak RSS 346 MiB using the cached M31 export. The strict input contains 49 jet equations and $h_0 g_0 r_2t-1$ in nine variables, with maximum degree 34 and 35,155 terms in the largest equation. Its 10,737,845 bytes have SHA-256 `55bb5c461a08380da8063ab7df36fd3b9acd252881c2e94eeb8f62e86e93d52b`. The complementary plane generator at the same prime produced 47 jet equations and a guard in eight variables, 1,567,284 bytes in 4.72 s at 88 MiB. For both plane charts, four evaluations independently reconstructed all 87 stage-11 raw residuals after reversing 21 affine pivots. The metadata is archived and the scripts regenerate both inputs. [Reconstruction results](runs/plane_reconstruction.txt).
 
 For the full first chart on $g=6,\ h r_2\ne0$, the rational generator produced 49 stage-11 rows in seven variables before the inverse. Singular did not finish the rational basis/lift in 90 s. The whole probe took 96.03 s and 497 MiB. For the separate diagonal conditional at stage 10, a fresh Singular lift and FLINT multiplication verified an identity with 13 nonzero multipliers and 667 terms in 20.00 s. The smaller stage-9 resultant argument supplies the archived certificate. [Rational lift harness](rational.sh).
 
+## Part (i)
+
+For $a_0=0,\ k_0=1,\ g_0=6$ at $p=65521$, M25's native generator with both $h_0$ and $s_0$ symbolic finished stage 9 with eight conditions in 173.1 s. During stage 10 FLINT failed a 17,167,600-byte allocation under the 3 GiB address limit. The generator exited 134 after 220.90 s, with peak RSS 2758 MiB and no solver input. The reported pivot guards included $2h_0+s_0$, $h_0$ and $s_0$. The archived one-parameter control $(1,6,s_0)$ on $s_0(s_0+2)\ne0$ returned a unit at stage 10 at 65521 (68 s to generate, 132 s to solve, 651 MB, F4 degree 12). The new plane benchmark leaves (i) open. [Plane generator run](runs/i_g6_hs_gen.txt) · [native wrapper](part_i.py) · [line control](PRIOR_ART.md).
+
 ## Reproduction
 
-From the repository root run `bash swarm/X37/replay.sh recorded` for the compact logs and historical sources, `bash swarm/X37/replay.sh exact` to regenerate the four equations and run the two independent resultant checks, or `bash swarm/X37/replay.sh benchmarks` to rebuild the solver inputs and rerun the experiments serially. `swarm/sw run X37 swarm/X37/report.py --at-degree 13` displays the common-degree comparison. The per-run `*.probe.json` files contain the command, limits, sampled RSS and F4 matrix dimensions. The corresponding input metadata records its SHA-256. All generators use qslib's checked writer. [Campaign scripts](replay.sh) · [timing and memory report](report.py).
+From the repository root run `bash swarm/X37/replay.sh recorded` for the compact logs and historical sources, `bash swarm/X37/replay.sh exact` to regenerate the four equations and run the two independent resultant checks, or `bash swarm/X37/replay.sh benchmarks` to rebuild the solver inputs and rerun the experiments serially. `swarm/sw run X37 swarm/X37/report.py --at-degree 13` displays the common-degree comparison. The per-run `*.probe.json` files contain the command, limits, sampled RSS and F4 matrix dimensions. The corresponding input metadata records its SHA-256. Every msolve input uses qslib's checked writer. [Campaign scripts](replay.sh) · [timing and memory report](report.py).
 

@@ -1,0 +1,26 @@
+pivot ni2 <- D[0,0,1] = 6*s1v; numerator terms 1
+pivot ni3 <- D[1,0,1] = 4000; numerator terms 5
+pivot ni4 <- D[2,0,1] = 4001; numerator terms 14
+pivot a2v <- T[2,1,0] = 1; numerator terms 3
+stage 7 rows 6 largest 12 seconds 0.66
+pivot ni5 <- D[3,0,1] = 9944; numerator terms 33
+pivot a3v <- T[3,1,0] = 22673; numerator terms 11
+stage 8 rows 12 largest 32 seconds 0.66
+pivot ni6 <- D[4,0,1] = 1036; numerator terms 75
+pivot a4v <- T[4,1,0] = 28008; numerator terms 31
+stage 9 rows 28 largest 77 seconds 0.67
+pivot ni7 <- D[5,0,1] = 19913; numerator terms 163
+pivot a5v <- T[5,1,0] = 29698; numerator terms 74
+stage 10 rows 44 largest 166 seconds 0.68
+pivot s2v <- T[0,0,3] = 25531; numerator terms 5
+pivot nr4 <- D[0,0,3] = 20994; numerator terms 9
+pivot s3v <- T[1,0,3] = 6185; numerator terms 12
+pivot nr5 <- D[1,0,3] = 3329; numerator terms 18
+pivot s4v <- T[0,0,5] = 6183; numerator terms 25
+pivot nr6 <- D[0,0,5] = 8015; numerator terms 33
+pivot s5v <- T[1,0,5] = 27524; numerator terms 39
+pivot nr7 <- D[1,0,5] = 9312; numerator terms 50
+pivot a6v <- D[3,0,3] = 25044; numerator terms 49
+time before writer 0.698
+{"line": "point0", "level": 10, "prime": 32009, "form": "imag", "variant": "rab", "variables": ["s1v", "nr3", "tt"], "polynomial_count": 13, "bytes": 4865, "guard": "6*s1v", "sha256": "a1a4260b80299ded3567509e6f4b0ec99edb4e8e1643dd51fa1bc0b6aeb67888", "max_terms": 42, "max_degree": 8}
+generator wall 0.84 s, peak 43072 KiB

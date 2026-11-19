@@ -1393,5 +1393,12 @@
   ]
  ],
  "last_degree": 2,
- "kernels": []
+ "kernels": [],
+ "unit_output": {
+  "prime": 32009,
+  "basis": [
+   "1"
+  ],
+  "sha256": "c3e73f9f23c7d9ee7b3cd8800f7ea350a2e0a8ebef0f355f7cedaaf580d1b0d8"
+ }
 }

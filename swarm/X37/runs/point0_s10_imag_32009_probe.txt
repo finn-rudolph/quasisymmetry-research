@@ -1,0 +1,9 @@
+{"input": "point0_s10_imag_32009.ms", "timeout": 180, "seconds": 0.022, "peak_kib": 19392, "returncode": 0, "status": "unit", "reason": "", "variables": ["s1v", "nr3", "tt"], "address_space_bytes": [3221225472, 3221225472], "last_degree": 3}
+Last solver lines: 
+Grobner basis has a single element
+No solution
+
+
+------------------------------------------------------------------------------------
+msolve overall time           0.00 sec (elapsed) /  0.00 sec (cpu)
+------------------------------------------------------------------------------------

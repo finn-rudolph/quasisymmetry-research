@@ -363,5 +363,12 @@
   ]
  ],
  "last_degree": 2,
- "kernels": []
+ "kernels": [],
+ "unit_output": {
+  "prime": 65521,
+  "basis": [
+   "1"
+  ],
+  "sha256": "aad36340a0dfa599d05ce8bf629da611c287b910c7dc56cf4831032127029fe9"
+ }
 }

@@ -620,5 +620,12 @@
    208,
    142
   ]
- ]
+ ],
+ "unit_output": {
+  "prime": 1073741827,
+  "basis": [
+   "1"
+  ],
+  "sha256": "6ebddfec5a8a0c11a1a07998301bf4cc7eb466d5002e71d2c1896ddd81bb4f23"
+ }
 }

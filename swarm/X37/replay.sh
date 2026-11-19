@@ -1,4 +1,4 @@
-# Last updated 2026-11-18 23:00 by X37
+# Last updated 2026-11-18 23:07 by X37
 # From the repository root. Each generator and solver uses the lane runner.
 set -eu
 lane=swarm/X37
@@ -40,6 +40,11 @@ case "${1:-recorded}" in
     SW_TIMEOUT=260 swarm/sw run X37 "$lane/check_chart.py" --plane > "$lane/runs/plane_reconstruction.txt"
     /usr/bin/time -f 'generator wall %e s, peak %M KiB' env SW_TIMEOUT=320 swarm/sw run X37 "$lane/generate.py" --line plane --level 11 --form imag_h --out "$lane/runs/plane_s11_imag_h_65521.ms" > "$lane/runs/plane_s11_imag_h_65521_gen.txt" 2>&1
     bash "$lane/part_i.sh"
+    for prime in 65521 32009; do bash "$lane/secondary.sh" point0 "$prime"; done
+    bash "$lane/secondary.sh" g6 65521
+    if rg -q '"status": "unit"' "$lane/runs/g6_s10_imag_65521.probe.json"; then
+        bash "$lane/secondary.sh" g6 32009
+    fi
     swarm/sw run X37 "$lane/capture.py"
     ;;
   *) echo "Use recorded, exact, or benchmarks." >&2; exit 2 ;;
