@@ -1,0 +1,19 @@
+26 sign changes; columns: k, c, s*, k q, smallest singular values of the first-order collocation, obstruction |r|_max / largest term, L2(r), smallest singular value of the h-system
+k = 3 c = 1/2 s* = 0.591310544413 kq = 2.48075 N = 141: sv 1.1e-12 1.4e-02 | obstruction 1.439e-01  L2(r) = 1.6106e+05  h-system smin 7.0e-05 | first-order residual 2.0e-08
+k = 3 c = 1/2 s* = 0.652290953213 kq = 2.89809 N = 141: sv 1.4e-12 2.1e-02 | obstruction 1.410e-01  L2(r) = 2.3112e+05  h-system smin 1.0e-05 | first-order residual 1.5e-07
+k = 3 c = 1/2 s* = 0.706276787244 kq = 3.41094 N = 141: sv 1.8e-12 1.4e-02 | obstruction 1.379e-01  L2(r) = 1.9054e+06  h-system smin 1.3e-05 | first-order residual 9.4e-05
+k = 3 c = 1/2 s* = 0.741720130103 kq = 3.86336 N = 181: sv 2.3e-12 1.1e-02 | obstruction 1.365e-01  L2(r) = 2.3325e+07  h-system smin 2.6e-06 | first-order residual 3.9e-06
+k = 3 c = 1/2 s* = 0.766674307925 kq = 4.26380 N = 181: sv 2.6e-12 1.4e-02 | obstruction 1.355e-01  L2(r) = 2.7674e+07  h-system smin 2.4e-06 | first-order residual 1.7e-04
+k = 4 c = 2 s* = 0.233581408072 kq = 0.90832 N = 81: sv 1.1e-12 1.1e-01 | obstruction 5.187e-01  L2(r) = 2.5914e+03  h-system smin 3.2e-03 | first-order residual 7.6e-10
+k = 4 c = 2 s* = 0.410354898329 kq = 1.16480 N = 81: sv 1.2e-12 1.5e-01 | obstruction 3.501e-01  L2(r) = 1.9336e+04  h-system smin 1.4e-03 | first-order residual 9.1e-08
+k = 4 c = 2 s* = 0.763935394051 kq = 2.81049 N = 181: sv 3.9e-12 3.8e-02 | obstruction 6.499e-02  L2(r) = 8.1946e+05  h-system smin 1.8e-05 | first-order residual 3.5e-08
+k = 5 c = 2 s* = 0.074085498597 kq = 0.95011 N = 81: sv 1.0e-12 2.1e-01 | obstruction 1.014e-01  L2(r) = 7.4319e+03  h-system smin 3.8e-03 | first-order residual 1.6e-10
+k = 5 c = 2 s* = 0.159156171075 kq = 1.04031 N = 81: sv 1.1e-12 1.7e-01 | obstruction 1.064e-01  L2(r) = 1.4065e+04  h-system smin 2.0e-03 | first-order residual 5.3e-10
+k = 5 c = 2 s* = 0.708370032951 kq = 2.86219 N = 141: sv 3.8e-12 1.4e-02 | obstruction 6.617e-02  L2(r) = 5.6136e+05  h-system smin 3.4e-05 | first-order residual 1.2e-06
+k = 5 c = 2 s* = 0.776106428467 kq = 3.69856 N = 181: sv 5.8e-12 4.9e-03 | obstruction 6.313e-02  L2(r) = 3.3369e+06  h-system smin 1.7e-05 | first-order residual 5.8e-06
+k = 5 c = 2 s* = 0.799111484632 kq = 4.11012 N = 181: sv 6.9e-12 1.3e-02 | obstruction 6.181e-02  L2(r) = 6.0665e+06  h-system smin 3.9e-06 | first-order residual 3.2e-04
+k = 6 c = 2 s* = 0.060841975136 kq = 1.12502 N = 81: sv 1.0e-12 1.4e-01 | obstruction 1.110e-01  L2(r) = 1.7507e+03  h-system smin 8.1e-03 | first-order residual 4.6e-11
+k = 6 c = 2 s* = 0.576131713855 kq = 2.39539 N = 141: sv 2.8e-12 4.6e-03 | obstruction 8.081e-02  L2(r) = 3.1754e+04  h-system smin 4.0e-04 | first-order residual 3.0e-10
+k = 6 c = 2 s* = 0.738484734878 kq = 3.81701 N = 181: sv 6.2e-12 5.6e-03 | obstruction 6.450e-02  L2(r) = 3.3656e+05  h-system smin 2.2e-05 | first-order residual 9.6e-08
+k = 6 c = 2 s* = 0.779462176225 kq = 4.50393 N = 181: sv 8.0e-12 8.9e-03 | obstruction 6.182e-02  L2(r) = 3.8748e+06  h-system smin 1.7e-05 | first-order residual 1.4e-04
+[sw] 10 min since your last sync: update swarm/M45/NOTES.md, then run  swarm/sw sync M45 <TAG> "..."

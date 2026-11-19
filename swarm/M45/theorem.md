@@ -19,8 +19,8 @@ So the first-order neighbourhood of T is described by {(E1), (E2), (E3), (E4), d
 for the six functions (X, X_psi)|_T; with beta kept as an unknown this is {(E1), (E2), (C1), (C2)} for (X, beta).
 
 Axisymmetric background: psi(R, z) with grad psi != 0 on the closed curve Gamma = {psi = s} in the half-plane R > 0,
-F = R B_phi a function of psi, B = (psi_z/R, F/R, -psi_R/R) in (e_R, e_phi, e_z), K = R e_phi (B x K = grad psi), u = K,
-T = Gamma rotated. On functions of (R, z): T := B_pol.grad = (psi_z d_R - psi_R d_z)/R (derivative along the field
+F = R B_phi a function of psi, B = (psi_z/R, F/R, -psi_R/R) in (e_R, e_phi, e_z), K = R e_phi (B x K = grad psi), u = K
+(so M28's flux label is -psi + const; the orientation plays no role below), T = Gamma rotated. On functions of (R, z): T := B_pol.grad = (psi_z d_R - psi_R d_z)/R (derivative along the field
 line, written ' below) and G := grad psi . grad. A toroidal mode is v = e^{i k phi}(v_R, v_phi, v_z)(R, z); put
 f := v|_Gamma and g := (G v)|_Gamma (componentwise; six functions on the circle Gamma, periodic).
 
