@@ -2,7 +2,7 @@ Last updated 2026-11-19 00:50 by M41 (Claude Opus 5.5)
 
 # M41 notes: exceptional set of (AX)(i), (ii-a) by census over F_p
 
-Status: CEN1 done (no hit anywhere); local (ii-a) 37-47 done (no hit), 53-61 running; (i) F_31^3 running; waiting for
+Status: CEN1 done (no hit anywhere); local (ii-a) 37-53 done (no hit), 59-61 running; (i) F_31^3 running; waiting for
 CEN2 (special lines), CEN3 (h0 = 0 over F_p-bar), CEN4 (stage-9 control on h0 = 0). Then result.md.
 
 ## Plan (from MISSION.md, revised after PRIOR_ART.md)
@@ -116,3 +116,7 @@ CEN2 (special lines), CEN3 (h0 = 0 over F_p-bar), CEN4 (stage-9 control on h0 = 
   parameters -> -parameters: hits come in +- pairs (control lines; h0 = 0: +-25, +-30 mod 101), censuses could visit
   half the points, and on h0 = 0 the eliminant in g0 is even (a u = g0^2 chart could halve CEN3; not tried).
 - 01:40 CEN3peek (ORCH): all four CEN3 jobs still in step 1 (stage-9 RUR on h0 = 0) after ~2 h, 8 cores, 64G.
+- 02:00 `even_line.py`: the (ii-a) line h0 = 0 in the chart of the sign symmetry (t = g0, odd unknowns = t*y, u = t^2,
+  pivots in u as guards): stage 9 becomes 27 conditions in 13 unknowns + u (as the sub-core, but the eliminant in u
+  has half the degree). Running locally at p = 101 (msolve -P 1).
+- (ii-a) F_53^2 complete (2756 points): no hit. 59 running; (i) F_31^3 at ~2/3.
