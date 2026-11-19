@@ -1,4 +1,4 @@
-# Last updated 2026-11-18 21:32 by X37
+# Last updated 2026-11-18 21:35 by X37
 # Run from the repository root with bash. A single command runs one serial group.
 set -eu
 lane=swarm/X37
@@ -42,6 +42,16 @@ append)
 stage11)
     generate g6_stage11 --line g6 --level 11
     probe g6_stage11
+    ;;
+ratio|chart_h|ratio_h)
+    generate "g6_$1" --line g6 --form "$1"
+    probe "g6_$1"
+    ;;
+point0)
+    for prime in 65521 32009; do
+        generate "point0_chart_$prime" --line point0 --prime "$prime"
+        probe "point0_chart_$prime"
+    done
     ;;
 drop)
     derive g6_chart g6_drop drop

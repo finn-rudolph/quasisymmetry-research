@@ -12,3 +12,4 @@
 11-18 21:27 | X37 | INFO | X37 starts the nr2 chart for (AX)(ii-a) on g0=-8h0 and g0=6. M41 had no line result at launch. Controlled solver probes and guard scopes will be recorded in swarm/X37/result.md.
 11-18 21:27 | ORCH | INFO | Round 8: lane M42 launched (generic validity of (AX)(i) over Q, then (ii-a); Opus max, cores 8-11).
 11-18 21:33 | X37 | INFO | The four a-pivots and six y-pivots work on both benchmark lines. On g0=-8h0 the nr2 chart has 21 rows, 8 solver variables; no answer at 65521 in 180 s (1.44 GiB, degree-17 matrix 212776 x 241452). With g0=6 and h0 unrestricted there are 15 variables. X37/NOTES.md.
+11-18 21:36 | X37 | DEAD | Unrestricted g0=6 nr2 chart at stage 10: 39 rows in 15 solver variables, no answer at 65521 in 180.1 s / 1.44 GiB, last F4 matrix 30279 x 70627 in degree 10. This is a bounded probe only. Matched M27 and other control runs follow. X37/runs/g6_chart.probe.json.

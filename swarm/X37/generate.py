@@ -1,4 +1,4 @@
-# Last updated 2026-11-18 21:29 by X37
+# Last updated 2026-11-18 21:34 by X37
 """Generate localized (AX)(ii-a) line inputs from M31's Cartesian equations."""
 import argparse
 import json
@@ -17,7 +17,7 @@ sys.path.insert(0, str(HERE.parent / "M31"))
 from qexp import QEng
 
 
-def read_rows(level, line, prime, adapted):
+def read_rows(level, line, prime, form):
     """Choose the named pivots in the full export before restricting to a line."""
     cache = RUNS / f"iia_L{level}.raw.json"
     old = HERE.parent / "M31" / "runs" / f"iia_L{level}.json"
@@ -34,17 +34,20 @@ def read_rows(level, line, prime, adapted):
     ctx = nmod_mpoly_ctx.get(names, prime, Ordering.degrevlex)
     gen = dict(zip(names, ctx.gens()))
     gval = -8 * gen["h0"] if line == "diag" else ctx.constant(6)
-    hval = ctx.constant(1) if line == "point" else gen["h0"]
+    hval = {"point": ctx.constant(1), "point0": ctx.constant(0)}.get(line, gen["h0"])
     if line == "plane":
         gval = gen["g0"]
     images = list(ctx.gens())
     images[names.index("g0")] = gval
     images[names.index("h0")] = hval
-    if adapted:
+    if form != "loose":
+        scale = gen["nr2"] if form.startswith("ratio") else ctx.constant(1)
         for i, n in enumerate(names):
             if n.startswith("s") and n.endswith("v"):
                 j = int(n[1:-1])
-                images[i] -= (j + 1) * pow(2, -1, prime) * gen[f"ni{j+1}"]
+                images[i] = scale * (gen[n] - (j + 1) * pow(2, -1, prime) * gen[f"ni{j+1}"])
+            if n.startswith("ni") or (n.startswith("nr") and n != "nr2"):
+                images[i] = scale * gen[n]
     out = []
     for stage, label, terms in raw["conds"]:
         coefficients = {}
@@ -143,9 +146,13 @@ class System:
 
 def build(line, level, prime, form):
     start = time.monotonic()
-    chart = form == "chart"
-    ctx, names, raw = read_rows(level, line, prime, chart)
+    chart = form != "loose"
+    ctx, names, raw = read_rows(level, line, prime, form)
     params = ["g0"] if line == "plane" else (["h0"] if line == "diag" else [])
+    if form.endswith("_h") and line != "diag":
+        if line not in ("g6","plane"):
+            raise ValueError("h0-split is for a symbolic h0")
+        params.append("h0")
     system = System(ctx, names, params + (["nr2"] if chart else []), prime)
     active = []
     for stage in range(5, level + 1):
@@ -158,8 +165,9 @@ def build(line, level, prime, form):
             active = system.eliminate(active, f"ni{j+1}", f"D[{j-1},0,1]")
             if j >= 3:
                 active = system.eliminate(active, f"a{j}v", f"T[{j-3},0,3]")
-        print("stage", stage, "rows", len(active), "largest", max(len(f) for _, _, f in active),
-              "seconds", round(time.monotonic()-start, 2), flush=True) if active else None
+        if active:
+            print("stage", stage, "rows", len(active), "largest", max(len(f) for _, _, f in active),
+                  "seconds", round(time.monotonic()-start, 2), flush=True)
     active = system.clean(active)
     protected = {"g0", "h0", "nr2", "nr3", "a2v"} | {n for n in names if n.startswith("a")}
     if not chart:
@@ -173,7 +181,7 @@ def write_case(line, level, prime, form, variant, output):
     ctx, names, rows, system = build(line, level, prime, form)
     gen = dict(zip(names, ctx.gens()))
     guard = gen["nr2"]
-    if line == "diag":
+    if line == "diag" or form.endswith("_h"):
         guard *= gen["h0"]
     if line == "plane":
         guard *= gen["g0"]
@@ -199,10 +207,10 @@ def write_case(line, level, prime, form, variant, output):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--line", choices=["diag", "g6", "point", "plane"], required=True)
+    parser.add_argument("--line", choices=["diag", "g6", "point", "point0", "plane"], required=True)
     parser.add_argument("--level", type=int, choices=[9,10,11], default=10)
     parser.add_argument("--prime", type=int, default=65521)
-    parser.add_argument("--form", choices=["chart","loose"], default="chart")
+    parser.add_argument("--form", choices=["chart","chart_h","ratio","ratio_h","loose"], default="chart")
     parser.add_argument("--variant", choices=["rab","drop","sat"], default="rab")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()

@@ -1,4 +1,4 @@
-# Last updated 2026-11-18 21:30 by X37
+# Last updated 2026-11-18 21:35 by X37
 """Run M27's ax9_post.py unchanged, routing its exports into this lane."""
 import argparse
 import json
@@ -23,12 +23,12 @@ tag = f"{options.line}_m27_{options.prime}"
 def write_checked(path, names, polys, prime):
     selected = [name for i, name in enumerate(names) if any(f.degrees()[i] for f in polys)]
     path = Path(path)
-    # Only retain the baseline plus any target needed here. The native variable order is preserved.
+    # Preserve the generator's declared order for every target, including its auxiliary variables.
+    used = polys[0].context().drop_gens([name for name in names if name not in selected])
+    compact = [f.project_to_context(used) for f in polys]
+    info = write_input(path, compact, prime, selected)
+    assert lint_file(path).ok
     if path.stem.endswith(("_base", "_nr2", "_ni2")):
-        used = polys[0].context().drop_gens([name for name in names if name not in selected])
-        compact = [f.project_to_context(used) for f in polys]
-        info = write_input(path, compact, prime, selected)
-        assert lint_file(path).ok
         summary = dict(variables=info.variables, polynomial_count=len(polys),
                        max_degree=max(int(f.total_degree()) for f in polys),
                        max_terms=max(len(f) for f in polys), sha256=info.sha256,
