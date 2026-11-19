@@ -1,0 +1,101 @@
+loaded 19 0.2 s
+vars ['s1v', 's2v', 'nr2', 'nr3', 'ni2', 'h0', 'g0', 's0']
+ 0 terms   1829 tdeg 15 degs [3, 1, 6, 2, 3, 11, 8, 10]
+ 1 terms   6698 tdeg 19 degs [4, 2, 8, 3, 4, 14, 11, 13]
+ 2 terms    783 tdeg 12 degs [3, 1, 5, 2, 3, 9, 7, 8]
+ 3 terms   3301 tdeg 16 degs [4, 1, 7, 2, 4, 12, 9, 11]
+ 4 terms  14032 tdeg 22 degs [5, 2, 9, 3, 5, 17, 13, 14]
+ 5 terms   8349 tdeg 21 degs [4, 2, 8, 3, 4, 16, 12, 13]
+ 6 terms  25180 tdeg 25 degs [5, 2, 10, 3, 5, 19, 14, 16]
+ 7 terms   4262 tdeg 17 degs [4, 1, 7, 2, 4, 13, 10, 11]
+ 8 terms   4285 tdeg 18 degs [4, 1, 7, 2, 4, 14, 10, 11]
+ 9 terms  14207 tdeg 22 degs [5, 2, 9, 3, 5, 17, 13, 14]
+10 terms  10767 tdeg 21 degs [4, 2, 9, 3, 4, 16, 12, 14]
+11 terms   8446 tdeg 20 degs [4, 2, 8, 3, 4, 15, 12, 13]
+12 terms   8352 tdeg 21 degs [4, 2, 8, 3, 4, 16, 12, 13]
+13 terms   1829 tdeg 15 degs [3, 1, 6, 2, 3, 11, 8, 10]
+14 terms   1058 tdeg 13 degs [3, 1, 5, 2, 3, 10, 8, 8]
+15 terms  25179 tdeg 25 degs [5, 2, 10, 3, 5, 19, 14, 16]
+16 terms  14032 tdeg 22 degs [5, 2, 9, 3, 5, 17, 13, 14]
+17 terms  40435 tdeg 27 degs [6, 2, 11, 4, 6, 21, 15, 17]
+18 terms  14032 tdeg 22 degs [5, 2, 9, 3, 5, 17, 13, 14]
+ 0 x-deg  6 p-deg 15
+ 1 x-deg  8 p-deg 19
+ 2 x-deg  5 p-deg 12
+ 3 x-deg  7 p-deg 16
+ 4 x-deg  9 p-deg 22
+ 5 x-deg  8 p-deg 21
+ 6 x-deg 10 p-deg 25
+ 7 x-deg  7 p-deg 17
+ 8 x-deg  7 p-deg 18
+ 9 x-deg  9 p-deg 22
+10 x-deg  9 p-deg 21
+11 x-deg  8 p-deg 20
+12 x-deg  8 p-deg 21
+13 x-deg  6 p-deg 15
+14 x-deg  5 p-deg 13
+15 x-deg 10 p-deg 25
+16 x-deg  9 p-deg 22
+17 x-deg 11 p-deg 27
+18 x-deg  9 p-deg 22
+pair  0  1 common   1313 of   1829   6698; diff(lc) terms   7214 tdeg 19
+pair  0  5 common    930 of   1829   8349; diff(lc) terms   9248 tdeg 21
+pair  0  7 common   1786 of   1829   4262; diff(lc) terms   4305 tdeg 17
+pair  0 10 common   1160 of   1829  10767; diff(lc) terms  11436 tdeg 21
+pair  0 12 common    930 of   1829   8352; diff(lc) terms   9251 tdeg 21
+pair  0 13 common   1828 of   1829   1829; diff(lc) terms   1829 tdeg 15
+pair  0 14 common    717 of   1829   1058; diff(lc) terms   2170 tdeg 15
+pair  1  5 common   4554 of   6698   8349; diff(lc) terms  10493 tdeg 21
+pair  1  6 common   4038 of   6698  25180; diff(lc) terms  27840 tdeg 25
+pair  1  7 common   3154 of   6698   4262; diff(lc) terms   7806 tdeg 19
+pair  1 10 common   5948 of   6698  10767; diff(lc) terms  11516 tdeg 21
+pair  1 12 common   4556 of   6698   8352; diff(lc) terms  10494 tdeg 21
+pair  1 13 common   1313 of   6698   1829; diff(lc) terms   7214 tdeg 19
+pair  1 15 common   4038 of   6698  25179; diff(lc) terms  27839 tdeg 25
+pair  1 17 common   4038 of   6698  40435; diff(lc) terms  43095 tdeg 27
+pair  2  3 common    555 of    783   3301; diff(lc) terms   3529 tdeg 16
+pair  3  4 common   1730 of   3301  14032; diff(lc) terms  15603 tdeg 22
+pair  3  8 common   2222 of   3301   4285; diff(lc) terms   5364 tdeg 18
+pair  3  9 common   1913 of   3301  14207; diff(lc) terms  15595 tdeg 22
+pair  3 11 common   2091 of   3301   8446; diff(lc) terms   9656 tdeg 20
+pair  3 16 common   1730 of   3301  14032; diff(lc) terms  15603 tdeg 22
+pair  3 18 common   1730 of   3301  14032; diff(lc) terms  15603 tdeg 22
+pair  4  8 common   3135 of  14032   4285; diff(lc) terms  15182 tdeg 22
+pair  4  9 common  13795 of  14032  14207; diff(lc) terms  14443 tdeg 22
+pair  4 11 common   7682 of  14032   8446; diff(lc) terms  14796 tdeg 22
+pair  4 16 common  14032 of  14032  14032; diff(lc) terms   6707 tdeg 22
+pair  4 18 common  14032 of  14032  14032; diff(lc) terms   3301 tdeg 20
+pair  5  6 common   6456 of   8349  25180; diff(lc) terms  27073 tdeg 25
+pair  5  7 common   2289 of   8349   4262; diff(lc) terms  10322 tdeg 21
+pair  5 10 common   8339 of   8349  10767; diff(lc) terms  10776 tdeg 21
+pair  5 12 common   8348 of   8349   8352; diff(lc) terms   6698 tdeg 21
+pair  5 13 common    930 of   8349   1829; diff(lc) terms   9248 tdeg 21
+pair  5 15 common   6456 of   8349  25179; diff(lc) terms  27072 tdeg 25
+pair  5 17 common   6458 of   8349  40435; diff(lc) terms  42326 tdeg 27
+pair  6 10 common   7397 of  25180  10767; diff(lc) terms  28550 tdeg 25
+pair  6 12 common   6458 of  25180   8352; diff(lc) terms  27074 tdeg 25
+pair  6 15 common  25179 of  25180  25179; diff(lc) terms  25179 tdeg 25
+pair  6 17 common  25145 of  25180  40435; diff(lc) terms  40470 tdeg 27
+pair  7 10 common   2740 of   4262  10767; diff(lc) terms  12289 tdeg 21
+pair  7 12 common   2289 of   4262   8352; diff(lc) terms  10325 tdeg 21
+pair  7 13 common   1786 of   4262   1829; diff(lc) terms   4305 tdeg 17
+pair  7 14 common    767 of   4262   1058; diff(lc) terms   4553 tdeg 17
+pair  8  9 common   3303 of   4285  14207; diff(lc) terms  15189 tdeg 22
+pair  8 11 common   3301 of   4285   8446; diff(lc) terms   9430 tdeg 20
+pair  8 16 common   3135 of   4285  14032; diff(lc) terms  15182 tdeg 22
+pair  8 18 common   3135 of   4285  14032; diff(lc) terms  15182 tdeg 22
+pair  9 11 common   7964 of  14207   8446; diff(lc) terms  14689 tdeg 22
+pair  9 16 common  13795 of  14207  14032; diff(lc) terms  14443 tdeg 22
+pair  9 18 common  13795 of  14207  14032; diff(lc) terms  14443 tdeg 22
+pair 10 12 common   8342 of  10767   8352; diff(lc) terms  10776 tdeg 21
+pair 10 13 common   1160 of  10767   1829; diff(lc) terms  11436 tdeg 21
+pair 10 15 common   7397 of  10767  25179; diff(lc) terms  28549 tdeg 25
+pair 10 17 common   7399 of  10767  40435; diff(lc) terms  43803 tdeg 27
+pair 11 16 common   7682 of   8446  14032; diff(lc) terms  14796 tdeg 22
+pair 11 18 common   7682 of   8446  14032; diff(lc) terms  14796 tdeg 22
+pair 12 13 common    930 of   8352   1829; diff(lc) terms   9251 tdeg 21
+pair 12 15 common   6458 of   8352  25179; diff(lc) terms  27073 tdeg 25
+pair 12 17 common   6460 of   8352  40435; diff(lc) terms  42327 tdeg 27
+pair 13 14 common    717 of   1829   1058; diff(lc) terms   2170 tdeg 15
+pair 15 17 common  25144 of  25179  40435; diff(lc) terms  40470 tdeg 27
+pair 16 18 common  14032 of  14032  14032; diff(lc) terms   6713 tdeg 22
