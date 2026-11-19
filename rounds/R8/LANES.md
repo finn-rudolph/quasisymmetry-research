@@ -1,8 +1,8 @@
-Last updated 2026-11-19 00:34 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-19 01:28 by the orchestrator (Claude Opus 5.5)
 
 # Round 8: lanes
 
-Status: started 18 Nov 14:31 with M39 (the user's choice). Running: M41, M44, M43, M45 (the cap). X37 refereed. Round 7's lanes have all ended (M35 last, 18 Nov
+Status: started 18 Nov 14:31 with M39 (the user's choice). Running: M41, M44, M45 (M43 ended, under review; one slot free). X37 refereed. Round 7's lanes have all ended (M35 last, 18 Nov
 ~08:40; refereed: `swarm/M35/REVIEW.md`).
 
 ## Candidates under discussion
@@ -20,5 +20,5 @@ Status: started 18 Nov 14:31 with M39 (the user's choice). Running: M41, M44, M4
 | M40 | the re-centring mechanism for (AX)(i) and (ii-a) (`swarm/M40/MISSION.md`, revised after `PRIOR_ART.md`); referee: Opus | Fable max, cores 0-3 | 18 Nov 21:36 | ended ~00:12 (context): mechanism = one-directional implication (R) => (i), nr2-half of (ii-a); (R) holds on 20 slices at two primes but fails at isolated points; chart B empty at stage 10 on 7 lines; real question open (`result.md`); refereed: Lemma 1, Theorems 2, 3 ACCEPTED, rest CLAIM; no follow-up lane recommended (`REVIEW.md`) |
 | M41 | locate the exceptional set of (AX)(i), (ii-a): census over F_p with a positive control, cluster (`swarm/M41/MISSION.md`, revised after `PRIOR_ART.md`) | Opus max, cores 4-7 | 18 Nov 21:49 | running |
 | M44 | an exact (W)-only equilibrium with nested tori; after `PRIOR_ART.md` narrowed to L2's branch with a 1-2 h decisive test (M7's periodic solver, planar stratum, M = 12, 16, against the S3 control) (`swarm/M44/MISSION.md`) | Fable max, cores 12-15 | 19 Nov 23:57 | running |
-| M43 | generic validity of (AX)(i): exact slice at p0 first, stage 9 without infinity over p0, then O* by an expansion moving with O*(p) (`swarm/M43/MISSION.md`, revised after `PRIOR_ART.md`) | Opus max, cores 8-11 | 19 Nov 00:17 | running |
+| M43 | generic validity of (AX)(i): exact slice at p0 first, stage 9 without infinity over p0, then O* by an expansion moving with O*(p) (`swarm/M43/MISSION.md`, revised after `PRIOR_ART.md`) | Opus max, cores 8-11 | 19 Nov 00:17 | ended ~01:28: exact certificate at p0 (no stage-10 solution, two checkers); Lemma 2 reduces to stage 9 (b9) + pivots (c, CORE10 pending); (b9) not proved, pieces at infinity listed; the h0 = s0 escape goes to z5, not O* (`result.md`); referee running |
 | M45 | B2 re-targeted by its prior-art check (circle action not new): M28's G7 one-torus test with a one-hour gate (linearised one-torus system at a Solov'ev torus, modes |k| = 2, 3) (`swarm/M45/MISSION.md`) | Fable max, cores 0-3 | 19 Nov 00:30 | running |
