@@ -1,4 +1,4 @@
-Last updated 2026-11-18 23:18 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-19 00:09 by the orchestrator (Claude Opus 5.5)
 
 # Knowledge base: lessons across all rounds
 
@@ -82,7 +82,8 @@ K1-K37: added 2026-11-18, extracted from rounds 1-7 by three agents and merged b
   stage L on a finite set of parameter values and held at stage L+1, and the L+1 run was cheaper. State theorems and
   plan symbolic runs at L+1 from the start.
 - Scope: (AX)(ii-b) on 16 h0 + g0 = 0 (<= 248 values at stage 9); (AX0)(ii) (1554 values of h at stage 9); (AX_p)(ii-b)
-  (16 values of p0); X29's umbilic guards (M26). All mod p. Not shown: that L+1 always suffices.
+  (16 values of p0); X29's umbilic guards (M26); (AX)(ii-a) first target on 8 h0 + g0 = 0: stage 11 in X37's chart
+  `[1]` in 125 s / 1.5 GB, stage 10 native 7.7 h / 172 GB (cluster). All mod p. Not shown: that L+1 always suffices.
 - Evidence: CLAIM mod p; the pattern is heuristic. Source: referee M31, M34 addenda 2-3; M35 `result.md` 4.2; M26 A5
 - Reopen if: a lemma needs the lowest stage: then eliminate to the parameters and certify the exceptional set (K23).
 
@@ -341,6 +342,30 @@ K1-K37: added 2026-11-18, extracted from rounds 1-7 by three agents and merged b
 - Scope: (AX)(i), M31 exporter; stage 10 on one line only.
 - Evidence: exact (stage 9), exact on one line (stage 10). Source: M42 `core_sym.py`, `REVIEW.md` (`core_line`);
   added 2026-11-18 by the referee of M42
+
+### K43. Charts on the non-zero normal coordinate: the second target of (AX)(ii-a) in minutes
+- Lesson: split a target pair by which coordinate is non-zero. On each chart, scale the non-symmetric jets by that
+  coordinate and eliminate only with pivots that are monomials in the guarded variables. This removes the symmetric
+  component without saturation.
+  - For (ii-a) on r2 = 0, the coordinate is b1 = s1 + y2 ((16h + g) b1 = -g y2 at stage 5). The second target with
+    (h0, g0) symbolic becomes 21 equations in 7 unknowns: [1] in 155 s / 1.15 GB.
+  - The native system with nr2 appended timed out on one line (d23, 2.2 GB). Raw Singular on g0 = 6 gave nothing in
+    10 min. On the h0 = 0 line the chart system lifts over Q in 44 s (9 multipliers).
+- Scope: the second chart only. The first chart (r2 != 0, pivots g^k r2) did not decide g0 = 6 locally at stage 10 or
+  11 (matrices < 5x smaller than native). It decided 8h0 + g0 = 0 at stage 11 in 125 s, where its stage-10 run gave no
+  answer in 180 s.
+- Evidence: CLAIM mod p (two primes, cross-checked); exact on h0 = 0. Source: X37 `second_chart_proof.md`,
+  `generate.py`, `REVIEW.md`; added 2026-11-19 by the referee of X37
+- Reopen if: the first chart is needed in another form (h0 = 0 with g0 symbolic, Open ends).
+
+### K44. msolve 0.11 `-S` (F4SAT) does not saturate
+- Lesson: with `-S` and `-g 1` or `-g 2`, msolve 0.11 returns the reduced basis of the first k-1 polynomials,
+  unsaturated, with exit 0. Examples: (xy; x) -> (xy), (x^2 - x, y; x) -> (y, x^2 - x). With `-g 0` the output is
+  empty. A non-unit `-S` answer says nothing about the saturation. Use an explicit inverse (Rabinowitsch).
+- Scope: msolve 0.11.0 at 1073741827 and 2147483629, 4 toy ideals at both primes (X37) and 3 at 1073741827
+  (referee). `-S` refuses 65521 and 32003. It segfaulted on both large (AX) inputs within 6 s.
+- Evidence: exact (reproducible). Source: X37 `check_sat.py`, `runs/toy_saturation.txt`, `REVIEW.md`; added
+  2026-11-19 by the referee of X37. Also belongs in the msolve pitfalls of `rules/LANE.md`.
 
 ## C. Process
 

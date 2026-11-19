@@ -1,4 +1,4 @@
-Last updated 2026-11-18 16:43 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-19 00:09 by the orchestrator (Claude Opus 5.5)
 
 # Rules for lanes
 
@@ -71,5 +71,7 @@ Reading the answer:
   p in (2^15, 2^16) is sound, a non-unit answer is not. `-m <pairs>` caps the pairs per F4 matrix: same basis, less
   memory. Under a virtual-memory limit (`ulimit -v`, which `swarm/sw run` sets as a hard limit) msolve WITHOUT
   `OMP_NUM_THREADS` set segfaults or spins for ever; `run_msolve` and `swarm/sw run` set it, a plain shell does not.
+- msolve 0.11 `-S` (F4SAT) does NOT saturate: it returns the basis of the first k-1 polynomials, exit 0; it refuses
+  p < 2^30 and segfaulted on large inputs. Saturate with an explicit inverse (Rabinowitsch) instead (KNOWLEDGE K44).
 - Locally, two symbolic parameters at stage 10 usually exceed 3 GB within minutes: prepare a cluster request instead
   of retrying.
