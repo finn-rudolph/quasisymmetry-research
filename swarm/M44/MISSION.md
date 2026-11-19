@@ -1,4 +1,4 @@
-Last updated 2026-11-18 23:41 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-18 23:57 by the orchestrator (Claude Opus 5.5)
 
 # M44: an exact weakly quasisymmetric (W) equilibrium with nested tori (round 8, long shot)
 
@@ -17,35 +17,36 @@ quasisymmetric only in the weak sense (W) and otherwise meets conditions 1, 2 an
 force balance, nested tori around one closed axis, |B| varying on the surfaces, no continuous Euclidean symmetry) would
 be of real interest. Your task: find one, or a precise obstruction.
 
-What is known (read the files; do not repeat dead ends without a new ingredient):
+What is known (revised after `PRIOR_ART.md`; read it first):
 - C1: an exact (W)-only example on a periodic CYLINDER (Salat-Kaiser straight ellipses with constant eccentricity and
-  arbitrary twist alpha(z); `swarm/C1/sk_weak_qs.py`); with a regular axis and closed toroidal lines, (B) dies at first
-  order (kappa = 0), (W) survives first order with curvature ~ dB0/dl (C1 NOTES R8, by hand).
-- L2, M7, X1, X14: the closed-toroidal-line branch around a regular axis in (W): finite-order zeros exist (X1: S4
-  certified at Taylor degree 75; X14: planar S5 zeros at degrees 16, 17), S5 near degree 30 and non-planar strata
-  undecided, no periodic axis; bending the twisted elliptic pinch on a shell fails at first order in curvature (L2).
-- Isodynamic and degenerate branches are closed (K17): |B| constant along closed lines with grad p != 0 is isodynamic;
-  B.grad B = 0 with closed curved lines is Euclidean-symmetric (C3).
+  arbitrary twist alpha(z); `swarm/C1/sk_weak_qs.py`). With a regular axis, closed toroidal lines and B0 varying along
+  the axis, (B) dies at first order (kappa = 0) while (W) survives first order (C1 NOTES R8, by hand).
+- Already done in (W), not only in Boozer form: Lopez's closed-line vacuum field for any choice of surfaces (round 1;
+  C7 Lemma 3 covers its whole class, accepted by the P1 referee); the closed-poloidal-line equilibria of Gomez-Serrano,
+  Liehr, Taylor fall under C1's zero-field-axis lemma, which uses the weakest form, and their ellipse twist breaks C1's
+  order-2 condition, so they are not (W); Landreman's iota = 2 field and Issan family 1 fail (W) (axis curvature != 0
+  where B0' = 0), Issan's N-period families fail the Bmax-Bmin range test.
+- Dead for analytic fields: a zero-field or degenerate axis does NOT escape the near-axis obstructions (C1's lemma is
+  such an obstruction, in (W)); only pressure cores of rank <= 1 or flat remain (the gaps of K17).
+- The ONLY live branch: L2's (regular axis, B0 varying along it, lines closing after one toroidal turn), overdetermined
+  at Phi_5 (Phi_6 on the planar stratum). M7 solved it periodically along the axis without a decision; X1 / X14 found
+  finite-order zeros (S4 certified at degree 75; planar S5 at 16, 17). Current numbers lean towards an obstruction:
+  planar S4 residual 1.9e-6 unconverged, top-order tails about 1e-3, against 1e-8 for the planar S3 control.
 
 ## What to do
 
-1. First (cheap, possibly decisive): screen the known exact non-symmetric equilibria and vacuum fields with closed lines
-   for (W) rather than for Boozer QS: the closed-poloidal-line equilibria of `refs/grad_conjecture_counterexamples.tex`
-   (zero-field axis; "non-symmetric equilibria in abundance"), the closed-line vacuum field of
-   `refs/vacuum_closed_line_field.tex`, and any family where all lines close on an open set of surfaces. Test: on each
-   surface, do all field lines carry the same |B| profile up to a shift? (`qslib.acceptance` gives the triple-product
-   residual; for closed lines compare the profiles directly.) Earlier screens tested the Boozer form only.
-2. Construction routes (choose by what step 1 and the prior-art check show): a toroidal version of C1's twisted family
-   with twist varying along a closed axis (not a bending of the straight one); a zero-field or degenerate axis (where the
-   near-axis obstructions do not apply); the closed-line equations of `swarm/L2/closed_line_near_axis.md` Sec. 1 solved
-   globally (periodicity along the axis) instead of as a Taylor series; an integrable reduction of "every line has the
-   same |B| profile".
-3. Any candidate: exact verification (symbolic identity or 40-digit check, `rules/COMMON.md` Standards), compact nested
-   tori (not a cylinder or open tubes), no Euclidean symmetry (`qslib.acceptance.killing_defect`), |B| not constant on
-   the surfaces, and the field lines on the test surfaces closed. Post a candidate as `CLAIM` with what passed; it is NOT
-   a `FOUND` for the problem as stated (that needs the Boozer form).
-4. If every route fails, write the obstruction precisely (which condition breaks, at which order, under which
-   hypotheses) for `KNOWLEDGE.md`.
+1. First (1-2 h, decisive): rerun M7's periodic solver (`swarm/M7/`) on the planar stratum at M = 12 and M = 16 until it
+   converges, against the planar S3 control (KNOWLEDGE K24: calibrate before reading a stall). If the planar S4 residual
+   and its top-order tails stall while the control converges, stop constructing and write the obstruction precisely
+   (order, stratum, hypotheses) for `KNOWLEDGE.md`. If S4 converges, go on to S5 and to non-planar strata.
+2. Only if 1 converges: turn the periodic solution into an exact (or validated, Krawczyk / Arb) solution at the order
+   where the branch closes, then the field: force balance, nested tori, closed lines, |B| varying, no Euclidean symmetry.
+3. Acceptance for (W) (corrected): `qslib.acceptance.evaluate()`'s "quasisymmetric" flag uses the Boozer two-term form
+   and is FALSE on C1's (W)-only twisted pinch (triple 8e-17, two_term 0.21): read the `triple` residual only. A profile
+   test along closed lines must use moments of order m >= 2 (the line average of B^2 is I/T, the same on every line of
+   every closed-line equilibrium, so it tests nothing). K13's "|B| constant on the axis" screen is a Boozer screen and
+   does not apply to (W). The checker's scripts: `swarm/M44/prior_art_checks/` (`sk_acceptance.py`, `osc_profile.py`).
+4. Do not redo the screens and routes listed above as done or dead.
 
 ## Deliverable and stop
 

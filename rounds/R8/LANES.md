@@ -1,8 +1,8 @@
-Last updated 2026-11-18 23:26 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-18 23:57 by the orchestrator (Claude Opus 5.5)
 
 # Round 8: lanes
 
-Status: started 18 Nov 14:31 with M39 (the user's choice). Running: M40, M41 (M42 refereed, X37 under review; two slots free: the user decides). Round 7's lanes have all ended (M35 last, 18 Nov
+Status: started 18 Nov 14:31 with M39 (the user's choice). Running: M40, M41, M44; M43 after its prior-art check (user's choice, 18 Nov late). X37 under review. Round 7's lanes have all ended (M35 last, 18 Nov
 ~08:40; refereed: `swarm/M35/REVIEW.md`).
 
 ## Candidates under discussion
@@ -19,3 +19,4 @@ Status: started 18 Nov 14:31 with M39 (the user's choice). Running: M40, M41 (M4
 | M42 | exact partial theorems: (A) generic validity of (AX)(i) over Q (upper bound on the stage-9 cover, exact slice), (ii-a) as phase 2; (B) tangent cone as a side item (`swarm/M42/MISSION.md`, revised after `PRIOR_ART.md`) | Opus max, cores 8-11 | 18 Nov 21:27 | ended ~22:52: (A) not proved, obstruction pinned to one orbit O* at infinity; reduction lemma; no BKK certificate in these coordinates (`result.md`); refereed: Lemma 1 ACCEPTED (conditional), core and B-faces exact, rest CLAIM (`REVIEW.md`) |
 | M40 | the re-centring mechanism for (AX)(i) and (ii-a) (`swarm/M40/MISSION.md`, revised after `PRIOR_ART.md`); referee: Opus | Fable max, cores 0-3 | 18 Nov 21:36 | running |
 | M41 | locate the exceptional set of (AX)(i), (ii-a): census over F_p with a positive control, cluster (`swarm/M41/MISSION.md`, revised after `PRIOR_ART.md`) | Opus max, cores 4-7 | 18 Nov 21:49 | running |
+| M44 | an exact (W)-only equilibrium with nested tori; after `PRIOR_ART.md` narrowed to L2's branch with a 1-2 h decisive test (M7's periodic solver, planar stratum, M = 12, 16, against the S3 control) (`swarm/M44/MISSION.md`) | Fable max, cores 12-15 | 19 Nov 23:57 | running |
