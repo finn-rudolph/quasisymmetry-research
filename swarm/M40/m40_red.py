@@ -107,7 +107,15 @@ def _strip_units(f, unit_idx, ctx):
     return ctx.from_dict(out)
 
 
-def reduce_ff(polys, ctx, units=(), params=(), protect=(), param_pivots=True, verbose=True, max_param_deg=6):
+def _irreducible_factors(f):
+    try:
+        c, fac = f.factor()
+        return [g for g, e in fac if not g.is_constant()]
+    except Exception:
+        return [f]
+
+
+def reduce_ff(polys, ctx, units=(), params=(), protect=(), param_pivots=True, verbose=True, max_param_deg=60):
     """polys: nmod_mpolys.  Eliminates variables that occur linearly with an invertible coefficient.
     Returns dict(polys, elim=[(var, numerator, pivot)], guards=[param polynomials], used=[names])."""
     names = list(ctx.names())
@@ -155,7 +163,10 @@ def reduce_ff(polys, ctx, units=(), params=(), protect=(), param_pivots=True, ve
         num = -(f - G[i] * cf)                 # x = num / cf
         gpar = _strip_units(cf, unit_idx, ctx) if k == 2 else None      # the parameter part of the pivot
         if k == 2:
-            guards.append(gpar)
+            for gf in _irreducible_factors(gpar):
+                gf = gf * pow(int(gf.leading_coefficient()), -1, ctx.modulus())
+                if all(str(gf) != str(g0) for g0 in guards):
+                    guards.append(gf)
         new = []
         for j, g2 in enumerate(polys):
             if j == idx:
@@ -167,13 +178,14 @@ def reduce_ff(polys, ctx, units=(), params=(), protect=(), param_pivots=True, ve
                 for kk, ck in cs.items():
                     acc = acc + ck * num ** kk * cf ** (d - kk)
                 g2 = _strip_units(acc, unit_idx, ctx)
-                if k == 2 and not gpar.is_constant():     # remove spurious powers of the guard
-                    while True:
-                        qq, rr = divmod(g2, gpar)
-                        if rr.is_zero() and not g2.is_zero():
-                            g2 = qq
-                        else:
-                            break
+                if guards and not g2.is_zero():           # remove powers of the guards (units off the guard loci)
+                    for gf in guards:
+                        while True:
+                            qq, rr = divmod(g2, gf)
+                            if rr.is_zero():
+                                g2 = qq
+                            else:
+                                break
             if not g2.is_zero():
                 new.append(g2)
         polys = new

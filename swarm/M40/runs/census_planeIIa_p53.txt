@@ -1,0 +1,1 @@
+Model p=53 L=9: 594 unknowns, 33 even + 30 odd kernel coordinates (8.5s)

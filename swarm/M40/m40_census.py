@@ -32,10 +32,10 @@ t0 = time.time(); n = 0
 with open(path, 'a') as fh:
     for h, g, s in itertools.product(rng['h'], rng['g'], rng['s']):
         key = (str(h), str(g), str(s))
-        if key in done:
+        if key in done or str(g) == '0':          # g = 0 is excluded by the hypothesis W != 0 of (AX)
             continue
         try:
-            rec = m40_slice.slice_test(M, h, g, s, tag='cen_%s_p%d' % (name, p))
+            rec = m40_slice.slice_test(M, h, g, s, tag='cen_%s_p%d' % (name, p), threads=int(os.environ.get('THREADS', '1')))
         except Exception as e:      # a slice on which the model or the solver fails is recorded, not hidden
             rec = dict(h=str(h), g=str(g), s=str(s), p=p, charts={}, error=repr(e)[:300])
             rec['pass'] = False

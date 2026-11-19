@@ -1,8 +1,8 @@
-Last updated 2026-11-18 22:52 by M40 (Claude Fable 5.2)
+Last updated 2026-11-18 23:50 by M40 (Claude Fable 5.2)
 
 # M40 notes: the re-centring mechanism behind (AX)(i) and (ii-a)
 
-Status: working (22:52). Engine and slice tests done; line and census running; theorem.md not yet written. Started 21:37. Read rules, brief, PRIOR_ART, panel, M32 `theorem.md` Sec. 4, M37 Lemma H / Prop. T, the
+Status: working (23:50). Engine, slice tests, line g0 = 6 (chart B decided, chart A by census), theorem.md done; plane censuses running; real question next. Started 21:37. Read rules, brief, PRIOR_ART, panel, M32 `theorem.md` Sec. 4, M37 Lemma H / Prop. T, the
 exporters (`swarm/M32/gx7_export_sym.py`, `gx10_lin.py`, `swarm/M37/gb1_export_base.py`), M31 `slices.py` / `qexp.py`.
 
 ## Plan (order of work)
@@ -51,14 +51,36 @@ exporters (`swarm/M32/gx7_export_sym.py`, `gx10_lin.py`, `swarm/M37/gb1_export_b
   rank M = 27 (dim pi(ker M) = 1), and v NOT in pi(ker M). So det M = 0 does occur on non-symmetric invariant jets
   (E_det is not empty on the line), and there the prescribed-velocity test still excludes the extension. No slice
   fails (R). CLAIM (one small prime).
-- 22:50 `m40_red.reduce_ff`: fraction-free elimination on a chart (unit and parameter pivots, guards recorded).
-  Chart B on the line g0 = 6 with h0 = tt symbolic: 7 equations in 6 unknowns + tt, guards tt and three more
-  (run in progress; `t6_chartB.py`). With constant pivots only: 14 equations in 14 unknowns, msolve > 1.9 GB (dead).
+- 22:50 `m40_red.reduce_ff`: fraction-free elimination on a chart (unit and parameter pivots, guards recorded and
+  divided out).
+- 23:10 E_q on the line g0 = 6 (`t7_Eq.py`, runs/t7_0_6_1_0_p32003.json; CLAIM mod 32003): chart B (s = 0, q = 0,
+  e3_2 != 0; there u_y'' = -(16h + g) e3_2 / 3) with h0 = tt symbolic reduces to 4 equations in (e3_2, e4_3, e4_4, tt),
+  guards tt (tt - 15/2)(tt - 2)(tt + 3/2); the solution set is 336 points (tt, jet) in ONE Galois orbit; the
+  polynomial of tt is irreducible of degree 336. So (R_B) FAILS at stage 9 at 336 values of h0 on this line (none in
+  F_32003, none in F_101), and E_q is a curve in the (h, g)-plane.
+- 23:20 `m40_ext10.py`, `t8_ext10.py`: pointwise stage-10 test at a stage-9 point (the 12 even stage-10 conditions
+  are affine in 5 free + 7 level-9 coordinates; rank A = 7, rank [A|b] = 8 = no extension). (1,6,1): none of 535
+  points extends; (1,6,0): none of 338. `t9_Eq_ext10.py`: at the generic point of the 336-point orbit of E_q the jet
+  does NOT extend to stage 10 (rank 7 against 8). So chart B is empty at stage 10 on the whole line g0 = 6 off the
+  four guard values: the K7 pattern (stage 9 fails at isolated parameters, stage 10 holds). CLAIM mod 32003.
+- 23:40 `theorem.md` written (Lemma 1, Theorem 2, (R), Theorem 3, case table, heuristic count).
+- 23:45 Background (single thread each): census of (R) on the plane s = 0, all (h, g) in F_53^2
+  (runs/census_planeIIa_p53.*) and on the plane h = 1, all (g, s) in F_53^2 (runs/census_planeI_h1_p53.*). Restart
+  with the same command lines (points already in the .jsonl are skipped); report with `census_report.py FILE`.
 
 ## Dead ends
 
-(none yet)
+- Chart B on the line with constant pivots only: 14 equations in 14 unknowns + tt; msolve 1.9 GB after 250 s, killed.
+- Kernel form of (R_A) at the slice (1,6,0) (`t10_kerform.py`: invariant equations unreduced + C w + c_P - c_u = 0 +
+  zz q = 1; 57 polynomials, 61 variables, degree <= 4): msolve SIGSEGV after 53 s at 2.1 GB. With M32's `--ker` (> 2 GB)
+  this closes determinant-free Groebner forms of (R_A); the pointwise form (m40_slice.py) is the usable one. So a
+  whole-line decision of chart A needs symbolic stage 10 or E_det as a finite set, neither available locally.
 
 ## Next steps
 
-Step 1 of the plan.
+1. Real question: float engine (vj Stage with p = None, kernel bases lifted to Q), real invariant stage-9 jets at
+   (1, 6, 1), sign of det M along real parameter paths, any zero confirmed.
+2. Slices at two primes on the special planes ((ii-a): g = h, g = 3h, h = 0, 8h + g = 0; (i): h = s, 4h + 5g = 0,
+   g = 2h, 2h + s = 0); second prime for the line results (65521).
+3. Read the census files (census_report.py); at every point that fails (R): stage 10 by t8_ext10.py.
+4. result.md; fix in theorem.md the sentence on "9 of the 12 invariant stage-10 conditions" (own count from K28).
