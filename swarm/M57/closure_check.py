@@ -1,9 +1,9 @@
-# Last updated 2026-11-19 16:40 by M57
+# Last updated 2026-11-19 14:59 by M57
 """closure_check.py: the modular half of Lemma C (theorem.md): from the EXACT certificates A, B, C (recon_biv.py JSON;
 A, B the main pair, C the third), at a prime P:
   - reduce the stripped denominators A', B', C' (monomial content removed) mod P; assert that P divides no h-leading
-    coefficient (the coefficient of h^(total degree), a non-zero integer constant) and that no coefficient on the
-    Newton polygon vertices used by the exact bounds vanishes mod P;
+    coefficient (the coefficient of h^(total degree), a non-zero integer constant), so that the reduction of
+    Res_h is the resultant of the reductions (the number of coefficients divisible by P is reported, not needed);
   - S12 = Res_h(A', B') mod P and S13 = Res_h(A', C') mod P (res_modp.resultant_g: deterministic evaluation at
     d_A d_B + 1 points + interpolation + 20 check points);
   - report deg S12, ord_g S12, and whether gcd(S12, S13) mod P is a power of g.

@@ -1,4 +1,4 @@
-# Last updated 2026-11-19 16:55 by M57
+# Last updated 2026-11-19 14:59 by M57
 """Build X37's chart B of (AX)(ii-a) on the (h0, g0)-plane (generate.build('plane', LEVEL, 0, 'imag_h')) over Q and dump
 integer-primitive rows + guard h0 g0 (16 h0 + g0) s1v as JSON, in the format of swarm/M53/runs/planeB_Q.json (M53's
 prior/build_q.py, generalised to the level).  Reads the cached raw export (X37 runs/iia_L<LEVEL>.raw.json or M31

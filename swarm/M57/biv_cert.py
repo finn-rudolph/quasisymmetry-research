@@ -1,4 +1,4 @@
-# Last updated 2026-11-19 17:00 by M57
+# Last updated 2026-11-19 14:59 by M57
 """biv_cert.py: the chart-B certificate of (AX)(ii-a) (stage 10) as a BIVARIATE object mod one prime, for many primes.
 Engine of the M57 prior-art check (prior/bivN.py), made reproducible: series in g0 on L vertical lines h0 = a_j, one
 horizontal line g0 = b* (series in h0) fixing the scale of every vertical line, Pade per line (cert_line.per_prime_series),

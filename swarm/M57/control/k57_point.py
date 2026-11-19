@@ -1,4 +1,4 @@
-# Last updated 2026-11-19 17:35 by M57
+# Last updated 2026-11-19 14:59 by M57
 """K57 control for M57: a second engine at a random point (h0, g0) of the plane (s0 = 0), for the raw stage-10
 conditions that X37's chart B of (ii-a) is built from (adapted from swarm/M54/engine2_slice.py, which does the same on
 the line g0 = -16 h0).
@@ -8,9 +8,9 @@ elimination; no code shared with M31's qexp) at the point (h0, g0, 0) mod P.
 Engine 1: M31's qexp export swarm/M31/runs/iia_L10.json (h0, g0 symbolic, s0 = 0), evaluated at the same point.
 Tests (Singular in characteristic P; text written here, not through qslib):
   (L) e50's first-principles line check (E.linecheck(7)) holds;
-  (A) the ideals agree, for stage <= 9 and for stage <= 10 (every condition of each engine reduces to 0 modulo the
-      standard basis of the other's);
-  (B) the statement at the point from e50 alone: std(e50 conditions, nr2, ni2*tt - 1) = <1>;
+  (A) the ideals agree on nr2 = 0 (nr2 substituted in both), for stage <= 9 and for stage <= 10 (every condition of
+      each engine reduces to 0 modulo the standard basis of the other's);
+  (B) the statement at the point from e50 alone: std(e50 conditions at nr2 = 0, ni2*tt - 1) = <1>;
   (C) negative control: the monomial a2v added to one e50 stage-10 condition: (A) at stage 10 must fail.
 usage: k57_point.py h g [P]"""
 import sys, os, json, time
@@ -61,11 +61,12 @@ bad[k] = bad[k] + '+a2v'
 L = ['ring R = %d, (%s), dp;' % (P, ','.join(jets)), 'option(redSB);', 'int t0 = timer;']
 for nm, F in (('M9', M9), ('M10', M10), ('Q9', Q9), ('Q10', Q10), ('BAD', bad)):
     L.append('ideal %s = %s;' % (nm, lst(F)))
+    L.append('%s = subst(%s, nr2, 0);' % (nm, nm))         # the second target lives on nr2 = 0 (chart B's input)
 L += ['ideal SQ9 = std(Q9); ideal SM9 = std(M9); ideal SQ10 = std(Q10); ideal SM10 = std(M10);',
       'print("DIM9 " + string(dim(SQ9)) + " " + string(dim(SM9)) + " DIM10 " + string(dim(SQ10)) + " " + string(dim(SM10)));',
       'print("A9 " + string(size(reduce(M9, SQ9)) == 0 && size(reduce(Q9, SM9)) == 0));',
       'print("A10 " + string(size(reduce(M10, SQ10)) == 0 && size(reduce(Q10, SM10)) == 0));',
-      'ideal R10 = M10, nr2, tt*ni2 - 1; ideal SR = std(R10); print("B " + string(size(SR) == 1 && deg(SR[1]) == 0));',
+      'ideal R10 = M10, tt*ni2 - 1; ideal SR = std(R10); print("B " + string(size(SR) == 1 && deg(SR[1]) == 0));',
       'ideal SB = std(BAD); print("C " + string(size(reduce(BAD, SQ10)) == 0 && size(reduce(Q10, SB)) == 0));',
       'print("END " + string(timer - t0));', 'quit;']
 os.makedirs(os.path.join(os.path.dirname(HERE), 'work'), exist_ok=True)

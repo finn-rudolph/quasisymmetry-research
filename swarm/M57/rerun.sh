@@ -1,5 +1,5 @@
 #!/bin/bash
-# Last updated 2026-11-19 17:20 by M57
+# Last updated 2026-11-19 14:59 by M57
 # Rerun of M57 (theorem.md): the three chart-B certificates of (AX)(ii-a), stage 10, over Q[h0, g0], their exact checks,
 # the exact local bounds and the modular part of Lemma C.  From the repository root:  bash swarm/M57/rerun.sh [W]
 # W = work directory (default swarm/M57/work; about 1.5 GB of per-prime files, deleted at the end unless KEEP=1).

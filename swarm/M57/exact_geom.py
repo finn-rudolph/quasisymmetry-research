@@ -1,4 +1,4 @@
-# Last updated 2026-11-19 16:00 by M57
+# Last updated 2026-11-19 14:59 by M57
 """exact_geom.py: exact (over Z) local data of the certificate denominators D_k(h0, g0) used by the closure lemma
 (theorem.md, Lemma C).  For each certificate (recon_biv.py JSON):
   - monomial content h^a g^b of D; D' = D / (h^a g^b); total degree d, deg_h, deg_g; the h-leading coefficient of D'

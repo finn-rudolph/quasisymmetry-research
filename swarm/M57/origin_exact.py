@@ -1,4 +1,4 @@
-# Last updated 2026-11-19 16:30 by M57
+# Last updated 2026-11-19 14:59 by M57
 """origin_exact.py: exact (over Q) lower bound for the local intersection multiplicity at the origin of two stripped
 certificate denominators A', B' (Lemma C of theorem.md, step O), and the same numbers mod a prime for comparison.
 

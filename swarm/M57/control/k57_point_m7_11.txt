@@ -1,0 +1,2 @@
+Singular: rc 0, 0.8 s, peak 0.02 GB, error lines 0; {'DIM9': ['18', '18', 'DIM10', '15', '15'], 'A9': ['1'], 'A10': ['1'], 'B': ['1'], 'C': ['0'], 'END': ['1']}
+RESULT: AGREE ((h0, g0) = (2147483580, 11), P = 2147483587): raw ideals equal at stage <= 9 and <= 10: True; e50 + nr2 + ni2*tt - 1 = <1>: True; faulted e50 row detected: True

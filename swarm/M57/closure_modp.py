@@ -1,4 +1,4 @@
-# Last updated 2026-11-19 14:25 by M57
+# Last updated 2026-11-19 14:59 by M57
 """Mod-p geometry of the bivariate certificate denominators D_k(h0, g0) (closure step of M57).
 For each D (dense array D[a, b] = coefficient of h^a g^b mod P), strip the monomial content h^vh g^vg -> D'.
 Prints: degrees, order at the origin, tangent cone, the restrictions D'(h, 0), D'(0, g) and their common roots,

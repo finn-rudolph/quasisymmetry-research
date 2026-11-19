@@ -1,4 +1,4 @@
-# Last updated 2026-11-19 15:35 by M57
+# Last updated 2026-11-19 14:59 by M57
 """res_modp.py: S_XY(g) = Res_h(X', Y') mod P for the stripped denominators X', Y' (D with its monomial content
 h^a g^b removed), deterministically: evaluation at deg_X' * deg_Y' + 1 + 20 points g = c (Bezout bound on deg_g of the
 resultant; the h-leading coefficients of X', Y' must be non-zero constants so that the h-degrees never drop), univariate

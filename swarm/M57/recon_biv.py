@@ -1,4 +1,4 @@
-# Last updated 2026-11-19 14:55 by M57
+# Last updated 2026-11-19 14:59 by M57
 """recon_biv.py: from the per-prime bivariate certificates OUTDIR/bp_<P>.npz (biv_cert.py) to the certificate over Z.
 - every prime must have the same shapes, the same non-zero unknowns and the same normalising monomial (else dropped,
   reported);

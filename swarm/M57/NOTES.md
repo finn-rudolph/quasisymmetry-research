@@ -1,71 +1,64 @@
-Last updated 2026-11-19 14:17 by M57 (Claude Opus 5.5)
+Last updated 2026-11-19 15:03 by M57 (Claude Opus 5.5)
 
 # M57 NOTES: (AX)(ii-a) second target (chart B) exact over Q for all (h0, g0), g0 != 0, stage 10
 
-**Status (14:17):** started. Read rules, MISSION, PRIOR_ART, M53 (cert_line, verify2_sing, result, REVIEW, theorem),
-X37 (result, REVIEW, second_chart_proof), STATUS row (AX)(ii-a), K23 K40 K56 K57 K64 K65, bulletin tail.
+**Status (15:03):** certificates degasc and nat EXACT (flint verified, stable recon); the exact local bounds for
+Lemma C close (origin 2409, q4 points 16, [0:1:0] 4368 = the mod-p values); the modular part holds at 2147483647 with
+the per-prime D's (preview). RUNNING: degasc_rev batch (90 primes, 3 workers, log work/bp_degasc_rev.log; ETA ~15:30),
+K64 control D9 (stage-9 plane, --Donly, prime 2, log work/bp9.log; ~20 min). K57 DONE (2 points, AGREE).
+NEXT: recon + flint for degasc_rev; closure_check.py from the three exact certs at 2147483647 (--LB0 2425 --LBinf
+4368); verify_sing.py on all three (+ a fault each); K64: elim_line.py on control/gen9_g6.json mod 2147483587, then
+check D9(h, 6) divisible by the eliminant; theorem.md (draft written; fill the TBDs), result.md, sync, stop.
+Times in the log below before 15:00 are approximate (corrected stamps).
 
 ## Layout
 - `prior/`: the prior-art checker's scripts (copied from its scratchpad, unchanged; biv.py, bivN.py, crt.py, res2.py,
   inf.py, local.py, ana.py, vmod.py, ...).
 - `runs/`: the line system gen.json ((3,-7) + t(2,5)), its support (one Singular lift mod 2147483629, 295 unknowns)
   and the pivot structures gen.<order>.struct.json (copied from the prior-art scratchpad).
-- `work/` (git-ignored): per-prime files, large certificates, mod-p D's of the prior-art check.
+- `control/`: K64 (stage-9 plane `planeB9_Q.json` from X37's generator via `build_plane.py 9`; line systems gen9.json,
+  gen9_g6.json; support 716 unknowns; struct degasc square 492) and K57 (`k57_point.py`, outputs `k57_point_*.txt`).
+- `work/` (git-ignored): per-prime files bp_<order>/, certificates cert_<order>.json, mod-p D's of the prior-art check.
+- Scripts: `biv_cert.py` (engine), `recon_biv.py` (CRT), `verify_flint.py`, `verify_sing.py` (two checkers),
+  `exact_geom.py`, `origin_exact.py` (exact local bounds), `res_modp.py`, `closure_check.py` (modular part),
+  `factor_modp.py`, `closure_modp.py` / `local_modp.py` (mod-p exploration), `rerun.sh`.
 
 ## System
 M53 `runs/planeB_Q.json` (sha256 9630d264...): 21 integer rows in (h0, g0, a6v, s1v, s2v, s5v, nr3) (X37 chart B of
-(ii-a), stage 10) + guard G = h0 g0 (16 h0 + g0) s1v, row G tt - 1.
-
-## Plan
-1. Engine (per prime): series on vertical lines, Pade, one horizontal line for the scale, interpolation in h0; spare
-   lines; canonical normalisation (D's coefficient at a fixed monomial = 1); store nonzero coefficients only.
-2. CRT + rational reconstruction (common denominator), check prime.
-3. Exact checks: flint (row by row in Q[h0, g0]) and an independent Singular checker; faults.
-4. Orders degasc, nat, degasc_rev. Factor D_degasc.
-5. Closure: no common zero of the three D' with g0 != 0 over Q-bar (local intersection numbers at the shared points
-   mod p vs exact lower bounds over Q; or exact resultants on the cluster).
-6. Controls: K64 (stage-9 chart-B plane: D divisible by the stage-9 eliminant), K57 (second engine on one slice).
+(ii-a), stage 10) + guard G = h0 g0 (16 h0 + g0) s1v, row G tt - 1. `control/build_plane.py 10` rebuilds it from X37's
+generator: rows and guard identical.
 
 ## Log
 - 14:17 setup: dirs, copies, NOTES.
 - 14:20 `biv_cert.py` (engine) reproduces the prior-art D_degasc mod 2147483587 (equal up to scalar); 17 s/prime alone,
   32 s/prime with 4 workers. degasc: 64 primes (0-63), all with the same shapes/support, spare h-lines zero.
-- 14:31 `recon_biv.py` degasc: 63 primes (1953 bits) + check prime: all 279,086 coefficients reconstructed (max
+- 14:29 `recon_biv.py` degasc: 63 primes (1953 bits) + check prime: all 279,086 coefficients reconstructed (max
   bits num+den 840; integral primitive form: max 538 bits). `work/cert_degasc.json` (36.8 MB, not in git), content
-  sha256 743b39f2c1629d6931a8f0db20fea4cf58ef18427c81b7ffda36e9b354b35f6f.
-- 14:32 `verify_flint.py` degasc: IDENTITY VERIFIED (58 x-monomials, 1165 products, 2.7 s); faults N:12345, N:273000,
-  D:100, DROP:5000 all FAILED (as they must).
-- Closure analysis mod p (`closure_modp.py`, `local_modp.py`, prior-art D's at 2147483587): the three D' (D stripped of
-  h^4 g^9 / h^4 g^10 / h^4 g^8) have deg_h = total degree (161, 223, 217; h-leading coefficient constant, so [1:0:0] is
-  on none). Common zeros on g0 = 0: the origin and the 4 roots of q4 = 32 h^4 - 16 h^2 - 3 (h^2 = (2 +- sqrt 10)/8;
-  q4 is irreducible over Q; identified mod 37 primes: q4 = h^4 - h^2/2 - 3/32 mod p); D'(h, 0) = h^57 q4^2 r96 mod p.
-  At infinity only [0:1:0]; there the Newton polygons are single edges of weight (2, 1) (u = h/g, w = 1/g): weighted
-  orders 78 (degasc), 112 (nat), 108 (degasc_rev); 78*112/2 = 4368 = the Bezout deficit of S12 mod p.
-  At (+-alpha, 0) (the F_p-rational pair of q4 at 2147483587) every pair has local intersection 4 (Singular ds).
-  ord_g S12 = 2425 at 2147483587 = 2109 (origin) + 2*4 + 2*154: the F_p^2 pair carries 154 each mod p, but over Q-bar
-  the four q4 points are Galois conjugate with i <= 4 (conservation at the F_p pair), so ~300 intersections with
-  g0 != 0 reduce onto g0 = 0 at this prime: this prime is BAD for the closure; test other primes (res_modp.py).
-  **CORRECTION (15:05):** wrong inference. closure_modp.py's "tangent cones coprime" compared the dehomogenised cones
-  only; both cones contain the line g = 0 (A: g^10 * deg-27 form, B: g^18 * deg-39 form). Res_g (R12) has order 4 at
-  all four q4 points, so i = 4 at each q4 point mod p, and i_O(A,B) = 2425 - 16 = 2409 mod p. ord_g S12 = 2425 also
-  at the fully split prime 2147483477. Pairs at 2147483587: ord_g S13 = 2389, S23 = 3733; gcd of any two S = g^k.
-  Newton polygons at O (h-exp, g-exp): degasc (0,37)(27,10)(31,8)(52,1)(57,0); nat (0,57)(39,18)(47,14)(80,3)(90,1)
-  (97,0); degasc_rev (0,57)(40,17)(52,11)(82,1)(87,0). Mixed covolumes 2407 / 2369 / 3715 vs i_O 2409 / 2373 / 3717:
-  every pair is degenerate at O. Common face roots (mod p, rational reconstruction): tau = g/h^3 = 64/3 on the (1,3)
-  edges for all three pairs; tau = g/h = -4 on the slope-1 edges of degasc and degasc_rev.
-  Plan for the closure (Lemma C): S12 = Res_h(A', B') (A = degasc, B = nat), exact lower bounds over Q-bar:
-  O: MV + excess at (0, 64/3) in the chart g = h^3 s (strict transforms tangent or singular there) >= 2407 + 2;
-  q4 points: multiplicity 2 x 2 each (16); [0:1:0]: weighted orders 78 x 112 / 2 = 4368. Mod p at one prime:
-  deg S12 = 31535, ord_g S12 = 2425, gcd(S12, S13) = g^c. Then no common zero with g0 != 0 (argument in theorem.md).
-- 15:12 nat: 80 primes (0-79), all same shape; recon (79 + check, 2449 bits): all 657,678 coefficients, max bits
-  num+den 1178, integral max 745 bits; `work/cert_nat.json` (117 MB), content sha256
-  b8ce0ccb2ecfc27b7c88054790a9416edd112e507d4daae94bafc5435d2c8f44; flint VERIFIED (72 x-monomials, 14 s); recon with
-  55 primes gives the same hash (degasc: 40 primes same hash as 64).
-- 15:14 EXACT local bounds for (A, B) = (degasc, nat) over C (`exact_geom.py`, `origin_exact.py`, from the exact D's):
-  lc_h constants (h^161, h^223); origin: MV 2407 + excess at the common face root tau = g/h^3 = 64/3 (exact over Q)
-  in the chart g = h^3 s: strict transforms both with local polygon (0,1)-(2,0), local MV 2 -> i_O >= 2409; q4
-  points: q4^2 | D'(h,0) and q4 | [g^1]D' for both -> 4 x 4 = 16; [0:1:0]: weighted orders 78 and 112 -> 4368.
-  So LB_0 = 2425 = ord_g S12 mod p, LB_inf = 4368 = deficit mod p: the bounds CLOSE. gcd_Q(A'(h,0), B'(h,0)) =
-  h^57 q4^2.
-- 15:13 degasc_rev batch launched (90 primes, 3 workers, ~55-70 s/prime); K57 point check (e50 vs qexp at (5,-23)
-  mod 2147483629) running (Singular std at stage 10).
+  sha256 743b39f2c1629d6931a8f0db20fea4cf58ef18427c81b7ffda36e9b354b35f6f (file sha256 9d65af2a...). 40 primes: same.
+- 14:30 `verify_flint.py` degasc: IDENTITY VERIFIED (58 x-monomials, 1165 products, 2.7 s); faults N:12345, N:273000,
+  D:100, DROP:5000 all FAILED (as they must). No certificate uses the guard row (all N_(22, m) = 0).
+- Closure, mod p (`closure_modp.py`, `local_modp.py`, `res_modp.py`): the three D' (D stripped of h^4 g^9 / h^4 g^10 /
+  h^4 g^8) have deg_h = total degree (161, 223, 217) with constant h-leading coefficient. Common zeros on g0 = 0: the
+  origin and the 4 roots of q4 = 32 h^4 - 16 h^2 - 3 (h^2 = (2 +- sqrt 10)/8, irreducible over Q); at infinity only
+  [0:1:0] (Newton polygons single edges of weight (2,1) in u = h/g, w = 1/g: weighted orders 78, 112, 108; deficits
+  of the resultants 4368, 4212, 6048 = products / 2: non-degenerate). i = 4 at each q4 point for every pair (Singular
+  ds at the F_p points, order 4 of Res_g at all four). ord_g S12 / S13 / S23 = 2425 / 2389 / 3733 at 2147483587 and
+  2147483647 (also S12 at 2147483477); gcd of any two = power of g.
+  Origin: Newton polygons degasc (0,37)(27,10)(31,8)(52,1)(57,0); nat (0,57)(39,18)(47,14)(80,3)(90,1)(97,0);
+  degasc_rev (0,57)(40,17)(52,11)(82,1)(87,0); MV 2407 / 2369 / 3715 vs i_O 2409 / 2373 / 3717 (degenerate: common
+  face root g/h^3 = 64/3 for all pairs; g/h = -4 for degasc/degasc_rev). DEAD END noted: an early inference "the
+  F_p^2 pair of q4 has i = 154" was wrong (closure_modp.py compared only dehomogenised tangent cones; both contain g).
+- 14:44 nat: 80 primes (0-79); recon (79 + check, 2449 bits): all 657,678 coefficients, max bits num+den 1178,
+  integral max 745 bits; `work/cert_nat.json` (117 MB), content sha256
+  b8ce0ccb2ecfc27b7c88054790a9416edd112e507d4daae94bafc5435d2c8f44; flint VERIFIED (72 x-monomials, 14 s); 55 primes:
+  same hash.
+- 14:46 EXACT local bounds for (A, B) = (degasc, nat) over C (`exact_geom.py`, `origin_exact.py`): lc_h constants;
+  origin: MV 2407 + excess at the common face root tau = 64/3 (exact) in the chart g = h^3 s, strict transforms both
+  with local polygon (0,1)-(2,0), local MV 2 -> i_O >= 2409; q4 points: q4^2 | D'(h,0), q4 | [g^1]D' for both ->
+  16; [0:1:0]: 78 x 112 / 2 = 4368. LB_0 = 2425 = ord_g S12 mod p, LB_inf = 4368 = deficit mod p: the bounds CLOSE.
+  gcd_Q(A'(h,0), B'(h,0)) = h^57 q4^2. D'_degasc irreducible over Q (mod 3 primes, degree kept; `factor_modp.py`).
+- 14:52 preview of the modular part at 2147483647 (per-prime D's): S12 deg 31535, ord 2425; gcd(S12, S13) = g^2389.
+- 14:58 K57 (`control/k57_point.py`, M50's e50 vs M31's qexp at a point, nr2 = 0): AGREE at (5, -23) mod 2147483629
+  and (-7, 11) mod 2147483587: ideals equal at stage <= 9 and <= 10, e50 alone gives ni2 = 0 at the point, fault caught
+  (0.8 s each). The first attempt without nr2 = 0 ran > 8 min in Singular (killed).
+- 15:01 degasc_rev batch running; K64 D9 running.

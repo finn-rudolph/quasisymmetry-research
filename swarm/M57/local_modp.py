@@ -1,4 +1,4 @@
-# Last updated 2026-11-19 15:05 by M57
+# Last updated 2026-11-19 14:59 by M57
 """Local structure mod p of the stripped denominators D' at a point (h0, 0) of the line g0 = 0 (h0 in F_P) or at the
 point [0:1:0] at infinity: Taylor shift / chart change, support near the point, Newton polygon (vertices), order,
 and the local intersection number of each pair by Singular (local ordering ds, char P) on the polynomials truncated at

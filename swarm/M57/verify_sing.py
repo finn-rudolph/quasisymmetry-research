@@ -1,4 +1,4 @@
-# Last updated 2026-11-19 15:50 by M57
+# Last updated 2026-11-19 14:59 by M57
 """verify_sing.py: second, independently written exact check of a bivariate chart-B certificate (K40).
 Own JSON parsing of the plane file and of the certificate (no code shared with biv_cert.py, recon_biv.py,
 verify_flint.py or cert_line.py), all polynomial arithmetic in Singular, characteristic 0, in the full ring

@@ -1,4 +1,4 @@
-# Last updated 2026-11-19 17:10 by M57
+# Last updated 2026-11-19 14:59 by M57
 """Eliminant of a line system (cert_line.py format, parameter t) mod P: Singular, ring (jets, t) with the block
 ordering (dp(jets), dp(t)); std; the generators in t alone (their gcd) = E(t).  Saves E's coefficients (low to high).
 usage: elim_line.py SYS.json P OUT.npz [--seconds 1800]   (Singular through ../singrun.py: wall-clock + RSS guard)"""

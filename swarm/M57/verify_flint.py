@@ -1,4 +1,4 @@
-# Last updated 2026-11-19 15:00 by M57
+# Last updated 2026-11-19 14:59 by M57
 """verify_flint.py: exact check of a bivariate chart-B certificate (recon_biv.py format) with python-flint.
 
 Checks the polynomial identity in Z[h0, g0, a6v, s1v, s2v, s5v, nr3, tt]:
