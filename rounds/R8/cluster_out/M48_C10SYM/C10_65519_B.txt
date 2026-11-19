@@ -1,0 +1,22 @@
+host node2635 job 29635418 start 2026-11-19T07:09:16-05:00: bash qslib/cluster/gen_solve.sh -g "bash swarm/M48/cluster/gen10.sh 65519 ~ -G g2 -l 44 -m 300 -t 84000 -o ~ -- ~
+gen_solve: host node2635 job 29635418 start 2026-11-19T07:09:16-05:00 msolve 0.11.0
+gen_solve: 1 target(s), timeout 84000s each, threads 32, mode g2, pairs 300, elim 0, linalg 44
+gen_solve: Slurm time limit / left: 1-00:00:00 / 23:59:58
+gen_solve: generator: bash swarm/M48/cluster/gen10.sh 65519 ~
+RAW {"L": 10, "h": "sym", "s": "sym", "p": 65519, "raw": 76, "terms": 43725, "seconds": 5.4, "g1": "65515*h^3 + 4*h^2*s + 65511*h*k3v3 + 8*s*k3v3 + 65507*k3v0 + 4*k3v2"} active ['h', 's', 'g1', 'k3v0', 'k3v1', 'k3v3', 'k4v0', 'k4v1', 'k4v2', 'k4v4', 'k5v0', 'k5v1', 'k5v2', 'k5v4', 'k6v0', 'k6v1', 'k6v2', 'k6v5', 'k7v0', 'k7v1', 'k7v2', 'k7v5', 'k8v0', 'k8v1', 'k8v6']
+CORE {"tag": "c10sym_p65519", "guards": ["g1", "h", "s"], "variables": ["k3v1", "k3v3", "k4v4", "h", "s", "g1"], "parameters": ["h", "s", "g1"], "n": 17, "degrees": [18, 29, 29, 29, 23, 16, 16, 13, 37, 37, 31, 31, 29, 24, 24, 18, 18], "terms": [611, 4565, 4565, 4565, 1585, 384, 384, 170, 13586, 13587, 6200, 6199, 4564, 1895, 1895, 664, 664], "seconds": 29.8, "rss_mb": 125}
+CHART {"core": "c10sym_p65519", "chart": "B", "set": "", "p": 65519, "maxdeg": 0, "pivot_eq": 7, "pivot_var": "k3v1", "pivot_terms": 170, "monomial_part": [["g1", 1], ["h", 3]], "Q": ["h^2*s^2 + h*s^3 + 43680*k3v3*h^2 + k3v3*h*s + 43680*k3v3*s^2 + k3v3^2 + 1365*s*g1 + 62789*k3v3"], "Qdegs": [{"k3v1": 0, "k3v3": 2, "k4v4": 0, "h": 2, "s": 3, "g1": 1}], "n": 18, "degrees": [4, 13, 16, 16, 18, 18, 18, 23, 24, 24, 29, 29, 29, 29, 31, 31, 37, 37], "terms": [8, 162, 384, 384, 611, 664, 664, 1585, 1895, 1895, 4564, 4565, 4565, 4565, 6199, 6200, 13586, 13587], "guard": "h*s*g1", "variables": ["k3v1", "k3v3", "k4v4", "h", "s", "g1"], "written": {"variables": ["zg0", "k3v1", "k3v3", "k4v4", "h", "s", "g1"], "n": 19, "bytes": 1765820, "sha256": "5250f2ec092454ac"}}
+CHART {"core": "c10sym_p65519", "chart": "AN", "set": "", "p": 65519, "maxdeg": 0, "pivot_eq": 7, "pivot_var": "k3v1", "pivot_terms": 170, "monomial_part": [["g1", 1], ["h", 3]], "Q": ["h^2*s^2 + h*s^3 + 43680*k3v3*h^2 + k3v3*h*s + 43680*k3v3*s^2 + k3v3^2 + 1365*s*g1 + 62789*k3v3"], "Qdegs": [{"k3v1": 0, "k3v3": 2, "k4v4": 0, "h": 2, "s": 3, "g1": 1}], "n": 17, "degrees": [13, 16, 16, 18, 18, 18, 23, 24, 24, 29, 29, 29, 29, 31, 31, 37, 37], "terms": [170, 384, 384, 611, 664, 664, 1585, 1895, 1895, 4564, 4565, 4565, 4565, 6199, 6200, 13586, 13587], "guard": "h^3*s^3*g1 + h^2*s^4*g1 + 43680*k3v3*h^3*s*g1 + k3v3*h^2*s^2*g1 + 43680*k3v3*h*s^3*g1 + k3v3^2*h*s*g1 + 1365*h*s^2*g1^2 + 62789*k3v3*h*s*g1", "variables": ["k3v1", "k3v3", "k4v4", "h", "s", "g1"], "written": {"variables": ["zg0", "k3v1", "k3v3", "k4v4", "h", "s", "g1"], "n": 18, "bytes": 1766072, "sha256": "00e04aa1f2e1ca4a"}}
+5250f2ec092454ac460c4b6c3e2b4f64100630d187fb34d129dda294f6f450c3  ~
+00e04aa1f2e1ca4a3bcf9abfd6e8f1542de0168e155c480998af0c10d0447da3  ~
+gen_solve: generator rc=0 seconds=35
+== target ~ sha256 5250f2ec092454ac, 1765820 bytes
+   input: 7 variables, characteristic 65519, 19 polynomials; lint OK
+   cmd: msolve -f ~ -o ~ -t 32 -g 2 -m 300 -l 44 -v 2
+   rc=0 seconds=2719.9 maxrss_kb=14904000 timed_out=0 timeout=84000s omp_num_threads=32 rlimit_as=unlimited
+   answer: UNIT (1 elements, mode g2)
+   head: [1]:
+gen_solve: summary
+   ~ UNIT (1 elements, mode g2)
+gen_solve: end 2026-11-19T07:55:11-05:00 elapsed 2755s; targets without answer: 0 of 1
+rc=0 end 2026-11-19T07:55:11-05:00
