@@ -165,7 +165,7 @@ def main():
         else:
             print('   degree %d, mult %d' % (dgr, m))
     out = {'names': names, 'order': order, 'points': Ntot, 'nfit': nfit, 'margin': MARGIN, 'P': P,
-           'pivots': [''.join(map(str, E3[i])) for i in piv], 'free': [''.join(map(str, E3[i])) for i in free],
+           'pivots': [''.join(map(str, E3[i])) for i in piv] if nr == 82 else 'all 792 monomials of (sig,y1,y2,y3,y4), order m49lib.monos(5,7)', 'free': [''.join(map(str, E3[i])) for i in free],
            'entries_nonzero': len(nzcol), 'failed': fails,
            'deg_common_den': lcm_all.degree(), 'den_factors': [(d_, m_) for d_, m_, _ in fl], 'den_linear_roots': roots,
            'per_vector': table, 'by_degree': summ,

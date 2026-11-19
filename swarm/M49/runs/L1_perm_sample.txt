@@ -1,0 +1,13 @@
+line p0 + t*(2, 3, 5)/1, t = 1..150: 150 good points, 0 bad [], 77s
+  order nl012: pivot pattern constant: True
+  order nl021: pivot pattern constant: True
+  order nl102: pivot pattern constant: True
+  order nl120: pivot pattern constant: True
+  order nl201: pivot pattern constant: True
+  order nl210: pivot pattern constant: True
+  order pl012: pivot pattern constant: True
+  order pl021: pivot pattern constant: True
+  order pl102: pivot pattern constant: True
+  order pl120: pivot pattern constant: True
+  order pl201: pivot pattern constant: True
+  order pl210: pivot pattern constant: True

@@ -1,0 +1,8 @@
+loaded 3s; CORE10 guards ['g0', 's0', 'h0']; core_line guards ['h0 - 1', '6*h0 + 1', '6*h0 - 1']
+(1) eliminated variables, order and stages identical: True (18 variables: a6v ni6 nr6 a5v ni5 nr5 a4v ni4 nr4 s4v a3v ni3 s3v a2v a7v ni7 nr7 s5v)
+(2) pivots: CORE10 monomial restricted to the line = rational constant * core_line pivot for 18 of 18
+(3) stage9: 5 CORE10 polynomials, 5 line polynomials, matched 5; same positions: True; ratios: ['-1', '-2', '-4']   4s
+(3) stage10: 19 CORE10 polynomials, 19 line polynomials, matched 19; same positions: True; ratios: ['-1', '-2', '-4', '1', '2', '4', '8']   9s
+    compared 2827 coefficient polynomials in t (29927 rational coefficients in all)
+RESULT: agreement
+[sw] 11 min since your last sync: update swarm/M49/NOTES.md, then run  swarm/sw sync M49 <TAG> "..."

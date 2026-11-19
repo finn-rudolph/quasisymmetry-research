@@ -132,6 +132,13 @@ class Engine:
             'dp': sorted(range(n3), key=lambda i: (-deg3[i], tuple(-x for x in self.M3[i]))),
             'lex': list(range(n3)),
         }
+        # negative lex orders for all six variable orders: 'nl' + permutation of 012 (0 = sig, 1 = y2, 2 = y4);
+        # columns ascending in the permuted exponent tuple; 'nl012' = 'lex'.  'pl...' = the same descending.
+        from itertools import permutations
+        for pm in permutations(range(3)):
+            nm = ''.join(map(str, pm))
+            self.orders['nl' + nm] = sorted(range(n3), key=lambda i: tuple(self.M3[i][q] for q in pm))
+            self.orders['pl' + nm] = sorted(range(n3), key=lambda i: tuple(-self.M3[i][q] for q in pm))
 
     # ------------------------------------------------------------------ evaluation
     def powtab(self, x):
@@ -258,12 +265,85 @@ class Engine:
         raise NotImplementedError
 
 
-def line_point(v, t, p=P):
-    """residues of p0 + t v, p0 = (1, -2, 3/2); v integers or (num, den) pairs; t integer or (num, den)"""
+def line_point(v, t, p=P, base=P0):
+    """residues of base + t v, base = p0 = (1, -2, 3/2) by default; v integers or (num, den) pairs; t integer or
+    (num, den)"""
     tn, td = t if isinstance(t, tuple) else (t, 1)
     out = []
-    for c0, vi in zip(P0, v):
+    for c0, vi in zip(base, v):
         c0n, c0d = c0 if isinstance(c0, tuple) else (c0, 1)
         vn, vd = vi if isinstance(vi, tuple) else (vi, 1)
         out.append((frac(c0n, c0d, p) + frac(vn * tn, vd * td, p)) % p)
     return tuple(out)
+
+
+# ---------------------------------------------------------------------- 5-variable functionals
+def k3full(E, piv, free, C):
+    """(120 x 38) int64 matrix of the kernel basis: K[mu, j] = lam_{free_j}(mu)"""
+    K = np.zeros((len(E.M3), len(free)), dtype=np.int64)
+    for j, f in enumerate(free):
+        K[f, j] = 1
+    Cn = np.array(C, dtype=np.int64)
+    for i, m in enumerate(piv):
+        K[m, :] = (-Cn[i]) % E.p
+    return K
+
+
+def rho_matrix(E, Y1, Y3):
+    """(792 x 120): row m = the truncated series rho(m) = v^(k,b,d) Y1^a Y3^c of the 5-variable monomial
+    m = sig^k y1^a y2^b y3^c y4^d (substitution of the pivot series)"""
+    T = E.T
+    p1, p3 = [E.one], [E.one]
+    for _ in range(T):
+        p1.append(E.smul(p1[-1], Y1)); p3.append(E.smul(p3[-1], Y3))
+    W = {}
+    R = np.zeros((len(E.M5), len(E.M3)), dtype=np.int64)
+    idx = np.arange(len(E.M3))
+    for i, m in enumerate(E.M5):
+        a, c = m[1], m[3]
+        if (a, c) not in W:
+            W[(a, c)] = p1[a] if c == 0 else p3[c] if a == 0 else E.smul(p1[a], p3[c])
+        w = W[(a, c)]
+        b = E.i3[(m[0], m[2], m[4])]
+        tg = E.SH[b]
+        ok = (tg >= 0) & (w != 0)
+        R[i, tg[ok]] = w[idx[ok]]
+    return R
+
+
+def k5_at(E, h, g, s, order='lex'):
+    """-> (K5 (792 x 38) int64: K5[m, j] = Lam_{free_j}(m) with Lam = lam o rho, free monomial indices, Phi (19 x 792))"""
+    Phi = E.shifted(h, g, s)
+    psi, (Y1, Y3), det = E.reduced(h, g, s)
+    rk, piv, free, C = E.rref(E.macaulay3(psi), order)
+    assert rk == 82
+    K3 = k3full(E, piv, free, C)
+    R = rho_matrix(E, Y1, Y3)
+    K5 = np.array([[int(x) for x in row] for row in (nmod_mat(R.tolist(), E.p) * nmod_mat(K3.tolist(), E.p)).table()], dtype=np.int64)
+    return K5, free, Phi
+
+
+def check_k5(E, K5, free, Phi):
+    """modular check of the certificate conditions at one point:
+    (b) Lam_s(Phi_j) = 0 for the 19 polynomials; (a) closedness: Lam_s(x_i m) = sum_s' Lam_s(x_i s') Lam_s'(m) for the
+    five variables x_i and all monomials m (Lam of a monomial of degree 8 is 0); (n) Lam_s(s') = delta.
+    -> (number of non-zero entries in (b), in (a), in (n))"""
+    p = E.p
+    Km = nmod_mat(K5.tolist(), p)
+    b = nmod_mat(Phi.tolist(), p) * Km
+    nb = sum(1 for row in b.table() for x in row if int(x))
+    # indices of the free monomials inside M5
+    f5 = [E.i5[(E.M3[f][0], 0, E.M3[f][1], 0, E.M3[f][2])] for f in free]
+    nn = int((K5[f5, :] != np.eye(len(free), dtype=np.int64)).sum())
+    na = 0
+    for i in range(5):
+        sh = np.full(len(E.M5), -1, dtype=np.int64)
+        for k, m in enumerate(E.M5):
+            mm = list(m); mm[i] += 1
+            sh[k] = E.i5.get(tuple(mm), -1)
+        XK = np.where(sh[:, None] >= 0, K5[np.maximum(sh, 0), :], 0)        # (X_i K)[m, s] = K[x_i m, s]
+        A = XK[f5, :]                                                        # A[s', s] = K[x_i s', s]
+        KA = Km * nmod_mat(A.tolist(), p)
+        KAn = np.array([[int(x) for x in row] for row in KA.table()], dtype=np.int64)
+        na += int((KAn != XK).sum())
+    return nb, na, nn
