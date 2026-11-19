@@ -16,3 +16,16 @@ raw degrees [4, 4, 4, 4, 5, 5, 6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 8, 8, 8, 8, 8, 8
   eliminated k7v1   pivot 56363*s*g1                   row   3572 terms ->  66 eqs, max terms    3539, total    34529, 16.7s, RSS 92 MB
   eliminated k7v2   pivot 59384*h                      row    990 terms ->  65 eqs, max terms    4385, total    35483, 17.5s, RSS 92 MB
   eliminated k7v5   pivot 35096*h                      row    549 terms ->  64 eqs, max terms    5305, total    37910, 18.7s, RSS 92 MB
+  eliminated k6v0   pivot 36977*s                      row    357 terms ->  63 eqs, max terms    7179, total    48757, 20.3s, RSS 92 MB
+  eliminated k6v1   pivot 5633*h                       row    370 terms ->  62 eqs, max terms    8100, total    54351, 22.3s, RSS 92 MB
+  eliminated k6v2   pivot 5778*h*s*g1                  row   1858 terms ->  61 eqs, max terms   13285, total    60200, 24.0s, RSS 91 MB
+  eliminated k6v5   pivot 29341*h                      row    222 terms ->  60 eqs, max terms   15446, total    70633, 26.8s, RSS 91 MB
+  eliminated k5v0   pivot 53474*s                      row    135 terms ->  58 eqs, max terms   17913, total    84024, 30.2s, RSS 91 MB
+  eliminated k5v1   pivot 63905*s*g1                   row    584 terms ->  57 eqs, max terms   25780, total   114180, 34.5s, RSS 92 MB
+  eliminated k5v2   pivot 57498*h                      row    132 terms ->  56 eqs, max terms   26598, total   123263, 41.2s, RSS 92 MB
+  eliminated k5v4   pivot 43682*h                      row     61 terms ->  55 eqs, max terms   26463, total   128153, 48.5s, RSS 92 MB
+  eliminated k4v0   pivot 32762*s                      row     39 terms ->  53 eqs, max terms   32770, total   160659, 56.6s, RSS 94 MB
+  eliminated k4v1   pivot 15815*h                      row     30 terms ->  52 eqs, max terms   25225, total   133678, 65.7s, RSS 95 MB
+  eliminated k4v2   pivot 24898*h*s*g1                 row    208 terms ->  51 eqs, max terms   29445, total   164755, 73.9s, RSS 95 MB
+  eliminated k3v0   pivot 3*h                          row      7 terms ->  17 eqs, max terms   13587, total    66085, 81.8s, RSS 95 MB
+CORE {"tag": "core10_sym_p65521", "guards": ["g1", "h", "s"], "variables": ["k3v1", "k3v3", "k4v4", "h", "s", "g1"], "parameters": ["h", "s", "g1"], "n": 17, "degrees": [18, 29, 29, 29, 23, 16, 16, 13, 37, 37, 31, 31, 29, 24, 24, 18, 18], "terms": [611, 4565, 4565, 4565, 1585, 384, 384, 170, 13587, 13587, 6200, 6200, 4564, 1895, 1895, 664, 664], "seconds": 84.5, "rss_mb": 128}

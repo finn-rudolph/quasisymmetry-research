@@ -1,9 +1,9 @@
-Last updated 2026-11-19 04:21 by M48 (Claude Fable 5.2)
+Last updated 2026-11-19 04:28 by M48 (Claude Fable 5.2)
 
 # M48 NOTES: (AX0)(i) at stage 10 for all (h, s, g_1)
 
-**Status (04:01): Gate A running (started 03:46, ends 06:46).** Pipeline written and validated on the positive-control
-slice. Next: stage-10 core on lines, then with (h, s, g_1) symbolic.
+**Status (04:29): Gate A running (started 03:46, ends 06:46).** Core built with (h, s, g1) symbolic at stages 9 and 10
+(seconds). Line s = 1: chart Q = 0 is `[1]`; chart Q != 0 undecided (cost, not a non-unit: see 04:26 below). Controls pass.
 
 ## Files
 - `j48.py`: library. `build_raw(L, h, s, p)` = model J (X29 exporter, ParModel copied from `swarm/M34/ax0_par.py`) with
@@ -50,11 +50,26 @@ slice. Next: stage-10 core on lines, then with (h, s, g_1) symbolic.
   its F4 trace also ends like a non-unit basis (degree 9 -> 13, pairs 1336 -> 400, `runs/line10_s1_min5_native.ms.log`).
 - hunt (`hunt10.sh`): stage-10 line cores over small primes, every h in F_p: s = 1, p = 101: no hit (100 slices unit).
 
+- 04:23 **stage-10 core with (h, s, g1) ALL symbolic, 65521: 85 s, 128 MB** (`core.py --stage 10 --tag
+  core10_sym_p65521`, `runs/core10_sym_p65521.json`, log `.build.txt`): raw 76 conditions (43725 terms, 13 s), 15 pivots,
+  all constants times monomials in h, s, g1 (guards h, s, g1 only); 17 equations in k3v1, k3v3, k4v4, degrees 13..37
+  (18, 29, 29, 29, 23, 16, 16, 13, 37, 37, 31, 31, 29, 24, 24, 18, 18), at most 13587 terms. The 5 stage-9 equations
+  are among them (same Q). The checker's smallest-first order had not finished in 595 s: top-down order is the point.
+- 04:23 second engine on the control slice: model A (`ax0_adapted48.py --L 9 --h0 91 --s0 1 --p 101`, 50 s; input linted
+  clean) gives a single point as well (reduced basis = 10 linear polynomials). Two engines agree at (91, 1) mod 101.
+- 04:26 CORRECTION of the 04:11 reading: chart B's own trace on the line also rises (8 -> 19, pairs running out) and
+  then collapses to `[1]`. So the shape of chart A's trace does NOT indicate a non-unit; chart A on the line is simply
+  undecided (too expensive in that form: dense rows, F4 degree 26+ in 5 variables, > 2.2 GB).
+- chart B on the line with only the 9 core equations of degree <= 20 (`--maxdeg 20`): `[1]` in 12 s as well. So the
+  high-degree equations are not needed there; subsets are sound for a unit.
+- chart B with (h, s, g1) symbolic (`--core core10_sym_p65521 --chart B`): stopped by me after 6 min (rounds of minutes
+  at degree 13-15, 630 MB); to be retried with `-l 44` and a degree subset.
+- hunt, stage 10, p = 101, lines s = 1, 2, 3: no F_101-rational exceptional h (300 slices unit).
+
 ## Running
-- 04:16 `hunt10.sh "101 103 107 109 113" "1 2 3" 10` -> `runs/hunt10.txt` (looking for F_p-rational stage-10 jets with
-  s != 0; one line = 2-3 min).
-- 04:22 stage-10 core with (h, s, g1) symbolic, 65521 (`core.py --stage 10 --tag core10_sym_p65521`,
-  log `runs/core10_sym_p65521.build.txt`).
+- `hunt10.sh "101 103 107 109 113" "1 2 3" 10` -> `runs/hunt10.txt`.
+- 04:29 chart AN (core as it is, guard h g1 Q, no substitution) on the line s = 1, equations of degree <= 20, `-l 44`,
+  900 s (`runs/l10s1_AN_d20_l44.txt`, F4 log `runs/l10s1_AN_d20_l44.ms.log`).
 
 ## Dead ends
 (none yet)

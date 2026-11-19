@@ -43,6 +43,8 @@ ap.add_argument('--keep', type=int, default=0)
 ap.add_argument('--show', type=int, default=0)
 ap.add_argument('--tagout', default='')
 ap.add_argument('--dry', type=int, default=0)
+ap.add_argument('--linalg', type=int, default=0)     # msolve -l (44: probabilistic; only a unit at p > 2^15 is then sound)
+ap.add_argument('--maxdeg', type=int, default=0)     # use only the core equations of total degree <= maxdeg (a subset: a unit is still sound)
 A = ap.parse_args()
 D = pickle.load(open('swarm/M48/cache/%s.out' % A.core, 'rb'))
 p, order, pars = D['p'], list(D['order']), list(D['pars'])
@@ -67,8 +69,10 @@ if vals:
     pars = [n for n in pars if n not in vals]
 pset = {order.index(n) for n in pars}
 F = j48.dedupe([j48.strip_par_content(f, C, pset)[0] for f in F])
+if A.maxdeg:
+    F = [f for f in F if f.total_degree() <= A.maxdeg]
 unk = [n for n in order if n not in pars and n not in vals]
-res = dict(core=A.core, chart=A.chart, set=A.set, p=p)
+res = dict(core=A.core, chart=A.chart, set=A.set, p=p, maxdeg=A.maxdeg)
 guard = C.constant(1)
 for n in pars:
     guard = guard * gens[order.index(n)]
@@ -162,10 +166,10 @@ res['written'] = dict(variables=info.variables, n=info.n_polys, bytes=info.nbyte
 if A.dry:
     print('CHART', json.dumps(res), flush=True); sys.exit(0)
 run = msolve.run_msolve(src, timeout=A.timeout, mode=A.mode, threads=A.threads, elim=A.elim, max_pairs=A.pairs,
-                        verbose=A.verbose, log_path=(src + '.log') if A.verbose else None,
+                        verbose=A.verbose, log_path=(src + '.log') if A.verbose else None, linalg=A.linalg or None,
                         executable='swarm/M48/msolve_lb.sh' if A.verbose else 'msolve')
 ans = run.answer
-res.update(seconds=round(run.seconds, 2), rss_mb=(run.max_rss_kb or 0) // 1024, returncode=run.returncode,
+res.update(linalg=A.linalg, seconds=round(run.seconds, 2), rss_mb=(run.max_rss_kb or 0) // 1024, returncode=run.returncode,
            timed_out=run.timed_out, elim=A.elim)
 if not ans.ok:
     res.update(answer='NO ANSWER', reason=ans.reason)

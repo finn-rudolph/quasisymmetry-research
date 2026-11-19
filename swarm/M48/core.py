@@ -7,7 +7,7 @@ writes swarm/M48/cache/<tag>.out   (pickle, git-ignored: names, parameter names,
                                    the used variables)
        swarm/M48/runs/<tag>.json   (summary: raw sizes, pivots, guards, degrees and term counts of the core)
 """
-import argparse, json, pickle, sys, time
+import argparse, json, os, pickle, sys, time
 sys.path.insert(0, 'swarm/M48')
 import j48
 
@@ -24,6 +24,8 @@ ap.add_argument('--skip', default='')               # unknowns never eliminated 
 ap.add_argument('--raw', type=int, default=0)          # 1: also store the raw system (cache/<tag>_raw.out)
 A = ap.parse_args()
 tag = A.tag or 'core_L%d_h%s_s%s_p%d_%s' % (A.stage, A.h.replace('/', 'o'), A.s.replace('/', 'o'), A.prime, A.order)
+os.makedirs('swarm/M48/cache', exist_ok=True)
+os.makedirs('swarm/M48/runs', exist_ok=True)
 t0 = time.time()
 C, names, eqs, par_idx, info = j48.build_raw(A.stage, A.h, A.s, A.prime)
 print('RAW', json.dumps(info), 'active', j48.active(eqs, names), flush=True)
