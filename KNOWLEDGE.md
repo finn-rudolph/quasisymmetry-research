@@ -1,4 +1,4 @@
-Last updated 2026-11-19 11:32 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-19 15:47 by the orchestrator (Claude Opus 5.5)
 
 # Knowledge base: lessons across all rounds
 
@@ -661,10 +661,28 @@ K1-K37: added 2026-11-18, extracted from rounds 1-7 by three agents and merged b
 - Scope: pivot systems up to 981 x 981. That is about 2 s per prime, certificates of about 90k rationals of about
   1000 bits, and 12 min and 0.5 GB on one core for both orders. The series files of such a link take about
   1 GB on disk, so delete them after recon. A first link of about 7000 unknowns ((AX0)(ii), M = 1)
-  needs the cluster. Two parameters are not addressed: the exceptional locus of a fixed-support certificate is a
-  non-guard curve (M53 `PRIOR_ART.md`).
+  needs the cluster. Two parameters: K67.
 - Evidence: exact (M53 Theorems 1 and 2, refereed). Source: `swarm/M53/result.md` "Method", `theorem.md`,
   `REVIEW.md`; added 2026-11-19 by the referee of M53
+
+### K67. Two-parameter statements over Q: bivariate certificates, closed by local bounds plus one resultant mod p
+- Lesson: a plane statement that is `[1]` mod p lifts to Q as in K65, with series on vertical lines, Pade, one
+  horizontal line for the scale and interpolation in h0 (`swarm/M57/biv_cert.py`, `recon_biv.py`): 0.3-0.9e6
+  coefficients of <= 750 bits, 40-90 primes, about 1 core-h per column order, exact checks in seconds. Each
+  certificate leaves a curve D'_k = 0; three orders with no common zero off the boundary mod p close the plane
+  without exact resultants over Z:
+  - bound the local intersection numbers of ONE pair from below exactly at the shared boundary points
+    (multiplicities, weighted orders at infinity, Newton polygons, one toric chart at a common rational face root);
+  - if the bounds equal ord_g and Bezout minus deg of Res_h mod p, they fix ord_g and deg over Q (reduction raises
+    the order and lowers the degree; the exact bounds go the other way);
+  - then gcd(Res_h(A, B), Res_h(A, C)) mod p = power of g excludes every other common zero (Gauss's lemma; the
+    h-leading coefficients must be constants prime to p).
+  - Pitfall: tangent cones compared after dehomogenising miss a common tangent along an axis; use Newton polygons.
+    Parity (K55) makes face roots degenerate (strict transforms even in h).
+- Scope: (AX)(ii-a) chart B, stage 10 (210 x 210 pivot systems); shared points: the origin, four points on
+  g0 = 0, [0:1:0]. Two orders were not enough (29,110 common points mod p).
+- Evidence: exact (M57 Theorems 1, 2, Lemma C; refereed). Source: `swarm/M57/theorem.md`, `REVIEW.md`; added
+  2026-11-19 by the referee of M57
 
 ## C. Process
 - Update (M54 referee, 19 Nov): (AX)(ii-b) on 16 h0 + g0 = 0 was closed with the tool. Pivot system 581 x 581,
