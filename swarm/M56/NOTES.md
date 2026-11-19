@@ -1,10 +1,9 @@
-Last updated 2026-11-19 11:05 by M56 (Claude Opus 5.5)
+Last updated 2026-11-19 11:15 by M56 (Claude Opus 5.5)
 
 # M56 notes: does det S vanish on REAL invariant stage-9 jets of (AX)(i)?
 
-Status: 11:01 a REAL zero of det S is CERTIFIED (interval arithmetic, M40 model over Q): the real-rigidity route is dead.
-Time box 2 h (stop by 12:29); stopping now (brief: stop at the first confirmed zero). result.md written.
-Running at the end: second certificate on start 34 (confirmation only), last branches of S1f.
+Status: STOPPED 11:15 (brief: stop at the first confirmed zero). Two REAL zeros of det S CERTIFIED (interval arithmetic,
+M40 model over Q): the real-rigidity route is dead. Final account: result.md. No process left running.
 
 ## Plan
 1. Q-model with (h, g, s) symbolic: M40's engine (`swarm/M40/m40_engine.py`) built mod 15 primes with params
@@ -64,6 +63,12 @@ Running at the end: second certificate on start 34 (confirmation only), last bra
   [6.2012e5, 2.3060e5]] (rank 1, det S encloses 0), Pi = span(2.19675e6, -5.90749e6), v = (-9.7253618, 15.5731896),
   sin(angle(v, Pi)) = 0.200846 (both rows of S): v NOT in Pi, (R_A) holds at y*. runs/t8_vPi_k22.txt.
 - 11:10 result.md: verdict DEAD for the real-rigidity route (CLAIM, one engine, interval certificate).
+
+- 11:12 second certificate (start 34, bracket 0.46 .. 0.483): CERTIFIED, s** = 0.81490899940751375041 (width
+  9.8e-318); D: +1.287e-235 / -1.287e-235 on the endpoint boxes, dCI = -3.61e65 on X x T; v not in Pi
+  (sin -0.9499, interval, runs/t8_vPi_k34.txt). runs/cert_S1_k34.txt, runs/cert2_S1_k34.txt.
+- 11:13 S1f finished (979 s): 55 branches: 26 exit (22 reach s = 3/5, 4 return through folds), 28 walltime, 1 error
+  (start 54); D flips with dCI fixed on 14 starts (12 distinct curves without 23).
 
 ## Dead ends / limits
 - Krawczyk on a t-interval of width 1e-12 at 400 bits fails (interval Jacobian too wide: cancellation in the monomial

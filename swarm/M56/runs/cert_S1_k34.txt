@@ -1,2 +1,16 @@
 start 34 polished (1 its, 6.0e-78); q = -7.0942
 t = 0: sign D +1, sign dCI -1, kappa 1.33e-01
+reached TA = 23/50 (160s): signs (1, -1, [0.00080291545034169326387846355574536592793430912029900262789973032228643078941533347066241489903 +/- 6.34e-96])
+TA: sign D +1, dCI -1, kappa 8.03e-04;  TB: sign D -1, dCI -1, kappa 5.97e-03
+bracket: t in [0.462727501480724, 0.462727501481393] (s in [0.814908999407443, 0.814908999407711]) (170s)
+Krawczyk at t1: True (worst ratio 1.13e-44); at t2: True (8.73e-45)
+Krawczyk on X x T (scaled radius 1e-09): False (worst ratio 0.00e+00)
+Krawczyk on X x T (scaled radius 1e-08): False (worst ratio 0.00e+00)
+Krawczyk on X x T (scaled radius 1e-07): False (worst ratio 0.00e+00)
+Krawczyk on X x T (scaled radius 1e-10): False (worst ratio 0.00e+00)
+endpoint enclosures inside X: False
+D at x(t1): [5.1933e+69 +/- 1.72e+64];  D at x(t2): [-1.8740e+69 +/- 4.79e+64]
+dCI at x(t1): [-3.6146e+65 +/- 4.47e+60]; at x(t2): [-3.6146e+65 +/- 4.47e+60]; on X x T: None
+CERTIFIED real zero of det S on the curve over T: False
+at t = 0.462727501481058, (h, g, s) = (1.000000, 6.000000, 0.814908999407577): exact rank C = 26, rank M = 28 (at the rational point, det S not exactly 0 there); kappa 4.63e-14; q = -6.272587, r = -239.831173; v = (-3.0130, 7.9024); kernel of S ~ (1.5439e+09, 1.2540e+09); sin(angle(v, Pi)) = -0.9499
+written runs/cert_1_6_1_m2o5_k34.json (171s)
