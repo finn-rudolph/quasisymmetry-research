@@ -1,64 +1,63 @@
-Last updated 2026-11-19 18:00 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-19 19:10 by the orchestrator (Claude Opus 5.5)
 
-# M60: (AX)(i) at all parameters: a structural reduction of the Q != 0 part (round 8)
+# M60: (AX)(i) at all parameters: stage 11 and a structural reduction of the Q != 0 part (round 8)
 
-You are lane M60 (Claude). Rules: `rules/COMMON.md`, `rules/LANE.md`, `rules/CLUSTER.md`. Read also `PRIOR_ART.md` in
-this directory (it measures and may correct this brief), `rounds/R8/STATUS.md` row (AX)(i) and the Theorem 1 row,
-`rounds/R8/LANES.md` "Promising directions" item 1, `KNOWLEDGE.md` K7, K18, K19, K63, K66 (and K65, K67 for the
-exactness pipeline), M51 (`swarm/M51/result.md`, `REVIEW.md`: the identities and the leads), M40 (`result.md`,
-`theorem.md`, `REVIEW.md`: the re-centring criterion (R), (R_A)), M43/M46/M49 (generic validity: the stage-9 cover,
-O*, OCERT), the panel (`rounds/R8/panel/DOSSIER.md`, `answer_astra.md` ideas 3 and 4, `answer_opus.md` idea 4,
-`answer_fable.md` idea 2), M18 `theorem.md` (the extension criterion), CORE10
-(`rounds/R8/cluster_out/M43_CORE10/coresym_L10.json.gz`).
+You are lane M60 (Claude). Rules: `rules/COMMON.md`, `rules/LANE.md`, `rules/CLUSTER.md`. Read first `PRIOR_ART.md` in
+this directory (it measured the leads and re-ordered this brief; its scripts `stage_line.py`, `stage_gline.py`,
+`norm_deg.py`, `grading.py`, `s2v.py`, `rerun.py` and logs are in
+/tmp/claude-1000/-home-d92-Code-mhd/541ae3de-4ea1-49a1-82a5-fd0bbacd32c2/scratchpad/prior_M60/: copy what you need into
+this directory). Then `rounds/R8/STATUS.md` rows (AX)(i) and Theorem 1, `rounds/R8/LANES.md` "Promising directions"
+item 1, `KNOWLEDGE.md` K7, K18, K19, K63, K64, K66 (K65, K67: the exactness pipeline), M51 (`swarm/M51/result.md`,
+`REVIEW.md`: the identities, the chart Q = 0 / Q != 0, the LP monomial rescaling of item 8), M31's `qexp.py`, `qslib`
+(`lin_elim`, `msolve.write_input`), X37 (`swarm/X37/`: the stage-11 chart that decided (ii-a) on 8h0 + g0 = 0), M40
+(`result.md`, `REVIEW.md`: (R_A)), the panel (`rounds/R8/panel/answer_astra.md` idea 4), M18 `theorem.md`.
 
 ## Question
 
-(AX)(i) at stage 10 for ALL parameters (h0, g0, s0) with g0 s0 != 0 (real parameters suffice for Theorem 1) is the
-last open hypothesis of Theorem 1 apart from the (ii-a) first target. Known: generic validity over Q (outside an
-unknown proper Zariski-closed Z); census over F_p^3 (M41); one line (M51). Every direct formulation failed: F4 on a
-plane of CORE10 hits a degree-14 wall at 3 GB, the unsplit core (chart Q != 0) fails already on a coordinate line, and
-M47's plane on the cluster used 71 GB without an answer (K63). The real-jet sign route is dead (K66). The missing piece
-is structural: a reformulation that turns the three-parameter question into pieces existing tools decide.
+(AX)(i) for ALL real parameters (h0, g0, s0) with g0 s0 != 0, at any finite nominal stage (the orchestrator checked:
+M27 Theorem A applies (AX) to the jet of an analytic field, so stage 11 serves Theorem 1 as well as stage 10; STATUS
+already counts (ii-a) at stage <= 11). Known: generic validity over Q at stage 10; census over F_p^3 (M41); the line
+(1, -2, s0) at stage 10 (M51); at stage 11, the h-line (t, -7, 2) is `[1]` at 65521 and 65519 (PRIOR_ART, unsplit, in
+257 s / 1.34 GB, where stage 10 dies at 3 GB). Not decided in 3 GB: a generic line at stage 11 (F4 degree 16, 682
+pairs left) and the plane h0 = 3 at stage 11 (degree-14 wall, as stage-10 chart B). K7: stage L+1 is often cheaper.
 
 A result counts if it achieves one of:
-- (R1) a reduction of (i) to statements in at most two parameters plus exact lemmas (two-parameter statements then go
-  through the refereed pipeline K67: mod p first, then exact);
-- (R2) a formulation in which one parameter plane of the Q != 0 part is decided locally in 3 GB (K63's reopen
-  criterion), which justifies one cluster request for all parameters;
-- (R3) a stage-9 criterion whose failure set in parameter space is explicit and of dimension <= 2 (the K7 pattern), so
-  that stage 10 needs checking only there.
+- (R2) one parameter plane of (i) decided locally in 3 GB, at stage 11 or 12, in some chart or coordinates (K63's
+  reopen criterion); then one cluster request for all parameters at that stage, with the plane as calibration;
+- (R1) a reduction of (i) to statements in at most two parameters plus exact lemmas (these then go through K67);
+- (R3) a criterion lighter than stage 10 whose failure set is explicit and of dimension <= 2 (the K7 pattern).
 
-## Leads (each with a first test of at most one hour; your own ideas are welcome)
+## Leads, in order (your own ideas are welcome, in particular structural ones)
 
-1. M40's criterion (R_A) as the K7 pattern. (R_A) excludes every stage-10 jet over a stage-9 jet where it holds
-   (M40 Theorem 3, ACCEPTED), and it fails at isolated points of slices (e.g. (1, 3, 39) mod 53). First test: the
-   dimension and the equations of its failure locus in parameter space (census on lines and planes over small F_p,
-   as M41; then interpolation). If it is a curve or a surface with explicit equations, (i) splits into (R_A) off it
-   (a stage-9 statement) and stage 10 on it.
-2. M51's structure: the stage-10 content is 5 functions on the degree-536 cover X9 -> A^3 (7 of 14 stage-10
-   polynomials lie in I_9, 3 exactly). Work in the finite stage-9 algebra (Astra idea 3) or with norms of the stage-10
-   functions over the cover (Opus idea 4). First test: the degree in t of such an eliminant on a generic line, which
-   decides whether any three-parameter or plane interpolation is feasible.
-3. Astra idea 4: differentiate along the symmetry line before expanding stage 10 (a compact circuit for the full
-   invariant obstruction, M18). First test as in the panel answer (40 min); success only if it lowers the F4 degree
-   on the plane h0 = 3 (K63: degree-14 wall).
+1. Stage 11 (and 12) on the plane h0 = 3, then a generic line: the chart split Q = 0 / Q != 0 at stage 11 (the
+   analogue of M51's split of CORE10), the M51 referee's LP monomial rescaling, `-m 100`, stage 12 on the h-line and
+   the plane, and promoting unknowns to charts as X37 did for (ii-a). Read the F4 degree and pairs left of every run;
+   a formulation that lowers the degree on the plane is progress even before it finishes.
+2. Structure behind the stage-11 gain: why the h-line closes at stage 11 and not at 10 (which stage-11 equations the
+   unit certificate uses; whether they reduce the Q != 0 part to a smaller system). A structural explanation may
+   carry to all parameters.
+3. Optional (about 40 min): panel Astra idea 4 (differentiate along the symmetry line before expanding stage 10),
+   judged only by the F4 degree on h0 = 3.
+4. Only if you find a formulation of "v in Pi" lighter than stage 10 on a line: M40's (R_A) as the K7 pattern. Do not
+   run a dimension census of its failure locus (PRIOR_ART: a curve is indicated; making it explicit is the hard part).
+Dropped by PRIOR_ART: norms over the 536-point cover (t-degree about 6000 already on the cheapest line).
 
-## Gate, deliverable and stop
+## Deliverable, controls and stop
 
-- No time limit; the limit is your context. Thinking time is expected here: this is a structural question, not a
-  computation. Drop a lead only on a measured reason (a size wall, a counterexample, a proof that it cannot give
-  (R1)-(R3)), record it in NOTES.md, and move to the next lead or to your own. Post one line on the bulletin after each
-  lead's first test.
-- If no lead gives a gain, write the negative result with scope: what was tested, what failed, at which size. That
-  write-up is the starting point of the Fable or Astra lane planned after 22 Nov, so keep it precise and do not
-  overstate ("not decidable" means "not decided in these coordinates within 3 GB").
-- Deliverable: `swarm/M60/result.md` (and `theorem.md` for any exact lemma), with scripts, controls (a planted
-  non-unit point for every Gröbner run; the K64 kind of control for any new criterion) and evidence levels.
-- At most one cluster request, and only after a plane is decided locally (with its measured cost). Do not rerun direct
-  F4 on CORE10 planes or the unsplit core in known coordinates (K63), and no sign or positivity probes over R (K66).
+- Deliverable: `swarm/M60/result.md` (and `theorem.md` for any exact lemma), scripts in this directory, evidence
+  levels. Controls: a planted non-unit point for every Gröbner run of a new formulation; a K64 control (stage 9 plus
+  one stage-10 polynomial, same options) before trusting a plane `[1]`; every `[1]` at a second prime.
+- No time limit; your context is the limit. Drop a lead only for a measured reason (a size wall, a counterexample, a
+  proof that it cannot give (R1)-(R3)) and record it in NOTES.md. Post one line on the bulletin after each lead's
+  first test.
+- At most one cluster request (`swarm/sw ask`), and only after a plane is decided locally, with its measured cost.
+  Do not rerun direct F4 on CORE10 planes or the unsplit stage-10 core (K63); no sign or positivity probes over R (K66).
+- If nothing gives a gain: write the negative result with scope (stage, chart, coordinates, 3 GB, F4 degree). It is the
+  starting point of the Fable or Astra lane after 22 Nov; do not overstate ("not decided in these coordinates within
+  3 GB", not "undecidable").
 - Stop when your context is nearly used up; hand back with NOTES.md.
 
 ## Practical
 
-Model: Opus, effort max (Fable usage limit until 22 Nov). Cores 0-3 (at most 4 workers); 3 GB per run. M59 runs on
-cores 8-11 at the same time. Delete large local files after use (the /tmp quota is 7.7 GB and shared).
+Model: Opus, effort max (Fable usage limit until 22 Nov). Cores 0-3 (at most 4 threads); 3 GB per run (`ulimit -v`).
+M59 runs on cores 8-11 at the same time. Delete large local files after use (the /tmp quota is 7.7 GB and shared).
