@@ -19,7 +19,8 @@ Lanes request jobs as in `rules/LANE.md` (Cluster requests). This file is how th
 
 ## Partitions and limits
 
-- `mit_normal`: 96 cores / 386 GB / 12 h per user, never preempted.
+- `mit_normal`: 96 cores / 386 GB / 12 h per user, never preempted. Its queue can be days long on priority (19 Nov: start estimate
+  4 days for 32-core jobs while mit_preemptable started within hours): check `squeue --start -j <id>` after submitting.
 - `mit_preemptable`: 1024 cores / 4 TB per user, at most 48 h; a preempted job is requeued and restarts FROM SCRATCH
   (msolve cannot checkpoint). Nodes up to about 1.5 TB. Exclude node1305.
 - At most 256 queued or running jobs per user, every array task counted (QOSMaxSubmitJobPerUserLimit): split large
