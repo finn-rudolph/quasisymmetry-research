@@ -1,4 +1,4 @@
-Last updated 2026-11-19 09:22 by M52 (Claude Opus 5.5)
+Last updated 2026-11-19 09:35 by M52 (Claude Opus 5.5)
 
 # M52 notes: (AX)(ii-a) first target, all (h0, g0), split symbolic core
 
@@ -86,12 +86,32 @@ Status: setting up; line runs of chart AN (subset) starting.
   chart indices 1,2,3,4,5,12,14,21 = {c1, c3, c4, c5, c6, c15, c18, c25}: V9 rows c1, c3, c4, c5 (+ c25 in rad I9)
   and exactly three informative rows c6, c15, c18 (removing 2 leaves 1, as the dimension count predicts). Plane
   degrees 18, 19, 12, 16, 23, 18, 23, 19 (full chart: 25). `runs/robust_planeAN_k2.txt`. Chart B search running.
-- 09:19 GATE RUN: full chart AN, ratio, line h0 = 1 (23 polys, degrees 9-18), -t 2 -m 100 -l 44, 1500 s
-  (`work/lANr_h1_all.ms`).
+- 09:19 gate run, FULL chart AN (23 rows), ratio, line h0 = 1, -t 2 -m 100: stopped by me at 8.5 min (0.73 GB): F4
+  stuck at degree 11 with ~12000 pairs, 2-9 new elements per 100-pair round (the 23 rows are very redundant).
+- 09:28 gate run: the plane's 2-robust 8-row subset on h0 = 1 (degrees 9-17), -t 3 -m 300 -l 44, 1500 s
+  (`work/lANr_h1_r8.ms`).
+- Chart B 2-robust search at points gave {c0,c3,c4,c5,c8,c15,c25} (`runs/robust_planeB_k2.txt`) but the point test
+  is BLIND for chart B: chart B of V9 alone is already [1] at points (V9 meets L' = 0 only over a curve of the
+  plane). On the plane chart B needs >= 2 informative rows (3 for robustness). Use V9 rows + c6, c15, c18:
+  chart indices 0,1,2,3,4,5,6,12,14,21 = {c0,c1,c3,c4,c5,c6,c8,c15,c18,c25} (plane degrees <= 25; full 28).
+- CONTROL (step 3): chart B of the stage-9 rows on g0 = 6 (the planted set: V9 meets L' = 0 at finitely many h0).
+  Pipeline (chart.py, msolve -l 2) at p = 101: vdim 1124; Singular std + fglm (`elim_sing.py`): eliminant in h0 of
+  degree 1124 (h0 separates), factor degrees over F_101: 2, 6, 13, 15, 23, 49, 53, 92, 112, 129, 165, 465: no root
+  in F_101, matching the census (no hit at 99 points) (`runs/ctrlBr9_g6_p101_sing.txt`). Census scan (M41 code,
+  export = core rows + L over Q, `control.py`): hits h0 = 38 (p 103), none (107), 20, 35 (109), 32, 43, 52, 92 (113),
+  15, 44, 74, 86 (127), 20, 67 (131) (guard 8h0 + 6 = 0 excluded) (`runs/ctrl9_census_p*.txt`). Pipeline eliminant at
+  p = 113 running (Singular).
 - `core.py`, `chart.py`: repository root now derived from the file location (cluster-portable); chart output
   unchanged (plane AN sha256 7f491b36... as before). `cluster/gen.sh` rewritten (ratio, optional subsets).
 - `engine.py` (second engine at points: pcross via qslib.engines.axis; stage-9 minimal polynomial of
   w = 3a2 + 5a3 + 7nr2 + 11nr3 from both engines; stage-10 nr2 target) written, not yet run.
+
+- ENGINE CHECK (step 4), stage 9 at (h0, g0) = (3, 5) mod 65521 (`engine.py`): the minimal polynomial of
+  w = 3 a2 + 5 a3 + 7 nr2 + 11 nr3 on the stage-9 variety (nr2 h0 g0 (8h0+g0) inverted) from this lane's core
+  (qexp + core.py) and from M35's pcross (qslib.engines.axis, own exporter and elimination; it keeps a4, a5, ni2 and
+  eliminates s1): both of degree 338 and IDENTICAL (msolve RUR with w as the separating form in both).
+- `chart.py --keep_labels` (prime-independent row choice); `cluster/gen.sh` takes label lists, tested locally with
+  the project Python: B (10 rows, 202 KB, sha256 db629755...) and AN (8 rows, 596 KB, sha256 2f9cf25a...), lint clean.
 
 ## Next
 - chart AN on g0 = 6 with the subset, -l 44 -m 300, 4 threads, 25 min; then h0 = 1; chart B subsets; plane.

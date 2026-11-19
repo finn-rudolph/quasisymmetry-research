@@ -1,0 +1,6 @@
+== target swarm/M52/work/lANr_h1_all.ms: sha256 4bf14a952ed566f2, 704034 bytes
+   input: 7 variables, characteristic 65521, 24 polynomials; lint OK
+   cmd: msolve -f swarm/M52/work/lANr_h1_all.ms -o swarm/M52/work/lANr_h1_all.ms.out -t 2 -g 2 -m 100 -l 44 -v 2
+   rc=-15 seconds=524.0 maxrss_kb=770964 timed_out=0 timeout=1500s omp_num_threads=2 rlimit_as=3221225472
+   answer: NO ANSWER (killed by signal 15 (SIGTERM))
+   last messages:  11     100   10018   10848 x 24683      27.76%        0 new     100 zero         4.14 | 4.42          |  11     100    9918   10840 x 24675      27.65%        0 new     100 zero         4.08 | 4.37          |  11     100    9818

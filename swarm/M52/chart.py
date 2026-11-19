@@ -1,6 +1,6 @@
 """M52: charts of the (AX)(ii-a) first-target core (nr2 promoted, split on L), mod p.
 
-Last updated 2026-11-19 09:20 by M52 (Claude Opus 5.5)
+Last updated 2026-11-19 09:30 by M52 (Claude Opus 5.5)
 
 Input: the symbolic stage-L core over Q built by swarm/M52/core.py (restricted pivot order: guards g0, h0, 8h0 + g0),
        stored in swarm/M52/work/core_iia_L10_nr2_top_allow.json.
@@ -40,6 +40,7 @@ ap.add_argument('--chart', default='B', choices=['B', 'A', 'AN', 'N'])
 ap.add_argument('--maxdeg', type=int, default=0)
 ap.add_argument('--drop', default='')
 ap.add_argument('--keep', default='')          # keep only these indices (after step 4), comma list
+ap.add_argument('--keep_labels', default='')   # keep only the polynomials with these core labels (c0, c15, ...; prime-independent)
 ap.add_argument('--order', default='')
 ap.add_argument('--out', default='')
 ap.add_argument('--nodrop1', type=int, default=0)
@@ -228,11 +229,16 @@ if A.chart != 'N':
 idxs = list(range(len(polys)))
 if A.keep:
     idxs = [int(x) for x in A.keep.split(',')]
+if A.keep_labels:
+    want = A.keep_labels.split(',')
+    missing = [w for w in want if w not in [l for l, f in polys]]
+    assert not missing, 'labels not in the chart: %s' % missing
+    idxs = [i for i, (l, f) in enumerate(polys) if l in want]
 if A.drop:
     dr = {int(x) for x in A.drop.split(',')}
     idxs = [i for i in idxs if i not in dr]
 if A.maxdeg:
-    idxs = [i for i in idxs if polys[i].total_degree() <= A.maxdeg]
+    idxs = [i for i in idxs if polys[i][1].total_degree() <= A.maxdeg]
 labels = [l for l, f in polys]
 polys = [f for l, f in polys]
 allpolys = polys

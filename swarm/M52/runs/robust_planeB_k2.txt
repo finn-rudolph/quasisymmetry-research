@@ -11,3 +11,10 @@ add 17 deg 7 terms 44
 add 21 deg 7 terms 44
 add 2 deg 8 terms 66
 add 6 deg 8 terms 66
+drop 17 deg 7
+drop 9 deg 7
+drop 7 deg 7
+drop 1 deg 7
+drop 18 deg 5
+drop 8 deg 5
+ROBUST k=2 0,2,3,4,6,12,21 degrees [5, 8, 5, 7, 8, 7, 7] max 8 msolve runs 503
