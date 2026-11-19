@@ -47,7 +47,7 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`. Files: `INDEX.md`. Current round: `r
   to it. Keep the 4-lane cap.
 
 0. When the last round-7 jobs have ended (M26 S0, M27 AXP2/AXh0 65521, M37 TS*), delete their drivers
-   `swarm/ORCH/cluster/{m26_s0_job.sh,m37_ts_job.sh}` (m27_axp_job2.sh, axguard_job2.sh deleted 19 Nov) and the list in `rules/CLUSTER.md`.
+   `swarm/ORCH/cluster/m37_ts_job.sh` (the other three deleted 19 Nov) and the list in `rules/CLUSTER.md`.
 
 1. Cluster: read the watcher's last output (fired ~08:35, unread), sweep, log in `rounds/R8/JOBS.md`; (AX) 24 h limits
    ended ~11:15 (48 h replacements queued); then the jobs above.
