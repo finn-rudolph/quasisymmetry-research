@@ -1,25 +1,13 @@
-Last updated 2026-11-19 08:14 by M47 (Claude Opus 5.5)
+Last updated 2026-11-19 08:20 by M47 (Claude Opus 5.5)
 
 # M47 notes: (AX_p) with symbolic parameters ((ii-b) and chart B of (ii-a) at stage 10)
 
 ## Status
 
-Started 02:50. T1 (job 29621565, ORCH, (ii-b) native nr3 on M35's (p0, l0) plane): no outcome posted yet.
-G4 REGISTERED 04:18 (four-parameter export by interpolation, both primes; then derive.sh + msolve): waiting.
-ORCH submitted G4 04:20: point arrays 29626527 (65521), 29626529 (32009), solve 29626528 (afterok, reads
-cluster/derive.sh when it starts: the chart-B formulation there can still be improved, file names fixed); I11 too
-(I11s 29626532, I11c 29626533, AXPi6 29626534).
-Local: (hh, g0)-plane at stage 10 generated (2027 s, 1.5 GB; cache work/L10_p65521_hhS_g0S_c01o6_p01o2_znr2.npz).
-Chart B on it NOT decided locally (all SIGSEGV near the 3 GB cap after 7-9 min): ratio+prefer (8 polys, deg 45,
-5 non-structural t-guards); units hh,g0 + default (13 polys / 13 unknowns, deg 28); b-variables (X37's b_j = s_j +
-(j+1)/2 ni_(j+1)), chart b1, units, prefer (8 polys / 7 vars, deg 26). Non-structural pivots come ONLY from the
-symmetric unknowns a3..a6, p2: factors hh - t g0 with t = 5/4, -1/4, 1/3 and two more (p2).
-Also kept a_n (b-vars, units, default, one inverse): 13 polys / 13 unknowns, deg 27: SIGSEGV 2.6 GB (341 s).
-hh-LINE (g0 = 6, c0 = 1/6, p0 = 1/2; from the plane export by --subs g0=6), b-vars, chart b1, any pivots, one
-inverse: 8 polys / 6 unknowns, deg 26, guards hh and t = 5/4, 1/3, -1/4 + two (p2): SIGSEGV 2.65 GB (667 s).
-VACUUM-LIMIT hh-line (c0 = p0 = 0, all tails p_n = l_n = 0, g0 = 6; generator 663 s): same formulation: 10 polys /
-4 unknowns, deg 24, `[1]` in 4.2 s (agrees with X37's vacuum chart B). So the pressure tails (p1, l1, p2, l2) +
-hh-dependent pivots make the pressure line hard; the (c0, p0)-plane (tails present, hh fixed) is easy.
+LANE STOPPED 08:2x (context budget). Local work complete; cluster jobs pending (see result.md Sec. 4): G4 step 2 at
+65521 (29626528; 4-parameter (ii-b) + chart B; reads cluster/derive.sh), G4 at 32009 (points 29626529 + rerun
+29631976; step 2 to be submitted by ORCH), G4G (29631977, reads cluster/guards.sh), PB (29630885), I11s (29626532),
+I11c (29626533). The meaning of every answer is in cluster/README.md.
 
 ## Plan (from MISSION.md, re-scoped by PRIOR_ART.md)
 
@@ -132,7 +120,11 @@ hh-dependent pivots make the pressure line hard; the (c0, p0)-plane (tails prese
 - (c0, p0)-planes on the other guard loci at g0 = 6 (work/planes_guards.txt; generators ~400 s): hh = 15/2 (t = 5/4)
   and hh = -3/2 (t = -1/4): chart B and all (ii-b) pieces `[1]` (<= 0.6 s); hh = -3/8 (16hh + g0 = 0): chart B `[1]`
   0.0 s; (ii-b): native s1 target killed (2.6 GB / 600 s) but CHART s1 != 0 (deviations scaled by s1) `[1]` 14.4 s,
-  then charts nr3, ni3 `[1]`; hh = -3/16 (32hh + g0 = 0): running.
+  then charts nr3, ni3 `[1]`; hh = -3/16 (32hh + g0 = 0): chart B `[1]` 8.3 s, (ii-b) all `[1]`.
+  => at g0 = 6 the full (c0, p0)-plane is `[1]` for both statements at SEVEN values of hh: 13/12 (also 32009), 2, 15/2,
+  -3/2, 0, -3/8, -3/16 (generic point, the three pivot-guard ratios t = 1/3, 5/4, -1/4, and the three structural
+  loci hh = 0, 16hh + g0 = 0, 32hh + g0 = 0).
+- cluster/guards.sh: the s1 step is now the chart s1 != 0 (same output file name G3_*_b_s1.ms) (08:2x).
 - PB registered (cluster msolve on the hh-line and (hh, g0)-plane chart-B inputs, `cluster/inputs/`); G4G (guard
   loci after G4) written in cluster/README.md, not registered.
 

@@ -1,4 +1,4 @@
-Last updated 2026-11-19 07:01 by M47 (Claude Opus 5.5)
+Last updated 2026-11-19 08:20 by M47 (Claude Opus 5.5)
 
 # M47: (AX_p) with symbolic parameters: statements, reductions, proofs
 
@@ -78,8 +78,10 @@ whole (c0, p0)-plane Singular on the reduced system (same elimination, own text 
 **R4 ((i), special slice).** At stage 11 there is no jet with s0 = -35/12 at the base point (16 hh + g0 + 8 s0 = 0)
 (65521).
 
-**R5 (the guard locus hh = 0; a guard ratio).** At stage 10, for (hh, g0) = (0, 6) and for (hh, g0) = (2, 6)
-(hh/g0 = 1/3, where a pivot of the a_n vanishes) and all (c0, p0): R1 and R2 hold (65521; numeric pivots, no guard).
+**R5 (all guard loci at g0 = 6).** At stage 10, for g0 = 6 and hh in {0, -3/8, -3/16} (the structural loci hh = 0,
+16 hh + g0 = 0, 32 hh + g0 = 0) and hh in {2, 15/2, -3/2} (hh/g0 = 1/3, 5/4, -1/4, where pivots of the a_n vanish),
+and all (c0, p0): R1 and R2 hold (65521; numeric pivots, no guard). On 16 hh + g0 = 0 the native s1 target is too
+heavy (2.6 GB); Lemma C with c = s1 gives s1 = 0 in 14 s.
 
 **R6 (lines through the origin of the (hh, g0)-plane).** At stage 10, (c0, p0) = (1/6, 1/2), chart B holds on the lines
 hh = t g0 for all g0 != 0, for t = 5/4, 1/3, -1/4 (the ratios at which the pivots of a3..a6 vanish) and t = 1 (65521;

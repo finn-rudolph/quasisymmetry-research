@@ -1,8 +1,11 @@
-Last updated 2026-11-19 07:38 by M47 (Claude Opus 5.5)
+Last updated 2026-11-19 08:20 by M47 (Claude Opus 5.5)
 
 # M47 result: (AX_p) with symbolic parameters ((ii-b) and chart B of (ii-a) at stage 10; (i) on lines)
 
-**Status.** (Updated at the end of the lane; cluster outcomes in Sec. 4.) Statements concern the conditions of M35's
+**Status (lane stopped 2026-11-19 08:2x, context budget).** Decided locally (mod p): both statements on whole
+(c0, p0)-planes at seven (hh, g0) points covering every guard locus at g0 = 6 (two primes at the generic point), on
+lines, and (ii-b) on the (hh, g0)-plane off two pivot curves. NOT decided: the four-parameter statements (cluster G4
+pending) and chart B in the hh-direction (cluster PB pending). Statements concern the conditions of M35's
 engine at an axis-type point with pressure (M35 `theorem.md` Sec. 5), s0 = 0 for parts (ii). "[1]" = unit ideal mod
 the stated prime (msolve unless said otherwise): CLAIM level (rules/COMMON.md). Coordinates hh = h0 + (p0 + l0)/2,
 c0 = p0 + l0 (`theorem.md` Sec. 1); base point (hh, g0, c0, p0) = (13/12, 6, 1/6, 1/2) = M35's slice
@@ -17,7 +20,7 @@ c0 = p0 + l0 (`theorem.md` Sec. 1); base point (hh, g0, c0, p0) = (13/12, 6, 1/6
 | R2 | chart B of (ii-a) at stage 10: nr2 = 0 => ni2 = 0 | the whole (c0, p0)-plane at (13/12, 6), no guard | CLAIM, 65521 and 32009; Singular (raw system, own writer) agrees on the base slice and on the whole p0-line; Singular on the reduced plane system (own writer): unit (405 s) | theorem.md Sec. 4 |
 | R3 | chart B at stage 10 | hh-line (g0, c0, p0) = (6, 1/6, 1/2): every point of F_101 and of F_103 (census); stage 9 fails at 100 of 101 | CLAIM mod 101, 103; F_q-points only | NOTES |
 | R4 | (i) at stage 11 | slice s0 = -35/12 at the base point (on 16 hh + g0 + 8 s0 = 0; M35's AXPi6) | CLAIM, 65521 (cluster 29626534) | NOTES |
-| R5 | (ii-b) and chart B at stage 10 | the whole (c0, p0)-plane on the guard locus hh = 0 (g0 = 6) and at (hh, g0) = (2, 6) (pivot-guard ratio t = 1/3) | CLAIM, 65521 | NOTES |
+| R5 | (ii-b) and chart B at stage 10 | the whole (c0, p0)-plane at g0 = 6 for hh = 0, -3/8, -3/16 (hh = 0, 16hh+g0 = 0, 32hh+g0 = 0) and hh = 2, 15/2, -3/2 (pivot-guard ratios hh/g0 = 1/3, 5/4, -1/4); on 16hh+g0 = 0 s1 via the chart s1 != 0 | CLAIM, 65521 | NOTES |
 | R6 | chart B at stage 10 | lines hh = t g0 (all g0 != 0) at (c0, p0) = (1/6, 1/2), t = 5/4, 1/3, -1/4 (pivot-guard ratios), 1 | CLAIM, 65521 | NOTES |
 | R7 | (ii-b) at stage 10 | the (hh, g0)-plane at (c0, p0) = (1/6, 1/2) off hh g0 (16hh+g0) Q2 Q4 (two pivot curves) | CLAIM, 65521 | NOTES |
 | R8 | chart B at stage 10 | g0-line (hh, c0, p0) = (13/12, 1/6, 1/2): every g0 != 0 in F_101 (census; g0 = 0 is the one hit, outside (AX_p)) | CLAIM mod 101, F_101-points | NOTES |
@@ -54,7 +57,11 @@ elimination), `census.py`, `wcheck.py`; cluster scripts in `cluster/` (G4, G4G, 
 - AXPi6 (29626534): R4.
 - G4 (arrays 29626527 / 29626529, solve 29626528 at 65521): four-parameter export by interpolation (65521 nodes
   complete 05:56); outcome: PENDING at the time of writing.
-- G4G (29631977): guard loci hh = 0, 16hh + g0 = 0, 32hh + g0 = 0 after G4 step 2: PENDING.
+- G4 at 32009: points 29626529 (+ rerun 29631976 of task 7); step 2 to be submitted by ORCH for the targets that are
+  [1] at 65521 (cluster/README.md G4).
+- G4G (29631977): guard loci hh = 0, 16hh + g0 = 0, 32hh + g0 = 0 after G4 step 2: PENDING. `cluster/guards.sh` was
+  changed at 08:2x: the s1 piece is the chart s1 != 0 (same file name G3_*_b_s1.ms; on 16hh + g0 = 0 the native
+  target is too heavy, see R5); the orchestrator should pull before the job starts.
 - I11 (29626532 I11s: (i) on the s0-line in chart form; 29626533 I11c: (i) on the c0-line at s0 = 3/2): PENDING.
 - PB (29630885): chart B on the hh-line and the (hh, g0)-plane with 128 GB: PENDING.
 
