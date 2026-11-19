@@ -1,4 +1,4 @@
-Last updated 2026-11-19 01:44 by M44 (Claude Fable 5.2)
+Last updated 2026-11-19 01:57 by M44 (Claude Fable 5.2)
 
 # M44 notes: an exact (W)-only equilibrium with nested tori, or a precise obstruction
 
@@ -135,6 +135,15 @@ Corner results so far (all exact, sympy; files in `corner/`):
   one profile is not obstructed at r^5 (not periodic, B0 unbounded; higher orders not examined).
 - Scope of the consequence (theorem.md): families analytic in eps whose leading non-axisymmetric term is the bending;
   if an m >= 2 term comes first the m = 1 equation is inhomogeneous (not covered).
+- (01:57) Generic slices done: g g''/g'^2 = 1/5, 1, 2, 5, 12, -1/4, -1, -3: all [1] at 65521 (K = 13, 40 s each).
+  `check_euler5.py 7` (second random point): same pattern as seed 3.
+  Gate at M = 16 (`tr.py 4 16 1 runs/b_N4_M12_p1_fix.npz runs/b_N4_M16_p1_fix.npz 25`): 1.78e-6 -> 9.04e-7 in 25
+  trust-region steps, still falling (rho 0.6 at |dx| = 4e-4), worst tail 2.5e-4, same flat directions in the
+  spectrum (s = 1e-8.., Gauss-Newton steps O(1)): unconverged, as at M = 12.
+  RUNNING (background tasks): `sing_hom.py min A 9 2700` (modStd, second round of primes; started 01:41);
+  `cert_la.py min A 9 8` (explicit certificate sum c_i E_i^h = h^8 over Q by linear algebra + exact flint check;
+  started 01:48, 1.1 GB). If it works, run `cert_la.py max A 9 8`, `cert_la.py min B 13 12`, `cert_la.py max B 13 12`
+  (case B: 18564 x ~6400 Macaulay matrix: may need SW_MEM_GB=6 or the cluster).
 - Cluster request written, NOT registered: `cluster/README.md` QCERT (plain std over Q). If the local modStd route
   ends for all four systems, delete the request; if it is too slow, rewrite it with `sing_hom.py` and register.
 - `theorem.md` (statement, derivation, checks, reproduction) and `result.md` are written; update their Sec. 5 / 2

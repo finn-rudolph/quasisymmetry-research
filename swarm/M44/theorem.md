@@ -116,6 +116,7 @@ solving (L) with its own constants; bending means A0 != 0 for at least one of th
 | (1, 0, -1) maximum of g | 13 | 65521, 32003 | [1]; Singular std: 1 at both |
 | both | 17 | 2147483629 | [1] |
 | (1, 1, 3/7), (1, 1, -5/3) generic points | 13 / 17 | 65521, 32003 | [1] (25 s each) |
+| (1, 1, c), c = 1/5, 1, 2, 5, 12, -1/4, -1, -3 | 13 | 65521 | [1] (40 s each) |
 | (1, 1, 0) inflection point of g, guard P1 != 0 | 13, 17 | 65521, 32003 | [1] (135 s each) |
 | (1, 1, 0), P1 = 0, guard 2 mu - 1 != 0 | 13 | 65521, 32003 | [1] (0.6 s) |
 | parity split at the extrema (`sing_split.py`): case A (y != 0, K = 9), case B (y = 0, K = 13) | | 65521 | Singular std = 1 for min and max; control case B with K = 11: 119 elements |
@@ -124,8 +125,12 @@ At an inflection point of g with g' != 0 the only trajectory with P1 = 0 and mu 
 (g'' = 0 identically: there g''' = 0 too, and g' = const solves the flow), so the two inflection rows exclude every
 non-trivial profile with an inflection point. Together with the extremum rows: **no profile on which g' g'' has a zero
 survives order r^5** (other than g'' = 0 identically). What is left are profiles with g' != 0 and g'' != 0 on the whole
-segment: for them only the two generic-point slices (g g''/g'^2 = 3/7, -5/3) were run; a statement for all values of
-g g''/g'^2 needs that value symbolic (not done).
+segment: for them only ten generic-point slices (g g''/g'^2 = c, table) were run; a statement for all values of
+g g''/g'^2 needs that value symbolic (9 variables: no answer in 13 min at K = 14, stopped). Heuristic completion: the
+set V of normalised points on order-5 trajectories is algebraic and a union of trajectories; a component of V on which
+g g''/g'^2 is not constant would meet all but finitely many slices, and where it is constant the profile is a power
+law or an exponential, of which only g = z^0.71602 solves order 3, and it fails order 5. So V should be empty off
+g'' = 0; this is not proved (finitely many slices).
 
 ## 5. Open
 
