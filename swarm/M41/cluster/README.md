@@ -70,3 +70,18 @@ total about 40 core-hours (h0 = 0: 5-10 s per point; the other lines 1-2 s). Sum
 `python swarm/M41/summarize.py $OUT/iia_*_p*_L10.*.txt` (complete coverage: N = P - 1 points per line and prime).
 Expected and meaning: as CEN1, per line. A hit on h0 = 0 at several primes (with stage-9 hits there too) is the
 likeliest place for a finite E_10; I will locate it by a line eliminant at that prime.
+
+CEN2 remainder in fewer, longer tasks (preferred after the 256-job cap; one task per line and group of primes;
+`census_batch.sh` runs the primes in turn; same output names, so tasks already finished are skipped):
+
+    OUT=~/orcd/scratch/orch/out/M41/cen2; S="sbatch -p mit_preemptable -c 1 --mem=3G -o $OUT/log/%x.out"
+    for G in "241 251 257 263 269 271 277 281" "283 293 307 311 313 317 331 337" "347 349 353 359 367 373 379 383 389 397"; do
+      $S -t 12:00:00 -J M41_h0 swarm/ORCH/cluster/shell_job.sbatch M41 "bash swarm/M41/cluster/census_batch.sh iia $OUT hline:0 h0 $G"
+    done
+    for L in "gline:-16,0 g16" "gline:1,0 g1" "gline:3,0 g3"; do set -- $L
+      for G in "211 223 227 229 233 239 241 251 257 263 269" "271 277 281 283 293 307 311 313 317 331 337" "347 349 353 359 367 373 379 383 389 397"; do
+        $S -t 08:00:00 -J M41_$2 swarm/ORCH/cluster/shell_job.sbatch M41 "bash swarm/M41/cluster/census_batch.sh iia $OUT $1 $2 $G"
+      done
+    done
+
+That is 12 tasks (h0 = 0: about 8 h each at 10 s per point; the other lines about 2-3 h each).
