@@ -105,3 +105,8 @@ CEN2 (special lines), CEN3 (h0 = 0 over F_p-bar), CEN4 (stage-9 control on h0 = 
   F_P^3 at the 7 primes 37-61 (850244 points): HITS 0, NOANS 0, errors 0 (0.24 s per point). deg9: (ii-a) 338 at
   ~80 % of sampled points at P >= 67; (i) 536 at 60-75 % (P = 41: never 536, a bad prime for (i) too); a few
   sampled points with stage-9 degree 1 ((ii-a) 79; (i) 53, 59, 61).
+- 01:20 tried to read the stage-9 hits on h0 = 0 mod 101 as rational / Gaussian values (25 = -1/4, 30 = 3 sqrt(-1)
+  mod 101): wrong. g0 = +-1/4 is unit at stage 9 mod 103 and 107, g0 = +-3 sqrt(-1) unit mod 109
+  (`runs/iia/h0_special_p*_L*.txt`). The hits are F_101-points of larger Galois orbits. (Lesson: small rational
+  reconstructions mod 101 are cheap coincidences.)
+- CEN5 submitted (29613846-48, sentinel 29613849). Waiting for CEN2-5.
