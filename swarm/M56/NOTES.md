@@ -1,9 +1,10 @@
-Last updated 2026-11-19 11:02 by M56 (Claude Opus 5.5)
+Last updated 2026-11-19 11:05 by M56 (Claude Opus 5.5)
 
 # M56 notes: does det S vanish on REAL invariant stage-9 jets of (AX)(i)?
 
 Status: 11:01 a REAL zero of det S is CERTIFIED (interval arithmetic, M40 model over Q): the real-rigidity route is dead.
-Time box 2 h (stop by 12:29). Remaining: second certified zero, v vs Pi, result.md.
+Time box 2 h (stop by 12:29); stopping now (brief: stop at the first confirmed zero). result.md written.
+Running at the end: second certificate on start 34 (confirmation only), last branches of S1f.
 
 ## Plan
 1. Q-model with (h, g, s) symbolic: M40's engine (`swarm/M40/m40_engine.py`) built mod 15 primes with params
@@ -59,3 +60,16 @@ Time box 2 h (stop by 12:29). Remaining: second certified zero, v vs Pi, result.
 - S1f (55 branches from (1,6,1), 100 s each): about 20 sign changes of D with dCI fixed on 11 branches (several are
   clean single crossings: starts 9, 11, 22/20, 28, 34, 36); tracker unreliable on some branches (back-and-forth
   stepping on 23, 26, 37: branch jumping or orientation flips) and slow on badly scaled ones (walltime).
+- 11:03 `t8_vPi.py runs/cert_1_6_1_m2o5_k22.json` (interval, on the certified box X x T): S = [[5.9075e6, 2.1968e6],
+  [6.2012e5, 2.3060e5]] (rank 1, det S encloses 0), Pi = span(2.19675e6, -5.90749e6), v = (-9.7253618, 15.5731896),
+  sin(angle(v, Pi)) = 0.200846 (both rows of S): v NOT in Pi, (R_A) holds at y*. runs/t8_vPi_k22.txt.
+- 11:10 result.md: verdict DEAD for the real-rigidity route (CLAIM, one engine, interval certificate).
+
+## Dead ends / limits
+- Krawczyk on a t-interval of width 1e-12 at 400 bits fails (interval Jacobian too wide: cancellation in the monomial
+  expansion of the conditions); at 2000 bits with a t-interval of width 5e-312 and box radius 1e-140 it passes.
+- Tracker: Newton's quadratic basin is small (1e-6 scaled); 100-200 steps per unit t on well-scaled branches, more
+  on badly scaled ones (scale 1e20..1e100: walltime). Some branches step back and forth (23, 26, 37).
+
+## Next steps (for a successor)
+- Second engine at y* (result.md Sec. 6 item 1); E_T(R) by continuation of the zero of det S in (h, g) (item 2).

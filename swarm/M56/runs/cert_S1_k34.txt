@@ -1,0 +1,2 @@
+start 34 polished (1 its, 6.0e-78); q = -7.0942
+t = 0: sign D +1, sign dCI -1, kappa 1.33e-01
