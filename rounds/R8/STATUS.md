@@ -1,4 +1,4 @@
-Last updated 2026-11-19 01:54 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-19 02:13 by the orchestrator (Claude Opus 5.5)
 
 # STATUS (round 8): what is proved, claimed, open
 
@@ -23,6 +23,7 @@ No proof here has been read by a human.
 | Theorem G* (closed axes) | weaker pointwise hypothesis (A*_L) suffices | correct; fails at L <= 9 via the invariant family | M37 `result.md` |
 | Near-symmetry rigidity | QS fields near regular symmetric points (vacuum, MHS) are symmetric; global: Solov'ev family, generic tokamak-like equilibria | proved (refereed) | X15, X18, X25, X26 `theorem.md` |
 | Theorems Q, K2 | orbits on parallel planes / concentric spheres; orbits of trigonometric degree <= 2 -> axisymmetric | proved | M28 `theorem.md` |
+| One-torus test (M28 G7), linear | at an axisymmetric flux torus (R > 0, grad psi != 0), mode k != 0: the linearised one-torus system {(E1)-(E4), d_psi(E1), d_psi(E2)} is a regular 5-dim ODE along the poloidal circuit, kernel = ker(M_k - 1); up-down symmetry -> det(M_k - 1) real up to a phase (kernels in codimension one). Solov'ev: injective on generic tori (c = 2, 2 <= k <= 9; hence no mode-k V(B) element on any shell, no axis needed); exceptional tori with a non-Killing kernel (k = 2, s* = 0.04697407367...: numerical to 1e-31, three engines; 25 more float64), none extends to the second neighbourhood (float64; Conjecture R2). Not a route to Q5 (K-new) | Lemmas 1-4 ACCEPTED; rest numerical / CLAIM | M45 `theorem.md`, `result.md`, `REVIEW.md` |
 
 ## Finite statements
 

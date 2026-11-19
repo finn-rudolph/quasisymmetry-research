@@ -1,4 +1,4 @@
-Last updated 2026-11-19 01:54 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-19 02:13 by the orchestrator (Claude Opus 5.5)
 
 # Knowledge base: lessons across all rounds
 
@@ -53,7 +53,7 @@ K1-K37: added 2026-11-18, extracted from rounds 1-7 by three agents and merged b
   levels 3-5 (the 14-dim family of 3-jets reaching stage 9 has no parametrisation; from level 6 on everything is linear
   with explicit pivots). A new lane on Q5 must say how it handles that core.
 - Scope: vacuum class (b) on U, formal jets; route assessments are heuristic, not impossibility proofs. Untested: the
-  Newton form as a jet engine, the one-torus Cauchy problem (M28).
+  Newton form as a jet engine, the one-torus Cauchy problem: see K48.
 - Evidence: reductions proved or accepted in outline. Source: M21, M20, M18, M28 `result.md`;
   `swarm/ORCH/vacuum_U_background.md`
 - Reopen if: a parametrisation of the 3-jet family or of its real points; a positivity tied to the strain / umbilic
@@ -187,6 +187,23 @@ K1-K37: added 2026-11-18, extracted from rounds 1-7 by three agents and merged b
   boundary curves (C5 in 10 s); round 1 fails at five pieces (z_axis, O*, z6, C1, z5), and O* is NOT the h0 = s0 sink (K47).
 - Reopen if: the symbolic B-face decomposition shows that C2, C6, C3, C4 persist, and the local tests at the special points
   can be made uniform in p.
+
+### K48. One flux torus: the first neighbourhood is not rigid at symmetric tori, the second is overdetermined
+- Lesson: M28's one-torus system (G7) linearised at an axisymmetric torus is, per toroidal mode, a regular
+  5-dim ODE on the poloidal circuit (kernel = ker(M_k - 1)). It is injective on generic Solov'ev tori (so V(B)
+  has no mode-k element on any shell; the axis is not needed), but up-down symmetry makes kernels a codimension-
+  one event: exceptional tori with a non-Killing kernel exist for every k = 2..6 tested. None extends to the
+  second neighbourhood (10 equations for 9 functions), which is the known overdetermined Cauchy problem
+  (M4's "5 for 4") again. No one-torus argument can rest on the linearised first-order system; G7 adds no new
+  global input to Q5.
+- Scope: linear, axisymmetric Solov'ev tori (c = 1/2, 1, 2, 4; psi + d z without reflection), k <= 6 for
+  exceptional tori, k <= 9 at s = 1/4. Not shown: nonlinear non-symmetric first-order one-torus solutions
+  (bifurcation at the exceptional tori open, small divisors); anything at non-axisymmetric tori; second-order
+  rigidity for all k (M45 Conjecture R2).
+- Evidence: Lemmas 1-4 ACCEPTED; exceptional torus k = 2 numerical to 1e-31 (three engines, one the referee's);
+  the rest float64 CLAIM. Source: M45 `theorem.md`, `result.md`, `REVIEW.md`; added 2026-11-19 by the referee of M45
+- Reopen if: a one-torus argument that uses the nonlinear structure, or a non-symmetric nonlinear one-torus
+  solution that extends to the second neighbourhood.
 
 ## B. Methods and tools
 
@@ -408,6 +425,15 @@ K1-K37: added 2026-11-18, extracted from rounds 1-7 by three agents and merged b
 - Scope: stage-9 core of (AX)(i) on p = (1, -2, 1 + eps), eps = 1e-2 to 1e-4; other drop planes not tracked.
 - Evidence: numerical (msolve roots, 60-digit Newton by the referee). Source: M43 `esc_num.py`, `esc_match.py`,
   `REVIEW.md`; added 2026-11-19 by the referee of M43
+
+### K49. Periodic linear problems: kernel from the monodromy of the regular ODE; determine the codimension
+- Lesson: Fourier collocation of the original index-2 DAE gave singular values drifting like 1/N (useless as a
+  kernel test); the index-reduced regular ODE with a high-precision transfer-matrix monodromy converged to 26
+  digits and located a kernel to 1e-45. A discrete symmetry combined with complex conjugation can make
+  det(M - 1) real up to a known phase: kernels then come in codimension one (sign changes), not codimension two.
+  Determine the codimension before reading "no kernel on a scan" as rigidity, or a found kernel as generic.
+- Evidence: numerical, referee-reproduced. Source: M45 `onetorus.py`, `regular.py`, `hp.py`, `theorem.md`
+  Lemma 3, `REVIEW.md`; added 2026-11-19 by the referee of M45
 
 ## C. Process
 
