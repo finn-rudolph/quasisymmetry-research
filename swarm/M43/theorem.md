@@ -1,4 +1,4 @@
-Last updated 2026-11-19 01:55 by M43 (Claude Opus 5.5)
+Last updated 2026-11-19 01:09 by M43 (Claude Opus 5.5)
 
 # M43: generic validity of (AX)(i): the exact slice, the reduction to stage 9, and the state at infinity
 
