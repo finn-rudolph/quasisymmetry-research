@@ -1,5 +1,5 @@
 #!/bin/bash
-# Last updated 2026-11-19 04:00 by M47 (Claude Opus 5.5)
+# Last updated 2026-11-19 05:48 by M47 (Claude Opus 5.5)
 # M47/G4 step 2 (generator for gen_solve.sh): assemble the four-parameter stage-10 export (nr2 = 0; coordinates
 # hh, g0, c0, p0) from the points of step 1, check it against two direct engine runs off the grid (exit 1 on a
 # mismatch), and write the four msolve inputs of derive.sh into <outdir>.

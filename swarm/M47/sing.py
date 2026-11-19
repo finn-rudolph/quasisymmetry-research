@@ -1,4 +1,4 @@
-# Last updated 2026-11-19 03:12 by M47 (Claude Opus 5.5)
+# Last updated 2026-11-19 05:48 by M47 (Claude Opus 5.5)
 """Second solver leg (KNOWLEDGE K40): Singular `std` on systems written by THIS file (not by qslib.msolve).
 
     python swarm/M47/sing.py --cache work/<key>.npz [--zero2 ni2] [--chart ni2] [--subs 'p0=1/2'] [--timeout 600]

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Last updated 2026-11-19 04:00 by M47 (Claude Opus 5.5)
+# Last updated 2026-11-19 05:48 by M47 (Claude Opus 5.5)
 # M47/G4 step 1: numeric engine runs at the interpolation nodes (restart-safe: existing point files are skipped).
 # Usage (repository root): bash swarm/M47/cluster/g4_points.sh <prime> <chunk> <nchunks>
 set -eu

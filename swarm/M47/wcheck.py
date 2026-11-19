@@ -1,4 +1,4 @@
-# Last updated 2026-11-19 03:03 by M47 (Claude Opus 5.5)
+# Last updated 2026-11-19 05:48 by M47 (Claude Opus 5.5)
 """Weights of the raw conditions in a pgen.py cache (theorem.md of M35, Sec. 4: weighted homogeneity with
 weights a_m: m, s_m: m + 1, nr_m, ni_m: m, p_m, l_m: m + 1, parameters h0, g0, p0, l0: 1; k0 = 1 dehomogenises).
 Per condition: n, label, X-order r, terms, min/max term weight, max degree in the symbolic parameters.

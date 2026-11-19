@@ -1,4 +1,4 @@
-# Last updated 2026-11-19 03:45 by M47 (Claude Opus 5.5)
+# Last updated 2026-11-19 05:48 by M47 (Claude Opus 5.5)
 """The engine of qslib.engines.pcross (M35) with the parameters in the coordinates (hh, g0, c0, p0):
 
     hh = h0 + (p0 + l0)/2,   c0 = p0 + l0,   so   h0 = hh - c0/2,   l0 = c0 - p0.

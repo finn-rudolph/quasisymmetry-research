@@ -1,4 +1,4 @@
-# Last updated 2026-11-19 03:44 by M47 (Claude Opus 5.5)
+# Last updated 2026-11-19 05:48 by M47 (Claude Opus 5.5)
 """Symbolic-parameter export of the (AX_p) conditions by evaluation and interpolation mod p.
 
 The raw stage-L conditions (qslib.engines.pcross, s0 = 0, engine zeros as in pgen.py) are polynomials in the

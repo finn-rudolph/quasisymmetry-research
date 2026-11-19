@@ -1,5 +1,5 @@
 #!/bin/bash
-# Last updated 2026-11-19 04:58 by M47 (Claude Opus 5.5)
+# Last updated 2026-11-19 05:48 by M47 (Claude Opus 5.5)
 # M47: the guard loci of the four-parameter statements as separate three-parameter statements, from the same cache
 # (nr2 = 0, coordinates hh, g0, c0, p0, all four symbolic).  Each locus is a substitution; on hh = t g0 every pivot of
 # the chart eliminations is a monomial in g0 (the pivots are homogeneous in (hh, g0)), so g0 is declared a unit.

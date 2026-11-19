@@ -1,4 +1,4 @@
-# Last updated 2026-11-19 03:50 by M47 (Claude Opus 5.5)
+# Last updated 2026-11-19 05:48 by M47 (Claude Opus 5.5)
 """Self-test of pcross2 (coordinates hh, g0, c0, p0) against pcross (h0, g0, p0, l0), stage 8, mod 65521:
 (1) numeric slice (hh, g0, c0, p0) = (13/12, 6, 1/6, 1/2) equals (h0, g0, p0, l0) = (1, 6, 1/2, -1/3);
 (2) the four-symbol exports agree after the substitution h0 = hh - c0/2, l0 = c0 - p0."""

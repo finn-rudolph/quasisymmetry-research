@@ -1,5 +1,5 @@
 #!/bin/bash
-# Last updated 2026-11-19 05:24 by M47 (Claude Opus 5.5)
+# Last updated 2026-11-19 05:48 by M47 (Claude Opus 5.5)
 # M47: derive the msolve inputs of (AX_p) (ii-b) and chart B of (ii-a) at stage 10 from a pgen.py cache with nr2 = 0
 # (coordinates hh, g0, c0, p0; the parameters given as for pgen.py, e.g. "--hh sym --g0 sym --c0 sym --p0 sym").
 # Usage (repository root):  bash swarm/M47/cluster/derive.sh <prime> <outdir> <tag> <parameter flags...>

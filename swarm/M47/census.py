@@ -1,4 +1,4 @@
-# Last updated 2026-11-19 05:30 by M47 (Claude Opus 5.5)
+# Last updated 2026-11-19 05:48 by M47 (Claude Opus 5.5)
 """Census along a line of parameters from a symbolic pgen.py cache (one symbolic parameter, a small prime q):
 for every value v in F_q, substitute the parameter, apply the chosen chart / zeros, eliminate with numeric pivots
 (pgen.Elim), and ask msolve whether the chart system is the unit ideal.  Prints the values where it is NOT (hits)

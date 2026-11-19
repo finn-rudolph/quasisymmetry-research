@@ -1,4 +1,4 @@
-Last updated 2026-11-19 04:10 by M47 (Claude Opus 5.5)
+Last updated 2026-11-19 05:44 by M47 (Claude Opus 5.5)
 
 # M47: (AX_p) with symbolic parameters: statements, reductions, proofs
 
@@ -46,6 +46,21 @@ guard. A unit answer of msolve for that input is therefore the statement "no zer
 - Chart B of (ii-a) (X37): s0 = 0, nr2 = 0 => ni2 = 0 is Lemma C with c = ni2 on the system with nr2 = 0.
 - Part (i) on an s0-line: Lemma C with c = s0 (s0 a symbolic parameter that is also the chart variable).
 
-## 3. Results (CLAIM level unless stated; details and logs in result.md)
+## 3. Structure of the pivots (computational observation; exact mod p, not proved in general)
+
+**Observation P.** In the coordinates (hh, g0, c0, p0), every pivot that the chart eliminations of Sec. 2 use is a
+polynomial in (hh, g0) alone; it is homogeneous in (hh, g0), a constant times a product of linear forms hh - t g0
+(t in a finite set), and c0, p0 never occur in a pivot. Hence at fixed numeric (hh, g0) every pivot is a number and
+the whole (c0, p0)-plane is reduced by ONE elimination sequence with numeric pivots, with no guard in (c0, p0).
+Evidence (mod 65521): stage 8 with all four parameters symbolic (chart B, `pgen.py --showpiv 1`); stage 10 on the
+c0-line, the p0-line and the (c0, p0)-plane through (hh, g0) = (13/12, 6) (20 numeric pivots, the same sequence as
+on the slice); stage 10 on the (hh, g0)-plane (chart B): the deviation pivots are monomials g0^a hh^b (with X37's
+b-variables) or products of g0, hh, 16 hh + g0; the pivots of the symmetric unknowns a3..a6, p2 carry the
+non-structural factors hh - t g0, t in {5/4, 1/3, -1/4} and two more values (from p2).
+In the original coordinates (h0, g0, p0, l0) the same pivots depend on p0 and l0 through hh: e.g. on M35's p0-line
+every structural pivot is a non-constant polynomial in p0, the fraction-free elimination inflates degrees (27) and
+chart B is not decided below 3 GB, while the same line in the new coordinates takes 0.2 s.
+
+## 4. Results (CLAIM level: unit ideals mod p; details, timings and logs in result.md / NOTES.md)
 
 (filled in as the computations finish)
