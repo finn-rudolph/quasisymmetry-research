@@ -1,4 +1,4 @@
-Last updated 2026-11-18 13:42 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-18 20:54 by the orchestrator (Claude Opus 5.5)
 
 # STATUS (round 8): what is proved, claimed, open
 
@@ -35,7 +35,7 @@ No proof here has been read by a human.
 | (AX0)(i) simple zero | one slice | slices only | (h, s) symbolic: msolve timeouts at stages 9 and 10 (11 h); needs a lighter formulation |
 | (AX0_2) double zero | none | (i) and (ii), h symbolic, stage 10, two primes, h != 0 | h = 0; Q |
 | (AX0_M), M = 3..5 | none | slices (M34) | parameters |
-| (AX_p) pressure | none | stage 11, isolated points only: (i) on 5 slices at both primes (incl. h^ = 0 and 16 h^ + g0 = 0); (ii-a) nr2, ni2 on 3 slices (two at both primes; one on 16 h^ + g0 = 0; ideal = linear ideal of the Killing jets). (ii-b): stage 9 on 11 slices but fails at isolated parameters (16 p0 on a line, mod p); stage 10 on 4 lines through one slice. Engine = Cartesian residuals through level 10 (referee) | (i) with s0 symbolic; symbolic parameters; Q. M35 requests S2 ((ii-b) stage 10 symbolic), S3 ((i), s0 symbolic) not submitted |
+| (AX_p) pressure | none | stage 11, isolated points only: (i) on 5 slices at both primes (incl. h^ = 0 and 16 h^ + g0 = 0); (ii-a) nr2, ni2 on 3 slices at both primes (one on 16 h^ + g0 = 0; the slice h^ = 0 timed out at 6 h; ideal = linear ideal of the Killing jets). (ii-b): stage 9 on 11 slices but fails at isolated parameters (16 p0 on a line, mod p); stage 10 on 4 lines through one slice. Engine = Cartesian residuals through level 10 (referee) | (i) with s0 symbolic; symbolic parameters; Q. M35 requests S2 ((ii-b) stage 10 symbolic), S3 ((i), s0 symbolic) not submitted |
 | (P_G), (U), (S), (S0), (R*) | (S) one second jet for all values of its parameter; (S0) 20 slices; (R*) 40 second jets | slices (guide Table 5) | free parameters; superseded by (AX0) where W has a zero of order <= 5 on the line |
 | (AXG'_9) | FALSE: real stage-9 axis-type jets with strain, W != 0 (exact certificate) | - | (M36) |
 | (AXG_10) | none | M32 G9c/G9d (fixed rational second jets) `[1]` at stage 9, but these miss M36's 3-fold Y' | M37 TS10e/TS10h/TS9e/BS10 queued (2-parameter slices meeting Y') |
