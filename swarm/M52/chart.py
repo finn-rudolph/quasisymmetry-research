@@ -1,0 +1,243 @@
+"""M52: charts of the (AX)(ii-a) first-target core (nr2 promoted, split on L), mod p.
+
+Last updated 2026-11-19 08:50 by M52 (Claude Opus 5.5)
+
+Input: the symbolic stage-L core over Q built by swarm/M52/core.py (restricted pivot order: guards g0, h0, 8h0 + g0),
+       stored in swarm/M52/work/core_iia_L10_nr2_top_allow.json.
+Steps (as in the prior-art probe prior/split_test.py, rewritten):
+  1. reduce mod p, specialise the parameters given by --spec (plane | g0=6 | h0=1 | h0=1,g0=6 ...);
+  2. drop each unknown that occurs in exactly one polynomial, linearly (a6v): the rest is a necessary subsystem;
+  3. eliminate unknowns whose pivot is a unit on the chart: const x product of powers of nr2 and of the guard
+     factors (a4v, a5v), fraction-free, unit factors stripped;
+  4. the smallest polynomial E0 linear in a3v: E0 = u * L * a3v + r0 with u a unit, L linear in s1v with a unit
+     coefficient;
+     chart B : L = 0 (s1v eliminated through L; E0 becomes r0);
+     chart A : L != 0, a3v substituted fraction-free (powers of L and of the units stripped), L joins the inverse;
+     chart AN: L != 0, nothing substituted, L joins the inverse;
+     chart N : no split (inverse nr2 * guards only).
+  One joint inverse: zt * nr2 * h0 * g0 * (8h0 + g0) [* L] - 1 (guard factors that are constants after --spec drop out).
+  The two charts B and A (or AN) cover {nr2 h0 g0 (8h0 + g0) != 0} on the specialised parameter set.
+Options: --maxdeg D (keep only polynomials of total degree <= D: a subset; a [1] stays sound), --drop i,j (drop
+polynomials by index after step 4), --order (variable order, comma list; zt is always last), --out NAME.
+Writes work/<NAME>.ms (strict format, qslib.msolve.write_input) and prints one JSON line (CHART ...).
+usage: swarm/sw run M52 swarm/M52/chart.py --spec g0=6 --chart AN --p 65521 [--maxdeg 20] [--out tag]
+"""
+import argparse, json, os, sys, time
+sys.path.insert(0, '/home/d92/Code/mhd')
+from flint import nmod_mpoly_ctx, Ordering
+from qslib import msolve
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+WORK = os.path.join(HERE, 'work')
+
+ap = argparse.ArgumentParser()
+ap.add_argument('--core', default=os.path.join(WORK, 'core_iia_L10_nr2_top_allow.json'))
+ap.add_argument('--stage', type=int, default=10)
+ap.add_argument('--p', type=int, default=65521)
+ap.add_argument('--spec', default='plane')
+ap.add_argument('--chart', default='B', choices=['B', 'A', 'AN', 'N'])
+ap.add_argument('--maxdeg', type=int, default=0)
+ap.add_argument('--drop', default='')
+ap.add_argument('--keep', default='')          # keep only these indices (after step 4), comma list
+ap.add_argument('--order', default='')
+ap.add_argument('--out', default='')
+ap.add_argument('--nodrop1', type=int, default=0)
+ap.add_argument('--show', type=int, default=0)
+ap.add_argument('--at', default='')            # specialise the finished chart at these parameter values (tests)
+A = ap.parse_args()
+t0 = time.time()
+p = A.p
+d = json.load(open(A.core))
+names = d['names']
+ctx = nmod_mpoly_ctx.get(names, p, Ordering.degrevlex)
+gens = ctx.gens()
+gen = dict(zip(names, gens))
+idx = {n: i for i, n in enumerate(names)}
+fix = {}
+if A.spec != 'plane':
+    for item in A.spec.split(','):
+        k, v = item.split('=')
+        num, _, den = v.partition('/')
+        fix[k] = int(num) * pow(int(den) if den else 1, -1, p) % p
+
+
+def conv(terms):
+    dd = {}
+    for m, c in terms:
+        num, _, den = c.partition('/')
+        dd[tuple(m)] = int(num) * pow(int(den) if den else 1, -1, p) % p
+    return ctx.from_dict(dd)
+
+
+def sub(f):
+    return f.subs({idx[k]: v for k, v in fix.items()}) if fix else f
+
+
+polys = [g for g in (sub(conv(t)) for t in d['stage%d' % A.stage]['polys']) if not g.is_zero()]
+del d
+guards = []
+for gs in ('g0', 'h0', '8*h0 + g0'):
+    g = sub(eval(gs.replace('^', '**'), {}, {n: gen[n] for n in ('h0', 'g0')}))
+    if g.is_zero():
+        raise SystemExit('on the guard locus %s' % gs)
+    if g.total_degree() > 0:
+        guards.append(g)
+units = guards + [gen['nr2']]
+
+
+def monic(f):
+    return f * pow(int(f.leading_coefficient()), -1, p)
+
+
+def dedupe(ps):
+    seen, out = set(), []
+    for f in ps:
+        if f.is_zero():
+            continue
+        f = monic(f)
+        k = str(f)
+        if k not in seen:
+            seen.add(k)
+            out.append(f)
+    return out
+
+
+def strip(f, us):
+    for u in us:
+        while not f.is_zero():
+            q, r = divmod(f, u)
+            if not r.is_zero():
+                break
+            f = q
+    return f
+
+
+def unit_part(c, us):
+    if c.is_zero():
+        return False
+    return strip(c, us).total_degree() == 0
+
+
+def subst(ps, f, i, cpiv, us):
+    """fraction-free substitution x_i = -(f - cpiv x_i)/cpiv into ps (f removed); strip the units us"""
+    mg = -(f - cpiv * gens[i])
+    img0 = list(gens)
+    img0[i] = ctx.from_dict({})
+    new = []
+    for h in ps:
+        if h is f:
+            continue
+        dd = h.degrees()[i]
+        if dd == 0:
+            new.append(h)
+            continue
+        acc, cur, fact = ctx.from_dict({}), h, 1
+        for k in range(dd + 1):
+            hk = cur.compose(*img0) * pow(fact, -1, p)
+            if not hk.is_zero():
+                acc = acc + hk * mg ** k * cpiv ** (dd - k)
+            cur = cur.derivative(i)
+            fact *= (k + 1)
+        acc = strip(acc, us)
+        if not acc.is_zero():
+            new.append(acc)
+    return new
+
+
+polys = dedupe(polys)
+jet = [n for n in names if n not in ('h0', 'g0', 'nr2') and n not in fix]
+dropped = []
+if not A.nodrop1:
+    changed = True
+    while changed:
+        changed = False
+        for v in jet:
+            occ = [f for f in polys if f.degrees()[idx[v]] > 0]
+            if len(occ) == 1 and occ[0].degrees()[idx[v]] == 1:
+                polys = [f for f in polys if f is not occ[0]]
+                dropped.append(v)
+                changed = True
+elim = []
+while True:
+    best = None
+    for f in polys:
+        for v in jet:
+            i = idx[v]
+            if f.degrees()[i] != 1:
+                continue
+            c = f.derivative(i)
+            if not unit_part(c, units):
+                continue
+            key = (len(c), len(f))
+            if best is None or key < best[0]:
+                best = (key, f, v, c)
+    if best is None:
+        break
+    _, f, v, c = best
+    polys = dedupe(subst(polys, f, idx[v], c, units))
+    elim.append(v)
+    jet.remove(v)
+target = gen['nr2']
+for g in guards:
+    target = target * g
+res = dict(spec=A.spec, chart=A.chart, p=p, stage=A.stage, dropped=dropped, eliminated=elim)
+if A.chart != 'N':
+    ia, isv = idx['a3v'], idx['s1v']
+    pick = None
+    for f in sorted(polys, key=len):
+        if f.degrees()[ia] != 1:
+            continue
+        c = f.derivative(ia)
+        co, fac = c.factor()
+        nonunit = [(q, e) for q, e in fac if not unit_part(q, units)]
+        if len(nonunit) == 1 and nonunit[0][1] == 1:
+            Lq = nonunit[0][0]
+            if Lq.degrees()[isv] == 1 and unit_part(Lq.derivative(isv), units):
+                pick = (f, c, Lq)
+                break
+    assert pick, 'no smallest equation of the expected shape'
+    f, c, Lq = pick
+    res.update(E0_terms=len(f), a3v_coeff_terms=len(c), L=str(monic(Lq)))
+    if A.chart == 'B':
+        polys = dedupe(subst(polys + [Lq], Lq, isv, Lq.derivative(isv), units))
+    elif A.chart == 'A':
+        polys = dedupe(subst(polys, f, ia, c, units + [Lq]))
+        target = target * Lq
+    else:
+        target = target * Lq
+idxs = list(range(len(polys)))
+if A.keep:
+    idxs = [int(x) for x in A.keep.split(',')]
+if A.drop:
+    dr = {int(x) for x in A.drop.split(',')}
+    idxs = [i for i in idxs if i not in dr]
+if A.maxdeg:
+    idxs = [i for i in idxs if polys[i].total_degree() <= A.maxdeg]
+allpolys = polys
+polys = [polys[i] for i in idxs]
+if A.at:
+    at = {}
+    for item in A.at.split(','):
+        k, v = item.split('=')
+        num, _, den = v.partition('/')
+        at[idx[k]] = int(num) * pow(int(den) if den else 1, -1, p) % p
+    polys = [f.subs(at) for f in polys]
+    polys = [f for f in polys if not f.is_zero()]
+    target = target.subs(at)
+res.update(n_all=len(allpolys), kept=idxs,
+           all=[[i, int(g.total_degree()), len(g), {n: int(e) for n, e in zip(names, g.degrees()) if e}]
+                for i, g in enumerate(allpolys)] if A.show else None)
+used = [n for i, n in enumerate(names) if any(f.degrees()[i] for f in polys) or target.degrees()[i]]
+if A.order:
+    order = [x for x in A.order.split(',') if x in used]
+    assert sorted(order) == sorted(used), (order, used)
+else:
+    order = used
+tag = A.out or 'c%s_L%d_p%d_%s_%s%s' % (A.chart, A.stage, p, A.spec.replace('=', '').replace(',', '_').replace('/', 'o'),
+                                       'd%d' % A.maxdeg if A.maxdeg else 'all', ('_at' + A.at.replace('=', '').replace(',', '_')) if A.at else '')
+path = os.path.join(WORK, tag + '.ms')
+info = msolve.write_input(path, polys, p, order, target=target, aux_last=True)
+res.update(path=os.path.relpath(path, '/home/d92/Code/mhd'), variables=info.variables, n=len(polys),
+           max_terms=max(len(f) for f in polys), degrees=sorted(int(f.total_degree()) for f in polys),
+           target=str(target)[:200], bytes=info.nbytes, sha256=info.sha256[:16], seconds=round(time.time() - t0, 1))
+print('CHART', json.dumps(res), flush=True)

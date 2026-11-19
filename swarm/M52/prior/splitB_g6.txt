@@ -1,0 +1,5 @@
+smallest equation 232 terms; a3v coefficient 12 terms; L = h0^3*nr2 + 24567*h0^2*nr2 + 32759*h0*nr2^2 + 38903*h0*s1v + 49139*h0*nr2 + 49140*nr2^2
+dropped ['a6v'] eliminated [('a4v', '45893*h0^6*nr2 + 21358*h0^5*nr2 + 48779*h0^4*nr2 + 28575*h0^'), ('a5v', '49506*h0^9*nr2^2 + 17476*h0^8*nr2^2 + 52421*h0^7*nr2^2 + 589')]
+input /tmp/claude-1000/-home-d92-Code-mhd/541ae3de-4ea1-49a1-82a5-fd0bbacd32c2/scratchpad/prior_M52/core_iia_L10_nr2_top_allow_chartB_L10_p65521_g06_m300.ms vars ('h0', 'a2v', 'a3v', 'nr2', 'nr3', 'zt') polys 24 max terms 1163 max tdeg 27 joint target 8*h0^2*nr2 + 6*h0*nr2
+answer unit seconds 130.7 maxrss MB 944 rc 0
+unit? True vdim None
