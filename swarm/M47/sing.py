@@ -61,6 +61,7 @@ def main():
     ap.add_argument("--target", default="", help="Rabinowitsch target variable (no scaling)")
     ap.add_argument("--timeout", type=float, default=600)
     ap.add_argument("--keep", default="")
+    ap.add_argument("--elim", type=int, default=0, help="1: apply pgen.Elim (numeric / chart-monomial pivots) first")
     a = ap.parse_args()
     names, p, polys = load(a.cache)
     zero = set(v for v in a.zero2.split(",") if v)
@@ -95,6 +96,15 @@ def main():
             if m:
                 nd = {tuple(k - (m if i == ci else 0) for i, k in enumerate(e)): c for e, c in nd.items()}
         out.append(nd)
+    if a.elim:                                   # reduce with pgen's elimination (numeric / chart pivots only)
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import pgen
+        from flint import nmod_mpoly_ctx, Ordering
+        ctx = nmod_mpoly_ctx.get(names, p, Ordering.degrevlex)
+        el = pgen.Elim(ctx, names, [], [a.chart] if a.chart else [], False, None)
+        red = el.run([ctx.from_dict(d) for d in out], protect=[a.target] if a.target else [])
+        out = [{tuple(m): int(c) for m, c in zip(f.monoms(), f.coeffs())} for f in red]
+        print("eliminated %d variables with numeric/chart pivots: %d polynomials left" % (len(el.log), len(out)))
     used = [n for i, n in enumerate(names) if any(e[i] for d in out for e in d)]
     idx = [names.index(n) for n in used]
     def restrict(d):

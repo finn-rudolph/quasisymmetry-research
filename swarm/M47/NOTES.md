@@ -1,4 +1,4 @@
-Last updated 2026-11-19 06:11 by M47 (Claude Opus 5.5)
+Last updated 2026-11-19 06:18 by M47 (Claude Opus 5.5)
 
 # M47 notes: (AX_p) with symbolic parameters ((ii-b) and chart B of (ii-a) at stage 10)
 
@@ -102,7 +102,11 @@ hh-dependent pivots make the pressure line hard; the (c0, p0)-plane (tails prese
   including hh = 0 and the t-guard values. So the hh-line has no F_101-rational exceptional point at stage 10.
   Same census mod 103: `[1]` at all 103 values (243 s).
 - G4 step 1 at 65521 complete 05:56 (1365 nodes); 32009 one task rerun (29631976). G4G submitted (29631977,
-  afterany on step 2). Local: (c0, p0)-plane at 32009 generating; Singular on the 65521 plane (chart B) running.
+  afterany on step 2).
+- (c0, p0)-plane at 32009 (generator 1868 s): chart B `[1]` 34.9 s; (ii-b) s1, chart nr3, chart ni3 `[1]` <= 0.1 s;
+  20/14/17/19 numeric pivots, no guard (work/plane_c0p0_32009.txt). => R1, R2 at TWO primes.
+- Singular on the RAW (c0, p0)-plane chart-B system (28 polys / 30 vars): no answer in 30 min. Singular on the
+  REDUCED system (sing.py --elim 1: pgen.Elim, own Singular writer) running.
 - PB registered (cluster msolve on the hh-line and (hh, g0)-plane chart-B inputs, `cluster/inputs/`); G4G (guard
   loci after G4) written in cluster/README.md, not registered.
 

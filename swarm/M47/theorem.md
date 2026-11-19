@@ -64,11 +64,11 @@ chart B is not decided below 3 GB, while the same line in the new coordinates ta
 ## 4. Results (CLAIM level: unit ideals mod p; details, timings and logs in result.md / NOTES.md)
 
 **R1 ((ii-b) on the (c0, p0)-plane).** At stage 10, for (hh, g0) = (13/12, 6) and ALL (c0, p0) (over the closure of
-F_65521): every jet with s0 = 0, nr2 = ni2 = 0 has s1 = 0, nr3 = ni3 = 0. [s1 target; Lemma C with nr3, then ni3;
+F_65521 and of F_32009): every jet with s0 = 0, nr2 = ni2 = 0 has s1 = 0, nr3 = ni3 = 0. [s1 target; Lemma C with nr3, then ni3;
 numeric pivots only, no guard.] Also on M35's p0-line in the original coordinates off 16hh+g0, hh, 32hh+g0.
 
-**R2 (chart B on the (c0, p0)-plane).** At stage 10, for (hh, g0) = (13/12, 6) and all (c0, p0): nr2 = 0 forces
-ni2 = 0 (Lemma C with c = ni2; 20 numeric pivots; 8 polynomials in 7 variables; no guard). Second solver: Singular
+**R2 (chart B on the (c0, p0)-plane).** At stage 10, for (hh, g0) = (13/12, 6) and all (c0, p0) (65521 and 32009):
+nr2 = 0 forces ni2 = 0 (Lemma C with c = ni2; 20 numeric pivots; 8 polynomials in 7 variables; no guard). Second solver: Singular
 `std` on the raw scaled system (no elimination) is the unit ideal on the base slice and on the whole p0-line.
 
 **R3 (census).** Chart B at stage 10 holds at all 101 points hh in F_101 of the hh-line (g0, c0, p0) = (6, 1/6, 1/2)
