@@ -1,0 +1,5 @@
+flint  (slp_verify.py):   VERIFIED 
+Singular (slp2singular):  VERIFIED  ['SINGULAR SLP VERIFIED: 50 raw, 404 steps, 5 claims']; 7 lines, 0 error lines, 0 FAIL lines, 0.2 s, 0.00 GB
+control (multiplier coefficient + 1, line 1144): flint rejected (AssertionError: claim on element 429 fails), Singular rejected ([]; 7 lines, 0 error lines, 1 FAIL lines, 0.2 s, 0.00 GB) -> DETECTED
+control (claim coefficient + 1, line 1227): flint rejected (AssertionError: claim on element 429 fails), Singular rejected ([]; 7 lines, 0 error lines, 1 FAIL lines, 0.2 s, 0.00 GB) -> DETECTED
+RESULT: SLP VERIFIED BY BOTH CHECKERS, controls detected

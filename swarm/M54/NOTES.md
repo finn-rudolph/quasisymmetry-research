@@ -1,0 +1,54 @@
+Last updated 2026-11-19 10:31 by M54 (Claude Opus 5.5)
+
+# M54 NOTES: (AX)(ii-b) on the line 16 h0 + g0 = 0, exact over Q (M53's line tool)
+
+**Status (10:31):** step 1 (input + reduction certificate) DONE; step 2: both certificates exact (flint), gcd = t^7;
+Singular checks (verify2) next. Large files in `swarm/M54/work/` (git-ignored via `swarm/M54/.gitignore`; /tmp is
+nearly full).
+
+## Plan
+1. Input. (a) Regenerate the raw stage-10 line dump (qexp) into `runs/`, compare with M31's `runs/iib_A_L10.json`.
+   (b) Reduction certificate (M31's referee: LD needs one): an SLP from the raw dump to M31's five polynomials, guards
+   h0, s1v; claims = the five strings of `swarm/M31/cluster/lineD_system.json`; M31's two checkers. (c) Line file by
+   `mkline_m31.py`; verify2 with Singular's own parse of M31's strings (option `--m31`). (d) Stage <= 9 part of the
+   L = 10 dump = M31's stage-9 line dump of Theorem 1' (so chart D2 applies to stage-10 jets).
+2. Pipeline: support, structs, series N 700 primes 0:170, recon, verify (flint), verify2 (Singular); two orders chosen
+   by `probe_orders.py`; gcd with guard t (= h0).
+3. Negative controls (faults), content hashes, rerun script `run_all.sh`; theorem.md, result.md.
+
+## Tool changes (copies of M53's files; M53 referee hygiene items)
+- `cert_line.py`: verify asserts D != 0 and monic. `verify2_sing.py`: asserts D != 0; option `--m31 FILE` (Singular
+  parses M31's five strings itself, substitutes h0 = t, appends tt*s1v - 1; with `--sys` it also compares them with the
+  line file: M31_ROWS_DIFFERING). `order_probe.py`: no hard-coded scratch path, deletes its series files.
+- New: `reduce_ld.py` (raw dump + reduction SLP), `slp_check.py` (M31's two SLP checkers with full Singular output +
+  two faults), `probe_orders.py` (D mod one prime for several orders, pairwise gcds; no reference certificate needed),
+  `run_all.sh` (reruns everything).
+
+## Log (workstation time)
+- 10:20 read rules, MISSION, M53 REVIEW/result/theorem/tool, M31 theorem/result/cluster README, M31's referee
+  (`swarm/ORCH/referee_round3.md` l. 1818-1870: "Job LD would not yet give a LEMMA ... an SLP of that reduction, checked
+  by both checkers, must go with it"). There is no `swarm/M31/REVIEW.md`; M31's referee report is in round 3's file.
+- 10:22 Singular starts under `swarm/sw run` (3 GB): tested. `reduce_ld.py` (1 s): raw dump (50 conditions; stages
+  6:1, 7:5, 8:8, 9:18, 10:18) BYTE-IDENTICAL to M31's `runs/iib_A_L10.json` (sha256 0a93ee55...); its stage <= 9 part
+  = the 32 conditions of M31 `cert/iib_A_L9.json` (Theorem 1') as polynomials. Pivots: s2v..nr7 rational * h0^a
+  (a <= 8); a3v..a6v rational * s1v^b h0^a (252 s1 h0, 38304 s1^2 h0^3, 2960133120 s1^3 h0^5, -3410073354240 s1^4 h0^7).
+  18 elements left; the five claimed = E1, E2, F3, F4, F5 of lineD_system.json exactly. `runs/red_LD.slp` (404 steps,
+  sha256 39849f76...).
+- 10:23 `slp_check.py runs/red_LD.slp --controls`: slp_verify (flint) VERIFIED; slp2singular (full output, no error
+  line) VERIFIED (50 raw, 404 steps, 5 claims); faults (multiplier coefficient + 1; claim coefficient + 1) rejected by
+  both. `runs/red_LD.check.txt`.
+- 10:23 line file `runs/m31LD.json` = M53's (sha256 3acc026b...); support (907 unknowns, t0 288545019) and degasc
+  structure identical to M53's.
+- 10:24 `probe_orders.py` (mod 2147483629, N 760/900): deg D: degasc 323 (t^9), degasc_lex 314 (t^8), degasc_r1 318,
+  degasc_rev 310 (t^8), degasc_r2 329, rev 323 (t^7), degdesc 378 (t^12), nat 418 (t^12); rand1/2 need N > 900.
+  All degree-ascending orders share a non-t factor of degree 88 mod p (patterns (36,2), (4,2)); rev shares nothing with
+  them (pairwise gcd = power of t), nor do degdesc, nat with degasc_rev; degdesc and nat share degree 224.
+  Choice: degasc_rev (310, 235 non-zero unknowns) and rev (323, 385).
+- 10:25 series degasc_rev and rev, primes 0:170, N 700 (0.65 s per prime each), two light processes in parallel.
+- 10:28 recon degasc_rev (169 primes + 1 check, 5239 bits): deg D = 310, 73396 coefficients, max bits(num)+bits(den)
+  3596, 33.9 MB (`work/`, not in git), content sha256 2230d641...0a2. flint verify: IDENTITY VERIFIED (1.2 s, 0.17 GB),
+  control detected.
+- 10:30 recon rev: deg D = 323, 125064 coefficients, max bits 3711, 61.2 MB, content sha256 a1503606...8007. flint
+  verify: IDENTITY VERIFIED, control detected.
+- 10:31 gcd (flint): D_degasc_rev = t^8 P202 P40^2 P12 P8, D_rev = t^7 P250 P62 (17636 t^2 + 13)(26 t^2 + 3);
+  gcd = t^7: a product of the guard t (= h0).
