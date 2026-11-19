@@ -32,6 +32,8 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`. Files: `INDEX.md`. Current round: `r
 - M49 OCERT chain 29628297-300 (cert may say MORE PRIMES NEEDED: then `ocert.py cert 18`, then verify); copy cert/verify
   stdout to rounds/R8/cluster_out/M49_OCERT/. M47 G4 29626527-29 (solve at 32009 after 65521 answers), I11s/I11c.
 - X37 AX11R (29607521) preempted twice (restarts from scratch); left on mit_preemptable, revisit if preempted again.
+- M48 C10SYM: chart B [1] at 65521; B at 65519 (29635418); AN 65521 (29629338) running; when AN is [1] submit AN at
+  65519 (same command, `gen10.sh 65519`, target C10_65519_AN.ms). M48 referee writes REVIEW now; add an addendum then.
 - One lane slot free (19 Nov ~04:30): no candidate clearly more valuable yet; revisit after M49, M47's T1, AX11R.
 
 ## Running or queued cluster jobs (outcomes: `rounds/R1-R7/JOBS.md`, then `rounds/R8/JOBS.md`)
