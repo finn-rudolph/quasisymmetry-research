@@ -1,0 +1,1 @@
+{"line": "diag", "level": 10, "prime": 65521, "form": "chart", "variant": "dilation", "variables": ["k0", "a2v", "s1v", "nr2", "nr3", "nr4", "nr7", "tt"], "polynomial_count": 21, "bytes": 250363, "guard": "k0*nr2", "sha256": "04c2bbaab5cda89ac4aa44031cf6fa1723727cb3a6ec9009bba6a190c1be7cb2", "max_terms": 1608, "max_degree": 25}

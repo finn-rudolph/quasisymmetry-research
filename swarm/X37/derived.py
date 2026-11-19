@@ -1,4 +1,4 @@
-# Last updated 2026-11-18 22:12 by X37
+# Last updated 2026-11-18 22:17 by X37
 """Construct matched controls from an existing strictly parsed input."""
 import argparse
 import json
@@ -10,7 +10,7 @@ from qslib.msolve import parse_input, write_input
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("input", type=Path)
 parser.add_argument("output", type=Path)
-parser.add_argument("kind", choices=["append","r2only","ni2","drop","sat","fullsat","joinrab","match"])
+parser.add_argument("kind", choices=["append","r2only","r2s1","ni2","drop","sat","fullsat","joinrab","match"])
 args = parser.parse_args()
 source = parse_input(args.input.read_text())
 assert source.report.ok, source.report.summary()
@@ -18,7 +18,12 @@ p = source.char
 ctx = nmod_mpoly_ctx.get(source.variables, p, Ordering.degrevlex)
 gens = dict(zip(source.variables, ctx.gens()))
 rows = [ctx.from_dict(f) for f in source.polys]
-if args.kind == "match":
+if args.kind == "r2s1":
+    assert args.input.stem.startswith("g6_m27_") and args.input.stem.endswith("_L10_s1v")
+    i = source.variables.index("tt")
+    assert rows[-1].derivative(i) == gens["s1v"] and rows[-1].subs({i:0}) == ctx.constant(-1)
+    info = write_input(args.output,rows[:-1]+[gens["nr2"],rows[-1]],p,source.variables)
+elif args.kind == "match":
     assert args.input.stem == "g6_chart_h" and p == 65521
     ref = parse_input((args.input.parent / "g6_m27_65521_L10_nr2.ms").read_text())
     assert ref.report.ok and ref.char == p and ref.variables[-2:] == ("gd","tt")
