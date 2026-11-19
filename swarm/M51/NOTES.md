@@ -1,8 +1,9 @@
-Last updated 2026-11-19 08:01 by M51 (Claude Opus 5.5)
+Last updated 2026-11-19 08:26 by M51 (Claude Opus 5.5)
 
 # M51 notes: (AX)(i) at stage 10 for all (h0, g0, s0) mod p, from the symbolic core CORE10
 
-STATUS: started 07:40; reading done; structure analysis of the core, then the plane gate (1 h, 3 GB).
+STATUS: plane gate FAILED for chart B (plane h0 = 3: 3 GB wall at F4 degree 14, with and without -m 300); the
+unsplit core does not fit 3 GB even on a coordinate line without -m. Running: h0 = 0 at stage 10 (65521).
 
 ## Plan
 1. Structure of CORE10 (near-duplicate polynomials, parameter degrees, cheap subsets).
@@ -34,3 +35,14 @@ STATUS: started 07:40; reading done; structure analysis of the core, then the pl
   all 14 together rank 5 (as M50). Singly: polys 7, 10, 11, 13, 14, 16, 18 are 0 mod I_9 (generically IN the stage-9
   ideal); 5, 6, 8, 9, 12, 15, 17 rank 1 each; {5,6,8,9,12,15} rank 4; poly 17 (40435 terms, deg 27) carries the 5th
   direction. Rank-5 subset: {5, 6, 8, 9, 17}. Candidate smaller systems: stage-9 core + {5,6,8,9,17}.
+- Random line chart B with the rank-4 subset {0-4,5,6,8,9}: UNIT 229 s / 1.5 GB, same top matrix 394596x396332 at
+  degree 21 as the full core: subsets do not lower the F4 degree (but the subset is [1] there).
+- lin_elim partial core keeping nr7, a7v, s6v: degrees up to 30, an extra guard h0 + 57331 g0 + s0; random line chart
+  B UNIT 297 s / 1.9 GB (worse). Partial elimination: DEAD (no gain on the random line).
+- h-line (t,-7,2) UNSPLIT core, no -m: SIGSEGV at 2.25 GB after 276 s, F4 degree 16 (chart B: 7 s).
+- h0 = 0 core (`h0core.py --write 1`): 40 polys in 12 unknowns (s1v,s2v,nr2..nr6,ni2..ni6) + (g0, s0), degrees 6-20,
+  61k terms, guards s0, g0 only (2 s to build). Run pending (one heavy run at a time).
+- ms51.py now also: `--src m50` (M50's independent core, guard x (8h0 - g0); chart B = M50 core + Q), `--singular 1`
+  (Singular std from flint text, not qslib), `--plant N` (planted random point: positive control).
+- Plane h0 = 3, chart B, -m 300: SIGSEGV at 2.26 GB RSS after 507 s, F4 degree 14 (matrix 93227 x 155239). Same wall
+  as without -m. GATE (chart B on a plane in 3 GB): FAILED.
