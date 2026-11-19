@@ -1,0 +1,10 @@
+stage 9: 32 raw; eliminated ['s2v', 'ni3', 's3v', 'ni4', 'nr4', 's4v', 'ni5', 'nr5', 's5v', 'ni6', 'nr6', 'a3v', 'a4v', 'a5v']; 4 polynomials left, terms [57, 37, 18, 96], variables ['a2v', 'h0', 'nr3', 's1v']
+[    0.4s] support: 1640 unknowns, per cofactor [204, 300, 444, 31, 661]
+[    1.5s] struct: order degasc_rev, 1640 unknowns, 1031 equations, rank 1025, square system 1025 x 1025, t-degree of entries <= 12
+order degasc_rev: deg D mod P = 384
+[    5.6s] struct: order rev, 1640 unknowns, 1031 equations, rank 1025, square system 1025 x 1025, t-degree of entries <= 12
+order rev       : deg D mod P = 373
+Singular eliminate: rc 0, 1.0 s, peak 0.02 GB; 1 generators
+eliminant mod P: degree 248 (t-power 3 removed), even: True, factor degrees [106, 56, 56, 13, 13, 2, 2]
+E | D_degasc_rev: True, E | D_rev: True; gcd(D_1, D_2) without t: degree 308; E | gcd: True
+RESULT: positive control PASSED (the pipeline's gcd test sees the 248 exceptional values of the stage-9 system) (9.7s)

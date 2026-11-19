@@ -1,0 +1,22 @@
+raw dump: 50 conditions, sha256 0a93ee55d5da93b637364faeb5c7ebe6cd44d2285b68af7f9f9bb937e56f2384; M31 dump sha256 0a93ee55d5da93b637364faeb5c7ebe6cd44d2285b68af7f9f9bb937e56f2384; byte-identical: True
+stage <= 9 conditions of the L = 10 dump: 32; conditions of M31 cert/iib_A_L9.json: 32; identical as polynomial lists: True
+RESULT: SLP VERIFIED BY BOTH CHECKERS, controls detected
+line file identical to the committed one
+support identical: True
+degasc_rev structure identical: True
+rev structure identical: True
+[   68.2s] RESULT: certificate written: swarm/M54/work/rerun/LD.degasc_rev.cert.json (33864902 bytes, content sha256 2230d64146eae225734bbbfe655a9488b7c14525586315fa92184b1ececae0a2)
+[    0.7s] verify: 235 cofactor entries in 6 cofactors, deg D = 310, content sha256 2230d64146eae225734bbbfe655a9488b7c14525586315fa92184b1ececae0a2
+[    1.2s] RESULT: IDENTITY VERIFIED: D(t) = sum C_i F_i exactly in Q[t,a2v,nr3,s1v,tt]
+RESULT (verify2, Singular): IDENTITY VERIFIED
+RESULT (verify2, Singular): FAILED
+[  110.5s] RESULT: certificate written: swarm/M54/work/rerun/LD.rev.cert.json (61212798 bytes, content sha256 a150360624064a16b24d76419f115bb031d19a8b58b322faa1311fdd0c2d8007)
+[    1.3s] verify: 385 cofactor entries in 6 cofactors, deg D = 323, content sha256 a150360624064a16b24d76419f115bb031d19a8b58b322faa1311fdd0c2d8007
+[    2.1s] RESULT: IDENTITY VERIFIED: D(t) = sum C_i F_i exactly in Q[t,a2v,nr3,s1v,tt]
+RESULT (verify2, Singular): IDENTITY VERIFIED
+RESULT (verify2, Singular): FAILED
+[    2.0s] gcd: degree 7, factors [('x', 7)]
+[    2.0s] RESULT: gcd IS a product of the guards ['x']
+RESULT: AGREE (h0 = 987654321, P = 2147483629): raw ideals equal at stage <= 9 and <= 10: True; e50 + tt*s1v - 1 = <1>: True; faulted e50 row detected: True
+RESULT: AGREE (h0 = 123456789, P = 2147483587): raw ideals equal at stage <= 9 and <= 10: True; e50 + tt*s1v - 1 = <1>: True; faulted e50 row detected: True
+RESULT: AGREE (h0 = 5, P = 65521): raw ideals equal at stage <= 9 and <= 10: True; e50 + tt*s1v - 1 = <1>: True; faulted e50 row detected: True

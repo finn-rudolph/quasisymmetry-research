@@ -1,0 +1,3 @@
+rev          deg D =  323, deg num <=  323, nonzero unknowns  385, (t^2+1) | D: False, gcd with ref: degree 7, factors [(1, 7)]
+degasc       deg D =  323, deg num <=  323, nonzero unknowns  248, (t^2+1) | D: False, gcd with ref: degree 96, factors [(1, 1), (1, 1), (1, 8), (3, 1), (3, 1), (4, 2), (36, 2)]
+degasc_lex   deg D =  314, deg num <=  314, nonzero unknowns  235, (t^2+1) | D: False, gcd with ref: degree 96, factors [(1, 1), (1, 1), (1, 8), (3, 1), (3, 1), (4, 2), (36, 2)]
