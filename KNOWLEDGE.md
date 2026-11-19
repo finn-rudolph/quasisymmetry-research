@@ -658,12 +658,20 @@ K1-K37: added 2026-11-18, extracted from rounds 1-7 by three agents and merged b
     orders first (`order_probe.py`).
   - For several vanishing coordinates, certify them one at a time and set the proven ones to 0. The supports fell
     from 1295 to 120, 9, 3, 3, 3 unknowns.
+  - Rational reconstruction with a common denominator L at 10^6 coefficients (L1CERT, 19 Nov): never recompute
+    x L mod M over all entries when L grows (4 h timeout, > 150 GB RSS); go entry by entry. A candidate (from D, from
+    a ratrec of y = x L, or of x itself) must match the check prime BEFORE it is used or enters L: unchecked wrong
+    candidates inflated L to 5521 bits and spoiled every later entry. A bounded ratrec of y (denominator <= 2^512,
+    early-stopped Euclid) finds new denominator factors cheaply. With both, M53's largest link needs 28 primes instead
+    of 45 (same certificate hash). `swarm/M55/recon_fast.py` has the fix; M57's `recon_biv.py` has the old pattern
+    (chunked, so milder).
 - Scope: pivot systems up to 981 x 981. That is about 2 s per prime, certificates of about 90k rationals of about
   1000 bits, and 12 min and 0.5 GB on one core for both orders. The series files of such a link take about
   1 GB on disk, so delete them after recon. A first link of about 7000 unknowns ((AX0)(ii), M = 1)
   needs the cluster. Two parameters: K67.
 - Evidence: exact (M53 Theorems 1 and 2, refereed). Source: `swarm/M53/result.md` "Method", `theorem.md`,
-  `REVIEW.md`; added 2026-11-19 by the referee of M53
+  `REVIEW.md`; added 2026-11-19 by the referee of M53; reconstruction item: measured (M53's link, locally; the L1CERT
+  rerun on the cluster pending), added 2026-11-19 by the orchestrator (`rounds/R8/JOBS.md`, M55 rows)
 
 ### K67. Two-parameter statements over Q: bivariate certificates, closed by local bounds plus one resultant mod p
 - Lesson: a plane statement that is `[1]` mod p lifts to Q as in K65, with series on vertical lines, Pade, one
