@@ -1,4 +1,4 @@
-Last updated 2026-11-19 11:46 by M52 (Claude Opus 5.5)
+Last updated 2026-11-19 13:24 by M52 (Claude Opus 5.5)
 
 # M52 notes: (AX)(ii-a) first target, all (h0, g0), split symbolic core
 
@@ -188,7 +188,9 @@ chart AN, afterok B; 65521; out/M52/IIA10_65521_{B,AN}; submitted 10:20). Local:
   the exact system there, and a (sound, -l 2) non-unit of the line target would be genuine stage-10 jets.
 - 11:13 full chart AN on h0 = 1, one thread, -m 100, 3300 s (`runs/lANr_h1_all_t1m100.txt`): at 33 min in the
   degree-11 growth phase (all pairs new, 17950 pairs) with RSS 2.52 GB: the basis fills the memory; -m does not help.
-  Left to end by itself. LOCAL LINE ATTEMPTS FOR CHART AN ARE EXHAUSTED; the cluster's job B line target decides.
+  Stopped by me at 13:24 (2571 s of run time; the machine had stalled or slept ~1 h: 2 h 11 min wall, 32 % CPU; swap
+  6.9 of 8.2 GB in use): still in a growth phase at degree 9 (26000-28000 pairs, all new), RSS 2.56 GB.
+  LOCAL LINE ATTEMPTS FOR CHART AN ARE EXHAUSTED; the cluster's job B line target decides.
 
 ## Waiting
 - For IIA10 rows in rounds/R8/JOBS.md (job B 29648036: line h0 = 1 AN, then plane B; job AN 29648037 afterok).

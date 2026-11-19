@@ -1,0 +1,7 @@
+== target swarm/M52/work/lANr_h1_all.ms: sha256 4bf14a952ed566f2, 704034 bytes
+   input: 7 variables, characteristic 65521, 24 polynomials; lint OK
+   cmd: msolve -f swarm/M52/work/lANr_h1_all.ms -o swarm/M52/work/lANr_h1_all.ms.out -t 1 -g 2 -m 100 -l 44 -v 2
+   rc=-15 seconds=2571.2 maxrss_kb=2556464 timed_out=0 timeout=3300s omp_num_threads=1 rlimit_as=3221225472
+   answer: NO ANSWER (killed by signal 15 (SIGTERM))
+   last messages:   9     100   21934    3200 x 8127       78.88%      100 new       0 zero         3.37 | 3.36          |   9     100   21896    3200 x 8027       78.63%      100 new       0 zero         3.33 | 3.31          |   9     100   21876
+[sw] 98 min since your last sync: update swarm/M52/NOTES.md, then run  swarm/sw sync M52 <TAG> "..."
