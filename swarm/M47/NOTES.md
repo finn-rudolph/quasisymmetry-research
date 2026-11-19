@@ -1,4 +1,4 @@
-Last updated 2026-11-19 06:31 by M47 (Claude Opus 5.5)
+Last updated 2026-11-19 06:38 by M47 (Claude Opus 5.5)
 
 # M47 notes: (AX_p) with symbolic parameters ((ii-b) and chart B of (ii-a) at stage 10)
 
@@ -108,6 +108,11 @@ hh-dependent pivots make the pressure line hard; the (c0, p0)-plane (tails prese
 - Singular on the RAW (c0, p0)-plane chart-B system (28 polys / 30 vars): no answer in 30 min. Singular on the
   REDUCED system (sing.py --elim 1: pgen.Elim, own Singular writer): UNIT in 405 s (8 polys / 8 vars).
 - hh = 0 (c0, p0)-plane (g0 = 6) at stage 10: generating, then all four pieces (work/plane_hh0.txt).
+- Engine legs (K38/K40): stage-10 hc p0-line at p0 = 1/2 == hp slice (1, 6, 1/2, -1/3) exactly; referee's
+  `swarm/M35/review_checks/cart8.py 1 9` (Cartesian residuals of the one-system vs the engine's conditions through
+  E8[X^0], random rational data): ALL OK (rerun 06:4x).
+- Running: g0-line census mod 101 (stage 10); chart B on the lines hh = t g0 (t = 5/4, 1/3, -1/4, 1) inside the
+  (hh, g0)-plane export, g0 a unit.
 - PB registered (cluster msolve on the hh-line and (hh, g0)-plane chart-B inputs, `cluster/inputs/`); G4G (guard
   loci after G4) written in cluster/README.md, not registered.
 
