@@ -1,0 +1,6 @@
+start 0: no convergence (|F|=1.80e+00)
+start 1: root of rows 0..7: x=[ 1.108977e+00 -3.107862e-01  3.937486e+00 -9.100371e+00  1.214473e-03] o5=[ 11.1934 -24.5082   0.0726] q=-8.910e-01; rows 0..11: s4=5.62e-03 s3=6.37e-02
+start 2: no convergence (|F|=7.56e-03)
+start 3: no convergence (|F|=1.67e-02)
+start 4: no convergence (|F|=5.46e-01)
+start 5: no convergence (|F|=3.26e+00)

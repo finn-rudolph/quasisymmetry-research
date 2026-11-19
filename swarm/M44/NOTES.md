@@ -1,4 +1,4 @@
-Last updated 2026-11-19 01:30 by M44 (Claude Fable 5.2)
+Last updated 2026-11-19 01:06 by M44 (Claude Fable 5.2)
 
 # M44 notes: an exact (W)-only equilibrium with nested tori, or a precise obstruction
 
@@ -81,8 +81,25 @@ Corner results so far (all exact, sympy; files in `corner/`):
 - Order 5 (`elim5.py`, second half): C5: (v4/f^3)' = src; E4: (f f'' - 2 f'^2) v4 + c0 = 0; consistency is ONE relation
   R(f, f', f'', f'''; A1, C1, P1, A2, C2, P2) = 0 (irreducible numerator, 177 terms, degree 18 in the jets, affine in
   A2, C2, P2) that must hold along a solution of the 4th-order ODE: overdetermined, as counted.
-  NEXT: decide whether any solution of f'''' = Phi stays in {R = 0} (Taylor coefficients of R along the solution:
-  rank test, then exact elimination). File `ord5.pkl` holds R.
+- Clean variables (`gy.py`): g = 1/f = B0^(-1/2), y = v2/f. Order 3 is the POLYNOMIAL flow X on (g, g1, g2, y):
+      g' = g1, g1' = g2, g2' = (-2 g2 y - g1^3 + 2 P1 g^4 g1 + 2 mu g1)/g^2, y' = g g2/2 + 3 g1^2/2 + P1 g^4/4 - kappa
+  (a1 = sqrt2 A1 = -kappa + 3 mu/2, c1 = sqrt2 C1 = 6 kappa - mu; checked identically against `ord3.pkl`).
+  Order 5: y4 = g^3 v4, y4' = g^3 src, g2 y4 = g^6 c0; consistency Rt = Rt0 + g^4 (alpha g2^2 + beta g1 g3)
+  + gamma g^7 (3 g g2^2 + 16 g1^2 g2 - 4 g g1 g3) = 0 along the flow (92 terms; alpha, beta, gamma <-> a2, c2, P2).
+  On g'' = 0 (g linear: the monopole field B0 = 1/z^2, P1 = 0, mu = g1^2/2) Rt vanishes trivially (Rt carries a factor
+  from g2): that conical component is not periodic and must be treated apart (not done).
+- Order-5 checks: (1) `ord5_num.py` (exact fmpq power series in z along the flow, unreduced pipeline) reproduces the
+  symbolic R at a random rational point. (2) `check_euler5.py` (exact): Eulerian force residuals at r^4, r^5 and the
+  linearised triple product at r^6 are non-zero for random (a2, c2, P2) and vanish at the base point exactly when
+  (a2, c2, P2) are chosen with R = R' = R'' = 0 there; order-3 residuals vanish identically. So R is the order-5
+  solvability condition (independent derivation).
+- Generic points: rank test (exact) at 3 random rational points: [R0 | Ra | Rc | RP] has rank 4 on rows k = 0..7:
+  order 5 fails generically. Power-law solution g = z^m (8 m^3 - 13 m^2 + 8 m - 2 = 0, m = 0.71602): fails order 5
+  for every mu (the mu-independent monomial of R0 is not in the span of the columns; `power_scan.py`).
+- Running (01:03): `gy_gen.py 10 65521 1200` = msolve on E_k = (4 g^2 X)^k Rt, k = 0..10, normalised g = g1 = 1,
+  guard g2 (9 variables, degrees 5..15) -> `corner/runs/o5_K10_p65521.log.txt`. K = 5 (positive-dimensional): timeout.
+  `poly_u.py`: solutions with g'^2 a polynomial in g (elliptic profiles) at order 3, then order 5.
+  By hand: g'^2 = c g^4 + d with P1 = 31c/5, mu = d/2, kappa = 3d/20 solves order 3.
 
 ## Dead ends
 

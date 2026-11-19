@@ -1,0 +1,12 @@
+E_1: 164 terms, total degree 21, t=0.2s
+E_2: 302 terms, total degree 26, t=0.2s
+E_3: 477 terms, total degree 28, t=0.2s
+E_4: 762 terms, total degree 33, t=0.2s
+E_5: 1100 terms, total degree 35, t=0.2s
+E_6: 1626 terms, total degree 40, t=0.2s
+E_7: 2227 terms, total degree 42, t=0.2s
+E_8: 3110 terms, total degree 44, t=0.2s
+E_9: 4101 terms, total degree 49, t=0.2s
+E_10: 5500 terms, total degree 51, t=0.2s
+normalised: [(92, 5), (164, 6), (302, 7), (477, 8), (762, 9), (1100, 10), (1626, 11), (2227, 12), (3110, 13), (4101, 14), (5500, 15)]
+written swarm/M44/corner/runs/o5_K10_p65521.ms variables ('zg0', 'g2', 'y', 'P1', 'mu', 'kappa', 'a2', 'c2', 'P2') polys 12 sha 94bd76839c7b
