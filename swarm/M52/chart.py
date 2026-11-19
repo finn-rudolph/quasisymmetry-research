@@ -1,6 +1,6 @@
 """M52: charts of the (AX)(ii-a) first-target core (nr2 promoted, split on L), mod p.
 
-Last updated 2026-11-19 08:52 by M52 (Claude Opus 5.5)
+Last updated 2026-11-19 09:20 by M52 (Claude Opus 5.5)
 
 Input: the symbolic stage-L core over Q built by swarm/M52/core.py (restricted pivot order: guards g0, h0, 8h0 + g0),
        stored in swarm/M52/work/core_iia_L10_nr2_top_allow.json.
@@ -23,7 +23,8 @@ Writes work/<NAME>.ms (strict format, qslib.msolve.write_input) and prints one J
 usage: swarm/sw run M52 swarm/M52/chart.py --spec g0=6 --chart AN --p 65521 [--maxdeg 20] [--out tag]
 """
 import argparse, json, os, sys, time
-sys.path.insert(0, '/home/d92/Code/mhd')
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, ROOT)
 from flint import nmod_mpoly_ctx, Ordering
 from qslib import msolve
 
@@ -258,7 +259,7 @@ tag = A.out or 'c%s_L%d_p%d_%s_%s%s' % (A.chart, A.stage, p, A.spec.replace('=',
                                        'd%d' % A.maxdeg if A.maxdeg else 'all', ('_at' + A.at.replace('=', '').replace(',', '_')) if A.at else '')
 path = os.path.join(WORK, tag + '.ms')
 info = msolve.write_input(path, polys, p, order, target=target, aux_last=not A.zfirst)
-res.update(path=os.path.relpath(path, '/home/d92/Code/mhd'), variables=info.variables, n=len(polys),
+res.update(path=os.path.relpath(path, ROOT), variables=info.variables, n=len(polys),
            max_terms=max(len(f) for f in polys), degrees=sorted(int(f.total_degree()) for f in polys),
            target=str(target)[:200], bytes=info.nbytes, sha256=info.sha256[:16], seconds=round(time.time() - t0, 1))
 print('CHART', json.dumps(res), flush=True)

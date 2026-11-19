@@ -1,5 +1,5 @@
 """M52 core builder (copied from the prior-art probe core_iia_allow.py, prior/; algorithm unchanged).
-Last updated 2026-11-19 08:40 by M52 (Claude Opus 5.5)
+Last updated 2026-11-19 09:20 by M52 (Claude Opus 5.5)
 Top-down linear elimination (M43 core10_sym order) of M31's (AX) conditions with s0 = 0 ((ii-a)), (h0, g0) symbolic,
 exact over Q.  Pivots: coefficients in (h0, g0) only, non-zero at p0; non-monomial pivot factors restricted to the
 list ALLOWED (default '8*h0 + g0'), so the guards are exactly g0, h0, 8h0 + g0.
@@ -7,7 +7,7 @@ usage: core.py L protect(comma list, e.g. nr2) [p0 h,g] [order top|small]
 Writes swarm/M52/work/core_iia_L<L>_<protect>_<order>_allow.json (polys as dicts over Q)."""
 import sys, os, json, time
 from fractions import Fraction
-ROOT = '/home/d92/Code/mhd'
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, 'swarm', 'M31'))
 import qexp
 from flint import fmpq, fmpz

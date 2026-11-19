@@ -1,0 +1,13 @@
+add 3 deg 5 terms 19
+add 0 deg 5 terms 21
+add 8 deg 5 terms 21
+add 18 deg 5 terms 21
+add 4 deg 7 terms 43
+add 12 deg 7 terms 44
+add 1 deg 7 terms 44
+add 7 deg 7 terms 44
+add 9 deg 7 terms 44
+add 17 deg 7 terms 44
+add 21 deg 7 terms 44
+add 2 deg 8 terms 66
+add 6 deg 8 terms 66

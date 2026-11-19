@@ -1,0 +1,6 @@
+== target swarm/M52/work/ctrlBr9_g6_p101.ms: sha256 887409236a535d0f, 39805 bytes
+   input: 6 variables, characteristic 101, 10 polynomials; lint OK
+   cmd: msolve -f swarm/M52/work/ctrlBr9_g6_p101.ms -o swarm/M52/work/ctrlBr9_g6_p101.ms.out -t 4 -g 2 -m 300
+   rc=0 seconds=80.5 maxrss_kb=608036 timed_out=0 timeout=600s omp_num_threads=4 rlimit_as=3221225472
+   answer: BASIS (732 elements, mode g2)
+   head: [1*zt^1*nr2^1*h0^2+26*zt^1*nr2^1*h0^1+63, 1*zt^1*a2v^2*nr3^3*h0^1+40*a2v^3*nr3^3*h0^1+44*zt^2*a3v^1*nr3^3*h0^1+5*zt^1*a2v^1*a3v^1*nr3^3*h0^1+8*a2v^2*a3v^1*nr3^3*h0^1+72*zt^1*a3v^2*nr3^3*h0^1+5*a2v^1*a3v^2*nr3^3*h0^1+60*a3v^3*nr3^3*h0^1+16*zt^2*nr2^1*nr3^3*h0^1+56*zt^1*a2v^1*nr2^1*nr3^3*h0^1+97*a2v^2 ...

@@ -1,4 +1,4 @@
-Last updated 2026-11-19 09:14 by M52 (Claude Opus 5.5)
+Last updated 2026-11-19 09:22 by M52 (Claude Opus 5.5)
 
 # M52 notes: (AX)(ii-a) first target, all (h0, g0), split symbolic core
 
@@ -74,6 +74,24 @@ Status: setting up; line runs of chart AN (subset) starting.
   unchanged, AN worse) (`work/resc.py`, `work/uchart2.py`).
 - Chart A (substituted) with ratio on h0 = 1: degrees 10-21, no polynomial linear in an unknown (a2v >= 2, s1v >= 4,
   nr3 >= 2): the prior art's "split chart A again" is not available in this form.
+
+- a3v-coefficients of the rows linear in a3v (c0, c1, c2, c4, c5, c10, c15, c22, c25) are all h0 g0 (8h0+g0)^2 x a
+  non-unit factor linear in s1v (c0 and c10 share M0 = 16h0^3 nr2 + ...; c4 has L): no global a3v pivot; chart A is
+  exactly the system of a3v-resultants with E0 (`work/a3coef.py`).
+- Control, pipeline side (09:15): chart B, stage-9 rows, ratio, line g0 = 6, p = 101, exact (-l 2): 732-element
+  basis, vdim 1124 (0-dimensional: a finite planted set) (`runs/ctrlBr9_g6_p101_g2.txt`). A block-order -e 5 run was
+  too slow (1.5 GB at 6 min, stopped); Singular std + fglm (`elim_sing.py`) for the h0-eliminant running.
+
+- 2-robust subset of the PLANE chart AN (ratio) at (3,5), (1234,40000) (`robust.py`, 1239 point runs, 18 min):
+  chart indices 1,2,3,4,5,12,14,21 = {c1, c3, c4, c5, c6, c15, c18, c25}: V9 rows c1, c3, c4, c5 (+ c25 in rad I9)
+  and exactly three informative rows c6, c15, c18 (removing 2 leaves 1, as the dimension count predicts). Plane
+  degrees 18, 19, 12, 16, 23, 18, 23, 19 (full chart: 25). `runs/robust_planeAN_k2.txt`. Chart B search running.
+- 09:19 GATE RUN: full chart AN, ratio, line h0 = 1 (23 polys, degrees 9-18), -t 2 -m 100 -l 44, 1500 s
+  (`work/lANr_h1_all.ms`).
+- `core.py`, `chart.py`: repository root now derived from the file location (cluster-portable); chart output
+  unchanged (plane AN sha256 7f491b36... as before). `cluster/gen.sh` rewritten (ratio, optional subsets).
+- `engine.py` (second engine at points: pcross via qslib.engines.axis; stage-9 minimal polynomial of
+  w = 3a2 + 5a3 + 7nr2 + 11nr3 from both engines; stage-10 nr2 target) written, not yet run.
 
 ## Next
 - chart AN on g0 = 6 with the subset, -l 44 -m 300, 4 threads, 25 min; then h0 = 1; chart B subsets; plane.

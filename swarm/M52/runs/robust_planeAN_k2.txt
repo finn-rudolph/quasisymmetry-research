@@ -18,3 +18,12 @@ add 5 deg 9 terms 235
 add 14 deg 9 terms 236
 drop 22 deg 9
 drop 15 deg 8
+drop 6 deg 8
+drop 16 deg 8
+drop 9 deg 7
+drop 17 deg 7
+drop 7 deg 7
+drop 18 deg 5
+drop 8 deg 5
+drop 0 deg 5
+ROBUST k=2 1,2,3,4,5,12,14,21 degrees [7, 8, 5, 7, 9, 7, 9, 7] max 9 msolve runs 1239

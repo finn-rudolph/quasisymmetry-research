@@ -1,0 +1,5 @@
+== target swarm/M52/work/ctrlBr9_g6_p101.ms: sha256 887409236a535d0f, 39805 bytes
+   input: 6 variables, characteristic 101, 10 polynomials; lint OK
+   cmd: msolve -f swarm/M52/work/ctrlBr9_g6_p101.ms -o swarm/M52/work/ctrlBr9_g6_p101.ms.out -t 4 -g 2 -e 5 -m 300
+   rc=-15 seconds=366.8 maxrss_kb=1472128 timed_out=0 timeout=900s omp_num_threads=4 rlimit_as=3221225472
+   answer: NO ANSWER (killed by signal 15 (SIGTERM))
