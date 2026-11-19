@@ -1,4 +1,4 @@
-Last updated 2026-11-18 23:41 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-19 00:17 by the orchestrator (Claude Opus 5.5)
 
 # M43: generic validity of (AX)(i) at O*, then the generic (AX) theorem (round 8)
 
@@ -17,24 +17,32 @@ h0 = s0 tends to O*. The referee's main gap: the stage-10 family was defined fro
 only; a symbolic stage-10 core (pivots are monomials in h0, g0, s0, KNOWLEDGE K42) very likely exists but needs more
 than 3 GB. Your task: close generic validity of (i), and assemble the generic statement of (AX).
 
-## What to do
+## What to do (revised after `PRIOR_ART.md`; read it, and the checker's scripts in `prior_art_checks/`)
 
-1. The symbolic stage-10 core: extend M42's `core_sym.py` to stage 10 with (h0, g0, s0) symbolic (exact elimination with
-   monomial pivots; record every pivot as a guard). Locally it exceeds 3 GB: write it as a cluster request (python job;
-   say memory and time; `rules/LANE.md`), and meanwhile do the exact line computations locally (a line through p0 takes
-   about 60 s at stage 10, K42).
-2. Local analysis at O*: a Newton polygon / weighted blow-up at O* with the parameters to first order around p0, for the
-   symbolic stage-10 core (or on lines through p0 until it is available). Goal: show that no branch of the closure of
-   the stage-10 family reaches O* over p0 (then Lemma 1 gives generic validity), or find exactly which parameter loci
-   carry such branches (expected: a factor h0 - s0, where the stage-9 degree drops).
-3. If 1-2 succeed: state and prove "(AX)(i) off a proper algebraic subset, exact over Q", with the hypothesis (a) at p0
-   made exact IN THIS MODEL (the referee: only X29's certificate in another jet model exists; the map is not written
-   down; an exact Gröbner basis over Q at p0 timed out after 14 min locally: a cluster request is fine).
-4. Assemble the generic (AX) statement: (i) generic (this lane), (ii-a) generic (lane X37: the chart r2 = 0 holds at
-   stage 10 mod two primes for all (h0, g0 != 0), exact on h0 = 0; the chart r2 != 0 at stage 11 is the cluster job
-   AX11R; lane M40 works on a mechanism), (ii-b) exact (M31). Write precisely what is exact, what is mod p, and what is
-   missing for "Theorem 1 for all stellarator-symmetric vacuum fields outside a proper algebraic set of axis data".
-5. Do not repeat what K41 rules out (more weight scans, mixed-volume reformulations in these coordinates).
+1. FIRST, independent of everything else and needed in every outcome: make hypothesis (a) exact in THIS model, the
+   stage-10 system at p0 = (1, -2, 3/2) has no solution (an exact certificate over Q, or exact zero-dimensional
+   reasoning at the rational point p0; X29's certificate is in another jet model). A cluster request is fine if it needs
+   more than 3 GB.
+2. Work at stage 9 first. The stage-<=9 part of the L = 10 export equals the symbolic stage-9 core (checked on the
+   referee's line), and the four stage-10 unknowns have monomial pivots in the raw table (h0 g0^2 twice, g0^5 s0). So
+   "the stage-9 family has no points at infinity over p0" plus the exact slice of step 1 suffices for Lemma 1. Expected,
+   since the stage-9 degree is 536 at p0 and at 142 random points (CLAIM). The symbolic stage-10 core is only a fallback:
+   one core, under about 2 h, 16-64 GB (ask for 64 GB / 4 h); do not wait for it.
+3. ALL of infinity over p0 must be cleared for the whole family, not only O*: M42 removed the other five of the six
+   components at infinity only with syzygies computed AT p0, which do not carry over to other p (the same syzygies over
+   Q(h0, g0, s0) did not finish in 7 minutes; 0.6 s at p0). Redo that step for the family (or on enough lines through p0
+   to conclude by a semicontinuity argument you state and prove).
+4. At O*: do NOT expand to first order around p0. O* is a triple point of three components at infinity (C2, C5, C6),
+   where the Jacobian has rank 2; the first-order terms vanish identically in p, and the next levels too. Expand with p
+   symbolic in a frame that moves with O*(p); the decision is one or more levels deeper: some coefficient phi_k(p) must be
+   non-zero at p0 and divisible by h0 - s0 (the positive control, where the stage-9 degree drops). Time-box this to two
+   blow-up levels; then write precisely where it stands (KNOWLEDGE K41: weights and rounds have run out before).
+5. If 1-4 succeed: state and prove "(AX)(i) off a proper algebraic subset, exact over Q", with the exceptional set
+   written out as far as it is known.
+6. Assembly (only after 5): generic (AX) = (i) generic (this lane) + (ii-a) (a CLAIM mod p at best: X37's chart r2 = 0
+   at stage 10 for all (h0, g0 != 0), the first target r2 != 0 still open, cluster job AX11R) + (ii-b) exact (M31); the
+   s0 = 0 part of the exceptional set comes from (ii). Theorem 1 itself is proved only in outline (STATUS); say so.
+7. Do not repeat what K41 rules out (more weight scans, mixed-volume reformulations in these coordinates).
 
 ## Deliverable and stop
 

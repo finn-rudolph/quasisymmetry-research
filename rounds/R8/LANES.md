@@ -1,8 +1,8 @@
-Last updated 2026-11-19 00:12 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-19 00:17 by the orchestrator (Claude Opus 5.5)
 
 # Round 8: lanes
 
-Status: started 18 Nov 14:31 with M39 (the user's choice). Running: M41, M44; M43 after its prior-art check; B2 (circle action) to be prepared for the free slot (user's instruction, 18 Nov late). X37 refereed. Round 7's lanes have all ended (M35 last, 18 Nov
+Status: started 18 Nov 14:31 with M39 (the user's choice). Running: M41, M44, M43; M45 (B2, circle action) after its prior-art check. X37 refereed. Round 7's lanes have all ended (M35 last, 18 Nov
 ~08:40; refereed: `swarm/M35/REVIEW.md`).
 
 ## Candidates under discussion
@@ -20,3 +20,4 @@ Status: started 18 Nov 14:31 with M39 (the user's choice). Running: M41, M44; M4
 | M40 | the re-centring mechanism for (AX)(i) and (ii-a) (`swarm/M40/MISSION.md`, revised after `PRIOR_ART.md`); referee: Opus | Fable max, cores 0-3 | 18 Nov 21:36 | ended ~00:12 (context): mechanism = one-directional implication (R) => (i), nr2-half of (ii-a); (R) holds on 20 slices at two primes but fails at isolated points; chart B empty at stage 10 on 7 lines; real question open (`result.md`); referee (Opus) running |
 | M41 | locate the exceptional set of (AX)(i), (ii-a): census over F_p with a positive control, cluster (`swarm/M41/MISSION.md`, revised after `PRIOR_ART.md`) | Opus max, cores 4-7 | 18 Nov 21:49 | running |
 | M44 | an exact (W)-only equilibrium with nested tori; after `PRIOR_ART.md` narrowed to L2's branch with a 1-2 h decisive test (M7's periodic solver, planar stratum, M = 12, 16, against the S3 control) (`swarm/M44/MISSION.md`) | Fable max, cores 12-15 | 19 Nov 23:57 | running |
+| M43 | generic validity of (AX)(i): exact slice at p0 first, stage 9 without infinity over p0, then O* by an expansion moving with O*(p) (`swarm/M43/MISSION.md`, revised after `PRIOR_ART.md`) | Opus max, cores 8-11 | 19 Nov 00:17 | running |
