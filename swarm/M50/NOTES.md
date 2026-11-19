@@ -1,4 +1,4 @@
-Last updated 2026-11-19 06:23 by M50 (Claude Opus 5.5)
+Last updated 2026-11-19 06:26 by M50 (Claude Opus 5.5)
 
 # M50 notes: second engine for hypothesis (c) (CORE10)
 
@@ -59,9 +59,14 @@ Status: started 05:35. Steps 1, 2, 4 done; step 3 (line p0 + t(2,3,5)) running: 
   (`runs/elim_p0_m629.txt.core.log`); core vs CORE10 AGREE as for line 1 (`runs/cmp_core_p0_m629.txt`).
 - Negative controls of cmp_core (`runs/cmp_core_negctl.txt`): s1v^2 added to one e50 stage-10 core poly -> ranks 5/6/6
   DIFFERENT; added to a stage-9 one -> stage-9 ideal becomes [1] (vdim 0), DIFFERENT. Both detected.
-- NOW: symbolic version. `e50line.py sym` ((h0, g0, s0) ring variables; guards h0, g0, s0 monomials) running
-  (`runs/e50sym.txt`); then `elim_line.py runs/line_sym.sing runs/elim_sym.txt sym` (Singular over Q(h0,g0,s0)) and
-  `cmp_core_sym.py runs/elim_sym.txt.core` (exact proportionality + 3 random points mod P).
+- Symbolic export DONE: `e50line.py sym` (3 min, 0.45 GB; `runs/e50sym.txt`): 55 conditions, block determinants
+  const * g0^e as on the lines; output `runs/line_sym.sing.out` (6 MB, not in git; regenerate with the command).
+- SYMBOLIC elimination DONE (`elim_line.py runs/line_sym.sing.out runs/elim_sym.out sym`, Singular over
+  Q(h0, g0, s0), 99 s, 0.13 GB): all 18 pivots const * h0^a g0^b s0^c with the SAME exponents as on the two lines,
+  s6v free, no eliminated unknown left, 19 polynomials (7 + 12). Core `runs/elim_sym.core.out` (6.8 MB, not in git).
+  Comparison with CORE10 (`cmp_core_sym.py`: exact proportionality over Q(h0,g0,s0) + 3 random points mod P) running.
+- Rerunning the three eliminations with a content check (`cdchk`: every cleardenom may remove only a guard-monomial
+  factor, else NONMONOMIAL_CONTENT is logged), so that the elimination is valid wherever h0 g0 s0 != 0.
 - Pitfall (KNOWLEDGE K31 candidate): in Singular `continue` inside a `for` loop skips the increment (infinite loop;
   tested). Singular `division` by a non-monomial (1 + 2t) is quadratic in the size: use a parameter ring (0,t) and
   cleardenom instead.

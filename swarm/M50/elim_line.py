@@ -52,11 +52,30 @@ proc gexpn(number c)
   intvec r = eh, eg, es, ok;
   return(r);
 }
+int nonmono = 0;
+proc cdchk(poly f)
+{
+  // cleardenom(f), and check that the removed factor (ratio of leading coefficients) is a monomial ratio in the
+  // guards h0, g0, s0 (so the step is invertible wherever h0 g0 s0 != 0); count violations in the global nonmono
+  poly g = cleardenom(f);
+  if (g != 0)
+  {
+    number r = leadcoef(f) / leadcoef(g);
+    intvec a = gexpn(numerator(r));
+    intvec b = gexpn(denominator(r));
+    if (a[4] == 0 || b[4] == 0)
+    {
+      nonmono = nonmono + 1;
+      write(":a %(log)s", "NONMONOMIAL_CONTENT " + string(r));
+    }
+  }
+  return(g);
+}
 ideal P = RAW;
 intvec S = ST;
 int n = ncols(P);
 int i; int j; int k; int best; int okall = 1; intvec ge;
-for (i = 1; i <= n; i++) { P[i] = cleardenom(P[i]); }
+for (i = 1; i <= n; i++) { P[i] = cdchk(P[i]); }
 write(":a %(log)s", "LOADED " + string(n) + " t " + string(timer - tt0));
 list ORD = %(ord)s;
 intvec PASS = %(pass)s;
@@ -105,7 +124,7 @@ for (k = 1; k <= size(ORD); k++)
       d = deg(P[j], wv);
       if (d > 0)
       {
-        P[j] = cleardenom(subst(P[j], v, -rest / c));
+        P[j] = cdchk(subst(P[j], v, -rest / c));
         if (S[best] > S[j]) { S[j] = S[best]; }
       }
     }
@@ -136,6 +155,7 @@ for (i = 1; i <= ncols(P); i++)
     if (deg(P[i], wel) > 0) { write(":a %(log)s", "ELIMINATED_UNKNOWN_LEFT in row " + string(i)); bad = 1; }
   }
 }
+write(":a %(log)s", "NONMONOMIAL_CONTENT_COUNT " + string(nonmono));
 write(":a %(log)s", "REMAINING " + string(nrem) + " all_pivots_monomial " + string(okall) + " s6v_or_elim_left " + string(bad) + " t " + string(timer - tt0));
 ring R2 = 0, (%(vars)s, %(pars)s), dp;
 short = 0;
