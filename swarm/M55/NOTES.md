@@ -1,4 +1,4 @@
-Last updated 2026-11-19 11:43 by M55 (Claude Opus 5.5)
+Last updated 2026-11-19 13:21 by M55 (Claude Opus 5.5)
 
 # M55 NOTES: (AX0)(ii) at the simple zero, stage 10, exact over Q for all h (M53's chain of line certificates)
 
@@ -117,3 +117,6 @@ for all five (jobs 29465281 / 29465278). h = 0: decided locally mod p at stage 9
 - 11:41 positive control considered (stage-9 analogue of link 1, where 1554 exceptional h exist mod 32003): stage-9
   export over Q 28 equations / 10 unknowns, but the k3v3 support is 36209 unknowns (5x link 1): not run locally.
 - Waiting for L1CERT (from here on nothing local is left; a fresh agent continues from the Status paragraph).
+- 13:20 `cert_line.py gcd`: the gcd and its RESULT line are now printed BEFORE the factorisations of D_1, D_2 (degree
+  ~1000: possibly slow; job 29656213 has 1 h). Tested on L2 (IS / is NOT). ORCH asked to pull before the gcd job starts
+  and to raise its limit to 4 h. No news on the L1CERT jobs at 13:20 (bulletin quiet since 11:46).
