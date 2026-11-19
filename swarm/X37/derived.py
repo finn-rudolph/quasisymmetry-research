@@ -1,4 +1,4 @@
-# Last updated 2026-11-18 21:32 by X37
+# Last updated 2026-11-18 21:39 by X37
 """Construct matched controls from an existing strictly parsed input."""
 import argparse
 import json
@@ -10,7 +10,7 @@ from qslib.msolve import parse_input, write_input
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("input", type=Path)
 parser.add_argument("output", type=Path)
-parser.add_argument("kind", choices=["append","ni2","drop","sat"])
+parser.add_argument("kind", choices=["append","ni2","drop","sat","fullsat","joinrab"])
 args = parser.parse_args()
 source = parse_input(args.input.read_text())
 assert source.report.ok, source.report.summary()
@@ -18,7 +18,18 @@ p = source.char
 ctx = nmod_mpoly_ctx.get(source.variables, p, Ordering.degrevlex)
 gens = dict(zip(source.variables, ctx.gens()))
 rows = [ctx.from_dict(f) for f in source.polys]
-if args.kind in ("append", "ni2"):
+if args.kind in ("fullsat", "joinrab"):
+    assert "_m27_" in args.input.name and args.input.stem.endswith("_L10_nr2")
+    guard_eq, target_eq = rows[-2:]
+    ig, it = source.variables.index("gd"), source.variables.index("tt")
+    assert guard_eq.degrees()[ig] == target_eq.degrees()[it] == 1
+    assert guard_eq.subs({ig:0}) == target_eq.subs({it:0}) == ctx.constant(-1)
+    assert all(f.degrees()[ig] == f.degrees()[it] == 0 for f in rows[:-2])
+    assert guard_eq.degrees()[it] == target_eq.degrees()[ig] == 0
+    product = guard_eq.derivative(ig)*target_eq.derivative(it)
+    tail = product if args.kind == "fullsat" else product*gens["tt"]-1
+    info = write_input(args.output, rows[:-2]+[tail], p, source.variables)
+elif args.kind in ("append", "ni2"):
     assert args.input.name.startswith("diag_m27") and args.input.stem.endswith("_base")
     if args.kind == "append":
         assert p in (65521, 32009)  # previous two radical targets on this line, JOBS.md

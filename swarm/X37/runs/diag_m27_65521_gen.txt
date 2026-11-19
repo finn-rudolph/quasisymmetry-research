@@ -1,0 +1,4 @@
+generated: 55 conditions, max terms 2791 (12.8s)
+   stage 5: eliminated s1v; 54 conditions, max terms 2241 (16.5s)
+   stage 6: eliminated s2v; 52 conditions, max terms 2695 (19.1s)
+   stage 7: eliminated ni4; 51 conditions, max terms 2910 (21.8s)

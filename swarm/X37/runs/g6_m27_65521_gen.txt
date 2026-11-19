@@ -1,3 +1,28 @@
 generated: 55 conditions, max terms 2789 (2.1s)
    [guard] h0 + 16381   (pivot of ni2)
    stage 5: eliminated ni2; 54 conditions, max terms 4846 (7.2s)
+   stage 6: eliminated ni3; 52 conditions, max terms 7551 (13.8s)
+   [guard] h0 + 40951   (pivot of ni4)
+   stage 7: eliminated ni4; 51 conditions, max terms 8641 (24.0s)
+   [guard] h0   (pivot of nr4)
+   stage 7: eliminated nr4; 49 conditions, max terms 8530 (34.4s)
+   stage 7: eliminated s3v; 47 conditions, max terms 7967 (44.2s)
+   stage 7: eliminated s2v; 44 conditions, max terms 5979 (55.0s)
+   stage 8: eliminated ni5; 43 conditions, max terms 6269 (61.0s)
+   stage 8: eliminated nr5; 41 conditions, max terms 6010 (66.9s)
+   stage 8: eliminated s4v; 39 conditions, max terms 5510 (73.1s)
+   stage 9: eliminated ni6; 38 conditions, max terms 5862 (81.6s)
+   stage 9: eliminated nr6; 37 conditions, max terms 5787 (88.4s)
+   stage 9: eliminated s5v; 35 conditions, max terms 5545 (97.4s)
+   stage 10: eliminated ni7; 33 conditions, max terms 5921 (109.2s)
+   stage 10: eliminated nr7; 32 conditions, max terms 5988 (117.9s)
+   stage 10: eliminated s6v; 31 conditions, max terms 5479 (128.6s)
+reduced: 28 conditions; (stage, terms, degree): [(8, 237, 12), (9, 1251, 19), (9, 1251, 19), (9, 1251, 19), (9, 1251, 19), (9, 1251, 19), (9, 1251, 19), (9, 2269, 23), (9, 2269, 23), (9, 2269, 23), (9, 2269, 23), (9, 2269, 23), (9, 1251, 19), (9, 1251, 19), (10, 2326, 24), (10, 3298, 25), (10, 3302, 25), (10, 3302, 25), (10, 3298, 25), (10, 2266, 23), (10, 2268, 23), (10, 2516, 25), (10, 2515, 25), (10, 2516, 25), (10, 5479, 29), (10, 5479, 29), (10, 5479, 29), (10, 5479, 29)]
+unknowns left: ['s1v', 'nr2', 'nr3']
+GUARDS: ['h0 + 16381', 'h0 + 40951', 'h0']
+EXPORTED swarm/X37/runs/g6_m27_65521_L10_base.ms variables 10 ['h0', 'a2v', 'a3v', 'a4v', 'a5v', 'a6v', 's1v', 'nr2', 'nr3', 'gd']
+EXPORTED swarm/X37/runs/g6_m27_65521_L10_s1v.ms
+EXPORTED swarm/X37/runs/g6_m27_65521_L10_nr2.ms
+EXPORTED swarm/X37/runs/g6_m27_65521_L10_nr3.ms
+done (133.0s)
+generator wall 133.16 s; peak 223748 KiB

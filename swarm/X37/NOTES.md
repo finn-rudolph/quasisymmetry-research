@@ -1,4 +1,4 @@
-Last updated 2026-11-18 21:36 by X37
+Last updated 2026-11-18 21:41 by X37
 
 # X37 work log
 
@@ -8,3 +8,4 @@ Active. Stage-10 (AX)(ii-a), s0 = 0, k0 = 1, nr2 != 0. M41 had no bulletin entry
 - On g0 = -8h0 the chart has 21 polynomials, 8 solver variables including the inverse, degree at most 26. Exact solver run at 65521 gave NO ANSWER in 180.1 s, peak 1,507,144 KiB. Largest printed matrix at degree 17 was 212,776 x 241,452 (diag_chart_gen.txt and diag_chart_probe.txt in runs/). This is a timing result only. The same chart with g0 = 6 and h0 unrestricted retains 15 solver variables. Several available high-jet pivots have a factor h0. Its solver is running.
 - Next: run M27's independent generator on the two benchmark lines; the stage-11, degree-drop and large-prime saturation comparisons; calibrate on a slice and append only established targets on g0 = -8h0. Test rescaling the nonsymmetric coefficients by the invertible nr2 and, if beneficial, separating h0 = 0. Baseline.py / campaign.sh preserve the native M27 variable order and redirect all generated files here. No cluster request yet.
 - The unrestricted g0 = 6 chart at 65521 gave NO ANSWER at 180.1 s, peak 1,505,620 KiB, last matrix 30,279 x 70,627 at degree 10. The 39 rows include b2..b6 and nr4..nr7. This settles the first timing probe only. The serial controls have started. A shell message after the g6 probe came from changing campaign.sh during execution; the timed child completed its full cap and wrote the checked metrics. The saved script passes bash -n.
+- Matched g0 = 6 baseline at 65521: M27 reached degree 13, peak 1,210 MiB in 180 s; the unrestricted chart reached degree 10, 1,470 MiB. At common degree 10 the largest printed dimensions were 6,074 x 17,360 (M27) and 30,279 x 70,627 (chart). The chart covers the pivot boundaries omitted by M27. M27's current generator gave 28 rows with maximum 5,479 terms, consistent with its stored full local generation log; the prior-art check quoted a smaller maximum. Exact timing and reproducible controls are in runs/ and report.py. The g0 = -8h0 baseline is in progress.

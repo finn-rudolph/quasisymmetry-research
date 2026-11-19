@@ -1,9 +1,8 @@
-# Last updated 2026-11-18 21:35 by X37
+# Last updated 2026-11-18 21:37 by X37
 """Check the substitution chain independently by numerical evaluation in F_p."""
 import contextlib
 import io
 import random
-import sys
 
 from generate import build, read_rows
 
@@ -13,11 +12,13 @@ def check(line, form, level=10):
     rng = random.Random(3700)
     with contextlib.redirect_stdout(io.StringIO()):
         ctx, names, rows, system = build(line, level, p, form)
-    rawctx, oldnames, raw = read_rows(level, line, p, "loose")
+    _, oldnames, raw = read_rows(level, line, p, "loose")
     assert names == oldnames
     pos = dict(zip(names, range(len(names))))
     surviving = {label: f for _, label, f in rows}
     scalings = {}
+    original_values = {label: [] for _, label, _ in raw}
+    reduced_values = {label: [] for label in surviving}
     for _ in range(4):
         vals = [rng.randrange(1,p) for _ in names]
         vals[pos["h0"]] = 17
@@ -33,8 +34,11 @@ def check(line, form, level=10):
                 j = int(name[1:-1])
                 old[i] = scale*(vals[i] - (j+1)*pow(2,-1,p)*vals[pos[f"ni{j+1}"]]) % p
         original = {label:int(f(*old)) for _,label,f in raw}
+        for label, value in original.items():
+            original_values[label].append(value)
         for label, f in surviving.items():
             new = int(f(*vals))
+            reduced_values[label].append(new)
             a = original[label]
             assert bool(a) == bool(new), label
             if new:
@@ -48,8 +52,19 @@ def check(line, form, level=10):
             assert original[f"D[{j-1},0,1]"] == 0
             if j >= 3:
                 assert original[f"T[{j-3},0,3]"] == 0
+    def normalized(values):
+        first = next((v for v in values if v), None)
+        if first is None:
+            return (0,) * len(values)
+        inv = pow(first, -1, p)
+        return tuple(v * inv % p for v in values)
+
+    represented = {normalized(values) for values in reduced_values.values()} | {(0,)*4}
+    for label, values in original_values.items():
+        assert normalized(values) in represented, label
     print(line, form, "passes 4 exact modular reconstruction checks for",
-          len(system.pivots), "pivots and", len(surviving), "surviving rows.", flush=True)
+          len(system.pivots), "pivots and all", len(raw), "original rows;", len(surviving),
+          "surviving rows.", flush=True)
 
 
 if __name__ == "__main__":
