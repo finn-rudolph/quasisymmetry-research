@@ -86,6 +86,8 @@ def main():
     chunk = cl.opt(argv, '--chunk', 150000, int)
     lllk = cl.opt(argv, '--lllk', 16, int)
     plain = '--plain' in argv
+    if '--Donly' in argv:
+        argv.remove('--Donly')
     if plain:
         argv.remove('--plain')
     structf, outdir, certf = argv[:3]
@@ -194,6 +196,23 @@ def main():
     log('D: all %d coefficients reconstructed (%s); lambda now %d bits' % (nD, dict(stats), lam.bit_length()))
     lastD = RD[K - 1]
     del RD
+    if '--Donly' in sys.argv:                   # preview: the D block only (no numerators, nothing certified)
+        badD = sum(1 for v, rc in zip(fD, lastD.tolist()) if v[1] % chk == 0 or (v[0] * pow(v[1], -1, chk) - rc) % chk)
+        yD = [n * (lam // d) for n, d in fD]
+        g = 0
+        for y in yD:
+            g = gcd(g, y)
+        if yD[itop] < 0:
+            g = -g
+        with open(certf, 'w') as f:
+            f.write('#M59CERT ' + json.dumps(dict(format='M59CERT v1 D-ONLY PREVIEW', order=st['order'], primes=primes)) + '\n')
+            Dl = sorted((int(pD[a][0]), int(pD[a][1]), yD[a] // g) for a in range(nD) if yD[a])
+            f.write('D %d\n' % len(Dl))
+            for a, b, v in Dl:
+                f.write('%d %d %d\n' % (a, b, v))
+            f.write('END\n')
+        print('RESULT: D-only preview written: %s (check at the last prime: %d mismatches)' % (certf, badD))
+        sys.exit(0)
     fN = [None] * nN
     rcN = np.zeros(nN, dtype=np.int64)
     for c0 in range(0, nN, chunk):

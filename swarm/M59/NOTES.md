@@ -89,3 +89,10 @@ Last updated 2026-11-19 16:38 by M59 (Claude Opus 5.5)
   fallback) and lambda = lcm(lambda, den); one global rescale at the end.  r1 batch (0:60) running.
 - K57 second engine (M35's adapted variables via M34's ORIGINAL ax0_adapted.py, verbatim; Singular std on its text):
   (h, s) = (3, 2) mod 65521: UNIT IDEAL (0.3 s).
+- 18:07 CERTIFICATE degasc_rev EXACT: recon (60 primes; 179 ratrec fallbacks, common denominator 862 bits; integral
+  primitive form, max coefficient 1013 bits): `work/cert_degasc_rev.txt` (380 MB), content sha256
+  79385bdc94f0b3432cb2ea08838d7ba2aef41aec7a30c3dbcb52a5905d9ffea9; D 10,733 terms, numerators 1,561,254 terms in 157
+  unknowns.  verify59_flint: IDENTITY VERIFIED (254 x-monomials, 5595 products, 100 s); verify59_sing: IDENTITY
+  VERIFIED (Singular 143 s, 0.31 GB, script 393 MB).  Exact: D = c h^8 s^4 (3h-4s)(4h+3s)(quintic) * A, c of 413 bits,
+  A of total degree 233 = deg_h (constant h-leading coefficient): C7 divides exactly.  Faults running.
+- 18:10 r1 batch to stop at 48 primes, r3 then on 52 primes (`work/batches2.sh`): rev needed far fewer than 60.
