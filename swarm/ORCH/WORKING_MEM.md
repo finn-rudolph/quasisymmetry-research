@@ -1,4 +1,4 @@
-Last updated 2026-11-19 03:46 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-19 04:16 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -16,13 +16,17 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`. Files: `INDEX.md`. Current round: `r
 
 - Round 8. Ended and refereed: M39 (qslib), X37, M40, M42, M43 (exact slice at p0; Lemma 2 conditional; (b9) open),
   M44 (corner obstruction ACCEPTED, scope narrow; no follow-up), M45 (one-torus test: lemmas ACCEPTED, conclusion
-  overstated; no follow-up). Running (the cap): M41 (census, Opus, 4-7), M46 ((b10) for (AX)(i), Fable, 8-11, gates A/B,
-  ~6 h), M47 ((AX_p) (ii-b) + chart B for all parameters, Opus, 0-3; cluster test T1 29621565), M48 ((AX0)(i) at stage
+  overstated; no follow-up). Running: M49 ((O) measurement, Fable, 8-11, 1.5 h), M47 ((AX_p) (ii-b) + chart B for all parameters, Opus, 0-3; cluster test T1 29621565), M48 ((AX0)(i) at stage
   10, Fable, 12-15, Gate A 3 h). Prior-art checks of M46-M48 done (corrections folded into the briefs).
 - The user's instruction of 18 Nov (before sleeping): B2 when a slot frees (done as M45), or something more valuable
   from new results (M46-M48 chosen on that basis; tell the user).
 - When a lane ends: Opus xhigh referee -> `swarm/<ID>/REVIEW.md`, STATUS / KNOWLEDGE, LANES.md, tell the user.
-- Background: a 10-min poll waits for M41 CEN3's h0e9_*.json (copy to `rounds/R8/cluster_out/M41_CEN3/` for M41).
+- M41 ended and refereed (no follow-up lane). CEN3 (29605707-10) still in step 1. Its running Python holds the old,
+  buggy root extraction (fixed in the repo 08e1c5c): if the stage-9 eliminant on h0 = 0 has an F_p-root, step 1 crashes
+  before writing h0e9_*.json. Salvage pollers (srun --overlap, step .1 of each job) copy the msolve output to
+  out/M41/cen3/salvage/<job>/ (logs poll_<job>.log there). If a job fails: parse the salvaged .ms.out with the fixed
+  code, then resubmit steps 2-3 (command in the job's log line 1). A 10-min local poll (task) waits for h0e9_*.json.
+- One lane slot free (19 Nov ~04:30): no candidate clearly more valuable yet; revisit after M49, M47's T1, AX11R.
 
 ## Running or queued cluster jobs (outcomes: `rounds/R1-R7/JOBS.md`, then `rounds/R8/JOBS.md`)
 
