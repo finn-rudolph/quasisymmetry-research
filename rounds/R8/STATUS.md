@@ -28,9 +28,9 @@ No proof here has been read by a human.
 
 | Statement | Exact over Q | mod p / numerical | Missing |
 |---|---|---|---|
-| (AX)(ii-b) | all (h0, g0) with g0 (16 h0 + g0) != 0, stage 9 (M31, two checkers) | all (h0, g0), two primes | line 16 h0 + g0 = 0: s1 = 0. M31 LD: lift B verified (target D_B, degree 427, not a power of h0); orders C/D/E running (29530689-91) for a coprime second target |
-| (AX)(ii-a) | none | 21 slices; guard locus 8 h0 + g0 = 0 complete at both primes (AXP2b: nr2, nr3, ni2 `[1]`) | (h0, g0) symbolic (M27 AXP2: undecided after 24 h; 48 h reruns queued), guard loci h0 = 0 (AXP2h running), g0 = 0 |
-| (AX)(i) | one point (h, g, s) = (1, -2, 3/2) | 34 slices | (h0, g0, s0) symbolic (M25 AX, M27 AXP1: undecided after 24 h; 48 h reruns queued); guard loci h0 = 0 (AXh0), s0 = -2 h0 (AXm2h) running; generic validity over Q: not proved; M42 Lemma 1 (ACCEPTED) reduces it to properness of the stage-10 family at p0 = (1,-2,3/2), blocked at one orbit O* at infinity (B-face structure exact for all p, rest CLAIM mod p; `swarm/M42/REVIEW.md`) |
+| (AX)(ii-b) | all (h0, g0) with g0 (16 h0 + g0) != 0, stage 9 (M31, two checkers) | all (h0, g0), two primes | line 16 h0 + g0 = 0: s1 = 0. M31 LD: lift B verified (target D_B, degree 427, not a power of h0); lift D done, its check and gcd with D_B running (29596214); C, E gave nothing in 11.5 h |
+| (AX)(ii-a) | none | 21 slices; guard locus 8 h0 + g0 = 0 complete at both primes (AXP2b: nr2, nr3, ni2 `[1]`) | (h0, g0) symbolic (M27 AXP2: undecided after 24 h; reruns cancelled 18 Nov: locate the exceptional set first, M41), guard loci h0 = 0 (AXP2h: no answer in 7.8 h per target; M41's CEN3 runs it via a stage-9 eliminant), g0 = 0 |
+| (AX)(i) | one point (h, g, s) = (1, -2, 3/2) | 34 slices | (h0, g0, s0) symbolic (M25 AX, M27 AXP1: undecided after 24 h; reruns cancelled 18 Nov); guard loci h0 = 0 (AXh0), s0 = -2 h0 (AXm2h: no answer in 22 h); generic validity over Q: not proved; M42 Lemma 1 (ACCEPTED) reduces it to properness of the stage-10 family at p0 = (1,-2,3/2), blocked at one orbit O* at infinity (B-face structure exact for all p, rest CLAIM mod p; `swarm/M42/REVIEW.md`) |
 | (AX0)(ii) simple zero | none | h symbolic, stage 10, two primes; h = 0 locally (stage 9 is NOT enough: 1554 exceptional h at 32003) | Q |
 | (AX0)(i) simple zero | one slice | slices only | (h, s) symbolic: msolve timeouts at stages 9 and 10 (11 h); needs a lighter formulation |
 | (AX0_2) double zero | none | (i) and (ii), h symbolic, stage 10, two primes, h != 0 | h = 0; Q |
