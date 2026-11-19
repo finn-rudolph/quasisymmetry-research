@@ -1,4 +1,4 @@
-Last updated 2026-11-19 04:13 by M48 (Claude Fable 5.2)
+Last updated 2026-11-19 04:21 by M48 (Claude Fable 5.2)
 
 # M48 NOTES: (AX0)(i) at stage 10 for all (h, s, g_1)
 
@@ -39,10 +39,22 @@ slice. Next: stage-10 core on lines, then with (h, s, g_1) symbolic.
 - Partial cores on the line (`--skip k4v2`: 4 unknowns, degrees <= 29; `--minlevel 5`: 6 unknowns, 53 eqs, degrees 4..30
   with low-degree equations first): built, not yet run.
 
+- 04:15 POSITIVE CONTROL on the line (stage 9, s = 1, p = 101): line core (h symbolic, 26 s) specialised at every
+  h in F_101^* (`census_line.py --core line9_s1_p101`, 43 s): exactly one hit, h = 91 (vdim 1). Same answer as the
+  checker's raw census. CLAIM (one prime).
+- 04:20 stage-9 core with (h, s, g1) ALL symbolic, 65521: 38 s, 68 MB (`core.py --stage 9 --tag core9_sym_p65521`):
+  14 pivots, all constants times monomials in h, s, g1; 5 equations in k3v1, k3v3, k4v4, degrees 18, 29, 23, 16, 13,
+  terms 611, 4565, 1585, 384, 170. Smallest (170 terms) linear in k3v1, coefficient c g1 h^3 Q,
+  Q = h^2 s^2 + h s^3 + (2/3) k3v3 h^2 + k3v3 h s + (2/3) k3v3 s^2 + k3v3^2 + s g1/48 - k3v3/24.
+- 04:21 native msolve on the 6-unknown partial core of the line s = 1 (stage 10): stopped by me at 1.5 GB after 8 min;
+  its F4 trace also ends like a non-unit basis (degree 9 -> 13, pairs 1336 -> 400, `runs/line10_s1_min5_native.ms.log`).
+- hunt (`hunt10.sh`): stage-10 line cores over small primes, every h in F_p: s = 1, p = 101: no hit (100 slices unit).
+
 ## Running
-- 04:13 chart A on the line s = 1, 65521, msolve SOLVE mode with h last, timeout 2500 s, 4 GB
-  (`chart.py --chart A --mode solve --last h --tagout line10_s1_A_solve`; output `runs/line10_s1_A_solve.txt`,
-  parametrisation in `cache/line10_s1_A_solve.sol.out`): to get the exceptional h on this line, if any.
+- 04:16 `hunt10.sh "101 103 107 109 113" "1 2 3" 10` -> `runs/hunt10.txt` (looking for F_p-rational stage-10 jets with
+  s != 0; one line = 2-3 min).
+- 04:22 stage-10 core with (h, s, g1) symbolic, 65521 (`core.py --stage 10 --tag core10_sym_p65521`,
+  log `runs/core10_sym_p65521.build.txt`).
 
 ## Dead ends
 (none yet)

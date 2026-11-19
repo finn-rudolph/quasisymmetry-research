@@ -1,0 +1,1 @@
+CENSUS {"core": "hl10_s1_p101", "p": 101, "par": "h", "set": "", "range": [1, 100], "unit": 100, "hits": [], "noans": [], "seconds": 59.4}

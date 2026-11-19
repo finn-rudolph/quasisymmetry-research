@@ -1,0 +1,3 @@
+CORE {"tag": "hl10_s1_p101", "guards": ["g1", "h"], "variables": ["k3v1", "k3v3", "k4v4", "h", "g1"], "parameters": ["h", "g1"], "n": 20, "degrees": [11, 15, 13, 13, 25, 25, 25, 25, 25, 25, 25, 15, 15
+CENSUS {"core": "hl10_s1_p101", "p": 101, "par": "h", "set": "", "range": [1, 100], "unit": 100, "hits": [], "noans": [], "seconds": 59.4}
+CORE {"tag": "hl10_s2_p101", "guards": ["g1", "h"], "variables": ["k3v1", "k3v3", "k4v4", "h", "g1"], "parameters": ["h", "g1"], "n": 18, "degrees": [11, 15, 25, 25, 25, 25, 19, 20, 15, 15, 13, 25, 32

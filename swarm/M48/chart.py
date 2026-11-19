@@ -162,7 +162,8 @@ res['written'] = dict(variables=info.variables, n=info.n_polys, bytes=info.nbyte
 if A.dry:
     print('CHART', json.dumps(res), flush=True); sys.exit(0)
 run = msolve.run_msolve(src, timeout=A.timeout, mode=A.mode, threads=A.threads, elim=A.elim, max_pairs=A.pairs,
-                        verbose=A.verbose, log_path=(src + '.log') if A.verbose else None)
+                        verbose=A.verbose, log_path=(src + '.log') if A.verbose else None,
+                        executable='swarm/M48/msolve_lb.sh' if A.verbose else 'msolve')
 ans = run.answer
 res.update(seconds=round(run.seconds, 2), rss_mb=(run.max_rss_kb or 0) // 1024, returncode=run.returncode,
            timed_out=run.timed_out, elim=A.elim)
