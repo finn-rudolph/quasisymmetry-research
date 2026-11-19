@@ -1,0 +1,9 @@
+{"input": "g6_s11_chart_h.ms", "timeout": 720, "seconds": 325.595, "peak_kib": 2316452, "returncode": -11, "status": "no answer", "reason": "killed by signal 11 (SIGSEGV)", "variables": [], "address_space_bytes": [3221225472, 3221225472]}
+Last solver lines:  10    2000    3510   10016 x 11411      26.06%        0 new    2000 zero        14.60 | 53.85        
+ 10    1158    1510   15522 x 17752      16.85%        0 new    1165 zero        16.63 | 59.58        
+ 11     175     352   25666 x 28886       9.86%        0 new     175 zero         8.88 | 24.64        
+ 12      38     177   44202 x 47559       5.89%        0 new      38 zero         8.96 | 16.08        
+ 13      29     139   70887 x 74253       3.70%        0 new      29 zero        13.91 | 22.54        
+ 14      21     110  107155 x 110529      2.41%        0 new      21 zero        20.25 | 30.22        
+ 15      16      89  157359 x 160738      1.62%        0 new      16 zero        29.44 | 40.03        
+ 16      14      73

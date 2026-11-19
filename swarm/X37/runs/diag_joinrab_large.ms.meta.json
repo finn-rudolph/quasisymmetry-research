@@ -1,0 +1,17 @@
+{
+ "variables": [
+  "h0",
+  "a2v",
+  "a3v",
+  "a4v",
+  "a5v",
+  "a6v",
+  "nr2",
+  "nr3",
+  "ni2",
+  "tt"
+ ],
+ "polynomial_count": 30,
+ "sha256": "d0bd7b11e4428ccf4743ecce2f5666dbbf13fbd59ca78dbb0bd14a7a0e5bcd7d",
+ "bytes": 796905
+}

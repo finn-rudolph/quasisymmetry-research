@@ -1,6 +1,1 @@
-Traceback (most recent call last):
-  File "/home/d92/Code/mhd/swarm/X37/derived.py", line 39, in <module>
-    assert guard_eq.subs({ig:0}) == target_eq.subs({it:0}) == ctx.constant(-1)
-                                                              ^^^^^^^^^^^^^^^^
-  File "flint/types/nmod_mpoly.pyx", line 181, in flint.types.nmod_mpoly.nmod_mpoly_ctx.constant
-OverflowError: can't convert negative value to ulong
+{"variables": ["h0", "a2v", "a3v", "a4v", "a5v", "a6v", "nr2", "nr3", "ni2", "tt"], "polynomial_count": 30, "sha256": "d0bd7b11e4428ccf4743ecce2f5666dbbf13fbd59ca78dbb0bd14a7a0e5bcd7d", "bytes": 796905}

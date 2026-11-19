@@ -1,4 +1,4 @@
-# Last updated 2026-11-18 22:02 by X37
+# Last updated 2026-11-18 22:35 by X37
 """Exact second-chart generator on g=-8h, r2=0 and, optionally, r3=0."""
 import argparse
 import math
@@ -18,7 +18,8 @@ def system_on_diagonal(nr3_zero=True, level=10):
             for st in range(5,level+1):
                 engine.solve_stage(st)
             engine.dump(src)
-    ctx, names, orig, _ = load(src)
+    ctx, names, orig, meta = load(src)
+    assert meta["L"] == level and max(st for st,_,_ in orig)==level
     gen = dict(zip(names, ctx.gens()))
     amp = gen["s1v"]   # the physical b1; all other odd coefficients are divided by b1
     images = list(ctx.gens())

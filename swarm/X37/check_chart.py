@@ -1,4 +1,4 @@
-# Last updated 2026-11-18 21:37 by X37
+# Last updated 2026-11-18 22:31 by X37
 """Check the substitution chain independently by numerical evaluation in F_p."""
 import contextlib
 import io
@@ -23,16 +23,22 @@ def check(line, form, level=10):
         vals = [rng.randrange(1,p) for _ in names]
         vals[pos["h0"]] = 17
         vals[pos["nr2"]] = 31
+        if form.startswith("imag"):
+            vals[pos["s1v"]] = 31
         for idx, numerator, denominator in reversed(system.pivots):
             vals[idx] = int(numerator(*vals)) * pow(int(denominator(*vals)), -1, p) % p
         old = vals.copy()
-        scale = vals[pos["nr2"]] if form.startswith("ratio") else 1
+        imag = form.startswith("imag")
+        scale = vals[pos["s1v"]] if imag else (vals[pos["nr2"]] if form.startswith("ratio") else 1)
         for i, name in enumerate(names):
             if name.startswith("ni") or (name.startswith("nr") and name != "nr2"):
                 old[i] = scale*vals[i] % p
+            if imag and name=="nr2":
+                old[i] = 0
             if name.startswith("s") and name.endswith("v"):
                 j = int(name[1:-1])
-                old[i] = scale*(vals[i] - (j+1)*pow(2,-1,p)*vals[pos[f"ni{j+1}"]]) % p
+                b = 1 if imag and j==1 else vals[i]
+                old[i] = scale*(b - (j+1)*pow(2,-1,p)*vals[pos[f"ni{j+1}"]]) % p
         original = {label:int(f(*old)) for _,label,f in raw}
         for label, value in original.items():
             original_values[label].append(value)
@@ -51,7 +57,7 @@ def check(line, form, level=10):
         for j in range(1, level-3):
             assert original[f"D[{j-1},0,1]"] == 0
             if j >= 3:
-                assert original[f"T[{j-3},0,3]"] == 0
+                assert original[f"T[{j-1},1,0]" if imag else f"T[{j-3},0,3]"] == 0
     def normalized(values):
         first = next((v for v in values if v), None)
         if first is None:
@@ -69,5 +75,5 @@ def check(line, form, level=10):
 
 if __name__ == "__main__":
     for line in ("diag", "g6"):
-        for form in ("chart", "ratio", "ratio_h"):
+        for form in ("chart", "ratio", "ratio_h","imag_h"):
             check(line, form)

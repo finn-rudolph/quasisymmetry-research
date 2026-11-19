@@ -1,4 +1,4 @@
-# Last updated 2026-11-18 21:38 by X37
+# Last updated 2026-11-18 22:33 by X37
 """Print the local benchmark table and recover the archived comparison rows."""
 import argparse
 import json
@@ -30,7 +30,7 @@ if args.archive:
         raise SystemExit(0)
 
 tags = args.tags or sorted(path.name.removesuffix(".probe.json") for path in RUNS.glob("*.probe.json"))
-print("| Input | Variables | Equations incl. guard | Outcome | Seconds | Peak MiB | Last degree | Largest printed matrix |")
+print("| Input | Variables | Equations incl. guard | Outcome | Seconds | Peak MiB | Last / max degree | Largest printed matrix |")
 print("|---|---:|---:|---|---:|---:|---:|---|")
 for tag in tags:
     record = json.loads((RUNS / (tag+".probe.json")).read_text())
@@ -46,9 +46,13 @@ for tag in tags:
         matrices = [step for step in matrices if step[0] == args.at_degree]
     biggest = max(matrices,key=lambda s:s[3]*s[4],default=None)
     matrix = f"{biggest[3]} x {biggest[4]} (d{biggest[0]})" if biggest else "—"
-    end = record.get("last_degree", trace[-1][0] if trace else "—")
+    end = record.get("last_degree") or (trace[-1][0] if trace else None)
+    degrees = [s[0] for s in trace] + [s[0] for s in record.get("kernels",[])]
+    if end is not None:
+        degrees.append(end)
+    limits = f"{end} / {max(degrees)}" if degrees else "—"
     print(f'| {tag} | {len(meta["variables"])} | {count} | {record["status"]} | {record["seconds"]:.2f} | '
-          f'{record["peak_kib"]/1024:.1f} | {end} | {matrix} |')
+          f'{record["peak_kib"]/1024:.1f} | {limits} | {matrix} |')
     if args.at_second is not None:
         samples = [s for s in record["samples"] if s[0] <= args.at_second]
         if samples:

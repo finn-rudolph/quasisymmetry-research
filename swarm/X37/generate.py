@@ -1,4 +1,4 @@
-# Last updated 2026-11-18 21:46 by X37
+# Last updated 2026-11-18 22:35 by X37
 """Generate localized (AX)(ii-a) line inputs from M31's Cartesian equations."""
 import argparse
 import json
@@ -17,6 +17,12 @@ sys.path.insert(0, str(HERE.parent / "M31"))
 from qexp import QEng
 
 
+def parameters(line, ctx, gen):
+    h = {"point": ctx.constant(1), "point0": ctx.constant(0), "hzero": ctx.constant(0)}.get(line,gen["h0"])
+    g = gen["g0"] if line in ("plane","hzero") else (-8*h if line=="diag" else ctx.constant(6))
+    return h,g
+
+
 def read_rows(level, line, prime, form):
     """Choose the named pivots in the full export before restricting to a line."""
     cache = RUNS / f"iia_L{level}.raw.json"
@@ -30,17 +36,24 @@ def read_rows(level, line, prime, form):
         del engine
     with (cache if cache.exists() else old).open() as source:
         raw = json.load(source)
+    assert raw["L"]==level and max(row[0] for row in raw["conds"])==level
     names = list(raw["names"])
     ctx = nmod_mpoly_ctx.get(names, prime, Ordering.degrevlex)
     gen = dict(zip(names, ctx.gens()))
-    gval = -8 * gen["h0"] if line == "diag" else ctx.constant(6)
-    hval = {"point": ctx.constant(1), "point0": ctx.constant(0)}.get(line, gen["h0"])
-    if line == "plane":
-        gval = gen["g0"]
+    hval,gval = parameters(line,ctx,gen)
     images = list(ctx.gens())
     images[names.index("g0")] = gval
     images[names.index("h0")] = hval
-    if form != "loose":
+    if form.startswith("imag"):
+        amp = gen["s1v"]
+        for i,n in enumerate(names):
+            if n.startswith("n"):
+                images[i] = ctx.constant(0) if n=="nr2" else amp*gen[n]
+            if n.startswith("s") and n.endswith("v"):
+                j = int(n[1:-1])
+                b = amp if j==1 else amp*gen[n]
+                images[i] = b-(j+1)*pow(2,-1,prime)*amp*gen[f"ni{j+1}"]
+    elif form != "loose":
         scale = gen["nr2"] if form.startswith("ratio") else ctx.constant(1)
         for i, n in enumerate(names):
             if n.startswith("s") and n.endswith("v"):
@@ -151,12 +164,14 @@ def build(line, level, prime, form):
     start = time.monotonic()
     chart = form != "loose"
     ctx, names, raw = read_rows(level, line, prime, form)
-    params = ["g0"] if line == "plane" else (["h0"] if line == "diag" else [])
+    imag = form.startswith("imag")
+    params = ["g0"] if line in ("plane","hzero") else (["h0"] if line == "diag" else [])
     if form.endswith("_h") and line != "diag":
         if line not in ("g6","plane"):
             raise ValueError("h0-split is for a symbolic h0")
         params.append("h0")
-    system = System(ctx, names, params + (["nr2"] if chart else []), prime)
+    normal = "s1v" if imag else "nr2"
+    system = System(ctx, names, params + ([normal] if chart else []), prime)
     active = []
     for stage in range(5, level + 1):
         incoming = [row for row in raw if row[0] == stage]
@@ -166,14 +181,18 @@ def build(line, level, prime, form):
         if chart:
             j = stage - 4
             active = system.eliminate(active, f"ni{j+1}", f"D[{j-1},0,1]")
-            if j >= 3:
+            if j >= 3 and imag:
+                active = system.eliminate(active, f"a{j-1}v", f"T[{j-1},1,0]")
+            elif j >= 3:
                 active = system.eliminate(active, f"a{j}v", f"T[{j-3},0,3]")
         if active:
             print("stage", stage, "rows", len(active), "largest", max(len(f) for _, _, f in active),
                   "seconds", round(time.monotonic()-start, 2), flush=True)
     active = system.clean(active)
     protected = {"g0", "h0", "nr2", "nr3", "a2v"} | {n for n in names if n.startswith("a")}
-    if not chart:
+    if imag:
+        protected = {"g0","h0","s1v"}
+    elif not chart:
         protected.add("s1v")
     active = system.extra_pivots(active, protected)
     print("time before writer", round(time.monotonic()-start, 3), flush=True)
@@ -183,14 +202,16 @@ def build(line, level, prime, form):
 def write_case(line, level, prime, form, variant, output):
     ctx, names, rows, system = build(line, level, prime, form)
     gen = dict(zip(names, ctx.gens()))
+    h,g = parameters(line,ctx,gen)
     guard = gen["nr2"]
+    if form.startswith("imag"):
+        guard = gen["s1v"]*(16*h+g)
     if line == "diag" or form.endswith("_h"):
         guard *= gen["h0"]
-    if line == "plane":
+    if line in ("plane","hzero"):
         guard *= gen["g0"]
     if variant == "drop":
-        g = -8 * gen["h0"] if line == "diag" else 6
-        guard *= (g-gen["h0"]) * (g-3*gen["h0"])
+        guard *= (g-h)*(g-3*h)
     used = [n for i, n in enumerate(names) if guard.degrees()[i] or any(f.degrees()[i] for _, _, f in rows)]
     small = nmod_mpoly_ctx.get(used, prime, Ordering.degrevlex)
     polynomials = [f.project_to_context(small) for _, _, f in rows]
@@ -210,10 +231,10 @@ def write_case(line, level, prime, form, variant, output):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--line", choices=["diag", "g6", "point", "point0", "plane"], required=True)
+    parser.add_argument("--line", choices=["diag", "g6", "point", "point0", "plane","hzero"], required=True)
     parser.add_argument("--level", type=int, choices=[9,10,11], default=10)
     parser.add_argument("--prime", type=int, default=65521)
-    parser.add_argument("--form", choices=["chart","chart_h","ratio","ratio_h","loose"], default="chart")
+    parser.add_argument("--form", choices=["chart","chart_h","ratio","ratio_h","imag","imag_h","loose"], default="chart")
     parser.add_argument("--variant", choices=["rab","drop","sat"], default="rab")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
