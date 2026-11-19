@@ -124,12 +124,12 @@ def local_bound(F, Gp, label):
             if q.degree() == 1 and (wh == 1 or ws == 1):
                 tau = frac(-q.coeffs()[0] / q.coeffs()[1])
                 eF, eG = root_mult(fF, tau), root_mult(fG, tau)
-                if wh == 1:
-                    k, FF, GG = ws, F, Gp
-                else:                                   # h ~ tau s^wh: swap the variables
-                    k, FF, GG = wh, {(b, a): v for (a, b), v in F.items()}, {(b, a): v for (a, b), v in Gp.items()}
-                SF, wF = strict_chart(FF, k, tau, NN)
-                SG, wG = strict_chart(GG, k, tau, NN)
+                if wh == 1:                             # branches s = tau h^ws (tau = s / h^ws on the face)
+                    k, FF, GG, c = ws, F, Gp, tau
+                else:                                   # ws == 1: branches h = c s^wh, c = 1/tau (tau = s^wh / h)
+                    k, FF, GG, c = wh, {(b, a): v for (a, b), v in F.items()}, {(b, a): v for (a, b), v in Gp.items()}, 1 / tau
+                SF, wF = strict_chart(FF, k, c, NN)
+                SG, wG = strict_chart(GG, k, c, NN)
                 Kq = L.Field([0, 1])                     # K = Q (minimal polynomial a)
                 cF = {key: Kq.const(v) for key, v in SF.items()}
                 cG = {key: Kq.const(v) for key, v in SG.items()}
@@ -144,8 +144,8 @@ def local_bound(F, Gp, label):
                     who = 'neither smooth: min multiplicity'
                 assert bo <= NN, 'branch order reached the truncation; raise --N'
                 log('%s   direction %s: rational common root tau = %s (multiplicities %d, %d); chart %s; strict '
-                    'transforms: order of %s = %d' % (label, d, tau, eF, eG, 's = h^%d (sigma + tau)' % k if wh == 1
-                                                      else 'h = s^%d (sigma + tau)' % k, who, bo))
+                    'transforms: order of %s = %d' % (label, d, tau, eF, eG, 's = h^%d (sigma + %s)' % (k, c) if wh == 1
+                                                      else 'h = s^%d (sigma + %s), variables exchanged' % (k, c), who, bo))
                 contrib += bo
             else:
                 eF = eG = 0

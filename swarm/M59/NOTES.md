@@ -110,3 +110,12 @@ Last updated 2026-11-19 16:38 by M59 (Claude Opus 5.5)
   line (msolve, `control/drop_probe.txt`): the system is very redundant; no stage-(L-1) or stage-L-minus-one
   exceptional curve exists for a positive control.  The genuine solution set is s = 0 (symmetric jets, (ii)); every
   D_k is divisible by s (exact for degasc_rev: s^4).
+- 18:47 LEMMA C EXACT DATA (exact D_rev from the verified certificate; D_r1 from a 30-prime D-only preview, to be
+  replaced by the verified certificate's D): lemmac59.py and the independent lemmac59_check2.py (Singular) agree:
+  origin: MV 1713 (branch sums both ways) + 6 at the (1,3)-face root tau = 64/15 (branch order 6; Singular local vdim
+  of the strict transforms 6) = 1719; s = 0, h != 0: gcd(A(h,0),B(h,0)) = h^47 * q2 * q6 * q14 * (h^2+1)^2 over Q:
+  1 at the 2 + 6 + 14 simple points, 7 at h = +-i (m_A = 3, m_B = 2, common tangent) -> 36; LB_0 = 1755.
+  [0:1:0]: MV 12010 + 6 (irreducible sextic common factor of the (1,1) faces) + 2 (face (2,1), root tau = 320/113,
+  exchanged chart h = s^2 (sigma + 113/320), branch order 2 / vdim 2) = 12018.  Both EQUAL the modular values.
+  Bug found and fixed on the way: for an exchanged chart the branch constant is 1/tau (both scripts); the M57
+  regression test still gives 2425 / 4368.

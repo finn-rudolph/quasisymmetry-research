@@ -227,8 +227,10 @@ def point_bound(A, B, T0s, label, log):
                 if d[0] == 1:
                     SA, SB = strict(A, d[1], tau, N), strict(B, d[1], tau, N)
                 else:
+                    # face variable tau = s^wa / h on an edge with normal (wa, 1): branches h = s^wa / tau; exchange
+                    # the variables and use the chart h = s^wa (sigma + 1/tau)
                     sw = lambda T: {(b, a): v for (a, b), v in T.items()}
-                    SA, SB = strict(sw(A), d[0], tau, N), strict(sw(B), d[0], tau, N)
+                    SA, SB = strict(sw(A), d[0], 1 / tau, N), strict(sw(B), d[0], 1 / tau, N)
                 v = local_vdim(SA, SB, '%s_%s_%s' % (label.strip('[]'), d[0], d[1]))
                 assert v <= N, 'local number reached the truncation order'
                 log('%s   face %s: rational common root %s; Singular local vdim of the strict transforms = %d' % (
