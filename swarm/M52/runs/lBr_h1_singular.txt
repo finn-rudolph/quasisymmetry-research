@@ -1,0 +1,8 @@
+SINGULAR swarm/M52/work/lBr_h1_sing.sing rc 0 seconds 139.6 unit
+SIZE
+1
+VDIM
+0
+LEAD1
+1
+ 

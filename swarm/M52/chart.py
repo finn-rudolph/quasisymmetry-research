@@ -1,6 +1,6 @@
 """M52: charts of the (AX)(ii-a) first-target core (nr2 promoted, split on L), mod p.
 
-Last updated 2026-11-19 09:37 by M52 (Claude Opus 5.5)
+Last updated 2026-11-19 10:21 by M52 (Claude Opus 5.5)
 
 Input: the symbolic stage-L core over Q built by swarm/M52/core.py (restricted pivot order: guards g0, h0, 8h0 + g0),
        stored in swarm/M52/work/core_iia_L10_nr2_top_allow.json.
@@ -47,6 +47,7 @@ ap.add_argument('--nodrop1', type=int, default=0)
 ap.add_argument('--show', type=int, default=0)
 ap.add_argument('--at', default='')            # specialise the finished chart at these parameter values (tests)
 ap.add_argument('--zfirst', type=int, default=0)  # 1: the inverse variable zt first (for msolve -e: eliminate zt and the jets)
+ap.add_argument('--singular', type=int, default=0)  # 1: also write <tag>.sing for Singular std, from the flint polynomials (NOT through qslib; K40)
 ap.add_argument('--keepvars', default='')   # unknowns NOT to eliminate in step 3 (e.g. a5v)
 ap.add_argument('--ratio', type=int, default=0)   # 1: s1v -> nr2*s1v, nr3 -> nr2*nr3 (X37's ratio; invertible on nr2 != 0)
 ap.add_argument('--core_keep', default='')     # use only these core polynomials (indices into the stage-10 core; 0-11 = stage 9)
@@ -268,6 +269,12 @@ tag = A.out or 'c%s_L%d_p%d_%s_%s%s' % (A.chart, A.stage, p, A.spec.replace('=',
                                        'd%d' % A.maxdeg if A.maxdeg else 'all', ('_at' + A.at.replace('=', '').replace(',', '_')) if A.at else '')
 path = os.path.join(WORK, tag + '.ms')
 info = msolve.write_input(path, polys, p, order, target=target, aux_last=not A.zfirst)
+if A.singular:
+    with open(os.path.join(WORK, tag + '.sing'), 'w') as fh:
+        fh.write('ring R = %d, (%s, zt), dp;\noption(redSB);\nideal I =\n' % (p, ','.join(order)))
+        fh.write(',\n'.join(str(f) for f in polys))
+        fh.write(',\nzt*(%s)-1;\nideal G = std(I);\nprint("SIZE"); print(size(G));\nprint("VDIM"); print(vdim(G));\n'
+                 'print("LEAD1"); print(lead(G[1]));\nquit;\n' % str(target))
 res.update(path=os.path.relpath(path, ROOT), variables=info.variables, n=len(polys),
            max_terms=max(len(f) for f in polys), degrees=sorted(int(f.total_degree()) for f in polys),
            target=str(target)[:200], bytes=info.nbytes, sha256=info.sha256[:16], seconds=round(time.time() - t0, 1))
