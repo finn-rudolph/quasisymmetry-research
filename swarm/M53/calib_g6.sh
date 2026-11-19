@@ -1,5 +1,5 @@
 #!/bin/bash
-# Last updated 2026-11-19 09:03 by M53
+# Last updated 2026-11-19 09:47 by M53
 # Reproduce M53 Theorem 1 (chart B of (AX)(ii-a), stage 10, line g0 = 6): from the repository root, ~4 min, < 1 GB.
 # 1. rebuild the plane system (X37 build) and the line file, compare its sha256 with the committed one;
 # 2. with the committed support and pivot structures: power series mod 160 primes, Pade, CRT -> certificates nat, rev;

@@ -1,4 +1,4 @@
-# Last updated 2026-11-19 09:26 by M53
+# Last updated 2026-11-19 09:47 by M53
 """Cheap choice of a second column order: for each order, the denominator D(t) mod one prime (series route) and its
 gcd with a reference D mod p.  usage: order_probe.py SYS SUPP REF_CERT N order1 order2 ..."""
 import sys, os, json, numpy as np

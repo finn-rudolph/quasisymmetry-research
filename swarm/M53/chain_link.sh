@@ -1,5 +1,5 @@
 #!/bin/bash
-# Last updated 2026-11-19 09:19 by M53
+# Last updated 2026-11-19 09:47 by M53
 # One link of the (AX0_2)(ii) chain: certificates over Q(h) in two column orders for the line system
 # runs/ax0/ch_<c>.json (made by mkline_ax0.py; support by cert_line.py support), exact checks, gcd.
 # usage: chain_link.sh <c> <N> <nprimes> [order1=nat] [order2=rev]     (repository root; certificates in $W)

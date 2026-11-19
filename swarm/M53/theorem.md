@@ -1,4 +1,4 @@
-Last updated 2026-11-19 09:37 by M53 (Claude Opus 5.5)
+Last updated 2026-11-19 09:47 by M53 (Claude Opus 5.5)
 
 # M53: exact one-parameter statements over Q (round 8)
 
@@ -118,7 +118,8 @@ integer-scaled, every coefficient parsed and counted); controls: +1/7 at one coe
 +1 at one integer coefficient (Singular: k4v2 nat coefficient 3 -> FAILED; k4v4 degasc_lex coefficient 31000 ->
 FAILED). The k4v4 certificates (8.1 and 11.8 MB) are not in git; content sha256 74f4674a... (degasc_r1),
 de6e4c7a... (degasc_lex). `bash swarm/M53/ax0_chain.sh` regenerates everything (export, target check, line files,
-twelve certificates, both checks, gcds) in about 25 min under 1 GB.
+twelve certificates, both checks, gcds) in about 25 min under 1 GB; a full rerun at 09:33-09:47 reproduced the export
+and all six line files byte for byte (as polynomials) and all twelve certificates with identical content hashes.
 
 Trust base: X29's exporter (`inv_model.py`, with M22's line-model helpers) and M34's driver `ax0_par.py` and
 `parelim.lin_eliminate` (run over Q here; the only change is the Q-version of the guard factorisation, which affects

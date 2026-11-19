@@ -1,4 +1,4 @@
-# Last updated 2026-11-19 09:14 by M53
+# Last updated 2026-11-19 09:47 by M53
 """cert_line.py: exact one-parameter Nullstellensatz certificates over Q(t), with a FIXED support and FIXED pivot
 columns (never CRT of raw `lift` outputs: KNOWLEDGE K23, X29).
 

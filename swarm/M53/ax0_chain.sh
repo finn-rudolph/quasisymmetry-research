@@ -1,5 +1,5 @@
 #!/bin/bash
-# Last updated 2026-11-19 09:19 by M53
+# Last updated 2026-11-19 09:47 by M53
 # Reproduce M53 Theorem 2 ((AX0_2)(ii), stage 10, all h != 0) from the repository root: ~25 min, < 1 GB.
 # 1. exact export over Q (M34's exporter path, ax0/ax0_q.py), compared with the committed one;
 # 2. exact target check (ax0/targets_check.py);

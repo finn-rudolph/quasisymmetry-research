@@ -1,10 +1,9 @@
-Last updated 2026-11-19 09:37 by M53 (Claude Opus 5.5)
+Last updated 2026-11-19 09:47 by M53 (Claude Opus 5.5)
 
 # M53 NOTES: one-parameter exactness pilot over Q
 
-**Status (09:37):** BOTH STEPS DONE. Theorem 1 (calibration, g0 = 6) and Theorem 2 ((AX0_2)(ii), all h != 0) exact
-(theorem.md); result.md written. Running: full reproduction `ax0_chain.sh` in scratch (log
-.../scratchpad/m53ax0/rerun.log). Then final sync and stop. No cluster request.
+**Status (09:47):** LANE DONE. Theorem 1 (calibration, g0 = 6) and Theorem 2 ((AX0_2)(ii), all h != 0) exact
+(theorem.md); result.md final; both reproduction scripts rerun with identical content hashes. No cluster request.
 
 ## Setup facts
 - Singular STARTS under `swarm/sw run` (ulimit -v 3 GB): tested 08:23 (`runs/t.sing`). I still run it through
@@ -96,3 +95,11 @@ Last updated 2026-11-19 09:37 by M53 (Claude Opus 5.5)
   (content sha256 de6e4c7a...); flint + Singular VERIFIED, fault at 31000 -> FAILED. gcd(D_degasc_r1, D_degasc_lex)
   = t^10 => all six links closed => Theorem 2 (theorem.md). ax0_chain.sh fixed to use degasc_lex.
 - 09:33 rerun of ax0_chain.sh started in scratch: export identical, targets check OK, six line files identical.
+- 09:36 calib_g6.sh rerun with the current code: identical content hashes (728da503, 4ea7f4dc), gcd t^4.
+- 09:40 cleanup: removed regenerable probes (m2_*.json, slice .ms, jii/vanish scripts, verifier .sing files) and the
+  ignored value arrays (vals/, vals_ax0/: ~790 MB). Large certificates live in .../scratchpad/m53big (not in git).
+- 09:42 (ii-b) line 16 h0 + g0 = 0 MEASURED ONLY (brief: lift only if LDvD2 fails; still running): `mkline_m31.py`
+  -> `runs/m31LD.json` (M31's 5 polys + tt s1v - 1): support 907, square 581, degasc: deg D = 323, ~80k coefficients.
+  Fits locally (~10 min per order).
+- 09:47 ax0_chain.sh full rerun (scratch): export identical, targets OK, line files identical, 12 certificates with
+  identical content hashes, 12 x flint + 12 x Singular VERIFIED, 6 gcds = powers of h. Lane done.
