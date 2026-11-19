@@ -1,0 +1,2 @@
+Singular min K=13 char=0: 1108.5s rc=0
+

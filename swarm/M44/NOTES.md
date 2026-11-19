@@ -1,4 +1,4 @@
-Last updated 2026-11-19 01:27 by M44 (Claude Fable 5.2)
+Last updated 2026-11-19 01:38 by M44 (Claude Fable 5.2)
 
 # M44 notes: an exact (W)-only equilibrium with nested tori, or a precise obstruction
 
@@ -112,9 +112,23 @@ Corner results so far (all exact, sympy; files in `corner/`):
   `check_ek.py`: E_k, k = 0..13, equal the independent series evaluation at a random rational point (exact).
   Parity split (`sing_split.py`): at g' = 0, E_k has parity (-1)^k in y; case A (y != 0, K = 9) and case B (y = 0,
   K = 13) are both unit mod 65521 (1 s each); control case B with K = 11: not unit (119 elements).
-- RUNNING (01:27): Singular std over Q: full extremum system (`runs/sing_min_K13_c0.log.txt`, started 01:18) and the
-  split systems (`runs/split_Q.log.txt`: min A 9, min B 13, max A 9, max B 13; 900 s each). If they end with 1 the
-  result is exact over Q (one engine); then `sing_slice.py ... lift` for cofactors and a flint check.
+- Inflection slice with P1 = 0, guard 2 mu - 1: [1] at 65521 and 32003 (0.6 s). With the P1 != 0 runs: every
+  profile on which g' g'' has a zero is excluded, except g'' = 0 identically (trivial trajectory; shown by hand that
+  it is the only one through (g'' = 0, P1 = 0, mu = g'^2/2)).
+- Exactness over Q (01:30-01:40): plain Singular `std` over Q on the full extremum system (11 min) and on split
+  case A (11.5 min) gave no answer; stopped. Better route found: HOMOGENISE the generators (`sing_hom.py`): 1 in I
+  <=> h^N in J = <E_i^h>; modulo 65521 the homogeneous std has 277 (case B, N = 12) and 197 (case A, N = 8)
+  elements, seconds. For homogeneous generators Singular's `modStd` result is a standard basis "for sure"
+  (modstd.lib header), so modStd(J) + reduce(h^N) = 0 is an exact statement over Q (one engine).
+  RUNNING (01:38): `sing_hom.py min A 9 1800` -> `corner/runs/hom_min_A.log.txt`. Still to run: min B 13, max A 9,
+  max B 13 (same command). PITFALL: modStd starts one worker per machine core (20 x 0.23 GB = 4.6 GB at first try,
+  over the lane's memory; stopped); `sing_hom.py` now passes --cpus=3 (13 processes, 0.2 GB so far: watch it).
+  PITFALL (mine): never stop processes by name pattern: another lane's Singular was running; stop only the own
+  background task or PIDs whose command line carries swarm/M44.
+- RUNNING (01:30): `gy_gen.py 14 65521 1200` (all profiles: g = g1 = 1, g2 a variable with guard; 9 variables)
+  -> `corner/runs/o5_K14_p65521.log.txt`; ends by 01:51. Also a plain std over Q of split case B (min), 900 s.
+- Cluster request written, NOT registered: `cluster/README.md` QCERT (plain std over Q of the four split systems).
+  Superseded if the local modStd route ends; if not, change the request to `sing_hom.py` (homogenised) first.
 - `theorem.md` (statement, derivation, checks, reproduction) and `result.md` are written; update their Sec. 5 / 2
   when the Q runs end.
 - `poly_u.py` (general polynomial g'^2 = u(g), sympy solve) timed out at 600 s: not completed; the quartic family

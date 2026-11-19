@@ -1,0 +1,1 @@
+Singular split min case A K=9 char=0 (10 polys, 7 vars): 693.8s rc=0 | 

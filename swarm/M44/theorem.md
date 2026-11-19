@@ -31,7 +31,8 @@ branch. The corner c_a -> 0 is therefore a linear problem about a symmetric base
      where Rt is the explicit polynomial of `corner/Rt.txt` (92 terms, affine in a2, c2, P2).
 - **Proposition 2 (obstruction at order r^5; CLAIM: unit ideals modulo three primes, two engines).** If the on-axis
   field of the base has a critical point on the segment (in particular: if B0 is periodic and not constant), no such
-  deformation exists through order r^5. Precisely: at a critical point of g one has g'' != 0, the scalings normalise
+  deformation exists through order r^5. The same holds (two primes) if g = B0^(-1/2) has an inflection point on the
+  segment and g'' is not identically zero (Sec. 4). Precisely: at a critical point of g one has g'' != 0, the scalings normalise
   (g, g', g'') = (1, 0, +1) or (1, 0, -1), and the 14 polynomials E_k = (4 g^2 X)^k Rt, k = 0..13, restricted to that
   point generate the unit ideal of F_p[y, P1, mu, kappa, a2, c2, P2] for p = 65521, 32003 (msolve; Singular at 65521
   for the minimum and 32003 for the maximum) and, with k <= 17, for p = 2147483629 (msolve).
@@ -111,15 +112,22 @@ solving (L) with its own constants; bending means A0 != 0 for at least one of th
 | (1, 0, -1) maximum of g | 13 | 65521, 32003 | [1]; Singular std at 32003: 1 |
 | both | 17 | 2147483629 | [1] |
 | (1, 1, 3/7), (1, 1, -5/3) generic points | 13 / 17 | 65521, 32003 | [1] (25 s each) |
-| (1, 1, 0) inflection point, guard P1 != 0 | 13 | 65521 | [1] (138 s) |
+| (1, 1, 0) inflection point of g, guard P1 != 0 | 13, 17 | 65521, 32003 | [1] (135 s each) |
+| (1, 1, 0), P1 = 0, guard 2 mu - 1 != 0 | 13 | 65521, 32003 | [1] (0.6 s) |
+| parity split at the extrema (`sing_split.py`): case A (y != 0, K = 9), case B (y = 0, K = 13) | | 65521 | Singular std = 1 for min and max; control case B with K = 11: 119 elements |
 
-The generic-point slices show that no exceptional trajectory passes through a point with g g''/g'^2 = 3/7 or -5/3;
-they do not cover all monotone profiles (a statement for all values of g g''/g'^2 needs that value symbolic: not done).
+At an inflection point of g with g' != 0 the only trajectory with P1 = 0 and mu = g'^2/2 is the trivial one
+(g'' = 0 identically: there g''' = 0 too, and g' = const solves the flow), so the two inflection rows exclude every
+non-trivial profile with an inflection point. Together with the extremum rows: **no profile on which g' g'' has a zero
+survives order r^5** (other than g'' = 0 identically). What is left are profiles with g' != 0 and g'' != 0 on the whole
+segment: for them only the two generic-point slices (g g''/g'^2 = 3/7, -5/3) were run; a statement for all values of
+g g''/g'^2 needs that value symbolic (not done).
 
 ## 5. Open
 
-1. Exact certificate over Q for the two extremum ideals (Singular `std` over Q started; see `result.md`).
-2. Monotone profiles (no critical point of B0 on the segment): only sampled slices.
+1. Exact certificate over Q for the extremum ideals: Singular `std` over Q (full system and the parity-split
+   systems of `sing_split.py`) did not end locally within 10 minutes; cluster request `cluster/README.md` QCERT.
+2. Profiles with g' != 0 and g'' != 0 on the whole segment (g = B0^(-1/2)): only sampled slices.
 3. Bases with B_phi != 0 (the cos and sin sectors couple); the conical component g'' = 0 (not periodic).
 4. The branch at finite c_a.
 
