@@ -1,4 +1,4 @@
-Last updated 2026-11-19 04:59 by M47 (Claude Opus 5.5)
+Last updated 2026-11-19 05:20 by M47 (Claude Opus 5.5)
 
 # M47 notes: (AX_p) with symbolic parameters ((ii-b) and chart B of (ii-a) at stage 10)
 
@@ -14,6 +14,12 @@ Chart B on it NOT decided locally (all SIGSEGV near the 3 GB cap after 7-9 min):
 5 non-structural t-guards); units hh,g0 + default (13 polys / 13 unknowns, deg 28); b-variables (X37's b_j = s_j +
 (j+1)/2 ni_(j+1)), chart b1, units, prefer (8 polys / 7 vars, deg 26). Non-structural pivots come ONLY from the
 symmetric unknowns a3..a6, p2: factors hh - t g0 with t = 5/4, -1/4, 1/3 and two more (p2).
+Also kept a_n (b-vars, units, default, one inverse): 13 polys / 13 unknowns, deg 27: SIGSEGV 2.6 GB (341 s).
+hh-LINE (g0 = 6, c0 = 1/6, p0 = 1/2; from the plane export by --subs g0=6), b-vars, chart b1, any pivots, one
+inverse: 8 polys / 6 unknowns, deg 26, guards hh and t = 5/4, 1/3, -1/4 + two (p2): SIGSEGV 2.65 GB (667 s).
+VACUUM-LIMIT hh-line (c0 = p0 = 0, all tails p_n = l_n = 0, g0 = 6; generator 663 s): same formulation: 10 polys /
+4 unknowns, deg 24, `[1]` in 4.2 s (agrees with X37's vacuum chart B). So the pressure tails (p1, l1, p2, l2) +
+hh-dependent pivots make the pressure line hard; the (c0, p0)-plane (tails present, hh fixed) is easy.
 
 ## Plan (from MISSION.md, re-scoped by PRIOR_ART.md)
 
