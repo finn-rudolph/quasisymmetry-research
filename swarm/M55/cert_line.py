@@ -1,4 +1,4 @@
-# Last updated 2026-11-19 11:15 by M55 (copy of swarm/M53/cert_line.py; M55 changes marked 'M55': membership form
+# Last updated 2026-11-19 13:20 by M55 (copy of swarm/M53/cert_line.py; M55 changes marked 'M55': membership form
 # D(t) * rhs = sum C_i F_i with a monomial rhs from the system file (key 'rhs'; default 1 = M53's form), verify asserts
 # D != 0 and monic (M53 referee), lean struct/series for large links)
 """cert_line.py: exact one-parameter Nullstellensatz certificates over Q(t), with a FIXED support and FIXED pivot
@@ -729,13 +729,7 @@ def gcd_report(certs, guards):
     G = Ds[0]
     for D in Ds[1:]:
         G = G.gcd(D)
-    for cf, D in zip(certs, Ds):
-        c, fac = D.factor()
-        log('%s: deg D = %d, factors (degree, multiplicity): %s' % (
-            os.path.basename(cf), D.degree(), sorted([(f.degree(), e) for f, e in fac], key=lambda x: -x[0] * x[1])))
-        for f, e in fac:
-            if f.degree() <= 2:
-                log('    low-degree factor %s ^ %d' % (f, e))
+    log('degrees of D: %s' % [D.degree() for D in Ds])
     c, fac = G.factor()
     log('gcd: degree %d, factors %s' % (G.degree(), [(str(f), e) for f, e in fac]))
     gs = []
@@ -751,6 +745,14 @@ def gcd_report(certs, guards):
             rest = q
     ok = rest.degree() == 0
     log('RESULT: gcd %s a product of the guards %s' % ('IS' if ok else 'is NOT', [str(g) for g in gs]))
+    # M55: the factorisations of the D (information only; slow for degree ~1000) after the result line
+    for cf, D in zip(certs, Ds):
+        c, fac = D.factor()
+        log('%s: deg D = %d, factors (degree, multiplicity): %s' % (
+            os.path.basename(cf), D.degree(), sorted([(f.degree(), e) for f, e in fac], key=lambda x: -x[0] * x[1])))
+        for f, e in fac:
+            if f.degree() <= 2:
+                log('    low-degree factor %s ^ %d' % (f, e))
     return ok
 
 
