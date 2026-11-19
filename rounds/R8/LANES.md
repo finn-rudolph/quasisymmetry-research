@@ -1,8 +1,8 @@
-Last updated 2026-11-18 21:49 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-18 22:52 by the orchestrator (Claude Opus 5.5)
 
 # Round 8: lanes
 
-Status: started 18 Nov 14:31 with M39 (the user's choice). Running: X37, M42, M40, M41 (four lanes: the cap). Round 7's lanes have all ended (M35 last, 18 Nov
+Status: started 18 Nov 14:31 with M39 (the user's choice). Running: X37, M40, M41 (M42 ended, under review; one slot free: the user decides). Round 7's lanes have all ended (M35 last, 18 Nov
 ~08:40; refereed: `swarm/M35/REVIEW.md`).
 
 ## Candidates under discussion
@@ -16,6 +16,6 @@ Status: started 18 Nov 14:31 with M39 (the user's choice). Running: X37, M42, M4
 |---|---|---|---|---|
 | M39 | the shared library `qslib` (`swarm/M39/MISSION.md`; prior-art check `PRIOR_ART.md`: launch with changes, applied) | Fable max, cores 0-3 | 18 Nov 14:31 | ended ~16:15: all six items (`result.md`); refereed: all modules ACCEPTED (`REVIEW.md`); moved to `qslib/` 18 Nov |
 | X37 | formulation benchmarks for (AX)(ii-a), (i) with stop rules (`swarm/X37/MISSION.md`, revised after `PRIOR_ART.md`) | GPT-6.2 Astra max (Codex), cores 12-15 | 18 Nov 21:26 | running |
-| M42 | exact partial theorems: (A) generic validity of (AX)(i) over Q (upper bound on the stage-9 cover, exact slice), (ii-a) as phase 2; (B) tangent cone as a side item (`swarm/M42/MISSION.md`, revised after `PRIOR_ART.md`) | Opus max, cores 8-11 | 18 Nov 21:27 | running |
+| M42 | exact partial theorems: (A) generic validity of (AX)(i) over Q (upper bound on the stage-9 cover, exact slice), (ii-a) as phase 2; (B) tangent cone as a side item (`swarm/M42/MISSION.md`, revised after `PRIOR_ART.md`) | Opus max, cores 8-11 | 18 Nov 21:27 | ended ~22:52: (A) not proved, obstruction pinned to one orbit O* at infinity; reduction lemma; no BKK certificate in these coordinates (`result.md`); referee running |
 | M40 | the re-centring mechanism for (AX)(i) and (ii-a) (`swarm/M40/MISSION.md`, revised after `PRIOR_ART.md`); referee: Opus | Fable max, cores 0-3 | 18 Nov 21:36 | running |
 | M41 | locate the exceptional set of (AX)(i), (ii-a): census over F_p with a positive control, cluster (`swarm/M41/MISSION.md`, revised after `PRIOR_ART.md`) | Opus max, cores 4-7 | 18 Nov 21:49 | running |
