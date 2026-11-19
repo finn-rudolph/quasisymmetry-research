@@ -1,8 +1,8 @@
-Last updated 2026-11-19 03:02 by M46 (Claude Fable 5.2)
+Last updated 2026-11-19 03:19 by M46 (Claude Fable 5.2)
 
 # M46 notes (memory; a fresh agent continues from MISSION.md + this file)
 
-Status (03:02): Gate A: persistence of ALL six boundary components EXACT (two engines). Next: survey of rank<4 points over p0, rank-4/5 tests, then the embedded points (z_axis, O*, ...) and Gate B (z5 control).
+Status (03:19): Gate A done, Gate B PASSED. Over p0 every boundary point is cleared EXCEPT O* (remaining condition: L(O*(p)) >= 17 for generic p; = 17 at 7 points, CLAIM). Next: theorem.md / result.md, then O* if time remains.
 
 ## Plan (brief order; my additions marked +)
 - Gate A: persistence of C2, C4, C6 (interpolate at rational p, verify on the 19 symbolic B-tops); rank-4 variant of
@@ -63,3 +63,29 @@ Status (03:02): Gate A: persistence of ALL six boundary components EXACT (two en
   L(p0) < infinity and L(p) >= L(p0) for generic p, then no point of X near (p0, z(p0)). Proof: M = C/I is a finite
   module over the parameters near (p0, z); fibre length upper semicontinuous; an affine point adds >= 1.
   So (b10) needs only: L constant at the finitely many points where rank < 4. z5: L(p0) = 0 (mu0 = 2 = m): cleared.
+- 04:05 `survey.py` (EXACT over Q, fmpq_poly; gcd of all 58140 4x4 minors of the 19 x 6 matrix A = [l1 | Jac(tops)]
+  in cone coordinates along each parametrised curve): over p0 with all 19 rows rank A < 4 ONLY at
+  z_axis (rank A 3, J0 2), O* (2, 2), z5 (3, 2), C1 n C5 (2, 2), z6 (3, 2).  C1 generic, Qinf = [0:1:0:0:0], z2 = C2 n
+  {nr2 = 0}: rank 4.  C3, C4: rank A = 5.  (gcds: C5: t (t+16)^6, C6: (t+16)^6, C2: t^3 (t-1)^6, C1: (2t-1)^2.)
+  `decomp.py all 1,-2,3/2`: V(19 B-tops at p0) = exactly C1..C6 (Singular minAssGTZ over Q, 1.8 s; same six with 5 rows).
+- 04:15 Hilbert functions at p0, 19 rows (`reduce3.py ... auto auto`; rigorous via exact rank A, u_2 mod P in 5
+  variables (`dualmult.py --noslice`: u_2 = 4, 4, 6, 5 at z_axis, z6, C1nC5, z5) and Macaulay's bound):
+    z_axis 1,2,1,1,.. (L = 1);  z6 1,2,1,1,.. (L = 1);  C1 n C5 1,3,2,2,.. (L = 1);  z5 1,2,2,.. (L = 0);
+    O* 1,3,5,7,7,6,6,3,3,.. (L = 17 = 2 boundary + 15 = colength of I : sigma).
+- 04:25 `symrank.py` (flint, bordered minors) + `symrank_sing.py` (Singular over Q(h0,g0,s0)): EXACT generic ranks of
+  A at the persistent points: z_axis 3, z6 3, C1nC5 2, O* 2, z5 3, C3 5, C4 5 (J0: 2,2,2,2,2,4,4).  Hence rank A <= 3
+  (z_axis, z6), <= 2 (C1nC5) for ALL p: L(p) >= 1 there, = L(p0): Lemma E clears z_axis, z6, C1 n C5.
+  Non-zero minors (their zero sets are where the local structure can change):
+    z5:  (h0 - s0)(2 h0 + s0)(16 h0 + g0) g0^2 s0^5 h0^15      <- the drop planes h0 = s0 and 2h0 + s0 = 0 appear
+    C3:  (2h0 - g0 - 2s0)(sextic)(h0 - s0)^3 h0^12 s0^19;   C4: (2h0 - g0 - 2s0)(18h0 - 9g0 - 16s0)(sextic)(2h0 - g0)^4 ...
+    z_axis: s0 g0 (3h0 - 52 s0) h0^5;  z6: s0^6 h0^6 g0^8 (16h0 + g0 - 48 s0)^8;  C1nC5: (4h0 - g0) h0^3 g0^4 s0^6;
+    O*: (16h0 + g0)(96h0 - 11g0) s0^2 h0^3 g0^7.
+- 04:35 GATE B PASSED (`gateB.py`, exact): on p = (1,-2,1+d), sigma = d^2 s, S = z5 + d Y: the leading system of
+  the 5 stage-9 rows (rank of the d-linear level = 1; 1 linear + 4 quadratic equations) has exactly: the tangent line
+  of the cusp (s = 0), the point C3 (s = 0, Y = (-4,-24,-8/3,2)) and ONE simple point with s != 0:
+  s = 11/24, Y = (1,-6,-11/9,-11/6): the escaping branch sigma = (11/24) d^2 + O(d^3) (M43's numerics: 0.458).
+  With all 19 rows the escaping part is empty (ideal 1).  Other points of the plane h0 = s0 (h0 = 1):
+  s* = (9 g0 - 4)/(24 g0) at g0 = 3, 5, -1, 1/2, -7, 7 (and 37/1920 at (2,5)); fit s* = (9g0 - 4h0)/(24 g0 h0^4).
+- 04:40 O*(p) at p = (3,5,7), (2/3,-7/5,11/4), (-5/2,9,1/3), (7/3,-11/5,13/7), (5,3,-4), (1,-2,1): the same Hilbert
+  function 1,3,5,7,7,6,6,3,3 (L = 17) as at p0 (mod P): L looks generically constant. A PROOF needs 17 dual
+  functionals (or sigma^N u in I) rational in p: not done.

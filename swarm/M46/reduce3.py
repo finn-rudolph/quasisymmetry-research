@@ -5,7 +5,7 @@ solved as power series in the remaining ones (Newton iteration, truncated at deg
 other rows: psi_k(v) in n = 5 - r variables, generating I in O_n.  The reduction is exact (the pivot rows are among
 the generators), so O_5/I = O_n/(psi_k).
 library: reduced(chart, z, p, rows, piv_rows, piv_vars, T, P) -> (psi list, names of free variables)
-usage: reduce3.py chart z p rows piv_rows piv_vars T [--boundary] [P]
+usage: reduce3.py chart z p rows piv_rows|auto piv_vars|auto T [--boundary] [P]
   piv_vars: indices in (0=sig, 1..4 = y1..y4); e.g. O* in chart nr2: piv_rows 0,2 piv_vars 1,3"""
 import sys, time
 from fractions import Fraction
@@ -114,6 +114,39 @@ def reduced(chart, z, p, rows, piv_rows, piv_vars, T, P=P_DEF, verbose=False):
     return psi, names, subs
 
 
+def auto_pivots(chart, z, p, rows, P=P_DEF):
+    """greedy choice of pivot rows / variables: a maximal non-singular minor of the linear parts at the point"""
+    F = load_core()
+    cf = {'nr2': chart_nr2, 'ni2': chart_ni2, 's2': chart_s2}[chart]
+    lin = []
+    for j in rows:
+        sh = shifted(cf(F[j], p), z)
+        r = []
+        for i in range(5):
+            e = [0] * 5
+            e[i] = 1
+            c = Fraction(sh.get(tuple(e), 0))
+            r.append((c.numerator % P) * pow(c.denominator % P, -1, P) % P)
+        lin.append(r)
+    piv_rows, piv_vars = [], []
+    M = [list(r) for r in lin]
+    used = set()
+    for col in (1, 2, 3, 4, 0):          # prefer the S-variables as pivots, sigma last
+        for a, r in enumerate(M):
+            if a in used or r[col] == 0:
+                continue
+            inv = pow(r[col], -1, P)
+            for b, r2 in enumerate(M):
+                if b != a and r2[col]:
+                    f = r2[col] * inv % P
+                    M[b] = [(x - f * y) % P for x, y in zip(r2, r)]
+            used.add(a)
+            piv_rows.append(rows[a])
+            piv_vars.append(col)
+            break
+    return piv_rows, piv_vars
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     flags = [a for a in sys.argv[1:] if a.startswith('--')]
@@ -121,8 +154,12 @@ def main():
     z = [Fraction(v) for v in args[1].split(',')]
     p = tuple(Fraction(v) for v in args[2].split(','))
     rows = list(range(19)) if args[3] == 'all' else list(range(5)) if args[3] == '9' else [int(v) for v in args[3].split(',')]
-    piv_rows = [int(v) for v in args[4].split(',')]
-    piv_vars = [int(v) for v in args[5].split(',')]
+    if args[4] == 'auto':
+        piv_rows, piv_vars = auto_pivots(chart, z, p, rows)
+        print('auto pivots: rows', piv_rows, 'vars', piv_vars)
+    else:
+        piv_rows = [int(v) for v in args[4].split(',')]
+        piv_vars = [int(v) for v in args[5].split(',')]
     T = int(args[6])
     P = int(args[7]) if len(args) > 7 else P_DEF
     t0 = time.time()
