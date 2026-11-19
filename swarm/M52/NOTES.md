@@ -1,4 +1,4 @@
-Last updated 2026-11-19 09:16 by M52 (Claude Opus 5.5)
+Last updated 2026-11-19 08:59 by M52 (Claude Opus 5.5)
 
 # M52 notes: (AX)(ii-a) first target, all (h0, g0), split symbolic core
 
@@ -26,7 +26,29 @@ Status: setting up; line runs of chart AN (subset) starting.
 - Plane points (h0,g0) = (3,5), (1234,40000), (777,31): chart AN minimal [1] subset {4,8,12,16,18,21} (plane degrees
   17,14,20,21,14,21; full chart max 28); chart B minimal subset {3,4,12,18,21} (plane degrees 13,19,19,16,21; full 31).
 - Core JSON: polys 0-11 are the stage-9 core (12), 12-26 the stage-10 additions; 22 is a small stage-10 row (480 terms).
-- RUNNING 09:05: chart AN line g0 = 6, subset {3,4,12,16,18,21} (`work/lAN_g6_s6.ms`), -l 44 -m 300 -t 4, 1500 s.
+- Chart index -> core row (same for AN and B on the plane and on lines): 0 c0, 1 c1, 2 c3, 3 c4 (= E0), 4 c5, 5 c6,
+  6 c8, 7 c9, 8 c10, 9 c11, 10 c13, 11 c14, 12 c15, 13 c16, 14 c18, 15 c19, 16 c20, 17 c21, 18 c22, 19 c23, 20 c24,
+  21 c25, 22 c26 (pivots: c2 -> a4v, c12 -> a5v; c17 = the a6v row, dropped). L over Q (`control.py`):
+  L = 64h0^3 nr2 - 36h0^2 g0 nr2 - 3h0 g0^2 nr2 - h0 g0 s1v - 96h0 nr2^2 - 8g0 nr2^2 - 4h0 nr2, and
+  d(c4)/d(a3v) = -192 g0 h0 (8h0 + g0)^2 L.
+- 08:42 chart AN line g0 = 6, subset {c4,c5,c15,c20,c22,c25} (`work/lAN_g6_s6.ms`, degrees 12-20), -l 44 -m 300 -t 4:
+  NO ANSWER, SIGSEGV at 430 s, RSS 2.3 GB (address space 3.0 GB = the cap), F4 degree 17, pair list shrinking
+  2590 -> 814 with 30-50 new elements per 300-pair round (`runs/lAN_g6_s6.txt`). Looked close to the end.
+  A rerun with SW_MEM_GB=5 was DENIED by the tool permission system: stay at 3 GB.
+- Rescaling jets by powers of h0 does not lower the subset's degrees (`work/resc.py`).
+- h0 = 1, chart AN, point-minimal subset {c5,c10,c15,c19,c22,c25} (line degrees 11-17; full chart max 21).
+- RUNNING 08:51: chart AN line h0 = 1 with that subset, MALLOC_ARENA_MAX=2 (less address space per thread), -t 4.
+- `--ratio 1` (chart.py): s1v -> nr2 s1v, nr3 -> nr2 nr3 (invertible on nr2 != 0; X37's ratio). Lowers subset degrees
+  by 2 (g0 = 6: 20 -> 18; h0 = 1: 17 -> 15; plane chart B subset 21 -> 20) and L = nr2 L', L' of degree 3
+  (h0 = 1: degree 2). Points stay [1]. Inputs: `work/lANr_h1_s6.ms`, `work/pBr_s5.ms` (plane chart B, 5 polys, 49 KB).
+- Sign-symmetry quotient chart (h0 = t g0, odd jets / g0, u = g0^2) RAISES degrees (t keeps the h0-degree): dropped.
+  Every chart polynomial is even or odd (K55 confirmed on the subsets).
+- Interreduction (RREF of the chart polys as vectors, high degree first, `work/rref.py`) on h0 = 1: only small gains
+  (three degree-15/16 combinations of degree 14).
+- Control (step 3): `control.py` writes census exports of core subsystems. Stage-9 core without c6, plus c22, plus L
+  (chart B), census.py (M41) at p = 101 on (h0, 6): no hit at the 99 valid points (h0 = 75 is 8h0 + 6 = 0 mod 101,
+  'empty system'). So the planted set has no F_101-point; next: the pipeline's eliminant in h0
+  (`work/ctrlB_g6_p101.ms`, chart B, msolve -e 5), then a prime where it has roots.
 
 ## Next
 - chart AN on g0 = 6 with the subset, -l 44 -m 300, 4 threads, 25 min; then h0 = 1; chart B subsets; plane.

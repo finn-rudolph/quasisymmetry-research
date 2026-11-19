@@ -1,0 +1,6 @@
+== target swarm/M52/work/lAN_g6_s6.ms: sha256 378a63c4ae23302d, 97506 bytes
+   input: 7 variables, characteristic 65521, 7 polynomials; lint OK
+   cmd: msolve -f swarm/M52/work/lAN_g6_s6.ms -o swarm/M52/work/lAN_g6_s6.ms.out -t 4 -g 2 -m 300 -l 44 -v 2
+   rc=-11 seconds=430.3 maxrss_kb=2312628 timed_out=0 timeout=1500s omp_num_threads=4 rlimit_as=3221225472
+   answer: NO ANSWER (killed by signal 11 (SIGSEGV))
+   last messages:  16     177     996   45330 x 143967      5.75%       33 new     144 zero        34.92 | 67.21         |  17     300     959   50440 x 166751      5.28%       39 new     261 zero        41.14 | 78.36         |  17     301     814

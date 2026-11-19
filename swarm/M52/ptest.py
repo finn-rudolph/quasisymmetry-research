@@ -1,6 +1,6 @@
 """M52: point tests of a chart (same E0, L as the line/plane chart), to choose equation subsets.
 
-Last updated 2026-11-19 08:58 by M52 (Claude Opus 5.5)
+Last updated 2026-11-19 08:40 by M52 (Claude Opus 5.5)
 usage: swarm/sw run M52 swarm/M52/ptest.py --spec g0=6 --chart AN --at h0=3;h0=17 [--maxdeg 20] [--keep ...] [--p 65521]
 Each point: chart.py --at, then msolve -g 2 (qslib.msolve.run_msolve, timeout 120 s).  Prints one line per point.
 """

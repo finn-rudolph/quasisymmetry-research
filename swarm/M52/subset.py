@@ -1,6 +1,6 @@
 """M52: greedy minimal unit subset of a chart at sample points (to choose equations for line/plane runs).
 
-Last updated 2026-11-19 09:00 by M52 (Claude Opus 5.5)
+Last updated 2026-11-19 08:41 by M52 (Claude Opus 5.5)
 usage: swarm/sw run M52 swarm/M52/subset.py A.ms B.ms ...   (point inputs of the SAME chart, same polynomial order,
        written by chart.py --at; the polynomial containing zt is the inverse and is always kept)
 Removes polynomials in order of decreasing total degree (ties: more terms first) while every point stays [1].
