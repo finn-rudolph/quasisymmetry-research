@@ -1,4 +1,4 @@
-Last updated 2026-11-19 01:18 by M45 (Claude Fable 5.2)
+Last updated 2026-11-19 01:29 by M45 (Claude Fable 5.2)
 
 # M45 NOTES: the one-torus test (M28's G7) at the linear level
 
@@ -7,7 +7,7 @@ Last updated 2026-11-19 01:18 by M45 (Claude Fable 5.2)
    the poloidal circuit (symbolic, general psi and F; `calc.py general`). M28's singular points P_t = 0 are artefacts.
 2. Solov'ev c = 2: det(M_k(s) - 1) = i e^{5 pi i k q} rho_k(s), rho_k real. Generic torus: kernel 0 for k >= 2,
    = the two Killing fields for k = 1 (rho_1 = 0 identically, 4e-29). EXCEPTIONAL tori (sign changes of rho_k):
-   k = 2: s = 0.04697407367002554067166718339 and 0.741722069405; k = 3: 0.014217100444, 0.402421233131,
+   k = 2: s = 0.0469740736700255406716671833915092970086 and 0.741722069405; k = 3: 0.014217100444, 0.402421233131,
    0.743847619187; k = 4: 0.233581408072, ~0.412, ~0.762; k = 5: five; k = 6: four found. One-dimensional non-Killing
    kernel there, verified at 30 digits for the first one (`verify.py`).
 3. SECOND-order neighbourhood (10 equations for 9 functions): the first-order kernel element does NOT extend at any
@@ -98,3 +98,25 @@ Safety factor q(s) = (1 / (8 pi sqrt c)) int_0^{2 pi} (1 + sqrt(s) cos tau)^(-3/
   So the second-order one-torus system has NO kernel in these modes at these tori (float64, CLAIM).
 - 01:16 scans: k = 6 sign changes in (0.060, 0.065), (0.575, 0.580), (0.735, 0.740), (0.775, 0.780); k = 1:
   |rho_1| <= 5e-28 on the whole scan (two Killing fields on every torus), smallest singular values of M - 1 1e-14.
+- 01:20 `calc.py check2`: all ten forms (E1..E4, G E1..G E4, G^2 E1, G^2 E2) equal the direct symbolic
+  differentiation of a polynomial non-Killing test field at two rational points (exact zeros).
+- 01:21 other members of the family (`runs/scan2_k2_c1.txt`, `scan2_k2_c4.txt`, `scan2_k3_c1o2.txt`): c = 1, k = 2:
+  sign changes in (0.570, 0.575), (0.720, 0.725), (0.775, 0.780); c = 4, k = 2: (0.080, 0.085); c = 1/2, k = 3: five
+  in (0.59, 0.77). Exceptional tori are not special to c = 2.
+- 01:22 `describe.py`: the kernel at s* (k = 2) has all components non-zero: normal displacement max 0.94,
+  poloidal-tangential 0.97, toroidal 0.42 (max |f_j| = 1); poloidal harmonics 0, +-1, +-2 dominate; torus
+  R in [0.885, 1.103], |z| <= 0.154. Multipliers at s = 1/4, k = 2..9: one pair off the circle growing like
+  e^{0.75 k} (46, 211, 686, 1863, 4494, 9969, 20750, 41040), the other three either all on the unit circle
+  (k = 2, 4, 9) or one on it and a mildly hyperbolic pair; always at least one unimodular multiplier (odd dimension +
+  symmetry lambda -> 1/conj(lambda)); its phase advances by about 0.19 * 2 pi per unit k.
+- 01:24 convergence of the second-order obstruction in N (L2 norm of r, kernel normalised max |f| = 1):
+  (k, s) = (2, 0.7417): 1.328147e5 at N = 121 and 161; (3, 0.4024): 4549.725 at N = 81, 121; (4, 0.2336): 2591.408 at
+  N = 81, 121; (3, 0.0142): 120.32 / 120.38 at N = 61 / 91. (k = 0 is not testable this way: the h-system is
+  singular there, and for k = 0 the profiles vary.)
+- 01:28 `verify2.py` (independent of the forms: Cartesian components, v = e^{ik phi}[a0 + (psi-s) a1 + (psi-s)^2 a2/2],
+  central differences in mpmath) at s* (k = 2): Y.B, Y.K, Y.grad psi, div v and their first normal derivatives vanish
+  (<= 3e-8, float64 data), the second normal derivative of Y.K vanishes (2e-8), and the second normal derivative of
+  Y.B equals secondorder.py's obstruction r at four points to 1e-6 (e.g. -18.69951 + 13.97379 i at tau = 0.3).
+- 01:29 refined root (m = 48, Nc = 28, 240 bits; `runs/hp_root_k2_a_fine.txt`):
+  s* = 0.0469740736700255406716671833915092970085810196, k q(s*) = 0.36987842791549652007158276561677,
+  singular values of M - 1: 92.92, 2.584, 0.6072, 0.3051, 1.4e-45; |det M - e^{10 pi i k q}| = 1.3e-43.

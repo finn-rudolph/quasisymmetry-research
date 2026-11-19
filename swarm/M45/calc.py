@@ -172,5 +172,47 @@ def general():
     print('E6 gt-coefficients:', get(5, (1, 1)))
 
 
+def check2(c=2):
+    """All ten forms (first order and second-order extra) against direct symbolic differentiation of a test field."""
+    psi = (R ** 2 - 1) ** 2 + sp.Integer(c) * R ** 2 * z ** 2
+    cal = Calc(psi, sp.Integer(1))
+    forms = cal.first_order() + cal.second_order_extra()
+    vt = [R * z + sp.Rational(3, 10) * R ** 2 - z ** 2 + 1, sp.Rational(1, 2) * R ** 2 * z - R + sp.I * z + R ** 3 / 7,
+          z ** 3 - R ** 2 + sp.Rational(1, 3) * R * z + sp.I * R * z ** 2]
+    # direct: cylindrical formulas with explicit derivatives
+    ik = sp.I * k
+    dR_, dz_ = (lambda e: sp.diff(e, R)), (lambda e: sp.diff(e, z))
+    BR, BP, BZ = cal.B
+    SRR = dR_(vt[0]); SPP = (ik * vt[1] + vt[0]) / R; SZZ = dz_(vt[2])
+    SRP = (dR_(vt[1]) + (ik * vt[0] - vt[1]) / R) / 2
+    SRZ = (dz_(vt[0]) + dR_(vt[2])) / 2
+    SPZ = (dz_(vt[1]) + ik * vt[2] / R) / 2
+    YR = SRR * BR + SRP * BP + SRZ * BZ
+    YP = SRP * BR + SPP * BP + SPZ * BZ
+    YZ = SRZ * BR + SPZ * BP + SZZ * BZ
+    E1 = YR * BR + YP * BP + YZ * BZ
+    E2 = R * YP
+    E3 = YR * cal.pR + YZ * cal.pz
+    E4 = dR_(vt[0]) + vt[0] / R + ik * vt[1] / R + dz_(vt[2])
+    Gs = cal.Gs
+    direct = [E1, E2, E3, E4, Gs(E1), Gs(E2), Gs(E3), Gs(E4), Gs(Gs(E1)), Gs(Gs(E2))]
+
+    def sym_value(key):
+        a, b, j = key
+        e = vt[j]
+        for _ in range(b):
+            e = cal.Gs(e)
+        for _ in range(a):
+            e = cal.Ts(e)
+        return e
+
+    names = ['E1', 'E2', 'E3', 'E4', 'G E1', 'G E2', 'G E3', 'G E4', 'G^2 E1', 'G^2 E2']
+    pts = [(sp.Rational(11, 10), sp.Rational(1, 7), 2), (sp.Rational(4, 5), sp.Rational(-1, 3), 3)]
+    for nm, form, de in zip(names, forms, direct):
+        val = sum(cf * sym_value(key) for key, cf in form.items())
+        diffs = [sp.nsimplify(sp.simplify((val - de).subs({R: a, z: b, k: kk}))) for a, b, kk in pts]
+        print(f'{nm}: form - direct at two rational points: {diffs}; symbols {sorted(set((a, b) for a, b, j in form))}')
+
+
 if __name__ == '__main__':
-    {'check': check, 'general': general}[sys.argv[1]]()
+    {'check': check, 'general': general, 'check2': check2}[sys.argv[1]]()
