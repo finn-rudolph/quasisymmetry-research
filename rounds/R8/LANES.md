@@ -1,8 +1,8 @@
-Last updated 2026-11-19 08:21 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-19 08:34 by the orchestrator (Claude Opus 5.5)
 
 # Round 8: lanes
 
-Status: started 18 Nov 14:31 with M39 (the user's choice). Running: M51, M53 (M47 ended, under review); M52 ((ii-a) first target, all (h0, g0) mod p) after its prior-art check (both the user's choice, 19 Nov). X37 refereed. Round 7's lanes have all ended (M35 last, 18 Nov
+Status: started 18 Nov 14:31 with M39 (the user's choice). Running: M51, M53 (M47 ended, under review); M52 ((ii-a) first target; M52 and M53 the user's choice, 19 Nov). X37 refereed. Round 7's lanes have all ended (M35 last, 18 Nov
 ~08:40; refereed: `swarm/M35/REVIEW.md`).
 
 ## Candidates under discussion
@@ -28,3 +28,4 @@ Status: started 18 Nov 14:31 with M39 (the user's choice). Running: M51, M53 (M4
 | M50 | a second engine for hypothesis (c) of generic validity of (AX)(i) (independent exporter at sample points, Singular elimination on one line); 2 h; prior-art: M49's `REVIEW.md` (`swarm/M50/MISSION.md`) | Opus max, cores 8-11 | 19 Nov 05:33 | ended ~06:10 (1 h): independent exporter e50 + own Singular elimination over Q(h0,g0,s0) reproduce (c) exactly; raw systems and cores agree with CORE10 at sample points mod p; refereed: (1), (3) ACCEPTED, (2), (4) CLAIM; STATUS now says (c) on two engines (`REVIEW.md`) |
 | M51 | (AX)(i) at stage 10 for all parameters mod p from the symbolic core (charts, gate on a plane, one cluster request), and h0 = 0 (`swarm/M51/MISSION.md`, corrected after `PRIOR_ART.md`); referee: Opus | Opus max, cores 8-11 | 19 Nov 07:39 | running |
 | M53 | exactness pilot over Q, one parameter: calibrate on chart B of (ii-a) along g0 = 6, then lift one complete one-parameter mod-p statement ((AX0)(ii) or (AX0_2) with h symbolic) to Q; re-scoped by `PRIOR_ART.md` (two parameters out of reach) (`swarm/M53/MISSION.md`); referee: Opus | Opus max, cores 4-7 | 19 Nov 08:19 | running |
+| M52 | (ii-a) first target for all (h0, g0 != 0) at stage 10 mod p, by a split symbolic core (nr2 promoted, charts on L; not M27's unsplit AXP2 core) (`swarm/M52/MISSION.md`, corrected after `PRIOR_ART.md`); referee: Opus | Opus max, cores 12-15 | 19 Nov 08:34 | running |
