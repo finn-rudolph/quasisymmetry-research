@@ -1,8 +1,8 @@
-Last updated 2026-11-19 00:17 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-19 00:30 by the orchestrator (Claude Opus 5.5)
 
 # Round 8: lanes
 
-Status: started 18 Nov 14:31 with M39 (the user's choice). Running: M41, M44, M43; M45 (B2, circle action) after its prior-art check. X37 refereed. Round 7's lanes have all ended (M35 last, 18 Nov
+Status: started 18 Nov 14:31 with M39 (the user's choice). Running: M41, M44, M43, M45 (the cap). X37 refereed. Round 7's lanes have all ended (M35 last, 18 Nov
 ~08:40; refereed: `swarm/M35/REVIEW.md`).
 
 ## Candidates under discussion
@@ -21,3 +21,4 @@ Status: started 18 Nov 14:31 with M39 (the user's choice). Running: M41, M44, M4
 | M41 | locate the exceptional set of (AX)(i), (ii-a): census over F_p with a positive control, cluster (`swarm/M41/MISSION.md`, revised after `PRIOR_ART.md`) | Opus max, cores 4-7 | 18 Nov 21:49 | running |
 | M44 | an exact (W)-only equilibrium with nested tori; after `PRIOR_ART.md` narrowed to L2's branch with a 1-2 h decisive test (M7's periodic solver, planar stratum, M = 12, 16, against the S3 control) (`swarm/M44/MISSION.md`) | Fable max, cores 12-15 | 19 Nov 23:57 | running |
 | M43 | generic validity of (AX)(i): exact slice at p0 first, stage 9 without infinity over p0, then O* by an expansion moving with O*(p) (`swarm/M43/MISSION.md`, revised after `PRIOR_ART.md`) | Opus max, cores 8-11 | 19 Nov 00:17 | running |
+| M45 | B2 re-targeted by its prior-art check (circle action not new): M28's G7 one-torus test with a one-hour gate (linearised one-torus system at a Solov'ev torus, modes |k| = 2, 3) (`swarm/M45/MISSION.md`) | Fable max, cores 0-3 | 19 Nov 00:30 | running |

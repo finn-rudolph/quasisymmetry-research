@@ -1,51 +1,47 @@
-Last updated 2026-11-19 00:13 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-19 00:30 by the orchestrator (Claude Opus 5.5)
 
-# M45: Boozer quasisymmetry as a circle action (round 8, long shot)
+# M45: the one-torus test (M28's G7): can a single flux torus and its first neighbourhood force symmetry? (round 8)
 
 You are lane M45 (Claude). Rules: `rules/COMMON.md`, `rules/LANE.md`. Read also `PROBLEM_STATEMENT.md`,
-`rounds/R8/STATUS.md`, `KNOWLEDGE.md` (K1, K3, K4, K9, K14, K16, K34 in particular), `PRIOR_ART.md` in this directory,
-and `reports/guide.tex` Sec. 3.3 ("The general case far from symmetry") and the open questions Q5 (general case), Q7
-(finite trigonometric degree).
+`rounds/R8/STATUS.md`, `KNOWLEDGE.md` (K1, K3, K4, K9, K14, K24, K34), and `PRIOR_ART.md` in this directory.
+
+## Why this brief (re-targeted)
+
+The first version of this brief (Boozer QS as a circle action) was judged not new by its prior-art check: the circle
+action, the averaged metric, "u Killing iff the metric does not depend on the symmetry angle" and Fourier modes in that
+angle are the project's normal form since round 1 (C6, P1, P2, C4, M28) and the published framework of Burby,
+Kallinikos, MacKay (`refs/quasisymmetry_mathematics.tex`, `refs/generalized_grad_shafranov.tex`); its first test was
+X25/X26's computation. Corrections that stand: at a regular axis the helicity M = 1, the action is free and the
+fibration a product (no exceptional fibre); for QH (orbits linking the axis) "u Killing" cannot happen on compact
+tori, so there the target is nonexistence; and circle actions exist for every equilibrium with nested tori, so any
+mechanism must use quasisymmetry (invariance of g(B, B) and g(B, u)) and must FAIL on a known non-quasisymmetric exact
+equilibrium (calibration, K24). The one global item that KNOWLEDGE K4 lists as untested is M28's G7.
 
 ## Question
 
-Everything decided so far is local (jets at a point or along a symmetry line) or near symmetry; the general case far
-from symmetry has met the same finite stage-10/11 core from every local angle (KNOWLEDGE K4). This lane tries a GLOBAL
-angle that uses the torus topology from the start.
-
-For a Boozer-quasisymmetric field with nested flux tori and integer helicity (M, N), the symmetry field u is tangent to
-the flux surfaces, commutes with B, preserves |B|, psi and the volume, and its orbits close on every surface (straight
-lines of rational direction in Boozer angles), with a period T(psi). Rescaled by a flux function, u generates a circle
-action on the solid torus that preserves B, |B|, psi and volume (check: [f(psi) u, B] = 0 since B.grad psi = 0). The
-orbits Seifert-fibre the solid torus, with the magnetic axis as a (possibly exceptional) fibre. Averaging the Euclidean
-metric over the action gives an invariant metric for which u is Killing; the question becomes whether force balance,
-quasisymmetry and FLATNESS of the Euclidean metric force all non-invariant Fourier modes (in the circle angle) of the
-metric to vanish, i.e. u Killing for the Euclidean metric, hence a continuous Euclidean symmetry.
-
-Related earlier work (read before starting; say what is new relative to it): C6 (flat metric first: adapted
-coordinates (p, s, t) with u = d_s, B = d_t; the problem as "a flat metric of a given form depending on s beyond
-relabelling"); M28 (Newton form X_tt = grad(p + B^2/2) in the field-line time; Lemma N, coupling of Fourier modes in the
-symmetry time through grad P; Theorems Q and K2: orbits of trigonometric degree <= 2 force axisymmetry; routes R1-R6 and
-why they returned to the local core); M20 (intrinsic frames; identities on closed u-orbits); M14 (on nested tori frame
-symmetries of B/|B| are multiples of u); X15, X18, X25, X26 (rigidity near symmetric data).
+M28 (`swarm/M28/NOTES.md`, G7, about l. 123-131 and its RESUME HERE item 2): on one flux torus the data are
+X(theta, t) with (E1), (E2) (quasisymmetry on a single surface is flexible); the first-order neighbourhood of the torus
+adds the compatibility condition (C2), and {(E1), (E2), (C2)} is a DETERMINED system for X(theta, t) on T^2 (profiles
+b(t), P_psi(t), constants p', c'), characteristic along B; higher psi-derivatives overdetermine it. Does this system,
+linearised at a symmetric torus, have only Killing (symmetric) solutions in each nonzero mode in theta?
 
 ## What to do
 
-1. Set up the circle-action formulation precisely: the action, its fixed points and exceptional orbits (the axis; the
-   QA case (M, N) = (1, 0) against QH), the invariant metric, the Fourier decomposition of the Euclidean metric in the
-   circle angle, and the equations that flatness, force balance and quasisymmetry impose on the modes. State which of
-   them are new relative to C6 and M28.
-2. Find the cheapest decisive first test: for example the linearised problem at an invariant (Euclidean-symmetric)
-   configuration for a single mode k != 0 (does flatness plus force balance force it to vanish, globally on the torus?),
-   or the mode coupling at degree 3 (M28's first open case, Q7) in this formulation.
-3. Aim for one of: (a) a theorem for a restricted but global class (bounded mode number, metrics close to invariant
-   ones in a norm, a special Seifert type); (b) a precise reduction of the global problem to a system for the modes with
-   its overdetermination analysed; (c) a precise reason why this route returns to the local core (for KNOWLEDGE).
-4. Proofs written out in `theorem.md`; computations exact where they decide something.
+1. The one-hour gate: linearise {(E1), (E2), (C2)} at a Solov'ev torus (X25's family, c = 2), Fourier in theta, and
+   compute the kernel for |k| = 2 and 3 by collocation in t on the torus lattice, exactly or at 30 digits. Calibrate
+   the code on the symmetric (k = 0, Killing) directions first.
+2. If the kernel lies inside the Killing fields for every k tested: state the one-torus rigidity conjecture precisely,
+   test more k and another symmetric torus, check the calibration on a known non-quasisymmetric exact equilibrium, and
+   push towards a proof (or the next-level obstruction).
+3. If there is a non-Killing kernel (the checker expects this: X25 needed the axis, a mode being fixed by its value on
+   the axis): arguments that use one torus and its first neighbourhood are dead at the linear level. Write that
+   precisely as a KNOWLEDGE entry (which system, which torus, which modes, what the kernel is) and stop.
 
 ## Deliverable and stop
 
-`swarm/M45/theorem.md`, `result.md` with evidence levels. Stop at (a), (b) or (c), or when your context is nearly used up.
+`swarm/M45/result.md` (and `theorem.md` if something is proved): the gate's outcome with evidence level and the
+reproducing script. Stop after step 3, or after step 2 when the conjecture is either proved, refuted or stated with its
+evidence, or when your context is nearly used up.
 
 ## Practical
 
