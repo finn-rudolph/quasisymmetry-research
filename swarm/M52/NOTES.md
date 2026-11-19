@@ -1,4 +1,4 @@
-Last updated 2026-11-19 11:13 by M52 (Claude Opus 5.5)
+Last updated 2026-11-19 11:46 by M52 (Claude Opus 5.5)
 
 # M52 notes: (AX)(ii-a) first target, all (h0, g0), split symbolic core
 
@@ -186,7 +186,16 @@ chart AN, afterok B; 65521; out/M52/IIA10_65521_{B,AN}; submitted 10:20). Local:
   c17's a6v-free part b17 (exact on N17 = 0): [1] in 14 s; chart AN with N17 = 0 and c17 simply dropped: [1] in 14 s
   (`runs/lANr_h1_n17z*.txt`). So on h0 = 1 the dropped-c17 chart AN has no solution on N17 = 0: it is EQUIVALENT to
   the exact system there, and a (sound, -l 2) non-unit of the line target would be genuine stage-10 jets.
-- 11:13 full chart AN on h0 = 1, one thread, -m 100, 3300 s (`runs/lANr_h1_all_t1m100.txt`).
+- 11:13 full chart AN on h0 = 1, one thread, -m 100, 3300 s (`runs/lANr_h1_all_t1m100.txt`): at 33 min in the
+  degree-11 growth phase (all pairs new, 17950 pairs) with RSS 2.52 GB: the basis fills the memory; -m does not help.
+  Left to end by itself. LOCAL LINE ATTEMPTS FOR CHART AN ARE EXHAUSTED; the cluster's job B line target decides.
+
+## Waiting
+- For IIA10 rows in rounds/R8/JOBS.md (job B 29648036: line h0 = 1 AN, then plane B; job AN 29648037 afterok).
+- If the line target is NON-UNIT: (1) rerun it with -l 2 (sound); (2) vdim, and the g0-eliminant via Singular fglm
+  (elim_sing.py, g0 last); (3) on h0 = 1 the dropped c17 is harmless (N17 = 0 sub-chart [1]), so the points are
+  genuine stage-10 jets; (4) test stage 11 there (prior/core_iia_modp.py builds the stage-11 core mod p, 245 s,
+  1.9 GB); (5) the independent engine at those points via pcross + the eliminant appended (M41 axis_line_test idea).
 
 - REDUCTION CHECK (`core_check.py`, `runs/core_check.txt`): the Q-core reduced mod p is a consequence of the raw
   conditions mod p only if no content divided out by prim() and no pivot constant is divisible by p. In all 488

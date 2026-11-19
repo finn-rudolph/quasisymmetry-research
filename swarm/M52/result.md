@@ -1,4 +1,4 @@
-Last updated 2026-11-19 10:45 by M52 (Claude Opus 5.5)
+Last updated 2026-11-19 11:45 by M52 (Claude Opus 5.5)
 
 # M52 result: (AX)(ii-a) first target for all (h0, g0), split symbolic core (DRAFT, in progress)
 
@@ -39,6 +39,10 @@ cluster request IIA10 (`cluster/README.md`). The control and the second-engine c
 - Rows c19, c20, c21, c22, c25, c26 vanish on V9 (radical membership at two points; for c22 also by M41's census code
   at all points of g0 = 6 mod 101: vdim stays 338). The informative stage-10 rows are c6 (through c12, the a5v pivot),
   c13, c14, c15, c16, c18, c23, c24; only c15 is free of a5v.
+- The a6v row c17: d(c17)/d(a6v) = -94371840 g0^4 (8h0+g0)^5 h0^7 N17 with N17 = 96h0^2 nr2 + 2h0 g0 nr2 - 4h0 s1v
+  - g0 s1v - 16nr2^2 - ... (not a unit; on h0 = 1 with ratio N17 = (g0 + 4) s1v - 2g0 + 16nr2 - 94). Dropping c17 is
+  therefore a necessary subsystem, not an equivalence. The pivots of a4v (c2) and a5v (c12) are units:
+  6144 nr2 g0^2 h0^3 (8h0+g0)^3 and -491520 nr2 g0^3 (8h0+g0)^4 h0^5.
 - Every row linear in a3v has a3v-coefficient h0 g0 (8h0+g0)^2 x a factor linear in s1v (c0 and c10 share one): there
   is no global a3v pivot; chart A is exactly the system of a3v-resultants with E0. Chart A (ratio) has no row linear in
   any unknown (a2v >= 2, s1v >= 4, nr3 >= 2), so the prior art's "split chart A again" is not available here.
@@ -63,14 +67,22 @@ All mod 65521, msolve 0.11 `-g 2 -l 44` (a `[1]` is sound at p > 2^15; a non-uni
 | AN ratio, h0 = 1, 8 rows (plane 2-robust) | -t 3 -m 300 | stopped at 699 s: degree 11, 36000 pairs, all new, 1.7 GB |
 | AN ratio, h0 = 1, all 23 rows | -t 4 -m 300 | SIGSEGV at 747 s at the cap (RSS 2.5 GB): F4 degree 14 with 476 pairs left after ~14500 drained (mostly zero reductions): close to the end |
 | AN ratio, h0 = 1, all 23 rows | -t 4 -m 150 | stopped at 12.6 min: degree 12, 5441 pairs (2.2x slower than -m 300) |
+| AN ratio, h0 = 1, all 23 rows | -t 1 -m 300 | SIGSEGV at 1546 s, RSS 2.92 GB: past degree 14, a growth phase at degree 11 (all pairs new), then ALL pairs at degrees 9-14 reduce to zero for ~15 rounds, 3605 -> 78 pairs, crash in the last degree-14 round |
+| AN ratio, h0 = 1, all 23 rows | -t 1 -m 100 | at 33 min in the same growth phase with RSS 2.52 GB: the basis, not the matrices, fills the memory |
+| AN ratio, h0 = 1, + N17 = 0 (with or without c17's a6v-free part) | -t 4 -m 300 | `[1]` in 14 s each |
 | B ratio, plane, 10 rows (V9 rows + c6, c15, c18) | -t 4 -m 300 | SIGSEGV at 1313 s, RSS 2.45 GB, F4 degree 16, 13200 pairs, mostly zero reductions |
 | B ratio, h0 = 1, all 23 rows | -t 1 | `[1]` at 65521 (16.8 s) and 65519 (17.4 s); Singular std (input written outside qslib) unit in 140 s |
 | B ratio, g0 = 6, stage-9 rows only | -t 4 -m 300 | non-unit (737 elements) in 60 s: the planted set of section 4 |
 
 Reading: (a) row subsets chosen at points are a trap on lines (dimension count, section 2); (b) the full chart is
 highly redundant (most F4 pairs reduce to zero) but its basis stays small, while lean subsets make the basis explode;
-(c) every chart AN line and the chart B plane end at the 3 GB address-space cap, the full chart AN on h0 = 1 only a
-few rounds before the end. The 5 GB that could have finished it were not available (a request for SW_MEM_GB=5 was
+(c) every chart AN line and the chart B plane end at the 3 GB address-space cap, the full chart AN on h0 = 1 in the
+F4 end-game (78 pairs left, all recent pairs reducing to zero). Heuristic reading of that end-game: a basis completing
+without 1, i.e. possibly stage-10 jets on h0 = 1 at finitely many g0 (points are `[1]`); M48 found such trace shapes
+unreliable, so this is no evidence either way; the cluster's line target decides it. (d) The a6v row c17 that the
+charts drop has a non-unit a6v-coefficient (factor N17, see section 2): a `[1]` stays sound, a non-unit could be
+spurious on N17 = 0; on h0 = 1 the sub-chart N17 = 0 is `[1]` with and without c17's a6v-free part, so there a non-unit
+of chart AN would be genuine jets. The 5 GB that could have finished it were not available (a request for SW_MEM_GB=5 was
 refused by the permission system), so the line and the plane went to the cluster.
 
 ## 4. Control (brief step 3): PASSED
