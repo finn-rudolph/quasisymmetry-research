@@ -1,9 +1,9 @@
-Last updated 2026-11-19 00:50 by M41 (Claude Opus 5.5)
+Last updated 2026-11-19 03:55 by M41 (Claude Opus 5.5)
 
 # M41 notes: exceptional set of (AX)(i), (ii-a) by census over F_p
 
-Status: CEN1 done (no hit anywhere); local (ii-a) 37-53 done (no hit), 59-61 running; (i) F_31^3 running; waiting for
-CEN2 (special lines), CEN3 (h0 = 0 over F_p-bar), CEN4 (stage-9 control on h0 = 0). Then result.md.
+Status: FINISHED 19 Nov 03:55 (result.md). E_10 has no F_p-point at any tested prime: (ii-a) all F_p^2 at 25 primes,
+special lines at 32 more; (i) all F_p^3 at 11 primes. Pending on the cluster: CEN3 (h0 = 0 over F_p-bar), CEN4.
 
 ## Plan (from MISSION.md, revised after PRIOR_ART.md)
 
@@ -127,3 +127,6 @@ CEN2 (special lines), CEN3 (h0 = 0 over F_p-bar), CEN4 (stage-9 control on h0 = 
   (27900 points): no hit (file gzipped). (i) now clean at 11 primes, (ii-a) at 24 (with 53).
 - 03:07 CEN2 OUT: (ii-a) stage 10 on h0 = 0, 16h0+g0 = 0, g0 = h0, g0 = 3h0 at all 32 primes 211-397, every point:
   no hit, no NOANS (summary rounds/R8/cluster_out/M41_CEN2_summary.txt).
+- 03:40 even chart at p = 101 (11000 s timeout): SIGSEGV at 2.7 GB after 71 min (memory flat at 2.4 GB from minute
+  46): locally not feasible either. (ii-a) F_59^2 complete (3422 points): no hit. The F_61^2 run was stopped at its
+  start (files removed). result.md written; lane stops. Pending: CEN3, CEN4 (reading in result.md Sec. 6).

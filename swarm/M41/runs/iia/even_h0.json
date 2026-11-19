@@ -1,2 +1,3 @@
 {"chart": "even h0=0", "p": 101, "L": 9, "target": "nr2", "appended": null, "seconds": 210.7, "rss_mb": 317, "status": "NOANS: killed by signal 15 (SIGTERM)"}
 {"chart": "even h0=0", "p": 101, "L": 9, "target": "nr2", "appended": null, "guards": ["u"], "seconds": 1500.2, "rss_mb": 1251, "status": "NOANS: timeout after 1500 s (killed)"}
+{"chart": "even h0=0", "p": 101, "L": 9, "target": "nr2", "appended": null, "guards": ["u"], "seconds": 4258.4, "rss_mb": 2675, "status": "NOANS: killed by signal 11 (SIGSEGV)"}

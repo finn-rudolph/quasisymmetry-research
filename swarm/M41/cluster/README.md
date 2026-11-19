@@ -147,3 +147,11 @@ h0 = 0; small) into `rounds/R8/cluster_out/M41_CEN3/` as soon as any exists, and
 step 1 (stage-9 eliminant), step 2 (stage 10 appended) or step 3 (second engine), with elapsed time and peak memory if
 the scheduler shows it. Expected: `"status": "eliminant (RUR, t separating)"` with the degree and the F_p-roots. If a
 record says "RUR: t does not separate" or NOANS, the next step changes (msolve -e with 128G).
+
+Note for CEN3 (19 Nov 03:30): the conditions are invariant up to sign under (h0, g0, s0) -> -(h0, g0, s0) with
+a_n, s_j, ni_n -> minus themselves (`swarm/M41/sign_symmetry.py`, exact). On h0 = 0 the chart u = g0^2 with odd
+unknowns = g0 * y (`swarm/M41/even_line.py`; same options as line_elim.py: --rur 1, then --append JSON --unit 1)
+halves the eliminant's degree; locally at p = 101 it held 1.3-2.4 GB for an hour where the g0 chart died at 2.8 GB
+after 8 min. If a CEN3 job is still in step 1 after 12 h, rerun step 1 in this chart:
+`python swarm/M41/even_line.py --p P --L 9 --target nr2 --export $OUT/iia.json --threads 8 --timeout 40000
+--work $TMPDIR --json $OUT/even_h0e9_nr2_pP.json` (64G).
