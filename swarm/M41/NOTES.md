@@ -1,4 +1,4 @@
-Last updated 2026-11-18 22:20 by M41 (Claude Opus 5.5)
+Last updated 2026-11-18 22:33 by M41 (Claude Opus 5.5)
 
 # M41 notes: exceptional set of (AX)(i), (ii-a) by census over F_p
 
@@ -47,3 +47,18 @@ CEN2 partly; local (ii-a) census p = 37 running; stage-9 census of (ii-a) on h0 
 - Line eliminants (ground truth) at 107: msolve -e with t last runs > 10 min and > 2.6 GB in my variables (the checker:
   6 min, 0.65 GB); rerun with the guard t != 0 (g0 != 0) saturated: running. `line_elim.py --pre 1` restricts the
   symbolic core (for s-lines of (i): (h0, g0) fixed, s0 = t).
+- 22:23 control eliminant at 107 with the guard t != 0 saturated (`line_elim.py`, now default): degree 248, factors
+  4, 4, 54, 58, 64, 64, no F_p-root (as the checker), 415 s, 1.4 GB (without the guard: > 10 min, > 2.6 GB).
+  (`runs/ctrl/line_elim.json`).
+- 22:23 (ii-a) census of ALL F_37^2 at stage 10 (1332 points, 2 x 21 min): NO HIT. deg9 at 54 sampled points: 338 at
+  32, lower (329-337) at 22: p = 37 is partly degenerate for the stage-9 cover (degree drops at ~40 % of points;
+  at 101 ~1/5). A drop at a random point does not hide a fixed algebraic E point except at finitely many primes.
+- 22:25 `confirm.py` (legs A census raw route, B qslib.engines.axis, C Singular std from flint text) on the control
+  hit (27, 20) mod 113: NOT / NOT (vdim 1) / NOT at all three legs; neighbour (27, 21): unit at all three.
+- 22:30 STAGE-9 HITS OF (ii-a) ON h0 = 0 (in-system K7 control): census of (ii-a) at stage 9 on the line h0 = 0,
+  p = 101 (running, 19 s per point): hits at g0 = 25 and 30 so far (one non-symmetric jet each, vdim 1; core and raw
+  routes agree). At stage 10 both points are unit (nr2, ni2): the stage-9 exceptional points on h0 = 0 vanish at
+  stage 10 (K7 pattern inside (ii-a)). Next: stage-9 eliminant on h0 = 0 (g0 symbolic, sub-core, `line_elim.py
+  --pre 1`), then stage 10 with that eliminant appended as an equation = E_10 on h0 = 0 over F_p-bar.
+- M40 runs a census of its condition (R) on the (ii-a) plane over F_53^2 and on the (i) plane h = 1 over F_53^2
+  (`swarm/M40/runs/census_plane*`): an independent method; compare with my stage-10 censuses at 53.

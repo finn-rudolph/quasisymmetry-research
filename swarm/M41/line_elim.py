@@ -53,8 +53,9 @@ def main(argv=None):
     ap.add_argument('--threads', type=int, default=1)
     ap.add_argument('--work', default=None)
     ap.add_argument('--json', default=None)
-    ap.add_argument('--pre', type=int, default=0, help='1: restrict the symbolic pre-elimination core of census.py '
-                    '(its guards on the line are saturated too: the eliminant then holds off their roots)')
+    ap.add_argument('--pre', type=int, default=0, help='1: start from a symbolic pre-elimination (census.py) on the '
+                    'locus where the parameters constant on the line are fixed, the others symbolic (its guards on '
+                    'the line are saturated too: the eliminant then holds off their roots)')
     a = ap.parse_args(argv)
     p = a.p
     exp, params, tdef = PARTS[a.part]
@@ -77,9 +78,11 @@ def main(argv=None):
     pre_guards = []
     if a.pre:                                          # start from the symbolic pre-elimination of census.py
         from census import Census
-        C = Census(a.part, p, a.L, export=a.export, pre=True, work=a.work, timeout=a.timeout)
-        base = C.core
-        for g in C.guards:
+        fixed = {q: bb for q, (aa, bb) in line.items() if aa == 0}     # parameters constant on the line
+        sub = [','.join('%s=%d' % kv for kv in fixed.items())] if fixed else None
+        C = Census(a.part, p, a.L, export=a.export, pre=True, work=a.work, timeout=a.timeout, subs=sub)
+        base, gpolys = (C.subcores[0][1], C.subcores[0][2]) if fixed else (C.core, C.guards)
+        for g in gpolys:
             gl = g.compose(*img, ctx=ctx2)
             if gl.is_zero():
                 raise SystemExit('the line lies in the guard locus %s of the pre-elimination: use --pre 0' % g)
