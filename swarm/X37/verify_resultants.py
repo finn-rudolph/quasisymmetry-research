@@ -1,4 +1,4 @@
-# Last updated 2026-11-18 22:15 by X37
+# Last updated 2026-11-18 22:29 by X37
 """Recompute the stage-9 elimination from its 69 integer terms in Singular."""
 import json
 import subprocess
@@ -7,6 +7,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 source = json.loads((HERE/"stage9_equations.json").read_text())
 assert source["level"]==9 and source["inverse_b"] and source["scaling"]==[1,1,0]
+assert source["names"]==["H","B","W"]
 names = ("H","Z","W")
 labels = ("T[2,3,0]","T[0,2,3]","T[2,1,2]","T[2,0,3]")
 assert set(source["equations"]) == set(labels)
@@ -14,6 +15,7 @@ polys = []
 for label in labels:
     terms = []
     for mon, text in source["equations"][label]:
+        assert len(mon)==3 and all(isinstance(e,int) and e>=0 for e in mon)
         coef = int(text)
         factors = [str(abs(coef))] + [n+"^"+str(e) for e,n in zip(mon,names) if e]
         terms.append(("-" if coef<0 else "+")+"*".join(factors))

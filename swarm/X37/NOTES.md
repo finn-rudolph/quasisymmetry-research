@@ -1,4 +1,4 @@
-Last updated 2026-11-18 22:26 by X37
+Last updated 2026-11-18 22:29 by X37
 
 # X37 work log
 
@@ -21,3 +21,4 @@ Active. Stage-10 (AX)(ii-a), s0 = 0, k0 = 1, nr2 != 0. M41 had no bulletin entry
 - First primary-target completion: g=-8h !=0, s0=0, nr2 chart at STAGE 11 returns [1] at 65521 in 124.587 s, 1,491 MiB. This excludes stage-11 jets on the line. Stage-10 and stage-11 results have different logical strengths, so the 172 GB stage-10 cluster result is context, not a same-ideal speedup. Test a second prime and stage 11 on the h!=0 chart of g=6 (the latter was tested only at stage 10). The unrestricted g=6 stage-11 run keeps two more variables and did not answer. Matched-guard stage-10 X37 chart: d10/1,353 MiB, versus d13/1,210 MiB for M27.
 - The independent Singular checker reproduced the three exact resultants' degrees and both gcd degrees from the archived 69-term equations (3,539 bytes). With a deliberately planted (1,1,1) root its final gcd has degree 1. M27 independently confirmed the native stage-9 diagonal under the same two hypotheses at both primes. Final proof and reproduction: conditional_proof.md; followup.sh certificate.
 - At g=6 the combined stage-11 h*nr2 != 0 chart did not finish in 180 s, but its final two completed batches produced 0 new elements from 2,000 and 1,158 selected pairs; the pending list fell from 3,510 to 352, peak 548 MiB. This is a convergence signal beyond the raw selected degree, so give this specific input one 720 s probe after the matched controls. The diagonal dilation chart reduced input degree 26 to 25, still timed out at 180 s, d9/1,217 MiB. M40 independently found no stage-10 extension on the g=6, nr2=0 chart away from its four guards at 32003; the X37 first-target runs concern nr2!=0.
+- The second prime 32009 confirms the stage-11 diagonal first target: [1] in 147.27 s, 1,491 MiB, versus 124.59 s, 1,491 MiB at 65521. Two-prime CLAIM on all h0 != 0 of the diagonal, at stage 11 only. The genuine stage-10 diagonal raw equations and the new Q stage-9 conditional result are distinct statements.
