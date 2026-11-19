@@ -11,3 +11,7 @@
 {"s": 11, "p": 101, "hrange": [1, 100], "unit": 100, "hits": [], "noans": [], "seconds": 35.2}
 {"s": 12, "p": 101, "hrange": [1, 100], "unit": 100, "hits": [], "noans": [], "seconds": 44.8}
 {"s": 13, "p": 101, "hrange": [1, 100], "unit": 100, "hits": [], "noans": [], "seconds": 45.6}
+{"s": 14, "p": 101, "hrange": [1, 100], "unit": 100, "hits": [], "noans": [], "seconds": 51.4}
+{"s": 15, "p": 101, "hrange": [1, 100], "unit": 100, "hits": [], "noans": [], "seconds": 52.0}
+{"s": 16, "p": 101, "hrange": [1, 100], "unit": 100, "hits": [], "noans": [], "seconds": 58.4}
+{"s": 17, "p": 101, "hrange": [1, 100], "unit": 100, "hits": [], "noans": [], "seconds": 56.0}

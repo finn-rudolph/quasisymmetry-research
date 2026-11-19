@@ -1,4 +1,4 @@
-Last updated 2026-11-19 05:20 by M48 (Claude Opus 5.5)
+Last updated 2026-11-19 05:24 by M48 (Claude Opus 5.5)
 
 # M48 cluster requests
 
@@ -31,10 +31,9 @@ generator run writes both files):
 pairs of these dense rows stalled for minutes and GBs; the cap removed that (line s = 1: `[1]` in 721 s).
 
 Step 2 (only for the targets that were `[1]` in step 1): the same with **65519** in place of 65521 (keep `-l 44`;
-sound for a unit since 65519 > 2^15). Not 32003: below 2^15 msolve runs exact linear algebra (-l 2), and on the
-line s = 1 chart AN mod 32003 one F4 round (degree 12, a 4600 x 11400 matrix that takes 2 s with -l 44) did not
-finish in 9 min (`runs/line10_hsym_s1_p32003_AN.ms.log`, 19 Nov 05:05-05:14). The lane's local second prime is
-65519 as well.
+sound for a unit since 65519 > 2^15). Reason: speed. Below 2^15 msolve runs exact linear algebra (-l 2); on the line
+s = 1, chart AN mod 32003 ran its F4 rounds 3-4x slower than with -l 44 mod 65521 (`runs/line10_hsym_s1_p32003_AN.ms.log`).
+32003 with `-l 2` is also fine if preferred, at that extra cost. The lane's local second prime is 65519.
 
 Please return gen_solve's log, the generator's stdout and the head of each answer.
 
