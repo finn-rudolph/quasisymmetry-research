@@ -42,7 +42,8 @@ in h, s, g1 does not change its zero set on U.
 `j48.eliminate` applies Lemma 2 repeatedly, unknowns from the top level down (M43's order); the result is the
 **core**. Pivots of the symbolic stage-10 core mod 65521 (`runs/core10_sym_p65521.json`): constants times s, h, s g1,
 h s g1 (k8v0, k8v6, k7v0, k7v1, k7v2, k7v5, k6v0, k6v1, k6v2, k6v5, k5v0, k5v1, k5v2, k5v4, k4v0, k4v1, k4v2, k3v0);
-removed contents are monomials in h, s, g1. Hence V(core) on U = projection of V(R) on U, **bijectively**. The core:
+removed contents are monomials in h, s, g1. Hence V(core) ∩ U is the image of V(R') ∩ U under forgetting the
+eliminated unknowns, and this map is a **bijection** (each eliminated unknown is a function of the rest on U). The core:
 17 equations in k3v1, k3v3, k4v4 (and h, s, g1), degrees 13-37. The same holds on the lines s = c (pivots: constants
 times monomials in h, g1) and on h = 0 (constants times monomials in s, g1; there the core has 57 equations in 11
 unknowns).
@@ -52,7 +53,8 @@ unknowns).
     Q = h^2 s^2 + h s^3 + (2/3) k3v3 h^2 + k3v3 h s + (2/3) k3v3 s^2 + k3v3^2 + s g1/48 - k3v3/24     (mod p).
 
 Then V(core) ∩ U = [V(core) ∩ U ∩ {Q != 0}] ∪ [V(core - E0 + r0 + Q) ∩ U] (chart AN and chart B).
-*Proof.* On Q = 0, E0 = r0. []
+*Proof.* On Q = 0, E0 = r0. [] On a line s = c the same holds with the line core (its E0 has the coefficient
+c' g1 h^3 Q(s = c)); on h = 0 no chart is needed.
 
 **Lemma 4 (Rabinowitsch, subsets).** V(F) ∩ {G != 0} is empty over the algebraic closure iff 1 in (F, z G - 1). If
 F' is a subset of F and 1 in (F', zG - 1), then 1 in (F, zG - 1).
@@ -61,7 +63,7 @@ F' is a subset of F and 1 in (F', zG - 1), then 1 in (F, zG - 1).
 equation f (degree d in g1) by (s/48)^d f(g1 = -48 Q0 / s) and the guard g1 != 0 by Q0 != 0 gives a system whose zero
 set on {h s Q0 != 0} is in bijection with chart B on U (`chartB_sub.py`). *Proof.* As Lemma 2. []
 
-**Symmetry (exact mod 65521, `symtest.py`).** The symbolic stage-10 core is invariant under
+**Symmetry (exact mod 65521 and mod 65519, `symtest.py`).** The symbolic stage-10 core is invariant under
 (h, s, g1, k3v1) -> -(h, s, g1, k3v1) (k3v3, k4v4 fixed): each transformed equation is a scalar multiple of a core
 equation, for all 17. So exceptional parameters come in pairs +-(h, s, g1), and a census needs s in 1..(p-1)/2 only.
 No scaling symmetry exists (the exponent differences have full rank: `whom.py`), so no parameter can be normalised.
@@ -82,7 +84,7 @@ degree <= 20 suffices, Lemma 4):
 | s = 1 | 65521 | `[1]` 12 s, 94 MB | `[1]` 721 s, 1984 MB |
 | s = 2 | 65521 | `[1]` 15 s | `[1]` 885 s, 1984 MB |
 | s = 1 | 65519 | `[1]` 14 s | `[1]` 1288 s (loaded machine), 1984 MB |
-| s = 2 | 65519 | `[1]` 15 s | S2_65519_AN |
+| s = 2 | 65519 | `[1]` 15 s | `[1]` 703 s, 1984 MB |
 
 Files: `runs/line10_s1_p65521*`, `runs/l10s1_AN_d20_m300.txt`, `runs/line10_hsym_s{1,2}_p{65521,65519}.{build,B,AN}.txt`
 (F4 traces `.ms.log`). Chart B also mod 32003 on s = 1: `[1]` (15 s).
@@ -94,7 +96,8 @@ Evidence: core with h = 0 (Lemmas 1-2 with pivots constants x monomials in s, g1
 
 **Second engine and solver (K40).** Model A (M35's `pcross`, `ax0_adapted48.py`; its own writer; inputs lint clean),
 stage 10, solved by msolve and by Singular `std` (`solvefile.py`, Singular text by `ms2sing.py`):
-(h, s) = (2, 1) mod 65521 (on the line s = 1): unit / unit; (0, 1) mod 65521 (on h = 0): unit / unit; (91, 1) mod 101:
+(h, s) = (2, 1) mod 65521 (on the line s = 1): unit / unit; (3, 2) mod 65521 (on s = 2): unit / unit; (0, 1) mod
+65521 (on h = 0): unit / unit; (91, 1) mod 101:
 unit / unit, where stage 9 gives vdim 1 in both solvers (the stage-9 exceptional point; the leg detects non-units).
 Singular on model J's chart B of the line s = 1 (degree <= 20): unit (125 s). Singular on chart AN of that line and on
 the whole h = 0 core: no answer in 1200 s.

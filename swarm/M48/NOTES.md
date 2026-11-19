@@ -1,12 +1,12 @@
-Last updated 2026-11-19 05:52 by M48 (Claude Opus 5.5, continuing after the Fable agent hit a usage limit)
+Last updated 2026-11-19 06:21 by M48 (Claude Opus 5.5, continuing after the Fable agent hit a usage limit)
 
 # M48 NOTES: (AX0)(i) at stage 10 for all (h, s, g_1)
 
-**Status (04:58): Gate A passed (orchestrator).** Core built with (h, s, g1) symbolic at stages 9 and 10 (seconds).
-**Line s = 1 DECIDED at 65521: chart Q = 0 `[1]` (12 s; Singular 125 s) and chart Q != 0 `[1]` (721 s, 2 GB).**
-**Lines s = 1 and s = 2 DECIDED at 65521 and 65519 (both charts `[1]`).** **Guard locus h = 0 (s, g1 symbolic)
-DECIDED at 65521 AND 65519: native `[1]` in 119 s / 163 s.** Second prime switched to 65519 (speed: -l 44 is 3-4x faster than -l 2). Cluster C10SYM
-submitted 05:07 (65521, jobs 29629335 B, 29629338 AN). Census fallback running.
+**Status (05:53):** Gate A passed. Core with (h, s, g1) symbolic built at stages 9 and 10 (seconds).
+**Lines s = 1 and s = 2 DECIDED at 65521 and 65519** (charts Q = 0 and Q != 0 both `[1]`). **Guard locus h = 0
+((s, g1) symbolic) DECIDED at 65521 and 65519** (native `[1]`, 2-3 min). K40 legs pass (model A + Singular on slices).
+All (h, s, g1): cluster C10SYM at 65521 running (jobs 29629335 B, 29629338 AN). Census at p = 101 complete (no hit),
+more primes running. Second prime is 65519 (speed: -l 44 is 3-4x faster than -l 2 at 32003).
 
 ## Files
 - `j48.py`: library. `build_raw(L, h, s, p)` = model J (X29 exporter, ParModel copied from `swarm/M34/ax0_par.py`) with
@@ -17,6 +17,11 @@ submitted 05:07 (65521, jobs 29629335 B, 29629338 AN). Census fallback running.
   summary) and `runs/<tag>.json` (pivots, guards, degrees, terms).
 - `solve.py`: specialises a stored core (`--set h=91,s=1`), writes the msolve input with `qslib.msolve.write_input`
   (guard = product of the remaining parameters, one Rabinowitsch variable) and runs `run_msolve`.
+
+- (Opus) `symtest.py <core> [n]`: sign symmetries of a core; `whom.py <core>`: scaling (weight) symmetries;
+  `solvefile.py <file.ms> [msolve|singular|both]`: lint + msolve + Singular std on an input written by other code (K40);
+  `chartB_sub.py`: chart Q = 0 with g1 eliminated through Q = 0 (Lemma 5 of `theorem.md`); `census10.sh`: plane census
+  driver (half planes by the symmetry); `cluster/gen10.sh`: generator of the cluster request C10SYM.
 
 ## Done
 - 03:52 positive control on the slice, p = 101, (h, s) = (91, 1): stage 9 core -> msolve: NOT unit, vdim 1, g1 = 63 = -1/8
@@ -140,8 +145,15 @@ submitted 05:07 (65521, jobs 29629335 B, 29629338 AN). Census fallback running.
 - 05:52 symbolic chart B with g1 eliminated (`chartB_sub.py --core core10_sym_p65521`, 3 GB, 4 threads, cap 1750 s)
   started -> `runs/c10_Bsub_p65521.txt`. (A 5 GB variant was refused by the permission system; the lane's limit is 3 GB.)
 
+- 06:21 symbolic chart B with g1 eliminated (`chartB_sub.py --core core10_sym_p65521`, (h, s) symbolic, 6 variables,
+  -l 44 -m 300, 4 threads): NO ANSWER in 1750 s (timeout), 1358 MB; F4 at degree 16 (matrices 26405 x 57445, rounds
+  of 30-48 s, about 2000 pairs left) (`runs/c10_Bsub_p65521.txt`, `.ms.log`). Locally out of reach like the appended form.
+- 05:55 K40 on the line s = 2: model A at (h, s) = (3, 2) mod 65521: msolve unit (24 s), Singular unit (12 s)
+  (`runs/adA_L10_s2_build.txt`).
+- census p = 103 complete: all 5202 points (s <= 51) unit, no hit (`runs/plane_core10_sym_p103.txt`).
+
 ## Running
-- symbolic chart B with g1 eliminated, 65521 (`runs/c10_Bsub_p65521.txt`); model A slice (3, 2) mod 65521.
+- 06:22 line h = 1 ((s, g1) symbolic) at 65521: `line.sh 1 sym 65521` -> `runs/line10_h1_ssym_p65521.*`.
 - symbolic core mod 65519 (`core10_sym_p65519`) for chartB_sub at the second prime.
 - `census10.sh "101 103 107 109 113" 10 2`: stage-10 half planes -> `runs/plane_core10_sym_p*.txt` (p = 101: 27 of 50 rows,
   2700 points, all unit at 05:24).
@@ -150,7 +162,8 @@ submitted 05:07 (65521, jobs 29629335 B, 29629338 AN). Census fallback running.
 ## Dead ends (scope: local, 3 GB, 4 cores; time caps as stated)
 - Chart A (k3v1 substituted on Q != 0) on the line s = 1: dense, degrees 23-51, no answer in 900 s / 2.2 GB. Chart AN
   (the core as it is, Q in the guard) is the working form.
-- Symbolic chart B (Q appended, 7 variables) without -l 44/-m: F4 degree 18 after 3.5 min, 636 MB, stopped.
+- Symbolic chart B (Q appended, 7 variables) without -l 44/-m: F4 degree 18 after 3.5 min, 636 MB, stopped. With g1
+  eliminated (6 variables, -l 44 -m 300): degree 16, no answer in 1750 s / 1.4 GB.
 - Singular std (one thread) on chart AN of the line s = 1 and on the whole h = 0 core: no answer in 1200 s.
 - Blow-up of the g1 = 0 family (`blow.py`) + native with guard h only on the line s = 1: no answer in 300 s.
 - Rescaling by powers of h (`rescale.py`): max degree 32 -> 28 only.

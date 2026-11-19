@@ -1,0 +1,8 @@
+{"level": 3, "last": false, "new": 0, "equations": 0, "substitutions": 0, "terms": 0, "seconds": 0.0, "rss": 59}
+{"level": 4, "last": false, "new": 0, "equations": 0, "substitutions": 0, "terms": 0, "seconds": 0.0, "rss": 59}
+g_1 = 8*s*k3v3 + 4*s + 65509*k3v0 + 4*k3v2 + 65513*k3v3 + 65517
+g1 promoted: 1 constant substitutions
+{"level": 5, "last": false, "new": 3, "equations": 0, "substitutions": 2, "terms": 0, "seconds": 0.0, "rss": 59}
+{"level": 6, "last": false, "new": 3, "equations": 2, "substitutions": 1, "terms": 56, "seconds": 0.0, "rss": 59}
+{"level": 7, "last": false, "new": 10, "equations": 9, "substitutions": 3, "terms": 609, "seconds": 0.3, "rss": 61}
+{"level": 8, "last": false, "new": 14, "equations": 20, "substitutions": 3, "terms": 2576, "seconds": 0.9, "rss": 67}
