@@ -1,0 +1,42 @@
+M41 CEN4: (ii-a) STAGE 9 on h0 = 0 at the 16 primes 211-283 (in-system positive control for CEN2)
+iia_h0_p211_L9: 210 points, routes {'sub0': 210}, HITS 4, NOANS 0, errors 0, deg9 {'unit': 5}, 14.55 s/point
+    {"pt":[0,86],"r":"sub0","nv":13,"np":27,"res":{"nr2":"NOT","ni2":"NOT"},"info":{"nr2":"14 LMs, vdim 1, 5.45s","ni2":"14 LMs, vdim 1, 7.50s"},"raw":{"nr2":"NOT","ni2":"NOT"},"t":80.52}
+    {"pt":[0,98],"r":"sub0","nv":13,"np":27,"res":{"nr2":"NOT","ni2":"NOT"},"info":{"nr2":"14 LMs, vdim 1, 5.43s","ni2":"14 LMs, vdim 1, 7.48s"},"raw":{"nr2":"NOT","ni2":"NOT"},"t":26.08}
+    {"pt":[0,113],"r":"sub0","nv":13,"np":27,"res":{"nr2":"NOT","ni2":"NOT"},"info":{"nr2":"14 LMs, vdim 1, 5.41s","ni2":"14 LMs, vdim 1, 7.47s"},"raw":{"nr2":"NOT","ni2":"NOT"},"t":26.04}
+    {"pt":[0,125],"r":"sub0","nv":13,"np":27,"res":{"nr2":"NOT","ni2":"NOT"},"info":{"nr2":"14 LMs, vdim 1, 5.42s","ni2":"14 LMs, vdim 1, 7.48s"},"raw":{"nr2":"NOT","ni2":"NOT"},"t":80.23}
+iia_h0_p223_L9: 222 points, routes {'sub0': 222}, HITS 0, NOANS 0, errors 0, deg9 {'unit': 5}, 13.24 s/point
+iia_h0_p227_L9: 226 points, routes {'sub0': 226}, HITS 0, NOANS 0, errors 0, deg9 {'unit': 5}, 13.26 s/point
+iia_h0_p229_L9: 228 points, routes {'sub0': 228}, HITS 6, NOANS 0, errors 0, deg9 {'unit': 5}, 13.56 s/point
+    {"pt":[0,13],"r":"sub0","nv":13,"np":27,"res":{"nr2":"NOT","ni2":"NOT"},"info":{"nr2":"14 LMs, vdim 1, 5.48s","ni2":"14 LMs, vdim 1, 7.57s"},"raw":{"nr2":"NOT","ni2":"NOT"},"t":26.53}
+    {"pt":[0,46],"r":"sub0","nv":13,"np":27,"res":{"nr2":"NOT","ni2":"NOT"},"info":{"nr2":"14 LMs, vdim 1, 5.41s","ni2":"14 LMs, vdim 1, 7.49s"},"raw":{"nr2":"NOT","ni2":"NOT"},"t":26.07}
+    {"pt":[0,65],"r":"sub0","nv":13,"np":27,"res":{"nr2":"NOT","ni2":"NOT"},"info":{"nr2":"14 LMs, vdim 1, 5.43s","ni2":"14 LMs, vdim 1, 7.49s"},"raw":{"nr2":"NOT","ni2":"NOT"},"t":26.1}
+    {"pt":[0,164],"r":"sub0","nv":13,"np":27,"res":{"nr2":"NOT","ni2":"NOT"},"info":{"nr2":"14 LMs, vdim 1, 5.42s","ni2":"14 LMs, vdim 1, 7.50s"},"raw":{"nr2":"NOT","ni2":"NOT"},"t":26.09}
+    {"pt":[0,183],"r":"sub0","nv":13,"np":27,"res":{"nr2":"NOT","ni2":"NOT"},"info":{"nr2":"14 LMs, vdim 1, 5.42s","ni2":"14 LMs, vdim 1, 7.48s"},"raw":{"nr2":"NOT","ni2":"NOT"},"t":26.05}
+    {"pt":[0,216],"r":"sub0","nv":13,"np":27,"res":{"nr2":"NOT","ni2":"NOT"},"info":{"nr2":"14 LMs, vdim 1, 5.42s","ni2":"14 LMs, vdim 1, 7.48s"},"raw":{"nr2":"NOT","ni2":"NOT"},"t":26.06}
+iia_h0_p233_L9: 232 points, routes {'sub0': 232}, HITS 0, NOANS 0, errors 0, deg9 {'unit': 5}, 13.60 s/point
+iia_h0_p239_L9: 238 points, routes {'sub0': 238}, HITS 4, NOANS 0, errors 0, deg9 {'unit': 5}, 13.83 s/point
+    {"pt":[0,56],"r":"sub0","nv":13,"np":27,"res":{"nr2":"NOT","ni2":"NOT"},"info":{"nr2":"14 LMs, vdim 1, 5.54s","ni2":"14 LMs, vdim 1, 7.69s"},"raw":{"nr2":"NOT","ni2":"NOT"},"t":28.0}
+    {"pt":[0,89],"r":"sub0","nv":13,"np":27,"res":{"nr2":"NOT","ni2":"NOT"},"info":{"nr2":"14 LMs, vdim 1, 5.62s","ni2":"14 LMs, vdim 1, 7.65s"},"raw":{"nr2":"NOT","ni2":"NOT"},"t":26.86}
+    {"pt":[0,150],"r":"sub0","nv":13,"np":27,"res":{"nr2":"NOT","ni2":"NOT"},"info":{"nr2":"14 LMs, vdim 1, 5.73s","ni2":"14 LMs, vdim 1, 7.96s"},"raw":{"nr2":"NOT","ni2":"NOT"},"t":27.42}
+    {"pt":[0,183],"r":"sub0","nv":13,"np":27,"res":{"nr2":"NOT","ni2":"NOT"},"info":{"nr2":"14 LMs, vdim 1, 5.63s","ni2":"14 LMs, vdim 1, 7.77s"},"raw":{"nr2":"NOT","ni2":"NOT"},"t":27.04}
+iia_h0_p241_L9: 240 points, routes {'sub0': 240}, HITS 2, NOANS 0, errors 0, deg9 {'unit': 5}, 13.68 s/point
+    {"pt":[0,6],"r":"sub0","nv":13,"np":27,"res":{"nr2":"NOT","ni2":"NOT"},"info":{"nr2":"14 LMs, vdim 1, 5.61s","ni2":"14 LMs, vdim 1, 7.77s"},"raw":{"nr2":"NOT","ni2":"NOT"},"t":27.4}
+    {"pt":[0,235],"r":"sub0","nv":13,"np":27,"res":{"nr2":"NOT","ni2":"NOT"},"info":{"nr2":"14 LMs, vdim 1, 5.57s","ni2":"14 LMs, vdim 1, 7.67s"},"raw":{"nr2":"NOT","ni2":"NOT"},"t":26.75}
+iia_h0_p251_L9: 250 points, routes {'sub0': 250}, HITS 4, NOANS 0, errors 0, deg9 {'unit': 5}, 13.62 s/point
+    {"pt":[0,86],"r":"sub0","nv":13,"np":27,"res":{"nr2":"NOT","ni2":"NOT"},"info":{"nr2":"14 LMs, vdim 1, 5.50s","ni2":"14 LMs, vdim 1, 7.56s"},"raw":{"nr2":"NOT","ni2":"NOT"},"t":26.61}
+    {"pt":[0,107],"r":"sub0","nv":13,"np":27,"res":{"nr2":"NOT","ni2":"NOT"},"info":{"nr2":"14 LMs, vdim 1, 5.48s","ni2":"14 LMs, vdim 1, 7.55s"},"raw":{"nr2":"NOT","ni2":"NOT"},"t":26.34}
+    {"pt":[0,144],"r":"sub0","nv":13,"np":27,"res":{"nr2":"NOT","ni2":"NOT"},"info":{"nr2":"14 LMs, vdim 1, 5.47s","ni2":"14 LMs, vdim 1, 7.55s"},"raw":{"nr2":"NOT","ni2":"NOT"},"t":26.28}
+    {"pt":[0,165],"r":"sub0","nv":13,"np":27,"res":{"nr2":"NOT","ni2":"NOT"},"info":{"nr2":"14 LMs, vdim 1, 5.47s","ni2":"14 LMs, vdim 1, 7.75s"},"raw":{"nr2":"NOT","ni2":"NOT"},"t":26.67}
+iia_h0_p257_L9: 256 points, routes {'sub0': 256}, HITS 0, NOANS 0, errors 0, deg9 {'unit': 6}, 13.66 s/point
+iia_h0_p263_L9: 262 points, routes {'sub0': 262}, HITS 2, NOANS 0, errors 0, deg9 {'unit': 6}, 13.82 s/point
+    {"pt":[0,31],"r":"sub0","nv":13,"np":27,"res":{"nr2":"NOT","ni2":"NOT"},"info":{"nr2":"14 LMs, vdim 1, 5.63s","ni2":"14 LMs, vdim 1, 7.71s"},"raw":{"nr2":"NOT","ni2":"NOT"},"t":27.13}
+    {"pt":[0,232],"r":"sub0","nv":13,"np":27,"res":{"nr2":"NOT","ni2":"NOT"},"info":{"nr2":"14 LMs, vdim 1, 5.66s","ni2":"14 LMs, vdim 1, 7.78s"},"raw":{"nr2":"NOT","ni2":"NOT"},"t":27.2}
+iia_h0_p269_L9: 268 points, routes {'sub0': 268}, HITS 0, NOANS 0, errors 0, deg9 {'unit': 6}, 13.66 s/point
+iia_h0_p271_L9: 270 points, routes {'sub0': 270}, HITS 0, NOANS 0, errors 0, deg9 {'unit': 6}, 13.21 s/point
+iia_h0_p277_L9: 276 points, routes {'sub0': 276}, HITS 0, NOANS 0, errors 0, deg9 {'unit': 6}, 13.75 s/point
+iia_h0_p281_L9: 280 points, routes {'sub0': 280}, HITS 2, NOANS 0, errors 0, deg9 {'unit': 6}, 13.83 s/point
+    {"pt":[0,10],"r":"sub0","nv":13,"np":27,"res":{"nr2":"NOT","ni2":"NOT"},"info":{"nr2":"14 LMs, vdim 1, 5.62s","ni2":"14 LMs, vdim 1, 7.74s"},"raw":{"nr2":"NOT","ni2":"NOT"},"t":27.14}
+    {"pt":[0,271],"r":"sub0","nv":13,"np":27,"res":{"nr2":"NOT","ni2":"NOT"},"info":{"nr2":"14 LMs, vdim 1, 5.65s","ni2":"14 LMs, vdim 1, 7.82s"},"raw":{"nr2":"NOT","ni2":"NOT"},"t":27.16}
+iia_h0_p283_L9: 282 points, routes {'sub0': 282}, HITS 2, NOANS 0, errors 0, deg9 {'unit': 6}, 13.74 s/point
+    {"pt":[0,109],"r":"sub0","nv":13,"np":27,"res":{"nr2":"NOT","ni2":"NOT"},"info":{"nr2":"14 LMs, vdim 1, 5.63s","ni2":"14 LMs, vdim 1, 7.83s"},"raw":{"nr2":"NOT","ni2":"NOT"},"t":27.41}
+    {"pt":[0,174],"r":"sub0","nv":13,"np":27,"res":{"nr2":"NOT","ni2":"NOT"},"info":{"nr2":"14 LMs, vdim 1, 5.63s","ni2":"14 LMs, vdim 1, 7.72s"},"raw":{"nr2":"NOT","ni2":"NOT"},"t":26.96}

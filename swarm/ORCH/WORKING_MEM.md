@@ -26,9 +26,9 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`. Files: `INDEX.md`. Current round: `r
 
 ## Running or queued cluster jobs (outcomes: `rounds/R1-R7/JOBS.md`, then `rounds/R8/JOBS.md`)
 
-- (AX): M27 AXP2 65521 timed out (no answer); AXh0 65521 (29399636) still running. X37 AX11R (29607521, 24 h; if
-  unit at 65521 submit 32009 via `bash swarm/X37/cluster/run.sh 32009`). M41 CEN3 (29605707-10), CEN4 (29605712-14),
-  sentinels 29605711 / 29605716. CEN1, CEN2, CEN5 done (no hits). M43 CORE10 done.
+- (AX): M27 AXP2 and AXh0 65521 timed out (no answer). X37 AX11R (29607521, 24 h; if
+  unit at 65521 submit 32009 via `bash swarm/X37/cluster/run.sh 32009`). M41 CEN3 (29605707-10, sentinel 29605711). CEN1, CEN2, CEN5
+  done (no hits), CEN4 done (control seen at stage 9). M43 CORE10 done.
 - M31 LDvD2 (29623469, 24 h; first try 29596214 timed out at 6 h): verify of lift D and gcd with D_B; `GCD_IS_H0_POWER` closes (AX)(ii-b) on 16 h0 + g0 = 0 over
   Q (still a reduction certificate missing, referee M31).
 - M37: TS9e (29443285), TS10e 65521 (29443282) running; TS10h, TS10e 32003, BS10 (29443283-84, 86) pending.
@@ -43,7 +43,7 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`. Files: `INDEX.md`. Current round: `r
   to it. Keep the 4-lane cap.
 
 0. When the last round-7 jobs have ended (M26 S0, M27 AXP2/AXh0 65521, M37 TS*), delete their drivers
-   `swarm/ORCH/cluster/{m26_s0_job.sh,m27_axp_job2.sh,axguard_job2.sh,m37_ts_job.sh}` and the list in `rules/CLUSTER.md`.
+   `swarm/ORCH/cluster/{m26_s0_job.sh,m37_ts_job.sh}` (m27_axp_job2.sh, axguard_job2.sh deleted 19 Nov) and the list in `rules/CLUSTER.md`.
 
 1. Cluster: read the watcher's last output (fired ~08:35, unread), sweep, log in `rounds/R8/JOBS.md`; (AX) 24 h limits
    ended ~11:15 (48 h replacements queued); then the jobs above.
