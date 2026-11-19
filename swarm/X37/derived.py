@@ -1,0 +1,44 @@
+# Last updated 2026-11-18 21:32 by X37
+"""Construct matched controls from an existing strictly parsed input."""
+import argparse
+import json
+from pathlib import Path
+
+from flint import nmod_mpoly_ctx, Ordering
+from qslib.msolve import parse_input, write_input
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("input", type=Path)
+parser.add_argument("output", type=Path)
+parser.add_argument("kind", choices=["append","ni2","drop","sat"])
+args = parser.parse_args()
+source = parse_input(args.input.read_text())
+assert source.report.ok, source.report.summary()
+p = source.char
+ctx = nmod_mpoly_ctx.get(source.variables, p, Ordering.degrevlex)
+gens = dict(zip(source.variables, ctx.gens()))
+rows = [ctx.from_dict(f) for f in source.polys]
+if args.kind in ("append", "ni2"):
+    assert args.input.name.startswith("diag_m27") and args.input.stem.endswith("_base")
+    if args.kind == "append":
+        assert p in (65521, 32009)  # previous two radical targets on this line, JOBS.md
+        rows += [gens["nr2"], gens["nr3"]]
+    info = write_input(args.output, rows, p, source.variables, target=gens["ni2"], target_name="tt", aux_last=True)
+else:
+    assert args.input.name.startswith("g6_") and "tt" in gens
+    target = rows.pop()
+    tt = gens["tt"]
+    if args.kind == "drop":
+        i = source.variables.index("tt")
+        assert target.degrees()[i] == 1 and target.subs({"tt": 0}).is_constant()
+        h = gens["h0"]
+        # Reuse the existing inverse variable. Keep the original constant.
+        combined = target.derivative(i) * (6-h) * (6-3*h) * tt + target.subs({"tt": 0})
+        info = write_input(args.output, rows+[combined], p, source.variables)
+    else:
+        i = source.variables.index("tt")
+        assert target.degrees()[i] == 1 and target.subs({"tt": 0}).is_constant()
+        info = write_input(args.output, rows+[target.derivative(i)], p, source.variables)
+summary = dict(variables=info.variables, polynomial_count=info.n_polys, sha256=info.sha256, bytes=info.nbytes)
+Path(str(args.output) + ".meta.json").write_text(json.dumps(summary, indent=1) + "\n")
+print(json.dumps(summary))

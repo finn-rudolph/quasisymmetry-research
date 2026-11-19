@@ -1,0 +1,9 @@
+{"input": "diag_chart.ms", "timeout": 180, "seconds": 180.094, "peak_kib": 1507144, "returncode": -9, "status": "no answer", "reason": "timeout after 180 s (killed)", "variables": [], "address_space_bytes": [3221225472, 3221225472]}
+Last solver lines:  14     402     449   73635 x 92981       1.72%       47 new     355 zero        12.17 | 35.40        
+ 14      78     315   63917 x 84644       2.11%        8 new      70 zero         6.34 | 12.50        
+ 15     260     282  118374 x 140853      1.08%       31 new     229 zero        15.05 | 39.07        
+ 15      17     203   88289 x 111377      1.57%        2 new      15 zero         6.12 | 7.93         
+ 16     186     198  170831 x 196383      0.74%       26 new     160 zero        19.42 | 46.35        
+ 16      76     157  180449 x 207476      0.76%       11 new      65 zero        16.31 | 30.25        
+ 17     135     147  212776 x 241452      0.62%       15 new     120 zero        21.65 | 49.30        
+ 17       7      87
