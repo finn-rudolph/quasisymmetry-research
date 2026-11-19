@@ -1,10 +1,11 @@
-Last updated 2026-11-19 09:06 by M53 (Claude Opus 5.5)
+Last updated 2026-11-19 09:16 by M53 (Claude Opus 5.5)
 
 # M53 NOTES: one-parameter exactness pilot over Q
 
-**Status (09:06):** STEP 1 DONE: Theorem 1 (theorem.md): (ii-a) second target on g0 = 6, all h0, EXACT over Q
-(two pivot orders, gcd(D_1, D_2) = h0^4, flint + Singular verifiers, faults caught; `calib_g6.sh` reproduces in 2 min).
-STEP 2 in progress: (AX0_2)(ii) (double zero, h symbolic, stage 10): six coordinates to certify, series route.
+**Status (09:16):** STEP 1 DONE (Theorem 1, theorem.md). STEP 2 nearly done: (AX0_2)(ii) by a CHAIN of six
+one-parameter certificates over Q(h) (k4v4 -> k3v3 -> k4v2 -> k3v1 -> k5v1 -> k6v2, each later system with the
+proven coordinates set to 0). Links k3v3..k6v2 DONE (two orders, gcd = power of h, flint + Singular). First link k4v4:
+orders degasc_r1 (deg D 208) and degasc (214) in series (`runs/k4v4_series.log`), then recon, checks, gcd.
 
 ## Setup facts
 - Singular STARTS under `swarm/sw run` (ulimit -v 3 GB): tested 08:23 (`runs/t.sing`). I still run it through
@@ -70,3 +71,15 @@ STEP 2 in progress: (AX0_2)(ii) (double zero, h symbolic, stage 10): six coordin
 - 09:04 `calib_g6.sh`: full rerun from X37's build, 1 min 48 s, identical content hashes (nat 728da503, rev 4ea7f4dc).
 - 09:00 k4v4 system of (AX0_2)(ii): support 1295 unknowns, square 981 x 981, entry t-degree <= 16; point route
   ~0.25 s per point (too slow for N ~ 2 deg points x 100+ primes) -> series route.
+- 09:02 k4v4 order nat: deg D = 548, numerators <= 557, 613 non-zero unknowns, 342603 coefficients; with 39 primes
+  half reconstruct (<= 797 bits). Too big to verify comfortably -> other orders.
+- 09:05 CHAIN: setting proven coordinates to 0 collapses the later links: supports k4v4 1295 -> k3v3 120 -> k4v2 9 ->
+  k3v1 3 -> k5v1 3 -> k6v2 3 (`runs/ax0/ch_<c>.json`, `chain_link.sh <c> N nprimes [order2]`).
+- 09:07 links k6v2 (D = h^6), k5v1 (gcd h^4), k3v1 (D = 1), k4v2 (gcd h^2): flint + Singular VERIFIED, controls OK.
+  verify2_sing.py fixed for rational rows (row i scaled by its denominator d_i, cofactor divided by d_i).
+- 09:09 k3v3 link: nat/rev gcd = h^8 (8h^2 - 7) -- a COMMON ARTEFACT of nat, rev and rand1; order degasc: D = h^7 P48,
+  gcd(D_nat, D_degasc) = h^7. Both verified (flint + Singular). Lesson: try several column orders; degree-ascending
+  orders gave much smaller certificates (k4v4: degasc 214 / degasc_r1 208 / degasc_lex 230 / degasc_rev 234 vs nat 548).
+- 09:15 `ax0/targets_check.py`: (1) all 11 targets of (AX0_2)(ii) (ay az s1 s2 s3 uy3 uy4 uy5 uz3 uz4 uz5) vanish when
+  the six coordinates are 0 (exact, flint); (2) the exact export reduced mod 65521 equals the mod-p export of M34's
+  code path (56 = 56 equations, up to scalars).

@@ -1,0 +1,15 @@
+ring r = 2147483629, (k4v0,k5v0,k6v0,k6v2,k7v0,T2,T), dp;
+option(redSB);
+ideal I =
+1931213667*k4v0^1*k6v2^1+1326487896*k6v2^1,
+216269962*k4v0^1*k6v2^1+820995733*k6v2^1,
+216269962*k4v0^1*k6v2^1+820995733*k6v2^1,
+1931213667*k4v0^1*k6v2^1+1326487896*k6v2^1,
+2147483628+589125218*k4v0^1*T2^1+762048748*T2^1,
+2147483628+1*k6v2^1*T^1;
+int t0 = timer; system("--ticks-per-sec", 1000); t0 = timer;
+matrix T = lift(I, ideal(1)); print("LIFT ms " + string(timer - t0));
+int i; poly q; poly acc = 0; for (i = 1; i <= nrows(T); i++) { acc = acc + I[i] * T[i, 1]; }
+print("CHECK " + string(acc));
+for (i = 1; i <= nrows(T); i++) { q = T[i, 1]; while (q != 0) { print("SUPP " + string(i) + " " + string(leadexp(q))); q = q - lead(q); } }
+print("END"); quit;

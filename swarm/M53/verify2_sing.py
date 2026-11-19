@@ -1,8 +1,9 @@
-# Last updated 2026-11-19 08:45 by M53
+# Last updated 2026-11-19 09:12 by M53
 """Second, independently written verifier of a cert_line.py certificate (K40): own parsing, integer scaling in pure
 Python, all polynomial arithmetic in Singular (characteristic 0).  Shares no code with cert_line.py.
 
-Checks, in Q[t, x]:   L * D(t) - sum_i (L * C_i(t, x)) * F_i(t, x) == 0,   L = lcm of all certificate denominators.
+Checks, in Z[t, x]:   L * D(t) - sum_i (L * C_i / d_i) * (d_i F_i) == 0, d_i = lcm of the denominators of row i,
+L = lcm of the denominators of D and of all C_i / d_i (every scaled coefficient is asserted to be an integer).
 
 Source of the F_i:
   --sys LINE.json          the line-system file (parsed here with its own code), or
@@ -49,20 +50,29 @@ def main():
     else:
         cert = json.load(open(certfile))
     param, jets = cert['param'], cert['vars']
-    # ---- certificate: integer scaling
+    # ---- row denominators d_i (rows of the line file may have rational coefficients): F_i = F'_i / d_i, F'_i integral
+    rowden = {}
+    if arg('--sys'):
+        S0 = json.load(open(arg('--sys')))
+        for a, p in enumerate(S0['polys']):
+            den = 1
+            for k, e, c in p['terms']:
+                den = lcm(den, Fraction(c).denominator)
+            rowden[a] = den
+    # ---- certificate: sum_i (C_i / d_i) F'_i = D; integer scaling by L = lcm of all denominators
     L = 1
     for c in cert['D']:
         L = lcm(L, Fraction(c).denominator)
     for i, m, tp in cert['cofactors']:
         for k, c in tp:
-            L = lcm(L, Fraction(c).denominator)
+            L = lcm(L, (Fraction(c) / rowden.get(int(i), 1)).denominator)
     Dint = [int(Fraction(c) * L) for c in cert['D']]
     cof = {}
     nco = 0
     fault = arg('--fault')
     for i, m, tp in cert['cofactors']:
         for k, c in tp:
-            v = Fraction(c) * L
+            v = Fraction(c) / rowden.get(int(i), 1) * L
             assert v.denominator == 1
             v = int(v)
             if fault is not None and nco == int(fault):
@@ -79,12 +89,9 @@ def main():
         S = json.load(open(arg('--sys')))
         assert S['param'] == param and S['vars'] == jets
         rows_sys = []
-        for p in S['polys']:
-            den = 1
-            for k, e, c in p['terms']:
-                den = lcm(den, Fraction(c).denominator)
-            assert den == 1, 'line-system rows are expected to be integral'
-            rows_sys.append('+'.join(term(int(Fraction(c)), mono(names, [k] + e)) for k, e, c in p['terms']) or '0')
+        for a, p in enumerate(S['polys']):
+            den = rowden[a]
+            rows_sys.append('+'.join(term(int(Fraction(c) * den), mono(names, [k] + e)) for k, e, c in p['terms']) or '0')
         labels = labels or [p['label'] for p in S['polys']]
     if arg('--x37'):
         h1, dh, g1, dg = arg('--x37').split(',')

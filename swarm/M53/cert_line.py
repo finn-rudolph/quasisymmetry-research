@@ -1,4 +1,4 @@
-# Last updated 2026-11-19 09:20 by M53
+# Last updated 2026-11-19 09:13 by M53
 """cert_line.py: exact one-parameter Nullstellensatz certificates over Q(t), with a FIXED support and FIXED pivot
 columns (never CRT of raw `lift` outputs: KNOWLEDGE K23, X29).
 
@@ -20,7 +20,7 @@ Line-system file (JSON):  {"param": "t", "vars": [x_1..x_n], "polys": [{"label":
 
 usage (from the repository root, under swarm/sw run):
   cert_line.py support SYS SUPP [--npoints 1] [--seed 1] [--seconds 600]
-  cert_line.py struct SYS SUPP STRUCT [--order nat|rev|degasc|degdesc|rand<seed>] [--seed 1]
+  cert_line.py struct SYS SUPP STRUCT [--order nat|rev|degasc|degdesc|rand<seed>|degasc_rev|degasc_r<seed>|degasc_lex]
   cert_line.py values SYS STRUCT VALS_PREFIX --primes i0:i1 [--npts N] [--seed 1]  (files VALS_PREFIX_<P>.npz)
   cert_line.py series SYS STRUCT VALS_PREFIX --primes i0:i1 [--N 1000] [--seed 1]   (power series around a random t0:
                one dense inverse per prime, sparse recursion per coefficient; Pade reconstruction in recon)
@@ -211,6 +211,13 @@ class Linear:
             cols.sort(key=lambda c: -sum(c[1]))
         elif order.startswith('rand'):
             random.Random(int(order[4:])).shuffle(cols)
+        elif order == 'degasc_rev':                       # degree ascending, ties in reversed natural order
+            cols = sorted(cols[::-1], key=lambda c: sum(c[1]))
+        elif order.startswith('degasc_r'):                # degree ascending, ties in a random order (seed)
+            random.Random(int(order[8:])).shuffle(cols)
+            cols.sort(key=lambda c: sum(c[1]))
+        elif order == 'degasc_lex':                       # degree ascending, then reversed exponent vector
+            cols.sort(key=lambda c: (sum(c[1]), [-x for x in c[1][::-1]], -c[0]))
         elif order != 'nat':
             raise ValueError(order)
         self.cols = cols
