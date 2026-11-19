@@ -1,12 +1,18 @@
-Last updated 2026-11-19 01:08 by M45 (Claude Fable 5.2)
+Last updated 2026-11-19 01:18 by M45 (Claude Fable 5.2)
 
 # M45 NOTES: the one-torus test (M28's G7) at the linear level
 
-**STATUS (19 Nov 01:08):** GATE OUTCOME (CLAIM, float64, to be confirmed at 30 digits and by a second engine): the
-linearised one-torus system is a regular 5-dim ODE on the poloidal circle; its kernel in mode k is non-zero exactly at
-the zeros of a real-analytic function rho_k(s) of the torus label. Generic torus (e.g. s = 1/4): kernel 0 for k = 2, 3.
-EXCEPTIONAL tori exist: k = 2: s = 0.046974073670 and 0.741722069405; k = 3: s in (0.010, 0.015), (0.400, 0.405),
-(0.740, 0.745). There the kernel is one-dimensional and not Killing. Next: 30 digits, second engine, more k, kernel.
+**STATUS (19 Nov 01:18):** GATE DONE (CLAIM: 30 digits, two engines for the kernel; float64 for scans and second order).
+1. The linearised one-torus system (S1) at ANY axisymmetric torus is a regular linear ODE system of dimension 5 along
+   the poloidal circuit (symbolic, general psi and F; `calc.py general`). M28's singular points P_t = 0 are artefacts.
+2. Solov'ev c = 2: det(M_k(s) - 1) = i e^{5 pi i k q} rho_k(s), rho_k real. Generic torus: kernel 0 for k >= 2,
+   = the two Killing fields for k = 1 (rho_1 = 0 identically, 4e-29). EXCEPTIONAL tori (sign changes of rho_k):
+   k = 2: s = 0.04697407367002554067166718339 and 0.741722069405; k = 3: 0.014217100444, 0.402421233131,
+   0.743847619187; k = 4: 0.233581408072, ~0.412, ~0.762; k = 5: five; k = 6: four found. One-dimensional non-Killing
+   kernel there, verified at 30 digits for the first one (`verify.py`).
+3. SECOND-order neighbourhood (10 equations for 9 functions): the first-order kernel element does NOT extend at any
+   of the 5 exceptional tori tested (obstruction 7-50 % of the largest term; calibrated: 1e-12 for Killing fields).
+Remaining: robustness (c = 1, 4), kernel description, result.md.
 
 ## 0. Formulation used (derived here; one-line proofs)
 
@@ -78,3 +84,17 @@ Safety factor q(s) = (1 / (8 pi sqrt c)) int_0^{2 pi} (1 + sqrt(s) cos tau)^(-3/
   singular values of M - 1: 92.9, 2.58, 0.607, 0.305, 3.8e-31. Kernel vector in `runs/root_k2_c2_s0.04697.json`.
 - 01:06 `calc.py check`: second derivation of the six reduced equations by an operator calculus on forms
   sum c T^a G^b v_j ([G, T] = wT T + wG G): identical (symbolically) to the jet-form coefficients of `regular.py`.
+- 01:10 `verify.py` at s* (k = 2), NF = 161 Fourier nodes, 240 bits: periodicity 1.4e-28; engine 1 (jet-form
+  equations, Fourier derivatives) residuals of E1..E6 <= 5e-27 of the largest term; engine 3 (Cartesian components,
+  field extended off the torus, all derivatives by central differences at 480 bits): |Y| <= 3.4e-29 |Dv||B|,
+  |div v| <= 4e-29 |Dv|, |d_n(Y.B)| <= 4e-26, |d_n(Y.K)| <= 9e-27 at four points off the nodes. At NF = 81 all
+  residuals sit at the truncation level 1e-15: the kernel's Fourier coefficients decay like e^{-0.88 |n|}.
+  Kernel saved: `runs/kernel_k2_c2_s0.04697.json` (45 digits). Output: `runs/verify_k2_a_NF161.txt`.
+- 01:14 `secondorder.py` (forms from `calc.py`): given a first-order kernel (f, g), solve G(E3), G(E4), G^2(E2) for
+  h = G^2 v and evaluate G^2(E1). Calibration (k = 1, s = 1/4): for both Killing fields h = G^2 v to 1e-12 and the
+  residual of G^2(E1) is 5e-12 of the largest term. At exceptional tori (max |r| / largest term; converged in N):
+      k = 2, s = 0.046974073670: 0.211 (N = 61 and 91; L2 norm 50.11 in both);  k = 2, s = 0.741722069405: 0.068;
+      k = 3, s = 0.014217100444: 0.32;  k = 3, s = 0.402421233131: 0.096;  k = 4, s = 0.233581408072: 0.52.
+  So the second-order one-torus system has NO kernel in these modes at these tori (float64, CLAIM).
+- 01:16 scans: k = 6 sign changes in (0.060, 0.065), (0.575, 0.580), (0.735, 0.740), (0.775, 0.780); k = 1:
+  |rho_1| <= 5e-28 on the whole scan (two Killing fields on every torus), smallest singular values of M - 1 1e-14.

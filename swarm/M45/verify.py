@@ -134,7 +134,9 @@ def main(path, NF=121, Nc=16, prec=200):
         pR, pz = dpsi(Rv, zv)
         return [pR * mp.cos(ph), pR * mp.sin(ph), pz]
 
-    h1 = mp.mpf(2) ** (-prec // 4)
+    # central differences: raise the working precision (the trigonometric data stay as computed)
+    mp.mp.prec = max(420, 2 * prec)
+    h1 = mp.mpf(2) ** (-130)
 
     def jac(x):
         J = mp.zeros(3, 3)
@@ -151,7 +153,7 @@ def main(path, NF=121, Nc=16, prec=200):
         Bv = mp.matrix(Bfield(x))
         return (J + J.T) * Bv / 2, J, Bv
 
-    h2 = mp.mpf(2) ** (-prec // 8)
+    h2 = mp.mpf(2) ** (-65)
     worst = [mp.mpf(0)] * 4
     for tau, phi in ((mp.mpf('0.3'), mp.mpf('0.7')), (mp.mpf('1.9'), mp.mpf('2.9')), (mp.mpf('4.1'), mp.mpf('-1.3')),
                      (mp.mpf('5.5'), mp.mpf('0.2'))):
@@ -177,8 +179,8 @@ def main(path, NF=121, Nc=16, prec=200):
     out = {'k': kv, 'c': str(c), 's': mp.nstr(s, 45), 'NF': NF,
            'note': 'v = e^{ik phi}(f_R, f_P, f_Z)(tau), g = grad psi . grad v on Gamma; trig coefficients c_n, '
                    'tau = ellipse angle: R^2 = 1 + sqrt(s) cos tau, R z = sqrt(s/c) sin tau; normalised max|f| = 1',
-           'f': [{str(n): [mp.nstr(mp.re(v), 32), mp.nstr(mp.im(v), 32)] for n, v in co.items()} for co in cf],
-           'g': [{str(n): [mp.nstr(mp.re(v), 32), mp.nstr(mp.im(v), 32)] for n, v in co.items()} for co in cg],
+           'f': [{str(n): [mp.nstr(mp.re(v), 45), mp.nstr(mp.im(v), 45)] for n, v in co.items()} for co in cf],
+           'g': [{str(n): [mp.nstr(mp.re(v), 45), mp.nstr(mp.im(v), 45)] for n, v in co.items()} for co in cg],
            'engine1_residuals': [mp.nstr(r / sz, 5) for r, sz in zip(res, size)],
            'engine3_worst': [mp.nstr(x_, 5) for x_ in worst]}
     outp = path.replace('root_', 'kernel_')
