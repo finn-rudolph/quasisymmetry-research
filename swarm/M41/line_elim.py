@@ -3,13 +3,13 @@ over the algebraic closure of F_p).
 
 usage (repository root):
   python swarm/M41/line_elim.py --part iib --p 107 --L 9 --line g0=-16*t,h0=t [--target s1v] [--timeout 900]
-         [--work DIR] [--json OUT]
+         [--work DIR] [--json OUT] [--pre 1] [--threads N]
 --line: each parameter as an affine function of the line parameter t (integers mod p): 'h0=t,g0=-16*t' or
 'h0=0,g0=t' or 'h0=3,g0=5,s0=t'.  The conditions (M31 export, stage <= L) are restricted to the line, eliminated
 linearly with numeric pivots (t protected), then msolve -g 2 -e k with t last and the Rabinowitsch target (or none:
 the ideal itself for part i), and the elimination ideal in t is factored over F_p (python-flint).
 Output: degree of the eliminant, factor degrees with multiplicities, F_p-roots.  Evidence: mod p (CLAIM).
-Guards are NOT saturated: roots where g0 (or s0 for i) vanishes on the line must be discarded by the reader.
+The hypotheses g0 != 0 (and s0 != 0 for part i) are saturated as guards (variables zg*) where they depend on t.
 """
 import sys, os, time, json, argparse, re
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')))
@@ -53,6 +53,8 @@ def main(argv=None):
     ap.add_argument('--threads', type=int, default=1)
     ap.add_argument('--work', default=None)
     ap.add_argument('--json', default=None)
+    ap.add_argument('--pre', type=int, default=0, help='1: restrict the symbolic pre-elimination core of census.py '
+                    '(its guards on the line are saturated too: the eliminant then holds off their roots)')
     a = ap.parse_args(argv)
     p = a.p
     exp, params, tdef = PARTS[a.part]
@@ -72,7 +74,20 @@ def main(argv=None):
             img.append(g2['t'] * aa + bb)
         else:
             img.append(g2[n])
-    polys = [f.compose(*img, ctx=ctx2) for st, f in conds]
+    pre_guards = []
+    if a.pre:                                          # start from the symbolic pre-elimination of census.py
+        from census import Census
+        C = Census(a.part, p, a.L, export=a.export, pre=True, work=a.work, timeout=a.timeout)
+        base = C.core
+        for g in C.guards:
+            gl = g.compose(*img, ctx=ctx2)
+            if gl.is_zero():
+                raise SystemExit('the line lies in the guard locus %s of the pre-elimination: use --pre 0' % g)
+            if not gl.is_constant():
+                pre_guards.append(gl)
+    else:
+        base = [f for st, f in conds]
+    polys = [f.compose(*img, ctx=ctx2) for f in base]
     polys = [f for f in polys if not f.is_zero()]
     red, subs, _ = lin_elim(polys, names2, p, protect=(('t',) + ((target,) if target else ())))
     used = [n for n in names2 if any(f.degrees()[names2.index(n)] for f in red)]
@@ -86,11 +101,18 @@ def main(argv=None):
     path = os.path.join(work, 'line_%s_%d_L%d_%s_%s.ms' % (a.part, p, a.L, tag, target or 'base'))
     variables = [n for n in used if n != 't'] + ['t']
     tg = ctx2.gens()[names2.index(target)] if target else None
-    w = qm.write_input(path, red, p, variables, target=tg)
+    # the hypotheses g0 != 0 (and s0 != 0 for part i) as guards where they are not constant on the line
+    guards = []
+    for q in ('g0', 's0'):
+        if q in line and q in params and line[q][0] != 0 and (q == 'g0' or a.part == 'i'):
+            guards.append(g2['t'] * line[q][0] + line[q][1])
+    guards += pre_guards
+    w = qm.write_input(path, red, p, variables, target=tg, guards=guards)
     nelim = len(w.variables) - 1
     r = qm.run_msolve(path, timeout=a.timeout, mode='g2', threads=a.threads, elim=nelim)
     ans = r.answer
-    rec = dict(part=a.part, p=p, L=a.L, line=a.line, target=target, nvars=len(w.variables), npolys=len(red),
+    rec = dict(part=a.part, p=p, L=a.L, line=a.line, target=target, guards=[str(g) for g in guards],
+               nvars=len(w.variables), npolys=len(red),
                seconds=round(r.seconds, 1), rss_mb=(r.max_rss_kb or 0) // 1024)
     if not ans.ok:
         rec['status'] = 'NOANS: ' + ans.reason[:100]
