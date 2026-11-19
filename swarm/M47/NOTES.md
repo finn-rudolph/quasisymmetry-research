@@ -1,4 +1,4 @@
-Last updated 2026-11-19 04:00 by M47 (Claude Opus 5.5)
+Last updated 2026-11-19 04:18 by M47 (Claude Opus 5.5)
 
 # M47 notes: (AX_p) with symbolic parameters ((ii-b) and chart B of (ii-a) at stage 10)
 
@@ -66,6 +66,10 @@ msolve cap 40 min) submitted by ORCH at 02:49; outcome pending.
 - pcross2 / pgen accept s0 (`--s0 sym|number`, hc only) for part (i); stage 8 equal to qslib pcross mode i.
 - `ratio` option (pgen `--ratio 1`): hh -> t*g0 with g0 a unit; stage-8 chart-B pivots become (poly in t) x g0^k;
   non-structural t-values: 1/12, 5/4 and a quadratic pair.
+- PLANE (c0, p0) at (hh, g0) = (13/12, 6), stage 10, 65521 (generator 1533 s, 1.1 GB, nr2 = 0): chart B: 20 numeric
+  pivots, 8 polys / 7 variables (incl. c0, p0), degree 9, `[1]` in 27.4 s / 0.2 GB, NO guard; (ii-b): s1 `[1]` 0.0 s,
+  chart nr3 `[1]` 0.1 s, chart ni3 `[1]` 0.0 s, no guard (log work/plane_c0p0.txt). => stop rule satisfied.
+- `--allow prefer` (structural pivots first, non-structural only as last resort, recorded as guards).
 - Cluster request drafted: `cluster/README.md` G4 (four-parameter export by interpolation, D = 11, 1365 nodes; then
   `cluster/derive.sh` inputs). Not yet registered (stop rule: a plane must be `[1]` first).
 - hp p0-line chart B with parameters last in msolve's order: still > 4.5 min / 2.1 GB (stopped). DEAD formulation.

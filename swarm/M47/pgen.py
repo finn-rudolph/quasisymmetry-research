@@ -155,6 +155,7 @@ class Elim:
         self.log = []
         self.p = ctx.modulus()
         self.allow = None if allow is None else [self.monic(q) for q in allow]
+        self.prefer = False
 
     def monic(self, q):
         lc = int(q.leading_coefficient())
@@ -173,24 +174,36 @@ class Elim:
         return True
 
     def split_pivot(self, c):
-        """None if c is not allowed; else 'num', 'mono' or 'par'."""
+        """None if c is not allowed; else (kind, penalty): kind 'num', 'mono' or 'par'; penalty = number of
+        irreducible parameter factors outside the whitelist (only in 'prefer' mode; otherwise 0)."""
         if c.is_zero():
             return None
         if c.total_degree() == 0:
-            return "num"
+            return ("num", 0)
         # divide out the unit monomial content
         tc = c.term_content()
         dv = [e if self.names[i] in self.units else 0 for i, e in enumerate(tc.degrees())]
         if any(dv):
             c = c // self.ctx.term(exp_vec=tuple(dv))
         if c.total_degree() == 0:
-            return "mono"
+            return ("mono", 0)
         if not self.pelim:
             return None
         used = [self.names[i] for i, e in enumerate(c.degrees()) if e]
-        if all(u in self.params for u in used) and self.allowed_factors(c):
-            return "par"
-        return None
+        if not all(u in self.params for u in used):
+            return None
+        if self.allow is None:
+            return ("par", 0)
+        bad = 0
+        for q, _e in c.factor()[1]:
+            if q.total_degree() == 0:
+                continue
+            qm = self.monic(q)
+            if not any(qm == a_ for a_ in self.allow):
+                bad += 1
+        if bad and not self.prefer:
+            return None
+        return ("par", bad)
 
     def strip(self, f):
         if f.is_zero():
@@ -235,10 +248,11 @@ class Elim:
                     if d != 1 or self.names[i] in protect:
                         continue
                     c = f.derivative(i)
-                    kind = self.split_pivot(c)
-                    if kind is None:
+                    sp = self.split_pivot(c)
+                    if sp is None:
                         continue
-                    key = ({"num": 0, "mono": 1, "par": 2}[kind], len(c), len(f))
+                    kind, pen = sp
+                    key = (pen, {"num": 0, "mono": 1, "par": 2}[kind], len(c), len(f))
                     if best is None or key < best[0]:
                         best = (key, f, i, c, kind)
             if best is None:
@@ -306,7 +320,7 @@ def main(argv=None):
     ap.add_argument("--targets", default="", help="native Rabinowitsch targets, e.g. s1,nr3,ni3")
     ap.add_argument("--pelim", type=int, default=1)
     ap.add_argument("--guards", default="", help="extra parameter polynomials assumed non-zero, ';'-separated")
-    ap.add_argument("--allow", default="default", help="'default': parameter pivots only from the structural factors g0, hh, 16hh+g0, 32hh+g0; 'any': every parameter pivot")
+    ap.add_argument("--allow", default="default", help="'default': parameter pivots only from the structural factors g0, hh, 16hh+g0, 32hh+g0; 'prefer': structural first, others (guards) only when no structural pivot is left; 'any': every parameter pivot")
     ap.add_argument("--tag", default="t")
     ap.add_argument("--out", default=WORK)
     ap.add_argument("--run", type=float, default=0.0, help="msolve timeout in s (0: do not run)")
@@ -315,6 +329,7 @@ def main(argv=None):
     ap.add_argument("--genonly", type=int, default=0)
     ap.add_argument("--showpiv", type=int, default=0)
     ap.add_argument("--ratio", type=int, default=0, help="1: hh -> t*g0 (variable hh := t), g0 a unit (guard)")
+    ap.add_argument("--units", default="", help="symbolic parameters treated as units (monomial pivots; inverted)")
     a = ap.parse_args(argv)
     t0 = time.time()
     par = parse_par(a)
@@ -339,7 +354,9 @@ def main(argv=None):
         params = [q for q in params if q not in subbed]
     # ratio coordinates: hh -> t*g0 (the variable named hh then MEANS t = hh/g0); g0 becomes a unit (g0 != 0 is a
     # hypothesis of (AX_p)); pivots homogeneous in (hh, g0) become (polynomial in t) x (power of g0)
-    units = []
+    units = [u for u in a.units.split(",") if u]
+    for u in units:
+        assert u in params, "--units: only symbolic parameters can be units (they are inverted in the files)"
     if a.ratio:
         assert "hh" in par and par["hh"] == "sym" and par["g0"] == "sym", "--ratio needs hh and g0 symbolic (coords hc)"
         img = list(ctx.gens())
@@ -356,7 +373,7 @@ def main(argv=None):
         polys = [f.compose(*img) for f in polys]
         units.append(a.chart)
     allow = None
-    if a.allow == "default":
+    if a.allow in ("default", "prefer"):
         # images of the parameters after the substitutions: structural guards g0, hh, 16 hh + g0, 32 hh + g0
         pim = {}
         for k in par:
@@ -384,6 +401,7 @@ def main(argv=None):
         print("   whitelisted guard factors: %s" % ("; ".join(str(q) for q in allow) or "none"), flush=True)
     el = Elim(ctx, names, params, [u for u in units], bool(a.pelim), allow)
     el.showpiv = bool(a.showpiv)
+    el.prefer = (a.allow == "prefer")
     for gtxt in [s for s in a.guards.split(";") if s]:
         el.add_guards(parse_poly(ctx, names, gtxt))
     targets = [t for t in a.targets.split(",") if t]
@@ -400,8 +418,9 @@ def main(argv=None):
     if not red:
         print("   no condition left"); return 0
     os.makedirs(a.out, exist_ok=True)
-    if a.ratio:
-        el.guards.append(gens["g0"])            # g0 was used as a unit: it must be inverted
+    for u in [u for u in a.units.split(",") if u] + (["g0"] if a.ratio else []):
+        if all(gens[u] != g_ for g_ in el.guards):
+            el.guards.append(gens[u])            # a parameter used as a unit must be inverted
     files = {}
     vlist = used + [g for g in [] if g]
     if a.chart:

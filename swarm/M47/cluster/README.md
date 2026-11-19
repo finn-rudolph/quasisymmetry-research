@@ -45,3 +45,22 @@ Then the same two steps at 32009 (only for the targets that were `[1]` at 65521)
 
 **Priority:** high for this lane (its main deliverable). Expected cost: about 60 core-hours for step 1, step 2
 unknown (local evidence: one-parameter lines of the same systems take 0.1-2 s).
+
+## I11
+
+**What.** Part (i) of (AX_p) (s0 != 0 is impossible) at stage 11 on lines and one special slice, through
+(hh, g0, c0, p0) = (13/12, 6, 1/6, 1/2) (= (h0, g0, p0, l0) = (1, 6, 1/2, -1/3), M35's base slice):
+- `I11s`: the s0-line in CHART form: s0 symbolic, every deviation scaled by s0, s0 inverted (a unit answer = no stage-11
+  jet with s0 != 0 on the whole line, off the printed guards). M35's S3 asked the native form of the same line.
+- `I11c`: the c0-line at s0 = 3/2 (native base system; [1] = no jet with that strain for any c0 off the guards).
+- `AXPi6`: the slice s0 = -35/12 (on 16 hh + g0 + 8 s0 = 0, M35's AXPi6; local generator 42 min, msolve > 2 GB).
+Stage 11 generators take 20-40 min with numbers; with one symbol locally about 3x more (not measured at stage 11).
+
+**Commands** (one job each, 32 cores, 128 GB, 8 h; generator single-threaded):
+
+    qslib/cluster/gen_solve.sh -g "python -B swarm/M47/pgen.py --coords hc --L 11 --p 65521 --s0 sym --chart s0 --tag I11s --out OUT" -G g2 -m 2000 -t 20000 -o OUT -- OUT/I11s_chart.ms
+    qslib/cluster/gen_solve.sh -g "python -B swarm/M47/pgen.py --coords hc --L 11 --p 65521 --s0 3/2 --c0 sym --tag I11c --out OUT" -G g2 -m 2000 -t 20000 -o OUT -- OUT/I11c_base.ms
+    qslib/cluster/gen_solve.sh -g "python -B swarm/M47/pgen.py --coords hc --L 11 --p 65521 --s0=-35/12 --tag AXPi6 --out OUT" -G g2 -m 2000 -t 20000 -o OUT -- OUT/AXPi6_base.ms
+
+**Answers.** `[1]`: the statement holds there (CLAIM, one prime; 32009 next). Non-unit: candidate exceptional values
+at stage 11; keep the basis. NO ANSWER: report the F4 degree. Priority: below G4.
