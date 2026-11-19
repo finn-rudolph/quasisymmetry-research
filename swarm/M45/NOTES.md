@@ -1,8 +1,10 @@
-Last updated 2026-11-19 00:40 by M45 (Claude Fable 5.2)
+Last updated 2026-11-19 01:08 by M45 (Claude Fable 5.2)
 
 # M45 NOTES: the one-torus test (M28's G7) at the linear level
 
-**STATUS (19 Nov 00:40):** started; gate code being written. Nothing decided yet.
+**STATUS (19 Nov 01:08):** gate computed in float64 at s = 1/4: kernel of (S1) is 0 for k = 2, 3, exactly the two
+Killing fields for k = 1, three-dimensional for k = 0 (CLAIM, numerical). Next: scan s (resonant tori), 30 digits,
+second engine.
 
 ## 0. Formulation used (derived here; one-line proofs)
 
@@ -39,3 +41,19 @@ Safety factor q(s) = (1 / (8 pi sqrt c)) int_0^{2 pi} (1 + sqrt(s) cos tau)^(-3/
 3. Second engine (Lagrangian, M28's (C2)) before any decisive claim.
 
 ## 2. Log
+
+- 00:55 `onetorus.py check`: Killing fields annihilate the six symbolic equations (k = 0, +-1); f_tt and G^2 v drop out
+  (1e-29); collocation operator = direct evaluation on a polynomial test field (2e-8 at N = 41).
+- 01:00 `onetorus.py sv` (6N x 6N DAE collocation, s = 1/4): k = 0: 3 singular values at round-off; k = 1: 2;
+  k = 2, 3: none. But two singular values drift like 1/N for every k: NOT weak solutions; the DAE has index 2
+  (y1' = y2, y1 = r has approximate null vectors of frequency n with ratio 1/n). Use the regular form instead.
+- 01:05 **Regular form** (`regular.py`): state w = (f_R, f_P, f_Z, pi, gamma), pi = grad psi . f' / 2, gamma = g_P;
+  E1, E2 -> f'; E3, E4 -> g; E5 - 2 d/dt E3 -> pi'; E6 -> gamma'. NO division by P_t: M28's singular points
+  P_t = 0 of (C1)/(C2) are artefacts of eliminating beta. (S1) in mode k is a regular linear ODE system w' = A_k(t) w
+  of dimension 5 on the circle Gamma; kernel <=> eigenvalue 1 of the monodromy M_k(s). Symbolic checks
+  (`regular.py checksym`): E1, E2 free of g; E3 = (grad psi . f' + B . g)/2 + ...; E5 = B . g' + ...; E6 = R g_P'/2 + ....
+  Collocation of w' = A w, s = 1/4, N = 31, 51, 71 (all singular values converged to 4 digits):
+      k = 0: three zeros, next 0.119;  k = 1: two zeros (the Killing fields), next 0.0624;
+      k = 2: smallest 0.0288;  k = 3: smallest 0.0378.
+  Monodromy (DOP853, rtol 1e-12): k = 2: eigenvalues 8.67-45.2i, .847+.532i, -.838+.545i, -.063+.998i, .004-.021i,
+  det(M - 1) = -59.4 + 38.3i; k = 3: det(M - 1) = 648 - 48i. Spectrum symmetric under lambda -> 1/conj(lambda).
