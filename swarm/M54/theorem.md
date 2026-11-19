@@ -43,6 +43,9 @@ e_k = (sum_j m_j e_j) / d, each d a rational times a product of guard powers; fi
   -3410073354240 s1^4 h0^7.
   A pivot coefficient only multiplies (pseudo-substitution), so its form does not matter for soundness; divisions are by
   guard powers only.
+- Guards. M31 says the LD polynomials assume h0 != 0 and s_1 != 0 (M31 `theorem.md` Sec. 4.2; `cluster/README.md`:
+  "the eliminations before the five polynomials only divided by powers of h0 and s_1"). The checkers verify exactly
+  this: every divisor is a rational times a product of powers of h0 and s1v.
 - 18 elements remain. The five claimed ones are E1, E2, F3, F4, F5 of `swarm/M31/cluster/lineD_system.json`
   (sha256 4179af0cd7404c0d4b58c2d3f7d5a5b274784e5d8670021057d15fed6994dc1a): the CLAIM polynomials are parsed from
   that file's strings.
@@ -122,7 +125,8 @@ exact.
   - rev shares nothing but t-powers with degasc_rev. This pair was used, and the exact gcd confirms it.
 - **Reproduction.** `bash swarm/M54/run_all.sh` (repository root; about 10 min, under 1 GB; `M54_WORK` sets the work
   directory) reruns everything: dump, SLP and both SLP checkers with faults, line file, support, structures, series mod
-  170 primes (0.65 s per prime), Pade, CRT, both identity checks with faults, gcd, and the second-engine slices. The
+  170 primes (0.65 s per prime), Pade, CRT, both identity checks with faults, gcd, the second-engine slices and the
+  positive control. The
   certificates (33.9 MB and 61.2 MB JSON) are not in git; the rerun regenerates them, to be compared by their content
   sha256 above. The rerun at 10:34-10:41 (separate work directory) reproduced everything:
   - the dump (byte-identical) and the SLP with its checks and faults;
