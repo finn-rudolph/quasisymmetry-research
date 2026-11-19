@@ -1,4 +1,4 @@
-Last updated 2026-11-19 11:28 by M55 (Claude Opus 5.5)
+Last updated 2026-11-19 11:36 by M55 (Claude Opus 5.5)
 
 # M55 cluster requests
 
@@ -20,10 +20,11 @@ pivot system 5460 x 5460, entry h-degree <= 18. Order degasc: deg D = 1001, nume
 non-zero unknowns, 1.38 million non-zero coefficients; order rev: deg D = 1100, numerators <= 1104, 3510 unknowns,
 1.89 million coefficients; gcd of the two D mod 2147483629 = h^13 (a power of h: these two orders are the pair). Order
 degasc_lex (deg D 988, 1.40 million) is the backup: its gcd with rev is h^12, but with degasc it shares a quadratic
-factor mod p. Order nat needs deg D >= 1494 (not used). Per prime: one dense inverse 5460^2 (about 2 min) + 2400
-series steps (about 1.5 min) + the per-prime reconstruction (10-16 s); peak 1.3 GB (`runs/probe_l1.txt`). The coefficients need about 150-250 primes of 31 bits (estimate from
+factor mod p. Order nat needs deg D >= 1494 (not used). Per prime: one dense inverse 5460^2 + 2400 series steps + the
+per-prime reconstruction; the driver itself was run locally for one task (`L1CERT_PER_TASK=1 ... l1cert.py pp rev 0`):
+187 s, peak RSS 1.17 GB, deg D 1100 (`runs/probe_l1.txt`, `runs/gcd_probe_l1.txt`). The coefficients need about 150-250 primes of 31 bits (estimate from
 the degree; the common-denominator reconstruction needed 45 primes where M53 used 169 on its largest link). So about
-30-40 core-hours in one-core tasks, then a reconstruction and two exact checks that need 32-128 GB.
+2 x 240 x 3.2 min = 26 core-hours in one-core tasks, then a reconstruction and two exact checks (32-48 GB).
 
 **Pipeline validated locally** on M53's refereed largest link ((AX0_2)(ii), k4v4, order degasc_r1, square 981): the
 same per-prime tasks and `recon_fast.py` reproduce M53's certificate exactly (content sha256 74f4674a...c079, as in
