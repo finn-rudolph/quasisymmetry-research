@@ -1,12 +1,24 @@
-Last updated 2026-11-19 13:26 by M52 (Claude Opus 5.5)
+Last updated 2026-11-19 15:44 by M52 (Claude Opus 5.5)
 
-# M52 result: (AX)(ii-a) first target for all (h0, g0), split symbolic core (DRAFT, in progress)
+# M52 result: (AX)(ii-a) first target for all (h0, g0), split symbolic core
 
 Question (brief): the first target of (AX)(ii-a) (s0 = 0: no stage-10 jet with nr2 != 0) for all (h0, g0) with
 g0 != 0, mod two primes, by the prior art's split core; or the exceptional set.
 
-Status: NOT decided. Chart AN (the bulk chart) is not decidable on any line within the lane's 3 GB; the plane is the
-cluster request IIA10 (`cluster/README.md`). The control and the second-engine check passed.
+Status: NOT decided. The plane (both charts) and the chart-AN line h0 = 1 are on the cluster (request IIA10, jobs
+29648036 and 29648037, 65521; not answered when this lane stopped). Locally (3 GB) chart AN does not finish on any line.
+
+Results and evidence:
+- Chart B (L' = 0) of the first target, stage 10, on the lines h0 = 1 and g0 = 6: `[1]` mod 65521 and 65519; Singular
+  agrees on h0 = 1 (CLAIM, two primes, two solvers on one line; section 3).
+- The constructions (core over Q, charts, rescaling) are exact; their reduction mod every prime used is valid (exact,
+  section 1).
+- Control (brief step 3) PASSED: a planted finite set on g0 = 6 is seen identically by this lane's symbolic line
+  pipeline (eliminant roots mod 109 and 113), by M41's census and by M35's pcross (section 4) (CLAIM, mod p).
+- Second engine (brief step 4): identical stage-9 fibres (degree 338, minimal polynomials of linear forms) from qexp
+  and pcross at three points; pcross `[1]` at stage 10 there (CLAIM, points). A line through pcross does not fit locally.
+- Structure (CLAIM at sample points): the stage-9 variety is irreducible of degree 338 over the plane; 8 of the 15
+  stage-10 rows carry information on it; the dropped a6v row has a non-unit coefficient (N17), harmless on h0 = 1.
 
 ## 1. Formulation (constructions mod p; scripts in this directory)
 
@@ -83,13 +95,13 @@ without 1, i.e. possibly stage-10 jets on h0 = 1 at finitely many g0 (points are
 unreliable, so this is no evidence either way; the cluster's line target decides it. (d) The a6v row c17 that the
 charts drop has a non-unit a6v-coefficient (factor N17, see section 2): a `[1]` stays sound, a non-unit could be
 spurious on N17 = 0; on h0 = 1 the sub-chart N17 = 0 is `[1]` with and without c17's a6v-free part, so there a non-unit
-of chart AN would be genuine jets. The 5 GB that could have finished it were not available (a request for SW_MEM_GB=5 was
-refused by the permission system), so the line and the plane went to the cluster.
+of chart AN would be genuine jets. A run with more memory might have finished the line; a request for SW_MEM_GB=5 was refused by the
+permission system (rule: 3 GB per run), so the line and the plane went to the cluster.
 
 ## 4. Control (brief step 3): PASSED
 
 Planted set: chart B restricted to the stage-9 rows on the decided line g0 = 6 (V9 meets L' = 0 at finitely many
-points over the line; the stage-10 rows remove them: the full chart B is `[1]` on g0 = 6, prior art).
+points over the line; the stage-10 rows remove them: the full chart B is `[1]` on g0 = 6 at two primes, section 3).
 - Pipeline (chart.py, msolve -l 2; then Singular std + fglm, `elim_sing.py`): p = 101: vdim 1124, eliminant in h0 of
   degree 1124 (h0 separates), factor degrees 2, 6, 13, 15, 23, 49, 53, 92, 112, 129, 165, 465: no root in F_101.
   p = 113: vdim 1123, eliminant of degree 1123 with exactly the linear factors h0 = 32, 43, 52, 92.
@@ -129,8 +141,10 @@ At (h0, g0) = (3, 5), (1234, 40000), (-7, 3) mod 65521 (`engine.py`, `runs/engin
   (23 rows, 8 variables, degree <= 25, 2.2 MB), and the calibration line h0 = 1 of chart AN (degree <= 18, 0.7 MB).
   The generator rebuilds the core over Q (sha256 f45b0a4a..., 30-45 s) and writes the three inputs; tested locally at
   65521 and 65519 (lint clean; the rebuilt core is byte-identical).
-- Job B (line, then plane B; 40000 s per target) first; job A (plane AN, 84000 s) after the line is `[1]`, as the
-  prior art's gate requires; 32 cores, 380 GB, 24 h each; 65521, then 65519 for the `[1]` targets.
+- Requested: job B (line, then plane B; 40000 s per target) first; job A (plane AN, 84000 s) after the line is `[1]`,
+  as the prior art's gate requires; 32 cores, 380 GB, 24 h each; 65521, then 65519 for the `[1]` targets.
+- Submitted 10:20 by the orchestrator: job B 29648036; job AN 29648037 with afterok on job B (it runs only if every
+  target of job B has an answer); out/M52/IIA10_65521_{B,AN}. No outcome row when this lane stopped.
 - Meaning: B and AN `[1]` at both primes = the first target of (ii-a) at stage 10 mod 65521 and 65519 for all
   (h0, g0) with h0 g0 (8h0 + g0) != 0; with h0 = 0 (M41 CEN3), 8h0 + g0 = 0 (M27 AXP2b) and X37's second target:
   (AX)(ii-a) at stage 10 mod two primes for all (h0, g0 != 0) (CLAIM).
@@ -138,7 +152,8 @@ At (h0, g0) = (3, 5), (1234, 40000), (-7, 3) mod 65521 (`engine.py`, `runs/engin
 ## 7. What failed and why; open ends
 
 - Failed: deciding chart AN on any line, and chart B on the plane, within 3 GB (table in section 3). Not a sign of
-  divergence: the full chart AN on h0 = 1 had 476 pairs left when the address space ran out.
+  divergence: the full chart AN on h0 = 1 had 476 pairs left (4 threads) and 78 pairs left (1 thread) when the address
+  space ran out.
 - Failed: the brief's control as literally stated (stage-9 core plus one stage-10 row in chart B): with a row that
   vanishes on V9 it is the stage-9 plant itself, with an informative row it plants nothing on a line. The stage-9 rows
   in chart B were used instead (section 4).
@@ -149,3 +164,13 @@ At (h0, g0) = (3, 5), (1234, 40000), (-7, 3) mod 65521 (`engine.py`, `runs/engin
   an F_p-point only at a density >= 1/n of primes, so M41's 25-prime census excludes small or generic orbits only.
 - Open: exactness over Q (nothing here is exact beyond the constructions); the guard loci are decided elsewhere
   (h0 = 0: M41 CEN3; 8h0 + g0 = 0: M27 AXP2b).
+
+## 8. Files (all in `swarm/M52/`)
+
+- Pipeline: `core.py` (core over Q), `core_check.py` (reduction validity), `chart.py` (charts, subsets, ratio, N17
+  options, Singular writer), `cluster/gen.sh` + `cluster/README.md` (IIA10).
+- Subset and structure tools: `ptest.py`, `subset.py`, `robust.py`, `radtest.py`; `work/` scratch scripts (`wh.py`,
+  `resc.py`, `uchart*.py`, `fac9.py`, `a3coef.py`, `rref.py`; not in git).
+- Control and engines: `control.py` (census exports), `elim_sing.py` (Singular eliminant), `sing_run.py`, `engine.py`
+  (two-engine fibre comparison), `engine_line.py`, `engine_ctrl.py`.
+- Logs: `runs/*.txt` (every run quoted above); `prior/` (the prior-art probe scripts and logs); `NOTES.md` (record).

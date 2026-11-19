@@ -1,9 +1,10 @@
-Last updated 2026-11-19 13:26 by M52 (Claude Opus 5.5)
+Last updated 2026-11-19 15:44 by M52 (Claude Opus 5.5)
 
 # M52 notes: (AX)(ii-a) first target, all (h0, g0), split symbolic core
 
-Status: waiting for cluster IIA10 (job B 29648036: line h0 = 1 chart AN, then plane chart B; job AN 29648037: plane
-chart AN, afterok B; 65521; out/M52/IIA10_65521_{B,AN}; submitted 10:20). Local: control and engine checks done.
+Status: STOPPED 2026-11-19 15:44 (waiting for cluster IIA10: job B 29648036 = line h0 = 1 chart AN, then plane chart B; job AN
+29648037 = plane chart AN, afterok B; 65521; out/M52/IIA10_65521_{B,AN}; no outcome row after 5.5 h). Final report:
+`result.md`. Decided locally: chart B on the lines h0 = 1 and g0 = 6 at two primes; control and engine checks passed.
 
 ## Pipeline (files)
 - `core.py` (= prior-art `core_iia_allow.py`, output to `work/`): stage-10 core over Q, restricted pivot order,
@@ -195,7 +196,15 @@ chart AN, afterok B; 65521; out/M52/IIA10_65521_{B,AN}; submitted 10:20). Local:
 - Chart B (ratio, full) on the line g0 = 6: [1] at 65521 and 65519 (34.7 s / 34.6 s, 0.6 GB) (`runs/lBr_g6_all_p*.txt`).
   Chart B is decided on the lines h0 = 1 and g0 = 6 at two primes.
 
-## Waiting
+## For whoever reads the IIA10 answer
+- Line target iia_65521_AN_h1 `[1]`: with chart B (decided locally at two primes) the first target holds on h0 = 1 mod
+  65521; run the same target at 65519 (gen.sh 65519, same command) to have the line at two primes.
+- Line target NON-UNIT: rerun with -l 2 (sound); vdim; g0-eliminant (elim_sing.py with g0 last on the basis or the
+  input); the dropped a6v row is harmless on h0 = 1 (N17 = 0 sub-chart [1]), so the points are genuine stage-10 jets
+  with nr2 != 0: then test stage 11 there (brief step 5) and the independent engine there (pcross + eliminant appended).
+- Plane targets: `[1]` at 65521 -> step 2 at 65519 (README); then (ii-a) first target holds mod p on h0 g0 (8h0+g0) != 0.
+
+## Waiting (historical)
 - For IIA10 rows in rounds/R8/JOBS.md (job B 29648036: line h0 = 1 AN, then plane B; job AN 29648037 afterok).
 - If the line target is NON-UNIT: (1) rerun it with -l 2 (sound); (2) vdim, and the g0-eliminant via Singular fglm
   (elim_sing.py, g0 last); (3) on h0 = 1 the dropped c17 is harmless (N17 = 0 sub-chart [1]), so the points are
