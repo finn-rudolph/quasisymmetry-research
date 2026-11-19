@@ -1,0 +1,9 @@
+{"input": "plane_s10_imag_65521.ms", "timeout": 180, "seconds": 153.941, "peak_kib": 1144296, "returncode": 0, "status": "unit", "reason": "", "variables": ["h0", "g0", "a6v", "s1v", "s2v", "s5v", "nr3", "tt"], "address_space_bytes": [3221225472, 3221225472], "last_degree": 8}
+Last solver lines: 
+Grobner basis has a single element
+No solution
+
+
+------------------------------------------------------------------------------------
+msolve overall time         153.88 sec (elapsed) / 391.31 sec (cpu)
+------------------------------------------------------------------------------------

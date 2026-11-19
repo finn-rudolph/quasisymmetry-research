@@ -1,8 +1,10 @@
-Last updated 2026-11-18 23:08 by X37
+Last updated 2026-11-18 23:10 by X37
 
 # X37 — formulation benchmarks for (AX)
 
 All (ii-a) statements below assume invariant vacuum jets, $k_0=1$, $s_0=0$, $g_0\ne0$. Write $r_j=\mathrm{nr}j$ and $y_j=\mathrm{ni}j$. A unit ideal with an inverse for $r_2$ excludes every jet with $r_2\ne0$ on the indicated domain over the algebraic closure of the tested field. Stage 11 imposes additional equations beyond stage 10.
+
+**On the entire $g_0=6$ line at stage 10, $r_2=0$ implies $y_2=0$ at both test primes.** The normalized second chart completed in 1.24 and 1.28 s. The first target $r_2$ remains open on the line.
 
 At the matched 180 s budget, the stage-11 chart rescaled by $r_2$ on $g=6,\ h\ne0$ reached degree 14 at 986 MiB. Native M27 reached degree 13 at 1210 MiB. At degree 13, the largest printed matrix used 4.69 times fewer entries in the rescaled formulation. Both long runs stopped at degree 16 under the local memory limit. This supports a bounded two-parameter cluster experiment. It leaves the symbolic $g=6$ first target open.
 
@@ -10,11 +12,14 @@ At the matched 180 s budget, the stage-11 chart rescaled by $r_2$ on $g=6,\ h\ne
 
 | Line and hypotheses | Stage | Evidence | Result |
 |---|---:|---|---|
+| $g=6$, every $h$, $r_2=0$ | 10 | **CLAIM**, 65521 and 32009 | $y_2=0$. The normalized symbolic runs returned units in 1.242 and 1.280 s at 32 MiB, with both boundary cases covered below. |
 | $g=-8h,\ h\ne0,\ r_2=r_3=0$ | 9 | **exact** over Q, referee pending | $y_2=0$. FLINT and Singular independently obtain a constant gcd from the same four integer equations. |
 | $g=-8h,\ h\ne0$, first target $r_2$ | 11 | **CLAIM**, primes 65521 and 32009 | Unit ideal in 124.59 and 147.27 s, respectively, with 1491 MiB peak RSS at each prime. The independent historical M27 calculation excludes all such jets already at stage 10 at both primes. |
 | $g=-8h,\ h\ne0,\ r_2=0$, $r_3$ free | 10 | **CLAIM**, same two primes | $y_2=0$. Native M27 unit in 37.617 and 43.636 s, respectively. After establishing $r_2=0$, run the $y_2$ target immediately. |
 | $h=0,\ g=6$, first target $r_2$ | 10 | **CLAIM**, same two primes | First-target units in 0.572 and 0.556 s. With $r_2=0$, the complementary $y_2$ target also gave units in 0.019 and 0.022 s. These decide (ii-a) on the single omitted fibre. |
 | $g=-8h,\ h\ne0,\ r_2=r_3=0$ | 9 and 10 | **CLAIM**, independent M27 engine at both primes | $y_2$-inverted units in 0.059 and 0.056 s at stage 9, and 0.075 and 0.074 s at stage 10. |
+
+On $r_2=0$ the raw stage-5 equation reads $(16h+g)b_1=-g y_2$ with $b_1=s_1+y_2$. On $g=6$ invert $h(16h+6)b_1$, scale nonsymmetric coordinates by $b_1$, and eliminate $a_j$ through the T rows. This leaves 21 equations and one inverse in seven variables. At $16h+6=0$ the same identity gives $y_2=0$ directly. At $h=0$ we separately obtain the units in the table. Native M27, with $r_2=0$ appended and $s_1$ inverted, timed out at degree 23 after 180.21 s and 2179 MiB on its smaller domain $h(8h+6)(16h+6)\ne0$. There $(16h+6)s_1=-2(8h+6)y_2$, so the two target inequations are equivalent. [Second-chart driver](secondary.sh) · [native control](runs/g6_second_65521_probe.txt).
 
 Without appending either jet, native M27's stage-10 diagonal $y_2$ target was still at degree 13 after 180.11 s, with peak RSS 954 MiB (65521). The extra $r_2=0$ equation alone therefore changes the local outcome. The earlier independent $r_3$ jobs took 10 h 31 min and 8 h 22 min, respectively, for a target that (ii-a) does not require.
 

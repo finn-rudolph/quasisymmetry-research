@@ -1,0 +1,25 @@
+pivot ni2 <- D[0,0,1] = g0*s1v; numerator terms 2
+pivot ni3 <- D[1,0,1] = 40461*g0^3; numerator terms 16
+stage 6 rows 1 largest 0 seconds 0.64
+pivot ni4 <- D[2,0,1] = 7407*g0^5; numerator terms 79
+pivot a2v <- T[2,1,0] = 53948*g0; numerator terms 13
+stage 7 rows 7 largest 86 seconds 0.64
+pivot ni5 <- D[3,0,1] = 54017*g0^7; numerator terms 405
+pivot a3v <- T[3,1,0] = 5475*g0^3; numerator terms 78
+stage 8 rows 13 largest 405 seconds 0.65
+pivot ni6 <- D[4,0,1] = 39042*g0^9; numerator terms 1303
+pivot a4v <- T[4,1,0] = 5655*g0^5; numerator terms 323
+stage 9 rows 29 largest 1281 seconds 0.67
+pivot ni7 <- D[5,0,1] = 5495*g0^11; numerator terms 3584
+pivot a5v <- T[5,1,0] = 45135*g0^7; numerator terms 1046
+stage 10 rows 45 largest 3522 seconds 0.75
+pivot nr4 <- T[0,0,3] = 60583*h0*g0^3; numerator terms 38
+pivot nr5 <- D[1,1,2] = 7064*h0^2*g0^5; numerator terms 177
+pivot s3v <- T[2,3,0] = 9876*h0^2*g0^3; numerator terms 73
+pivot nr6 <- D[2,1,2] = 7164*h0^4*g0^7; numerator terms 580
+pivot s4v <- T[3,3,0] = 6581*h0^4*g0^5; numerator terms 288
+pivot nr7 <- D[3,1,2] = 61720*h0^6*g0^9; numerator terms 1501
+pivot s6v <- D[1,0,5] = 180*h0^7*g0^10; numerator terms 2691
+time before writer 0.823
+{"line": "plane", "level": 10, "prime": 65521, "form": "imag_h", "variant": "rab", "variables": ["h0", "g0", "a6v", "s1v", "s2v", "s5v", "nr3", "tt"], "polynomial_count": 21, "bytes": 338301, "guard": "16*h0^2*g0*s1v + h0*g0^2*s1v", "sha256": "88cde3fcc985ddfef9d98133185d4ff2f854d9dcaa8cf1feadd1d814e8e06583", "max_terms": 2522, "max_degree": 26}
+generator wall 1.18 s, peak 48640 KiB

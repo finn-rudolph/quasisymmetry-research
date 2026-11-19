@@ -1,4 +1,4 @@
-# Last updated 2026-11-18 22:52 by X37
+# Last updated 2026-11-18 23:09 by X37
 """Build or verify a rational Nullstellensatz certificate on a localized axis chart."""
 import argparse
 import contextlib
@@ -14,19 +14,26 @@ from pathlib import Path
 
 from flint import fmpq, fmpq_mpoly_ctx, Ordering
 from conditional import system_on_diagonal, RUNS
-from generate import build
+from generate import build, parameters
 from parity import simplify
 sys.set_int_max_str_digits(0)  # exact, locally generated rational coefficients
 
 
-def generators(level, free_nr3, parity=False, h_only=False, first=None):
+def generators(level, free_nr3, parity=False, h_only=False, first=None, imag=None):
     with contextlib.redirect_stdout(io.StringIO()):
-        if first:
+        if first or imag:
             assert not (free_nr3 or parity or h_only)
-            form = "ratio_h" if first=="g6" else "chart"
-            _,names,rows,_ = build(first,level,0,form)
-            units = ("nr2",) if first=="point" else ("h0","nr2")
-            used = [n for i,n in enumerate(names) if n in units or any(f.degrees()[i] for _,_,f in rows)]
+            line = first or imag
+            form = ("imag_h" if line in ("g6","plane") else "imag") if imag else ("ratio_h" if line=="g6" else "chart")
+            raw,names,rows,_ = build(line,level,0,form)
+            jets = dict(zip(names,raw.gens()))
+            h,g = parameters(line,raw,jets)
+            raw_guard = jets["s1v"]*(16*h+g) if imag else jets["nr2"]
+            if line=="diag" or form.endswith("_h"):
+                raw_guard *= h
+            if line in ("hzero","plane"):
+                raw_guard *= g
+            used = [n for i,n in enumerate(names) if raw_guard.degrees()[i] or any(f.degrees()[i] for _,_,f in rows)]
         else:
             used, rows = system_on_diagonal(not free_nr3,level)
     if parity:
@@ -39,9 +46,9 @@ def generators(level, free_nr3, parity=False, h_only=False, first=None):
         den = math.lcm(*(int(c.q) for c in f.coeffs()))
         out[label] = (f*den).project_to_context(ctx)
     gen = dict(zip(ctx.names(),ctx.gens()))
-    if first:
-        guard = math.prod(gen[n] for n in units)
-        print("First chart",first,"stage",level,"variables",used,"rows",len(rows),"guard",guard,flush=True)
+    if first or imag:
+        guard = raw_guard.project_to_context(ctx)
+        print("Second chart" if imag else "First chart",line,"stage",level,"variables",used,"rows",len(rows),"guard",guard,flush=True)
     else:
         guard = gen["H" if parity else "h0"]
         if not h_only:
@@ -92,7 +99,9 @@ def unpack(data):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--level", type=int, choices=[8,9,10,11], default=10)
-    ap.add_argument("--first",choices=["point","diag","g6"],help="use the r2-inverted first chart")
+    charts = ap.add_mutually_exclusive_group()
+    charts.add_argument("--first",choices=["point","diag","g6"],help="use the r2-inverted first chart")
+    charts.add_argument("--imag",choices=["point0","hzero","g6","plane"],help="test r2=0, y2 nonzero on the selected locus")
     ap.add_argument("--free-nr3", action="store_true")
     ap.add_argument("--parity", action="store_true")
     ap.add_argument("--h-only", action="store_true")
@@ -105,10 +114,10 @@ if __name__ == "__main__":
     store = RUNS/(a.name+".certificate.json.xz")
     if a.verify:
         c = unpack(store.read_bytes())
-        ctx, rows = generators(c["level"], c["free_nr3"],c["parity"],c["h_only"],c.get("first"))
+        ctx, rows = generators(c["level"], c["free_nr3"],c["parity"],c["h_only"],c.get("first"),c.get("imag"))
         check(ctx,rows,c)
         raise SystemExit
-    ctx, rows = generators(a.level,a.free_nr3,a.parity,a.h_only,a.first)
+    ctx, rows = generators(a.level,a.free_nr3,a.parity,a.h_only,a.first,a.imag)
     labels = sorted((lab for lab,f in rows.items() if lab!="guard" and
                      all(not f.degrees()[ctx.names().index(v)] for v in a.omit_vars)),
                     key=lambda lab:(rows[lab].total_degree(), len(rows[lab]),lab)) + ["guard"]
@@ -149,7 +158,7 @@ print("X37_END");quit;
     for line in lines[lines.index("X37_START")+1:lines.index("X37_END")]:
         k,c,exps = line.split("|")
         terms.setdefault(labels[int(k)-1],[]).append([list(map(int,exps.split(","))),c])
-    cert = dict(level=a.level,free_nr3=a.free_nr3,parity=a.parity,h_only=a.h_only,first=a.first,
+    cert = dict(level=a.level,free_nr3=a.free_nr3,parity=a.parity,h_only=a.h_only,first=a.first,imag=a.imag,
                 variables=ctx.names(),multipliers=terms)
     check(ctx,rows,cert)
     if a.check_only:
