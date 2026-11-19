@@ -28,3 +28,20 @@ M53 `runs/planeB_Q.json` (sha256 9630d264...): 21 integer rows in (h0, g0, a6v, 
 
 ## Log
 - 14:17 setup: dirs, copies, NOTES.
+- 14:20 `biv_cert.py` (engine) reproduces the prior-art D_degasc mod 2147483587 (equal up to scalar); 17 s/prime alone,
+  32 s/prime with 4 workers. degasc: 64 primes (0-63), all with the same shapes/support, spare h-lines zero.
+- 14:31 `recon_biv.py` degasc: 63 primes (1953 bits) + check prime: all 279,086 coefficients reconstructed (max
+  bits num+den 840; integral primitive form: max 538 bits). `work/cert_degasc.json` (36.8 MB, not in git), content
+  sha256 743b39f2c1629d6931a8f0db20fea4cf58ef18427c81b7ffda36e9b354b35f6f.
+- 14:32 `verify_flint.py` degasc: IDENTITY VERIFIED (58 x-monomials, 1165 products, 2.7 s); faults N:12345, N:273000,
+  D:100, DROP:5000 all FAILED (as they must).
+- Closure analysis mod p (`closure_modp.py`, `local_modp.py`, prior-art D's at 2147483587): the three D' (D stripped of
+  h^4 g^9 / h^4 g^10 / h^4 g^8) have deg_h = total degree (161, 223, 217; h-leading coefficient constant, so [1:0:0] is
+  on none). Common zeros on g0 = 0: the origin and the 4 roots of q4 = 32 h^4 - 16 h^2 - 3 (h^2 = (2 +- sqrt 10)/8;
+  q4 is irreducible over Q; identified mod 37 primes: q4 = h^4 - h^2/2 - 3/32 mod p); D'(h, 0) = h^57 q4^2 r96 mod p.
+  At infinity only [0:1:0]; there the Newton polygons are single edges of weight (2, 1) (u = h/g, w = 1/g): weighted
+  orders 78 (degasc), 112 (nat), 108 (degasc_rev); 78*112/2 = 4368 = the Bezout deficit of S12 mod p.
+  At (+-alpha, 0) (the F_p-rational pair of q4 at 2147483587) every pair has local intersection 4 (Singular ds).
+  ord_g S12 = 2425 at 2147483587 = 2109 (origin) + 2*4 + 2*154: the F_p^2 pair carries 154 each mod p, but over Q-bar
+  the four q4 points are Galois conjugate with i <= 4 (conservation at the F_p pair), so ~300 intersections with
+  g0 != 0 reduce onto g0 = 0 at this prime: this prime is BAD for the closure; test other primes (res_modp.py).
