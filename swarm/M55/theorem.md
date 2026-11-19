@@ -1,4 +1,4 @@
-Last updated 2026-11-19 11:44 by M55 (Claude Opus 5.5)
+Last updated 2026-11-19 13:16 by M55 (Claude Opus 5.5)
 
 # M55: (AX0)(ii) at the simple zero, stage 10, over Q
 
@@ -12,8 +12,8 @@ Theorem A0 needs (AX0) at stage 10; stage 9 fails at 1554 exceptional h mod 3200
 
 Status (11:44): h = 0 EXACT (Part B, unrefereed). h != 0: EXACT except link 1 of the chain, which is the cluster
 request L1CERT (submitted 11:36: jobs 29656205-13, `cluster/README.md`); links 2-4, the reduction and the target step
-are exact. Before: CLAIM, `[1]` mod
-65521 and 32003 for h symbolic (jobs 29465281 / 29465278), h = 0 mod 65521 at stage 9 (M34).
+are exact. Before: CLAIM, `[1]` mod 65521 and 32003 for h symbolic (jobs 29465281 / 29465278), h = 0 mod 65521 at
+stage 9 (M34).
 
 ## Part A: h != 0
 
@@ -69,7 +69,9 @@ step as M34's "decided locally at stage 9, hence at stage 10", accepted by its r
 2. E_0 = -32k3v3^2 + 4k3v3 = 4k3v3(1 - 8k3v3), so k3v3 is 0 or 1/8.
 3. Branch k3v3 = 1/8 is empty: 1 = sum C_i F_i with F = (E with k3v3 = 1/8, T2 gM - 1) (H0a; support 2465).
 4. With k3v3 = 0: k4v4 = 0 (H0b, square 886); with k3v3 = k4v4 = 0: k3v1 = 0 (H0c), k3v2 = 0 (H0d), k4v2 = 0 (H0e).
-   These are point certificates (no parameter): D = 1. All checked by flint and by Singular (two column orders each).
+   These are point certificates (no parameter): D = 1, so one certificate per step suffices. All checked by flint and
+   by Singular (H0b-H0e in two column orders; H0a in order nat: 1071 rationals of <= 1264 bits, from 80 primes by
+   `recon_fast.py`).
 5. Hence all five targets vanish at h = 0.
 
 ## Controls and second engine
