@@ -32,6 +32,11 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`. Files: `INDEX.md`. Current round: `r
 
 ## Pending tasks
 
+- The user's instruction (18 Nov, before sleeping): launch M43 (lane A: generic validity of (AX)(i) at O*, Opus max)
+  and M44 (B1: a (W)-only example, Fable max) after prior-art checks; when another lane slot frees, start B2 (Boozer QS
+  as a circle action; long shot, Fable max) after a prior-art check, OR something more valuable if new results point
+  to it. Keep the 4-lane cap.
+
 0. When the last round-7 jobs have ended (M26 S0, M27 AXP2/AXh0 65521, M37 TS*), delete their drivers
    `swarm/ORCH/cluster/{m26_s0_job.sh,m27_axp_job2.sh,axguard_job2.sh,m37_ts_job.sh}` and the list in `rules/CLUSTER.md`.
 
