@@ -1,0 +1,126 @@
+"""M41: eliminant of (AX)-type statements on a line through parameter space, mod p (exceptional values on the line
+over the algebraic closure of F_p).
+
+usage (repository root):
+  python swarm/M41/line_elim.py --part iib --p 107 --L 9 --line g0=-16*t,h0=t [--target s1v] [--timeout 900]
+         [--work DIR] [--json OUT]
+--line: each parameter as an affine function of the line parameter t (integers mod p): 'h0=t,g0=-16*t' or
+'h0=0,g0=t' or 'h0=3,g0=5,s0=t'.  The conditions (M31 export, stage <= L) are restricted to the line, eliminated
+linearly with numeric pivots (t protected), then msolve -g 2 -e k with t last and the Rabinowitsch target (or none:
+the ideal itself for part i), and the elimination ideal in t is factored over F_p (python-flint).
+Output: degree of the eliminant, factor degrees with multiplicities, F_p-roots.  Evidence: mod p (CLAIM).
+Guards are NOT saturated: roots where g0 (or s0 for i) vanishes on the line must be discarded by the reader.
+"""
+import sys, os, time, json, argparse, re
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')))
+from flint import nmod_mpoly_ctx, nmod_poly, Ordering
+from qslib.engines.axis import lin_elim
+from qslib import msolve as qm
+from census import PARTS, load_export, ROOT
+
+
+def parse_line(spec, params, p):
+    """'h0=t,g0=-16*t+3' -> {param: (a, b)} meaning param = a*t + b."""
+    out = {}
+    for item in spec.split(','):
+        k, v = item.split('=')
+        v = v.replace(' ', '').replace('-', '+-')
+        a = b = 0
+        for term in v.split('+'):
+            if not term:
+                continue
+            if 't' in term:
+                c = term.replace('*t', '').replace('t', '')
+                a += int(c) if c not in ('', '+', '-') else (-1 if c == '-' else 1)
+            else:
+                b += int(term)
+        out[k] = (a % p, b % p)
+    missing = [q for q in params if q not in out]
+    if missing:
+        raise SystemExit('line: missing parameters %s' % missing)
+    return out
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('--part', required=True, choices=sorted(PARTS))
+    ap.add_argument('--p', type=int, required=True)
+    ap.add_argument('--L', type=int, default=10)
+    ap.add_argument('--line', required=True)
+    ap.add_argument('--target', default=None, help="default: the first target of the part; 'none' for part i")
+    ap.add_argument('--export', default=None)
+    ap.add_argument('--timeout', type=float, default=900)
+    ap.add_argument('--threads', type=int, default=1)
+    ap.add_argument('--work', default=None)
+    ap.add_argument('--json', default=None)
+    a = ap.parse_args(argv)
+    p = a.p
+    exp, params, tdef = PARTS[a.part]
+    target = (tdef[0] if tdef else None) if a.target is None else (None if a.target == 'none' else a.target)
+    t0 = time.time()
+    ctx, names, conds = load_export(a.export or os.path.join(ROOT, exp), p, a.L)
+    line = parse_line(a.line, params, p)
+    # new ring: the unknowns (names without the parameters) and t last
+    unk = [n for n in names if n not in params]
+    names2 = unk + ['t']
+    ctx2 = nmod_mpoly_ctx.get(names2, p, Ordering.degrevlex)
+    g2 = dict(zip(names2, ctx2.gens()))
+    img = []
+    for n in names:
+        if n in params:
+            aa, bb = line[n]
+            img.append(g2['t'] * aa + bb)
+        else:
+            img.append(g2[n])
+    polys = [f.compose(*img, ctx=ctx2) for st, f in conds]
+    polys = [f for f in polys if not f.is_zero()]
+    red, subs, _ = lin_elim(polys, names2, p, protect=(('t',) + ((target,) if target else ())))
+    used = [n for n in names2 if any(f.degrees()[names2.index(n)] for f in red)]
+    if 't' not in used:
+        used.append('t')
+    print('line %s, %s, p=%d, L=%d: %d conditions -> %d after elimination, %d variables %s (%.1fs)' % (
+        a.line, a.part, p, a.L, len(polys), len(red), len(used), used, time.time() - t0), flush=True)
+    work = a.work or os.environ.get('TMPDIR', '/tmp')
+    os.makedirs(work, exist_ok=True)
+    tag = re.sub(r'[^A-Za-z0-9]+', '_', a.line)
+    path = os.path.join(work, 'line_%s_%d_L%d_%s_%s.ms' % (a.part, p, a.L, tag, target or 'base'))
+    variables = [n for n in used if n != 't'] + ['t']
+    tg = ctx2.gens()[names2.index(target)] if target else None
+    w = qm.write_input(path, red, p, variables, target=tg)
+    nelim = len(w.variables) - 1
+    r = qm.run_msolve(path, timeout=a.timeout, mode='g2', threads=a.threads, elim=nelim)
+    ans = r.answer
+    rec = dict(part=a.part, p=p, L=a.L, line=a.line, target=target, nvars=len(w.variables), npolys=len(red),
+               seconds=round(r.seconds, 1), rss_mb=(r.max_rss_kb or 0) // 1024)
+    if not ans.ok:
+        rec['status'] = 'NOANS: ' + ans.reason[:100]
+    elif ans.is_unit:
+        rec['status'] = 'unit'
+    else:
+        el = ans.elimination_ideal()
+        rec['status'] = 'eliminant'
+        rec['n_elim'] = len(el)
+        polys_t = []
+        for s in el:
+            d = qm.parse_polynomial(s, ['t'])
+            coeffs = [0] * (max(k[0] for k in d) + 1)
+            for k, c in d.items():
+                coeffs[k[0]] = int(c) % p
+            polys_t.append(nmod_poly(coeffs, p))
+        E = polys_t[0]
+        for q in polys_t[1:]:
+            E = E.gcd(q)
+        rec['degree'] = E.degree()
+        fac = E.factor()[1]
+        rec['factor_degrees'] = sorted([(q.degree(), e) for q, e in fac])
+        rec['roots'] = sorted(int(-q[0] * pow(int(q[1]), -1, p) % p) for q, e in fac if q.degree() == 1)
+        rec['t_power'] = next((e for q, e in fac if q.degree() == 1 and int(q[0]) == 0), 0)
+    print(json.dumps(rec), flush=True)
+    if a.json:
+        with open(a.json, 'a') as fh:
+            fh.write(json.dumps(rec) + '\n')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
