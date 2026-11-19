@@ -1,8 +1,8 @@
-Last updated 2026-11-19 00:58 by M43 (Claude Opus 5.5)
+Last updated 2026-11-19 01:42 by M43 (Claude Opus 5.5)
 
 # M43 notes (memory; a fresh agent continues from MISSION.md + this file)
 
-Status (00:58): step 1 DONE (exact certificate at p0, two checkers). Next: step 2/3 (infinity over p0, stage 9), step 4 (O*).
+Status (01:42): step 1 DONE (exact certificate at p0, two checkers). Working on O* (local expansions, exact at rational p).
 
 ## Plan (MISSION.md order)
 1. Exact certificate: stage-<=10 system at p0 = (1,-2,3/2) (M31 exporter, M42 slice core: 5 core + 13 stage-10 polys
@@ -33,3 +33,16 @@ Status (00:58): step 1 DONE (exact certificate at p0, two checkers). Next: step 
 - 00:56 checker B `check_cert_singular.py` (70 s): Singular redoes the substitutions from text (pivot rows checked
   linear with constant coefficient), derived rows proportional to g_i, sum a_i g_i - 1 == 0: VERIFIED; with --fault:
   IDENTITY_OK 0, NOT verified. => Lemma 1 hypothesis (a) EXACT in this model (K40: checker B off python-flint/qslib).
+- 01:05 `ostar.py` (library + CLI): exact local expansion at O*(p) for rational p: chart nr2 = 1, kernel frame
+  (S2 = a, I2 = 32/g0 + b), the two image rows (f0, f2) solved for (u1, u3) by Newton, cokernel combinations psi_1..3
+  (c = e1, e3, (-16384, 0, -1081344, 0, 1) at p0) truncated at total degree T in (sigma, a, b); cached in runs/cache/.
+  Reproduces the prior-art tJ4 numbers (psi_3 weight-4 part, psi_2 weight-5 part).
+- 01:15 At sigma = 0 the lowest parts of psi_1..3 are all divisible by a: tangent directions at O* (p0): a = 0 and
+  a/b = -8 (C5, exact: 24/(g0 s0)), -9.93, -11.15 (roots of 113564 t^2 + 2393600 t + 12570624): four branches.
+  `branch0.py`: the branch tangent to a = 0 is a = b^2 (4/49 - b/686 - 3 b^2/76832 - ...), common to psi_1..3 (C2?).
+  `branch_w.py`, `branch_res.py`: near this branch, regime sigma = b^4 s, at = b^3 t: psi_3 fixes t, the two residuals
+  start at b^8 with leading coefficients 2985984 s/74431, -2460672 s/74431 at p0 (no s^2 term): no branch there.
+- 01:40 CORRECTION of M42 result row 10 (sink_num): `esc_num.py 1,-2,1 0,0,1 1/10 1/100 1/1000`: the real root of
+  largest |nr2| at p = (1,-2,1+eps) is the SAME point for eps = 0.1, 0.01, 0.001 (sigma = 1/nr2 = 2.2967e-10, a =
+  -7.08e-4, b = 5.05e-3, N3 = 1.23e-7; moves only in the 4th digit): it does NOT escape as eps -> 0. M42's evidence that
+  the h0 = s0 escape goes to O* is void; where the escaping (real, since the drop is by 1) sheet goes is unknown.
