@@ -1,4 +1,4 @@
-Last updated 2026-11-19 11:44 by M55 (Claude Opus 5.5)
+Last updated 2026-11-19 11:43 by M55 (Claude Opus 5.5)
 
 # M55 NOTES: (AX0)(ii) at the simple zero, stage 10, exact over Q for all h (M53's chain of line certificates)
 
@@ -112,3 +112,8 @@ for all five (jobs 29465281 / 29465278). h = 0: decided locally mod p at stage 9
 - 11:42 second engine (M35 adapted variables via M34's original ax0_adapted.py in the private root; `ms_sing_check.py`,
   Singular std, inputs linted): stage 10, h = 3, mod 65521 and 65519: base = (nr2, nr3, ni2, ni3, ni4, ni5, ni6,
   T2 a2 - c), targets nr2 ni2 s1 nr3 ni3 all unit (`runs/second_engine_h3.txt`).
+- 11:38 `verify2_sing.py`: cofactors written in chunks of 20000 terms (env V2_CHUNK; tested with V2_CHUNK=50/1000 on
+  L2c, H0b, H0a, M53's k4v4: VERIFIED, faults FAILED); ORCH told (pull before verify2 jobs start; optional).
+- 11:41 positive control considered (stage-9 analogue of link 1, where 1554 exceptional h exist mod 32003): stage-9
+  export over Q 28 equations / 10 unknowns, but the k3v3 support is 36209 unknowns (5x link 1): not run locally.
+- Waiting for L1CERT (from here on nothing local is left; a fresh agent continues from the Status paragraph).
