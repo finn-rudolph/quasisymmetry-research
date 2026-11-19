@@ -1,4 +1,4 @@
-Last updated 2026-11-19 01:09 by M43 (Claude Opus 5.5)
+Last updated 2026-11-19 01:27 by M43 (Claude Opus 5.5)
 
 # M43: generic validity of (AX)(i): the exact slice, the reduction to stage 9, and the state at infinity
 
@@ -94,6 +94,57 @@ D[4,0,1]; `rawpiv.py`); it cancels from the stage-9 core, so the stage-9 elimina
 Consequence: generic validity of (AX)(i) now needs only (b9) (and (c)). (b9) is about the exact symbolic stage-9
 core alone; no stage-10 polynomial with symbolic parameters is needed.
 
-## 3. At infinity over p0 (state of (b9); work in progress)
+## 3. At infinity over p0: what is known about (b9)
 
-See `NOTES.md` (log 01:05-01:42) and `result.md` for the current evidence. Section to be completed.
+Chart nr2 = 1 of P(1, B), B = (2, 4, 1, 3, 2): sigma = 1/nr2, S1 = s1/nr2^2, S2 = s2/nr2^4, N3 = nr3/nr2^3,
+I2 = ni2/nr2^2; Phi_j = sigma^{d_j} f_j = sum_k sigma^k L_{j,k}(p; S) (d_j generic B-degrees; no coefficient of F vanishes
+at p0, so d_j(p0) = d_j). Points of Z9 at infinity have sigma = 0 and L_{.,0}(p; S) = 0 (the B-faces).
+
+**Lemma 3 (first residual; proved).** Let z be a zero of the B-faces at p0 where J0 = dL_{.,0}/dS has rank 3, lying on
+a component C(p0) of V(L_{.,0}(p0)) that persists: there is a family C(p), p near p0, of curves of common zeros of the
+five B-faces with C(p0) = C near z. If c^T L_{.,1}(p0; z) != 0 for some c in the left kernel of J0, then a
+neighbourhood of (p0, z) in U x P(1, B) contains no point of X9.
+*Proof.* Three rows with independent gradients define, by the implicit function theorem in (p, sigma, S), a smooth
+manifold M near (p0, 0, z), parametrised by (p, sigma, u). On M at sigma = 0 the two remaining B-faces vanish (M n
+{sigma = 0} is C(p) near z by persistence and dimension), so the two remaining Phi_j restricted to M are sigma R_j with
+R_j analytic and, for c spanning the left kernel, the combination c^T Phi restricted to M equals
+sigma (c^T L_{.,1}(p0; z) + O(|p - p0| + |sigma| + |u - u*|)). Points of X9 have sigma != 0, so near (p0, z) they
+would need this bracket to vanish; it does not. QED
+(The same with rank 4 at an isolated orbit and the 5x5 determinant det[J0 | L_{.,1}]; and in charts with nr2 = 0 on
+the B_k-fold cover.)
+
+**Facts (exact at the stated rational points; "for all p" is a CLAIM unless said).**
+1. Round-1 bad set (`bad1.py`, Singular over Q): Bad(p) := V(L_{.,0}, all 4x4 minors of [J0 | L_{.,1}]) (the points
+   where Lemma 3 does not apply because rank J0 <= 2 or all first residuals vanish) has the same five pieces at p0,
+   (1, -2, 1) and (3, 5, 7): the point z_axis = [0:0:1:0:0]; O*(p); a point z6(p) of C6 with nr2 = 0 (at p0:
+   29 s1 + 30 ni2 = 0 = 841 s2 - 472 ni2^2); the whole curve C1 = {nr2 = nr3 = 0, s1 = -ni2}; and the orbit
+   z5(p) = {s1 = -2 ni2, s2 = (2/h0) ni2^2, nr2^2 = -(h0/2) ni2, nr3 = -(2/(3 h0)) nr2 ni2} (in the chart:
+   S = (4/h0, 8/h0^3, 4/(3 h0^2), -2/h0)), which lies on the sextic C2. Isolated orbits with rank J0 = 4 are not
+   tested by Bad (they need the 5x5 determinant): open.
+2. Along C5 (exact for all p, M42 2.2(b), so persistence holds) at p0 (`resid_c5.py`, exact): rank J0 = 3 except at
+   I2 = 0 (z_axis) and I2 = -16 (O*); the first residuals are 2304 (I2 + 16)^4 and
+   18432 (I2 + 16)^4 (3 I2^2 + 256 I2 - 49920). By Lemma 3 every point of C5 over p0 in the chart nr2 = 1 other than
+   O* and z_axis is not in Z9 (PROVED; the point C1 n C5 has nr2 = 0 and is not covered).
+3. For C6, C2 and the isolated orbits, Lemma 3 also needs persistence, i.e. their equations over Q(h0, g0, s0); not
+   computed (only at rational points). C1 fails round 1 entirely at stage 9 (M42; here exact over Q at three points).
+4. O* (`ostar.py`, `dir211.py`, `branch0.py`, `branch_res.py`, exact at rational p): rank J0 = 2; at sigma = 0 four
+   boundary branches through O* (tangent a = 0, a/b = 24/(g0 s0) (C5), and two more); in the weighting
+   (sigma, a, b) = (2, 1, 1) the hidden syzygy psi_1^(5) = l psi_3^(4) holds exactly, and after it the initial system
+   has no common zero with sigma != 0 (GB [1]) at all nine test points, including p0, three points of h0 = s0 and
+   points of the three other drop planes. Near the branch tangent to a = 0, a = b^2 (4/49 - b/686 - ...), in the
+   regimes sigma = b^3 s and b^4 s the residuals are c1 b^7 s, c2 b^8 s with c1 c2 != 0 at p0 and at (1, -2, 1): no
+   solution there. The other two branches, C5's branch near O*, and the intermediate regimes are NOT analysed.
+5. The drop plane h0 = s0 escapes to z5, not to O* (`esc_num.py`, `esc_match.py`, numerical: on p = (1, -2, 1 + eps)
+   the real root with B-norm 4.6e4 at eps = 1e-2 and 4.4e6 at eps = 1e-3 tends to z5; sigma ~ eps^2, S - z5 ~ eps).
+   M42's evidence for O* as a sink (its result row 10) is void: the root it followed does not move with eps (B-norm
+   1.74e10 at eps = 0.1, 0.01, 0.001). At z5 (`zpt2.py`, exact): rank J0(z5) = 2 at p0 and at s0 = 2, 7/3 (h0 = 1,
+   g0 = -2), but rank 1 at (1, -2, 1) on h0 = s0 (positive control); at p0 the (2,1,1)-initial forms are
+   c1 w^2, c2 w^2, c3 (1593 w^2 - 2744 sigma) with w = 7a - 2b: no common zero with sigma != 0 (GB [1]). The regimes
+   along the boundary curve through z5 (direction 7a = 2b) are NOT analysed.
+
+**What (b9) still needs.** (i) Persistence (equations over Q(p)) of C2, C6 and the isolated orbits, and the
+rank-4 test at the isolated orbits; (ii) local analyses at the special points z_axis, z6, C1 n C5, O* and z5 covering
+all regimes (the weighted tests above cover one regime each), and along all of C1 (second order: C1 fails round 1);
+(iii) charts with nr2 = 0 for C1 and z6. Each local analysis must be uniform for p near p0 (coefficients that vanish
+at p0 but not identically would add branches). With the stage-10 polynomials of CORE10, C1 is expected to pass round 1
+(M42: at p0 stage-10 round 1 leaves only O* and C1 n C5), but those polynomials then need persistence too.

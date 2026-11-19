@@ -1,8 +1,8 @@
-Last updated 2026-11-19 01:24 by M43 (Claude Opus 5.5)
+Last updated 2026-11-19 01:27 by M43 (Claude Opus 5.5)
 
 # M43 notes (memory; a fresh agent continues from MISSION.md + this file)
 
-Status (01:16): step 1 DONE (exact certificate at p0, two checkers). Working on O* (local expansions, exact at rational p).
+Status (01:27, FINAL): step 1 exact (Prop 1); Lemma 2 (reduction to stage 9); (b9) NOT proved: state in theorem.md Sec. 3; O* is not the h0 = s0 sink (z5 is).
 
 ## Plan (MISSION.md order)
 1. Exact certificate: stage-<=10 system at p0 = (1,-2,3/2) (M31 exporter, M42 slice core: 5 core + 13 stage-10 polys
@@ -71,3 +71,11 @@ Status (01:16): step 1 DONE (exact certificate at p0, two checkers). Working on 
   `resid_c5.py` (exact, p0): along C5 (nr2 = 1 chart) residuals 2304 (I2+16)^4, 18432 (I2+16)^4 (3 I2^2 + 256 I2 -
   49920); rank drops at I2 = 0 (z_axis) and I2 = -16 (O*): C5 is cleared except O*, z_axis, C1 n C5 (persistence of C5
   is exact, M42 2.2(b)).
+- 01:27 eps = 1e-4 confirms: escaping root sigma = 4.58e-9 (eps^2 scaling), chart point -> z5 = (S1,S2,N3,I2) = (4,8,4/3,-2).
+  The two huge roots near O* (B-norm 1.74e10, 9.57e6) do not move with eps (affine points very close to O*).
+- 01:27 `zpt2.py` (exact, rank-2 local test): at z5 rank J0 = 2 at p0, s0 = 2, 7/3 (h0 = 1, g0 = -2) but rank 1 at
+  (1,-2,1) on h0 = s0 (positive control). At p0 the (2,1,1)-initial forms are c1 w^2, c2 w^2, c3(1593 w^2 - 2744 sigma),
+  w = 7a - 2b: no common zero with sigma != 0 (GB [1]); regimes along the curve through z5 not analysed.
+  (`zpt.py` = rank-3 version, unused: z5 has rank 2.) Lesson: `pkill -f` from a shell whose command line contains the
+  pattern kills that shell (K31) - kill by PID.
+- 01:27 theorem.md Sec. 3 (Lemma 3 first residual, facts 1-5, what (b9) still needs) and result.md written. FINAL.
