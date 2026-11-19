@@ -1,0 +1,9 @@
+{"input": "point_rab_large.ms", "timeout": 180, "seconds": 0.186, "peak_kib": 20384, "returncode": 0, "status": "unit", "reason": "", "variables": ["a2v", "s1v", "nr2", "nr3", "nr4", "nr7", "tt"], "address_space_bytes": [3221225472, 3221225472]}
+Last solver lines: 
+Grobner basis has a single element
+No solution
+
+
+------------------------------------------------------------------------------------
+msolve overall time           0.17 sec (elapsed) /  0.26 sec (cpu)
+------------------------------------------------------------------------------------

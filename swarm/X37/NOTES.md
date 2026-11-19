@@ -1,4 +1,4 @@
-Last updated 2026-11-18 21:50 by X37
+Last updated 2026-11-18 21:53 by X37
 
 # X37 work log
 
@@ -11,3 +11,4 @@ Active. Stage-10 (AX)(ii-a), s0 = 0, k0 = 1, nr2 != 0. M41 had no bulletin entry
 - Matched g0 = 6 baseline at 65521: M27 reached degree 13, peak 1,210 MiB in 180 s; the unrestricted chart reached degree 10, 1,470 MiB. At common degree 10 the largest printed dimensions were 6,074 x 17,360 (M27) and 30,279 x 70,627 (chart). The chart covers the pivot boundaries omitted by M27. M27's current generator gave 28 rows with maximum 5,479 terms, consistent with its stored full local generation log; the prior-art check quoted a smaller maximum. Exact timing and reproducible controls are in runs/ and report.py. The g0 = -8h0 baseline is in progress.
 - On g0 = -8h0, the local M27 nr2 probe also timed out at 180 s (1,327 MiB). The chart's degree-13 matrix had 45,721 x 62,188 entries versus 167,191 x 236,983 for M27, but its peak resident memory was higher and neither completed. The separate, previously decided ni2 target with nr2 and nr3 appended returned [1] in 0.075 s at 65521 and 0.074 s at 32009. This is a two-prime CLAIM on this line under the appended hypotheses. The unappended first-target run above concerns nr2. A rational conditional check of the inexpensive appended branch is worth a short probe.
 - Raising the unrestricted g0 = 6 chart to stage 11 gave 69 conditions instead of 39 (17 versus 15 solver variables). In the matched 180 s probe 53/54 printed (degree, selected, rows, columns) entries matched stage 10; both stopped inside the identical degree-10 matrix. Peaks were 1,499 versus 1,470 MiB. Evidence concerns this bounded workload; a possible benefit after that matrix is unmeasured. The degree-drop control has started.
+- Guarding the two reported stage-9 degree-drop points h = 2, 6 of the g = 6 line also left stage 10 undecided at 180 s, degree 10, with higher peak memory (1,741 MiB). On g = -8h the same factors are nonzero constants times h wherever g != 0, so the additional guard has no new locus. Large-prime tests are running.

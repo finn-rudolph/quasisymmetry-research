@@ -1,0 +1,9 @@
+{"input": "point_sat_large.ms", "timeout": 180, "seconds": 1.017, "peak_kib": 160076, "returncode": 0, "status": "unit", "reason": "", "variables": ["a2v", "s1v", "nr2", "nr3", "nr4", "nr7"], "address_space_bytes": [3221225472, 3221225472]}
+Last solver lines: max. basis hash table size     2^17
+-----------------------------------------
+
+
+
+------------------------------------------------------------------------------------
+msolve overall time           1.00 sec (elapsed) /  1.22 sec (cpu)
+------------------------------------------------------------------------------------
