@@ -1,4 +1,4 @@
-Last updated 2026-11-19 00:34 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-19 01:54 by the orchestrator (Claude Opus 5.5)
 
 # Knowledge base: lessons across all rounds
 
@@ -183,7 +183,10 @@ K1-K37: added 2026-11-18, extracted from rounds 1-7 by three agents and merged b
   are mod p at p0 (some at three more points). Not shown: that the closure of X10 (not X9) meets O* over p0.
 - Evidence: exact (B-faces) / CLAIM mod p (rest). Source: M42 `theorem.md` Sec. 2-3, `REVIEW.md`; added 2026-11-18 by
   the referee of M42
-- Reopen if: a weighted blow-up at O* separates the curve C5, or symbolic degree-falling elements appear.
+- Update (M43, 19 Nov): the reduction to stage 9 (M43 Lemma 2) and an exact local residual lemma clear smooth persistent
+  boundary curves (C5 in 10 s); round 1 fails at five pieces (z_axis, O*, z6, C1, z5), and O* is NOT the h0 = s0 sink (K47).
+- Reopen if: the symbolic B-face decomposition shows that C2, C6, C3, C4 persist, and the local tests at the special points
+  can be made uniform in p.
 
 ## B. Methods and tools
 
@@ -240,7 +243,9 @@ K1-K37: added 2026-11-18, extracted from rounds 1-7 by three agents and merged b
   (b) fraction-free elimination as a straight-line program, chart by chart, two independent checkers (M31); (c) exact
   resultants with degree bounds (X30); (d) for one parameter t, lifts over Q(t) in several variable orders, gcd of the
   targets (M22/X34: c(4k-13)^4); run time depends strongly on the order (M31 LD: 1.8 h vs > 11.5 h). Reduce first,
-  certify after. Checker pitfall: Singular reading stdin continues after an error and still prints VERIFIED; read the
+  certify after. (e) Restricted-support lift: cofactor supports from a Singular `lift` mod p, then the restricted linear
+  system solved exactly over Q (flint, Dixon) and verified (M43: 18 polynomials in 5 variables at p0, 2913 x 3071, 70-160 s,
+  where Singular `std` over Q gave nothing in 600 s). Checker pitfall: Singular reading stdin continues after an error and still prints VERIFIED; read the
   full output and test every checker by fault injection.
 - Evidence: proved (certificates refereed). Source: M31 `theorem.md`, `result.md` Sec. 4; M34 `cert_subset.py`; X30
   `certificate.md`; X34 `result.md`; `swarm/M31/cluster/lineD_gcd.py`
@@ -395,6 +400,14 @@ K1-K37: added 2026-11-18, extracted from rounds 1-7 by three agents and merged b
 - Evidence: exact against float comparison. Source: M40 `NOTES.md` (dead ends), `REVIEW.md`; added 2026-11-19 by the
   referee of M40
 - Reopen if: a weighting of the jet coordinates by level brings the real jets to size O(1).
+
+### K47. A large root is not an escaping root
+- Lesson: To find where solutions escape near a drop locus, follow one root across at least three eps and check that
+  its B-norm grows like eps^-k. Taking "the largest root" at one eps can pick a static huge root. M42 did that: its
+  "escape to O*" was a fixed root of B-norm 1.74e10; the real h0 = s0 escape goes to the orbit z5.
+- Scope: stage-9 core of (AX)(i) on p = (1, -2, 1 + eps), eps = 1e-2 to 1e-4; other drop planes not tracked.
+- Evidence: numerical (msolve roots, 60-digit Newton by the referee). Source: M43 `esc_num.py`, `esc_match.py`,
+  `REVIEW.md`; added 2026-11-19 by the referee of M43
 
 ## C. Process
 
