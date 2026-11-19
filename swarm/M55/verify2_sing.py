@@ -1,5 +1,6 @@
-# Last updated 2026-11-19 10:58 by M55 (copy of swarm/M53/verify2_sing.py; M55: membership form 'rhs' (the identity is
-# L * D(t) * rhs - sum ... == 0, rhs parsed here from the line file; integer coefficients asserted); asserts D != 0)
+# Last updated 2026-11-19 11:38 by M55 (copy of swarm/M53/verify2_sing.py; M55: membership form 'rhs' (the identity is
+# L * D(t) * rhs - sum ... == 0, rhs parsed here from the line file; integer coefficients asserted); asserts D != 0;
+# cofactors written in chunks of 20000 terms (no single huge Singular statement); --rss)
 """Second, independently written verifier of a cert_line.py certificate (K40): own parsing, integer scaling in pure
 Python, all polynomial arithmetic in Singular (characteristic 0).  Shares no code with cert_line.py.
 
@@ -142,8 +143,11 @@ def main():
     out.append('poly RHS = %s;' % rhs_s)
     out.append('poly S = (%s) * RHS;' % '+'.join(term(c, mono(names, [k])) for k, c in enumerate(Dint) if c))
     out.append('poly C; int nterms = 0;')
+    CH = int(os.environ.get('V2_CHUNK', '20000'))  # M55: cofactors written in chunks of CH terms (one statement each)
     for i, lst in sorted(cof.items()):
-        out.append('C = ' + '+'.join(term(c, mono(names, e)) for c, e in lst) + ';')
+        out.append('C = 0;')
+        for a in range(0, len(lst), CH):
+            out.append('C = C + ' + '+'.join(term(c, mono(names, e)) for c, e in lst[a:a + CH]) + ';')
         out.append('nterms = nterms + size(C); S = S - C * F%d;' % i)
     out.append('print("COFACTOR_TERMS " + string(nterms));')
     out.append('print("REMAINDER_TERMS " + string(size(S)));')
