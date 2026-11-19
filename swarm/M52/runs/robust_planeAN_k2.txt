@@ -16,3 +16,5 @@ add 15 deg 8 terms 148
 add 22 deg 9 terms 208
 add 5 deg 9 terms 235
 add 14 deg 9 terms 236
+drop 22 deg 9
+drop 15 deg 8

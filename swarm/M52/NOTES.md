@@ -1,4 +1,4 @@
-Last updated 2026-11-19 09:12 by M52 (Claude Opus 5.5)
+Last updated 2026-11-19 09:14 by M52 (Claude Opus 5.5)
 
 # M52 notes: (AX)(ii-a) first target, all (h0, g0), split symbolic core
 
@@ -67,6 +67,13 @@ Status: setting up; line runs of chart AN (subset) starting.
   (737-element basis, 60 s, 0.55 GB; -l 44, so not a sound non-unit) (`runs/lBr9_g6.txt`). So L' vanishes on V9 over
   the line: this is the planted set of the control (stage-10 rows then remove it). Eliminant in h0 at p = 101 (-l 2,
   -e 5) running; census side: no F_101-point (above), so expect no linear factor over F_101.
+
+- V9 is irreducible over F_p(h0, g0) (likely): the degree-338 eliminant of zt at (3,5) factors as
+  [1, 6, 18, 86, 227], at (1234, 40000) as [10, 32, 296]: no common refinement (`work/fac9.py`).
+- No degree gain from: g0- or h0-power rescaling of jets on the plane; the quotient chart g0 = c h0, u = h0^2 (chart B
+  unchanged, AN worse) (`work/resc.py`, `work/uchart2.py`).
+- Chart A (substituted) with ratio on h0 = 1: degrees 10-21, no polynomial linear in an unknown (a2v >= 2, s1v >= 4,
+  nr3 >= 2): the prior art's "split chart A again" is not available in this form.
 
 ## Next
 - chart AN on g0 = 6 with the subset, -l 44 -m 300, 4 threads, 25 min; then h0 = 1; chart B subsets; plane.
