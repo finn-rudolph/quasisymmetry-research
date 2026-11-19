@@ -110,3 +110,9 @@ CEN2 (special lines), CEN3 (h0 = 0 over F_p-bar), CEN4 (stage-9 control on h0 = 
   (`runs/iia/h0_special_p*_L*.txt`). The hits are F_101-points of larger Galois orbits. (Lesson: small rational
   reconstructions mod 101 are cheap coincidences.)
 - CEN5 submitted (29613846-48, sentinel 29613849). Waiting for CEN2-5.
+- 01:50 SIGN SYMMETRY (exact, monomial supports of M31's exports over Q; `sign_symmetry.py`): for (ii-a), (i) and
+  (ii-b) the substitution (h0, g0, s0) -> -(h0, g0, s0), a_n -> -a_n, s_j -> -s_j, ni_n -> -ni_n, nr_n -> nr_n maps
+  every condition to +-itself (unique sign pattern). Hence every exceptional set E_L of these parts is invariant under
+  parameters -> -parameters: hits come in +- pairs (control lines; h0 = 0: +-25, +-30 mod 101), censuses could visit
+  half the points, and on h0 = 0 the eliminant in g0 is even (a u = g0^2 chart could halve CEN3; not tried).
+- 01:40 CEN3peek (ORCH): all four CEN3 jobs still in step 1 (stage-9 RUR on h0 = 0) after ~2 h, 8 cores, 64G.
