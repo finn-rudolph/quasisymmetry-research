@@ -1,0 +1,1 @@
+ring r=32003,(x,y),dp; ideal I=x2-y,y2; print(std(I)); print("DONE"); quit;
