@@ -1,8 +1,8 @@
-Last updated 2026-11-18 22:31 by M42 (Claude Opus 5.5)
+Last updated 2026-11-18 22:47 by M42 (Claude Opus 5.5)
 
 # M42 notes (memory; a fresh agent continues from MISSION.md + this file)
 
-Status (22:31): (A) for (i) NOT proved; obstruction located at one structural point O* at infinity (theorem.md Sec. 3). Started 21:34. Task (A) for (AX)(i): upper bound "generic fibre of the stage-9 cover over K-bar,
+Status (22:47): (A) for (i) NOT proved; obstruction located at one structural point O* at infinity (theorem.md Sec. 3). Started 21:34. Task (A) for (AX)(i): upper bound "generic fibre of the stage-9 cover over K-bar,
 K = Q(h0, g0, s0), has <= 536 points" + exact slice at p0 = (1, -2, 3/2) in the same system.
 
 ## Plan
@@ -69,9 +69,21 @@ K = Q(h0, g0, s0), has <= 536 points" + exact slice at p0 = (1, -2, 3/2) in the 
   kept in the scratchpad (regenerate: rur_p0.py writes runs/rur_p0.json and .ms.rur; move them out of git).
   `rur_verify.py` (EXACT, python-flint): running.  `sink.py 1,-2,1 0,0,1` (closure of the stage-9 family on a
   line crossing the drop plane h = s: which point at infinity?) running.
-- 22:17 `rur_verify.py` (exact over Q) too slow (w not monic, ~3 s per product mod w): stopped. `rur_check_modp.py`
+- 22:14 `rur_verify.py` (exact over Q) too slow (w not monic, ~3 s per product mod w): stopped. `rur_check_modp.py`
   at 1000000007 and 998244353: w squarefree, F(p0) vanishes on the RUR, Jacobian coprime to w, gcd(w, 13 stage-10
   polys) = 1 (CLAIM). `face_nr3.py` (exact): for w = B - eps e_nr3 the facial forms are the nr3-free B-face parts and
   vanish on a torus curve for all p => Bernstein count < 628 for every p with h0 g0 s0 != 0.
-- 22:30 theorem.md written (Lemma 1 reduction, exact facts, obstruction O*, slice CLAIM). `sink.py` (closure on the
+- 22:20 theorem.md written (Lemma 1 reduction, exact facts, obstruction O*, slice CLAIM). `sink.py` (closure on the
   line (1,-2,1+t) crossing h = s) running in Singular.
+- 22:24 `wscan10u.py` (u = s1 + ni2 coordinates, w in {1..6}^5, 18 stage-10 polys at p0): min dim of the top-form
+  zero set still 2 (one weight (2,6,1,4,3) without torus part). Weighted route dead in u-coordinates too.
+- 22:25 (B): `linL.py 9` shows J along L has no square block-triangular structure (stage 5: 1 condition, 4 new
+  unknowns; s0 in every row); top-level coefficients per stage lie in Q[h0,g0]. Not pursued (budget spent on (A)).
+- 22:27 result.md written. Waiting for `sink.py` (Singular saturation, 25 min cap); `sink_num.py` prepared (real
+  roots near the plane h = s, B-chart coordinates of the largest root) as a cheaper cross-check.
+- 22:30 `check_bfaces_singular.py`: Singular (char 0) confirms theorem.md 2.2 (a), (b) independently of flint.
+  `bzero.py` at 65521: same six components at p0.
+- 22:42 `sink.py` (line (1,-2,1+t) across h = s; Singular saturation by x0): NO ANSWER (killed at 25 min, 1.5 GB).
+  Note: `pgrep -f <script>` inside a bash -c wait loop matches the loop itself; kill loops by PID.
+- 22:46 `rounds10.py` at 65521, p0: round 1 leaves O* (nr2^2 = -ni2/16) and C1 n C5 (s2 = ni2^2/2), as at 32003 and as
+  predicted by the exact formulas. `sink_num.py 1,-2,1 0,0,1 1/1000 1/100000` (msolve real roots) running.

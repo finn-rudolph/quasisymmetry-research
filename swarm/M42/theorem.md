@@ -43,6 +43,9 @@ irreducible U, and E = pi(X10) lies in it (in its closure in A^3 together with t
 any proper toric compactification of A^5, with (b) replaced by "for every cone outside the negative orthant, the
 facial system of H at p0 has no root in the torus". QED
 
+Local form. It suffices that every point z at infinity over p0 (of the closure of V(H)(p0) in the compactification)
+has a neighbourhood N in U x (compactification) with N n X10 = empty; the proof is the same (cover the compact fibre).
+
 Remarks. (1) The brief's route (degree lemma: generic fibre of X9 has <= 536 points, plus 536 simple points at p0 none
 in X10) is the special case H = F of the same properness argument; it needs more (finiteness and the count) than
 generic validity does. (2) (a) holds: exact certificate at p0 in the (chi, u) jet model by X29; in the present model
@@ -65,28 +68,33 @@ terms of maximal B-degree (B-degrees 7, 9, 6, 8, 10 for j = 0..4; 20, 38, 16, 29
          C5 = {nr3 = 0, s1 = -ni2, 4 g0 s0 s2 + 96 nr2^2 ni2 - 3 g0 ni2^2 = 0}   for all p.
  (c) Each in_B f_j has nr3-free terms, so for w = B - eps e_nr3 (eps > 0 small) the facial forms are the nr3-free parts
      of the B-faces, and they vanish on {s1 = -ni2, 4 g0 s0 s2 + 96 nr2^2 ni2 - 3 g0 ni2^2 = 0}, which meets the torus
-     of (s1, s2, nr2, ni2) in a curve (checked at rational points for p0 and (3, 5, 7)). By Bernstein's theorem B,
-     for EVERY p with h0 g0 s0 != 0 the number of isolated torus roots of F(p, .) is strictly less than MV = 628:
-     the BKK bound is never attained in these coordinates, and no facial (toric) properness certificate exists for F.
+     of (s1, s2, nr2, ni2) in a 2-dimensional set (a curve modulo the weight action; rational torus points checked
+     exactly for p0 and (3, 5, 7)). By Bernstein's theorem B, for every p with h0 g0 s0 != 0 at which no coefficient
+     polynomial of F vanishes (a dense open set containing p0) the number of isolated torus roots of F(p, .) is
+     strictly less than MV = 628: the BKK bound is not attained in these coordinates, and no facial (toric)
+     properness certificate exists for F.
+ Second check of (a), (b) in Singular, characteristic 0, on text written by `check_bfaces_singular.py` (off
+ python-flint): C1 identically zero; each restricted B-face divisible by h0 * nr2 * (4 g0 s0 s2 + 96 nr2^2 ni2 - 3 g0 ni2^2).
  (d) The point O* := C5 n {s2 = 0} = {s1 = -ni2, nr3 = 0, s2 = 0, nr2^2 = g0 ni2 / 32} (one B-orbit, real when g0 ni2 > 0)
      and C1 n C5 = {nr2 = nr3 = 0, s1 = -ni2, s2 = 3 ni2^2 / (4 s0)} are defined for all p. At p0: O* has nr2^2 = -ni2/16.
 
 ## 3. The obstruction (CLAIM: Singular mod 32003; at p0 and at (3,5,7), 2/3,-7/5,11/4), (-5/2,9,1/3) where stated)
 
-3.1 Points at infinity of P(1, B) for the stage-9 core (`bzero.py`): V(in_B f_0..f_4) in C^5 is a 2-dimensional cone
+3.1 Points at infinity of P(1, B) for the stage-9 core (`bzero.py`; at p0 also mod 65521): V(in_B f_0..f_4) in C^5 is a 2-dimensional cone
 with six minimal primes: C1 and C5 of 2.2 (dim 2, deg 1), C6 = {nr3 = 0, s1 = a nr2^2 + b ni2, s2 = ...} (dim 2, deg 1),
 a torus curve cone C2 of degree 6 (s1 = a' nr2^2 + b' ni2, s2 = ..., a sextic in nr2, nr3, ni2), and two single
 B-orbits C3, C4 in the torus. Same dimensions and degrees at all four parameter points (structural).
 
 3.2 Weighted closures fail for every weight tried (`wscan.py`, `wscan10.py`): over all w in {1..5}^5 (57 distinct
 top-form systems) the w-top forms of F at p0 have common zeros of dimension >= 2; the same for ALL 18 stage-10
-polynomials (minimum dimension 2, at B and five neighbours; at B the torus part is 2-dimensional). The 18 stage-10
+polynomials (minimum dimension 2, at B and five neighbours; at B the torus part is 2-dimensional), and for all w in
+{1..6}^5 in the coordinates (u, s2, nr2, nr3, ni2), u = s1 + ni2 (`wscan10u.py`; minimum dimension 2). The 18 stage-10
 B-faces vanish on exactly the same six components as the 5 stage-9 ones (`bcurve10.py`): in the B-limit, stage 10
 adds no condition at infinity.
 
 3.3 Syzygy rounds (`rounds_p0.py`, `rounds10.py`): T_0 = B-top forms; round k adds the B-top forms of sum_j mu_j h_j for
-generators mu of the syzygies of the current top forms. Stage-9 core at p0: rounds 1, 2, 3, 4 leave {O*} (round 1 also
-C1-points); the true B-initial ideal (vdim 536, dim 0) is reached only in round 5, with 1232 generators; the fibre's
+generators mu of the syzygies of the current top forms. Stage-9 core at p0: round 1 (49 syzygies, 32 new generators)
+leaves O* and the whole of C1, rounds 2, 3, 4 leave O* only; the true B-initial ideal (vdim 536, dim 0) is reached only in round 5, with 1232 generators; the fibre's
 reduced GB w.r.t. wp(B) has 115 elements of B-degree 6..24. Stage-10 system (18 polynomials) at p0: round 1 (72
 syzygies, 64 new generators) leaves O* and the point C1 n C5; round 2 (212 syzygies) leaves O* only; same at
 (3, 5, 7) (there O*: nr2^2 = 5 ni2 / 32, as 2.2 (d) predicts). So: all of infinity except the single orbit O* is
