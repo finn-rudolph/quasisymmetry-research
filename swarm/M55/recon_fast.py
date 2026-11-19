@@ -124,8 +124,14 @@ for a in range(dD + 1, len(nz)):
         continue
     out[a] = q
     if L % q[1]:
-        L = L * q[1] // gcd(L, q[1])
-        Y = (X[dD + 1:] * L) % M                       # rare: a new denominator
+        # ORCH 19 Nov (memory fix, after OOM at 48 and 128 GB on order rev): enlarge the common denominator only
+        # while it stays small; otherwise keep L and reconstruct further new denominators entry by entry (ratrec).
+        # Identical output whenever L stays below the cap (e.g. M53's link: L 639 bits); the certificate is
+        # verified exactly downstream in any case.
+        Lnew = L * q[1] // gcd(L, q[1])
+        if Lnew.bit_length() <= M.bit_length() // 4:
+            L = Lnew
+            Y = (X[dD + 1:] * L) % M                   # rare: a new denominator
 log('rational reconstruction: %d by the common denominator (L %d bits), %d by ratrec, %d failed' % (
     len(nz) - (dD + 1) - nfall, L.bit_length(), nfall, fail))
 # ---- check against the last prime
