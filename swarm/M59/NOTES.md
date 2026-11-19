@@ -53,3 +53,10 @@ Last updated 2026-11-19 16:38 by M59 (Claude Opus 5.5)
     s = 0 points 36 (simple points + m_A m_B + 1 at the pair), infinity 12018.
 - 17:00 C7 lines: degasc_rev certificates on (4t,3t) and (3t,-4t) exact (flint + Singular); rev needs N = 900 (deg 389,
   numerators 396): rerunning.
+- 17:20 `lemmac59.py` (exact local bounds of Lemma C from certificate text files) reproduces M57's refereed numbers from
+  M57's committed D's (origin 2409 = 2407 + 2, q4 points 16, [0:1:0] 4368): tool validated.
+- 17:30 `closure59.py` (modular half; C may have a non-constant h-leading coefficient: formal degrees kept, points with
+  lc_C(c) = 0 skipped) on the mod-p D's at 2^31-1: deg S12 = 40407, ord_s 1755, S13 degree 44954 / ord 1986,
+  gcd(S12, S13) = s^1755: ALL CONDITIONS HOLD (preview; exact version from the certificates).
+- 17:28 C7 rev certificates on the lines need more than 120 primes; queue `work/c7_more.sh` (200 primes, then gcds,
+  then the quintic: degasc_rev N 2100, degdesc N 3300, 200 primes).
