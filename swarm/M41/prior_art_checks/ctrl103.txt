@@ -1,0 +1,2 @@
+line eliminant: 34 polys after elim, 20 vars; msolve 500.1s no answer
+census over h0 in F_103^*: hits [20, 83] (7s, 0.07s/point); eliminant roots None

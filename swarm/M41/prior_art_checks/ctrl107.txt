@@ -1,0 +1,4 @@
+line eliminant: 34 polys after elim, 20 vars; msolve 371.6s basis
+   elimination ideal: 1 element(s); first 200 chars of output tail: 92*h0^45+90*h0^43+81*h0^41+3*h0^39+75*h0^37+69*h0^35+97*h0^33+39*h0^31+85*h0^29+93*h0^27+15*h0^25+67*h0^23+85*h0^21+1*h0^19+10*h0^17+32*h0^15+12*h0^13+6*h0^11+1*h0^9+28*h0^7+48*h0^5+19*h0^3+100*h0^1]:
+   eliminant degree 248, factor degrees [4, 4, 54, 58, 64, 64], F_p roots []
+census over h0 in F_107^*: hits [] (8s, 0.07s/point); eliminant roots []
