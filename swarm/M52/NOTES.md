@@ -1,4 +1,4 @@
-Last updated 2026-11-19 09:40 by M52 (Claude Opus 5.5)
+Last updated 2026-11-19 09:41 by M52 (Claude Opus 5.5)
 
 # M52 notes: (AX)(ii-a) first target, all (h0, g0), split symbolic core
 
@@ -115,8 +115,16 @@ Status: setting up; line runs of chart AN (subset) starting.
 - `chart.py --keep_labels` (prime-independent row choice); `cluster/gen.sh` takes label lists, tested locally with
   the project Python: B (10 rows, 202 KB, sha256 db629755...) and AN (8 rows, 596 KB, sha256 2f9cf25a...), lint clean.
 
-- ENGINE CHECK at (3,5), (1234,40000) mod 65521: stage-9 minimal polynomials identical (degree 338) and the
-  independent engine's stage-10 nr2 target [1] (`runs/engine_pts.txt`).
+- ENGINE CHECK at (3,5), (1234,40000), (-7,3) mod 65521: stage-9 minimal polynomials identical (degree 338) and the
+  independent engine's stage-10 nr2 target [1] (`runs/engine_pts.txt`); this lane's charts B and AN (full, no ratio)
+  are [1] at the same three points (ptest.py).
+- 09:28 gate run, 8-row subset (plane-2-robust) chart AN on h0 = 1, -t 3 -m 300: stopped by me at 699 s (1.7 GB):
+  F4 at degree 11 with 36000 pairs pending, every 300-pair round adding 300 new elements, dense matrices (50 %):
+  the basis explodes; no sign of an end (`runs/lANr_h1_r8.txt`). With the full chart the pairs reduce to zero; with
+  8 rows they do not. Conclusion: chart AN on a line is not decidable locally (3 GB, 25 min) in any form tried
+  (6-row, 8-row, 23-row; with/without ratio; 2-4 threads; -m 100/300).
+- 09:39 chart B on the PLANE, ratio, rows c0,c1,c3,c4,c5,c6,c8,c15,c18,c25 (`work/pBr_r10.ms`, 202 KB), -t 4 -m 300
+  -l 44, 1500 s (started with & under sw run: no task notification; watch by ps).
 - `--keepvars a5v` (a5v not eliminated, c12 kept): the informative rows keep the same plane degrees (23-25): no gain.
 
 ## Next
