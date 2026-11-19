@@ -33,3 +33,16 @@ be quasisymmetric with helicity denominator (M/N or N/M) at most Y.
   good theorem should reproduce the known scaling of approximate QS (Garren-Boozer: achievable to second order near the
   axis, failing at third), not only some eps > 0.
 - When: after exact all-parameter statements exist (round 9 or later).
+
+## 2. Knowledge base and file formats
+
+Currently agents write their results in NOTES.md, and we have a single KNOWLEDGE.md. 
+- I am not sure whether markdown is the most natural file format for agents to write.
+- Is our linear KNOWLEDGE.md still appropriate? It certainly doesn't scale arbitrarily. I don't know how agents handle 
+  knowledge, but as a human I would find a tree based structure useful. If I think a topic could be loosely relevant to 
+  what I am doing, I can dig deeper into this branch and don't have to pollute my context with details of other topics.
+- We need to make sure that nothing relevant gets lost, but still keep KNOWLEDGE.md small and focused. This could favor 
+  a hierarchical approach to knowledge organization, where KNOWLEDGE.md is an overview and contains pointers to details, 
+  which are stored in other files. KNOWLEDGE.md is already at >700 lines, which feels large to me. But maybe it is still
+  tiny to an agent. Is this an issue? Is knowledge organization currently a bottleneck (in the sense that either valuable 
+  information is lost, or the context of agents is polluted with facts not relevant to their work)?
