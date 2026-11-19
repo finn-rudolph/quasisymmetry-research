@@ -1,6 +1,9 @@
-Last updated 2026-11-19 13:21 by M55 (Claude Opus 5.5)
+Last updated 2026-11-19 13:35 by M55 (Claude Opus 5.5)
 
 # M55 NOTES: (AX0)(ii) at the simple zero, stage 10, exact over Q for all h (M53's chain of line certificates)
+
+**Status (13:35): LANE STOPPED, waiting for the cluster answer L1CERT** (no OUT row by 13:35; bulletin silent since
+11:46). Everything local is done (log below).
 
 **Status (11:44):** L1CERT ASKED and SUBMITTED (11:36; JOBS.md: degasc pp 29656205 (array 0-19) -> recon 29656206
 -> verify 29656207 / verify2 29656208; rev pp 29656209 -> recon 29656210 -> verify 29656211 / verify2 29656212; gcd
@@ -120,3 +123,5 @@ for all five (jobs 29465281 / 29465278). h = 0: decided locally mod p at stage 9
 - 13:20 `cert_line.py gcd`: the gcd and its RESULT line are now printed BEFORE the factorisations of D_1, D_2 (degree
   ~1000: possibly slow; job 29656213 has 1 h). Tested on L2 (IS / is NOT). ORCH asked to pull before the gcd job starts
   and to raise its limit to 4 h. No news on the L1CERT jobs at 13:20 (bulletin quiet since 11:46).
+- 13:35 stopped: no L1CERT news after ~2 h; state written here, result.md / theorem.md current. A fresh agent follows the
+  "TO FINISH" paragraph of the status (and `cluster/README.md`, "Answers and meaning").

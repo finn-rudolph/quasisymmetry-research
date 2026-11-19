@@ -1,4 +1,4 @@
-Last updated 2026-11-19 11:33 by M55 (Claude Opus 5.5)
+Last updated 2026-11-19 13:35 by M55 (Claude Opus 5.5)
 
 # M55 result: (AX0)(ii) at the simple zero, stage 10, over Q
 
@@ -6,9 +6,11 @@ Brief: `MISSION.md`. Statement and proof: `theorem.md`. Lab notebook: `NOTES.md`
 
 ## Status
 
-The gate passed locally (no gate job was needed). (AX0)(ii) at stage 10 is exact over Q at h = 0 and, for h != 0,
-in every step except the first link of the chain, which is the one cluster request L1CERT (pending). Nothing is
-refereed.
+Lane stopped at 13:35 waiting for the cluster. The gate passed locally (no gate job was needed). (AX0)(ii) at stage 10
+is exact over Q at h = 0 and, for h != 0, in every step except the first link of the chain, which is the one cluster
+request L1CERT (submitted 11:36, jobs 29656205-29656213; no answer yet). Nothing is refereed. The second engine
+(M35's adapted variables) agrees at h = 3 mod 65521 and 65519. To finish after the answer: `NOTES.md` status
+paragraph.
 
 ## Results
 
@@ -30,4 +32,7 @@ refereed.
 
 ## Pending cluster requests
 
-- L1CERT (`cluster/README.md`).
+- L1CERT (`cluster/README.md`): degasc pp 29656205 (array 0-19) -> recon 29656206 -> verify 29656207 / verify2
+  29656208; rev pp 29656209 -> recon 29656210 -> verify 29656211 / verify2 29656212; gcd 29656213. Since submission
+  `verify2_sing.py` writes cofactors in chunks and `cert_line.py gcd` prints its RESULT before the factorisations (both
+  committed; the cluster checkout should be pulled before those jobs start).
