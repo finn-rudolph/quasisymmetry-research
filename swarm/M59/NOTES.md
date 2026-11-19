@@ -96,3 +96,17 @@ Last updated 2026-11-19 16:38 by M59 (Claude Opus 5.5)
   VERIFIED (Singular 143 s, 0.31 GB, script 393 MB).  Exact: D = c h^8 s^4 (3h-4s)(4h+3s)(quintic) * A, c of 413 bits,
   A of total degree 233 = deg_h (constant h-leading coefficient): C7 divides exactly.  Faults running.
 - 18:10 r1 batch to stop at 48 primes, r3 then on 52 primes (`work/batches2.sh`): rev needed far fewer than 60.
+- 18:30 K64 CORRECTION to PRIOR_ART: msolve elimination (control/elim9_msolve.py, mod 2147483587) of the stage-9 line
+  system on (3,-7)+t(2,5) and on (-11,5)+t(3,-2), and of the stage-10 one on the first line: the elimination ideal is
+  (t - t0) with t0 the point s = 0 (positive-dimensional fibre: the symmetric jets).  So stage 9 has NO solution with
+  g_M s != 0 on these lines: there is no stage-9 exceptional curve, and the degree-199 factor (86 + 73 + 40) shared by
+  the stage-9 D's of degasc_rev and rev on the line (prior art's "stage-9 exceptional curve") is an order artefact,
+  like C7 at stage 10.  The Singular eliminant (elim_line.py) timed out at 3600 s (contention); not needed.
+  K57 2nd engine: (3,2) and (-5,7) UNIT; negative control (3,0): NOT unit (dim 5) (`runs/k57_slices.txt`).
+- 18:19 faults on cert_degasc_rev: flint N:100000, D:5000, DROP:777777, EXP:1234567, ROW:42 all FAILED (as they must);
+  Singular fault 1000000 running.  Quintic: degasc_rev certificate (200 primes, N 2100; 58 MB) flint + Singular
+  VERIFIED; degdesc (N 3300, 200 primes) series running.
+- 18:18 K64 search: dropping ANY single one of the 45 stage-10 equations still leaves solutions only at s = 0 on the
+  line (msolve, `control/drop_probe.txt`): the system is very redundant; no stage-(L-1) or stage-L-minus-one
+  exceptional curve exists for a positive control.  The genuine solution set is s = 0 (symmetric jets, (ii)); every
+  D_k is divisible by s (exact for degasc_rev: s^4).

@@ -1,0 +1,10 @@
+# K57 second engine (M35's adapted variables, via M34's ORIGINAL ax0_adapted.py run verbatim by control/run_m34_original.py), stage 10, M = 2, base system at a point, p = 65521; Singular std on the engine's text (control/slice_sing.py)
+BUILT {"L": 10, "h0": "3", "s0": "2", "M": 2, "p": 65521, "raw": 29, "equations": 16, "active": ["s2", "s3", "nr2", "nr3", "ni2", "ni3", "ni4", "ni5"], "maxdeg"
+ad59_3_2_p65521_L10_base.ms: 9 variables, p = 65521; Singular 0.3 s; no errors; ['SIZE 1', 'DIM -1']
+RESULT (slice, Singular): UNIT IDEAL
+BUILT {"L": 10, "h0": "-5", "s0": "7", "M": 2, "p": 65521, "raw": 29, "equations": 16, "active": ["s2", "s3", "nr2", "nr3", "ni2", "ni3", "ni4", "ni5"], "maxdeg
+ad59_-5_7_p65521_L10_base.ms: 9 variables, p = 65521; Singular 0.2 s; no errors; ['SIZE 1', 'DIM -1']
+RESULT (slice, Singular): UNIT IDEAL
+BUILT {"L": 10, "h0": "3", "s0": "0", "M": 2, "p": 65521, "raw": 29, "equations": 18, "active": ["a3", "a4", "a5", "a6", "nr2", "nr3", "ni2", "ni3", "ni4", "ni5
+ad59_3_0_p65521_L10_base.ms: 12 variables, p = 65521; Singular 0.2 s; no errors; ['SIZE 7', 'DIM 5']
+RESULT (slice, Singular): NOT UNIT / ERROR
