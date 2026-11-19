@@ -1,4 +1,4 @@
-Last updated 2026-11-19 01:06 by M44 (Claude Fable 5.2)
+Last updated 2026-11-19 01:16 by M44 (Claude Fable 5.2)
 
 # M44 notes: an exact (W)-only equilibrium with nested tori, or a precise obstruction
 
@@ -96,7 +96,17 @@ Corner results so far (all exact, sympy; files in `corner/`):
 - Generic points: rank test (exact) at 3 random rational points: [R0 | Ra | Rc | RP] has rank 4 on rows k = 0..7:
   order 5 fails generically. Power-law solution g = z^m (8 m^3 - 13 m^2 + 8 m - 2 = 0, m = 0.71602): fails order 5
   for every mu (the mu-independent monomial of R0 is not in the span of the columns; `power_scan.py`).
-- Running (01:03): `gy_gen.py 10 65521 1200` = msolve on E_k = (4 g^2 X)^k Rt, k = 0..10, normalised g = g1 = 1,
+- RESULT (01:15, CLAIM mod p): `gy_slice.py`. Every non-constant periodic profile has a minimum and a maximum of
+  g; there g' = 0, g'' != 0 (g' = g'' = 0 forces g = const), and the scalings normalise (g, g', g'') = (1, 0, +-1).
+  The conditions E_k = (4 g^2 X)^k Rt, k = 0..13, at that point (14 polynomials of degree 3..16 in y, P1, mu, kappa,
+  a2, c2, P2) generate the UNIT ideal at 65521 and 32003 (min and max; 3 s each), and K = 17 at 2147483629.
+  K = 9: positive-dimensional (y = 0 forced: the profile is mirror-symmetric about its extrema, odd conditions
+  vanish identically); K = 11: 142 points over F_p-bar; K = 13: none (K7 pattern). So: NO first-order (W) bending of
+  an axisymmetric B_phi = 0 closed-line equilibrium whose B0 has a critical point on the axis survives order r^5.
+  Generic-point slices (g = g1 = 1, g2 = c): c = 3/7: [1] at 65521 (K = 13, 25 s); more running. Positive control:
+  the slice g2 = 0 (contains the trivial conical component) is NOT unit, positive-dimensional (81 s).
+  `check_gy.py`: R = -Rt/(96 g^7 g2^2) at 3 random rational points (the two forms agree).
+- Superseded run: `gy_gen.py 10 65521 1200` = msolve on E_k = (4 g^2 X)^k Rt, k = 0..10, normalised g = g1 = 1,
   guard g2 (9 variables, degrees 5..15) -> `corner/runs/o5_K10_p65521.log.txt`. K = 5 (positive-dimensional): timeout.
   `poly_u.py`: solutions with g'^2 a polynomial in g (elliptic profiles) at order 3, then order 5.
   By hand: g'^2 = c g^4 + d with P1 = 31c/5, mu = d/2, kappa = 3d/20 solves order 3.
