@@ -1,4 +1,4 @@
-Last updated 2026-11-19 11:27 by M55 (Claude Opus 5.5)
+Last updated 2026-11-19 11:44 by M55 (Claude Opus 5.5)
 
 # M55: (AX0)(ii) at the simple zero, stage 10, over Q
 
@@ -10,8 +10,9 @@ Theorem A0 needs (AX0) at stage 10; stage 9 fails at 1554 exceptional h mod 3200
 
 **Theorem.** For every complex h, every stage-10 jet as above has ay = az = s1 = uy3 = uz3 = 0.
 
-Status (11:27): h = 0 EXACT (Part B, unrefereed). h != 0: EXACT except link 1 of the chain, which is the cluster
-request L1CERT (`cluster/README.md`); links 2-4, the reduction and the target step are exact. Before: CLAIM, `[1]` mod
+Status (11:44): h = 0 EXACT (Part B, unrefereed). h != 0: EXACT except link 1 of the chain, which is the cluster
+request L1CERT (submitted 11:36: jobs 29656205-13, `cluster/README.md`); links 2-4, the reduction and the target step
+are exact. Before: CLAIM, `[1]` mod
 65521 and 32003 for h symbolic (jobs 29465281 / 29465278), h = 0 mod 65521 at stage 9 (M34).
 
 ## Part A: h != 0
@@ -70,6 +71,19 @@ step as M34's "decided locally at stage 9, hence at stage 10", accepted by its r
 4. With k3v3 = 0: k4v4 = 0 (H0b, square 886); with k3v3 = k4v4 = 0: k3v1 = 0 (H0c), k3v2 = 0 (H0d), k4v2 = 0 (H0e).
    These are point certificates (no parameter): D = 1. All checked by flint and by Singular (two column orders each).
 5. Hence all five targets vanish at h = 0.
+
+## Controls and second engine
+
+- Not vacuous (exact, `nonvacuous.py`): with k3v1, k3v3, k4v2, k4v4, k5v1, k6v2, k7v1 = 0 all 47 equations vanish
+  identically (V is the symmetric family, k3v0 k4v0 k5v0 k6v0 k7v0 free) and gM = 64h^4 + 192h k3v0 there; at h = 0
+  (stage 9) the 48 equations vanish when the 13 u-coordinates are 0, and gM = -12 k3v0.
+- Negative controls: a coordinate that does not vanish on V (k4v0) gets no certificate (Singular: "2nd module does not
+  lie in the first"); every certificate: flint +1/7 at one coefficient detected; Singular +1 at a valid integer
+  coefficient (L2c nat, H0b nat, H0a: FAILED, remainders 60, 14, 16 terms).
+- Second engine on a slice (K57; M35's adapted-variable engine through M34's ORIGINAL `ax0_adapted.py`, run in the
+  private root; Singular std on text read by own code, inputs linted): stage 10, M = 1, h = 3, mod 65521 and 65519:
+  base ideal = (nr2, nr3, ni2, ni3, ni4, ni5, ni6, T2 a2 - c) (dim 5), the five targets nr2, ni2, s1, nr3, ni3 all
+  unit (`runs/second_engine_h3.txt`).
 
 ## Reproduction
 

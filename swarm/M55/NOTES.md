@@ -1,11 +1,15 @@
-Last updated 2026-11-19 11:33 by M55 (Claude Opus 5.5)
+Last updated 2026-11-19 11:44 by M55 (Claude Opus 5.5)
 
 # M55 NOTES: (AX0)(ii) at the simple zero, stage 10, exact over Q for all h (M53's chain of line certificates)
 
-**Status (11:33):** gate passed; order pair for link 1 = degasc + rev (gcd t^13 mod p; every degree-ascending order
-carries t^2 + 606588202 mod p, rev none). L1CERT request written (`cluster/README.md`, driver `cluster/l1cert.py`);
-one-prime driver test of `pp rev` running; then `swarm/sw ask`. theorem.md drafted (Part A link 1 pending; Part B h = 0
-exact once H0a's certificate is checked). h = 0 H0a: pp_task + recon_fast running (M53's recon needed > 40 primes).
+**Status (11:44):** L1CERT ASKED and SUBMITTED (11:36; JOBS.md: degasc pp 29656205 (array 0-19) -> recon 29656206
+-> verify 29656207 / verify2 29656208; rev pp 29656209 -> recon 29656210 -> verify 29656211 / verify2 29656212; gcd
+29656213; out/M55/L1CERT). Everything else is done: export + K57, targets, links 2-4, h = 0 (Part B exact: H0a-H0e
+verified), controls, second engine (h = 3, two primes). theorem.md / result.md written with link 1 pending.
+TO FINISH after the answer: read the OUT rows (`swarm/sw jobs M55`) / rounds/R8/cluster_out/M55_L1CERT/: both
+certificates IDENTITY VERIFIED by flint and Singular, gcd = h^k -> put deg D, factorisations, sizes, content sha256 into
+theorem.md Part A (table row 1) and result.md (status: complete), post CLAIM. MORE PRIMES NEEDED -> the orchestrator
+runs tasks 20-29 (SUB row says so). A non-guard gcd factor -> backup order degasc_lex (README) or supp_root.py.
 Earlier: started. Reading done; tools copied from M53 (`cert_line.py`, `verify2_sing.py`, `singrun.py`,
 `order_probe.py`, `mkline_ax0.py`, `chain_link.sh`, `ax0_chain.sh`, `ax0_q.py`, `targets_check.py`, `vanish_q.py`).
 Large files go to `swarm/M55/work/` (git-ignored; /tmp quota shared and nearly full: 5.5 of 6.2 GB at 10:28).
@@ -96,3 +100,15 @@ for all five (jobs 29465281 / 29465278). h = 0: decided locally mod p at stage 9
 - 11:30 H0a with M53's recon: 40 primes not enough (MORE PRIMES NEEDED) -> pp_task (80 primes, N 20) + recon_fast.
 - 11:31 verifier calibration on M53's k4v4 certificate (29549 coefficients): verify2 0.8 s / 0.05 GB, flint 0.9 s /
   0.1 GB: for link 1 (~50x more, ~5x longer numbers) minutes and a few GB are expected.
+- 11:33 H0a (branch k3v3 = 1/8 at h = 0, rhs 1, square 1700): pp_task 80 primes + recon_fast: 1071 coefficients,
+  L 642 bits, max 1264 bits; flint VERIFIED (+control), Singular VERIFIED (1071 terms), fault at 500 -> FAILED. With
+  H0b-H0e (11:22) Part B (h = 0) is exact.
+- 11:34 driver test `l1cert.py pp rev 0` (one prime, N 2400): 187 s, 1.17 GB, deg D 1100. README finalised; commit;
+  `swarm/sw ask M55 L1CERT` (11:34); ORCH submitted 11:36.
+- 11:38 controls: k4v0 (free on V) -> support step stops ("2nd module does not lie in the first"); Singular faults at
+  valid indices FAILED (L2c nat 60 terms, H0b nat 14 terms). (A fault index beyond the coefficient count injects
+  nothing: 777 on L2c/H0b printed VERIFIED, as it should.) `nonvacuous.py`: with the 7 u-coordinates 0 all 47
+  equations vanish, gM = 64h^4 + 192h k3v0; h = 0: 48 equations vanish, gM = -12 k3v0.
+- 11:42 second engine (M35 adapted variables via M34's original ax0_adapted.py in the private root; `ms_sing_check.py`,
+  Singular std, inputs linted): stage 10, h = 3, mod 65521 and 65519: base = (nr2, nr3, ni2, ni3, ni4, ni5, ni6,
+  T2 a2 - c), targets nr2 ni2 s1 nr3 ni3 all unit (`runs/second_engine_h3.txt`).
