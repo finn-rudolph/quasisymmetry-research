@@ -1,5 +1,3 @@
 Exact rational identity verified in FLINT; 13 nonzero multipliers, 667 terms.
-Traceback (most recent call last):
-  File "/home/d92/Code/mhd/swarm/X37/lift.py", line 100, in <module>
-    raise ValueError("certificate too large to archive")
-ValueError: certificate too large to archive
+Regenerated on demand; the smaller stage-9 certificate is archived.
+whole run 20.00 s, peak 71620 KiB

@@ -1,8 +1,9 @@
-# Last updated 2026-11-18 22:31 by X37
+# Last updated 2026-11-18 22:58 by X37
 """Check the substitution chain independently by numerical evaluation in F_p."""
 import contextlib
 import io
 import random
+import sys
 
 from generate import build, read_rows
 
@@ -22,6 +23,8 @@ def check(line, form, level=10):
     for _ in range(4):
         vals = [rng.randrange(1,p) for _ in names]
         vals[pos["h0"]] = 17
+        if line=="plane":
+            vals[pos["g0"]] = 6
         vals[pos["nr2"]] = 31
         if form.startswith("imag"):
             vals[pos["s1v"]] = 31
@@ -74,6 +77,11 @@ def check(line, form, level=10):
 
 
 if __name__ == "__main__":
-    for line in ("diag", "g6"):
-        for form in ("chart", "ratio", "ratio_h","imag_h"):
-            check(line, form)
+    if sys.argv[1:] == ["--plane"]:
+        for form in ("ratio_h","imag_h"):
+            check("plane",form,11)
+    else:
+        assert not sys.argv[1:]
+        for line in ("diag", "g6"):
+            for form in ("chart", "ratio", "ratio_h","imag_h"):
+                check(line, form)

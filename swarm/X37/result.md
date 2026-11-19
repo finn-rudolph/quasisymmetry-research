@@ -1,8 +1,10 @@
-Last updated 2026-11-18 22:45 by X37
+Last updated 2026-11-18 23:01 by X37
 
 # X37 — formulation benchmarks for (AX)
 
 All (ii-a) statements below assume invariant vacuum jets, $k_0=1$, $s_0=0$, $g_0\ne0$. Write $r_j=\mathrm{nr}j$ and $y_j=\mathrm{ni}j$. A unit ideal with an inverse for $r_2$ excludes every jet with $r_2\ne0$ on the indicated domain over the algebraic closure of the tested field. Stage 11 imposes additional equations beyond stage 10.
+
+At the matched 180 s budget, the stage-11 chart rescaled by $r_2$ on $g=6,\ h\ne0$ reached degree 14 at 986 MiB. Native M27 reached degree 13 at 1210 MiB. At degree 13, the largest printed matrix used 4.69 times fewer entries in the rescaled formulation. Both long runs stopped at degree 16 under the local memory limit. This supports a bounded two-parameter cluster experiment. It leaves the symbolic $g=6$ first target open.
 
 ## Decided statements
 
@@ -11,6 +13,7 @@ All (ii-a) statements below assume invariant vacuum jets, $k_0=1$, $s_0=0$, $g_0
 | $g=-8h,\ h\ne0,\ r_2=r_3=0$ | 9 | **exact** over Q, referee pending | $y_2=0$. FLINT and Singular independently obtain a constant gcd from the same four integer equations. |
 | $g=-8h,\ h\ne0$, first target $r_2$ | 11 | **CLAIM**, primes 65521 and 32009 | Unit ideal in 124.59 and 147.27 s, respectively, with 1491 MiB peak RSS at each prime. The independent historical M27 calculation excludes all such jets already at stage 10 at both primes. |
 | $g=-8h,\ h\ne0,\ r_2=0$, $r_3$ free | 10 | **CLAIM**, same two primes | $y_2=0$. Native M27 unit in 37.617 and 43.636 s, respectively. After establishing $r_2=0$, run the $y_2$ target immediately. |
+| $h=0,\ g=6$, first target $r_2$ | 10 | **CLAIM**, same two primes | Unit ideals in 0.572 and 0.556 s. This decides the single fibre omitted by the $h\ne0$ split on this line. |
 | $g=-8h,\ h\ne0,\ r_2=r_3=0$ | 9 and 10 | **CLAIM**, independent M27 engine at both primes | $y_2$-inverted units in 0.059 and 0.056 s at stage 9, and 0.075 and 0.074 s at stage 10. |
 
 Without appending either jet, native M27's stage-10 diagonal $y_2$ target was still at degree 13 after 180.11 s, with peak RSS 954 MiB (65521). The extra $r_2=0$ equation alone therefore changes the local outcome. The earlier independent $r_3$ jobs took 10 h 31 min and 8 h 22 min, respectively, for a target that (ii-a) does not require.
@@ -19,7 +22,7 @@ The characteristic-zero argument starts from the genuine stage-9 Cartesian expor
 
 ## First target at a fixed budget
 
-The default prime is 65521. All rows use cores 12–15, four threads, a hard 3 GiB address limit, exact F4 (`-l 2 -g 2 -m 2000 -v 2`) and a solver timeout of 180 s. The timings start at solver launch. Peak RSS is measured in MiB. The degree is the last selected F4 degree, including an unfinished selection. High input degrees can produce larger degrees earlier. Counts include inverse or saturation polynomials.
+Each time is one observed run. The default prime is 65521. All rows use cores 12–15, four threads, a hard 3 GiB address limit, exact F4 (`-l 2 -g 2 -m 2000 -v 2`) and a solver timeout of 180 s. The timings start at solver launch. Peak RSS is measured in MiB. The degree is the last selected F4 degree, including an unfinished selection. High input degrees can produce larger degrees earlier. Counts include inverse or saturation polynomials.
 
 | Domain and formulation | Stage | Variables / equations | Seconds | MiB | Last degree | Answer |
 |---|---:|---:|---:|---:|---:|---|
@@ -37,10 +40,16 @@ The default prime is 65521. All rows use cores 12–15, four threads, a hard 3 G
 | $g=6$, identical M27 domain and inverse equations | 10 | 9 / 24 | 180.15 | 1353 | 10 | timeout |
 | $g=6,\ h\ne0$, $r_2$ chart | 11 | 8 / 50 | 180.07 | 548 | 11 | timeout |
 | Same, $r_2$-rescaled | 11 | 8 / 50 | 180.12 | 986 | 14 | timeout |
+| $g=6,\ h\ne0$, rescaled necessary subsystem | 10 | 7 / 18 | 180.12 | 1124 | 14 | timeout |
+| Same, necessary subsystem | 11 | 7 / 44 | 180.11 | 616 | 11 | timeout |
 
 The first chart in `generate.py` sets $b_j=s_j+(j+1)y_{j+1}/2$, solves for the $y_j$ using the D rows, and solves for $a_3,\ldots,a_6$ using the named T rows. At stage 11 the same recursion solves the next coefficients. It checks that every affine pivot is an allowed monomial unit. On $g=6$ it needs only $r_2\ne0$ until the optional $h\ne0$ split. The rescaling divides the remaining nonsymmetric jet coordinates by $r_2$. M27 on $g=6$ assumes $h(8h+6)(16h+6)\ne0$. That final guard is exactly the one used for the identical-domain control. On the diagonal the native diagonal generator and our chart both need only $h\ne0$ in addition to the target. The degree-drop guard removes $h=2,6$ on $g=6$ and is already a unit on the diagonal.
 
 At common degree 10 on $g=6$, the largest printed matrices were $6{,}074\times17{,}360$ for native M27 and $30{,}279\times70{,}627$ for the all-$h$ chart. Its stage-10 and stage-11 traces agree in 53 of the first 54 degree, selected-pair and matrix-size records. On the diagonal at common degree 13 the chart used $45{,}721\times62{,}188$, versus native M27's $167{,}191\times236{,}983$. Dilation reduced the diagonal input degree from 26 to 25. On $g=6,\ h\ne0$, rescaling reduced stage-10 input degree from 31 to 26. None of these three stage-10 line probes finished.
+
+The two extended stage-11 runs on $g=6,\ h\ne0$ finished with SIGSEGV. The unscaled chart reached degree 16 with 73 pairs pending in 325.595 s at 2262 MiB. The rescaled chart reached degree 16 with 36 pending in 235.754 s at 2263 MiB. On the rescaled input every completed batch from degrees 10 through 15 added zero new basis elements. Native M27 added 118 elements in its last completed degree-13 batch. The largest printed native degree-13 matrix had $107{,}788\times203{,}261$ entries, versus $66{,}695\times70{,}077$ on the rescaled chart. These are measurements of progress, with no time-to-answer estimate on $g=6$.
+
+The necessary subsystems omit equations involving the last real jet and reduce the remaining equations by earlier rows. Any counterexample must satisfy them. The stage-10 version dropped one row and used a largest degree-13 matrix of $28{,}549\times54{,}239$. At stage 11 it dropped two rows and still had 4,086 pairs pending at degree 11 when the time expired. Neither subsystem decided its target.
 
 The archived stage-10 diagonal first target completed in 7 h 42 min using 172 GB at 65521, and 5 h 58 min at 32009. The archived M27 $g=6$ first target died at 2.0 GB after 507 s. Our M27 generator produced 28 raw equations with up to 5,479 terms of degree 29, matching its original generation log. PRIOR_ART.md records 3,302 terms in the separate 507 s reproduction. M25 variables on $g=5$ exceeded 3 GB in the solver after 177 s. These comparisons do not give a stage-10 time-to-answer ratio for the new chart. [Archived baselines](PRIOR_ART.md).
 
@@ -51,6 +60,12 @@ At $p=1073741827$ the $h=1,g=6$ calibration gave a unit in 0.186 s by adding an 
 On the native M27 diagonal at $p=2147483629$, both formulations used the joint guard $h r_2$. A single explicit inverse reached degree 13 and timed out at 180.11 s, 837 MiB. Literal saturation crashed at 5.818 s, 111 MiB, inside the degree-15 kernel $48{,}621\times48{,}643$.
 
 There is a reproducible implementation issue in this installation of msolve 0.11 under the tested exact settings. For $I=(xy)$ the program returns the unsaturated basis $(xy)$ under `-S` with final polynomial $x$, at both 1073741827 and 2147483629. The correct $I:x^\infty=(y)$ follows by cancelling powers of $x$ modulo the prime ideal $(y)$. Three additional known-answer tests also returned the unsaturated ideal with exit code zero. Use explicit inverses for decisions. [Test harness](check_sat.py) · [eight observed outputs](runs/toy_saturation.txt).
+
+## Symbolic input and rational check
+
+The stage-11 first chart for the two-parameter plane was generated locally at 65521 in 13.69 s with peak RSS 346 MiB using the cached M31 export. The strict input contains 49 jet equations and $h_0 g_0 r_2t-1$ in nine variables, with maximum degree 34 and 35,155 terms in the largest equation. Its 10,737,845 bytes have SHA-256 `55bb5c461a08380da8063ab7df36fd3b9acd252881c2e94eeb8f62e86e93d52b`. The metadata is archived and the script regenerates the input.
+
+For the full first chart on $g=6,\ h r_2\ne0$, the rational generator produced 49 stage-11 rows in seven variables before the inverse. Singular did not finish the rational basis/lift in 90 s. The whole probe took 96.03 s and 497 MiB. For the separate diagonal conditional at stage 10, a fresh Singular lift and FLINT multiplication verified an identity with 13 nonzero multipliers and 667 terms in 20.00 s. The smaller stage-9 resultant argument supplies the archived certificate. [Rational lift harness](rational.sh).
 
 ## Reproduction
 

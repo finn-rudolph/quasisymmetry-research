@@ -1,0 +1,9 @@
+{"input": "point0_chart_32009.ms", "timeout": 180, "seconds": 0.556, "peak_kib": 25948, "returncode": 0, "status": "unit", "reason": "", "variables": ["a2v", "s1v", "s2v", "s3v", "s4v", "s5v", "nr2", "nr3", "nr4", "nr5", "nr6", "nr7", "tt"], "address_space_bytes": [3221225472, 3221225472], "last_degree": 4}
+Last solver lines: 
+Grobner basis has a single element
+No solution
+
+
+------------------------------------------------------------------------------------
+msolve overall time           0.54 sec (elapsed) /  0.66 sec (cpu)
+------------------------------------------------------------------------------------

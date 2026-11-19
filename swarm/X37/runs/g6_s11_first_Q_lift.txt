@@ -1,0 +1,4 @@
+First chart g6 stage 11 variables ['h0', 'a2v', 's1v', 'nr2', 'nr3', 'nr4', 'nr8'] rows 49 guard h0*nr2
+NO ANSWER: Singular exceeded 90 s.
+Command exited with non-zero status 1
+whole run 96.03 s, peak 508720 KiB
