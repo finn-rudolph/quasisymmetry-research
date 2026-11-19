@@ -1,4 +1,4 @@
-Last updated 2026-11-19 03:08 by M41 (Claude Opus 5.5)
+Last updated 2026-11-19 03:15 by M41 (Claude Opus 5.5)
 
 # M41 result: where can (AX)(i) and (ii-a) fail at stage 10? A census over F_p with positive controls
 
@@ -22,7 +22,8 @@ never a proof: it sees only F_p-rational parameter points.
   like the control is missed at all 24 primes of (ii-a) with probability about 0.6^24 = 5e-6, at the 11 primes of
   (i) with about 0.6^11 = 0.4 %. Not excluded: orbits whose Galois group has few elements with a fixed point (e.g. a
   regular action on n points: detection 1/n per prime), and points defined only over extensions at all tested primes.
-  The guard line h0 = 0 of (ii-a) is being decided over F_p-bar (CEN3, pending).
+  On the four special lines of (ii-a) (h0 = 0, 16 h0 + g0 = 0, g0 = h0, g0 = 3 h0) no F_p-point at 32 further
+  primes 211-397. The guard line h0 = 0 of (ii-a) is being decided over F_p-bar (CEN3, pending).
 
 ## 2. Tool (`census.py`; `summarize.py`, `table.py`)
 
@@ -56,6 +57,9 @@ gives the generic degree (338 resp. 536) at the sampled points; 37 and 43 at 60-
 (ii-a), all of F_p^2 (p (p - 1) points; 0 hits, 0 NOANS, 0 errors at every prime): local 37, 41, 43, 47, 53
 (`runs/iia/iia_p*_L10.*.txt`); cluster CEN1 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127, 131, 137, 139,
 149, 151, 157 (`rounds/R8/cluster_out/M41_CEN1_summary.txt`). Running locally: 59, 61.
+(ii-a) on the special lines h0 = 0 (guard; stage-9 cover empty at generic g0), 16 h0 + g0 = 0 (guard), g0 = h0 and
+g0 = 3 h0 (degree drops of the stage-9 cover), all P - 1 points, at each of the 32 primes 211-397 (CEN2,
+`rounds/R8/cluster_out/M41_CEN2_summary.txt`): 0 hits, 0 NOANS, 0 errors (128 line-prime pairs).
 (i), all of F_p^3 (p (p - 1)^2 points; 0 hits, 0 NOANS, 0 errors): local 31 (`runs/i/i_p31_L10.0-of-1.txt.gz`);
 cluster CEN1 37, 41, 43, 47, 53, 59, 61 and CEN5 67, 71, 73 (`rounds/R8/cluster_out/M41_CEN{1,5}_summary.txt`).
 
@@ -71,7 +75,6 @@ cluster CEN1 37, 41, 43, 47, 53, 59, 61 and CEN5 67, 71, 73 (`rounds/R8/cluster_
 
 ## 6. Pending cluster requests (`cluster/README.md`)
 
-- CEN2: (ii-a) stage 10 on the lines h0 = 0, 16 h0 + g0 = 0, g0 = h0, g0 = 3 h0 at the 32 primes 211-397.
 - CEN3: (ii-a) on h0 = 0 over F_p-bar at 65521 and 32003: stage-9 eliminant in g0 (msolve -P 1), then stage 10 with it
   appended (unit = E_10 does not meet h0 = 0), second engine `axis_line_test.py`.
 - CEN4: (ii-a) stage-9 census on h0 = 0 at the 16 primes 211-283 (in-system control; compare with CEN2).

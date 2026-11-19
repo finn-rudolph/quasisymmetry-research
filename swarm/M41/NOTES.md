@@ -125,3 +125,5 @@ CEN2 (special lines), CEN3 (h0 = 0 over F_p-bar), CEN4 (stage-9 control on h0 = 
   `runs/iia/even_h0.json` gets the record).
 - 03:05 CEN5 OUT: (i) stage 10 over all of F_P^3 at 67, 71, 73 (1 018 184 points): no hit, no NOANS. Local (i) F_31^3
   (27900 points): no hit (file gzipped). (i) now clean at 11 primes, (ii-a) at 24 (with 53).
+- 03:07 CEN2 OUT: (ii-a) stage 10 on h0 = 0, 16h0+g0 = 0, g0 = h0, g0 = 3h0 at all 32 primes 211-397, every point:
+  no hit, no NOANS (summary rounds/R8/cluster_out/M41_CEN2_summary.txt).
