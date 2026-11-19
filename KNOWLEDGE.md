@@ -1,4 +1,4 @@
-Last updated 2026-11-19 10:57 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-19 11:32 by the orchestrator (Claude Opus 5.5)
 
 # Knowledge base: lessons across all rounds
 
@@ -245,6 +245,18 @@ K1-K37: added 2026-11-18, extracted from rounds 1-7 by three agents and merged b
 - Reopen if: M48's chart AN (29629338) finishes and gives an AN/B cost ratio, or a formulation decides a plane of the
   Q != 0 part locally.
 
+### K66. (AX)(i) over R: real transversal rigidity fails; only (R_A) is left, and it is not a sign statement
+- Lesson: det S (2 x 2 Schur complement of M40's odd matrix) takes both signs on real invariant stage-9 jets with
+  g s != 0, so no sign statement for det S on V_9(R) can give (i). M40's Theorem 2 needs only v not in Pi (R_A).
+  Its failure set E_T(R) is cut out by two equations: proving it empty is a real-algebraic-curve problem with no
+  known method (K18). Do not brief another rigidity or positivity probe for (i). E_T(R) can be searched by
+  continuing det S = 0 in (h, g) and following sigma = det[v, k], but even its emptiness would not be provable.
+- Scope: (h, g) = (1, 6), s in [3/5, 1]: two certified zeros (s = 0.97464, 0.81491), about 12 numerical crossings
+  on 55 branches; v not in Pi at both (sin 0.20, 0.95). E_T(R) not searched. Supersedes "Real zeros of det M: open"
+  in K28.
+- Evidence: exact (interval arithmetic on M40's model over Q, rerun) + second engine (JetSys, 2000 bits). Source:
+  `swarm/M56/result.md`, `REVIEW.md`; added 2026-11-19 by the referee of M56
+
 ## B. Methods and tools
 
 ### K18. Structure first, then computation
@@ -463,6 +475,16 @@ K1-K37: added 2026-11-18, extracted from rounds 1-7 by three agents and merged b
 - Evidence: exact against float comparison. Source: M40 `NOTES.md` (dead ends), `REVIEW.md`; added 2026-11-19 by the
   referee of M40
 - Reopen if: a weighting of the jet coordinates by level brings the real jets to size O(1).
+- Update (M56 referee, 19 Nov): what worked at real jets.
+  - Tracking: exact evaluation of the Q-lifted model at dyadic points, arb at 400 bits.
+  - Certificate: Krawczyk on X x T with T of width 1e-312 at 2000 bits, endpoint boxes inside X, the denominator
+    bounded on X x T. At 400 bits the X x T version fails (cancellation in the monomial expansion).
+  - Second engine: transport the jet by the model's parametrisation (lifted to Q) into M36's JetSys, check all
+    residuals, recompute the determinant there (3.4 min for 7 points).
+  - Choose pivots modulo p at the exact image of a rational point. Rounded arb midpoints broke the rank
+    identities (rank 335 for 332), and arb_mat.det then returned only a bound with midpoint 0.
+  - The interval version at 1e-301 boxes fails for the 334 x 334 full matrix, so use point evaluation there.
+  - A pseudo-arclength tracker jumped sheets near folds: only certificates count.
 
 ### K47. A large root is not an escaping root
 - Lesson: To find where solutions escape near a drop locus, follow one root across at least three eps and check that
