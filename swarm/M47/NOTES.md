@@ -1,4 +1,4 @@
-Last updated 2026-11-19 06:22 by M47 (Claude Opus 5.5)
+Last updated 2026-11-19 06:31 by M47 (Claude Opus 5.5)
 
 # M47 notes: (AX_p) with symbolic parameters ((ii-b) and chart B of (ii-a) at stage 10)
 
@@ -114,3 +114,17 @@ hh-dependent pivots make the pressure line hard; the (c0, p0)-plane (tails prese
 ## Dead ends
 
 (none yet)
+
+## Next steps (for a fresh agent)
+
+1. Read the cluster outcomes (`swarm/sw jobs M47`): G4 step 2 at 65521 (29626528; outputs out/M47/G4_65521 on the
+   cluster: answers for G4_65521_b_s1, _br_chart, _bi_chart, _B_chart and the generator log with the guards), then
+   step 2 at 32009 (to be submitted by ORCH for the targets that were [1]); G4G (29631977, guard loci); PB
+   (29630885); I11s (29626532), I11c (29626533). Record them in result.md Sec. 4 and theorem.md Sec. 4.
+2. If (ii-b) is [1] at both primes: (ii-b) holds at stage 10 for all (h0, g0, p0, l0) off the printed guards (mod p);
+   with G4G the loci hh = 0, 16hh + g0 = 0, 32hh + g0 = 0.
+3. Chart B for all four parameters: if G4's B_chart gives no answer, the next formulations are (a) block elimination of
+   the top deviations with the 3x3 structural determinants of M35's table (avoid pivots of a3..a6, p2), (b) the K7
+   route on hh-lines (stage-9 eliminant appended at stage 10; but stage 9 is non-unit on whole lines with pressure,
+   see the census), (c) a census over (hh, g0) in F_q^2 with (c0, p0) symbolic from G4's export (each plane ~30 s).
+4. Part (i), chart A: second prime 32009 for AXPi6 and for I11 if [1]; chart A only after X37's AX11R.
