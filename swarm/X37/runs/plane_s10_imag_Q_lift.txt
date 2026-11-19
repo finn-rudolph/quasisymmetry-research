@@ -1,0 +1,1 @@
+Second chart plane stage 10 variables ['h0', 'g0', 'a6v', 's1v', 's2v', 's5v', 'nr3'] rows 21 guard 16*h0^2*g0*s1v + h0*g0^2*s1v

@@ -1,0 +1,4 @@
+Exact raw D[0,0,1] with r2=0 equals ((16h+g)b1+g*y2) times 1
+plane imag_h (h=17,g=6) passes 4 exact modular reconstruction checks for 17 pivots and all 55 original rows; 21 surviving rows.
+plane imag_h (h=4,g=19) passes 4 exact modular reconstruction checks for 17 pivots and all 55 original rows; 21 surviving rows.
+hzero imag (h=0,g=13) passes 4 exact modular reconstruction checks for 19 pivots and all 54 original rows; 11 surviving rows.

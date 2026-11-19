@@ -1,0 +1,4 @@
+Second chart hzero stage 10 variables ['g0', 's1v', 'nr3'] rows 11 guard g0^2*s1v
+Exact rational identity verified in FLINT; 9 nonzero multipliers, 478 terms.
+Stored 1020180 compressed bytes
+whole run 44.24 s, peak 92048 KiB
