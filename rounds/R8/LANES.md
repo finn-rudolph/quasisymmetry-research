@@ -2,8 +2,8 @@ Last updated 2026-11-19 16:50 by the orchestrator (Claude Opus 5.5)
 
 # Round 8: lanes
 
-Status: started 18 Nov 14:31 with M39 (the user's choice). Running: none. M52 stopped, waiting for IIA10; M55 stopped, waiting for L1CERT. M54 ended and refereed; M56 ended and refereed. M57 ended and refereed. M59 running (the user's choice, 19 Nov). M58 ((AX0_M)(ii)) not launched: its prior-art check found low value (no theorem changes status; M = 3 only cheap) and the user declined (19 Nov). X37 refereed. Round 7's lanes have all ended (M35 last, 18 Nov
-~08:40; refereed: `swarm/M35/REVIEW.md`).
+Status: started 18 Nov 14:31 with M39 (the user's choice). Running: M59. Stopped, waiting for the cluster: M52 (IIA10),
+M55 (L1CERT). All other lanes ended and refereed; M58 not launched (the user declined after its prior-art check).
 
 ## Promising directions (orchestrator, 19 Nov 17:00; the user decides)
 
