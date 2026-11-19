@@ -1,0 +1,114 @@
+host node2014 job 29639442 start 2026-11-19T08:23:20-05:00: bash qslib/cluster/gen_solve.sh -g "bash swarm/M47/cluster/g4_solve.sh 65521 ~ -G g2 -m 2000 -t 7200 -o ~ -- ~ ~ ~ ~
+gen_solve: host node2014 job 29639442 start 2026-11-19T08:23:20-05:00 msolve 0.11.0
+gen_solve: 4 target(s), timeout 7200s each, threads 32, mode g2, pairs 2000, elim 0
+gen_solve: Slurm time limit / left: 12:00:00 / 11:59:36
+gen_solve: generator: bash swarm/M47/cluster/g4_solve.sh 65521 ~
+loaded 1365 points (34.2 s)
+Vandermonde 1365 x 1365 inverted (44.1 s)
+  E4_re21    r=0: 2 monomials in the unknowns, 4 terms, max parameter degree 1
+  E4_re21    r=1: 10 monomials in the unknowns, 33 terms, max parameter degree 3
+  E4_re21    r=2: 29 monomials in the unknowns, 136 terms, max parameter degree 3
+  E4_re21    r=3: 76 monomials in the unknowns, 484 terms, max parameter degree 5
+  E4_re21    r=4: 177 monomials in the unknowns, 1246 terms, max parameter degree 5
+  E4_re21    r=5: 374 monomials in the unknowns, 3137 terms, max parameter degree 7
+  E6_re32    r=0: 27 monomials in the unknowns, 170 terms, max parameter degree 5
+  E6_re32    r=1: 82 monomials in the unknowns, 685 terms, max parameter degree 7
+  E6_re32    r=2: 196 monomials in the unknowns, 2265 terms, max parameter degree 9
+  E6_re32    r=3: 448 monomials in the unknowns, 6679 terms, max parameter degree 11
+  E6_re41    r=0: 29 monomials in the unknowns, 175 terms, max parameter degree 5
+  E6_re41    r=1: 82 monomials in the unknowns, 689 terms, max parameter degree 7
+  E6_re41    r=2: 195 monomials in the unknowns, 2264 terms, max parameter degree 9
+  E6_re41    r=3: 447 monomials in the unknowns, 6682 terms, max parameter degree 11
+  E6_im41    r=0: 14 monomials in the unknowns, 106 terms, max parameter degree 4
+  E6_im41    r=1: 46 monomials in the unknowns, 442 terms, max parameter degree 6
+  E6_im41    r=2: 119 monomials in the unknowns, 1528 terms, max parameter degree 8
+  E6_im41    r=3: 294 monomials in the unknowns, 4413 terms, max parameter degree 10
+  E8_re43    r=0: 192 monomials in the unknowns, 2250 terms, max parameter degree 9
+  E8_re43    r=1: 461 monomials in the unknowns, 6759 terms, max parameter degree 11
+  E8_re52    r=0: 195 monomials in the unknowns, 2257 terms, max parameter degree 9
+  E8_re52    r=1: 459 monomials in the unknowns, 6758 terms, max parameter degree 11
+  E8_im52    r=0: 121 monomials in the unknowns, 1755 terms, max parameter degree 8
+  E8_im52    r=1: 292 monomials in the unknowns, 5385 terms, max parameter degree 10
+  E8_re61    r=0: 195 monomials in the unknowns, 2262 terms, max parameter degree 9
+  E8_re61    r=1: 460 monomials in the unknowns, 6767 terms, max parameter degree 11
+  E8_im61    r=0: 121 monomials in the unknowns, 1755 terms, max parameter degree 8
+  E8_im61    r=1: 301 monomials in the unknowns, 5394 terms, max parameter degree 10
+written ~/orcd/scratch/orch/mhd/swarm/M47/work/L10_p65521_hhS_g0S_c0S_p0S_znr2.npz: max parameter degree 11 (bound D = 11)  WARNING: degree reaches D, raise D; 118.2 s
+  point {'hh': 8905, 'g0': 37403, 'c0': 55637, 'p0': 52677}: 0 of 28 conditions differ (direct run 59.5 s)
+  point {'hh': 50154, 'g0': 4235, 'c0': 16816, 'p0': 7827}: 0 of 28 conditions differ (direct run 59.2 s)
+CHECK OK
+loaded ~/orcd/scratch/orch/mhd/swarm/M47/work/L10_p65521_hhS_g0S_c0S_p0S_znr2.npz: 28 rows (0.9 s)
+   whitelisted guard factors: g0; hh; hh + 61426*g0; hh + 30713*g0
+G4_65521_b: 28 raw -> 14 after elimination (10.1 s); 15 unknowns; max terms 14953, max degree 23; eliminated nr4 s3 ni4 nr5 s4 ni5 nr6 s5 ni6 nr7 s6 ni7 s2 ni3
+   pivots: {'mono': 13, 'par': 1}; guards: hh + 61426*g0
+   written ~ 19 variables, 18 polys, sha 3d37efe14f0c
+total 13.5 s, peak RSS (python) 345 MB
+loaded ~/orcd/scratch/orch/mhd/swarm/M47/work/L10_p65521_hhS_g0S_c0S_p0S_znr2.npz: 28 rows (0.9 s)
+   whitelisted guard factors: g0; hh; hh + 61426*g0; hh + 30713*g0
+G4_65521_br: 27 raw -> 10 after elimination (13.4 s); 10 unknowns; max terms 3877, max degree 25; eliminated a2 a3 a4 a5 s3 ni4 s4 ni5 nr6 nr5 s5 ni6 nr7 s6 ni7 s2 ni3
+   pivots: {'num': 4, 'mono': 12, 'par': 1}; guards: hh + 61426*g0
+   written ~ 14 variables, 14 polys, sha 386c3ec7187d
+total 15.2 s, peak RSS (python) 268 MB
+loaded ~/orcd/scratch/orch/mhd/swarm/M47/work/L10_p65521_hhS_g0S_c0S_p0S_znr2.npz: 28 rows (0.9 s)
+   whitelisted guard factors: g0; hh; hh + 61426*g0; hh + 30713*g0
+G4_65521_bi: 27 raw -> 13 after elimination (2.5 s); 12 unknowns; max terms 1535, max degree 20; eliminated nr4 s3 ni4 nr5 s4 ni5 nr6 s5 ni6 nr7 s6 ni7 s2 a2
+   pivots: {'mono': 12, 'par': 1, 'num': 1}; guards: hh + 61426*g0
+   written ~ 16 variables, 17 polys, sha f7f3290f8314
+total 4.0 s, peak RSS (python) 98 MB
+loaded ~/orcd/scratch/orch/mhd/swarm/M47/work/L10_p65521_hhS_g0S_c0S_p0S_znr2.npz: 28 rows (1.0 s)
+   whitelisted guard factors: g0; hh; hh + 61426*g0; hh + 30713*g0
+G4_65521_B: 28 raw -> 8 after elimination (15.3 s); 9 unknowns; max terms 14672, max degree 26; eliminated ni2 ni3 nr4 s3 ni4 a2 nr5 s4 ni5 nr6 s5 ni6 nr7 s6 ni7 a3 a5 a4 a6 p2
+   pivots: {'mono': 15, 'par': 5}; guards: hh + 16379*g0; hh + 49141*g0; hh + 21840*g0; hh + 6637*g0; hh + 49248*g0
+   written ~ 10 variables, 9 polys, sha 7a9f928b376d
+total 18.0 s, peak RSS (python) 435 MB
+gen_solve: generator rc=0 seconds=292
+== target ~ sha256 3d37efe14f0ccfd6, 2588493 bytes
+   input: 19 variables, characteristic 65521, 18 polynomials; lint OK
+   cmd: msolve -f ~ -o ~ -t 32 -g 2 -m 2000 -v 2
+   rc=0 seconds=0.3 maxrss_kb=56020 timed_out=0 timeout=7200s omp_num_threads=32 rlimit_as=unlimited
+   answer: UNIT (1 elements, mode g2)
+   head: [1]:
+== target ~ sha256 386c3ec7187d02b4, 522004 bytes
+   input: 14 variables, characteristic 65521, 14 polynomials; lint OK
+   cmd: msolve -f ~ -o ~ -t 32 -g 2 -m 2000 -v 2
+   rc=-9 seconds=7202.9 maxrss_kb=49100172 timed_out=1 timeout=7200s omp_num_threads=32 rlimit_as=unlimited
+   answer: NO ANSWER (timeout after 7200 s (killed))
+   last messages:  15    1048    1086 7843641 x 8712745     0.01%       99 new     949 zero      1305.30 | 19292.85      |  15       7     897 6831649 x 7676617     0.01%        0 new       7 zero       626.26 | 676.61        |  16     858     890
+== target ~ sha256 f7f3290f83147a9a, 203472 bytes
+   input: 16 variables, characteristic 65521, 17 polynomials; lint WARN: constant-polynomial x1
+   cmd: msolve -f ~ -o ~ -t 32 -g 2 -m 2000 -v 2
+   rc=0 seconds=0.3 maxrss_kb=23204 timed_out=0 timeout=7200s omp_num_threads=32 rlimit_as=unlimited
+   answer: UNIT (1 elements, mode g2)
+   head: [1]:
+== target ~ sha256 7a9f928b376daf22, 1457715 bytes
+   input: 10 variables, characteristic 65521, 9 polynomials; lint OK
+   cmd: msolve -f ~ -o ~ -t 32 -g 2 -m 2000 -v 2
+   rc=-9 seconds=7202.7 maxrss_kb=57181092 timed_out=1 timeout=7200s omp_num_threads=32 rlimit_as=unlimited
+   answer: NO ANSWER (timeout after 7200 s (killed))
+   last messages:  19      32    3935  158620 x 3128886     0.70%       22 new      10 zero       289.06 | 625.19        |  19      40    3996  159526 x 3131027     0.72%       18 new      22 zero       317.62 | 770.56        |  20    2000    4054  343721 x 5557462     0.57%
+gen_solve: summary
+   ~ UNIT (1 elements, mode g2)
+   ~ NO ANSWER (timeout after 7200 s (killed))
+   ~ UNIT (1 elements, mode g2)
+   ~ NO ANSWER (timeout after 7200 s (killed))
+gen_solve: end 2026-11-19T12:28:20-05:00 elapsed 14700s; targets without answer: 2 of 4
+rc=1 end 2026-11-19T12:28:20-05:00
+== G4_65521_br_chart.ms.log
+ 15    1048    1086 7843641 x 8712745     0.01%       99 new     949 zero      1305.30 | 19292.85     
+ 15       7     897 6831649 x 7676617     0.01%        0 new       7 zero       626.26 | 676.61       
+ 16     858     890== G4_65521_B_chart.ms.log
+ 19      32    3935  158620 x 3128886     0.70%       22 new      10 zero       289.06 | 625.19       
+ 19      40    3996  159526 x 3131027     0.72%       18 new      22 zero       317.62 | 770.56       
+ 20    2000    4054  343721 x 5557462     0.57%G4.slurm.out
+G4_65521_B_chart.ms
+G4_65521_B_chart.ms.answer
+G4_65521_B_chart.ms.log
+G4_65521_b_s1.ms
+G4_65521_b_s1.ms.answer
+G4_65521_b_s1.ms.log
+G4_65521_bi_chart.ms
+G4_65521_bi_chart.ms.answer
+G4_65521_bi_chart.ms.log
+G4_65521_br_chart.ms
+G4_65521_br_chart.ms.answer
+G4_65521_br_chart.ms.log
