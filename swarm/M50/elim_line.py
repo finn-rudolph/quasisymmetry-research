@@ -38,10 +38,24 @@ option(redSB); short = 0;
 ring R = (0,t), (%(vars)s), dp;
 int tt0 = timer;
 < "%(linefile)s";
+proc gexpn(number c)
+{
+  number hl = %(hp)s; number gl = %(gp)s; number sl = %(sp)s;
+  int eh = 0; int eg = 0; int es = 0;
+  number q = c / hl;
+  while (pardeg(denominator(q)) == 0) { c = q; eh++; q = c / hl; }
+  q = c / gl;
+  while (pardeg(denominator(q)) == 0) { c = q; eg++; q = c / gl; }
+  q = c / sl;
+  while (pardeg(denominator(q)) == 0) { c = q; es++; q = c / sl; }
+  int ok = (pardeg(numerator(c)) == 0);
+  intvec r = eh, eg, es, ok;
+  return(r);
+}
 ideal P = RAW;
 intvec S = ST;
 int n = ncols(P);
-int i; int j; int k; int best; int okall = 1;
+int i; int j; int k; int best; int okall = 1; intvec ge;
 for (i = 1; i <= n; i++) { P[i] = cleardenom(P[i]); }
 write(":a %(log)s", "LOADED " + string(n) + " t " + string(timer - tt0));
 list ORD = %(ord)s;
@@ -56,43 +70,55 @@ for (k = 1; k <= size(ORD); k++)
   best = 0;
   for (i = 1; i <= ncols(P); i++)
   {
-    if (P[i] == 0) { continue; }
-    if (S[i] > PASS[k]) { continue; }
-    if (deg(P[i], wv) != 1) { continue; }
-    cf = diff(P[i], v);
-    if (deg(cf) != 0) { continue; }
-    c = leadcoef(cf);
-    key = pardeg(numerator(c)) + pardeg(denominator(c)), S[i], size(P[i]);
-    if (best == 0) { best = i; bk = key; }
-    else
-    {
-      if (key[1] < bk[1] || (key[1] == bk[1] && (key[2] < bk[2] || (key[2] == bk[2] && key[3] < bk[3]))))
-      { best = i; bk = key; }
-    }
+    if (P[i] != 0) { if (S[i] <= PASS[k]) { if (deg(P[i], wv) == 1) {
+      cf = diff(P[i], v);
+      if (deg(cf) == 0)
+      {
+        c = leadcoef(cf);
+        ge = gexpn(c);
+        key = 1 - ge[4], pardeg(numerator(c)), S[i], size(P[i]);
+        if (best == 0) { best = i; bk = key; }
+        else
+        {
+          if (key[1] < bk[1] || (key[1] == bk[1] && (key[2] < bk[2] || (key[2] == bk[2] && (key[3] < bk[3] ||
+              (key[3] == bk[3] && key[4] < bk[4]))))))
+          { best = i; bk = key; }
+        }
+      }
+    } } }
   }
   if (best == 0) { write(":a %(log)s", "FAIL no parameter-only pivot for " + string(v)); okall = 0; break; }
   cf = diff(P[best], v);
   c = leadcoef(cf);
   PIV[k] = cf;
   rest = P[best] - cf * v;
+  ge = gexpn(c);
+  if (ge[4] == 0) { okall = 0; }
   write(":a %(log)s", "PIVOT " + string(k) + " " + string(v) + " pass " + string(PASS[k]) + " stage " + string(S[best])
-        + " row " + string(best) + " pivot " + string(c) + " terms " + string(size(P[best])) + " t " + string(timer - tt0));
+        + " row " + string(best) + " h0^" + string(ge[1]) + " g0^" + string(ge[2]) + " s0^" + string(ge[3])
+        + " monomial " + string(ge[4]) + " pivot " + string(c) + " terms " + string(size(P[best]))
+        + " t " + string(timer - tt0));
   for (j = 1; j <= ncols(P); j++)
   {
-    if (j == best || P[j] == 0) { continue; }
-    d = deg(P[j], wv);
-    if (d <= 0) { continue; }
-    P[j] = cleardenom(subst(P[j], v, -rest / c));
-    if (S[best] > S[j]) { S[j] = S[best]; }
+    if (j != best && P[j] != 0)
+    {
+      d = deg(P[j], wv);
+      if (d > 0)
+      {
+        P[j] = cleardenom(subst(P[j], v, -rest / c));
+        if (S[best] > S[j]) { S[j] = S[best]; }
+      }
+    }
   }
   P[best] = 0;
   for (i = 1; i <= ncols(P); i++)
   {
-    if (P[i] == 0) { continue; }
-    for (j = i + 1; j <= ncols(P); j++)
+    if (P[i] != 0)
     {
-      if (P[j] == 0) { continue; }
-      if (P[j] == P[i] || P[j] == -P[i]) { if (S[j] < S[i]) { S[i] = S[j]; } P[j] = 0; }
+      for (j = i + 1; j <= ncols(P); j++)
+      {
+        if (P[j] != 0) { if (P[j] == P[i] || P[j] == -P[i]) { if (S[j] < S[i]) { S[i] = S[j]; } P[j] = 0; } }
+      }
     }
   }
   kill v; kill wv; kill vi;
@@ -103,12 +129,14 @@ intvec wel = 0:nvars(R);
 for (i = 1; i <= %(nel)d; i++) { wel[i] = 1; }
 for (i = 1; i <= ncols(P); i++)
 {
-  if (P[i] == 0) { continue; }
-  nrem++;
-  if (deg(P[i], ws6) > 0) { write(":a %(log)s", "S6V_PRESENT in row " + string(i)); bad = 1; }
-  if (deg(P[i], wel) > 0) { write(":a %(log)s", "ELIMINATED_UNKNOWN_LEFT in row " + string(i)); bad = 1; }
+  if (P[i] != 0)
+  {
+    nrem++;
+    if (deg(P[i], ws6) > 0) { write(":a %(log)s", "S6V_PRESENT in row " + string(i)); bad = 1; }
+    if (deg(P[i], wel) > 0) { write(":a %(log)s", "ELIMINATED_UNKNOWN_LEFT in row " + string(i)); bad = 1; }
+  }
 }
-write(":a %(log)s", "REMAINING " + string(nrem) + " all_pivots_found " + string(okall) + " s6v_or_elim_left " + string(bad) + " t " + string(timer - tt0));
+write(":a %(log)s", "REMAINING " + string(nrem) + " all_pivots_monomial " + string(okall) + " s6v_or_elim_left " + string(bad) + " t " + string(timer - tt0));
 ring R2 = 0, (%(vars)s, t), dp;
 short = 0;
 ideal P2 = imap(R, P);
@@ -117,12 +145,12 @@ intvec S2 = S;
 for (i = 1; i <= ncols(PIV2); i++) { write(":a %(log)s", "PIVPOLY " + string(i) + " " + string(PIV2[i])); }
 for (i = 1; i <= ncols(P2); i++)
 {
-  if (P2[i] == 0) { continue; }
-  write(":a %(core)s", "CORE " + string(S2[i]) + " " + string(P2[i]));
+  if (P2[i] != 0) { write(":a %(core)s", "CORE " + string(S2[i]) + " " + string(P2[i])); }
 }
 write(":a %(log)s", "DONE t " + string(timer - tt0));
 quit;
 """ % dict(vars=','.join(vars_), linefile=linefile, log=outfile + '.log', core=outfile,
+           hp=lin(base[0], d[0])[0], gp=lin(base[1], d[1])[0], sp=lin(base[2], d[2])[0],
            ord='list(' + ','.join(str(vars_.index(v) + 1) for v in ORDER9 + ORDER10) + ')',
            **{'pass': ','.join(['9'] * len(ORDER9) + ['10'] * len(ORDER10))},
            is6=vars_.index('s6v') + 1, nel=len(ORDER9) + len(ORDER10))

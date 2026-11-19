@@ -1,4 +1,4 @@
-Last updated 2026-11-19 06:12 by M50 (Claude Opus 5.5)
+Last updated 2026-11-19 06:16 by M50 (Claude Opus 5.5)
 
 # M50 notes: second engine for hypothesis (c) (CORE10)
 
@@ -45,3 +45,12 @@ Status: started 05:35. Steps 1, 2, 4 done; step 3 (line p0 + t(2,3,5)) running: 
 - Step 3 elimination (`elim_line.py`): first version with t as a ring variable and guard stripping by division was
   far too slow (Singular's division by 1 + 2t is quadratic in the size); now t is a parameter (Q(t)), exact
   substitution v = -rest/cf and cleardenom. Running; log `runs/elim_p0_235.txt.core.log`.
+- Step 3 elimination DONE (`elim_line.py`, Singular, t a parameter, 57 s; log `runs/elim_p0_235.txt.core.log`, core
+  `runs/elim_p0_235.txt.core`): all 18 unknowns eliminated in CORE10's order, each pivot row linear in its unknown with
+  coefficient = constant * h0^a g0^b s0^c on the line (exact factor test in Q(t)); 16 of 18 monomials identical to
+  core10.log, a6v (g0^2 s0 vs g0 s0) and nr6 (h0 g0^3 vs h0 g0) differ by powers of g0 only. s6v absent from the result,
+  no eliminated unknown left; 19 polynomials remain (7 of stage <= 9, 12 of stage 10). Comparison with CORE10 on the
+  line (`cmp_core.py`) running.
+- Pitfall (KNOWLEDGE K31 candidate): in Singular `continue` inside a `for` loop skips the increment (infinite loop;
+  tested). Singular `division` by a non-monomial (1 + 2t) is quadratic in the size: use a parameter ring (0,t) and
+  cleardenom instead.

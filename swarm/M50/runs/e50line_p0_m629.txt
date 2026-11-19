@@ -1,0 +1,7 @@
+fields: 3.5s; T 40 coeffs, D 40 coeffs
+raw rows {5: 4, 6: 4, 7: 12, 8: 12, 9: 24, 10: 24}, 3.5s
+stage 5: Delta = 230400 * h0^0 g0^2 s0^0; 1 conditions, terms [15], 3.5s
+stage 6: Delta = 57600 * h0^0 g0^0 s0^0; 2 conditions, terms [74, 15], 3.5s
+stage 7: Delta = -11705057280000 * h0^0 g0^1 s0^0; 8 conditions, terms [114, 47, 188, 99, 74, 21, 207, 114], 4.0s
+stage 8: Delta = 13168189440000 * h0^0 g0^4 s0^0; 8 conditions, terms [431, 201, 514, 286, 208, 114, 526, 430], 5.6s
+stage 9: Delta = 433503032819318784000000 * h0^0 g0^8 s0^0; 18 conditions, terms [1317, 666, 326, 201, 1359, 686, 1502, 909, 676, 290, 208, 114, 1586, 1317, 698, 433, 1603, 1359], 15.8s
