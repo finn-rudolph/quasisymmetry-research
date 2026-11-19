@@ -1,8 +1,8 @@
-Last updated 2026-11-18 21:35 by M42 (Claude Opus 5.5)
+Last updated 2026-11-18 22:31 by M42 (Claude Opus 5.5)
 
 # M42 notes (memory; a fresh agent continues from MISSION.md + this file)
 
-Status: started 21:34. Task (A) for (AX)(i): upper bound "generic fibre of the stage-9 cover over K-bar,
+Status (22:31): (A) for (i) NOT proved; obstruction located at one structural point O* at infinity (theorem.md Sec. 3). Started 21:34. Task (A) for (AX)(i): upper bound "generic fibre of the stage-9 cover over K-bar,
 K = Q(h0, g0, s0), has <= 536 points" + exact slice at p0 = (1, -2, 3/2) in the same system.
 
 ## Plan
@@ -34,27 +34,27 @@ K = Q(h0, g0, s0), has <= 536 points" + exact slice at p0 = (1, -2, 3/2) in the 
   = 628 (= M31). Substituting s1 = u - ni2 (or ni2 = u - s1): supports shrink (43->41, 94->92, 190->187: structural
   cancellations), MV = 618. Idea: find a formulation with MV = 536 (Li-Wang: #isolated roots in C^n <= MV for EVERY
   p, so this would give the upper bound generically AND at p0 with no properness argument).
-- 22:05 `rounds_p0.py` (Singular mod 32003): syzygy rounds of the B-top forms at p0 reach the true B-initial ideal
+- 21:57 `rounds_p0.py` (Singular mod 32003): syzygy rounds of the B-top forms at p0 reach the true B-initial ideal
   (vdim 536, dim 0) only after 5 rounds (1232 generators). Round 1 (49 syzygies, 32 new) leaves {nr2=nr3=0,
   s1+ni2=0} and ONE B-orbit O* (nr2^2+10001 ni2=..., on the curve components); round 2 leaves O* only; O* dies in
   round 5. => symbolic lifting of the Groebner degeneration is out of reach (would be a GB over Q(p)).
-- 22:08 `mvpart.py` (`elimlib.py` = core_sym as a function with kept variables): keeping a2 / a2,a3 / ni3 as
+- 22:00 `mvpart.py` (`elimlib.py` = core_sym as a function with kept variables): keeping a2 / a2,a3 / ni3 as
   unknowns gives MV 629/629/628 (variable swaps); keeping s3 gives overdetermined systems. No gain.
-- 22:10 `wscan.py`: over all w in {1..5}^5 (57 distinct top-form systems) the zero set of the w-top forms of the
+- 22:01 `wscan.py`: over all w in {1..5}^5 (57 distinct top-form systems) the zero set of the w-top forms of the
   stage-9 core at p0 has dim >= 2; minimum 2 at B and 5 neighbours. Excess intrinsic for weighted closures.
-- 22:12 NEW ROUTE (logic, simpler than the brief's): generic validity needs NO degree lemma if the closure of the
+- 22:03 NEW ROUTE (logic, simpler than the brief's): generic validity needs NO degree lemma if the closure of the
   STAGE-10 family (all 18 polys) in A^3 x (compactification) has empty fibre over p0: affine part empty (exact
   slice), infinity part empty (top/facial forms at p0). Then pi(closure) is a proper closed set. Needs the generic
   supports (w-degrees) of the stage-10 polys = those at p0.
-- 22:14 `wscan10.py`: FAILS for weighted closures: for all w in {1..5}^5 the w-top forms of the 18 stage-10 polys at
+- 22:05 `wscan10.py`: FAILS for weighted closures: for all w in {1..5}^5 the w-top forms of the 18 stage-10 polys at
   p0 have common zeros (min dim 2 at B and neighbours), and at B the torus part is 2-dim: the stage-10 B-faces also
   vanish on a curve of the B-face. (M31 saw the same for {1..4}^5 in variables a2,nr2,ni2,nr3,ni3.)
 - running: `sub10.py` (MV of all 8568 5-subsets of the 18 stage-10 polys at p0 vs vdim).
-- 22:25 `bcurve10.py`: the B-top forms of ALL 18 stage-10 polys at p0 vanish on EXACTLY the same 6 components as the
+- 22:07 `bcurve10.py`: the B-top forms of ALL 18 stage-10 polys at p0 vanish on EXACTLY the same 6 components as the
   5 stage-9 B-faces (stage 10 adds nothing at infinity in the B-limit). `rounds10.py` (= rounds_p0 on the 18 polys):
   round 1 (72 syz, 64 new) leaves O* and the point C1 n C5; round 2 leaves O* only; O* also survives round 2.
   Same at (3,5,7). => first-order residual (cleanness) arguments fail at O* for stage 9 AND stage 10.
-- 22:30 `comps_sym.py` (EXACT, symbolic p, flint gcd): all 5 B-faces vanish identically on
+- 22:09 `comps_sym.py` (EXACT, symbolic p, flint gcd): all 5 B-faces vanish identically on
   C1 = {nr2 = nr3 = 0, s1 = -ni2}; restricted to {nr3 = 0, s1 = -ni2} their gcd is
   h0 * nr2 * (4 g0 s0 s2 + 96 nr2^2 ni2 - 3 g0 ni2^2)  => C5 exact; O* = C5 n {s2 = 0}:
   O* = {s1 = -ni2, nr3 = 0, s2 = 0, nr2^2 = g0 ni2 / 32} (one B-orbit; at p0 nr2^2 = -ni2/16, matches mod p).
@@ -62,3 +62,16 @@ K = Q(h0, g0, s0), has <= 536 points" + exact slice at p0 = (1, -2, 3/2) in the 
 - STATUS of (A): a properness certificate must resolve the structural point O* at infinity, where residuals vanish to
   high order (stage 9: 5 rounds; stage 10: > 2 rounds). Not achieved. Next: exact slice at p0 (RUR, deliverable (a)),
   write-up of the reduction and of the structure at infinity.
+- 22:12 `sub10.py` (MV of all 8568 5-subsets of the 18 stage-10 polys at p0): MV down to 385. Route closed for a
+  structural reason: every stage-10 poly's B-face vanishes on the B-torus curve, so EVERY subset (or combination
+  without top cancellation) has B-facial torus roots, hence is never Bernstein-generic (torus count < MV).
+- 22:13 `rur_p0.py`: msolve -P 1 char 0 RUR at p0: T = ni2, deg w = 536 (2529-digit coeffs), d = w'. Files (7 MB)
+  kept in the scratchpad (regenerate: rur_p0.py writes runs/rur_p0.json and .ms.rur; move them out of git).
+  `rur_verify.py` (EXACT, python-flint): running.  `sink.py 1,-2,1 0,0,1` (closure of the stage-9 family on a
+  line crossing the drop plane h = s: which point at infinity?) running.
+- 22:17 `rur_verify.py` (exact over Q) too slow (w not monic, ~3 s per product mod w): stopped. `rur_check_modp.py`
+  at 1000000007 and 998244353: w squarefree, F(p0) vanishes on the RUR, Jacobian coprime to w, gcd(w, 13 stage-10
+  polys) = 1 (CLAIM). `face_nr3.py` (exact): for w = B - eps e_nr3 the facial forms are the nr3-free B-face parts and
+  vanish on a torus curve for all p => Bernstein count < 628 for every p with h0 g0 s0 != 0.
+- 22:30 theorem.md written (Lemma 1 reduction, exact facts, obstruction O*, slice CLAIM). `sink.py` (closure on the
+  line (1,-2,1+t) crossing h = s) running in Singular.

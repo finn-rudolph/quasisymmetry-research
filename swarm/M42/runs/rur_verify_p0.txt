@@ -1,0 +1,2 @@
+deg w 536 lead False ; d == w': True
+(1) gcd(w, w') = 1  0.1s

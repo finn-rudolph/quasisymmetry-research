@@ -1,0 +1,2 @@
+q=1000000007: w squarefree True | 5 stage-9 polys vanish on x(T): [True, True, True, True, True] | Jacobian coprime to w: True | deg gcd(w, all 13 stage-10 at x(T)) = 0  (1.2s)
+q=998244353: w squarefree True | 5 stage-9 polys vanish on x(T): [True, True, True, True, True] | Jacobian coprime to w: True | deg gcd(w, all 13 stage-10 at x(T)) = 0  (1.2s)
