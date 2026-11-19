@@ -123,6 +123,8 @@ def full_point(B, Rd, coords, K, free_vals=None):
     for n in Rd['ev']:
         vals[n] = coords[n]
     for n in Rd['free']:
+        if n in B.get('extra_vars', ()):
+            continue
         vals[n] = K(int((free_vals or {}).get(n, 0)))
     for n in B['params']:
         raise ValueError('pointwise evaluation needs numeric parameters')

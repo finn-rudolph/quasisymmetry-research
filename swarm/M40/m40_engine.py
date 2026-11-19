@@ -169,7 +169,7 @@ class Model:
         return modp(-h, p), modp(h - g / 2, p), modp(2 * s - h + g / 2, p)
 
     # ------------------------------------------------------------------ the polynomial model
-    def build(self, h, g, s, params=None, verbose=True):
+    def build(self, h, g, s, params=None, verbose=True, extra_vars=()):
         """params: {name: (dh, dg, ds)}: (h, g, s) = (h, g, s)_base + sum name * (dh, dg, ds).
         Returns a dict: ctx, names (even kernel coordinates + parameters), inv [(stage, monomial, poly)],
         odd [(stage, monomial, {odd direction: poly})], X0, X1 (the jet), extras."""
@@ -177,7 +177,7 @@ class Model:
         p, LTOP, S, R = self.p, self.LTOP, self.S, self.R
         lev, sgn = self.lev, self.sgn
         params = dict(params or {})
-        names = self.enames + list(params)
+        names = self.enames + list(params) + list(extra_vars)      # extra_vars: unused by the model (saturation variables)
         ctx = nmod_mpoly_ctx.get(tuple(names), p, Ordering.degrevlex)
         gens = dict(zip(names, ctx.gens()))
         ZERO = ctx.from_dict({})
@@ -329,7 +329,7 @@ class Model:
                 m = R.mons[c[3]]
                 key = 'u%d_%d%d%d' % (c[2], m[0], m[1], m[2])
                 extras[key] = X0[i] if sgn[i] == 1 else X1[i]
-        return dict(ctx=ctx, names=names, gens=gens, params=list(params), inv=inv_eqs, odd=odd_eqs, X0=X0, X1=X1,
+        return dict(ctx=ctx, names=names, gens=gens, params=list(params), extra_vars=list(extra_vars), inv=inv_eqs, odd=odd_eqs, X0=X0, X1=X1,
                     RALL=RALL, extras=extras, hgs=(h, g, s), pdirs=params, seconds=time.time() - t00)
 
     # ------------------------------------------------------------------ validation against M16's residual / Jacobian

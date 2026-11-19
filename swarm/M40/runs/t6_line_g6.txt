@@ -1,0 +1,12 @@
+q = 32001*e3_3 | uy2 = 2*e3_1
+on q = 0: uy2 = 2*e3_1
+reduce_ff: 7 equations in ['e3_2', 'e4_3', 'e4_4', 'e6_0', 'e7_4', 'e7_5', 'tt']; terms [508, 309, 486, 303, 140, 85, 45]; degrees [32, 26, 31, 26, 17, 15, 13]; eliminated 21 (14 constant, 4 unit, 4 parameter pivots) (0.6s)
+guards: ['6161*tt', '604*tt^3 + 27473*tt^2', '31555*tt^5 + 3360*tt^4', '4625*tt^6 + 4067*tt^5 + 5369*tt^4']
+   pivot of e3_0: 29331*e3_2
+   pivot of e4_0: 30947*e3_2^2
+   pivot of e5_0: 492*e3_2^3
+   pivot of e5_4: 6161*e3_2*tt
+   pivot of e5_3: 604*e3_2*tt^3 + 27473*e3_2*tt^2
+   pivot of e6_5: 31555*e3_2^2*tt^5 + 3360*e3_2^2*tt^4
+   pivot of e6_4: 4625*e3_2^2*tt^6 + 4067*e3_2^2*tt^5 + 5369*e3_2^2*tt^4
+input t6_line_0_6_1_0_p32003.ms: 8 polys, variables ('zz', 'e3_2', 'e4_3', 'e4_4', 'e6_0', 'e7_4', 'e7_5', 'tt')

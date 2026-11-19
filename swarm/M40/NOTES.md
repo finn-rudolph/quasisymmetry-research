@@ -1,8 +1,8 @@
-Last updated 2026-11-18 21:50 by M40 (Claude Fable 5.2)
+Last updated 2026-11-18 22:52 by M40 (Claude Fable 5.2)
 
 # M40 notes: the re-centring mechanism behind (AX)(i) and (ii-a)
 
-Status: started 21:37. Read rules, brief, PRIOR_ART, panel, M32 `theorem.md` Sec. 4, M37 Lemma H / Prop. T, the
+Status: working (22:52). Engine and slice tests done; line and census running; theorem.md not yet written. Started 21:37. Read rules, brief, PRIOR_ART, panel, M32 `theorem.md` Sec. 4, M37 Lemma H / Prop. T, the
 exporters (`swarm/M32/gx7_export_sym.py`, `gx10_lin.py`, `swarm/M37/gb1_export_base.py`), M31 `slices.py` / `qexp.py`.
 
 ## Plan (order of work)
@@ -31,7 +31,29 @@ exporters (`swarm/M32/gx7_export_sym.py`, `gx10_lin.py`, `swarm/M37/gb1_export_b
 
 ## Done
 
-(nothing yet)
+- 22:05 `m40_engine.py`: model of the invariant stage-9 jets and of the linearised odd system (first order in the odd
+  directions, exact mod p, second jet affine in named parameters). Validated at random points against M16's residual
+  and Jacobian (`Model.validate`). 0.2 s per slice after 7 s of set-up. q = -2 e3_3 - 4s, u_y'' = 2 e3_1,
+  d_xz u_x = 2 e3_3 + 2s (so d_xz u_x + q = -2hs at h = 1: Astra's identity).
+- 22:15 `m40_point.py`, `m40_slice.py`: pointwise test of (R): msolve parametrisation of the invariant points, then at
+  every Galois orbit (generic point in F_p[theta]/phi) rank C, rank M, dim pi(ker M), and whether the prescribed
+  velocity v = (q + 4hs, -q + (g - 4h)s) lies in pi(ker M). 1.5-2 s per slice. CLAIM mod 32003: (1,6,1) 535 points,
+  (1,-2,3/2) 536, (1,6,0) and (2,-4,0): chart A (q != 0) 338 points, chart B (q = 0, u_y'' != 0) empty; rank M = 28
+  = rank C + 2 at every point (transversally rigid); PASS. Reproduces M32 and the checker without any determinant.
+- 22:20 K40 leg (`t4_k40.py`): at (1, 6, 0) mod 32003 the univariate polynomial of nr2 over the 338 non-symmetric
+  stage-9 points of M31's engine (Singular, text from M31's writer) equals the product of (X - q/2) over this
+  engine's 338 points (squarefree parts equal, degree 338; control with q -> -q fails). So nr2 = q/2. exact mod p.
+- 22:25 `x1_velocity_check.py` (sympy, exact, general 3-jet with second jet of symmetric type): P'(0) = q + 4hs,
+  s1'(0) = -q + (g - 4h)s, d_xz u_x = -q - 2hs, tau = g/2 - h, kappa' = 0, |B|' = 0. ALL OK.
+- 22:30 Census on the line g0 = 6, s0 = 0 over all h0 in F_101 (`m40_census.py`, `census_report.py`, 141 s):
+  338 points on 90 slices (337 at h0 = 6 [g = h] and 6 other values, 331 at h0 = 2 [g = 3h], 332, 335 once; none at
+  h0 = 0); chart B empty everywhere; RANK DROPS at h0 = 62 and h0 = 82: one F_101-rational jet each with rank C = 26,
+  rank M = 27 (dim pi(ker M) = 1), and v NOT in pi(ker M). So det M = 0 does occur on non-symmetric invariant jets
+  (E_det is not empty on the line), and there the prescribed-velocity test still excludes the extension. No slice
+  fails (R). CLAIM (one small prime).
+- 22:50 `m40_red.reduce_ff`: fraction-free elimination on a chart (unit and parameter pivots, guards recorded).
+  Chart B on the line g0 = 6 with h0 = tt symbolic: 7 equations in 6 unknowns + tt, guards tt and three more
+  (run in progress; `t6_chartB.py`). With constant pivots only: 14 equations in 14 unknowns, msolve > 1.9 GB (dead).
 
 ## Dead ends
 
