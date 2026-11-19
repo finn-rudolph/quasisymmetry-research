@@ -1,4 +1,4 @@
-Last updated 2026-11-19 06:20 by M46 (Claude Fable 5.2)
+Last updated 2026-11-19 07:25 by M46 (Claude Fable 5.2)
 
 # M46: the condition at infinity (b10) for generic validity of (AX)(i): everything cleared except the orbit O*
 
@@ -133,7 +133,8 @@ H_I(d) <= 2 for d >= 2. So H_I = H_c, L0 = 0, I(p0) = c(p0), and Lemma E applies
 hyperplane slice through z5 the local length is 2 = the multiplicity of the cusp: Singular `std`, ordering ds,
 characteristic 0, `locmult.py`; dual spaces, `dualmult.py`: u_e = 2 for e = 1..7.)
 (3) z_axis (on C5 only, a smooth branch) and z6 (on C6 only, smooth). Exactly, rank A = 3 at p0, so H_I(1) = 2;
-u_2 = 4, so H_I(2) <= 1; H_c = 1, 1, 1, ...; Macaulay: H_I(d) = 1 for d >= 2; L0 = 1. For ALL p, rank A(p; z_axis) <= 3
+u_2 = 4, so H_I(2) <= 1; H_c = 1, 1, 1, ...; Macaulay: H_I(d) = 1 for d >= 2; L0 = 1. (Check: generic slice length
+2 = 1 + L0 at both points, Singular std in characteristic 0, `locmult.py`; 3 = 2 + L0 at C1 n C5.) For ALL p, rank A(p; z_axis) <= 3
 and rank A(p; z6(p)) <= 3 (Proposition 4), so O/I(p) has embedding dimension >= 2 > 1 and I(p) != c(p): Lemma E.
 (4) C1 n C5 (a node: C1 and C5 are smooth with distinct tangents, on the smooth surface s1 = -ni2, nr3 = 0). Exactly,
 rank A = 2 at p0, H_I(1) = 3; u_2 = 6, so H_I(2) <= 2; H_c = 1, 2, 2, ...; Macaulay: H_I(d) = 2 for d >= 2; L0 = 1. For
@@ -162,11 +163,13 @@ the ideal of a plane triple point, H_c = 1, 2, 3, 3, 3, ..., and hypotheses (i),
 - Normal jets along C5 (`tk.py`): with P5 the prime of C5, T_k := length(P5/(I + P5^k)) = 6, 13, 19, 24, 27 for
   k = 2..6, and L >= T_k - 2(k-1) = 4, 9, 13, 16, 17 for every k (equality from k = 6 on).
 - The same numbers at other parameters (mod 2^31 - 1): H_I at (3,5,7), (2/3,-7/5,11/4), (-5/2,9,1/3),
-  (7/3,-11/5,13/7), (5,3,-4), (1,-2,1); T_k at (3,5,7), (2/3,-7/5,11/4).
+  (7/3,-11/5,13/7), (5,3,-4), (1,-2,1) and at 40 random rational points (`ostar_census.py`,
+  `runs/ostar_census.txt`); T_k at (3,5,7), (2/3,-7/5,11/4).
 **Remaining condition (O).** L(O*(p)) >= 17 for a dense set of p near p0 (equivalently T_6(p) >= 27, or
 dim O/(I(p) + m^8) >= 38, for generic p). By Lemma E, (O) implies (p0, O*) not in Z, hence (b10), hence generic
-validity of (AX)(i) (given (a), (c)). Evidence for (O): CLAIM (seven points; a generic value below 17 would show at
-random points, because the generic value is the minimum). A proof needs 17 dual functionals, or a cofactor identity
+validity of (AX)(i) (given (a), (c)). Evidence for (O): CLAIM (p0 and 46 other points; a generic value below 17
+would show at random points, because the generic value is the minimum; the sample cannot exclude that p0 and all
+sample points lie on a jump locus of high degree). A proof needs 17 dual functionals, or a cofactor identity
 sigma^N u = sum c_j Phi_j, with coefficients rational in p and regular at p0: polynomial identities in three genuine
 parameters. Brute force is out of reach locally (the reduced series have denominators Delta(p)^m with deg Delta = 14).
 Not used and not needed for (O): M43's weighted regimes at O*.
@@ -184,10 +187,20 @@ By the implicit function theorem the simple zero continues to an analytic soluti
 for d != 0 small the stage-9 core has a solution with sigma = (11/24) d^2 + O(d^3), tending to z5 as d -> 0. So the
 closure of X9 has the point z5 at infinity over (1, -2, 1) (exact; M43 had sigma = 4.58e-9 at d = 1e-4 numerically).
 With all 19 rows the escaping part of the leading system is the unit ideal. At ten further points of the plane
-(h, g) = (1,3), (1,5), (1,-1), (1,1/2), (1,-7), (1,7), (2,5), (3,-2), (-2,3), (1/2,1) the same structure, with
-s = (9 g - 4 h)/(24 g h^4) (a fit through these exact values; for all (h, g): CLAIM).
+(h, g) = (1,3), (1,5), (1,-1), (1,1/2), (1,-7), (1,7), (2,5), (3,-2), (-2,3), (1/2,1) the same structure (one simple
+escaping zero). For ALL (h, g) (exact, `gateB_sym.py`, symbolic in h, g): the linear level has rank 1 and
+   s* = (9 g - 4 h)/(24 g h^4),
+   Y* = ( -(5g + 16h)/(3 g h^2), -(34g + 32h)/(3 g h^4), -11/(9 h^3), (5g + 32h)/(6 g h^2) )
+solves the leading system identically (a_j(Y*) = 0 and b(s*, Y*) in the image of the linear level; a changed
+coefficient fails). Since the zero is simple at the eleven points, it is simple for generic (h, g), and there
+sigma = s* (s0 - h0)^2 + O((s0 - h0)^3): the escape to z5 on the whole drop plane h0 = s0 (off a proper closed subset
+of it; the leading coefficient vanishes on 9 g0 = 4 h0).
 In the terms of Sections 1-5: for generic p, L(z5) = 0 (the cusp); on h0 = s0 the 3 x 3 minor of A at z5 vanishes
 (Proposition 4), C3 merges into the cusp, and Lemma E does not apply there, as it must not.
+Positive control of Lemma E itself (`reduce3.py`, mod 2^31 - 1). Five stage-9 rows, at z5: the Hilbert function is
+1,2,2,2,... (L = 0) at p0 and at (1, -2, 101/100), and 1,3,3,2,2,... (L = 2) at (1, -2, 1): on the drop plane the
+embedded length jumps by exactly the number of points that merge into z5 there (the boundary orbit C3 and the
+escaping solution). With all 19 rows it is 1,3,2,2,... (L = 1: only C3 merges; no stage-10 solution escapes).
 
 ## 8. Conditional theorem
 

@@ -1,8 +1,8 @@
-Last updated 2026-11-19 03:39 by M46 (Claude Fable 5.2)
+Last updated 2026-11-19 03:46 by M46 (Claude Fable 5.2)
 
 # M46 notes (memory; a fresh agent continues from MISSION.md + this file)
 
-Status (03:39): theorem.md and result.md written. Gate A done, Gate B passed; all boundary points over p0 cleared except O*; remaining condition (O): L(O*(p)) >= 17 generic (CLAIM at sample points). Census of random points running (runs/ostar_census.txt).
+Status (03:46, FINAL): theorem.md and result.md are final. Gate A done, Gate B passed (exact, all (h0,g0) on the plane); over p0 only O* is uncleared; remaining condition (O): L(O*(p)) >= 17 generic (CLAIM: p0 + 46 sample points). (b10) NOT proved.
 
 ## Plan (brief order; my additions marked +)
 - Gate A: persistence of C2, C4, C6 (interpolate at rational p, verify on the 19 symbolic B-tops); rank-4 variant of
@@ -101,6 +101,13 @@ Status (03:39): theorem.md and result.md written. Gate A done, Gate B passed; al
 - 06:40 `ostar_gen.py`: Singular over Q(h0,g0,s0), local std of the 19 rows at O*(p) truncated at degree 2: no answer
   in 240 s. DEAD locally: the function-field route for (O).
 - 06:45 `ostar_census.py 40`: Hilbert function at O*(p) at 40 random rational p (running; runs/ostar_census.txt).
+
+- 07:05 Positive control of Lemma E (`reduce3.py`): stage-9 rows at z5: L = 0 at p0 and (1,-2,101/100); L = 2 at
+  (1,-2,1) (C3 + the escaping solution merge); 19 rows at (1,-2,1): L = 1. Singular (char 0) slice lengths: z_axis 2,
+  z6 2, C1 n C5 3 (= multiplicity + L).
+- 07:20 `gateB_sym.py`: the escape branch s* = (9g - 4h)/(24 g h^4), Y* = (-(5g+16h)/(3gh^2), -(34g+32h)/(3gh^4),
+  -11/(9h^3), (5g+32h)/(6gh^2)) solves the leading system identically in (h, g): Gate B exact on the whole plane.
+- 07:25 `ostar_census.py`: 40 random rational p: Hilbert function at O*(p) = 1,3,5,7,7,6,6,3,3,3 at every one.
 
 ## Dead ends (with reason)
 - Slice-multiplicity criterion (mu0 = multiplicity of the reduced curve): fails at embedded points; use Lemma E.

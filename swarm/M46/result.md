@@ -1,4 +1,4 @@
-Last updated 2026-11-19 06:55 by M46 (Claude Fable 5.2)
+Last updated 2026-11-19 07:25 by M46 (Claude Fable 5.2)
 
 # M46 result: (b10) for (AX)(i): cleared over p0 except the orbit O*; Gate B passed; (b10) not proved
 
@@ -26,9 +26,10 @@ ended at O* as the prior-art check predicted, but with a precise remaining state
 | 5 | Rank survey over p0, 19 rows: rank A = 4 on all four curves except at z_axis, O*, z5, C1 n C5, z6; rank 5 at C3, C4. Stage 10 clears the generic point of C1 (with 5 rows rank 3 along all of C1). | exact, two engines (flint: gcd of all 58140 minors; Singular) | survey.py, survey_sing.py, runs/survey_sing_p0.txt |
 | 6 | Generic ranks over Q(h0,g0,s0) at the persistent points: z_axis 3, z6 3, C1 n C5 2, O* 2, z5 3, C3 5, C4 5; explicit non-zero minors (z5: (h0 - s0)(2h0 + s0)(16h0 + g0) ...). | exact, two engines | symrank.py, symrank_sing.py |
 | 7 | Theorem 1: every boundary zero over p0 except O* has a neighbourhood without points of X'. (z5: L = 0; z_axis, z6, C1 n C5: L = 1 with the rank bounds of row 6; the rest by Lemma R.) (b10) <=> (p0, O*) is not in the closure. | proved from rows 1-6 (local lengths: exact rank + ranks mod 2^31-1 as upper bounds + Macaulay's bound; z5 also Singular std) | theorem.md Sec. 5; dualmult.py, locmult.py, reduce3.py |
-| 8 | O*: three smooth branches (C5, C6, C2) on a smooth surface; at p0 the Hilbert function of O/I is 1,3,5,7,7,6,6,3,3,... so L = 17 (2 boundary + 15); normal jets along C5: T_k = 6,13,19,24,27 (k = 2..6). Same numbers at 6 other parameter points (H) and 2 (T_k). | CLAIM (mod 2^31-1; values at sample points) | reduce3.py, tk.py, runs/tk_*.txt, runs/ostar_census.txt |
+| 8 | O*: three smooth branches (C5, C6, C2) on a smooth surface; at p0 the Hilbert function of O/I is 1,3,5,7,7,6,6,3,3,... so L = 17 (2 boundary + 15); normal jets along C5: T_k = 6,13,19,24,27 (k = 2..6). Same numbers at 46 other parameter points (H; 40 of them random, `ostar_census.py`) and 2 (T_k). | CLAIM (mod 2^31-1; values at sample points) | reduce3.py, tk.py, runs/tk_*.txt, runs/ostar_census.txt |
 | 9 | Condition (O): L(O*(p)) >= 17 for generic p. (O) implies (b10) (Lemma E), hence generic validity of (AX)(i) given (a), (c). | implication proved; (O) itself CLAIM (sample points) | theorem.md Sec. 6, 8 |
-| 10 | Gate B: on (1,-2,1+d) the stage-9 core has a solution with sigma = (11/24) d^2 + O(d^3), S = z5 + d (1,-6,-11/9,-11/6) + O(d^2) (a simple zero of the leading system; IFT). With all 19 rows no escaping branch at this level. On the plane h0 = s0 at 10 more points: sigma = (9g0 - 4h0)/(24 g0 h0^4) (s0 - h0)^2 + ... | exact at each of the 11 points; the formula for all (h0, g0): CLAIM (fit) | gateB.py; theorem.md Sec. 7 |
+| 10a | Positive control of Lemma E: stage-9 rows at z5: L = 0 at p0 and at (1,-2,101/100), L = 2 at (1,-2,1) (= C3 and the escaping solution merging); all 19 rows at (1,-2,1): L = 1. | CLAIM (mod 2^31-1) | reduce3.py; theorem.md Sec. 7 |
+| 10 | Gate B: on (1,-2,1+d) the stage-9 core has a solution with sigma = (11/24) d^2 + O(d^3), S = z5 + d (1,-6,-11/9,-11/6) + O(d^2) (a simple zero of the leading system; IFT). With all 19 rows no escaping branch at this level. On the whole plane h0 = s0: sigma = (9g0 - 4h0)/(24 g0 h0^4) (s0 - h0)^2 + ... (the branch solves the leading system identically in (h0, g0); simple zero at 11 points, hence generically). | exact (leading system: flint expansion, Singular solve at 11 points, sympy identity for all (h0, g0)); one engine per step | gateB.py, gateB_sym.py; theorem.md Sec. 7 |
 | 11 | Structure: all 19 B-tops are jointly homogeneous in the eight variables; the full polynomials have no scaling symmetry (three genuine parameters); no coefficient polynomial vanishes at p0. | exact | basic.py, gradings.py |
 
 Corrections to earlier statements: M43's "four boundary branches through O*" are three (C5, C6, C2); the fourth tangent
@@ -63,7 +64,9 @@ at (1,-2,2)" is the collision C4 = C3 on the plane g0 - 2h0 + 2s0 = 0.
 3. The exceptional set is not explicit. Parameters where the local structure used here changes: the zero sets of the
    minors in theorem.md Prop 4 (they include the drop planes h0 = s0, 2h0 + s0 = 0, g0 = 2h0, and 16h0 + g0 = 0).
 4. (c) rests on one engine (CORE10); completeness over p0 (row 4) on Singular alone.
-5. Gate B for all (h0, g0): substitute the fitted branch into the leading system with (h0, g0) symbolic (not done).
+5. Gate B: the escape formula is exact for generic (h0, g0) on the plane; where it degenerates (9 g0 = 4 h0, and where
+   the zero stops being simple) is not analysed. The other drop planes (2h0 + s0 = 0 also shows at z5; g0 = 2h0 at C4;
+   4h0 + 5g0 = 0 nowhere so far) are not analysed.
 
 No cluster requests pending.
 
