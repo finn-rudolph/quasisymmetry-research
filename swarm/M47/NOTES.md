@@ -1,4 +1,4 @@
-Last updated 2026-11-19 06:47 by M47 (Claude Opus 5.5)
+Last updated 2026-11-19 06:58 by M47 (Claude Opus 5.5)
 
 # M47 notes: (AX_p) with symbolic parameters ((ii-b) and chart B of (ii-a) at stage 10)
 
@@ -119,6 +119,12 @@ hh-dependent pivots make the pressure line hard; the (c0, p0)-plane (tails prese
 - Ratio lines hh = t g0 inside the (hh, g0)-plane export (g0 a unit; all pivots monomials): t = 5/4: chart B `[1]`
   3.1 s (6 polys / 4 unknowns); t = 1/3: `[1]` 409 s / 1.7 GB; t = -1/4: `[1]` 71 s; t = 1: `[1]` 71 s (degree 16).
   So the non-structural ratios 5/4, 1/3, -1/4 are NOT exceptional on this (c0, p0); the t-direction is the hard one.
+- (ii-b) on the (hh, g0)-PLANE (c0, p0) = (1/6, 1/2), stage 10, 65521, units hh, g0: s1 `[1]` 0.1 s (guard
+  16hh+g0); chart nr3 with structural pivots only: killed at 365 s / 1.7 GB (8 unknowns, deg 25); with --allow
+  prefer --onez 1: `[1]` in 1.2 s (5 unknowns, deg 22; guards 16hh+g0, a quadratic and a quartic curve in (hh, g0),
+  NOT homogeneous: those pivots (nr4, p2 in this order) carry c0, p0 constants, so Observation P is about the
+  elimination path, not every possible pivot); chart ni3 `[1]` 0.0 s. => (ii-b) on this plane off
+  hh g0 (16hh+g0) Q2 Q4 = 0. G4's derive.sh uses structural-only pivots for (ii-b) (cleaner guards, heavier).
 - PB registered (cluster msolve on the hh-line and (hh, g0)-plane chart-B inputs, `cluster/inputs/`); G4G (guard
   loci after G4) written in cluster/README.md, not registered.
 
