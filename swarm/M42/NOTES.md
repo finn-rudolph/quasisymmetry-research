@@ -34,3 +34,19 @@ K = Q(h0, g0, s0), has <= 536 points" + exact slice at p0 = (1, -2, 3/2) in the 
   = 628 (= M31). Substituting s1 = u - ni2 (or ni2 = u - s1): supports shrink (43->41, 94->92, 190->187: structural
   cancellations), MV = 618. Idea: find a formulation with MV = 536 (Li-Wang: #isolated roots in C^n <= MV for EVERY
   p, so this would give the upper bound generically AND at p0 with no properness argument).
+- 22:05 `rounds_p0.py` (Singular mod 32003): syzygy rounds of the B-top forms at p0 reach the true B-initial ideal
+  (vdim 536, dim 0) only after 5 rounds (1232 generators). Round 1 (49 syzygies, 32 new) leaves {nr2=nr3=0,
+  s1+ni2=0} and ONE B-orbit O* (nr2^2+10001 ni2=..., on the curve components); round 2 leaves O* only; O* dies in
+  round 5. => symbolic lifting of the Groebner degeneration is out of reach (would be a GB over Q(p)).
+- 22:08 `mvpart.py` (`elimlib.py` = core_sym as a function with kept variables): keeping a2 / a2,a3 / ni3 as
+  unknowns gives MV 629/629/628 (variable swaps); keeping s3 gives overdetermined systems. No gain.
+- 22:10 `wscan.py`: over all w in {1..5}^5 (57 distinct top-form systems) the zero set of the w-top forms of the
+  stage-9 core at p0 has dim >= 2; minimum 2 at B and 5 neighbours. Excess intrinsic for weighted closures.
+- 22:12 NEW ROUTE (logic, simpler than the brief's): generic validity needs NO degree lemma if the closure of the
+  STAGE-10 family (all 18 polys) in A^3 x (compactification) has empty fibre over p0: affine part empty (exact
+  slice), infinity part empty (top/facial forms at p0). Then pi(closure) is a proper closed set. Needs the generic
+  supports (w-degrees) of the stage-10 polys = those at p0.
+- 22:14 `wscan10.py`: FAILS for weighted closures: for all w in {1..5}^5 the w-top forms of the 18 stage-10 polys at
+  p0 have common zeros (min dim 2 at B and neighbours), and at B the torus part is 2-dim: the stage-10 B-faces also
+  vanish on a curve of the B-face. (M31 saw the same for {1..4}^5 in variables a2,nr2,ni2,nr3,ni3.)
+- running: `sub10.py` (MV of all 8568 5-subsets of the 18 stage-10 polys at p0 vs vdim).

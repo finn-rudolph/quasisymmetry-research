@@ -1,0 +1,26 @@
+8568 subsets; MV histogram (min..): [385, 436, 439, 481, 485, 486, 501, 509, 531, 533] 
+subset (0, 2, 3, 7, 12) MV 385 vdim mod 32003 None
+subset (0, 2, 3, 12, 15) MV 385 vdim mod 32003 None
+subset (0, 2, 7, 12, 15) MV 385 vdim mod 32003 None
+subset (0, 1, 2, 3, 12) MV 436 vdim mod 32003 None
+subset (0, 1, 2, 7, 12) MV 436 vdim mod 32003 None
+subset (0, 1, 2, 12, 15) MV 436 vdim mod 32003 None
+subset (0, 2, 3, 5, 12) MV 436 vdim mod 32003 None
+subset (0, 2, 3, 10, 12) MV 436 vdim mod 32003 None
+subset (0, 2, 3, 11, 12) MV 436 vdim mod 32003 None
+subset (0, 2, 5, 7, 12) MV 436 vdim mod 32003 None
+subset (0, 2, 5, 12, 15) MV 436 vdim mod 32003 None
+subset (0, 2, 7, 10, 12) MV 436 vdim mod 32003 None
+subset (0, 2, 7, 11, 12) MV 436 vdim mod 32003 None
+subset (0, 2, 10, 12, 15) MV 436 vdim mod 32003 None
+subset (0, 2, 11, 12, 15) MV 436 vdim mod 32003 None
+subset (0, 2, 3, 7, 15) MV 439 vdim mod 32003 None
+subset (2, 3, 7, 12, 15) MV 439 vdim mod 32003 None
+subset (0, 2, 3, 9, 12) MV 481 vdim mod 32003 None
+subset (0, 2, 7, 9, 12) MV 481 vdim mod 32003 None
+subset (0, 2, 9, 12, 15) MV 481 vdim mod 32003 None
+subset (0, 1, 2, 5, 12) MV 485 vdim mod 32003 None
+subset (0, 1, 2, 10, 12) MV 485 vdim mod 32003 None
+subset (0, 1, 2, 11, 12) MV 485 vdim mod 32003 None
+subset (0, 2, 5, 10, 12) MV 485 vdim mod 32003 None
+subset (0, 2, 5, 11, 12) MV 485 vdim mod 32003 None
