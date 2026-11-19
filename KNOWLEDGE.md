@@ -1,4 +1,4 @@
-Last updated 2026-11-19 10:15 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-19 10:57 by the orchestrator (Claude Opus 5.5)
 
 # Knowledge base: lessons across all rounds
 
@@ -645,6 +645,16 @@ K1-K37: added 2026-11-18, extracted from rounds 1-7 by three agents and merged b
   `REVIEW.md`; added 2026-11-19 by the referee of M53
 
 ## C. Process
+- Update (M54 referee, 19 Nov): (AX)(ii-b) on 16 h0 + g0 = 0 was closed with the tool. Pivot system 581 x 581,
+  0.65 s per prime; deg D 310 / 323; 34k / 59k rationals of up to 3700 bits; the whole proof reruns in 7 min.
+  Lessons:
+  - Probe the gcds of D mod p across order FAMILIES. All five degree-ascending orders shared a non-t factor of
+    degree 88; degdesc and nat shared one of degree 224; degasc_rev with rev shared only t^7.
+  - A reduced system taken from another lane needs its own reduction certificate. Replaying the generator inside
+    M31's SLP class (guards = the pivots' parameters, claims = the other lane's strings) took 1 s, and M31's two
+    checkers check it. With a guard on the target (s1), use it only inside the Rabinowitsch contradiction.
+  - Calibrate the gcd test at stage L-1 (K64): on the stage-9 line system, the eliminant mod p (degree 248)
+    divided both D.
 
 ### K32. Check scope and interpretation as hard as proofs
 - Lesson: Two full second-referee audits (M17, X21) found no mathematical error in refereed proofs; the errors were
@@ -711,3 +721,8 @@ K1-K37: added 2026-11-18, extracted from rounds 1-7 by three agents and merged b
   - "The exact export reduced mod p equals the mod-p export" must cover every polynomial the statement uses
     (guards, targets), at two primes, against the original script.
   A second engine on one slice took 1 min for (AX0_2) (M35 adapted variables + Singular).
+- Update (M54 referee, 19 Nov): M50's e50 is a 1-second second engine for a qexp export at a point mod p: ideal
+  equality at stage <= L-1 and <= L by Singular std, plus the statement itself (`swarm/M54/engine2_slice.py`).
+  Faults must change what is tested:
+  - +1 on a coefficient of a monomial that lies in the ideal is invisible; add a monomial outside it;
+  - in an SLP, only steps on the claims' dependency path are tested (86 of 404 in M54's reduction).
