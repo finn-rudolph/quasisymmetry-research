@@ -1,4 +1,4 @@
-Last updated 2026-11-19 00:05 by M44 (Claude Fable 5.2)
+Last updated 2026-11-19 00:50 by M44 (Claude Fable 5.2)
 
 # M44 notes: an exact (W)-only equilibrium with nested tori, or a precise obstruction
 
@@ -33,7 +33,36 @@ s1 away from 0: s1 -> 0 is the straight, constant-B0 limit where symmetric solut
 
 ## Done
 
-(nothing yet)
+1. (00:10-00:45) Gate, first pass. Tools: `gn.py` (LM, dense Jacobian + SVD on M7's `unel.py`), `tr.py` (trust region
+   on |dx|, exact SVD subproblem), `spec.py` (singular spectrum at a checkpoint), `count_gal.py` (Galerkin bookkeeping
+   of the eliminated tower), driver `drive_a.sh` -> `runs/drive_a.txt`.
+   - Planar S4, M = 8, constants fixed: M7's point is the LS minimum (8.529e-6). j1 free: slow drift (8.10e-6 after 40
+     iterations, j1 1 -> 0.990). At M = 8 everything sits at truncation level: not discriminating (as M7 said).
+   - Planar S4, M = 12 (`runs/a_N4_M12_p1_fix.npz`, |r| = 1.82e-6): the Jacobian (603 unknowns, all constants free)
+     has cond 1e11 and about 25 singular values in 4e-9..1e-4 carried by the top-order normal components
+     X4_0c_1, X4_2c_1 (= Pv_4, the components obtained by dividing by sig' in the eliminated scheme), lam4, X3_1c_1.
+     In these flat directions the Gauss-Newton model predicts a decrease of |r|^2 by 90 % with steps of size 0.3..2,
+     but the actual gain is 55 % of the prediction already at |dx| = 8e-4 (`runs/b_N4_M12_p1_fix.txt`: 1.82e-6 ->
+     1.78e-6 in 60 trust-region steps, rho = 0.55 throughout): a curved flat valley. Neither M7's MINPACK run nor
+     mine is converged; "1.9e-6 with tails 1e-3" is NOT a resolved floor, and not a solution either.
+     Evidence: numerical, float64. Control planar S3 at M = 12: 1.03e-8, stationary (as M7).
+   - Reading: the gate as briefed cannot be decided by this solver in float64 (valley + cond 1e11). The periodic
+     count-0 system is a two-point connection problem between the two curvature zeros; its index is unknown
+     (my Galerkin count of the eliminated system: rows - unknowns = 0 or +4 with j1, s1 free, depending on whether
+     4 parity rows of pt_a4 are identities; numerical ranks of the eliminated Jacobian are meaningless, cond 1e9+).
+
+## New angle (01:00): the perturbative corner of L2's branch (not in M7, X1, X14, L2)
+
+L2's branch has a small parameter: c_a (the tilt of the |B|-contour planes; M7 normalises c_a = 1, the corner is
+j1 -> infinity). At c_a = 0 the axis is straight and the axisymmetric bumpy cylinder (mirror field, B_phi = 0, any
+B0(z)) is a symmetric member of the cylinder version of the branch. First order in eps = c_a is a LINEAR problem:
+incompressible displacement xi with m = 1,
+    L_B(S.B) = 0 and B.S.B = 0   (S = strain of xi; i.e. S.B = A(psi) cos(phi) grad(psi)/sqrt(psi) + ...),
+equivalently: the Lagrangian change of |B| vanishes and the displaced lines are again orbits of x'' = grad(Pi).
+In the meridional plane: planar displacement V(r,z) with strain s_bb = 0, s_bn = r a(psi); xi_phi from div xi = 0;
+one more scalar equation (the phi-component). Near-axis count in the corner: no free function at O(eps) (g_2 is fixed
+by the base), one function condition per odd order n >= 3 on the base alone: unknowns (f = sqrt(B0), v_2, v_4, ...),
+overdetermined from order 5. Decide by exact differential elimination: file `corner.py` (in progress).
 
 ## Dead ends
 

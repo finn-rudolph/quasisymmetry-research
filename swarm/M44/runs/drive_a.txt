@@ -1,0 +1,38 @@
+=== FIX='j1,s1' 4 12 1 swarm/M44/runs/a_N4_M12_p1_fix.npz swarm/M44/runs/a_N4_M12_p1_fix.npz 150
+N=4 M=12 Nth=56 planar=True fix=['j1', 's1'] nophi=False nx=601 nres=2801 |r0|=1.8229e-06
+  it   0 |r|=1.822506e-06 mu=1.0e-03 |dx|=7.30e-10 rho=1.00 cond=9.0e+10 t=9s
+  it   1 |r|=1.822494e-06 mu=2.0e-04 |dx|=5.84e-10 rho=1.00 cond=9.0e+10 t=12s
+  it   8 |r|=1.822487e-06 mu=1.4e+03 |dx|=1.43e-19 rho=1168.00 cond=9.0e+10 t=33s
+  it 9: no acceptable step (mu=1.9e+13); stop
+  final |r|=1.822487e-06
+  b1:3.9e-07 b1s:2.1e-16 a1:1.3e-07 c1:6.1e-07 a2:1.8e-07 b2:7.0e-07 c2:1.2e-07 d1:7.0e-07 e1:1.6e-07 a3:1.3e-07 b3:2.6e-07 c3m:1.3e-07 c3:1.4e-07 d2:2.5e-07 a4:3.3e-07 b4:7.4e-07 c4:2.6e-07 d3:7.6e-07 e3:3.6e-07 phi5:3.5e-07 per:8.4e-10
+  worst relative last-2-mode tail 1.09e-03 in block X4_4s_2
+  constants: s1=0.3 j1=1 lam2=0.4008415204 lam4=5.315774477
+  singular values: max 3.88e+02; smallest 8: 5.27e-07 3.36e-07 2.30e-07 8.38e-08 6.78e-08 5.18e-08 1.08e-08 4.30e-09
+=== FIX='s1' 4 12 1 swarm/M44/runs/a_N4_M12_p1_fix.npz swarm/M44/runs/a_N4_M12_p1_s1.npz 150
+N=4 M=12 Nth=56 planar=True fix=['s1'] nophi=False nx=602 nres=2801 |r0|=1.8225e-06
+  it   0 |r|=1.822487e-06 mu=1.3e+05 |dx|=1.83e-21 rho=2129.50 cond=1.0e+11 t=11s
+  it 1: no acceptable step (mu=1.8e+15); stop
+  final |r|=1.822487e-06
+  b1:3.9e-07 b1s:2.1e-16 a1:1.3e-07 c1:6.1e-07 a2:1.8e-07 b2:7.0e-07 c2:1.2e-07 d1:7.0e-07 e1:1.6e-07 a3:1.3e-07 b3:2.6e-07 c3m:1.3e-07 c3:1.4e-07 d2:2.5e-07 a4:3.3e-07 b4:7.4e-07 c4:2.6e-07 d3:7.6e-07 e3:3.6e-07 phi5:3.5e-07 per:8.4e-10
+  worst relative last-2-mode tail 1.09e-03 in block X4_4s_2
+  constants: s1=0.3 j1=1 lam2=0.4008415204 lam4=5.315774477
+  singular values: max 3.88e+02; smallest 8: 5.27e-07 2.31e-07 8.39e-08 6.99e-08 5.63e-08 3.06e-08 1.08e-08 3.83e-09
+=== FIX='' 4 12 1 swarm/M44/runs/a_N4_M12_p1_s1.npz swarm/M44/runs/a_N4_M12_p1_free.npz 150
+N=4 M=12 Nth=56 planar=True fix=[] nophi=False nx=603 nres=2801 |r0|=1.8225e-06
+  it 0: no acceptable step (mu=6.9e+07); stop
+  final |r|=1.822487e-06
+  b1:3.9e-07 b1s:2.1e-16 a1:1.3e-07 c1:6.1e-07 a2:1.8e-07 b2:7.0e-07 c2:1.2e-07 d1:7.0e-07 e1:1.6e-07 a3:1.3e-07 b3:2.6e-07 c3m:1.3e-07 c3:1.4e-07 d2:2.5e-07 a4:3.3e-07 b4:7.4e-07 c4:2.6e-07 d3:7.6e-07 e3:3.6e-07 phi5:3.5e-07 per:8.4e-10
+  worst relative last-2-mode tail 1.09e-03 in block X4_4s_2
+  constants: s1=0.3 j1=1 lam2=0.4008415204 lam4=5.315774477
+  singular values: max 3.88e+02; smallest 8: 4.38e-07 2.27e-07 8.28e-08 6.51e-08 5.12e-08 2.80e-08 1.08e-08 3.79e-09
+=== FIX='j1,s1' 3 12 1 swarm/M44/runs/u_c_N3_M12_p1.npz swarm/M44/runs/a_N3_M12_p1_fix.npz 60
+N=3 M=12 Nth=56 planar=True fix=['j1', 's1'] nophi=False nx=400 nres=1737 |r0|=1.0342e-08
+  it   0 |r|=1.034035e-08 mu=1.0e-03 |dx|=4.32e-12 rho=1.01 cond=1.2e+13 t=5s
+  it   1 |r|=1.034014e-08 mu=2.0e-04 |dx|=5.40e-12 rho=0.98 cond=1.2e+13 t=6s
+  it 6: no acceptable step (mu=9.2e+09); stop
+  final |r|=1.034007e-08
+  b1:2.7e-09 b1s:2.9e-17 a1:1.9e-09 c1:2.6e-09 a2:1.7e-09 b2:2.7e-09 c2:2.6e-09 d1:2.7e-09 e1:1.5e-09 a3:4.7e-09 b3:2.3e-09 c3m:1.6e-09 c3:1.5e-09 d2:1.5e-09 phi4:5.3e-09 per:2.1e-14
+  worst relative last-2-mode tail 1.20e-06 in block eta
+  constants: s1=0.3 j1=1 lam2=1.559290882
+  singular values: max 4.23e+02; smallest 8: 1.54e-08 1.09e-08 9.12e-09 2.23e-09 1.06e-09 2.48e-10 1.00e-10 3.47e-11
