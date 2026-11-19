@@ -1,0 +1,9 @@
+PREC 2000: D(t1) [-6.3422e+64 +/- 3.45e+59], D(t2) [5.2581e+63 +/- 3.75e+58], dCI [6.5665e+63 +/- 4.38e+58] [6.5665e+63 +/- 4.38e+58] (6s)
+  Illinois it 5: width 1.09e-36 (22s)
+bracket width 4.77e-312 after 9 iterations: t in [0.06340508290212801 ...]; D(t1) [-2.8136e-235 +/- 7.98e-241], D(t2) [2.8136e-235 +/- 7.98e-241] (28s)
+Krawczyk at t1: True; at t2: True (point radius 1e-301) (29s)
+Krawczyk on X x T (scaled radius 1e-140): True (30s)
+endpoint enclosures inside X: True
+D on the box at t1: [-2.8135920e-235 +/- 3.10e-243]; at t2: [2.8135920e-235 +/- 3.10e-243]
+dCI on X x T: [6.5665438e+63 +/- 3.76e+55]
+CERTIFIED: True; (h, g) = (1, 6), s* in [0.9746379668391488, 0.9746379668391488] (width 1.9e-312) (30s)
