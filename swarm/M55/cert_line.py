@@ -1,4 +1,4 @@
-# Last updated 2026-11-19 10:54 by M55 (copy of swarm/M53/cert_line.py; M55 changes marked 'M55': membership form
+# Last updated 2026-11-19 11:15 by M55 (copy of swarm/M53/cert_line.py; M55 changes marked 'M55': membership form
 # D(t) * rhs = sum C_i F_i with a monomial rhs from the system file (key 'rhs'; default 1 = M53's form), verify asserts
 # D != 0 and monic (M53 referee), lean struct/series for large links)
 """cert_line.py: exact one-parameter Nullstellensatz certificates over Q(t), with a FIXED support and FIXED pivot
@@ -456,6 +456,15 @@ def series(sysfile, structfile, prefix, i0, i1, N, seed=1):
             Ahi[i_], Alo[i_] = row_ >> 16, row_ & 0xFFFF
         del Ai
         # sparse [B_1 | B_2 | ... | B_kmax]  (n x n*kmax), duplicates summed then reduced
+        if kmax == 0:                                  # M55: a point system (no t): the solution is constant
+            X = np.zeros((N, n), dtype=np.int64)
+            e = np.zeros(n, dtype=np.int64)
+            for k, c in one.items():
+                e[k] = mod_coef(c, P)
+            X[0] = _split_dot(Ahi, Alo, e, P)
+            np.savez_compressed(fn, P=P, t0=t0, ser=X)
+            log('series: prime %d (%d), point system, n = %d' % (pi, P, n))
+            continue
         rr = np.concatenate([rows] * kmax)
         cc = np.concatenate([cols + n * (j - 1) for j in range(1, kmax + 1)])
         vv = np.concatenate(B[1:])
@@ -693,7 +702,7 @@ def verify(sysfile, certfile, control=False):
         len(cof), len(set(i for i, _, _ in cof)), len(Dq) - 1, content_hash(C)))
     diff = check(cof)
     ok = diff.is_zero()
-    log('RESULT: %s: D(t) = sum C_i F_i exactly in Q[%s]%s' % ('IDENTITY VERIFIED' if ok else 'FAILED', ','.join(names),
+    log('RESULT: %s: D(t) * rhs = sum C_i F_i exactly in Q[%s] (rhs %s)%s' % ('IDENTITY VERIFIED' if ok else 'FAILED', ','.join(names), sorted(load_rhs(S).items()),
                                                               '' if ok else ' (%d terms differ)' % len(diff)))
     if control:
         j = max(range(len(cof)), key=lambda a: len(cof[a][2]))

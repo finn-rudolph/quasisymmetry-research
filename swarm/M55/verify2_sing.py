@@ -13,7 +13,7 @@ Source of the F_i:
                            itself.  With both options the rows are also compared with each other in Singular.
 --fault k                  inject a fault: add 1 to the k-th integer coefficient of the scaled cofactors (must FAIL)
 Singular runs through singrun.py (wall-clock limit, RSS guard); any Singular error line ('?') counts as FAILED.
-usage: verify2_sing.py CERT.json [--sys LINE.json] [--x37 0,1,6,0] [--fault k] [--seconds 1800]"""
+usage: verify2_sing.py CERT.json [--sys LINE.json] [--x37 0,1,6,0] [--fault k] [--seconds 1800] [--rss 2.8 (GB, M55)]"""
 import sys, os, json, re, subprocess, hashlib
 from fractions import Fraction
 from math import gcd
@@ -153,7 +153,7 @@ def main():
     open(base + '.sing', 'w').write('\n'.join(out) + '\n')
     sys.path.insert(0, HERE)
     from singrun import run
-    rc, el, peak, why = run(base + '.sing', base + '.out', float(arg('--seconds', 1800)), 2.8)
+    rc, el, peak, why = run(base + '.sing', base + '.out', float(arg('--seconds', 1800)), float(arg('--rss', 2.8)))  # M55: --rss
     txt = open(base + '.out').read().split('\n')
     errs = [l for l in txt if l.lstrip().startswith('?')]
     get = lambda key: [l for l in txt if l.startswith(key)]

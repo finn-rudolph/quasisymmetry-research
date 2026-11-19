@@ -1,10 +1,13 @@
-Last updated 2026-11-19 10:59 by M55 (Claude Opus 5.5)
+Last updated 2026-11-19 11:25 by M55 (Claude Opus 5.5)
 
 # M55 NOTES: (AX0)(ii) at the simple zero, stage 10, exact over Q for all h (M53's chain of line certificates)
 
-**Status (10:59):** K57 check done (65521, 65519 set-equal; 32003 ideal-level). Chain found: k3v3 (big link 1) ->
-k4v4 -> k3v1 -> k4v2 (tiny); links 2-4 CERTIFIED locally (gcds h^4, h, h^3). Link 1 (membership form, 10 unknowns,
-43 eqs): support 7131, square 5460 x 5460 (struct locally, 87 s, 1.95 GB); its series at one prime (gate) running.
+**Status (11:25):** GATE PASSED locally (no cluster gate job needed): link 1 (k3v3) square 5460, deg D ~1000, ~1.4M
+coefficients per order; orders degasc / degasc_lex share a quadratic factor mod p, but rev has gcd t^12-t^13 with both
+(mod 2147483629). Pipeline for the array (pp_task.py + recon_fast.py) VALIDATED on M53's refereed k4v4 link (same content
+hash 74f4674a..., also with 45 primes instead of 169). Links 2-4 exact. h = 0: chain at stage 9 (branch k3v3 in {0, 1/8}
+from E0; four point certificates done, branch 1/8 running). Next: finish probe (nat, degasc_rev), write the L1CERT
+request (cluster/README.md drafted), ask, then theorem.md/result.md.
 Earlier: started. Reading done; tools copied from M53 (`cert_line.py`, `verify2_sing.py`, `singrun.py`,
 `order_probe.py`, `mkline_ax0.py`, `chain_link.sh`, `ax0_chain.sh`, `ax0_q.py`, `targets_check.py`, `vanish_q.py`).
 Large files go to `swarm/M55/work/` (git-ignored; /tmp quota shared and nearly full: 5.5 of 6.2 GB at 10:28).
@@ -65,3 +68,24 @@ for all five (jobs 29465281 / 29465278). h = 0: decided locally mod p at stage 9
   Rabinowitsch form (`mkline_ax0.py`) gives the same D. `supp_root.py`: at a root of P16 mod 2147483629 k4v4 IS in the
   ideal (lift 47 terms, other support) => artefact; root-only support (L2c, 47 unknowns, rank 46): D = h^4 P20 P6;
   gcd(D_L2.nat, D_L2c.nat) = h^4. All six certificates: flint + Singular VERIFIED, flint controls detected.
+- 10:59 gate (link 1, one prime 2147483629, `pp_degree.py`): degasc: deg D 1001 (Pade num 1005), 2819 non-zero
+  unknowns, 1384110 non-zero coefficients; series 264 s (N 4000), peak 1.22 GB; per-prime recon 16 s.
+- 11:05 `pp_task.py` (array task: series + per-prime recon, restart-safe) and `recon_fast.py` (Garner CRT in numpy,
+  common-denominator rational reconstruction): on L2c identical content hash to cert_line.recon; on M53's refereed
+  (AX0_2) link 1 (`swarm/M53/runs/ax0/ch_k4v4.json`, degasc_r1, 170 primes) the SAME certificate as M53 (content sha256
+  74f4674a27dc...c079); also with only 45 / 60 / 75 primes (L 639 bits; 29 coefficients by ratrec).
+- 11:12 order probe (`probe_l1.sh`, `runs/probe_l1.txt`; N 3000 at one prime): degasc_lex deg D 988 (2888 unknowns,
+  1.40M coeff.), degasc_r1 1016 (2746, 1.37M), rev 1100 (3510, 1.89M). `gcd_probe.py`: gcd(degasc, degasc_lex) =
+  t^12 (t^2 + 606588202) mod p (shared quadratic; degasc_r1 shares almost all of degasc's D); gcd(degasc, rev) = t^13,
+  gcd(degasc_lex, rev) = t^12: POWER OF t. (Singular cannot test the quadratic in F_{p^2}: characteristic > 2^29.)
+- 11:14 `lines_check.py` (flint substitution; independent of mkline): all line files = export with zeroed coordinates
+  (as sets), rhs right.
+- 11:16 h = 0 (`ax0_q.py --h 0`): stage 10: 72 eqs / 21 unknowns, no elimination; stage 9: 48 eqs / 17 unknowns.
+  Targets (both stages): ay = -2 k3v2, az = 2 k3v3, s1 = 2 k3v1 - 2 k3v2, uy3 = k4v2, uz3 = -k4v4/3; gM = 4 k3v2 -
+  12 k3v0. GB of (E, T2 gM - 1) at h = 0 is linear (all u-coordinates + k3v0 T2 - c). Singular lifts of single
+  coordinates do not finish in 15-40 s; but E0 = 4 k3v3 (1 - 8 k3v3): branch k3v3 = 1/8 is EMPTY (lift of 1: 2465 terms
+  at stage 9, 30581 at stage 10), and with k3v3 = 0 the lifts are small (stage 9: k4v4 1087; then k4v2 206, k3v1 16,
+  k3v2 16). Use stage 9 (a stage-10 jet truncates to a stage-9 jet; M34 and its referee use the same step).
+- 11:22 h = 0 point certificates (stage 9, `mkline_mem.py --set/--zero`, cert_line with kmax = 0 patch): H0b k4v4 |
+  k3v3 = 0 (square 886), H0c k3v1, H0d k3v2, H0e k4v2 | k3v3 = k4v4 = 0: D = 1, flint + Singular VERIFIED (2 orders
+  each). H0a (branch 1/8, rhs 1, 2465 unknowns) running.

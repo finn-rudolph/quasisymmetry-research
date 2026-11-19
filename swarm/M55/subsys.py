@@ -1,4 +1,4 @@
-# Last updated 2026-11-19 10:45 by M55 (Claude Opus 5.5)
+# Last updated 2026-11-19 11:15 by M55 (Claude Opus 5.5)
 """Which coordinates vanish on the variety of a SUBSYSTEM (the equations whose variables lie in a set S) with the
 guard gM != 0, at a random h = t0 mod P (Singular std of I_S + (T2 gM - 1) + (T c - 1) == 1 ?), and the dimension of
 I_S + guard.  Exploration for a cheap chain.  usage: subsys.py EXPORT.json [--zero a,b] [--seconds 120] [--seed 7]"""
@@ -52,8 +52,9 @@ def varset(terms):
 
 eqv = [varset(e) for e in E['equations']]
 gv = varset(E['gM'])
-order = ['k3v0', 'k3v1', 'k3v3', 'k4v4', 'k4v0', 'k4v2', 'k5v0', 'k5v1', 'k6v0', 'k6v2', 'k7v0', 'k7v1']
-order = [v for v in order if v not in zero]
+import re as _re
+order = sorted([v for v in E['active'] if v != 'h' and v not in zero],
+               key=lambda v: tuple(int(x) for x in _re.findall(r'\d+', v)))      # by level, then index
 seen = set()
 for k in range(len(order)):
     S = set(order[:k + 1]) | gv

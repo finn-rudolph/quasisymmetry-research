@@ -20,7 +20,8 @@ from flint import nmod_mpoly_ctx, Ordering
 TARGETS = ['ay', 'az', 's1', 'uy3', 'uz3']
 expf, stem, P = sys.argv[1], sys.argv[2], int(sys.argv[3])
 nideal = int(sys.argv[sys.argv.index('--ideal') + 1]) if '--ideal' in sys.argv else 0
-E = json.load(open(expf))
+import lzma
+E = json.loads(lzma.open(expf).read() if expf.endswith('.xz') else open(expf).read())
 names = E['names']
 
 

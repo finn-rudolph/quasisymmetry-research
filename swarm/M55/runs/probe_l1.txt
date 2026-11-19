@@ -1,0 +1,22 @@
+[   86.5s] struct: order degasc_lex, 7131 unknowns, 6467 equations, rank 5460, square system 5460 x 5460, t-degree of entries <= 18
+[  211.1s] series: prime 1 (2147483629), t0 = 2023469536, 3000 coefficients, n = 5460, nnz(B) = 3887838
+L1_degasc_lex_2147483629.npz: P = 2147483629, deg D = 988 (Pade: deg num 992, deg den 988), numerator degree <= 992, non-zero unknowns 2888 of 5460, non-zero coefficients 1398829; factors of D mod P (deg, mult): [(199, 1), (199, 1), (124, 1), (124, 1), (104, 1), (104, 1), (94, 1), (1, 12), (10, 1), (3, 1), (3, 1), (2, 1)]; low-degree factors: [('x + 554914000', 1), ('x + 1592569629', 1), ('x', 12), ('x^2 + 257304961', 1), ('x^2 + 606588202', 1), ('x^2 + 1280955147', 1)] (9.9 s)
+[  105.2s] struct: order degasc_r1, 7131 unknowns, 6467 equations, rank 5460, square system 5460 x 5460, t-degree of entries <= 18
+[  271.6s] series: prime 1 (2147483629), t0 = 2023469536, 3000 coefficients, n = 5460, nnz(B) = 3819366
+L1_degasc_r1_2147483629.npz: P = 2147483629, deg D = 1016 (Pade: deg num 1020, deg den 1016), numerator degree <= 1020, non-zero unknowns 2746 of 5460, non-zero coefficients 1370048; factors of D mod P (deg, mult): [(217, 1), (217, 1), (200, 1), (86, 1), (76, 1), (74, 1), (74, 1), (1, 12), (12, 1), (2, 2), (4, 1), (4, 1)]; low-degree factors: [('x + 219246562', 1), ('x + 347585272', 1), ('x + 654344153', 1), ('x + 875458775', 1), ('x + 957925811', 1), ('x + 1189557818', 1)] (17.8 s)
+[   98.1s] struct: order rev, 7131 unknowns, 6467 equations, rank 5460, square system 5460 x 5460, t-degree of entries <= 18
+[  234.0s] series: prime 1 (2147483629), t0 = 2023469536, 3000 coefficients, n = 5460, nnz(B) = 3280194
+L1_rev_2147483629.npz: P = 2147483629, deg D = 1100 (Pade: deg num 1104, deg den 1100), numerator degree <= 1104, non-zero unknowns 3510 of 5460, non-zero coefficients 1894453; factors of D mod P (deg, mult): [(684, 1), (258, 1), (50, 1), (22, 1), (1, 14), (14, 1), (8, 1), (8, 1), (7, 1), (7, 1), (4, 1), (4, 1)]; low-degree factors: [('x + 62894928', 1), ('x + 393954760', 1), ('x + 437743125', 1), ('x + 829959878', 1), ('x + 1317523751', 1), ('x + 1709740504', 1)] (6.8 s)
+[   87.0s] struct: order nat, 7131 unknowns, 6467 equations, rank 5460, square system 5460 x 5460, t-degree of entries <= 18
+[  213.5s] series: prime 1 (2147483629), t0 = 2023469536, 3000 coefficients, n = 5460, nnz(B) = 3947202
+Traceback (most recent call last):
+  File "/home/d92/Code/mhd/swarm/M55/pp_degree.py", line 14, in <module>
+    P, Dc, Cm, (dn, dd) = cl.per_prime(fn, 12)
+                          ^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/swarm/M55/cert_line.py", line 549, in per_prime
+    return per_prime_series(Z, margin)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/swarm/M55/cert_line.py", line 524, in per_prime_series
+    assert den.degree() >= 0 and num.degree() + den.degree() + margin <= N, \
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: reconstruction not certain: deg num 1505, deg den 1494, N 3000
