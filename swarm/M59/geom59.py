@@ -19,6 +19,7 @@ from math import gcd, comb
 
 sys.set_int_max_str_digits(0)
 MODP = '--modp' in sys.argv
+DEPTH = int(sys.argv[sys.argv.index('--depth') + 1]) if '--depth' in sys.argv else 3
 P = None
 
 
@@ -185,16 +186,19 @@ def strict_shift(F, k, tau, I, J):
     return out
 
 
-def local_bound(F, G, depth, label, log, window=40):
+def local_bound(F, G, depth, label, log, window=40, only=None):
     """exact lower bound of i_0(F, G) (F, G with convenient Newton polygons, no common factor)"""
     VF, VG = newton(list(F)), newton(list(G))
     assert VF[0][0] == 0 and VF[-1][1] == 0 and VG[0][0] == 0 and VG[-1][1] == 0, 'not convenient'
     mv = mixed(VF, VG)
-    total = mv
-    log('%s Newton polygons %s | %s; MV = %s' % (label, VF if len(VF) < 12 else '%d vertices' % len(VF),
-                                                VG if len(VG) < 12 else '%d vertices' % len(VG), mv))
+    total = mv if only is None else 0
+    if only is None:
+        log('%s Newton polygons %s | %s; MV = %s' % (label, VF if len(VF) < 12 else '%d vertices' % len(VF),
+                                                    VG if len(VG) < 12 else '%d vertices' % len(VG), mv))
     EF, EG = edge_dirs(VF), edge_dirs(VG)
     for d in sorted(set(EF) & set(EG)):
+        if only is not None and d != only:
+            continue
         wh, ws = d
         fF = face(F, wh, ws, EF[d][0])
         fG = face(G, wh, ws, EG[d][0])
@@ -204,7 +208,12 @@ def local_bound(F, G, depth, label, log, window=40):
             continue
         base = g.degree()
         extra = 0
-        if wh == 1 and depth > 0:
+        if ws == 1 and wh > 1 and depth > 0:
+            # branches h ~ c s^wh: swap the variables, the direction becomes (1, wh)
+            sub = local_bound({(b, a): c for (a, b), c in F.items()}, {(b, a): c for (a, b), c in G.items()},
+                              depth, label + ' swap', log, window, only=(1, wh))
+            extra = sub - base
+        elif wh == 1 and depth > 0:
             for tau, e in rational_roots(g):
                 if tau == 0:
                     continue
@@ -240,7 +249,7 @@ def local_bound(F, G, depth, label, log, window=40):
 # --------------------------------------------------------------------------------------------------- main
 def main():
     T0 = time.time()
-    files = [a for a in sys.argv[1:] if not a.startswith('--')]
+    files = [a for a in sys.argv[1:] if a.endswith('.txt') or a.endswith('.npz')]
     log = lambda *a: print(*a, flush=True)
     Ds = []
     for fn in files:
@@ -257,7 +266,7 @@ def main():
         Ds.append((name, S, d))
     (nA, A, dA), (nB, B, dB) = Ds[0], Ds[1]
     log('pair A = %s, B = %s: Bezout %d' % (nA, nB, dA * dB))
-    LBO = local_bound(A, B, 3, '[O]', log)
+    LBO = local_bound(A, B, DEPTH, '[O]', log)
     log('[O] lower bound i_O >= %s' % LBO)
     a0 = upoly([A.get((a, 0), 0) for a in range(dA + 1)])
     b0 = upoly([B.get((a, 0), 0) for a in range(dB + 1)])
@@ -270,7 +279,7 @@ def main():
         g0.degree(), oh, LB1, fac, LB1))
     Ainf = {(a, dA - a - b): c for (a, b), c in A.items()}
     Binf = {(a, dB - a - b): c for (a, b), c in B.items()}
-    LBi = local_bound(Ainf, Binf, 3, '[inf]', log)
+    LBi = local_bound(Ainf, Binf, DEPTH, '[inf]', log)
     log('[0:1:0] lower bound i >= %s' % LBi)
     a1 = upoly([A.get((0, b), 0) for b in range(dA + 1)])
     b1 = upoly([B.get((0, b), 0) for b in range(dB + 1)])

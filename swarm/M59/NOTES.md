@@ -41,3 +41,15 @@ Last updated 2026-11-19 16:38 by M59 (Claude Opus 5.5)
   prime to degasc_rev's and rev's. So the quintic closes with (degasc_rev, degdesc) over C.
 - 16:53 C7 line (4t, 3t) degasc_rev certificate (120 primes): flint VERIFIED (+ control), Singular (M53 verify2) VERIFIED.
 - 16:55 stage-9 export (K64 control) `work/m2iq9_L9.json` (24 equations, 5 unknowns, guards h, s; sha256 8a47867c...).
+- 17:00 Lemma C exploration mod 2^31-1 (`geom59.py --modp`, `localmult_modp.py`, `work/expl_pts.py`), pair
+  A = D''(degasc_rev) (h^8 s^4 C7, total 233 = deg_h), B = D''(degasc_r1) (h^8 s^5 C7^... (2,2,1), total 225 = deg_h):
+  - origin: Newton MV 1713; common faces (1,1), (1,5), (3,1) no common root; (1,3): one rational root, strict transforms
+    smooth there, branch order 6 -> i_O = 1719 (generic projection: ord 1719 exactly);
+  - s = 0, h != 0: gcd(A(h,0),B(h,0)) = h^47 * (degree 26): 22 transversal points (i = 1) and one quadratic pair
+    (multiplicity 2 in the gcd) where A has multiplicity 3, B multiplicity 2 and the tangent cones share a line:
+    i = 7 each (generic projection) = 3*2 + 1 -> 36 on s = 0 off O; total 1755 = ord_s Res_h(A,B) mod p.
+  - [0:1:0]: MV 12010 + face (1,1) gcd degree 6 + face (2,1) (h ~ w^2 branches; swapped chart) rational root with
+    local MV 2 -> 12018 = Bezout 52425 - deg 40407.  So M57's Lemma C closes with exact bounds: origin 1719,
+    s = 0 points 36 (simple points + m_A m_B + 1 at the pair), infinity 12018.
+- 17:00 C7 lines: degasc_rev certificates on (4t,3t) and (3t,-4t) exact (flint + Singular); rev needs N = 900 (deg 389,
+  numerators 396): rerunning.
