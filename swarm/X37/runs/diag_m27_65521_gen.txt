@@ -2,3 +2,24 @@ generated: 55 conditions, max terms 2791 (12.8s)
    stage 5: eliminated s1v; 54 conditions, max terms 2241 (16.5s)
    stage 6: eliminated s2v; 52 conditions, max terms 2695 (19.1s)
    stage 7: eliminated ni4; 51 conditions, max terms 2910 (21.8s)
+   stage 7: eliminated nr4; 50 conditions, max terms 2813 (25.2s)
+   stage 7: eliminated ni3; 46 conditions, max terms 2315 (28.8s)
+   stage 7: eliminated s3v; 44 conditions, max terms 2173 (31.4s)
+   stage 8: eliminated ni5; 43 conditions, max terms 2164 (33.7s)
+   stage 8: eliminated nr5; 42 conditions, max terms 2106 (35.6s)
+   stage 8: eliminated s4v; 40 conditions, max terms 2064 (37.3s)
+   stage 9: eliminated ni6; 39 conditions, max terms 2065 (39.4s)
+   stage 9: eliminated nr6; 38 conditions, max terms 2065 (41.0s)
+   stage 9: eliminated s5v; 36 conditions, max terms 2055 (42.7s)
+   stage 10: eliminated ni7; 35 conditions, max terms 2054 (44.4s)
+   stage 10: eliminated nr7; 34 conditions, max terms 2045 (45.5s)
+   stage 10: eliminated s6v; 32 conditions, max terms 2028 (46.1s)
+reduced: 29 conditions; (stage, terms, degree): [(8, 75, 11), (9, 575, 17), (9, 574, 17), (9, 574, 17), (9, 575, 17), (9, 298, 15), (9, 298, 15), (9, 901, 19), (9, 901, 19), (9, 901, 19), (9, 901, 19), (9, 901, 19), (9, 901, 19), (9, 298, 15), (9, 298, 15), (10, 1372, 21), (10, 1102, 20), (10, 1102, 20), (10, 1372, 21), (10, 1372, 21), (10, 1372, 21), (10, 1372, 21), (10, 1372, 21), (10, 1372, 21), (10, 1372, 21), (10, 2028, 23), (10, 2028, 23), (10, 2028, 23), (10, 2028, 23)]
+unknowns left: ['nr2', 'nr3', 'ni2']
+GUARDS: ['h0']
+EXPORTED swarm/X37/runs/diag_m27_65521_L10_base.ms variables 10 ['h0', 'a2v', 'a3v', 'a4v', 'a5v', 'a6v', 'nr2', 'nr3', 'ni2', 'gd']
+EXPORTED swarm/X37/runs/diag_m27_65521_L10_nr2.ms
+EXPORTED swarm/X37/runs/diag_m27_65521_L10_nr3.ms
+EXPORTED swarm/X37/runs/diag_m27_65521_L10_ni2.ms
+done (48.0s)
+generator wall 48.14 s; peak 321328 KiB

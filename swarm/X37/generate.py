@@ -1,4 +1,4 @@
-# Last updated 2026-11-18 21:34 by X37
+# Last updated 2026-11-18 21:46 by X37
 """Generate localized (AX)(ii-a) line inputs from M31's Cartesian equations."""
 import argparse
 import json
@@ -8,7 +8,7 @@ import sys
 import time
 from pathlib import Path
 
-from flint import Ordering, nmod_mpoly_ctx
+from flint import Ordering, fmpq, nmod_mpoly_ctx
 from qslib.msolve import write_input
 
 HERE = Path(__file__).resolve().parent
@@ -76,6 +76,9 @@ class System:
             return False
         return all(not e or i in self.unit_indices for i, e in enumerate(f.degrees()))
 
+    def inverse(self, coefficient):
+        return pow(int(coefficient), -1, self.prime) if self.prime else fmpq(1) / coefficient
+
     def strip(self, f):
         if f.is_zero():
             return f
@@ -83,7 +86,7 @@ class System:
         divisor = [e if i in self.unit_indices else 0 for i, e in enumerate(divisor)]
         if any(divisor):
             f = f // self.ctx.term(exp_vec=tuple(divisor))
-        return f * pow(int(f.leading_coefficient()), -1, self.prime)
+        return f * self.inverse(f.leading_coefficient())
 
     def replace(self, f, idx, numerator, denominator):
         """Taylor in one variable, then homogeneous evaluation at num/den."""
@@ -94,7 +97,7 @@ class System:
         coefficients = [cur.subs({idx: 0})]
         for i in range(1, deg + 1):
             cur = cur.derivative(idx)
-            coefficients.append(cur.subs({idx: 0}) * pow(math.factorial(i), -1, self.prime))
+            coefficients.append(cur.subs({idx: 0}) * self.inverse(math.factorial(i)))
         acc = coefficients[-1]
         denpower = denominator
         for coefficient in reversed(coefficients[:-1]):

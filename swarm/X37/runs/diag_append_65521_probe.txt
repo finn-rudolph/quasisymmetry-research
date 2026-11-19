@@ -1,0 +1,9 @@
+{"input": "diag_append_65521.ms", "timeout": 180, "seconds": 0.075, "peak_kib": 28144, "returncode": 0, "status": "unit", "reason": "", "variables": ["h0", "a2v", "a3v", "a4v", "a5v", "a6v", "nr2", "nr3", "ni2", "gd", "tt"], "address_space_bytes": [3221225472, 3221225472]}
+Last solver lines: 
+Grobner basis has a single element
+No solution
+
+
+------------------------------------------------------------------------------------
+msolve overall time           0.06 sec (elapsed) /  0.07 sec (cpu)
+------------------------------------------------------------------------------------
