@@ -1,8 +1,8 @@
-Last updated 2026-11-19 07:25 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-19 07:39 by the orchestrator (Claude Opus 5.5)
 
 # Round 8: lanes
 
-Status: started 18 Nov 14:31 with M39 (the user's choice). Running: M47 (M48 ended, under review; M51 after its prior-art check); slots free. X37 refereed. Round 7's lanes have all ended (M35 last, 18 Nov
+Status: started 18 Nov 14:31 with M39 (the user's choice). Running: M47, M51; two slots free. X37 refereed. Round 7's lanes have all ended (M35 last, 18 Nov
 ~08:40; refereed: `swarm/M35/REVIEW.md`).
 
 ## Candidates under discussion
@@ -26,3 +26,4 @@ Status: started 18 Nov 14:31 with M39 (the user's choice). Running: M47 (M48 end
 | M48 | (AX0)(i) at stage 10 mod p for all (h, s, g_1) (g_1 promoted to a parameter; stage 9 fails on a curve), Gate A 3 h, at most one symbolic cluster job, census fallback (`swarm/M48/MISSION.md`, corrected after `PRIOR_ART.md`); referee: Opus | Fable max, cores 12-15; from 04:53 Opus max (Fable usage limit until 22 Nov) | 19 Nov 03:46 | ended ~07:07: (AX0)(i) at stage 10 decided mod 65521 and 65519 on the lines s = 1, s = 2, h = 1 and on h = 0; census at 5 small primes clean; full symbolic core: chart B [1] at 65521 (C10SYM), chart AN running (`result.md`); refereed: core and charts ACCEPTED, line/census results CLAIM; Theorem A0 must be restated at stage 10 (`REVIEW.md`) |
 | M49 | measurement for condition (O) at O* (degree in p of the dual space; cluster request if small) and a second engine for (c); 1.5 h; prior-art: M46's `REVIEW.md` (`swarm/M49/MISSION.md`) | Fable max, cores 8-11 | 19 Nov 04:11 | ended ~04:52 (40 min): D = 16 on two lines (lex RREF; 29 in the 5-variable form), so the exact certificate for (O) is feasible: cluster OCERT submitted (29628297-300); on the line p0 + t(2,3,5) the certificate is exact over Q(t), giving L(O*(p0)) = 17 over Q; (c) reproduced on two lines (same code) (`result.md`); OCERT verified; refereed with OCERT: certificate ACCEPTED (exact, two verifiers), L(O*(p0)) = 17 over Q ACCEPTED, generic validity of (AX)(i) at stage 10 PROVED GIVEN (c) (one engine) (`REVIEW.md`) |
 | M50 | a second engine for hypothesis (c) of generic validity of (AX)(i) (independent exporter at sample points, Singular elimination on one line); 2 h; prior-art: M49's `REVIEW.md` (`swarm/M50/MISSION.md`) | Opus max, cores 8-11 | 19 Nov 05:33 | ended ~06:10 (1 h): independent exporter e50 + own Singular elimination over Q(h0,g0,s0) reproduce (c) exactly; raw systems and cores agree with CORE10 at sample points mod p; refereed: (1), (3) ACCEPTED, (2), (4) CLAIM; STATUS now says (c) on two engines (`REVIEW.md`) |
+| M51 | (AX)(i) at stage 10 for all parameters mod p from the symbolic core (charts, gate on a plane, one cluster request), and h0 = 0 (`swarm/M51/MISSION.md`, corrected after `PRIOR_ART.md`); referee: Opus | Opus max, cores 8-11 | 19 Nov 07:39 | running |
