@@ -1,8 +1,8 @@
-Last updated 2026-11-19 02:48 by M46 (Claude Fable 5.2)
+Last updated 2026-11-19 03:02 by M46 (Claude Fable 5.2)
 
 # M46 notes (memory; a fresh agent continues from MISSION.md + this file)
 
-Status (02:36): started 02:25. Reading done (rules, brief, PRIOR_ART, M42, M43, CORE10, STATUS, K-entries). Gate A next.
+Status (03:02): Gate A: persistence of ALL six boundary components EXACT (two engines). Next: survey of rank<4 points over p0, rank-4/5 tests, then the embedded points (z_axis, O*, ...) and Gate B (z5 control).
 
 ## Plan (brief order; my additions marked +)
 - Gate A: persistence of C2, C4, C6 (interpolate at rational p, verify on the 19 symbolic B-tops); rank-4 variant of
@@ -40,3 +40,26 @@ Status (02:36): started 02:25. Reading done (rules, brief, PRIOR_ART, M42, M43, 
   structure looks generic in p (then no escape; proof needs a symbolic lower bound of the length at generic p).
 - 02:55 `decomp.py`: minAssGTZ of the stage-9 B-tops at 32 points (1, g0, s0) running in the background (25-30 s each;
   outputs runs/decomp/9_*.txt) for the interpolation of C2, C4, C6.
+- 03:25 `reduce3.py` (reduction to the smooth germ cut out by r pivot rows, Hilbert function by dual spaces mod P):
+  O* at p0, 19 rows, pivots rows 0,2 / vars y1,y3: h_I = 1,3,5,7,7,6,6,3,3,3,...; reduced curve (3 branches in a smooth
+  surface) has 1,2,3,3,...: L(O*; p0) := length(c/I) = 17 (c = ideal of the reduced boundary curve germ).
+  Unsliced Singular std (ds) of the 19 rows is too slow even mod 32003 (> 300 s): use reduce3/dualmult instead.
+- 03:35 PERSISTENCE, EXACT for all p (`families.py`, `persist.py` flint from the full core, `persist_sing.py`
+  Singular from the cluster summary file; negative control fails as it must). Chart nr2 = 1, (S1, S2, N3, I2):
+    C2(t) = ( -4(g0 t^2 - g0 + 8 h0 t^2)/(g0 h0), -8 (t-1)^2 (3 g0 t^2 - 2 g0 t - g0 + 16 h0 t^2)/(g0 h0^3),
+              4 (t-1)^2 (2t+1)/(3 h0^2), 2 (g0 t^2 - g0 + 16 h0 t^2)/(g0 h0) ): a rational cuspidal cubic, independent
+              of s0; cusp z5 at t = 0, O* at t = 1 (C2 is tangent to {S2 = N3 = 0} there).
+    C6: N3 = 0, S1 = A + c I2, S2 = D + E I2 + G I2^2 with den = 48 s0 - g0 - 16 h0, A = -32/den,
+        c = -2(24 s0 - g0 - 8 h0)/den, D = 102400/(g0 den^2), E = -128(41 g0 + 432 s0 - 144 h0)/(g0 den^2),
+        G = 64(g0 + 27 s0 - 9 h0)/den^2 (h0 = 1 normalisation; families.py homogenises). C6 passes through O*(p).
+    C4 = ( -8(5 g0 - 10 h0 + 8 s0)/(g0-2h0)^2, 64(15 g0 - 30 h0 + 32 s0)/(g0-2h0)^4, 16/(3 (g0-2h0)^2),
+           4(9 g0 - 18 h0 + 16 s0)/(g0-2h0)^2 ); goes to infinity of the chart on the drop plane g0 = 2 h0;
+           C4 = C3 exactly on g0 - 2 h0 + 2 s0 = 0 (this is the "C4 anomaly at (1,-2,2)").
+    C3 = z5 with h0 -> s0 (prior-art), C5, C1 (M42). Fits from 48 minAssGTZ runs at (1, g0, s0) (`decomp.py`,
+    `fitdata.py`, `fit.py`; runs/decomp/).
+- Theory (to be written in theorem.md): Lemma R (full rank): z on a persistent boundary family of dimension d (0 or 1)
+  and rank [L1 | J0](p0; z) = 5 - d  =>  no point of X near (p0, z) (IFT).  Lemma E (embedded length): c(p) = ideal
+  of the persistent reduced boundary curve germ at a persistent point z(p), L(p) = length(c(p)/I(p)) at z(p). If
+  L(p0) < infinity and L(p) >= L(p0) for generic p, then no point of X near (p0, z(p0)). Proof: M = C/I is a finite
+  module over the parameters near (p0, z); fibre length upper semicontinuous; an affine point adds >= 1.
+  So (b10) needs only: L constant at the finitely many points where rank < 4. z5: L(p0) = 0 (mu0 = 2 = m): cleared.
