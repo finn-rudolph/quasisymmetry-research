@@ -1,0 +1,7 @@
+== target swarm/M52/work/lANr_h1_all.ms: sha256 4bf14a952ed566f2, 704034 bytes
+   input: 7 variables, characteristic 65521, 24 polynomials; lint OK
+   cmd: msolve -f swarm/M52/work/lANr_h1_all.ms -o swarm/M52/work/lANr_h1_all.ms.out -t 4 -g 2 -m 300 -l 44 -v 2
+   rc=-11 seconds=747.0 maxrss_kb=2510476 timed_out=0 timeout=1500s omp_num_threads=4 rlimit_as=3221225472
+   answer: NO ANSWER (killed by signal 11 (SIGSEGV))
+   last messages:  14     300     611   61993 x 87150       7.54%       28 new     272 zero        45.68 | 98.27         |  14     164     476Allocating memory for hash-column lookup table failed, | segmentation fault will follow.
+[sw] 10 min since your last sync: update swarm/M52/NOTES.md, then run  swarm/sw sync M52 <TAG> "..."

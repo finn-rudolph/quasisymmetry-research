@@ -1,4 +1,4 @@
-Last updated 2026-11-19 10:04 by M52 (Claude Opus 5.5)
+Last updated 2026-11-19 10:17 by M52 (Claude Opus 5.5)
 
 # M52 cluster requests
 
@@ -31,16 +31,21 @@ primes) this is (ii-a) at stage 10 mod p for all (h0, g0 != 0). This is the lane
    On h0 = 1 chart B is decided locally in seconds (prior art), so a `[1]` here decides the first target on h0 = 1,
    and its time and memory calibrate the plane.
 
-**Commands.** Step 1, p = 65521, two jobs in parallel (separate output directories; each generator run builds the
-core and writes all three files, about 1-2 min, 0.5 GB):
+**Commands.** Step 1, p = 65521. Job B first (each generator run builds the core and writes all three files, about
+1-2 min, 0.5 GB):
+
+    qslib/cluster/gen_solve.sh -g "bash swarm/M52/cluster/gen.sh 65521 OUTB" -G g2 -l 44 -m 300 -t 40000 -o OUTB -- OUTB/iia_65521_AN_h1.ms OUTB/iia_65521_B.ms
+
+Job A (the plane chart AN) after the line target of job B is `[1]` (the prior art's gate: no plane AN job unless chart
+AN decides a line; locally every line run ended at the 3 GB cap, so the gate has to run here), or in parallel if the
+queue allows:
 
     qslib/cluster/gen_solve.sh -g "bash swarm/M52/cluster/gen.sh 65521 OUTA" -G g2 -l 44 -m 300 -t 84000 -o OUTA -- OUTA/iia_65521_AN.ms
-    qslib/cluster/gen_solve.sh -g "bash swarm/M52/cluster/gen.sh 65521 OUTB" -G g2 -l 44 -m 300 -t 40000 -o OUTB -- OUTB/iia_65521_AN_h1.ms OUTB/iia_65521_B.ms
 
 (OUTA, OUTB = output directories, e.g. `out/M52/IIA10_65521_AN`, `out/M52/IIA10_65521_B`.) Resources per job: 32
 cores, 380 GB, 24 h (`mit_preemptable` is acceptable: a restart from scratch costs only time). `-l 44` is sound here
-because only a unit answer is used and 65521 > 2^15. `-m 300`: K60 (rounds of 1000+ dense pairs stall). If only one
-job can run, run the second (OUTB): it is cheaper, and its line answer tells whether chart AN is in reach.
+because only a unit answer is used and 65521 > 2^15. `-m 300`: K60 (rounds of 1000+ dense pairs stall). If the line
+target times out (40000 s), job A is not worth running in this form.
 
 Step 2 (only for the targets that were `[1]` in step 1): the same commands with 65519 in place of 65521 (keep
 `-l 44`; sound for a unit since 65519 > 2^15).
@@ -62,7 +67,10 @@ of the msolve log (degree, pairs, matrix size) and the peak memory.
 `swarm/M52/runs/`):
 - Neither chart decides anything beyond points locally. Chart AN on lines: 6-row subsets on g0 = 6 and h0 = 1
   crashed at the 3 GB cap at F4 degree 17 / 15 (430 s / 905 s); an 8-row subset on h0 = 1 exploded at degree 11
-  (36000 pairs, every round all new, stopped at 699 s); the full chart on h0 = 1: GATE (filled in below). Chart B on
+  (36000 pairs, every round all new, stopped at 699 s); the FULL chart (the calibration target itself) on h0 = 1
+  with -t 4 -m 300: SIGSEGV at 747 s at the cap (RSS 2.5 GB, 'Allocating memory for hash-column lookup table
+  failed') at F4 degree 14 with only 476 pairs left, after draining about 14500 pairs with few new elements per
+  round: close to the end, stopped by memory, not by divergence. Chart B on
   the plane (10 rows): SIGSEGV at 1313 s, RSS 2.45 GB, F4 degree 16, 13200 pairs left, mostly zero reductions.
 - Chart B on lines: decided by the prior art (h0 = 1 in 22 s, g0 = 6 in 131 s, full chart, no ratio).
 - Control (brief step 3): chart B restricted to the stage-9 rows on g0 = 6 plants a finite set (1123-1124 points);
@@ -72,6 +80,6 @@ of the msolve log (degree, pairs, matrix size) and the peak memory.
   identical stage-9 fibre (minimal polynomial of a linear form in a2, a3, nr2, nr3, degree 338) and both give `[1]`
   at stage 10.
 
-**Priority:** high for this lane (its main deliverable); OUTB before OUTA if only one can run. Expected cost: unknown.
+**Priority:** high for this lane (its main deliverable); job B before job A. Expected cost: unknown.
 The plane AN target may well not finish in 24 h (M27's unsplit AXP2 did not); this formulation has 5 jet unknowns
 instead of 8 and lower degrees (25 against 30).

@@ -1,4 +1,4 @@
-Last updated 2026-11-19 09:42 by M52 (Claude Opus 5.5)
+Last updated 2026-11-19 10:06 by M52 (Claude Opus 5.5)
 
 # M52 result: (AX)(ii-a) first target for all (h0, g0), split symbolic core (DRAFT, in progress)
 
@@ -87,9 +87,17 @@ At (h0, g0) = (3, 5), (1234, 40000), (-7, 3) mod 65521 (`engine.py`, `runs/engin
 - Not done: a whole line through the second engine (the first target is not decided on any line here; on lines the
   native first-target problem exceeded 3 GB for M27 as well).
 
-## 6. Cluster request IIA10
+## 6. Cluster request IIA10 (`cluster/README.md`, generator `cluster/gen.sh`)
 
-(to be completed)
+- Targets (stage 10, ratio, all rows): plane chart B (23 rows, 7 variables, degree <= 26, 0.6 MB), plane chart AN
+  (23 rows, 8 variables, degree <= 25, 2.2 MB), and the calibration line h0 = 1 of chart AN (degree <= 18, 0.7 MB).
+  The generator rebuilds the core over Q (sha256 f45b0a4a..., 30-45 s) and writes the three inputs; tested locally at
+  65521 and 65519 (lint clean; the rebuilt core is byte-identical).
+- Job B (line, then plane B; 40000 s per target) first; job A (plane AN, 84000 s) after the line is `[1]`, as the
+  prior art's gate requires; 32 cores, 380 GB, 24 h each; 65521, then 65519 for the `[1]` targets.
+- Meaning: B and AN `[1]` at both primes = the first target of (ii-a) at stage 10 mod 65521 and 65519 for all
+  (h0, g0) with h0 g0 (8h0 + g0) != 0; with h0 = 0 (M41 CEN3), 8h0 + g0 = 0 (M27 AXP2b) and X37's second target:
+  (AX)(ii-a) at stage 10 mod two primes for all (h0, g0 != 0) (CLAIM).
 
 ## 7. What failed and why; open ends
 

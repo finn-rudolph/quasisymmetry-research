@@ -1,4 +1,4 @@
-Last updated 2026-11-19 10:03 by M52 (Claude Opus 5.5)
+Last updated 2026-11-19 10:13 by M52 (Claude Opus 5.5)
 
 # M52 notes: (AX)(ii-a) first target, all (h0, g0), split symbolic core
 
@@ -140,6 +140,17 @@ Status: setting up; line runs of chart AN (subset) starting.
 - 10:03 GATE: full chart AN (23 rows), ratio, line h0 = 1, -t 4 -m 300 -l 44, 1500 s (`runs/lANr_h1_all_t4.txt`).
 - Plan for IIA10: full charts (ratio) for both B and AN on the plane (no subset risk; the 8-row subset exploded on
   the line, the full chart stayed calm); job A = plane AN (24 h), job B = line h0 = 1 AN (calibration) then plane B.
+
+- 10:11 /tmp (tmpfs, user quota 6.2 GB) FULL: Bash output capture fails (EDQUOT); 6.0 GB are other agents' scratch
+  dirs in the orchestrator session's scratchpad (posted to ORCH 10:13; not deleted). Workaround: redirect outputs to
+  `work/*.txt` and read them with the Read tool.
+- Gate (full chart AN, ratio, h0 = 1, -t 4 -m 300) at 9.9 min: F4 degree 12, pair queue draining (5800 left, ~1 new
+  element per 300-pair round), RSS 1.7 GB, address space 2.4 GB.
+- Control at p = 109: linear factors h0 = 20, 35 = census hits (second prime with roots).
+- Cluster request IIA10 restructured: job B (line h0 = 1 chart AN, then plane chart B; 40000 s each) first, job A
+  (plane AN, 84000 s) after the line is [1] (the prior art's gate, run on the cluster). Full charts, ratio.
+  Generator tested from scratch (core rebuild byte-identical) at 65521 and 65519. NOT YET REGISTERED (waiting for the
+  local gate to fill in the evidence line).
 
 ## Next
 - chart AN on g0 = 6 with the subset, -l 44 -m 300, 4 threads, 25 min; then h0 = 1; chart B subsets; plane.
