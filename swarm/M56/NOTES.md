@@ -1,4 +1,4 @@
-Last updated 2026-11-19 11:16 by M56 (Claude Opus 5.5)
+Last updated 2026-11-19 11:52 by M56 (Claude Opus 5.5)
 
 # M56 notes: does det S vanish on REAL invariant stage-9 jets of (AX)(i)?
 
@@ -31,3 +31,10 @@ Status: started 10:29; time box 2 h (stop by 12:30).
 - Tracker behaviour: Newton's quadratic basin is tiny (scaled predictor error 1e-6 converges, 5e-3 does not):
   1000+ steps per unit t with an Euler predictor. Fixes: rounding to 400 bits (20x faster), level-uniform scales,
   quadratic predictor (next).
+- 11:30 RUN S1f (`m56_run.py S1f 1 6 1 0 0 -2/5 swarm/M40/runs/invQ_1_6_1.json 0 100`): first results. CANDIDATE
+  REAL ZERO OF det S: the fold pair of start points 20 and 22 of (1,6,1) (q = -13.51, r = 52.9 and q = -13.80,
+  r = 60.73; scale 1e8) forms one real curve with a fold at t = 0.07046 (s = 0.97182). On the sheet of start 22,
+  D changes sign between t = 0.0631 and 0.0645 (s in (0.97420, 0.97476)) while dCI keeps its sign (log10|dCI| = 63.8
+  throughout); kappa falls to 2e-3 next to it. Found from both ends (branch 20 through the fold, branch 22 directly).
+  Next: localise t*, certify with interval arithmetic (Krawczyk on the curve over a small t-interval + signs of D at
+  the two certified endpoints + dCI != 0 on the box): `m56_cert.py`.

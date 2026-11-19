@@ -216,11 +216,16 @@ class Segment:
         tz = [tz[c, 0] / nrm for c in range(29)]
         return [a2q(tz[c]) for c in range(29)], sc     # scaled unit tangent, scale
 
-    def corrector(self, x0, t0, tz, sc, h, tol=1e-20, maxit=8):
-        """from z0 + h tz (scaled), Newton on [F = 0; tz . (z - zp) = 0]; returns (x, t, its, ok, dist/h)"""
+    def corrector(self, x0, t0, tz, sc, h, tol=1e-16, maxit=8, acc=None):
+        """from z0 + h tz (+ h^2 acc, unscaled), Newton on [F = 0; tz . (z - zp) = 0]; returns (x, t, its, ok, dist/h)"""
         QM = self.QM
-        xp = [rnd(x0[c] + h * tz[c] * sc[c]) for c in range(28)]
-        tp = rnd(t0 + h * tz[28])
+        if acc is None:
+            xp = [rnd(x0[c] + h * tz[c] * sc[c]) for c in range(28)]
+            tp = rnd(t0 + h * tz[28])
+        else:
+            h2 = h * h
+            xp = [rnd(x0[c] + h * tz[c] * sc[c] + h2 * acc[c]) for c in range(28)]
+            tp = rnd(t0 + h * tz[28] + h2 * acc[28])
         x, t = list(xp), tp
         arow = [arb(tz[c]) for c in range(29)]
         for it in range(maxit):
@@ -279,20 +284,26 @@ def record(QM, seg, x, t):
                 kap=float(kap.mid()), q=q2f(q), r=q2f(r), lscale=math.log10(max(float(scale), 1.0)) if scale < fmpq(10) ** 300 else 300.0)
 
 
-def track(QM, seg, x, t, direction, tlo=0, thi=1, maxsteps=400, hmax=0.5, log=None):
+def track(QM, seg, x, t, direction, tlo=0, thi=1, maxsteps=400, hmax=0.5, log=None, wall=None):
     """follow the curve from (x, t) with initial direction sign(dt) = direction; returns
     (records, folds, events, status, x, t)"""
     recs = [record(QM, seg, x, t)]
     tz, sc = seg.tangent(x, t, None)
     if (tz[28] > 0) != (direction > 0):
         tz = [-a for a in tz]
-    h = 0.02
+    h = 0.002
     folds, events = [], []
     status = 'maxsteps'
     nsteps = 0
+    acc = None
+    tw0 = time.time()
     while nsteps < maxsteps:
+        if wall and time.time() - tw0 > wall:
+            status = 'walltime'
+            break
         while True:
-            x1, t1, its, ok, rel = seg.corrector(x, t, tz, sc, F2q(Fraction(h).limit_denominator(10 ** 12)))
+            hq = F2q(Fraction(h).limit_denominator(10 ** 12))
+            x1, t1, its, ok, rel = seg.corrector(x, t, tz, sc, hq, acc=acc)
             if ok and rel > 0.3:
                 ok = False
             if ok:
@@ -305,6 +316,7 @@ def track(QM, seg, x, t, direction, tlo=0, thi=1, maxsteps=400, hmax=0.5, log=No
             if ok:
                 break
             h *= 0.5
+            acc = None if h < 1e-6 else acc
             if h < 1e-14:
                 return recs, folds, events, 'stalled', x, t
         nsteps += 1
@@ -316,11 +328,15 @@ def track(QM, seg, x, t, direction, tlo=0, thi=1, maxsteps=400, hmax=0.5, log=No
             events.append(dict(k=nsteps, t0=last['t'], t1=rec['t'], sD=(last['sD'], rec['sD']), sC=(last['sC'], rec['sC']),
                                lD=(last['lD'], rec['lD']), lC=(last['lC'], rec['lC'])))
         recs.append(rec)
+        # quadratic predictor for the next step: p(u) = X1 + u V1 + u^2 a with p(-hq) = X0 (V1 = sc1 tz1, unscaled)
+        V1 = [tz1[c] * sc1[c] for c in range(28)] + [tz1[28]]
+        X0 = list(x) + [t]; X1 = list(x1) + [t1]
+        acc = [rnd((X0[c] - X1[c] + hq * V1[c]) / (hq * hq)) for c in range(29)]
         x, t, tz, sc = x1, t1, tz1, sc1
-        if its <= 5:
+        if its <= 4:
             h = min(h * 1.5, hmax)
-        elif its >= 7:
-            h *= 0.6
+        elif its >= 6:
+            h *= 0.7
         if log:
             kmax = max(range(28), key=lambda c: abs(float(tz[c])))
             log('   step %d t=%.6f h=%.2e its=%d sD=%+d sC=%+d lS=%s kap=%.2e scale=1e%.0f dt/ds=%.2e fastest %s %.2e' % (
