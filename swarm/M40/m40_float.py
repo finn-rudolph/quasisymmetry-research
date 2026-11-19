@@ -145,18 +145,28 @@ class FloatModel:
         i = R.idx[(2, 0, 0)]
         return 2 * u[2][i], 2 * u[1][i]
 
-    def newton(self, h, g, s, e0, fixed=(), tol=1e-13, maxit=60):
-        """Gauss-Newton (minimum-norm steps) for the even conditions in the even kernel coordinates; the coordinates
-        whose names are in `fixed` are held.  Returns (e, residual norm, iterations)."""
+    def rel_residual(self, c, Je, e):
+        """residual relative to the size of the terms of each condition (scale-free)"""
+        scale = np.abs(Je) @ np.maximum(np.abs(e), 1e-300) + 1e-300
+        return float(np.max(np.abs(c) / scale))
+
+    def newton(self, h, g, s, e0, fixed=(), tol=1e-11, maxit=60):
+        """Gauss-Newton with row and column scaling for the even conditions in the even kernel coordinates; the
+        coordinates whose names are in `fixed` are held.  Returns (e, relative residual, iterations)."""
         e = np.array(e0, dtype=float)
         free = np.array([i for i, n in enumerate(self.enames) if n not in fixed])
+        rel = np.inf
         for it in range(maxit):
             X, c = self.jet(h, g, s, e)
-            nrm = np.abs(c).max()
-            if nrm < tol:
-                return e, nrm, it
             Je, _, _ = self.linearise(X, odd=False)
-            step, *_ = np.linalg.lstsq(Je[:, free], -c, rcond=1e-12)
-            e[free] += step
+            rel = self.rel_residual(c, Je, e)
+            if rel < tol:
+                return e, rel, it
+            dcol = np.maximum(np.abs(e[free]), 1.0)
+            A = Je[:, free] * dcol
+            rrow = 1.0 / (np.abs(A).sum(axis=1) + 1e-300)
+            y, *_ = np.linalg.lstsq(A * rrow[:, None], -c * rrow, rcond=1e-13)
+            e[free] += dcol * y
         X, c = self.jet(h, g, s, e)
-        return e, np.abs(c).max(), maxit
+        Je, _, _ = self.linearise(X, odd=False)
+        return e, self.rel_residual(c, Je, e), maxit

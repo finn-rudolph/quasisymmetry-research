@@ -25,3 +25,4 @@ free even coordinates at stage 9 on this chart: ['e7_0', 'e8_0', 'e8_2', 'e8_5',
    orbit of degree 2: stage <= 9 conditions hold: True / True; q = 0: True; u_y'' = 0: False; stage 10: rank A 7, rank [A|b] 8, affine True -> EXTENDS: False (29.9s)
    orbit of degree 36: stage <= 9 conditions hold: True / True; q = 0: True; u_y'' = 0: False; stage 10: rank A 7, rank [A|b] 8, affine True -> EXTENDS: False (34.3s)
    orbit of degree 44: stage <= 9 conditions hold: True / True; q = 0: True; u_y'' = 0: False; stage 10: rank A 7, rank [A|b] 8, affine True -> EXTENDS: False (38.8s)
+   orbit of degree 45: stage <= 9 conditions hold: True / True; q = 0: True; u_y'' = 0: False; stage 10: rank A 7, rank [A|b] 8, affine True -> EXTENDS: False (43.3s)

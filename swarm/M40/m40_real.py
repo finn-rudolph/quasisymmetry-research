@@ -65,28 +65,42 @@ class Real:
         e, res, it2 = F.newton(*hgs, e, fixed=set(self.free), maxit=6)
         return e, res
 
-    def quantities(self, hgs, e):
+    @staticmethod
+    def equilibrate(A, iters=6):
+        """positive row and column scalings (powers of two) that bring the entries of A to order 1"""
+        A = A.copy()
+        r = np.ones(A.shape[0]); c = np.ones(A.shape[1])
+        for _ in range(iters):
+            m = np.abs(A).max(axis=1); m[m == 0] = 1.0
+            f = 2.0 ** -np.round(np.log2(m)); A *= f[:, None]; r *= f
+            m = np.abs(A).max(axis=0); m[m == 0] = 1.0
+            f = 2.0 ** -np.round(np.log2(m)); A *= f[None, :]; c *= f
+        return A, r, c
+
+    def quantities(self, hgs, e, d10=True):
         F = self.F
         h, g, s = hgs
         X, c = F.jet(h, g, s, e)
         Je, Mo, Jx = F.linearise(X, F.dir_hgs())
         no = len(F.onames)
-        C = Mo[:, :no]; cP = Mo[:, no]; cu = Mo[:, no + 1]
+        Ms, rs, cs = self.equilibrate(Mo)                 # rank and sign statements are invariant under these scalings
+        C = Ms[:, :no]; cP = Ms[:, no]; cu = Ms[:, no + 1]
         if self.cols28 is None:
             import scipy.linalg as sl
             _, _, piv = sl.qr(C, pivoting=True)
             self.cols28 = sorted(piv[:26].tolist()) + [no, no + 1]
-        D = np.linalg.det(Mo[:, self.cols28])
+        sign, logdet = np.linalg.slogdet(Ms[:, self.cols28])
         U, sv, Vt = np.linalg.svd(C)
         Q = U[:, 26:]
         G2 = Q.T @ np.column_stack([cP, cu])
         s2 = np.linalg.svd(G2, compute_uv=False)
         q, r = F.q_r(X)
         v = np.array([q + 4 * h * s, -q + (g - 4 * h) * s])
-        rho = np.linalg.norm(G2 @ v) / (s2[0] * np.linalg.norm(v)) if np.linalg.norm(v) > 0 else float('nan')
-        out = dict(res=float(np.abs(c).max()), D=float(D), mu=float(s2[1] / s2[0]), rho=float(rho), q=float(q), r=float(r),
-                   svC=float(sv[25] / sv[0]), svC27=float(sv[26] / sv[0]) if len(sv) > 26 else 0.0)
-        if self.F10 is not None:
+        vs = v / cs[no:no + 2]                             # c_P vP + c_u vu in the scaled columns
+        rho = np.linalg.norm(G2 @ vs) / (s2[0] * np.linalg.norm(vs)) if np.linalg.norm(vs) > 0 else float('nan')
+        out = dict(res=F.rel_residual(c, Je, e), D=float(sign), logD=float(logdet), mu=float(s2[1] / s2[0]), rho=float(rho),
+                   q=float(q), r=float(r), gapC=float(sv[26] / sv[25]) if len(sv) > 26 else 0.0)
+        if self.F10 is not None and d10:
             out['d10'] = self.defect10(hgs, e, Je)
         return out, (X, Je, Mo, Jx)
 
@@ -98,12 +112,16 @@ class Real:
         Je10, _, _ = F10.linearise(X10)
         n9 = len(e)
         # tangent directions of the stage-9 solution set at fixed parameters: kernel of the 28 x 33 stage-9 Jacobian
-        U, sv, Vt = np.linalg.svd(Je10[:28, :n9])
-        null9 = Vt[28:].T                     # 33 x 5
+        J9, r9, c9 = self.equilibrate(Je10[:28, :n9])
+        U, sv, Vt = np.linalg.svd(J9)
+        null9 = (Vt[28:].T) * c9[:, None]      # 33 x 5: kernel of the stage-9 Jacobian in the original coordinates
+        null9 = null9 / np.abs(null9).max(axis=0)
         A = np.hstack([Je10[28:, :n9] @ null9, Je10[28:, n9:]])
         b = c10[28:]
-        x, *_ = np.linalg.lstsq(A, -b, rcond=1e-10)
-        return float(np.linalg.norm(A @ x + b) / max(np.linalg.norm(b), 1e-300))
+        Ab, rr, cc = self.equilibrate(np.column_stack([A, b]))
+        As, bs = Ab[:, :-1], Ab[:, -1]
+        x, *_ = np.linalg.lstsq(As, -bs, rcond=1e-10)
+        return float(np.linalg.norm(As @ x + bs) / max(np.linalg.norm(bs), 1e-300))
 
     def step(self, hgs_a, e_a, hgs_b):
         """one predictor-corrector step from a solution at hgs_a to hgs_b; returns e_b or None"""
@@ -112,15 +130,18 @@ class Real:
         X, c = F.jet(*hgs_a, e_a)
         Je, Mo, Jx = F.linearise(X, F.dir_hgs())
         d = np.array(hgs_b) - np.array(hgs_a)
+        dcol = np.maximum(np.abs(e_a[nonfree]), 1.0)
+        A = Je[:, nonfree] * dcol
+        rrow = 1.0 / (np.abs(A).sum(axis=1) + 1e-300)
         try:
-            de = np.linalg.solve(Je[:, nonfree], -Jx @ d)
+            y = np.linalg.solve(A * rrow[:, None], -(Jx @ d) * rrow)
         except np.linalg.LinAlgError:
             return None
-        if not np.all(np.isfinite(de)) or np.abs(de).max() > 0.5 * (1 + np.abs(e_a).max()):
+        if not np.all(np.isfinite(y)) or np.abs(y).max() > 0.3:      # relative change of any coordinate at most 30 %
             return None
-        e = e_a.copy(); e[nonfree] += de
+        e = e_a.copy(); e[nonfree] += dcol * y
         e, res, it = F.newton(*hgs_b, e, fixed=set(self.free), maxit=8)
-        if res > 1e-10 or np.abs(e - e_a).max() > 0.5 * (1 + np.abs(e_a).max()):
+        if res > 1e-9 or np.max(np.abs(e[nonfree] - e_a[nonfree]) / dcol) > 0.5:
             return None
         return e
 
@@ -129,7 +150,7 @@ class Real:
         hgs0 = np.array(hgs0, dtype=float); hgs1 = np.array(hgs1, dtype=float)
         tau, dt = 0.0, 1.0 / n0
         e = e0.copy()
-        qn, _ = self.quantities(tuple(hgs0), e)
+        qn, _ = self.quantities(tuple(hgs0), e, d10=False)
         hist = [(0.0, e.copy(), qn)]
         status = 'end'
         while tau < 1.0 - 1e-15:
@@ -142,7 +163,7 @@ class Real:
                     break
                 continue
             tau, e = t2, eb
-            qn, _ = self.quantities(tuple(hgs0 + tau * (hgs1 - hgs0)), e)
+            qn, _ = self.quantities(tuple(hgs0 + tau * (hgs1 - hgs0)), e, d10=False)
             hist.append((tau, e.copy(), qn))
             dt = min(1.0 / n0, dt * 1.5)
         return hist, status
@@ -151,13 +172,13 @@ class Real:
         """bisection for a sign change of quantity `key` between two consecutive path points"""
         hgs0 = np.array(hgs0, dtype=float); hgs1 = np.array(hgs1, dtype=float)
         P = lambda t: tuple(hgs0 + t * (hgs1 - hgs0))
-        fa = self.quantities(P(ta), ea)[0][key]
+        fa = self.quantities(P(ta), ea, d10=False)[0][key]
         for _ in range(iters):
             tm = (ta + tb) / 2
             em = self.step(P(ta), ea, P(tm))
             if em is None:
                 break
-            fm = self.quantities(P(tm), em)[0][key]
+            fm = self.quantities(P(tm), em, d10=False)[0][key]
             if (fm > 0) == (fa > 0):
                 ta, ea, fa = tm, em, fm
             else:

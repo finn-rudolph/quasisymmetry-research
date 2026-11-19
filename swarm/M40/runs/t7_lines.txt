@@ -1,0 +1,15 @@
+guards: ['tt', 'tt + 32753', 'tt + 65519', 'tt + 32762']
+solve: ok; 336 points (t, jet) in 8 orbits, degrees [(164, 1), (1, 1), (1, 1), (2, 1), (8, 1), (13, 1), (20, 1), (127, 1)] (5.7s)
+polynomial of tt over the points: degree 336; squarefree part degree 336; factor degrees [1, 1, 2, 8, 13, 20, 127, 164]
+roots in F_p (tt values with an F_p-rational chart-B jet): [11923, 54288]
+all roots of the squarefree part in F_p: [11923, 54288]
+guards: ['tt', 'tt + 31991', 'tt + 19201', 'tt + 32000', 'tt + 4']
+solve: ok; 249 points (t, jet) in 5 orbits, degrees [(163, 1), (1, 1), (1, 1), (15, 1), (69, 1)] (5.2s)
+polynomial of tt over the points: degree 249; squarefree part degree 249; factor degrees [1, 1, 15, 69, 163]
+roots in F_p (tt values with an F_p-rational chart-B jet): [2159, 26067]
+all roots of the squarefree part in F_p: [2159, 26067]
+guards: ['tt', 'tt + 65509', 'tt + 52416', 'tt + 65518', 'tt + 4']
+solve: ok; 249 points (t, jet) in 8 orbits, degrees [(118, 1), (1, 1), (1, 1), (2, 1), (2, 1), (36, 1), (44, 1), (45, 1)] (5.3s)
+polynomial of tt over the points: degree 249; squarefree part degree 249; factor degrees [1, 1, 2, 2, 36, 44, 45, 118]
+roots in F_p (tt values with an F_p-rational chart-B jet): [21913, 38205]
+all roots of the squarefree part in F_p: [21913, 38205]

@@ -1,4 +1,4 @@
-Last updated 2026-11-18 22:57 by M40 (Claude Fable 5.2)
+Last updated 2026-11-18 23:28 by M40 (Claude Fable 5.2)
 
 # M40 notes: the re-centring mechanism behind (AX)(i) and (ii-a)
 
@@ -91,9 +91,36 @@ exporters (`swarm/M32/gx7_export_sym.py`, `gx10_lin.py`, `swarm/M37/gb1_export_b
 - 22:50 M41's stage-9 hits on h0 = 0 mod 101 (g0 = 25, 30) reproduced: one non-symmetric stage-9 jet each (q != 0),
   transversally rigid; none at g0 = 26.
 
+- 23:05 E_q on two lines at two primes (`runs/t7_lines.txt`, `runs/t9_lines.txt`): line g0 = 6: 336 points at 32003
+  (one orbit) and at 65521 (8 orbits; h0 = 11923, 54288 rational); line h0 = 1: 249 points at both primes (g0 = 2159,
+  26067 rational at 32003; 21913, 38205 at 65521). At every orbit: all stage <= 9 conditions hold (unreduced), q = 0,
+  u_y'' != 0, and the stage-10 linear system is inconsistent (rank 7 against 8). Guard values of both lines
+  (h0 = 0, 2, 15/2, -3/2 at g0 = 6; g0 = 12, 4/5, 3, -4 at h0 = 1): slices pass, chart B empty
+  (`runs/slices_guards.txt`). So chart B (nr2 = 0, ni2 != 0) is EMPTY AT STAGE 10 for all h0 on g0 = 6 and all
+  g0 != 0 on h0 = 1 (CLAIM, two primes).
+- 23:10 K40 leg for E_q (`t15_Eq_k40.py`): at (h0, g0) = (11923, 6) and (54288, 6) mod 65521 M31's engine + Singular has
+  exactly one stage-9 jet with nr2 = 0, s1 != 0 and 337 with nr2 != 0; at (11924, 6): none and 338. The slice pipeline
+  gives the same (A 337 + B 1; A 338 + B 0).
+- 23:20 More lines for chart B (`runs/t9_lines2.txt`, two primes): E_q has 248 points on g = -8h, 246 on g = h, 202 on
+  g = 3h, 248 on g = -16h, 336 on (1,2) + t (3,-5), NONE on h = 0 (g symbolic); no orbit extends to stage 10.
+- 23:15 `t16_bruteforce.py`: third opinion on dim Pi at F_p-rational jets, through M16's full bilinear Jacobian (no
+  kernel coordinates, no conditions): (1,6,0) mod 32003: dim Pi = 0 at the 3 rational jets; (62,6,0) mod 101: dim Pi =
+  0, 1, 0: the census hit is reproduced.
+- 23:20 `t17_exact_point.py`: at two real jets of (1,6,1) in exact rational arithmetic (rows lifted to Q, 128-bit
+  points, 50-digit SVD): rank C = 26 (two singular values 1e-51), rank M = 28: transversally rigid, as mod p.
+- 23:25 Running in the background: `t18_real_scan.py 30 1 6 1 ...` (exact scan of the real jets along s at (1,6):
+  number of real jets, ranks, sign of D on 28 fixed columns; runs/real_scan.txt, real_scan.jsonl).
+
 ## Dead ends
 
 - Chart B on the line with constant pivots only: 14 equations in 14 unknowns + tt; msolve 1.9 GB after 250 s, killed.
+- FLOAT64 IS NOT ENOUGH for the odd matrix at real jets (`m40_float.py`, `m40_real.py`, `t13_real.py`): the real jets of
+  (1,6,1) are badly scaled (level-8 coefficients 1e8 at the SMALLEST real jet, up to 1e39 in e4_2 at the largest),
+  and float64 returns rank C = 27 (sigma_27 = 2.5e-4, stable under perturbation) where exact arithmetic gives 26;
+  the "sign changes of D" along float paths were artefacts (runs/*_FLOAT64_UNRELIABLE.txt). The float engine agrees
+  with the mod-p model entry by entry at small integer points (`t11c.py`), so it is the evaluation at the solutions
+  that fails (cancellation). Use exact rationals or >= 50 digits (t17, t18). Not tried: a multiprecision
+  predictor-corrector on the Q-lifted polynomials.
 - Kernel form of (R_A) at the slice (1,6,0) (`t10_kerform.py`: invariant equations unreduced + C w + c_P - c_u = 0 +
   zz q = 1; 57 polynomials, 61 variables, degree <= 4): msolve SIGSEGV after 53 s at 2.1 GB. With M32's `--ker` (> 2 GB)
   this closes determinant-free Groebner forms of (R_A); the pointwise form (m40_slice.py) is the usable one. So a
