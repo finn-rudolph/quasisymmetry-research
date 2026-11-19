@@ -1,0 +1,18 @@
+[    0.6s] certificate cert_degasc.json: D 5473 terms (total degree 174), 55 numerators with 273613 terms; content sha256 743b39f2c1629d6931a8f0db20fea4cf58ef18427c81b7ffda36e9b354b35f6f
+[    5.6s] x-monomials checked 58 (products 1165); failing 0
+RESULT (flint): IDENTITY VERIFIED
+[    1.8s] certificate cert_nat.json: D 10102 terms (total degree 237), 69 numerators with 647576 terms; content sha256 b8ce0ccb2ecfc27b7c88054790a9416edd112e507d4daae94bafc5435d2c8f44
+[   14.2s] x-monomials checked 72 (products 1388); failing 0
+RESULT (flint): IDENTITY VERIFIED
+[    0.5s] FAULT injected: N at 12345
+RESULT (flint): FAILED
+[    0.6s] FAULT injected: N at 273000
+RESULT (flint): FAILED
+[    0.6s] FAULT injected: D at 100
+RESULT (flint): FAILED
+[    0.7s] FAULT injected: DROP at 5000
+RESULT (flint): FAILED
+[    1.5s] FAULT injected: N at 600000
+RESULT (flint): FAILED
+[    1.6s] FAULT injected: D at 9000
+RESULT (flint): FAILED

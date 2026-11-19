@@ -1,0 +1,6 @@
+certificate cert_degasc.json: D 5473 terms, 273613 cofactor coefficients in 10 rows; script 39.7 MB
+Singular: rc 0, 10.0 s, peak RSS 0.20 GB
+   D_TERMS 5473
+   COFACTOR_TERMS 273613
+   REMAINDER_TERMS 0
+RESULT (Singular): IDENTITY VERIFIED

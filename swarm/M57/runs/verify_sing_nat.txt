@@ -1,0 +1,6 @@
+certificate cert_nat.json: D 10102 terms, 647576 cofactor coefficients in 9 rows; script 124.7 MB
+Singular: rc 0, 17.5 s, peak RSS 0.51 GB
+   D_TERMS 10102
+   COFACTOR_TERMS 647576
+   REMAINDER_TERMS 0
+RESULT (Singular): IDENTITY VERIFIED

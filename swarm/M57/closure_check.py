@@ -9,7 +9,7 @@ A, B the main pair, C the third), at a prime P:
   - report deg S12, ord_g S12, and whether gcd(S12, S13) mod P is a power of g.
 Lemma C needs: deg S12 = d_A d_B - LB_inf, ord_g S12 = LB_0 (the exact lower bounds of exact_geom.py /
 origin_exact.py), gcd(S12, S13) = g^c.
-usage: closure_check.py CERT_A CERT_B CERT_C --prime P [--LB0 n] [--LBinf n]"""
+usage: closure_check.py CERT_A CERT_B CERT_C --prime P [--LB0 n] [--LBinf n] [--save PREFIX]"""
 import sys, os, json, time
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -56,6 +56,10 @@ def main():
         S12.degree(), dA * dB, dA * dB - S12.degree(), ordg(S12)))
     S13 = resultant_g(A, C, P, dA, dC)
     log('S13 = Res_h(A\', C\') mod P: degree %d (deficit %d), ord_g %d' % (S13.degree(), dA * dC - S13.degree(), ordg(S13)))
+    if '--save' in argv:
+        pre = argv[argv.index('--save') + 1]
+        for nm, R in (('S12', S12), ('S13', S13)):
+            np.savez_compressed('%s_%s_%d.npz' % (pre, nm, P), P=P, R=np.array([int(c) for c in R.coeffs()], dtype=np.int64))
     G = S12.gcd(S13)
     pw = G.degree() == ordg(G)
     log('gcd(S12, S13) mod P: degree %d, ord_g %d: %s' % (G.degree(), ordg(G), 'a power of g' if pw else 'NOT a power of g'))

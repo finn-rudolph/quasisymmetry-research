@@ -1,0 +1,3 @@
+certificate cert_nat.json: D 10102 terms, 647576 cofactor coefficients in 9 rows, FAULT at 640000; script 124.7 MB
+   REMAINDER_TERMS 221
+RESULT (Singular): FAILED

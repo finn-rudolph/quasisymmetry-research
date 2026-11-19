@@ -1,4 +1,4 @@
-Last updated 2026-11-19 15:03 by M57 (Claude Opus 5.5)
+Last updated 2026-11-19 15:12 by M57 (Claude Opus 5.5)
 
 # M57 NOTES: (AX)(ii-a) second target (chart B) exact over Q for all (h0, g0), g0 != 0, stage 10
 
@@ -62,3 +62,7 @@ generator: rows and guard identical.
   and (-7, 11) mod 2147483587: ideals equal at stage <= 9 and <= 10, e50 alone gives ni2 = 0 at the point, fault caught
   (0.8 s each). The first attempt without nr2 = 0 ran > 8 min in Singular (killed).
 - 15:01 degasc_rev batch running; K64 D9 running.
+- 15:11 K64: D9 (stage-9 chart-B plane, order degasc, square 492, `--Donly`) mod 2147483587: h-deg 466, g-deg 349,
+  41,598 terms, spare lines zero (675 s). Eliminant E on g0 = 6 (`control/elim_line.py`, Singular) running; then
+  `control/k64_check.py work/bp9/bp_2147483587.npz work/elim9_g6.npz work/bp_degasc/bp_2147483587.npz ...`.
+  verify_sing.py degasc running (script 39.7 MB).
