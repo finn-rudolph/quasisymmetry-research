@@ -158,6 +158,11 @@ class Exporter:
         gim = self.sadd((2 * c24, gg[:N3 + 1]), (-6 * c24, self.smul(k, h, N3)), (c24, dh))
         c1c1 = self.cmul(c1, c1, N3)
         c3 = self.cmul(self.cmul((gre, gim), c1c1, N3), self.cinv1((c1[0], [-x for x in c1[1]]), N3), N3)
+        import os
+        fault = os.environ.get('M50_FAULT', '')
+        if fault.startswith('c3_'):                     # negative control: double Re c_3 at X^n
+            nf = int(fault[3:])
+            c3[0][nf] = c3[0][nf] * 2
         self.ld = dict(k=k, h=h, a=a, g=gg, s=s, c1=c1, c3=c3)
         return c1, c3
 
@@ -399,6 +404,56 @@ def eliminate_cjets(E, raw, verbose=True):
             print('stage %d: %d rows, solved %s, %d conditions, terms %s' % (
                 w, len(raw[w]), top, len(conds[w]), [len(f) for lab, f in conds[w]]), flush=True)
     return conds, log
+
+
+CORE10_ORDER = [(9, v) for v in ('a6v ni6 nr6 a5v ni5 nr5 a4v ni4 nr4 s4v a3v ni3 s3v a2v').split()] + \
+               [(10, v) for v in ('a7v ni7 nr7 s5v').split()]
+
+
+def tri_elim(E, rows, order=CORE10_ORDER, verbose=False):
+    """Triangular elimination at a point (field coefficients).  rows: list of (stage, label, poly).
+    For (pass, v) in order: among the rows of stage <= pass that are linear in v with a non-zero CONSTANT coefficient,
+    take the one with fewest terms; v = expr; substitute (compose) into all other rows.
+    Returns (subs: {v: expr}, remaining rows, log [(v, label, stage, coefficient)])."""
+    rows = [(st, lab, f) for st, lab, f in rows if not f.is_zero()]
+    subs, log = {}, []
+    for ps, v in order:
+        iv = E.ix[v]
+        best = None
+        for k, (st, lab, f) in enumerate(rows):
+            if st > ps or f.degrees()[iv] != 1:
+                continue
+            cf = f.derivative(iv)
+            if not cf.is_constant():
+                continue
+            if best is None or len(f) < len(rows[best][2]):
+                best = k
+        if best is None:
+            raise AssertionError('no constant pivot for %s' % v)
+        st0, lab0, f = rows[best]
+        cf = f.derivative(iv)
+        c = cf.leading_coefficient()
+        inv = E.ctx.constant(c ** -1) if not E.p else E.ctx.constant(pow(int(c), -1, E.p))
+        expr = (E.gen[v] * cf - f) * inv
+        imgs = list(E.ctx.gens()); imgs[iv] = expr
+        new = []
+        for k, (st, lab, f2) in enumerate(rows):
+            if k == best:
+                continue
+            if f2.degrees()[iv] > 0:
+                f2 = f2.compose(*imgs)
+                st = max(st, st0)
+            if not f2.is_zero():
+                new.append((st, lab, f2))
+        rows = new
+        for u in subs:
+            if subs[u].degrees()[iv] > 0:
+                subs[u] = subs[u].compose(*imgs)
+        subs[v] = expr
+        log.append((v, lab0, st0, str(c)))
+        if verbose:
+            print('  eliminated %s by %s (stage %d), %d rows' % (v, lab0, st0, len(rows)), flush=True)
+    return subs, rows, log
 
 
 if __name__ == '__main__':

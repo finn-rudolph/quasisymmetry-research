@@ -1,0 +1,52 @@
+--- swarm/M46/m46lib.py	2026-11-19 06:03:48.078553809 -0500
++++ swarm/M46/m46lib.py	2026-11-19 06:03:48.113600891 -0500
+@@ -2,7 +2,7 @@
+ text for Singular.  Polynomials are dicts {e: {a: int}} with e = exponents of x = (s1v, s2v, nr2, nr3, ni2) and
+ a = exponents of p = (h0, g0, s0); coefficients are Python ints (the core is primitive over Z; checked on load).
+ The 19 polynomials are numbered 0..18 in the order of the 'stage10' list of the cluster file (0..4 = stage-9 core)."""
+-import os, json, gzip, pickle
++import os, json, gzip, pickle, hashlib
+ from fractions import Fraction
+ from math import gcd
+ 
+@@ -17,11 +17,30 @@
+ P0 = (Fraction(1), Fraction(-2), Fraction(3, 2))
+ 
+ 
++CORE_SHA256 = '6760dd27f98399b3f26b4f9214f85a58dd462213735fbdfc1db3661bd7461063'   # coresym_L10.json.gz (cluster CORE10)
++
++
++def _sha256(path):
++    h = hashlib.sha256()
++    with open(path, 'rb') as f:
++        for chunk in iter(lambda: f.read(1 << 20), b''):
++            h.update(chunk)
++    return h.hexdigest()
++
++
+ def load_core(stage='stage10'):
+-    """-> list of dicts {e5: {a3: int}} (19 polynomials for stage10, 5 for stage9)"""
++    """-> list of dicts {e5: {a3: int}} (19 polynomials for stage10, 5 for stage9).
++    The cache records the sha256 of the cluster file it was built from; a cache without it or with another hash is
++    rebuilt, and the cluster file itself must have the pinned hash CORE_SHA256."""
++    src = _sha256(CORE)
++    if src != CORE_SHA256:
++        raise RuntimeError('CORE10 file %s has sha256 %s, expected %s' % (CORE, src, CORE_SHA256))
++    d = None
+     if os.path.exists(CACHE):
+         d = pickle.load(open(CACHE, 'rb'))
+-    else:
++        if not isinstance(d, dict) or d.get('_src_sha256') != src:
++            d = None                                       # stale or unversioned cache: rebuild
++    if d is None:
+         raw = json.load(gzip.open(CORE, 'rt'))
+         names = raw['names']
+         ix = [names.index(n) for n in X]
+@@ -40,6 +59,7 @@
+                 out.append(q)
+             d[st] = out
+         del raw
++        d['_src_sha256'] = src
+         os.makedirs(RUNS, exist_ok=True)
+         pickle.dump(d, open(CACHE, 'wb'), protocol=4)
+     return d[stage]

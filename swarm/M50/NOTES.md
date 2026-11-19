@@ -1,8 +1,8 @@
-Last updated 2026-11-19 06:03 by M50 (Claude Opus 5.5)
+Last updated 2026-11-19 06:12 by M50 (Claude Opus 5.5)
 
 # M50 notes: second engine for hypothesis (c) (CORE10)
 
-Status: started 05:35. Step 1 done (e50.py); step 2 (comparison with qexp at points) next.
+Status: started 05:35. Steps 1, 2, 4 done; step 3 (line p0 + t(2,3,5)) running: e50line.py -> elim_line.py -> cmp_core.py.
 
 ## Done
 - `e50.py` (independent exporter, own c-jet elimination with constant pivots at a point): stage <= 10 at p0 mod
@@ -26,3 +26,15 @@ Status: started 05:35. Step 1 done (e50.py); step 2 (comparison with qexp at poi
 3. Line p0 + t(2,3,5): Singular elimination in CORE10's order from e50's conditions; pivots factor-checked; core compared
    with CORE10 restricted to the line.
 4. Hash-check patch proposal for `swarm/M46/m46lib.py` `load_core`.
+- Step 2 (`cmp2.py`, batch `step2_all.sh`, output `runs/step2.txt`): e50 vs qexp's symbolic export (i3_L10.json)
+  specialised, mod P = 2147483629, at p0 and (7/3, 11/5, -13/6), (-17/9, 23/7, 5/12), (29/8, -31/10, 19/13); the second
+  point also mod 2147483587. AGREE at all five: I_9(e50) = I_9(qexp) (each side's rows of stage <= 9 reduce to 0 modulo
+  the other's, after the triangular elimination of the 14 stage-9 unknowns + Singular std of the 5-variable core;
+  reduced bases of the two cores identical), and the stage-10 rows span the same space modulo I_9 (rank 9 = 9 = joint).
+  Negative controls (Re c_3 doubled at X^7, X^4): both DISAGREE (X^7: a8v, nr8, nr9, ni8 no longer cancel; X^4: rows of
+  stage <= 9 not in the other ideal, stage-10 ranks 9/18/25). Evidence: CLAIM (mod p, sample points).
+  Note: std of the intermediate ideals I_7, I_8 (positive-dimensional, 11-15 variables) does not finish in Singular in
+  minutes (`runs/diag.out`); hence the triangular route.
+- Step 4: patch proposal `m46lib_hash.patch` (pins sha256 6760dd27...1063 of coresym_L10.json.gz and tags the cache
+  with it; stale or untagged cache rebuilt). Tested on a scratch copy: builds in 8 s, cache hit, stale tag rebuilt,
+  content identical to M46's present cache (sha256 f1b3a245...).

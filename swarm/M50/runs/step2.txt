@@ -1,0 +1,88 @@
+2026-11-19 06:01:18
+point 1,-2,3/2 P 2147483629; e50 line check True; rows e50 [1, 2, 8, 8, 18, 18] qexp [1, 2, 8, 8, 18, 18]
+pass 9 pivots (qexp rows): a6v<-D[0,0,5] ni6<-D[2,0,3] nr6<-T[0,0,5] a5v<-D[0,2,3] ni5<-T[2,1,2] nr5<-T[1,0,3] a4v<-D[0,0,3] ni4<-T[3,1,0] nr4<-T[0,0,3] s4v<-D[3,0,1] a3v<-D[1,3,0] ni3<-T[2,1,0] s3v<-D[2,0,1] a2v<-D[0,0,1]
+pass 9 pivots (e50 rows):  a6v<-D[0,0,5] ni6<-D[2,0,3] nr6<-T[0,0,5] a5v<-D[0,2,3] ni5<-T[2,1,2] nr5<-T[1,0,3] a4v<-D[0,0,3] ni4<-T[3,1,0] nr4<-T[0,0,3] s4v<-D[3,0,1] a3v<-D[1,3,0] ni3<-T[2,1,0] s3v<-D[2,0,1] a2v<-D[0,0,1]
+C9 sizes: qexp 7 polys [64, 135, 43, 94, 64, 135, 190], e50 7 polys [64, 135, 43, 94, 64, 135, 190]
+Singular 18.7s
+   STDQ 294 vdim -1 t 8
+   STDM 294 vdim -1 t 18
+   SAMEGB 1
+   M9inQ 1
+   Q9inM 1
+   END t 19
+stage 10 modulo I_9: rank NF(qexp) 9, rank NF(e50) 9, joint 9 -> EQUAL
+RESULT AGREE (point 1,-2,3/2, P 2147483629) total 26.6s
+point 7/3,11/5,-13/6 P 2147483629; e50 line check True; rows e50 [1, 2, 8, 8, 18, 18] qexp [1, 2, 8, 8, 18, 18]
+pass 9 pivots (qexp rows): a6v<-D[0,0,5] ni6<-D[2,0,3] nr6<-T[0,0,5] a5v<-D[0,2,3] ni5<-T[2,1,2] nr5<-T[1,0,3] a4v<-D[0,0,3] ni4<-T[3,1,0] nr4<-T[0,0,3] s4v<-D[3,0,1] a3v<-D[1,0,1] ni3<-T[2,1,0] s3v<-D[2,0,1] a2v<-D[0,0,1]
+pass 9 pivots (e50 rows):  a6v<-D[0,0,5] ni6<-D[2,0,3] nr6<-T[0,0,5] a5v<-D[0,2,3] ni5<-T[2,1,2] nr5<-T[1,0,3] a4v<-D[0,0,3] ni4<-T[3,1,0] nr4<-T[0,0,3] s4v<-D[3,0,1] a3v<-D[1,0,1] ni3<-T[2,1,0] s3v<-D[2,0,1] a2v<-D[0,0,1]
+C9 sizes: qexp 7 polys [64, 135, 43, 94, 64, 135, 190], e50 7 polys [64, 135, 43, 94, 64, 135, 190]
+Singular 20.3s
+   STDQ 294 vdim -1 t 10
+   STDM 294 vdim -1 t 20
+   SAMEGB 1
+   M9inQ 1
+   Q9inM 1
+   END t 20
+stage 10 modulo I_9: rank NF(qexp) 9, rank NF(e50) 9, joint 9 -> EQUAL
+RESULT AGREE (point 7/3,11/5,-13/6, P 2147483629) total 28.4s
+point -17/9,23/7,5/12 P 2147483629; e50 line check True; rows e50 [1, 2, 8, 8, 18, 18] qexp [1, 2, 8, 8, 18, 18]
+pass 9 pivots (qexp rows): a6v<-D[0,0,5] ni6<-D[2,0,3] nr6<-T[0,0,5] a5v<-D[0,2,3] ni5<-T[2,1,2] nr5<-T[1,0,3] a4v<-D[0,0,3] ni4<-T[3,1,0] nr4<-T[0,0,3] s4v<-D[3,0,1] a3v<-D[1,0,1] ni3<-T[2,1,0] s3v<-D[2,0,1] a2v<-D[0,0,1]
+pass 9 pivots (e50 rows):  a6v<-D[0,0,5] ni6<-D[2,0,3] nr6<-T[0,0,5] a5v<-D[0,2,3] ni5<-T[2,1,2] nr5<-T[1,0,3] a4v<-D[0,0,3] ni4<-T[3,1,0] nr4<-T[0,0,3] s4v<-D[3,0,1] a3v<-D[1,0,1] ni3<-T[2,1,0] s3v<-D[2,0,1] a2v<-D[0,0,1]
+C9 sizes: qexp 7 polys [64, 135, 43, 94, 64, 135, 190], e50 7 polys [64, 135, 43, 94, 64, 135, 190]
+Singular 20.3s
+   STDQ 294 vdim -1 t 10
+   STDM 294 vdim -1 t 20
+   SAMEGB 1
+   M9inQ 1
+   Q9inM 1
+   END t 20
+stage 10 modulo I_9: rank NF(qexp) 9, rank NF(e50) 9, joint 9 -> EQUAL
+RESULT AGREE (point -17/9,23/7,5/12, P 2147483629) total 27.4s
+point 29/8,-31/10,19/13 P 2147483629; e50 line check True; rows e50 [1, 2, 8, 8, 18, 18] qexp [1, 2, 8, 8, 18, 18]
+pass 9 pivots (qexp rows): a6v<-D[0,0,5] ni6<-D[2,0,3] nr6<-T[0,0,5] a5v<-D[0,2,3] ni5<-T[2,1,2] nr5<-T[1,0,3] a4v<-D[0,0,3] ni4<-T[3,1,0] nr4<-T[0,0,3] s4v<-D[3,0,1] a3v<-D[1,0,1] ni3<-T[2,1,0] s3v<-D[2,0,1] a2v<-D[0,0,1]
+pass 9 pivots (e50 rows):  a6v<-D[0,0,5] ni6<-D[2,0,3] nr6<-T[0,0,5] a5v<-D[0,2,3] ni5<-T[2,1,2] nr5<-T[1,0,3] a4v<-D[0,0,3] ni4<-T[3,1,0] nr4<-T[0,0,3] s4v<-D[3,0,1] a3v<-D[1,0,1] ni3<-T[2,1,0] s3v<-D[2,0,1] a2v<-D[0,0,1]
+C9 sizes: qexp 7 polys [64, 135, 43, 94, 64, 135, 190], e50 7 polys [64, 135, 43, 94, 64, 135, 190]
+Singular 18.2s
+   STDQ 294 vdim -1 t 9
+   STDM 294 vdim -1 t 18
+   SAMEGB 1
+   M9inQ 1
+   Q9inM 1
+   END t 18
+stage 10 modulo I_9: rank NF(qexp) 9, rank NF(e50) 9, joint 9 -> EQUAL
+RESULT AGREE (point 29/8,-31/10,19/13, P 2147483629) total 25.6s
+point 7/3,11/5,-13/6 P 2147483587; e50 line check True; rows e50 [1, 2, 8, 8, 18, 18] qexp [1, 2, 8, 8, 18, 18]
+pass 9 pivots (qexp rows): a6v<-D[0,0,5] ni6<-D[2,0,3] nr6<-T[0,0,5] a5v<-D[0,2,3] ni5<-T[2,1,2] nr5<-T[1,0,3] a4v<-D[0,0,3] ni4<-T[3,1,0] nr4<-T[0,0,3] s4v<-D[3,0,1] a3v<-D[1,0,1] ni3<-T[2,1,0] s3v<-D[2,0,1] a2v<-D[0,0,1]
+pass 9 pivots (e50 rows):  a6v<-D[0,0,5] ni6<-D[2,0,3] nr6<-T[0,0,5] a5v<-D[0,2,3] ni5<-T[2,1,2] nr5<-T[1,0,3] a4v<-D[0,0,3] ni4<-T[3,1,0] nr4<-T[0,0,3] s4v<-D[3,0,1] a3v<-D[1,0,1] ni3<-T[2,1,0] s3v<-D[2,0,1] a2v<-D[0,0,1]
+C9 sizes: qexp 7 polys [64, 135, 43, 94, 64, 135, 190], e50 7 polys [64, 135, 43, 94, 64, 135, 190]
+Singular 17.8s
+   STDQ 294 vdim -1 t 9
+   STDM 294 vdim -1 t 18
+   SAMEGB 1
+   M9inQ 1
+   Q9inM 1
+   END t 18
+stage 10 modulo I_9: rank NF(qexp) 9, rank NF(e50) 9, joint 9 -> EQUAL
+RESULT AGREE (point 7/3,11/5,-13/6, P 2147483587) total 25.1s
+NEGATIVE CONTROL M50_FAULT=c3_7 (Re c_3 doubled at X^7)
+point 7/3,11/5,-13/6 P 2147483629; e50 line check False; rows e50 [1, 2, 8, 8, 18, 18] qexp [1, 2, 8, 8, 18, 18]
+pass 9 pivots (qexp rows): a6v<-D[0,0,5] ni6<-D[2,0,3] nr6<-T[0,0,5] a5v<-D[0,2,3] ni5<-T[2,1,2] nr5<-T[1,0,3] a4v<-D[0,0,3] ni4<-T[3,1,0] nr4<-T[0,0,3] s4v<-D[3,0,1] a3v<-D[1,0,1] ni3<-T[2,1,0] s3v<-D[2,0,1] a2v<-D[0,0,1]
+pass 9 pivots (e50 rows):  a6v<-D[0,0,5] ni6<-D[2,0,3] nr6<-T[0,0,5] a5v<-D[0,2,3] ni5<-T[2,1,2] nr5<-T[1,0,3] a4v<-D[0,0,3] ni4<-T[3,1,0] nr4<-T[0,0,3] s4v<-D[3,0,1] a3v<-D[1,0,1] ni3<-T[2,1,0] s3v<-D[2,0,1] a2v<-D[0,0,1]
+C9 sizes: qexp 7 polys [64, 135, 43, 94, 64, 135, 190], e50 7 polys [64, 135, 43, 94, 64, 135, 190]
+unexpected unknowns after sigma_Q (higher jets did not cancel): a8v nr8 nr9 ni8
+RESULT DISAGREE (point 7/3,11/5,-13/6, P 2147483629)
+NEGATIVE CONTROL M50_FAULT=c3_4 (Re c_3 doubled at X^4)
+point 7/3,11/5,-13/6 P 2147483629; e50 line check False; rows e50 [1, 2, 8, 8, 18, 18] qexp [1, 2, 8, 8, 18, 18]
+pass 9 pivots (qexp rows): a6v<-D[0,0,5] ni6<-D[2,0,3] nr6<-T[0,0,5] a5v<-D[0,2,3] ni5<-T[2,1,2] nr5<-T[1,0,3] a4v<-D[0,0,3] ni4<-T[3,1,0] nr4<-T[0,0,3] s4v<-D[3,0,1] a3v<-D[1,0,1] ni3<-T[2,1,0] s3v<-D[2,0,1] a2v<-D[0,0,1]
+pass 9 pivots (e50 rows):  a6v<-D[0,0,5] ni6<-D[2,0,3] nr6<-D[0,0,3] a5v<-D[0,2,3] ni5<-T[2,1,2] nr5<-T[1,0,3] a4v<-D[2,0,1] ni4<-T[3,1,0] nr4<-T[0,0,3] s4v<-D[3,0,1] a3v<-D[1,0,1] ni3<-T[2,1,0] s3v<-T[0,0,5] a2v<-D[0,0,1]
+C9 sizes: qexp 7 polys [64, 135, 43, 94, 64, 135, 190], e50 7 polys [64, 135, 43, 94, 64, 135, 190]
+Singular 19.2s
+   STDQ 294 vdim -1 t 9
+   STDM 294 vdim -1 t 18
+   SAMEGB 1
+   M9inQ 0
+   Q9inM 0
+   END t 19
+stage 10 modulo I_9: rank NF(qexp) 9, rank NF(e50) 18, joint 25 -> DIFFERENT
+RESULT DISAGREE (point 7/3,11/5,-13/6, P 2147483629) total 26.3s
+2026-11-19 06:04:06

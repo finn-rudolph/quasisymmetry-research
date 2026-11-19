@@ -1,0 +1,11 @@
+ring R = 0, (x,y,t), dp; short=0;
+poly f = (1+2t)^2*(x^2*y + 3*t*x - 1) ;
+poly q = 1+2t;
+list L = division(f, q); L[1][1,1]; L[2][1];
+poly g = f / q; g;
+matrix C = coeffs(x^2*y*t + 3*x + 5*y, x); C;
+intvec wx = 1,0,0; deg(x^2*y*t + 3*x, wx);
+number n = 7; poly z = 0; deg(z, wx);
+list F = factorize(6*(1+2t)^2*(-2+3t)); F;
+ideal vv = variables(x^2+t); vv;
+quit;
