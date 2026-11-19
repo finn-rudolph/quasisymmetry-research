@@ -17,7 +17,8 @@ from qslib import msolve
 
 K = int(sys.argv[1]); prime = int(sys.argv[2]); timeout = int(sys.argv[3]); mode = sys.argv[4]
 fix = {}
-if len(sys.argv) > 5:
+guard_spec = sys.argv[6] if len(sys.argv) > 6 else ''
+if len(sys.argv) > 5 and sys.argv[5] not in ('', '-'):
     for it in sys.argv[5].split(','):
         nm, val = it.split(':')
         fix[nm] = Fraction(val)
@@ -65,7 +66,14 @@ print(f'mode {mode}, fixed {dict((k_, str(v)) for k_, v in point.items())}: {len
 tag = f'{mode}_K{K}_p{prime}' + ('_' + '_'.join(f'{k_}{v.numerator}o{v.denominator}' for k_, v in fix.items()) if fix else '')
 os.makedirs('swarm/M44/corner/runs', exist_ok=True)
 path = f'swarm/M44/corner/runs/o5_{tag}.ms'
-info = msolve.write_input(path, En, prime)
+guards = []
+if guard_spec:
+    gv = dict(zip(keep, ctx2.gens()))
+    for gs_ in guard_spec.split(','):
+        guards.append(eval(gs_, {}, gv))
+    tag += '_guard_' + guard_spec.replace('*', '').replace('-', 'm').replace(',', '_')
+    path = f'swarm/M44/corner/runs/o5_{tag}.ms'
+info = msolve.write_input(path, En, prime, guards=guards)
 print('written', path, 'variables', info.variables, 'polys', info.n_polys, 'sha', info.sha256[:12], flush=True)
 run = msolve.run_msolve(info.path, timeout=timeout, mode='g2', threads=4)
 ans = run.answer
