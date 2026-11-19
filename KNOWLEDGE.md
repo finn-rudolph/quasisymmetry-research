@@ -1,4 +1,4 @@
-Last updated 2026-11-19 05:32 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-19 06:44 by the orchestrator (Claude Opus 5.5)
 
 # Knowledge base: lessons across all rounds
 
@@ -355,6 +355,9 @@ K1-K37: added 2026-11-18, extracted from rounds 1-7 by three agents and merged b
   cores under 3 GiB aborts (4 of 4 runs in M39) unless malloc arenas are capped (`MALLOC_ARENA_MAX=2`;
   `qslib.acceptance` caps them itself); Singular reads `x^2/3` as `x^(2/3)`.
 - Evidence: observed. Source: referee M32, M34; M27 `result.md` Sec. 4; M28, M35, M38 `NOTES.md`; M26 `result.md`
+- Update (M50 referee, 19 Nov): Singular `continue` inside `for` skips the increment (endless loop); output redirected to a
+  file is block-buffered (log with `write(":a file", ...)`); `division` by a non-monomial polynomial is quadratic in
+  the dividend; `patch` is not installed on the workstation: use `git apply`.
 
 ### K38. A cheap second engine: Cartesian residuals of a normal-form engine
 - Lesson: An engine that solves for normal Taylor coefficients in gauge-covariant variables can be checked at any level
@@ -521,6 +524,18 @@ K1-K37: added 2026-11-18, extracted from rounds 1-7 by three agents and merged b
 - Evidence: exact (two verifiers, fault-injected). Source: `swarm/M49/verify_exact.py`, `cluster/README.md`,
   `REVIEW.md`; added 2026-11-19 by the referee of M49
 
+### K58. Eliminations with parameter-monomial pivots: Singular over the parameter field
+- Lesson: When every pivot is a constant times a parameter monomial, run the elimination in Singular with the
+  parameters as the coefficient field, `ring (0,h0,g0,s0)`.
+  - Substitute v = -rest/c exactly, then cleardenom after each step.
+  - Log every non-monomial content that cleardenom removes; it removes such content silently, and each one is a guard.
+  - Do not divide by non-monomial guards with t as a ring variable: that was far too slow.
+- Scope: the full symbolic stage-10 core of (AX)(i) (55 c-jet-free rows, 18 pivots) took 113 s and 0.13 GB this way.
+  The same core took 186 s and 1.8 GB with flint over Q[h0,g0,s0] on the cluster (CORE10), and more than 3 GB locally
+  (K42). Not tried with non-monomial pivots.
+- Evidence: exact (referee rerun, byte-identical core). Source: `swarm/M50/elim_line.py`, `REVIEW.md`; added
+  2026-11-19 by the referee of M50
+
 ## C. Process
 
 ### K32. Check scope and interpretation as hard as proofs
@@ -577,4 +592,8 @@ K1-K37: added 2026-11-18, extracted from rounds 1-7 by three agents and merged b
 - Scope: hypothesis (c) of (AX)(i) (CORE10); M49's two-line comparison.
 - Evidence: process record. Source: `swarm/M49/ccheck.py`, `core_line.py`, `REVIEW.md`; added 2026-11-19 by the
   referee of M49
+- Update (M50, 19 Nov): done for CORE10 by M50 in about 1 h (a K38 exporter, its own c-jet elimination, then K58).
+  Cores of independent eliminations are not proportional (2 of 19 here): compare them at the ideal level at random
+  points mod p (std of the stage-9 parts; at stage 10 the span of the stage-10 polynomials modulo the stage-9 ideal).
+  Equal vdim is no test: a one-coefficient fault kept vdim 536.
 
