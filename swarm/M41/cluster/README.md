@@ -1,4 +1,4 @@
-Last updated 2026-11-18 22:20 by M41 (Claude Opus 5.5)
+Last updated 2026-11-18 23:05 by M41 (Claude Opus 5.5)
 
 # M41 cluster requests: census of the exceptional set of (AX)(ii-a) and (i) over F_p
 
@@ -85,3 +85,30 @@ CEN2 remainder in fewer, longer tasks (preferred after the 256-job cap; one task
     done
 
 That is 12 tasks (h0 = 0: about 8 h each at 10 s per point; the other lines about 2-3 h each).
+
+## CEN3: (ii-a) on the guard line h0 = 0 over F_p-bar: stage-9 exceptional set, then stage 10 (two primes)
+
+On h0 = 0 the stage-9 non-symmetric cover of (ii-a) is empty at generic g0, and non-empty at finitely many g0 (mod 101
+the census found exactly g0 = +-25, +-30, one jet each; all four are unit at stage 10). Plan: (1) the stage-9 eliminant
+in g0 (targets nr2 and ni2), (2) stage 10 with that eliminant appended as an equation: `[1]` means NO stage-10
+non-symmetric jet anywhere on h0 = 0 (g0 != 0) over F_p-bar (every stage-10 jet restricts to a stage-9 jet). Locally
+step (1) does not fit in 3 GB (msolve -e: SIGSEGV at 2.8 GB after 434 s; -P 1: SIGSEGV at 2.8 GB after 458 s; mod 101).
+This would decide the line AXP2h left open (7.8 h per target without answer), modulo p.
+
+    OUT=~/orcd/scratch/orch/out/M41/cen3; mkdir -p $OUT; python swarm/M41/mkexport.py iia $OUT/iia.json
+    for P in 65521 32003; do for T in nr2 ni2; do
+      python swarm/M41/line_elim.py --part iia --p $P --L 9 --line h0=0,g0=t --pre 1 --target $T --rur 1 \
+          --export $OUT/iia.json --threads 8 --timeout 40000 --work $TMPDIR --json $OUT/h0e9_${T}_p$P.json
+      python swarm/M41/line_elim.py --part iia --p $P --L 10 --line h0=0,g0=t --pre 1 --target $T --unit 1 \
+          --append $OUT/h0e9_${T}_p$P.json --export $OUT/iia.json --threads 8 --timeout 40000 --work $TMPDIR \
+          --json $OUT/h0e10_${T}_p$P.json
+      python swarm/M41/axis_line_test.py --part iia --p $P --L 10 --fixed h0=0 --sym g0 --target $T \
+          --append $OUT/h0e9_${T}_p$P.json --work $TMPDIR --timeout 40000 >> $OUT/h0e10_axis_${T}_p$P.json
+    done; done
+
+One job per (P, T) (four jobs), 8 cores, 64G, 12 h, `mit_preemptable` (restart from scratch is harmless; each step
+appends one JSON line). Expected: step 1 a record with `"status": "eliminant (RUR, t separating)"`, its degree and F_p
+roots (the census mod 101 suggests a few dozen exceptional g0 over the closure); steps 2 and 3 `"status": "unit"`.
+Meaning: unit at both primes = E_10(ii-a) does not meet h0 = 0 (CLAIM mod two primes; second engine in step 3).
+NOT unit: the remaining g0 (factor of the eliminant) are exceptional at stage 10 too: I locate them and test stage 11.
+"RUR: t does not separate": please send the record; I switch to msolve -e (needs more memory: 128G).
