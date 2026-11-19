@@ -1,4 +1,4 @@
-Last updated 2026-11-19 04:16 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-19 05:32 by the orchestrator (Claude Opus 5.5)
 
 # Knowledge base: lessons across all rounds
 
@@ -479,7 +479,8 @@ K1-K37: added 2026-11-18, extracted from rounds 1-7 by three agents and merged b
   - L(p0) is cheap: exact rank A, truncated Macaulay dual spaces mod p (rigorous upper bounds, seconds) and Macaulay's
     bound. Local standard bases (Singular `std`, ordering ds) took more than 10 min even mod 32003.
   - The real cost is a LOWER bound of L at generic p, i.e. polynomial identities in p; sampling gives only evidence.
-- Scope: (AX)(i) stage 10 over p0 = (1,-2,3/2): z5 (L = 0), z_axis, z6, C1 n C5 (L = 1) cleared. O* (L = 17) is open.
+- Scope: (AX)(i) stage 10 over p0 = (1,-2,3/2): z5 (L = 0), z_axis, z6, C1 n C5 (L = 1) cleared. O* cleared (M49): L(O*(p0)) = 17 over Q, and an exact certificate
+  dim D_7(I(p)) >= 38 over Q(h0, g0, s0) gives L >= 17 near p0. All of infinity over p0 is cleared, given (c).
   Positive control: L(z5) jumps 0 -> 2 on h0 = s0, where the stage-9 core escapes.
 - Evidence: proved (M46 Lemma E, Theorem 1, ACCEPTED). Source: `swarm/M46/theorem.md` Sec. 2, 5, `REVIEW.md`; added
   2026-11-19 by the referee of M46
@@ -503,6 +504,22 @@ K1-K37: added 2026-11-18, extracted from rounds 1-7 by three agents and merged b
 - Scope: M31's exports (ii-a), (i), (ii-b) at stages 9-10; the u-chart did not make the h0 = 0 eliminant fit in 3 GB.
 - Evidence: exact (supports; referee's evaluation check). Source: M41 `sign_symmetry.py`, `even_line.py`; added
   2026-11-19 by the referee of M41
+
+### K56. A generic lower bound of a local length: a rational dual basis, verified as identities
+- Lesson: To show dim O/(I(p) + m^{e+1}) >= N for generic parameters p:
+  - Interpolate a kernel basis of the truncated Macaulay matrix as rational functions of p. Measure its degree first
+    on two lines by Cauchy interpolation.
+  - The degree depends strongly on the column order of the row reduction (here 16 for negative lex against 29-38 for
+    degree orders).
+  - Then verify (n) normalisation, (b) Lam(Phi_j) = 0 and (a) closedness under the variables as polynomial
+    identities, in the UNREDUCED local variables. That keeps the pivot-series denominators out.
+  - The check takes seconds; the interpolation is the cost (24 one-core tasks of 4 min).
+  - For a second verifier, test Lam(x^beta Phi_j) = 0 directly; it needs no closedness.
+  - Put faults at non-free monomials: a perturbation at x_i * (free monomial) is invisible to the closedness test.
+- Scope: (AX)(i) stage 10 at O*(p), e = 7, N = 38, 3 parameters, 5 local variables; 2429 entries of degree <= 29,
+  denominators g0^a (16h0+g0)^b.
+- Evidence: exact (two verifiers, fault-injected). Source: `swarm/M49/verify_exact.py`, `cluster/README.md`,
+  `REVIEW.md`; added 2026-11-19 by the referee of M49
 
 ## C. Process
 
@@ -549,3 +566,15 @@ K1-K37: added 2026-11-18, extracted from rounds 1-7 by three agents and merged b
   every target's output, check the driver's target list against the statement, and record each generator's declared
   guards in the repository.
 - Evidence: job logs. Source: `rounds/R1-R7/JOBS.md` (X32, X34, X36, AXP2b, UP rows); M26 `result.md` A5
+
+### K57. A rerun of the same exporter is not a second engine
+- Lesson: Recomputing a symbolic elimination on a line with the same exporter and elimination code (M49 for CORE10)
+  guards only against a corrupted run. A second engine for a one-engine hypothesis needs three things:
+  - an independently written exporter (K38 Cartesian residuals, or another model with a written map);
+  - agreement of the raw ideals at sample points;
+  - an independent elimination that checks the pivots.
+  Brief for exactly that.
+- Scope: hypothesis (c) of (AX)(i) (CORE10); M49's two-line comparison.
+- Evidence: process record. Source: `swarm/M49/ccheck.py`, `core_line.py`, `REVIEW.md`; added 2026-11-19 by the
+  referee of M49
+
