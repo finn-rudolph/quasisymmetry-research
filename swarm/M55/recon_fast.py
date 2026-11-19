@@ -108,34 +108,76 @@ for a in range(dD + 1):
         L = L * q[1] // gcd(L, q[1])
 thr = M >> 64
 nfall = 0
-Y = (X[dD + 1:] * L) % M
+nviay = 0
+lastrow = Rn[-1].copy()
+del Rn
+# ORCH 19 Nov, second rewrite. The first loop recomputed X*L mod M for ALL entries at every new denominator (O(N)
+# big integers per new denominator: 4 h timeout on degasc, > 150 GB RSS on rev). Now one entry at a time:
+#   (1) y = x L mod M (symmetric); accepted as y / L when |y| < M / 2^64 (as before);
+#   (2) else y = n / d2 with |n| <= M / 2^(64+DB), 0 < d2 <= 2^DB (unique if it exists; extended Euclid stopped early,
+#       cheap): x = n / (d2 L), and L <- lcm(L, d2);
+#   (3) else the balanced ratrec of x itself (as before), and L <- lcm(L, den).
+# Every accepted r satisfies r = x mod M, so the certificate is the same whenever the reconstruction is correct; it is
+# checked against the last prime below and exactly downstream.
+DB = min(512, M.bit_length() // 4)
+NMAX = M >> (64 + DB)
+DMAX = 1 << DB
+LCAP = M.bit_length() - 64 - DB
+
+
+def ratrec_ub(r, M, Nmax, Dmax):
+    r0, r1, s0, s1 = M, r % M, 0, 1
+    while r1 > Nmax:
+        q = r0 // r1
+        r0, r1, s0, s1 = r1, r0 - q * r1, s1, s0 - q * s1
+    if s1 == 0 or abs(s1) > Dmax:
+        return None
+    if s1 < 0:
+        r1, s1 = -r1, -s1
+    return r1, s1
+
+
+def grow(L, d):
+    if L % d == 0:
+        return L
+    Ln = L * d // gcd(L, d)
+    return Ln if Ln.bit_length() <= LCAP else L
+
+
+assert gcd(L, M) == 1, 'common denominator of D not prime to the modulus'
+import resource
 for a in range(dD + 1, len(nz)):
-    y = int(Y[a - dD - 1])
+    x = int(X[a])
+    y = x * L % M
     if y > half:
         y -= M
     if abs(y) < thr:
         g = gcd(abs(y), L)
-        out[a] = (y // g, L // g)
-        continue
-    nfall += 1
-    q = cl.ratrec_int(int(X[a]), M)
-    if q is None:
-        fail += 1
-        continue
-    out[a] = q
-    if L % q[1]:
-        # ORCH 19 Nov (memory fix, after OOM at 48 and 128 GB on order rev): enlarge the common denominator only
-        # while it stays small; otherwise keep L and reconstruct further new denominators entry by entry (ratrec).
-        # Identical output whenever L stays below the cap (e.g. M53's link: L 639 bits); the certificate is
-        # verified exactly downstream in any case.
-        Lnew = L * q[1] // gcd(L, q[1])
-        if Lnew.bit_length() <= M.bit_length() // 4:
-            L = Lnew
-            Y = (X[dD + 1:] * L) % M                   # rare: a new denominator
-log('rational reconstruction: %d by the common denominator (L %d bits), %d by ratrec, %d failed' % (
-    len(nz) - (dD + 1) - nfall, L.bit_length(), nfall, fail))
+        out[a] = (y, L) if g == 1 else (y // g, L // g)
+    else:
+        q = ratrec_ub(y, M, NMAX, DMAX)
+        if q is not None:
+            nviay += 1
+            num, den = q[0], q[1] * L
+            g = gcd(abs(num), den)
+            out[a] = (num // g, den // g)
+            L = grow(L, q[1])
+        else:
+            nfall += 1
+            q = cl.ratrec_int(x, M)
+            if q is None:
+                fail += 1
+            else:
+                out[a] = q
+                L = grow(L, q[1])
+    if (a - dD) % 200000 == 0:
+        log('  %d / %d entries; %d via y-ratrec, %d via x-ratrec, %d failed; L %d bits; maxrss %.1f GB' % (
+            a - dD, len(nz) - dD - 1, nviay, nfall, fail, L.bit_length(),
+            resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1048576))
+del X
+log('rational reconstruction: %d by the common denominator, %d by y-ratrec, %d by x-ratrec (L %d bits), %d failed' %
+    (len(nz) - (dD + 1) - nfall - nviay, nviay, nfall, L.bit_length(), fail))
 # ---- check against the last prime
-lastrow = Rn[-1]
 bad_chk = 0
 hb = 0
 for a, q in enumerate(out):
