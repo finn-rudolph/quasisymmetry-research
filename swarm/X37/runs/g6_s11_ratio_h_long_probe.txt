@@ -1,0 +1,9 @@
+{"input": "g6_s11_ratio_h.ms", "timeout": 480, "seconds": 235.754, "peak_kib": 2317088, "returncode": -11, "status": "no answer", "reason": "killed by signal 11 (SIGSEGV)", "variables": [], "address_space_bytes": [3221225472, 3221225472], "last_degree": 16}
+Last solver lines:  10    2001    2915    9865 x 11259      25.63%        0 new    2001 zero        11.89 | 43.51        
+ 10     695     914   13560 x 16260      17.53%        0 new     695 zero         9.16 | 31.56        
+ 11     138     219   25109 x 28366       9.44%        0 new     138 zero         6.31 | 15.93        
+ 12      15      81   42122 x 45502       5.74%        0 new      15 zero         5.96 | 8.02         
+ 13      13      66   66695 x 70077       3.62%        0 new      13 zero         9.27 | 12.12        
+ 14      10      53  102009 x 105394      2.34%        0 new      10 zero        14.24 | 17.40        
+ 15       7      43  148964 x 152352      1.57%        0 new       7 zero        20.15 | 23.48        
+ 16       3      36

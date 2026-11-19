@@ -1,0 +1,19 @@
+Discarded ['D[3,0,3]'] raw rows left 21
+retained T[3,1,0] terms 202 seconds 0.23
+retained T[2,3,0] terms 166 seconds 0.23
+retained D[2,2,1] terms 1277 seconds 0.23
+retained T[4,1,0] terms 928 seconds 0.23
+retained T[0,0,5] terms 1700 seconds 0.23
+retained D[1,5,0] terms 250 seconds 0.23
+retained D[1,4,1] terms 746 seconds 0.23
+retained T[3,3,0] terms 1112 seconds 0.24
+retained D[3,3,0] terms 1767 seconds 0.24
+retained D[1,2,3] terms 4627 seconds 0.26
+retained D[2,0,3] terms 3455 seconds 0.28
+retained D[3,1,2] terms 4526 seconds 0.31
+retained T[3,1,2] terms 6012 seconds 0.36
+retained D[3,2,1] terms 4488 seconds 0.42
+retained T[5,1,0] terms 6952 seconds 0.48
+retained D[1,1,4] terms 10043 seconds 0.61
+retained T[1,0,5] terms 10040 seconds 0.74
+Discarded rows ['D[3,0,3]'] remaining [(8, 'T[3,1,0]', 202, 10), (9, 'T[2,3,0]', 166, 9), (9, 'D[2,2,1]', 1277, 14), (9, 'T[4,1,0]', 928, 13), (9, 'T[0,0,5]', 1700, 14), (10, 'D[1,5,0]', 250, 10), (10, 'D[1,4,1]', 746, 12), (10, 'T[3,3,0]', 1112, 13), (10, 'D[3,3,0]', 1767, 14), (10, 'D[1,2,3]', 4627, 17), (10, 'D[2,0,3]', 3455, 16), (10, 'D[3,1,2]', 4526, 16), (10, 'T[3,1,2]', 6012, 17), (10, 'D[3,2,1]', 4488, 16), (10, 'T[5,1,0]', 6952, 17), (10, 'D[1,1,4]', 10043, 18), (10, 'T[1,0,5]', 10040, 18)]

@@ -1,4 +1,4 @@
-# Last updated 2026-11-18 22:46 by X37
+# Last updated 2026-11-18 22:52 by X37
 """Generate localized (AX)(ii-a) line inputs from M31's Cartesian equations."""
 import argparse
 import json
@@ -9,7 +9,7 @@ import time
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from flint import Ordering, fmpq, nmod_mpoly_ctx
+from flint import Ordering, fmpq, fmpq_mpoly_ctx, nmod_mpoly_ctx
 from qslib.msolve import write_input
 
 HERE = Path(__file__).resolve().parent
@@ -48,7 +48,9 @@ def read_rows(level, line, prime, form):
         raw = json.load(source)
     assert raw["L"]==level and max(row[0] for row in raw["conds"])==level
     names = list(raw["names"])
-    ctx = nmod_mpoly_ctx.get(names, prime, Ordering.degrevlex)
+    ctx = (nmod_mpoly_ctx.get(names,prime,Ordering.degrevlex) if prime
+           else fmpq_mpoly_ctx.get(names,Ordering.degrevlex))
+    half = pow(2,-1,prime) if prime else fmpq(1,2)
     gen = dict(zip(names, ctx.gens()))
     hval,gval = parameters(line,ctx,gen)
     images = list(ctx.gens())
@@ -62,13 +64,13 @@ def read_rows(level, line, prime, form):
             if n.startswith("s") and n.endswith("v"):
                 j = int(n[1:-1])
                 b = amp if j==1 else amp*gen[n]
-                images[i] = b-(j+1)*pow(2,-1,prime)*amp*gen[f"ni{j+1}"]
+                images[i] = b-(j+1)*half*amp*gen[f"ni{j+1}"]
     elif form != "loose":
         scale = gen["nr2"] if form.startswith("ratio") else ctx.constant(1)
         for i, n in enumerate(names):
             if n.startswith("s") and n.endswith("v"):
                 j = int(n[1:-1])
-                images[i] = scale * (gen[n] - (j + 1) * pow(2, -1, prime) * gen[f"ni{j+1}"])
+                images[i] = scale * (gen[n] - (j + 1) * half * gen[f"ni{j+1}"])
             if n.startswith("ni") or (n.startswith("nr") and n != "nr2"):
                 images[i] = scale * gen[n]
     out = []
@@ -76,9 +78,10 @@ def read_rows(level, line, prime, form):
         coefficients = {}
         for exps, value in terms.items():
             num, sep, den = value.partition("/")
-            coefficients[tuple(map(int, exps.split(",")))] = (
-                int(num) * (pow(int(den), -1, prime) if sep else 1)
-            ) % prime
+            denominator = int(den) if sep else 1
+            scalar = (int(num)*pow(denominator,-1,prime) % prime if prime
+                      else fmpq(int(num),denominator))
+            coefficients[tuple(map(int, exps.split(",")))] = scalar
         f = ctx.from_dict(coefficients).compose(*images)
         if not f.is_zero():
             out.append((stage, label, f))

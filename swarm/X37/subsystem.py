@@ -1,4 +1,4 @@
-# Last updated 2026-11-18 22:46 by X37
+# Last updated 2026-11-18 22:50 by X37
 """Test a necessary subsystem: omit equations containing the last real jet."""
 import argparse
 import json
@@ -25,16 +25,19 @@ p = d.char
 base = nmod_mpoly_ctx.get(d.variables,p,Ordering.degrevlex)
 names = [n for n in d.variables if n not in (last_jet,"tt")]
 ctx = nmod_mpoly_ctx.get(names,p,Ordering.degrevlex)
-g = dict(zip(names,ctx.gens()))
-guard = ctx.from_dict({tuple(e for i,e in enumerate(ex) if d.variables[i] in g): v
-                       for ex,v in d.polys[-1].items() if ex[d.variables.index("tt")]})
+inverse = d.variables.index("tt")
+last = d.variables.index(last_jet)
+guard_row = base.from_dict(d.polys[-1])
+assert guard_row.degrees()[inverse] == 1 and guard_row.degrees()[last] == 0
+assert guard_row.subs({inverse:0}) == base.constant(p-1)
+guard = guard_row.derivative(inverse).project_to_context(ctx)
 assert len(guard) == 1
 system = System(ctx,names,[n for n,e in zip(names,guard.degrees()) if e],p)
 dropped = []
 rows = []
 for (st,label,_,_),terms in zip(meta["rows"],d.polys[:-1],strict=True):
     f = base.from_dict(terms)
-    if f.degrees()[d.variables.index(last_jet)] > 0:
+    if f.degrees()[last] > 0:
         dropped.append(label)
     else:
         rows.append((st,label,f.project_to_context(ctx)))

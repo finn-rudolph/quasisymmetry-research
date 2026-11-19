@@ -1,0 +1,9 @@
+{"input": "g6_slim11.ms", "timeout": 180, "seconds": 180.112, "peak_kib": 630688, "returncode": -9, "status": "no answer", "reason": "timeout after 180 s (killed)", "variables": [], "address_space_bytes": [3221225472, 3221225472], "last_degree": 11}
+Last solver lines:  11      42    1500    4255 x 15476      11.36%       27 new      15 zero         0.53 | 0.79         
+ 11      98    1646    4157 x 15151      11.10%       57 new      41 zero         0.65 | 1.17         
+ 11     225    1930    4632 x 15581      11.83%      112 new     113 zero         1.18 | 2.73         
+ 11     404    2410    5247 x 16121      12.40%      192 new     213 zero         2.08 | 5.58         
+ 10       7    3136     804 x 6074       22.98%        6 new       1 zero         0.08 | 0.08         
+ 10      14    3171     840 x 6097       22.20%       11 new       3 zero         0.09 | 0.10         
+ 11     694    3228    5705 x 16048      13.26%      303 new     393 zero         3.40 | 10.05        
+ 11     995    4086    6553 x 16871      13.74%
