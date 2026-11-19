@@ -1,4 +1,4 @@
-Last updated 2026-11-19 04:58 by M48 (Claude Opus 5.5, continuing after the Fable agent hit a usage limit)
+Last updated 2026-11-19 05:06 by M48 (Claude Opus 5.5, continuing after the Fable agent hit a usage limit)
 
 # M48 NOTES: (AX0)(i) at stage 10 for all (h, s, g_1)
 
@@ -80,6 +80,15 @@ then the one symbolic cluster job / census fallback, result.md.
   `runs/l10s1_AN_d20_m300.ms.log`: degree up to 20, then collapse 9, 8, 7, 6, 4). With chart B this decides the line
   s = 1 at stage 10 mod 65521: no jet with s = 1, h != 0, g1 != 0 over the closure of F_65521. CLAIM (one prime).
 - hunt, stage 10: lines s = 1, 2, 3 at p = 101, 103, 107 (9 lines, 927 slices): no F_p-rational exceptional h.
+
+- 05:00 Singular std on chart AN of the line s = 1 (degree <= 20 subset, one thread): NO ANSWER in 1200 s
+  (`runs/l10s1_AN_d20_sing.txt`). The Singular leg stays on chart B (unit) and on slices.
+- 05:02 SYMMETRY (exact mod 65521, all 17 equations of the symbolic stage-10 core, `symtest.py core10_sym_p65521 17`):
+  the core is invariant under (h, s, g1, k3v1) -> -(h, s, g1, k3v1), k3v3, k4v4 fixed (K55 analogue). Exceptional
+  points come in +- pairs; a plane census needs s in 1..(p-1)/2 only.
+- 05:03 cluster request C10SYM written (`cluster/README.md`, generator `cluster/gen10.sh`): full (h, s, g1) core, charts
+  B and AN, 65521 then 32003. Generator tested locally (100 s; targets lint clean; B target identical, sha256
+  6b25c452..., to the earlier `core10_sym_B` input: the build is deterministic).
 
 ## Running
 - 04:58 (Opus continuation) `line.sh sym 2 65521`: chart B UNIT (15 s, `runs/line10_hsym_s2_p65521.B.txt`); chart AN

@@ -9,3 +9,5 @@ HIT h = 85 vdim 1 ['1*g1^1+64', '1*k4v4^1+71', '1*k3v3^1+7', '1*k3v1^1+76', '1*z
 CENSUS {"core": "hl9_s1_p103", "p": 103, "par": "h", "set": "", "range": [1, 102], "unit": 101, "hits": [[85, 1]], "noans": [], "seconds": 72.2}
 HIT h = 1 vdim 1 ['1*g1^1+52', '1*k4v4^1+72', '1*k3v3^1+74', '1*k3v1^1+38', '1*zg0^1+2']
 CENSUS {"core": "hl9_s2_p103", "p": 103, "par": "h", "set": "", "range": [1, 102], "unit": 101, "hits": [[1, 1]], "noans": [], "seconds": 34.4}
+HIT h = 56 vdim 1 ['1*g1^1+94', '1*k4v4^1+84', '1*k3v3^1+100', '1*k3v1^1+26', '1*zg0^1+80']
+CENSUS {"core": "hl9_s3_p103", "p": 103, "par": "h", "set": "", "range": [1, 102], "unit": 101, "hits": [[56, 1]], "noans": [], "seconds": 34.3}
