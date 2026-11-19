@@ -1,14 +1,13 @@
-Last updated 2026-11-19 02:49 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-19 02:50 by the orchestrator (Claude Opus 5.5)
 
 # Round 8: lanes
 
-Status: started 18 Nov 14:31 with M39 (the user's choice). Running: M41, M44, M46; M47 ((AX_p)) after its prior-art check. X37 refereed. Round 7's lanes have all ended (M35 last, 18 Nov
+Status: started 18 Nov 14:31 with M39 (the user's choice). Running: M41, M46, M47; M48 ((AX0)(i)) after its prior-art check. X37 refereed. Round 7's lanes have all ended (M35 last, 18 Nov
 ~08:40; refereed: `swarm/M35/REVIEW.md`).
 
 ## Candidates under discussion
 
-- (AX0)(i), the simple zero with s != 0: a lighter formulation than (h, s) symbolic (`STATUS.md`).
-- (AX_p) with symbolic parameters: M35's requests S2, S3 (`swarm/M35/cluster/README.md`).
+- (AX0)(i): brief M48 written (prior-art check running).
 
 ## Lanes
 
