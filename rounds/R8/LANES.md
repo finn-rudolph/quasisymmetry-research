@@ -1,13 +1,13 @@
-Last updated 2026-11-19 02:50 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-19 03:46 by the orchestrator (Claude Opus 5.5)
 
 # Round 8: lanes
 
-Status: started 18 Nov 14:31 with M39 (the user's choice). Running: M41, M46, M47; M48 ((AX0)(i)) after its prior-art check. X37 refereed. Round 7's lanes have all ended (M35 last, 18 Nov
+Status: started 18 Nov 14:31 with M39 (the user's choice). Running: M41, M46, M47, M48 (the cap). X37 refereed. Round 7's lanes have all ended (M35 last, 18 Nov
 ~08:40; refereed: `swarm/M35/REVIEW.md`).
 
 ## Candidates under discussion
 
-- (AX0)(i): brief M48 written (prior-art check running).
+- none open.
 
 ## Lanes
 
@@ -23,3 +23,4 @@ Status: started 18 Nov 14:31 with M39 (the user's choice). Running: M41, M46, M4
 | M45 | B2 re-targeted by its prior-art check (circle action not new): M28's G7 one-torus test with a one-hour gate (linearised one-torus system at a Solov'ev torus, modes |k| = 2, 3) (`swarm/M45/MISSION.md`) | Fable max, cores 0-3 | 19 Nov 00:30 | ended ~01:55: generic tori rigid at first order (k = 2, 3 at Solov'ev c = 2); exceptional up-down-symmetric tori in codimension one with a non-Killing kernel that does not extend to the second neighbourhood (Conjecture R2) (`result.md`); refereed: Lemmas 1-4 ACCEPTED, rest numerical; the conclusion about stellarator-symmetric fields overstated; no follow-up lane (`REVIEW.md`) |
 | M46 | generic validity of (AX)(i): the condition at infinity (b10) over p0, time-boxed with two gates (persistence of the B-face components; positive control at z5 must give h0 - s0); follows M43's referee and CORE10 (`swarm/M46/MISSION.md`, revised after `PRIOR_ART.md`); referee: Opus | Fable max, cores 8-11 | 19 Nov 02:23 | running |
 | M47 | (AX_p): (ii-b) and the chart-B target of (ii-a) for all four parameters at stage 10; (i), chart A on lines and slices (contains vacuum (AX)) (`swarm/M47/MISSION.md`, re-scoped after `PRIOR_ART.md`); cluster test T1 first; referee: Opus | Opus max, cores 0-3 | 19 Nov 02:49 | running |
+| M48 | (AX0)(i) at stage 10 mod p for all (h, s, g_1) (g_1 promoted to a parameter; stage 9 fails on a curve), Gate A 3 h, at most one symbolic cluster job, census fallback (`swarm/M48/MISSION.md`, corrected after `PRIOR_ART.md`); referee: Opus | Fable max, cores 12-15 | 19 Nov 03:46 | running |
