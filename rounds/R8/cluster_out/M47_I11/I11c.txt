@@ -1,0 +1,29 @@
+host node2432 job 29626533 start 2026-11-19T04:22:07-05:00: bash qslib/cluster/gen_solve.sh -g "python -B swarm/M47/pgen.py --coords hc --L 11 --p 65521 --s0 3/2 --c0 sym --tag I11c --out ~ -G g2 -m 2000 -t 20000 -o ~ -- ~
+gen_solve: host node2432 job 29626533 start 2026-11-19T04:22:07-05:00 msolve 0.11.0
+gen_solve: 1 target(s), timeout 20000s each, threads 32, mode g2, pairs 2000, elim 0
+gen_solve: Slurm time limit / left: 8:00:00 / 7:59:58
+gen_solve: generator: python -B swarm/M47/pgen.py --coords hc --L 11 --p 65521 --s0 3/2 --c0 sym --tag I11c --out ~
+generated L11_p65521_hh13o12_g06_c0S_p01o2_s03o2: 44 rows, max terms 5685, 5099.2 s, peak RSS 3583 MB
+   whitelisted guard factors: none
+I11c: 44 raw -> 20 after elimination (13.2 s); 10 unknowns; max terms 9692, max degree 17; eliminated a2 a3 nr4 a4 s3 s2 nr5 a5 s4 ni4 nr6 ni5 a6 s5 nr7 ni6 a7 s6 p3 nr8 ni7 a8 s7 l3
+   pivots: {'num': 24}; guards: none
+   written ~ 10 variables, 20 polys, sha 923c6a3aaebb
+total 5115.7 s, peak RSS (python) 3583 MB
+gen_solve: generator rc=0 seconds=5117
+== target ~ sha256 923c6a3aaebb5861, 1979465 bytes
+   input: 10 variables, characteristic 65521, 20 polynomials; lint OK
+   cmd: msolve -f ~ -o ~ -t 32 -g 2 -m 2000 -v 2
+   rc=-9 seconds=20002.3 maxrss_kb=35592656 timed_out=1 timeout=20000s omp_num_threads=32 rlimit_as=unlimited
+   answer: NO ANSWER (timeout after 20000 s (killed))
+   last messages:  11    2000  141675   79499 x 184801     26.83%      220 new    1780 zero       569.29 | 13335.58      |  11    2002  141548   83304 x 188370     26.01%      159 new    1843 zero       542.25 | 12290.58      |  11    2000  140975   83737 x 188646     25.97%
+gen_solve: summary
+   ~ NO ANSWER (timeout after 20000 s (killed))
+gen_solve: end 2026-11-19T11:20:47-05:00 elapsed 25120s; targets without answer: 1 of 1
+rc=1 end 2026-11-19T11:20:47-05:00
+== msolve log tail
+ 11    2002  135283   76814 x 181208     26.70%      201 new    1801 zero       557.58 | 13408.73     
+ 11    2000  134999   78873 x 182935     26.13%       56 new    1944 zero       566.11 | 13579.81     
+ 11    2000  133487   81253 x 185734     25.93%     1193 new     807 zero       609.72 | 13959.73     
+ 11    2000  141675   79499 x 184801     26.83%      220 new    1780 zero       569.29 | 13335.58     
+ 11    2002  141548   83304 x 188370     26.01%      159 new    1843 zero       542.25 | 12290.58     
+ 11    2000  140975   83737 x 188646     25.97%
