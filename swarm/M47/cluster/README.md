@@ -95,3 +95,19 @@ formulation is `[1]` in 4 s locally; the (c0, p0)-plane at fixed (hh, g0) in 27 
 **Answers.** `[1]`: chart B holds on that line / plane off the guards (CLAIM, 65521). Non-unit: please return the
 basis (it carries the exceptional parameter values at stage 10). NO ANSWER: the F4 degree reached and peak memory
 (it tells whether the four-parameter chart-B file of G4 has any chance). Priority: medium; it informs G4 step 2.
+
+## G4G
+
+**What.** After G4 step 2 at a prime P (same checkout, so the four-parameter cache
+`swarm/M47/work/L10_p<P>_hhS_g0S_c0S_p0S_znr2.npz` exists): the guard loci of the four-parameter statements as
+separate three-parameter statements: hh = 0, 16 hh + g0 = 0, 32 hh + g0 = 0 (g0 = 0 is excluded by the hypothesis
+W != 0), and for chart B every non-structural guard hh = t g0 printed by step 2 (e.g. t = 5/4, 1/3, -1/4).
+
+**Command** (one job per prime, 32 cores, 128 GB, 8 h; list the loci from step 2's output):
+
+    qslib/cluster/gen_solve.sh -g "bash swarm/M47/cluster/guards.sh P OUT hh0 L16 L32 t=5/4 t=1/3 t=-1/4" -G g2 -m 2000 -t 3000 -o OUT -- \
+        OUT/G3_hh0_b_s1.ms OUT/G3_hh0_br_chart.ms OUT/G3_hh0_bi_chart.ms OUT/G3_hh0_B_chart.ms \
+        OUT/G3_L16_b_s1.ms ... (the four files per locus; names G3_<locus>_{b_s1,br_chart,bi_chart,B_chart}.ms, with
+        '=' -> 'e', '/' -> 'o', '-' -> 'm' in the locus name, e.g. t=5/4 -> te5o4)
+
+**Answers.** As in G4 for each locus. Priority: after G4 step 2.
