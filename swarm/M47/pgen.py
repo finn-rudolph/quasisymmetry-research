@@ -55,6 +55,8 @@ def parse_par(a):
     for k in (CPARS if a.coords == "hc" else PARS):
         v = getattr(a, k)
         out[k] = v if v in ("sym", "line") else Fraction(v)
+    if a.coords == "hc" and a.s0 not in ("0", ""):         # part (i): strain parameter (hc coordinates only)
+        out["s0"] = a.s0 if a.s0 == "sym" else Fraction(a.s0)
     return out
 
 
@@ -296,6 +298,7 @@ def main(argv=None):
     ap.add_argument("--coords", default="hp", choices=["hp", "hc"], help="hp: (h0, g0, p0, l0); hc: (hh, g0, c0, p0)")
     ap.add_argument("--hh", default="13/12")
     ap.add_argument("--c0", default="1/6")
+    ap.add_argument("--s0", default="0", help="hc coordinates: strain at the crossing (part (i)); number or sym")
     ap.add_argument("--zero", default="", help="engine-level zeros, e.g. nr2 or nr2,ni2")
     ap.add_argument("--subs", default="", help="post-generation substitutions var=expr;var=expr (params or unknowns)")
     ap.add_argument("--zero2", default="", help="post-generation zeros (unknowns), e.g. s1")
@@ -311,6 +314,7 @@ def main(argv=None):
     ap.add_argument("--maxpairs", type=int, default=0)
     ap.add_argument("--genonly", type=int, default=0)
     ap.add_argument("--showpiv", type=int, default=0)
+    ap.add_argument("--ratio", type=int, default=0, help="1: hh -> t*g0 (variable hh := t), g0 a unit (guard)")
     a = ap.parse_args(argv)
     t0 = time.time()
     par = parse_par(a)
@@ -333,8 +337,16 @@ def main(argv=None):
         polys = [f for f in polys if not f.is_zero()]
         subbed = [item.split("=")[0].strip() for item in a.subs.split(";") if item]
         params = [q for q in params if q not in subbed]
-    # chart
+    # ratio coordinates: hh -> t*g0 (the variable named hh then MEANS t = hh/g0); g0 becomes a unit (g0 != 0 is a
+    # hypothesis of (AX_p)); pivots homogeneous in (hh, g0) become (polynomial in t) x (power of g0)
     units = []
+    if a.ratio:
+        assert "hh" in par and par["hh"] == "sym" and par["g0"] == "sym", "--ratio needs hh and g0 symbolic (coords hc)"
+        img = list(ctx.gens())
+        img[names.index("hh")] = gens["hh"] * gens["g0"]
+        polys = [f.compose(*img) for f in polys]
+        units.append("g0")
+    # chart
     if a.chart:
         c = gens[a.chart]
         img = list(ctx.gens())
@@ -342,7 +354,7 @@ def main(argv=None):
             if is_dev(n) and n != a.chart:
                 img[i] = c * gens[n]
         polys = [f.compose(*img) for f in polys]
-        units = [a.chart]
+        units.append(a.chart)
     allow = None
     if a.allow == "default":
         # images of the parameters after the substitutions: structural guards g0, hh, 16 hh + g0, 32 hh + g0
@@ -356,7 +368,10 @@ def main(argv=None):
             v, e = item.split("=")
             if v.strip() in par:
                 pim[v.strip()] = parse_poly(ctx, names, e.strip())
-        if "hh" in pim:
+        if "hh" in pim and a.ratio:
+            hh = pim["hh"]                       # t = hh/g0; g0 is a unit: factors t, 16t+1, 32t+1
+            pim["g0"] = ctx.constant(1)
+        elif "hh" in pim:
             hh = pim["hh"]
         else:
             hh = pim["h0"] + (pim["p0"] + pim["l0"]) * pow(2, -1, a.p)
@@ -367,7 +382,7 @@ def main(argv=None):
                     if f_.total_degree() > 0:
                         allow.append(f_)
         print("   whitelisted guard factors: %s" % ("; ".join(str(q) for q in allow) or "none"), flush=True)
-    el = Elim(ctx, names, params, units, bool(a.pelim), allow)
+    el = Elim(ctx, names, params, [u for u in units], bool(a.pelim), allow)
     el.showpiv = bool(a.showpiv)
     for gtxt in [s for s in a.guards.split(";") if s]:
         el.add_guards(parse_poly(ctx, names, gtxt))
@@ -385,6 +400,8 @@ def main(argv=None):
     if not red:
         print("   no condition left"); return 0
     os.makedirs(a.out, exist_ok=True)
+    if a.ratio:
+        el.guards.append(gens["g0"])            # g0 was used as a unit: it must be inverted
     files = {}
     vlist = used + [g for g in [] if g]
     if a.chart:

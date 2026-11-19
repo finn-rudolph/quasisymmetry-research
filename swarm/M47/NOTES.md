@@ -1,4 +1,4 @@
-Last updated 2026-11-19 03:54 by M47 (Claude Opus 5.5)
+Last updated 2026-11-19 04:00 by M47 (Claude Opus 5.5)
 
 # M47 notes: (AX_p) with symbolic parameters ((ii-b) and chart B of (ii-a) at stage 10)
 
@@ -60,6 +60,14 @@ msolve cap 40 min) submitted by ORCH at 02:49; outcome pending.
 - Stage-8 four-symbol export (hc), chart B, any pivot (`--allow any --showpiv 1`): all pivots are products of linear
   forms in (hh, g0) ONLY: deviations: hh, g0, 16hh+g0 (structural); a2, a3, s2: also 12hh - g0, 4hh - 5g0 (?), and a
   quadratic (two more lines through the origin). Pivots homogeneous in (hh, g0).
+- hc lines (c0-line, p0-line through (13/12, 6, 1/6, 1/2)), stage 10, 65521, (ii-b): s1 `[1]`, chart nr3 `[1]`,
+  chart ni3 `[1]`, each <= 0.1 s, numeric pivots only, no guard. Singular (raw scaled chart-B system, no elimination,
+  `sing.py`) on the p0-line: UNIT in 130 s (second solver, whole line, no guard).
+- pcross2 / pgen accept s0 (`--s0 sym|number`, hc only) for part (i); stage 8 equal to qslib pcross mode i.
+- `ratio` option (pgen `--ratio 1`): hh -> t*g0 with g0 a unit; stage-8 chart-B pivots become (poly in t) x g0^k;
+  non-structural t-values: 1/12, 5/4 and a quadratic pair.
+- Cluster request drafted: `cluster/README.md` G4 (four-parameter export by interpolation, D = 11, 1365 nodes; then
+  `cluster/derive.sh` inputs). Not yet registered (stop rule: a plane must be `[1]` first).
 - hp p0-line chart B with parameters last in msolve's order: still > 4.5 min / 2.1 GB (stopped). DEAD formulation.
 
 ## Dead ends

@@ -1,0 +1,47 @@
+Last updated 2026-11-19 04:02 by M47 (Claude Opus 5.5)
+
+# M47 cluster requests
+
+All commands from the repository root of a checkout of branch `swarm` (project Python with python-flint; msolve on
+PATH; `swarm/ORCH/cluster/shell_job.sbatch` sets both). Everything decided mod p is a CLAIM (rules/COMMON.md).
+
+## G4
+
+**What.** (AX_p) at stage 10 for ALL four parameters, as statements mod p off explicit guards: part (ii-b) (s0 = 0,
+n2 = 0 => s1 = 0, n3 = 0) and the second target of (ii-a) by X37's chart B (s0 = nr2 = 0 => ni2 = 0). Parameters in
+the coordinates (hh, g0, c0, p0), hh = h0 + (p0 + l0)/2, c0 = p0 + l0 (`swarm/M47/pcross2.py`, checked equal to
+qslib's pcross: `swarm/M47/selftest_hc.py`).
+
+**Why this way.** The four-symbol generator is the wall (PRIOR_ART: hours, unknown memory). Instead the raw stage-10
+conditions (nr2 = 0; they serve (ii-b) by ni2 = 0 and chart B) are rebuilt by INTERPOLATION from numeric engine runs:
+their total degree in the parameters is <= 11 (weights, M35 theorem.md Sec. 4; observed 11 on a line), so the 1365
+nodes of the lower set |alpha| <= 11 of a tensor grid determine them; `interp.py check` compares the result with two
+fresh direct runs at random points off the grid (a wrong degree bound fails there). Validated locally on stage-8
+planes (identical to direct symbolic generation, both coordinate systems). Each node is one numeric generation:
+227 s / 0.3 GB on the (loaded) workstation.
+
+**Step 1 (array, 65521):** 32 tasks i = 0..31, each 1 core, 2 GB, 4 h (about 43 nodes of 2-4 min), mit_preemptable
+is fine (restart-safe: existing point files `swarm/M47/work/pts_*/pt_*.npz` are skipped):
+
+    bash swarm/M47/cluster/g4_points.sh 65521 $i 32
+
+**Step 2 (after all of step 1; one job, 32 cores, 128 GB, 12 h):**
+
+    qslib/cluster/gen_solve.sh -g "bash swarm/M47/cluster/g4_solve.sh 65521 OUT" -G g2 -m 2000 -t 7200 -o OUT -- \
+        OUT/G4_65521_b_s1.ms OUT/G4_65521_br_chart.ms OUT/G4_65521_bi_chart.ms OUT/G4_65521_B_chart.ms
+
+(OUT = an output directory, e.g. `~/orcd/scratch/orch/out/M47/G4_65521`; the generator assembles the export (a few
+minutes), runs the check (two direct engine runs, about 10 min; exit 1 on a mismatch) and writes the four inputs; its
+stdout lists the guards of each input.) Please return gen_solve's log and the generator's stdout.
+
+**Answers and meaning.**
+- `G4_*_b_s1` `[1]`: s1 = 0 on (ii-b) jets off the printed guards. `_br_chart` `[1]`: no (ii-b) jet with s1 = 0 and
+  nr3 != 0; `_bi_chart` `[1]`: none with s1 = nr3 = 0 and ni3 != 0. All three `[1]` = (ii-b) at stage 10 for all
+  (h0, g0, p0, l0) off the guards (expected: g0, hh, 16 hh + g0, 32 hh + g0).
+- `G4_*_B_chart` `[1]`: nr2 = 0 => ni2 = 0 for all parameters off its guards (chart B of (ii-a)).
+- A non-unit answer: exceptional parameters at stage 10; keep the basis (it is the input of the next step).
+- NO ANSWER (timeout): that formulation is too large; report the F4 degree reached.
+Then the same two steps at 32009 (only for the targets that were `[1]` at 65521).
+
+**Priority:** high for this lane (its main deliverable). Expected cost: about 60 core-hours for step 1, step 2
+unknown (local evidence: one-parameter lines of the same systems take 0.1-2 s).

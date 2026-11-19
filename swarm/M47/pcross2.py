@@ -4,8 +4,9 @@
     hh = h0 + (p0 + l0)/2,   c0 = p0 + l0,   so   h0 = hh - c0/2,   l0 = c0 - p0.
 
 Only the parameter set-up differs from pcross.crossing (copied below, unchanged otherwise): the symbolic variables are
-hh, g0, c0, p0 (any subset; the others are numbers), and h0, l0 enter as the linear expressions above.  The structural
-guards of (AX_p) (g0, hh, 16 hh + g0, 32 hh + g0) then involve hh, g0 only.  s0 = 0 always (modes (ii)).
+hh, g0, c0, p0 (any subset; the others are numbers), and h0, l0 enter as the linear expressions above; optional
+s0 (number or 'sym'; default 0) for part (i).  The structural
+guards of (AX_p) (g0, hh, 16 hh + g0, 32 hh + g0) then involve hh, g0 only.
 A run in these coordinates equals a run of pcross.crossing at the corresponding (h0, g0, p0, l0) (the conditions are
 polynomials in the parameters; checked in pgen.py --selftest)."""
 from fractions import Fraction
@@ -14,12 +15,13 @@ from qslib.engines.pcross import SerBase, XS
 from qslib.engines.pline import LineSystem
 
 CPARS = ("hh", "g0", "c0", "p0")
+# optional fifth parameter s0 (part (i)): the strain at the crossing; default 0 (parts (ii))
 
 
 def crossing2(L, par, p=65521, nmax=None, n2zero=False, extra_zero=(), verbose=False):
     """par: dict hh, g0, c0, p0 (Fractions or 'sym').  Returns (SB, LineSystem, info) as pcross.crossing."""
     T = L
-    sym = [k for k in CPARS if par.get(k) == 'sym']
+    sym = [k for k in CPARS + ('s0',) if par.get(k) == 'sym']
     names = list(sym) + ['a%d' % n for n in range(2, T + 1)] + ['s%d' % n for n in range(1, T)]
     names += ['nr%d' % n for n in range(2, T + 1)] + ['ni%d' % n for n in range(2, T + 1)]
     NPR = T // 2 + 5
@@ -41,7 +43,7 @@ def crossing2(L, par, p=65521, nmax=None, n2zero=False, extra_zero=(), verbose=F
     half_ = SB.scal(Fraction(1, 2))
     h0 = HH - C0 * half_
     l0 = C0 - p0
-    s0 = z
+    s0 = g['s0'] if 's0' in sym else (SB.num(Fraction(par['s0'])) if par.get('s0') not in (None, 0) else z)
     hh = h0 + (p0 + l0) * half_
     a1 = g0 * half_ - hh * 2 + s0 * 2
     pim = -a1 - h0
