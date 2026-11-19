@@ -1,8 +1,8 @@
-Last updated 2026-11-19 10:25 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-19 10:28 by the orchestrator (Claude Opus 5.5)
 
 # Round 8: lanes
 
-Status: started 18 Nov 14:31 with M39 (the user's choice). Running: M52 ((ii-a) first target), M54 ((ii-b) line over Q), M55 ((AX0)(ii) over Q), all the user's choice (19 Nov). One slot free. X37 refereed. Round 7's lanes have all ended (M35 last, 18 Nov
+Status: started 18 Nov 14:31 with M39 (the user's choice). Running: M52 ((ii-a) first target), M54 ((ii-b) line over Q), M55 ((AX0)(ii) over Q), M56 (real-jet probe), all the user's choice (19 Nov). The cap. X37 refereed. Round 7's lanes have all ended (M35 last, 18 Nov
 ~08:40; refereed: `swarm/M35/REVIEW.md`).
 
 ## Candidates under discussion
@@ -30,4 +30,5 @@ Status: started 18 Nov 14:31 with M39 (the user's choice). Running: M52 ((ii-a) 
 | M53 | exactness pilot over Q, one parameter: calibrate on chart B of (ii-a) along g0 = 6, then lift one complete one-parameter mod-p statement ((AX0)(ii) or (AX0_2) with h symbolic) to Q; re-scoped by `PRIOR_ART.md` (two parameters out of reach) (`swarm/M53/MISSION.md`); referee: Opus | Opus max, cores 4-7 | 19 Nov 08:19 | ended ~09:48: tool `cert_line.py` (fixed-support line certificates over Q[t], Pade + CRT, flint + Singular checkers); EXACT (unrefereed): chart B of (ii-a) on g0 = 6 for all h0; (AX0_2)(ii) at stage 10 for all h != 0 (chain of six certificates); (ii-b) on 16h0 + g0 = 0 measured as fitting (`result.md`); refereed: tool ACCEPTED, Theorems 1 and 2 ACCEPTED (exact), export check completed by the referee (`REVIEW.md`) |
 | M54 | (ii-b) on the line 16h0 + g0 = 0 exact over Q with M53's line tool (independent of M31's LDvD2); 3 h; prior-art: M53's `REVIEW.md`; the user's choice (`swarm/M54/MISSION.md`) | Opus max, cores 4-7 | 19 Nov 10:18 | running |
 | M55 | (AX0)(ii) at the simple zero exact over Q for all h, by M53's chain of line certificates with the first link on the cluster (gate: size and degree at one prime); prior-art: M53's `REVIEW.md`; the user's choice (`swarm/M55/MISSION.md`) | Opus max, cores 0-3 | 19 Nov 10:25 | running |
+| M56 | probe (2 h): does det S vanish on REAL invariant stage-9 jets of (AX)(i)? (high-precision tracker along real branches; M40 Sec. 6; panel Opus 3 / Fable 5); the user's choice (`swarm/M56/MISSION.md`) | Opus max, cores 8-11 | 19 Nov 10:28 | running |
 | M52 | (ii-a) first target for all (h0, g0 != 0) at stage 10 mod p, by a split symbolic core (nr2 promoted, charts on L; not M27's unsplit AXP2 core) (`swarm/M52/MISSION.md`, corrected after `PRIOR_ART.md`); referee: Opus | Opus max, cores 12-15 | 19 Nov 08:34 | running |
