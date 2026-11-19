@@ -45,11 +45,13 @@ A result counts if it achieves one of:
 
 ## Gate, deliverable and stop
 
-- Gate at 2.5 h: one lead shows a measured gain toward (R1)-(R3) (a decided plane, a failure locus of dimension <= 2
-  with equations, or an eliminant degree small enough for the plane). Otherwise stop and write the negative result
-  with scope: what was tested, what failed, at which size. That write-up is the starting point of the Fable or Astra
-  lane planned after 22 Nov, so keep it precise and do not overstate ("not decidable" means "not decided in these
-  coordinates within 3 GB").
+- No time limit; the limit is your context. Thinking time is expected here: this is a structural question, not a
+  computation. Drop a lead only on a measured reason (a size wall, a counterexample, a proof that it cannot give
+  (R1)-(R3)), record it in NOTES.md, and move to the next lead or to your own. Post one line on the bulletin after each
+  lead's first test.
+- If no lead gives a gain, write the negative result with scope: what was tested, what failed, at which size. That
+  write-up is the starting point of the Fable or Astra lane planned after 22 Nov, so keep it precise and do not
+  overstate ("not decidable" means "not decided in these coordinates within 3 GB").
 - Deliverable: `swarm/M60/result.md` (and `theorem.md` for any exact lemma), with scripts, controls (a planted
   non-unit point for every Gröbner run; the K64 kind of control for any new criterion) and evidence levels.
 - At most one cluster request, and only after a plane is decided locally (with its measured cost). Do not rerun direct
