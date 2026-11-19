@@ -1,4 +1,4 @@
-Last updated 2026-11-19 04:16 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-19 04:53 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -20,6 +20,8 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`. Files: `INDEX.md`. Current round: `r
   10, Fable, 12-15, Gate A 3 h). Prior-art checks of M46-M48 done (corrections folded into the briefs).
 - The user's instruction of 18 Nov (before sleeping): B2 when a slot frees (done as M45), or something more valuable
   from new results (M46-M48 chosen on that basis; tell the user).
+- Fable usage limit hit 19 Nov ~05:00, resets 22 Nov 04:00 (America/New_York): Claude lanes on Opus max until then
+  (M48 continued on Opus from its NOTES at 04:53).
 - When a lane ends: Opus xhigh referee -> `swarm/<ID>/REVIEW.md`, STATUS / KNOWLEDGE, LANES.md, tell the user.
 - M41 ended and refereed (no follow-up lane). CEN3 (29605707-10) still in step 1. Its running Python holds the old,
   buggy root extraction (fixed in the repo 08e1c5c): if the stage-9 eliminant on h0 = 0 has an F_p-root, step 1 crashes
