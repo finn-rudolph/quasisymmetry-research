@@ -1,4 +1,4 @@
-Last updated 2026-11-19 01:57 by M44 (Claude Fable 5.2)
+Last updated 2026-11-19 02:13 by M44 (Claude Fable 5.2)
 
 # M44 notes: an exact (W)-only equilibrium with nested tori, or a precise obstruction
 
@@ -144,6 +144,17 @@ Corner results so far (all exact, sympy; files in `corner/`):
   `cert_la.py min A 9 8` (explicit certificate sum c_i E_i^h = h^8 over Q by linear algebra + exact flint check;
   started 01:48, 1.1 GB). If it works, run `cert_la.py max A 9 8`, `cert_la.py min B 13 12`, `cert_la.py max B 13 12`
   (case B: 18564 x ~6400 Macaulay matrix: may need SW_MEM_GB=6 or the cluster).
+- EXACT over Q (02:05-02:13), explicit certificates checked with flint (no Groebner engine in the check):
+  * `cert_la.py min A 9 8`: sum_i c_i E_i^h = h^8 (case A = y != 0 at a minimum; Macaulay matrix 6435 x 5988, rank
+    4901, exact solve 9 min; 4315 cofactor terms, rationals up to 2410 digits; 15 min, 1.9 GB). File
+    `corner/runs/cert_min_A_K9_D8.pkl` is 20 MB: NOT in git (regenerate).
+  * `cert_minors.py min B 13 24` and `... max B 13 24`: case B (y = 0) is affine in (a2, c2, P2): a zero puts
+    (1, a2, c2, P2) in the kernel of the 7 x 4 matrix M(P1, mu, kappa), so all 35 minors vanish; certificate
+    sum_S c_S D_S^h = h^18 (7 minors used, 1084 terms, rationals up to 4924 digits; 65 s each). Files
+    `corner/runs/certminors_{min,max}_B_K13_D18.pkl`, 10 MB each: NOT in git (regenerate, 1 min).
+  * Singular modStd on the homogenised case A system: three rounds of primes in 20 min, no result; stopped.
+  STILL MISSING for full exactness at the extrema: case A at a MAXIMUM (`cert_la.py max A 9 8`, 15 min; or
+  `cert_minors.py max A 9 16 28`, being tried for the minimum first, background task 02:13).
 - Cluster request written, NOT registered: `cluster/README.md` QCERT (plain std over Q). If the local modStd route
   ends for all four systems, delete the request; if it is too slow, rewrite it with `sing_hom.py` and register.
 - `theorem.md` (statement, derivation, checks, reproduction) and `result.md` are written; update their Sec. 5 / 2

@@ -10,6 +10,7 @@ runs/cert_<mode>_<case>_K<K>_D<D>.pkl (cofactors as {exponents: "num/den"}) and 
 usage: cert_la.py min|max A|B K D
 """
 import sys, pickle, time, itertools, os
+sys.set_int_max_str_digits(0)
 import sympy as sp
 from flint import fmpz_mpoly_ctx, fmpq_mpoly_ctx, Ordering, nmod_mat, fmpz_mat, fmpq, fmpz
 
