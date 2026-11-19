@@ -16,7 +16,7 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`. Files: `INDEX.md`. Current round: `r
 
 - Round 8. Ended and refereed: M39 (qslib), X37, M40, M42, M43 (exact slice at p0; Lemma 2 conditional; (b9) open),
   M44 (corner obstruction ACCEPTED, scope narrow; no follow-up), M45 (one-torus test: lemmas ACCEPTED, conclusion
-  overstated; no follow-up). Running: M49 ((O) measurement, Fable, 8-11, 1.5 h), M47 ((AX_p) (ii-b) + chart B for all parameters, Opus, 0-3; cluster test T1 29621565), M48 ((AX0)(i) at stage
+  overstated; no follow-up), M46 ((b10) reduced to (O) at O*; Theorem 1 ACCEPTED), M41 (census). Running: M49 ((O) measurement, Fable, 8-11, 1.5 h), M47 ((AX_p) (ii-b) + chart B for all parameters, Opus, 0-3; cluster test T1 29621565), M48 ((AX0)(i) at stage
   10, Fable, 12-15, Gate A 3 h). Prior-art checks of M46-M48 done (corrections folded into the briefs).
 - The user's instruction of 18 Nov (before sleeping): B2 when a slot frees (done as M45), or something more valuable
   from new results (M46-M48 chosen on that basis; tell the user).
