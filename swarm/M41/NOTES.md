@@ -1,9 +1,9 @@
-Last updated 2026-11-19 00:22 by M41 (Claude Opus 5.5)
+Last updated 2026-11-19 00:50 by M41 (Claude Opus 5.5)
 
 # M41 notes: exceptional set of (AX)(i), (ii-a) by census over F_p
 
-Status: census tool works; positive controls pass (line at 83 primes, full plane at 113); CEN1 submitted (cluster),
-CEN2 partly; local (ii-a) census p = 37 running; stage-9 census of (ii-a) on h0 = 0 at 101 running.
+Status: CEN1 done (no hit anywhere); local (ii-a) 37-47 done (no hit), 53-61 running; (i) F_31^3 running; waiting for
+CEN2 (special lines), CEN3 (h0 = 0 over F_p-bar), CEN4 (stage-9 control on h0 = 0). Then result.md.
 
 ## Plan (from MISSION.md, revised after PRIOR_ART.md)
 
@@ -100,3 +100,8 @@ CEN2 partly; local (ii-a) census p = 37 running; stage-9 census of (ii-a) on h0 
   generic (338) share: 37: 32/52, 41: 0/64 (bad prime), 43: ~2/3, 47: 61/86. (i) F_31^3: h0 = 0 plane (900 points)
   done without hit at stage 10; rest running (deg9 536 at 5/13 sampled points: p = 31 is a weak prime for (i)).
   Stage-9 census of (i) on h0 = 0 at 31 stopped (25 s per point locally; not needed).
+- 00:44 CEN1 OUT (ORCH; summary `rounds/R8/cluster_out/M41_CEN1_summary.txt`): all 195 tasks complete, full coverage.
+  (ii-a) stage 10 over F_P^2 at the 19 primes 67-157: HITS 0, NOANS 0, errors 0 (1.3 s per point). (i) stage 10 over
+  F_P^3 at the 7 primes 37-61 (848244 points): HITS 0, NOANS 0, errors 0 (0.24 s per point). deg9: (ii-a) 338 at
+  ~80 % of sampled points at P >= 67; (i) 536 at 60-75 % (P = 41: never 536, a bad prime for (i) too); a few
+  sampled points with stage-9 degree 1 ((ii-a) 79; (i) 53, 59, 61).
