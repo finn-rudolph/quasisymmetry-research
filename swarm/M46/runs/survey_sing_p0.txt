@@ -1,0 +1,18 @@
+killed None 25.5s 131MB
+C5: generator of the ideal of 4x4 minors of A(t): 1,t,t+16,1,1,6
+C6: generator of the ideal of 4x4 minors of A(t): 1,t+16,1,6
+C2: generator of the ideal of 4x4 minors of A(t): 1,t,t-1,1,3,6
+C1: generator of the ideal of 4x4 minors of A(t): 1,2t-1,1,2
+C1nC5: rank A 2, rank J0 2
+z6: rank A 3, rank J0 2
+z2: rank A 4, rank J0 3
+Qinf: rank A 4, rank J0 3
+C3: rank A 5, rank J0 4
+C4: rank A 5, rank J0 4
+z5: rank A 3, rank J0 2
+Ostar: rank A 2, rank J0 2
+z_axis: rank A 3, rank J0 2
+C5 at I2=1: rank A 4, rank J0 3
+C1 at t=3: rank A 4, rank J0 3
+
+[sw] 15 min since your last sync: update swarm/M46/NOTES.md, then run  swarm/sw sync M46 <TAG> "..."

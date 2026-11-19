@@ -26,9 +26,8 @@ def families():
     D = 102400 / (g0 * den**2)
     E = -128 * (41 * g0 + 432 * s0 - 144) / (g0 * den**2)
     G = 64 * (g0 + 27 * s0 - 9) / den**2
+    # (the parameter t is I2 at h0 = 1; after homogenisation I2 = t/h0)
     F['C6'] = tuple(hom(e, d) for e, d in zip((A + c * t, D + E * t + G * t**2, sp.Integer(0), t), DEG))
-    # the I2 = t parameter has degree -1: substitute t -> h0 t first so that t has degree 0
-    F['C6'] = tuple(hom(e.subs(t, t), d) for e, d in zip((A + c * t, D + E * t + G * t**2, sp.Integer(0), t), DEG))
     # C2: cuspidal cubic, cusp z5 at t = 0, O* at t = 1
     I2 = -2 + 2 * (g0 + 16) * t**2 / g0
     N3 = R(4, 3) - 4 * t**2 + R(8, 3) * t**3
@@ -59,7 +58,7 @@ if __name__ == '__main__':
     P0 = {h0: 1, g0: -2, s0: sp.Rational(3, 2)}
     print('C2(t=0) - z5:', [sp.simplify(a - b) for a, b in zip([e.subs(t, 0) for e in F['C2']], F['z5'])])
     print('C2(t=1) - O*:', [sp.simplify(a - b) for a, b in zip([e.subs(t, 1) for e in F['C2']], F['Ostar'])])
-    print('C6(I2 = 32/g0) - O*:', [sp.simplify(a - b) for a, b in zip([e.subs(t, 32 / g0) for e in F['C6']], F['Ostar'])])
+    print('C6(I2 = 32/g0) - O*:', [sp.simplify(a - b) for a, b in zip([e.subs(t, 32 * h0 / g0) for e in F['C6']], F['Ostar'])])
     print('C5(I2 = 32/g0) - O*:', [sp.simplify(a - b) for a, b in zip([e.subs(t, 32 / g0) for e in F['C5']], F['Ostar'])])
     print('C4 - C3 at (1,-2,2):', [sp.simplify((a - b).subs({h0: 1, g0: -2, s0: 2})) for a, b in zip(F['C4'], F['C3'])])
     print('C4(p0):', [x.subs(P0) for x in F['C4']], 'C3(p0):', [x.subs(P0) for x in F['C3']])

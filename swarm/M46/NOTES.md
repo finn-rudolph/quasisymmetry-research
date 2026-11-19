@@ -1,8 +1,8 @@
-Last updated 2026-11-19 03:19 by M46 (Claude Fable 5.2)
+Last updated 2026-11-19 03:39 by M46 (Claude Fable 5.2)
 
 # M46 notes (memory; a fresh agent continues from MISSION.md + this file)
 
-Status (03:19): Gate A done, Gate B PASSED. Over p0 every boundary point is cleared EXCEPT O* (remaining condition: L(O*(p)) >= 17 for generic p; = 17 at 7 points, CLAIM). Next: theorem.md / result.md, then O* if time remains.
+Status (03:39): theorem.md and result.md written. Gate A done, Gate B passed; all boundary points over p0 cleared except O*; remaining condition (O): L(O*(p)) >= 17 generic (CLAIM at sample points). Census of random points running (runs/ostar_census.txt).
 
 ## Plan (brief order; my additions marked +)
 - Gate A: persistence of C2, C4, C6 (interpolate at rational p, verify on the 19 symbolic B-tops); rank-4 variant of
@@ -89,3 +89,24 @@ Status (03:19): Gate A done, Gate B PASSED. Over p0 every boundary point is clea
 - 04:40 O*(p) at p = (3,5,7), (2/3,-7/5,11/4), (-5/2,9,1/3), (7/3,-11/5,13/7), (5,3,-4), (1,-2,1): the same Hilbert
   function 1,3,5,7,7,6,6,3,3 (L = 17) as at p0 (mod P): L looks generically constant. A PROOF needs 17 dual
   functionals (or sigma^N u in I) rational in p: not done.
+- 05:10 `tk.py`: normal jets along C5 at O*: T_k = length(P5/(I + P5^k)) = 6, 13, 19, 24, 27 (k = 2..6) at p0, (3,5,7),
+  (2/3,-7/5,11/4); L >= T_k - 2(k-1) = 4, 9, 13, 16, 17. So (O) <=> T_6(generic) >= 27.
+- 05:50 second engines: `survey_sing.py` (Singular) reproduces the survey exactly (after fixing two bugs of MY check
+  script: `(1)/2` integer division, and independent content removal of the two layers of a row; the flint survey
+  was right). `symrank_sing.py` reproduces the generic ranks.
+- 06:10 Gate B at points with h0 != 1: s* = 5/648 at (3,-2), 35/1152 at (-2,3), 14/3 at (1/2,1): fit
+  s* = (9 g0 - 4 h0)/(24 g0 h0^4) confirmed at 11 points.
+- 06:20 `gradings.py`: the full 19 polynomials have NO scaling symmetry (three genuine parameters); the B-tops have a
+  2-dimensional grading space.
+- 06:40 `ostar_gen.py`: Singular over Q(h0,g0,s0), local std of the 19 rows at O*(p) truncated at degree 2: no answer
+  in 240 s. DEAD locally: the function-field route for (O).
+- 06:45 `ostar_census.py 40`: Hilbert function at O*(p) at 40 random rational p (running; runs/ostar_census.txt).
+
+## Dead ends (with reason)
+- Slice-multiplicity criterion (mu0 = multiplicity of the reduced curve): fails at embedded points; use Lemma E.
+- Unsliced Singular std in ds of the 19 rows (char 0 and mod p): too slow; use dualmult/reduce3.
+- (O) by brute force (bordered minors / function field): size (theorem.md Sec. 6, result.md).
+
+## Next steps (for a successor)
+- Prove (O): see result.md "Open ends" 1 (three routes). Everything else of (b10) is in theorem.md.
+- Optional: Gate B with (h0, g0) symbolic; an engine other than Singular for the completeness of the six components.
