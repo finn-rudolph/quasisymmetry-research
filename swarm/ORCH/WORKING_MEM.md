@@ -26,7 +26,7 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`. Files: `INDEX.md`. Current round: `r
 
 - (AX): the 48 h runs were cancelled (user, 18 Nov). Left to finish: M27 AXP2 65521 (29430034) and AXh0 65521
   (29399636), 24 h limits ending in the night.
-- M31 LDvD (29596214): verify of lift D and gcd with D_B; `GCD_IS_H0_POWER` closes (AX)(ii-b) on 16 h0 + g0 = 0 over
+- M31 LDvD2 (29623193, 24 h; first try 29596214 timed out at 6 h): verify of lift D and gcd with D_B; `GCD_IS_H0_POWER` closes (AX)(ii-b) on 16 h0 + g0 = 0 over
   Q (still a reduction certificate missing, referee M31).
 - M37: TS9e (29443285), TS10e 65521 (29443282) running; TS10h, TS10e 32003, BS10 (29443283-84, 86) pending.
 - M25: Z1h0 re (29532577) / im (29549125), 320G; about 40 older low-priority jobs (M22, M24, M25, M26, X32, X33).
