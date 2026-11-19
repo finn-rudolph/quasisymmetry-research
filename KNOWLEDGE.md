@@ -1,4 +1,4 @@
-Last updated 2026-11-19 00:09 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-19 00:34 by the orchestrator (Claude Opus 5.5)
 
 # Knowledge base: lessons across all rounds
 
@@ -280,10 +280,17 @@ K1-K37: added 2026-11-18, extracted from rounds 1-7 by three agents and merged b
 - Evidence: proved (accepted). Source: M18, M19, M21 `theorem.md`; X24 `strain_check.py`
 
 ### K28. Re-centring along the axis: stage L+1 tests from stage-L data
-- Lesson: A stage-(L+1) jet re-centred along the axis gives a Zariski tangent vector of the stage-L variety; this
-  yields lighter tests (M32's det M on the stage-9 variety; M37's Prop. T, F). Only "stage L+1 implies the test" is
-  proved, and re-centring along e_z sees 21 of the 28 stage-10 conditions.
-- Evidence: proved as implications; CLAIM on slices. Source: M32, M37 `result.md`
+- Lesson: A stage-(L+1) jet re-centred along the axis gives a Zariski tangent vector of the stage-L variety (M32 Lemma
+  5, M37 Prop. T). At the invariant jets of (AX) this is one test for (i) and for the nr2-half of (ii-a): the odd
+  second-jet velocity (q + 4hs, -q + (g - 4h)s) must lie in Pi(y) = (dP, du11)(odd tangent space) (M40 Theorem 2).
+  It decides a slice in seconds. Like any stage-L statement, it fails at exceptional parameters where stage L+1 still
+  holds (K7). Use it as a pointwise filter or a support reduction, not as an all-parameter route. Only "stage L+1 =>
+  test" is proved; re-centring along e_z sees 21 of the 28 stage-10 conditions.
+- Scope: M40: (R) holds with every jet transversally rigid on 20 slices (two primes). (R_B) fails at stage 9 on a curve
+  E_q (degree 336 on g0 = 6; two primes, two engines); (R_A) fails at (1,3,39) mod 53 (one small prime). Stage 10
+  holds at every failure tested. Real zeros of det M: open.
+- Evidence: proved (implications; M32, M37, M40 refereed); CLAIM mod p (rest). Source: M32, M37, M40 `theorem.md`,
+  `swarm/M40/REVIEW.md`; updated 2026-11-19 by the referee of M40
 
 ### K29. Exporter cross-checks that discriminate
 - Lesson: Comparing two exporters by the ideal at a point is weak when the expected ideal is linear. Compare the F_p
@@ -366,6 +373,28 @@ K1-K37: added 2026-11-18, extracted from rounds 1-7 by three agents and merged b
   (referee). `-S` refuses 65521 and 32003. It segfaulted on both large (AX) inputs within 6 s.
 - Evidence: exact (reproducible). Source: X37 `check_sat.py`, `runs/toy_saturation.txt`, `REVIEW.md`; added
   2026-11-19 by the referee of X37. Also belongs in the msolve pitfalls of `rules/LANE.md`.
+
+### K45. In a reduced jet model a solution "point" can be a family
+- Lesson: After constant-pivot elimination of the invariant stage-9 system, five even kernel coordinates of levels 7-8
+  occur in no condition. Each solution "point" is therefore a 5-dimensional affine family of jets, and two of these
+  coordinates enter the linearised odd matrix M. A pointwise test that sets them to 0 speaks for the family only after
+  a check that the tested quantity does not depend on them. List the free coordinates, and repeat every pointwise rank
+  test at random values of them.
+- Scope: M40 `m40_point.full_point` (default 0), and likewise M32's det M. e7_4 and e8_6 enter the columns Pp, q11,
+  o3_3. Independence of det M and Pi was checked at the orbits of 5 slices (mod 32003 and 53); it is not proved.
+- Evidence: exact mod p at sample orbits. Source: `swarm/M40/REVIEW.md`; added 2026-11-19 by the referee of M40
+
+### K46. Real invariant jets of high stage need exact or multiprecision arithmetic
+- Lesson: The real invariant stage-9 jets of (AX)(i) are very badly scaled: the largest Taylor coefficient ranges from
+  9e5 to 3e100 at (1,6,1). Float64 at them gives wrong ranks (27 for the exact 26) and spurious sign changes. Evaluate
+  CRT-lifted rational models at 128-bit points or work at >= 50 digits. Follow an invariant quantity (the 2 x 2 Schur
+  complement det S), not a determinant on columns chosen in float64: one such choice contained a column that is
+  identically zero.
+- Scope: M40's `m40_float.py`, `m40_real.py`, `t13_real.py` (float64) against `t17`, `t18` (exact, 50 digits) at
+  (1,6,1) and (1,6,3/5).
+- Evidence: exact against float comparison. Source: M40 `NOTES.md` (dead ends), `REVIEW.md`; added 2026-11-19 by the
+  referee of M40
+- Reopen if: a weighting of the jet coordinates by level brings the real jets to size O(1).
 
 ## C. Process
 
