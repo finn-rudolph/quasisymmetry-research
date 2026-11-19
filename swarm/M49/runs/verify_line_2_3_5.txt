@@ -1,11 +1,11 @@
 certificate cert_line_2_3_5.json: mode line v = [2, 3, 5], 2429 non-zero entries, max total degree of a numerator 29, primes used 12   0s
-Phi built: non-zero coefficients per row [64, 126, 43, 87, 179, 131, 226, 87, 94, 174, 158, 126, 131, 64, 43, 226, 179, 294, 179]   1s
+Phi built: non-zero coefficients per row [64, 126, 43, 87, 179, 131, 226, 87, 94, 174, 158, 126, 131, 64, 43, 226, 179, 294, 179]   2s
   (n) violations 0;  (b) 722 identities Lam_s(Phi_j) = 0, violations 0   2s
-  (a) variable 0 done: 234 identities so far, 688 products, violations 0   2s
-  (a) variable 1 done: 2268 identities so far, 10429 products, violations 0   2s
-  (a) variable 2 done: 3592 identities so far, 14444 products, violations 0   2s
-  (a) variable 3 done: 4608 identities so far, 17339 products, violations 0   2s
-  (a) variable 4 done: 6307 identities so far, 23164 products, violations 0   2s
+  (a) variable 0 done: 234 identities so far, 688 products, violations 0, (variable, column) pairs skipped (incomplete columns) 0   2s
+  (a) variable 1 done: 2268 identities so far, 10429 products, violations 0, (variable, column) pairs skipped (incomplete columns) 0   3s
+  (a) variable 2 done: 3592 identities so far, 14444 products, violations 0, (variable, column) pairs skipped (incomplete columns) 0   3s
+  (a) variable 3 done: 4608 identities so far, 17339 products, violations 0, (variable, column) pairs skipped (incomplete columns) 0   3s
+  (a) variable 4 done: 6307 identities so far, 23164 products, violations 0, (variable, column) pairs skipped (incomplete columns) 0   3s
 RESULT: CERTIFICATE VERIFIED: dim D_7(I(p)) >= 38 over Q(t), on the line p0 + t*[2, 3, 5])  ((n) 0, (b) 0 of 722, (a) 0 of 6307 violations)
 at p0: dim of {elements of D supported in degree <= e}, e = 0..7: [1, 4, 9, 16, 23, 29, 35, 38]; differences [1, 3, 5, 7, 7, 6, 6, 3]
 negative control (entry (120, 22): numerator + x0), column 22 only: violations (n) 0, (b) 11, (a) 0 -> detected

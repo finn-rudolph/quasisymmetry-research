@@ -236,23 +236,26 @@ def main():
         print('done %.0fs' % (time.time() - t0))
         return
     print('RESULT: %s  ((n) %d, (b) %d of %d, (a) %d of %d violations)' % ('CERTIFICATE VERIFIED: dim D_7(I(p)) >= 38 over Q(%s)' % ('t), on the line p0 + t*%s' % cert['v'] if line else 'h0, g0, s0)') if ok else 'FAILED', fn, fb, nb, fa, na))
-    # exact filtration at p0 (regular point of the certificate)
-    Hh, Gg, Ss = par
-    p0 = (0, 0, 0) if line else (1, -2, fmpq(3, 2))
-    den_g, den_w = fmpq(-2), fmpq(14)
-    rows = {}
-    for (m, s), (N, a, b) in K.items():
-        val = N(*p0) if callable(N) else None
-        rows.setdefault(m, {})[s] = val / (den_g ** a * den_w ** b)
-    dims = []
-    for e in range(T + 1):
-        hi = [m for m in rows if sum(M5[m]) > e]
-        if hi:
-            Mx = fmpq_mat(len(hi), len(f5), [rows[m].get(s, fmpq(0)) for m in hi for s in range(len(f5))])
-            dims.append(len(f5) - Mx.rank())
-        else:
-            dims.append(len(f5))
-    print('at p0: dim of {elements of D supported in degree <= e}, e = 0..7: %s; differences %s' % (dims, [dims[0]] + [dims[i] - dims[i - 1] for i in range(1, len(dims))]))
+    try:
+        # exact filtration at p0 (regular point of the certificate)
+        Hh, Gg, Ss = par
+        p0 = (0, 0, 0) if line else (1, -2, fmpq(3, 2))
+        den_g, den_w = fmpq(-2), fmpq(14)
+        rows = {}
+        for (m, s), (N, a, b) in K.items():
+            val = N(*p0) if callable(N) else None
+            rows.setdefault(m, {})[s] = val / (den_g ** a * den_w ** b)
+        dims = []
+        for e in range(T + 1):
+            hi = [m for m in rows if sum(M5[m]) > e]
+            if hi:
+                Mx = fmpq_mat(len(hi), len(f5), [rows[m].get(s, fmpq(0)) for m in hi for s in range(len(f5))])
+                dims.append(len(f5) - Mx.rank())
+            else:
+                dims.append(len(f5))
+        print('at p0: dim of {elements of D supported in degree <= e}, e = 0..7: %s; differences %s' % (dims, [dims[0]] + [dims[i] - dims[i - 1] for i in range(1, len(dims))]))
+    except Exception as exc:                      # the result above does not depend on this report
+        print('report at p0 failed:', repr(exc))
     if '--control' in sys.argv:
         key = max(K, key=lambda k: K[k][0].total_degree())
         N, a, b = K[key]
