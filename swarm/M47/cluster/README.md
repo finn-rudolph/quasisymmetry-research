@@ -103,11 +103,15 @@ basis (it carries the exceptional parameter values at stage 10). NO ANSWER: the 
 separate three-parameter statements: hh = 0, 16 hh + g0 = 0, 32 hh + g0 = 0 (g0 = 0 is excluded by the hypothesis
 W != 0), and for chart B every non-structural guard hh = t g0 printed by step 2 (e.g. t = 5/4, 1/3, -1/4).
 
-**Command** (one job per prime, 32 cores, 128 GB, 8 h; list the loci from step 2's output):
+**Command** (one job per prime after G4 step 2 at that prime, same checkout; 32 cores, 128 GB, 8 h):
 
-    qslib/cluster/gen_solve.sh -g "bash swarm/M47/cluster/guards.sh P OUT hh0 L16 L32 t=5/4 t=1/3 t=-1/4" -G g2 -m 2000 -t 3000 -o OUT -- \
-        OUT/G3_hh0_b_s1.ms OUT/G3_hh0_br_chart.ms OUT/G3_hh0_bi_chart.ms OUT/G3_hh0_B_chart.ms \
-        OUT/G3_L16_b_s1.ms ... (the four files per locus; names G3_<locus>_{b_s1,br_chart,bi_chart,B_chart}.ms, with
-        '=' -> 'e', '/' -> 'o', '-' -> 'm' in the locus name, e.g. t=5/4 -> te5o4)
+    qslib/cluster/gen_solve.sh -g "bash swarm/M47/cluster/guards.sh P OUT hh0 L16 L32" -G g2 -m 2000 -t 3000 -o OUT -- \
+        OUT/G3_hh0_b_s1.ms OUT/G3_hh0_br_chart.ms OUT/G3_hh0_bi_chart.ms \
+        OUT/G3_L16_b_s1.ms OUT/G3_L16_br_chart.ms OUT/G3_L16_bi_chart.ms \
+        OUT/G3_L32_b_s1.ms OUT/G3_L32_br_chart.ms OUT/G3_L32_bi_chart.ms \
+        OUT/G3_hh0_B_chart.ms OUT/G3_L16_B_chart.ms OUT/G3_L32_B_chart.ms
+
+(the (ii-b) files first; the chart-B files last, they may time out). Non-structural chart-B guards (lines hh = t g0,
+some t irrational over Q) are not part of this request.
 
 **Answers.** As in G4 for each locus. Priority: after G4 step 2.
