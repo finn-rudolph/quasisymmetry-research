@@ -1,0 +1,129 @@
+M41 CEN2: (ii-a) stage 10 on four special lines at the 32 primes 211-397 (summarize.py per line and prime; all 19 jobs COMPLETED)
+iia_h0_p211_L10: 210 points, routes {'sub0': 210}, HITS 0, NOANS 0, errors 0, deg9 {'unit': 5}, 9.21 s/point
+iia_h0_p223_L10: 222 points, routes {'sub0': 222}, HITS 0, NOANS 0, errors 0, deg9 {'unit': 5}, 8.26 s/point
+iia_h0_p227_L10: 226 points, routes {'sub0': 226}, HITS 0, NOANS 0, errors 0, deg9 {'unit': 5}, 8.93 s/point
+iia_h0_p229_L10: 228 points, routes {'sub0': 228}, HITS 0, NOANS 0, errors 0, deg9 {'unit': 5}, 8.58 s/point
+iia_h0_p233_L10: 232 points, routes {'sub0': 232}, HITS 0, NOANS 0, errors 0, deg9 {'unit': 5}, 8.22 s/point
+iia_h0_p239_L10: 238 points, routes {'sub0': 238}, HITS 0, NOANS 0, errors 0, deg9 {'unit': 5}, 8.34 s/point
+iia_h0_p241_L10: 240 points, routes {'sub0': 240}, HITS 0, NOANS 0, errors 0, deg9 {'unit': 5}, 8.53 s/point
+iia_h0_p251_L10: 250 points, routes {'sub0': 250}, HITS 0, NOANS 0, errors 0, deg9 {'unit': 5}, 24.84 s/point
+iia_h0_p257_L10: 256 points, routes {'sub0': 256}, HITS 0, NOANS 0, errors 0, deg9 {'unit': 6}, 8.32 s/point
+iia_h0_p263_L10: 262 points, routes {'sub0': 262}, HITS 0, NOANS 0, errors 0, deg9 {'unit': 6}, 8.56 s/point
+iia_h0_p269_L10: 268 points, routes {'sub0': 268}, HITS 0, NOANS 0, errors 0, deg9 {'unit': 6}, 8.77 s/point
+iia_h0_p271_L10: 270 points, routes {'sub0': 270}, HITS 0, NOANS 0, errors 0, deg9 {'unit': 6}, 8.82 s/point
+iia_h0_p277_L10: 276 points, routes {'sub0': 276}, HITS 0, NOANS 0, errors 0, deg9 {'unit': 6}, 8.67 s/point
+iia_h0_p281_L10: 280 points, routes {'sub0': 280}, HITS 0, NOANS 0, errors 0, deg9 {'unit': 6}, 8.81 s/point
+iia_h0_p283_L10: 282 points, routes {'sub0': 282}, HITS 0, NOANS 0, errors 0, deg9 {'unit': 6}, 8.17 s/point
+iia_h0_p293_L10: 292 points, routes {'sub0': 292}, HITS 0, NOANS 0, errors 0, deg9 {'unit': 6}, 8.90 s/point
+iia_h0_p307_L10: 306 points, routes {'sub0': 306}, HITS 0, NOANS 0, errors 0, deg9 {'unit': 7}, 8.92 s/point
+iia_h0_p311_L10: 310 points, routes {'sub0': 310}, HITS 0, NOANS 0, errors 0, deg9 {'unit': 7}, 8.92 s/point
+iia_h0_p313_L10: 312 points, routes {'sub0': 312}, HITS 0, NOANS 0, errors 0, deg9 {'unit': 7}, 9.10 s/point
+iia_h0_p317_L10: 316 points, routes {'sub0': 316}, HITS 0, NOANS 0, errors 0, deg9 {'unit': 7}, 8.75 s/point
+iia_h0_p331_L10: 330 points, routes {'sub0': 330}, HITS 0, NOANS 0, errors 0, deg9 {'unit': 7}, 8.93 s/point
+iia_h0_p337_L10: 336 points, routes {'sub0': 336}, HITS 0, NOANS 0, errors 0, deg9 {'unit': 7}, 9.07 s/point
+iia_h0_p347_L10: 346 points, routes {'sub0': 346}, HITS 0, NOANS 0, errors 0, deg9 {'unit': 7}, 8.84 s/point
+iia_h0_p349_L10: 348 points, routes {'sub0': 348}, HITS 0, NOANS 0, errors 0, deg9 {'unit': 7}, 8.87 s/point
+iia_h0_p353_L10: 352 points, routes {'sub0': 352}, HITS 0, NOANS 0, errors 0, deg9 {'unit': 8}, 8.22 s/point
+iia_h0_p359_L10: 358 points, routes {'sub0': 358}, HITS 0, NOANS 0, errors 0, deg9 {'unit': 8}, 8.31 s/point
+iia_h0_p367_L10: 366 points, routes {'sub0': 366}, HITS 0, NOANS 0, errors 0, deg9 {'unit': 8}, 8.29 s/point
+iia_h0_p373_L10: 372 points, routes {'sub0': 372}, HITS 0, NOANS 0, errors 0, deg9 {'unit': 8}, 8.57 s/point
+iia_h0_p379_L10: 378 points, routes {'sub0': 378}, HITS 0, NOANS 0, errors 0, deg9 {'unit': 8}, 8.42 s/point
+iia_h0_p383_L10: 382 points, routes {'sub0': 382}, HITS 0, NOANS 0, errors 0, deg9 {'unit': 8}, 8.30 s/point
+iia_h0_p389_L10: 388 points, routes {'sub0': 388}, HITS 0, NOANS 0, errors 0, deg9 {'unit': 8}, 8.65 s/point
+iia_h0_p397_L10: 396 points, routes {'sub0': 396}, HITS 0, NOANS 0, errors 0, deg9 {'unit': 7, '1': 1}, 8.58 s/point
+iia_g16_p211_L10: 210 points, routes {'raw': 210}, HITS 0, NOANS 0, errors 0, deg9 {'338': 5}, 1.22 s/point
+iia_g16_p223_L10: 222 points, routes {'raw': 222}, HITS 0, NOANS 0, errors 0, deg9 {'338': 5}, 1.22 s/point
+iia_g16_p227_L10: 226 points, routes {'raw': 226}, HITS 0, NOANS 0, errors 0, deg9 {'338': 5}, 1.26 s/point
+iia_g16_p229_L10: 228 points, routes {'raw': 228}, HITS 0, NOANS 0, errors 0, deg9 {'338': 5}, 1.19 s/point
+iia_g16_p233_L10: 232 points, routes {'raw': 232}, HITS 0, NOANS 0, errors 0, deg9 {'338': 4, '337': 1}, 1.15 s/point
+iia_g16_p239_L10: 238 points, routes {'raw': 238}, HITS 0, NOANS 0, errors 0, deg9 {'338': 5}, 1.15 s/point
+iia_g16_p241_L10: 240 points, routes {'raw': 240}, HITS 0, NOANS 0, errors 0, deg9 {'338': 5}, 1.38 s/point
+iia_g16_p251_L10: 250 points, routes {'raw': 250}, HITS 0, NOANS 0, errors 0, deg9 {'338': 5}, 1.32 s/point
+iia_g16_p257_L10: 256 points, routes {'raw': 256}, HITS 0, NOANS 0, errors 0, deg9 {'338': 6}, 1.13 s/point
+iia_g16_p263_L10: 262 points, routes {'raw': 262}, HITS 0, NOANS 0, errors 0, deg9 {'338': 6}, 1.23 s/point
+iia_g16_p269_L10: 268 points, routes {'raw': 268}, HITS 0, NOANS 0, errors 0, deg9 {'338': 6}, 1.14 s/point
+iia_g16_p271_L10: 270 points, routes {'raw': 270}, HITS 0, NOANS 0, errors 0, deg9 {'338': 4, '337': 2}, 1.27 s/point
+iia_g16_p277_L10: 276 points, routes {'raw': 276}, HITS 0, NOANS 0, errors 0, deg9 {'338': 6}, 1.14 s/point
+iia_g16_p281_L10: 280 points, routes {'raw': 280}, HITS 0, NOANS 0, errors 0, deg9 {'338': 6}, 1.25 s/point
+iia_g16_p283_L10: 282 points, routes {'raw': 282}, HITS 0, NOANS 0, errors 0, deg9 {'338': 5, '337': 1}, 1.17 s/point
+iia_g16_p293_L10: 292 points, routes {'raw': 292}, HITS 0, NOANS 0, errors 0, deg9 {'338': 6}, 1.24 s/point
+iia_g16_p307_L10: 306 points, routes {'raw': 306}, HITS 0, NOANS 0, errors 0, deg9 {'338': 7}, 1.26 s/point
+iia_g16_p311_L10: 310 points, routes {'raw': 310}, HITS 0, NOANS 0, errors 0, deg9 {'338': 7}, 1.23 s/point
+iia_g16_p313_L10: 312 points, routes {'raw': 312}, HITS 0, NOANS 0, errors 0, deg9 {'338': 7}, 1.35 s/point
+iia_g16_p317_L10: 316 points, routes {'raw': 316}, HITS 0, NOANS 0, errors 0, deg9 {'338': 6, '337': 1}, 1.78 s/point
+iia_g16_p331_L10: 330 points, routes {'raw': 330}, HITS 0, NOANS 0, errors 0, deg9 {'338': 6, '337': 1}, 1.55 s/point
+iia_g16_p337_L10: 336 points, routes {'raw': 336}, HITS 0, NOANS 0, errors 0, deg9 {'338': 7}, 1.48 s/point
+iia_g16_p347_L10: 346 points, routes {'raw': 346}, HITS 0, NOANS 0, errors 0, deg9 {'338': 7}, 1.57 s/point
+iia_g16_p349_L10: 348 points, routes {'raw': 348}, HITS 0, NOANS 0, errors 0, deg9 {'338': 7}, 1.32 s/point
+iia_g16_p353_L10: 352 points, routes {'raw': 352}, HITS 0, NOANS 0, errors 0, deg9 {'338': 8}, 1.16 s/point
+iia_g16_p359_L10: 358 points, routes {'raw': 358}, HITS 0, NOANS 0, errors 0, deg9 {'338': 8}, 1.26 s/point
+iia_g16_p367_L10: 366 points, routes {'raw': 366}, HITS 0, NOANS 0, errors 0, deg9 {'337': 1, '338': 7}, 1.21 s/point
+iia_g16_p373_L10: 372 points, routes {'raw': 372}, HITS 0, NOANS 0, errors 0, deg9 {'338': 7, '337': 1}, 1.23 s/point
+iia_g16_p379_L10: 378 points, routes {'raw': 378}, HITS 0, NOANS 0, errors 0, deg9 {'338': 8}, 1.13 s/point
+iia_g16_p383_L10: 382 points, routes {'raw': 382}, HITS 0, NOANS 0, errors 0, deg9 {'338': 8}, 1.29 s/point
+iia_g16_p389_L10: 388 points, routes {'raw': 388}, HITS 0, NOANS 0, errors 0, deg9 {'338': 8}, 1.32 s/point
+iia_g16_p397_L10: 396 points, routes {'raw': 396}, HITS 0, NOANS 0, errors 0, deg9 {'337': 8}, 1.31 s/point
+iia_g1_p211_L10: 210 points, routes {'core': 210}, HITS 0, NOANS 0, errors 0, deg9 {'336': 5}, 1.26 s/point
+iia_g1_p223_L10: 222 points, routes {'core': 222}, HITS 0, NOANS 0, errors 0, deg9 {'337': 5}, 1.49 s/point
+iia_g1_p227_L10: 226 points, routes {'core': 226}, HITS 0, NOANS 0, errors 0, deg9 {'337': 5}, 1.27 s/point
+iia_g1_p229_L10: 228 points, routes {'core': 228}, HITS 0, NOANS 0, errors 0, deg9 {'337': 5}, 1.25 s/point
+iia_g1_p233_L10: 232 points, routes {'core': 232}, HITS 0, NOANS 0, errors 0, deg9 {'337': 5}, 1.27 s/point
+iia_g1_p239_L10: 238 points, routes {'core': 238}, HITS 0, NOANS 0, errors 0, deg9 {'337': 5}, 1.27 s/point
+iia_g1_p241_L10: 240 points, routes {'core': 240}, HITS 0, NOANS 0, errors 0, deg9 {'337': 5}, 1.28 s/point
+iia_g1_p251_L10: 250 points, routes {'core': 250}, HITS 0, NOANS 0, errors 0, deg9 {'337': 5}, 1.40 s/point
+iia_g1_p257_L10: 256 points, routes {'core': 256}, HITS 0, NOANS 0, errors 0, deg9 {'337': 6}, 1.29 s/point
+iia_g1_p263_L10: 262 points, routes {'core': 262}, HITS 0, NOANS 0, errors 0, deg9 {'337': 6}, 1.26 s/point
+iia_g1_p269_L10: 268 points, routes {'core': 268}, HITS 0, NOANS 0, errors 0, deg9 {'337': 6}, 1.25 s/point
+iia_g1_p271_L10: 270 points, routes {'core': 270}, HITS 0, NOANS 0, errors 0, deg9 {'337': 6}, 1.25 s/point
+iia_g1_p277_L10: 276 points, routes {'core': 276}, HITS 0, NOANS 0, errors 0, deg9 {'337': 6}, 1.25 s/point
+iia_g1_p281_L10: 280 points, routes {'core': 280}, HITS 0, NOANS 0, errors 0, deg9 {'337': 6}, 1.25 s/point
+iia_g1_p283_L10: 282 points, routes {'core': 282}, HITS 0, NOANS 0, errors 0, deg9 {'337': 6}, 1.29 s/point
+iia_g1_p293_L10: 292 points, routes {'core': 292}, HITS 0, NOANS 0, errors 0, deg9 {'337': 6}, 1.32 s/point
+iia_g1_p307_L10: 306 points, routes {'core': 306}, HITS 0, NOANS 0, errors 0, deg9 {'337': 7}, 1.32 s/point
+iia_g1_p311_L10: 310 points, routes {'core': 310}, HITS 0, NOANS 0, errors 0, deg9 {'337': 7}, 1.31 s/point
+iia_g1_p313_L10: 312 points, routes {'core': 312}, HITS 0, NOANS 0, errors 0, deg9 {'337': 7}, 1.28 s/point
+iia_g1_p317_L10: 316 points, routes {'core': 316}, HITS 0, NOANS 0, errors 0, deg9 {'337': 6, '336': 1}, 0.59 s/point
+iia_g1_p331_L10: 330 points, routes {'core': 330}, HITS 0, NOANS 0, errors 0, deg9 {'337': 7}, 1.27 s/point
+iia_g1_p337_L10: 336 points, routes {'core': 336}, HITS 0, NOANS 0, errors 0, deg9 {'337': 7}, 1.27 s/point
+iia_g1_p347_L10: 346 points, routes {'core': 346}, HITS 0, NOANS 0, errors 0, deg9 {'337': 7}, 1.28 s/point
+iia_g1_p349_L10: 348 points, routes {'core': 348}, HITS 0, NOANS 0, errors 0, deg9 {'337': 7}, 1.27 s/point
+iia_g1_p353_L10: 352 points, routes {'core': 352}, HITS 0, NOANS 0, errors 0, deg9 {'337': 8}, 1.27 s/point
+iia_g1_p359_L10: 358 points, routes {'core': 358}, HITS 0, NOANS 0, errors 0, deg9 {'337': 8}, 1.27 s/point
+iia_g1_p367_L10: 366 points, routes {'core': 366}, HITS 0, NOANS 0, errors 0, deg9 {'337': 8}, 1.26 s/point
+iia_g1_p373_L10: 372 points, routes {'core': 372}, HITS 0, NOANS 0, errors 0, deg9 {'337': 8}, 1.26 s/point
+iia_g1_p379_L10: 378 points, routes {'core': 378}, HITS 0, NOANS 0, errors 0, deg9 {'337': 8}, 1.26 s/point
+iia_g1_p383_L10: 382 points, routes {'core': 382}, HITS 0, NOANS 0, errors 0, deg9 {'337': 7, '336': 1}, 1.26 s/point
+iia_g1_p389_L10: 388 points, routes {'core': 388}, HITS 0, NOANS 0, errors 0, deg9 {'337': 8}, 1.25 s/point
+iia_g1_p397_L10: 396 points, routes {'core': 396}, HITS 0, NOANS 0, errors 0, deg9 {'336': 8}, 1.28 s/point
+iia_g3_p211_L10: 210 points, routes {'core': 210}, HITS 0, NOANS 0, errors 0, deg9 {'331': 5}, 1.26 s/point
+iia_g3_p223_L10: 222 points, routes {'core': 222}, HITS 0, NOANS 0, errors 0, deg9 {'331': 5}, 1.27 s/point
+iia_g3_p227_L10: 226 points, routes {'core': 226}, HITS 0, NOANS 0, errors 0, deg9 {'331': 5}, 1.27 s/point
+iia_g3_p229_L10: 228 points, routes {'core': 228}, HITS 0, NOANS 0, errors 0, deg9 {'331': 5}, 1.26 s/point
+iia_g3_p233_L10: 232 points, routes {'core': 232}, HITS 0, NOANS 0, errors 0, deg9 {'331': 5}, 1.27 s/point
+iia_g3_p239_L10: 238 points, routes {'core': 238}, HITS 0, NOANS 0, errors 0, deg9 {'331': 4, '330': 1}, 1.26 s/point
+iia_g3_p241_L10: 240 points, routes {'core': 240}, HITS 0, NOANS 0, errors 0, deg9 {'331': 5}, 1.26 s/point
+iia_g3_p251_L10: 250 points, routes {'core': 250}, HITS 0, NOANS 0, errors 0, deg9 {'331': 5}, 1.34 s/point
+iia_g3_p257_L10: 256 points, routes {'core': 256}, HITS 0, NOANS 0, errors 0, deg9 {'331': 5, '330': 1}, 1.30 s/point
+iia_g3_p263_L10: 262 points, routes {'core': 262}, HITS 0, NOANS 0, errors 0, deg9 {'331': 6}, 1.25 s/point
+iia_g3_p269_L10: 268 points, routes {'core': 268}, HITS 0, NOANS 0, errors 0, deg9 {'331': 6}, 1.25 s/point
+iia_g3_p271_L10: 270 points, routes {'core': 270}, HITS 0, NOANS 0, errors 0, deg9 {'331': 6}, 1.25 s/point
+iia_g3_p277_L10: 276 points, routes {'core': 276}, HITS 0, NOANS 0, errors 0, deg9 {'331': 6}, 1.25 s/point
+iia_g3_p281_L10: 280 points, routes {'core': 280}, HITS 0, NOANS 0, errors 0, deg9 {'331': 6}, 1.25 s/point
+iia_g3_p283_L10: 282 points, routes {'core': 282}, HITS 0, NOANS 0, errors 0, deg9 {'331': 6}, 1.28 s/point
+iia_g3_p293_L10: 292 points, routes {'core': 292}, HITS 0, NOANS 0, errors 0, deg9 {'331': 5, '330': 1}, 1.31 s/point
+iia_g3_p307_L10: 306 points, routes {'core': 306}, HITS 0, NOANS 0, errors 0, deg9 {'331': 7}, 1.33 s/point
+iia_g3_p311_L10: 310 points, routes {'core': 310}, HITS 0, NOANS 0, errors 0, deg9 {'331': 7}, 1.33 s/point
+iia_g3_p313_L10: 312 points, routes {'core': 312}, HITS 0, NOANS 0, errors 0, deg9 {'331': 7}, 1.26 s/point
+iia_g3_p317_L10: 316 points, routes {'core': 316}, HITS 0, NOANS 0, errors 0, deg9 {'331': 7}, 1.28 s/point
+iia_g3_p331_L10: 330 points, routes {'core': 330}, HITS 0, NOANS 0, errors 0, deg9 {'330': 1, '331': 6}, 1.27 s/point
+iia_g3_p337_L10: 336 points, routes {'core': 336}, HITS 0, NOANS 0, errors 0, deg9 {'331': 6, '330': 1}, 1.26 s/point
+iia_g3_p347_L10: 346 points, routes {'core': 346}, HITS 0, NOANS 0, errors 0, deg9 {'331': 7}, 1.28 s/point
+iia_g3_p349_L10: 348 points, routes {'core': 348}, HITS 0, NOANS 0, errors 0, deg9 {'331': 7}, 1.27 s/point
+iia_g3_p353_L10: 352 points, routes {'core': 352}, HITS 0, NOANS 0, errors 0, deg9 {'331': 8}, 1.26 s/point
+iia_g3_p359_L10: 358 points, routes {'core': 358}, HITS 0, NOANS 0, errors 0, deg9 {'331': 8}, 1.27 s/point
+iia_g3_p367_L10: 366 points, routes {'core': 366}, HITS 0, NOANS 0, errors 0, deg9 {'331': 8}, 1.26 s/point
+iia_g3_p373_L10: 372 points, routes {'core': 372}, HITS 0, NOANS 0, errors 0, deg9 {'331': 8}, 1.26 s/point
+iia_g3_p379_L10: 378 points, routes {'core': 378}, HITS 0, NOANS 0, errors 0, deg9 {'331': 8}, 1.25 s/point
+iia_g3_p383_L10: 382 points, routes {'core': 382}, HITS 0, NOANS 0, errors 0, deg9 {'331': 8}, 1.26 s/point
+iia_g3_p389_L10: 388 points, routes {'core': 388}, HITS 0, NOANS 0, errors 0, deg9 {'331': 8}, 1.17 s/point
+iia_g3_p397_L10: 396 points, routes {'core': 396}, HITS 0, NOANS 0, errors 0, deg9 {'330': 8}, 1.30 s/point
