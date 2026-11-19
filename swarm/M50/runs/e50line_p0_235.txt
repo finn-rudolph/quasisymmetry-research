@@ -4,3 +4,8 @@ stage 5: Delta = 230400 * h0^0 g0^2 s0^0; 1 conditions, terms [15], 3.6s
 stage 6: Delta = -14745600 * h0^0 g0^0 s0^0; 2 conditions, terms [74, 15], 3.7s
 stage 7: Delta = 1534205267804160000 * h0^0 g0^1 s0^0; 8 conditions, terms [114, 47, 188, 99, 74, 21, 208, 114], 4.1s
 stage 8: Delta = -883702234255196160000 * h0^0 g0^4 s0^0; 8 conditions, terms [430, 201, 514, 286, 209, 114, 526, 429], 5.7s
+stage 9: Delta = 61010128033408249176997496881152000000 * h0^0 g0^8 s0^0; 18 conditions, terms [1317, 666, 326, 201, 1359, 686, 1502, 909, 676, 290, 209, 114, 1586, 1317, 698, 434, 1603, 1359], 17.1s
+stage 10: Delta = -878545843681078788148763955088588800000000 * h0^0 g0^14 s0^0; 18 conditions, terms [3059, 2013, 1358, 686, 3042, 2015, 4273, 2823, 2004, 1317, 698, 434, 4272, 3063, 2039, 1357, 4301, 3043], 60.4s
+variables used: t a2v a3v a4v a5v a6v a7v s1v s2v s3v s4v s5v s6v nr2 nr3 nr4 nr5 nr6 nr7 ni2 ni3 ni4 ni5 ni6 ni7
+rows 55 stages {5: 1, 6: 2, 7: 8, 8: 8, 9: 18, 10: 18}
+done

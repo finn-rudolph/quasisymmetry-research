@@ -1,0 +1,2 @@
+point (1, -2, Fraction(3, 2)) over Q: {'Bx_on_l_zero': True, 'u.B_is_1': True, 'k_line_eq_k': True, 'a_line_eq_a': True, 'g_line_eq_g': True} 1.0s
+point (Fraction(7, 3), Fraction(11, 5), Fraction(-13, 6)) over Q: {'Bx_on_l_zero': True, 'u.B_is_1': True, 'k_line_eq_k': True, 'a_line_eq_a': True, 'g_line_eq_g': True} 1.6s

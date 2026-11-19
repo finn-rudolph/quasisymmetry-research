@@ -38,3 +38,10 @@ Status: started 05:35. Steps 1, 2, 4 done; step 3 (line p0 + t(2,3,5)) running: 
 - Step 4: patch proposal `m46lib_hash.patch` (pins sha256 6760dd27...1063 of coresym_L10.json.gz and tags the cache
   with it; stale or untagged cache rebuilt). Tested on a scratch copy: builds in 8 s, cache hit, stale tag rebuilt,
   content identical to M46's present cache (sha256 f1b3a245...).
+- Coordinate map exact over Q at p0 and (7/3, 11/5, -13/6) (`linecheck_q.py`, `runs/linecheck_q.txt`).
+- Step 3 input: `e50line.py 1,-2,3/2 2,3,5` (60 s, 0.2 GB): 55 conditions on the line over Q[t]; c-jet block
+  determinants const * g0^e (e = 2, 0, 1, 4, 8, 14 for stages 5..10); top jets a8, a9, m8, m9, s7 cancel.
+  Checked against qexp at 2 random points of the line mod P (`cmp_linepts.py`, `runs/cmp_linepts_p0_235.txt`): AGREE.
+- Step 3 elimination (`elim_line.py`): first version with t as a ring variable and guard stripping by division was
+  far too slow (Singular's division by 1 + 2t is quadratic in the size); now t is a parameter (Q(t)), exact
+  substitution v = -rest/cf and cleardenom. Running; log `runs/elim_p0_235.txt.core.log`.
