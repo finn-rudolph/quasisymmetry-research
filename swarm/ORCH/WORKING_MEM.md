@@ -32,13 +32,12 @@ and the promising directions: `rounds/R8/LANES.md`. Results: `rounds/R8/STATUS.m
 
 ## Cluster jobs and what to do when they answer (outcomes in `rounds/R8/JOBS.md`)
 
-- M55 L1CERT ((AX0)(ii) link 1): degasc recon 29656206 (48G, 4 h, old recon code) -> verify 29656207 / verify2
-  29656208; rev recon 29682330 (500G, 10 h, under /usr/bin/time -v) -> verify 29682331 / verify2 29682333; gcd 29682334
-  (afterok both recons). The rev recon died three times (48G, 128G, 128G with the L-cap fix 9cadf2e) inside the
-  rational-reconstruction loop of `swarm/M55/recon_fast.py`, after "integers assembled"; degasc sits in the same loop.
-  If the 500G run or the degasc recon fails again: have the agent that finishes M55 diagnose that loop (memory per
-  entry, the common-denominator Y recomputation) on M53's link first, then resubmit. Outputs on the cluster in
-  out/M55/L1CERT; certificates stay there, hashes into `swarm/M55/theorem.md`.
+- M55 L1CERT ((AX0)(ii) link 1): the recon loop was the problem (full X*L recompute per new denominator: degasc 4 h
+  timeout, rev > 150 GB); rewritten per entry (6d753af, M53's certificate reproduced). Resubmitted 19 Nov 18:45: recon
+  degasc 29699466, rev 29699467 (64G, 4 h) -> verify / verify2 degasc 29699468 / 29699469, rev 29699470 / 29699471
+  (64G, 8 h) -> gcd 29699472. Outputs on the cluster in ~/orcd/scratch/orch/out/M55/L1CERT (logs in log/); certificates
+  stay there, hashes into `swarm/M55/theorem.md`. If a recon still fails: read its progress lines (every 200k entries:
+  counts by path, L bits, maxrss) before changing anything.
 - M52 IIA10 ((ii-a) first target, stage 10): job B at 65521 done (plane chart B [1], line h0 = 1 chart AN [1]); plane
   chart AN 29648037 (65521) running; job B at 65519 29682733 running. Then chart AN at 65519 for a [1] at 65521
   (same command with 65519; README `swarm/M52/cluster/`). Both charts [1] at two primes = (ii-a) first target mod p for
