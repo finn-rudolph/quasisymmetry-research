@@ -6,7 +6,7 @@
 B=rounds/$(cat rounds/CURRENT)/BULLETIN.md   # current round; run from the repository root
 # Jobs whose names match WATCH_IGNORE (extended regex, matched against "<id> <name> <state>") are not watched: e.g. the
 # many array tasks of a census; watch a single sentinel job (--dependency=afterany:...) for them instead.
-IGN=${WATCH_IGNORE:-' K1-| M41_(iia|i|iib)_'}
+IGN=${WATCH_IGNORE:-' K1-| M41_(iia|i|iib)_| M41-cen'}
 q() { timeout 90 ssh -o BatchMode=yes engaging 'squeue --me -h -o "%i %j %T"' 2>/dev/null | grep -v -E "$IGN" | sort; }
 nask=$(grep -c '| ASK |' $B)
 prev=$(q)
