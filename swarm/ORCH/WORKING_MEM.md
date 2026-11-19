@@ -41,7 +41,7 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`. Files: `INDEX.md`. Current round: `r
 - M47 G4 answers: read step 2's generator stdout for "CHECK OK" first (G4G runs afterany); then the conditional
   STATUS lines in swarm/M47/REVIEW.md. G4G at 32009 still to submit after G4 step 2 at 32009.
 - M52 IIA10: job B 29648036, job AN 29648037 (afterok); 65519 for [1] targets afterwards (README in swarm/M52/cluster/).
-- M55 L1CERT chain 29656205-12 + gcd 29667900 (4 h); when it answers: copy outputs, then a fresh Opus agent finishes M55
+- M55 L1CERT: degasc recon 29656206 (48G, may OOM) -> verify 29656207 / verify2 29656208; rev recon 29668410 (128G) -> verify 29668411 / verify2 29668412; gcd 29668413; when it answers: copy outputs, then a fresh Opus agent finishes M55
   per swarm/M55/NOTES.md (theorem.md Part A), then the referee (copy recon/verify/verify2/gcd stdout + stats to rounds/R8/cluster_out/M55_L1CERT/;
   MORE PRIMES NEEDED -> array tasks 20-29 of that order, then recon again).
 - One lane slot free (19 Nov ~04:30): no candidate clearly more valuable yet; revisit after M49, M47's T1, AX11R.
