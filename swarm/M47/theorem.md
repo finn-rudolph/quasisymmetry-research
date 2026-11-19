@@ -1,4 +1,4 @@
-Last updated 2026-11-19 06:22 by M47 (Claude Opus 5.5)
+Last updated 2026-11-19 07:01 by M47 (Claude Opus 5.5)
 
 # M47: (AX_p) with symbolic parameters: statements, reductions, proofs
 
@@ -75,4 +75,22 @@ whole (c0, p0)-plane Singular on the reduced system (same elimination, own text 
 **R3 (census).** Chart B at stage 10 holds at all 101 points hh in F_101 of the hh-line (g0, c0, p0) = (6, 1/6, 1/2)
 (mod 101); at stage 9 it fails at 100 of them (so the stage is 10, not 9, with pressure).
 
-**R4 ((i), special slice).** At stage 11 there is no jet with s0 = -35/12 at the base point (16 hh + g0 + 8 s0 = 0).
+**R4 ((i), special slice).** At stage 11 there is no jet with s0 = -35/12 at the base point (16 hh + g0 + 8 s0 = 0)
+(65521).
+
+**R5 (the guard locus hh = 0).** At stage 10, for (hh, g0) = (0, 6) and all (c0, p0): R1 and R2 hold (65521; numeric
+pivots, no guard).
+
+**R6 (lines through the origin of the (hh, g0)-plane).** At stage 10, (c0, p0) = (1/6, 1/2), chart B holds on the lines
+hh = t g0 for all g0 != 0, for t = 5/4, 1/3, -1/4 (the ratios at which the pivots of a3..a6 vanish) and t = 1 (65521;
+g0 a unit, monomial pivots).
+
+**R7 ((ii-b) on the (hh, g0)-plane).** At stage 10, (c0, p0) = (1/6, 1/2): (ii-b) holds for all (hh, g0) off
+hh g0 (16 hh + g0) Q2 Q4 = 0, where Q2, Q4 are a quadratic and a quartic pivot curve (65521).
+
+**R8 (censuses, F_q-points only).** Chart B at stage 10 holds at every point of F_101 and of F_103 on the hh-line
+(g0, c0, p0) = (6, 1/6, 1/2) and at every g0 != 0 of F_101 on the g0-line (hh, c0, p0) = (13/12, 1/6, 1/2) (the hit
+g0 = 0 is outside (AX_p)); at stage 9 it fails at 100 of the 101 points of the hh-line.
+
+**Not decided.** Chart B for all four parameters, and already on the hh-line and the (hh, g0)-plane as symbolic
+statements (local memory); (ii-b) for all four parameters (cluster G4 pending). See result.md Sec. 3-5.
