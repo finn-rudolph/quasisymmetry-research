@@ -1,4 +1,4 @@
-# Last updated 2026-11-19 08:45 by M53
+# Last updated 2026-11-19 09:20 by M53
 """cert_line.py: exact one-parameter Nullstellensatz certificates over Q(t), with a FIXED support and FIXED pivot
 columns (never CRT of raw `lift` outputs: KNOWLEDGE K23, X29).
 
@@ -22,6 +22,8 @@ usage (from the repository root, under swarm/sw run):
   cert_line.py support SYS SUPP [--npoints 1] [--seed 1] [--seconds 600]
   cert_line.py struct SYS SUPP STRUCT [--order nat|rev|degasc|degdesc|rand<seed>] [--seed 1]
   cert_line.py values SYS STRUCT VALS_PREFIX --primes i0:i1 [--npts N] [--seed 1]  (files VALS_PREFIX_<P>.npz)
+  cert_line.py series SYS STRUCT VALS_PREFIX --primes i0:i1 [--N 1000] [--seed 1]   (power series around a random t0:
+               one dense inverse per prime, sparse recursion per coefficient; Pade reconstruction in recon)
   cert_line.py recon SYS STRUCT VALS_PREFIX CERT [--margin 12]   (uses every VALS_PREFIX_*.npz; the last one checks)
   cert_line.py verify SYS CERT [--control]
   cert_line.py gcd CERT1 CERT2 [--guards 't,16*t+6']
@@ -364,6 +366,70 @@ def values(sysfile, structfile, prefix, i0, i1, npts=None, seed=1):
         log('values: prime %d (%d), %d points' % (pi, P, npts))
 
 
+def _split_dot(Mhi, Mlo, v, P):
+    """(M @ v) mod P for M = Mhi * 2^16 + Mlo (dense int64 arrays or scipy sparse), v int64 < P < 2^31"""
+    return ((Mhi @ v) % P * 65536 + (Mlo @ v)) % P
+
+
+def series(sysfile, structfile, prefix, i0, i1, N, seed=1):
+    """Power series of the canonical solution around a random t0 mod P: A(t0 + s) x(s) = e, x(s) = sum_j x_j s^j,
+    j < N.  One dense inverse of A(t0) per prime, then x_j = A(t0)^-1 (- sum_k B_k x_{j-k}) with the sparse B_k."""
+    from math import comb
+    import scipy.sparse as sp
+    S, polys, st, piv_unk, ent, one, n = load_struct(sysfile, structfile)
+    rows = np.array([r for r, _, _ in ent])
+    cols = np.array([c for _, c, _ in ent])
+    kmax = max(max(tp) for _, _, tp in ent)
+    for pi in range(i0, i1):
+        P = PRIMES[pi]
+        fn = '%s_%d.npz' % (prefix, P)
+        if os.path.exists(fn):
+            continue
+        rng = random.Random(seed * 100003 + pi)
+        C = np.zeros((kmax + 1, len(ent)), dtype=object)
+        for a, (_, _, tp) in enumerate(ent):
+            for k, q in tp.items():
+                C[k, a] = mod_coef(q, P)
+        while True:
+            t0 = rng.randrange(1, P)
+            # B_j = sum_{k >= j} binom(k, j) t0^(k - j) C_k
+            B = []
+            for j in range(kmax + 1):
+                acc = np.zeros(len(ent), dtype=object)
+                for k in range(j, kmax + 1):
+                    acc = acc + C[k] * (comb(k, j) * pow(t0, k - j, P) % P)
+                B.append(np.array([int(x) % P for x in acc], dtype=np.int64))
+            A0 = np.zeros((n, n), dtype=np.int64)
+            np.add.at(A0, (rows, cols), B[0])
+            A0 %= P
+            try:
+                Ai = nmod_mat(A0.tolist(), P).inv()
+                break
+            except ZeroDivisionError:
+                log('A(t0) singular mod %d, another t0' % P)
+        Ai = np.array(Ai.tolist(), dtype=object).astype(np.int64)
+        Ahi, Alo = Ai >> 16, Ai & 0xFFFF
+        # sparse [B_1 | B_2 | ... | B_kmax]  (n x n*kmax), duplicates summed then reduced
+        rr = np.concatenate([rows] * kmax)
+        cc = np.concatenate([cols + n * (j - 1) for j in range(1, kmax + 1)])
+        vv = np.concatenate(B[1:])
+        Bc = sp.coo_matrix((vv, (rr, cc)), shape=(n, n * kmax)).tocsr()
+        Bc.sum_duplicates()
+        Bc.data %= P
+        Bhi, Blo = Bc.copy(), Bc.copy()
+        Bhi.data, Blo.data = Bc.data >> 16, Bc.data & 0xFFFF
+        X = np.zeros((N + kmax, n), dtype=np.int64)            # X[kmax + j] = x_j; rows 0..kmax-1 are zero padding
+        e = np.zeros(n, dtype=np.int64)
+        e[one] = 1
+        X[kmax] = _split_dot(Ahi, Alo, e, P)
+        for j in range(1, N):
+            stack = X[j:j + kmax][::-1].reshape(-1)              # x_{j-1}, x_{j-2}, ..., x_{j-kmax}
+            rhs = _split_dot(Bhi, Blo, stack, P)
+            X[kmax + j] = _split_dot(Ahi, Alo, (P - rhs) % P, P)
+        np.savez_compressed(fn, P=P, t0=t0, ser=X[kmax:])
+        log('series: prime %d (%d), t0 = %d, %d coefficients, n = %d, nnz(B) = %d' % (pi, P, t0, N, n, Bc.nnz))
+
+
 # ----------------------------------------------------------------------------------------------- reconstruction
 def vander_inv(pts, P):
     N = len(pts)
@@ -391,8 +457,40 @@ def ratrec_poly(f, m, P, dden):
     return r1, s1
 
 
+def per_prime_series(Z, margin):
+    P, t0, X = int(Z['P']), int(Z['t0']), Z['ser'].astype(np.int64)
+    N, n = X.shape
+    w = np.array([random.Random(5).randrange(1, P) for _ in range(n)], dtype=object)
+    y = (X.astype(object) @ w) % P
+    f = nmod_poly([int(c) for c in y], P)
+    m = nmod_poly([0] * N + [1], P)                                    # s^N
+    num, den = ratrec_poly(f, m, P, (N - margin) // 2)
+    assert den.degree() >= 0 and num.degree() + den.degree() + margin <= N, \
+        'reconstruction not certain: deg num %d, deg den %d, N %d' % (num.degree(), den.degree(), N)
+    shift = nmod_poly([(-t0) % P, 1], P)                               # s = t - t0
+    Dt = den.compose(shift)
+    lc = pow(int(Dt.coeffs()[-1]), -1, P)
+    Dt = Dt * lc
+    cols, top = [], 0
+    for j in range(n):
+        xs = nmod_poly([int(c) for c in X[:, j]], P)
+        Ns = xs.mul_low(den, N)
+        d = Ns.degree()
+        assert d + margin <= N, 'numerator %d not of low degree: %d, N %d' % (j, d, N)
+        Nt = Ns.compose(shift) * lc
+        c = [int(v) for v in Nt.coeffs()]
+        top = max(top, len(c) - 1)
+        cols.append(c)
+    Cm = np.zeros((top + 1, n), dtype=np.int64)
+    for j, c in enumerate(cols):
+        Cm[:len(c), j] = c
+    return P, [int(c) for c in Dt.coeffs()], Cm, (num.degree(), den.degree())
+
+
 def per_prime(fn, margin):
     Z = np.load(fn)
+    if 'ser' in Z:
+        return per_prime_series(Z, margin)
     P, pts, vals = int(Z['P']), [int(x) for x in Z['pts']], Z['vals'].astype(np.int64)
     N = len(pts)
     Vi = vander_inv(pts, P)
@@ -491,11 +589,17 @@ def recon(sysfile, structfile, prefix, certfile, margin=12):
     cert = dict(system_sha256=st['system_sha256'], struct_order=st['order'], param=S['param'], vars=S['vars'],
                 labels=[p['label'] for p in S['polys']], D=Dq, cofactors=cof, primes=primes, stats=dict(deg_D=dD, deg_num_max=dN, nonzero_unknowns=len(cof),
                 coefficients=len(out), max_bits=hb, modulus_bits=M.bit_length()))
+    cert['content_sha256'] = content_hash(cert)
     with open(certfile, 'w') as f:
         json.dump(cert, f, separators=(',', ':'))
-    log('RESULT: certificate written: %s (%d bytes, sha256 %s)' % (certfile, os.path.getsize(certfile),
-                                                                  sha256_file(certfile)))
+    log('RESULT: certificate written: %s (%d bytes, content sha256 %s)' % (certfile, os.path.getsize(certfile),
+                                                                          cert['content_sha256']))
     return True
+
+
+def content_hash(cert):
+    """sha256 of the mathematical content (D and the cofactors), independent of the primes used"""
+    return hashlib.sha256(json.dumps([cert['D'], cert['cofactors']], separators=(',', ':')).encode()).hexdigest()
 
 
 # ----------------------------------------------------------------------------------------------- exact verification
@@ -536,8 +640,8 @@ def verify(sysfile, certfile, control=False):
             tot = tot + ctx.from_dict(d) * to_mpoly(ctx, polys[i], nv)
         Dpoly = ctx.from_dict({(k,) + (0,) * nv: fmpq(c.numerator, c.denominator) for k, c in enumerate(Dq) if c})
         return tot - Dpoly
-    log('verify: %d cofactor entries in %d cofactors, deg D = %d' % (len(cof), len(set(i for i, _, _ in cof)),
-                                                                   len(Dq) - 1))
+    log('verify: %d cofactor entries in %d cofactors, deg D = %d, content sha256 %s' % (
+        len(cof), len(set(i for i, _, _ in cof)), len(Dq) - 1, content_hash(C)))
     diff = check(cof)
     ok = diff.is_zero()
     log('RESULT: %s: D(t) = sum C_i F_i exactly in Q[%s]%s' % ('IDENTITY VERIFIED' if ok else 'FAILED', ','.join(names),
@@ -611,6 +715,12 @@ def main():
         seed = opt(argv, '--seed', 1, int)
         i0, i1 = (int(x) for x in pr.split(':'))
         values(argv[0], argv[1], argv[2], i0, i1, npts, seed)
+    elif cmd == 'series':
+        pr = opt(argv, '--primes', '0:2')
+        N = opt(argv, '--N', 1000, int)
+        seed = opt(argv, '--seed', 1, int)
+        i0, i1 = (int(x) for x in pr.split(':'))
+        series(argv[0], argv[1], argv[2], i0, i1, N, seed)
     elif cmd == 'recon':
         margin = opt(argv, '--margin', 12, int)
         ok = recon(argv[0], argv[1], argv[2], argv[3], margin)

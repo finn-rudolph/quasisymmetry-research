@@ -1,4 +1,4 @@
-# Last updated 2026-11-19 09:08 by M53
+# Last updated 2026-11-19 09:01 by M53
 """Line system (cert_line.py format) from an ax0_q.py export over Q (h symbolic): t = h; jet variables = the active
 unknowns, T2 (guard g_M != 0: T2*g_M - 1) and T (target: T*f - 1).  --zero a,b: those unknowns set to 0 first (a chain:
 they were proved to vanish by earlier certificates).  f = an unknown name or a target name of the export.
@@ -9,7 +9,10 @@ from cert_line import write_system, sha256_file
 
 exp_file, out, f = sys.argv[1], sys.argv[2], sys.argv[3]
 zero = sys.argv[sys.argv.index('--zero') + 1].split(',') if '--zero' in sys.argv else []
-E = json.load(open(exp_file))
+import hashlib, lzma
+raw = lzma.open(exp_file).read() if exp_file.endswith('.xz') else open(exp_file, 'rb').read()
+E = json.loads(raw)
+exp_sha = hashlib.sha256(raw).hexdigest()                      # of the uncompressed export
 names = E['names']
 ih = names.index('h')
 unk = [n for n in E['active'] if n != 'h' and n not in zero]
@@ -41,7 +44,7 @@ else:
     tf = conv(E['targets'][f])
 Tf = times_var(tf, len(unk) + 1); Tf[one] = Tf.get(one, 0) - 1
 polys.append(Tf); labels.append('T*%s-1' % f)
-sha = write_system(out, 't', jet, polys, labels, dict(export=exp_file, export_sha256=sha256_file(exp_file), target=f,
+sha = write_system(out, 't', jet, polys, labels, dict(export=exp_file, export_sha256=exp_sha, target=f,
                    zero=zero, param='h'))
 print('vars', jet, 'polys', len(polys), 'terms', sum(len(P) for P in polys), 'max t-degree',
       max(k for P in polys for (k, e) in P), 'sha256', sha[:16])

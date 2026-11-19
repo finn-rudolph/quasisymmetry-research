@@ -1,10 +1,10 @@
-Last updated 2026-11-19 08:55 by M53 (Claude Opus 5.5)
+Last updated 2026-11-19 09:06 by M53 (Claude Opus 5.5)
 
 # M53 NOTES: one-parameter exactness pilot over Q
 
-**Status (08:55):** calibration g0 = 6: order nat EXACT (flint + Singular verifier, faults caught); order rev values
-running, then gcd. Step 2 target chosen: (AX0_2)(ii) (double zero, h symbolic, stage 10): small point lift (2182 terms).
-(AX0)(ii) and the h0 = 0 first chart of (ii-a) measured too big locally (see log).
+**Status (09:06):** STEP 1 DONE: Theorem 1 (theorem.md): (ii-a) second target on g0 = 6, all h0, EXACT over Q
+(two pivot orders, gcd(D_1, D_2) = h0^4, flint + Singular verifiers, faults caught; `calib_g6.sh` reproduces in 2 min).
+STEP 2 in progress: (AX0_2)(ii) (double zero, h symbolic, stage 10): six coordinates to certify, series route.
 
 ## Setup facts
 - Singular STARTS under `swarm/sw run` (ulimit -v 3 GB): tested 08:23 (`runs/t.sing`). I still run it through
@@ -61,3 +61,12 @@ running, then gcd. Step 2 target chosen: (AX0_2)(ii) (double zero, h symbolic, s
   (AX0_2)(ii) (ay az s1 s2 s3 uy3 uy4 uy5 uz3 uz4 uz5) lie in the ideal of the six.
 - 08:53 `ax0/ax0_q.py` (M34 exporter path over Q, Q-version of the guard factorisation): `runs/ax0/m2q_L10.json`, same
   shape as mod p (56 eqs, 11554 terms, GUARD h). `mkline_ax0.py` -> `runs/ax0/m2_<c>.json` (58 rows, t-degree <= 22).
+- 08:56 SERIES ROUTE added to cert_line.py (`series`): power series of the canonical solution around a random t0 mod P
+  (one dense inverse of A(t0), sparse recursion with B_k; Pade by extended Euclid mod s^N in recon). Calibration: 0.1-0.2 s
+  per prime instead of 5 s; certificates identical to the point route (D and cofactors equal), nat and rev.
+- 08:57 rev (150 primes, 700 points): deg D = 293, numerators <= 299, 41394 coefficients <= 1638 bits, 15.9 MB (not in
+  git). flint verify + control OK; Singular verify2 OK (38914 terms), fault at 20000 -> FAILED.
+- 08:58 gcd: D_nat = t^4 P215 P8, D_rev = t^4 P287 (10t^2 - 30t - 1); gcd = t^4 => Theorem 1 (theorem.md).
+- 09:04 `calib_g6.sh`: full rerun from X37's build, 1 min 48 s, identical content hashes (nat 728da503, rev 4ea7f4dc).
+- 09:00 k4v4 system of (AX0_2)(ii): support 1295 unknowns, square 981 x 981, entry t-degree <= 16; point route
+  ~0.25 s per point (too slow for N ~ 2 deg points x 100+ primes) -> series route.
