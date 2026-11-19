@@ -1,4 +1,4 @@
-Last updated 2026-11-18 22:14 by X37
+Last updated 2026-11-18 22:21 by X37
 
 # The imaginary second jet on the diagonal
 
@@ -23,3 +23,5 @@ The same implication holds already at stage 9. Use the stage-9 export generated 
 Let A, B, C, D be the resulting polynomials labelled T[2,3,0], T[0,2,3], T[2,1,2], T[2,0,3], respectively. Compute P = Res_Z(A,B), Q = Res_Z(A,C), R = Res_Z(A,D), S = Res_Z(B,C). At every step remove powers of H and normalize by a nonzero rational constant. A common zero of the four original rows gives a common zero of P, Q, R, S in (H,W). Consequently its H-coordinate is a common root of Res_W(P,Q), Res_W(P,R), Res_W(P,S). These nonzero univariate polynomials have degrees 31, 33 and 51. The first two have gcd of degree 8. The gcd of all three is 1. This is a contradiction. Vanishing of each resultant at a common root follows directly from the Sylvester determinant, including specializations that lower a leading degree. Removing powers of H is valid on the stated domain.
 
 The exact FLINT computation is resultants.py, with the three monic-polynomial hashes in runs/diag_s9_resultants.txt. Thus r2 = r3 = 0 implies y2 = 0 at every such stage-9 point and at higher stages. The full diagonal assertion would additionally require a way of establishing its antecedent or excluding the remaining charts.
+
+The four primitive integer equations are stored in stage9_equations.json (69 terms, 3,539 bytes). The standalone checker verify_resultants.py reads those integers and computes the resultants and gcds in Singular without FLINT. It reproduces the degrees 31, 33, 51, 8, 0. As a fault check it shifts each equation by its value at (H,Z,W) = (1,1,1), planting a common zero with both guards nonzero. It then finds a final gcd of degree 1. Run both exact checkers with `bash swarm/X37/followup.sh certificate`. The independent native M27 stage-9 export with r2, r3 appended also yields [1] for y2 inverted at both 65521 and 32009; see `bash swarm/X37/check_diagonal.sh 9 append`. These are modular checks of the full diagonal under the same two additional hypotheses.

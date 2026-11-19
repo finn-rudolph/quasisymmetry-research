@@ -1,0 +1,2 @@
+certificate | DEGREES 31 33 51 8 0 | X37_CONSTANT
+planted (1,1,1) | DEGREES 34 34 54 9 1 | X37_NONCONSTANT

@@ -1,0 +1,9 @@
+{"input": "diag_dilation.ms", "timeout": 180, "seconds": 180.131, "peak_kib": 1245864, "returncode": -9, "status": "no answer", "reason": "timeout after 180 s (killed)", "variables": [], "address_space_bytes": [3221225472, 3221225472]}
+Last solver lines:  10    2000    4492    8652 x 14413      11.28%      802 new    1222 zero         6.40 | 17.61        
+  9      49    6506    2624 x 7691       18.11%       46 new       3 zero         0.30 | 0.38         
+  9      42    6725    2642 x 7670       18.26%       23 new      19 zero         0.25 | 0.33         
+  9      28    6804    3084 x 8581       15.32%       28 new       0 zero         0.27 | 0.34         
+ 10    2000    6837    7163 x 11656      13.91%      686 new    1317 zero         6.00 | 16.44        
+  9    1985    7823    6374 x 9806       16.79%      777 new    1208 zero         6.34 | 16.82        
+  9    2001    8664    6461 x 9629       16.91%      907 new    1094 zero         7.76 | 19.58        
+  9    2004   10432    6884 x 9222       17.11%
