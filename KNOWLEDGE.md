@@ -1,4 +1,4 @@
-Last updated 2026-11-18 22:37 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-18 23:18 by the orchestrator (Claude Opus 5.5)
 
 # Knowledge base: lessons across all rounds
 
@@ -171,6 +171,19 @@ K1-K37: added 2026-11-18, extracted from rounds 1-7 by three agents and merged b
   shells without axis, flat or rank-zero cores.
 - Evidence: proved (refereed). Source: reports/quasisymmetry.tex "Branches closed by proof"; C1-C3, C7, C8, X10
 
+### K41. Generic validity of (AX)(i) by properness at a slice: blocked at one orbit at infinity
+- Lesson: "(i) off a proper algebraic set" follows from the exact slice p0 plus properness of the stage-10 family
+  over p0 (M42 Lemma 1). That hypothesis is equivalent to "p0 is not in the closure of E", and checking it needs
+  ideal elements polynomial in (h0, g0, s0). In the coordinates (s1, s2, nr2, nr3, ni2), the B-faces
+  (B = (2, 4, 1, 3, 2)) of the core vanish on two 2-dimensional cones for every p. So weighted and toric (BKK) closures
+  fail, and syzygy rounds at p0 leave one orbit O* (stage 10: two rounds). Do not brief more weight scans or MV
+  reformulations. The live route is a local analysis at O* with p-dependence.
+- Scope: the B-face structure is exact for all p; the weights {1..5}^5 (and {1..6}^5 with u = s1 + ni2) and the rounds
+  are mod p at p0 (some at three more points). Not shown: that the closure of X10 (not X9) meets O* over p0.
+- Evidence: exact (B-faces) / CLAIM mod p (rest). Source: M42 `theorem.md` Sec. 2-3, `REVIEW.md`; added 2026-11-18 by
+  the referee of M42
+- Reopen if: a weighted blow-up at O* separates the curve C5, or symbolic degree-falling elements appear.
+
 ## B. Methods and tools
 
 ### K18. Structure first, then computation
@@ -318,6 +331,16 @@ K1-K37: added 2026-11-18, extracted from rounds 1-7 by three agents and merged b
   confirms itself. For a decisive claim keep one leg off the library: solve at least one slice with Singular
   (`std` / `vdim`) from text written by other code.
 - Evidence: heuristic (process). Source: `swarm/M39/REVIEW.md`; added 2026-11-18 by the referee of M39
+
+### K42. The (AX)(i) core eliminates with parameter-monomial pivots: lines through a slice are cheap and exact
+- Lesson: through stage 9 every pivot of the elimination to (s1, s2, nr2, nr3, ni2) is a constant times a monomial in
+  h0, g0, s0 (symbolic core in 8-16 s). The stage-10 unknowns a7v, ni7, nr7, s5v have pivots of the same kind on a
+  random line. A full symbolic stage-10 core needs more than 3 GB; on a line through p0 the exact stage-10 core takes
+  60 s. Use lines with exact elimination before planning symbolic jobs, and use the symbolic core (not slice
+  polynomials) when a statement must hold for a family.
+- Scope: (AX)(i), M31 exporter; stage 10 on one line only.
+- Evidence: exact (stage 9), exact on one line (stage 10). Source: M42 `core_sym.py`, `REVIEW.md` (`core_line`);
+  added 2026-11-18 by the referee of M42
 
 ## C. Process
 

@@ -1,4 +1,4 @@
-Last updated 2026-11-18 20:54 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-18 23:18 by the orchestrator (Claude Opus 5.5)
 
 # STATUS (round 8): what is proved, claimed, open
 
@@ -30,7 +30,7 @@ No proof here has been read by a human.
 |---|---|---|---|
 | (AX)(ii-b) | all (h0, g0) with g0 (16 h0 + g0) != 0, stage 9 (M31, two checkers) | all (h0, g0), two primes | line 16 h0 + g0 = 0: s1 = 0. M31 LD: lift B verified (target D_B, degree 427, not a power of h0); orders C/D/E running (29530689-91) for a coprime second target |
 | (AX)(ii-a) | none | 21 slices; guard locus 8 h0 + g0 = 0 complete at both primes (AXP2b: nr2, nr3, ni2 `[1]`) | (h0, g0) symbolic (M27 AXP2: undecided after 24 h; 48 h reruns queued), guard loci h0 = 0 (AXP2h running), g0 = 0 |
-| (AX)(i) | one point (h, g, s) = (1, -2, 3/2) | 34 slices | (h0, g0, s0) symbolic (M25 AX, M27 AXP1: undecided after 24 h; 48 h reruns queued); guard loci h0 = 0 (AXh0), s0 = -2 h0 (AXm2h) running |
+| (AX)(i) | one point (h, g, s) = (1, -2, 3/2) | 34 slices | (h0, g0, s0) symbolic (M25 AX, M27 AXP1: undecided after 24 h; 48 h reruns queued); guard loci h0 = 0 (AXh0), s0 = -2 h0 (AXm2h) running; generic validity over Q: not proved; M42 Lemma 1 (ACCEPTED) reduces it to properness of the stage-10 family at p0 = (1,-2,3/2), blocked at one orbit O* at infinity (B-face structure exact for all p, rest CLAIM mod p; `swarm/M42/REVIEW.md`) |
 | (AX0)(ii) simple zero | none | h symbolic, stage 10, two primes; h = 0 locally (stage 9 is NOT enough: 1554 exceptional h at 32003) | Q |
 | (AX0)(i) simple zero | one slice | slices only | (h, s) symbolic: msolve timeouts at stages 9 and 10 (11 h); needs a lighter formulation |
 | (AX0_2) double zero | none | (i) and (ii), h symbolic, stage 10, two primes, h != 0 | h = 0; Q |
@@ -42,7 +42,7 @@ No proof here has been read by a human.
 
 ## Open questions (guide Sec. 7 numbering)
 
-- Q2 proof of (AX): see table; structural reason for (AX)(i) unknown (M32: mechanism (TR_9), lighter test det M).
+- Q2 proof of (AX): see table; structural reason for (AX)(i) unknown; generic validity: obstruction O* (M42) (M32: mechanism (TR_9), lighter test det M).
 - Q3 crossing with W = 0: done as Theorem A0 for zeros of order <= 5 with h(x0) != 0; open: order >= 6, h(x0) = 0
   with M >= 2, g == 0 on the line.
 - Q4 pressure: reduced to (AX_p) (M35, refereed: Lemma F_p, Theorem A_p ACCEPTED); (AX_p) only at isolated parameter points (mod p); W = 0 crossings and C(p_axis) = 0 not covered.
