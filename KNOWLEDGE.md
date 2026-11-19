@@ -1,4 +1,4 @@
-Last updated 2026-11-19 07:25 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-19 08:56 by the orchestrator (Claude Opus 5.5)
 
 # Knowledge base: lessons across all rounds
 
@@ -94,6 +94,7 @@ K1-K37: added 2026-11-18, extracted from rounds 1-7 by three agents and merged b
   line s = 1, 2, 3 mod 101 and 103, and 14 hits in 16 rows mod 101. Stage 10 holds on the lines s = 1, s = 2, h = 1, h = 0
   (two primes) and at every F_p-point at 5 primes. Plan L+1 worked; the word "isolated" in K7's title does not cover
   this case.
+- Update (M47, 19 Nov): with pressure, chart B of (ii-a) at stage 9 is non-unit at 100 of 101 F_101-points of an h^-line: a generic failure (the profile tails add unknowns), not isolated values. Stage 10 holds at every point of F_101 and F_103 and on the whole line over the closure (PB plus its pivot points, 65521). For pressure, plan chart B at stage 10 directly; the K7 route of appending the stage-9 eliminant does not apply.
 
 ### K8. Exceptional loci without real points are common: plan the real step
 - Lesson: Several statements fail over C only on loci without real points (4h^2 + k^2 = 0 and similar), so a non-unit
@@ -564,6 +565,36 @@ K1-K37: added 2026-11-18, extracted from rounds 1-7 by three agents and merged b
     which was 3-4x slower here.
 - Scope: msolve 0.11.0; M48's cores (stage 10, 5-7 variables).
 - Evidence: measured (M48 `NOTES.md` 04:35 and 05:14-05:22). Source: M48; added 2026-11-19 by the referee of M48
+
+### K61. Parameter coordinates adapted to the indicial table: whole planes with numeric pivots
+- Lesson: For (AX_p), take h^ = h0 + (p0 + l0)/2 and c0 = p0 + l0 (with g0, p0) as the parameters. At fixed
+  (h^, g0), (ii-b) and chart B of (ii-a) then eliminate with numeric pivots over the whole (c0, p0)-plane: stage 10,
+  `[1]` in about 30 s and 0.2 GB, no guard. In the original coordinates a single line (M35's p0-line) gave degree 27
+  and no answer at 2 GB, because h^ and c0 move with p0.
+- Scope: (AX_p) stage 10, elimination orders that take structural pivots first.
+  - Not every candidate pivot is free of (c0, p0): the mr_0 coefficient of the table contains 4 h^ c0.
+  - A plane at one (h^, g0) says nothing about other (h^, g0).
+  - The h^ direction stays expensive. Chart B on an h^-line: `[1]` in 179 s, 11.6 GB (cluster). On the
+    (h^, g0)-plane: no answer at 71 GB, 10000 s, F4 degree 16.
+- Evidence: CLAIM mod p (two primes at one plane; second solver with its own elimination). Source: M47 theorem.md
+  Sec. 1, 3, NOTES.md; `rounds/R8/cluster_out/M47_PB/`; `swarm/M47/REVIEW.md`; added 2026-11-19 by the referee of M47
+- Reopen if: a formulation with h^ symbolic decides chart B on a plane (block elimination of the top deviations).
+
+### K62. Symbolic exports by evaluation and interpolation: measure the degree, check off the grid
+- Lesson: When the symbolic generator is the wall, rebuild the export from numeric engine runs at the nodes of the
+  lower set {|alpha| <= D} of a tensor grid, and solve the Vandermonde system mod p (M47 `interp.py`).
+  - Measure D as the t-degree of the conditions on one random line that moves all parameters (one one-symbol run).
+    Do not extrapolate D from weights at a lower stage.
+  - Use the export only after direct runs at random points off the grid agree. A wrong D or a bad node survives one
+    point with probability at most about D/p.
+  - A job chained with `afterany` on the export also runs when the check failed, so it must test for "CHECK OK".
+- Scope: (AX_p), four parameters.
+  - Stage 10: D = 11, attained in E6[X^3] and E8[X^1]. 1365 nodes of 3-4 min each, about 60 core-hours per prime.
+  - The per-row weight grows by 2 per X-order (E6[X^r] up to 7 + 2r).
+  - Validated by exact identity with the direct export at stage 8: four parameters (referee) and planes (lane). A
+    fault was caught by the check.
+- Evidence: exact at stage 8; the stage-10 use is CLAIM until G4's check passes. Source: M47 `interp.py`,
+  `cluster/README.md` G4; `swarm/M47/REVIEW.md`; added 2026-11-19 by the referee of M47
 
 ## C. Process
 
