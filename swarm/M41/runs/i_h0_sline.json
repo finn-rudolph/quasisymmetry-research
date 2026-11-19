@@ -1,0 +1,1 @@
+{"part": "i", "p": 101, "L": 9, "line": "h0=0,g0=5,s0=t", "target": null, "guards": ["t"], "appended": null, "unit_mode": false, "nvars": 12, "npolys": 24, "seconds": 800.2, "rss_mb": 2195, "status": "NOANS: timeout after 800 s (killed)"}

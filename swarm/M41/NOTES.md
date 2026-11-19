@@ -1,4 +1,4 @@
-Last updated 2026-11-18 23:12 by M41 (Claude Opus 5.5)
+Last updated 2026-11-18 23:38 by M41 (Claude Opus 5.5)
 
 # M41 notes: exceptional set of (AX)(i), (ii-a) by census over F_p
 
@@ -87,3 +87,12 @@ CEN2 partly; local (ii-a) census p = 37 running; stage-9 census of (ii-a) on h0 
 - 23:05 (ii-a) F_41^2 complete: 1640 points, no hit. Running locally: (ii-a) 43, 47, 53, 59, 61 in turn
   (`local_seq.py`, 2 slabs); (i) over F_31^3 (27900 points, 1 core); probe: (i) stage 9 on h0 = 0 along the s-line
   g0 = 5 by RUR (is E_9(i) on h0 = 0 a curve?).
+- 23:20 (i) stage 9 on h0 = 0 along the s-line g0 = 5 (RUR, p = 101): no answer in 800 s, 2.2 GB. Line computations
+  in M31 variables do not fit locally (s-line of (i), h0 = 0 line of (ii-a), both forms). DEAD locally; CEN3 on the
+  cluster.
+- 23:35 the in-system stage-9 hit (0, 25) mod 101 of (ii-a): legs A (census raw route: NOT, vdim 1) and C (Singular
+  std: NOT, basis of 14 elements as msolve's 14 leading monomials) agree. Leg B (qslib.engines.axis) at h0 = 0 is heavy
+  in its variables: msolve > 12 min, 1.7 GB for nr2 (stopped).
+- X37 (23:15-23:18): (ii-a) at stage 10, nr2 = 0 implies ni2 = 0 for all (h0, g0), two primes (h = 0 exact over Q):
+  only the target nr2 matters for E_10(ii-a).
+- (ii-a) F_43^2 nearly complete (no hit); local queue: 47, 53, 59, 61; (i) F_31^3 running (h0 = 0 plane slow, ~4 s/pt).
