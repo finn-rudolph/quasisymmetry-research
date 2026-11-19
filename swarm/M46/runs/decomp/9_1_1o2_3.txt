@@ -1,0 +1,34 @@
+p 1,1/2,3 rows 9 killed None 15.0s 35MB
+dim 2
+component: dim 2 deg 1 ngens 3
+nr2,
+s1v+ni2,
+nr3
+end
+component: dim 2 deg 6 ngens 3
+33*s1v-64*nr2^2+34*ni2,
+1089*s2v+286720*nr2^4-235224*nr2*nr3-8960*nr2^2*ni2+70*ni2^2,
+475136*nr2^6-784080*nr2^3*nr3+323433*nr3^2-47616*nr2^4*ni2+39204*nr2*nr3*ni2+1140*nr2^2*ni2^2-8*ni2^3
+end
+component: dim 1 deg 2 ngens 4
+2*nr2^2+3*ni2,
+s1v+2*ni2,
+9*nr3+2*nr2*ni2,
+3*s2v-2*ni2^2
+end
+component: dim 1 deg 2 ngens 4
+184*nr2^2-3*ni2,
+23*s1v+22*ni2,
+207*nr3-8*nr2*ni2,
+1587*s2v-392*ni2^2
+end
+component: dim 2 deg 1 ngens 3
+s1v+ni2,
+nr3,
+4*s2v+64*nr2^2*ni2-ni2^2
+end
+component: dim 2 deg 1 ngens 3
+255*s1v+64*nr2^2+254*ni2,
+nr3,
+13005*s2v-163840*nr2^4+240128*nr2^2*ni2-3712*ni2^2
+end
