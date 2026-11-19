@@ -107,6 +107,12 @@ def main():
         if line.startswith('CORE '):
             _, st, p = line.split(' ', 2)
             mine.append((int(st), parse_q(p, ctx)))
+    fault = os.environ.get('M50_FAULT', '')
+    if fault in ('c9', 'c10'):                     # negative controls: perturb one e50 core polynomial
+        k = [i for i, (st, f) in enumerate(mine) if (st <= 9) == (fault == 'c9')][-1]
+        st, f = mine[k]
+        mine[k] = (st, f + ctx.gens()[NAMES.index('s1v')] ** 2)
+        print('NEGATIVE CONTROL %s: s1v^2 added to e50 core polynomial %d (stage %d)' % (fault, k, st))
     print('e50 line core: %d polys, stages %s' % (len(mine), [s for s, f in mine]))
     M9 = [f for s, f in mine if s <= 9]
     M10 = [f for s, f in mine]

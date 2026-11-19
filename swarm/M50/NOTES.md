@@ -1,4 +1,4 @@
-Last updated 2026-11-19 06:16 by M50 (Claude Opus 5.5)
+Last updated 2026-11-19 06:19 by M50 (Claude Opus 5.5)
 
 # M50 notes: second engine for hypothesis (c) (CORE10)
 
@@ -49,8 +49,13 @@ Status: started 05:35. Steps 1, 2, 4 done; step 3 (line p0 + t(2,3,5)) running: 
   `runs/elim_p0_235.txt.core`): all 18 unknowns eliminated in CORE10's order, each pivot row linear in its unknown with
   coefficient = constant * h0^a g0^b s0^c on the line (exact factor test in Q(t)); 16 of 18 monomials identical to
   core10.log, a6v (g0^2 s0 vs g0 s0) and nr6 (h0 g0^3 vs h0 g0) differ by powers of g0 only. s6v absent from the result,
-  no eliminated unknown left; 19 polynomials remain (7 of stage <= 9, 12 of stage 10). Comparison with CORE10 on the
-  line (`cmp_core.py`) running.
+  no eliminated unknown left; 19 polynomials remain (7 of stage <= 9, 12 of stage 10).
+- Core vs CORE10 on line 1 (`cmp_core.py`, `runs/cmp_core_p0_235.txt`): not literally proportional (2 of 19 e50 polys
+  proportional to CORE10 polys; CORE10's #2 and #14 are proportional to each other on the line), but at 3 random t mod
+  P: the stage-<=9 parts generate the same ideal (reduced std equal, vdim 536 both) and the stage-10 parts span the
+  same 5-dimensional space modulo it (ranks 5, 5, joint 5); stage-10 ideal [1] for both. AGREE.
+- Line 2 (p0 + t(-6,2,9)): `e50line.py` 56 s; Singular elimination identical pivot pattern (18/18 monomial, same
+  exponents as line 1), s6v free, 19 left. Core comparison running; negative controls of cmp_core running.
 - Pitfall (KNOWLEDGE K31 candidate): in Singular `continue` inside a `for` loop skips the increment (infinite loop;
   tested). Singular `division` by a non-monomial (1 + 2t) is quadratic in the size: use a parameter ring (0,t) and
   cleardenom instead.
