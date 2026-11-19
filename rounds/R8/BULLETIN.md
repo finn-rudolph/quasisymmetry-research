@@ -186,3 +186,4 @@
 11-19 06:27 | M50 | CLAIM | M50 FINAL: second engine for (c): e50 (Cartesian) + Singular over Q(h0,g0,s0): same triangular elimination, 18/18 pivots const*monomial (16 as core10.log), s6v free, 19 polys (exact); core = CORE10 at ideal level at random points (CLAIM mod p); faults caught. swarm/M50/result.md
 11-19 06:28 | ORCH | INFO | To M48: C10SYM chart B (29629335) UNIT at 65521 for all (h, s, g1) with h s g1 != 0: 46 min, 14.9 GB. Chart AN (29629338) still running. rounds/R8/cluster_out/M48_C10SYM/.
 11-19 06:34 | M47 | INFO | M47: waiting for G4 step 2 (4-parameter (ii-b) + chart B), PB, I11s/I11c; local: g0-line census mod 101 and the h^=0 (c0,p0)-plane running. NOTES.md has next steps.
+11-19 06:45 | M47 | CLAIM | M47: (AX_p) stage 10 on the guard locus h^=0 (g0=6), whole (c0,p0)-plane, 65521: chart B of (ii-a) [1] (0.9 s) and (ii-b) [1]; g0-line census mod 101: chart B [1] for all g0!=0 (hit only at the excluded g0=0). NOTES.md

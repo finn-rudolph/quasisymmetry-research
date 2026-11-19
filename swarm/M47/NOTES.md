@@ -1,4 +1,4 @@
-Last updated 2026-11-19 06:38 by M47 (Claude Opus 5.5)
+Last updated 2026-11-19 06:45 by M47 (Claude Opus 5.5)
 
 # M47 notes: (AX_p) with symbolic parameters ((ii-b) and chart B of (ii-a) at stage 10)
 
@@ -111,8 +111,13 @@ hh-dependent pivots make the pressure line hard; the (c0, p0)-plane (tails prese
 - Engine legs (K38/K40): stage-10 hc p0-line at p0 = 1/2 == hp slice (1, 6, 1/2, -1/3) exactly; referee's
   `swarm/M35/review_checks/cart8.py 1 9` (Cartesian residuals of the one-system vs the engine's conditions through
   E8[X^0], random rational data): ALL OK (rerun 06:4x).
-- Running: g0-line census mod 101 (stage 10); chart B on the lines hh = t g0 (t = 5/4, 1/3, -1/4, 1) inside the
-  (hh, g0)-plane export, g0 a unit.
+- hh = 0 (c0, p0)-plane at g0 = 6, stage 10, 65521: chart B `[1]` 0.9 s; (ii-b) s1 `[1]` 0.1 s, chart nr3 `[1]`,
+  chart ni3 `[1]`; numeric pivots, no guard (work/plane_hh0.txt). (M35's native (ii-a) slice on hh = 0 timed out at
+  stage 11, but for the FIRST target nr2.)
+- g0-line census mod 101 (hh, c0, p0) = (13/12, 1/6, 1/2), stage 10: chart B `[1]` at all g0 != 0; the one hit is
+  g0 = 0 (excluded by W != 0; positive control).
+- Ratio lines hh = t g0 inside the (hh, g0)-plane export (g0 a unit; all pivots monomials): t = 5/4: chart B `[1]`
+  3.1 s (6 polys / 4 unknowns); t = 1/3, -1/4, 1 running.
 - PB registered (cluster msolve on the hh-line and (hh, g0)-plane chart-B inputs, `cluster/inputs/`); G4G (guard
   loci after G4) written in cluster/README.md, not registered.
 
