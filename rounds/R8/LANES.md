@@ -1,8 +1,8 @@
-Last updated 2026-11-19 07:47 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-19 08:19 by the orchestrator (Claude Opus 5.5)
 
 # Round 8: lanes
 
-Status: started 18 Nov 14:31 with M39 (the user's choice). Running: M47, M51; M52 ((ii-a) first target, all (h0, g0) mod p) and M53 (exactness pilot over Q) after their prior-art checks (the user's choice, 19 Nov). X37 refereed. Round 7's lanes have all ended (M35 last, 18 Nov
+Status: started 18 Nov 14:31 with M39 (the user's choice). Running: M47, M51; M53 (exactness pilot over Q, one parameter); M52 ((ii-a) first target, all (h0, g0) mod p) after its prior-art check (both the user's choice, 19 Nov). X37 refereed. Round 7's lanes have all ended (M35 last, 18 Nov
 ~08:40; refereed: `swarm/M35/REVIEW.md`).
 
 ## Candidates under discussion
@@ -27,3 +27,4 @@ Status: started 18 Nov 14:31 with M39 (the user's choice). Running: M47, M51; M5
 | M49 | measurement for condition (O) at O* (degree in p of the dual space; cluster request if small) and a second engine for (c); 1.5 h; prior-art: M46's `REVIEW.md` (`swarm/M49/MISSION.md`) | Fable max, cores 8-11 | 19 Nov 04:11 | ended ~04:52 (40 min): D = 16 on two lines (lex RREF; 29 in the 5-variable form), so the exact certificate for (O) is feasible: cluster OCERT submitted (29628297-300); on the line p0 + t(2,3,5) the certificate is exact over Q(t), giving L(O*(p0)) = 17 over Q; (c) reproduced on two lines (same code) (`result.md`); OCERT verified; refereed with OCERT: certificate ACCEPTED (exact, two verifiers), L(O*(p0)) = 17 over Q ACCEPTED, generic validity of (AX)(i) at stage 10 PROVED GIVEN (c) (one engine) (`REVIEW.md`) |
 | M50 | a second engine for hypothesis (c) of generic validity of (AX)(i) (independent exporter at sample points, Singular elimination on one line); 2 h; prior-art: M49's `REVIEW.md` (`swarm/M50/MISSION.md`) | Opus max, cores 8-11 | 19 Nov 05:33 | ended ~06:10 (1 h): independent exporter e50 + own Singular elimination over Q(h0,g0,s0) reproduce (c) exactly; raw systems and cores agree with CORE10 at sample points mod p; refereed: (1), (3) ACCEPTED, (2), (4) CLAIM; STATUS now says (c) on two engines (`REVIEW.md`) |
 | M51 | (AX)(i) at stage 10 for all parameters mod p from the symbolic core (charts, gate on a plane, one cluster request), and h0 = 0 (`swarm/M51/MISSION.md`, corrected after `PRIOR_ART.md`); referee: Opus | Opus max, cores 8-11 | 19 Nov 07:39 | running |
+| M53 | exactness pilot over Q, one parameter: calibrate on chart B of (ii-a) along g0 = 6, then lift one complete one-parameter mod-p statement ((AX0)(ii) or (AX0_2) with h symbolic) to Q; re-scoped by `PRIOR_ART.md` (two parameters out of reach) (`swarm/M53/MISSION.md`); referee: Opus | Opus max, cores 4-7 | 19 Nov 08:19 | running |
