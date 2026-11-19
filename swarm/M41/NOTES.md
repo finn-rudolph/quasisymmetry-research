@@ -1,4 +1,4 @@
-Last updated 2026-11-18 22:55 by M41 (Claude Opus 5.5)
+Last updated 2026-11-18 23:12 by M41 (Claude Opus 5.5)
 
 # M41 notes: exceptional set of (AX)(i), (ii-a) by census over F_p
 
@@ -78,3 +78,12 @@ CEN2 partly; local (ii-a) census p = 37 running; stage-9 census of (ii-a) on h0 
   same by `--rur 1` (msolve -P 1).
 - p = 41 is a bad prime for the stage-9 cover: deg9 337 or lower at all 51 sampled points (no 338).
 - Lesson (tooling): `pgrep -f PATTERN` in a waiting loop matches the waiting shell's own command line: wait on PIDs.
+- 23:00 the stage-9 eliminant on h0 = 0 by `--rur 1` (msolve -P 1) also SIGSEGV at 2.8 GB (458 s): both forms exceed
+  3 GB locally. Requested on the cluster: CEN3 (README; 65521 and 32003, targets nr2 and ni2: stage-9 RUR eliminant,
+  then stage 10 with it appended, plus the second engine `axis_line_test.py`). CEN4: stage-9 census of h0 = 0 at the
+  16 CEN2 primes 211-283 (in-system positive control; `CEN_L=9` in census_job.sh).
+- 23:02 M40's (R)-failure point (h,g,s) = (1,3,39) mod 53 for (i): my census says unit at stage 10 (deg9 536), as M40's
+  own stage-10 test.
+- 23:05 (ii-a) F_41^2 complete: 1640 points, no hit. Running locally: (ii-a) 43, 47, 53, 59, 61 in turn
+  (`local_seq.py`, 2 slabs); (i) over F_31^3 (27900 points, 1 core); probe: (i) stage 9 on h0 = 0 along the s-line
+  g0 = 5 by RUR (is E_9(i) on h0 = 0 a curve?).
