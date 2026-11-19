@@ -150,7 +150,24 @@ and is prime to g: m-bar is a constant. Contradiction. QED
 
 ## 4. Evidence, controls and reproduction
 
-TBD
+- **Identities.** `verify_flint.py` (python-flint fmpz_mpoly in Z[h0, g0], every x-monomial of sum N x^m F_i compared
+  with D at x^0 and with 0 elsewhere; asserts D != 0) and `verify_sing.py` (written separately: own parsing of both
+  JSON files, all arithmetic in Singular over Q in the full ring, S = D - sum C_i F_i, term counts compared): TBD.
+  Faults: +1 on numerator coefficients 12345 and 273000, on D coefficient 100, a deleted numerator term (degasc,
+  flint: FAILED each); TBD.
+- **Reconstruction stability.** The same content hash from 40 and from 64 primes (degasc), from 55 and from 80 primes
+  (nat), TBD (degasc_rev). Every prime gave the same shapes, supports and degrees; the spare interpolation lines
+  (10-14 above the h0-degree) vanished at every prime.
+- **Exact local data** (Sec. 3.2): `exact_geom.py`, `origin_exact.py` on the exact certificates (runs/*.txt).
+- **Modular part** (Sec. 3.3): `closure_check.py` at 2147483647 from the exact certificates; the same numbers at
+  2147483587 and 2147483477 with the per-prime denominators (`res_modp.py`).
+- **K57 (second engine).** `control/k57_point.py`: at (h0, g0) = (5, -23) mod 2147483629 and (-7, 11) mod 2147483587,
+  M50's independently written exporter e50 and M31's export (the input of X37's chart B) give the same ideal on
+  nr2 = 0 at stage <= 9 and <= 10 (Singular, text written outside qslib); e50 alone gives ni2 = 0 there; a planted
+  monomial in one e50 stage-10 row is detected (`control/k57_point_*.txt`).
+- **K64 (positive control).** TBD.
+- **Reproduction.** `bash swarm/M57/rerun.sh` regenerates the certificates, all checks and Lemma C's numbers (about
+  1.5 h on 4 cores); the content hashes are in `runs/manifest.json`.
 
 ## 5. Trust base and scope
 
