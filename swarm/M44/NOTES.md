@@ -1,4 +1,4 @@
-Last updated 2026-11-19 00:50 by M44 (Claude Fable 5.2)
+Last updated 2026-11-19 01:30 by M44 (Claude Fable 5.2)
 
 # M44 notes: an exact (W)-only equilibrium with nested tori, or a precise obstruction
 
@@ -62,7 +62,27 @@ equivalently: the Lagrangian change of |B| vanishes and the displaced lines are 
 In the meridional plane: planar displacement V(r,z) with strain s_bb = 0, s_bn = r a(psi); xi_phi from div xi = 0;
 one more scalar equation (the phi-component). Near-axis count in the corner: no free function at O(eps) (g_2 is fixed
 by the base), one function condition per odd order n >= 3 on the base alone: unknowns (f = sqrt(B0), v_2, v_4, ...),
-overdetermined from order 5. Decide by exact differential elimination: file `corner.py` (in progress).
+overdetermined from order 5. Decide by exact differential elimination.
+
+Corner results so far (all exact, sympy; files in `corner/`):
+- `corner.py`: the series equations (ir), (iz), (iphi) through r^5; base psi = sum a_2k(z) r^2k, a_2 = f^2/2
+  (f = sqrt(B0)), Grad-Shafranov with p' = P1 + P2 psi; unknowns Vr = v0 + v2 r^2 + v4 r^4, Vz = w1 r + w3 r^3 + w5 r^5.
+- Order 1: w1 = -2 alpha/f + tilt, v0' = 4 alpha/f - tilt, C0 = -2 A0 (alpha = sqrt2 A0; normalised alpha = 1, tilt 0):
+  the axis slope is proportional to 1/f = flux-tube radius. No condition.
+- Order 3 (`elim5.py`, first half; hand check in g = 1/f): with y = v2/f,
+      (I)  y' = g g''/2 + 3 g'^2/2 + P1 g^4/4 - kappa,
+      (II) g'' y = -g^2 g'''/2 - g'^3/2 + P1 g^4 g' + mu g'      (kappa, mu constants from A1, C1)
+  so v2 is algebraic in the jets of f and the base must satisfy ONE 4th-order ODE  f'''' = Phi(f,f',f'',f''')
+  (denominator 8 f^3 (f f'' - 2 f'^2) = -8 g'' / g^6...; 3 constants P1, A1, C1). Solutions exist locally (a 7-parameter
+  family; 4 modulo translation and the two scalings): at order 3 the corner is NOT obstructed.
+- Independent check (`check_euler.py`, exact): with this solution inserted, the Eulerian linearised force balance
+  (3 components, B1 = curl(xi x B0), p1 = -xi.grad p0) vanishes at r^0..r^3 and the linearised triple product at
+  r^2, r^4. So the strain formulation is right through order 3.
+- Order 5 (`elim5.py`, second half): C5: (v4/f^3)' = src; E4: (f f'' - 2 f'^2) v4 + c0 = 0; consistency is ONE relation
+  R(f, f', f'', f'''; A1, C1, P1, A2, C2, P2) = 0 (irreducible numerator, 177 terms, degree 18 in the jets, affine in
+  A2, C2, P2) that must hold along a solution of the 4th-order ODE: overdetermined, as counted.
+  NEXT: decide whether any solution of f'''' = Phi stays in {R = 0} (Taylor coefficients of R along the solution:
+  rank test, then exact elimination). File `ord5.pkl` holds R.
 
 ## Dead ends
 
