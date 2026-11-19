@@ -1,4 +1,4 @@
-Last updated 2026-11-19 02:13 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-19 02:49 by the orchestrator (Claude Opus 5.5)
 
 # Knowledge base: lessons across all rounds
 
@@ -129,7 +129,8 @@ K1-K37: added 2026-11-18, extracted from rounds 1-7 by three agents and merged b
   The closed-toroidal-line branch around a regular axis with |B| varying on the axis exists only in (W): Boozer QS needs
   |B| constant on a regular axis. Four lanes (L2, M7, X1, X14) worked on this branch.
 - Scope: definitions and axis condition proved (C1, L4 Lemma 2); finite closed-line zeros certified (X1, X14), no
-  periodic axis.
+  periodic axis. M44: the B_phi = 0 symmetric corner is obstructed at r^5 (K50); M7's planar S4 number is not a
+  floor (K52).
 - Evidence: proved + computer-assisted. Source: C1 `NOTES.md` R2, R8; L2, M7, X1, X14 `result.md`
 - Reopen if: aiming at a (W)-only example (the user, 18 Nov: interesting, though not an answer; nonexistence is
   wanted for (B), `PROBLEM_STATEMENT.md`); a non-resonant closed-line branch in form (B).
@@ -204,6 +205,18 @@ K1-K37: added 2026-11-18, extracted from rounds 1-7 by three agents and merged b
   the rest float64 CLAIM. Source: M45 `theorem.md`, `result.md`, `REVIEW.md`; added 2026-11-19 by the referee of M45
 - Reopen if: a one-torus argument that uses the nonlinear structure, or a non-symmetric nonlinear one-torus
   solution that extends to the second neighbourhood.
+
+### K50. The symmetric corner of the closed-line (W) branch is obstructed at r^5
+- Lesson: L2's (W) branch (B0 varying, closed lines) does not bifurcate by a first-order bending from an
+  axisymmetric B_phi = 0 bumpy cylinder whose B0 is non-constant with a critical point (every periodic B0): the
+  r^5 conditions have no common zero at any extremum. Perturbing mirror fields this way gives no (W)-only example.
+- Scope: bending leading term (m = 1, A0 != 0), through r^5. Exact at extrema, mod p at inflection points.
+  Monopole profile B0 ~ (z - z0)^-2 passes r^5. NOT shown: g'g'' != 0 throughout, constant B0, B_phi != 0 bases,
+  A0 = 0 or m >= 2 leading terms, finite c_a, any torus at finite N (c_a -> 0 is impossible for a closed axis at
+  fixed N).
+- Evidence: proved, computer-assisted (referee ACCEPTED). Source: M44 `theorem.md`, `REVIEW.md`; added 2026-11-19
+- Reopen if: a straight-axis symmetric base with B_phi != 0 (shear-free integer rotation per period), or a
+  non-axisymmetric straight-axis (W) limit.
 
 ## B. Methods and tools
 
@@ -434,6 +447,19 @@ K1-K37: added 2026-11-18, extracted from rounds 1-7 by three agents and merged b
   Determine the codimension before reading "no kernel on a scan" as rigidity, or a found kernel as generic.
 - Evidence: numerical, referee-reproduced. Source: M45 `onetorus.py`, `regular.py`, `hp.py`, `theorem.md`
   Lemma 3, `REVIEW.md`; added 2026-11-19 by the referee of M45
+
+### K51. Certificates through minors when the system is affine in some unknowns
+- Lesson: if E = M0(p) + M(p) o, a common zero puts (1, o) in ker M, so all maximal minors vanish. A Macaulay
+  certificate sum c_S D_S^h = h^D in the few variables p (pivots mod a 62-bit prime, exact fmpz solve) took
+  6-60 s where Singular std / modStd over Q gave nothing in 20 min. Two checkers that share the code producing
+  the certified polynomials are one engine for that step: recompute the polynomials with another library.
+- Evidence: exact (refereed). Source: M44 `corner/cert_minors.py`, `check_cert_sing.py`, `REVIEW.md`; adds to K23
+
+### K52. Before quoting a least-squares floor, look at the Jacobian spectrum at the endpoint
+- Lesson: M7's planar S4 "floor" 1.9e-6 on L2's branch was not converged: cond(J) about 1e11, 28 singular values
+  below 1e-4, Gauss-Newton steps O(1) in them; a trust-region solver keeps lowering it (1.82e-6 -> 1.78e-6 in
+  60 steps at M = 12, 9.0e-7 at M = 16). Planar S4 at finite c_a is undecided, leaning neither way.
+- Evidence: numerical (float64), reproduced by the referee. Source: M44 `result.md` item 1, `spec.py`; adds to K24
 
 ## C. Process
 
