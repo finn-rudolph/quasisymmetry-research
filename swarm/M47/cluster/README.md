@@ -76,3 +76,22 @@ Stage 11 generators take 20-40 min with numbers; with one symbol locally about 3
 
 **Answers.** `[1]`: the statement holds there (CLAIM, one prime; 32009 next). Non-unit: candidate exceptional values
 at stage 11; keep the basis. NO ANSWER: report the F4 degree. Priority: below G4.
+
+## PB
+
+**What.** Chart B of (ii-a) at stage 10 (nr2 = 0 => ni2 = 0; X37's b-variables, chart b1; the line file has one
+inverse for b1 x guards, the plane file one inverse per guard) on the two pieces that the workstation cannot decide below 3 GB (SIGSEGV after 7-11 min):
+- `swarm/M47/cluster/inputs/PB_hline_chartB.ms` (97 KB): the hh-line, (g0, c0, p0) = (6, 1/6, 1/2); 8 polys in 6
+  unknowns + hh, degree 26; guards inverted: hh - t g0 for t = 5/4, 1/3, -1/4 and two values from p2.
+- `swarm/M47/cluster/inputs/PB_plane_chartB.ms` (0.5 MB): the (hh, g0)-plane, (c0, p0) = (1/6, 1/2); 8 polys in 5
+  unknowns + hh, g0, degree 26; guards hh, g0 and five lines hh = t g0.
+Both are written by `pgen.py` (commands in NOTES.md) and pass the linter. The vacuum-limit hh-line in the same
+formulation is `[1]` in 4 s locally; the (c0, p0)-plane at fixed (hh, g0) in 27 s.
+
+**Command** (one job, 32 cores, 128 GB, 6 h, mit_preemptable):
+
+    qslib/cluster/gen_solve.sh -S -G g2 -m 2000 -t 10000 -o OUT -- swarm/M47/cluster/inputs/PB_hline_chartB.ms swarm/M47/cluster/inputs/PB_plane_chartB.ms
+
+**Answers.** `[1]`: chart B holds on that line / plane off the guards (CLAIM, 65521). Non-unit: please return the
+basis (it carries the exceptional parameter values at stage 10). NO ANSWER: the F4 degree reached and peak memory
+(it tells whether the four-parameter chart-B file of G4 has any chance). Priority: medium; it informs G4 step 2.
