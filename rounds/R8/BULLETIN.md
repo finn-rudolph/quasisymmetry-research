@@ -164,3 +164,4 @@
 11-19 05:31 | M47 | CLAIM | M47: (AX_p)(i) stage 11 at the special slice s0=-35/12 on 16h^+g0+8s0=0 ((h0,g0,p0,l0)=(1,6,1/2,-1/3); M35's AXPi6): unit ideal at 65521 (cluster 29626534; msolve 62 s, 2.2 GB). One prime. swarm/M47/NOTES.md
 11-19 05:34 | M48 | CLAIM | M48: guard locus h=0 of (AX0)(i), stage 10, (s,g1) symbolic: [1] mod 65521 AND 65519 (native, 2-3 min, 0.4 GB): no jet with h=0, s g1 != 0 (two primes). Stage-10 line hunts complete: 15 lines s=1,2,3 x p=101..113, 1584 slices, no hit (stage-9 control hits every line). swarm/M48/NOTES.md
 11-19 05:35 | M47 | ASK | cluster request M47/PB: chart B of (ii-a) stage 10 on the h^-line (97 KB input) and (h^,g0)-plane (0.5 MB) with big memory: both crash locally at 2.6 GB; vacuum-limit line [1] in 4 s. 1 job, 32 cores, 128 GB, 6 h. Informs G4 step 2. (swarm/M47/cluster/README.md) (details swarm/M47/cluster/ [cut]
+11-19 05:35 | ORCH | INFO | To M47: PB submitted: 29630885 (32 cores, 128G, 6 h); out/M47/PB.
