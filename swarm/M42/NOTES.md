@@ -15,4 +15,22 @@ K = Q(h0, g0, s0), has <= 536 points" + exact slice at p0 = (1, -2, 3/2) in the 
 ## Log
 - 21:40 `core_slice.py 1 -2 3/2`: p0 core = 5 polys in (s1v, s2v, nr2, nr3, ni2), tdeg 6,8,5,7,9 (as prior art);
   stage 10 adds 13 polys. `faces.py`: A-faces = nr2^k * (linear form in ni2, nr2, s1); B-faces 16..54 terms.
-- 21:48 writing `core_sym.py` (symbolic core, parameter pivots non-zero at p0, guards recorded).
+- 21:42 writing `core_sym.py` (symbolic core, parameter pivots non-zero at p0, guards recorded).
+- 21:45 `core_sym.py 9` (7.8 s): SYMBOLIC stage-9 core = 5 polys in x = (s1v, s2v, nr2, nr3, ni2) over Q[h0,g0,s0],
+  tdeg_x 6,8,5,7,9, 783..14032 terms; guards g0, s0, h0 (non-zero at p0). `check_p0.py`: specialised at p0 it is
+  proportional polynomial by polynomial to the slice core, same x-supports (64,135,43,94,190: no coefficient
+  vanishes at p0); vdim 536 at 65521 and 32003. (L=10 symbolic ran out of memory: stage 10 only at p0.)
+  s2v occurs linearly in polys 0, 2, 3 (degree 2 in 1, 4).
+- 21:48 `bzero.py`: zero set of the 5 B-top forms (B=(2,4,1,3,2)) in C^5 at p0, mod 32003: dim 2 cone, SIX
+  components: {nr2=nr3=0, s1+ni2=0} (dim 2), deg-6 curve cone in the torus (dim 2), two single B-orbits (dim 1),
+  {nr3=0, s1+ni2=0, s2=8nr2^2 ni2+c ni2^2} (dim 2), {nr3=0, s1=c nr2^2+c' ni2, s2=...} (dim 2).
+  SAME structure (dims 2,2,1,1,2,2; degs 1,6,2,2,1,1) at (3,5,7), (2/3,-7/5,11/4), (-5/2,9,1/3): structural.
+- 21:50 Observation (logic): rank semicontinuity moves information from p0 to generic p only in the wrong direction
+  for degree falls (left kernels can jump UP at p0); any certificate of "D <= 536" must contain symbolic-in-p
+  information on the cancellations at infinity (syzygies of top forms, or persistence of the facial roots).
+- 21:52 `inB_p0.py`: at p0 the fibre GB w.r.t. wp(B) has 115 elements of B-degree 6..24 (vdim 536); ONE round of
+  syzygy residuals of the B-top forms leaves dim(T1) = 2 (components dim 1 deg 2, dim 2 deg 1). `rounds_p0.py` running.
+- 21:58 `mvtest.py` (+ `jl/mv.jl`, HomotopyContinuation's MixedSubdivisions): MV of the generic supports (0 added)
+  = 628 (= M31). Substituting s1 = u - ni2 (or ni2 = u - s1): supports shrink (43->41, 94->92, 190->187: structural
+  cancellations), MV = 618. Idea: find a formulation with MV = 536 (Li-Wang: #isolated roots in C^n <= MV for EVERY
+  p, so this would give the upper bound generically AND at p0 with no properness argument).

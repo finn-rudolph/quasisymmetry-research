@@ -1,0 +1,17 @@
+raw conditions: 55, 13.0s
+  new guard s0 value at p0 3/2
+  pass 9: eliminated a6v (stage 9, pivot -34560*g0*s0), 54 polys, max terms 23429, 13.7s
+  pass 9: eliminated ni6 (stage 9, pivot 2880*g0^3), 53 polys, max terms 33511, 14.7s
+  new guard h0 value at p0 1
+  pass 9: eliminated nr6 (stage 9, pivot -46080*h0*g0), 52 polys, max terms 43177, 16.1s
+  pass 9: eliminated a5v (stage 8, pivot -3840*g0*s0), 51 polys, max terms 61157, 17.9s
+  pass 9: eliminated ni5 (stage 8, pivot -480*g0^2), 50 polys, max terms 77810, 20.4s
+  pass 9: eliminated nr5 (stage 8, pivot 3840*h0*g0), 49 polys, max terms 90258, 23.7s
+  pass 9: eliminated a4v (stage 7, pivot -384*g0*s0), 48 polys, max terms 99545, 27.7s
+  pass 9: eliminated ni4 (stage 7, pivot -48*g0^2), 47 polys, max terms 124306, 32.7s
+  pass 9: eliminated nr4 (stage 7, pivot 384*h0*g0), 46 polys, max terms 130511, 39.3s
+  pass 9: eliminated s4v (stage 9, pivot -12288*h0^3*g0^4*s0), 45 polys, max terms 123901, 46.1s
+FLINT exception (General error):
+    Unable to allocate memory (31787289).
+timeout: the monitored command dumped core
+swarm/sw: line 107: 187607 Aborted                    taskset -c "$cores" timeout "$t" "$py" "$@"

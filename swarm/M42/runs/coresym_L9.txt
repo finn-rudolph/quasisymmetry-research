@@ -1,0 +1,20 @@
+raw conditions: 37, 2.6s
+  new guard s0 value at p0 3/2
+  pass 9: eliminated a6v (stage 9, pivot -34560*g0*s0), 36 polys, max terms 4873, 2.7s
+  pass 9: eliminated ni6 (stage 9, pivot 2880*g0^3), 35 polys, max terms 4845, 2.8s
+  new guard h0 value at p0 1
+  pass 9: eliminated nr6 (stage 9, pivot -46080*h0*g0), 34 polys, max terms 5187, 2.9s
+  pass 9: eliminated a5v (stage 8, pivot -3840*g0*s0), 33 polys, max terms 9284, 3.0s
+  pass 9: eliminated ni5 (stage 8, pivot -480*g0^2), 32 polys, max terms 13030, 3.1s
+  pass 9: eliminated nr5 (stage 8, pivot 3840*h0*g0), 31 polys, max terms 16427, 3.4s
+  pass 9: eliminated a4v (stage 7, pivot -384*g0*s0), 30 polys, max terms 20241, 3.6s
+  pass 9: eliminated ni4 (stage 7, pivot -48*g0^2), 29 polys, max terms 28058, 4.0s
+  pass 9: eliminated nr4 (stage 7, pivot 384*h0*g0), 28 polys, max terms 31530, 4.5s
+  pass 9: eliminated s4v (stage 9, pivot -12288*h0^3*g0^4*s0), 27 polys, max terms 29110, 4.9s
+  pass 9: eliminated a3v (stage 6, pivot -24*g0*s0), 26 polys, max terms 32298, 5.4s
+  pass 9: eliminated ni3 (stage 7, pivot 48*h0), 25 polys, max terms 34135, 6.0s
+  pass 9: eliminated s3v (stage 8, pivot 1536*h0^3*g0^3*s0), 24 polys, max terms 30292, 6.6s
+  pass 9: eliminated a2v (stage 5, pivot 8*s0), 7 polys, max terms 14032, 7.3s
+pass 9 vars ['h0', 'g0', 's0', 's1v', 's2v', 'nr2', 'nr3', 'ni2'] n 5 tdeg [15, 19, 12, 16, 22] terms [1829, 6698, 783, 3301, 14032]
+guards ['g0', 's0', 'h0']
+done 7.8s
