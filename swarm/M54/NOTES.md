@@ -1,9 +1,10 @@
-Last updated 2026-11-19 10:31 by M54 (Claude Opus 5.5)
+Last updated 2026-11-19 10:34 by M54 (Claude Opus 5.5)
 
 # M54 NOTES: (AX)(ii-b) on the line 16 h0 + g0 = 0, exact over Q (M53's line tool)
 
-**Status (10:31):** step 1 (input + reduction certificate) DONE; step 2: both certificates exact (flint), gcd = t^7;
-Singular checks (verify2) next. Large files in `swarm/M54/work/` (git-ignored via `swarm/M54/.gitignore`; /tmp is
+**Status (10:34):** steps 1-2 DONE: reduction SLP (both M31 checkers), two certificates (flint + Singular, rows parsed
+by Singular from M31's original file), gcd = t^7, faults detected, second engine (e50) agrees on 3 slices. Next: full
+rerun (`run_all.sh`, scratch work dir), theorem.md, result.md; optional positive control (stage-9 system). Large files in `swarm/M54/work/` (git-ignored via `swarm/M54/.gitignore`; /tmp is
 nearly full).
 
 ## Plan
@@ -52,3 +53,13 @@ nearly full).
   verify: IDENTITY VERIFIED, control detected.
 - 10:31 gcd (flint): D_degasc_rev = t^8 P202 P40^2 P12 P8, D_rev = t^7 P250 P62 (17636 t^2 + 13)(26 t^2 + 3);
   gcd = t^7: a product of the guard t (= h0).
+- 10:31 verify2 (Singular; rows = M31's five strings parsed by Singular, h0 -> t, + tt*s1v - 1; also compared with the
+  line file): degasc_rev IDENTITY VERIFIED (34340 cofactor terms, M31_ROWS_DIFFERING 0, REMAINDER 0, 0.6 s); rev
+  IDENTITY VERIFIED (58805 terms, 1.0 s). Faults (+1 at integer coefficient 0, 17000 of degasc_rev; 30000 of rev):
+  FAILED (remainders 2, 37, 2 terms). Fault in M31's file (copy; E1 coefficient 23408 -> 23409): --m31 alone FAILED
+  (8202 remainder terms), with --sys M31_ROWS_DIFFERING 1 -> FAILED. Series files deleted.
+- 10:32 `runs/LD.D.json`: both D (exact) with factor degrees and certificate statistics.
+- 10:33 `engine2_slice.py` (M50's independent exporter e50 at (h, -16h, 0), nr2 = ni2 = 0, vs qexp's line dump, Singular
+  char P): at (987654321, 2147483629), (123456789, 2147483587), (5, 65521): e50 line check true; ideals EQUAL at stage
+  <= 9 and <= 10; e50 + tt*s1v - 1 = <1>; control (a2v added to one e50 stage-10 row) detected. `runs/engine2_slices.txt`.
+  (First control version, +1 on a leading coefficient, was NOT detected: that monomial lies in the ideal; replaced.)
