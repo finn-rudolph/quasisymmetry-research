@@ -1,4 +1,4 @@
-Last updated 2026-11-19 03:41 by M47 (Claude Opus 5.5)
+Last updated 2026-11-19 03:54 by M47 (Claude Opus 5.5)
 
 # M47 notes: (AX_p) with symbolic parameters ((ii-b) and chart B of (ii-a) at stage 10)
 
@@ -53,6 +53,14 @@ msolve cap 40 min) submitted by ORCH at 02:49; outcome pending.
   non-structural (quadratic) coefficients; symmetric unknowns a_n, p_n, l_n have non-structural pivots.
 - Coordinates (hh, g0, c0 = p0 + l0, p0) (`pcross2.py`, pgen `--coords hc`): stage-8 four-symbol export has half the
   terms; p0-degree <= 3; structural guards involve only (hh, g0). Self-test `selftest_hc.py`: identical to pcross.
+
+- KEY: in coordinates (hh, g0, c0, p0) chart B on the c0-line and on the p0-line through (13/12, 6, 1/6, 1/2)
+  (stage 10, 65521) eliminates with the SAME 20 NUMERIC pivots as the slice: 8 polys in 5 unknowns + the parameter,
+  degree 7 / 9, `[1]` in 0.2 s / 2.3 s, no guard (generators 493 s / 639 s). So (c0, p0) never enter a pivot.
+- Stage-8 four-symbol export (hc), chart B, any pivot (`--allow any --showpiv 1`): all pivots are products of linear
+  forms in (hh, g0) ONLY: deviations: hh, g0, 16hh+g0 (structural); a2, a3, s2: also 12hh - g0, 4hh - 5g0 (?), and a
+  quadratic (two more lines through the origin). Pivots homogeneous in (hh, g0).
+- hp p0-line chart B with parameters last in msolve's order: still > 4.5 min / 2.1 GB (stopped). DEAD formulation.
 
 ## Dead ends
 

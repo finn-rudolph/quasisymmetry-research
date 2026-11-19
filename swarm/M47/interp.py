@@ -1,4 +1,4 @@
-# Last updated 2026-11-19 03:10 by M47 (Claude Opus 5.5)
+# Last updated 2026-11-19 03:44 by M47 (Claude Opus 5.5)
 """Symbolic-parameter export of the (AX_p) conditions by evaluation and interpolation mod p.
 
 The raw stage-L conditions (qslib.engines.pcross, s0 = 0, engine zeros as in pgen.py) are polynomials in the
@@ -33,9 +33,11 @@ sys.path.insert(0, HERE)
 import pgen  # noqa: E402
 
 PARS = ("h0", "g0", "p0", "l0")
+CPARS = ("hh", "g0", "c0", "p0")
 # nodes per axis: distinct small integers (any values work: the conditions are polynomials in the parameters)
 NODES = {"h0": [3 + 2 * j for j in range(64)], "g0": [-5 - 3 * j for j in range(64)],
-         "p0": [2 + 5 * j for j in range(64)], "l0": [-7 + 4 * j for j in range(64)]}
+         "p0": [2 + 5 * j for j in range(64)], "l0": [-7 + 4 * j for j in range(64)],
+         "hh": [3 + 2 * j for j in range(64)], "c0": [-7 + 4 * j for j in range(64)]}
 
 
 def lower_set(k, D):
@@ -43,12 +45,13 @@ def lower_set(k, D):
 
 
 def setup(a):
+    P = CPARS if a.coords == "hc" else PARS
     sym = [s for s in a.sym.split(",") if s]
-    assert all(s in PARS for s in sym)
-    sym = [s for s in PARS if s in sym]                       # engine order
-    base = {k: Fraction(getattr(a, k)) for k in PARS}
+    assert all(s in P for s in sym)
+    sym = [s for s in P if s in sym]                          # engine order
+    base = {k: Fraction(getattr(a, k)) for k in P}
     zero = tuple(z for z in a.zero.split(",") if z)
-    par_sym = {k: ("sym" if k in sym else base[k]) for k in PARS}
+    par_sym = {k: ("sym" if k in sym else base[k]) for k in P}
     key = pgen.cache_key(a.L, a.p, par_sym, zero)
     ptdir = os.path.join(pgen.WORK, "pts_%s_D%d" % (key, a.D))
     return sym, base, zero, par_sym, key, ptdir
@@ -65,9 +68,13 @@ def run_point(L, p, par, zero):
     from qslib.engines.pcross import conditions, crossing
     n2zero = "nr2" in zero and "ni2" in zero
     extra = tuple(z for z in zero if not (n2zero and z in ("nr2", "ni2")))
-    epar = dict(par)
-    epar["s0"] = Fraction(0)
-    SB, LS, _ = crossing(L, epar, p=p, vac=False, s0zero=True, n2zero=n2zero, extra_zero=extra, verbose=False)
+    if "hh" in par:
+        from pcross2 import crossing2
+        SB, LS, _ = crossing2(L, par, p=p, n2zero=n2zero, extra_zero=extra)
+    else:
+        epar = dict(par)
+        epar["s0"] = Fraction(0)
+        SB, LS, _ = crossing(L, epar, p=p, vac=False, s0zero=True, n2zero=n2zero, extra_zero=extra, verbose=False)
     return list(SB.names), conditions(SB, LS, L)
 
 
@@ -223,8 +230,11 @@ def main():
     ap.add_argument("--L", type=int, default=10)
     ap.add_argument("--p", type=int, default=65521)
     ap.add_argument("--zero", default="nr2")
-    ap.add_argument("--sym", default="h0,g0,p0,l0")
+    ap.add_argument("--sym", default="hh,g0,c0,p0")
     ap.add_argument("--D", type=int, default=8)
+    ap.add_argument("--coords", default="hc", choices=["hp", "hc"])
+    ap.add_argument("--hh", default="13/12")
+    ap.add_argument("--c0", default="1/6")
     ap.add_argument("--h0", default="1")
     ap.add_argument("--g0", default="6")
     ap.add_argument("--p0", default="1/2")

@@ -246,6 +246,9 @@ class Elim:
                 self.add_guards(c)
             mg = -(f - c * gens[i])
             self.log.append((self.names[i], kind, str(c) if len(c) < 8 else "[%d terms]" % len(c)))
+            if getattr(self, "showpiv", False) and kind == "par":
+                fac = c.factor()
+                print("      pivot %s: %s" % (self.names[i], " * ".join("(%s)^%d" % (str(q), m) for q, m in fac[1])), flush=True)
             img0 = list(gens)
             img0[i] = zero
             new = []
@@ -307,6 +310,7 @@ def main(argv=None):
     ap.add_argument("--threads", type=int, default=4)
     ap.add_argument("--maxpairs", type=int, default=0)
     ap.add_argument("--genonly", type=int, default=0)
+    ap.add_argument("--showpiv", type=int, default=0)
     a = ap.parse_args(argv)
     t0 = time.time()
     par = parse_par(a)
@@ -364,6 +368,7 @@ def main(argv=None):
                         allow.append(f_)
         print("   whitelisted guard factors: %s" % ("; ".join(str(q) for q in allow) or "none"), flush=True)
     el = Elim(ctx, names, params, units, bool(a.pelim), allow)
+    el.showpiv = bool(a.showpiv)
     for gtxt in [s for s in a.guards.split(";") if s]:
         el.add_guards(parse_poly(ctx, names, gtxt))
     targets = [t for t in a.targets.split(",") if t]
