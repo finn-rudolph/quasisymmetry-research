@@ -39,6 +39,14 @@ def crt_lift(dicts, N):
     return out
 
 
+def subm(Mq, cols):
+    out = mpm.zeros(Mq.rows, len(cols))
+    for a, j in enumerate(cols):
+        for i in range(Mq.rows):
+            out[i, a] = Mq[i, j]
+    return out
+
+
 def evalQ(f, point, pw):
     tot = Fraction(0)
     for mon, c in f.items():
@@ -125,19 +133,7 @@ def slice_real(h, g, s):
                         Mq[i, j] *= f2
         svC = sorted([abs(x) for x in mpm.svd_r(Mq[:, :no], compute_uv=False)], reverse=True)
         svM = sorted([abs(x) for x in mpm.svd_r(Mq, compute_uv=False)], reverse=True)
-        global COLS
-        if COLS is None:                    # greedy choice of 26 independent odd columns at the first point
-            chosen = []
-            for j in range(no):
-                trial = chosen + [j]
-                sub = Mq[:, trial]
-                sv = [abs(x) for x in mpm.svd_r(sub, compute_uv=False)]
-                if min(sv) > mpm.mpf(10) ** -12 * max(sv):
-                    chosen = trial
-                if len(chosen) == 26:
-                    break
-            COLS = chosen + [no, no + 1]
-        D = mpm.det(Mq[:, COLS])
+        D = mpm.det(subm(Mq, COLS))
         scale = max(abs(float(x)) for x in point)
         ie = names.index('e3_3'); i1 = names.index('e3_1')
         q = float(-2 * point[ie] - 4 * s); r = float(2 * point[i1])
@@ -155,8 +151,18 @@ def slice_real(h, g, s):
 args = sys.argv[2:]
 SL = [tuple(Fraction(a) for a in args[k:k + 3]) for k in range(0, len(args), 3)]
 t00 = time.time()
-collect(SL)
+import pickle
+cache = os.path.join(RUNS, 'real_scan_cache_%d.pkl' % npr)
+if os.path.exists(cache):
+    onames, PER = pickle.load(open(cache, 'rb'))
+todo = [sl for sl in SL if sl not in PER]
+if todo:
+    collect(todo)
+    pickle.dump((onames, PER), open(cache, 'wb'))
 print('mod-p data for %d slices at %d primes collected (%.0fs)' % (len(SL), len(ps), time.time() - t00), flush=True)
+import m40_norm
+COLS = m40_norm.fixed_columns(Model(ps[0], 9, verbose=False))      # 26 odd columns independent at a random point, dP, du11
+assert len(COLS) == 28
 for sl in SL:
     try:
         slice_real(*sl)

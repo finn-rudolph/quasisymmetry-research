@@ -53,6 +53,11 @@ for ob in orbits:
     r0 = len(rref(Joo, p)[1])
     r2 = len(rref(np.column_stack([Joo, cP, cu]), p)[1])
     rP = len(rref(np.column_stack([Joo, cP]), p)[1]); ru = len(rref(np.column_stack([Joo, cu]), p)[1])
-    print('F_p-rational jet: all equations of levels <= 8: %s, <= 9: %s; odd rows %d (rows of undetermined parity: %d), odd unknowns %d; rank J_oo %d, with dP %d, with du11 %d, with both %d  => dim Pi = %d'
-          % (ok8, ok9, len(orow), len(zrow), len(ocol), r0, rP, ru, r2, 2 - (r2 - r0)))
+    iq = [i for i, c in enumerate(S.cols) if c[0] == 'u' and c[1] == 3 and c[2] == 2 and tuple(M.R.mons[c[3]]) == (2, 0, 0)][0]
+    qv = 2 * int(X[iq]) % p
+    hh, gg, ss = modp(h, p), modp(g, p), modp(s, p)
+    vP, vu = (qv + 4 * hh * ss) % p, (-qv + (gg - 4 * hh) * ss) % p
+    rv = len(rref(np.column_stack([Joo, (vP * cP + vu * cu) % p]), p)[1])
+    print('F_p-rational jet: all equations of levels <= 8: %s, <= 9: %s; odd rows %d (rows of undetermined parity: %d), odd unknowns %d; rank J_oo %d, with dP %d, with du11 %d, with both %d  => dim Pi = %d; q = %d, v = (%d, %d), rank [J_oo | vP J dP + vu J du11] = %d => v in Pi: %s'
+          % (ok8, ok9, len(orow), len(zrow), len(ocol), r0, rP, ru, r2, 2 - (r2 - r0), qv, vP, vu, rv, rv == r0))
 print('%d F_p-rational jets among %d points' % (n1, sum(o.deg for o in orbits)))

@@ -13,3 +13,9 @@ Model p=53 L=9: 594 unknowns, 33 even + 30 odd kernel coordinates (8.5s)
 (1,9,38) p=53: i: ok, 536 pts in 4 orbits, NOT TRANSVERSALLY RIGID (deg, rC, rM, dpi, vin): [(1, 26, 27, 1, False)]; PASS (4.9s)
 (1,11,20) p=53: i: ok, 535 pts in 9 orbits, NOT TRANSVERSALLY RIGID (deg, rC, rM, dpi, vin): [(1, 26, 27, 1, False)]; PASS (3.6s)
 (1,11,37) p=53: i: ok, 534 pts in 10 orbits, NOT TRANSVERSALLY RIGID (deg, rC, rM, dpi, vin): [(1, 26, 27, 1, False)]; PASS (3.6s)
+(1,12,17) p=53: i: ok, 535 pts in 8 orbits, NOT TRANSVERSALLY RIGID (deg, rC, rM, dpi, vin): [(1, 26, 27, 1, False)]; PASS (3.1s)
+(1,13,37) p=53: i: ok, 533 pts in 10 orbits, NOT TRANSVERSALLY RIGID (deg, rC, rM, dpi, vin): [(1, 26, 27, 1, False)]; PASS (9.4s)
+(1,14,14) p=53: i: ok, 536 pts in 10 orbits, NOT TRANSVERSALLY RIGID (deg, rC, rM, dpi, vin): [(1, 26, 27, 1, False)]; PASS (13.3s)
+(1,14,25) p=53: i: ok, 536 pts in 9 orbits, NOT TRANSVERSALLY RIGID (deg, rC, rM, dpi, vin): [(1, 26, 27, 1, False)]; PASS (12.5s)
+Terminated                 taskset -c "$cores" timeout "$t" "$py" "$@"
+[sw] 38 min since your last sync: update swarm/M40/NOTES.md, then run  swarm/sw sync M40 <TAG> "..."

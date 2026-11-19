@@ -1,4 +1,4 @@
-Last updated 2026-11-18 23:45 by M40 (Claude Fable 5.2)
+Last updated 2026-11-19 00:12 by M40 (Claude Fable 5.2)
 
 # M40 result: the re-centring mechanism behind (AX)(i) and (ii-a)
 
@@ -65,9 +65,9 @@ non-symmetric jet each, q != 0, transversally rigid: (R) excludes them).
   occurs at h0 = 62 and 82 (one F_101-rational jet each, rank M = 27, dim Pi = 1) but q (1, -1) is not in Pi there,
   and no jet of those slices extends to stage 10 (`t8_ext10.py`). Not decided for all h0: Sec. 5.
 
-**4.3 Where (R) fails.** Census of the plane h = 1 over F_53 (running; see Sec. 7 for the state): at (h, g, s) =
+**4.3 Where (R) fails.** Census of the plane h = 1 over F_53 (partial, Sec. 7): at (h, g, s) =
 (1, 3, 39) mod 53 one F_53-rational invariant stage-9 jet has rank C = 26, rank M = 27 and v = (42, 22) IN Pi(y)
-(two formulations, `t14_failpoint.py`), so **(R_A) fails**; the pointwise stage-10 test shows that none of the 536
+(two formulations and a brute-force third, Sec. 7), so **(R_A) fails**; the pointwise stage-10 test shows that none of the 536
 jets of that slice extends: (AX)(i) holds there, the first-order test is merely silent. One small prime.
 
 ## 5. Where the mechanism can fail, and sizes (answer to the brief's steps 1, 3, 6)
@@ -92,6 +92,14 @@ Heuristic count (theorem.md Sec. 5), confirmed by the computations above in each
   not measured. **No cluster request**: a symbolic run of (R_A) is not available in a form that is lighter than
   stage 10, and for F_p-points M41's stage-10 census is cheaper than a census of (R) followed by stage 10 at the
   failures. A census of (R) is worth cluster time only to map E_det / E_T (structure), not to decide (AX).
+- A route that IS open (proposal, not requested; building block tested): E_det on a line by interpolation. The norm
+  N(t) = product over the jets over t of det M (28 fixed columns) is a rational function of the line parameter;
+  `m40_norm.py` evaluates it at 3 s per slice. On the line g0 = 6 over F_101 it vanishes exactly at t = 62, 82, the
+  two rank drops of the census (`runs/norm_lineg6_p101.txt`). With about 2 deg N slices at p = 65521 (the estimate
+  deg N of order 1e4 gives 6e4 core-seconds: an array job), rational reconstruction gives E_det on the line as a
+  polynomial; adding each irreducible factor phi(t) = 0 to the chart-A system makes the set of non-rigid jets finite,
+  and the pointwise tests (v in Pi; stage 10, `m40_ext10.py`) then decide chart A on the WHOLE line, as was done here
+  for chart B through E_q. Not written: the reconstruction and the chart-A system with phi appended.
 
 ## 6. The real question (brief, step 4) and the known real jets (K33)
 
@@ -100,18 +108,37 @@ Heuristic count (theorem.md Sec. 5), confirmed by the computations above in each
   two smallest singular values of C are 1e-51 at 50 digits, `t17_exact_point.py`) all 55 real jets of M32 are
   transversally rigid: (R_A) holds on the known real jets with strain. The symmetric jets (the only known real
   invariant stage-10 jets) have s = q = r = 0: last row of the case table.
-- Whether det M vanishes on REAL invariant stage-9 jets with g s != 0 is NOT decided. The float64 route failed: the
-  real jets are badly scaled (largest coordinate 1e8 to 1e39 at (1,6,1)), and float64 gives rank C = 27 where the
-  exact value is 26; sign changes of the float determinant along paths were artefacts. An exact scan (CRT + msolve
-  + rational evaluation) of the real jets along (1, 6, s): Sec. 7.
+- Exact evaluation at ALL 55 real jets of (1, 6, 1) (`t18_real_scan.py`: model over Q by CRT, 128-bit points,
+  60 digits; `runs/real_scan.jsonl`): rank C = 26 at each (27th singular value below 1e-20 of the 26th). The jets are
+  very badly scaled (largest Taylor coefficient from 9e5 to 3e100), so the normalised smallest singular value of M
+  (between 1e-4 and 8e-34) says nothing about closeness to {det M = 0}; rigidity itself rests on the mod-p rank.
+  At (1, 6, 3/5) there are 66 real jets (the degree is 536 there, 535 on h = s), rank C = 26 at each; the scan was
+  stopped after these two slices.
+- Whether det M vanishes on REAL invariant stage-9 jets with g s != 0 is NOT decided. The float64 route failed: at
+  the solutions float64 gives rank C = 27 where the exact value is 26 (cancellation; the float engine agrees with
+  the mod-p model entry by entry at small integer points), and the sign changes of the float determinant along
+  paths were artefacts. The sign of D = det of M on 28 fixed columns is 25 times +, 30 times - at the 55 real jets,
+  but D = det(C_I) det(S) with S the 2 x 2 Schur complement whose determinant is the meaningful one, so a sign of D
+  proves nothing without following a branch. What is needed: a predictor-corrector in >= 50 digits on the Q-lifted
+  polynomials, following det S and det C_I separately.
 - Step 5 (pitchfork, Y'): not done. Lyapunov-Schmidt with the Z/2 symmetry predicts a branch of non-invariant
   stage-9 jets leaving the invariant jets along {det M = 0} wherever the kernel is one-dimensional (the odd system is
   square: 28 equations, 26 essential odd coordinates + dP + du11); over F_p such points exist (Sec. 4.2). Whether
   M36's real 3-fold Y' is this branch needs a real point of {det M = 0}, which was not found (previous item).
 
-## 7. State of the background runs at the time of writing
+## 7. Censuses of (R) mod 53 (partial: stopped with the lane; restart commands in NOTES.md)
 
-(filled in at the end of the session; see NOTES.md for the commands)
+| Plane | Points done | Rank drops (det M = 0) | (R_A) fails | Chart B non-empty | Stage 10 at the failures |
+|---|---|---|---|---|---|
+| (i): h = 1, (g, s) in F_53^2, g s != 0 | 746 of 2704 (g = 1..15) | 18 | 1: (1, 3, 39) | - | no jet extends |
+| (ii-a): s = 0, (h, g) in F_53^2, g != 0 | 913 of 2756 (h = 0..17) | 16, none with v in Pi | 0 | 13 points (E_q) | no jet extends at any of the 13 (`runs/census_planeIIa_p53_fail_ext10.txt`) |
+
+Every rank drop is one F_53-rational jet with rank M = 27 (dim Pi = 1). The row h = 0 of the second plane has no
+non-symmetric stage-9 jet at any g. Files: `runs/census_planeI_h1_p53.jsonl`, `runs/census_planeIIa_p53.jsonl`
+(one JSON record per slice: orbits, ranks, verdict), summary by `census_report.py FILE`. The frequencies (about one
+rank drop per 40-60 points, one E_q point per 60) fit curves of F_p-points in a plane, as counted in Sec. 5.
+The failure at (1, 3, 39) was recomputed in two rank formulations and through M16's full Jacobian
+(`t14_failpoint.py`, `t16_bruteforce.py`): dim Pi = 1, v = (42, 22) in Pi.
 
 ## 8. Open ends
 

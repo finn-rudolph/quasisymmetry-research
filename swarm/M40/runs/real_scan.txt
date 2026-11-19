@@ -1,0 +1,5 @@
+mod-p data for 5 slices at 13 primes collected (3s)
+(1,6,1): 55 real jets; rank C = 26 at 52; D > 0: 25, D < 0: 30; min sigma_28(M)/sigma_1: 8.21e-34; max |even condition| 4.7e+27 (387s)
+(1,6,3/5): 66 real jets; rank C = 26 at 63; D > 0: 34, D < 0: 32; min sigma_28(M)/sigma_1: 8.44e-34; max |even condition| 2.2e+28 (483s)
+Terminated                 taskset -c "$cores" timeout "$t" "$py" "$@"
+[sw] 38 min since your last sync: update swarm/M40/NOTES.md, then run  swarm/sw sync M40 <TAG> "..."

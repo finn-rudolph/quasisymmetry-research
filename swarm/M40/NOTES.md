@@ -1,9 +1,17 @@
-Last updated 2026-11-18 23:28 by M40 (Claude Fable 5.2)
+Last updated 2026-11-19 00:12 by M40 (Claude Fable 5.2)
 
 # M40 notes: the re-centring mechanism behind (AX)(i) and (ii-a)
 
-Status: working (22:27; times in this file before 22:27 were corrected from file times). Engine, slice tests, line g0 = 6 (chart B decided, chart A by census), theorem.md done; plane censuses running; real question next. Started 21:37. Read rules, brief, PRIOR_ART, panel, M32 `theorem.md` Sec. 4, M37 Lemma H / Prop. T, the
-exporters (`swarm/M32/gx7_export_sym.py`, `gx10_lin.py`, `swarm/M37/gb1_export_base.py`), M31 `slices.py` / `qexp.py`.
+Status: STOPPED 2026-11-19 00:12 (context nearly used up). Final account: `result.md`; statements and proofs:
+`theorem.md`. Everything below is the log; times before 22:27 on 18 Nov were corrected from file times.
+No background process is left running. Not restartable as a lane; a successor can use the tools as they are.
+
+Restart of the partial censuses (points already in the .jsonl files are skipped):
+    SW_TIMEOUT=10000 swarm/sw run M40 swarm/M40/m40_census.py 53 planeI_h1 'h=1;g=*;s=1..52'
+    SW_TIMEOUT=10000 swarm/sw run M40 swarm/M40/m40_census.py 53 planeIIa 'h=*;g=*;s=0'
+    .venv/bin/python swarm/M40/census_report.py swarm/M40/runs/census_planeIIa_p53.jsonl     # then t8_ext10.py at each FAIL
+Exact real scan: `swarm/sw run M40 swarm/M40/t18_real_scan.py 12 1 6 2/5 1 6 3/2 1 6 2` (10 min of set-up, then about
+8 min per slice; it writes a 77 MB cache runs/real_scan_cache_12.pkl: delete it before a sync).
 
 ## Plan (order of work)
 
@@ -111,6 +119,28 @@ exporters (`swarm/M32/gx7_export_sym.py`, `gx10_lin.py`, `swarm/M37/gb1_export_b
 - 23:25 Running in the background: `t18_real_scan.py 30 1 6 1 ...` (exact scan of the real jets along s at (1,6):
   number of real jets, ranks, sign of D on 28 fixed columns; runs/real_scan.txt, real_scan.jsonl).
 
+- 23:30 `t19_rankC.py`: rank C = 26 at RANDOM points of the coordinate space (two primes; float64 at points of size 1:
+  two singular values 1e-14): four odd kernel directions never enter, so Pi(y) = 0 <=> rank M(y) = 28, and full rank
+  mod p gives full rank over Q. Hence all 535 jets of (1,6,1), in particular M32's 55 real ones, are transversally
+  rigid.
+- 23:32 Stage 10 at the six chart-B failures of the (ii-a) plane census mod 53 ((1,15), (2,9), (2,52), (3,27), (4,30),
+  (6,38)): no jet extends (`runs/census_planeIIa_p53_fail_ext10.txt`).
+- 23:38 `m40_norm.py`: N(t) = product over the jets of det M (28 fixed columns); on the line g0 = 6 over F_101 it
+  vanishes exactly at t = 62, 82 (`runs/norm_lineg6_p101.txt`): building block for E_det by interpolation (proposal
+  in result.md Sec. 5).
+- 23:42 `t16_bruteforce.py 53 1 3 39`: the failure of (R_A) confirmed through M16's full Jacobian: dim Pi = 1,
+  v = (42, 22), rank [J_oo | vP J dP + vu J du11] = rank J_oo.
+- 23:40 Running: `t18_real_scan.py 12 1 6 1 1 6 3/5 1 6 2/5 1 6 3/2 1 6 2` (exact; runs/real_scan.txt; the cache
+  runs/real_scan_cache_12.pkl is large and must not be committed: delete it when done).
+
+- 00:05 (19 Nov) Exact real scan (`runs/real_scan.txt`, `real_scan.jsonl`): (1,6,1): 55 real jets, rank C = 26 at each
+  (27th singular value < 1e-20 of the 26th), largest Taylor coefficient 9e5 .. 3e100, sign of D on 28 fixed columns
+  25 +, 30 -; (1,6,3/5): 66 real jets (degree 536 there), 34 +, 32 -. The printed "rank C = 26 at 52 / 63" uses an
+  absolute threshold and undercounts; the per-point records are in the .jsonl. Stopped after two slices.
+- 00:10 Final census state mod 53: plane h = 1: 746 of 2704 points, 18 rank drops, (R_A) fails once ((1,3,39));
+  plane s = 0: 913 of 2756 points, 16 rank drops (none with v in Pi), chart B non-empty at 13 points; stage 10 holds
+  at all 14 failures (`t8_ext10.py`, `runs/census_planeIIa_p53_fail_ext10.txt`).
+
 ## Dead ends
 
 - Chart B on the line with constant pivots only: 14 equations in 14 unknowns + tt; msolve 1.9 GB after 250 s, killed.
@@ -126,11 +156,11 @@ exporters (`swarm/M32/gx7_export_sym.py`, `gx10_lin.py`, `swarm/M37/gb1_export_b
   this closes determinant-free Groebner forms of (R_A); the pointwise form (m40_slice.py) is the usable one. So a
   whole-line decision of chart A needs symbolic stage 10 or E_det as a finite set, neither available locally.
 
-## Next steps
+## Next steps (for a successor; the lane has stopped)
 
-1. Real question: float engine (vj Stage with p = None, kernel bases lifted to Q), real invariant stage-9 jets at
-   (1, 6, 1), sign of det M along real parameter paths, any zero confirmed.
-2. Slices at two primes on the special planes ((ii-a): g = h, g = 3h, h = 0, 8h + g = 0; (i): h = s, 4h + 5g = 0,
-   g = 2h, 2h + s = 0); second prime for the line results (65521).
-3. Read the census files (census_report.py); at every point that fails (R): stage 10 by t8_ext10.py.
-4. result.md; fix in theorem.md the sentence on "9 of the 12 invariant stage-10 conditions" (own count from K28).
+1. Real zeros of det M: multiprecision predictor-corrector on the Q-lifted polynomials (pieces in `t18_real_scan.py`);
+   follow det S (2 x 2 Schur complement) and det C_I separately, not det on fixed columns.
+2. E_det on a line by interpolation of `m40_norm.py` (proposal in result.md Sec. 5), then chart A on the whole line by
+   pointwise tests, as done for chart B.
+3. E_T: more failures of (R_A) (census at a second prime), and whether stage 10 holds along it.
+4. Pitchfork / Y' (brief step 5): untouched.
