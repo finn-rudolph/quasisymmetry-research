@@ -28,10 +28,35 @@ ap.add_argument('--save', type=int, default=0)
 ap.add_argument('--h0', default='0', help='value of h0 (default 0)')
 ap.add_argument('--fix', default='', help='extra fixed parameter values, e.g. g0=5')
 ap.add_argument('--noguard', default='', help='comma list of guard factors (as printed) NOT to include')
+ap.add_argument('--src', default='m31', help="m31 (M31/qexp export i3_L10.json, as M41's census) | m50 (M50's "
+                "independent exporter e50, symbolic export swarm/M50/runs/line_sym.json.out; c-jet pivots c*g0^k)")
+ap.add_argument('--singular', type=int, default=0, help='1: also solve with Singular std (text written here from flint)')
 A = ap.parse_args()
 p = A.p
 t0 = time.time()
-ctx, names, conds = census.load_export('swarm/M31/runs/i3_L10.json', p, A.L)
+if A.src == 'm50':
+    from flint import nmod_mpoly_ctx, Ordering
+    d50 = json.load(open('swarm/M50/runs/line_sym.json.out'))
+    names = list(d50['names'])
+    ctx = nmod_mpoly_ctx.get(names, p, Ordering.degrevlex)
+    conds = []
+    for st, dd in zip(d50['stages'], d50['polys']):
+        if st > A.L:
+            continue
+        terms = {}
+        for k, v in dd.items():
+            num, _, den = v.partition('/')
+            c = int(num) % p
+            if den:
+                c = c * pow(int(den), -1, p) % p
+            if c:
+                terms[tuple(int(e) for e in k.split(','))] = c
+        f = ctx.from_dict(terms)
+        if not f.is_zero():
+            conds.append((st, f))
+    del d50
+else:
+    ctx, names, conds = census.load_export('swarm/M31/runs/i3_L10.json', p, A.L)
 fixed = {'h0': int(A.h0) % p}
 for kv in [x for x in A.fix.split(',') if x]:
     k, v = kv.split('=')
@@ -41,7 +66,7 @@ free = tuple(n for n in ('h0', 'g0', 's0') if n not in fixed)
 core, subs, guards = lin_elim(polys, names, p, protect=tuple(fixed), params=free, parameter_pivots=True)
 used = sorted({names[i] for f in core for i, e in enumerate(f.degrees()) if e}, key=names.index)
 unk = [n for n in used if n not in free]
-info = dict(tag=A.tag, p=p, L=A.L, fixed=fixed, n_raw=len(polys), n_core=len(core), eliminated=len(subs),
+info = dict(tag=A.tag, src=A.src, p=p, L=A.L, fixed=fixed, n_raw=len(polys), n_core=len(core), eliminated=len(subs),
             unknowns=unk, params=[n for n in free if n in used], guards=[str(g) for g in guards],
             degrees=sorted(int(f.total_degree()) for f in core), terms=sum(len(f) for f in core),
             prep_s=round(time.time() - t0, 1))
@@ -69,6 +94,25 @@ info.update(written=dict(vars=list(wi.variables), n=wi.n_polys, bytes=wi.nbytes,
             guard_used=str(guard)[:200], lint=msolve.lint_file(src).summary())
 if A.write:
     print('RES', json.dumps(info), flush=True)
+    sys.exit(0)
+if A.singular:
+    import subprocess
+    sing = 'swarm/M51/work/%s.sing' % A.tag
+    with open(sing, 'w') as fh:
+        fh.write('ring R = %d, (zg,%s), dp;\noption(redSB);\nideal I =\n' % (p, ','.join(vorder)))
+        body = [str(f) for f in core] + ['zg*(%s)-1' % str(guard)]
+        fh.write(',\n'.join(b.replace('**', '^') for b in body))
+        fh.write(';\nideal J = std(I);\nprint("SIZE " + string(size(J)));\nprint("LEAD0 " + string(lead(J[1])));\nquit;\n')
+    t1 = time.time()
+    r = subprocess.run(['timeout', str(int(A.timeout)), 'Singular', '-q', sing], capture_output=True, text=True)
+    unit = 'SIZE 1' in r.stdout and 'LEAD0 1' in r.stdout
+    info.update(singular=True, seconds=round(time.time() - t1, 1), rc=r.returncode,
+                answer='UNIT' if unit else ('NO ANSWER (rc %d)' % r.returncode if r.returncode else 'NON-UNIT'),
+                sing_out=r.stdout.strip()[-200:])
+    print('RES', json.dumps(info), flush=True)
+    with open('swarm/M51/runs/results.jsonl', 'a') as fh:
+        fh.write(json.dumps(info) + '\n')
+    os.remove(sing)
     sys.exit(0)
 log = 'swarm/M51/work/%s.log' % A.tag
 run = msolve.run_msolve(src, timeout=A.timeout, mode='g2', threads=A.threads, max_pairs=A.pairs,

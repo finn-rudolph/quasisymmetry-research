@@ -1,9 +1,11 @@
-Last updated 2026-11-19 08:26 by M51 (Claude Opus 5.5)
+Last updated 2026-11-19 08:45 by M51 (Claude Opus 5.5)
 
 # M51 notes: (AX)(i) at stage 10 for all (h0, g0, s0) mod p, from the symbolic core CORE10
 
 STATUS: plane gate FAILED for chart B (plane h0 = 3: 3 GB wall at F4 degree 14, with and without -m 300); the
-unsplit core does not fit 3 GB even on a coordinate line without -m. Running: h0 = 0 at stage 10 (65521).
+unsplit core does not fit 3 GB even on a coordinate line without -m. h0 = 0 (12 unknowns) also hits 3 GB (F4 deg 12)
+with and without -m 300. Per the brief: no cluster request (failed gate). Running queue1 (lines: unsplit s-line at two
+primes, M50 core, Singular leg, planted control, chart B lines at 65519); then result.md and stop.
 
 ## Plan
 1. Structure of CORE10 (near-duplicate polynomials, parameter degrees, cheap subsets).
@@ -46,3 +48,11 @@ unsplit core does not fit 3 GB even on a coordinate line without -m. Running: h0
   (Singular std from flint text, not qslib), `--plant N` (planted random point: positive control).
 - Plane h0 = 3, chart B, -m 300: SIGSEGV at 2.26 GB RSS after 507 s, F4 degree 14 (matrix 93227 x 155239). Same wall
   as without -m. GATE (chart B on a plane in 3 GB): FAILED.
+- h0 = 0, stage 10, 65521 (`h0core.py`, M31 export, 41 eqs, 15 variables): SIGSEGV at 2.26 GB after 160 s, F4 degree
+  12 (matrix 99127 x 267341). Sign charts (divide by g0 or s0, u = square) raise degrees there too (20 -> 23-26).
+- h0 = 0 linear structure (`h0lin.py`): nr3..nr6, ni4..ni6 occur linearly with coefficients (nr2 + c) g0^a s0^b,
+  c in {1/24, 1/32, 1/28, 1/36, 3/104} (rational reconstruction mod 65521). Chart nr2-as-parameter (`h0nr2.py`):
+  25 polys in s1v, ni2, ni3 + (nr2, g0, s0) but degrees up to 47, 488k terms (14 MB), plus a non-linear guard
+  g0^2 s0 + 2 g0 s0^2 - 2 g0 nr2 + 96 s0 nr2 + 4 s0: the usual substitution blow-up. Not pursued.
+- h0 = 0 with -m 300: SIGSEGV at 2.23 GB after 717 s, F4 degree 12 (matrix 44604 x 137498). DEAD in 3 GB.
+- (clock note: entries 08:01-08:39 above were stamped ahead of `date` by ~5 min.)
