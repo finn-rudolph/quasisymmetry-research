@@ -1,11 +1,10 @@
-Last updated 2026-11-19 09:16 by M53 (Claude Opus 5.5)
+Last updated 2026-11-19 09:28 by M53 (Claude Opus 5.5)
 
 # M53 NOTES: one-parameter exactness pilot over Q
 
-**Status (09:16):** STEP 1 DONE (Theorem 1, theorem.md). STEP 2 nearly done: (AX0_2)(ii) by a CHAIN of six
-one-parameter certificates over Q(h) (k4v4 -> k3v3 -> k4v2 -> k3v1 -> k5v1 -> k6v2, each later system with the
-proven coordinates set to 0). Links k3v3..k6v2 DONE (two orders, gcd = power of h, flint + Singular). First link k4v4:
-orders degasc_r1 (deg D 208) and degasc (214) in series (`runs/k4v4_series.log`), then recon, checks, gcd.
+**Status (09:28):** STEP 1 DONE (Theorem 1). STEP 2: (AX0_2)(ii) chain, links k3v3..k6v2 DONE; first link k4v4:
+degasc_r1 certificate EXACT (deg D 208); degasc shares the artefact h^2+1 with it; degasc_lex (no h^2+1 mod p, gcd mod p
+= t^10) series running (`runs/k4v4_lex.log`), then recon, both checks, gcd. Then theorem.md Theorem 2, result.md.
 
 ## Setup facts
 - Singular STARTS under `swarm/sw run` (ulimit -v 3 GB): tested 08:23 (`runs/t.sing`). I still run it through
@@ -83,3 +82,13 @@ orders degasc_r1 (deg D 208) and degasc (214) in series (`runs/k4v4_series.log`)
 - 09:15 `ax0/targets_check.py`: (1) all 11 targets of (AX0_2)(ii) (ay az s1 s2 s3 uy3 uy4 uy5 uz3 uz4 uz5) vanish when
   the six coordinates are 0 (exact, flint); (2) the exact export reduced mod 65521 equals the mod-p export of M34's
   code path (56 = 56 equations, up to scalars).
+- 09:17 k4v4 degasc_r1: 169 primes, deg D = 208, num <= 209, 64889 coefficients <= 1003 bits, 8 MB (not in git;
+  content sha256 74f4674a...). flint VERIFIED (+control), Singular VERIFIED (29549 terms).
+- 09:24 k4v4 degasc: deg D = 214, 71063 coefficients <= 1034 bits; gcd(D_degasc_r1, D_degasc) = h^10 (h^2 + 1): common
+  non-guard factor. The symbolic mod-p runs (h a ring variable, guard h) exclude h = +-i, so it is an artefact.
+- 09:26 `order_probe.py` (D mod one prime for several orders, gcd with a reference): degasc_lex 230 and rev 280 avoid
+  h^2+1 (gcd with D_degasc_r1 mod p = t^10); degasc_rev 234, degasc_r2 188, degasc_r3 198, degdesc 418 contain h^2+1.
+- 09:27 (AX0)(ii) stage 10 over Q (`ax0_q.py --M 1`, 47 eqs, 12 unknowns, guard h; `ax0/vanish_q.py`): vanishing
+  coordinates k3v1 k3v3 k4v2 k4v4 k5v1 k6v2 k7v1; point lifts (terms, ms): k5v1 7132 (17.5 s), k6v2 7133, k3v1 14001,
+  k4v2 15107, k7v1 71469, k4v4 73899, k3v3 no answer in 90 s. A chain from k5v1 needs a ~7k-unknown first link
+  (dense inverse ~6000^2 per prime): cluster-sized; to be measured after Theorem 2.

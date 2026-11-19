@@ -54,3 +54,40 @@ power-series route give identical certificates.
 
 Trust base: X37's chart-B reduction and M31's export `qexp` (as for X37's ACCEPTED h0 = 0 certificate); python-flint;
 Singular.
+
+## Theorem 2 ((AX0_2)(ii) at stage 10, all h != 0; exact)
+
+Setting: M34 `theorem.md` Sec. 5 ("The pointwise statements (AX0_M)") with M = 2, part (ii): X29's (chi, u) jet model
+(`swarm/X29/inv_model.py`) driven as in M34 `ax0_par.py`: axis-type point with second jet (a, h, k, r, t) =
+(0, h, 1, h, 2s - h), s = 0, [x^1] gamma = g_1 = 0 imposed and g_2 = [x^2] gamma != 0, stage <= 10.
+
+**Statement.** For every complex h != 0, every stage-10 jet as above satisfies
+alpha_y = alpha_z = 0, [x^i] varsigma = 0 (i = 1, 2, 3), d_x^i u_y(0) = d_x^i u_z(0) = 0 (i = 3, 4, 5),
+i.e. the eleven targets ay, az, s1, s2, s3, uy3, uy4, uy5, uz3, uz4, uz5 of M34's job AX0M2 vanish: s, U = O(X^4)
+at the point. (Together with Lemma F0^(2) this is the hypothesis Theorem A0^(2) needs in part (ii); h(x0) != 0 is a
+hypothesis of Theorem A0^(2) anyway. Part (i) of (AX0_2), with (h, s) symbolic, is a two-parameter statement and is
+not covered.)
+
+Before: CLAIM, `[1]` mod 65521 and 32003 for h symbolic (cluster jobs AX0M2, 29430039 / 29436045, M34).
+
+Status: DRAFT (first link pending; see NOTES.md).
+
+### Proof
+
+1. **Reduction (exact, over Q[h]).** `ax0/ax0_q.py` runs M34's exporter path over Q (prime 0): the stage <= 10
+   conditions after X29's constant-pivot elimination, g_1 = 0 appended, then M34's `lin_eliminate` with pivots that are
+   non-zero polynomials in h (each substitution x = -r/c, numerators kept, contents in h divided out). All pivots and
+   removed contents factor into powers of h (printed guard list: `h`). So for h != 0 every jet gives a common zero of
+   the 56 reduced equations E_1..E_56 in the ten unknowns k3v1, k3v3, k4v0, k4v2, k4v4, k5v0, k5v1, k6v0, k6v2, k7v0,
+   with g_M != 0 (g_M the reduced numerator of g_2), and the targets become the exported polynomials. Export:
+   `runs/ax0/m2q_L10.json.xz`; reduced mod 65521 it equals the mod-p export of M34's code path (`ax0/targets_check.py`).
+2. **Targets.** Each of the eleven exported targets vanishes identically when k3v1, k3v3, k4v2, k4v4, k5v1, k6v2 are
+   set to 0 (exact, `ax0/targets_check.py`). So it suffices that these six coordinates vanish on
+   V = {E = 0, g_M != 0} for every h != 0.
+3. **Chain of one-parameter certificates.** For c_1, ..., c_6 = k4v4, k3v3, k4v2, k3v1, k5v1, k6v2 let S_j be the line
+   system (t = h) of E_1..E_56 with c_1, ..., c_{j-1} set to 0, the guard row T2 g_M - 1 and the target row T c_j - 1
+   (`mkline_ax0.py ... c_j --zero c_1,...,c_{j-1}`, files `runs/ax0/ch_<c_j>.json`). For each j two certificates
+   D_{j,a}(t) = sum C F over S_j in two column orders a, verified exactly, with gcd(D_{j,1}, D_{j,2}) a power of t.
+   Induction: on V at a fixed h != 0, c_1 = ... = c_{j-1} = 0 (earlier links), so the point lies on V(S_j without its
+   target row) with g_M != 0; if c_j != 0 then T = 1/c_j gives a common zero of S_j, and both identities give
+   D_{j,a}(h) = 0, so the gcd vanishes at h, i.e. h = 0: contradiction. Hence c_j = 0.

@@ -1,4 +1,4 @@
-# Last updated 2026-11-19 09:13 by M53
+# Last updated 2026-11-19 09:14 by M53
 """cert_line.py: exact one-parameter Nullstellensatz certificates over Q(t), with a FIXED support and FIXED pivot
 columns (never CRT of raw `lift` outputs: KNOWLEDGE K23, X29).
 
@@ -393,19 +393,19 @@ def series(sysfile, structfile, prefix, i0, i1, N, seed=1):
         if os.path.exists(fn):
             continue
         rng = random.Random(seed * 100003 + pi)
-        C = np.zeros((kmax + 1, len(ent)), dtype=object)
+        C = np.zeros((kmax + 1, len(ent)), dtype=np.int64)
         for a, (_, _, tp) in enumerate(ent):
             for k, q in tp.items():
                 C[k, a] = mod_coef(q, P)
         while True:
             t0 = rng.randrange(1, P)
-            # B_j = sum_{k >= j} binom(k, j) t0^(k - j) C_k
+            # B_j = sum_{k >= j} binom(k, j) t0^(k - j) C_k   (int64: factors < 2^31, reduced after every product)
             B = []
             for j in range(kmax + 1):
-                acc = np.zeros(len(ent), dtype=object)
+                acc = np.zeros(len(ent), dtype=np.int64)
                 for k in range(j, kmax + 1):
-                    acc = acc + C[k] * (comb(k, j) * pow(t0, k - j, P) % P)
-                B.append(np.array([int(x) % P for x in acc], dtype=np.int64))
+                    acc = (acc + C[k] * (comb(k, j) * pow(t0, k - j, P) % P) % P) % P
+                B.append(acc)
             A0 = np.zeros((n, n), dtype=np.int64)
             np.add.at(A0, (rows, cols), B[0])
             A0 %= P
