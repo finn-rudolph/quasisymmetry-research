@@ -6,3 +6,16 @@ CORE {"tag": "hl10_s3_p101", "guards": ["g1", "h"], "variables": ["k3v1", "k3v3"
 CENSUS {"core": "hl10_s3_p101", "p": 101, "par": "h", "set": "", "range": [1, 100], "unit": 100, "hits": [], "noans": [], "seconds": 83.2}
 CORE {"tag": "hl10_s1_p103", "guards": ["g1", "h"], "variables": ["k3v1", "k3v3", "k4v4", "h", "g1"], "parameters": ["h", "g1"], "n": 20, "degrees": [11, 15, 15, 13, 13, 25, 25, 25, 25, 19, 19, 20, 20
 CENSUS {"core": "hl10_s1_p103", "p": 103, "par": "h", "set": "", "range": [1, 102], "unit": 102, "hits": [], "noans": [], "seconds": 116.2}
+CORE {"tag": "hl10_s2_p103", "guards": ["g1", "h"], "variables": ["k3v1", "k3v3", "k4v4", "h", "g1"], "parameters": ["h", "g1"], "n": 23, "degrees": [15, 15, 15, 13, 13, 11, 25, 25, 25, 25, 25, 19, 19
+CENSUS {"core": "hl10_s2_p103", "p": 103, "par": "h", "set": "", "range": [1, 102], "unit": 102, "hits": [], "noans": [], "seconds": 64.2}
+CORE {"tag": "hl10_s3_p103", "guards": ["g1", "h"], "variables": ["k3v1", "k3v3", "k4v4", "h", "g1"], "parameters": ["h", "g1"], "n": 18, "degrees": [11, 15, 13, 13, 25, 25, 25, 25, 20, 20, 15, 19, 32
+CENSUS {"core": "hl10_s3_p103", "p": 103, "par": "h", "set": "", "range": [1, 102], "unit": 102, "hits": [], "noans": [], "seconds": 66.1}
+CORE {"tag": "hl10_s1_p107", "guards": ["g1", "h"], "variables": ["k3v1", "k3v3", "k4v4", "h", "g1"], "parameters": ["h", "g1"], "n": 23, "degrees": [11, 15, 15, 13, 13, 17, 25, 25, 15, 19, 19, 13, 32
+CENSUS {"core": "hl10_s1_p107", "p": 107, "par": "h", "set": "", "range": [1, 106], "unit": 106, "hits": [], "noans": [], "seconds": 63.5}
+CORE {"tag": "hl10_s2_p107", "guards": ["g1", "h"], "variables": ["k3v1", "k3v3", "k4v4", "h", "g1"], "parameters": ["h", "g1"], "n": 20, "degrees": [11, 15, 25, 25, 25, 25, 25, 25, 25, 19, 20, 20, 13
+CENSUS {"core": "hl10_s2_p107", "p": 107, "par": "h", "set": "", "range": [1, 106], "unit": 106, "hits": [], "noans": [], "seconds": 63.8}
+CORE {"tag": "hl10_s3_p107", "guards": ["g1", "h"], "variables": ["k3v1", "k3v3", "k4v4", "h", "g1"], "parameters": ["h", "g1"], "n": 18, "degrees": [11, 15, 15, 15, 25, 25, 25, 20, 20, 19, 19, 13, 13
+CENSUS {"core": "hl10_s3_p107", "p": 107, "par": "h", "set": "", "range": [1, 106], "unit": 106, "hits": [], "noans": [], "seconds": 51.6}
+CORE {"tag": "hl10_s1_p109", "guards": ["g1", "h"], "variables": ["k3v1", "k3v3", "k4v4", "h", "g1"], "parameters": ["h", "g1"], "n": 18, "degrees": [15, 13, 25, 25, 25, 25, 25, 19, 20, 20, 15, 15, 11
+CENSUS {"core": "hl10_s1_p109", "p": 109, "par": "h", "set": "", "range": [1, 108], "unit": 108, "hits": [], "noans": [], "seconds": 54.8}
+CORE {"tag": "hl10_s2_p109", "guards": ["g1", "h"], "variables": ["k3v1", "k3v3", "k4v4", "h", "g1"], "parameters": ["h", "g1"], "n": 19, "degrees": [11, 25, 25, 25, 25, 25, 15, 15, 19, 13, 13, 32, 27

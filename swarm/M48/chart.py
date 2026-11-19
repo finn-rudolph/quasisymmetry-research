@@ -43,6 +43,8 @@ ap.add_argument('--keep', type=int, default=0)
 ap.add_argument('--show', type=int, default=0)
 ap.add_argument('--tagout', default='')
 ap.add_argument('--dry', type=int, default=0)
+ap.add_argument('--singular', type=int, default=0)   # 1: solve with Singular std instead (input text written here from the
+                                                     # flint polynomials, NOT through qslib: the independent solver leg, K40)
 ap.add_argument('--linalg', type=int, default=0)     # msolve -l (44: probabilistic; only a unit at p > 2^15 is then sound)
 ap.add_argument('--maxdeg', type=int, default=0)     # use only the core equations of total degree <= maxdeg (a subset: a unit is still sound)
 A = ap.parse_args()
@@ -160,6 +162,26 @@ if A.last:
 res['variables'] = vorder
 tagout = A.tagout or '%s__%s_%s' % (A.core, A.chart, (A.set.replace('=', '').replace(',', '_').replace('/', 'o') or 'sym'))
 src = 'swarm/M48/runs/%s.ms' % tagout
+if A.singular:
+    import subprocess, time as _t
+    sing = 'swarm/M48/runs/%s.sing' % tagout
+    with open(sing, 'w') as fh:
+        fh.write('ring R = %d, (zg0,%s), dp;\noption(redSB);\nideal I =\n' % (p, ','.join(vorder)))
+        fh.write(',\n'.join(str(f) for f in F))
+        fh.write(',\nzg0*(%s)-1;\n' % str(guard))
+        fh.write('ideal G = std(I);\nprint("SIZE"); print(size(G));\nprint("VDIM"); print(vdim(G));\nprint("LEAD"); print(lead(G));\nquit;\n')
+    t1 = _t.time()
+    try:
+        r = subprocess.run(['timeout', str(int(A.timeout)), 'Singular', '-q'], stdin=open(sing), capture_output=True, text=True)
+        out = r.stdout
+    except Exception as e:      # noqa
+        out = 'ERROR %s' % e
+    res.update(singular=True, seconds=round(_t.time() - t1, 1), output=out[-600:], unit=('SIZE\n1\nVDIM\n0\nLEAD\n1' in out.replace(' ', '')),
+               error=('error' in out.lower() or '?' in out))
+    print('CHART', json.dumps(res), flush=True)
+    if not A.keep:
+        os.remove(sing)
+    sys.exit(0)
 info = msolve.write_input(src, j48.to_dicts(F, order, vorder), p, variables=vorder,
                           guards=j48.to_dicts([guard], order, vorder))
 res['written'] = dict(variables=info.variables, n=info.n_polys, bytes=info.nbytes, sha256=info.sha256[:16])

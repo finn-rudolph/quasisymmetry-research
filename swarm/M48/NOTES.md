@@ -1,9 +1,10 @@
-Last updated 2026-11-19 04:28 by M48 (Claude Fable 5.2)
+Last updated 2026-11-19 04:46 by M48 (Claude Fable 5.2)
 
 # M48 NOTES: (AX0)(i) at stage 10 for all (h, s, g_1)
 
-**Status (04:29): Gate A running (started 03:46, ends 06:46).** Core built with (h, s, g1) symbolic at stages 9 and 10
-(seconds). Line s = 1: chart Q = 0 is `[1]`; chart Q != 0 undecided (cost, not a non-unit: see 04:26 below). Controls pass.
+**Status (04:46): Gate A running (started 03:46, ends 06:46).** Core built with (h, s, g1) symbolic at stages 9 and 10
+(seconds). **Line s = 1 DECIDED at 65521: chart Q = 0 `[1]` (12 s; Singular 125 s) and chart Q != 0 `[1]` (721 s, 2 GB).**
+Controls pass. Second line (s = 2) running.
 
 ## Files
 - `j48.py`: library. `build_raw(L, h, s, p)` = model J (X29 exporter, ParModel copied from `swarm/M34/ax0_par.py`) with
@@ -66,10 +67,23 @@ Last updated 2026-11-19 04:28 by M48 (Claude Fable 5.2)
   at degree 13-15, 630 MB); to be retried with `-l 44` and a degree subset.
 - hunt, stage 10, p = 101, lines s = 1, 2, 3: no F_101-rational exceptional h (300 slices unit).
 
+- 04:35 Singular leg (std, dp, one thread) on chart B of the line s = 1 (degree <= 20 subset, text from the qslib
+  file via `ms2sing.py`): basis 1, 125 s. `chart.py --singular 1` now writes the Singular input directly from the flint
+  polynomials (not through qslib; K40): control slice (91, 1) mod 101: stage 9 vdim 1, stage 10 unit.
+- msolve pathologies found (dense rows): (a) a round that selects ~1000+ pairs stalls for minutes and GBs (seen with
+  `-l 2` and `-l 44`); `-m 300` (`--pairs 300`) removes it; (b) F4 first builds the basis of the low-degree sub-ideal
+  (E0 and the guard) up to degree 12-14 before it uses the stage-10 equations of degree 13+; (c) on a SLICE of the line
+  core the unit is found at degree <= 10 with matrices <= 1613 x 1744 (0.3 s).
+- **04:45 chart AN (the core as it is, guard h g1 Q, no substitution) on the line s = 1, 65521, 9 core equations of
+  degree <= 20, `-l 44 -m 300`: UNIT in 721 s, 1984 MB** (`runs/l10s1_AN_d20_m300.txt`, F4 trace
+  `runs/l10s1_AN_d20_m300.ms.log`: degree up to 20, then collapse 9, 8, 7, 6, 4). With chart B this decides the line
+  s = 1 at stage 10 mod 65521: no jet with s = 1, h != 0, g1 != 0 over the closure of F_65521. CLAIM (one prime).
+- hunt, stage 10: lines s = 1, 2, 3 at p = 101, 103, 107 (9 lines, 927 slices): no F_p-rational exceptional h.
+
 ## Running
-- `hunt10.sh "101 103 107 109 113" "1 2 3" 10` -> `runs/hunt10.txt`.
-- 04:29 chart AN (core as it is, guard h g1 Q, no substitution) on the line s = 1, equations of degree <= 20, `-l 44`,
-  900 s (`runs/l10s1_AN_d20_l44.txt`, F4 log `runs/l10s1_AN_d20_l44.ms.log`).
+- `hunt10.sh "101 103 107 109 113" "1 2 3" 10` -> `runs/hunt10.txt` (9 of 15 lines done).
+- 04:46 `line.sh sym 2 65521` (core, chart B, chart AN of the line s = 2; outputs `runs/line10_hsym_s2_p65521.*.txt`).
+- Singular std on chart AN of the line s = 1 (`runs/l10s1_AN_d20_sing.txt`, cap 1200 s, one core).
 
 ## Dead ends
 (none yet)

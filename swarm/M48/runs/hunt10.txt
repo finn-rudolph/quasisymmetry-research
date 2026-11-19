@@ -2,3 +2,9 @@ CENSUS {"core": "hl10_s1_p101", "p": 101, "par": "h", "set": "", "range": [1, 10
 CENSUS {"core": "hl10_s2_p101", "p": 101, "par": "h", "set": "", "range": [1, 100], "unit": 100, "hits": [], "noans": [], "seconds": 35.8}
 CENSUS {"core": "hl10_s3_p101", "p": 101, "par": "h", "set": "", "range": [1, 100], "unit": 100, "hits": [], "noans": [], "seconds": 83.2}
 CENSUS {"core": "hl10_s1_p103", "p": 103, "par": "h", "set": "", "range": [1, 102], "unit": 102, "hits": [], "noans": [], "seconds": 116.2}
+CENSUS {"core": "hl10_s2_p103", "p": 103, "par": "h", "set": "", "range": [1, 102], "unit": 102, "hits": [], "noans": [], "seconds": 64.2}
+CENSUS {"core": "hl10_s3_p103", "p": 103, "par": "h", "set": "", "range": [1, 102], "unit": 102, "hits": [], "noans": [], "seconds": 66.1}
+CENSUS {"core": "hl10_s1_p107", "p": 107, "par": "h", "set": "", "range": [1, 106], "unit": 106, "hits": [], "noans": [], "seconds": 63.5}
+CENSUS {"core": "hl10_s2_p107", "p": 107, "par": "h", "set": "", "range": [1, 106], "unit": 106, "hits": [], "noans": [], "seconds": 63.8}
+CENSUS {"core": "hl10_s3_p107", "p": 107, "par": "h", "set": "", "range": [1, 106], "unit": 106, "hits": [], "noans": [], "seconds": 51.6}
+CENSUS {"core": "hl10_s1_p109", "p": 109, "par": "h", "set": "", "range": [1, 108], "unit": 108, "hits": [], "noans": [], "seconds": 54.8}

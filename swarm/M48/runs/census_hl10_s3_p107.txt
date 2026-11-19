@@ -1,0 +1,1 @@
+{"core": "hl10_s3_p107", "p": 107, "par": "h", "set": "", "range": [1, 106], "unit": 106, "hits": [], "noans": [], "seconds": 51.6}
