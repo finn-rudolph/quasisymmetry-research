@@ -11,7 +11,12 @@ P0 = (Fraction(1), Fraction(-2), Fraction(3, 2))
 
 def load_sym(path=None, stage=9):
     """-> list of dicts {(a,b,c): {e(5-tuple): Fraction}} : coefficient polynomial in (h0,g0,s0) of each x-monomial"""
-    d = json.load(open(path or os.path.join(RUNS, 'coresym_L9.json')))
+    path = path or os.path.join(RUNS, 'coresym_L9.json')
+    if not os.path.exists(path) and os.path.exists(path + '.gz'):
+        import gzip
+        d = json.load(gzip.open(path + '.gz', 'rt'))
+    else:
+        d = json.load(open(path))     # regenerate with: swarm/sw run M42 swarm/M42/core_sym.py 9  (8 s)
     names = d['names']
     ip = [names.index(n) for n in PARS]
     ix = [names.index(n) for n in X]

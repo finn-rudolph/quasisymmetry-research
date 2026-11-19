@@ -1,4 +1,4 @@
-Last updated 2026-11-18 22:30 by M42 (Claude Opus 5.5)
+Last updated 2026-11-18 22:53 by M42 (Claude Opus 5.5)
 
 # M42: generic validity of (AX)(i): a reduction, the structure at infinity, and where the proof stops
 
@@ -100,7 +100,14 @@ syzygies, 64 new generators) leaves O* and the point C1 n C5; round 2 (212 syzyg
 (3, 5, 7) (there O*: nr2^2 = 5 ni2 / 32, as 2.2 (d) predicts). So: all of infinity except the single orbit O* is
 removed by two rounds of degree falls; at O* the residuals vanish to high order.
 
-3.4 Consequence. A proof of (A) along Lemma 1 needs either (i) degree-falling elements of the ideal, polynomial in p,
+3.4 O* is a genuine sink (numerical, `sink_num.py`, msolve real-root isolation, interval midpoints): at
+p = (1, -2, 1 + 10^-3), at distance 10^-3 from M31's drop plane h0 = s0, the largest real stage-9 solution has
+|nr2| = 4.4e9 and B-chart coordinates (s1+ni2)/nr2^2 = 7e-4, s2/nr2^4 = -7e-4, nr3/nr2^3 = 1e-7,
+ni2/nr2^2 = -15.995 (O*: -16): the point that escapes on h0 = s0 goes to O*. (At 10^-5 the midpoints are too coarse
+to read. The exact closure on that line, `sink.py`, gave no answer in 25 min.) So solutions really reach O* over
+special parameters; a local analysis at O* must reproduce (at least) the factor h0 - s0.
+
+3.5 Consequence. A proof of (A) along Lemma 1 needs either (i) degree-falling elements of the ideal, polynomial in p,
 whose top forms at p0 do not vanish at O* (at p0 they exist from round 5 of the stage-9 core on; lifting rounds 1-5 to
 symbolic p is a Groebner computation over Q(h0, g0, s0) of the size that failed on the cluster), or (ii) a local
 analysis at O*: show that no branch of X10 (or X9) tends to O* as p -> p0. O* is a structural point where first-order
@@ -122,7 +129,7 @@ problem as Section 3 (it is not implied by the RUR).
 - Local analysis at O*: coordinates sigma = 1/nr2, U = (s1 + ni2)/nr2^2, S2 = s2/nr2^4, N3 = nr3/nr2^3,
   V = ni2/nr2^2 - 32/g0; equations sigma^{m_j} f_j and sigma^{m_k} g_k; C5 is a smooth curve through O* (parameter V).
   Compute the local expansions to a few orders in (sigma, V) and to first order in p - p0 (truncated elimination over
-  Q[dp]/(dp)^2 is cheap), and run a Newton-polygon / tropical analysis of branches with sigma != 0. Test first whether
-  the points that escape on the drop planes of M31 (h = s, 4h + 5g = 0, g = 2h, 2h + s = 0) go to O*.
+  Q[dp]/(dp)^2 is cheap), and run a Newton-polygon / tropical analysis of branches with sigma != 0. The branches
+  exist over h0 = s0 (3.4); check the other drop planes (4h + 5g = 0, g = 2h, 2h + s = 0) the same way.
 - The generic B-degrees of the stage-10 polynomials must be shown equal to those at p0 (needed for Lemma 1 (b) with
   stage-10 elements); a support-propagation bound through the elimination suffices.

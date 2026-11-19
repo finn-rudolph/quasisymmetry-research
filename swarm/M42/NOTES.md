@@ -1,8 +1,8 @@
-Last updated 2026-11-18 22:47 by M42 (Claude Opus 5.5)
+Last updated 2026-11-18 22:53 by M42 (Claude Opus 5.5)
 
 # M42 notes (memory; a fresh agent continues from MISSION.md + this file)
 
-Status (22:47): (A) for (i) NOT proved; obstruction located at one structural point O* at infinity (theorem.md Sec. 3). Started 21:34. Task (A) for (AX)(i): upper bound "generic fibre of the stage-9 cover over K-bar,
+Status (22:53, FINAL): (A) for (i) NOT proved; obstruction located at one structural point O* at infinity (theorem.md Sec. 3). Started 21:34. Task (A) for (AX)(i): upper bound "generic fibre of the stage-9 cover over K-bar,
 K = Q(h0, g0, s0), has <= 536 points" + exact slice at p0 = (1, -2, 3/2) in the same system.
 
 ## Plan
@@ -87,3 +87,7 @@ K = Q(h0, g0, s0), has <= 536 points" + exact slice at p0 = (1, -2, 3/2) in the 
   Note: `pgrep -f <script>` inside a bash -c wait loop matches the loop itself; kill loops by PID.
 - 22:46 `rounds10.py` at 65521, p0: round 1 leaves O* (nr2^2 = -ni2/16) and C1 n C5 (s2 = ni2^2/2), as at 32003 and as
   predicted by the exact formulas. `sink_num.py 1,-2,1 0,0,1 1/1000 1/100000` (msolve real roots) running.
+- 22:51 `sink_num.py 1,-2,1 0,0,1 1/1000 1/100000`: at eps = 1e-3 the largest real root (|nr2| = 4.4e9) has B-chart
+  coordinates within 5e-3 of O* (I2 = -15.995 vs -16): the escape on h0 = s0 goes to O* (numerical). eps = 1e-5:
+  midpoints of msolve's intervals too coarse (round dyadic ratios), unreadable.
+- 22:53 FINAL: theorem.md, result.md updated; (A) for (i) not proved, stopped at O*; (B) and phase 2 not done.
