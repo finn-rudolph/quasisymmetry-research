@@ -26,7 +26,7 @@ Lab notebook: `NOTES.md`. The first part of the lane was run by a Fable agent (t
 | 6 | Second engine (model A, M35's pcross) at stage 10 on slices (2, 1), (3, 2), (0, 1) mod 65521 and (91, 1) mod 101: unit, by msolve AND Singular; at stage 9 the point (91, 1) gives vdim 1 in both | CLAIM (K40 cross-check) | `runs/adA_*`, `solvefile.py` |
 | 7 | Census: every (h, s) in (F_p^*)^2 at CENSUS_PRIMES (s <= (p-1)/2 by #2), g1 over the closure: no stage-10 jet; 15 stage-10 lines (s = 1, 2, 3; p = 101..113): no hit | CLAIM (census; K54 reading: no exceptional curve; a finite orbit escapes with probability about 0.6^n) | `runs/plane_core10_sym_p*.txt`, `runs/hunt10.txt` |
 | 8 | Positive controls at stage 9 (same pipeline): the exceptional curve is found on every line tested (s = 1, 2, 3 mod 101, 103) and on 13 of 16 rows of the plane mod 101; (91, 1) mod 101 has one jet with g1 = -1/8 | CLAIM | `runs/hunt9.txt`, `runs/plane_core9_sym_p101.txt`, `runs/t9_91_1_p101.json` |
-| 9 | Chart Q = 0 with g1 eliminated through Q = 0 (Lemma 5): line s = 1 `[1]` in 7 s; BSUB_RESULT | CLAIM | `chartB_sub.py` |
+| 9 | Chart Q = 0 with g1 eliminated through Q = 0 (Lemma 5): line s = 1 `[1]` in 7 s (agrees with #3); symbolic (h, s): no answer in 1750 s / 1.4 GB (F4 degree 16) | CLAIM / not decided | `chartB_sub.py`, `runs/c10_Bsub_p65521.txt` |
 
 ## What failed or is open
 

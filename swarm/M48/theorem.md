@@ -112,4 +112,5 @@ A finite exceptional set (K7) is seen at a given prime only if it has F_p-points
 orbit): with NPRIMES primes a single orbit escapes with probability about 0.6^NPRIMES. Not a proof.
 
 **Open: all (h, s, g_1) with h s g_1 != 0.** Cluster request C10SYM (`cluster/README.md`): the symbolic core's two
-charts at 65521 (jobs 29629335, 29629338), then 65519. BSUB_LINE
+charts at 65521 (jobs 29629335, 29629338), then 65519. Locally (3 GB, 4 cores) the symbolic chart B does not finish:
+appended form F4 degree 18 in 3.5 min (stopped), g1-eliminated form (Lemma 5) F4 degree 16, no answer in 1750 s.

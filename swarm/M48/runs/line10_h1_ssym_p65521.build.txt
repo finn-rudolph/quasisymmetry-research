@@ -6,3 +6,38 @@ g1 promoted: 1 constant substitutions
 {"level": 6, "last": false, "new": 3, "equations": 2, "substitutions": 1, "terms": 56, "seconds": 0.0, "rss": 59}
 {"level": 7, "last": false, "new": 10, "equations": 9, "substitutions": 3, "terms": 609, "seconds": 0.3, "rss": 61}
 {"level": 8, "last": false, "new": 14, "equations": 20, "substitutions": 3, "terms": 2576, "seconds": 0.9, "rss": 67}
+{"level": 9, "last": false, "new": 26, "equations": 41, "substitutions": 5, "terms": 19256, "seconds": 6.8, "rss": 104}
+{"level": 10, "last": true, "new": 27, "equations": 64, "substitutions": 4, "terms": 62874, "seconds": 17.6, "rss": 132}
+RAW {"L": 10, "h": "1", "s": "sym", "p": 65521, "raw": 64, "terms": 62874, "seconds": 29.0, "g1": "8*s*k3v3 + 4*s + 65509*k3v0 + 4*k3v2 + 65513*k3v3 + 65517"} active ['s', 'g1', 'k3v1', 'k3v3', 'k4v0', 'k4v1', 'k4v2', 'k4v4', 'k5v0', 'k5v1', 'k5v2', 'k6v0', 'k6v2', 'k7v0', 'k7v1', 'k7v2', 'k8v0', 'k8v1']
+raw degrees [4, 4, 4, 4, 4, 4, 4, 4, 4, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 8, 8, 8, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 11, 11, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 14, 14, 14, 14, 14, 14] terms [27, 28, 28, 28, 28, 28, 28, 28, 28, 117, 117, 117, 117, 117, 117, 117, 118, 118, 120, 120, 120, 120, 120, 135, 198, 198, 198, 644, 644, 644, 645, 645, 645, 647, 647, 647, 647, 647, 647, 647, 647, 903, 905, 1744, 1744, 1744, 1747, 1748, 1748, 1748, 1750, 1750, 1750, 1752, 1752, 1752, 2283, 2284, 3669, 3669, 3687, 3687, 3690, 3690]
+  eliminated k8v0   pivot 18040*s                      row   3669 terms ->  52 eqs, max terms    3559, total    56001, 31.1s, RSS 128 MB
+  eliminated k7v0   pivot 3024*s                       row   1744 terms ->  51 eqs, max terms    4372, total    50794, 33.5s, RSS 128 MB
+  eliminated k7v1   pivot 13924*s*g1                   row   4372 terms ->  50 eqs, max terms    4368, total    43616, 34.1s, RSS 130 MB
+  eliminated k7v2   pivot 39327                        row   1605 terms ->  49 eqs, max terms    4525, total    42170, 35.3s, RSS 130 MB
+  eliminated k6v2   pivot 57314*g1                     row   1564 terms ->  48 eqs, max terms    6854, total    45261, 36.7s, RSS 129 MB
+  eliminated k5v0   pivot 80*s                         row    117 terms ->  43 eqs, max terms    7430, total    49098, 39.3s, RSS 103 MB
+  eliminated k5v2   pivot 39311                        row     97 terms ->  42 eqs, max terms    6839, total    47169, 42.0s, RSS 101 MB
+  eliminated k4v0   pivot 65520*s                      row     27 terms ->  40 eqs, max terms    5950, total    44770, 44.6s, RSS 102 MB
+  eliminated k4v1   pivot 65489                        row     20 terms ->  30 eqs, max terms    4302, total    33185, 47.0s, RSS 102 MB
+  eliminated k4v2   pivot 34808*s*g1                   row    105 terms ->  28 eqs, max terms    4651, total    39517, 49.0s, RSS 101 MB
+CORE {"tag": "line10_h1_ssym_p65521", "guards": ["g1", "s"], "variables": ["k3v1", "k3v3", "k4v4", "k5v1", "k6v0", "s", "g1"], "parameters": ["s", "g1"], "n": 28, "degrees": [13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 7, 16, 16, 16, 16, 16, 16, 16, 16, 14, 9, 9, 20, 20, 17, 17, 14, 14], "terms": [824, 825, 825, 825, 825, 825, 825, 825, 825, 821, 91, 1732, 1732, 1732, 1732, 1732, 1732, 1732, 1732, 1047, 188, 188, 4651, 4651, 2241, 2241, 1059, 1059], "seconds": 51.0, "rss_mb": 126}
+   non-monomial linear coefficient: ('k6v0', '54600*s^4*g1 + 27300*s^3*g1', 824)
+   non-monomial linear coefficient: ('k6v0', '54600*s^4*g1 + 63700*s^3*g1', 825)
+   non-monomial linear coefficient: ('k6v0', '54600*s^4*g1 + 63700*s^3*g1', 825)
+   non-monomial linear coefficient: ('k6v0', '54600*s^4*g1 + 17372*s^3*g1', 825)
+   non-monomial linear coefficient: ('k6v0', '54600*s^4*g1 + 41859*s^3*g1', 825)
+   non-monomial linear coefficient: ('k6v0', '54600*s^4*g1 + 27300*s^3*g1', 825)
+   non-monomial linear coefficient: ('k6v0', '54600*s^4*g1 + 49140*s^3*g1', 825)
+   non-monomial linear coefficient: ('k6v0', '54600*s^4*g1 + 49140*s^3*g1', 825)
+   non-monomial linear coefficient: ('k6v0', '54600*s^4*g1 + 27300*s^3*g1', 825)
+   non-monomial linear coefficient: ('k6v0', '54600*s^4*g1 + 49140*s^3*g1', 821)
+   non-monomial linear coefficient: ('k5v1', '43766*s^3*g1^2 + 512*s^2*g1^2', 824)
+   non-monomial linear coefficient: ('k5v1', '43766*s^3*g1^2 + 7849*s^2*g1^2', 825)
+   non-monomial linear coefficient: ('k5v1', '43766*s^3*g1^2 + 29348*s^2*g1^2', 825)
+   non-monomial linear coefficient: ('k5v1', '43766*s^3*g1^2 + 33226*s^2*g1^2', 825)
+   non-monomial linear coefficient: ('k5v1', '43766*s^3*g1^2 + 34467*s^2*g1^2', 825)
+   non-monomial linear coefficient: ('k5v1', '43766*s^3*g1^2 + 43510*s^2*g1^2', 825)
+   non-monomial linear coefficient: ('k5v1', '43766*s^3*g1^2 + 13309*s^2*g1^2', 825)
+   non-monomial linear coefficient: ('k5v1', '43766*s^3*g1^2 + 13309*s^2*g1^2', 825)
+   non-monomial linear coefficient: ('k5v1', '43766*s^3*g1^2 + 22011*s^2*g1^2', 825)
+   non-monomial linear coefficient: ('k5v1', '43766*s^3*g1^2 + 57331*s^2*g1^2', 821)

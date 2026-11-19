@@ -1,2 +1,4 @@
 PLANE {"core": "core10_sym_p101", "p": 101, "rows": 49, "hits": 0, "seconds": 1578.0}
 PLANE {"core": "core10_sym_p103", "p": 103, "rows": 51, "hits": 0, "seconds": 1133.7}
+PLANE {"core": "core10_sym_p107", "p": 107, "rows": 53, "hits": 0, "seconds": 1246.5}
+PLANE {"core": "core10_sym_p109", "p": 109, "rows": 54, "hits": 0, "seconds": 1107.5}

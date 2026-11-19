@@ -1,4 +1,4 @@
-Last updated 2026-11-19 06:21 by M48 (Claude Opus 5.5, continuing after the Fable agent hit a usage limit)
+Last updated 2026-11-19 06:51 by M48 (Claude Opus 5.5, continuing after the Fable agent hit a usage limit)
 
 # M48 NOTES: (AX0)(i) at stage 10 for all (h, s, g_1)
 
@@ -152,8 +152,15 @@ more primes running. Second prime is 65519 (speed: -l 44 is 3-4x faster than -l 
   (`runs/adA_L10_s2_build.txt`).
 - census p = 103 complete: all 5202 points (s <= 51) unit, no hit (`runs/plane_core10_sym_p103.txt`).
 
+- 06:51 line h = 1 built as its own line core (`line.sh 1 sym 65521`): the core keeps 5 unknowns (k3v1, k3v3, k4v4,
+  k5v1, k6v0: with h a number the top-down order meets non-monomial coefficients), 28 equations. Chart B `[1]` (9 s);
+  chart AN NO ANSWER in 1700 s, 2.2 GB (F4 degree 12, matrices 97182 x 114638; `runs/line10_h1_ssym_p65521.*`).
+  Better: the SYMBOLIC core specialised at h = 1 (valid: its pivots are monomials in h, s, g1 and h = 1 != 0): 3
+  unknowns; chart B `[1]` in 1.5 s (`runs/c10s_h1_B.txt`); chart AN running (`runs/c10s_h1_AN.txt`, cap 1500 s).
+- census p = 107 complete (5618 points, no hit); p = 109 complete or nearly; p = 113 running.
+
 ## Running
-- 06:22 line h = 1 ((s, g1) symbolic) at 65521: `line.sh 1 sym 65521` -> `runs/line10_h1_ssym_p65521.*`.
+- chart AN of the symbolic core at h = 1 (65521, cap 1500 s) -> `runs/c10s_h1_AN.txt`.
 - symbolic core mod 65519 (`core10_sym_p65519`) for chartB_sub at the second prime.
 - `census10.sh "101 103 107 109 113" 10 2`: stage-10 half planes -> `runs/plane_core10_sym_p*.txt` (p = 101: 27 of 50 rows,
   2700 points, all unit at 05:24).
