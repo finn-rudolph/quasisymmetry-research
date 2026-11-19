@@ -1,4 +1,4 @@
-Last updated 2026-11-19 10:17 by M52 (Claude Opus 5.5)
+Last updated 2026-11-19 11:10 by M52 (Claude Opus 5.5)
 
 # M52 cluster requests
 
@@ -58,8 +58,11 @@ of the msolve log (degree, pairs, matrix size) and the peak memory.
   h0 g0 (8h0 + g0) != 0, over the closure of F_p. At both primes: with the guard loci and X37's second target,
   (AX)(ii-a) at stage 10 holds mod 65521 and 65519 for all (h0, g0 != 0) (CLAIM).
 - `iia_<p>_AN_h1` `[1]`: the first target holds on the line h0 = 1 mod p (with chart B there).
-- A non-unit basis: candidate exceptional parameters at stage 10 (with `-l 44` not yet sound: rerun that target with
-  `-l 2`). Keep the basis file (not needed in git); the next step eliminates it to (h0, g0) and tests stage 11 there.
+- A non-unit basis: candidate exceptional parameters at stage 10, NOT yet jets: (i) with `-l 44` a non-unit is not
+  sound (rerun that target with `-l 2`); (ii) the charts omit the a6v row c17, whose a6v-coefficient has the non-unit
+  factor N17 = 96h0^2 nr2 + 2h0 g0 nr2 - 4h0 s1v - g0 s1v - 16nr2^2 - ... (times guard powers), so solutions with
+  N17 = 0 may be spurious (there c17 imposes its a6v-free part). Keep the basis file (not needed in git); the next step
+  eliminates it to (h0, g0), rechecks with c17 included, and tests stage 11 there.
 - NO ANSWER (timeout, memory): this formulation is too large for 24 h; report the F4 degree and memory reached. Not to
   be resubmitted (brief).
 

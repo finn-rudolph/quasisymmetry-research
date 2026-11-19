@@ -1,4 +1,4 @@
-Last updated 2026-11-19 10:45 by M52 (Claude Opus 5.5)
+Last updated 2026-11-19 11:10 by M52 (Claude Opus 5.5)
 
 # M52 notes: (AX)(ii-a) first target, all (h0, g0), split symbolic core
 
@@ -173,7 +173,15 @@ chart AN, afterok B; 65521; out/M52/IIA10_65521_{B,AN}; submitted 10:20). Local:
   52, 92, unit at h0 = 1, 2, 3, 10, 50, 77, 100. Three routes agree on the planted set: this lane's symbolic line
   pipeline (chart.py + Singular eliminant), M41's census (same core rows, its own elimination/solver), and pcross
   (independent exporter).
-- 10:43 full chart AN on h0 = 1, ONE thread (less address space), -m 300, 2700 s (`runs/lANr_h1_all_t1.txt`).
+- 10:43 full chart AN on h0 = 1, ONE thread, -m 300 (`runs/lANr_h1_all_t1.txt`): NO ANSWER, SIGSEGV at 1546 s,
+  RSS 2.92 GB. Got past the earlier crash point: after a growth phase at degree 11 (300 new per round), ALL pairs at
+  degrees 9-14 reduced to zero (0 new for ~15 rounds), pair list 3605 -> 78, crash in the degree-14 round (69 pairs,
+  matrices ~70k x 72k). Heuristic reading only: this end-game looks like a basis completing WITHOUT 1 (a non-unit:
+  candidate jets on h0 = 1 at finitely many g0, since points are [1]); M48 found such trace shapes unreliable.
+  The cluster's job B (first target = this line) will answer.
+- c17's a6v-coefficient = -94371840 g0^4 (8h0+g0)^5 h0^7 N17 with N17 = 96h0^2 nr2 + 2h0 g0 nr2 - 4h0 s1v - g0 s1v
+  - 16nr2^2 - ... NOT a unit: dropping c17 gives a necessary subsystem (a [1] is sound; a non-unit may be spurious
+  on N17 = 0). The a4v, a5v pivots (c2, c12) are units: const nr2 g0^a h0^b (8h0+g0)^c. README updated.
 
 - REDUCTION CHECK (`core_check.py`, `runs/core_check.txt`): the Q-core reduced mod p is a consequence of the raw
   conditions mod p only if no content divided out by prim() and no pivot constant is divisible by p. In all 488
