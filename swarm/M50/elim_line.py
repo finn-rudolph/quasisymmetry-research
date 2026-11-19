@@ -35,7 +35,7 @@ def script(linefile, base, d, outfile):
     vars_ = ORDER9 + ORDER10 + REST
     S = r"""
 option(redSB); short = 0;
-ring R = (0,t), (%(vars)s), dp;
+ring R = (0,%(pars)s), (%(vars)s), dp;
 int tt0 = timer;
 < "%(linefile)s";
 proc gexpn(number c)
@@ -137,7 +137,7 @@ for (i = 1; i <= ncols(P); i++)
   }
 }
 write(":a %(log)s", "REMAINING " + string(nrem) + " all_pivots_monomial " + string(okall) + " s6v_or_elim_left " + string(bad) + " t " + string(timer - tt0));
-ring R2 = 0, (%(vars)s, t), dp;
+ring R2 = 0, (%(vars)s, %(pars)s), dp;
 short = 0;
 ideal P2 = imap(R, P);
 ideal PIV2 = imap(R, PIV);
@@ -150,7 +150,9 @@ for (i = 1; i <= ncols(P2); i++)
 write(":a %(log)s", "DONE t " + string(timer - tt0));
 quit;
 """ % dict(vars=','.join(vars_), linefile=linefile, log=outfile + '.log', core=outfile,
-           hp=lin(base[0], d[0])[0], gp=lin(base[1], d[1])[0], sp=lin(base[2], d[2])[0],
+           pars='h0,g0,s0' if base == 'sym' else 't',
+           hp='h0' if base == 'sym' else lin(base[0], d[0])[0], gp='g0' if base == 'sym' else lin(base[1], d[1])[0],
+           sp='s0' if base == 'sym' else lin(base[2], d[2])[0],
            ord='list(' + ','.join(str(vars_.index(v) + 1) for v in ORDER9 + ORDER10) + ')',
            **{'pass': ','.join(['9'] * len(ORDER9) + ['10'] * len(ORDER10))},
            is6=vars_.index('s6v') + 1, nel=len(ORDER9) + len(ORDER10))
@@ -159,8 +161,11 @@ quit;
 
 if __name__ == '__main__':
     linefile, out = sys.argv[1], sys.argv[2]
-    base = [Fraction(x) for x in (sys.argv[3] if len(sys.argv) > 3 else '1,-2,3/2').split(',')]
-    d = [Fraction(x) for x in (sys.argv[4] if len(sys.argv) > 4 else '2,3,5').split(',')]
+    if len(sys.argv) > 3 and sys.argv[3] == 'sym':
+        base, d = 'sym', None
+    else:
+        base = [Fraction(x) for x in (sys.argv[3] if len(sys.argv) > 3 else '1,-2,3/2').split(',')]
+        d = [Fraction(x) for x in (sys.argv[4] if len(sys.argv) > 4 else '2,3,5').split(',')]
     sfile = out + '.sing'
     for f in (out + '.core', out + '.core.log'):
         if os.path.exists(f):

@@ -63,14 +63,19 @@ def adjugate(M):
 
 class Line:
     def __init__(self, base, d, L=10, verbose=True):
-        self.E = E = Exporter(L, line=(base, d), verbose=verbose)
+        if base == 'sym':                              # (h0, g0, s0) symbolic
+            self.E = E = Exporter(L, point='sym', verbose=verbose)
+            self.params = ['h0', 'g0', 's0']
+        else:
+            self.E = E = Exporter(L, line=(base, d), verbose=verbose)
+            self.params = ['t']
         self.base, self.dir = base, d
-        self.it = E.ix['t']
+        self.pix = [E.ix[n] for n in self.params]
         self.guards = [E.h0, E.g0, E.s0]
         self.verbose = verbose
 
     def param_only(self, f):
-        return all(dg <= 0 for i, dg in enumerate(f.degrees()) if i != self.it)
+        return all(dg <= 0 for i, dg in enumerate(f.degrees()) if i not in self.pix)
 
     def strip(self, f):
         if f.is_zero():
@@ -151,9 +156,9 @@ class Line:
                 assert all(br.degrees()[E.ix[n]] <= 0 for n in cj), 'c-jets left in b'
                 b.append(br)
             # pivot rows by rank at a random rational t
-            tv = Fraction(rng.randint(10, 10 ** 6), rng.randint(10, 10 ** 6))
-            ev = lambda c: (c.subs({'t': flint.fmpq(tv.numerator, tv.denominator)}).leading_coefficient()
-                            if not c.is_zero() else flint.fmpq(0))
+            tvs = {n: Fraction(rng.randint(10, 10 ** 6), rng.randint(10, 10 ** 6)) for n in self.params}
+            sub = {n: flint.fmpq(v.numerator, v.denominator) for n, v in tvs.items()}
+            ev = lambda c: (c.subs(sub).leading_coefficient() if not c.is_zero() else flint.fmpq(0))
             Anum = [[ev(c) for c in row] for row in A]
             P, rk = [], 0
             for r in range(len(rows)):
@@ -211,9 +216,12 @@ def sing_int_poly(f):
 
 
 if __name__ == '__main__':
-    base = [Fraction(x) for x in (sys.argv[1] if len(sys.argv) > 1 else '1,-2,3/2').split(',')]
-    d = [Fraction(x) for x in (sys.argv[2] if len(sys.argv) > 2 else '2,3,5').split(',')]
-    tag = (sys.argv[1] if len(sys.argv) > 1 else '1,-2,3/2') + '_' + (sys.argv[2] if len(sys.argv) > 2 else '2,3,5')
+    if len(sys.argv) > 1 and sys.argv[1] == 'sym':
+        base, d, tag = 'sym', None, 'sym'
+    else:
+        base = [Fraction(x) for x in (sys.argv[1] if len(sys.argv) > 1 else '1,-2,3/2').split(',')]
+        d = [Fraction(x) for x in (sys.argv[2] if len(sys.argv) > 2 else '2,3,5').split(',')]
+        tag = (sys.argv[1] if len(sys.argv) > 1 else '1,-2,3/2') + '_' + (sys.argv[2] if len(sys.argv) > 2 else '2,3,5')
     tag = tag.replace(',', '_').replace('/', 'o').replace('-', 'm')
     LN = Line(base, d)
     conds = LN.run()
@@ -229,7 +237,8 @@ if __name__ == '__main__':
         fo.write('// e50 conditions on the line %s + t*%s (stage <= 10), %d rows\n' % (base, d, len(polys)))
         fo.write('ideal RAW =\n' + ',\n'.join(sing_int_poly(f) for f in polys) + ';\n')
         fo.write('intvec ST = %s;\n' % ','.join(str(s) for s in st))
-    json.dump({'names': E.names, 'base': [str(x) for x in base], 'dir': [str(x) for x in d], 'labels': labs,
+    json.dump({'names': E.names, 'base': str(base) if base == 'sym' else [str(x) for x in base],
+               'dir': None if d is None else [str(x) for x in d], 'labels': labs,
                'stages': st, 'deltas': {str(k): v for k, v in LN.deltas.items()},
                'polys': [{','.join(map(str, m)): str(c) for m, c in f.to_dict().items()} for f in polys]},
               open(os.path.join(HERE, 'runs', 'line_%s.json.out' % tag), 'w'))

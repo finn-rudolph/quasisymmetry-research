@@ -1,0 +1,9 @@
+CORE10 file sha256 (decompressed) 7be50fecc0b3291522d46a259e0e94f51f97a912cc27f8656b473e484e9f006f; stage9 5, stage10 19 polys; restricted in 7.5s
+e50 line core: 19 polys, stages [9, 9, 9, 9, 9, 9, 9, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10]
+(P) e50 polys proportional to a CORE10 poly: 2 of 19; CORE10 polys matched: 3 of 19
+    matches (e50 index -> CORE10 indices): {0: [0], 1: [2, 14], 2: [], 3: [], 4: [], 5: [], 6: [], 7: [], 8: [], 9: [], 10: [], 11: [], 12: [], 13: [], 14: [], 15: [], 16: [], 17: [], 18: []}
+    stage-9 part: e50 7 polys, 2 proportional to a CORE10 stage-9 poly
+(I) t = 971478686 mod P: STD9 536 536 same 1 t 18 | STD10 1 1 unit 1 1; stage-10 modulo stage-9 ideal: ranks CORE10 5, e50 5, joint 5 -> EQUAL
+(I) t = 1859168398 mod P: STD9 536 536 same 1 t 17 | STD10 1 1 unit 1 1; stage-10 modulo stage-9 ideal: ranks CORE10 5, e50 5, joint 5 -> EQUAL
+(I) t = 1202103035 mod P: STD9 536 536 same 1 t 19 | STD10 1 1 unit 1 1; stage-10 modulo stage-9 ideal: ranks CORE10 5, e50 5, joint 5 -> EQUAL
+RESULT AGREE 73.9s

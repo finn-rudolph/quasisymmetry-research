@@ -57,7 +57,8 @@ def cjet_stage(name):
 class Exporter:
     def __init__(self, L, point=None, line=None, p=0, verbose=True):
         self.L, self.p, self.verbose = L, p, verbose
-        names = (['t'] if line is not None else []) + adapted_names(L) + cjet_names(L)
+        sym = isinstance(point, str) and point == 'sym'           # (h0, g0, s0) symbolic ring variables
+        names = (['t'] if line is not None else []) + (['h0', 'g0', 's0'] if sym else []) + adapted_names(L) + cjet_names(L)
         self.names = names
         if p:
             self.ctx = flint.nmod_mpoly_ctx.get(names, ordering=Ordering.degrevlex, modulus=p)
@@ -67,7 +68,9 @@ class Exporter:
         self.ix = {n: i for i, n in enumerate(names)}
         self.zero = self.ctx.from_dict({})
         self.one = self.const(1)
-        if line is not None:
+        if sym:
+            self.h0, self.g0, self.s0 = self.gen['h0'], self.gen['g0'], self.gen['s0']
+        elif line is not None:
             base, d = line
             t = self.gen['t']
             self.h0, self.g0, self.s0 = [self.const(b) + self.const(dd) * t for b, dd in zip(base, d)]

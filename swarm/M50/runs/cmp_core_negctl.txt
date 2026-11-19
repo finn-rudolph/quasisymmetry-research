@@ -1,0 +1,10 @@
+NEGATIVE CONTROL c10: s1v^2 added to e50 core polynomial 18 (stage 10)
+(I) t = 971478686 mod P: STD9 536 536 same 1 t 18 | STD10 1 1 unit 1 1; stage-10 modulo stage-9 ideal: ranks CORE10 5, e50 6, joint 6 -> DIFFERENT
+(I) t = 1859168398 mod P: STD9 536 536 same 1 t 19 | STD10 1 1 unit 1 1; stage-10 modulo stage-9 ideal: ranks CORE10 5, e50 6, joint 6 -> DIFFERENT
+(I) t = 1202103035 mod P: STD9 536 536 same 1 t 16 | STD10 1 1 unit 1 1; stage-10 modulo stage-9 ideal: ranks CORE10 5, e50 6, joint 6 -> DIFFERENT
+RESULT DISAGREE 67.3s
+NEGATIVE CONTROL c9: s1v^2 added to e50 core polynomial 6 (stage 9)
+(I) t = 971478686 mod P: STD9 536 0 same 0 t 11 | STD10 1 1 unit 1 1; stage-10 modulo stage-9 ideal: ranks CORE10 5, e50 6, joint 6 -> DIFFERENT
+(I) t = 1859168398 mod P: STD9 536 0 same 0 t 9 | STD10 1 1 unit 1 1; stage-10 modulo stage-9 ideal: ranks CORE10 5, e50 6, joint 6 -> DIFFERENT
+(I) t = 1202103035 mod P: STD9 536 0 same 0 t 12 | STD10 1 1 unit 1 1; stage-10 modulo stage-9 ideal: ranks CORE10 5, e50 6, joint 6 -> DIFFERENT
+RESULT DISAGREE 54.7s

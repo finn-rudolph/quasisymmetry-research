@@ -1,4 +1,4 @@
-Last updated 2026-11-19 06:19 by M50 (Claude Opus 5.5)
+Last updated 2026-11-19 06:23 by M50 (Claude Opus 5.5)
 
 # M50 notes: second engine for hypothesis (c) (CORE10)
 
@@ -54,8 +54,14 @@ Status: started 05:35. Steps 1, 2, 4 done; step 3 (line p0 + t(2,3,5)) running: 
   proportional to CORE10 polys; CORE10's #2 and #14 are proportional to each other on the line), but at 3 random t mod
   P: the stage-<=9 parts generate the same ideal (reduced std equal, vdim 536 both) and the stage-10 parts span the
   same 5-dimensional space modulo it (ranks 5, 5, joint 5); stage-10 ideal [1] for both. AGREE.
-- Line 2 (p0 + t(-6,2,9)): `e50line.py` 56 s; Singular elimination identical pivot pattern (18/18 monomial, same
-  exponents as line 1), s6v free, 19 left. Core comparison running; negative controls of cmp_core running.
+- Line 2 (p0 + t(-6,2,9)): `e50line.py` 56 s; conditions agree with qexp at 2 random t (`runs/cmp_linepts_p0_m629.txt`);
+  Singular elimination: identical pivot pattern (18/18 monomial, same exponents as line 1), s6v free, 19 left
+  (`runs/elim_p0_m629.txt.core.log`); core vs CORE10 AGREE as for line 1 (`runs/cmp_core_p0_m629.txt`).
+- Negative controls of cmp_core (`runs/cmp_core_negctl.txt`): s1v^2 added to one e50 stage-10 core poly -> ranks 5/6/6
+  DIFFERENT; added to a stage-9 one -> stage-9 ideal becomes [1] (vdim 0), DIFFERENT. Both detected.
+- NOW: symbolic version. `e50line.py sym` ((h0, g0, s0) ring variables; guards h0, g0, s0 monomials) running
+  (`runs/e50sym.txt`); then `elim_line.py runs/line_sym.sing runs/elim_sym.txt sym` (Singular over Q(h0,g0,s0)) and
+  `cmp_core_sym.py runs/elim_sym.txt.core` (exact proportionality + 3 random points mod P).
 - Pitfall (KNOWLEDGE K31 candidate): in Singular `continue` inside a `for` loop skips the increment (infinite loop;
   tested). Singular `division` by a non-monomial (1 + 2t) is quadratic in the size: use a parameter ring (0,t) and
   cleardenom instead.
