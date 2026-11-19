@@ -1,4 +1,4 @@
-Last updated 2026-11-19 10:32 by M52 (Claude Opus 5.5)
+Last updated 2026-11-19 10:45 by M52 (Claude Opus 5.5)
 
 # M52 result: (AX)(ii-a) first target for all (h0, g0), split symbolic core (DRAFT, in progress)
 
@@ -24,6 +24,10 @@ cluster request IIA10 (`cluster/README.md`). The control and the second-engine c
   Chart B: L' = 0 (s1v eliminated); chart AN: L' inverted, nothing substituted; chart A: a3v substituted.
   One joint inverse zt nr2 h0 g0 (8h0 + g0) [L'] - 1. Options for row subsets (`--keep_labels`; a subset is sound for
   a `[1]`), point specialisation (`--at`), elimination order (`--zfirst`, `--order`).
+- Validity of the reduction mod p (exact, `core_check.py`): the core is built over Q and reduced mod p; this is a
+  consequence of the raw conditions mod p on the chart because none of the 488 integer contents divided out during
+  the elimination and none of the 15 pivot constants is divisible by any prime used here (65521, 65519, 101, 103,
+  107, 109, 113, 127, 131). chart.py's own eliminations run mod p with unit pivots.
 
 ## 2. Structure found (mod 65521 unless stated; CLAIM-level facts at sample points unless stated)
 
@@ -76,9 +80,14 @@ points over the line; the stage-10 rows remove them: the full chart B is `[1]` o
 - Pipeline (chart.py, msolve -l 2; then Singular std + fglm, `elim_sing.py`): p = 101: vdim 1124, eliminant in h0 of
   degree 1124 (h0 separates), factor degrees 2, 6, 13, 15, 23, 49, 53, 92, 112, 129, 165, 465: no root in F_101.
   p = 113: vdim 1123, eliminant of degree 1123 with exactly the linear factors h0 = 32, 43, 52, 92.
+  p = 109: vdim 1124, eliminant of degree 1124 with exactly the linear factors h0 = 20, 35.
 - Census (M41's census.py: its own numeric elimination and per-point msolve, on an export of the same core rows plus
   L over Q, `control.py`): no hit at the 99 valid points of F_101 (h0 = 75 is the guard 8h0 + 6 = 0); hits
-  h0 = 32, 43, 52, 92 at p = 113; further hits at 103, 109, 127, 131 (`runs/ctrl9_census_p*.txt`).
+  h0 = 20, 35 at p = 109 and h0 = 32, 43, 52, 92 at p = 113; further hits at 103, 127, 131
+  (`runs/ctrl9_census_p*.txt`).
+- Independent exporter (M35's pcross via qslib.engines.axis, `engine_ctrl.py`, `runs/engine_ctrl_p113.txt`): its
+  stage-9 conditions plus L (translated to its coordinates), nr2 g0 (8h0 + g0) inverted, pointwise at p = 113 on
+  g0 = 6: non-unit (one jet, vdim 1) at exactly h0 = 32, 43, 52, 92; unit at h0 = 1, 2, 3, 10, 50, 77, 100.
 - The symbolic line pipeline sees exactly the planted F_p-points that the independent pointwise pipeline sees.
   (The brief's literal control, stage-9 core plus one stage-10 row in chart B: with c22, which vanishes on V9, it is
   the same planted set (census at p = 101: no hit either); an informative stage-10 row would generically remove the
@@ -95,9 +104,11 @@ At (h0, g0) = (3, 5), (1234, 40000), (-7, 3) mod 65521 (`engine.py`, `runs/engin
 - s1 too: with w = 3a2 + 5a3 + 7nr2 + 11nr3 + 13 s1 (pcross eliminates s1 = num/pivot) the minimal polynomials are
   again identical at (3, 5), so the coordinate s1 of the two engines agrees, and L can be written in pcross's
   coordinates (`engine.py --s1coef 13`).
-- A line through the second engine: chart B on h0 = 1 from pcross's own stage-10 system (`engine_line.py`; 28 raw
-  conditions -> 13 + the translated L, variables g0, a2..a6, nr2, nr3, ni2; its guards g0, g0 + 16; built in 155 s):
-  see section 3 / NOTES for the answer.
+- The planted set through pcross (section 4): the same four F_113-points as this lane's pipeline and M41's census.
+- A whole line through pcross was tried: chart B on h0 = 1 from pcross's own stage-10 system (`engine_line.py`;
+  28 raw conditions -> 13 + the translated L, 9 unknowns g0, a2..a6, nr2, nr3, ni2, degree <= 22; built in 155 s):
+  NO ANSWER, SIGSEGV at 144 s, 2.26 GB. Without the nr2-chart reductions the independent system is too large
+  locally; this lane's chart B on h0 = 1 is `[1]` in 17 s at two primes and by Singular (section 3).
 
 ## 6. Cluster request IIA10 (`cluster/README.md`, generator `cluster/gen.sh`)
 
@@ -113,4 +124,15 @@ At (h0, g0) = (3, 5), (1234, 40000), (-7, 3) mod 65521 (`engine.py`, `runs/engin
 
 ## 7. What failed and why; open ends
 
-(to be completed)
+- Failed: deciding chart AN on any line, and chart B on the plane, within 3 GB (table in section 3). Not a sign of
+  divergence: the full chart AN on h0 = 1 had 476 pairs left when the address space ran out.
+- Failed: the brief's control as literally stated (stage-9 core plus one stage-10 row in chart B): with a row that
+  vanishes on V9 it is the stage-9 plant itself, with an informative row it plants nothing on a line. The stage-9 rows
+  in chart B were used instead (section 4).
+- Not available: "split chart A again on its smallest row" (no row of chart A is linear in any unknown).
+- Open: the plane (cluster IIA10, jobs 29648036 and 29648037 at 65521; 65519 afterwards for `[1]` targets). Lines can
+  never replace it: lines in two directions can exclude 1-dimensional components of the exceptional set
+  (probabilistically), never isolated points (K7); a finite exceptional set forming one Galois orbit of n points has
+  an F_p-point only at a density >= 1/n of primes, so M41's 25-prime census excludes small or generic orbits only.
+- Open: exactness over Q (nothing here is exact beyond the constructions); the guard loci are decided elsewhere
+  (h0 = 0: M41 CEN3; 8h0 + g0 = 0: M27 AXP2b).

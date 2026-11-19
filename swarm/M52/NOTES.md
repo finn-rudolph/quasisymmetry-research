@@ -1,4 +1,4 @@
-Last updated 2026-11-19 10:42 by M52 (Claude Opus 5.5)
+Last updated 2026-11-19 10:45 by M52 (Claude Opus 5.5)
 
 # M52 notes: (AX)(ii-a) first target, all (h0, g0), split symbolic core
 
@@ -174,6 +174,10 @@ chart AN, afterok B; 65521; out/M52/IIA10_65521_{B,AN}; submitted 10:20). Local:
   pipeline (chart.py + Singular eliminant), M41's census (same core rows, its own elimination/solver), and pcross
   (independent exporter).
 - 10:43 full chart AN on h0 = 1, ONE thread (less address space), -m 300, 2700 s (`runs/lANr_h1_all_t1.txt`).
+
+- REDUCTION CHECK (`core_check.py`, `runs/core_check.txt`): the Q-core reduced mod p is a consequence of the raw
+  conditions mod p only if no content divided out by prim() and no pivot constant is divisible by p. In all 488
+  prim() calls and all 15 pivots: none divisible by 65521, 65519, 101, 103, 107, 109, 113, 127, 131 (exact).
 
 ## Next
 - chart AN on g0 = 6 with the subset, -l 44 -m 300, 4 threads, 25 min; then h0 = 1; chart B subsets; plane.
