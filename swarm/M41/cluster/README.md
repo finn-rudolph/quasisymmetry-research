@@ -128,3 +128,14 @@ these points survives at stage 10. Same driver with the stage set by CEN_L=9:
 Resources: 4 one-core jobs, 3G, about 6-8 h each (25 s per point locally at stage 9 on h0 = 0), 27 core-hours in all.
 Summary: `python swarm/M41/summarize.py $OUT/iia_h0_p*_L9.*.txt` (N = P - 1 per prime). Expected: a few hits at about
 half of the primes (pairs +-g0), each with one jet (vdim 1), and none of them a hit in CEN2 (stage 10).
+
+## CEN5: (i) at stage 10 over F_P^3 at three more primes 67, 71, 73 (CEN1 found nothing at 37-61)
+
+    OUT=~/orcd/scratch/orch/out/M41/cen1
+    SLAB_SEC=7200 TLIM=06:00:00 bash swarm/M41/cluster/submit_census.sh i $OUT 67 71 73
+
+Resources: about 30 one-core tasks of about 2 h (3G each; limit 6 h; restart-safe), about 70 core-hours in all
+(CEN1 measured 0.24 s per point). Same output directory as CEN1 (new file names i_p67_L10.* etc.). Summary:
+`python swarm/M41/summarize.py $OUT/i_p6[7]_L10.*.txt $OUT/i_p7[13]_L10.*.txt`. Expected: HITS 0 as at 37-61;
+meaning: (i) then clean at 11 primes (with 31 locally), which leaves a single K7-type orbit (control: F_p-points at
+~40 % of primes) undetected with probability about 0.6^11 = 0.4 %. A hit: as in CEN1.

@@ -326,3 +326,8 @@
 {"pt":[12,28],"r":"core","nv":8,"np":32,"res":{"nr2":"unit","ni2":"unit"},"info":{"nr2":"1.30s","ni2":"1.70s"},"deg9":"365 LMs, vdim 338, 4.05s","t":7.73}
 {"pt":[12,30],"r":"core","nv":8,"np":33,"res":{"nr2":"unit","ni2":"unit"},"info":{"nr2":"1.25s","ni2":"1.66s"},"t":3.31}
 {"pt":[12,32],"r":"core","nv":8,"np":33,"res":{"nr2":"unit","ni2":"unit"},"info":{"nr2":"2.55s","ni2":"3.86s"},"t":6.83}
+{"pt":[12,34],"r":"core","nv":8,"np":33,"res":{"nr2":"unit","ni2":"unit"},"info":{"nr2":"1.34s","ni2":"1.66s"},"t":3.42}
+{"pt":[12,36],"r":"core","nv":8,"np":33,"res":{"nr2":"unit","ni2":"unit"},"info":{"nr2":"1.31s","ni2":"1.64s"},"t":3.35}
+{"pt":[12,38],"r":"core","nv":8,"np":33,"res":{"nr2":"unit","ni2":"unit"},"info":{"nr2":"1.62s","ni2":"1.94s"},"t":4.0}
+{"pt":[12,40],"r":"core","nv":8,"np":33,"res":{"nr2":"unit","ni2":"unit"},"info":{"nr2":"1.00s","ni2":"1.35s"},"t":2.79}
+{"pt":[12,42],"r":"core","nv":8,"np":33,"res":{"nr2":"unit","ni2":"unit"},"info":{"nr2":"1.07s","ni2":"1.48s"},"t":2.98}

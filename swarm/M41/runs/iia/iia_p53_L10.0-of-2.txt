@@ -324,3 +324,9 @@
 {"pt":[12,23],"r":"core","nv":8,"np":33,"res":{"nr2":"unit","ni2":"unit"},"info":{"nr2":"1.07s","ni2":"1.46s"},"t":2.92}
 {"pt":[12,25],"r":"core","nv":8,"np":33,"res":{"nr2":"unit","ni2":"unit"},"info":{"nr2":"1.07s","ni2":"1.45s"},"t":2.92}
 {"pt":[12,27],"r":"core","nv":8,"np":33,"res":{"nr2":"unit","ni2":"unit"},"info":{"nr2":"1.08s","ni2":"1.45s"},"deg9":"365 LMs, vdim 338, 3.75s","t":6.94}
+{"pt":[12,29],"r":"core","nv":8,"np":33,"res":{"nr2":"unit","ni2":"unit"},"info":{"nr2":"1.17s","ni2":"1.53s"},"t":3.16}
+{"pt":[12,31],"r":"core","nv":8,"np":33,"res":{"nr2":"unit","ni2":"unit"},"info":{"nr2":"1.09s","ni2":"1.48s"},"t":2.97}
+{"pt":[12,33],"r":"core","nv":8,"np":33,"res":{"nr2":"unit","ni2":"unit"},"info":{"nr2":"0.41s","ni2":"0.48s"},"t":1.29}
+{"pt":[12,35],"r":"core","nv":8,"np":33,"res":{"nr2":"unit","ni2":"unit"},"info":{"nr2":"1.19s","ni2":"1.49s"},"t":3.11}
+{"pt":[12,37],"r":"core","nv":8,"np":33,"res":{"nr2":"unit","ni2":"unit"},"info":{"nr2":"1.02s","ni2":"1.43s"},"t":2.85}
+{"pt":[12,39],"r":"core","nv":8,"np":33,"res":{"nr2":"unit","ni2":"unit"},"info":{"nr2":"1.25s","ni2":"1.64s"},"t":3.35}
