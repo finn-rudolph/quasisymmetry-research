@@ -41,6 +41,7 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`. Files: `INDEX.md`. Current round: `r
 - M47 G4 answers: read step 2's generator stdout for "CHECK OK" first (G4G runs afterany); then the conditional
   STATUS lines in swarm/M47/REVIEW.md. G4G at 32009 still to submit after G4 step 2 at 32009.
 - M52 IIA10: job B 29648036, job AN 29648037 (afterok); 65519 for [1] targets afterwards (README in swarm/M52/cluster/).
+  M52 stopped waiting (19 Nov ~15:50): when IIA10 answers, a fresh Opus agent finishes M52 per its NOTES, then the referee.
 - M55 L1CERT: degasc recon 29656206 (48G, old recon code, may OOM) -> verify 29656207 / verify2 29656208; rev recon
   29674648 (128G, recon_fast fixed 9cadf2e) -> verify 29674649 / verify2 29674650; gcd 29674651. When done: copy outputs to
   rounds/R8/cluster_out/M55_L1CERT/, a fresh Opus agent finishes M55 per its NOTES, then the referee.
