@@ -1,4 +1,4 @@
-# Last updated 2026-11-19 14:45 by M57
+# Last updated 2026-11-19 17:00 by M57
 """biv_cert.py: the chart-B certificate of (AX)(ii-a) (stage 10) as a BIVARIATE object mod one prime, for many primes.
 Engine of the M57 prior-art check (prior/bivN.py), made reproducible: series in g0 on L vertical lines h0 = a_j, one
 horizontal line g0 = b* (series in h0) fixing the scale of every vertical line, Pade per line (cert_line.per_prime_series),
@@ -11,7 +11,7 @@ on the line (3,-7) + t(2,5)); equations = the pivot monomials; entries in Z[h0, 
 and G tt - 1, G = h0 g0 (16 h0 + g0) s1v).  The canonical solution u = A(h0, g0)^(-1) e = N / D, D = lcm of the
 denominators.  Nothing here has to be trusted: the certificate is checked exactly afterwards (verify_flint.py,
 verify_sing.py).
-usage: biv_cert.py STRUCT OUTDIR --primes i0:i1 --L L --NV NV --NH NH [--workers 4]"""
+usage: biv_cert.py STRUCT OUTDIR --primes i0:i1 --L L --NV NV --NH NH [--workers 4] [--plane PLANE.json]"""
 import sys, os, json, time, random
 from fractions import Fraction
 from math import comb
@@ -33,8 +33,10 @@ def log(*a):
 
 
 def load_plane():
-    assert cl.sha256_file(PLANE) == PLANE_SHA, 'plane file changed'
+    if PLANE.endswith('planeB_Q.json'):
+        assert cl.sha256_file(PLANE) == PLANE_SHA, 'plane file changed'
     plane = json.load(open(PLANE))
+    assert len(plane['vars']) == 7
     polys = []
     for r in plane['rows']:
         d = {}
@@ -72,6 +74,7 @@ def build(structf):
 
 
 STRUCT = None
+DONLY = False                                          # --Donly: denominators only (K64 control), no numerators
 
 
 def setup(structf):
@@ -155,7 +158,7 @@ def one_prime(args):
     Dh_poly = nmod_poly(Dh, P)
     dh_D = len(Dh) - 1
     dh_N = Cmh.shape[0] - 1
-    if max(dh_D, dh_N) + 1 > L:
+    if max(dh_D, 0 if DONLY else dh_N) + 1 > L:
         return 'ERROR prime %d: h-degrees D %d, numerators %d need more than L = %d lines' % (P, dh_D, dh_N, L)
     avals, Dl, Cl = [], [], []
     for j in range(L):
@@ -174,15 +177,16 @@ def one_prime(args):
         lam = int(Dh_poly(a)) * pow(dv, -1, P) % P
         avals.append(a)
         Dl.append([c * lam % P for c in Dc])
-        Cl.append((Cm * lam) % P)
+        if not DONLY:
+            Cl.append((Cm * lam) % P)
     dgs = sorted(set(len(d) - 1 for d in Dl))
     if len(dgs) != 1:
         return 'ERROR prime %d: deg_g D differs between vertical lines: %s' % (P, dgs)
-    Kg = max(max(len(d) for d in Dl), max(c.shape[0] for c in Cl))
+    Kg = max(max(len(d) for d in Dl), max(c.shape[0] for c in Cl) if Cl else 0)
     DV = np.zeros((L, Kg), dtype=np.int64)
     for j, d in enumerate(Dl):
         DV[j, :len(d)] = d
-    NVv = np.zeros((L, Kg, n), dtype=np.int64)
+    NVv = np.zeros((L, Kg, 0 if DONLY else n), dtype=np.int64)
     for j, c in enumerate(Cl):
         NVv[j, :c.shape[0], :] = c
     del Cl
@@ -193,10 +197,11 @@ def one_prime(args):
     Vi = np.array(nmod_mat(Vm.tolist(), P).inv().tolist(), dtype=object).astype(np.int64)
     Vhi, Vlo = Vi >> 16, Vi & 0xFFFF
     Dco = cl._split_dot(Vhi, Vlo, DV, P)                                # (L [h-degree], Kg [g-degree])
-    Nco = cl._split_dot(Vhi, Vlo, NVv.reshape(L, -1), P).reshape(L, Kg, n)
+    Nco = (np.zeros((L, Kg, 0), dtype=np.int64) if DONLY else
+           cl._split_dot(Vhi, Vlo, NVv.reshape(L, -1), P).reshape(L, Kg, n))
     del NVv
     # spare lines: nothing above the h-degrees of the horizontal line
-    spare_bad = int(Dco[dh_D + 1:].any()) + int(Nco[dh_N + 1:].any())
+    spare_bad = int(Dco[dh_D + 1:].any()) + (0 if DONLY else int(Nco[dh_N + 1:].any()))
     if spare_bad:
         return 'ERROR prime %d: spare coefficients non-zero (h-degree above %d / %d)' % (P, dh_D, dh_N)
     Dco = Dco[:dh_D + 1]
@@ -211,7 +216,7 @@ def one_prime(args):
     inv = pow(int(Dco[top]), -1, P)
     Dco = Dco * inv % P
     Nco = Nco * inv % P
-    nzu = np.array([i for i in range(n) if Nco[:, :, i].any()], dtype=np.int64)
+    nzu = np.array([i for i in range(Nco.shape[2]) if Nco[:, :, i].any()], dtype=np.int64)
     Nout = np.ascontiguousarray(np.transpose(Nco[:, :, nzu], (2, 0, 1))).astype(np.uint32)
     tmp = out + '.tmp.npz'
     np.savez_compressed(tmp, P=P, D=Dco.astype(np.uint32), N=Nout, nzu=nzu, top=np.array(top), L=L, NV=NV, NH=NH,
@@ -220,7 +225,7 @@ def one_prime(args):
     return ('prime %d (%d): D %s (h-deg %d, g-deg %d), %d terms; numerators: %d unknowns, %d terms, h-deg <= %d, '
             'g-deg <= %d; spare h-lines %d; %.0f s' % (
                 pidx, P, top, dh_D, dgs[0], len(nz), len(nzu), int((Nout != 0).sum()), dh_N, Nout.shape[2] - 1,
-                L - 1 - max(dh_D, dh_N), time.time() - t))
+                L - 1 - max(dh_D, 0 if DONLY else dh_N), time.time() - t))
 
 
 if __name__ == '__main__':
@@ -230,6 +235,12 @@ if __name__ == '__main__':
     NV = cl.opt(argv, '--NV', None, int)
     NH = cl.opt(argv, '--NH', None, int)
     workers = cl.opt(argv, '--workers', 1, int)
+    plane = cl.opt(argv, '--plane', None)
+    if '--Donly' in argv:
+        argv.remove('--Donly')
+        DONLY = True
+    if plane:
+        PLANE = os.path.abspath(plane)                 # the K64 control (stage-9 plane); default: M53's stage-10 plane
     structf, outdir = argv[:2]
     os.makedirs(outdir, exist_ok=True)
     setup(structf)

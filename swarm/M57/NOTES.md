@@ -57,3 +57,15 @@ M53 `runs/planeB_Q.json` (sha256 9630d264...): 21 integer rows in (h0, g0, a6v, 
   O: MV + excess at (0, 64/3) in the chart g = h^3 s (strict transforms tangent or singular there) >= 2407 + 2;
   q4 points: multiplicity 2 x 2 each (16); [0:1:0]: weighted orders 78 x 112 / 2 = 4368. Mod p at one prime:
   deg S12 = 31535, ord_g S12 = 2425, gcd(S12, S13) = g^c. Then no common zero with g0 != 0 (argument in theorem.md).
+- 15:12 nat: 80 primes (0-79), all same shape; recon (79 + check, 2449 bits): all 657,678 coefficients, max bits
+  num+den 1178, integral max 745 bits; `work/cert_nat.json` (117 MB), content sha256
+  b8ce0ccb2ecfc27b7c88054790a9416edd112e507d4daae94bafc5435d2c8f44; flint VERIFIED (72 x-monomials, 14 s); recon with
+  55 primes gives the same hash (degasc: 40 primes same hash as 64).
+- 15:14 EXACT local bounds for (A, B) = (degasc, nat) over C (`exact_geom.py`, `origin_exact.py`, from the exact D's):
+  lc_h constants (h^161, h^223); origin: MV 2407 + excess at the common face root tau = g/h^3 = 64/3 (exact over Q)
+  in the chart g = h^3 s: strict transforms both with local polygon (0,1)-(2,0), local MV 2 -> i_O >= 2409; q4
+  points: q4^2 | D'(h,0) and q4 | [g^1]D' for both -> 4 x 4 = 16; [0:1:0]: weighted orders 78 and 112 -> 4368.
+  So LB_0 = 2425 = ord_g S12 mod p, LB_inf = 4368 = deficit mod p: the bounds CLOSE. gcd_Q(A'(h,0), B'(h,0)) =
+  h^57 q4^2.
+- 15:13 degasc_rev batch launched (90 primes, 3 workers, ~55-70 s/prime); K57 point check (e50 vs qexp at (5,-23)
+  mod 2147483629) running (Singular std at stage 10).
