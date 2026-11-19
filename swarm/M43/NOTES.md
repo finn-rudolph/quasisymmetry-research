@@ -1,4 +1,4 @@
-Last updated 2026-11-19 01:16 by M43 (Claude Opus 5.5)
+Last updated 2026-11-19 01:24 by M43 (Claude Opus 5.5)
 
 # M43 notes (memory; a fresh agent continues from MISSION.md + this file)
 
@@ -59,3 +59,15 @@ Status (01:16): step 1 DONE (exact certificate at p0, two checkers). Working on 
   at the second level everywhere: no positive control there (the h0 = s0 escape does not use them).
 - 01:15 `esc_match.py` on eps = 1/100: the two largest real roots near the plane are both near O* (B-normalised
   (1, ~0, +-0.25, ~0, -1)); rho = 1.7e10 (the non-escaping one) and rho = 9.6e6 (candidate). Waiting for 1/1000, 1/10000.
+- 01:24 ESCAPE FOUND (`esc_num.py` dumps, `esc_match.py`, numerical): on p = (1, -2, 1 + eps) the real root with
+  B-norm rho = 4.6e4 (eps = 1e-2) -> 4.4e6 (eps = 1e-3) (rho ~ eps^-2) is the escaping sheet of the drop plane h0 = s0.
+  Its B-normalised point tends to (s1,s2,nr2,nr3,ni2) = (1, 1/2, 1/2, 1/6, -1/2), i.e. nr2-chart (S1,S2,N3,I2) =
+  (4, 8, 4/3, -2): the orbit z5 below, NOT O*. O* is not the sink of the h0 = s0 drop.
+- 01:24 `bad1.py` (Singular over Q, exact at each point): round-1 bad set at infinity Bad(p) = V(in_B F, 4x4 minors of
+  [J | L1]) at p0, (1,-2,1), (3,5,7): the same five pieces: z_axis = [0:0:1:0:0]; O*(p); z6(p) = C6 n {nr2 = 0}
+  (p0: 29 s1 + 30 ni2 = 0 = 841 s2 - 472 ni2^2); the whole curve C1; and the orbit
+  z5(p) = {s1 = -2 ni2, s2 = (2/h0) ni2^2, nr2^2 = -(h0/2) ni2, nr3 = -(2/(3 h0)) nr2 ni2} (depends on h0 only; read
+  off at h0 = 1, 3). Everything else on the six components passes round 1 (rank 3, residual != 0) at these points.
+  `resid_c5.py` (exact, p0): along C5 (nr2 = 1 chart) residuals 2304 (I2+16)^4, 18432 (I2+16)^4 (3 I2^2 + 256 I2 -
+  49920); rank drops at I2 = 0 (z_axis) and I2 = -16 (O*): C5 is cleared except O*, z_axis, C1 n C5 (persistence of C5
+  is exact, M42 2.2(b)).
