@@ -82,3 +82,10 @@ Last updated 2026-11-19 16:38 by M59 (Claude Opus 5.5)
   (`runs/export_check_original.txt`).
 - 17:52 recon from 47 primes (1426-bit modulus): D complete (LLL multiplier 439 bits + one enlargement of 12 bits), but
   1.06e6 of 1.56e6 numerator coefficients too large: numerators need more than 1362 bits. Waiting for 60 primes.
+- 18:05 degasc_rev: 60 primes done (1829-bit modulus).  Diagnosis: the normalised coefficients are SMALL rationals
+  (ratrec on samples: numerators 215-420 bits, denominators 237-600 bits) but numerator denominators do not divide
+  D's common denominator (450 bits): the LLL multiplier from D alone accepts only 30 %.  recon59 rewritten: every
+  coefficient as a reduced fraction, cheap acceptance with the running lcm lambda, else per-coefficient ratrec (M57's
+  fallback) and lambda = lcm(lambda, den); one global rescale at the end.  r1 batch (0:60) running.
+- K57 second engine (M35's adapted variables via M34's ORIGINAL ax0_adapted.py, verbatim; Singular std on its text):
+  (h, s) = (3, 2) mod 65521: UNIT IDEAL (0.3 s).

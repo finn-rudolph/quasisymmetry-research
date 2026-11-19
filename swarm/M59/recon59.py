@@ -128,8 +128,8 @@ def main():
         maskD |= Z['D'] != 0
         maskN |= Z['N'] != 0
     pD = np.argwhere(maskD)
-    fN = np.flatnonzero(maskN.reshape(-1))
-    nD, nN = len(pD), len(fN)
+    fNidx = np.flatnonzero(maskN.reshape(-1))
+    nD, nN = len(pD), len(fNidx)
     del maskN
     log('slots: D %d, numerators %d' % (nD, nN))
     primes = [r['P'] for r in meta]
@@ -149,118 +149,78 @@ def main():
     XD = crt_cols(RD[:Ku], use)
     itop = [a for a in range(nD) if tuple(pD[a].tolist()) == tuple(topD)][0]
     assert int(XD[itop]) == 1
+    # Every coefficient x (mod M) is reconstructed as a reduced fraction num/den: cheaply as y / lam with
+    # y = lam x mod M (symmetric) when |y| < M / 2^64 (lam = the running common denominator), else by rational
+    # reconstruction of x itself (M57's fallback), and then lam = lcm(lam, den).  The starting lam comes from LLL on
+    # D (default) or from plain rational reconstruction of D's coefficients (--plain).
     if plain:
-        Lden = 1
-        for a in range(nD):
-            q = cl.ratrec_int(int(XD[a]), M)
-            if q is None:
-                print('RESULT: MORE PRIMES NEEDED (plain rational reconstruction of D fails)')
-                sys.exit(3)
-            Lden = Lden * q[1] // gcd(Lden, q[1])
-        lam = Lden
+        lam = 1
     else:
-        lam = lll_multiplier([XD[a] for a in range(nD) if a != itop], M, lllk)
-        if lam is None:
-            print('RESULT: MORE PRIMES NEEDED (LLL gave no multiplier)')
-            sys.exit(3)
-    log('multiplier lambda: %d bits (%s)' % (lam.bit_length(), 'plain ratrec' if plain else 'LLL, k = %d' % lllk))
+        lam = lll_multiplier([XD[a] for a in range(nD) if a != itop], M, lllk) or 1
+    log('starting multiplier lambda: %d bits (%s)' % (lam.bit_length(), 'plain' if plain else 'LLL, k = %d' % lllk))
+    stats = dict(cheap=0, ratrec=0, fail=0)
 
-    def accept(X):
+    def recon_vals(X):
+        nonlocal lam
+        out = [None] * len(X)
         Y = (X * lam) % M
-        out = []
-        for y in Y.tolist():
-            y = int(y)
-            if y > half:
-                y -= M
-            out.append(y if abs(y) < thr else None)
-        return out
-    yD = accept(XD)
-    failD = sum(1 for y in yD if y is None)
-    log('D: %d of %d coefficients accepted as y / lambda (|y| < M / 2^64)' % (nD - failD, nD))
-    for rnd in range(4):
-        pendD = [a for a, y in enumerate(yD) if y is None]
-        if not pendD:
-            break
-        mu = lll_multiplier([XD[a] for a in pendD], M, min(len(pendD), max(lllk, 8)))
-        if mu is None:
-            break
-        new = lam * mu // gcd(lam, mu)
-        f = new // lam
-        lam = new
-        yD = [None if y is None else y * f for y in yD]
-        for a in pendD:
-            y = int(XD[a]) * lam % M
+        t = 0
+        while t < len(X):
+            y = int(Y[t])
             if y > half:
                 y -= M
             if abs(y) < thr:
-                yD[a] = y
-        log('D round %d: multiplier enlarged by %d bits; %d D coefficients pending' % (
-            rnd + 1, f.bit_length(), sum(1 for y in yD if y is None)))
-    failD = sum(1 for y in yD if y is None)
-    if failD:
-        print('RESULT: MORE PRIMES NEEDED (%d D coefficients)' % failD)
+                g = gcd(y, lam)
+                out[t] = (y // g, lam // g)
+                stats['cheap'] += 1
+                t += 1
+                continue
+            q = cl.ratrec_int(int(X[t]), M)
+            if q is None:
+                stats['fail'] += 1
+                t += 1
+                continue
+            stats['ratrec'] += 1
+            out[t] = q
+            if lam % q[1]:
+                lam = lam * q[1] // gcd(lam, q[1])
+                Y[t + 1:] = (X[t + 1:] * lam) % M
+            t += 1
+        return out
+    fD = recon_vals(XD)
+    if any(v is None for v in fD):
+        print('RESULT: MORE PRIMES NEEDED (%d D coefficients)' % sum(1 for v in fD if v is None))
         sys.exit(3)
+    log('D: all %d coefficients reconstructed (%s); lambda now %d bits' % (nD, dict(stats), lam.bit_length()))
     lastD = RD[K - 1]
     del RD
-    # numerators, chunked; residues gathered file by file.  A slot whose y = lam x mod M is not small keeps its CRT
-    # value; afterwards the multiplier is enlarged by LLL on the failing values (extra denominators), the accepted
-    # values are rescaled, and the failing ones are retried (at most 4 rounds).
-    yN = [None] * nN
-    pend = {}                                   # slot -> (X value, residue at the check prime)
+    fN = [None] * nN
+    rcN = np.zeros(nN, dtype=np.int64)
     for c0 in range(0, nN, chunk):
-        sl = fN[c0:c0 + chunk]
+        sl = fNidx[c0:c0 + chunk]
         R = np.zeros((K, len(sl)), dtype=np.int64)
         for k, r in enumerate(meta):
             Z = np.load(r['f'])
             R[k] = Z['N'].reshape(-1)[sl].astype(np.int64)
         X = crt_cols(R[:Ku], use)
-        ys = accept(X)
-        for t, y in enumerate(ys):
-            if y is None:
-                pend[c0 + t] = (int(X[t]), int(R[K - 1, t]))
-            else:
-                yN[c0 + t] = (y, int(R[K - 1, t]))
+        fN[c0:c0 + len(sl)] = recon_vals(X)
+        rcN[c0:c0 + len(sl)] = R[K - 1]
         del R, X
-        log('numerator slots up to %d of %d: %d pending so far' % (c0 + len(sl), nN, len(pend)))
-    rounds = 0
-    while pend and rounds < 4:
-        rounds += 1
-        sample = [v[0] for v in list(pend.values())[:max(lllk, 8)]]
-        mu = lll_multiplier(sample, M, len(sample))
-        if mu is None:
-            break
-        new = lam * mu // gcd(lam, mu)
-        f = new // lam
-        gained = {}
-        for slot, (Xv, rc) in pend.items():
-            y = Xv * new % M
-            if y > half:
-                y -= M
-            if abs(y) < thr:
-                gained[slot] = (y, rc)
-        if f == 1 or 2 * len(gained) < len(pend):
-            log('round %d: LLL factor of %d bits would accept only %d of %d pending slots: not a common denominator; '
-                'stop' % (rounds, f.bit_length(), len(gained), len(pend)))
-            break
-        lam = new
-        yD = [y * f for y in yD]
-        yN = [None if v is None else (v[0] * f, v[1]) for v in yN]
-        for slot, v in gained.items():
-            yN[slot] = v
-            del pend[slot]
-        log('round %d: multiplier enlarged by a factor of %d bits; %d slots still pending' % (rounds, f.bit_length(), len(pend)))
-    fail = len(pend)
-    il = pow(lam, -1, chk)
-    for slot, v in enumerate(yN):
-        if v is not None and (v[0] % chk) * il % chk != v[1] % chk:
-            fail += 1
-            yN[slot] = None
-    yN = [None if v is None else v[0] for v in yN]
-    badD = sum(1 for a, y in enumerate(yD) if (y % chk) * il % chk != int(lastD[a]) % chk)
-    log('check at %d: D mismatches %d, numerator failures %d; multiplier %d bits' % (chk, badD, fail, lam.bit_length()))
-    if fail or badD:
-        print('RESULT: MORE PRIMES NEEDED (%d numerator and %d D coefficients not accepted or not checked)' % (fail, badD))
+        log('numerator slots up to %d of %d: %s; lambda %d bits' % (c0 + len(sl), nN, dict(stats), lam.bit_length()))
+    # check against the last prime
+    bad = 0
+    for v, rc in zip(fN, rcN.tolist()):
+        if v is None or v[1] % chk == 0 or (v[0] * pow(v[1], -1, chk) - rc) % chk:
+            bad += 1
+    badD = sum(1 for v, rc in zip(fD, lastD.tolist()) if v[1] % chk == 0 or (v[0] * pow(v[1], -1, chk) - rc) % chk)
+    log('check at %d: D mismatches %d, numerator failures %d; common denominator %d bits' % (chk, badD, bad,
+                                                                                            lam.bit_length()))
+    if bad or badD:
+        print('RESULT: MORE PRIMES NEEDED (%d numerator and %d D coefficients not reconstructed or not checked)' % (bad, badD))
         sys.exit(3)
+    yD = [n * (lam // d) for n, d in fD]
+    yN = [n * (lam // d) for n, d in fN]
+    del fD, fN
     g = 0
     for y in yD:
         g = gcd(g, y)
@@ -274,7 +234,7 @@ def main():
     log('integral form: content %d bits; max coefficient about %d bits' % (abs(g).bit_length(), maxbits))
     # write
     unk_rows = {}
-    for t, fl in enumerate(fN.tolist()):
+    for t, fl in enumerate(fNidx.tolist()):
         k, ab = divmod(fl, Nsh[1] * Nsh[2])
         a, b = divmod(ab, Nsh[2])
         unk_rows.setdefault(k, []).append((a, b, t))
