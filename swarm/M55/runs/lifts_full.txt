@@ -1,0 +1,13 @@
+t0 = 695425565 mod 2147483629; unknowns ['k3v0', 'k3v1', 'k3v3', 'k4v0', 'k4v2', 'k4v4', 'k5v0', 'k5v1', 'k6v0', 'k6v2', 'k7v0', 'k7v1']; zero []; 47 equations
+  k3v1  mem: LIFT terms 7131 cofactors 16 maxdeg 9 ms 17400  (17.6 s, 0.22 GB)
+  k3v1  rab: LIFT terms 14001 cofactors 17 maxdeg 10 ms 57161  (57.5 s, 0.45 GB)
+  k4v2  mem: LIFT terms 7131 cofactors 16 maxdeg 9 ms 17786  (18.0 s, 0.22 GB)
+  k4v2  rab: LIFT terms 15107 cofactors 17 maxdeg 10 ms 29927  (30.2 s, 0.51 GB)
+  k3v3  mem: LIFT terms 7131 cofactors 16 maxdeg 9 ms 17177  (17.4 s, 0.22 GB)
+  k3v3  rab: NO ANSWER  (100.1 s, 0.96 GB, time 100 s)
+  k4v4  mem: LIFT terms 7131 cofactors 16 maxdeg 9 ms 17262  (17.4 s, 0.22 GB)
+  k4v4  rab: LIFT terms 73899 cofactors 18 maxdeg 11 ms 60643  (60.9 s, 0.47 GB)
+  k7v1  mem: LIFT terms 59026 cofactors 19 maxdeg 11 ms 18123  (18.2 s, 0.22 GB)
+  k7v1  rab: LIFT terms 71469 cofactors 20 maxdeg 12 ms 18464  (18.6 s, 0.23 GB)
+
+[exited with code 0]

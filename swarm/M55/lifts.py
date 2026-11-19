@@ -72,7 +72,7 @@ gm = sp(E['gM'])
 work = os.path.join(HERE, 'work')
 os.makedirs(work, exist_ok=True)
 print('t0 = %d mod %d; unknowns %s; zero %s; %d equations' % (t0, P, unk, zero, len(eqs)), flush=True)
-for c in cs:
+for c in [x for x in cs if x not in zero]:
     for mode in modes:
         if mode == 'rab':
             head = 'ring r = %d, (%s,T2,T), %s; option(redSB);\nideal I = %s,\nT2*(%s)-1,\nT*(%s)-1;\n' % (

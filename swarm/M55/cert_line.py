@@ -1,4 +1,6 @@
-# Last updated 2026-11-19 09:47 by M53
+# Last updated 2026-11-19 10:54 by M55 (copy of swarm/M53/cert_line.py; M55 changes marked 'M55': membership form
+# D(t) * rhs = sum C_i F_i with a monomial rhs from the system file (key 'rhs'; default 1 = M53's form), verify asserts
+# D != 0 and monic (M53 referee), lean struct/series for large links)
 """cert_line.py: exact one-parameter Nullstellensatz certificates over Q(t), with a FIXED support and FIXED pivot
 columns (never CRT of raw `lift` outputs: KNOWLEDGE K23, X29).
 
@@ -82,8 +84,26 @@ def load_system(path):
     return S, polys
 
 
-def write_system(path, param, names, polys, labels, source):
+def load_rhs(S):
+    """M55: the right-hand side of the certificate (D(t) * rhs = sum C_i F_i): a polynomial in x WITHOUT t, from the
+    system file key 'rhs' ([[k, [e...], "p/q"], ...] with k = 0); default 1 (M53's Rabinowitsch form, rhs = 1)."""
+    n = len(S['vars'])
+    if 'rhs' not in S:
+        return {(0,) * n: Fraction(1)}
+    d = {}
+    for k, e, c in S['rhs']:
+        assert int(k) == 0, 'rhs must not depend on t'
+        key = tuple(int(x) for x in e)
+        d[key] = d.get(key, 0) + Fraction(c)
+    d = {e: c for e, c in d.items() if c}
+    assert d, 'rhs is zero'
+    return d
+
+
+def write_system(path, param, names, polys, labels, source, rhs=None):
     out = {'param': param, 'vars': list(names), 'source': source, 'polys': []}
+    if rhs is not None:                                     # M55: membership form
+        out['rhs'] = [[0, list(e), str(c)] for e, c in sorted(rhs.items()) if c]
     for lab, P in zip(labels, polys):
         terms = [[k, list(e), str(c)] for (k, e), c in sorted(P.items()) if c]
         out['polys'].append({'label': lab, 'terms': terms})
@@ -169,9 +189,11 @@ def support(sysfile, suppfile, npoints=1, seed=1, seconds=600):
         body = ['ring r = %d, (%s), dp;' % (P, ','.join(names)), 'option(redSB);', 'ideal I =']
         body.append(',\n'.join(sing_poly(at_point_modp(F, t0, P), names) for F in polys) + ';')
         body.append('int t0 = timer; system("--ticks-per-sec", 1000); t0 = timer;')
-        body.append('matrix T = lift(I, ideal(1)); print("LIFT ms " + string(timer - t0));')
+        rp = sing_poly({e: mod_coef(c, P) for e, c in load_rhs(S).items()}, names)          # M55: rhs (default 1)
+        body.append('poly RHS = %s;' % rp)
+        body.append('matrix T = lift(I, ideal(RHS)); print("LIFT ms " + string(timer - t0));')
         body.append('int i; poly q; poly acc = 0; for (i = 1; i <= nrows(T); i++) { acc = acc + I[i] * T[i, 1]; }')
-        body.append('print("CHECK " + string(acc));')
+        body.append('print("CHECK " + string(acc - RHS + 1));')
         body.append('for (i = 1; i <= nrows(T); i++) { q = T[i, 1]; while (q != 0) { print("SUPP " + string(i) + " "'
                     ' + string(leadexp(q))); q = q - lead(q); } }')
         body.append('print("END"); quit;')
@@ -201,7 +223,7 @@ def support(sysfile, suppfile, npoints=1, seed=1, seconds=600):
 class Linear:
     """unknowns (i, m); rows = x-monomials; entry (row, col) = t-polynomial {k: Fraction}"""
 
-    def __init__(self, polys, supp, order='nat'):
+    def __init__(self, polys, supp, order='nat', rhs=None):
         cols = [(i, tuple(m)) for i, s in enumerate(supp) for m in s]
         if order == 'rev':
             cols = cols[::-1]
@@ -239,8 +261,11 @@ class Linear:
         self.rows = list(rowidx)
         self.entries = entries
         n = len(cols[0][1]) if cols else 0
-        self.one = rowidx.get((0,) * n)
-        assert self.one is not None, 'the constant monomial is not reachable from the support'
+        if rhs is None:
+            rhs = {(0,) * n: Fraction(1)}
+        assert all(e in rowidx for e in rhs), 'a monomial of the rhs is not reachable from the support'
+        self.rhs = {rowidx[e]: c for e, c in rhs.items()}           # M55: row -> coefficient
+        self.one = rowidx[next(iter(rhs))] if len(rhs) == 1 else None
         self.kmax = max(max(tp) for _, _, tp in entries)
 
     def dense_modp(self, t, P, rows=None, cols=None):
@@ -262,12 +287,12 @@ def struct(sysfile, suppfile, structfile, order='nat', seed=1):
     S, polys = load_system(sysfile)
     sp = json.load(open(suppfile))
     assert sp['system_sha256'] == sha256_file(sysfile), 'support was computed for another system file'
-    L = Linear(polys, sp['support'], order)
+    L = Linear(polys, sp['support'], order, load_rhs(S))
     P = PRIMES[0]
     ts = random.Random(1000 + seed).randrange(1, P)
     A = L.dense_modp(ts, P)
     nr, nc = len(A), len(L.cols)
-    M = nmod_mat([row + [1 if k == L.one else 0] for k, row in enumerate(A)], P)
+    M = nmod_mat([row + [mod_coef(L.rhs[k], P) if k in L.rhs else 0] for k, row in enumerate(A)], P)
     R, rk = M.rref()
     piv, r = [], 0
     for c in range(nc + 1):
@@ -309,8 +334,12 @@ def load_struct(sysfile, structfile):
         byx.append(d)
     rowpos = {tuple(m): a for a, m in enumerate(st['pivot_monomials'])}
     n = len(piv_unk)
-    one = rowpos.get((0,) * len(S['vars']))
-    assert one is not None
+    rhs = {}
+    for e, c in load_rhs(S).items():                           # M55: rhs restricted to the pivot monomials
+        if e in rowpos:
+            rhs[rowpos[e]] = c
+    assert rhs, 'no monomial of the rhs among the pivot monomials'
+    one = rhs
     ent = []
     for c, (i, m) in enumerate(piv_unk):
         for e, tp in byx[i].items():
@@ -354,7 +383,7 @@ def values(sysfile, structfile, prefix, i0, i1, npts=None, seed=1):
         pts = rng.sample(range(1, P), npts + 20)
         V = eval_entries(ent, P, pts)
         good_t, sols = [], []
-        b = nmod_mat([[1 if k == one else 0] for k in range(n)], P)
+        b = nmod_mat([[mod_coef(one[k], P) if k in one else 0] for k in range(n)], P)
         for a, t in enumerate(pts):
             if len(good_t) == npts:
                 break
@@ -406,16 +435,26 @@ def series(sysfile, structfile, prefix, i0, i1, N, seed=1):
                 for k in range(j, kmax + 1):
                     acc = (acc + C[k] * (comb(k, j) * pow(t0, k - j, P) % P) % P) % P
                 B.append(acc)
-            A0 = np.zeros((n, n), dtype=np.int64)
-            np.add.at(A0, (rows, cols), B[0])
-            A0 %= P
+            A0 = nmod_mat(n, n, P)                         # M55: lean (no dense Python lists): set the non-zeros only
+            acc0 = {}
+            for r_, c_, v_ in zip(rows.tolist(), cols.tolist(), B[0].tolist()):
+                acc0[(r_, c_)] = (acc0.get((r_, c_), 0) + v_) % P
+            for (r_, c_), v_ in acc0.items():
+                if v_:
+                    A0[r_, c_] = v_
+            del acc0
             try:
-                Ai = nmod_mat(A0.tolist(), P).inv()
+                Ai = A0.inv()
                 break
             except ZeroDivisionError:
                 log('A(t0) singular mod %d, another t0' % P)
-        Ai = np.array(Ai.tolist(), dtype=object).astype(np.int64)
-        Ahi, Alo = Ai >> 16, Ai & 0xFFFF
+        del A0
+        Ahi = np.empty((n, n), dtype=np.int64)            # M55: row-by-row extraction of the dense inverse
+        Alo = np.empty((n, n), dtype=np.int64)
+        for i_ in range(n):
+            row_ = np.array([int(Ai[i_, j_]) for j_ in range(n)], dtype=np.int64)
+            Ahi[i_], Alo[i_] = row_ >> 16, row_ & 0xFFFF
+        del Ai
         # sparse [B_1 | B_2 | ... | B_kmax]  (n x n*kmax), duplicates summed then reduced
         rr = np.concatenate([rows] * kmax)
         cc = np.concatenate([cols + n * (j - 1) for j in range(1, kmax + 1)])
@@ -427,7 +466,8 @@ def series(sysfile, structfile, prefix, i0, i1, N, seed=1):
         Bhi.data, Blo.data = Bc.data >> 16, Bc.data & 0xFFFF
         X = np.zeros((N + kmax, n), dtype=np.int64)            # X[kmax + j] = x_j; rows 0..kmax-1 are zero padding
         e = np.zeros(n, dtype=np.int64)
-        e[one] = 1
+        for k, c in one.items():
+            e[k] = mod_coef(c, P)
         X[kmax] = _split_dot(Ahi, Alo, e, P)
         for j in range(1, N):
             stack = X[j:j + kmax][::-1].reshape(-1)              # x_{j-1}, x_{j-2}, ..., x_{j-kmax}
@@ -632,6 +672,7 @@ def verify(sysfile, certfile, control=False):
     S, polys = load_system(sysfile)
     C, Dq, cof = load_cert(certfile)
     assert C['system_sha256'] == sha256_file(sysfile), 'certificate is for another system file'
+    assert any(c != 0 for c in Dq) and Dq[-1] == 1, 'D is zero or not monic'          # M55 (M53 referee, Error 7)
     names = [S['param']] + S['vars']
     ctx = fmpq_mpoly_ctx.get(names, Ordering.degrevlex)
     nv = len(S['vars'])
@@ -646,7 +687,8 @@ def verify(sysfile, certfile, control=False):
         for i, d in sorted(byi.items()):
             tot = tot + ctx.from_dict(d) * to_mpoly(ctx, polys[i], nv)
         Dpoly = ctx.from_dict({(k,) + (0,) * nv: fmpq(c.numerator, c.denominator) for k, c in enumerate(Dq) if c})
-        return tot - Dpoly
+        R = ctx.from_dict({(0,) + e: fmpq(c.numerator, c.denominator) for e, c in load_rhs(S).items()})   # M55
+        return tot - Dpoly * R
     log('verify: %d cofactor entries in %d cofactors, deg D = %d, content sha256 %s' % (
         len(cof), len(set(i for i, _, _ in cof)), len(Dq) - 1, content_hash(C)))
     diff = check(cof)

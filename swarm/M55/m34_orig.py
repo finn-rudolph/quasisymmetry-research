@@ -1,4 +1,4 @@
-# Last updated 2026-11-19 10:58 by M55 (Claude Opus 5.5)
+# Last updated 2026-11-19 10:54 by M55 (Claude Opus 5.5)
 """Run M34's ORIGINAL swarm/M34/ax0_par.py (unchanged, through a symlink) inside a private fake repository root
 swarm/M55/work/m34root (symlinks swarm/X29, swarm/X13, swarm/M22 and swarm/M34/{ax0_par,parelim}.py to the real files;
 a real, private swarm/M34/runs/), so that its .ms outputs land in swarm/M55/work/m34root/swarm/M34/runs/ and nothing

@@ -1,0 +1,43 @@
+== zero k3v3
+  k3v1  mem: LIFT terms 39 cofactors 12 maxdeg 3 ms 3  (0.2 s, 0.00 GB)
+  k4v2  mem: LIFT terms 193 cofactors 17 maxdeg 4 ms 3  (0.2 s, 0.00 GB)
+  k4v4  mem: LIFT terms 18 cofactors 9 maxdeg 2 ms 4  (0.2 s, 0.00 GB)
+  k5v1  mem: LIFT terms 185 cofactors 17 maxdeg 5 ms 4  (0.2 s, 0.00 GB)
+  k6v2  mem: LIFT terms 235 cofactors 17 maxdeg 5 ms 3  (0.2 s, 0.00 GB)
+  k7v1  mem: LIFT terms 1158 cofactors 19 maxdeg 7 ms 4  (0.2 s, 0.00 GB)
+== zero k4v4
+  k3v1  mem: LIFT terms 4654 cofactors 19 maxdeg 8 ms 811  (1.0 s, 0.05 GB)
+  k3v3  mem: LIFT terms 4654 cofactors 19 maxdeg 8 ms 887  (1.0 s, 0.05 GB)
+  k4v2  mem: LIFT terms 4654 cofactors 19 maxdeg 8 ms 814  (1.0 s, 0.05 GB)
+  k5v1  mem: LIFT terms 4654 cofactors 19 maxdeg 8 ms 851  (1.0 s, 0.05 GB)
+  k6v2  mem: LIFT terms 5844 cofactors 19 maxdeg 9 ms 832  (1.0 s, 0.05 GB)
+  k7v1  mem: LIFT terms 58899 cofactors 21 maxdeg 12 ms 912  (1.0 s, 0.05 GB)
+== zero k3v1
+  k3v3  mem: LIFT terms 31935 cofactors 20 maxdeg 11 ms 800  (1.0 s, 0.07 GB)
+  k4v2  mem: LIFT terms 31935 cofactors 20 maxdeg 11 ms 881  (1.0 s, 0.05 GB)
+  k4v4  mem: LIFT terms 31935 cofactors 20 maxdeg 11 ms 823  (1.0 s, 0.06 GB)
+  k5v1  mem: LIFT terms 31935 cofactors 20 maxdeg 11 ms 823  (1.0 s, 0.06 GB)
+  k6v2  mem: LIFT terms 31935 cofactors 20 maxdeg 11 ms 805  (1.0 s, 0.07 GB)
+  k7v1  mem: LIFT terms 130023 cofactors 22 maxdeg 13 ms 819  (1.0 s, 0.07 GB)
+== zero k4v2
+  k3v1  mem: LIFT terms 3487 cofactors 16 maxdeg 8 ms 5052  (5.2 s, 0.09 GB)
+  k3v3  mem: LIFT terms 3487 cofactors 16 maxdeg 8 ms 4841  (5.0 s, 0.09 GB)
+  k4v4  mem: LIFT terms 3487 cofactors 16 maxdeg 8 ms 4865  (5.0 s, 0.09 GB)
+  k5v1  mem: LIFT terms 3487 cofactors 16 maxdeg 8 ms 4855  (5.0 s, 0.09 GB)
+  k6v2  mem: LIFT terms 3488 cofactors 16 maxdeg 8 ms 4897  (5.0 s, 0.09 GB)
+  k7v1  mem: LIFT terms 99373 cofactors 19 maxdeg 12 ms 4877  (5.0 s, 0.09 GB)
+== zero k7v1
+  k3v1  mem: LIFT terms 7131 cofactors 16 maxdeg 9 ms 16111  (16.2 s, 0.19 GB)
+  k3v3  mem: LIFT terms 7131 cofactors 16 maxdeg 9 ms 16030  (16.2 s, 0.19 GB)
+  k4v2  mem: LIFT terms 7131 cofactors 16 maxdeg 9 ms 16776  (17.0 s, 0.19 GB)
+  k4v4  mem: LIFT terms 7131 cofactors 16 maxdeg 9 ms 16060  (16.2 s, 0.19 GB)
+  k5v1  mem: LIFT terms 7131 cofactors 16 maxdeg 9 ms 16155  (16.4 s, 0.19 GB)
+  k6v2  mem: LIFT terms 7132 cofactors 16 maxdeg 9 ms 15969  (16.2 s, 0.19 GB)
+== zero k3v3,k4v4
+  k3v1  mem: LIFT terms 2 cofactors 2 maxdeg 1 ms 1  (0.2 s, 0.00 GB)
+  k4v2  mem: LIFT terms 9 cofactors 3 maxdeg 3 ms 1  (0.2 s, 0.00 GB)
+  k5v1  mem: LIFT terms 26 cofactors 5 maxdeg 4 ms 1  (0.2 s, 0.00 GB)
+  k6v2  mem: LIFT terms 78 cofactors 7 maxdeg 5 ms 1  (0.2 s, 0.00 GB)
+  k7v1  mem: LIFT terms 166 cofactors 9 maxdeg 6 ms 1  (0.2 s, 0.00 GB)
+
+[exited with code 0]

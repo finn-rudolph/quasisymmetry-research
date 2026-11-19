@@ -1,10 +1,11 @@
-# Last updated 2026-11-19 09:01 by M53
+# Last updated 2026-11-19 10:58 by M55 (copy of swarm/M53/mkline_ax0.py: Rabinowitsch form T*f - 1, rhs 1; imports M55 cert_line)
 """Line system (cert_line.py format) from an ax0_q.py export over Q (h symbolic): t = h; jet variables = the active
 unknowns, T2 (guard g_M != 0: T2*g_M - 1) and T (target: T*f - 1).  --zero a,b: those unknowns set to 0 first (a chain:
 they were proved to vanish by earlier certificates).  f = an unknown name or a target name of the export.
 usage: mkline_ax0.py EXPORT.json OUT.json f [--zero a,b]"""
 import sys, json
 from fractions import Fraction
+sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 from cert_line import write_system, sha256_file
 
 exp_file, out, f = sys.argv[1], sys.argv[2], sys.argv[3]

@@ -1,4 +1,5 @@
-# Last updated 2026-11-19 09:47 by M53
+# Last updated 2026-11-19 10:58 by M55 (copy of swarm/M53/verify2_sing.py; M55: membership form 'rhs' (the identity is
+# L * D(t) * rhs - sum ... == 0, rhs parsed here from the line file; integer coefficients asserted); asserts D != 0)
 """Second, independently written verifier of a cert_line.py certificate (K40): own parsing, integer scaling in pure
 Python, all polynomial arithmetic in Singular (characteristic 0).  Shares no code with cert_line.py.
 
@@ -67,6 +68,7 @@ def main():
         for k, c in tp:
             L = lcm(L, (Fraction(c) / rowden.get(int(i), 1)).denominator)
     Dint = [int(Fraction(c) * L) for c in cert['D']]
+    assert any(Dint), 'D is zero'                                  # M55 (M53 referee, Error 7)
     cof = {}
     nco = 0
     fault = arg('--fault')
@@ -93,6 +95,7 @@ def main():
             den = rowden[a]
             rows_sys.append('+'.join(term(int(Fraction(c) * den), mono(names, [k] + e)) for k, e, c in p['terms']) or '0')
         labels = labels or [p['label'] for p in S['polys']]
+        rhs_terms = S.get('rhs')                                   # M55: membership form (default: rhs = 1)
     if arg('--x37'):
         h1, dh, g1, dg = arg('--x37').split(',')
         sys.path.insert(0, os.path.join(ROOT, 'swarm', 'X37'))
@@ -130,7 +133,14 @@ def main():
         for a in range(nrows):
             out.append('if (F%d - X%d != 0) { nd = nd + 1; print("ROWDIFF %d"); }' % (a, a, a))
         out.append('print("ROWS_DIFFERING " + string(nd));')
-    out.append('poly S = %s;' % '+'.join(term(c, mono(names, [k])) for k, c in enumerate(Dint) if c))
+    rhs_s = '1'
+    if arg('--sys') and rhs_terms:
+        for k, e, c in rhs_terms:
+            assert int(k) == 0 and Fraction(c).denominator == 1, 'rhs must be t-free with integer coefficients'
+        rhs_s = '+'.join(term(int(Fraction(c)), mono(names, [0] + list(e))) for k, e, c in rhs_terms)
+        print('rhs (membership form): %s' % rhs_s)
+    out.append('poly RHS = %s;' % rhs_s)
+    out.append('poly S = (%s) * RHS;' % '+'.join(term(c, mono(names, [k])) for k, c in enumerate(Dint) if c))
     out.append('poly C; int nterms = 0;')
     for i, lst in sorted(cof.items()):
         out.append('C = ' + '+'.join(term(c, mono(names, e)) for c, e in lst) + ';')
