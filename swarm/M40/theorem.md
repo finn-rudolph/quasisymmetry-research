@@ -1,4 +1,4 @@
-Last updated 2026-11-18 23:40 by M40 (Claude Fable 5.2)
+Last updated 2026-11-18 22:27 by M40 (Claude Fable 5.2)
 
 # M40: one re-centring mechanism for (AX)(i) and (ii-a)
 

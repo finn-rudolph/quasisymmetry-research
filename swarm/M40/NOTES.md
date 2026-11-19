@@ -1,8 +1,8 @@
-Last updated 2026-11-18 23:50 by M40 (Claude Fable 5.2)
+Last updated 2026-11-18 22:40 by M40 (Claude Fable 5.2)
 
 # M40 notes: the re-centring mechanism behind (AX)(i) and (ii-a)
 
-Status: working (23:50). Engine, slice tests, line g0 = 6 (chart B decided, chart A by census), theorem.md done; plane censuses running; real question next. Started 21:37. Read rules, brief, PRIOR_ART, panel, M32 `theorem.md` Sec. 4, M37 Lemma H / Prop. T, the
+Status: working (22:27; times in this file before 22:27 were corrected from file times). Engine, slice tests, line g0 = 6 (chart B decided, chart A by census), theorem.md done; plane censuses running; real question next. Started 21:37. Read rules, brief, PRIOR_ART, panel, M32 `theorem.md` Sec. 4, M37 Lemma H / Prop. T, the
 exporters (`swarm/M32/gx7_export_sym.py`, `gx10_lin.py`, `swarm/M37/gb1_export_base.py`), M31 `slices.py` / `qexp.py`.
 
 ## Plan (order of work)
@@ -31,42 +31,56 @@ exporters (`swarm/M32/gx7_export_sym.py`, `gx10_lin.py`, `swarm/M37/gb1_export_b
 
 ## Done
 
-- 22:05 `m40_engine.py`: model of the invariant stage-9 jets and of the linearised odd system (first order in the odd
+- 21:48 `m40_engine.py`: model of the invariant stage-9 jets and of the linearised odd system (first order in the odd
   directions, exact mod p, second jet affine in named parameters). Validated at random points against M16's residual
   and Jacobian (`Model.validate`). 0.2 s per slice after 7 s of set-up. q = -2 e3_3 - 4s, u_y'' = 2 e3_1,
   d_xz u_x = 2 e3_3 + 2s (so d_xz u_x + q = -2hs at h = 1: Astra's identity).
-- 22:15 `m40_point.py`, `m40_slice.py`: pointwise test of (R): msolve parametrisation of the invariant points, then at
+- 21:54 `m40_point.py`, `m40_slice.py`: pointwise test of (R): msolve parametrisation of the invariant points, then at
   every Galois orbit (generic point in F_p[theta]/phi) rank C, rank M, dim pi(ker M), and whether the prescribed
   velocity v = (q + 4hs, -q + (g - 4h)s) lies in pi(ker M). 1.5-2 s per slice. CLAIM mod 32003: (1,6,1) 535 points,
   (1,-2,3/2) 536, (1,6,0) and (2,-4,0): chart A (q != 0) 338 points, chart B (q = 0, u_y'' != 0) empty; rank M = 28
   = rank C + 2 at every point (transversally rigid); PASS. Reproduces M32 and the checker without any determinant.
-- 22:20 K40 leg (`t4_k40.py`): at (1, 6, 0) mod 32003 the univariate polynomial of nr2 over the 338 non-symmetric
+- 21:55 K40 leg (`t4_k40.py`): at (1, 6, 0) mod 32003 the univariate polynomial of nr2 over the 338 non-symmetric
   stage-9 points of M31's engine (Singular, text from M31's writer) equals the product of (X - q/2) over this
   engine's 338 points (squarefree parts equal, degree 338; control with q -> -q fails). So nr2 = q/2. exact mod p.
-- 22:25 `x1_velocity_check.py` (sympy, exact, general 3-jet with second jet of symmetric type): P'(0) = q + 4hs,
+- 22:02 `x1_velocity_check.py` (sympy, exact, general 3-jet with second jet of symmetric type): P'(0) = q + 4hs,
   s1'(0) = -q + (g - 4h)s, d_xz u_x = -q - 2hs, tau = g/2 - h, kappa' = 0, |B|' = 0. ALL OK.
-- 22:30 Census on the line g0 = 6, s0 = 0 over all h0 in F_101 (`m40_census.py`, `census_report.py`, 141 s):
+- 21:58 Census on the line g0 = 6, s0 = 0 over all h0 in F_101 (`m40_census.py`, `census_report.py`, 141 s):
   338 points on 90 slices (337 at h0 = 6 [g = h] and 6 other values, 331 at h0 = 2 [g = 3h], 332, 335 once; none at
   h0 = 0); chart B empty everywhere; RANK DROPS at h0 = 62 and h0 = 82: one F_101-rational jet each with rank C = 26,
   rank M = 27 (dim pi(ker M) = 1), and v NOT in pi(ker M). So det M = 0 does occur on non-symmetric invariant jets
   (E_det is not empty on the line), and there the prescribed-velocity test still excludes the extension. No slice
   fails (R). CLAIM (one small prime).
-- 22:50 `m40_red.reduce_ff`: fraction-free elimination on a chart (unit and parameter pivots, guards recorded and
+- 22:13 `m40_red.reduce_ff`: fraction-free elimination on a chart (unit and parameter pivots, guards recorded and
   divided out).
-- 23:10 E_q on the line g0 = 6 (`t7_Eq.py`, runs/t7_0_6_1_0_p32003.json; CLAIM mod 32003): chart B (s = 0, q = 0,
+- 22:15 E_q on the line g0 = 6 (`t7_Eq.py`, runs/t7_0_6_1_0_p32003.json; CLAIM mod 32003): chart B (s = 0, q = 0,
   e3_2 != 0; there u_y'' = -(16h + g) e3_2 / 3) with h0 = tt symbolic reduces to 4 equations in (e3_2, e4_3, e4_4, tt),
   guards tt (tt - 15/2)(tt - 2)(tt + 3/2); the solution set is 336 points (tt, jet) in ONE Galois orbit; the
   polynomial of tt is irreducible of degree 336. So (R_B) FAILS at stage 9 at 336 values of h0 on this line (none in
   F_32003, none in F_101), and E_q is a curve in the (h, g)-plane.
-- 23:20 `m40_ext10.py`, `t8_ext10.py`: pointwise stage-10 test at a stage-9 point (the 12 even stage-10 conditions
+- 22:17 `m40_ext10.py`, `t8_ext10.py`: pointwise stage-10 test at a stage-9 point (the 12 even stage-10 conditions
   are affine in 5 free + 7 level-9 coordinates; rank A = 7, rank [A|b] = 8 = no extension). (1,6,1): none of 535
   points extends; (1,6,0): none of 338. `t9_Eq_ext10.py`: at the generic point of the 336-point orbit of E_q the jet
   does NOT extend to stage 10 (rank 7 against 8). So chart B is empty at stage 10 on the whole line g0 = 6 off the
   four guard values: the K7 pattern (stage 9 fails at isolated parameters, stage 10 holds). CLAIM mod 32003.
-- 23:40 `theorem.md` written (Lemma 1, Theorem 2, (R), Theorem 3, case table, heuristic count).
-- 23:45 Background (single thread each): census of (R) on the plane s = 0, all (h, g) in F_53^2
+- 22:21 `theorem.md` written (Lemma 1, Theorem 2, (R), Theorem 3, case table, heuristic count).
+- 22:23 Background (single thread each): census of (R) on the plane s = 0, all (h, g) in F_53^2
   (runs/census_planeIIa_p53.*) and on the plane h = 1, all (g, s) in F_53^2 (runs/census_planeI_h1_p53.*). Restart
   with the same command lines (points already in the .jsonl are skipped); report with `census_report.py FILE`.
+
+- 22:36 Special planes at two primes (`runs/slices_special.txt`, 20 slices x {32003, 65521}, all PASS (R), every point
+  transversally rigid, chart B empty): (ii-a) g = h (337 points), g = 3h (331), h = 0 (NO non-symmetric stage-9 jet:
+  charts A and B empty), 8h + g = 0 (338), 16h + g = 0 (338), (3,5,0); (i) h = s (535), 4h + 5g = 0 (535), g = 2h
+  (534), 2h + s = 0 (534), (3,5,7), (1/3,7/5,2/7) (536). h = 0 slices take 25-30 s, the others 2-6 s.
+- 22:33 `t8_ext10.py 101 62 6 0 82 6 0`: at the two rank-drop slices of the F_101 line census no stage-9 point extends
+  to stage 10 (rank 7 against 8 at every orbit).
+- 22:33 `m40_crt.py 1 6 1`: reduced invariant system over Q at (1,6,1) by CRT from 14 primes (largest coefficient 15
+  digits, check prime ok; runs/invQ_1_6_1.json); msolve over Q: 55 real solutions. Sorted lists of nr2 = -e3_3 - 2s
+  and ni2 = -e3_1 agree with M32's 55 exact real points (`swarm/M32/runs/q2_L9.ms.real`, M31's engine) to 1.6e-16
+  and exactly: second cross-engine check, now also for r = -2 ni2. The real points are badly scaled: max |coordinate|
+  from 4e1 to 2e39 (33 of 55 below 1e5).
+- 22:30 `m40_float.py` (float engine, same kernel coordinates, linear algebra lifted from p = 67108859; agrees with the
+  mod-p model on low-stage conditions, on the odd matrix and with finite differences), `m40_real.py`, `t13_real.py`.
 
 ## Dead ends
 
