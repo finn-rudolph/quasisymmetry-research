@@ -68,7 +68,45 @@ No scaling symmetry exists (the exponent differences have full rank: `whom.py`),
 
 ## 3. Computational results (CLAIM)
 
-Unit ideal = "no stage-10 (AX0) jet with the stated parameters and h s g1 != 0 over the algebraic closure of F_p".
-Every msolve input below is written by `qslib.msolve.write_input` (lint-checked).
+Unit ideal = "no stage-10 (AX0) jet with the stated parameters, s != 0, g_1 != 0 (and h != 0 where h is a parameter)
+over the algebraic closure of F_p". Every msolve input is written by `qslib.msolve.write_input` (lint-checked);
+`-l 44` only where p > 2^15 and only unit answers are used.
 
-(placeholder: filled in at the end of the lane; see `result.md`)
+**Proposition 1 (lines s = 1 and s = 2; CLAIM, two primes).** For s in {1, 2} and p in {65521, 65519}: the stage-10
+(AX0) conditions have no common zero with s fixed, h g_1 != 0, over the closure of F_p.
+Evidence (line cores built with s fixed, h and g1 symbolic; charts by Lemma 3; the subset of the 9 core equations of
+degree <= 20 suffices, Lemma 4):
+
+| line | p | chart B (Q = 0) | chart AN (Q != 0) |
+|---|---|---|---|
+| s = 1 | 65521 | `[1]` 12 s, 94 MB | `[1]` 721 s, 1984 MB |
+| s = 2 | 65521 | `[1]` 15 s | `[1]` 885 s, 1984 MB |
+| s = 1 | 65519 | `[1]` 14 s | `[1]` 1288 s (loaded machine), 1984 MB |
+| s = 2 | 65519 | `[1]` 15 s | S2_65519_AN |
+
+Files: `runs/line10_s1_p65521*`, `runs/l10s1_AN_d20_m300.txt`, `runs/line10_hsym_s{1,2}_p{65521,65519}.{build,B,AN}.txt`
+(F4 traces `.ms.log`). Chart B also mod 32003 on s = 1: `[1]` (15 s).
+
+**Proposition 2 (the guard locus h = 0; CLAIM, two primes).** For p in {65521, 65519}: the stage-10 (AX0) conditions
+with h = 0 have no common zero with s g_1 != 0 over the closure of F_p, s and g_1 both symbolic.
+Evidence: core with h = 0 (Lemmas 1-2 with pivots constants x monomials in s, g1): 57 equations in 11 unknowns, degrees
+2..17; native msolve with guard s g1: `[1]` in 119 s (65521) and 163 s (65519), 386 MB (`runs/h0_10_native*.txt`).
+
+**Second engine and solver (K40).** Model A (M35's `pcross`, `ax0_adapted48.py`; its own writer; inputs lint clean),
+stage 10, solved by msolve and by Singular `std` (`solvefile.py`, Singular text by `ms2sing.py`):
+(h, s) = (2, 1) mod 65521 (on the line s = 1): unit / unit; (0, 1) mod 65521 (on h = 0): unit / unit; (91, 1) mod 101:
+unit / unit, where stage 9 gives vdim 1 in both solvers (the stage-9 exceptional point; the leg detects non-units).
+Singular on model J's chart B of the line s = 1 (degree <= 20): unit (125 s). Singular on chart AN of that line and on
+the whole h = 0 core: no answer in 1200 s.
+
+**Census (evidence for all (h, s), K54 reading).** Stage-10 core with (h, s, g1) symbolic, specialised at every
+(h, s) with h s != 0, s <= (p-1)/2 (symmetry), g1 over the closure: CENSUS_LINE
+Positive control (stage 9, same pipeline): the stage-9 exceptional set is a curve; the line hunts s = 1, 2, 3 at
+p = 101, 103 hit every line (h = 91; 9; 19, 59 mod 101; 85; 1; 56 mod 103) and the stage-9 plane census at p = 101 hits
+13 of 16 rows, reproducing the line hits. Stage-10 line hunts: s = 1, 2, 3 at p = 101, 103, 107, 109, 113 (1584 slices),
+no hit. A curve of exceptional (h, s) over Q would give about p points per plane and about one per line; none is seen.
+A finite exceptional set (K7) is seen at a given prime only if it has F_p-points (about 40-60 % of primes per Galois
+orbit): with NPRIMES primes a single orbit escapes with probability about 0.6^NPRIMES. Not a proof.
+
+**Open: all (h, s, g_1) with h s g_1 != 0.** Cluster request C10SYM (`cluster/README.md`): the symbolic core's two
+charts at 65521 (jobs 29629335, 29629338), then 65519. BSUB_LINE

@@ -11,3 +11,4 @@ ROW s=12 hits [(89, 1)] noans []
 ROW s=15 hits [(90, 1)] noans []
 ROW s=16 hits [(50, 1)] noans []
 PLANE {"core": "core10_sym_p101", "p": 101, "rows": 49, "hits": 0, "seconds": 1578.0}
+CORE {"tag": "core10_sym_p103", "guards": ["g1", "h", "s"], "variables": ["k3v1", "k3v3", "k4v4", "h", "s", "g1"], "parameters": ["h", "s", "g1"], "n": 17, "degrees": [29, 29, 29, 29, 23, 18, 16, 13, 

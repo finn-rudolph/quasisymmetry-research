@@ -1,10 +1,10 @@
-Last updated 2026-11-19 05:40 by M48 (Claude Opus 5.5, continuing after the Fable agent hit a usage limit)
+Last updated 2026-11-19 05:52 by M48 (Claude Opus 5.5, continuing after the Fable agent hit a usage limit)
 
 # M48 NOTES: (AX0)(i) at stage 10 for all (h, s, g_1)
 
 **Status (04:58): Gate A passed (orchestrator).** Core built with (h, s, g1) symbolic at stages 9 and 10 (seconds).
 **Line s = 1 DECIDED at 65521: chart Q = 0 `[1]` (12 s; Singular 125 s) and chart Q != 0 `[1]` (721 s, 2 GB).**
-**Line s = 2 DECIDED at 65521: chart Q = 0 `[1]` (15 s), chart AN `[1]` (885 s, 2 GB).** **Guard locus h = 0 (s, g1 symbolic)
+**Lines s = 1 and s = 2 DECIDED at 65521 and 65519 (both charts `[1]`).** **Guard locus h = 0 (s, g1 symbolic)
 DECIDED at 65521 AND 65519: native `[1]` in 119 s / 163 s.** Second prime switched to 65519 (speed: -l 44 is 3-4x faster than -l 2). Cluster C10SYM
 submitted 05:07 (65521, jobs 29629335 B, 29629338 AN). Census fallback running.
 
@@ -134,15 +134,27 @@ submitted 05:07 (65521, jobs 29629335 B, 29629338 AN). Census fallback running.
 - 05:38 census p = 101 stage 10: half plane complete, 50 rows x 100 h = 5000 points (all of (F_101^*)^2 by the
   symmetry): all unit, no hit, no missing answer (`runs/plane_core10_sym_p101.txt`).
 
+- 05:51 **line s = 2 at the second prime 65519: chart B `[1]` (15 s), chart AN `[1]` (703 s, 1984 MB)**. With the
+  65521 runs: **the lines s = 1 and s = 2 are decided at two primes (65521, 65519)** (CLAIM).
+- symbolic core mod 65519 built (`runs/core10_sym_p65519.json`; same shape); the sign symmetry holds mod 65519 too.
+- 05:52 symbolic chart B with g1 eliminated (`chartB_sub.py --core core10_sym_p65521`, 3 GB, 4 threads, cap 1750 s)
+  started -> `runs/c10_Bsub_p65521.txt`. (A 5 GB variant was refused by the permission system; the lane's limit is 3 GB.)
+
 ## Running
-- `line.sh sym 2 65519` (core, chart B, chart AN).
+- symbolic chart B with g1 eliminated, 65521 (`runs/c10_Bsub_p65521.txt`); model A slice (3, 2) mod 65521.
 - symbolic core mod 65519 (`core10_sym_p65519`) for chartB_sub at the second prime.
 - `census10.sh "101 103 107 109 113" 10 2`: stage-10 half planes -> `runs/plane_core10_sym_p*.txt` (p = 101: 27 of 50 rows,
   2700 points, all unit at 05:24).
 - cluster C10SYM at 65521: jobs 29629335 (B), 29629338 (AN), 32 cores, 380 GB, 24 h.
 
-## Dead ends
-(none yet)
+## Dead ends (scope: local, 3 GB, 4 cores; time caps as stated)
+- Chart A (k3v1 substituted on Q != 0) on the line s = 1: dense, degrees 23-51, no answer in 900 s / 2.2 GB. Chart AN
+  (the core as it is, Q in the guard) is the working form.
+- Symbolic chart B (Q appended, 7 variables) without -l 44/-m: F4 degree 18 after 3.5 min, 636 MB, stopped.
+- Singular std (one thread) on chart AN of the line s = 1 and on the whole h = 0 core: no answer in 1200 s.
+- Blow-up of the g1 = 0 family (`blow.py`) + native with guard h only on the line s = 1: no answer in 300 s.
+- Rescaling by powers of h (`rescale.py`): max degree 32 -> 28 only.
+- No scaling symmetry to normalise a parameter (`whom.py`); only the sign symmetry (h, s, g1, k3v1) -> -(...).
 
 ## Next
 1. Charts on the smallest line-core equation (Q != 0 / Q = 0), then native msolve; lines s = 1, s = 2, h = 1.
