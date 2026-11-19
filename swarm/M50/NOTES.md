@@ -1,8 +1,8 @@
-Last updated 2026-11-19 06:26 by M50 (Claude Opus 5.5)
+Last updated 2026-11-19 06:28 by M50 (Claude Opus 5.5)
 
 # M50 notes: second engine for hypothesis (c) (CORE10)
 
-Status: started 05:35. Steps 1, 2, 4 done; step 3 (line p0 + t(2,3,5)) running: e50line.py -> elim_line.py -> cmp_core.py.
+Status: FINISHED 06:28 (all four steps + symbolic version). Final account: result.md. Lane stopped.
 
 ## Done
 - `e50.py` (independent exporter, own c-jet elimination with constant pivots at a point): stage <= 10 at p0 mod
@@ -63,10 +63,16 @@ Status: started 05:35. Steps 1, 2, 4 done; step 3 (line p0 + t(2,3,5)) running: 
   const * g0^e as on the lines; output `runs/line_sym.sing.out` (6 MB, not in git; regenerate with the command).
 - SYMBOLIC elimination DONE (`elim_line.py runs/line_sym.sing.out runs/elim_sym.out sym`, Singular over
   Q(h0, g0, s0), 99 s, 0.13 GB): all 18 pivots const * h0^a g0^b s0^c with the SAME exponents as on the two lines,
-  s6v free, no eliminated unknown left, 19 polynomials (7 + 12). Core `runs/elim_sym.core.out` (6.8 MB, not in git).
-  Comparison with CORE10 (`cmp_core_sym.py`: exact proportionality over Q(h0,g0,s0) + 3 random points mod P) running.
-- Rerunning the three eliminations with a content check (`cdchk`: every cleardenom may remove only a guard-monomial
-  factor, else NONMONOMIAL_CONTENT is logged), so that the elimination is valid wherever h0 g0 s0 != 0.
+  s6v free, no eliminated unknown left, 19 polynomials (7 + 12). Summary `runs/elim_sym_pivots.txt`; core
+  `runs/elim_sym.core.out` (6.8 MB, not in git).
+- Content check (`cdchk`, rerun of all three eliminations; symbolic core byte-identical): the only non-monomial content
+  ever removed is 8h0 - g0 of the raw stage-7 row D[0,3,0] (on the lines 13t + 10 and 5t - 1). qexp's D[0,3,0] has
+  the same content (`content_sym.py`, `runs/content_sym.txt`). So e50's elimination is valid off
+  h0 g0 s0 (8h0 - g0) = 0, p0 included.
+- Symbolic core vs CORE10 (`cmp_core_sym.py`, `runs/cmp_core_sym.txt`): 2 of 19 proportional over Q(h0,g0,s0); at 3
+  random points mod P: stage-9 ideals equal (vdim 536), stage-10 spans equal mod it (rank 5). AGREE.
+- Raw rows symbolic (`cmp_raw_sym.py`, `runs/cmp_raw_sym.txt`): 9 of 55 e50 rows proportional over Q(h0,g0,s0) to
+  qexp rows (stages 5, 6 all; stage 7: 6 of 8); later rows differ by I_{w-1} elements (c-jet pivots).
 - Pitfall (KNOWLEDGE K31 candidate): in Singular `continue` inside a `for` loop skips the increment (infinite loop;
   tested). Singular `division` by a non-monomial (1 + 2t) is quadratic in the size: use a parameter ring (0,t) and
   cleardenom instead.

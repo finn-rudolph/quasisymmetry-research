@@ -1,0 +1,7 @@
+stage 5: 1 e50 rows, 1 qexp rows; e50 rows proportional over Q(h0,g0,s0) to a qexp row: 1  [('D[0,0,1]', ['D[0,0,1]'])]
+stage 6: 2 e50 rows, 2 qexp rows; e50 rows proportional over Q(h0,g0,s0) to a qexp row: 2  [('D[1,0,1]', ['D[1,0,1]']), ('D[1,1,0]', ['D[1,1,0]'])]
+stage 7: 8 e50 rows, 8 qexp rows; e50 rows proportional over Q(h0,g0,s0) to a qexp row: 6  [('T[2,0,1]', ['T[0,0,3]']), ('T[2,1,0]', ['T[2,1,0]']), ('D[0,0,3]', ['D[0,0,3]']), ('D[0,2,1]', ['D[0,2,1]']), ('D[0,3,0]', ['D[0,3,0]']), ('D[2,0,1]', ['D[2,0,1]'])]
+stage 8: 8 e50 rows, 8 qexp rows; e50 rows proportional over Q(h0,g0,s0) to a qexp row: 0  []
+stage 9: 18 e50 rows, 18 qexp rows; e50 rows proportional over Q(h0,g0,s0) to a qexp row: 0  []
+stage 10: 18 e50 rows, 18 qexp rows; e50 rows proportional over Q(h0,g0,s0) to a qexp row: 0  []
+TOTAL proportional rows: 9 of 55

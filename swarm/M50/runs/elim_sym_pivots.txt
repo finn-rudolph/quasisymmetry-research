@@ -1,0 +1,41 @@
+NONMONOMIAL_CONTENT (-8*h0+g0)
+LOADED 55 t 3
+PIVOT 1 a6v pass 9 stage 9 row 26 h0^0 g0^2 s0^1 monomial 1 pivot (-34560*g0^2*s0) terms 346 t 3
+PIVOT 2 ni6 pass 9 stage 9 row 32 h0^0 g0^3 s0^0 monomial 1 pivot (-5760*g0^3) terms 388 t 3
+PIVOT 3 nr6 pass 9 stage 9 row 20 h0^1 g0^3 s0^0 monomial 1 pivot (-46080*h0*g0^3) terms 269 t 4
+PIVOT 4 a5v pass 9 stage 8 row 14 h0^0 g0^1 s0^1 monomial 1 pivot (3840*g0*s0) terms 164 t 5
+PIVOT 5 ni5 pass 9 stage 8 row 18 h0^0 g0^2 s0^0 monomial 1 pivot (480*g0^2) terms 173 t 7
+PIVOT 6 nr5 pass 9 stage 9 row 22 h0^1 g0^1 s0^0 monomial 1 pivot (15360*h0*g0) terms 105 t 11
+PIVOT 7 a4v pass 9 stage 7 row 6 h0^0 g0^1 s0^1 monomial 1 pivot (-384*g0*s0) terms 53 t 14
+PIVOT 8 ni4 pass 9 stage 7 row 10 h0^0 g0^2 s0^0 monomial 1 pivot (-48*g0^2) terms 69 t 20
+PIVOT 9 nr4 pass 9 stage 7 row 4 h0^1 g0^1 s0^0 monomial 1 pivot (384*h0*g0) terms 32 t 29
+PIVOT 10 s4v pass 9 stage 9 row 21 h0^3 g0^4 s0^1 monomial 1 pivot (24576*h0^3*g0^4*s0) terms 207 t 40
+PIVOT 11 a3v pass 9 stage 6 row 2 h0^0 g0^1 s0^1 monomial 1 pivot (24*g0*s0) terms 24 t 52
+PIVOT 12 ni3 pass 9 stage 7 row 5 h0^1 g0^0 s0^0 monomial 1 pivot (48*h0) terms 19 t 69
+PIVOT 13 s3v pass 9 stage 8 row 13 h0^3 g0^3 s0^1 monomial 1 pivot (-1536*h0^3*g0^3*s0) terms 67 t 83
+PIVOT 14 a2v pass 9 stage 5 row 1 h0^0 g0^0 s0^1 monomial 1 pivot (-8*s0) terms 6 t 101
+PIVOT 15 a7v pass 10 stage 10 row 44 h0^6 g0^3 s0^6 monomial 1 pivot (7927234560*h0^6*g0^3*s0^6) terms 355 t 117
+PIVOT 16 ni7 pass 10 stage 10 row 50 h0^6 g0^4 s0^5 monomial 1 pivot (-330301440*h0^6*g0^4*s0^5) terms 353 t 119
+PIVOT 17 nr7 pass 10 stage 10 row 38 h0^7 g0^3 s0^5 monomial 1 pivot (-1321205760*h0^7*g0^3*s0^5) terms 259 t 119
+PIVOT 18 s5v pass 10 stage 10 row 39 h0^7 g0^3 s0^4 monomial 1 pivot (-15728640*h0^7*g0^3*s0^4) terms 191 t 120
+NONMONOMIAL_CONTENT_COUNT 1
+REMAINING 19 all_pivots_monomial 1 s6v_or_elim_left 0 t 121
+DONE t 121
+PIVPOLY 1 -34560*g0^2*s0
+PIVPOLY 2 -5760*g0^3
+PIVPOLY 3 -46080*h0*g0^3
+PIVPOLY 4 3840*g0*s0
+PIVPOLY 5 480*g0^2
+PIVPOLY 6 15360*h0*g0
+PIVPOLY 7 -384*g0*s0
+PIVPOLY 8 -48*g0^2
+PIVPOLY 9 384*h0*g0
+PIVPOLY 10 24576*h0^3*g0^4*s0
+PIVPOLY 11 24*g0*s0
+PIVPOLY 12 48*h0
+PIVPOLY 13 -1536*h0^3*g0^3*s0
+PIVPOLY 14 -8*s0
+PIVPOLY 15 7927234560*h0^6*g0^3*s0^6
+PIVPOLY 16 -330301440*h0^6*g0^4*s0^5
+PIVPOLY 17 -1321205760*h0^7*g0^3*s0^5
+PIVPOLY 18 -15728640*h0^7*g0^3*s0^4
