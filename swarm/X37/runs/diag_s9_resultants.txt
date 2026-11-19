@@ -1,0 +1,7 @@
+Variables ['H', 'B', 'W'] scaling (1, 1, 0) inverted B True
+After B, degrees (H,W) [(5, 4), (6, 6), (4, 6), (5, 10), (4, 11), (4, 16)]
+T[2,3,0]/T[0,2,3] ; T[2,3,0]/T[2,1,2] degree 31 sha256 1803809d4df7e1ee503043d9db273f5ff557f2143ea1490193a4086ac802d790 gcd degree 31
+T[2,3,0]/T[0,2,3] ; T[2,3,0]/T[2,0,3] degree 33 sha256 d12ab806779f598aca724a7d9604d7fcdda8706d32d037a1f89cb0ccd9e3dee5 gcd degree 8
+T[2,3,0]/T[0,2,3] ; T[0,2,3]/T[2,1,2] degree 51 sha256 4ae178acf660dfd96dc10e9982672393b352c8dc08cd0126906ed2042c1b82ad gcd degree 0
+EXACT: no simultaneous zero with h*b1 nonzero
+whole resultant run 0.42 s; peak 38300 KiB

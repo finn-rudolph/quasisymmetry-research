@@ -1,4 +1,4 @@
-# Last updated 2026-11-18 22:02 by X37
+# Last updated 2026-11-18 22:12 by X37
 """Construct matched controls from an existing strictly parsed input."""
 import argparse
 import json
@@ -40,7 +40,9 @@ elif args.kind in ("fullsat", "joinrab"):
 elif args.kind in ("append", "r2only", "ni2"):
     assert args.input.name.startswith("diag_m27") and args.input.stem.endswith("_base")
     if args.kind == "append":
-        assert p in (65521, 32009)  # previous two radical targets on this line, JOBS.md
+        # At stage 10 these are previous radical targets at the two archived primes.
+        # At stage 9 they are two explicit hypotheses of a conditional test.
+        assert p in (65521, 32009)
         rows += [gens["nr2"], gens["nr3"]]
     if args.kind == "r2only":
         rows.append(gens["nr2"])

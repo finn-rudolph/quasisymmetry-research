@@ -1,4 +1,4 @@
-# Last updated 2026-11-18 21:35 by X37
+# Last updated 2026-11-18 22:11 by X37
 """Run M27's ax9_post.py unchanged, routing its exports into this lane."""
 import argparse
 import json
@@ -12,6 +12,7 @@ here = Path(__file__).resolve().parent
 args = argparse.ArgumentParser(description=__doc__)
 args.add_argument("line", choices=["diag", "g6"])
 args.add_argument("--prime", type=int, default=65521)
+args.add_argument("--level", type=int, choices=[9,10], default=10)
 options = args.parse_args()
 sys.path.insert(0, str(here.parent / "M27"))
 import m27lib
@@ -38,6 +39,6 @@ def write_checked(path, names, polys, prime):
 
 
 m27lib.write_msolve = write_checked
-sys.argv = ["ax9_post.py", "--L", "10", "--p", str(options.prime),
+sys.argv = ["ax9_post.py", "--L", str(options.level), "--p", str(options.prime),
             "--g0", "*-8" if options.line == "diag" else "6", "--tag", tag]
 runpy.run_path(str(here.parent / "M27" / "ax9_post.py"), run_name="__main__")

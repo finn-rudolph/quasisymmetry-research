@@ -1,0 +1,4 @@
+Parity sign, B-power and N-power (1, 1, -1) row terms/degrees [(18, 3), (79, 5), (124, 6), (190, 7), (123, 6), (111, 6), (159, 7), (156, 7), (208, 8), (200, 8), (194, 8), (192, 8), (151, 7), (248, 9), (247, 9)]
+NO ANSWER: Singular exceeded 110 s.
+Command exited with non-zero status 1
+whole certificate run 112.54 s; peak 124756 KiB

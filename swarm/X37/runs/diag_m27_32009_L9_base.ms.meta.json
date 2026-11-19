@@ -1,0 +1,18 @@
+{
+ "variables": [
+  "h0",
+  "a2v",
+  "a3v",
+  "a4v",
+  "a5v",
+  "nr2",
+  "nr3",
+  "ni2",
+  "gd"
+ ],
+ "polynomial_count": 16,
+ "max_degree": 19,
+ "max_terms": 901,
+ "sha256": "c31040cbd359e80d86ab3261814857a29e1d3b8a7abad553d636844a0ce478b5",
+ "bytes": 185231
+}

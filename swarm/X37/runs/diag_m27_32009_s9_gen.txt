@@ -1,0 +1,21 @@
+generated: 37 conditions, max terms 1069 (3.6s)
+   stage 5: eliminated s1v; 36 conditions, max terms 954 (4.8s)
+   stage 6: eliminated s2v; 34 conditions, max terms 1158 (5.6s)
+   stage 7: eliminated ni4; 33 conditions, max terms 1174 (6.4s)
+   stage 7: eliminated nr4; 32 conditions, max terms 1144 (7.4s)
+   stage 7: eliminated ni3; 28 conditions, max terms 976 (8.3s)
+   stage 7: eliminated s3v; 26 conditions, max terms 935 (9.0s)
+   stage 8: eliminated ni5; 25 conditions, max terms 937 (9.6s)
+   stage 8: eliminated nr5; 24 conditions, max terms 936 (10.2s)
+   stage 8: eliminated s4v; 22 conditions, max terms 925 (10.8s)
+   stage 9: eliminated ni6; 21 conditions, max terms 925 (11.4s)
+   stage 9: eliminated nr6; 20 conditions, max terms 916 (11.9s)
+   stage 9: eliminated s5v; 18 conditions, max terms 901 (12.2s)
+reduced: 15 conditions; (stage, terms, degree): [(8, 75, 11), (9, 575, 17), (9, 574, 17), (9, 574, 17), (9, 575, 17), (9, 298, 15), (9, 298, 15), (9, 901, 19), (9, 901, 19), (9, 901, 19), (9, 901, 19), (9, 901, 19), (9, 901, 19), (9, 298, 15), (9, 298, 15)]
+unknowns left: ['nr2', 'nr3', 'ni2']
+GUARDS: ['h0']
+EXPORTED swarm/X37/runs/diag_m27_32009_L9_base.ms variables 9 ['h0', 'a2v', 'a3v', 'a4v', 'a5v', 'nr2', 'nr3', 'ni2', 'gd']
+EXPORTED swarm/X37/runs/diag_m27_32009_L9_nr2.ms
+EXPORTED swarm/X37/runs/diag_m27_32009_L9_nr3.ms
+EXPORTED swarm/X37/runs/diag_m27_32009_L9_ni2.ms
+done (12.8s)

@@ -1,7 +1,8 @@
-# Last updated 2026-11-18 22:01 by X37
+# Last updated 2026-11-18 22:13 by X37
 """Build or verify a rational Nullstellensatz certificate on the diagonal second chart."""
 import argparse
 import contextlib
+import hashlib
 import io
 import json
 import lzma
@@ -89,8 +90,15 @@ if __name__ == "__main__":
     ap.add_argument("--omit-vars", nargs="*", default=[])
     a = ap.parse_args()
     store = RUNS/(a.name+".certificate.json.xz")
+    manifest = RUNS/(a.name+".certificate.parts.json")
     if a.verify:
-        c = unpack(store.read_bytes())
+        if store.exists():
+            encoded = store.read_bytes()
+        else:
+            info = json.loads(manifest.read_text())
+            encoded = b"".join((RUNS/n).read_bytes() for n in info["parts"])
+            assert hashlib.sha256(encoded).hexdigest() == info["sha256"]
+        c = unpack(encoded)
         ctx, rows = generators(c["level"], c["free_nr3"],c["parity"],c["h_only"])
         check(ctx,rows,c)
         raise SystemExit
@@ -118,8 +126,12 @@ print("X37_END");quit;
     def limit():
         resource.setrlimit(resource.RLIMIT_FSIZE,(12*2**20,12*2**20))
     with log.open("w") as fp:
-        result = subprocess.run(["Singular","-q",str(sing)],stdout=fp,stderr=subprocess.STDOUT,
-                                timeout=a.seconds,preexec_fn=limit)
+        try:
+            result = subprocess.run(["Singular","-q",str(sing)],stdout=fp,stderr=subprocess.STDOUT,
+                                    timeout=a.seconds,preexec_fn=limit)
+        except subprocess.TimeoutExpired:
+            print(f"NO ANSWER: Singular exceeded {a.seconds} s.",flush=True)
+            raise SystemExit(1)
     lines = log.read_text().splitlines()
     failures = [line[:200] for line in lines if line.lstrip().startswith("?")]
     assert result.returncode == 0 and not failures, (result.returncode, failures[:5])
@@ -134,7 +146,13 @@ print("X37_END");quit;
     cert = dict(level=a.level,free_nr3=a.free_nr3,parity=a.parity,h_only=a.h_only,variables=ctx.names(),multipliers=terms)
     check(ctx,rows,cert)
     encoded = pack(cert)
-    if len(encoded)>1900000:
-        raise ValueError("certificate too large to archive")
-    store.write_bytes(encoded)
-    print("Stored", store.name, len(encoded), "bytes")
+    if len(encoded)<=1900000:
+        store.write_bytes(encoded)
+    else:
+        parts = []
+        for offset in range(0,len(encoded),1800000):
+            part = RUNS/(store.name+f".{len(parts):02}.part")
+            part.write_bytes(encoded[offset:offset+1800000])
+            parts.append(part.name)
+        manifest.write_text(json.dumps(dict(parts=parts,sha256=hashlib.sha256(encoded).hexdigest()),indent=1)+"\n")
+    print("Stored", len(encoded), "compressed bytes")
