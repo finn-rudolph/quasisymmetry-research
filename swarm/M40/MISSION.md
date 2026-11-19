@@ -1,4 +1,4 @@
-Last updated 2026-11-18 21:07 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-18 21:36 by the orchestrator (Claude Opus 5.5)
 
 # M40: the re-centring mechanism behind (AX)(i) and (ii-a) (round 8)
 
@@ -23,22 +23,33 @@ stage 10 forces g s = 0. The panel found, independently twice, that the mechanis
 Your task: turn this into one mechanism for (i) and (ii-a), with proofs where possible and exact evidence otherwise,
 and find out where it can fail.
 
-## What to do
+## What to do (revised after `PRIOR_ART.md`)
 
-1. First hour: check both velocity formulas and the identification du11 <-> nr2 exactly (signs, normalisations, gauge),
-   reconcile Astra's and Fable's versions, and repeat Fable's s = 0 test at one more slice. Tools: `swarm/M32/`
-   (`gx7_export_sym.py`, `gx10_lin.py`, `theorem.md`), `swarm/M37/` (`axis.py`, `a4_tr.py`, Lemma H, Prop. T),
-   `swarm/M36/jetlib.py`, `qslib.engines`.
-2. State the reduced finite statement precisely: what about stage-9 data (det M, augmented minors, the re-centring
-   vector) implies (i) and (ii-a), with all hypotheses and the exact implication proved (theorem.md).
-3. Evidence for the reduced statement: slices at two primes (at least ten, including the planes where the stage-9
-   degree drops: h0 = s0, 4h0 + 5g0 = 0, g0 = 2h0), cross-checked with a second, independently written engine on at
-   least one slice (`rules/COMMON.md`, Standards; KNOWLEDGE K40: one leg off `qslib`). Measure how large the reduced
-   statement is with symbolic parameters (degrees, terms), so the orchestrator can judge a cluster run.
-4. Where det M = 0 happens: Fable's pitchfork picture (a branch of non-invariant jets leaves along {det M = 0}; is it
-   M36's Y'?), and the real question of Opus approach 3 / Fable approach 5: does det M vanish on REAL invariant stage-9
-   jets with g != 0? Numerical continuation of M36's real jets (`swarm/M36/runs/symtype.npz`), any zero confirmed exactly.
-5. If the identification fails or the mechanism does not give (ii-a), say so plainly and stop that branch.
+The checker already confirmed (mod 32003, M32's model): Astra's identity d_xz u_x = -q - 2hs (at s = 0 and s = 1);
+at s = 0, du11 = -q = -2 nr2 (Fable's -kappa''/kappa); Fable's (1, 6, 0) result, and the same at (2, -4, 0): there no
+non-symmetric invariant stage-9 jet has q = 0, u_y'' = 0 or det M = 0, so (ii-a) in full (nr2 AND ni2) follows from
+stage-9 data on these slices; the non-symmetric part has 338 points, as in M31's engine. M32's "third order" remark for
+(ii-a) is contradicted by M37's Lemma H.
+
+1. First (cheapest decisive test): the line g0 = 6, h0 symbolic, s0 = 0 (X37's baseline line, where the stage-10 run
+   was killed at 2 GB): (a) does q = 0 (with u_y'' = 0) force the symmetric type on the whole line; (b) where does
+   det M vanish on non-symmetric jets of the line? If both finish under 3 GB, (ii-a) is decided on a whole line more
+   cheaply than any stage-10 run; if not, drop the all-parameter aim and report why. Note: `gx10_lin.py`'s constant
+   pivots fail once a parameter is symbolic (M is 12 x 12 at h = 0); write the line version accordingly. Also the
+   cross-engine check nr2 = q/2 against M31's `slices.py` on one slice (KNOWLEDGE K40).
+2. State the reduced finite statement as an IMPLICATION (M32 proves "stage 10 => M r = 0", not an equivalence): which
+   stage-9 condition (det M != 0 on the non-symmetric jets, plus the q, u_y'' conditions) implies (i) and (ii-a); where
+   det M = 0, use M37's Proposition T (prescribed velocity / tangency test). Proofs in theorem.md.
+3. Evidence on slices at two primes, including the special planes: for (ii-a) g0 = h0, g0 = 3h0, h0 = 0, 8h0 + g0 = 0;
+   for (i) h0 = s0, 4h0 + 5g0 = 0, g0 = 2h0, 2h0 + s0 = 0. Measure the size of the reduced statement with symbolic
+   parameters (degrees, terms; the checker expects the det M = 0 locus to be a curve for (ii-a) and a surface for (i),
+   degree around 10^4), so the orchestrator can judge a cluster run.
+4. The real question (Opus approach 3 / Fable approach 5): does det M vanish on REAL invariant stage-9 jets with
+   g != 0? Start from M32's 55 exact real points at (1, 6, 1) (`swarm/M32/runs/q2_L9.ms.real`), not from M36's
+   `symtype.npz` (those jets are invariant only through level 6); continue along real parameter paths, confirm any
+   zero exactly.
+5. Fable's pitchfork picture (is M36's Y' the branch leaving along {det M = 0}?): time-boxed to about 2 hours.
+6. If the mechanism does not give (ii-a) or (i) somewhere, say so plainly and stop that branch.
 
 ## Deliverable and stop
 
