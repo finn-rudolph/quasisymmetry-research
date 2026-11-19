@@ -1,0 +1,6 @@
+diag chart passes 4 exact modular reconstruction checks for 17 pivots and all 55 original rows; 21 surviving rows.
+diag ratio passes 4 exact modular reconstruction checks for 17 pivots and all 55 original rows; 21 surviving rows.
+diag ratio_h passes 4 exact modular reconstruction checks for 17 pivots and all 55 original rows; 21 surviving rows.
+g6 chart passes 4 exact modular reconstruction checks for 10 pivots and all 55 original rows; 39 surviving rows.
+g6 ratio passes 4 exact modular reconstruction checks for 10 pivots and all 55 original rows; 39 surviving rows.
+g6 ratio_h passes 4 exact modular reconstruction checks for 17 pivots and all 55 original rows; 22 surviving rows.

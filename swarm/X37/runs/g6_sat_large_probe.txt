@@ -1,0 +1,9 @@
+{"input": "g6_sat_large.ms", "timeout": 180, "seconds": 4.74, "peak_kib": 198364, "returncode": -11, "status": "no answer", "reason": "killed by signal 11 (SIGSEGV)", "variables": [], "address_space_bytes": [3221225472, 3221225472]}
+Last solver lines:       0.00 | 0.00         
+      0.00 | 0.00         
+      0.00 | 0.00         
+      0.00 | 0.00         
+      0.00 | 0.00         
+ 17  compute kernel   11629 x 11640       0.27%        normal form time           0.05 | 0.20         
+                                                       0 new kernel elements      0.34 | 0.49         
+ 17  compute kernel   38760 x 38896       0.08%        normal form time           0.51 | 2.02         

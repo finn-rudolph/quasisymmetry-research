@@ -1,0 +1,18 @@
+pivot ni2 <- D[0,0,1] = 6; numerator terms 6
+pivot ni3 <- D[1,0,1] = 547083132; numerator terms 41
+stage 6 rows 1 largest 0 seconds 0.49
+pivot ni4 <- D[2,0,1] = 371013544; numerator terms 164
+pivot a3v <- T[0,0,3] = 936971044*nr2; numerator terms 85
+stage 7 rows 7 largest 184 seconds 0.49
+pivot ni5 <- D[3,0,1] = 776344659*nr2; numerator terms 668
+pivot a4v <- T[1,0,3] = 321336572*nr2^2; numerator terms 363
+stage 8 rows 13 largest 728 seconds 0.5
+pivot ni6 <- D[4,0,1] = 571580850*nr2^2; numerator terms 2114
+pivot a5v <- T[2,0,3] = 58693940*nr2^3; numerator terms 1223
+stage 9 rows 29 largest 2232 seconds 0.53
+pivot ni7 <- D[5,0,1] = 533531738*nr2^3; numerator terms 5724
+pivot a6v <- T[3,0,3] = 576790995*nr2^4; numerator terms 3404
+stage 10 rows 45 largest 5924 seconds 0.64
+time before writer 0.64
+{"line": "g6", "level": 10, "prime": 1073741827, "form": "chart", "variant": "sat", "variables": ["h0", "a2v", "s1v", "s2v", "s3v", "s4v", "s5v", "s6v", "nr2", "nr3", "nr4", "nr5", "nr6", "nr7"], "polynomial_count": 39, "bytes": 1260212, "guard": "nr2", "sha256": "b5bd5175714b442f174f219251a9a72dacc961647a179b2bce3667e93736cca4", "max_terms": 5924, "max_degree": 26}
+generator wall 1.37 s; peak 76608 KiB

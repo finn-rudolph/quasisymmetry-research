@@ -1,0 +1,8 @@
+1073741827 lineardup unit 0 basis ('1*y^1', '1*x^1') MISMATCH
+1073741827 nondup unit 0 basis ('1*y^1', '1*x^2') MISMATCH
+1073741827 proper y 0 basis ('1*x^1*y^1',) MISMATCH
+1073741827 two point 0 basis ('1*y^1', '1*x^2+1073741826*x^1') MISMATCH
+2147483629 lineardup unit 0 basis ('1*y^1', '1*x^1') MISMATCH
+2147483629 nondup unit 0 basis ('1*y^1', '1*x^2') MISMATCH
+2147483629 proper y 0 basis ('1*x^1*y^1',) MISMATCH
+2147483629 two point 0 basis ('1*y^1', '1*x^2+2147483628*x^1') MISMATCH

@@ -1,0 +1,36 @@
+pivot ni2 <- D[0,0,1] = 1; numerator terms 1
+pivot ni3 <- D[1,0,1] = 3/47*h0; numerator terms 7
+pivot ni4 <- D[2,0,1] = -3/1880*h0^2; numerator terms 26
+pivot a2v <- T[2,1,0] = 1/296; numerator terms 6
+pivot ni5 <- D[3,0,1] = 5/41088658*h0^3; numerator terms 81
+pivot a3v <- T[3,1,0] = 3/63869*h0; numerator terms 23
+pivot ni6 <- D[4,0,1] = 120/421454680637*h0^4; numerator terms 205
+pivot a4v <- T[4,1,0] = -2/68415501*h0^2; numerator terms 70
+pivot ni7 <- D[5,0,1] = 336/407576481752707*h0^5; numerator terms 481
+pivot a5v <- T[5,1,0] = -40/1350453424813*h0^3; numerator terms 185
+pivot nr4 <- T[0,0,3] = -12/24805*h0; numerator terms 11
+pivot s3v <- D[0,0,3] = 66/10331819*h0^2; numerator terms 21
+pivot nr5 <- T[1,0,3] = -165/152801164*h0^3; numerator terms 40
+pivot s4v <- D[1,0,3] = 726/57054990053*h0^4; numerator terms 63
+pivot nr6 <- T[0,0,5] = -43560/10694845119557*h0^5; numerator terms 102
+pivot s5v <- D[0,0,5] = 37752/1101792060993113*h0^6; numerator terms 144
+pivot nr7 <- D[1,1,4] = -3963960/172567401374883521*h0^7; numerator terms 213
+pivot a6v <- D[1,0,5] = -4567992/8751619108371162275*h0^7; numerator terms 284
+pivot s6v <- D[3,0,3] = 346060/234338632065058931*h0^8; numerator terms 282
+Q chart variables ['h0', 's1v', 's2v', 'nr3'] row count 16
+9 T[0,2,3] 33 7 
+9 T[2,0,3] 96 11 
+9 T[2,1,2] 57 9 
+9 T[2,3,0] 18 5 
+10 D[2,0,3] 138 13 
+10 T[1,0,5] 138 13 
+10 T[1,2,3] 96 11 
+10 T[3,0,3] 207 15 
+10 T[3,1,2] 138 13 
+10 T[3,3,0] 57 9 
+10 D[1,2,3] 138 13 
+10 D[1,3,2] 96 11 
+10 D[1,4,1] 57 9 
+10 D[3,1,2] 207 15 
+10 D[3,2,1] 138 13 
+10 D[3,3,0] 57 9 
