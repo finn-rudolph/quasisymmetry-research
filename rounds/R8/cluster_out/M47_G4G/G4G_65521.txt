@@ -1,0 +1,165 @@
+host node3622 job 29639443 start 2026-11-19T12:29:25-05:00: bash qslib/cluster/gen_solve.sh -g "bash swarm/M47/cluster/guards.sh 65521 ~ hh0 L16 L32" -G g2 -m 2000 -t 3000 -o ~ -- ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
+gen_solve: host node3622 job 29639443 start 2026-11-19T12:29:25-05:00 msolve 0.11.0
+gen_solve: 12 target(s), timeout 3000s each, threads 32, mode g2, pairs 2000, elim 0
+gen_solve: Slurm time limit / left: 8:00:00 / 7:59:58
+gen_solve: generator: bash swarm/M47/cluster/guards.sh 65521 ~ hh0 L16 L32
+loaded ~/orcd/scratch/orch/mhd/swarm/M47/work/L10_p65521_hhS_g0S_c0S_p0S_znr2.npz: 28 rows (0.8 s)
+   whitelisted guard factors: g0; g0; g0
+G3_hh0_b: 28 raw -> 9 after elimination (7.1 s); 8 unknowns; max terms 14020, max degree 23; eliminated a2 a3 nr4 nr3 a4 nr5 a5 nr6 a6 nr7 s3 ni4 s4 ni5 s5 p2 ni6 l2 s6
+   pivots: {'num': 10, 'mono': 9}; guards: none
+   written ~ 10 variables, 11 polys, sha bb3fc52b4e60
+total 8.8 s, peak RSS (python) 244 MB
+loaded ~/orcd/scratch/orch/mhd/swarm/M47/work/L10_p65521_hhS_g0S_c0S_p0S_znr2.npz: 28 rows (0.8 s)
+   whitelisted guard factors: g0; g0; g0
+G3_hh0_br: 27 raw -> 11 after elimination (2.2 s); 9 unknowns; max terms 1179, max degree 16; eliminated a2 nr4 a3 nr5 a4 nr6 a5 nr7 s2 s3 s4 ni5 ni4 s5 ni6 s6
+   pivots: {'num': 8, 'mono': 8}; guards: none
+   written ~ 11 variables, 13 polys, sha 9dc04bbf7f75
+total 3.3 s, peak RSS (python) 105 MB
+loaded ~/orcd/scratch/orch/mhd/swarm/M47/work/L10_p65521_hhS_g0S_c0S_p0S_znr2.npz: 28 rows (0.8 s)
+   whitelisted guard factors: g0; g0; g0
+G3_hh0_bi: 27 raw -> 8 after elimination (0.4 s); 4 unknowns; max terms 76, max degree 7; eliminated s2 a2 nr4 a3 nr5 a4 nr6 a5 nr7 s3 ni4 s4 ni5 s5 p1 l1 ni6 s6
+   pivots: {'num': 9, 'mono': 9}; guards: none
+   written ~ 6 variables, 10 polys, sha 81cfe046bdc6
+total 1.4 s, peak RSS (python) 65 MB
+loaded ~/orcd/scratch/orch/mhd/swarm/M47/work/L10_p65521_hhS_g0S_c0S_p0S_znr2.npz: 28 rows (0.8 s)
+   whitelisted guard factors: g0; g0; g0
+G3_hh0_B: 28 raw -> 9 after elimination (3.0 s); 8 unknowns; max terms 3545, max degree 16; eliminated ni2 a2 a3 nr4 nr3 a4 nr5 a5 nr6 a6 nr7 s3 ni4 s4 ni5 s5 p2 ni6 s6
+   pivots: {'num': 11, 'mono': 8}; guards: none
+   written ~ 10 variables, 11 polys, sha 2ad01a28b058
+total 4.3 s, peak RSS (python) 137 MB
+loaded ~/orcd/scratch/orch/mhd/swarm/M47/work/L10_p65521_hhS_g0S_c0S_p0S_znr2.npz: 28 rows (0.8 s)
+   whitelisted guard factors: hh; hh; hh
+G3_L16_b: 27 raw -> 8 after elimination (1.9 s); 8 unknowns; max terms 1458, max degree 16; eliminated a2 a3 a4 a5 a6 nr4 s3 s2 nr5 s4 ni4 nr6 s5 ni6 ni5 nr7 s6 p2 ni7
+   pivots: {'num': 5, 'mono': 14}; guards: none
+   written ~ 10 variables, 10 polys, sha f1aab29637e0
+total 4.0 s, peak RSS (python) 91 MB
+loaded ~/orcd/scratch/orch/mhd/swarm/M47/work/L10_p65521_hhS_g0S_c0S_p0S_znr2.npz: 28 rows (0.8 s)
+   whitelisted guard factors: hh; hh; hh
+G3_L16_br: 27 raw -> 6 after elimination (1.4 s); 4 unknowns; max terms 312, max degree 21; eliminated a2 a3 a4 a5 ni3 s3 ni4 s2 ni5 s4 nr6 nr5 s5 ni6 nr7 ni7 s6 nr4 p1 l1 p2
+   pivots: {'num': 4, 'mono': 13, 'par': 4}; guards: hh^2 + 10080*hh*c0 + 57961; hh^2 + 45271*hh*c0 + 57967; hh^2 + 28375*hh*c0 + 64732
+   written ~ 9 variables, 11 polys, sha 003719d2b6f6
+total 3.0 s, peak RSS (python) 80 MB
+loaded ~/orcd/scratch/orch/mhd/swarm/M47/work/L10_p65521_hhS_g0S_c0S_p0S_znr2.npz: 28 rows (0.8 s)
+   whitelisted guard factors: hh; hh; hh
+G3_L16_bi: 27 raw -> 8 after elimination (0.5 s); 4 unknowns; max terms 129, max degree 13; eliminated nr4 s3 ni4 s2 nr5 a3 s4 a2 nr6 a4 s5 ni5 ni6 p1 l1 nr7 a5 s6 ni7
+   pivots: {'mono': 17, 'num': 2}; guards: none
+   written ~ 6 variables, 10 polys, sha fd021f434249
+total 2.0 s, peak RSS (python) 64 MB
+loaded ~/orcd/scratch/orch/mhd/swarm/M47/work/L10_p65521_hhS_g0S_c0S_p0S_znr2.npz: 28 rows (0.8 s)
+   whitelisted guard factors: hh; hh; hh
+G3_L16_B: 28 raw -> 8 after elimination (2.1 s); 8 unknowns; max terms 1458, max degree 16; eliminated ni2 a2 a3 a4 a5 a6 nr4 s3 s2 nr5 s4 ni4 nr6 s5 ni6 ni5 nr7 s6 p2 ni7
+   pivots: {'num': 6, 'mono': 14}; guards: none
+   written ~ 10 variables, 10 polys, sha 1c348806bcc1
+total 4.4 s, peak RSS (python) 97 MB
+loaded ~/orcd/scratch/orch/mhd/swarm/M47/work/L10_p65521_hhS_g0S_c0S_p0S_znr2.npz: 28 rows (0.8 s)
+   whitelisted guard factors: hh; hh; hh
+G3_L32_b: 28 raw -> 8 after elimination (2.2 s); 8 unknowns; max terms 1857, max degree 16; eliminated a2 a3 a4 a5 a6 nr4 s3 s2 nr5 s4 ni4 nr6 s5 ni6 ni5 nr7 s6 p2 l2 ni7
+   pivots: {'num': 5, 'mono': 15}; guards: none
+   written ~ 10 variables, 10 polys, sha 28894f666dc3
+total 4.3 s, peak RSS (python) 95 MB
+loaded ~/orcd/scratch/orch/mhd/swarm/M47/work/L10_p65521_hhS_g0S_c0S_p0S_znr2.npz: 28 rows (0.8 s)
+   whitelisted guard factors: hh; hh; hh
+G3_L32_br: 27 raw -> 6 after elimination (1.4 s); 4 unknowns; max terms 312, max degree 21; eliminated a2 a3 a4 a5 s2 s3 ni4 ni3 ni5 s4 nr6 nr5 ni6 s5 nr7 ni7 s6 nr4 p1 l1 p2
+   pivots: {'num': 4, 'mono': 13, 'par': 4}; guards: hh^2 + 13556*hh*c0 + 55354; hh^2 + 32581*hh*c0 + 2745; hh^2 + 13867*hh*c0 + 8131
+   written ~ 9 variables, 11 polys, sha 6508f67498c2
+total 3.0 s, peak RSS (python) 80 MB
+loaded ~/orcd/scratch/orch/mhd/swarm/M47/work/L10_p65521_hhS_g0S_c0S_p0S_znr2.npz: 28 rows (0.8 s)
+   whitelisted guard factors: hh; hh; hh
+G3_L32_bi: 27 raw -> 8 after elimination (0.5 s); 4 unknowns; max terms 82, max degree 13; eliminated s2 a2 a3 a4 a5 nr4 s3 nr5 s4 ni4 nr6 s5 ni5 ni6 p1 nr7 s6 l1 ni7
+   pivots: {'num': 5, 'mono': 14}; guards: none
+   written ~ 6 variables, 10 polys, sha b60271f1e9fb
+total 2.0 s, peak RSS (python) 64 MB
+loaded ~/orcd/scratch/orch/mhd/swarm/M47/work/L10_p65521_hhS_g0S_c0S_p0S_znr2.npz: 28 rows (0.8 s)
+   whitelisted guard factors: hh; hh; hh
+G3_L32_B: 28 raw -> 8 after elimination (2.2 s); 8 unknowns; max terms 1458, max degree 16; eliminated ni2 a2 a3 a4 a5 a6 nr4 s3 s2 nr5 s4 ni4 nr6 s5 ni6 ni5 nr7 s6 p2 ni7
+   pivots: {'num': 6, 'mono': 14}; guards: none
+   written ~ 10 variables, 10 polys, sha a1036bd0e417
+total 4.5 s, peak RSS (python) 98 MB
+gen_solve: generator rc=0 seconds=49
+== target ~ sha256 bb3fc52b4e604a50, 733781 bytes
+   input: 10 variables, characteristic 65521, 11 polynomials; lint WARN: constant-polynomial x1
+   cmd: msolve -f ~ -o ~ -t 32 -g 2 -m 2000 -v 2
+   rc=0 seconds=0.1 maxrss_kb=35260 timed_out=0 timeout=3000s omp_num_threads=32 rlimit_as=unlimited
+   answer: UNIT (1 elements, mode g2)
+   head: [1]:
+== target ~ sha256 9dc04bbf7f75e11a, 142617 bytes
+   input: 11 variables, characteristic 65521, 13 polynomials; lint WARN: constant-polynomial x1
+   cmd: msolve -f ~ -o ~ -t 32 -g 2 -m 2000 -v 2
+   rc=0 seconds=0.2 maxrss_kb=21912 timed_out=0 timeout=3000s omp_num_threads=32 rlimit_as=unlimited
+   answer: UNIT (1 elements, mode g2)
+   head: [1]:
+== target ~ sha256 81cfe046bdc67c0b, 4684 bytes
+   input: 6 variables, characteristic 65521, 10 polynomials; lint WARN: constant-polynomial x1
+   cmd: msolve -f ~ -o ~ -t 32 -g 2 -m 2000 -v 2
+   rc=0 seconds=0.0 maxrss_kb=20840 timed_out=0 timeout=3000s omp_num_threads=32 rlimit_as=unlimited
+   answer: UNIT (1 elements, mode g2)
+   head: [1]:
+== target ~ sha256 f1aab29637e09a76, 125116 bytes
+   input: 10 variables, characteristic 65521, 10 polynomials; lint OK
+   cmd: msolve -f ~ -o ~ -t 32 -g 2 -m 2000 -v 2
+   rc=-9 seconds=3001.3 maxrss_kb=22872368 timed_out=1 timeout=3000s omp_num_threads=32 rlimit_as=unlimited
+   answer: NO ANSWER (timeout after 3000 s (killed))
+   last messages:  14    2000   13427  759335 x 1033318     0.52%      120 new    1880 zero       223.62 | 3070.67       |  14    2000   12428  769765 x 1052532     0.53%      116 new    1884 zero       231.00 | 3308.11       |  14    2000   11331
+== target ~ sha256 003719d2b6f69916, 34871 bytes
+   input: 9 variables, characteristic 65521, 11 polynomials; lint OK
+   cmd: msolve -f ~ -o ~ -t 32 -g 2 -m 2000 -v 2
+   rc=0 seconds=5.7 maxrss_kb=292472 timed_out=0 timeout=3000s omp_num_threads=32 rlimit_as=unlimited
+   answer: UNIT (1 elements, mode g2)
+   head: [1]:
+== target ~ sha256 fd021f4342491068, 9512 bytes
+   input: 6 variables, characteristic 65521, 10 polynomials; lint WARN: constant-polynomial x1
+   cmd: msolve -f ~ -o ~ -t 32 -g 2 -m 2000 -v 2
+   rc=0 seconds=0.0 maxrss_kb=20676 timed_out=0 timeout=3000s omp_num_threads=32 rlimit_as=unlimited
+   answer: UNIT (1 elements, mode g2)
+   head: [1]:
+== target ~ sha256 28894f666dc30ab3, 123042 bytes
+   input: 10 variables, characteristic 65521, 10 polynomials; lint WARN: constant-polynomial x1
+   cmd: msolve -f ~ -o ~ -t 32 -g 2 -m 2000 -v 2
+   rc=0 seconds=0.0 maxrss_kb=21792 timed_out=0 timeout=3000s omp_num_threads=32 rlimit_as=unlimited
+   answer: UNIT (1 elements, mode g2)
+   head: [1]:
+== target ~ sha256 6508f67498c2a72c, 34855 bytes
+   input: 9 variables, characteristic 65521, 11 polynomials; lint OK
+   cmd: msolve -f ~ -o ~ -t 32 -g 2 -m 2000 -v 2
+   rc=0 seconds=5.6 maxrss_kb=296048 timed_out=0 timeout=3000s omp_num_threads=32 rlimit_as=unlimited
+   answer: UNIT (1 elements, mode g2)
+   head: [1]:
+== target ~ sha256 b60271f1e9fb7a8e, 5508 bytes
+   input: 6 variables, characteristic 65521, 10 polynomials; lint WARN: constant-polynomial x1
+   cmd: msolve -f ~ -o ~ -t 32 -g 2 -m 2000 -v 2
+   rc=0 seconds=0.0 maxrss_kb=20768 timed_out=0 timeout=3000s omp_num_threads=32 rlimit_as=unlimited
+   answer: UNIT (1 elements, mode g2)
+   head: [1]:
+== target ~ sha256 2ad01a28b05893b3, 297972 bytes
+   input: 10 variables, characteristic 65521, 11 polynomials; lint OK
+   cmd: msolve -f ~ -o ~ -t 32 -g 2 -m 2000 -v 2
+   rc=0 seconds=666.6 maxrss_kb=13209752 timed_out=0 timeout=3000s omp_num_threads=32 rlimit_as=unlimited
+   answer: UNIT (1 elements, mode g2)
+   head: [1]:
+== target ~ sha256 1c348806bcc183e4, 125156 bytes
+   input: 10 variables, characteristic 65521, 10 polynomials; lint OK
+   cmd: msolve -f ~ -o ~ -t 32 -g 2 -m 2000 -v 2
+   rc=-9 seconds=3001.4 maxrss_kb=22874600 timed_out=1 timeout=3000s omp_num_threads=32 rlimit_as=unlimited
+   answer: NO ANSWER (timeout after 3000 s (killed))
+   last messages:  14    2000   13427  759335 x 1033318     0.52%      120 new    1880 zero       234.47 | 3208.82       |  14    2000   12428  769765 x 1052532     0.53%      116 new    1884 zero       227.91 | 3175.85       |  14    2000   11331
+== target ~ sha256 a1036bd0e417cc87, 125227 bytes
+   input: 10 variables, characteristic 65521, 10 polynomials; lint OK
+   cmd: msolve -f ~ -o ~ -t 32 -g 2 -m 2000 -v 2
+   rc=-9 seconds=3001.4 maxrss_kb=22878812 timed_out=1 timeout=3000s omp_num_threads=32 rlimit_as=unlimited
+   answer: NO ANSWER (timeout after 3000 s (killed))
+   last messages:  14    2000   13427  760187 x 1034212     0.52%      120 new    1880 zero       233.09 | 3151.29       |  14    2000   12428  770456 x 1053259     0.53%      116 new    1884 zero       234.11 | 3384.39       |  14    2000   11331
+gen_solve: summary
+   ~ UNIT (1 elements, mode g2)
+   ~ UNIT (1 elements, mode g2)
+   ~ UNIT (1 elements, mode g2)
+   ~ NO ANSWER (timeout after 3000 s (killed))
+   ~ UNIT (1 elements, mode g2)
+   ~ UNIT (1 elements, mode g2)
+   ~ UNIT (1 elements, mode g2)
+   ~ UNIT (1 elements, mode g2)
+   ~ UNIT (1 elements, mode g2)
+   ~ UNIT (1 elements, mode g2)
+   ~ NO ANSWER (timeout after 3000 s (killed))
+   ~ NO ANSWER (timeout after 3000 s (killed))
+gen_solve: end 2026-11-19T15:11:38-05:00 elapsed 9733s; targets without answer: 3 of 12
+rc=1 end 2026-11-19T15:11:38-05:00
