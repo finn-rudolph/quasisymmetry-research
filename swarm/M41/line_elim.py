@@ -56,6 +56,7 @@ def main(argv=None):
     ap.add_argument('--append', default=None, help='JSON file (a line_elim record with coeffs, or {"coeffs": [...]}) '
                     'whose polynomial in t is appended as an equation (e.g. a lower-stage eliminant)')
     ap.add_argument('--unit', type=int, default=0, help='1: no elimination, only the unit test (msolve -g 1)')
+    ap.add_argument('--rur', type=int, default=0, help='1: msolve -P 1 (zero-dimensional input; t last must separate)')
     ap.add_argument('--pre', type=int, default=0, help='1: start from a symbolic pre-elimination (census.py) on the '
                     'locus where the parameters constant on the line are fixed, the others symbolic (its guards on '
                     'the line are saturated too: the eliminant then holds off their roots)')
@@ -126,14 +127,43 @@ def main(argv=None):
         if all((g * int(h.leading_coefficient()) - h * int(g.leading_coefficient())) != 0 for h in guards):
             guards.append(g)
     w = qm.write_input(path, red, p, variables, target=tg, guards=guards)
-    nelim = 0 if a.unit else len(w.variables) - 1
-    r = qm.run_msolve(path, timeout=a.timeout, mode='g1' if a.unit else 'g2', threads=a.threads, elim=nelim)
+    nelim = 0 if (a.unit or a.rur) else len(w.variables) - 1
+    if a.rur:                                      # msolve -P 1: DRL basis + FGLM; the eliminating polynomial of a
+        r = qm.run_msolve(path, timeout=a.timeout, mode='solve', param=1, threads=a.threads)    # separating form
+    else:
+        r = qm.run_msolve(path, timeout=a.timeout, mode='g1' if a.unit else 'g2', threads=a.threads, elim=nelim)
     ans = r.answer
     rec = dict(part=a.part, p=p, L=a.L, line=a.line, target=target, guards=[str(g) for g in guards],
                appended=a.append, unit_mode=bool(a.unit),
                nvars=len(w.variables), npolys=len(red),
                seconds=round(r.seconds, 1), rss_mb=(r.max_rss_kb or 0) // 1024)
-    if not ans.ok:
+    if a.rur and ans.ok and ans.status == qm.SOLUTIONS and ans.dimension != 0:
+        rec['status'] = 'RUR: positive-dimensional (msolve dimension %s)' % ans.dimension
+        ans = None
+    elif a.rur and ans.ok and ans.status == qm.SOLUTIONS:
+        import ast
+        txt = open(r.output_path).read().strip()
+        txt = txt[:-1] if txt.endswith(':') else txt
+        P = ast.literal_eval(txt.replace('\n', ''))
+        lf, vs = P[1][4], P[1][3]
+        rec['rur_degree'] = P[1][2]
+        if list(lf) != [0] * (len(lf) - 1) + [1] or vs[-1] != 't':
+            rec['status'] = 'RUR: t does not separate the solutions (linear form %s over %s)' % (lf, vs)
+            ans = None
+        else:
+            coeffs = P[1][5][1][0][1]
+            from flint import nmod_poly as _np
+            E = _np([int(c) % p for c in coeffs], p)
+            rec['status'] = 'eliminant (RUR, t separating)'
+            rec['degree'] = E.degree()
+            rec['coeffs'] = [int(c) for c in E.coeffs()]
+            fac = E.factor()[1]
+            rec['factor_degrees'] = sorted([(q.degree(), e) for q, e in fac])
+            rec['roots'] = sorted(int(-q[0] * pow(int(q[1]), -1, p) % p) for q, e in fac if q.degree() == 1)
+            ans = None
+    if ans is None:
+        pass
+    elif not ans.ok:
         rec['status'] = 'NOANS: ' + ans.reason[:100]
     elif ans.is_unit:
         rec['status'] = 'unit'

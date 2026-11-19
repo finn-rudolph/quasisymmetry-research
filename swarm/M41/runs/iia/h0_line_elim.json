@@ -1,0 +1,1 @@
+{"part": "iia", "p": 101, "L": 9, "line": "h0=0,g0=t", "target": "nr2", "guards": ["t"], "nvars": 16, "npolys": 27, "seconds": 434.0, "rss_mb": 2782, "status": "NOANS: killed by signal 11 (SIGSEGV)"}

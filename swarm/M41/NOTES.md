@@ -1,4 +1,4 @@
-Last updated 2026-11-18 22:41 by M41 (Claude Opus 5.5)
+Last updated 2026-11-18 22:55 by M41 (Claude Opus 5.5)
 
 # M41 notes: exceptional set of (AX)(i), (ii-a) by census over F_p
 
@@ -68,3 +68,13 @@ CEN2 partly; local (ii-a) census p = 37 running; stage-9 census of (ii-a) on h0 
   polynomial in t (a lower-stage eliminant), `--unit 1` runs only the unit test. `axis_line_test.py`: the same test
   with qslib.engines.axis (second engine). Running: stage-9 eliminant of (ii-a) on h0 = 0 (g0 = t) at p = 101.
 - CEN2 fully submitted (ORCH 22:27): 29601884-89, 29602610-22, sentinel 29602623, outputs .../out/M41/cen2/.
+- 22:50 POSITIVE CONTROL 1 complete: (ii-b) line census at ALL 143 primes 101-997: hits at 56 (39 %; p = 1 mod 4:
+  41 %, p = 3 mod 4: 38 %), mean 0.98 hits per prime (Chebotarev: one Galois orbit), always +-h0 pairs. So a
+  K7-type finite set of degree 248 shows F_p-points at ~40 % of the primes: k primes without hit miss one such
+  orbit with probability ~0.6^k (0.6^19 = 6e-5, 0.6^7 = 0.03).
+- 22:50 (ii-a) stage-9 census on h0 = 0 mod 101 complete (100 points, 21.8 s per point): exactly 4 hits,
+  g0 = 25, 30, 71, 76 (= +-25, +-30: the line h0 = 0 is symmetric under g0 -> -g0), one non-symmetric jet each.
+  The line eliminant at stage 9 on h0 = 0 by msolve -e: SIGSEGV at 2.8 GB after 434 s (local limit). Running: the
+  same by `--rur 1` (msolve -P 1).
+- p = 41 is a bad prime for the stage-9 cover: deg9 337 or lower at all 51 sampled points (no 338).
+- Lesson (tooling): `pgrep -f PATTERN` in a waiting loop matches the waiting shell's own command line: wait on PIDs.
