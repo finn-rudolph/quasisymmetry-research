@@ -1,4 +1,4 @@
-Last updated 2026-11-19 05:20 by M47 (Claude Opus 5.5)
+Last updated 2026-11-19 05:31 by M47 (Claude Opus 5.5)
 
 # M47 notes: (AX_p) with symbolic parameters ((ii-b) and chart B of (ii-a) at stage 10)
 
@@ -87,6 +87,13 @@ hh-dependent pivots make the pressure line hard; the (c0, p0)-plane (tails prese
 - Cluster request drafted: `cluster/README.md` G4 (four-parameter export by interpolation, D = 11, 1365 nodes; then
   `cluster/derive.sh` inputs). Not yet registered (stop rule: a plane must be `[1]` first).
 - hp p0-line chart B with parameters last in msolve's order: still > 4.5 min / 2.1 GB (stopped). DEAD formulation.
+
+- CLUSTER AXPi6 (job 29626534): (i) stage 11 at (hh, g0, c0, p0) = (13/12, 6, 1/6, 1/2), s0 = -35/12 (on
+  16 hh + g0 + 8 s0 = 0): `[1]` at 65521 (generator 21 min; 20 polys / 9 unknowns, numeric pivots; msolve 62 s,
+  2.2 GB). 32009 to request.
+- hh-line chart B with hh a unit: same reduced system (sha equal), killed at 2.6 GB. Census driver `census.py`
+  (line census over F_q from a symbolic export mod q); exports of the hh-line mod 101 at stages 10 and 9 (control)
+  being generated.
 
 ## Dead ends
 
