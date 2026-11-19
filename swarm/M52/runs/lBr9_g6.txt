@@ -1,0 +1,6 @@
+== target swarm/M52/work/lBr9_g6.ms: sha256 bb946849b1c5e697, 47423 bytes
+   input: 6 variables, characteristic 65521, 10 polynomials; lint OK
+   cmd: msolve -f swarm/M52/work/lBr9_g6.ms -o swarm/M52/work/lBr9_g6.ms.out -t 4 -g 2 -m 300 -l 44 -v 2
+   rc=0 seconds=59.7 maxrss_kb=550360 timed_out=0 timeout=900s omp_num_threads=4 rlimit_as=3221225472
+   answer: BASIS (737 elements, mode g2) [probabilistic linear algebra: a non-unit answer is not sound]
+   head: [1*h0^2*nr2^1*zt^1+16381*h0^1*nr2^1*zt^1+8190, 1*h0^3*a2v^2*zt^2+45472*h0^2*a2v^3*zt^2+54887*h0^1*a2v^4*zt^2+33522*a2v^5*zt^2+11958*h0^4*a3v^1*zt^2+20780*h0^3*a2v^1*a3v^1*zt^2+17085*h0^2*a2v^2*a3v^1*zt^2+24387*h0^1*a2v^3*a3v^1*zt^2+21343*a2v^4*a3v^1*zt^2+16065*h0^3*a3v^2*zt^2+50055*h0^2*a2v^1*a3v^2*zt^2+8224*h0^1*a2v^2*a3v^2*zt^2+61240*a2v^3*a3v^2*zt^2+48207*h0^2*a3v^3*zt^2+17087*h0^1*a2v^1*a3v^3*zt^2+43244*a2v^2*a3v^3*zt^2+30784*h0^1*a3v^4*zt^2+23593*a2v^1*a3v^4*zt^2+33816*a3v^5*zt^2+17723*h0^1*a2v^3*nr2^1*zt^2+16734*a2v^4*nr2^1*zt^2+57315*h0^1*a2v^2*a3v^1*nr2^1*zt^2+36996*a2v^3*a3v^1*nr2^1*z ...

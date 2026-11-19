@@ -1,4 +1,4 @@
-Last updated 2026-11-19 08:59 by M52 (Claude Opus 5.5)
+Last updated 2026-11-19 09:12 by M52 (Claude Opus 5.5)
 
 # M52 notes: (AX)(ii-a) first target, all (h0, g0), split symbolic core
 
@@ -37,7 +37,8 @@ Status: setting up; line runs of chart AN (subset) starting.
   A rerun with SW_MEM_GB=5 was DENIED by the tool permission system: stay at 3 GB.
 - Rescaling jets by powers of h0 does not lower the subset's degrees (`work/resc.py`).
 - h0 = 1, chart AN, point-minimal subset {c5,c10,c15,c19,c22,c25} (line degrees 11-17; full chart max 21).
-- RUNNING 08:51: chart AN line h0 = 1 with that subset, MALLOC_ARENA_MAX=2 (less address space per thread), -t 4.
+- 08:51 chart AN line h0 = 1 with that subset (MALLOC_ARENA_MAX=2, -t 4): NO ANSWER, SIGSEGV at 905 s, RSS 2.4 GB
+  (address space at the 3 GB cap), F4 degree 15, ~3000 pairs (`runs/lAN_h1_s6.txt`). MALLOC_ARENA_MAX did not help.
 - `--ratio 1` (chart.py): s1v -> nr2 s1v, nr3 -> nr2 nr3 (invertible on nr2 != 0; X37's ratio). Lowers subset degrees
   by 2 (g0 = 6: 20 -> 18; h0 = 1: 17 -> 15; plane chart B subset 21 -> 20) and L = nr2 L', L' of degree 3
   (h0 = 1: degree 2). Points stay [1]. Inputs: `work/lANr_h1_s6.ms`, `work/pBr_s5.ms` (plane chart B, 5 polys, 49 KB).
@@ -49,6 +50,23 @@ Status: setting up; line runs of chart AN (subset) starting.
   (chart B), census.py (M41) at p = 101 on (h0, 6): no hit at the 99 valid points (h0 = 75 is 8h0 + 6 = 0 mod 101,
   'empty system'). So the planted set has no F_101-point; next: the pipeline's eliminant in h0
   (`work/ctrlB_g6_p101.ms`, chart B, msolve -e 5), then a prime where it has roots.
+
+- SUBSET LESSON (09:00): a subset that is minimal-[1] at points is, by dimension count, generically a NON-EMPTY
+  finite set on a line (one more variable), a curve/points on the plane. So the minimal subsets above are the wrong
+  choice for lines/plane (the g0 = 6 and h0 = 1 runs used them). Need k-robust subsets (still [1] at points after
+  removing any k polys; k = 1 line, 2 plane): `robust.py`.
+- Stage-9 variety V9 (chart AN, ratio, base = chart rows c0,c1,c3,c4,c5,c8,c9,c10,c11, inverse nr2 h0 g0 (8h0+g0) L'):
+  vdim 338 at points. Radical membership over V9 at (3,5) and (1234,40000) (`radtest.py`): c19, c20, c21, c22, c25,
+  c26 vanish on V9 (no information); c6 (a5v through c12), c13, c14, c15, c16, c18, c23, c24 do not. Only c15 is
+  free of a5v; the others carry c12. Census (M41 code) of stage-9 core + c22 on (h0, 6) mod 101: vdim 338 (or 331-337:
+  multiplicity) at every point, i.e. c22 in rad(I9), confirmed by an independent pipeline (`runs/ctrl9p22_census_p101.txt`).
+- Control with L (chart B of the stage-9 core, (h0,6), p = 101): census unit at all 99 valid points, so L' does not
+  vanish on V9 over any F_101-point of the line (over the closure); the planted set needs the pipeline's eliminant.
+
+- 09:07 chart B with the STAGE-9 rows only (c0..c11; c6 dropped, a5v absent), ratio, line g0 = 6: NOT [1]
+  (737-element basis, 60 s, 0.55 GB; -l 44, so not a sound non-unit) (`runs/lBr9_g6.txt`). So L' vanishes on V9 over
+  the line: this is the planted set of the control (stage-10 rows then remove it). Eliminant in h0 at p = 101 (-l 2,
+  -e 5) running; census side: no F_101-point (above), so expect no linear factor over F_101.
 
 ## Next
 - chart AN on g0 = 6 with the subset, -l 44 -m 300, 4 threads, 25 min; then h0 = 1; chart B subsets; plane.
