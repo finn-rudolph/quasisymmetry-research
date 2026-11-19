@@ -1,4 +1,4 @@
-Last updated 2026-11-18 23:38 by M41 (Claude Opus 5.5)
+Last updated 2026-11-19 00:22 by M41 (Claude Opus 5.5)
 
 # M41 notes: exceptional set of (AX)(i), (ii-a) by census over F_p
 
@@ -96,3 +96,7 @@ CEN2 partly; local (ii-a) census p = 37 running; stage-9 census of (ii-a) on h0 
 - X37 (23:15-23:18): (ii-a) at stage 10, nr2 = 0 implies ni2 = 0 for all (h0, g0), two primes (h = 0 exact over Q):
   only the target nr2 matters for E_10(ii-a).
 - (ii-a) F_43^2 nearly complete (no hit); local queue: 47, 53, 59, 61; (i) F_31^3 running (h0 = 0 plane slow, ~4 s/pt).
+- 00:20 (ii-a) stage 10, complete censuses without hit: F_37^2, F_41^2, F_43^2 (1806 points), F_47^2 (2162). deg9
+  generic (338) share: 37: 32/52, 41: 0/64 (bad prime), 43: ~2/3, 47: 61/86. (i) F_31^3: h0 = 0 plane (900 points)
+  done without hit at stage 10; rest running (deg9 536 at 5/13 sampled points: p = 31 is a weak prime for (i)).
+  Stage-9 census of (i) on h0 = 0 at 31 stopped (25 s per point locally; not needed).
