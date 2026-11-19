@@ -126,3 +126,8 @@ Last updated 2026-11-19 16:38 by M59 (Claude Opus 5.5)
   Quintic orders: only rev (1378) and degdesc (1574) have a rest prime to degasc_rev's; the degasc family shares
   factors with degasc_rev (22-240).  degdesc avoids 4t^2+1 (then no point certificate is needed); with rev the point
   certificate covers 4t^2 + 1 = 0.
+- 18:36 `recon_line59.py`: memory-lean replacement of cert_line's recon (cert_line's would need about 4 GB for the
+  quintic degdesc certificate: 561k values x 200 primes as Python ints); same per-prime step, same JSON and content
+  hash: on c7_l3m4.degasc_rev it reproduces cert_line's certificate byte-for-byte in size and hash (d185d137...).
+  The quintic chain now runs as `work/q5_finish.sh` (series degdesc to 200 primes, lean recon, extend to 280 / 360
+  primes if needed, flint verify, M53 verify2, gcd with degasc_rev).
