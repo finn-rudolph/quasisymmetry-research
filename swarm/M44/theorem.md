@@ -1,4 +1,4 @@
-Last updated 2026-11-19 01:44 by M44 (Claude Fable 5.2)
+Last updated 2026-11-19 02:23 by M44 (Claude Fable 5.2)
 
 # M44: the symmetric corner of the closed-line (W) branch is obstructed at order r^5
 
@@ -29,13 +29,15 @@ branch. The corner c_a -> 0 is therefore a linear problem about a symmetric base
      solvable for a 7-parameter family of profiles (4 parameters modulo translation and the two scalings).
   3. order r^5: there are constants a2, c2, P2 with Rt(g, g', g'', y; P1, mu, kappa; a2, c2, P2) = 0 along the flow X,
      where Rt is the explicit polynomial of `corner/Rt.txt` (92 terms, affine in a2, c2, P2).
-- **Proposition 2 (obstruction at order r^5; CLAIM: unit ideals modulo three primes, two engines).** If the on-axis
+- **Proposition 2 (obstruction at order r^5; exact over Q at the extrema, given Proposition 1).** If the on-axis
   field of the base has a critical point on the segment (in particular: if B0 is periodic and not constant), no such
-  deformation exists through order r^5. The same holds (two primes) if g = B0^(-1/2) has an inflection point on the
-  segment and g'' is not identically zero (Sec. 4). Precisely: at a critical point of g one has g'' != 0, the
-  scalings normalise (g, g', g'') = (1, 0, +1) or (1, 0, -1), and the 14 polynomials E_k = (4 g^2 X)^k Rt,
-  k = 0..13, restricted to that point generate the unit ideal of F_p[y, P1, mu, kappa, a2, c2, P2] for p = 65521
-  and 32003 (msolve and Singular, minimum and maximum) and, with k <= 17, for p = 2147483629 (msolve).
+  deformation exists through order r^5. Precisely: at a critical point of g one has g'' != 0, the scalings normalise
+  (g, g', g'') = (1, 0, +1) or (1, 0, -1), and the polynomials E_k = (4 g^2 X)^k Rt, k = 0..13, restricted to that
+  point have no common zero over Q-bar in (y, P1, mu, kappa, a2, c2, P2). Evidence: explicit Nullstellensatz
+  certificates over Q, verified by two programs (python-flint and Singular), Sec. 4a; the same ideals are [1] modulo
+  65521, 32003, 2147483629 (msolve, Singular).
+  CLAIM (modulo two primes only): the same holds if g = B0^(-1/2) has an inflection point on the segment and g'' is
+  not identically zero (Sec. 4).
 - **Consequence.** Let X(eps) be a family of (W) equilibria of L2's branch (c_a != 0 for eps != 0), analytic in
   eps, with X(0) an axisymmetric B_phi = 0 closed-line equilibrium whose B0 has a critical point on the axis, and
   suppose the bending (m = 1) is the leading non-axisymmetric term of the family. Then its leading coefficient solves
@@ -46,7 +48,7 @@ branch. The corner c_a -> 0 is therefore a linear problem about a symmetric base
   the case "limit onto a non-axisymmetric straight-axis (W) field").
 
 Not claimed: anything about L2's branch at finite c_a (planar S4 has local solutions, X1; S5 open, X14); bases with
-B_phi != 0; limits c_a -> 0 onto a non-axisymmetric straight-axis (W) field; an exact certificate over Q (Section 5).
+B_phi != 0; limits c_a -> 0 onto a non-axisymmetric straight-axis (W) field; profiles on which g' g'' has no zero.
 
 ## 1. The linear problem
 
@@ -106,6 +108,28 @@ solving (L) with its own constants; bending means A0 != 0 for at least one of th
 | positive control: slice (g,g',g'') = (1,1,0), which contains the trivial component g'' = 0 (monopole field) | `gy_slice.py ... "pt=1;1;0"` | NOT unit, positive-dimensional (as it must be) |
 | threshold | `gy_slice.py` | K = 9: positive-dimensional, y in the ideal; K = 11: 142 points over F_p-bar; K = 13: [1] |
 
+## 4a. Exact certificates over Q at the extrema
+
+At g' = 0 the polynomial E_k has parity (-1)^k in y (z-reversal), so with Y = y^2: E_odd = y Et_odd(Y), E_even(Y).
+Every E_k is affine in o = (a2, c2, P2): E_k = M_k0 + M_k1 a2 + M_k2 c2 + M_k3 P2 with M_kl polynomials in
+p = (Y, P1, mu, kappa). A common zero (p, o) puts (1, o) in the kernel of the matrix M(p), so every 4x4 minor D_S of M
+vanishes at p. Hence a polynomial identity sum_S c_S D_S^h = h^D (D_S^h the minors homogenised with h, c_S in
+Q[h, p]) excludes all common zeros (set h = 1).
+- Case A (the system {E_even, Et_odd}, k <= 9, 10 x 4 matrix in (Y, P1, mu, kappa)): identity with D = 9, 7 minors,
+  603 cofactor terms, rationals up to 1376 digits, for the minimum and for the maximum. So the E_k, k <= 9, have no
+  common zero with y != 0 (nor with Y = 0 in this divided system): y = 0 at every extremum.
+- Case B (y = 0, the even E_k, k <= 12, 7 x 4 matrix in (P1, mu, kappa)): identity with D = 18, 7 minors, 1084 terms,
+  rationals up to 4924 digits, for the minimum and for the maximum. So the E_k, k <= 13, have no common zero with
+  y = 0.
+`cert_minors.py` finds the cofactors (Macaulay matrix in degree D; pivots modulo a 62-bit prime; exact solve with
+fmpz_mat) and verifies the identity with exact fmpq_mpoly arithmetic, again after reloading the stored file.
+`check_cert_sing.py` verifies it independently in Singular over Q (its own determinants of the polynomials written
+by `sing_split.py`, its own rational arithmetic): all four identities give 0; a faulty version of the checker
+(integer division of small coefficients) gave non-zero remainders, so the check discriminates.
+A third, direct certificate for case A at the minimum: sum_i c_i E_i^h = h^8 (`cert_la.py min A 9 8`; 4315 terms).
+Files: `runs/certminors_{min,max}_A_K9_D9.pkl` (1.6 MB, in git); `runs/certminors_{min,max}_B_K13_D18.pkl` (10 MB) and
+`runs/cert_min_A_K9_D8.pkl` (20 MB) are too large for git: regenerate (1 min; 15 min).
+
 ## 4. Ideal computations (CLAIM: modulo primes)
 
 `gy_slice.py K prime timeout mode` writes the msolve input with `qslib.msolve.write_input` and runs it.
@@ -134,8 +158,9 @@ g'' = 0; this is not proved (finitely many slices).
 
 ## 5. Open
 
-1. Exact certificate over Q for the extremum ideals: Singular `std` over Q (full system and the parity-split
-   systems of `sing_split.py`) did not end locally within 10 minutes; cluster request `cluster/README.md` QCERT.
+1. Exactness over Q of the inflection-point and generic-point slices (modular only; not needed for periodic
+   profiles). The exactness of Proposition 2 rests on the polynomials E_k: derived by computer algebra and checked
+   as in Sec. 3, not by hand.
 2. Profiles with g' != 0 and g'' != 0 on the whole segment (g = B0^(-1/2)): only sampled slices.
 3. Bases with B_phi != 0 (the cos and sin sectors couple).
    The trivial component g'' = 0 (g = g1 (z - z0), B0 = 1/(g1 (z - z0))^2: the monopole field on the axis; P1 = 0,
@@ -152,3 +177,6 @@ From the repository root, each under `swarm/sw run M44` (3 GB; seconds unless no
     python ord5_num.py 1; python check_gy.py; python check_ek.py 13 11
     cd ../../..; swarm/sw run M44 swarm/M44/corner/gy_slice.py 13 65521 300 min      # and: max; 32003; 17 2147483629
     swarm/sw run M44 swarm/M44/corner/sing_slice.py 13 65521 min 300
+    swarm/sw run M44 swarm/M44/corner/cert_minors.py min A 9 16 28                   # and: max A 9 16 28 (6 s each)
+    swarm/sw run M44 swarm/M44/corner/cert_minors.py min B 13 24                     # and: max B 13 24 (65 s each)
+    swarm/sw run M44 swarm/M44/corner/check_cert_sing.py swarm/M44/corner/runs/certminors_min_A_K9_D9.pkl   # 0

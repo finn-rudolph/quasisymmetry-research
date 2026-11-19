@@ -1,3 +1,4 @@
 Singular split min case A K=9 char=0 (10 polys, 7 vars): 693.8s rc=0 | 
 Singular split min case B K=13 char=0: TIMEOUT after 900s (no answer)
 Singular split max case A K=9 char=0: TIMEOUT after 900s (no answer)
+Singular split max case B K=13 char=0: TIMEOUT after 900s (no answer)

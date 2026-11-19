@@ -1,4 +1,4 @@
-Last updated 2026-11-19 02:13 by M44 (Claude Fable 5.2)
+Last updated 2026-11-19 02:23 by M44 (Claude Fable 5.2)
 
 # M44 notes: an exact (W)-only equilibrium with nested tori, or a precise obstruction
 
@@ -7,10 +7,17 @@ every line of a surface carries the same |B| profile up to a shift). NOT the Boo
 
 ## STATUS (read first)
 
-- 00:05 started. Read rules, brief, PRIOR_ART, L2 `closed_line_near_axis.md`, M7 `NOTES.md`/`result.md`, X1/X14
-  `result.md`. Only live branch: L2's (regular axis, B0 varying, lines close after one toroidal turn).
-- Step 1 (gate): periodic uneliminated solver of M7 (copied here: `per_tower.py`, `unel.py`, `unel_solve.py`,
-  `tpsa_tower.py`; checkpoints in `runs/u_c_*.npz`) on the planar stratum, S4 against the S3 control.
+FINAL (2026-11-19 02:17): lane ended. `result.md` (results, evidence, open ends) and `theorem.md` (statements,
+derivation, checks, certificates, reproduction) are complete; nothing is running; no cluster request.
+1. Gate of the brief: M7's planar S4 "floor" is an unconverged curved valley (M = 12 and 16); not decidable by that
+   solver in float64 (section "Done", item 1, and the M = 16 lines below).
+2. New result: the symmetric corner c_a -> 0 of L2's branch (first-order (W) bending of an axisymmetric B_phi = 0
+   closed-line equilibrium) is obstructed at order r^5 for every base whose B0 has a critical point on the axis:
+   exact over Q at the extrema (certificates through 4x4 minors, checked by flint and by Singular), given the
+   computer-algebra normal form (cross-checked five ways). Everything is in `corner/`.
+3. No exact (W)-only example; the branch at finite c_a is untouched.
+If someone continues: (a) referee `theorem.md`; (b) bases with B_phi != 0; (c) profiles on which g' g'' has no zero
+(symbolic g g''/g'^2); (d) the periodic count-0 problem needs a formulation without the flat directions.
 
 ## Observation before running (by reading M7; to be tested)
 
@@ -153,9 +160,12 @@ Corner results so far (all exact, sympy; files in `corner/`):
     sum_S c_S D_S^h = h^18 (7 minors used, 1084 terms, rationals up to 4924 digits; 65 s each). Files
     `corner/runs/certminors_{min,max}_B_K13_D18.pkl`, 10 MB each: NOT in git (regenerate, 1 min).
   * Singular modStd on the homogenised case A system: three rounds of primes in 20 min, no result; stopped.
-  STILL MISSING for full exactness at the extrema: case A at a MAXIMUM (`cert_la.py max A 9 8`, 15 min; or
-  `cert_minors.py max A 9 16 28`, being tried for the minimum first, background task 02:13).
-- Cluster request written, NOT registered: `cluster/README.md` QCERT (plain std over Q). If the local modStd route
+  * (02:15-02:20) `cert_minors.py min A 9 16 28` and `max A 9 16 28`: case A through minors too: sum_S c_S D_S^h = h^9
+    (7 minors, 603 terms, 1376 digits; 6 s; files 1.6 MB, in git). All four systems (min / max x A / B) now have
+    exact certificates. `check_cert_sing.py`: independent Singular check of all four identities: 0 (after fixing
+    my checker: Singular divides small integers as ints; write number(a)/number(b)).
+  The unregistered cluster request (`cluster/README.md`) was deleted: not needed.
+ If the local modStd route
   ends for all four systems, delete the request; if it is too slow, rewrite it with `sing_hom.py` and register.
 - `theorem.md` (statement, derivation, checks, reproduction) and `result.md` are written; update their Sec. 5 / 2
   when the Q runs end.
@@ -168,4 +178,10 @@ Corner results so far (all exact, sympy; files in `corner/`):
 
 ## Dead ends
 
-(none yet)
+- Reading M7's periodic least-squares numbers as a floor (item 1 of "Done"): unconverged valley, cond 1e11.
+- Plain Singular `std` and `modStd` over Q on the 7-variable extremum systems: no answer in 10-20 min. Use the
+  linear structure in (a2, c2, P2) (4x4 minors, 3-4 variables) and a Macaulay-matrix certificate instead.
+- One Groebner run with the ratio g g''/g'^2 symbolic (9 variables, K = 10 and K = 14): no answer (stopped at
+  1.9 GB). Slices in that ratio are 25-45 s each.
+- `ord5_search.py`, `ek_search.py` (numerical multistart for common zeros): superseded by the exact slices; slow
+  (50 s resp. 4 s per start) and never needed.
