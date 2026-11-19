@@ -1,0 +1,34 @@
+host node1628 job 29630885 start 2026-11-19T05:39:09-05:00: bash qslib/cluster/gen_solve.sh -S -G g2 -m 2000 -t 10000 -o ~ -- swarm/M47/cluster/inputs/PB_hline_chartB.ms swarm/M47/cluster/inputs/PB_plane_chartB.ms
+gen_solve: host node1628 job 29630885 start 2026-11-19T05:39:09-05:00 msolve 0.11.0
+gen_solve: 2 target(s), timeout 10000s each, threads 32, mode g2, pairs 2000, elim 0
+gen_solve: Slurm time limit / left: 6:00:00 / 5:59:58
+== target swarm/M47/cluster/inputs/PB_hline_chartB.ms: sha256 3af6d41313f16a6c, 96863 bytes
+   input: 7 variables, characteristic 65521, 9 polynomials; lint OK
+   cmd: msolve -f swarm/M47/cluster/inputs/PB_hline_chartB.ms -o ~ -t 32 -g 2 -m 2000 -v 2
+   rc=0 seconds=178.8 maxrss_kb=11625996 timed_out=0 timeout=10000s omp_num_threads=32 rlimit_as=unlimited
+   answer: UNIT (1 elements, mode g2)
+   head: [1]:
+== target swarm/M47/cluster/inputs/PB_plane_chartB.ms: sha256 62121d6f5339aaad, 496453 bytes
+   input: 15 variables, characteristic 65521, 16 polynomials; lint OK
+   cmd: msolve -f swarm/M47/cluster/inputs/PB_plane_chartB.ms -o ~ -t 32 -g 2 -m 2000 -v 2
+   rc=-9 seconds=10004.1 maxrss_kb=71297200 timed_out=1 timeout=10000s omp_num_threads=32 rlimit_as=unlimited
+   answer: NO ANSWER (timeout after 10000 s (killed))
+   last messages:  15    2000    4075 6400399 x 7206567     0.02%      212 new    1790 zero      1659.76 | 27951.04      |  15     191    4711 6845917 x 7663356     0.02%        4 new     187 zero      1043.51 | 3824.94       |  16    2000    4568 10485972 x 11563624     0.01%
+gen_solve: summary
+   swarm/M47/cluster/inputs/PB_hline_chartB.ms: UNIT (1 elements, mode g2)
+   swarm/M47/cluster/inputs/PB_plane_chartB.ms: NO ANSWER (timeout after 10000 s (killed))
+gen_solve: end 2026-11-19T08:28:53-05:00 elapsed 10184s; targets without answer: 1 of 2
+rc=1 end 2026-11-19T08:28:53-05:00
+== plane log tail
+ 12    2000    4905  850086 x 1054027     0.08%      163 new    1837 zero        57.28 | 474.02       
+ 12    2000    4686  977048 x 1189262     0.08%      169 new    1831 zero        78.67 | 796.57       
+ 12     651    4709 1088289 x 1305249     0.06%       12 new     639 zero        64.69 | 363.93       
+ 13    2000    4199 1618444 x 1943945     0.06%      161 new    1839 zero       174.67 | 1811.04      
+ 13    1735    4072 2093687 x 2445431     0.04%      139 new    1596 zero       228.84 | 2477.32      
+ 14    2000    4043 3068952 x 3583791     0.03%      170 new    1830 zero       467.37 | 5677.29      
+ 14    2000    4020 3343732 x 3883337     0.03%      191 new    1809 zero       635.22 | 9099.11      
+ 14     145    4385 3490817 x 4035544     0.03%        5 new     140 zero       355.22 | 1069.64      
+ 15    2000    4291 7136736 x 7939111     0.02%      161 new    1839 zero      1341.32 | 17894.82     
+ 15    2000    4075 6400399 x 7206567     0.02%      212 new    1790 zero      1659.76 | 27951.04     
+ 15     191    4711 6845917 x 7663356     0.02%        4 new     187 zero      1043.51 | 3824.94      
+ 16    2000    4568 10485972 x 11563624     0.01%
