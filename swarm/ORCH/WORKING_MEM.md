@@ -1,4 +1,4 @@
-Last updated 2026-11-18 22:37 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-19 00:34 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -12,13 +12,15 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`. Files: `INDEX.md`. Current round: `r
    sweep with `sacct -S <time of the last JOBS.md row> -X -n -o JobID,JobName%42,State,Elapsed,End`; log outcomes.
 3. Start the watcher (`rules/CLUSTER.md`).
 
-## State (18 Nov 21:50)
+## State (19 Nov 00:34)
 
-- Round 8: M39 (qslib) done and moved to `qslib/`. Four lanes running (the cap): M40 (re-centring mechanism, Fable,
-  cores 0-3; referee Opus), M41 (exceptional-set census, Opus, 4-7; will send cluster requests), M42 (generic
-  validity over Q, Opus, 8-11), X37 (formulation benchmarks, GPT-6.2 Astra via `codex_lane.sh`, 12-15). Briefs revised
-  after Opus xhigh prior-art checks (`swarm/<ID>/PRIOR_ART.md`). Panel material: `rounds/R8/panel/`.
-- When a lane ends: referee (Opus xhigh) -> `swarm/<ID>/REVIEW.md`, STATUS / KNOWLEDGE, LANES.md, tell the user.
+- Round 8. Ended and refereed: M39 (qslib), M42 (generic validity of (AX)(i): reduction lemma, blocked at O*), X37
+  ((ii-a) chart r2 = 0 at stage 10 mod two primes; exact on h0 = 0), M40 (re-centring mechanism, Theorems 2-3 ACCEPTED;
+  (R) fails at exceptional parameters). Running (the cap): M41 (census, Opus, 4-7), M43 (generic validity of (i)
+  continued, Opus, 8-11), M44 ((W)-only example, narrowed to L2's branch, Fable, 12-15), M45 (one-torus test G7 with a
+  one-hour gate, Fable, 0-3). The user's instruction of 18 Nov: B2 when a slot frees (done, re-targeted as M45), or
+  something more valuable from new results.
+- When a lane ends: Opus xhigh referee -> `swarm/<ID>/REVIEW.md`, STATUS / KNOWLEDGE, LANES.md, tell the user.
 
 ## Running or queued cluster jobs (outcomes: `rounds/R1-R7/JOBS.md`, then `rounds/R8/JOBS.md`)
 
