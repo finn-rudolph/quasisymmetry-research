@@ -53,6 +53,9 @@ def main(argv=None):
     ap.add_argument('--threads', type=int, default=1)
     ap.add_argument('--work', default=None)
     ap.add_argument('--json', default=None)
+    ap.add_argument('--append', default=None, help='JSON file (a line_elim record with coeffs, or {"coeffs": [...]}) '
+                    'whose polynomial in t is appended as an equation (e.g. a lower-stage eliminant)')
+    ap.add_argument('--unit', type=int, default=0, help='1: no elimination, only the unit test (msolve -g 1)')
     ap.add_argument('--pre', type=int, default=0, help='1: start from a symbolic pre-elimination (census.py) on the '
                     'locus where the parameters constant on the line are fixed, the others symbolic (its guards on '
                     'the line are saturated too: the eliminant then holds off their roots)')
@@ -93,6 +96,16 @@ def main(argv=None):
     polys = [f.compose(*img, ctx=ctx2) for f in base]
     polys = [f for f in polys if not f.is_zero()]
     red, subs, _ = lin_elim(polys, names2, p, protect=(('t',) + ((target,) if target else ())))
+    appended = None
+    if a.append:
+        with open(a.append) as fh:
+            recs = [json.loads(x) for x in fh if x.strip()]
+        rr = [r for r in recs if r.get('coeffs') and r.get('p', p) == p][-1]
+        tt = ctx2.gens()[names2.index('t')]
+        appended = sum((tt ** k * (c % p) for k, c in enumerate(rr['coeffs']) if c % p), ctx2.from_dict({}))
+        red = red + [appended]
+        print('appended the polynomial of degree %d in t from %s' % (appended.degrees()[names2.index('t')], a.append),
+              flush=True)
     used = [n for n in names2 if any(f.degrees()[names2.index(n)] for f in red)]
     if 't' not in used:
         used.append('t')
@@ -109,18 +122,27 @@ def main(argv=None):
     for q in ('g0', 's0'):
         if q in line and q in params and line[q][0] != 0 and (q == 'g0' or a.part == 'i'):
             guards.append(g2['t'] * line[q][0] + line[q][1])
-    guards += pre_guards
+    for g in pre_guards:                               # skip guards already present (up to a constant factor)
+        if all((g * int(h.leading_coefficient()) - h * int(g.leading_coefficient())) != 0 for h in guards):
+            guards.append(g)
     w = qm.write_input(path, red, p, variables, target=tg, guards=guards)
-    nelim = len(w.variables) - 1
-    r = qm.run_msolve(path, timeout=a.timeout, mode='g2', threads=a.threads, elim=nelim)
+    nelim = 0 if a.unit else len(w.variables) - 1
+    r = qm.run_msolve(path, timeout=a.timeout, mode='g1' if a.unit else 'g2', threads=a.threads, elim=nelim)
     ans = r.answer
     rec = dict(part=a.part, p=p, L=a.L, line=a.line, target=target, guards=[str(g) for g in guards],
+               appended=a.append, unit_mode=bool(a.unit),
                nvars=len(w.variables), npolys=len(red),
                seconds=round(r.seconds, 1), rss_mb=(r.max_rss_kb or 0) // 1024)
     if not ans.ok:
         rec['status'] = 'NOANS: ' + ans.reason[:100]
     elif ans.is_unit:
         rec['status'] = 'unit'
+    elif a.unit:
+        rec['status'] = 'NOT unit'
+        try:
+            rec['vdim'] = ans.vdim()
+        except Exception as e:                          # noqa: BLE001
+            rec['vdim'] = 'err %s' % str(e)[:40]
     else:
         el = ans.elimination_ideal()
         rec['status'] = 'eliminant'
@@ -136,6 +158,7 @@ def main(argv=None):
         for q in polys_t[1:]:
             E = E.gcd(q)
         rec['degree'] = E.degree()
+        rec['coeffs'] = [int(c) for c in E.coeffs()]
         fac = E.factor()[1]
         rec['factor_degrees'] = sorted([(q.degree(), e) for q, e in fac])
         rec['roots'] = sorted(int(-q[0] * pow(int(q[1]), -1, p) % p) for q, e in fac if q.degree() == 1)

@@ -1,4 +1,4 @@
-Last updated 2026-11-18 22:33 by M41 (Claude Opus 5.5)
+Last updated 2026-11-18 22:41 by M41 (Claude Opus 5.5)
 
 # M41 notes: exceptional set of (AX)(i), (ii-a) by census over F_p
 
@@ -62,3 +62,9 @@ CEN2 partly; local (ii-a) census p = 37 running; stage-9 census of (ii-a) on h0 
   --pre 1`), then stage 10 with that eliminant appended as an equation = E_10 on h0 = 0 over F_p-bar.
 - M40 runs a census of its condition (R) on the (ii-a) plane over F_53^2 and on the (i) plane h = 1 over F_53^2
   (`swarm/M40/runs/census_plane*`): an independent method; compare with my stage-10 censuses at 53.
+- 22:35 s-line of (i) in M31 variables via the symbolic core ((3, 5, s0 = t), p = 53): msolve -e SIGSEGV at 2.85 GB
+  after 468 s (as the prior art said for M27/M31 variables). DEAD locally; M25's par_pt.py is the light s-line form.
+- 22:36 `line_elim.py --pre 1` now pre-eliminates on the line's fixed locus (sub-core), `--append JSON` appends a
+  polynomial in t (a lower-stage eliminant), `--unit 1` runs only the unit test. `axis_line_test.py`: the same test
+  with qslib.engines.axis (second engine). Running: stage-9 eliminant of (ii-a) on h0 = 0 (g0 = t) at p = 101.
+- CEN2 fully submitted (ORCH 22:27): 29601884-89, 29602610-22, sentinel 29602623, outputs .../out/M41/cen2/.
