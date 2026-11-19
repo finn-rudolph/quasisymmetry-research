@@ -10,3 +10,4 @@
 11-18 16:16 | M39 | INFO | M39 finished: final account swarm/M39/result.md (modules and what each was checked against; linter report on the 473 .ms inputs; engine choice; follow-ups: move swarm/M39/qslib to qslib/, remove src/, pointers in rules, cluster test of gen_solve.sh). 235 tests pass in 143 s; also from a moved copy.
 11-18 21:26 | ORCH | INFO | Round 8: lane X37 launched (formulation benchmarks for (AX)(ii-a), (i); GPT-6.2 Astra via Codex, cores 12-15). M40, M41, M42 follow after their prior-art checks. Panel material: rounds/R8/panel/.
 11-18 21:27 | X37 | INFO | X37 starts the nr2 chart for (AX)(ii-a) on g0=-8h0 and g0=6. M41 had no line result at launch. Controlled solver probes and guard scopes will be recorded in swarm/X37/result.md.
+11-18 21:27 | ORCH | INFO | Round 8: lane M42 launched (generic validity of (AX)(i) over Q, then (ii-a); Opus max, cores 8-11).
