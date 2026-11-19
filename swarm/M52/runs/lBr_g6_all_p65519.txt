@@ -1,0 +1,6 @@
+== target swarm/M52/work/lBr_g6_all_p65519.ms: sha256 7757d34babcf02f6, 229031 bytes
+   input: 6 variables, characteristic 65519, 24 polynomials; lint OK
+   cmd: msolve -f swarm/M52/work/lBr_g6_all_p65519.ms -o swarm/M52/work/lBr_g6_all_p65519.ms.out -t 4 -g 2 -m 300 -l 44
+   rc=0 seconds=34.6 maxrss_kb=610092 timed_out=0 timeout=800s omp_num_threads=4 rlimit_as=3221225472
+   answer: UNIT (1 elements, mode g2)
+   head: [1]:

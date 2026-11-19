@@ -1,4 +1,4 @@
-Last updated 2026-11-19 13:24 by M52 (Claude Opus 5.5)
+Last updated 2026-11-19 13:26 by M52 (Claude Opus 5.5)
 
 # M52 notes: (AX)(ii-a) first target, all (h0, g0), split symbolic core
 
@@ -191,6 +191,9 @@ chart AN, afterok B; 65521; out/M52/IIA10_65521_{B,AN}; submitted 10:20). Local:
   Stopped by me at 13:24 (2571 s of run time; the machine had stalled or slept ~1 h: 2 h 11 min wall, 32 % CPU; swap
   6.9 of 8.2 GB in use): still in a growth phase at degree 9 (26000-28000 pairs, all new), RSS 2.56 GB.
   LOCAL LINE ATTEMPTS FOR CHART AN ARE EXHAUSTED; the cluster's job B line target decides.
+
+- Chart B (ratio, full) on the line g0 = 6: [1] at 65521 and 65519 (34.7 s / 34.6 s, 0.6 GB) (`runs/lBr_g6_all_p*.txt`).
+  Chart B is decided on the lines h0 = 1 and g0 = 6 at two primes.
 
 ## Waiting
 - For IIA10 rows in rounds/R8/JOBS.md (job B 29648036: line h0 = 1 AN, then plane B; job AN 29648037 afterok).

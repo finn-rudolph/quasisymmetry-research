@@ -1,4 +1,4 @@
-Last updated 2026-11-19 11:45 by M52 (Claude Opus 5.5)
+Last updated 2026-11-19 13:26 by M52 (Claude Opus 5.5)
 
 # M52 result: (AX)(ii-a) first target for all (h0, g0), split symbolic core (DRAFT, in progress)
 
@@ -72,6 +72,7 @@ All mod 65521, msolve 0.11 `-g 2 -l 44` (a `[1]` is sound at p > 2^15; a non-uni
 | AN ratio, h0 = 1, + N17 = 0 (with or without c17's a6v-free part) | -t 4 -m 300 | `[1]` in 14 s each |
 | B ratio, plane, 10 rows (V9 rows + c6, c15, c18) | -t 4 -m 300 | SIGSEGV at 1313 s, RSS 2.45 GB, F4 degree 16, 13200 pairs, mostly zero reductions |
 | B ratio, h0 = 1, all 23 rows | -t 1 | `[1]` at 65521 (16.8 s) and 65519 (17.4 s); Singular std (input written outside qslib) unit in 140 s |
+| B ratio, g0 = 6, all 23 rows | -t 4 -m 300 | `[1]` at 65521 and 65519 (35 s each, 0.6 GB) |
 | B ratio, g0 = 6, stage-9 rows only | -t 4 -m 300 | non-unit (737 elements) in 60 s: the planted set of section 4 |
 
 Reading: (a) row subsets chosen at points are a trap on lines (dimension count, section 2); (b) the full chart is
