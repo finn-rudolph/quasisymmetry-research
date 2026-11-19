@@ -1,4 +1,4 @@
-# Last updated 2026-11-18 21:43 by X37
+# Last updated 2026-11-18 22:02 by X37
 """Construct matched controls from an existing strictly parsed input."""
 import argparse
 import json
@@ -10,7 +10,7 @@ from qslib.msolve import parse_input, write_input
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("input", type=Path)
 parser.add_argument("output", type=Path)
-parser.add_argument("kind", choices=["append","ni2","drop","sat","fullsat","joinrab","match"])
+parser.add_argument("kind", choices=["append","r2only","ni2","drop","sat","fullsat","joinrab","match"])
 args = parser.parse_args()
 source = parse_input(args.input.read_text())
 assert source.report.ok, source.report.summary()
@@ -37,11 +37,13 @@ elif args.kind in ("fullsat", "joinrab"):
     product = guard_eq.derivative(ig)*target_eq.derivative(it)
     tail = product if args.kind == "fullsat" else product*gens["tt"]-1
     info = write_input(args.output, rows[:-2]+[tail], p, source.variables)
-elif args.kind in ("append", "ni2"):
+elif args.kind in ("append", "r2only", "ni2"):
     assert args.input.name.startswith("diag_m27") and args.input.stem.endswith("_base")
     if args.kind == "append":
         assert p in (65521, 32009)  # previous two radical targets on this line, JOBS.md
         rows += [gens["nr2"], gens["nr3"]]
+    if args.kind == "r2only":
+        rows.append(gens["nr2"])
     info = write_input(args.output, rows, p, source.variables, target=gens["ni2"], target_name="tt", aux_last=True)
 else:
     assert args.input.name.startswith("g6_") and "tt" in gens

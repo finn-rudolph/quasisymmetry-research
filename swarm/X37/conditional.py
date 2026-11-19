@@ -1,4 +1,4 @@
-# Last updated 2026-11-18 21:47 by X37
+# Last updated 2026-11-18 22:02 by X37
 """Exact second-chart generator on g=-8h, r2=0 and, optionally, r3=0."""
 import argparse
 import math
@@ -10,12 +10,12 @@ from qexp import QEng, load
 
 
 def system_on_diagonal(nr3_zero=True, level=10):
-    src = HERE.parent / "M31" / "runs" / "iia_L10.json"
+    src = HERE.parent / "M31" / "runs" / f"iia_L{level}.json"
     if not src.exists():
-        src = RUNS / "iia_L10.raw.json"
+        src = RUNS / f"iia_L{level}.raw.json"
         if not src.exists():
-            engine = QEng(10,"sym","sym","0",verbose=False)
-            for st in range(5,11):
+            engine = QEng(level,"sym","sym","0",verbose=False)
+            for st in range(5,level+1):
                 engine.solve_stage(st)
             engine.dump(src)
     ctx, names, orig, _ = load(src)

@@ -1,4 +1,4 @@
-# Last updated 2026-11-18 21:40 by X37
+# Last updated 2026-11-18 22:01 by X37
 """Extract F4 steps from msolve -v 2 traces, including an unfinished last step."""
 import re
 
@@ -20,8 +20,13 @@ def steps(log):
 
 def last_degree(log):
     # msolve flushes the selected degree and pair counts before it finishes building a matrix.
-    selected = re.findall(r"^\s*(\d+)[ \t]+\d+[ \t]+\d+(?:[ \t]|$)", log, re.MULTILINE)
+    selected = re.findall(r"^\s*(\d+)[ \t]+(?:\d+[ \t]+\d+(?:[ \t]|$)|compute kernel)", log, re.MULTILINE)
     return int(selected[-1]) if selected else None
+
+
+def kernels(log):
+    return [list(map(int,row)) for row in
+            re.findall(r"^\s*(\d+)\s+compute kernel\s+(\d+)\s*x\s*(\d+)",log,re.MULTILINE)]
 
 
 if __name__ == "__main__":

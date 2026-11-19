@@ -1,4 +1,4 @@
-# Last updated 2026-11-18 21:57 by X37
+# Last updated 2026-11-18 22:01 by X37
 """Build or verify a rational Nullstellensatz certificate on the diagonal second chart."""
 import argparse
 import contextlib
@@ -14,19 +14,27 @@ from pathlib import Path
 
 from flint import fmpq, fmpq_mpoly_ctx, Ordering
 from conditional import system_on_diagonal, RUNS
+from parity import simplify
 sys.set_int_max_str_digits(0)  # exact, locally generated rational coefficients
 
 
-def generators(level, free_nr3):
+def generators(level, free_nr3, parity=False, h_only=False):
     with contextlib.redirect_stdout(io.StringIO()):
         used, rows = system_on_diagonal(not free_nr3,level)
+    if parity:
+        used, rows, scaling = simplify(used,rows)
+        print("Parity sign, B-power and N-power",scaling,"row terms/degrees",
+              [(len(f),int(f.total_degree())) for _,_,f in rows],flush=True)
     ctx = fmpq_mpoly_ctx.get(used+["tt"],Ordering.degrevlex)
     out = {}
     for st,label,f in rows:
         den = math.lcm(*(int(c.q) for c in f.coeffs()))
         out[label] = (f*den).project_to_context(ctx)
     gen = dict(zip(ctx.names(),ctx.gens()))
-    out["guard"] = gen["h0"]*gen["s1v"]*gen["tt"]-1
+    guard = gen["H" if parity else "h0"]
+    if not h_only:
+        guard *= gen["B" if parity else "s1v"]
+    out["guard"] = guard*gen["tt"]-1
     return ctx,out
 
 
@@ -41,10 +49,40 @@ def check(ctx, rows, certificate):
           "nonzero multipliers,", sum(map(len,certificate["multipliers"].values())), "terms.", flush=True)
 
 
+def pack(certificate):
+    """Store one denominator for all terms; hexadecimal integers avoid a decimal conversion on replay."""
+    all_terms = {}
+    den = 1
+    for lab, terms in certificate["multipliers"].items():
+        parsed = []
+        for mon, c in terms:
+            n, sep, d = c.partition("/")
+            d = int(d) if sep else 1
+            den = math.lcm(den,d)
+            parsed.append((mon,int(n),d))
+        all_terms[lab] = parsed
+    c = dict(certificate)
+    c["den_hex"] = format(den,"x")
+    c["multipliers"] = {lab:[[mon,format(n*(den//d),"x")] for mon,n,d in terms]
+                        for lab,terms in all_terms.items()}
+    return lzma.compress(json.dumps(c,separators=(",",":")).encode())
+
+
+def unpack(data):
+    c = json.loads(lzma.decompress(data))
+    if "den_hex" in c:
+        den = int(c.pop("den_hex"),16)
+        c["multipliers"] = {lab:[[mon,f"{int(n,16)}/{den}"] for mon,n in terms]
+                            for lab,terms in c["multipliers"].items()}
+    return c
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--level", type=int, choices=[8,9,10], default=10)
     ap.add_argument("--free-nr3", action="store_true")
+    ap.add_argument("--parity", action="store_true")
+    ap.add_argument("--h-only", action="store_true")
     ap.add_argument("--name", required=True)
     ap.add_argument("--verify", action="store_true")
     ap.add_argument("--seconds", type=int, default=100)
@@ -52,11 +90,11 @@ if __name__ == "__main__":
     a = ap.parse_args()
     store = RUNS/(a.name+".certificate.json.xz")
     if a.verify:
-        c = json.loads(lzma.decompress(store.read_bytes()))
-        ctx, rows = generators(c["level"], c["free_nr3"])
+        c = unpack(store.read_bytes())
+        ctx, rows = generators(c["level"], c["free_nr3"],c["parity"],c["h_only"])
         check(ctx,rows,c)
         raise SystemExit
-    ctx, rows = generators(a.level,a.free_nr3)
+    ctx, rows = generators(a.level,a.free_nr3,a.parity,a.h_only)
     labels = sorted((lab for lab,f in rows.items() if lab!="guard" and
                      all(not f.degrees()[ctx.names().index(v)] for v in a.omit_vars)),
                     key=lambda lab:(rows[lab].total_degree(), len(rows[lab]),lab)) + ["guard"]
@@ -93,9 +131,9 @@ print("X37_END");quit;
     for line in lines[lines.index("X37_START")+1:lines.index("X37_END")]:
         k,c,exps = line.split("|")
         terms.setdefault(labels[int(k)-1],[]).append([list(map(int,exps.split(","))),c])
-    cert = dict(level=a.level,free_nr3=a.free_nr3,variables=ctx.names(),multipliers=terms)
+    cert = dict(level=a.level,free_nr3=a.free_nr3,parity=a.parity,h_only=a.h_only,variables=ctx.names(),multipliers=terms)
     check(ctx,rows,cert)
-    encoded = lzma.compress(json.dumps(cert,separators=(",",":")).encode())
+    encoded = pack(cert)
     if len(encoded)>1900000:
         raise ValueError("certificate too large to archive")
     store.write_bytes(encoded)

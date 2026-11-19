@@ -1,4 +1,4 @@
-Last updated 2026-11-18 21:58 by X37
+Last updated 2026-11-18 22:05 by X37
 
 # X37 work log
 
@@ -14,3 +14,5 @@ Active. Stage-10 (AX)(ii-a), s0 = 0, k0 = 1, nr2 != 0. M41 had no bulletin entry
 - Guarding the two reported stage-9 degree-drop points h = 2, 6 of the g = 6 line also left stage 10 undecided at 180 s, degree 10, with higher peak memory (1,741 MiB). On g = -8h the same factors are nonzero constants times h wherever g != 0, so the additional guard has no new locus. Large-prime tests are running.
 - F4SAT tool finding. At BOTH supported primes 1073741827 and 2147483629, msolve 0.11.0 (-S, -g 2, -l 2, 4 threads) returns the unsaturated basis (xy) for the input (xy; last polynomial x), rc 0. The saturation is (y) by cancellation. Three other elementary examples also gave the unsaturated basis. The known (1,6) chart did return [1] by both methods at 1073741827. On the full g=6 chart -S crashed (SIGSEGV at a degree-17 kernel) in 4.74 s versus the matched Rabinowitsch timeout. See check_sat.py, runs/toy_saturation.txt. An unchecked non-unit -S basis should not be used to infer existence.
 - Conditional rational calculation started on the known diagonal append branch. With r2=0 and y2!=0 use b1=y2 as the nonzero scale, T[j,1,0] for a2..a5, then unit pivots in h. With r3=0 this leaves 16 polynomials in 3 variables; with r3 free it leaves 16 in 4. conditional.py and runs/cond{2,3}_gen.txt. Test short exact certificates here while finishing the first-target controls.
+- Inverting h as well as nr2 on g=6 reduces the solver to eight variables. At 180 s this form and its normal-coordinate rescaling (all nonsymmetric coefficients divided by nr2) reached degree 12 at 678 and 638 MiB respectively. M27 reached degree 13 at 1,210 MiB. A control retaining exactly M27's guard polynomials and two inverse variables is running.
+- The diagonal second chart with nr3 also zero gave an exact rational identity already checked by FLINT (13 nonzero multipliers, 667 terms from Singular); the first serialization exceeded 1.9 MB. Parity reduction, stage-pure level 9, and the stronger case with nr3 free are next. No assertion that nr2 or nr3 vanishes over Q.
