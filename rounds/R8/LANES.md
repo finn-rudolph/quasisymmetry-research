@@ -1,4 +1,4 @@
-Last updated 2026-11-19 02:24 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-19 02:49 by the orchestrator (Claude Opus 5.5)
 
 # Round 8: lanes
 
@@ -23,3 +23,4 @@ Status: started 18 Nov 14:31 with M39 (the user's choice). Running: M41, M44, M4
 | M43 | generic validity of (AX)(i): exact slice at p0 first, stage 9 without infinity over p0, then O* by an expansion moving with O*(p) (`swarm/M43/MISSION.md`, revised after `PRIOR_ART.md`) | Opus max, cores 8-11 | 19 Nov 00:17 | ended ~01:28: exact certificate at p0 (no stage-10 solution, two checkers); Lemma 2 reduces to stage 9 (b9) + pivots (c, CORE10 pending); (b9) not proved, pieces at infinity listed; the h0 = s0 escape goes to z5, not O* (`result.md`); refereed: Prop 1 (exact slice) ACCEPTED, Lemma 2 ACCEPTED as a conditional, rest CLAIM / numerical (`REVIEW.md`) |
 | M45 | B2 re-targeted by its prior-art check (circle action not new): M28's G7 one-torus test with a one-hour gate (linearised one-torus system at a Solov'ev torus, modes |k| = 2, 3) (`swarm/M45/MISSION.md`) | Fable max, cores 0-3 | 19 Nov 00:30 | ended ~01:55: generic tori rigid at first order (k = 2, 3 at Solov'ev c = 2); exceptional up-down-symmetric tori in codimension one with a non-Killing kernel that does not extend to the second neighbourhood (Conjecture R2) (`result.md`); refereed: Lemmas 1-4 ACCEPTED, rest numerical; the conclusion about stellarator-symmetric fields overstated; no follow-up lane (`REVIEW.md`) |
 | M46 | generic validity of (AX)(i): the condition at infinity (b10) over p0, time-boxed with two gates (persistence of the B-face components; positive control at z5 must give h0 - s0); follows M43's referee and CORE10 (`swarm/M46/MISSION.md`, revised after `PRIOR_ART.md`); referee: Opus | Fable max, cores 8-11 | 19 Nov 02:23 | running |
+| M47 | (AX_p): (ii-b) and the chart-B target of (ii-a) for all four parameters at stage 10; (i), chart A on lines and slices (contains vacuum (AX)) (`swarm/M47/MISSION.md`, re-scoped after `PRIOR_ART.md`); cluster test T1 first; referee: Opus | Opus max, cores 0-3 | 19 Nov 02:49 | running |
