@@ -10,3 +10,4 @@ ROW s=9 hits [(27, 1)] noans []
 ROW s=12 hits [(89, 1)] noans []
 ROW s=15 hits [(90, 1)] noans []
 ROW s=16 hits [(50, 1)] noans []
+PLANE {"core": "core10_sym_p101", "p": 101, "rows": 49, "hits": 0, "seconds": 1578.0}

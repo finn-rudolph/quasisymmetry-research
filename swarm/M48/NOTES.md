@@ -1,4 +1,4 @@
-Last updated 2026-11-19 05:34 by M48 (Claude Opus 5.5, continuing after the Fable agent hit a usage limit)
+Last updated 2026-11-19 05:40 by M48 (Claude Opus 5.5, continuing after the Fable agent hit a usage limit)
 
 # M48 NOTES: (AX0)(i) at stage 10 for all (h, s, g_1)
 
@@ -126,10 +126,17 @@ submitted 05:07 (65521, jobs 29629335 B, 29629338 AN). Census fallback running.
 - 05:30 model A at (h, s) = (0, 1) mod 65521 built (16 variables, 23 equations; input
   `runs/adA_h0s1_p65521_L10_base.ms`); the first solve's output line was lost (my pipe kept the wrong line); re-solving.
 
+- 05:37 **line s = 1 at the second prime 65519: chart AN `[1]`** (1288 s under load, 1984 MB; chart B `[1]` 14 s):
+  the line s = 1 is decided at TWO primes (65521, 65519) (CLAIM).
+- 05:40 K40 for h = 0: model A (independent engine) at (h, s) = (0, 1) mod 65521, stage 10: msolve unit (499 s) AND
+  Singular unit (10 s) (`runs/adA_L10_h0_build.txt`). Singular on the whole h = 0 core (s, g1 symbolic, model J): no
+  answer in 1200 s (`runs/h0_10_sing.txt`).
+- 05:38 census p = 101 stage 10: half plane complete, 50 rows x 100 h = 5000 points (all of (F_101^*)^2 by the
+  symmetry): all unit, no hit, no missing answer (`runs/plane_core10_sym_p101.txt`).
+
 ## Running
-- `line.sh sym 1 65519` (chart B `[1]` 14 s; chart AN running) then `line.sh sym 2 65519`.
-- Singular std on the whole h = 0 statement (s, g1 symbolic; text written by chart.py from flint) -> `runs/h0_10_sing.txt`.
-- model A (0, 1) mod 65521: msolve + Singular -> `runs/adA_L10_h0_build.txt`.
+- `line.sh sym 2 65519` (core, chart B, chart AN).
+- symbolic core mod 65519 (`core10_sym_p65519`) for chartB_sub at the second prime.
 - `census10.sh "101 103 107 109 113" 10 2`: stage-10 half planes -> `runs/plane_core10_sym_p*.txt` (p = 101: 27 of 50 rows,
   2700 points, all unit at 05:24).
 - cluster C10SYM at 65521: jobs 29629335 (B), 29629338 (AN), 32 cores, 380 GB, 24 h.

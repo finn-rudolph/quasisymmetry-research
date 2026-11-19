@@ -1,0 +1,1 @@
+PLANE {"core": "core10_sym_p101", "p": 101, "rows": 49, "hits": 0, "seconds": 1578.0}
