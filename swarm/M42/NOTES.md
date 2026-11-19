@@ -50,3 +50,15 @@ K = Q(h0, g0, s0), has <= 536 points" + exact slice at p0 = (1, -2, 3/2) in the 
   p0 have common zeros (min dim 2 at B and neighbours), and at B the torus part is 2-dim: the stage-10 B-faces also
   vanish on a curve of the B-face. (M31 saw the same for {1..4}^5 in variables a2,nr2,ni2,nr3,ni3.)
 - running: `sub10.py` (MV of all 8568 5-subsets of the 18 stage-10 polys at p0 vs vdim).
+- 22:25 `bcurve10.py`: the B-top forms of ALL 18 stage-10 polys at p0 vanish on EXACTLY the same 6 components as the
+  5 stage-9 B-faces (stage 10 adds nothing at infinity in the B-limit). `rounds10.py` (= rounds_p0 on the 18 polys):
+  round 1 (72 syz, 64 new) leaves O* and the point C1 n C5; round 2 leaves O* only; O* also survives round 2.
+  Same at (3,5,7). => first-order residual (cleanness) arguments fail at O* for stage 9 AND stage 10.
+- 22:30 `comps_sym.py` (EXACT, symbolic p, flint gcd): all 5 B-faces vanish identically on
+  C1 = {nr2 = nr3 = 0, s1 = -ni2}; restricted to {nr3 = 0, s1 = -ni2} their gcd is
+  h0 * nr2 * (4 g0 s0 s2 + 96 nr2^2 ni2 - 3 g0 ni2^2)  => C5 exact; O* = C5 n {s2 = 0}:
+  O* = {s1 = -ni2, nr3 = 0, s2 = 0, nr2^2 = g0 ni2 / 32} (one B-orbit; at p0 nr2^2 = -ni2/16, matches mod p).
+  C1 n C5 = {nr2 = nr3 = 0, s1 = -ni2, s2 = 3 ni2^2/(4 s0)}.
+- STATUS of (A): a properness certificate must resolve the structural point O* at infinity, where residuals vanish to
+  high order (stage 9: 5 rounds; stage 10: > 2 rounds). Not achieved. Next: exact slice at p0 (RUR, deliverable (a)),
+  write-up of the reduction and of the structure at infinity.
