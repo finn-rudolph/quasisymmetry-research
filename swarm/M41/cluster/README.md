@@ -112,3 +112,19 @@ roots (the census mod 101 suggests a few dozen exceptional g0 over the closure);
 Meaning: unit at both primes = E_10(ii-a) does not meet h0 = 0 (CLAIM mod two primes; second engine in step 3).
 NOT unit: the remaining g0 (factor of the eliminant) are exceptional at stage 10 too: I locate them and test stage 11.
 "RUR: t does not separate": please send the record; I switch to msolve -e (needs more memory: 128G).
+
+## CEN4: in-system positive control: (ii-a) at STAGE 9 on h0 = 0 at the 16 primes 211-283 (same primes as CEN2)
+
+On h0 = 0 the stage-9 exceptional set of (ii-a) is finite and non-empty (mod 101: g0 = +-25, +-30), a K7-type set of
+(ii-a) itself. A stage-9 census of the line at the CEN2 primes measures how often the census sees it (the analogue of
+the (ii-b) control, but in the system under test); CEN2 (stage 10, same line, same primes) then shows whether any of
+these points survives at stage 10. Same driver with the stage set by CEN_L=9:
+
+    OUT=~/orcd/scratch/orch/out/M41/cen4; S="sbatch -p mit_preemptable -c 1 --mem=3G -o $OUT/log/%x.out"; mkdir -p $OUT/log
+    for G in "211 223 227 229" "233 239 241 251" "257 263 269 271" "277 281 283"; do
+      $S -t 12:00:00 -J M41_h0L9 --export=ALL,CEN_L=9 swarm/ORCH/cluster/shell_job.sbatch M41 "bash swarm/M41/cluster/census_batch.sh iia $OUT hline:0 h0 $G"
+    done
+
+Resources: 4 one-core jobs, 3G, about 6-8 h each (25 s per point locally at stage 9 on h0 = 0), 27 core-hours in all.
+Summary: `python swarm/M41/summarize.py $OUT/iia_h0_p*_L9.*.txt` (N = P - 1 per prime). Expected: a few hits at about
+half of the primes (pairs +-g0), each with one jet (vdim 1), and none of them a hit in CEN2 (stage 10).
