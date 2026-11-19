@@ -1,8 +1,9 @@
-Last updated 2026-11-19 10:23 by M52 (Claude Opus 5.5)
+Last updated 2026-11-19 10:36 by M52 (Claude Opus 5.5)
 
 # M52 notes: (AX)(ii-a) first target, all (h0, g0), split symbolic core
 
-Status: setting up; line runs of chart AN (subset) starting.
+Status: waiting for cluster IIA10 (job B 29648036: line h0 = 1 chart AN, then plane chart B; job AN 29648037: plane
+chart AN, afterok B; 65521; out/M52/IIA10_65521_{B,AN}; submitted 10:20). Local: control and engine checks done.
 
 ## Pipeline (files)
 - `core.py` (= prior-art `core_iia_allow.py`, output to `work/`): stage-10 core over Q, restricted pivot order,
@@ -156,6 +157,18 @@ Status: setting up; line runs of chart AN (subset) starting.
 - Chart B (ratio, full) on the line h0 = 1: [1] at 65521 (16.8 s) and 65519 (17.4 s), 1 thread (`runs/lBr_h1_all_p*.txt`);
   Singular std on the same chart, input written from the flint polynomials (chart.py --singular, not via qslib):
   unit in 140 s at 65521 (`runs/lBr_h1_singular.txt`). Chart B of h0 = 1 decided at two primes, two solvers.
+
+- Engine check with s1 in the linear form (w = 3a2 + 5a3 + 7nr2 + 11nr3 + 13 s1; pcross: s1 = num/pivot, eliminated)
+  at (3,5): identical minimal polynomials (degree 338): pcross's s1 = qexp's s1v (`engine.py --s1coef 13`).
+- `engine_line.py`: chart B on a line built from pcross (its own exporter/elimination; L translated by s1 -> num/piv),
+  to run after the gate retry.
+- 10:17 gate retry (-m 150): stopped by me at 12.6 min (degree 12, 5441 pairs; 2.2x slower than -m 300); the cluster's
+  job B runs the same line target.
+- 10:30 pcross chart B on the line h0 = 1 (`engine_line.py`): its own stage-10 system (28 raw -> 13 conditions + L,
+  9 unknowns g0, a2..a6, nr2, nr3, ni2, degree <= 22; built in 155 s): NO ANSWER, SIGSEGV at 144 s, 2.26 GB
+  (`runs/engine_line_h1_p65521.txt`). The independent engine without the nr2-chart reductions is too large for a
+  local line.
+- 10:38 pcross pointwise on the planted set at p = 113, g0 = 6 (`engine_ctrl.py`): running.
 
 ## Next
 - chart AN on g0 = 6 with the subset, -l 44 -m 300, 4 threads, 25 min; then h0 = 1; chart B subsets; plane.

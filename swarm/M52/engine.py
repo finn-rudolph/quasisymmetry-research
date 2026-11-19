@@ -1,7 +1,7 @@
 """M52: second-engine checks at points (K40, K57): M35's pcross via qslib.engines.axis (independent exporter and
 elimination) against this lane's core (M31's qexp + core.py), at points (h0, g0) mod p.
 
-Last updated 2026-11-19 09:24 by M52 (Claude Opus 5.5)
+Last updated 2026-11-19 10:24 by M52 (Claude Opus 5.5)
 usage: swarm/sw run M52 swarm/M52/engine.py --pts "3,5;1234,40000" [--p 65521]
 Per point:
   stage 9 : the minimal polynomial of w = 3 a2 + 5 a3 + 7 nr2 + 11 nr3 on the stage-9 variety with nr2 h0 g0 (8h0 + g0)
@@ -22,6 +22,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument('--pts', required=True)
 ap.add_argument('--p', type=int, default=65521)
 ap.add_argument('--skip10', type=int, default=0)
+ap.add_argument('--s1coef', type=int, default=0)   # add s1coef * s1 to the linear form (pcross: s1 = num/pivot, eliminated)
 A = ap.parse_args()
 p = A.p
 WORK = os.path.join(ROOT, 'swarm', 'M52', 'work')
@@ -77,14 +78,32 @@ for pt in A.pts.split(';'):
     guard = (h * g * (8 * h + g)) % p
     F.append(gens[-1] * gens[cnames.index('nr2')] * guard - 1)
     ren = {'a2': 'a2v', 'a3': 'a3v', 'nr2': 'nr2', 'nr3': 'nr3'}
-    c1, info1 = minpoly([f for f in F if not f.is_zero()], cnames + ['zt'], ctx, {ren[k]: v for k, v in W.items()}, 'core')
+    wc = {ren[k]: v for k, v in W.items()}
+    if A.s1coef:
+        wc['s1v'] = A.s1coef
+    c1, info1 = minpoly([f for f in F if not f.is_zero()], cnames + ['zt'], ctx, wc, 'core')
     # independent engine, stage 9
     S9 = axis.axis_system(L=9, par=dict(h0=h, g0=g), p=p, vac=True, mode='iia')
     n9 = list(S9.names) + ['zt']
     ctx9 = nmod_mpoly_ctx.get(n9, p, Ordering.degrevlex)
     emb9 = lambda f: ctx9.from_dict({tuple(m) + (0,): int(c) for m, c in f.to_dict().items()})
     G = [emb9(f) for f in S9.polys] + [ctx9.gens()[-1] * ctx9.gens()[n9.index('nr2')] * guard - 1]
-    c2, info2 = minpoly(G, n9, ctx9, W, 'axis')
+    if A.s1coef:
+        rec = [e for e in S9.eliminated if e[0] == 's1']
+        assert rec, 's1 not eliminated by pcross'
+        _, num, piv = rec[0]
+        pv = int(piv.leading_coefficient()) if hasattr(piv, 'leading_coefficient') else int(piv)
+        assert piv.is_constant() if hasattr(piv, 'is_constant') else True
+        # s1 = num / piv: add s1 as a variable defined by piv*s1 - num = 0 (num over the engine's names)
+        n9 = n9 + ['s1x']
+        ctx9b = nmod_mpoly_ctx.get(n9, p, Ordering.degrevlex)
+        embb = lambda f: ctx9b.from_dict({tuple(m) + (0,): int(c) for m, c in f.to_dict().items()})
+        G = [embb(f) for f in G] + [pv * ctx9b.gens()[-1] - ctx9b.from_dict({tuple(m) + (0, 0): int(c) for m, c in num.to_dict().items()})]
+        ctx9 = ctx9b
+        W2 = dict(W); W2['s1x'] = A.s1coef
+    else:
+        W2 = W
+    c2, info2 = minpoly(G, n9, ctx9, W2, 'axis')
     out['stage9'] = dict(core_deg=len(c1) - 1 if c1 else None, axis_deg=len(c2) - 1 if c2 else None,
                          equal=(c1 == c2) if (c1 and c2) else None, linform_core=info1, linform_axis=info2)
     if not A.skip10:

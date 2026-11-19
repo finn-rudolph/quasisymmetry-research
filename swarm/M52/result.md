@@ -1,4 +1,4 @@
-Last updated 2026-11-19 10:06 by M52 (Claude Opus 5.5)
+Last updated 2026-11-19 10:32 by M52 (Claude Opus 5.5)
 
 # M52 result: (AX)(ii-a) first target for all (h0, g0), split symbolic core (DRAFT, in progress)
 
@@ -57,9 +57,17 @@ All mod 65521, msolve 0.11 `-g 2 -l 44` (a `[1]` is sound at p > 2^15; a non-uni
 | AN, h0 = 1, 6 rows (point-minimal) | -t 4 -m 300 | SIGSEGV at 905 s, RSS 2.4 GB, F4 degree 15 |
 | AN ratio, h0 = 1, all 23 rows | -t 2 -m 100 | stopped at 8.5 min: degree 11, 12000 pairs, 2-9 new per round |
 | AN ratio, h0 = 1, 8 rows (plane 2-robust) | -t 3 -m 300 | stopped at 699 s: degree 11, 36000 pairs, all new, 1.7 GB |
+| AN ratio, h0 = 1, all 23 rows | -t 4 -m 300 | SIGSEGV at 747 s at the cap (RSS 2.5 GB): F4 degree 14 with 476 pairs left after ~14500 drained (mostly zero reductions): close to the end |
+| AN ratio, h0 = 1, all 23 rows | -t 4 -m 150 | stopped at 12.6 min: degree 12, 5441 pairs (2.2x slower than -m 300) |
+| B ratio, plane, 10 rows (V9 rows + c6, c15, c18) | -t 4 -m 300 | SIGSEGV at 1313 s, RSS 2.45 GB, F4 degree 16, 13200 pairs, mostly zero reductions |
+| B ratio, h0 = 1, all 23 rows | -t 1 | `[1]` at 65521 (16.8 s) and 65519 (17.4 s); Singular std (input written outside qslib) unit in 140 s |
 | B ratio, g0 = 6, stage-9 rows only | -t 4 -m 300 | non-unit (737 elements) in 60 s: the planted set of section 4 |
 
-(further rows: see section 6 and `NOTES.md`)
+Reading: (a) row subsets chosen at points are a trap on lines (dimension count, section 2); (b) the full chart is
+highly redundant (most F4 pairs reduce to zero) but its basis stays small, while lean subsets make the basis explode;
+(c) every chart AN line and the chart B plane end at the 3 GB address-space cap, the full chart AN on h0 = 1 only a
+few rounds before the end. The 5 GB that could have finished it were not available (a request for SW_MEM_GB=5 was
+refused by the permission system), so the line and the plane went to the cluster.
 
 ## 4. Control (brief step 3): PASSED
 
@@ -84,8 +92,12 @@ At (h0, g0) = (3, 5), (1234, 40000), (-7, 3) mod 65521 (`engine.py`, `runs/engin
   linear elimination; it keeps a4, a5, ni2 and eliminates s1): degree 338 in both and identical (msolve RUR with w as
   the separating form). This is an ideal-level agreement of the two exporters at stage 9 in the common coordinates.
 - stage 10: pcross's nr2 target is `[1]`; this lane's charts B and AN are `[1]` at the same points.
-- Not done: a whole line through the second engine (the first target is not decided on any line here; on lines the
-  native first-target problem exceeded 3 GB for M27 as well).
+- s1 too: with w = 3a2 + 5a3 + 7nr2 + 11nr3 + 13 s1 (pcross eliminates s1 = num/pivot) the minimal polynomials are
+  again identical at (3, 5), so the coordinate s1 of the two engines agrees, and L can be written in pcross's
+  coordinates (`engine.py --s1coef 13`).
+- A line through the second engine: chart B on h0 = 1 from pcross's own stage-10 system (`engine_line.py`; 28 raw
+  conditions -> 13 + the translated L, variables g0, a2..a6, nr2, nr3, ni2; its guards g0, g0 + 16; built in 155 s):
+  see section 3 / NOTES for the answer.
 
 ## 6. Cluster request IIA10 (`cluster/README.md`, generator `cluster/gen.sh`)
 
