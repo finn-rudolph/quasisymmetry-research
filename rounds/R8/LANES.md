@@ -1,8 +1,8 @@
-Last updated 2026-11-19 04:16 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-19 04:52 by the orchestrator (Claude Opus 5.5)
 
 # Round 8: lanes
 
-Status: started 18 Nov 14:31 with M39 (the user's choice). Running: M47, M48, M49; one slot free. X37 refereed. Round 7's lanes have all ended (M35 last, 18 Nov
+Status: started 18 Nov 14:31 with M39 (the user's choice). Running: M47, M48 (M49 ended; referee after OCERT); two slots free. X37 refereed. Round 7's lanes have all ended (M35 last, 18 Nov
 ~08:40; refereed: `swarm/M35/REVIEW.md`).
 
 ## Candidates under discussion
@@ -24,4 +24,4 @@ Status: started 18 Nov 14:31 with M39 (the user's choice). Running: M47, M48, M4
 | M46 | generic validity of (AX)(i): the condition at infinity (b10) over p0, time-boxed with two gates (persistence of the B-face components; positive control at z5 must give h0 - s0); follows M43's referee and CORE10 (`swarm/M46/MISSION.md`, revised after `PRIOR_ART.md`); referee: Opus | Fable max, cores 8-11 | 19 Nov 02:23 | ended ~03:48: (b10) reduced to one condition (O) at the orbit O* (L(O*(p)) >= 17 generically; CLAIM at 47 points); all other points at infinity cleared (Theorem 1); Gate B passed exactly (escape to z5 on h0 = s0) (`result.md`); refereed: Theorem 1, Lemmas R, E, Gate B ACCEPTED; (O) CLAIM; no new lane (`REVIEW.md`) |
 | M47 | (AX_p): (ii-b) and the chart-B target of (ii-a) for all four parameters at stage 10; (i), chart A on lines and slices (contains vacuum (AX)) (`swarm/M47/MISSION.md`, re-scoped after `PRIOR_ART.md`); cluster test T1 first; referee: Opus | Opus max, cores 0-3 | 19 Nov 02:49 | running |
 | M48 | (AX0)(i) at stage 10 mod p for all (h, s, g_1) (g_1 promoted to a parameter; stage 9 fails on a curve), Gate A 3 h, at most one symbolic cluster job, census fallback (`swarm/M48/MISSION.md`, corrected after `PRIOR_ART.md`); referee: Opus | Fable max, cores 12-15 | 19 Nov 03:46 | running |
-| M49 | measurement for condition (O) at O* (degree in p of the dual space; cluster request if small) and a second engine for (c); 1.5 h; prior-art: M46's `REVIEW.md` (`swarm/M49/MISSION.md`) | Fable max, cores 8-11 | 19 Nov 04:11 | running |
+| M49 | measurement for condition (O) at O* (degree in p of the dual space; cluster request if small) and a second engine for (c); 1.5 h; prior-art: M46's `REVIEW.md` (`swarm/M49/MISSION.md`) | Fable max, cores 8-11 | 19 Nov 04:11 | ended ~04:52 (40 min): D = 16 on two lines (lex RREF; 29 in the 5-variable form), so the exact certificate for (O) is feasible: cluster OCERT submitted (29628297-300); on the line p0 + t(2,3,5) the certificate is exact over Q(t), giving L(O*(p0)) = 17 over Q; (c) reproduced on two lines (same code) (`result.md`); referee deferred until OCERT returns, to review both together |
