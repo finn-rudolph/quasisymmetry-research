@@ -1,4 +1,4 @@
-# Last updated 2026-11-18 22:33 by X37
+# Last updated 2026-11-18 22:43 by X37
 """Print the local benchmark table and recover the archived comparison rows."""
 import argparse
 import json
@@ -15,7 +15,24 @@ parser.add_argument("tags", nargs="*")
 parser.add_argument("--at-degree", type=int)
 parser.add_argument("--at-second", type=int)
 parser.add_argument("--archive", action="store_true")
+parser.add_argument("--checks", action="store_true", help="summarize matching trajectories and generated degrees")
 args = parser.parse_args()
+
+if args.checks:
+    def record(tag, suffix):
+        return json.loads((RUNS / (tag + suffix)).read_text())
+
+    older, newer = [record(t, ".probe.json")["steps"] for t in ("g6_chart", "g6_stage11")]
+    equal = sum((a[0], a[1], a[3:5]) == (b[0], b[1], b[3:5]) for a,b in zip(older,newer))
+    print("g6 stage10/11 unrestricted matching F4 selections and sizes", equal, "of", min(len(older),len(newer)))
+    for tag in ("diag_chart", "diag_dilation", "g6_chart_h", "g6_ratio_h"):
+        data = record(tag, ".ms.meta.json")
+        print(tag, "largest input degree", data["max_degree"])
+    for p in (65521,32009):
+        for tag in ("diag_s9_append", "diag_append", "diag_s10_r2only"):
+            print(tag, p, record(tag + "_" + str(p), ".probe.json")["seconds"])
+    if not args.tags and not args.archive:
+        raise SystemExit(0)
 
 if args.archive:
     def lines(rel, phrases):

@@ -1,4 +1,4 @@
-# Last updated 2026-11-18 22:14 by X37
+# Last updated 2026-11-18 22:48 by X37
 """Compute necessary univariate eliminants on the diagonal chart r2=r3=0."""
 import argparse
 import contextlib
@@ -61,6 +61,7 @@ for (left,f),(right,g) in combinations(first,2):
 second.sort(key=lambda item:item[1].total_degree())
 print("After B, degrees (H,W)",[(int(f.degrees()[ih]),int(f.degrees()[iw])) for _,f in second],flush=True)
 gcd = None
+degrees = []
 
 
 def accumulate(label,f):
@@ -70,6 +71,7 @@ def accumulate(label,f):
     assert not f.degrees()[iw] and not f.degrees()[ib]
     f = strip(f,(ih,))
     gcd = f if gcd is None else gcd.gcd(f)
+    degrees.append((int(f.total_degree()),int(gcd.total_degree())))
     digest = hashlib.sha256(str(f).encode()).hexdigest()
     print(label,"degree",f.total_degree(),"sha256",digest,"gcd degree",gcd.total_degree(),flush=True)
 
@@ -84,5 +86,8 @@ for (a,f),(b,g) in combinations(second,2):
         accumulate(a+" ; "+b,f.resultant(g,iw))
 if gcd is None or not gcd.is_constant():
     print("Unresolved H factor",str(gcd)[:500])
+    raise SystemExit(1)
 else:
+    if args.level == 9 and not args.direct_b:
+        assert degrees == [(31,31),(33,8),(51,0)], degrees
     print("EXACT: no simultaneous zero with h*b1 nonzero")

@@ -1,4 +1,4 @@
-# Last updated 2026-11-18 22:19 by X37
+# Last updated 2026-11-18 22:47 by X37
 # Serial follow-ups triggered by the completed diagonal stage-11 first-target probe.
 set -eu
 lane=swarm/X37
@@ -26,9 +26,12 @@ case "$1" in
         gen "$tag" --line g6 --level 11 --form "$form"
         probe "$tag"
         ;;
-    slim)
-        SW_TIMEOUT=180 swarm/sw run X37 "$lane/subsystem.py" "$runs/g6_ratio_h.ms" "$runs/g6_slim.ms" > "$runs/g6_slim_gen.txt" 2>&1
-        probe g6_slim
+    slim|slim11|slim11raw)
+        extra=()
+        case $1 in slim) src=g6_ratio_h;; slim11) src=g6_s11_ratio_h;; slim11raw) src=g6_s11_ratio_h; extra=(--raw);; esac
+        tag="g6_$1"
+        SW_TIMEOUT=240 swarm/sw run X37 "$lane/subsystem.py" "$runs/$src.ms" "$runs/$tag.ms" "${extra[@]}" > "$runs/${tag}_gen.txt" 2>&1
+        probe "$tag"
         ;;
     g6second)
         p=${2:-65521}
@@ -38,6 +41,10 @@ case "$1" in
         tag="g6_second_$p"
         SW_TIMEOUT=180 swarm/sw run X37 "$lane/derived.py" "$runs/g6_m27_${p}_L10_s1v.ms" "$runs/$tag.ms" r2s1 > "$runs/${tag}_gen.txt" 2>&1
         probe "$tag"
+        ;;
+    plane)
+        p=${2:-65521}
+        gen "plane_s11_ratio_h_$p" --line plane --level 11 --form ratio_h --prime "$p"
         ;;
     *) exit 2 ;;
 esac

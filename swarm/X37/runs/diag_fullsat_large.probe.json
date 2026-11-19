@@ -1,0 +1,88 @@
+{
+ "input": "diag_fullsat_large.ms",
+ "timeout": 180,
+ "seconds": 5.818,
+ "peak_kib": 114072,
+ "returncode": -11,
+ "status": "no answer",
+ "reason": "killed by signal 11 (SIGSEGV)",
+ "variables": [],
+ "command": [
+  "msolve",
+  "-f",
+  "swarm/X37/runs/diag_fullsat_large.ms",
+  "-o",
+  "swarm/X37/runs/diag_fullsat_large.out",
+  "-t",
+  "4",
+  "-g",
+  "2",
+  "-m",
+  "2000",
+  "-l",
+  "2",
+  "-v",
+  "2",
+  "-S"
+ ],
+ "address_space_bytes": [
+  3221225472,
+  3221225472
+ ],
+ "samples": [
+  [
+   0.0,
+   30028
+  ],
+  [
+   0.5,
+   91220
+  ],
+  [
+   1.0,
+   114664
+  ],
+  [
+   1.5,
+   114664
+  ],
+  [
+   2.0,
+   114664
+  ],
+  [
+   2.5,
+   114664
+  ],
+  [
+   3.0,
+   114664
+  ],
+  [
+   3.5,
+   114664
+  ],
+  [
+   4.0,
+   114800
+  ],
+  [
+   4.5,
+   114800
+  ],
+  [
+   5.01,
+   114800
+  ]
+ ],
+ "steps": [
+  [
+   15,
+   4,
+   28,
+   18,
+   438,
+   0.0
+  ]
+ ]
+}

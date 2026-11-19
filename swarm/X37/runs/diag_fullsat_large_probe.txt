@@ -1,0 +1,9 @@
+{"input": "diag_fullsat_large.ms", "timeout": 180, "seconds": 5.818, "peak_kib": 114072, "returncode": -11, "status": "no answer", "reason": "killed by signal 11 (SIGSEGV)", "variables": [], "address_space_bytes": [3221225472, 3221225472]}
+Last solver lines:       0.00 | 0.00         
+      0.00 | 0.00         
+      0.00 | 0.00         
+      0.00 | 0.00         
+      0.01 | 0.01         
+      0.02 | 0.02         
+      0.07 | 0.07         
+ 15  compute kernel   48621 x 48643       0.15%

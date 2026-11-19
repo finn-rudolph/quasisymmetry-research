@@ -1,8 +1,8 @@
-Last updated 2026-11-18 22:21 by X37
+Last updated 2026-11-18 22:40 by X37
 
 # The imaginary second jet on the diagonal
 
-Let the characteristic be zero. Work with the invariant vacuum line jets of (AX) in M31's normalization, with k0 = 1, s0 = 0, g0 = -8h0 and h0 nonzero. Write r_j + i y_j for the j-th coefficient of M31's m. The calculation below tests whether r2 = r3 = 0 forces y2 = 0. The two assumed zero coefficients must be supplied separately when applying it.
+For every characteristic-zero invariant vacuum line jet of (AX) through stage 9, assume k0 = 1, s0 = 0 and g0 = -8h0 with h0 nonzero, in M31's normalization. Write r_j + i y_j for the j-th coefficient of M31's m. If r2 = r3 = 0, then y2 = 0. The argument applies over any characteristic-zero extension and the hypotheses r2 = r3 = 0 must be supplied separately.
 
 ## Passage from the raw equations
 

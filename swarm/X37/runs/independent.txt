@@ -1,0 +1,2 @@
+one-system rows 13 variables incl. inverse 9 generator seconds 48.52
+Singular std = [1] h 1 g 6 p 1073741827 seconds 2.15

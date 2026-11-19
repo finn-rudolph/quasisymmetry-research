@@ -1,24 +1,16 @@
-# Last updated 2026-11-18 22:35 by X37
+# Last updated 2026-11-18 22:46 by X37
 """Exact second-chart generator on g=-8h, r2=0 and, optionally, r3=0."""
 import argparse
 import math
 from pathlib import Path
 
 from flint import fmpq, fmpq_mpoly_ctx, Ordering
-from generate import HERE, RUNS, System
-from qexp import QEng, load
+from generate import RUNS, System, raw_export
+from qexp import load
 
 
 def system_on_diagonal(nr3_zero=True, level=10):
-    src = HERE.parent / "M31" / "runs" / f"iia_L{level}.json"
-    if not src.exists():
-        src = RUNS / f"iia_L{level}.raw.json"
-        if not src.exists():
-            engine = QEng(level,"sym","sym","0",verbose=False)
-            for st in range(5,level+1):
-                engine.solve_stage(st)
-            engine.dump(src)
-    ctx, names, orig, meta = load(src)
+    ctx, names, orig, meta = load(raw_export(level))
     assert meta["L"] == level and max(st for st,_,_ in orig)==level
     gen = dict(zip(names, ctx.gens()))
     amp = gen["s1v"]   # the physical b1; all other odd coefficients are divided by b1

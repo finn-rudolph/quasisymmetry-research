@@ -1,4 +1,4 @@
-# Last updated 2026-11-18 22:35 by X37
+# Last updated 2026-11-18 22:46 by X37
 """Generate localized (AX)(ii-a) line inputs from M31's Cartesian equations."""
 import argparse
 import json
@@ -7,6 +7,7 @@ import re
 import sys
 import time
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from flint import Ordering, fmpq, nmod_mpoly_ctx
 from qslib.msolve import write_input
@@ -23,18 +24,27 @@ def parameters(line, ctx, gen):
     return h,g
 
 
-def read_rows(level, line, prime, form):
-    """Choose the named pivots in the full export before restricting to a line."""
+def raw_export(level):
     cache = RUNS / f"iia_L{level}.raw.json"
     old = HERE.parent / "M31" / "runs" / f"iia_L{level}.json"
-    if not cache.exists() and not old.exists():
-        engine = QEng(level, "sym", "sym", "0", verbose=False)
-        for stage in range(5, level + 1):
-            engine.solve_stage(stage)
-            print("exported Cartesian level", stage, flush=True)
-        engine.dump(cache)
-        del engine
-    with (cache if cache.exists() else old).open() as source:
+    for path in (cache, old):
+        if path.is_file():
+            return path
+    engine = QEng(level, "sym", "sym", "0", verbose=False)
+    for stage in range(5, level + 1):
+        engine.solve_stage(stage)
+        print("exported Cartesian level", stage, flush=True)
+    # Separate cluster jobs can generate the same missing rational export.
+    with TemporaryDirectory(dir=RUNS) as scratch:
+        completed = Path(scratch) / cache.name
+        engine.dump(completed)
+        completed.replace(cache)
+    return cache
+
+
+def read_rows(level, line, prime, form):
+    """Choose the named pivots in the full export before restricting to a line."""
+    with raw_export(level).open() as source:
         raw = json.load(source)
     assert raw["L"]==level and max(row[0] for row in raw["conds"])==level
     names = list(raw["names"])

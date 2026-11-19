@@ -1,0 +1,9 @@
+{"input": "diag_joinrab_large.ms", "timeout": 180, "seconds": 180.112, "peak_kib": 856932, "returncode": -9, "status": "no answer", "reason": "timeout after 180 s (killed)", "variables": [], "address_space_bytes": [3221225472, 3221225472]}
+Last solver lines:  11     477    3967    9412 x 29675       4.60%      216 new     266 zero         2.52 | 6.57         
+ 11      63    4611    7778 x 28472       5.39%       36 new      27 zero         1.02 | 1.68         
+ 12    2000    4748   15840 x 40241       4.31%      287 new    1760 zero        12.05 | 40.62        
+ 12    2000    4199   20389 x 48403       4.14%      282 new    1749 zero        22.44 | 78.56        
+ 12    1933    3723   26109 x 60125       4.06%      201 new    1765 zero        35.82 | 125.38       
+ 12      16    2794   21537 x 53830       3.63%        4 new      12 zero         3.11 | 3.79         
+ 13    2000    2801   43845 x 92783       2.78%      179 new    1821 zero        60.88 | 213.64       
+ 13     788    1722   51610 x 106001      2.41%

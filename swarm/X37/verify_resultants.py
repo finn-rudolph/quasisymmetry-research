@@ -1,4 +1,4 @@
-# Last updated 2026-11-18 22:29 by X37
+# Last updated 2026-11-18 22:48 by X37
 """Recompute the stage-9 elimination from its 69 integer terms in Singular."""
 import json
 import subprocess
@@ -39,7 +39,7 @@ quit;
     output = (checked.stdout+checked.stderr).splitlines()
     assert checked.returncode==0 and not any(line.lstrip().startswith("?") for line in output), output[:5]
     if fault:
-        assert output.count("X37_NONCONSTANT")==1, output
+        assert output.count("X37_NONCONSTANT")==1 and "DEGREES 34 34 54 9 1" in output, output
     else:
         assert output.count("X37_CONSTANT")==1 and "DEGREES 31 33 51 8 0" in output, output
     print("planted (1,1,1)" if fault else "certificate", *output, sep=" | ")
