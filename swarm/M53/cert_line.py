@@ -1,4 +1,4 @@
-# Last updated 2026-11-19 09:05 by M53
+# Last updated 2026-11-19 10:20 by M53
 """cert_line.py: exact one-parameter Nullstellensatz certificates over Q(t), with a FIXED support and FIXED pivot
 columns (never CRT of raw `lift` outputs: KNOWLEDGE K23, X29).
 
@@ -503,8 +503,15 @@ def to_mpoly(ctx, F, nvar):
     return ctx.from_dict({(k,) + tuple(e): fmpq(c.numerator, c.denominator) for (k, e), c in F.items()})
 
 
+def load_json(path):
+    if path.endswith('.xz'):
+        import lzma
+        return json.loads(lzma.open(path).read())
+    return json.load(open(path))
+
+
 def load_cert(certfile):
-    C = json.load(open(certfile))
+    C = load_json(certfile)
     Dq = [Fraction(x) for x in C['D']]
     cof = [(int(i), tuple(m), {int(k): Fraction(c) for k, c in tp}) for i, m, tp in C['cofactors']]
     return C, Dq, cof

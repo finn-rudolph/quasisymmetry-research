@@ -1,9 +1,10 @@
-Last updated 2026-11-19 09:40 by M53 (Claude Opus 5.5)
+Last updated 2026-11-19 10:24 by M53 (Claude Opus 5.5)
 
 # M53 NOTES: one-parameter exactness pilot over Q
 
-**Status (09:40):** tool `cert_line.py` written (support / struct / values / recon / verify / gcd) and second verifier
-`verify2_sing.py` (Singular, own parsing). Calibration g0 = 6: values mod 140 primes running; recon needs ~60-70 primes.
+**Status (10:24):** calibration g0 = 6, order nat: certificate EXACT (flint + Singular verifier, faults caught):
+`runs/g6.nat.cert.json.xz`. Order rev: values running (`runs/g6rev_values.log`), then gcd(D_nat, D_rev).
+Step 2: (AX0)(ii) measured too big; measuring (ii-a) first target on h0 = 0 (X37 first chart, t = g0).
 
 ## Setup facts
 - Singular STARTS under `swarm/sw run` (ulimit -v 3 GB): tested 08:23 (`runs/t.sing`). I still run it through
@@ -33,3 +34,18 @@ Last updated 2026-11-19 09:40 by M53 (Claude Opus 5.5)
   --elim 1): 61 equations in 13 unknowns + T2 (g1 guard) + T (target), 11519 terms, degree <= 12; Singular std [1]
   in 0.55 s, but lift(I, 1) for target az has 40402 terms in 20 cofactors (61 s, 0.7 GB). A fixed-support certificate
   of that size (40k unknowns) does not fit the method: needs a reduced core first (K59-style) or another candidate.
+- 10:00 recon nat with 94 primes (2914 bits): all 16029 coefficients, max height 1277 bits (num + den; the symmetric
+  rational reconstruction needs max(bits) < bits(M)/2, so ~1600 bits were not enough at 50 primes). D monic, deg 227;
+  cofactor coefficients: 69 non-zero unknowns in 9 cofactors, 15001 non-zero rationals. JSON 4.9 MB, xz 1.6 MB
+  (`runs/g6.nat.cert.json.xz`, committed; the .json is regenerable: values + recon, ~10 min).
+- 10:02 `cert_line.py verify` (flint fmpq_mpoly): IDENTITY VERIFIED in 0.4 s; control (+1/7 at one coefficient) detected.
+- 10:05 `verify2_sing.py` (own parsing, integer scaling, Singular char 0; rows rebuilt via X37 `lift.generators(10,
+  imag='plane')` and substituted h0 = t, g0 = 6 in Singular): ROWS_DIFFERING 0, REMAINDER_TERMS 0, all 15001 cofactor
+  terms parsed: IDENTITY VERIFIED (0.6 s). Faults at coefficients 0, 7777, 15000: all FAILED (remainders 47-169 terms).
+- 10:08 (AX0)(ii) model-J core (M48 `j48.py`, s = 0, g1 promoted; `ax0/probe_j_ii.py`): 24 eqs in 6 unknowns
+  (k3v3, k4v0, k4v4, k5v0, k6v0, k7v0), params (h, g1), 22388 terms, deg <= 39, pivots const * h^a g1^b. At h = 3 with
+  g1 an unknown (+ g1 T2 - 1, k3v3 T - 1): Singular std [1] in 0.3 s, but lift(I, 1) died at 2.4 GB after 228 s
+  (`ax0/probe_j_ii_pt.py`). With g1 a parameter the statement is two-parameter (out of the pilot's scope).
+  => (AX0)(ii) does not fit the one-parameter fixed-support method locally (measured reason).
+- 10:12 `mkline_x37.py` (generic X37 chart -> line system): first chart (r2 != 0) on h0 = 0, t = g0: 34 rows in 12
+  unknowns + guard g0 nr2 tt - 1, t-degree <= 18 (`runs/h0first.json`). Support (lift at a point) running.
