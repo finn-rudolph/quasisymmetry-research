@@ -1,13 +1,33 @@
-Last updated 2026-11-19 16:28 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-19 16:50 by the orchestrator (Claude Opus 5.5)
 
 # Round 8: lanes
 
 Status: started 18 Nov 14:31 with M39 (the user's choice). Running: none. M52 stopped, waiting for IIA10; M55 stopped, waiting for L1CERT. M54 ended and refereed; M56 ended and refereed. M57 ended and refereed. M59 running (the user's choice, 19 Nov). M58 ((AX0_M)(ii)) not launched: its prior-art check found low value (no theorem changes status; M = 3 only cheap) and the user declined (19 Nov). X37 refereed. Round 7's lanes have all ended (M35 last, 18 Nov
 ~08:40; refereed: `swarm/M35/REVIEW.md`).
 
-## Candidates under discussion
+## Promising directions (orchestrator, 19 Nov 17:00; the user decides)
 
-- none open.
+Where (AX) stands: (ii-b) exact over Q for all g0 != 0 (M31 + M54); (ii-a) second target exact over Q for all g0 != 0
+(M57); (ii-a) first target mod p pending (IIA10, AX11R); (i) generic validity exact (M43-M50, OCERT), all parameters
+open. Companions: (AX0)(ii) nearly exact (M55, L1CERT pending), (AX0_2)(ii) exact (M53), (AX0_2)(i) running (M59);
+(AX_p) mod p on planes and guard loci only.
+
+1. (AX)(i) at all parameters: the bottleneck. Brute force failed in every form (direct F4 on planes: K63, M51; M47's PB
+   plane: 71 GB, no answer); the real-jet sign route is dead (K66, M56). Needs a structural reformulation of the Q != 0
+   chart of the core (M51's exact identities: core[14] = (2h0 - g0) core[2], 7 of 14 stage-10 polynomials in the
+   stage-9 ideal, stage 10 = 5 functions on the 536-point stage-9 cover; panel idea Astra 4: differentiate along the
+   symmetry line before expanding stage 10). For Fable or Astra after the 22 Nov resets, not Opus (the user, 19 Nov).
+   Success test: a parameter plane decided locally.
+2. (ii-a) first target exact over Q: once IIA10 (or AX11R) gives it mod p for all (h0, g0), the same method as M57
+   (three bivariate certificates + Lemma C, K67); measure its D first (M52's split core: charts B and AN).
+3. Exactness pipeline, now refereed and reusable: one parameter (K65, M53/M54/M55: line certificates, chains), two
+   parameters (K67, M57/M59: bivariate certificates closed by exact local intersection bounds plus one resultant mod p).
+   Apply to every mod-p statement with at most two parameters; three parameters ((AX)(i), (AX0)(i)) are out of reach.
+4. (AX0)(i) (three parameters): mod p via M48's C10SYM chart AN; exactness only with idea 1's kind of reformulation.
+5. (AX_p): (ii-b) s1 = 0 for all four parameters mod p (G4); the nr3 chart and chart B of (ii-a) with h^ symbolic gave no
+   answer (F4 degree 16-20); the h^ direction is the wall (K61). (AX_p) contains (AX), so (i) waits for idea 1.
+6. Round end: a consolidated, refereed statement of what is proved (hypotheses, evidence levels, gaps).
+Parked: quantitative rigidity from certificates (`IDEAS.md` 1); (AX0_M), M = 3-5 (M58 PRIOR_ART: low value).
 
 ## Lanes
 

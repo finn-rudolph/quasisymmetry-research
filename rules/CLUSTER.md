@@ -1,4 +1,4 @@
-Last updated 2026-11-18 22:37 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-19 16:50 by the orchestrator (Claude Opus 5.5)
 
 # Cluster rules (orchestrator only)
 
@@ -21,6 +21,11 @@ Lanes request jobs as in `rules/LANE.md` (Cluster requests). This file is how th
 
 - `mit_normal`: 96 cores / 386 GB / 12 h per user, never preempted. Its queue can be days long on priority (19 Nov: start estimate
   4 days for 32-core jobs while mit_preemptable started within hours): check `squeue --start -j <id>` after submitting.
+- Lessons of 19 Nov: (a) push lane commits and pull the cluster checkout BEFORE every submission (a job runs the scripts
+  at start time); (b) users cannot raise a pending job's time limit: cancel and resubmit with the same dependencies;
+  (c) a running job's node-local /tmp can be reached with `srun --jobid=<id> --overlap -n1 -c1 --mem=200M bash -c '...'`
+  (used to salvage outputs from a job whose code had a known bug); (d) an `afterany` dependency also fires when the
+  parent failed: the child must check the parent's output (e.g. G4's "CHECK OK").
 - `mit_preemptable`: 1024 cores / 4 TB per user, at most 48 h; a preempted job is requeued and restarts FROM SCRATCH
   (msolve cannot checkpoint). Nodes up to about 1.5 TB. Exclude node1305.
 - At most 256 queued or running jobs per user, every array task counted (QOSMaxSubmitJobPerUserLimit): split large
