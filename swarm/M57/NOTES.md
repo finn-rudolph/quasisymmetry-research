@@ -45,3 +45,15 @@ M53 `runs/planeB_Q.json` (sha256 9630d264...): 21 integer rows in (h0, g0, a6v, 
   ord_g S12 = 2425 at 2147483587 = 2109 (origin) + 2*4 + 2*154: the F_p^2 pair carries 154 each mod p, but over Q-bar
   the four q4 points are Galois conjugate with i <= 4 (conservation at the F_p pair), so ~300 intersections with
   g0 != 0 reduce onto g0 = 0 at this prime: this prime is BAD for the closure; test other primes (res_modp.py).
+  **CORRECTION (15:05):** wrong inference. closure_modp.py's "tangent cones coprime" compared the dehomogenised cones
+  only; both cones contain the line g = 0 (A: g^10 * deg-27 form, B: g^18 * deg-39 form). Res_g (R12) has order 4 at
+  all four q4 points, so i = 4 at each q4 point mod p, and i_O(A,B) = 2425 - 16 = 2409 mod p. ord_g S12 = 2425 also
+  at the fully split prime 2147483477. Pairs at 2147483587: ord_g S13 = 2389, S23 = 3733; gcd of any two S = g^k.
+  Newton polygons at O (h-exp, g-exp): degasc (0,37)(27,10)(31,8)(52,1)(57,0); nat (0,57)(39,18)(47,14)(80,3)(90,1)
+  (97,0); degasc_rev (0,57)(40,17)(52,11)(82,1)(87,0). Mixed covolumes 2407 / 2369 / 3715 vs i_O 2409 / 2373 / 3717:
+  every pair is degenerate at O. Common face roots (mod p, rational reconstruction): tau = g/h^3 = 64/3 on the (1,3)
+  edges for all three pairs; tau = g/h = -4 on the slope-1 edges of degasc and degasc_rev.
+  Plan for the closure (Lemma C): S12 = Res_h(A', B') (A = degasc, B = nat), exact lower bounds over Q-bar:
+  O: MV + excess at (0, 64/3) in the chart g = h^3 s (strict transforms tangent or singular there) >= 2407 + 2;
+  q4 points: multiplicity 2 x 2 each (16); [0:1:0]: weighted orders 78 x 112 / 2 = 4368. Mod p at one prime:
+  deg S12 = 31535, ord_g S12 = 2425, gcd(S12, S13) = g^c. Then no common zero with g0 != 0 (argument in theorem.md).
