@@ -102,6 +102,6 @@ CEN2 (special lines), CEN3 (h0 = 0 over F_p-bar), CEN4 (stage-9 control on h0 = 
   Stage-9 census of (i) on h0 = 0 at 31 stopped (25 s per point locally; not needed).
 - 00:44 CEN1 OUT (ORCH; summary `rounds/R8/cluster_out/M41_CEN1_summary.txt`): all 195 tasks complete, full coverage.
   (ii-a) stage 10 over F_P^2 at the 19 primes 67-157: HITS 0, NOANS 0, errors 0 (1.3 s per point). (i) stage 10 over
-  F_P^3 at the 7 primes 37-61 (848244 points): HITS 0, NOANS 0, errors 0 (0.24 s per point). deg9: (ii-a) 338 at
+  F_P^3 at the 7 primes 37-61 (850244 points): HITS 0, NOANS 0, errors 0 (0.24 s per point). deg9: (ii-a) 338 at
   ~80 % of sampled points at P >= 67; (i) 536 at 60-75 % (P = 41: never 536, a bad prime for (i) too); a few
   sampled points with stage-9 degree 1 ((ii-a) 79; (i) 53, 59, 61).
