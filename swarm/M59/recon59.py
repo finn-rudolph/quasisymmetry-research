@@ -103,7 +103,8 @@ def main():
         with zipfile.ZipFile(r['f']) as zf:
             with zf.open('N.npy') as fh:
                 ver = np.lib.format.read_magic(fh)
-                shape, _, _ = np.lib.format._read_array_header(fh, ver)
+                rd = np.lib.format.read_array_header_1_0 if ver == (1, 0) else np.lib.format.read_array_header_2_0
+                shape, _, _ = rd(fh)
         r['Nsh'] = tuple(shape)
     meta.sort(key=lambda r: cl.PRIMES.index(r['P']))
     if maxp:
@@ -230,17 +231,23 @@ def main():
             break
         new = lam * mu // gcd(lam, mu)
         f = new // lam
-        lam = new
-        yD = [y * f for y in yD]
-        yN = [None if v is None else (v[0] * f, v[1]) for v in yN]
-        for slot in list(pend):
-            Xv, rc = pend[slot]
-            y = Xv * lam % M
+        gained = {}
+        for slot, (Xv, rc) in pend.items():
+            y = Xv * new % M
             if y > half:
                 y -= M
             if abs(y) < thr:
-                yN[slot] = (y, rc)
-                del pend[slot]
+                gained[slot] = (y, rc)
+        if f == 1 or 2 * len(gained) < len(pend):
+            log('round %d: LLL factor of %d bits would accept only %d of %d pending slots: not a common denominator; '
+                'stop' % (rounds, f.bit_length(), len(gained), len(pend)))
+            break
+        lam = new
+        yD = [y * f for y in yD]
+        yN = [None if v is None else (v[0] * f, v[1]) for v in yN]
+        for slot, v in gained.items():
+            yN[slot] = v
+            del pend[slot]
         log('round %d: multiplier enlarged by a factor of %d bits; %d slots still pending' % (rounds, f.bit_length(), len(pend)))
     fail = len(pend)
     il = pow(lam, -1, chk)

@@ -1,0 +1,10 @@
+== original ax0_par.py (verbatim, run_m34_original.py) at 65521
+(1) 45 exact equations mod 65521 vs 45 base rows of the msolve file: EQUAL
+(2) gM: exact export mod 65521 EQUALS the T2 row of the msolve file (up to a scalar); 22 terms
+(3) guards: exact export ['h', 's']; msolve rows T3*s-1, T4*h-1, T5*h*s-1 present and nothing else: True
+RESULT (K57 export check at 65521): ALL EQUAL
+== original ax0_par.py (verbatim, run_m34_original.py) at 32003
+(1) 45 exact equations mod 32003 vs 45 base rows of the msolve file: EQUAL
+(2) gM: exact export mod 32003 EQUALS the T2 row of the msolve file (up to a scalar); 22 terms
+(3) guards: exact export ['h', 's']; msolve rows T3*s-1, T4*h-1, T5*h*s-1 present and nothing else: True
+RESULT (K57 export check at 32003): ALL EQUAL

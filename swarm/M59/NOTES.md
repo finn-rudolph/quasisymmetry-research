@@ -68,3 +68,17 @@ Last updated 2026-11-19 16:38 by M59 (Claude Opus 5.5)
 - 17:42 `recon59.py`: common multiplier by LLL on D (k = 16 coefficients), enlarged by LLL on any failing D or
   numerator values (extra denominators), all values checked at the last prime. Batches r1 (0:60) and r3 (0:60) queued
   after degasc_rev (`work/batches.sh`).
+- 17:46 K57 with M34's ORIGINAL ax0_par.py run verbatim (`control/run_m34_original.py`: cwd = work/m34run, a tree of
+  symlinks to swarm/* and to M34's files with an empty swarm/M34/runs, so the original's relative output path lands in
+  M59's scratch): output at 65521 byte-identical to the copy's; export check ALL EQUAL. (X13/model.py needs swarm/X12
+  on the relative path: all lane dirs are linked.)  ax0_adapted.py --sguard 1 fails at numeric s0 ('s0' not in list):
+  run the second engine at points without --sguard (s0 != 0 is a number there).
+- Hardware note: cores 8-11 are 2 physical P-cores with hyperthreading; 3 workers + 2 side jobs slow the batch to
+  about 0.6 primes/min (1.2 when alone).
+- 17:55 C7 LINES CLOSED (exact): on h = 4t, s = 3t: degasc_rev (deg D 214 = t^12 * 2 * 4 * 196) and rev (deg 389, 200
+  primes) certificates, flint + Singular (M53 verify2) VERIFIED, gcd over Q = t^11; on h = 3t, s = -4t: deg 188 / 384,
+  VERIFIED, gcd = t^12 (`work/c7_l*_gcd.log`). Quintic next (degasc_rev N 2100, degdesc N 3300, 200 primes).
+- 17:55 K57 with the ORIGINAL ax0_par.py at 32003 too: byte-identical to the copy, ALL EQUAL
+  (`runs/export_check_original.txt`).
+- 17:52 recon from 47 primes (1426-bit modulus): D complete (LLL multiplier 439 bits + one enlargement of 12 bits), but
+  1.06e6 of 1.56e6 numerator coefficients too large: numerators need more than 1362 bits. Waiting for 60 primes.
