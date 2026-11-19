@@ -98,31 +98,36 @@ log('integers assembled: modulus %d bits' % M.bit_length())
 half = M // 2
 out = [None] * len(nz)
 fail = 0
+lastrow = Rn[-1].copy()
+del Rn
+
+
+def chk_ok(a, num, den):
+    return den % chk != 0 and (num * pow(den, -1, chk) - int(lastrow[a])) % chk == 0
+
+
 L = 1
+todoD = []
 for a in range(dD + 1):
     q = cl.ratrec_int(int(X[a]), M)
-    if q is None:
-        fail += 1
+    if q is None or not chk_ok(a, q[0], q[1]):      # ORCH: unchecked D-candidates must not enter L; retried in pass 2
+        todoD.append(a)
     else:
         out[a] = q
         L = L * q[1] // gcd(L, q[1])
+log('D: %d of %d coefficients reconstructed, L %d bits' % (dD + 1 - len(todoD), dD + 1, L.bit_length()))
 thr = M >> 64
-nfall = 0
-nviay = 0
-lastrow = Rn[-1].copy()
-del Rn
 # ORCH 19 Nov, second rewrite. The first loop recomputed X*L mod M for ALL entries at every new denominator (O(N)
 # big integers per new denominator: 4 h timeout on degasc, > 150 GB RSS on rev). Now one entry at a time:
 #   (1) y = x L mod M (symmetric); accepted as y / L when |y| < M / 2^64 (as before);
 #   (2) else y = n / d2 with |n| <= M / 2^(64+DB), 0 < d2 <= 2^DB (unique if it exists; extended Euclid stopped early,
 #       cheap): x = n / (d2 L), and L <- lcm(L, d2);
 #   (3) else the balanced ratrec of x itself (as before), and L <- lcm(L, den).
-# Every accepted r satisfies r = x mod M, so the certificate is the same whenever the reconstruction is correct; it is
-# checked against the last prime below and exactly downstream.
-DB = min(512, M.bit_length() // 4)
-NMAX = M >> (64 + DB)
-DMAX = 1 << DB
-LCAP = M.bit_length() - 64 - DB
+# Candidates from (2) and (3) must agree with the check prime before they are used or enlarge L (third revision, after
+# the first cluster run: wrong (3)-candidates had inflated L to 5521 bits). A second pass retries the failures with the
+# final L and larger DB. Every accepted r satisfies r = x mod M, so the certificate is the same whenever the
+# reconstruction is correct; all values are checked against the last prime below and exactly downstream.
+MB = M.bit_length()
 
 
 def ratrec_ub(r, M, Nmax, Dmax):
@@ -137,16 +142,20 @@ def ratrec_ub(r, M, Nmax, Dmax):
     return r1, s1
 
 
-def grow(L, d):
+def grow(L, d, cap):
     if L % d == 0:
         return L
     Ln = L * d // gcd(L, d)
-    return Ln if Ln.bit_length() <= LCAP else L
+    return Ln if Ln.bit_length() <= cap else L
 
 
 assert gcd(L, M) == 1, 'common denominator of D not prime to the modulus'
 import resource
-for a in range(dD + 1, len(nz)):
+cnt = dict(fast=0, y=0, x=0, fail=0)
+
+
+def entry(a, L, DB, use_x):
+    """reconstruct entry a; returns the new L (out[a] set on success, cnt updated)"""
     x = int(X[a])
     y = x * L % M
     if y > half:
@@ -154,29 +163,52 @@ for a in range(dD + 1, len(nz)):
     if abs(y) < thr:
         g = gcd(abs(y), L)
         out[a] = (y, L) if g == 1 else (y // g, L // g)
-    else:
-        q = ratrec_ub(y, M, NMAX, DMAX)
-        if q is not None:
-            nviay += 1
-            num, den = q[0], q[1] * L
-            g = gcd(abs(num), den)
-            out[a] = (num // g, den // g)
-            L = grow(L, q[1])
-        else:
-            nfall += 1
-            q = cl.ratrec_int(x, M)
-            if q is None:
-                fail += 1
-            else:
-                out[a] = q
-                L = grow(L, q[1])
+        cnt['fast'] += 1
+        return L
+    q = ratrec_ub(y, M, M >> (64 + DB), 1 << DB)
+    if q is not None:
+        num, den = q[0], q[1] * L
+        g = gcd(abs(num), den)
+        num, den = num // g, den // g
+        if chk_ok(a, num, den):
+            out[a] = (num, den)
+            cnt['y'] += 1
+            return grow(L, q[1], MB - 64 - DB)
+    if use_x:
+        q = cl.ratrec_int(x, M)
+        if q is not None and chk_ok(a, q[0], q[1]):
+            out[a] = q
+            cnt['x'] += 1
+            return grow(L, q[1], MB - 64 - DB)
+    return L
+
+
+DB1 = min(512, MB // 4)
+todo = []
+for a in range(dD + 1, len(nz)):
+    L = entry(a, L, DB1, True)
+    if out[a] is None:
+        todo.append(a)
     if (a - dD) % 200000 == 0:
-        log('  %d / %d entries; %d via y-ratrec, %d via x-ratrec, %d failed; L %d bits; maxrss %.1f GB' % (
-            a - dD, len(nz) - dD - 1, nviay, nfall, fail, L.bit_length(),
+        log('  pass 1: %d / %d entries; %s; open %d; L %d bits; maxrss %.1f GB' % (
+            a - dD, len(nz) - dD - 1, cnt, len(todo), L.bit_length(),
             resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1048576))
+todo = todoD + todo
+log('pass 1: %s; open %d (incl. %d of D); L %d bits' % (cnt, len(todo), len(todoD), L.bit_length()))
+for DB in (DB1, min(1024, MB // 3), min(2048, MB // 3)):
+    if not todo:
+        break
+    rest = []
+    for a in todo:
+        L = entry(a, L, DB, False)
+        if out[a] is None:
+            rest.append(a)
+    todo = rest
+    log('pass 2 (DB %d): %s; open %d; L %d bits' % (DB, cnt, len(todo), L.bit_length()))
+fail += len(todo)
 del X
 log('rational reconstruction: %d by the common denominator, %d by y-ratrec, %d by x-ratrec (L %d bits), %d failed' %
-    (len(nz) - (dD + 1) - nfall - nviay, nviay, nfall, L.bit_length(), fail))
+    (cnt['fast'], cnt['y'], cnt['x'], L.bit_length(), fail))
 # ---- check against the last prime
 bad_chk = 0
 hb = 0
