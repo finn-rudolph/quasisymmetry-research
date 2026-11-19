@@ -1,10 +1,13 @@
 #!/usr/bin/env bash
 # Orchestrator watcher for the WORKSTATION: polls the cluster over ssh (needs the user's live ControlMaster connection,
-# see swarm/ORCH/HANDOFF.md). Run it from the repository root as a background task; restart it after every wake-up.
+# see rules/CLUSTER.md). Run it from the repository root as a background task; restart it after every wake-up.
 # Exit (and print) when one of the orchestrator's cluster jobs leaves the queue (ignoring generators/exports that
 # COMPLETED normally), or when a new ASK line appears on the bulletin.
 B=rounds/$(cat rounds/CURRENT)/BULLETIN.md   # current round; run from the repository root
-q() { timeout 90 ssh -o BatchMode=yes engaging 'squeue --me -h -o "%i %j %T"' 2>/dev/null | grep -v " K1-" | sort; }
+# Jobs whose names match WATCH_IGNORE (extended regex, matched against "<id> <name> <state>") are not watched: e.g. the
+# many array tasks of a census; watch a single sentinel job (--dependency=afterany:...) for them instead.
+IGN=${WATCH_IGNORE:-' K1-| M41_(iia|i|iib)_'}
+q() { timeout 90 ssh -o BatchMode=yes engaging 'squeue --me -h -o "%i %j %T"' 2>/dev/null | grep -v -E "$IGN" | sort; }
 nask=$(grep -c '| ASK |' $B)
 prev=$(q)
 while true; do

@@ -1,4 +1,4 @@
-Last updated 2026-11-18 16:44 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-18 22:16 by the orchestrator (Claude Opus 5.5)
 
 # Cluster rules (orchestrator only)
 
@@ -22,6 +22,8 @@ Lanes request jobs as in `rules/LANE.md` (Cluster requests). This file is how th
 - `mit_normal`: 96 cores / 386 GB / 12 h per user, never preempted.
 - `mit_preemptable`: 1024 cores / 4 TB per user, at most 48 h; a preempted job is requeued and restarts FROM SCRATCH
   (msolve cannot checkpoint). Nodes up to about 1.5 TB. Exclude node1305.
+- At most 256 queued or running jobs per user, every array task counted (QOSMaxSubmitJobPerUserLimit): split large
+  censuses into waves, or let one task handle several points / primes.
 - A user may raise the time limit of a PENDING job (`scontrol update JobId=<id> TimeLimit=2-00:00:00`), not of a
   running one. To continue after a likely timeout, queue a replacement with `--dependency=afternotok:<id>`.
 - Scheduling: after a maintenance reservation the oldest pending jobs start first (age priority, about 4e4, outweighs
