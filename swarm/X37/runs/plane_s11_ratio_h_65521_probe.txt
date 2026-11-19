@@ -1,0 +1,9 @@
+{"input": "plane_s11_ratio_h_65521.ms", "timeout": 180, "seconds": 180.143, "peak_kib": 1540092, "returncode": -9, "status": "no answer", "reason": "timeout after 180 s (killed)", "variables": [], "address_space_bytes": [3221225472, 3221225472], "last_degree": 14}
+Last solver lines:  14     402    2830   10745 x 52753       2.95%      282 new     120 zero         2.80 | 6.50         
+ 14     675    3115   11339 x 53908       3.78%      451 new     230 zero         5.10 | 13.24        
+ 14     746    4002   12640 x 55292       4.34%      526 new     224 zero         7.10 | 18.76        
+ 14     899    5082   14668 x 67500       4.25%      603 new     296 zero        10.82 | 29.69        
+ 14    1068    6243   15699 x 70051       5.07%      765 new     319 zero        17.48 | 49.50        
+ 14    1457    8156   19007 x 76560       5.20%     1052 new     414 zero        29.92 | 87.64        
+ 14    2001   10350   21062 x 78148       6.03%     1265 new     762 zero        49.54 | 148.56       
+ 14    2001   12904   21964 x 79168       6.08%

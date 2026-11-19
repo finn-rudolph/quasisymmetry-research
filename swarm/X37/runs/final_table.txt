@@ -1,0 +1,70 @@
+| Input | Variables | Equations incl. guard | Outcome | Seconds | Peak MiB | Last / max degree | Largest printed matrix |
+|---|---:|---:|---|---:|---:|---:|---|
+| diag_append_32009 | 11 | 33 | unit | 0.07 | 27.4 | 2 / 17 | 1740 x 2635 (d17) |
+| diag_append_65521 | 11 | 33 | unit | 0.07 | 27.5 | 2 / 17 | 1740 x 2635 (d17) |
+| diag_chart | 8 | 22 | no answer | 180.09 | 1471.8 | 17 / 17 | 212776 x 241452 (d17) |
+| diag_dilation | 8 | 22 | no answer | 180.13 | 1216.7 | 9 / 16 | 134894 x 158642 (d16) |
+| diag_fullsat_large | 9 | 30 | no answer | 5.82 | 111.4 | 15 / 15 | 18 x 438 (d15) |
+| diag_joinrab_large | 10 | 30 | no answer | 180.11 | 836.8 | 13 / 17 | 70296 x 177846 (d17) |
+| diag_m27_65521_L10_ni2 | 11 | 31 | no answer | 180.11 | 954.1 | 13 / 17 | 180306 x 284119 (d17) |
+| diag_m27_65521_L10_nr2 | 11 | 31 | no answer | 180.11 | 1326.6 | 10 / 17 | 404015 x 638607 (d17) |
+| diag_s10_r2only_32009 | 11 | 32 | unit | 43.64 | 1437.6 | 2 / 20 | 4122703 x 4122949 (d20) |
+| diag_s10_r2only_65521 | 11 | 32 | unit | 37.62 | 1437.9 | 2 / 20 | 4122703 x 4122949 (d20) |
+| diag_s9_append_32009 | 10 | 19 | unit | 0.06 | 20.9 | 2 / 17 | 1740 x 2635 (d17) |
+| diag_s9_append_65521 | 10 | 19 | unit | 0.06 | 20.9 | 2 / 17 | 1740 x 2635 (d17) |
+| diag_stage11 | 8 | 49 | unit | 124.59 | 1491.0 | 7 / 18 | 216700 x 219873 (d16) |
+| diag_stage11_32009 | 8 | 49 | unit | 147.27 | 1491.4 | 7 / 18 | 216700 x 219873 (d16) |
+| g6_chart | 15 | 40 | no answer | 180.12 | 1470.3 | 10 / 13 | 149936 x 265645 (d13) |
+| g6_chart_h | 8 | 23 | no answer | 180.09 | 677.7 | 12 / 18 | 76105 x 158073 (d18) |
+| g6_common | 9 | 24 | no answer | 180.15 | 1352.7 | 10 / 18 | 405939 x 606038 (d18) |
+| g6_drop | 15 | 40 | no answer | 180.14 | 1740.6 | 10 / 13 | 135337 x 273909 (d13) |
+| g6_m27_65521_L10_nr2 | 11 | 30 | no answer | 180.10 | 1210.3 | 13 / 19 | 324089 x 498988 (d17) |
+| g6_rab_large | 15 | 40 | no answer | 180.12 | 1499.0 | 10 / 13 | 149936 x 265645 (d13) |
+| g6_ratio_h | 8 | 23 | no answer | 180.06 | 638.3 | 12 / 15 | 21458 x 50708 (d15) |
+| g6_s10_imag_32009 | 7 | 22 | unit | 1.28 | 31.8 | 3 / 16 | 9429 x 9693 (d14) |
+| g6_s10_imag_65521 | 7 | 22 | unit | 1.24 | 32.1 | 3 / 16 | 9429 x 9693 (d14) |
+| g6_s11_chart_h | 8 | 50 | no answer | 180.07 | 548.2 | 11 / 18 | 76107 x 158073 (d18) |
+| g6_s11_chart_h_long | 8 | 50 | no answer | 325.60 | 2262.2 | 16 / 18 | 157359 x 160738 (d15) |
+| g6_s11_ratio_h | 8 | 50 | no answer | 180.12 | 986.2 | 14 / 15 | 66695 x 70077 (d13) |
+| g6_s11_ratio_h_long | 8 | 50 | no answer | 235.75 | 2262.8 | 16 / 16 | 148964 x 152352 (d15) |
+| g6_sat_large | 14 | 40 | no answer | 4.74 | 193.7 | 17 / 17 | 18 x 181 (d10) |
+| g6_second_65521 | 11 | 31 | no answer | 180.21 | 2178.9 | 23 / 23 | 904435 x 904770 (d18) |
+| g6_slim | 7 | 18 | no answer | 180.12 | 1123.6 | 14 / 14 | 53307 x 89832 (d14) |
+| g6_slim11 | 7 | 44 | no answer | 180.11 | 615.9 | 11 / 13 | 29119 x 54821 (d13) |
+| g6_stage11 | 17 | 70 | no answer | 180.11 | 1499.0 | 10 / 13 | 149936 x 265645 (d13) |
+| hzero_s10_imag_32009 | 4 | 12 | unit | 0.02 | 19.1 | 4 / 7 | 73 x 99 (d7) |
+| hzero_s10_imag_65521 | 4 | 12 | unit | 0.02 | 19.0 | 4 / 7 | 73 x 99 (d7) |
+| plane_s10_imag_32009 | 8 | 22 | unit | 156.11 | 1117.5 | 8 / 16 | 48434 x 65934 (d16) |
+| plane_s10_imag_65521 | 8 | 22 | unit | 153.94 | 1117.5 | 8 / 16 | 48434 x 65934 (d16) |
+| plane_s11_ratio_h_65521 | 9 | 50 | no answer | 180.14 | 1504.0 | 14 / 19 | 77482 x 251939 (d19) |
+| point0_chart_32009 | 13 | 35 | unit | 0.56 | 25.3 | 4 / 9 | 8386 x 11106 (d9) |
+| point0_chart_65521 | 13 | 35 | unit | 0.57 | 25.6 | 4 / 9 | 8386 x 11106 (d9) |
+| point0_s10_imag_32009 | 3 | 14 | unit | 0.02 | 18.9 | 3 / 5 | 19 x 28 (d5) |
+| point0_s10_imag_65521 | 3 | 14 | unit | 0.02 | 19.1 | 3 / 5 | 19 x 28 (d5) |
+| point_rab_large | 7 | 22 | unit | 0.19 | 19.9 | 5 / 10 | 2262 x 2552 (d9) |
+| point_sat_large | 6 | 22 | unit | 1.02 | 156.3 | 2 / 15 | 5884 x 6530 (d15) |
+g6 stage10/11 unrestricted matching F4 selections and sizes 53 of 54
+diag_chart largest input degree 26
+diag_dilation largest input degree 25
+g6_chart_h largest input degree 31
+g6_ratio_h largest input degree 26
+diag_s9_append 65521 0.059
+diag_append 65521 0.075
+diag_s10_r2only 65521 37.617
+diag_s9_append 32009 0.056
+diag_append 32009 0.074
+diag_s10_r2only 32009 43.636
+rounds/R1-R7/JOBS.md
+| 07:20 18 Nov | 29399635, 29399642 | M27 AXP2b v2 (guard locus 8 h0 + g0 = 0 of AXP2) at 65521 / 32009, stage 10; s1v is eliminated at stage 5 on this locus, the unknowns left are nr2, nr3, ni2 | preemptable, 32, 200G+ | **`[1]` for targets nr2 and nr3 at both primes** (65521: 7 h 42 min / 10 h 31 min, 172 / 200 GB; 32009: 5 h 58 min / 8 h 22 min). Target ni2 was not in the driver's list: submitted below |
+| 07:50 18 Nov | 29530687, 29530688 | M27 AXP2b target ni2 with nr2, nr3 appended (valid: V(base) lies in V(nr2, nr3) by the two `[1]` above) at 65521 / 32009 | preemptable, 32, 128G | **`[1]`** at both primes in < 1 s. So AXP2b is complete: on 8 h0 + g0 = 0 every stage-10 jet with s0 = 0 has nr2 = nr3 = ni2 = 0, hence s1 = 0 (CLAIM mod p) |
+swarm/X37/PRIOR_ART.md
+  (M25 `result.md`). **Rerun today on (1, 6, s0), stage 10: `[1]`** (guards s0, s0 + 2; generator 68 s; 20 conditions
+  of 212-2164 terms in 5 unknowns; msolve 132 s on 2 threads, peak 651 MB, max F4 degree 12, largest matrix 25638 x
+  15:45). Reproduced today: generator 200 s, 28 conditions <= 3302 terms (degree <= 25); target nr2 killed at 2.0 GB
+  after 507 s (2 threads; last F4 step in degree 13, largest matrix 3.2e5 x 5.0e5). M25's variables (M27 `ax2_par.py
+  --h0 sym --g0 5 --s0 0`): generator 40 min, 26 conditions <= 3038 terms, guard h0 only; msolve > 3 GB after 177 s
+   132 s, 651 MB, one prime). Benchmark (i) on a two-parameter plane (h0 fixed), where M25's generator fails.
+swarm/M25/NOTES.md
+  generated in 70 s, stage 10 exceeds 3 GB; guards met: g0 + 1 (W = -2, X29's special value) and two more linear factors in g0.
+- 03:52 Axis-type, two parameters (g, s) symbolic, h = 3 (par_pt.py --a0 0 --g0 sym --s0 sym): stage 9 in 171 s (8 conditions),
+  stage 10 exceeds 3 GB in the generator: cluster job AX. The parameter guard of g''' is s + 2h (checked: h = 2 gives s + 4,

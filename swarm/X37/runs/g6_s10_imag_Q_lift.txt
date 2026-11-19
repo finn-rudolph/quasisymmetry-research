@@ -1,0 +1,4 @@
+Second chart g6 stage 10 variables ['h0', 'a6v', 's1v', 's2v', 's5v', 'nr3'] rows 21 guard 16*h0^2*s1v + 6*h0*s1v
+NO ANSWER: Singular exceeded 100 s.
+Command exited with non-zero status 1
+whole run 100.99 s, peak 71140 KiB
