@@ -1,0 +1,4 @@
+BUILT {"L": 10, "h0": "91", "s0": "1", "M": 1, "p": 101, "raw": 28, "equations": 16, "active": ["s1", "s2", "s3", "nr2", "nr3", "ni2", "ni3", "ni4", "ni5", "ni6"], "maxdeg": 13, "terms": 7566, "seconds": 149.6}
+TESTFILE base swarm/M48/runs/adA_p101_L10_base.ms vars 11 eqs 17
+BUILT {"L": 10, "h0": "2", "s0": "1", "M": 1, "p": 65521, "raw": 28, "equations": 16, "active": ["s1", "s2", "s3", "nr2", "nr3", "ni2", "ni3", "ni4", "ni5", "ni6"], "maxdeg": 13, "terms": 7608, "seconds": 229.3}
+TESTFILE base swarm/M48/runs/adA_p65521_L10_base.ms vars 11 eqs 17

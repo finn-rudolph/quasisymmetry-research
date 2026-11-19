@@ -1,0 +1,12 @@
+CORE {"tag": "core9_sym_p101", "guards": ["g1", "h", "s"], "variables": ["k3v1", "k3v3", "k4v4", "h", "s", "g1"], "parameters": ["h", "s", "g1"], "n": 5, "degrees": [29, 23, 18, 16, 13], "terms": [453
+ROW s=2 hits [(9, 1)] noans []
+ROW s=1 hits [(91, 1)] noans []
+ROW s=3 hits [(19, 1), (59, 1)] noans []
+ROW s=5 hits [(23, 1)] noans []
+ROW s=6 hits [(11, 1)] noans []
+ROW s=8 hits [(68, 1), (73, 1), (97, 1)] noans []
+ROW s=10 hits [(43, 1)] noans []
+ROW s=9 hits [(27, 1)] noans []
+ROW s=12 hits [(89, 1)] noans []
+ROW s=15 hits [(90, 1)] noans []
+ROW s=16 hits [(50, 1)] noans []

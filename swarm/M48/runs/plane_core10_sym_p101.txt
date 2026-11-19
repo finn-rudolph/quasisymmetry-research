@@ -1,0 +1,1 @@
+{"s": 1, "p": 101, "hrange": [1, 100], "unit": 100, "hits": [], "noans": [], "seconds": 31.7}

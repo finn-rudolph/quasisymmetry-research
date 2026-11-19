@@ -1,11 +1,11 @@
-Last updated 2026-11-19 05:06 by M48 (Claude Opus 5.5, continuing after the Fable agent hit a usage limit)
+Last updated 2026-11-19 05:16 by M48 (Claude Opus 5.5, continuing after the Fable agent hit a usage limit)
 
 # M48 NOTES: (AX0)(i) at stage 10 for all (h, s, g_1)
 
 **Status (04:58): Gate A passed (orchestrator).** Core built with (h, s, g1) symbolic at stages 9 and 10 (seconds).
 **Line s = 1 DECIDED at 65521: chart Q = 0 `[1]` (12 s; Singular 125 s) and chart Q != 0 `[1]` (721 s, 2 GB).**
-Line s = 2 at 65521: chart Q = 0 `[1]` (15 s); chart AN running. Controls pass. Next: second line, second prime (32003),
-then the one symbolic cluster job / census fallback, result.md.
+**Line s = 2 DECIDED at 65521: chart Q = 0 `[1]` (15 s), chart AN `[1]` (885 s, 2 GB).** Second prime 32003 running
+(line s = 1: chart B `[1]` 15 s; AN running). Cluster request C10SYM registered (05:03). Census fallback running.
 
 ## Files
 - `j48.py`: library. `build_raw(L, h, s, p)` = model J (X29 exporter, ParModel copied from `swarm/M34/ax0_par.py`) with
@@ -90,14 +90,24 @@ then the one symbolic cluster job / census fallback, result.md.
   B and AN, 65521 then 32003. Generator tested locally (100 s; targets lint clean; B target identical, sha256
   6b25c452..., to the earlier `core10_sym_B` input: the build is deterministic).
 
+- 05:02 **line s = 2, stage 10, 65521: chart AN UNIT in 885 s, 1984 MB** (`runs/line10_hsym_s2_p65521.AN.txt`); with
+  chart B (15 s) the line s = 2 is decided mod 65521 (CLAIM, one prime).
+- 05:04 line s = 1 at 32003: core rebuilt at 32003 (`runs/line10_hsym_s1_p32003.build.txt`), chart B UNIT (15 s, -l 2).
+- 05:10 K40 second ENGINE (model A, M35's pcross via `ax0_adapted48.py`, own writer) at stage 10, inputs lint clean,
+  solved by msolve AND Singular std (`solvefile.py`, Singular text by `ms2sing.py`): (h, s) = (91, 1) mod 101: unit /
+  unit (the stage-9 control point: at stage 9 both solvers give vdim 1, so the leg detects non-units); (2, 1) mod
+  65521 (on the line s = 1): unit / unit. Model J agrees on both slices.
+- 05:12 stage-9 plane census at p = 101 (positive control of `census_plane.py`, rows s = 1..16, then stopped): a hit
+  on 13 of 16 rows (the stage-9 curve); rows 1-3 reproduce the line hunts exactly ((91,1), (9,2), (19,3), (59,3)),
+  i.e. the specialised symbolic core and the line cores agree (`runs/plane_core9_sym_p101.txt`).
+- `whom.py`: no weights (no scaling symmetry) on the symbolic core and the line core (confirms PRIOR_ART).
+
 ## Running
-- 04:58 (Opus continuation) `line.sh sym 2 65521`: chart B UNIT (15 s, `runs/line10_hsym_s2_p65521.B.txt`); chart AN
-  (msolve -l 44 -m 300, 9+1 eqs of degree <= 20) running, cap 1700 s -> `runs/line10_hsym_s2_p65521.AN.txt`.
-- hunt10 (p = 113 left) -> `runs/hunt10.txt`; hunt9 positive control (p = 103 left) -> `runs/hunt9.txt` (stage 9 hits at
-  p = 101: s = 1 h = 91; s = 2 h = 9; s = 3 h = 19, 59: the stage-9 curve meets every line, as expected).
-- Singular std on chart AN of the line s = 1 (`runs/l10s1_AN_d20_sing.txt`, cap 1200 s, one core).
-- ended: `chart.py --core line10_s1_p65521__bl --chart native --guard h` (blow-up of the g1 = 0 family, `blow.py`): no
-  answer in 300 s (experiment; the line is decided by the charts anyway).
+- `line.sh sym 1 32003` (AN, -l 2 -m 300) then `line.sh sym 2 32003` -> `runs/line10_hsym_s{1,2}_p32003.*.txt`.
+- `census10.sh "101 103 107 109 113" 10 2`: stage-10 half planes (s = 1..(p-1)/2, all h) -> `runs/plane_core10_sym_p*.txt`,
+  summaries `runs/census10_planes.txt`.
+- core of the guard locus h = 0 (s, g1 symbolic) -> `runs/h0_10_p65521.build.txt`.
+- cluster C10SYM: registered, not yet submitted.
 
 ## Dead ends
 (none yet)
