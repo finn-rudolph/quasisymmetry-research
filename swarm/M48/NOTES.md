@@ -1,11 +1,11 @@
-Last updated 2026-11-19 05:24 by M48 (Claude Opus 5.5, continuing after the Fable agent hit a usage limit)
+Last updated 2026-11-19 05:34 by M48 (Claude Opus 5.5, continuing after the Fable agent hit a usage limit)
 
 # M48 NOTES: (AX0)(i) at stage 10 for all (h, s, g_1)
 
 **Status (04:58): Gate A passed (orchestrator).** Core built with (h, s, g1) symbolic at stages 9 and 10 (seconds).
 **Line s = 1 DECIDED at 65521: chart Q = 0 `[1]` (12 s; Singular 125 s) and chart Q != 0 `[1]` (721 s, 2 GB).**
 **Line s = 2 DECIDED at 65521: chart Q = 0 `[1]` (15 s), chart AN `[1]` (885 s, 2 GB).** **Guard locus h = 0 (s, g1 symbolic)
-DECIDED at 65521: native `[1]` in 119 s.** Second prime switched to 65519 (speed: -l 44 is 3-4x faster than -l 2). Cluster C10SYM
+DECIDED at 65521 AND 65519: native `[1]` in 119 s / 163 s.** Second prime switched to 65519 (speed: -l 44 is 3-4x faster than -l 2). Cluster C10SYM
 submitted 05:07 (65521, jobs 29629335 B, 29629338 AN). Census fallback running.
 
 ## Files
@@ -116,11 +116,22 @@ submitted 05:07 (65521, jobs 29629335 B, 29629338 AN). Census fallback running.
   16 k3v3^2 - 2 k3v3 + s g1 = 0; no scaling symmetry (`whom.py`). So no stage-10 (AX0)(i) jet with h = 0, s g1 != 0
   mod 65521 (CLAIM, one prime).
 
+- 05:19 **h = 0 at the second prime 65519: `[1]`** (core rebuilt mod 65519, native, guard s g1; 163 s, 386 MB;
+  `runs/h0_10_native_p65519.txt`). So h = 0 is decided at two primes (CLAIM).
+- 05:19 chart B with g1 ELIMINATED through Q = 0 (`chartB_sub.py`, Lemma 5 of `theorem.md`): on the line s = 1 mod
+  65521 `[1]` in 7.4 s (6 -> 5 variables), agreeing with chart B. Symbolic version (h, s): 17 equations in k3v1, k3v3,
+  k4v4, h, s, degrees 14..41, guard h s Q0 (1.38 MB input): to be run after the lines.
+- line hunts complete: stage 10, s = 1, 2, 3 at p = 101, 103, 107, 109, 113 (15 lines, 1584 slices): all unit, no hit;
+  stage 9 control, s = 1, 2, 3 at p = 101, 103: a hit on every line (h = 91; 9; 19, 59; 85; 1; 56).
+- 05:30 model A at (h, s) = (0, 1) mod 65521 built (16 variables, 23 equations; input
+  `runs/adA_h0s1_p65521_L10_base.ms`); the first solve's output line was lost (my pipe kept the wrong line); re-solving.
+
 ## Running
-- `line.sh sym 1 65519` then `line.sh sym 2 65519` (charts B and AN, -l 44 -m 300) -> `runs/line10_hsym_s{1,2}_p65519.*`.
-- h = 0 at 65519 (core + native) -> `runs/h0_10_native_p65519.txt`.
-- model A at (h, s) = (0, 1) mod 65521, stage 10 -> `runs/adA_L10_h0_build.txt` (overwrites the (2, 1) input file name).
-- `census10.sh "101 103 107 109 113" 10 2`: stage-10 half planes -> `runs/plane_core10_sym_p*.txt`, `runs/census10_planes.txt`.
+- `line.sh sym 1 65519` (chart B `[1]` 14 s; chart AN running) then `line.sh sym 2 65519`.
+- Singular std on the whole h = 0 statement (s, g1 symbolic; text written by chart.py from flint) -> `runs/h0_10_sing.txt`.
+- model A (0, 1) mod 65521: msolve + Singular -> `runs/adA_L10_h0_build.txt`.
+- `census10.sh "101 103 107 109 113" 10 2`: stage-10 half planes -> `runs/plane_core10_sym_p*.txt` (p = 101: 27 of 50 rows,
+  2700 points, all unit at 05:24).
 - cluster C10SYM at 65521: jobs 29629335 (B), 29629338 (AN), 32 cores, 380 GB, 24 h.
 
 ## Dead ends

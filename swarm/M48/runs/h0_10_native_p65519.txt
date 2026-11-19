@@ -1,0 +1,1 @@
+"linalg": 44, "seconds": 163.04, "rss_mb": 386, "returncode": 0, "timed_out": false, "elim": 0, "answer": "unit"}

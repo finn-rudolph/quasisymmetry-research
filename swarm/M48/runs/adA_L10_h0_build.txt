@@ -1,0 +1,3 @@
+BUILT {"L": 10, "h0": "0", "s0": "1", "M": 1, "p": 65521, "raw": 28, "equations": 22, "active": ["s1", "s2", "s3", "s4", "s5", "nr2", "nr3", "nr4", "nr5", "nr6", "ni2", "ni3", "ni4", "ni5", "ni6"], "maxdeg": 9, "terms": 6715, "seconds": 170.8}
+TESTFILE base swarm/M48/runs/adA_p65521_L10_base.ms vars 16 eqs 23
+[sw] 10 min since your last sync: update swarm/M48/NOTES.md, then run  swarm/sw sync M48 <TAG> "..."
