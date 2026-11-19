@@ -1,4 +1,4 @@
-Last updated 2026-11-19 04:10 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-19 04:16 by the orchestrator (Claude Opus 5.5)
 
 # Knowledge base: lessons across all rounds
 
@@ -87,6 +87,9 @@ K1-K37: added 2026-11-18, extracted from rounds 1-7 by three agents and merged b
 - Evidence: CLAIM mod p; the pattern is heuristic. Source: referee M31, M34 addenda 2-3; M35 `result.md` 4.2; M26 A5
 - Reopen if: a lemma needs the lowest stage: then eliminate to the parameters and certify the exceptional set (K23).
 
+- Update (M41, 19 Nov): (AX)(ii-a) on h0 = 0: finite exceptional set at stage 9 (census hits at 8 of 15 primes, +- pairs,
+  one jet each), none at stage 10 at the 57 primes tested; (AX)(i) on h0 = 0: stage 9 fails on what looks like a curve
+  (about 1/p of sampled points, 7 primes), stage 10 holds at every F_p-point of 11 primes (M41, referee of M41).
 ### K8. Exceptional loci without real points are common: plan the real step
 - Lesson: Several statements fail over C only on loci without real points (4h^2 + k^2 = 0 and similar), so a non-unit
   ideal over Q or F_p is often no counterexample. Plan from the start: eliminate to the parameters and show the
@@ -480,6 +483,26 @@ K1-K37: added 2026-11-18, extracted from rounds 1-7 by three agents and merged b
   Positive control: L(z5) jumps 0 -> 2 on h0 = s0, where the stage-9 core escapes.
 - Evidence: proved (M46 Lemma E, Theorem 1, ACCEPTED). Source: `swarm/M46/theorem.md` Sec. 2, 5, `REVIEW.md`; added
   2026-11-19 by the referee of M46
+
+### K54. F_p census with a calibrated positive control: where a pointwise statement fails
+- Lesson: To locate the exceptional parameters of a finite statement, test every F_p-point of the parameter space at
+  many primes (stored symbolic export, mod-p pre-elimination with parameter pivots as guards, guard loci through the
+  raw conditions: 0.2-1.3 s per point). A generic sign-symmetric Galois orbit shows F_p-points at 1 - e^(-1/2) = 39 %
+  of primes (an S_n orbit at 63 %), so a negative needs 15-25 primes; components defined over Q give ~p^dim points.
+- Scope: (AX)(ii-a) over F_p^2 at 25 primes and (i) over F_p^3 at 11 primes, stage 10 (2.2 M points, about 10^3
+  core-h, no hit); controls (ii-b) stage 9 (56 of 143 primes) and (ii-a) stage 9 on h0 = 0 (8 of 15). Blind to orbits
+  whose Galois group rarely fixes a point (regular action: 1/n per prime); a hit cannot be lifted pointwise (CRT works
+  on a line eliminant). A census is evidence, never a proof.
+- Evidence: CLAIM mod p (census), heuristic (reading). Source: M41 `result.md`, `census.py`, `REVIEW.md`; added
+  2026-11-19 by the referee of M41
+
+### K55. (AX) systems are odd-even symmetric in the parameters
+- Lesson: M31's (AX) conditions are invariant up to sign under (h0, g0, s0) -> -(h0, g0, s0) with a_n, s_j, ni_n
+  odd and nr_n even. Every exceptional set is symmetric (hits come in +- pairs), a census needs half the points, and
+  an eliminant on a line through the origin is even (chart u = t^2 halves its degree).
+- Scope: M31's exports (ii-a), (i), (ii-b) at stages 9-10; the u-chart did not make the h0 = 0 eliminant fit in 3 GB.
+- Evidence: exact (supports; referee's evaluation check). Source: M41 `sign_symmetry.py`, `even_line.py`; added
+  2026-11-19 by the referee of M41
 
 ## C. Process
 

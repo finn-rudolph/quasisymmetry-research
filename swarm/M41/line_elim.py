@@ -159,7 +159,7 @@ def main(argv=None):
             rec['coeffs'] = [int(c) for c in E.coeffs()]
             fac = E.factor()[1]
             rec['factor_degrees'] = sorted([(q.degree(), e) for q, e in fac])
-            rec['roots'] = sorted(int(-q[0] * pow(int(q[1]), -1, p) % p) for q, e in fac if q.degree() == 1)
+            rec['roots'] = sorted(int(-q[0] / q[1]) for q, e in fac if q.degree() == 1)
             ans = None
     if ans is None:
         pass
@@ -191,7 +191,7 @@ def main(argv=None):
         rec['coeffs'] = [int(c) for c in E.coeffs()]
         fac = E.factor()[1]
         rec['factor_degrees'] = sorted([(q.degree(), e) for q, e in fac])
-        rec['roots'] = sorted(int(-q[0] * pow(int(q[1]), -1, p) % p) for q, e in fac if q.degree() == 1)
+        rec['roots'] = sorted(int(-q[0] / q[1]) for q, e in fac if q.degree() == 1)
         rec['t_power'] = next((e for q, e in fac if q.degree() == 1 and int(q[0]) == 0), 0)
     print(json.dumps(rec), flush=True)
     if a.json:

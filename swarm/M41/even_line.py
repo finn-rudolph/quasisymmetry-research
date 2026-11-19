@@ -125,7 +125,7 @@ def main(argv=None):
             rec.update(status='eliminant in u = g0^2', degree=E.degree(), coeffs=[int(c) for c in E.coeffs()])
             fac = E.factor()[1]
             rec['factor_degrees'] = sorted([(q.degree(), e) for q, e in fac])
-            rec['roots_u'] = sorted(int(-q[0] * pow(int(q[1]), -1, p) % p) for q, e in fac if q.degree() == 1)
+            rec['roots_u'] = sorted(int(-q[0] / q[1]) for q, e in fac if q.degree() == 1)
             rec['roots_g0'] = sorted(x for x in range(1, p) if x * x % p in rec['roots_u'])
     print(json.dumps(rec), flush=True)
     if a.json:
