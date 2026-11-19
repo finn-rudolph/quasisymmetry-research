@@ -1,4 +1,4 @@
-# Last updated 2026-11-19 14:59 by M57
+# Last updated 2026-11-19 15:29 by M57
 """closure_check.py: the modular half of Lemma C (theorem.md): from the EXACT certificates A, B, C (recon_biv.py JSON;
 A, B the main pair, C the third), at a prime P:
   - reduce the stripped denominators A', B', C' (monomial content removed) mod P; assert that P divides no h-leading

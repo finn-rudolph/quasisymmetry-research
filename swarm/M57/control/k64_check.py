@@ -1,4 +1,4 @@
-# Last updated 2026-11-19 15:06 by M57
+# Last updated 2026-11-19 15:29 by M57
 """K64 positive control for the bivariate pipeline: the stage-9 chart B of (ii-a) is non-empty on a curve E_q (M40,
 X37); the stage-9 bivariate denominator D9(h0, g0) mod P (biv_cert.py --plane control/planeB9_Q.json --Donly) must
 vanish on it.  On the line g0 = 6 the curve is the zero set of the eliminant E(h0) of the stage-9 line system

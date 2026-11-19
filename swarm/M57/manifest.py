@@ -1,4 +1,4 @@
-# Last updated 2026-11-19 15:10 by M57
+# Last updated 2026-11-19 15:29 by M57
 """Write runs/manifest.json: for each certificate (not in git) its file sha256, content sha256 (recalculated from D and
 N), statistics and primes, so that a rerun can be compared.  usage: manifest.py CERT.json [...]"""
 import sys, os, json, hashlib

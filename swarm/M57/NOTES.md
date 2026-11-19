@@ -1,12 +1,13 @@
-Last updated 2026-11-19 15:27 by M57 (Claude Opus 5.5)
+Last updated 2026-11-19 15:29 by M57 (Claude Opus 5.5)
 
 # M57 NOTES: (AX)(ii-a) second target (chart B) exact over Q for all (h0, g0), g0 != 0, stage 10
 
-**Status (15:27):** ALL COMPUTATIONS DONE. Theorem 2 (second target of (ii-a), stage 10, all (h0, g0) with g0 != 0)
-exact: three certificates (degasc, nat, degasc_rev) verified by flint and Singular, faults caught, stable recon;
-Lemma C: exact local bounds (exact_geom, origin_exact) attained by the modular resultants at 3 primes
-(closure_check), Singular resultant spot check AGREE; K57 AGREE (2 points); K64 passed. Remaining: finish
-theorem.md/result.md wording, sync, stop. No cluster request (route (a) closed the lemma).
+**Status (15:29): LANE DONE.** Theorem 2 (second target of (ii-a), stage 10, all (h0, g0) with g0 != 0) exact over Q,
+unrefereed: `theorem.md`, `result.md`. Three certificates verified by flint and Singular (faults caught), stable recon,
+deterministic engine; Lemma C: exact local bounds (two checkers: exact_geom/origin_exact and lemma_c_check2) attained
+by the modular resultants at three primes (closure_check), Singular resultant spot check AGREE; K57 AGREE (2 points);
+K64 passed. No cluster request. Certificates (37-162 MB) and per-prime files stay in work/ (git-ignored, 1.1 GB on
+/home); `rerun.sh` regenerates everything (content hashes: runs/manifest.json).
 
 ## Layout
 - `prior/`: the prior-art checker's scripts (copied from its scratchpad, unchanged; biv.py, bivN.py, crt.py, res2.py,
@@ -74,3 +75,5 @@ generator: rows and guard identical.
   closure_check from the exact certs at 2147483647, 2147483587, 536870909: deg S12 31535, ord_g 2425, gcd(S12, S13)
   = g^2389 at all three: ALL CONDITIONS HOLD. res_xcheck (Singular resultant at 3 random c mod 536870909): AGREE.
   factor_modp: degasc irreducible (161); nat (215, 8); degasc_rev (214, 1, 1, 1) mod 2 primes. manifest written.
+- 15:28 lemma_c_check2.py (independent code) confirms all exact data of Lemma C (runs/lemma_c_check2.txt).
+  Engine determinism: rerun of degasc prime 5 gives identical D and N arrays. rerun.sh completed (all steps listed).

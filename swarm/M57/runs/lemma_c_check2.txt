@@ -1,0 +1,13 @@
+(i) A: total degree 161, coefficient of h^161 non-zero: True
+(i) B: total degree 223, coefficient of h^223 non-zero: True
+(ii) A: claimed vertices in the support: True; every support point on or above every edge line: True
+(ii) B: claimed vertices in the support: True; every support point on or above every edge line: True
+(ii) branch-sum bound over the edges of A against B: 2407 (expected 2407)
+(ii) A: (1,3)-weighted order 55; face polynomial at 64/3 = 0; strict transform at (0, 64/3): c00 = 0, c10 = 0, c01 != 0: True, c20 != 0: True -> local polygon (0,1)-(2,0): True
+(ii) B: (1,3)-weighted order 89; face polynomial at 64/3 = 0; strict transform at (0, 64/3): c00 = 0, c10 = 0, c01 != 0: True, c20 != 0: True -> local polygon (0,1)-(2,0): True
+(ii) lower bound at the origin: 2407 + min(2*1, 1*2) = 2409
+(iii) A: q4 multiplicity in F(h, 0): 2, in [g^1]F: 1
+(iii) B: q4 multiplicity in F(h, 0): 2, in [g^1]F: 1
+(iv) A: weighted order at [0:1:0] = 78 (expected 78)
+(iv) B: weighted order at [0:1:0] = 112 (expected 112)
+RESULT (Lemma C exact data, second checker): ALL CONFIRMED

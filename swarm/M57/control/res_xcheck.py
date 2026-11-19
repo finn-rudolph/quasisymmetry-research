@@ -1,4 +1,4 @@
-# Last updated 2026-11-19 15:11 by M57
+# Last updated 2026-11-19 15:29 by M57
 """Independent spot check of the modular resultants of Lemma C (K40): Singular (its own resultant, characteristic P,
 polynomials written here from the exact certificates) evaluates Res_h(A'(h, c), B'(h, c)) and Res_h(A'(h, c), C'(h, c))
 at random c; they must equal S12(c), S13(c) of closure_check.py / res_modp.py (saved with --save in res_modp.py

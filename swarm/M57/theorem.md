@@ -1,4 +1,4 @@
-Last updated 2026-11-19 15:26 by M57 (Claude Opus 5.5)
+Last updated 2026-11-19 15:29 by M57 (Claude Opus 5.5)
 
 # M57: (AX)(ii-a), second target, exact over Q on the whole (h0, g0)-plane (stage 10)
 
@@ -13,8 +13,8 @@ irreducible over Q). For every complex (h0, g0) with h0 g0 (16 h0 + g0) D'_1(h0,
 stage-10 jet with nr2 = 0 has ni2 = 0.
 
 **Theorem 2 (all parameters).** For every complex (h0, g0) with g0 != 0, every invariant vacuum stage-10 jet
-(k0 = 1, s0 = 0) with nr2 = 0 has ni2 = 0. That is: the second target of (AX)(ii-a) holds at stage 10 over every field
-of characteristic 0 (here: over C) for all parameters.
+(k0 = 1, s0 = 0) with nr2 = 0 has ni2 = 0. That is: the second target of (AX)(ii-a) holds at stage 10 for all
+parameters, over C (hence over every field of characteristic 0).
 
 Status: exact (three certificates over Q[h0, g0] checked as polynomial identities by two independently written programs,
 faults injected; Lemma C below: exact local bounds plus one exact modular computation); unrefereed.
@@ -27,9 +27,9 @@ line g0 = 6 (M53 Theorem 1, ACCEPTED).
 - If 16 h0 + g0 = 0: the raw stage-5 row D[0,0,1] reads (16 h0 + g0) b1 + g0 y2 = 0 on r2 = 0, so g0 y2 = 0: impossible.
 - If h0 = 0: X37's exact certificate on h0 = 0 for all g0 != 0 (ACCEPTED, `swarm/X37/REVIEW.md` verdict 2).
 - Otherwise h0 g0 (16 h0 + g0) != 0 and B = b1 != 0 (stage-5 row). X37's chart B maps J to a common zero
-  x = (a6v, s1v, s2v, s5v, nr3, tt) of the 22 integer polynomials F_1..F_21 (rows of `swarm/M53/runs/planeB_Q.json`,
-  sha256 9630d264bbd6e767430628ea29f43776ce6458a14bdd72a2670939ff04ce8e59) and F_22 = G tt - 1,
-  G = h0 g0 (16 h0 + g0) s1v, at the parameters (h0, g0). (`control/build_plane.py 10` rebuilds the plane file from
+  x = (a6v, s1v, s2v, s5v, nr3, tt) of the 21 integer polynomials F_1..F_21 (rows of `swarm/M53/runs/planeB_Q.json`,
+  sha256 9630d264bbd6e767430628ea29f43776ce6458a14bdd72a2670939ff04ce8e59) and of F_22 = G tt - 1,
+  G = h0 g0 (16 h0 + g0) s1v (tt = 1/G), at the parameters (h0, g0). (`control/build_plane.py 10` rebuilds the plane file from
   X37's generator with rows and guard identical to M53's file: a serialisation check, not a second construction.)
 
 **Certificates.** For three column orders k (the fixed-support linear system of `runs/gen.supp.json`: cofactor supports
@@ -100,7 +100,8 @@ and ord F(x^2, y) = ord_(2,1) F.
 (N) Newton polygons (k = C). Let F, G in C[[h, g]] have no common factor and convenient Newton polygons N_F, N_G (they
 meet both axes). Then
         i_0(F, G) = MV(N_F, N_G) + sum_(k, tau) i_(0, tau)(F~_k, G~_k)  >=  MV(N_F, N_G) + (any sub-sum),
-MV = mixed covolume; the sum runs over the common edge directions of weight (1, k) (h weight 1, g weight k; branches
+MV(N_F, N_G) = V(N_F + N_G) - V(N_F) - V(N_G) (mixed covolume; V = area of the part of the quadrant below the
+polygon, + = Minkowski sum); the sum runs over the common edge directions of weight (1, k) (h weight 1, g weight k; branches
 g ~ tau h^k) and the common non-zero roots tau of the two face polynomials (sum of c_ab tau^b over the edge);
 F~_k(h, s) = F(h, h^k s) / h^(w_k(F)), w_k = (1, k)-weighted order (strict transform in the chart g = h^k s).
 Proof: i_0(F, G) = sum over the branches gamma of F of ord_t G(gamma(t)) (classical; e.g. Casas-Alvero, Singularities
@@ -133,7 +134,8 @@ sum_(P in A cap B at infinity) i_P >= 4368 =: L_inf.
 
 A, B, C reduced mod p (no h-leading coefficient divisible by p); S-bar = Res_h(A-bar, B-bar),
 T-bar = Res_h(A-bar, C-bar), each by evaluation at d_A d_B + 1 points, interpolation and 20 check points:
-deg S-bar = 31535 = 161 * 223 - 4368, ord_g S-bar = 2425, and gcd(S-bar, T-bar) = g^2389 (a power of g).
+deg S-bar = 31535 = 161 * 223 - 4368, ord_g S-bar = 2425, and gcd(S-bar, T-bar) = g^2389 (a power of g). The same
+three numbers at p = 2147483587 and p = 536870909 (one prime suffices for the proof).
 
 ### 3.4 Proof of Lemma C
 
@@ -145,8 +147,8 @@ deg S = 31535 and p does not divide the leading coefficient of S.
 (3) Suppose A = B = C = 0 at (h0, g0) with g0 != 0. Resultants lie in the ideals, so S(g0) = 0 and T(g0) = 0 with
 T = Res_h(A, C) (T mod p = T-bar). Let m in Z[g] be the primitive minimal polynomial of g0; m(0) != 0. Write
 S = g^2425 S*, S*(0) prime to p by (1). m divides S* and T in Z[g] (Gauss); its leading coefficient divides that of S,
-prime to p, so m-bar has degree deg m >= 1. m-bar divides S*-bar (prime to g) and T-bar, hence gcd(S-bar, T-bar) = g^2389,
-and is prime to g: m-bar is a constant. Contradiction. QED
+prime to p, so m-bar has degree deg m >= 1. m-bar divides S*-bar and T-bar, hence divides gcd(S-bar, T-bar) = g^2389;
+it also divides S*-bar, which is prime to g (S*(0) prime to p). So m-bar is a constant. Contradiction. QED
 
 ## 4. Evidence, controls and reproduction
 
@@ -160,7 +162,11 @@ and is prime to g: m-bar is a constant. Contradiction. QED
 - **Reconstruction stability.** The same content hash from 40 and from 64 primes (degasc), from 55 and from 80 primes
   (nat), from 60 and from 90 primes (degasc_rev). Every prime gave the same shapes, supports and degrees; the spare interpolation lines
   (10-14 above the h0-degree) vanished at every prime.
-- **Exact local data** (Sec. 3.2): `exact_geom.py`, `origin_exact.py` on the exact certificates (runs/*.txt).
+- **Exact local data** (Sec. 3.2): `exact_geom.py`, `origin_exact.py` on the exact certificates
+  (`runs/exact_geom.txt`, `runs/origin_exact.txt`), and a second, independently written checker `lemma_c_check2.py`
+  (plain integers and Fractions: support above the claimed Newton edges, branch-sum bound 2407, face polynomials zero
+  at 64/3, strict-transform coefficients, q4 multiplicities, weighted orders): ALL CONFIRMED
+  (`runs/lemma_c_check2.txt`). Irreducibility data `runs/factor_modp.txt`.
 - **Modular part** (Sec. 3.3): `closure_check.py` from the exact certificates at 2147483647, 2147483587 and
   536870909: the same numbers at all three (`runs/closure_check.txt`). Independent spot check (K40): Singular's own
   `resultant` of A'(h, c), B'(h, c) and of A'(h, c), C'(h, c) at three random c mod 536870909 equals the interpolated
