@@ -1,4 +1,4 @@
-Last updated 2026-11-19 10:36 by M52 (Claude Opus 5.5)
+Last updated 2026-11-19 10:42 by M52 (Claude Opus 5.5)
 
 # M52 notes: (AX)(ii-a) first target, all (h0, g0), split symbolic core
 
@@ -168,7 +168,12 @@ chart AN, afterok B; 65521; out/M52/IIA10_65521_{B,AN}; submitted 10:20). Local:
   9 unknowns g0, a2..a6, nr2, nr3, ni2, degree <= 22; built in 155 s): NO ANSWER, SIGSEGV at 144 s, 2.26 GB
   (`runs/engine_line_h1_p65521.txt`). The independent engine without the nr2-chart reductions is too large for a
   local line.
-- 10:38 pcross pointwise on the planted set at p = 113, g0 = 6 (`engine_ctrl.py`): running.
+- pcross pointwise on the planted set at p = 113, g0 = 6 (`engine_ctrl.py`, `runs/engine_ctrl_p113.txt`): stage-9
+  pcross system + L (translated) with nr2 g0 (8h0+g0) inverted: NON-UNIT (vdim 1, one jet) at exactly h0 = 32, 43,
+  52, 92, unit at h0 = 1, 2, 3, 10, 50, 77, 100. Three routes agree on the planted set: this lane's symbolic line
+  pipeline (chart.py + Singular eliminant), M41's census (same core rows, its own elimination/solver), and pcross
+  (independent exporter).
+- 10:43 full chart AN on h0 = 1, ONE thread (less address space), -m 300, 2700 s (`runs/lANr_h1_all_t1.txt`).
 
 ## Next
 - chart AN on g0 = 6 with the subset, -l 44 -m 300, 4 threads, 25 min; then h0 = 1; chart B subsets; plane.

@@ -1,0 +1,11 @@
+PT {"p": 113, "h0": 32, "g0": 6, "answer": "NON-UNIT vdim 1", "seconds": 0.06}
+PT {"p": 113, "h0": 43, "g0": 6, "answer": "NON-UNIT vdim 1", "seconds": 0.07}
+PT {"p": 113, "h0": 52, "g0": 6, "answer": "NON-UNIT vdim 1", "seconds": 0.05}
+PT {"p": 113, "h0": 92, "g0": 6, "answer": "NON-UNIT vdim 1", "seconds": 0.06}
+PT {"p": 113, "h0": 1, "g0": 6, "answer": "unit", "seconds": 0.06}
+PT {"p": 113, "h0": 2, "g0": 6, "answer": "unit", "seconds": 0.04}
+PT {"p": 113, "h0": 3, "g0": 6, "answer": "unit", "seconds": 0.06}
+PT {"p": 113, "h0": 10, "g0": 6, "answer": "unit", "seconds": 0.05}
+PT {"p": 113, "h0": 50, "g0": 6, "answer": "unit", "seconds": 0.06}
+PT {"p": 113, "h0": 77, "g0": 6, "answer": "unit", "seconds": 0.06}
+PT {"p": 113, "h0": 100, "g0": 6, "answer": "unit", "seconds": 0.06}
