@@ -131,3 +131,10 @@ Last updated 2026-11-19 16:38 by M59 (Claude Opus 5.5)
   hash: on c7_l3m4.degasc_rev it reproduces cert_line's certificate byte-for-byte in size and hash (d185d137...).
   The quintic chain now runs as `work/q5_finish.sh` (series degdesc to 200 primes, lean recon, extend to 280 / 360
   primes if needed, flint verify, M53 verify2, gcd with degasc_rev).
+- 18:58 recon pitfalls found and fixed: (1) recomputing y for the rest of a chunk after every lambda update is slow;
+  y is now computed per value; (2) an unvalidated rational reconstruction of a value whose true num/den exceed the
+  modulus returns a SPURIOUS fraction with |num|, den ~ sqrt(M); multiplying lambda by its denominator poisoned lambda
+  (4.3e6 bits!).  Now every ratrec needs 64 bits of slack (bits(num) + bits(den) <= bits(M) - 64) and must agree with
+  the check prime before lambda is enlarged (recon59.py and recon_line59.py).
+- 18:58 r1 at 47 primes: D complete, common denominator 798 bits, but 17,723 of 1,569,349 numerator coefficients need
+  a larger modulus: r1 primes 47:64 queued after r3 (`work/batches3.sh`).  r3: 14/52 primes.

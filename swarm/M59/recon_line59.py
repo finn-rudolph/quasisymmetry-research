@@ -92,7 +92,11 @@ def main():
                 stats['cheap'] += 1
             else:
                 q = cl.ratrec_int(x, M)
-                if q is None:
+                vl = int(R[K - 1, t])
+                # validate before lam is enlarged: 64 bits of slack (a spurious reconstruction has |num|, den near
+                # sqrt(M)) and the check prime
+                if (q is None or abs(q[0]).bit_length() + q[1].bit_length() > M.bit_length() - 64 or
+                        q[1] % chk == 0 or (q[0] * pow(q[1], -1, chk) - vl) % chk):
                     stats['fail'] += 1
                     t += 1
                     continue

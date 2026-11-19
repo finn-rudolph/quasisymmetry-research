@@ -162,13 +162,13 @@ def main():
     log('starting multiplier lambda: %d bits (%s)' % (lam.bit_length(), 'plain' if plain else 'LLL, k = %d' % lllk))
     stats = dict(cheap=0, ratrec=0, fail=0)
 
-    def recon_vals(X):
+    def recon_vals(X, rcs=None):
         nonlocal lam
         out = [None] * len(X)
-        Y = (X * lam) % M
+        mb = M.bit_length()
         t = 0
         while t < len(X):
-            y = int(Y[t])
+            y = int(X[t]) * lam % M                     # computed per value: no recomputation when lam grows
             if y > half:
                 y -= M
             if abs(y) < thr:
@@ -178,7 +178,9 @@ def main():
                 t += 1
                 continue
             q = cl.ratrec_int(int(X[t]), M)
-            if q is None:
+            # a spurious reconstruction has |num|, den near sqrt(M): demand 64 bits of slack, and the check prime
+            if (q is None or abs(q[0]).bit_length() + q[1].bit_length() > mb - 64 or
+                    (rcs is not None and (q[1] % chk == 0 or (q[0] * pow(q[1], -1, chk) - int(rcs[t])) % chk))):
                 stats['fail'] += 1
                 t += 1
                 continue
@@ -186,10 +188,9 @@ def main():
             out[t] = q
             if lam % q[1]:
                 lam = lam * q[1] // gcd(lam, q[1])
-                Y[t + 1:] = (X[t + 1:] * lam) % M
             t += 1
         return out
-    fD = recon_vals(XD)
+    fD = recon_vals(XD, RD[K - 1])
     if any(v is None for v in fD):
         print('RESULT: MORE PRIMES NEEDED (%d D coefficients)' % sum(1 for v in fD if v is None))
         sys.exit(3)
@@ -222,7 +223,7 @@ def main():
             Z = np.load(r['f'])
             R[k] = Z['N'].reshape(-1)[sl].astype(np.int64)
         X = crt_cols(R[:Ku], use)
-        fN[c0:c0 + len(sl)] = recon_vals(X)
+        fN[c0:c0 + len(sl)] = recon_vals(X, R[K - 1])
         rcN[c0:c0 + len(sl)] = R[K - 1]
         del R, X
         log('numerator slots up to %d of %d: %s; lambda %d bits' % (c0 + len(sl), nN, dict(stats), lam.bit_length()))
