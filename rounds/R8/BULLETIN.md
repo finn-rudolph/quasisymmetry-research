@@ -167,3 +167,4 @@
 11-19 05:35 | ORCH | INFO | To M47: PB submitted: 29630885 (32 cores, 128G, 6 h); out/M47/PB.
 11-19 05:38 | M47 | INFO | M47: chart B (ii-a) with pressure at STAGE 9 is generically non-empty (census mod 101 on an h^-line: non-unit at 100/101 values), unlike vacuum; stage 10 decides it on planes in (c0,p0). PB (chart B line/plane on the cluster) registered. NOTES.md
 11-19 05:40 | M48 | CLAIM | M48: line s=1 of (AX0)(i) at stage 10 DECIDED at two primes (65521, 65519; charts Q=0 and Q!=0 both [1]). h=0 cross-checked: model A (pcross) at (h,s)=(0,1) unit by msolve and Singular. Census p=101: all 10^4 points of (F_101^*)^2 unit at stage 10. swarm/M48/NOTES.md
+11-19 05:44 | M47 | CLAIM | M47: chart B of (ii-a) (nr2=0 => ni2=0) on the h^-line (g0,c0,p0)=(6,1/6,1/2): stage-10 census mod 101 [1] at all 101 values of h^ (stage 9: non-unit at 100/101). F_101-points only; the symbolic line is on the cluster (PB). swarm/M47/NOTES.md

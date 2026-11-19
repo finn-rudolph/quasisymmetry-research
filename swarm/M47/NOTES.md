@@ -1,4 +1,4 @@
-Last updated 2026-11-19 05:38 by M47 (Claude Opus 5.5)
+Last updated 2026-11-19 05:44 by M47 (Claude Opus 5.5)
 
 # M47 notes: (AX_p) with symbolic parameters ((ii-b) and chart B of (ii-a) at stage 10)
 
@@ -97,7 +97,9 @@ hh-dependent pivots make the pressure line hard; the (c0, p0)-plane (tails prese
 
 - Census STAGE 9, chart B (chart ni2), hh-line (g0, c0, p0) = (6, 1/6, 1/2) mod 101 (`census.py`, 52 s): non-unit
   at 100 of 101 values of hh (only hh = 88 unit). With pressure, chart B at stage 9 is generically NOT empty (the
-  tails add unknowns), unlike vacuum (M40: finitely many points per line). Stage-10 census of the same line running.
+  tails add unknowns), unlike vacuum (M40: finitely many points per line).
+- Census STAGE 10, same line mod 101 (generator 794 s): chart B `[1]` at ALL 101 values of hh (0 hits, 154 s),
+  including hh = 0 and the t-guard values. So the hh-line has no F_101-rational exceptional point at stage 10.
 - PB registered (cluster msolve on the hh-line and (hh, g0)-plane chart-B inputs, `cluster/inputs/`); G4G (guard
   loci after G4) written in cluster/README.md, not registered.
 
