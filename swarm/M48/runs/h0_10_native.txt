@@ -1,0 +1,4 @@
+CHART (abridged by M48 from the run's stdout, 05:17) core h0_10_p65521 (h = 0, s and g1 symbolic, stage 10, p = 65521), chart native,
+57 core equations (all), 11 unknowns k3v0 k3v1 k3v3 k4v1 k4v4 k5v2 k5v4 k6v1 k6v5 k7v2 k7v5 + s, g1, guard s*g1 (zg0),
+input 919314 bytes sha256 1bcf554f07a7cb9e (qslib.msolve.write_input), msolve -g 2 -l 44 -m 300 -t 2:
+answer: unit ("Grobner basis has a single element / No solution"), 119.5 s, 386 MB. F4 trace: h0_10_native.ms.log

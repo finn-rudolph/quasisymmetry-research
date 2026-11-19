@@ -1,11 +1,12 @@
-Last updated 2026-11-19 05:16 by M48 (Claude Opus 5.5, continuing after the Fable agent hit a usage limit)
+Last updated 2026-11-19 05:21 by M48 (Claude Opus 5.5, continuing after the Fable agent hit a usage limit)
 
 # M48 NOTES: (AX0)(i) at stage 10 for all (h, s, g_1)
 
 **Status (04:58): Gate A passed (orchestrator).** Core built with (h, s, g1) symbolic at stages 9 and 10 (seconds).
 **Line s = 1 DECIDED at 65521: chart Q = 0 `[1]` (12 s; Singular 125 s) and chart Q != 0 `[1]` (721 s, 2 GB).**
-**Line s = 2 DECIDED at 65521: chart Q = 0 `[1]` (15 s), chart AN `[1]` (885 s, 2 GB).** Second prime 32003 running
-(line s = 1: chart B `[1]` 15 s; AN running). Cluster request C10SYM registered (05:03). Census fallback running.
+**Line s = 2 DECIDED at 65521: chart Q = 0 `[1]` (15 s), chart AN `[1]` (885 s, 2 GB).** **Guard locus h = 0 (s, g1 symbolic)
+DECIDED at 65521: native `[1]` in 119 s.** Second prime switched to 65519 (32003: -l 2 stalls). Cluster C10SYM
+submitted 05:07 (65521, jobs 29629335 B, 29629338 AN). Census fallback running.
 
 ## Files
 - `j48.py`: library. `build_raw(L, h, s, p)` = model J (X29 exporter, ParModel copied from `swarm/M34/ax0_par.py`) with
@@ -102,12 +103,22 @@ Last updated 2026-11-19 05:16 by M48 (Claude Opus 5.5, continuing after the Fabl
   i.e. the specialised symbolic core and the line cores agree (`runs/plane_core9_sym_p101.txt`).
 - `whom.py`: no weights (no scaling symmetry) on the symbolic core and the line core (confirms PRIOR_ART).
 
+- 05:14 **32003 abandoned as second prime**: chart AN of the line s = 1 mod 32003 (msolve -l 2 -m 300; -l 44 is not
+  available below 2^15) stalled in ONE F4 round (degree 12, 302 pairs; the same round takes 2 s with -l 44 mod 65521)
+  for 9 min, then killed by me (`runs/line10_hsym_s1_p32003_AN.ms.log`, `.AN.txt`). Chart B mod 32003 was `[1]`
+  (15 s). Second prime now 65519 (> 2^15, so a `[1]` with -l 44 is sound); cluster README step 2 changed to 65519.
+- 05:16 **h = 0 (the guard locus), stage 10, (s, g1) symbolic, 65521: `[1]`** (native, guard s g1, all 57 core
+  equations; 119 s, 386 MB; `runs/h0_10_native.txt`, log `.ms.log`). Core: `core.py --h 0 --s sym` (38 s): pivots
+  constants x monomials in s, g1 (guards s, g1 = the hypotheses); 57 equations in 11 unknowns, degrees 2..17; smallest
+  16 k3v3^2 - 2 k3v3 + s g1 = 0; no scaling symmetry (`whom.py`). So no stage-10 (AX0)(i) jet with h = 0, s g1 != 0
+  mod 65521 (CLAIM, one prime).
+
 ## Running
-- `line.sh sym 1 32003` (AN, -l 2 -m 300) then `line.sh sym 2 32003` -> `runs/line10_hsym_s{1,2}_p32003.*.txt`.
-- `census10.sh "101 103 107 109 113" 10 2`: stage-10 half planes (s = 1..(p-1)/2, all h) -> `runs/plane_core10_sym_p*.txt`,
-  summaries `runs/census10_planes.txt`.
-- core of the guard locus h = 0 (s, g1 symbolic) -> `runs/h0_10_p65521.build.txt`.
-- cluster C10SYM: registered, not yet submitted.
+- `line.sh sym 1 65519` then `line.sh sym 2 65519` (charts B and AN, -l 44 -m 300) -> `runs/line10_hsym_s{1,2}_p65519.*`.
+- h = 0 at 65519 (core + native) -> `runs/h0_10_native_p65519.txt`.
+- model A at (h, s) = (0, 1) mod 65521, stage 10 -> `runs/adA_L10_h0_build.txt` (overwrites the (2, 1) input file name).
+- `census10.sh "101 103 107 109 113" 10 2`: stage-10 half planes -> `runs/plane_core10_sym_p*.txt`, `runs/census10_planes.txt`.
+- cluster C10SYM at 65521: jobs 29629335 (B), 29629338 (AN), 32 cores, 380 GB, 24 h.
 
 ## Dead ends
 (none yet)

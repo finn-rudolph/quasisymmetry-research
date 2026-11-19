@@ -1,0 +1,22 @@
+{"level": 3, "last": false, "new": 0, "equations": 0, "substitutions": 0, "terms": 0, "seconds": 0.0, "rss": 60}
+{"level": 4, "last": false, "new": 0, "equations": 0, "substitutions": 0, "terms": 0, "seconds": 0.0, "rss": 60}
+g_1 = 8*s*k3v3 + 65507*k3v0 + 4*k3v2
+g1 promoted: 1 constant substitutions
+{"level": 5, "last": false, "new": 3, "equations": 2, "substitutions": 1, "terms": 6, "seconds": 0.1, "rss": 60}
+{"level": 6, "last": false, "new": 4, "equations": 5, "substitutions": 1, "terms": 39, "seconds": 0.1, "rss": 60}
+{"level": 7, "last": false, "new": 11, "equations": 14, "substitutions": 2, "terms": 289, "seconds": 0.2, "rss": 60}
+{"level": 8, "last": false, "new": 14, "equations": 26, "substitutions": 2, "terms": 1056, "seconds": 0.4, "rss": 61}
+{"level": 9, "last": false, "new": 25, "equations": 48, "substitutions": 3, "terms": 4264, "seconds": 1.0, "rss": 64}
+{"level": 10, "last": true, "new": 27, "equations": 72, "substitutions": 3, "terms": 12301, "seconds": 3.4, "rss": 68}
+RAW {"L": 10, "h": "0", "s": "sym", "p": 65519, "raw": 72, "terms": 12301, "seconds": 10.8, "g1": "8*s*k3v3 + 65507*k3v0 + 4*k3v2"} active ['s', 'g1', 'k3v0', 'k3v1', 'k3v3', 'k4v0', 'k4v1', 'k4v2', 'k4v4', 'k5v0', 'k5v1', 'k5v2', 'k5v4', 'k6v0', 'k6v1', 'k6v2', 'k6v5', 'k7v0', 'k7v1', 'k7v2', 'k7v5', 'k8v0', 'k8v1', 'k8v6']
+raw degrees [2, 2, 2, 2, 3, 3, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8] terms [3, 3, 3, 3, 3, 3, 15, 15, 15, 16, 16, 16, 18, 18, 18, 18, 41, 41, 41, 42, 44, 49, 49, 51, 51, 57, 57, 57, 67, 67, 79, 80, 80, 103, 109, 119, 119, 120, 120, 122, 135, 135, 142, 142, 142, 142, 143, 193, 193, 201, 204, 248, 248, 253, 292, 292, 299, 300, 307, 309, 321, 322, 414, 414, 436, 438, 585, 590, 619, 620, 637, 637]
+  eliminated k8v0   pivot 6755*s                       row    585 terms ->  67 eqs, max terms     633, total    11352, 11.3s, RSS 64 MB
+  eliminated k7v0   pivot 9100*s                       row    248 terms ->  66 eqs, max terms     814, total    11589, 12.1s, RSS 64 MB
+  eliminated k7v1   pivot 38493*s*g1                   row    814 terms ->  65 eqs, max terms     797, total    10243, 12.4s, RSS 64 MB
+  eliminated k6v0   pivot 34745*s                      row    103 terms ->  64 eqs, max terms    1074, total    12834, 12.9s, RSS 64 MB
+  eliminated k6v2   pivot 39537*s*g1                   row    383 terms ->  63 eqs, max terms    1920, total    15263, 13.4s, RSS 64 MB
+  eliminated k5v0   pivot 18200*s                      row     41 terms ->  61 eqs, max terms    2313, total    17941, 14.4s, RSS 64 MB
+  eliminated k5v1   pivot 13555*s*g1                   row    152 terms ->  60 eqs, max terms    3400, total    23349, 15.4s, RSS 64 MB
+  eliminated k4v0   pivot 49139*s                      row     15 terms ->  58 eqs, max terms    4057, total    27660, 17.3s, RSS 63 MB
+  eliminated k4v2   pivot 3839*s*g1                    row     52 terms ->  57 eqs, max terms    4597, total    35054, 19.6s, RSS 63 MB
+CORE {"tag": "h0_10_p65519", "guards": ["g1", "s"], "variables": ["k3v0", "k3v1", "k3v3", "k4v1", "k4v4", "k5v2", "k5v4", "k6v1", "k6v5", "k7v2", "k7v5", "s", "g1"], "parameters": ["s", "g1"], "n": 57, "degrees": [2, 3, 3, 3, 3, 4, 4, 5, 5, 5, 5, 3, 3, 4, 5, 9, 9, 6, 6, 6, 13, 13, 12, 12, 10, 10, 5, 12, 12, 12, 10, 10, 9, 9, 9, 6, 6, 6, 10, 17, 17, 16, 16, 16, 16, 12, 12, 13, 13, 12, 12, 10, 10, 12, 11, 10, 10], "terms": [3, 12, 12, 5, 3, 9, 9, 29, 29, 29, 29, 10, 11, 11, 24, 155, 156, 46, 46, 36, 1325, 1325, 545, 545, 247, 247, 15, 564, 564, 564, 236, 236, 157, 157, 157, 57, 57, 57, 218, 4595, 4597, 2647, 2647, 2637, 2634, 830, 830, 1330, 1330, 567, 568, 249, 249, 663, 294, 235, 215], "seconds": 23.1, "rss_mb": 98}

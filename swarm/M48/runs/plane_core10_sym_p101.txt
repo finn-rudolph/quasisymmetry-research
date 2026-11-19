@@ -1,1 +1,13 @@
 {"s": 1, "p": 101, "hrange": [1, 100], "unit": 100, "hits": [], "noans": [], "seconds": 31.7}
+{"s": 2, "p": 101, "hrange": [1, 100], "unit": 100, "hits": [], "noans": [], "seconds": 83.6}
+{"s": 3, "p": 101, "hrange": [1, 100], "unit": 100, "hits": [], "noans": [], "seconds": 85.3}
+{"s": 4, "p": 101, "hrange": [1, 100], "unit": 100, "hits": [], "noans": [], "seconds": 51.0}
+{"s": 5, "p": 101, "hrange": [1, 100], "unit": 100, "hits": [], "noans": [], "seconds": 51.8}
+{"s": 6, "p": 101, "hrange": [1, 100], "unit": 100, "hits": [], "noans": [], "seconds": 31.3}
+{"s": 7, "p": 101, "hrange": [1, 100], "unit": 100, "hits": [], "noans": [], "seconds": 32.4}
+{"s": 8, "p": 101, "hrange": [1, 100], "unit": 100, "hits": [], "noans": [], "seconds": 35.5}
+{"s": 9, "p": 101, "hrange": [1, 100], "unit": 100, "hits": [], "noans": [], "seconds": 36.1}
+{"s": 10, "p": 101, "hrange": [1, 100], "unit": 100, "hits": [], "noans": [], "seconds": 34.9}
+{"s": 11, "p": 101, "hrange": [1, 100], "unit": 100, "hits": [], "noans": [], "seconds": 35.2}
+{"s": 12, "p": 101, "hrange": [1, 100], "unit": 100, "hits": [], "noans": [], "seconds": 44.8}
+{"s": 13, "p": 101, "hrange": [1, 100], "unit": 100, "hits": [], "noans": [], "seconds": 45.6}
