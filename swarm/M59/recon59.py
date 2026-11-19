@@ -176,14 +176,36 @@ def main():
     yD = accept(XD)
     failD = sum(1 for y in yD if y is None)
     log('D: %d of %d coefficients accepted as y / lambda (|y| < M / 2^64)' % (nD - failD, nD))
+    for rnd in range(4):
+        pendD = [a for a, y in enumerate(yD) if y is None]
+        if not pendD:
+            break
+        mu = lll_multiplier([XD[a] for a in pendD], M, min(len(pendD), max(lllk, 8)))
+        if mu is None:
+            break
+        new = lam * mu // gcd(lam, mu)
+        f = new // lam
+        lam = new
+        yD = [None if y is None else y * f for y in yD]
+        for a in pendD:
+            y = int(XD[a]) * lam % M
+            if y > half:
+                y -= M
+            if abs(y) < thr:
+                yD[a] = y
+        log('D round %d: multiplier enlarged by %d bits; %d D coefficients pending' % (
+            rnd + 1, f.bit_length(), sum(1 for y in yD if y is None)))
+    failD = sum(1 for y in yD if y is None)
     if failD:
         print('RESULT: MORE PRIMES NEEDED (%d D coefficients)' % failD)
         sys.exit(3)
     lastD = RD[K - 1]
     del RD
-    # numerators, chunked; residues gathered file by file
+    # numerators, chunked; residues gathered file by file.  A slot whose y = lam x mod M is not small keeps its CRT
+    # value; afterwards the multiplier is enlarged by LLL on the failing values (extra denominators), the accepted
+    # values are rescaled, and the failing ones are retried (at most 4 rounds).
     yN = [None] * nN
-    fail = 0
+    pend = {}                                   # slot -> (X value, residue at the check prime)
     for c0 in range(0, nN, chunk):
         sl = fN[c0:c0 + chunk]
         R = np.zeros((K, len(sl)), dtype=np.int64)
@@ -192,19 +214,43 @@ def main():
             R[k] = Z['N'].reshape(-1)[sl].astype(np.int64)
         X = crt_cols(R[:Ku], use)
         ys = accept(X)
-        # check prime
-        pc = chk
-        il = pow(lam, -1, pc)
         for t, y in enumerate(ys):
-            if y is None or (y % pc) * il % pc != int(R[K - 1, t]) % pc:
-                fail += 1
-                ys[t] = None
-        yN[c0:c0 + len(sl)] = ys
+            if y is None:
+                pend[c0 + t] = (int(X[t]), int(R[K - 1, t]))
+            else:
+                yN[c0 + t] = (y, int(R[K - 1, t]))
         del R, X
-        log('numerator slots up to %d of %d: %d failed so far' % (c0 + len(sl), nN, fail))
+        log('numerator slots up to %d of %d: %d pending so far' % (c0 + len(sl), nN, len(pend)))
+    rounds = 0
+    while pend and rounds < 4:
+        rounds += 1
+        sample = [v[0] for v in list(pend.values())[:max(lllk, 8)]]
+        mu = lll_multiplier(sample, M, len(sample))
+        if mu is None:
+            break
+        new = lam * mu // gcd(lam, mu)
+        f = new // lam
+        lam = new
+        yD = [y * f for y in yD]
+        yN = [None if v is None else (v[0] * f, v[1]) for v in yN]
+        for slot in list(pend):
+            Xv, rc = pend[slot]
+            y = Xv * lam % M
+            if y > half:
+                y -= M
+            if abs(y) < thr:
+                yN[slot] = (y, rc)
+                del pend[slot]
+        log('round %d: multiplier enlarged by a factor of %d bits; %d slots still pending' % (rounds, f.bit_length(), len(pend)))
+    fail = len(pend)
     il = pow(lam, -1, chk)
+    for slot, v in enumerate(yN):
+        if v is not None and (v[0] % chk) * il % chk != v[1] % chk:
+            fail += 1
+            yN[slot] = None
+    yN = [None if v is None else v[0] for v in yN]
     badD = sum(1 for a, y in enumerate(yD) if (y % chk) * il % chk != int(lastD[a]) % chk)
-    log('check at %d: D mismatches %d, numerator failures %d' % (chk, badD, fail))
+    log('check at %d: D mismatches %d, numerator failures %d; multiplier %d bits' % (chk, badD, fail, lam.bit_length()))
     if fail or badD:
         print('RESULT: MORE PRIMES NEEDED (%d numerator and %d D coefficients not accepted or not checked)' % (fail, badD))
         sys.exit(3)

@@ -60,3 +60,11 @@ Last updated 2026-11-19 16:38 by M59 (Claude Opus 5.5)
   gcd(S12, S13) = s^1755: ALL CONDITIONS HOLD (preview; exact version from the certificates).
 - 17:28 C7 rev certificates on the lines need more than 120 primes; queue `work/c7_more.sh` (200 primes, then gcds,
   then the quintic: degasc_rev N 2100, degdesc N 3300, 200 primes).
+- 17:40 `lemmac59_check2.py` (independent: own hulls, MV by branch sums both ways, Singular for stripping, gcd,
+  factorisation, local vdim (ds) at rational toric points, Fulton multiplicities + tangent-cone gcd over Q(a) at the
+  special s = 0 points). Note: Singular's ds std over Q(a) with big coefficients hung (> 2 min): replaced by Fulton's
+  bound (m_A m_B, +1 with a common tangent). Pitfall: `pkill -f <pattern>` kills the calling shell when the pattern is
+  in its own command line (twice); use explicit PIDs.
+- 17:42 `recon59.py`: common multiplier by LLL on D (k = 16 coefficients), enlarged by LLL on any failing D or
+  numerator values (extra denominators), all values checked at the last prime. Batches r1 (0:60) and r3 (0:60) queued
+  after degasc_rev (`work/batches.sh`).
