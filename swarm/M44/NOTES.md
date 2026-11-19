@@ -1,4 +1,4 @@
-Last updated 2026-11-19 01:38 by M44 (Claude Fable 5.2)
+Last updated 2026-11-19 01:44 by M44 (Claude Fable 5.2)
 
 # M44 notes: an exact (W)-only equilibrium with nested tori, or a precise obstruction
 
@@ -39,7 +39,7 @@ s1 away from 0: s1 -> 0 is the straight, constant-B0 limit where symmetric solut
    - Planar S4, M = 8, constants fixed: M7's point is the LS minimum (8.529e-6). j1 free: slow drift (8.10e-6 after 40
      iterations, j1 1 -> 0.990). At M = 8 everything sits at truncation level: not discriminating (as M7 said).
    - Planar S4, M = 12 (`runs/a_N4_M12_p1_fix.npz`, |r| = 1.82e-6): the Jacobian (603 unknowns, all constants free)
-     has cond 1e11 and about 25 singular values in 4e-9..1e-4 carried by the top-order normal components
+     has cond 1e11 and 28 singular values in 4e-9..1e-4 carried by the top-order normal components
      X4_0c_1, X4_2c_1 (= Pv_4, the components obtained by dividing by sig' in the eliminated scheme), lam4, X3_1c_1.
      In these flat directions the Gauss-Newton model predicts a decrease of |r|^2 by 90 % with steps of size 0.3..2,
      but the actual gain is 55 % of the prediction already at |dx| = 8e-4 (`runs/b_N4_M12_p1_fix.txt`: 1.82e-6 ->
@@ -120,15 +120,23 @@ Corner results so far (all exact, sympy; files in `corner/`):
   <=> h^N in J = <E_i^h>; modulo 65521 the homogeneous std has 277 (case B, N = 12) and 197 (case A, N = 8)
   elements, seconds. For homogeneous generators Singular's `modStd` result is a standard basis "for sure"
   (modstd.lib header), so modStd(J) + reduce(h^N) = 0 is an exact statement over Q (one engine).
-  RUNNING (01:38): `sing_hom.py min A 9 1800` -> `corner/runs/hom_min_A.log.txt`. Still to run: min B 13, max A 9,
-  max B 13 (same command). PITFALL: modStd starts one worker per machine core (20 x 0.23 GB = 4.6 GB at first try,
-  over the lane's memory; stopped); `sing_hom.py` now passes --cpus=3 (13 processes, 0.2 GB so far: watch it).
-  PITFALL (mine): never stop processes by name pattern: another lane's Singular was running; stop only the own
-  background task or PIDs whose command line carries swarm/M44.
-- RUNNING (01:30): `gy_gen.py 14 65521 1200` (all profiles: g = g1 = 1, g2 a variable with guard; 9 variables)
-  -> `corner/runs/o5_K14_p65521.log.txt`; ends by 01:51. Also a plain std over Q of split case B (min), 900 s.
-- Cluster request written, NOT registered: `cluster/README.md` QCERT (plain std over Q of the four split systems).
-  Superseded if the local modStd route ends; if not, change the request to `sing_hom.py` (homogenised) first.
+  Timing modulo 65521 (homogenised std): case A 14 s, case B 43 s.
+  RUNNING (01:41, background task): `sing_hom.py min A 9 2700` (modStd over Q, setcores(3)). Still to run after it:
+  `min B 13`, `max A 9`, `max B 13`. NOTE on memory: modStd forks one process per prime; ps shows 0.2 GB RSS each
+  (4.6 GB summed for 23 processes) but the pages are shared: real use was 0.3 GB (free before / after).
+  PITFALL (mine): never stop processes by a name pattern: another lane's Singular was running at the time (the
+  attempt was refused by the permission system, rightly). Stop only the own background task, or a process group
+  / PID whose command lines all carry swarm/M44 (check with ps first).
+- `gy_gen.py 14 65521 1200` (all profiles at once: g = g1 = 1, g2 a variable with guard; 9 variables): NO ANSWER,
+  stopped by me after 779 s at 1.9 GB and growing. More generic slices instead (background task, 01:43):
+  g g''/g'^2 = 1/5, 1, 2, 5, -1/4, -1, -3, 12 at 65521 (1/5: [1]).
+- `conical.py` (exact): on the trivial component g'' = 0 (monopole profile B0 = 1/(z - z0)^2, P1 = 0, mu = g1^2/2)
+  the order-5 condition is h = g^6 c0 = 0 and it HOLDS iff P2 = 0 and 20 a2 + 2 c2 = 9 g1^4 - 16 g1^2 kappa. So that
+  one profile is not obstructed at r^5 (not periodic, B0 unbounded; higher orders not examined).
+- Scope of the consequence (theorem.md): families analytic in eps whose leading non-axisymmetric term is the bending;
+  if an m >= 2 term comes first the m = 1 equation is inhomogeneous (not covered).
+- Cluster request written, NOT registered: `cluster/README.md` QCERT (plain std over Q). If the local modStd route
+  ends for all four systems, delete the request; if it is too slow, rewrite it with `sing_hom.py` and register.
 - `theorem.md` (statement, derivation, checks, reproduction) and `result.md` are written; update their Sec. 5 / 2
   when the Q runs end.
 - `poly_u.py` (general polynomial g'^2 = u(g), sympy solve) timed out at 600 s: not completed; the quartic family

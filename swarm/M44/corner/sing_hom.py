@@ -5,7 +5,8 @@ For I = <E_i> (parity-split extremum systems of sing_split.py) let J = <E_i^h> (
 "for sure" (modstd.lib: result verified to be a standard basis containing J; for homogeneous generators it IS the
 standard basis of J).  We then test reduce(h^N, G) == 0.
 usage: sing_hom.py min|max A|B K [timeout] [std]      (std: plain std over Q instead of modStd)
-Singular runs with --cpus=3: modStd otherwise starts one worker per machine core (20 x 0.23 GB here).
+Singular runs with setcores(3) (resources.lib). modStd forks one process per prime; their RSS values add up to
+several GB in ps but the pages are shared (measured: 0.3 GB of real memory for 23 processes).
 Reads runs/split_<mode>_<case>_K<K>_c0.sing or builds it with sing_split.py."""
 import sys, re, subprocess, time, os
 mode, case, K = sys.argv[1], sys.argv[2], int(sys.argv[3])
@@ -17,7 +18,7 @@ if not os.path.exists(base + '.sing'):
 s = open(base + '.sing').read()
 m = re.match(r'ring r = (\d+),\(([^)]*)\),dp;\n(ideal I =.*?;\n)', s, re.S)
 vars_, ideal = m.group(2), m.group(3)
-out = 'LIB "modstd.lib";\n' + f'ring r = 0,(h,{vars_}),dp;\n{ideal}'
+out = 'LIB "modstd.lib";\nLIB "resources.lib";\nsetcores(3);\n' + f'ring r = 0,(h,{vars_}),dp;\n{ideal}'
 out += 'ideal J = homog(I, h);\nint i; int ok = 1;\nfor (i = 1; i <= ncols(J); i++) { if (homog(J[i]) == 0) { ok = 0; } }\n'
 out += 'print("generators homogeneous:"); ok;\n'
 out += ('ideal G = std(J);\n' if plain else 'ideal G = modStd(J);\n')

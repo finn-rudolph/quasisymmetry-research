@@ -1,4 +1,6 @@
 LIB "modstd.lib";
+LIB "resources.lib";
+setcores(3);
 ring r = 0,(h,Y,P1,mu,kappa,a2,c2,P2),dp;
 ideal I =
 -11*P1^2+124*P1^1+6*P1^1*mu^1-32*P1^1*kappa^1+4*Y^1*P1^1-12*P2^1+29+36*mu^1+64*kappa^1+40*Y^1+32*mu^2+16*mu^1*kappa^1-16*kappa^2+16*Y^1*mu^1+48*Y^1*kappa^1-22*a2^1-7*c2^1,

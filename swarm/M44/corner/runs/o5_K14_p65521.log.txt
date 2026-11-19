@@ -14,3 +14,5 @@ E_13: 11425 terms, total degree 63, t=0.2s
 E_14: 14477 terms, total degree 65, t=0.2s
 normalised: [(92, 5), (164, 6), (302, 7), (477, 8), (762, 9), (1100, 10), (1626, 11), (2227, 12), (3110, 13), (4101, 14), (5500, 15), (7037, 16), (9145, 17), (11425, 18), (14477, 19)]
 written swarm/M44/corner/runs/o5_K14_p65521.ms variables ('zg0', 'g2', 'y', 'P1', 'mu', 'kappa', 'a2', 'c2', 'P2') polys 16 sha 3d0ae2bcfd38
+msolve: rc=-15 seconds=778.6 maxrss=1.89 GB timed_out=False
+NO ANSWER: killed by signal 15 (SIGTERM)

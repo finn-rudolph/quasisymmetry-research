@@ -1,4 +1,4 @@
-Last updated 2026-11-19 01:27 by M44 (Claude Fable 5.2)
+Last updated 2026-11-19 01:44 by M44 (Claude Fable 5.2)
 
 # M44 result: no exact (W)-only example; a precise obstruction in the symmetric corner of the live branch
 
@@ -10,14 +10,15 @@ has been refereed. Proof-level text: `theorem.md`. Working notes: `NOTES.md`.
 
 | # | Statement | Evidence | Files |
 |---|---|---|---|
-| 1 | The gate of the brief (M7's periodic planar S4 against the S3 control) cannot be read as an obstruction: M7's "floor" 1.9e-6 at M = 12 is an unconverged curved valley of an ill-conditioned least-squares problem (cond 1e11; about 25 singular values in 4e-9..1e-4, carried by the top-order normal components at the curvature zeros; Gauss-Newton predicts a 90 % decrease of the residual, the actual gain is 55 % of the prediction at steps of 8e-4). With M7's constants fixed or freed the value keeps falling slowly (1.82e-6 -> 1.78e-6 in 60 trust-region steps). Neither a floor nor a solution; not decidable by this solver in float64. | numerical, float64 | `gn.py`, `tr.py`, `spec.py`, `runs/drive_a.txt`, `runs/b_N4_M12_p1_fix.txt` |
+| 1 | The gate of the brief (M7's periodic planar S4 against the S3 control) cannot be read as an obstruction: M7's "floor" 1.9e-6 at M = 12 is an unconverged curved valley of an ill-conditioned least-squares problem (cond 1e11; 28 singular values in 4e-9..1e-4, carried by the top-order normal components at the curvature zeros; Gauss-Newton predicts a 90 % decrease of the residual, the actual gain is 55 % of the prediction at steps of 8e-4). With M7's constants fixed or freed the value keeps falling slowly (1.82e-6 -> 1.78e-6 in 60 trust-region steps). Neither a floor nor a solution; not decidable by this solver in float64. | numerical, float64 | `gn.py`, `tr.py`, `spec.py`, `runs/drive_a.txt`, `runs/b_N4_M12_p1_fix.txt` |
 | 2 | L2's branch has a small parameter c_a with a symmetric limit: at c_a = 0 the axis is straight and the axisymmetric closed-line bumpy cylinder (B_phi = 0) belongs to the cylinder version of the branch. First order in c_a is the linear problem "S.B0 = A(psi) psi^(-1/2) cos(phi) grad(psi) + psi^(1/2) C(psi) sin(phi) grad(phi), div xi = 0" for a displacement xi (S its strain). | derivation by hand; checked exactly against the Eulerian linearised MHS equations and the linearised triple product | `theorem.md` Sec. 1, `corner/check_euler.py`, `corner/check_euler5.py` |
 | 3 | Normal form: order r gives no condition (axis slope proportional to the flux-tube radius g = B0^(-1/2)); order r^3 is a polynomial flow on (g, g', g'', y) with three constants (a 4th-order ODE for g; solvable, 7-parameter family); order r^5 is one polynomial relation Rt = 0 along that flow, affine in three new constants. | exact (sympy, flint), five cross-checks | `theorem.md` Prop. 1, `corner/gy.py`, `corner/Rt.txt` |
 | 4 | Obstruction: if B0 has a critical point on the axis (every periodic profile does), no first-order (W) bending of the symmetric base survives order r^5: the invariance ideal at the extremum (14 polynomials, 7 variables) is the unit ideal. | CLAIM: [1] modulo 65521, 32003 (msolve; Singular at one prime each) and 2147483629 (msolve), for minima and maxima; controls: 142 points at K = 11, positive-dimensional at K = 9, non-unit on the slice that contains the trivial component | `theorem.md` Prop. 2, `corner/gy_slice.py`, `corner/sing_slice.py`, `corner/runs/` |
 | 5 | Generic failure: at random rational points of the order-3 flow the order-5 system has no solution (exact ranks); the explicit order-3 solutions g'^2 = c g^4 + d and g = z^0.71602 fail order 5; slices through generic points (g g''/g'^2 = 3/7, -5/3) and through inflection points (P1 != 0) are unit ideals. | exact / CLAIM mod p | `corner/ord5_num.py`, `corner/quartic.py`, `corner/power_scan.py`, `corner/gy_slice.py` |
 
 Reading. The only live branch for a (W)-only torus (L2: regular axis, B0 varying, closed lines) cannot be reached by
-deforming a symmetric closed-line equilibrium of mirror type: the overdetermination that L2 counted (planar: at
+deforming a symmetric closed-line equilibrium of mirror type (families analytic in the amplitude whose leading
+non-axisymmetric term is the bending; `theorem.md`, Consequence): the overdetermination that L2 counted (planar: at
 Phi_6) appears in the corner already at r^5, because the functions that absorb Phi_3..Phi_5 in the generic count
 (nu, g_2, g_4) are frozen to their symmetric values at first order in the bending. This also covers tori with many
 field periods that tend to a bumpy cylinder, and vacuum bases with their axisymmetric foliation (P1 = P2 = 0).
@@ -34,8 +35,10 @@ It says nothing about the branch at finite c_a, where planar S4 has local soluti
 - An exact certificate over Q for result 4: Singular `std` over Q was started locally (see `NOTES.md` for its state).
 - Monotone profiles (no critical point of B0 on the segment): only sampled slices; a statement for all values of
   g g''/g'^2 needs that value symbolic (9 variables: no answer in 8 min locally).
-- Bases with B_phi != 0; limits c_a -> 0 onto a non-axisymmetric straight-axis (W) field; the conical component
-  g'' = 0 (the monopole field, not periodic).
+- Bases with B_phi != 0; limits c_a -> 0 onto a non-axisymmetric straight-axis (W) field.
+- The one profile that passes order r^5: g'' = 0 identically (B0 = 1/(z - z0)^2, the monopole field on the axis, with
+  P1 = P2 = 0 and one linear relation among the constants; `corner/conical.py`, exact). It is not periodic and B0 is
+  unbounded, so it gives no closed axis; orders beyond r^5 were not examined.
 
 ## 3. For KNOWLEDGE.md (candidate entries)
 

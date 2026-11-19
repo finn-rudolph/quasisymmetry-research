@@ -1,4 +1,4 @@
-Last updated 2026-11-19 01:27 by M44 (Claude Fable 5.2)
+Last updated 2026-11-19 01:44 by M44 (Claude Fable 5.2)
 
 # M44: the symmetric corner of the closed-line (W) branch is obstructed at order r^5
 
@@ -14,11 +14,11 @@ proportional to c_a B0'). At c_a = 0 the axis is straight, and the axisymmetric 
 (B = grad(psi) x grad(phi), B_phi = 0, any on-axis profile B0(z)) is a symmetric member of the cylinder version of the
 branch. The corner c_a -> 0 is therefore a linear problem about a symmetric base. The statements:
 
-- **Proposition 1 (normal form, order r^3; exact, computer algebra, cross-checked).** Let (B0, p0) be an analytic
+- **Proposition 1 (normal form, order r^3; exact, computer algebra, cross-checked).** Let (Bs, ps) be an analytic
   axisymmetric MHS equilibrium with B_phi = 0 near a segment of its axis, psi = sum_k a_2k(z) r^2k its flux function,
-  p0' = P1 + P2 psi + ..., f(z) = sqrt(|B|) on the axis and g = 1/f (the flux-tube radius on the axis, up to a
-  constant). Let xi be a first-order deformation into MHS + (W) with closed lines whose flux label at eps = 0 is psi,
-  of bending type (m = 1 in phi, A0 != 0 below), as a formal power series in r. Then, with alpha = sqrt2 A0
+  ps' = P1 + P2 psi + ..., B0(z) = |Bs| on the axis, f = sqrt(B0) and g = 1/f (the flux-tube radius on the axis, up
+  to a constant). Let xi be a first-order deformation into MHS + (W) with closed lines whose flux label at eps = 0 is
+  psi, of bending type (m = 1 in phi, A0 != 0 below), as a formal power series in r. Then, with alpha = sqrt2 A0
   normalised to 1 and rigid motions removed:
   1. order r: the axis is displaced by v0(z) e_x with v0' = 4/f, and the planes of constant |B| tilt by w1 = -2/f; no
      condition on the base;
@@ -32,14 +32,18 @@ branch. The corner c_a -> 0 is therefore a linear problem about a symmetric base
 - **Proposition 2 (obstruction at order r^5; CLAIM: unit ideals modulo three primes, two engines).** If the on-axis
   field of the base has a critical point on the segment (in particular: if B0 is periodic and not constant), no such
   deformation exists through order r^5. The same holds (two primes) if g = B0^(-1/2) has an inflection point on the
-  segment and g'' is not identically zero (Sec. 4). Precisely: at a critical point of g one has g'' != 0, the scalings normalise
-  (g, g', g'') = (1, 0, +1) or (1, 0, -1), and the 14 polynomials E_k = (4 g^2 X)^k Rt, k = 0..13, restricted to that
-  point generate the unit ideal of F_p[y, P1, mu, kappa, a2, c2, P2] for p = 65521, 32003 (msolve; Singular at 65521
-  for the minimum and 32003 for the maximum) and, with k <= 17, for p = 2147483629 (msolve).
-- **Consequence.** No family of (W) equilibria of L2's branch (c_a != 0) can emanate, analytically in a parameter,
-  from an axisymmetric B_phi = 0 closed-line equilibrium whose B0 has a critical point on the axis (the leading
-  m = 1 term of such a family would solve the linear problem). This includes periodic bumpy cylinders, tori with many
-  field periods that tend to one, and vacuum bases (P1 = P2 = 0) with their axisymmetric foliation.
+  segment and g'' is not identically zero (Sec. 4). Precisely: at a critical point of g one has g'' != 0, the
+  scalings normalise (g, g', g'') = (1, 0, +1) or (1, 0, -1), and the 14 polynomials E_k = (4 g^2 X)^k Rt,
+  k = 0..13, restricted to that point generate the unit ideal of F_p[y, P1, mu, kappa, a2, c2, P2] for p = 65521
+  and 32003 (msolve and Singular, minimum and maximum) and, with k <= 17, for p = 2147483629 (msolve).
+- **Consequence.** Let X(eps) be a family of (W) equilibria of L2's branch (c_a != 0 for eps != 0), analytic in
+  eps, with X(0) an axisymmetric B_phi = 0 closed-line equilibrium whose B0 has a critical point on the axis, and
+  suppose the bending (m = 1) is the leading non-axisymmetric term of the family. Then its leading coefficient solves
+  the linear problem (lower orders are axisymmetric and only move the base), which Proposition 2 excludes: no such
+  family exists. This covers periodic bumpy cylinders, tori with many field periods tending to such a cylinder in
+  this way, and vacuum bases (P1 = P2 = 0) with their axisymmetric foliation. If a non-axisymmetric term with
+  m >= 2 comes first, the bending is driven by products of lower orders and the statement does not apply (this is
+  the case "limit onto a non-axisymmetric straight-axis (W) field").
 
 Not claimed: anything about L2's branch at finite c_a (planar S4 has local solutions, X1; S5 open, X14); bases with
 B_phi != 0; limits c_a -> 0 onto a non-axisymmetric straight-axis (W) field; an exact certificate over Q (Section 5).
@@ -55,7 +59,7 @@ X = X0 + eps xi(X0) in the sector cos z / sin z, the first-order parts of E, lam
 and J1 = 0 after the relabelling z -> z + eps a(rho) sin z (which changes none of the other three).
 With delta g = 2 S (S the strain tensor of xi) and regularity on the axis (g1 even, G1 odd in rho ~ sqrt(psi)):
 
-    S.B0 = A(psi) psi^(-1/2) cos(phi) grad(psi) + psi^(1/2) C(psi) sin(phi) grad(phi),     div xi = 0,          (L)
+    S.Bs = A(psi) psi^(-1/2) cos(phi) grad(psi) + psi^(1/2) C(psi) sin(phi) grad(phi),     div xi = 0,          (L)
 
 A, C analytic. Equivalent forms (not used in the computation): the Lagrangian change of |B| vanishes and the 1-form
 (S.B)^flat is invariant under the flow of B; or: x -> x + eps xi maps orbits of x'' = grad(p + B^2/2) to orbits of the
@@ -92,7 +96,7 @@ solving (L) with its own constants; bending means A0 != 0 for at least one of th
 
 | check | file | result |
 |---|---|---|
-| Eulerian linearised MHS (3 force components, B1 = curl(xi x B0), p1 = -xi.grad p0) and linearised triple product P{Q0,G0} - q{p0,G0} + g{p0,Q0} (Q = B^2, G = B.grad Q), with the order-3 solution inserted | `check_euler.py` | force 0 at r^0..r^3, triple product 0 at r^2, r^4 (symbolic identities) |
+| Eulerian linearised MHS (3 force components, B1 = curl(xi x Bs), p1 = -xi.grad ps) and linearised triple product P{Q0,G0} - q{ps,G0} + g{ps,Q0} (Q = B^2, G = B.grad Q), with the order-3 solution inserted | `check_euler.py` | force 0 at r^0..r^3, triple product 0 at r^2, r^4 (symbolic identities) |
 | the same at order 5, at a random rational point, power series in z | `check_euler5.py` | random (a2,c2,P2): residuals non-zero at z = 0; (a2,c2,P2) with R = R' = R'' = 0: force r^4, r^5 and triple product r^6 vanish at z = 0 |
 | R (symbolic, reduced) against the unreduced series pipeline | `ord5_num.py` self-test | equal at a random rational point |
 | R against Rt | `check_gy.py` | R g^7 g''^2 / Rt = -1/96 at 3 random rational points |
@@ -108,8 +112,8 @@ solving (L) with its own constants; bending means A0 != 0 for at least one of th
 
 | slice (g, g', g'') | K | primes | answer |
 |---|---|---|---|
-| (1, 0, 1) minimum of g = maximum of B0 | 13 | 65521, 32003 | [1] (3 s each); Singular std at 65521: 1 |
-| (1, 0, -1) maximum of g | 13 | 65521, 32003 | [1]; Singular std at 32003: 1 |
+| (1, 0, 1) minimum of g = maximum of B0 | 13 | 65521, 32003 | [1] (3 s each); Singular std: 1 at both |
+| (1, 0, -1) maximum of g | 13 | 65521, 32003 | [1]; Singular std: 1 at both |
 | both | 17 | 2147483629 | [1] |
 | (1, 1, 3/7), (1, 1, -5/3) generic points | 13 / 17 | 65521, 32003 | [1] (25 s each) |
 | (1, 1, 0) inflection point of g, guard P1 != 0 | 13, 17 | 65521, 32003 | [1] (135 s each) |
@@ -128,7 +132,10 @@ g g''/g'^2 needs that value symbolic (not done).
 1. Exact certificate over Q for the extremum ideals: Singular `std` over Q (full system and the parity-split
    systems of `sing_split.py`) did not end locally within 10 minutes; cluster request `cluster/README.md` QCERT.
 2. Profiles with g' != 0 and g'' != 0 on the whole segment (g = B0^(-1/2)): only sampled slices.
-3. Bases with B_phi != 0 (the cos and sin sectors couple); the conical component g'' = 0 (not periodic).
+3. Bases with B_phi != 0 (the cos and sin sectors couple).
+   The trivial component g'' = 0 (g = g1 (z - z0), B0 = 1/(g1 (z - z0))^2: the monopole field on the axis; P1 = 0,
+   mu = g1^2/2) is NOT obstructed at order r^5: there the condition is h = g^6 c0 = 0, which holds iff P2 = 0 and
+   20 a2 + 2 c2 = 9 g1^4 - 16 g1^2 kappa (`corner/conical.py`, exact). Not periodic, B0 unbounded: no closed axis.
 4. The branch at finite c_a.
 
 ## 6. Reproduce
