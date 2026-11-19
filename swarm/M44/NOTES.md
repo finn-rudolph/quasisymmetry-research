@@ -1,4 +1,4 @@
-Last updated 2026-11-19 01:16 by M44 (Claude Fable 5.2)
+Last updated 2026-11-19 01:27 by M44 (Claude Fable 5.2)
 
 # M44 notes: an exact (W)-only equilibrium with nested tori, or a precise obstruction
 
@@ -106,6 +106,19 @@ Corner results so far (all exact, sympy; files in `corner/`):
   Generic-point slices (g = g1 = 1, g2 = c): c = 3/7: [1] at 65521 (K = 13, 25 s); more running. Positive control:
   the slice g2 = 0 (contains the trivial conical component) is NOT unit, positive-dimensional (81 s).
   `check_gy.py`: R = -Rt/(96 g^7 g2^2) at 3 random rational points (the two forms agree).
+- More (01:20-01:27): generic slices (1,1,3/7), (1,1,-5/3): [1] at 65521 and 32003 (K = 13/17, 25 s each).
+  Inflection slice (1,1,0) with guard P1 != 0: [1] at 65521 (K = 13, 17) and 32003 (K = 17), 135 s each; the case
+  P1 = 0, guard 2 mu - 1, is NOT run yet. Singular (second engine): std = 1 at 65521 (min) and 32003 (max).
+  `check_ek.py`: E_k, k = 0..13, equal the independent series evaluation at a random rational point (exact).
+  Parity split (`sing_split.py`): at g' = 0, E_k has parity (-1)^k in y; case A (y != 0, K = 9) and case B (y = 0,
+  K = 13) are both unit mod 65521 (1 s each); control case B with K = 11: not unit (119 elements).
+- RUNNING (01:27): Singular std over Q: full extremum system (`runs/sing_min_K13_c0.log.txt`, started 01:18) and the
+  split systems (`runs/split_Q.log.txt`: min A 9, min B 13, max A 9, max B 13; 900 s each). If they end with 1 the
+  result is exact over Q (one engine); then `sing_slice.py ... lift` for cofactors and a flint check.
+- `theorem.md` (statement, derivation, checks, reproduction) and `result.md` are written; update their Sec. 5 / 2
+  when the Q runs end.
+- `poly_u.py` (general polynomial g'^2 = u(g), sympy solve) timed out at 600 s: not completed; the quartic family
+  was done by hand and in `quartic.py`.
 - Superseded run: `gy_gen.py 10 65521 1200` = msolve on E_k = (4 g^2 X)^k Rt, k = 0..10, normalised g = g1 = 1,
   guard g2 (9 variables, degrees 5..15) -> `corner/runs/o5_K10_p65521.log.txt`. K = 5 (positive-dimensional): timeout.
   `poly_u.py`: solutions with g'^2 a polynomial in g (elliptic profiles) at order 3, then order 5.
