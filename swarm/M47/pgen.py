@@ -1,4 +1,4 @@
-# Last updated 2026-11-19 03:20 by M47 (Claude Opus 5.5)
+# Last updated 2026-11-19 03:22 by M47 (Claude Opus 5.5)
 """M47 driver: (AX_p) systems at stage L with symbolic parameters, charts, and msolve inputs.
 
 Engine: qslib.engines.pcross (M35's pointwise engine at the crossing; theorem.md of M35, Sec. 5).  Variables of the
@@ -39,6 +39,7 @@ from qslib.engines.pcross import conditions, crossing
 HERE = os.path.dirname(os.path.abspath(__file__))
 WORK = os.path.join(HERE, "work")
 PARS = ("h0", "g0", "p0", "l0")
+CPARS = ("hh", "g0", "c0", "p0")          # coordinates of pcross2: hh = h0 + (p0 + l0)/2, c0 = p0 + l0
 
 
 def rss_mb():
@@ -51,7 +52,7 @@ def is_dev(name):
 
 def parse_par(a):
     out = {}
-    for k in PARS:
+    for k in (CPARS if a.coords == "hc" else PARS):
         v = getattr(a, k)
         out[k] = v if v in ("sym", "line") else Fraction(v)
     return out
@@ -59,7 +60,7 @@ def parse_par(a):
 
 def cache_key(L, p, par, zero):
     pp = "_".join("%s%s" % (k, "S" if par[k] == "sym" else ("Ln" if par[k] == "line" else str(par[k]).replace("/", "o").replace("-", "m")))
-                  for k in PARS)
+                  for k in par)
     z = ("_z" + "".join(sorted(zero))) if zero else ""
     return "L%d_p%d_%s%s" % (L, p, pp, z)
 
@@ -106,9 +107,13 @@ def generate(L, p, par, zero, verbose=True):
     t0 = time.time()
     n2zero = "nr2" in zero and "ni2" in zero
     extra = tuple(z for z in zero if not (n2zero and z in ("nr2", "ni2")))
-    epar = dict(par)
-    epar["s0"] = Fraction(0)
-    SB, LS, _info = crossing(L, epar, p=p, vac=False, s0zero=True, n2zero=n2zero, extra_zero=extra, verbose=False)
+    if "hh" in par:
+        from pcross2 import crossing2
+        SB, LS, _info = crossing2(L, par, p=p, n2zero=n2zero, extra_zero=extra)
+    else:
+        epar = dict(par)
+        epar["s0"] = Fraction(0)
+        SB, LS, _info = crossing(L, epar, p=p, vac=False, s0zero=True, n2zero=n2zero, extra_zero=extra, verbose=False)
     rows = conditions(SB, LS, L)
     names = list(SB.names)
     ctx = SB.ctx
@@ -138,7 +143,7 @@ def parse_poly(ctx, names, text):
 class Elim:
     """fraction-free linear elimination with pivots = const * (monomial in unit variables) * (parameter polynomial)."""
 
-    def __init__(self, ctx, names, params, units, pelim):
+    def __init__(self, ctx, names, params, units, pelim, allow=None):
         self.ctx, self.names = ctx, list(names)
         self.idx = {n: i for i, n in enumerate(names)}
         self.params = set(params)
@@ -147,6 +152,23 @@ class Elim:
         self.guards = []
         self.log = []
         self.p = ctx.modulus()
+        self.allow = None if allow is None else [self.monic(q) for q in allow]
+
+    def monic(self, q):
+        lc = int(q.leading_coefficient())
+        return q * pow(lc, -1, self.p) if lc != 1 else q
+
+    def allowed_factors(self, c):
+        """c: a polynomial in the parameters only; True if every irreducible factor is whitelisted."""
+        if self.allow is None:
+            return True
+        for q, _e in c.factor()[1]:
+            if q.total_degree() == 0:
+                continue
+            qm = self.monic(q)
+            if not any(qm == a for a in self.allow):
+                return False
+        return True
 
     def split_pivot(self, c):
         """None if c is not allowed; else 'num', 'mono' or 'par'."""
@@ -164,7 +186,7 @@ class Elim:
         if not self.pelim:
             return None
         used = [self.names[i] for i, e in enumerate(c.degrees()) if e]
-        if all(u in self.params for u in used):
+        if all(u in self.params for u in used) and self.allowed_factors(c):
             return "par"
         return None
 
@@ -268,6 +290,9 @@ def main(argv=None):
     ap.add_argument("--g0", default="6")
     ap.add_argument("--p0", default="1/2")
     ap.add_argument("--l0", default="-1/3")
+    ap.add_argument("--coords", default="hp", choices=["hp", "hc"], help="hp: (h0, g0, p0, l0); hc: (hh, g0, c0, p0)")
+    ap.add_argument("--hh", default="13/12")
+    ap.add_argument("--c0", default="1/6")
     ap.add_argument("--zero", default="", help="engine-level zeros, e.g. nr2 or nr2,ni2")
     ap.add_argument("--subs", default="", help="post-generation substitutions var=expr;var=expr (params or unknowns)")
     ap.add_argument("--zero2", default="", help="post-generation zeros (unknowns), e.g. s1")
@@ -275,6 +300,7 @@ def main(argv=None):
     ap.add_argument("--targets", default="", help="native Rabinowitsch targets, e.g. s1,nr3,ni3")
     ap.add_argument("--pelim", type=int, default=1)
     ap.add_argument("--guards", default="", help="extra parameter polynomials assumed non-zero, ';'-separated")
+    ap.add_argument("--allow", default="default", help="'default': parameter pivots only from the structural factors g0, hh, 16hh+g0, 32hh+g0; 'any': every parameter pivot")
     ap.add_argument("--tag", default="t")
     ap.add_argument("--out", default=WORK)
     ap.add_argument("--run", type=float, default=0.0, help="msolve timeout in s (0: do not run)")
@@ -289,7 +315,7 @@ def main(argv=None):
     if a.genonly:
         return 0
     polys = [f for *_, f in rows]
-    params = [k for k in PARS if par[k] == "sym"]
+    params = [k for k in par if par[k] == "sym"]
     gens = dict(zip(names, ctx.gens()))
     # post-generation substitutions
     if a.subs or a.zero2:
@@ -313,7 +339,31 @@ def main(argv=None):
                 img[i] = c * gens[n]
         polys = [f.compose(*img) for f in polys]
         units = [a.chart]
-    el = Elim(ctx, names, params, units, bool(a.pelim))
+    allow = None
+    if a.allow == "default":
+        # images of the parameters after the substitutions: structural guards g0, hh, 16 hh + g0, 32 hh + g0
+        pim = {}
+        for k in par:
+            if par[k] == "sym":
+                pim[k] = gens[k]
+            else:
+                pim[k] = parse_poly(ctx, names, str(par[k]))
+        for item in [s_ for s_ in a.subs.split(";") if s_]:
+            v, e = item.split("=")
+            if v.strip() in par:
+                pim[v.strip()] = parse_poly(ctx, names, e.strip())
+        if "hh" in pim:
+            hh = pim["hh"]
+        else:
+            hh = pim["h0"] + (pim["p0"] + pim["l0"]) * pow(2, -1, a.p)
+        allow = []
+        for q in (pim["g0"], hh, hh * 16 + pim["g0"], hh * 32 + pim["g0"]):
+            if not q.is_zero() and q.total_degree() > 0:
+                for f_, _e in q.factor()[1]:
+                    if f_.total_degree() > 0:
+                        allow.append(f_)
+        print("   whitelisted guard factors: %s" % ("; ".join(str(q) for q in allow) or "none"), flush=True)
+    el = Elim(ctx, names, params, units, bool(a.pelim), allow)
     for gtxt in [s for s in a.guards.split(";") if s]:
         el.add_guards(parse_poly(ctx, names, gtxt))
     targets = [t for t in a.targets.split(",") if t]

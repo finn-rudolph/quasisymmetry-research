@@ -1,4 +1,4 @@
-Last updated 2026-11-19 03:12 by M47 (Claude Opus 5.5)
+Last updated 2026-11-19 03:41 by M47 (Claude Opus 5.5)
 
 # M47 notes: (AX_p) with symbolic parameters ((ii-b) and chart B of (ii-a) at stage 10)
 
@@ -40,6 +40,19 @@ msolve cap 40 min) submitted by ORCH at 02:49; outcome pending.
 - Generator costs (local, loaded machine): stage 8, nr2 = 0: numeric 5 s, (p0, l0) plane 54 s, all four symbols
   141 s (max parameter degree 7 = E6[X^1]); stage 10, nr2 = 0: numeric 227 s; p0-line > 12 min (running).
   Weights: E4[X^r] <= r + 4, E6[X^r] <= r + 8 (stage 8, all four symbolic); parameter degree <= weight - 2.
+
+- p0-line through (1, 6, 1/2, -1/3), stage 10, 65521 (generator nr2 = 0: 840 s, 0.7 GB; `runs_p0line.txt` lost,
+  log in work/p0line_iib.txt): (ii-b): s1 `[1]` 0.1 s; native nr3 `[1]` 42.5 s / 0.26 GB; CHART nr3 (s1 = 0) `[1]` 0.1 s
+  (10 polys / 7 unknowns); CHART ni3 (s1 = nr3 = 0) `[1]` 0.0 s. Guards = structural (16hh+g0, hh, 32hh+g0) with the
+  whitelist (`--allow default`). Chart B on the p0-line: NOT decided locally: whitelisted pivots -> 16 polys of degree
+  27, msolve > 300 s / 2 GB; no parameter pivots (28 polys, degree 12) -> SIGSEGV at 2.2 GB; any pivot -> 22
+  non-structural guards (factors c0 - k h0 etc.).
+- Structure (p0-line, chart B): each row E_n[X^r] is linear in its top deviations with parameter-only coefficients =
+  the indicial table: E4 -> s (16hh+g0), E6_re32 -> s (32hh+g0) / ni (16hh+g0), E6_re41 -> s, ni (hh), E6_im41 -> nr
+  (hh), E8_re52/re61 -> s, ni (hh), E8_im52/im61 -> nr (hh); nr in E4 / E6_re32 / E6_re41 and all of E8_re43 have
+  non-structural (quadratic) coefficients; symmetric unknowns a_n, p_n, l_n have non-structural pivots.
+- Coordinates (hh, g0, c0 = p0 + l0, p0) (`pcross2.py`, pgen `--coords hc`): stage-8 four-symbol export has half the
+  terms; p0-degree <= 3; structural guards involve only (hh, g0). Self-test `selftest_hc.py`: identical to pcross.
 
 ## Dead ends
 

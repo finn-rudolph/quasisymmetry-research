@@ -1,0 +1,3 @@
+== --chart ni2 --tag LpB
+LpB: 28 raw -> 6 after elimination (15.8 s); 4 unknowns; max terms 1592, max degree 36; eliminated s1 a2 a3 nr4 p1 s2 nr5 a4 l1 s3 nr6 a5 s5 s4 ni6 ni5 ni4 nr7 a6 s6 ni7 p2
+   pivots: {'par': 22}; guards: p0 + 38223; p0 + 21841; p0 + 21840; p0 + 21842; p0 + 10101; p0 + 17199; p0 + 15638; p0 + 28044; p0 + 59283; p0 + 21847; p0 + 54601; p0^3 + 49142*p0^2 + 31384*p0 + 61108; p0 + 43683; p0 + 5977; p0 + 62280; p0^3 + 8*p0^2 + 62116*p0 + 40642; p0 + 21845; p0 + 21838; p0 + 21836; p0 + 49922; p0 + 23129; p0 + 35965
