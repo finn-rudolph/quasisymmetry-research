@@ -1,0 +1,2 @@
+one-system rows 13 variables incl. inverse 9 generator seconds 49.33
+Singular std = [1] chart imag h 1 g 6 p 65521 seconds 0.13

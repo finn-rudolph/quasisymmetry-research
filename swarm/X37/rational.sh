@@ -1,4 +1,4 @@
-# Last updated 2026-11-18 23:09 by X37
+# Last updated 2026-11-18 23:13 by X37
 # Reproduce the rational identity check or the bounded first-chart lift.
 set -eu
 lane=swarm/X37
@@ -8,6 +8,7 @@ case $1 in
   first) tag=g6_s11_first_Q; args=(--first g6 --level 11); cap=90;;
   second-g6) tag=g6_s10_imag_Q; args=(--imag g6 --level 10); cap=100; storage=();;
   second-hzero) tag=hzero_s10_imag_Q; args=(--imag hzero --level 10); cap=100; storage=();;
+  second-plane) tag=plane_s10_imag_Q; args=(--imag plane --level 10); cap=100; storage=();;
   *) exit 2;;
 esac
 log=$lane/runs/${tag}_lift.txt

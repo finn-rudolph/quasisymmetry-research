@@ -1,0 +1,9 @@
+{"input": "hzero_s10_imag_65521.ms", "timeout": 180, "seconds": 0.024, "peak_kib": 19496, "returncode": 0, "status": "unit", "reason": "", "variables": ["g0", "s1v", "nr3", "tt"], "address_space_bytes": [3221225472, 3221225472], "last_degree": 4}
+Last solver lines: 
+Grobner basis has a single element
+No solution
+
+
+------------------------------------------------------------------------------------
+msolve overall time           0.01 sec (elapsed) /  0.01 sec (cpu)
+------------------------------------------------------------------------------------

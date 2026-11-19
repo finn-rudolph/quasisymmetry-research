@@ -1,0 +1,26 @@
+pivot ni2 <- D[0,0,1] = g0*s1v; numerator terms 1
+pivot ni3 <- D[1,0,1] = 16006*g0; numerator terms 5
+pivot ni4 <- D[2,0,1] = 9603*g0^2; numerator terms 19
+pivot a2v <- T[2,1,0] = 8; numerator terms 3
+stage 7 rows 6 largest 16 seconds 0.63
+pivot ni5 <- D[3,0,1] = 20251*g0^3; numerator terms 51
+pivot a3v <- T[3,1,0] = 568*g0; numerator terms 15
+stage 8 rows 12 largest 56 seconds 0.64
+pivot ni6 <- D[4,0,1] = 8091*g0^4; numerator terms 147
+pivot a4v <- T[4,1,0] = 64*g0^2; numerator terms 52
+stage 9 rows 28 largest 159 seconds 0.64
+pivot ni7 <- D[5,0,1] = 29455*g0^5; numerator terms 379
+pivot a5v <- T[5,1,0] = 22359*g0^3; numerator terms 146
+stage 10 rows 44 largest 397 seconds 0.66
+pivot s2v <- T[0,0,3] = 30288; numerator terms 6
+pivot nr4 <- D[0,0,3] = 20833; numerator terms 12
+pivot s3v <- T[1,0,3] = 24536*g0; numerator terms 21
+pivot nr5 <- D[1,0,3] = 25053*g0; numerator terms 38
+pivot s4v <- T[2,0,3] = 23350*g0^2; numerator terms 60
+pivot nr6 <- D[0,0,5] = 29508*g0^2; numerator terms 90
+pivot s5v <- D[1,1,4] = 18646*g0^3; numerator terms 124
+pivot nr7 <- D[1,0,5] = 8486*g0^4; numerator terms 174
+pivot a6v <- D[3,0,3] = 12619*g0^4; numerator terms 173
+time before writer 0.681
+{"line": "hzero", "level": 10, "prime": 32009, "form": "imag", "variant": "rab", "variables": ["g0", "s1v", "nr3", "tt"], "polynomial_count": 11, "bytes": 10862, "guard": "g0^2*s1v", "sha256": "e0d2023d6371b128eefab6890806787750ce033a6348c66fcc303d7b755c2e46", "max_terms": 119, "max_degree": 10}
+generator wall 0.82 s, peak 43152 KiB

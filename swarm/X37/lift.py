@@ -1,4 +1,4 @@
-# Last updated 2026-11-18 23:09 by X37
+# Last updated 2026-11-18 23:13 by X37
 """Build or verify a rational Nullstellensatz certificate on a localized axis chart."""
 import argparse
 import contextlib
@@ -125,6 +125,7 @@ if __name__ == "__main__":
     script += "ideal I=" + ",\n".join(str(rows[lab]) for lab in labels) + ";\n"
     script += """
 ideal G=std(I); if(reduce(1,G)!=0){print("X37_OTHER");quit;}
+print("X37_UNIT_GB");
 matrix C=lift(I,ideal(1)); int i; poly accum=0; poly q;
 for (i=1;i<=size(I);i++){accum=accum+I[i]*C[i,1];}
 if(accum!=1){print("X37_BAD");quit;}
@@ -146,6 +147,8 @@ print("X37_END");quit;
                                     timeout=a.seconds,preexec_fn=limit)
         except subprocess.TimeoutExpired:
             print(f"NO ANSWER: Singular exceeded {a.seconds} s.",flush=True)
+            if "X37_UNIT_GB" in log.read_text(errors="replace").splitlines():
+                print("The rational basis was unit; no checked multipliers at cutoff.",flush=True)
             raise SystemExit(1)
     lines = log.read_text().splitlines()
     failures = [line[:200] for line in lines if line.lstrip().startswith("?")]
