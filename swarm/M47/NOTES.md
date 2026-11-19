@@ -1,11 +1,13 @@
-Last updated 2026-11-19 04:18 by M47 (Claude Opus 5.5)
+Last updated 2026-11-19 04:32 by M47 (Claude Opus 5.5)
 
 # M47 notes: (AX_p) with symbolic parameters ((ii-b) and chart B of (ii-a) at stage 10)
 
 ## Status
 
-Started 02:50. Cluster test T1 (job 29621565: (ii-b) target nr3 on M35's (p0, l0) plane, stage 10, 65521, 32 cores,
-msolve cap 40 min) submitted by ORCH at 02:49; outcome pending.
+Started 02:50. T1 (job 29621565, ORCH, (ii-b) native nr3 on M35's (p0, l0) plane): no outcome posted yet.
+G4 REGISTERED 04:18 (four-parameter export by interpolation, both primes; then derive.sh + msolve): waiting.
+Local: (hh, g0)-plane at stage 10 generated (2027 s, 1.5 GB; cache work/L10_p65521_hhS_g0S_c01o6_p01o2_znr2.npz);
+chart B on it running (ratio coords, prefer).
 
 ## Plan (from MISSION.md, re-scoped by PRIOR_ART.md)
 
