@@ -1,4 +1,4 @@
-Last updated 2026-11-19 14:59 by M57 (Claude Opus 5.5)
+Last updated 2026-11-19 15:26 by M57 (Claude Opus 5.5)
 
 # M57: (AX)(ii-a), second target, exact over Q on the whole (h0, g0)-plane (stage 10)
 
@@ -45,14 +45,14 @@ Write D_k = h0^(a_k) g0^(b_k) D'_k with D'_k not divisible by h0 or g0.
 |---|---|---|---|---|---|---|
 | 1 | degasc | h^4 g^9; 161, 122, 5473 | 55, 273,613 | <= 538 | 64 | 743b39f2c1629d6931a8f0db20fea4cf58ef18427c81b7ffda36e9b354b35f6f |
 | 2 | nat | h^4 g^10; 223, 167, 10102 | 69, 647,576 | <= 745 | 80 | b8ce0ccb2ecfc27b7c88054790a9416edd112e507d4daae94bafc5435d2c8f44 |
-| 3 | degasc_rev | TBD | TBD | TBD | TBD | TBD |
+| 3 | degasc_rev | h^4 g^8; 217, 163, 9581 | 102, 916,374 | <= 732 | 90 | faf8d6c69d24aeb29ab55c079b763c4479eb71c87476829513dd6a5d19df8c0b |
 
-(Integral primitive form; "content sha256" = sha256 of the JSON dump of [D, N] (`recon_biv.content_hash`). The files,
-37-160 MB, are not in git; `rerun.sh` regenerates them. None of the three uses the guard row: every N_(22, m) = 0, so
-D_k lies in the ideal of F_1..F_21 alone.)
+(Integral primitive form; "content sha256" = sha256 of the JSON dump of [D, N] (`recon_biv.content_hash`); file hashes
+in `runs/manifest.json`. The files, 37-162 MB, are not in git; `rerun.sh` regenerates them. The certificates degasc and nat do not use the guard row
+(every N_(22, m) = 0: D_1, D_2 lie in the ideal of F_1..F_21 alone); degasc_rev does.)
 
 Checks: each identity is checked exactly by `verify_flint.py` (python-flint, collected by x-monomial in Z[h0, g0]: every
-x-monomial that occurs, 58 / 72 / TBD of them) and by `verify_sing.py` (independently written: own parsing of both
+x-monomial that occurs, 58 / 72 / 115 of them) and by `verify_sing.py` (independently written: own parsing of both
 JSON files, Singular in characteristic 0 in the full ring, S = D - sum C_i F_i == 0, term counts compared); faults
 (+1 on single numerator / D coefficients, a deleted term) fail in both.
 
@@ -152,20 +152,34 @@ and is prime to g: m-bar is a constant. Contradiction. QED
 
 - **Identities.** `verify_flint.py` (python-flint fmpz_mpoly in Z[h0, g0], every x-monomial of sum N x^m F_i compared
   with D at x^0 and with 0 elsewhere; asserts D != 0) and `verify_sing.py` (written separately: own parsing of both
-  JSON files, all arithmetic in Singular over Q in the full ring, S = D - sum C_i F_i, term counts compared): TBD.
-  Faults: +1 on numerator coefficients 12345 and 273000, on D coefficient 100, a deleted numerator term (degasc,
-  flint: FAILED each); TBD.
+  JSON files, all arithmetic in Singular over Q in the full ring, S = D - sum C_i F_i, term counts compared): all
+  three IDENTITY VERIFIED by both (flint 6 / 14 / 8 s; Singular 10 / 18 / 14 s, peak 0.2 / 0.5 / 0.7 GB; scripts of
+  40 / 125 / 171 MB). Faults, all FAILED as they must: flint +1 on numerator coefficients 12345, 273000 (degasc),
+  600000 (nat), 900000 (degasc_rev), on D coefficients 100, 9000, 50, one deleted numerator term (degasc); Singular +1
+  on integer coefficients 2000 and 250000 (degasc), 640000 (nat), 900000 (degasc_rev) (`runs/verify_*.txt`).
 - **Reconstruction stability.** The same content hash from 40 and from 64 primes (degasc), from 55 and from 80 primes
-  (nat), TBD (degasc_rev). Every prime gave the same shapes, supports and degrees; the spare interpolation lines
+  (nat), from 60 and from 90 primes (degasc_rev). Every prime gave the same shapes, supports and degrees; the spare interpolation lines
   (10-14 above the h0-degree) vanished at every prime.
 - **Exact local data** (Sec. 3.2): `exact_geom.py`, `origin_exact.py` on the exact certificates (runs/*.txt).
-- **Modular part** (Sec. 3.3): `closure_check.py` at 2147483647 from the exact certificates; the same numbers at
-  2147483587 and 2147483477 with the per-prime denominators (`res_modp.py`).
+- **Modular part** (Sec. 3.3): `closure_check.py` from the exact certificates at 2147483647, 2147483587 and
+  536870909: the same numbers at all three (`runs/closure_check.txt`). Independent spot check (K40): Singular's own
+  `resultant` of A'(h, c), B'(h, c) and of A'(h, c), C'(h, c) at three random c mod 536870909 equals the interpolated
+  S12(c), S13(c) (`control/res_xcheck.py`, `runs/res_xcheck.txt`; Singular's resultant needs p < 2^29).
+  Consistency of the local bounds: `origin_exact.py` gives exact lower bounds 2409, 2373, 3717 at the origin for the
+  pairs (1,2), (1,3), (2,3), and the mod-p resultants give exactly ord_g - 16 = 2409, 2373, 3717 (orders 2425, 2389,
+  3733 of Res_h at 2147483587 and 2147483647); the deficits 4368, 4212, 6048 equal the weighted bounds 78*112/2,
+  78*108/2, 112*108/2. So every exact lower bound is attained mod p, for all three pairs.
 - **K57 (second engine).** `control/k57_point.py`: at (h0, g0) = (5, -23) mod 2147483629 and (-7, 11) mod 2147483587,
   M50's independently written exporter e50 and M31's export (the input of X37's chart B) give the same ideal on
   nr2 = 0 at stage <= 9 and <= 10 (Singular, text written outside qslib); e50 alone gives ni2 = 0 there; a planted
   monomial in one e50 stage-10 row is detected (`control/k57_point_*.txt`).
-- **K64 (positive control).** TBD.
+- **K64 (positive control).** The same pipeline on the STAGE-9 chart-B plane (`control/build_plane.py 9`: 10 rows in
+  (h0, g0, a5v, s1v, s2v, s4v, nr3) from X37's generator; support 716 unknowns from one Singular lift; order degasc,
+  square 492) gives D9(h0, g0) mod 2147483587 of bidegree (466, 349), 41,598 terms (`biv_cert.py --plane ... --Donly`,
+  675 s, spare lines zero). On g0 = 6 the stage-9 chart B is non-empty exactly over the 336 roots of its eliminant
+  E(h0) (`control/elim_line.py`, Singular, same prime, squarefree, degree 336 = M40's 336 points). Result: E divides
+  D9(h0, 6), while gcd(E, D(h0, 6)) = 1 for all three stage-10 denominators (`control/k64_check.txt`). So the pipeline
+  sees a genuine exceptional curve when there is one.
 - **Reproduction.** `bash swarm/M57/rerun.sh` regenerates the certificates, all checks and Lemma C's numbers (about
   1.5 h on 4 cores); the content hashes are in `runs/manifest.json`.
 

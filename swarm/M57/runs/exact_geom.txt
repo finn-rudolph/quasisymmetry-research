@@ -1,0 +1,20 @@
+swarm/M57/work/cert_degasc.json (order degasc, content sha256 743b39f2c1629d6931a8f0db20fea4cf58ef18427c81b7ffda36e9b354b35f6f):
+   monomial content h^4 g^9; D': 5473 terms, total degree 161, deg_h 161, deg_g 122
+   h-leading coefficient of D' = coefficient of h^161: present (non-zero constant: True)
+   order at the origin m0 = 37; weighted order at [0:1:0] (weights u:2, w:1) = 78
+   D'(h,0): degree 161, multiplicity of h 57, of q4 2; [g^1]D': multiplicity of q4 1
+   lowest form: 28 terms; coefficient bits <= 227
+swarm/M57/work/cert_nat.json (order nat, content sha256 b8ce0ccb2ecfc27b7c88054790a9416edd112e507d4daae94bafc5435d2c8f44):
+   monomial content h^4 g^10; D': 10102 terms, total degree 223, deg_h 223, deg_g 167
+   h-leading coefficient of D' = coefficient of h^223: present (non-zero constant: True)
+   order at the origin m0 = 57; weighted order at [0:1:0] (weights u:2, w:1) = 112
+   D'(h,0): degree 223, multiplicity of h 97, of q4 2; [g^1]D': multiplicity of q4 1
+   lowest form: 40 terms; coefficient bits <= 311
+swarm/M57/work/cert_degasc_rev.json (order degasc_rev, content sha256 faf8d6c69d24aeb29ab55c079b763c4479eb71c87476829513dd6a5d19df8c0b):
+   monomial content h^4 g^8; D': 9581 terms, total degree 217, deg_h 217, deg_g 163
+   h-leading coefficient of D' = coefficient of h^217: present (non-zero constant: True)
+   order at the origin m0 = 57; weighted order at [0:1:0] (weights u:2, w:1) = 108
+   D'(h,0): degree 217, multiplicity of h 87, of q4 2; [g^1]D': multiplicity of q4 1
+   lowest form: 41 terms; coefficient bits <= 315
+gcd over Q of the D'(h, 0): degree 65 = h^57 * q4^2 * (degree 0)
+[1.1s] done

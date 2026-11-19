@@ -1,0 +1,5 @@
+P 2147483587: eliminant E(h0) of the stage-9 chart B on g0 = 6: degree 336, squarefree part degree 336, E(0) = 1842008750
+stage 9: D9(h0, 6) degree 466; gcd with squarefree E: degree 336 -> E_q DIVIDES D9 (control passed)
+stage 10 (bp_degasc): D(h0, 6) degree 165; gcd with squarefree E: degree 0
+stage 10 (bp_nat): D(h0, 6) degree 227; gcd with squarefree E: degree 0
+stage 10 (bp_degasc_rev): D(h0, 6) degree 221; gcd with squarefree E: degree 0

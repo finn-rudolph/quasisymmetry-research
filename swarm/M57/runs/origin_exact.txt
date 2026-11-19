@@ -1,0 +1,39 @@
+== pair degasc / nat
+A = degasc (content h^4 g^9): Newton polygon at O [(0, 37), (27, 10), (31, 8), (52, 1), (57, 0)], convenient True
+B = nat (content h^4 g^10): Newton polygon at O [(0, 57), (39, 18), (47, 14), (80, 3), (90, 1), (97, 0)], convenient True
+MV(N_A, N_B) = 2407
+direction (wh, wg) = (1, 1): face degrees 27, 39; gcd degree 0
+direction (wh, wg) = (1, 2): face degrees 2, 4; gcd degree 0
+direction (wh, wg) = (1, 3): face degrees 7, 11; gcd degree 1
+   common root tau = 64/3 (multiplicity 1 in the gcd); weighted orders w_A = 55, w_B = 89
+   strict transforms at (0, tau): A~ local polygon [(0, 1), (2, 0)] (convenient in window: True), B~ [(0, 1), (2, 0)] (True)
+   local MV = 2  -> contribution >= 2
+direction (wh, wg) = (1, 5): face degrees 1, 2; gcd degree 0
+RESULT: exact lower bound for i_O(A', B') over C: 2409
+== pair degasc / degasc_rev
+A = degasc (content h^4 g^9): Newton polygon at O [(0, 37), (27, 10), (31, 8), (52, 1), (57, 0)], convenient True
+B = degasc_rev (content h^4 g^8): Newton polygon at O [(0, 57), (40, 17), (52, 11), (82, 1), (87, 0)], convenient True
+MV(N_A, N_B) = 2369
+direction (wh, wg) = (1, 1): face degrees 27, 40; gcd degree 1
+   common root tau = -4 (multiplicity 1 in the gcd); weighted orders w_A = 37, w_B = 57
+   strict transforms at (0, tau): A~ local polygon [(0, 1), (2, 0)] (convenient in window: True), B~ [(0, 1), (2, 0)] (True)
+   local MV = 2  -> contribution >= 2
+direction (wh, wg) = (1, 2): face degrees 2, 6; gcd degree 0
+direction (wh, wg) = (1, 3): face degrees 7, 10; gcd degree 1
+   common root tau = 64/3 (multiplicity 1 in the gcd); weighted orders w_A = 55, w_B = 85
+   strict transforms at (0, tau): A~ local polygon [(0, 1), (2, 0)] (convenient in window: True), B~ [(0, 1), (2, 0)] (True)
+   local MV = 2  -> contribution >= 2
+direction (wh, wg) = (1, 5): face degrees 1, 1; gcd degree 0
+RESULT: exact lower bound for i_O(A', B') over C: 2373
+== pair nat / degasc_rev
+A = nat (content h^4 g^10): Newton polygon at O [(0, 57), (39, 18), (47, 14), (80, 3), (90, 1), (97, 0)], convenient True
+B = degasc_rev (content h^4 g^8): Newton polygon at O [(0, 57), (40, 17), (52, 11), (82, 1), (87, 0)], convenient True
+MV(N_A, N_B) = 3715
+direction (wh, wg) = (1, 1): face degrees 39, 40; gcd degree 0
+direction (wh, wg) = (1, 2): face degrees 4, 6; gcd degree 0
+direction (wh, wg) = (1, 3): face degrees 11, 10; gcd degree 1
+   common root tau = 64/3 (multiplicity 1 in the gcd); weighted orders w_A = 89, w_B = 85
+   strict transforms at (0, tau): A~ local polygon [(0, 1), (2, 0)] (convenient in window: True), B~ [(0, 1), (2, 0)] (True)
+   local MV = 2  -> contribution >= 2
+direction (wh, wg) = (1, 5): face degrees 2, 1; gcd degree 0
+RESULT: exact lower bound for i_O(A', B') over C: 3717

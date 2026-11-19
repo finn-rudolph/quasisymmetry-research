@@ -16,3 +16,10 @@ RESULT (flint): FAILED
 RESULT (flint): FAILED
 [    1.6s] FAULT injected: D at 9000
 RESULT (flint): FAILED
+[    1.1s] certificate cert_degasc_rev.json: D 9581 terms (total degree 229), 102 numerators with 916374 terms; content sha256 faf8d6c69d24aeb29ab55c079b763c4479eb71c87476829513dd6a5d19df8c0b
+[    8.4s] x-monomials checked 115 (products 1905); failing 0
+RESULT (flint): IDENTITY VERIFIED
+[    1.1s] FAULT injected: N at 900000
+RESULT (flint): FAILED
+[    1.1s] FAULT injected: D at 50
+RESULT (flint): FAILED

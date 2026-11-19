@@ -1,0 +1,6 @@
+degasc mod 2147483647: total degree 161 (over Q 161); factors (total degree, multiplicity): [(161, 1)] (0.2 s)
+degasc mod 1000003: total degree 161 (over Q 161); factors (total degree, multiplicity): [(161, 1)] (0.1 s)
+nat mod 2147483647: total degree 223 (over Q 223); factors (total degree, multiplicity): [(215, 1), (8, 1)] (0.1 s)
+nat mod 1000003: total degree 223 (over Q 223); factors (total degree, multiplicity): [(215, 1), (8, 1)] (0.1 s)
+degasc_rev mod 2147483647: total degree 217 (over Q 217); factors (total degree, multiplicity): [(214, 1), (1, 1), (1, 1), (1, 1)] (0.1 s)
+degasc_rev mod 1000003: total degree 217 (over Q 217); factors (total degree, multiplicity): [(214, 1), (1, 1), (1, 1), (1, 1)] (0.1 s)

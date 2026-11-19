@@ -1,0 +1,3 @@
+certificate cert_degasc_rev.json: D 9581 terms, 916374 cofactor coefficients in 11 rows, FAULT at 900000; script 171.4 MB
+   REMAINDER_TERMS 125
+RESULT (Singular): FAILED

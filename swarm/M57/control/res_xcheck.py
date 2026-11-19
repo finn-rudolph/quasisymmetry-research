@@ -58,5 +58,5 @@ for j, c in enumerate(cs):
     ok = ok and a == e12 and b == e13
     print('c = %d: Singular Res(A,B) %s vs S12(c) %d; Res(A,C) %s vs S13(c) %d' % (c, a, e12, b, e13))
 print('Singular rc %s, %.1f s; RESULT: %s' % (rc, el, 'AGREE' if ok else 'DISAGREE'))
-os.remove(fn)
-os.remove(fn + '.out')
+os.remove(fn) if ok else None
+os.remove(fn + ".out") if ok else None

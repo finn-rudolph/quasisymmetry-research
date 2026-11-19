@@ -1,15 +1,12 @@
-Last updated 2026-11-19 15:12 by M57 (Claude Opus 5.5)
+Last updated 2026-11-19 15:27 by M57 (Claude Opus 5.5)
 
 # M57 NOTES: (AX)(ii-a) second target (chart B) exact over Q for all (h0, g0), g0 != 0, stage 10
 
-**Status (15:03):** certificates degasc and nat EXACT (flint verified, stable recon); the exact local bounds for
-Lemma C close (origin 2409, q4 points 16, [0:1:0] 4368 = the mod-p values); the modular part holds at 2147483647 with
-the per-prime D's (preview). RUNNING: degasc_rev batch (90 primes, 3 workers, log work/bp_degasc_rev.log; ETA ~15:30),
-K64 control D9 (stage-9 plane, --Donly, prime 2, log work/bp9.log; ~20 min). K57 DONE (2 points, AGREE).
-NEXT: recon + flint for degasc_rev; closure_check.py from the three exact certs at 2147483647 (--LB0 2425 --LBinf
-4368); verify_sing.py on all three (+ a fault each); K64: elim_line.py on control/gen9_g6.json mod 2147483587, then
-check D9(h, 6) divisible by the eliminant; theorem.md (draft written; fill the TBDs), result.md, sync, stop.
-Times in the log below before 15:00 are approximate (corrected stamps).
+**Status (15:27):** ALL COMPUTATIONS DONE. Theorem 2 (second target of (ii-a), stage 10, all (h0, g0) with g0 != 0)
+exact: three certificates (degasc, nat, degasc_rev) verified by flint and Singular, faults caught, stable recon;
+Lemma C: exact local bounds (exact_geom, origin_exact) attained by the modular resultants at 3 primes
+(closure_check), Singular resultant spot check AGREE; K57 AGREE (2 points); K64 passed. Remaining: finish
+theorem.md/result.md wording, sync, stop. No cluster request (route (a) closed the lemma).
 
 ## Layout
 - `prior/`: the prior-art checker's scripts (copied from its scratchpad, unchanged; biv.py, bivN.py, crt.py, res2.py,
@@ -66,3 +63,14 @@ generator: rows and guard identical.
   41,598 terms, spare lines zero (675 s). Eliminant E on g0 = 6 (`control/elim_line.py`, Singular) running; then
   `control/k64_check.py work/bp9/bp_2147483587.npz work/elim9_g6.npz work/bp_degasc/bp_2147483587.npz ...`.
   verify_sing.py degasc running (script 39.7 MB).
+- 15:22 degasc_rev: 90 primes; recon (89 + check): 925,955 coefficients, max bits num+den 1160, integral max 732 bits;
+  `work/cert_degasc_rev.json` (162 MB) content sha256 faf8d6c69d24aeb29ab55c079b763c4479eb71c87476829513dd6a5d19df8c0b;
+  60 primes: same hash; flint VERIFIED (115 x-monomials); Singular VERIFIED (14 s, 0.7 GB); faults caught. Uses the
+  guard row (degasc and nat do not).
+- 15:12-15:24 Singular checks degasc (10 s), nat (18 s): VERIFIED; faults FAILED. Outputs runs/verify_*.txt.
+- 15:24 K64: stage-9 eliminant on g0 = 6 mod 2147483587: degree 336, squarefree (Singular 1116 s); it divides
+  D9(h0, 6); gcd with each stage-10 D(h0, 6) is 1 (`control/k64_check.txt`). PASSED.
+- 15:25 exact_geom (all three), origin_exact (all three pairs: 2409, 2373, 3717 = mod-p values ord_g - 16),
+  closure_check from the exact certs at 2147483647, 2147483587, 536870909: deg S12 31535, ord_g 2425, gcd(S12, S13)
+  = g^2389 at all three: ALL CONDITIONS HOLD. res_xcheck (Singular resultant at 3 random c mod 536870909): AGREE.
+  factor_modp: degasc irreducible (161); nat (215, 8); degasc_rev (214, 1, 1, 1) mod 2 primes. manifest written.

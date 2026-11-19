@@ -1,0 +1,80 @@
+{
+ "degasc": {
+  "file": "cert_degasc.json",
+  "file_sha256": "9d65af2a172bb46a1aa5dbf8d43dcd521575087e8082010775097bd70c9cf0cd",
+  "bytes": 36758775,
+  "content_sha256": "743b39f2c1629d6931a8f0db20fea4cf58ef18427c81b7ffda36e9b354b35f6f",
+  "struct": "gen.degasc.struct.json",
+  "struct_sha256": "114aa7b17c9c2ef2d50c5a08b91073fc8d2fa2e13c8a67d63c87fde104e9f62b",
+  "plane_sha256": "9630d264bbd6e767430628ea29f43776ce6458a14bdd72a2670939ff04ce8e59",
+  "top": [
+   165,
+   9
+  ],
+  "stats": {
+   "D_terms": 5473,
+   "N_terms": 273613,
+   "unknowns": 55,
+   "max_bits": 538,
+   "modulus_bits": 1953,
+   "max_ratrec_bits": 840
+  },
+  "nprimes": 64,
+  "primes": [
+   2147483647,
+   2147482237
+  ]
+ },
+ "nat": {
+  "file": "cert_nat.json",
+  "file_sha256": "63a027ed6a13cc0044c44de0efd6516e47505b2669691c931de9e9e8cf9319a7",
+  "bytes": 117378420,
+  "content_sha256": "b8ce0ccb2ecfc27b7c88054790a9416edd112e507d4daae94bafc5435d2c8f44",
+  "struct": "gen.nat.struct.json",
+  "struct_sha256": "a41e1e850dc014af2123db9bf132769cd7b9641e354927941b4af4dad9025150",
+  "plane_sha256": "9630d264bbd6e767430628ea29f43776ce6458a14bdd72a2670939ff04ce8e59",
+  "top": [
+   227,
+   10
+  ],
+  "stats": {
+   "D_terms": 10102,
+   "N_terms": 647576,
+   "unknowns": 69,
+   "max_bits": 745,
+   "modulus_bits": 2449,
+   "max_ratrec_bits": 1178
+  },
+  "nprimes": 80,
+  "primes": [
+   2147483647,
+   2147481893
+  ]
+ },
+ "degasc_rev": {
+  "file": "cert_degasc_rev.json",
+  "file_sha256": "791a9cb00686567546867ba8dfd1c2626d5df4e9774b75ac83e8e087889b56e9",
+  "bytes": 162147698,
+  "content_sha256": "faf8d6c69d24aeb29ab55c079b763c4479eb71c87476829513dd6a5d19df8c0b",
+  "struct": "gen.degasc_rev.struct.json",
+  "struct_sha256": "968ec9ee0be2866995b235232a0649c36a3b8ae2a9cae4a137305a5ddc11d75f",
+  "plane_sha256": "9630d264bbd6e767430628ea29f43776ce6458a14bdd72a2670939ff04ce8e59",
+  "top": [
+   221,
+   8
+  ],
+  "stats": {
+   "D_terms": 9581,
+   "N_terms": 916374,
+   "unknowns": 102,
+   "max_bits": 732,
+   "modulus_bits": 2759,
+   "max_ratrec_bits": 1160
+  },
+  "nprimes": 90,
+  "primes": [
+   2147483647,
+   2147481563
+  ]
+ }
+}

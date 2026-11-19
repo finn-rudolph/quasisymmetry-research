@@ -1,0 +1,21 @@
+[   1.2s] P = 2147483647; total degrees degasc 161, nat 223, degasc_rev 217; coefficients vanishing mod P: 0, 0, 0
+[   6.2s] S12 = Res_h(A', B') mod P: degree 31535 (d_A d_B = 35903, deficit 4368), ord_g 2425
+[  11.0s] S13 = Res_h(A', C') mod P: degree 30725 (deficit 4212), ord_g 2389
+[  11.2s] gcd(S12, S13) mod P: degree 2389, ord_g 2389: a power of g
+[  11.2s] ord_g S12 = 2425 vs exact lower bound LB_0 = 2425: EQUAL
+[  11.2s] deg S12 = 31535 vs d_A d_B - LB_inf = 31535: EQUAL
+RESULT (closure, modular part at P = 2147483647): ALL CONDITIONS HOLD
+[   1.2s] P = 2147483587; total degrees degasc 161, nat 223, degasc_rev 217; coefficients vanishing mod P: 0, 0, 0
+[   6.2s] S12 = Res_h(A', B') mod P: degree 31535 (d_A d_B = 35903, deficit 4368), ord_g 2425
+[  11.0s] S13 = Res_h(A', C') mod P: degree 30725 (deficit 4212), ord_g 2389
+[  11.2s] gcd(S12, S13) mod P: degree 2389, ord_g 2389: a power of g
+[  11.2s] ord_g S12 = 2425 vs exact lower bound LB_0 = 2425: EQUAL
+[  11.2s] deg S12 = 31535 vs d_A d_B - LB_inf = 31535: EQUAL
+RESULT (closure, modular part at P = 2147483587): ALL CONDITIONS HOLD
+[   1.2s] P = 536870909; total degrees degasc 161, nat 223, degasc_rev 217; coefficients vanishing mod P: 0, 0, 0
+[   6.0s] S12 = Res_h(A', B') mod P: degree 31535 (d_A d_B = 35903, deficit 4368), ord_g 2425
+[  10.5s] S13 = Res_h(A', C') mod P: degree 30725 (deficit 4212), ord_g 2389
+[  10.7s] gcd(S12, S13) mod P: degree 2389, ord_g 2389: a power of g
+[  10.7s] ord_g S12 = 2425 vs exact lower bound LB_0 = 2425: EQUAL
+[  10.7s] deg S12 = 31535 vs d_A d_B - LB_inf = 31535: EQUAL
+RESULT (closure, modular part at P = 536870909): ALL CONDITIONS HOLD
