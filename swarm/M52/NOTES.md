@@ -1,4 +1,4 @@
-Last updated 2026-11-19 09:57 by M52 (Claude Opus 5.5)
+Last updated 2026-11-19 10:03 by M52 (Claude Opus 5.5)
 
 # M52 notes: (AX)(ii-a) first target, all (h0, g0), split symbolic core
 
@@ -135,8 +135,11 @@ Status: setting up; line runs of chart AN (subset) starting.
 - Chart A (ratio) with rows c1,c3,c5,c6,c15,c18,c25: line h0 = 1 degrees 13-19 (6 variables), plane 17-26
   (`work/lAr_h1_r7.ms`, `work/pAr_r7.ms`): not run yet.
 
-- Plane chart B, 10 rows, ratio (09:39): at 14.4 min degree 15, 17500 pairs, mostly zero reductions, RSS 2.0 GB,
-  address space 2.74 GB (at the cap); crash expected (`runs/pBr_r10.txt`).
+- Plane chart B, 10 rows, ratio (09:39): NO ANSWER, SIGSEGV at 1313 s, RSS 2.45 GB, F4 degree 16 (13200 pairs,
+  ~30 new per 300-pair round) (`runs/pBr_r10.txt`). Chart B on the plane is not decidable locally either.
+- 10:03 GATE: full chart AN (23 rows), ratio, line h0 = 1, -t 4 -m 300 -l 44, 1500 s (`runs/lANr_h1_all_t4.txt`).
+- Plan for IIA10: full charts (ratio) for both B and AN on the plane (no subset risk; the 8-row subset exploded on
+  the line, the full chart stayed calm); job A = plane AN (24 h), job B = line h0 = 1 AN (calibration) then plane B.
 
 ## Next
 - chart AN on g0 = 6 with the subset, -l 44 -m 300, 4 threads, 25 min; then h0 = 1; chart B subsets; plane.

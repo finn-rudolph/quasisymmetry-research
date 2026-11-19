@@ -1,0 +1,6 @@
+== target swarm/M52/work/pBr_r10.ms: sha256 db6297551b53977b, 201858 bytes
+   input: 7 variables, characteristic 65521, 11 polynomials; lint OK
+   cmd: msolve -f swarm/M52/work/pBr_r10.ms -o swarm/M52/work/pBr_r10.ms.out -t 4 -g 2 -m 300 -l 44 -v 2
+   rc=-11 seconds=1313.5 maxrss_kb=2445228 timed_out=0 timeout=1500s omp_num_threads=4 rlimit_as=3221225472
+   answer: NO ANSWER (killed by signal 11 (SIGSEGV))
+   last messages:  16     300   12026   41035 x 119769      6.33%       12 new     289 zero        20.53 | 27.14         |  16     300   11782   41420 x 120134      6.31%       16 new     291 zero        20.98 | 29.39         |  16     302   11562
