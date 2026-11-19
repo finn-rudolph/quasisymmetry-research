@@ -14,7 +14,8 @@ UNK = ['k3v1', 'k3v3', 'k4v2', 'k4v4', 'k5v1', 'k6v2']
 E = json.load(open(sys.argv[1]))
 out = sys.argv[2]
 names = E['names']
-assert [n for n in E['active'] if n not in ('h', 's')] == UNK
+UNK = [n for n in E['active'] if n not in ('h', 's')]
+assert UNK == ['k3v1', 'k3v3', 'k4v2', 'k4v4', 'k5v1', 'k6v2'][:len(UNK)]      # stage 10 (or 9: the K64 control)
 ih, is_ = names.index('h'), names.index('s')
 ju = [names.index(n) for n in UNK]
 
@@ -32,7 +33,8 @@ def conv(d, t2):
 
 rows = [conv(eq, 0) for eq in E['equations']]
 G = conv(E['gM'], 1)
-G[(0, 0, (0,) * 7)] = G.get((0, 0, (0,) * 7), 0) - 1
+z = (0, 0, (0,) * (len(UNK) + 1))
+G[z] = G.get(z, 0) - 1
 rows.append(G)
 labels = ['E%d' % i for i in range(len(E['equations']))] + ['T2*gM-1']
 allv = ['h', 's'] + UNK + ['T2']

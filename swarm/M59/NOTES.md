@@ -34,3 +34,10 @@ Last updated 2026-11-19 16:38 by M59 (Claude Opus 5.5)
 - 16:52 engine `biv59.py` (M57's biv_cert.py + Pade on the unknowns non-zero on the horizontal line, int64 combination):
   degasc_rev prime 0: D (248, 4), 10,733 terms; 157 unknowns, 1,561,254 numerator terms (= prior art); 73 s (prior art
   176 s). Primes 1:60 with 3 workers started.
+- 16:51 batch rate: degasc_rev 13 primes in 10 min with 3 workers (about 46 s/prime effective).
+- 16:45-16:52 C7 probes (`probe_line.py`, one prime): lines (4t,3t) and (3t,-4t): degasc_rev (deg D 214 / 188) and rev
+  (389 / 384) have gcd t^11 / t^12 (rests coprime). Quintic (h = t): degasc_rev 984, rev 1378, degasc_r1 984, degasc 1172,
+  degasc_lex 1220 all contain 4t^2+1; degdesc (1574) does NOT: guards t^50 (t^2+1)^9 (16t^2+1)^11, and its rest is
+  prime to degasc_rev's and rev's. So the quintic closes with (degasc_rev, degdesc) over C.
+- 16:53 C7 line (4t, 3t) degasc_rev certificate (120 primes): flint VERIFIED (+ control), Singular (M53 verify2) VERIFIED.
+- 16:55 stage-9 export (K64 control) `work/m2iq9_L9.json` (24 equations, 5 unknowns, guards h, s; sha256 8a47867c...).
