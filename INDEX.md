@@ -1,4 +1,4 @@
-Last updated 2026-11-18 22:37 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-19 13:51 by the orchestrator (Claude Opus 5.5)
 
 # Index
 
@@ -21,6 +21,7 @@ Research project: an exact quasisymmetric MHD equilibrium, or a proof that none 
 | `rounds/<round>/BULLETIN.md` | the round's bulletin (via `swarm/sw`) | lanes, orchestrator |
 | `rounds/<round>/JOBS.md` | cluster requests and jobs of the round | lanes, orchestrator |
 | `KNOWLEDGE.md` | lessons across all rounds: failed approaches with scope, methods, pitfalls | everyone |
+| `IDEAS.md` | parked ideas for later rounds (not tasks until the user picks them up) | orchestrator, the user |
 | `swarm/ORCH/WORKING_MEM.md` | orchestrator's working state: running jobs, pending tasks | orchestrator |
 | `pyproject.toml`, `uv.lock` | the project's Python dependencies, pinned (`uv sync` builds `.venv`) | orchestrator |
 
