@@ -19,7 +19,7 @@ for c in k4v4 k3v3 k4v2 k3v1 k5v1 k6v2; do
 sys.exit(0 if (a['vars'], a['polys']) == (b['vars'], b['polys']) else 1)" && echo "link $c: line file identical"
   z="$z,$c"
 done
-M53_WORK=$W bash swarm/M53/chain_link.sh k4v4 600 170 degasc_r1 degasc
+M53_WORK=$W bash swarm/M53/chain_link.sh k4v4 600 170 degasc_r1 degasc_lex
 M53_WORK=$W bash swarm/M53/chain_link.sh k3v3 600 120 nat degasc
 for c in k4v2 k3v1 k5v1; do M53_WORK=$W bash swarm/M53/chain_link.sh $c 300 80 nat rev; done
 M53_WORK=$W bash swarm/M53/chain_link.sh k6v2 200 60 nat rev

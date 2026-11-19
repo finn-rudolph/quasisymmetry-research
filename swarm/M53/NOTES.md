@@ -1,10 +1,10 @@
-Last updated 2026-11-19 09:28 by M53 (Claude Opus 5.5)
+Last updated 2026-11-19 09:37 by M53 (Claude Opus 5.5)
 
 # M53 NOTES: one-parameter exactness pilot over Q
 
-**Status (09:28):** STEP 1 DONE (Theorem 1). STEP 2: (AX0_2)(ii) chain, links k3v3..k6v2 DONE; first link k4v4:
-degasc_r1 certificate EXACT (deg D 208); degasc shares the artefact h^2+1 with it; degasc_lex (no h^2+1 mod p, gcd mod p
-= t^10) series running (`runs/k4v4_lex.log`), then recon, both checks, gcd. Then theorem.md Theorem 2, result.md.
+**Status (09:37):** BOTH STEPS DONE. Theorem 1 (calibration, g0 = 6) and Theorem 2 ((AX0_2)(ii), all h != 0) exact
+(theorem.md); result.md written. Running: full reproduction `ax0_chain.sh` in scratch (log
+.../scratchpad/m53ax0/rerun.log). Then final sync and stop. No cluster request.
 
 ## Setup facts
 - Singular STARTS under `swarm/sw run` (ulimit -v 3 GB): tested 08:23 (`runs/t.sing`). I still run it through
@@ -92,3 +92,7 @@ degasc_r1 certificate EXACT (deg D 208); degasc shares the artefact h^2+1 with i
   coordinates k3v1 k3v3 k4v2 k4v4 k5v1 k6v2 k7v1; point lifts (terms, ms): k5v1 7132 (17.5 s), k6v2 7133, k3v1 14001,
   k4v2 15107, k7v1 71469, k4v4 73899, k3v3 no answer in 90 s. A chain from k5v1 needs a ~7k-unknown first link
   (dense inverse ~6000^2 per prime): cluster-sized; to be measured after Theorem 2.
+- 09:31 k4v4 degasc_lex: 169 primes, deg D = 230 (t^10 (2t^2+1) P_4 P_214), 92391 coefficients <= 1053 bits, 11.8 MB
+  (content sha256 de6e4c7a...); flint + Singular VERIFIED, fault at 31000 -> FAILED. gcd(D_degasc_r1, D_degasc_lex)
+  = t^10 => all six links closed => Theorem 2 (theorem.md). ax0_chain.sh fixed to use degasc_lex.
+- 09:33 rerun of ax0_chain.sh started in scratch: export identical, targets check OK, six line files identical.

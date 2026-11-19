@@ -1,4 +1,4 @@
-Last updated 2026-11-19 09:06 by M53 (Claude Opus 5.5)
+Last updated 2026-11-19 09:37 by M53 (Claude Opus 5.5)
 
 # M53: exact one-parameter statements over Q (round 8)
 
@@ -70,7 +70,7 @@ not covered.)
 
 Before: CLAIM, `[1]` mod 65521 and 32003 for h symbolic (cluster jobs AX0M2, 29430039 / 29436045, M34).
 
-Status: DRAFT (first link pending; see NOTES.md).
+Status: exact (every certificate checked by two independently written programs, faults injected); unrefereed.
 
 ### Proof
 
@@ -91,3 +91,39 @@ Status: DRAFT (first link pending; see NOTES.md).
    Induction: on V at a fixed h != 0, c_1 = ... = c_{j-1} = 0 (earlier links), so the point lies on V(S_j without its
    target row) with g_M != 0; if c_j != 0 then T = 1/c_j gives a common zero of S_j, and both identities give
    D_{j,a}(h) = 0, so the gcd vanishes at h, i.e. h = 0: contradiction. Hence c_j = 0.
+
+   The six links (t = h; "zeroed" = coordinates set to 0 in that link; support = unknowns of the fixed-support
+   linear system from one Singular lift mod 2147483629; square = size of the pivot system; D monic in Q[t]):
+
+   | j | c_j | zeroed | support | square | orders | deg D (factors over Q) | gcd |
+   |---|---|---|---|---|---|---|---|
+   | 1 | k4v4 | - | 1295 | 981 | degasc_r1, degasc_lex | 208 (t^12 (t^2+1) P_194), 230 (t^10 (2t^2+1) P_4 P_214) | t^10 |
+   | 2 | k3v3 | k4v4 | 120 | 105 | nat, degasc | 81 (t^9 (8t^2-7)^2 P_68), 55 (t^7 P_48) | t^7 |
+   | 3 | k4v2 | k4v4 k3v3 | 9 | 9 | nat, rev | 2 (t^2), 2 (t^2) | t^2 |
+   | 4 | k3v1 | + k4v2 | 3 | 3 | nat, rev | 0 (D = 1), 0 | 1 |
+   | 5 | k5v1 | + k3v1 | 3 | 3 | nat, rev | 4 (t^4), 4 | t^4 |
+   | 6 | k6v2 | + k5v1 | 3 | 3 | nat, rev | 6 (t^6), 6 | t^6 |
+
+   (P_d: irreducible over Q of degree d. For j = 3..6 a single certificate already has D a power of t; the two orders
+   give the same certificate. Artefacts: the orders nat, rev, rand1 of link 2 share 8t^2 - 7, and degasc, degasc_rev,
+   degasc_r2, degasc_r3, degdesc of link 1 share t^2 + 1 with degasc_r1 (mod p); such pairs were not used.)
+4. Combining 1-3: for h != 0 every stage-10 jet with s = 0, g_1 = 0, g_2 != 0 has c_1 = ... = c_6 = 0 and hence all
+   eleven targets zero.  QED
+
+### Evidence and reproduction
+
+exact. Each of the twelve certificates is checked as a polynomial identity in Q[t, x] by `cert_line.py verify`
+(python-flint) and by `verify2_sing.py` (Singular, characteristic 0; rows scaled by their own denominators, cofactors
+integer-scaled, every coefficient parsed and counted); controls: +1/7 at one coefficient (flint, every certificate),
++1 at one integer coefficient (Singular: k4v2 nat coefficient 3 -> FAILED; k4v4 degasc_lex coefficient 31000 ->
+FAILED). The k4v4 certificates (8.1 and 11.8 MB) are not in git; content sha256 74f4674a... (degasc_r1),
+de6e4c7a... (degasc_lex). `bash swarm/M53/ax0_chain.sh` regenerates everything (export, target check, line files,
+twelve certificates, both checks, gcds) in about 25 min under 1 GB.
+
+Trust base: X29's exporter (`inv_model.py`, with M22's line-model helpers) and M34's driver `ax0_par.py` and
+`parelim.lin_eliminate` (run over Q here; the only change is the Q-version of the guard factorisation, which affects
+the printed guard list only) - the same code path as M34's mod-p jobs AX0M2 (the export reduced mod 65521 equals the
+mod-p export); python-flint; Singular. M34's second exporter (M35's engine) agreed on slices (M34 `result.md`).
+
+Scope: part (ii) of (AX0_2) only; part (i) ((h, s) symbolic) is two-parameter. Stage 10 is the stage of M34's
+statement for M = 2 (stage law L = 3M + 4).
