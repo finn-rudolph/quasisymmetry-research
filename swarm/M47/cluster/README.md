@@ -20,10 +20,11 @@ fresh direct runs at random points off the grid (a wrong degree bound fails ther
 planes (identical to direct symbolic generation, both coordinate systems). Each node is one numeric generation:
 227 s / 0.3 GB on the (loaded) workstation.
 
-**Step 1 (array, 65521):** 32 tasks i = 0..31, each 1 core, 2 GB, 4 h (about 43 nodes of 2-4 min), mit_preemptable
-is fine (restart-safe: existing point files `swarm/M47/work/pts_*/pt_*.npz` are skipped):
+**Step 1 (arrays, both primes at once):** for P in 65521 and 32009: 24 tasks i = 0..23, each 1 core, 2 GB, 6 h
+(about 57 nodes of 2-4 min), mit_preemptable is fine (restart-safe: existing point files
+`swarm/M47/work/pts_*/pt_*.npz` are skipped; a task can also be rerun):
 
-    bash swarm/M47/cluster/g4_points.sh 65521 $i 32
+    bash swarm/M47/cluster/g4_points.sh P $i 24
 
 **Step 2 (after all of step 1; one job, 32 cores, 128 GB, 12 h):**
 
@@ -41,7 +42,18 @@ stdout lists the guards of each input.) Please return gen_solve's log and the ge
 - `G4_*_B_chart` `[1]`: nr2 = 0 => ni2 = 0 for all parameters off its guards (chart B of (ii-a)).
 - A non-unit answer: exceptional parameters at stage 10; keep the basis (it is the input of the next step).
 - NO ANSWER (timeout): that formulation is too large; report the F4 degree reached.
-Then the same two steps at 32009 (only for the targets that were `[1]` at 65521).
+Then step 2 at 32009 (with 32009 in place of 65521 everywhere; only for the targets that were `[1]` at 65521).
+
+**Optional cross-check (one job, 65521, 1 core, 64 GB, 4 h):** the direct four-symbol generator
+`python -B swarm/M47/pgen.py --coords hc --L 10 --p 65521 --hh sym --g0 sym --c0 sym --p0 sym --zero nr2 --genonly 1`
+writes the same cache file name; run it in a SEPARATE checkout (or after step 2) and compare the two files with
+`python -B swarm/M47/interp.py check ... --cache <file>` (or byte-compare the loaded polynomials). Not needed for the
+claim (step 2 checks the interpolant against direct numeric runs); it measures the generator wall.
+
+**Local evidence before this request (all mod 65521, stage 10):** slice (13/12, 6, 1/6, 1/2): chart B `[1]` 0.1 s;
+(ii-b) pieces `[1]`. Lines c0, p0 through it: all `[1]` in <= 2.3 s, numeric pivots, no guard; Singular confirms
+chart B on the p0-line from the raw system. PLANE (c0, p0) at (hh, g0) = (13/12, 6): chart B `[1]` in 27 s, (ii-b)
+`[1]` in <= 0.1 s, no guard. Stage 8, four symbols: every pivot is a product of linear forms in (hh, g0) only.
 
 **Priority:** high for this lane (its main deliverable). Expected cost: about 60 core-hours for step 1, step 2
 unknown (local evidence: one-parameter lines of the same systems take 0.1-2 s).
