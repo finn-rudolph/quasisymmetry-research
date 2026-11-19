@@ -26,6 +26,9 @@ Rules: `rules/ORCH.md`, `rules/CLUSTER.md`. Files: `INDEX.md`. Current round: `r
   before writing h0e9_*.json. Salvage pollers (srun --overlap, step .1 of each job) copy the msolve output to
   out/M41/cen3/salvage/<job>/ (logs poll_<job>.log there). If a job fails: parse the salvaged .ms.out with the fixed
   code, then resubmit steps 2-3 (command in the job's log line 1). A 10-min local poll (task) waits for h0e9_*.json.
+- CEN3 ni2 65521 OOM at 65 GB (step 1); nr2 jobs likely the same: CEN3u (29628270-71, u-chart, 192G) runs in parallel.
+- M49 OCERT chain 29628297-300 (cert may say MORE PRIMES NEEDED: then `ocert.py cert 18`, then verify); copy cert/verify
+  stdout to rounds/R8/cluster_out/M49_OCERT/. M47 G4 29626527-29 (solve at 32009 after 65521 answers), I11s/I11c.
 - One lane slot free (19 Nov ~04:30): no candidate clearly more valuable yet; revisit after M49, M47's T1, AX11R.
 
 ## Running or queued cluster jobs (outcomes: `rounds/R1-R7/JOBS.md`, then `rounds/R8/JOBS.md`)
