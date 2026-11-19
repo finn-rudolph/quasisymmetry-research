@@ -139,3 +139,11 @@ Resources: about 30 one-core tasks of about 2 h (3G each; limit 6 h; restart-saf
 `python swarm/M41/summarize.py $OUT/i_p6[7]_L10.*.txt $OUT/i_p7[13]_L10.*.txt`. Expected: HITS 0 as at 37-61;
 meaning: (i) then clean at 11 primes (with 31 locally), which leaves a single K7-type orbit (control: F_p-points at
 ~40 % of primes) undetected with probability about 0.6^11 = 0.4 %. A hit: as in CEN1.
+
+## CEN3peek: no computation, a look at the first step of CEN3
+
+Please copy the files `~/orcd/scratch/orch/out/M41/cen3/h0e9_*_p*.json` (one JSON line each: the stage-9 eliminant on
+h0 = 0; small) into `rounds/R8/cluster_out/M41_CEN3/` as soon as any exists, and say which CEN3 jobs are still in
+step 1 (stage-9 eliminant), step 2 (stage 10 appended) or step 3 (second engine), with elapsed time and peak memory if
+the scheduler shows it. Expected: `"status": "eliminant (RUR, t separating)"` with the degree and the F_p-roots. If a
+record says "RUR: t does not separate" or NOANS, the next step changes (msolve -e with 128G).
