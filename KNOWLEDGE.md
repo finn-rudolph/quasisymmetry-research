@@ -1,4 +1,4 @@
-Last updated 2026-11-18 16:44 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-18 22:37 by the orchestrator (Claude Opus 5.5)
 
 # Knowledge base: lessons across all rounds
 
@@ -229,7 +229,7 @@ K1-K37: added 2026-11-18, extracted from rounds 1-7 by three agents and merged b
   certify after. Checker pitfall: Singular reading stdin continues after an error and still prints VERIFIED; read the
   full output and test every checker by fault injection.
 - Evidence: proved (certificates refereed). Source: M31 `theorem.md`, `result.md` Sec. 4; M34 `cert_subset.py`; X30
-  `certificate.md`; X34 `result.md`; `swarm/ORCH/cluster/x34_gcd.py`
+  `certificate.md`; X34 `result.md`; `swarm/M31/cluster/lineD_gcd.py`
 
 ### K24. Calibrate before reading a numerical result as evidence
 - Lesson: About ten times in rounds 1-3 a stall was read as an obstruction (or a decrease as progress) and withdrawn.
@@ -282,7 +282,7 @@ K1-K37: added 2026-11-18, extracted from rounds 1-7 by three agents and merged b
 - Lesson: T = det(grad F, grad G, grad H) (F = |B|^2, G = B.grad F, H = B.grad G) is a cheap necessary test for
   fields without a flux label; normalise point by point (T scales like B^9) and check on independent points. Do not
   minimise it: lowering it raised the Boozer breaking eightfold.
-- Evidence: proved + numerical. Source: L4 `lemma1_test_structure.md`; L1 `NOTES.md`; `swarm/ORCH/screen.py`
+- Evidence: proved + numerical. Source: L4 `lemma1_test_structure.md`; L1 `NOTES.md`; the round-1 screen `swarm/ORCH/screen.py` (removed 18 Nov, in git history)
 
 ### K31. Local tool pitfalls (beyond msolve)
 - Lesson: Singular hangs under `ulimit -v` <= 2 GB (run it, like msolve, from the plain shell with an RSS watchdog,

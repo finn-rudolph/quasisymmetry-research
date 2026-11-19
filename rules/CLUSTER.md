@@ -1,4 +1,4 @@
-Last updated 2026-11-18 22:16 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-18 22:37 by the orchestrator (Claude Opus 5.5)
 
 # Cluster rules (orchestrator only)
 
@@ -39,8 +39,10 @@ Lanes request jobs as in `rules/LANE.md` (Cluster requests). This file is how th
   whole command as ONE quoted string, quotes inside escaped; it exits with the command's status), the generic
   `qslib/cluster/gen_solve.sh` (run through `shell_job.sbatch`: a generator, then msolve on each target with timeout,
   lint and answer parsing; exit 1 if any target has no answer, so `afternotok` fires; `qslib/README.md`), and the older
-  per-lane drivers (`m27_axp_job2.sh`, `axguard_job2.sh`, `m34_ax0_job.sh`, `m35_axp_job.sh`, `m31_ld_order.sh`, ...;
-  env `MS_EXTRA`, `MS_TIMEOUT`, `TARGETS`; they exit 0 after an internal timeout). Prefer `gen_solve.sh` for new requests.
+  last per-lane drivers still used by running round-7 jobs (`m27_axp_job2.sh`, `axguard_job2.sh`, `m26_s0_job.sh`,
+  `m37_ts_job.sh`; env `MS_EXTRA`, `MS_TIMEOUT`, `TARGETS`; they exit 0 after an internal timeout; delete them when
+  those jobs have ended). Use `gen_solve.sh` for new requests. Other generic drivers: `python_job.sbatch`,
+  `singular_cert.sbatch`, `gen_then_solve.sbatch`; `watch_jobs.sh` is a watcher to run ON the cluster.
 - Never edit a driver that queued or running jobs execute (bash reads scripts lazily; git replaces files, which is
   safe, but in-place edits are not): add a mode or copy to a new name.
 - Exact Gröbner runs: `msolve -g 2 -m 2000` (pair cap; without it exact runs were OOM-killed at 380 GB in the symbolic

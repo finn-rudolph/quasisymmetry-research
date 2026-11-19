@@ -1,7 +1,0 @@
-field                                                                glob    med|nu|     med s3    Killing
-axisymmetric vacuum, phi + 0.4 (z^3 - 1.5 z R^2)                 1.27e-15   1.30e-16   2.56e-16   8.41e-17
-axisymmetric equilibrium (Solov'ev with toroidal field)          5.88e-15   1.09e-15   7.87e-15   1.03e-16
-twisted elliptic pinch, alpha = sin z (weak QS, no symmetry)     1.58e-16   1.00e-16   2.08e-16   4.03e-03
-phi + 0.2 x z (harmonic, tilted: no symmetry expected)           3.49e-01   4.07e-01   4.12e-01   6.83e-02
-phi about z + 0.5 phi about a tilted, shifted axis               8.69e-02   6.96e-02   1.70e-01   4.36e-02
-ABC field A,B,C = 1, 0.75, 0.5                                   1.21e-01   8.13e-02   1.27e-01   7.74e-02
