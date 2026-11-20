@@ -299,6 +299,5 @@ Design for us:
 - Unlike Danus, CLAIMs mod p and numerical results are facts with their level, since they guide the work.
 
 Cost: about a day for one agent (the files from the new STATUS.md, whose `###` subsections map almost one-to-one to
-facts; the script; a fresh check). Decide after the migrations are committed. A pilot of Danus itself on an
-explanation question (`rounds/R10/IDEAS.md`) would need an isolated cloud machine; consider it only after its paper
-shows results on open-ended questions.
+facts; the script; a fresh check). Decide after the migrations are committed. No pilot of Danus itself (the user,
+20 Nov).
