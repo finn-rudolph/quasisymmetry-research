@@ -1,0 +1,37 @@
+host node1376 job 29709704 start 2026-11-19T20:16:44-05:00: python -I swarm/M55/referee/ref_evalcert.py eval ~ swarm/M55/runs/m1q_L10.json.xz --rhs k3v3 && python -I swarm/M55/referee/ref_evalcert.py eval ~ swarm/M55/runs/m1q_L10.json.xz --rhs k3v3 && python -I swarm/M55/referee/ref_evalcert.py gcd ~ ~
+[    3.3s] certificate L1.degasc.cert.json: 3107546537 bytes, param t, vars ['k3v0', 'k3v1', 'k3v3', 'k4v0', 'k4v2', 'k4v4', 'k5v0', 'k5v1', 'k6v0', 'k6v2', 'T2'], 44 rows, deg D 1001
+[    3.3s] export sha256 (uncompressed) dec0ae00b2bd50f4f40a019335c6056dc0899c001133c178a5eb27319355b6db; rhs k3v3; zero []; set {}
+[   12.2s] content sha256 recomputed from the bytes: 47e87056b560d3a8c8315b1ba94b8c8524e4e451d0c170d71e8849e847aa4436 (stored: 47e87056b560d3a8c8315b1ba94b8c8524e4e451d0c170d71e8849e847aa4436)
+[   26.8s]   500 entries, 245694 coefficients
+[   40.8s]   1000 entries, 491388 coefficients
+[   53.9s]   1500 entries, 736886 coefficients
+[   66.8s]   2000 entries, 982412 coefficients
+[   78.9s]   2500 entries, 1227601 coefficients
+[   85.8s] streamed 2819 cofactor entries, 1384110 coefficients, 16 cofactors
+[   85.8s] p = 4025480580983744423, t0 = 262091106896051216: residual ZERO; controls: cofactor+1 FAILED, D+t^500 FAILED, rows E10<->T2*gM-1 swapped FAILED
+[   85.8s] p = 4025480580983744423, t0 = 1553374429986347834: residual ZERO; controls: cofactor+1 FAILED, D+t^500 FAILED, rows E10<->T2*gM-1 swapped FAILED
+[   85.8s] p = 3412260745764022819, t0 = 2592927577257715303: residual ZERO; controls: cofactor+1 FAILED, D+t^500 FAILED, rows E10<->T2*gM-1 swapped FAILED
+[   85.8s] p = 3412260745764022819, t0 = 899359096896556560: residual ZERO; controls: cofactor+1 FAILED, D+t^500 FAILED, rows E10<->T2*gM-1 swapped FAILED
+REF RESULT (eval): IDENTITY HOLDS at 4 (prime, point) pairs; content sha256 47e87056b560d3a8c8315b1ba94b8c8524e4e451d0c170d71e8849e847aa4436; controls detected: True
+[    4.6s] certificate L1.rev.cert.json: 4387273158 bytes, param t, vars ['k3v0', 'k3v1', 'k3v3', 'k4v0', 'k4v2', 'k4v4', 'k5v0', 'k5v1', 'k6v0', 'k6v2', 'T2'], 44 rows, deg D 1100
+[    4.6s] export sha256 (uncompressed) dec0ae00b2bd50f4f40a019335c6056dc0899c001133c178a5eb27319355b6db; rhs k3v3; zero []; set {}
+[   17.2s] content sha256 recomputed from the bytes: 97e0d85eaadf9235c27a792f4deda9db0a7e3ea3e93a9acf3cca42201448c804 (stored: 97e0d85eaadf9235c27a792f4deda9db0a7e3ea3e93a9acf3cca42201448c804)
+[   32.5s]   500 entries, 270752 coefficients
+[   47.1s]   1000 entries, 540671 coefficients
+[   61.3s]   1500 entries, 810362 coefficients
+[   75.8s]   2000 entries, 1080001 coefficients
+[   90.5s]   2500 entries, 1349602 coefficients
+[  105.0s]   3000 entries, 1619235 coefficients
+[  119.4s]   3500 entries, 1889080 coefficients
+[  119.6s] streamed 3510 cofactor entries, 1894453 coefficients, 16 cofactors
+[  119.6s] p = 4121549357749554151, t0 = 3139465122039081692: residual ZERO; controls: cofactor+1 FAILED, D+t^550 FAILED, rows E10<->T2*gM-1 swapped FAILED
+[  119.6s] p = 4121549357749554151, t0 = 194535984239902636: residual ZERO; controls: cofactor+1 FAILED, D+t^550 FAILED, rows E10<->T2*gM-1 swapped FAILED
+[  119.6s] p = 3362313496258926271, t0 = 782399011217000856: residual ZERO; controls: cofactor+1 FAILED, D+t^550 FAILED, rows E10<->T2*gM-1 swapped FAILED
+[  119.6s] p = 3362313496258926271, t0 = 2202944970024022817: residual ZERO; controls: cofactor+1 FAILED, D+t^550 FAILED, rows E10<->T2*gM-1 swapped FAILED
+REF RESULT (eval): IDENTITY HOLDS at 4 (prime, point) pairs; content sha256 97e0d85eaadf9235c27a792f4deda9db0a7e3ea3e93a9acf3cca42201448c804; controls detected: True
+[   10.3s] L1.degasc.cert.json: deg D 1001, ord_t D 13 (exact), monic, content sha256 47e87056b560d3a8c8315b1ba94b8c8524e4e451d0c170d71e8849e847aa4436
+[   25.1s] L1.rev.cert.json: deg D 1100, ord_t D 14 (exact), monic, content sha256 97e0d85eaadf9235c27a792f4deda9db0a7e3ea3e93a9acf3cca42201448c804
+[   25.2s] p = 4418247644387894347: deg gcd(D1 mod p, D2 mod p) = 13
+[   25.4s] p = 2949384192005470129: deg gcd(D1 mod p, D2 mod p) = 13
+REF RESULT (gcd): gcd over Q = t^13 EXACTLY (t^13 divides both exactly; deg gcd mod p = 13)
+rc=0 end 2026-11-19T20:20:36-05:00

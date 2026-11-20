@@ -160,3 +160,19 @@ No mathematical error found.
     hash or count, a control that "passed(!)") sends link 1 back to CLAIM until it is explained.
 - Lane text: errors 1-4 (path, controls sentence, K57 for h = 0, recon_fast header).
 - Theorem A0 needs (AX0)(i) over Q (two or three parameters; not covered by the one-parameter line tool).
+
+## Addendum (2026-11-19 20:30, orchestrator): the referee's cluster check M55-REFCHECK
+
+Job 29709704 (1 core, 16 GB, 3 min 54 s) ran `swarm/M55/referee/ref_evalcert.py` (sha256 e0ec4cba..., pulled into the
+cluster checkout at 724aac4) on the two link-1 certificates; stdout in
+`rounds/R8/cluster_out/M55_REFCHECK/refcheck.out`. Every expected line above is met:
+- export sha256 (uncompressed) dec0ae00b2bd50f4f40a019335c6056dc0899c001133c178a5eb27319355b6db for both evals;
+- content sha256 recomputed from the bytes = stored: 47e87056...4aa4436 (degasc), 97e0d85e...448c804 (rev);
+- streamed 2819 cofactor entries, 1384110 coefficients, 16 cofactors (degasc); 3510, 1894453, 16 (rev);
+- four "residual ZERO" per certificate (two fresh 62-bit primes x two points each), every control (cofactor + 1,
+  D + t^500 resp. t^550, two rows swapped) FAILED; "REF RESULT (eval): IDENTITY HOLDS ... controls detected: True"
+  for both;
+- gcd: ord_t D 13 (degasc) and 14 (rev), exact, both monic; deg gcd mod p = 13 at two primes; "REF RESULT (gcd): gcd
+  over Q = t^13 EXACTLY".
+So the conditions of verdicts 3 and 6 are met: link 1 and the theorem are ACCEPTED (exact, computer-assisted), and
+"(conditional: ...)" is dropped from STATUS row (AX0)(ii).

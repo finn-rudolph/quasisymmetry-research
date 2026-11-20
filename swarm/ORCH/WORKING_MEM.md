@@ -32,10 +32,7 @@ and the promising directions: `rounds/R8/LANES.md`. Results: `rounds/R8/STATUS.m
 
 ## Cluster jobs and what to do when they answer (outcomes in `rounds/R8/JOBS.md`)
 
-- M55: refereed (ACCEPTED; link 1 conditional on the referee's cluster check M55-REFCHECK 29709704, 1 h). When it
-  ends: copy `~/orcd/scratch/orch/out/M55/L1CERT/log/refcheck.out` to `rounds/R8/cluster_out/M55_REFCHECK/`, compare
-  with the expected output in `swarm/M55/REVIEW.md` (Open ends), append a dated addendum to REVIEW.md, and if it
-  matches drop "(conditional: ...)" from STATUS row (AX0)(ii); otherwise link 1 back to CLAIM.
+- M55: done and refereed, ACCEPTED (REFCHECK matched 20:24; addendum in REVIEW.md).
 - M52 IIA10 ((ii-a) first target, stage 10): job B at 65521 done (plane chart B [1], line h0 = 1 chart AN [1]); plane
   chart AN 29648037 (65521) running; job B at 65519 29682733 running. Then chart AN at 65519 for a [1] at 65521
   (same command with 65519; README `swarm/M52/cluster/`). Both charts [1] at two primes = (ii-a) first target mod p for
@@ -51,7 +48,7 @@ and the promising directions: `rounds/R8/LANES.md`. Results: `rounds/R8/STATUS.m
 ## Pending tasks
 
 1. Watch the jobs above; log every outcome in JOBS.md; post answers for stopped lanes on the bulletin.
-2. M55 REFCHECK -> addendum, STATUS (see above). (M59 and M55 reviews applied 19 Nov ~20:15.)
+2. (M59 and M55 done and refereed 19 Nov; STATUS applied.)
 3. After 22 Nov: propose the structural lane(s) to the user (LANES.md, Promising directions).
 4. Round-end: a consolidated statement of what is proved (with hypotheses and evidence levels) is worth a lane once the
    pending answers are in (the user's guide.tex stays the user's; this would be a separate document).
