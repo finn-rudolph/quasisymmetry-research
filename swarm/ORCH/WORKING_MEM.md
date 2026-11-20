@@ -1,4 +1,4 @@
-Last updated 2026-11-20 08:31 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 08:45 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -18,10 +18,10 @@ Lanes, their state and the promising directions: `rounds/R8/LANES.md`. Results: 
 ## State (20 Nov 08:31)
 
 - No lane is running. M52 (IIA10) stopped, waiting for the cluster. All other R8 lanes ended and are refereed.
-- The user's plan: wrap up round 8 (below). Running: the drafter of `rounds/R8/RESULTS.md` (Opus xhigh, started
-  08:31; the user chose "start now"). When it returns: read its reply (disagreements STATUS vs REVIEWs, untraced
-  statements, points to check), then launch a fresh Opus xhigh referee on RESULTS.md that writes
-  `rounds/R8/RESULTS_REVIEW.md`; apply its corrections; commit; tell the user.
+- The user's plan: wrap up round 8 (below). `rounds/R8/RESULTS.md` drafted (1db877c); its referee (Opus xhigh,
+  started 08:46) writes `rounds/R8/RESULTS_REVIEW.md`. When it returns: apply its corrections to RESULTS.md and its
+  STATUS changes (the drafter reported STATUS disagreements with the reviews on Theorems G, G*, M31's slices,
+  near-symmetry rigidity), commit, tell the user.
 - Models: Fable usage limit until 22 Nov 04:00 (America/New_York); Claude lanes on Opus max until then. Referees and
   prior-art checks: Opus xhigh. The structural lane on (AX)(i) (decide planes, K63/K70) is for Fable or Astra after
   the reset (LANES.md, Promising directions 1).
@@ -46,7 +46,7 @@ All on mit_preemptable (a preemption restarts from scratch). msolve's log stays 
 ## Wrap-up of round 8 (with the user)
 
 1. Cluster answers: X37 AX11R no answer (logged 20 Nov; X37 REVIEW addendum); M52, M48 pending (above).
-2. `rounds/R8/RESULTS.md`: drafter running, then referee (above). Main items: Theorem 1 ((AX) parts), Theorem A0,
+2. `rounds/R8/RESULTS.md`: drafted, referee running (above). Main items: Theorem 1 ((AX) parts), Theorem A0,
    A0^(2), (AX_p), side results, tools (K65, K67, K70), dead ends, open items.
 3. Close the round per `rules/ORCH.md` ("A round's life") when the user decides; carry the open items into R9's
    `LANES.md`.
