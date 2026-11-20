@@ -1,75 +1,303 @@
-Last updated 2026-11-20 09:20 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 11:44 by the orchestrator (Claude Opus 5.5)
 
 # STATUS (round 9): what is proved, claimed, open
 
-Terse, for agents. Carried forward from round 8, whose refereed record is `rounds/R8/RESULTS.md` (sources: lane
-`result.md` / `REVIEW.md`, `swarm/ORCH/referee_round3.md`, `rounds/R1-R7/JOBS.md`, `rounds/R8/JOBS.md`). Words as in `rules/COMMON.md` (evidence levels) and the
-guide's glossary (`reports/guide.tex`, App. A). "mod p" = unit ideal at 65521 and 32003/32009 (65519 for M48, M51, M52, M60) unless said otherwise.
-No proof here has been read by a human.
+Terse, for agents. Carried forward from round 8 (its record: `rounds/R8/RESULTS.md`). Evidence words and referee
+grades as in `rules/COMMON.md`; glossary: `reports/guide.tex`, App. A. "mod p" = unit ideal at 65521 and 32003/32009
+unless said otherwise (65519 for M48, M51, M52, M60). No proof here has been read by a human. Verdicts: lanes'
+`REVIEW.md` ("M57 REVIEW, verdict 3" or "M57 v3"); rounds 3-7: `swarm/ORCH/referee_round3.md` ("referee_round3
+<lane>"). Requests (`M52/IIA10`): `rounds/R*/JOBS.md`, outputs `rounds/R8/cluster_out/`. Format:
+`rounds/template/STATUS.md`.
 
 ## Goal
 
 `PROBLEM_STATEMENT.md`. Neither a solution nor a nonexistence proof is known.
 
-## Main implications (proved = refereed ACCEPTED or accepted in outline)
+## Main implications
 
-| Statement | Hypotheses -> conclusion | Status | Source |
-|---|---|---|---|
-| Theorem 1 (elliptic axis) | vacuum, stellarator-symmetric, nested tori, elliptic axis, (AX) -> no QS field (witness Killing) | implication proved in outline (M25 line ODEs in outline); of its hypothesis (AX) (stage 10), part (ii-b) is exact over Q for all g0 != 0 (M31 + M54, refereed), and so is the second target of (ii-a), nr2 = 0 => ni2 = 0 (M57, refereed); (i) and the first target of (ii-a) (no jet with nr2 != 0) are open over Q | M27 `theorem.md` Lemma F + Thm A; M26 |
-| Theorem B (degenerate axis) | vacuum, stell.-sym., degenerate axis, (P_G)+(U)+(S)+(S0)+(R*) -> no QS field | implication ACCEPTED | M26 `stellarator_vacuum.tex` |
-| Theorem A0 (W simple zero on the line at the crossing) | (AX0) **at stage 10** -> as Theorem B in that case (M34 states stage 9, where (AX0) fails; the proof is the same); orders M <= 5 with h(x0) != 0: (AX0_M) | proved in outline; of its hypothesis (AX0) at stage 10, part (ii) is exact over Q for every complex h (M55, refereed); part (i) is mod p only (row (AX0)(i)); double zero (M = 2, h(x0) != 0): the finite hypothesis (AX0_2) at stage 10 is exact over Q for every complex h != 0 ((ii) M53 Theorem 2, (i) M59 Theorem 2; refereed; system of X29's exporter with M34's driver), so Theorem A0^(2) needs no further finite input | M34 `theorem.md`; referee_round3 M34; M53, M55, M59 `theorem.md` |
-| Theorem A_p (pressure) | stell.-sym. MHS with C(p) != 0, elliptic axis (definite transverse Hessian of p), (AX_p) -> axisymmetric | implication ACCEPTED (Lemma F_p ACCEPTED; pressure line system M35 Prop. 1 in outline; M26 pressure section in outline) | M35 `theorem.md` Sec. 4-5, `swarm/M35/REVIEW.md` |
-| Theorem G (general vacuum) | (AXG'_L) for some L; normalised C^2 witness; closed axis on which W is not identically 0 -> the axis is a round circle and Hess_perp psi is indefinite where W != 0; no closed elliptic axis | implication ACCEPTED (referee_round3 M32); (AXG'_L) false for L <= 9 (M36), open for L >= 10 | M32 `theorem.md` Sec. 3 |
-| Theorem G* (closed axes) | (A*_L) for some L -> conclusion of Theorem G for closed axes; (A*_L) follows from (AXG_L), not from (AXG'_L), and contains (AX)(i) at stage L | implication ACCEPTED (referee_round3 M37); (A*_9) false; (A*_10) open | M37 `theorem.md` Sec. 4; referee_round3 M37 (M37 `result.md` l. 22 overstates) |
-| Near-symmetry rigidity | QS fields near regular symmetric points (vacuum, MHS) are symmetric; global: Solov'ev c = 2 (all c > 0 in outline), generic tokamak-like equilibria | ACCEPTED: X15, X18 Theorem 1; X25 global corollary, Solov'ev c = 2; X26 for seeds outside E113 = 0. In outline: formal germs (X15), all Solov'ev c > 0 (X25), genericity of the seeds (X26) (referee_round3) | X15, X18, X25, X26 `theorem.md` |
-| Theorems Q, K2 | orbits on parallel planes / concentric spheres; orbits of trigonometric degree <= 2 -> axisymmetric | proved | M28 `theorem.md` |
-| One-torus test (M28 G7), linear | at an axisymmetric flux torus (R > 0, grad psi != 0), mode k != 0: the linearised one-torus system {(E1)-(E4), d_psi(E1), d_psi(E2)} is a regular 5-dim ODE along the poloidal circuit, kernel = ker(M_k - 1); up-down symmetry -> det(M_k - 1) real up to a phase (kernels in codimension one). Solov'ev: injective on generic tori (c = 2, 2 <= k <= 9; hence no mode-k V(B) element on any shell, no axis needed); exceptional tori with a non-Killing kernel (k = 2, s* = 0.04697407367...: numerical to 1e-31, three engines; 25 more float64), none extends to the second neighbourhood (float64; Conjecture R2). Not a route to Q5 (K-new) | Lemmas 1-4 ACCEPTED; rest numerical / CLAIM | M45 `theorem.md`, `result.md`, `REVIEW.md` |
+Proved = refereed ACCEPTED or accepted in outline.
 
-## (W) on closed-line surfaces (side question, user 18 Nov; not the Boozer form)
+### Theorem 1 (vacuum, stellarator-symmetric, elliptic axis)
 
-| Statement | Hypotheses -> conclusion | Status | Source |
-|---|---|---|---|
-| Corner of L2's closed-line (W) branch | straight-axis axisymmetric MHS base with B_phi = 0 and closed lines, B0 non-constant with a critical point on the axis segment; first-order deformation into MHS + (W) with closed lines, flux label psi at eps = 0, bending type (m = 1, A0 != 0) -> none through order r^5 | ACCEPTED (computer-assisted: normal form re-derived symbolically by the referee; Nullstellensatz certificates over Q, flint + Singular, fault-injected) | M44 `theorem.md` Props. 1-2, `REVIEW.md` |
-| Same at an inflection point of B0^(-1/2) | g'' not identically 0 | CLAIM: [1] at 65521, 32003, 1073741789 | M44 `theorem.md` Sec. 4 |
-| Open | profiles with g'g'' != 0 throughout (10 slices mod p); constant B0; B_phi != 0 bases; leading m = 1 term with A0 = 0 or m >= 2; branch at finite c_a (M7 planar S4: undecided in float64, not a floor) | open | M44 `result.md` Sec. 2, `REVIEW.md` |
+- Statement: nested tori, elliptic axis, (AX) -> no QS field (the witness is Killing).
+- Status: proved in outline: Lemma F ACCEPTED, Theorem A ACCEPTED as an implication (referee_round3 M27); its input,
+  M25's line ODEs, accepted in outline (referee_round3 M25).
+- Finite input: (AX) at stage 10: (ii-b), second target of (ii-a) exact; (i), first target of (ii-a) open over Q.
+- Source: M27 `theorem.md` Lemma F, Thm A; M26; `rounds/R8/RESULTS.md` Sec. 1.
+
+### Theorem B (vacuum, stellarator-symmetric, degenerate axis)
+
+- Statement: (P_G) + (U) + (S) + (S0) + (R*) -> no QS field.
+- Status: ACCEPTED as an implication (referee_round3 M26).
+- Finite input: (P_G), (U), (S), (S0), (R*): samples (subsection below).
+- Source: M26 `stellarator_vacuum.tex`.
+
+### Theorem A0 (vacuum, stellarator-symmetric, W has a zero on the line at the crossing)
+
+- Statement: simple zero: (AX0) at stage 10 -> as Theorem B there (M34 states stage 9, where (AX0) fails; same
+  proof). Order M <= 5 with h(x0) != 0: (AX0_M) -> the same (Theorem A0^(M)).
+- Status: proved in outline: A0, A0^(M) ACCEPTED as implications (referee_round3 M34) on M27's footing (M25 in
+  outline).
+- Finite input: (AX0)(ii) exact, (AX0)(i) mod p; double zero: (AX0_2) exact for every h != 0, so Theorem A0^(2)
+  needs no further finite input; M = 3..5: slices. Source: M34, M53, M55, M59 `theorem.md`.
+
+### Theorem A_p (stellarator-symmetric MHS with pressure)
+
+- Statement: C(p) != 0, elliptic axis (definite transverse Hessian of p), (AX_p) -> axisymmetric.
+- Status: ACCEPTED as an implication (M35 REVIEW, verdict 6); Lemma F_p ACCEPTED (v5); in outline: the pressure line
+  system, M35 Prop. 1 (v2), and M26's pressure section (referee_round3 M26).
+- Finite input: (AX_p): mod p at points, planes, lines (subsection below). Source: M35 `theorem.md` Sec. 4-5.
+
+### Theorem G (general vacuum)
+
+- Statement: (AXG'_L) for some L; normalised C^2 witness; closed axis with W not identically 0 -> the axis is a round
+  circle and Hess_perp psi is indefinite where W != 0; no closed elliptic axis.
+- Status: ACCEPTED as an implication (referee_round3 M32).
+- Finite input: (AXG'_L): false for L <= 9 ((AXG'_9)), open for L >= 10.
+- Source: M32 `theorem.md` Sec. 3.
+
+### Theorem G* (general vacuum, closed axes)
+
+- Statement: (A*_L) for some L -> conclusion of Theorem G for closed axes. (A*_L) follows from (AXG_L), not from
+  (AXG'_L), and contains (AX)(i) at stage L.
+- Status: ACCEPTED as an implication (referee_round3 M37; M37 `result.md` l. 22 overstates).
+- Finite input: (A*_L): (A*_9) FALSE (referee_round3 M37); (A*_10) open (cf. (AXG_10)).
+- Source: M37 `theorem.md` Sec. 4.
+
+### Near-symmetry rigidity (vacuum, MHS)
+
+- Statement: QS fields near regular symmetric points are symmetric; globally: Solov'ev c = 2 (all c > 0 in outline),
+  generic tokamak-like equilibria. Source: X15, X18, X25, X26 `theorem.md`.
+- Status: ACCEPTED: X15, X18 Theorem 1; X25 global corollary, Solov'ev c = 2; X26 for seeds outside E113 = 0. In
+  outline: formal germs (X15), all Solov'ev c > 0 (X25), genericity of the seeds (X26) (referee_round3 X15-X26).
+
+### Theorems Q, K2 (MHS, actual fields)
+
+- Statement: orbits on parallel planes / concentric spheres, or of trigonometric degree <= 2 -> axisymmetric.
+- Status: ACCEPTED (referee_round3 M28). Source: M28 `theorem.md`.
 
 ## Finite statements
 
-| Statement | Exact over Q | mod p / numerical | Missing |
-|---|---|---|---|
-| (AX)(ii-b) | all complex (h0, g0) with g0 != 0, stage 10: off the line 16 h0 + g0 = 0 at stage 9 (M31 Theorem 1, two checkers); on the line for every h0 != 0 (M54: reduction SLP from the 50 raw stage-10 line conditions to M31's five LD polynomials, M31's two checkers; two certificates over Q[h0], gcd of the denominators h0^7, flint + Singular; n3 by M31 Theorem 1'; rerun by the referee). Exporter qexp (Fact E in outline); e50 agrees with qexp's line export at 4 points mod 4 primes | all (h0, g0), two primes | none (M31 LD, 29623469, is not needed) |
-| (AX)(ii-a) | second target (chart nr2 = 0): nr2 = 0 => ni2 = 0 for ALL complex (h0, g0) with g0 != 0, stage 10 (M57 Theorem 2, ACCEPTED, computer-assisted: three chart-B certificates over Z[h0, g0], flint + Singular, referee's evaluation check and faults; Lemma C: the three stripped denominators have no common zero with g0 != 0, by exact local intersection bounds and Res_h mod p, re-derived by the referee at a fourth prime; h0 = 0 by X37's certificate, 16 h0 + g0 = 0 by the stage-5 row; subsumes X37's h0 = 0 and M53's g0 = 6); off the explicit irreducible curve D'_1 = 0 (degree 161) by one certificate (M57 Theorem 1); g0 = -8 h0 != 0: nr2 = nr3 = 0 => ni2 = 0, stage 9 (X37) | first target nr2: 79 rational slices at stage 10 (M31; mod 65521 and characteristic 0; CLAIM, referee_round3 M31) and 21 further slices, line 8 h0 + g0 = 0 (AXP2b, stage 10, 65521 and 32009, M27's engine, guard h0 only; unrefereed), point (0, 6); independent engine (M40, pointwise stage 10 at every chart-B point): chart nr2 = 0, ni2 != 0 is non-empty at stage 9 on 6 lines (a curve E_q, degree 336 on g0 = 6) and empty at stage 10 there, two primes; census (M41, stage 10): nr2, ni2 in the radical at every F_p-point with g0 != 0 of F_p^2 at the 25 primes 37-157, and of the lines h0 = 0, 16 h0 + g0 = 0, g0 = h0, g0 = 3 h0 at the 32 primes 211-397: E_10 has no F_p-point there; on h0 = 0 stage 9 fails at finitely many g0 (hits at 8 of 15 primes), all unit at stage 10 (K7); on h0 = 0 over the closure (M41 CEN3, chart u = g0^2): stage-9 eliminant of degree 1316 in u, stage 10 with it appended unit at 65521 and 32003, so E_10 (nr2; ni2 by X37's chart B) does not meet h0 = 0 (CLAIM, two primes, two engines: `qslib.engines.axis` agrees at both; `rounds/R8/cluster_out/M41_CEN3/`; the two engines share the eliminant; unrefereed) | first target nr2 (no jet with nr2 != 0) for all (h0, g0): mod p pending (M52 IIA10, stage 10, h0 g0 (8 h0 + g0) != 0: chart B [1] on the whole plane at 65521 and 65519, and with chart AN [1] on the line h0 = 1 at both primes the first target holds on h0 = 1 (CLAIM, unrefereed); plane chart AN at 65521 (29648037) and 65519 (29771257) running; the pieces' second primes differ (plane 65519, h0 = 0 32003, 8 h0 + g0 = 0 32009); X37 AX11R, stage 11, chart r2 != 0 on the plane: no answer in 23 h at 130 GB); on h0 = 0: decided mod two primes by two engines (M41 CEN3; AXP2h had no answer in 7.8 h); over Q open |
-| (AX)(i) | one point (h, g, s) = (1, -2, 3/2), in X29's model and in the M31 model (M43 Prop 1: certificate 1 = sum a_i g_i, flint + Singular checkers, rerun by the referee) | 34 slices; census (M41, stage 10): unit at every F_p-point with g0 s0 != 0 of F_p^3 at the 11 primes 31-73 (guard loci h0 = 0, s0 = -2 h0 included); line (h0, g0) = (1, -2), all s0 != 0, stage 10 (unsplit CORE10 + guard): `[1]` at 65521 and 65519, M50's core at both primes (second writer: referee); calibrated controls on that line (stage-9 chart B: 1837 points; stage 9 + core[5]: 6024 points) (`swarm/M51/REVIEW.md`); four more lines, stage 10, every point with h0 g0 s0 != 0: (t, -7, 2), (3, t, 2), (3, -7, t), (3+5t, -7+2t, 2+11t), unsplit CORE10 + guard in a weighted order (Kummer substitution x_j -> x_j^w_j of the unknowns, equivalent for unit tests): `[1]` at 65521 and 65519 in 5-71 s, <= 0.25 GB (referee's writer); second cores on (t, -7, 2) and the generic line: M60's own core (both primes) and M50's core (h-line both primes, generic line 65519); stage 11 on the same four lines (M60). Weighted-path control: CORE10 stage 9 + core[5] on (1, -2, t), weight 2 on s1v, vdim 12048 = 2 x 6024; no K64 control at the decided weights (out of reach) (`swarm/M60/REVIEW.md`) | (h0, g0, s0) symbolic (M25 AX, M27 AXP1: undecided after 24 h; reruns cancelled 18 Nov); CORE10 by direct F4 (M51): chart Q = 0 decides lines, but no plane in 3 GB (h0 = 3: F4 degree-14 wall, also after the referee's rescaling); the unsplit core fails on a coordinate line in DRL but decides lines in 5-71 s in a weighted order (M60); no plane in 3 GB at stage 11 in eight formulations, DRL and weighted (M60: weighted degree 17-19, ~30k pairs; the in-plane generic line closes at degree 17 in 9 s); stage-12 export > 3 GB for a plane; no cluster job (K18); guard locus h0 = 0 (AXh0; M51's h0 = 0 core, 41 equations in 12 unknowns: degree-12 wall at 3 GB); s0 = -2h0, 8h0 = g0 and 16h0 + g0 = 0 are not guards of CORE10 (pivots constant x h0^a g0^b s0^c) and need no separate run once CORE10 is decided (AXm2h: no answer in 22 h in M25's form); generic validity over Q: PROVED (computer-assisted, relative to qexp and CORE10; (c) on two engines, see below): (AX)(i) at stage 10 holds for all complex (h0, g0, s0) outside a proper Zariski-closed subset Z of A^3 defined over Q (Z contains h0 g0 s0 = 0; Z is not explicit) (M42 Lemma 1 + M43 Lemma 2 with (a) exact; M46 Theorem 1, Lemma E, Theorem 2 ACCEPTED; condition (O) at O* exact: M49 cluster certificate OCERT, dim D_7(I(p)) >= 38 over Q(h0, g0, s0), checked by two independently written verifiers, and L(O*(p0)) = 17 over Q) (`swarm/M49/REVIEW.md`). (c) on two engines: CORE10 (qexp + M43 elimination, exact) and M50 (independently written Cartesian exporter e50 + own Singular elimination over Q(h0, g0, s0), exact, rerun by the referee): the same triangular elimination in CORE10's order, all 18 pivots constant*h0^a g0^b s0^c (16 monomials identical, a6v and nr6 differ by powers of g0), s6v free, 19 polynomials; M50's is valid where h0 g0 s0 (8h0 - g0) != 0, CORE10's where h0 g0 s0 != 0. The two raw systems (9 points) and the two cores (stage-9 ideal, stage-10 span modulo it; 12 points) agree at sample points mod 4 primes (CLAIM); OCERT reads CORE10's polynomials, so their identity with M50's core is CLAIM. Common to both engines: M25 Lemma 1 and the dictionary of M25 Lemma 3 (checked from first principles by M50), python-flint (`swarm/M50/REVIEW.md`). (a) and the core that OCERT reads are in the M31 model (exporter qexp); M40's stage-9 test (R_A) decides (i) on 20 slices but fails at (1, 3, 39) mod 53 (one small prime): not an all-parameter route; over R transversal rigidity is false (M56: certified real zeros of det S on (h, g) = (1, 6)) |
-| (AX0)(ii) simple zero | every complex h, stage 10 (M55 theorem; refereed: ACCEPTED, computer-assisted; link 1 also checked by the referee's own evaluation checker on the cluster, M55-REFCHECK): h != 0 by an exact reduction over Q[h] (M34's exporter path, K57 at 65521 and 65519) and a chain of four one-parameter certificates k3v3 -> k4v4 -> k3v1 -> k4v2 (link 1 on the cluster: two column orders, deg D 1001 / 1100, gcd h^13, each certificate checked by flint and by Singular; links 2-4 local: gcd h^4, h, h^3); h = 0 by five point certificates. System = X29's exporter with M34's driver | h symbolic, stage 10, two primes (M34); stage 9 is NOT enough (1554 exceptional h at 32003); second engine (M35 adapted variables) agrees on the slices h = 3 (65521, 65519) and h = -2/3 (65521) | none |
-| (AX0)(i) simple zero | one slice (stage 9, M34) | stage 10, g_1 promoted to a parameter (M48 core: 17 equations in 3 unknowns, pivots constant x monomial in h, s, g_1): lines s = 1, s = 2 (h, g_1 symbolic), h = 1 and the guard locus h = 0 ((s, g_1) symbolic) mod 65521 and 65519; (h, s, g_1) symbolic: chart Q = 0 `[1]` at 65521 and 65519 (C10SYM); census: no (h, s) in (F_p^*)^2 with a stage-10 jet at p = 101-113 (27,924 points). Stage 9 is NOT enough (exceptional curve in (h, s), census) (`swarm/M48/REVIEW.md`) | (h, s, g_1) symbolic: chart Q != 0 at 65521 (29629338), then at 65519; Q |
-| (AX0_2) double zero | at stage 10 for every complex h != 0, both parts. (i) no jet with s != 0, for all complex (h, s) with h s != 0 (M59 Theorem 2, ACCEPTED, computer-assisted: three certificates over Z[h, s], flint + Singular, referee's evaluation check and faults; the curve C7 = (3h - 4s)(4h + 3s)(32h^5 + 32h^3 + 48h^2 s + 3s) shared by the orders closed by six one-parameter certificates; Lemma C: the three stripped denominators have no common zero with s != 0, by exact local intersection bounds and Res_h mod p, re-derived by the referee at a fourth prime; off h s C7 A = 0, A explicit of degree 233, by one certificate (M59 Theorem 1)). (ii) at s = 0 the eleven targets vanish (M53 Theorem 2: chain of six one-parameter certificates over Q[h], flint + Singular, rerun by the referee). System = X29's exporter with M34's driver: the exact export reduced mod 65521 and 32003 equals the output of M34's original script (equations, g_M, guards); second engine (M35 adapted variables) agrees mod 65521 at h = 3 for (ii) and at (h, s) = (3, 2), (-5, 7), (-2, 5), (11, -6) for (i) | - ((i) mod p, AX0M2i, superseded) | h = 0 (outside Theorem A0^(2)); a second symbolic engine (agreement only on slices mod p) |
-| (AX0_M), M = 3..5 | none | slices (M34) | parameters |
-| (AX_p) pressure | none | stage 11, isolated points: (i) on 5 slices at both primes (incl. h^ = 0 and 16 h^ + g0 = 0) and at s0 = -35/12 on 16 h^ + g0 + 8 s0 = 0 (65521, M47); (ii-a) nr2, ni2 on 3 slices at both primes (one on 16 h^ + g0 = 0; the slice h^ = 0 timed out at 6 h). Stage 10, coordinates h^ = h0 + (p0 + l0)/2, c0 = p0 + l0 (M47, refereed): (ii-b) and the second target of (ii-a) (chart B: nr2 = 0 => ni2 = 0) on the whole (c0, p0)-plane at (h^, g0) = (13/12, 6) (both primes; referee: export regenerated and equal to M35's engine at random points, own Singular elimination agrees) and at h^ = 0, -3/8, -3/16, 2, 15/2, -3/2 with g0 = 6 (65521; one point on each of h^ = 0, 16 h^ + g0 = 0, 32 h^ + g0 = 0); chart B on the whole h^-line (g0, c0, p0) = (6, 1/6, 1/2) (65521; cluster PB + six pivot points) and on the lines h^ = t g0 (t = 5/4, 1/3, -1/4, 1) at (c0, p0) = (1/6, 1/2); (ii-b) on the (h^, g0)-plane at (c0, p0) = (1/6, 1/2) off h^ g0 (16 h^ + g0) and two pivot curves (65521). Stage 9 is not enough ((ii-b): 16 p0 on a line; chart B: 100 of 101 F_101-points of an h^-line). Engine = Cartesian residuals through level 10 (referee M35) | all four parameters at stage 10: M47 G4 (interpolated export, CHECK OK at both primes): (ii-b) s1 = 0 for all (h0, g0, p0, l0) off g0 (16 h^ + g0) and the chart ni3 [1] (trivially: a constant in its input), both at 65521 and 32009; the chart nr3 != 0 of (ii-b) and chart B of (ii-a) gave no answer at 7200 s (F4 degree 16 for nr3, 38-49 GB; 20 for chart B, 31-57 GB) (`rounds/R8/cluster_out/M47_G4/`) (job-log readings; M47's REVIEW has no addendum); guard loci (G4G, 65521 and 32009): on h^ = 0 (ii-b) and chart B [1]; on 32 h^ + g0 = 0 (ii-b) [1] (chart nr3 off three untested non-structural quadratic guards in (h^, c0)), chart B no answer; on 16 h^ + g0 = 0 (ii-b) s1 and chart B no answer; chart B on the (h^, g0)-plane: no answer at 71 GB / 10000 s, F4 degree 16 (PB); (i) on lines: I11s and I11c gave no answer at 20000 s (stage 11, 103 GB / 36 GB; `rounds/R8/cluster_out/M47_I11/`); first target of (ii-a) after the vacuum IIA10 (M52); Q |
-| (P_G), (U), (S), (S0), (R*) | (S) one second jet for all values of its parameter; (S0) 20 slices; (R*) 40 second jets | slices (guide Table 5) | free parameters; superseded by (AX0) where W has a zero of order <= 5 on the line |
-| (AXG'_9) | FALSE: real stage-9 axis-type jets with strain, W != 0 (exact certificate) | - | (M36) |
-| (AXG_10) | none | M32 G9c/G9d (fixed rational second jets) `[1]` at stage 9, but these miss M36's 3-fold Y' | 2-parameter slices meeting Y' (M37): TS10e (both primes) and TS9e no answer in 22 h at 149-261 GB (plain msolve); TS10h, BS10 cancelled 19 Nov (same size class, no lane on this branch). If revisited: M60's weighted F4 on these slices, locally first |
+### (AX)(ii-b) (stage 10; all complex (h0, g0), g0 != 0)
+
+- Exact over Q, all of it. Off 16 h0 + g0 = 0, at stage 9: M31 Theorem 1, ACCEPTED (exact, relative to qexp and
+  M25) (referee_round3 M31). On the line, h0 != 0: M54 (reduction SLP, two certificates over Q[h0], flint +
+  Singular), ACCEPTED (exact, computer-assisted) (M54 REVIEW, verdicts 1-3).
+- Exporter qexp: Fact E in outline (referee_round3 M31); e50 agrees on the line at 4 points mod 4 primes (CLAIM;
+  M54 v4).
+- mod p: all (h0, g0), two primes (CLAIM; referee_round3 M27). Missing: none (M31/LD not needed).
+
+### (AX)(ii-a) (stage 10; (h0, g0), g0 != 0)
+
+#### Second target: nr2 = 0 => ni2 = 0
+
+- Exact over Q, all of it: M57 Theorem 2, ACCEPTED (exact, computer-assisted) (M57 REVIEW, verdict 4): three
+  chart-B certificates over Z[h0, g0] and Lemma C (v1, v3); h0 = 0 by X37's certificate (ACCEPTED, X37 v2);
+  16 h0 + g0 = 0 by the stage-5 row. Subsumes M53's g0 = 6 (M53 v2).
+- Also exact: off an irreducible curve D'_1 = 0 of degree 161, one certificate (M57 Theorem 1; v2); g0 = -8 h0 != 0:
+  nr2 = nr3 = 0 => ni2 = 0 at stage 9 (ACCEPTED as a conditional, X37 v3).
+- Independent engine (M40): chart nr2 = 0, ni2 != 0 is non-empty at stage 9 on 6 lines (points of a curve E_q) and
+  empty at stage 10 on all 8 lines tested, two primes (CLAIM; M40 v6 and its Errors 1). Missing: none.
+
+#### First target: no jet with nr2 != 0
+
+| Piece | Evidence | Grade |
+|---|---|---|
+| h0 g0 (8h0 + g0) != 0 | chart B `[1]` at 65521, 65519 (M52/IIA10) | unrefereed; job log |
+| line h0 = 1 | holds: chart AN `[1]` at 65521, 65519, with chart B (M52/IIA10) | unrefereed; job log |
+| h0 = 0 | over the closure: stage-9 eliminant appended, `[1]` at 65521, 32003 (M41/CEN3) | unrefereed; job log |
+| 8h0 + g0 = 0 | `[1]` at 65521, 32009; M27's engine, guard h0 only (M27/AXP2b) | unrefereed; job log |
+| F_p^2, g0 != 0 | census, every point: nr2, ni2 in the radical; 25 primes 37-157 | CLAIM (M41 v2) |
+| h0 = 0, 16h0 + g0 = 0, g0 = h0, g0 = 3h0 | the same census; 32 primes 211-397 | CLAIM (M41 v3) |
+| slices | 79 rational (65521, char 0; M31); 21 (M27) | CLAIM (referee_round3 M31, M27) |
+| point (0, 6) | mod p (X37) | no verdict (X37 REVIEW lists it) |
+
+- h0 = 0: the two engines of CEN3 share the eliminant. Stage 9 fails at finitely many g0 (hits at 8 of 15 primes),
+  all unit at stage 10 (K7; M41 v5). Details: `swarm/M52/result.md`, `rounds/R8/RESULTS.md` Sec. 1,
+  `rounds/R8/cluster_out/{M52_IIA10,M41_CEN3}/`.
+- The pieces' second primes differ: plane 65519, h0 = 0 32003, 8h0 + g0 = 0 32009.
+- Missing: plane chart AN at 65521 and 65519 (M52/IIA10); referees of M52, CEN3, AXP2b; over Q. No answer:
+  X37/AX11R (stage 11, plane; X37 REVIEW addendum), AXP2h (h0 = 0).
+
+### (AX)(i) (stage 10; no jet with s0 != 0; (h0, g0, s0))
+
+- Exact over Q at one point (1, -2, 3/2): X29's model (ACCEPTED, referee_round3 X29) and M31's model (M43 Prop. 1;
+  ACCEPTED (exact), M43 v1).
+- Generic validity: (i) holds for all complex (h0, g0, s0) off a proper Zariski-closed Z in A^3 defined over Q
+  (Z contains h0 g0 s0 = 0; not explicit); computer-assisted, relative to qexp and CORE10. ACCEPTED, given (c) (M49
+  REVIEW, verdict 4); M50's referee drops "given (c)": (c) on two engines (M50 v3, v5).
+- Chain, each ACCEPTED: M42 Lemma 1, M43 Lemma 2 (conditionals, (a) exact); M46 Lemma E, Theorems 1, 2; OCERT for (O)
+  at O* (exact, two verifiers); L(O*(p0)) = 17 (M42 v1; M43 v2; M46 v2, v7, v9; M49 v1-2).
+- (c), monomial pivots: exact for CORE10 (qexp + M43's elimination) and for M50's independent exporter e50 with its
+  own Singular elimination (M50 v3). Raw systems and cores agree at sample points mod 4 primes (CLAIM; M50 v2, v5),
+  so OCERT's input (CORE10) equals M50's core only as CLAIM. Shared: M25 Lemmas 1, 3; python-flint.
+
+| mod p (stage 10): all points (h0 g0 s0 != 0 unless said) of | Evidence | Grade |
+|---|---|---|
+| (1, -2, t) | CORE10, M50's core `[1]` at 65521, 65519; controls | CLAIM (M51 v1) |
+| (t,-7,2), (3,t,2), (3,-7,t), (3+5t,-7+2t,2+11t) | weighted; CORE10 at both primes; stage 11 | CLAIM (M60 v1-3, v5) |
+| F_p^3 with g0 s0 != 0, primes 31-73 | census; h0 = 0, s0 = -2h0 included | CLAIM (M41 v4) |
+| 34 slices | M25, M27 | CLAIM (referee_round3 M27) |
+
+- Second cores: M60's and M50's on (t,-7,2) (both primes); on the generic line M60's (both) and M50's (65519). No K64
+  control at the decided weights (out of reach) (M60 v2, v5).
+
+- Missing: (i) for all parameters, which Theorem 1 needs (Z explicit); over Q. No plane is decided in 3 GB in any
+  formulation (direct F4, charts, rescaling, weighted, stages 11-12; M51 v3, v8; M60 v4, v7 and STATUS changes); no
+  cluster job (K18); M25/AX, M27/AXP1: no answer in 24 h.
+- Guard locus h0 = 0 open (AXh0; M51's h0 = 0 core: degree-12 wall at 3 GB). s0 = -2h0, g0 = 8h0, 16h0 + g0 = 0
+  are not guards of CORE10 and need no run once it is decided (AXm2h: no answer in 22 h in M25's form).
+
+### (AX0)(ii) (simple zero; stage 10; every complex h)
+
+- Exact over Q: ACCEPTED (exact, computer-assisted) (M55 REVIEW, verdict 6 with its addendum M55-REFCHECK): exact
+  reduction over Q[h], four one-parameter certificates for h != 0, five point certificates for h = 0 (v1-5).
+  System: X29's exporter with M34's driver.
+- mod p: h symbolic, two primes (CLAIM; referee_round3 M34, addendum 3); stage 9 is NOT enough (1554 exceptional h;
+  addendum 2). Second engine (M35 variables) agrees on two slices (CLAIM; M55 v7). Missing: none.
+
+### (AX0)(i) (simple zero; stage 10; (h, s, g_1))
+
+- Exact over Q: the slice (1, 1, 3) at stage 9 (ACCEPTED, relative to X29's exporter; referee_round3 M34).
+- mod p: M48's core (g_1 a parameter, 17 equations in 3 unknowns, monomial pivots; ACCEPTED as a construction mod p,
+  M48 REVIEW, verdict 1):
+
+| Piece | Evidence | Grade |
+|---|---|---|
+| lines s = 1, s = 2, h = 1; guard locus h = 0 | 65521, 65519 | CLAIM (M48 v4-6) |
+| all (h, s, g_1), chart Q = 0 | 65521 | CLAIM (M48 v9) |
+| all (h, s, g_1), chart Q = 0 | 65519 (M48/C10SYM) | unrefereed; job log |
+| census p = 101-113 (27,924 points) | no (h, s) in (F_p^*)^2 with a stage-10 jet | CLAIM (M48 v8) |
+
+- Stage 9 is NOT enough (exceptional curve in (h, s), census; CLAIM, M48 v8 and Errors 2).
+- Missing: chart Q != 0 at 65521, then 65519 (M48/C10SYM); over Q.
+
+### (AX0_2) (double zero; stage 10; every complex h != 0)
+
+- Exact over Q, both parts, for X29's exporter with M34's driver (export = M34's script mod 65521, 32003):
+  (i) no jet with s != 0, all h s != 0: M59 Theorem 2, ACCEPTED (exact, computer-assisted) (M59 REVIEW, verdict 6;
+  certificates over Z[h, s], a curve C7 closed by line certificates, Lemma C: v1-5); (ii) at s = 0 the eleven
+  targets vanish: M53 Theorem 2, ACCEPTED (exact, computer-assisted) (M53 REVIEW, verdict 3).
+- Second engine (M35 variables) agrees mod 65521 on one slice for (ii), four for (i) (CLAIM; M53 v3, M59 v1). (i) mod p
+  (AX0M2i; CLAIM, referee_round3 cluster addendum to M34, 17 Nov 13:25): superseded. Missing: h = 0 (outside Theorem
+  A0^(2)); a second symbolic engine.
+
+### (AX0_M), M = 3..5
+
+- Slices only (M34; CLAIM; referee_round3 M34 grades M = 3). Missing: parameters.
+
+### (AX_p) (pressure; h0, g0, p0, l0, s0; M47: h^ = h0 + (p0 + l0)/2, c0 = p0 + l0)
+
+- Exact: none. Engine: Cartesian residuals through level 10 (M35 REVIEW; M47 v1). Stage 9 is not enough (M35 v7,
+  M47 v7).
+- Stage 11, CLAIM (M35 REVIEW, verdict 7 and addendum; M47 v9; JOBS M35/S1): (i) on 5 slices, both primes (incl.
+  h^ = 0, 16 h^ + g0 = 0), and one point on 16 h^ + g0 + 8 s0 = 0 (65521); (ii-a) on 3 slices, both primes
+  (slice h^ = 0: no answer in 6 h).
+- Stage 10 ("(ii-b)" = s1, nr3, ni3; "chart B" = second target of (ii-a); `rounds/R8/RESULTS.md` Sec. 2.2; G4's
+  interpolated export passed its CHECK at both primes):
+
+| Statement | Where | Grade |
+|---|---|---|
+| (ii-b), chart B | whole (c0, p0)-plane at (h^, g0) = (13/12, 6) | CLAIM, two primes (M47 v4) |
+| (ii-b), chart B | six more (c0, p0)-planes at g0 = 6, h^ = 0, -3/8, -3/16, 2, 15/2, -3/2 | CLAIM, 65521 (M47 v5) |
+| chart B | whole h^-line (g0, c0, p0) = (6, 1/6, 1/2) | CLAIM, 65521 (M47 v8) |
+| chart B | lines h^ = t g0 (t = 5/4, 1/3, -1/4, 1) at (c0, p0) = (1/6, 1/2) | CLAIM, 65521 (M47 v6) |
+| (ii-b) | (h^, g0)-plane at (c0, p0) = (1/6, 1/2) off h^ g0 (16 h^ + g0) and two pivot curves | CLAIM, 65521 (M47 v6) |
+| (ii-b) s1, chart ni3 (trivial) | all four parameters, off g0 (16 h^ + g0) | unrefereed; job log, two primes (M47/G4) |
+| (ii-b), chart B; (ii-b) | h^ = 0; 32 h^ + g0 = 0 off three untested guards | unrefereed; job log, two primes (M47/G4G) |
+
+- No answer: four parameters, chart nr3 and chart B (M47/G4); s1 and chart B on 16 h^ + g0 = 0, chart B on
+  32 h^ + g0 = 0 (M47/G4G); chart B on the (h^, g0)-plane (M47/PB); (i) on lines at stage 11 (M47/I11s, I11c).
+- Missing: all four parameters (the h^ direction is the wall, K61); first target of (ii-a) (after M52/IIA10); over Q.
+
+### (P_G), (U), (S), (S0), (R*) (inputs of Theorem B)
+
+- Exact over Q: (S) one second jet for all values of its parameter (ACCEPTED, exact; referee_round3, cluster addendum
+  to M22 / X34); (S0) 20 slices; (R*) 40 second jets. mod p: slices (guide Table 5; no verdict on the table; (S0)
+  slices read in referee_round3 M26).
+- Missing: free parameters; superseded by (AX0) where W has a zero of order <= 5 on the line.
+
+### (AXG'_9)
+
+- FALSE: real stage-9 axis-type jets with strain, W != 0, also with elliptic second jet (exact: arb certificate;
+  ACCEPTED, referee_round3 M36). So (AXG'_L) is false for L <= 9.
+
+### (AXG_10)
+
+- Exact: none. mod p: M32 G9c, G9d (fixed rational second jets) `[1]` at stage 9, at 32003 only (unrefereed;
+  job log); they miss M36's 3-fold Y'.
+- Missing: 2-parameter slices meeting Y' (M37): TS10e (both primes), TS9e no answer in 22 h at 149-261 GB (plain
+  msolve); TS10h, BS10 (same size class) no result; no lane on this branch. If revisited: M60's weighted F4, locally
+  first.
+
+## Side results
+
+### (W) on closed-line surfaces (side question of the user, 18 Nov; not the Boozer form)
+
+- Corner of L2's closed-line (W) branch: straight-axis axisymmetric MHS base (B_phi = 0, closed lines, B0
+  non-constant with a critical point on the axis segment): no first-order deformation into MHS + (W) with closed
+  lines (flux label psi at eps = 0) of bending type (m = 1, A0 != 0) through order r^5. ACCEPTED (computer-assisted,
+  exact over Q) (M44 REVIEW, R4; normal form R3).
+- At an inflection point of B0^(-1/2) (g'' not identically 0): CLAIM, three primes (M44 REVIEW, R4b).
+- Open: g'g'' != 0 throughout (10 slices mod p, CLAIM; R5); constant B0; B_phi != 0; A0 = 0 or m >= 2; finite c_a
+  (M7's planar S4 undecided in float64, not a floor; R1). Source: M44 `theorem.md`, `result.md` Sec. 2.
+
+### One-torus test, linear (M28 G7; axisymmetric flux tori)
+
+- At a torus with R > 0, grad psi != 0, mode k != 0, the linearised one-torus system is a regular 5-dim ODE along the
+  poloidal circuit, kernel = ker(M_k - 1); up-down symmetry puts kernels in codimension one. Lemmas 1-4 ACCEPTED
+  (M45 REVIEW, verdicts 1-3, 8).
+- Solov'ev c = 2, 2 <= k <= 9: injective on generic tori, so no mode-k V(B) element on any shell, no axis needed
+  (accepted in outline, numerical input; M45 v12).
+- Exceptional tori with a non-Killing kernel: k = 2, s* = 0.04697407367... (numerical to 1e-31, three engines; v6);
+  25 more (CLAIM, float64; v7); none extends to second order (CLAIM, float64; v8; Conjecture R2). Not a route to Q5
+  (K48). Source: M45 `theorem.md`, `result.md`.
+
+### Early constructions (rounds 1-3)
+
+- Exact non-symmetric toroidal equilibria exist (Landreman; Issan et al.; López vacuum field); none tested is QS.
+  Exact QS, not answers: a helical (symmetric) equilibrium, a sheared theta-pinch (isodynamic, open lines).
+  `reports/quasisymmetry.tex`, `KNOWLEDGE.md`.
 
 ## Open questions (guide Sec. 7 numbering)
 
-- Q2 proof of (AX): see table. Mechanism (M40 Theorem 2, ACCEPTED): at the crossing the odd second-jet velocity is
-  (q + 4hs, -q + (g - 4h)s), q = 2 nr2, and stage 10 forces it into Pi(y) = (dP, du11)(odd part of T_y N_9); this gives
-  (i) and the nr2-half of (ii-a) wherever the invariant stage-9 jets are transversally rigid. The stage-9 statement (R)
-  fails at exceptional parameters (E_q for (ii-a), two primes; one point for (i), mod 53), where stage 10 still holds
-  (K7). Over R, transversal rigidity fails: det S (the 2 x 2 Schur complement of M) vanishes at real invariant stage-9 jets with g s != 0, at (h, g, s) = (1, 6, 0.9746379668391488...) and (1, 6, 0.8149089994075137...) (M56: Krawczyk certificates on M40's model over Q, rerun by the referee; second engine M36 JetSys, numerical at 2000 bits), so no sign statement for det S gives (i) over R. At both jets v is not in Pi (given rank C = 26, computed), so M40 Theorem 2 still excludes them at stage 10. Open over R: (R_A), i.e. whether a real jet with v in Pi exists (E_T(R), two equations on the real 3-parameter family; not a sign statement, no proof route known). Generic validity of (AX)(i) at stage 10: proved, computer-assisted ((c) on two engines, CORE10 and M50; identity of the two cores CLAIM mod p) (M46 + M49 OCERT + M50, refereed); the exceptional set Z is not explicit, so (i) for ALL parameters, which Theorem 1 needs, stays open, as do the guard loci and the first target of (ii-a); (ii-b) and the second target of (ii-a) (nr2 = 0 => ni2 = 0) are exact over Q for all g0 != 0 at stage 10 (M31 Theorem 1 + M54; M57 Theorem 2; refereed); the h0 = s0 escape of the stage-9 core goes to the cusp z5 with sigma = (9g0 - 4h0)/(24 g0 h0^4)(s0 - h0)^2 + ... (exact leading order + IFT, M46 Prop. 5); stage 10 has no escaping branch at that order. Exceptional sets E_10 of (i), (ii-a): no F_p-point at any tested prime (M41, CLAIM). Heuristic reading: no component defined over Q; one generic Galois orbit would be missed with probability ~4e-6 ((ii-a)) resp. ~0.4 % ((i)); orbits with a rarely-fixing Galois action are not excluded.
-- Q3 crossing with W = 0: done as Theorem A0 for zeros of order <= 5 with h(x0) != 0; open: order >= 6, h(x0) = 0
-  with M >= 2, g == 0 on the line. (AX0) at stage 10 for the simple zero: (ii) exact over Q for every complex h (M55, refereed); (i) mod p on lines, h = 0 and chart Q = 0
-  for all parameters (M48), chart Q != 0 on the cluster. Double zero: (AX0_2) at stage 10 exact over Q for all h != 0 ((ii) M53, (i) M59; refereed): Theorem A0^(2) holds (implication in outline).
-- Q4 pressure: reduced to (AX_p) (M35, refereed: Lemma F_p, Theorem A_p ACCEPTED); (AX_p) mod p at isolated points, and at stage 10 for (ii-b) and the second target of (ii-a) on whole (c0, p0)-planes at seven (h^, g0) and on lines (M47); for all four parameters only s1 = 0 off g0 (16 h^ + g0) and the trivial chart ni3, two primes (M47 G4, job log, unrefereed); chart nr3 of (ii-b) and chart B of (ii-a) gave no answer (the h^ direction is the wall, K61); W = 0 crossings and C(p_axis) = 0 not covered.
-- Q5 general case far from symmetry: is there a real stage-10 jet with strain at a point of U? Open. Numerical
-  search (M38 + cluster MS10a: 142k runs) found none; coverage about 40 % of the basin mass; planted isolated zeros
-  with small basins (5 of 20) were never hit, so isolated zeros are not excluded. MS10u (umbilic start mode, 121k runs):
-  no zero either; MS10w (weaker walls, 110k runs): no zero, its lowest values unconverged near W0 = 0.
+### Q2. Proof of (AX)
+
+- State: the (AX) subsections. Mechanism (M40 Theorem 2; ACCEPTED, M40 REVIEW, verdict 2): at the crossing the odd
+  second-jet velocity (q + 4hs, -q + (g - 4h)s), q = 2 nr2, lies in Pi(y) (defined in M40 `theorem.md` Sec. 0) at
+  stage 10; this gives (i) and the nr2-half of (ii-a) where invariant stage-9 jets are transversally rigid (Theorem 3,
+  v3).
+- The stage-9 statement (R) holds on 20 slices but fails at exceptional parameters (E_q for (ii-a), two primes;
+  (1, 3, 39) mod 53 for (i)), where stage 10 still holds (K7) (CLAIM; M40 v5, v6, v8): no all-parameter route.
+- Over R transversal rigidity fails: det S = 0 at two real invariant stage-9 jets over (h, g) = (1, 6) (Krawczyk;
+  ACCEPTED, M56 REVIEW, verdict 1); no sign statement for det S gives (i) (v4). There v is not in Pi (accepted in
+  outline, v2), so stage 10 excludes them. Open over R: (R_A) (E_T(R); no proof route known).
+- The h0 = s0 escape of the stage-9 core goes to the cusp z5 (M46 Prop. 5; ACCEPTED, M46 v10); stage 10 has no
+  escaping branch at that order.
+- E_10 of (i), (ii-a): no F_p-point at any tested prime (M41, CLAIM). Heuristic (M41 v7): no component defined over
+  Q; one generic Galois orbit missed with probability ~4e-6 ((ii-a)), ~0.4 % ((i)); orbits with a rarely-fixing
+  Galois action not excluded.
+
+### Q3. Crossing with W = 0
+
+- Done as Theorem A0 for zeros of order <= 5 with h(x0) != 0 (in outline). Open finite input: (AX0)(i) (mod p
+  without chart Q != 0; not exact); (AX0_M), M = 3..5 (slices only). Open: order >= 6, h(x0) = 0 with M >= 2,
+  g == 0 on the line.
+
+### Q4. Pressure
+
+- Reduced to (AX_p) (Theorem A_p). (AX_p): mod p at points and on planes and lines; for all four parameters only
+  s1 = 0 (unrefereed). Not covered: W = 0 crossings, C(p_axis) = 0.
+
+### Q5. General case far from symmetry
+
+- Is there a real stage-10 jet with strain at a point of U? Open. Numerical only (referee_round3, cluster addendum to
+  M38): M38 + MS10a (142k runs), MS10u (umbilic starts, 121k), MS10w (weaker walls, 110k): no zero; MS10a covers
+  about 40 % of the basin mass; planted isolated zeros with small basins (5 of 20) were never hit, so isolated zeros
+  are not excluded; MS10w's lowest values are unconverged near W0 = 0.
+
+### Q6-Q9
+
 - Q6 exceptional symmetric data (X22, X23, X26); Q7 finite trigonometric degree >= 3 (M28); Q8 near-axis closed
   non-planar curves at third order (M23, X28, X30, X31); Q9 cases outside every theorem (degenerate axis with
   u.B = 0, class (c) away from certified seeds, non-analytic fields, shells without axis).
-
-## Early constructions (rounds 1-3)
-
-Exact non-symmetric toroidal equilibria exist (refs: Landreman; Issan et al.; López vacuum field) but none tested is
-quasisymmetric; exact QS but not answers: a helical equilibrium (symmetric) and a sheared theta-pinch (isodynamic, open
-lines). Details: `reports/quasisymmetry.tex`, `KNOWLEDGE.md`.
