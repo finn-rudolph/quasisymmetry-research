@@ -1,4 +1,4 @@
-Last updated 2026-11-19 21:22 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-19 21:34 by the orchestrator (Claude Opus 5.5)
 
 # STATUS (round 8): what is proved, claimed, open
 
@@ -59,7 +59,7 @@ No proof here has been read by a human.
 - Q3 crossing with W = 0: done as Theorem A0 for zeros of order <= 5 with h(x0) != 0; open: order >= 6, h(x0) = 0
   with M >= 2, g == 0 on the line. (AX0) at stage 10 for the simple zero: (ii) exact over Q for every complex h (M55, refereed); (i) mod p on lines, h = 0 and chart Q = 0
   for all parameters (M48), chart Q != 0 on the cluster. Double zero: (AX0_2) at stage 10 exact over Q for all h != 0 ((ii) M53, (i) M59; refereed): Theorem A0^(2) holds (implication in outline).
-- Q4 pressure: reduced to (AX_p) (M35, refereed: Lemma F_p, Theorem A_p ACCEPTED); (AX_p) mod p at isolated points, and at stage 10 for (ii-b) and the second target of (ii-a) on whole (c0, p0)-planes at seven (h^, g0) and on lines (M47); no statement for all parameters yet (M47 G4 pending); W = 0 crossings and C(p_axis) = 0 not covered.
+- Q4 pressure: reduced to (AX_p) (M35, refereed: Lemma F_p, Theorem A_p ACCEPTED); (AX_p) mod p at isolated points, and at stage 10 for (ii-b) and the second target of (ii-a) on whole (c0, p0)-planes at seven (h^, g0) and on lines (M47); for all four parameters only (ii-b) s1 = 0 in chart ni3, mod two primes (M47 G4); chart nr3 of (ii-b) and chart B of (ii-a) gave no answer (the h^ direction is the wall, K61); W = 0 crossings and C(p_axis) = 0 not covered.
 - Q5 general case far from symmetry: is there a real stage-10 jet with strain at a point of U? Open. Numerical
   search (M38 + cluster MS10a: 142k runs) found none; coverage about 40 % of the basin mass; planted isolated zeros
   with small basins (5 of 20) were never hit, so isolated zeros are not excluded. MS10u (umbilic start mode, 121k runs):
