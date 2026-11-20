@@ -83,5 +83,4 @@ Tags:
   `rules/CLUSTER.md`.
 - Wait loops ("until <log shows a result>; do sleep; done"): give every loop a timeout (`timeout 3600 bash -c '...'`)
   and also stop when the job's process has ended or the log is gone; never `pgrep -f` a string that occurs in the
-  loop's own command line (it matches itself). Kill your own loops before you hand back. On 19 Nov three finished
-  agents (two lanes, one referee) stayed open for hours on such loops.
+  loop's own command line (it matches itself). Kill your own loops before you hand back.
