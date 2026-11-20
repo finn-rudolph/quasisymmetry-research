@@ -32,12 +32,9 @@ and the promising directions: `rounds/R8/LANES.md`. Results: `rounds/R8/STATUS.m
 
 ## Cluster jobs and what to do when they answer (outcomes in `rounds/R8/JOBS.md`)
 
-- M55 L1CERT ((AX0)(ii) link 1): both recons done 19 Nov 19:20 (recon_fast.py fixed by the orchestrator, K65;
-  certificates degasc sha 47e87056..., 3.1 GB; rev sha 97e0d85e..., 4.4 GB). Running/pending: verify / verify2 degasc
-  29702242 / 29702243, rev 29702244 / 29702245 (64G, 8 h), gcd 29702246 (16G); degasc VERIFIED by both (19 Nov 19:23). All four checks VERIFIED and gcd a power
-  of h -> a fresh Opus max agent finishes M55 per its NOTES.md (theorem.md with the hashes), then the referee. If a
-  check dies on memory: resubmit with more memory (report the peak; not a failure of the certificate). Outputs on the
-  cluster in ~/orcd/scratch/orch/out/M55/L1CERT (logs in log/); certificates stay there.
+- M55 L1CERT: COMPLETE 19 Nov 19:35 (both certificates verified by flint and Singular, gcd h^13; logs in
+  `rounds/R8/cluster_out/M55_L1CERT/`, certificates on the cluster). A fresh Opus max agent finishes M55 (cores 4-7);
+  then the Opus xhigh referee, then STATUS row (AX0)(ii) and Theorem A0.
 - M52 IIA10 ((ii-a) first target, stage 10): job B at 65521 done (plane chart B [1], line h0 = 1 chart AN [1]); plane
   chart AN 29648037 (65521) running; job B at 65519 29682733 running. Then chart AN at 65519 for a [1] at 65521
   (same command with 65519; README `swarm/M52/cluster/`). Both charts [1] at two primes = (ii-a) first target mod p for
