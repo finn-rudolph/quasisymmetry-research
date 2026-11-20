@@ -1,0 +1,4 @@
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+29682733|M52-IIA10-65519-B|mit_preemptable|COMPLETED|0:0|08:18:04|1-00:00:00|2026-11-19T16:26:58|2026-11-20T00:45:02|0|node5900-c1|32|380G||/home/jdoe7/orcd/scratch/orch/mhd|/home/jdoe7/orcd/scratch/orch/out/M52/IIA10_65519_B/IIA10_65519_B.slurm.out
+29682733.batch|batch||COMPLETED|0:0|08:18:04||2026-11-19T16:26:58|2026-11-20T00:45:02|0|node5900-c1|32||84371212K||
+29682733.extern|extern||COMPLETED|0:0|08:18:04||2026-11-19T16:26:58|2026-11-20T00:45:02|0|node5900-c1|32||1048K||

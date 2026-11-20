@@ -1,0 +1,9 @@
+#Reduced Groebner basis data
+#---
+#field characteristic: 65521
+#variable order:       (fixture)
+#monomial order:       graded reverse lexicographical
+#length of basis:      737 elements sorted by increasing leading monomials
+#---
+[1*h0^2*nr2^1*zt^1+16381*h0^1*nr2^1*zt^1+8190,
+(rest of the basis omitted in this fixture)

@@ -1,0 +1,4 @@
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir
+29607521|X37-AX11R|mit_preemptable|FAILED|1:0|23:00:47|1-00:00:00|2026-11-19T05:39:08|2026-11-20T04:39:55|2|node4213|32|380G||/orcd/scratch/orcd/005/jdoe7/orch/mhd
+29607521.batch|batch||FAILED|1:0|23:00:47||2026-11-19T05:39:08|2026-11-20T04:39:55|2|node4213|32||130324936K|
+29607521.extern|extern||COMPLETED|0:0|23:00:47||2026-11-19T05:39:08|2026-11-20T04:39:55|2|node4213|32||1040K|

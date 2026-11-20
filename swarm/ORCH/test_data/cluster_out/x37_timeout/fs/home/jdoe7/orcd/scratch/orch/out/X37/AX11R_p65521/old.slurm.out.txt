@@ -1,0 +1,2 @@
+host node1601 job 29500001 start 2026-11-18T01:00:00-05:00: bash swarm/X37/cluster/run.sh 32009
+rc=0 end x

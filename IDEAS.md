@@ -1,4 +1,4 @@
-Last updated 2026-11-20 14:17 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 17:03 by the orchestrator (Claude Opus 5.5)
 
 # Ideas for later
 
@@ -266,7 +266,8 @@ Round-8 baselines (from the assessment): lanes at a memory wall 8 of 22; lane-sl
 STATUS without a referee 5; Fable on non-structural lanes about half of its lanes (M39, M46, M48, M49).
 
 Still to do, before round 9's first lane (1 and 2 done 20 Nov: 4f51d93, bb26c1a; the STATUS -> knowledge-graph
-migration done 20 Nov, see the proposal below; 3 open):
+migration done 20 Nov, see the proposal below; 3 done 20 Nov: `swarm/ORCH/cluster_out.py`, 21 offline tests; the
+live comparison waits for the cluster login):
 1. Rewrite `rounds/R9/STATUS.md` into the new structure (content unchanged; grades quoted from REVIEW verdicts; job
    state moved out), then a fresh check that nothing was lost or changed.
 2. Migrate `KNOWLEDGE.md` into `knowledge/` (decision a), which is also round 8's knowledge review (decision b), then a

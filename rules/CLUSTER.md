@@ -1,4 +1,4 @@
-Last updated 2026-11-20 14:17 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 17:03 by the orchestrator (Claude Opus 5.5)
 
 # Cluster rules (orchestrator only)
 
@@ -51,13 +51,15 @@ Lanes request jobs as in `rules/LANE.md` (Cluster requests). This file is how th
   safe, but in-place edits are not): add a mode or copy to a new name.
 - Exact Gröbner runs: `msolve -g 2 -m 2000` (pair cap; without it exact runs were OOM-killed at 380 GB in the symbolic
   preprocessing of a new degree). Heavy (AX)-type runs: 32 cores, 380 GB, 24-48 h on `mit_preemptable`.
-- After submitting: an `SUB` row in `rounds/<current>/JOBS.md` (request, job IDs, resources) and, for a lane, a
-  bulletin line with the IDs. When a job ends: read its output on the cluster, add an `OUT` row (outcome, time, peak
-  memory), copy its small logs into `rounds/<current>/cluster_out/<lane>_<request>/` (stripped), resume a paused lane.
-  A decisive result changes the knowledge graph only after the cluster-result check (`rules/REFEREE.md`; policy of 20 Nov);
-  until then it stands in `JOBS.md` (and as a `CLAIM` on the bulletin). A script that drafts the OUT row (sacct state,
-  elapsed time, peak memory, gen_solve's answers) and copies and strips the logs is planned (`IDEAS.md` Sec. 2); the
-  orchestrator checks its draft.
+- After submitting: an `SUB` row in `rounds/<current>/JOBS.md` (request, job IDs, resources) and, for a lane, a bulletin
+  line with the IDs. When a job ends: read its output on the cluster, add an `OUT` row (outcome, time, peak memory),
+  copy its small logs into `rounds/<current>/cluster_out/<lane>_<request>/` (stripped), resume a paused lane. A decisive
+  result changes the knowledge graph only after the cluster-result check (`rules/REFEREE.md`; policy of 20 Nov); until
+  then it stands in `JOBS.md` (and as a `CLAIM` on the bulletin). `swarm/ORCH/cluster_out.py <lane>/<request> <job IDs>
+  [-o <dir under out/>]` drafts the OUT row (sacct state, times, restarts, batch peak memory; gen_solve's answers with
+  seconds, GB and F4 tails) and copies the stripped logs to `rounds/<current>/cluster_out/<lane>_<request>/` (read-only
+  on the cluster; refuses if a user name, `/home/` path or e-mail survives); check the draft, then rerun with `--meaning
+  "<what it means>" --append`.
 - When an answer gates a lane or a statement, submit both primes at once (policy of 20 Nov), not the second after the
   first has answered.
 - Rows of `JOBS.md`: `| time | request | event | job IDs | details |`, events `REQ` (lane, via `swarm/sw ask`),

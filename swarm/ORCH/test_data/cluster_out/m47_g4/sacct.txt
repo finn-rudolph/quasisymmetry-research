@@ -1,0 +1,7 @@
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+29639442|M47-G4solve-65521|mit_normal|FAILED|1:0|04:05:18|12:00:00|2026-11-19T08:23:02|2026-11-19T12:28:20|0|node2014|32|190G||/home/jdoe7/orcd/scratch/orch/mhd|/home/jdoe7/orcd/scratch/orch/out/M47/G4_65521/G4.slurm.out
+29639442.batch|batch||FAILED|1:0|04:05:18||2026-11-19T08:23:02|2026-11-19T12:28:20|0|node2014|32||57391212K||
+29639442.extern|extern||COMPLETED|0:0|04:05:18||2026-11-19T08:23:02|2026-11-19T12:28:20|0|node2014|32||1040K||
+29639453|M47-G4solve-32009|mit_normal|FAILED|1:0|04:06:11|12:00:00|2026-11-19T08:22:40|2026-11-19T12:28:51|0|node2408|32|190G||/home/jdoe7/orcd/scratch/orch/mhd|/home/jdoe7/orcd/scratch/orch/out/M47/G4_32009/G4.slurm.out
+29639453.batch|batch||FAILED|1:0|04:06:11||2026-11-19T08:22:40|2026-11-19T12:28:51|0|node2408|32||38113276K||
+29639453.extern|extern||COMPLETED|0:0|04:06:11||2026-11-19T08:22:40|2026-11-19T12:28:51|0|node2408|32||1040K||

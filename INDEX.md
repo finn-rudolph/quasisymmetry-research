@@ -1,4 +1,4 @@
-Last updated 2026-11-20 14:17 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 17:03 by the orchestrator (Claude Opus 5.5)
 
 # Index
 
@@ -33,9 +33,10 @@ Research project: an exact quasisymmetric MHD equilibrium, or a proof that none 
   lanes). Each has `MISSION.md` (brief), `NOTES.md` (memory), `result.md` (final), from round 8 `PRIOR_ART.md` and
   `REVIEW.md`; cluster requests in `cluster/README.md`. `swarm/sw` is the lanes' tool (sync, post, read, commit, run,
   ask, jobs, status).
-- `swarm/ORCH/`: orchestrator files. `cluster/` (job drivers), `watch_cluster_local.sh` (watcher), `codex_lane.sh`
-  (Codex lane launcher); archives: `referee_round2.md`, `referee_round3.md` (referee reports of rounds 2-7, one section
-  per lane, cluster addenda), `vacuum_U_background.md`, `guide_factcheck.md`.
+- `swarm/ORCH/`: orchestrator files. `cluster/` (job drivers), `watch_cluster_local.sh` (watcher), `cluster_out.py`
+  (drafts JOBS.md OUT rows, copies stripped logs; tests `test_cluster_out.py`), `codex_lane.sh` (Codex lane launcher);
+  archives: `referee_round2.md`, `referee_round3.md` (referee reports of rounds 2-7, one section per lane, cluster
+  addenda), `vacuum_U_background.md`, `guide_factcheck.md`.
 - `rounds/template/`: templates for a new round's `IDEAS.md`, `JOBS.md`, `BULLETIN.md` (`rules/ORCH.md`, "A round's life"). `rounds/R10/IDEAS.md`: a note for a later
   round (explanation lanes); round 10 is not open.
 - `rounds/R8/`: round 8 (18-20 Nov, closed): `LANES.md`, `STATUS.md`, `BULLETIN.md`, `JOBS.md`, the refereed record

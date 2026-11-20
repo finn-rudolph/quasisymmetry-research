@@ -1,4 +1,4 @@
-Last updated 2026-11-20 14:18 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 17:03 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -26,8 +26,9 @@ Lanes and the open items of round 8: `rounds/R9/LANES.md`. Results: the knowledg
 - Governance (the user, 20 Nov), all in the rules (`IDEAS.md` Sec. 2, "Decisions"): no hard size limits; cleanup
   cycles at each round's close; `knowledge/` (bb26c1a); the knowledge graph replaces STATUS.md (119 facts, `swarm/sw
   facts`; only the orchestrator edits it, from referees' and cluster-result checks' graph changes; `check` before
-  every commit). Open: the OUT-row script (decision g). M52's referee decides the lesson held back in
-  `knowledge/review_log.md`.
+  every commit); `swarm/ORCH/cluster_out.py` drafts OUT rows (21 offline tests). When the cluster login is back:
+  first live run read-only on 29682733 (M52/IIA10, `-o M52/IIA10_65519_B --dest <scratch>`) and compare with its R8
+  row. M52's referee decides the lesson held back in `knowledge/review_log.md`.
 - Models: Fable usage limit until 22 Nov 04:00 (America/New_York). Fable and Astra only for structural, explanatory
   and formulation lanes (R9 LANES B1; `rounds/R10/IDEAS.md`); Opus max for the rest; referees and checks Opus xhigh.
 - Cancelling or otherwise destroying cluster jobs: only on the user's explicit go.

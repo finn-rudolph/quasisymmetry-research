@@ -1,0 +1,24 @@
+host node1620 job 29700001 start 2026-11-21T10:00:05-05:00: bash qslib/cluster/gen_solve.sh -g "python3 swarm/M52/gen_ctrl.py --tag jdoe7-ctrl --out /orcd/scratch/orcd/005/jdoe7/orch/out/M52/CTRL" -G g2 -m 300 -t 900 -j 4 -o /orcd/scratch/orcd/005/jdoe7/orch/out/M52/CTRL -- /orcd/scratch/orcd/005/jdoe7/orch/out/M52/CTRL/lBr9_g6.ms /orcd/scratch/orcd/005/jdoe7/orch/out/M52/CTRL/ctrlBr9_g6_p101.ms
+gen_solve: host node1620 job 29700001 start 2026-11-21T10:00:05-05:00 msolve 0.11.0
+gen_solve: 2 target(s), timeout 900s each, threads 4, mode g2, pairs 300, elim 0
+gen_solve: Slurm time limit / left: 01:00:00 / 00:59:58
+gen_solve: generator: python3 swarm/M52/gen_ctrl.py --tag jdoe7-ctrl --out /orcd/scratch/orcd/005/jdoe7/orch/out/M52/CTRL
+wrote 2 files for jdoe7-ctrl in /orcd/scratch/orcd/005/jdoe7/orch/out/M52/CTRL
+gen_solve: generator rc=0 seconds=12
+== target /orcd/scratch/orcd/005/jdoe7/orch/out/M52/CTRL/lBr9_g6.ms: sha256 bb946849b1c5e697, 47423 bytes
+   input: 6 variables, characteristic 65521, 10 polynomials; lint OK
+   cmd: msolve -f /orcd/scratch/orcd/005/jdoe7/orch/out/M52/CTRL/lBr9_g6.ms -o /orcd/scratch/orcd/005/jdoe7/orch/out/M52/CTRL/lBr9_g6.ms.answer -t 4 -g 2 -m 300 -l 44 -v 2
+   rc=0 seconds=59.7 maxrss_kb=550360 timed_out=0 timeout=900s omp_num_threads=4 rlimit_as=3221225472
+   answer: BASIS (737 elements, mode g2) [probabilistic linear algebra: a non-unit answer is not sound]
+   head: [1*h0^2*nr2^1*zt^1+16381*h0^1*nr2^1*zt^1+8190, 1*h0^3*a2v^2*zt^2+45472*h0^2*a2v^3*zt^2+54887*h0^1*a2v^4*zt^2+33522*a2v^5*zt^2+11958*h0^4*a3v^1*zt^2+20780*h0^3*a2v^1*a3v^1*zt^2+17085*h0^2*a2v^2*a3v^1*zt^2+24387*h0^1*a2v^3*a3v^1*zt^2+21343*a2v^4*a3v^1*zt^2+16065*h0^3*a3v^2*zt^2+50055*h0^2*a2v^1*a3v^2*zt^2+8224*h0^1*a2v^2*a3v^2*zt^2+61240*a2v^3*a3v^2*zt^2+48207*h0^2*a3v^3*zt^2+17087*h0^1*a2v^1*a3v^3*zt^2+43244*a2v^2*a3v^3*zt^2+30784*h0^1*a3v^4*zt^2+23593*a2v^1*a3v^4*zt^2+33816*a3v^5*zt^2+17723*h0^1*a2v^3*nr2^1*zt^2+16734*a2v^4*nr2^1*zt^2+57315*h0^1*a2v^2*a3v^1*nr2^1*zt^2+36996*a2v^3*a3v^1*nr2^1*z ...
+== target /orcd/scratch/orcd/005/jdoe7/orch/out/M52/CTRL/ctrlBr9_g6_p101.ms: sha256 887409236a535d0f, 39805 bytes
+   input: 6 variables, characteristic 101, 10 polynomials; lint OK
+   cmd: msolve -f /orcd/scratch/orcd/005/jdoe7/orch/out/M52/CTRL/ctrlBr9_g6_p101.ms -o /orcd/scratch/orcd/005/jdoe7/orch/out/M52/CTRL/ctrlBr9_g6_p101.ms.answer -t 4 -g 2 -m 300
+   rc=0 seconds=80.5 maxrss_kb=608036 timed_out=0 timeout=600s omp_num_threads=4 rlimit_as=3221225472
+   answer: BASIS (732 elements, mode g2)
+   head: [1*zt^1*nr2^1*h0^2+26*zt^1*nr2^1*h0^1+63, 1*zt^1*a2v^2*nr3^3*h0^1+40*a2v^3*nr3^3*h0^1+44*zt^2*a3v^1*nr3^3*h0^1+5*zt^1*a2v^1*a3v^1*nr3^3*h0^1+8*a2v^2*a3v^1*nr3^3*h0^1+72*zt^1*a3v^2*nr3^3*h0^1+5*a2v^1*a3v^2*nr3^3*h0^1+60*a3v^3*nr3^3*h0^1+16*zt^2*nr2^1*nr3^3*h0^1+56*zt^1*a2v^1*nr2^1*nr3^3*h0^1+97*a2v^2 ...
+gen_solve: summary
+   /orcd/scratch/orcd/005/jdoe7/orch/out/M52/CTRL/lBr9_g6.ms: BASIS (737 elements, mode g2) [probabilistic linear algebra: a non-unit answer is not sound]
+   /orcd/scratch/orcd/005/jdoe7/orch/out/M52/CTRL/ctrlBr9_g6_p101.ms: BASIS (732 elements, mode g2)
+gen_solve: end 2026-11-21T10:02:40-05:00 elapsed 155s; targets without answer: 0 of 2
+rc=0 end 2026-11-21T10:02:40-05:00
