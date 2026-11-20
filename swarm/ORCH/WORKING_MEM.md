@@ -15,11 +15,11 @@ Lanes, their state and the promising directions: `rounds/R8/LANES.md`. Results: 
    M47-G4solve| M37-' bash swarm/ORCH/watch_cluster_local.sh` (background; restart after every notification; since
    20 Nov it also fires when the last job leaves the queue).
 
-## State (20 Nov 08:31)
+## State (20 Nov 08:45)
 
 - No lane is running. M52 (IIA10) stopped, waiting for the cluster. All other R8 lanes ended and are refereed.
 - The user's plan: wrap up round 8 (below). `rounds/R8/RESULTS.md` drafted (1db877c); its referee (Opus xhigh,
-  started 08:46) writes `rounds/R8/RESULTS_REVIEW.md`. When it returns: apply its corrections to RESULTS.md and its
+  started 08:45) writes `rounds/R8/RESULTS_REVIEW.md`. When it returns: apply its corrections to RESULTS.md and its
   STATUS changes (the drafter reported STATUS disagreements with the reviews on Theorems G, G*, M31's slices,
   near-symmetry rigidity), commit, tell the user.
 - Models: Fable usage limit until 22 Nov 04:00 (America/New_York); Claude lanes on Opus max until then. Referees and
