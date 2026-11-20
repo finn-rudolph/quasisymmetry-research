@@ -1,4 +1,4 @@
-Last updated 2026-11-19 20:14 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-19 21:22 by the orchestrator (Claude Opus 5.5)
 
 # Knowledge base: lessons across all rounds
 
@@ -244,6 +244,9 @@ K1-K37: added 2026-11-18, extracted from rounds 1-7 by three agents and merged b
   by the referee of M51
 - Reopen if: M48's chart AN (29629338) finishes and gives an AN/B cost ratio, or a formulation decides a plane of the
   Q != 0 part locally.
+- Update (M60 referee, 19 Nov): the line failures were an artefact of DRL. In a weighted order (K70) the unsplit
+  CORE10 decides (t, -7, 2) in 15 s and a generic line in 71 s. The plane wall stands: eight stage-11 formulations,
+  DRL and weighted, at 3 GB (M60). Reopen criterion unchanged.
 
 ### K66. (AX)(i) over R: real transversal rigidity fails; only (R_A) is left, and it is not a sign statement
 - Lesson: det S (2 x 2 Schur complement of M40's odd matrix) takes both signs on real invariant stage-9 jets with
@@ -703,6 +706,23 @@ K1-K37: added 2026-11-18, extracted from rounds 1-7 by three agents and merged b
   g0 = 0, [0:1:0]. Two orders were not enough (29,110 common points mod p).
 - Evidence: exact (M57 Theorems 1, 2, Lemma C; refereed). Source: `swarm/M57/theorem.md`, `REVIEW.md`; added
   2026-11-19 by the referee of M57
+
+### K70. Weighted F4 by Kummer substitution: lines cheap, planes not
+- Lesson: msolve has only DRL. Substituting x_j -> y_j^(w_j) for the unknowns gives F4 in a weighted order, and
+  `[1]` is unchanged: K[y] is free over K[x], so J ∩ K[x] = I. Choose weights so that every unknown occurs in some
+  weighted top form (`swarm/M60/wsearch60.py`).
+  - On (AX)(i) it turned DRL failures at 3 GB into `[1]` in 5-70 s at about 0.2 GB on every line tried, at stages
+    10-11, with three cores (M60's, CORE10, M50's).
+  - It did not move planes (weighted degree 17-19, ~30k pairs at 3 GB). The in-plane generic line closes at the
+    same degree in 9 s, so the plane's cost is the second parameter, not the order.
+  - Controls: vdim is multiplied by exactly prod w_j. A K64 control at the decided weights is out of reach; use the
+    vdim identity at small weights (CORE10 on (1, -2, t): 12048 = 2 x 6024).
+- Scope: msolve 0.11, 3 GB, 65521/65519; (AX)(i) lines at stages 10-11. Not tried: Singular `std` in `wp` (slower on
+  the h-line), the cluster.
+- Evidence: soundness exact (algebra); runs CLAIM mod p. Source: `swarm/M60/result.md`, `REVIEW.md`; added
+  2026-11-19 by the referee of M60
+- Reopen if: a formulation removes the second parameter's cost (e.g. a generic-fibre certificate plus finitely many
+  special lines, K65/K67), or a plane log converges.
 
 ## C. Process
 - Update (M54 referee, 19 Nov): (AX)(ii-b) on 16 h0 + g0 = 0 was closed with the tool. Pivot system 581 x 581,
