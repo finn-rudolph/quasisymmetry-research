@@ -34,7 +34,7 @@ and the promising directions: `rounds/R8/LANES.md`. Results: `rounds/R8/STATUS.m
 
 - M55 L1CERT ((AX0)(ii) link 1): both recons done 19 Nov 19:20 (recon_fast.py fixed by the orchestrator, K65;
   certificates degasc sha 47e87056..., 3.1 GB; rev sha 97e0d85e..., 4.4 GB). Running/pending: verify / verify2 degasc
-  29702242 / 29702243, rev 29702244 / 29702245 (64G, 8 h), gcd 29702246 (16G). All four checks VERIFIED and gcd a power
+  29702242 / 29702243, rev 29702244 / 29702245 (64G, 8 h), gcd 29702246 (16G); degasc VERIFIED by both (19 Nov 19:23). All four checks VERIFIED and gcd a power
   of h -> a fresh Opus max agent finishes M55 per its NOTES.md (theorem.md with the hashes), then the referee. If a
   check dies on memory: resubmit with more memory (report the peak; not a failure of the certificate). Outputs on the
   cluster in ~/orcd/scratch/orch/out/M55/L1CERT (logs in log/); certificates stay there.
@@ -47,7 +47,7 @@ and the promising directions: `rounds/R8/LANES.md`. Results: `rounds/R8/STATUS.m
 - M48 C10SYM chart AN 29629338 ((AX0)(i), 65521): restarted after preemption (2 h 40 at 17:00). If [1]: submit AN at
   65519 (`gen10.sh 65519`, target C10_65519_AN.ms) and apply the conditional STATUS text of `swarm/M48/REVIEW.md`. Its
   cost is also the calibration for the Q != 0 wall of (AX)(i) (K63).
-- Round 7 leftovers: M37 BS10, TS10e 32003, TS10h (driver `swarm/ORCH/cluster/m37_ts_job.sh`; delete it and its mention
+- Round 7 leftovers: M37 BS10, TS10h (TS10e 32003: no answer, 19 Nov) (driver `swarm/ORCH/cluster/m37_ts_job.sh`; delete it and its mention
   in `rules/CLUSTER.md` when they end). No other round-7 jobs.
 
 ## Pending tasks
