@@ -1,4 +1,4 @@
-Last updated 2026-11-19 13:51 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 09:01 by the orchestrator (Claude Opus 5.5)
 
 # Index
 
@@ -17,6 +17,7 @@ Research project: an exact quasisymmetric MHD equilibrium, or a proof that none 
 | `rules/CLUSTER.md` | MIT Engaging: access, partitions, drivers, job log, watcher, when to spend more | orchestrator |
 | `rounds/CURRENT` | name of the active round (one at a time) | everyone |
 | `rounds/<round>/STATUS.md` | what is proved, claimed, open (terse; carried forward each round) | everyone |
+| `rounds/<round>/RESULTS.md` | consolidated, refereed statement of what is known at the round's end (from R8; review in `RESULTS_REVIEW.md`) | everyone |
 | `rounds/<round>/LANES.md` | the round's plan and lanes | everyone |
 | `rounds/<round>/BULLETIN.md` | the round's bulletin (via `swarm/sw`) | lanes, orchestrator |
 | `rounds/<round>/JOBS.md` | cluster requests and jobs of the round | lanes, orchestrator |
