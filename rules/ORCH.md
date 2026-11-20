@@ -1,4 +1,4 @@
-Last updated 2026-11-18 10:16 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-19 19:08 by the orchestrator (Claude Opus 5.5)
 
 # Rules for the orchestrator
 
@@ -43,6 +43,17 @@ Also binding: `rules/COMMON.md`; cluster work: `rules/CLUSTER.md`. Working state
    `rounds/<current>/STATUS.md`, merge its KNOWLEDGE entries into `KNOWLEDGE.md` (selectively: only what would change a
    future decision; keep the file short), update `LANES.md`, commit, push, tell the user.
 6. Cluster results that arrive after the review: dated addendum in `REVIEW.md`, then `STATUS.md`.
+
+## Lessons about methods, tools and governance (the user, 19 Nov)
+
+- Technical lessons are the lanes' and referees' duty. Lessons about methods, tools, governance and information flow
+  are the orchestrator's, and equally important. After a repeated failure (a job, tool or pipeline failing twice; an
+  approach or kind of brief re-scoped again and again; information lost or passed on wrongly between lanes, referees,
+  cluster and orchestrator), assess whether a lesson belongs in `KNOWLEDGE.md` (section B: methods and tools;
+  section C: process) and write it if a future lane, brief or orchestrator decision would change because of it. Do
+  not wait to be asked; keep entries short.
+- For a complex matter (a pattern across several lanes or rounds), launch an independent agent (Opus, effort xhigh at
+  most) to assess it and draft the entry; merge selectively.
 
 ## A round's life
 

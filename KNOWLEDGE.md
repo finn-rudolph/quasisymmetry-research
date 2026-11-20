@@ -1,4 +1,4 @@
-Last updated 2026-11-19 18:58 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-19 19:08 by the orchestrator (Claude Opus 5.5)
 
 # Knowledge base: lessons across all rounds
 
@@ -774,3 +774,13 @@ K1-K37: added 2026-11-18, extracted from rounds 1-7 by three agents and merged b
   Faults must change what is tested:
   - +1 on a coefficient of a monomial that lies in the ideal is invisible; add a monomial outside it;
   - in an SLP, only steps on the claims' dependency path are tested (86 of 404 in M54's reduction).
+
+### K68. A prior-art check that measures re-scopes most briefs
+- Lesson: In round 8, 16 of about 20 orchestrator briefs were revised, re-targeted or re-ordered by their prior-art
+  check, mostly because the checker measured sizes (support, degree, F4 wall, D) in under an hour: walled routes were
+  dropped (M60: norms over the 536-cover, degree about 6000) and better leads found (M60: stage 11; M57: three
+  certificates plus a closure lemma instead of the cluster). Treat a brief as a draft until its check has measured the
+  first test; never skip the check for a new question. A fresh referee review that has just scoped a short follow-up
+  served as its check (M49, M50, M54, M55).
+- Evidence: record. Source: `rounds/R8/LANES.md` (rows M40-M60), `swarm/M4x-M6x/PRIOR_ART.md`; added 2026-11-19 by
+  the orchestrator
