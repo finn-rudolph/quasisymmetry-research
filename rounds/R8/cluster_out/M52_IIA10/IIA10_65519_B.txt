@@ -1,0 +1,65 @@
+host node5900-c1 job 29682733 start 2026-11-19T16:27:10-05:00: bash qslib/cluster/gen_solve.sh -g "bash swarm/M52/cluster/gen.sh 65519 ~ -G g2 -l 44 -m 300 -t 40000 -o ~ -- ~ ~
+gen_solve: host node5900-c1 job 29682733 start 2026-11-19T16:27:10-05:00 msolve 0.11.0
+gen_solve: 2 target(s), timeout 40000s each, threads 32, mode g2, pairs 300, elim 0, linalg 44
+gen_solve: Slurm time limit / left: 1-00:00:00 / 23:59:57
+gen_solve: generator: bash swarm/M52/cluster/gen.sh 65519 ~
+f45b0a4addfcc69e47d261dca819be583bfeb567cdff5633518649a6302a5ce6  swarm/M52/work/core_iia_L10_nr2_top_allow.json
+CHART {"spec": "plane", "chart": "B", "p": 65519, "stage": 10, "dropped": [["a6v", "c17"]], "eliminated": [["a4v", "c2"], ["a5v", "c12"]], "n17": "drop", "N17": null, "E0": "c4", "E0_terms": 396, "a3v_coeff_terms": 15, "L": "h0^3 + 28664*h0^2*g0 + 46068*h0*g0^2 + 15356*h0*g0*s1v + 32758*h0*nr2 + 57329*g0*nr2 + 61424*h0", "n_all": 23, "kept": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22], "kept_labels": ["c0", "c1", "c3", "c4", "c5", "c6", "c8", "c9", "c10", "c11", "c13", "c14", "c15", "c16", "c18", "c19", "c20", "c21", "c22", "c23", "c24", "c25", "c26"], "all": null, "path": "swarm/M52/work/iia_65519_B.ms", "variables": ["h0", "g0", "a2v", "a3v", "nr2", "nr3", "zt"], "n": 23, "max_terms": 2828, "degrees": [12, 14, 15, 15, 18, 18, 19, 19, 19, 19, 20, 22, 22, 22, 23, 24, 25, 25, 25, 25, 25, 28, 28], "target": "8*h0^2*g0*nr2 + h0*g0^2*nr2", "bytes": 625909, "sha256": "2a7cb10061a79eee", "seconds": 4.8}
+CHART {"spec": "plane", "chart": "AN", "p": 65519, "stage": 10, "dropped": [["a6v", "c17"]], "eliminated": [["a4v", "c2"], ["a5v", "c12"]], "n17": "drop", "N17": null, "E0": "c4", "E0_terms": 396, "a3v_coeff_terms": 15, "L": "h0^3 + 28664*h0^2*g0 + 46068*h0*g0^2 + 15356*h0*g0*s1v + 32758*h0*nr2 + 57329*g0*nr2 + 61424*h0", "n_all": 23, "kept": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22], "kept_labels": ["c0", "c1", "c3", "c4", "c5", "c6", "c8", "c9", "c10", "c11", "c13", "c14", "c15", "c16", "c18", "c19", "c20", "c21", "c22", "c23", "c24", "c25", "c26"], "all": null, "path": "swarm/M52/work/iia_65519_AN.ms", "variables": ["h0", "g0", "a2v", "a3v", "s1v", "nr2", "nr3", "zt"], "n": 23, "max_terms": 9374, "degrees": [12, 12, 13, 13, 16, 18, 18, 18, 18, 18, 19, 19, 19, 19, 20, 21, 23, 23, 24, 24, 24, 25, 25], "target": "8*h0^5*g0*nr2 + 32756*h0^4*g0^2*nr2 + 4094*h0^3*g0^3*nr2 + 46068*h0^2*g0^4*nr2 + 57329*h0^3*g0^2*s1v*nr2 + 15356*h0^2*g0^3*s1v*nr2 + 65507*h0^3*g0*nr2^2 + 32757*h0^2*g0^2*nr2^2 + 57329*h0*g0^3*nr2^2 +", "bytes": 2151641, "sha256": "0fd2ba0dea0b918b", "seconds": 5.3}
+CHART {"spec": "h0=1", "chart": "AN", "p": 65519, "stage": 10, "dropped": [["a6v", "c17"]], "eliminated": [["a4v", "c2"], ["a5v", "c12"]], "n17": "drop", "N17": null, "E0": "c4", "E0_terms": 209, "a3v_coeff_terms": 12, "L": "g0^2 + 21840*g0*s1v + 43682*g0*nr2 + 12*g0 + 32*nr2 + 65499", "n_all": 23, "kept": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22], "kept_labels": ["c0", "c1", "c3", "c4", "c5", "c6", "c8", "c9", "c10", "c11", "c13", "c14", "c15", "c16", "c18", "c19", "c20", "c21", "c22", "c23", "c24", "c25", "c26"], "all": null, "path": "swarm/M52/work/iia_65519_AN_h1.ms", "variables": ["g0", "a2v", "a3v", "s1v", "nr2", "nr3", "zt"], "n": 23, "max_terms": 3288, "degrees": [9, 9, 10, 10, 12, 13, 13, 13, 13, 13, 14, 14, 14, 14, 15, 16, 17, 17, 17, 17, 17, 18, 18], "target": "g0^4*nr2 + 21840*g0^3*s1v*nr2 + 43682*g0^3*nr2^2 + 20*g0^3*nr2 + 43682*g0^2*s1v*nr2 + 21893*g0^2*nr2^2 + 76*g0^2*nr2 + 256*g0*nr2^2 + 65359*g0*nr2", "bytes": 704065, "sha256": "9202d84db0e660e8", "seconds": 2.9}
+2a7cb10061a79eee6013fd407de2046719da3e87899a546d98f6871b1a662276  ~
+0fd2ba0dea0b918bdc5c081d6f2b49e2fcf5fc1ceaec8d678c6b9a6ddd7edabe  ~
+9202d84db0e660e89890aad2c2926767d7775e3a8be9fdb5be1926845a12164b  ~
+gen_solve: generator rc=0 seconds=15
+== target ~ sha256 9202d84db0e660e8, 704065 bytes
+   input: 7 variables, characteristic 65519, 24 polynomials; lint OK
+   cmd: msolve -f ~ -o ~ -t 32 -g 2 -m 300 -l 44 -v 2
+   rc=0 seconds=796.1 maxrss_kb=8559220 timed_out=0 timeout=40000s omp_num_threads=32 rlimit_as=unlimited
+   answer: UNIT (1 elements, mode g2)
+   head: [1]:
+== target ~ sha256 2a7cb10061a79eee, 625909 bytes
+   input: 7 variables, characteristic 65519, 24 polynomials; lint OK
+   cmd: msolve -f ~ -o ~ -t 32 -g 2 -m 300 -l 44 -v 2
+   rc=0 seconds=29060.2 maxrss_kb=84242264 timed_out=0 timeout=40000s omp_num_threads=32 rlimit_as=unlimited
+   answer: UNIT (1 elements, mode g2)
+   head: [1]:
+gen_solve: summary
+   ~ UNIT (1 elements, mode g2)
+   ~ UNIT (1 elements, mode g2)
+gen_solve: end 2026-11-20T00:45:02-05:00 elapsed 29872s; targets without answer: 0 of 2
+rc=0 end 2026-11-20T00:45:02-05:00
+
+== iia_65519_AN_h1.ms.answer: #Reduced Groebner basis data #--- #field characteristic: 655
+------------------------------------------------------------------------------------
+msolve overall time         795.94 sec (elapsed) / 4948.27 sec (cpu)
+------------------------------------------------------------------------------------
+== iia_65519_B.ms.answer: #Reduced Groebner basis data #--- #field characteristic: 655
+------------------------------------------------------------------------------------
+msolve overall time       29059.30 sec (elapsed) / 67420.91 sec (cpu)
+------------------------------------------------------------------------------------
+== F4 tail of iia_65519_B.ms.log
+overall(cpu)        67420.67 sec
+select                270.70 sec   0.9%
+symbolic prep.       22134.78 sec  76.2%
+update               1932.06 sec   6.6%
+convert                57.18 sec   0.2%
+linear algebra       4629.42 sec  15.9%
+reduce gb               0.00 sec   0.0%
+-----------------------------------------
+---------- COMPUTATIONAL DATA -----------
+size of basis                     1
+#terms in basis                   1
+#pairs reduced               265208
+#GM criterion            4398150762
+#redundant elements           93791
+#rows reduced                531457
+#zero reductions             171960
+max. matrix data            1673101 x 1677830 (0.304%)
+max. symbolic hash table size  2^21
+max. basis hash table size     2^23
+-----------------------------------------
+Grobner basis has a single element
+No solution
+------------------------------------------------------------------------------------
+msolve overall time       29059.30 sec (elapsed) / 67420.91 sec (cpu)
+------------------------------------------------------------------------------------

@@ -1,4 +1,4 @@
-Last updated 2026-11-19 00:09 by the referee of X37 (Claude Opus 5.5)
+Last updated 2026-11-20 08:25 by the orchestrator (Claude Opus 5.5) (addendum; review 2026-11-19 00:09 by the referee of X37)
 
 # X37 review (round 8): formulation benchmarks for (AX)(ii-a) and (i)
 
@@ -165,3 +165,11 @@ Proposed amendment to K7, Scope: "(AX)(ii-a) first target on 8 h0 + g0 = 0: stag
   (a unit subset mod p, then lift).
 - (i): every two-parameter generator tested exceeds 3 GB at stage 10. A cluster generation or a structural reduction
   is needed (K18).
+
+## Addendum 2026-11-20 (orchestrator): AX11R answered
+
+AX11R (job 29607521, 65521, stage 11, chart r2 != 0, (h0, g0) symbolic) gave NO ANSWER: msolve was killed at its
+82800 s cap (130 GB peak, after two preemptions). F4 reached degree 18 (matrix 1.18 M x 1.44 M), then fell back to
+degree 13 with 56k pairs pending and 2000 new elements per round (`rounds/R8/cluster_out/X37_AX11R/`). Not
+resubmitted. Open end 1 is closed without a result; verdict 3 (stage <= 11) no longer applies. The first target of
+(ii-a) on the plane is now M52's IIA10 at stage 10 (`rounds/R8/STATUS.md`, row (AX)(ii-a)).

@@ -1,13 +1,15 @@
 #!/usr/bin/env bash
 # Orchestrator watcher for the WORKSTATION: polls the cluster over ssh (needs the user's live ControlMaster connection,
 # see rules/CLUSTER.md). Run it from the repository root as a background task; restart it after every wake-up.
-# Exit (and print) when one of the orchestrator's cluster jobs leaves the queue (ignoring generators/exports that
-# COMPLETED normally), or when a new ASK line appears on the bulletin.
+# Exit (and print) when one of the orchestrator's cluster jobs leaves the queue, the last one included (ignoring
+# generators/exports that COMPLETED normally), or when a new ASK line appears on the bulletin.
 B=rounds/$(cat rounds/CURRENT)/BULLETIN.md   # current round; run from the repository root
 # Jobs whose names match WATCH_IGNORE (extended regex, matched against "<id> <name> <state>") are not watched: e.g. the
 # many array tasks of a census; watch a single sentinel job (--dependency=afterany:...) for them instead.
 IGN=${WATCH_IGNORE:-' K1-| M41_(iia|i|iib)_| M41-cen'}
-q() { timeout 90 ssh -o BatchMode=yes engaging 'squeue --me -h -o "%i %j %T"' 2>/dev/null | grep -v -E "$IGN" | sort; }
+# q fails when ssh or squeue fails, so an empty queue (the last job gone) is told apart from a dropped connection.
+q() { local o; o=$(timeout 90 ssh -o BatchMode=yes engaging 'squeue --me -h -o "%i %j %T"' 2>/dev/null) || return 1
+      printf '%s\n' "$o" | grep -v -E "$IGN" | grep -v '^\s*$' | sort; return 0; }
 nask=$(grep -c '| ASK |' $B)
 prev=$(q)
 while true; do
@@ -15,8 +17,7 @@ while true; do
   n=$(grep -c '| ASK |' $B)
   if [ "$n" -gt "$nask" ]; then echo "$(date +%H:%M) new ASK on the bulletin:"; grep '| ASK |' $B | tail -n $((n - nask)) | cut -c1-600; exit 0; fi
   cur=$(q) || continue
-  [ -z "$cur" ] && continue
-  gone=$(comm -23 <(echo "$prev" | awk '{print $1" "$2}' | sort) <(echo "$cur" | awk '{print $1" "$2}' | sort))
+  gone=$(comm -23 <(echo "$prev" | awk 'NF{print $1" "$2}' | sort) <(echo "$cur" | awk 'NF{print $1" "$2}' | sort))
   prev=$cur
   [ -z "$gone" ] && continue
   ids=$(echo "$gone" | awk '{print $1}' | tr '\n' ',')
