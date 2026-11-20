@@ -1,4 +1,4 @@
-Last updated 2026-11-19 21:22 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 11:04 by the orchestrator (Claude Opus 5.5)
 
 # Knowledge base: lessons across all rounds
 
@@ -760,12 +760,15 @@ K1-K37: added 2026-11-18, extracted from rounds 1-7 by three agents and merged b
 - Scope: M26 (lost case "s = 0, g == 0" -> (S0)), M32 ("<=>" only "=>"), M37 (G* fails on M32's jets), M34.
 - Evidence: refereed corrections. Source: M26 `result.md` Sec. 3; referee M32, M34, M37
 
-### K34. Brief for a named deliverable and name the allowed hypotheses
+### K34. A target lane needs a named deliverable and its allowed hypotheses
 - Lesson: Lanes briefed to decide a global nonlinear question by search ("zero, positive minimum or degeneration")
   ended undecided (M15, M16, X3, X5, X11-X13); lanes with a named target (a lemma, a refutation, stated gaps)
   delivered. The decisive steps used global hypotheses that germs lack (compact regular flux surfaces,
-  single-valuedness around the axis, closed u-orbits). Give every lane a concrete deliverable and stop criterion, and
-  state which global hypotheses it may use.
+  single-valuedness around the axis, closed u-orbits). A target lane needs a concrete deliverable, a stop criterion
+  and the list of global hypotheses it may use.
+- Scope: target lanes. Since 20 Nov (the user, `rules/ORCH.md`) a lane may also be an exploration lane with no
+  required result; this lesson does not ask for a deliverable there, only that its brief says which hypotheses it may
+  assume.
 - Evidence: record. Source: `rounds/R1-R7/HISTORY.md`; X16, X19, X25, X26, M20 `result.md`
 
 ### K35. Restartable notes survive quota stops

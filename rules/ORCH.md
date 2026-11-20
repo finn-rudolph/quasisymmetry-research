@@ -1,4 +1,4 @@
-Last updated 2026-11-20 10:19 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 11:04 by the orchestrator (Claude Opus 5.5)
 
 # Rules for the orchestrator
 
@@ -32,7 +32,11 @@ Also binding: `rules/COMMON.md`; cluster work: `rules/CLUSTER.md`. Working state
 ## A lane's life
 
 1. Draft the brief with the user: `swarm/<ID>/MISSION.md` (question, what is known with pointers, what is wanted,
-   standards, cores, model). IDs: next free `M<n>` (Claude) or `X<n>` (Codex).
+   standards, cores, model). IDs: next free `M<n>` (Claude) or `X<n>` (Codex). Two kinds of lane (policy of 20 Nov;
+   the user chooses): a target lane has a named deliverable and a stop criterion (K34); an exploration lane explores
+   ideas or a question with no required result, and its `result.md` records what it tried, what it observed and what
+   it suggests, with the evidence words of `rules/COMMON.md` for any claim. Neither kind is the default; a brief need
+   not ask for a statement decided at some evidence level.
 2. Prior-art check: launch a checker (`rules/REFEREE.md`, Opus xhigh, fresh context) on the brief; it writes
    `swarm/<ID>/PRIOR_ART.md`. Show the user its recommendation; revise or drop the brief.
 3. On the user's go: write the core block into `swarm/.state/<ID>.cores`, add a row to `rounds/<current>/LANES.md`,
@@ -69,11 +73,19 @@ A round is a set of lanes the user starts together; the user decides when it end
      commits. Done before the next round's first lane is launched.
   3. A closing note at the top of the round's `LANES.md` and `STATUS.md` and a last row or line in `JOBS.md` and
      `BULLETIN.md`, pointing to the next round. From then on the round's files are frozen.
+  The round's `IDEAS.md` is closed in the same way: open ideas and unexplained regularities move to the next round's
+  `IDEAS.md` with their numbers; the others stay with their outcome.
 - Opening round `R<n+1>`: create `rounds/R<n+1>/` from `rounds/template/`: `STATUS.md` (copied from the previous round
   in the template's structure, then updated), `LANES.md` (the round's plan and lanes, with a section of the open items
-  carried over), `BULLETIN.md`, `JOBS.md` (a NOTE row for each job of an earlier round still running); write `R<n+1>`
+  carried over), `IDEAS.md` (the open ideas and the ledger carried over; merge a note file the directory may already
+  hold), `BULLETIN.md`, `JOBS.md` (a NOTE row for each job of an earlier round still running); write `R<n+1>`
   into `rounds/CURRENT`; restart the watcher (it reads the bulletin of the round current at its start); commit. Lanes
   that outlive a round post to the current round's bulletin automatically (`swarm/sw` follows `rounds/CURRENT`).
+- During a round, every idea gets an entry in the round's `IDEAS.md` (policy of 20 Nov; template
+  `rounds/template/IDEAS.md`) so that none is lost: panel answers, lanes' open ends, referees' leads, prior-art checks,
+  the user, the orchestrator. Each ends as tested (pointer), set aside (reason) or carried over. Its second part is the
+  ledger of unexplained regularities: observations that hold in the data but that nobody can explain; they are the
+  candidate questions for exploration lanes. The top-level `IDEAS.md` keeps longer-range and governance ideas.
 
 ## Keeping the files clean
 
