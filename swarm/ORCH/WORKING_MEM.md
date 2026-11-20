@@ -15,7 +15,7 @@ Lanes, their state and the promising directions: `rounds/R8/LANES.md`. Results: 
    M47-G4solve| M37-' bash swarm/ORCH/watch_cluster_local.sh` (background; restart after every notification; since
    20 Nov it also fires when the last job leaves the queue).
 
-## State (20 Nov 09:05)
+## State (20 Nov 09:01)
 
 - No lane is running. M52 (IIA10) stopped, waiting for the cluster. All other R8 lanes ended and are refereed.
 - `rounds/R8/RESULTS.md` is the refereed round-8 record (20cc99a; review `RESULTS_REVIEW.md`, 28 corrections and 8
