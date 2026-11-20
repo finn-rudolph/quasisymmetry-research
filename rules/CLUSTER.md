@@ -1,4 +1,4 @@
-Last updated 2026-11-19 16:50 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-19 21:20 by the orchestrator (Claude Opus 5.5)
 
 # Cluster rules (orchestrator only)
 
@@ -44,9 +44,8 @@ Lanes request jobs as in `rules/LANE.md` (Cluster requests). This file is how th
   [timeout_s]` (env `G=1|2`, `MSOLVE_EXTRA`), `shell_job.sbatch <lane> '<command line>'` (runs `bash -c "$*"`: pass the
   whole command as ONE quoted string, quotes inside escaped; it exits with the command's status), the generic
   `qslib/cluster/gen_solve.sh` (run through `shell_job.sbatch`: a generator, then msolve on each target with timeout,
-  lint and answer parsing; exit 1 if any target has no answer, so `afternotok` fires; `qslib/README.md`), and the older
-  last per-lane driver still used by running round-7 jobs (`m37_ts_job.sh`; env `MS_EXTRA`, `MS_TIMEOUT`, `TARGETS`; they exit 0 after an internal timeout; delete them when
-  those jobs have ended). Use `gen_solve.sh` for new requests. Other generic drivers: `python_job.sbatch`,
+  lint and answer parsing; exit 1 if any target has no answer, so `afternotok` fires; `qslib/README.md`). Use
+  `gen_solve.sh` for new requests. Other generic drivers: `python_job.sbatch`,
   `singular_cert.sbatch`, `gen_then_solve.sbatch`; `watch_jobs.sh` is a watcher to run ON the cluster.
 - Never edit a driver that queued or running jobs execute (bash reads scripts lazily; git replaces files, which is
   safe, but in-place edits are not): add a mode or copy to a new name.

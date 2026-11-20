@@ -42,8 +42,7 @@ and the promising directions: `rounds/R8/LANES.md`. Results: `rounds/R8/STATUS.m
 - M48 C10SYM chart AN 29629338 ((AX0)(i), 65521): restarted after preemption (2 h 40 at 17:00). If [1]: submit AN at
   65519 (`gen10.sh 65519`, target C10_65519_AN.ms) and apply the conditional STATUS text of `swarm/M48/REVIEW.md`. Its
   cost is also the calibration for the Q != 0 wall of (AX)(i) (K63).
-- Round 7 leftovers: M37 BS10, TS10h (TS10e 32003: no answer, 19 Nov) (driver `swarm/ORCH/cluster/m37_ts_job.sh`; delete it and its mention
-  in `rules/CLUSTER.md` when they end). No other round-7 jobs.
+- Round 7 leftovers: none (TS10h, BS10 cancelled by the user 19 Nov; driver m37_ts_job.sh deleted).
 
 ## Pending tasks
 
