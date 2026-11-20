@@ -1,9 +1,9 @@
-Last updated 2026-11-18 16:43 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 11:54 by the orchestrator (Claude Opus 5.5)
 
 # Problem statement: an exact quasisymmetric MHD equilibrium
 
 The fixed statement of the problem: goal, equations, acceptance tests, references. What is proved and what is open:
-`rounds/<current>/STATUS.md`; lessons from earlier attempts: `KNOWLEDGE.md`; the long human-readable account:
+`rounds/<current>/STATUS.md`; lessons from earlier attempts: `knowledge/INDEX.md`; the long human-readable account:
 `reports/guide.tex`.
 
 ## Goal
@@ -26,7 +26,7 @@ Which definition (the user's decision, 18 Nov 2026): "quasisymmetric" means the 
 $B=B(\psi,M\vartheta_B-N\varphi_B)$, equivalently the two-term form with $C=C(\psi)$. The equivalences listed in the next
 section hold when the field lines on a surface are not all closed; on surfaces where every line closes, the
 symmetry-field / triple-product form is strictly weaker ("weak quasisymmetry", called (W) in this project; Rodríguez,
-Helander, Bhattacharjee 2020, `refs/quasisymmetry_conditions.tex` l. 176-239; `KNOWLEDGE.md` K12). A nonexistence
+Helander, Bhattacharjee 2020, `refs/quasisymmetry_conditions.tex` l. 176-239; `knowledge/` K12). A nonexistence
 proof is wanted for the Boozer form. An exact example that is quasisymmetric only in the weak sense (W) and otherwise
 meets conditions 1, 2 and 4 would not answer the question, but would be of real interest.
 

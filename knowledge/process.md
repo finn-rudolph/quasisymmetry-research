@@ -1,0 +1,121 @@
+Last updated 2026-11-20 11:48 by the orchestrator (Claude Opus 5.5)
+
+# Knowledge base: process (briefs, referees, evidence, git)
+
+Full entries; the one-line index is `knowledge/INDEX.md`. Format and rules: `INDEX.md` header. The rules themselves
+are in `rules/`; an entry here is the evidence behind a rule or a lesson no rule states.
+
+## Briefs
+
+### K34. A target lane needs a named deliverable and its allowed hypotheses
+- Lesson: Lanes briefed to decide a global nonlinear question by search ("zero, positive minimum or degeneration")
+  ended undecided (M15, M16, X3, X5, X11-X13); lanes with a named target (a lemma, a refutation, stated gaps)
+  delivered. The decisive steps used global hypotheses that germs lack (compact regular flux surfaces,
+  single-valuedness around the axis, closed u-orbits). A target lane needs a concrete deliverable, a stop criterion
+  and the list of global hypotheses it may use.
+- Scope: target lanes. Since 20 Nov (the user, `rules/ORCH.md`) a lane may also be an exploration lane with no
+  required result; this lesson does not ask for a deliverable there, only that its brief says which hypotheses it may
+  assume.
+- Evidence: record. Source: `rounds/R1-R7/HISTORY.md`; X16, X19, X25, X26, M20 `result.md`;
+  added 2026-11-18 (extraction from rounds 1-7)
+
+### K68. A prior-art check that measures re-scopes most briefs; repeated work was earlier attempts
+- Lesson: In round 8 every one of the 18 prior-art checks asked for changes (M45, M53: "do not launch as written"),
+  mostly because the checker measured sizes (support, degree, F4 wall, D) in under an hour: walled routes were
+  dropped (M60: norms over the 536-cover, degree about 6000) and better leads found (M60: stage 11; M57: three
+  certificates plus a closure lemma instead of the cluster). Five of the 18 briefs repeated earlier work (M44, M45,
+  M53, M60, X37); what they repeated were earlier results and attempts, mostly not recorded as lessons, and every
+  check caught it. Treat a brief as a draft until its check has measured the first test; never skip the check for a
+  new question; read the statement's section of `attempts.md` before drafting.
+- Scope: round 8 (M39-M60, X37). A fresh referee review that had just scoped a short follow-up served as its check
+  (M49, M50, M54, M55); M56 (a 2 h probe) had none. Since 20 Nov a short lane's brief and check are written together
+  by one agent (`rules/ORCH.md`, "A lane's life" 2).
+- Evidence: record. Source: `rounds/R8/LANES.md` (rows M39-M60), `swarm/M39-M60/PRIOR_ART.md`, `swarm/X37/PRIOR_ART.md`;
+  counts checked by the independent assessment of 20 Nov (`IDEAS.md` Sec. 2);
+  added 2026-11-19 by the orchestrator; rewritten 2026-11-20 by the round-8 knowledge review
+
+### K36. Human-readable accounts: a fresh test reader per draft
+- Lesson: For a text written for an outside reader, use a writer plus a test reader with only the target reader's
+  background, a FRESH reader for each review, and a fact check against the referee reports; together they caught
+  errors the writer and the first review missed.
+- Evidence: one instance (M29, M30). Source: `swarm/ORCH/guide_factcheck.md`; M30 `review_2.md`;
+  added 2026-11-18 (extraction from rounds 1-7)
+
+## Reviews and evidence
+
+### K32. Check scope and interpretation as hard as proofs
+- Lesson: Two full second-referee audits (M17, X21) found no mathematical error in refereed proofs; the errors were
+  overstated scope in summaries, briefs and slice reports, readings of computations ("these jets are class (b)",
+  "never ends"), and solver-input defects. Spend review on hypotheses, scope sentences, the stratum a reading rests on,
+  fixed or forced slice coordinates, and solver inputs; a second full audit of refereed proofs has low yield.
+- Scope: rounds 1-7; round 8 repeated the pattern (the RESULTS review found 28 corrections and 4 STATUS grades drifted
+  from their reviews, none a wrong theorem; `rounds/R8/RESULTS_REVIEW.md`).
+- Evidence: audit record. Source: M17 `audit.md`; X21 `result.md`; X9 `corrections.md`; referee M2, M9, M15, X5, X29;
+  added 2026-11-18 (extraction from rounds 1-7)
+
+### K33. Reductions drop cases: case table and known real jets
+- Lesson: Reductions replacing several finite statements by fewer ones repeatedly dropped a case or overstated an
+  equivalence. With every reduction require (a) a table of all configurations and the statement covering each, (b) the
+  direction of every implication between jet models and stages, (c) an evaluation of each new pointwise hypothesis on
+  the known real jets before it is used (M32's invariant stage-9 jets, M36's certified jets, M18's stage-10 jets, X7's
+  W = 0 family, helicoid fields).
+- Scope: M26 (lost case "s = 0, g == 0" -> (S0)), M32 ("<=>" only "=>"), M37 (G* fails on M32's jets), M34 ((AX0) was
+  stated at stage 9, where it is false; restated at stage 10 in STATUS after M48; M34's `theorem.md` not yet).
+- Evidence: refereed corrections. Source: M26 `result.md` Sec. 3; referee_round3 M32, M34, M37; `swarm/M48/REVIEW.md`;
+  added 2026-11-18 (extraction from rounds 1-7)
+
+### K57. A rerun of the same code is not a second engine
+- Lesson: a second engine for a one-engine hypothesis needs three things: an independently written exporter (K38
+  Cartesian residuals, or another model with a written map); agreement of the raw ideals at sample points; an
+  independent elimination that checks the pivots. Brief for exactly that. Rerunning the same exporter and elimination
+  (M49 for CORE10) guards only against a corrupted run. Other forms of the same pitfall:
+  - a row check "rebuilt through the generator path" that calls the same build function checks the serialisation, not
+    the construction (`verify2_sing.py --x37` and `prior/build_q.py` both call X37 `generate.build`);
+  - two checkers that share the code producing the certified polynomials are one engine for that step (K23).
+  How to compare:
+  - cores of independent eliminations are not proportional (2 of 19 for CORE10 and M50's core): compare them at the
+    ideal level at random points mod p (std of the stage-9 parts; at stage 10 the span of the stage-10 polynomials
+    modulo the stage-9 ideal). Equal vdim is no test: a one-coefficient fault kept vdim 536;
+  - "the exact export reduced mod p equals the mod-p export" must cover every polynomial the statement uses (guards,
+    targets) and every export it uses (fixed-parameter exports such as h = 0 included), at two primes, against the
+    original script; when a stage-(L-1) system stands in for stage L, check that its equations are a subset of the
+    stage-L ones.
+  Faults must change what is tested: +1 on a coefficient of a monomial that lies in the ideal is invisible (add a
+  monomial outside it); in an SLP only steps on the claims' dependency path are tested (86 of 404 in M54's reduction).
+- Scope: done for CORE10 by M50 in about 1 h (a K38 exporter, its own c-jet elimination, then K58); for (AX0_2) on one
+  slice in 1 min (M35 adapted variables + Singular); M50's e50 is a 1-second second engine for a qexp export at a point
+  mod p (ideal equality at stages <= L-1 and <= L by Singular std, plus the statement; `swarm/M54/engine2_slice.py`);
+  M55's h = 0 export comparison took 1 min.
+- Evidence: process record (referee findings). Source: `swarm/M49/ccheck.py`, `core_line.py`, `REVIEW.md`;
+  `swarm/M50/REVIEW.md`; `swarm/M53/REVIEW.md`; `swarm/M54/REVIEW.md`; `swarm/M55/REVIEW.md`;
+  added 2026-11-19 by the referee of M49; rewritten 2026-11-20 by the round-8 knowledge review
+
+## Running work
+
+### K35. Restartable notes survive quota stops
+- Lesson: Lanes stopped by usage limits finished after restarts from `NOTES.md` and committed files (X29, X30), and the
+  restarts corrected earlier scope claims. Check quota before long lanes; re-check claims already copied elsewhere after
+  a restart.
+- Scope: rounds 1-7; in round 8 M55 was finished by a fresh agent from its `NOTES.md` after a cluster wait.
+- Evidence: record. Source: `rounds/R1-R7/HISTORY.md` (X29, X30); referee X29, X30; `rounds/R8/LANES.md` (M55);
+  added 2026-11-18 (extraction from rounds 1-7)
+
+### K37. Keep lane-written job wrappers honest
+- Lesson: Cluster jobs died on limits inside the lanes' own scripts (internal timeouts below the Slurm limit,
+  `os.memfd_create` under the cluster's Python), and multi-target drivers carried on after an OOM, so "COMPLETED" jobs
+  held empty answers. Run a wrapper once on a tiny input on the cluster, compare its internal limits with Slurm's, read
+  every target's output, check the driver's target list against the statement, and record each generator's declared
+  guards in the repository.
+- Scope: rounds 1-7; in round 8 `shell_job.sbatch` swallowed the exit status (fixed 18 Nov), and a driver's internal
+  timeout made AXm2h "COMPLETED", so Slurm cancelled its `afternotok` replacements (`rounds/R8/JOBS.md`).
+- Evidence: job logs. Source: `rounds/R1-R7/JOBS.md` (X32, X34, X36, AXP2b, UP rows); M26 `result.md` A5;
+  `rounds/R8/JOBS.md` (M39/gen_solve-test, M27/AXm2h rows); added 2026-11-18 (extraction from rounds 1-7)
+
+### K69. Evidence that git ignores is not in the record
+- Lesson: `*.out` and `*.log` are git-ignored (a LaTeX rule), and `git add` of a directory skips them silently. In round
+  8, cited evidence existed only on the workstation: M55's Singular checks with fault controls (`runs/*.v2.out`), the
+  L1CERT, OCERT and CORE10 cluster logs copied into `cluster_out/`, and M48/M50 logs named in NOTES and result files
+  (23 cited files in all, 7 of them over 2 MB). Rule since 19 Nov (`rules/COMMON.md`): cited evidence goes to `.txt` or
+  is force-added; `cluster_out/` logs are tracked. Referees: check with `git ls-files` that cited files are in git.
+- Evidence: record (scan of ignored files named in tracked .md files, 19 Nov). Source: M55 finishing agent; ORCH
+  commit d6de1c9; added 2026-11-19 by the orchestrator

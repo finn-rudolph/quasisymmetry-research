@@ -1,4 +1,4 @@
-Last updated 2026-11-20 11:12 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 11:54 by the orchestrator (Claude Opus 5.5)
 
 # Rules for every agent (lanes, referees, checkers, orchestrator)
 
@@ -14,7 +14,8 @@ Role-specific rules: `rules/LANE.md`, `rules/REFEREE.md`, `rules/ORCH.md`, `rule
   of the round), `STATUS.md` (what is proved, claimed and open), `BULLETIN.md` and `JOBS.md` (cluster requests and
   jobs). Older rounds are archives.
 - Lanes live in `swarm/<ID>/` for good, whatever round they belong to.
-- Read before you start: `PROBLEM_STATEMENT.md`, the current `STATUS.md`, `KNOWLEDGE.md`.
+- Read before you start: `PROBLEM_STATEMENT.md`, the current `STATUS.md`, `knowledge/INDEX.md` (the knowledge
+  base's index; open the topic files, `attempts.md` and the entries your brief lists as required reading on demand).
 
 ## Git
 
@@ -37,7 +38,7 @@ Role-specific rules: `rules/LANE.md`, `rules/REFEREE.md`, `rules/ORCH.md`, `rule
 - **numerical (to 1e-N)**: floating point; say the precision. Float64 cannot tell an exact zero from 1e-12.
 - **heuristic**: plausibility, counting, analogy.
 A statement on slices or sample points is never a statement for all parameters: isolated exceptional parameter values
-are invisible to random slices (`KNOWLEDGE.md`).
+are invisible to random slices (knowledge K20).
 
 ## Bulletin
 
@@ -48,7 +49,7 @@ Tags:
 - `FOUND`: a candidate that passes every acceptance test of `PROBLEM_STATEMENT.md`;
 - `CLAIM`: a result not yet checked independently;
 - `LEMMA`: a proved statement others can use, hypotheses included;
-- `DEAD`: an approach that failed, with the reason and its scope (a candidate entry for `KNOWLEDGE.md`);
+- `DEAD`: an approach that failed, with the reason and its scope (a candidate entry for the knowledge base, `knowledge/`);
 - `ASK`: a request (to the orchestrator: cluster jobs, see `rules/LANE.md`);
 - `INFO`: plan, pivot, literature; `TOOL`: a script others can reuse.
 

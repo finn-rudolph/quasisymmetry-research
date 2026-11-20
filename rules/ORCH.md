@@ -1,4 +1,4 @@
-Last updated 2026-11-20 11:12 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 11:54 by the orchestrator (Claude Opus 5.5)
 
 # Rules for the orchestrator
 
@@ -119,7 +119,7 @@ A round is a set of lanes the user starts together; the user decides when it end
   the REVIEW verdict it names, e.g. "ACCEPTED (M57 REVIEW, verdict 3)"), the scope and pointers; details stay in the
   lanes' `REVIEW.md`; no job IDs or running states. Budget about 15 KB. Rewrite a subsection when its statement
   changes; updated at every referee verdict and every refereed cluster result.
-- Knowledge base (policy of 20 Nov; until the migration, `IDEAS.md` Sec. 2, still the single `KNOWLEDGE.md`):
+- Knowledge base (policy of 20 Nov; migrated from `KNOWLEDGE.md` on 20 Nov, `knowledge/review_log.md`):
   - `knowledge/INDEX.md`, always read (budget about 15 KB): one line per entry with its number, tags, the lesson in one
     sentence with its scope, and a pointer; tool pitfalls that can silently falsify a result, stated in full.
   - Three topic files, read on demand: `mathematics.md`, `methods.md` (methods and tools: Gröbner bases, msolve,

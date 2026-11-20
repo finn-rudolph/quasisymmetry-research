@@ -1,0 +1,196 @@
+Last updated 2026-11-20 11:48 by the orchestrator (Claude Opus 5.5)
+
+# Knowledge base: index (read by every agent at start)
+
+Lessons that should change a future decision (approaches that failed, with their scope; methods that worked; tool
+and process pitfalls) and a ledger of attempts per open statement. Lessons and attempts only, never results: grades
+are in `rounds/<current>/STATUS.md`; history in git, the lanes' `result.md` / `REVIEW.md`, `rounds/R1-R7/`,
+`swarm/ORCH/referee_round*.md`.
+
+Use: read this index. Before relying on a lesson or planning against it, open its entry (scope, evidence, sources,
+"Reopen if"). Before writing or checking a brief, read the statement's section of `attempts.md`; a brief names the
+entries its lane must read in full. Files: `mathematics.md`, `methods.md` (Gröbner bases, msolve, charts,
+certificates over Q, numerics, censuses, the cluster), `process.md`, `attempts.md`, `archive.md` (superseded
+entries), `review_log.md` (knowledge reviews).
+
+Entry format in the topic files (omit "Reopen if" when it does not apply):
+
+    ### K<n>. <title in a few words>
+    - Lesson: <one to three sentences>
+    - Scope: <exactly what was shown, under which conditions; what was NOT shown>
+    - Evidence: <proved / exact / CLAIM mod p / numerical / heuristic>. Source: <lanes, files>; added <date> by <agent>
+    - Reopen if: <what would make the approach worth trying again>
+
+Rules: rewrite, do not append (no "Update" bullets; history is in git); change the index line with the entry; a new
+entry only when none fits (next free K71); superseded entries go to `archive.md` with what superseded them, never
+deleted; every index line states its scope. Tags: [AX] (AX)-family incl. (AX0), (AX_p); [Q5] general case; [sym];
+[W] closed lines; [constr]; [real]; [pressure]; [GB] Gröbner/F4; [msolve]; [cert] over Q; [num]; [census];
+[engine] second engines; [cluster]; [tool]; [brief]; [review]; [git].
+
+## Tool pitfalls that can silently falsify a result
+
+- msolve 0.11 misreads at least 15 input forms SILENTLY (exit 0, plausible answer, often a wrong `[1]`): a number not
+  first in its term (`z*16*x` -> `z*x`), a zero coefficient not first (`y-1+0*x` -> `y-1+x`), fractions in
+  characteristic p, parentheses (also a hand-written guard `zg*(x+y)-1`), `**`, like terms, a variable twice in a
+  term, `+-` (adds a constant 1), `2x`, `1.5*x`, `1e3*x`, `2*-x`, undeclared variables, coefficients >= 2^31 (first)
+  or >= 2^63, exponents >= 65536, blank or comment lines, a non-prime characteristic, `x/2` in characteristic 0. Write
+  inputs with `qslib.msolve.write_input`; lint every other input, hand-written referee legs included
+  (`python -m qslib.msolve lint`; table in `qslib/README.md`). The linter cannot see a generator bug that is valid
+  syntax (a truncated file; a missing comma before a negative term is only a warning). K39, K40.
+- msolve 0.11 `-S` (F4SAT) does not saturate: it returns the basis of the first k-1 polynomials with exit 0, so a
+  non-unit `-S` answer says nothing. Saturate with an explicit inverse (Rabinowitsch). K44.
+- msolve `-l 44` is probabilistic: a `[1]` is sound, a non-unit answer is not; below 2^15 it silently becomes `-l 2`.
+  Its log is block-buffered even under `stdbuf -oL`: a healthy run looks frozen (judge by CPU time). K60.
+- A rerun of the same exporter and elimination is not a second engine; a row check "through the generator path" that
+  calls the same build function checks only serialisation; two checkers that share the code producing the certified
+  polynomials are one engine; two legs that both write, run and read msolve through `qslib` share its bugs. An export
+  comparison must cover every polynomial the statement uses (guards, targets) and every export (fixed-parameter ones
+  such as h = 0 included), at two primes, against the original script (skipped once in round 8, M55); a stage-(L-1)
+  system that stands in for stage L must be a subset of it; compare independent cores at the ideal level (they need
+  not be proportional; equal vdim is no test: a one-coefficient fault kept vdim 536). K57, K23, K40.
+- Checkers that pass faulty input: Singular reading stdin continues after an error and still prints VERIFIED (read
+  the full output; fault-inject every checker); Singular reads `x^2/3` as `x^(2/3)`; `cleardenom` removes
+  non-monomial content silently (each one is a guard). Faults a test cannot see: +1 on a monomial that lies in the
+  ideal, SLP steps off the claims' dependency path, x_i * (free monomial) under a closedness test. Every checker
+  prints the content hash of the file it read. K23, K31, K58, K57, K56, K65.
+- Controls and guards: a stage-L polynomial added to a stage-(L-1) control must lie outside I_(L-1) (CORE10's
+  core[14] = (2h0 - g0) core[2] made a curve); a planted point checks only the writer, the guard and the parser; a
+  factor shared by two orders' denominators can be an order artefact (decide it by an elimination). Every
+  non-constant pivot is a guard: record it and saturate it; its locus is a separate statement. K64, K19, K58.
+- Evidence that git ignores: `*.out` and `*.log` are git-ignored and `git add <dir>` skips them silently. Cited
+  evidence goes to `.txt` or is force-added; referees check cited files with `git ls-files`. K69.
+- Cluster jobs: "COMPLETED" can hold empty answers (internal timeouts, drivers that go on after an OOM, a wrapper that
+  swallows the exit status); check a driver's target list against the statement; a job chained with `afterany` on a
+  check also runs when the check failed (test for "CHECK OK"). `swarm/sw run` sets a HARD memory limit that a script
+  cannot lift (`_nolimit` fails silently). K37, K62, K31.
+- Workstation: `from <other lane's module> import *` rebinds module-level paths; `pkill -f` / `pgrep -f` match their
+  own command line (kill by PID; wait loops: `rules/COMMON.md`, Setup). K31.
+- Mod p: small rationals (1/1000) are arbitrary field elements; positive quantities (|B|^2) can vanish at small
+  primes; an engine that divides by g0 cannot be used at g = 0; a claim about stage L needs a stage-L export. K22, K29.
+- Sampling: slices, F_p statistics and Krull counts see only dominant components, and a `[1]` decides only its slice.
+  A census is evidence, never proof. K20, K54.
+- Reading jets: a truncated jet looks non-symmetric (free top coefficients; test degrees <= n-2); a solution "point"
+  of a reduced jet model can be an affine family (repeat tests at random free coordinates); "the largest root" at one
+  eps can be a static root, not an escaping one. K26, K45, K47. Closure lemmas: tangent cones compared after
+  dehomogenising miss a common tangent along an axis; use Newton polygons. K67.
+- Numerics: float64 at real invariant stage-9 jets gives wrong ranks and spurious sign changes (coefficients up to
+  3e100); rounded arb midpoints broke rank identities; a pseudo-arclength tracker jumped sheets near folds; a stall or
+  a least-squares "floor" read as an obstruction was withdrawn about ten times (check the Jacobian spectrum,
+  calibrate). Only certificates count. K46, K24.
+
+## Mathematics (`mathematics.md`)
+
+- K1 [sym] Near regular symmetric data QS solutions are symmetric (X15, X18; global X25, X26; partly in outline):
+  deformation searches from symmetric seeds return symmetric ones. Open: E113 = 0, isodynamic seeds.
+- K2 [Q5] "u not Killing" is not "B non-symmetric": work on U, read non-symmetry from the low jet (class (b); exact).
+- K3 [Q5] Class (b) contains every non-symmetric solution: use the witness system, not det O_2 (M8, M9; outline).
+- K4 [Q5] Far from symmetry every route met the stage-10/11 core, nonlinear at levels 3-5 (vacuum, formal; heuristic):
+  a Q5 lane must say how it handles that core.
+- K5 [AX] General vacuum case: at axis points without symmetry no pointwise statement at stage <= 9 holds (M36,
+  M37; proved, computer-assisted): plan stage >= 10.
+- K6 [AX] Lemma F: the crossing of axis and symmetry line turns line statements into ONE pointwise statement
+  (stellarator-symmetric; W-zeros of order <= 5; with pressure (i), (ii-a) at stage 11).
+- K7 [AX] Stage-L statements fail at exceptional parameters (finite sets, curves, almost a line with pressure) where
+  stage L+1 holds everywhere tested: plan L+1 (mod p; pattern heuristic, unexplained).
+- K8 [real] Exceptional loci often have no real points (M18-M26, X23): a non-unit ideal is no counterexample; plan the
+  real step.
+- K9 [GB] Counts of conditions against unknowns were wrong >= 8 times (rounds 1-7): compute the rank on the stratum.
+- K10 [pressure] Ported to pressure the conclusion is axisymmetry: seek exact low-stage counterexamples and add an
+  isodynamic guard before a campaign (X24, X32, X36).
+- K11 [constr] Optimised QA fields stall at a near-axis floor scaling with the radius (one basin); explicit near-axis
+  families die at order 4-5; no global sign argument found.
+- K12 [W] With all lines closed (W) < (B) < (S); the closed-line branch with |B| varying on a regular axis is (W) only
+  (proved; L2, M7, X1, X14, M44).
+- K13 [constr] Published exact families fail QS in (B) AND (W); ansätze and brute force gave only symmetric or
+  isodynamic fields: do not rescan (screens in the entry).
+- K14 [Q5] Without force balance non-Killing strong quasisymmetries exist locally (C4, M14): a proof must use it.
+- K15 [Q5] Flux-torus identities add nothing at symmetric seeds; none of order <= 2 in u gives a sign (M4, P2, C6).
+- K16 [Q5] Equivariance under non-isometric groups excludes compact regular flux surfaces (X16, proved): germs only.
+- K17 [constr] Isodynamic and degenerate branches are closed by proofs (rounds 1-3); work only at the named gaps.
+- K48 [Q5] Linearised one-torus test at symmetric Solov'ev tori: kernels on codimension-one tori, dead at second order
+  (numerical): not a route to Q5; nonlinear and non-axisymmetric cases open.
+- K50 [W] L2's (W) branch does not bifurcate by first-order bending from a B_phi = 0 cylinder whose B0 has a critical
+  point (r^5, ACCEPTED); other bases, finite c_a open.
+- K63 [AX][GB] (AX)(i): no plane fits in 3 GB in any direct-F4 form tried (charts, subsets, rescaling, stage 11,
+  weighted); lines are cheap; the cost is the second parameter. Do not brief a cluster run of the full system or of a
+  plane calibration (M51's referee). Split charts not tried on the cluster.
+- K66 [AX][real] (AX)(i) over R: det S takes both signs on real invariant stage-9 jets (certified): no sign statement
+  gives (i); (R_A) over R open with no route.
+
+## Methods and tools (`methods.md`)
+
+- K18 [GB][cluster] Structure first: unreduced multi-parameter runs stayed undecided at 128-380 GB for 11-48 h;
+  after a structural reduction the cluster decided (CORE10, C10SYM; M52's plane unrefereed). Brief formulation first.
+- K19 [GB] Formulation rules for exact parametric runs: fraction-free linear elimination with constant pivots, no dense
+  cores, append proven targets, one-parameter lines first (measured, M27-M36).
+- K20 [GB][census] Slices, samples and counts miss components over images of codim >= 1 (Y'); a `[1]` decides only
+  its slice (proved by example).
+- K21 [num][real] Real points: Gauss-Newton on the unreduced coefficient system, Krawczyk for single points, never a
+  branch (M36, 706 unknowns).
+- K22 [cert] Exact rank at a rational point: a minor mod p below, a solution family above; mod p ignores positivity.
+- K23 [cert] Whole-system Singular lifts over Q time out: reduce first, then certify (subsets, SLPs, resultants,
+  restricted supports, minors; rounds 3-8).
+- K24 [num] Calibrate numerics: planted solutions, coverage, per-plant hit rates (5 of 20 never hit in M38), the
+  Jacobian spectrum at a "floor" (M7's S4 floor was not one).
+- K25 [num][Q5] Searches at the first overdetermined stage drift to degenerate loci; about 370k runs found no zero and
+  exclude no isolated zero: another such search is unlikely to decide.
+- K26 [num] A truncated jet looks non-symmetric until about the 10-jet at generic symmetric seeds (pitfalls above).
+- K27 [Q5] Level-L conditions on Z_(L-1) are Taylor coefficients of one function, linear in the strain (vacuum M18,
+  MHS M19; proved).
+- K28 [AX] Re-centring along the axis: a stage-9 test for (i) and the nr2-half of (ii-a) (M40 Thm 2), seconds per
+  slice; fails at exceptional parameters: a filter, not an all-parameter route.
+- K29 [engine] Cross-check exporters by F_p spans per stage at random parameters, not by an expected linear ideal at
+  a point (referee findings, M31, M34).
+- K30 [num] The surface-free test T is a necessary filter for fields without flux label; never minimise it (L1, L4).
+- K31 [tool] Workstation pitfalls: Singular under ulimit and its syntax traps, JAX / numpy caps, `pkill -f`, `import *`.
+- K38 [engine] Cheap second engine: Cartesian PDE residuals of a normal-form engine's fields (M35; M50's e50).
+- K39 [msolve] Whitelist-lint every msolve input (pitfalls above; msolve 0.11.0).
+- K40 [msolve][engine] A shared library is a common mode: keep one leg off `qslib`, and lint that leg too.
+- K42 [AX][GB] (AX)(i) eliminates with constant x monomial pivots through stage 10 (CORE10, M50): the symbolic core
+  (113 s) and lines are cheap and exact; specialise the core for families.
+- K43 [AX][GB] Charts on the non-zero normal coordinate remove the symmetric component without saturation ((ii-a)'s
+  second target in 155 s; the first chart did not decide planes).
+- K44 [msolve] msolve 0.11 `-S` does not saturate (pitfalls above).
+- K45 [AX] A solution "point" of a reduced jet model can be an affine family (pitfalls above).
+- K46 [num][real] Real invariant stage-9 jets: exact Q-models at multiprecision points, Krawczyk at 2000 bits (M56).
+- K47 [num] A large root is not an escaping root: follow one root across >= 3 eps (M42, M43, M46).
+- K49 [num] Periodic linear problems: monodromy of the index-reduced ODE; find the codimension of kernels (M45).
+- K53 [AX][cert] Escape to a boundary point uniformly in p by one embedded length L(p) >= L(p0); no weights; cleared
+  infinity over p0 for (AX)(i), relative to qexp and CORE10.
+- K54 [census] F_p census of every point at 15-25 primes with a positive control locates exceptional parameters;
+  evidence only, blind to rarely-fixed Galois orbits.
+- K55 [AX] M31's (AX) exports are odd-even symmetric in (h0, g0, s0) (exact): +- pairs, even line eliminants.
+- K56 [cert] Generic lower bound of a local length: a rational dual basis verified as identities (M49).
+- K58 [GB] Monomial pivots: eliminate in Singular over `ring (0,h0,g0,s0)`, log every cleardenom content as a guard.
+- K59 [AX][GB] Promote a guarded coordinate to a parameter, eliminate top-down, specialise the core ((AX0)(i): 17
+  equations in 3 unknowns where M34's form timed out).
+- K60 [msolve] Dense cores: `-m 300`; judge by CPU time; second prime in (2^15, 2^16) for `-l 44`.
+- K61 [AX][pressure] (AX_p) in h^, c0: whole (c0, p0)-planes with numeric pivots in 30 s; the h^ direction is the wall.
+- K62 [GB][cluster] Exports by interpolation of numeric runs: measure the degree, check off the grid ((AX_p); CLAIM).
+- K64 [GB] Positive control for a `[1]` on a line: stage L-1, or it plus ONE polynomial outside I_(L-1); may not exist.
+- K65 [cert] One parameter over Q: fixed-support certificates, several column orders, chains, per-entry
+  reconstruction (to 981 x 981 locally; larger on the cluster).
+- K67 [cert] Two parameters over Q: three bivariate certificates + exact local intersection bounds + one resultant
+  gcd mod p (3.5-6 core-h per plane); three parameters: no method yet.
+- K70 [msolve][GB] Weighted F4 by Kummer substitution (sound): (AX)(i) lines in seconds where DRL died; planes not.
+
+## Process (`process.md`)
+
+- K32 [review] Audits found no wrong refereed proof; errors were scope, readings of computations, solver inputs (R1-8).
+- K33 [review] Reductions dropped cases (M26, M32, M34, M37): require a case table, implication directions, and tests
+  on the known real jets.
+- K34 [brief] Global questions briefed as searches ended undecided: a target lane needs a deliverable, a stop
+  criterion and its allowed global hypotheses (exploration lanes: the hypotheses only).
+- K35 [brief] Restartable `NOTES.md` let stopped lanes finish (X29, X30, M55); re-check copied claims after a restart.
+- K36 [brief] Texts for outside readers: a fresh test reader per draft plus a fact check (one instance).
+- K37 [cluster] Lane-written job wrappers: test on a tiny input, read every target's output (pitfalls above).
+- K57 [engine][review] A rerun is not a second engine: independent exporter, raw-ideal agreement, independent
+  elimination; compare cores at the ideal level (pitfalls above).
+- K68 [brief] Round 8: all 18 prior-art checks changed their brief, 5 briefs repeated earlier attempts: let a check
+  measure the first test; read `attempts.md` before drafting.
+- K69 [git] Evidence that git ignores is not in the record (pitfalls above).
+
+## Archived and merged numbers
+
+- K41 (generic validity of (AX)(i) by weights / BKK / syzygies, blocked at O*): `archive.md`; superseded by K53, K56.
+- K51 (certificates through minors) merged into K23 (f). K52 (M7's S4 "floor" not converged) merged into K24.

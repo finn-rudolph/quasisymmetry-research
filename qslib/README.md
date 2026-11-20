@@ -1,4 +1,4 @@
-Last updated 2026-11-18 16:13 by M39 (Claude Fable 5.2)
+Last updated 2026-11-20 11:54 by the orchestrator (Claude Opus 5.5)
 
 # qslib: the shared library of the quasisymmetry project
 
@@ -145,7 +145,7 @@ by `tests/test_engines.py`:
 | (AX)(i), stage 10 at (1, 6, 1): unit ideal (28 raw conditions) | `axis` (29 s, 130 MB) | `swarm/M31/qexp.py` |
 | (AX_p)(ii-b), pressure, stage 9: s1, nr3, ni3 in the radical at (1, 6, 1/2, -1/3); none on 16 hh + g0 = 0 at (1, -16, 0, 0) | `axis` (14 s each) | - |
 | (AX)(ii-b), vacuum, g0 = 6, h0 symbolic, stage 9: targets in the radical off h0 (16 h0 + g0) = 0; the guards are found by the elimination | `axis` with parameter pivots (15 s) | the numeric slices h0 = 1, 5/3 at stage 8: same reduced basis after specialisation |
-| the conditions are the Cartesian residuals of the one-system, level 8 (KNOWLEDGE K38) | `pline`, `pcross` | the referee's `swarm/M35/review_checks/cart8.py`, run unchanged against the copies (4 s); a deliberately wrong constant in the copy makes it print FAILED |
+| the conditions are the Cartesian residuals of the one-system, level 8 (knowledge K38) | `pline`, `pcross` | the referee's `swarm/M35/review_checks/cart8.py`, run unchanged against the copies (4 s); a deliberately wrong constant in the copy makes it print FAILED |
 | M36's certified real stage-9 jet: exact residual 1.6e-59 over the 765 equations | `jetsys` | - |
 | X3's and X12's certified centres solve stage 9; q10 maxima 2244.73059 and 3.3557e-6 | `jetsys` | `swarm/M16/vj.py` imported from its lane |
 

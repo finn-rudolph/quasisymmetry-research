@@ -1,0 +1,237 @@
+Last updated 2026-11-20 11:48 by the orchestrator (Claude Opus 5.5)
+
+# Knowledge base: ledger of attempts per open statement
+
+What was tried for each open statement: formulation or approach, where it stopped (wall, measurement), its scope, and
+where to read more. Grades of what is proved live in `rounds/<current>/STATUS.md` (its sections are named here in
+backquotes), lessons in the topic files (K<n>), ideas not yet tried in the round's `IDEAS.md`. Read the statement's
+section before writing or checking a brief.
+Job names (AXP2, CEN3, IIA10, ...) are cluster requests; their rows are in `rounds/R1-R7/JOBS.md`, `rounds/R8/JOBS.md`,
+`rounds/R9/JOBS.md` (job state lives only there). "mod p" = two primes unless said; "unrefereed" = job-log reading only.
+Referee reports of rounds 3-7: `swarm/ORCH/referee_round3.md` ("referee_round3").
+
+Format: `- <who> (<round>): <approach>. Stopped: <wall or outcome>. Scope: <what it covers>. <pointer>`.
+Append a line per new attempt; rewrite a line when its outcome changes.
+
+## (AX)(i) for all (h0, g0, s0), stage 10: the bottleneck of Theorem 1
+
+Statement: no invariant stage-10 jet with s0 != 0 (STATUS `(AX)(i)`, Q2). Proved: one point p0 = (1, -2, 3/2) over
+Q (M43) and generic validity (outside a non-explicit proper closed Z; M42-M50). Open: all parameters, the guard locus
+h0 = 0, anything over Q beyond p0.
+
+- M25, M27 (rounds 4-5): (i) on 34 slices (30 + 4; CLAIM mod p). referee_round3 M27.
+- M25 AX, M27 AXP1, AXm2h (submitted rounds 4-5, ran in round 7): unsplit symbolic Gröbner runs (M25's line variables;
+  M27's fraction-free form; AXm2h on s0 = -2 h0). Stopped: no answer in 22-24 h at up to 380 GB (M25 AX at F4 degree
+  21, matrices 1.07e6 x 3.66e6, about 2 h per step). Each at one prime (M25 AX 65521, AXP1 32009; AXm2h both); the
+  48 h reruns were cancelled 18 Nov at the user's decision. Scope: whole statement (AXm2h: the line s0 = -2h0, not a
+  guard of CORE10). K18; R8 JOBS (OUT 18 Nov; NOTE 18 Nov 21:05).
+- M31 (round 7): rational slices; stage-9 cover; homotopy continuation; properness and mixed volume. Stopped: stage 10
+  `[1]` at 150 random slices, stage 9 finite of degree 536 with drops on four planes (both CLAIM); HC found 396 of
+  535 points; weighted forms degenerate, mixed volume 628 > 536. Scope: slices. `swarm/M31/result.md`;
+  referee_round3 M31.
+- M32 (round 7): mechanism (TR_9) (transversal rigidity at invariant stage-9 jets => (i)). Stopped: implication
+  ACCEPTED; (TR_9) on 10 slices CLAIM. Scope: slices. referee_round3 M32; continued by M40.
+- M40 (round 8): re-centring, (R) => (i) and the nr2-half of (ii-a) (K28). Stopped: (R) holds on 20 slices, (R_A)
+  fails at (1, 3, 39) mod 53 (one small prime) where stage 10 holds: not an all-parameter route; an E_T point at a
+  second prime still owed (R8 RESULTS Sec. 6). `swarm/M40/REVIEW.md`.
+- M41 (round 8): F_p census of F_p^3 at the 11 primes 31-73 with positive controls (K54). Stopped: no hit (CLAIM);
+  evidence only; on h0 = 0 stage 9 fails on what looks like a curve. `swarm/M41/REVIEW.md`.
+- M42 (round 8): generic validity by properness at a slice; weights {1..5}^5, toric (BKK), syzygy rounds. Stopped:
+  B-faces vanish on two 2-dim cones for every p; one orbit O* at infinity left; "escape to O*" was a static root
+  (K47). Superseded by M46. `archive.md` K41; `swarm/M42/REVIEW.md`.
+- M43, M46, M49, M50 (round 8): exact slice at p0 (Prop. 1), reduction to stage 9 (Lemma 2), everything at infinity
+  over p0 except O* cleared without weights (M46 Lemma E, Theorem 1), O* by a local length and a rational dual-basis
+  certificate (M49 OCERT), second engine for the pivot structure (M50). Outcome: generic validity PROVED
+  (computer-assisted, relative to qexp and CORE10; identity of CORE10 and M50's core CLAIM). Does not give Z. K53, K56,
+  K57, K58; `swarm/M46/`, `swarm/M49/`, `swarm/M50/REVIEW.md`.
+- M51 (round 8): direct F4 on CORE10, charts Q = 0 / Q != 0, equation subsets, partial eliminations, sign charts; the
+  referee's Newton-polytope rescaling. Stopped: gate failed: plane h0 = 3 at an F4 degree-14 wall in 3 GB; the line
+  (1, -2, t) decided at two primes (CLAIM); exact identities core[14] = (2h0 - g0) core[2] etc. K63; `swarm/M51/`.
+- M56 (round 8): real-jet sign route (det S on real invariant stage-9 jets). Stopped: det S takes both signs
+  (certified zeros on (h, g) = (1, 6)): dead for any sign statement; (R_A) over R open, E_T(R) not searched; rank
+  C = 26 at its zeros computed, not certified. K66.
+- M60 (round 8): stage 11; weighted F4 by Kummer substitution (K70); eight stage-11 plane formulations; stage 12.
+  Stopped: lines `[1]` in 5-71 s (four lines, two primes, three cores; CLAIM); no plane in 3 GB (weighted degree
+  17-19); stage-12 plane export > 3 GB; its structural reduction (R1)-(R3) of the Q != 0 part not reached. The
+  in-plane generic line closes at the same weighted degree in 9 s: the plane's cost is the second parameter, not the
+  order. K63, K70; `swarm/M60/REVIEW.md`.
+- X37 (round 8): formulation benchmarks for (ii-a) and (i). Stopped: the symbolic (i) plane unresolved locally.
+  `swarm/X37/result.md`.
+- Guard locus h0 = 0: AXh0 (M27, ran in round 7, stage 10, 65521): no answer in 22 h at 70 GB; M31 H9 (stage 9 on
+  h0 = 0, 65521 only): H9i timeout at 5 h 33 min, 68 GB, the (ii-a) parts OOM-killed at 128 GB; M51's h0 = 0 core (41
+  equations in 12 unknowns): degree-12 wall at 3 GB; census only (M41). s0 = -2h0, g0 = 8h0, 16h0 + g0 = 0 are not
+  guards of CORE10 and need no run once it is decided (STATUS `(AX)(i)`).
+- Not tried: CORE10's split charts or the weighted order on the cluster; a K65 certificate on a weighted line (measure
+  its size); OCERT's verifier on e50's core (removes the CLAIM link). Leads: `rounds/R9/IDEAS.md` I1 (differentiate
+  along the symmetry line), I2 (stage-10 polynomials in the stage-9 algebra; partly explored), I3 (tangent cone along
+  the symmetric family), I4 (generic fibre plus special lines), I5 (stage-9 criterion with a small failure set), I6
+  (M60's (R1)-(R3)); ledger U1, U3, U4, U5.
+
+## (AX)(ii-a) first target (no stage-10 jet with nr2 != 0), mod p and over Q
+
+Statement: STATUS `(AX)(ii-a)`, "First target". The second target (nr2 = 0 => ni2 = 0) is exact over Q (M57).
+Pieces: the plane h0 g0 (8h0 + g0) != 0, the lines h0 = 0 and 8h0 + g0 = 0 (each with g0 != 0).
+
+- M31 (round 7): 79 rational slices at stage 10 (mod 65521 and characteristic 0; CLAIM); 21 further points (M27).
+- M27 AXP2 (round 5, ran in round 7): unsplit, (h0, g0) symbolic, stage 10. Stopped: OOM at 96G (100 GB RSS, 65521),
+  then no answer in 24 h at 380 GB (65521; at 32009 every target hit the 7 h 47 min per-target timeout); the 48 h
+  rerun was cancelled 18 Nov at the user's decision. AXP2h (h0 = 0): OOM at 64G at both primes, then no answer (7 h
+  47 min per target, 380 GB); reruns cancelled. AXP2b (8h0 + g0 = 0): `[1]` at 65521 and 32009 (M27's engine, guard h0
+  only; unrefereed; outputs not in git); input regenerated at 65521 by the RESULTS referee; regeneration at 32009 and
+  an independent leg owed. R1-R7 JOBS; R8 JOBS; `rounds/R8/RESULTS_REVIEW.md` "Unrefereed inputs".
+- M40 (round 8): (R) => (i) and the nr2-half of (ii-a) (M40 Theorem 2, implication ACCEPTED); (R) on 20 slices
+  (CLAIM); not an all-parameter route (K28). Its chart B (q = 0, r != 0: jets with nr2 = 0, ni2 != 0, the second
+  target) is non-empty at stage 9 on a curve E_q (degree 336 on g0 = 6) and empty at stage 10 on the 8 lines tested
+  (two primes, CLAIM; M40 REVIEW verdict 6, Errors 1-2).
+- M41 (round 8): census of F_p^2 at 25 primes and of four lines at 32 primes (nr2, ni2 in the radical everywhere;
+  CLAIM). CEN3 on h0 = 0 over the closure (chart u = g0^2): stage-9 eliminant of degree 1316, stage 10 with it appended
+  `[1]` at 65521 and 32003, two engines sharing the eliminant (unrefereed; root check at a census prime still owed).
+  On h0 = 0 stage 9 fails at finitely many g0 (CEN4: hits at 8 of 15 primes 211-283, +- pairs), all unit at stage 10
+  (K7). K54, K55; `swarm/M41/REVIEW.md`.
+- X37 (round 8): chart split on the non-zero normal coordinate (K43). The first chart (r2 != 0) did not decide g0 = 6
+  locally at stage 10 or 11; it decided 8h0 + g0 = 0 at stage 11 in 125 s (CLAIM, two primes) and the point (0, 6)
+  in 0.57 s; AX11R (plane, stage 11, 65521 only): no answer in 23 h at 130 GB (F4 degree 18, then falling back). The
+  referee's probe of the first chart on h0 = 0 at stage 10: no answer in 480 s locally (F4 degree 13).
+  `swarm/X37/REVIEW.md`.
+- M52 (round 8, stopped, waiting for the cluster): split symbolic core (s0 = 0, top-down elimination, pivot factors
+  h0, g0, 8h0 + g0; charts on L': B = {L' = 0}, AN = {L' != 0}). Outcome so far: chart B `[1]` on the whole plane at
+  65521 and 65519 (5-8 h, 84 GB); chart AN `[1]` on the line h0 = 1 at both primes; chart AN not decidable on any
+  line in 3 GB locally; plane chart AN pending (request M52/IIA10). No weighted homogeneity (exponent rank 9 of 10).
+  Row subsets chosen at points: by M52's dimension count a trap on lines; lean subsets made F4's basis explode on
+  h0 = 1 while the full chart stayed small, so the full charts went to the cluster. Unrefereed.
+  `swarm/M52/result.md`, `NOTES.md`.
+- Over Q: nothing yet. Plan (R8 RESULTS Sec. 6): K67 on M52's charts B and AN (measure D first); K65 on h0 = 0 and
+  8h0 + g0 = 0. The second primes differ by piece (plane 65519, h0 = 0 32003, 8h0 + g0 = 0 32009). Follow-up:
+  R9 `LANES.md` A1, A4.
+
+## (AX0)(i), simple zero of W at the crossing, stage 10, all (h, s, g_1)
+
+Statement: STATUS `(AX0)(i)`; Theorem A0 needs it. (AX0) as M34 stated it at stage 9 is false (M48).
+
+- M34 (round 7): slice at stage 9; AX0P1 (stage 9, (h, s) symbolic): no answer at 20000 s, 26-28 GB; AX0P1s10 (stage
+  10, g_1 free with a Rabinowitsch guard): no answer at 11 h, 38 GB, both primes. R1-R7 JOBS.
+- M48 (round 8): g_1 promoted to a parameter, top-down elimination with monomial pivots (K59): 17 equations in 3
+  unknowns. Outcome: lines s = 1, s = 2, h = 1 and the guard locus h = 0 at 65521 and 65519; census at p = 101-113
+  (27,924 points, no hit); C10SYM chart Q = 0 `[1]` for all (h, s, g_1) with h s g_1 != 0 (h = 0 separately) at both
+  primes (46 min, 15 GB; the 65519 run unrefereed); chart Q != 0 (AN) pending (request M48/C10SYM). All CLAIM (M48
+  REVIEW verdicts 4-9). Stage 9 fails on a curve in (h, s) (K7).
+  `swarm/M48/REVIEW.md`.
+- Over Q: three parameters; K65 / K67 do not reach it (same difficulty as (AX)(i)).
+
+## (AX_p), pressure, stage 10-11, parameters (h^, g0, c0, p0) and s0
+
+Statement: STATUS `(AX_p)`; Theorem A_p needs it; it contains vacuum (AX), so (i) waits for (AX)(i).
+
+- X32, X36 (round 4): invariant MHS model on the line; (B_p) false below stage 9 and vacuum-form (R*_p) false at stage
+  14 (exact): with pressure the conclusion is axisymmetry (K10).
+- M35 (round 7): Lemma F_p; slices and lines. Stopped: (i), (ii-a) need stage 11 (two isolated points for (i), three
+  slices for (ii-a)); (ii-b) stage 10 on four lines, stage 9 fails at 16 p0; AXPiibS (four parameters, stage 9)
+  cancelled (cannot be `[1]`); the slice h^ = 0 of (ii-a) at stage 11: no answer in 6 h at both primes. K6, K7.
+- M47 (round 8): coordinates h^, c0 (K61): (ii-b) and chart B of (ii-a) on whole (c0, p0)-planes at seven (h^, g0);
+  interpolated four-parameter export (K62, G4: CHECK OK): (ii-b) s1 = 0 for all four parameters off g0 (16h^ + g0)
+  at two primes; chart nr3 of (ii-b) and chart B of (ii-a): no answer at 7200 s (F4 degree 16 / 20, 31-57 GB); PB:
+  chart B on an h^-line `[1]` (179 s, 11.6 GB), on the (h^, g0)-plane no answer (71 GB, 10000 s, degree 16); G4G guard
+  loci partly `[1]`; I11s, I11c ((i) at stage 11 on an s0-line and a c0-line): no answer at 20000 s (36-103 GB).
+  G4, G4G, I11 are job-log readings (they answered after M47's REVIEW, which has no addendum); PB is graded in the
+  REVIEW (verdict 8: chart B on the h^-line, CLAIM, one prime). `swarm/M47/`; `rounds/R8/cluster_out/M47_*`.
+- Not covered at all: W = 0 crossings and C(p_axis) = 0 with pressure. Over Q: nothing.
+
+## (AXG_10) / (A*_10): axis points without stellarator symmetry, stage 10
+
+Statement: STATUS `(AXG_10)`, `Theorem G*`; (A*_10)'s invariant part is (AX)(i).
+
+- M32 (round 7): Theorem G from (AXG'_L); slices G9c-e `[1]` at stage 9 (fixed rational second jets). Missed Y' (K20).
+- M36 (round 7): (AXG'_9) FALSE (certified real stage-9 jets with strain, a real 3-fold Y'); none of 186 sampled real
+  points of Y' extends to stage 10 (float). K5, K21.
+- M37 (round 7): Theorem G* from (A*_L); Lemma H, Prop. T / F; Y' fails the tangency test at 44 real jets (float);
+  (A*_9) false. referee_round3 M37.
+- TS10e (both primes), TS9e (round 7, 2-parameter slices meeting Y', plain msolve): no answer in 22 h at 149-261 GB;
+  TS10h, BS10 cancelled 19 Nov. R8 JOBS.
+- Not tried: M60's weighted F4 (K70) on these slices, locally first.
+
+## Q5: the general case far from symmetry (a real stage-10 jet with strain at a point of U)
+
+Statement: STATUS Q5 (vacuum class (b) on U; MHS: stage 11). K4 lists the routes; none decided.
+
+- Exact routes (rounds 3-5): M18 (stage 10 on the rank-two stratum; Delta(u.grad F) lemma), X13 (exact elimination:
+  computational impasse; one input set misread, K39), M21 (strain form, finite type; core at levels 3-5 undecided),
+  M20 (frames, Cartan-Kähler: normal forms, no decision), X16 (non-isometric groups, K16), M28 (curves, EDS, strata,
+  torus identities: Theorems Q, K2; Newton form untested as a jet engine), M4 / P2 (integral identities, K15).
+- Near symmetry: X15, X17-X20, X22-X26 (rigidity, K1); the tail branch (X15) shows non-symmetry must be read from the
+  low part of the jet (K2).
+- Numerical searches: M15, M16, X3, X5, X11, X12, M19: undecided, drift to the degenerate loci (K25). M38 + MS10a,
+  MS10u, MS10w (round 7-8: about 370k walled multistart runs): no zero; Good-Turing coverage about 40 % of the basin
+  mass for MS10a (f1/n 0.60), about 47 % for MS10u (0.53; another landscape, no plant reached), about 24 % for MS10w
+  (0.76); 5 of 20 isolated plants never hit, so isolated zeros are not excluded (K24).
+- MHS far from symmetry: X24 (strain form, finite type on an open patch, 29-parameter stage-10 core saved,
+  undecided); X33 (exact rank stratification; two slices `[1]` mod 2 primes; the off-L stage-10 lift OOM at 256 GB on
+  the cluster at F4 degree 9, Q lifts of the slices timed out). R1-R7 JOBS (X33, X34 rows).
+- One torus: M45, linearised one-torus test at Solov'ev tori: not a route (K48).
+
+## Degenerate-axis cases (Q3) and the finite statements of Theorem B
+
+Statement: STATUS Q3, `(AX0_M)`, `(AX0_2)`, `(P_G), (U), (S), (S0), (R*)`.
+
+- Theorem B's (P_G), (U), (S), (S0), (R*) (rounds 4-5: M22, M24, M25, M26, M27, X27, X29): slices and one-parameter
+  results; M25 G1, G2, Z1, ZE, U3 and M26 S0 jobs mostly OOM or no answer. Superseded where W has a zero of order
+  <= 5 on the line by Lemma F0^(M) (M34) and (AX0_M).
+- (AX0_M), M = 3..5: slices only (M34); M58 (round 8) not launched, its prior-art check judged the value low.
+- (AX0_2) at h = 0 (outside Theorem A0^(2)); a second symbolic engine for (AX0_2) (agreement only on slices mod p).
+- Not covered: W-zeros of order >= 6, h(x0) = 0 with M >= 2, g == 0 on the line, W = 0 on the line near x0. A
+  statement for all M is impossible (helicoid fields, M34). K6.
+
+## Q6: exceptional symmetric data
+
+- X17 (Exc non-empty; translation exceptions rigid; rotational exception open), X19 (k^2 = 1/11 rigid; k^2 = 1 open in
+  two directions), X22 (k^2 = 1 log / P2 closed; Gaussian pressure seed rigid; hyperboloidal pressure seed open), X20
+  (pressure exceptions exist; second-order obstruction), X23 (separable and multipole axisymmetric vacuum profiles
+  non-exceptional), X25 (Solov'ev family rigid), X26 (exceptions inside E113 = 0). Open: equilibria with nested tori
+  inside E113 = 0, isodynamic seeds, X22's hyperboloidal seed. K1; referee_round3 X17-X26.
+
+## Q7, Q8: finite trigonometric degree >= 3; closed non-planar axes at third order (vacuum)
+
+- Q7: M28 Theorems Q, K2 (orbits on parallel planes or spheres; trigonometric degree <= 2 => axisymmetric). Degree
+  >= 3 not attempted since.
+- Q8, near-axis: L1, M5, M13 (QA / QH floors scale with the radius: Garren-Boozer, K11); M3, M10 (nearly circular
+  axes, fourth order); X8 (vacuum tower about a 3D closed axis: third-order solutions, fourth-order floor); X28 (axis
+  hierarchy; eta = -1 exclusions); X30, X35 (mode-2 theorems over Q, all eta; toric reduction); M23 (vacuum third order
+  = a flow on 7 numbers; closed axes pass third order with pressure; fourth iff F4 = D4 = 0; fifth fails numerically);
+  X31 (M23's axes certified; both explicit families fail fifth order). Open: vacuum third order on closed axes
+  (periodic orbits of M23's flow); a structural argument at order >= 4.
+
+## Q9: cases outside every theorem
+
+- Degenerate axis with u.B = 0; class (c) away from certified seeds (M12 Theorem C, X2); non-analytic fields (C8);
+  shells without axis; zero-field axis (C1); flat or rank-zero cores. Gaps of the closed degenerate branches: K17.
+  Zero parallel current (J.B = 0) not pursued (the user, 13 Nov).
+
+## (W) on closed-line surfaces (side question; not the Boozer form)
+
+- L2 (branch found in (W)), M7 (order-by-order solver; planar S4 "floor" not converged, K24), X1, X14 (finite
+  closed-line zeros certified, no periodic axis), M44 (exact (W)-only example not found; the straight-axis corner with
+  B_phi = 0 obstructed at r^5, K50). Open: g'g'' != 0 throughout, constant B0, B_phi != 0 bases, leading terms A0 = 0
+  or m >= 2, the branch at finite c_a. K12.
+
+## Constructions: an exact non-symmetric QS equilibrium
+
+- Round 1 (C1-C8): zero-field axis, J.B = 0, |B| constant on closed lines, u first, ansatz brute force, flat metric,
+  vacuum / force-free, non-analytic and glued: only symmetric, isodynamic or open-line solutions (K13, K17). Published
+  families (Landreman, Issan et al., López, Sengupta, GLT) fail in (B) and in (W) (K13). Optimised fields stall at the
+  near-axis floor (L1, M5, M13; K11). M44 (round 8): no (W)-only example (K50).
+
+## Trust base of the exact (AX) and (AX0) results
+
+- Inputs accepted only in outline: M25's line system (Lemma 1, Props. 2, 4, 5); qexp's Fact E. Second exporters agree
+  only at sample points mod p: M50's e50 with qexp (and CORE10 with e50's core); M35's adapted-variable engine with
+  X29's exporter + M34's driver. Done: K38 Cartesian residuals (M35), M50's second engine (K57), M54's
+  `engine2_slice.py`. Open: an exact identity of CORE10 with e50's core (OCERT's verifier on it); a full read of M25.
+  `rounds/R8/RESULTS.md` Sec. 3.
+
+## Closed finite statements: how they were closed (templates for the open ones)
+
+- (AX)(ii-b), all g0 != 0: M31 Theorem 1 (SLP certificates, two checkers) + M54 on 16h0 + g0 = 0 (K65 line
+  certificates after a reduction certificate). K23, K65.
+- (AX)(ii-a) second target, all g0 != 0: X37's chart B (K43) + M57 (three bivariate certificates + Lemma C, K67).
+- (AX0)(ii), all h: M55 (chain of four line certificates, link 1 on the cluster; K65).
+- (AX0_2), all h != 0: M53 ((ii), chain of six line certificates) + M59 ((i), three bivariate certificates, C7
+  stripped, Lemma C; K67).

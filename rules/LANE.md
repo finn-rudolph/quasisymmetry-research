@@ -1,4 +1,4 @@
-Last updated 2026-11-20 11:12 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 11:54 by the orchestrator (Claude Opus 5.5)
 
 # Rules for lanes
 
@@ -7,7 +7,8 @@ Also binding: `rules/COMMON.md`. You are lane `<ID>`; your brief is `swarm/<ID>/
 ## Start
 
 Read `rules/COMMON.md`, this file, your `MISSION.md` (and `PRIOR_ART.md` if present), `PROBLEM_STATEMENT.md`,
-`rounds/<current>/STATUS.md`, `KNOWLEDGE.md`, and the last 60 lines of the current bulletin (`swarm/sw read <ID>`).
+`rounds/<current>/STATUS.md`, `knowledge/INDEX.md` (and the entries your brief lists as required reading), the
+round's `IDEAS.md`, and the last 60 lines of the current bulletin (`swarm/sw read <ID>`).
 If `swarm/<ID>/NOTES.md` exists, continue from it; do not redo it.
 
 ## Protocol
@@ -29,7 +30,7 @@ If `swarm/<ID>/NOTES.md` exists, continue from it; do not redo it.
    arrays or long expressions.
 6. **Pivot.** When an approach fails, post `DEAD` with the reason and its exact scope (what was shown to fail, under
    which conditions; what might still work), then move to the most promising untried variant. Do not repeat another
-   lane's work without a new angle; check `KNOWLEDGE.md` first.
+   lane's work without a new angle; check `knowledge/attempts.md` and `knowledge/INDEX.md` first.
 7. **End.** Stop when (a) you have a verified `FOUND` or a complete proof, (b) your context is nearly used up, or
    (c) every variant is dead. Before stopping write `swarm/<ID>/result.md` (results with evidence levels and files,
    what failed and why, open ends, pending cluster requests), sync, and return a final message of at most 12 lines.
@@ -61,7 +62,7 @@ a timeout or an empty output; `python -m qslib.msolve lint <files>` checks any i
 0.11 misreads at least 15 input forms SILENTLY (exit code 0, plausible answer, often a wrong `[1]`): fractions in
 characteristic p, coefficients not first in their monomial, parentheses, `**`, undeclared variables, `+-`, large
 coefficients and others; the table is in `qslib/README.md`, "msolve format pitfalls". Files that broke these rules
-exist in the repository (`KNOWLEDGE.md` K39): lint a stored input before you rely on its answer.
+exist in the repository (knowledge K39): lint a stored input before you rely on its answer.
 Reading the answer:
 - `[1]` (reduced basis `-g 2`) means the ideal is the unit ideal mod p: a CLAIM; two primes are the minimum. Guards
   (polynomials assumed non-zero) enter as `guard * t - 1`; targets as `target * t - 1` (Rabinowitsch).
@@ -76,6 +77,6 @@ Reading the answer:
   memory. Under a virtual-memory limit (`ulimit -v`, which `swarm/sw run` sets as a hard limit) msolve WITHOUT
   `OMP_NUM_THREADS` set segfaults or spins for ever; `run_msolve` and `swarm/sw run` set it, a plain shell does not.
 - msolve 0.11 `-S` (F4SAT) does NOT saturate: it returns the basis of the first k-1 polynomials, exit 0; it refuses
-  p < 2^30 and segfaulted on large inputs. Saturate with an explicit inverse (Rabinowitsch) instead (KNOWLEDGE K44).
+  p < 2^30 and segfaulted on large inputs. Saturate with an explicit inverse (Rabinowitsch) instead (knowledge K44).
 - Locally, two symbolic parameters at stage 10 usually exceed 3 GB within minutes: prepare a cluster request instead
   of retrying.

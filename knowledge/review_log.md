@@ -1,0 +1,189 @@
+Last updated 2026-11-20 11:48 by the orchestrator (Claude Opus 5.5)
+
+# Knowledge reviews
+
+One section per review (`rules/ORCH.md`, "A round's life" 2): entry -> kept / rewritten / merged / archived / moved to
+attempts, with the reason; then what was checked against sources and found wrong.
+
+## Round 8 close (20 Nov): migration of `KNOWLEDGE.md` (70 entries, K1-K70) into `knowledge/`
+
+Done by one Opus agent on the orchestrator's behalf (decision a-c of `IDEAS.md` Sec. 2). Old file: `KNOWLEDGE.md` at
+commit 1bb08c2 (left in place; the orchestrator repoints the rules). Sources read: `rules/ORCH.md`, `IDEAS.md` Sec. 2,
+`rounds/R9/STATUS.md`, `rounds/R8/RESULTS.md` (Sec. 3, 5, 6), `RESULTS_REVIEW.md`, `rounds/R8/LANES.md`, R8 and R1-R7
+`JOBS.md`, `rounds/R1-R7/HISTORY.md`, `rounds/R9/IDEAS.md`, and for the checks below the REVIEWs of M35, M41, M45,
+M49, M50, M51, X37, M48, the prior-art checks of M39-M60 and X37, referee_round3 (X15, X18, X25, X26, M31, M32),
+`swarm/M31/result.md`, `swarm/M52/result.md`, `qslib/README.md`.
+
+Counts (after the fresh check below): kept 39, rewritten 28 (8 of them merged updates or other entries), merged 2,
+archived 1, moved to attempts 0
+(attempt content was copied into `attempts.md`; no entry was only an attempt record). The two "Update" bullets
+misfiled at the top of section C (M54 referee, M59 referee) went into K65 and K67 (and K31). Every entry now carries
+"added <date> by <agent>" and, if rewritten, "rewritten 2026-11-20 by the round-8 knowledge review".
+
+| Entry | File | Action | Reason |
+|---|---|---|---|
+| K1 | M | rewritten | evidence "proved (refereed)" overstated; grades now as referee_round3 (see below) |
+| K2 | M | kept | |
+| K3 | M | kept | |
+| K4 | M | rewritten | scope: the one-torus test was tried (K48); only the Newton form is untested |
+| K5 | M | rewritten | scope sharpened: 3 <= L <= 9, why (A*_9) fails (RESULTS_REVIEW item 10) |
+| K6 | M | rewritten | the "price is one stage" sentence was imprecise (see below) |
+| K7 | M | rewritten | Update bullets merged; "isolated" superseded; X37 case reclassified; scope fixed (check) |
+| K8 | M | kept | |
+| K9 | M | rewritten | "55 real of 536" corrected (see below) |
+| K10 | M | kept | |
+| K11 | M | kept | |
+| K12 | M | rewritten | five lanes (M44 added); pointer K52 -> K24 |
+| K13 | M | rewritten | scope now says (W) was tested too (the defect behind M44's first brief); dead pointer fixed |
+| K14 | M | kept | |
+| K15 | M | kept | |
+| K16 | M | kept | |
+| K17 | M | kept | |
+| K18 | T | rewritten | scope: after a structural reduction the cluster did decide (CORE10, C10SYM, M52 chart B) |
+| K19 | T | kept | |
+| K20 | T | kept | M52's row-subset lesson removed after the check (pending M52 referee, below) |
+| K21 | T | kept | |
+| K22 | T | kept | |
+| K23 | T | rewritten | K51 merged as (f), with its checker pitfall; (d) points to K65 |
+| K24 | T | rewritten | K52 merged (a floor needs the Jacobian spectrum); plant count updated (see below) |
+| K25 | T | rewritten | scope: MS10a/u/w run counts (about 370k) added |
+| K26 | T | kept | |
+| K27 | T | kept | |
+| K28 | T | rewritten | "Real zeros of det M: open" superseded by K66 (archived as a statement) |
+| K29 | T | kept | |
+| K30 | T | kept | |
+| K31 | T | rewritten | M50 referee's Singular update merged; the 3 GB checker abort (misfiled M59 update) moved here |
+| K32 | P | kept | scope line: round 8 repeated the pattern |
+| K33 | P | kept | scope line: (AX0) stated at stage 9 (M34 -> M48) |
+| K34 | P | kept | already restricted to target lanes on 20 Nov |
+| K35 | P | kept | scope line: M55 |
+| K36 | P | kept | |
+| K37 | P | kept | scope line: round-8 instances (exit status swallowed, AXm2h "COMPLETED") |
+| K38 | T | kept | scope line: M50's e50 |
+| K39 | T | kept | "hand-written ones included" (from K40's update) |
+| K40 | T | rewritten | Update bullet merged into the lesson |
+| K41 | - | archived | superseded by M46 + M49 + M50 (K53, K56): generic validity of (AX)(i) proved without weights |
+| K42 | T | rewritten | "full symbolic stage-10 core needs > 3 GB" superseded by K58 / CORE10; M52 labelled unrefereed |
+| K43 | T | kept | scope line: AX11R outcome |
+| K44 | T | kept | "also belongs in rules/LANE.md": done, sentence dropped |
+| K45 | T | kept | |
+| K46 | T | rewritten | M56 referee's update merged |
+| K47 | T | rewritten | M46 Prop. 5 update merged into the scope |
+| K48 | M | rewritten | "injective on generic Solov'ev tori" overstated (see below) |
+| K49 | T | kept | |
+| K50 | M | kept | |
+| K51 | - | merged into K23 | it declared itself "adds to K23"; now K23 (f) |
+| K52 | - | merged into K24 | it declared itself "adds to K24"; the S4 fact stays in K24's scope and K12 |
+| K53 | T | rewritten | "given (c)" restated as "relative to qexp and CORE10" (M50; RESULTS_REVIEW item 3) |
+| K54 | T | rewritten | scope: for (ii-a) the census tests nr2, ni2 in the radical (RESULTS_REVIEW item 1) |
+| K55 | T | kept | |
+| K56 | T | kept | |
+| K57 | P | rewritten | four Update bullets (M50, M53, M54, M55 referees) merged into one lesson |
+| K58 | T | kept | the stale "> 3 GB locally (K42)" dropped; M50's `gexpn` caveat added |
+| K59 | T | kept | |
+| K60 | T | kept | "-l 44: a non-unit answer is not sound" added from `rules/LANE.md` |
+| K61 | T | kept | |
+| K62 | T | rewritten | "CLAIM until G4's check passes": G4 printed CHECK OK (job log, unrefereed), still CLAIM |
+| K63 | M | rewritten | M60 update merged; job ID removed; cluster scope fixed; lesson restored (check) |
+| K64 | T | rewritten | M59 referee's update merged |
+| K65 | T | rewritten | M55 referee's update and the misfiled M54 update merged |
+| K66 | M | kept | "supersedes K28" sentence moved (K28 rewritten); tracker caveat (RESULTS_REVIEW item 23) |
+| K67 | T | rewritten | the misfiled M59 update merged (C7 stripping, further closure tools) |
+| K68 | P | rewritten | counts corrected (see below); lesson extended: repeated work was earlier attempts |
+| K69 | P | kept | |
+| K70 | T | kept | evidence: soundness ACCEPTED (re-derived by the referee) stated |
+
+File: M = `mathematics.md`, T = `methods.md`, P = `process.md`. Placement follows the old sections A / B / C.
+
+### Checked against sources and found wrong (fixed in the new files)
+
+1. K1, Evidence "proved (refereed; X21 audit)": referee_round3 grades X15 and X18 Theorem 1, X25's global corollary
+   and Solov'ev c = 2, and X26's global theorem ACCEPTED, but formal germs (X15), all Solov'ev c > 0 (X25) and the
+   genericity of the seeds (X26) only "in outline" (also `rounds/R8/RESULTS_REVIEW.md` item 11). Fixed.
+2. K6, "the price with pressure is one stage: (AX_p) needs stage 11": per `swarm/M35/REVIEW.md` stage 11 is needed for
+   (i) and (ii-a); (ii-b) and chart B of (ii-a) are decided at stage 10 (M47). Fixed.
+3. K7: (a) "failed for ALL parameters at stage L on a finite set" is no longer true (curves: M48, M41; almost a whole
+   line: M47); (b) the X37 case "(ii-a) first target on 8 h0 + g0 = 0: stage 11 ... 125 s, stage 10 native 7.7 h" was
+   listed among the failures at stage L, but stage 10 holds on that line (AXP2b) and `swarm/X37/REVIEW.md` says the
+   gain is not separated between chart and stage. Now listed as a cost observation only.
+4. K9, "55 real of 536 for (AX)(i) at stage 9": 536 is the generic degree; the 55 real points are of the 535 points at
+   (1, 6, 1) (CLAIM; `swarm/M31/result.md`, referee_round3 M32). Fixed.
+5. K13: the scope did not say that round 1 tested the weak form (W) too (`swarm/M44/PRIOR_ART.md`; the round-8
+   assessment names this as the cause of M44's first brief re-proposing a rescan), and "Reopen if" pointed to
+   `src/qsdiag.py`, removed on 18 Nov (now `qslib.acceptance`). Fixed.
+6. K24, "5 of 17 isolated plants never hit": after the calibration CALb finished, 5 of 20 (`rounds/R8/JOBS.md`,
+   M38/CAL row of 18 Nov 11:41; referee_round3 M38 addendum). Fixed.
+7. K48, "It is injective on generic Solov'ev tori": `swarm/M45/REVIEW.md` Error 2: shown only for 2 <= k <= 9 at
+   s = 1/4, c = 2, numerically; for all k open and doubtful. Fixed.
+8. K63, Scope "the cluster was not tried": true only for CORE10 in direct F4; round 7's unsplit symbolic runs of (i)
+   ran on the cluster with no answer in 22-24 h (`rounds/R8/RESULTS_REVIEW.md` item 6 corrected the same sentence in
+   RESULTS). Its "Reopen if" named a job ID (job state lives in JOBS.md). Fixed.
+9. K68, "16 of about 20 orchestrator briefs were revised ... by their prior-art check": the 20 Nov assessment counted
+   18 prior-art checks, all of which asked for changes (two "do not launch as written"), and 5 of 18 briefs repeating
+   earlier work; confirmed here by the recommendation lines of the 18 `PRIOR_ART.md` files (M49, M50, M54, M55, M56
+   had none). Fixed.
+10. Stale but not wrong when written: K28 (real zeros of det M "open", answered by M56), K42 ("> 3 GB", answered by
+    M50 / CORE10), K53 ("given (c)", answered by M50), K62 (G4's check now passed). Updated; old statements in
+    `archive.md`.
+
+Not changed, though checked: K7's census numbers (8 of 15 primes 211-283; the M41 REVIEW also counts 9 of 16 with
+F_101), K43, K59 (M34's 11 h / 38 GB run), K60, K64, K65 (L1CERT numbers), K66, K67 against their REVIEWs and JOBS rows.
+No evidence level was raised.
+
+### Lessons whose placement was a judgement call
+
+- K63 and K66 (approach limits for (AX)(i), stated in terms of F4 and real certificates) stay in `mathematics.md` as in
+  the old section A; K28, K42, K43, K45, K55, K59, K61 ((AX)-specific methods) stay in `methods.md`. Both groups are
+  cross-referenced in `attempts.md` under (AX)(i), (ii-a), (AX0)(i), (AX_p).
+- K40 (shared library as a common mode) is a process lesson about a tool; kept in `methods.md` beside K39.
+- K57 (second engines) is in `process.md` (old section C) although it is mostly about exporters and eliminations.
+- M52's row-subset lesson (from an unrefereed lane) was first added to K20; the orchestrator removed it after the
+  fresh check (below, "Pending M52 referee").
+
+### For the orchestrator
+
+- Still pointing to `KNOWLEDGE.md`: `rules/COMMON.md` l. 17, 40, 51; `rules/LANE.md` l. 10, 32, 64, 79 (K39, K44);
+  `rules/REFEREE.md` l. 11, 48; `rules/ORCH.md` l. 122; the top-level `INDEX.md` l. 25; `rounds/R9/STATUS.md` l. 246;
+  `rounds/R9/IDEAS.md` U2 (K7; its title still says "isolated parameters", K7 now has curves) and U3 (K42, K59). The
+  K-numbers are unchanged except K41 (archived), K51 (-> K23), K52 (-> K24).
+- Candidate entry after M52's referee (R9 `LANES.md` C): the split core decided (ii-a)'s plane chart B where X37's
+  unsplit stage-11 chart did not; it would extend K18 / K43 rather than need a new number.
+
+### Pending M52 referee
+
+Removed from K20 and its index line on 20 Nov (orchestrator's decision after the fresh check); M52's referee decides
+whether it becomes a lesson. Text as removed, with the check's caveats:
+- M52 (`result.md` Sec. 2, `NOTES.md` 09:00): a row subset that is minimal-`[1]` at points is, by a dimension count,
+  generically a non-empty finite set on a line and a curve on a plane; k-robust subsets (still `[1]` at points after
+  removing any k rows; k = 1 for a line, 2 for a plane, `robust.py`) avoid this by the same count.
+- Caveats found by the check: the evidence is the dimension count only (the point-minimal subsets on g0 = 6 and
+  h0 = 1 ended at the 3 GB cap, so no run showed them non-empty on a line); the 2-robust 8-row subset of chart AN made
+  F4's basis explode on h0 = 1 while the full 23-row chart stayed small, so M52 sent full charts to the cluster
+  (`result.md` Sec. 3, "Reading (b)"); a point test is blind where the stage-9 rows alone are `[1]` at points
+  (chart B).
+- Also pending: the candidate entry under "For the orchestrator" (split core, plane chart B; K18 / K43).
+
+### Fresh check (20 Nov 11:48)
+
+A fresh Opus agent checked the migration against `KNOWLEDGE.md` and the sources (findings in its scratchpad file
+`knowledge_check.md`, not in the repository). The nine corrections above were confirmed. Applied on the orchestrator's
+decisions:
+- K63: the lesson's recommendation restored as M51's referee wrote it ("Do not brief a cluster run of the full system
+  or of a plane calibration"); the migration had replaced it by "Do not brief another local direct-F4 attempt",
+  following the round-8 assessment's judgement (`IDEAS.md` Sec. 2, item a), which was not adopted as a decision. The
+  judgement was removed from the entry; the referee's conditions (C10SYM chart AN as the free calibration; at most one
+  measurement job after an AN/B ratio) are in Scope; the newer observation (M52's split core closed (ii-a)'s plane
+  chart B at 84 GB, unrefereed) is in "Reopen if". Index line changed with it.
+- K7: "In every case decided so far" -> "In every case examined (Scope)"; (AX0_2)(i) shows no stage-9 curve (M59
+  REVIEW verdict 7) added to "Not shown"; (R_A) moved from curves to finite sets; AXP2b marked unrefereed.
+- K20: M52's lesson removed (above); M52 labelled unrefereed in K42.
+- K6 (M47's planes: CLAIM mod p), K33 (M34's `theorem.md` not yet restated), K48 (no axis needed, M45 verdict 12),
+  K65 (28 instead of 45 primes), K67 ("no method yet" for three parameters, as R8 RESULTS Sec. 2.1), `archive.md` K41
+  ("relative to qexp and CORE10").
+- Index: pitfalls added in full (K57's export-comparison rule, K39's linter blind spots, K64's controls, K19's
+  guards, the remaining silent msolve misreadings of `qslib/README.md`, K65's content hash, K67's tangent cones,
+  K37's target list, K31's `import *` and `pkill -f`); lines K5, K20, K63, K67 changed with their entries.
+- `attempts.md`: AXP2 memory (96G / 100 GB, not 64-100 GB), PB is refereed (M47 verdict 8), M40's E_q line describes
+  the second target's chart, M25 AX / AXP1 / AXm2h primes and the cancelled 48 h reruns, H9, MS10 coverage per run,
+  M31 and M48 CLAIM labels; added: 34 slices (M25, M27), non-guards of CORE10, M60's in-plane line, owed checks (E_T
+  point, rank C, AXP2b at 32009), CEN4 on h0 = 0, X37's point (0, 6) and h0 = 0 probe.

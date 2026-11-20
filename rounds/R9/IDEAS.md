@@ -1,4 +1,4 @@
-Last updated 2026-11-20 11:35 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 11:54 by the orchestrator (Claude Opus 5.5)
 
 # Round 9: ideas and unexplained regularities
 
@@ -67,7 +67,7 @@ had no IDEAS.md: ideas it raised and did not follow up, and observations it coul
   variety, and (i) might be decided structurally.
 - State: unexplained.
 
-### U2. Stage 9 fails on exceptional sets (points, curves), stage 10 repairs it, again and again (source: K7)
+### U2. Stage 9 fails on exceptional sets (points, curves), stage 10 repairs it, again and again (source: `knowledge/` K7)
 
 - Observation: (AX)(i) at stage 9 fails at one point mod 53 ((1, 3, 39), M40 (R_A)); (ii-a) chart nr2 = 0 at stage 9
   is non-empty on a curve E_q (degree 336 on g0 = 6), empty at stage 10 (M40); (AX0)(ii) at stage 9 fails at 1554
@@ -77,7 +77,7 @@ had no IDEAS.md: ideas it raised and did not follow up, and observations it coul
   all-parameter statements without computing them.
 - State: unexplained.
 
-### U3. Pivots are constants times products of a few fixed forms (source: `KNOWLEDGE.md` K42, K59; `swarm/M50/REVIEW.md`)
+### U3. Pivots are constants times products of a few fixed forms (source: `knowledge/` K42, K59; `swarm/M50/REVIEW.md`)
 
 - Observation: in the top-down eliminations every pivot is a constant times a monomial in the parameters (CORE10: 18
   pivots in h0, g0, s0; M50's independent core the same up to powers of g0; M48: monomials in h, s, g_1), or in a few

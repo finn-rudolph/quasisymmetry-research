@@ -1,4 +1,4 @@
-Last updated 2026-11-20 11:44 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 11:54 by the orchestrator (Claude Opus 5.5)
 
 # STATUS (round 9): what is proved, claimed, open
 
@@ -257,7 +257,7 @@ Proved = refereed ACCEPTED or accepted in outline.
 
 - Exact non-symmetric toroidal equilibria exist (Landreman; Issan et al.; López vacuum field); none tested is QS.
   Exact QS, not answers: a helical (symmetric) equilibrium, a sheared theta-pinch (isodynamic, open lines).
-  `reports/quasisymmetry.tex`, `KNOWLEDGE.md`.
+  `reports/quasisymmetry.tex`, `knowledge/` K13.
 
 ## Open questions (guide Sec. 7 numbering)
 

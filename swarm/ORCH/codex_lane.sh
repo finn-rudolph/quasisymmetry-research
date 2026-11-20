@@ -34,7 +34,7 @@ FIRST="You are agent $id of a research swarm working in this repository (git bra
 running non-interactively: nobody will answer questions, so decide for yourself and record your reasoning.
 
 Read, in this order: rules/COMMON.md and rules/LANE.md (the rules; they apply to you exactly as to the other agents, \
-with your ID $id), swarm/$id/MISSION.md (your brief), PROBLEM_STATEMENT.md, the current STATUS.md and KNOWLEDGE.md \
+with your ID $id), swarm/$id/MISSION.md (your brief), PROBLEM_STATEMENT.md, the current STATUS.md and knowledge/INDEX.md \
 (rounds/CURRENT names the round directory), and the files your brief points to. Then work your lane.
 
 Rules that matter most:

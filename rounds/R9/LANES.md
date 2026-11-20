@@ -1,4 +1,4 @@
-Last updated 2026-11-20 11:13 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 11:54 by the orchestrator (Claude Opus 5.5)
 
 # Round 9: lanes
 
@@ -51,7 +51,7 @@ jobs: `rounds/R9/JOBS.md`.
 - Restate (AX0) and Theorem A0 at stage 10 in `swarm/M34/theorem.md` (stage 9 is false, M48).
 - rank C = 26 at M56's zeros (computed, not certified); an E_T point at a second prime (M40); commit M57's D_k;
   fix M59's `rerun.sh`.
-- Candidate KNOWLEDGE entry after M52's referee: the split core closed (ii-a)'s plane chart B (84 GB, 5-8 h, two
+- Candidate knowledge entry after M52's referee: the split core closed (ii-a)'s plane chart B (84 GB, 5-8 h, two
   primes) where X37's unsplit stage-11 chart gave no answer (AX11R: 130 GB, 23 h).
 
 ### D. Open questions unchanged (STATUS Q3-Q9)
