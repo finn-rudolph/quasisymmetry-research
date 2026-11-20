@@ -1,0 +1,29 @@
+== l43
+[    2.7s] c7_l43.degasc_rev.cert.json: deg D = 214, factors (degree, multiplicity): [(196, 1), (1, 12), (4, 1), (2, 1)]
+[    2.7s]     low-degree factor x ^ 12
+[    2.7s]     low-degree factor 41528*x^2 + 675 ^ 1
+[    3.3s] c7_l43.rev.cert.json: deg D = 389, factors (degree, multiplicity): [(356, 1), (16, 1), (1, 11), (4, 1), (2, 1)]
+[    3.3s]     low-degree factor x ^ 11
+[    3.3s]     low-degree factor 393736*x^2 + 495 ^ 1
+[    3.3s] gcd: degree 11, factors [('x', 11)]
+[    3.3s] RESULT: gcd IS a product of the guards ['x']
+== l3m4
+[    2.0s] c7_l3m4.degasc_rev.cert.json: deg D = 188, factors (degree, multiplicity): [(172, 1), (1, 12), (4, 1)]
+[    2.0s]     low-degree factor x ^ 12
+[    2.3s] c7_l3m4.rev.cert.json: deg D = 384, factors (degree, multiplicity): [(172, 1), (132, 1), (40, 1), (16, 1), (1, 14), (4, 1), (2, 1), (2, 1), (2, 1)]
+[    2.3s]     low-degree factor x ^ 14
+[    2.3s]     low-degree factor 8079*x^2 + 20 ^ 1
+[    2.3s]     low-degree factor 124041*x^2 + 280 ^ 1
+[    2.3s]     low-degree factor 36*x^2 + 1 ^ 1
+[    2.3s] gcd: degree 12, factors [('x', 12)]
+[    2.3s] RESULT: gcd IS a product of the guards ['x']
+== q5
+[  677.9s] series: prime 199 (2147479273), t0 = 643249392, 3300 coefficients, n = 421, nnz(B) = 659213
+[  670.5s] RESULT: certificate written: swarm/M59/work/c7_q5.degdesc.cert.json (210510364 bytes, content sha256 041f5b9a087bc5fa7979cb5edc8b69e33f85e112684b2e7e16c75a7317eb043a); {'cheap': 271141, 'ratrec': 110, 'fail': 0, 'zero': 289624}
+[   20.9s] RESULT: IDENTITY VERIFIED: D(t) = sum C_i F_i exactly in Q[t,k3v1,k3v3,k4v2,k4v4,k5v1,k6v2,T2]
+[   30.8s] negative control (cofactor 45, monomial (0, 6, 0, 0, 0, 0, 1), t^1593 coefficient + 1/7): detected
+RESULT (verify2, Singular): IDENTITY VERIFIED
+[   10.4s]     low-degree factor x^2 + 1 ^ 9
+[   10.4s]     low-degree factor 16*x^2 + 1 ^ 11
+[   10.4s] gcd: degree 46, factors [('x', 18), ('x^2 + 1', 3), ('16*x^2 + 1', 11)]
+[   10.4s] RESULT: gcd IS a product of the guards ['x', 'x^2 + 1', '16*x^2 + 1']

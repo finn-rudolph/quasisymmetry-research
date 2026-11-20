@@ -138,3 +138,8 @@ Last updated 2026-11-19 16:38 by M59 (Claude Opus 5.5)
   the check prime before lambda is enlarged (recon59.py and recon_line59.py).
 - 18:58 r1 at 47 primes: D complete, common denominator 798 bits, but 17,723 of 1,569,349 numerator coefficients need
   a larger modulus: r1 primes 47:64 queued after r3 (`work/batches3.sh`).  r3: 14/52 primes.
+- 19:00 C7 FULLY CLOSED (exact): quintic second certificate, order degdesc (deg D 1574, 200 primes, lean recon:
+  110 ratrec, 0 failures; 210 MB), content sha256 041f5b9a087bc5fa7979cb5edc8b69e33f85e112684b2e7e16c75a7317eb043a:
+  flint VERIFIED (control detected), Singular (M53 verify2) VERIFIED; gcd over Q with the degasc_rev quintic
+  certificate = t^18 (t^2+1)^3 (16t^2+1)^11: guards only (t = 0: h = 0; t^2 = -1: s = 0; 16t^2 + 1: no affine point).
+  degdesc avoids 4t^2 + 1, so the Q(i) point certificate is a redundant second argument there.  `runs/c7_gcd.txt`.
