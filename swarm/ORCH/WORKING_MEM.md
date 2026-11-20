@@ -20,7 +20,7 @@ and the promising directions: `rounds/R8/LANES.md`. Results: `rounds/R8/STATUS.m
   Opus max until then (referees and prior-art checks: Opus xhigh as always). The user may get more Astra (GPT-6.2)
   usage, also around 22 Nov; the structural lane on (AX)(i) waits for that (see LANES.md, Promising directions); do not
   brief it on Opus.
-- Lanes running: M60 ((AX)(i) all parameters: stage 11 + structure, Opus max, cores 0-3, no time limit; the user asked for an Opus try before 22 Nov). Stopped and waiting for the cluster: M52 (IIA10),
+- Lanes running: none. M60 ended 20:52 (weighted F4 decides lines; no plane); referee running (cores 0-3). Stopped and waiting for the cluster: M52 (IIA10),
   M55 (L1CERT). When their jobs answer: copy outputs to `rounds/R8/cluster_out/<lane>_<request>/`, then a fresh Opus agent
   finishes the lane per its `NOTES.md`, then the Opus xhigh referee. All other R8 lanes have ended and are refereed
   (M39-M57; M58 not launched: the user declined after its prior-art check).
