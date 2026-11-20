@@ -1,0 +1,140 @@
+# M55 local exact checks, rerun 2026-11-19 19:41 on the committed files (cert_line.py verify --control: python-flint; gcd: flint over Q; lines_check.py: flint substitution)
+== verify L2_k4v4.nat
+verify: 18 cofactor entries in 9 cofactors, deg D = 20, content sha256 194b32711a1ea6171701fe2cdbed5addf748ce81d7409778fca5576ac85a9038
+RESULT: IDENTITY VERIFIED: D(t) * rhs = sum C_i F_i exactly in Q[t,k3v0,k3v1,k4v0,k4v2,k4v4,k5v0,k5v1,k6v0,k6v2,k7v0,k7v1,T2] (rhs [((0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0), Fraction(1, 1))])
+negative control (cofactor 20, monomial (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), t^16 coefficient + 1/7): detected
+== verify L2_k4v4.rev
+verify: 18 cofactor entries in 9 cofactors, deg D = 20, content sha256 5a8d3984c768c1183abceeb49400125da15f169dcbf36e2232c9d73244abd480
+RESULT: IDENTITY VERIFIED: D(t) * rhs = sum C_i F_i exactly in Q[t,k3v0,k3v1,k4v0,k4v2,k4v4,k5v0,k5v1,k6v0,k6v2,k7v0,k7v1,T2] (rhs [((0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0), Fraction(1, 1))])
+negative control (cofactor 20, monomial (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), t^16 coefficient + 1/7): detected
+== verify L2c_k4v4.nat
+verify: 46 cofactor entries in 11 cofactors, deg D = 30, content sha256 037eb83770b963ecddac2180a35a18058cfef8808416a2b87233b09674012f2c
+RESULT: IDENTITY VERIFIED: D(t) * rhs = sum C_i F_i exactly in Q[t,k3v0,k3v1,k4v0,k4v2,k4v4,k5v0,k5v1,k6v0,k6v2,k7v0,k7v1,T2] (rhs [((0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0), Fraction(1, 1))])
+negative control (cofactor 20, monomial (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), t^26 coefficient + 1/7): detected
+== verify L2c_k4v4.rev
+verify: 46 cofactor entries in 11 cofactors, deg D = 26, content sha256 dea3a44e0818a2a5a152e94d22cb97710ed1daca5190713626155fd6d1bddda3
+RESULT: IDENTITY VERIFIED: D(t) * rhs = sum C_i F_i exactly in Q[t,k3v0,k3v1,k4v0,k4v2,k4v4,k5v0,k5v1,k6v0,k6v2,k7v0,k7v1,T2] (rhs [((0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0), Fraction(1, 1))])
+negative control (cofactor 20, monomial (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), t^22 coefficient + 1/7): detected
+== verify L2r_k4v4.nat
+verify: 19 cofactor entries in 10 cofactors, deg D = 20, content sha256 30478e694d9f3f25dfd0c1aa08a22220c50334867badedd70395fc0d76f52fd5
+RESULT: IDENTITY VERIFIED: D(t) * rhs = sum C_i F_i exactly in Q[t,k3v0,k3v1,k4v0,k4v2,k4v4,k5v0,k5v1,k6v0,k6v2,k7v0,k7v1,T2,T] (rhs [((0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), Fraction(1, 1))])
+negative control (cofactor 48, monomial (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), t^20 coefficient + 1/7): detected
+== verify L3_k3v1.nat
+verify: 2 cofactor entries in 2 cofactors, deg D = 1, content sha256 2602ac38f5ed7a55fbb21f1eb283b2a86b88111556f24da93450574f11acfbbe
+RESULT: IDENTITY VERIFIED: D(t) * rhs = sum C_i F_i exactly in Q[t,k3v0,k3v1,k4v0,k4v2,k5v0,k5v1,k6v0,k6v2,k7v0,k7v1,T2] (rhs [((0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0), Fraction(1, 1))])
+negative control (cofactor 20, monomial (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1), t^0 coefficient + 1/7): detected
+== verify L3_k3v1.rev
+verify: 2 cofactor entries in 2 cofactors, deg D = 1, content sha256 b1e9d1670890deb1c50df0847971fc31a0639f7a00468f75e68814d912e16cc2
+RESULT: IDENTITY VERIFIED: D(t) * rhs = sum C_i F_i exactly in Q[t,k3v0,k3v1,k4v0,k4v2,k5v0,k5v1,k6v0,k6v2,k7v0,k7v1,T2] (rhs [((0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0), Fraction(1, 1))])
+negative control (cofactor 47, monomial (0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0), t^1 coefficient + 1/7): detected
+== verify L4_k4v2.nat
+verify: 2 cofactor entries in 2 cofactors, deg D = 3, content sha256 083ee396e5ab0e25d3976de1b92d186300f70026af02fd1cbc2be5f1d819b0cd
+RESULT: IDENTITY VERIFIED: D(t) * rhs = sum C_i F_i exactly in Q[t,k3v0,k4v0,k4v2,k5v0,k5v1,k6v0,k6v2,k7v0,k7v1,T2] (rhs [((0, 0, 1, 0, 0, 0, 0, 0, 0, 0), Fraction(1, 1))])
+negative control (cofactor 31, monomial (0, 0, 0, 0, 0, 0, 0, 0, 0, 1), t^0 coefficient + 1/7): detected
+== verify L4_k4v2.rev
+verify: 2 cofactor entries in 2 cofactors, deg D = 3, content sha256 b48f2ea49ca9c04499809bdffef2547a4492f19b9cbbd1ab5f4a577a02b0a116
+RESULT: IDENTITY VERIFIED: D(t) * rhs = sum C_i F_i exactly in Q[t,k3v0,k4v0,k4v2,k5v0,k5v1,k6v0,k6v2,k7v0,k7v1,T2] (rhs [((0, 0, 1, 0, 0, 0, 0, 0, 0, 0), Fraction(1, 1))])
+negative control (cofactor 40, monomial (0, 0, 1, 0, 0, 0, 0, 0, 0, 0), t^3 coefficient + 1/7): detected
+== verify H0a_branch.nat
+verify: 1071 cofactor entries in 17 cofactors, deg D = 0, content sha256 a3c6fab9075523014eea624ab37d667243c1f10c25928852b00e4ba452b8e7a6
+RESULT: IDENTITY VERIFIED: D(t) * rhs = sum C_i F_i exactly in Q[t,k3v0,k3v1,k3v2,k4v0,k4v1,k4v2,k4v4,k5v0,k5v1,k5v2,k5v4,k6v0,k6v1,k6v2,k6v5,k7v5,T2] (rhs [((0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), Fraction(1, 1))])
+negative control (cofactor 9, monomial (2, 1, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3), t^0 coefficient + 1/7): detected
+== verify H0b_k4v4.nat
+verify: 656 cofactor entries in 14 cofactors, deg D = 0, content sha256 e6f67829f7e7f07e0129889cbe7f8a7a55f875f119ee53b9b274fbca934ae7a8
+RESULT: IDENTITY VERIFIED: D(t) * rhs = sum C_i F_i exactly in Q[t,k3v0,k3v1,k3v2,k4v0,k4v1,k4v2,k4v4,k5v0,k5v1,k5v2,k5v4,k6v0,k6v1,k6v2,k6v5,k7v5,T2] (rhs [((0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), Fraction(1, 1))])
+negative control (cofactor 13, monomial (1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1), t^0 coefficient + 1/7): detected
+== verify H0b_k4v4.rev
+verify: 341 cofactor entries in 14 cofactors, deg D = 0, content sha256 afa7c024a9f8932260e7aa2a6d1ba77b6df5220259fdbadb7a53be090c192754
+RESULT: IDENTITY VERIFIED: D(t) * rhs = sum C_i F_i exactly in Q[t,k3v0,k3v1,k3v2,k4v0,k4v1,k4v2,k4v4,k5v0,k5v1,k5v2,k5v4,k6v0,k6v1,k6v2,k6v5,k7v5,T2] (rhs [((0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), Fraction(1, 1))])
+negative control (cofactor 42, monomial (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0), t^0 coefficient + 1/7): detected
+== verify H0c_k3v1.nat
+verify: 16 cofactor entries in 8 cofactors, deg D = 0, content sha256 45040f2afe0a63222f20ddcb8a70c0d8410a9681cad417e2d18b63d3cbdf83af
+RESULT: IDENTITY VERIFIED: D(t) * rhs = sum C_i F_i exactly in Q[t,k3v0,k3v1,k3v2,k4v0,k4v1,k4v2,k5v0,k5v1,k5v2,k5v4,k6v0,k6v1,k6v2,k6v5,k7v5,T2] (rhs [((0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), Fraction(1, 1))])
+negative control (cofactor 13, monomial (0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2), t^0 coefficient + 1/7): detected
+== verify H0c_k3v1.rev
+verify: 16 cofactor entries in 8 cofactors, deg D = 0, content sha256 9830dc5b1b3bab7666c788b337bb43f93a3974f7697917c45fbe35aa4ec9927d
+RESULT: IDENTITY VERIFIED: D(t) * rhs = sum C_i F_i exactly in Q[t,k3v0,k3v1,k3v2,k4v0,k4v1,k4v2,k5v0,k5v1,k5v2,k5v4,k6v0,k6v1,k6v2,k6v5,k7v5,T2] (rhs [((0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), Fraction(1, 1))])
+negative control (cofactor 42, monomial (0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), t^0 coefficient + 1/7): detected
+== verify H0d_k3v2.nat
+verify: 16 cofactor entries in 8 cofactors, deg D = 0, content sha256 b212cba0e552f1fb799538cf022e67d8b7625852a0c1344f806ec7061eddf7cf
+RESULT: IDENTITY VERIFIED: D(t) * rhs = sum C_i F_i exactly in Q[t,k3v0,k3v1,k3v2,k4v0,k4v1,k4v2,k5v0,k5v1,k5v2,k5v4,k6v0,k6v1,k6v2,k6v5,k7v5,T2] (rhs [((0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), Fraction(1, 1))])
+negative control (cofactor 13, monomial (0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2), t^0 coefficient + 1/7): detected
+== verify H0d_k3v2.rev
+verify: 16 cofactor entries in 8 cofactors, deg D = 0, content sha256 6256f1f0dc781cc7a6046f403c1578067e0d7aeceeac5f5d22938bbe99d334f2
+RESULT: IDENTITY VERIFIED: D(t) * rhs = sum C_i F_i exactly in Q[t,k3v0,k3v1,k3v2,k4v0,k4v1,k4v2,k5v0,k5v1,k5v2,k5v4,k6v0,k6v1,k6v2,k6v5,k7v5,T2] (rhs [((0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), Fraction(1, 1))])
+negative control (cofactor 42, monomial (0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), t^0 coefficient + 1/7): detected
+== verify H0e_k4v2.nat
+verify: 22 cofactor entries in 8 cofactors, deg D = 0, content sha256 30fb8318bf7969db9e708922c0d94057528b498e09bbf8bb896d376f973fc2eb
+RESULT: IDENTITY VERIFIED: D(t) * rhs = sum C_i F_i exactly in Q[t,k3v0,k3v1,k3v2,k4v0,k4v1,k4v2,k5v0,k5v1,k5v2,k5v4,k6v0,k6v1,k6v2,k6v5,k7v5,T2] (rhs [((0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), Fraction(1, 1))])
+negative control (cofactor 13, monomial (0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2), t^0 coefficient + 1/7): detected
+== verify H0e_k4v2.rev
+verify: 115 cofactor entries in 13 cofactors, deg D = 0, content sha256 78053b21d629018f55a9b3bc5e1af85f0824672b5fc4af370caa73204991a63a
+RESULT: IDENTITY VERIFIED: D(t) * rhs = sum C_i F_i exactly in Q[t,k3v0,k3v1,k3v2,k4v0,k4v1,k4v2,k5v0,k5v1,k5v2,k5v4,k6v0,k6v1,k6v2,k6v5,k7v5,T2] (rhs [((0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), Fraction(1, 1))])
+negative control (cofactor 42, monomial (0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0), t^0 coefficient + 1/7): detected
+== gcd L2_k4v4.nat L2c_k4v4.nat
+degrees of D: [20, 30]
+gcd: degree 4, factors [('x', 4)]
+RESULT: gcd IS a product of the guards ['x']
+L2_k4v4.nat.cert.json: deg D = 20, factors (degree, multiplicity): [(16, 1), (1, 4)]
+    low-degree factor x ^ 4
+L2c_k4v4.nat.cert.json: deg D = 30, factors (degree, multiplicity): [(20, 1), (6, 1), (1, 4)]
+    low-degree factor x ^ 4
+== gcd L2_k4v4.nat L2_k4v4.rev   (NOT used in the proof: the support of L2 is square (18), so nat and rev give the SAME certificate and the gcd is D itself, h^4 P16, as theorem.md A3 says; the pair used for link 2 is L2 nat + L2c nat above)
+degrees of D: [20, 20]
+gcd: degree 20, factors [('x', 4), ('21670690816*x^16 + (-14452195328)*x^14 + 1501373440*x^12 + 496751104*x^10 + (-107477120)*x^8 + 6876752*x^6 + (-306896)*x^4 + 2166*x^2 + 9', 1)]
+RESULT: gcd is NOT a product of the guards ['x']
+L2_k4v4.nat.cert.json: deg D = 20, factors (degree, multiplicity): [(16, 1), (1, 4)]
+    low-degree factor x ^ 4
+L2_k4v4.rev.cert.json: deg D = 20, factors (degree, multiplicity): [(16, 1), (1, 4)]
+    low-degree factor x ^ 4
+== gcd L3_k3v1.nat L3_k3v1.rev
+degrees of D: [1, 1]
+gcd: degree 1, factors [('x', 1)]
+RESULT: gcd IS a product of the guards ['x']
+L3_k3v1.nat.cert.json: deg D = 1, factors (degree, multiplicity): [(1, 1)]
+    low-degree factor x ^ 1
+L3_k3v1.rev.cert.json: deg D = 1, factors (degree, multiplicity): [(1, 1)]
+    low-degree factor x ^ 1
+== gcd L4_k4v2.nat L4_k4v2.rev
+degrees of D: [3, 3]
+gcd: degree 3, factors [('x', 3)]
+RESULT: gcd IS a product of the guards ['x']
+L4_k4v2.nat.cert.json: deg D = 3, factors (degree, multiplicity): [(1, 3)]
+    low-degree factor x ^ 3
+L4_k4v2.rev.cert.json: deg D = 3, factors (degree, multiplicity): [(1, 3)]
+    low-degree factor x ^ 3
+== lines_check (stage 10, h symbolic)
+swarm/M55/runs/L1_k3v3.json: rebuilt 44 rows, file 44 rows: SET-EQUAL; rhs k3v3: OK; zero [], vars 10
+swarm/M55/runs/L2_k4v4.json: rebuilt 48 rows, file 48 rows: SET-EQUAL; rhs k4v4: OK; zero ['k3v3'], vars all
+swarm/M55/runs/L2c_k4v4.json: rebuilt 48 rows, file 48 rows: SET-EQUAL; rhs k4v4: OK; zero ['k3v3'], vars all
+swarm/M55/runs/L3_k3v1.json: rebuilt 48 rows, file 48 rows: SET-EQUAL; rhs k3v1: OK; zero ['k3v3', 'k4v4'], vars all
+swarm/M55/runs/L4_k4v2.json: rebuilt 41 rows, file 41 rows: SET-EQUAL; rhs k4v2: OK; zero ['k3v3', 'k4v4', 'k3v1'], vars all
+RESULT: every line file = the export with the zeroed coordinates, as sets
+== lines_check (stage 9, h = 0)
+swarm/M55/runs/H0a_branch.json: rebuilt 43 rows, file 43 rows: SET-EQUAL; rhs 1: OK; zero ['k3v3=1/8'], vars all
+swarm/M55/runs/H0b_k4v4.json: rebuilt 43 rows, file 43 rows: SET-EQUAL; rhs k4v4: OK; zero ['k3v3'], vars all
+swarm/M55/runs/H0c_k3v1.json: rebuilt 43 rows, file 43 rows: SET-EQUAL; rhs k3v1: OK; zero ['k3v3', 'k4v4'], vars all
+swarm/M55/runs/H0d_k3v2.json: rebuilt 43 rows, file 43 rows: SET-EQUAL; rhs k3v2: OK; zero ['k3v3', 'k4v4'], vars all
+swarm/M55/runs/H0e_k4v2.json: rebuilt 43 rows, file 43 rows: SET-EQUAL; rhs k4v2: OK; zero ['k3v3', 'k4v4'], vars all
+RESULT: every line file = the export with the zeroed coordinates, as sets
+== nat vs rev, links 2-4 (Fraction comparison of D and of the cofactor entries as sets)
+L2_k4v4 nat vs rev: same D True ; same cofactors as sets True ; entries 18 18
+L3_k3v1 nat vs rev: same D True ; same cofactors as sets True ; entries 2 2
+L4_k4v2 nat vs rev: same D True ; same cofactors as sets True ; entries 2 2
+(The content hashes of nat and rev differ only because the entries are serialised in column order. For links 3 and 4
+D itself is a power of h (h, h^3), so one certificate suffices; for link 2 the second certificate is L2c.)
+== nonvacuous.py (stage 10, h symbolic: the 7 u-coordinates of the export = 0)
+equations not vanishing with k3v1,k3v3,k4v2,k4v4,k5v1,k6v2,k7v1 = 0: none; gM there = 64*h^4 + 192*h*k3v0
+== nonvacuous.py (stage 9, h = 0: the 13 u-coordinates = 0)
+equations not vanishing with k3v1,k3v2,k3v3,k4v1,k4v2,k4v4,k5v1,k5v2,k5v4,k6v1,k6v2,k6v5,k7v5 = 0: none; gM there = -12*k3v0
+== negative control k4v0 (a coordinate that does not vanish on V): the support step (Singular lift of k4v0 mod p, 19 Nov 11:32; output work/ctl_k4v0.supp.json.0.out) stops:
+      ? 2nd module does not lie in the first
+      ? error occurred in or before swarm/M55/work/ctl_k4v0.supp.json.0.sing line 50: `matrix T = lift(I, ideal(RHS)); print("LIFT ms " + string(timer - t0));`
+      ? expected matrix-expression. type 'help matrix;'
+   LIFT ms 18448
+      ? `T` is not defined
+      ? error occurred in or before swarm/M55/work/ctl_k4v0.supp.json.0.sing line 50: `forif (!( i <= nrows(T))) break;`
+   CHECK -k4v0+1
+      ? `T` is not defined
+      ? error occurred in or before swarm/M55/work/ctl_k4v0.supp.json.0.sing line 52: `forif (!( i <= nrows(T))) break;`
+   END

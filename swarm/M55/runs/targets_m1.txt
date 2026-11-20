@@ -1,0 +1,9 @@
+(1) 102 raw pivots/contents, each const * h^k: True; guard list ['h']
+(2) gM  = formula of theorem.md A2: True
+(2) ay  = formula of theorem.md A2: True;  (3) zero when k3v1 = k3v3 = k4v2 = k4v4 = 0: True
+(2) az  = formula of theorem.md A2: True;  (3) zero when k3v1 = k3v3 = k4v2 = k4v4 = 0: True
+(2) s1  = formula of theorem.md A2: True;  (3) zero when k3v1 = k3v3 = k4v2 = k4v4 = 0: True
+(2) uy3 = formula of theorem.md A2: True;  (3) zero when k3v1 = k3v3 = k4v2 = k4v4 = 0: True
+(2) uz3 = formula of theorem.md A2: True;  (3) zero when k3v1 = k3v3 = k4v2 = k4v4 = 0: True
+RESULT: theorem.md A1 (guards) and A2 (gM, targets) CONFIRMED on the export
+negative control (scratch copy of targets_m1.py with uz3's k4v4/3 replaced by k4v4/4 and one extra raw guard k10v7): (1) False, uz3 False, RESULT: FAILED (detected)

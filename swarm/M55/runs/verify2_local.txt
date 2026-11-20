@@ -1,0 +1,177 @@
+# M55 local Singular checks (verify2_sing.py: own parser, integer scaling, Singular in characteristic 0), rerun 2026-11-19 19:48 on the committed certificates.
+# (Singular's own output files runs/<cert>.v2.out are git-ignored as *.out; this file is the record in git.)
+== verify2 L2_k4v4.nat
+certificate: 102 cofactor coefficients in 9 cofactors, deg D = 20, L has 68 bits
+rhs (membership form): (1)*k4v4
+Singular: rc 0, 0.2 s, peak 0.00 GB
+   COFACTOR_TERMS 102
+   REMAINDER_TERMS 0
+RESULT (verify2, Singular): IDENTITY VERIFIED
+== verify2 L2_k4v4.rev
+certificate: 102 cofactor coefficients in 9 cofactors, deg D = 20, L has 68 bits
+rhs (membership form): (1)*k4v4
+Singular: rc 0, 0.2 s, peak 0.00 GB
+   COFACTOR_TERMS 102
+   REMAINDER_TERMS 0
+RESULT (verify2, Singular): IDENTITY VERIFIED
+== verify2 L2c_k4v4.nat
+certificate: 465 cofactor coefficients in 11 cofactors, deg D = 30, L has 98 bits
+rhs (membership form): (1)*k4v4
+Singular: rc 0, 0.2 s, peak 0.00 GB
+   COFACTOR_TERMS 465
+   REMAINDER_TERMS 0
+RESULT (verify2, Singular): IDENTITY VERIFIED
+== verify2 L2c_k4v4.rev
+certificate: 375 cofactor coefficients in 11 cofactors, deg D = 26, L has 94 bits
+rhs (membership form): (1)*k4v4
+Singular: rc 0, 0.2 s, peak 0.00 GB
+   COFACTOR_TERMS 375
+   REMAINDER_TERMS 0
+RESULT (verify2, Singular): IDENTITY VERIFIED
+== verify2 L2r_k4v4.nat
+certificate: 111 cofactor coefficients in 10 cofactors, deg D = 20, L has 68 bits
+Singular: rc 0, 0.2 s, peak 0.00 GB
+   COFACTOR_TERMS 111
+   REMAINDER_TERMS 0
+RESULT (verify2, Singular): IDENTITY VERIFIED
+== verify2 L3_k3v1.nat
+certificate: 2 cofactor coefficients in 2 cofactors, deg D = 1, L has 5 bits
+rhs (membership form): (1)*k3v1
+Singular: rc 0, 0.2 s, peak 0.00 GB
+   COFACTOR_TERMS 2
+   REMAINDER_TERMS 0
+RESULT (verify2, Singular): IDENTITY VERIFIED
+== verify2 L3_k3v1.rev
+certificate: 2 cofactor coefficients in 2 cofactors, deg D = 1, L has 5 bits
+rhs (membership form): (1)*k3v1
+Singular: rc 0, 0.2 s, peak 0.00 GB
+   COFACTOR_TERMS 2
+   REMAINDER_TERMS 0
+RESULT (verify2, Singular): IDENTITY VERIFIED
+== verify2 L4_k4v2.nat
+certificate: 2 cofactor coefficients in 2 cofactors, deg D = 3, L has 17 bits
+rhs (membership form): (1)*k4v2
+Singular: rc 0, 0.2 s, peak 0.00 GB
+   COFACTOR_TERMS 2
+   REMAINDER_TERMS 0
+RESULT (verify2, Singular): IDENTITY VERIFIED
+== verify2 L4_k4v2.rev
+certificate: 2 cofactor coefficients in 2 cofactors, deg D = 3, L has 17 bits
+rhs (membership form): (1)*k4v2
+Singular: rc 0, 0.2 s, peak 0.00 GB
+   COFACTOR_TERMS 2
+   REMAINDER_TERMS 0
+RESULT (verify2, Singular): IDENTITY VERIFIED
+== verify2 H0a_branch.nat
+certificate: 1071 cofactor coefficients in 17 cofactors, deg D = 0, L has 645 bits
+rhs (membership form): (1)
+Singular: rc 0, 0.2 s, peak 0.00 GB
+   COFACTOR_TERMS 1071
+   REMAINDER_TERMS 0
+RESULT (verify2, Singular): IDENTITY VERIFIED
+== verify2 H0b_k4v4.nat
+certificate: 656 cofactor coefficients in 14 cofactors, deg D = 0, L has 341 bits
+rhs (membership form): (1)*k4v4
+Singular: rc 0, 0.2 s, peak 0.00 GB
+   COFACTOR_TERMS 656
+   REMAINDER_TERMS 0
+RESULT (verify2, Singular): IDENTITY VERIFIED
+== verify2 H0b_k4v4.rev
+certificate: 341 cofactor coefficients in 14 cofactors, deg D = 0, L has 196 bits
+rhs (membership form): (1)*k4v4
+Singular: rc 0, 0.2 s, peak 0.00 GB
+   COFACTOR_TERMS 341
+   REMAINDER_TERMS 0
+RESULT (verify2, Singular): IDENTITY VERIFIED
+== verify2 H0c_k3v1.nat
+certificate: 16 cofactor coefficients in 8 cofactors, deg D = 0, L has 12 bits
+rhs (membership form): (1)*k3v1
+Singular: rc 0, 0.2 s, peak 0.00 GB
+   COFACTOR_TERMS 16
+   REMAINDER_TERMS 0
+RESULT (verify2, Singular): IDENTITY VERIFIED
+== verify2 H0c_k3v1.rev
+certificate: 16 cofactor coefficients in 8 cofactors, deg D = 0, L has 12 bits
+rhs (membership form): (1)*k3v1
+Singular: rc 0, 0.2 s, peak 0.00 GB
+   COFACTOR_TERMS 16
+   REMAINDER_TERMS 0
+RESULT (verify2, Singular): IDENTITY VERIFIED
+== verify2 H0d_k3v2.nat
+certificate: 16 cofactor coefficients in 8 cofactors, deg D = 0, L has 11 bits
+rhs (membership form): (1)*k3v2
+Singular: rc 0, 0.2 s, peak 0.00 GB
+   COFACTOR_TERMS 16
+   REMAINDER_TERMS 0
+RESULT (verify2, Singular): IDENTITY VERIFIED
+== verify2 H0d_k3v2.rev
+certificate: 16 cofactor coefficients in 8 cofactors, deg D = 0, L has 11 bits
+rhs (membership form): (1)*k3v2
+Singular: rc 0, 0.2 s, peak 0.00 GB
+   COFACTOR_TERMS 16
+   REMAINDER_TERMS 0
+RESULT (verify2, Singular): IDENTITY VERIFIED
+== verify2 H0e_k4v2.nat
+certificate: 22 cofactor coefficients in 8 cofactors, deg D = 0, L has 16 bits
+rhs (membership form): (1)*k4v2
+Singular: rc 0, 0.2 s, peak 0.00 GB
+   COFACTOR_TERMS 22
+   REMAINDER_TERMS 0
+RESULT (verify2, Singular): IDENTITY VERIFIED
+== verify2 H0e_k4v2.rev
+certificate: 115 cofactor coefficients in 13 cofactors, deg D = 0, L has 97 bits
+rhs (membership form): (1)*k4v2
+Singular: rc 0, 0.2 s, peak 0.00 GB
+   COFACTOR_TERMS 115
+   REMAINDER_TERMS 0
+RESULT (verify2, Singular): IDENTITY VERIFIED
+# fault controls (+1 at the k-th integer coefficient of the scaled cofactors; must FAIL when k < COFACTOR_TERMS; k beyond the count injects nothing)
+== verify2 L2c_k4v4.nat --fault 0
+certificate: 465 cofactor coefficients in 11 cofactors, deg D = 30, L has 98 bits, FAULT at coefficient 0
+rhs (membership form): (1)*k4v4
+Singular: rc 0, 0.2 s, peak 0.00 GB
+   COFACTOR_TERMS 465
+   REMAINDER_TERMS 18
+RESULT (verify2, Singular): FAILED
+== verify2 L2c_k4v4.nat --fault 300
+certificate: 465 cofactor coefficients in 11 cofactors, deg D = 30, L has 98 bits, FAULT at coefficient 300
+rhs (membership form): (1)*k4v4
+Singular: rc 0, 0.2 s, peak 0.00 GB
+   COFACTOR_TERMS 465
+   REMAINDER_TERMS 60
+RESULT (verify2, Singular): FAILED
+== verify2 L2c_k4v4.nat --fault 777
+certificate: 465 cofactor coefficients in 11 cofactors, deg D = 30, L has 98 bits, FAULT at coefficient 777
+rhs (membership form): (1)*k4v4
+Singular: rc 0, 0.2 s, peak 0.00 GB
+   COFACTOR_TERMS 465
+   REMAINDER_TERMS 0
+RESULT (verify2, Singular): IDENTITY VERIFIED
+== verify2 H0b_k4v4.nat --fault 0
+certificate: 656 cofactor coefficients in 14 cofactors, deg D = 0, L has 341 bits, FAULT at coefficient 0
+rhs (membership form): (1)*k4v4
+Singular: rc 0, 0.2 s, peak 0.00 GB
+   COFACTOR_TERMS 656
+   REMAINDER_TERMS 14
+RESULT (verify2, Singular): FAILED
+== verify2 H0b_k4v4.nat --fault 300
+certificate: 656 cofactor coefficients in 14 cofactors, deg D = 0, L has 341 bits, FAULT at coefficient 300
+rhs (membership form): (1)*k4v4
+Singular: rc 0, 0.2 s, peak 0.00 GB
+   COFACTOR_TERMS 656
+   REMAINDER_TERMS 14
+RESULT (verify2, Singular): FAILED
+== verify2 H0b_k4v4.nat --fault 777
+certificate: 656 cofactor coefficients in 14 cofactors, deg D = 0, L has 341 bits, FAULT at coefficient 777
+rhs (membership form): (1)*k4v4
+Singular: rc 0, 0.2 s, peak 0.00 GB
+   COFACTOR_TERMS 656
+   REMAINDER_TERMS 0
+RESULT (verify2, Singular): IDENTITY VERIFIED
+== verify2 H0a_branch.nat --fault 500
+certificate: 1071 cofactor coefficients in 17 cofactors, deg D = 0, L has 645 bits, FAULT at coefficient 500
+rhs (membership form): (1)
+Singular: rc 0, 0.2 s, peak 0.00 GB
+   COFACTOR_TERMS 1071
+   REMAINDER_TERMS 16
+RESULT (verify2, Singular): FAILED

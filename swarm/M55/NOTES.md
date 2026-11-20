@@ -1,18 +1,17 @@
-Last updated 2026-11-19 13:35 by M55 (Claude Opus 5.5)
+Last updated 2026-11-19 19:49 by M55 (Claude Opus 5.5)
 
 # M55 NOTES: (AX0)(ii) at the simple zero, stage 10, exact over Q for all h (M53's chain of line certificates)
 
-**Status (13:35): LANE STOPPED, waiting for the cluster answer L1CERT** (no OUT row by 13:35; bulletin silent since
-11:46). Everything local is done (log below).
+**Status (19:46): LANE COMPLETE.** (AX0)(ii) at stage 10 holds for every complex h, exact over Q, computer-assisted,
+unrefereed (`theorem.md`: statement, hypotheses, proof, evidence map; `result.md`). L1CERT answered 19:14-19:36:
+- degasc: deg D 1001, sha 47e87056...;
+- rev: deg D 1100, sha 97e0d85e...;
+- both verified by flint and by Singular; gcd over Q = h^13.
+The "TO FINISH" recipe of 11:44 is done; the 19:36-19:46 log is below. Nothing is left for this lane. A referee
+reads `theorem.md`.
 
-**Status (11:44):** L1CERT ASKED and SUBMITTED (11:36; JOBS.md: degasc pp 29656205 (array 0-19) -> recon 29656206
--> verify 29656207 / verify2 29656208; rev pp 29656209 -> recon 29656210 -> verify 29656211 / verify2 29656212; gcd
-29656213; out/M55/L1CERT). Everything else is done: export + K57, targets, links 2-4, h = 0 (Part B exact: H0a-H0e
-verified), controls, second engine (h = 3, two primes). theorem.md / result.md written with link 1 pending.
-TO FINISH after the answer: read the OUT rows (`swarm/sw jobs M55`) / rounds/R8/cluster_out/M55_L1CERT/: both
-certificates IDENTITY VERIFIED by flint and Singular, gcd = h^k -> put deg D, factorisations, sizes, content sha256 into
-theorem.md Part A (table row 1) and result.md (status: complete), post CLAIM. MORE PRIMES NEEDED -> the orchestrator
-runs tasks 20-29 (SUB row says so). A non-guard gcd factor -> backup order degasc_lex (README) or supp_root.py.
+**Status (11:44, historical):** L1CERT asked and submitted at 11:36 (jobs in `rounds/R8/JOBS.md`, M55/L1CERT rows;
+outputs in out/M55/L1CERT on the cluster).
 Earlier: started. Reading done; tools copied from M53 (`cert_line.py`, `verify2_sing.py`, `singrun.py`,
 `order_probe.py`, `mkline_ax0.py`, `chain_link.sh`, `ax0_chain.sh`, `ax0_q.py`, `targets_check.py`, `vanish_q.py`).
 Large files go to `swarm/M55/work/` (git-ignored; /tmp quota shared and nearly full: 5.5 of 6.2 GB at 10:28).
@@ -125,3 +124,36 @@ for all five (jobs 29465281 / 29465278). h = 0: decided locally mod p at stage 9
   and to raise its limit to 4 h. No news on the L1CERT jobs at 13:20 (bulletin quiet since 11:46).
 - 13:35 stopped: no L1CERT news after ~2 h; state written here, result.md / theorem.md current. A fresh agent follows the
   "TO FINISH" paragraph of the status (and `cluster/README.md`, "Answers and meaning").
+- 19:36 (fresh agent, Opus max, cores 4-7) L1CERT answered (`swarm/sw jobs M55`; logs `rounds/R8/cluster_out/M55_L1CERT/`).
+  recon degasc: 15 min 33 s, 12.6 GB, 240 primes (none dropped), modulus 7409 bits, L 5521 bits, 0 failed and 0
+  mismatches at 2147478649; 2819 entries, 1384110 cofactor coefficients + 1002 of D; 3107546537 bytes, content sha256
+  47e87056b560d3a8c8315b1ba94b8c8524e4e451d0c170d71e8849e847aa4436. recon rev: 20 min 38 s, 17.5 GB, L 4547 bits,
+  3510 entries, 1894453 + 1101; 4387273158 bytes, content sha256
+  97e0d85eaadf9235c27a792f4deda9db0a7e3ea3e93a9acf3cca42201448c804. verify (flint) VERIFIED for both, with the +1/7
+  control detected; verify2 (Singular) REMAINDER_TERMS 0 for both. gcd over Q = h^13.
+  D_degasc = h^13 (824h^2 - 21)(35978h^2 - 25) Q2^2 P4 P12 P964 and D_rev = h^14 P4 P6 P6' P22 P1048, with
+  Q2 = 2323638922449785277173096 h^2 + 50981803122257672311125. The log prints only factors of degree <= 2
+  explicitly; it gives no explicit P4, P6, P12, P22, P964 or P1048. Not copied back: the per-task pp logs and the
+  `stats` dicts (the recon logs give the counts). The orchestrator rewrote `recon_fast.py`'s loop (9cadf2e, 6d753af,
+  9bbeec4; `result.md` Tools).
+- 19:38 consistency with the gate (inline check). Q2 mod 2147483629 = h^2 + 606588202 up to a constant: the double
+  factor of D_degasc mod p in `runs/gcd_probe_l1.txt`. The degree sums are 1001 and 1100. Entries and coefficients
+  equal the gate's (2819 / 1384110, 3510 / 1894453). The three quadratics are irreducible over Q (sympy).
+- 19:40 `targets_m1.py` -> `runs/targets_m1.txt`: all 102 raw guards are const * h^k; gM and the five targets equal the
+  formulas of theorem.md A2 and vanish on k3v1 = k3v3 = k4v2 = k4v4 = 0. A control in a scratch copy (wrong uz3
+  formula, extra guard) gave FAILED.
+- 19:41 `runs/local_checks.txt` reruns the committed files:
+  - flint verify with control: 18 local certificates (L2, L2c, L2r, L3, L4, H0a-H0e), all VERIFIED with the control
+    detected;
+  - gcd: L2 nat + L2c nat = h^4, L3 = h, L4 = h^3;
+  - lines_check: all line files are SET-EQUAL to the export;
+  - nonvacuous: as before;
+  - L2/L3/L4 nat and rev are the same rationals (their hashes differ only by the order of the entries).
+  The k4v0 control output (work/, git-ignored) is appended to `runs/local_checks.txt`.
+- 19:44-19:46 theorem.md: final statement, hypotheses, evidence level, link-1 row and paragraph, conclusion, evidence
+  map. result.md: status complete, Tools, What failed. Then sync CLAIM.
+- 19:49 Found: `*.out` is git-ignored, so none of the Singular outputs `runs/*.v2.out` (and no fault-control output)
+  were in git. Rerun of `verify2_sing.py` on all 18 committed local certificates -> `runs/verify2_local.txt`
+  (tracked): all IDENTITY VERIFIED. Faults: L2c nat 0 / 300, H0b nat 0 / 300 and H0a nat 500 FAILED with remainders
+  18 / 60 / 14 / 14 / 16; index 777 (beyond the count) verifies, as it should. The leftover `.v2.sing` inputs were
+  deleted. theorem.md and result.md now point to the tracked files.
