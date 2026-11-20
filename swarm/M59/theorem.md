@@ -1,4 +1,4 @@
-Last updated 2026-11-19 19:10 by M59 (Claude Opus 5.5)
+Last updated 2026-11-19 19:34 by M59 (Claude Opus 5.5)
 
 # M59: (AX0_2)(i) at stage 10, exact over Q for all complex (h, s) with h s != 0
 
@@ -63,7 +63,7 @@ polynomials D_k and N^(k)_U in Z[h, s] (U = (i, m): row i, x-monomial m) with
 |---|---|---|---|---|---|---|---|
 | 1 | degasc_rev | c (413 bits) h^8 s^4, e = (1, 1, 1) | = c A, 233 = deg_h, constant h-leading coefficient | 157, 1,561,254 | 1013 | 60 | 79385bdc94f0b3432cb2ea08838d7ba2aef41aec7a30c3dbcb52a5905d9ffea9 |
 | 2 | degasc_r1 | c (418 bits) h^8 s^5, e = (2, 2, 1) | 225 = deg_h, constant h-leading coefficient | 165, 1,569,349 | 1004 | 47 | 74640accfcad32d3b998a71d84d49688b2f7a4003d59637f4a0962aa505376b3 |
-| 3 | degasc_r3 | <r3> | <r3> | <r3> | <r3> | <r3> | <r3> |
+| 3 | degasc_r3 | c (417 bits) h^10 s^4, e = (3, 2, 1) | 252; deg_h 250, h-leading coefficient of s-degree 2 | 179, 2,128,056 | 1058 | 52 | 98f9ee9ea96d2b58561f6a7134d9c7101faaf50b79c1142927619ad0314d4ff9 |
 
 (Integral primitive form; content sha256 = sha256 of the certificate's lines from "D ..." to "END"; the files
 (0.4-0.5 GB) are not in git: `rerun.sh` regenerates them; the D blocks are committed as `runs/D_<order>.txt.xz`;
@@ -73,7 +73,7 @@ polynomials D_k and N^(k)_U in Z[h, s] (U = (i, m): row i, x-monomial m) with
 rows 35 F_i; every x-monomial separately: 35 D_k at x^0, 0 elsewhere; 254 x-monomials and 5595 products for k = 1) and
 `verify59_sing.py` (written separately: own parsing of the export and of the certificate, rows made integral by their
 own denominators, all arithmetic in Singular over Q, one y-monomial at a time, Singular's own term counts of D and of
-the numerators compared): IDENTITY VERIFIED for k = 1, 2, 3 (<times>). Faults: flint +1 on a numerator coefficient,
+the numerators compared): IDENTITY VERIFIED for k = 1, 2, 3 (flint 100 / 57 / 46 s; Singular 143 / 143 / 114 s, peak 0.31 / 0.31 / 0.42 GB). Faults: flint +1 on a numerator coefficient,
 +1 on a D coefficient, a deleted term, an h-exponent shift, a changed row index; Singular +1 on a numerator
 coefficient: all FAILED, as they must (`runs/verify_*.txt`).
 
@@ -82,7 +82,7 @@ F_0..F_45 there, D_k(h0, s0) = 0 for k = 1, 2, 3.
 
 ## 3. The curve C7
 
-Every degree-ascending column order shares C7 (prior art; here e = (1,1,1), (2,2,1), (<r3>)). On each component a
+Every degree-ascending column order shares C7 (prior art; here e = (1,1,1), (2,2,1), (3,2,1)). On each component a
 one-parameter statement over Q(t) (M53's line tool `cert_line.py`, refereed as a tool; line systems by `mkline59.py`;
 two column orders; flint `cert_line.py verify --control` and M53's independent Singular verifier `verify2_sing.py`;
 gcd over Q by `cert_line.py gcd`; `runs/c7_gcd.txt`):
@@ -150,7 +150,7 @@ h = s^2 (sigma + 113/320): A's strict transform smooth, B of order 2 along it (c
 At p = 2147483647, 2147483587 and 536870909: A', B, C reduced mod p (the h-leading coefficients of A', B are constants
 prime to p; C's h-leading coefficient lc_C(s) is a non-constant polynomial, not zero mod p; formal degrees kept at
 every evaluation point, points with lc_C = 0 skipped): S-bar = Res_h(A'-bar, B-bar), T-bar = Res_h(A'-bar, C-bar):
-deg S-bar = 40407 = 233 * 225 - 12018, ord_s S-bar = 1755, gcd(S-bar, T-bar) = s^1755 (<closure>).
+deg S-bar = 40407 = 233 * 225 - 12018, ord_s S-bar = 1755, gcd(S-bar, T-bar) = s^1755, at each of the three primes (`runs/closure59.txt`); deg T-bar = 44954, ord_s T-bar = 1986. Independent spot check (K40): Singular, with its own stripping by exact division over Q and its own `resultant`, evaluates Res_h(A'(h, c), B(h, c)) and Res_h(A'(h, c), C(h, c)) at three random c mod 536870909: equal to S-bar(c), T-bar(c) (`control/res_xcheck59.py`, `runs/res_xcheck59.txt`).
 
 ### 4.4 Proof of Lemma C
 

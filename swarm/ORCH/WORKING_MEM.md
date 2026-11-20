@@ -11,7 +11,7 @@ and the promising directions: `rounds/R8/LANES.md`. Results: `rounds/R8/STATUS.m
    the tail of `rounds/R8/BULLETIN.md` and `rounds/R8/JOBS.md`.
 2. Cluster: `timeout 60 ssh -o BatchMode=yes engaging 'squeue --me'` (if denied: ask the user for `! ssh engaging true`);
    sweep with `sacct -S <time of the last JOBS.md row> -X -n -o JobID,JobName%42,State,Elapsed,End`; log outcomes.
-3. Start the watcher: `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| M47-G4pts| M49-OCERT| M31-LDvD| M55-L1-pp|
+3. Start the watcher: `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| M47-G4pts| M49-OCERT| M31-LDvD| M55-L1|
    M47-G4solve' bash swarm/ORCH/watch_cluster_local.sh` (background; restart after every notification).
 
 ## State (19 Nov 17:00)

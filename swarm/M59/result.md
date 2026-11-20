@@ -1,4 +1,4 @@
-Last updated 2026-11-19 19:30 by M59 (Claude Opus 5.5)
+Last updated 2026-11-19 19:36 by M59 (Claude Opus 5.5)
 
 # M59 result: (AX0_2)(i) at stage 10, exact over Q for all complex (h, s) with h s != 0
 
@@ -6,7 +6,10 @@ Brief: `MISSION.md` (corrected by `PRIOR_ART.md`). Statements and proofs: `theor
 
 ## Status
 
-<status>
+Done. The brief's goal is reached: (AX0_2)(i) at stage 10 is exact over Q for ALL complex (h, s) with h s != 0
+(`theorem.md` Theorem 2; unrefereed), the complex version (not only real (h, s)). With M53's refereed part (ii) the
+computational hypothesis (AX0_2) of Theorem A0^(2) is exact at stage 10. Everything ran locally (no cluster request;
+none pending); `rerun.sh` regenerates every file (content hashes in `runs/manifest.json`).
 
 ## Results
 
@@ -22,7 +25,15 @@ Brief: `MISSION.md` (corrected by `PRIOR_ART.md`). Statements and proofs: `theor
 
 ## Measured
 
-<measured>
+| order | D = c h^a s^b C7-factors D'': D'' total (deg_h) | numerators: unknowns, terms | max bits | primes | s / prime (3 workers) |
+|---|---|---|---|---|---|
+| degasc_rev | h^8 s^4, (1,1,1); 233 (233) | 157, 1,561,254 | 1013 | 60 (enough: 52 failed, 60 passed without LLL) | 73 alone, about 140 with 3 workers on 2 physical cores |
+| degasc_r1 | h^8 s^5, (2,2,1); 225 (225) | 165, 1,569,349 | 1004 | 47 (with the LLL post-pass) | similar |
+| degasc_r3 | h^10 s^4, (3,2,1); 252 (250) | 179, 2,128,056 | 1058 | 52 (with the LLL post-pass) | about 1.2x |
+
+Checks: flint 46-100 s, Singular 114-143 s (< 0.5 GB) per certificate. Lemma C: exact data 2 s (lemmac59) / 12 s
+(check2); modular closure 20 s per prime. C7: six line certificates (27k-561k coefficients; the quintic degdesc one
+needed the lean recon). Total compute about 6 core-h (hyperthreads) in about 3.5 h wall.
 
 ## What failed or was corrected
 
@@ -41,7 +52,14 @@ Brief: `MISSION.md` (corrected by `PRIOR_ART.md`). Statements and proofs: `theor
 
 ## Open ends
 
-<open>
+- Referee: Theorems 1, 2 and Lemma C (`theorem.md`). The certificates (0.4-0.5 GB each, the six C7 ones 4-210 MB)
+  are in `work/` (git-ignored) while it exists; `rerun.sh` regenerates them (deterministic; hashes in
+  `runs/manifest.json`, C7 hashes in theorem.md Sec. 3). The D blocks are committed (`runs/D_<order>.txt.xz`).
+- The classical inputs of Lemma C are (F1), (F2), (M), (N) (M57, refereed), (M') (Fulton), (L) and (B) (proved in
+  theorem.md 4.1), (X) (variable exchange).
+- (AX0_2) at stage 9 for part (i): msolve finds no solution with g_M s != 0 on two random lines at stage 9 (mod p);
+  whether stage 9 suffices for (i) on the whole plane is open (not needed).
+- h = 0 (outside Theorem A0^(2)) is not covered.
 
 ## Proposed KNOWLEDGE entry
 
