@@ -4,12 +4,13 @@ Last updated 2026-11-19 16:50 by the orchestrator (Claude Opus 5.5)
 
 Status: started 18 Nov 14:31 with M39 (the user's choice). Running: none. Stopped, waiting for the cluster: M52 (IIA10). All other lanes ended and refereed; M58 not launched (the user declined after its prior-art check).
 
-## Promising directions (orchestrator, 19 Nov 17:00; the user decides)
+## Promising directions (orchestrator, 19 Nov 17:00, updated 22:00; the user decides)
 
 Where (AX) stands: (ii-b) exact over Q for all g0 != 0 (M31 + M54); (ii-a) second target exact over Q for all g0 != 0
 (M57); (ii-a) first target mod p pending (IIA10, AX11R); (i) generic validity exact (M43-M50, OCERT), all parameters
-open. Companions: (AX0)(ii) nearly exact (M55, L1CERT pending), (AX0_2)(ii) exact (M53), (AX0_2)(i) running (M59);
-(AX_p) mod p on planes and guard loci only.
+open (lines decided mod p in seconds in a weighted order, M60/K70; planes not). Companions: (AX0)(ii) exact over Q
+for all h (M55); (AX0_2) exact over Q for all h != 0 (M53 + M59), so Theorem A0^(2) needs no further finite input;
+(AX0)(i) mod p (M48, chart AN pending); (AX_p) mod p on planes and guard loci only.
 
 1. (AX)(i) at all parameters: the bottleneck. Brute force failed in every form (direct F4 on planes: K63, M51; M47's PB
    plane: 71 GB, no answer); the real-jet sign route is dead (K66, M56). Needs a structural reformulation that decides
