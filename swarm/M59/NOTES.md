@@ -1,8 +1,8 @@
-Last updated 2026-11-19 16:38 by M59 (Claude Opus 5.5)
+Last updated 2026-11-19 19:38 by M59 (Claude Opus 5.5)
 
 # M59 NOTES: (AX0_2)(i) at stage 10 exact over Q for all (h, s) with h s != 0
 
-**Status (16:38):** setup; exact export and M34 mod-p export running.
+**Status (19:38): DONE (pending only the r3 fault controls).** (AX0_2)(i) at stage 10 exact over Q for all complex (h, s) with h s != 0: three bivariate certificates (flint + Singular), C7 closed (six line certificates), Lemma C closed (exact bounds 1755 / 12018 from two checkers = modular data at three primes). theorem.md, result.md, rerun.sh written.
 
 ## Plan (brief steps)
 1. Export over Q[h, s] (`ax0_q59.py` = M53's `ax0_q.py`, output path only) and K57 check against M34's `ax0_par.py`
@@ -164,3 +164,7 @@ Last updated 2026-11-19 16:38 by M59 (Claude Opus 5.5)
   2147483587, 536870909: deg S12 = 40407 = 52425 - 12018, ord_s S12 = 1755, deg S13 = 44954 (ord 1986),
   gcd(S12, S13) = s^1755: ALL CONDITIONS HOLD at all three.  Singular spot check (own stripping by exact division
   over Q, own resultant) at 3 random c mod 536870909: AGREE (`runs/res_xcheck59.txt`).
+- 19:30 CERTIFICATE degasc_r3 EXACT: flint VERIFIED (287 x-monomials, 6599 products, 46 s), Singular VERIFIED (114 s,
+  0.42 GB).  D_r3 = c (417 bits) h^10 s^4 (3h-4s)^3 (4h+3s)^2 (quintic) C, C of total degree 252, deg_h 250, h-leading
+  coefficient of s-degree 2.  Manifest + D blocks committed (`runs/manifest.json`, `runs/D_*.txt.xz`).  r1 faults: 5
+  flint + 1 Singular all FAILED (as required); r3 faults running.

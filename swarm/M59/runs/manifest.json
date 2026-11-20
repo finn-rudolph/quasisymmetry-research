@@ -1,0 +1,71 @@
+{
+ "degasc_rev": {
+  "file": "cert_degasc_rev.txt",
+  "file_sha256": "4958e423e0ec77cb0cf8c6a234a7ce0098c09a64926d21e23b7d16e94b7be043",
+  "bytes": 380339701,
+  "content_sha256": "79385bdc94f0b3432cb2ea08838d7ba2aef41aec7a30c3dbcb52a5905d9ffea9",
+  "struct": "gen.degasc_rev.struct.json",
+  "struct_sha256": "cf6ff731a7536243b32ab362bc12ee02e224b27c33c608f1f50878c523ffb79e",
+  "export_sha256": "63f35dc7202ed0df13837d4fdf48a924d07c3d35d2a8330355c2e0b01194387d",
+  "top": [
+   248,
+   4
+  ],
+  "nprimes": 60,
+  "primes": [
+   2147483647,
+   2147482343
+  ],
+  "lam_bits": 862,
+  "D_terms": 10733,
+  "N_terms": 1561254,
+  "unknowns": 157,
+  "max_bits": 1013
+ },
+ "degasc_r1": {
+  "file": "cert_degasc_r1.txt",
+  "file_sha256": "2877d5dddbc157890f159d2b0f30ffb51e5d971d3d378d740afba489c321ab22",
+  "bytes": 377750523,
+  "content_sha256": "74640accfcad32d3b998a71d84d49688b2f7a4003d59637f4a0962aa505376b3",
+  "struct": "gen.degasc_r1.struct.json",
+  "struct_sha256": "06099c83a00db2e1d056fc29be4d2d471212a0d5ad686b5dd5b605298391680d",
+  "export_sha256": "63f35dc7202ed0df13837d4fdf48a924d07c3d35d2a8330355c2e0b01194387d",
+  "top": [
+   242,
+   5
+  ],
+  "nprimes": 47,
+  "primes": [
+   2147483647,
+   2147482661
+  ],
+  "lam_bits": 873,
+  "D_terms": 10272,
+  "N_terms": 1569349,
+  "unknowns": 165,
+  "max_bits": 1004
+ },
+ "degasc_r3": {
+  "file": "cert_degasc_r3.txt",
+  "file_sha256": "69776903877c06af0f4e99bbb9f4eea2ca40b30f60df6c0584a33769d69564b0",
+  "bytes": 539782609,
+  "content_sha256": "98f9ee9ea96d2b58561f6a7134d9c7101faaf50b79c1142927619ad0314d4ff9",
+  "struct": "gen.degasc_r3.struct.json",
+  "struct_sha256": "9c0e3a79b0fe493197eb30b355010b50d51830ea72e014039b9e9fff1a14bd1b",
+  "export_sha256": "63f35dc7202ed0df13837d4fdf48a924d07c3d35d2a8330355c2e0b01194387d",
+  "top": [
+   270,
+   6
+  ],
+  "nprimes": 52,
+  "primes": [
+   2147483647,
+   2147482507
+  ],
+  "lam_bits": 915,
+  "D_terms": 12684,
+  "N_terms": 2128056,
+  "unknowns": 179,
+  "max_bits": 1058
+ }
+}
