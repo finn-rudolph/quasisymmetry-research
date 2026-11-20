@@ -1,4 +1,4 @@
-Last updated 2026-11-20 11:54 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 12:37 by the orchestrator (Claude Opus 5.5)
 
 # Ideas for later
 
@@ -243,12 +243,12 @@ unexplained regularities, and exploration lanes; the memory tier is deferred (id
 
 | # | Decision | Where |
 |---|---|---|
-| 1 | STATUS: one `###` subsection per statement; grade quoted from a named REVIEW verdict; no job IDs or running states; about 15 KB | ORCH "Keeping the files clean"; template |
+| 1 | STATUS: one `###` subsection per statement; grade quoted from a named REVIEW verdict; no job IDs or running states | ORCH "Keeping the files clean"; template |
 | 2 | Templates for STATUS, IDEAS, JOBS, BULLETIN; a new round is built from them | ORCH "A round's life"; `rounds/template/` |
 | 3 | A per-round `IDEAS.md`: every idea tested, set aside with a reason, or carried over; ledger of unexplained regularities | ORCH; LANE "End"; REFEREE |
 | 4 | Exploration lanes without a required result; a brief need not ask for a statement decided at some level | ORCH "A lane's life"; LANE; K34 |
 | 5 | Round close: RESULTS.md = 1-2 pages "what we understand now" (not a copy of STATUS), its review also checks STATUS grades; knowledge review; closing notes; process check | ORCH "A round's life" |
-| a | `knowledge/`: INDEX.md (always read, scope in every line, tool pitfalls in full, about 15 KB), `mathematics.md`, `methods.md`, `process.md`, `attempts.md` (ledger of attempts per open statement), `archive.md` | ORCH "Keeping the files clean" |
+| a | `knowledge/`: INDEX.md (always read, scope in every line, tool pitfalls in full), `mathematics.md`, `methods.md`, `process.md`, `attempts.md` (ledger of attempts per open statement), `archive.md` | ORCH "Keeping the files clean" |
 | b | Knowledge review of the round's added or changed entries, archive never delete, full review every third round, table kept / rewritten / merged / archived | ORCH "A round's life" |
 | c | Referees give replacement text for existing entries (no "Update" bullets), a new entry only if none fits, and attempts-ledger lines | REFEREE |
 | d | (as 1) | |
@@ -258,14 +258,15 @@ unexplained regularities, and exploration lanes; the memory tier is deferred (id
 | h | Fable and Astra for structural, explanatory and formulation lanes; Opus max for libraries, measurements, replays, pipelines | ORCH standing rules; COMMON "Setup" |
 | i | Briefs say what we learn if the lane works and if it fails; `result.md` has "What this says about the structure"; RESULTS.md as in 5 | ORCH "A lane's life" 1; LANE "End" |
 | j | Short lanes (about 3 h, no cluster job): one agent writes `MISSION.md` and `PRIOR_ART.md` from a ten-line question; other lanes keep the independent check | ORCH "A lane's life" 2; REFEREE |
-| k | Length limits kept (checks one page, REVIEWs two); longer material in a `*_details.md` file | ORCH; REFEREE |
+| k | Replaced (the user, 20 Nov): no hard size limits; every agent judges what is sensible and relevant; regular cleanup cycles at every round's close (all maintained files, the whole set every third round) | ORCH "Keeping the files clean", "A round's life" 2; REFEREE |
 | l | Process check at each close against the previous round; round-8 baselines below | ORCH "A round's life" 4 |
 
 Round-8 baselines (from the assessment): lanes at a memory wall 8 of 22; lane-slot use 54 % (18 Nov 21:26 to 19 Nov
 20:52); briefs that repeated earlier work 5 of 18; STATUS drifts found by the record's review 4; cluster results in
 STATUS without a referee 5; Fable on non-structural lanes about half of its lanes (M39, M46, M48, M49).
 
-Still to do, before round 9's first lane (1 and 2 done 20 Nov: 4f51d93 and the knowledge commit; 3 open):
+Still to do, before round 9's first lane (1 and 2 done 20 Nov: 4f51d93, bb26c1a; 3 open; then the STATUS ->
+knowledge-graph migration, see the proposal below):
 1. Rewrite `rounds/R9/STATUS.md` into the new structure (content unchanged; grades quoted from REVIEW verdicts; job
    state moved out), then a fresh check that nothing was lost or changed.
 2. Migrate `KNOWLEDGE.md` into `knowledge/` (decision a), which is also round 8's knowledge review (decision b), then a
@@ -273,31 +274,41 @@ Still to do, before round 9's first lane (1 and 2 done 20 Nov: 4f51d93 and the k
    `knowledge/INDEX.md`.
 3. The OUT-row script (decision g).
 
-### Proposal: a fact graph behind STATUS.md (the user and the orchestrator, 20 Nov; after the migrations)
+### Proposal: a knowledge graph of facts instead of STATUS.md (the user and the orchestrator, 20 Nov)
 
 Inspired by Danus (github.com/frenzymath/Danus, `danus/core/DATA_MODEL.md`): one markdown file per verified fact with a
 YAML header (content-hashed id, predecessors = the dependency edges, glossary, references), statement and proof in the
 body; no status field (only verifier-accepted facts exist); revocation moves a fact and all its descendants to
-`_revoked/` with a log; a keyword index is rebuilt on demand, never stored. Danus as a system does not fit us (an LLM
-verifier of natural-language proofs; no evidence levels, cluster or checker programs; codex-bound; it needs an
-isolated host). The data model does: it would make "one home per fact" hold by construction, make the trust base
-explicit and make revocation mechanical.
+`_revoked/` with a log; the overview is computed on demand and never stored, "so no double-write drift". Danus as a
+system does not fit us (an LLM verifier of natural-language proofs; no evidence levels, cluster or checker programs;
+codex-bound); we will not pilot it (the user). Its data model fits: "one home per fact" holds by construction, the
+trust base becomes explicit, revocation becomes mechanical.
 
 Design for us:
-- `facts/<id>.md`, plain text in git. Header fields: `id`, `title`, `statement` (with hypotheses), `supersedes`,
-  `evidence` (a list: level, grade, the REVIEW verdict it is quoted from, files, `depends_on` ids), `status`
-  (open / partial / proved / refuted / superseded). Body: short notes and pointers, no proofs (they stay in the lanes).
+- `knowledge/graph/<id>.md`, plain text in git, global (not per round). Header fields: `id`, `title`, `statement`
+  (with hypotheses), `supersedes`, `status` (open / partial / proved / refuted / superseded), `evidence` (a list:
+  level, grade, the REVIEW verdict it is quoted from, scope, files, `depends_on` ids). Body: short notes and pointers;
+  proofs stay in the lanes.
 - Ids: the first 8 hex digits of SHA-256 of the statement and hypotheses as written at creation. The statement is
-  frozen; restating it (e.g. stage 9 -> stage 10) creates a new fact with `supersedes`. Title, evidence and status
-  change without changing the id. Parallel lanes need no counter. References carry both: `[[3f9a1c07|(ii-a) first
+  frozen; restating it (e.g. stage 9 -> stage 10) creates a new fact with `supersedes`. Title, status and evidence
+  change without changing the id; parallel lanes need no counter. References carry both, `[[3f9a1c07|(ii-a) first
   target]]`; existing short names ((AX)(ii-a), Theorem A0^(2)) become titles.
-- Tools and engines are facts too (qexp with Fact E, CORE10, M25's line system, the certificate checkers), so a
-  dependency on an exporter is an edge.
-- A script renders `rounds/<current>/STATUS.md` from `facts/` and checks: references resolve and their titles match;
-  no fact is graded above what it depends on; every grade names a verdict that exists; revoking a fact (a bug in an
-  exporter or checker) lists every descendant. STATUS.md is then a generated view, never edited by hand.
+- Open questions are facts with status `open`; tools and engines are facts too (qexp with Fact E, CORE10, M25's line
+  system, the certificate checkers), so a dependency on an exporter is an edge.
+- No written STATUS.md. A command (e.g. `swarm/sw status [--topic AX] [--open]`) renders the overview on demand from
+  the graph: grouped by statement, with title, id, level, grade and what is open; filters let a lane read only what
+  concerns it. The same script checks the graph: references resolve and their titles match; no fact is graded above
+  what it depends on; every quoted verdict exists; revoking a fact (a bug in an exporter or checker) lists every
+  descendant. At a round's close it may write a snapshot `rounds/R<n>/STATUS.md` marked "generated; do not edit".
+- Per-round STATUS copies end; a round keeps `LANES.md`, `IDEAS.md`, `JOBS.md`, `BULLETIN.md`, `RESULTS.md`.
 - Unlike Danus, CLAIMs mod p and numerical results are facts with their level, since they guide the work.
+- The knowledge index can be generated the same way, from a one-line summary field in each entry of the topic files,
+  so that neither overview is ever written by hand.
+- What stays written by hand: the fact files, the knowledge entries, `RESULTS.md` ("what we understand now"),
+  `IDEAS.md` with the ledger. Their size is judged by the writer, not capped; the cleanup cycles prune them.
 
-Cost: about a day for one agent (the files from the new STATUS.md, whose `###` subsections map almost one-to-one to
-facts; the script; a fresh check). Decide after the migrations are committed. No pilot of Danus itself (the user,
-20 Nov).
+Migration (next step, the user, 20 Nov): one agent fixes the schema, writes the render-and-check script with tests and
+turns each `###` subsection of `rounds/R9/STATUS.md` into fact files (plus the tool facts); a fresh agent checks that
+the rendered overview says what STATUS.md says (nothing lost, no grade or scope changed) and that the checks run; then
+the rules switch to the graph and `rounds/R9/STATUS.md` becomes a generated snapshot.
+

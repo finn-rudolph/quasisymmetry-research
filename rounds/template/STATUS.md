@@ -10,7 +10,7 @@ Format (`rules/ORCH.md`, "Keeping the files clean"): one `###` subsection per st
 `####` subsections for the parts of a statement, or a table with short cells; lines at most about 120 characters.
 Each subsection gives the grade (quoted from a named REVIEW verdict), the scope (stage, parameter range, primes,
 engines) and pointers; proofs, numbers and discussion stay in the lanes' `REVIEW.md`, `theorem.md`, `result.md`. No
-job IDs or running states (those live in `JOBS.md`). Budget about 15 KB. When a statement changes, rewrite its
+job IDs or running states (those live in `JOBS.md`). When a statement changes, rewrite its
 subsection; do not append.
 
 ## Goal

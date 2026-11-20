@@ -1,4 +1,4 @@
-Last updated 2026-11-20 11:54 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 12:37 by the orchestrator (Claude Opus 5.5)
 
 # Rules for the orchestrator
 
@@ -76,17 +76,19 @@ Also binding: `rules/COMMON.md`; cluster work: `rules/CLUSTER.md`. Working state
 
 A round is a set of lanes the user starts together; the user decides when it ends.
 - Closing round `R<n>`:
-  1. Record (policy of 20 Nov): a drafter writes `rounds/R<n>/RESULTS.md`, one or two pages "what we understand now":
+  1. Record (policy of 20 Nov): a drafter writes `rounds/R<n>/RESULTS.md`, a short account "what we understand now":
      mechanisms, surprises, what changed in the picture of the problem, with pointers to `STATUS.md` and the ledger in
      `IDEAS.md`; it does not restate `STATUS.md`. A fresh referee checks it against the sources and, in the same
      review, checks every grade in `STATUS.md` against the REVIEW verdict it quotes; it writes `RESULTS_REVIEW.md`; the
      orchestrator applies the corrections and the STATUS changes.
-  2. Knowledge review (policy of 20 Nov): Opus agents at effort xhigh, fresh context, review the entries of the
-     knowledge base added or changed in the round and those the record marks as superseded; every third round
-     (R12, R15, ...) the whole base. They check entries against their sources, merge duplicates, rewrite entries that
-     collected updates, and move superseded entries to `knowledge/archive.md` (never delete). They give the
-     orchestrator a table: entry -> kept / rewritten / merged / archived, with the reason. The orchestrator checks
-     that no live lesson was lost and commits. Done before the next round's first lane is launched.
+  2. Cleanup cycle (policy of 20 Nov): Opus agents at effort xhigh, fresh context, review what the round added or
+     changed in the maintained files: the knowledge base (entries, attempts ledger), the round's `IDEAS.md`, `STATUS.md`
+     (later the fact graph), the rules, `INDEX.md`, the templates; every third round (R12, R15, ...) all of them. They
+     check entries against their sources, merge duplicates, rewrite what collected updates, remove what is no longer
+     relevant to a future decision (superseded knowledge entries go to `knowledge/archive.md`, never deleted), and
+     tighten text that says too much. They give the orchestrator a table: item -> kept / rewritten / merged /
+     archived / removed, with the reason. The orchestrator checks that nothing live was lost and commits. Done before
+     the next round's first lane is launched.
   3. A closing note at the top of the round's `LANES.md` and `STATUS.md` and a last row or line in `JOBS.md` and
      `BULLETIN.md`, pointing to the next round. From then on the round's files are frozen. The round's `IDEAS.md` is
      closed in the same way: open ideas and unexplained regularities move to the next round's `IDEAS.md` with their
@@ -117,10 +119,10 @@ A round is a set of lanes the user starts together; the user decides when it end
   subsection per statement; inside it short bullets, `####` subsections for the parts of a statement, or tables with
   short cells; lines at most about 120 characters, never one giant line. Each subsection gives the grade (quoted from
   the REVIEW verdict it names, e.g. "ACCEPTED (M57 REVIEW, verdict 3)"), the scope and pointers; details stay in the
-  lanes' `REVIEW.md`; no job IDs or running states. Budget about 15 KB. Rewrite a subsection when its statement
+  lanes' `REVIEW.md`; no job IDs or running states. Rewrite a subsection when its statement
   changes; updated at every referee verdict and every refereed cluster result.
 - Knowledge base (policy of 20 Nov; migrated from `KNOWLEDGE.md` on 20 Nov, `knowledge/review_log.md`):
-  - `knowledge/INDEX.md`, always read (budget about 15 KB): one line per entry with its number, tags, the lesson in one
+  - `knowledge/INDEX.md`, always read: one line per entry with its number, tags, the lesson in one
     sentence with its scope, and a pointer; tool pitfalls that can silently falsify a result, stated in full.
   - Three topic files, read on demand: `mathematics.md`, `methods.md` (methods and tools: Gröbner bases, msolve,
     certificates, numerics, the cluster), `process.md`.
@@ -129,9 +131,11 @@ A round is a set of lanes the user starts together; the user decides when it end
   - `knowledge/archive.md`: superseded entries, each with what superseded it.
   Lessons and attempts only, never results (those are in `STATUS.md`). When an entry changes, rewrite it; do not append
   updates. Reviewed at every round's close ("A round's life").
-- Length limits are kept: prior-art checks one page, REVIEWs two pages, bulletin lines 300 characters; longer
-  material goes into a separate file that the page points to.
-- `WORKING_MEM.md`: under a page, rewritten (not appended) at every change of state. `INDEX.md`: when a file or
+- No hard size limits for files (the user, 20 Nov): every agent judges critically whether what it writes is sensible
+  and relevant for its reader, says each thing once, points to sources instead of restating them, and leaves out what
+  no future decision needs. The cleanup cycles ("A round's life") remove what has become irrelevant. Technical limits
+  stay: a bulletin line is cut at 300 characters by `swarm/sw`; nothing larger than 2 MB in git.
+- `WORKING_MEM.md`: short, rewritten (not appended) at every change of state. `INDEX.md`: when a file or
   directory is added or removed.
 - The orchestrator's memory files outside the repository only point to `INDEX.md` and `WORKING_MEM.md`.
 - Commit only named paths, never `git commit -a`: running lanes edit tracked files concurrently (19 Nov: an ORCH

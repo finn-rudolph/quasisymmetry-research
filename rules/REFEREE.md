@@ -1,4 +1,4 @@
-Last updated 2026-11-20 11:54 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 12:37 by the orchestrator (Claude Opus 5.5)
 
 # Rules for referees and prior-art checkers
 
@@ -26,7 +26,8 @@ Input: the lane's `swarm/<ID>/MISSION.md`, `result.md`, `NOTES.md`, its proofs a
    - **Ideas and unexplained observations**: what the lane raised or found and did not follow or explain (for the
      round's `IDEAS.md`).
    - **Open ends**: pending cluster requests, the smallest next steps.
-   At most two pages (policy of 20 Nov); longer material goes into `swarm/<ID>/REVIEW_details.md`, pointed to.
+   No hard length limit (the user, 20 Nov): write what the orchestrator and the next agents need, each thing once,
+   with pointers instead of restated detail.
    An exploration lane (no required result) is refereed the same way for what it claims; say which of its
    observations are new.
 Later results about the lane's statements (for example cluster outcomes) are checked by a cluster-result check (below)
@@ -45,10 +46,10 @@ together.
 
 Input: the proposed brief (`swarm/<ID>/MISSION.md`, not yet launched) or, for a short lane, the question of at most
 ten lines agreed by the orchestrator and the user (`rules/ORCH.md`, "A lane's life"); then the same agent also writes
-`MISSION.md`. Read `knowledge/INDEX.md`, `knowledge/attempts.md` (the ledger of attempts), `rounds/<current>/STATUS.md`, the round's
-`IDEAS.md`, and search the repository (`swarm/*/result.md`, `swarm/*/REVIEW.md`, `swarm/ORCH/referee_round*.md`, `reports/`,
-the bulletins) for earlier attempts at the same question or method.
-Write `swarm/<ID>/PRIOR_ART.md` (at most one page; longer material in `PRIOR_ART_details.md`, pointed to):
+`MISSION.md`. Read `knowledge/INDEX.md`, `knowledge/attempts.md` (the ledger of attempts), `rounds/<current>/STATUS.md`,
+the round's `IDEAS.md`, and search the repository (`swarm/*/result.md`, `swarm/*/REVIEW.md`,
+`swarm/ORCH/referee_round*.md`, `reports/`, the bulletins) for earlier attempts at the same question or method.
+Write `swarm/<ID>/PRIOR_ART.md` (as short as the matter allows; no hard limit):
 - **Closest earlier attempts**: lane, what it did, what came out, file pointers.
 - **What is new** in the proposal compared with them (or: nothing).
 - **Expected failure mode**: where, from what is known, the approach is most likely to stop, and why.
