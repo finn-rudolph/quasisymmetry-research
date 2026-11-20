@@ -1,0 +1,29 @@
+host node1295 job 29628299 start 2026-11-19T05:07:48-05:00: python swarm/M49/cluster/ocert.py cert 12
+mode 3d, 12 prime files, 2429 entries, support sizes {0: 1276, 1: 1617}
+  P = 2147483647 class 0: 1276 unknowns, 1168 entries, 424 check points, entries failing the check: 0   5s
+  P = 2147483647 class 1: 1617 unknowns, 1261 entries, 83 check points, entries failing the check: 0   11s
+  P = 2147483629 class 0: 1276 unknowns, 1168 entries, 424 check points, entries failing the check: 0   16s
+  P = 2147483629 class 1: 1617 unknowns, 1261 entries, 83 check points, entries failing the check: 0   23s
+  P = 2147483587 class 0: 1276 unknowns, 1168 entries, 424 check points, entries failing the check: 0   27s
+  P = 2147483587 class 1: 1617 unknowns, 1261 entries, 83 check points, entries failing the check: 0   34s
+  P = 2147483579 class 0: 1276 unknowns, 1168 entries, 424 check points, entries failing the check: 0   39s
+  P = 2147483579 class 1: 1617 unknowns, 1261 entries, 83 check points, entries failing the check: 0   45s
+  P = 2147483563 class 0: 1276 unknowns, 1168 entries, 424 check points, entries failing the check: 0   50s
+  P = 2147483563 class 1: 1617 unknowns, 1261 entries, 83 check points, entries failing the check: 0   56s
+  P = 2147483549 class 0: 1276 unknowns, 1168 entries, 424 check points, entries failing the check: 0   61s
+  P = 2147483549 class 1: 1617 unknowns, 1261 entries, 83 check points, entries failing the check: 0   68s
+  P = 2147483543 class 0: 1276 unknowns, 1168 entries, 424 check points, entries failing the check: 0   72s
+  P = 2147483543 class 1: 1617 unknowns, 1261 entries, 83 check points, entries failing the check: 0   79s
+  P = 2147483497 class 0: 1276 unknowns, 1168 entries, 424 check points, entries failing the check: 0   84s
+  P = 2147483497 class 1: 1617 unknowns, 1261 entries, 83 check points, entries failing the check: 0   90s
+  P = 2147483489 class 0: 1276 unknowns, 1168 entries, 424 check points, entries failing the check: 0   95s
+  P = 2147483489 class 1: 1617 unknowns, 1261 entries, 83 check points, entries failing the check: 0   101s
+  P = 2147483477 class 0: 1276 unknowns, 1168 entries, 424 check points, entries failing the check: 0   106s
+  P = 2147483477 class 1: 1617 unknowns, 1261 entries, 83 check points, entries failing the check: 0   113s
+  P = 2147483423 class 0: 1276 unknowns, 1168 entries, 424 check points, entries failing the check: 0   117s
+  P = 2147483423 class 1: 1617 unknowns, 1261 entries, 83 check points, entries failing the check: 0   124s
+  P = 2147483399 class 0: 1276 unknowns, 1168 entries, 424 check points, entries failing the check: 0   129s
+  P = 2147483399 class 1: 1617 unknowns, 1261 entries, 83 check points, entries failing the check: 0   135s
+G3: 57543 non-zero coefficients, 0 failed (not reconstructed from 11 primes or wrong at the check prime), max bits(num) + bits(den) = 184, modulus 341 bits   137s
+RESULT: certificate written
+rc=0 end 2026-11-19T05:10:06-05:00

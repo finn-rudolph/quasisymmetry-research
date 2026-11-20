@@ -1,0 +1,39 @@
+host node2308 job 29699466 start 2026-11-19T18:35:25-05:00: L1CERT_OUT=~ /usr/bin/time -v python swarm/M55/cluster/l1cert.py recon degasc
+[   13.7s] 240 primes (dropped, other deg D: []); deg D = 1001, numerator degree <= 1005, non-zero unknowns 2819
+[   18.2s] slots 2836916, non-zero at some prime 1385112
+[  168.2s] Garner digits over 239 primes done
+[  267.4s] integers assembled: modulus 7409 bits
+[  400.2s]   200000 / 1384110 entries; 111954 via y-ratrec, 34515 via x-ratrec, 13424 failed; L 5521 bits; maxrss 7.9 GB
+[  434.0s]   400000 / 1384110 entries; 269520 via y-ratrec, 34515 via x-ratrec, 13424 failed; L 5521 bits; maxrss 7.9 GB
+[  467.4s]   600000 / 1384110 entries; 428901 via y-ratrec, 34515 via x-ratrec, 13424 failed; L 5521 bits; maxrss 7.9 GB
+[  498.3s]   800000 / 1384110 entries; 561370 via y-ratrec, 34515 via x-ratrec, 13424 failed; L 5521 bits; maxrss 7.9 GB
+[  529.7s]   1000000 / 1384110 entries; 706193 via y-ratrec, 34515 via x-ratrec, 13424 failed; L 5521 bits; maxrss 7.9 GB
+[  559.3s]   1200000 / 1384110 entries; 820915 via y-ratrec, 34515 via x-ratrec, 13424 failed; L 5521 bits; maxrss 7.9 GB
+[  585.2s] rational reconstruction: 456707 by the common denominator, 892888 by y-ratrec, 34515 by x-ratrec (L 5521 bits), 13424 failed
+[  593.2s] check at 2147478649: 21091 mismatches; max bits(num)+bits(den) = 10240
+RESULT: MORE PRIMES NEEDED (34515 of 1385112 coefficients not reconstructed or not checked)
+Command exited with non-zero status 3
+	Command being timed: "python swarm/M55/cluster/l1cert.py recon degasc"
+	User time (seconds): 562.40
+	System time (seconds): 27.84
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 9:55.17
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 8284904
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 492
+	Minor (reclaiming a frame) page faults: 14448459
+	Voluntary context switches: 3708
+	Involuntary context switches: 2372
+	Swaps: 0
+	File system inputs: 3418240
+	File system outputs: 96
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 3
+rc=3 end 2026-11-19T18:45:20-05:00

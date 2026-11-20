@@ -1,4 +1,4 @@
-Last updated 2026-11-18 16:44 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-19 19:51 by the orchestrator (Claude Opus 5.5)
 
 # Rules for every agent (lanes, referees, checkers, orchestrator)
 
@@ -23,7 +23,9 @@ Role-specific rules: `rules/LANE.md`, `rules/REFEREE.md`, `rules/ORCH.md`, `rule
 - Never commit cluster user names, cluster home paths or e-mail addresses (strip them from logs first).
 - Commit trailer: `Co-Authored-By: <model> <noreply@anthropic.com>` (Codex lanes: `Co-Authored-By: Codex
   <noreply@openai.com>`; `swarm/sw` adds it).
-- Nothing larger than 2 MB in git (`swarm/sw` refuses it); `*.log` and `*.out` are ignored.
+- Nothing larger than 2 MB in git (`swarm/sw` refuses it); `*.log` and `*.out` are ignored (except under
+  `rounds/*/cluster_out/`). A file cited as evidence in `result.md`, `theorem.md`, `REVIEW.md`, `STATUS.md` or `JOBS.md`
+  must be in git: write such output to `.txt` (or `git add -f` it), and check with `git ls-files` before citing it.
 
 ## Evidence levels (use these words)
 

@@ -28,3 +28,7 @@ __pycache__/
 
 # Generated build transcript
 /reports/build_output.txt
+
+# Cluster outputs copied into a round are evidence: keep their logs (ORCH, 19 Nov)
+!rounds/*/cluster_out/**/*.out
+!rounds/*/cluster_out/**/*.log

@@ -1,0 +1,41 @@
+host node1804 job 29702240 start 2026-11-19T18:58:03-05:00: L1CERT_OUT=~ /usr/bin/time -v python swarm/M55/cluster/l1cert.py recon degasc
+[  109.1s] 240 primes (dropped, other deg D: []); deg D = 1001, numerator degree <= 1005, non-zero unknowns 2819
+[  259.8s] slots 2836916, non-zero at some prime 1385112
+[  473.8s] Garner digits over 239 primes done
+[  576.3s] integers assembled: modulus 7409 bits
+[  577.5s] D: 1002 of 1002 coefficients reconstructed, L 3493 bits
+[  691.9s]   pass 1: 200000 / 1384110 entries; {'fast': 53531, 'y': 111954, 'x': 0, 'fail': 0}; open 34515; L 5521 bits; maxrss 7.9 GB
+[  722.8s]   pass 1: 400000 / 1384110 entries; {'fast': 95965, 'y': 269520, 'x': 0, 'fail': 0}; open 34515; L 5521 bits; maxrss 7.9 GB
+[  753.2s]   pass 1: 600000 / 1384110 entries; {'fast': 136584, 'y': 428901, 'x': 0, 'fail': 0}; open 34515; L 5521 bits; maxrss 7.9 GB
+[  781.4s]   pass 1: 800000 / 1384110 entries; {'fast': 204115, 'y': 561370, 'x': 0, 'fail': 0}; open 34515; L 5521 bits; maxrss 7.9 GB
+[  810.0s]   pass 1: 1000000 / 1384110 entries; {'fast': 259292, 'y': 706193, 'x': 0, 'fail': 0}; open 34515; L 5521 bits; maxrss 7.9 GB
+[  836.8s]   pass 1: 1200000 / 1384110 entries; {'fast': 344570, 'y': 820915, 'x': 0, 'fail': 0}; open 34515; L 5521 bits; maxrss 7.9 GB
+[  860.2s] pass 1: {'fast': 456707, 'y': 892888, 'x': 0, 'fail': 0}; open 34515 (incl. 0 of D); L 5521 bits
+[  866.6s] pass 2 (DB 512): {'fast': 456707, 'y': 927403, 'x': 0, 'fail': 0}; open 0; L 5521 bits
+[  866.6s] rational reconstruction: 456707 by the common denominator, 927403 by y-ratrec, 0 by x-ratrec (L 5521 bits), 0 failed
+[  873.3s] check at 2147478649: 0 mismatches; max bits(num)+bits(den) = 10304
+[  931.3s] RESULT: certificate written: ~ (3107546537 bytes, content sha256 47e87056b560d3a8c8315b1ba94b8c8524e4e451d0c170d71e8849e847aa4436)
+	Command being timed: "python swarm/M55/cluster/l1cert.py recon degasc"
+	User time (seconds): 526.01
+	System time (seconds): 384.21
+	Percent of CPU this job got: 97%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 15:33.16
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 12598188
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 475
+	Minor (reclaiming a frame) page faults: 16725069
+	Voluntary context switches: 66895
+	Involuntary context switches: 2496
+	Swaps: 0
+	File system inputs: 3380272
+	File system outputs: 6069544
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+rc=0 end 2026-11-19T19:13:36-05:00

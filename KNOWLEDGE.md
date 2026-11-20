@@ -1,4 +1,4 @@
-Last updated 2026-11-19 19:08 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-19 19:51 by the orchestrator (Claude Opus 5.5)
 
 # Knowledge base: lessons across all rounds
 
@@ -786,3 +786,13 @@ K1-K37: added 2026-11-18, extracted from rounds 1-7 by three agents and merged b
   served as its check (M49, M50, M54, M55).
 - Evidence: record. Source: `rounds/R8/LANES.md` (rows M40-M60), `swarm/M4x-M6x/PRIOR_ART.md`; added 2026-11-19 by
   the orchestrator
+
+### K69. Evidence that git ignores is not in the record
+- Lesson: `*.out` and `*.log` are git-ignored (a LaTeX rule), and `git add` of a directory skips them silently. In round
+  8, cited evidence existed only on the workstation: M55's Singular checks with fault controls (`runs/*.v2.out`), the
+  L1CERT, OCERT and CORE10 cluster logs copied into `cluster_out/`, and M48/M50 logs named in NOTES and result files
+  (23 cited files in all, 7 of them over 2 MB). Rule since 19 Nov (`rules/COMMON.md`): cited evidence goes to `.txt` or
+  is force-added; `cluster_out/` logs are tracked. Referees: check with `git ls-files` that cited files are in git.
+- Evidence: record (scan of ignored files named in tracked .md files, 19 Nov). Source: M55 finishing agent; ORCH
+  commits; added 2026-11-19 by the orchestrator
+

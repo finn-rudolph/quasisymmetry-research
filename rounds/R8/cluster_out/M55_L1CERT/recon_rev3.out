@@ -1,0 +1,44 @@
+host node1804 job 29702241 start 2026-11-19T18:58:03-05:00: L1CERT_OUT=~ /usr/bin/time -v python swarm/M55/cluster/l1cert.py recon rev
+[  218.8s] 240 primes (dropped, other deg D: []); deg D = 1100, numerator degree <= 1104, non-zero unknowns 3510
+[  303.5s] slots 3879651, non-zero at some prime 1895554
+[  626.4s] Garner digits over 239 primes done
+[  747.9s] integers assembled: modulus 7409 bits
+[  749.2s] D: 828 of 1101 coefficients reconstructed, L 3707 bits
+[  799.3s]   pass 1: 200000 / 1894453 entries; {'fast': 14345, 'y': 182687, 'x': 0, 'fail': 0}; open 2968; L 4547 bits; maxrss 10.8 GB
+[  840.3s]   pass 1: 400000 / 1894453 entries; {'fast': 38406, 'y': 358626, 'x': 0, 'fail': 0}; open 2968; L 4547 bits; maxrss 10.8 GB
+[  879.9s]   pass 1: 600000 / 1894453 entries; {'fast': 71875, 'y': 525157, 'x': 0, 'fail': 0}; open 2968; L 4547 bits; maxrss 10.8 GB
+[  919.2s]   pass 1: 800000 / 1894453 entries; {'fast': 107631, 'y': 689401, 'x': 0, 'fail': 0}; open 2968; L 4547 bits; maxrss 10.8 GB
+[  961.1s]   pass 1: 1000000 / 1894453 entries; {'fast': 146188, 'y': 850844, 'x': 0, 'fail': 0}; open 2968; L 4547 bits; maxrss 10.8 GB
+[ 1002.1s]   pass 1: 1200000 / 1894453 entries; {'fast': 187019, 'y': 1010013, 'x': 0, 'fail': 0}; open 2968; L 4547 bits; maxrss 10.8 GB
+[ 1043.7s]   pass 1: 1400000 / 1894453 entries; {'fast': 224472, 'y': 1172560, 'x': 0, 'fail': 0}; open 2968; L 4547 bits; maxrss 10.8 GB
+[ 1084.7s]   pass 1: 1600000 / 1894453 entries; {'fast': 259244, 'y': 1337788, 'x': 0, 'fail': 0}; open 2968; L 4547 bits; maxrss 10.8 GB
+[ 1124.7s]   pass 1: 1800000 / 1894453 entries; {'fast': 298411, 'y': 1498621, 'x': 0, 'fail': 0}; open 2968; L 4547 bits; maxrss 10.8 GB
+[ 1142.3s] pass 1: {'fast': 341386, 'y': 1550099, 'x': 0, 'fail': 0}; open 3241 (incl. 273 of D); L 4547 bits
+[ 1143.1s] pass 2 (DB 512): {'fast': 341386, 'y': 1553340, 'x': 0, 'fail': 0}; open 0; L 4547 bits
+[ 1143.1s] rational reconstruction: 341386 by the common denominator, 1553340 by y-ratrec, 0 by x-ratrec (L 4547 bits), 0 failed
+[ 1153.3s] check at 2147478649: 0 mismatches; max bits(num)+bits(den) = 8893
+[ 1236.3s] RESULT: certificate written: ~ (4387273158 bytes, content sha256 97e0d85eaadf9235c27a792f4deda9db0a7e3ea3e93a9acf3cca42201448c804)
+	Command being timed: "python swarm/M55/cluster/l1cert.py recon rev"
+	User time (seconds): 716.45
+	System time (seconds): 498.63
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 20:38.54
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 17467512
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1673
+	Minor (reclaiming a frame) page faults: 22493159
+	Voluntary context switches: 81878
+	Involuntary context switches: 2695
+	Swaps: 0
+	File system inputs: 4604856
+	File system outputs: 8569032
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+rc=0 end 2026-11-19T19:18:41-05:00

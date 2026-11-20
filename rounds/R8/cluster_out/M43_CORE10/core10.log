@@ -1,0 +1,25 @@
+raw conditions: 55, 26.9s
+  new guard s0 value at p0 3/2
+  pass 9: eliminated a6v (stage 9, pivot -34560*g0*s0), 54 polys, max terms 23429, 28.6s, RSS 300 MB
+  pass 9: eliminated ni6 (stage 9, pivot 2880*g0^3), 53 polys, max terms 33511, 30.6s, RSS 323 MB
+  new guard h0 value at p0 1
+  pass 9: eliminated nr6 (stage 9, pivot -46080*h0*g0), 52 polys, max terms 43177, 33.5s, RSS 369 MB
+  pass 9: eliminated a5v (stage 8, pivot -3840*g0*s0), 51 polys, max terms 61157, 37.3s, RSS 415 MB
+  pass 9: eliminated ni5 (stage 8, pivot -480*g0^2), 50 polys, max terms 77810, 42.8s, RSS 499 MB
+  pass 9: eliminated nr5 (stage 8, pivot 3840*h0*g0), 49 polys, max terms 90258, 49.8s, RSS 582 MB
+  pass 9: eliminated a4v (stage 7, pivot -384*g0*s0), 48 polys, max terms 99545, 58.5s, RSS 680 MB
+  pass 9: eliminated ni4 (stage 7, pivot -48*g0^2), 47 polys, max terms 124306, 68.7s, RSS 803 MB
+  pass 9: eliminated nr4 (stage 7, pivot 384*h0*g0), 46 polys, max terms 130511, 81.9s, RSS 937 MB
+  pass 9: eliminated s4v (stage 9, pivot -12288*h0^3*g0^4*s0), 45 polys, max terms 123901, 95.8s, RSS 1064 MB
+  pass 9: eliminated a3v (stage 6, pivot -24*g0*s0), 44 polys, max terms 125545, 110.3s, RSS 1189 MB
+  pass 9: eliminated ni3 (stage 7, pivot 48*h0), 43 polys, max terms 121970, 124.9s, RSS 1318 MB
+  pass 9: eliminated s3v (stage 8, pivot 1536*h0^3*g0^3*s0), 42 polys, max terms 109186, 139.4s, RSS 1447 MB
+  pass 9: eliminated a2v (stage 5, pivot 8*s0), 25 polys, max terms 51322, 155.8s, RSS 1523 MB
+  pass 10: eliminated a7v (stage 10, pivot 7927234560*h0^6*g0^3*s0^6), 22 polys, max terms 49287, 159.3s, RSS 1658 MB
+  pass 10: eliminated ni7 (stage 10, pivot 330301440*h0^6*g0^4*s0^5), 21 polys, max terms 49275, 160.5s, RSS 1701 MB
+  pass 10: eliminated nr7 (stage 10, pivot 1321205760*h0^7*g0^3*s0^5), 20 polys, max terms 49275, 162.8s, RSS 1740 MB
+  pass 10: eliminated s5v (stage 10, pivot 15728640*h0^7*g0^3*s0^4), 19 polys, max terms 40435, 165.1s, RSS 1776 MB
+pass 9 vars ['h0', 'g0', 's0', 's1v', 's2v', 'nr2', 'nr3', 'ni2'] n 5 tdeg [15, 19, 12, 16, 22] terms [1829, 6698, 783, 3301, 14032]
+pass 10 vars ['h0', 'g0', 's0', 's1v', 's2v', 'nr2', 'nr3', 'ni2'] n 19 tdeg [15, 19, 12, 16, 22, 21, 25, 17, 18, 22, 21, 20, 21, 15, 13, 25, 22, 27, 22] terms [1829, 6698, 783, 3301, 14032, 8349, 25180, 4262, 4285, 14207, 10767, 8446, 8352, 1829, 1058, 25179, 14032, 40435, 14032]
+guards ['g0', 's0', 'h0']
+done 186.4s

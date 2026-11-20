@@ -1,0 +1,12 @@
+host node1391 job 29702246 start 2026-11-19T19:23:28-05:00: L1CERT_OUT=~ python swarm/M55/cluster/l1cert.py gcd degasc rev
+[  380.3s] degrees of D: [1001, 1100]
+[  380.3s] gcd: degree 13, factors [('x', 13)]
+[  380.3s] RESULT: gcd IS a product of the guards ['x']
+[  382.8s] L1.degasc.cert.json: deg D = 1001, factors (degree, multiplicity): [(964, 1), (1, 13), (12, 1), (4, 1), (2, 2), (2, 1), (2, 1)]
+[  382.8s]     low-degree factor x ^ 13
+[  382.8s]     low-degree factor 824*x^2 + (-21) ^ 1
+[  382.8s]     low-degree factor 35978*x^2 + (-25) ^ 1
+[  382.8s]     low-degree factor 2323638922449785277173096*x^2 + 50981803122257672311125 ^ 2
+[  387.8s] L1.rev.cert.json: deg D = 1100, factors (degree, multiplicity): [(1048, 1), (22, 1), (1, 14), (6, 1), (6, 1), (4, 1)]
+[  387.8s]     low-degree factor x ^ 14
+rc=0 end 2026-11-19T19:29:57-05:00

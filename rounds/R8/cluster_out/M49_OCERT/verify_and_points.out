@@ -1,0 +1,38 @@
+host node1319 job 29628300 start 2026-11-19T05:12:50-05:00: python swarm/M49/cluster/ocert.py verify
+certificate cert_full.json.out: mode 3d, 2429 non-zero entries, max total degree of a numerator 29, primes used 12   0s
+Phi built: non-zero coefficients per row [64, 126, 43, 87, 179, 131, 226, 87, 94, 174, 158, 126, 131, 64, 43, 226, 179, 294, 179]   1s
+  (n) violations 0;  (b) 722 identities Lam_s(Phi_j) = 0, violations 0   2s
+  (a) variable 0 done: 234 identities so far, 688 products, violations 0, (variable, column) pairs skipped (incomplete columns) 0   2s
+  (a) variable 1 done: 2268 identities so far, 10429 products, violations 0, (variable, column) pairs skipped (incomplete columns) 0   2s
+  (a) variable 2 done: 3592 identities so far, 14444 products, violations 0, (variable, column) pairs skipped (incomplete columns) 0   2s
+  (a) variable 3 done: 4608 identities so far, 17339 products, violations 0, (variable, column) pairs skipped (incomplete columns) 0   2s
+  (a) variable 4 done: 6307 identities so far, 23164 products, violations 0, (variable, column) pairs skipped (incomplete columns) 0   2s
+RESULT: CERTIFICATE VERIFIED: dim D_7(I(p)) >= 38 over Q(h0, g0, s0))  ((n) 0, (b) 0 of 722, (a) 0 of 6307 violations)
+at p0: dim of {elements of D supported in degree <= e}, e = 0..7: [1, 4, 9, 16, 23, 29, 35, 38]; differences [1, 3, 5, 7, 7, 6, 6, 3]
+negative control (entry (120, 22): numerator + x0), column 22 only: violations (n) 0, (b) 11, (a) 0 -> detected
+done 2s
+rc=0 end 2026-11-19T05:12:53-05:00
+P = 2147483647, seed 1000: 1700 points, 2429 entries each; stray non-zero values 0; violations (b),(a),(n) at 3 points: [0, 0, 0]; 261s
+P = 2147483629, seed 1001: 1700 points, 2429 entries each; stray non-zero values 0; violations (b),(a),(n) at 3 points: [0, 0, 0]; 260s
+P = 2147483423, seed 1010: 1700 points, 2429 entries each; stray non-zero values 0; violations (b),(a),(n) at 3 points: [0, 0, 0]; 253s
+P = 2147483399, seed 1011: 1700 points, 2429 entries each; stray non-zero values 0; violations (b),(a),(n) at 3 points: [0, 0, 0]; 257s
+P = 2147483353, seed 1012: 1700 points, 2429 entries each; stray non-zero values 0; violations (b),(a),(n) at 3 points: [0, 0, 0]; 257s
+P = 2147483323, seed 1013: 1700 points, 2429 entries each; stray non-zero values 0; violations (b),(a),(n) at 3 points: [0, 0, 0]; 258s
+P = 2147483269, seed 1014: 1700 points, 2429 entries each; stray non-zero values 0; violations (b),(a),(n) at 3 points: [0, 0, 0]; 260s
+P = 2147483249, seed 1015: 1700 points, 2429 entries each; stray non-zero values 0; violations (b),(a),(n) at 3 points: [0, 0, 0]; 261s
+P = 2147483237, seed 1016: 1700 points, 2429 entries each; stray non-zero values 0; violations (b),(a),(n) at 3 points: [0, 0, 0]; 260s
+P = 2147483179, seed 1017: 1700 points, 2429 entries each; stray non-zero values 0; violations (b),(a),(n) at 3 points: [0, 0, 0]; 265s
+P = 2147483171, seed 1018: 1700 points, 2429 entries each; stray non-zero values 0; violations (b),(a),(n) at 3 points: [0, 0, 0]; 264s
+P = 2147483137, seed 1019: 1700 points, 2429 entries each; stray non-zero values 0; violations (b),(a),(n) at 3 points: [0, 0, 0]; 250s
+P = 2147483587, seed 1002: 1700 points, 2429 entries each; stray non-zero values 0; violations (b),(a),(n) at 3 points: [0, 0, 0]; 257s
+P = 2147483123, seed 1020: 1700 points, 2429 entries each; stray non-zero values 0; violations (b),(a),(n) at 3 points: [0, 0, 0]; 260s
+P = 2147483077, seed 1021: 1700 points, 2429 entries each; stray non-zero values 0; violations (b),(a),(n) at 3 points: [0, 0, 0]; 258s
+P = 2147483069, seed 1022: 1700 points, 2429 entries each; stray non-zero values 0; violations (b),(a),(n) at 3 points: [0, 0, 0]; 260s
+P = 2147483059, seed 1023: 1700 points, 2429 entries each; stray non-zero values 0; violations (b),(a),(n) at 3 points: [0, 0, 0]; 257s
+P = 2147483579, seed 1003: 1700 points, 2429 entries each; stray non-zero values 0; violations (b),(a),(n) at 3 points: [0, 0, 0]; 254s
+P = 2147483563, seed 1004: 1700 points, 2429 entries each; stray non-zero values 0; violations (b),(a),(n) at 3 points: [0, 0, 0]; 258s
+P = 2147483549, seed 1005: 1700 points, 2429 entries each; stray non-zero values 0; violations (b),(a),(n) at 3 points: [0, 0, 0]; 256s
+P = 2147483543, seed 1006: 1700 points, 2429 entries each; stray non-zero values 0; violations (b),(a),(n) at 3 points: [0, 0, 0]; 260s
+P = 2147483497, seed 1007: 1700 points, 2429 entries each; stray non-zero values 0; violations (b),(a),(n) at 3 points: [0, 0, 0]; 262s
+P = 2147483489, seed 1008: 1700 points, 2429 entries each; stray non-zero values 0; violations (b),(a),(n) at 3 points: [0, 0, 0]; 263s
+P = 2147483477, seed 1009: 1700 points, 2429 entries each; stray non-zero values 0; violations (b),(a),(n) at 3 points: [0, 0, 0]; 261s

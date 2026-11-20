@@ -1,0 +1,5 @@
+host node1298 job 29702242 start 2026-11-19T19:16:07-05:00: L1CERT_OUT=~ python swarm/M55/cluster/l1cert.py verify degasc
+[  110.1s] verify: 2819 cofactor entries in 16 cofactors, deg D = 1001, content sha256 47e87056b560d3a8c8315b1ba94b8c8524e4e451d0c170d71e8849e847aa4436
+[  238.7s] RESULT: IDENTITY VERIFIED: D(t) * rhs = sum C_i F_i exactly in Q[t,k3v0,k3v1,k3v3,k4v0,k4v2,k4v4,k5v0,k5v1,k6v0,k6v2,T2] (rhs [((0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0), Fraction(1, 1))])
+[  389.9s] negative control (cofactor 43, monomial (0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1), t^1005 coefficient + 1/7): detected
+rc=0 end 2026-11-19T19:22:40-05:00
