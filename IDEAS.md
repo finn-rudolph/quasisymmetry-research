@@ -1,4 +1,4 @@
-Last updated 2026-11-20 11:13 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 11:43 by the orchestrator (Claude Opus 5.5)
 
 # Ideas for later
 
@@ -272,3 +272,33 @@ Still to do, before round 9's first lane:
    fresh check against the old file; then point `rules/COMMON.md`, `LANE.md`, `REFEREE.md`, `INDEX.md` to
    `knowledge/INDEX.md`.
 3. The OUT-row script (decision g).
+
+### Proposal: a fact graph behind STATUS.md (the user and the orchestrator, 20 Nov; after the migrations)
+
+Inspired by Danus (github.com/frenzymath/Danus, `danus/core/DATA_MODEL.md`): one markdown file per verified fact with a
+YAML header (content-hashed id, predecessors = the dependency edges, glossary, references), statement and proof in the
+body; no status field (only verifier-accepted facts exist); revocation moves a fact and all its descendants to
+`_revoked/` with a log; a keyword index is rebuilt on demand, never stored. Danus as a system does not fit us (an LLM
+verifier of natural-language proofs; no evidence levels, cluster or checker programs; codex-bound; it needs an
+isolated host). The data model does: it would make "one home per fact" hold by construction, make the trust base
+explicit and make revocation mechanical.
+
+Design for us:
+- `facts/<id>.md`, plain text in git. Header fields: `id`, `title`, `statement` (with hypotheses), `supersedes`,
+  `evidence` (a list: level, grade, the REVIEW verdict it is quoted from, files, `depends_on` ids), `status`
+  (open / partial / proved / refuted / superseded). Body: short notes and pointers, no proofs (they stay in the lanes).
+- Ids: the first 8 hex digits of SHA-256 of the statement and hypotheses as written at creation. The statement is
+  frozen; restating it (e.g. stage 9 -> stage 10) creates a new fact with `supersedes`. Title, evidence and status
+  change without changing the id. Parallel lanes need no counter. References carry both: `[[3f9a1c07|(ii-a) first
+  target]]`; existing short names ((AX)(ii-a), Theorem A0^(2)) become titles.
+- Tools and engines are facts too (qexp with Fact E, CORE10, M25's line system, the certificate checkers), so a
+  dependency on an exporter is an edge.
+- A script renders `rounds/<current>/STATUS.md` from `facts/` and checks: references resolve and their titles match;
+  no fact is graded above what it depends on; every grade names a verdict that exists; revoking a fact (a bug in an
+  exporter or checker) lists every descendant. STATUS.md is then a generated view, never edited by hand.
+- Unlike Danus, CLAIMs mod p and numerical results are facts with their level, since they guide the work.
+
+Cost: about a day for one agent (the files from the new STATUS.md, whose `###` subsections map almost one-to-one to
+facts; the script; a fresh check). Decide after the migrations are committed. A pilot of Danus itself on an
+explanation question (`rounds/R10/IDEAS.md`) would need an isolated cloud machine; consider it only after its paper
+shows results on open-ended questions.
