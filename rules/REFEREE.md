@@ -1,9 +1,9 @@
-Last updated 2026-11-18 10:16 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 11:12 by the orchestrator (Claude Opus 5.5)
 
 # Rules for referees and prior-art checkers
 
-Also binding: `rules/COMMON.md`. Both roles run as Opus at effort xhigh with fresh context, launched by the
-orchestrator. They write only the one file named below (and scratch files outside the repository) and do not commit.
+Also binding: `rules/COMMON.md`. All roles below run as Opus at effort xhigh with fresh context, launched by the
+orchestrator. They write only the files named below (and scratch files outside the repository) and do not commit.
 
 ## Referee (when a lane has ended)
 
@@ -18,24 +18,43 @@ Input: the lane's `swarm/<ID>/MISSION.md`, `result.md`, `NOTES.md`, its proofs a
    - **Verdicts**: one entry per result: statement (with hypotheses), grade, evidence, file, what is missing.
    - **Errors and overstatements**: with file and line; what the correct statement is.
    - **STATUS changes**: the exact lines of `rounds/<current>/STATUS.md` to add, change or remove.
-   - **KNOWLEDGE entries**: at most three, in the format of `KNOWLEDGE.md`, only lessons that would change a future
-     decision (an approach that failed and why, with its scope; a method that worked; a tool pitfall).
+   - **Knowledge changes** (policy of 20 Nov): only lessons that would change a future decision (an approach that
+     failed and why, with its scope; a method that worked; a tool pitfall). Prefer the replacement text of an existing
+     entry (rewrite it; never an "Update" bullet); a new entry only when none fits (at most two), in the entry format.
+     Plus one line per open statement the lane worked on for the attempts ledger (formulation, where it stopped,
+     scope, pointer).
+   - **Ideas and unexplained observations**: what the lane raised or found and did not follow or explain (for the
+     round's `IDEAS.md`).
    - **Open ends**: pending cluster requests, the smallest next steps.
-   Keep it short: a page or two; details by pointer.
-Later results about the lane's statements (for example cluster outcomes) are appended by the orchestrator as dated
-addenda at the end of `REVIEW.md`.
+   At most two pages (policy of 20 Nov); longer material goes into `swarm/<ID>/REVIEW_details.md`, pointed to.
+   An exploration lane (no required result) is refereed the same way for what it claims; say which of its
+   observations are new.
+Later results about the lane's statements (for example cluster outcomes) are checked by a cluster-result check (below)
+before they change `STATUS.md`.
+
+## Cluster-result check (after a lane's review)
+
+Input: the job's logs and answers (on the cluster or copied into `rounds/<current>/cluster_out/`), its row in
+`rounds/<current>/JOBS.md`, the lane's `cluster/README.md` (what the job means), the generator. Check that the input
+the job solved is the one the generator writes (hash), that the answer is read correctly (unit, basis, no answer;
+lint, guards, prime), and what it means for the statement. Write a dated addendum at the end of the lane's
+`REVIEW.md` (a few lines: reading, checks done, grade, STATUS change). About 20 minutes; several results may be checked
+together.
 
 ## Prior-art check (before a lane is launched)
 
-Input: the proposed brief (`swarm/<ID>/MISSION.md`, not yet launched). Read `KNOWLEDGE.md`, `rounds/<current>/STATUS.md`,
-and search the repository (`swarm/*/result.md`, `swarm/*/REVIEW.md`, `swarm/ORCH/referee_round*.md`, `reports/`,
+Input: the proposed brief (`swarm/<ID>/MISSION.md`, not yet launched) or, for a short lane, the question of at most
+ten lines agreed by the orchestrator and the user (`rules/ORCH.md`, "A lane's life"); then the same agent also writes
+`MISSION.md`. Read `KNOWLEDGE.md` (the attempts ledger once it exists), `rounds/<current>/STATUS.md`, the round's
+`IDEAS.md`, and search the repository (`swarm/*/result.md`, `swarm/*/REVIEW.md`, `swarm/ORCH/referee_round*.md`, `reports/`,
 the bulletins) for earlier attempts at the same question or method.
-Write `swarm/<ID>/PRIOR_ART.md` (at most one page):
+Write `swarm/<ID>/PRIOR_ART.md` (at most one page; longer material in `PRIOR_ART_details.md`, pointed to):
 - **Closest earlier attempts**: lane, what it did, what came out, file pointers.
 - **What is new** in the proposal compared with them (or: nothing).
 - **Expected failure mode**: where, from what is known, the approach is most likely to stop, and why.
 - **Cheapest decisive first test**: a computation or argument of at most an hour that would show early whether the
   approach can work.
+- **Required reading**: the knowledge entries the lane must read in full, and the earlier files it must know.
 - **Recommendation**: launch as is / launch with the changes listed / do not launch (with the reason).
 Judge by substance, not by wording: two briefs with different words can be the same attempt, and the same words can
 hide a real difference (another stage, another stratum, another formulation).

@@ -1,4 +1,4 @@
-Last updated 2026-11-19 21:20 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 11:12 by the orchestrator (Claude Opus 5.5)
 
 # Cluster rules (orchestrator only)
 
@@ -53,8 +53,13 @@ Lanes request jobs as in `rules/LANE.md` (Cluster requests). This file is how th
   preprocessing of a new degree). Heavy (AX)-type runs: 32 cores, 380 GB, 24-48 h on `mit_preemptable`.
 - After submitting: an `SUB` row in `rounds/<current>/JOBS.md` (request, job IDs, resources) and, for a lane, a
   bulletin line with the IDs. When a job ends: read its output on the cluster, add an `OUT` row (outcome, time, peak
-  memory), post decisive results (`CLAIM` with evidence level), update `STATUS.md` / `REVIEW.md` addenda, resume a
-  paused lane.
+  memory), copy its small logs into `rounds/<current>/cluster_out/<lane>_<request>/` (stripped), resume a paused lane.
+  A decisive result changes `STATUS.md` only after the cluster-result check (`rules/REFEREE.md`; policy of 20 Nov);
+  until then it stands in `JOBS.md` (and as a `CLAIM` on the bulletin). A script that drafts the OUT row (sacct state,
+  elapsed time, peak memory, gen_solve's answers) and copies and strips the logs is planned (`IDEAS.md` Sec. 2); the
+  orchestrator checks its draft.
+- When an answer gates a lane or a statement, submit both primes at once (policy of 20 Nov), not the second after the
+  first has answered.
 - Rows of `JOBS.md`: `| time | request | event | job IDs | details |`, events `REQ` (lane, via `swarm/sw ask`),
   `SUB`, `OUT`, `NOTE`. Append only; never edit earlier rows. Jobs of earlier rounds are logged in the current round's
   `JOBS.md` when they report.

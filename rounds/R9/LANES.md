@@ -1,8 +1,9 @@
-Last updated 2026-11-20 09:21 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 11:13 by the orchestrator (Claude Opus 5.5)
 
 # Round 9: lanes
 
-Status: opened 20 Nov 09:20 (the user closed round 8). No lane running. Carried over from round 8: M52, stopped,
+Status: opened 20 Nov 09:20 (the user closed round 8). No lane running. Before the first lane: the governance tasks
+of `IDEAS.md` Sec. 2 ("Still to do"). Ideas and the ledger of unexplained regularities: `rounds/R9/IDEAS.md`. Carried over from round 8: M52, stopped,
 waiting for the cluster (item A1). Round 8's refereed record: `rounds/R8/RESULTS.md` (review `RESULTS_REVIEW.md`).
 
 ## Open items from round 8 (the user decides which become lanes)
@@ -13,14 +14,14 @@ jobs: `rounds/R9/JOBS.md`.
 
 ### A. Finishing round 8's work (cluster jobs and referees; no new lane)
 
-1. (AX)(ii-a) first target mod p on the plane: M52 IIA10 plane chart AN at 65521 (29648037) and 65519 (29771257);
-   chart B is `[1]` on the plane at both primes. If AN is `[1]` at both: a fresh agent finishes M52 per its
+1. (AX)(ii-a) first target mod p on the plane: request M52/IIA10, plane chart AN at 65521 and 65519 (state in
+   `JOBS.md`); chart B is `[1]` on the plane at both primes. If AN is `[1]` at both: a fresh agent finishes M52 per its
    `NOTES.md`, then ONE joint referee of the first-target coverage: M52 + M41 CEN3 on h0 = 0 (with the root check of
    its stage-9 eliminant at a census prime with hits, `swarm/M41/REVIEW.md`) + AXP2b on 8h0 + g0 = 0 (round 7; outputs
    not in git: regenerate at 32009, add an independent leg). Then the first target holds mod 65521 for all g0 != 0,
    with a second prime piecewise. If AN gives no answer: the plane chart AN needs a reformulation (kind of B1).
-2. (AX0)(i) mod p: M48 C10SYM chart AN at 65521 (29629338); if `[1]`, chart AN at 65519, then an addendum to
-   `swarm/M48/REVIEW.md` and STATUS.
+2. (AX0)(i) mod p: request M48/C10SYM, chart AN at 65521 (state in `JOBS.md`); if `[1]`, chart AN at 65519, then the
+   cluster-result check, an addendum to `swarm/M48/REVIEW.md` and STATUS.
 3. Referee readings still missing (job logs only): M47 G4 / G4G (interpolated export; three untested quadratic guards
    of chart nr3); M48 chart B at 65519 (compare the regenerated input with the logged sha256 5250f2ec).
 4. Optional: CEN3 and AXP2b at 65519 (one-parameter cluster jobs), for one common second prime.

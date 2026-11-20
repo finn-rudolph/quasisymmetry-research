@@ -1,4 +1,4 @@
-Last updated 2026-11-20 10:20 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 11:13 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -16,20 +16,19 @@ Lanes and the open items of round 8: `rounds/R9/LANES.md`. Results: `rounds/R9/S
    M47-G4solve| M37-' bash swarm/ORCH/watch_cluster_local.sh` (background; restart after every notification and after
    a round change; it also fires when the last job leaves the queue).
 
-## State (20 Nov 10:20)
+## State (20 Nov 11:13)
 
 - Round 9 opened 20 Nov 09:20 at the user's request; no lane running. Next: plan round 9 with the user from the open
   items in `rounds/R9/LANES.md` (A: finishing round 8's work; B: candidate lanes; C: housekeeping). New lanes only by
   the user's choice (brief, prior-art check, launch). Next free IDs M61, X38.
 - Carried over: M52, stopped, waiting for IIA10 chart AN (R9 LANES item A1).
-- Governance (the user, 20 Nov; plan in `IDEAS.md` Sec. 2): STATUS structure and templates (`rounds/template/`) and
-  the knowledge/ policy are written into `rules/ORCH.md`. Running: an independent assessor (Opus xhigh, started 10:19)
-  that appends its assessment to IDEAS.md. After it: discuss it with the user, then the migrations (R9 STATUS.md into
-  the new structure; KNOWLEDGE.md into knowledge/, which doubles as round 8's knowledge review), each with a fresh
-  check that nothing was lost. No new lanes before this is settled (the user).
-- Models: Fable usage limit until 22 Nov 04:00 (America/New_York); Claude lanes on Opus max until then. Referees and
-  prior-art checks: Opus xhigh. The structural lane on (AX)(i) (R9 LANES item B1) is for Fable or Astra after the
-  reset.
+- Governance (the user, 20 Nov): decisions 1-5 and a-l are written into the rules (`IDEAS.md` Sec. 2, "Decisions").
+  Before round 9's first lane ("Still to do" there): (1) R9 STATUS.md into the new structure + fresh check;
+  (2) KNOWLEDGE.md into knowledge/ (= round 8's knowledge review) + fresh check, then repoint the rules; (3) the
+  OUT-row script. New: cluster results change STATUS only after a cluster-result check (`rules/REFEREE.md`); job state
+  only in JOBS.md; ideas in `rounds/R9/IDEAS.md`; explanation lanes noted in `rounds/R10/IDEAS.md`.
+- Models: Fable usage limit until 22 Nov 04:00 (America/New_York). Fable and Astra only for structural, explanatory
+  and formulation lanes (R9 LANES B1; `rounds/R10/IDEAS.md`); Opus max for the rest; referees and checks Opus xhigh.
 - Cancelling or otherwise destroying cluster jobs: only on the user's explicit go.
 
 ## Cluster jobs running and what to do when they answer (rows in `rounds/R9/JOBS.md`)
@@ -37,12 +36,12 @@ Lanes and the open items of round 8: `rounds/R9/LANES.md`. Results: `rounds/R9/S
 All on mit_preemptable (a preemption restarts from scratch). msolve's log stays empty while it runs (buffered).
 - M52 IIA10 plane chart AN: 65521 (29648037, msolve cap about 19:00 on 20 Nov) and 65519 (29771257, started 08:31).
   Both `[1]`: copy the logs to `rounds/R9/cluster_out/M52_IIA10/` (R8 is frozen; earlier logs in R8's), a fresh
-  Opus max agent finishes M52 per its `NOTES.md`, then the joint referee of R9 LANES item A1, then STATUS row
-  (AX)(ii-a). If 65521 gives no answer: tell the user (the 65519 job is then likely wasted; cancelling needs the
+  Opus max agent finishes M52 per its `NOTES.md`, then the joint referee of R9 LANES item A1 (it also serves as the
+  cluster-result check), then STATUS (AX)(ii-a). If 65521 gives no answer: tell the user (the 65519 job is then likely wasted; cancelling needs the
   user's go).
 - M48 C10SYM chart AN 29629338 ((AX0)(i), 65521; msolve cap about 13:30 on 20 Nov). If `[1]`: submit AN at 65519
-  (`gen10.sh 65519`, target C10_65519_AN.ms) and apply the conditional STATUS text of `swarm/M48/REVIEW.md`
-  (addendum there).
+  (`gen10.sh 65519`, target C10_65519_AN.ms); after both primes, a cluster-result check writes the addendum to
+  `swarm/M48/REVIEW.md`, then the conditional STATUS text there.
 - Strip cluster paths and user names from copied logs with
   `sed -E 's#/home/[^ ]*#~#g; s#/orcd/scratch/orcd/[0-9]+/[a-z0-9]+#~/orcd/scratch#g'`.
 - Large outputs over 2 MB (M31, M37 runs; certificates in `swarm/M5x/work/`; M55's link-1 certificates on the cluster

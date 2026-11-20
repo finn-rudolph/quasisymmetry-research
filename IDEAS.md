@@ -1,4 +1,4 @@
-Last updated 2026-11-20 10:33 by the independent assessor (Claude Opus 5.5)
+Last updated 2026-11-20 11:13 by the orchestrator (Claude Opus 5.5)
 
 # Ideas for later
 
@@ -233,3 +233,42 @@ found CEN3's root-extraction bug); the RESULTS draft + review (28 corrections, 4
    line. Test: median words (R8: about 1,400 and 2,400).
 10. **Measure R9 against R8 baselines**: memory walls 8/22; slot use 54 %; repeats 5/18; STATUS drifts 4; unrefereed
     inputs 5; Fable hours on non-structural lanes about half. Drop the citation count.
+
+### Decisions (the user, 20 Nov, after the assessment; the orchestrator)
+
+The user adopted the plan above, the assessment's recommendations a-l below, the per-round `IDEAS.md` with a ledger of
+unexplained regularities, and exploration lanes; the memory tier is deferred (ideas, not memory, are the main limit;
+`mit_normal` estimated a week's wait on 20 Nov). Written into `rules/ORCH.md`, `REFEREE.md`, `LANE.md`, `CLUSTER.md`,
+`COMMON.md` and `rounds/template/` on 20 Nov.
+
+| # | Decision | Where |
+|---|---|---|
+| 1 | STATUS: one `###` subsection per statement; grade quoted from a named REVIEW verdict; no job IDs or running states; about 15 KB | ORCH "Keeping the files clean"; template |
+| 2 | Templates for STATUS, IDEAS, JOBS, BULLETIN; a new round is built from them | ORCH "A round's life"; `rounds/template/` |
+| 3 | A per-round `IDEAS.md`: every idea tested, set aside with a reason, or carried over; ledger of unexplained regularities | ORCH; LANE "End"; REFEREE |
+| 4 | Exploration lanes without a required result; a brief need not ask for a statement decided at some level | ORCH "A lane's life"; LANE; K34 |
+| 5 | Round close: RESULTS.md = 1-2 pages "what we understand now" (not a copy of STATUS), its review also checks STATUS grades; knowledge review; closing notes; process check | ORCH "A round's life" |
+| a | `knowledge/`: INDEX.md (always read, scope in every line, tool pitfalls in full, about 15 KB), `mathematics.md`, `methods.md`, `process.md`, `attempts.md` (ledger of attempts per open statement), `archive.md` | ORCH "Keeping the files clean" |
+| b | Knowledge review of the round's added or changed entries, archive never delete, full review every third round, table kept / rewritten / merged / archived | ORCH "A round's life" |
+| c | Referees give replacement text for existing entries (no "Update" bullets), a new entry only if none fits, and attempts-ledger lines | REFEREE |
+| d | (as 1) | |
+| e | One home per fact: grades in STATUS, job state in JOBS.md, a lane's state in LANES at most about 20 words, ideas in IDEAS.md, lessons in the knowledge base | ORCH "Keeping the files clean" |
+| f | A cluster-result check (fresh Opus xhigh, about 20 min, batched) before a cluster result changes STATUS | ORCH "A lane's life" 6; REFEREE; CLUSTER |
+| g | The orchestrator does not do lanes' work (a finishing agent debugs a stopped lane's code); a script drafts OUT rows and copies logs; both primes at once when an answer gates | ORCH "Role"; CLUSTER |
+| h | Fable and Astra for structural, explanatory and formulation lanes; Opus max for libraries, measurements, replays, pipelines | ORCH standing rules; COMMON "Setup" |
+| i | Briefs say what we learn if the lane works and if it fails; `result.md` has "What this says about the structure"; RESULTS.md as in 5 | ORCH "A lane's life" 1; LANE "End" |
+| j | Short lanes (about 3 h, no cluster job): one agent writes `MISSION.md` and `PRIOR_ART.md` from a ten-line question; other lanes keep the independent check | ORCH "A lane's life" 2; REFEREE |
+| k | Length limits kept (checks one page, REVIEWs two); longer material in a `*_details.md` file | ORCH; REFEREE |
+| l | Process check at each close against the previous round; round-8 baselines below | ORCH "A round's life" 4 |
+
+Round-8 baselines (from the assessment): lanes at a memory wall 8 of 22; lane-slot use 54 % (18 Nov 21:26 to 19 Nov
+20:52); briefs that repeated earlier work 5 of 18; STATUS drifts found by the record's review 4; cluster results in
+STATUS without a referee 5; Fable on non-structural lanes about half of its lanes (M39, M46, M48, M49).
+
+Still to do, before round 9's first lane:
+1. Rewrite `rounds/R9/STATUS.md` into the new structure (content unchanged; grades quoted from REVIEW verdicts; job
+   state moved out), then a fresh check that nothing was lost or changed.
+2. Migrate `KNOWLEDGE.md` into `knowledge/` (decision a), which is also round 8's knowledge review (decision b), then a
+   fresh check against the old file; then point `rules/COMMON.md`, `LANE.md`, `REFEREE.md`, `INDEX.md` to
+   `knowledge/INDEX.md`.
+3. The OUT-row script (decision g).
