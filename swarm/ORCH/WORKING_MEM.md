@@ -1,4 +1,4 @@
-Last updated 2026-11-20 11:54 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 12:42 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -16,18 +16,20 @@ Lanes and the open items of round 8: `rounds/R9/LANES.md`. Results: `rounds/R9/S
    M47-G4solve| M37-' bash swarm/ORCH/watch_cluster_local.sh` (background; restart after every notification and after
    a round change; it also fires when the last job leaves the queue).
 
-## State (20 Nov 11:54)
+## State (20 Nov 12:42)
 
 - Round 9 opened 20 Nov 09:20 at the user's request; no lane running. Next: plan round 9 with the user from the open
   items in `rounds/R9/LANES.md` (A: finishing round 8's work; B: candidate lanes; C: housekeeping). New lanes only by
   the user's choice (brief, prior-art check, launch). Next free IDs M61, X38.
 - Carried over: M52, stopped, waiting for IIA10 chart AN (R9 LANES item A1).
-- Governance (the user, 20 Nov): decisions 1-5 and a-l are in the rules (`IDEAS.md` Sec. 2, "Decisions"). Done: R9
-  STATUS.md in the new structure (4f51d93, fresh check applied); knowledge base migrated to `knowledge/` (bb26c1a,
-  fresh check applied; KNOWLEDGE.md is a pointer). Open: the OUT-row script (decision g); the budgets (STATUS 18.7 KB,
-  knowledge INDEX 17.2 KB vs about 15 KB: proposed to the user to raise to about 20 KB, no answer yet); the fact-graph
-  proposal (`IDEAS.md` Sec. 2, decide later). M52's referee also decides the lesson held back in
-  `knowledge/review_log.md` ("Pending M52 referee").
+- Governance (the user, 20 Nov): decisions in the rules (`IDEAS.md` Sec. 2, "Decisions"); no hard size limits;
+  cleanup cycles at each round's close. Done: R9 STATUS restructured (4f51d93); `knowledge/` migration (bb26c1a).
+  Running: the STATUS -> knowledge-graph migration (Opus max, started 12:41): `knowledge/graph/*.md` (TOML front
+  matter), `swarm/facts.py` + `swarm/test_facts.py`, `swarm/sw facts`, map and render in the scratchpad. Then a
+  fresh Opus xhigh check (rendered overview = STATUS.md; checks work, incl. a test revocation); then switch the rules
+  (STATUS generated; per-round copies end; template; COMMON "Last updated" exception for fact files) and commit.
+  Open after that: the OUT-row script (decision g). M52's referee decides the lesson held back in
+  `knowledge/review_log.md`.
 - Models: Fable usage limit until 22 Nov 04:00 (America/New_York). Fable and Astra only for structural, explanatory
   and formulation lanes (R9 LANES B1; `rounds/R10/IDEAS.md`); Opus max for the rest; referees and checks Opus xhigh.
 - Cancelling or otherwise destroying cluster jobs: only on the user's explicit go.
