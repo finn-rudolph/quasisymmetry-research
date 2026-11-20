@@ -33,9 +33,9 @@ and the promising directions: `rounds/R8/LANES.md`. Results: `rounds/R8/STATUS.m
 
 ## Cluster jobs and what to do when they answer (outcomes in `rounds/R8/JOBS.md`)
 
-- M55 L1CERT: COMPLETE 19 Nov 19:35 (both certificates verified by flint and Singular, gcd h^13; logs in
-  `rounds/R8/cluster_out/M55_L1CERT/`, certificates on the cluster). A fresh Opus max agent finishes M55 (cores 4-7);
-  then the Opus xhigh referee, then STATUS row (AX0)(ii) and Theorem A0.
+- M55 L1CERT: COMPLETE; M55 finished 19:50 (claims (AX0)(ii) exact over Q for all h); referee running (cores 4-7). It
+  may request a cluster check of link 1 (certificates on the cluster): run it, append as an addendum to REVIEW.md.
+  Then STATUS rows (AX0)(ii), Theorem A0.
 - M52 IIA10 ((ii-a) first target, stage 10): job B at 65521 done (plane chart B [1], line h0 = 1 chart AN [1]); plane
   chart AN 29648037 (65521) running; job B at 65519 29682733 running. Then chart AN at 65519 for a [1] at 65521
   (same command with 65519; README `swarm/M52/cluster/`). Both charts [1] at two primes = (ii-a) first target mod p for
