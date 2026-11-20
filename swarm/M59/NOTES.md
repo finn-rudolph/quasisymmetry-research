@@ -146,3 +146,10 @@ Last updated 2026-11-19 16:38 by M59 (Claude Opus 5.5)
 - 19:08 A = D''(degasc_rev) over Z (flint, 86 s): content (413 bits) * A_223 * (556h^4 - 19521h^3 s - 12516h^2 s^2
   - 7320h^2 - 4050hs + 1080s^2) * (14h^3 + 135h^2 s + 84hs^2 + 48h + 36s) * (1049h^3 + 3108h^2 s + 1290h + 360s);
   the same pattern (223, 4, 3, 3) mod 2147483647, 2147483629, 1000003.
+- 19:15 LLL for the extra numerator denominator works when fed enough values: on r1 (47 primes, 1426-bit modulus),
+  LLL on 30 values not accepted with D's common denominator (456 bits) finds a 367-bit factor accepting 284 of 286
+  sampled failures (12 values: 131 bits, 182/286).  Not used (more primes are queued); a note for KNOWLEDGE.
+- 19:20 recon59 LLL post-pass (6 rounds: 31, 13, 13, 8, 9, 7 bits): degasc_r1 reconstructed from 47 primes (1426-bit
+  modulus): `work/cert_degasc_r1.txt` (378 MB), content sha256 74640accfcad32d3b998a71d84d49688b2f7a4003d59637f4a0962aa505376b3;
+  D 10,272 terms, 1,569,349 numerator terms in 165 unknowns; common denominator 873 bits; all values checked at the
+  47th prime.  Extra-prime queues for r1/r3 cancelled; exact checks of r1 running.

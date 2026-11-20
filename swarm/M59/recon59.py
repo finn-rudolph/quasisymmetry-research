@@ -227,6 +227,45 @@ def main():
         rcN[c0:c0 + len(sl)] = R[K - 1]
         del R, X
         log('numerator slots up to %d of %d: %s; lambda %d bits' % (c0 + len(sl), nN, dict(stats), lam.bit_length()))
+    # LLL post-pass (extra common denominator of the remaining values): y = lam x mod M for up to 30 failing values,
+    # LLL gives a multiplier mu with mu y small; lam *= mu if it accepts most of the sample; the failing values are
+    # then retried (the accepted ones stay valid: their reduced denominators divide lam).  At most 6 rounds.
+    for rnd in range(6):
+        failing = [t for t, v in enumerate(fN) if v is None]
+        if not failing:
+            break
+        sl = fNidx[failing]
+        R = np.zeros((K, len(sl)), dtype=np.int64)
+        for k, r in enumerate(meta):
+            Z = np.load(r['f'])
+            R[k] = Z['N'].reshape(-1)[sl].astype(np.int64)
+        X = crt_cols(R[:Ku], use)
+        ys = [int(x) * lam % M for x in X[:30]]
+        mu = lll_multiplier(ys, M, len(ys)) if len(ys) >= 4 else None
+        if not mu or mu == 1:
+            log('LLL round %d: no multiplier; %d values still failing' % (rnd + 1, len(failing)))
+            break
+        ok = 0
+        for y in ys:
+            z = y * mu % M
+            ok += min(z, M - z) < thr
+        if 2 * ok < len(ys):
+            log('LLL round %d: multiplier of %d bits accepts only %d of %d sampled values: stop' % (
+                rnd + 1, mu.bit_length(), ok, len(ys)))
+            break
+        lam = lam * mu
+        got = 0
+        for j, t in enumerate(failing):
+            y = int(X[j]) * lam % M
+            if y > half:
+                y -= M
+            if abs(y) < thr:
+                g = gcd(y, lam)
+                fN[t] = (y // g, lam // g)
+                got += 1
+        log('LLL round %d: multiplier %d bits; %d of %d failing values now accepted; lambda %d bits' % (
+            rnd + 1, mu.bit_length(), got, len(failing), lam.bit_length()))
+        del R, X
     # check against the last prime
     bad = 0
     for v, rc in zip(fN, rcN.tolist()):
