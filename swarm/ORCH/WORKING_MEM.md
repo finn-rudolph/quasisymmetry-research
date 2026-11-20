@@ -1,4 +1,4 @@
-Last updated 2026-11-20 08:55 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 08:31 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -15,11 +15,11 @@ Lanes, their state and the promising directions: `rounds/R8/LANES.md`. Results: 
    M47-G4solve| M37-' bash swarm/ORCH/watch_cluster_local.sh` (background; restart after every notification; since
    20 Nov it also fires when the last job leaves the queue).
 
-## State (20 Nov 08:55)
+## State (20 Nov 08:31)
 
 - No lane is running. M52 (IIA10) stopped, waiting for the cluster. All other R8 lanes ended and are refereed.
 - The user's plan: wrap up round 8 (below). Running: the drafter of `rounds/R8/RESULTS.md` (Opus xhigh, started
-  08:52; the user chose "start now"). When it returns: read its reply (disagreements STATUS vs REVIEWs, untraced
+  08:31; the user chose "start now"). When it returns: read its reply (disagreements STATUS vs REVIEWs, untraced
   statements, points to check), then launch a fresh Opus xhigh referee on RESULTS.md that writes
   `rounds/R8/RESULTS_REVIEW.md`; apply its corrections; commit; tell the user.
 - Models: Fable usage limit until 22 Nov 04:00 (America/New_York); Claude lanes on Opus max until then. Referees and
@@ -30,7 +30,7 @@ Lanes, their state and the promising directions: `rounds/R8/LANES.md`. Results: 
 ## Cluster jobs running and what to do when they answer (outcomes in `rounds/R8/JOBS.md`)
 
 All on mit_preemptable (a preemption restarts from scratch). msolve's log stays empty while it runs (buffered).
-- M52 IIA10 plane chart AN: 65521 (29648037, msolve cap about 19:00 on 20 Nov) and 65519 (29771257, submitted 08:50
+- M52 IIA10 plane chart AN: 65521 (29648037, msolve cap about 19:00 on 20 Nov) and 65519 (29771257, submitted 08:30
   in parallel on the user's go). Chart B is `[1]` on the plane at both primes, chart AN `[1]` on h0 = 1 at both. Both
   plane AN `[1]` = (ii-a) first target mod p for all (h0, g0) with h0 g0 (8h0 + g0) != 0: copy outputs to
   `rounds/R8/cluster_out/M52_IIA10/`, a fresh Opus max agent finishes M52 per its `NOTES.md`, then the referee, then
