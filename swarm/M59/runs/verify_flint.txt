@@ -1,0 +1,57 @@
+== cert_degasc_rev: verify59_flint
+[    6.4s] certificate cert_degasc_rev.txt: order degasc_rev, D 10733 terms, 157 unknowns, 1561254 numerator terms; content sha256 79385bdc94f0b3432cb2ea08838d7ba2aef41aec7a30c3dbcb52a5905d9ffea9
+[   99.8s] x-monomials checked 254 (products 5595); failing 0
+RESULT (flint): IDENTITY VERIFIED
+-- fault N:100000
+[    6.5s] FAULT injected: N at 100000
+RESULT (flint): FAILED
+-- fault D:5000
+[    5.3s] FAULT injected: D at 5000
+RESULT (flint): FAILED
+-- fault DROP:777777
+[    5.1s] FAULT injected: DROP at 777777
+RESULT (flint): FAILED
+-- fault EXP:1234567
+[    5.3s] FAULT injected: EXP at 1234567
+RESULT (flint): FAILED
+-- fault ROW:42
+[    6.2s] FAULT injected: ROW at 42
+RESULT (flint): FAILED
+== cert_degasc_r1: verify59_flint
+[    4.2s] certificate cert_degasc_r1.txt: order degasc_r1, D 10272 terms, 165 unknowns, 1569349 numerator terms; content sha256 74640accfcad32d3b998a71d84d49688b2f7a4003d59637f4a0962aa505376b3
+[   57.2s] x-monomials checked 265 (products 5888); failing 0
+RESULT (flint): IDENTITY VERIFIED
+-- fault N:100000
+[    4.2s] FAULT injected: N at 100000
+RESULT (flint): FAILED
+-- fault D:5000
+[    4.2s] FAULT injected: D at 5000
+RESULT (flint): FAILED
+-- fault DROP:777777
+[    4.2s] FAULT injected: DROP at 777777
+RESULT (flint): FAILED
+-- fault EXP:1234567
+[    4.3s] FAULT injected: EXP at 1234567
+RESULT (flint): FAILED
+-- fault ROW:42
+[    4.4s] FAULT injected: ROW at 42
+RESULT (flint): FAILED
+== cert_degasc_r3: verify59_flint
+[    3.3s] certificate cert_degasc_r3.txt: order degasc_r3, D 12684 terms, 179 unknowns, 2128056 numerator terms; content sha256 98f9ee9ea96d2b58561f6a7134d9c7101faaf50b79c1142927619ad0314d4ff9
+[   45.8s] x-monomials checked 287 (products 6599); failing 0
+RESULT (flint): IDENTITY VERIFIED
+-- fault N:100000
+[    3.3s] FAULT injected: N at 100000
+RESULT (flint): FAILED
+-- fault D:5000
+[    3.4s] FAULT injected: D at 5000
+RESULT (flint): FAILED
+-- fault DROP:777777
+[    3.4s] FAULT injected: DROP at 777777
+RESULT (flint): FAILED
+-- fault EXP:1234567
+[    3.3s] FAULT injected: EXP at 1234567
+RESULT (flint): FAILED
+-- fault ROW:42
+[    3.3s] FAULT injected: ROW at 42
+RESULT (flint): FAILED

@@ -1,0 +1,39 @@
+== cert_degasc_rev: verify59_sing
+certificate cert_degasc_rev.txt: D 10733 terms, 157 unknowns, 1561254 numerator terms; Lam = 35; 254 y-monomials, 5595 products; script 393 MB
+Singular: rc 0, 143.1 s, peak RSS 0.31 GB
+   D_TERMS 10733
+   NUM_TERMS 1561254
+   Y_MONOMIALS 254
+   BAD 0
+RESULT (Singular): IDENTITY VERIFIED
+-- fault
+certificate cert_degasc_rev.txt: D 10733 terms, 157 unknowns, 1561254 numerator terms, FAULT at 1000000; Lam = 35; 254 y-monomials, 5595 products; script 393 MB
+Singular: rc 0, 225.1 s, peak RSS 0.31 GB
+   BAD 44
+RESULT (Singular): FAILED
+== cert_degasc_r1: verify59_sing
+certificate cert_degasc_r1.txt: D 10272 terms, 165 unknowns, 1569349 numerator terms; Lam = 35; 265 y-monomials, 5888 products; script 391 MB
+Singular: rc 0, 143.1 s, peak RSS 0.31 GB
+   D_TERMS 10272
+   NUM_TERMS 1569349
+   Y_MONOMIALS 265
+   BAD 0
+RESULT (Singular): IDENTITY VERIFIED
+-- fault
+certificate cert_degasc_r1.txt: D 10272 terms, 165 unknowns, 1569349 numerator terms, FAULT at 1000000; Lam = 35; 265 y-monomials, 5888 products; script 391 MB
+Singular: rc 0, 149.1 s, peak RSS 0.31 GB
+   BAD 44
+RESULT (Singular): FAILED
+== cert_degasc_r3: verify59_sing
+certificate cert_degasc_r3.txt: D 12684 terms, 179 unknowns, 2128056 numerator terms; Lam = 35; 287 y-monomials, 6599 products; script 556 MB
+Singular: rc 0, 114.0 s, peak RSS 0.42 GB
+   D_TERMS 12684
+   NUM_TERMS 2128056
+   Y_MONOMIALS 287
+   BAD 0
+RESULT (Singular): IDENTITY VERIFIED
+-- fault
+certificate cert_degasc_r3.txt: D 12684 terms, 179 unknowns, 2128056 numerator terms, FAULT at 1000000; Lam = 35; 287 y-monomials, 6599 products; script 556 MB
+Singular: rc 0, 115.0 s, peak RSS 0.42 GB
+   BAD 24
+RESULT (Singular): FAILED

@@ -87,7 +87,7 @@ one-parameter statement over Q(t) (M53's line tool `cert_line.py`, refereed as a
 two column orders; flint `cert_line.py verify --control` and M53's independent Singular verifier `verify2_sing.py`;
 gcd over Q by `cert_line.py gcd`; `runs/c7_gcd.txt`):
 
-| component | parametrisation (all of it) | orders: deg D (coefficients) | primes | gcd over Q |
+| component | parametrisation (all of it) | orders: deg D (coefficient slots) | primes | gcd over Q |
 |---|---|---|---|---|
 | 3h = 4s | h = 4t, s = 3t | degasc_rev 214 (39,990), rev 389 (138,149) | 120, 200 | t^11 |
 | 4h + 3s = 0 | h = 3t, s = -4t | degasc_rev 188 (27,216), rev 384 (137,497) | 120, 200 | t^12 |
@@ -187,7 +187,7 @@ or 16 t0^2 + 1 = 0 (excluded): impossible.  QED
   positive control: msolve eliminations (`control/elim9_msolve.py`, mod 2147483587) show that the stage-9 system has no
   solution with g_M s != 0 on the lines (3,-7)+t(2,5) and (-11,5)+t(3,-2) (elimination ideal (t - t_(s=0))), and the
   stage-10 one neither; dropping any single one of the 45 stage-10 equations leaves the same (`control/drop_probe.txt`).
-  The shared degree-199 factor of the stage-9 D's (degasc_rev, rev) on the line is an order artefact, like C7. There is
+  (`runs/k64_msolve.txt`). The shared degree-199 factor of the stage-9 Ds (degasc_rev, rev) on the line is an order artefact, like C7. There is
   no stage-(L-1) exceptional curve for (AX0_2)(i). The genuine solution set s = 0 (symmetric jets) is seen: every D_k is
   divisible by s, and the closure's gcd is a power of s.
 - Reproduction: `bash swarm/M59/rerun.sh` (content hashes in `runs/manifest.json`).

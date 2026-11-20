@@ -1,0 +1,20 @@
+# K64 finding: msolve elimination of t (all other variables eliminated) mod 2147483587 for line systems with the guard T2*g_M - 1; t0 = point with s = 0
+== gen9
+msolve: 2.1 s, max RSS 0.05 GB, ok True, reason 
+elimination basis: 4 element(s)
+eliminant degree 1
+[1*t^1+429496716,
+1*k3v3^1,
+== gen9b
+msolve: 2.1 s, max RSS 0.05 GB, ok True, reason 
+elimination basis: 4 element(s)
+eliminant degree 1
+[1*t^1+1073741791,
+1*k3v3^1,
+== gen
+msolve: 1.2 s, max RSS 0.07 GB, ok True, reason 
+elimination basis: 4 element(s)
+eliminant degree 1
+[1*t^1+429496716,
+1*k3v3^1,
+lines: gen9 = stage 9 on (3,-7)+t(2,5) (s = 0 at t = 7/5 = 1717986871 mod p); gen9b = stage 9 on (-11,5)+t(3,-2) (s = 0 at t = 5/2 = 1073741796); gen = stage 10 on (3,-7)+t(2,5)

@@ -1,8 +1,8 @@
-Last updated 2026-11-19 19:38 by M59 (Claude Opus 5.5)
+Last updated 2026-11-19 19:42 by M59 (Claude Opus 5.5)
 
 # M59 NOTES: (AX0_2)(i) at stage 10 exact over Q for all (h, s) with h s != 0
 
-**Status (19:38): DONE (pending only the r3 fault controls).** (AX0_2)(i) at stage 10 exact over Q for all complex (h, s) with h s != 0: three bivariate certificates (flint + Singular), C7 closed (six line certificates), Lemma C closed (exact bounds 1755 / 12018 from two checkers = modular data at three primes). theorem.md, result.md, rerun.sh written.
+**Status (19:42): LANE DONE.** (AX0_2)(i) at stage 10 exact over Q for all complex (h, s) with h s != 0: three bivariate certificates (flint + Singular), C7 closed (six line certificates), Lemma C closed (exact bounds 1755 / 12018 from two checkers = modular data at three primes). theorem.md, result.md, rerun.sh written.
 
 ## Plan (brief steps)
 1. Export over Q[h, s] (`ax0_q59.py` = M53's `ax0_q.py`, output path only) and K57 check against M34's `ax0_par.py`
@@ -168,3 +168,6 @@ Last updated 2026-11-19 19:38 by M59 (Claude Opus 5.5)
   0.42 GB).  D_r3 = c (417 bits) h^10 s^4 (3h-4s)^3 (4h+3s)^2 (quintic) C, C of total degree 252, deg_h 250, h-leading
   coefficient of s-degree 2.  Manifest + D blocks committed (`runs/manifest.json`, `runs/D_*.txt.xz`).  r1 faults: 5
   flint + 1 Singular all FAILED (as required); r3 faults running.
+- 19:40 r3 faults: 5 flint + 1 Singular all FAILED (as required).  Logs collected: `runs/verify_flint.txt` (3 VERIFIED,
+  15 faults FAILED), `runs/verify_sing.txt` (3 VERIFIED, 3 faults FAILED), `runs/k64_msolve.txt`.  Per-prime files
+  deleted; the certificates stay in work/ (1.7 GB, git-ignored) for the referee.  result.md, theorem.md final.
