@@ -1,4 +1,4 @@
-Last updated 2026-11-20 08:45 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 09:01 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -15,13 +15,11 @@ Lanes, their state and the promising directions: `rounds/R8/LANES.md`. Results: 
    M47-G4solve| M37-' bash swarm/ORCH/watch_cluster_local.sh` (background; restart after every notification; since
    20 Nov it also fires when the last job leaves the queue).
 
-## State (20 Nov 08:45)
+## State (20 Nov 09:05)
 
 - No lane is running. M52 (IIA10) stopped, waiting for the cluster. All other R8 lanes ended and are refereed.
-- The user's plan: wrap up round 8 (below). `rounds/R8/RESULTS.md` drafted (1db877c); its referee (Opus xhigh,
-  started 08:45) writes `rounds/R8/RESULTS_REVIEW.md`. When it returns: apply its corrections to RESULTS.md and its
-  STATUS changes (the drafter reported STATUS disagreements with the reviews on Theorems G, G*, M31's slices,
-  near-symmetry rigidity), commit, tell the user.
+- `rounds/R8/RESULTS.md` is the refereed round-8 record (20cc99a; review `RESULTS_REVIEW.md`, 28 corrections and 8
+  STATUS changes applied). Later cluster results go into it as dated addenda at the end.
 - Models: Fable usage limit until 22 Nov 04:00 (America/New_York); Claude lanes on Opus max until then. Referees and
   prior-art checks: Opus xhigh. The structural lane on (AX)(i) (decide planes, K63/K70) is for Fable or Astra after
   the reset (LANES.md, Promising directions 1).
@@ -45,10 +43,15 @@ All on mit_preemptable (a preemption restarts from scratch). msolve's log stays 
 
 ## Wrap-up of round 8 (with the user)
 
-1. Cluster answers: X37 AX11R no answer (logged 20 Nov; X37 REVIEW addendum); M52, M48 pending (above).
-2. `rounds/R8/RESULTS.md`: drafted, referee running (above). Main items: Theorem 1 ((AX) parts), Theorem A0,
-   A0^(2), (AX_p), side results, tools (K65, K67, K70), dead ends, open items.
-3. Close the round per `rules/ORCH.md` ("A round's life") when the user decides; carry the open items into R9's
-   `LANES.md`.
-4. Large outputs over 2 MB (M31, M37 runs; certificates in `swarm/M5x/work/`; M55's link-1 certificates on the
+1. Cluster answers: X37 AX11R no answer (logged; X37 REVIEW addendum); M52 AN, M48 AN pending (above).
+2. When chart AN answers: one joint referee of the first-target coverage: M52 + M41 CEN3 (incl. the root check of
+   its eliminant at a census prime with hits) + AXP2b (RESULTS_REVIEW.md, Open ends 1). Unrefereed besides: M47
+   G4/G4G (job-log readings), M48 C10SYM chart B at 65519 (sha comparison).
+3. Optional open ends (RESULTS_REVIEW.md): CEN3 and AXP2b at 65519 (uniform second prime); OCERT's verifier on e50's
+   core (removes the CLAIM in generic validity); restate (AX0) / Theorem A0 at stage 10 in `swarm/M34/theorem.md`.
+   Candidate KNOWLEDGE lesson after M52's referee: the split core closed a plane (84 GB, 5-8 h) where X37's unsplit
+   stage-11 chart did not (130 GB, 23 h).
+4. Close the round per `rules/ORCH.md` ("A round's life") when the user decides; carry the open items (RESULTS.md
+   Sec. 6) into R9's `LANES.md`.
+5. Large outputs over 2 MB (M31, M37 runs; certificates in `swarm/M5x/work/`; M55's link-1 certificates on the
    cluster in `~/orcd/scratch/orch/out/M55/L1CERT`) stay out of git on purpose.
