@@ -1,4 +1,4 @@
-Last updated 2026-11-20 11:13 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 11:54 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -16,17 +16,18 @@ Lanes and the open items of round 8: `rounds/R9/LANES.md`. Results: `rounds/R9/S
    M47-G4solve| M37-' bash swarm/ORCH/watch_cluster_local.sh` (background; restart after every notification and after
    a round change; it also fires when the last job leaves the queue).
 
-## State (20 Nov 11:13)
+## State (20 Nov 11:54)
 
 - Round 9 opened 20 Nov 09:20 at the user's request; no lane running. Next: plan round 9 with the user from the open
   items in `rounds/R9/LANES.md` (A: finishing round 8's work; B: candidate lanes; C: housekeeping). New lanes only by
   the user's choice (brief, prior-art check, launch). Next free IDs M61, X38.
 - Carried over: M52, stopped, waiting for IIA10 chart AN (R9 LANES item A1).
-- Governance (the user, 20 Nov): decisions 1-5 and a-l are written into the rules (`IDEAS.md` Sec. 2, "Decisions").
-  Before round 9's first lane ("Still to do" there): (1) R9 STATUS.md into the new structure + fresh check;
-  (2) KNOWLEDGE.md into knowledge/ (= round 8's knowledge review) + fresh check, then repoint the rules; (3) the
-  OUT-row script. New: cluster results change STATUS only after a cluster-result check (`rules/REFEREE.md`); job state
-  only in JOBS.md; ideas in `rounds/R9/IDEAS.md`; explanation lanes noted in `rounds/R10/IDEAS.md`.
+- Governance (the user, 20 Nov): decisions 1-5 and a-l are in the rules (`IDEAS.md` Sec. 2, "Decisions"). Done: R9
+  STATUS.md in the new structure (4f51d93, fresh check applied); knowledge base migrated to `knowledge/` (bb26c1a,
+  fresh check applied; KNOWLEDGE.md is a pointer). Open: the OUT-row script (decision g); the budgets (STATUS 18.7 KB,
+  knowledge INDEX 17.2 KB vs about 15 KB: proposed to the user to raise to about 20 KB, no answer yet); the fact-graph
+  proposal (`IDEAS.md` Sec. 2, decide later). M52's referee also decides the lesson held back in
+  `knowledge/review_log.md` ("Pending M52 referee").
 - Models: Fable usage limit until 22 Nov 04:00 (America/New_York). Fable and Astra only for structural, explanatory
   and formulation lanes (R9 LANES B1; `rounds/R10/IDEAS.md`); Opus max for the rest; referees and checks Opus xhigh.
 - Cancelling or otherwise destroying cluster jobs: only on the user's explicit go.
