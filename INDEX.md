@@ -1,4 +1,4 @@
-Last updated 2026-11-20 09:21 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 10:19 by the orchestrator (Claude Opus 5.5)
 
 # Index
 
@@ -35,6 +35,8 @@ Research project: an exact quasisymmetric MHD equilibrium, or a proof that none 
 - `swarm/ORCH/`: orchestrator files. `cluster/` (job drivers), `watch_cluster_local.sh` (watcher), `codex_lane.sh`
   (Codex lane launcher); archives: `referee_round2.md`, `referee_round3.md` (referee reports of rounds 2-7, one section
   per lane, cluster addenda), `vacuum_U_background.md`, `guide_factcheck.md`.
+- `rounds/template/`: templates for a new round's `STATUS.md` (structure: one `###` subsection per statement),
+  `JOBS.md`, `BULLETIN.md` (`rules/ORCH.md`, "A round's life").
 - `rounds/R8/`: round 8 (18-20 Nov, closed): `LANES.md`, `STATUS.md`, `BULLETIN.md`, `JOBS.md`, the refereed record
   `RESULTS.md` (+ `RESULTS_REVIEW.md`), `cluster_out/` (cluster logs cited as evidence), `panel/` (a dossier and three models' answers).
 - `rounds/R1-R7/`: archive of rounds 1-7 (`HISTORY.md` = roster and round sections of the old `swarm/README.md`;

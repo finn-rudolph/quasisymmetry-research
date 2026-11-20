@@ -1,0 +1,1 @@
+<MM-DD HH:MM> | ORCH | INFO | Round <n> bulletin opened (format and tags: rules/COMMON.md). Round <n-1>: rounds/R<n-1>/BULLETIN.md, its record rounds/R<n-1>/RESULTS.md. Open items and lanes: rounds/R<n>/LANES.md.

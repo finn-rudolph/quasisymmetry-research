@@ -1,4 +1,4 @@
-Last updated 2026-11-19 19:08 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 10:19 by the orchestrator (Claude Opus 5.5)
 
 # Rules for the orchestrator
 
@@ -57,16 +57,38 @@ Also binding: `rules/COMMON.md`; cluster work: `rules/CLUSTER.md`. Working state
 
 ## A round's life
 
-A round is a set of lanes the user starts together. To open round `R<n+1>`: create `rounds/R<n+1>/` with `LANES.md`
-(the round's plan and lanes), `STATUS.md` (copied from the previous round, then updated), an empty `BULLETIN.md` and
-`JOBS.md`; write `R<n+1>` into `rounds/CURRENT`; commit. The previous round's files are frozen. Lanes that outlive a
-round post to the current round's bulletin automatically (`swarm/sw` follows `rounds/CURRENT`).
+A round is a set of lanes the user starts together; the user decides when it ends.
+- Closing round `R<n>`:
+  1. Record: a drafter writes `rounds/R<n>/RESULTS.md` (the consolidated statement of what is known: hypotheses,
+     evidence levels, gaps, open items) from `STATUS.md` and the lanes' `REVIEW.md`; a fresh referee checks it against
+     the sources and writes `RESULTS_REVIEW.md`; the orchestrator applies the corrections and the STATUS changes.
+  2. Knowledge review: Opus agents at effort xhigh, fresh context, review the knowledge base (`knowledge/`; see
+     "Keeping the files clean") against its sources, deduplicate it, rewrite entries that collected updates, move
+     superseded entries to the archive and keep only what is still relevant to a future decision. The orchestrator
+     checks that no live lesson was lost (every removed entry is superseded, merged or archived, with a pointer) and
+     commits. Done before the next round's first lane is launched.
+  3. A closing note at the top of the round's `LANES.md` and `STATUS.md` and a last row or line in `JOBS.md` and
+     `BULLETIN.md`, pointing to the next round. From then on the round's files are frozen.
+- Opening round `R<n+1>`: create `rounds/R<n+1>/` from `rounds/template/`: `STATUS.md` (copied from the previous round
+  in the template's structure, then updated), `LANES.md` (the round's plan and lanes, with a section of the open items
+  carried over), `BULLETIN.md`, `JOBS.md` (a NOTE row for each job of an earlier round still running); write `R<n+1>`
+  into `rounds/CURRENT`; restart the watcher (it reads the bulletin of the round current at its start); commit. Lanes
+  that outlive a round post to the current round's bulletin automatically (`swarm/sw` follows `rounds/CURRENT`).
 
 ## Keeping the files clean
 
-- `STATUS.md`: terse, for agents; one line per statement; updated at every referee verdict and every decisive
-  cluster result. `KNOWLEDGE.md`: lessons across rounds; prune when an entry is superseded. `WORKING_MEM.md`: under a
-  page, rewritten (not appended) at every change of state. `INDEX.md`: when a file or directory is added or removed.
+- `STATUS.md`: terse, for agents, in the structure of `rounds/template/STATUS.md` (policy of 20 Nov): one `###`
+  subsection per statement; inside it short bullets, `####` subsections for the parts of a statement, or tables with
+  short cells; lines at most about 120 characters, never one giant line. Each subsection gives the grade, the scope
+  and pointers; details stay in the lanes' `REVIEW.md`. Rewrite a subsection when its statement changes; updated at
+  every referee verdict and every decisive cluster result.
+- Knowledge base (policy of 20 Nov; until the migration, IDEAS.md Sec. 2, still the single `KNOWLEDGE.md`):
+  `knowledge/INDEX.md` (always read: one line per entry with its number, tags, the lesson in one sentence and a
+  pointer; tool pitfalls that can silently falsify a result stated in full) and topic files read on demand; superseded
+  entries go to `knowledge/archive.md`. Lessons only, never results (those are in `STATUS.md`). When an entry changes,
+  rewrite it; do not append updates. Reviewed at every round's close ("A round's life").
+- `WORKING_MEM.md`: under a page, rewritten (not appended) at every change of state. `INDEX.md`: when a file or
+  directory is added or removed.
 - The orchestrator's memory files outside the repository only point to `INDEX.md` and `WORKING_MEM.md`.
 - Commit only named paths, never `git commit -a`: running lanes edit tracked files concurrently (19 Nov: an ORCH
   commit swept up M59's unfinished `result.md` / `theorem.md`).
