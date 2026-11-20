@@ -1,4 +1,4 @@
-Last updated 2026-11-19 19:51 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-19 20:05 by the orchestrator (Claude Opus 5.5)
 
 # Knowledge base: lessons across all rounds
 
@@ -644,6 +644,10 @@ K1-K37: added 2026-11-18, extracted from rounds 1-7 by three agents and merged b
   is `[1]`. A planted point (constants shifted) is solved in 0.05 s; it checks only the writer, the guard and the
   parser.
 - Evidence: measured. Source: `swarm/M51/REVIEW.md` item 1; added 2026-11-19 by the referee of M51
+- Update (M59 referee, 19 Nov): a stage-(L-1) control need not exist. For (AX0_2)(i) the stage-9 line systems already
+  have no solution with g_M s != 0 (CLAIM, three lines mod one prime), so a factor shared by two orders' stage-9
+  denominators was an order artefact, not an exceptional curve. Decide a shared factor by an elimination (seconds)
+  before using it as a control.
 
 ### K65. One-parameter statements over Q: fixed-support certificates, two column orders, chains
 - Lesson: a statement on a line (parameter t) that is `[1]` mod p lifts to Q cheaply as D(t) = sum C_i F_i in
@@ -705,6 +709,14 @@ K1-K37: added 2026-11-18, extracted from rounds 1-7 by three agents and merged b
     checkers check it. With a guard on the target (s1), use it only inside the Rabinowitsch contradiction.
   - Calibrate the gcd test at stage L-1 (K64): on the stage-9 line system, the eliminant mod p (degree 248)
     divided both D.
+- Update (M59 referee, 19 Nov): (AX0_2)(i) (45 equations, square 422) closed the whole (h, s)-plane locally in about
+  6 core-h (three orders, 1.6-2.1e6 coefficients of <= 1060 bits, 47-60 primes). New closure techniques: a curve shared
+  by every degree-ascending order (C7: two lines and a rational quintic) is stripped exactly and closed by
+  one-parameter certificates on each component (for s = N(t)/Q(t) multiply each row by Q^(its s-degree), guard
+  T2 (Q^B g_M) - 1, check that the parametrisation covers every affine point); shared singular points with a common
+  tangent (i >= m m' + 1); face roots on edges with normal (k, 1) in the exchanged chart c = 1/tau; a third curve with a
+  non-constant leading coefficient enters only through the gcd. Singular identity checkers on 0.4-0.6 GB scripts abort
+  under `ulimit -v` 3 GB ("no more memory" at 0.3-0.4 GB RSS): run them with SW_MEM_GB=5.
 
 ### K32. Check scope and interpretation as hard as proofs
 - Lesson: Two full second-referee audits (M17, X21) found no mathematical error in refereed proofs; the errors were
