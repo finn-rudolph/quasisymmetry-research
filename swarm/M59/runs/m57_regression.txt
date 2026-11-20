@@ -1,0 +1,38 @@
+# lemmac59.py on M57's committed D's (degasc, nat): expect 2425 / 4368
+m57_degasc: D = h^4 s^9 C7-factors^[0, 0, 0] * D''; D'': 5473 terms, total degree 161, deg_h 161, deg_s 122; h-leading coefficient the constant 1827258328753384835166767368939102651315174913753675845039780345082771514987635711823369949333890948326908515852217606650760003584000
+m57_nat: D = h^4 s^10 C7-factors^[0, 0, 0] * D''; D'': 10102 terms, total degree 223, deg_h 223, deg_s 167; h-leading coefficient the constant 948083429482173007326776829039752472240259107630168809448444906935770610181582958469884037679857448885666542303922004704093302807696166513647514968831051506330740636798147705972458042425344
+pair A = m57_degasc, B = m57_nat: d_A d_B = 35903
+[O] Newton polygon A [(0, 37), (27, 10), (31, 8), (52, 1), (57, 0)]
+[O] Newton polygon B [(0, 57), (39, 18), (47, 14), (80, 3), (90, 1), (97, 0)]
+[O] MV = 2407
+[O]   direction (1, 1): face degrees 27, 39; gcd 1
+[O]   direction (1, 2): face degrees 2, 4; gcd 1
+[O]   direction (1, 3): rational common root tau = 64/3 (multiplicities 1, 1); chart s = h^3 (sigma + 64/3); strict transforms: order of B along the branch of A = 2
+[O]   direction (1, 3): face degrees 7, 11; gcd degree 1; contribution 2
+[O]   direction (1, 5): face degrees 1, 2; gcd 1
+[O] i_O >= 2409
+[s=0] point (a, 0), q(a) = 0 (degree 4): multiplicities m_A = 2, m_B = 2; tangent cones contain x^m and s^m: True; common factor of the cones of degree 0 -> i >= 4
+[s=0] factor of degree 4, multiplicity 2 in G0: 4 points, i >= 4 each
+[s=0] gcd(A(h,0), B(h,0)) = h^57 * (degree 8); sum over the points with h != 0: >= 16
+[inf] Newton polygon A [(0, 78), (39, 0)]
+[inf] Newton polygon B [(0, 112), (56, 0)]
+[inf] MV = 4368
+[inf]   direction (2, 1): face degrees 39, 56; gcd 1
+[inf] i_[0:1:0] >= 4368
+RESULT: LB_0 = 2425 (origin 2409 + s=0 points 16); LB_inf = 4368; d_A d_B - LB_inf = 31535  (2.0 s)
+RESULT (exact bounds vs modular values [2425, 4368]): EQUAL
+
+# lemmac59_check2.py on the same
+A: content h^4 s^9, C7 multiplicities [0, 0, 0], total degree 161; B: content h^4 s^10, C7 [0, 0, 0], total degree 223; constant h-leading coefficients: True
+[O] polygons [(0, 37), (27, 10), (31, 8), (52, 1), (57, 0)] | [(0, 57), (39, 18), (47, 14), (80, 3), (90, 1), (97, 0)]; MV (branch sums, both ways) = 2407
+[O]   face (1, 1): no common root
+[O]   face (1, 2): no common root
+[O]   face (1, 3): rational common root 64/3; Singular local vdim of the strict transforms = 2
+[O]   face (1, 3): gcd degree 1 (1 rational roots handled), contribution 2
+[O]   face (1, 5): no common root
+[s=0] factor of degree 4, multiplicity 2 (32h4-16h2-3): Singular over Q(a): multiplicities 2, 2 at (a, 0); gcd of the tangent cones of degree 0 -> i >= 4
+[s=0] sum over the points with h != 0: >= 16
+[inf] polygons [(0, 78), (39, 0)] | [(0, 112), (56, 0)]; MV (branch sums, both ways) = 4368
+[inf]   face (2, 1): no common root
+RESULT (check2): LB_0 = 2425 (origin 2409 + s=0 points 16); LB_inf = 4368; d_A d_B - LB_inf = 31535 (8 s)
+RESULT (check2 vs modular values): EQUAL

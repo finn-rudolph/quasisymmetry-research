@@ -143,3 +143,6 @@ Last updated 2026-11-19 16:38 by M59 (Claude Opus 5.5)
   flint VERIFIED (control detected), Singular (M53 verify2) VERIFIED; gcd over Q with the degasc_rev quintic
   certificate = t^18 (t^2+1)^3 (16t^2+1)^11: guards only (t = 0: h = 0; t^2 = -1: s = 0; 16t^2 + 1: no affine point).
   degdesc avoids 4t^2 + 1, so the Q(i) point certificate is a redundant second argument there.  `runs/c7_gcd.txt`.
+- 19:08 A = D''(degasc_rev) over Z (flint, 86 s): content (413 bits) * A_223 * (556h^4 - 19521h^3 s - 12516h^2 s^2
+  - 7320h^2 - 4050hs + 1080s^2) * (14h^3 + 135h^2 s + 84hs^2 + 48h + 36s) * (1049h^3 + 3108h^2 s + 1290h + 360s);
+  the same pattern (223, 4, 3, 3) mod 2147483647, 2147483629, 1000003.
