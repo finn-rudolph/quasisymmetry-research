@@ -1,0 +1,4 @@
+c = 58160930: Singular Res(A,B) 107509167 vs S12(c) 107509167; Res(A,C) 365869514 vs S13(c) 365869514; deg_h C(h, c) 250 (formal 250)
+c = 190647073: Singular Res(A,B) 243168742 vs S12(c) 243168742; Res(A,C) 222544362 vs S13(c) 222544362; deg_h C(h, c) 250 (formal 250)
+c = 386596381: Singular Res(A,B) 496419669 vs S12(c) 496419669; Res(A,C) 94078381 vs S13(c) 94078381; deg_h C(h, c) 250 (formal 250)
+h-degrees of the stripped A, B, C (Singular): [233, 225, 250]; RESULT: AGREE

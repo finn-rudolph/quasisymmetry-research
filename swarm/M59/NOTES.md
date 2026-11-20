@@ -157,3 +157,10 @@ Last updated 2026-11-19 16:38 by M59 (Claude Opus 5.5)
   0.31 GB). The certified D_r1 equals the D-only preview up to a scalar; Lemma C exact data rerun from the two verified
   certificates: lemmac59.py and lemmac59_check2.py both LB_0 = 1755, LB_inf = 12018 = modular values
   (`runs/lemmac59.txt`, `runs/lemmac59_check2.txt`).  r1 faults queued; r3 batch at about 36/52.
+- 19:35 degasc_r3 certificate reconstructed from 52 primes (LLL post-pass, 6 rounds; common denominator 915 bits):
+  `work/cert_degasc_r3.txt` (540 MB), content sha256 98f9ee9ea96d2b58561f6a7134d9c7101faaf50b79c1142927619ad0314d4ff9;
+  D 12,684 terms, 2,128,056 numerator terms in 179 unknowns.  Exact checks running.
+- 19:38 MODULAR CLOSURE from the three exact certificates (`closure59.py`, `runs/closure59.txt`) at 2147483647,
+  2147483587, 536870909: deg S12 = 40407 = 52425 - 12018, ord_s S12 = 1755, deg S13 = 44954 (ord 1986),
+  gcd(S12, S13) = s^1755: ALL CONDITIONS HOLD at all three.  Singular spot check (own stripping by exact division
+  over Q, own resultant) at 3 random c mod 536870909: AGREE (`runs/res_xcheck59.txt`).

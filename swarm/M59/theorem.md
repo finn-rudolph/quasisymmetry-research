@@ -61,8 +61,8 @@ polynomials D_k and N^(k)_U in Z[h, s] (U = (i, m): row i, x-monomial m) with
 
 | k | order | D_k = c h^a s^b (3h-4s)^e1 (4h+3s)^e2 (quintic)^e3 D''_k | D''_k | numerators: unknowns, terms | max bits | primes | content sha256 |
 |---|---|---|---|---|---|---|---|
-| 1 | degasc_rev | c h^8 s^4, e = (1, 1, 1) | = c A, 233 = deg_h, constant h-leading coefficient | 157, 1,561,254 | 1013 | 60 | 79385bdc94f0b3432cb2ea08838d7ba2aef41aec7a30c3dbcb52a5905d9ffea9 |
-| 2 | degasc_r1 | <r1> h^8 s^5, e = (2, 2, 1) | 225 = deg_h, constant | <r1> | <r1> | <r1> | <r1> |
+| 1 | degasc_rev | c (413 bits) h^8 s^4, e = (1, 1, 1) | = c A, 233 = deg_h, constant h-leading coefficient | 157, 1,561,254 | 1013 | 60 | 79385bdc94f0b3432cb2ea08838d7ba2aef41aec7a30c3dbcb52a5905d9ffea9 |
+| 2 | degasc_r1 | c (418 bits) h^8 s^5, e = (2, 2, 1) | 225 = deg_h, constant h-leading coefficient | 165, 1,569,349 | 1004 | 47 | 74640accfcad32d3b998a71d84d49688b2f7a4003d59637f4a0962aa505376b3 |
 | 3 | degasc_r3 | <r3> | <r3> | <r3> | <r3> | <r3> | <r3> |
 
 (Integral primitive form; content sha256 = sha256 of the certificate's lines from "D ..." to "END"; the files

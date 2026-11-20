@@ -1,0 +1,21 @@
+[   0.2s] P = 2147483647; degasc_rev: total 233, deg_h 233, C7 [1, 1, 1] | degasc_r1: total 225, deg_h 225, C7 [2, 2, 1] | degasc_r3: total 252, deg_h 250 (lc constant: False), C7 [3, 2, 1]
+[   9.2s] S12 = Res_h(A, B) mod P: degree 40407 (d_A d_B = 52425, deficit 12018), ord_s 1755
+[  20.1s] S13 = Res_h(A, C) mod P: degree 44954 (Bezout 58716), ord_s 1986
+[  20.3s] gcd(S12, S13) mod P: degree 1755, ord_s 1755: a power of s
+[  20.4s] ord_s S12 = 1755 vs exact lower bound LB_0 = 1755: EQUAL
+[  20.4s] deg S12 = 40407 vs d_A d_B - LB_inf = 40407: EQUAL
+RESULT (closure, modular part at P = 2147483647): ALL CONDITIONS HOLD
+[   0.2s] P = 2147483587; degasc_rev: total 233, deg_h 233, C7 [1, 1, 1] | degasc_r1: total 225, deg_h 225, C7 [2, 2, 1] | degasc_r3: total 252, deg_h 250 (lc constant: False), C7 [3, 2, 1]
+[   9.2s] S12 = Res_h(A, B) mod P: degree 40407 (d_A d_B = 52425, deficit 12018), ord_s 1755
+[  20.1s] S13 = Res_h(A, C) mod P: degree 44954 (Bezout 58716), ord_s 1986
+[  20.3s] gcd(S12, S13) mod P: degree 1755, ord_s 1755: a power of s
+[  20.3s] ord_s S12 = 1755 vs exact lower bound LB_0 = 1755: EQUAL
+[  20.3s] deg S12 = 40407 vs d_A d_B - LB_inf = 40407: EQUAL
+RESULT (closure, modular part at P = 2147483587): ALL CONDITIONS HOLD
+[   0.2s] P = 536870909; degasc_rev: total 233, deg_h 233, C7 [1, 1, 1] | degasc_r1: total 225, deg_h 225, C7 [2, 2, 1] | degasc_r3: total 252, deg_h 250 (lc constant: False), C7 [3, 2, 1]
+[   8.6s] S12 = Res_h(A, B) mod P: degree 40407 (d_A d_B = 52425, deficit 12018), ord_s 1755
+[  18.9s] S13 = Res_h(A, C) mod P: degree 44954 (Bezout 58716), ord_s 1986
+[  19.2s] gcd(S12, S13) mod P: degree 1755, ord_s 1755: a power of s
+[  19.2s] ord_s S12 = 1755 vs exact lower bound LB_0 = 1755: EQUAL
+[  19.2s] deg S12 = 40407 vs d_A d_B - LB_inf = 40407: EQUAL
+RESULT (closure, modular part at P = 536870909): ALL CONDITIONS HOLD

@@ -1,4 +1,4 @@
-Last updated 2026-11-19 19:05 by M59 (Claude Opus 5.5)
+Last updated 2026-11-19 19:30 by M59 (Claude Opus 5.5)
 
 # M59 result: (AX0_2)(i) at stage 10, exact over Q for all complex (h, s) with h s != 0
 
@@ -6,21 +6,57 @@ Brief: `MISSION.md` (corrected by `PRIOR_ART.md`). Statements and proofs: `theor
 
 ## Status
 
-DRAFT (final numbers of the degasc_r1 / degasc_r3 certificates and of the modular closure pending).
+<status>
 
 ## Results
 
 | # | Statement | Evidence | Files |
 |---|---|---|---|
-| 1 | Export over Q[h, s] (M53's path with s symbolic): 45 equations in 6 unknowns + T2 g_M - 1, guards h, s; equal mod 65521 and 32003 to M34's ORIGINAL ax0_par.py output (AX0M2i command), all 45 equations, g_M and guards | exact export; K57 check at two primes against the original script run verbatim | `ax0_q59.py`, `export_check.py`, `control/run_m34_original.py`, `runs/export_check*.txt`, `runs/m2iq_L10.json.xz` |
-| 2 | Bivariate certificate degasc_rev: D_1 = sum N x^m F_i over Q, D_1 = c h^8 s^4 C7 A, A of degree 233 | exact: flint and Singular checkers VERIFIED; 6 faults caught | `theorem.md` Sec. 2 |
-| 3 | C7 closed: lines 3h = 4s (gcd t^11), 4h + 3s = 0 (gcd t^12), quintic (gcd t^18 (t^2+1)^3 (16t^2+1)^11) | exact: six one-parameter certificates (M53's tool), flint + Singular each; gcds over Q | `theorem.md` Sec. 3, `runs/c7_gcd.txt` |
-| 4 | Point certificate over Q(i) at (i/2, -i/3) (and conjugate) | exact (Singular lift; flint check mod I^2 + 1; fault caught) | `pointcert59.py`, `runs/pointcert_q5_i.txt` |
-| 5 | Lemma C exact local bounds for (degasc_rev, degasc_r1): LB_0 = 1755 (origin 1719, s = 0 points 36), LB_inf = 12018 | exact, two independent checkers (flint/Python; Singular) | `lemmac59.py`, `lemmac59_check2.py` |
-| 6 | Tools: engine 2.4x faster than M57's; streaming recon with validated ratrec; per-x-monomial checkers; lean line recon | tools | `biv59.py`, `recon59.py`, `verify59_*.py`, `recon_line59.py` |
+| 1 | **Theorem 2**: for every complex (h, s) with h s != 0 there is no stage-10 jet with second jet (0, h, 1, h, 2s - h), g_1 = 0, g_2 != 0 ((AX0_2)(i) at stage 10). With M53 Theorem 2 ((ii), refereed) the finite hypothesis of Theorem A0^(2) is exact at stage 10 | **exact**, unrefereed: three bivariate certificates over Q[h, s] (degasc_rev, degasc_r1, degasc_r3), each verified by flint and by an independently written Singular checker, faults caught; C7 closed by six one-parameter certificates (two per component, flint + Singular, gcds over Q = guards only); Lemma C: exact local intersection bounds (two independent checkers) attained by the modular resultant data at three primes | `theorem.md` Sec. 1-5 |
+| 2 | **Theorem 1**: off h s C7 A = 0 (A = A_223 * quartic * two cubics, explicit) there is no jet | exact (one certificate) | `theorem.md` Sec. 2, 5 |
+| 3 | Export over Q[h, s] = M53's path with s symbolic; equal mod 65521 and 32003 to the output of M34's ORIGINAL ax0_par.py run verbatim (all 45 equations, g_M, guards); second engine (M35 adapted variables via M34's original ax0_adapted.py): unit ideal at (3, 2), (-5, 7), not at (3, 0) | K57: exact export vs original script at two primes; second engine CLAIM-level at two points | `export_check.py`, `control/`, `runs/export_check_original.txt`, `runs/k57_slices.txt` |
+| 4 | C7 closure: lines 3h = 4s (gcd t^11), 4h + 3s = 0 (gcd t^12), quintic (degasc_rev + degdesc, gcd t^18 (t^2+1)^3 (16t^2+1)^11); non-real points (+-i/2, -+i/3) also by a point certificate over Q(i) | exact | `runs/c7_gcd.txt`, `pointcert59.py`, `runs/pointcert_q5_i.txt` |
+| 5 | Lemma C data: origin 1719 (MV 1713 + 6 at the face root 64/15), s = 0 points 36 (22 simple + 7 at each of (+-i, 0)), [0:1:0] 12018 (MV 12010 + 6 + 2 at the exchanged-chart root 320/113) | exact, two checkers; both reproduce M57's refereed numbers on M57's D's | `lemmac59.py`, `lemmac59_check2.py`, `runs/lemmac59*.txt`, `runs/m57_regression.txt` |
+| 6 | K64: the prior art's "stage-9 exceptional curve" (degree-200 factor shared by stage-9 D's) is an order artefact: msolve finds no stage-9 (nor stage-10) solution with g_M s != 0 on two random lines, and dropping any one stage-10 equation changes nothing; there is no stage-(L-1) positive control for this statement | measured (msolve mod 2147483587) | `control/elim9_msolve.py`, `control/drop_probe.txt` |
+| 7 | Tools: `biv59.py` (M57's engine, 2.4x faster: Pade only for unknowns non-zero on the horizontal line, int64 combination); `recon59.py` (streaming, reduced fractions, validated ratrec, LLL post-pass for the numerators' extra common denominator: r1 from 47 primes); `verify59_flint.py` / `verify59_sing.py` (one x-monomial at a time; 2-3 min, < 0.7 GB for 1.6e6 coefficients); `recon_line59.py` (memory-lean drop-in for cert_line recon, same hash); `lemmac59*.py`, `closure59.py` (third curve with non-constant h-leading coefficient) | tools | as named |
 
-## Open ends / corrections
+## Measured
 
-- PRIOR_ART's K64 item ("the stage-9 D's share a degree-200 curve, the stage-10 D's are prime to it") is not a positive
-  control: msolve shows that the stage-9 system has no solution with g_M s != 0 on two random lines (and dropping any
-  single stage-10 equation changes nothing); the shared factor is an order artefact like C7.
+<measured>
+
+## What failed or was corrected
+
+- recon: (a) LLL on D alone gives D's common denominator only (450 bits); the numerators need an extra factor (the
+  integer content of D, about 410 bits): 70 % of the numerator coefficients failed until per-value ratrec or LLL on
+  failing values was added; (b) an unvalidated ratrec of a value whose true num + den exceed the modulus returns a
+  spurious fraction (|num|, den ~ sqrt(M)); multiplying the common denominator by it blew it up to 4.3e6 bits: each
+  ratrec now needs 64 bits of slack and agreement at the check prime.
+- The Lemma C exchanged chart (edges with normal (k, 1)) needs the branch constant 1/tau, not tau (bug found by the
+  crash of the smooth-branch assertion, fixed in both checkers).
+- Singular's local standard basis (ds) over Q(i) with 1000-bit coefficients did not finish in minutes; the special
+  points (+-i, 0) use Fulton's multiplicity bound with a common tangent instead (m = 3, 2, +1).
+- cert_line's recon would need about 4 GB for the quintic degdesc certificate (561k values x 200 primes as Python
+  ints): replaced by `recon_line59.py`.
+- The Singular eliminant for K64 timed out (3600 s under contention); msolve did the eliminations in 4 s.
+
+## Open ends
+
+<open>
+
+## Proposed KNOWLEDGE entry
+
+    ### K-new. Bivariate certificates at twice M57's size: reconstruction and closure pitfalls
+    - Lesson: (AX0_2)(i) (two parameters, 422 x 422 pivot systems, 1.6e6 numerator coefficients per order) went
+      through M57's method in one lane (about 5 h on 2 physical cores).  What mattered:
+      - Engine: Pade only on the unknowns that are non-zero on the horizontal line, int64 combinations: 73 s / prime.
+      - Reconstruction: the numerators' common denominator is D's times D's integer content (about 400 bits): do not
+        trust a multiplier from D alone; validate every rational reconstruction (64 bits of slack and a check prime)
+        before it enlarges the common denominator; LLL on 30 failing values finds the missing factor (r1: 47 primes
+        instead of about 64).
+      - Lemma C: shared points on the axis s = 0 can be singular (m = 3, 2) with a common tangent: Fulton's bound
+        m m' + 1; exchanged-chart face roots (normal (k, 1)) use c = 1/tau; the third curve may have a non-constant
+        h-leading coefficient (keep formal degrees in Res_h, skip its zeros).
+      - Shared curves of an order family (C7 here, a degree-199 factor at stage 9) are artefacts, not exceptional
+        sets: check with an elimination (msolve, seconds) before using them as K64 controls.
+    - Scope: M59 (AX0_2)(i) stage 10; M57's tools.
+    - Evidence: exact (M59 theorem.md; unrefereed).
