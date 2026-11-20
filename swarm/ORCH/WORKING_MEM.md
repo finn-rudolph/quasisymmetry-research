@@ -1,4 +1,4 @@
-Last updated 2026-11-20 09:21 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 10:20 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -16,12 +16,17 @@ Lanes and the open items of round 8: `rounds/R9/LANES.md`. Results: `rounds/R9/S
    M47-G4solve| M37-' bash swarm/ORCH/watch_cluster_local.sh` (background; restart after every notification and after
    a round change; it also fires when the last job leaves the queue).
 
-## State (20 Nov 09:21)
+## State (20 Nov 10:20)
 
 - Round 9 opened 20 Nov 09:20 at the user's request; no lane running. Next: plan round 9 with the user from the open
   items in `rounds/R9/LANES.md` (A: finishing round 8's work; B: candidate lanes; C: housekeeping). New lanes only by
   the user's choice (brief, prior-art check, launch). Next free IDs M61, X38.
 - Carried over: M52, stopped, waiting for IIA10 chart AN (R9 LANES item A1).
+- Governance (the user, 20 Nov; plan in `IDEAS.md` Sec. 2): STATUS structure and templates (`rounds/template/`) and
+  the knowledge/ policy are written into `rules/ORCH.md`. Running: an independent assessor (Opus xhigh, started 10:22)
+  that appends its assessment to IDEAS.md. After it: discuss it with the user, then the migrations (R9 STATUS.md into
+  the new structure; KNOWLEDGE.md into knowledge/, which doubles as round 8's knowledge review), each with a fresh
+  check that nothing was lost. No new lanes before this is settled (the user).
 - Models: Fable usage limit until 22 Nov 04:00 (America/New_York); Claude lanes on Opus max until then. Referees and
   prior-art checks: Opus xhigh. The structural lane on (AX)(i) (R9 LANES item B1) is for Fable or Astra after the
   reset.
