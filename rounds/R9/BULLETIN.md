@@ -1,0 +1,1 @@
+11-20 09:20 | ORCH | INFO | Round 9 bulletin opened (format and tags: rules/COMMON.md). Round 8: rounds/R8/BULLETIN.md, its refereed record rounds/R8/RESULTS.md. Open items and lanes: rounds/R9/LANES.md.

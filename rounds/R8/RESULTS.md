@@ -1,4 +1,4 @@
-Last updated 2026-11-20 09:00 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 09:21 by the orchestrator (Claude Opus 5.5)
 
 # Round 8: what the project knows (consolidated statement)
 
@@ -358,5 +358,5 @@ Rows 5-7 together: the first target mod 65521 for all g0 != 0; the second prime 
 
 ## Review
 
-Refereed 20 Nov 2026 (`rounds/R8/RESULTS_REVIEW.md`); its 28 corrections are applied. Cluster results after 20 Nov
-08:30 are added below as dated addenda.
+Refereed 20 Nov 2026 (`rounds/R8/RESULTS_REVIEW.md`); its 28 corrections are applied. Round 8 closed 20 Nov 09:20;
+results after 20 Nov 08:30 are in `rounds/R9/STATUS.md` and `rounds/R9/JOBS.md`.

@@ -1,6 +1,9 @@
-Last updated 2026-11-20 08:26 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 09:21 by the orchestrator (Claude Opus 5.5)
 
 # Round 8: lanes
+
+CLOSED 20 Nov 09:20 by the user; frozen. Open items and the carried-over lane M52: `rounds/R9/LANES.md`; the
+round's refereed record: `RESULTS.md`.
 
 Status: started 18 Nov 14:31 with M39 (the user's choice). Running: none. Stopped, waiting for the cluster: M52 (IIA10). All other lanes ended and refereed; M58 not launched (the user declined after its prior-art check).
 

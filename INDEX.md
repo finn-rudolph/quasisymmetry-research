@@ -1,4 +1,4 @@
-Last updated 2026-11-20 09:01 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 09:21 by the orchestrator (Claude Opus 5.5)
 
 # Index
 
@@ -28,13 +28,15 @@ Research project: an exact quasisymmetric MHD equilibrium, or a proof that none 
 
 ## Directories
 
-- `swarm/<ID>/`: one directory per lane, for good (C*, P*: round 1; L*: round 2; M*, X*: rounds 3-8; X* are Codex
+- `swarm/<ID>/`: one directory per lane, for good (C*, P*: round 1; L*: round 2; M*, X*: rounds 3-9; X* are Codex
   lanes). Each has `MISSION.md` (brief), `NOTES.md` (memory), `result.md` (final), from round 8 `PRIOR_ART.md` and
   `REVIEW.md`; cluster requests in `cluster/README.md`. `swarm/sw` is the lanes' tool (sync, post, read, commit, run,
   ask, jobs, status).
 - `swarm/ORCH/`: orchestrator files. `cluster/` (job drivers), `watch_cluster_local.sh` (watcher), `codex_lane.sh`
   (Codex lane launcher); archives: `referee_round2.md`, `referee_round3.md` (referee reports of rounds 2-7, one section
   per lane, cluster addenda), `vacuum_U_background.md`, `guide_factcheck.md`.
+- `rounds/R8/`: round 8 (18-20 Nov, closed): `LANES.md`, `STATUS.md`, `BULLETIN.md`, `JOBS.md`, the refereed record
+  `RESULTS.md` (+ `RESULTS_REVIEW.md`), `cluster_out/` (cluster logs cited as evidence), `panel/` (a dossier and three models' answers).
 - `rounds/R1-R7/`: archive of rounds 1-7 (`HISTORY.md` = roster and round sections of the old `swarm/README.md`;
   `BULLETIN.md`; `JOBS.md` = cluster log of rounds 3-7).
 - `reports/`: `guide.tex` (the user's long human-readable account and introduction; updated only when the user asks),

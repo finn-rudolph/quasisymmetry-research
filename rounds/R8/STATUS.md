@@ -1,6 +1,8 @@
-Last updated 2026-11-20 08:57 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 09:21 by the orchestrator (Claude Opus 5.5)
 
 # STATUS (round 8): what is proved, claimed, open
+
+FROZEN at the close of round 8 (20 Nov 09:20); the current file is `rounds/R9/STATUS.md`.
 
 Terse, for agents. Carried forward from round 7 (sources: `reports/guide.tex` of 16 Nov, `swarm/ORCH/referee_round3.md`,
 `rounds/R1-R7/JOBS.md`, lane `result.md` / `REVIEW.md`). Words as in `rules/COMMON.md` (evidence levels) and the
