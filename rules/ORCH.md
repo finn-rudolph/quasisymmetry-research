@@ -1,4 +1,4 @@
-Last updated 2026-11-20 14:17 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 16:43 by the orchestrator (Claude Opus 5.5)
 
 # Rules for the orchestrator
 
@@ -36,11 +36,11 @@ Also binding: `rules/COMMON.md`; cluster work: `rules/CLUSTER.md`. Working state
 
 ## A lane's life
 
-1. Brief: `swarm/<ID>/MISSION.md` (question, what is known with pointers, what is wanted, what we learn if it works
-   and if it fails, required reading in the knowledge base, standards, cores, model). IDs: next free `M<n>` (Claude) or
-   `X<n>` (Codex). Two kinds of lane (policy of 20 Nov; the user chooses): a target lane has a named deliverable and a
-   stop criterion (K34); an exploration lane explores ideas or a question with no required result, and its
-   `result.md` records what it tried, what it observed and what it suggests, with the evidence words of
+1. Brief: `swarm/<ID>/MISSION.md` (question, what is known with pointers, what is wanted, what we learn if it works and
+   if it fails, required reading (knowledge entries; graph topics or facts by id), standards, cores, model). IDs: next
+   free `M<n>` (Claude) or `X<n>` (Codex). Two kinds of lane (policy of 20 Nov; the user chooses): a target lane has a
+   named deliverable and a stop criterion (K34); an exploration lane explores ideas or a question with no required
+   result, and its `result.md` records what it tried, what it observed and what it suggests, with the evidence words of
    `rules/COMMON.md` for any claim. Neither kind is the default; a brief need not ask for a statement decided at some
    evidence level.
 2. Prior-art check (`rules/REFEREE.md`; Opus xhigh, fresh context), in one of two modes (policy of 20 Nov):

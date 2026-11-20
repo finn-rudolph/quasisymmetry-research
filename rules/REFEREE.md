@@ -1,4 +1,4 @@
-Last updated 2026-11-20 14:17 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 16:43 by the orchestrator (Claude Opus 5.5)
 
 # Rules for referees and prior-art checkers
 
@@ -58,7 +58,8 @@ Write `swarm/<ID>/PRIOR_ART.md` (as short as the matter allows; no hard limit):
 - **Expected failure mode**: where, from what is known, the approach is most likely to stop, and why.
 - **Cheapest decisive first test**: a computation or argument of at most an hour that would show early whether the
   approach can work.
-- **Required reading**: the knowledge entries the lane must read in full, and the earlier files it must know.
+- **Required reading**: the knowledge entries, the graph topics (`swarm/sw facts render --topic <tag>`) or facts
+  (`show <id>`) the lane must read in full, and the earlier files it must know.
 - **Recommendation**: launch as is / launch with the changes listed / do not launch (with the reason).
 Judge by substance, not by wording: two briefs with different words can be the same attempt, and the same words can
 hide a real difference (another stage, another stratum, another formulation).
