@@ -1,0 +1,243 @@
+# Last updated 2026-11-20 14:16 by the graph migration agent (Claude Opus 5.5)
+# Layout of the overview rendered by `swarm/sw facts render` (sections, group order, group headings, header).
+# Groups not named here are rendered at the end of the section for the kind of their facts.
+
+title = "Facts: what is proved, claimed, open"
+
+header = """
+Rendered from the fact graph `knowledge/graph/` (one file per fact; schema and conventions:
+`knowledge/graph/README.md`) by `swarm/sw facts render`; terse, for agents. Each fact reads "#### title [id]:
+status", then its statement; an evidence entry reads "[level | grade] quoted verdict" (the brackets leave out words
+the quote contains), then its scope, the tools it rests on (python-flint, Singular and msolve only in `show`) and its
+cross-checks; a reference reads "title [id, status]". Evidence words and referee grades as in `rules/COMMON.md`;
+glossary: `reports/guide.tex`, App. A. Tools are the trust base: an exact result is exact relative to the tools it
+uses. Files and verdict references: `swarm/sw facts show <id>`.
+
+"mod p" = unit ideal at 65521 and 32003/32009 unless said otherwise (65519 for M48, M51, M52, M60). No proof here
+has been read by a human. Verdicts: lanes' `REVIEW.md` ("M57 REVIEW, verdict 3" or "M57 v3"); rounds 3-7:
+`swarm/ORCH/referee_round3.md` ("referee_round3 <lane>"). Requests (`M52/IIA10`): `rounds/R*/JOBS.md`, outputs
+`rounds/R8/cluster_out/`. Round 8's record: `rounds/R8/RESULTS.md`.
+"""
+
+index_title = "Facts: index"
+
+index_header = """
+Orientation only: one line per fact, "title [id]: status (best evidence: level | grade)", where "on part" means
+that evidence covers only part of the statement (samples, a region); an implication is listed with its hypotheses
+and their status, a part under its whole. Before relying on a fact, read its full entry: `swarm/sw facts show <id>`,
+or the full entries of a topic: `swarm/sw facts render --topic <group or tag>`. Evidence words and grades:
+`rules/COMMON.md`; statuses and conventions ("mod p" = 65521 and 32003/32009 unless said otherwise):
+`knowledge/graph/README.md` and the header of the full render.
+"""
+
+[[sections]]
+name = "Goal"
+groups = ["Goal"]
+
+[[sections]]
+name = "Main implications"
+note = """Proved = refereed ACCEPTED or accepted in outline. An implication is "proved as an implication from" its
+hypotheses, which are listed with their status; the render says when all of them are proved."""
+groups = ["Theorem 1", "Theorem B", "Theorem A0", "Theorem A_p", "Theorem G", "Theorem G*", "Near-symmetry rigidity",
+          "Theorems Q, K2"]
+
+[[sections]]
+name = "Finite statements"
+groups = ["(AX)", "(AX)(ii-b)", "(AX)(ii-a)", "(AX)(i)", "(AX0)", "(AX0)(ii)", "(AX0)(i)", "(AX0_2)", "(AX0_M)",
+          "(AX_p)", "Theorem B inputs", "(AXG'_9)", "(AXG_10)", "(A*_L)"]
+
+[[sections]]
+name = "Side results"
+groups = ["(W)", "One-torus test", "Early constructions"]
+
+[[sections]]
+name = "Open questions (guide Sec. 7 numbering)"
+groups = ["Q2", "Q3", "Q4", "Q5", "Q6-Q9"]
+
+[[sections]]
+name = "Tools and engines (the trust base)"
+note = """An exact result is exact relative to the exporters, engines and checkers it uses; `swarm/sw facts revoke
+<id> --dry-run` lists what a bug in one of them would affect."""
+groups = ["Exporters and engines", "Checkers", "External tools"]
+
+[headings]
+"Theorem 1" = "Theorem 1 (vacuum, stellarator-symmetric, elliptic axis)"
+"Theorem B" = "Theorem B (vacuum, stellarator-symmetric, degenerate axis)"
+"Theorem A0" = "Theorem A0 (vacuum, stellarator-symmetric, W has a zero on the line at the crossing)"
+"Theorem A_p" = "Theorem A_p (stellarator-symmetric MHS with pressure)"
+"Theorem G" = "Theorem G (general vacuum)"
+"Theorem G*" = "Theorem G* (general vacuum, closed axes)"
+"Near-symmetry rigidity" = "Near-symmetry rigidity (vacuum, MHS)"
+"Theorems Q, K2" = "Theorems Q, K2 (MHS, actual fields)"
+"(AX)" = "(AX) (the finite input of Theorem 1)"
+"(AX)(ii-b)" = "(AX)(ii-b) (stage 10; all complex (h0, g0), g0 != 0)"
+"(AX)(ii-a)" = "(AX)(ii-a) (stage 10; (h0, g0), g0 != 0)"
+"(AX)(i)" = "(AX)(i) (stage 10; no jet with s0 != 0; (h0, g0, s0))"
+"(AX0)" = "(AX0) (the finite input of Theorem A0)"
+"(AX0)(ii)" = "(AX0)(ii) (simple zero; stage 10; every complex h)"
+"(AX0)(i)" = "(AX0)(i) (simple zero; stage 10; (h, s, g_1))"
+"(AX0_2)" = "(AX0_2) (double zero; stage 10; every complex h != 0)"
+"(AX0_M)" = "(AX0_M), M = 3..5"
+"(AX_p)" = "(AX_p) (pressure)"
+"Theorem B inputs" = "(P_G), (U), (S), (S0), (R*) (inputs of Theorem B; M26 Statements 43-48; stages as computed)"
+"(AXG'_9)" = "(AXG'_9) and (AXG'_L) (finite input of Theorem G)"
+"(A*_L)" = "(A*_L) (finite input of Theorem G*)"
+"(W)" = "(W) on closed-line surfaces (side question of the user, 18 Nov; not the Boozer form)"
+"One-torus test" = "One-torus test, linear (M28 G7; axisymmetric flux tori)"
+"Early constructions" = "Early constructions (rounds 1-3)"
+"Q2" = "Q2. Proof of (AX)"
+"Q3" = "Q3. Crossing with W = 0"
+"Q4" = "Q4. Pressure"
+"Q5" = "Q5. General case far from symmetry"
+"Checkers" = "Certificate checkers"
+
+# Order of the facts in a group (ids; the overview lists the others after them by kind and title).
+[order]
+"Theorem A0" = [
+  "881d8f5d",  # Theorem A0
+  "da8faea6",  # Theorem A0^(2)
+  "f24e9594",  # Theorem A0^(M), M = 3..5
+]
+"Near-symmetry rigidity" = [
+  "795c032a",  # Near-symmetry rigidity: X15, X18 Theorem 1
+  "1c110d3e",  # Near-symmetry rigidity: formal germs (X15)
+  "bc834f11",  # Near-symmetry rigidity: global corollary, Solov'ev c = 2 (X25)
+  "fc7022a9",  # Near-symmetry rigidity: global modes, all Solov'ev c > 0 (X25)
+  "2abeef12",  # Near-symmetry rigidity: tokamak-like seeds (X26)
+  "26a5016c",  # Near-symmetry rigidity: genericity of the seeds (X26)
+]
+"Theorems Q, K2" = [
+  "56696956",  # Theorem Q
+  "68ab61b5",  # Theorem K2
+]
+"(AX)(ii-b)" = [
+  "cefabb8d",  # (AX)(ii-b)
+  "c4a63570",  # (AX)(ii-b) off 16 h0 + g0 = 0 (M31 Theorem 1)
+  "1af6196b",  # (AX)(ii-b) on 16 h0 + g0 = 0 (M54)
+]
+"(AX)(ii-a)" = [
+  "dc3f3ff7",  # (AX)(ii-a) second target
+  "ec334c80",  # (AX)(ii-a) second target on h0 = 0 (X37)
+  "8906f171",  # (AX)(ii-a) second target off D'_1 = 0 (M57 Theorem 1)
+  "3fa6c8e6",  # (AX)(ii-a) second target on g0 = 6 (M53 Theorem 1)
+  "11bdaf28",  # (AX)(ii-a) on g0 = -8 h0 at stage 9 (X37, conditional)
+  "d5eeb6cf",  # (AX)(ii-a) second target fails at stage 9 (M40)
+  "f55883cb",  # (AX)(ii-a) first target
+  "80ed3538",  # (AX)(ii-a) first target on h0 g0 (8h0 + g0) != 0
+  "621bd608",  # (AX)(ii-a) first target on h0 = 1
+  "dc3541db",  # (AX)(ii-a) first target on h0 = 0
+  "c4655d1a",  # (AX)(ii-a) first target on 8h0 + g0 = 0
+  "b99154b5",  # (AX)(ii-a) on h0 = 0 fails at stage 9 at finitely many g0
+]
+"(AX)(i)" = [
+  "73f54d5f",  # (AX)(i)
+  "fc3ae9bc",  # (AX)(i) generic validity
+  "0ffe66e9",  # (AX)(i) on the line (1, -2, t)
+  "1de2d8ff",  # (AX)(i) on four lines (M60)
+  "344bb284",  # (AX)(i) on the guard locus h0 = 0
+]
+"(AX0)(ii)" = [
+  "ec5ecdc5",  # (AX0)(ii)
+  "c0355e38",  # (AX0)(ii) fails at stage 9 (1554 exceptional h)
+]
+"(AX0)(i)" = [
+  "ea4faafd",  # (AX0)(i)
+  "d5c9a75c",  # (AX0)(i) on the lines s = 1, s = 2, h = 1 and on h = 0
+  "43c16443",  # (AX0)(i), chart Q = 0, all (h, s, g_1)
+  "6aa2ca0d",  # (AX0)(i) fails at stage 9 (exceptional curve)
+]
+"(AX0_2)" = [
+  "946b76e8",  # (AX0_2)
+  "3d436e6d",  # (AX0_2)(i)
+  "d8d1c675",  # (AX0_2)(ii)
+]
+"(AX_p)" = [
+  "5120c321",  # (AX_p)
+  "6ba22aae",  # (AX_p) fails at stage 9
+  "f0926ccd",  # (AX_p) stage 10 on the (c0, p0)-plane at (h^, g0) = (13/12, 6)
+  "ca6d14b1",  # (AX_p) stage 10 on six (c0, p0)-planes at g0 = 6
+  "8b5ad241",  # (AX_p) stage 10, chart B on the h^-line at (6, 1/6, 1/2)
+  "5f36acb2",  # (AX_p) stage 10, chart B on the lines h^ = t g0
+  "081b6a11",  # (AX_p) stage 10, (ii-b) on the (h^, g0)-plane at (1/6, 1/2)
+  "c3077840",  # (AX_p) stage 10, (ii-b) s1 for all four parameters (G4)
+  "f5c137b1",  # (AX_p) stage 10 on h^ = 0 and on 32 h^ + g0 = 0 (G4G)
+]
+"Theorem B inputs" = [
+  "be043cb0",  # (P_G)
+  "b91a9fbb",  # (U)
+  "d2a3a49c",  # (S)
+  "0028700e",  # (S0)
+  "c648f532",  # (R*)
+]
+"(AXG'_9)" = [
+  "57782af9",  # (AXG'_9)
+  "1da07e86",  # (AXG'_L)
+]
+"(A*_L)" = [
+  "2a32ce71",  # (A*_L)
+  "ab73d952",  # (A*_9)
+]
+"(W)" = [
+  "90e8ff87",  # (W) closed-line corner (M44)
+  "7ffb7d9a",  # (W) closed-line corner: inflection point of B0^(-1/2) (M44)
+  "aab386a4",  # (W) closed-line corner: open cases
+]
+"One-torus test" = [
+  "4db99d57",  # One-torus test: Lemmas 1-4 (M45)
+  "1b4e9340",  # One-torus test: Solov'ev c = 2, 2 <= k <= 9 (M45)
+  "076c6e13",  # One-torus test: exceptional torus k = 2 (M45)
+  "aae3be07",  # One-torus test: 25 more exceptional tori (M45)
+  "a9f7a164",  # One-torus test: no kernel extends to second order (M45)
+]
+"Early constructions" = [
+  "8c2d990e",  # Exact non-symmetric toroidal equilibria exist
+  "796115d9",  # No tested exact non-symmetric equilibrium is QS
+  "fd225ecb",  # Exact QS fields that are not answers
+]
+"Q2" = [
+  "8fed9423",  # Q2. Proof of (AX)
+  "ae63ff29",  # Re-centring mechanism (M40 Theorem 2)
+  "0e3b3ff8",  # M40 Theorem 3: (R) gives (AX)(i) and (AX)(ii-a)
+  "accd84a5",  # (R): M40's stage-9 conditions (R_A), (R_B)
+  "c9108d5f",  # (R) fails at exceptional parameters
+  "773c608c",  # Transversal rigidity fails over R (M56)
+  "1c454826",  # No sign statement for det S gives (AX)(i) (M56)
+  "b7c9bea6",  # At the non-rigid real jets v is not in Pi (M56)
+  "45dd7b17",  # (R_A) over R
+  "322e3b60",  # The h0 = s0 escape goes to the cusp z5 (M46 Prop. 5)
+  "ca81d136",  # E_10 of (AX)(i), (ii-a) has no component over Q (M41)
+]
+"Q6-Q9" = [
+  "f67de93b",  # Q6. Exceptional symmetric data
+  "7d3c277d",  # Q7. Finite trigonometric degree >= 3
+  "4b1dee36",  # Q8. Near-axis closed non-planar curves at third order
+  "06d4c149",  # Q9. Cases outside every theorem
+]
+"Exporters and engines" = [
+  "7a77245e",  # M25's line system
+  "8da8c3b8",  # qexp
+  "c708dfbd",  # M27's engine
+  "73a41666",  # CORE10
+  "4031ca90",  # e50
+  "dbdb7d35",  # X29's exporter with M34's driver
+  "992e4afc",  # M35's line system with pressure
+  "ac5295d1",  # pcross
+  "57feea1d",  # M48's core
+  "6610a882",  # M47's G4 export
+  "1bc2b0bf",  # M41's census engines
+  "7ec0b7a5",  # M60's weighted F4
+  "388e24d8",  # M40's engine
+  "f54f8dbc",  # X37's chart B
+]
+"Checkers" = [
+  "c7158985",  # M31's SLP checkers
+  "8f6ac40d",  # M53's certificate tools
+  "83929bb4",  # M57's certificate tools
+  "a521a1ae",  # M59's certificate tools
+  "5883af2c",  # OCERT's verifiers
+]
+"External tools" = [
+  "e6534b44",  # python-flint
+  "8940ea6a",  # Singular
+  "cf2727dc",  # msolve
+]

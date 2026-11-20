@@ -1,4 +1,4 @@
-Last updated 2026-11-20 11:54 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 14:17 by the orchestrator (Claude Opus 5.5)
 
 # Index
 
@@ -16,7 +16,7 @@ Research project: an exact quasisymmetric MHD equilibrium, or a proof that none 
 | `rules/ORCH.md` | orchestrator: role, the user's standing rules, life of a lane and of a round | orchestrator |
 | `rules/CLUSTER.md` | MIT Engaging: access, partitions, drivers, job log, watcher, when to spend more | orchestrator |
 | `rounds/CURRENT` | name of the active round (one at a time) | everyone |
-| `rounds/<round>/STATUS.md` | what is proved, claimed, open (terse; carried forward each round) | everyone |
+| `swarm/sw facts render --index` | what is proved, claimed and open: generated from the knowledge graph `knowledge/graph/` (one file per fact; `README.md` there); `--topic <tag>`, `show <id>` for detail (from 20 Nov; replaces `rounds/<round>/STATUS.md`, which is now only a snapshot generated at a round's close) | everyone |
 | `rounds/<round>/IDEAS.md` | the round's ideas (none lost: each tested, set aside or carried over) and the ledger of unexplained regularities (from R9) | orchestrator, the user, lanes |
 | `rounds/<round>/RESULTS.md` | consolidated, refereed statement of what is known at the round's end (from R8; review in `RESULTS_REVIEW.md`) | everyone |
 | `rounds/<round>/LANES.md` | the round's plan and lanes | everyone |
@@ -36,8 +36,7 @@ Research project: an exact quasisymmetric MHD equilibrium, or a proof that none 
 - `swarm/ORCH/`: orchestrator files. `cluster/` (job drivers), `watch_cluster_local.sh` (watcher), `codex_lane.sh`
   (Codex lane launcher); archives: `referee_round2.md`, `referee_round3.md` (referee reports of rounds 2-7, one section
   per lane, cluster addenda), `vacuum_U_background.md`, `guide_factcheck.md`.
-- `rounds/template/`: templates for a new round's `STATUS.md` (structure: one `###` subsection per statement),
-  `IDEAS.md`, `JOBS.md`, `BULLETIN.md` (`rules/ORCH.md`, "A round's life"). `rounds/R10/IDEAS.md`: a note for a later
+- `rounds/template/`: templates for a new round's `IDEAS.md`, `JOBS.md`, `BULLETIN.md` (`rules/ORCH.md`, "A round's life"). `rounds/R10/IDEAS.md`: a note for a later
   round (explanation lanes); round 10 is not open.
 - `rounds/R8/`: round 8 (18-20 Nov, closed): `LANES.md`, `STATUS.md`, `BULLETIN.md`, `JOBS.md`, the refereed record
   `RESULTS.md` (+ `RESULTS_REVIEW.md`), `cluster_out/` (cluster logs cited as evidence), `panel/` (a dossier and three models' answers).

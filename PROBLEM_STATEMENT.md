@@ -1,10 +1,10 @@
-Last updated 2026-11-20 11:54 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 14:17 by the orchestrator (Claude Opus 5.5)
 
 # Problem statement: an exact quasisymmetric MHD equilibrium
 
 The fixed statement of the problem: goal, equations, acceptance tests, references. What is proved and what is open:
-`rounds/<current>/STATUS.md`; lessons from earlier attempts: `knowledge/INDEX.md`; the long human-readable account:
-`reports/guide.tex`.
+the knowledge graph (`swarm/sw facts render --index`; files in `knowledge/graph/`); lessons from earlier attempts:
+`knowledge/INDEX.md`; the long human-readable account: `reports/guide.tex`.
 
 ## Goal
 

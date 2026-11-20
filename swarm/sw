@@ -11,6 +11,8 @@
 #                                                          swarm/<ID>/cluster/README.md): REQ row in JOBS.md + ASK line
 #   swarm/sw jobs   <ID>                                   show the JOBS.md rows of your requests
 #   swarm/sw status                                        one line per agent
+#   swarm/sw facts  <command> [args]                       the fact graph knowledge/graph/: render, check, show,
+#                                                          search, revoke, id (swarm/facts.py; no agent id)
 #
 # TAG is one of: FOUND CLAIM DEAD LEMMA ASK INFO TOOL
 # Environment for `run`: SW_TIMEOUT=<seconds> (default 900), SW_MEM_GB=<1..6> (default 3).
@@ -215,5 +217,9 @@ case $cmd in
     [ $# -eq 1 ] || die "usage: swarm/sw jobs <ID>"
     need_id "$1"; do_jobs "$1" ;;
   status) do_status ;;
-  *) sed -n '2,16p' "$0" | sed 's/^# \{0,1\}//' ;;
+  facts)
+    py="$ROOT/.venv/bin/python"
+    [ -x "$py" ] || py=python3
+    exec "$py" "$ROOT/swarm/facts.py" "$@" ;;
+  *) sed -n '2,18p' "$0" | sed 's/^# \{0,1\}//' ;;
 esac

@@ -1,4 +1,4 @@
-Last updated 2026-11-20 12:37 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 14:17 by the orchestrator (Claude Opus 5.5)
 
 # Rules for referees and prior-art checkers
 
@@ -7,7 +7,8 @@ orchestrator. They write only the files named below (and scratch files outside t
 
 ## Referee (when a lane has ended)
 
-Input: the lane's `swarm/<ID>/MISSION.md`, `result.md`, `NOTES.md`, its proofs and scripts; `rounds/<current>/STATUS.md`;
+Input: the lane's `swarm/<ID>/MISSION.md`, `result.md`, `NOTES.md`, its proofs and scripts; the facts the lane touches
+(`swarm/sw facts render --topic <tag>`, `show <id>`);
 `knowledge/INDEX.md` and the entries relevant to the lane. Do not rely on the lane's own summary: check.
 1. List every result the lane states (theorems, lemmas, claims, numbers, cluster results it uses).
 2. For each: read the proof line by line, or rerun the key scripts on a scratch copy (results must reproduce; say
@@ -17,7 +18,9 @@ Input: the lane's `swarm/<ID>/MISSION.md`, `result.md`, `NOTES.md`, its proofs a
 4. Write `swarm/<ID>/REVIEW.md` with these sections:
    - **Verdicts**: one entry per result: statement (with hypotheses), grade, evidence, file, what is missing.
    - **Errors and overstatements**: with file and line; what the correct statement is.
-   - **STATUS changes**: the exact lines of `rounds/<current>/STATUS.md` to add, change or remove.
+   - **Graph changes**: the exact changes to `knowledge/graph/` (`knowledge/graph/README.md`): new facts (statement,
+     kind, group, tags), new or changed evidence entries (level, grade, the verdict quoted with its number, scope,
+     `depends_on`, `checked_by`), status changes, `supersedes` for a restated statement; by fact id and title.
    - **Knowledge changes** (policy of 20 Nov): only lessons that would change a future decision (an approach that
      failed and why, with its scope; a method that worked; a tool pitfall). Prefer the replacement text of an existing
      entry (rewrite it; never an "Update" bullet); a new entry only when none fits (at most two), in the entry format.
@@ -31,7 +34,7 @@ Input: the lane's `swarm/<ID>/MISSION.md`, `result.md`, `NOTES.md`, its proofs a
    An exploration lane (no required result) is refereed the same way for what it claims; say which of its
    observations are new.
 Later results about the lane's statements (for example cluster outcomes) are checked by a cluster-result check (below)
-before they change `STATUS.md`.
+before they change the knowledge graph.
 
 ## Cluster-result check (after a lane's review)
 
@@ -39,14 +42,14 @@ Input: the job's logs and answers (on the cluster or copied into `rounds/<curren
 `rounds/<current>/JOBS.md`, the lane's `cluster/README.md` (what the job means), the generator. Check that the input
 the job solved is the one the generator writes (hash), that the answer is read correctly (unit, basis, no answer;
 lint, guards, prime), and what it means for the statement. Write a dated addendum at the end of the lane's
-`REVIEW.md` (a few lines: reading, checks done, grade, STATUS change). About 20 minutes; several results may be checked
+`REVIEW.md` (a few lines: reading, checks done, grade, graph changes). About 20 minutes; several results may be checked
 together.
 
 ## Prior-art check (before a lane is launched)
 
 Input: the proposed brief (`swarm/<ID>/MISSION.md`, not yet launched) or, for a short lane, the question of at most
 ten lines agreed by the orchestrator and the user (`rules/ORCH.md`, "A lane's life"); then the same agent also writes
-`MISSION.md`. Read `knowledge/INDEX.md`, `knowledge/attempts.md` (the ledger of attempts), `rounds/<current>/STATUS.md`,
+`MISSION.md`. Read `knowledge/INDEX.md`, `knowledge/attempts.md` (the ledger of attempts), `swarm/sw facts render --index`,
 the round's `IDEAS.md`, and search the repository (`swarm/*/result.md`, `swarm/*/REVIEW.md`,
 `swarm/ORCH/referee_round*.md`, `reports/`, the bulletins) for earlier attempts at the same question or method.
 Write `swarm/<ID>/PRIOR_ART.md` (as short as the matter allows; no hard limit):

@@ -1,4 +1,4 @@
-Last updated 2026-11-20 11:54 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 14:17 by the orchestrator (Claude Opus 5.5)
 
 # Rules for lanes
 
@@ -7,7 +7,8 @@ Also binding: `rules/COMMON.md`. You are lane `<ID>`; your brief is `swarm/<ID>/
 ## Start
 
 Read `rules/COMMON.md`, this file, your `MISSION.md` (and `PRIOR_ART.md` if present), `PROBLEM_STATEMENT.md`,
-`rounds/<current>/STATUS.md`, `knowledge/INDEX.md` (and the entries your brief lists as required reading), the
+the output of `swarm/sw facts render --index` (and `--topic <tag>` for your area), `knowledge/INDEX.md` (and the
+entries your brief lists as required reading), the
 round's `IDEAS.md`, and the last 60 lines of the current bulletin (`swarm/sw read <ID>`).
 If `swarm/<ID>/NOTES.md` exists, continue from it; do not redo it.
 

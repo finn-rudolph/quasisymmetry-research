@@ -1,4 +1,4 @@
-Last updated 2026-11-20 12:37 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 14:17 by the orchestrator (Claude Opus 5.5)
 
 # Rules for the orchestrator
 
@@ -8,9 +8,9 @@ Also binding: `rules/COMMON.md`; cluster work: `rules/CLUSTER.md`. Working state
 
 ## Role
 
-- Plans lanes with the user, writes their briefs, launches them, keeps the round's files (`LANES.md`, `STATUS.md`,
-  `IDEAS.md`, `JOBS.md`) current, runs cluster jobs for lanes, has ended lanes refereed, merges referee results into
-  `STATUS.md` and the knowledge base, commits and pushes, reports to the user in short plain messages.
+- Plans lanes with the user, writes their briefs, launches them, keeps the round's files (`LANES.md`, `IDEAS.md`,
+  `JOBS.md`) current, runs cluster jobs for lanes, has ended lanes refereed, merges referee results into the knowledge
+  graph (`knowledge/graph/`) and the knowledge base, commits and pushes, reports to the user in short plain messages.
 - The orchestrator does not do lanes' work (policy of 20 Nov): code of a stopped lane is debugged or finished by a
   finishing agent, not by the orchestrator; clerk work on cluster outcomes (OUT rows, copying and stripping logs) is
   drafted by a script (`rules/CLUSTER.md`) and checked by the orchestrator.
@@ -52,13 +52,14 @@ Also binding: `rules/COMMON.md`; cluster work: `rules/CLUSTER.md`. Working state
    commit, launch (Claude: Agent tool, prompt "You are lane <ID> ... read rules/LANE.md"; Codex:
    `swarm/ORCH/codex_lane.sh <ID> <cores>`).
 4. While it runs: act on its `ASK` lines (`rules/CLUSTER.md`), keep `LANES.md` current.
-5. When it ends: launch a referee (`rules/REFEREE.md`); it writes `swarm/<ID>/REVIEW.md`. Apply its STATUS changes to
-   `rounds/<current>/STATUS.md`; apply its knowledge-base changes (replacement text for existing entries, rarely a new
-   entry; attempts-ledger lines); copy the lane's new ideas and unexplained observations into the round's `IDEAS.md`;
-   update `LANES.md`; commit, push, tell the user.
-6. Cluster results that arrive after the review (policy of 20 Nov): before a result changes `STATUS.md`, a fresh agent
-   (Opus xhigh, about 20 minutes; several results may be batched) reads the logs, checks the input's hash against the
-   generator and the reading of the answer, and writes the dated addendum in the lane's `REVIEW.md`; then `STATUS.md`.
+5. When it ends: launch a referee (`rules/REFEREE.md`); it writes `swarm/<ID>/REVIEW.md`. Apply its graph changes to
+   `knowledge/graph/` (`swarm/sw facts check` must pass); apply its knowledge-base changes (replacement text for
+   existing entries, rarely a new entry; attempts-ledger lines); copy the lane's new ideas and unexplained observations
+   into the round's `IDEAS.md`; update `LANES.md`; commit, push, tell the user.
+6. Cluster results that arrive after the review (policy of 20 Nov): before a result changes the knowledge graph, a
+   fresh agent (Opus xhigh, about 20 minutes; several results may be batched) reads the logs, checks the input's hash
+   against the generator and the reading of the answer, and writes the dated addendum in the lane's `REVIEW.md` with
+   its graph changes; then the graph.
    Until then the result stands only in `JOBS.md`.
 
 ## Lessons about methods, tools and governance (the user, 19 Nov)
@@ -77,32 +78,33 @@ Also binding: `rules/COMMON.md`; cluster work: `rules/CLUSTER.md`. Working state
 A round is a set of lanes the user starts together; the user decides when it ends.
 - Closing round `R<n>`:
   1. Record (policy of 20 Nov): a drafter writes `rounds/R<n>/RESULTS.md`, a short account "what we understand now":
-     mechanisms, surprises, what changed in the picture of the problem, with pointers to `STATUS.md` and the ledger in
-     `IDEAS.md`; it does not restate `STATUS.md`. A fresh referee checks it against the sources and, in the same
-     review, checks every grade in `STATUS.md` against the REVIEW verdict it quotes; it writes `RESULTS_REVIEW.md`; the
-     orchestrator applies the corrections and the STATUS changes.
+     mechanisms, surprises, what changed in the picture of the problem, with pointers to facts of the knowledge graph
+     and to the ledger in `IDEAS.md`; it does not restate the graph. A fresh referee checks it against the sources and,
+     in the same review, checks the grades of the facts the round added or changed against the REVIEW verdicts they
+     quote; it writes `RESULTS_REVIEW.md`; the orchestrator applies the corrections and the graph changes. Then
+     `swarm/sw facts render --out rounds/R<n>/STATUS.md` writes the round's snapshot (generated; never edited).
   2. Cleanup cycle (policy of 20 Nov): Opus agents at effort xhigh, fresh context, review what the round added or
-     changed in the maintained files: the knowledge base (entries, attempts ledger), the round's `IDEAS.md`, `STATUS.md`
-     (later the fact graph), the rules, `INDEX.md`, the templates; every third round (R12, R15, ...) all of them. They
+     changed in the maintained files: the knowledge base (entries, attempts ledger), the round's `IDEAS.md`, the
+     knowledge graph, the rules, `INDEX.md`, the templates; every third round (R12, R15, ...) all of them. They
      check entries against their sources, merge duplicates, rewrite what collected updates, remove what is no longer
      relevant to a future decision (superseded knowledge entries go to `knowledge/archive.md`, never deleted), and
      tighten text that says too much. They give the orchestrator a table: item -> kept / rewritten / merged /
      archived / removed, with the reason. The orchestrator checks that nothing live was lost and commits. Done before
      the next round's first lane is launched.
-  3. A closing note at the top of the round's `LANES.md` and `STATUS.md` and a last row or line in `JOBS.md` and
+  3. A closing note at the top of the round's `LANES.md` and a last row or line in `JOBS.md` and
      `BULLETIN.md`, pointing to the next round. From then on the round's files are frozen. The round's `IDEAS.md` is
      closed in the same way: open ideas and unexplained regularities move to the next round's `IDEAS.md` with their
      numbers; the others stay with their outcome.
   4. Process check (from round 9): compare the round with the previous one on the baselines in `IDEAS.md` Sec. 2
-     (memory walls, lane-slot use, briefs that repeated earlier work, STATUS drifts found by the record's review,
-     cluster results that changed STATUS without a referee, strongest-model hours on non-structural lanes); report to
+     (memory walls, lane-slot use, briefs that repeated earlier work, grade drifts found by the record's review,
+     cluster results that changed the graph without a referee, strongest-model hours on non-structural lanes); report to
      the user.
-- Opening round `R<n+1>`: create `rounds/R<n+1>/` from `rounds/template/`: `STATUS.md` (copied from the previous round
-  in the template's structure, then updated), `LANES.md` (the round's plan and lanes, with a section of the open items
-  carried over), `IDEAS.md` (the open ideas and the ledger carried over; merge a note file the directory may already
-  hold), `BULLETIN.md`, `JOBS.md` (a NOTE row for each job of an earlier round still running); write `R<n+1>`
-  into `rounds/CURRENT`; restart the watcher (it reads the bulletin of the round current at its start); commit. Lanes
-  that outlive a round post to the current round's bulletin automatically (`swarm/sw` follows `rounds/CURRENT`).
+- Opening round `R<n+1>`: create `rounds/R<n+1>/` from `rounds/template/`: `LANES.md` (the round's plan and lanes, with
+  a section of the open items carried over), `IDEAS.md` (the open ideas and the ledger carried over; merge a note file
+  the directory may already hold), `BULLETIN.md`, `JOBS.md` (a NOTE row for each job of an earlier round still running);
+  write `R<n+1>` into `rounds/CURRENT`; restart the watcher (it reads the bulletin of the round current at its start);
+  commit. Lanes that outlive a round post to the current round's bulletin automatically (`swarm/sw` follows
+  `rounds/CURRENT`).
 - During a round, every idea gets an entry in the round's `IDEAS.md` (policy of 20 Nov; template
   `rounds/template/IDEAS.md`) so that none is lost: panel answers, lanes' open ends, referees' leads, prior-art checks,
   the user, the orchestrator. Each ends as tested (pointer), set aside (reason) or carried over. Its second part is the
@@ -111,16 +113,19 @@ A round is a set of lanes the user starts together; the user decides when it end
 
 ## Keeping the files clean
 
-- One home per fact (policy of 20 Nov; `rules/COMMON.md`, Files): grades of statements live in `STATUS.md`, quoted from
-  a named REVIEW verdict; the state of cluster jobs (IDs, running, times) lives only in `JOBS.md`, other files name the
-  request (`M52/IIA10`); a lane's state in `LANES.md` is at most about 20 words plus a pointer; ideas live in the
-  round's `IDEAS.md`; lessons in the knowledge base.
-- `STATUS.md`: terse, for agents, in the structure of `rounds/template/STATUS.md` (policy of 20 Nov): one `###`
-  subsection per statement; inside it short bullets, `####` subsections for the parts of a statement, or tables with
-  short cells; lines at most about 120 characters, never one giant line. Each subsection gives the grade (quoted from
-  the REVIEW verdict it names, e.g. "ACCEPTED (M57 REVIEW, verdict 3)"), the scope and pointers; details stay in the
-  lanes' `REVIEW.md`; no job IDs or running states. Rewrite a subsection when its statement
-  changes; updated at every referee verdict and every refereed cluster result.
+- One home per fact (policy of 20 Nov; `rules/COMMON.md`, Files): statements and their grades live in the knowledge
+  graph, each grade quoted from a named REVIEW verdict; the state of cluster jobs (IDs, running, times) lives only in
+  `JOBS.md`, other files name the request (`M52/IIA10`); a lane's state in `LANES.md` is at most about 20 words plus a
+  pointer; ideas live in the round's `IDEAS.md`; lessons in the knowledge base.
+- Knowledge graph (the user, 20 Nov; replaces the hand-written `STATUS.md`): one file per fact in `knowledge/graph/`
+  (schema and how to add or update a fact: `knowledge/graph/README.md`). Statements are frozen (a restated statement is
+  a new fact with `supersedes`); evidence entries quote the REVIEW verdict they rest on; `depends_on` means "computes
+  with", cross-checks go in `checked_by`; no job IDs or running states. Only the orchestrator edits the graph, from a
+  referee's or a cluster-result check's graph changes; `swarm/sw facts check` must pass before every commit that
+  touches it. The overview is generated, never written: `swarm/sw facts render --index` (what every agent reads at
+  start), `--topic <tag>` and `show <id>` for detail, the full `render` for the orchestrator at a round's start and
+  close, `revoke <id> --dry-run` to see what rests on a fact. There is no per-round `STATUS.md` except the generated
+  snapshot written at a round's close.
 - Knowledge base (policy of 20 Nov; migrated from `KNOWLEDGE.md` on 20 Nov, `knowledge/review_log.md`):
   - `knowledge/INDEX.md`, always read: one line per entry with its number, tags, the lesson in one
     sentence with its scope, and a pointer; tool pitfalls that can silently falsify a result, stated in full.
@@ -129,8 +134,8 @@ A round is a set of lanes the user starts together; the user decides when it end
   - `knowledge/attempts.md`: a ledger of attempts per open statement (formulation, where it stopped, scope, pointer),
     so that a brief or prior-art check finds what was tried without rebuilding it by search.
   - `knowledge/archive.md`: superseded entries, each with what superseded it.
-  Lessons and attempts only, never results (those are in `STATUS.md`). When an entry changes, rewrite it; do not append
-  updates. Reviewed at every round's close ("A round's life").
+  Lessons and attempts only, never results (those are in the knowledge graph). When an entry changes, rewrite it; do
+  not append updates. Reviewed at every round's close ("A round's life").
 - No hard size limits for files (the user, 20 Nov): every agent judges critically whether what it writes is sensible
   and relevant for its reader, says each thing once, points to sources instead of restating them, and leaves out what
   no future decision needs. The cleanup cycles ("A round's life") remove what has become irrelevant. Technical limits

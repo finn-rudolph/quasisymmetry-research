@@ -1,4 +1,4 @@
-Last updated 2026-11-20 11:54 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 14:17 by the orchestrator (Claude Opus 5.5)
 
 # Round 9: lanes
 
@@ -21,7 +21,7 @@ jobs: `rounds/R9/JOBS.md`.
    not in git: regenerate at 32009, add an independent leg). Then the first target holds mod 65521 for all g0 != 0,
    with a second prime piecewise. If AN gives no answer: the plane chart AN needs a reformulation (kind of B1).
 2. (AX0)(i) mod p: request M48/C10SYM, chart AN at 65521 (state in `JOBS.md`); if `[1]`, chart AN at 65519, then the
-   cluster-result check, an addendum to `swarm/M48/REVIEW.md` and STATUS.
+   cluster-result check, an addendum to `swarm/M48/REVIEW.md` and the graph changes.
 3. Referee readings still missing (job logs only): M47 G4 / G4G (interpolated export; three untested quadratic guards
    of chart nr3); M48 chart B at 65519 (compare the regenerated input with the logged sha256 5250f2ec).
 4. Optional: CEN3 and AXP2b at 65519 (one-parameter cluster jobs), for one common second prime.
@@ -54,7 +54,7 @@ jobs: `rounds/R9/JOBS.md`.
 - Candidate knowledge entry after M52's referee: the split core closed (ii-a)'s plane chart B (84 GB, 5-8 h, two
   primes) where X37's unsplit stage-11 chart gave no answer (AX11R: 130 GB, 23 h).
 
-### D. Open questions unchanged (STATUS Q3-Q9)
+### D. Open questions unchanged (Q3-Q9; facts with status open in the knowledge graph)
 
 W-zeros of order >= 6 or with h(x0) = 0, W = 0 on the line near x0; (AX0_M) for M = 3..5; pressure at W = 0
 crossings and C(p_axis) = 0; the general case far from symmetry (Q5: no real stage-10 jet with strain found, isolated

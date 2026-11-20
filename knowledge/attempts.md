@@ -1,11 +1,11 @@
-Last updated 2026-11-20 11:48 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 14:16 by the graph migration agent (Claude Opus 5.5)
 
 # Knowledge base: ledger of attempts per open statement
 
 What was tried for each open statement: formulation or approach, where it stopped (wall, measurement), its scope, and
-where to read more. Grades of what is proved live in `rounds/<current>/STATUS.md` (its sections are named here in
-backquotes), lessons in the topic files (K<n>), ideas not yet tried in the round's `IDEAS.md`. Read the statement's
-section before writing or checking a brief.
+where to read more. What is proved, with its grade, lives in the fact graph (`knowledge/graph/`; facts are named
+here as [[id|title]], `swarm/sw facts show <id>`), lessons in the topic files (K<n>), ideas not yet tried in the
+round's `IDEAS.md`. Read the statement's section before writing or checking a brief.
 Job names (AXP2, CEN3, IIA10, ...) are cluster requests; their rows are in `rounds/R1-R7/JOBS.md`, `rounds/R8/JOBS.md`,
 `rounds/R9/JOBS.md` (job state lives only there). "mod p" = two primes unless said; "unrefereed" = job-log reading only.
 Referee reports of rounds 3-7: `swarm/ORCH/referee_round3.md` ("referee_round3").
@@ -15,9 +15,9 @@ Append a line per new attempt; rewrite a line when its outcome changes.
 
 ## (AX)(i) for all (h0, g0, s0), stage 10: the bottleneck of Theorem 1
 
-Statement: no invariant stage-10 jet with s0 != 0 (STATUS `(AX)(i)`, Q2). Proved: one point p0 = (1, -2, 3/2) over
-Q (M43) and generic validity (outside a non-explicit proper closed Z; M42-M50). Open: all parameters, the guard locus
-h0 = 0, anything over Q beyond p0.
+Statement: no invariant stage-10 jet with s0 != 0 ([[73f54d5f|(AX)(i)]], [[8fed9423|Q2. Proof of (AX)]]). Proved:
+one point p0 = (1, -2, 3/2) over Q (M43) and generic validity (outside a non-explicit proper closed Z; M42-M50).
+Open: all parameters, the guard locus h0 = 0, anything over Q beyond p0.
 
 - M25, M27 (rounds 4-5): (i) on 34 slices (30 + 4; CLAIM mod p). referee_round3 M27.
 - M25 AX, M27 AXP1, AXm2h (submitted rounds 4-5, ran in round 7): unsplit symbolic Gröbner runs (M25's line variables;
@@ -60,7 +60,7 @@ h0 = 0, anything over Q beyond p0.
 - Guard locus h0 = 0: AXh0 (M27, ran in round 7, stage 10, 65521): no answer in 22 h at 70 GB; M31 H9 (stage 9 on
   h0 = 0, 65521 only): H9i timeout at 5 h 33 min, 68 GB, the (ii-a) parts OOM-killed at 128 GB; M51's h0 = 0 core (41
   equations in 12 unknowns): degree-12 wall at 3 GB; census only (M41). s0 = -2h0, g0 = 8h0, 16h0 + g0 = 0 are not
-  guards of CORE10 and need no run once it is decided (STATUS `(AX)(i)`).
+  guards of CORE10 and need no run once it is decided ([[73f54d5f|(AX)(i)]]).
 - Not tried: CORE10's split charts or the weighted order on the cluster; a K65 certificate on a weighted line (measure
   its size); OCERT's verifier on e50's core (removes the CLAIM link). Leads: `rounds/R9/IDEAS.md` I1 (differentiate
   along the symmetry line), I2 (stage-10 polynomials in the stage-9 algebra; partly explored), I3 (tangent cone along
@@ -69,7 +69,7 @@ h0 = 0, anything over Q beyond p0.
 
 ## (AX)(ii-a) first target (no stage-10 jet with nr2 != 0), mod p and over Q
 
-Statement: STATUS `(AX)(ii-a)`, "First target". The second target (nr2 = 0 => ni2 = 0) is exact over Q (M57).
+Statement: [[f55883cb|(AX)(ii-a) first target]]. The second target (nr2 = 0 => ni2 = 0) is exact over Q (M57).
 Pieces: the plane h0 g0 (8h0 + g0) != 0, the lines h0 = 0 and 8h0 + g0 = 0 (each with g0 != 0).
 
 - M31 (round 7): 79 rational slices at stage 10 (mod 65521 and characteristic 0; CLAIM); 21 further points (M27).
@@ -106,7 +106,7 @@ Pieces: the plane h0 g0 (8h0 + g0) != 0, the lines h0 = 0 and 8h0 + g0 = 0 (each
 
 ## (AX0)(i), simple zero of W at the crossing, stage 10, all (h, s, g_1)
 
-Statement: STATUS `(AX0)(i)`; Theorem A0 needs it. (AX0) as M34 stated it at stage 9 is false (M48).
+Statement: [[ea4faafd|(AX0)(i)]]; [[881d8f5d|Theorem A0]] needs it. (AX0) as M34 stated it at stage 9 is false (M48).
 
 - M34 (round 7): slice at stage 9; AX0P1 (stage 9, (h, s) symbolic): no answer at 20000 s, 26-28 GB; AX0P1s10 (stage
   10, g_1 free with a Rabinowitsch guard): no answer at 11 h, 38 GB, both primes. R1-R7 JOBS.
@@ -120,7 +120,7 @@ Statement: STATUS `(AX0)(i)`; Theorem A0 needs it. (AX0) as M34 stated it at sta
 
 ## (AX_p), pressure, stage 10-11, parameters (h^, g0, c0, p0) and s0
 
-Statement: STATUS `(AX_p)`; Theorem A_p needs it; it contains vacuum (AX), so (i) waits for (AX)(i).
+Statement: [[5120c321|(AX_p)]]; [[190c9e49|Theorem A_p]] needs it; it contains vacuum (AX), so (i) waits for (AX)(i).
 
 - X32, X36 (round 4): invariant MHS model on the line; (B_p) false below stage 9 and vacuum-form (R*_p) false at stage
   14 (exact): with pressure the conclusion is axisymmetry (K10).
@@ -138,7 +138,8 @@ Statement: STATUS `(AX_p)`; Theorem A_p needs it; it contains vacuum (AX), so (i
 
 ## (AXG_10) / (A*_10): axis points without stellarator symmetry, stage 10
 
-Statement: STATUS `(AXG_10)`, `Theorem G*`; (A*_10)'s invariant part is (AX)(i).
+Statement: [[2d14d9a0|(AXG_10)]], [[d9e8e3c6|Theorem G*]] ([[2a32ce71|(A*_L)]]); (A*_10)'s invariant part is
+(AX)(i).
 
 - M32 (round 7): Theorem G from (AXG'_L); slices G9c-e `[1]` at stage 9 (fixed rational second jets). Missed Y' (K20).
 - M36 (round 7): (AXG'_9) FALSE (certified real stage-9 jets with strain, a real 3-fold Y'); none of 186 sampled real
@@ -151,7 +152,8 @@ Statement: STATUS `(AXG_10)`, `Theorem G*`; (A*_10)'s invariant part is (AX)(i).
 
 ## Q5: the general case far from symmetry (a real stage-10 jet with strain at a point of U)
 
-Statement: STATUS Q5 (vacuum class (b) on U; MHS: stage 11). K4 lists the routes; none decided.
+Statement: [[b4e9106f|Q5. General case far from symmetry]] (vacuum class (b) on U; MHS: stage 11). K4 lists the
+routes; none decided.
 
 - Exact routes (rounds 3-5): M18 (stage 10 on the rank-two stratum; Delta(u.grad F) lemma), X13 (exact elimination:
   computational impasse; one input set misread, K39), M21 (strain form, finite type; core at levels 3-5 undecided),
@@ -170,7 +172,8 @@ Statement: STATUS Q5 (vacuum class (b) on U; MHS: stage 11). K4 lists the routes
 
 ## Degenerate-axis cases (Q3) and the finite statements of Theorem B
 
-Statement: STATUS Q3, `(AX0_M)`, `(AX0_2)`, `(P_G), (U), (S), (S0), (R*)`.
+Statement: [[1c24dc9b|Q3. Crossing with W = 0]], [[17156c4e|(AX0_M), M = 3..5]], [[946b76e8|(AX0_2)]], and the
+inputs (P_G), (U), (S), (S0), (R*) of [[0aaac2d6|Theorem B]].
 
 - Theorem B's (P_G), (U), (S), (S0), (R*) (rounds 4-5: M22, M24, M25, M26, M27, X27, X29): slices and one-parameter
   results; M25 G1, G2, Z1, ZE, U3 and M26 S0 jobs mostly OOM or no answer. Superseded where W has a zero of order

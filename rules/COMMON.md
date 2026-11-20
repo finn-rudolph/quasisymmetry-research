@@ -1,4 +1,4 @@
-Last updated 2026-11-20 11:54 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 14:17 by the orchestrator (Claude Opus 5.5)
 
 # Rules for every agent (lanes, referees, checkers, orchestrator)
 
@@ -8,13 +8,15 @@ Role-specific rules: `rules/LANE.md`, `rules/REFEREE.md`, `rules/ORCH.md`, `rule
 
 - Every maintained file starts with the line `Last updated <YYYY-MM-DD HH:MM> by <agent>` (workstation time; take it
   from `date`). Update the line whenever you change the file. Exceptions: bulletins and job logs (every line carries
-  its own time).
+  its own time); fact files in `knowledge/graph/` (the `updated` field of their front matter).
 - Each fact lives in one place. When you move text, delete it where it was; refer to it by file and section.
 - Exactly one round is active; its name is in `rounds/CURRENT` (e.g. `R8`). Its directory holds `LANES.md` (the lanes
-  of the round), `STATUS.md` (what is proved, claimed and open), `BULLETIN.md` and `JOBS.md` (cluster requests and
+  of the round), `IDEAS.md` (ideas and unexplained regularities), `BULLETIN.md` and `JOBS.md` (cluster requests and
   jobs). Older rounds are archives.
 - Lanes live in `swarm/<ID>/` for good, whatever round they belong to.
-- Read before you start: `PROBLEM_STATEMENT.md`, the current `STATUS.md`, `knowledge/INDEX.md` (the knowledge
+- Read before you start: `PROBLEM_STATEMENT.md`, the output of `swarm/sw facts render --index` (what is proved,
+  claimed and open, one line per fact of the knowledge graph `knowledge/graph/`; `swarm/sw facts render --topic <tag>`
+  and `swarm/sw facts show <id>` for the full entries), `knowledge/INDEX.md` (the knowledge
   base's index; open the topic files, `attempts.md` and the entries your brief lists as required reading on demand).
 
 ## Git
@@ -25,7 +27,7 @@ Role-specific rules: `rules/LANE.md`, `rules/REFEREE.md`, `rules/ORCH.md`, `rule
 - Commit trailer: `Co-Authored-By: <model> <noreply@anthropic.com>` (Codex lanes: `Co-Authored-By: Codex
   <noreply@openai.com>`; `swarm/sw` adds it).
 - Nothing larger than 2 MB in git (`swarm/sw` refuses it); `*.log` and `*.out` are ignored (except under
-  `rounds/*/cluster_out/`). A file cited as evidence in `result.md`, `theorem.md`, `REVIEW.md`, `STATUS.md` or `JOBS.md`
+  `rounds/*/cluster_out/`). A file cited as evidence in `result.md`, `theorem.md`, `REVIEW.md`, a fact file or `JOBS.md`
   must be in git: write such output to `.txt` (or `git add -f` it), and check with `git ls-files` before citing it.
 
 ## Evidence levels (use these words)
@@ -58,7 +60,7 @@ Tags:
 - A `FOUND` needs all four conditions of `PROBLEM_STATEMENT.md` and a script that reproduces the check: residuals at
   round-off on several surfaces, plus a symbolic identity or an `mpmath` check at 40 digits.
 - A `LEMMA` needs a complete written proof in the lane's directory.
-- A decisive claim (one that would change a line of `STATUS.md`: a `[1]` that settles part of a finite statement, an
+- A decisive claim (one that would change a fact of the knowledge graph: a `[1]` that settles part of a finite statement, an
   exact certificate, a `FOUND`, a numerical "no solution" used as evidence) is cross-checked before the status changes:
   by a second, independently written engine (at least on one slice or sample) or by the referee's re-derivation. A bug
   in one engine must not decide a statement alone.

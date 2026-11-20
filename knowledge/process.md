@@ -1,4 +1,4 @@
-Last updated 2026-11-20 11:48 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 14:16 by the graph migration agent (Claude Opus 5.5)
 
 # Knowledge base: process (briefs, referees, evidence, git)
 
@@ -48,8 +48,8 @@ are in `rules/`; an entry here is the evidence behind a rule or a lesson no rule
   overstated scope in summaries, briefs and slice reports, readings of computations ("these jets are class (b)",
   "never ends"), and solver-input defects. Spend review on hypotheses, scope sentences, the stratum a reading rests on,
   fixed or forced slice coordinates, and solver inputs; a second full audit of refereed proofs has low yield.
-- Scope: rounds 1-7; round 8 repeated the pattern (the RESULTS review found 28 corrections and 4 STATUS grades drifted
-  from their reviews, none a wrong theorem; `rounds/R8/RESULTS_REVIEW.md`).
+- Scope: rounds 1-7; round 8 repeated the pattern (the RESULTS review found 28 corrections and 4 grades in
+  `rounds/R8/STATUS.md` drifted from their reviews, none a wrong theorem; `rounds/R8/RESULTS_REVIEW.md`).
 - Evidence: audit record. Source: M17 `audit.md`; X21 `result.md`; X9 `corrections.md`; referee M2, M9, M15, X5, X29;
   added 2026-11-18 (extraction from rounds 1-7)
 
@@ -60,7 +60,8 @@ are in `rules/`; an entry here is the evidence behind a rule or a lesson no rule
   the known real jets before it is used (M32's invariant stage-9 jets, M36's certified jets, M18's stage-10 jets, X7's
   W = 0 family, helicoid fields).
 - Scope: M26 (lost case "s = 0, g == 0" -> (S0)), M32 ("<=>" only "=>"), M37 (G* fails on M32's jets), M34 ((AX0) was
-  stated at stage 9, where it is false; restated at stage 10 in STATUS after M48; M34's `theorem.md` not yet).
+  stated at stage 9, where it is false; restated at stage 10 after M48 as [[67940337|(AX0)]]; M34's `theorem.md` not
+  yet).
 - Evidence: refereed corrections. Source: M26 `result.md` Sec. 3; referee_round3 M32, M34, M37; `swarm/M48/REVIEW.md`;
   added 2026-11-18 (extraction from rounds 1-7)
 

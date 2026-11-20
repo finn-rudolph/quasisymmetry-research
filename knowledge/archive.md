@@ -1,4 +1,4 @@
-Last updated 2026-11-20 11:48 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 14:16 by the graph migration agent (Claude Opus 5.5)
 
 # Knowledge base: archive of superseded entries
 
@@ -11,7 +11,7 @@ K23, K52 -> K24) are listed in the index; their text lives on in the target entr
 ### K41. Generic validity of (AX)(i) by properness at a slice: blocked at one orbit at infinity
 - Superseded by: M46 Theorem 1 and Lemma E (everything at infinity over p0 except O* cleared without weights) and M49's
   certificate for condition (O) at O* (K53, K56); with M43's exact slice and M50's second engine, generic validity of
-  (AX)(i) at stage 10 is proved, computer-assisted, relative to qexp and CORE10 (STATUS `(AX)(i)`;
+  (AX)(i) at stage 10 is proved, computer-assisted, relative to qexp and CORE10 ([[fc3ae9bc|(AX)(i) generic validity]];
   `swarm/M46/REVIEW.md`, `swarm/M49/REVIEW.md`, `swarm/M50/REVIEW.md`). The dead end itself is in `attempts.md`,
   (AX)(i), line M42.
 - Lesson (as of 19 Nov): "(i) off a proper algebraic set" follows from the exact slice p0 plus properness of the

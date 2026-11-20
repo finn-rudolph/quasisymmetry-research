@@ -1,4 +1,4 @@
-Last updated 2026-11-20 12:37 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 14:17 by the orchestrator (Claude Opus 5.5)
 
 # Ideas for later
 
@@ -265,8 +265,8 @@ Round-8 baselines (from the assessment): lanes at a memory wall 8 of 22; lane-sl
 20:52); briefs that repeated earlier work 5 of 18; STATUS drifts found by the record's review 4; cluster results in
 STATUS without a referee 5; Fable on non-structural lanes about half of its lanes (M39, M46, M48, M49).
 
-Still to do, before round 9's first lane (1 and 2 done 20 Nov: 4f51d93, bb26c1a; 3 open; then the STATUS ->
-knowledge-graph migration, see the proposal below):
+Still to do, before round 9's first lane (1 and 2 done 20 Nov: 4f51d93, bb26c1a; the STATUS -> knowledge-graph
+migration done 20 Nov, see the proposal below; 3 open):
 1. Rewrite `rounds/R9/STATUS.md` into the new structure (content unchanged; grades quoted from REVIEW verdicts; job
    state moved out), then a fresh check that nothing was lost or changed.
 2. Migrate `KNOWLEDGE.md` into `knowledge/` (decision a), which is also round 8's knowledge review (decision b), then a
@@ -307,7 +307,8 @@ Design for us:
 - What stays written by hand: the fact files, the knowledge entries, `RESULTS.md` ("what we understand now"),
   `IDEAS.md` with the ledger. Their size is judged by the writer, not capped; the cleanup cycles prune them.
 
-Migration (next step, the user, 20 Nov): one agent fixes the schema, writes the render-and-check script with tests and
+Migration (done 20 Nov: 119 facts, `swarm/facts.py` with 30 tests, a fresh check with 20 injected faults and two
+passes; the rules switched): one agent fixes the schema, writes the render-and-check script with tests and
 turns each `###` subsection of `rounds/R9/STATUS.md` into fact files (plus the tool facts); a fresh agent checks that
 the rendered overview says what STATUS.md says (nothing lost, no grade or scope changed) and that the checks run; then
 the rules switch to the graph and `rounds/R9/STATUS.md` becomes a generated snapshot.
