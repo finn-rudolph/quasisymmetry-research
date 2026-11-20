@@ -1,0 +1,30 @@
+degasc_rev: D = h^8 s^4 C7-factors^[1, 1, 1] * D''; D'': 10176 terms, total degree 233, deg_h 233, deg_s 134; h-leading coefficient the constant 54394001613508287670590415936450092422128430733085103067451057877743747238681463110211218112454563400497345680594371614862472217074015838508836296205477064039106422881378536352556626180647522500849310521641518775832424920644279702421320461310335385600000000
+degasc_r1: D = h^8 s^5 C7-factors^[2, 2, 1] * D''; D'': 9536 terms, total degree 225, deg_h 225, deg_s 130; h-leading coefficient the constant 9384966048587024283734920994343027398293501663529637965146771382986136720485414732885677234619023118537197362548939057953807150295396108778111428280725967158483377625316639000431197138877164890786609829485275550989865182425638002078307521491831273553920000000
+pair A = degasc_rev, B = degasc_r1: d_A d_B = 52425
+[O] Newton polygon A [(0, 47), (2, 41), (39, 4), (45, 2), (55, 0)]
+[O] Newton polygon B [(0, 43), (2, 37), (36, 3), (42, 1), (47, 0)]
+[O] MV = 1713
+[O]   direction (1, 1): face degrees 37, 34; gcd 1
+[O]   direction (1, 3): rational common root tau = 64/15 (multiplicities 1, 1); chart s = h^3 (sigma + 64/15); strict transforms: order of B along the branch of A = 6
+[O]   direction (1, 3): face degrees 2, 2; gcd degree 1; contribution 6
+[O]   direction (1, 5): face degrees 2, 1; gcd 1
+[O]   direction (3, 1): face degrees 2, 2; gcd 1
+[O] i_O >= 1719
+[s=0] factor of degree 2, multiplicity 1 in G0: 2 points, i >= 1 each
+[s=0] point (a, 0), q(a) = 0 (degree 2): multiplicities m_A = 3, m_B = 2; tangent cones contain x^m and s^m: True; common factor of the cones of degree 1 -> i >= 7
+[s=0] factor of degree 2, multiplicity 2 in G0: 2 points, i >= 7 each
+[s=0] factor of degree 6, multiplicity 1 in G0: 6 points, i >= 1 each
+[s=0] factor of degree 14, multiplicity 1 in G0: 14 points, i >= 1 each
+[s=0] gcd(A(h,0), B(h,0)) = h^47 * (degree 26); sum over the points with h != 0: >= 36
+[inf] Newton polygon A [(0, 152), (1, 148), (51, 48), (97, 2), (100, 0)]
+[inf] Newton polygon B [(0, 148), (1, 144), (51, 44), (93, 2), (96, 0)]
+[inf] MV = 12010
+[inf]   direction (1, 1): common factor of degree 6 (multiplicities 1, 1): contributes 6
+[inf]   direction (1, 1): face degrees 46, 42; gcd degree 6; contribution 6
+[inf]   direction (2, 1): rational common root tau = 320/113 (multiplicities 1, 1); chart h = s^2 (sigma + 113/320), variables exchanged; strict transforms: order of B along the branch of A = 2
+[inf]   direction (2, 1): face degrees 50, 50; gcd degree 1; contribution 2
+[inf]   direction (2, 3): face degrees 1, 1; gcd 1
+[inf]   direction (4, 1): face degrees 1, 1; gcd 1
+[inf] i_[0:1:0] >= 12018
+RESULT: LB_0 = 1755 (origin 1719 + s=0 points 36); LB_inf = 12018; d_A d_B - LB_inf = 40407  (1.6 s)
+RESULT (exact bounds vs modular values [1755, 12018]): EQUAL

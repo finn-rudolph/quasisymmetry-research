@@ -153,3 +153,7 @@ Last updated 2026-11-19 16:38 by M59 (Claude Opus 5.5)
   modulus): `work/cert_degasc_r1.txt` (378 MB), content sha256 74640accfcad32d3b998a71d84d49688b2f7a4003d59637f4a0962aa505376b3;
   D 10,272 terms, 1,569,349 numerator terms in 165 unknowns; common denominator 873 bits; all values checked at the
   47th prime.  Extra-prime queues for r1/r3 cancelled; exact checks of r1 running.
+- 19:25 CERTIFICATE degasc_r1 EXACT: flint VERIFIED (265 x-monomials, 5888 products, 57 s), Singular VERIFIED (143 s,
+  0.31 GB). The certified D_r1 equals the D-only preview up to a scalar; Lemma C exact data rerun from the two verified
+  certificates: lemmac59.py and lemmac59_check2.py both LB_0 = 1755, LB_inf = 12018 = modular values
+  (`runs/lemmac59.txt`, `runs/lemmac59_check2.txt`).  r1 faults queued; r3 batch at about 36/52.
