@@ -68,3 +68,5 @@ round post to the current round's bulletin automatically (`swarm/sw` follows `ro
   cluster result. `KNOWLEDGE.md`: lessons across rounds; prune when an entry is superseded. `WORKING_MEM.md`: under a
   page, rewritten (not appended) at every change of state. `INDEX.md`: when a file or directory is added or removed.
 - The orchestrator's memory files outside the repository only point to `INDEX.md` and `WORKING_MEM.md`.
+- Commit only named paths, never `git commit -a`: running lanes edit tracked files concurrently (19 Nov: an ORCH
+  commit swept up M59's unfinished `result.md` / `theorem.md`).
