@@ -1,4 +1,4 @@
-Last updated 2026-11-19 20:05 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-19 20:14 by the orchestrator (Claude Opus 5.5)
 
 # Knowledge base: lessons across all rounds
 
@@ -678,6 +678,12 @@ K1-K37: added 2026-11-18, extracted from rounds 1-7 by three agents and merged b
 - Evidence: exact (M53 Theorems 1 and 2, refereed). Source: `swarm/M53/result.md` "Method", `theorem.md`,
   `REVIEW.md`; added 2026-11-19 by the referee of M53; reconstruction item: measured (M53's link locally; L1CERT degasc
   on the cluster), added 2026-11-19 by the orchestrator (`rounds/R8/JOBS.md`, M55 rows)
+- Update (M55 referee, 19 Nov): a third check of a cluster-sized certificate needs no cluster-sized tool: stream the
+  JSON, recompute its content sha256 from the bytes, rebuild the rows from the export through the labels, and evaluate
+  D rhs - sum C_i F_i at random points modulo fresh 62-bit primes (pure Python, about 1.5 min per 10^6 coefficients of
+  10^4 bits; `swarm/M55/referee/ref_evalcert.py`). The gcd needs no factorisation: for monic D_1, D_2,
+  gcd_Q = t^v exactly when v = min ord_t D_i and deg gcd(D_1, D_2 mod p) = v at one prime dividing no denominator.
+  Every checker should print the content hash of the file it read.
 
 ### K67. Two-parameter statements over Q: bivariate certificates, closed by local bounds plus one resultant mod p
 - Lesson: a plane statement that is `[1]` mod p lifts to Q as in K65, with series on vertical lines, Pade, one
@@ -788,6 +794,9 @@ K1-K37: added 2026-11-18, extracted from rounds 1-7 by three agents and merged b
   Faults must change what is tested:
   - +1 on a coefficient of a monomial that lies in the ideal is invisible; add a monomial outside it;
   - in an SLP, only steps on the claims' dependency path are tested (86 of 404 in M54's reduction).
+- Update (M55 referee, 19 Nov): every export a statement uses needs its own comparison with the original script,
+  fixed-parameter exports (h = 0) included (1 min there). When a stage-(L-1) system stands in for stage L, check that
+  its equations are a subset of the stage-L ones.
 
 ### K68. A prior-art check that measures re-scopes most briefs
 - Lesson: In round 8, 16 of about 20 orchestrator briefs were revised, re-targeted or re-ordered by their prior-art
