@@ -1,0 +1,8 @@
+built 6 polys, tdeg [15, 19, 12, 16, 22, 21], terms [479, 1205, 246, 675, 2018, 1475] (0.4s)
+RESULT norm_k5_3p5t_m7p2t_2p11t_65521 status=no answer reason=killed by signal 11 (SIGSEGV) secs=294.5 maxrss_kb=2575504 timed_out=False
+tail 20      3.15%       48 new     206 zero        14.92 | 20.64        
+ 16     300     371   62090 x 136132      2.65%       51 new     249 zero        22.82 | 32.08        
+ 16     124     304   70717 x 151153      2.47%       26 new      98 zero        23.46 | 30.33        
+ 17     284     288  107824 x 211589      1.89%       54 new     230 zero        67.03 | 97.70        
+ 17      82     243  131406 x 254229      1.58%       20 new      62 zero        58.57 | 72.35        
+ 18     257     260

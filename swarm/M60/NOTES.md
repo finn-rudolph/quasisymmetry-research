@@ -1,8 +1,9 @@
-Last updated 2026-11-19 19:39 by M60 (Claude Opus 5.5)
+Last updated 2026-11-19 20:50 by M60 (Claude Opus 5.5)
 
 # M60 notes
 
-Status: lead 1 running (stage 11/12 formulations; ni3-linear block found).
+Status: ENDED 20:52 (every variant in scope measured). result.md written. (R1)-(R3) not reached; no cluster request (gate failed).
+Main new tool: weighted F4 via Kummer substitution (lines at stages 10-11 in seconds); planes still > 3 GB.
 
 ## Setup (read first when resuming)
 
@@ -53,13 +54,41 @@ Status: lead 1 running (stage 11/12 formulations; ni3-linear block found).
   tdeg <= 34, <= 118k terms, guards h0, g0, s0 only (monomial pivots), 115 s, 1.9 GB (scratch `c11_sss_lin.pkl`).
   Its STANDARD top forms contain no unknown at all (pure parameter polynomials); weights (3,2,4,3,5) cover all
   unknowns at the same max degree 34 / sum 1163.
+- WHY the Kummer substitution works: all polynomials lie in K[y^w] = K[x]; S-pairs and reductions stay there, so
+  msolve's F4 on the substituted input IS F4 on the original system in a weighted DRL order (degree sum w_j e_j).
+  Only the vdim of a planted point is multiplied by prod w_j. Parameter rescaling with the same top terms is NOT
+  equivalent (h-line 322 s / 1.65 GB). Singular std in wp(2,1,3,2,5): h-line timeout 600 s (not competitive).
+- Lines from the 3-parameter core (`spec60.py`; valid: all pivots are parameter monomials), stage 11, 65521, best
+  weights from `wsearch60.py` (`autow60.sh`): g-line (3,t,2) `[1]` 3.7 s; s-line (3,-7,t) 1.7 s; h-line (t,-7,2)
+  6.9 s; GENERIC line (3+5t,-7+2t,2+11t) `[1]` 19.0 s, 212 MB, F4 degree 22, top 10495 x 15046 (PRIOR_ART: no answer
+  at 3 GB, 437 s). All lines are cheap now; planes are the wall.
+- Planes, stage 11, weighted, 3 GB: h0 = 3 (2,1,3,2,5) no answer 655 s (degree 17-19, ~30000 pairs); s0 = 2
+  (h0,g0 free; 2,1,3,2,4) no answer 683 s (degree 17-19, 30432 pairs); h0 = 3 in CORE10 order (m43 core, 48 polys
+  in s1v s2v nr2 nr3 ni2): weights (2,5,1,3,2) max 27 / sum 883 (not run yet).
+- Chart s0 = 1 (`chart60.py`: h0' = h0/s0, g0' = g0/s0, k0 = 1/s0, x' = x/s0^w physical weights; a bijection
+  {s0 != 0} <-> {k0 != 0}): 3-parameter core degrees max 34 / sum 1163 -> 27 / 895. Plane h0' = 3 (= plane h0 = 3 s0)
+  weighted (1,1,2,1,3): stopped at degree 14 with 14868 pairs, 1.34 GB (not better).
+- Sign symmetry (K55) in that chart: k0 -> -k0 with s1v', nr3', ni2' odd; every polynomial has a definite parity
+  (checked); `parity60.py` substitutes x_odd = k0 y, K = k0^2 (2:1 onto k0 != 0): plane h0' = 3 degrees
+  27 / 868 -> 23 / 785; weights (1,1,3,1,4).
+- More plane runs (all NO ANSWER at 3 GB): s0 = 2 weighted 683 s (30432 pairs); h0 = 3 CORE10 order weighted 717 s
+  (30373 pairs); chart plane h0' = 3 stopped at degree 14 (25630 pairs); parity-reduced 449 s (42146 pairs).
+- Second prime 65519: the four stage-11 lines and the two stage-10 lines `[1]` with identical F4 profiles.
+- Genuine stage-10 core (24 polys, `--stages 5..10`; ni7 is eliminated with a stage-11 row in the stage-11 build):
+  weighted h-line `[1]` 12.9 s (unweighted: died at 3 GB), generic line 66 s, M51's (1,-2,t) 6.4 s.
+- K64 control in the weighted order is impractical (generic line no answer 600 s, degree 38; s-line crash 338 s).
 
 ## Dead ends (with reason and scope)
 
-(none yet)
+- Planes at stage 11 in 8 formulations (result.md Sec. 3 table): pair explosion at degree 14-19, 3 GB.
+- Stage 12: export > 3 GB for planes; no gain on the h-line.
+- ni3-linear block / minors / two-poly stage-11 subsets: harder than the full system on the h-line.
+- Singular wp std; monomial rescaling with the weighted top terms: slower than unweighted msolve.
+- Lead 3 (Astra 4) and lead 4 ((R_A)) not attempted (reasons in result.md Sec. 3).
 
-## Next
+## Next (for a successor)
 
-1. Lead 1: plane h0 = 3 at stage 11 (baseline from PRIOR_ART: degree-14 wall, 13940 pairs left), then chart split,
-   rescaling, -m 100, m43 order, stage 12; h-line controls.
-2. Lead 2: which stage-11 equations the h-line unit uses.
+1. A cluster measurement of one plane in the weighted order (h0 = 3, stage 11, weights (2,1,3,2,5)), if the
+   orchestrator wants it (not requested: the brief allows a request only after a local plane decision).
+2. Exact (K65) certificates for the weighted lines, if a line statement is needed over Q.
+3. A structural reduction that removes a parameter; the ni3-linear block is the visible low-degree structure.
