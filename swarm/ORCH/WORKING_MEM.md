@@ -31,7 +31,7 @@ full `render`); lessons: `knowledge/INDEX.md`; round 8's record: `rounds/R8/RESU
 - U1 and B1 were briefed under swapped IDs; the directories and IDs were swapped after the checks (the user swapped
   the models).
 - Cluster: M41/CEN3c (completeness at 229, 251, control 223) and M41/CEN3q (65519, three steps) submitted 08:24
-  (`rounds/R9/JOBS.md`); 251 PASSED (degree 1316, roots = CEN4's hits); 229, 223, 65519 running; watcher running
+  (`rounds/R9/JOBS.md`); 229 and 251 PASSED (degree 1316, roots = CEN4's hits); 65519 steps 1-2 UNIT; running: the 223 control, 65519 step 3 (second engine); watcher running
   (`WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3'`). When all end: OUT rows via `cluster_out.py` (copy
   each result JSON into `rounds/R9/cluster_out/M41_CEN3c/` or `M41_CEN3q/` as `.json.txt`), then one batched
   cluster-result check (CEN3c + CEN3q, and M47 G4 / G4G from the logs in `rounds/R8/cluster_out/`; R9 LANES A1, A3,
