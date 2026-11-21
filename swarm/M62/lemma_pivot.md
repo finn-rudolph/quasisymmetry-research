@@ -1,4 +1,4 @@
-Last updated 2026-11-21 09:40 by M62 (Claude Opus 5.5)
+Last updated 2026-11-21 09:38 by M62 (Claude Opus 5.5)
 
 # Pivot independence of the c-jet elimination (M62 Part A item 5; unrefereed)
 
@@ -45,11 +45,12 @@ g = Sigma(g) lies in Sigma(I) = Sigma((kappa) T) = (kappa) S, because every kapp
   the integer content. So R_e = Q[h0, g0, s0][1/(h0 g0 s0)]. Recorded Deltas: own pivots const g0^e,
   e = 2, 0, 1, 4, 8, 14 (`runs/a1_own_control.txt`, M50 `line_sym.json.out`); qexp's pivots const g0^e,
   e = 2, 0, 0, 1, 4, 9 (`runs/a1_harm_sym.txt`).
-- qexp (`swarm/M31/qexp.py` `solve_stage`): it solves one c-jet at a time from a row whose coefficient is
-  rational * g0^e (`unit_inverse`), substitutes, and asserts linearity (`assert A.degrees()[iu] == 0`); the k_w steps
-  of a stage compose to one block with Delta = product of the unit pivots; `clear_z` multiplies by a power of g0 and
-  divides by the g0-content and the integer content; duplicates and zero rows are dropped (no change of ideal). No
-  c-jet stayed pending in any export used here ("pending []"). So R_q = Q[h0, g0, s0][1/g0] (Fact E).
+- qexp (`swarm/M31/qexp.py` `solve_stage`) is not a block run but a sequential elimination as in Lemma 2, with
+  y = the c-jets: it solves one c-jet u at a time from a row of degree 1 in u whose coefficient is rational * g0^e
+  (`unit_inverse`; g0^(-1) is the formal variable zg), substitutes u into the other rows, which it asserts to be of
+  degree <= 1 in u (`assert A.degrees()[iu] == 0`); `clear_z` multiplies by a power of g0 and divides by the
+  g0-content and the integer content; duplicates and zero rows are dropped (no change of ideal). No c-jet stayed
+  pending in any export used here ("pending []"). So Lemma 2 applies over R_q = Q[h0, g0, s0][1/g0] (Fact E).
 
 ## Lemma 2 (sequential elimination with unit pivots)
 
@@ -58,8 +59,11 @@ generator g = c y_k + rho with c a unit of R and rho free of y_k; every other cu
 is replaced by u * c^d * h(y_k = -rho/c) with u a unit of R (contents divided out). Let G' be the generators left
 at the end (in R[z]). Then J ∩ R[z] = (G') R[z].
 
-*Proof.* The same as Lemma 1, one variable at a time with k = 1: J = (y - psi) + (G'), with psi the back-substituted
-solutions in R[z], and the substitution y -> psi maps J ∩ R[z] onto (G'). QED
+*Proof.* Step 1: from g = c y_1 + rho in J and c a unit, y_1 - e_1 lies in J with e_1 = -rho/c in R[y_2, ..., z].
+Every other generator h satisfies h ≡ h(y_1 = e_1) = (u c^d)^(-1) h' mod (y_1 - e_1), where h' is its replacement.
+So J = (y_1 - e_1) + (G_1) with G_1 the replaced generators, all in R[y_2, ..., z]. The R[y_2, ..., z]-algebra map
+y_1 -> e_1 is the identity on R[y_2, ..., z] and kills y_1 - e_1, so J ∩ R[y_2, ..., z] = (G_1). Repeat with
+J_1 = (G_1) in R[y_2, ..., z]; after m steps J ∩ R[z] = (G'). QED
 
 ## Corollary (M50's original core and CORE10 generate the same ideal)
 

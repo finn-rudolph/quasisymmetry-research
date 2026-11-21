@@ -1,4 +1,4 @@
-Last updated 2026-11-21 09:50 by M62 (Claude Opus 5.5)
+Last updated 2026-11-21 09:38 by M62 (Claude Opus 5.5)
 
 # M62 result: CORE10 is the second engine's core, exactly; qexp's other exports equal e50's
 
