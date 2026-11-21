@@ -1,4 +1,4 @@
-Last updated 2026-11-21 09:47 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-21 09:57 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -30,12 +30,10 @@ full `render`); lessons: `knowledge/INDEX.md`; round 8's record: `rounds/R8/RESU
 - M61 ((ii-a) chart AN by weighted F4, I12; Opus max, cores 0-3) launched 21 Nov 09:26 (fourth lane).
 - U1 and B1 were briefed under swapped IDs; the directories and IDs were swapped after the checks (the user swapped
   the models).
-- Cluster: M41/CEN3c (completeness at 229, 251, control 223) and M41/CEN3q (65519, three steps) submitted 08:24
-  (`rounds/R9/JOBS.md`); 229 and 251 PASSED (degree 1316, roots = CEN4's hits); 65519 steps 1-2 UNIT; running: the 223 control, 65519 step 3 (second engine); watcher running
-  (`WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3'`). When all end: OUT rows via `cluster_out.py` (copy
-  each result JSON into `rounds/R9/cluster_out/M41_CEN3c/` or `M41_CEN3q/` as `.json.txt`), then one batched
-  cluster-result check (CEN3c + CEN3q, and M47 G4 / G4G from the logs in `rounds/R8/cluster_out/`; R9 LANES A1, A3,
-  A4), after the brief agents finish (memory).
+- Cluster: no job running. CEN3c (229, 251 PASSED; 223 control as expected) and CEN3q (65519: steps 1-2 and the
+  second engine UNIT) done, rows in `rounds/R9/JOBS.md`. Cluster-result check of CEN3c + CEN3q + M47 G4 / G4G
+  (Opus xhigh, cores 16-19) running since 09:57; then review its diff (graph, attempts, M52 / M47 REVIEW
+  addenda), commit. Watcher not running (no job).
 - Cancelling or otherwise destroying cluster jobs: only on the user's explicit go. `mit_normal` showed week-long
   start estimates on 20 Nov; `mit_preemptable` starts fast but restarts long jobs from scratch.
 
