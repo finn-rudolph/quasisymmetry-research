@@ -1,0 +1,16 @@
+PROVENANCE_PASS {"P": 2147483647, "core_sha": "4673274155b817d5ffec29101310dcf8d06cf90e58052a3b2002bef3083e62bd", "elapsed": 0.028, "global_identities": 3, "hashes": {"2147483647/closure.npz": "950284c09e0fd2519579cc24a0d085bc04de538860af2225eb408a991793b9ff", "2147483647/degasc/D.npz": "0150c5f513b382172103ff323b5bb6d806d8cf8aa092a4e1b1258d05275e2ba7", "2147483647/degasc_r7/D.npz": "888c2ca7dc21dae40fb100f2c6a1effe286e75117f19337be295a03073729f5d", "2147483647/degasc_rev/D.npz": "edd307bb525b8783078d7fe97ed7607a13eb2523b002594ca5fd6f3af5470540"}}
+RESULTANT_GCD {"P": 2147483647, "elapsed": 35.832, "gcd_degree": 120458, "resultant_degrees": [2192826, 2192834], "seconds": 35.41857290267944}
+REMOVED_FIBRE {"P": 2147483647, "elapsed": 35.854, "multiplicity": 118026, "remaining_degree": 2432, "root": 0, "seconds": 0.01872396469116211}
+REMOVED_FIBRE {"P": 2147483647, "elapsed": 35.856, "multiplicity": 113, "remaining_degree": 2319, "root": 6, "seconds": 0.0019140243530273438}
+REMOVED_FIBRE {"P": 2147483647, "elapsed": 35.858, "multiplicity": 1, "remaining_degree": 2318, "root": -12, "seconds": 0.0016865730285644531}
+RESIDUAL_FACTORS {"P": 2147483647, "degree": 2318, "elapsed": 39.509, "factors": 6, "histogram_degree_multiplicity_count": [[1, 1, 2], [3, 1, 1], [7, 1, 1], [657, 1, 1], [1649, 1, 1]], "seconds": 3.6503050327301025, "squarefree_degree": 2318}
+[41.146s] STRIP [('x', 9), ('y', 5), (6, 2), (-12, 1)] shape (1085, 1391) total 1566
+[42.790s] STRIP [('x', 9), ('y', 6), (6, 2), (-12, 1)] shape (1088, 1397) total 1573
+[44.430s] STRIP [('x', 9), ('y', 6), (6, 2), (-12, 1)] shape (1086, 1397) total 1571
+FACTOR {"P": 2147483647, "constant_zero": [true, true, true], "degree": 1, "elapsed": 44.423, "id": 0, "leading_zero": [false, false, false], "multiplicity": 1, "root": 2147483599}
+FACTOR {"P": 2147483647, "constant_zero": [false, false, false], "degree": 1, "elapsed": 44.423, "id": 1, "leading_zero": [false, false, false], "multiplicity": 1, "root": 1266654004}
+FACTOR {"P": 2147483647, "constant_zero": [false, false, false], "degree": 3, "elapsed": 44.423, "id": 2, "leading_zero": [false, false, false], "multiplicity": 1, "root": null}
+FACTOR {"P": 2147483647, "constant_zero": [false, false, false], "degree": 7, "elapsed": 44.423, "id": 3, "leading_zero": [false, false, false], "multiplicity": 1, "root": null}
+FACTOR {"P": 2147483647, "constant_zero": [false, false, false], "degree": 657, "elapsed": 44.424, "id": 4, "leading_zero": [false, false, false], "multiplicity": 1, "root": null}
+FACTOR {"P": 2147483647, "constant_zero": [false, false, false], "degree": 1649, "elapsed": 44.424, "id": 5, "leading_zero": [false, false, false], "multiplicity": 1, "root": null}
+FACTOR_STAGE_COMPLETE {"P": 2147483647, "elapsed": 44.425, "peak_KiB": 597228}

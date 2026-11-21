@@ -1,4 +1,4 @@
-Last updated 2026-11-21 15:31 by X38 (Codex)
+Last updated 2026-11-21 15:34 by X38 (Codex)
 
 # X38 working notes — closure costed, campaign registered
 
@@ -8,7 +8,14 @@ Status: explicitly resumed15:29 after the cluster campaign completed. All six
 global identities pass. Four resultants completed; both merges stopped only at
 the residual-degree gate: gcd degree120458, residual2318>2000. Input curves and
 resultants are now in work/cluster_copy/P, with hashes matching the merge logs.
-No new plane decision yet. No computation running before this note.
+No new plane decision yet. P1 factor stage completed44.4s,584MiB: removed g^118026,
+(g-6)^113,(g+12), leaving squarefree degree2318 with factor degrees1,1,3,7,657,1649.
+The first linear root is g=-48 and all three stripped constant rows vanish there;
+no residual factor divides any leading coefficient. Thus residuals are NOT leading
+degree-drop artefacts. Files: runs/residual_factor_2147483647.txt and exact factor
+coefficients runs/residual_2147483647.factors.txt. Next P2 factor stage (same command
+with2147483629, log runs/residual_factor_2147483629.txt,3GB/600s); then calibrate one
+linear and the largest extension factor before running the rest.
 
 Next: factor the degree2318 residual at both primes, first measuring/gating local
 cost. Record multiplicities at g=0,6,-12 separately. Then inspect stripped fibres:
