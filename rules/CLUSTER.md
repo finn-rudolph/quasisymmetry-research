@@ -64,7 +64,8 @@ Lanes request jobs as in `rules/LANE.md` (Cluster requests). This file is how th
 - When an answer gates a lane or a statement, submit both primes at once, not the second after the
   first has answered.
 - Rows of `JOBS.md`: `| time | request | event | job IDs | details |`, events `REQ` (lane, via `swarm/sw ask`),
-  `SUB`, `OUT`, `NOTE`. Append only; never edit earlier rows. Jobs of earlier rounds are logged in the current round's
+  `SUB`, `OUT`, `NOTE`. Append only; never edit earlier rows. The time comes from the clock (`date '+%m-%d %H:%M'`,
+  or `cluster_out.py`), never from memory: hand-written times were wrong twice. Jobs of earlier rounds are logged in the current round's
   `JOBS.md` when they report.
 
 ## Watcher
