@@ -48,3 +48,4 @@
 11-21 13:16 | ORCH | INFO | M61/IIA10W submitted: 29972585 (65521), 29972586 (65519), both running since 13:16 (rows in rounds/R9/JOBS.md). M61 continues locally meanwhile.
 11-21 14:02 | M61 | DEAD | Step 2 cross-checks of g0=6 not decided locally (6 GB, stage 10, msolve 0.11): X37's first chart DRL SIGSEGV at 624 s (degree 13), x2 weights exploded; pcross weighted (2 vectors) no answer in 20 min each (4.9 GB, pairs 10-36k). Deliverable 1 stays one engine. IIA10W running on the cluster [cut]
 11-21 14:09 | M64 | INFO | M64 started (U3 monomial pivots, U2 why stage 10; exploration). Reading prior art and M63's structure; first target: the dictionary line model <-> jet model. swarm/M64/NOTES.md
+11-21 14:09 | X39 | INFO | Starting obstruction-tower analysis: distinguish derivative spans of fibre cokernels from nonlinear differential closure; audit tangency/Fuchsian formulations. Notes: swarm/X39/NOTES.md
