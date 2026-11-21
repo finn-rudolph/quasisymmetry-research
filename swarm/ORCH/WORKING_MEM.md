@@ -1,4 +1,4 @@
-Last updated 2026-11-21 13:38 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-21 14:08 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -39,7 +39,7 @@ full `render`); lessons: `knowledge/INDEX.md`; round 8's record: `rounds/R8/RESU
   exploration lanes agreed: X39 (I1 + I15: is the obstruction a derivative of lower-stage conditions along the axis /
   symmetry line; do the essential conditions close as a finite ODE system? Astra ultra, cores 4-7) and M64 (U3 / I9 /
   I19 monomial pivots -> a grading removing a parameter; then U2 / I8 why stage 10 decides; Fable max, cores 12-15).
-  Brief agents (Opus xhigh) running since 13:38; then read, show the user, launch on the go. Next free IDs: M65, X40.
+  Both launched 14:08 (briefs by fresh agents; cross-references added by the orchestrator). Next free IDs: M65, X40.
 - Cancelling or otherwise destroying cluster jobs: only on the user's explicit go. `mit_normal` showed week-long
   start estimates on 20 Nov; `mit_preemptable` starts fast but restarts long jobs from scratch.
 

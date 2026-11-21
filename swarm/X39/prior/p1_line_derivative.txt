@@ -1,0 +1,95 @@
+level 3: 16 invariant unknowns, rank 12, kernel 4 (0.0s)
+level 4: 20 invariant unknowns, rank 15, kernel 5 (0.0s)
+background through level 4: all equations of levels <= 4 hold identically (0.0s)
+q = 2[x^2]u_z = -4*h*s - 2*a3;  [x^2]u_y = a1;  [xy]u_x = -2*a2;  [x^2y]chi = h - 1/4*g - 3*a0
+engine head executed (0.1s)
+stage  9: columns built, 9 z-type invariant rows (0.7s)
+stage 10: columns built, 9 z-type invariant rows (1.4s)
+stage 11: columns built, 16 z-type invariant rows (2.2s)
+stage 12: columns built, 16 z-type invariant rows (3.1s)
+stage 13: columns built, 25 z-type invariant rows (4.1s)
+stage 14: columns built, 25 z-type invariant rows (5.3s)
+stage 15: columns built, 36 z-type invariant rows (6.5s)
+T1/T2 (h g s != 0): random rational points of (h, g, s, 3-jet, 4-jet)
+  seed 1: (h,g,s) = (-1, -7/3, -3/2); rank of the columns [4, 4, 4, 4, 4, 4, 4]; K9=5 K10=5 K11=12 K12=12 K13=21 K14=21 K15=32
+   stage 10 (dim K = 5): [in K / dim of family]  K9 o d_x 4/5;  all lifts: span 5, in K 4, new 1
+   seed 1, stage 10: dim (K^(9) o d_x  in  K^(10)) = 4 (expected 4)                                 True
+   stage 11 (dim K = 12): [in K / dim of family]  K10 o d_x 4/5, K9 o d_xx 4/5, K9 o d_zz 5/5, K9 o d_yz 5/5, K9 o d_yy 4/5;  all lifts: span 13, in K 12, new 0
+   seed 1, stage 11: dim (K^(10) o d_x  in  K^(11)) = 4 (expected 4)                                True
+   stage 12 (dim K = 12): [in K / dim of family]  K11 o d_x 11/12, K10 o d_xx 4/5, K10 o d_zz 5/5, K10 o d_yz 5/5, K10 o d_yy 4/5;  all lifts: span 13, in K 12, new 0
+   seed 1, stage 12: dim (K^(11) o d_x  in  K^(12)) = 11 (expected 11)                              True
+   stage 13 (dim K = 21): [in K / dim of family]  K12 o d_x 11/12, K11 o d_xx 11/12, K11 o d_zz 12/12, K11 o d_yz 12/12, K11 o d_yy 11/12;  all lifts: span 22, in K 21, new 0
+   seed 1, stage 13: dim (K^(12) o d_x  in  K^(13)) = 11 (expected 11)                              True
+   stage 14 (dim K = 21): [in K / dim of family]  K13 o d_x 20/21, K12 o d_xx 11/12, K12 o d_zz 12/12, K12 o d_yz 12/12, K12 o d_yy 11/12;  all lifts: span 22, in K 21, new 0
+   seed 1, stage 14: dim (K^(13) o d_x  in  K^(14)) = 20 (expected 20)                              True
+   stage 15 (dim K = 32): [in K / dim of family]  K14 o d_x 20/21, K13 o d_xx 20/21, K13 o d_zz 21/21, K13 o d_yz 21/21, K13 o d_yy 20/21;  all lifts: span 33, in K 32, new 0
+   seed 1, stage 15: dim (K^(14) o d_x  in  K^(15)) = 20 (expected 20)                              True
+  seed 2: (h,g,s) = (-8, -7/3, -2/3); rank of the columns [4, 4, 4, 4, 4, 4, 4]; K9=5 K10=5 K11=12 K12=12 K13=21 K14=21 K15=32
+   stage 10 (dim K = 5): [in K / dim of family]  K9 o d_x 4/5;  all lifts: span 5, in K 4, new 1
+   seed 2, stage 10: dim (K^(9) o d_x  in  K^(10)) = 4 (expected 4)                                 True
+   stage 11 (dim K = 12): [in K / dim of family]  K10 o d_x 4/5, K9 o d_xx 4/5, K9 o d_zz 5/5, K9 o d_yz 5/5, K9 o d_yy 4/5;  all lifts: span 13, in K 12, new 0
+   seed 2, stage 11: dim (K^(10) o d_x  in  K^(11)) = 4 (expected 4)                                True
+   stage 12 (dim K = 12): [in K / dim of family]  K11 o d_x 11/12, K10 o d_xx 4/5, K10 o d_zz 5/5, K10 o d_yz 5/5, K10 o d_yy 4/5;  all lifts: span 13, in K 12, new 0
+   seed 2, stage 12: dim (K^(11) o d_x  in  K^(12)) = 11 (expected 11)                              True
+   stage 13 (dim K = 21): [in K / dim of family]  K12 o d_x 11/12, K11 o d_xx 11/12, K11 o d_zz 12/12, K11 o d_yz 12/12, K11 o d_yy 11/12;  all lifts: span 22, in K 21, new 0
+   seed 2, stage 13: dim (K^(12) o d_x  in  K^(13)) = 11 (expected 11)                              True
+   stage 14 (dim K = 21): [in K / dim of family]  K13 o d_x 20/21, K12 o d_xx 11/12, K12 o d_zz 12/12, K12 o d_yz 12/12, K12 o d_yy 11/12;  all lifts: span 22, in K 21, new 0
+   seed 2, stage 14: dim (K^(13) o d_x  in  K^(14)) = 20 (expected 20)                              True
+   stage 15 (dim K = 32): [in K / dim of family]  K14 o d_x 20/21, K13 o d_xx 20/21, K13 o d_zz 21/21, K13 o d_yz 21/21, K13 o d_yy 20/21;  all lifts: span 33, in K 32, new 0
+   seed 2, stage 15: dim (K^(14) o d_x  in  K^(15)) = 20 (expected 20)                              True
+  seed 3: (h,g,s) = (-2/5, 4, 2/5); rank of the columns [4, 4, 4, 4, 4, 4, 4]; K9=5 K10=5 K11=12 K12=12 K13=21 K14=21 K15=32
+   stage 10 (dim K = 5): [in K / dim of family]  K9 o d_x 4/5;  all lifts: span 5, in K 4, new 1
+   seed 3, stage 10: dim (K^(9) o d_x  in  K^(10)) = 4 (expected 4)                                 True
+   stage 11 (dim K = 12): [in K / dim of family]  K10 o d_x 4/5, K9 o d_xx 4/5, K9 o d_zz 5/5, K9 o d_yz 5/5, K9 o d_yy 4/5;  all lifts: span 13, in K 12, new 0
+   seed 3, stage 11: dim (K^(10) o d_x  in  K^(11)) = 4 (expected 4)                                True
+   stage 12 (dim K = 12): [in K / dim of family]  K11 o d_x 11/12, K10 o d_xx 4/5, K10 o d_zz 5/5, K10 o d_yz 5/5, K10 o d_yy 4/5;  all lifts: span 13, in K 12, new 0
+   seed 3, stage 12: dim (K^(11) o d_x  in  K^(12)) = 11 (expected 11)                              True
+   stage 13 (dim K = 21): [in K / dim of family]  K12 o d_x 11/12, K11 o d_xx 11/12, K11 o d_zz 12/12, K11 o d_yz 12/12, K11 o d_yy 11/12;  all lifts: span 22, in K 21, new 0
+   seed 3, stage 13: dim (K^(12) o d_x  in  K^(13)) = 11 (expected 11)                              True
+   stage 14 (dim K = 21): [in K / dim of family]  K13 o d_x 20/21, K12 o d_xx 11/12, K12 o d_zz 12/12, K12 o d_yz 12/12, K12 o d_yy 11/12;  all lifts: span 22, in K 21, new 0
+   seed 3, stage 14: dim (K^(13) o d_x  in  K^(14)) = 20 (expected 20)                              True
+   stage 15 (dim K = 32): [in K / dim of family]  K14 o d_x 20/21, K13 o d_xx 20/21, K13 o d_zz 21/21, K13 o d_yz 21/21, K13 o d_yy 20/21;  all lifts: span 33, in K 32, new 0
+   seed 3, stage 15: dim (K^(14) o d_x  in  K^(15)) = 20 (expected 20)                              True
+T4 (s = 0): random rational points of (h, g, s, 3-jet, 4-jet)
+  seed 4: (h,g,s) = (-2/3, -1, 0); rank of the columns [4, 4, 4, 4, 4, 4, 4]; K9=5 K10=5 K11=12 K12=12 K13=21 K14=21 K15=32
+   stage 10 (dim K = 5): [in K / dim of family]  K9 o d_x 5/5;  all lifts: span 5, in K 5, new 0
+   seed 4, stage 10: dim (K^(9) o d_x  in  K^(10)) = 5 (expected 5)                                 True
+   stage 11 (dim K = 12): [in K / dim of family]  K10 o d_x 5/5, K9 o d_xx 5/5, K9 o d_zz 5/5, K9 o d_yz 5/5, K9 o d_yy 5/5;  all lifts: span 11, in K 11, new 1
+   seed 4, stage 11: dim (K^(10) o d_x  in  K^(11)) = 5 (expected 5)                                True
+   stage 12 (dim K = 12): [in K / dim of family]  K11 o d_x 12/12, K10 o d_xx 5/5, K10 o d_zz 5/5, K10 o d_yz 5/5, K10 o d_yy 5/5;  all lifts: span 12, in K 12, new 0
+   seed 4, stage 12: dim (K^(11) o d_x  in  K^(12)) = 12 (expected 12)                              True
+   stage 13 (dim K = 21): [in K / dim of family]  K12 o d_x 12/12, K11 o d_xx 12/12, K11 o d_zz 12/12, K11 o d_yz 12/12, K11 o d_yy 12/12;  all lifts: span 21, in K 21, new 0
+   seed 4, stage 13: dim (K^(12) o d_x  in  K^(13)) = 12 (expected 12)                              True
+   stage 14 (dim K = 21): [in K / dim of family]  K13 o d_x 21/21, K12 o d_xx 12/12, K12 o d_zz 12/12, K12 o d_yz 12/12, K12 o d_yy 12/12;  all lifts: span 21, in K 21, new 0
+   seed 4, stage 14: dim (K^(13) o d_x  in  K^(14)) = 21 (expected 21)                              True
+   stage 15 (dim K = 32): [in K / dim of family]  K14 o d_x 21/21, K13 o d_xx 21/21, K13 o d_zz 21/21, K13 o d_yz 21/21, K13 o d_yy 21/21;  all lifts: span 32, in K 32, new 0
+   seed 4, stage 15: dim (K^(14) o d_x  in  K^(15)) = 21 (expected 21)                              True
+  seed 5: (h,g,s) = (-1/6, 2/7, 0); rank of the columns [4, 4, 4, 4, 4, 4, 4]; K9=5 K10=5 K11=12 K12=12 K13=21 K14=21 K15=32
+   stage 10 (dim K = 5): [in K / dim of family]  K9 o d_x 5/5;  all lifts: span 5, in K 5, new 0
+   seed 5, stage 10: dim (K^(9) o d_x  in  K^(10)) = 5 (expected 5)                                 True
+   stage 11 (dim K = 12): [in K / dim of family]  K10 o d_x 5/5, K9 o d_xx 5/5, K9 o d_zz 5/5, K9 o d_yz 5/5, K9 o d_yy 5/5;  all lifts: span 11, in K 11, new 1
+   seed 5, stage 11: dim (K^(10) o d_x  in  K^(11)) = 5 (expected 5)                                True
+   stage 12 (dim K = 12): [in K / dim of family]  K11 o d_x 12/12, K10 o d_xx 5/5, K10 o d_zz 5/5, K10 o d_yz 5/5, K10 o d_yy 5/5;  all lifts: span 12, in K 12, new 0
+   seed 5, stage 12: dim (K^(11) o d_x  in  K^(12)) = 12 (expected 12)                              True
+   stage 13 (dim K = 21): [in K / dim of family]  K12 o d_x 12/12, K11 o d_xx 12/12, K11 o d_zz 12/12, K11 o d_yz 12/12, K11 o d_yy 12/12;  all lifts: span 21, in K 21, new 0
+   seed 5, stage 13: dim (K^(12) o d_x  in  K^(13)) = 12 (expected 12)                              True
+   stage 14 (dim K = 21): [in K / dim of family]  K13 o d_x 21/21, K12 o d_xx 12/12, K12 o d_zz 12/12, K12 o d_yz 12/12, K12 o d_yy 12/12;  all lifts: span 21, in K 21, new 0
+   seed 5, stage 14: dim (K^(13) o d_x  in  K^(14)) = 21 (expected 21)                              True
+   stage 15 (dim K = 32): [in K / dim of family]  K14 o d_x 21/21, K13 o d_xx 21/21, K13 o d_zz 21/21, K13 o d_yz 21/21, K13 o d_yy 21/21;  all lifts: span 32, in K 32, new 0
+   seed 5, stage 15: dim (K^(14) o d_x  in  K^(15)) = 21 (expected 21)                              True
+T3: symbolic identities in (h, g, s, 3-jet, 4-jet)
+   stage-9 l1 = [z^5] composed with d_x annihilates the five stage-10 columns identically           True
+   stage-9 l2 = [yz^4] composed with d_x annihilates the five stage-10 columns identically          True
+   stage-9 l3 = [x^2z^3]+[y^2z^3] composed with d_x annihilates the five stage-10 columns identically True
+   stage-9 l4 = [x^2yz^2]+3[y^3z^2]-12(h+2s)[x^2z^3] composed with d_x annihilates the five stage-10 columns identically True
+   control: 2240 h s l5^(10) (M63) annihilates the five stage-10 columns identically                True
+   finding: the pull-back of 2240 h s l5^(10) by d_x is NOT a stage-9 functional (fails on a stage-9 column) True
+   stage-9 columns not annihilated by the pull-back: ['X0']
+   negative control: the pull-back with [x^2z^3]-coefficient + h s is NOT a stage-9 functional      True
+stage-9 fifth functional (pull-back), coefficients:
+   [x^0 y^3 z^2]: 4480*h^2*s + 8960*h*s^2
+   [x^0 y^4 z^1]: 4480*h*s
+   [x^2 y^0 z^3]: -143360*h^3*s + 145600*h^2*g*s + 71680*h^2*s^2 + 89600*h^2*a3 + 143360*h*g*s^2 + 179200*h*s^3 + 89600*h*s*a3 - 4480*h*s + 4480*h*a1 - 13440*h*a2 + 3360*g*s - 71680*s^2*a3 + 53760*s*a0
+   [x^2 y^1 z^2]: -4480/3*h^2*s - 8960/3*h*s^2
+   [x^2 y^2 z^1]: 2240/3*h*s
+ALL CHECKS PASS (6.9s)

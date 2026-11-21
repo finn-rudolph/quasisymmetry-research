@@ -1,0 +1,17 @@
+level 3: 16 invariant unknowns, rank 12, kernel 4 (0.0s)
+level 4: 20 invariant unknowns, rank 15, kernel 5 (0.0s)
+background through level 4: all equations of levels <= 4 hold identically (0.0s)
+q = 2[x^2]u_z = -4*h*s - 2*a3;  [x^2]u_y = a1;  [xy]u_x = -2*a2;  [x^2y]chi = h - 1/4*g - 3*a0
+engine head executed (0.1s)
+stage  6: columns built, 1 z-type invariant rows (0.4s)
+stage  7: columns built, 4 z-type invariant rows (0.9s)
+stage  8: columns built, 4 z-type invariant rows (1.4s)
+stage  9: columns built, 9 z-type invariant rows (2.0s)
+T1/T2 (h g s != 0): random rational points of (h, g, s, 3-jet, 4-jet)
+  seed 1: (h,g,s) = (-1, -7/3, -3/2); rank of the columns [1, 4, 4, 4]; K6=0 K7=0 K8=0 K9=5
+  seed 2: (h,g,s) = (-8, -7/3, -2/3); rank of the columns [1, 4, 4, 4]; K6=0 K7=0 K8=0 K9=5
+  seed 3: (h,g,s) = (-2/5, 4, 2/5); rank of the columns [1, 4, 4, 4]; K6=0 K7=0 K8=0 K9=5
+T4 (s = 0): random rational points of (h, g, s, 3-jet, 4-jet)
+  seed 4: (h,g,s) = (-2/3, -1, 0); rank of the columns [1, 3, 3, 4]; K6=0 K7=1 K8=1 K9=5
+  seed 5: (h,g,s) = (-1/6, 2/7, 0); rank of the columns [1, 3, 3, 4]; K6=0 K7=1 K8=1 K9=5
+ALL CHECKS PASS (2.0s)

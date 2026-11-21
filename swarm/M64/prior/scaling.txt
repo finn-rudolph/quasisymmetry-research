@@ -1,0 +1,16 @@
+point (10612, 31060, 4944), T = nr2 + 12939 ni2:
+   lambda = 1                  at (10612, 31060, 4944): vdim 536, 3 irreducible factors, 0 linear (F_p-points), 0 repeated; degrees [(11, 1, 1), (253, 1, 1), (272, 1, 1)]
+   lambda = -1 (K55 control)   at (21391, 943, 27059): vdim 536, 3 irreducible factors, 0 linear (F_p-points), 0 repeated; degrees [(11, 1, 1), (253, 1, 1), (272, 1, 1)]   SAME pattern
+   lambda = 2                  at (21224, 30117, 9888): vdim 536, 7 irreducible factors, 1 linear (F_p-points), 0 repeated; degrees [(1, 1, 1), (5, 1, 1), (22, 1, 1), (40, 1, 1), (87, 1, 1), (93, 1, 1), (288, 1, 1)]   DIFFERENT
+   lambda = 3                  at (31836, 29174, 14832): vdim 536, 6 irreducible factors, 2 linear (F_p-points), 0 repeated; degrees [(1, 1, 2), (2, 1, 1), (73, 1, 1), (197, 1, 1), (262, 1, 1)]   DIFFERENT
+   lambda = mu^60              at (19456, 27379, 5747): vdim 536, 6 irreducible factors, 1 linear (F_p-points), 0 repeated; degrees [(1, 1, 1), (31, 1, 1), (48, 1, 1), (66, 1, 1), (95, 1, 1), (295, 1, 1)]   DIFFERENT
+   lambda = mu^2               at (140, 72, 7496): vdim 536, 8 irreducible factors, 1 linear (F_p-points), 0 repeated; degrees [(1, 1, 1), (2, 1, 1), (5, 1, 1), (6, 1, 2), (11, 1, 1), (64, 1, 1), (441, 1, 1)]   DIFFERENT
+   (39 s)
+point (1583, 2374, 26912), T = nr2 + 17561 ni2:
+   lambda = 1                  at (1583, 2374, 26912): vdim 536, 4 irreducible factors, 0 linear (F_p-points), 0 repeated; degrees [(2, 1, 1), (3, 1, 1), (10, 1, 1), (521, 1, 1)]
+   lambda = -1 (K55 control)   at (30420, 29629, 5091): vdim 536, 4 irreducible factors, 0 linear (F_p-points), 0 repeated; degrees [(2, 1, 1), (3, 1, 1), (10, 1, 1), (521, 1, 1)]   SAME pattern
+   lambda = 2                  at (3166, 4748, 21821): vdim 536, 10 irreducible factors, 2 linear (F_p-points), 0 repeated; degrees [(1, 1, 2), (3, 1, 1), (6, 1, 2), (8, 1, 1), (20, 1, 1), (87, 1, 1), (126, 1, 1), (278, 1, 1)]   DIFFERENT
+   lambda = 3                  at (4749, 7122, 16730): vdim 536, 7 irreducible factors, 0 linear (F_p-points), 0 repeated; degrees [(2, 1, 2), (19, 1, 1), (36, 1, 1), (45, 1, 1), (122, 1, 1), (310, 1, 1)]   DIFFERENT
+   lambda = mu^60              at (19163, 2012, 27203): vdim 536, 12 irreducible factors, 4 linear (F_p-points), 0 repeated; degrees [(1, 1, 4), (2, 1, 1), (3, 1, 1), (4, 1, 1), (13, 1, 1), (14, 1, 1), (40, 1, 1), (149, 1, 1), (307, 1, 1)]   DIFFERENT
+   lambda = mu^2               at (10670, 22754, 7877): vdim 536, 10 irreducible factors, 1 linear (F_p-points), 0 repeated; degrees [(1, 1, 1), (2, 1, 1), (3, 1, 2), (6, 1, 1), (43, 1, 2), (98, 1, 1), (123, 1, 1), (214, 1, 1)]   DIFFERENT
+   (77 s)
