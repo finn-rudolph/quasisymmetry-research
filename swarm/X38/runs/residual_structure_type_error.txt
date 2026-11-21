@@ -1,0 +1,28 @@
+PROVENANCE_PASS {"P": 2147483647, "core_sha": "4673274155b817d5ffec29101310dcf8d06cf90e58052a3b2002bef3083e62bd", "elapsed": 0.029, "global_identities": 3, "hashes": {"2147483647/closure.npz": "950284c09e0fd2519579cc24a0d085bc04de538860af2225eb408a991793b9ff", "2147483647/degasc/D.npz": "0150c5f513b382172103ff323b5bb6d806d8cf8aa092a4e1b1258d05275e2ba7", "2147483647/degasc_r7/D.npz": "888c2ca7dc21dae40fb100f2c6a1effe286e75117f19337be295a03073729f5d", "2147483647/degasc_rev/D.npz": "edd307bb525b8783078d7fe97ed7607a13eb2523b002594ca5fd6f3af5470540"}}
+[1.666s] STRIP [('x', 9), ('y', 5), (6, 2), (-12, 1)] shape (1085, 1391) total 1566
+[3.304s] STRIP [('x', 9), ('y', 6), (6, 2), (-12, 1)] shape (1088, 1397) total 1573
+[4.929s] STRIP [('x', 9), ('y', 6), (6, 2), (-12, 1)] shape (1086, 1397) total 1571
+Traceback (most recent call last):
+  File "/home/d92/Code/mhd/swarm/X38/residual_analysis.py", line 190, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/d92/Code/mhd/swarm/X38/residual_analysis.py", line 188, in main
+    elif a.mode=='structure':structure(a.prime)
+                             ^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/swarm/X38/residual_analysis.py", line 178, in structure
+    log('PAIR_CURVE_GCD',P=P,**{k:v for k,v in rec.items() if k!='terms'},term_count=len(terms))
+  File "/home/d92/Code/mhd/swarm/X38/residual_analysis.py", line 22, in log
+    def log(event,**data):print(event,json.dumps(dict(elapsed=round(time.time()-T0,3),**data),sort_keys=True),flush=True)
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/__init__.py", line 238, in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+  File "/home/d92/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/encoder.py", line 200, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/encoder.py", line 258, in iterencode
+    return _iterencode(o, 0)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/d92/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type fmpz is not JSON serializable

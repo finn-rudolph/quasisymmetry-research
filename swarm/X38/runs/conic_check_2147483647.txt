@@ -1,0 +1,8 @@
+PROVENANCE_PASS {"P": 2147483647, "core_sha": "4673274155b817d5ffec29101310dcf8d06cf90e58052a3b2002bef3083e62bd", "elapsed": 0.029, "global_identities": 3, "hashes": {"2147483647/closure.npz": "950284c09e0fd2519579cc24a0d085bc04de538860af2225eb408a991793b9ff", "2147483647/degasc/D.npz": "0150c5f513b382172103ff323b5bb6d806d8cf8aa092a4e1b1258d05275e2ba7", "2147483647/degasc_r7/D.npz": "888c2ca7dc21dae40fb100f2c6a1effe286e75117f19337be295a03073729f5d", "2147483647/degasc_rev/D.npz": "edd307bb525b8783078d7fe97ed7607a13eb2523b002594ca5fd6f3af5470540"}}
+[1.664s] STRIP [('x', 9), ('y', 5), (6, 2), (-12, 1)] shape (1085, 1391) total 1566
+[3.296s] STRIP [('x', 9), ('y', 6), (6, 2), (-12, 1)] shape (1088, 1397) total 1573
+[4.921s] STRIP [('x', 9), ('y', 6), (6, 2), (-12, 1)] shape (1086, 1397) total 1571
+EXACT_CONIC_SUBSTITUTION {"P": 2147483647, "clearing_power": 1084, "elapsed": 5.026, "order": "degasc", "resulting_degree": -1, "seconds": 0.10892701148986816, "zero": true}
+EXACT_CONIC_SUBSTITUTION {"P": 2147483647, "clearing_power": 1087, "elapsed": 5.136, "order": "degasc_rev", "resulting_degree": 2650, "seconds": 0.10974669456481934, "zero": false}
+EXACT_CONIC_SUBSTITUTION {"P": 2147483647, "clearing_power": 1085, "elapsed": 5.245, "order": "degasc_r7", "resulting_degree": -1, "seconds": 0.10930919647216797, "zero": true}
+ALL_RESIDUAL_FIBRES_CHECKED_EXACTLY {"P": 2147483647, "boundary_points": 1, "conic_intersection_degree": 2650, "elapsed": 5.253, "native_crosschecks": 2, "off_boundary_points": 2317, "peak_KiB": 175072, "removed": [[0, 332], [6, 1], [-12, 0]]}

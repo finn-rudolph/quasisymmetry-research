@@ -1,4 +1,4 @@
-Last updated 2026-11-21 15:41 by X38 (Codex)
+Last updated 2026-11-21 15:50 by X38 (Codex)
 
 # X38 working notes — closure costed, campaign registered
 
@@ -34,7 +34,23 @@ curve gcds to understand why the cover leaves these points. No new request neede
 The first attempt had only a logging keyword
 collision (preserved in residual_fibre_logging_error.txt), fixed before saved output.
 
-Next: factor the degree2318 residual at both primes, first measuring/gating local
+Major structural result, BOTH primes: gcd(A,C)=F=gs-(g-24)(g+42)/48; AB and BC
+are coprime. Exact rational substitution s=N(g)/g gives A=C=0 and
+g^1087 B(g,N/g)=unit*g^332*(g-6)*Qoff(g), where Qoff=Qres/(g+48), deg2317.
+Qoff is coprime to g*N. The squarefree resultant gcd and no leading drops bound
+every triple fibre degree by1, so this EXHIBITS AND COMPLETELY CHECKS all2317
+nonzero-s common points; the remaining fibre is (-48,0). See residual_theory.md
+for the complete unrefereed proof; conic_check_P.txt and conic_fibres_P.txt for
+exact computations/coefficients. Native1649-degree check agrees. Fast check5.3s
+per prime avoids repeating large extension gcds. These are cover holes, not jets.
+
+Current: independent_fibre.py --include-special running to runs/independent_fibre.txt
+(session94001,3GB/600s), pure Python-integer stripping/evaluation/gcd vs FLINT.
+Next finish special-fibre classification and try ONLY a90s local CORE10 conic
+test (g=t,s=N/t, guard t(t-24)(t+42)), to see whether the existing campaign can be
+closed cheaply. No new mod-p campaign/request; stop if the capped test fails.
+
+Earlier plan: factor the degree2318 residual at both primes, first measuring/gating local
 cost. Record multiplicities at g=0,6,-12 separately. Then inspect stripped fibres:
 A,B,C and M=C+2B, their actual degrees, pair gcds, triple gcd and s-adic valuation.
 This distinguishes genuine affine triple points, s=0 boundary points, projection

@@ -1,4 +1,4 @@
-# Last updated 2026-11-21 15:36 by X38 (Codex)
+# Last updated 2026-11-21 15:46 by X38 (Codex)
 """Read completed cluster curves/resultants, factor and classify exact fibres.
 
 Only local scratch/evidence below X38 is written. Run through swarm/sw run X38.
@@ -172,19 +172,84 @@ def structure(P):
     for i,j in ((0,1),(0,2),(1,2)):
         t=time.time();G=polys[i].gcd(polys[j])
         degrees=G.degrees();terms=[[list(map(int,m)),int(c)] for m,c in zip(G.monoms(),G.coeffs())]
-        rec=dict(pair=[ORDERS[i],ORDERS[j]],total_degree=G.total_degree(),
+        rec=dict(pair=[ORDERS[i],ORDERS[j]],total_degree=int(G.total_degree()),
                  bidegree_s_g=list(map(int,degrees)),terms=terms,seconds=time.time()-t)
         result['pairs'].append(rec)
         log('PAIR_CURVE_GCD',P=P,**{k:v for k,v in rec.items() if k!='terms'},term_count=len(terms))
         if len(terms)<=20:log('PAIR_CURVE_FORMULA',P=P,pair=[i,j],terms=terms)
     write('swarm/X38/runs/pair_structure_%d.txt'%P,result)
 
+def conic(P):
+    """Fast exact check of ALL residual fibres using a rational common conic.
+
+    Simple resultant-gcd multiplicity and no leading drops bound each triple
+    fibre gcd by degree1. Exhibit that root by exact polynomial substitution.
+    See residual_theory.md for the DVR/Sylvester proof of completeness.
+    """
+    hashes=provenance(P);data=read('swarm/X38/runs/residual_%d.factors.txt'%P)
+    assert data['hashes']==hashes
+    assert all(f['multiplicity']==1 and not any(f['leading_zero']) for f in data['factors'])
+    cs=curves(P);g=nmod_poly([0,1],P)
+    N=nmod_poly([-21,3*pow(8,-1,P)%P,pow(48,-1,P)],P)
+    assert 48*N==(g-24)*(g+42)
+    composed=[]
+    for i,C in enumerate(cs):
+        t=time.time();m=C.shape[0]-1;R=nmod_poly(C[-1].tolist(),P)
+        for k in range(m-1,-1,-1):R=R*N+nmod_poly(C[k].tolist(),P).left_shift(m-k)
+        composed.append(R)
+        log('EXACT_CONIC_SUBSTITUTION',P=P,order=ORDERS[i],clearing_power=m,
+            resulting_degree=R.degree(),zero=not bool(R),seconds=time.time()-t)
+    assert not composed[0] and not composed[2] and composed[1]
+    R=composed[1];removed=[]
+    for root in (0,6,-12):
+        R,e=remove_linear(R,root,P);removed.append([root,e])
+    R=R*pow(int(R.coeffs()[-1]),-1,P)
+    Q=nmod_poly(data['residual_coefficients'],P)
+    off,rem=divmod(Q,g+48);assert not rem and off.degree()==2317
+    assert R==off,'third-curve conic intersection differs from the residual minus boundary'
+    assert off.gcd(g*N).degree()==0,'unexpected zero of g or s on the conic residual'
+    # The extra projection root g=-48 has the common point s=0, outside the conic.
+    assert all(int(nmod_poly(C[0].tolist(),P)(P-48))==0 for C in cs)
+    assert int(N(P-48))!=0
+    outcomes=[]
+    for f in data['factors']:
+        q=nmod_poly(f['coefficients'],P)
+        boundary=q==g+48
+        if boundary:S=nmod_poly([],P)
+        else:
+            invg=-q.right_shift(1)*pow(int(q[0]),-1,P)
+            assert (g*invg)%q==nmod_poly([1],P)
+            S=(N*invg)%q;assert S
+            assert not off%q
+        native=Path('swarm/X38/runs/fibres_%d/factor_%03d.txt'%(P,f['id']))
+        if native.exists():
+            h=read(native)['triple_gcd_coefficients']
+            assert len(h)==2
+            h0=nmod_poly([h[0]],P) if q.degree()==1 else nmod_poly(h[0],P)
+            h1=nmod_poly([h[1]],P) if q.degree()==1 else nmod_poly(h[1],P)
+            assert h0==(-S)%q and h1==nmod_poly([1],P),'native and conic fibre checks disagree'
+        outcomes.append(dict(id=f['id'],extension_degree=q.degree(),
+            status='S_ZERO_ONLY' if boundary else 'GENUINE_OFF_BOUNDARY',
+            triple_gcd_degree=1,s_value_coefficients=coeffs(S),native_crosscheck=native.exists()))
+    out=dict(P=P,hashes=hashes,factor_record_sha=sha('swarm/X38/runs/residual_%d.factors.txt'%P),
+        conic='48*g*s-(g-24)*(g+42)',parameterization_numerator=coeffs(N),
+        conic_third_intersection_degree=composed[1].degree(),conic_removed_factors=removed,
+        off_boundary_projection_coefficients=coeffs(off),geometric_points=2318,
+        off_boundary_points=2317,boundary_point=[-48,0],
+        proof='simple resultant gcd + no degree drops => triple fibre degree <=1; root exhibited exactly',
+        outcomes=outcomes,elapsed=time.time()-T0,peak_KiB=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
+    write('swarm/X38/runs/conic_fibres_%d.txt'%P,out)
+    log('ALL_RESIDUAL_FIBRES_CHECKED_EXACTLY',P=P,off_boundary_points=2317,boundary_points=1,
+        conic_intersection_degree=composed[1].degree(),removed=removed,
+        native_crosschecks=sum(x['native_crosscheck'] for x in outcomes),peak_KiB=out['peak_KiB'])
+
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('mode',choices=['factor','fibres','structure']);p.add_argument('prime',type=int)
+    p=argparse.ArgumentParser();p.add_argument('mode',choices=['factor','fibres','structure','conic']);p.add_argument('prime',type=int)
     p.add_argument('--ids',type=int,nargs='*');p.add_argument('--special',action='store_true')
     a=p.parse_args();assert a.prime in (2147483647,2147483629)
     if a.mode=='factor':factor(a.prime)
     elif a.mode=='structure':structure(a.prime)
+    elif a.mode=='conic':conic(a.prime)
     else:fibres(a.prime,a.ids,a.special)
 if __name__=='__main__':main()
