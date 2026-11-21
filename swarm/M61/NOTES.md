@@ -1,12 +1,11 @@
-Last updated 2026-11-21 13:17 by M61 (Claude Opus 5.5)
+Last updated 2026-11-21 14:03 by M61 (Claude Opus 5.5)
 
 # M61 notes
 
-Status: (13:17, after an API-limit pause 12:08-13:15; nothing was running) cluster request IIA10W registered 11:41,
-no SUB row yet (`swarm/sw jobs M61`). Local: step 2 X37 legs done (both no answer, 11:52 and 12:05 below); pcross on
-g0 = 6 next (generated once in 109 s at 12:08: 13 polys, unknowns a2..a6, nr2, nr3, ni2, degree <= 29, pcross guards
-h0 and h0 + 40951 (= 16h0 + 6); no weight vector in 1..3 covers every unknown). Then step 5 (c15 count on l1), then
-the (2,4,1,1,2) default-order l1 rerun for the record.
+Status: IIA10W SUBMITTED 13:16 by the orchestrator: jobs 29972585 (65521) and 29972586 (65519), 16 cores, 380 GB,
+25 h, mit_preemptable, gen_solve -j 16 -t 84000, out/M61/IIA10W_P (answer at the latest about 13:00 on 22 Nov unless
+preempted). Local: pcross (a2 3, nr3 3, ni2 2) on g0 = 6 running (13:42-14:02, `step2b.sh`); then step 5 (c15 count on
+l1, input `t5_l123_c15_N_k222.ms`), then the (2,4,1,1,2) default-order l1 rerun and x2 weights on h0 = 1, g0 = 6.
 
 ## Setup
 - Generator `chart61.py` (copy of `prior/chart61.py`, ROOT fixed, default scratch dir `$M61_SCR` or
@@ -72,6 +71,17 @@ the (2,4,1,1,2) default-order l1 rerun for the record.
   2f694327...): pair list exploded (7k at 60 s, 26.8k at 360 s, 37k at 750 s; weighted degree 21-26, 2.7 GB):
   stopped by hand at 755 s. `runs/log_x37_g6_L10_kx2_p65521_stopped_by_hand.txt`. In X37's chart (14 unknowns, max
   degree 26 attained by pure h0 terms) no weight vector puts more than 4 unknowns into top forms (wsearch).
+- 13:41 pcross (independent exporter and elimination, `pcross_line.py`) on g0 = 6, stage 10, target nr2 (no split),
+  pcross guards h0, 16h0 + 6 (sha256 unweighted 42bb2fc9...; 13 polys, 8 unknowns, degree <= 29; no weight vector
+  covers more than 4 unknowns: a2, nr2, nr3, ni2). Weights x2 of the best partial cover (a2 6, a3..a6 2, nr2 2,
+  nr3 6, ni2 4; sha256 b5348c62...): NO ANSWER at 1200 s (pairs 35.7k and growing, weighted degree <= 36, 3.6 GB).
+  `runs/log_pcross_g6_L10_kw2_p65521.txt`. (a2 3, nr3 3, ni2 2) (b63687b5...): NO ANSWER at 1200 s, 4.9 GB, weighted
+  degree <= 23, pairs 9.7k (max 12.1k), last rounds mostly zero reductions, largest matrix 79980 x 186809.
+  `runs/log_pcross_g6_L10_kw1_p65521.txt`.
+- STEP 2 RESULT (DEAD within its budget, 1.5 h): no second formulation or engine decides g0 = 6 locally at 6 GB: X37's
+  first chart (DRL dies at 6 GB at 624 s, degree 13, 1106 pairs left; x2 weights explode) and pcross (two weightings,
+  no answer in 20 min each). Deliverable 1 stays one engine (qexp + M52's core). The plane's cross-check will be pcross
+  at points (`pts61.py`) and agreement with the decided lines.
 - 11:41 Pipeline test (K37): gen_solve.sh + `cluster/gen.sh` locally, line target only: generator rc 0 (core
   f45b0a4a..., line da614562..., plane 8b94098f...), line UNIT in 279 s, 1.98 GB (`runs/pipeline_test_65521.txt`).
   Request IIA10W registered (ASK line cut at 300 chars; the README is complete).
