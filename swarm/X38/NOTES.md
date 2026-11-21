@@ -1,4 +1,4 @@
-Last updated 2026-11-21 15:38 by X38 (Codex)
+Last updated 2026-11-21 15:41 by X38 (Codex)
 
 # X38 working notes — closure costed, campaign registered
 
@@ -26,8 +26,12 @@ Calibration found a GENUINE common certificate point at P1, id1:
 g=1266654004,s=748658343. Both pair gcds and triple gcd are degree1, no leading
 degree drop, s!=0. This is an exception of this three-certificate cover, NOT a
 jet solution. Independent Python-integer checker is prepared (not run yet).
-Largest-degree1649 fibre is still running (session4304,600s cap); poll
-runs/residual_fibre_calibration.txt. The first attempt had only a logging keyword
+Largest-degree1649 fibre completed245.77s/571MiB: pair gcds and triple gcd all
+linear, no degree drops, s!=0. It represents1649 conjugate genuine certificate
+points, not jet solutions. Full remaining checks fit locally (largest remaining
+657 at P1,830 at P2); use900s cap per prime,3GB. Before them compute cheap pair
+curve gcds to understand why the cover leaves these points. No new request needed.
+The first attempt had only a logging keyword
 collision (preserved in residual_fibre_logging_error.txt), fixed before saved output.
 
 Next: factor the degree2318 residual at both primes, first measuring/gating local
