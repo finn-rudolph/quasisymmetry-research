@@ -1,4 +1,4 @@
-Last updated 2026-11-21 18:16 by X38 (Codex)
+Last updated 2026-11-21 18:54 by X38 (Codex)
 
 # X38 working notes — final authorized conic closure attempt
 
@@ -22,16 +22,24 @@ All104 direct row-specialization checks pass at each prime. A first reporting
 failure from FLINT integer JSON types was fixed by converting source exponents
 to Python ints; log retained as conic11_initial_reporting_error.txt.
 
-ACTIVE long run (start18:07:24, expected finish by18:38, one6GB process,
-tool session69288):
+P1 conic COMPLETE, UNIT_CLAIM: basis[1] at2147483647, stage11,
+weights(4,2,6,4,10). qslib monotonic782.45s, msolve CPU777.42s, peak1292688KiB.
+Full run log, raw solver transcript and basis copied to runs/conic11_heavy_P1.*
+(P1 in actual names is2147483647). Outputsha dbd3e658aeb472afdccb6963e33af5511e6b48a53ba4007b25125065a809543c.
+Clock discrepancy: msolve realtime2696.41s, driver time.time total2718.08s,
+versus monotonic782.45s. Date jumped from18:17 to18:54 on the next poll;
+the1800s monotonic timeout was enabled and did not fire. Preserve both timings,
+do not silently report the realtime value as CPU cost or infer a cause.
+P1 session69288 ended0. Independent point check still pending; no final plane
+status change untilP2 and that check.
+
+NEXT ACTIVE P2 run (start18:55, expected within31min monotonic, one6GB process):
 SW_MEM_GB=6 SW_TIMEOUT=1860 swarm/sw run X38 swarm/X38/conic_final.py
-2147483647 --stage 11 --weights 4,2,6,4,10 --seconds 1800
---prefix swarm/X38/work/conic11_heavy_2147483647
-> swarm/X38/runs/conic11_heavy_2147483647.txt 2>&1
-Solver log: work/conic11_heavy_2147483647.ms.solver.txt. Poll until finished;
+2147483629 --stage 11 --weights 4,2,6,4,10 --seconds 1800
+--prefix swarm/X38/work/conic11_heavy_2147483629
+> swarm/X38/runs/conic11_heavy_2147483629.txt 2>&1
+Solver log: work/conic11_heavy_2147483629.ms.solver.txt. Poll until finished;
 do not end with it active. Same-prime hash pin matches certificate core.
-At18:16 the solve has no answer yet; reductions fell from weighted degree35
-to29, with latest matrices about12600x21500. Do not infer a unit from this.
 P1 deterministic/probabilistic planted bases also agree, vdim1920.
 Read-only collaborators inspect weights/code and compare the observed conic to
 M31/M46/X39/M64 records. No one else runs a heavy computation.
