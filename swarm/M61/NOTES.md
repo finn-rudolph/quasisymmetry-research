@@ -1,9 +1,9 @@
-Last updated 2026-11-21 10:47 by M61 (Claude Opus 5.5)
+Last updated 2026-11-21 11:18 by M61 (Claude Opus 5.5)
 
 # M61 notes
 
-Status: step 3 gate DONE (two generic lines, both primes). Step 4 calibration running: plane chart AN (4,8,2,2,4)
-30 min at 6 GB (10:46-11:16), then DRL plane 30 min (11:16-11:46) (`step3c.sh`).
+Status: step 4 calibration: weighted plane done (no answer in 30 min, see 11:16); DRL plane running 11:16-11:46
+(`step3c.sh`). Then: cluster request IIA10W (README drafted), then step 2 (X37 / pcross on g0 = 6) and step 5.
 The default-order (2,4,1,1,2) l1 run was stopped by hand at 35 s (superseded; to rerun while the cluster runs).
 
 ## Setup
@@ -63,6 +63,13 @@ The default-order (2,4,1,1,2) l1 run was stopped by hand at 35 s (superseded; to
   65521 (largest matrix 67572 x 71566 at weighted degree 31). Input sha256 66ed1eb5... (65521: da614562...).
   `runs/log_lANr_l1234_k48224_p65519.txt`. With chart B (the plane chart B restricted, fact ae723db4) and the same
   split (lcheck): the first target on l1 (off its guard points) mod 65521 and 65519. CLAIM (two primes).
+- 11:16 Calibration, plane chart AN, weights (4,8,2,2,4), 65521, -t 4 -l 44 -m 300, 6 GB cap (input sha256
+  8b94098f...): NO ANSWER at the 1800 s limit (by design), peak RSS 4.5 GB; 611 rounds, weighted degree 28-31 (max 31),
+  pair list 4.2k (160 s) -> 11.8k (1800 s), still growing; largest matrix 106985 x 309254 at degree 31; 7076 new
+  elements, 10204 zero reductions; CPU 2825 s / 1797 s of rounds (1.6 busy threads); RSS ~0.15 GB per minute
+  (0.8 GB at 160 s, 3.2 GB at 770 s, 4.4 GB at 1800 s). Generic line in the same order for comparison: end-game at
+  226 s (385 pairs at degree 26), max pair list 11962, largest matrix 67572 x 71566. `runs/log_cal_iia_65521_AN_k48224.txt`,
+  `runs/rss_cal_iia_65521_AN_k48224.txt`.
 - 10:46 **Gate, line l2 = (31415 + 9265t, 35897 + 9323t), (4,8,2,2,4): `[1]` at 65521 (283.0 s) and 65519
   (281.4 s), 1934 MB**; inputs cf3d95c9... / fccab1e9... All four generic-line runs have the identical F4 profile
   (37219 pairs reduced, max pair list 11962, largest matrix 67572 x 71566 at weighted degree 31, CPU ~410 s on 4
@@ -84,6 +91,17 @@ The default-order (2,4,1,1,2) l1 run was stopped by hand at 35 s (superseded; to
   to test on a generic line.
 - X37 first chart on g0=6, stage 10 (gen_x37): sha256 dcfdc3a9... at 65521 (= X37's g6_chart.ms), 25e418a6... at
   65519; 39 polys, 14 unknowns + tt, degree <= 26, 1.07 MB. Not yet run.
+
+## Structure notes (for result.md "What this says about the structure")
+- Newton profile of every chart-AN row in (parameter degree pd, weighted unknown degree ud): the upper boundary is
+  pd + ud = D for small ud (pure-parameter monomials sit in the DRL top form) and steeper beyond. Unknown weights
+  x lambda (parameter weight 1) with lambda > 1 move the top form to the max-ud vertex (unknowns in every leading
+  form). Measured optimum lambda ~ 2 on generic lines (x1 ~800 s, x2 285 s, x3 318 s, x4 507 s); planted chart B
+  set: heavier = faster too. Reading (heuristic): the order should see the unknowns first but not eliminate them
+  (lambda -> infinity is a block order whose elimination ideal has degree >= 675, the I11 measurement).
+- Every generic line has the identical F4 profile (two lines, two primes): a generic-fibre computation.
+- End-game shape on every line: long zero-reduction phase, then 1-2 S-pairs at the top weighted degree with a reducer
+  matrix of 67k-183k columns produce the element that collapses the basis to 1.
 
 ## Dead ends
 
