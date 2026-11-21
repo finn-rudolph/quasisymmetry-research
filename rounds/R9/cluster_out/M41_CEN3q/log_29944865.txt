@@ -1,0 +1,13 @@
+cluster_out.py copy of job 29944865 (request M41/CEN3q), 11-21 09:56 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+29944865|M41-C3qax-65519|mit_preemptable|COMPLETED|0:0|00:57:08|12:00:00|2026-11-21T08:57:25|2026-11-21T09:54:33|0|node1386|8|32G||~/orcd/scratch/orch/mhd|~
+29944865.batch|batch||COMPLETED|0:0|00:57:08||2026-11-21T08:57:25|2026-11-21T09:54:33||node1386|8||9412408K||
+29944865.extern|extern||COMPLETED|0:0|00:57:10||2026-11-21T08:57:25|2026-11-21T09:54:35||node1386|8||||
+
+== Slurm log cen3ax_65519_nr2.out (753 bytes, found via sacct StdOut); path ~
+host node1386 job 29944865 start 2026-11-21T08:57:27-05:00: python ~ ~ ~ && mkdir -p ~ && python swarm/M41/axis_line_test.py --part iia --p 65519 --L 10 --fixed h0=0 --sym g0 --target nr2 --append ~ --work ~ --timeout 40000 >> ~
+g0 polynomial of degree 2632 from u-degree 1316
+rc=0 end 2026-11-21T09:54:32-05:00
+

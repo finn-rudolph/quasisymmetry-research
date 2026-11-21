@@ -1,0 +1,3 @@
+axis engine: iia, stage 10, {'h0': '0', 'g0': 'sym'}, p=65519: 28 raw -> 28 conditions, targets ('nr2', 'ni2'), absent () (63.0s)
+appended a polynomial of degree 2632 in g0
+{"engine": "qslib.engines.axis", "part": "iia", "p": 65519, "L": 10, "fixed": "h0=0", "sym": "g0", "appended": "~", "target": "nr2", "status": "unit", "seconds": 3360.8, "rss_mb": 9002}
