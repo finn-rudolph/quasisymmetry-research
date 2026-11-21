@@ -1,4 +1,4 @@
-Last updated 2026-11-21 11:30 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-21 13:16 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -29,14 +29,14 @@ full `render`); lessons: `knowledge/INDEX.md`; round 8's record: `rounds/R8/RESU
   identity for the (AX0) pipelines, Opus, short). The user asked whether the X38 plane decides (i): no (one plane,
   stage 11, mod p; no route to all parameters); recommended letting the running steps finish, no all-parameter
   campaign on this route.
-- Cluster: X38/plane_closure (`swarm/X38/cluster/README.md`, five gated steps). Steps 1-3 done: all six reduces
-  GLOBAL_POLYNOMIAL_IDENTITY_PASS (11:26; short row in `rounds/R9/JOBS.md`). NEXT: read the recovered total degrees
-  in `out/X38/log/red_*.out` (gate: resultant bound B <= 2.6e6, eliminated degrees <= 1150), draft the full OUT rows
-  with `cluster_out.py`, then step 4 (`plane_campaign.sh resultant P PAIR`, PAIR 0, 1, both primes: 4 jobs, 1 core,
-  4G, 3 h, `X38_SCHEDULER=1` via shell_job.sbatch X38), then step 5 (merge, 2 jobs). No job running; watcher stopped.
-- The session hit its usage limit at 11:30 while the user's choice of the two free lane slots was pending (I17 and
-  I16 recommended; I14, I18 also offered). M61 (subagent) may have been cut off: check `swarm/M61/NOTES.md` and the
-  bulletin; resume it as a fresh Claude lane from NOTES.md if it did not hand back.
+- Cluster (rows in `rounds/R9/JOBS.md`): X38/plane_closure steps 1-3 passed; step-4 gate passed (B about 2.28e6);
+  steps 4-5 submitted 13:15 (4 resultants, 2 merges chained afterany). M61/IIA10W (weighted plane chart AN, 16 cores,
+  380G, 25 h) running at both primes since 13:16. Watcher: restart with `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_|
+  M41-cen3| M41-CEN3| X38-blk-| X38-red-'`. When the merges end: read CLOSURE PASS / OPEN at both primes, OUT rows,
+  then resume X38 (custom message) for result.md, then referee X38.
+- 13:15: the session resumed after a usage stop (11:30-13:10). M61 was cut off mid-run by the same limit and resumed
+  by SendMessage at 13:15. The user's choice of the two free lane slots is pending (I17 and I16 recommended; I14,
+  I18 offered).
 - Cancelling or otherwise destroying cluster jobs: only on the user's explicit go. `mit_normal` showed week-long
   start estimates on 20 Nov; `mit_preemptable` starts fast but restarts long jobs from scratch.
 
