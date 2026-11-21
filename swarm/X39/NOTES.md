@@ -1,8 +1,8 @@
-Last updated 2026-11-21 14:32 by X39 (Codex)
+Last updated 2026-11-21 14:34 by X39 (Codex)
 
 # X39 working notes
 
-Status: FINISHED. `result.md` and `structure.md` contain the synthesis and proofs. No computation or cluster request remains pending; final artifact audit and sync complete the handoff.
+Status: RESUMED by explicit user/orchestrator instruction. The first result.md stays as the baseline; moving connection and all-stage justification are now active. No computation running yet.
 
 ## Starting position and plan
 
@@ -33,3 +33,10 @@ Status: FINISHED. `result.md` and `structure.md` contain the synthesis and proof
 12. Independent analytic audit re-derived the directional identities, finite-ring argument, and zero-strain layer proof. Corrected the remaining scopes: generic higher-stage full-fibre exhaustion is separate from CF, and the finite AX reformulation quantifies within the chosen real or complex field.
 
 Handoff: `result.md` lists results, evidence, reproducible commands, dead ends, new ideas and open questions. `audit_artifacts.py` checks all recorded completion markers and creates `runs/manifest.txt`. The remaining mathematical work is the symbolic-m proof of CF, full-fibre induction, and moving/nonlinear closure at a=0. These were not claimed solved. No cluster requests.
+
+## Continuation: priorities and working hypotheses
+
+- User explicitly asks continuation from result.md, overriding the default stopped-lane rule. Priority: construct moving transport off a=0 and determine whether affine obstruction classes close; then all-stage CF/fibre induction, and meanings of 5h+4s and h=s.
+- Root will work on explicit total derivative/quotient transport. Parallel analytic tasks: all-stage harmonic/Weyl derivation; records audit of the two planes; independent moving-connection derivation. One heavy process at a time remains binding.
+- First hypothesis for: a quotient connection can be written on constant-rank charts via the moving projector and should expose what the frozen derivative calculation omits. Against: translation need not preserve the chosen image subbundle, and at a=0 the line symbol rank changes; an intrinsic quotient flow may need precisely the higher jets whose solvability is AX.
+- A fruitful result could be either an explicit corrected finite differential system or an exact obstruction to descending the ambient contact motion to the crossing quotient. Generic abstract connection existence alone is not enough.
