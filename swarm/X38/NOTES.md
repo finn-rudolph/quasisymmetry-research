@@ -1,21 +1,36 @@
-Last updated 2026-11-21 10:00 by X38 (Codex)
+Last updated 2026-11-21 10:11 by X38 (Codex)
 
 # X38 working notes — resumed toward D1
 
 ## RESUME HERE
 
-Status: user and orchestrator explicitly resumed this lane beyond D3. Cost
-closure on fully recovered M57 analogue curves, then register a gated full plane
-campaign if feasible. No computation is running yet. No request registered.
-The previous result.md stays until the final update. Read it for prior evidence.
+Status: closure is costed and feasible as a gated campaign. No computation is
+running. Finish final code controls/audit, sync cluster/README.md, register
+`swarm/sw ask X38 plane_closure`, rewrite result.md, sync and stop as requested.
+The old result.md still awaits that final update. No X38 plane decision yet.
+
+Latest results (all CLAIM/unrefereed; details in cluster/README.md): complete
+M57 analogue passes at BOTH certificate primes, including split-resultant/merge
+commands. Target-size geometric evaluation predicts2.24h/resultant, about9h for
+four. Dense fibre gcds at extension degrees8,32,128,256 pass; degree256 takes6.78s
+and174MiB (runs/fibre_bench.txt), with actual common-factor OPEN control preserved.
+Retained line v104 takes34.68 CPU-s: use about82h recovery, not the old52h.
+Reserve120 core-hours total. Global validation is now a deterministic identity
+test, with complete proof in closure_theory.md and planted/fault controls.
+
+Implemented: campaign.py prepare/block/reduce, closure.py geometric blocks,
+checkpointed split resultants, same-core/plane manifest gates, exact extension
+fibres and coprime mixtures. cluster/plane_campaign.sh gives all phases. Remaining
+last control: exercise mixtures and reject mismatched global manifests. Final
+record audit and request registration remain. No hidden long run is active.
 
 Immediate plan: finish larger-block/full-size interpolation benchmarks, implement
 the deterministic streamed certificate gate and register the full campaign.
-One actual-dimension closure/streaming budget run is active
-(runs/closure_actual_budget.txt; poll it). Full-size interpolation completed:
+The actual-dimension closure/streaming budget run completed
+(runs/closure_actual_budget.txt). Full-size interpolation completed:
 2.5M nodes in76.57s/2,086,732KiB; chunk2048 full total-degree1600 pair predicts
 4.65 CPU-hours (runs/closure_scaling_large.txt). The more relevant 1100x1400
-rectangle and chunk8192 are being measured now.
+rectangle and chunk8192 are measured in the latest log.
 Bounded-memory geometric-convolution evaluation is validated against independent
 dense evaluation at degrees64,128,256,512,1024,1600. At1600/chunk256 it predicts
 9.22 CPU-hours per full resultant, including evaluation+scalar resultants but not
@@ -90,11 +105,10 @@ are similar. Reserve 70–80 CPU-hours for recovery with calibration/repeats;
 closure is NOT included and remains uncalibrated. The original M57 resultant
 backend would allocate several arrays of tens of GB at this degree.
 
-cluster/README.md is a costed, unsubmitted draft with exact first-order commands,
-resource estimates, prerequisites for other orders, and honest outcome gates.
-A single curve would fit the brief's per-order local threshold; the D3 stop
-option is used because the full recovery plus closure is still a substantial,
-partly uncalibrated campaign. This does not declare I4 dead.
+The prior D3 curve-only draft is superseded by the full gated plane_closure
+request in cluster/README.md. Closure is now calibrated; no plane is decided
+until all global identities and both-prime closure gates pass. This does not
+declare I4 dead.
 
 ## Shared factors and exact reasoning
 

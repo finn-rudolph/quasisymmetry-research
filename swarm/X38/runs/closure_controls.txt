@@ -1,0 +1,17 @@
+[0.065s] STRIP [('x', 4), ('y', 9)] shape (162, 123) total 161
+[0.169s] STRIP [('x', 4), ('y', 10)] shape (224, 168) total 223
+PYTHON INTEGER-LIST RESULTANTS PASS P 2147483647 points 2 17 values [1039294688, 787345260]
+Singular resultant backend rejects characteristic >=2^29; independent integer-list engine used
+[0.243s] STRIP [('x', 4), ('y', 9)] shape (162, 123) total 161
+[0.344s] STRIP [('x', 4), ('y', 10)] shape (224, 168) total 223
+PYTHON INTEGER-LIST RESULTANTS PASS P 2147483629 points 2 17 values [1601610758, 1729778723]
+Singular resultant backend rejects characteristic >=2^29; independent integer-list engine used
+[0.417s] STRIP [('x', 4), ('y', 9)] shape (162, 123) total 161
+[0.513s] STRIP [('x', 4), ('y', 10)] shape (224, 168) total 223
+PYTHON INTEGER-LIST RESULTANTS PASS P 65521 points 2 17 values [13171, 56299]
+SINGULAR INDEPENDENT RESULTANTS PASS P 65521 points 2 17 values [13171, 56299] seconds 0.20041108131408691
+[0.746s] RESULTANT degrees 2 1 bound 1 actual 1 eval_s 0.0 resultant_s 0.007 interpolate_s 0.0 peak_KiB 58392
+[0.751s] RESULTANT degrees 2 1 bound 1 actual 1 eval_s 0.0 resultant_s 0.0 interpolate_s 0.0 peak_KiB 58392
+CONTROL PASS leading-degree drop skipped; checkpoint restart exactly agrees
+CONTROL PASS constant-in-eliminated-variable pair rejected
+ALL CLOSURE CONTROLS PASS

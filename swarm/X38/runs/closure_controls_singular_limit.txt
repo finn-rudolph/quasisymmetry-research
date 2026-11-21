@@ -1,0 +1,7 @@
+[0.063s] STRIP [('x', 4), ('y', 9)] shape (162, 123) total 161
+[0.167s] STRIP [('x', 4), ('y', 10)] shape (224, 168) total 223
+Traceback (most recent call last):
+  File "/home/d92/Code/mhd/swarm/X38/closure_controls.py", line 26, in <module>
+    lines=of.read_text().splitlines();assert rc==0 and 'DONE' in lines and not any(x.lstrip().startswith('?') for x in lines)
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

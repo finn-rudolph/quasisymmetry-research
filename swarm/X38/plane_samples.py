@@ -1,4 +1,4 @@
-# Last updated 2026-11-21 09:58 by X38 (Codex)
+# Last updated 2026-11-21 10:04 by X38 (Codex)
 """Restartable denominator-curve sampler for the plane h0=3 (X38, mod p).
 
 Run via swarm/sw run X38. Sample writes D plus a completion manifest only after
@@ -44,6 +44,7 @@ def owned(path):
 
 def sample(a):
     start=time.time()
+    ru=resource.getrusage(resource.RUSAGE_SELF);cpu_start=ru.ru_utime+ru.ru_stime
     out=owned(a.outdir);out.mkdir(parents=True,exist_ok=True)
     assert all(c.isalnum() or c in '_-.' for c in a.tag)
     st=json.load(open(a.structure))
@@ -90,6 +91,8 @@ def sample(a):
         meta.update(numerator_file=nf.name,numerator_sha256=probe.cl.sha256_file(nf),
                     numerator_width=width,numerator_count=len(ns),numerator_center=t0)
     meta['seconds']['total']=time.time()-start
+    ru=resource.getrusage(resource.RUSAGE_SELF)
+    meta['seconds']['cpu']=ru.ru_utime+ru.ru_stime-cpu_start
     meta['maxrss_kb']=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
     mt=mf.with_suffix('.tmp')
     mt.write_text('Last updated %s by X38 (Codex)\n'%probe.stamp()+json.dumps(meta,sort_keys=True)+'\n')

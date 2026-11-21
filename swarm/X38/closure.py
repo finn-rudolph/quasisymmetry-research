@@ -1,4 +1,4 @@
-# Last updated 2026-11-21 09:59 by X38 (Codex)
+# Last updated 2026-11-21 10:10 by X38 (Codex)
 """Bounded-memory exact modular resultant closure; run through swarm/sw run X38.
 
 Arrays C[i,j] are coefficients of eliminated x^i and retained y^j.
@@ -13,7 +13,7 @@ from pathlib import Path
 import resource
 import time
 import numpy as np
-from flint import nmod_poly, nmod_mpoly_ctx, fmpz, fq_default_ctx, fq_default_poly_ctx
+from flint import nmod_poly, nmod_mpoly_ctx, fmpz, fq_default_ctx, fq_default_poly_ctx, fmpz_mod_poly_ctx
 
 P0=2147483647
 T0=time.time()
@@ -162,11 +162,16 @@ def close(args):
     P=args.prime
     assert 2<P<2**31 and fmpz(P).is_prime()
     assert len(args.files)>=2
+    manifests=[]
     for path in args.files:
         sha=hashlib.sha256(Path(path).read_bytes()).hexdigest();log('INPUT',path,'sha256',sha)
         if args.require_global:
             meta=json.loads((Path(path).parent/'global_identity.txt').read_text().split('\n',1)[1])
             assert meta['status']=='GLOBAL_POLYNOMIAL_IDENTITY_PASS' and meta['P']==P and meta['D_sha']==sha
+            manifests.append(meta)
+    if args.require_global:
+        assert len({(m['core_sha'],m['plane']) for m in manifests})==1,'certificates come from different ideals or planes'
+        assert manifests[0]['plane']=='h=3'
     cs=[strip(load(f,P,args.transpose),P,args.vertical) for f in args.files]
     assert all(c.shape[0]>1 for c in cs)
     t=time.time();G=mpoly(cs[0],P)
@@ -177,6 +182,20 @@ def close(args):
     rs=[]
     for i,c in enumerate(cs[1:]):
         if args.pair is not None and args.pair!=i:continue
+        pairg=mpoly(cs[0],P).gcd(mpoly(c,P))
+        if pairg.total_degree()>0:
+            assert len(cs)==3, 'shared pair curve: supply a third certificate'
+            original=c;other=cs[2-i]
+            for lam in range(1+i,9+i):
+                shape=(max(original.shape[0],other.shape[0]),max(original.shape[1],other.shape[1]))
+                c=np.zeros(shape,dtype=np.int64)
+                c[:original.shape[0],:original.shape[1]]=original
+                c[:other.shape[0],:other.shape[1]]=(c[:other.shape[0],:other.shape[1]]+lam*other)%P
+                c=trim(c)
+                if mpoly(cs[0],P).gcd(mpoly(c,P)).total_degree()==0:break
+            else:
+                log('OPEN no coprime anchored pair among eight verified mixtures');raise SystemExit(2)
+            log('PAIR MIXTURE',i,'original plus',lam,'times other; coprime gcd checked')
         rf=Path(args.save+'_R%d.npz'%i) if args.save else None
         if args.merge:
             assert rf is not None
@@ -222,7 +241,8 @@ def fibres(cs,R,P,limit):
             root=-int(q[0])*pow(int(q[1]),-1,P)%P
             ps=[nmod_poly([int(nmod_poly(row.tolist(),P)(root)) for row in c],P) for c in cs]
         else:
-            field=fq_default_ctx(modulus=q,fq_type='FQ_NMOD')
+            modulus=fmpz_mod_poly_ctx(P)([int(v) for v in q.coeffs()])
+            field=fq_default_ctx(modulus=modulus,fq_type='FQ_NMOD')
             ring=fq_default_poly_ctx(field)
             ps=[ring([field([int(v) for v in (nmod_poly(row.tolist(),P)%q).coeffs()]) for row in c]) for c in cs]
         H=ps[0]

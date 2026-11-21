@@ -1,139 +1,180 @@
-Last updated 2026-11-21 09:36 by X38 (Codex)
+Last updated 2026-11-21 10:11 by X38 (Codex)
 
-# plane_certificates — costed draft, NOT registered or submitted
+# X38 cluster requests
 
-Priority: medium, after the round's structural explanation lanes. This is the D3 handoff,
-not a claim that a plane has been decided. No X38 cluster job is pending.
+## plane_closure
 
-## Target and measured improvement
+Priority: medium. Ready for registration; the orchestrator decides submission.
+Reserve **120 single-core hours**, up to32 concurrent sampler tasks, and60GB scratch.
+This supersedes the unregistered curve-only draft. **The X38 plane is not decided.**
 
-Plane h0=3, g0 s0 != 0, nominal stage 11; primes 2147483647 and 2147483629.
-The stage-11 conclusion serves the analytic-field implication of Theorem 1, but does not
-prove the finite stage-10 assertion. Use M60's symbolic core, specialized after elimination.
+Target: nominal stage11 on **h0=3, g0*s0!=0**, primes **2147483647 and2147483629**.
+Three fixed sections: degasc,degasc_rev,degasc_r7 of the wp(2,1,3,2,5,1) support.
+Success serves the analytic-field implication of Theorem1 on this plane; it does
+not prove finite stage10, h0=0, all parameters, or characteristic zero. Modular
+outcomes remain CLAIMs until the required referee/independent check.
 
-Weighted point lift wp(2,1,3,2,5,1) in (s1v,nr2,nr3,ni2,ni3,tt): 1206 cofactor
-columns, pivot rank 1000. Pruning the degasc section leaves 844 columns. The generic
-line certificate degrees are 1583/1591 for degasc/degasc_rev at both primes;
-degasc_r7 gives 1589 at the first prime. The first two full identities pass at both primes.
-The coordinate degrees of the SAME degasc pivots are (deg_g,deg_s)=(1398,1093).
+### Measured closure and full budget
 
-Full sample calibration: `runs/sample_v101.txt`, including core conversion, series,
-two independent projections, every numerator tail, exact full-line coefficient identity,
-and atomic output: 21.76 s wall, 21.98 s CPU, 1,307,296 KiB peak RSS. The series alone
-is 11.90 s. Every sample is a polynomial identity on an entire vertical line, not a
-point-value-only fit. The sampler is restart-safe and rejects inconsistent manifests.
+The cheapest method measured here is actual bivariate gcd, then two resultants
+eliminating s, geometric-grid convolution evaluation in bounded chunks, exact
+interpolation, univariate gcd, and exact extension-field fibre checks. No shear
+or giant dense evaluation array is needed. This is not a claim to beat every
+possible F4 or direct multivariate-resultant implementation.
 
-## Resource estimate and limits
+| Measurement | Result | Evidence in X38 |
+|---|---|---|
+| Complete real M57 curves, stripped degrees161/223/217 | Resultant degrees31535/30725, gcd g^2389, both requested primes | runs/closure_M57_p1_pair0.txt, closure_M57_p1_pair1.txt, closure_M57_p1_merge.txt, closure_M57_p2.txt |
+| Dense target rectangle, total1591, s-degree1100, g-degree1400, block8192 | Evaluation pair14.803s + scalar resultants14.019s; full pair estimate2.238h | runs/closure_actual_budget.txt |
+| Same rectangle bivariate gcd,1,128,906 terms/curve | 6.44s including construction; benchmark peak357MiB | same |
+| Interpolation at2,500,000 nodes | 76.57s, peak1.99GiB | runs/closure_scaling_large.txt |
+| Streamed844x1100 numerator vectors,34 validation lines | 6.04min/1400 training lines,241MiB buffer | runs/closure_actual_budget.txt |
+| 1433x1433 Vandermonde,1100 RHS columns | Setup3.51s, solve2.25s | same |
+| Retained actual certificate line, N2300 | 34.68 CPU-s,34.82 wall-s,1.25GiB peak; all902 rows pass | runs/sample_v104_retained.txt |
+| Full first-section preparation | Bidegree1398/1093,844 columns, original entry g-degree bound20 | runs/campaign_prepare_p1_degasc.txt |
+| Dense fibre gcds, s-degree1100/g-degree1400, extension degrees8/32/128/256 | Degree256:6.78s and174MiB; actual common-root control stays OPEN | runs/fibre_bench.txt |
 
-- First order/prime: 1409 vertical lines give ten spare lines above degree 1398.
-  At 21.98 CPU-seconds each, approximately 8.60 core-hours. Two horizontal checks add
-  less than two minutes. Use N=2300 on vertical lines, N=3000 on horizontal lines.
-- Three orders and two primes: approximately **52 core-hours** if the other two orders
-  have similar coordinate degrees and timing. This is an estimate, not a measured total.
-  Reserve **70–80 core-hours for curve recovery**, including repeats and calibration.
-  Re-measure coordinate degrees before allocating each other order; stop/re-estimate
-  if deg_g exceeds 1600, deg_s exceeds 1300, or per-line time exceeds 40 seconds.
-- Each array task: **1 core, 2 GB, 10 minutes**, eight vertical lines sequentially.
-  First order: 177 tasks; do not queue all six order/prime groups at once (256 queued
-  jobs is the project limit). Tasks write independently and skip verified completed data.
-  These are consumed-CPU estimates. The commands below use the lane runner for local
-  replay; on the cluster the orchestrator must use its cluster Python launcher with
-  scheduler-assigned affinity and one thread, not the lane runner's fixed cores 8–11.
-  If four cores are reserved per mostly single-core task, allocated core-hours are
-  four times the CPU estimate. No cluster-affinity changes are made by this lane.
-- Assembly: initially 1 core, 4 GB, 30 minutes/order/prime. This bound is an estimate;
-  only the interpolation algorithm's planted control has run, not a 1409-line assembly.
-- **Closure is NOT included in this cost.** A generic-coordinate resultant can have
-  degree about 1583*1591=2,518,553 before known factors are stripped. M57's unmodified
-  `res_modp.py` materializes evaluation arrays: one 2.5-million by 1600 int64 array is
-  about 32 GB, with several copies. It is unsuitable for a local 3 GB replay. Chunked
-  evaluation or a new elimination method needs its own calibration after curves exist.
-  Do not represent 52 core-hours as the cost of a completed plane proof.
+For eliminated degrees m,n and total degrees dA,dB the rigorous bound is
 
-One order/prime is below the brief's roughly 20-core-hour local threshold; the entire
-campaign is about 52 core-hours before closure. Using the D3 stop option, this lane
-hands back the calibration instead of starting one part of a closure campaign whose
-total cost and final algorithm are still unresolved. This does not declare I4 dead.
+    B = min(n*dA + m*dB - m*n, n*deg_g(A) + m*deg_g(B)).
 
-## Rebuild and calibrate
+Measured law: **(B+1)/8192 times measured block cost, plus interpolation**.
+Representative B=2,290,200: four resultants total about**9 core-hours**, reserve12.
+The expensive kernel was measured at target dimensions; only the number of blocks
+is extrapolated. Complete real M57 closure validates the assembled method; full-size
+interpolation memory was measured directly. Actual X38 plane curves do not yet exist.
 
-From the repository root, with all outputs inside X38:
+The old52–80-hour recovery estimate used a22-second sample without retained archives.
+The current34.68 CPU-s/sample implies approximately**82 core-hours** for6x1419 lines.
+Preparation conservatively estimates from its37.44-second calibration. Reserve100
+hours for recovery/preparation/validation,12 for resultants,8 for remaining checks
+and retries. Timings depend on the machine. Four allocated cores per single-thread
+job would quadruple allocated core-hours; request **one core per process**.
 
-```bash
-bash swarm/X38/reproduce.sh
-```
+### Deterministic identity gate
 
-This reconstructs the raw/core files, the two-prime certificates, coordinate-line
-degrees, special-line unit checks, and the first pruned sampler input. All Python runs
-through `swarm/sw run X38`. Large regenerable files remain in `swarm/X38/work/`.
+`campaign.py` retains full verified numerator vectors. For the measured section,
+1399 training lines define g-polynomial interpolants;20 validation lines suffice
+because every original coefficient-matrix entry has g-degree<=20. The reducer
+checks EVERY numerator coefficient, uses the same denominator normalization,
+aligns Taylor centers, checks the denominator fit and a second horizontal line.
+Residual degree<=1418, with1419 distinct full-line identities, gives a genuine
+bivariate polynomial identity. Proof: `../closure_theory.md`.
 
-First order/prime horizontal anchors:
+Archives are about3.7MB/line before compression, approximately5.3GB/section or32GB
+for six. Reserve60GB including scratch and checkpoints. Reduction streams them;
+it never materializes all bivariate cofactors. Large artifacts remain in ignored
+`swarm/X38/work/`. The additional validation count is recomputed for every section.
 
-```bash
-SW_TIMEOUT=600 swarm/sw run X38 swarm/X38/plane_samples.py sample \
-  swarm/X38/work/core11.pkl swarm/X38/work/l11_best_pruned.st \
-  swarm/X38/work/campaign/2147483647/degasc h2 --axis g --fixed 2 --N 3000
-SW_TIMEOUT=600 swarm/sw run X38 swarm/X38/plane_samples.py sample \
-  swarm/X38/work/core11.pkl swarm/X38/work/l11_best_pruned.st \
-  swarm/X38/work/campaign/2147483647/degasc h3 --axis g --fixed 3 --N 3000
-```
+### Commands and resources
 
-For task index `x38_task` in 0..176, run the following sequential eight-line block
-(the final task stops after line index 1408). The orchestrator sets the task index;
-these are commands for its array wrapper, not an instruction for a lane to access a cluster.
+Run from the repository root. Driver: `swarm/X38/cluster/plane_campaign.sh`.
+Locally it invokes only `swarm/sw run X38`. **Only the orchestrator on the cluster**
+sets `X38_SCHEDULER=1` inside a Slurm job. That mode requires SLURM_JOB_ID, uses the
+scheduler's Python/affinity, and fixes thread counts to1; it does not pin cluster
+jobs to workstation cores8–11. Return small sanitized logs through the usual
+cluster-output workflow. No lane submits jobs or accesses the cluster.
 
-```bash
-for x38_offset in 0 1 2 3 4 5 6 7; do
-  x38_j=$((8 * x38_task + x38_offset))
-  [ "$x38_j" -le 1408 ] || break
-  x38_a=$((101 + x38_j))
-  SW_TIMEOUT=600 swarm/sw run X38 swarm/X38/plane_samples.py sample \
-    swarm/X38/work/core11.pkl swarm/X38/work/l11_best_pruned.st \
-    swarm/X38/work/campaign/2147483647/degasc "v${x38_a}" \
-    --axis s --fixed "$x38_a" --N 2300 || exit 1
-done
-```
+1. **Bootstrap/calibrate: both primes together**, two jobs, **1core,4GB,30min** each.
+   Raw data/core/support and each order's pruned structure/plan are regenerated in
+   separate prime directories. Never reinterpret one prime's residues at the other.
 
-Assembly (the second horizontal line is an independent restriction check):
+   ```bash
+   bash swarm/X38/cluster/plane_campaign.sh bootstrap 2147483647
+   bash swarm/X38/cluster/plane_campaign.sh bootstrap 2147483629
+   ```
 
-```bash
-SW_TIMEOUT=1800 swarm/sw run X38 swarm/X38/plane_samples.py assemble \
-  swarm/X38/work/campaign/2147483647/degasc/h2.D.txt \
-  swarm/X38/work/campaign/2147483647/degasc \
-  swarm/X38/work/campaign/D_degasc_2147483647.npz \
-  --anchor 2 --check-horizontal \
-  swarm/X38/work/campaign/2147483647/degasc/h3.D.txt 3
-```
+   Inspect six `work/plane_campaign/P/ORDER/plan.txt` files. Gates: g-degree<=1600,
+   s-degree<=1300, sample<=50s, sum of calibrated sampling estimates<=100core-hours.
+   Re-cost before widening gates. N is chosen from BOTH numerator/denominator
+   degrees, at least2300; the initial calibration stays atN2700. Every later line
+   still checks reconstruction certainty, all tails, and the entire identity.
 
-For each other order, first run `probe.py struct` with that order on the matching
-prime's support; use `probe.py prune --other` on a fresh off-diagonal line; rebuild
-the pruned struct. Reuse its exact pivot indices on every sampled line (the sampler
-does this). Use `core11_p2.pkl`/`l11_p2.json`/`l11_p2.supp` for the second prime.
-Do not interpret one prime's modular representatives at the other prime. The
-`degasc_r7` third order must still be calibrated at the second prime before its array.
+2. **Recovery:** each order/prime gets **1core,3GB,10min** array tasks, eight lines
+   sequentially per task. INDEX=0..ceil((train+extra)/8)-1 from its plan:178 tasks
+   (indices0..177) for the measured section. Submit both primes in each wave.
 
-## Gates, interpretation, and work after recovery
+   ```bash
+   bash swarm/X38/cluster/plane_campaign.sh block 2147483647 degasc INDEX
+   bash swarm/X38/cluster/plane_campaign.sh block 2147483629 degasc INDEX
+   ```
 
-1. A failed Pade bound, nonzero numerator tail, or nonzero full coefficient residual
-   invalidates that sample. Never turn a timeout or missing file into a curve datum.
-2. If a normalization value vanishes, replace that vertical line by a fresh g value.
-   If spare coefficients or the second horizontal check fail, stop and diagnose
-   specialization cancellation or underestimated degrees; do not continue to closure.
-3. Successful assembly is a **CLAIM from interpolation**, not a full bivariate
-   certificate. Exact identities on finitely many lines alone do not prove the global
-   identity without a valid degree bound. Reconstruct/check the cofactor identities
-   (preferably in streamed batches) or supply deterministic rational-degree bounds
-   before promoting evidence. This is an explicit remaining engineering/proof task.
-4. Compute actual bivariate common factors. A small gcd on the tested diagonal line
-   does not exclude other curves (theorem.md section 5). Known vertical lines g=6,-12
-   are `[1]` with CORE10 at the same two primes (`runs/wline_P_G.txt`); g=0,s=0 are
-   outside the plane's domain. All other shared curves/points require closure.
-5. Strip only verified factors, use a generic linear coordinate change when needed
-   to obtain constant leading coefficients, then calibrate streamed resultants and
-   their gcd. Residual points, including extension-field points, need exact slice tests.
+   Replace INDEX with array index; repeat for degasc_rev and degasc_r7. Queue at
+   most64 indices/prime/wave (128 tasks), concurrency<=16/prime, respecting other
+   lanes and the256-total-job limit. Missing indices block reduction. Completed
+   samples are skipped only after D/N hashes and immutable core/basis checks.
+   Singular normalization/rank samples stop the gate; rebuild the plan with fresh
+   nodes rather than silently dropping a line or changing its pivot basis.
 
-Possible outcomes: three validated certificates with no common zero off the closed
-lines decide this one plane mod p; a shared new curve or residual points produce a
-smaller explicit subproblem; failed interpolation/rank checks mean this fixed support
-or degree model is insufficient. Neither successful recovery nor a timeout decides
-all parameters, h0=0, or anything over Q.
+3. **Global validation/assembly:** after all section samples, **1core,4GB,1h**
+   per section, primes together. Repeat for all three orders.
+
+   ```bash
+   bash swarm/X38/cluster/plane_campaign.sh reduce 2147483647 degasc
+   bash swarm/X38/cluster/plane_campaign.sh reduce 2147483629 degasc
+   ```
+
+   Required: D.npz and global_identity.txt with GLOBAL_POLYNOMIAL_IDENTITY_PASS,
+   matching D/core/basis hashes, residual bound and sufficient distinct lines.
+   Missing data or a failed comparison means NO ANSWER.
+
+4. **Resultants:** four jobs, PAIR=0,1 at each prime, **1core,4GB,3h** each.
+   Both primes together. All three global manifests must identify the SAME core
+   and h=3 plane. Inputs, leading-degree tests and interpolation bounds are checked.
+
+   ```bash
+   bash swarm/X38/cluster/plane_campaign.sh resultant 2147483647 0
+   bash swarm/X38/cluster/plane_campaign.sh resultant 2147483629 0
+   bash swarm/X38/cluster/plane_campaign.sh resultant 2147483647 1
+   bash swarm/X38/cluster/plane_campaign.sh resultant 2147483629 1
+   ```
+
+   Only s=0,g=0 and g=6,-12 are stripped: excluded or ENTIRE fibres already closed
+   at both requested primes (`../runs/wline_P_G.txt`). A common bivariate curve
+   stops OPEN before resultants. Shared pair factors with triple gcd1 trigger up
+   to8 linear mixtures, each checked coprime. This avoids computing zero resultants.
+   Leading-degree-drop nodes are skipped. The exact bound+1 nodes establish the
+   interpolation;20 extra checks alone would not suffice.
+
+   Blocks checkpoint atomically with input hashes. A preemption/3h timeout is
+   NO ANSWER; rerunning reuses valid blocks. Pair completion is not plane closure.
+   Outputs: closure_R0.npz, closure_R1.npz, `.pair0/` and `.pair1/` caches.
+
+5. **Merge/fibres:** two jobs together, **1core,4GB,1h** each.
+
+   ```bash
+   bash swarm/X38/cluster/plane_campaign.sh merge 2147483647
+   bash swarm/X38/cluster/plane_campaign.sh merge 2147483629
+   ```
+
+   A resultant gcd supported on g=0,6,-12 closes immediately. Otherwise, for
+   residual degree<=2000, factor it and compute all three curve gcds over EVERY
+   extension field, removing only powers of s. Genuine nonzero fibre roots remain
+   OPEN. Degree>2000 is a resource gate, not impossibility. Return explicit residual
+   factors/extension degrees on OPEN or timeout; do not test rational points only.
+   The dense benchmark is near linear through extension degree256 (6.78s there),
+   making the2000-total-degree gate plausible within1h. This is a measured estimate,
+   not a worst-case factorization guarantee; the timeout remains a NO ANSWER gate.
+
+### Outcomes and audit
+
+- Six global identities plus CLOSURE PASS at BOTH primes, together with the
+  already-closed special lines, give a two-prime nominal-stage11 plane CLAIM.
+  A referee must audit source reduction, interpolation proof, hashes and closure.
+- A shared curve or genuine common D-fibre is an exception of this certificate
+  cover, not an exhibited jet solution. Another support/certificate or original-jet
+  fibre F4 is needed. This unmeasured follow-up is NOT hidden in120 hours and cannot
+  be reported as D1 completion.
+- Failed reconstruction, validation, factorization or resource gates mean NO ANSWER
+  for that branch. Preserve evidence and re-cost; never infer emptiness.
+
+Controls: `../runs/campaign_controls.txt` verifies a planted global identity,
+vertical factors, shifted centers, a rejected numerator fault, projection collisions,
+true common points and extension points. `../runs/closure_controls.txt` compares
+scalar resultants with independent Python-integer Euclidean arithmetic at both31-bit
+primes and Singular at65521, and tests degree-drop and checkpoint handling. Singular's
+resultant backend rejects31-bit primes; this limitation is recorded explicitly.
+Replay the complete analogue with `bash swarm/X38/replay_closure.sh`.
+
+Answers gate both primes together. The orchestrator may pause X38 after registration
+while jobs are pending. X38 has submitted no cluster jobs.

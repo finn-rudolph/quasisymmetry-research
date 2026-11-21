@@ -1,0 +1,25 @@
+STREAM 0 / 14 seconds 0.040452003479003906
+ASSEMBLED INTERPOLATION CLAIM P 65521 bidegree 3 3 total_degree 5 terms 7 spare 10 independent_horizontal True sha256 b851f52383597b68eeff952cd14963684f840c0d29e8adf45aa3059a20d37a60
+GLOBAL POLYNOMIAL IDENTITY PASS {"status": "GLOBAL_POLYNOMIAL_IDENTITY_PASS", "P": 65521, "plane": "h=3", "core_sha": "f11abf0055180db9e2684881ca502f3bdcb77b9a0a853de41a3209550f5ff5a8", "basis_sha": "34a09cf7025f818b26e3c0903d330f9b0d422abe96035734c298d875d60bf5bb", "D_sha": "b851f52383597b68eeff952cd14963684f840c0d29e8adf45aa3059a20d37a60", "degree_bound_residual": 4, "distinct_full_line_checks": 14, "train": 4, "extra": 10, "numerators": 1, "width": 3, "common_center": 3, "seconds": 0.04997444152832031}
+CONTROL PASS: full streamed identity, vertical factors, shifted center, 14 full lines
+STREAM 0 / 14 seconds 0.001439809799194336
+CONTROL PASS: +1 numerator fault rejected even with updated archive hash
+[0.082s] FIBRE extension_degree 1 multiplicity 1 gcd_degree 0 x_valuation 0 PASS
+CONTROL PASS: pairwise projection collision has no triple fibre point
+[0.082s] FIBRE extension_degree 1 multiplicity 1 gcd_degree 1 x_valuation 0 OPEN
+CONTROL PASS: actual common nonzero fibre point remains OPEN
+[0.082s] FIBRE extension_degree 1 multiplicity 1 gcd_degree 1 x_valuation 1 PASS
+CONTROL PASS: fibre whose only common root is excluded s=0 closes
+Traceback (most recent call last):
+  File "/home/d92/Code/mhd/swarm/X38/validate_campaign.py", line 174, in <module>
+    main()
+  File "/home/d92/Code/mhd/swarm/X38/validate_campaign.py", line 169, in main
+    fibre_controls()
+  File "/home/d92/Code/mhd/swarm/X38/validate_campaign.py", line 158, in fibre_controls
+    assert not closure.fibres([A, B, C], extension_q, P, 10)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/d92/Code/mhd/swarm/X38/closure.py", line 225, in fibres
+    field=fq_default_ctx(modulus=q,fq_type='FQ_NMOD')
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "flint/types/fq_default.pyx", line 92, in flint.types.fq_default.fq_default_ctx.__init__
+ValueError: cannot create from modulus if no characteristic is known

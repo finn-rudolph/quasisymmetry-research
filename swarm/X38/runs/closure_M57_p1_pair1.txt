@@ -1,0 +1,11 @@
+[0.005s] INPUT swarm/M57/runs/D_degasc.json.xz sha256 cf43357b5e2cfca5fa0118fb30db19ce5743b12c5efec2a0dc020d05555c5766
+[0.006s] INPUT swarm/M57/runs/D_nat.json.xz sha256 25299714e93de3dfaa5a494d03484c8fa22a89e5f2da6217bc35127514c96610
+[0.007s] INPUT swarm/M57/runs/D_degasc_rev.json.xz sha256 07414af3df6db41292c3846ce60098f98ea04883d4f18e8bc48e6ef1ee55118b
+[0.039s] STRIP [('x', 4), ('y', 9)] shape (162, 123) total 161
+[0.118s] STRIP [('x', 4), ('y', 10)] shape (224, 168) total 223
+[0.190s] STRIP [('x', 4), ('y', 8)] shape (218, 164) total 217
+[0.236s] BIVARIATE_GCD degree 0 terms 1 seconds 0.04605460166931152
+[5.204s] samples 16384 / 34958 eval_s 3.31 resultant_s 1.63
+[10.061s] samples 32768 / 34958 eval_s 6.57 resultant_s 3.22
+[11.169s] RESULTANT degrees 161 217 bound 34937 actual 30725 eval_s 7.052 resultant_s 3.448 interpolate_s 0.393 peak_KiB 76308
+[11.191s] RESULTANT JOB COMPLETE pair 1 NOT a plane decision

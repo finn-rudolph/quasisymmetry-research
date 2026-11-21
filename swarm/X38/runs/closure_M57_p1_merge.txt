@@ -1,0 +1,9 @@
+[0.004s] INPUT swarm/M57/runs/D_degasc.json.xz sha256 cf43357b5e2cfca5fa0118fb30db19ce5743b12c5efec2a0dc020d05555c5766
+[0.005s] INPUT swarm/M57/runs/D_nat.json.xz sha256 25299714e93de3dfaa5a494d03484c8fa22a89e5f2da6217bc35127514c96610
+[0.006s] INPUT swarm/M57/runs/D_degasc_rev.json.xz sha256 07414af3df6db41292c3846ce60098f98ea04883d4f18e8bc48e6ef1ee55118b
+[0.038s] STRIP [('x', 4), ('y', 9)] shape (162, 123) total 161
+[0.112s] STRIP [('x', 4), ('y', 10)] shape (224, 168) total 223
+[0.180s] STRIP [('x', 4), ('y', 8)] shape (218, 164) total 217
+[0.224s] BIVARIATE_GCD degree 0 terms 1 seconds 0.04369616508483887
+[0.501s] PROJECTION gcd_degree 2389 residual_degree 0
+[0.501s] CLOSURE PASS no common zeros off excluded lines

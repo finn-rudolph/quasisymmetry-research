@@ -1,0 +1,17 @@
+STREAM 0 / 14 seconds 0.0021882057189941406
+ASSEMBLED INTERPOLATION CLAIM P 65521 bidegree 3 3 total_degree 5 terms 7 spare 10 independent_horizontal True sha256 b851f52383597b68eeff952cd14963684f840c0d29e8adf45aa3059a20d37a60
+GLOBAL POLYNOMIAL IDENTITY PASS {"status": "GLOBAL_POLYNOMIAL_IDENTITY_PASS", "P": 65521, "plane": "h=3", "core_sha": "f11abf0055180db9e2684881ca502f3bdcb77b9a0a853de41a3209550f5ff5a8", "basis_sha": "34a09cf7025f818b26e3c0903d330f9b0d422abe96035734c298d875d60bf5bb", "D_sha": "b851f52383597b68eeff952cd14963684f840c0d29e8adf45aa3059a20d37a60", "degree_bound_residual": 4, "distinct_full_line_checks": 14, "train": 4, "extra": 10, "numerators": 1, "width": 3, "common_center": 3, "seconds": 0.011460542678833008}
+CONTROL PASS: full streamed identity, vertical factors, shifted center, 14 full lines
+STREAM 0 / 14 seconds 0.0014400482177734375
+CONTROL PASS: +1 numerator fault rejected even with updated archive hash
+[0.045s] FIBRE extension_degree 1 multiplicity 1 gcd_degree 0 x_valuation 0 PASS
+CONTROL PASS: pairwise projection collision has no triple fibre point
+[0.045s] FIBRE extension_degree 1 multiplicity 1 gcd_degree 1 x_valuation 0 OPEN
+CONTROL PASS: actual common nonzero fibre point remains OPEN
+[0.045s] FIBRE extension_degree 1 multiplicity 1 gcd_degree 1 x_valuation 1 PASS
+CONTROL PASS: fibre whose only common root is excluded s=0 closes
+[0.046s] FIBRE extension_degree 2 multiplicity 1 gcd_degree 1 x_valuation 0 OPEN
+CONTROL PASS: genuine quadratic-extension common point remains OPEN; nu 17
+[0.046s] FIBRE extension_degree 2 multiplicity 1 gcd_degree 0 x_valuation 0 PASS
+CONTROL PASS: quadratic-extension fibre with coprime triple closes
+ALL CAMPAIGN AND FIBRE CONTROLS PASS

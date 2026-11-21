@@ -1,4 +1,4 @@
-# Last updated 2026-11-21 09:58 by X38 (Codex)
+# Last updated 2026-11-21 10:01 by X38 (Codex)
 """Gated h=3 campaign. All output belongs below swarm/X38/work/.
 
 prepare builds/prunes a fixed section and calibrates its coordinate degrees.
@@ -42,6 +42,10 @@ def prepare(a):
     probe.prune(NS(system=a.system,structure=str(original),support=str(support),
                    other=str(off),points=2,seed=1,prime=P))
     probe.cl.struct(a.system,str(support),str(st),a.order)
+    stdata=json.load(open(st));used={i for i,m in stdata['pivot_unknowns']}
+    gi=core['names'].index('u')
+    amax=max([1]+[int(e[gi]) for i in used if i<len(core['polys']) for e in core['polys'][i]])
+    del core
     one(a.core,st,out,'h2','g',2,3300)
     one(a.core,st,out,'h3','g',3,3300)
     one(a.core,st,out,'v101','s',101,2700,True)
@@ -49,9 +53,6 @@ def prepare(a):
     dg,ds=H.degree(),vmeta['degree']
     assert dg<=1600 and ds<=1300,'coordinate degree resource gate exceeded'
     assert vmeta['seconds']['total']<=50,'per-line time gate exceeded'
-    stdata=json.load(open(st));used={i for i,m in stdata['pivot_unknowns']}
-    gi=core['names'].index('u')
-    amax=max([1]+[int(e[gi]) for i in used if i<len(core['polys']) for e in core['polys'][i]])
     # Original core degrees are a conservative bound after h=3, even if terms cancel.
     L=dg+1;extra=max(10,amax);nodes=[];x=101
     while len(nodes)<L+extra:
@@ -61,7 +62,8 @@ def prepare(a):
     plan=dict(P=P,core=a.core,core_sha=probe.cl.sha256_file(a.core),structure=str(st),
               structure_sha=probe.cl.sha256_file(st),order=a.order,directory=str(out),
               deg_g=dg,deg_s=ds,entry_deg_g_bound=amax,train=L,extra=extra,nodes=nodes,
-              N=2700,horizontal_sha=probe.cl.sha256_file(out/'h2.D.txt'),
+              N=max(2300,100*((2*max(ds,vmeta['numerator_width']-1)+199)//100)),
+              calibration_N=2700,horizontal_sha=probe.cl.sha256_file(out/'h2.D.txt'),
               estimated_sampling_cpu_hours=(L+extra)*vmeta['seconds']['total']/3600,
               sample_seconds=vmeta['seconds']['total'],sample_peak_KiB=vmeta['maxrss_kb'])
     write(planpath,plan)
@@ -72,7 +74,9 @@ def block(a):
     assert plan['core_sha']==probe.cl.sha256_file(plan['core'])
     assert plan['structure_sha']==probe.cl.sha256_file(plan['structure'])
     nodes=plan['nodes'][8*a.index:8*a.index+8]
-    for x in nodes:one(plan['core'],plan['structure'],out,'v%d'%x,'s',x,plan['N'],True)
+    for x in nodes:
+        N=plan.get('calibration_N',plan['N']) if x==101 else plan['N']
+        one(plan['core'],plan['structure'],out,'v%d'%x,'s',x,N,True)
     print('BLOCK COMPLETE',a.index,nodes,flush=True)
 
 def product(roots,P):

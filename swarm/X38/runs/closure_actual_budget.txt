@@ -1,0 +1,7 @@
+ACTUAL_RECTANGLE {"total": 1591, "eliminated": 1100, "retained": 1400, "chunk": 2048, "resultant_bound": 2290200, "eval_pair_s": 4.52231764793396, "scalar_resultants_s": 3.5062220096588135, "full_pair_hours": 2.4938923546493363, "peak_KiB": 122084}
+ACTUAL_RECTANGLE {"total": 1591, "eliminated": 1100, "retained": 1400, "chunk": 8192, "resultant_bound": 2290200, "eval_pair_s": 14.80297303199768, "scalar_resultants_s": 14.019120693206787, "full_pair_hours": 2.2382401486394925, "peak_KiB": 228676}
+BIVARIATE_GCD_DENSE seconds 6.438079118728638 terms 1128906 peak_KiB 365596
+STREAM_BUFFER extra 10 eight_samples_s 0.5964975357055664 1400_samples_minutes 1.7397844791412354 bytes 74272000 peak_KiB 365596
+STREAM_BUFFER extra 34 eight_samples_s 2.071362018585205 1400_samples_minutes 6.041472554206848 bytes 252524800 peak_KiB 365596
+ASSEMBLY_VANDERMONDE L 1433 K 1100 setup_s 3.513451099395752 solve_s 2.252750873565674 peak_KiB 365596
+BUDGET BENCH COMPLETE
