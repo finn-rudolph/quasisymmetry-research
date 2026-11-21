@@ -1,4 +1,4 @@
-# Last updated 2026-11-21 14:25 by X39 (Codex)
+# Last updated 2026-11-21 14:32 by X39 (Codex)
 """Test a four-column canonical image and factor degree-to-degree defects.
 Run: swarm/sw run X39 swarm/X39/canonical.py [maxstage].
 Exact identities with h,g,s and the low jet symbolic; uses the referee engine.
@@ -51,6 +51,11 @@ for L in range(9,Lmax+1):
     for j in range(1,m+2,2): assert simp(q('K',m+1-j,j,2)-pk*(-1)**((j-1)//2)*b(m+1,j))==0
     assert simp(q('G',m+2,0,1)-8*s*(m+5)*(m+4)*(m+3))==0
     assert simp(q('SB',m+2,0,1)+g*(m+5)*(m+4)*(m+3))==0
+    for a0,j,zpow in zt:
+        for name in ('G','SH','SB'):
+            weight=(1 if j==0 else 0) if name=='SB' else ((-1)**(j//2)*b(m+2,j) if j%2==0 else 0)
+            want=q(name,m+2,0,1)*weight if zpow==1 else 0
+            assert simp(q(name,a0,j,zpow)-want)==0
     shift=simp((q('X0',m,1,2)/px+6*H)/(m+1))
     def u(j): return simp(q('X0',m+2-j,j,1)/px-shift*q('K',m+2-j,j,1)/pk)
     # Remove 12H² y² Re(zeta)^m; solve remaining r² Re(zeta)^m modulo harmonic and x-only.
