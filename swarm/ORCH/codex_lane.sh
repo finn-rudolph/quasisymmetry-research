@@ -47,6 +47,8 @@ turn while one of your runs is still going.
 - Keep swarm/$id/NOTES.md current; sync at least every 10-15 minutes of work and after every notable result.
 - Evidence standards are in rules/COMMON.md: a LEMMA needs a written proof in your directory, numerics are CLAIMs, report \
 negative results plainly, and state hypotheses exactly.
+- Do not stop merely because a first pass is complete or a fallback deliverable of your brief is reached: stop when the \
+brief's questions are explored as far as you can take them, or its stop criterion is met.
 - When the lane is finished (answered, or you are honestly stuck with nothing promising left), write \
 swarm/$id/result.md (what was established, evidence level of each item, files, what remains open), sync it, and stop. \
 If you stop before that, you will be resumed and asked to continue."
