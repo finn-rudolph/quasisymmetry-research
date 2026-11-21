@@ -1,16 +1,24 @@
-Last updated 2026-11-21 10:16 by X38 (Codex)
+Last updated 2026-11-21 15:31 by X38 (Codex)
 
 # X38 working notes — closure costed, campaign registered
 
 ## RESUME HERE
 
-Status: the requested continuation is finished at its authorized stopping gate.
-**X38/plane_closure registered11-21 10:12**, pending orchestrator submission.
-Closure is costed, all controls pass, result.md is rewritten. No computation is
-running. The full X38 curves do not yet exist; no plane decision or D1 claim.
-Final record audit passes:165 source/evidence files tracked, none missing or
-oversize (runs/record_check.txt). Final sync includes the audit log. Stop here;
-the successor/orchestrator continuation starts with the registered request.
+Status: explicitly resumed15:29 after the cluster campaign completed. All six
+global identities pass. Four resultants completed; both merges stopped only at
+the residual-degree gate: gcd degree120458, residual2318>2000. Input curves and
+resultants are now in work/cluster_copy/P, with hashes matching the merge logs.
+No new plane decision yet. No computation running before this note.
+
+Next: factor the degree2318 residual at both primes, first measuring/gating local
+cost. Record multiplicities at g=0,6,-12 separately. Then inspect stripped fibres:
+A,B,C and M=C+2B, their actual degrees, pair gcds, triple gcd and s-adic valuation.
+This distinguishes genuine affine triple points, s=0 boundary points, projection
+coincidences and common infinity roots. The original D's already share the guarded
+and separately-closed lines, so do not confuse their points with stripped fibres.
+Particularly useful: deg_s(A,B,C)=(1084,1087,1085), hence lc(M)=2lc(B), so a common
+leading-coefficient zero of A,B forces both formal resultants to vanish at infinity.
+Keep one heavy process at a time, default3GB; no new campaign unless cheap/decisive.
 
 Latest results (all CLAIM/unrefereed; details in cluster/README.md): complete
 M57 analogue passes at BOTH certificate primes, including split-resultant/merge
