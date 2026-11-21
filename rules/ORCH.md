@@ -1,4 +1,4 @@
-Last updated 2026-11-20 16:43 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 21:15 by the orchestrator (Claude Opus 5.5)
 
 # Rules for the orchestrator
 
@@ -20,8 +20,6 @@ Also binding: `rules/COMMON.md`; cluster work: `rules/CLUSTER.md`. Working state
 ## The user's standing rules
 
 - At most 4 lanes run at the same time (all kinds together).
-- New lanes only by the user's choice: propose, do not launch on your own.
-- A lane that has stopped is not restarted.
 - Models (20 Nov): Fable (Claude) and Astra (Codex), at maximum effort, are kept for structural, explanatory and
   formulation lanes (the "why" questions); libraries, measurements, replays and pipeline lanes run on Opus at maximum
   effort, which is also the fallback when Fable is out. Referees, checkers and assessors: Opus at effort xhigh.
@@ -36,18 +34,17 @@ Also binding: `rules/COMMON.md`; cluster work: `rules/CLUSTER.md`. Working state
 
 ## A lane's life
 
-1. Brief: `swarm/<ID>/MISSION.md` (question, what is known with pointers, what is wanted, what we learn if it works and
-   if it fails, required reading (knowledge entries; graph topics or facts by id), standards, cores, model). IDs: next
-   free `M<n>` (Claude) or `X<n>` (Codex). Two kinds of lane (policy of 20 Nov; the user chooses): a target lane has a
-   named deliverable and a stop criterion (K34); an exploration lane explores ideas or a question with no required
-   result, and its `result.md` records what it tried, what it observed and what it suggests, with the evidence words of
-   `rules/COMMON.md` for any claim. Neither kind is the default; a brief need not ask for a statement decided at some
-   evidence level.
-2. Prior-art check (`rules/REFEREE.md`; Opus xhigh, fresh context), in one of two modes (policy of 20 Nov):
-   - short lane (planned at most about 3 hours, no cluster job): the orchestrator and the user agree a question of at
-     most ten lines; one fresh agent searches the repository and writes `MISSION.md` and `PRIOR_ART.md` together;
-   - any other lane: the orchestrator drafts `MISSION.md` with the user and a separate checker writes `PRIOR_ART.md`.
-   Show the user the recommendation; revise or drop the brief.
+1. Question: the orchestrator and the user agree what the lane should find out, in a few lines: what we want to learn,
+   the kind of lane, the model, limits (time, cluster). IDs: next free `M<n>` (Claude) or `X<n>` (Codex). Two kinds of
+   lane (policy of 20 Nov; the user chooses): a target lane has a named deliverable and a stop criterion (K34); an
+   exploration lane explores ideas or a question with no required result, and its `result.md` records what it tried,
+   what it observed and what it suggests, with the evidence words of `rules/COMMON.md` for any claim. Neither kind is
+   the default; a brief need not ask for a statement decided at some evidence level.
+2. Brief with prior art (policy of 20 Nov; `rules/REFEREE.md`, "Prior-art check and brief"): a fresh agent (Opus xhigh)
+   searches the repository, runs the cheapest decisive first test, and writes `swarm/<ID>/PRIOR_ART.md` and
+   `swarm/<ID>/MISSION.md` together. The orchestrator reads both critically and shows the user the result; the user
+   approves, sends it back with changes, or drops the lane. (In round 8 every check changed its brief, mostly by
+   measuring first tests and finding earlier work; the value lay in that work by a fresh agent, which this keeps.)
 3. On the user's go: write the core block into `swarm/.state/<ID>.cores`, add a row to `rounds/<current>/LANES.md`,
    commit, launch (Claude: Agent tool, prompt "You are lane <ID> ... read rules/LANE.md"; Codex:
    `swarm/ORCH/codex_lane.sh <ID> <cores>`).
@@ -72,6 +69,8 @@ Also binding: `rules/COMMON.md`; cluster work: `rules/CLUSTER.md`. Working state
   entries short.
 - For a complex matter (a pattern across several lanes or rounds), launch an independent agent (Opus, effort xhigh at
   most) to assess it and draft the entry; merge selectively.
+- If a lesson in the knowledge base is out of date, superseded, or became irrelevant, delete it. The knowledge base 
+  should stay clean and focused.
 
 ## A round's life
 

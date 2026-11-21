@@ -1,4 +1,4 @@
-Last updated 2026-11-20 17:03 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 21:16 by the orchestrator (Claude Opus 5.5)
 
 # Ideas for later
 
@@ -257,7 +257,7 @@ unexplained regularities, and exploration lanes; the memory tier is deferred (id
 | g | The orchestrator does not do lanes' work (a finishing agent debugs a stopped lane's code); a script drafts OUT rows and copies logs; both primes at once when an answer gates | ORCH "Role"; CLUSTER |
 | h | Fable and Astra for structural, explanatory and formulation lanes; Opus max for libraries, measurements, replays, pipelines | ORCH standing rules; COMMON "Setup" |
 | i | Briefs say what we learn if the lane works and if it fails; `result.md` has "What this says about the structure"; RESULTS.md as in 5 | ORCH "A lane's life" 1; LANE "End" |
-| j | Short lanes (about 3 h, no cluster job): one agent writes `MISSION.md` and `PRIOR_ART.md` from a ten-line question; other lanes keep the independent check | ORCH "A lane's life" 2; REFEREE |
+| j | Changed (the user, 20 Nov): for every lane, one fresh agent searches, runs the first test and writes `PRIOR_ART.md` and `MISSION.md` together from a question agreed with the user; no separate checker (the value of the round-8 checks lay in that work by a fresh agent) | ORCH "A lane's life" 1-2; REFEREE "Prior-art check and brief" |
 | k | Replaced (the user, 20 Nov): no hard size limits; every agent judges what is sensible and relevant; regular cleanup cycles at every round's close (all maintained files, the whole set every third round) | ORCH "Keeping the files clean", "A round's life" 2; REFEREE |
 | l | Process check at each close against the previous round; round-8 baselines below | ORCH "A round's life" 4 |
 

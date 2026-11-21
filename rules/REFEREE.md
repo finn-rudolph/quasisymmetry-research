@@ -1,4 +1,4 @@
-Last updated 2026-11-20 16:43 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 21:15 by the orchestrator (Claude Opus 5.5)
 
 # Rules for referees and prior-art checkers
 
@@ -45,21 +45,26 @@ lint, guards, prime), and what it means for the statement. Write a dated addendu
 `REVIEW.md` (a few lines: reading, checks done, grade, graph changes). About 20 minutes; several results may be checked
 together.
 
-## Prior-art check (before a lane is launched)
+## Prior-art check and brief (before a lane is launched)
 
-Input: the proposed brief (`swarm/<ID>/MISSION.md`, not yet launched) or, for a short lane, the question of at most
-ten lines agreed by the orchestrator and the user (`rules/ORCH.md`, "A lane's life"); then the same agent also writes
-`MISSION.md`. Read `knowledge/INDEX.md`, `knowledge/attempts.md` (the ledger of attempts), `swarm/sw facts render --index`,
-the round's `IDEAS.md`, and search the repository (`swarm/*/result.md`, `swarm/*/REVIEW.md`,
-`swarm/ORCH/referee_round*.md`, `reports/`, the bulletins) for earlier attempts at the same question or method.
-Write `swarm/<ID>/PRIOR_ART.md` (as short as the matter allows; no hard limit):
+Input: the question agreed by the orchestrator and the user (`rules/ORCH.md`, "A lane's life", step 1). Read
+`knowledge/INDEX.md`, `knowledge/attempts.md` (the ledger of attempts), `swarm/sw facts render --index`, the round's
+`IDEAS.md`, and search the repository (`swarm/*/result.md`, `swarm/*/REVIEW.md`, `swarm/ORCH/referee_round*.md`,
+`reports/`, the bulletins) for earlier attempts at the same question or method. Run the cheapest decisive first test
+(at most about an hour, on the cores the orchestrator names). Then write two files.
+`swarm/<ID>/PRIOR_ART.md` (as short as the matter allows; no hard limit):
 - **Closest earlier attempts**: lane, what it did, what came out, file pointers.
 - **What is new** in the proposal compared with them (or: nothing).
 - **Expected failure mode**: where, from what is known, the approach is most likely to stop, and why.
-- **Cheapest decisive first test**: a computation or argument of at most an hour that would show early whether the
-  approach can work.
+- **Cheapest decisive first test**: the computation or argument of at most an hour that shows early whether the
+  approach can work; run it and report what it measured (or why it could not be run).
 - **Required reading**: the knowledge entries, the graph topics (`swarm/sw facts render --topic <tag>`) or facts
   (`show <id>`) the lane must read in full, and the earlier files it must know.
-- **Recommendation**: launch as is / launch with the changes listed / do not launch (with the reason).
+- **Recommendation**: launch / do not launch (with the reason); what the brief had to give up or change against the
+  question, and why.
+`swarm/<ID>/MISSION.md`, the brief, built on what the search and the test found: the question, what is known (with
+pointers), what is wanted, what we learn if it works and if it fails, the kind of lane, required reading, standards,
+cores, model, limits. Be critical of the question itself: if the search shows it is answered, walled or mis-posed, say
+so instead of writing a brief around it.
 Judge by substance, not by wording: two briefs with different words can be the same attempt, and the same words can
 hide a real difference (another stage, another stratum, another formulation).
