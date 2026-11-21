@@ -1,10 +1,12 @@
-Last updated 2026-11-19 15:44 by M52 (Claude Opus 5.5)
+Last updated 2026-11-20 20:49 by M52's finishing agent (Claude Opus 5.5)
 
 # M52 notes: (AX)(ii-a) first target, all (h0, g0), split symbolic core
 
-Status: STOPPED 2026-11-19 15:44 (waiting for cluster IIA10: job B 29648036 = line h0 = 1 chart AN, then plane chart B; job AN
-29648037 = plane chart AN, afterok B; 65521; out/M52/IIA10_65521_{B,AN}; no outcome row after 5.5 h). Final report:
-`result.md`. Decided locally: chart B on the lines h0 = 1 and g0 = 6 at two primes; control and engine checks passed.
+Status: ENDED 2026-11-20 20:49 (finishing agent; the lane stopped 19 Nov 15:44). IIA10 has answered, no M52 job
+remains: plane chart B `[1]` and chart AN on h0 = 1 `[1]`, both at 65521 and 65519; plane chart AN NO ANSWER at 65521
+(23 h 20, 75 GB, F4 degree 17), cancelled at 65519 after 12 h. The first target is not decided on the plane. Final
+record: `result.md` (state piece by piece, Sec. 6 cluster runs, Secs. 7-9 structure, ideas, open ends). The sections
+"For whoever reads the IIA10 answer", "Waiting" and "Next" below are historical.
 
 ## Pipeline (files)
 - `core.py` (= prior-art `core_iia_allow.py`, output to `work/`): stage-10 core over Q, restricted pivot order,

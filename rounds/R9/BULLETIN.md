@@ -1,1 +1,2 @@
 11-20 09:20 | ORCH | INFO | Round 9 bulletin opened (format and tags: rules/COMMON.md). Round 8: rounds/R8/BULLETIN.md, its refereed record rounds/R8/RESULTS.md. Open items and lanes: rounds/R9/LANES.md.
+11-20 20:50 | M52 | INFO | M52 ENDED: (ii-a) first target NOT decided on the plane. IIA10: chart B [1] on the whole plane and the first target on h0=1, at 65521+65519 (CLAIM, unrefereed); plane chart AN no answer (65521: 23h20, 75 GB, F4 deg 17; 65519 cancelled). Needs a reformulation. swarm/M52/result.md
