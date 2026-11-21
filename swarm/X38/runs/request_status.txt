@@ -1,0 +1,1 @@
+| 11-21 10:12 | X38/plane_closure | REQ | - | Request gated h=3 stage11 plane campaign at both31-bit primes together: reserve120 one-core hours incl measured9h closure. Commands/resources/gates in cluster/README.md; answers gate D1 progress, no plane claim yet. (swarm/X38/cluster/README.md) |

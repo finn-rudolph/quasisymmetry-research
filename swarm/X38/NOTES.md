@@ -1,13 +1,14 @@
-Last updated 2026-11-21 10:12 by X38 (Codex)
+Last updated 2026-11-21 10:14 by X38 (Codex)
 
-# X38 working notes — resumed toward D1
+# X38 working notes — closure costed, campaign registered
 
 ## RESUME HERE
 
-Status: closure is costed and feasible as a gated campaign. No computation is
-running. Finish final code controls/audit, sync cluster/README.md, register
-`swarm/sw ask X38 plane_closure`, rewrite result.md, sync and stop as requested.
-The old result.md still awaits that final update. No X38 plane decision yet.
+Status: the requested continuation is finished at its authorized stopping gate.
+**X38/plane_closure registered11-21 10:12**, pending orchestrator submission.
+Closure is costed, all controls pass, result.md is rewritten. No computation is
+running. The full X38 curves do not yet exist; no plane decision or D1 claim.
+The final record audit is the remaining handoff operation.
 
 Latest results (all CLAIM/unrefereed; details in cluster/README.md): complete
 M57 analogue passes at BOTH certificate primes, including split-resultant/merge
@@ -20,45 +21,22 @@ test, with complete proof in closure_theory.md and planted/fault controls.
 
 Implemented: campaign.py prepare/block/reduce, closure.py geometric blocks,
 checkpointed split resultants, same-core/plane manifest gates, exact extension
-fibres and coprime mixtures. cluster/plane_campaign.sh gives all phases. Remaining
-controls now pass: both mixture branches and mismatched-core rejection in
-runs/closure_gate_controls.txt. Final record audit and request registration
-remain. No hidden long run is active.
+fibres and coprime mixtures. cluster/plane_campaign.sh gives all phases.
+Controls pass, including actual common-point OPEN cases; full details are in
+result.md and runs/*controls*.txt. Code review found no mathematical gap after
+hardening degree/provenance checks; no formal referee grade is claimed.
 
-Immediate plan: finish larger-block/full-size interpolation benchmarks, implement
-the deterministic streamed certificate gate and register the full campaign.
-The actual-dimension closure/streaming budget run completed
-(runs/closure_actual_budget.txt). Full-size interpolation completed:
-2.5M nodes in76.57s/2,086,732KiB; chunk2048 full total-degree1600 pair predicts
-4.65 CPU-hours (runs/closure_scaling_large.txt). The more relevant 1100x1400
-rectangle and chunk8192 are measured in the latest log.
-Bounded-memory geometric-convolution evaluation is validated against independent
-dense evaluation at degrees64,128,256,512,1024,1600. At1600/chunk256 it predicts
-9.22 CPU-hours per full resultant, including evaluation+scalar resultants but not
-interpolation. Larger blocks should reduce overhead; measure before cost conclusion.
-The COMPLETE real M57 analogue (degrees161/223/217) reproduces resultant degrees
-31535/30725 and gcd g^2389 in29.78s/75MiB (runs/closure_M57.txt); this is a CLAIM
-matching M57's other implementation, not an X38 plane decision. Investigate
-deterministic streamed global certificate verification: interpolate full numerator
-vectors in g at L training lines, accumulate their interpolated values at a extra
-lines, where a bounds the g-degree of every original coefficient-matrix entry.
-Agreement at all L+a lines proves the polynomial identity by a residual degree
-bound, without storing all bivariate numerators. Read-only collaborators are
-checking this argument and the closure implementation. No conclusion yet.
+Successor: first run `swarm/sw jobs X38` and read the registered README. Do not
+register a duplicate request or start an unplanned local curve campaign. Once
+results exist, inspect all six global identities before either prime's closure,
+and return every OPEN curve/fibre explicitly. All large artifacts are regenerable
+ignored work files; core residues from different primes must never be mixed.
+First prepared section has844 columns, bidegree1398/1093 and entry degree bound20,
+so1419 lines suffice. Its local plan is in work/campaign_full/2147483647/degasc;
+the registered driver builds fresh work/plane_campaign/P/ORDER paths.
 
-campaign.py now implements prepare/block/reduce, with numerator archives and
-deterministic full vector comparisons; closure_theory.md contains the proofs.
-Code review found no mathematical gap after hardening plan degree/hash checks.
-First real prepare completed:844 columns, (deg_g,deg_s)=(1398,1093), exact
-entry g-degree bound20, so1399 training+20 validation=1419 lines suffice.
-Current conservative N2700 sample cost37.44s/1.80GiB in the prepare process,
-which retains an unnecessary core copy; old isolated N2300 sample was22s.
-Do not silently reuse the old52-hour estimate for the new full campaign.
-Keep result.md unchanged until the final write; no request registered yet.
-
-Record audit complete: 136 source/evidence files are tracked and below 2 MB,
-with no missing files (runs/record_check.txt). Final sync includes that audit log.
-All mathematical claims remain unrefereed; no plane or all-parameter statement was decided.
+Historical measurements below remain useful; current costs and gates are in
+cluster/README.md. All mathematical claims remain unrefereed.
 
 ## Main measurements
 
@@ -100,11 +78,11 @@ The restartable sampler needs about 22–23 seconds end to end and 1.25 GiB peak
 RSS per vertical line, N2300. Evidence: runs/sample_v101.txt, sample_v102.txt,
 sample_v102_restart.txt, and runs/calibration/.
 
-About 1409 lines/order/prime implies 8.6–9 core-hours for one curve, roughly
-52–55 core-hours for three orders at two primes if remaining coordinate degrees
-are similar. Reserve 70–80 CPU-hours for recovery with calibration/repeats;
-closure is NOT included and remains uncalibrated. The original M57 resultant
-backend would allocate several arrays of tens of GB at this degree.
+Historical D-only estimate:1409 lines/order/prime implied8.6–9 core-hours for one
+curve and52–55 for six, before closure. It is superseded by retained numerators,
+the deterministic validation count, current timing, and measured closure. The
+original M57 dense evaluation backend would allocate tens of GB; the new geometric
+chunk backend avoids this, with full-size interpolation measured below2GiB.
 
 The prior D3 curve-only draft is superseded by the full gated plane_closure
 request in cluster/README.md. Closure is now calibrated; no plane is decided
@@ -164,6 +142,6 @@ Corrections found:
 - v101 and v102 calibration manifests span a metadata-format improvement; do not
   assemble that mixed demonstration folder. The draft campaign uses a fresh folder.
 
-Interpolation output alone is still a CLAIM: exact identities on finitely many
-vertical lines do not prove a global identity without adequate degree bounds
-or reconstructed cofactors. Full plane closure, h=0, all parameters and Q are open.
+Interpolation output alone is insufficient. The new campaign reducer adds all
+numerator-vector checks and a rigorous residual degree bound. Full X38 plane
+closure, h=0, all parameters and Q remain open until the campaign gates pass.

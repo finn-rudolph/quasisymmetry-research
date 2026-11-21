@@ -1,10 +1,11 @@
-Last updated 2026-11-21 10:12 by X38 (Codex)
+Last updated 2026-11-21 10:14 by X38 (Codex)
 
 # X38 cluster requests
 
 ## plane_closure
 
-Priority: medium. Ready for registration; the orchestrator decides submission.
+Priority: medium. **Registered11-21 10:12 as X38/plane_closure**; the orchestrator
+decides submission. No SUB row was present at registration.
 Reserve **120 single-core hours**, up to32 concurrent sampler tasks, and60GB scratch.
 This supersedes the unregistered curve-only draft. **The X38 plane is not decided.**
 
@@ -85,7 +86,9 @@ cluster-output workflow. No lane submits jobs or accesses the cluster.
    ```
 
    Inspect six `work/plane_campaign/P/ORDER/plan.txt` files. Gates: g-degree<=1600,
-   s-degree<=1300, sample<=50s, sum of calibrated sampling estimates<=100core-hours.
+   s-degree<=1150 for this budget, sample<=50s, sum of calibrated sampling
+   estimates<=100core-hours. The script's wider1300-degree rejection threshold
+   is not permission to exceed the measured budget's1150 gate.
    Re-cost before widening gates. N is chosen from BOTH numerator/denominator
    degrees, at least2300; the initial calibration stays atN2700. Every later line
    still checks reconstruction certainty, all tails, and the entire identity.
@@ -121,6 +124,10 @@ cluster-output workflow. No lane submits jobs or accesses the cluster.
 4. **Resultants:** four jobs, PAIR=0,1 at each prime, **1core,4GB,3h** each.
    Both primes together. All three global manifests must identify the SAME core
    and h=3 plane. Inputs, leading-degree tests and interpolation bounds are checked.
+   Before release, inspect the actual recovered total degrees: require each
+   formal resultant bound B<=2,600,000 and eliminated degrees<=1150. A sampled
+   diagonal degree is not a proof of the full total degree. Re-cost if this gate
+   fails; the implementation computes its bound from the recovered arrays.
 
    ```bash
    bash swarm/X38/cluster/plane_campaign.sh resultant 2147483647 0
