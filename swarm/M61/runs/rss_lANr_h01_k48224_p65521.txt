@@ -1,0 +1,8 @@
+# elapsed_s rss_mb last_flushed_f4_row (lANr_h01_k48224_p65521.ms)
+     15    149 deg 24 sel 35 pairs 2429 mat 5707x15532 new 25 zero 10
+     30    235 deg 23 sel 60 pairs 6286 mat 3614x12665 new 60 zero 0
+     45    340 deg 23 sel 60 pairs 6286 mat 3614x12665 new 60 zero 0
+     60    443 deg 23 sel 60 pairs 6286 mat 3614x12665 new 60 zero 0
+     75    538 deg 20 sel 300 pairs 9042 mat 2566x8069 new 300 zero 0
+     90    766 deg 20 sel 300 pairs 9042 mat 2566x8069 new 300 zero 0
+    105    885 deg 26 sel 300 pairs 433 mat 31743x34861 new 0 zero 300

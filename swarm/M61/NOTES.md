@@ -1,4 +1,4 @@
-Last updated 2026-11-21 14:03 by M61 (Claude Opus 5.5)
+Last updated 2026-11-21 14:19 by M61 (Claude Opus 5.5)
 
 # M61 notes
 
@@ -78,6 +78,16 @@ l1, input `t5_l123_c15_N_k222.ms`), then the (2,4,1,1,2) default-order l1 rerun 
   `runs/log_pcross_g6_L10_kw2_p65521.txt`. (a2 3, nr3 3, ni2 2) (b63687b5...): NO ANSWER at 1200 s, 4.9 GB, weighted
   degree <= 23, pairs 9.7k (max 12.1k), last rounds mostly zero reductions, largest matrix 79980 x 186809.
   `runs/log_pcross_g6_L10_kw1_p65521.txt`.
+- 14:03 vdim control with s1v and nr2 substituted (weights s1v=2, nr2=2) at (3,5), stage-9 rows, -l 2: 1352 = 4 x 338
+  (the target L' nr2 ... is substituted consistently). `runs/log_ctrl35_s9AN_s2n2.txt`. exact.
+- 14:04 h0 = 1 with (4,8,2,2,4): `[1]` at 65521 in 116.3 s, 886 MB, degree 26 (vs (2,4,1,1,2) 110 s, 920 MB): on this
+  coordinate line the x2 scale changes nothing. `runs/log_lANr_h01_k48224_p65521.txt`.
+- 14:07 g0 = 6 with (4,8,2,2,4): `[1]` at 65521 in 232.2 s, 1491 MB, degree 28 (vs (2,5,1,1,2) 322 s, 2.49 GB).
+  `runs/log_lANr_g06_k48224_p65521.txt`. CLAIM (third weighting on g0 = 6 agreeing).
+- 14:18 l1, (2,4,1,1,2), default order (the prior art's input 2f975d23..., which died at the 3 GB cap at 592 s), 6 GB:
+  `[1]` at 65521 in 615.9 s, peak 4217 MB, weighted degree 23, largest matrix 176107 x 180101 (the end-game round).
+  So the prior art's crash was the end-game's memory, and x2 weights (285 s, 1.9 GB) are 2.2x better in time and
+  memory. `runs/log_lANr_l1234_k24112_p65521.txt`. CLAIM.
 - STEP 2 RESULT (DEAD within its budget, 1.5 h): no second formulation or engine decides g0 = 6 locally at 6 GB: X37's
   first chart (DRL dies at 6 GB at 624 s, degree 13, 1106 pairs left; x2 weights explode) and pcross (two weightings,
   no answer in 20 min each). Deliverable 1 stays one engine (qexp + M52's core). The plane's cross-check will be pcross
