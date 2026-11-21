@@ -150,3 +150,48 @@ for w in range(5, L + 1):
 print('guards', [str(g) for g in guards])
 for p in sorted(polys, key=lambda q: (q[0], len(q[1]))):
     print('   left: stage %d %-9s %d terms, degree %d' % (p[0], p[2], len(p[1]), p[1].total_degree()))
+
+# ---- dimensions (K9: rank on the stratum): Krull dimension of the system left after pass w, at a random parameter
+# point mod p, in the affine space of the unknowns that occur in the polynomials left after the last pass
+# (+ Rabinowitsch variable for the optional guard, argument 7: e.g. nr2).  dim -1 = empty.
+import subprocess, tempfile, random
+GUARD = sys.argv[6] if len(sys.argv) > 6 else None
+PR = 32003
+random.seed(7)
+vals = {n: random.randrange(2, PR - 1) for n in PARS}
+us = sorted({names[i] for p in polys for i, dg in enumerate(p[1].degrees()) if dg and names[i] not in PARS})
+
+
+def sing(f):
+    out = []
+    for mon, co in f.to_dict().items():
+        c = (int(co.p) % PR) * pow(int(co.q) % PR, PR - 2, PR) % PR
+        for i, n in enumerate(PARS):
+            c = c * pow(vals[n], int(mon[pidx[i]]), PR) % PR
+        if c:
+            out.append('%d' % c + ''.join('*%s^%d' % (names[i], e) for i, e in enumerate(mon) if e and names[i] not in PARS))
+    return '+'.join(out) if out else '0'
+
+
+lines = ['ring r = %d,(%s%s),dp;' % (PR, ','.join(us), ',tt' if GUARD else '')]
+for w in range(5, L + 1):
+    gens = [sing(p[1]) for p in polys if p[0] <= w]
+    if GUARD:
+        gens.append('tt*%s-1' % GUARD)
+    if not gens:
+        gens = ['0']
+    lines.append('ideal I%d = %s; print("stage <= %d: " + string(size(I%d)) + " generators, dim " + string(dim(std(I%d))));' % (
+        w, ',\n'.join(gens), w, w, w))
+lines.append('quit;')
+path = os.path.join(HERE, 'runs', 'strata_tmp_%d.sing' % os.getpid())
+open(path, 'w').write('\n'.join(lines) + '\n')
+try:
+    out = subprocess.run(['Singular', '-q', path], capture_output=True, text=True, timeout=500).stdout
+except subprocess.TimeoutExpired:
+    out = 'TIMEOUT'
+os.unlink(path)
+print('Krull dimensions mod %d at random parameters %s; ambient space: %d unknowns %s%s' % (
+    PR, {n: vals[n] for n in PARS if n in E.sym}, len(us), us, (' + guard ' + GUARD + ' != 0 (the guard variable is one more coordinate, so dim is that of the open set)') if GUARD else ''))
+for ln in out.strip().splitlines():
+    print('   ' + ln[:160])
+print('done %.1fs' % (time.time() - t0))

@@ -1,0 +1,36 @@
+stratum h0=sym g0=sym s0=0, L=9: raw conditions per stage {5: 1, 6: 2, 7: 8, 8: 8, 9: 18} (2.3s)
+   pass 5: ni2  from D[0,0,1]  (stage 5), pivot 2 * (8*h0 + g0)^1
+after pass 5: pivots by stage {5: 1}; polynomials left by stage {}; unknowns in them [] (2.6s)
+   pass 6: ni3  from D[1,0,1]  (stage 6), pivot -6 * (8*h0 + g0)^3
+after pass 6: pivots by stage {5: 1, 6: 1}; polynomials left by stage {}; unknowns in them [] (3.2s)
+   pass 7: ni4  from D[0,0,3]  (stage 7), pivot -96 * (16*h0 + g0)^1 * (8*h0 + g0)^4
+   pass 7: nr4  from T[0,0,3]  (stage 7), pivot 384 * (h0)^1 * (8*h0 + g0)^3
+   pass 7: s3v  from D[2,0,1]  (stage 7), pivot -384 * (g0)^1 * (h0)^2 * (8*h0 + g0)^4
+   pass 7: s2v  from T[2,1,0]  (stage 7), pivot 16 * (g0)^1 * (h0)^1 * (8*h0 + g0)^2
+after pass 7: pivots by stage {5: 1, 6: 1, 7: 4}; polynomials left by stage {}; unknowns in them [] (5.9s)
+   pass 8: ni5  from D[1,0,3]  (stage 8), pivot -7680 * (16*h0 + g0)^1 * (g0)^2 * (h0)^3 * (8*h0 + g0)^4
+   pass 8: nr5  from T[1,0,3]  (stage 8), pivot -61440 * (g0)^2 * (8*h0 + g0)^3 * (h0)^4
+   pass 8: s4v  from D[3,0,1]  (stage 8), pivot 49152 * (g0)^3 * (8*h0 + g0)^4 * (h0)^5
+after pass 8: pivots by stage {5: 1, 6: 1, 7: 4, 8: 3}; polynomials left by stage {8: 1}; unknowns in them ['a2v', 'a3v', 'nr2', 'nr3', 's1v'] (7.5s)
+   pass 9: ni6  from D[2,0,3]  (stage 9), pivot -1474560 * (16*h0 + g0)^1 * (g0)^3 * (h0)^5 * (8*h0 + g0)^5
+   pass 9: nr6  from T[0,0,5]  (stage 9), pivot -5898240 * (g0)^3 * (8*h0 + g0)^4 * (h0)^6
+   pass 9: s5v  from D[4,0,1]  (stage 9), pivot 3932160 * (g0)^4 * (8*h0 + g0)^5 * (h0)^7
+after pass 9: pivots by stage {5: 1, 6: 1, 7: 4, 8: 3, 9: 3}; polynomials left by stage {8: 1, 9: 8}; unknowns in them ['a2v', 'a3v', 'a4v', 'a5v', 'nr2', 'nr3', 's1v'] (8.0s)
+guards ['h0', 'g0', '8*h0 + g0', '16*h0 + g0']
+   left: stage 8 T[3,1,0]  402 terms, degree 13
+   left: stage 9 T[2,3,0]  401 terms, degree 13
+   left: stage 9 D[2,3,0]  478 terms, degree 14
+   left: stage 9 T[0,2,3]  807 terms, degree 16
+   left: stage 9 D[2,2,1]  1710 terms, degree 19
+   left: stage 9 T[2,1,2]  1711 terms, degree 19
+   left: stage 9 T[4,1,0]  1711 terms, degree 19
+   left: stage 9 T[2,0,3]  2696 terms, degree 20
+   left: stage 9 D[0,0,5]  5312 terms, degree 24
+Krull dimensions mod 32003 at random parameters {'h0': 10613, 'g0': 31061}; ambient space: 7 unknowns ['a2v', 'a3v', 'a4v', 'a5v', 'nr2', 'nr3', 's1v'] + guard nr2 != 0 (the guard variable is one more coordinate, so dim is that of the open set)
+   stage <= 5: 1 generators, dim 7
+   stage <= 6: 1 generators, dim 7
+   stage <= 7: 1 generators, dim 7
+   stage <= 8: 2 generators, dim 6
+   stage <= 9: 10 generators, dim 0
+done 36.4s
+[sw] 10 min since your last sync: update swarm/M64/NOTES.md, then run  swarm/sw sync M64 <TAG> "..."

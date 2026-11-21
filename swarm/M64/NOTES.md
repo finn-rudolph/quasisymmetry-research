@@ -1,4 +1,4 @@
-Last updated 2026-11-21 16:05 by M64 (Claude Fable 5.2)
+Last updated 2026-11-21 15:10 by M64 (Claude Fable 5.2)
 
 # M64 notes (exploration lane: U3 monomial pivots, U2 why stage 10)
 
@@ -65,6 +65,21 @@ predictions, symmetry statement, then Part 2 (count table), then result.md.
 10. X39 (finished, resumed) has the jet-side image for all stages 9-19 in closed form (CF): A = z R_(m+2),
    B = z x^(m+2), C = -2H z r2 R_m + z^2 S_(m+1), D = z(...) - 6H z^2 y R_m + z^3 R_m, H = h+2s, m = L-7. With the
    dictionary this gives the line block at every stage (conditional on CF beyond 19).
+
+11. **Count model tested on strata** (`strata.py`: M43's elimination rule on M31's export with parameters fixed, then
+   Krull dimensions mod 32003 at random parameters; `runs/strata_*.txt`). z-type rows per stage: 1, 1, 4, 4, 9, 9.
+   - h g s != 0 (CORE10): unit pivots 1, 1, 4, 4, 4; functions 0, 0, 0, 0, 5 on 5 unknowns: finite cover (536).
+   - s0 = 0, nr2 != 0: unit pivots 1, 1, 4, 3, 3 (ni2 | ni3 | ni4 nr4 s3 s2 | ni5 nr5 s4 | ni6 nr6 s5); ONE function
+     already at stage 8 (the c = 3 row T[3,1,0]: its carriers s3, ni4 were both pivoted at stage 7 because the a
+     column is gone); dims of the left system in (a2..a5, nr2, nr3, s1): 7, 7, 7, 6, 0. PREDICTED before the run.
+     So (ii-a)'s cover is finite because 1 + 6 = 7 functions meet 7 unknowns (M52 pivots a4, a5 with nr2: 5 in 5).
+   - h0 = 0 (g0, s0 generic): unit pivots 1, 1, 2, 2, 2 (K and X0 lose the pivot h); functions 0, 0, 2, 2, 7 = 11
+     on 10 unknowns: dims 10, 10, 8, 6, -1: empty over a generic point, i.e. V9 lives over a curve of the (g0, s0)
+     plane: K7's "(AX)(i) on h0 = 0: apparently a curve".
+   - h0 = s0 = 0, nr2 != 0: unit pivots 1, 1, 1, 1, 1 (as M31's iia_h0 log: ni2..ni6); functions 0, 0, 3, 3, 8 = 14
+     on 13 unknowns (a2..a5, nr2..nr6, s1..s4): finitely many g0: K7's degree-2632 set. (Dimension run in progress.)
+   - guards met on s0 = 0 with this rule: 8h0+g0 (ni2, ni3) and 16h0+g0 (ni4, ni5, ni6 taken on LEVEL-3 rows
+     D[.,0,3]): the linear forms depend on the row chosen, as predicted; a level-5 row would give 24h0+g0.
 
 ## Predictions worked out (to be written up / tested)
 - s0 = 0: a column gone (G = tangent of the symmetric family, free function a(X)); (ni_n, s_(n-1)) have 2x2

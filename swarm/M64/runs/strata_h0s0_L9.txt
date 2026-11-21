@@ -1,0 +1,11 @@
+stratum h0=0 g0=sym s0=0, L=9: raw conditions per stage {5: 1, 6: 1, 7: 7, 8: 8, 9: 18} (0.6s)
+   pass 5: ni2  from D[0,0,1]  (stage 5), pivot 2 * (g0)^1
+after pass 5: pivots by stage {5: 1}; polynomials left by stage {}; unknowns in them [] (0.7s)
+   pass 6: ni3  from D[1,0,1]  (stage 6), pivot -6 * (g0)^3
+after pass 6: pivots by stage {5: 1, 6: 1}; polynomials left by stage {}; unknowns in them [] (0.7s)
+   pass 7: ni4  from D[0,0,3]  (stage 7), pivot -96 * (g0)^5
+after pass 7: pivots by stage {5: 1, 6: 1, 7: 1}; polynomials left by stage {7: 3}; unknowns in them ['a2v', 'a3v', 'nr2', 'nr3', 'nr4', 's1v', 's2v'] (0.8s)
+   pass 8: ni5  from D[1,0,3]  (stage 8), pivot -480 * (g0)^7
+after pass 8: pivots by stage {5: 1, 6: 1, 7: 1, 8: 1}; polynomials left by stage {7: 3, 8: 5}; unknowns in them ['a2v', 'a3v', 'a4v', 'nr2', 'nr3', 'nr4', 'nr5', 's1v', 's2v', 's3v'] (0.9s)
+   pass 9: ni6  from D[0,0,5]  (stage 9), pivot 5760 * (g0)^9
+after pass 9: pivots by stage {5: 1, 6: 1, 7: 1, 8: 1, 9: 1}; polynomials left by stage {7: 3, 8: 5, 9: 16}; unknowns in them ['a2v', 'a3v', 'a4v', 'a5v', 'nr2', 'nr3', 'nr4', 'nr5', 'nr6', 's1v', 's2v', 's3v', 's4v'] (0.9s)

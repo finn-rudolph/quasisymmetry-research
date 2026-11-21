@@ -1,0 +1,21 @@
+export built (29.4s)
+(1) U6: D[1,1,0] - h0 D[0,0,1] == 0: True;   12 D[0,3,0] + (8 h0 - g0) D[0,0,1] == 0: True
+(2) relations R[i,j,k] = 2(k+1) T[i,j,k+1] + (j+1) D[i,j+1,k], degree w-5, j+k even
+   stage 5: 1 raw rows, 1 relations (0 not identically zero), all free of ['a2v', 'ni2', 'nr2', 's1v']: True;  raw - relations = 0
+   stage 6: 2 raw rows, 1 relations (1 not identically zero), all free of ['a3v', 'ni3', 'nr3', 's2v']: True;  raw - relations = 1
+   stage 7: 8 raw rows, 4 relations (4 not identically zero), all free of ['a4v', 'ni4', 'nr4', 's3v']: True;  raw - relations = 4
+   stage 8: 8 raw rows, 4 relations (4 not identically zero), all free of ['a5v', 'ni5', 'nr5', 's4v']: True;  raw - relations = 4
+   stage 9: 18 raw rows, 9 relations (9 not identically zero), all free of ['a6v', 'ni6', 'nr6', 's5v']: True;  raw - relations = 9
+   stage 10: 18 raw rows, 9 relations (9 not identically zero), all free of ['a7v', 'ni7', 'nr7', 's6v']: True;  raw - relations = 9
+(3) stage 6 (1 non-trivial relations; Singular 0.1s):
+      R[1,0,0] in lower-stage ideal: 1
+(3) stage 7 (4 non-trivial relations; Singular 0.1s):
+      R[2,0,0] in lower-stage ideal: 1
+      R[0,2,0] in lower-stage ideal: 1
+      R[0,1,1] in lower-stage ideal: 1
+      R[0,0,2] in lower-stage ideal: 1
+(3) stage 8 (4 non-trivial relations; Singular 240.2s):
+      TIMEOUT
+(3) stage 9 (9 non-trivial relations; Singular 240.6s):
+      TIMEOUT
+done 511.3s
