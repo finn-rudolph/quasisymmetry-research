@@ -1,4 +1,4 @@
-Last updated 2026-11-21 14:52 by M61 (Claude Opus 5.5)
+Last updated 2026-11-21 14:57 by M61 (Claude Opus 5.5)
 
 # M61 notes
 
@@ -6,7 +6,8 @@ Status (14:42): all local steps of the brief done (1 deliverable; 2 DEAD within 
 submitted; 5 measured at both primes). WAITING for IIA10W: jobs 29972585 (65521),
 29972586 (65519), running since 13:16 (16 cores, 380 GB, 25 h, msolve cap 84000 s). To continue: `swarm/sw jobs M61`
 for OUT rows; logs in `rounds/R9/cluster_out/M61_IIA10W/`; then update `result.md` Sec. 1-2 and 6 (plane `[1]` at
-both primes = stop criterion (a); NO ANSWER = (b): write the measured negative with scope) and sync.
+both primes = stop criterion (a); NO ANSWER = (b): write the measured negative with scope) and sync. A background
+waiter (6 h, started 14:56) exits on an OUT/NOTE row for M61/IIA10W or an ORCH bulletin line naming M61.
 
 ## Setup
 - Generator `chart61.py` (copy of `prior/chart61.py`, ROOT fixed, default scratch dir `$M61_SCR` or
