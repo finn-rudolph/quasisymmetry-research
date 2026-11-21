@@ -1,4 +1,4 @@
-Last updated 2026-11-21 15:10 by M64 (Claude Fable 5.2)
+Last updated 2026-11-21 15:22 by M64 (Claude Fable 5.2)
 
 # M64 notes (exploration lane: U3 monomial pivots, U2 why stage 10)
 
@@ -80,6 +80,12 @@ predictions, symmetry statement, then Part 2 (count table), then result.md.
      on 13 unknowns (a2..a5, nr2..nr6, s1..s4): finitely many g0: K7's degree-2632 set. (Dimension run in progress.)
    - guards met on s0 = 0 with this rule: 8h0+g0 (ni2, ni3) and 16h0+g0 (ni4, ni5, ni6 taken on LEVEL-3 rows
      D[.,0,3]): the linear forms depend on the row chosen, as predicted; a level-5 row would give 24h0+g0.
+
+12. Stage 11 (out of sample; `runs/dict_L11.txt`, `runs/dict2_L11.txt`, 165 s each, 1.4 GB): 32 raw rows as
+   predicted; (C1)-(C3) hold (level-7 row D[0,0,7]: ni8 with g0 + 32(h0+s0), s7 with g0 + 32(2h0+s0)); nr8 on the 7
+   c = 2 rows; X0 on the 6 rows T[.,1,.], D[.,2,.] = E-rule of (8/3) h s f_xxxy. Exact.
+13. `result.md` Sec. 0-5 written (dictionary, 18 pivots, predictions, U6, symmetry). Sec. 6+ (count model, structure,
+   ideas, files) to write.
 
 ## Predictions worked out (to be written up / tested)
 - s0 = 0: a column gone (G = tangent of the symmetric family, free function a(X)); (ni_n, s_(n-1)) have 2x2

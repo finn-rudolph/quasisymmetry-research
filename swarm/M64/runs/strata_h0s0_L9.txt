@@ -9,3 +9,31 @@ after pass 7: pivots by stage {5: 1, 6: 1, 7: 1}; polynomials left by stage {7: 
 after pass 8: pivots by stage {5: 1, 6: 1, 7: 1, 8: 1}; polynomials left by stage {7: 3, 8: 5}; unknowns in them ['a2v', 'a3v', 'a4v', 'nr2', 'nr3', 'nr4', 'nr5', 's1v', 's2v', 's3v'] (0.9s)
    pass 9: ni6  from D[0,0,5]  (stage 9), pivot 5760 * (g0)^9
 after pass 9: pivots by stage {5: 1, 6: 1, 7: 1, 8: 1, 9: 1}; polynomials left by stage {7: 3, 8: 5, 9: 16}; unknowns in them ['a2v', 'a3v', 'a4v', 'a5v', 'nr2', 'nr3', 'nr4', 'nr5', 'nr6', 's1v', 's2v', 's3v', 's4v'] (0.9s)
+guards ['g0']
+   left: stage 7 T[2,1,0]  18 terms, degree 6
+   left: stage 7 T[0,0,3]  42 terms, degree 7
+   left: stage 7 D[2,0,1]  74 terms, degree 8
+   left: stage 8 D[1,2,1]  74 terms, degree 9
+   left: stage 8 T[3,1,0]  79 terms, degree 9
+   left: stage 8 T[1,0,3]  142 terms, degree 10
+   left: stage 8 D[1,1,2]  142 terms, degree 10
+   left: stage 8 D[3,0,1]  230 terms, degree 11
+   left: stage 9 D[2,3,0]  78 terms, degree 9
+   left: stage 9 D[0,4,1]  79 terms, degree 9
+   left: stage 9 T[2,3,0]  80 terms, degree 10
+   left: stage 9 D[0,2,3]  142 terms, degree 10
+   left: stage 9 T[0,2,3]  154 terms, degree 11
+   left: stage 9 D[0,3,2]  154 terms, degree 11
+   left: stage 9 D[4,1,0]  185 terms, degree 10
+   left: stage 9 T[4,1,0]  237 terms, degree 12
+   left: stage 9 T[2,1,2]  240 terms, degree 12
+   left: stage 9 D[2,2,1]  246 terms, degree 12
+   left: stage 9 T[0,0,5]  417 terms, degree 13
+   left: stage 9 D[0,1,4]  418 terms, degree 13
+   left: stage 9 T[2,0,3]  420 terms, degree 13
+   left: stage 9 D[2,1,2]  420 terms, degree 13
+   left: stage 9 D[2,0,3]  619 terms, degree 14
+   left: stage 9 D[4,0,1]  625 terms, degree 14
+Krull dimensions mod 32003 at random parameters {'g0': 31061}; ambient space: 13 unknowns ['a2v', 'a3v', 'a4v', 'a5v', 'nr2', 'nr3', 'nr4', 'nr5', 'nr6', 's1v', 's2v', 's3v', 's4v'] + guard nr2 != 0 (the guard variable is one more coordinate, so dim is that of the open set)
+   TIMEOUT
+done 501.1s
