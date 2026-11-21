@@ -1,130 +1,121 @@
-Last updated 2026-11-21 09:29 by X38 (Codex)
+Last updated 2026-11-21 09:41 by X38 (Codex)
 
-# X38 working notes
+# X38 working notes — completed D3
 
 ## RESUME HERE
 
-Status: exact raw stage-11 export complete in 91 s; symbolic modular core in 81 s.
-Current run: none; sampler and controls complete. Next: finish CORE10 weighted
-degree with N9000, check special lines at certificate primes, and write the costed
-unsubmitted request/result. No plane interpolation campaign has been launched.
-Second prime COMPLETE: same n=1000, d=1583/1591, gcd degree 17 with identical
-multiplicities. Full degasc polynomial identity passes on all 902 rows at both
-2147483647 and 2147483629 (runs/l11_p2_*.txt). Target pruning keeps 844 columns;
-two off-diagonal g-line sample checks have zero residual on all rows, each solve 0.37 s.
-Best tested support weights (2,1,3,2,5,1): n=1000; d=1583 (degasc), 1591
-(degasc_rev), N4000 series about 32 s. Gcd measured in runs/l11_best_gcd.txt.
-Stage11 first weighted FULL coefficient identity PASSES: 943 active rows, 885
-nonzero canonical columns, exact modular polynomial residual zero (runs/l11_wp_verify.txt).
-Stage11 weighted lift n=1083, d=1823 (both independent projections agree,
-all 1083 numerator tails checked). N=4000 series took 39.3 s. This is a substantial
-reduction from n=4577,d=3805, but plane cost still must be measured on coordinate lines.
-Singleton-row peeling removes no columns; target-specific solve pruning remains open.
-Support experiments: stage11 dp gives 3042 columns; wp(2,1,3,2,4,1) gives 1462.
-CORE10 dp gives 6585; wp(2,4,1,3,2,1) gives 2888. Reverse generators changes which
-duplicate rows appear but not total support size. Stage11 degree sorting equals nat.
-Current step: measure stage-11 and reordered lift supports. Baseline from PRIOR_ART.md:
-fixed support has 6585 columns, square rank 4577; in-plane line denominator degrees
-3805 / 3751 for two orders, gcd degree 21. Existing evidence is under prior/.
-Next: read required knowledge and source files, then measure a stage-11 or better-supported
-certificate on (h0,g0,s0)=(3,-7+2t,2+11t). All writes stay in swarm/X38/.
+Status: lane finished under the brief's D3 option. Read result.md for the complete
+report and evidence. No computation is running. No cluster request was registered
+or submitted. Do not restart the lane; the remaining work is a separate campaign.
 
-Two read-only collaborators inspect (a) scaling/boundary geometry and (b) certificate
-algorithm variants. They do not run computations or alter files.
+The last action is a record audit and final `swarm/sw sync X38`. All mathematical
+claims remain unrefereed; no plane or all-parameter statement was decided.
 
-## Initial cautions and reasoning
+## Main measurements
 
-- A single affine line disjoint from an exceptional locus does not prove that locus finite:
-  a curve can meet the line only at infinity, or at removed guard points. The brief labels
-  genericity heuristic; any conclusion about finiteness must retain this qualification.
-- A denominator of one square pivot subsystem measures a selected section of a rectangular
-  linear system. Its zeros need not be obstructions to any certificate. Degree ~3800 versus
-  gcd 21 is strong motivation to change support/sections before reconstructing plane curves.
-- Keep exact algebraic identities distinct from mod-p CLAIMs and timing measurements.
-- Source audit: prior/padedeg.py re-creates Random(seed) for every weight, so its two
-  alleged random combinations are scalar multiples of the same sum. This does not
-  invalidate the printed scalar Pade degrees, but agreement is NOT an independent
-  projection check. M53 per_prime_series has the same pattern, with an additional
-  per-entry numerator-tail check. New probes will use one RNG per weight vector,
-  two independent projections, and check all numerator tails / full rows as feasible.
-- M46 already excludes diagonal scaling symmetry (gradings.py). M60's s0=1 chart
-  retains k0=1/s0; it does not reduce parameter count. Do not repeat that route.
-- Geometric lead from collaborator: in M46's boundary family C2, the odd t^3 term
-  in S2 is proportional to g0+4h0. This is a projection degeneracy, not yet an
-  explanation of fixed-support poles. Compare full coefficient-matrix consistency
-  on g0=2h0 and g0=-4h0 before calling the common factors intrinsic.
-- Complete written proofs now in theorem.md (unrefereed): C2 projection changes from
-  birational to degree two at g=-4h; C4 specializes into C1 at g=2h in weighted
-  projective space; guarded monomial rescaling preserves non-guard certificate poles;
-  rank consistency caveat; explicit counterexamples to finiteness/common-curve
-  conclusions from one affine line.
-- Implementation correction: stage11 core has modular coefficients, so all legs of
-  its calibration use the SAME prime; probe.py enforces source.modulus. Conversion
-  initially rejected flint integer exponents in JSON, fixed by explicit int casts.
+Comparison line: (h,g,s)=(3,-7+2t,2+11t). All Python used swarm/sw run X38,
+cores 8–11, default 3 GB; one heavy process at a time. No network or packages.
 
-## Ranked candidates (provisional, before source inspection)
+| Formulation | Support columns | Square size | Denominator degree |
+|---|---:|---:|---:|
+| Prior CORE10 dp | 6585 | 4577 | reported 3805 / 3751; projection caveat below |
+| CORE10 wp(2,4,1,3,2,1) | 2888 | 2274 | 3376 at first prime; full identity passes |
+| Stage11 dp | 3042 | not pursued | not measured |
+| Stage11 wp(2,1,3,2,4,1) | 1462 | 1083 | 1823 at first prime; full identity passes |
+| Stage11 wp(2,1,3,2,5,1), degasc | 1206 | 1000 | 1583 at both primes |
+| Same, degasc_rev | 1206 | 1000 | 1591 at both primes |
+| Same, degasc_r7 | 1206 | 1000 | 1589 at first prime |
+| Target-pruned first section | 844 | 844 | 1093 on g=101,102 vertical lines |
 
-1. Stage-11 core: additional compatibility equations may permit much smaller lift support.
-2. Alternative generator order / weighted order in point lift, then all original equations.
-3. Remove identically zero canonical-solution entries before inversion (point solves and
-   full-row checks at new plane points). M57 n=210 had only 55 nonzero entries; this can
-   reduce n without changing D. Probe on all formulations retained.
-4. Rectangular polynomial-module approach: cancel apparent denominators by combining
-   sections, if it can avoid reconstructing degree-3800 curves.
-5. Ordinary guarded monomial rescaling is now excluded as a way to lower non-guard D
-   with fixed support/pivots: A'=RAC with diagonal guarded units, so pole valuations
-   off the guards are unchanged. Full proof will be in theorem.md. Different support
-   or birational parameter charts are outside this lemma.
-6. Stage-9 quotient or I1 only after a structural simplification; avoid the known norm wall.
+Primes: 2147483647 and 2147483629. Each modular core was generated at its own
+prime; never interpret one prime's residues at another. All four principal
+stage11 line identities pass on every coefficient row; third order also passes.
+Files: runs/l11_best*_verify.txt, l11_p2*_verify.txt, l11_third_verify.txt,
+l10_wp_verify.txt. The first weighted stage11 identity has 943 active rows;
+the best support has 902 active rows. Zero-cofactor columns account for the rest.
 
-## Measurements
+Thirteen point-lift weights were tested; smallest support 1206, largest 4973.
+Generator reversal and degree sorting did not lower support count. Singleton
+row peeling removed no columns. Degree comparisons were completed only for the
+selected formulations, not every weight.
 
-| Variant | n | line denominator degree | Evidence |
-|---|---:|---:|---|
-| Prior CORE10 degasc | 4577 | 3805 | prior/padedeg_gl_degasc_N8000.txt (one prime) |
-| Prior CORE10 degasc_rev | 4577 | 3751 | prior/padedeg_gl_degasc_rev_N9000.txt (one prime) |
-| Stage11 normal/reverse/x-degree lift | pending | pending | runs/l11_*_support.txt: 3042 cofactor columns, vs 6585 baseline |
-| CORE10 weighted lift | pending | pending | runs/l10_wp_support.txt: 2888 cofactor columns |
-| Stage11 weighted lift | 1083 | 1823 | runs/l11_wp_{support,struct,series,degree}.txt: N4000, 39.3 s, two projections and all tails; D in runs/D_l11_wp.txt |
-| Same, full identity | 885 active columns | 1823 | runs/l11_wp_verify.txt: all 943 active coefficient rows pass (one prime; exact modular check) |
-| CORE10 weighted lift | 2274 | not resolved at N6000 | runs/l10_wp_{struct,series,degree}.txt: 107.6 s; Pade uncertified, not a measured degree |
-| Stage11 weight search | pending | pending | 13 weights: supports 1206..4973; smallest at (2,1,3,2,5,1). Runs/l11_w*_support.txt |
-| Stage11 weights (2,1,3,2,5,1), degasc | 1000 | 1583 | runs/l11_best_degasc_*.txt; two independent projections, all tails |
-| Same, degasc_rev | 1000 | 1591 | runs/l11_best_degasc_rev_*.txt; 32.4 s for N4000 |
-| Same fixed pivots, (3,t,2) | 1000 | 1398 | runs/l11_g_{series,degree}.txt; N3600, 22.94 s, 470 MiB |
-| Same fixed pivots, (3,-7,t) | 1000 | 1093 | runs/l11_s_{series,degree}.txt; N3600, 22.18 s, 451 MiB |
-| Best second prime 2147483629 | 1000 | 1583 / 1591 | runs/l11_p2_*; gcd 17; full degasc identity PASS |
-| Target-pruned best support | 844 | pending new-line calibration | runs/l11_best_prune.txt and l11_best_pruned_struct.txt |
-| Pruned support on (3,101,t) | 844 | 1093 | runs/sample_v101.txt: full identity PASS, 21.76 s wall / 21.98 s CPU / 1.25 GiB peak for ENTIRE sample pipeline, N2300 |
+## Plane calibration and limitation
 
-## Special-factor rank measurements (both certificate primes)
+Reuse the SAME pivots when specializing lines (probe.py rebind). Coordinate
+degrees are deg_g=1398 and deg_s=1093; full polynomial identities on both
+coordinate lines now pass (runs/l11_g_verify.txt and l11_s_verify.txt).
 
-Full weighted support (1206 columns, 1057 coefficient rows), at s=17:
-- g=6: rank(A)=987, rank([A|1])=988, inconsistent. Thus this fixed support cannot
-  certify this fibre, regardless of pivot choice. This is a support obstruction at
-  these sampled points, not an obstruction to AX(i).
-- g=-12: both ranks are 998, consistent, below the sampled generic rank 1000.
-  The simple common pole is NOT a fibre inconsistency here. Lower rank means the
-  local-regularity caveat in theorem.md section 4 applies; do not call it removable.
-Files: runs/special_P_G_rank.txt, P=2147483647/2147483629, G=6/-12.
+Target pruning removes 156 zero columns: two fresh off-diagonal g-line point
+solves check all rows, then exact polynomial identities pass on g=101 and 102.
+The restartable sampler needs about 22–23 seconds end to end and 1.25 GiB peak
+RSS per vertical line, N2300. Evidence: runs/sample_v101.txt, sample_v102.txt,
+sample_v102_restart.txt, and runs/calibration/.
 
-All controls pass in runs/tool_controls.txt: opposite-pole projection catches the
-old equal-weight weakness; planted bivariate curve (including vertical factors)
-reconstructs exactly with ten spare lines and a second horizontal restriction;
-adding 1 to one cofactor changes 64 full coefficient rows and is rejected.
+About 1409 lines/order/prime implies 8.6–9 core-hours for one curve, roughly
+52–55 core-hours for three orders at two primes if remaining coordinate degrees
+are similar. Reserve 70–80 CPU-hours for recovery with calibration/repeats;
+closure is NOT included and remains uncalibrated. The original M57 resultant
+backend would allocate several arrays of tens of GB at this degree.
 
-Best full identity: 902 active coefficient rows, 844 nonzero columns, PASS exactly
-mod first prime (runs/l11_best_verify.txt). Two-order gcd degree 17: s0^9, g0^5,
-(g0-6)^2,(g0+12), interpreted only on the tested line, not as a global common-curve proof.
-Coordinate costs imply about 1408 vertical lines/order/prime at N~2236; complete
-three-order/two-prime campaign still tens of core-hours before closure. Draft request
-will cost the complete campaign, not treat one cheap slice as a plane decision.
+cluster/README.md is a costed, unsubmitted draft with exact first-order commands,
+resource estimates, prerequisites for other orders, and honest outcome gates.
+A single curve would fit the brief's per-order local threshold; the D3 stop
+option is used because the full recovery plus closure is still a substantial,
+partly uncalibrated campaign. This does not declare I4 dead.
 
-## Dead ends and open items
+## Shared factors and exact reasoning
 
-Direct F4 plane runs and known expensive norm elimination are excluded by the brief.
-No cluster requests pending from X38. Generator reversal and x-degree sorting did not
-lower support count; singleton row peeling removed no stage11 weighted pivot columns.
+Two-order gcd degree 17 at BOTH primes: on the comparison line it is
+s^9 g^5 (g-6)^2 (g+12), up to scalar. Third order keeps gcd17 at first prime.
+No inference about the entire bivariate common-curve locus is made.
 
-M63/NOTES.md now exists: it is developing the re-centring/obstruction derivation,
-so X38 does not duplicate I1. M61 has no NOTES.md yet (checked 09:18).
+At (h,s)=(3,17), full-support ranks agree at both primes:
+- g=6: A rank 987, augmented rank 988; this fibre cannot be certified by this
+  learned support, regardless of pivots.
+- g=-12: both ranks 998, below sampled generic rank1000; fibre consistency does
+  not remove a local support obstruction at a rank drop.
+Files: runs/special_P_G_rank.txt. Both ENTIRE special lines are [1] with CORE10
+at the certificate primes in 5.2–5.6 seconds (runs/wline_P_G.txt, two primes,
+one writer). Hence a support obstruction is distinct from an actual jet.
+
+theorem.md has complete, unrefereed proofs:
+1. C2's projection forgetting N3 becomes degree two at g=-4h, generically
+   birational away from it, under hg(g+16h)!=0 and char !=2,3.
+2. C4 meets C1 in the weighted projective boundary at g=2h, s!=0.
+3. Guarded monomial jet/row rescaling with fixed support/pivots leaves all
+   non-guard denominator valuations unchanged.
+4. The denominator ideal is the annihilator of the constant class in the matrix
+   cokernel; a fibre rank test needs care at rank drops.
+5. A fixed affine line can miss a curve. The brief's finiteness inference, and
+   inference of all shared curves from one line gcd, are not established.
+
+Boundary coincidences do not prove causation of the certificate poles.
+M46 already excluded generatorwise diagonal scaling symmetry; s0=1 still retains
+k0=1/s0. I1 is being developed by M63; the known expensive stage9 norm route was
+not repeated. A rectangular-module approach remains open, not measured here.
+
+## Tools, controls, and reproducibility
+
+Principal replay: bash swarm/X38/reproduce.sh. Scripts: probe.py (support/order/
+series/verification/rank/pruning), plane_samples.py (restartable line sampling
+and provisional curve interpolation), validate_tools.py, audit_record.py.
+Large regenerated objects live in work/ and are ignored. Small evidence is in runs/.
+
+Corrections found:
+- prior/padedeg.py re-seeds for every weight: two seeds only rescale one sum.
+  Its scalar degree observations are not two independent projections. New code
+  uses real independent weight vectors and checks every numerator tail.
+- Full-line verification is stronger: multiply all cofactors by all original
+  rows and check the untruncated polynomial residual. Reviewer hardening also
+  rejects zero D and mismatched characteristic or series dimension.
+- Controls pass: opposite poles with zero sum; planted curve including vertical
+  factors with ten spare lines and another horizontal restriction; +1 numerator
+  fault rejected (64 bad rows); zero denominator rejected.
+- Initial stage11 JSON serialization needed explicit int conversion of flint
+  exponents. This was corrected before any mathematical measurement.
+- v101 and v102 calibration manifests span a metadata-format improvement; do not
+  assemble that mixed demonstration folder. The draft campaign uses a fresh folder.
+
+Interpolation output alone is still a CLAIM: exact identities on finitely many
+vertical lines do not prove a global identity without adequate degree bounds
+or reconstructed cofactors. Full plane closure, h=0, all parameters and Q are open.

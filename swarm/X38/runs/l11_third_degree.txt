@@ -1,0 +1,5 @@
+START 2026-11-21 09:34 degree
+PADE P 2147483647 N 4000 n 1000 seed 5 numerator 1584 denominator 1589 certain True
+PADE P 2147483647 N 4000 n 1000 seed 6 numerator 1584 denominator 1589 certain True
+ALL_NUMERATOR_TAILS_OK 1000 maximum_degree 1584
+DENOMINATOR degree 1589 sha256 0891afdca4e81a59264036d9b3606bd6214a3d7d7f2b5a5b84737fa9cff3a5b2

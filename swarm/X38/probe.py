@@ -1,4 +1,4 @@
-# Last updated 2026-11-21 09:17 by X38 (Codex)
+# Last updated 2026-11-21 09:39 by X38 (Codex)
 """X38 fixed-support experiments. Run only through swarm/sw run X38.
 
 support SYS SUPP --polyorder nat|rev|xasc|xdesc|wasc|wdesc --weights 2,4,1,3,2,1
@@ -258,10 +258,13 @@ def verify(a):
     S,polys,st,pu,ent,one,n=cl.load_struct(a.system,a.structure)
     Z=np.load(a.series)
     P,t0,X=int(Z['P']),int(Z['t0']),Z['ser'].astype(np.int64)
+    assert S.get('source',{}).get('modulus',P)==P, 'system/series modulus mismatch'
+    assert X.ndim==2 and X.shape[1]==n, 'series/pivot dimension mismatch'
     lines=open(a.denominator).read().splitlines()
     if lines[0].startswith('Last updated'):lines=lines[1:]
     assert lines[0]=='P %d'%P
     D=nmod_poly(list(map(int,lines[1].split())),P)
+    assert D, 'zero denominator is not a certificate'
     ds=D.compose(nmod_poly([t0,1],P))
     N=X.shape[0]
     ns=[nmod_poly(list(map(int,X[:,j])),P).mul_low(ds,N) for j in range(n)]

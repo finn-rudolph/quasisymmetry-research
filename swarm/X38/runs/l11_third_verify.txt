@@ -1,0 +1,2 @@
+START 2026-11-21 09:36 verify
+FULL_IDENTITY PASS P 2147483647 rows 902 bad_rows 0 active_columns 844 D_degree 1589 system_sha256 5c555bf768036133ccf6e4dd71a789692fec548e7b0e9fc6c9a395b1f5a1ad70 structure_sha256 808fddc1f387180d5f9f1e2582b4bc98fffc212559d8496f918ed3a725de45a2 denominator_sha256 7694d1eaa6500a06e797ffe230ae756fc6939ebb71439c6464f1a7ece4e067ce

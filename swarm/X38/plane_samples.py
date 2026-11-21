@@ -1,4 +1,4 @@
-# Last updated 2026-11-21 09:24 by X38 (Codex)
+# Last updated 2026-11-21 09:34 by X38 (Codex)
 """Restartable denominator-curve sampler for the plane h0=3 (X38, mod p).
 
 Run via swarm/sw run X38. Sample writes D plus a completion manifest only after
@@ -46,7 +46,10 @@ def sample(a):
     start=time.time()
     out=owned(a.outdir);out.mkdir(parents=True,exist_ok=True)
     assert all(c.isalnum() or c in '_-.' for c in a.tag)
-    signature=dict(core=probe.cl.sha256_file(a.core),structure=probe.cl.sha256_file(a.structure),
+    st=json.load(open(a.structure))
+    basis=dict(pivot_unknowns=st['pivot_unknowns'],pivot_monomials=st['pivot_monomials'])
+    basis_sha=hashlib.sha256(json.dumps(basis,sort_keys=True).encode()).hexdigest()
+    signature=dict(core=probe.cl.sha256_file(a.core),structure=basis_sha,
                    axis=a.axis,fixed=a.fixed,N=a.N)
     key=hashlib.sha256(json.dumps(signature,sort_keys=True).encode()).hexdigest()
     df=out/(a.tag+'.D.txt');mf=out/(a.tag+'.meta.txt')
@@ -72,6 +75,7 @@ def sample(a):
     _,D=load_den(tempd)
     os.replace(tempd,df)
     meta=dict(key=key,signature=signature,P=P,axis=a.axis,fixed=a.fixed,
+              structure_file_sha256=probe.cl.sha256_file(a.structure),
               degree=D.degree(),D_file=df.name,D_sha256=probe.cl.sha256_file(df),
               seconds=dict(convert=conversion,series=series_time,checking=checking,total=time.time()-start),
               maxrss_kb=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,

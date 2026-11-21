@@ -7,4 +7,6 @@ ASSEMBLED INTERPOLATION CLAIM P 65521 bidegree 3 3 total_degree 5 terms 7 spare 
 CONTROL interpolation recovers planted curve including vertical factors
 FULL_IDENTITY FAIL P 2147483647 rows 902 bad_rows 64 active_columns 844 D_degree 1583 system_sha256 5c555bf768036133ccf6e4dd71a789692fec548e7b0e9fc6c9a395b1f5a1ad70 structure_sha256 7fe52b6e12ad495ec4446da6a39c7831e0a0e115c6e1c00e68b06d32e7459dd0 denominator_sha256 73968f7d83fc348cf0bcfd98000457a55d38691e44106a99ab48f4566478a923
 CONTROL numerator +1 fault rejected by full-row checker
+CONTROL zero denominator rejected
 ALL CONTROLS PASS
+[sw] 10 min since your last sync: update swarm/X38/NOTES.md, then run  swarm/sw sync X38 <TAG> "..."

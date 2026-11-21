@@ -1,4 +1,4 @@
-# Last updated 2026-11-21 09:26 by X38 (Codex)
+# Last updated 2026-11-21 09:39 by X38 (Codex)
 """Focused controls: cancellation-prone Pade projection, curve interpolation,
 and a deliberate numerator fault in the measured certificate checker.
 Run through swarm/sw run X38; outputs stay in this lane's work directory.
@@ -51,4 +51,14 @@ except AssertionError as e:
     print('CONTROL numerator +1 fault rejected by full-row checker',flush=True)
 else:
     raise AssertionError('fault was not detected')
+(root/'zero.D.txt').write_text('Last updated %s by X38 (Codex)\nP 2147483647\n0\n'%probe.stamp())
+try:
+    probe.verify(NS(system='swarm/X38/work/l11.json',structure='swarm/X38/work/l11_best_degasc.st',
+                    series='swarm/X38/work/l11_best_degasc_ser_2147483647.npz',
+                    denominator=str(root/'zero.D.txt'),fault=False))
+except AssertionError as e:
+    assert str(e)=='zero denominator is not a certificate'
+    print('CONTROL zero denominator rejected',flush=True)
+else:
+    raise AssertionError('zero denominator was accepted')
 print('ALL CONTROLS PASS',flush=True)

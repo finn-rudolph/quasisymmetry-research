@@ -1,0 +1,3 @@
+START 2026-11-21 09:39 verify
+FULL_IDENTITY PASS P 2147483647 rows 902 bad_rows 0 active_columns 844 D_degree 1093 system_sha256 18afc9e11714b7f60d39c59f7f5322b6a15097e49102e60f5d3985861d5393b2 structure_sha256 fa4b04f4b7f296d78c6875b0f02d00132b8a98783f27c88de64356b45ce8654f denominator_sha256 ecdcd73129eac5e5a274645035a92aa78393e7d1ba305812439c9192b180512e
+[sw] 10 min since your last sync: update swarm/X38/NOTES.md, then run  swarm/sw sync X38 <TAG> "..."

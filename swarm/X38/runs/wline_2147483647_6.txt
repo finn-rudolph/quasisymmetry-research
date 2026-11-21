@@ -1,0 +1,2 @@
+P 2147483647 line ['3,0', '6,0', '0,1'] weights [2, 4, 1, 3, 2]: polys 19, sha 954d9d534c6b9b5d
+unit True, 5.5 s, rss 0.10 GB
