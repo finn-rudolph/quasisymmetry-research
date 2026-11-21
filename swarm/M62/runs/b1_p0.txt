@@ -1,0 +1,12 @@
+== b1_p0: QEng(10, 1, -2, 3/2, n2zero=0); stored None
+b1_p0_harm_gen             exit 0   11.2s
+    qexp QEng(10, 1, -2, 3/2, n2zero=0): 53 conditions, stage counts {5: 1, 6: 1, 7: 7, 8: 8, 9: 18, 10: 18}, pending [] (0.3s)
+    e50: 55 conditions, stage counts {5: 1, 6: 2, 7: 8, 8: 8, 9: 18, 10: 18}, labels [(5, 'D[0,0,1]'), (6, 'D[1,0,1]'), (6, 'D[1,1,0]'), (7, 'T[0,0,3]'), (7, 'T[2,1,0]'), (7, 'D[0,0,3]'), (7, 'D[0,1,2]'), (7, 'D[0,2,1]'), (7, 'D[0,3,0]'), (7, 'D[2,0,1]'), (7, 'D[2,1,0]'), (8, 'T[1,0,3]'), (8, 'T[3,1,0]'), (8, 'D[1,0,3]'), (8, 'D[1,1,2]'), (8, 'D[1,2,1]'), (8, 'D[1,3,0]'), (8, 'D[3,0,1]'), (8, 'D[3,1,0
+    wrote /tmp/claude-1000/-home-d92-Code-mhd/67fe763b-ccb5-459c-80d4-fcdf4052e1b3/scratchpad/m62/partB/b1_p0_e50.sing sha256 4c27e7d989b0aa72a791a08e1a2edce7cf19289a755ed03c1bf8cb6697e7f62a (11.2s)
+b1_p0_qexp_dump            exit 0    0.5s
+    qexp QEng(10, 1, -2, 3/2, n2zero=0): 53 conditions, stage counts {5: 1, 6: 1, 7: 7, 8: 8, 9: 18, 10: 18}, pending []; variables ['a2v', 'a3v', 'a4v', 'a5v', 'a6v', 'a7v', 's1v', 's2v', 's3v', 's4v', 's5v', 's6v', 'nr2', 'nr3', 'nr4', 'nr5', 'nr6', 'nr7', 'ni2', 'ni3', 'ni4', 'ni5', 'ni6', 'ni7']
+    wrote /tmp/claude-1000/-home-d92-Code-mhd/67fe763b-ccb5-459c-80d4-fcdf4052e1b3/scratchpad/m62/partB/b1_p0_qexp_fresh.json sha256 8754e8b1831a0329ccccacf43492aa4c31a744d9d709abab0c03ee3e41e3e08b (0.4s)
+b1_p0_flint                exit 0    0.3s
+    A1 FLINT: PASS (every qexp row = monomial * an e50 row of the same stage; the other e50 rows are duplicates of qexp rows of lower or equal stage)
+b1_p0_sing                 exit 0    0.3s
+    A1 SINGULAR: PASS (every qexp row = term * an e50 row of the same stage; the other e50 rows are duplicates of qexp rows of lower or equal stage)

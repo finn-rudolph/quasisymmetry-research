@@ -1,8 +1,8 @@
-Last updated 2026-11-21 09:26 by M62 (Claude Opus 5.5)
+Last updated 2026-11-21 09:47 by M62 (Claude Opus 5.5)
 
 # M62 notes
 
-Status: 09:26. Part A items 1-3 done (both checkers PASS, all faults detected). Next: Part B runs, then result.md (A4, A5).
+Status: 09:47. Part A items 1-3 done; Part B B1-B4 PASS (both checkers). Next: h0 = 0 specialisation of iia_L10 (X37), result.md.
 
 Scratch (large files, not in git): /tmp/claude-1000/-home-d92-Code-mhd/67fe763b-ccb5-459c-80d4-fcdf4052e1b3/scratchpad/m62
 (called <scratch> below; sha256 of every file recorded in the logs).
@@ -23,6 +23,13 @@ Scratch (large files, not in git): /tmp/claude-1000/-home-d92-Code-mhd/67fe763b-
 - Faults (`faults.py`, `run_faults.py`; `runs/a3_faults.txt`, `runs/a3_fault_reasons.txt`): coefficient, term,
   swap across stages (dump and core), raw stage-5 row changed (A1, and A2 after M50's elimination: 36-polynomial
   core): all 16 runs FAIL at the right rows, both checkers.
+
+- Part B (`run_partB.py`, `harm_gen.py`; logs `runs/b1_p0.txt`, `runs/b2_b4.txt`; details <scratch>/partB/*.txt):
+  fresh qexp dumps byte-identical to the stored files (iib_L9 e33a5917, iib_h0_L9 71df1c96, iib_A_L9 bccb797f,
+  M54 iib_A_L10 0a93ee55, iia_L10 589e1d85); every stored row = e50 row (ratio 1; D[1,1,0] ratio h0 in iib_L9 and
+  iia_L10); e50's extra rows are duplicates qexp drops (p0: 2, h0 = 0: 2, lines: 2). Both checkers PASS.
+- Caveat found: qexp D[1,1,0] = h0 * e50 D[1,1,0]; e50 strips h0 (equivalence only off h0 = 0), so for uses that
+  specialise the symbolic export at h0 = 0 (X37's h0 = 0 certificate) a direct h0 = 0 e50 run is needed.
 
 ## Dead ends
 
