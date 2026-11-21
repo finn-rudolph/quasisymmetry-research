@@ -1,0 +1,22 @@
+cluster_out.py copy of job 29972488 (request X38/plane_closure), 11-21 15:28 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+29972488|X38-merge-2147483629|mit_preemptable|FAILED|2:0|00:03:11|01:00:00|2026-11-21T15:19:33|2026-11-21T15:22:44|0|node1298|1|4G||~/orcd/scratch/orch/mhd|~
+29972488.batch|batch||FAILED|2:0|00:03:11||2026-11-21T15:19:33|2026-11-21T15:22:44||node1298|1||696756K||
+29972488.extern|extern||COMPLETED|0:0|00:03:11||2026-11-21T15:19:33|2026-11-21T15:22:44||node1298|1||||
+
+== Slurm log merge_2147483629.out (1135 bytes, found via sacct StdOut); path ~
+host node1298 job 29972488 start 2026-11-21T15:19:50-05:00: X38_SCHEDULER=1 bash swarm/X38/cluster/plane_campaign.sh merge 2147483629
+[0.081s] INPUT swarm/X38/work/plane_campaign/2147483629/degasc/D.npz sha256 71395ba74a03ba3227f4e8b63c2233268c6e5bdad2062532375e8ea3c713992f
+[0.100s] INPUT swarm/X38/work/plane_campaign/2147483629/degasc_rev/D.npz sha256 e66d0614566218c7f03334ee9f250e8c0850e5bc77f2a9c844ab3997347e74b6
+[0.127s] INPUT swarm/X38/work/plane_campaign/2147483629/degasc_r7/D.npz sha256 8f1da4800b6bdaedfcf1de728b29165319b06099c03b515d5e2c848656e4b6cb
+[3.204s] STRIP [('x', 9), ('y', 5), (6, 2), (-12, 1)] shape (1085, 1391) total 1566
+[6.228s] STRIP [('x', 9), ('y', 6), (6, 2), (-12, 1)] shape (1088, 1397) total 1573
+[9.242s] STRIP [('x', 9), ('y', 6), (6, 2), (-12, 1)] shape (1086, 1397) total 1571
+[19.252s] BIVARIATE_GCD degree 0 terms 1 seconds 9.991091966629028
+[47.097s] PAIR MIXTURE 1 original plus 2 times other; coprime gcd checked
+[167.189s] PROJECTION gcd_degree 120458 residual_degree 2318
+[167.189s] CLOSURE OPEN shared curve or residual fibre needs original-jet closure
+rc=2 end 2026-11-21T15:22:43-05:00
+

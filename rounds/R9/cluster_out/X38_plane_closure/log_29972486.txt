@@ -1,0 +1,39 @@
+cluster_out.py copy of job 29972486 (request X38/plane_closure), 11-21 15:28 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+29972486|X38-res-2147483629-1|mit_preemptable|COMPLETED|0:0|01:58:35|04:00:00|2026-11-21T13:16:22|2026-11-21T15:14:57|0|node1306|1|4G||~/orcd/scratch/orch/mhd|~
+29972486.batch|batch||COMPLETED|0:0|01:58:35||2026-11-21T13:16:22|2026-11-21T15:14:57||node1306|1||1862908K||
+29972486.extern|extern||COMPLETED|0:0|01:58:35||2026-11-21T13:16:22|2026-11-21T15:14:57||node1306|1||||
+
+== Slurm log res_2147483629_1.out (2423 bytes, found via sacct StdOut); path ~
+host node1306 job 29972486 start 2026-11-21T13:16:24-05:00: X38_SCHEDULER=1 bash swarm/X38/cluster/plane_campaign.sh resultant 2147483629 1
+[0.016s] INPUT swarm/X38/work/plane_campaign/2147483629/degasc/D.npz sha256 71395ba74a03ba3227f4e8b63c2233268c6e5bdad2062532375e8ea3c713992f
+[0.024s] INPUT swarm/X38/work/plane_campaign/2147483629/degasc_rev/D.npz sha256 e66d0614566218c7f03334ee9f250e8c0850e5bc77f2a9c844ab3997347e74b6
+[0.032s] INPUT swarm/X38/work/plane_campaign/2147483629/degasc_r7/D.npz sha256 8f1da4800b6bdaedfcf1de728b29165319b06099c03b515d5e2c848656e4b6cb
+[3.009s] STRIP [('x', 9), ('y', 5), (6, 2), (-12, 1)] shape (1085, 1391) total 1566
+[5.995s] STRIP [('x', 9), ('y', 6), (6, 2), (-12, 1)] shape (1088, 1397) total 1573
+[9.014s] STRIP [('x', 9), ('y', 6), (6, 2), (-12, 1)] shape (1086, 1397) total 1571
+[18.584s] BIVARIATE_GCD degree 0 terms 1 seconds 9.552621126174927
+[38.270s] PAIR MIXTURE 1 original plus 2 times other; coprime gcd checked
+[449.857s] samples 131072 / 2229087 eval_s 219.24 resultant_s 192.27
+[868.203s] samples 262144 / 2229087 eval_s 445.19 resultant_s 384.65
+[1283.224s] samples 393216 / 2229087 eval_s 667.74 resultant_s 577.1
+[1694.711s] samples 524288 / 2229087 eval_s 887.16 resultant_s 769.15
+[2106.749s] samples 655360 / 2229087 eval_s 1107.04 resultant_s 961.28
+[2518.707s] samples 786432 / 2229087 eval_s 1326.7 resultant_s 1153.57
+[2930.863s] samples 917504 / 2229087 eval_s 1546.69 resultant_s 1345.71
+[3343.004s] samples 1048576 / 2229087 eval_s 1766.61 resultant_s 1537.92
+[3754.713s] samples 1179648 / 2229087 eval_s 1985.91 resultant_s 1730.31
+[4165.947s] samples 1310720 / 2229087 eval_s 2205.03 resultant_s 1922.41
+[4577.796s] samples 1441792 / 2229087 eval_s 2424.7 resultant_s 2114.57
+[4989.561s] samples 1572864 / 2229087 eval_s 2644.03 resultant_s 2306.99
+[5401.270s] samples 1703936 / 2229087 eval_s 2863.24 resultant_s 2499.47
+[5813.825s] samples 1835008 / 2229087 eval_s 3083.44 resultant_s 2691.81
+[6225.983s] samples 1966080 / 2229087 eval_s 3303.23 resultant_s 2884.15
+[6638.589s] samples 2097152 / 2229087 eval_s 3523.42 resultant_s 3076.55
+[7050.648s] samples 2228224 / 2229087 eval_s 3743.11 resultant_s 3268.9
+[7110.471s] RESULTANT degrees 1566 1573 bound 2229066 actual 2192834 eval_s 3745.425 resultant_s 3270.165 interpolate_s 56.18 peak_KiB 1853108
+[7111.695s] RESULTANT JOB COMPLETE pair 1 NOT a plane decision
+rc=0 end 2026-11-21T15:14:56-05:00
+
