@@ -1,13 +1,29 @@
-Last updated 2026-11-21 14:57 by M61 (Claude Opus 5.5)
+Last updated 2026-11-21 14:55 by M61 (Claude Opus 5.5)
 
 # M61 notes
 
-Status (14:42): all local steps of the brief done (1 deliverable; 2 DEAD within budget; 3 gate passed; 4 request
-submitted; 5 measured at both primes). WAITING for IIA10W: jobs 29972585 (65521),
-29972586 (65519), running since 13:16 (16 cores, 380 GB, 25 h, msolve cap 84000 s). To continue: `swarm/sw jobs M61`
-for OUT rows; logs in `rounds/R9/cluster_out/M61_IIA10W/`; then update `result.md` Sec. 1-2 and 6 (plane `[1]` at
-both primes = stop criterion (a); NO ANSWER = (b): write the measured negative with scope) and sync. A background
-waiter (6 h, started 14:56) exits on an OUT/NOTE row for M61/IIA10W or an ORCH bulletin line naming M61.
+Status (14:55): PAUSED by the orchestrator while IIA10W runs (rules/ORCH.md). No process or wait loop of M61 is
+running (the waiter was killed 14:55).
+
+## RESUME HERE
+- IIA10W: jobs 29972585 (65521; preempted once, restarted from scratch at 14:40) and 29972586 (65519; running since
+  13:16 without restart); 16 cores, 380 GB, 25 h, gen_solve -j 16 -t 84000, out/M61/IIA10W_P. Calibration target l1
+  (orchestrator, 14:55): UNIT at both primes on the cluster, 65521 168.7 s / 1.98 GB, 65519 237.0 s / 1.97 GB, 16
+  threads, input hashes da6145620c9cff99 / 66ed1eb585ada143 (as recorded here; locally 279-285 s on 4 threads).
+- What remains:
+  1. Read the IIA10W outcome (`swarm/sw jobs M61`, `rounds/R9/cluster_out/M61_IIA10W/`): check the plane input hashes
+     against `cluster/README.md` (65521 8b94098febad3175..., 65519 276258d69dae8776...), the generator's core sha256
+     f45b0a4a... and CHART lines (E0 c4), the answer heads, F4 tails, peak RSS.
+  2. If the plane is `[1]` at both primes (stop criterion (a)): cross-checks are already in place (restrictions agree
+     with the decided lines h0 = 1, g0 = 6, l1, l2; pcross at six point-runs, `runs/pts61_*.txt`); write it into
+     `result.md` Sec. 1-2 and 6, post CLAIM, sync, hand back. If `[1]` at one prime only and NO ANSWER at the other
+     (e.g. after a preemption): ask for the second prime again only if its log shows progress (brief: one job per
+     prime; no second vector unless the log shows why).
+  3. If NO ANSWER (stop criterion (b)): write the measured negative with scope into `result.md` (stage 10, M52's chart
+     AN in ratio form, msolve 0.11, weights (4,8,2,2,4), cluster time / memory / F4 degree and pairs from the tails),
+     post DEAD with scope, update Sec. 6 (structural candidates only as notes), sync, hand back.
+  4. A non-unit answer: not sound with -l 44: ask for a `-l 2` rerun of that target before reading it.
+- result.md is complete except the IIA10W outcome (Sec. 1 row for the plane, Sec. 2, Sec. 6 item 1).
 
 ## Setup
 - Generator `chart61.py` (copy of `prior/chart61.py`, ROOT fixed, default scratch dir `$M61_SCR` or

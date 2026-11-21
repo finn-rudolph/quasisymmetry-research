@@ -1,4 +1,4 @@
-Last updated 2026-11-21 14:52 by M61 (Claude Opus 5.5)
+Last updated 2026-11-21 14:55 by M61 (Claude Opus 5.5)
 
 # M61 result: (ii-a) first target, M52's chart AN by weighted F4
 
@@ -31,7 +31,10 @@ one engine (M31's qexp + M52's split core + msolve 0.11) unless stated, CLAIM un
 `cluster/README.md` (formulation, commands, hashes, meaning of each answer), `cluster/gen.sh` (core rebuilt and hashed,
 then the l1 calibration target and the plane, weights (4,8,2,2,4)). Pipeline tested locally on the line target (K37,
 `runs/pipeline_test_65521.txt`). Submitted 13:16 by the orchestrator: 29972585 (65521), 29972586 (65519), 16 cores,
-380 GB, 25 h, mit_preemptable, `-j 16 -t 84000`. Meaning: plane `[1]` at both primes = chart AN decided on the
+380 GB, 25 h, mit_preemptable, `-j 16 -t 84000`; the 65521 job was preempted once and restarted from scratch at 14:40.
+Calibration target l1 on the cluster (orchestrator's report): UNIT at both primes, 168.7 s / 1.98 GB (65521) and
+237.0 s / 1.97 GB (65519), 16 threads, inputs da6145620c9cff99... / 66ed1eb585ada143... (locally 279-285 s on 4
+threads). Lane paused at 14:55 until the plane answers. Meaning: plane `[1]` at both primes = chart AN decided on the
 region; with chart B (ae723db4), the guard lines (dc3541db, c4655d1a) and the exact second target, (AX)(ii-a) at
 stage 10 is complete mod p. NO ANSWER = K70's "planes not" extends to (ii-a) at cluster scale in this order.
 
