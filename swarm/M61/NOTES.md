@@ -1,4 +1,4 @@
-Last updated 2026-11-21 14:19 by M61 (Claude Opus 5.5)
+Last updated 2026-11-21 14:37 by M61 (Claude Opus 5.5)
 
 # M61 notes
 
@@ -91,7 +91,13 @@ l1, input `t5_l123_c15_N_k222.ms`), then the (2,4,1,1,2) default-order l1 rerun 
 - 14:21 Point cross-checks (`pts61.py`, mod 65521) at (5203, 17306) (l1, t = 7), (2288, 7408) (l2, t = 11),
   (777, 4321), (54321, 12345): pcross stage 9 nr2 NON-UNIT vdim 338 (-l 2) and stage 10 nr2 unit at all four; this
   lane's plane charts AN and B specialised with --at, unweighted and (4,8,2,2,4): unit at all four, E0 = c4.
-  `runs/pts61_65521.txt`. CLAIM at points (two engines).
+  `runs/pts61_65521.txt`. At 65519, (5203, 17306) and (777, 4321): the same (`runs/pts61_65519.txt`). CLAIM at points
+  (two engines, two primes).
+- 14:35 STEP 5 (template measurement for X38 / I11): V9 (chart N, the 9 stage-9 rows, nr2 and the guards inverted) plus
+  the informative row c15 on l1, weights (a2v, a3v, nr3) = 2 (prod 8), -l 2 exact, 65521 (input 4c66bbba...):
+  NON-UNIT, vdim 31968 = 8 x 3996, in 802 s, 2.3 GB. So 3996 points of V9 over l1 meet c15 = 0: the special curve
+  {(h0, g0): c15 vanishes at a point of V9} has degree about 4000 (intersection count with a generic line, with
+  multiplicity; chart N includes the chart-B points). `runs/log_t5_l123_c15_N_k222.txt`. measured (one prime).
 - STEP 2 RESULT (DEAD within its budget, 1.5 h): no second formulation or engine decides g0 = 6 locally at 6 GB: X37's
   first chart (DRL dies at 6 GB at 624 s, degree 13, 1106 pairs left; x2 weights explode) and pcross (two weightings,
   no answer in 20 min each). Deliverable 1 stays one engine (qexp + M52's core). The plane's cross-check will be pcross

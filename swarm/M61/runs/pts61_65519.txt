@@ -1,0 +1,3 @@
+# pts61.py --pts '5203,17306;777,4321' --p 65519 (M61, 11-21 14:37)
+PTS {"pt": [5203, 17306], "p": 65519, "pcross_L9_nr2": "NON-UNIT vdim 338", "pcross_L9_sha": "709b2583daf0670a", "pcross_L10_nr2": "unit", "pcross_L10_sha": "b0d38a884c9de894", "M52_AN_u": "unit (E0 c4)", "M52_AN_k": "unit (E0 c4)", "M52_B_u": "unit (E0 c4)", "M52_B_k": "unit (E0 c4)", "seconds": 54.4}
+PTS {"pt": [777, 4321], "p": 65519, "pcross_L9_nr2": "NON-UNIT vdim 338", "pcross_L9_sha": "c2d070ac0a51425a", "pcross_L10_nr2": "unit", "pcross_L10_sha": "109fc4eaadb48c37", "M52_AN_u": "unit (E0 c4)", "M52_AN_k": "unit (E0 c4)", "M52_B_u": "unit (E0 c4)", "M52_B_k": "unit (E0 c4)", "seconds": 54.3}
