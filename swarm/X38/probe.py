@@ -1,4 +1,4 @@
-# Last updated 2026-11-21 09:14 by X38 (Codex)
+# Last updated 2026-11-21 09:17 by X38 (Codex)
 """X38 fixed-support experiments. Run only through swarm/sw run X38.
 
 support SYS SUPP --polyorder nat|rev|xasc|xdesc|wasc|wdesc --weights 2,4,1,3,2,1
@@ -290,6 +290,55 @@ def verify(a):
     assert not bad,'full polynomial certificate identity fails'
 
 
+def rebind(a):
+    """Reuse the same pivots under a new line, never reselecting them."""
+    st=json.load(open(a.structure))
+    S,_=cl.load_system(a.system)
+    st['rebound_from']=st['system_sha256']
+    st['system_sha256']=cl.sha256_file(a.system)
+    st['specialization']=S['source']
+    json.dump(st,open(a.output,'w'))
+    print('REBIND n',len(st['pivot_unknowns']),'system_sha256',st['system_sha256'],flush=True)
+
+
+def gcd_degree(a):
+    pol=[]
+    for filename in a.files:
+        lines=open(filename).read().splitlines()
+        if lines[0].startswith('Last updated'):lines=lines[1:]
+        p=int(lines[0].split()[1])
+        if pol:assert p==P
+        P=p
+        pol.append(nmod_poly(list(map(int,lines[1].split())),P))
+    G=pol[0]
+    for f in pol[1:]:G=G.gcd(f)
+    _,fs=G.factor()
+    print('GCD P',P,'degrees',[f.degree() for f in pol],'gcd_degree',G.degree(),
+          'factors',sorted((f.degree(),e) for f,e in fs),flush=True)
+    print('ROOTS',sorted((-int(f[0])*pow(int(f[1]),-1,P)%P,e) for f,e in fs if f.degree()==1),flush=True)
+
+
+def rank_support(a):
+    """Full fixed-support fibre consistency, retaining all coefficient rows."""
+    from flint import nmod_mat
+    S,polys=cl.load_system(a.system)
+    supp=json.load(open(a.support))['support']
+    P=a.prime
+    assert S.get('source',{}).get('modulus',P)==P
+    L=cl.Linear(polys,supp)
+    M=L.dense_modp(a.point,P)
+    nc=len(L.cols)
+    R,rk=nmod_mat([r+[int(k==L.one)] for k,r in enumerate(M)],P).rref()
+    piv=[];row=0
+    for c in range(nc+1):
+        if row<rk and int(R[row,c]):piv.append(c);row+=1
+    inconsistent=nc in piv
+    print('SUPPORT_RANK P',P,'point',a.point,'shape',len(L.rows),nc,
+          'rank_A',rk-int(inconsistent),'rank_aug',rk,'consistent',not inconsistent,
+          'system_sha256',cl.sha256_file(a.system),
+          'support_sha256',cl.sha256_file(a.support),flush=True)
+
+
 def main():
     ap=argparse.ArgumentParser()
     sp=ap.add_subparsers(dest='mode',required=True)
@@ -311,6 +360,10 @@ def main():
     p=sp.add_parser('peel');p.add_argument('system');p.add_argument('structure');p.add_argument('support')
     p=sp.add_parser('verify');p.add_argument('system');p.add_argument('structure');p.add_argument('series')
     p.add_argument('denominator');p.add_argument('--fault',action='store_true')
+    p=sp.add_parser('rebind');p.add_argument('structure');p.add_argument('system');p.add_argument('output')
+    p=sp.add_parser('gcd');p.add_argument('files',nargs='+')
+    p=sp.add_parser('rank');p.add_argument('system');p.add_argument('support')
+    p.add_argument('--point',type=int,default=1234567);p.add_argument('--prime',type=int,default=2147483647)
     a=ap.parse_args()
     print('START',stamp(),a.mode,flush=True)
     if a.mode=='support':support(a)
@@ -319,6 +372,9 @@ def main():
     elif a.mode=='prune':prune(a)
     elif a.mode=='peel':peel(a)
     elif a.mode=='verify':verify(a)
+    elif a.mode=='rebind':rebind(a)
+    elif a.mode=='gcd':gcd_degree(a)
+    elif a.mode=='rank':rank_support(a)
     else:
         S,_=cl.load_system(a.system)
         assert S.get('source',{}).get('modulus',a.prime)==a.prime

@@ -1,13 +1,18 @@
-Last updated 2026-11-21 09:15 by X38 (Codex)
+Last updated 2026-11-21 09:21 by X38 (Codex)
 
 # X38 working notes
 
 ## RESUME HERE
 
 Status: exact raw stage-11 export complete in 91 s; symbolic modular core in 81 s.
-Current run: probe.py verify of l11_wp.st, l11_wp_ser_2147483647.npz and
-runs/D_l11_wp.txt, full coefficient identity in F_p[t,x], all rows (no pivot-only
-check). SW_TIMEOUT=600, log runs/l11_wp_verify.txt. Expected <1 min, <3 GB.
+Current run: full identity verification of best degasc; convert coordinate lines
+(3,t,2) and (3,-7,t); REUSE SAME PIVOTS using probe.py rebind; N3600 series with
+/usr/bin/time metrics; independent Pade/all tails. Logs runs/l11_{g,s}_*.txt and
+l11_best_verify.txt. SW_TIMEOUT=600 per series, expected ~1 min, <3 GB.
+Best tested support weights (2,1,3,2,5,1): n=1000; d=1583 (degasc), 1591
+(degasc_rev), N4000 series about 32 s. Gcd measured in runs/l11_best_gcd.txt.
+Stage11 first weighted FULL coefficient identity PASSES: 943 active rows, 885
+nonzero canonical columns, exact modular polynomial residual zero (runs/l11_wp_verify.txt).
 Stage11 weighted lift n=1083, d=1823 (both independent projections agree,
 all 1083 numerator tails checked). N=4000 series took 39.3 s. This is a substantial
 reduction from n=4577,d=3805, but plane cost still must be measured on coordinate lines.
@@ -78,8 +83,17 @@ algorithm variants. They do not run computations or alter files.
 | Stage11 normal/reverse/x-degree lift | pending | pending | runs/l11_*_support.txt: 3042 cofactor columns, vs 6585 baseline |
 | CORE10 weighted lift | pending | pending | runs/l10_wp_support.txt: 2888 cofactor columns |
 | Stage11 weighted lift | 1083 | 1823 | runs/l11_wp_{support,struct,series,degree}.txt: N4000, 39.3 s, two projections and all tails; D in runs/D_l11_wp.txt |
+| Same, full identity | 885 active columns | 1823 | runs/l11_wp_verify.txt: all 943 active coefficient rows pass (one prime; exact modular check) |
+| CORE10 weighted lift | 2274 | not resolved at N6000 | runs/l10_wp_{struct,series,degree}.txt: 107.6 s; Pade uncertified, not a measured degree |
+| Stage11 weight search | pending | pending | 13 weights: supports 1206..4973; smallest at (2,1,3,2,5,1). Runs/l11_w*_support.txt |
+| Stage11 weights (2,1,3,2,5,1), degasc | 1000 | 1583 | runs/l11_best_degasc_*.txt; two independent projections, all tails |
+| Same, degasc_rev | 1000 | 1591 | runs/l11_best_degasc_rev_*.txt; 32.4 s for N4000 |
 
 ## Dead ends and open items
 
-No new computation yet. Direct F4 plane runs and known expensive norm elimination are
-excluded by the brief. No cluster requests pending from X38.
+Direct F4 plane runs and known expensive norm elimination are excluded by the brief.
+No cluster requests pending from X38. Generator reversal and x-degree sorting did not
+lower support count; singleton row peeling removed no stage11 weighted pivot columns.
+
+M63/NOTES.md now exists: it is developing the re-centring/obstruction derivation,
+so X38 does not duplicate I1. M61 has no NOTES.md yet (checked 09:18).
