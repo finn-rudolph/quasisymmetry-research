@@ -1,0 +1,31 @@
+VDIM 536
+SHAPE 536 536 536 15
+point (h0,g0,s0) = [2, 65516, 5] mod 65519; T = nr2 + 11 ni2; Singular 7.1 s
+minimal polynomial of T over the fibre: CORE10 side = M40 side: True (degree 536)
+CORE10: non-zero normal forms [5, 6, 8, 9, 12, 15, 17], rank 5
+M40:    rank of F1..F5 = 5
+rank(span CORE10 + span F1..F5) = 6   (5 means: the same 5-dimensional space of functions on the 536 points)
+   F1 in span CORE10: True
+   F2 in span CORE10: True
+   F3 in span CORE10: True
+   F4 in span CORE10: True
+   F5 in span CORE10: False
+rank(span CORE10 + span F1..F4) = 5
+basis of span CORE10: core[5, 6, 8, 9, 17]
+   F1 = [0, 0, -28457, 0, 0] . core[5, 6, 8, 9, 17]  (verified True)
+   F2 = [-11747, 0, 0, 0, 0] . core[5, 6, 8, 9, 17]  (verified True)
+   F3 = [0, 0, -22494, -23494, 0] . core[5, 6, 8, 9, 17]  (verified True)
+   F4 = [-23494, -23519, 31408, 13889, 0] . core[5, 6, 8, 9, 17]  (verified True)
+candidates for the fifth CORE10 function: rank(span CORE10 + F5) = 6
+   rank(CORE10 + F5 + Om*F1..Om*F4) = 9 (9 or less means a combination F5 + Om * sum c_i F_i is in span CORE10)
+   Om*F1 in span(CORE10, F5): False
+   Om*F2 in span(CORE10, F5): False
+   Om*F3 in span(CORE10, F5): True
+   Om*F4 in span(CORE10, F5): False
+   q*F1 in span(CORE10, F5): False
+   q*F2 in span(CORE10, F5): False
+   q*F3 in span(CORE10, F5): False
+   q*F4 in span(CORE10, F5): False
+   q*F5 in span(CORE10, F5): False
+   rank(CORE10 + F1..F5 + all extras) = 14 of 6 + 9
+done (8.2s)

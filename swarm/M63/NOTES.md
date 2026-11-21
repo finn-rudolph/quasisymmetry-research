@@ -1,4 +1,4 @@
-Last updated 2026-11-21 11:20 by M63 (Claude Fable 5.2)
+Last updated 2026-11-21 12:05 by M63 (Claude Fable 5.2)
 
 # M63 notes (lane memory)
 
@@ -108,6 +108,20 @@ free directions in all coordinates), `e1_explore.py` (logs `runs/e1_3_5_7_p32003
    kernel is [xz^5], [xyz^4], [x^3z^3], [xy^2z^3], [x^3yz^2] + [xy^3z^2]; where Omega_0 = 0 a sixth functional l5o
    appears. At h = 0: K falls into span(Re z^5 z), X0 loses its z^3 term: rank <= 3, coker >= 6.
 
+6. **The five functions on V9 and the match with CORE10** (CLAIM: two engines, (3,5,7) mod 65521 and (2,-3,5) mod
+   65519; `e4_functions.py`, `e5_core10_match.py`, logs `runs/e4_*.txt`, `runs/e5_*.txt`).
+   F1 = l1 Phi_6, ..., F4 = l4 Phi_6, F5 = 2240 h s l5o Phi_6 - Omega [x^3z^3] Phi_6 (polynomial form of l5).
+   - M40's engine, every orbit: F1..F5 do not depend on the free or level-9 coordinates (random second evaluation;
+     l5o alone does); "all F_i = 0" agrees with M40's rank test rank [A|b] = rank A; none of the five vanishes at any
+     of the 536 points of either fibre.
+   - The minimal polynomial (degree 536) of T = nr2 + c ni2 over the fibre is the same in CORE10 (Singular, M31's line
+     model) and in M40's engine (q/2, -r/2): the 536 jets are identified.
+   - As functions on the 536 points: F1 = const * core[8]; F2 = const * core[5]; F3 in span(core[8], core[9]);
+     F4 in span(core[5], core[6], core[8], core[9]); F5 is not in span CORE10, but Omega*F3 is in span(CORE10, F5):
+     core[17] = a F5 + b Omega F3 + (constants) . (F1..F4), i.e. CORE10 used another combination of the two z^3 rows
+     as pivot row. So the 5-dimensional span of CORE10's stage-10 normal forms IS span(l1..l4 Phi_6) + one version
+     of the fifth functional: core[8] = [x z^5] Phi_6, core[5] = [x y z^4] Phi_6 up to constants.
+
 **H4 (hand proof of the g-term).** delta_n = g(f). Level-(n+1) response X = -(z^2/2) f_x + z m + X0 (Delta_2 m = 0,
 Delta_2 X0 = f_x), w = grad X - z R0 - (z^2/2) R1 - c(x,y), R0 = (u11 f_x + u12 f_y - (u11 x + u12 y) f_xx - (u21 x - u11 y) f_xy,
 u21 f_x - u11 f_y - (u11 x + u12 y) f_xy - (u21 x - u11 y) f_yy, -f_x), div_2 R0 = 0. Then
@@ -126,5 +140,7 @@ T_(n+1)(eps_n) = -2 Delta_2 R0x = 8 u11 f_xxx + 8 s f_xxy. At invariant jets: 8 
 - all orbits / more slices / special loci (s = 0, 2h+s = 0, h = 0, E_q points, (1,3,39) mod 53): where leading
   coefficients vanish = where the ranks change.
 - independent exact check of the leading terms (sympy from Delta(u.grad F), no M16/M40 code).
-- functionals on V9; match with CORE10 through t = nr2 + c ni2; decision question (norms on a line).
-- optional: M_9 xi = z-type rows in the engine (H2 check).
+- decision question: degree of the zero set of F1 (= core[8]) alone over a line (msolve on CORE10: I_9 + core[8]).
+- H2 check in the engine through Theta: solve M x = (0, c b_z) and compare (x_P, x_u11) with v(y).
+- s = 0: the five constant functionals at (1,6,0); M52's chart through T = nr2.
+- independent exact check of the second-generation terms (sympy from Delta(u.grad F), no M16/M40 code).
