@@ -134,7 +134,8 @@ if 'extra' in D:
     print('   rank(CORE10 + F5 + Om*F1..Om*F4) = %d (9 or less means a combination F5 + Om * sum c_i F_i is in span CORE10)'
           % rank(W + EX[:4]))
     for nm, v in zip(D['extra_names'], EX):
-        print('   %s in span(CORE10, F5): %s' % (nm, rank(W + [v]) == rank(W)))
+        print('   %s in span(CORE10, F5): %s;  in span CORE10 alone: %s'
+              % (nm, rank(W + [v]) == rank(W), rank(SC + [v]) == rank(SC)))
     print('   rank(CORE10 + F1..F5 + all extras) = %d of %d + %d' % (rank(SC + MF + EX), rank(SC + MF), len(EX)))
 # each non-zero core function in terms of F1..F5 (when the spans agree)
 if rank(SC + MF) == rank(MF) == 5:

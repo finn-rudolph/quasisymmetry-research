@@ -1,4 +1,4 @@
-Last updated 2026-11-21 10:20 by M63 (Claude Fable 5.2)
+Last updated 2026-11-21 10:21 by M63 (Claude Fable 5.2)
 
 # M63 result: why stage 10 is five functions on the stage-9 variety (ledger U1)
 
@@ -56,7 +56,7 @@ Delta_2 psi_d = -4(h+s) k_x. The same holds at every level: ker T_(n+1) on the e
 
 ## 3. The z-type rows are the linearised odd system on the re-centring vector (step 1, "prove or disprove")
 
-**Proved (hand proof, elementary).** Psi is a translation-covariant differential operator, so for every polynomial
+**Hand proof (elementary; unrefereed).** Psi is a translation-covariant differential operator, so for every polynomial
 pair y: d_z Psi_(k+1)(y) = D Psi_k(y)[d_z y]. With the Frenet correction rho (an infinitesimal rotation;
 rho.Psi_k(y) = D Psi_k(y)[rho y] vanishes on stage-(k+4) jets) and xi(y) := (d_z + rho) y:
 
@@ -121,6 +121,9 @@ Evidence:
 - *Rank exactly 4.* For h g s != 0: G (c = 1, Re zeta^5), SB (c = 1, x^5), K (c = 2 pivot 1680 h), X0 (c = 3 pivot
   2240 h s) are independent. So rank A = 3 + 4 = 7 and dim coker A = 5 **at every invariant stage-9 jet over
   h g s != 0** (not only at sample orbits; K20 does not apply to this rank because it is an identity in the jet).
+  Evidence: rank <= 4 and rank >= 3 are exact; "= 4" has the evidence level of the X0 pivot (CLAIM symbolic at two
+  primes, exact at six rational points). None of the constants 2688, 336, 1680, 2240 is divisible by a prime > 7,
+  so the statement also holds mod every prime used in the project's censuses.
 - *The 5-dimensional kernel of A*: ker T_10 on the level-9 kernel (Sec. 2, four directions) and F8 with a level-9
   stream compensation. F8 is the level-8 copy of the free level-7 coordinate X0 of stage 9; the same pattern repeats
   one level up at each stage ("4 new top-level directions + 1 persistent harmonic direction"). No symmetry was
@@ -159,8 +162,8 @@ and (2,-3,5) mod 65519 (`e4_functions.py`, `runs/e4_*.txt`; CLAIM).
   At s = 0 that pivot is zero, both c = 3 rows are free, and the left kernel is spanned by coordinate functionals:
   [xz^5], [xyz^4], [x^3z^3], [xy^2z^3], [x^3yz^2] + [xy^3z^2] (the prior-art observation; here for all (h, g) with
   h g != 0 and Omega_0 != 0).
-- **In jet terms.** By Sec. 3 applied c times, the coefficient of z^c x^a y^b in Phi_6 is the c-th derivative along
-  the axis (Frenet-transported) of the z-free part C_(6-c) of the stage-(10-c) condition. The free coordinates
+- **In jet terms.** By Sec. 3 applied c times, the coefficient of z^c x^a y^b in Phi_6 is, up to the factor c!, the
+  c-th derivative along the axis (Frenet-transported) of the z-free part C_(6-c) of the stage-(10-c) condition. The free coordinates
   absorb: all of C_6 (c = 0); the harmonic part and x^5 of d_l C_5; the harmonic part of d_l^2 C_4 and of
   d_l^3 C_3; nothing of d_l^4 C_2, d_l^5 C_1. So the five functions are
   d_l^5 C_1, d_l^4 C_2, Delta_2 d_l^3 C_3, Delta_2 d_l^2 C_4 (corrected), and d_l C_5 modulo (harmonic, x^5):
@@ -185,8 +188,9 @@ and (2,-3,5) mod 65519 (`e4_functions.py`, `runs/e4_*.txt`; CLAIM).
   M40's engine with nr2 = q/2, ni2 = -r/2: the 536 jets are identified (this also confirms ni2 = -r/2 in a second
   engine). As functions on the 536 points:
   F1 = const core[8];  F2 = const core[5];  F3 in span(core[8], core[9]);  F4 in span(core[5], core[6], core[8], core[9]);
-  F5 not in span CORE10, but Omega F3 in span(CORE10, F5): core[17] is the fifth functional with another combination
-  of the two c = 3 rows as pivot row. So **span CORE10 = span(F1, ..., F4) + one version of the fifth**: the two
+  F5 not in span CORE10 and Omega F3 not in span CORE10, but Omega F3 in span(CORE10, F5): a combination
+  F5 + const Omega F3 lies in span CORE10, i.e. core[17] is the fifth functional with another combination of the
+  two c = 3 rows as pivot row. So **span CORE10 = span(F1, ..., F4) + one version of the fifth**: the two
   engines produce the same five functions, and CORE10's rows have jet meanings
   (core[8] = [x z^5] Phi_6, core[5] = [x y z^4] Phi_6 up to constants).
 - **(ii-a), M52's chart AN** (`e10_m52_match.py`, `runs/e10_1_6_0_p65521.txt`; CLAIM, (1,6) mod 65521). The minimal
@@ -250,6 +254,9 @@ and (2,-3,5) mod 65519 (`e4_functions.py`, `runs/e4_*.txt`; CLAIM).
        kk(k)     -> -8 h k_xxy z^2 + (z^1 part)                    (960 h Im zeta^3, 1680 h Im zeta^4, 2688 h Im zeta^5)
        X0        -> (8/3) h s f_xxxy z^3 + (z^2, z^1 parts)        (960 h s Re zeta^2, 2240 h s Re zeta^3, 4480 h s Re zeta^4)
        (2h+s) g(f) - s s(conj) -> 0 on every z-type row;  nothing reaches z^4 and higher,
+
+   (f = Im zeta^n, conj = Re zeta^n, k = Re zeta^(n-1); in the X0 line f = Im zeta^(n-1) and X0 is normalised as
+   (2h+s) g(f) - s s(Re zeta^(n-1)) plus its stream compensation; values listed for L = 9, 10, 11)
 
    and the non-harmonic parts come with the same factors 2(h+2s) and 12(h+2s) (checked at stages 9 and 10). So V9
    is cut out of the stage-8 variety by the five analogous functionals ([z^5], [y z^4], [x^2z^3] + [y^2z^3], ...);

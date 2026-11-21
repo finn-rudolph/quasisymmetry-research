@@ -185,16 +185,14 @@ T_(n+1)(eps_n) = -2 Delta_2 R0x = 8 u11 f_xxx + 8 s f_xxy. At invariant jets: 8 
 
 ## Dead ends
 
-(none yet)
+- Comparing M52's chart rows with the s = 0 functionals as k-spans: not constant combinations (item 10); only N17
+  and c15 match. Reason: the chart's pivots depend on nr2 and s1v.
+- Census by vdim(std(G + f)) per function: too slow; use gcd with the minimal polynomial of a separating T (item 11).
+- No single functional is a unit on the cover (item 11): a decision through one functional is dead.
 
 ## Next steps
 
-- e2: the free-block columns as POLYNOMIALS in the low jet (differentiate the stage-10 polynomials along the canonical
-  directions; no orbit needed): which rows vanish identically, which are constants, dependence on (h,g,s) by slices.
-- all orbits / more slices / special loci (s = 0, 2h+s = 0, h = 0, E_q points, (1,3,39) mod 53): where leading
-  coefficients vanish = where the ranks change.
-- independent exact check of the leading terms (sympy from Delta(u.grad F), no M16/M40 code).
-- decision question: degree of the zero set of F1 (= core[8]) alone over a line (msolve on CORE10: I_9 + core[8]).
-- H2 check in the engine through Theta: solve M x = (0, c b_z) and compare (x_P, x_u11) with v(y).
-- s = 0: the five constant functionals at (1,6,0); M52's chart through T = nr2.
-- independent exact check of the second-generation terms (sympy from Delta(u.grad F), no M16/M40 code).
+None for this lane (finished). Open ends, ideas and suggested routes: `result.md` Sec. 8, 10, 11. The cheapest
+follow-ups: (1) a second prime for `e3_freeblock.py ... 1 9` and `... 1 11` (16 s and 95 s); (2) the odd sector /
+general jets count (prediction 14 at stage 10); (3) the hand proof of the third-generation pivot (8/3) h s f_xxxy;
+(4) identify the essential condition a(l) = [x] C_1(l) with the axis lemma (result.md I-a).
