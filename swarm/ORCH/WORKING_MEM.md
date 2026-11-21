@@ -18,27 +18,24 @@ full `render`); lessons: `knowledge/INDEX.md`; round 8's record: `rounds/R8/RESU
    M41-cen3| M41-CEN3| M47-G4pts| M49-OCERT| M31-LDvD| M55-| M47-G4solve| M37-' bash swarm/ORCH/watch_cluster_local.sh`
    (background; restart after every notification).
 
-## State (21 Nov 09:06)
+## State (21 Nov 11:04)
 
-- M62 (CORE10 = M50's core) ended 09:38, stop criterion met; its referee (Opus xhigh, cores 4-7) running since
-  09:39; then review the diff (`git diff knowledge/ rounds/R9/IDEAS.md`), commit, tell the user.
-- M63 and M62 ended and refereed (committed). M61 running. Two lane slots free: candidates told to the user (ii-a)
-  from the five functionals; the non-symmetric sector (cokernel 14 predicted; (AXG_10)); I14 (exact identity for (AX0)).
-X38 ((AX)(i), plane h0 = 3 by stage-11 certificates;
-  Astra ultra, cores 8-11) idle since 10:16 after its resumed turn (custom resume message in
-  `swarm/.state/X38.resume_msg.txt`; the launcher exits when result.md exists, so resume with `codex exec resume
-  <thread>` as done at 09:46). Its request X38/plane_closure runs in five gated steps (`swarm/X38/cluster/README.md`):
-  1 bootstrap (submitted), 2 recovery arrays (6 sections x ~178 tasks, waves of <= 64 per prime), 3 reduce, 4 four
-  resultants, 5 merge/fibres. Read each gate before the next step; then referee X38 with the answers.
-- M61 ((ii-a) chart AN by weighted F4, I12; Opus max, cores 0-3) launched 21 Nov 09:26 (fourth lane).
-- U1 and B1 were briefed under swapped IDs; the directories and IDs were swapped after the checks (the user swapped
-  the models).
-- Cluster: X38/plane_closure step 1 passed all gates (both primes); steps 2-3 running since 10:34: 6 recovery arrays
-  (36 tasks each, `swarm/ORCH/cluster/index_wave.sh`), 6 reduces chained afterany, sentinel 29954604
-  (X38-recovery-done); watcher watches only the sentinel (`WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3|
-  X38-blk-| X38-red-'`). On the sentinel: read the six reduce logs (GLOBAL_POLYNOMIAL_IDENTITY_PASS, D.npz, recovered
-  total degrees: B <= 2.6e6, eliminated degrees <= 1150); failed array tasks: resubmit those indices (the sampler
-  skips completed lines). Then step 4 (four resultants, 1 core, 4G, 3h; both primes together), step 5 (merge).
+- Lanes (`rounds/R9/LANES.md`): M61 ((ii-a) chart AN by weighted F4, I12; Opus max, cores 0-3) running. M62 and M63
+  ended and refereed (committed). X38 ((AX)(i), plane h0 = 3 by stage-11 certificates; Astra ultra, cores 8-11) idle
+  since 10:16, waiting for its cluster campaign; to resume it use `codex exec resume <thread>` with a custom message
+  (as at 09:46, `swarm/.state/X38.resume_msg.txt`; the launcher exits when result.md exists). Then referee X38.
+- Two lane slots free. Candidates told to the user (21 Nov), not yet chosen: (ii-a) first target from the five
+  constant functionals (I17); the obstruction count at non-symmetric axis jets (I16; (AXG_10), Theorem G); I14 (exact
+  identity for the (AX0) pipelines, Opus, short). The user asked whether the X38 plane decides (i): no (one plane,
+  stage 11, mod p; no route to all parameters); recommended letting the running steps finish, no all-parameter
+  campaign on this route.
+- Cluster: X38/plane_closure (`swarm/X38/cluster/README.md`, five gated steps). Step 1 passed all gates at both
+  primes; steps 2-3 running since 10:34: 6 recovery arrays (36 tasks each, `swarm/ORCH/cluster/index_wave.sh`), 6
+  reduces chained afterany, sentinel 29954604 (X38-recovery-done); the watcher watches only the sentinel
+  (`WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-blk-| X38-red-'`). On the sentinel: read the six
+  reduce logs (GLOBAL_POLYNOMIAL_IDENTITY_PASS, D.npz, recovered total degrees: B <= 2.6e6, eliminated degrees <=
+  1150); failed array tasks: resubmit those indices (the sampler skips completed lines). Then step 4 (four resultants,
+  1 core, 4G, 3 h; both primes together), step 5 (merge, 1 core, 4G, 1 h).
 - Cancelling or otherwise destroying cluster jobs: only on the user's explicit go. `mit_normal` showed week-long
   start estimates on 20 Nov; `mit_preemptable` starts fast but restarts long jobs from scratch.
 
