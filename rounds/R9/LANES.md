@@ -1,10 +1,10 @@
-Last updated 2026-11-20 22:52 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 23:09 by the orchestrator (Claude Opus 5.5)
 
 # Round 9: lanes
 
-Status: opened 20 Nov 09:20 (the user closed round 8). No lane running. Before the first lane: the governance tasks
-of `IDEAS.md` Sec. 2 ("Still to do"). Ideas and the ledger of unexplained regularities: `rounds/R9/IDEAS.md`. Carried over from round 8: M52, stopped,
-waiting for the cluster (item A1). Round 8's refereed record: `rounds/R8/RESULTS.md` (review `RESULTS_REVIEW.md`).
+Status: opened 20 Nov. No lane running; no cluster job running. Process: `rules/` (decisions summarised in `IDEAS.md`
+Sec. 2). Next: the user chooses this round's lanes from B below and `rounds/R9/IDEAS.md` (ideas I1-I6, I11-I13 and
+the ledger U1-U5); explanation lanes for Fable or Astra are noted in `rounds/R10/IDEAS.md`.
 
 ## Open items from round 8 (the user decides which become lanes)
 
@@ -22,23 +22,26 @@ jobs: `rounds/R9/JOBS.md`.
    reformulation (`swarm/M48/REVIEW.md`, Addendum 2026-11-20).
 3. Referee reading still missing (job logs only): M47 G4 / G4G (interpolated export; three untested quadratic guards
    of chart nr3). (M48 chart B at 65519: checked 20 Nov.)
-4. Optional: CEN3 at 65519 (a one-parameter cluster job), for one common second prime (AXP2b's line now has 65519 by X37's
-   chart).
+4. Optional: CEN3 at 65519 (a one-parameter cluster job), for one common second prime (AXP2b's line now has 65519 by
+   X37's chart).
 
 ### B. Research (candidate lanes)
 
-1. (AX)(i) for all (h0, g0, s0): the bottleneck of Theorem 1. Lines are decided mod p in seconds (weighted F4, K70);
-   no plane is decided, even mod p (direct F4: K63, M51, M60; round 7's unsplit symbolic cluster runs: no answer in
-   22-24 h). Needed: a reformulation that decides a plane (success test: one plane locally). Leads from the referees
-   and the panel: a generic-fibre certificate plus finitely many special lines (the in-plane generic line is `[1]` in
-   9 s); a K65 certificate on a weighted line (measure its size); a stage-9 criterion with an explicit, small failure
-   set (M51's referee; M40's (R_A) failed this once, mod 53); differentiating along the symmetry line before
-   expanding stage 10 (panel, Astra 4). Not yet tried: CORE10's
-   split charts on the cluster (K18 says structure first; M52's split core closed a plane at 84 GB). h0 = 0 separately
-   (census only). Model: Fable or Astra after the usage reset (22 Nov 04:00 New York time).
-2. (ii-a) first target exact over Q, once A1 is `[1]`: K67 (bivariate certificates + Lemma C) on M52's charts B and
-   AN (measure D first); K65 (line certificates) on h0 = 0 and 8h0 + g0 = 0.
-3. (AX0)(i) exact over Q: three parameters, the same difficulty as B1.
+1. (AX)(i) for all (h0, g0, s0): the bottleneck of Theorem 1. Lines are decided mod p in seconds (weighted F4, K70); no
+   plane is decided, even mod p (direct F4: K63, M51, M60; round 7's unsplit symbolic cluster runs: no answer in 22-24
+   h). Needed: a reformulation that decides a plane (success test: one plane locally). Leads from the referees and the
+   panel: a generic-fibre certificate plus finitely many special lines (the in-plane generic line is `[1]` in 9 s); a
+   K65 certificate on a weighted line (measure its size); a stage-9 criterion with an explicit, small failure set (M51's
+   referee; M40's (R_A) failed this once, mod 53); differentiating along the symmetry line before expanding stage 10
+   (panel, Astra 4). CORE10's split charts were never run on the cluster; but the split cores of (ii-a) (M52) and
+   (AX0)(i) (M48) closed their special charts there and not their generic ones (K18): a plane of (i) needs a
+   reformulation of the generic chart, not a bigger run. h0 = 0 separately (census only). Model: Fable or Astra after
+   the usage reset (22 Nov 04:00 New York time).
+2. (ii-a) first target: mod p the generic chart AN (L != 0) is open away from h0 = 1 (ideas I11-I13); over Q, the
+   decided pieces can be lifted now: K67 (bivariate certificates + Lemma C) on chart B of the plane (measure D first),
+   K65 (line certificates) on h0 = 0, 8h0 + g0 = 0 and h0 = 1.
+3. (AX0)(i): mod p the generic chart AN is open (no answer at 65521, `swarm/M48/REVIEW.md` addendum); over Q three
+   parameters, the same difficulty as B1.
 4. (AX_p) with all four parameters: chart nr3 of (ii-b) and chart B of (ii-a) gave no answer with h^ symbolic (the
    h^ direction is the wall, K61); then the first target and (i). (AX_p) contains (AX), so (i) waits for B1.
 5. Trust base of the exact results: an exact identity of CORE10 with M50's independently exported core (OCERT's
