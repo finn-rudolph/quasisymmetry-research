@@ -1,0 +1,10 @@
+CONVERT 53 polynomials ['s1v', 'nr2', 'nr3', 'ni2', 'ni3'] P 2147483647 terms 71812 sha256 9dce10dc72715ea11b49b1cf33283735d929ed806c1baa800765ae68454a48c2
+REBIND n 844 system_sha256 9dce10dc72715ea11b49b1cf33283735d929ed806c1baa800765ae68454a48c2
+[   18.9s] series: prime 0 (2147483647), t0 = 1181024430, 2300 coefficients, n = 844, nnz(B) = 2241780
+PADE P 2147483647 N 2300 n 844 seed 5 numerator 1092 denominator 1093 certain True
+PADE P 2147483647 N 2300 n 844 seed 6 numerator 1092 denominator 1093 certain True
+ALL_NUMERATOR_TAILS_OK 844 maximum_degree 1092
+DENOMINATOR degree 1093 sha256 98e8c3859a34893328c08d8aa5b56cf2fd92e47a8747684a8bfb80aa56b8f76b
+FULL_IDENTITY PASS P 2147483647 rows 902 bad_rows 0 active_columns 844 D_degree 1093 system_sha256 9dce10dc72715ea11b49b1cf33283735d929ed806c1baa800765ae68454a48c2 structure_sha256 686371c89851c09fe90f5865f4af3f9b51f16c19210cb558b6dd8f4bd62e5dd2 denominator_sha256 7b2cd7ac249abae776a87ac549d2f9467cbc9bf0f0319490ac3bdc38a4fad8ba
+SAMPLE COMPLETE {"D_file": "v101.D.txt", "D_sha256": "7b2cd7ac249abae776a87ac549d2f9467cbc9bf0f0319490ac3bdc38a4fad8ba", "P": 2147483647, "axis": "s", "degree": 1093, "fixed": 101, "full_line_identity": true, "key": "27396468ea3a35724bbc086e4e8578933ce563315e1096949f2683bb6c0331b9", "maxrss_kb": 1307296, "seconds": {"checking": 2.7141265869140625, "convert": 6.983017683029175, "series": 11.90278172492981, "total": 21.60034489631653}, "signature": {"N": 2300, "axis": "s", "core": "4673274155b817d5ffec29101310dcf8d06cf90e58052a3b2002bef3083e62bd", "fixed": 101, "structure": "a3373ecdd8990e9231dd6a68d71d93a4825bfecd6f2aba8686b8410d0f64cbff"}}
+METRICS wall=21.76 cpu_user=21.00 cpu_sys=0.98 maxrss_kb=1307296

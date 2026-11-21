@@ -1,0 +1,2 @@
+START 2026-11-21 09:28 convert
+CONVERT 53 polynomials ['s1v', 'nr2', 'nr3', 'ni2', 'ni3'] P 2147483647 terms 71483 sha256 1addaf8ff710ec619b131e1580cf3dd132016369dd47d655c7d46517d7553871

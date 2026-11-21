@@ -1,15 +1,13 @@
-Last updated 2026-11-21 09:27 by X38 (Codex)
+Last updated 2026-11-21 09:29 by X38 (Codex)
 
 # X38 working notes
 
 ## RESUME HERE
 
 Status: exact raw stage-11 export complete in 91 s; symbolic modular core in 81 s.
-Current run: full restartable plane sampler on g=101 with pruned n=844 support,
-N2300, then focused controls (Pade cancellation, planted interpolation, numerator
-fault), then full-support ranks at (h,g,s)=(3,6,17),(3,-12,17), both primes.
-Logs runs/sample_v101.txt, tool_controls.txt, special_P_G_rank.txt. One heavy
-process at a time, SW_TIMEOUT=600 for sample, expected ~1 minute, <3 GB.
+Current run: none; sampler and controls complete. Next: finish CORE10 weighted
+degree with N9000, check special lines at certificate primes, and write the costed
+unsubmitted request/result. No plane interpolation campaign has been launched.
 Second prime COMPLETE: same n=1000, d=1583/1591, gcd degree 17 with identical
 multiplicities. Full degasc polynomial identity passes on all 902 rows at both
 2147483647 and 2147483629 (runs/l11_p2_*.txt). Target pruning keeps 844 columns;
@@ -97,6 +95,23 @@ algorithm variants. They do not run computations or alter files.
 | Same fixed pivots, (3,-7,t) | 1000 | 1093 | runs/l11_s_{series,degree}.txt; N3600, 22.18 s, 451 MiB |
 | Best second prime 2147483629 | 1000 | 1583 / 1591 | runs/l11_p2_*; gcd 17; full degasc identity PASS |
 | Target-pruned best support | 844 | pending new-line calibration | runs/l11_best_prune.txt and l11_best_pruned_struct.txt |
+| Pruned support on (3,101,t) | 844 | 1093 | runs/sample_v101.txt: full identity PASS, 21.76 s wall / 21.98 s CPU / 1.25 GiB peak for ENTIRE sample pipeline, N2300 |
+
+## Special-factor rank measurements (both certificate primes)
+
+Full weighted support (1206 columns, 1057 coefficient rows), at s=17:
+- g=6: rank(A)=987, rank([A|1])=988, inconsistent. Thus this fixed support cannot
+  certify this fibre, regardless of pivot choice. This is a support obstruction at
+  these sampled points, not an obstruction to AX(i).
+- g=-12: both ranks are 998, consistent, below the sampled generic rank 1000.
+  The simple common pole is NOT a fibre inconsistency here. Lower rank means the
+  local-regularity caveat in theorem.md section 4 applies; do not call it removable.
+Files: runs/special_P_G_rank.txt, P=2147483647/2147483629, G=6/-12.
+
+All controls pass in runs/tool_controls.txt: opposite-pole projection catches the
+old equal-weight weakness; planted bivariate curve (including vertical factors)
+reconstructs exactly with ten spare lines and a second horizontal restriction;
+adding 1 to one cofactor changes 64 full coefficient rows and is rejected.
 
 Best full identity: 902 active coefficient rows, 844 nonzero columns, PASS exactly
 mod first prime (runs/l11_best_verify.txt). Two-order gcd degree 17: s0^9, g0^5,
