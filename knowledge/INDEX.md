@@ -1,4 +1,4 @@
-Last updated 2026-11-20 21:21 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 21:50 by the referee of M52 (Claude Opus 5.5)
 
 # Knowledge base: index (read by every agent at start)
 
@@ -57,7 +57,10 @@ superseded them, the commit that still holds the text); every index line states 
 - Controls and guards: a stage-L polynomial added to a stage-(L-1) control must lie outside I_(L-1) (CORE10's
   core[14] = (2h0 - g0) core[2] made a curve); a planted point checks only the writer, the guard and the parser; a
   factor shared by two orders' denominators can be an order artefact (decide it by an elimination). Every
-  non-constant pivot is a guard: record it and saturate it; its locus is a separate statement. K64, K19, K58.
+  non-constant pivot is a guard: record it and saturate it; its locus is a separate statement. Split charts cover
+  only if they split on the same factor: a chart rebuilt at a point or on a line can pick another factor by its size
+  rule (M52's `chart.py --spec`); specialise the symbolic charts (`--at`) and compare the printed factors. K64, K19,
+  K58, K59.
 - Evidence that git ignores: `*.out` and `*.log` are git-ignored and `git add <dir>` skips them silently. Cited
   evidence goes to `.txt` or is force-added; referees check cited files with `git ls-files`. K69.
 - Cluster jobs: "COMPLETED" can hold empty answers (internal timeouts, drivers that go on after an OOM, a wrapper that
@@ -65,7 +68,8 @@ superseded them, the commit that still holds the text); every index line states 
   check also runs when the check failed (test for "CHECK OK"). `swarm/sw run` sets a HARD memory limit that a script
   cannot lift (`_nolimit` fails silently). K37, K62, K31.
 - Workstation: `from <other lane's module> import *` rebinds module-level paths; `pkill -f` / `pgrep -f` match their
-  own command line (kill by PID; wait loops: `rules/COMMON.md`, Setup). K31.
+  own command line (kill by PID; wait loops: `rules/COMMON.md`, Setup); msolve called directly under `ulimit -v`
+  without `OMP_NUM_THREADS` crashes at start, which looks like a memory wall but is not one. K31.
 - Mod p: small rationals (1/1000) are arbitrary field elements; positive quantities (|B|^2) can vanish at small
   primes; an engine that divides by g0 cannot be used at g = 0; a claim about stage L needs a stage-L export. K22, K29.
 - Sampling: slices, F_p statistics and Krull counts see only dominant components, and a `[1]` decides only its slice.
@@ -114,16 +118,19 @@ superseded them, the commit that still holds the text); every index line states 
   point (r^5, ACCEPTED); other bases, finite c_a open.
 - K63 [AX][GB] (AX)(i): no plane fits in 3 GB in any direct-F4 form tried (charts, subsets, rescaling, stage 11,
   weighted); lines are cheap; the cost is the second parameter. Do not brief a cluster run of the full system or of a
-  plane calibration (M51's referee). Split charts not tried on the cluster.
+  plane calibration (M51's referee). CORE10's split charts not tried on the cluster; (ii-a)'s split core closed its
+  special chart, not its generic one (K18).
 - K66 [AX][real] (AX)(i) over R: det S takes both signs on real invariant stage-9 jets (certified): no sign statement
   gives (i); (R_A) over R open with no route.
 
 ## Methods and tools (`methods.md`)
 
 - K18 [GB][cluster] Structure first: unreduced multi-parameter runs stayed undecided at 128-380 GB for 11-48 h;
-  after a structural reduction the cluster decided (CORE10, C10SYM; M52's plane unrefereed). Brief formulation first.
+  after a structural reduction the cluster decided (CORE10, C10SYM chart B, M52's plane chart B), but the generic chart
+  of both split cores did not (no answer at 84000 s): reformulate it, do not resubmit. Brief formulation first.
 - K19 [GB] Formulation rules for exact parametric runs: fraction-free linear elimination with constant pivots, no dense
-  cores, append proven targets, one-parameter lines first (measured, M27-M36).
+  cores, append proven targets, one-parameter lines first (measured, M27-M36); no row subsets chosen at points, send
+  the full chart (dimension count; one measurement, M52).
 - K20 [GB][census] Slices, samples and counts miss components over images of codim >= 1 (Y'); a `[1]` decides only
   its slice (proved by example).
 - K21 [num][real] Real points: Gauss-Newton on the unreduced coefficient system, Krawczyk for single points, never a
@@ -143,14 +150,16 @@ superseded them, the commit that still holds the text); every index line states 
 - K29 [engine] Cross-check exporters by F_p spans per stage at random parameters, not by an expected linear ideal at
   a point (referee findings, M31, M34).
 - K30 [num] The surface-free test T is a necessary filter for fields without flux label; never minimise it (L1, L4).
-- K31 [tool] Workstation pitfalls: Singular under ulimit and its syntax traps, JAX / numpy caps, `pkill -f`, `import *`.
+- K31 [tool] Workstation pitfalls: Singular under ulimit and its syntax traps, msolve under `ulimit -v` without
+  `OMP_NUM_THREADS` (start-up SIGSEGV), JAX / numpy caps, `pkill -f`, `import *`.
 - K38 [engine] Cheap second engine: Cartesian PDE residuals of a normal-form engine's fields (M35; M50's e50).
 - K39 [msolve] Whitelist-lint every msolve input (pitfalls above; msolve 0.11.0).
 - K40 [msolve][engine] A shared library is a common mode: keep one leg off `qslib`, and lint that leg too.
 - K42 [AX][GB] (AX)(i) eliminates with constant x monomial pivots through stage 10 (CORE10, M50): the symbolic core
   (113 s) and lines are cheap and exact; specialise the core for families.
 - K43 [AX][GB] Charts on the non-zero normal coordinate remove the symmetric component without saturation ((ii-a)'s
-  second target in 155 s; the first chart did not decide planes).
+  second target in 155 s; the first chart did not decide planes, but decided the guard line 8h0 + g0 = 0 at stage 10
+  in 12 min where the native run took 7.7 h / 172 GB).
 - K44 [msolve] msolve 0.11 `-S` does not saturate (pitfalls above).
 - K45 [AX] A solution "point" of a reduced jet model can be an affine family (pitfalls above).
 - K46 [num][real] Real invariant stage-9 jets: exact Q-models at multiprecision points, Krawczyk at 2000 bits (M56).
@@ -164,7 +173,8 @@ superseded them, the commit that still holds the text); every index line states 
 - K56 [cert] Generic lower bound of a local length: a rational dual basis verified as identities (M49).
 - K58 [GB] Monomial pivots: eliminate in Singular over `ring (0,h0,g0,s0)`, log every cleardenom content as a guard.
 - K59 [AX][GB] Promote a guarded coordinate to a parameter, eliminate top-down, specialise the core ((AX0)(i): 17
-  equations in 3 unknowns where M34's form timed out).
+  equations in 3 unknowns where M34's form timed out); specialise split charts too, never rebuild them at a point
+  (the split factor can change).
 - K60 [msolve] Dense cores: `-m 300`; judge by CPU time; second prime in (2^15, 2^16) for `-l 44`.
 - K61 [AX][pressure] (AX_p) in h^, c0: whole (c0, p0)-planes with numeric pivots in 30 s; the h^ direction is the wall.
 - K62 [GB][cluster] Exports by interpolation of numeric runs: measure the degree, check off the grid ((AX_p); CLAIM).

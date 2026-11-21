@@ -1,4 +1,4 @@
-# Last updated 2026-11-20 14:16 by the graph migration agent (Claude Opus 5.5)
+# Last updated 2026-11-20 21:50 by the referee of M52 (Claude Opus 5.5)
 # Layout of the overview rendered by `swarm/sw facts render` (sections, group order, group headings, header).
 # Groups not named here are rendered at the end of the section for the kind of their facts.
 
@@ -124,6 +124,8 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "d5eeb6cf",  # (AX)(ii-a) second target fails at stage 9 (M40)
   "f55883cb",  # (AX)(ii-a) first target
   "80ed3538",  # (AX)(ii-a) first target on h0 g0 (8h0 + g0) != 0
+  "ae723db4",  # (AX)(ii-a) first target on h0 g0 (8h0 + g0) != 0, chart L = 0
+  "b9112a7a",  # (AX)(ii-a) first target on h0 g0 (8h0 + g0) != 0, chart L != 0
   "621bd608",  # (AX)(ii-a) first target on h0 = 1
   "dc3541db",  # (AX)(ii-a) first target on h0 = 0
   "c4655d1a",  # (AX)(ii-a) first target on 8h0 + g0 = 0
@@ -223,6 +225,7 @@ groups = ["Exporters and engines", "Checkers", "External tools"]
   "992e4afc",  # M35's line system with pressure
   "ac5295d1",  # pcross
   "57feea1d",  # M48's core
+  "80e146af",  # M52's split core
   "6610a882",  # M47's G4 export
   "1bc2b0bf",  # M41's census engines
   "7ec0b7a5",  # M60's weighted F4

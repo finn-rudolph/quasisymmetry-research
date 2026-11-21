@@ -1,4 +1,4 @@
-Last updated 2026-11-20 21:21 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 21:50 by the referee of M52 (Claude Opus 5.5)
 
 # Knowledge base: methods and tools
 
@@ -18,9 +18,15 @@ header. msolve usage: `rules/LANE.md`; cluster operations: `rules/CLUSTER.md`; l
 - Scope: decided and undecided runs with sizes and times in `rounds/R1-R7/JOBS.md` and `rounds/R8/JOBS.md`. Fewer
   variables is not automatically smaller: degree and term count dominate (M21, M31). After a structural reduction the
   cluster did decide: CORE10 (3 min, 1.8 GB), M48's C10SYM chart B (3 parameters, 46 min, 15 GB), M52's split core,
-  chart B on the (h0, g0)-plane (5-8 h, 84 GB; job logs, M52 not yet refereed).
+  chart B (L = 0) on the (h0, g0)-plane (5-8 h, 84 GB, two primes; CLAIM, `swarm/M52/REVIEW.md` verdict 6; X37's first
+  chart at stage 11, AX11R, gave no answer on the same plane in 23 h at 130 GB). The generic chart of both split cores
+  did not decide: M48's chart AN (three parameters) and M52's chart AN (two) gave no answer at msolve's 84000 s cap (46
+  and 75 GB, F4 degree 21 and 17; M52's used about 1.3 of its 32 cores at the end). Splitting on a pivot's non-unit
+  factor made the special chart cheap but left the generic fibre in the generic chart. Do not resubmit a generic chart
+  of a split core as it is; reformulate it (M52 `result.md` Sec. 6-8).
 - Evidence: job logs. Source: JOBS files; referee cluster addenda; X35 `toric_equivalence.md`; M26, M27 `result.md`;
-  added 2026-11-18 (extraction from rounds 1-7); rewritten 2026-11-20 by the round-8 knowledge review
+  `swarm/M48/REVIEW.md`, `swarm/M52/REVIEW.md`; added 2026-11-18 (extraction from rounds 1-7); rewritten 2026-11-20 by
+  the round-8 knowledge review and by the referee of M52
 - Reopen if: an F4 log shows convergence (degree stops growing, matrices shrink).
 
 ### K19. Formulation rules for exact parametric runs
@@ -30,8 +36,17 @@ header. msolve usage: `rules/LANE.md`; cluster operations: `rules/CLUSTER.md`; l
   radical, append it as an equation before the next target (AXP2b: < 1 s instead of 6-10 h). (4) Before a
   multi-parameter job, run one-parameter lines locally to find the stage and any exceptional values
   (`swarm/M35/ax1.py --pelim 1`, eliminant via `--plast 1` and `msolve -e`; cross-check one root as a numeric slice).
-- Evidence: measured. Source: M27 `result.md` Sec. 4 (`ax9_post.py`); M31, M36 `result.md`; M35 `ax1.py --pelim 1`;
-  added 2026-11-18 (extraction from rounds 1-7)
+  (5) Do not cut a parametric system to a row subset chosen at points. A subset that is minimal-`[1]` at points is,
+  by a dimension count, generically non-empty over a hypersurface of the parameters (finitely many points of a line,
+  a curve of a plane), so its parametric run cannot give `[1]`. A subset still `[1]` at points after removing any k
+  rows (k = 1 for a line, 2 for a plane) avoids this by the same count, but in the one test (M52, (ii-a) chart AN on
+  h0 = 1) such a subset made F4's basis explode (36000 pairs, all new, at 11 min) while the full 23-row chart stayed
+  small (most pairs reduce to zero) and closed on the cluster in 629 s. Send the full chart. A point test is blind for
+  a chart whose lower-stage rows alone are already `[1]` at points (M52's chart B).
+- Evidence: measured; (5) a dimension count (heuristic) and one measurement. Source: M27 `result.md` Sec. 4
+  (`ax9_post.py`); M31, M36 `result.md`; M35 `ax1.py --pelim 1`; (5) M52 `result.md` Sec. 2-3, `NOTES.md` 09:00-10:03,
+  `swarm/M52/REVIEW.md` (Knowledge changes); added 2026-11-18 (extraction from rounds 1-7); (5) added 2026-11-20 by
+  the referee of M52
 
 ### K42. The (AX)(i) core eliminates with parameter-monomial pivots: lines and the symbolic core are cheap and exact
 - Lesson: In M31's (AX)(i) system every pivot of the top-down elimination to (s1, s2, nr2, nr3, ni2) is a constant
@@ -55,11 +70,14 @@ header. msolve usage: `rules/LANE.md`; cluster operations: `rules/CLUSTER.md`; l
     (h0, g0) symbolic becomes 21 equations in 7 unknowns: [1] in 155 s / 1.15 GB.
   - The native system with nr2 appended timed out on one line (d23, 2.2 GB). Raw Singular on g0 = 6 gave nothing in
     10 min. On the h0 = 0 line the chart system lifts over Q in 44 s (9 multipliers).
-- Scope: the second chart only. The first chart (r2 != 0, pivots g^k r2) did not decide g0 = 6 locally at stage 10 or
-  11 (matrices < 5x smaller than native). It decided 8h0 + g0 = 0 at stage 11 in 125 s, where its stage-10 run gave no
-  answer in 180 s; on the plane at stage 11 (AX11R) no answer in 23 h at 130 GB.
+- Scope: the second chart only for planes. The first chart (r2 != 0, pivots g^k r2) did not decide g0 = 6 locally at
+  stage 10 or 11 (matrices < 5x smaller than native). It decided the guard line 8h0 + g0 = 0 at stage 11 in 125 s and
+  at stage 10 in 662-771 s / 3.2 GB on two threads (65521, 65519; X37's "no answer in 180 s" at stage 10 was its time
+  cap), where M27's native stage-10 run took 7.7 h / 172 GB on 32 cores: for such lines use the chart, not the native
+  system. On the plane at stage 11 (AX11R) no answer in 23 h at 130 GB.
 - Evidence: CLAIM mod p (two primes, cross-checked); exact on h0 = 0. Source: X37 `second_chart_proof.md`,
-  `generate.py`, `REVIEW.md`; added 2026-11-19 by the referee of X37
+  `generate.py`, `REVIEW.md`; `swarm/M52/REVIEW.md` verdict 13 (the stage-10 diagonal); added 2026-11-19 by the
+  referee of X37; rewritten 2026-11-20 by the referee of M52
 - Reopen if: the first chart is needed in another form (h0 = 0 with g0 symbolic, Open ends).
 
 ### K59. Promote a guarded coordinate to a parameter, eliminate top-down, specialise the symbolic core
@@ -71,10 +89,16 @@ header. msolve usage: `rules/LANE.md`; cluster operations: `rules/CLUSTER.md`; l
     did not finish in 595 s.
   - Decide lines by specialising the symbolic core, not by rebuilding with a parameter fixed. Fixing h first loses the
     monomial pivots: 5 unknowns, and chart Q != 0 undecided in 1700 s. The specialised core decides h = 1 in 33 s.
-- Scope: (AX0)(i), model J, stage 10. The cost sits in h (h-degree up to 32): an h-line takes 30 s, an s-line 12-21 min
+  - The same holds for the split: specialise the finished symbolic charts. A chart rebuilt at a point or on a line can
+    split on another factor, because the split row is chosen by size after the specialisation: M52's
+    `chart.py --spec h0=a,g0=b` takes E0 = c0 instead of c4, and at (3747, 5) mod 65521 its "chart B" of the stage-9
+    rows is `[1]` where the specialised plane chart (`--at`) has a point. Two charts cover only if they split on the
+    same factor; check the printed factor of every chart that enters a coverage argument.
+- Scope: (AX0)(i), model J, stage 10; the split pitfall: M52's (ii-a) charts. The cost sits in h (h-degree up to 32): an h-line takes 30 s, an s-line 12-21 min
   and 2 GB, and the full chart Q = 0 took 46 min and 15 GB on 32 cores.
-- Evidence: exact mod p (construction; the referee's rebuild is byte-identical); the `[1]`s are CLAIM. Source: M48
-  `j48.py`, `theorem.md`, `REVIEW.md`; added 2026-11-19 by the referee of M48
+- Evidence: exact mod p (construction; the referee's rebuild is byte-identical); the `[1]`s are CLAIM; the split
+  pitfall observed. Source: M48 `j48.py`, `theorem.md`, `REVIEW.md`; `swarm/M52/REVIEW.md` verdict 2; added 2026-11-19
+  by the referee of M48; rewritten 2026-11-20 by the referee of M52
 
 ### K61. Parameter coordinates adapted to the indicial table: whole planes with numeric pivots
 - Lesson: For (AX_p), take h^ = h0 + (p0 + l0)/2 and c0 = p0 + l0 (with g0, p0) as the parameters. At fixed
@@ -230,6 +254,10 @@ header. msolve usage: `rules/LANE.md`; cluster operations: `rules/CLUSTER.md`; l
     redirected to a file is block-buffered (log with `write(":a file", ...)`); `division` by a non-monomial
     polynomial is quadratic in the dividend.
   - `swarm/sw run` sets a HARD memory limit (a script cannot lift it: M27's `_nolimit` fails silently).
+  - msolve 0.11 under `ulimit -v` 3 GB without `OMP_NUM_THREADS` dies with SIGSEGV within 0.2 s, even with `-t 1`
+    (OpenMP apparently reserves per-core thread stacks first); with `OMP_NUM_THREADS=1` the same input ran in 24 s and
+    0.15 GB. `swarm/sw run` and `qslib.msolve.run_msolve` set the variable; a direct call must set it too, and a
+    start-up crash is not a memory result.
   - JAX needs more than 2 GB of virtual memory; JAX on 4 cores under 3 GiB aborts (4 of 4 runs in M39) unless malloc
     arenas are capped (`MALLOC_ARENA_MAX=2`; `qslib.acceptance` caps them itself); importing numpy before setting
     thread caps hangs multi-worker runs.
@@ -237,8 +265,9 @@ header. msolve usage: `rules/LANE.md`; cluster operations: `rules/CLUSTER.md`; l
     `from <other lane's module> import *` rebinds module-level paths; judge progress by CPU time.
   - `patch` is not installed on the workstation: use `git apply`.
 - Evidence: observed. Source: referee M32, M34; M27 `result.md` Sec. 4; M28, M35, M38 `NOTES.md`; M26 `result.md`;
-  `swarm/M50/REVIEW.md`; `swarm/M59/REVIEW.md`;
-  added 2026-11-18 (extraction from rounds 1-7); rewritten 2026-11-20 by the round-8 knowledge review
+  `swarm/M50/REVIEW.md`; `swarm/M59/REVIEW.md`; `swarm/M52/REVIEW.md` (tool note);
+  added 2026-11-18 (extraction from rounds 1-7); rewritten 2026-11-20 by the round-8 knowledge review and by the
+  referee of M52
 
 ### K29. Exporter cross-checks that discriminate
 - Lesson: Comparing two exporters by the ideal at a point is weak when the expected ideal is linear. Compare the F_p

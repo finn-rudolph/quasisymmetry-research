@@ -1,4 +1,4 @@
-Last updated 2026-11-20 21:21 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 21:50 by the referee of M52 (Claude Opus 5.5)
 
 # Knowledge base: ledger of attempts per open statement
 
@@ -77,31 +77,35 @@ Pieces: the plane h0 g0 (8h0 + g0) != 0, the lines h0 = 0 and 8h0 + g0 = 0 (each
   then no answer in 24 h at 380 GB (65521; at 32009 every target hit the 7 h 47 min per-target timeout); the 48 h
   rerun was cancelled 18 Nov at the user's decision. AXP2h (h0 = 0): OOM at 64G at both primes, then no answer (7 h
   47 min per target, 380 GB); reruns cancelled. AXP2b (8h0 + g0 = 0): `[1]` at 65521 and 32009 (M27's engine, guard h0
-  only; unrefereed; outputs not in git); input regenerated at 65521 by the RESULTS referee; regeneration at 32009 and
-  an independent leg owed. R1-R7 JOBS; R8 JOBS; `rounds/R8/RESULTS_REVIEW.md` "Unrefereed inputs".
+  only; CLAIM, `swarm/M52/REVIEW.md` verdict 13: regenerated at both primes, pcross at five points; outputs not in
+  git). R1-R7 JOBS; R8 JOBS; `rounds/R8/RESULTS_REVIEW.md` "Unrefereed inputs".
 - M40 (round 8): (R) => (i) and the nr2-half of (ii-a) (M40 Theorem 2, implication ACCEPTED); (R) on 20 slices
   (CLAIM); not an all-parameter route (K28). Its chart B (q = 0, r != 0: jets with nr2 = 0, ni2 != 0, the second
   target) is non-empty at stage 9 on a curve E_q (degree 336 on g0 = 6) and empty at stage 10 on the 8 lines tested
   (two primes, CLAIM; M40 REVIEW verdict 6, Errors 1-2).
 - M41 (round 8): census of F_p^2 at 25 primes and of four lines at 32 primes (nr2, ni2 in the radical everywhere;
   CLAIM). CEN3 on h0 = 0 over the closure (chart u = g0^2): stage-9 eliminant of degree 1316, stage 10 with it appended
-  `[1]` at 65521 and 32003, two engines sharing the eliminant (unrefereed; root check at a census prime still owed).
+  `[1]` at 65521 and 32003, two engines sharing the eliminant (CLAIM, `swarm/M52/REVIEW.md` verdict 12: the
+  eliminant's F_65521-roots +-26364 are census hits; its completeness at a census prime with hits is still unchecked,
+  job specified in M52 REVIEW Open ends 2).
   On h0 = 0 stage 9 fails at finitely many g0 (CEN4: hits at 8 of 15 primes 211-283, +- pairs), all unit at stage 10
   (K7). K54, K55; `swarm/M41/REVIEW.md`.
 - X37 (round 8): chart split on the non-zero normal coordinate (K43). The first chart (r2 != 0) did not decide g0 = 6
-  locally at stage 10 or 11; it decided 8h0 + g0 = 0 at stage 11 in 125 s (CLAIM, two primes) and the point (0, 6)
+  locally at stage 10 or 11; it decided 8h0 + g0 = 0 at stage 11 in 125 s (CLAIM, two primes), and (run by the
+  referee of M52) at stage 10 in 662-771 s / 3.2 GB at 65521 and 65519, and the point (0, 6)
   in 0.57 s; AX11R (plane, stage 11, 65521 only): no answer in 23 h at 130 GB (F4 degree 18, then falling back). The
   referee's probe of the first chart on h0 = 0 at stage 10: no answer in 480 s locally (F4 degree 13).
   `swarm/X37/REVIEW.md`.
-- M52 (round 8, stopped, waiting for the cluster): split symbolic core (s0 = 0, top-down elimination, pivot factors
-  h0, g0, 8h0 + g0; charts on L': B = {L' = 0}, AN = {L' != 0}). Outcome so far: chart B `[1]` on the whole plane at
-  65521 and 65519 (5-8 h, 84 GB); chart AN `[1]` on the line h0 = 1 at both primes; chart AN not decidable on any
-  line in 3 GB locally; plane chart AN pending (request M52/IIA10). No weighted homogeneity (exponent rank 9 of 10).
-  Row subsets chosen at points: by M52's dimension count a trap on lines; lean subsets made F4's basis explode on
-  h0 = 1 while the full chart stayed small, so the full charts went to the cluster. Unrefereed.
-  `swarm/M52/result.md`, `NOTES.md`.
+- M52 (round 8, ended 20 Nov): split symbolic core (s0 = 0; top-down elimination over Q, pivot factors h0, g0,
+  8h0 + g0; a6 row dropped, a4, a5 eliminated, ratio; charts on L: B = {L = 0}, AN = {L != 0}). Outcome: chart B
+  `[1]` on the whole plane at 65521 and 65519 (5-8 h, 84 GB); the first target on h0 = 1 at both primes (chart AN
+  629-796 s, 8.6 GB); all CLAIM, refereed. Stopped: the plane chart AN, no answer at 65521 (84000 s cap, 75 GB, F4
+  degree 17, 63k pairs pending, about 1.3 of 32 cores busy), cancelled at 65519; locally (3 GB) no chart AN line and
+  not the plane chart B. Scope: stage 10, this formulation, msolve 0.11 DRL. Row subsets chosen at points: K19 (5).
+  Untried: `rounds/R9/IDEAS.md` I11 (chart AN over F_p(h0, g0)), I12 (weighted F4). `swarm/M52/result.md`,
+  `REVIEW.md`.
 - Over Q: nothing yet. Plan (R8 RESULTS Sec. 6): K67 on M52's charts B and AN (measure D first); K65 on h0 = 0 and
-  8h0 + g0 = 0. The second primes differ by piece (plane 65519, h0 = 0 32003, 8h0 + g0 = 0 32009). Follow-up:
+  8h0 + g0 = 0. 65519 is the second prime of every piece except h0 = 0 (32003); 8h0 + g0 = 0 also at 32009. Follow-up:
   R9 `LANES.md` A1, A4.
 
 ## (AX0)(i), simple zero of W at the crossing, stage 10, all (h, s, g_1)

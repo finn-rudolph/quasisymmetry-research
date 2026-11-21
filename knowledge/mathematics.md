@@ -1,4 +1,4 @@
-Last updated 2026-11-20 11:48 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 21:50 by the referee of M52 (Claude Opus 5.5)
 
 # Knowledge base: mathematics (approaches and their limits)
 
@@ -107,25 +107,31 @@ Rewrite an entry when its lesson changes; do not append updates.
 - Scope (all mod p):
   - finite sets: (AX)(ii-b) on 16 h0 + g0 = 0 (<= 248 values at stage 9); (AX0)(ii) (1554 values of h at stage 9,
     32003); (AX_p)(ii-b) (16 values of p0 on a line); (AX)(ii-a) on h0 = 0 (census hits at 8 of 15 primes 211-283,
-    +- pairs, one jet each; none at stage 10 at the 57 primes tested); X29's umbilic guards (M26); (AX)(i)'s (R_A) at
+    +- pairs, one jet each; degree 2632 in g0 over the closure at 65521 and 32003 (CEN3); none at stage 10 at the 57
+    primes tested); X29's umbilic guards (M26); (AX)(i)'s (R_A) at
     the one point (1, 3, 39) mod 53 (K28).
   - curves: (AX0)(i) in (h, s) (a stage-9 hit on every line s = 1, 2, 3 mod 101 and 103, 14 hits in 16 rows mod 101;
     stage 10 holds on the lines s = 1, 2, h = 0, 1 and at every F_p-point of 5 primes); (AX)(i) on h0 = 0, apparently a
     curve (vdim-1 points at about 1/p of sampled points, 7 of 11 primes; stage 10 holds at every F_p-point of 11
-    primes); M40's (R_B) on a curve E_q (degree 336 on g0 = 6) (K28).
+    primes); M40's (R_B) on a curve E_q (degree 336 on g0 = 6) (K28); (AX)(ii-a) in M52's chart L = 0: stage-9 jets
+    over a curve C_B of degree >= 1124 (1124 points on g0 = 5 and on g0 = 6, 837 on h0 = 2 at 65521; F_p-points at
+    103-131 and 65521), stage 10 empty on the whole plane (two primes; `swarm/M52/REVIEW.md` verdicts 4-6).
   - generic: with pressure, chart B of (ii-a) at stage 9 is non-unit at 100 of 101 F_101-points of an h^-line (the
     profile tails add unknowns); stage 10 holds at every point of F_101 and F_103 and on the whole line over the closure
     (PB plus its pivot points, 65521). For pressure plan chart B at stage 10 directly.
-  - cost only (no stage-10 failure there: AXP2b `[1]` at 65521, 32009, unrefereed): on 8 h0 + g0 = 0 X37's chart
-    decided the first target of (ii-a) at stage 11 in 125 s / 1.5 GB, where the native stage-10 run took 7.7 h /
-    172 GB on the cluster; chart and stage differ, so the gain is not attributed (X37 REVIEW).
+  - cost only (no stage-10 failure there: AXP2b `[1]` at 65521, 32009, and X37's chart at 65521, 65519, CLAIM,
+    `swarm/M52/REVIEW.md` verdict 13; stage 9 has 338 jets with nr2 != 0 at (1, -8)): on 8 h0 + g0 = 0 X37's chart
+    decided the first target of (ii-a) at stage 11 in 125 s / 1.5 GB and at stage 10 in 662-771 s / 3.2 GB on two
+    threads, where M27's native stage-10 run took 7.7 h / 172 GB on 32 cores. Most of the gain is the chart; stage 11
+    gave a further factor of about 6 in time (thread counts differ).
   - Not shown: that L+1 always suffices; why stage 10 repairs stage 9 (`rounds/R9/IDEAS.md`, ledger U2); that every
     statement has a stage-L failure: (AX0_2)(i) shows no stage-9 curve on random lines (`swarm/M59/REVIEW.md`
     verdict 7, CLAIM, one prime; isolated points not excluded).
 - Evidence: CLAIM mod p (cases); the pattern is heuristic. Source: referee_round3 M31, M34 addenda 2-3; M35
   `result.md` 4.2; M26 A5; `swarm/M40/REVIEW.md`, `swarm/M41/REVIEW.md` (verdict 5, Open ends), `swarm/M47/REVIEW.md`,
-  `swarm/M48/REVIEW.md`, `swarm/X37/REVIEW.md`;
-  added 2026-11-18 (extraction from rounds 1-7); rewritten 2026-11-20 by the round-8 knowledge review
+  `swarm/M48/REVIEW.md`, `swarm/X37/REVIEW.md`, `swarm/M52/REVIEW.md`;
+  added 2026-11-18 (extraction from rounds 1-7); rewritten 2026-11-20 by the round-8 knowledge review and by the
+  referee of M52
 - Reopen if: a lemma needs the lowest stage: then eliminate to the parameters and certify the exceptional set (K23,
   K65).
 
@@ -197,10 +203,11 @@ Rewrite an entry when its lesson changes; do not append updates.
   (h^, g0)-plane (71 GB, no answer; K61).
 - Evidence: measured. Source: M51 `result.md`, `runs/results.jsonl`, `swarm/M51/REVIEW.md` (items 3, 8, Open ends);
   M60 `result.md`, `swarm/M60/REVIEW.md`;
-  added 2026-11-19 by the referee of M51; rewritten 2026-11-20 by the round-8 knowledge review
+  added 2026-11-19 by the referee of M51; rewritten 2026-11-20 by the round-8 knowledge review and ("Reopen if") by
+  the referee of M52
 - Reopen if: the request M48/C10SYM chart AN answers (AN/B cost ratio), a plane log converges, a formulation decides
-  a plane of the Q != 0 part locally, or a split-core formulation whose plane fits (cf. (ii-a)'s plane chart B, closed
-  at 84 GB in M52's split core on the cluster; unrefereed).
+  a plane of the Q != 0 part locally, or a split-core formulation whose plane fits (cf. (ii-a): M52's split core closed
+  the plane chart B at 84 GB, CLAIM, refereed; its chart AN gave no answer, like M48's: K18).
 
 ### K66. (AX)(i) over R: real transversal rigidity fails; only (R_A) is left, and it is not a sign statement
 - Lesson: det S (2 x 2 Schur complement of M40's odd matrix) takes both signs on real invariant stage-9 jets with

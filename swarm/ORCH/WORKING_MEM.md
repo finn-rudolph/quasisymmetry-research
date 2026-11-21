@@ -1,4 +1,4 @@
-Last updated 2026-11-20 20:51 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 21:50 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -35,11 +35,10 @@ Lanes and the open items of round 8: `rounds/R9/LANES.md`. Results: the knowledg
 
 ## Cluster jobs (rows in `rounds/R9/JOBS.md`)
 
-None running. M48/C10SYM chart AN and M52/IIA10 plane chart AN: no answer at the cap; M52's 65519 run cancelled
-(the user). M48's cluster-result check done and applied (d9f78fc). M52 finished (d559c77); running: the joint referee
-of M52 + M41 CEN3 + AXP2b (R9 LANES A1), writing `swarm/M52/REVIEW.md` with graph changes, knowledge changes (incl.
-the held-back M52 lesson), ideas (M52's N1, N2, O1-O3). Then: apply them, copy ideas into `rounds/R9/IDEAS.md`.
-OUT rows: `swarm/ORCH/cluster_out.py` (live-tested 20 Nov).
+None running and no request pending. 20 Nov evening: M48/C10SYM and M52/IIA10 chart AN no answer (logged with
+`swarm/ORCH/cluster_out.py`); M48's cluster-result check applied (d9f78fc); M52 finished and refereed jointly with CEN3
+and AXP2b (`swarm/M52/REVIEW.md`; the referee wrote the graph, knowledge and IDEAS changes itself, reviewed and
+committed). Possible small job: CEN3's eliminant completeness at 229 and 251 (M52 REVIEW, Open ends 2).
 - Strip cluster paths and user names from copied logs with
   `sed -E 's#/home/[^ ]*#~#g; s#/orcd/scratch/orcd/[0-9]+/[a-z0-9]+#~/orcd/scratch#g'`.
 - Large outputs over 2 MB (M31, M37 runs; certificates in `swarm/M5x/work/`; M55's link-1 certificates on the cluster

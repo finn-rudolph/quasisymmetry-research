@@ -1,4 +1,4 @@
-Last updated 2026-11-19 04:14 by the referee of M41 (Claude Opus 5.5)
+Last updated 2026-11-20 21:50 by the referee of M52 (Claude Opus 5.5)
 
 # M41 review (round 8): census of the exceptional set of (AX)(i) and (ii-a) over F_p
 
@@ -182,3 +182,21 @@ In `rounds/R8/STATUS.md`, Finite statements:
   79-101 using the sign symmetry to halve the points (about 200-400 core-h), which would bring the (i) miss probability
   near 1e-3. Better use of the tool: make the census the standard first test for the finite statements that have no
   symbolic answer yet ((AX0)(i) at stage 10, M48; (AX_p)(ii-b) at stage 10), with a control of the same kind.
+
+## Addendum 2026-11-20 (the referee of M52): CEN3
+
+Cluster-result check of CEN3 ((ii-a) first target on h0 = 0, stage 10, 65521 and 32003), done with the joint referee
+of the first target: verdict 12 of `swarm/M52/REVIEW.md` (previous line of this file: "Last updated 2026-11-19 04:14 by
+the referee of M41").
+- Reading of the four logs in `rounds/R8/cluster_out/M41_CEN3/` correct. Step 1 (chart u = g0^2): eliminant of degree
+  1316 = the RUR degree, squarefree, at both primes. Step 2 (stage 10, e appended): unit. Step 3 (`qslib.engines.axis`,
+  e(g0^2) of degree 2632 appended): unit.
+- Root check at 65521 (the open end above, done at the cluster prime instead of a census prime). I refactored the
+  logged coefficients: the only root is u = 13728, i.e. g0 = +-26364. `census.py` at 65521 finds both values as stage-9
+  hits (vdim 1, routes sub0 and raw), finds g0 = 1 and 12345 unit, and finds (0, 26364) unit at stage 10. So the
+  eliminant's roots are genuine.
+- Not done: its completeness (every census hit a root). This needs step 1 at a census prime with hits (229, 251), out
+  of local reach; job specification in M52 REVIEW, Open ends 2.
+- Grade: CLAIM (two primes); the stage-10 step is checked by two engines, the eliminant's completeness is not.
+- Facts changed (by the referee of M52; list in M52 REVIEW, Graph changes): dc3541db (grade CLAIM, completeness
+  owed) and b99154b5 (finiteness over the closure). Attempts ledger: the M41 line of (ii-a) rewritten.

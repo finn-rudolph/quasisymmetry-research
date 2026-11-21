@@ -1,4 +1,4 @@
-Last updated 2026-11-20 21:21 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 21:50 by the referee of M52 (Claude Opus 5.5)
 
 # Knowledge reviews
 
@@ -138,7 +138,7 @@ No evidence level was raised.
 - K40 (shared library as a common mode) is a process lesson about a tool; kept in `methods.md` beside K39.
 - K57 (second engines) is in `process.md` (old section C) although it is mostly about exporters and eliminations.
 - M52's row-subset lesson (from an unrefereed lane) was first added to K20; the orchestrator removed it after the
-  fresh check (below, "Pending M52 referee").
+  fresh check; M52's referee admitted it into K19 as item (5) ("Review of M52 (20 Nov)", below).
 
 ### For the orchestrator
 
@@ -146,22 +146,6 @@ No evidence level was raised.
   `rules/REFEREE.md` l. 11, 48; `rules/ORCH.md` l. 122; the top-level `INDEX.md` l. 25; `rounds/R9/STATUS.md` l. 246;
   `rounds/R9/IDEAS.md` U2 (K7; its title still says "isolated parameters", K7 now has curves) and U3 (K42, K59). The
   K-numbers are unchanged except K41 (archived), K51 (-> K23), K52 (-> K24).
-- Candidate entry after M52's referee (R9 `LANES.md` C): the split core decided (ii-a)'s plane chart B where X37's
-  unsplit stage-11 chart did not; it would extend K18 / K43 rather than need a new number.
-
-### Pending M52 referee
-
-Removed from K20 and its index line on 20 Nov (orchestrator's decision after the fresh check); M52's referee decides
-whether it becomes a lesson. Text as removed, with the check's caveats:
-- M52 (`result.md` Sec. 2, `NOTES.md` 09:00): a row subset that is minimal-`[1]` at points is, by a dimension count,
-  generically a non-empty finite set on a line and a curve on a plane; k-robust subsets (still `[1]` at points after
-  removing any k rows; k = 1 for a line, 2 for a plane, `robust.py`) avoid this by the same count.
-- Caveats found by the check: the evidence is the dimension count only (the point-minimal subsets on g0 = 6 and
-  h0 = 1 ended at the 3 GB cap, so no run showed them non-empty on a line); the 2-robust 8-row subset of chart AN made
-  F4's basis explode on h0 = 1 while the full 23-row chart stayed small, so M52 sent full charts to the cluster
-  (`result.md` Sec. 3, "Reading (b)"); a point test is blind where the stage-9 rows alone are `[1]` at points
-  (chart B).
-- Also pending: the candidate entry under "For the orchestrator" (split core, plane chart B; K18 / K43).
 
 ### Fresh check (20 Nov 11:48)
 
@@ -193,3 +177,25 @@ decisions:
 `archive.md` is deleted: superseded entries are deleted, not archived; this log keeps one row per removed entry with
 the reason, and git keeps the text. The removed archive (K41 in full, sentences cut from live entries):
 `git show df8dad9:knowledge/archive.md`.
+
+## Review of M52 (20 Nov)
+
+By the referee of M52 (`swarm/M52/REVIEW.md`, Knowledge changes), who also checked M41's CEN3 and M27's AXP2b. One row
+per entry touched.
+
+| Entry | File | Action | Reason |
+|---|---|---|---|
+| K7 | M | rewritten (Scope) | AXP2b refereed (CLAIM) and X37's chart decides the diagonal at stage 10 too, so the "cost only" gain is now attributed (mostly the chart); new curve instance: M52's chart L = 0 fails at stage 9 over a curve of degree >= 1124, holds at stage 10; CEN3's finite set has degree 2632 over the closure |
+| K18 | T | rewritten (Scope, index line) | M52's plane chart B refereed; the generic chart of both split cores (M48, M52) gave no answer: do not resubmit it as is. Settles the candidate entry of R9 `LANES.md` C (no new number) |
+| K19 | T | rewritten (item (5), Evidence, index line) | the held-back M52 lesson, admitted (decision below) |
+| K31 | T | rewritten (one bullet, index line) | tool pitfall: msolve under `ulimit -v` without `OMP_NUM_THREADS` dies at start; also in the index's pitfall list (a crash read as a memory wall) |
+| K43 | T | rewritten (Scope, Evidence, index line) | the first chart decides the guard line 8h0 + g0 = 0 at stage 10 in 662-771 s (X37's 180 s "no answer" was a time cap) |
+| K59 | T | rewritten (one bullet, Scope, Evidence, index line) | tool pitfall: a split chart rebuilt at a point can split on another factor (M52's `chart.py --spec`); also in the index's pitfall list, since charts on different factors do not cover |
+| K63 | M | rewritten ("Reopen if", index line) | (ii-a)'s split core: chart B closed (refereed), chart AN not |
+| attempts.md | A | rewritten ((ii-a): M27 AXP2b, M41 CEN3, X37, M52, Over Q) | outcomes and grades after the review |
+
+Decision on the held-back lesson ("Pending M52 referee", removed here; text in git before this change): admitted,
+in K19 (formulation rules), not in K20 (sampling). The dimension count is right, a minimal-`[1]` subset is
+overdetermined by one, so it is generically non-empty over a hypersurface of the parameters; but the one measurement
+says that the k-robust subset is not the cheaper input (its F4 basis exploded where the full chart stayed small), so
+the lesson tells a future lane to send the full chart. Evidence words: heuristic (the count) and one measurement.

@@ -1,4 +1,4 @@
-Last updated 2026-11-20 20:51 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 21:50 by the orchestrator (Claude Opus 5.5)
 
 # Round 9: lanes
 
@@ -14,17 +14,16 @@ jobs: `rounds/R9/JOBS.md`.
 
 ### A. Finishing round 8's work (cluster jobs and referees; no new lane)
 
-1. (AX)(ii-a) first target mod p on the plane: request M52/IIA10, plane chart AN at 65521 and 65519 (state in
-   `JOBS.md`); chart B is `[1]` on the plane at both primes. If AN is `[1]` at both: a fresh agent finishes M52 per its
-   `NOTES.md`, then ONE joint referee of the first-target coverage: M52 + M41 CEN3 on h0 = 0 (with the root check of
-   its stage-9 eliminant at a census prime with hits, `swarm/M41/REVIEW.md`) + AXP2b on 8h0 + g0 = 0 (round 7; outputs
-   not in git: regenerate at 32009, add an independent leg). Then the first target holds mod 65521 for all g0 != 0,
-   with a second prime piecewise. If AN gives no answer: the plane chart AN needs a reformulation (kind of B1).
-2. (AX0)(i) mod p: request M48/C10SYM, chart AN at 65521 (state in `JOBS.md`); if `[1]`, chart AN at 65519, then the
-   cluster-result check, an addendum to `swarm/M48/REVIEW.md` and the graph changes.
+1. (AX)(ii-a) first target: refereed jointly 20 Nov (`swarm/M52/REVIEW.md`: M52, M41's CEN3, M27's AXP2b, X37's chart
+   on 8h0 + g0 = 0). Decided mod 65521 everywhere except chart L != 0 (AN) away from h0 = 1; second prime 65519 for
+   every piece except h0 = 0 (32003). Open: chart AN needs a reformulation (`rounds/R9/IDEAS.md` I11, I12); CEN3's
+   eliminant completeness needs one small cluster job (M52 REVIEW, Open ends 2).
+2. (AX0)(i) mod p: chart Q = 0 at two primes (checked 20 Nov); chart AN gave no answer at 65521 and needs a
+   reformulation (`swarm/M48/REVIEW.md`, Addendum 2026-11-20).
 3. Referee readings still missing (job logs only): M47 G4 / G4G (interpolated export; three untested quadratic guards
    of chart nr3); M48 chart B at 65519 (compare the regenerated input with the logged sha256 5250f2ec).
-4. Optional: CEN3 and AXP2b at 65519 (one-parameter cluster jobs), for one common second prime.
+4. Optional: CEN3 at 65519 (a one-parameter cluster job), for one common second prime (AXP2b's line now has 65519 by X37's
+   chart).
 
 ### B. Research (candidate lanes)
 
@@ -70,4 +69,4 @@ Next free IDs: M61 (Claude), X38 (Codex).
 
 | ID | Question | Model, cores | Started | State |
 |---|---|---|---|---|
-| M52 | (round 8) (ii-a) first target for all (h0, g0 != 0) at stage 10 mod p, split symbolic core (`swarm/M52/MISSION.md`; row in `rounds/R8/LANES.md`) | Opus max, cores 12-15 | 19 Nov 08:34 | ended 20 Nov: plane chart B and line h0 = 1 at two primes; plane chart AN no answer (`result.md`); joint referee (with CEN3, AXP2b) running |
+| M52 | (round 8) (ii-a) first target for all (h0, g0 != 0) at stage 10 mod p, split symbolic core (`swarm/M52/MISSION.md`; row in `rounds/R8/LANES.md`) | Opus max, cores 12-15 | 19 Nov 08:34 | ended 20 Nov; refereed jointly with CEN3, AXP2b (`REVIEW.md`): charts ACCEPTED as constructions, plane chart B and line h0 = 1 CLAIM at two primes; chart AN open |
