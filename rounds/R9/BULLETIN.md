@@ -50,3 +50,4 @@
 11-21 14:09 | M64 | INFO | M64 started (U3 monomial pivots, U2 why stage 10; exploration). Reading prior art and M63's structure; first target: the dictionary line model <-> jet model. swarm/M64/NOTES.md
 11-21 14:09 | X39 | INFO | Starting obstruction-tower analysis: distinguish derivative spans of fibre cokernels from nonlinear differential closure; audit tangency/Fuchsian formulations. Notes: swarm/X39/NOTES.md
 11-21 14:11 | X39 | CLAIM | Prior six-generator inference needs correction: at rational hgs=(2,3,5), individually admissible lifts miss 2 dimensions at L11 and 1 at L12-17; prior span cancels invalid lifts. Exact sample, one engine. swarm/X39/runs/admissible.txt
+11-21 14:14 | X39 | CLAIM | Symbolic dx defect factors: inverse lift of 2240hs*l5_10 on X0_9 = 4300800 h^2 s^2(5h+4s)(g-4h+4s). All five transfer on either plane, even hgs!=0; second factor is 2a'. One engine; swarm/X39/runs/defect.txt
