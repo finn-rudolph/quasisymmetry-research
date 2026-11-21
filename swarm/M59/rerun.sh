@@ -1,5 +1,5 @@
 #!/bin/bash
-# Last updated 2026-11-19 19:10 by M59
+# Last updated 2026-11-20 22:25 by the reproduction agent (Claude Opus 5.5)
 # Rerun of M59 (theorem.md): (AX0_2)(i) at stage 10 exact over Q for all complex (h, s) with h s != 0.
 # From the repository root:  bash swarm/M59/rerun.sh       (work files in swarm/M59/work, git-ignored, several GB)
 # Every step is deterministic (seeded); compare the content hashes with runs/manifest.json and runs/*.txt.
@@ -39,7 +39,7 @@ for o in degasc_rev degasc_r1 degasc_r3; do
       --NH ${NH[$o]} --workers 3 | tail -1
   RUN swarm/M59/recon59.py $R/gen.$o.struct.json $W/bp_$o $W/cert_$o.txt | grep RESULT
   RUN swarm/M59/verify59_flint.py $W/cert_$o.txt | grep RESULT
-  RUN swarm/M59/verify59_sing.py $W/cert_$o.txt | grep RESULT
+  SW_MEM_GB=5 RUN swarm/M59/verify59_sing.py $W/cert_$o.txt | grep RESULT   # Singular aborts at the 3 GB default
   for f in N:100000 D:5000 DROP:777777 EXP:1234567 ROW:42; do
     RUN swarm/M59/verify59_flint.py $W/cert_$o.txt --fault $f | grep RESULT || true          # must FAIL
   done
@@ -54,7 +54,7 @@ c7cert() {   # name order N primes
   RUN swarm/M57/cert_line.py series $W/c7_$1.json $R/c7_$1.$2.struct.json $V/$1_$2 --primes 0:$4 --N $3 | tail -1
   RUN swarm/M59/recon_line59.py $W/c7_$1.json $R/c7_$1.$2.struct.json $V/$1_$2 $W/c7_$1.$2.cert.json | tail -1
   RUN swarm/M57/cert_line.py verify $W/c7_$1.json $W/c7_$1.$2.cert.json --control | tail -2
-  RUN swarm/M53/verify2_sing.py $W/c7_$1.$2.cert.json --sys $W/c7_$1.json --seconds 7000 | tail -1
+  SW_MEM_GB=5 RUN swarm/M53/verify2_sing.py $W/c7_$1.$2.cert.json --sys $W/c7_$1.json --seconds 7000 | tail -1
 }
 c7cert l43 degasc_rev 700 120; c7cert l43 rev 900 200
 c7cert l3m4 degasc_rev 700 120; c7cert l3m4 rev 900 200
@@ -64,6 +64,23 @@ RUN swarm/M57/cert_line.py gcd $W/c7_l3m4.degasc_rev.cert.json $W/c7_l3m4.rev.ce
 RUN swarm/M57/cert_line.py gcd $W/c7_q5.degasc_rev.cert.json $W/c7_q5.degdesc.cert.json --guards '0,1;1,0,1;1,0,16' | tail -2
 RUN swarm/M59/pointcert59.py $W/pointcert_q5_i.txt | tail -1            # redundant: the non-real points 4t^2+1 = 0
 # 5. Lemma C: regression on M57's D's, exact local bounds (two checkers), modular part at three primes
+# M57's D_1 (degasc), D_2 (nat) from git: swarm/M57/runs/D_<order>.json.xz, sha256 checked against
+# swarm/M57/runs/D_manifest.json, rewritten as D blocks (the format lemmac59.py reads) in $W/m57test
+mkdir -p $W/m57test
+for o in degasc nat; do
+  python3 - $o $W/m57test/D_$o.txt <<'PY'
+import sys, json, lzma, hashlib
+o, out = sys.argv[1:]
+js = lzma.open('swarm/M57/runs/D_%s.json.xz' % o).read()
+assert hashlib.sha256(js).hexdigest() == json.load(open('swarm/M57/runs/D_manifest.json'))[o]['json_sha256'], o
+D = json.loads(js)['D']
+with open(out, 'w') as f:
+    f.write('#M59CERT %s\nD %d\n' % (json.dumps({'order': 'm57_' + o}), len(D)))
+    f.writelines('%s %s %s\n' % tuple(t) for t in D)
+    f.write('END\n')
+print('M57 D_%s: %d terms, sha256 = swarm/M57/runs/D_manifest.json -> %s' % (o, len(D), out))
+PY
+done
 RUN swarm/M59/lemmac59.py $W/m57test/D_degasc.txt $W/m57test/D_nat.txt --expect 2425,4368 | tail -1
 RUN swarm/M59/lemmac59.py $W/cert_degasc_rev.txt $W/cert_degasc_r1.txt --expect 1755,12018 | tail -1
 RUN swarm/M59/lemmac59_check2.py $W/cert_degasc_rev.txt $W/cert_degasc_r1.txt --expect 1755,12018 | tail -1

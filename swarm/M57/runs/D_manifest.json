@@ -1,0 +1,42 @@
+{
+ "about": "M57's three denominators D_k = h0^a g0^b D'_k (theorem.md Sec. 1) of the chart-B certificates work/cert_<order>.json (not in git; file and content sha256 in manifest.json), extracted exactly: D_<order>.json.xz = {order, source, content_sha256 (of the certificate), vars, params, D: [[a, b, \"c\"], ...]}, D(h0, g0) = sum c h0^a g0^b. json_sha256 = sha256 of the uncompressed file (xz -dc D_<order>.json.xz | sha256sum). Checked against the certificates: D equal term by term; their file and content sha256 = manifest.json.",
+ "degasc": {
+  "file": "D_degasc.json.xz",
+  "xz_bytes": 310996,
+  "xz_sha256": "cf43357b5e2cfca5fa0118fb30db19ce5743b12c5efec2a0dc020d05555c5766",
+  "json_bytes": 756919,
+  "json_sha256": "2577e16860e1982c38bbb8ba8c24c55ae2b27a9d37aa0de3756e7dfc085b56db",
+  "terms": 5473,
+  "monomial_factor": "h0^4 g0^9",
+  "stripped_total_degree": 161,
+  "stripped_deg_g0": 122,
+  "cert_file_sha256": "9d65af2a172bb46a1aa5dbf8d43dcd521575087e8082010775097bd70c9cf0cd",
+  "cert_content_sha256": "743b39f2c1629d6931a8f0db20fea4cf58ef18427c81b7ffda36e9b354b35f6f"
+ },
+ "nat": {
+  "file": "D_nat.json.xz",
+  "xz_bytes": 778072,
+  "xz_sha256": "25299714e93de3dfaa5a494d03484c8fa22a89e5f2da6217bc35127514c96610",
+  "json_bytes": 1869102,
+  "json_sha256": "a30c5beedfe74d022769ba28264995e231ca57891de3ee2b2fae79f4cee76aeb",
+  "terms": 10102,
+  "monomial_factor": "h0^4 g0^10",
+  "stripped_total_degree": 223,
+  "stripped_deg_g0": 167,
+  "cert_file_sha256": "63a027ed6a13cc0044c44de0efd6516e47505b2669691c931de9e9e8cf9319a7",
+  "cert_content_sha256": "b8ce0ccb2ecfc27b7c88054790a9416edd112e507d4daae94bafc5435d2c8f44"
+ },
+ "degasc_rev": {
+  "file": "D_degasc_rev.json.xz",
+  "xz_bytes": 721984,
+  "xz_sha256": "07414af3df6db41292c3846ce60098f98ea04883d4f18e8bc48e6ef1ee55118b",
+  "json_bytes": 1735613,
+  "json_sha256": "f5748420a8bf21392d363b855c1782ad6326e79c5781c24abc219e09a6b0cc3f",
+  "terms": 9581,
+  "monomial_factor": "h0^4 g0^8",
+  "stripped_total_degree": 217,
+  "stripped_deg_g0": 163,
+  "cert_file_sha256": "791a9cb00686567546867ba8dfd1c2626d5df4e9774b75ac83e8e087889b56e9",
+  "cert_content_sha256": "faf8d6c69d24aeb29ab55c079b763c4479eb71c87476829513dd6a5d19df8c0b"
+ }
+}

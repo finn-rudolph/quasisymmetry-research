@@ -1,4 +1,4 @@
-Last updated 2026-11-19 20:04 by the referee of M59 (Claude Opus 5.5)
+Last updated 2026-11-20 22:51 by the reproduction agent (Claude Opus 5.5)
 
 # M59 review (round 8): (AX0_2)(i) at stage 10, exact over Q for all complex (h, s) with h s != 0
 
@@ -146,3 +146,31 @@ Update to K64, to be appended:
 - Wording fixes: Errors 1-3, 5, 6.
 - Next uses of the method: the simple zero (AX0) and (AX0_M), M = 3..5 (stages 13, 16, 19), are the remaining finite
   inputs of Theorem A0 at a W-zero on the line; measure their export and pivot-system sizes before briefing.
+
+## Addendum 2026-11-20: reproduction from git
+
+- Error 4, first half, is fixed in `rerun.sh` step 5 (nothing else changed). The script now writes
+  `work/m57test/D_degasc.txt` and `D_nat.txt` itself, from M57's committed `swarm/M57/runs/D_degasc.json.xz` and
+  `D_nat.json.xz`. It checks the sha256 of the decompressed JSON against the new `swarm/M57/runs/D_manifest.json` and
+  writes the D-block format that lemmac59.py reads. The files it writes are byte-identical to the lane's `work/m57test/`
+  files.
+- Test: a fresh `git worktree` of c850a50 plus the new files, cores 16-19, SW_MEM_GB=3 (default), run in parallel with
+  M57's test. 14.6 min, exit 0. Steps 1, 2, 5 and 6 of `rerun.sh` ran unchanged. Steps 3-4 were skipped; in their place
+  the committed D blocks `runs/D_<order>.txt.xz` stood in for the certificates. lemmac59, check2 and closure59 read only
+  the D block, and the committed blocks equal those of the lane's `work/cert_*.txt` (checked).
+  - Step 1 (9.5 min): the export (128 s) is identical to `runs/m2iq_L10.json.xz`. K57 export checks: ALL EQUAL at 65521
+    and 32003. The second engine gives the unit ideal at (3, 2) and (-5, 7) and not at (3, 0). Both equal the recorded
+    `runs/export_check_original.txt` and `runs/k57_slices.txt`.
+  - Step 2 (8 s): the three structures are identical to the committed ones.
+  - Step 5 (2.2 min): the M57 regression (the step that failed before) gives 2425 / 4368, EQUAL. lemmac59 and
+    lemmac59_check2 give 1755 / 12018, EQUAL. closure59: ALL CONDITIONS HOLD at the three primes. All outputs equal
+    `runs/m57_regression.txt`, `lemmac59.txt`, `lemmac59_check2.txt` and `closure59.txt`, up to timings.
+  - Step 6 (2.8 min): the stage-9 export has sha256 8a47867c.... The line systems and msolve inputs are byte-identical to
+    the lane's. The eliminants are t + 429496716, t + 1073741791 and t + 429496716, as in `runs/k64_msolve.txt`. The
+    drop probe equals `control/drop_probe.txt`.
+- Untested from git: steps 3-4. These are biv59/recon59 over 60-70 primes, the flint and Singular identities and faults,
+  manifest59, the six C7 one-parameter certificates with their gcds, and the point certificate (4-5 h plus 1-2 h). Their
+  outputs are pinned by the content hashes in `runs/manifest.json` and theorem.md. Error 4, second half, stands:
+  `rerun.sh` sets no memory, and step 3's Singular checks need SW_MEM_GB=5.
+The orchestrator then set `SW_MEM_GB=5` on the two Singular check lines of `rerun.sh` (steps 3 and 4; the second half
+of Error 4). Untested (the multi-hour steps).
