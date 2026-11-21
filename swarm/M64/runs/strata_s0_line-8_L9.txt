@@ -1,0 +1,34 @@
+stratum h0=sym g0=*-8 s0=0, L=9: raw conditions per stage {5: 1, 6: 1, 7: 7, 8: 8, 9: 18} (0.6s)
+   pass 5: s1v  from D[0,0,1]  (stage 5), pivot 2 * (h0)^1
+after pass 5: pivots by stage {5: 1}; polynomials left by stage {}; unknowns in them [] (0.7s)
+   pass 6: s2v  from D[1,0,1]  (stage 6), pivot -16 * (h0)^3
+after pass 6: pivots by stage {5: 1, 6: 1}; polynomials left by stage {}; unknowns in them [] (0.8s)
+   pass 7: ni4  from D[0,0,3]  (stage 7), pivot 384 * (h0)^5
+   pass 7: nr4  from T[0,0,3]  (stage 7), pivot 384 * (h0)^4
+   pass 7: ni3  from T[2,1,0]  (stage 7), pivot -24 * (h0)^3
+   pass 7: s3v  from D[2,0,1]  (stage 7), pivot -192 * (h0)^5
+after pass 7: pivots by stage {5: 1, 6: 1, 7: 4}; polynomials left by stage {}; unknowns in them [] (1.1s)
+   pass 8: ni5  from D[1,0,3]  (stage 8), pivot 7680 * (h0)^7
+   pass 8: nr5  from T[1,0,3]  (stage 8), pivot 15360 * (h0)^6
+   pass 8: s4v  from D[3,0,1]  (stage 8), pivot -12288 * (h0)^7
+after pass 8: pivots by stage {5: 1, 6: 1, 7: 4, 8: 3}; polynomials left by stage {8: 1}; unknowns in them ['a2v', 'a3v', 'ni2', 'nr2', 'nr3'] (1.2s)
+   pass 9: ni6  from D[2,0,3]  (stage 9), pivot 368640 * (h0)^9
+   pass 9: nr6  from T[0,0,5]  (stage 9), pivot 1474560 * (h0)^8
+   pass 9: s5v  from D[0,0,5]  (stage 9), pivot -983040 * (h0)^9
+after pass 9: pivots by stage {5: 1, 6: 1, 7: 4, 8: 3, 9: 3}; polynomials left by stage {8: 1, 9: 7}; unknowns in them ['a2v', 'a3v', 'a4v', 'a5v', 'ni2', 'nr2', 'nr3'] (1.3s)
+guards ['h0']
+   left: stage 8 T[3,1,0]  75 terms, degree 11
+   left: stage 9 T[2,3,0]  75 terms, degree 11
+   left: stage 9 T[0,2,3]  132 terms, degree 13
+   left: stage 9 T[2,1,2]  224 terms, degree 15
+   left: stage 9 T[4,1,0]  224 terms, degree 15
+   left: stage 9 D[2,2,1]  224 terms, degree 15
+   left: stage 9 T[2,0,3]  351 terms, degree 17
+   left: stage 9 D[4,0,1]  550 terms, degree 19
+Krull dimensions mod 32003 at random parameters {'h0': 10613}; ambient space: 7 unknowns ['a2v', 'a3v', 'a4v', 'a5v', 'ni2', 'nr2', 'nr3'] + guard nr2 != 0 (the guard variable is one more coordinate, so dim is that of the open set)
+   stage <= 5: 1 generators, dim 7, vdim -1
+   stage <= 6: 1 generators, dim 7, vdim -1
+   stage <= 7: 1 generators, dim 7, vdim -1
+   stage <= 8: 2 generators, dim 6, vdim -1
+   stage <= 9: 9 generators, dim 0, vdim 338
+done 28.7s

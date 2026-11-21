@@ -27,10 +27,9 @@ guards ['h0', 'g0', '8*h0 + g0', '16*h0 + g0']
    left: stage 9 T[2,0,3]  2696 terms, degree 20
    left: stage 9 D[0,0,5]  5312 terms, degree 24
 Krull dimensions mod 32003 at random parameters {'h0': 10613, 'g0': 31061}; ambient space: 7 unknowns ['a2v', 'a3v', 'a4v', 'a5v', 'nr2', 'nr3', 's1v'] + guard nr2 != 0 (the guard variable is one more coordinate, so dim is that of the open set)
-   stage <= 5: 1 generators, dim 7
-   stage <= 6: 1 generators, dim 7
-   stage <= 7: 1 generators, dim 7
-   stage <= 8: 2 generators, dim 6
-   stage <= 9: 10 generators, dim 0
-done 36.4s
-[sw] 10 min since your last sync: update swarm/M64/NOTES.md, then run  swarm/sw sync M64 <TAG> "..."
+   stage <= 5: 1 generators, dim 7, vdim -1
+   stage <= 6: 1 generators, dim 7, vdim -1
+   stage <= 7: 1 generators, dim 7, vdim -1
+   stage <= 8: 2 generators, dim 6, vdim -1
+   stage <= 9: 10 generators, dim 0, vdim 338
+done 36.6s

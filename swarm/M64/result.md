@@ -1,4 +1,4 @@
-Last updated 2026-11-21 15:30 by M64 (Claude Fable 5.2)
+Last updated 2026-11-21 15:36 by M64 (Claude Fable 5.2)
 
 # M64 result: where the monomial pivots come from (U3), and why stage 10 decides (U2)
 
@@ -206,13 +206,19 @@ The count of pivots per stage (1, 1, 4, 4, 4, 4) is the jet-side count min(z-typ
    for (ii-a) or (ii-b), because ni6, ni7 can be taken on a level-1 or level-3 row or together with s5, s6 with a
    monomial minor. Consistent with the record: M52's guards are h0, g0, 8h0 + g0 only; the 338 stage-9 jets exist on
    8h0 + g0 = 0 as elsewhere (that line is a pivot artefact, not a stratum); (ii-b) is proved for all (h0, g0) with
-   16h0 + g0 = 0 the only special line. Not tested by a new run on 24h0 + g0 = 0 (none was needed for the argument;
-   a stage-9/10 census point on that line would be the direct test).
+   16h0 + g0 = 0 the only special line. Direct test (`strata.py 9 sym '*c' 0 1,0,0 nr2`, `runs/strata_s0_line*_L9.txt`;
+   CLAIM: one random point of each line, mod 32003): on g0 = -24 h0, on the generic line g0 = -23 h0 and on M52's
+   guard line g0 = -8 h0 the unit pivots (1, 1, 4, 3, 3), the Krull dimensions (7, 7, 7, 6, 0) and the number of
+   stage-9 jets with nr2 != 0 (vdim 338, M52's number) are the same as at a random point of the plane. On the guard
+   line the rule pivots s1 instead of ni2 (idea J1). Stage 10 at a random point of g0 = -24 h0
+   (`runs/strata_s0_line-24_L10.txt`): three more unit pivots (ni7, nr7, s6), dimensions 8, 8, 8, 7, 1, -1 in
+   (a2..a6, nr2, nr3, s1): no stage-10 jet with nr2 != 0 there (CLAIM: one point, one prime). Not special.
 5. **First obstruction at stage 8 on s0 = 0.** At s0 = 0 the two c = 1 rows of stage 7 pivot (ni4, s3), so the
    third-generation row T[3,1,0] of stage 8, whose carriers are s3 and ni4, has no fresh unknown. Predicted before the
    run: one function at stage 8. Found (`runs/strata_s0_L9.txt`): unit pivots per stage 1, 1, 4, 3, 3; one polynomial
    left at stage 8 (from T[3,1,0], in a2, a3, nr2, nr3, s1); Krull dimensions of the left system with nr2 != 0 in
-   (a2..a5, nr2, nr3, s1) at a random (h0, g0) mod 32003: 7, 7, 7, 6, 0 (CLAIM, one point, one prime). With M52's two
+   (a2..a5, nr2, nr3, s1) at a random (h0, g0) mod 32003: 7, 7, 7, 6, 0, with 338 points at stage 9 (CLAIM, one
+   point, one prime; 338 is M52's fibre degree, here from M31's export by another elimination). With M52's two
    nr2-pivots (a4v: 6144 nr2 g0^2 h0^3 (8h0+g0)^3, a5v) this is M52's "5 equations in 5 unknowns".
 6. **M52's N17 and L.** At s0 = 0 the a_(w-4) direction is X0 / (-2h(w-3)); its z^2 part is -q times K's pivot (M63:
    X0 + q K has only z^1 entries), which is why M52's a4v, a5v pivots are units times nr2, and after nr is
@@ -279,7 +285,10 @@ the rest of rank 5).
 **U7.** Not derived. X39's canonical image (`swarm/X39/structure.md` (CF)) encodes the factors as H = h + 2s:
 C_m = z^2 Im zeta^(m+1) - 2H z r^2 Re zeta^m and D_m = z^3 Re zeta^m - 6H z^2 y Re zeta^m + ..., so 2(h+2s) and
 12(h+2s) are one coupling H between consecutive z-levels; the constant 8/3 is now exact in two engines (Sec. 1.4) but
-has no hand proof.
+has no hand proof. One reading of the third-generation pivot in line terms (exact data, stages 7-11): the rows
+T[i,1,0] are 32 floor(i/2) h0 g0 (2 s_i + (i+1) ni_(i+1)) + lower terms, with no a-term, and by Sec. 1.2
+2 s_(n-1) + n ni_n = 2 p_2 = [x^(n-1)] psi_yy on a stream. So these rows read h times d_y u_x on the symmetry line,
+and on F (delta u = s grad f) this is h s f_xy: the factor h s.
 
 **The dependent direction.** F = (2h+s) G - s SH is, in line coordinates, the variation
 (delta a, delta Im m, delta s) = (-2 h0 phi, -s0 phi, s0 phi'), phi = X^n. In jet terms G and SH are the two
@@ -492,6 +501,8 @@ Not explained:
 `NOTES.md`; `m64lib.py`; `syz.py` (`runs/syz_d4.txt`); `dict.py` (`runs/dict_L10.txt`, `runs/dict_L11.txt`); `dict2.py`
 (`runs/dict2_L10.txt`, `runs/dict2_L11.txt`); `piv18.py` (`runs/piv18_L10.txt`, `runs/piv18_L10.json`);
 `piv18_table.py` (`runs/piv18_table.txt`); `u6.py` (`runs/u6_L10.txt`, `runs/u6_L10_deep.txt`, `runs/u6_L11.txt`);
-`strata.py` (`runs/strata_s0_L9.txt`, `runs/strata_h0_L9.txt`, `runs/strata_h0s0_L9.txt`, `runs/strata_iib16_L9.txt`); `e0.py`
+`strata.py` (`runs/strata_s0_L9.txt`, `runs/strata_h0_L9.txt`, `runs/strata_h0s0_L9.txt`, `runs/strata_iib16_L9.txt`,
+`runs/strata_s0_line-24_L9.txt`, `runs/strata_s0_line-23_L9.txt`, `runs/strata_s0_line-8_L9.txt`,
+`runs/strata_s0_line-24_L10.txt`); `e0.py`
 (`runs/e0_s0_L8.txt`);
 the prior-art scripts and logs in `prior/`. No cluster request.

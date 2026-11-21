@@ -1,4 +1,4 @@
-Last updated 2026-11-21 15:31 by M64 (Claude Fable 5.2)
+Last updated 2026-11-21 15:36 by M64 (Claude Fable 5.2)
 
 # M64 notes (exploration lane: U3 monomial pivots, U2 why stage 10)
 
@@ -95,7 +95,12 @@ Time stamps in this file before 14:56 were guessed and ran ahead of the clock.
    is linear in a3v with a different s1-linear factor).
 16. General axis jets: the same bookkeeping gives 3 + 8 = 11 functions on 9 unknowns + 5 parameters: 3-folds over a
    codimension-2 image; this is M36's count 14 - 11 = 3 and the observed dimension of Y_inv and Y' (K20).
-17. `result.md` written and proofread (Sec. 0-11).
+17. 24h0 + g0 = 0 tested directly (`runs/strata_s0_line*_L9.txt`, `runs/strata_s0_line-24_L10.txt`): on g0 = -24 h0,
+   -23 h0, -8 h0 at s0 = 0 the pivots, dimensions and the 338 stage-9 jets are those of a random plane point; at a
+   random point of g0 = -24 h0 stage 10 is empty (CLAIM, one point, one prime). Not special.
+18. Third-generation rows in line terms: T[i,1,0] = 32 floor(i/2) h0 g0 (2 s_i + (i+1) ni_(i+1)) + lower = h g times
+   d_y u_x on the line (2 s_(n-1) + n ni_n = 2 p_2).
+19. `result.md` written and proofread (Sec. 0-11).
 
 ## Predictions worked out (to be written up / tested)
 - s0 = 0: a column gone (G = tangent of the symmetric family, free function a(X)); (ni_n, s_(n-1)) have 2x2

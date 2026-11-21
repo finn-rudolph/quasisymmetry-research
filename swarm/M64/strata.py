@@ -155,7 +155,8 @@ for p in sorted(polys, key=lambda q: (q[0], len(q[1]))):
 
 # ---- dimensions (K9: rank on the stratum): Krull dimension of the system left after pass w, at a random parameter
 # point mod p, in the affine space of the unknowns that occur in the polynomials left after the last pass
-# (+ Rabinowitsch variable for the optional guard, argument 7: e.g. nr2).  dim -1 = empty.
+# (+ Rabinowitsch variable for the optional guard, argument 7: e.g. nr2).  dim -1 = empty; vdim = number of points
+# with multiplicity when dim = 0 (-1 otherwise).
 import subprocess, tempfile, random
 GUARD = sys.argv[6] if len(sys.argv) > 6 else None
 PR = 32003
@@ -182,8 +183,8 @@ for w in range(5, L + 1):
         gens.append('tt*%s-1' % GUARD)
     if not gens:
         gens = ['0']
-    lines.append('ideal I%d = %s; print("stage <= %d: " + string(size(I%d)) + " generators, dim " + string(dim(std(I%d))));' % (
-        w, ',\n'.join(gens), w, w, w))
+    lines.append('ideal I%d = %s; ideal G%d = std(I%d); print("stage <= %d: " + string(size(I%d)) + " generators, dim " + string(dim(G%d)) + ", vdim " + string(vdim(G%d)));' % (
+        w, ',\n'.join(gens), w, w, w, w, w, w))
 lines.append('quit;')
 path = os.path.join(HERE, 'runs', 'strata_tmp_%d.sing' % os.getpid())
 open(path, 'w').write('\n'.join(lines) + '\n')
