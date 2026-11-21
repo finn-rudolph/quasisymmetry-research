@@ -1,0 +1,16 @@
+CONIC_START {"P": 2147483647, "cache_sha256": "6f508de878d8460409d611c7c600107ff655ea1806a7760073f51d764aa586ea", "guard": "t*(t-24)*(t+42)!=0", "parameterization": "h=3,g=t,s=(t-24)*(t+42)/(48*t)", "seconds_cap": 90.0, "source": "CORE10 stage10, all19 rows", "source_sha256": "6760dd27f98399b3f26b4f9214f85a58dd462213735fbdfc1db3661bd7461063", "time": "2026-11-21 15:50:35", "weights": [2, 4, 1, 3, 2]}
+DIRECT_EVALUATION_PASS {"P": 2147483647, "rows": 19, "s": 386384367, "t": 11}
+DIRECT_EVALUATION_PASS {"P": 2147483647, "rows": 19, "s": 1986948717, "t": 17}
+CONIC_INPUT {"P": 2147483647, "checked_row_specializations": 38, "clearing_exponents": [10, 13, 8, 11, 13, 12, 15, 11, 10, 13, 14, 13, 12, 10, 8, 15, 13, 16, 13], "generation_seconds": 1.0771946907043457, "input_sha256": "95fde6a4c525e36b61b6b3fb0c1ba051ab17b343b0d69caab63cc3ae5e122552", "parameter_degrees": [22, 29, 18, 24, 32, 29, 36, 25, 24, 32, 31, 30, 29, 22, 19, 36, 32, 38, 32], "source_rows": 19, "term_counts": [672, 1796, 348, 1014, 2657, 1830, 4208, 1107, 1054, 2643, 2452, 1930, 1831, 675, 391, 4208, 2657, 5829, 2657], "variables": ["zg0", "s1v", "s2v", "nr2", "nr3", "ni2", "t"], "weighted_total_degrees": [22, 29, 18, 24, 32, 29, 36, 25, 24, 32, 31, 30, 29, 22, 19, 36, 32, 38, 32], "written_polynomials": 20, "zero_rows": []}
+CONIC_RESULT {"P": 2147483647, "command": ["msolve", "-f", "/home/d92/Code/mhd/swarm/X38/work/conic10_2147483647.ms", "-o", "/home/d92/Code/mhd/swarm/X38/work/conic10_2147483647.ms.gb.txt", "-t", "1", "-g", "2", "-m", "300", "-l", "44", "-v", "2"], "engine_status": "no answer", "input_sha256": "95fde6a4c525e36b61b6b3fb0c1ba051ab17b343b0d69caab63cc3ae5e122552", "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "peak_KiB": 720904, "reason": "timeout after 90 s (killed)", "returncode": -9, "seconds": 90.02954753900121, "status": "NO_DECISIVE_ANSWER", "timed_out": true, "total_seconds": 91.18435978889465}
+SOLVER_TAIL_BEGIN
+ro         1.08 | 1.08         
+ 20       3    2843   18869 x 36261       4.48%        2 new       1 zero         1.07 | 1.07         
+ 21     300    2852   26354 x 46738       4.21%       66 new     234 zero         3.64 | 3.63         
+ 21     301    2935   26922 x 47605       4.38%      144 new     157 zero         6.09 | 6.08         
+ 21     300    3441   28747 x 49482       4.43%       26 new     274 zero         3.25 | 3.24         
+ 21     243    3288   29725 x 51643       4.46%       47 new     196 zero         4.25 | 4.24         
+ 22     300    3297   32090 x 55596       4.19%       69 new     231 zero         5.48 | 5.47         
+ 22     302    3353   34342 x 58115       4.05%       41 new     261 zero         4.82 | 4.81         
+ 22     300    3298   36012 x 60066       4.01%
+SOLVER_TAIL_END

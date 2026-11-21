@@ -1,94 +1,78 @@
-Last updated 2026-11-21 15:50 by X38 (Codex)
+Last updated 2026-11-21 15:57 by X38 (Codex)
 
-# X38 working notes — closure costed, campaign registered
+# X38 working notes — residual classified; plane OPEN
 
 ## RESUME HERE
 
-Status: explicitly resumed15:29 after the cluster campaign completed. All six
-global identities pass. Four resultants completed; both merges stopped only at
-the residual-degree gate: gcd degree120458, residual2318>2000. Input curves and
-resultants are now in work/cluster_copy/P, with hashes matching the merge logs.
-No new plane decision yet. P1 factor stage completed44.4s,584MiB: removed g^118026,
-(g-6)^113,(g+12), leaving squarefree degree2318 with factor degrees1,1,3,7,657,1649.
-The first linear root is g=-48 and all three stripped constant rows vanish there;
-no residual factor divides any leading coefficient. Thus residuals are NOT leading
-degree-drop artefacts. Files: runs/residual_factor_2147483647.txt and exact factor
-coefficients runs/residual_2147483647.factors.txt. P2 also completed43.9s/584MiB,
-same removed multiplicities and squarefree residual degree2318, but18 irreducible
-factors (largest830); splitting differs as expected. No residual factor divides
-ANY leading coefficient at either prime. Exact full factors are recorded.
-Next active calibration (3GB/600s): `swarm/sw run X38
-swarm/X38/residual_analysis.py fibres 2147483647 --ids 1 5`, to
-runs/residual_fibre_calibration.txt: one linear factor and the largest degree1649
-extension factor. Measure before full local completion. No new cluster request.
+STOPPED after completing the user's requested follow-up to X38/plane_closure.
+No local process or pending X38 request remains. The authoritative current
+findings, factor degrees and special-fibre table are in result.md; full proofs
+of the residual classification are in residual_theory.md. All modular outcomes
+remain CLAIM/unrefereed. Do not rerun the curve recovery or million-degree
+resultants: they completed, with six global identities PASS.
 
-Calibration found a GENUINE common certificate point at P1, id1:
-g=1266654004,s=748658343. Both pair gcds and triple gcd are degree1, no leading
-degree drop, s!=0. This is an exception of this three-certificate cover, NOT a
-jet solution. Independent Python-integer checker is prepared (not run yet).
-Largest-degree1649 fibre completed245.77s/571MiB: pair gcds and triple gcd all
-linear, no degree drops, s!=0. It represents1649 conjugate genuine certificate
-points, not jet solutions. Full remaining checks fit locally (largest remaining
-657 at P1,830 at P2); use900s cap per prime,3GB. Before them compute cheap pair
-curve gcds to understand why the cover leaves these points. No new request needed.
-The first attempt had only a logging keyword
-collision (preserved in residual_fibre_logging_error.txt), fixed before saved output.
+The degree2318 residual has been completely checked at BOTH primes. Off the
+excluded/previously closed lines, there are2317 genuine common certificate points
+on48gs=(g-24)(g+42), plus the excluded boundary point(-48,0). They are cover holes,
+not exhibited jets. No residual factor is a leading-degree-drop or projection-only
+artefact. A and C share exactly this conic; B meets it in the residual. The
+squarefree resultant gcd bounds each fibre gcd by1, so a rational substitution
+checks every extension orbit exhaustively. Direct degree1649 extension arithmetic
+and independent actual rational-fibre checks agree. The plane is OPEN, not D1.
 
-Major structural result, BOTH primes: gcd(A,C)=F=gs-(g-24)(g+42)/48; AB and BC
-are coprime. Exact rational substitution s=N(g)/g gives A=C=0 and
-g^1087 B(g,N/g)=unit*g^332*(g-6)*Qoff(g), where Qoff=Qres/(g+48), deg2317.
-Qoff is coprime to g*N. The squarefree resultant gcd and no leading drops bound
-every triple fibre degree by1, so this EXHIBITS AND COMPLETELY CHECKS all2317
-nonzero-s common points; the remaining fibre is (-48,0). See residual_theory.md
-for the complete unrefereed proof; conic_check_P.txt and conic_fibres_P.txt for
-exact computations/coefficients. Native1649-degree check agrees. Fast check5.3s
-per prime avoids repeating large extension gcds. These are cover holes, not jets.
+Last cheap closure test: conic10.py at P1 timed out after90.03s,704MiB,
+NO_DECISIVE_ANSWER (empty solver output). No second-prime test or new campaign
+followed this failed gate. The process is finished. Input generation and38
+specialization controls passed. Log: runs/conic10_2147483647.txt.
 
-Current: independent_fibre.py --include-special running to runs/independent_fibre.txt
-(session94001,3GB/600s), pure Python-integer stripping/evaluation/gcd vs FLINT.
-Next finish special-fibre classification and try ONLY a90s local CORE10 conic
-test (g=t,s=N/t, guard t(t-24)(t+42)), to see whether the existing campaign can be
-closed cheaply. No new mod-p campaign/request; stop if the capped test fails.
+If explicitly resumed, prioritize a structural explanation of the conic or a
+certificate restricted to Fp[g]/(Qoff). The current user prioritized structure,
+not more mod-p campaigns. The finite curve intersection has already been solved;
+only original-jet closure or a different certificate remains. Raising the old
+fibre gate or running more extension gcds will not close these genuine points.
+See result.md, "What this says about the structure", for open ideas and scope.
 
-Earlier plan: factor the degree2318 residual at both primes, first measuring/gating local
-cost. Record multiplicities at g=0,6,-12 separately. Then inspect stripped fibres:
-A,B,C and M=C+2B, their actual degrees, pair gcds, triple gcd and s-adic valuation.
-This distinguishes genuine affine triple points, s=0 boundary points, projection
-coincidences and common infinity roots. The original D's already share the guarded
-and separately-closed lines, so do not confuse their points with stripped fibres.
-Particularly useful: deg_s(A,B,C)=(1084,1087,1085), hence lc(M)=2lc(B), so a common
-leading-coefficient zero of A,B forces both formal resultants to vanish at infinity.
-Keep one heavy process at a time, default3GB; no new campaign unless cheap/decisive.
+## Completed continuation and reasoning
 
-Latest results (all CLAIM/unrefereed; details in cluster/README.md): complete
-M57 analogue passes at BOTH certificate primes, including split-resultant/merge
-commands. Target-size geometric evaluation predicts2.24h/resultant, about9h for
-four. Dense fibre gcds at extension degrees8,32,128,256 pass; degree256 takes6.78s
-and174MiB (runs/fibre_bench.txt), with actual common-factor OPEN control preserved.
-Retained line v104 takes34.68 CPU-s: use about82h recovery, not the old52h.
-Reserve120 core-hours total. Global validation is now a deterministic identity
-test, with complete proof in closure_theory.md and planted/fault controls.
+The orchestrator supplied ignored work/cluster_copy/P/closure.npz and three
+P/ORDER/D.npz files. residual_analysis.py checks them against copied sha256.txt
+and committed merge-log INPUT hashes, and checks all global manifests have the
+same core/plane. Exact factor and fibre records under runs/ carry those hashes.
+Six global manifests have also been copied to runs/cluster_identity_P_ORDER.txt.
 
-Implemented: campaign.py prepare/block/reduce, closure.py geometric blocks,
-checkpointed split resultants, same-core/plane manifest gates, exact extension
-fibres and coprime mixtures. cluster/plane_campaign.sh gives all phases.
-Controls pass, including actual common-point OPEN cases; full details are in
-result.md and runs/*controls*.txt. Code review found no mathematical gap after
-hardening degree/provenance checks; no formal referee grade is claimed.
+The factor stage removed very high powers by binary-power exact divisions;
+repeated division118026 times would waste time. It exposed squarefree residuals
+and no leading drops at either prime. Native calibration on a linear factor and
+the largest degree1649 factor confirmed actual common points and measured the
+cost before any broader local work. Pair bivariate gcds then revealed the conic,
+which permits the much cheaper complete substitution check. No unmeasured
+extension-field campaign was needed. result.md gives all timings and multiplicities.
 
-Successor: first run `swarm/sw jobs X38` and read the registered README. Do not
-register a duplicate request or start an unplanned local curve campaign. Once
-results exist, inspect all six global identities before either prime's closure,
-and return every OPEN curve/fibre explicitly. All large artifacts are regenerable
-ignored work files; core residues from different primes must never be mixed.
-First prepared section has844 columns, bidegree1398/1093 and entry degree bound20,
-so1419 lines suffice. Its local plan is in work/campaign_full/2147483647/degasc;
-the registered driver builds fresh work/plane_campaign/P/ORDER paths.
+Independent_fibre.py separately strips the raw arrays with Python-integer
+synthetic division, evaluates by Horner, and uses plain list polynomial Euclid.
+It agrees with the full native gcd coefficients on every rational residual and
+g=0,6,-12 at BOTH primes. g=0 has finite common points AND formal infinity roots;
+its giant resultant valuation was not apportioned. The other special fibres
+have no common infinity root. The original raw curves vanish on all removed
+lines; never confuse them with the stripped-fibre descriptions.
 
-Historical measurements below remain useful; current costs and gates are in
-cluster/README.md. All mathematical claims remain unrefereed.
+residual_theory.md records the DVR/Sylvester nullity proof, conic substitution
+lemma, exact extension-orbit representation, and reducedness of the localized
+three-curve intersection. This is not a theorem about the original jet scheme.
+The reporting keyword/JSON errors are retained as negative logs; they were fixed
+before mathematical results were saved. The final capped conic attempt followed
+the cheap-completion allowance and produced no decision, as recorded above.
 
-## Main measurements
+Local replay commands are in cluster/README.md. All Python runs used swarm/sw
+run X38, default3GB, one heavy process at a time. All writes stayed in X38.
+Final tracked-file audit is runs/record_check.txt; no large work arrays are cited
+as committed evidence. New evidence is CLAIM pending formal referee review.
+
+The historical sections below retain earlier reasoning and measurements. Where
+they describe a planned campaign or line-only information, result.md is the
+current outcome and cluster/README.md distinguishes the completed plan from replay.
+
+## Historical measurements before the cluster outcome
 
 Comparison line: (h,g,s)=(3,-7+2t,2+11t). All Python used swarm/sw run X38,
 cores 8–11, default 3 GB; one heavy process at a time. No network or packages.
@@ -143,7 +127,7 @@ declare I4 dead.
 
 Two-order gcd degree 17 at BOTH primes: on the comparison line it is
 s^9 g^5 (g-6)^2 (g+12), up to scalar. Third order keeps gcd17 at first prime.
-No inference about the entire bivariate common-curve locus is made.
+This earlier line-only observation is superseded by the full bivariate and residual analysis in result.md.
 
 At (h,s)=(3,17), full-support ranks agree at both primes:
 - g=6: A rank 987, augmented rank 988; this fibre cannot be certified by this
@@ -193,5 +177,4 @@ Corrections found:
   assemble that mixed demonstration folder. The draft campaign uses a fresh folder.
 
 Interpolation output alone is insufficient. The new campaign reducer adds all
-numerator-vector checks and a rigorous residual degree bound. Full X38 plane
-closure, h=0, all parameters and Q remain open until the campaign gates pass.
+numerator-vector checks and a rigorous residual degree bound. The full X38 plane remains OPEN after the completed campaign for the exact residual described in result.md; h=0, all parameters and Q are also open.

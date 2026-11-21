@@ -1,11 +1,59 @@
-Last updated 2026-11-21 10:14 by X38 (Codex)
+Last updated 2026-11-21 15:57 by X38 (Codex)
 
 # X38 cluster requests
 
 ## plane_closure
 
-Priority: medium. **Registered11-21 10:12 as X38/plane_closure**; the orchestrator
-decides submission. No SUB row was present at registration.
+**COMPLETED; final mathematical status OPEN.** Six global identities passed;
+all four resultants completed in about2h each. The original merge stopped at
+the2000-degree fibre cap. The full degree2318 residual has since been factored
+and its fibres exhaustively classified locally at both primes. It contains
+2317 genuine off-boundary certificate points on a rational conic and one s=0
+point. Details, exact factor degrees, provenance and costs: [../result.md](../result.md).
+
+**No follow-up cluster request is registered or needed for the fibre analysis.**
+A local90-second original-equation conic probe returned NO ANSWER; no broader
+campaign followed. Commands below the next section retain the original submitted
+plan for reproduction, not instructions to resubmit completed work.
+
+### Completed local follow-up: replay only
+
+Prerequisite: orchestrator-supplied ignored inputs at
+`swarm/X38/work/cluster_copy/P/closure.npz`, `P/ORDER/D.npz`, global manifests and
+sha256.txt. Their hashes are checked against the committed merge logs. No network
+or cluster access is used. From repository root, sequentially, one process at a
+time, default3GB:
+
+```bash
+SW_TIMEOUT=600 swarm/sw run X38 swarm/X38/residual_analysis.py factor 2147483647 > swarm/X38/runs/residual_factor_2147483647.txt 2>&1
+SW_TIMEOUT=600 swarm/sw run X38 swarm/X38/residual_analysis.py factor 2147483629 > swarm/X38/runs/residual_factor_2147483629.txt 2>&1
+SW_TIMEOUT=600 swarm/sw run X38 swarm/X38/residual_analysis.py structure 2147483647 > swarm/X38/runs/residual_structure_2147483647.txt 2>&1
+SW_TIMEOUT=600 swarm/sw run X38 swarm/X38/residual_analysis.py structure 2147483629 > swarm/X38/runs/residual_structure_2147483629.txt 2>&1
+SW_TIMEOUT=600 swarm/sw run X38 swarm/X38/residual_analysis.py conic 2147483647 > swarm/X38/runs/conic_check_2147483647.txt 2>&1
+SW_TIMEOUT=600 swarm/sw run X38 swarm/X38/residual_analysis.py conic 2147483629 > swarm/X38/runs/conic_check_2147483629.txt 2>&1
+SW_TIMEOUT=600 swarm/sw run X38 swarm/X38/independent_fibre.py --include-special > swarm/X38/runs/independent_fibre.txt 2>&1
+```
+
+Each prime's factor stage takes about44s and584MiB; the complete conic-based
+fibre check takes about5.3s and171MiB. Native calibration, already completed,
+is `residual_analysis.py fibres 2147483647 --ids 1 5` under the same wrapper:
+degree1649 took246s/571MiB. Do not repeat it simply to bypass the old2000-degree
+gate: the structural shortcut has already checked every factor exactly.
+
+The shortcut requires the exact conic, its substitution identities, squarefree
+resultant residual and no leading drops; every hypothesis is checked. Its proof
+is [../residual_theory.md](../residual_theory.md). Genuine common denominator
+points mean this cover is OPEN; they do not establish jet existence. A failed
+hypothesis means the shortcut cannot be used, not an empty fibre.
+
+The optional original-equation experiment is preserved as conic10.py. Its one
+P1 run under SW_TIMEOUT=180 with --seconds90 timed out; it is not an approved
+new long-running campaign and does not supply a second-prime claim.
+
+### Original registered plan (completed)
+
+Original priority: medium. **Registered11-21 10:12 as X38/plane_closure**;
+subsequently submitted and completed by the orchestrator, as recorded in JOBS.
 Reserve **120 single-core hours**, up to32 concurrent sampler tasks, and60GB scratch.
 This supersedes the unregistered curve-only draft. **The X38 plane is not decided.**
 
@@ -43,7 +91,7 @@ Measured law: **(B+1)/8192 times measured block cost, plus interpolation**.
 Representative B=2,290,200: four resultants total about**9 core-hours**, reserve12.
 The expensive kernel was measured at target dimensions; only the number of blocks
 is extrapolated. Complete real M57 closure validates the assembled method; full-size
-interpolation memory was measured directly. Actual X38 plane curves do not yet exist.
+interpolation memory was measured directly. This was the pre-campaign estimate; the recovered curves and resultants now exist.
 
 The old52–80-hour recovery estimate used a22-second sample without retained archives.
 The current34.68 CPU-s/sample implies approximately**82 core-hours** for6x1419 lines.
@@ -185,5 +233,5 @@ Replay the complete analogue with `bash swarm/X38/replay_closure.sh`.
 `../runs/closure_gate_controls.txt` exercises both shared-pair mixture branches,
 saved-resultant merge, and rejection of certificates from different ideals.
 
-Answers gate both primes together. The orchestrator may pause X38 after registration
-while jobs are pending. X38 has submitted no cluster jobs.
+The original campaign gated both primes together and is now complete. X38
+submitted no cluster jobs itself. No X38 request remains pending.

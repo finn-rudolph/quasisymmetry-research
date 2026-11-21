@@ -1,246 +1,196 @@
-Last updated 2026-11-21 10:16 by X38 (Codex)
+Last updated 2026-11-21 15:57 by X38 (Codex)
 
-# X38 result: closure costed; two-prime plane campaign registered
+# X38 result: plane OPEN; every residual fibre classified at both primes
 
-The requested continuation beyond D3 is complete: closure is measured, a sound
-global certificate check is implemented, and **X38/plane_closure** was registered
-through `swarm/sw ask` at **11-21 10:12**. The request reserves **120 single-core
-hours**, including about **9 hours for four resultants**, with both primes together.
-Submission belongs to the orchestrator; no job was submitted by X38.
+**The h=3, g*s!=0 nominal-stage11 plane remains OPEN at both primes. D1 is not
+achieved.** The six recovered certificate identities pass, but this particular
+three-certificate cover misses exactly **2317 distinct parameter points** over
+each algebraic closure, after the previously closed g=6,-12 lines are removed.
+Every remaining point lies on the same simple rational conic
 
-**No X38 plane is decided yet, so D1 has not been achieved.** This is a concrete,
-gated campaign that can decide the nominal-stage11 h=3 plane if its certificate
-cover closes. Common curves or genuine residual certificate points remain explicit
-open branches. `cluster/README.md` contains commands, resources, gates and meanings.
-The previous smaller-certificate results are preserved below.
+    48*g*s = (g-24)*(g+42).
 
-## Established results and evidence
+These are common zeros of certificate denominators, **not exhibited jet solutions**.
+All residual fibres have now been checked locally and exhaustively. No further
+cluster fibre job is needed. A capped attempt to close the original equations
+on the conic timed out; no additional campaign or request was registered.
 
-All modular mathematical conclusions below remain **CLAIM**, unrefereed. Arithmetic
-identity checks are exact in the stated finite fields. Written lemmas have complete
-proofs in `theorem.md`, but have not been refereed. No assertion over Q follows from
-the modular computations.
+All modular conclusions here are **CLAIM**, computed in exact finite-field
+arithmetic and not formally refereed. An independently written Python-integer
+engine checks the actual rational fibres at both primes. The proof of the
+exhaustive residual shortcut is written in [residual_theory.md](residual_theory.md).
+Neither two-prime agreement nor these slice computations establishes a result over Q.
 
-| Formulation on (h,g,s)=(3,-7+2t,2+11t) | Learned support | Selected square size | Denominator degree | Evidence |
-|---|---:|---:|---:|---|
-| Prior CORE10, ordinary lift | 6585 | 4577 | reported 3805 / 3751 | `PRIOR_ART.md`; projection caveat below |
-| CORE10, wp(2,4,1,3,2,1) lift | 2888 | 2274 | 3376 | first prime; `runs/l10_wp_degree9000.txt`, `runs/l10_wp_verify.txt` |
-| Stage 11, ordinary lift | 3042 | not pursued | not measured | `runs/l11_nat_support.txt`; reverse and degree-sorted lifts give the same count |
-| Stage 11, wp(2,1,3,2,4,1) lift | 1462 | 1083 | 1823 | first prime; `runs/l11_wp_degree.txt`, `runs/l11_wp_verify.txt` |
-| Stage 11, wp(2,1,3,2,5,1) lift | 1206 | 1000 | **1583 / 1591** | **both 2147483647 and 2147483629**, two column orders; full coefficient identities pass |
-| Same, third order degasc_r7 | 1206 | 1000 | 1589 | first prime; `runs/l11_third_degree.txt`, `runs/l11_third_verify.txt` |
-| First best section, zero target columns removed | 844 | **844** | same section on checked lines | two off-diagonal point checks and exact identities on g=101,102 lines |
+## Inputs, stripping, and the resultant gcd
 
-The 13 stage-11 weights tested are recorded in `runs/l11_w*_support.txt`; learned
-support sizes range from 1206 to 4973. Only the two selected weighted formulations
-were taken through denominator reconstruction. A smaller support count alone is not
-a proven lower denominator degree. Stage 11 serves the analytic-field implication of
-Theorem 1; its results do **not** establish the finite stage-10 statement.
+Primes are P1=2147483647 and P2=2147483629. Write A,B,C for the recovered
+degasc, degasc_rev, degasc_r7 denominators after removing their complete factors
+on the excluded or separately closed lines:
 
-The decisive line checks are `runs/l11_best_verify.txt`, `l11_best_rev_verify.txt`,
-`l11_p2_verify.txt`, and `l11_p2_rev_verify.txt`: all 902 active coefficient rows
-satisfy the polynomial identity, with 844 / 842 nonzero cofactors. No non-pivot
-equations were discarded. Each degree reconstruction uses two independent random
-projections and checks every numerator tail. These are not independent exporters;
-the stage-11 source is M60's refereed core construction. The separate CORE10 special-line
-writer is used for the boundary checks below.
+| Section | Removed factor | Remaining s-degree | Remaining g-degree | Remaining total degree |
+|---|---|---:|---:|---:|
+| A | s^9 g^5 (g-6)^2 (g+12) | 1084 | 1390 | 1566 |
+| B | s^9 g^6 (g-6)^2 (g+12) | 1087 | 1396 | 1573 |
+| C | s^9 g^6 (g-6)^2 (g+12) | 1085 | 1396 | 1571 |
 
-## What the shared factors mean
+The table holds at both primes. Raw denominators vanish on those entire lines;
+the fibre descriptions below refer to the **stripped** curves.
 
-For the two best orders, the line gcd has degree **17** at both primes:
+The campaign computed R0=Res_s(A,B) and R1=Res_s(A,C+2B), with degrees2192826
+and2192834 at both primes. Their monic gcd is
 
-    s^9 g^5 (g-6)^2 (g+12), restricted to the tested line, up to a nonzero constant.
+    G = g^118026 (g-6)^113 (g+12) (g+48) Qoff(g),
+    deg G = 120458,   deg Qoff = 2317.
 
-The third order preserves this gcd at the first prime. Files: `runs/l11_best_gcd.txt`,
-`runs/l11_p2_gcd.txt`, `runs/l11_three_gcd.txt`. This is a statement about line
-restrictions, not a proof of the complete common-curve locus in the plane.
+The residual Qres=(g+48)Qoff is squarefree. Its complete irreducible factor
+degrees are:
 
-Full support matrices have 1057 rows and 1206 columns. At (h,s)=(3,17), both primes give:
+| Prime | Factor degrees, each with multiplicity 1 |
+|---|---|
+| 2147483647 | 1, 1, 3, 7, 657, 1649 |
+| 2147483629 | 1, 2, 2, 2, 2, 4, 4, 7, 14, 21, 32, 37, 54, 174, 179, 243, 710, 830 |
 
-| g | rank A | rank [A|1] | Meaning at this sampled fibre |
-|---:|---:|---:|---|
-| 6 | 987 | 988 | **This support cannot express 1**, regardless of pivot choice |
-| -12 | 998 | 998 | A fibre expression exists; rank drops from the sampled generic rank 1000 |
+Thus the total degree, squarefreeness, removed multiplicities and geometric
+description agree; the irreducible splitting patterns differ. No identification
+of factors across different finite fields is claimed. The root g=-48 occurs at
+both primes. The other linear root at P1 is g=1266654004.
 
-Files: `runs/special_2147483647_6_rank.txt`, `special_2147483647_-12_rank.txt`, and the
-corresponding `2147483629` files. Consistency at g=-12 does not establish a regular
-local certificate when rank drops; `theorem.md` section 4 gives an explicit counterexample.
+Exact coefficients, multiplicities, source hashes, and leading/constant-row
+tests are committed in [P1 factors](runs/residual_2147483647.factors.txt) and
+[P2 factors](runs/residual_2147483629.factors.txt). Short measurement logs are
+`runs/residual_factor_P.txt`. All copied input hashes agree with the cluster merge
+logs; all three global identities at each prime identify the same core and plane.
+The six copied manifests are `runs/cluster_identity_P_ORDER.txt`. The original
+sanitized job logs are in `rounds/R9/cluster_out/X38_plane_closure/`; JOBS records
+the completed request. Large regenerable arrays remain ignored under work/.
 
-Both entire special lines (3,6,t) and (3,-12,t), t != 0, are `[1]` with CORE10 at
-**the same two certificate primes**, in 5.2–5.6 s and about 0.10 GB. This is a
-two-prime, one-writer CLAIM, not an exact result over Q. Logs: `runs/wline_P_G.txt`.
-Thus failure of the learned support is distinguishable from failure of the polynomial ideal.
+## Why the residual represents genuine common points
 
-Three exact algebraic observations have complete written proofs in `theorem.md`:
+Actual bivariate gcds at both primes give
 
-1. M46's boundary curve C2 projects birationally after forgetting N3 except at g=-4h,
-   where that projection has degree two (hg(g+16h) != 0, characteristic != 2,3).
-2. At g=2h, the weighted cone representative of C4 specializes into C1 when s != 0;
-   it exits the nr2 chart, not the projective boundary.
-3. With fixed supports and pivots, rescaling jet variables and rows by guard-supported
-   units preserves every non-guard denominator factor and its multiplicity.
+    gcd(A,B)=gcd(B,C)=1,
+    gcd(A,C)=F=gs-(g-24)(g+42)/48.
 
-The first two facts describe geometry at the observed factors. They do not prove
-that the geometric changes cause the certificate poles. The third excludes ordinary
-monomial rescaling as a pole-removal mechanism under its stated fixed-support hypotheses.
+The triple gcd is1, but the first and third sections share F. Put
+N(g)=(g-24)(g+42)/48. Exact substitution gives
 
-## Recovery and deterministic global identity
+    g^1084 A(g,N/g) = 0,
+    g^1085 C(g,N/g) = 0,
+    T(g) := g^1087 B(g,N/g) = c*g^332*(g-6)*Qoff(g),  c!=0.
 
-For the same best pivot section on h=3, coordinate-line degrees are **1398 in g** and
-**1093 in s** (`runs/l11_g_degree.txt`, `l11_s_degree.txt`; full identities also pass
-in `l11_g_verify.txt` and `l11_s_verify.txt`). Rebinding preserves the
-pivot columns and rows; selecting new pivots on each line would not measure one
-bivariate section.
+Here deg T=2650 and gcd(Qoff,g*N)=1. Hence every root alpha of Qoff yields
+the common point (alpha,N(alpha)/alpha), with nonzero s. The remaining residual
+root g=-48 has the common point s=0; it is off F, whose root there would be -3/16.
 
-The restartable sampler with n=844 took 21.60 and 22.98 s internally on g=101 and
-g=102, including conversion, N2300 series, independent projections, all tails, and
-the exact full-line identity. Peak RSS was about **1.25 GiB**. The first external
-timing was 21.76 s wall / 21.98 s CPU. See `runs/sample_v101.txt`, `sample_v102.txt`,
-and the small denominator/manifest files in `runs/calibration/`. The verified restart
-skips completed work (`runs/sample_v102_restart.txt`).
+There are **no leading-coefficient drops on any residual factor**, for A,B,C
+or the mixture C+2B. For an irreducible factor q of Qres, Sylvester-matrix Smith
+form over the DVR Fp[g]_(q) bounds the triple fibre-gcd degree by
+min(v_q(R0),v_q(R1))=1. The exhibited point is therefore the **entire** triple
+fibre, even over further extensions. This proves completeness without repeating
+large extension-field Euclidean algorithms. Full hypotheses and proof are in
+[residual_theory.md](residual_theory.md), Lemmas1-2.
 
-The resumed campaign retains all numerator vectors. The current isolated sample
-costs **34.68 CPU-s /34.82 wall-s** at N2300, peak1.25GiB, with all902 rows checked
-(`runs/sample_v104_retained.txt`); a separate retained sample also passes
-(`runs/sample_v103_retained.txt`). The earlier52–80-hour estimate is superseded:
-approximately **82 core-hours** for six1419-line curves under current measurements,
-with preparation/repeats included in the request's100-hour recovery allowance.
-Other orders still need their coordinate-degree and timing gates at both primes.
+Consequently, off g=0,6,-12 the stripped intersection consists of exactly2318
+distinct affine points: the2317 conic points and (-48,0). None of its projection
+factors is merely a coincidence of two unrelated pair intersections or an infinity
+artefact. After also excluding s=0, exactly2317 remain. The squarefree resultant
+gcd also makes this localized three-curve intersection reduced; this says nothing
+about the scheme of jets.
 
-**Exact arithmetic, unrefereed proof:** interpolate the FULL normalized numerator
-vectors at L training g-values, then compare their interpolants with independently
-verified vectors at a additional values, where a bounds g-degree of every original
-coefficient-matrix entry. The residual has g-degree<=L-1+a and vanishes identically
-on L+a distinct lines, so it is the zero polynomial. No degree assumption about the
-unknown true rational numerator is needed. `closure_theory.md` gives the proof,
-including normalization and Taylor-center alignment. For the measured section,
-L=1399 and a=20, hence1419 lines suffice (`runs/campaign_prepare_p1_degasc.txt`).
+Evidence: `runs/pair_structure_P.txt`, `runs/conic_check_P.txt`, and
+`runs/conic_fibres_P.txt`. The last files store Qoff and the exact s-value polynomial
+modulo every irreducible factor, so every conjugate orbit is explicitly represented.
+Direct native checks at P1 on the linear and degree1649 factors agree with the
+shortcut, including the full linear gcd coefficients. The rational common point
+is (g,s)=(1266654004,748658343).
 
-`campaign.py` implements this deterministic gate using streamed arrays, followed by
-denominator assembly. The34-extra-line stress calibration takes about6min and241MiB
-for1400 training lines; the actual20-extra-line case is smaller. A1433x1433
-Vandermonde solve with1100 RHS columns takes2.25s after3.51s setup. Evidence:
-`runs/closure_actual_budget.txt`. These are cost measurements, not an X38 plane proof.
+## What the large excluded multiplicities mean
 
-## Closure: cheapest method measured and calibrated law
+Independent Python-integer stripping, Horner evaluation and polynomial Euclid
+agree coefficientwise with FLINT on every rational residual fibre and on g=0,6,-12
+at both primes. The formal s-degrees are (1084,1087,1085).
 
-Use actual bivariate gcds first. Strip only guarded axes and the independently
-closed entire lines g=6,-12. Compute two resultants eliminating s; if an anchored
-pair shares a curve but the triple does not, try linear mixtures and verify their
-coprimality. Evaluate on geometric grids by polynomial convolutions in small
-chunks, skipping leading-degree drops. Interpolate the formal Sylvester resultant
-using the rigorous bound
+| g | Actual degrees of (A,B,C) | gcd(A,B,C) in Fp[s] | Common infinity root of the two formal resultant pairs? |
+|---|---|---|---|
+| 0 | (663,669,666) | s^23 (s+5/24) | Yes, both pairs lose leading degrees |
+| 6 | (1084,1086,1085) | s^11 (s+3) | No: A retains its degree |
+| -12 | (1084,1087,1085) | s | No |
 
-    B = min(n*dA + m*dB - m*n, n*deg_g(A) + m*deg_g(B)),
+Thus every removed projection location also has genuine finite common points
+of the stripped curves. At g=0 these are s=0,-5/24, together with common roots at
+infinity in the formal homogenizations. The huge exponent118026 is a resultant
+valuation; its finite/infinite contributions have **not** been separately computed.
+At g=6 the finite points are s=0,-3; at g=-12 the only point is s=0. The exponents
+118026,113,1 are not numbers of distinct points. At g=6,-12 the pair-gcd degrees
+match the triple-gcd degrees, so those projections need no unrelated-pair collision
+to explain their presence.
 
-where m,n are eliminated degrees and dA,dB total degrees. Take the resultant gcd;
-test every remaining projection factor over its extension field. A nonconstant
-gcd of all three fibre polynomials, after removing powers of s, remains OPEN.
-Projection collisions alone are not common points. Complete proofs and scope are
-in `closure_theory.md`; implementation is `closure.py`.
+Evidence: [independent fibre checks](runs/independent_fibre.txt), generated by
+[independent_fibre.py](independent_fibre.py). The whole g=6,-12 jet lines, s!=0,
+already have CORE10 unit-ideal CLAIMs at these same two primes; their logs are
+`runs/wline_P_G.txt`. The g=0 and s=0 lines are outside this plane's guard.
 
-**CLAIM, exact modular replay:** complete M57 certificate curves of stripped degrees
-161/223/217 give resultant degrees31535/30725 and gcd g^2389 at **both** requested
-31-bit primes. The first prime also passes separate pair jobs and saved-resultant
-merge. Files: `runs/closure_M57_p1_pair0.txt`, `closure_M57_p1_pair1.txt`,
-`closure_M57_p1_merge.txt`, `closure_M57_p2.txt`. This reproduces an actual smaller
-closure, not merely synthetic degrees.
+## Cost, checks, and the bounded failed closure attempt
 
-**Measured cost / heuristic extrapolation:** at total degree1591, eliminated
-degree1100 and retained degree1400, a dense8192-point block takes14.803s for both
-evaluations plus14.019s for scalar resultants. The bound is2,290,200. The measured
-law is (B+1)/8192 times block cost, plus interpolation: **2.238h/resultant**, about
-**9h for four**, reserve12. The kernel is measured at target dimensions, so the
-extrapolation is in number of blocks. A dense1,128,906-term bivariate gcd takes6.44s.
-Evidence: `runs/closure_actual_budget.txt`. Earlier degree64–1600 scaling and
-dense-vs-geometric comparisons are in `runs/closure_scaling.txt` and
-`runs/closure_scaling_large.txt`.
+| Local operation | Measured cost | Evidence |
+|---|---|---|
+| Saved-resultant gcd, residual factorization, leading-row tests | 44.4s /43.9s, about584MiB; factorization itself3.65s /3.10s | runs/residual_factor_P.txt |
+| Direct fibre, P1 linear factor | 0.309s | runs/residual_fibre_calibration.txt |
+| Direct fibre over degree1649 extension | 245.77s, about571MiB; both pair gcds and triple gcd linear | same; runs/fibres_2147483647/factor_005.txt |
+| Exact conic substitution and exhaustive residual shortcut | 5.25s /5.43s including loading/stripping, about171MiB | runs/conic_check_P.txt |
+| Independent actual rational/special fibres | 10.89s /9.94s, at most330MiB | runs/independent_fibre.txt |
+| Original CORE10 equations on whole conic, P1 only | timeout90.03s, about704MiB, NO ANSWER | runs/conic10_2147483647.txt |
 
-Full interpolation at **2.5 million nodes** was directly measured:76.57s and
-**1.99GiB**, eliminating the old tens-of-GB array obstacle. Dense fibre checks
-with s-degree1100/g-degree1400 and extension degrees8,32,128,256 pass in the planted
-no-common-root cases; degree256 takes6.78s,174MiB, while an actual common root stays
-OPEN (`runs/fibre_bench.txt`). The campaign limits residual projection degree to2000;
-factorization/time failures are NO ANSWER, not a theorem.
+Every run used the default3GB through `swarm/sw run X38`, one heavy process at
+a time. The residual shortcut checks all factors at both primes, so a cluster
+extension-fibre request would duplicate completed work. Native degree1649 timing
+is an actual common-root case, not just a random-polynomial benchmark.
 
-There is no claim that this method beats every untested F4 or direct multivariate
-resultant algorithm. Actual full X38 curves, their total degrees and common locus
-are still unknown. Resource and correctness gates precede each expensive phase.
+The capped conic probe substitutes g=t,h=3,s=(t-24)(t+42)/(48t) into all19
+CORE10 rows, clears only powers of the guarded t, uses the surjective Kummer
+weights(2,4,1,3,2), and imposes t(t-24)(t+42)!=0. All38 coefficient comparisons
+at t=11,17 pass before msolve. The generated system has20 polynomials and
+parameter degree at most38. msolve(-g2,-l44,-m300,1thread) reached degree22
+matrices before the90-second cap. Its output is empty: **neither unit nor nonunit
+was established**. The second prime was not run after this failed cheap gate.
+`conic10.py` and its log preserve the exact inputs/hashes for a future structural
+investigation; this is not a claim that every conic formulation is infeasible.
 
-## Controls, corrections, and reproducibility
-
-The inherited `prior/padedeg.py` recreates its RNG for every weight, so its alleged
-two random projections are scalar multiples of one sum. Its reported scalar degrees
-are not independently confirmed common-denominator degrees. X38's new probes fix this.
-M53's reconstruction has the same equal-weight pattern, but additionally checks each
-numerator; verified prior certificates are not invalidated by this observation.
-
-`runs/tool_controls.txt` records: opposite poles whose sum cancels are detected;
-interpolation recovers a planted bivariate curve including vertical factors, with
-ten spare lines and another horizontal restriction; a +1 numerator fault changes 64
-coefficient rows and is rejected; a zero denominator is explicitly rejected. The
-checker asserts characteristic and series-dimension agreement. `plane_samples.py`
-alone still gives interpolation evidence. The new `campaign.py reduce` supplies
-the full numerator-vector checks and residual degree bound needed for a global identity.
-
-`runs/campaign_controls.txt` passes a planted global identity with vertical factors
-and different Taylor centers, rejects a +1 numerator fault despite an updated file
-hash, distinguishes projection collisions from common points, and checks genuine
-quadratic-extension points. The first run exposed a python-flint modulus-context
-API error; it was fixed, and the failed log remains in
-`runs/campaign_controls_initial.txt`.
-
-`runs/closure_controls.txt` compares scalar resultants with an independently written
-Python-integer long-division engine at BOTH31-bit primes, and Singular at65521;
-degree-drop handling and checkpoint replay also pass. Singular's resultant backend
-rejects characteristics>=2^29 (`runs/closure_controls_singular_limit.txt`), so no
-31-bit Singular check is claimed. `runs/closure_gate_controls.txt` covers both
-coprime-mixture branches, saved-pair merge and rejection of mismatched core manifests.
-
-Principal prior replay: `bash swarm/X38/reproduce.sh`. Smaller full closure replay:
-`bash swarm/X38/replay_closure.sh`. New drivers: `campaign.py`, `closure.py`, and
-`cluster/plane_campaign.sh`; cost/control scripts are committed alongside them.
-All local Python was run through `swarm/sw run X38`.
-Large regenerable systems and series remain ignored under `work/`; committed evidence
-is the small text logs and denominator files in `runs/`. Final read-only index audit:
-**165 source/evidence files tracked**, none missing or oversized
-(`runs/record_check.txt`). Shell driver syntax checks pass.
-No package or network use.
+Two corrected reporting errors are retained in `runs/residual_fibre_logging_error.txt`
+and `runs/residual_structure_type_error.txt`: a logging keyword collision and a
+FLINT-integer JSON conversion. Neither produced mathematical evidence.
 
 ## What this says about the structure
 
-**Exact, unrefereed:** the fixed-support denominator ideal is the annihilator of the
-constant coefficient class in the matrix cokernel. A chosen square section can have
-many extra poles. Guarded diagonal rescaling does not remove those poles; changing
-the equations, support, or section can.
+**CLAIM, exact at the stated primes:** the apparent degree2318 projection problem
+is a degree2317 finite intersection on a rational conic, plus one boundary point.
+The third section shares that conic with the first. Replacing C by C+2B makes an
+anchored resultant nonzero, but does not improve the three-certificate cover:
+Res(F,C+2B)=2Res(F,B), so the points F=B=0 necessarily survive in both resultants.
+Triple bivariate gcd1 rules out a common curve, not a finite base locus.
 
-**Measured / heuristic:** stage 11 and a weighted point lift substantially reduce
-the certificate support. Most denominator degree remains dependent on the selected
-section. The two shared non-guard factors behave differently at the fibre level;
-the coincidence with boundary geometry is suggestive, not an explanation. A line is
-cheap because one polynomial parameter is handled by series. The plane adds about
-1400 line reconstructions; the measured common-zero closure is now cheaper than
-curve recovery. Global verification can use finite interpolation identities rather
-than storing the entire multivariate cofactor tensor.
+**Heuristic next ideas, not new requests:** study why this specific conic divides
+the two chosen sections; test whether an additional section or a larger support
+removes its finite base locus; or reformulate the original equations restricted
+to s=N/g before another elimination. A fourth section would only need checking
+on the finite algebra Fp[g]/(Qoff), rather than recovering another full plane curve,
+if a suitable identity can be constructed there. No cost or existence guarantee
+for that identity is claimed. The conic itself is not an intrinsic obstruction
+merely because it occurs in two selected denominators.
 
-**New ideas / unexplained observations:** test support consistency before calling a
-common factor intrinsic; prune target-unused pivot columns; exploit the g=-4h
-projection degeneracy without assuming it is an affine obstruction. It remains
-unexplained why the g=-4h simple pole persists in both orders although the fibre
-support is consistent, and why the best stage-11 weights reduce n and d by these amounts.
+Unexplained: the source of this small conic in the selected square sections;
+the valuation118026 at g=0; whether any of the2317 parameter points supports an
+original jet; and whether a support change removes them uniformly. Agreement
+of the conic coefficients at two primes motivates structural analysis over Q
+but is not a lift or proof over Q.
 
-Further new ideas: geometric convolution evaluation avoids the large dense
-Vandermonde arrays; streamed validation exploits the low degree of original matrix
-entries; coprime mixtures avoid zero anchored resultants without a shear. Actual
-common curves/points after three certificates remain unexplained until recovery.
+Earlier work remains in NOTES.md, theorem.md, closure_theory.md and their linked
+logs: weighted stage11 supports reduced the line denominator degrees to1583/1591;
+the global identities were recovered with a deterministic degree bound; and the
+four full resultants completed in about2h each. Those achievements do not settle
+finite stage10, all parameter planes, or characteristic zero.
 
-Open: a full plane decision, the actual bivariate common-factor locus, a small
-rectangular-module certificate, all-parameter reduction, h=0,
-and exact characteristic-zero certificates. I1 is being investigated by M63; the
-stage-9 norm route was not repeated. `theorem.md` also corrects the brief's finiteness
-inference: a fixed affine line can miss an entire curve, even off the guards.
-
-Pending: **X38/plane_closure**, REQ11-21 10:12, not submitted by this lane. If the
-cover has genuine residual points or curves, closing the original jet ideal there
-needs another certificate/support or a separately costed F4 step. This is not
-silently included in the120-hour request. No local run remains active.
+The completed request and local replay commands are in
+[cluster/README.md](cluster/README.md). There are no pending X38 requests and no
+active local run. The user-requested residual investigation is complete; X38 stops
+with this precisely described OPEN branch.
