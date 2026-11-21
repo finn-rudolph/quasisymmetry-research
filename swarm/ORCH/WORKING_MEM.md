@@ -1,4 +1,4 @@
-Last updated 2026-11-21 18:03 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-21 18:08 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -34,18 +34,14 @@ full `render`); lessons: `knowledge/INDEX.md`; round 8's record: `rounds/R8/RESU
   48 g s = (g - 24)(g + 42) of h = 3 (i.e. 16 h g s = (g - 8h)(g + 14h)); the plane is OPEN until (i) holds on the
   conic. The user (18:00, "resume") : X38 resumed 18:03 (`swarm/.state/X38.resume_msg3.txt`) for a local weighted run
   on the conic at the certificate primes; then referee X38.
-- Session restart at about 16:00 (orchestrator process ended): M64's referee was stopped mid-review and resumed by
-  SendMessage 18:02; X39's referee finished (uncommitted, shared files): commit both reviews together after M64's.
-  The cluster login dropped: asked the user for `! ssh engaging true`. M61/IIA10W (29972585/6) state unknown since
-  15:27; watcher not running: restart with `WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3| M41-CEN3| X38-'`.
-- The user (13:35): exploring the ideas of `IDEAS.md` is worth more than further mod-p / plane computations (they do
-  not settle a statement in full strength); let the running jobs finish, start no new campaigns of that kind. Two
-  exploration lanes agreed: X39 (I1 + I15: is the obstruction a derivative of lower-stage conditions along the axis /
-  symmetry line; do the essential conditions close as a finite ODE system? Astra ultra, cores 4-7) and M64 (U3 / I9 /
-  I19 monomial pivots -> a grading removing a parameter; then U2 / I8 why stage 10 decides; Fable max, cores 12-15).
-  Both launched 14:08. X39 ended 15:10, M64 ended 15:35; their referees (Opus xhigh, cores 4-7 and 12-15) run in
-  parallel and edit shared files (graph, knowledge, IDEAS): review both diffs together. Next free IDs: M65, X40.
-  message `swarm/.state/X39.resume_msg.txt`; the launcher exits when result.md exists). Next free IDs: M65, X40.
+- X39 and M64 refereed and committed (0c4cf23). M61/IIA10W running (65519: 4 h 47 at 18:03, 36.9 GB; 65521 restarted
+  14:40; caps about 12:40 and 14:00 on 22 Nov); watcher running (`WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3|
+  M41-CEN3| X38-'`).
+- Proposed to the user (18:10), not yet chosen: lanes (1) (AX)(i) over R from the five functionals (U4, R10 I10;
+  Fable), (2) transport of the obstruction on the actual stage-9 cover (I20, U11, U10; Astra), (3) the non-symmetric
+  sector (I16; Theorem G; Fable), (4) (ii-a) first target over Q only if M61's plane closes (Opus); and closing round 9
+  after the referees and cluster answers (RESULTS.md "what we understand now"). M64's referee suggests I22 (two charts
+  instead of the 8h0 + g0 guard line) and I24 (census of triples / quadruples of the five functions, minutes).
 - Cancelling or otherwise destroying cluster jobs: only on the user's explicit go. `mit_normal` showed week-long
   start estimates on 20 Nov; `mit_preemptable` starts fast but restarts long jobs from scratch.
 
