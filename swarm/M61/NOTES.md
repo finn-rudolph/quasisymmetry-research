@@ -88,6 +88,10 @@ l1, input `t5_l123_c15_N_k222.ms`), then the (2,4,1,1,2) default-order l1 rerun 
   `[1]` at 65521 in 615.9 s, peak 4217 MB, weighted degree 23, largest matrix 176107 x 180101 (the end-game round).
   So the prior art's crash was the end-game's memory, and x2 weights (285 s, 1.9 GB) are 2.2x better in time and
   memory. `runs/log_lANr_l1234_k24112_p65521.txt`. CLAIM.
+- 14:21 Point cross-checks (`pts61.py`, mod 65521) at (5203, 17306) (l1, t = 7), (2288, 7408) (l2, t = 11),
+  (777, 4321), (54321, 12345): pcross stage 9 nr2 NON-UNIT vdim 338 (-l 2) and stage 10 nr2 unit at all four; this
+  lane's plane charts AN and B specialised with --at, unweighted and (4,8,2,2,4): unit at all four, E0 = c4.
+  `runs/pts61_65521.txt`. CLAIM at points (two engines).
 - STEP 2 RESULT (DEAD within its budget, 1.5 h): no second formulation or engine decides g0 = 6 locally at 6 GB: X37's
   first chart (DRL dies at 6 GB at 624 s, degree 13, 1106 pairs left; x2 weights explode) and pcross (two weightings,
   no answer in 20 min each). Deliverable 1 stays one engine (qexp + M52's core). The plane's cross-check will be pcross

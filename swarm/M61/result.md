@@ -1,20 +1,35 @@
-Last updated 2026-11-21 11:50 by M61 (Claude Opus 5.5)
+Last updated 2026-11-21 14:22 by M61 (Claude Opus 5.5)
 
-# M61 result (DRAFT, lane running): (ii-a) first target, chart AN by weighted F4
+# M61 result: (ii-a) first target, M52's chart AN by weighted F4
 
-Status: in progress (see `NOTES.md`). This draft records what is established so far.
+Question (brief): decide M52's generic chart AN (L' != 0) of the (AX)(ii-a) first target at stage 10 on the whole
+region h0 g0 (8h0 + g0) != 0 mod 65521 and 65519 (fact b9112a7a), by a weighted degree order (Kummer substitution,
+K70; idea I12).
+
+Status: the plane is on the cluster (request IIA10W, jobs 29972585 at 65521 and 29972586 at 65519, running since
+21 Nov 13:16; answer at the latest at msolve's 84000 s cap). Everything local is done. All results are mod p,
+one engine (M31's qexp + M52's split core + msolve 0.11) unless stated, CLAIM unless stated.
 
 ## 1. Established
 
-| # | Statement | Evidence | Files |
+| # | Statement | Evidence | Files (in `swarm/M61/`) |
 |---|---|---|---|
-| 1 | `chart61.py` without weights writes the IIA10 inputs byte for byte (plane AN fbc9658e..., plane B 2de6f2d2..., line h0 = 1 AN 4bf14a95...; core f45b0a4a...) | exact (hash identity) | `runs/charts_split.txt`, NOTES 09:28 |
-| 2 | vdim identity at (3, 5) (plane chart AN, stage-9 rows, `--at`, -l 2): 338; x16 = 5408 for (2,4,1,1,2); x20 = 6760 for (2,5,1,1,2) | exact (mod p count) | `runs/log_ctrl35_s9AN_*.txt` |
-| 3 | Planted line control: chart B of the stage-9 rows on g0 = 6 at 65521 (M52's plant), -l 2: vdim 1124; 2248, 4496, 8992 with weights a2v=2; a2v=2, nr3=2; a2v=2, a3v=2, nr3=2 (= 1124 x prod w) | exact (mod p count) | `runs/log_ctrlB9_g6_*.txt` |
-| 4 | Split check: E0 = c4 and the same L' (= plane L' restricted) for charts AN and B on h0 = 1, g0 = 6 and two generic lines, at 65521 and 65519 (`lcheck.py`, fault-injected) | exact (mod p identity) | `runs/charts_split.txt` |
-| 5 | Chart AN on h0 = 1, weights (a2v, a3v, s1v, nr2, nr3) = (2,4,1,1,2): `[1]` at 65521 (110 s, 0.92 GB) and 65519 (111 s) | CLAIM (two primes) | `runs/log_lANr_h1_k24112_p*.txt` |
-| 6 | **Deliverable 1.** First target on g0 = 6, h0 (8h0 + 6) != 0, mod 65521 and 65519: chart AN weighted (2,5,1,1,2) `[1]` (322 s, 330 s; 2.5 GB), chart B `[1]` (17 s; inputs = M52's), same split | CLAIM (two primes, one engine) | `runs/log_lANr_g6_k25112_p*.txt`, `runs/log_lBr_g6_p*.txt` |
-| 7 | **Generic lines (gate).** Chart AN, weights (4,8,2,2,4), on l1 = (1234 + 567t, 891 + 2345t) and l2 = (31415 + 9265t, 35897 + 9323t): `[1]` at 65521 and 65519, 279-285 s, 1.93 GB each, identical F4 profiles (37219 pairs, largest matrix 67572 x 71566, weighted degree 31). With chart B (the plane's, fact ae723db4) and the same split: the first target on l1 and l2 off their guard points | CLAIM (two primes, one engine) | `runs/log_lANr_l1234_k48224_p*.txt`, `runs/log_lANr_l3141_k48224_p*.txt` |
-| 8 | Weight scale on l1 at 65521: (2,4,1,1,2)-type ~800 s (params-last order 814 s / 4.1 GB; (3,5,1,2,2) 776 s / 3.0 GB), x2 (4,8,2,2,4) 285 s / 1.9 GB, x3 318 s / 2.2 GB, x4 507 s / 3.0 GB | measured | `runs/log_lANr_l123_*`, `runs/log_lANr_l1234_k*` |
-| 9 | Local plane calibration (65521, 6 GB, 4 threads): weighted (4,8,2,2,4) no answer in 30 min (degree <= 31, pairs 4.2k -> 11.8k growing, matrix up to 107k x 309k, 4.5 GB, ~0.15 GB/min); DRL (IIA10 input) SIGSEGV at the 6 GB cap at 19 min (degree <= 18, pairs 4.8k -> 22.4k, ~0.27 GB/min) | measured | `runs/log_cal_iia_65521_AN*.txt`, `runs/rss_cal_*` |
-| 10 | Cluster request IIA10W registered 11:41 (weighted plane at 65521 and 65519 + l1 calibration target; pipeline tested locally on the line target) | - | `cluster/README.md`, `cluster/gen.sh`, `runs/pipeline_test_65521.txt` |
+| 1 | `chart61.py` (M52's chart.py plus line, Kummer and output options) without weights writes the IIA10 inputs byte for byte (plane AN fbc9658e..., plane B 2de6f2d2..., line h0 = 1 4bf14a95...; core f45b0a4a...); `core61.py` rebuilds the core byte for byte | exact (hash identity) | `runs/charts_split.txt`, `NOTES.md` |
+| 2 | Weighted path, vdim identity at (3, 5) (plane chart AN, stage-9 rows, `--at`, -l 2): 338; 5408 = 16 x 338 for (a2v, a3v, s1v, nr2, nr3) = (2,4,1,1,2); 6760 = 20 x 338 for (2,5,1,1,2); 1352 = 4 x 338 for s1v = nr2 = 2 (the target is substituted consistently) | exact (mod p counts) | `runs/log_ctrl35_s9AN_*.txt` |
+| 3 | Weighted path, planted line control (M52's plant: chart B of the stage-9 rows on g0 = 6, 65521, -l 2): vdim 1124, and 2248, 4496, 8992 with prod w = 2, 4, 8 (exactly 1124 x prod w; the weighted runs were FASTER: 33 -> 19 -> 13 -> 7 s) | exact (mod p counts) | `runs/log_ctrlB9_g6_*.txt` |
+| 4 | Split check (K59): E0 = c4 and the line chart's L' = the plane chart's L' restricted, for charts AN and B on h0 = 1, g0 = 6, l1, l2, at 65521 and 65519 (`lcheck.py`, fault-injected: both faults caught) | exact (mod p identity) | `runs/charts_split.txt` |
+| 5 | Chart AN on h0 = 1: `[1]` at 65521 and 65519 with (2,4,1,1,2) (110 s, 0.92 GB; DRL needed 629-796 s and 8.6 GB on 32 cores) and at 65521 with (4,8,2,2,4) (116 s) | CLAIM (two primes) | `runs/log_lANr_h1_k24112_p*.txt`, `runs/log_lANr_h01_k48224_p65521.txt` |
+| 6 | **Deliverable 1. The first target on g0 = 6, h0 (8h0 + 6) != 0, mod 65521 and 65519**: chart AN weighted (2,5,1,1,2) `[1]` (322 s and 330 s, 2.5 GB; identical F4 profiles), also (4,8,2,2,4) at 65521 (232 s, 1.5 GB); chart B `[1]` (17 s, inputs = M52's); both charts split on E0 = c4 with the same L'. Chart AN on g0 = 6 was open (M52 Open ends 4) | CLAIM (two primes, one engine; the second-formulation legs did not run, Sec. 3) | `runs/log_lANr_g6_k25112_p*.txt`, `runs/log_lANr_g06_k48224_p65521.txt`, `runs/log_lBr_g6_p*.txt` |
+| 7 | **Generic lines (the brief's gate).** Chart AN, weights (4,8,2,2,4), on l1 = (1234 + 567t, 891 + 2345t) and l2 = (31415 + 9265t, 35897 + 9323t): `[1]` at 65521 and 65519, 279-285 s, 1.93 GB each, identical F4 profiles (37219 pairs reduced, largest matrix 67572 x 71566 at weighted degree 31). With chart B (the plane's restriction, fact ae723db4) and the same split: the first target on l1 and l2 off their guard points | CLAIM (two primes, one engine) | `runs/log_lANr_l1234_k48224_p*.txt`, `runs/log_lANr_l3141_k48224_p*.txt` |
+| 8 | Scale of the unknown weights against the parameter (l1, 65521): (2,4,1,1,2) 616 s / 4.2 GB (the prior art's input, which died at the 3 GB cap at 592 s; params-last order 814 s / 4.1 GB; (3,5,1,2,2) 776 s / 3.0 GB); x2 = (4,8,2,2,4) 285 s / 1.9 GB; x3 318 s / 2.2 GB; x4 507 s / 3.0 GB. Every one `[1]` | measured (each a CLAIM `[1]`) | `runs/log_lANr_l123_*`, `runs/log_lANr_l1234_k*` |
+| 9 | Point cross-checks at (5203, 17306) (on l1), (2288, 7408) (on l2), (777, 4321), (54321, 12345) mod 65521: pcross (independent exporter) stage 9 nr2 NON-UNIT vdim 338, stage 10 nr2 unit; this lane's plane charts AN and B at the points (`--at`, unweighted and (4,8,2,2,4)) unit | CLAIM at points (two engines) | `runs/pts61_65521.txt` |
+| 10 | Local plane calibration (65521, 6 GB, 4 threads): weighted (4,8,2,2,4) no answer in 30 min (degree <= 31, pairs 4.2k -> 11.8k growing, largest matrix 107k x 309k, peak 4.5 GB, ~0.15 GB/min); DRL (the IIA10 input) SIGSEGV at the 6 GB cap at 19 min (degree <= 18, pairs 4.8k -> 22.4k, ~0.27 GB/min). The weighted order halves the plane's growth rates (it gave 2-3x on generic lines) | measured | `runs/log_cal_iia_65521_AN*.txt`, `runs/rss_cal_*` |
+
+## 2. The cluster request IIA10W (pending)
+
+`cluster/README.md` (formulation, commands, hashes, meaning of each answer), `cluster/gen.sh` (core rebuilt and hashed,
+then the l1 calibration target and the plane, weights (4,8,2,2,4)). Pipeline tested locally on the line target (K37,
+`runs/pipeline_test_65521.txt`). Submitted 13:16 by the orchestrator: 29972585 (65521), 29972586 (65519), 16 cores,
+380 GB, 25 h, mit_preemptable, `-j 16 -t 84000`. Meaning: plane `[1]` at both primes = chart AN decided on the
+region; with chart B (ae723db4), the guard lines (dc3541db, c4655d1a) and the exact second target, (AX)(ii-a) at
+stage 10 is complete mod p. NO ANSWER = K70's "planes not" extends to (ii-a) at cluster scale in this order.
