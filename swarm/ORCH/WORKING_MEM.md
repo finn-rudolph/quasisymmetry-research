@@ -1,4 +1,4 @@
-Last updated 2026-11-21 14:34 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-21 14:56 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -20,7 +20,8 @@ full `render`); lessons: `knowledge/INDEX.md`; round 8's record: `rounds/R8/RESU
 
 ## State (21 Nov 11:04)
 
-- Lanes (`rounds/R9/LANES.md`): M61 ((ii-a) chart AN by weighted F4, I12; Opus max, cores 0-3) running. M62 and M63
+- Lanes (`rounds/R9/LANES.md`): M61 ((ii-a) chart AN by weighted F4; Opus max, cores 0-3) paused 14:55 until
+  M61/IIA10W answers: then resume it by SendMessage (its agent) or as a fresh Claude lane from `swarm/M61/NOTES.md`. M62 and M63
   ended and refereed (committed). X38 ((AX)(i), plane h0 = 3 by stage-11 certificates; Astra ultra, cores 8-11) idle
   since 10:16, waiting for its cluster campaign; to resume it use `codex exec resume <thread>` with a custom message
   (as at 09:46, `swarm/.state/X38.resume_msg.txt`; the launcher exits when result.md exists). Then referee X38.
