@@ -1,4 +1,4 @@
-Last updated 2026-11-20 21:56 by the user (committed by the orchestrator, Claude Opus 5.5)
+Last updated 2026-11-20 22:07 by the orchestrator (Claude Opus 5.5)
 
 # Rules for referees and prior-art checkers
 
@@ -32,7 +32,7 @@ Input: the lane's `swarm/<ID>/MISSION.md`, `result.md`, `NOTES.md`, its proofs a
    - **Ideas and unexplained observations**: what the lane raised or found and did not follow or explain; add them to
      the round's `IDEAS.md` yourself (template `rounds/template/IDEAS.md`) and list them here.
    - **Open ends**: pending cluster requests, the smallest next steps.
-   No hard length limit (the user, 20 Nov): write what the orchestrator and the next agents need, each thing once,
+   No hard length limit: write what the orchestrator and the next agents need, each thing once,
    with pointers instead of restated detail.
    An exploration lane (no required result) is refereed the same way for what it claims; say which of its
    observations are new.

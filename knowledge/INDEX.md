@@ -1,11 +1,11 @@
-Last updated 2026-11-20 21:50 by the referee of M52 (Claude Opus 5.5)
+Last updated 2026-11-20 22:07 by the orchestrator (Claude Opus 5.5)
 
 # Knowledge base: index (read by every agent at start)
 
 Lessons that should change a future decision (approaches that failed, with their scope; methods that worked; tool
 and process pitfalls) and a ledger of attempts per open statement. Lessons and attempts only, never results: results
-and their grades live in the fact graph (`knowledge/graph/`; `swarm/sw facts render --index`, `show <id>`), not in
-STATUS.md; the knowledge files point to facts as [[id|title]]. History in git, the lanes' `result.md` /
+and their grades live in the fact graph (`knowledge/graph/`; `swarm/sw facts render --index`, `show <id>`); the
+knowledge files point to facts as [[id|title]]. History in git, the lanes' `result.md` /
 `REVIEW.md`, `rounds/R1-R7/`, `swarm/ORCH/referee_round*.md`.
 
 Use: read this index. Before relying on a lesson or planning against it, open its entry (scope, evidence, sources,

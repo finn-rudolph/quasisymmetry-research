@@ -1,4 +1,4 @@
-Last updated 2026-11-20 17:03 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 22:07 by the orchestrator (Claude Opus 5.5)
 
 # Cluster rules (orchestrator only)
 
@@ -19,9 +19,10 @@ Lanes request jobs as in `rules/LANE.md` (Cluster requests). This file is how th
 
 ## Partitions and limits
 
-- `mit_normal`: 96 cores / 386 GB / 12 h per user, never preempted. Its queue can be days long on priority (19 Nov: start estimate
-  4 days for 32-core jobs while mit_preemptable started within hours): check `squeue --start -j <id>` after submitting.
-- Lessons of 19 Nov: (a) push lane commits and pull the cluster checkout BEFORE every submission (a job runs the scripts
+- `mit_normal`: 96 cores / 386 GB / 12 h per user, never preempted. Its queue can be days long on priority (start
+  estimates of days, even for small jobs, while mit_preemptable started within hours): check `squeue --start -j <id>`
+  after submitting.
+- Lessons: (a) push lane commits and pull the cluster checkout BEFORE every submission (a job runs the scripts
   at start time); (b) users cannot raise a pending job's time limit: cancel and resubmit with the same dependencies;
   (c) a running job's node-local /tmp can be reached with `srun --jobid=<id> --overlap -n1 -c1 --mem=200M bash -c '...'`
   (used to salvage outputs from a job whose code had a known bug); (d) an `afterany` dependency also fires when the
@@ -54,13 +55,13 @@ Lanes request jobs as in `rules/LANE.md` (Cluster requests). This file is how th
 - After submitting: an `SUB` row in `rounds/<current>/JOBS.md` (request, job IDs, resources) and, for a lane, a bulletin
   line with the IDs. When a job ends: read its output on the cluster, add an `OUT` row (outcome, time, peak memory),
   copy its small logs into `rounds/<current>/cluster_out/<lane>_<request>/` (stripped), resume a paused lane. A decisive
-  result changes the knowledge graph only after the cluster-result check (`rules/REFEREE.md`; policy of 20 Nov); until
+  result changes the knowledge graph only after the cluster-result check (`rules/REFEREE.md`); until
   then it stands in `JOBS.md` (and as a `CLAIM` on the bulletin). `swarm/ORCH/cluster_out.py <lane>/<request> <job IDs>
   [-o <dir under out/>]` drafts the OUT row (sacct state, times, restarts, batch peak memory; gen_solve's answers with
   seconds, GB and F4 tails) and copies the stripped logs to `rounds/<current>/cluster_out/<lane>_<request>/` (read-only
   on the cluster; refuses if a user name, `/home/` path or e-mail survives); check the draft, then rerun with `--meaning
   "<what it means>" --append`.
-- When an answer gates a lane or a statement, submit both primes at once (policy of 20 Nov), not the second after the
+- When an answer gates a lane or a statement, submit both primes at once, not the second after the
   first has answered.
 - Rows of `JOBS.md`: `| time | request | event | job IDs | details |`, events `REQ` (lane, via `swarm/sw ask`),
   `SUB`, `OUT`, `NOTE`. Append only; never edit earlier rows. Jobs of earlier rounds are logged in the current round's
@@ -72,7 +73,7 @@ Lanes request jobs as in `rules/LANE.md` (Cluster requests). This file is how th
 orchestrator's jobs leaves the queue or a new `ASK` line appears on the current bulletin. On each wake: read its
 output, act, restart it. It retries silently while ssh is down.
 
-## When to spend more (agreed with the user, 16 Nov)
+## When to spend more (agreed with the user)
 
 1. Let the 380 GB runs go. 2. Move what fails there to the 1.5 TB nodes or to 48 h limits. 3. AWS only for a run
 whose F4 log (degree reached, matrix sizes, memory per round) shows it would finish; machines with several TB cost

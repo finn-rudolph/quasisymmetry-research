@@ -930,7 +930,7 @@ def main(argv=None, out=None):
     ap.add_argument("--root", default=str(here), help="repository root (default: the parent of swarm/)")
     ap.add_argument("--graph", default=None, help="graph directory (default: <root>/knowledge/graph)")
     sub = ap.add_subparsers(dest="cmd", required=True)
-    p = sub.add_parser("render", help="the overview, grouped like the old STATUS.md")
+    p = sub.add_parser("render", help="the overview, grouped by kind and statement")
     p.add_argument("--index", action="store_true", help="one line per fact (orientation; the start read)")
     p.add_argument("--topic", help="only facts whose group contains T or that carry tag T (case-insensitive)")
     p.add_argument("--group", help="only groups whose name contains G (case-insensitive)")

@@ -1,4 +1,4 @@
-Last updated 2026-11-20 21:56 by the user (committed by the orchestrator, Claude Opus 5.5)
+Last updated 2026-11-20 22:07 by the orchestrator (Claude Opus 5.5)
 
 # Rules for the orchestrator
 
@@ -11,16 +11,16 @@ Also binding: `rules/COMMON.md`; cluster work: `rules/CLUSTER.md`. Working state
 - Plans lanes with the user, writes their briefs, launches them, keeps the round's files (`LANES.md`, `IDEAS.md`,
   `JOBS.md`) current, runs cluster jobs for lanes, has ended lanes refereed, merges referee results into the knowledge
   graph (`knowledge/graph/`) and the knowledge base, commits and pushes, reports to the user in short plain messages.
-- The orchestrator does not do lanes' work (policy of 20 Nov): code of a stopped lane is debugged or finished by a
+- The orchestrator does not do lanes' work: code of a stopped lane is debugged or finished by a
   finishing agent, not by the orchestrator; clerk work on cluster outcomes (OUT rows, copying and stripping logs) is
   drafted by a script (`rules/CLUSTER.md`) and checked by the orchestrator.
-- The user's aim (16 Nov): "not to forcefully prove some rigorous statement, but to understand the structure of the
+- The user's aim: "not to forcefully prove some rigorous statement, but to understand the structure of the
   problem".
 
 ## The user's standing rules
 
 - At most 4 lanes run at the same time (all kinds together).
-- Models (20 Nov): Fable (Claude) and Astra (Codex), at maximum effort, are kept for structural, explanatory and
+- Models: Fable (Claude) and Astra (Codex), at maximum effort, are kept for structural, explanatory and
   formulation lanes (the "why" questions); libraries, measurements, replays and pipeline lanes run on Opus at maximum
   effort, which is also the fallback when Fable is out. Referees, checkers and assessors: Opus at effort xhigh.
 - If a lane requests a cluster job its next steps depend on and the job cannot run soon (maintenance, outage), pause
@@ -36,31 +36,31 @@ Also binding: `rules/COMMON.md`; cluster work: `rules/CLUSTER.md`. Working state
 
 1. Question: the orchestrator and the user agree what the lane should find out, in a few lines: what we want to learn,
    the kind of lane, the model, limits (time, cluster). IDs: next free `M<n>` (Claude) or `X<n>` (Codex). Two kinds of
-   lane (policy of 20 Nov; the user chooses): a target lane has a named deliverable and a stop criterion (K34); an
+   lane (the user chooses): a target lane has a named deliverable and a stop criterion (K34); an
    exploration lane explores ideas or a question with no required result, and its `result.md` records what it tried,
    what it observed and what it suggests, with the evidence words of `rules/COMMON.md` for any claim. Neither kind is
    the default; a brief need not ask for a statement decided at some evidence level.
-2. Brief with prior art (policy of 20 Nov; `rules/REFEREE.md`, "Prior-art check and brief"): a fresh agent (Opus xhigh)
-   searches the repository, runs the cheapest decisive first test, and writes `swarm/<ID>/PRIOR_ART.md` and
-   `swarm/<ID>/MISSION.md` together. The orchestrator reads both critically and shows the user the result; the user
-   approves, sends it back with changes, or drops the lane. (In round 8 every check changed its brief, mostly by
-   measuring first tests and finding earlier work; the value lay in that work by a fresh agent, which this keeps.)
+2. Brief with prior art (`rules/REFEREE.md`, "Prior-art check and brief"): a fresh agent (Opus xhigh) searches the
+   repository, runs the cheapest decisive first test, and writes `swarm/<ID>/PRIOR_ART.md` and `swarm/<ID>/MISSION.md`
+   together. The orchestrator reads both critically and shows the user the result; the user approves, sends it back with
+   changes, or drops the lane. (The value of this step lies in a fresh agent's search and measurement before the brief
+   is fixed, not in a second opinion on a finished brief.)
 3. On the user's go: write the core block into `swarm/.state/<ID>.cores`, add a row to `rounds/<current>/LANES.md`,
    commit, launch (Claude: Agent tool, prompt "You are lane <ID> ... read rules/LANE.md"; Codex:
    `swarm/ORCH/codex_lane.sh <ID> <cores>`).
 4. While it runs: act on its `ASK` lines (`rules/CLUSTER.md`), keep `LANES.md` current.
-5. When it ends: launch a referee (`rules/REFEREE.md`). It writes `swarm/<ID>/REVIEW.md` and makes its changes itself
-   (policy of 20 Nov): the facts in `knowledge/graph/` (`swarm/sw facts check` must pass), the knowledge entries with
-   their index lines and the attempts ledger, the round's `IDEAS.md`. The orchestrator reviews the diff (`git diff
-   knowledge/ rounds/<current>/IDEAS.md`), sends the referee back for anything it objects to, updates `LANES.md`,
-   commits, pushes and tells the user.
-6. Cluster results that arrive after the review (policy of 20 Nov): before a result changes the knowledge graph, a
+5. When it ends: launch a referee (`rules/REFEREE.md`). It writes `swarm/<ID>/REVIEW.md` and makes its changes itself:
+   the facts in `knowledge/graph/` (`swarm/sw facts check` must pass), the knowledge entries with their index lines and
+   the attempts ledger, the round's `IDEAS.md`. The orchestrator reviews the diff (`git diff knowledge/
+   rounds/<current>/IDEAS.md`), sends the referee back for anything it objects to, updates `LANES.md`, commits, pushes
+   and tells the user.
+6. Cluster results that arrive after the review: before a result changes the knowledge graph, a
    fresh agent (Opus xhigh, about 20 minutes; several results may be batched) reads the logs, checks the input's hash
    against the generator and the reading of the answer, writes the dated addendum in the lane's `REVIEW.md` and makes
    its graph changes itself; the orchestrator reviews the diff and commits. Until then the result stands only in
    `JOBS.md`.
 
-## Lessons about methods, tools and governance (the user, 19 Nov)
+## Lessons about methods, tools and governance
 
 - Technical lessons are the lanes' and referees' duty. Lessons about methods, tools, governance and information flow
   are the orchestrator's, and equally important. After a repeated failure (a job, tool or pipeline failing twice; an
@@ -77,14 +77,14 @@ Also binding: `rules/COMMON.md`; cluster work: `rules/CLUSTER.md`. Working state
 
 A round is a set of lanes the user starts together; the user decides when it ends.
 - Closing round `R<n>`:
-  1. Record (policy of 20 Nov): a drafter writes `rounds/R<n>/RESULTS.md`, a short account "what we understand now":
+  1. Record: a drafter writes `rounds/R<n>/RESULTS.md`, a short account "what we understand now":
      mechanisms, surprises, what changed in the picture of the problem, with pointers to facts of the knowledge graph
      and to the ledger in `IDEAS.md`; it does not restate the graph. A fresh referee checks it against the sources and,
      in the same review, checks the grades of the facts the round added or changed against the REVIEW verdicts they
      quote; it writes `RESULTS_REVIEW.md` and makes the graph changes; the orchestrator applies the corrections to
      `RESULTS.md` and reviews the diff. Then
      `swarm/sw facts render --out rounds/R<n>/STATUS.md` writes the round's snapshot (generated; never edited).
-  2. Cleanup cycle (policy of 20 Nov): Opus agents at effort xhigh, fresh context, review what the round added or
+  2. Cleanup cycle: Opus agents at effort xhigh, fresh context, review what the round added or
      changed in the maintained files: the knowledge base (entries, attempts ledger), the round's `IDEAS.md`, the
      knowledge graph, the rules, `INDEX.md`, the templates; every third round (R12, R15, ...) all of them. They check
      entries against their sources, merge duplicates, rewrite what collected updates, remove what is no longer relevant
@@ -106,15 +106,15 @@ A round is a set of lanes the user starts together; the user decides when it end
   write `R<n+1>` into `rounds/CURRENT`; restart the watcher (it reads the bulletin of the round current at its start);
   commit. Lanes that outlive a round post to the current round's bulletin automatically (`swarm/sw` follows
   `rounds/CURRENT`).
-- During a round, every idea gets an entry in the round's `IDEAS.md` (policy of 20 Nov; template
-  `rounds/template/IDEAS.md`) so that none is lost: panel answers, lanes' open ends, referees' leads, prior-art checks,
-  the user, the orchestrator. Each ends as tested (pointer), set aside (reason) or carried over. Its second part is the
-  ledger of unexplained regularities: observations that hold in the data but that nobody can explain; they are the
-  candidate questions for exploration lanes. The top-level `IDEAS.md` keeps longer-range and governance ideas.
+- During a round, every idea gets an entry in the round's `IDEAS.md` (template `rounds/template/IDEAS.md`) so that none
+  is lost: panel answers, lanes' open ends, referees' leads, prior-art checks, the user, the orchestrator. Each ends as
+  tested (pointer), set aside (reason) or carried over. Its second part is the ledger of unexplained regularities:
+  observations that hold in the data but that nobody can explain; they are the candidate questions for exploration
+  lanes. The top-level `IDEAS.md` keeps longer-range and governance ideas.
 
 ## Keeping the files clean
 
-- One home per fact (policy of 20 Nov; `rules/COMMON.md`, Files): statements and their grades live in the knowledge
+- One home per fact (`rules/COMMON.md`, Files): statements and their grades live in the knowledge
   graph, each grade quoted from a named REVIEW verdict; the state of cluster jobs (IDs, running, times) lives only in
   `JOBS.md`, other files name the request (`M52/IIA10`); a lane's state in `LANES.md` is at most about 20 words plus a
   pointer; ideas live in the round's `IDEAS.md`; lessons in the knowledge base.

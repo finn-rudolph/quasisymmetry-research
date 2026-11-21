@@ -1,4 +1,4 @@
-Last updated 2026-11-20 14:17 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 22:07 by the orchestrator (Claude Opus 5.5)
 
 # Problem statement: an exact quasisymmetric MHD equilibrium
 
@@ -22,7 +22,7 @@ Find a magnetic field $\mathbf B$ and a pressure $p$ on a solid torus in $\mathb
 A proof that no such field exists would also settle the question. Approximate solutions (optimiser residuals
 of $10^{-5}$) are known and do not count.
 
-Which definition (the user's decision, 18 Nov 2026): "quasisymmetric" means the Boozer form
+Which definition (the user's decision): "quasisymmetric" means the Boozer form
 $B=B(\psi,M\vartheta_B-N\varphi_B)$, equivalently the two-term form with $C=C(\psi)$. The equivalences listed in the next
 section hold when the field lines on a surface are not all closed; on surfaces where every line closes, the
 symmetry-field / triple-product form is strictly weaker ("weak quasisymmetry", called (W) in this project; Rodríguez,

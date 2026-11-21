@@ -1,10 +1,9 @@
-Last updated 2026-11-20 21:28 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 22:07 by the orchestrator (Claude Opus 5.5)
 
 # The fact graph: schema and conventions
 
-One file per fact: what is proved, claimed or open, with its evidence. The overview that `STATUS.md` used to be is
-rendered from these files, never written by hand: `swarm/sw facts render` (design: `IDEAS.md` Sec. 2, "Proposal: a
-knowledge graph of facts instead of STATUS.md"; migrated from `rounds/R9/STATUS.md` on 20 Nov). Proofs and details
+One file per fact: what is proved, claimed or open, with its evidence. The overview is rendered from these files,
+never written by hand: `swarm/sw facts render`. Proofs and details
 stay in the lanes' `theorem.md`, `result.md`, `REVIEW.md`; job IDs and running states stay in `rounds/R*/JOBS.md`.
 
 ## Commands (`swarm/facts.py`, standard library only)
@@ -40,12 +39,13 @@ stay in the lanes' `theorem.md`, `result.md`, `REVIEW.md`; job IDs and running s
 
 ## Who writes facts
 
-- Lanes never edit the graph. They state results in `result.md` / `theorem.md` as before.
-- Referees, the fresh agents that check cluster results and the agents of a round's close write the facts directly
-  (policy of 20 Nov), each within its review's scope: new facts (title, kind, group, statement with hypotheses,
-  evidence entries quoting their verdict with its number), and evidence entries or statuses to add or change in
-  existing facts, by id. They run `swarm/sw facts check` until it passes and list the changed facts in their
-  `REVIEW.md`. Every changed file gets a new `updated`.
+- Lanes never edit the graph (their results are unrefereed, and parallel lanes would collide on shared facts). They
+  state results in `result.md` / `theorem.md`.
+- Referees, the fresh agents that check cluster results and the agents of a round's close write the facts directly, each
+  within its review's scope: new facts (title, kind, group, statement with hypotheses, evidence entries quoting their
+  verdict with its number), and evidence entries or statuses to add or change in existing facts, by id. They run
+  `swarm/sw facts check` until it passes and list the changed facts in their `REVIEW.md`. Every changed file gets a new
+  `updated`.
 - The orchestrator reviews the diff, sends the writer back for anything it objects to, and commits.
 
 ## A fact
@@ -62,7 +62,7 @@ part_of = "1ca0e753|(AX)"               # optional: the whole this fact is a par
 assumes = []                            # optional, implications: their hypotheses ("id|title")
 supersedes = []                         # optional: the facts this one restates ("id|title")
 external = false                        # optional, tools only: an external program (trust base, unrefereed)
-updated = "2026-11-20 13:24 by <agent>" # replaces the usual "Last updated" line
+updated = "2026-11-20 13:24 by <agent>" # instead of the usual first line "Last updated ..."
 statement = """..."""                   # with its hypotheses; frozen (see Ids)
 missing = "none"                        # optional: what is open, with request names (M52/IIA10)
 
@@ -112,12 +112,12 @@ counts, the title makes the file readable, and `check` requires it to be the tar
 ## Evidence, levels, grades, status
 
 - `level` is the evidence word of `rules/COMMON.md` as the source states it, in the order proved > exact > CLAIM >
-  numerical > heuristic. `grade` is the referee's grade; `unrefereed` for results that exist only in a job log;
-  `none` where the source names no grade of the four (a lane's claim, a referee's own finding or word such as
-  "Correct", "no verdict", literature). `verdict` is quoted verbatim from the REVIEW (or, for the migrated facts,
-  from STATUS), with its number; `verdict_refs` point to it: `path` alone, or `path#label` with label `4`, `1-3`,
-  `R4b` (top-level items of the `## Verdicts` section), `Errors 1` (the errors section), or the text a heading starts
-  with (`swarm/ORCH/referee_round3.md#M31`, `#Cluster addendum 3 to M34`, `swarm/M55/REVIEW.md#Addendum`).
+  numerical > heuristic. `grade` is the referee's grade; `unrefereed` for results that exist only in a job log; `none`
+  where the source names no grade of the four (a lane's claim, a referee's own finding or word such as "Correct", "no
+  verdict", literature). `verdict` is quoted verbatim from the REVIEW, with its number; `verdict_refs` point to it:
+  `path` alone, or `path#label` with label `4`, `1-3`, `R4b` (top-level items of the `## Verdicts` section), `Errors 1`
+  (the errors section), or the text a heading starts with (`swarm/ORCH/referee_round3.md#M31`, `#Cluster addendum 3 to
+  M34`, `swarm/M55/REVIEW.md#Addendum`).
 - Quote check: the grade words of the quote ("ACCEPTED", "in outline", "rejected") and of `grade` must occur in the
   cited verdicts (whitespace-normalised). It catches an edited grade, not every edited word.
 - An entry without `covers` supports the whole statement. Results on samples (slices, points, a census at small
