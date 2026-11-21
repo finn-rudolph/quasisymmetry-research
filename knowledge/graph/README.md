@@ -1,4 +1,4 @@
-Last updated 2026-11-20 14:25 by the graph migration agent (Claude Opus 5.5)
+Last updated 2026-11-20 21:28 by the orchestrator (Claude Opus 5.5)
 
 # The fact graph: schema and conventions
 
@@ -41,10 +41,12 @@ stay in the lanes' `theorem.md`, `result.md`, `REVIEW.md`; job IDs and running s
 ## Who writes facts
 
 - Lanes never edit the graph. They state results in `result.md` / `theorem.md` as before.
-- Referees and the fresh agents that check cluster results write "Graph changes" in `REVIEW.md` (formerly "STATUS
-  changes"): new facts (title, kind, group, statement with hypotheses, evidence entries quoting their verdict with
-  its number), and evidence entries or statuses to add or change in existing facts, by id.
-- The orchestrator applies them, runs `swarm/sw facts check`, and commits. Every changed file gets a new `updated`.
+- Referees, the fresh agents that check cluster results and the agents of a round's close write the facts directly
+  (policy of 20 Nov), each within its review's scope: new facts (title, kind, group, statement with hypotheses,
+  evidence entries quoting their verdict with its number), and evidence entries or statuses to add or change in
+  existing facts, by id. They run `swarm/sw facts check` until it passes and list the changed facts in their
+  `REVIEW.md`. Every changed file gets a new `updated`.
+- The orchestrator reviews the diff, sends the writer back for anything it objects to, and commits.
 
 ## A fact
 

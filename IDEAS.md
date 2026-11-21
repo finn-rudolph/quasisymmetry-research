@@ -1,4 +1,4 @@
-Last updated 2026-11-20 21:21 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 21:28 by the orchestrator (Claude Opus 5.5)
 
 # Ideas for later
 
@@ -260,6 +260,7 @@ unexplained regularities, and exploration lanes; the memory tier is deferred (id
 | j | Changed (the user, 20 Nov): for every lane, one fresh agent searches, runs the first test and writes `PRIOR_ART.md` and `MISSION.md` together from a question agreed with the user; no separate checker (the value of the round-8 checks lay in that work by a fresh agent) | ORCH "A lane's life" 1-2; REFEREE "Prior-art check and brief" |
 | k | Replaced (the user, 20 Nov): no hard size limits; every agent judges what is sensible and relevant; regular cleanup cycles at every round's close (all maintained files, the whole set every third round) | ORCH "Keeping the files clean", "A round's life" 2; REFEREE |
 | l | Process check at each close against the previous round; round-8 baselines below | ORCH "A round's life" 4 |
+| m | Referees, cluster-result checkers and the agents of a round's close write the graph, the knowledge entries, the attempts ledger and the round's IDEAS.md themselves; lanes never write facts; the orchestrator reviews every diff and commits (the user, 20 Nov) | ORCH "A lane's life" 5-6, "Keeping the files clean"; REFEREE; `knowledge/graph/README.md` |
 
 Round-8 baselines (from the assessment): lanes at a memory wall 8 of 22; lane-slot use 54 % (18 Nov 21:26 to 19 Nov
 20:52); briefs that repeated earlier work 5 of 18; STATUS drifts found by the record's review 4; cluster results in

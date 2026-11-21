@@ -1,4 +1,4 @@
-Last updated 2026-11-20 21:21 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 21:28 by the orchestrator (Claude Opus 5.5)
 
 # Rules for the orchestrator
 
@@ -49,15 +49,16 @@ Also binding: `rules/COMMON.md`; cluster work: `rules/CLUSTER.md`. Working state
    commit, launch (Claude: Agent tool, prompt "You are lane <ID> ... read rules/LANE.md"; Codex:
    `swarm/ORCH/codex_lane.sh <ID> <cores>`).
 4. While it runs: act on its `ASK` lines (`rules/CLUSTER.md`), keep `LANES.md` current.
-5. When it ends: launch a referee (`rules/REFEREE.md`); it writes `swarm/<ID>/REVIEW.md`. Apply its graph changes to
-   `knowledge/graph/` (`swarm/sw facts check` must pass); apply its knowledge-base changes (replacement text for
-   existing entries, rarely a new entry; attempts-ledger lines); copy the lane's new ideas and unexplained observations
-   into the round's `IDEAS.md`; update `LANES.md`; commit, push, tell the user.
+5. When it ends: launch a referee (`rules/REFEREE.md`). It writes `swarm/<ID>/REVIEW.md` and makes its changes itself
+   (policy of 20 Nov): the facts in `knowledge/graph/` (`swarm/sw facts check` must pass), the knowledge entries with
+   their index lines and the attempts ledger, the round's `IDEAS.md`. The orchestrator reviews the diff (`git diff
+   knowledge/ rounds/<current>/IDEAS.md`), sends the referee back for anything it objects to, updates `LANES.md`,
+   commits, pushes and tells the user.
 6. Cluster results that arrive after the review (policy of 20 Nov): before a result changes the knowledge graph, a
    fresh agent (Opus xhigh, about 20 minutes; several results may be batched) reads the logs, checks the input's hash
-   against the generator and the reading of the answer, and writes the dated addendum in the lane's `REVIEW.md` with
-   its graph changes; then the graph.
-   Until then the result stands only in `JOBS.md`.
+   against the generator and the reading of the answer, writes the dated addendum in the lane's `REVIEW.md` and makes
+   its graph changes itself; the orchestrator reviews the diff and commits. Until then the result stands only in
+   `JOBS.md`.
 
 ## Lessons about methods, tools and governance (the user, 19 Nov)
 
@@ -80,7 +81,8 @@ A round is a set of lanes the user starts together; the user decides when it end
      mechanisms, surprises, what changed in the picture of the problem, with pointers to facts of the knowledge graph
      and to the ledger in `IDEAS.md`; it does not restate the graph. A fresh referee checks it against the sources and,
      in the same review, checks the grades of the facts the round added or changed against the REVIEW verdicts they
-     quote; it writes `RESULTS_REVIEW.md`; the orchestrator applies the corrections and the graph changes. Then
+     quote; it writes `RESULTS_REVIEW.md` and makes the graph changes; the orchestrator applies the corrections to
+     `RESULTS.md` and reviews the diff. Then
      `swarm/sw facts render --out rounds/R<n>/STATUS.md` writes the round's snapshot (generated; never edited).
   2. Cleanup cycle (policy of 20 Nov): Opus agents at effort xhigh, fresh context, review what the round added or
      changed in the maintained files: the knowledge base (entries, attempts ledger), the round's `IDEAS.md`, the
@@ -119,12 +121,13 @@ A round is a set of lanes the user starts together; the user decides when it end
 - Knowledge graph (the user, 20 Nov; replaces the hand-written `STATUS.md`): one file per fact in `knowledge/graph/`
   (schema and how to add or update a fact: `knowledge/graph/README.md`). Statements are frozen (a restated statement is
   a new fact with `supersedes`); evidence entries quote the REVIEW verdict they rest on; `depends_on` means "computes
-  with", cross-checks go in `checked_by`; no job IDs or running states. Only the orchestrator edits the graph, from a
-  referee's or a cluster-result check's graph changes; `swarm/sw facts check` must pass before every commit that
-  touches it. The overview is generated, never written: `swarm/sw facts render --index` (what every agent reads at
-  start), `--topic <tag>` and `show <id>` for detail, the full `render` for the orchestrator at a round's start and
-  close, `revoke <id> --dry-run` to see what rests on a fact. There is no per-round `STATUS.md` except the generated
-  snapshot written at a round's close.
+  with", cross-checks go in `checked_by`; no job IDs or running states. Referees, cluster-result checkers and the agents
+  of the round's close write the graph (and the knowledge base) directly, each within the scope of its review; lanes
+  never do (their results are unrefereed and they run in parallel); the orchestrator reviews every diff before it
+  commits, and `swarm/sw facts check` must pass before every commit that touches the graph. The overview is generated,
+  never written: `swarm/sw facts render --index` (what every agent reads at start), `--topic <tag>` and `show <id>` for
+  detail, the full `render` for the orchestrator at a round's start and close, `revoke <id> --dry-run` to see what rests
+  on a fact. There is no per-round `STATUS.md` except the generated snapshot written at a round's close.
 - Knowledge base (policy of 20 Nov; migrated from `KNOWLEDGE.md` on 20 Nov, `knowledge/review_log.md`):
   - `knowledge/INDEX.md`, always read: one line per entry with its number, tags, the lesson in one
     sentence with its scope, and a pointer; tool pitfalls that can silently falsify a result, stated in full.

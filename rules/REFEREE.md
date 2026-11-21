@@ -1,9 +1,10 @@
-Last updated 2026-11-20 21:15 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 21:28 by the orchestrator (Claude Opus 5.5)
 
 # Rules for referees and prior-art checkers
 
 Also binding: `rules/COMMON.md`. All roles below run as Opus at effort xhigh with fresh context, launched by the
-orchestrator. They write only the files named below (and scratch files outside the repository) and do not commit.
+orchestrator. They write only the files named below (and scratch files outside the repository) and do not commit:
+the orchestrator reviews their diff and commits.
 
 ## Referee (when a lane has ended)
 
@@ -18,16 +19,18 @@ Input: the lane's `swarm/<ID>/MISSION.md`, `result.md`, `NOTES.md`, its proofs a
 4. Write `swarm/<ID>/REVIEW.md` with these sections:
    - **Verdicts**: one entry per result: statement (with hypotheses), grade, evidence, file, what is missing.
    - **Errors and overstatements**: with file and line; what the correct statement is.
-   - **Graph changes**: the exact changes to `knowledge/graph/` (`knowledge/graph/README.md`): new facts (statement,
+   - **Graph changes**: make them yourself in `knowledge/graph/` (`knowledge/graph/README.md`): new facts (statement,
      kind, group, tags), new or changed evidence entries (level, grade, the verdict quoted with its number, scope,
-     `depends_on`, `checked_by`), status changes, `supersedes` for a restated statement; by fact id and title.
+     `depends_on`, `checked_by`), status changes, `supersedes` for a restated statement; touch only facts within your
+     review's scope; run `swarm/sw facts check` until it passes; list the changed facts here by id and title.
    - **Knowledge changes** (policy of 20 Nov): only lessons that would change a future decision (an approach that
      failed and why, with its scope; a method that worked; a tool pitfall). Prefer the replacement text of an existing
      entry (rewrite it; never an "Update" bullet); a new entry only when none fits (at most two), in the entry format.
      Plus one line per open statement the lane worked on for the attempts ledger (formulation, where it stopped,
-     scope, pointer).
-   - **Ideas and unexplained observations**: what the lane raised or found and did not follow or explain (for the
-     round's `IDEAS.md`).
+     scope, pointer). Make these changes yourself in `knowledge/` (entry, its index line, `attempts.md`, a row in
+     `review_log.md`) and list them here.
+   - **Ideas and unexplained observations**: what the lane raised or found and did not follow or explain; add them to
+     the round's `IDEAS.md` yourself (template `rounds/template/IDEAS.md`) and list them here.
    - **Open ends**: pending cluster requests, the smallest next steps.
    No hard length limit (the user, 20 Nov): write what the orchestrator and the next agents need, each thing once,
    with pointers instead of restated detail.
@@ -42,7 +45,8 @@ Input: the job's logs and answers (on the cluster or copied into `rounds/<curren
 `rounds/<current>/JOBS.md`, the lane's `cluster/README.md` (what the job means), the generator. Check that the input
 the job solved is the one the generator writes (hash), that the answer is read correctly (unit, basis, no answer;
 lint, guards, prime), and what it means for the statement. Write a dated addendum at the end of the lane's
-`REVIEW.md` (a few lines: reading, checks done, grade, graph changes). About 20 minutes; several results may be checked
+`REVIEW.md` (a few lines: reading, checks done, grade, the facts changed) and make the graph changes and the
+attempts-ledger line yourself (`swarm/sw facts check` must pass). About 20 minutes; several results may be checked
 together.
 
 ## Prior-art check and brief (before a lane is launched)
