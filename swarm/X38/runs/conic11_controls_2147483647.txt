@@ -1,25 +1,32 @@
-CONIC_FINAL_START {"P": 2147483647, "guard": "t*(t-24)*(t+42)!=0", "parameter_weight": 1, "parameterization": "h=3,g=t,s=(t-24)*(t+42)/(48*t)", "seconds_cap": 1800, "source": {"core_path": "swarm/X38/work/core11.pkl", "core_sha256": "4673274155b817d5ffec29101310dcf8d06cf90e58052a3b2002bef3083e62bd", "guard_str": ["v", "t", "u"], "meta": {"L": 11, "exprs": ["t", "u", "v"], "order": "lin", "raw": "raw11.json", "stages": ""}, "row_stages": [8, 8, 9, 9, 9, 9, 9, 9, 9, 9, 9, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11], "rows": 52, "stage": 11}, "stage": 11, "time": "2026-11-21 18:04:56 EST", "weights": [4, 2, 6, 4, 10]}
+CONIC_FINAL_START {"P": 2147483647, "guard": "t*(t-24)*(t+42)!=0", "parameter_weight": 1, "parameterization": "h=3,g=t,s=(t-24)*(t+42)/(48*t)", "seconds_cap": 1800, "source": {"core_path": "swarm/X38/work/core11.pkl", "core_sha256": "4673274155b817d5ffec29101310dcf8d06cf90e58052a3b2002bef3083e62bd", "guard_str": ["v", "t", "u"], "meta": {"L": 11, "exprs": ["t", "u", "v"], "order": "lin", "raw": "raw11.json", "stages": ""}, "row_stages": [8, 8, 9, 9, 9, 9, 9, 9, 9, 9, 9, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11, 11], "rows": 52, "stage": 11}, "stage": 11, "time": "2026-11-21 18:05:53 EST", "weights": [4, 2, 6, 4, 10]}
 DIRECT_EVALUATION_PASS {"P": 2147483647, "rows": 52, "s": 386384367, "t": 11}
 DIRECT_EVALUATION_PASS {"P": 2147483647, "rows": 52, "s": 1986948717, "t": 17}
-Traceback (most recent call last):
-  File "/home/d92/Code/mhd/swarm/X38/conic_final.py", line 145, in <module>
-    if __name__=='__main__':main()
-                            ^^^^^^
-  File "/home/d92/Code/mhd/swarm/X38/conic_final.py", line 132, in main
-    log('CONIC_GENERATED',P=P,rows=len(rows),variables=names,clearing=clearing,
-  File "/home/d92/Code/mhd/swarm/X38/conic_final.py", line 27, in log
-    print(event,json.dumps(data,sort_keys=True),flush=True)
-                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/d92/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/__init__.py", line 238, in dumps
-    **kw).encode(obj)
-          ^^^^^^^^^^^
-  File "/home/d92/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/encoder.py", line 200, in encode
-    chunks = self.iterencode(o, _one_shot=True)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/d92/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/encoder.py", line 258, in iterencode
-    return _iterencode(o, 0)
-           ^^^^^^^^^^^^^^^^^
-  File "/home/d92/.local/share/uv/python/cpython-3.12.14-linux-x86_64-gnu/lib/python3.12/json/encoder.py", line 180, in default
-    raise TypeError(f'Object of type {o.__class__.__name__} '
-TypeError: Object of type fmpz is not JSON serializable
-[sw] 126 min since your last sync: update swarm/X38/NOTES.md, then run  swarm/sw sync X38 <TAG> "..."
+CONIC_GENERATED {"P": 2147483647, "checked_rows": 104, "clearing": [10, 10, 10, 12, 11, 8, 11, 10, 13, 12, 11, 12, 15, 13, 11, 10, 15, 13, 12, 11, 8, 15, 15, 13, 15, 12, 17, 15, 15, 13, 10, 17, 15, 15, 13, 17, 15, 13, 13, 12, 11, 8, 17, 15, 13, 10, 17, 17, 15, 15, 17, 15], "generation_seconds": 13.175015687942505, "parameter_degrees": [22, 22, 22, 29, 24, 18, 24, 23, 32, 29, 24, 29, 36, 32, 24, 24, 35, 32, 29, 24, 19, 38, 36, 32, 38, 29, 42, 38, 36, 32, 24, 42, 38, 36, 32, 38, 35, 32, 32, 29, 24, 19, 42, 36, 32, 25, 45, 42, 38, 36, 45, 38], "rows": 52, "terms": [666, 666, 666, 1796, 1001, 342, 951, 735, 2645, 1796, 1001, 1823, 4205, 2628, 1001, 1046, 3756, 2645, 1823, 1001, 385, 5784, 4205, 2628, 5817, 1825, 8720, 5800, 4243, 2680, 1046, 8715, 5801, 4236, 2680, 5411, 3975, 2683, 2645, 1825, 1001, 385, 8720, 4243, 2678, 1141, 11620, 8715, 5817, 4236, 11620, 5817], "variables": ["s1v", "nr2", "nr3", "ni2", "ni3", "t"], "weighted_degrees": [29, 29, 29, 39, 32, 24, 32, 30, 42, 39, 32, 39, 47, 42, 32, 32, 46, 42, 39, 32, 25, 50, 47, 42, 50, 39, 57, 50, 47, 42, 32, 57, 50, 47, 42, 50, 47, 42, 42, 39, 32, 25, 57, 47, 42, 33, 60, 57, 50, 47, 60, 50]}
+CHARACTERISTIC_ACCEPTED {"P": 2147483647, "basis": ["1*x^1+2", "1*zg0^1+1073741824"], "input_sha256": "0b1a537924aa805ba74db62bbacfaca3963c3dedd5db0ba6a9c4f2451e42ec17", "limit_exclusive": 2147483648, "seconds": 0.014461011000094004}
+SOLVER_RESULT {"P": 2147483647, "basis": ["1*t^1+2147483636", "1*zg0^1+2010060561", "1*nr2^2+2147483644", "1*ni2^4+2147483640", "1*s1v^4+2147483645", "1*nr3^6+2147483642", "1*ni3^10+2147483636"], "command": ["msolve", "-f", "/home/d92/Code/mhd/swarm/X38/work/conic11_heavy_2147483647.plant.ms", "-o", "/home/d92/Code/mhd/swarm/X38/work/conic11_heavy_2147483647.plant.ms.gb.txt", "-t", "1", "-g", "2", "-m", "300", "-l", "2", "-v", "2"], "file": "/home/d92/Code/mhd/swarm/X38/work/conic11_heavy_2147483647.plant.ms", "input_sha256": "8b4ca5ef4ba7e9adc6b9dadddfcda63947dc16c1fb2920a5e70588cfa81871e7", "output_sha256": "38e04ba1e914d51c1f1dfb3bea34ce92b23e74ec00a3ff4f2e1ab3feee2f3777", "peak_KiB": 1292892, "reason": "", "returncode": 0, "seconds": 0.5049516880026204, "status": "basis", "timed_out": false}
+SOLVER_TAIL_BEGIN
+0.00 sec  12.1%
+reduce gb               0.00 sec   0.0%
+-----------------------------------------
+
+---------- COMPUTATIONAL DATA -----------
+size of basis                     7
+#terms in basis                  14
+#pairs reduced                   53
+#GM criterion                  1717
+#redundant elements              90
+#rows reduced                   113
+#zero reductions                 52
+max. matrix data              18435 x 18434 (0.018%)
+max. symbolic hash table size  2^15
+max. basis hash table size     2^16
+-----------------------------------------
+
+
+
+------------------------------------------------------------------------------------
+msolve overall time           0.49 sec (elapsed) /  0.49 sec (cpu)
+------------------------------------------------------------------------------------
+
+SOLVER_TAIL_END
+PLANTED_CONTROL_PASS {"P": 2147483647, "actual_vdim": 1920, "expected_vdim": 1920, "original_point": [2, 3, 5, 7, 11, 11], "scope": "shifted rows plus pinned point: writer, Kummer substitution, guard and parser only", "weights": [4, 2, 6, 4, 10]}

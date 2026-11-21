@@ -1,4 +1,4 @@
-Last updated 2026-11-21 18:05 by X38 (Codex)
+Last updated 2026-11-21 18:07 by X38 (Codex)
 
 # X38 working notes — final authorized conic closure attempt
 
@@ -14,13 +14,21 @@ If this formulation fails, consider only CORE10 doubled weights(4,8,2,6,4) as a
 distinct bounded fallback. No cluster request. The user's new authorization
 supersedes the previous90s stopping gate; no unrelated campaign is planned.
 
-Current controls: SW_TIMEOUT=120 swarm/sw run X38 swarm/X38/conic_final.py
-2147483647 --stage11 [actual CLI: --stage 11] --weights4,2,6,4,10 [space required]
---prefix swarm/X38/work/conic11_heavy_2147483647 --controls-only,
-output runs/conic11_controls_2147483647.txt; session52843, started18:04:56,
-default3GB. Before the full run update this block with its command and session.
-qslib/msolve.py explicitly requires p<2^31, so both requested primes fit; actual
-near-limit nonunit controls will verify this solver installation accepts them.
+Controls PASS at both requested primes: the installation accepts p<2^31; a
+guarded point returns vdim1, and planted stage11 rows with all Kummer weights
+return vdim1920. Deterministic linalg2 and target linalg44 give the same full
+planted basis at P2; the P1 full run repeats this new comparison before solving.
+All104 direct row-specialization checks pass at each prime. A first reporting
+failure from FLINT integer JSON types was fixed by converting source exponents
+to Python ints; log retained as conic11_initial_reporting_error.txt.
+
+NEXT ACTIVE long run (start18:07, expected finish by18:38, one6GB process):
+SW_MEM_GB=6 SW_TIMEOUT=1860 swarm/sw run X38 swarm/X38/conic_final.py
+2147483647 --stage 11 --weights 4,2,6,4,10 --seconds 1800
+--prefix swarm/X38/work/conic11_heavy_2147483647
+> swarm/X38/runs/conic11_heavy_2147483647.txt 2>&1
+Solver log: work/conic11_heavy_2147483647.ms.solver.txt. Poll until finished;
+do not end with it active. Same-prime hash pin matches certificate core.
 Read-only collaborators inspect weights/code and compare the observed conic to
 M31/M46/X39/M64 records. No one else runs a heavy computation.
 

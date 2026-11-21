@@ -1,4 +1,4 @@
-# Last updated 2026-11-21 18:03 by X38 (Codex)
+# Last updated 2026-11-21 18:06 by X38 (Codex)
 """Authorized final conic probe. All invocations through swarm/sw run X38.
 
 Uses the previous exact rational-substitution routines, with explicit jet weights,
@@ -49,7 +49,9 @@ def read_source(stage,P):
     core=[]
     for row in data['polys']:
         nested={}
-        for ex,c in row.items():nested.setdefault(ex[:-3],{})[ex[-3:]]=c
+        for ex,c in row.items():
+            ex=tuple(map(int,ex))
+            nested.setdefault(ex[:-3],{})[ex[-3:]]=int(c)
         core.append(nested)
     return core,names,{'core_path':path,'core_sha256':expected,'rows':len(core),'stage':11,
                        'meta':data['meta'],'guard_str':data['guard_str'],'row_stages':data['stages']}
@@ -104,6 +106,13 @@ def controls(rows,names,weights,P,prefix):
     log('PLANTED_CONTROL_PASS',P=P,original_point=point,weights=weights,
         expected_vdim=math.prod(weights),actual_vdim=r.answer.vdim(),
         scope='shifted rows plus pinned point: writer, Kummer substitution, guard and parser only')
+    # Repeat the planted case with precisely the target's probabilistic backend;
+    # compare its entire basis to the deterministic linalg=2 control.
+    r44,info44=run_case(Path(str(prefix)+'.plant44.ms'),shifted,names,P,30,linalg=44)
+    assert r44.answer.ok and not r44.answer.is_unit
+    assert r44.answer.char==P and r44.answer.basis==r.answer.basis
+    log('PLANTED_SAME_OPTIONS_PASS',P=P,linalg=44,exact_control_linalg=2,
+        identical_full_basis=True,vdim=r44.answer.vdim())
 
 def main():
     ap=argparse.ArgumentParser()
