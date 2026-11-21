@@ -6,9 +6,11 @@ this driver only writes the scripts, prints the sha256 of every file, runs Singu
 ('? error', 'halt', missing DONE) and does the bookkeeping (bijection, stages, term counts against the sources).
 
 (A1)  chk_sing.py a1 <e50 dump .sing> <qexp dump .json> <workdir>
-      For each e50 row E_i and qexp row Q_j of the same stage: E_i, Q_j are related by Q_j = m E_i or E_i = m Q_j with
-      m a non-zero TERM in (h0, g0, s0) only (m = lead(Q_j)/lead(E_i), then the identity Q_j - m E_i == 0 in
-      Q[jets, h0, g0, s0]).  PASS iff this is a bijection between all rows of both sides; the ratios are printed.
+      For each e50 row E_i and qexp row Q_j with stage(Q_j) <= stage(E_i): are they related by Q_j = m E_i or
+      E_i = m Q_j with m a non-zero TERM in (h0, g0, s0) only (m = lead(Q_j)/lead(E_i), then the identity
+      Q_j - m E_i == 0 in Q[jets, h0, g0, s0])?  PASS iff every qexp row has such a partner of the SAME stage (one e50
+      row each) and every other e50 row is such a multiple of a qexp row of lower or equal stage (a duplicate: qexp
+      drops a condition identical to an earlier one, e50 does not).  The ratios are printed.
 (A2)  chk_sing.py a2 <e50 core file> <e50 core .log> <CORE10 .json.gz> <workdir>
       E_i (stage s) == s_i C_j (same stage), s_i = +-1, as polynomials in Q[x, h0, g0, s0]; C_14 - (2h0 - g0) C_2 == 0;
       PASS iff the matching is a bijection between E and C minus {C_14}, every stage-9 polynomial of CORE10 is its
@@ -79,7 +81,7 @@ for (i = 1; i <= ne; i++)
 {
   for (j = 1; j <= nq; j++)
   {
-    if (ST[i] == SQ[j]) { if (RAW[i] != 0) { if (Q[j] != 0)
+    if (SQ[j] <= ST[i]) { if (RAW[i] != 0) { if (Q[j] != 0)
     {
       m = lead(Q[j]) / lead(RAW[i]);
       if (m != 0)
@@ -110,27 +112,33 @@ quit;
     bad_sizes = [('E', i) for i in range(1, ne + 1) if sze.get(i) != nt_e[i - 1]] + \
                 [('Q', j) for j in range(1, nq + 1) if szq.get(j) != nt_q[j - 1]]
     matches = [(int(a), int(b), c, d) for a, b, c, d in re.findall(r'^MATCH (\d+) (\d+) (\S+) m=(.*)$', out, re.M)]
-    me, mq = {}, {}
-    for i, j, kind, mm in matches:
-        me.setdefault(i, []).append((j, kind, mm))
-        mq.setdefault(j, []).append(i)
-    bij = (ne == len(st_e) and nq == len(conds) and ne == nq and all(len(me.get(i, [])) == 1 for i in range(1, ne + 1))
-           and all(len(mq.get(j, [])) == 1 for j in range(1, nq + 1)))
+    rel = {(i, j): '%s %s' % (kind, mm) for i, j, kind, mm in matches}
+    prim, used = {}, set()                       # one same-stage e50 partner per qexp row (first free one)
+    for j in range(1, nq + 1):
+        for i in range(1, ne + 1):
+            if i not in used and st_e[i - 1] == st_q[j - 1] and (i, j) in rel:
+                prim[j] = i; used.add(i)
+                break
+    dup = {i: [j for j in range(1, nq + 1) if (i, j) in rel] for i in range(1, ne + 1) if i not in used}
     ratios = {}
-    for i in sorted(me):
-        for j, kind, mm in me[i]:
-            key = '%s %s' % (kind, mm)
-            ratios.setdefault(key, []).append('%d:%s' % (st_q[j - 1], labs[j - 1]))
+    for j, i in prim.items():
+        ratios.setdefault(rel[(i, j)], []).append('%d:%s' % (st_q[j - 1], labs[j - 1]))
     print('rows: e50 %d (stages %s), qexp %d; term counts read by Singular = sources: %s' % (
         ne, {w: st_e.count(w) for w in sorted(set(st_e))}, nq, 'yes' if not bad_sizes else 'NO %s' % bad_sizes[:5]))
     for k, v in sorted(ratios.items(), key=lambda kv: -len(kv[1])):
         print('  ratio %s: %d rows%s' % (k, len(v), '' if len(v) > 5 else ' ' + str(v)))
-    nomatch_e = [i for i in range(1, ne + 1) if len(me.get(i, [])) != 1]
-    nomatch_q = ['%d:%s' % (st_q[j - 1], labs[j - 1]) for j in range(1, nq + 1) if len(mq.get(j, [])) != 1]
-    print('e50 rows without a unique partner: %s; qexp rows without a unique partner: %s' % (nomatch_e, nomatch_q))
-    verdict = ok and bij and not bad_sizes
-    print('A1 SINGULAR: %s' % ('PASS (bijection, equal stages, every pair Q_j = m E_i with m a term in h0, g0, s0)'
-                               if verdict else 'FAIL'))
+    for i, js in sorted(dup.items()):
+        if js:
+            print('  e50 row %d (stage %d) has no same-stage partner left: duplicate of qexp %s' % (
+                i, st_e[i - 1], ['%d:%s %s' % (st_q[j - 1], labs[j - 1], rel[(i, j)]) for j in js]))
+    nomatch_e = [i for i, js in dup.items() if not js]
+    nomatch_q = ['%d:%s' % (st_q[j - 1], labs[j - 1]) for j in range(1, nq + 1) if j not in prim]
+    print('e50 rows: %d, paired %d, duplicates %d, without partner %s; qexp rows: %d, without a same-stage partner %s' % (
+        ne, len(prim), len(dup) - len(nomatch_e), nomatch_e, nq, nomatch_q))
+    verdict = (ok and not bad_sizes and not nomatch_e and not nomatch_q and len(prim) == nq == len(conds)
+               and ne == len(st_e))
+    print('A1 SINGULAR: %s' % ('PASS (every qexp row = term * an e50 row of the same stage; the other e50 rows are '
+                               'duplicates of qexp rows of lower or equal stage)' if verdict else 'FAIL'))
     return verdict
 
 

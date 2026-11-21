@@ -1,13 +1,12 @@
 e50 dump /tmp/claude-1000/-home-d92-Code-mhd/67fe763b-ccb5-459c-80d4-fcdf4052e1b3/scratchpad/m62/harm_sym.sing sha256 da0bfc682cd704110ecb0b3dab59f6c2751e170ee1215df9f0e322aadf19268c
 qexp dump /tmp/claude-1000/-home-d92-Code-mhd/67fe763b-ccb5-459c-80d4-fcdf4052e1b3/scratchpad/m62/qexp_sym_L10.json sha256 d098f96d8717556b65133f6ef9dbb87002b455f2db300004b6cc0a25a61db206
 converted qexp dump -> /tmp/claude-1000/-home-d92-Code-mhd/67fe763b-ccb5-459c-80d4-fcdf4052e1b3/scratchpad/m62/w_a1/a1_qexp_conv.sing sha256 d693eb6821f9dadf54c311df65be172ec0eebf46a2bc601402e57ecca6c8b0a7
-Singular /tmp/claude-1000/-home-d92-Code-mhd/67fe763b-ccb5-459c-80d4-fcdf4052e1b3/scratchpad/m62/w_a1/a1_check.sing: exit 0, 1.0s, 169 output lines, 0 error lines
+Singular /tmp/claude-1000/-home-d92-Code-mhd/67fe763b-ccb5-459c-80d4-fcdf4052e1b3/scratchpad/m62/w_a1/a1_check.sing: exit 0, 1.2s, 170 output lines, 0 error lines
   Singular read: da0bfc682cd704110ecb0b3dab59f6c2751e170ee1215df9f0e322aadf19268c  /tmp/claude-1000/-home-d92-Code-mhd/67fe763b-ccb5-459c-80d4-fcdf4052e1b3/scratchpad/m62/harm_sym.sing
   Singular read: d693eb6821f9dadf54c311df65be172ec0eebf46a2bc601402e57ecca6c8b0a7  /tmp/claude-1000/-home-d92-Code-mhd/67fe763b-ccb5-459c-80d4-fcdf4052e1b3/scratchpad/m62/w_a1/a1_qexp_conv.sing
 rows: e50 55 (stages {5: 1, 6: 2, 7: 8, 8: 8, 9: 18, 10: 18}), qexp 55; term counts read by Singular = sources: yes
   ratio Q=m*E 1: 54 rows
   ratio Q=m*E h0: 1 rows ['6:D[1,1,0]']
-e50 rows without a unique partner: []; qexp rows without a unique partner: []
-A1 SINGULAR: PASS (bijection, equal stages, every pair Q_j = m E_i with m a term in h0, g0, s0)
-done 2.4s
-[sw] 43 min since your last sync: update swarm/M62/NOTES.md, then run  swarm/sw sync M62 <TAG> "..."
+e50 rows: 55, paired 55, duplicates 0, without partner []; qexp rows: 55, without a same-stage partner []
+A1 SINGULAR: PASS (every qexp row = term * an e50 row of the same stage; the other e50 rows are duplicates of qexp rows of lower or equal stage)
+done 2.6s

@@ -1,0 +1,19 @@
+a1_flint_dump_coef     exit 0   5.1s  A1 FLINT: FAIL
+a1_sing_dump_coef      exit 0   2.6s  A1 SINGULAR: FAIL
+a1_flint_dump_term     exit 0   5.2s  A1 FLINT: FAIL
+a1_sing_dump_term      exit 0   2.6s  A1 SINGULAR: FAIL
+a1_flint_dump_swap     exit 0   5.1s  A1 FLINT: FAIL
+a1_sing_dump_swap      exit 0   2.6s  A1 SINGULAR: FAIL
+a1_flint_dump_raw      exit 0   5.1s  A1 FLINT: FAIL
+a1_sing_dump_raw       exit 0   2.6s  A1 SINGULAR: FAIL
+a2_flint_core_coef     exit 0   2.3s  A2 FLINT: FAIL
+a2_sing_core_coef      exit 0   4.8s  A2 SINGULAR: FAIL
+a2_flint_core_term     exit 0   2.3s  A2 FLINT: FAIL
+a2_sing_core_term      exit 0   4.9s  A2 SINGULAR: FAIL
+a2_flint_core_swap     exit 0   2.3s  A2 FLINT: FAIL
+a2_sing_core_swap      exit 0   4.8s  A2 SINGULAR: FAIL
+elim_line.py on dump_raw.sing: exit 0, 36.8s; core 36 lines
+a2_flint_raw           exit 0   2.5s  A2 FLINT: FAIL
+a2_sing_raw            exit 0   5.0s  A2 SINGULAR: FAIL
+[sw] 11 min since your last sync: update swarm/M62/NOTES.md, then run  swarm/sw sync M62 <TAG> "..."
+EXIT 0

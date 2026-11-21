@@ -1,0 +1,9 @@
+dump /tmp/claude-1000/-home-d92-Code-mhd/67fe763b-ccb5-459c-80d4-fcdf4052e1b3/scratchpad/m62/harm_sym.sing sha256 da0bfc682cd704110ecb0b3dab59f6c2751e170ee1215df9f0e322aadf19268c: 55 rows
+dump_coef.sing   row 20 (stage 9): term '-10911616*h0^8*g0*s0' -> '-10911615*h0^8*g0*s0'  sha256 57ac88f2aa398cdbdede76e30c68bd4cb9ecfbc6e9c946f260a39cd06ac77092
+dump_term.sing   row 50 (stage 10): term '-12288*nr2*nr3' deleted  sha256 2feda54f623e497783d04114a0afb81110bb1e3080cdb93a4304c700f7101060
+dump_swap.sing   rows 4 (stage 7) and 12 (stage 8) exchanged  sha256 e154b0651d6dce535f3992477251f2435f77c159d9f8fbf841bda18405c56f57
+dump_raw.sing    row 1 (stage 5, D[0,0,1]): term -4*nr2 -> -5*nr2  sha256 125d063d0fe1f03f04d34ca347153b5c3613d2e5dee20e11d2dc0f395367f296
+core /tmp/claude-1000/-home-d92-Code-mhd/67fe763b-ccb5-459c-80d4-fcdf4052e1b3/scratchpad/m62/harm_elim.out.core sha256 c7592709c84457041f2be419e113c46eda87fe65d300c7cef4d79b7cbfae551e: 18 polynomials
+core_coef        polynomial 3 (stage 9): term '-473575424*h0^11*g0*s0^4' -> '-473575423*h0^11*g0*s0^4'  sha256 b4b71ad289a873f057522220399adc2adaaa412911dec87e80a8d190e0061329
+core_term        polynomial 10 (stage 10): term '+768*nr2^2*nr3*s0^3' deleted  sha256 d6512cef6009a8e7582911601a539d2721bafd4e6478d609852f9cd8edffa80e
+core_swap        polynomials 2 (stage 9) and 13 (stage 10) exchanged, stage tags kept  sha256 14faf59b3e783be280b9bf1cc4cde721b49d59442955079aa6e5453f66b07e28
