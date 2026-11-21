@@ -1,0 +1,7 @@
+import json, sys
+src, dst = sys.argv[1], sys.argv[2]
+r = [json.loads(l) for l in open(src) if l.strip()][-1]
+c = r["coeffs"]; g = [0] * (2 * len(c) - 1); g[0::2] = c
+json.dump(dict(p=r["p"], coeffs=g, source="even chart u = g0^2: " + src.split("/")[-1]), open(dst, "w"))
+print("g0 polynomial of degree", len(g) - 1, "from u-degree", len(c) - 1)
+# sha256 5407358cdd3118ca7722cad958eb7dcf1b4a63b1a5deb2845d795a4f7c53619c, file out/M41/cen3/u2g0.py on the cluster, last modified 2026-11-19 05:24 (used unchanged by CEN3ax at 65521 and 32003 and by CEN3q step 3 at 65519); copied 21 Nov by the orchestrator

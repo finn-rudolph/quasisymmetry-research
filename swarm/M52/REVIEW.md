@@ -1,4 +1,4 @@
-Last updated 2026-11-20 21:50 by the referee of M52 (Claude Opus 5.5)
+Last updated 2026-11-21 10:16 by the cluster-result checker of CEN3c, CEN3q (Claude Opus 5.5)
 
 # M52 review: (AX)(ii-a) first target by the split symbolic core, with the checks of IIA10, M41 CEN3 and M27 AXP2b
 
@@ -347,3 +347,73 @@ in the fact files.
 5. Optional: one common second prime for all pieces. Only CEN3 at 65519 is missing: the same three steps as at
    65521 (8 cores, about 1 h); the diagonal at 65519 is done (verdict 13).
 6. M52 housekeeping: the `work/` scripts cited in result.md into git (Errors 2); result.md's c7 bullet (Errors 1).
+
+## Addendum 2026-11-21: cluster-result check of CEN3c and CEN3q (h0 = 0)
+
+By the cluster-result checker (Claude Opus 5.5), 21 Nov, fresh context, no cluster access. Read: rows M41/CEN3c and
+M41/CEN3q of `rounds/R9/JOBS.md`; the records and logs in `rounds/R9/cluster_out/M41_CEN3c/` and `M41_CEN3q/`; the
+CEN3u, CEN3ax rows of `rounds/R8/JOBS.md` and `rounds/R8/cluster_out/M41_CEN3/`;
+`rounds/R8/cluster_out/M41_CEN4_summary.txt`; `swarm/M41/even_line.py`, `axis_line_test.py`, `mkexport.py`; verdicts
+12 and 14 and Open ends 2 and 5 above; facts dc3541db, b99154b5, f55883cb. Local runs on cores 16-19 under
+`ulimit -v` 3 GB; helper scripts in scratch.
+
+A1. **Input.** `mkexport.py iia` regenerated the export in 21 s / 0.16 GB: sha256 589e1d85a7eee1da...b7b1f65,
+    byte-identical to `swarm/M31/runs/iia_L10.json`. The logs strip paths, so that the cluster used this file is the
+    orchestrator's record (JOBS row CEN3c). `even_line.py`, `axis_line_test.py`, `census.py`, `qexp.py`,
+    `qslib/engines/axis.py` and `qslib/msolve.py` are unchanged in git since 19 Nov 04:16 (the root-extraction fix),
+    before CEN3u. Each copied eliminant record equals the JSON line of its log.
+A2. **Completeness test (Open ends 2): PASSED.**
+    - Logged: degree 1316 = RUR degree at 229, 251 and 223; status "eliminant in u = g0^2" (the script checks that u
+      separates); guards ["u"] only (no pivot in u).
+    - Refactored here (flint): squarefree, e(0) != 0, factor degrees as logged (229: 1, 1, 1, 1, 2, 552, 758; 251: 1,
+      1, 3, 17, 26, 106, 1162; 223: 15, 43, 115, 218, 360, 565); the u-roots by a scan of all of F_p equal the logged
+      ones: 229: u = 55, 103, 169 (squares) and 189 (a non-square), g0 = 13, 46, 65, 164, 183, 216; 251: u = 117, 154,
+      g0 = 86, 107, 144, 165; 223: none.
+    - CEN4 (stage 9 on h0 = 0, every g0 in F_p^*, NOANS 0, errors 0): hits exactly {13, 46, 65, 164, 183, 216} at 229,
+      {86, 107, 144, 165} at 251, none at 223. The sets agree in both directions (no hit missing, no root without a
+      hit).
+    - Scope: the census sees only the F_p-rational roots (6 and 4 of the 2632 values of g0 over the closure). With
+      the degree 1316 at six primes (65521, 32003, 65519, 229, 251, 223) this is strong consistency evidence that e
+      is the whole eliminant, not a proof: a missing factor without F_p-roots at 229 and 251 would pass. CLAIM.
+A3. **CEN3 at 65519.**
+    - Step 1 (logged record, refactored here): degree 1316 = RUR degree, squarefree, e(0) != 0, factors 5, 34, 43,
+      609, 625, no F_p-root (scan), so no census comparison is possible at this prime.
+    - Step 2 (`even_line.py --L 10 --unit 1`, e appended): unit in 91 s / 0.9 GB on the cluster. Rerun here from the
+      regenerated export and the copied record (2 threads): `[1]` in 467 s, 0.91 GB (7 min 50 s wall), the same 45
+      conditions in 17 variables as logged. Reproduced.
+    - Step 3 (second engine `qslib.engines.axis`, g0 symbolic, e(g0^2) appended): UNIT in 3361 s / 9.0 GB, as
+      logged ("28 raw -> 28 conditions", "appended a polynomial of degree 2632 in g0"). Not rerun (9 GB).
+    - `u2g0.py`: not in git, and its text is in no log (the logs strip its arguments to "python ~ ~ ~") and in no JOBS
+      row, so I could not read or judge it. Its only traces are its line "g0 polynomial of degree 2632 from u-degree
+      1316" and the degree 2632 that `axis_line_test.py` reports. A wrong interleaving would append another polynomial
+      of the same degree, and step 3 would then test other values of g0. Step 3 at all three primes is therefore a
+      second-engine check as logged, conditional on that helper; step 2 does not use it.
+A4. **Grade, h0 = 0 (dc3541db).** CLAIM (three primes): stage-9 eliminant appended, stage 10 `[1]` by two engines
+    sharing it; its F_p-roots equal the census hits at 229 and 251, and its degree is 1316 at six primes (A2-A3).
+A5. **Grade, the finite set (b99154b5).** CLAIM (three primes): on h0 = 0 the stage-9 exceptional g0 are the roots of
+    the eliminant of degree 1316 in u = g0^2 (at most 2632 values), checked against the census at 229 and 251, and
+    stage 10 is unit on all of them.
+A6. **Coverage (verdict 14).** The h0 = 0 row now reads: whole line, 65521, 32003 and 65519, CLAIM, completeness
+    checked (A2). So 65519 is a common second prime of every decided piece of the first target; mod p only chart
+    L != 0 off h0 = 1 is missing. Over Q unchanged.
+A7. **`u2g0.py` (follow-up, 21 Nov).** The orchestrator copied it to `rounds/R9/cluster_out/M41_CEN3q/u2g0.py.txt`
+    (six lines; their sha256 5407358c... checked here; cluster mtime 19 Nov 05:24, before CEN3ax at 05:26, so all
+    three primes used this text). It reads the last record of the step-1 JSON, sets g = [0] * (2 len(c) - 1),
+    g[0::2] = c, i.e. g[2i] = c[i] and odd coefficients 0, and writes {p, coeffs: g}. `even_line.py` stores
+    `nmod_poly.coeffs()`, which is low to high (the logged lists end in the leading 1), and `axis_line_test.py` reads
+    the list as sum c_k g0^k, so the appended polynomial is e(g0^2) of degree 2632. Run here on the 65519 record: the
+    same output line, and the result equals e(x^2) as a polynomial (flint). **Correct; step 3 (the second engine) is
+    no longer conditional on an unread helper at any of the three primes.**
+
+Graph changes (`swarm/sw facts check`: no error in these facts):
+- dc3541db: the evidence entry now quotes A4, primes 65521, 32003, 65519, verdict_refs verdict 12 and this addendum,
+  requests add CEN3c, CEN3q, files add the two R9 directories and the CEN4 summary, depends_on adds qexp (the export);
+  missing -> over Q, and `u2g0.py` in git; after A7: missing -> over Q, files add `u2g0.py.txt`.
+- b99154b5: the CEN3 entry now quotes A5, without `covers` (the whole statement mod those primes), primes 65521,
+  32003, 65519; files add the R9 records; depends_on adds qexp.
+- f55883cb: body, "Second primes" line: 65519 for every decided piece.
+Knowledge: `knowledge/attempts.md` ((ii-a), the M41 line and "Over Q"); K7's finite-set bullet (CEN3 at three primes,
+completeness checked; row in `knowledge/review_log.md`).
+
+Open ends: (a) `u2g0.py` into git: done and judged (A7). (b) Over Q: K65 on h0 = 0 (`knowledge/attempts.md`,
+"Over Q").

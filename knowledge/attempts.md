@@ -1,4 +1,4 @@
-Last updated 2026-11-20 21:50 by the referee of M52 (Claude Opus 5.5)
+Last updated 2026-11-21 10:15 by the cluster-result checker of CEN3c, CEN3q, G4, G4G (Claude Opus 5.5)
 
 # Knowledge base: ledger of attempts per open statement
 
@@ -42,8 +42,12 @@ Open: all parameters, the guard locus h0 = 0, anything over Q beyond p0.
 - M43, M46, M49, M50 (round 8): exact slice at p0 (Prop. 1), reduction to stage 9 (Lemma 2), everything at infinity
   over p0 except O* cleared without weights (M46 Lemma E, Theorem 1), O* by a local length and a rational dual-basis
   certificate (M49 OCERT), second engine for the pivot structure (M50). Outcome: generic validity PROVED
-  (computer-assisted, relative to qexp and CORE10; identity of CORE10 and M50's core CLAIM). Does not give Z. K53, K56,
-  K57, K58; `swarm/M46/`, `swarm/M49/`, `swarm/M50/REVIEW.md`.
+  (computer-assisted, relative to qexp and CORE10; CORE10 = the second engine's core exactly since M62). Does not give
+  Z. K53, K56, K57, K58; `swarm/M46/`, `swarm/M49/`, `swarm/M50/REVIEW.md`.
+- M62 (round 9): trust base, not the statement: e50 with qexp's c-jet pivot labels plus M50's Singular elimination
+  reproduce CORE10 polynomial by polynomial (two checkers, exact); OCERT's verifier on M50's own core passes (prior
+  test) and is only a consistency check (same ideal, [[ec89daa4|M50's own core and CORE10 generate the same ideal
+  (M62)]]). Stopped: done. Scope: no new parameters. `swarm/M62/REVIEW.md`.
 - M51 (round 8): direct F4 on CORE10, charts Q = 0 / Q != 0, equation subsets, partial eliminations, sign charts; the
   referee's Newton-polytope rescaling. Stopped: gate failed: plane h0 = 3 at an F4 degree-14 wall in 3 GB; the line
   (1, -2, t) decided at two primes (CLAIM); exact identities core[14] = (2h0 - g0) core[2] etc. K63; `swarm/M51/`.
@@ -62,10 +66,9 @@ Open: all parameters, the guard locus h0 = 0, anything over Q beyond p0.
   equations in 12 unknowns): degree-12 wall at 3 GB; census only (M41). s0 = -2h0, g0 = 8h0, 16h0 + g0 = 0 are not
   guards of CORE10 and need no run once it is decided ([[73f54d5f|(AX)(i)]]).
 - Not tried: CORE10's split charts or the weighted order on the cluster; a K65 certificate on a weighted line (measure
-  its size); OCERT's verifier on e50's core (removes the CLAIM link). Leads: `rounds/R9/IDEAS.md` I1 (differentiate
-  along the symmetry line), I2 (stage-10 polynomials in the stage-9 algebra; partly explored), I3 (tangent cone along
-  the symmetric family), I4 (generic fibre plus special lines), I5 (stage-9 criterion with a small failure set), I6
-  (M60's (R1)-(R3)); ledger U1, U3, U4, U5.
+  its size). Leads: `rounds/R9/IDEAS.md` I1 (differentiate along the symmetry line), I2 (stage-10 polynomials in the
+  stage-9 algebra; partly explored), I3 (tangent cone along the symmetric family), I4 (generic fibre plus special
+  lines), I5 (stage-9 criterion with a small failure set), I6 (M60's (R1)-(R3)); ledger U1, U3, U4, U5, U6.
 
 ## (AX)(ii-a) first target (no stage-10 jet with nr2 != 0), mod p and over Q
 
@@ -85,9 +88,10 @@ Pieces: the plane h0 g0 (8h0 + g0) != 0, the lines h0 = 0 and 8h0 + g0 = 0 (each
   (two primes, CLAIM; M40 REVIEW verdict 6, Errors 1-2).
 - M41 (round 8): census of F_p^2 at 25 primes and of four lines at 32 primes (nr2, ni2 in the radical everywhere;
   CLAIM). CEN3 on h0 = 0 over the closure (chart u = g0^2): stage-9 eliminant of degree 1316, stage 10 with it appended
-  `[1]` at 65521 and 32003, two engines sharing the eliminant (CLAIM, `swarm/M52/REVIEW.md` verdict 12: the
-  eliminant's F_65521-roots +-26364 are census hits; its completeness at a census prime with hits is still unchecked,
-  job specified in M52 REVIEW Open ends 2).
+  `[1]` at 65521, 32003 and 65519 (CEN3q, round 9), two engines sharing the eliminant (CLAIM, `swarm/M52/REVIEW.md`
+  verdict 12 and Addendum 2026-11-21). Completeness (CEN3c): the eliminant's F_p-roots are exactly the census hits at
+  229 and 251, none at the control 223; degree 1316 at six primes. The second engine's g0 conversion (`u2g0.py`) is
+  in git and correct (M52 REVIEW, Addendum 2026-11-21, A7).
   On h0 = 0 stage 9 fails at finitely many g0 (CEN4: hits at 8 of 15 primes 211-283, +- pairs), all unit at stage 10
   (K7). K54, K55; `swarm/M41/REVIEW.md`.
 - X37 (round 8): chart split on the non-zero normal coordinate (K43). The first chart (r2 != 0) did not decide g0 = 6
@@ -105,8 +109,8 @@ Pieces: the plane h0 g0 (8h0 + g0) != 0, the lines h0 = 0 and 8h0 + g0 = 0 (each
   Untried: `rounds/R9/IDEAS.md` I11 (chart AN over F_p(h0, g0)), I12 (weighted F4). `swarm/M52/result.md`,
   `REVIEW.md`.
 - Over Q: nothing yet. Plan (R8 RESULTS Sec. 6): K67 on M52's charts B and AN (measure D first); K65 on h0 = 0 and
-  8h0 + g0 = 0. 65519 is the second prime of every piece except h0 = 0 (32003); 8h0 + g0 = 0 also at 32009. Follow-up:
-  R9 `LANES.md` A1, A4.
+  8h0 + g0 = 0. 65519 is the second prime of every decided piece (h0 = 0 also at 32003, 8h0 + g0 = 0 also at 32009).
+  Follow-up: R9 `LANES.md` A1, A4.
 
 ## (AX0)(i), simple zero of W at the crossing, stage 10, all (h, s, g_1)
 
@@ -134,12 +138,14 @@ Statement: [[5120c321|(AX_p)]]; [[190c9e49|Theorem A_p]] needs it; it contains v
   slices for (ii-a)); (ii-b) stage 10 on four lines, stage 9 fails at 16 p0; AXPiibS (four parameters, stage 9)
   cancelled (cannot be `[1]`); the slice h^ = 0 of (ii-a) at stage 11: no answer in 6 h at both primes. K6, K7.
 - M47 (round 8): coordinates h^, c0 (K61): (ii-b) and chart B of (ii-a) on whole (c0, p0)-planes at seven (h^, g0);
-  interpolated four-parameter export (K62, G4: CHECK OK): (ii-b) s1 = 0 for all four parameters off g0 (16h^ + g0)
-  at two primes; chart nr3 of (ii-b) and chart B of (ii-a): no answer at 7200 s (F4 degree 16 / 20, 31-57 GB); PB:
-  chart B on an h^-line `[1]` (179 s, 11.6 GB), on the (h^, g0)-plane no answer (71 GB, 10000 s, degree 16); G4G guard
-  loci partly `[1]`; I11s, I11c ((i) at stage 11 on an s0-line and a c0-line): no answer at 20000 s (36-103 GB).
-  G4, G4G, I11 are job-log readings (they answered after M47's REVIEW, which has no addendum); PB is graded in the
-  REVIEW (verdict 8: chart B on the h^-line, CLAIM, one prime). `swarm/M47/`; `rounds/R8/cluster_out/M47_*`.
+  interpolated four-parameter export (K62, G4: CHECK OK): (ii-b) s1 = 0 and chart ni3 for all four parameters off
+  g0 (16h^ + g0) at two primes; chart nr3 of (ii-b) and chart B of (ii-a): no answer at 7200 s (F4 degree 16 / 20,
+  31-57 GB); PB: chart B on an h^-line `[1]` (179 s, 11.6 GB), on the (h^, g0)-plane no answer (71 GB, 10000 s,
+  degree 16); G4G (guard loci as three-parameter statements, two primes): (ii-b) and chart B on h^ = 0, (ii-b) on
+  32h^ + g0 = 0 off three curves of chart nr3 (one p0-line on each: `[1]`); on 16h^ + g0 = 0 s1 and chart B no answer
+  at 3000 s; I11s, I11c ((i) at stage 11 on an s0-line and a c0-line): no answer at 20000 s (36-103 GB). G4 and G4G
+  checked (CLAIM, `swarm/M47/REVIEW.md` Addendum 2026-11-21), I11 a job-log reading; PB graded in verdict 8 (chart B
+  on the h^-line, CLAIM, one prime). `swarm/M47/`; `rounds/R8/cluster_out/M47_*`.
 - Not covered at all: W = 0 crossings and C(p_axis) = 0 with pressure. Over Q: nothing.
 
 ## (AXG_10) / (A*_10): axis points without stellarator symmetry, stage 10
@@ -230,11 +236,15 @@ inputs (P_G), (U), (S), (S0), (R*) of [[0aaac2d6|Theorem B]].
 
 ## Trust base of the exact (AX) and (AX0) results
 
-- Inputs accepted only in outline: M25's line system (Lemma 1, Props. 2, 4, 5); qexp's Fact E. Second exporters agree
-  only at sample points mod p: M50's e50 with qexp (and CORE10 with e50's core); M35's adapted-variable engine with
-  X29's exporter + M34's driver. Done: K38 Cartesian residuals (M35), M50's second engine (K57), M54's
-  `engine2_slice.py`. Open: an exact identity of CORE10 with e50's core (OCERT's verifier on it); a full read of M25.
-  `rounds/R8/RESULTS.md` Sec. 3.
+- Inputs accepted only in outline: M25's line system (Lemma 1, Props. 2, 4, 5); qexp's Fact E. Done: K38 Cartesian
+  residuals (M35), M50's second engine (K57), M54's `engine2_slice.py`.
+- M62 (round 9): harmonised pivot labels, then polynomial identities file against file (K57). Stopped: done, exact,
+  two checkers: CORE10 = e50 + M50's elimination; qexp's exports behind M43 Prop. 1, M31 Theorem 1 (charts A-D2), M54,
+  X37 (plane, h0 = 0), M52's split core, M53 (g0 = 6), M57 equal e50's. Scope: the exporter link only (shared model,
+  formulas, python-flint; reductions after the export not checked). `swarm/M62/REVIEW.md` verdicts 1-4.
+- Still at sample points: M35's adapted-variable engine with X29's exporter + M34's driver
+  ([[dbdb7d35|X29's exporter with M34's driver]]); idea `rounds/R9/IDEAS.md` I14. Open: a full read of M25; Fact E in
+  full. `rounds/R8/RESULTS.md` Sec. 3.
 
 ## Closed finite statements: how they were closed (templates for the open ones)
 

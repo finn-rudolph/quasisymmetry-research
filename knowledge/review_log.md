@@ -1,4 +1,4 @@
-Last updated 2026-11-20 21:50 by the referee of M52 (Claude Opus 5.5)
+Last updated 2026-11-21 10:15 by the cluster-result checker of CEN3c, CEN3q, G4, G4G (Claude Opus 5.5)
 
 # Knowledge reviews
 
@@ -199,3 +199,25 @@ in K19 (formulation rules), not in K20 (sampling). The dimension count is right,
 overdetermined by one, so it is generically non-empty over a hypersurface of the parameters; but the one measurement
 says that the k-robust subset is not the cheaper input (its F4 basis exploded where the full chart stayed small), so
 the lesson tells a future lane to send the full chart. Evidence words: heuristic (the count) and one measurement.
+
+## Review of M62 (21 Nov)
+
+By the referee of M62 (`swarm/M62/REVIEW.md`, Knowledge changes). One row per entry touched.
+
+| Entry | File | Action | Reason |
+|---|---|---|---|
+| K57 | P | rewritten ("How to compare", Faults, Scope, Evidence, index line; pitfall line "A rerun ...") | M62: with the first pipeline's pivot labels the second engine's output is the same polynomials, an exact identity in seconds; the sampled ideal-level comparison becomes the fallback; a set-wise matcher passes a swap across stages (M62's prior checker, demonstrated); exporters that strip different guards agree only off the guard loci |
+| K42 | T | rewritten (Scope, Evidence, index line) | M50's pipeline gives CORE10 exactly with qexp's labels (its two g0-power differences were pivot choices); 8h0 - g0 is no guard (raw D[0,3,0] = (8h0 - g0) D[0,0,1]); "(M52, unrefereed)" dropped, M52 is refereed |
+| K58 | T | rewritten (one bullet, Evidence, index line; pitfall line on `cleardenom`) | a removed content is a guard unless its quotient is already a row (8h0 - g0, 2h0 - g0 in the (AX)(i) core) |
+| attempts.md | A | rewritten ((AX)(i): the M43-M50 line, an M62 line, "Not tried" without OCERT on e50's core; Trust base) | the CORE10 identity and the exporter link of the exact (ii-a), (ii-b) facts are exact; (AX0) still sampled |
+
+## Cluster-result check of CEN3c, CEN3q, G4, G4G (21 Nov)
+
+By the cluster-result checker (`swarm/M52/REVIEW.md` and `swarm/M47/REVIEW.md`, Addenda 2026-11-21). One row per entry
+touched.
+
+| Entry | File | Action | Reason |
+|---|---|---|---|
+| K7 | M | rewritten (finite-set bullet of Scope, Evidence line) | CEN3 on h0 = 0 at a third prime (65519); the eliminant's F_p-roots are exactly the census hits at 229 and 251 (completeness test passed) |
+| K62 | T | rewritten (Evidence) | G4's check and degree read and graded (CLAIM) in the M47 REVIEW addendum; "M47's REVIEW has no addendum" no longer true |
+| attempts.md | A | rewritten ((ii-a): the M41 line and "Over Q"; (AX_p): the M47 line) | CEN3 completeness and 65519; G4 and G4G graded, guard curves of G4G identified over Q and sampled |

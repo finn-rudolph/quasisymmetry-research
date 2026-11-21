@@ -1,9 +1,9 @@
-Last updated 2026-11-21 09:47 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-21 10:17 by the orchestrator (Claude Opus 5.5)
 
 # Round 9: lanes
 
 Status: opened 20 Nov. Lanes agreed with the user on 21 Nov: M61 (B2, chart AN of (ii-a)), X38 (B1, Astra),
-M63 (U1, Fable): running; M62 (B5): ended, referee running. Cluster jobs: `JOBS.md`. Process: `rules/` (decisions summarised in `IDEAS.md` Sec. 2). Explanation lanes for later:
+M63 (U1, Fable): running; M62 (B5): ended and refereed. Cluster jobs: `JOBS.md`. Process: `rules/` (decisions summarised in `IDEAS.md` Sec. 2). Explanation lanes for later:
 `rounds/R10/IDEAS.md`.
 
 ## Open items from round 8 (the user decides which become lanes)
@@ -14,16 +14,13 @@ jobs: `rounds/R9/JOBS.md`.
 
 ### A. Finishing round 8's work (cluster jobs and referees; no new lane)
 
-1. (AX)(ii-a) first target: refereed jointly 20 Nov (`swarm/M52/REVIEW.md`: M52, M41's CEN3, M27's AXP2b, X37's chart
-   on 8h0 + g0 = 0). Decided mod 65521 everywhere except chart L != 0 (AN) away from h0 = 1; second prime 65519 for
-   every piece except h0 = 0 (32003). Open: chart AN needs a reformulation (`rounds/R9/IDEAS.md` I11, I12); CEN3's
-   eliminant completeness needs one small cluster job (M52 REVIEW, Open ends 2).
+1. (AX)(ii-a) first target: decided mod 65521 and 65519 everywhere except chart L != 0 (AN) away from h0 = 1
+   (`swarm/M52/REVIEW.md` and its Addendum 2026-11-21: CEN3's eliminant complete at 229 and 251, h0 = 0 also at
+   65519). Chart AN: lane M61.
 2. (AX0)(i) mod p: chart Q = 0 at two primes (checked 20 Nov); chart AN gave no answer at 65521 and needs a
-   reformulation (`swarm/M48/REVIEW.md`, Addendum 2026-11-20).
-3. Referee reading still missing (job logs only): M47 G4 / G4G (interpolated export; three untested quadratic guards
-   of chart nr3). (M48 chart B at 65519: checked 20 Nov.)
-4. Optional: CEN3 at 65519 (a one-parameter cluster job), for one common second prime (AXP2b's line now has 65519 by
-   X37's chart).
+   reformulation (`swarm/M48/REVIEW.md`, Addendum 2026-11-20); M61's weighted order may carry over.
+3. M47 G4 / G4G: checked 21 Nov (`swarm/M47/REVIEW.md`, Addendum 2026-11-21): CLAIM at two primes; chart nr3 and
+   chart B for all four parameters and s1 on 16h^ + g0 = 0 stay open.
 
 ### B. Research (candidate lanes)
 
@@ -73,7 +70,7 @@ Next free IDs: M64 (Claude), X39 (Codex).
 | ID | Question | Model, cores | Started | State |
 |---|---|---|---|---|
 | M52 | (round 8) (ii-a) first target for all (h0, g0 != 0) at stage 10 mod p, split symbolic core (`swarm/M52/MISSION.md`; row in `rounds/R8/LANES.md`) | Opus max, cores 12-15 | 19 Nov 08:34 | ended 20 Nov; refereed jointly with CEN3, AXP2b (`REVIEW.md`): charts ACCEPTED as constructions, plane chart B and line h0 = 1 CLAIM at two primes; chart AN open |
-| M62 | B5: CORE10 equals M50's core exactly (harmonised pivots, two checkers); then qexp's other exports (`swarm/M62/MISSION.md`) | Opus max, cores 4-7 | 21 Nov 09:04 | ended 21 Nov 09:38 (stop criterion met; `result.md`); referee running |
+| M62 | B5: CORE10 equals M50's core exactly (harmonised pivots, two checkers); then qexp's other exports (`swarm/M62/MISSION.md`) | Opus max, cores 4-7 | 21 Nov 09:04 | ended 09:38; refereed (`REVIEW.md`): all ACCEPTED (exact); CORE10, e50, qexp's exports exact; pivot lemma |
 | M63 | U1: why stage 10 is five functions on the stage-9 variety (coker of the 12 x 12 invariant system), and what it says about (i), (ii-a); exploration (`swarm/M63/MISSION.md`) | Fable max, cores 12-15 | 21 Nov 09:04 | running |
 | X38 | B1: (AX)(i) at all parameters: one plane mod p by certificates over its function field, or a reduction (`swarm/X38/MISSION.md`) | Astra ultra, cores 8-11 | 21 Nov 09:04 | stopped 09:42 at D3 (certificate 844 columns, degree ~1590; plane open); resumed 09:46 toward D1 (closure, cluster request), the user's go |
 | M61 | B2: (ii-a) first target, chart AN on the whole (h0, g0)-plane mod p by weighted F4 (I12); g0 = 6 at two primes; one cluster request (`swarm/M61/MISSION.md`) | Opus max, cores 0-3 | 21 Nov 09:26 | running |

@@ -1,4 +1,4 @@
-Last updated 2026-11-19 08:55 by the referee of M47 (Claude Opus 5.5)
+Last updated 2026-11-21 10:15 by the cluster-result checker of G4, G4G (Claude Opus 5.5)
 
 # M47 review (round 8): (AX_p) with symbolic parameters ((ii-b) and chart B of (ii-a), stage 10)
 
@@ -219,3 +219,85 @@ Update to K7:
    - A census over (h^, g0) in F_q^2 with (c0, p0) symbolic needs an export mod a small prime q (interp.py at q).
      G4's exports are mod 65521 and 32009 and are too large for this. It costs about 30 s per plane, so about 85 h
      at q = 101, and covers F_q-points only. NOTES "Next steps" 3(c) says "from G4's export", which does not work.
+
+## Addendum 2026-11-21: cluster-result check of G4 and G4G
+
+By the cluster-result checker (Claude Opus 5.5), 21 Nov, fresh context, no cluster access. Read: the logs
+`rounds/R8/cluster_out/M47_G4/G4_65521.txt`, `G4_32009.txt`, `M47_G4G/G4G_65521.txt`, `G4G_32009.txt`; the M47/G4 and
+G4G rows of `rounds/R8/JOBS.md`; `cluster/README.md`, `cluster/g4_points.sh`, `g4_solve.sh`, `derive.sh`, `guards.sh`;
+`interp.py`; `pgen.py` (`Elim`, `main`); verdicts 2 and 10, E4, E8 and Open ends 1-2 above; facts 6610a882, c3077840,
+f5c137b1. The four-parameter caches are on the cluster only; rebuilding one costs about 60 core-hours (1365 nodes),
+beyond my limits, so no G4 or G4G input was regenerated. Local runs on cores 16-19 under `ulimit -v` 3 GB.
+
+G1. **Export (6610a882).**
+    - Code: `pcross2.py`, `interp.py` and pgen's generation are unchanged in git between step 1 (submitted 19 Nov
+      04:20) and step 2 (08:23) except their header lines; the pgen options added in between (`--bvars`, `--onez`)
+      act after generation.
+    - Assembly, both primes: 1365 of 1365 nodes loaded, the Vandermonde system inverted, 28 rows; the cache was
+      written at the key path (not `_interp.npz`), and the check, the four G4 inputs and all G4G inputs load that same
+      path. Maximum parameter degree 11 = D, reached in the E6 r = 3 and E8 r = 1 rows, as this review measured on a
+      random line ("Degree for G4"); the "raise D" warning is expected (E4).
+    - Check (`interp.py check`): at two points drawn from [100, p - 100) (never a node: the nodes are small integers,
+      g0's are -5 ... -38), each interpolated row is evaluated and compared with a direct pcross2 run as a polynomial
+      in the unknowns. "0 of 28 conditions differ" at both points at both primes, "CHECK OK".
+    - Grade: **the export is validated at CLAIM level at both primes: degree measured (this review) and checked off
+      the grid at two points per prime (job logs), as K62 asks.** A wrong row passes only if it vanishes at both
+      points (about (11/p)^2). Same engine as every other M47 run (K57). The tool stays open (checked at samples).
+G2. **G4 answers (c3077840).**
+    - Inputs: written inside the job by `g4_solve.sh` (gen_solve `-g`); the 12-digit sha printed by each pgen run is
+      the prefix of the sha256 gen_solve printed for the file it solved (4 of 4 at each prime). msolve `-g 2` without
+      `-l`: exact linear algebra. UNIT read from the head "[1]:" with rc 0.
+    - Guards: hh and g0 are units (inverted, `derive.sh`); the only printed guard of the (ii-b) files is
+      hh + 61426 g0 (65521) and hh + 14004 g0 (32009), both hh + g0/16, i.e. 16 hh + g0.
+    - b_s1 (native target s1): UNIT at both primes (0.3 s, 0.7 s). bi_chart: UNIT at both; its input contains a
+      non-zero constant (lint warning), i.e. pgen's elimination (Lemma E, verdict 2) already derives 1 = 0. br_chart
+      and B_chart: NO ANSWER at 7200 s at both (F4 degree 16 and 20; 49 / 38 GB and 57 / 31 GB).
+    - Grade: **CLAIM (two primes): s1 = 0 on every (ii-b) jet, and no (ii-b) jet with s1 = nr3 = 0, ni3 != 0, for
+      all (h^, g0, c0, p0) with h^ g0 (16 h^ + g0) != 0; with G4G's h^ = 0 files (G3) this is c3077840 as stated.**
+      (ii-b) for all four parameters still lacks chart nr3; chart B for all four parameters is open.
+G3. **G4G answers (f5c137b1).**
+    - Inputs: as in G2 (12 of 12 sha prefixes at 65521, 9 of 9 at 32009). Gating (E8): G4G ran on the cache G4's step 2
+      wrote and checked at the same prime (same path), and both step-2 logs print "CHECK OK".
+    - h^ = 0 (g0 a unit, no guard printed): s1 chart, chart nr3, chart ni3 UNIT at both primes (each input contains
+      a non-zero constant, so the elimination decides); chart B UNIT at both (667 s / 13.2 GB and 629 s / 13.2 GB, a
+      real F4 run).
+    - 32 h^ + g0 = 0 (h^ a unit): s1 chart and chart ni3 UNIT at both (constants); chart nr3 UNIT at both (5.6 s, 5.2
+      s) off three printed guards; chart B NO ANSWER (3000 s, 65521; not run at 32009).
+    - The three guards ('prefer' pivots of one elimination order). They are printed monic mod p. Chinese remaindering
+      of the two primes with rational reconstruction gives, at both primes, the same three curves over Q:
+      58 h^2 - 4 h^ c0 + 3, 8760 h^2 + 84 h^ c0 - 7, 19670 h^2 - 33 h^ c0 + 9. The points (h^, c0) = (1, 61/4),
+      (1, -8753/84), (1, 1789/3) lie on the printed curves mod both primes. Each curve is linear in c0, so it is
+      the graph c0 = c(h^) over h^ != 0; nothing marks it as exceptional.
+    - 16 h^ + g0 = 0: chart nr3 (three guards, over Q 26 h^2 - 4 h^ c0 + 3, 2472 h^2 + 44 h^ c0 - 3,
+      13536 h^2 - 102 h^ c0 + 19) and chart ni3 UNIT at both; s1 and chart B NO ANSWER (65521). Nothing complete on
+      this locus from G4G. But chart B needs no run there: by verdict 2 the stage-5 identity (16 h^ + g0) b1 = -g0 ni2
+      forces ni2 = 0 on 16 h^ + g0 = 0. Checked here: with all four parameters symbolic (pgen, stage 6, nr2 = 0, 1 s),
+      the row E4_re21 (r = 0) is -(1/8) ((16 h^ + g0) s1 + (16 h^ + 2 g0) ni2) mod 65521, which is that identity. So
+      on this locus only s1 and the three guard curves of chart nr3 are open.
+    - Local test of the three guard curves on 32 h^ + g0 = 0 (direct generation with pgen, no interpolation, on
+      the p0-line at h^ = 1, g0 = -32 and c0 = 61/4, -8753/84, 1789/3, one point of each curve; pieces as in
+      `guards.sh`): at all three, s1 chart, chart nr3 and chart ni3 are `[1]` at 65521 and 32009, with numeric pivots
+      only and no guard (generation 260-358 s, 0.45 GB; the chart-nr3 inputs are lint-clean, 2-4 unknowns besides
+      p0). So the guard curves are not exceptional at these points (CLAIM, one point of each curve), and the s1 and
+      ni3 answers of G3 on this line agree there with a direct generation without interpolation.
+    - Observation, not followed: the first guard on both lines is the restriction of one polynomial,
+      3 - 2 h^ (g0 + 3 h^ + 2 c0) (g0 = -16 h^ gives 26 h^2 - 4 h^ c0 + 3, g0 = -32 h^ gives 58 h^2 - 4 h^ c0 + 3).
+    - Grade: **CLAIM (two primes): (ii-b) and chart B on h^ = 0 for all (g0, c0, p0) with g0 != 0, and (ii-b) on
+      32 h^ + g0 = 0 off h^ = 0 and the three guard curves of chart nr3.**
+G4. **What it means for (AX_p).** At stage 10, mod 65521 and 32009: s1 is forced on (ii-b) jets for all parameters
+    off g0 (16 h^ + g0); (ii-b) holds on h^ = 0 and on 32 h^ + g0 = 0 (off three curves); chart B holds on h^ = 0
+    (and on 16 h^ + g0 = 0 by the stage-5 identity). Not decided for all parameters: chart nr3 of (ii-b) and chart B
+    (no answer at 7200 s); on 16 h^ + g0 = 0: s1.
+
+Graph changes (`swarm/sw facts check`: no error in these facts):
+- 6610a882: evidence unrefereed -> CLAIM | CLAIM (G1), verdict_refs verdict 10 and this addendum; status open.
+- c3077840: evidence unrefereed -> CLAIM | CLAIM (G2), primes 65521, 32009; note: h^ = 0 from G4G's files; depends_on
+  adds f5c137b1.
+- f5c137b1: evidence unrefereed -> CLAIM | CLAIM (G3), primes 65521, 32009; body: the three guard curves over Q, the
+  local test, and what 16 h^ + g0 = 0 lacks.
+Knowledge: `knowledge/attempts.md` ((AX_p), the M47 line); K62 Evidence (row in `knowledge/review_log.md`).
+
+Open ends: chart nr3 of (ii-b) and chart B for all four parameters need another formulation (both no answer at
+7200 s with F4 at degree 16-20); s1 on 16 h^ + g0 = 0 (no answer at 3000 s; the plane at g0 = 6 was decided by the
+s1 chart in 14 s, so a longer run or a split in c0 may do); the three guard curves of chart nr3 on each line beyond
+the sampled points (one p0-line each).

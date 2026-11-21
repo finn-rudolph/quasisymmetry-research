@@ -6,7 +6,7 @@ group = "(AX)(ii-a)"
 tags = ["AX", "vacuum", "cert"]
 status = "proved"
 part_of = "1ca0e753|(AX)"
-updated = "2026-11-20 14:16 by the graph migration agent (Claude Opus 5.5)"
+updated = "2026-11-21 10:10 by the referee of M62 (Claude Opus 5.5)"
 statement = """
 (AX)(ii-a), second target, at stage 10 for all complex (h0, g0) with g0 != 0: every invariant vacuum stage-10 jet
 (k0 = 1, s0 = 0) with nr2 = 0 has ni2 = 0 (nr2 = 0 => ni2 = 0)."""
@@ -19,7 +19,8 @@ verdict = "Exact over Q, all of it: M57 Theorem 2, ACCEPTED (exact, computer-ass
 verdict_refs = ["swarm/M57/REVIEW.md#4", "swarm/M57/REVIEW.md#1", "swarm/M57/REVIEW.md#3"]
 note = """
 Three chart-B certificates over Z[h0, g0] and Lemma C (v1, v3); h0 = 0 by
-[[ec334c80|(AX)(ii-a) second target on h0 = 0 (X37)]]; 16 h0 + g0 = 0 by the stage-5 row."""
+[[ec334c80|(AX)(ii-a) second target on h0 = 0 (X37)]]; 16 h0 + g0 = 0 by the stage-5 row.
+Exporter link: the export it reads equals e50's exactly (M62 REVIEW, verdict 4)."""
 files = ["swarm/M57/theorem.md"]
 depends_on = [
   "ec334c80|(AX)(ii-a) second target on h0 = 0 (X37)",
@@ -30,6 +31,7 @@ depends_on = [
   "e6534b44|python-flint",
   "8940ea6a|Singular",
 ]
+checked_by = ["4031ca90|e50"]
 
 [[evidence]]
 level = "CLAIM"

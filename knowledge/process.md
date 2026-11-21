@@ -1,4 +1,4 @@
-Last updated 2026-11-20 14:16 by the graph migration agent (Claude Opus 5.5)
+Last updated 2026-11-21 10:15 by the referee of M62 (Claude Opus 5.5)
 
 # Knowledge base: process (briefs, referees, evidence, git)
 
@@ -67,29 +67,38 @@ are in `rules/`; an entry here is the evidence behind a rule or a lesson no rule
 
 ### K57. A rerun of the same code is not a second engine
 - Lesson: a second engine for a one-engine hypothesis needs three things: an independently written exporter (K38
-  Cartesian residuals, or another model with a written map); agreement of the raw ideals at sample points; an
-  independent elimination that checks the pivots. Brief for exactly that. Rerunning the same exporter and elimination
-  (M49 for CORE10) guards only against a corrupted run. Other forms of the same pitfall:
+  Cartesian residuals, or another model with a written map); agreement with the first one; an independent elimination
+  that checks the pivots. Brief for exactly that. Rerunning the same exporter and elimination (M49 for CORE10) guards
+  only against a corrupted run. Other forms of the same pitfall:
   - a row check "rebuilt through the generator path" that calls the same build function checks the serialisation, not
     the construction (`verify2_sing.py --x37` and `prior/build_q.py` both call X37 `generate.build`);
   - two checkers that share the code producing the certified polynomials are one engine for that step (K23).
   How to compare:
-  - cores of independent eliminations are not proportional (2 of 19 for CORE10 and M50's core): compare them at the
-    ideal level at random points mod p (std of the stage-9 parts; at stage 10 the span of the stage-10 polynomials
-    modulo the stage-9 ideal). Equal vdim is no test: a one-coefficient fault kept vdim 536;
-  - "the exact export reduced mod p equals the mod-p export" must cover every polynomial the statement uses (guards,
-    targets) and every export it uses (fixed-parameter exports such as h = 0 included), at two primes, against the
-    original script; when a stage-(L-1) system stands in for stage L, check that its equations are a subset of the
-    stage-L ones.
+  - first harmonise the choices: give the second pipeline the first one's pivot rows (labels only, no polynomial) and
+    its elimination order. Then independent exporters and eliminations agree polynomial by polynomial up to units, an
+    exact identity checked file against file in seconds, with no Gröbner basis and no sampling (M62: CORE10 and 7 of
+    qexp's exports). Different pivot rows give different but equivalent conditions (M50's own pivots: 9 of 55 rows and
+    2 of 19 core polynomials proportional); with unit pivots the ideal does not depend on them
+    ([[a4731932|Pivot independence of unit-pivot eliminations (M62)]]);
+  - where the choices cannot be matched, compare at the ideal level at random points mod p (std of the stage-9 parts;
+    at stage 10 the span of the stage-10 polynomials modulo the stage-9 ideal). Equal vdim is no test: a
+    one-coefficient fault kept vdim 536;
+  - an export comparison must cover every polynomial the statement uses (guards, targets) and every export it uses
+    (fixed-parameter exports such as h = 0 included: exporters that strip different guard factors agree only off the
+    guard loci, so run the special export directly), against the original script and the stored file; when a
+    stage-(L-1) system stands in for stage L, check that its equations are a subset of the stage-L ones.
   Faults must change what is tested: +1 on a coefficient of a monomial that lies in the ideal is invisible (add a
-  monomial outside it); in an SLP only steps on the claims' dependency path are tested (86 of 404 in M54's reduction).
-- Scope: done for CORE10 by M50 in about 1 h (a K38 exporter, its own c-jet elimination, then K58); for (AX0_2) on one
-  slice in 1 min (M35 adapted variables + Singular); M50's e50 is a 1-second second engine for a qexp export at a point
-  mod p (ideal equality at stages <= L-1 and <= L by Singular std, plus the statement; `swarm/M54/engine2_slice.py`);
-  M55's h = 0 export comparison took 1 min.
-- Evidence: process record (referee findings). Source: `swarm/M49/ccheck.py`, `core_line.py`, `REVIEW.md`;
-  `swarm/M50/REVIEW.md`; `swarm/M53/REVIEW.md`; `swarm/M54/REVIEW.md`; `swarm/M55/REVIEW.md`;
-  added 2026-11-19 by the referee of M49; rewritten 2026-11-20 by the round-8 knowledge review
+  monomial outside it); in an SLP only steps on the claims' dependency path are tested (86 of 404 in M54's reduction);
+  a matcher that compares polynomials as a set passes two polynomials swapped across stages (compare stage labels).
+- Scope: done for CORE10 by M50 in about 1 h (a K38 exporter, its own c-jet elimination, then K58), sampled; made
+  exact by M62 with harmonised labels (Part A in 3 min, the qexp exports behind the exact (ii-a), (ii-b) facts and
+  M43 Prop. 1 in 4 min, two checkers); for (AX0_2) on one slice in 1 min (M35 adapted variables + Singular); M50's
+  e50 is a 1-second second engine for a qexp export at a point mod p (`swarm/M54/engine2_slice.py`); M55's h = 0 export
+  comparison took 1 min. The (AX0) pipelines (M35 against X29 + M34) are still compared only at samples.
+- Evidence: process record (referee findings); exact identities (M62). Source: `swarm/M49/ccheck.py`, `core_line.py`,
+  `REVIEW.md`; `swarm/M50/REVIEW.md`; `swarm/M53/REVIEW.md`; `swarm/M54/REVIEW.md`; `swarm/M55/REVIEW.md`;
+  `swarm/M62/result.md`, `REVIEW.md`; added 2026-11-19 by the referee of M49; rewritten 2026-11-20 by the round-8
+  knowledge review; rewritten 2026-11-21 by the referee of M62
 
 ## Running work
 

@@ -1,4 +1,4 @@
-Last updated 2026-11-20 21:50 by the referee of M52 (Claude Opus 5.5)
+Last updated 2026-11-21 10:15 by the cluster-result checker of CEN3c, CEN3q, G4, G4G (Claude Opus 5.5)
 
 # Knowledge base: methods and tools
 
@@ -55,12 +55,15 @@ header. msolve usage: `rules/LANE.md`; cluster operations: `rules/CLUSTER.md`; l
   specialise the symbolic core (not slice polynomials) when a statement must hold for a family (K59).
 - Scope: (AX)(i), M31 exporter: stage-9 core in 8-16 s; the stage-10 core on a line in 60 s; the full stage-10 core
   113 s / 0.13 GB in Singular over Q(h0, g0, s0) (K58), 3 min / 1.8 GB with flint on the cluster (CORE10). An
-  independent exporter (M50's e50) gives the same pattern (16 of 18 monomials identical, two differ by powers of g0)
-  with one extra guard 8h0 - g0. Similar structure: (AX0)(i) after promoting g_1 (K59); (ii-a) with pivot factors h0,
-  g0, 8h0 + g0 (M52, unrefereed). Why the pivots are monomials is unexplained (`rounds/R9/IDEAS.md`, ledger U3).
-- Evidence: exact (stage 9 symbolic, M42; stage 10: CORE10, refereed with M43, M49, M50). Source: M42 `core_sym.py`,
-  `REVIEW.md` (`core_line`); `rounds/R8/cluster_out/M43_CORE10/`; `swarm/M50/REVIEW.md`;
-  added 2026-11-18 by the referee of M42; rewritten 2026-11-20 by the round-8 knowledge review
+  independent exporter and elimination (M50's) with qexp's c-jet pivot labels give CORE10 exactly, the same 18 pivots
+  (M62); with its own labels two pivots differ by powers of g0. 8h0 - g0 is no guard: raw D[0,3,0] = (8h0 - g0)
+  D[0,0,1] ([[383be15b|D[1,1,0] and D[0,3,0] are multiples of D[0,0,1] (M62)]]). Similar structure: (AX0)(i) after
+  promoting g_1 (K59); (ii-a) with pivot factors h0, g0, 8h0 + g0 (M52). Why the pivots are monomials is unexplained
+  (`rounds/R9/IDEAS.md`, ledger U3).
+- Evidence: exact (stage 9 symbolic, M42; stage 10: CORE10, refereed with M43, M49, M50, M62). Source: M42
+  `core_sym.py`, `REVIEW.md` (`core_line`); `rounds/R8/cluster_out/M43_CORE10/`; `swarm/M50/REVIEW.md`;
+  `swarm/M62/REVIEW.md`; added 2026-11-18 by the referee of M42; rewritten 2026-11-20 by the round-8 knowledge review;
+  rewritten 2026-11-21 by the referee of M62
 
 ### K43. Charts on the non-zero normal coordinate: the second target of (AX)(ii-a) in minutes
 - Lesson: split a target pair by which coordinate is non-zero. On each chart, scale the non-symmetric jets by that
@@ -127,10 +130,11 @@ header. msolve usage: `rules/LANE.md`; cluster operations: `rules/CLUSTER.md`; l
   - The per-row weight grows by 2 per X-order (E6[X^r] up to 7 + 2r).
   - Validated by exact identity with the direct export at stage 8: four parameters (referee) and planes (lane). A
     fault was caught by the check.
-- Evidence: exact at stage 8. At stage 10 the G4 job printed CHECK OK at both primes (job log, read for the round-8
-  RESULTS review; `swarm/M47/REVIEW.md` has no addendum): CLAIM. Source: M47 `interp.py`, `cluster/README.md` G4;
-  `rounds/R8/cluster_out/M47_G4/`; `swarm/M47/REVIEW.md`; `rounds/R8/RESULTS_REVIEW.md`;
-  added 2026-11-19 by the referee of M47; rewritten 2026-11-20 by the round-8 knowledge review
+- Evidence: exact at stage 8. At stage 10 CLAIM: the G4 job printed CHECK OK at both primes (two off-grid points
+  each, all 28 rows equal), and the export reaches the degree 11 measured on a random line (`swarm/M47/REVIEW.md`,
+  Addendum 2026-11-21, G1). Source: M47 `interp.py`, `cluster/README.md` G4; `rounds/R8/cluster_out/M47_G4/`;
+  `swarm/M47/REVIEW.md`; added 2026-11-19 by the referee of M47; rewritten 2026-11-20 by the round-8 knowledge
+  review and 2026-11-21 by the cluster-result checker of G4, G4G
 
 ### K70. Weighted F4 by Kummer substitution: lines cheap, planes not
 - Lesson: msolve has only DRL. Substituting x_j -> y_j^(w_j) for the unknowns gives F4 in a weighted order, and
@@ -237,13 +241,16 @@ header. msolve usage: `rules/LANE.md`; cluster operations: `rules/CLUSTER.md`; l
 - Lesson: When every pivot is a constant times a parameter monomial, run the elimination in Singular with the
   parameters as the coefficient field, `ring (0,h0,g0,s0)`.
   - Substitute v = -rest/c exactly, then cleardenom after each step.
-  - Log every non-monomial content that cleardenom removes; it removes such content silently, and each one is a guard.
+  - Log every non-monomial content that cleardenom removes; it removes such content silently, and each one is a guard
+    unless the quotient is already one of the rows (M62: 8h0 - g0 and 2h0 - g0 in the (AX)(i) core; check by an exact
+    identity before running the guard locus).
   - Do not divide by non-monomial guards with t as a ring variable: that was far too slow.
 - Scope: the full symbolic stage-10 core of (AX)(i) (55 c-jet-free rows, 18 pivots) took 113 s and 0.13 GB this way.
   The same core took 186 s and 1.8 GB with flint over Q[h0,g0,s0] on the cluster (CORE10). Not tried with
   non-monomial pivots.
 - Evidence: exact (referee rerun, byte-identical core). Source: `swarm/M50/elim_line.py`, `REVIEW.md` (fix `gexpn`,
-  Error 6, before reusing `elim_line.py`); added 2026-11-19 by the referee of M50
+  Error 6, before reusing `elim_line.py`); `swarm/M62/REVIEW.md` (verdicts 6-7); added 2026-11-19 by the referee of
+  M50; rewritten 2026-11-21 by the referee of M62
 
 ### K31. Local tool pitfalls (beyond msolve)
 - Lesson:

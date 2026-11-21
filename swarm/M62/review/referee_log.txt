@@ -1,0 +1,428 @@
+Last updated 2026-11-21 10:30 by the referee of M62 (Claude Opus 5.5)
+
+M62 referee reruns: key lines of swarm/M62/review/rerun.sh on a git-archive copy of HEAD 30effc1 (cores 4-7,
+ulimit -v 3 GB; timings under load from three other lanes and a parallel job), then pass9_only.py on the two dumps.
+<scratch> = the session scratch directory of the referee. '### exit 0 T s' closes each command (T = wall time).
+The first rerun (rerunA/rerunB, less load): harm_sym --dump 66 s, elim_line 38.5 s, qexp_dump 18 s, chk_flint a1
+5.3 s, chk_sing a1 2.6 s, chk_flint a2 2.4 s, chk_sing a2 5.0 s, own harm_sym 66 s, own elim_line 48 s,
+run_partB 122 s, h0 = 0 harm_gen 31 s, g0 = 6 harm_gen 40 s; same hashes and verdicts.
+
+RESULT (qexp's pivots): ALL e50 rows proportional to qexp rows and every qexp row hit
+done 110.8s
+### exit 0 110.929364966 s
+DONE t 62
+
+### exit 0 62.745233684 s
+### python swarm/M62/qexp_dump.py 10 sym sym sym 0 <scratch>/qexp_sym_L10.json
+qexp swarm/M31/qexp.py sha256 8c026667df2f2b012bd7be5ed8b5b66d505f318a2a44a024ffb90b7ff4c345a6
+qexp QEng(10, sym, sym, sym, n2zero=0): 55 conditions, stage counts {5: 1, 6: 2, 7: 8, 8: 8, 9: 18, 10: 18}, pending []; variables ['h0', 'g0', 's0', 'a2v', 'a3v', 'a4v', 'a5v', 'a6v', 'a7v', 's1v', 's2v', 's3v', 's4v', 's5v', 's6v', 'nr2',
+wrote <scratch>/qexp_sym_L10.json sha256 d098f96d8717556b65133f6ef9dbb87002b455f2db300004b6cc0a25a61db206 (29.8s)
+### exit 0 29.909304303 s
+da0bfc682cd704110ecb0b3dab59f6c2751e170ee1215df9f0e322aadf19268c  <scratch>/harm_sym.sing
+c7592709c84457041f2be419e113c46eda87fe65d300c7cef4d79b7cbfae551e  <scratch>/harm_elim.out.core
+d098f96d8717556b65133f6ef9dbb87002b455f2db300004b6cc0a25a61db206  <scratch>/qexp_sym_L10.json
+### python swarm/M62/chk_flint.py a1 <scratch>/harm_sym.sing <scratch>/qexp_sym_L10.json
+e50 dump <scratch>/harm_sym.sing sha256 da0bfc682cd704110ecb0b3dab59f6c2751e170ee1215df9f0e322aadf19268c
+qexp dump <scratch>/qexp_sym_L10.json sha256 d098f96d8717556b65133f6ef9dbb87002b455f2db300004b6cc0a25a61db206
+e50 rows 55, qexp rows 55
+  ratio qexp/e50 = 1: 54 rows
+  ratio qexp/e50 = 1*h0^1: 1 rows ['6:D[1,1,0]']
+  proportional with a NON-monomial ratio: [(8, 0, '(56)/(448*h0 - 56*g0)'), (8, 2, '(56*h0)/(448*h0 - 56*g0)')]
+e50 rows: 55, paired 55, duplicates 0, without partner []; qexp rows: 55, without a same-stage partner []
+A1 FLINT: PASS (every qexp row = monomial * an e50 row of the same stage; the other e50 rows are duplicates of qexp rows of lower or equal stage)
+done 8.7s
+### exit 0 8.775753173 s
+### python swarm/M62/chk_sing.py a1 <scratch>/harm_sym.sing <scratch>/qexp_sym_L10.json <scratch>/w_a1
+e50 dump <scratch>/harm_sym.sing sha256 da0bfc682cd704110ecb0b3dab59f6c2751e170ee1215df9f0e322aadf19268c
+qexp dump <scratch>/qexp_sym_L10.json sha256 d098f96d8717556b65133f6ef9dbb87002b455f2db300004b6cc0a25a61db206
+Singular <scratch>/w_a1/a1_check.sing: exit 0, 2.1s, 225 output lines, 0 error lines
+rows: e50 55 (stages {5: 1, 6: 2, 7: 8, 8: 8, 9: 18, 10: 18}), qexp 55; term counts read by Singular = sources: yes
+  ratio Q=m*E 1: 54 rows
+  ratio Q=m*E h0: 1 rows ['6:D[1,1,0]']
+e50 rows: 55, paired 55, duplicates 0, without partner []; qexp rows: 55, without a same-stage partner []
+A1 SINGULAR: PASS (every qexp row = term * an e50 row of the same stage; the other e50 rows are duplicates of qexp rows of lower or equal stage)
+done 4.4s
+### exit 0 4.448731973 s
+### python swarm/M62/chk_flint.py a2 <scratch>/harm_elim.out.core <scratch>/harm_elim.out.core.log rounds/R8/cluster_out/M43_CORE10/coresym_L10.json.gz
+read <scratch>/harm_elim.out.core sha256 c7592709c84457041f2be419e113c46eda87fe65d300c7cef4d79b7cbfae551e
+read <scratch>/harm_elim.out.core.log sha256 7dffa42b5925878040ebbb2d45b9affb66954cda77d5ddae365ec8d7087a8f80
+read rounds/R8/cluster_out/M43_CORE10/coresym_L10.json.gz sha256 6760dd27f98399b3f26b4f9214f85a58dd462213735fbdfc1db3661bd7461063
+e50 core 18 (stages [9, 9, 9, 9, 9, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10]); CORE10 19 (stage 9: 5, each in the stage-10 list: True)
+matches e50 i -> CORE10 j (sign): 0->0(-1) 1->1(-1) 2->2(-1) 3->3(+1) 4->4(+1) 5->5(-1) 6->6(+1) 7->7(+1) 8->8(+1) 9->9(+1) 10->10(+1) 11->11(-1) 12->12(-1) 13->13(-1) 14->15(+1) 15->16(+1) 16->17(+1) 17->18(-1)
+e50 without a unique partner []; CORE10 without a unique partner [14]; C_14 == (2h0 - g0) C_2: True
+pivots 18 vs 18: same variable, stage and polynomial up to sign: True
+A2 FLINT: PASS (E = +-C bijectively off C_14, equal stages; C_14 = (2h0 - g0) C_2; pivots equal up to sign)
+done 3.8s
+### exit 0 3.851773445 s
+### python swarm/M62/chk_sing.py a2 <scratch>/harm_elim.out.core <scratch>/harm_elim.out.core.log rounds/R8/cluster_out/M43_CORE10/coresym_L10.json.gz <scratch>/w_a2
+read <scratch>/harm_elim.out.core sha256 c7592709c84457041f2be419e113c46eda87fe65d300c7cef4d79b7cbfae551e
+read <scratch>/harm_elim.out.core.log sha256 7dffa42b5925878040ebbb2d45b9affb66954cda77d5ddae365ec8d7087a8f80
+read rounds/R8/cluster_out/M43_CORE10/coresym_L10.json.gz sha256 6760dd27f98399b3f26b4f9214f85a58dd462213735fbdfc1db3661bd7461063
+CORE10: stage9 5 polynomials (each in the stage10 list: True), stage10 19; e50 core 18 polynomials, stages {9: 5, 10: 13}
+Singular <scratch>/w_a2/a2_check.sing: exit 0, 2.9s, 83 output lines, 0 error lines
+term counts read by Singular = sources: yes; stage-9 polynomials of CORE10 found in its stage-10 list: 5 of 5
+matches (e50 i -> CORE10 j (0-based), sign): 0->0(-1) 1->1(-1) 2->2(-1) 3->3(+1) 4->4(+1) 5->5(-1) 6->6(+1) 7->7(+1) 8->8(+1) 9->9(+1) 10->10(+1) 11->11(-1) 12->12(-1) 13->13(-1) 14->15(+1) 15->16(+1) 16->17(+1) 17->18(-1)
+e50 polynomials without a unique partner: []; CORE10 polynomials without a unique partner (0-based): [14]
+C_14 - (2h0 - g0) C_2 == 0 (C_14 != 0): True
+pivots: 18 e50, 18 CORE10; same variable and stage, polynomial equal up to sign: True; signs [-1, 1, -1, -1, -1, -1, 1, 1, 1, -1, -1, 1, -1, -1, 1, 1, -1, -1]
+A2 SINGULAR: PASS (E = +-C bijectively off C_14, equal stages; C_14 = (2h0 - g0) C_2; pivots equal up to sign)
+done 8.1s
+### exit 0 8.163709382 s
+done 112.9s
+### exit 0 113.073373643 s
+
+### exit 0 73.335624823 s
+415b9ca96325789f5c623b1d00c0b23fddf1c3491d84d379c0f7995785405807  <scratch>/own_elim.out.core
+### python swarm/M62/review/own_d030.py <scratch>/own_sym.sing <scratch>/own
+dump <scratch>/own_sym.sing sha256 1085e05b57e7948e19891f05daea73d307f48877e48fbc0224dd0d0c7f01b21f
+ROW 3 stage 6 = RAW[1]
+ROW 9 stage 7 = (8h0 - g0) * RAW[1]
+NROWS 55 NST 55
+DONE
+error lines: 0; DONE: True
+### exit 0 1.290616220 s
+### python swarm/M62/struct_rows.py <scratch> <scratch>/qexp_sym_L10.json swarm/M31/runs/iia_L10.json swarm/M31/runs/iib_L9.json
+<scratch>/qexp_sym_L10.json sha256 d098f96d8717556b65133f6ef9dbb87002b455f2db300004b6cc0a25a61db206: 55 conditions
+  ROW D[1,1,0] remainder_zero 1 quotient h0
+  ROW D[0,3,0] remainder_zero 1 quotient 8*h0-g0
+  errors: 0, DONE: True
+swarm/M31/runs/iia_L10.json sha256 589e1d85a7eee1da4234d1deca1937543d27927409bc6b77512252fb5b7b1f65: 55 conditions
+  ROW D[1,1,0] remainder_zero 1 quotient h0
+  ROW D[0,3,0] remainder_zero 1 quotient 8*h0-g0
+  errors: 0, DONE: True
+swarm/M31/runs/iib_L9.json sha256 e33a5917ad3c686713be82a5ed25c65d514b7726d41094f5101092ba43cf4431: 37 conditions
+  ROW D[1,1,0] remainder_zero 1 quotient h0
+  ROW D[0,3,0] remainder_zero 1 quotient 8*h0-g0
+  errors: 0, DONE: True
+### exit 0 2.878846122 s
+### python swarm/M62/review/referee_faults.py <scratch> <scratch>/rf rounds/R8/cluster_out/M43_CORE10/coresym_L10.json.gz
+r1_syntax.sing row 30: stray ")" sha256 f020363c6f7d45a25e1a1d7c8d45242c38fbb21e4707d7f0cbb08ca018a81af2
+r2_inideal.sing row 6 (stage 7) += h0*row 0 sha256 12ce59bc55ddd85da291b0cc1dc80bb2f31f3708dfe852f11061814dc1164b94
+r3_nonunit.sing row 6 *= (2h0-g0) sha256 e328eccdee7b435835260f33458d580fb6b1e16a9d723dcf6b24e0ce53d22fd9
+r4_unit.sing   row 6 *= s0 (control: allowed) sha256 d0cd752e3b7c379725d54cd6e974f0703777f1d70c2aa5918bfa97aba9e9de85
+r5_dup.sing    row 0 appended with stage 10 (a true duplicate: allowed)
+r6_core10.json.gz stage10 poly 16, term 5: 2404031829760 -> 4808063659520
+r7_core10.json.gz stage10 poly 14: constant term +1 added
+### exit 0 21.412216446 s
+### python swarm/M62/chk_flint.py a1 <scratch>/rf/r1_syntax.sing <scratch>/qexp_sym_L10.json
+e50 dump <scratch>/rf/r1_syntax.sing sha256 f020363c6f7d45a25e1a1d7c8d45242c38fbb21e4707d7f0cbb08ca018a81af2
+qexp dump <scratch>/qexp_sym_L10.json sha256 d098f96d8717556b65133f6ef9dbb87002b455f2db300004b6cc0a25a61db206
+Traceback (most recent call last):
+    a1(*sys.argv[2:4], spec=(sys.argv[4] if len(sys.argv) > 4 else None))
+KeyError: '71680)'
+### exit 1 .555124573 s
+### python swarm/M62/chk_sing.py a1 <scratch>/rf/r1_syntax.sing <scratch>/qexp_sym_L10.json <scratch>/rf/w_r1_syntax
+e50 dump <scratch>/rf/r1_syntax.sing sha256 f020363c6f7d45a25e1a1d7c8d45242c38fbb21e4707d7f0cbb08ca018a81af2
+qexp dump <scratch>/qexp_sym_L10.json sha256 d098f96d8717556b65133f6ef9dbb87002b455f2db300004b6cc0a25a61db206
+Singular <scratch>/rf/w_r1_syntax/a1_check.sing: exit 0, 1.0s, 127 output lines, 13 error lines:    ? error occurred in or before <scratch>/rf/r1_syntax.sing line 65: `2+1344*g0*s1v*nr2+3072*h0*g0*nr3-96*g0^2*nr3-10240*h0*nr2*ni2+1024*g0*nr
+rows: e50 -1 (stages {5: 1, 6: 2, 7: 8, 8: 8, 9: 18, 10: 18}), qexp -1; term counts read by Singular = sources: yes
+e50 rows: -1, paired 0, duplicates 0, without partner []; qexp rows: -1, without a same-stage partner []
+A1 SINGULAR: FAIL
+done 3.4s
+### exit 0 3.420977962 s
+### python swarm/M62/chk_flint.py a1 <scratch>/rf/r2_inideal.sing <scratch>/qexp_sym_L10.json
+e50 dump <scratch>/rf/r2_inideal.sing sha256 12ce59bc55ddd85da291b0cc1dc80bb2f31f3708dfe852f11061814dc1164b94
+qexp dump <scratch>/qexp_sym_L10.json sha256 d098f96d8717556b65133f6ef9dbb87002b455f2db300004b6cc0a25a61db206
+e50 rows 55, qexp rows 55
+  ratio qexp/e50 = 1: 53 rows
+  ratio qexp/e50 = 1*h0^1: 1 rows ['6:D[1,1,0]']
+  proportional with a NON-monomial ratio: [(8, 0, '(56)/(448*h0 - 56*g0)'), (8, 2, '(56*h0)/(448*h0 - 56*g0)')]
+e50 rows: 55, paired 54, duplicates 0, without partner [6]; qexp rows: 55, without a same-stage partner ['7:D[0,1,2]']
+A1 FLINT: FAIL
+done 9.0s
+### exit 0 9.080823213 s
+### python swarm/M62/chk_sing.py a1 <scratch>/rf/r2_inideal.sing <scratch>/qexp_sym_L10.json <scratch>/rf/w_r2_inideal
+e50 dump <scratch>/rf/r2_inideal.sing sha256 12ce59bc55ddd85da291b0cc1dc80bb2f31f3708dfe852f11061814dc1164b94
+qexp dump <scratch>/qexp_sym_L10.json sha256 d098f96d8717556b65133f6ef9dbb87002b455f2db300004b6cc0a25a61db206
+Singular <scratch>/rf/w_r2_inideal/a1_check.sing: exit 0, 2.1s, 224 output lines, 0 error lines
+rows: e50 55 (stages {5: 1, 6: 2, 7: 8, 8: 8, 9: 18, 10: 18}), qexp 55; term counts read by Singular = sources: yes
+  ratio Q=m*E 1: 53 rows
+  ratio Q=m*E h0: 1 rows ['6:D[1,1,0]']
+e50 rows: 55, paired 54, duplicates 0, without partner [7]; qexp rows: 55, without a same-stage partner ['7:D[0,1,2]']
+A1 SINGULAR: FAIL
+done 4.5s
+### exit 0 4.528478478 s
+### python swarm/M62/chk_flint.py a1 <scratch>/rf/r3_nonunit.sing <scratch>/qexp_sym_L10.json
+e50 dump <scratch>/rf/r3_nonunit.sing sha256 e328eccdee7b435835260f33458d580fb6b1e16a9d723dcf6b24e0ce53d22fd9
+qexp dump <scratch>/qexp_sym_L10.json sha256 d098f96d8717556b65133f6ef9dbb87002b455f2db300004b6cc0a25a61db206
+e50 rows 55, qexp rows 55
+  ratio qexp/e50 = 1: 53 rows
+  ratio qexp/e50 = 1*h0^1: 1 rows ['6:D[1,1,0]']
+  proportional with a NON-monomial ratio: [(6, 6, '(896)/(1792*h0 - 896*g0)'), (8, 0, '(56)/(448*h0 - 56*g0)'), (8, 2, '(56*h0)/(448*h0 - 56*g0)')]
+e50 rows: 55, paired 54, duplicates 0, without partner [6]; qexp rows: 55, without a same-stage partner ['7:D[0,1,2]']
+A1 FLINT: FAIL
+done 8.9s
+### exit 0 9.039513401 s
+### python swarm/M62/chk_sing.py a1 <scratch>/rf/r3_nonunit.sing <scratch>/qexp_sym_L10.json <scratch>/rf/w_r3_nonunit
+e50 dump <scratch>/rf/r3_nonunit.sing sha256 e328eccdee7b435835260f33458d580fb6b1e16a9d723dcf6b24e0ce53d22fd9
+qexp dump <scratch>/qexp_sym_L10.json sha256 d098f96d8717556b65133f6ef9dbb87002b455f2db300004b6cc0a25a61db206
+Singular <scratch>/rf/w_r3_nonunit/a1_check.sing: exit 0, 2.1s, 224 output lines, 0 error lines
+rows: e50 55 (stages {5: 1, 6: 2, 7: 8, 8: 8, 9: 18, 10: 18}), qexp 55; term counts read by Singular = sources: yes
+  ratio Q=m*E 1: 53 rows
+  ratio Q=m*E h0: 1 rows ['6:D[1,1,0]']
+e50 rows: 55, paired 54, duplicates 0, without partner [7]; qexp rows: 55, without a same-stage partner ['7:D[0,1,2]']
+A1 SINGULAR: FAIL
+done 4.5s
+### exit 0 4.525999248 s
+### python swarm/M62/chk_flint.py a1 <scratch>/rf/r4_unit.sing <scratch>/qexp_sym_L10.json
+e50 dump <scratch>/rf/r4_unit.sing sha256 d0cd752e3b7c379725d54cd6e974f0703777f1d70c2aa5918bfa97aba9e9de85
+qexp dump <scratch>/qexp_sym_L10.json sha256 d098f96d8717556b65133f6ef9dbb87002b455f2db300004b6cc0a25a61db206
+e50 rows 55, qexp rows 55
+  ratio qexp/e50 = 1: 53 rows
+  ratio qexp/e50 = 1*h0^1: 1 rows ['6:D[1,1,0]']
+  ratio qexp/e50 = 1*s0^-1: 1 rows ['7:D[0,1,2]']
+  proportional with a NON-monomial ratio: [(8, 0, '(56)/(448*h0 - 56*g0)'), (8, 2, '(56*h0)/(448*h0 - 56*g0)')]
+e50 rows: 55, paired 55, duplicates 0, without partner []; qexp rows: 55, without a same-stage partner []
+A1 FLINT: PASS (every qexp row = monomial * an e50 row of the same stage; the other e50 rows are duplicates of qexp rows of lower or equal stage)
+done 8.9s
+### exit 0 9.005870802 s
+### python swarm/M62/chk_sing.py a1 <scratch>/rf/r4_unit.sing <scratch>/qexp_sym_L10.json <scratch>/rf/w_r4_unit
+e50 dump <scratch>/rf/r4_unit.sing sha256 d0cd752e3b7c379725d54cd6e974f0703777f1d70c2aa5918bfa97aba9e9de85
+qexp dump <scratch>/qexp_sym_L10.json sha256 d098f96d8717556b65133f6ef9dbb87002b455f2db300004b6cc0a25a61db206
+Singular <scratch>/rf/w_r4_unit/a1_check.sing: exit 0, 2.1s, 225 output lines, 0 error lines
+rows: e50 55 (stages {5: 1, 6: 2, 7: 8, 8: 8, 9: 18, 10: 18}), qexp 55; term counts read by Singular = sources: yes
+  ratio Q=m*E 1: 53 rows
+  ratio Q=m*E h0: 1 rows ['6:D[1,1,0]']
+  ratio E=m*Q s0: 1 rows ['7:D[0,1,2]']
+e50 rows: 55, paired 55, duplicates 0, without partner []; qexp rows: 55, without a same-stage partner []
+A1 SINGULAR: PASS (every qexp row = term * an e50 row of the same stage; the other e50 rows are duplicates of qexp rows of lower or equal stage)
+done 4.5s
+### exit 0 4.522135061 s
+### python swarm/M62/chk_flint.py a1 <scratch>/rf/r5_dup.sing <scratch>/qexp_sym_L10.json
+e50 dump <scratch>/rf/r5_dup.sing sha256 423e3c26c8a39ce33d914a3cebfa2466616f4776caea22d647a9d8b3c22f490a
+qexp dump <scratch>/qexp_sym_L10.json sha256 d098f96d8717556b65133f6ef9dbb87002b455f2db300004b6cc0a25a61db206
+e50 rows 56, qexp rows 55
+  ratio qexp/e50 = 1: 54 rows
+  ratio qexp/e50 = 1*h0^1: 1 rows ['6:D[1,1,0]']
+  e50 row 55 (stage 10) has no same-stage partner left: duplicate of qexp ['5:D[0,0,1] ratio 1', '6:D[1,1,0] ratio 1*h0^1']
+  proportional with a NON-monomial ratio: [(8, 0, '(56)/(448*h0 - 56*g0)'), (8, 2, '(56*h0)/(448*h0 - 56*g0)'), (55, 8, '(448*h0 - 56*g0)/(56)')]
+e50 rows: 56, paired 55, duplicates 1, without partner []; qexp rows: 55, without a same-stage partner []
+A1 FLINT: PASS (every qexp row = monomial * an e50 row of the same stage; the other e50 rows are duplicates of qexp rows of lower or equal stage)
+done 9.1s
+### exit 0 9.148294794 s
+### python swarm/M62/chk_sing.py a1 <scratch>/rf/r5_dup.sing <scratch>/qexp_sym_L10.json <scratch>/rf/w_r5_dup
+e50 dump <scratch>/rf/r5_dup.sing sha256 423e3c26c8a39ce33d914a3cebfa2466616f4776caea22d647a9d8b3c22f490a
+qexp dump <scratch>/qexp_sym_L10.json sha256 d098f96d8717556b65133f6ef9dbb87002b455f2db300004b6cc0a25a61db206
+Singular <scratch>/rf/w_r5_dup/a1_check.sing: exit 0, 2.1s, 228 output lines, 0 error lines
+rows: e50 56 (stages {5: 1, 6: 2, 7: 8, 8: 8, 9: 18, 10: 19}), qexp 55; term counts read by Singular = sources: yes
+  ratio Q=m*E 1: 54 rows
+  ratio Q=m*E h0: 1 rows ['6:D[1,1,0]']
+  e50 row 56 (stage 10) has no same-stage partner left: duplicate of qexp ['5:D[0,0,1] Q=m*E 1', '6:D[1,1,0] Q=m*E h0']
+e50 rows: 56, paired 55, duplicates 1, without partner []; qexp rows: 55, without a same-stage partner []
+A1 SINGULAR: PASS (every qexp row = term * an e50 row of the same stage; the other e50 rows are duplicates of qexp rows of lower or equal stage)
+done 4.5s
+### exit 0 4.577946875 s
+### python swarm/M62/chk_flint.py a2 <scratch>/harm_elim.out.core <scratch>/harm_elim.out.core.log <scratch>/rf/r6_core10.json.gz
+read <scratch>/harm_elim.out.core sha256 c7592709c84457041f2be419e113c46eda87fe65d300c7cef4d79b7cbfae551e
+read <scratch>/harm_elim.out.core.log sha256 7dffa42b5925878040ebbb2d45b9affb66954cda77d5ddae365ec8d7087a8f80
+read <scratch>/rf/r6_core10.json.gz sha256 c9250131e6e95c42df62ff73cd868296343cc35ec64203aaacc68640973bac71
+e50 core 18 (stages [9, 9, 9, 9, 9, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10]); CORE10 19 (stage 9: 5, each in the stage-10 list: True)
+matches e50 i -> CORE10 j (sign): 0->0(-1) 1->1(-1) 2->2(-1) 3->3(+1) 4->4(+1) 5->5(-1) 6->6(+1) 7->7(+1) 8->8(+1) 9->9(+1) 10->10(+1) 11->11(-1) 12->12(-1) 13->13(-1) 14->15(+1) 16->17(+1) 17->18(-1)
+e50 without a unique partner [15]; CORE10 without a unique partner [14, 16]; C_14 == (2h0 - g0) C_2: True
+pivots 18 vs 18: same variable, stage and polynomial up to sign: True
+A2 FLINT: FAIL
+done 3.9s
+### exit 0 3.955323600 s
+### python swarm/M62/chk_sing.py a2 <scratch>/harm_elim.out.core <scratch>/harm_elim.out.core.log <scratch>/rf/r6_core10.json.gz <scratch>/rf/w_r6_core10
+read <scratch>/harm_elim.out.core sha256 c7592709c84457041f2be419e113c46eda87fe65d300c7cef4d79b7cbfae551e
+read <scratch>/harm_elim.out.core.log sha256 7dffa42b5925878040ebbb2d45b9affb66954cda77d5ddae365ec8d7087a8f80
+read <scratch>/rf/r6_core10.json.gz sha256 c9250131e6e95c42df62ff73cd868296343cc35ec64203aaacc68640973bac71
+CORE10: stage9 5 polynomials (each in the stage10 list: True), stage10 19; e50 core 18 polynomials, stages {9: 5, 10: 13}
+Singular <scratch>/rf/w_r6_core10/a2_check.sing: exit 0, 3.0s, 82 output lines, 0 error lines
+term counts read by Singular = sources: yes; stage-9 polynomials of CORE10 found in its stage-10 list: 5 of 5
+matches (e50 i -> CORE10 j (0-based), sign): 0->0(-1) 1->1(-1) 2->2(-1) 3->3(+1) 4->4(+1) 5->5(-1) 6->6(+1) 7->7(+1) 8->8(+1) 9->9(+1) 10->10(+1) 11->11(-1) 12->12(-1) 13->13(-1) 14->15(+1) 16->17(+1) 17->18(-1)
+e50 polynomials without a unique partner: [15]; CORE10 polynomials without a unique partner (0-based): [14, 16]
+C_14 - (2h0 - g0) C_2 == 0 (C_14 != 0): True
+pivots: 18 e50, 18 CORE10; same variable and stage, polynomial equal up to sign: True; signs [-1, 1, -1, -1, -1, -1, 1, 1, 1, -1, -1, 1, -1, -1, 1, 1, -1, -1]
+A2 SINGULAR: FAIL
+done 8.4s
+### exit 0 8.460424026 s
+### python swarm/M62/chk_flint.py a2 <scratch>/harm_elim.out.core <scratch>/harm_elim.out.core.log <scratch>/rf/r7_core10.json.gz
+read <scratch>/harm_elim.out.core sha256 c7592709c84457041f2be419e113c46eda87fe65d300c7cef4d79b7cbfae551e
+read <scratch>/harm_elim.out.core.log sha256 7dffa42b5925878040ebbb2d45b9affb66954cda77d5ddae365ec8d7087a8f80
+read <scratch>/rf/r7_core10.json.gz sha256 2b46baf1ed9a80f08aee1f50e5dc6360edfaf0f963bc06dafe7a3208c42233e5
+e50 core 18 (stages [9, 9, 9, 9, 9, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10]); CORE10 19 (stage 9: 5, each in the stage-10 list: True)
+matches e50 i -> CORE10 j (sign): 0->0(-1) 1->1(-1) 2->2(-1) 3->3(+1) 4->4(+1) 5->5(-1) 6->6(+1) 7->7(+1) 8->8(+1) 9->9(+1) 10->10(+1) 11->11(-1) 12->12(-1) 13->13(-1) 14->15(+1) 15->16(+1) 16->17(+1) 17->18(-1)
+e50 without a unique partner []; CORE10 without a unique partner [14]; C_14 == (2h0 - g0) C_2: False
+pivots 18 vs 18: same variable, stage and polynomial up to sign: True
+A2 FLINT: FAIL
+done 3.9s
+### exit 0 3.992649526 s
+### python swarm/M62/chk_sing.py a2 <scratch>/harm_elim.out.core <scratch>/harm_elim.out.core.log <scratch>/rf/r7_core10.json.gz <scratch>/rf/w_r7_core10
+read <scratch>/harm_elim.out.core sha256 c7592709c84457041f2be419e113c46eda87fe65d300c7cef4d79b7cbfae551e
+read <scratch>/harm_elim.out.core.log sha256 7dffa42b5925878040ebbb2d45b9affb66954cda77d5ddae365ec8d7087a8f80
+read <scratch>/rf/r7_core10.json.gz sha256 2b46baf1ed9a80f08aee1f50e5dc6360edfaf0f963bc06dafe7a3208c42233e5
+CORE10: stage9 5 polynomials (each in the stage10 list: True), stage10 19; e50 core 18 polynomials, stages {9: 5, 10: 13}
+Singular <scratch>/rf/w_r7_core10/a2_check.sing: exit 0, 3.1s, 83 output lines, 0 error lines
+term counts read by Singular = sources: yes; stage-9 polynomials of CORE10 found in its stage-10 list: 5 of 5
+matches (e50 i -> CORE10 j (0-based), sign): 0->0(-1) 1->1(-1) 2->2(-1) 3->3(+1) 4->4(+1) 5->5(-1) 6->6(+1) 7->7(+1) 8->8(+1) 9->9(+1) 10->10(+1) 11->11(-1) 12->12(-1) 13->13(-1) 14->15(+1) 15->16(+1) 16->17(+1) 17->18(-1)
+e50 polynomials without a unique partner: []; CORE10 polynomials without a unique partner (0-based): [14]
+C_14 - (2h0 - g0) C_2 == 0 (C_14 != 0): False
+pivots: 18 e50, 18 CORE10; same variable and stage, polynomial equal up to sign: True; signs [-1, 1, -1, -1, -1, -1, 1, 1, 1, -1, -1, 1, -1, -1, 1, 1, -1, -1]
+A2 SINGULAR: FAIL
+done 8.5s
+### exit 0 8.604323209 s
+### python swarm/M62/run_partB.py <scratch>/B
+== b1_p0: QEng(10, 1, -2, 3/2, n2zero=0); stored None
+b1_p0_harm_gen             exit 0   14.2s
+    qexp QEng(10, 1, -2, 3/2, n2zero=0) (pivot rows taken from this call): 53 conditions, stage counts {5: 1, 6: 1, 7: 7, 8: 8, 9: 18, 10: 18}, pending [] (0.5s)
+    e50: 55 conditions, stage counts {5: 1, 6: 2, 7: 8, 8: 8, 9: 18, 10: 18}, labels [(5, 'D[0,0,1]'), (6, 'D[1,0,1]'), (6, 'D[1,1,0]'), (7, 'T[0,0,3]'), (7, 'T[2,1,0]'), (7, 'D[0,0,3]'), (7, 'D[0,1,2]'), (7, 'D[0,2,1]'), (7, 'D[0,3,0]'), (
+    wrote <scratch>/B/partB/b1_p0_e50.sing sha256 0fc42cc2f7e04a5847c39fa65885e731efd92c7a0ec975f23afc083a25106785 (14.1s)
+b1_p0_qexp_dump            exit 0    0.5s
+    qexp QEng(10, 1, -2, 3/2, n2zero=0): 53 conditions, stage counts {5: 1, 6: 1, 7: 7, 8: 8, 9: 18, 10: 18}, pending []; variables ['a2v', 'a3v', 'a4v', 'a5v', 'a6v', 'a7v', 's1v', 's2v', 's3v', 's4v', 's5v', 's6v', 'nr2', 'nr3', 'nr4', 'n
+    wrote <scratch>/B/partB/b1_p0_qexp_fresh.json sha256 8754e8b1831a0329ccccacf43492aa4c31a744d9d709abab0c03ee3e41e3e08b (0.4s)
+b1_p0_flint                exit 0    0.3s
+    A1 FLINT: PASS (every qexp row = monomial * an e50 row of the same stage; the other e50 rows are duplicates of qexp rows of lower or equal stage)
+b1_p0_sing                 exit 0    0.3s
+    A1 SINGULAR: PASS (every qexp row = term * an e50 row of the same stage; the other e50 rows are duplicates of qexp rows of lower or equal stage)
+== b2_iib_L9: QEng(9, sym, sym, 0, n2zero=1); stored swarm/M31/cert/iib_L9.json
+b2_iib_L9_harm_gen         exit 0    4.2s
+    qexp QEng(9, sym, sym, 0, n2zero=1) (pivot rows taken from this call): 37 conditions, stage counts {5: 1, 6: 2, 7: 8, 8: 8, 9: 18}, pending [] (0.6s)
+    e50: 37 conditions, stage counts {5: 1, 6: 2, 7: 8, 8: 8, 9: 18}, labels [(5, 'D[0,0,1]'), (6, 'D[1,0,1]'), (6, 'D[1,1,0]'), (7, 'T[2,0,1]'), (7, 'T[2,1,0]'), (7, 'D[0,0,3]'), (7, 'D[0,1,2]'), (7, 'D[0,2,1]'), (7, 'D[0,3,0]'), (7, 'D[2,
+    wrote <scratch>/B/partB/b2_iib_L9_e50.sing sha256 28d4e8fa82fc63bc3fe881873161e8de4a94b5b62f960a2151d37fb70c88ba33 (4.2s)
+b2_iib_L9_qexp_dump        exit 0    0.7s
+    qexp QEng(9, sym, sym, 0, n2zero=1): 37 conditions, stage counts {5: 1, 6: 2, 7: 8, 8: 8, 9: 18}, pending []; variables ['h0', 'g0', 'a2v', 'a3v', 'a4v', 'a5v', 's1v', 's2v', 's3v', 's4v', 's5v', 'nr3', 'nr4', 'nr5', 'nr6', 'ni3', 'ni4'
+    wrote <scratch>/B/partB/b2_iib_L9_qexp_fresh.json sha256 e33a5917ad3c686713be82a5ed25c65d514b7726d41094f5101092ba43cf4431 (0.6s)
+    stored swarm/M31/cert/iib_L9.json sha256 e33a5917ad3c686713be82a5ed25c65d514b7726d41094f5101092ba43cf4431; fresh qexp dump sha256 e33a5917ad3c686713be82a5ed25c65d514b7726d41094f5101092ba43cf4431; byte-identical: True
+b2_iib_L9_flint            exit 0    0.2s
+    A1 FLINT: PASS (every qexp row = monomial * an e50 row of the same stage; the other e50 rows are duplicates of qexp rows of lower or equal stage)
+b2_iib_L9_sing             exit 0    0.2s
+    A1 SINGULAR: PASS (every qexp row = term * an e50 row of the same stage; the other e50 rows are duplicates of qexp rows of lower or equal stage)
+== b2_iib_h0_L9: QEng(9, 0, sym, 0, n2zero=1); stored swarm/M31/cert/iib_h0_L9.json
+b2_iib_h0_L9_harm_gen      exit 0    2.6s
+    qexp QEng(9, 0, sym, 0, n2zero=1) (pivot rows taken from this call): 34 conditions, stage counts {5: 1, 6: 1, 7: 6, 8: 8, 9: 18}, pending [] (0.1s)
+    e50: 36 conditions, stage counts {5: 1, 6: 1, 7: 8, 8: 8, 9: 18}, labels [(5, 'D[0,0,1]'), (6, 'D[1,0,1]'), (7, 'T[2,0,1]'), (7, 'T[2,1,0]'), (7, 'D[0,0,3]'), (7, 'D[0,1,2]'), (7, 'D[0,2,1]'), (7, 'D[0,3,0]'), (7, 'D[2,0,1]'), (7, 'D[2,
+    wrote <scratch>/B/partB/b2_iib_h0_L9_e50.sing sha256 abc9f9a6c3c7d2970780d208fb2971f9da0a2f6706749c3dae711e95319975b3 (2.5s)
+b2_iib_h0_L9_qexp_dump     exit 0    0.2s
+    qexp QEng(9, 0, sym, 0, n2zero=1): 34 conditions, stage counts {5: 1, 6: 1, 7: 6, 8: 8, 9: 18}, pending []; variables ['g0', 'a2v', 'a3v', 'a4v', 'a5v', 's1v', 's2v', 's3v', 's4v', 's5v', 'nr3', 'nr4', 'nr5', 'nr6', 'ni3', 'ni4', 'ni5',
+    wrote <scratch>/B/partB/b2_iib_h0_L9_qexp_fresh.json sha256 71df1c962b9ca0bc7bbf03f514a1ac28c2412ecab128f276f5103df02ce152d8 (0.1s)
+    stored swarm/M31/cert/iib_h0_L9.json sha256 71df1c962b9ca0bc7bbf03f514a1ac28c2412ecab128f276f5103df02ce152d8; fresh qexp dump sha256 71df1c962b9ca0bc7bbf03f514a1ac28c2412ecab128f276f5103df02ce152d8; byte-identical: True
+b2_iib_h0_L9_flint         exit 0    0.1s
+    A1 FLINT: PASS (every qexp row = monomial * an e50 row of the same stage; the other e50 rows are duplicates of qexp rows of lower or equal stage)
+b2_iib_h0_L9_sing          exit 0    0.1s
+    A1 SINGULAR: PASS (every qexp row = term * an e50 row of the same stage; the other e50 rows are duplicates of qexp rows of lower or equal stage)
+== b2_iib_A_L9: QEng(9, sym, *-16, 0, n2zero=1); stored swarm/M31/cert/iib_A_L9.json
+b2_iib_A_L9_harm_gen       exit 0    2.7s
+    qexp QEng(9, sym, *-16, 0, n2zero=1) (pivot rows taken from this call): 32 conditions, stage counts {5: 0, 6: 1, 7: 5, 8: 8, 9: 18}, pending [] (0.1s)
+    e50: 34 conditions, stage counts {6: 1, 7: 7, 8: 8, 9: 18}, labels [(6, 'D[1,0,1]'), (7, 'T[2,0,1]'), (7, 'T[2,1,0]'), (7, 'D[0,0,3]'), (7, 'D[0,1,2]'), (7, 'D[0,2,1]'), (7, 'D[2,0,1]'), (7, 'D[2,1,0]'), (8, 'T[3,0,1]'), (8, 'T[3,1,0]')
+    wrote <scratch>/B/partB/b2_iib_A_L9_e50.sing sha256 560235b91a1ffacadcdab98ec9b4fbb159902488202d00434f67711ca4305900 (2.6s)
+b2_iib_A_L9_qexp_dump      exit 0    0.2s
+    qexp QEng(9, sym, *-16, 0, n2zero=1): 32 conditions, stage counts {5: 0, 6: 1, 7: 5, 8: 8, 9: 18}, pending []; variables ['h0', 'a2v', 'a3v', 'a4v', 'a5v', 's1v', 's2v', 's3v', 's4v', 's5v', 'nr3', 'nr4', 'nr5', 'nr6', 'ni3', 'ni4', 'ni
+    wrote <scratch>/B/partB/b2_iib_A_L9_qexp_fresh.json sha256 bccb797ff31c82b222ae993511ff15cb71a51772fb8f7582d8dc7a85ece206d8 (0.1s)
+    stored swarm/M31/cert/iib_A_L9.json sha256 bccb797ff31c82b222ae993511ff15cb71a51772fb8f7582d8dc7a85ece206d8; fresh qexp dump sha256 bccb797ff31c82b222ae993511ff15cb71a51772fb8f7582d8dc7a85ece206d8; byte-identical: True
+b2_iib_A_L9_flint          exit 0    0.1s
+    A1 FLINT: PASS (every qexp row = monomial * an e50 row of the same stage; the other e50 rows are duplicates of qexp rows of lower or equal stage)
+b2_iib_A_L9_sing           exit 0    0.1s
+    A1 SINGULAR: PASS (every qexp row = term * an e50 row of the same stage; the other e50 rows are duplicates of qexp rows of lower or equal stage)
+== b3_iib_A_L10: QEng(10, sym, *-16, 0, n2zero=1); stored swarm/M54/runs/iib_A_L10.json
+b3_iib_A_L10_harm_gen      exit 0   10.2s
+    qexp QEng(10, sym, *-16, 0, n2zero=1) (pivot rows taken from this call): 50 conditions, stage counts {5: 0, 6: 1, 7: 5, 8: 8, 9: 18, 10: 18}, pending [] (0.4s)
+    e50: 52 conditions, stage counts {6: 1, 7: 7, 8: 8, 9: 18, 10: 18}, labels [(6, 'D[1,0,1]'), (7, 'T[2,0,1]'), (7, 'T[2,1,0]'), (7, 'D[0,0,3]'), (7, 'D[0,1,2]'), (7, 'D[0,2,1]'), (7, 'D[2,0,1]'), (7, 'D[2,1,0]'), (8, 'T[3,0,1]'), (8, 'T[
+    wrote <scratch>/B/partB/b3_iib_A_L10_e50.sing sha256 514fe0b38d79987c062688f5a4290bdd45aee41b17e81426886e3e9ea6b804ee (10.2s)
+b3_iib_A_L10_qexp_dump     exit 0    0.5s
+    qexp QEng(10, sym, *-16, 0, n2zero=1): 50 conditions, stage counts {5: 0, 6: 1, 7: 5, 8: 8, 9: 18, 10: 18}, pending []; variables ['h0', 'a2v', 'a3v', 'a4v', 'a5v', 'a6v', 's1v', 's2v', 's3v', 's4v', 's5v', 's6v', 'nr3', 'nr4', 'nr5', '
+    wrote <scratch>/B/partB/b3_iib_A_L10_qexp_fresh.json sha256 0a93ee55d5da93b637364faeb5c7ebe6cd44d2285b68af7f9f9bb937e56f2384 (0.5s)
+    stored swarm/M54/runs/iib_A_L10.json sha256 0a93ee55d5da93b637364faeb5c7ebe6cd44d2285b68af7f9f9bb937e56f2384; fresh qexp dump sha256 0a93ee55d5da93b637364faeb5c7ebe6cd44d2285b68af7f9f9bb937e56f2384; byte-identical: True
+b3_iib_A_L10_flint         exit 0    0.2s
+    A1 FLINT: PASS (every qexp row = monomial * an e50 row of the same stage; the other e50 rows are duplicates of qexp rows of lower or equal stage)
+b3_iib_A_L10_sing          exit 0    0.2s
+    A1 SINGULAR: PASS (every qexp row = term * an e50 row of the same stage; the other e50 rows are duplicates of qexp rows of lower or equal stage)
+== b4_iia_L10: QEng(10, sym, sym, 0, n2zero=0); stored swarm/M31/runs/iia_L10.json
+b4_iia_L10_harm_gen        exit 0   31.6s
+    qexp QEng(10, sym, sym, 0, n2zero=0) (pivot rows taken from this call): 55 conditions, stage counts {5: 1, 6: 2, 7: 8, 8: 8, 9: 18, 10: 18}, pending [] (5.7s)
+    e50: 55 conditions, stage counts {5: 1, 6: 2, 7: 8, 8: 8, 9: 18, 10: 18}, labels [(5, 'D[0,0,1]'), (6, 'D[1,0,1]'), (6, 'D[1,1,0]'), (7, 'T[0,0,3]'), (7, 'T[2,1,0]'), (7, 'D[0,0,3]'), (7, 'D[0,1,2]'), (7, 'D[0,2,1]'), (7, 'D[0,3,0]'), (
+    wrote <scratch>/B/partB/b4_iia_L10_e50.sing sha256 d602afdd302b86dab9f51daf8739d341bdd8b7a1dded5c392bc7628497a901f2 (31.5s)
+b4_iia_L10_qexp_dump       exit 0    7.4s
+    qexp QEng(10, sym, sym, 0, n2zero=0): 55 conditions, stage counts {5: 1, 6: 2, 7: 8, 8: 8, 9: 18, 10: 18}, pending []; variables ['h0', 'g0', 'a2v', 'a3v', 'a4v', 'a5v', 'a6v', 's1v', 's2v', 's3v', 's4v', 's5v', 's6v', 'nr2', 'nr3', 'nr
+    wrote <scratch>/B/partB/b4_iia_L10_qexp_fresh.json sha256 589e1d85a7eee1da4234d1deca1937543d27927409bc6b77512252fb5b7b1f65 (7.4s)
+    stored swarm/M31/runs/iia_L10.json sha256 589e1d85a7eee1da4234d1deca1937543d27927409bc6b77512252fb5b7b1f65; fresh qexp dump sha256 589e1d85a7eee1da4234d1deca1937543d27927409bc6b77512252fb5b7b1f65; byte-identical: True
+b4_iia_L10_flint           exit 0    1.5s
+    A1 FLINT: PASS (every qexp row = monomial * an e50 row of the same stage; the other e50 rows are duplicates of qexp rows of lower or equal stage)
+b4_iia_L10_sing            exit 0    1.0s
+    A1 SINGULAR: PASS (every qexp row = term * an e50 row of the same stage; the other e50 rows are duplicates of qexp rows of lower or equal stage)
+### exit 0 79.405954027 s
+### exit 0 21.566401180 s
+### python swarm/M62/chk_flint.py a1 <scratch>/B/partB/b5_h0.sing swarm/M31/runs/iia_L10.json h0=0
+e50 dump <scratch>/B/partB/b5_h0.sing sha256 600289cf964cc4c75f62dfe7e5475fe2188b495f16b609f191ac45c9d7c322b4
+qexp dump swarm/M31/runs/iia_L10.json sha256 589e1d85a7eee1da4234d1deca1937543d27927409bc6b77512252fb5b7b1f65
+qexp rows specialised at h0=0: 1 become zero: ['6:D[1,1,0]']
+e50 rows 54, qexp rows 54
+  ratio qexp/e50 = -1: 20 rows
+  ratio qexp/e50 = 1: 15 rows
+  ratio qexp/e50 = -1*g0^1: 10 rows
+  ratio qexp/e50 = 1*g0^1: 6 rows
+  ratio qexp/e50 = -2: 2 rows ['8:T[1,0,3]', '9:D[0,2,3]']
+  ratio qexp/e50 = 2: 1 rows ['8:D[3,1,0]']
+e50 rows: 54, paired 54, duplicates 0, without partner []; qexp rows: 54, without a same-stage partner []
+A1 FLINT: PASS (every qexp row = monomial * an e50 row of the same stage; the other e50 rows are duplicates of qexp rows of lower or equal stage)
+done 0.6s
+### exit 0 .698242484 s
+### python swarm/M62/chk_sing.py a1 <scratch>/B/partB/b5_h0.sing swarm/M31/runs/iia_L10.json <scratch>/B/partB/w_h0 h0=0
+e50 dump <scratch>/B/partB/b5_h0.sing sha256 600289cf964cc4c75f62dfe7e5475fe2188b495f16b609f191ac45c9d7c322b4
+qexp dump swarm/M31/runs/iia_L10.json sha256 589e1d85a7eee1da4234d1deca1937543d27927409bc6b77512252fb5b7b1f65
+Singular <scratch>/B/partB/w_h0/a1_check.sing: exit 0, 0.3s, 223 output lines, 0 error lines
+qexp rows specialised at h0=0: 1 become zero: ['6:D[1,1,0]']
+rows: e50 54 (stages {5: 1, 6: 1, 7: 8, 8: 8, 9: 18, 10: 18}), qexp 55; term counts read by Singular = sources: yes
+  ratio Q=m*E -1: 20 rows
+  ratio Q=m*E 1: 15 rows
+  ratio Q=m*E -g0: 10 rows
+  ratio Q=m*E g0: 6 rows
+  ratio Q=m*E -2: 2 rows ['8:T[1,0,3]', '9:D[0,2,3]']
+  ratio Q=m*E 2: 1 rows ['8:D[3,1,0]']
+e50 rows: 54, paired 54, duplicates 0, without partner []; qexp rows: 55, without a same-stage partner []
+A1 SINGULAR: PASS (every qexp row = term * an e50 row of the same stage; the other e50 rows are duplicates of qexp rows of lower or equal stage)
+done 0.7s
+### exit 0 .761272576 s
+### exit 0 29.727291404 s
+### python swarm/M62/chk_flint.py a1 <scratch>/B/partB/b5_g6.sing swarm/M31/runs/iia_L10.json g0=6
+e50 dump <scratch>/B/partB/b5_g6.sing sha256 bbea6c512d930bc7bee1dbb33bb4b13ec443869208c3f509150a26835559dada
+qexp dump swarm/M31/runs/iia_L10.json sha256 589e1d85a7eee1da4234d1deca1937543d27927409bc6b77512252fb5b7b1f65
+qexp rows specialised at g0=6: 0 become zero: []
+e50 rows 55, qexp rows 55
+  ratio qexp/e50 = 32: 13 rows
+  ratio qexp/e50 = 16: 9 rows
+  ratio qexp/e50 = 64: 9 rows
+  ratio qexp/e50 = 8: 7 rows
+  ratio qexp/e50 = 128: 6 rows
+  ratio qexp/e50 = 4: 3 rows ['6:D[1,0,1]', '7:D[0,2,1]', '7:D[0,3,0]']
+  ratio qexp/e50 = 2: 2 rows ['5:D[0,0,1]', '7:T[2,1,0]']
+  ratio qexp/e50 = 24: 2 rows ['7:T[0,0,3]', '7:D[0,0,3]']
+  ratio qexp/e50 = 384: 2 rows ['10:T[3,3,0]', '10:D[1,4,1]']
+  ratio qexp/e50 = 2*h0^1: 1 rows ['6:D[1,1,0]']
+  ratio qexp/e50 = 48: 1 rows ['9:T[2,3,0]']
+  proportional with a NON-monomial ratio: [(8, 0, '(32)/(64*h0 - 48)'), (8, 2, '(32*h0)/(64*h0 - 48)')]
+e50 rows: 55, paired 55, duplicates 0, without partner []; qexp rows: 55, without a same-stage partner []
+A1 FLINT: PASS (every qexp row = monomial * an e50 row of the same stage; the other e50 rows are duplicates of qexp rows of lower or equal stage)
+done 1.1s
+### exit 0 1.205864208 s
+### python swarm/M62/chk_sing.py a1 <scratch>/B/partB/b5_g6.sing swarm/M31/runs/iia_L10.json <scratch>/B/partB/w_g6 g0=6
+e50 dump <scratch>/B/partB/b5_g6.sing sha256 bbea6c512d930bc7bee1dbb33bb4b13ec443869208c3f509150a26835559dada
+qexp dump swarm/M31/runs/iia_L10.json sha256 589e1d85a7eee1da4234d1deca1937543d27927409bc6b77512252fb5b7b1f65
+Singular <scratch>/B/partB/w_g6/a1_check.sing: exit 0, 0.5s, 225 output lines, 0 error lines
+qexp rows specialised at g0=6: 0 become zero: []
+rows: e50 55 (stages {5: 1, 6: 2, 7: 8, 8: 8, 9: 18, 10: 18}), qexp 55; term counts read by Singular = sources: yes
+  ratio Q=m*E 32: 13 rows
+  ratio Q=m*E 16: 9 rows
+  ratio Q=m*E 64: 9 rows
+  ratio Q=m*E 8: 7 rows
+  ratio Q=m*E 128: 6 rows
+  ratio Q=m*E 4: 3 rows ['6:D[1,0,1]', '7:D[0,2,1]', '7:D[0,3,0]']
+  ratio Q=m*E 2: 2 rows ['5:D[0,0,1]', '7:T[2,1,0]']
+  ratio Q=m*E 24: 2 rows ['7:T[0,0,3]', '7:D[0,0,3]']
+  ratio Q=m*E 384: 2 rows ['10:T[3,3,0]', '10:D[1,4,1]']
+  ratio Q=m*E 2*h0: 1 rows ['6:D[1,1,0]']
+  ratio Q=m*E 48: 1 rows ['9:T[2,3,0]']
+e50 rows: 55, paired 55, duplicates 0, without partner []; qexp rows: 55, without a same-stage partner []
+A1 SINGULAR: PASS (every qexp row = term * an e50 row of the same stage; the other e50 rows are duplicates of qexp rows of lower or equal stage)
+done 1.0s
+### exit 0 .999312240 s
+ALLDONE
+
+### python swarm/M62/review/pass9_only.py <scratch>/own_sym.sing ...   (57 s)
+stage 9 rows after pass 9: 7, with s5v: 0; variables ['g0', 'h0', 'ni2', 'nr2', 'nr3', 's0', 's1v', 's2v']
+stage 10 rows after pass 9: 16, with s5v: 10
+### python swarm/M62/review/pass9_only.py <scratch>/harm_sym.sing ...  (51 s)
+stage 9 rows after pass 9: 5, with s5v: 0; variables ['g0', 'h0', 'ni2', 'nr2', 'nr3', 's0', 's1v', 's2v']
+stage 10 rows after pass 9: 17, with s5v: 10
+REMAINING 22 all_pivots_monomial 1 s6v_or_elim_left 1 t 51
+(s6v_or_elim_left 1 is expected in a pass-9-only run: s6v and the pass-10 variables stay in stage-10 rows)
