@@ -1,4 +1,4 @@
-Last updated 2026-11-21 10:14 by X38 (Codex)
+Last updated 2026-11-21 10:16 by X38 (Codex)
 
 # X38 working notes — closure costed, campaign registered
 
@@ -8,7 +8,9 @@ Status: the requested continuation is finished at its authorized stopping gate.
 **X38/plane_closure registered11-21 10:12**, pending orchestrator submission.
 Closure is costed, all controls pass, result.md is rewritten. No computation is
 running. The full X38 curves do not yet exist; no plane decision or D1 claim.
-The final record audit is the remaining handoff operation.
+Final record audit passes:165 source/evidence files tracked, none missing or
+oversize (runs/record_check.txt). Final sync includes the audit log. Stop here;
+the successor/orchestrator continuation starts with the registered request.
 
 Latest results (all CLAIM/unrefereed; details in cluster/README.md): complete
 M57 analogue passes at BOTH certificate primes, including split-resultant/merge

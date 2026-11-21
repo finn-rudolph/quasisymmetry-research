@@ -1,4 +1,4 @@
-Last updated 2026-11-21 10:13 by X38 (Codex)
+Last updated 2026-11-21 10:16 by X38 (Codex)
 
 # X38 result: closure costed; two-prime plane campaign registered
 
@@ -202,8 +202,9 @@ Principal prior replay: `bash swarm/X38/reproduce.sh`. Smaller full closure repl
 `cluster/plane_campaign.sh`; cost/control scripts are committed alongside them.
 All local Python was run through `swarm/sw run X38`.
 Large regenerable systems and series remain ignored under `work/`; committed evidence
-is the small text logs and denominator files in `runs/`. The read-only index audit
-is recorded in `runs/record_check.txt` and is refreshed before final handoff.
+is the small text logs and denominator files in `runs/`. Final read-only index audit:
+**165 source/evidence files tracked**, none missing or oversized
+(`runs/record_check.txt`). Shell driver syntax checks pass.
 No package or network use.
 
 ## What this says about the structure

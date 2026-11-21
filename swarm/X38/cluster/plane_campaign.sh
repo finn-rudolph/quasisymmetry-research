@@ -1,4 +1,4 @@
-# Last updated 2026-11-21 10:03 by X38 (Codex)
+# Last updated 2026-11-21 10:16 by X38 (Codex)
 # From repository root. The orchestrator alone sets X38_SCHEDULER=1 under Slurm.
 set -euo pipefail
 x38_phase=$1
@@ -8,6 +8,7 @@ x38_base="swarm/X38/work/plane_campaign/$x38_prime"
 mkdir -p "$x38_base"
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
 export PYTHONDONTWRITEBYTECODE=1 MALLOC_ARENA_MAX=2
+export PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}"
 runpy() {
     if [ "${X38_SCHEDULER:-0}" = 1 ]; then
         # Scheduler affinity and job resource limits replace the workstation lane wrapper.
