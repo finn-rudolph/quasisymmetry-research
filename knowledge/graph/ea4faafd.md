@@ -6,9 +6,11 @@ group = "(AX0)(i)"
 tags = ["AX", "AX0", "vacuum"]
 status = "open"
 part_of = "67940337|(AX0)"
-updated = "2026-11-20 14:16 by the graph migration agent (Claude Opus 5.5)"
+updated = "2026-11-20 20:40 by the orchestrator (Claude Opus 5.5), from M48 REVIEW Addendum 2026-11-20"
 statement = "(AX0)(i) at stage 10 (simple zero; parameters (h, s, g_1)): no jet with s != 0."
-missing = "chart Q != 0 at 65521, then 65519 (M48/C10SYM); over Q."
+missing = """chart Q != 0 (AN) for all (h, s, g_1) with h s g_1 != 0: no answer at 65521 (M48/C10SYM: 84000 s \
+  cap, F4 degree 21, 46 GB; the brief's one symbolic job, not resubmitted; 65519 not run); needs a new \
+  formulation. Over Q."""
 
 [[evidence]]
 level = "exact"
@@ -28,3 +30,5 @@ stage = "10"
 engines = "M48's core"
 depends_on = ["57feea1d|M48's core", "cf2727dc|msolve"]
 +++
+C10SYM chart AN at 65521 gave no answer (M48 REVIEW, Addendum 2026-11-20, A1); attempts: `knowledge/attempts.md`,
+(AX0)(i).

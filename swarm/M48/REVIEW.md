@@ -1,4 +1,4 @@
-Last updated 2026-11-19 07:24 by the referee of M48 (Claude Opus 5.5)
+Last updated 2026-11-20 20:40 by the cluster-result checker (Claude Opus 5.5)
 
 # M48 review (round 8): (AX0)(i) at stage 10 for all (h, s, g_1), mod p
 
@@ -184,3 +184,109 @@ h = 0 and chart Q = 0 for all parameters (M48), chart Q != 0 on the cluster".
   should therefore be cheap, and it is the first step of a generic-validity argument (the M46/M49 route). That
   argument would still leave an inexplicit exceptional set.
 - **M34 `theorem.md`.** Restate (AX0) and Theorem A0 at stage 10 (orchestrator).
+
+## Addendum 2026-11-20: cluster-result check
+
+By the cluster-result checker (Claude Opus 5.5), 20 Nov 20:30-20:40, fresh context. Read: the job logs
+`rounds/R9/cluster_out/M48_C10SYM/C10_65521_AN_29629338.txt` (job 29629338) and
+`rounds/R8/cluster_out/M48_C10SYM/C10_65519_B.txt` (job 29635418), `C10_65521_B.txt`, the M48 rows of
+`rounds/R8/JOBS.md` and `rounds/R9/JOBS.md`, `MISSION.md`, `result.md`, `cluster/README.md`, `cluster/gen10.sh`,
+`qslib/cluster/gen_solve.sh`, the run and answer code of `qslib/msolve.py`, facts ea4faafd, 43c16443, d5c9a75c,
+57feea1d. No cluster access. No msolve rerun: chart B at 65519 took 45 min and 15 GB on 32 cores, and chart AN is far
+beyond a local run.
+
+### Reading
+
+1. **Chart AN (Q != 0) at 65521, all (h, s, g_1) with h s g_1 != 0, job 29629338: NO ANSWER (timeout).**
+   - msolve was killed by gen_solve's own timer: rc=-9, timed_out=1, 84003 s against the 84000 s cap. The last start
+     ran 23 h 21 of the 24 h Slurm limit, so neither the Slurm limit nor a preemption ended it. The two earlier
+     preemptions restarted the job from scratch, and the log is the last start's (`qslib/msolve.py` opens it "wb").
+   - Not a crash and not memory: the msolve log ends in regular F4 rounds with no error message; peak 46.3 GB of the
+     380 GB requested, no address-space limit; the answer file is empty. Slurm's FAILED 1:0 is gen_solve's exit 1
+     ("at least one target has NO ANSWER", its header).
+   - Where F4 stood: degree 20 complete; 19 complete rounds at degree 21 (300 pairs each, the -m cap; 8692-9983 pairs
+     in the list; the last matrix 366786 x 756447), the 20th cut by the kill. The core's equations have degrees 13-37.
+     The log gives no estimate of the remaining work.
+   - Input: 7 variables, characteristic 65521, 18 polynomials, lint OK, sha256 14e4d06d... (1766212 bytes), the
+     generator's output in this job (its sha256sum line); the same file the chart-B job generated on 19 Nov 05:10 and
+     the one I regenerated (Checks). Guard h s g_1 Q (the CHART line; checked on the regenerated file below): chart AN
+     as `cluster/README.md` defines it. Flags as requested (-G g2 -l 44 -m 300 -t 84000, 32 threads, prime 65521).
+   - The JOBS row of 20 Nov 20:30 reads all of this correctly.
+2. **Chart B (Q = 0) at 65519, all (h, s, g_1) with h s g_1 != 0, job 29635418: `[1]`.**
+   - rc=0, 2720 s, 14.9 GB; answer UNIT (1 elements, mode g2), head `[1]:`. qslib calls UNIT only a complete g2 output
+     with a header whose basis is exactly `[1]` (`parse_answer`).
+   - Input: 7 variables, characteristic 65519, 19 polynomials, lint OK, guard h s g_1 (zg0 h s g_1 - 1), sha256
+     5250f2ec... (1765820 bytes) = my regeneration. 65519 is prime and > 2^15, so -l 44 is sound for a unit.
+
+### Checks done
+
+- **Regeneration.** Scratch copy of `swarm/` and `qslib/` from HEAD 1f42641 (`git archive`; `gen10.sh`, `core.py`,
+  `chart.py`, `j48.py` and `qslib/msolve.py` are unchanged since 19 Nov 05:02, before both jobs). Command, per prime,
+  under `ulimit -v 3000000`: `PYTHON=.venv/bin/python taskset -c 16-19 bash swarm/M48/cluster/gen10.sh <p> <dir>`;
+  both primes in parallel, 49 s each, 185 and 189 MB. All four sha256 equal the logged ones in full:
+  - 65521 AN 14e4d06d7f85fa410fa65e5d6266b707aad54b6a220c6168227ef067d8bd52b3 (1766212 bytes): job 29629338;
+  - 65521 B 6b25c452f2f562f0cbe8db8f5a29230c142a808bb8d5c92a530def26f899df17 (1765960): job 29629335, verdict 1;
+  - 65519 B 5250f2ec092454ac460c4b6c3e2b4f64100630d187fb34d129dda294f6f450c3 (1765820): job 29635418;
+  - 65519 AN 00e04aa1f2e1ca4a3bcf9abfd6e8f1542de0168e155c480998af0c10d0447da3 (1766072): the generator line of job
+    29635418 (never solved).
+  The RAW, CORE and CHART lines of my runs match the logs (including the term counts 13586 and 6199 at 65519 against
+  13587 and 6200 at 65521).
+- **Lint.** `python -m qslib.msolve lint` on the regenerated 65521 AN and 65519 B: clean.
+- **Chart structure at both primes** (my own parser, no M48 or qslib code; scratch `c10chk/scripts/chk.py`, not in
+  git; 0.4 s per prime):
+  - AN = the 17 core polynomials + zg0 h s g_1 Q - 1;
+  - B = the same 17 with E0 replaced by r0 = E0(k3v1 = 0), + Q + zg0 h s g_1 - 1;
+  - E0 = (9/16) h^3 g_1 Q k3v1 + r0 (170 terms);
+  - Q = h^2 s^2 + h s^3 + (2/3) h^2 k3v3 + h s k3v3 + (2/3) s^2 k3v3 + k3v3^2 + (1/48) s g_1 - (1/24) k3v3 at both
+    primes (rational reconstruction).
+  So at 65519, as at 65521 (verdict 2), the two charts cover h s g_1 != 0.
+- **Cross-prime sanity check.** The 65521 and 65519 inputs hold the same polynomials in the same order with the same
+  supports (66094 terms in AN), except two coefficients that vanish mod 65519 (the term counts above). 73 % of the
+  coefficient pairs reconstruct to rationals mod 65521 x 65519. This is consistent with one rational system reduced at
+  two primes; it is not a proof.
+
+### Grades
+
+- **A1. Chart AN at 65521: NO ANSWER, read correctly** (a timeout at the cap, on the generator's input). It decides
+  nothing. It is not evidence for or against (AX0)(i), and says nothing about exceptional parameters in Q != 0.
+- **A2. Chart B at 65519: CLAIM (one prime), input checked.** With verdict 9: (AX0)(i) at stage 10 in the chart
+  Q = 0, for all (h, s, g_1) with h s g_1 != 0, is a **CLAIM mod two primes (65521, 65519)**. One engine (model J,
+  M48's core) and one solver (msolve).
+- **A3. (AX0)(i) for all parameters (verdict 10): open.**
+  - Chart Q != 0 is decided only on the lines s = 1, s = 2, h = 1, on the guard locus h = 0 (verdicts 4-6) and on the
+    census (verdict 8).
+  - The brief's one symbolic job is spent (`MISSION.md` item 2: not resubmitted on timeout). So chart AN at 65519 was
+    rightly not submitted.
+  - Theorem A0 (881d8f5d) still lacks this input. The next routes are those under Open ends above (an eliminant in h
+    from h-lines, the core over F_p(h), an h-line census). A new cluster job on (AX0)(i) needs a new brief.
+
+### Graph changes
+
+1. **43c16443 "(AX0)(i), chart Q = 0, all (h, s, g_1)".** Second evidence entry (primes 65519):
+   - grade "unrefereed" -> "CLAIM";
+   - verdict -> "CLAIM (M48 REVIEW, Addendum 2026-11-20, A2)";
+   - add verdict_refs = ["swarm/M48/REVIEW.md#Addendum 2026-11-20"];
+   - files -> ["rounds/R8/cluster_out/M48_C10SYM/C10_65519_B.txt"];
+   - add note = "job 29635418: [1] in 2720 s, 14.9 GB; input sha256 5250f2ec regenerated byte-identical; -l 44 at
+     65519 > 2^15".
+   Keep requests = ["M48/C10SYM"]. In the first entry (65521), add files =
+   ["rounds/R8/cluster_out/M48_C10SYM/C10_65521_B.txt"]. Status stays open: two primes are a CLAIM.
+2. **ea4faafd "(AX0)(i)".** No new evidence entry: a no answer is not evidence. Status stays open.
+   - missing -> "chart Q != 0 (AN) for all (h, s, g_1) with h s g_1 != 0: no answer at 65521 (M48/C10SYM, job
+     29629338: 84000 s cap, F4 degree 21, 46 GB; the brief's one symbolic job, not resubmitted; 65519 not run); needs a
+     new formulation. Over Q."
+   - Body, add: "C10SYM chart AN at 65521 gave no answer (M48 REVIEW, Addendum 2026-11-20, A1); attempts:
+     `knowledge/attempts.md`, (AX0)(i)."
+3. **57feea1d "M48's core".** Body, append: "On 20 Nov the cluster-result checker regenerated all four C10SYM inputs
+   (65521 and 65519, charts B and AN) byte-identical from HEAD 1f42641 (M48 REVIEW, Addendum 2026-11-20)." No
+   evidence change.
+4. Nothing else: d5c9a75c, 6aa2ca0d, 67940337, 881d8f5d and 1c24dc9b are unchanged. No new fact: a part fact for chart
+   Q != 0 would have no evidence beyond d5c9a75c and the census.
+
+### Attempts ledger (`knowledge/attempts.md`, section (AX0)(i))
+
+In the M48 bullet, replace "at both primes (46 min, 15 GB; the 65519 run unrefereed); chart Q != 0 (AN) pending
+(request M48/C10SYM). All CLAIM (M48 REVIEW verdicts 4-9)" with: "at both primes (46 min, 15 GB each; both checked);
+chart Q != 0 (AN; 17 equations + guard, 7 variables): NO ANSWER at 65521 at msolve's 84000 s cap (32 threads, -m 300,
+-l 44; F4 at degree 21 with about 9000 pairs pending, matrix 366786 x 756447, 46 GB; job 29629338). It was the brief's
+one symbolic job: not resubmitted, 65519 not run. All CLAIM (M48 REVIEW verdicts 4-9, Addendum 2026-11-20)".

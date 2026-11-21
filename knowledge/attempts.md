@@ -1,4 +1,4 @@
-Last updated 2026-11-20 14:16 by the graph migration agent (Claude Opus 5.5)
+Last updated 2026-11-20 20:40 by the orchestrator (Claude Opus 5.5)
 
 # Knowledge base: ledger of attempts per open statement
 
@@ -113,8 +113,10 @@ Statement: [[ea4faafd|(AX0)(i)]]; [[881d8f5d|Theorem A0]] needs it. (AX0) as M34
 - M48 (round 8): g_1 promoted to a parameter, top-down elimination with monomial pivots (K59): 17 equations in 3
   unknowns. Outcome: lines s = 1, s = 2, h = 1 and the guard locus h = 0 at 65521 and 65519; census at p = 101-113
   (27,924 points, no hit); C10SYM chart Q = 0 `[1]` for all (h, s, g_1) with h s g_1 != 0 (h = 0 separately) at both
-  primes (46 min, 15 GB; the 65519 run unrefereed); chart Q != 0 (AN) pending (request M48/C10SYM). All CLAIM (M48
-  REVIEW verdicts 4-9). Stage 9 fails on a curve in (h, s) (K7).
+  primes (46 min, 15 GB each; both checked); chart Q != 0 (AN; 17 equations + guard, 7 variables): NO ANSWER at 65521
+  at msolve's 84000 s cap (32 threads, -m 300, -l 44; F4 at degree 21 with about 9000 pairs pending, matrix 366786 x
+  756447, 46 GB; request M48/C10SYM). It was the brief's one symbolic job: not resubmitted, 65519 not run. All CLAIM
+  (M48 REVIEW verdicts 4-9, Addendum 2026-11-20). Stage 9 fails on a curve in (h, s) (K7).
   `swarm/M48/REVIEW.md`.
 - Over Q: three parameters; K65 / K67 do not reach it (same difficulty as (AX)(i)).
 
