@@ -1,4 +1,4 @@
-Last updated 2026-11-20 23:08 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-21 08:40 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -18,18 +18,17 @@ full `render`); lessons: `knowledge/INDEX.md`; round 8's record: `rounds/R8/RESU
    M41-cen3| M41-CEN3| M47-G4pts| M49-OCERT| M31-LDvD| M55-| M47-G4solve| M37-' bash swarm/ORCH/watch_cluster_local.sh`
    (background; restart after every notification).
 
-## State (20 Nov 23:08)
+## State (21 Nov 08:40)
 
-- No lane running, no cluster job running, no request pending. Governance and round-8 cluster work are finished.
-- Next, with the user: plan round 9's lanes from `rounds/R9/LANES.md` (B: candidate lanes; A: small remaining items)
-  and `rounds/R9/IDEAS.md` (I1-I6, I11-I13; ledger U1-U5). The orchestrator's proposal so far (not yet decided):
-  Fable or Astra for the structural lanes (B1, (AX)(i) at all parameters; the explanation lanes of
-  `rounds/R10/IDEAS.md`) after the Fable usage reset (22 Nov 04:00 New York time); Opus meanwhile for concrete
-  follow-through: the exact identity of CORE10 with M50's core (B5), the cheap first tests of I1 / I2, a reformulation
-  of chart AN (I11, I12). Briefs: question agreed with the user, then one fresh agent writes PRIOR_ART.md and
-  MISSION.md together (`rules/ORCH.md`, "A lane's life"). Next free IDs M61, X38.
-- Small optional cluster jobs: CEN3's eliminant completeness at 229 and 251 (`swarm/M52/REVIEW.md`, Open ends 2);
-  CEN3 at 65519 (one common second prime). M47 G4/G4G still have job-log readings only (R9 LANES A3).
+- Round 9's lanes agreed with the user (21 Nov): M61 ((ii-a) chart AN on the plane by reformulation, I11 / I12 / I13;
+  Opus max, cores 0-3), M62 (exact identity CORE10 = M50's core, R9 LANES B5; Opus max, cores 4-7), M63 ((AX)(i) at
+  all parameters, formulation lane B1; Fable max, cores 8-11; Fable has usage now), X38 (explanation lane on U1 / I7;
+  Astra ultra, cores 12-15; little Astra usage: handover after about 1.5 h, successor model chosen then). Core files
+  written. Brief agents (Opus xhigh, one per lane) running since 08:35; next: read each PRIOR_ART.md + MISSION.md
+  critically, show the user, launch on the user's go (LANES rows, commit; Claude lanes: Agent tool; X38:
+  `CODEX_MODEL=gpt-6-astra CODEX_EFFORT=ultra swarm/ORCH/codex_lane.sh X38 12-15`).
+- Not yet decided by the user: the G4 / G4G cluster-result check (R9 LANES A3; logs in `rounds/R8/cluster_out/`) and
+  the small CEN3 jobs (A1, A4). No cluster job running; the login was refused at 08:12 (ask for `! ssh engaging true`).
 - Cancelling or otherwise destroying cluster jobs: only on the user's explicit go. `mit_normal` showed week-long
   start estimates on 20 Nov; `mit_preemptable` starts fast but restarts long jobs from scratch.
 

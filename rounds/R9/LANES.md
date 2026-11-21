@@ -1,10 +1,11 @@
-Last updated 2026-11-20 23:09 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-21 08:42 by the orchestrator (Claude Opus 5.5)
 
 # Round 9: lanes
 
-Status: opened 20 Nov. No lane running; no cluster job running. Process: `rules/` (decisions summarised in `IDEAS.md`
-Sec. 2). Next: the user chooses this round's lanes from B below and `rounds/R9/IDEAS.md` (ideas I1-I6, I11-I13 and
-the ledger U1-U5); explanation lanes for Fable or Astra are noted in `rounds/R10/IDEAS.md`.
+Status: opened 20 Nov. Lanes agreed with the user on 21 Nov: M61 (B2, chart AN of (ii-a)), M62 (B5, CORE10 = M50's
+core), M63 (B1, (AX)(i) at all parameters, Fable), X38 (explanation lane on U1, Astra); briefs being written. No
+cluster job running. Process: `rules/` (decisions summarised in `IDEAS.md` Sec. 2). Explanation lanes for later:
+`rounds/R10/IDEAS.md`.
 
 ## Open items from round 8 (the user decides which become lanes)
 
@@ -68,7 +69,7 @@ Parked: quantitative rigidity from certificates (`IDEAS.md` 1); (AX0_M), M = 3-5
 
 ## Lanes
 
-Next free IDs: M61 (Claude), X38 (Codex).
+Next free IDs: M64 (Claude), X39 (Codex).
 
 | ID | Question | Model, cores | Started | State |
 |---|---|---|---|---|
