@@ -1,0 +1,2 @@
+START 2026-11-21 09:13 support
+SUPPORT rev dp P 2147483647 t0 288545019 cols 6585 per_cofactor [1212, 530, 1536, 716, 380, 519, 172, 0, 716, 380, 391, 0, 0, 0, 0, 0, 0, 33, 0, 0] seconds 2.804 peak_gb 0.065 sha256 14bc51f77d16c6b976c354986644d54f5055004a2dfda7b4fff4e89aa045bd4e

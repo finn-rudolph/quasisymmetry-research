@@ -1,0 +1,1 @@
+vars ['s1v', 's2v', 'nr2', 'nr3', 'ni2', 'tt'] polys 20 terms 25697 max t-degree 22 max x-degree 11 dff4566f44eae1af

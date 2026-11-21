@@ -212,6 +212,44 @@ def prune(a):
     print('PRUNED_SUPPORT',n,'to',len(active),'per_cofactor',list(map(len,supp)),flush=True)
 
 
+def peel(a):
+    """Delete columns forced to zero by homogeneous singleton coefficient rows.
+
+    Exact over the parameter function field: each singleton has a nonzero polynomial
+    coefficient. Full-row reconstruction is still required for the eventual certificate.
+    """
+    from collections import deque
+    S,polys,st,pu,ent,one,n=cl.load_struct(a.system,a.structure)
+    supp=[[] for _ in polys]
+    for i,m in pu:supp[i].append(m)
+    L=cl.Linear(polys,supp)
+    rows=[set() for _ in L.rows]
+    cols=[set() for _ in L.cols]
+    for r,c,tp in L.entries:
+        if tp:
+            rows[r].add(c);cols[c].add(r)
+    queue=deque(r for r,s in enumerate(rows) if r!=L.one and len(s)==1)
+    zero=set();proof=[]
+    while queue:
+        r=queue.popleft()
+        if len(rows[r])!=1:continue
+        c=next(iter(rows[r]))
+        if c in zero:continue
+        zero.add(c);proof.append([r,c])
+        for rr in cols[c]:
+            rows[rr].discard(c)
+            if rr!=L.one and len(rows[rr])==1:queue.append(rr)
+    assert rows[L.one], 'support cannot produce 1 over the function field'
+    ss=[[] for _ in polys]
+    for c,(i,m) in enumerate(L.cols):
+        if c not in zero:ss[i].append(m)
+    json.dump(dict(system_sha256=cl.sha256_file(a.system),support=ss,
+                  peeling=dict(source=cl.sha256_file(a.structure),zeros=len(zero),steps=proof)),
+              open(a.support,'w'))
+    print('PEELED',n,'to',n-len(zero),'zero_columns',len(zero),
+          'per_cofactor',list(map(len,ss)),flush=True)
+
+
 def main():
     ap=argparse.ArgumentParser()
     sp=ap.add_subparsers(dest='mode',required=True)
@@ -230,12 +268,14 @@ def main():
     p=sp.add_parser('prune');p.add_argument('system');p.add_argument('structure');p.add_argument('support')
     p.add_argument('--other');p.add_argument('--points',type=int,default=2)
     p.add_argument('--seed',type=int,default=1);p.add_argument('--prime',type=int,default=2147483647)
+    p=sp.add_parser('peel');p.add_argument('system');p.add_argument('structure');p.add_argument('support')
     a=ap.parse_args()
     print('START',stamp(),a.mode,flush=True)
     if a.mode=='support':support(a)
     elif a.mode=='convert':convert(a)
     elif a.mode=='degree':degree(a)
     elif a.mode=='prune':prune(a)
+    elif a.mode=='peel':peel(a)
     else:
         S,_=cl.load_system(a.system)
         assert S.get('source',{}).get('modulus',a.prime)==a.prime

@@ -5,11 +5,13 @@ Last updated 2026-11-21 09:13 by X38 (Codex)
 ## RESUME HERE
 
 Status: exact raw stage-11 export complete in 91 s; symbolic modular core in 81 s.
-Current run (tool session 80885): convert core11.pkl to work/l11.json, then sequential
-`SW_TIMEOUT=210 swarm/sw run X38 swarm/X38/probe.py support work/l11.json
-work/l11_ORDER.supp --polyorder ORDER --seconds 180` for nat,rev,xasc,xdesc (paths
-all prefixed swarm/X38/). Logs runs/l11_ORDER_support.txt. Each lift expected seconds,
-180 s hard internal cap, 2.7 GB RSS. No other computation running.
+Current run: struct on stage11 weighted support, exact singleton-row zero-column
+peeling, then struct again. Commands are `probe.py struct ...l11_wp.supp ...l11_wp.st`,
+`probe.py peel ...l11_wp.st ...l11_wp_peel.supp`, then struct on the peeled support.
+Logs runs/l11_wp_{struct,peel,peel_struct}.txt; expected <1 min, <3 GB.
+Support experiments: stage11 dp gives 3042 columns; wp(2,1,3,2,4,1) gives 1462.
+CORE10 dp gives 6585; wp(2,4,1,3,2,1) gives 2888. Reverse generators changes which
+duplicate rows appear but not total support size. Stage11 degree sorting equals nat.
 Current step: measure stage-11 and reordered lift supports. Baseline from PRIOR_ART.md:
 fixed support has 6585 columns, square rank 4577; in-plane line denominator degrees
 3805 / 3751 for two orders, gcd degree 21. Existing evidence is under prior/.
@@ -70,6 +72,9 @@ algorithm variants. They do not run computations or alter files.
 |---|---:|---:|---|
 | Prior CORE10 degasc | 4577 | 3805 | prior/padedeg_gl_degasc_N8000.txt (one prime) |
 | Prior CORE10 degasc_rev | 4577 | 3751 | prior/padedeg_gl_degasc_rev_N9000.txt (one prime) |
+| Stage11 normal/reverse/x-degree lift | pending | pending | runs/l11_*_support.txt: 3042 cofactor columns, vs 6585 baseline |
+| CORE10 weighted lift | pending | pending | runs/l10_wp_support.txt: 2888 cofactor columns |
+| Stage11 weighted lift | pending | pending | runs/l11_wp_support.txt: 1462 cofactor columns |
 
 ## Dead ends and open items
 
