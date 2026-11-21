@@ -1,0 +1,12 @@
+point (h0,g0,s0) = [40823, 16741, 48614] p = 65519
+deg_w: [6, 8, 5, 7, 9, 8, 10, 7, 7, 9, 9, 8, 8, 6, 5, 10, 9, 11, 9]
+VDIM 536
+UNI deg 536 gcd(u,u') deg 0
+SHAPE 536 20
+singular 214.4 s; columns 20 of length 536
+vdim(I9 + f_i): 5:0 6:0 7:536 8:0 9:0 10:536 11:536 12:0 13:536 14:536 15:0 16:536 17:0 18:536
+NF zero (in I_9 at this point): [7, 10, 11, 13, 14, 16, 18]
+rank of all 14 NFs: 5 ; non-zero ones [5, 6, 8, 9, 12, 15, 17]
+relations among non-zero NFs (constants mod p, normalised): [{5: 1, 12: -1}, {6: 1, 15: -1}]
+d=0: dim B_d = 1 (monomials 1); dim S = 5; dim(S cap B_d) = 0
+d=1: dim B_d = 6 (monomials 6); dim S = 5; dim(S cap B_d) = 0

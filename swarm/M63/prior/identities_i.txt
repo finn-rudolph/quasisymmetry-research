@@ -1,0 +1,9 @@
+core[14] = (2h0 - g0) core[2]: True
+core[0] - core[13] = -4 s0 Lq core[2]: True
+core[18] = core[4] + 16 h0^2 g0 s0 core[3]: True
+core[10] = -Lq core[1]: True
+core[12] - core[5] = 4 h0 g0 (-core[1] + R), R = 4 [('s0', 1), ('h0', 1), ('3*h0^2 - h0*g0 - 4*h0*s0 - 2*nr2 + 3', 1), ('<1829 terms>', 1)]
+   R has core[0] as factor: True
+   R has core[13] as factor: False
+core[15] - core[6] = -16 h0^2 s0 (core[4] + R), R = -3 [('g0', 1), ('3*h0^2 - h0*g0 - 4*h0*s0 - 2*nr2 + 3', 1), ('<6698 terms>', 1)]
+   R has core[1] as factor: True

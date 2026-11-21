@@ -1,0 +1,9 @@
+VDIM 338
+UNI deg 338 gcd(u,u') deg 0
+SHAPE 338 14
+singular 93.4 s
+vdim(I9 + f): c6:0 c13:0 c14:0 c15:0 c16:0 c18:0 c19:338 c20:338 c21:338 c22:338 c23:0 c24:0 c25:338 c26:338
+stage-10 rows: ['c6', 'c13', 'c14', 'c15', 'c16', 'c18', 'c19', 'c20', 'c21', 'c22', 'c23', 'c24', 'c25', 'c26']
+NF zero (in I_9 at this point): ['c19', 'c20', 'c21', 'c22', 'c25', 'c26']
+rank of the non-zero NFs: 5 of 8 ['c6', 'c13', 'c14', 'c15', 'c16', 'c18', 'c23', 'c24']
+relations among the non-zero NFs (constants mod p): [{'c6': 1, 'c18': 10743}, {'c13': 1, 'c23': -1}, {'c14': 1, 'c24': 32017}]

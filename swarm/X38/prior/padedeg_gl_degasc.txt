@@ -1,0 +1,2 @@
+P 2147483647 N 3000 n 4577 seed 5: deg num 1505, deg den 1494, certain False
+P 2147483647 N 3000 n 4577 seed 6: deg num 1505, deg den 1494, certain False

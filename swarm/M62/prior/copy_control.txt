@@ -1,0 +1,10 @@
+Copy control for harm_sym.py's LineForced (copy of swarm/M50/e50line.py Line.run): with e50line's own pivot rows
+(harm_sym.py --own --dump own_sym.sing) the dumped rows equal M50's symbolic export byte for byte (header line skipped):
+  own_sym.sing, lines 2-:                      5cab94b72582d81dad28ec13f3e8fadd4011e5bb1efa8e50334b3a3721efe38c
+  swarm/M50/runs/line_sym.sing.out, lines 2-:  5cab94b72582d81dad28ec13f3e8fadd4011e5bb1efa8e50334b3a3721efe38c
+  (swarm/M50/runs/line_sym.sing.out sha256 f8f142604b67d5e65124f122255d675a1cc1fcd5995be8bb717836e456c8e242, as in swarm/M50/REVIEW.md v3: f8f14260...)
+and with own pivots 9 of 55 e50 rows are proportional over Q(h0,g0,s0) to a qexp row (M50 result row 4: 9 of 55).
+
+Large files of the tests (scratch, not in git; regenerate with the commands in swarm/M62/PRIOR_ART.md):
+da0bfc682cd704110ecb0b3dab59f6c2751e170ee1215df9f0e322aadf19268c  harm_sym.sing
+c7592709c84457041f2be419e113c46eda87fe65d300c7cef4d79b7cbfae551e  harm_elim.out.core

@@ -1,0 +1,12 @@
+point [Fraction(1, 1), Fraction(-2, 1), Fraction(3, 2)]; qexp: 53 conditions, stage counts [1, 1, 7, 8, 18, 18], pending [] (0.4s)
+qexp c-jet pivot rows: {5: ['T[0,1,0]', 'T[0,0,1]'], 6: ['T[1,1,0]', 'T[1,0,1]'], 7: ['T[0,3,0]', 'T[0,2,1]', 'T[0,1,2]', 'T[2,0,1]'], 8: ['T[1,3,0]', 'T[1,2,1]', 'T[1,1,2]', 'T[3,0,1]'], 9: ['T[0,3,2]', 'T[0,4,1]', 'T[0,5,0]', 'T[2,2,1]', 'T[0,1,4]', 'T[4,0,1]'], 10: ['T[1,3,2]', 'T[1,4,1]', 'T[1,5,0]', 'T[3,2,1]', 'T[1,1,4]', 'T[5,0,1]']}
+e50 own c-jet pivot rows: {5: ['T[0,1,0]', 'T[0,0,1]'], 6: ['T[1,1,0]', 'T[1,0,1]'], 7: ['T[0,3,0]', 'T[0,2,1]', 'T[0,1,2]', 'T[2,0,1]'], 8: ['T[1,3,0]', 'T[1,2,1]', 'T[1,1,2]', 'T[3,0,1]'], 9: ['T[0,3,2]', 'T[0,4,1]', 'T[0,5,0]', 'T[4,0,1]', 'T[0,1,4]', 'T[2,2,1]'], 10: ['T[1,3,2]', 'T[1,4,1]', 'T[1,5,0]', 'T[5,0,1]', 'T[1,1,4]', 'T[3,2,1]']}
+e50 done (1.7s)
+  e50-only row (6, 'D[1,1,0]') proportional to qexp rows [(5, 'D[0,0,1]')]
+  e50-only row (7, 'D[0,3,0]') proportional to qexp rows [(5, 'D[0,0,1]')]
+e50 OWN pivots   : qexp 53 conditions, e50 55; same labels 55; proportional 55; by stage (labels, proportional) {5: (1, 1), 6: (1, 1), 7: (7, 7), 8: (8, 8), 9: (18, 18), 10: (18, 18)}; labels only in qexp [], only in e50 [(6, 'D[1,1,0]'), (7, 'D[0,3,0]')]
+  e50-only row (6, 'D[1,1,0]') proportional to qexp rows [(5, 'D[0,0,1]')]
+  e50-only row (7, 'D[0,3,0]') proportional to qexp rows [(5, 'D[0,0,1]')]
+e50 qexp PIVOTS  : qexp 53 conditions, e50 55; same labels 55; proportional 55; by stage (labels, proportional) {5: (1, 1), 6: (1, 1), 7: (7, 7), 8: (8, 8), 9: (18, 18), 10: (18, 18)}; labels only in qexp [], only in e50 [(6, 'D[1,1,0]'), (7, 'D[0,3,0]')]
+RESULT at [Fraction(1, 1), Fraction(-2, 1), Fraction(3, 2)]: ALL 53 conditions proportional label by label (harmonised pivots)
+done 2.0s

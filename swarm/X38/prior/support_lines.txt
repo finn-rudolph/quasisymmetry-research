@@ -1,0 +1,10 @@
+# cert_line.py support on gl.json (3,-7+2t,2+11t), seed 1 and seed 7 (2 points); sl.json (3,-7,t) seed 1
+[    3.6s] support point 0: t0 = 288545019, 6585 terms, LIFT ms 3133, 3.4 s, 0.06 GB
+[    3.6s] support: 6585 unknowns, per cofactor [0, 0, 0, 0, 0, 0, 0, 716, 716, 380, 391, 530, 519, 1212, 1536, 172, 0, 33, 380, 0]
+[    3.8s] support point 0: t0 = 695425565, 6585 terms, LIFT ms 3325, 3.6 s, 0.06 GB
+[    7.4s] support point 1: t0 = 2035525363, 6585 terms, LIFT ms 3303, 3.6 s, 0.06 GB
+[    7.4s] support: 6585 unknowns, per cofactor [0, 0, 0, 0, 0, 0, 0, 716, 716, 380, 391, 530, 519, 1212, 1536, 172, 0, 33, 380, 0]
+[    3.6s] support point 0: t0 = 288545019, 6585 terms, LIFT ms 3156, 3.4 s, 0.07 GB
+[    3.6s] support: 6585 unknowns, per cofactor [0, 0, 0, 0, 0, 0, 0, 716, 716, 380, 391, 530, 519, 1212, 1536, 172, 0, 33, 380, 0]
+f62eb36bd5d82825eb5953880c1ffc83ad6f3986b6d673a09fad6d88b020e7b0  gl.json
+5626393cffcde1e85050302990820d8633ec2e9ef914304121d268646e14923a  sl.json

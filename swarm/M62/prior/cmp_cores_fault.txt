@@ -1,0 +1,3 @@
+  poly 3 (stage 9, 3301 terms): proportional to CORE10 []
+  poly 10 (stage 10, 10766 terms): proportional to CORE10 []
+RESULT: 16 of 18 polynomials proportional to a CORE10 polynomial; CORE10 polynomials not hit: [3, 10]; polynomials of this core not hit: [3, 10]

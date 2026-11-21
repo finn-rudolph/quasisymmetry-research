@@ -1,0 +1,3 @@
+g0=2h0 polys vanishing identically: [14]
+g0=-4h0 polys vanishing identically: []
+core[14] parameter content: 2*h0 - g0

@@ -1,0 +1,8 @@
+P 65521 line ['3,0', '6,0', '0,1'] weights [2, 4, 1, 3, 2]: polys 19, sha cbc589548800e956
+unit True, 5.9 s, rss 0.09 GB
+P 65521 line ['3,0', '-12,0', '0,1'] weights [2, 4, 1, 3, 2]: polys 20, sha 295ef52da8928188
+unit True, 5.0 s, rss 0.09 GB
+P 65519 line ['3,0', '6,0', '0,1'] weights [2, 4, 1, 3, 2]: polys 19, sha 13682b4ff562dd90
+unit True, 5.3 s, rss 0.09 GB
+P 65519 line ['3,0', '-12,0', '0,1'] weights [2, 4, 1, 3, 2]: polys 20, sha ac8cf25db170cb17
+unit True, 5.1 s, rss 0.09 GB

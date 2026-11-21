@@ -1,0 +1,15 @@
+certificate <scratch>/cert_full.json sha256 55cf21452dbcb4429fe9bf853aece596a6ad089c488f97c22455100a119b32f5
+e50 core swarm/M50/runs/elim_sym.core.out sha256 415b9ca96325789f5c623b1d00c0b23fddf1c3491d84d379c0f7995785405807
+CORE10 rounds/R8/cluster_out/M43_CORE10/coresym_L10.json.gz sha256 6760dd27f98399b3f26b4f9214f85a58dd462213735fbdfc1db3661bd7461063; cache swarm/M49/runs/core10_compact.pkl.out sha256 f1b3a2457d4bd848ffff494d3c093b5d2dd2e2fa9b5d92dd7d6c6dfe84644961
+e50 core: 19 polynomials, stages [9, 9, 9, 9, 9, 9, 9, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10], terms [1829, 783, 8024, 3297, 3090, 13998, 8024, 8354, 4285, 25133, 14206, 3087, 2398, 1830, 17873, 13998, 8355, 40421, 25133]
+CORE10: 19 polynomials, terms [1829, 6698, 783, 3301, 14032, 8349, 25180, 4262, 4285, 14207, 10767, 8446, 8352, 1829, 1058, 25179, 14032, 40435, 14032]
+CORE10 (control): 19 polynomials; B-degrees [7, 9, 6, 8, 10, 9, 11, 8, 8, 10, 10, 9, 9, 7, 6, 11, 10, 12, 10]
+  Phi_j(O*) = 0 identically: 1111111111111111111
+  (n) violations 0; (b) violations 0 of 722; (a) violations 0 of 6307   [3s]
+  (b) failures per polynomial (of 38 functionals): [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  RESULT CORE10 (control): CERTIFICATE VERIFIED on this core
+e50 core: 19 polynomials; B-degrees [7, 6, 9, 8, 8, 10, 9, 9, 8, 11, 10, 8, 7, 7, 11, 10, 9, 12, 11]
+  Phi_j(O*) = 0 identically: 1111111111111111111
+  (n) violations 0; (b) violations 0 of 722; (a) violations 0 of 6307   [3s]
+  (b) failures per polynomial (of 38 functionals): [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  RESULT e50 core: CERTIFICATE VERIFIED on this core

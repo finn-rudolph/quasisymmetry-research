@@ -1,0 +1,5 @@
+[  296.8s] series: prime 0 (2147483647), t0 = 795582645, 3000 coefficients, n = 4577, nnz(B) = 11903364
+
+real	4m57.080s
+user	4m54.842s
+sys	0m1.432s
