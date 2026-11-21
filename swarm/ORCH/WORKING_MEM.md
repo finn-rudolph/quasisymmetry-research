@@ -1,4 +1,4 @@
-Last updated 2026-11-21 09:39 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-21 09:47 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -22,11 +22,11 @@ full `render`); lessons: `knowledge/INDEX.md`; round 8's record: `rounds/R8/RESU
 
 - M62 (CORE10 = M50's core) ended 09:38, stop criterion met; its referee (Opus xhigh, cores 4-7) running since
   09:39; then review the diff (`git diff knowledge/ rounds/R9/IDEAS.md`), commit, tell the user.
-- Lanes running (rows in `rounds/R9/LANES.md`): M63 (U1, why stage 10 is five functions; Fable max, cores 12-15), X38 ((AX)(i) all parameters, one plane by
-  certificates; Astra ultra, cores 8-11, `swarm/ORCH/codex_lane.sh` in the background; logs
-  `swarm/.state/codex_X38.log`). X38 has little Astra usage: when it stops (launcher exits or turns fail), the user
-  and the orchestrator choose a successor model; the successor continues from `swarm/X38/MISSION.md` + `NOTES.md`
-  (RESUME HERE), as a Claude lane under a new M-ID or as X38 resumed with `CODEX_THREAD`.
+- Lanes running (rows in `rounds/R9/LANES.md`): M63 (U1; Fable max, cores 12-15); X38 ((AX)(i), one plane by
+  certificates; Astra ultra, cores 8-11): stopped 09:42 at D3, resumed 09:46 in the same Codex session with a custom
+  message (`swarm/.state/X38.resume_msg.txt`; not via the launcher, which exits when result.md exists; process
+  `codex exec resume`, log lines appended to `swarm/.state/codex_X38.log`). When it ends: referee. If Astra's usage
+  ends first: the user chooses a successor model.
 - M61 ((ii-a) chart AN by weighted F4, I12; Opus max, cores 0-3) launched 21 Nov 09:26 (fourth lane).
 - U1 and B1 were briefed under swapped IDs; the directories and IDs were swapped after the checks (the user swapped
   the models).
