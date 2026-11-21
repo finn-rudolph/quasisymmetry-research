@@ -1,4 +1,4 @@
-# Last updated 2026-11-21 15:33 by X38 (Codex)
+# Last updated 2026-11-21 15:36 by X38 (Codex)
 """Read completed cluster curves/resultants, factor and classify exact fibres.
 
 Only local scratch/evidence below X38 is written. Run through swarm/sw run X38.
@@ -19,7 +19,7 @@ import probe
 BASE=Path('swarm/X38/work/cluster_copy')
 ORDERS=('degasc','degasc_rev','degasc_r7')
 T0=time.time()
-def log(label,**data):print(label,json.dumps(dict(elapsed=round(time.time()-T0,3),**data),sort_keys=True),flush=True)
+def log(event,**data):print(event,json.dumps(dict(elapsed=round(time.time()-T0,3),**data),sort_keys=True),flush=True)
 def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 def write(path,obj):
     path=Path(path);assert path.resolve().is_relative_to(Path('swarm/X38').resolve())
@@ -166,9 +166,25 @@ def fibres(P,ids,special):
             write('swarm/X38/runs/fibres_%d/excluded_%d.txt'%(P,root),out)
     log('FIBRE_STAGE_COMPLETE',P=P,selected=len(selected),special=special)
 
+def structure(P):
+    hashes=provenance(P);cs=curves(P);polys=[closure.mpoly(c,P) for c in cs]
+    result=dict(P=P,hashes=hashes,pairs=[])
+    for i,j in ((0,1),(0,2),(1,2)):
+        t=time.time();G=polys[i].gcd(polys[j])
+        degrees=G.degrees();terms=[[list(map(int,m)),int(c)] for m,c in zip(G.monoms(),G.coeffs())]
+        rec=dict(pair=[ORDERS[i],ORDERS[j]],total_degree=G.total_degree(),
+                 bidegree_s_g=list(map(int,degrees)),terms=terms,seconds=time.time()-t)
+        result['pairs'].append(rec)
+        log('PAIR_CURVE_GCD',P=P,**{k:v for k,v in rec.items() if k!='terms'},term_count=len(terms))
+        if len(terms)<=20:log('PAIR_CURVE_FORMULA',P=P,pair=[i,j],terms=terms)
+    write('swarm/X38/runs/pair_structure_%d.txt'%P,result)
+
+
 def main():
-    p=argparse.ArgumentParser();p.add_argument('mode',choices=['factor','fibres']);p.add_argument('prime',type=int)
+    p=argparse.ArgumentParser();p.add_argument('mode',choices=['factor','fibres','structure']);p.add_argument('prime',type=int)
     p.add_argument('--ids',type=int,nargs='*');p.add_argument('--special',action='store_true')
     a=p.parse_args();assert a.prime in (2147483647,2147483629)
-    factor(a.prime) if a.mode=='factor' else fibres(a.prime,a.ids,a.special)
+    if a.mode=='factor':factor(a.prime)
+    elif a.mode=='structure':structure(a.prime)
+    else:fibres(a.prime,a.ids,a.special)
 if __name__=='__main__':main()
