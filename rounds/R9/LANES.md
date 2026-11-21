@@ -1,4 +1,4 @@
-Last updated 2026-11-20 14:17 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 20:51 by the orchestrator (Claude Opus 5.5)
 
 # Round 9: lanes
 
@@ -70,4 +70,4 @@ Next free IDs: M61 (Claude), X38 (Codex).
 
 | ID | Question | Model, cores | Started | State |
 |---|---|---|---|---|
-| M52 | (round 8) (ii-a) first target for all (h0, g0 != 0) at stage 10 mod p, split symbolic core (`swarm/M52/MISSION.md`; row in `rounds/R8/LANES.md`) | Opus max, cores 12-15 | 19 Nov 08:34 | stopped 19 Nov ~15:50, waiting for IIA10 chart AN (item A1); `NOTES.md` says how to finish; referee after IIA10 |
+| M52 | (round 8) (ii-a) first target for all (h0, g0 != 0) at stage 10 mod p, split symbolic core (`swarm/M52/MISSION.md`; row in `rounds/R8/LANES.md`) | Opus max, cores 12-15 | 19 Nov 08:34 | ended 20 Nov: plane chart B and line h0 = 1 at two primes; plane chart AN no answer (`result.md`); joint referee (with CEN3, AXP2b) running |
