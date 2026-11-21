@@ -1,4 +1,4 @@
-Last updated 2026-11-21 18:07 by X38 (Codex)
+Last updated 2026-11-21 18:16 by X38 (Codex)
 
 # X38 working notes — final authorized conic closure attempt
 
@@ -22,15 +22,36 @@ All104 direct row-specialization checks pass at each prime. A first reporting
 failure from FLINT integer JSON types was fixed by converting source exponents
 to Python ints; log retained as conic11_initial_reporting_error.txt.
 
-NEXT ACTIVE long run (start18:07, expected finish by18:38, one6GB process):
+ACTIVE long run (start18:07:24, expected finish by18:38, one6GB process,
+tool session69288):
 SW_MEM_GB=6 SW_TIMEOUT=1860 swarm/sw run X38 swarm/X38/conic_final.py
 2147483647 --stage 11 --weights 4,2,6,4,10 --seconds 1800
 --prefix swarm/X38/work/conic11_heavy_2147483647
 > swarm/X38/runs/conic11_heavy_2147483647.txt 2>&1
 Solver log: work/conic11_heavy_2147483647.ms.solver.txt. Poll until finished;
 do not end with it active. Same-prime hash pin matches certificate core.
+At18:16 the solve has no answer yet; reductions fell from weighted degree35
+to29, with latest matrices about12600x21500. Do not infer a unit from this.
+P1 deterministic/probabilistic planted bases also agree, vdim1920.
 Read-only collaborators inspect weights/code and compare the observed conic to
 M31/M46/X39/M64 records. No one else runs a heavy computation.
+
+New review/proof files: conic_closure.md proves the exact rational substitution,
+Kummer/guard equivalence and the conditional plane case split. quadric_records.md
+compares M31/M46/X39/M64, with exact intersections. Important scope: the conic
+is pair-common, while B cuts it to2317 points; the three do not vanish on the
+whole conic. The proposed16hgs=(g-8h)(g+14h) extension is not established byh3
+alone and has total degree3, whereas48gs=(g-8h)(g+14h) is another extension
+agreeing ath3 and is quadratic. No existing scaling theorem selects one.
+Only the factor g-8h in M64's accepted row syzygy was identified; no full
+intrinsic meaning of the conic follows. Root independently read cited formulas.
+
+If conic solve is UNIT, run the same formulation atP2, then run
+conic_point_crosscheck.py at each prime (<=60s Singular, default3GB).
+That independent writer directly specializes all52 original rows, verifies
+Singular lift cofactors by Python-integer multiplication and rejects a one-term
+cofactor fault. P1 sample is an actual residual point; P2 is g11 ontheconic.
+This is a second solver/writer sample check, still ONE original exporter chain.
 
 The previous continuation stopped after fully classifying residuals. The current
 findings, factor degrees and special-fibre table are in result.md; full proofs
