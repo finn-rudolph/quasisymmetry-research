@@ -1,4 +1,4 @@
-Last updated 2026-11-20 17:03 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 21:21 by the orchestrator (Claude Opus 5.5)
 
 # Index
 
@@ -22,7 +22,7 @@ Research project: an exact quasisymmetric MHD equilibrium, or a proof that none 
 | `rounds/<round>/LANES.md` | the round's plan and lanes | everyone |
 | `rounds/<round>/BULLETIN.md` | the round's bulletin (via `swarm/sw`) | lanes, orchestrator |
 | `rounds/<round>/JOBS.md` | cluster requests and jobs of the round | lanes, orchestrator |
-| `knowledge/INDEX.md` | the knowledge base (from 20 Nov): one line per lesson with its scope, tool pitfalls in full; topic files `mathematics.md`, `methods.md`, `process.md`; `attempts.md` (what was tried per open statement); `archive.md`; `review_log.md` | everyone (index; the rest on demand) |
+| `knowledge/INDEX.md` | the knowledge base (from 20 Nov): one line per lesson with its scope, tool pitfalls in full; topic files `mathematics.md`, `methods.md`, `process.md`; `attempts.md` (what was tried per open statement); `review_log.md` | everyone (index; the rest on demand) |
 | `IDEAS.md` | parked ideas for later rounds (not tasks until the user picks them up) | orchestrator, the user |
 | `swarm/ORCH/WORKING_MEM.md` | orchestrator's working state: running jobs, pending tasks | orchestrator |
 | `pyproject.toml`, `uv.lock` | the project's Python dependencies, pinned (`uv sync` builds `.venv`) | orchestrator |
@@ -47,8 +47,7 @@ Research project: an exact quasisymmetric MHD equilibrium, or a proof that none 
   `quasisymmetry.tex`, `quasisymmetric_search.tex` (reports of rounds 1-3, archives).
 - `refs/`: the papers (LaTeX sources); pointers in `PROBLEM_STATEMENT.md`.
 - `knowledge/`: the knowledge base (20 Nov; replaces `KNOWLEDGE.md`, now a pointer): `INDEX.md` (always read), topic
-  files `mathematics.md`, `methods.md`, `process.md`, `attempts.md` (ledger of attempts per open statement), `archive.md`,
-  `review_log.md` (one table per knowledge review).
+  files `mathematics.md`, `methods.md`, `process.md`, `attempts.md` (ledger of attempts per open statement), `review_log.md` (one table per knowledge review).
 - `qslib/`: the shared library (small, essential, tested; built by M39): `README.md` (policy, usage, msolve format
   pitfalls), `msolve.py`, `exact.py`, `acceptance.py`, `cluster/gen_solve.sh`, `engines/`, `tests/`. `src/` (rounds 1-2)
   was removed on 18 Nov; git keeps it.

@@ -1,4 +1,4 @@
-Last updated 2026-11-20 20:40 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 21:21 by the orchestrator (Claude Opus 5.5)
 
 # Knowledge base: ledger of attempts per open statement
 
@@ -38,7 +38,7 @@ Open: all parameters, the guard locus h0 = 0, anything over Q beyond p0.
   evidence only; on h0 = 0 stage 9 fails on what looks like a curve. `swarm/M41/REVIEW.md`.
 - M42 (round 8): generic validity by properness at a slice; weights {1..5}^5, toric (BKK), syzygy rounds. Stopped:
   B-faces vanish on two 2-dim cones for every p; one orbit O* at infinity left; "escape to O*" was a static root
-  (K47). Superseded by M46. `archive.md` K41; `swarm/M42/REVIEW.md`.
+  (K47). Superseded by M46. K41 (removed; `review_log.md`); `swarm/M42/REVIEW.md`.
 - M43, M46, M49, M50 (round 8): exact slice at p0 (Prop. 1), reduction to stage 9 (Lemma 2), everything at infinity
   over p0 except O* cleared without weights (M46 Lemma E, Theorem 1), O* by a local length and a rational dual-basis
   certificate (M49 OCERT), second engine for the pivot structure (M50). Outcome: generic validity PROVED

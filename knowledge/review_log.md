@@ -1,4 +1,4 @@
-Last updated 2026-11-20 11:48 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 21:21 by the orchestrator (Claude Opus 5.5)
 
 # Knowledge reviews
 
@@ -187,3 +187,9 @@ decisions:
   the second target's chart, M25 AX / AXP1 / AXm2h primes and the cancelled 48 h reruns, H9, MS10 coverage per run,
   M31 and M48 CLAIM labels; added: 34 slices (M25, M27), non-guards of CORE10, M60's in-plane line, owed checks (E_T
   point, rank C, AXP2b at 32009), CEN4 on h0 = 0, X37's point (0, 6) and h0 = 0 probe.
+
+## 20 Nov: archive removed (the user)
+
+`archive.md` is deleted: superseded entries are deleted, not archived; this log keeps one row per removed entry with
+the reason, and git keeps the text. The removed archive (K41 in full, sentences cut from live entries):
+`git show df8dad9:knowledge/archive.md`.

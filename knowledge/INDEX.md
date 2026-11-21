@@ -1,4 +1,4 @@
-Last updated 2026-11-20 14:16 by the graph migration agent (Claude Opus 5.5)
+Last updated 2026-11-20 21:21 by the orchestrator (Claude Opus 5.5)
 
 # Knowledge base: index (read by every agent at start)
 
@@ -11,8 +11,8 @@ STATUS.md; the knowledge files point to facts as [[id|title]]. History in git, t
 Use: read this index. Before relying on a lesson or planning against it, open its entry (scope, evidence, sources,
 "Reopen if"). Before writing or checking a brief, read the statement's section of `attempts.md`; a brief names the
 entries its lane must read in full. Files: `mathematics.md`, `methods.md` (Gröbner bases, msolve, charts,
-certificates over Q, numerics, censuses, the cluster), `process.md`, `attempts.md`, `archive.md` (superseded
-entries), `review_log.md` (knowledge reviews).
+certificates over Q, numerics, censuses, the cluster), `process.md`, `attempts.md`, `review_log.md` (knowledge
+reviews; one row per entry kept, rewritten, merged or removed, with the reason).
 
 Entry format in the topic files (omit "Reopen if" when it does not apply):
 
@@ -23,10 +23,10 @@ Entry format in the topic files (omit "Reopen if" when it does not apply):
     - Reopen if: <what would make the approach worth trying again>
 
 Rules: rewrite, do not append (no "Update" bullets; history is in git); change the index line with the entry; a new
-entry only when none fits (next free K71); superseded entries go to `archive.md` with what superseded them, never
-deleted; every index line states its scope. Tags: [AX] (AX)-family incl. (AX0), (AX_p); [Q5] general case; [sym];
-[W] closed lines; [constr]; [real]; [pressure]; [GB] Gröbner/F4; [msolve]; [cert] over Q; [num]; [census];
-[engine] second engines; [cluster]; [tool]; [brief]; [review]; [git].
+entry only when none fits (next free K71); superseded entries are deleted, with a row in `review_log.md` (reason, what
+superseded them, the commit that still holds the text); every index line states its scope. Tags: [AX] (AX)-family incl.
+(AX0), (AX_p); [Q5] general case; [sym]; [W] closed lines; [constr]; [real]; [pressure]; [GB] Gröbner/F4; [msolve];
+[cert] over Q; [num]; [census]; [engine] second engines; [cluster]; [tool]; [brief]; [review]; [git].
 
 ## Tool pitfalls that can silently falsify a result
 
@@ -193,5 +193,6 @@ deleted; every index line states its scope. Tags: [AX] (AX)-family incl. (AX0), 
 
 ## Archived and merged numbers
 
-- K41 (generic validity of (AX)(i) by weights / BKK / syzygies, blocked at O*): `archive.md`; superseded by K53, K56.
+- K41 (generic validity of (AX)(i) by weights / BKK / syzygies, blocked at O*): removed, superseded by K53, K56
+  (text: `git show df8dad9:knowledge/archive.md`).
 - K51 (certificates through minors) merged into K23 (f). K52 (M7's S4 "floor" not converged) merged into K24.

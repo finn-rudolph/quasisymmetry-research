@@ -1,4 +1,4 @@
-Last updated 2026-11-20 21:16 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 21:21 by the orchestrator (Claude Opus 5.5)
 
 # Ideas for later
 
@@ -248,8 +248,8 @@ unexplained regularities, and exploration lanes; the memory tier is deferred (id
 | 3 | A per-round `IDEAS.md`: every idea tested, set aside with a reason, or carried over; ledger of unexplained regularities | ORCH; LANE "End"; REFEREE |
 | 4 | Exploration lanes without a required result; a brief need not ask for a statement decided at some level | ORCH "A lane's life"; LANE; K34 |
 | 5 | Round close: RESULTS.md = 1-2 pages "what we understand now" (not a copy of STATUS), its review also checks STATUS grades; knowledge review; closing notes; process check | ORCH "A round's life" |
-| a | `knowledge/`: INDEX.md (always read, scope in every line, tool pitfalls in full), `mathematics.md`, `methods.md`, `process.md`, `attempts.md` (ledger of attempts per open statement), `archive.md` | ORCH "Keeping the files clean" |
-| b | Knowledge review of the round's added or changed entries, archive never delete, full review every third round, table kept / rewritten / merged / archived | ORCH "A round's life" |
+| a | `knowledge/`: INDEX.md (always read, scope in every line, tool pitfalls in full), `mathematics.md`, `methods.md`, `process.md`, `attempts.md` (ledger of attempts per open statement) | ORCH "Keeping the files clean" |
+| b | Knowledge review of the round's added or changed entries, removed entries deleted (archive dropped by the user, 20 Nov; a row in review_log.md and git keep them), full review every third round, table kept / rewritten / merged / archived | ORCH "A round's life" |
 | c | Referees give replacement text for existing entries (no "Update" bullets), a new entry only if none fits, and attempts-ledger lines | REFEREE |
 | d | (as 1) | |
 | e | One home per fact: grades in STATUS, job state in JOBS.md, a lane's state in LANES at most about 20 words, ideas in IDEAS.md, lessons in the knowledge base | ORCH "Keeping the files clean" |

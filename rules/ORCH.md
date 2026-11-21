@@ -1,4 +1,4 @@
-Last updated 2026-11-20 21:15 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 21:21 by the orchestrator (Claude Opus 5.5)
 
 # Rules for the orchestrator
 
@@ -84,12 +84,12 @@ A round is a set of lanes the user starts together; the user decides when it end
      `swarm/sw facts render --out rounds/R<n>/STATUS.md` writes the round's snapshot (generated; never edited).
   2. Cleanup cycle (policy of 20 Nov): Opus agents at effort xhigh, fresh context, review what the round added or
      changed in the maintained files: the knowledge base (entries, attempts ledger), the round's `IDEAS.md`, the
-     knowledge graph, the rules, `INDEX.md`, the templates; every third round (R12, R15, ...) all of them. They
-     check entries against their sources, merge duplicates, rewrite what collected updates, remove what is no longer
-     relevant to a future decision (superseded knowledge entries go to `knowledge/archive.md`, never deleted), and
-     tighten text that says too much. They give the orchestrator a table: item -> kept / rewritten / merged /
-     archived / removed, with the reason. The orchestrator checks that nothing live was lost and commits. Done before
-     the next round's first lane is launched.
+     knowledge graph, the rules, `INDEX.md`, the templates; every third round (R12, R15, ...) all of them. They check
+     entries against their sources, merge duplicates, rewrite what collected updates, remove what is no longer relevant
+     to a future decision (superseded knowledge entries are deleted, with a row in `knowledge/review_log.md`: reason,
+     the commit that holds the text), and tighten text that says too much. They give the orchestrator a table: item ->
+     kept / rewritten / merged / removed, with the reason. The orchestrator checks that nothing live was lost and
+     commits. Done before the next round's first lane is launched.
   3. A closing note at the top of the round's `LANES.md` and a last row or line in `JOBS.md` and
      `BULLETIN.md`, pointing to the next round. From then on the round's files are frozen. The round's `IDEAS.md` is
      closed in the same way: open ideas and unexplained regularities move to the next round's `IDEAS.md` with their
@@ -132,7 +132,7 @@ A round is a set of lanes the user starts together; the user decides when it end
     certificates, numerics, the cluster), `process.md`.
   - `knowledge/attempts.md`: a ledger of attempts per open statement (formulation, where it stopped, scope, pointer),
     so that a brief or prior-art check finds what was tried without rebuilding it by search.
-  - `knowledge/archive.md`: superseded entries, each with what superseded it.
+  - `knowledge/review_log.md`: one table per review; a removed entry keeps a row there (reason, recovering commit).
   Lessons and attempts only, never results (those are in the knowledge graph). When an entry changes, rewrite it; do
   not append updates. Reviewed at every round's close ("A round's life").
 - No hard size limits for files (the user, 20 Nov): every agent judges critically whether what it writes is sensible

@@ -1,4 +1,4 @@
-Last updated 2026-11-20 11:48 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 21:21 by the orchestrator (Claude Opus 5.5)
 
 # Knowledge base: methods and tools
 
@@ -379,8 +379,8 @@ header. msolve usage: `rules/LANE.md`; cluster operations: `rules/CLUSTER.md`; l
 - Lesson: At a boundary point z on persistent boundary curves, let L = length(c/I). Here c is the ideal of the
   reduced boundary curve germ (with tau) and I the chart equations.
   - If L(p0) is finite and L(p) >= L(p0) for generic p, no solution comes near (p0, z). Upper semicontinuity counts
-    all branches and regimes at once, so no weights are needed (weighted, toric and syzygy closures failed: `archive.md`
-    K41).
+    all branches and regimes at once, so no weights are needed (weighted, toric and syzygy closures failed: K41,
+    removed; `review_log.md`).
   - L(p0) = 0, or L(p0) = 1 together with a rank bound valid for all p, settles the point outright.
   - L(p0) is cheap: exact rank A, truncated Macaulay dual spaces mod p (rigorous upper bounds, seconds) and Macaulay's
     bound. Local standard bases (Singular `std`, ordering ds) took more than 10 min even mod 32003.
