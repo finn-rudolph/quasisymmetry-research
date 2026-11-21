@@ -1,12 +1,22 @@
-Last updated 2026-11-21 09:42 by X38 (Codex)
+Last updated 2026-11-21 09:48 by X38 (Codex)
 
-# X38 working notes — completed D3
+# X38 working notes — resumed toward D1
 
 ## RESUME HERE
 
-Status: lane finished under the brief's D3 option. Read result.md for the complete
-report and evidence. No computation is running. No cluster request was registered
-or submitted. Do not restart the lane; the remaining work is a separate campaign.
+Status: user and orchestrator explicitly resumed this lane beyond D3. Cost
+closure on fully recovered M57 analogue curves, then register a gated full plane
+campaign if feasible. No computation is running yet. No request registered.
+The previous result.md stays until the final update. Read it for prior evidence.
+
+Immediate plan: benchmark bounded-memory resultant evaluation/interpolation and
+bivariate gcd at degrees 161/223/217, then degree scaling toward 1600. Investigate
+deterministic streamed global certificate verification: interpolate full numerator
+vectors in g at L training lines, accumulate their interpolated values at a extra
+lines, where a bounds the g-degree of every original coefficient-matrix entry.
+Agreement at all L+a lines proves the polynomial identity by a residual degree
+bound, without storing all bivariate numerators. Read-only collaborators are
+checking this argument and the closure implementation. No conclusion yet.
 
 Record audit complete: 136 source/evidence files are tracked and below 2 MB,
 with no missing files (runs/record_check.txt). Final sync includes that audit log.
