@@ -1,0 +1,129 @@
+cluster_out.py copy of job 29953410 (request X38/plane_closure), 11-21 10:34 (workstation clock); stripped as in rules/CLUSTER.md
+
+== sacct -P
+JobID|JobName|Partition|State|ExitCode|Elapsed|Timelimit|Start|End|Restarts|NodeList|AllocCPUS|ReqMem|MaxRSS|WorkDir|StdOut
+29953410|X38-boot-2147483647|mit_preemptable|COMPLETED|0:0|00:12:41|01:00:00|2026-11-21T10:18:26|2026-11-21T10:31:07|0|node1291|1|4G||~/orcd/scratch/orch/mhd|~
+29953410.batch|batch||COMPLETED|0:0|00:12:41||2026-11-21T10:18:26|2026-11-21T10:31:07||node1291|1||2084404K||
+29953410.extern|extern||COMPLETED|0:0|00:12:41||2026-11-21T10:18:26|2026-11-21T10:31:07||node1291|1||||
+
+== Slurm log boot_2147483647.out (24680 bytes, found via sacct StdOut); path ~
+host node1291 job 29953410 start 2026-11-21T10:18:28-05:00: X38_SCHEDULER=1 bash swarm/X38/cluster/plane_campaign.sh bootstrap 2147483647
+stage 5: unknown c-jets ['cr5_0', 'ci5_0'] -> solved 2, pending []; 1 new conditions, terms [23] (0.0s)
+stage 6: unknown c-jets ['cr5_1', 'ci5_1'] -> solved 2, pending []; 2 new conditions, terms [174, 23] (0.0s)
+stage 7: unknown c-jets ['cr7_0', 'ci7_0', 'cr5_2', 'ci5_2'] -> solved 4, pending []; 8 new conditions, terms [294, 106, 475, 313, 174, 37, 612, 211] (0.1s)
+stage 8: unknown c-jets ['cr7_1', 'ci7_1', 'cr5_3', 'ci5_3'] -> solved 4, pending []; 8 new conditions, terms [1048, 637, 1718, 1086, 651, 271, 1778, 805] (0.5s)
+stage 9: unknown c-jets ['cr9_0', 'ci9_0', 'cr7_2', 'ci7_2', 'cr5_4', 'ci5_4'] -> solved 6, pending []; 18 new conditions, terms [2814, 1167, 2888, 2288, 635, 2279, 4367, 2935, 1917, 1168, 676, 279, 4853, 3005, 2379, 1065, 4870, 2391] (6.4s)
+stage 10: unknown c-jets ['cr9_1', 'ci9_1', 'cr7_3', 'ci7_3', 'cr5_5', 'ci5_5'] -> solved 6, pending []; 18 new conditions, terms [7809, 4313, 7289, 6976, 3620, 2420, 6978, 11723, 8488, 6430, 4345, 2430, 1090, 12293, 7933, 7032, 12305, 6107] (23.8s)
+stage 11: unknown c-jets ['cr11_0', 'ci11_0', 'cr9_2', 'ci9_2', 'cr7_4', 'ci7_4', 'cr5_6', 'ci5_6'] -> solved 8, pending []; 32 new conditions, terms [18279, 4331, 21414, 22478, 14323, 8068, 2030, 21443, 22536, 14318, 8055, 22444, 26861, 19749, 16768, 11240, 6922, 4458, 2464, 1090, 33013, 23045, 22616, 14345, 8385, 3722, 33013, 23042, 22624, 14323, 32960, 14280] (110.0s)
+EXPORTED L=11 (sym,sym,sym): 87 conditions, 31 variables, 159.8s -> swarm/X38/work/plane_campaign/2147483647/raw11.json
+raw: 87 conditions in 31 names (8.7s)
+core: 52 polys in ['s1v', 'nr2', 'nr3', 'ni2', 'ni3'] + ['t', 'u', 'v']; tdeg [15, 15, 15, 20, 16, 12, 17, 16, 22, 20, 16, 21, 25, 22, 16, 18, 23, 22, 21, 16, 13, 28, 25, 22, 28, 21, 31, 28, 26, 23, 18, 31, 28, 26, 23, 25, 24, 23, 22, 21, 16, 13, 31, 26, 23, 19, 34, 31, 28, 26, 34, 28]; terms [1830, 1830, 1830, 8020, 3305, 782, 3093, 2399, 14012, 8020, 3305, 8344, 25216, 14197, 3305, 4284, 17864, 14060, 8354, 3305, 1059, 41586, 25216, 14197, 44457, 8345, 72172, 42199, 25803, 14598, 4284, 72656, 42804, 25379, 14679, 30158, 20910, 14659, 14061, 7760, 3305, 1059, 72172, 25773, 14611, 5299, 118054, 72657, 44234, 25379, 118052, 44457]; guards ['v', 't', 'u']; pivots [('a2v', 5), ('s2v', 7), ('a3v', 6), ('nr4', 7), ('s3v', 8), ('a4v', 7), ('ni4', 7), ('nr5', 9), ('s4v', 9), ('a5v', 8), ('ni5', 8), ('nr6', 9), ('s5v', 10), ('a6v', 9), ('ni6', 9), ('nr7', 10), ('s6v', 11), ('a7v', 10), ('ni7', 11), ('nr8', 11), ('a8v', 11), ('s7v', 11)] (134.9s)
+WROTE swarm/X38/work/plane_campaign/2147483647/core.pkl
+START 2026-11-21 10:23 convert
+CONVERT 53 polynomials ['s1v', 'nr2', 'nr3', 'ni2', 'ni3'] P 2147483647 terms 121558 sha256 5c555bf768036133ccf6e4dd71a789692fec548e7b0e9fc6c9a395b1f5a1ad70
+START 2026-11-21 10:24 support
+SUPPORT nat wp(2,1,3,2,5,1) P 2147483647 t0 288545019 cols 1206 per_cofactor [0, 0, 0, 0, 0, 0, 0, 155, 0, 0, 0, 71, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 71, 3, 14, 25, 43, 107, 0, 0, 0, 43, 0, 0, 0, 43, 71, 107, 213, 3, 25, 43, 107, 3, 3, 14, 25, 3, 14, 0] seconds 0.602 peak_gb 0.017 sha256 8f2466b07b8000ec20d96d62b0e11b1ea485c2f9fb95ab47a813c0afc2d809f8
+[    6.3s] struct: order degasc, 1206 unknowns, 1057 equations, rank 1000, square system 1000 x 1000, t-degree of entries <= 28
+CONVERT 53 polynomials ['s1v', 'nr2', 'nr3', 'ni2', 'ni3'] P 2147483647 terms 88294 sha256 88953a5def88238c5db364baa67f57f67350b1aa9acce05d43b57dfae474c93e
+PRUNE_SAMPLE 0 P 2147483647 t 412445355 n 1000 nonzero 844 full_rows 902 bad_rows 0 solve_seconds 0.59
+PRUNE_SAMPLE 1 P 2147483647 t 1429480795 n 1000 nonzero 844 full_rows 902 bad_rows 0 solve_seconds 0.59
+PRUNED_SUPPORT 1000 to 844 per_cofactor [0, 0, 0, 0, 0, 0, 0, 99, 0, 0, 0, 53, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 53, 3, 11, 21, 33, 75, 0, 0, 0, 33, 0, 0, 0, 33, 53, 75, 125, 3, 21, 33, 69, 3, 3, 11, 20, 3, 11, 0]
+[   21.9s] struct: order degasc, 844 unknowns, 902 equations, rank 844, square system 844 x 844, t-degree of entries <= 28
+CONVERT 53 polynomials ['s1v', 'nr2', 'nr3', 'ni2', 'ni3'] P 2147483647 terms 88294 sha256 88953a5def88238c5db364baa67f57f67350b1aa9acce05d43b57dfae474c93e
+REBIND n 844 system_sha256 88953a5def88238c5db364baa67f57f67350b1aa9acce05d43b57dfae474c93e
+[   58.2s] series: prime 0 (2147483647), t0 = 1181024430, 3300 coefficients, n = 844, nnz(B) = 2241780
+PADE P 2147483647 N 3300 n 844 seed 5 numerator 1393 denominator 1398 certain True
+PADE P 2147483647 N 3300 n 844 seed 6 numerator 1393 denominator 1398 certain True
+ALL_NUMERATOR_TAILS_OK 844 maximum_degree 1393
+DENOMINATOR degree 1398 sha256 a31068e21c43800ea06464b6943b21af181ea8953cbf17d706d853ada867f445
+FULL_IDENTITY PASS P 2147483647 rows 902 bad_rows 0 active_columns 844 D_degree 1398 system_sha256 88953a5def88238c5db364baa67f57f67350b1aa9acce05d43b57dfae474c93e structure_sha256 7297e3ce52cb61b6b9dc3dcb9f19683af5576a2d1b054d79d4344be717b677a3 denominator_sha256 c5f3e196ace82422442b27e2207b9e0afc941077b515058166f2433380b6d893
+SAMPLE COMPLETE {"D_file": "h2.D.txt", "D_sha256": "c5f3e196ace82422442b27e2207b9e0afc941077b515058166f2433380b6d893", "P": 2147483647, "axis": "g", "degree": 1398, "fixed": 2, "full_line_identity": true, "key": "12a2f58da6b48f46f603d46739723b5296b4bd7234361ae572c9b08f59f940f8", "maxrss_kb": 1846444, "seconds": {"checking": 5.426412582397461, "convert": 12.981443881988525, "cpu": 40.127203, "series": 22.842974185943604, "total": 41.25267958641052}, "signature": {"N": 3300, "axis": "g", "core": "4673274155b817d5ffec29101310dcf8d06cf90e58052a3b2002bef3083e62bd", "fixed": 2, "structure": "0d955bc2e9d6212a4bc2ba85ba18dfa369f1f659c880150297abf7ca264e7d2a"}, "structure_file_sha256": "7d272bc42ecc2bbc8a687bcad13210819f60f891137572343e62ac5f8aea87af"}
+CONVERT 53 polynomials ['s1v', 'nr2', 'nr3', 'ni2', 'ni3'] P 2147483647 terms 88258 sha256 e75115a50d525b0c0c210359300047ba5edcbf966b51091450a738169ad28d81
+REBIND n 844 system_sha256 e75115a50d525b0c0c210359300047ba5edcbf966b51091450a738169ad28d81
+[   98.6s] series: prime 0 (2147483647), t0 = 1181024430, 3300 coefficients, n = 844, nnz(B) = 2241780
+PADE P 2147483647 N 3300 n 844 seed 5 numerator 1393 denominator 1398 certain True
+PADE P 2147483647 N 3300 n 844 seed 6 numerator 1393 denominator 1398 certain True
+ALL_NUMERATOR_TAILS_OK 844 maximum_degree 1393
+DENOMINATOR degree 1398 sha256 f25d371af2a03d7321dc5669e978dfa39f29ae46cb2988890b6178ec287be737
+FULL_IDENTITY PASS P 2147483647 rows 902 bad_rows 0 active_columns 844 D_degree 1398 system_sha256 e75115a50d525b0c0c210359300047ba5edcbf966b51091450a738169ad28d81 structure_sha256 b97c19be48849add588a804617394baf4e43b6489cee4af75fa73a960c7f0399 denominator_sha256 c9ccb092b35e04a9f409543d9b06ae8255620380c3cbbf719216e751c0034e4e
+SAMPLE COMPLETE {"D_file": "h3.D.txt", "D_sha256": "c9ccb092b35e04a9f409543d9b06ae8255620380c3cbbf719216e751c0034e4e", "P": 2147483647, "axis": "g", "degree": 1398, "fixed": 3, "full_line_identity": true, "key": "293128851248b27e1a76838c93aa909f221bf61148df8f5c0e609a576674de69", "maxrss_kb": 1846444, "seconds": {"checking": 5.427242040634155, "convert": 12.828144788742065, "cpu": 39.856887, "series": 22.12565541267395, "total": 40.4153790473938}, "signature": {"N": 3300, "axis": "g", "core": "4673274155b817d5ffec29101310dcf8d06cf90e58052a3b2002bef3083e62bd", "fixed": 3, "structure": "0d955bc2e9d6212a4bc2ba85ba18dfa369f1f659c880150297abf7ca264e7d2a"}, "structure_file_sha256": "7d272bc42ecc2bbc8a687bcad13210819f60f891137572343e62ac5f8aea87af"}
+CONVERT 53 polynomials ['s1v', 'nr2', 'nr3', 'ni2', 'ni3'] P 2147483647 terms 71812 sha256 9dce10dc72715ea11b49b1cf33283735d929ed806c1baa800765ae68454a48c2
+REBIND n 844 system_sha256 9dce10dc72715ea11b49b1cf33283735d929ed806c1baa800765ae68454a48c2
+[  135.0s] series: prime 0 (2147483647), t0 = 1181024430, 2700 coefficients, n = 844, nnz(B) = 2241780
+PADE P 2147483647 N 2700 n 844 seed 5 numerator 1092 denominator 1093 certain True
+PADE P 2147483647 N 2700 n 844 seed 6 numerator 1092 denominator 1093 certain True
+ALL_NUMERATOR_TAILS_OK 844 maximum_degree 1092
+DENOMINATOR degree 1093 sha256 98e8c3859a34893328c08d8aa5b56cf2fd92e47a8747684a8bfb80aa56b8f76b
+FULL_IDENTITY PASS P 2147483647 rows 902 bad_rows 0 active_columns 844 D_degree 1093 system_sha256 9dce10dc72715ea11b49b1cf33283735d929ed806c1baa800765ae68454a48c2 structure_sha256 a8d6ab2aee9a8a0d15cb26e8736074759819cf64fbfca56effc16dc8bf48c7e8 denominator_sha256 7d4004edacced810fb7f2bba858b0ed12533ea5386695ff216bdc34eb174ff29
+SAMPLE COMPLETE {"D_file": "v101.D.txt", "D_sha256": "7d4004edacced810fb7f2bba858b0ed12533ea5386695ff216bdc34eb174ff29", "P": 2147483647, "axis": "s", "degree": 1093, "fixed": 101, "full_line_identity": true, "key": "edc7a255035fcdf1da59d5bf50b355f8ad7db4983d0d10738f62b2906a5d3511", "maxrss_kb": 1846444, "numerator_center": 1181024430, "numerator_count": 844, "numerator_file": "v101.N.npz", "numerator_sha256": "f82939ddd62064f311aae2f9b03181fa9d797ce7650ad7f2f95486528d05c6f6", "numerator_width": 1093, "seconds": {"checking": 4.326274871826172, "convert": 12.508875608444214, "cpu": 35.29696900000002, "series": 18.349096059799194, "total": 35.715935945510864}, "signature": {"N": 2700, "axis": "s", "core": "4673274155b817d5ffec29101310dcf8d06cf90e58052a3b2002bef3083e62bd", "fixed": 101, "numerators": true, "structure": "0d955bc2e9d6212a4bc2ba85ba18dfa369f1f659c880150297abf7ca264e7d2a"}, "structure_file_sha256": "7d272bc42ecc2bbc8a687bcad13210819f60f891137572343e62ac5f8aea87af"}
+PLAN {"N": 2300, "P": 2147483647, "calibration_N": 2700, "core": "swarm/X38/work/plane_campaign/2147483647/core.pkl", "core_sha": "4673274155b817d5ffec29101310dcf8d06cf90e58052a3b2002bef3083e62bd", "deg_g": 1398, "deg_s": 1093, "directory": "~/orcd/scratch/orch/mhd/swarm/X38/work/plane_campaign/2147483647/degasc", "entry_deg_g_bound": 20, "estimated_sampling_cpu_hours": 14.0780314185222, "extra": 20, "horizontal_sha": "c5f3e196ace82422442b27e2207b9e0afc941077b515058166f2433380b6d893", "order": "degasc", "sample_peak_KiB": 1846444, "sample_seconds": 35.715935945510864, "structure": "~/orcd/scratch/orch/mhd/swarm/X38/work/plane_campaign/2147483647/degasc/pruned.st", "structure_sha": "7d272bc42ecc2bbc8a687bcad13210819f60f891137572343e62ac5f8aea87af", "train": 1399}
+[    6.3s] struct: order degasc_rev, 1206 unknowns, 1057 equations, rank 1000, square system 1000 x 1000, t-degree of entries <= 28
+CONVERT 53 polynomials ['s1v', 'nr2', 'nr3', 'ni2', 'ni3'] P 2147483647 terms 88294 sha256 88953a5def88238c5db364baa67f57f67350b1aa9acce05d43b57dfae474c93e
+PRUNE_SAMPLE 0 P 2147483647 t 412445355 n 1000 nonzero 842 full_rows 902 bad_rows 0 solve_seconds 0.59
+PRUNE_SAMPLE 1 P 2147483647 t 1429480795 n 1000 nonzero 842 full_rows 902 bad_rows 0 solve_seconds 0.59
+PRUNED_SUPPORT 1000 to 842 per_cofactor [0, 0, 0, 0, 0, 0, 0, 90, 0, 0, 0, 53, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 53, 3, 11, 21, 33, 75, 0, 0, 0, 33, 0, 0, 0, 33, 53, 75, 125, 3, 21, 33, 75, 3, 3, 11, 21, 3, 11, 0]
+[   21.8s] struct: order degasc_rev, 842 unknowns, 902 equations, rank 842, square system 842 x 842, t-degree of entries <= 28
+CONVERT 53 polynomials ['s1v', 'nr2', 'nr3', 'ni2', 'ni3'] P 2147483647 terms 88294 sha256 88953a5def88238c5db364baa67f57f67350b1aa9acce05d43b57dfae474c93e
+REBIND n 842 system_sha256 88953a5def88238c5db364baa67f57f67350b1aa9acce05d43b57dfae474c93e
+[   57.0s] series: prime 0 (2147483647), t0 = 1181024430, 3300 coefficients, n = 842, nnz(B) = 2248640
+PADE P 2147483647 N 3300 n 842 seed 5 numerator 1400 denominator 1405 certain True
+PADE P 2147483647 N 3300 n 842 seed 6 numerator 1400 denominator 1405 certain True
+ALL_NUMERATOR_TAILS_OK 842 maximum_degree 1400
+DENOMINATOR degree 1405 sha256 88ee73e9606cf899943bac30dc7714b4ced89dcdb357908827952a5b778bd0a6
+FULL_IDENTITY PASS P 2147483647 rows 902 bad_rows 0 active_columns 842 D_degree 1405 system_sha256 88953a5def88238c5db364baa67f57f67350b1aa9acce05d43b57dfae474c93e structure_sha256 05dbe20bba88016281edb674b7ccd5667b3e1bc21425fe61f08e7530523c9dc4 denominator_sha256 4a51ff1f80efa1fa0e73fea94b28f4febe6e01647c3f3e5754f17ee15f8a038f
+SAMPLE COMPLETE {"D_file": "h2.D.txt", "D_sha256": "4a51ff1f80efa1fa0e73fea94b28f4febe6e01647c3f3e5754f17ee15f8a038f", "P": 2147483647, "axis": "g", "degree": 1405, "fixed": 2, "full_line_identity": true, "key": "c642fbdfecea75672af5e0e8b5699654cc7992d85e0f4c4c9e05a9184073e8fe", "maxrss_kb": 1846488, "seconds": {"checking": 5.381100416183472, "convert": 12.619666337966919, "cpu": 39.673254, "series": 22.098398685455322, "total": 40.101216077804565}, "signature": {"N": 3300, "axis": "g", "core": "4673274155b817d5ffec29101310dcf8d06cf90e58052a3b2002bef3083e62bd", "fixed": 2, "structure": "9157c91ff7c4aacb2fc71c6bc83482e351b55ed03aef949c708e68d0cdd6ea8d"}, "structure_file_sha256": "7da76135623c7d784708238ed858af6aa9e1e244dabc942113ee21f4ae397729"}
+CONVERT 53 polynomials ['s1v', 'nr2', 'nr3', 'ni2', 'ni3'] P 2147483647 terms 88258 sha256 e75115a50d525b0c0c210359300047ba5edcbf966b51091450a738169ad28d81
+REBIND n 842 system_sha256 e75115a50d525b0c0c210359300047ba5edcbf966b51091450a738169ad28d81
+[   96.9s] series: prime 0 (2147483647), t0 = 1181024430, 3300 coefficients, n = 842, nnz(B) = 2248640
+PADE P 2147483647 N 3300 n 842 seed 5 numerator 1400 denominator 1405 certain True
+PADE P 2147483647 N 3300 n 842 seed 6 numerator 1400 denominator 1405 certain True
+ALL_NUMERATOR_TAILS_OK 842 maximum_degree 1400
+DENOMINATOR degree 1405 sha256 949b80816806611f9c3fc4ba39fbbb484f9a7e298a26f5bdafa5fe01d989cd39
+FULL_IDENTITY PASS P 2147483647 rows 902 bad_rows 0 active_columns 842 D_degree 1405 system_sha256 e75115a50d525b0c0c210359300047ba5edcbf966b51091450a738169ad28d81 structure_sha256 27c2e5859b27cc7a230c1c7a767cdf2e646ef5829fd02f9dd336a26b3120f37a denominator_sha256 310be290a398431f1c4eb720ef1ac7dd288a6150f938ff17189d60c57b2a946a
+SAMPLE COMPLETE {"D_file": "h3.D.txt", "D_sha256": "310be290a398431f1c4eb720ef1ac7dd288a6150f938ff17189d60c57b2a946a", "P": 2147483647, "axis": "g", "degree": 1405, "fixed": 3, "full_line_identity": true, "key": "afcca10fd41ad4b908ca80dbf0caa117324809286cc6383106bbe4107807b80f", "maxrss_kb": 1846488, "seconds": {"checking": 5.3470680713653564, "convert": 12.775549173355103, "cpu": 39.68013500000001, "series": 21.81306290626526, "total": 39.96332383155823}, "signature": {"N": 3300, "axis": "g", "core": "4673274155b817d5ffec29101310dcf8d06cf90e58052a3b2002bef3083e62bd", "fixed": 3, "structure": "9157c91ff7c4aacb2fc71c6bc83482e351b55ed03aef949c708e68d0cdd6ea8d"}, "structure_file_sha256": "7da76135623c7d784708238ed858af6aa9e1e244dabc942113ee21f4ae397729"}
+CONVERT 53 polynomials ['s1v', 'nr2', 'nr3', 'ni2', 'ni3'] P 2147483647 terms 71812 sha256 9dce10dc72715ea11b49b1cf33283735d929ed806c1baa800765ae68454a48c2
+REBIND n 842 system_sha256 9dce10dc72715ea11b49b1cf33283735d929ed806c1baa800765ae68454a48c2
+[  132.9s] series: prime 0 (2147483647), t0 = 1181024430, 2700 coefficients, n = 842, nnz(B) = 2248640
+PADE P 2147483647 N 2700 n 842 seed 5 numerator 1095 denominator 1096 certain True
+PADE P 2147483647 N 2700 n 842 seed 6 numerator 1095 denominator 1096 certain True
+ALL_NUMERATOR_TAILS_OK 842 maximum_degree 1095
+DENOMINATOR degree 1096 sha256 e6a1a2d13bab612209a3d407ab86608c7e4e4df223227332920c308fd49b3d89
+FULL_IDENTITY PASS P 2147483647 rows 902 bad_rows 0 active_columns 842 D_degree 1096 system_sha256 9dce10dc72715ea11b49b1cf33283735d929ed806c1baa800765ae68454a48c2 structure_sha256 bd9d638d52024cc7fd81381aa1e0f88b0483eafb5e60878a807f684e6d202399 denominator_sha256 7710896c9e09d4597f8fc368766694409242c4c78d411234fe5bd871b635caea
+SAMPLE COMPLETE {"D_file": "v101.D.txt", "D_sha256": "7710896c9e09d4597f8fc368766694409242c4c78d411234fe5bd871b635caea", "P": 2147483647, "axis": "s", "degree": 1096, "fixed": 101, "full_line_identity": true, "key": "96d0f3ddb75764f678b3696807f497c650bd5c5c10f5dee69808a2739c38371a", "maxrss_kb": 1846488, "numerator_center": 1181024430, "numerator_count": 842, "numerator_file": "v101.N.npz", "numerator_sha256": "b22273bdb5b638573351d7b11858759df2f6111ad6a1d0288fdc673a0164d55a", "numerator_width": 1096, "seconds": {"checking": 4.4157936573028564, "convert": 12.367027759552002, "cpu": 35.100578999999996, "series": 18.20815658569336, "total": 35.52209544181824}, "signature": {"N": 2700, "axis": "s", "core": "4673274155b817d5ffec29101310dcf8d06cf90e58052a3b2002bef3083e62bd", "fixed": 101, "numerators": true, "structure": "9157c91ff7c4aacb2fc71c6bc83482e351b55ed03aef949c708e68d0cdd6ea8d"}, "structure_file_sha256": "7da76135623c7d784708238ed858af6aa9e1e244dabc942113ee21f4ae397729"}
+PLAN {"N": 2300, "P": 2147483647, "calibration_N": 2700, "core": "swarm/X38/work/plane_campaign/2147483647/core.pkl", "core_sha": "4673274155b817d5ffec29101310dcf8d06cf90e58052a3b2002bef3083e62bd", "deg_g": 1405, "deg_s": 1096, "directory": "~/orcd/scratch/orch/mhd/swarm/X38/work/plane_campaign/2147483647/degasc_rev", "entry_deg_g_bound": 20, "estimated_sampling_cpu_hours": 14.070696694453558, "extra": 20, "horizontal_sha": "4a51ff1f80efa1fa0e73fea94b28f4febe6e01647c3f3e5754f17ee15f8a038f", "order": "degasc_rev", "sample_peak_KiB": 1846488, "sample_seconds": 35.52209544181824, "structure": "~/orcd/scratch/orch/mhd/swarm/X38/work/plane_campaign/2147483647/degasc_rev/pruned.st", "structure_sha": "7da76135623c7d784708238ed858af6aa9e1e244dabc942113ee21f4ae397729", "train": 1406}
+[    6.3s] struct: order degasc_r7, 1206 unknowns, 1057 equations, rank 1000, square system 1000 x 1000, t-degree of entries <= 28
+CONVERT 53 polynomials ['s1v', 'nr2', 'nr3', 'ni2', 'ni3'] P 2147483647 terms 88294 sha256 88953a5def88238c5db364baa67f57f67350b1aa9acce05d43b57dfae474c93e
+PRUNE_SAMPLE 0 P 2147483647 t 412445355 n 1000 nonzero 844 full_rows 902 bad_rows 0 solve_seconds 0.61
+PRUNE_SAMPLE 1 P 2147483647 t 1429480795 n 1000 nonzero 844 full_rows 902 bad_rows 0 solve_seconds 0.6
+PRUNED_SUPPORT 1000 to 844 per_cofactor [0, 0, 0, 0, 0, 0, 0, 98, 0, 0, 0, 52, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 53, 3, 11, 21, 33, 75, 0, 0, 0, 33, 0, 0, 0, 33, 52, 75, 121, 3, 21, 33, 75, 3, 3, 11, 21, 3, 11, 0]
+[   21.8s] struct: order degasc_r7, 844 unknowns, 902 equations, rank 844, square system 844 x 844, t-degree of entries <= 28
+CONVERT 53 polynomials ['s1v', 'nr2', 'nr3', 'ni2', 'ni3'] P 2147483647 terms 88294 sha256 88953a5def88238c5db364baa67f57f67350b1aa9acce05d43b57dfae474c93e
+REBIND n 844 system_sha256 88953a5def88238c5db364baa67f57f67350b1aa9acce05d43b57dfae474c93e
+[   57.7s] series: prime 0 (2147483647), t0 = 1181024430, 3300 coefficients, n = 844, nnz(B) = 2251220
+PADE P 2147483647 N 3300 n 844 seed 5 numerator 1400 denominator 1405 certain True
+PADE P 2147483647 N 3300 n 844 seed 6 numerator 1400 denominator 1405 certain True
+ALL_NUMERATOR_TAILS_OK 844 maximum_degree 1400
+DENOMINATOR degree 1405 sha256 7a26db2fae8436d9d1860e2e876614b6da8de82d69b8753b6f9ad7baf7f1ef72
+FULL_IDENTITY PASS P 2147483647 rows 902 bad_rows 0 active_columns 844 D_degree 1405 system_sha256 88953a5def88238c5db364baa67f57f67350b1aa9acce05d43b57dfae474c93e structure_sha256 99e0e0cff2ca2a9ad950872db730a7ccd42f774d0a521df5a8f4750e27915be7 denominator_sha256 56d51ee74e717b449f9afecc4ebaab989c965e4c24c5e4fab93b3426dbebca49
+SAMPLE COMPLETE {"D_file": "h2.D.txt", "D_sha256": "56d51ee74e717b449f9afecc4ebaab989c965e4c24c5e4fab93b3426dbebca49", "P": 2147483647, "axis": "g", "degree": 1405, "fixed": 2, "full_line_identity": true, "key": "abacf0ec7de1868a049a5d493717df4bfbbd532f56d559b3d5fb352a8da10433", "maxrss_kb": 1846264, "seconds": {"checking": 5.394046306610107, "convert": 12.972211837768555, "cpu": 40.169557, "series": 22.426231145858765, "total": 40.809478998184204}, "signature": {"N": 3300, "axis": "g", "core": "4673274155b817d5ffec29101310dcf8d06cf90e58052a3b2002bef3083e62bd", "fixed": 2, "structure": "14af412cc97540d700b9a2c4bee5e639ee5704918e831cdcb5fa7c53d1c64b37"}, "structure_file_sha256": "a865791510e77904738364cd07770d77db4d6e17e23773d3fd376ea170ea3a02"}
+CONVERT 53 polynomials ['s1v', 'nr2', 'nr3', 'ni2', 'ni3'] P 2147483647 terms 88258 sha256 e75115a50d525b0c0c210359300047ba5edcbf966b51091450a738169ad28d81
+REBIND n 844 system_sha256 e75115a50d525b0c0c210359300047ba5edcbf966b51091450a738169ad28d81
+[   97.8s] series: prime 0 (2147483647), t0 = 1181024430, 3300 coefficients, n = 844, nnz(B) = 2251220
+PADE P 2147483647 N 3300 n 844 seed 5 numerator 1400 denominator 1405 certain True
+PADE P 2147483647 N 3300 n 844 seed 6 numerator 1400 denominator 1405 certain True
+ALL_NUMERATOR_TAILS_OK 844 maximum_degree 1400
+DENOMINATOR degree 1405 sha256 659b8c62fe44b7f5381a95b93d551e89847a7c51f9556ceb046499a9b167b120
+FULL_IDENTITY PASS P 2147483647 rows 902 bad_rows 0 active_columns 844 D_degree 1405 system_sha256 e75115a50d525b0c0c210359300047ba5edcbf966b51091450a738169ad28d81 structure_sha256 1226423e5a2845d813b1eb33455fc2e211e52c37e35d1af347c0583d51b73c54 denominator_sha256 69023f2ccdfb2876e97aab9ae4acf5b58774070ae5b1e0ad6602ef693d03cca5
+SAMPLE COMPLETE {"D_file": "h3.D.txt", "D_sha256": "69023f2ccdfb2876e97aab9ae4acf5b58774070ae5b1e0ad6602ef693d03cca5", "P": 2147483647, "axis": "g", "degree": 1405, "fixed": 3, "full_line_identity": true, "key": "09341088ab90a825e3a33a0acd6f27604597f6fbc6c8469f525869f1a1cb525a", "maxrss_kb": 1846264, "seconds": {"checking": 5.364570617675781, "convert": 12.697972297668457, "cpu": 39.599523000000005, "series": 21.90400743484497, "total": 40.012649059295654}, "signature": {"N": 3300, "axis": "g", "core": "4673274155b817d5ffec29101310dcf8d06cf90e58052a3b2002bef3083e62bd", "fixed": 3, "structure": "14af412cc97540d700b9a2c4bee5e639ee5704918e831cdcb5fa7c53d1c64b37"}, "structure_file_sha256": "a865791510e77904738364cd07770d77db4d6e17e23773d3fd376ea170ea3a02"}
+CONVERT 53 polynomials ['s1v', 'nr2', 'nr3', 'ni2', 'ni3'] P 2147483647 terms 71812 sha256 9dce10dc72715ea11b49b1cf33283735d929ed806c1baa800765ae68454a48c2
+REBIND n 844 system_sha256 9dce10dc72715ea11b49b1cf33283735d929ed806c1baa800765ae68454a48c2
+[  134.0s] series: prime 0 (2147483647), t0 = 1181024430, 2700 coefficients, n = 844, nnz(B) = 2251220
+PADE P 2147483647 N 2700 n 844 seed 5 numerator 1093 denominator 1094 certain True
+PADE P 2147483647 N 2700 n 844 seed 6 numerator 1093 denominator 1094 certain True
+ALL_NUMERATOR_TAILS_OK 844 maximum_degree 1093
+DENOMINATOR degree 1094 sha256 4abe8a5a054bdfe6268e49635281d06f52e8fbce84db0fed274c541f9e42bebf
+FULL_IDENTITY PASS P 2147483647 rows 902 bad_rows 0 active_columns 844 D_degree 1094 system_sha256 9dce10dc72715ea11b49b1cf33283735d929ed806c1baa800765ae68454a48c2 structure_sha256 ad3541a9287284abb1b2296374beee51ac41e68820676fd0042d07aeb93e0142 denominator_sha256 82fd968f1e424ff033eaf961cf9d6f187c6ed519fa051f98425ea6566718d35b
+SAMPLE COMPLETE {"D_file": "v101.D.txt", "D_sha256": "82fd968f1e424ff033eaf961cf9d6f187c6ed519fa051f98425ea6566718d35b", "P": 2147483647, "axis": "s", "degree": 1094, "fixed": 101, "full_line_identity": true, "key": "c854ef2c6cc480f5a2c36f9d7a582bb4d79a27dea1dc7332cc4508956ba66e7b", "maxrss_kb": 1846264, "numerator_center": 1181024430, "numerator_count": 844, "numerator_file": "v101.N.npz", "numerator_sha256": "23a22386b41de47f715557857b7bf6e35b9065394b842db7e9d7abb5ec2352d7", "numerator_width": 1094, "seconds": {"checking": 4.429044008255005, "convert": 12.380695343017578, "cpu": 35.293162000000024, "series": 18.32388949394226, "total": 35.69260621070862}, "signature": {"N": 2700, "axis": "s", "core": "4673274155b817d5ffec29101310dcf8d06cf90e58052a3b2002bef3083e62bd", "fixed": 101, "numerators": true, "structure": "14af412cc97540d700b9a2c4bee5e639ee5704918e831cdcb5fa7c53d1c64b37"}, "structure_file_sha256": "a865791510e77904738364cd07770d77db4d6e17e23773d3fd376ea170ea3a02"}
+PLAN {"N": 2300, "P": 2147483647, "calibration_N": 2700, "core": "swarm/X38/work/plane_campaign/2147483647/core.pkl", "core_sha": "4673274155b817d5ffec29101310dcf8d06cf90e58052a3b2002bef3083e62bd", "deg_g": 1405, "deg_s": 1094, "directory": "~/orcd/scratch/orch/mhd/swarm/X38/work/plane_campaign/2147483647/degasc_r7", "entry_deg_g_bound": 20, "estimated_sampling_cpu_hours": 14.138237904575137, "extra": 20, "horizontal_sha": "56d51ee74e717b449f9afecc4ebaab989c965e4c24c5e4fab93b3426dbebca49", "order": "degasc_r7", "sample_peak_KiB": 1846264, "sample_seconds": 35.69260621070862, "structure": "~/orcd/scratch/orch/mhd/swarm/X38/work/plane_campaign/2147483647/degasc_r7/pruned.st", "structure_sha": "a865791510e77904738364cd07770d77db4d6e17e23773d3fd376ea170ea3a02", "train": 1406}
+rc=0 end 2026-11-21T10:31:06-05:00
+
