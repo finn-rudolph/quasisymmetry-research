@@ -20,8 +20,8 @@ jobs: `rounds/R9/JOBS.md`.
    eliminant completeness needs one small cluster job (M52 REVIEW, Open ends 2).
 2. (AX0)(i) mod p: chart Q = 0 at two primes (checked 20 Nov); chart AN gave no answer at 65521 and needs a
    reformulation (`swarm/M48/REVIEW.md`, Addendum 2026-11-20).
-3. Referee readings still missing (job logs only): M47 G4 / G4G (interpolated export; three untested quadratic guards
-   of chart nr3); M48 chart B at 65519 (compare the regenerated input with the logged sha256 5250f2ec).
+3. Referee reading still missing (job logs only): M47 G4 / G4G (interpolated export; three untested quadratic guards
+   of chart nr3). (M48 chart B at 65519: checked 20 Nov.)
 4. Optional: CEN3 at 65519 (a one-parameter cluster job), for one common second prime (AXP2b's line now has 65519 by X37's
    chart).
 
