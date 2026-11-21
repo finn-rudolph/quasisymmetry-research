@@ -1,9 +1,9 @@
-Last updated 2026-11-21 09:46 by M61 (Claude Opus 5.5)
+Last updated 2026-11-21 09:49 by M61 (Claude Opus 5.5)
 
 # M61 notes
 
-Status: step 1 nearly done (planted control and chart B on g0 = 6 running, `step1b.sh`); then step 3a (generic line
-l1 at 65521 + three order variants, `step3a.sh`), chained in scratch `chain1.sh` (09:45-).
+Status: step 1 DONE (deliverable 1). Step 3a running (generic line l1 at 65521, then three order variants on l1:
+params-last, (3,5,1,2,2), (4,8,2,2,4); `step3a.sh` in scratch, started 09:47).
 
 ## Setup
 - Generator `chart61.py` (copy of `prior/chart61.py`, ROOT fixed, default scratch dir `$M61_SCR` or
@@ -33,6 +33,17 @@ l1 at 65521 + three order variants, `step3a.sh`), chained in scratch `chain1.sh`
   profile (40148 pairs reduced, largest matrix 115004 x 118983 at degree 21). `runs/log_lANr_g6_k25112_p65519.txt`.
   CLAIM (two primes). With chart B on g0 = 6 (M52: `[1]` at both primes; rerun in step1b) and the same E0 and L'
   (lcheck): the first target on g0 = 6, h0 (8h0 + 6) != 0, mod 65521 and 65519 (deliverable 1).
+- 09:46 Planted line control (brief step 1; K64-type plant of M52 Sec. 4): chart B of the stage-9 rows on g0 = 6
+  at 65521 (input = M52's `lBr9_g6.ms`, sha256 bb946849...), exact linear algebra -l 2, -t 4 -m 300: vdim 1124 (33 s);
+  a2v=2: 2248 = 2 x 1124 (18.6 s); a2v=2, nr3=2: 4496 = 4 x 1124 (12.9 s); a2v=2, a3v=2, nr3=2: 8992 = 8 x 1124 (7.0 s, 119 MB). The weighted writer/solver/parser path
+  returns the planted finite set exactly, x prod w. `runs/log_ctrlB9_g6_*.txt`. exact identity (mod p count).
+  Observation: the larger the weights, the FASTER (33 -> 18.6 -> 12.9 -> 7.0 s) although the point count grows 8x.
+- 09:47 Chart B on g0 = 6 rerun with this generator: inputs identical to M52's (65521 1d757b93..., 65519
+  7757d34b...), `[1]` in 17.0 s and 17.3 s (-t 4 -l 44 -m 300). `runs/log_lBr_g6_p*.txt`.
+- DELIVERABLE 1 (CLAIM, two primes, one engine: qexp + M52's core + msolve): the first target of (ii-a) at stage 10
+  on the line g0 = 6 with h0 (8h0 + 6) != 0 holds mod 65521 and 65519: chart B `[1]`, chart AN (weighted
+  (2,5,1,1,2)) `[1]`, both charts split on E0 = c4 with the same L'. (h0 = 0 and h0 = -3/4 belong to the guard-line
+  pieces.) Cross-checks pending: X37's first chart (second formulation, same exporter) and pcross (step 2).
 - 09:40 `core61.py` (copy of M52's core.py, output dir configurable) rebuilds the core byte-identically (f45b0a4a...,
   24 s): the cluster generator can build the core into its own output directory.
 - Weighted plane input (2,4,1,1,2), 65521: sha256 d2b7b5545995ed8e..., 2.26 MB.

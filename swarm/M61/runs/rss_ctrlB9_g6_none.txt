@@ -1,0 +1,3 @@
+# elapsed_s rss_mb last_flushed_f4_row (ctrlB9_g6_none.ms)
+     15    321 deg 16 sel 95 pairs 100 mat 33759x52356 new 19 zero 76
+     30    538 deg 10 sel 120 pairs 131 mat 2628x6162 new 55 zero 65
