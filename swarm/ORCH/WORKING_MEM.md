@@ -1,4 +1,4 @@
-Last updated 2026-11-21 10:18 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-21 10:24 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -22,7 +22,8 @@ full `render`); lessons: `knowledge/INDEX.md`; round 8's record: `rounds/R8/RESU
 
 - M62 (CORE10 = M50's core) ended 09:38, stop criterion met; its referee (Opus xhigh, cores 4-7) running since
   09:39; then review the diff (`git diff knowledge/ rounds/R9/IDEAS.md`), commit, tell the user.
-- Lanes: M63 (U1; Fable max, cores 12-15) and M61 running. X38 ((AX)(i), plane h0 = 3 by stage-11 certificates;
+- M63 (U1; Fable) ended 10:24; its referee (Opus xhigh, cores 12-15) running; then review the diff, commit, tell
+  the user. M61 running. X38 ((AX)(i), plane h0 = 3 by stage-11 certificates;
   Astra ultra, cores 8-11) idle since 10:16 after its resumed turn (custom resume message in
   `swarm/.state/X38.resume_msg.txt`; the launcher exits when result.md exists, so resume with `codex exec resume
   <thread>` as done at 09:46). Its request X38/plane_closure runs in five gated steps (`swarm/X38/cluster/README.md`):
