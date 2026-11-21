@@ -1,4 +1,4 @@
-Last updated 2026-11-21 18:08 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-21 18:11 by the orchestrator (Claude Opus 5.5)
 
 # Orchestrator working memory
 
@@ -37,11 +37,11 @@ full `render`); lessons: `knowledge/INDEX.md`; round 8's record: `rounds/R8/RESU
 - X39 and M64 refereed and committed (0c4cf23). M61/IIA10W running (65519: 4 h 47 at 18:03, 36.9 GB; 65521 restarted
   14:40; caps about 12:40 and 14:00 on 22 Nov); watcher running (`WATCH_IGNORE=' K1-| M41_(iia|i|iib)_| M41-cen3|
   M41-CEN3| X38-'`).
-- Proposed to the user (18:10), not yet chosen: lanes (1) (AX)(i) over R from the five functionals (U4, R10 I10;
-  Fable), (2) transport of the obstruction on the actual stage-9 cover (I20, U11, U10; Astra), (3) the non-symmetric
-  sector (I16; Theorem G; Fable), (4) (ii-a) first target over Q only if M61's plane closes (Opus); and closing round 9
-  after the referees and cluster answers (RESULTS.md "what we understand now"). M64's referee suggests I22 (two charts
-  instead of the 8h0 + g0 guard line) and I24 (census of triples / quadruples of the five functions, minutes).
+- The user (18:11): briefs for lanes 1 and 2. Brief agents (Opus xhigh) running: M65 ((AX)(i) over R from the five
+  functionals, U4, R10 I10, I24; Fable max, cores 12-15) and X40 (transport of the obstruction on the actual stage-9
+  cover, I20, U11, U10, U9; Astra ultra, cores 4-7). Then read, show the user, launch on the go. Next free IDs: M66,
+  X41 (codex_lane.sh accepts X1..X40: extend its list before X41). Still offered: the non-symmetric sector (I16),
+  (ii-a) over Q after M61, closing round 9; M64's referee suggests I22, I24.
 - Cancelling or otherwise destroying cluster jobs: only on the user's explicit go. `mit_normal` showed week-long
   start estimates on 20 Nov; `mit_preemptable` starts fast but restarts long jobs from scratch.
 

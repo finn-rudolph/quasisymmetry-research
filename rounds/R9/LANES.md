@@ -1,4 +1,4 @@
-Last updated 2026-11-21 18:08 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-21 18:11 by the orchestrator (Claude Opus 5.5)
 
 # Round 9: lanes
 
@@ -68,7 +68,7 @@ Parked: quantitative rigidity from certificates (`IDEAS.md` 1); (AX0_M), M = 3-5
 
 ## Lanes
 
-Next free IDs: M65 (Claude), X40 (Codex).
+Next free IDs: M66 (Claude), X41 (Codex).
 
 | ID | Question | Model, cores | Started | State |
 |---|---|---|---|---|
