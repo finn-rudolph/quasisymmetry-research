@@ -1,0 +1,56 @@
+level 3: 16 invariant unknowns, rank 12, kernel 4 (0.0s)
+level 4: 20 invariant unknowns, rank 15, kernel 5 (0.0s)
+background through level 4: all equations of levels <= 4 hold identically (0.0s)
+q = 2[x^2]u_z = -4*h*s - 2*a3;  [x^2]u_y = a1;  [xy]u_x = -2*a2;  [x^2y]chi = h - 1/4*g - 3*a0
+Columns built through 17
+STRATUM generic hgs ['2', '3', '5']
+L 9 rank 4 K 5 all_inter 0 admissible_span 0 new_valid 5 parts x:0,xx:0,yy:0,yz:0,zz:0
+L 10 rank 4 K 5 all_inter 4 admissible_span 4 new_valid 1 parts x:4,xx:0,yy:0,yz:0,zz:0
+L 11 rank 4 K 12 all_inter 12 admissible_span 10 new_valid 2 parts x:4,xx:4,yy:4,yz:5,zz:5
+L 12 rank 4 K 12 all_inter 12 admissible_span 11 new_valid 1 parts x:11,xx:4,yy:4,yz:5,zz:5
+L 13 rank 4 K 21 all_inter 21 admissible_span 20 new_valid 1 parts x:11,xx:11,yy:11,yz:12,zz:12
+L 14 rank 4 K 21 all_inter 21 admissible_span 20 new_valid 1 parts x:20,xx:11,yy:11,yz:12,zz:12
+L 15 rank 4 K 32 all_inter 32 admissible_span 31 new_valid 1 parts x:20,xx:20,yy:20,yz:21,zz:21
+L 16 rank 4 K 32 all_inter 32 admissible_span 31 new_valid 1 parts x:31,xx:20,yy:20,yz:21,zz:21
+L 17 rank 4 K 45 all_inter 45 admissible_span 44 new_valid 1 parts x:31,xx:31,yy:31,yz:32,zz:32
+STRATUM s0 hgs ['2', '3', '0']
+L 9 rank 4 K 5 all_inter 4 admissible_span 4 new_valid 1 parts x:1,xx:1,yy:1,yz:1,zz:1
+L 10 rank 4 K 5 all_inter 5 admissible_span 5 new_valid 0 parts x:5,xx:1,yy:1,yz:1,zz:1
+L 11 rank 4 K 12 all_inter 11 admissible_span 11 new_valid 1 parts x:5,xx:5,yy:5,yz:5,zz:5
+L 12 rank 4 K 12 all_inter 12 admissible_span 12 new_valid 0 parts x:12,xx:5,yy:5,yz:5,zz:5
+L 13 rank 4 K 21 all_inter 21 admissible_span 21 new_valid 0 parts x:12,xx:12,yy:12,yz:12,zz:12
+L 14 rank 4 K 21 all_inter 21 admissible_span 21 new_valid 0 parts x:21,xx:12,yy:12,yz:12,zz:12
+L 15 rank 4 K 32 all_inter 32 admissible_span 32 new_valid 0 parts x:21,xx:21,yy:21,yz:21,zz:21
+L 16 rank 4 K 32 all_inter 32 admissible_span 32 new_valid 0 parts x:32,xx:21,yy:21,yz:21,zz:21
+L 17 rank 4 K 45 all_inter 45 admissible_span 45 new_valid 0 parts x:32,xx:32,yy:32,yz:32,zz:32
+STRATUM h0 hgs ['0', '3', '5']
+L 9 rank 3 K 6 all_inter 4 admissible_span 4 new_valid 2 parts x:1,xx:1,yy:1,yz:1,zz:1
+L 10 rank 3 K 6 all_inter 6 admissible_span 6 new_valid 0 parts x:6,xx:1,yy:1,yz:1,zz:1
+L 11 rank 3 K 13 all_inter 13 admissible_span 13 new_valid 0 parts x:6,xx:6,yy:6,yz:6,zz:6
+L 12 rank 3 K 13 all_inter 13 admissible_span 13 new_valid 0 parts x:13,xx:6,yy:6,yz:6,zz:6
+L 13 rank 3 K 22 all_inter 22 admissible_span 22 new_valid 0 parts x:13,xx:13,yy:13,yz:13,zz:13
+L 14 rank 3 K 22 all_inter 22 admissible_span 22 new_valid 0 parts x:22,xx:13,yy:13,yz:13,zz:13
+L 15 rank 3 K 33 all_inter 33 admissible_span 33 new_valid 0 parts x:22,xx:22,yy:22,yz:22,zz:22
+L 16 rank 3 K 33 all_inter 33 admissible_span 33 new_valid 0 parts x:33,xx:22,yy:22,yz:22,zz:22
+L 17 rank 3 K 46 all_inter 46 admissible_span 46 new_valid 0 parts x:33,xx:33,yy:33,yz:33,zz:33
+STRATUM 2h+s0 hgs ['2', '3', '-4']
+L 9 rank 4 K 5 all_inter 0 admissible_span 0 new_valid 5 parts x:0,xx:0,yy:0,yz:0,zz:0
+L 10 rank 4 K 5 all_inter 4 admissible_span 4 new_valid 1 parts x:4,xx:0,yy:0,yz:0,zz:0
+L 11 rank 4 K 12 all_inter 12 admissible_span 10 new_valid 2 parts x:4,xx:4,yy:4,yz:5,zz:5
+L 12 rank 4 K 12 all_inter 12 admissible_span 11 new_valid 1 parts x:11,xx:4,yy:4,yz:5,zz:5
+L 13 rank 4 K 21 all_inter 21 admissible_span 20 new_valid 1 parts x:11,xx:11,yy:11,yz:12,zz:12
+L 14 rank 4 K 21 all_inter 21 admissible_span 20 new_valid 1 parts x:20,xx:11,yy:11,yz:12,zz:12
+L 15 rank 4 K 32 all_inter 32 admissible_span 31 new_valid 1 parts x:20,xx:20,yy:20,yz:21,zz:21
+L 16 rank 4 K 32 all_inter 32 admissible_span 31 new_valid 1 parts x:31,xx:20,yy:20,yz:21,zz:21
+L 17 rank 4 K 45 all_inter 45 admissible_span 44 new_valid 1 parts x:31,xx:31,yy:31,yz:32,zz:32
+STRATUM s0omega0 hgs ['2', '3', '0']
+L 9 rank 3 K 6 all_inter 4 admissible_span 4 new_valid 2 parts x:1,xx:1,yy:1,yz:1,zz:1
+L 10 rank 3 K 6 all_inter 6 admissible_span 6 new_valid 0 parts x:6,xx:1,yy:1,yz:1,zz:1
+L 11 rank 3 K 13 all_inter 13 admissible_span 13 new_valid 0 parts x:6,xx:6,yy:6,yz:6,zz:6
+L 12 rank 3 K 13 all_inter 13 admissible_span 13 new_valid 0 parts x:13,xx:6,yy:6,yz:6,zz:6
+L 13 rank 3 K 22 all_inter 22 admissible_span 22 new_valid 0 parts x:13,xx:13,yy:13,yz:13,zz:13
+L 14 rank 3 K 22 all_inter 22 admissible_span 22 new_valid 0 parts x:22,xx:13,yy:13,yz:13,zz:13
+L 15 rank 3 K 33 all_inter 33 admissible_span 33 new_valid 0 parts x:22,xx:22,yy:22,yz:22,zz:22
+L 16 rank 3 K 33 all_inter 33 admissible_span 33 new_valid 0 parts x:33,xx:22,yy:22,yz:22,zz:22
+L 17 rank 3 K 46 all_inter 46 admissible_span 46 new_valid 0 parts x:33,xx:33,yy:33,yz:33,zz:33
+DONE
