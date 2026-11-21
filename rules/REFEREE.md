@@ -1,4 +1,4 @@
-Last updated 2026-11-20 21:28 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 21:56 by the user (committed by the orchestrator, Claude Opus 5.5)
 
 # Rules for referees and prior-art checkers
 
@@ -23,9 +23,9 @@ Input: the lane's `swarm/<ID>/MISSION.md`, `result.md`, `NOTES.md`, its proofs a
      kind, group, tags), new or changed evidence entries (level, grade, the verdict quoted with its number, scope,
      `depends_on`, `checked_by`), status changes, `supersedes` for a restated statement; touch only facts within your
      review's scope; run `swarm/sw facts check` until it passes; list the changed facts here by id and title.
-   - **Knowledge changes** (policy of 20 Nov): only lessons that would change a future decision (an approach that
+   - **Knowledge changes**: only lessons that would change a future decision (an approach that
      failed and why, with its scope; a method that worked; a tool pitfall). Prefer the replacement text of an existing
-     entry (rewrite it; never an "Update" bullet); a new entry only when none fits (at most two), in the entry format.
+     entry (rewrite it; never an "Update" bullet); a new entry only when none fits, in the entry format.
      Plus one line per open statement the lane worked on for the attempts ledger (formulation, where it stopped,
      scope, pointer). Make these changes yourself in `knowledge/` (entry, its index line, `attempts.md`, a row in
      `review_log.md`) and list them here.

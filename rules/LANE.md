@@ -1,4 +1,4 @@
-Last updated 2026-11-20 14:17 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 21:56 by the user (committed by the orchestrator, Claude Opus 5.5)
 
 # Rules for lanes
 
@@ -34,11 +34,12 @@ If `swarm/<ID>/NOTES.md` exists, continue from it; do not redo it.
    lane's work without a new angle; check `knowledge/attempts.md` and `knowledge/INDEX.md` first.
 7. **End.** Stop when (a) you have a verified `FOUND` or a complete proof, (b) your context is nearly used up, or
    (c) every variant is dead. Before stopping write `swarm/<ID>/result.md` (results with evidence levels and files,
-   what failed and why, open ends, pending cluster requests), sync, and return a final message of at most 12 lines.
+   what failed and why, open ends, pending cluster requests), sync, and return a short final message.
    An exploration lane (its brief says so) has no required result: it stops when its ideas are explored or (b)
-   applies, and its `result.md` records what it tried, what it observed and what it suggests. Every lane's `result.md`
-   has a short section "What this says about the structure" (graded, usually heuristic; policy of 20 Nov) and lists
-   the new ideas and the observations it could not explain; the orchestrator carries them into the round's
+   applies, and its `result.md` records what it tried, what it observed and what it suggests. For the suggestions, 
+   you should think about the next promising routes to explore and other possible uses of any tools you developed.
+   Every lane's `result.md` has a short section "What this says about the structure" (graded, usually heuristic) and 
+   lists the new ideas and the observations it could not explain; the orchestrator carries them into the round's
    `IDEAS.md`. A lane that has stopped is not restarted.
 
 ## Cluster requests

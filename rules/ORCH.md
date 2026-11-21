@@ -1,4 +1,4 @@
-Last updated 2026-11-20 21:28 by the orchestrator (Claude Opus 5.5)
+Last updated 2026-11-20 21:56 by the user (committed by the orchestrator, Claude Opus 5.5)
 
 # Rules for the orchestrator
 
@@ -118,7 +118,7 @@ A round is a set of lanes the user starts together; the user decides when it end
   graph, each grade quoted from a named REVIEW verdict; the state of cluster jobs (IDs, running, times) lives only in
   `JOBS.md`, other files name the request (`M52/IIA10`); a lane's state in `LANES.md` is at most about 20 words plus a
   pointer; ideas live in the round's `IDEAS.md`; lessons in the knowledge base.
-- Knowledge graph (the user, 20 Nov; replaces the hand-written `STATUS.md`): one file per fact in `knowledge/graph/`
+- Knowledge graph: one file per fact in `knowledge/graph/`
   (schema and how to add or update a fact: `knowledge/graph/README.md`). Statements are frozen (a restated statement is
   a new fact with `supersedes`); evidence entries quote the REVIEW verdict they rest on; `depends_on` means "computes
   with", cross-checks go in `checked_by`; no job IDs or running states. Referees, cluster-result checkers and the agents
@@ -127,8 +127,8 @@ A round is a set of lanes the user starts together; the user decides when it end
   commits, and `swarm/sw facts check` must pass before every commit that touches the graph. The overview is generated,
   never written: `swarm/sw facts render --index` (what every agent reads at start), `--topic <tag>` and `show <id>` for
   detail, the full `render` for the orchestrator at a round's start and close, `revoke <id> --dry-run` to see what rests
-  on a fact. There is no per-round `STATUS.md` except the generated snapshot written at a round's close.
-- Knowledge base (policy of 20 Nov; migrated from `KNOWLEDGE.md` on 20 Nov, `knowledge/review_log.md`):
+  on a fact.
+- Knowledge base:
   - `knowledge/INDEX.md`, always read: one line per entry with its number, tags, the lesson in one
     sentence with its scope, and a pointer; tool pitfalls that can silently falsify a result, stated in full.
   - Three topic files, read on demand: `mathematics.md`, `methods.md` (methods and tools: Gröbner bases, msolve,
@@ -138,12 +138,14 @@ A round is a set of lanes the user starts together; the user decides when it end
   - `knowledge/review_log.md`: one table per review; a removed entry keeps a row there (reason, recovering commit).
   Lessons and attempts only, never results (those are in the knowledge graph). When an entry changes, rewrite it; do
   not append updates. Reviewed at every round's close ("A round's life").
-- No hard size limits for files (the user, 20 Nov): every agent judges critically whether what it writes is sensible
+- No hard size limits for files: every agent judges critically whether what it writes is sensible
   and relevant for its reader, says each thing once, points to sources instead of restating them, and leaves out what
   no future decision needs. The cleanup cycles ("A round's life") remove what has become irrelevant. Technical limits
   stay: a bulletin line is cut at 300 characters by `swarm/sw`; nothing larger than 2 MB in git.
 - `WORKING_MEM.md`: short, rewritten (not appended) at every change of state. `INDEX.md`: when a file or
   directory is added or removed.
 - The orchestrator's memory files outside the repository only point to `INDEX.md` and `WORKING_MEM.md`.
-- Commit only named paths, never `git commit -a`: running lanes edit tracked files concurrently (19 Nov: an ORCH
-  commit swept up M59's unfinished `result.md` / `theorem.md`).
+- Commit only named paths, never `git commit -a`: running lanes edit tracked files concurrently.
+- On a policy change: If there is a good reason and it is relevant to the future, it might be appropriate to briefly 
+  note the reason for the policy change next to it. But in general, do not mention when the change happened or which 
+  old rule is superseded, unless there is a specific reason this information is relevant in the future.
