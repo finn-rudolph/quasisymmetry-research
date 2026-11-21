@@ -6,6 +6,7 @@ the stratum; this is such a rank count for the unit (parameter-only) pivots.
 usage (repository root): swarm/sw run M64 swarm/M64/strata.py L h0 g0 s0 [p0 = h,g,s base point for the pivot test]
    e.g.  strata.py 9 sym sym 0 1,-2,0      (the stratum s0 = 0)
          strata.py 9 0 sym sym 0,-2,3/2    (the stratum h0 = 0)
+         M64_N2ZERO=1 strata.py 9 sym '*-16' 0 1,0,0 s1v   ((ii-b) on 16 h0 + g0 = 0: s0 = nr2 = ni2 = 0, guard s1 != 0)
 """
 import sys, os, time
 from fractions import Fraction
@@ -33,7 +34,8 @@ def prim(f):
 
 
 t0 = time.time()
-E = qexp.QEng(L, H0, G0, S0, verbose=False)
+N2 = bool(int(os.environ.get('M64_N2ZERO', '0')))      # (ii-b): impose nr2 = ni2 = 0
+E = qexp.QEng(L, H0, G0, S0, n2zero=N2, verbose=False)
 for w in range(5, L + 1):
     E.solve_stage(w)
 ctx, names, gen, ix = E.ctx, E.names, E.gen, E.ix

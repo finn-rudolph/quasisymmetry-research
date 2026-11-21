@@ -1,9 +1,10 @@
-Last updated 2026-11-21 15:22 by M64 (Claude Fable 5.2)
+Last updated 2026-11-21 15:31 by M64 (Claude Fable 5.2)
 
 # M64 notes (exploration lane: U3 monomial pivots, U2 why stage 10)
 
-Status: Part 1 items 1-2 (dictionary, 18 pivots) DONE and verified exactly; U6 derived (u6.py running); next: s0 = 0
-predictions, symmetry statement, then Part 2 (count table), then result.md.
+Status: FINISHING. Both parts explored; `result.md` is complete (Sec. 0-11). All runs are finished, nothing is
+running, no cluster request. A successor has nothing to resume; open ends and ideas are in `result.md` Sec. 7, 9, 10.
+Time stamps in this file before 14:56 were guessed and ran ahead of the clock.
 
 ## Picture so far (hand derivations; evidence per item)
 
@@ -84,8 +85,17 @@ predictions, symmetry statement, then Part 2 (count table), then result.md.
 12. Stage 11 (out of sample; `runs/dict_L11.txt`, `runs/dict2_L11.txt`, 165 s each, 1.4 GB): 32 raw rows as
    predicted; (C1)-(C3) hold (level-7 row D[0,0,7]: ni8 with g0 + 32(h0+s0), s7 with g0 + 32(2h0+s0)); nr8 on the 7
    c = 2 rows; X0 on the 6 rows T[.,1,.], D[.,2,.] = E-rule of (8/3) h s f_xxxy. Exact.
-13. `result.md` Sec. 0-5 written (dictionary, 18 pivots, predictions, U6, symmetry). Sec. 6+ (count model, structure,
-   ideas, files) to write.
+13. `runs/u6_L11.txt`: 32 raw rows, 16 non-trivial relations at stage 11 (as predicted).
+14. `runs/strata_iib16_L9.txt` ((ii-b) on 16h0 + g0 = 0, s1 != 0): pivots 0, 1, 4, 3, 3; functions 1 + 6 = 7 on 6
+   unknowns; dims 6, 6, 6, 5, -1 at a random point: finitely many h0 at stage 9 (K7: <= 248). A parameter-only pivot
+   188 h0^2 - 1 occurs there (not traced).
+15. N17 = Omega_0: with [x^2]u_y = -ni2, [xy]u_x = 2 s1 + 2 ni2, q = 2 nr2 and the stage-5 condition,
+   Omega_0 = 26880 h0/(8h0+g0) [-(4h0+g0) s1 + (96h0^2 + 2h0 g0 - 2) nr2 - 16 nr2^2]; the bracket is M52's N17 (all
+   printed terms; complete on h0 = 1 in the ratio chart). L not identified (`e0.py`: the stage-8 function on s0 = 0
+   is linear in a3v with a different s1-linear factor).
+16. General axis jets: the same bookkeeping gives 3 + 8 = 11 functions on 9 unknowns + 5 parameters: 3-folds over a
+   codimension-2 image; this is M36's count 14 - 11 = 3 and the observed dimension of Y_inv and Y' (K20).
+17. `result.md` written and proofread (Sec. 0-11).
 
 ## Predictions worked out (to be written up / tested)
 - s0 = 0: a column gone (G = tangent of the symmetric family, free function a(X)); (ni_n, s_(n-1)) have 2x2

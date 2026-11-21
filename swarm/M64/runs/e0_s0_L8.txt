@@ -1,0 +1,24 @@
+stratum h0=sym g0=sym s0=0, L=8: raw conditions per stage {5: 1, 6: 2, 7: 8, 8: 8} (0.3s)
+   pass 5: ni2  from D[0,0,1]  (stage 5), pivot 2 * (8*h0 + g0)^1
+after pass 5: pivots by stage {5: 1}; polynomials left by stage {}; unknowns in them [] (0.3s)
+   pass 6: ni3  from D[1,0,1]  (stage 6), pivot -6 * (8*h0 + g0)^3
+after pass 6: pivots by stage {5: 1, 6: 1}; polynomials left by stage {}; unknowns in them [] (0.4s)
+   pass 7: ni4  from D[0,0,3]  (stage 7), pivot -96 * (16*h0 + g0)^1 * (8*h0 + g0)^4
+   pass 7: nr4  from T[0,0,3]  (stage 7), pivot 384 * (h0)^1 * (8*h0 + g0)^3
+   pass 7: s3v  from D[2,0,1]  (stage 7), pivot -384 * (g0)^1 * (h0)^2 * (8*h0 + g0)^4
+   pass 7: s2v  from T[2,1,0]  (stage 7), pivot 16 * (g0)^1 * (h0)^1 * (8*h0 + g0)^2
+after pass 7: pivots by stage {5: 1, 6: 1, 7: 4}; polynomials left by stage {}; unknowns in them [] (0.7s)
+   pass 8: ni5  from D[1,0,3]  (stage 8), pivot -7680 * (16*h0 + g0)^1 * (g0)^2 * (h0)^3 * (8*h0 + g0)^4
+   pass 8: nr5  from T[1,0,3]  (stage 8), pivot -61440 * (g0)^2 * (8*h0 + g0)^3 * (h0)^4
+   pass 8: s4v  from D[3,0,1]  (stage 8), pivot 49152 * (g0)^3 * (8*h0 + g0)^4 * (h0)^5
+after pass 8: pivots by stage {5: 1, 6: 1, 7: 4, 8: 3}; polynomials left by stage {8: 1}; unknowns in them ['a2v', 'a3v', 'nr2', 'nr3', 's1v'] (0.7s)
+guards ['h0', 'g0', '8*h0 + g0', '16*h0 + g0']
+   left: stage 8 T[3,1,0]  402 terms, degree 13
+Krull dimensions mod 32003 at random parameters {'h0': 10613, 'g0': 31061}; ambient space: 5 unknowns ['a2v', 'a3v', 'nr2', 'nr3', 's1v']
+   stage <= 5: 0 generators, dim 5
+   stage <= 6: 0 generators, dim 5
+   stage <= 7: 0 generators, dim 5
+   stage <= 8: 1 generators, dim 4
+done 0.8s
+left: stage 8 from T[3,1,0]: 402 terms, degrees {'h0': 11, 'g0': 9, 'a2v': 2, 'a3v': 1, 's1v': 3, 'nr2': 6, 'nr3': 2}
+   coefficient of a3v: 192 * (g0)^1 * (h0)^1 * (16*h0^3*nr2 + 60*h0^2*g0*nr2 + 21*h0*g0^2*nr2 + 4*h0^2*s1v - 5*h0*g0*s1v - 112*h0*nr2^2 + 8*g0*nr2^2 - 22*h0*nr2)^1 * (8*h0 + g0)^2
