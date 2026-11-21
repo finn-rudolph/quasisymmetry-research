@@ -1,10 +1,11 @@
-Last updated 2026-11-21 10:25 by M63 (Claude Fable 5.2)
+Last updated 2026-11-21 11:20 by M63 (Claude Fable 5.2)
 
 # M63 notes (lane memory)
 
-**Status (10:25):** the degeneracy of A is explained (triangular structure for the z-exponent of the rows, harmonic
-leading terms; sec. "Done"). Measured at (1,6,0) mod 65521 and (3,5,7) mod 32003 only; next: all orbits, more slices,
-special loci, exact formulas, then functionals / CORE10 / decision.
+**Status (11:20):** STRUCTURE THEOREM measured with (h, g, s) and the low jet SYMBOLIC at two primes (item 5 below):
+the free block is triangular in the z-exponent, all leading coefficients are parameter monomials, rank 4 on the
+z-type rows at EVERY jet when h g s != 0; four of the five obstruction functionals are constant. Next: evaluate the
+five functions at orbits (consistency with rank [A|b]), match with CORE10, independent exact check, decision tests.
 
 ## Plan (order of work)
 
@@ -82,6 +83,30 @@ free directions in all coordinates), `e1_explore.py` (logs `runs/e1_3_5_7_p32003
    [x^3 y z^2] + [x y^3 z^2] - 204 [x^3 z^3] (constant), and one functional on the z^1 rows with ONE point-dependent
    coefficient. At s = 0 all five are constant: the four rows of z-exponent >= 3 and [x^3yz^2] + [xy^3z^2].
    Reading: one essential z-free condition per stage m = 5..9, differentiated 10 - m times along the axis.
+
+5. **Symbolic structure (CLAIM: M40's engine, (h,g,s) and the low jet symbolic, identical integer polynomials at
+   p = 67108859 and 67108837; `e3_freeblock.py`, `runs/e3_sym_p67108859.txt`, `runs/e3_sym_p67108837.txt`).**
+   Free directions: G = g(Im z^8), SH = s(Re z^8), SB = s(x^8), K = kk(Re z^7) + s(-(h+s) r^2 Re z^6) (all in ker T_9
+   identically), X0 = (2h+s) g(Im z^7) - s s(Re z^7) + level-8 stream compensation (its stage-9 column vanishes
+   identically; g(Im z^7) and s(Re z^7) alone do not). Columns on the z-type rows of stage 10 (identities):
+   - G:  z^1: 2688 s Re z^5.            SH: z^1: 2688 (2h+s) Re z^5.        SB: z^1: -336 g x^5.   Nothing at z^(>=2).
+   - F8 = (2h+s) G - s SH: ZERO on all z-type rows (the fifth kernel vector of A, for all parameters).
+   - K:  z^2: 6720 h (x^3y - xy^3) = 1680 h Im z^4;  z^1: (-1344 q + alpha) Re z^5 - 2688 h(h+2s) x^5 + 13440 h(h+2s) x y^4,
+         alpha = 1344h^2 - 504hg - 6720hs + 1344gs + 2688s^2 - 168.
+   - X0: z^3: 2240 h s Re z^3;  z^2: affine in q, with [x^3y] + [xy^3] = 26880 h s (h+2s);  z^1: 20 terms each (3-jet).
+   - no column reaches z^4, z^5.
+   Leading coefficients ("pivots"): 2688 s, -336 g, 6720 h, 2240 h s: MONOMIALS in the parameters (cf. ledger U3).
+   Left kernel on the z-type rows (verified identically):
+     l1 = [x z^5], l2 = [x y z^4], l3 = 3[x^3 z^3] + [x y^2 z^3], l4 = [x^3yz^2] + [xy^3z^2] - 12(h+2s)[x^3z^3],
+     l5 = l5o - Omega/(2240 h s) [x^3 z^3],  l5o = [x^3y^2z] + 2[xy^4z] - 2(h+2s)([x^3yz^2] - [xy^3z^2]),
+     Omega = 40320 h (s03 - s23) + 161280 s g3 + q (134400h^2 + 134400hs - 107520s^2) + 967680h^3s - 436800h^2gs
+             + 322560h^2s^2 - 430080hgs^2 - 967680hs^3 + 13440hs - 10080gs
+     (s03, s23, g3: canonical level-3 coordinates psi_3 = s03 x^3 + s23 x y^2, f_3 = g3 Im z^3; r = -6 s03; q = -2 k3 - 4hs).
+   Consequences: for h g s != 0 the rank of the free block on the z-type rows is 4 and dim coker A = 5 at EVERY
+   invariant stage-9 jet (no exceptional points on X9; exceptional loci are parameter loci only). At s = 0 (h g != 0):
+   G and the z^3 term of X0 vanish; rank 4 iff Omega_0 := h (40320 (s03 - s23) + 134400 h q) != 0, and then the left
+   kernel is [xz^5], [xyz^4], [x^3z^3], [xy^2z^3], [x^3yz^2] + [xy^3z^2]; where Omega_0 = 0 a sixth functional l5o
+   appears. At h = 0: K falls into span(Re z^5 z), X0 loses its z^3 term: rank <= 3, coker >= 6.
 
 **H4 (hand proof of the g-term).** delta_n = g(f). Level-(n+1) response X = -(z^2/2) f_x + z m + X0 (Delta_2 m = 0,
 Delta_2 X0 = f_x), w = grad X - z R0 - (z^2/2) R1 - c(x,y), R0 = (u11 f_x + u12 f_y - (u11 x + u12 y) f_xx - (u21 x - u11 y) f_xy,

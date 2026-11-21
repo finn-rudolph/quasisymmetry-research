@@ -179,18 +179,28 @@ def kstr(x, p):
     return '*'
 
 
-def ratstr(v, p, bound=200):
-    """rational reconstruction of a residue with small numerator and denominator, else the symmetric residue"""
+def ratstr(v, p, bound=None):
+    """rational reconstruction n/d of a residue with |n|, d <= bound (default: sqrt(p/2), where it is unique), else
+    the symmetric residue in brackets"""
     v = int(v) % p
     if v == 0:
         return '0'
-    for d in range(1, bound + 1):
-        n = v * d % p
-        if n > p // 2:
-            n -= p
-        if abs(n) <= bound:
-            return '%d' % n if d == 1 else '%d/%d' % (n, d)
-    return '[%d]' % (v if v <= p // 2 else v - p)
+    sv = v if v <= p // 2 else v - p
+    if abs(sv) < min(2000000, p // 8):
+        return '%d' % sv
+    if bound is None:
+        bound = int((p // 2) ** 0.5)
+    r0, r1, t0, t1 = p, v, 0, 1
+    while r1 > bound:
+        qq = r0 // r1
+        r0, r1 = r1, r0 - qq * r1
+        t0, t1 = t1, t0 - qq * t1
+    n, d = r1, t1
+    if d < 0:
+        n, d = -n, -d
+    if d == 0 or d > bound or (n - v * d) % p:
+        return '[%d]' % (v if v <= p // 2 else v - p)
+    return '%d' % n if d == 1 else '%d/%d' % (n, d)
 
 
 # ------------------------------------------------------------------ slices

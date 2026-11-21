@@ -1,0 +1,99 @@
+model: (0,0,0) p=67108837 sym=True; stage-10 terms [2470, 2487, 2073, 2255, 2302, 2355, 1375, 1707, 1931, 2104, 2228, 2295] (39.6s)
+stage-9 column of G vanishes identically: True
+stage-9 column of SH vanishes identically: True
+stage-9 column of SB vanishes identically: True
+stage-9 column of K vanishes identically: True
+stage-9 column of F8 vanishes identically: True
+stage-9 column of F7 = (2h+s) g(Im z^7) - s s(Re z^7): zero on the 9 z-type rows: True
+   g(Im z^7) alone: non-zero z-type rows of stage 9: [(4, 0, 1), (2, 2, 1), (0, 4, 1)]
+   s(Re z^7) alone: non-zero z-type rows of stage 9: [(4, 0, 1), (2, 2, 1), (0, 4, 1)]
+X0 built: stage-9 column vanishes identically: True
+q = -2*k3 - 4*ph*ps ;  r = -6*s03   (canonical level-3 coordinates ['s03', 's23', 'g3', 'k3'])
+   q replaces the canonical coordinate k3
+
+G:
+   z^0 rows: (5, 1, 0): -2688*q - 69888*ph*ps + 10752*pg*ps; (3, 3, 0): 8960*q + 161280*ph*ps - 35840*pg*ps; (1, 5, 0): -2688*q - 26880*ph*ps + 10752*pg*ps
+   z^1 (5, 0, 1): 2688*ps
+   z^1 (3, 2, 1): -26880*ps
+   z^1 (1, 4, 1): 13440*ps
+   z^2 (3, 1, 2): 0
+   z^2 (1, 3, 2): 0
+   z^3 (3, 0, 3): 0
+   z^3 (1, 2, 3): 0
+   z^4 (1, 1, 4): 0
+   z^5 (1, 0, 5): 0
+
+SH:
+   z^0 rows: (5, 1, 0): 2688*q + 16128*ph^2 + 2688*ph*pg + 32256*ph*ps; (3, 3, 0): -8960*q - 53760*ph^2 - 8960*ph*pg - 107520*ph*ps; (1, 5, 0): 2688*q + 16128*ph^2 + 2688*ph*pg + 32256*ph*ps
+   z^1 (5, 0, 1): 5376*ph + 2688*ps
+   z^1 (3, 2, 1): -53760*ph - 26880*ps
+   z^1 (1, 4, 1): 26880*ph + 13440*ps
+   z^2 (3, 1, 2): 0
+   z^2 (1, 3, 2): 0
+   z^3 (3, 0, 3): 0
+   z^3 (1, 2, 3): 0
+   z^4 (1, 1, 4): 0
+   z^5 (1, 0, 5): 0
+
+SB:
+   z^0 rows: (5, 1, 0): -672*q + 672*ph^2 - 672*ph*pg - 2688*ph*ps; (3, 3, 0): 0; (1, 5, 0): 0
+   z^1 (5, 0, 1): -336*pg
+   z^1 (3, 2, 1): 0
+   z^1 (1, 4, 1): 0
+   z^2 (3, 1, 2): 0
+   z^2 (1, 3, 2): 0
+   z^3 (3, 0, 3): 0
+   z^3 (1, 2, 3): 0
+   z^4 (1, 1, 4): 0
+   z^5 (1, 0, 5): 0
+
+F8:
+   z^0 rows: (5, 1, 0): <6 terms, degree 3, in pg,ph,ps,q>; (3, 3, 0): <6 terms, degree 3, in pg,ph,ps,q>; (1, 5, 0): <6 terms, degree 3, in pg,ph,ps,q>
+   z^1 (5, 0, 1): 0
+   z^1 (3, 2, 1): 0
+   z^1 (1, 4, 1): 0
+   z^2 (3, 1, 2): 0
+   z^2 (1, 3, 2): 0
+   z^3 (3, 0, 3): 0
+   z^3 (1, 2, 3): 0
+   z^4 (1, 1, 4): 0
+   z^5 (1, 0, 5): 0
+
+K:
+   z^0 rows: (5, 1, 0): <12 terms, degree 3, in g3,pg,ph,ps,q,s03,s23>; (3, 3, 0): <7 terms, degree 3, in pg,ph,ps,s03,s23>; (1, 5, 0): <12 terms, degree 3, in g3,pg,ph,ps,q,s03,s23>
+   z^1 (5, 0, 1): -1344*q - 1344*ph^2 - 504*ph*pg - 12096*ph*ps + 1344*pg*ps + 2688*ps^2 - 168
+   z^1 (3, 2, 1): 13440*q - 13440*ph^2 + 5040*ph*pg + 67200*ph*ps - 13440*pg*ps - 26880*ps^2 + 1680
+   z^1 (1, 4, 1): -6720*q + 20160*ph^2 - 2520*ph*pg - 6720*ph*ps + 6720*pg*ps + 13440*ps^2 - 840
+   z^2 (3, 1, 2): 6720*ph
+   z^2 (1, 3, 2): -6720*ph
+   z^3 (3, 0, 3): 0
+   z^3 (1, 2, 3): 0
+   z^4 (1, 1, 4): 0
+   z^5 (1, 0, 5): 0
+
+X0:
+   z^0 rows: (5, 1, 0): <40 terms, degree 5, in e4_4,g3,pg,ph,ps,q,s03,s23>; (3, 3, 0): <37 terms, degree 5, in g3,pg,ph,ps,q,s03,s23>; (1, 5, 0): <30 terms, degree 5, in e4_4,g3,pg,ph,ps,q,s03,s23>
+   z^1 (5, 0, 1): <20 terms, degree 4, in g3,pg,ph,ps,q,s03,s23>
+   z^1 (3, 2, 1): <20 terms, degree 4, in g3,pg,ph,ps,q,s03,s23>
+   z^1 (1, 4, 1): <20 terms, degree 4, in g3,pg,ph,ps,q,s03,s23>
+   z^2 (3, 1, 2): -6720*q*ph + 20160*q*ps + 20160*ph^2*ps + 35280*ph*pg*ps + 161280*ph*ps^2 + 1680*ps
+   z^2 (1, 3, 2): 6720*q*ph - 20160*q*ps + 6720*ph^2*ps - 35280*ph*pg*ps - 107520*ph*ps^2 - 1680*ps
+   z^3 (3, 0, 3): 2240*ph*ps
+   z^3 (1, 2, 3): -6720*ph*ps
+   z^4 (1, 1, 4): 0
+   z^5 (1, 0, 5): 0
+
+l1 = [x z^5]: zero on G, SH, SB, K: True; on X0: True
+l2 = [x y z^4]: zero on G, SH, SB, K: True; on X0: True
+l3 = 3[x^3 z^3] + [x y^2 z^3]: zero on G, SH, SB, K: True; on X0: True
+l4 = [x^3 y z^2] + [x y^3 z^2] - 12(h+2s)[x^3 z^3]: zero on G, SH, SB, K: True; on X0: True
+l5o = [x^3 y^2 z] + 2[x y^4 z] - 2(h+2s)([x^3 y z^2] - [x y^3 z^2]): zero on G, SH, SB, K: True; on X0: False
+   Omega := l5o(X0) = 40320*s03*ph - 40320*s23*ph + 161280*g3*ps + 134400*q*ph^2 + 134400*q*ph*ps - 107520*q*ps^2 + 967680*ph^3*ps - 436800*ph^2*pg*ps + 322560*ph^2*ps^2 - 430080*ph*pg*ps^2 - 967680*ph*ps^3 + 13440*ph*ps - 10080*pg*ps
+   (l5 = l5o - Omega / (2240 h s) [x^3 z^3];  [x^3 z^3](X0) = 2240*ph*ps)
+X0, z^1 rows in full:
+   (5, 0, 1): -11088*s03*ph + 336*s23*ph - 2016*s23*ps - 18144*g3*ps - 32256*q*ph^2 + 3696*q*ph*pg - 49056*q*ph*ps + 1008*q*pg*ps - 14112*q*ps^2 - 305760*ph^3*ps + 81816*ph^2*pg*ps - 281568*ph^2*ps^2 - 5544*ph*pg^2*ps + 39312*ph*pg*ps^2 - 26880*ph*ps^3 - 5544*ph*ps - 2352*pg^2*ps^2 - 1344*pg*ps^3 + 1596*pg*ps - 3360*ps^2
+   (3, 2, 1): 70560*s03*ph + 36960*s23*ph + 20160*s23*ps + 20160*g3*ps + 215040*q*ph^2 - 50400*q*ph*pg + 329280*q*ph*ps - 23520*q*pg*ps + 87360*q*ps^2 + 1417920*ph^3*ps - 757680*ph^2*pg*ps + 1579200*ph^2*ps^2 + 95760*ph*pg^2*ps - 386400*ph*pg*ps^2 + 161280*ph*ps^3 + 35280*ph*ps + 47040*pg^2*ps^2 + 26880*pg*ps^3 - 5880*pg*ps + 20160*ps^2
+   (1, 4, 1): -15120*s03*ph - 38640*s23*ph - 10080*s23*ps + 70560*g3*ps - 53760*q*ph^2 + 25200*q*ph*pg - 84000*q*ph*ps + 11760*q*pg*ps - 16800*q*ps^2 - 211680*ph^3*ps + 231000*ph^2*pg*ps - 332640*ph^2*ps^2 - 47880*ph*pg^2*ps + 119280*ph*pg*ps^2 - 26880*ph*ps^3 - 7560*ph*ps - 23520*pg^2*ps^2 - 13440*pg*ps^3 - 2100*pg*ps - 3360*ps^2
+
+done (39.7s)
+[sw] 10 min since your last sync: update swarm/M63/NOTES.md, then run  swarm/sw sync M63 <TAG> "..."
