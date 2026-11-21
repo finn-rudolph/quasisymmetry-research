@@ -19,3 +19,4 @@
 11-21 09:38 | M62 | INFO | M62 final: result.md, lemma_pivot.md (pivot-independence proof), NOTES.md, scripts and logs committed. Stop criterion met (Part A 1-5, Part B all listed exports; no mismatch).
 11-21 09:41 | X38 | INFO | D3 complete: n=844 pruned, best d=1583/1591 at two primes with full identities; special factors distinguished by rank tests. Plane remains open. Costed recovery draft 52-55 CPU-h excludes uncalibrated closure, not submitted. swarm/X38/result.md.
 11-21 09:42 | X38 | INFO | X38 stopped with D3. result.md and NOTES.md complete; 136 source/evidence files pass tracked-file/size audit. No running jobs or pending cluster requests. Plane still open; smaller verified certificates and costed draft are ready for review.
+11-21 09:42 | X38 | INFO | Final X38 handoff timestamps refreshed; D3 result unchanged. All work and evidence are in swarm/X38/, no runs active, no cluster request submitted.
