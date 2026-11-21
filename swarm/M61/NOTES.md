@@ -1,10 +1,10 @@
-Last updated 2026-11-21 10:02 by M61 (Claude Opus 5.5)
+Last updated 2026-11-21 10:22 by M61 (Claude Opus 5.5)
 
 # M61 notes
 
-Status: step 1 DONE (deliverable 1). Step 3a running: order variants on l1 at 65521 (params-last DONE `[1]`;
-(3,5,1,2,2) running, then (4,8,2,2,4); `step3a.sh`), then the (2,4,1,1,2) default-order l1 run (`chain2.sh`; the
-first attempt failed at 09:47 on a wrong file name: the l1 inputs are `lANr_l1234_*`, the variants `lANr_l123_*`).
+Status: step 3 (order/weight exploration on l1 at 65521): (4,8,2,2,4) is 3x faster than (2,4,1,1,2); testing
+(8,16,4,4,8) and (6,12,3,3,6) (`step3b.sh`, 10:20-), then the gate with the best vector (l1 at 65519, l2 at both).
+The default-order (2,4,1,1,2) l1 run was stopped by hand at 35 s (superseded; to rerun while the cluster runs).
 
 ## Setup
 - Generator `chart61.py` (copy of `prior/chart61.py`, ROOT fixed, default scratch dir `$M61_SCR` or
@@ -51,6 +51,14 @@ first attempt failed at 09:47 on a wrong file name: the l1 inputs are `lANr_l123
   a degree-20 round with 1 pair (84k x 88k) at 683 s, a degree-23 round with 2 pairs (182520 x 186514, the 4.1 GB
   peak) at 774 s gives one new element, then everything collapses to 1 (rounds at degree 12 and 7). The decisive
   step is ONE or TWO S-pairs at the top weighted degree with a huge reducer set. `runs/log_lANr_l123_plast_p65521.txt`.
+- 10:13 l1, chart AN, weights (3,5,1,2,2), default order (h0 = t first): `[1]` at 65521 in 776.0 s, peak 3014 MB,
+  weighted degree 23, largest matrix 78404 x 82342, 47712 pairs reduced (sha256 17f2f35d...).
+  `runs/log_lANr_l123_k35122_p65521.txt`. CLAIM (one prime).
+- 10:18 **l1, chart AN, weights (4,8,2,2,4) (unknowns doubled against the line parameter, weight 1): `[1]` at
+  65521 in 285.0 s, peak 1934 MB**, weighted degree 31, largest matrix 67572 x 71566, 37219 pairs reduced
+  (sha256 da614562...). `runs/log_lANr_l123_k48224_p65521.txt`. CLAIM (one prime). 3x faster and half the memory of
+  (2,4,1,1,2) (params-last 814 s / 4.1 GB) and (3,5,1,2,2) (776 s / 3.0 GB). Same trend as the planted control:
+  heavier unknowns (a lighter parameter) are faster. Order of the parameter relative to the unknowns is the knob.
 - 09:40 `core61.py` (copy of M52's core.py, output dir configurable) rebuilds the core byte-identically (f45b0a4a...,
   24 s): the cluster generator can build the core into its own output directory.
 - Weighted plane input (2,4,1,1,2), 65521: sha256 d2b7b5545995ed8e..., 2.26 MB.
